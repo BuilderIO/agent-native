@@ -679,6 +679,26 @@
     "rev:shotcut:story:timeline-and-filters.b[5].img[1].detail": {
       "h": "62ea870beeee",
       "t": "تصدير مكتمل في لوحة Jobs"
+    },
+    "rev:shotcut:slides[2].alt": {
+      "h": "a9a5ccad8bec",
+      "t": "مشروع Shotcut عمودي بأبعاد 720 × 1280 يعرض لقطات الشفق القطبي من NASA مع عنوان NORTHERN LIGHTS. التمرير إلى الأمام يمر عبر دوامة الشفق الأخضر، ثم التمرير إلى الخلف يعود إلى البداية."
+    },
+    "rev:shotcut:slides[2].clip.alt": {
+      "h": "a9a5ccad8bec",
+      "t": "مشروع Shotcut عمودي بأبعاد 720 × 1280 يعرض لقطات الشفق القطبي من NASA مع عنوان NORTHERN LIGHTS. التمرير إلى الأمام يمر عبر دوامة الشفق الأخضر، ثم التمرير إلى الخلف يعود إلى البداية."
+    },
+    "rev:shotcut:slides[3].alt": {
+      "h": "f6c47879bae9",
+      "t": "Shotcut 26.11.15 مع مربع Motion Tracker الأخضر وهو يتتبع راكب أمواج يركب موجة متجهًا إلى اليمين عبر المعاينة، ثم يعود خطوة إلى البداية."
+    },
+    "rev:shotcut:slides[3].credit.text": {
+      "h": "25bea06a106f",
+      "t": "Maoileann"
+    },
+    "rev:shotcut:slides[3].clip.alt": {
+      "h": "f6c47879bae9",
+      "t": "Shotcut 26.11.15 مع مربع Motion Tracker الأخضر وهو يتتبع راكب أمواج يركب موجة متجهًا إلى اليمين عبر المعاينة، ثم يعود خطوة إلى البداية."
     }
   }
 }

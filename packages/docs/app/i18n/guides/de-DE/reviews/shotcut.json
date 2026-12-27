@@ -679,6 +679,26 @@
     "rev:shotcut:story:timeline-and-filters.b[5].img[1].detail": {
       "h": "62ea870beeee",
       "t": "abgeschlossener Export im Jobs-Panel"
+    },
+    "rev:shotcut:slides[2].alt": {
+      "h": "a9a5ccad8bec",
+      "t": "Ein vertikales 720-mal-1280-Projekt in Shotcut mit NASA-Aurora-Aufnahmen und dem Titel NORTHERN LIGHTS. Das Vorwärtsscrubben bewegt sich durch den grünen Aurora-Wirbel, das anschliessende Zurückscrubben führt zum Anfang zurück."
+    },
+    "rev:shotcut:slides[2].clip.alt": {
+      "h": "a9a5ccad8bec",
+      "t": "Ein vertikales 720-mal-1280-Projekt in Shotcut mit NASA-Aurora-Aufnahmen und dem Titel NORTHERN LIGHTS. Das Vorwärtsscrubben bewegt sich durch den grünen Aurora-Wirbel, das anschliessende Zurückscrubben führt zum Anfang zurück."
+    },
+    "rev:shotcut:slides[3].alt": {
+      "h": "f6c47879bae9",
+      "t": "Shotcut 26.11.15 mit einem grünen Motion Tracker-Rahmen, der einem Surfer folgt, der in der Vorschau nach rechts auf einer Welle reitet, dann zum Anfang zurückspringt."
+    },
+    "rev:shotcut:slides[3].credit.text": {
+      "h": "25bea06a106f",
+      "t": "Maoileann"
+    },
+    "rev:shotcut:slides[3].clip.alt": {
+      "h": "f6c47879bae9",
+      "t": "Shotcut 26.11.15 mit einem grünen Motion Tracker-Rahmen, der einem Surfer folgt, der in der Vorschau nach rechts auf einer Welle reitet, dann zum Anfang zurückspringt."
     }
   }
 }

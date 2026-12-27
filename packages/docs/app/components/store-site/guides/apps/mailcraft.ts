@@ -1,5 +1,5 @@
 import { clipSlide, mailcraftInbox } from "../clips";
-import { outlookPerformance } from "../outlook-performance";
+import { mailcraftSummary } from "../outlook-performance";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -52,7 +52,7 @@ export const mailcraft: AppGuide = {
   comparison: "Features",
   tradeoff:
     "**MailCraft’s desktop app looks strongest for handling several inboxes with classic Outlook folders, rules and .pst archive imports.** Its makers describe an All Inboxes view and server-side rules for Microsoft accounts.\n\nTwo limits matter for a work account: MailCraft can’t open or save attachments from encrypted messages, and it can’t book a meeting room.",
-  performance: outlookPerformance.summary,
+  performance: mailcraftSummary,
   compatibility: {
     heading: "Does MailCraft work with Gmail, Outlook.com and local mailboxes?",
     table: {

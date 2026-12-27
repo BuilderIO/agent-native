@@ -679,6 +679,26 @@
     "rev:shotcut:story:timeline-and-filters.b[5].img[1].detail": {
       "h": "62ea870beeee",
       "t": "Jobs 面板中已完成的匯出"
+    },
+    "rev:shotcut:slides[2].alt": {
+      "h": "a9a5ccad8bec",
+      "t": "一個直式 720 by 1280 的 Shotcut 專案，顯示 NASA 極光影像，帶有 NORTHERN LIGHTS 標題。向前拖動播放頭會穿過綠色的極光漩渦，然後向後拖動會回到起點。"
+    },
+    "rev:shotcut:slides[2].clip.alt": {
+      "h": "a9a5ccad8bec",
+      "t": "一個直式 720 by 1280 的 Shotcut 專案，顯示 NASA 極光影像，帶有 NORTHERN LIGHTS 標題。向前拖動播放頭會穿過綠色的極光漩渦，然後向後拖動會回到起點。"
+    },
+    "rev:shotcut:slides[3].alt": {
+      "h": "f6c47879bae9",
+      "t": "Shotcut 26.11.15，綠色的 Motion Tracker 方框跟隨一名衝浪者在預覽畫面中向右乘浪滑行，然後退回起點。"
+    },
+    "rev:shotcut:slides[3].credit.text": {
+      "h": "25bea06a106f",
+      "t": "Maoileann"
+    },
+    "rev:shotcut:slides[3].clip.alt": {
+      "h": "f6c47879bae9",
+      "t": "Shotcut 26.11.15，綠色的 Motion Tracker 方框跟隨一名衝浪者在預覽畫面中向右乘浪滑行，然後退回起點。"
     }
   }
 }

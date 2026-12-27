@@ -679,6 +679,26 @@
     "rev:shotcut:story:timeline-and-filters.b[5].img[1].detail": {
       "h": "62ea870beeee",
       "t": "export terminé dans le panneau Jobs"
+    },
+    "rev:shotcut:slides[2].alt": {
+      "h": "a9a5ccad8bec",
+      "t": "Un projet Shotcut vertical 720 sur 1280 montrant des images d'aurore de la NASA avec un titre NORTHERN LIGHTS. Le défilement vers l'avant traverse le tourbillon vert d'aurore, puis le défilement vers l'arrière revient au début."
+    },
+    "rev:shotcut:slides[2].clip.alt": {
+      "h": "a9a5ccad8bec",
+      "t": "Un projet Shotcut vertical 720 sur 1280 montrant des images d'aurore de la NASA avec un titre NORTHERN LIGHTS. Le défilement vers l'avant traverse le tourbillon vert d'aurore, puis le défilement vers l'arrière revient au début."
+    },
+    "rev:shotcut:slides[3].alt": {
+      "h": "f6c47879bae9",
+      "t": "Shotcut 26.11.15 avec un cadre vert Motion Tracker suivant un surfeur chevauchant une vague vers la droite à travers l'aperçu, puis retour pas à pas au début."
+    },
+    "rev:shotcut:slides[3].credit.text": {
+      "h": "25bea06a106f",
+      "t": "Maoileann"
+    },
+    "rev:shotcut:slides[3].clip.alt": {
+      "h": "f6c47879bae9",
+      "t": "Shotcut 26.11.15 avec un cadre vert Motion Tracker suivant un surfeur chevauchant une vague vers la droite à travers l'aperçu, puis retour pas à pas au début."
     }
   }
 }

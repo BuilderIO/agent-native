@@ -1,9 +1,10 @@
-import { outlookTrial } from "../outlook-performance";
+import { mailcraftTrial, outlookTrial } from "../outlook-performance";
 import type { GuideData } from "./types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const outlook: GuideData = {
   slug: "outlook",
   trial: outlookTrial,
+  additionalTrials: [mailcraftTrial],
   grid: {
     apps: ["Microsoft Outlook", "MailCraft", "Thunderbird"],
     rows: [

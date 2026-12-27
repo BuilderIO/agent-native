@@ -537,8 +537,8 @@
       "t": "Superhuman のコミュニティスレッド"
     },
     "cmp:superhuman:speed[Thunderbird]": {
-      "h": "23adb68890fe",
-      "t": "Thunderbird の速度グレードは MailCraft とのテストで得たものです。Superhuman はそのテストには含まれていませんでした。Linux 上で 100,000 件の架空メッセージのあるローカルフォルダで計測しました。Outlook は計測していません。計測したのは MailCraft のデスクトップアプリで、ブラウザ版や Mac 版ではありません。Thunderbird の検索はクイックフィルターでした。最初の結果までの時間で数えても、Thunderbird は依然として D です。"
+      "h": "fdde67ce4255",
+      "t": "Thunderbird は MailCraft とのテストで速度の評価を受けました。Superhuman はそのテストには含まれていませんでした。Linux の比較では、架空のメッセージ 100,000 件のローカルフォルダーを使用しました。計測されたのは MailCraft のデスクトップアプリであり、ブラウザ版や Mac 版ではありません。Thunderbird の検索には Quick Filter が使われました。最初の結果までの時間で数えても、Thunderbird は依然として D を得るでしょう。"
     },
     "alt:superhuman:app:thunderbird.rev.clip.alt": {
       "h": "95b97ee8b730",

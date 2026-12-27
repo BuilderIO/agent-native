@@ -679,6 +679,26 @@
     "rev:shotcut:story:timeline-and-filters.b[5].img[1].detail": {
       "h": "62ea870beeee",
       "t": "exportação concluída no painel Jobs"
+    },
+    "rev:shotcut:slides[2].alt": {
+      "h": "a9a5ccad8bec",
+      "t": "Um projeto vertical 720 por 1280 no Shotcut mostrando imagens da aurora da NASA com um título NORTHERN LIGHTS. Ao avançar, a reprodução avança pelo turbilhão verde da aurora e, ao retroceder, volta ao início."
+    },
+    "rev:shotcut:slides[2].clip.alt": {
+      "h": "a9a5ccad8bec",
+      "t": "Um projeto vertical 720 por 1280 no Shotcut mostrando imagens da aurora da NASA com um título NORTHERN LIGHTS. Ao avançar, a reprodução avança pelo turbilhão verde da aurora e, ao retroceder, volta ao início."
+    },
+    "rev:shotcut:slides[3].alt": {
+      "h": "f6c47879bae9",
+      "t": "Shotcut 26.11.15 com uma caixa verde do Motion Tracker acompanhando um surfista surfando uma onda para a direita na pré-visualização e depois retornando ao início."
+    },
+    "rev:shotcut:slides[3].credit.text": {
+      "h": "25bea06a106f",
+      "t": "Maoileann"
+    },
+    "rev:shotcut:slides[3].clip.alt": {
+      "h": "f6c47879bae9",
+      "t": "Shotcut 26.11.15 com uma caixa verde do Motion Tracker acompanhando um surfista surfando uma onda para a direita na pré-visualização e depois retornando ao início."
     }
   }
 }

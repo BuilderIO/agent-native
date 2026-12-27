@@ -11,6 +11,7 @@ import {
 } from "../components/store-site/guides/capcut-performance";
 import { sharedEntry } from "../components/store-site/guides/comparisons";
 import { standardFor } from "../components/store-site/guides/formats";
+import { mailcraftTrial } from "../components/store-site/guides/outlook-performance";
 import { seatingChartTrial } from "../components/store-site/guides/seating-chart-trial";
 import type { AppGuide } from "../components/store-site/guides/types";
 import { additionalFeatures } from "../components/store-site/store-additional-features-data";
@@ -470,6 +471,14 @@ function speedParticipants(fieldwork: Parameters<typeof trialNames>[0]) {
 
 function sourceSpeed(slug: string, name: string) {
   if (!speedGraded.has(slug)) return;
+  // Gmail and Superhuman cite the Linux mailbox comparison, not the Mac trial.
+  if (slug === "outlook" && name === "Thunderbird") {
+    const apps = mailcraftTrial.runs.map((run) => run.app);
+    return {
+      result: speedScores(apps, mailcraftTrial)[apps.indexOf(name)],
+      note: mailcraftTrial.gradeNotes?.[name],
+    };
+  }
   const source = storeFieldwork("en-US", slug);
   const names = speedParticipants(source);
   const result = speedScores(names, source?.trial, source?.additionalTrials)[

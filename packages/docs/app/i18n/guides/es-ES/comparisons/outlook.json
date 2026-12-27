@@ -353,24 +353,24 @@
       "t": "para trasladar el correo de una pequeña empresa fuera de Microsoft"
     },
     "orig:outlook:perf.summary": {
-      "h": "14c460a61ef6",
-      "t": "**La app de escritorio de MailCraft fue más rápida en las tres tareas en una carpeta de 100.000 mensajes.** Allí, ordenar y buscar correo llevó menos de un segundo, frente a varios segundos en Thunderbird.\n\nLa lista de Thunderbird puede seguir cambiando durante más de un segundo después de que aparecen los resultados por primera vez. La diferencia puede ser menor en un buzón habitual. No cronometramos Outlook."
+      "h": "91c11f47c8db",
+      "t": "Outlook mostró la bandeja de entrada antes tras abrirse. Thunderbird encontró los mensajes más rápido y abrió siete mensajes ya descargados en aproximadamente una cuarta parte del tiempo que tardó Outlook."
     },
     "orig:outlook:perf.scope": {
-      "h": "6c442352092a",
-      "t": "Tiempo mediano hasta que la lista de mensajes deja de cambiar, tres rondas cada uno · 26 de diciembre de 2026"
+      "h": "d65fa2873ae4",
+      "t": "Tiempo intermedio de tres rondas por tarea · Mac · 27 de diciembre de 2026"
     },
     "orig:outlook:perf.method": {
-      "h": "da0690034455",
-      "t": "El 26 de diciembre de 2026, ejecutamos MailCraft 0.19.0 y Thunderbird 162.0 en el mismo ordenador virtual con Linux (8 núcleos de procesador, Ubuntu 24.04, sin pantalla física). Ambos tenían los mismos 100.000 mensajes inventados, sin cuenta ni servidor de correo. Cronometramos la app de escritorio de MailCraft, no la edición para navegador ni para Mac. Cada app hizo cada tarea tres veces, por turnos, y cuenta el tiempo central. Cada app dispone de una décima de segundo por tarea sin perder puntos."
+      "h": "3c349ab9ca09",
+      "t": "Ambas aplicaciones utilizaron correo inventado en nuestro propio servidor local. Abrimos cada aplicación tras cerrarla y nos detuvimos cuando las filas de la bandeja de entrada se pudieron leer. En Archivo buscamos siete mensajes conocidos y abrimos siete mensajes. Sumamos las esperas de cada tarea y omitimos las pausas entre acciones. El Filtro rápido de Thunderbird busca a medida que llega el texto, así que iniciamos su cronómetro cuando pegamos la búsqueda. En Outlook pulsamos Intro para iniciar cada búsqueda."
     },
     "orig:outlook:perf.limits": {
-      "h": "05f6cf6861a4",
-      "t": "MailCraft importó los mensajes directamente. En Thunderbird, colocamos el archivo de correo en una carpeta local asociada a una fuente vacía. La búsqueda completa no incluye ese tipo de carpeta, así que usamos Quick Filter, que busca en la carpeta abierta. Cada medición empieza con el último clic o pegado y termina cuando la lista de mensajes deja de cambiar. Añadimos ese criterio después de ver un tiempo de Thunderbird. Si contamos solo hasta que aparece el primer resultado, las notas no cambian. Medimos a partir de capturas tomadas con 0.05 segundos de diferencia, así que los 0.05 segundos de MailCraft para abrir la carpeta solo indican que ya estaba lista en la siguiente captura. No probamos ninguna de las dos apps en Mac o Windows, con una cuenta activa ni mientras se descargaba correo."
+      "h": "5d7e0305acb2",
+      "t": "Para el inicio y la búsqueda utilizamos el primer fotograma legible. Para cada mensaje medimos desde el clic hasta que el panel de lectura dejó de cambiar. Ambas aplicaciones ya habían descargado la carpeta. Ordenaron los mensajes de forma distinta, así que los mensajes tenían el mismo formato y tamaño pero contenidos diferentes. Un servidor remoto podría cambiar los tiempos. Outlook obtuvo 74.78, justo por debajo de los 75 necesarios para una B. Al omitir una ronda cada vez, el resultado fue de 74.65 a 75.59, una C o una B."
     },
     "orig:outlook:perf.evidence": {
-      "h": "807d499e54d6",
-      "t": "Cómo lo medimos y cada resultado"
+      "h": "376ee62811ea",
+      "t": "Cómo cronometramos ambas aplicaciones y cada ronda"
     },
     "cmp:outlook:takeaway": {
       "h": "5d5b1b66ebed",
@@ -501,24 +501,24 @@
       "t": "GitHub, diciembre de 2026"
     },
     "cmp:outlook:trial.scope": {
-      "h": "6c442352092a",
-      "t": "Tiempo mediano hasta que la lista de mensajes deja de cambiar, tres rondas cada uno · 26 de diciembre de 2026"
+      "h": "d65fa2873ae4",
+      "t": "Tiempo intermedio de tres rondas por tarea · Mac · 27 de diciembre de 2026"
     },
     "cmp:outlook:trial.summary": {
-      "h": "14c460a61ef6",
-      "t": "**La app de escritorio de MailCraft fue más rápida en las tres tareas en una carpeta de 100.000 mensajes.** Allí, ordenar y buscar correo llevó menos de un segundo, frente a varios segundos en Thunderbird.\n\nLa lista de Thunderbird puede seguir cambiando durante más de un segundo después de que aparecen los resultados por primera vez. La diferencia puede ser menor en un buzón habitual. No cronometramos Outlook."
+      "h": "91c11f47c8db",
+      "t": "Outlook mostró la bandeja de entrada antes tras abrirse. Thunderbird encontró los mensajes más rápido y abrió siete mensajes ya descargados en aproximadamente una cuarta parte del tiempo que tardó Outlook."
     },
     "cmp:outlook:trial.method": {
-      "h": "ff59d8ab70d2",
-      "t": "El 26 de diciembre de 2026, ejecutamos MailCraft 0.19.0 y Thunderbird 162.0 en el mismo ordenador virtual con Linux (8 núcleos de procesador, Ubuntu 24.04, sin pantalla física). Ambos tenían los mismos 100.000 mensajes inventados, sin cuenta ni servidor de correo. Cronometramos la app de escritorio de MailCraft, no la edición para navegador ni para Mac. Cada app hizo cada tarea tres veces, por turnos, y cuenta el tiempo central. Cada app dispone de una décima de segundo por tarea sin perder puntos. MailCraft importó los mensajes por sí misma. En el caso de Thunderbird, pusimos el archivo de correo en una carpeta local que pertenece a una entrada de fuente vacía. Su búsqueda completa no cubre ese tipo de carpeta, así que usamos Quick Filter, que busca en la carpeta abierta. Cada tiempo va desde el último clic o pegado hasta que la lista de mensajes deja de cambiar. Añadimos esa regla después de haber visto un tiempo de Thunderbird. Contar solo hasta que aparece el primer resultado da las mismas letras. Medimos a partir de imágenes tomadas cada 0,05 segundos, así que los 0,05 segundos de MailCraft para abrir la carpeta significan solo que ya estaba lista en la siguiente imagen. No probamos ninguna de las dos apps en un Mac o en Windows, con una cuenta activa ni mientras se descargaba correo."
+      "h": "58beb7fcb197",
+      "t": "Ambas aplicaciones utilizaron correo inventado en nuestro propio servidor local. Abrimos cada aplicación tras cerrarla y nos detuvimos cuando las filas de la bandeja de entrada se pudieron leer. En Archivo buscamos siete mensajes conocidos y abrimos siete mensajes. Sumamos las esperas de cada tarea y omitimos las pausas entre acciones. El Filtro rápido de Thunderbird busca a medida que llega el texto, así que iniciamos su cronómetro cuando pegamos la búsqueda. En Outlook pulsamos Intro para iniciar cada búsqueda. Para el inicio y la búsqueda utilizamos el primer fotograma legible. Para cada mensaje medimos desde el clic hasta que el panel de lectura dejó de cambiar. Ambas aplicaciones ya habían descargado la carpeta. Ordenaron los mensajes de forma distinta, así que los mensajes tenían el mismo formato y tamaño pero contenidos diferentes. Un servidor remoto podría cambiar los tiempos. Outlook obtuvo 74.78, justo por debajo de los 75 necesarios para una B. Al omitir una ronda cada vez, el resultado fue de 74.65 a 75.59, una C o una B."
     },
     "cmp:outlook:trial.gn[MailCraft]": {
-      "h": "d0ecb862b883",
-      "t": "Cronometrado en Linux en una carpeta local de 100.000 mensajes inventados; Outlook no se cronometró. Se cronometró la app de escritorio de MailCraft, no la edición para navegador ni para Mac. La búsqueda de Thunderbird fue su Quick Filter. Thunderbird seguiría obteniendo una D aunque contáramos hasta los primeros resultados."
+      "h": "bd3a58ec52b9",
+      "t": "La comparación en Linux utilizó una carpeta local con 100,000 mensajes inventados. Se midió el tiempo de la aplicación de escritorio de MailCraft, no el del navegador ni el de la edición para Mac. La búsqueda de Thunderbird fue su Filtro rápido. Aun contando hasta los primeros resultados, Thunderbird seguiría obteniendo una D."
     },
     "cmp:outlook:trial.gn[Thunderbird]": {
-      "h": "d0ecb862b883",
-      "t": "Cronometrado en Linux en una carpeta local de 100.000 mensajes inventados; Outlook no se cronometró. Se cronometró la app de escritorio de MailCraft, no la edición para navegador ni para Mac. La búsqueda de Thunderbird fue su Quick Filter. Thunderbird seguiría obteniendo una D aunque contáramos hasta los primeros resultados."
+      "h": "36e75e5e846e",
+      "t": "La A de Thunderbird procede de abrir y buscar correo frente a Outlook en un Mac. Obtuvo una D frente a MailCraft en Linux con 100,000 mensajes."
     },
     "cmp:outlook:qa[0][0]": {
       "h": "acba0bea31ee",
@@ -608,13 +608,29 @@
       "h": "6cd49c0652e4",
       "t": "Aún no se puede probar"
     },
-    "gr:alternatives/outlook:Microsoft Outlook:Performance.s": {
-      "h": "a2a1a628d6db",
-      "t": "No hemos medido el tiempo de Outlook. Nuestra prueba de correo se realizó en Linux, y Microsoft ofrece su app de escritorio Outlook para Windows y Mac."
+    "cmp:outlook:trial.gn[Microsoft Outlook]": {
+      "h": "049c97ae1fff",
+      "t": "Outlook abrió la bandeja de entrada más rápido, pero tardó casi cuatro veces más en abrir siete mensajes. Su C estuvo cerca de una B."
     },
-    "gr:alternatives/outlook:Microsoft Outlook:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "No probado"
+    "cmp:outlook:add[0].summary": {
+      "h": "e1f036f85e93",
+      "t": "**La aplicación de escritorio de MailCraft fue más rápida en las tres tareas en una carpeta de 100,000 mensajes.** Ordenar y encontrar correo llevó menos de un segundo allí, frente a varios segundos en Thunderbird.\n\nLa lista de Thunderbird puede seguir cambiando durante más de un segundo después de que aparecen los primeros resultados. La diferencia puede ser menor en un buzón habitual. Outlook no formaba parte de esta comparación en Linux."
+    },
+    "cmp:outlook:add[0].method": {
+      "h": "bd512314de26",
+      "t": "El 26 de diciembre de 2026 ejecutamos MailCraft 0.19.0 y Thunderbird 162.0 en el mismo ordenador virtual Linux (8 núcleos de procesador, Ubuntu 24.04, sin pantalla física). Ambos tenían los mismos 100,000 mensajes inventados, sin cuenta ni servidor de correo. Medimos el tiempo de la aplicación de escritorio de MailCraft, no el del navegador ni el de la edición para Mac. Cada aplicación realizó cada tarea tres veces, por turnos, y cuenta el tiempo intermedio. Cada aplicación dispone de una décima de segundo por tarea sin perder puntos. MailCraft importó los mensajes por sí misma. Para Thunderbird, colocamos el archivo de correo en una carpeta local que pertenece a una entrada de fuente vacía. Su búsqueda completa no cubre ese tipo de carpeta, así que utilizamos el Filtro rápido, que busca en la carpeta abierta. Cada tiempo va desde el último clic o pegado hasta que la lista de mensajes deja de cambiar. Añadimos esa regla después de haber visto un tiempo de Thunderbird. Contar solo hasta que aparece el primer resultado da las mismas notas. Medimos a partir de imágenes tomadas con una separación de 0.05 segundos, así que los 0.05 segundos de MailCraft para abrir la carpeta significan solo que estaba lista en la siguiente imagen. Estos resultados en Linux no cubren Mac ni Windows, cuentas en vivo ni la descarga de correo."
+    },
+    "cmp:outlook:add[0].gn[MailCraft]": {
+      "h": "bd3a58ec52b9",
+      "t": "La comparación en Linux utilizó una carpeta local con 100,000 mensajes inventados. Se midió el tiempo de la aplicación de escritorio de MailCraft, no el del navegador ni el de la edición para Mac. La búsqueda de Thunderbird fue su Filtro rápido. Aun contando hasta los primeros resultados, Thunderbird seguiría obteniendo una D."
+    },
+    "cmp:outlook:add[0].gn[Thunderbird]": {
+      "h": "bd3a58ec52b9",
+      "t": "La comparación en Linux utilizó una carpeta local con 100,000 mensajes inventados. Se midió el tiempo de la aplicación de escritorio de MailCraft, no el del navegador ni el de la edición para Mac. La búsqueda de Thunderbird fue su Filtro rápido. Aun contando hasta los primeros resultados, Thunderbird seguiría obteniendo una D."
+    },
+    "cmp:outlook:add[0].scope": {
+      "h": "6c442352092a",
+      "t": "Tiempo mediano hasta que la lista de mensajes deja de cambiar, tres rondas cada uno · 26 de diciembre de 2026"
     }
   }
 }
