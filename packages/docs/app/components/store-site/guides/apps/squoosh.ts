@@ -181,6 +181,26 @@ export const squoosh: AppGuide = {
             "If a site requires JPEG for a transparent logo, the optional Choose background mod in Agent-Native composites the logo onto an exact hex color before export. Keep the original SVG if you brought one in, because Squoosh saves pixels rather than editable vectors.",
           ],
         },
+        {
+          images: [
+            {
+              label: "Squoosh",
+              detail: "with the Choose background mod",
+              src: "/store-preview/mods/squoosh-choose-background-result.webp",
+              alt: "A made-up harbor logo in Squoosh with the Choose background mod: the right side of the preview shows the logo over a blue matte, #88C8F9, before a JPEG save",
+              width: 1280,
+              height: 800,
+            },
+          ],
+        },
+      ],
+      credit: [
+        "Shown with our ",
+        {
+          text: "Choose background",
+          href: "https://www.agent-native.com/apps/mods/squoosh-choose-background/",
+        },
+        " mod. The blue matte is a preview composite from the mod, not a native Squoosh transparency export.",
       ],
     },
     {
