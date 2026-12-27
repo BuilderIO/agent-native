@@ -74,7 +74,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "excalidraw-highlight-words": {
     intro:
-      "**Highlight “Friday at noon”** in yellow and keep the whole sentence in one text box.",
+      "**Highlight “Friday”** in yellow and keep the whole sentence in one text box.",
     points: [
       "The mark follows the words as you edit the sentence.",
       "Resizing the box keeps the highlight on the same words even when the line breaks move.",
@@ -1394,21 +1394,21 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "Label the pops and thumps in a voice recording **so you can fix each one where it happens**.",
     points: [
-      "Each likely pop gets its own label on a new label track, so you can jump to it and fix it there.",
-      "Review the results, since rumble and low voices can also trigger the detector. Your audio is never changed.",
+      "Marks go onto a separate label track, leaving your audio untouched. Adjust the thump level (-30 dB by default) and merge gap (250 ms) to fit the voice.",
+      "Review the results, since rumble and low voices can also trigger the detector.",
     ],
     howTo:
-      "Under Analyze → Nyquist, open the mod submenu and choose Detect plosives. Undo in Audacity removes the label track.",
+      "Select the speech, then under Analyze → Nyquist, open the mod submenu and choose Detect plosives. Undo in Audacity removes the label track.",
   },
   "audacity-tame-sibilance": {
     intro:
       "Soften harsh S and SH sounds in a voice recording **without turning the whole voice down**.",
     points: [
-      "Only the harsh top-end sound is turned down, so the voice itself keeps its level.",
-      "The split sits at 5500 Hz unless you change it. Set the reduction to zero to bypass processing, and Undo in Audacity restores the original audio.",
+      "Splits the voice at 5500 Hz by default (3000 to 10000 Hz) and lowers only the upper band when it crosses the threshold (-30 dB by default).",
+      "Set the reduction (0 to 100%) to zero to bypass processing, and Undo in Audacity restores the original audio.",
     ],
     howTo:
-      "Under Effect → Nyquist, open the mod submenu, choose Tame sibilance and click Apply.",
+      "Select the speech, then under Effect → Nyquist, open the mod submenu, choose Tame sibilance and click Apply.",
   },
   "lapce-review-changes": {
     intro:
