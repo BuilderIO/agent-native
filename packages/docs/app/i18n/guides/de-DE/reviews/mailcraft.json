@@ -145,16 +145,16 @@
       "t": "Bestehende Browser-Nutzer behalten ihr Browser-Postfach und seine Mods unverändert. Nachdem du offene Entwürfe gespeichert und die Mac-Edition beendet hast, kopiert **Bring my mail** dein gespeichertes Browser-Postfach (einschließlich gespeicherter Entwürfe) in die Mac-Edition, bis zu 32 MB pro Postfach; frühere native Kopien bleiben umschaltbar."
     },
     "rev:mailcraft:compat.table.row[2].c[0]": {
-      "h": "050c33dcf070",
-      "t": "Import laut Entwicklerangaben"
+      "h": "7b6532014ad5",
+      "t": "Laut Herstellern"
     },
     "rev:mailcraft:compat.table.row[2].c[1]": {
       "h": "199a7e5a01cf",
       "t": "Laut MailCraft importiert die Desktop-App E-Mails, Kontakte, Kalendereinträge und Aufgaben aus einer Outlook-.pst-Datei und speichert sie auf deinem Computer. Notizen und Journaleinträge bleiben erhalten, aber es gibt noch keine Ansicht, in der du sie lesen kannst. Eine .pst-Datei kann MailCraft nicht wieder exportieren."
     },
     "rev:mailcraft:compat.table.row[3].c[0]": {
-      "h": "4a90aa5a8831",
-      "t": "Laut Entwicklerangaben"
+      "h": "7b6532014ad5",
+      "t": "Laut Herstellern"
     },
     "rev:mailcraft:compat.table.row[3].c[1]": {
       "h": "7b0306e2f263",

@@ -63,21 +63,36 @@ export const brave: AppGuide = {
         {
           app: "Chrome bookmarks",
           cells: [
-            { status: "unknown", text: "Import documented" },
+            {
+              status: "verified",
+              text: "Brave’s code imports them",
+              source:
+                "https://github.com/brave/brave-core/blob/v1.101.67/common/importer/chrome_importer_utils.cc#L134-L266",
+            },
             "**Brave says it imports Chrome bookmarks.** We didn’t test importing them.",
           ],
         },
         {
           app: "Chrome extensions",
           cells: [
-            { status: "unknown", text: "Documented, not tested" },
+            {
+              status: "partial",
+              text: "Web Store extensions only",
+              source:
+                "https://github.com/brave/brave-core/blob/v1.101.67/common/importer/chrome_importer_utils.cc#L134-L266",
+            },
             "Brave says you can install extensions from the Chrome Web Store. It also offers its own copy of uBlock Origin.",
           ],
         },
         {
           app: "Saved passwords",
           cells: [
-            { status: "unknown", text: "Export from Chrome" },
+            {
+              status: "partial",
+              text: "By file, not direct import",
+              source:
+                "https://github.com/brave/brave-core/blob/v1.101.67/common/importer/chrome_importer_utils.cc#L134-L266",
+            },
             "Google explains how to export passwords from Chrome. **Anyone who opens the file can read them, so delete it when you’re done.**",
           ],
         },

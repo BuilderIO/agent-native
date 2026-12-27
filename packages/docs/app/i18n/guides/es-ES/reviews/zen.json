@@ -161,8 +161,8 @@
       "t": "Qué puede esperar"
     },
     "rev:zen:compat.table.row[0].c[0]": {
-      "h": "6b2779a9c75a",
-      "t": "Documentado, no probado aquí"
+      "h": "ccb81b2fd66c",
+      "t": "El código de Zen los importa"
     },
     "rev:zen:compat.table.row[0].c[1]": {
       "h": "15ebbdf7650c",
@@ -177,8 +177,8 @@
       "t": "Guarde también la lista de enlaces desde la pantalla de Arc con la sesión cerrada y compruebe que puede iniciar sesión en los sitios que necesita."
     },
     "rev:zen:compat.table.row[2].c[0]": {
-      "h": "6b2779a9c75a",
-      "t": "Documentado, no probado aquí"
+      "h": "47645f0e523f",
+      "t": "Zen anuncia la importación"
     },
     "rev:zen:compat.table.row[2].c[1]": {
       "h": "26b8889c4913",

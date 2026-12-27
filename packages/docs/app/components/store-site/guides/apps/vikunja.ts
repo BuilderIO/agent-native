@@ -62,7 +62,11 @@ export const vikunja: AppGuide = {
         {
           app: "Todoist account (direct import)",
           cells: [
-            { status: "unknown", text: "Not connected here" },
+            {
+              status: "verified",
+              text: "Listed in its import guide",
+              source: "https://vikunja.io/help/import-and-export/",
+            },
             "Todoist is listed among Vikunja’s import options in its guide. No Todoist account was connected here.",
           ],
         },

@@ -161,8 +161,8 @@
       "t": "Você pode começar uma nova edição a partir de uma imagem baixada do Midjourney, mas ela **não inclui um workflow do ComfyUI para reabrir**."
     },
     "rev:comfyui:compat.table.row[1].c[0]": {
-      "h": "d168ccf21c47",
-      "t": "Documentado, não testado"
+      "h": "3920b9304ed7",
+      "t": "Documentado pelo ComfyUI"
     },
     "rev:comfyui:compat.table.row[1].c[1]": {
       "h": "68c678714451",

@@ -161,8 +161,8 @@
       "t": "Midjourney からダウンロードした画像を使って新しい編集を始められますが、**再度開ける ComfyUI ワークフローは含まれていません**。"
     },
     "rev:comfyui:compat.table.row[1].c[0]": {
-      "h": "d168ccf21c47",
-      "t": "ドキュメントで確認、未テスト"
+      "h": "3920b9304ed7",
+      "t": "ComfyUI のドキュメントに記載"
     },
     "rev:comfyui:compat.table.row[1].c[1]": {
       "h": "68c678714451",

@@ -54,7 +54,12 @@ export const clips: AppGuide = {
         {
           app: "Public Loom video (MP4 available)",
           cells: [
-            { status: "unknown", text: "Not tested" },
+            {
+              status: "verified",
+              text: "Copies the public MP4",
+              source:
+                "https://github.com/BuilderIO/agent-native/blob/main/templates/clips/actions/import-loom-recording.ts",
+            },
             "Pasting a public Loom URL copies a downloadable MP4 into your connected storage.",
           ],
         },
@@ -68,7 +73,12 @@ export const clips: AppGuide = {
         {
           app: "Public Loom transcript",
           cells: [
-            { status: "unknown", text: "Not tested" },
+            {
+              status: "verified",
+              text: "Imports public transcripts",
+              source:
+                "https://github.com/BuilderIO/agent-native/blob/main/templates/clips/actions/import-loom-recording.ts",
+            },
             "Imports a public transcript alongside the video.",
           ],
         },

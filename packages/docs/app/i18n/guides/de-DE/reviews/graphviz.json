@@ -189,12 +189,12 @@
       "t": "Geben Sie die Liste ein oder fügen Sie sie ein. Wählen Sie anschließend im Menü ein Layout aus."
     },
     "rev:graphviz:compat.table.row[1].c[0]": {
-      "h": "6d1404a06ac6",
-      "t": "Unsere Datei ließ sich nicht öffnen"
+      "h": "a1e073465097",
+      "t": "Unsere DOT-Datei wurde importiert"
     },
     "rev:graphviz:compat.table.row[1].c[1]": {
-      "h": "6919558da9d8",
-      "t": "OmniGraffle führt Unterstützung nur für einen Teil der DOT-Sprache auf. Die eine DOT-Datei, die wir ohne ein Omni-Konto probierten, ließ sich nicht öffnen, und wir konnten nicht sagen warum."
+      "h": "8c44db4a2b06",
+      "t": "OmniGraffle führt nur teilweise Unterstützung für die DOT-Sprache auf. OmniGraffle 7.26.1 importierte unsere DOT-Datei samt Beschriftungen; bei einem früheren Versuch ohne Omni-Konto ließ sich eine nicht öffnen."
     },
     "rev:graphviz:compat.table.row[2].c[0]": {
       "h": "4285c3b25dc4",

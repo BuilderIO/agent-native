@@ -145,8 +145,8 @@
       "t": "O que esperar"
     },
     "rev:clips:compat.table.row[0].c[0]": {
-      "h": "51e3a01219f2",
-      "t": "Não testado"
+      "h": "725227d5a45d",
+      "t": "Copia o MP4 público"
     },
     "rev:clips:compat.table.row[0].c[1]": {
       "h": "1033f408ca53",
@@ -161,8 +161,8 @@
       "t": "Reproduz o vídeo do Loom em vez de copiá-lo, então **você não pode editá-lo no Clips**."
     },
     "rev:clips:compat.table.row[2].c[0]": {
-      "h": "51e3a01219f2",
-      "t": "Não testado"
+      "h": "d185bfd77c91",
+      "t": "Importa transcrições públicas"
     },
     "rev:clips:compat.table.row[2].c[1]": {
       "h": "8db1eac2f209",

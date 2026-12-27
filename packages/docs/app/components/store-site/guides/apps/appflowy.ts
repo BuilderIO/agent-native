@@ -97,7 +97,11 @@ export const appflowy: AppGuide = {
         {
           app: "Whole Notion workspace",
           cells: [
-            { status: "unknown", text: "Cloud import documented" },
+            {
+              status: "verified",
+              text: "Through AppFlowy’s cloud",
+              source: "https://docs.appflowy.io/docs/guides/import-from-notion",
+            },
             "You can import a whole workspace through AppFlowy’s cloud. We haven’t tried that option.",
           ],
         },

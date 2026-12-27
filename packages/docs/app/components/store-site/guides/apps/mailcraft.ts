@@ -78,14 +78,22 @@ export const mailcraft: AppGuide = {
         {
           app: ".pst file (desktop app)",
           cells: [
-            { status: "unknown", text: "Import described by its makers" },
+            {
+              status: "verified",
+              text: "Per its makers",
+              source: "https://github.com/storytold/mailcraft#readme",
+            },
             "MailCraft says the desktop app imports mail, contacts, calendar entries and tasks from an Outlook .pst file and keeps them on your computer. Notes and journal entries are kept with no screen to read them yet, and MailCraft can’t save a .pst back out.",
           ],
         },
         {
           app: "Microsoft 365 work account (desktop app)",
           cells: [
-            { status: "unknown", text: "Described by its makers" },
+            {
+              status: "verified",
+              text: "Per its makers",
+              source: "https://github.com/storytold/mailcraft#readme",
+            },
             "You get mail, a calendar and invitations, with free/busy checks, Teams links and reply tracking. Your employer may need to allow outside apps first.",
           ],
         },

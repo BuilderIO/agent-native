@@ -145,8 +145,8 @@
       "t": "予想される動作"
     },
     "rev:clips:compat.table.row[0].c[0]": {
-      "h": "51e3a01219f2",
-      "t": "未テスト"
+      "h": "725227d5a45d",
+      "t": "公開 MP4 をコピーします"
     },
     "rev:clips:compat.table.row[0].c[1]": {
       "h": "1033f408ca53",
@@ -161,8 +161,8 @@
       "t": "動画をコピーせず Loom から再生するため、**Clips では編集できません**。"
     },
     "rev:clips:compat.table.row[2].c[0]": {
-      "h": "51e3a01219f2",
-      "t": "未テスト"
+      "h": "d185bfd77c91",
+      "t": "公開の文字起こしを取り込みます"
     },
     "rev:clips:compat.table.row[2].c[1]": {
       "h": "8db1eac2f209",

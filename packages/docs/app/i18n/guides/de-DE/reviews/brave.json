@@ -165,24 +165,24 @@
       "t": "Was Sie erwartet"
     },
     "rev:brave:compat.table.row[0].c[0]": {
-      "h": "8c53bee43430",
-      "t": "Import laut Dokumentation"
+      "h": "d32779564a3f",
+      "t": "Braves Code importiert sie"
     },
     "rev:brave:compat.table.row[0].c[1]": {
       "h": "9dd9086ef9c6",
       "t": "**Brave gibt an, dass Sie Chrome-Lesezeichen importieren können.** Wir haben den Import nicht getestet."
     },
     "rev:brave:compat.table.row[1].c[0]": {
-      "h": "d168ccf21c47",
-      "t": "Dokumentiert, nicht getestet"
+      "h": "4e27a1114fe0",
+      "t": "Nur Erweiterungen aus dem Web Store"
     },
     "rev:brave:compat.table.row[1].c[1]": {
       "h": "360acbc2d208",
       "t": "Laut Brave können Sie Erweiterungen aus dem Chrome Web Store installieren. Außerdem gibt es eine eigene Version von uBlock Origin."
     },
     "rev:brave:compat.table.row[2].c[0]": {
-      "h": "ff52fa105c22",
-      "t": "Aus Chrome exportieren"
+      "h": "ce2731d5b486",
+      "t": "Per Datei, kein Direktimport"
     },
     "rev:brave:compat.table.row[2].c[1]": {
       "h": "a38a0a81d4cf",

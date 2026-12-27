@@ -165,24 +165,24 @@
       "t": "预期情况"
     },
     "rev:brave:compat.table.row[0].c[0]": {
-      "h": "8c53bee43430",
-      "t": "文档说明支持导入"
+      "h": "d32779564a3f",
+      "t": "Brave 代码支持导入"
     },
     "rev:brave:compat.table.row[0].c[1]": {
       "h": "9dd9086ef9c6",
       "t": "**Brave 表示可以导入 Chrome 书签。**我们没有测试书签导入功能。"
     },
     "rev:brave:compat.table.row[1].c[0]": {
-      "h": "d168ccf21c47",
-      "t": "文档有说明，未测试"
+      "h": "4e27a1114fe0",
+      "t": "仅限应用商店扩展"
     },
     "rev:brave:compat.table.row[1].c[1]": {
       "h": "360acbc2d208",
       "t": "Brave 表示，您可以从 Chrome Web Store 安装扩展程序。它还提供自己的 uBlock Origin 版本。"
     },
     "rev:brave:compat.table.row[2].c[0]": {
-      "h": "ff52fa105c22",
-      "t": "从 Chrome 导出"
+      "h": "ce2731d5b486",
+      "t": "通过文件，不能直接导入"
     },
     "rev:brave:compat.table.row[2].c[1]": {
       "h": "a38a0a81d4cf",

@@ -145,16 +145,16 @@
       "t": "Los usuarios actuales del navegador conservan tal cual su buzón del navegador y sus mods. Después de guardar los borradores abiertos y salir de la edición para Mac, **Bring my mail** copia tu buzón guardado del navegador (incluidos los borradores guardados) a la edición para Mac, hasta 32 MB por buzón; las copias nativas anteriores siguen pudiendo cambiarse."
     },
     "rev:mailcraft:compat.table.row[2].c[0]": {
-      "h": "050c33dcf070",
-      "t": "Importación descrita por sus creadores"
+      "h": "7b6532014ad5",
+      "t": "Según sus creadores"
     },
     "rev:mailcraft:compat.table.row[2].c[1]": {
       "h": "199a7e5a01cf",
       "t": "MailCraft dice que la app de escritorio importa el correo, los contactos, las entradas del calendario y las tareas de un archivo .pst de Outlook, y los guarda en el ordenador. Las notas y las entradas del diario se conservan, pero todavía no hay ninguna pantalla para leerlas. MailCraft tampoco puede volver a guardar un archivo .pst."
     },
     "rev:mailcraft:compat.table.row[3].c[0]": {
-      "h": "4a90aa5a8831",
-      "t": "Descripción de sus creadores"
+      "h": "7b6532014ad5",
+      "t": "Según sus creadores"
     },
     "rev:mailcraft:compat.table.row[3].c[1]": {
       "h": "7b0306e2f263",

@@ -145,16 +145,16 @@
       "t": "Usuários existentes do navegador mantêm sua caixa de correio do navegador e seus mods como estão. Depois que você salvar os rascunhos abertos e sair da edição para Mac, **Bring my mail** copia sua caixa de correio do navegador salva (incluindo rascunhos salvos) para a edição para Mac, até 32 MB por caixa de correio; as cópias nativas anteriores continuam podendo ser trocadas."
     },
     "rev:mailcraft:compat.table.row[2].c[0]": {
-      "h": "050c33dcf070",
-      "t": "Importação descrita pelos criadores"
+      "h": "7b6532014ad5",
+      "t": "Segundo os criadores"
     },
     "rev:mailcraft:compat.table.row[2].c[1]": {
       "h": "199a7e5a01cf",
       "t": "O MailCraft diz que o aplicativo para desktop importa mensagens, contatos, eventos do calendário e tarefas de um arquivo .pst do Outlook e os mantém no computador. As notas e entradas do diário são preservadas, mas ainda não há uma tela para lê-las, e o MailCraft não pode exportar um arquivo .pst."
     },
     "rev:mailcraft:compat.table.row[3].c[0]": {
-      "h": "4a90aa5a8831",
-      "t": "Descrito pelos criadores"
+      "h": "7b6532014ad5",
+      "t": "Segundo os criadores"
     },
     "rev:mailcraft:compat.table.row[3].c[1]": {
       "h": "7b0306e2f263",

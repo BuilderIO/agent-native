@@ -84,8 +84,8 @@ export const graphviz: AppGuide = {
         {
           app: "DOT file into OmniGraffle",
           cells: [
-            { status: "unknown", text: "Our file didn’t open" },
-            "OmniGraffle lists support for only part of the DOT language. The one DOT file we tried without an Omni account wouldn’t open, and we couldn’t tell why.",
+            { status: "verified", text: "Our DOT file imported" },
+            "OmniGraffle lists support for only part of the DOT language. OmniGraffle 7.26.1 imported our DOT file with its labels; an earlier try without an Omni account wouldn’t open one.",
           ],
         },
         {

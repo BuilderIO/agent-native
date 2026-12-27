@@ -153,8 +153,8 @@
       "t": "兩款編輯器都能直接開啟相同的本機資料夾和 Git 儲存庫，不必轉換專案檔案。"
     },
     "rev:code-server:compat.table.row[1].c[0]": {
-      "h": "d168ccf21c47",
-      "t": "有文件說明，尚未測試"
+      "h": "5cbea556ec71",
+      "t": "複製的設定生效"
     },
     "rev:code-server:compat.table.row[1].c[1]": {
       "h": "97f79bbef548",

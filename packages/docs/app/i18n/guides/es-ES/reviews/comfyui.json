@@ -161,8 +161,8 @@
       "t": "Puedes empezar una nueva edición a partir de una descarga de Midjourney, pero **no incluye ningún flujo de trabajo de ComfyUI que puedas volver a abrir**."
     },
     "rev:comfyui:compat.table.row[1].c[0]": {
-      "h": "d168ccf21c47",
-      "t": "Documentado, no probado"
+      "h": "3920b9304ed7",
+      "t": "ComfyUI lo documenta"
     },
     "rev:comfyui:compat.table.row[1].c[1]": {
       "h": "68c678714451",
