@@ -1811,7 +1811,7 @@ it.each([
   ],
   [
     "tinypng",
-    "We timed TinyPNG compressing JPEGs at three sizes. That’s one job, and a speed grade needs three different jobs.",
+    "TinyPNG shrinks pictures on its own servers, so we only timed apps that work on your own computer.",
   ],
   [
     "solidworks",

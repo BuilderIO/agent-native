@@ -827,14 +827,6 @@ it("grades Squoosh and MAZANOKE with their reason, and not TinyPNG", () => {
   assert(guide);
   const { originalScores, rows, fieldwork } = guideScores(guide);
   expect(originalScores.performance).toBeNull();
-  const jpeg = fieldwork?.additionalTrials?.[0];
-  expect(jpeg?.graded).toBeFalsy();
-  expect(jpeg?.runs.map((r) => r.app)).toEqual([
-    "TinyPNG",
-    "Squoosh",
-    "MAZANOKE",
-  ]);
-  expect(jpeg?.method).toContain("25.8%");
   const app = (id: string) => rows.find((row) => row.id === id);
   expect(app("squoosh")?.performance).toBeCloseTo(75.53, 1);
   expect(app("mazanoke")?.performance).toBeCloseTo(27.65, 1);

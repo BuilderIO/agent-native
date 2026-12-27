@@ -1,9 +1,10 @@
 import type { Trial } from "../store-fieldwork";
 
-// i18n-raw-literal-disable-file: The comparison bundle translates these timing notes through walkGuideData.
+const summary =
+  "Speed measures how quickly you can use the app. It doesn't measure how fast AI answers arrive. We timed opening the app to type, opening a long saved chat and switching to another long chat. We used the same synthetic conversations on one Mac and took the middle time of three runs. Open WebUI's local server was already running when we launched Chrome. Starting the server too brought its median launch time to 5.51 seconds.";
+
 export const chatPerformance = {
-  summary:
-    "Speed measures how quickly you can use the app. It doesn't measure how fast AI answers arrive. We timed opening the app to type, opening a long saved chat and switching to another long chat. We used the same synthetic conversations on one Mac and took the middle time of three runs. Open WebUI's local server was already running when we launched Chrome. Starting the server too brought its median launch time to 5.51 seconds.",
+  summary,
   scope: "Median of three rounds per job · Mac · December 27, 2026",
   method:
     "On an M4 Mac running macOS 27.2.1 we alternated Open WebUI 0.14.3 in Chrome 161 and Jan 0.8.8 on the desktop, starting with Open WebUI. We timed launch until the composer accepted a character. From a library of 2,000 chats we opened a 600-message chat with 300 tables, then switched to another with 300 code blocks and a 512-row table. For each chat we stopped when its last line appeared.",

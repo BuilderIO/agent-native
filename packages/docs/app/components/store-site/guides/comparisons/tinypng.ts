@@ -1,4 +1,3 @@
-import { jpegTrial } from "../tinypng-jpeg";
 import { tinypngTrial } from "../tinypng-performance";
 import type { GuideData } from "./types";
 
@@ -6,7 +5,6 @@ import type { GuideData } from "./types";
 export const tinypng: GuideData = {
   slug: "tinypng",
   trial: tinypngTrial,
-  additionalTrials: [jpegTrial],
   grid: {
     apps: ["TinyPNG", "Squoosh", "MAZANOKE"],
     rows: [
