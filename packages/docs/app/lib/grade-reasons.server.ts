@@ -653,7 +653,7 @@ export const gradeReasons: Partial<
     "GenOffice Docs": {
       Performance: {
         sentence:
-          "We couldn’t reliably time GenOffice Docs on the three illustrated Word jobs in practice. In a [separate test on a 2,400-page document](https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/genoffice-writer/README.md), GenOffice Docs earned a D and LibreOffice Writer an A.",
+          "Our timing tool didn’t support GenOffice Docs for the three jobs in the illustrated Word test. In a [separate test on a 2,400-page document](https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/genoffice-writer/README.md), GenOffice Docs earned a D and LibreOffice Writer an A.",
         status: "Not graded",
       },
     },
@@ -1523,7 +1523,7 @@ export const gradeReasons: Partial<
     "GenOffice Docs": {
       Performance: {
         sentence:
-          "We couldn’t reliably time GenOffice Docs on the three illustrated Word jobs in practice. In a [separate test on a 2,400-page document](https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/genoffice-writer/README.md), GenOffice Docs earned a D and LibreOffice Writer an A.",
+          "Our timing tool didn’t support GenOffice Docs for the three jobs in the illustrated Word test. In a [separate test on a 2,400-page document](https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/genoffice-writer/README.md), GenOffice Docs earned a D and LibreOffice Writer an A.",
         status: "Not graded",
       },
     },
