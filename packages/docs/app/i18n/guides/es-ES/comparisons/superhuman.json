@@ -460,14 +460,6 @@
       "h": "5f1009f86533",
       "t": "Sin registro público"
     },
-    "gr:alternatives/superhuman:Superhuman:Performance.s": {
-      "h": "6390bc643520",
-      "t": "No hemos medido el tiempo de estas apps. Superhuman requiere un plan de pago."
-    },
-    "gr:alternatives/superhuman:Superhuman:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "No probado"
-    },
     "alt:superhuman:orig.rev.bad[2]": {
       "h": "74ab3110e383",
       "t": "**No hay una bandeja de entrada unificada para todas las cuentas.** Superhuman se conecta a varias cuentas de Gmail y Microsoft 365, pero su responsable de comunidad escribió que no tienen previsto unificarlas en una sola bandeja de entrada."
@@ -556,9 +548,45 @@
       "h": "661dff04b06f",
       "t": "Clip de Thunderbird: nuestra grabación de una carpeta inventada llamada Orders, sin mensajes reales."
     },
-    "cmp:superhuman:speed[Agent-Native Mail]": {
-      "h": "8577b4ba11c3",
-      "t": "Cronometramos la bandeja de entrada, la búsqueda y un hilo de 44 mensajes frente a Gmail en Chrome en un Mac M4 con unas 200 conversaciones. Superhuman no estaba en esta prueba."
+    "orig:superhuman:perf.summary": {
+      "h": "39e9c7873cbb",
+      "t": "Superhuman abrió la bandeja de entrada en 0.65 segundos y un mensaje en 0.71. Agent-Native Mail tardó 2.53 y 1.86 segundos. Mail fue mucho más rápido en la búsqueda. Siete búsquedas tardaron 0.64 segundos en total, frente a 2.14 en Superhuman."
+    },
+    "orig:superhuman:perf.scope": {
+      "h": "67559622f850",
+      "t": "Cinco rondas para la bandeja de entrada y tres para cada una de las demás tareas · Mac · 27 de diciembre de 2026"
+    },
+    "orig:superhuman:perf.method": {
+      "h": "c733822262d3",
+      "t": "Abrimos el mismo buzón en Chrome 159 en un Mac M4, usando la extensión oficial de Superhuman y la versión alojada de Agent-Native Mail. Alternamos cuál aplicación iba primero. Desde un enlace en una nueva pestaña con sesión iniciada, esperamos hasta poder leer diez filas de la bandeja de entrada o el asunto y la primera línea de un mensaje. Para siete búsquedas de asuntos diferentes, sumamos las esperas desde que pulsábamos Intro hasta que aparecía la fila coincidente, sin contar el tiempo de escritura ni las pausas."
+    },
+    "orig:superhuman:perf.limits": {
+      "h": "8c909c28e4e9",
+      "t": "Los tiempos incluyen los retrasos de red y del servidor. Chrome puede haber reutilizado datos en caché. Los tiempos de la bandeja de entrada de Mail variaron un 22 %, así que añadimos dos rondas para ambas aplicaciones. Mail obtuvo 50.53, justo por encima de los 50 necesarios para una C. Al excluir una ronda cada vez, Mail quedó entre 50.6 y 50.9, y Superhuman entre 85.3 y 86.0. Ninguna letra cambió."
+    },
+    "orig:superhuman:perf.evidence": {
+      "h": "376ee62811ea",
+      "t": "Cómo cronometramos ambas aplicaciones y cada ronda"
+    },
+    "cmp:superhuman:trial.scope": {
+      "h": "67559622f850",
+      "t": "Cinco rondas para la bandeja de entrada y tres para cada una de las demás tareas · Mac · 27 de diciembre de 2026"
+    },
+    "cmp:superhuman:trial.summary": {
+      "h": "39e9c7873cbb",
+      "t": "Superhuman abrió la bandeja de entrada en 0.65 segundos y un mensaje en 0.71. Agent-Native Mail tardó 2.53 y 1.86 segundos. Mail fue mucho más rápido en la búsqueda. Siete búsquedas tardaron 0.64 segundos en total, frente a 2.14 en Superhuman."
+    },
+    "cmp:superhuman:trial.method": {
+      "h": "f295aaed30b8",
+      "t": "Abrimos el mismo buzón en Chrome 159 en un Mac M4, usando la extensión oficial de Superhuman y la versión alojada de Agent-Native Mail. Alternamos cuál aplicación iba primero. Desde un enlace en una nueva pestaña con sesión iniciada, esperamos hasta poder leer diez filas de la bandeja de entrada o el asunto y la primera línea de un mensaje. Para siete búsquedas de asuntos diferentes, sumamos las esperas desde que pulsábamos Intro hasta que aparecía la fila coincidente, sin contar el tiempo de escritura ni las pausas. Los tiempos incluyen los retrasos de red y del servidor. Chrome puede haber reutilizado datos en caché. Los tiempos de la bandeja de entrada de Mail variaron un 22 %, así que añadimos dos rondas para ambas aplicaciones. Mail obtuvo 50.53, justo por encima de los 50 necesarios para una C. Al excluir una ronda cada vez, Mail quedó entre 50.6 y 50.9, y Superhuman entre 85.3 y 86.0. Ninguna letra cambió."
+    },
+    "cmp:superhuman:trial.gn[Superhuman]": {
+      "h": "0ccc21129731",
+      "t": "Superhuman abrió la bandeja de entrada y un mensaje más rápido que Agent-Native Mail."
+    },
+    "cmp:superhuman:trial.gn[Agent-Native Mail]": {
+      "h": "7470024c0515",
+      "t": "Mail completó siete búsquedas en 0.64 segundos. Superhuman tardó 2.14. La C de Mail estuvo cerca de una D, pero al excluir cualquier ronda siguió siendo una C."
     }
   }
 }

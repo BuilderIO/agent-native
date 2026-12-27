@@ -460,14 +460,6 @@
       "h": "5f1009f86533",
       "t": "Sem registro público"
     },
-    "gr:alternatives/superhuman:Superhuman:Performance.s": {
-      "h": "6390bc643520",
-      "t": "Não cronometramos esses apps. O Superhuman exige um plano pago."
-    },
-    "gr:alternatives/superhuman:Superhuman:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Não testado"
-    },
     "alt:superhuman:orig.rev.bad[2]": {
       "h": "74ab3110e383",
       "t": "**Não há uma caixa de entrada unificada entre contas.** O Superhuman se conecta a várias contas do Gmail e do Microsoft 365, mas o responsável pela comunidade escreveu que não há planos para reuni-las em uma única caixa de entrada."
@@ -556,9 +548,45 @@
       "h": "661dff04b06f",
       "t": "Clipe do Thunderbird: nossa gravação de uma pasta Orders inventada - sem mensagens reais."
     },
-    "cmp:superhuman:speed[Agent-Native Mail]": {
-      "h": "8577b4ba11c3",
-      "t": "Cronometramos a caixa de entrada, a busca e uma conversa de 44 mensagens contra o Gmail no Chrome em um Mac M4 com cerca de 200 conversas. O Superhuman não estava nesse teste."
+    "orig:superhuman:perf.summary": {
+      "h": "39e9c7873cbb",
+      "t": "O Superhuman abriu a caixa de entrada em 0.65 segundos e uma mensagem em 0.71. O Agent-Native Mail levou 2.53 e 1.86 segundos. O Mail foi muito mais rápido na busca. Sete buscas levaram 0.64 segundos no total, contra 2.14 no Superhuman."
+    },
+    "orig:superhuman:perf.scope": {
+      "h": "67559622f850",
+      "t": "Cinco rodadas para a caixa de entrada e três para cada outra tarefa · Mac · 27 de dezembro de 2026"
+    },
+    "orig:superhuman:perf.method": {
+      "h": "c733822262d3",
+      "t": "Abrimos a mesma caixa de correio no Chrome 159 em um Mac M4, usando a extensão oficial do Superhuman e a versão hospedada do Agent-Native Mail. Alternamos qual aplicativo ia primeiro. A partir de um link em uma nova guia com sessão iniciada, esperamos até conseguir ler dez linhas da caixa de entrada ou o assunto e a primeira linha de uma mensagem. Para sete buscas diferentes por assunto, somamos as esperas desde o momento em que pressionamos Enter até vermos a linha correspondente, excluindo a digitação e as pausas."
+    },
+    "orig:superhuman:perf.limits": {
+      "h": "8c909c28e4e9",
+      "t": "Os tempos incluem atrasos de rede e do servidor. O Chrome pode ter reutilizado dados em cache. Os tempos da caixa de entrada do Mail variaram 22%, então adicionamos duas rodadas para ambos os aplicativos. O Mail obteve 50.53, pouco acima dos 50 necessários para um C. Excluir uma rodada por vez resultou em 50.6 a 50.9 para o Mail e 85.3 a 86.0 para o Superhuman. Nenhuma das notas por letra mudou."
+    },
+    "orig:superhuman:perf.evidence": {
+      "h": "376ee62811ea",
+      "t": "Como cronometramos ambos os aplicativos e cada rodada"
+    },
+    "cmp:superhuman:trial.scope": {
+      "h": "67559622f850",
+      "t": "Cinco rodadas para a caixa de entrada e três para cada outra tarefa · Mac · 27 de dezembro de 2026"
+    },
+    "cmp:superhuman:trial.summary": {
+      "h": "39e9c7873cbb",
+      "t": "O Superhuman abriu a caixa de entrada em 0.65 segundos e uma mensagem em 0.71. O Agent-Native Mail levou 2.53 e 1.86 segundos. O Mail foi muito mais rápido na busca. Sete buscas levaram 0.64 segundos no total, contra 2.14 no Superhuman."
+    },
+    "cmp:superhuman:trial.method": {
+      "h": "f295aaed30b8",
+      "t": "Abrimos a mesma caixa de correio no Chrome 159 em um Mac M4, usando a extensão oficial do Superhuman e a versão hospedada do Agent-Native Mail. Alternamos qual aplicativo ia primeiro. A partir de um link em uma nova guia com sessão iniciada, esperamos até conseguir ler dez linhas da caixa de entrada ou o assunto e a primeira linha de uma mensagem. Para sete buscas diferentes por assunto, somamos as esperas desde o momento em que pressionamos Enter até vermos a linha correspondente, excluindo a digitação e as pausas. Os tempos incluem atrasos de rede e do servidor. O Chrome pode ter reutilizado dados em cache. Os tempos da caixa de entrada do Mail variaram 22%, então adicionamos duas rodadas para ambos os aplicativos. O Mail obteve 50.53, pouco acima dos 50 necessários para um C. Excluir uma rodada por vez resultou em 50.6 a 50.9 para o Mail e 85.3 a 86.0 para o Superhuman. Nenhuma das notas por letra mudou."
+    },
+    "cmp:superhuman:trial.gn[Superhuman]": {
+      "h": "0ccc21129731",
+      "t": "O Superhuman abriu a caixa de entrada e uma mensagem mais rápido que o Agent-Native Mail."
+    },
+    "cmp:superhuman:trial.gn[Agent-Native Mail]": {
+      "h": "7470024c0515",
+      "t": "O Mail concluiu sete buscas em 0.64 segundos. O Superhuman levou 2.14. O C do Mail ficou perto de um D, mas excluir qualquer rodada manteve a nota em C."
     }
   }
 }
