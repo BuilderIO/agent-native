@@ -24,14 +24,14 @@ export const superProductivity: AppGuide = {
     intro:
       "Super Productivity puts a timer and a daily plan on each task, so you can compare time planned with time spent. **Is that closer look at your day worth more effort than a simple list of deadlines?**",
     good: [
-      "**You can compare your estimate with the time you spent.** Its guide explains time tracking on each task, which helps if you bill by the hour.",
+      "**You can compare your estimate with the time you spent.** A timer on each task shows where the hours went, which helps if you bill by the hour.",
       "**You can see if the work will fit.** The planner adds up your estimates for each day, and a task without an estimate adds nothing to the total, so allow for those yourself.",
       "**Nothing costs extra.** No paid version, ads or account, and you choose each task’s reminder time; Todoist’s free plan uses one reminder setting for all timed tasks, and a separate one per task takes Pro.",
-      "**There’s an importer made for Todoist.** Its guide says projects, tasks, labels and due dates come across and most English repeating tasks keep repeating, while sections, reminders and finished tasks stay behind, so check a project or two before you cancel Todoist.",
+      "**There’s an importer made for Todoist.** Projects, tasks, labels and due dates come across and most English repeating tasks keep repeating, while sections, reminders and finished tasks stay behind, so check a project or two before you cancel Todoist.",
     ],
     bad: [
       "**The Agent-Native version keeps tasks on one computer.** To see the same list on your phone, get Super Productivity from its maker and set up syncing on each device.",
-      "**An iPhone reminder can arrive too late.** Super Productivity’s guide says you need to open the app on your phone before it picks up a reminder set on another device.",
+      "**An iPhone reminder can arrive too late.** Open the app on your phone first, or it won’t pick up a reminder set on another device.",
       "**It isn’t for shared projects.** The team feature is a test version that relies on a separate service, so stay with Todoist if you plan work with other people.",
     ],
   },
@@ -55,14 +55,14 @@ export const superProductivity: AppGuide = {
           app: "Todoist projects, tasks, labels and due dates",
           cells: [
             { status: "partial", text: "Most comes across" },
-            "Its guide says sections, reminders, **attached files, finished tasks and labels on subtasks stay behind**, priorities come across only if you choose how, and CSV files can’t be read.",
+            "Sections, reminders, **attached files, finished tasks and labels on subtasks stay behind**, priorities come across only if you choose how, and CSV files can’t be read.",
           ],
         },
         {
           app: "Repeating tasks written in English",
           cells: [
             { status: "partial", text: "Most keep repeating" },
-            "Super Productivity’s guide describes this for English repeats. We haven’t verified it with a Todoist account.",
+            "This covers English repeats. We haven’t verified it with a Todoist account.",
           ],
         },
         {
@@ -114,7 +114,7 @@ export const superProductivity: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes, that’s where it has the edge over Todoist.** The timer is built in, according to its guide, so task and hours stay in one place.",
+            "**Yes, that’s where it has the edge over Todoist.** The timer is built in, so task and hours stay in one place.",
           ],
         },
         {
@@ -136,7 +136,7 @@ export const superProductivity: AppGuide = {
         },
         {
           text: [
-            "Its guide says an iPhone picks up a reminder set on another device only after you open the app, so it can arrive too late.",
+            "An iPhone picks up a reminder set on another device only after you open the app, so it can arrive too late.",
           ],
         },
         {
@@ -198,7 +198,7 @@ export const superProductivity: AppGuide = {
     offline: "",
     repeating: "",
     import:
-      "Todoist opens CSV files and Microsoft To Do lists. Super Productivity’s guide describes how to import from Todoist.",
+      "Todoist opens CSV files and Microsoft To Do lists. Super Productivity imports from Todoist too.",
   },
   method: [
     [
