@@ -49,6 +49,8 @@ existing file delivery mechanisms.
 1. In v0.21.0, pasting text into a document or equation on the web inserts nothing. The browser only shares the clipboard during its paste event, and WordCraft tried to read it again afterwards. The editor now uses the text from the event. This is adapted from the upstream changes released in WordCraft `v0.22.0`, including [`f2361a5`](https://github.com/storytold/wordcraft/commit/f2361a522ce5da2eef6a16e329f7035935a8fd62). Drop those parts when the pin moves to `v0.22.0` or later.
 2. A paste that arrives while the page does not have focus also keeps its text. This part is local.
 3. **Paste** in the ribbon and in the right-click menu cannot read the browser's clipboard. They now say to press Cmd+V or Ctrl+V. This part is local.
-4. Adds tests for blank documents, one paste per key press, older copies, equations and the menu message.
+4. Cmd+Shift+V or Ctrl+Shift+V pastes the browser's text without formatting instead of nothing or an older copy. If formatting was copied, it still applies that formatting instead. This part is local.
+5. The framework cuts a paste after 1,048,576 characters. WordCraft now says so for 20 seconds. This part is local.
+6. Adds tests for blank documents, one paste per key press, older copies, equations, the menu message, pasting without formatting and the length warning.
 
 Formatted text from other programs still pastes as plain text on the web.
