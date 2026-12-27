@@ -357,8 +357,8 @@
       "t": "Para deshacer cambios se necesita un proyecto de Git"
     },
     "alt:claude-code:compat.table.row[0].c[2]": {
-      "h": "bf44c4610e2a",
-      "t": "OpenCode usa AGENTS.md si una carpeta contiene ambos archivos, y su modo Claude Agent omite las instrucciones de Claude Code. Al deshacer cambios, omite los archivos ignorados y los archivos nuevos de más de 2 MB."
+      "h": "9efc7f6faa15",
+      "t": "OpenCode usa AGENTS.md si una carpeta tiene ambos, y su modo Claude Agent omite las instrucciones de Claude Code. Deshacer omite los archivos ignorados y **los archivos nuevos de más de 2 MB**."
     },
     "alt:claude-code:compat.table.row[1].c[0]": {
       "h": "0ef7eb9d4f68",

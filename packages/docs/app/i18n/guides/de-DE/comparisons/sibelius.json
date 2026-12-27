@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:sibelius:lead": {
-      "h": "7ba73b941a7f",
-      "t": "Sibelius ist kostenlos, bis Ihre Partitur mehr als acht Systeme benötigt. MuseScore Studio und LilyPond haben diese Beschränkung nicht. **Wenn Sie wechseln, stehen Ihre alten Partituren, die Stimmen Ihrer Musikerinnen und Musiker und die Seitenumbrüche auf dem Spiel**."
+      "h": "497d629c3612",
+      "t": "Sibelius ist kostenlos, bis Ihre Partitur mehr als acht Notensysteme benötigt. Wenn Sie zu MuseScore Studio oder LilyPond wechseln, **lassen sich Ihre alten Partituren öffnen, und können Ihre Musiker noch mit den Seitenwechseln umgehen?**"
     },
     "alt:sibelius:overview": {
       "h": "a9d667f9ec6d",
@@ -289,8 +289,8 @@
       "t": "In Tabs verknüpfte Stimmen"
     },
     "alt:sibelius:compat.table.row[1].c[2]": {
-      "h": "156ffadce363",
-      "t": "Bei den meisten aus Sibelius exportierten Scores blieben Stimmen, Noten und Liedtexte erhalten. Bei einem fehlten einige Wörter, und drei ließen sich nur öffnen, wenn wir Warnungen ignorierten. Dabei änderten sich manche Notenlängen. Vergleichen Sie Noten, Wörter und Seitenwechsel mit einem Ausdruck."
+      "h": "ca9a554536df",
+      "t": "Die meisten aus Sibelius exportierten Partituren behielten ihre Stimmen, Noten und Liedtexte. Bei einer gingen einige Wörter verloren, und **drei ließen sich nur öffnen, wenn wir Warnungen ignorierten**; dabei änderten sich einige Notenlängen. Vergleichen Sie Noten, Wörter und Seitenwechsel mit einem Ausdruck."
     },
     "alt:sibelius:compat.table.row[2].c[0]": {
       "h": "1c0def104f41",
@@ -301,8 +301,8 @@
       "t": "Eine Datei speist alle Stimmen"
     },
     "alt:sibelius:compat.table.row[2].c[2]": {
-      "h": "05f31aa276b6",
-      "t": "Von 20 MusicXML-Partituren kam 1 richtig heraus, 15 hatten Fehler und 4 gaben keine Seite."
+      "h": "39a31b1a0cc6",
+      "t": "Von 20 MusicXML-Partituren war 1 korrekt, **15 enthielten Fehler und 4 ergaben keine Seite**."
     },
     "alt:sibelius:cred[0].text": {
       "h": "a2cb0c4b69b5",

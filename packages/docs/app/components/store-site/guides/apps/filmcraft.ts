@@ -52,7 +52,7 @@ export const filmcraft: AppGuide = {
   ],
   verdict: {
     intro:
-      "In FilmCraft your footage sits beside your cut, and Q and W trim the way they do in Premiere Pro, for free. Finding your way around is the easy part, but **what happens to the edits you’ve already started?**",
+      "Halfway through an edit is a bad time to find out that your clips have gone missing. **What happens to the projects you’ve already started** when you open them in FilmCraft, and will it read what your camera records?",
     good: [
       "**Your source and your cut stay in view.** They sit side by side above the timeline, and the ripple, roll, slip and slide tools are there too.",
       "**Your captions stay editable.** You can import an SRT file, correct the words and save them as a separate file again.",

@@ -1,20 +1,20 @@
 {
   "units": {
     "alt:tldraw:lead": {
-      "h": "2a096fd63156",
-      "t": "**O tldraw e o Excalidraw permitem começar a desenhar no navegador de graça.** A escolha depende de como você organiza os desenhos e do que quer alterar depois."
+      "h": "025064249516",
+      "t": "Um esboço rápido pode virar um projeto com várias páginas de desenhos e anotações. Se você trocar o tldraw, **pode manter os desenhos juntos e continuar editando-os?**"
     },
     "alt:tldraw:overview": {
       "h": "a6300ff9a55c",
       "t": "Mantenha várias páginas em um desenho do tldraw ou transforme um fluxograma digitado em caixas móveis no Excalidraw. O AFFiNE mantém seu desenho e suas anotações juntos em um documento."
     },
     "alt:tldraw:orig.intro": {
-      "h": "66e776ba53bc",
-      "t": "O tldraw é um quadro branco gratuito que permite manter várias páginas em um único desenho."
+      "h": "50f6878bda0a",
+      "t": "O tldraw é um quadro branco gratuito que permite **manter várias páginas em um único desenho**."
     },
     "alt:tldraw:orig.rev.intro": {
-      "h": "a4ed91fafa46",
-      "t": "**Você pode começar a desenhar antes de entrar.**"
+      "h": "835201cfcd0e",
+      "t": "Você pode **começar a desenhar antes de entrar na conta**."
     },
     "alt:tldraw:orig.rev.good[0]": {
       "h": "4b89ddd2d39c",
@@ -117,8 +117,8 @@
       "t": "tldraw sobre seu app desktop"
     },
     "alt:tldraw:app:excalidraw.intro": {
-      "h": "26353f952ea0",
-      "t": "O Excalidraw é um quadro branco gratuito para desenhar em conjunto, sem contas. Mantenha seus quadros existentes no tldraw, pois o Excalidraw não consegue abrir os arquivos dele."
+      "h": "2046a2ea3447",
+      "t": "O Excalidraw é um quadro branco gratuito para **fazer esboços em grupo sem contas**. Mantenha os quadros existentes no tldraw, porque o Excalidraw não consegue abrir os arquivos dele."
     },
     "alt:tldraw:app:excalidraw.slides[0].alt": {
       "h": "31aef7811ff5",
@@ -241,8 +241,8 @@
       "t": "Página do projeto do Excalidraw"
     },
     "alt:tldraw:app:affine.intro": {
-      "h": "a2b4e8d5928c",
-      "t": "O AFFiNE permite manter anotações e esboços juntos de graça. Alterne o mesmo documento entre uma página e um quadro branco."
+      "h": "e153fab74eff",
+      "t": "O AFFiNE permite **manter anotações e esboços juntos** gratuitamente. Alterne o mesmo documento entre uma página e um quadro branco."
     },
     "alt:tldraw:app:affine.slides[0].alt": {
       "h": "ac91f1570ec6",
@@ -349,8 +349,8 @@
       "t": "Formas perdidas"
     },
     "alt:tldraw:compat.table.row[0].c[1]": {
-      "h": "e4096ea31480",
-      "t": "Todos os 20 quadros que colamos do tldraw chegaram apenas como texto simples. Você precisará redesenhar as caixas e setas no Excalidraw."
+      "h": "6cd521271077",
+      "t": "Todos os 20 quadros que colamos do tldraw **chegaram apenas como texto simples**. Você precisará redesenhar as caixas e setas no Excalidraw."
     },
     "alt:tldraw:compat.table.row[1].c[0]": {
       "h": "44c23fb4e5a7",
@@ -359,6 +359,46 @@
     "alt:tldraw:compat.table.row[1].c[1]": {
       "h": "75d4ca238237",
       "t": "A lista de importação do AFFiNE inclui Markdown, HTML, Notion, Obsidian, Bear, OneNote, Docx e Snapshot, mas não tem uma opção para tldraw. Tentamos importar um arquivo de quadro .tldr usando a opção Markdown em um espaço de trabalho local, mas falhou com “No file selected” e nenhum documento novo foi criado."
+    },
+    "orig:tldraw:plans": {
+      "h": "50dac0b4cb0e",
+      "t": "O tldraw lista seus quadros brancos para web e desktop como **gratuitos**. A conta gratuita adiciona comentários e uma lista de quadros salvos. Desenvolvedores que usam o kit de ferramentas em um produto ativo precisam de uma licença. Verificado em dezembro de 2026."
+    },
+    "orig:tldraw:guideLink": {
+      "h": "c5fb3f25f142",
+      "t": "Compare alternativas ao tldraw"
+    },
+    "orig:tldraw:perf.summary": {
+      "h": "fa984f3323bc",
+      "t": "**É pouco provável que a velocidade decida de qual editor você vai gostar mais.** O Excalidraw abriu mapas de assentos grandes um pouco mais rápido, enquanto o tldraw foi mais rápido para mover os assentos e desfazer o movimento. Os dois receberam nota A."
+    },
+    "orig:tldraw:perf.scope": {
+      "h": "9f0bf58f3fda",
+      "t": "Mediana do total para oito mapas em três rodadas · 26 de dezembro de 2026"
+    },
+    "orig:tldraw:perf.method": {
+      "h": "e60d07e3bf4a",
+      "t": "Criamos versões locais de teste separadas do tldraw 5.7.0 e do Excalidraw 0.18.1. Executamos os dois offline no Chrome headless 159.0.8154.113, no mesmo Mac mini (M4, 10 núcleos, 16 GB de memória, macOS 26.6.2). Cada rodada incluiu oito mapas de assentos diferentes, com 3.240 assentos cada. A maior diferença foi ao mover os assentos, cerca de 72 milissegundos por mapa, em média. Antes do teste, combinamos considerar iguais as ações com diferença de até 100 milissegundos, ou 800 milissegundos ao longo de oito ações. Para cada tarefa, somamos as oito esperas e usamos o total mediano das três rodadas."
+    },
+    "orig:tldraw:perf.limits": {
+      "h": "25733268b72f",
+      "t": "Começamos a contar o tempo ao abrir o mapa, iniciar o arraste dos assentos selecionados ou pressionar Undo. Paramos quando o mapa inteiro estava no lugar e a página voltou a responder. Incluímos qualquer congelamento com mais de um segundo que começasse nos dois segundos seguintes. Uma segunda pessoa avaliando com IA conferiu as 144 imagens finais sem ver os nomes dos aplicativos nem os tempos e não encontrou erros. Esses resultados não mostram a velocidade de carregamento dos sites nem como é desenhar à mão ou trabalhar em conjunto."
+    },
+    "orig:tldraw:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "Como medimos o tempo e cada execução"
+    },
+    "orig:tldraw:perf.short[21baa1cbaa90]": {
+      "h": "c3bb856d1407",
+      "t": "Abrir mapas"
+    },
+    "orig:tldraw:perf.short[2d9dba2ae46c]": {
+      "h": "e0a96b785ba2",
+      "t": "Mover assentos"
+    },
+    "orig:tldraw:perf.short[1743c037e0b3]": {
+      "h": "f99e7d13c81a",
+      "t": "Desfazer movimentos"
     },
     "cmp:tldraw:gridIntro": {
       "h": "06d71da8d8c9",

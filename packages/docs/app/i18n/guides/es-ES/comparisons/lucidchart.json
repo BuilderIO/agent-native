@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:lucidchart:lead": {
-      "h": "dded5a4af20e",
-      "t": "Un boceto de equipo puede convertirse en un diagrama que un cliente quiera editar en Visio. **¿Hasta dónde puede llevarte un editor gratuito** sin tener que volver a dibujarlo?"
+      "h": "3d48a82eea24",
+      "t": "Su cliente quiere seguir editando un diagrama que creó en Lucidchart. **¿Puede pasarlo a un editor gratuito** sin tener que volver a dibujarlo entero?"
     },
     "alt:lucidchart:overview": {
       "h": "72f5856618fb",
@@ -21,24 +21,24 @@
       "t": "**Puedes arrastrar iconos pulidos al diagrama.** Lucidchart ofrece bibliotecas para diagramas de flujo y sistemas en la nube, y un usuario elogia sus iconos de AWS integrados. Algunas bibliotecas requieren un plan de pago."
     },
     "alt:lucidchart:orig.rev.good[1]": {
-      "h": "d684fa7529a4",
-      "t": "**Los datos pueden crear el diagrama por ti.** La guía de Lucid indica que incluso el plan gratuito puede importar una hoja de cálculo para crear un organigrama o leer la estructura de una base de datos y convertirla en tablas."
+      "h": "392b5e94b650",
+      "t": "**Los datos pueden crear el diagrama por usted.** Incluso con el plan gratuito, puede convertir una hoja de cálculo en un organigrama o importar la estructura de una base de datos como tablas."
     },
     "alt:lucidchart:orig.rev.good[2]": {
-      "h": "bcfaa9a87474",
-      "t": "**Los equipos pueden comentar un paso concreto.** La guía de Lucid describe la edición en tiempo real y los comentarios vinculados a las formas, algo útil para revisiones formales."
+      "h": "b6a136ce81da",
+      "t": "**Los equipos pueden comentar el paso exacto.** Mientras sus compañeros editan a la vez, un revisor puede fijar un comentario en la forma que necesita cambios."
     },
     "alt:lucidchart:orig.rev.bad[0]": {
       "h": "22bf4c692b9c",
       "t": "**El plan gratuito se limita a tres diagramas editables**, así que, si lo usas con regularidad, tendrás que pagar."
     },
     "alt:lucidchart:orig.rev.bad[1]": {
-      "h": "983ff7e0b82a",
-      "t": "**El historial de versiones tiene un coste adicional.** La tabla de planes de Lucid solo lo incluye a partir del plan Team."
+      "h": "26d77b19b622",
+      "t": "**El historial de versiones tiene un coste adicional.** Necesita el plan Team o uno superior."
     },
     "alt:lucidchart:orig.rev.bad[2]": {
-      "h": "739b93e11bab",
-      "t": "**Trabajar sin conexión requiere planificación.** Lucid recomienda abrir un diagrama antes de desconectarte y mantener su pestaña abierta. Sin conexión, no puedes abrir otro diagrama."
+      "h": "33c3d53fff01",
+      "t": "**Trabajar sin conexión requiere planificación.** Abra el diagrama antes de desconectarse y mantenga la pestaña abierta. No podrá abrir otro mientras esté sin conexión."
     },
     "alt:lucidchart:orig.rev.q[0].text": {
       "h": "0d2c2c42fee0",
@@ -169,12 +169,12 @@
       "t": "Hacker News, 2026"
     },
     "alt:lucidchart:app:excalidraw.rev.q[1].text": {
-      "h": "bca7e4bb8847",
-      "t": "Con Excalidraw me conformo con un diseño suficientemente bueno."
+      "h": "17507e468d6e",
+      "t": "Suelo alternar entre distintas pizarras digitales, y a menudo recurro a Excalidraw para hacer algo rápido."
     },
     "alt:lucidchart:app:excalidraw.rev.q[1].source": {
-      "h": "c129f189b2ed",
-      "t": "Hacker News, 2025"
+      "h": "cd83a769da65",
+      "t": "TidBITS Talk, 2025"
     },
     "alt:lucidchart:app:excalidraw.rev.q[2].text": {
       "h": "8e545af6db08",
@@ -537,8 +537,8 @@
       "t": "¿Se abrirán sus diagramas de Lucidchart?"
     },
     "alt:lucidchart:compat.body": {
-      "h": "bfa74c35412d",
-      "t": "**Cuente con tener que hacer algunos ajustes al cambiarse.** Con draw.io, puede probar a copiar y pegar el diagrama. Para volver, Lucidchart puede importar archivos de draw.io, pero para editarlos necesita un plan de pago. Volver con Mermaid también requiere un plan de pago, y los 11 tipos de Mermaid que aparecen en la lista de Lucidchart no incluyen carriles."
+      "h": "51f47e967583",
+      "t": "**Prevea tener que hacer algunos cambios al pasarlo.** Puede probar a pegar un diagrama en draw.io, aunque no hemos probado esa opción.\n\nLucidchart puede importar archivos de draw.io, pero necesita un plan de pago para editarlos o volver a importar diagramas Mermaid. Faltan los carriles de natación entre los 11 tipos de Mermaid que indica Lucidchart."
     },
     "alt:lucidchart:compat.evidence": {
       "h": "4ef987618562",
@@ -597,8 +597,8 @@
       "t": "Lee archivos SQL"
     },
     "alt:lucidchart:compat.table.row[2].c[2]": {
-      "h": "a2b2b2887828",
-      "t": "La exportación SQL de Lucidchart omite las relaciones, así que conserve el diagrama para volver a conectar las tablas. Abrimos 5 de 10 archivos SQL publicados de bases de datos de ejemplo aquí, eligiendo el tipo de base de datos correspondiente a cada archivo (solo apertura). Los otros cinco se detuvieron por un error de sintaxis, a menudo en instrucciones posteriores a CREATE TABLE. No probamos ninguna exportación SQL creada con Lucidchart. Compruebe también si faltan vistas. Tras importar, se omitió la vista de un archivo PostgreSQL."
+      "h": "478385f6bc91",
+      "t": "La **exportación SQL de Lucidchart omite las relaciones**, así que conserve el diagrama para volver a conectar las tablas. Abrimos 5 de los 10 archivos SQL de bases de datos de ejemplo publicados y elegimos el tipo de base de datos correspondiente a cada archivo (solo para abrirlos). Los otros cinco dieron un error de sintaxis, a menudo en instrucciones posteriores a CREATE TABLE. No probamos ninguna exportación SQL creada con Lucidchart. Compruebe también si faltan vistas. Tras la importación, se omitió la vista de un archivo PostgreSQL."
     },
     "alt:lucidchart:compat.table.row[3].c[0]": {
       "h": "b92c45a7f145",
@@ -609,8 +609,8 @@
       "t": "Sin comprobar"
     },
     "alt:lucidchart:compat.table.row[3].c[2]": {
-      "h": "84f2c1cc5113",
-      "t": "Se abrieron los 10 archivos VSDX, pero draw.io cambió los apóstrofos rectos por símbolos de prima en 2. En una prueba independiente, 0 de los 10 archivos VDX antiguos se abrieron. No probamos copiar y pegar ni JSON."
+      "h": "b07513f8abfc",
+      "t": "Los 10 archivos VSDX se abrieron, pero draw.io cambió los apóstrofos rectos por símbolos de prima en dos de ellos. En una prueba aparte, **0 de 10 archivos VDX antiguos se abrieron**. No probamos copiar y pegar ni JSON."
     },
     "orig:lucidchart:plans": {
       "h": "6983b5378e41",

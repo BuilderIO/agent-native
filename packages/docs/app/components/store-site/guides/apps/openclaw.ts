@@ -14,7 +14,7 @@ export const openclaw: AppGuide = {
     "OpenClaw’s own download can run jobs on a schedule and send the results to a chat app. The Agent-Native edition turns both features off.",
   verdict: {
     intro:
-      "OpenClaw is a free assistant that runs on your own computer, with a model you choose. If you want a report waiting every morning, think about **what happens while your laptop is asleep**.",
+      "If you want an assistant to have a report waiting every morning, think about **what happens while your laptop is asleep**. Running OpenClaw yourself also puts you in charge of model bills, permissions and which edition includes schedules.",
     good: [
       "**The full version can send updates to chat apps.** OpenClaw documents connections to WhatsApp, iMessage and Discord.",
       "**You choose where the model runs.** Models can run on your own computer or at a provider you choose.",

@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:sibelius:lead": {
-      "h": "bac526e4d145",
-      "t": "**대부분의 사용자에게 Sibelius를 대체할 무료 앱으로 MuseScore Studio를 추천합니다.** 악보에 음표를 클릭해 넣거나 연주해서 입력할 수 있고, 연주자별 파트도 전체 악보와 연결됩니다. 음악을 직접 입력하고 인쇄된 악보의 모양을 가장 중요하게 생각한다면 LilyPond가 잘 맞습니다."
+      "h": "7ba73b941a7f",
+      "t": "Sibelius는 악보에 오선이 8개 넘게 필요해지기 전까지 무료입니다. MuseScore Studio와 LilyPond에는 이런 제한이 없지만, **전환하면 기존 악보와 연주자용 파트, 페이지 넘김이 모두 영향을 받을 수 있습니다**."
     },
     "alt:sibelius:overview": {
       "h": "a9d667f9ec6d",
@@ -289,8 +289,8 @@
       "t": "탭에 연결된 파트"
     },
     "alt:sibelius:compat.table.row[1].c[2]": {
-      "h": "156ffadce363",
-      "t": "Sibelius에서 내보낸 악보 대부분은 파트, 음표, 가사가 유지되었습니다. 한 악보에서는 단어 몇 개가 빠졌고, 세 악보는 경고를 무시해야만 열렸으며 일부 음표 길이가 바뀌었습니다. 인쇄물과 비교해 음표, 가사, 페이지 넘김을 확인하세요."
+      "h": "ca9a554536df",
+      "t": "Sibelius에서 내보낸 악보 대부분은 파트와 음표, 가사가 그대로 유지됐습니다. 하나는 몇몇 단어가 사라졌고, **세 개는 경고를 무시해야만 열렸으며** 일부 음표 길이가 바뀌었습니다. 인쇄본과 대조해 음표와 가사, 페이지 넘김을 확인하세요."
     },
     "alt:sibelius:compat.table.row[2].c[0]": {
       "h": "1c0def104f41",
@@ -301,8 +301,8 @@
       "t": "파일 하나가 모든 파트를 먹입니다"
     },
     "alt:sibelius:compat.table.row[2].c[2]": {
-      "h": "05f31aa276b6",
-      "t": "MusicXML 악보 20개 중 1개가 제대로 나왔고 15개는 실수가 있었으며 4개는 페이지가 나오지 않았습니다."
+      "h": "39a31b1a0cc6",
+      "t": "MusicXML 악보 20개 가운데 1개는 제대로 열렸고, **15개에는 오류가 있었으며 4개는 페이지가 표시되지 않았습니다**."
     },
     "alt:sibelius:cred[0].text": {
       "h": "a2cb0c4b69b5",
@@ -312,9 +312,61 @@
       "h": "fe6cd8d8370b",
       "t": "Sibelius는 Avid의 상표이며, Avid는 이 안내서와 관련이 없습니다."
     },
+    "orig:sibelius:plans": {
+      "h": "917b9d8b7c60",
+      "t": "Sibelius First는 오선이 최대 8개인 악보까지 무료입니다. 더 큰 악보를 편집하려면 유료 에디션이 필요하며, 현재 가격은 Avid 공식 페이지에서 확인할 수 있습니다. 2026년 12월 확인."
+    },
+    "orig:sibelius:guideLink": {
+      "h": "dd0235db5035",
+      "t": "무료 Sibelius 대안 알아보기"
+    },
+    "orig:sibelius:slides[0].alt": {
+      "h": "188dcc5afcc9",
+      "t": "기타 두 대를 위한 악보를 열어 둔 Sibelius Ultimate 화면. Notations 도구 아래에 음표와 타브 악보가 표시되어 있습니다"
+    },
+    "orig:sibelius:slides[0].caption": {
+      "h": "7d42e899bc6f",
+      "t": "유료 Ultimate 에디션입니다. Sibelius는 Avid의 상표이며, Avid는 이 가이드와 관련이 없습니다."
+    },
+    "orig:sibelius:perf.summary": {
+      "h": "d5131903ea16",
+      "t": "**MuseScore Studio는 편집하는 동안 빠르게 반응합니다.** 긴 악보를 약 1초 만에 열었고, 곡 전체의 조를 약 3분의 1초 만에 바꿨습니다.\n\nLilyPond는 변경할 때마다 모든 페이지를 다시 계산합니다. 같은 악보에서 조를 바꾸는 데 10초 넘게 걸렸으므로, 수정 사항을 확인할 때마다 기다려야 할 수 있습니다.\n\n짧은 곡은 더 빨리 처리될 수 있지만, 시간을 재지는 않았습니다. Sibelius도 시간을 재지 않았습니다."
+    },
+    "orig:sibelius:perf.scope": {
+      "h": "03bc245795bc",
+      "t": "세 가지 작업을 각각 세 차례 실행한 중앙값 · 2026년 12월 26일"
+    },
+    "orig:sibelius:perf.method": {
+      "h": "5e039434bd14",
+      "t": "2026년 12월 26일, 같은 Linux 컴퓨터(8코어)에서 MuseScore Studio 4.7.8과 Frescobaldi 3.3.0을 사용한 LilyPond 2.24.3의 시간을 쟀습니다. 연습 실행은 시간에 포함하지 않았고, 앱을 먼저 실행하는 순서를 번갈아 가며 각 앱에서 세 차례씩 실행한 뒤 중앙값을 사용했습니다. 작업별로 앱에 0.1초를 부여하며 감점은 없고, 적어도 한 앱에서 1초 이상 걸린 작업만 집계합니다. 열기 작업은 확인 입력(Frescobaldi의 MusicXML 가져오기에서 Run, MuseScore Studio의 열기 대화상자에서 Return)부터 완성된 페이지가 화면 녹화에 처음 표시되고 2초 동안 그대로 유지될 때까지 측정합니다. 이 2초는 시간에 포함하지 않습니다. 조 바꾸기는 두 앱 모두 조 바꾸기 대화상자에서 OK를 누른 순간부터 같은 화면 기준에 도달할 때까지 측정합니다. Frescobaldi에서는 다시 작성한 뒤 추가로 누르는 Engrave도 측정 시간에 포함됩니다. MIDI 내보내기는 마지막 클릭부터 내보낸 파일의 변경이 멈출 때까지 측정합니다. 매 실행마다 완성된 페이지를 확인했고, 모든 MIDI 파일에 조가 바뀐 동일한 음표 7,680개가 들어 있는지도 확인했습니다."
+    },
+    "orig:sibelius:perf.limits": {
+      "h": "1604d52e925b",
+      "t": "Frescobaldi에서 조를 바꾸면 새 페이지가 표시되기 전에 Engrave를 한 번 더 눌러야 하며, 이 클릭도 측정 작업에 포함됩니다. 두 앱에서 처음 두 작업을 진행하는 동안 화면을 녹화해 Frescobaldi의 악보 출력이 약 6% 느려졌습니다. 이 영향을 빼도 점수는 6.1로 D입니다."
+    },
+    "orig:sibelius:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "측정 방법과 전체 실행 기록"
+    },
+    "orig:sibelius:st:musescore-opening-an-imported-score.heading": {
+      "h": "18655a7998ac",
+      "t": "파트를 인쇄하기 전에 무엇을 확인해야 하나요?"
+    },
+    "orig:sibelius:st:musescore-opening-an-imported-score.body": {
+      "h": "0dc4330a06d8",
+      "t": "**가사와 셈여림표를 확대해 확인하세요.** MuseScore Studio로 MusicXML을 가져왔을 때 이음줄과 셈여림표는 유지됐지만, “sempre”가 “pp” 위에 겹쳐 표시됐습니다. 이 악보는 이전 버전의 MuseScore에서 만든 것입니다. Sibelius에서 만든 악보는 아직 시험해 보지 않았습니다."
+    },
+    "orig:sibelius:st:musescore-opening-an-imported-score.img[0].alt": {
+      "h": "f4e97a075eba",
+      "t": "MuseScore Studio에서 본 Grosse Fuge 1페이지"
+    },
+    "orig:sibelius:st:musescore-opening-an-imported-score.img[1].alt": {
+      "h": "b09095de626c",
+      "t": "MuseScore Studio에서 겹쳐 표시된 sempre와 pp 표기"
+    },
     "cmp:sibelius:takeaway": {
-      "h": "746987e87684",
-      "t": "**교사이거나 학교 또는 지역 단체용으로 편곡하거나, 오선보가 여덟 단을 넘는 곡을 작성하면서 비용을 내고 싶지 않다면 MuseScore Studio를 선택하세요.** 새 곡을 시작하기에 가장 쉬운 방법입니다.\n\n음악을 텍스트로 입력하는 데 익숙하고, 한 파일을 여러 번 수정하며, 인쇄된 악보와 파트의 모양을 가장 중요하게 생각한다면 LilyPond와 Frescobaldi를 선택하세요. Sibelius에서 음표를 클릭해 입력하는 방식과는 실제로 작업 방식이 달라 비슷한 사용 경험을 제공하지 않습니다.\n\n옮긴 악보 대부분을 손봐야 했으므로, 기존 악보보다 새 악보에 더 잘 맞습니다.\n\n출판사, 사보가, 앙상블에서 Sibelius 파일을 요구하거나 파트가 이미 승인되어 리허설 중이라면 Sibelius를 계속 사용하세요.\n\n오래된 악보가 많다면 한동안 Sibelius를 유지하세요. 유료 에디션을 사용할 수 있을 때 각 악보를 MusicXML로 내보내고, 사용 중인 에디션에서 가능하다면 PDF도 저장하세요."
+      "h": "12f9aa221094",
+      "t": "**가르치거나 학교 또는 지역 단체를 위해 편곡하거나, 오선이 8개 넘는 곡을 쓰면서** 비용을 내고 싶지 않다면 MuseScore Studio를 선택하세요. 새 곡을 시작하는 것이 가장 쉽습니다.\n\n음악을 텍스트로 입력하고, 한 파일을 여러 번 수정하며, 인쇄 악보와 파트의 모양을 가장 중요하게 생각한다면 Frescobaldi와 LilyPond를 선택하세요. Sibelius에서 음표를 클릭해 입력하는 방식과는 완전히 다르며, 비슷한 프로그램은 아닙니다.\n\n옮긴 악보 대부분을 손봐야 했으므로 기존 악보보다 새 악보에 더 잘 맞습니다.\n\n출판사나 사보 담당자, 연주 단체에서 Sibelius 파일을 요구하거나 파트가 이미 승인되어 연습 중이라면 Sibelius를 계속 사용하세요. 두 무료 앱 모두 Sibelius 파일을 열 수 없습니다.\n\n오래된 악보가 많이 있다면 한동안 Sibelius를 유지하세요. 유료 에디션을 사용할 수 있을 때 각 악보를 MusicXML로 내보내고, 사용 중인 에디션에서 가능하다면 PDF로도 내보내세요."
     },
     "cmp:sibelius:method": {
       "h": "df1eb76655ae",
@@ -420,9 +472,9 @@
       "h": "ea528d36eca6",
       "t": "2026년 12월 26일, 같은 Linux 컴퓨터(8코어)에서 MuseScore Studio 4.7.8과 Frescobaldi 3.3.0을 사용한 LilyPond 2.24.3의 시간을 측정했습니다. 시간 측정 전 연습 실행을 했고, 두 앱을 번갈아 먼저 실행하며 각각 세 차례 측정해 중간값을 사용했습니다. 각 앱은 작업당 0.1초를 공제 없이 받으며, 두 앱 중 적어도 하나가 1초 이상 걸린 작업만 집계합니다. 열기 시간은 확인 버튼을 누른 시점(MusicXML 가져오기의 Frescobaldi Run, MuseScore Studio 열기 대화상자의 Return)부터 완성된 페이지가 처음 화면에 나타나고 2초 동안 바뀌지 않을 때까지 측정했습니다. 이 2초는 시간에 포함하지 않았습니다. 조옮김 시간은 두 앱 모두 조옮김 대화상자에서 OK를 누른 시점부터 같은 화면 상태까지 측정했습니다. Frescobaldi에서는 다시 만들기가 끝난 뒤 추가로 누르는 Engrave도 측정 시간에 포함했습니다. MIDI 내보내기는 마지막 클릭부터 내보낸 파일의 변경이 멈출 때까지 측정했습니다. 매번 완성된 페이지를 확인했고, 각 MIDI 파일에 조옮김된 음표 7,680개가 모두 들어 있는지도 확인했습니다. Frescobaldi에서 조옮김하면 새 페이지가 나타나기 전에 Engrave를 한 번 더 눌러야 하며, 이 클릭도 측정 시간에 포함했습니다. 두 앱에서 처음 두 작업을 하는 동안 화면을 녹화해 Frescobaldi의 악보 제작 속도가 약 6% 느려졌습니다. 이 영향을 제외해도 점수는 6.1로 D입니다."
     },
-    "cmp:sibelius:trial.gn[LilyPond and Frescobaldi]": {
+    "cmp:sibelius:trial.dn[LilyPond and Frescobaldi]": {
       "h": "ffb9620ccf73",
-      "t": "속도 테스트에는 LilyPond 2.24.3을 사용했습니다. 이 페이지의 MusicXML 파일 테스트에는 LilyPond 2.24.4를 사용했습니다."
+      "t": "속도 테스트에는 LilyPond 2.24.3을 사용했습니다. 이 페이지의 MusicXML 파일 확인에는 LilyPond 2.24.4를 사용했습니다."
     },
     "cmp:sibelius:qa[0][0]": {
       "h": "853f7590866f",

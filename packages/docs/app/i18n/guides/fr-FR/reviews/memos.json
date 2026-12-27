@@ -5,8 +5,8 @@
       "t": "Avis sur Memos : un fil privé peut-il remplacer Apple Notes en 2027 ?"
     },
     "rev:memos:edition": {
-      "h": "016b677d48d2",
-      "t": "Décembre 2026 · Memos 26.11.3 · N’importe quel navigateur, sur un ordinateur ou un serveur que vous gérez"
+      "h": "036707e39ca5",
+      "t": "Vérifié en décembre 2026 · Fonctionne dans un navigateur sur un ordinateur ou un serveur que vous gérez"
     },
     "rev:memos:choice": {
       "h": "5cba897d77a6",
@@ -37,8 +37,8 @@
       "t": "Fonctionnalités"
     },
     "rev:memos:tradeoff": {
-      "h": "cf22fecad911",
-      "t": "**Vous pouvez conserver une photo d’une page dans Memos.** Nous n’avons trouvé aucun scanner dans son guide.\n\nLe guide explique comment dessiner dans un croquis séparé ou sur une image, ce que nous n’avons pas essayé.\n\nApple Notes permet de scanner du papier et d’écrire directement dans une note."
+      "h": "02f753e703dc",
+      "t": "**Apple Notes convient mieux au papier et à l’écriture manuscrite.** Vous pouvez numériser une page et écrire directement dans une note. Nous n’avons trouvé aucun scanner intégré dans la documentation de Memos.\n\nMemos vous permet d’ajouter une photo et de dessiner dessus, ou de faire un croquis séparé. Nous n’avons pas essayé les outils de dessin."
     },
     "rev:memos:takeaway": {
       "h": "6f88293b0e63",
@@ -97,8 +97,8 @@
       "t": "Nous avons retiré la note de développement d’Apple Notes, car les dates des mises à jour de sécurité d’Apple correspondent aux versions de macOS et n’indiquent pas quand Notes a changé."
     },
     "rev:memos:method[2][0]": {
-      "h": "8e939fdd8600",
-      "t": "Pour Memos, nous avons consulté sa documentation, son code publié et les avis des utilisateurs. Nous avons essayé d’importer des fichiers dans Apple Notes et créé une liste de contrôle d’exemple sur un Mac. Nous avons aussi utilisé "
+      "h": "4ffd84393340",
+      "t": "Pour Memos 26.11.3, nous avons consulté sa documentation, son code publié et les avis des utilisateurs. Nous avons essayé d’importer des fichiers dans Apple Notes et créé une liste de vérification sur un Mac. Nous avons également utilisé "
     },
     "rev:memos:method[2][1]": {
       "h": "6446d3df08f0",
@@ -125,8 +125,8 @@
       "t": "Ce que vous transférez"
     },
     "rev:memos:compat.table.takeaway": {
-      "h": "66a60ae4dc0a",
-      "t": "Commencez par de nouvelles notes courtes et gardez vos archives Apple Notes à leur place."
+      "h": "75633ba39c0a",
+      "t": "**Commencez par de nouvelles notes.** Gardez votre archive Apple Notes là où elle se trouve."
     },
     "rev:memos:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -141,8 +141,8 @@
       "t": "Ne les ouvre pas"
     },
     "rev:memos:compat.table.row[0].c[1]": {
-      "h": "63b5134f401b",
-      "t": "La page d’import de Memos n’accepte qu’un fichier ZIP exporté par Memos. Nous avons essayé 10 notes Markdown publiées depuis Apple Notes sur Linux, et Memos les a toutes refusées en indiquant qu’il ne s’agissait pas de fichiers ZIP. Vous pouvez plutôt copier une note à la fois dans l’éditeur : le texte est bien enregistré."
+      "h": "a60323480796",
+      "t": "**Collez le texte une note à la fois.** L’importateur attend un fichier ZIP Memos. Il a donc refusé les dix fichiers Markdown Apple Notes sous Linux."
     },
     "rev:memos:compat.table.row[1].c[0]": {
       "h": "ead77453ad19",
@@ -277,8 +277,8 @@
       "t": "Memos peut-il numériser des documents ou prendre en charge l’écriture manuscrite ?"
     },
     "rev:memos:qa[4][1]": {
-      "h": "9e2fc8e239f8",
-      "t": "Vous pouvez dessiner un croquis, annoter une image ou joindre une photo d’une page. Nous n’avons pas essayé les outils de dessin et n’avons trouvé aucune fonction de numérisation dans le guide de Memos. Apple Notes propose les deux."
+      "h": "81d0f7d68cce",
+      "t": "Vous pouvez joindre une photo, y ajouter des annotations ou faire un croquis séparé. Nous n’avons pas essayé de dessiner dans Memos. Pour numériser et écrire à la main directement dans une note, utilisez Apple Notes."
     },
     "rev:memos:qa[4][2]": {
       "h": "cb356457f310",
@@ -301,12 +301,12 @@
       "t": "Dans Memos, vous dessinez dans un croquis séparé ou sur une image, pas directement dans la note. Nous ne l’avons pas essayé."
     },
     "rev:memos:note:import-folder": {
-      "h": "c23212c94798",
-      "t": "Le guide d’Apple indique que Notes peut importer un dossier entier de fichiers Markdown. Memos explique comment restaurer ses propres sauvegardes."
+      "h": "5756fdf9e208",
+      "t": "Apple Notes peut importer un dossier de fichiers Markdown. L’importateur de Memos attend son propre format de sauvegarde."
     },
     "rev:memos:note:save-all": {
-      "h": "18ca42448518",
-      "t": "Le guide d’Apple décrit l’exportation des notes une par une. Le format d’exportation de Memos utilise des fichiers Markdown pour les notes et des fichiers séparés pour les pièces jointes."
+      "h": "dbdc06133ed5",
+      "t": "Apple explique comment exporter une note à la fois. Une exportation Memos enregistre les notes sous forme de fichiers Markdown, avec les pièces jointes dans des fichiers séparés."
     },
     "rev:memos:note:record-audio": {
       "h": "c3970f9a0c51",

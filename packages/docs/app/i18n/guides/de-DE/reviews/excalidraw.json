@@ -8,10 +8,6 @@
       "h": "d90c24e07460",
       "t": "23. Dezember 2026 · Kostenloser Web-Editor von Excalidraw"
     },
-    "rev:excalidraw:intro": {
-      "h": "32f5c95f5fcb",
-      "t": "Excalidraw verwandelt ein einfaches Mermaid-Flussdiagramm in Kästchen und Pfeile, die Ihr Team neu anordnen kann. Das ist praktisch, um gemeinsam einen Plan zu erarbeiten. Miro bietet mehr Werkzeuge, um daraus ein Aufgaben-Board zu machen."
-    },
     "rev:excalidraw:choice": {
       "h": "98354e5b0874",
       "t": "Eine kostenlose, quelloffene Miro-Alternative mit handgezeichnetem Look"
@@ -45,8 +41,8 @@
       "t": "Die Formbibliotheken von Excalidraw bieten Ihnen einen Ausgangspunkt für eine Skizze. **Miro bietet mehr Vorlagen, Aufgaben-Boards und Präsentationsfolien**, sodass ein Team mehr vom Projekt auf demselben Board bearbeiten kann."
     },
     "rev:excalidraw:takeaway": {
-      "h": "eacbddc0112a",
-      "t": "**Wählen Sie Excalidraw, um gemeinsam mit einer kleinen Gruppe einen Plan auszuarbeiten.** Gäste können über einen Link ohne Konto an einer kostenlosen Sitzung teilnehmen.\n\nSie können die Schritte verschieben, wenn sich der Plan ändert. **Behalten Sie Miro für Workshops mit Abstimmungen und Timer** oder wenn das Team zu einem Board mit vielen Aufgaben und Dokumenten zurückkehren muss."
+      "h": "f7988014de0e",
+      "t": "**Wählen Sie Excalidraw, um mit einer kleinen Gruppe einen Plan auszuarbeiten.** Gäste können über einen Link ohne Konto an einer kostenlosen Sitzung teilnehmen.\n\nSie können die Schritte verschieben, wenn sich der Plan ändert.\n\n**Nutzen Sie Miro weiterhin für Workshops mit Abstimmungen und Timer** oder wenn das Team zu einem Board voller Aufgaben und Dokumente zurückkehren muss."
     },
     "rev:excalidraw:feedback": {
       "h": "cc2e19c7e31c",
@@ -57,8 +53,8 @@
       "t": "Excalidraw ist ein kostenloses Whiteboard mit handgezeichnetem Look. Es verwandelt ein kurzes Flussdiagramm in verschiebbare Kästchen. Miro bietet in kostenpflichtigen Tarifen Abstimmungen und einen Timer für Workshops."
     },
     "rev:excalidraw:v.intro": {
-      "h": "3c1cd64b4a5e",
-      "t": "Excalidraw ist ein gemeinsames Whiteboard für schnelle Skizzen. Ein Team braucht **einen einfachen Zugang für die heutigen Gäste** und die Möglichkeit, nächste Woche wieder dieselbe Zeichnung zu öffnen."
+      "h": "d0e152876e35",
+      "t": "Excalidraw bietet Ihren Gästen ein gemeinsames Whiteboard zum Skizzieren. Wenn das Meeting vorbei ist, **wie halten Sie die Zeichnung für nächste Woche bearbeitbar**?"
     },
     "rev:excalidraw:v.good[0]": {
       "h": "4b5cfbc59391",
@@ -124,6 +120,10 @@
       "h": "874b2fe02e1e",
       "t": "Kann ein Teammitglied Ihre Excalidraw-Zeichnung weiterbearbeiten?"
     },
+    "rev:excalidraw:compat.body": {
+      "h": "5dead870ab91",
+      "t": "**Senden Sie die Zeichnungsdatei, wenn ein Teammitglied Änderungen vornehmen muss.** Wir haben nicht geprüft, ob sich ein exportiertes Bild zum Bearbeiten wieder öffnen lässt."
+    },
     "rev:excalidraw:compat.evidence": {
       "h": "e7f9699633a3",
       "t": "Welche Exporte die einzelnen Excalidraw-Tarife bieten"
@@ -131,10 +131,6 @@
     "rev:excalidraw:compat.table.rowLabel": {
       "h": "910d55dffc5e",
       "t": "Was Sie mitbringen"
-    },
-    "rev:excalidraw:compat.table.takeaway": {
-      "h": "73a7c2876a90",
-      "t": "Senden Sie die Zeichnungsdatei selbst, denn wir haben nicht geprüft, ob sich ein exportiertes Bild zum Bearbeiten wieder öffnen lässt."
     },
     "rev:excalidraw:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -165,8 +161,8 @@
       "t": "Quelldaten wurden nicht aktualisiert"
     },
     "rev:excalidraw:compat.table.row[2].c[1]": {
-      "h": "864bd7df0ba8",
-      "t": "Halten Sie den Mermaid-Text separat auf dem neuesten Stand. Als wir eine Beschriftung bearbeiteten, nachdem wir ein Diagramm mit der Excalidraw-Bibliothek umgewandelt hatten, blieb der Quelltext unverändert."
+      "h": "72623eb4290e",
+      "t": "**Halten Sie den Mermaid-Text separat aktuell**. Als wir nach der Umwandlung eines Diagramms mit der Excalidraw-Bibliothek eine Beschriftung bearbeitet haben, blieb der Quelltext unverändert."
     },
     "rev:excalidraw:story:join-without-signing-up.heading": {
       "h": "2a1e77ec09d9",
@@ -181,8 +177,8 @@
       "t": "Wir haben nicht geprüft, ob Gäste später zurückkehren und dieselbe Zeichnung bearbeiten können. Miro bietet die Bearbeitung durch Besucher ab Starter an. Mit den kostenpflichtigen Workshop-Funktionen müssen Sie die Zeit nicht selbst im Blick behalten und Stimmen nicht von Hand zählen."
     },
     "rev:excalidraw:story:join-without-signing-up.b[2].t[0]": {
-      "h": "0b37c3a8a024",
-      "t": "Excalidraw dokumentiert eine Ende-zu-Ende-Verschlüsselung für gemeinsame Sitzungen. Wir haben die Dokumentation und den Code geprüft, ohne selbst eine gemeinsame Sitzung zu starten."
+      "h": "c18b1a3c581f",
+      "t": "Excalidraw gibt an, dass gemeinsame Sitzungen Ende-zu-Ende verschlüsselt sind. Wir haben selbst keine gemeinsame Sitzung ausprobiert."
     },
     "rev:excalidraw:story:join-without-signing-up.b[3].t[0]": {
       "h": "e276c44e1888",
@@ -405,12 +401,12 @@
       "t": "Hacker News, 2023"
     },
     "rev:excalidraw:rep:fb[1].q[1].text": {
-      "h": "bca7e4bb8847",
-      "t": "Mit Excalidraw bin ich mit einem ausreichend guten Design zufrieden."
+      "h": "17507e468d6e",
+      "t": "Ich wechsle oft zwischen verschiedenen digitalen Boards und greife bei Excalidraw häufig schnell zur Hand."
     },
     "rev:excalidraw:rep:fb[1].q[1].source": {
-      "h": "c129f189b2ed",
-      "t": "Hacker News, 2025"
+      "h": "cd83a769da65",
+      "t": "TidBITS Talk, 2025"
     },
     "rev:excalidraw:rep:fb[1].q[2].text": {
       "h": "0cf117bb5964",

@@ -353,8 +353,8 @@
       "t": "Celdas extra en riesgo"
     },
     "alt:typora:compat.table.row[0].c[2]": {
-      "h": "a94666a5e730",
-      "t": "Elige Archivo y luego Abrir carpeta. Los temas de Typora no llegarán. En Linux, la vista con formato ocultó celdas extra de tabla y las borró al guardar; la vista de código fuente las conservó intactas."
+      "h": "37ac381aebae",
+      "t": "Seleccione «File» y luego «Open Folder». Los temas de Typora no se conservarán. En Linux, la vista con formato ocultaba celdas adicionales de las tablas y **las borraba al guardar; la vista de código fuente las conservaba intactas**."
     },
     "alt:typora:compat.table.row[1].c[0]": {
       "h": "73891669dc3d",
@@ -365,8 +365,8 @@
       "t": "Algunas tablas se ven como código"
     },
     "alt:typora:compat.table.row[1].c[2]": {
-      "h": "f86a07f3ecce",
-      "t": "En Linux, cambiar un encabezado dejó el resto del archivo intacto. Prueba un capítulo con imágenes y tablas antes de cambiarte."
+      "h": "b18d7fec5123",
+      "t": "En Linux, cambiar un encabezado no afectó al resto del archivo. **Pruebe con un capítulo que incluya imágenes y tablas antes de cambiarse**."
     },
     "orig:typora:plans": {
       "h": "fd15f2ce8c29",
