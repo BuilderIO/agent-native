@@ -334,7 +334,9 @@ it("shows the Mac grades for Typora and Zettlr, and the Linux grades on the Mark
   const alternativesRows = guideScores(guide).rows;
   expect(performance(alternativesRows, "Zettlr")).toBeCloseTo(90.39, 1);
   expect(letter(alternativesRows, "Zettlr")).toBe("A");
-  expect(performance(alternativesRows, "MarkText")).toBeNull();
+  // oracle-change: The Typora guide now links to MarkText’s Linux test against Zettlr.
+  expect(performance(alternativesRows, "MarkText")).toBeCloseTo(48.42, 2);
+  expect(letter(alternativesRows, "MarkText")).toBe("D");
   const zettlrReview = reviews.find(({ id }) => id === "zettlr");
   assert.isDefined(zettlrReview);
   const zettlrRows = guideScores(guide, zettlrReview).rows;
