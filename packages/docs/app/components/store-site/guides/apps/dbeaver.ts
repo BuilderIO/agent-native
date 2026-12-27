@@ -247,6 +247,60 @@ export const dbeaver: AppGuide = {
       ],
     },
   },
+  notes: {
+    "browse-tables":
+      "Both let you sort and filter without writing SQL. In DataGrip, use the arrows in the header to sort and a cell’s Filter by menu to search the whole table. The header filter searches only loaded rows, which meant 500 in our example.",
+    completion:
+      "DataGrip and DBeaver both suggest tables, columns and keywords.",
+    "pending-edits":
+      "Both let you inspect the SQL behind a cell edit before saving it.",
+    "manual-commit":
+      "DataGrip and DBeaver both have a manual mode that keeps changes open until you commit them or roll them back.",
+    "protect-production":
+      "DataGrip and DBeaver both can make a connection read-only. DBeaver can also ask before each change.",
+    "common-databases":
+      "DataGrip and DBeaver both connect to all six. DBeaver does it for free.",
+    "import-csv": "DataGrip and DBeaver both load a CSV into a table.",
+    "export-text":
+      "DataGrip and DBeaver both export a table or a query result.",
+    "safe-rename":
+      "DataGrip shows you where the old name appears before updating those references. Renaming an alias throughout a saved script is still an open request for DBeaver.",
+    "join-completion":
+      "DataGrip and DBeaver both can write the matching columns of a join from the links between your tables.",
+    diagrams:
+      "DataGrip and DBeaver both draw your tables and the links between them, and both can export the picture.",
+    "query-plans":
+      "DataGrip and DBeaver both show a tree with costs, and DataGrip can draw a diagram too. Free DBeaver leaves out plans for some databases, including SQL Server and ClickHouse.",
+    "compare-data":
+      "Comparing whole tables needs DBeaver Enterprise or Ultimate. For free DBeaver, the Compare results mod covers two open results, using only the rows already loaded.",
+    "compare-structure":
+      "DataGrip and DBeaver both list the differences. DataGrip also writes the script that makes them match, which DBeaver keeps for Enterprise and Ultimate.",
+    "result-charts":
+      "DBeaver’s charts for query results start with its paid Lite edition.",
+    "export-excel":
+      "DataGrip and DBeaver both save a table or a query result as an Excel file, and DBeaver does it for free.",
+    "copy-tables":
+      "DataGrip and DBeaver both can copy between two connections.",
+    ssh: "DataGrip and DBeaver both reach a private database through an SSH tunnel.",
+    backups:
+      "DataGrip covers PostgreSQL and MySQL, using their own backup tools. DBeaver has its own list of supported databases.",
+    git: "Free DBeaver needs an extension for Git. DataGrip has it built in.",
+    "visual-query-builder":
+      "It’s a long-standing request for DataGrip. DBeaver has one in Lite and higher editions.",
+    plugins:
+      "DataGrip and DBeaver both accept plug-ins. DBeaver’s come from the Eclipse world.",
+    "scheduled-tasks":
+      "DataGrip has no built-in scheduler for a query. DBeaver keeps its scheduler for Enterprise and Ultimate.",
+    "ai-chat":
+      "DataGrip’s assistant is a plug-in that needs a JetBrains AI plan, your own AI key or a model on your computer. Free DBeaver’s chat works with OpenAI, GitHub Copilot, or a model on your computer through Ollama.",
+    "coding-agents":
+      "DataGrip can let an agent such as Claude Code work through it. Free DBeaver does it through DataDam, an online service you sign in to. Doing it on your own computer is a paid feature.",
+    mongodb: "DBeaver connects to MongoDB in Lite and higher editions.",
+    "less-common-databases":
+      "DataGrip connects to both with basic support. Free DBeaver lists both.",
+    "postgres-debugger":
+      "DataGrip has no PostgreSQL debugger. Free DBeaver needs an extension, and your server needs one too.",
+  },
   stories: [],
   questions: [
     [
