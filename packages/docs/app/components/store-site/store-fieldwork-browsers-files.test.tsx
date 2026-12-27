@@ -229,7 +229,8 @@ it("grades local video editing on the Mac and keeps Linux downloads separate", (
     [];
   expect(recordings).toHaveLength(2);
   const [recording, local] = recordings;
-  assert(recording && local);
+  assert.isDefined(recording);
+  assert.isDefined(local);
   const apps = ["Loom", "Agent-Native Clips"];
   const hosted = speedScores(apps, recording);
   expect(hosted[0]?.score).toBeCloseTo(97.54745, 4);
