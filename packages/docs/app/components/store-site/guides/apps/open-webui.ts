@@ -195,7 +195,27 @@ export const openWebui: AppGuide = {
         },
         {
           text: [
-            "In the full version you can attach a file and ask questions about it, or keep documents you use often together in a reusable collection and search across them.",
+            "In the full version you can attach a file and ask questions about it, or keep documents you use often together in a reusable collection and search across them. In our test, a telescope picture attached above the prompt received a gallery label and a table. The Data Controls screen also lists Import Chats and a file manager for uploaded files.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "Picture attached",
+              detail: "above the prompt",
+              src: "/store-preview/guides/open-webui/open-webui-photo.webp",
+              alt: "Open WebUI chat with a James Webb telescope picture attached above the prompt and the model's gallery label answer below",
+              width: 2880,
+              height: 1800,
+            },
+            {
+              label: "Data Controls",
+              detail: "import and files",
+              src: "/store-preview/guides/open-webui/open-webui-import.webp",
+              alt: "Open WebUI Settings Data Controls screen with Import Chats and Manage Files rows and a Successfully imported 3 chats message",
+              width: 2880,
+              height: 1800,
+            },
           ],
         },
         {
