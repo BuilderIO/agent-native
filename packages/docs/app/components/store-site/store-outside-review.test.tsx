@@ -197,3 +197,41 @@ it("lets a review bring its own table before its guide is out", () => {
   expect(outsideApp(outside.name)).toBe(outside);
   expect(guideScores(guide)).toEqual(before);
 });
+
+it("links StackEdit’s speed grade to its own test without changing the alternatives", async () => {
+  const review = reviewFor("stackedit");
+  assert.isDefined(review);
+  const { score, trials, separateSpeedNotice } = reviewReport(review);
+  expect(score.performance).toBeCloseTo(20.2418, 3);
+  expect(score.performanceHref).toBe("/apps/reviews/stackedit/#performance");
+  expect(trials.map((trial) => trial.runs.map((run) => run.app))).toEqual([
+    ["StackEdit", "Zettlr"],
+  ]);
+  expect(separateSpeedNotice).toContain("separate tests");
+  const html = render(review);
+  const grade = html
+    .split('href="/apps/reviews/stackedit/#performance"')[1]
+    ?.split("</a>")[0];
+  expect(grade).toContain("StackEdit Performance");
+  expect(grade).toContain(">D<");
+  expect(html).toContain("stackedit-zettlr/README.md");
+  expect(html).toContain('id="performance"');
+  expect(html).toContain("5,881");
+  expect(html).toContain("294 tables");
+  expect(html).not.toContain("couldn’t time every job fairly");
+  for (const slug of ["typora", "notion"]) {
+    const page = await loader({
+      params: { slug, locale: undefined },
+      request: new Request(siteUrl + "/apps/alternatives/" + slug + "/"),
+    });
+    if (!("title" in page)) throw new Error("Expected a comparison");
+    const comparison = renderToStaticMarkup(
+      <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+        <MemoryRouter>
+          <StoreAlternatives page={page} />
+        </MemoryRouter>
+      </AgentNativeI18nProvider>,
+    );
+    expect(comparison).not.toContain("StackEdit");
+  }
+});
