@@ -239,6 +239,13 @@ const clips: Record<string, AppClip> = {
   marimo: marimoGarden,
   pixelorama: pixeloramaHeart,
   cadcraft: cadcraftPlan,
+  "chrome-devtools": {
+    src: "/store-preview/apps/chrome-devtools-clip.mp4?v=86b65fd9a3",
+    poster: "/store-preview/apps/chrome-devtools-clip.webp?v=9a7c225098",
+    width: 1280,
+    height: 800,
+    alt: "An invented Lumen Desk pricing page beside Chrome DevTools Elements and Styles panels. Hovering section#cards.row highlights the flex gap overlay while the card spacing animates wider and back, and element.style updates in sync.",
+  },
 };
 
 export function appClip(app: Pick<App, "id">): AppClip | undefined {
