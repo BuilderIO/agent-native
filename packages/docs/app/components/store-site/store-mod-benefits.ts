@@ -1054,11 +1054,10 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "**Scroll two versions of a document together in split view**, so the matching places stay lined up as you read.",
     points: [
-      "Both sides move together instead of you scrolling each one back to the same spot.",
       "Scrolling is proportional, so halfway down a long page moves the other side halfway down its page too.",
     ],
     howTo:
-      "Open the two versions in split view with Link scrolling on, then scroll either side.",
+      "Open two pages in split view, choose Link scrolling to pair them, then scroll either side.",
   },
   "zen-smart-history": {
     intro: "**Find a past visit again without opening the full history list**.",
@@ -1423,16 +1422,15 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "With the Store copy of Lapce active, open Review changes from the menu bar, choose a Git project, and mark each change as reviewed.",
   },
   "openpencil-merge-shades": {
-    intro:
-      "**Turn near-matching shades in your selection into one consistent color**. Each group takes its most used shade, so icons and shapes stop drifting apart by a few values.",
+    intro: "Give a set of icons or cards **consistent colors in one edit**.",
     points: [
-      "You select a set of shapes and their near-matching solid fills and strokes become one shade: the most used one in each group.",
-      "You can include the colors inside a selected frame, so you unify a whole icon set at once.",
-      "One Undo brings back every original shade if a subtle difference was intentional.",
-      "Locked layers, gradients, shared styles and variable colors stay untouched, and only shades at matching opacity are grouped.",
+      "OpenPencil groups similar solid fills and strokes by opacity. The most common shade in each group wins, with ties decided by hex value.",
+      "Selecting a frame includes the shapes inside it.",
+      "Locked layers, gradients, shared styles and colors linked to variables stay unchanged.",
+      "If a card blends into its background, one Undo restores all the original shades.",
     ],
     howTo:
-      "Select layers or a frame and choose Edit → Merge shades. Check the edges of cards and panels after merging. A pale background can turn the same color as the cards on top of it.",
+      "Select layers or a frame and choose Edit → Merge shades. Check that the edges of cards and panels still stand out.",
   },
   "openpencil-remap-fonts": {
     intro:
@@ -1517,13 +1515,12 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "**Keep chat beside your code in a compact dark layout**, and browse agent sessions in their own Agents window. Switch between the two with one shortcut.",
     points: [
-      "Selected code attaches to chat without leaving the editor.",
       "Turning the look off in Settings restores the standard look and settings without a rebuild.",
       "Before Start Over or an edit to an earlier message sends files back, you see which files would change and which also hold changes the agent did not make, and unsaved text in another window cannot be checked, so save it first.",
       "The compact look applies in dark themes, and in light themes you get the standard look and shortcuts instead.",
     ],
     howTo:
-      "Press Command-I to open chat and Command-L to attach selected code. Press Command-E to switch to the Agents window, and use Agents Window in the title bar to go back.",
+      "Press Command-I to open chat, Command-L to attach selected code, and Command-E (or Agents Window in the title bar) to switch between the editor and Agents windows.",
   },
   "vscode-code-move": {
     intro:

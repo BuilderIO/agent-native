@@ -258,7 +258,7 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
       "Merge shades cleans up small color differences across solid fills and outlines in one edit.",
     heading: "Keep a disabled icon faint", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "Most of your toolbar icons use #404040, but a few use #414141. Merge the two shades to make the toolbar consistent. A disabled icon at 50% opacity keeps its lighter appearance.",
+      "If eight icons use #404040 and two use #414141, all at full opacity, the whole set becomes #404040. A disabled icon with a 50% opaque fill stays in a separate group.",
   },
   "openpencil-preview-breakpoints": {
     intro:
@@ -339,7 +339,7 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
       "Turn a slide deck into A4 handouts with lined space for notes beside each slide.",
     heading: "Plan the print run for a workshop", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "A ten-slide deck produces four handout pages. The first nine slides fill three pages, and slide ten gets the same eight lines for notes on the last page. For twelve attendees, plan on 48 single-sided sheets or 24 if you print on both sides.",
+      "A ten-slide deck produces four handout pages. For twelve attendees, plan on 48 single-sided sheets or 24 if you print on both sides.",
   },
 };
 

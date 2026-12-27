@@ -47,10 +47,11 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "You can work without an account, but editing together in real time requires a paid plan. Your diagrams stay in this Agent-Native Desktop profile, so export a copy before switching computers.",
   ],
   zen: [
-    "Keep each project’s tabs in its own Firefox-based workspace. **Put a reference beside your draft in Split View, with up to four pages in one window**, or peek at a link in Glance without losing your place.",
-    "Zen offers to install the full uBlock Origin during setup, preselected when available. Each workspace can have its own container, so work and personal sign-ins stay apart while the spaces share your history and extensions.",
-    "Zen uses Firefox add-ons instead of Chrome extensions. There’s no Zen phone app, though Firefox on your phone can share bookmarks, passwords and history through the same Mozilla account.",
-    "Protected streaming sites had trouble playing video in Zen. Newer versions include a fix, which we haven’t tested.",
+    "You can **keep work and personal sign-ins separate** by giving each Zen workspace its own container. Your history and extensions are still shared.",
+    "Split View fits up to four pages in one window. For comparing two drafts on a laptop, start with just those two.",
+    "Zen uses Firefox add-ons instead of Chrome extensions. Setup offers the full uBlock Origin, preselected when available.",
+    "There’s no Zen phone app. Firefox on your phone can sync bookmarks, passwords and history through the same Mozilla account.",
+    "Zen says the release we reviewed couldn’t play protected video. We haven’t tried the fix in newer versions.",
   ],
   dbeaver: [
     "You can **work with PostgreSQL, MySQL and SQLite in one window**. DBeaver shows the results below your SQL, so you can change a filter and see which rows still match.",
@@ -172,9 +173,9 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "Keep a copy of your DOT text. Fix any error before reloading or you can lose your latest changes without warning.",
   ],
   materialcraft: [
-    "**Build repeating textures for 3D models** by connecting pattern blocks and adjusting them with sliders.",
-    "For a stone wall, try smaller stones and watch the pattern update across the model. Once the scale looks right, render the images or share the project so someone else can adjust it.",
-    "Anyone can open the project in a browser without an account. The version here can’t export an SBSAR file for use in other apps.",
+    "You can **change every tile at once** without repainting the whole wall. In a glazed tile pattern, one block sets the color and another softens the edges.",
+    "Send the MaterialCraft project if a teammate needs to adjust the pattern. They can open it in a browser without an account.",
+    "For Substance 3D Painter, send the finished texture images. MaterialCraft can’t export an SBSAR file with editable sliders.",
   ],
   mermaid: [
     "With Mermaid Live Editor, you can **revise a flowchart without moving boxes by hand**. Add a path for urgent tickets to a support workflow and the editor makes room for it.",
@@ -349,6 +350,16 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
 };
 
 export const appHighlights: Partial<Record<string, readonly string[]>> = {
+  zen: [
+    "Group pinned tabs into sidebar folders",
+    "Preview a link in Glance without leaving the page",
+    "Send a site to a workspace you choose",
+  ],
+  materialcraft: [
+    "Start with a pattern from the library",
+    "Rotate the 3D model beside the flat texture",
+    "Label groups of blocks with frames and comments",
+  ],
   dbeaver: [
     "Follow links between tables to see which columns to join",
     "Get table and column suggestions as you type",
