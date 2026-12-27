@@ -48,9 +48,9 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
     overview:
       "Make layered posters and covers on a zoomable canvas on an Apple silicon Mac with macOS 26 or later. Recent files can appear in other copies of Compositor.",
     features: [
-      "Compose images in layers",
-      "Zoom in for detail work",
-      "Keep the whole canvas in view with the built-in Navigator",
+      "Hide part of a layer with a mask",
+      "Zoom in close and find your place with the Navigator",
+      "Export a PNG to share",
     ],
   },
   helio: {

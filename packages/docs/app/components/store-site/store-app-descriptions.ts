@@ -114,10 +114,10 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "The sample runs without an AI model, but generating pictures from text requires your own model files. ComfyUI Desktop on a Mac requires Apple silicon and at least 8 GB of memory.",
   ],
   compositor: [
-    "Compositor builds **posters, covers and layered graphics** on a Mac.",
+    "Compositor **keeps the canvas uncluttered**, with a toolbar and layers that Photoshop users will find easily. Select a headline and its size and alignment appear above the picture.",
     "For a concert series, put the band photo, venue and date on separate layers. Save the Compositor project so you can swap in next week’s photo and change the date without rebuilding the poster.",
     "You’ll need a Mac with Apple silicon running macOS Tahoe or later. Recent files can appear in other copies of Compositor.",
-    "Keep the original project if you export a Photoshop file, since text can turn into pixels.",
+    "Keep the original project if you export a Photoshop file, because its text turns into pixels there.",
   ],
   designcraft: [
     "DesignCraft lays out **newsletters, magazines and reports to share as PDFs**.",
