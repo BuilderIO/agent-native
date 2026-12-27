@@ -302,6 +302,7 @@ export const effectcraft: AppGuide = {
     ],
   },
   notes: {
+    keyframes: "Both can keyframe position, scale, rotation and opacity.",
     "open-aep":
       "EffectCraft reads .aep and .aepx projects and flags what it can’t handle before opening them.",
     tracking: "EffectCraft can apply tracked movement to a layer.",
