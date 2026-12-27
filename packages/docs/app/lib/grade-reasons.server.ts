@@ -784,7 +784,7 @@ export const gradeReasons: Partial<
     Granola: {
       Performance: {
         sentence:
-          "We didn’t time Granola because we don’t have an account to test with.",
+          "We didn’t play our test call to Granola, so we can’t say how long it would take to summarize it.",
         status: "Can't test yet",
       },
       "User feedback": {
