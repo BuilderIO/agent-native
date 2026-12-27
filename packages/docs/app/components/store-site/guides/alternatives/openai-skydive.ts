@@ -1,6 +1,5 @@
 import type { AlternativesGuide } from "../types";
 
-// i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const openaiSkydiveAlternatives: AlternativesGuide = {
   slug: "openai-skydive",
   lead: "**Thinking of leaving Skydive because the weekly hours run out, or your plan does not include it?** Skydive works by voice inside ChatGPT on Mac and Windows. The free options here mostly ask you to bring your own model, or run one on your own computer.",

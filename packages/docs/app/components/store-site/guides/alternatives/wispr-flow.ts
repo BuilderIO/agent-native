@@ -1,6 +1,5 @@
 import type { AlternativesGuide } from "../types";
 
-// i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const wisprFlowAlternatives: AlternativesGuide = {
   slug: "wispr-flow",
   lead: "Thinking of leaving Wispr Flow: would you rather keep cloud dictation and pay monthly, or **run dictation on your own computer for free**? Hex, Handy and OpenWhispr take that trade three different ways.",
