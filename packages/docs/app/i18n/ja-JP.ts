@@ -1302,6 +1302,8 @@ const jaJP = {
       aiPending: "Agent-Native AI スキャン保留中",
       aiNotRun: "AI による確認は行われていません。",
       securityChecks: "セキュリティチェック",
+      loadingChanges: "変更を読み込み中…",
+      changesError: "変更を読み込めませんでした。",
       viewChanges: "コードの変更を表示",
       howChecksBody:
         "チェックで有害なコードを見落とす場合があります。Mod はアプリと同じファイル、アカウント、ツールを使用できます。削除しても実行済みの操作は元に戻りません。",

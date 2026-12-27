@@ -1194,6 +1194,8 @@ const messages = {
       aiPending: "Agent-Native AI 掃描待處理",
       aiNotRun: "未進行 AI 審查。",
       securityChecks: "安全性檢查",
+      loadingChanges: "正在載入變更…",
+      changesError: "無法載入變更。",
       viewChanges: "檢視程式碼變更",
       howChecksBody:
         "檢查可能會漏掉有害程式碼。模組可使用與應用程式相同的檔案、帳號和工具。移除模組無法復原已執行的操作。",

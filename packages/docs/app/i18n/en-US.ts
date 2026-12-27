@@ -1305,6 +1305,8 @@ const enUS = {
       aiPending: "Agent-Native AI scan pending",
       aiNotRun: "No AI review was run.",
       securityChecks: "Security checks",
+      loadingChanges: "Loading changes…",
+      changesError: "Couldn’t load the changes.",
       viewChanges: "View code changes",
       howChecksBody:
         "Checks can miss harmful code. A mod can use the same files, accounts and tools as its app. Removing it cannot undo actions it already took.",

@@ -256,37 +256,59 @@ describe("community mod detail in the shared template", () => {
     });
   });
 
-  it("pages the published change as inert text and keeps the GitHub link separate", async () => {
+  it("loads just the pinned change when opened and keeps the rendered viewport bounded", async () => {
     const mod = fixtureMod();
-    const patch =
-      [
-        "diff --git a/x b/x",
-        ...Array.from({ length: 249 }, (_, i) => "+line " + i),
-        "-<script>sample()</script>",
-      ].join("\n") + "\n";
+    const patch = "-<script>sample()</script>\n" + "+line\n".repeat(100_000);
+    const fetchPatch = vi.fn(async () => new Response(patch));
+    vi.stubGlobal("fetch", fetchPatch);
     render(
       <MemoryRouter>
         <SnackbarProvider>
-          <StoreModDetail community={{ ...mod, patch }} />
+          <StoreModDetail community={mod} />
         </SnackbarProvider>
       </MemoryRouter>,
     );
     const source = screen.getByRole("link", { name: "View source on GitHub" });
     expect(source.getAttribute("target")).toBe("_blank");
     expect(source.getAttribute("href")).toBe(mod.sourceUrl);
+    expect(fetchPatch).not.toHaveBeenCalled();
     fireEvent.click(screen.getByRole("button", { name: "View code changes" }));
     const dialog = await screen.findByRole("dialog", { name: mod.name });
-    expect(dialog.querySelectorAll("pre span")).toHaveLength(250);
-    expect(dialog.textContent).not.toContain("sample()");
-    fireEvent.click(screen.getByRole("button", { name: "Next" }));
-    expect(dialog.querySelector("pre")?.textContent).toBe(
-      "-<script>sample()</script>",
+    await waitFor(
+      () =>
+        expect(dialog.querySelector(".cm-line")?.textContent).toContain(
+          "sample()",
+        ),
+      { timeout: 4000 },
     );
+    expect(fetchPatch).toHaveBeenCalledWith(
+      mod.patchUrl,
+      expect.objectContaining({ credentials: "omit", redirect: "error" }),
+    );
+    expect(dialog.querySelectorAll(".cm-line").length).toBeLessThan(250);
     expect(dialog.querySelector("script")).toBeNull();
-    fireEvent.click(screen.getByRole("button", { name: "Previous" }));
-    expect(dialog.querySelector("pre")?.textContent).toContain("+line 248");
     fireEvent.click(screen.getByRole("button", { name: "close" }));
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+  });
+
+  it("rejects oversized streamed patches and retries without reloading the listing", async () => {
+    const mod = fixtureMod();
+    const fetchPatch = vi
+      .fn()
+      .mockResolvedValueOnce(new Response("x".repeat(2 * 1024 * 1024 + 1)))
+      .mockResolvedValueOnce(new Response("+ok"));
+    vi.stubGlobal("fetch", fetchPatch);
+    render(
+      <MemoryRouter>
+        <SnackbarProvider>
+          <StoreModDetail community={mod} />
+        </SnackbarProvider>
+      </MemoryRouter>,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "View code changes" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Try again" }));
+    await screen.findByText("+ok");
+    expect(fetchPatch).toHaveBeenCalledTimes(2);
   });
 
   it("keeps an unchecked revision unavailable with no install or report", () => {

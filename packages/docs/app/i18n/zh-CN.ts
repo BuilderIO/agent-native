@@ -1181,6 +1181,8 @@ const zhCN = {
       aiPending: "Agent-Native AI 扫描待处理",
       aiNotRun: "未进行 AI 审查。",
       securityChecks: "安全检查",
+      loadingChanges: "正在加载更改…",
+      changesError: "无法加载更改。",
       viewChanges: "查看代码更改",
       howChecksBody:
         "检查可能会漏掉有害代码。模组可以使用与应用相同的文件、账户和工具。移除模组无法撤销它已执行的操作。",

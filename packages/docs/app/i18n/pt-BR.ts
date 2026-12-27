@@ -1318,6 +1318,8 @@ const ptBR = {
       aiPending: "Verificação com IA do Agent-Native pendente",
       aiNotRun: "Nenhuma revisão por IA foi feita.",
       securityChecks: "Verificações de segurança",
+      loadingChanges: "Carregando alterações…",
+      changesError: "Não foi possível carregar as alterações.",
       viewChanges: "Ver alterações no código",
       howChecksBody:
         "As verificações podem não detectar código malicioso. Um mod pode usar os mesmos arquivos, contas e ferramentas do aplicativo. Removê-lo não desfaz ações anteriores.",

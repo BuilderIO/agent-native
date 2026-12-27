@@ -1299,6 +1299,8 @@ const koKR = {
       aiPending: "Agent-Native AI 스캔 보류 중",
       aiNotRun: "AI 검토를 실행하지 않았습니다.",
       securityChecks: "보안 검사",
+      loadingChanges: "변경 사항을 불러오는 중…",
+      changesError: "변경 사항을 불러올 수 없습니다.",
       viewChanges: "코드 변경 사항 보기",
       howChecksBody:
         "검사에서 유해한 코드를 놓칠 수 있습니다. 모드는 앱과 동일한 파일, 계정 및 도구를 사용할 수 있습니다. 삭제해도 이미 수행한 작업은 취소되지 않습니다.",

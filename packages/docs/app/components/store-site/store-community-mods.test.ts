@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import {
+  loadCommunityMods,
   isInstallableCommunityMod,
   isListableCommunityMod,
   parseCommunityMods,
@@ -150,6 +151,29 @@ describe("community mod listings", () => {
   it("opens install only for an explicitly supported revision", () => {
     const mod = parsed(payload({ installable: true }));
     expect(isInstallableCommunityMod(mod, host)).toBe(true);
+  });
+
+  it("requests a patch-free catalog and only builds revision-pinned file links", async () => {
+    const fetchCatalog = vi.fn(
+      async () =>
+        new Response(JSON.stringify(payload({ path: "mods/approval-inbox" }))),
+    );
+    vi.stubGlobal("fetch", fetchCatalog);
+    const result = await loadCommunityMods(true);
+    expect(fetchCatalog).toHaveBeenCalledWith(
+      expect.stringMatching(/\?view=catalog$/),
+      expect.anything(),
+    );
+    if (result.status !== "ready") throw new Error("no catalog");
+    expect(result.mods[0]).not.toHaveProperty("patch");
+    expect(result.mods[0]?.patchUrl).toBe(
+      "https://raw.githubusercontent.com/maya/agent-native-mods/" +
+        "c".repeat(40) +
+        "/mods/approval-inbox/changes.patch",
+    );
+    expect(parsed(payload({})).patchUrl).toMatch(/\/change\.patch$/);
+    expect(parsed(payload({ revision: "main" })).patchUrl).toBeUndefined();
+    expect(parsed(payload({ path: "../wrong" })).patchUrl).toBeUndefined();
   });
 
   it("preserves the repo revision path on the source link", () => {

@@ -1322,6 +1322,8 @@ const esES = {
       aiPending: "Escaneo con IA de Agent-Native pendiente",
       aiNotRun: "No se ha revisado con IA.",
       securityChecks: "Controles de seguridad",
+      loadingChanges: "Cargando cambios…",
+      changesError: "No se pudieron cargar los cambios.",
       viewChanges: "Ver cambios en el código",
       howChecksBody:
         "Los controles pueden pasar por alto código malicioso. Un mod puede usar los mismos archivos, cuentas y herramientas que la aplicación. Eliminarlo no deshace las acciones que ya realizó.",

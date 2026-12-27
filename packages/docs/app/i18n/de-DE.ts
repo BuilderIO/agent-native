@@ -1325,6 +1325,8 @@ const deDE = {
       aiPending: "KI-Scan von Agent-Native ausstehend",
       aiNotRun: "Keine KI-Prüfung durchgeführt.",
       securityChecks: "Sicherheitsprüfungen",
+      loadingChanges: "Änderungen werden geladen…",
+      changesError: "Die Änderungen konnten nicht geladen werden.",
       viewChanges: "Codeänderungen ansehen",
       howChecksBody:
         "Prüfungen können schädlichen Code übersehen. Ein Mod kann dieselben Dateien, Konten und Werkzeuge wie die App nutzen. Entfernen macht frühere Aktionen nicht rückgängig.",

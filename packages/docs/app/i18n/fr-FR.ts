@@ -1330,6 +1330,8 @@ const frFR = {
       aiPending: "Analyse IA Agent-Native en attente",
       aiNotRun: "Aucune vérification par IA.",
       securityChecks: "Contrôles de sécurité",
+      loadingChanges: "Chargement des modifications…",
+      changesError: "Impossible de charger les modifications.",
       viewChanges: "Voir les modifications du code",
       howChecksBody:
         "Les contrôles peuvent manquer du code malveillant. Un mod peut utiliser les mêmes fichiers, comptes et outils que son application. Le supprimer n’annule pas ses actions passées.",

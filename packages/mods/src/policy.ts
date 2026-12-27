@@ -6,7 +6,15 @@ import { createInterface } from "node:readline/promises";
 import { bundledCatalog, download } from "./catalog.ts";
 import { inspectModPatch } from "./modSafety.ts";
 import type { Mod } from "./packages.ts";
-import { check, command, Failure, hash, oid, stateHome } from "./runtime.ts";
+import {
+  atomic,
+  check,
+  command,
+  Failure,
+  hash,
+  oid,
+  stateHome,
+} from "./runtime.ts";
 
 const revocations =
   "https://labs.agent-native.com/dispatch/_agent-native/community-mod-review/revocations";
@@ -158,12 +166,22 @@ export async function authorizeLaunch(
   }
   await checkRevocations(fingerprints, notices.length > 0);
   if (!notices.length) return;
+  // Consent belongs to this user and checkout, never to a mod-supplied file.
+  // Include the ordered final diffs and original pins. Always recheck withdrawals first.
+  const receipt = join(
+    stateHome(),
+    "launch-consent",
+    hash(JSON.stringify([repo, root])),
+  );
+  const fingerprint = hash(JSON.stringify(fingerprints));
+  if (existsSync(receipt) && readFileSync(receipt, "utf8") === fingerprint)
+    return;
   const warning = [
     ...notices,
     "No AI check was run. This code runs with the app’s access, including any files and agents it can use.",
   ].join("\n");
   stderr.write(warning + "\n");
-  if (yes) return;
+  if (yes) return atomic(receipt, fingerprint);
   check(
     stdin.isTTY && stderr.isTTY,
     warning + "\nUse --yes to allow this code to run.",
@@ -174,6 +192,7 @@ export async function authorizeLaunch(
       /^y(es)?$/i.test((await prompt.question("Run this code? [y/N] ")).trim()),
       "The app was not started.",
     );
+    atomic(receipt, fingerprint);
   } finally {
     prompt.close();
   }

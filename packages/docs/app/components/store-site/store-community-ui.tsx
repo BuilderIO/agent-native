@@ -220,7 +220,7 @@ export function CommunityActions({ mod }: { mod: CommunityMod }) {
             </button>
           </Hint>
           <div className="flex shrink-0 items-center">
-            {mod.patch && (
+            {mod.patchUrl && (
               <Dialog>
                 <Hint label={code}>
                   <DialogTrigger className={action} aria-label={code}>
@@ -247,7 +247,7 @@ export function CommunityActions({ mod }: { mod: CommunityMod }) {
                       <IconX size={19} aria-hidden />
                     </DialogClose>
                   </header>
-                  <ModChanges patch={mod.patch} />
+                  <ModChanges key={mod.patchUrl} url={mod.patchUrl} />
                 </DialogContent>
               </Dialog>
             )}

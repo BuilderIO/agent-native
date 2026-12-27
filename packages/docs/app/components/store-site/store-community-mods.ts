@@ -45,7 +45,7 @@ export interface CommunityMod {
   sourceUrl?: string | undefined;
   baseRevision: string;
   instructions: string;
-  patch: string;
+  patchUrl?: string | undefined;
   /** Curated for Discover. Featuring is separate from passing checks. */
   featured: boolean;
   checks: { basic: CheckStatus; aiScan: CheckStatus };
@@ -181,7 +181,8 @@ function normalizeItem(raw: unknown): CommunityMod | undefined {
   const summary = text(listing.summary, 600);
   const repo = text(item.repo, 200);
   if (!app || !name || !summary || !repo) return undefined;
-  if (!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repo)) return undefined;
+  if (!/^[A-Za-z0-9-]+\/(?!\.{1,2}$)[A-Za-z0-9_.-]+$/.test(repo))
+    return undefined;
   const owner = repo.split("/")[0] ?? "";
   const author = text(pkg.author, 120);
   const creator =
@@ -222,10 +223,16 @@ function normalizeItem(raw: unknown): CommunityMod | undefined {
     path: validPath,
     sourceUrl,
     baseRevision: text(pkg.base, 120) ?? "",
-    patch:
-      typeof pkg.patch === "string" && pkg.patch.length <= 2 * 1024 * 1024
-        ? pkg.patch
-        : "",
+    patchUrl:
+      sourceUrl &&
+      (!path || validPath) &&
+      basic === "passed" &&
+      aiScan !== "failed" &&
+      !item.blocked &&
+      !item.revoked &&
+      item.status !== "revoked"
+        ? `https://raw.githubusercontent.com/${repo}/${revision}/${validPath ? validPath + "/changes.patch" : "change.patch"}`
+        : undefined,
     instructions: text(pkg.instructions, 4000) ?? "",
     featured: featuredCommunityIds.has(id),
     checks: { basic, aiScan },
@@ -313,7 +320,7 @@ export function loadCommunityMods(force = false): Promise<CommunityFeed> {
   if (feedCache && !force) return feedCache;
   feedCache = (async (): Promise<CommunityFeed> => {
     try {
-      const response = await fetch(communityModsBase(), {
+      const response = await fetch(communityModsBase() + "?view=catalog", {
         headers: { Accept: "application/json" },
         credentials: "omit",
         redirect: "error",

@@ -3372,6 +3372,12 @@ importers:
       '@agent-native/toolkit':
         specifier: workspace:*
         version: link:../toolkit
+      '@codemirror/state':
+        specifier: 6.7.6
+        version: 6.7.6
+      '@codemirror/view':
+        specifier: 6.43.13
+        version: 6.43.13
       '@electric-sql/pglite':
         specifier: 0.5.9
         version: 0.5.9

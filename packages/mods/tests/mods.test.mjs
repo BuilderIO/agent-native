@@ -4100,6 +4100,15 @@ test("blocked scripts and withdrawn changes never enter the stack, and launch ch
     call(["open", "fixture", "--foreground"], 2, home).error,
     /No AI check was run/,
   );
+  call(["open", "fixture", "--foreground", "--yes"], 0, home);
+  // Finder shortcuts have no terminal. Consent only covers this exact stack.
+  call(["open", "fixture", "--foreground"], 0, home);
+  call(["add", mod("second", "README.md")], 0, root);
+  assert.match(
+    call(["open", "fixture", "--foreground"], 2, home).error,
+    /No AI check was run/,
+  );
+  call(["remove", "second"], 0, root);
   env.FIXTURE_REVOCATIONS = JSON.stringify([digest]);
   assert.match(
     call(["open", "fixture", "--yes", "--foreground"], 2, home).error,
