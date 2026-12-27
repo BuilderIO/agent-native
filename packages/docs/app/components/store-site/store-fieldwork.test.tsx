@@ -1811,3 +1811,18 @@ it("grades only the three apps that completed the dictation test", () => {
   expect(scores[2]?.score).toBeCloseTo(24.56, 2);
   expect(scores[3]).toBeNull();
 });
+
+it("grades local calendars separately from Google Calendar and Thunderbird mail", () => {
+  const guide = alternatives.find((page) => page.slug === "google-calendar");
+  const review = reviews.find((item) => item.id === "calendar");
+  assert(guide && review);
+  const { originalScores, rows } = guideScores(guide);
+  expect(originalScores.performance).toBeNull();
+  expect(
+    rows.find((row) => row.app === "Agent-Native Calendar")?.performance,
+  ).toBeCloseTo(97.79, 2);
+  expect(
+    rows.find((row) => row.app === "Thunderbird")?.performance,
+  ).toBeCloseTo(18.76, 2);
+  expect(reviewReport(review).score.performance).toBeCloseTo(97.79, 2);
+});
