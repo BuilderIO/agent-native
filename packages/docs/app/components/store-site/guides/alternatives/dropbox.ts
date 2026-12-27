@@ -1,3 +1,4 @@
+import { clipSlide, syncthingFolder } from "../clips";
 import type { AlternativesGuide } from "../types";
 import { works } from "../works";
 
@@ -187,6 +188,21 @@ export const dropboxAlternatives: AlternativesGuide = {
     syncthing: {
       intro:
         "**Syncthing is a free, open-source app** that keeps folders in sync on devices you choose.",
+      slides: [
+        {
+          src: "/store-preview/guides/dropbox/syncthing-dec23-folder-cropped.png",
+          width: 1110,
+          height: 864,
+          alt: "Earth from Above in Syncthing, shared with Laptop and marked Up to Date",
+        },
+        clipSlide(syncthingFolder),
+        {
+          src: "/store-preview/guides/dropbox/syncthing-dec23-ignore.png",
+          width: 1800,
+          height: 1330,
+          alt: "Ignore Patterns for the Earth from Above folder, with /Archive and *.tmp on separate lines",
+        },
+      ],
       good: "**Your drives set the storage limit.** You choose which devices get each folder, and you can set one to receive changes without sending any back.",
       bad: "**Two devices have to be online together to sync.** If you close your laptop too soon, the changes wait. Syncthing has no download link to send a client.",
       review: {
