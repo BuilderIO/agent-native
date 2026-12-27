@@ -69,6 +69,7 @@ export function gradeSampleLabel(
   const result = item.fileResult;
   const specificSample =
     result?.separate &&
+    !result.otherFiles &&
     (!result.openingOnly || result.format || result.sampleLabel);
   return english || specificSample
     ? gradeSample(item)
@@ -83,9 +84,11 @@ export function gradeSampleLabel(
         ? item.fileResult.instead
           ? t("grades.noImport")
           : t(
-              item.fileResult.openingOnly
-                ? "grades.openingCount"
-                : "grades.fileCount",
+              item.fileResult.otherFiles
+                ? "grades.otherFilesCount"
+                : item.fileResult.openingOnly
+                  ? "grades.openingCount"
+                  : "grades.fileCount",
               {
                 passed: item.fileResult.passed,
                 total: item.fileResult.total,

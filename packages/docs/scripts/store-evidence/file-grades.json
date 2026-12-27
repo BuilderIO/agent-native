@@ -47,6 +47,7 @@
     "separate": {
       "GIMP": {
         "method": "open",
+        "otherFiles": true,
         "passed": 6,
         "total": 12,
         "label": "PSDs with matching canvas size and average color",
@@ -114,6 +115,7 @@
     "separate": {
       "ChartDB": {
         "method": "open",
+        "otherFiles": true,
         "passed": 4,
         "total": 10,
         "label": "DBML designs that opened with every table",
@@ -309,6 +311,7 @@
     "separate": {
       "Google Slides": {
         "method": "open",
+        "otherFiles": true,
         "passed": 11,
         "total": 11,
         "label": "Decks that opened through the last slide",
@@ -514,6 +517,7 @@
     "separate": {
       "Inkscape": {
         "method": "open",
+        "otherFiles": true,
         "passed": 11,
         "total": 12,
         "label": "Illustrator files that opened",
@@ -677,6 +681,7 @@
     "separate": {
       "MuseScore Studio": {
         "method": "open",
+        "otherFiles": true,
         "format": "MusicXML",
         "passed": 8,
         "total": 12,

@@ -4561,6 +4561,8 @@ const ptBR = {
     gradeWeight: "{{n}}% da nota",
     scoreWeight: "{{n}}% da pontuação",
     openingCount: "{{passed}} de {{total}} arquivos · Apenas abertura",
+    otherFilesCount:
+      "{{passed}} de {{total}} arquivos diferentes · Apenas abertura",
     fileCount: "{{passed}} de {{total}} arquivos",
     notYetGraded: "Ainda sem nota",
     noLongerAvailable: "Não está mais disponível",

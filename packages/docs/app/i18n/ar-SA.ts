@@ -4469,6 +4469,7 @@ const arSA = {
     gradeWeight: "{{n}}% من الدرجة",
     scoreWeight: "{{n}}% من النتيجة",
     openingCount: "{{passed}} من {{total}} ملفًا · الفتح فقط",
+    otherFilesCount: "{{passed}} من {{total}} ملفًا مختلفًا · الفتح فقط",
     fileCount: "{{passed}} من {{total}} ملفًا",
     notYetGraded: "لم يُقيَّم بعد",
     noLongerAvailable: "لم يعد متاحًا",

@@ -4290,6 +4290,8 @@ const zhCN = {
     gradeWeight: "占评级的 {{n}}%",
     scoreWeight: "占得分的 {{n}}%",
     openingCount: "{{total}} 个文件中有 {{passed}} 个通过 · 仅测试打开",
+    otherFilesCount:
+      "另一组 {{total}} 个文件中有 {{passed}} 个通过 · 仅测试打开",
     fileCount: "{{total}} 个文件中有 {{passed}} 个通过",
     notYetGraded: "尚未评分",
     noLongerAvailable: "不再提供",

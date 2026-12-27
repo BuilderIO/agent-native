@@ -4306,6 +4306,8 @@ const messages = {
     gradeWeight: "佔評級的 {{n}}%",
     scoreWeight: "佔得分的 {{n}}%",
     openingCount: "{{total}} 個檔案中有 {{passed}} 個通過 · 僅測試開啟",
+    otherFilesCount:
+      "另一組 {{total}} 個檔案中有 {{passed}} 個通過 · 僅測試開啟",
     fileCount: "{{total}} 個檔案中有 {{passed}} 個通過",
     notYetGraded: "尚未評分",
     noLongerAvailable: "不再提供",

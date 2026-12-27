@@ -4522,6 +4522,7 @@ const jaJP = {
     gradeWeight: "評価の {{n}}%",
     scoreWeight: "スコアの {{n}}%",
     openingCount: "{{total}} ファイル中 {{passed}} 件 · 開く操作のみ",
+    otherFilesCount: "別のファイル {{total}} 件中 {{passed}} 件 · 開く操作のみ",
     fileCount: "{{total}} ファイル中 {{passed}} 件",
     notYetGraded: "まだ評価されていません",
     noLongerAvailable: "提供終了",
