@@ -71,14 +71,29 @@ it("shows the verified minimum when missing months could change the letter", () 
   expect(required("Manus").score).toBeCloseTo(91.67, 2);
   // oracle-change: Graphviz Online shipped share and presentation changes in December and March.
   expect(required("Graphviz Online").score).toBeCloseTo((100 * 2) / 12, 2);
-  // oracle-change: These deployment records establish minimums, but the missing months could change the letter.
+  // oracle-change: The desktop catalogs exclude betas. Google dates a Gemini web update in every month.
+  for (const [name, active] of [
+    ["Adobe After Effects", 5],
+    ["Adobe Audition", 4],
+    ["Premiere Pro", 10],
+    ["Gemini", 12],
+  ] as const) {
+    expect(required(name).score).toBeCloseTo((active * 100) / 12, 2);
+  }
+  // oracle-change: These records establish minimums, but the missing months could change the letter.
   for (const [name, active, missing] of [
     ["openDAW", 9, 3],
     ["Mermaid Live Editor", 7, 3],
     ["tldraw", 8, 4],
     ["Sibelius", 8, 4],
-    ["Adobe After Effects", 5, 7],
-    ["Premiere Pro", 5, 7],
+    ["Gmail", 5, 7],
+    ["Google Calendar", 7, 5],
+    ["Google Docs", 7, 5],
+    ["Google Sheets", 9, 3],
+    ["Google Slides", 5, 7],
+    ["Apple Notes", 2, 5],
+    ["Finder", 3, 4],
+    ["Midjourney", 3, 9],
   ] as const) {
     const item = required(name);
     expect(item.score).toBeNull();
@@ -114,7 +129,8 @@ it("grades originals and alternatives by the same rule, under either name", () =
   expect(required("CapCut").score).toBe(100);
   // oracle-change: Sibelius has dates for eight months, and four unknown months rule out a grade.
   expect(required("Sibelius").status).toBe("No public record");
-  expect(required("Arc").status).toBe("No longer available");
+  // oracle-change: Arc shipped in all twelve months before it shut down.
+  expect(required("Arc").score).toBe(100);
   // oracle-change: Cursor also has dated stable versions in all twelve months.
   expect(required("Cursor").score).toBe(100);
   // oracle-change: Successful production deployments show changes to the editor in all twelve months.

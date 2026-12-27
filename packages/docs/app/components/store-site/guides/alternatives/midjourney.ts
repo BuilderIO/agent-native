@@ -53,7 +53,7 @@ export const midjourneyAlternatives: AlternativesGuide = {
         "**You can fix part of a picture.** If the castle looks right but the tower looks wrong, erase just the tower in the editor and try again.",
       ],
       bad: [
-        "**Small details can go missing.** One user found other models followed the prompt more closely, so check details such as the number of chairs in a room.",
+        "**Small details can go missing.** One user found other models followed exact prompt details more closely.",
         "**A seed won’t save the whole recipe.** Keep the prompt, model version and settings too if you plan to come back to a picture.",
         "**The subscription adds up.** Midjourney Basic costs $10 a month, or $96 if you pay for a year.",
       ],
@@ -101,7 +101,7 @@ export const midjourneyAlternatives: AlternativesGuide = {
         },
         {
           q: "Can I make a Midjourney picture larger?",
-          a: "**Yes, with creative upscaling.** Compare the two versions before sending one to print.",
+          a: "**Yes, with creative upscaling.** Upscaling can alter fine details from the original image.",
           sources: [
             [
               "Midjourney’s upscalers",
@@ -184,7 +184,7 @@ export const midjourneyAlternatives: AlternativesGuide = {
           },
           {
             q: "Where do a picture’s settings go when I save it?",
-            a: "**Your prompt and settings travel inside the downloaded file.** Recall all can restore them, so check what’s attached before sharing a picture.",
+            a: "**Your prompt and settings travel inside the downloaded file.** Anyone with the file can read that metadata or restore the settings with Recall all.",
             sources: [
               [
                 "InvokeAI on recalling settings from a picture",
@@ -231,7 +231,7 @@ export const midjourneyAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**Start with a template.** It shows how the steps connect and lists the model files you need.",
-          "**Your computer sets the pace.** Before you promise a client a whole set of illustrations, try making one at the size you’ll deliver.",
+          "**Your computer sets the pace.** Local image generation took at least a minute per image on a 16 GB Mac, and much longer at larger sizes or with heavier models.",
           "**Leave updates until after a deadline.** A Windows user reported problems updating ComfyUI.",
         ],
         quotes: [

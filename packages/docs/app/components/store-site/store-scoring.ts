@@ -391,7 +391,7 @@ export function originalValues(
     gone ? null : (scores?.features ?? null),
     files,
     scores?.performance ?? scores?.overallPerformance ?? null,
-    gone ? null : (scores?.development ?? null),
+    scores?.development ?? null,
     scores?.feedback ?? null,
   ];
   const result = overallGrade(values, weights, {
@@ -402,7 +402,7 @@ export function originalValues(
     {
       name: scores?.name,
       original: true,
-      overall: result.score,
+      overall: gone ? null : result.score,
       // A product nobody can get any more isn’t waiting for grades.
       pending: gone ? undefined : pendingFor(result),
       measured: result.score === null ? undefined : result.measured,

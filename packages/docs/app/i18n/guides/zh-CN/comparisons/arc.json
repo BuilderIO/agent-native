@@ -20,10 +20,6 @@
       "h": "ca3d25420063",
       "t": "**它需要账户，而开发团队后来转向了别的项目。**在产品结束前很久，开发就已停止。有些人一直没能通过注册页面。"
     },
-    "alt:arc:orig.slides[0].alt": {
-      "h": "e56aea1988b0",
-      "t": "Arc 的资料库，已选中“下载”，侧边栏中显示“画板”“空间”和“Boosts”"
-    },
     "alt:arc:orig.rev.intro": {
       "h": "a4b9cf39f32e",
       "t": "**大家怀念的是 Arc 会自动整理的侧边栏和空间**。应用停止维护后，现在要做的是把标签页迁出来。"
@@ -93,8 +89,8 @@
       "t": "能找回保存在 Arc 中的密码吗？"
     },
     "alt:arc:orig.rev.qa[0].a": {
-      "h": "59347e28bc85",
-      "t": "**可能可以，但不能通过 Arc 的链接列表找回，因为列表里没有密码。**The Browser Company 表示，Dia 可以从已安装的 Arc 中导入密码。Zen 的导入代码也支持密码，但我们还没有试过这项导入。移除 Arc 前，请先检查你的登录信息。"
+      "h": "a24b569c70a8",
+      "t": "**有可能，但不能通过 Arc 的链接列表，因为该列表没有包含它们。** The Browser Company 表示，Dia 可以从已安装的 Arc 副本中导入这些内容。Zen 的导入代码也涵盖密码，但该导入尚未经过测试，因此登录信息可能不会随之迁移。"
     },
     "alt:arc:orig.rev.qa[0].sources[0]": {
       "h": "7fa7125cb937",
@@ -156,21 +152,13 @@
       "h": "23a3bd8b5611",
       "t": "NASA/Bill Anders"
     },
-    "alt:arc:app:zen.slides[1].alt": {
-      "h": "4b10f76f9bc7",
-      "t": "Zen 中虚构的 Harbor Home 页面，左侧边栏显示标签页。页面向下滚动浏览编号笔记，停顿后再返回顶部。"
-    },
-    "alt:arc:app:zen.slides[1].clip.alt": {
-      "h": "4b10f76f9bc7",
-      "t": "Zen 中虚构的 Harbor Home 页面，左侧边栏显示标签页。页面向下滚动浏览编号笔记，停顿后再返回顶部。"
-    },
     "alt:arc:app:zen.rev.intro": {
       "h": "2c4b17eac71a",
       "t": "**Zen 是目前还能安装的最接近 Arc 的选择**，前提是你能接受不使用 Chrome 扩展程序。"
     },
     "alt:arc:app:zen.rev.good[0]": {
-      "h": "124cbbeef774",
-      "t": "**你可以带走固定的标签页。**Zen 的发行说明和代码介绍了空间、固定标签页、文件夹和标签页名称的导入功能，不过我们没能亲自试用。"
+      "h": "17d49d6925f8",
+      "t": "**你固定的标签页可以随你迁移。** Zen 表示它可以导入 Arc 的工作区、固定的标签页、文件夹和标签页名称，不过该导入尚未经过测试。"
     },
     "alt:arc:app:zen.rev.good[1]": {
       "h": "785411d6fadc",
@@ -189,12 +177,12 @@
       "t": "**你的 Chrome 扩展无法跟着迁移。**很多扩展都有 Firefox 版本，但并非全部。有位迁移后一直使用 Zen 的用户表示，有些扩展的体验会变差。"
     },
     "alt:arc:app:zen.rev.bad[1]": {
-      "h": "d44aa1be3e37",
-      "t": "**看 Netflix 时请留着第二款浏览器。**Zen 表示，在我们评测的 Mac 和 Windows 版本中，Netflix、Disney+、Prime Video 和 Spotify 网页播放器都无法使用。其说明中说，修复已包含在预览版中。"
+      "h": "63524743a41f",
+      "t": "**Netflix 需要使用其他浏览器。** Netflix、Disney+、Prime Video 和 Spotify 的网页播放器在我们评测的 Mac 和 Windows 版本中无法使用，Zen 的说明指出修复版本位于预览版中。"
     },
     "alt:arc:app:zen.rev.bad[2]": {
-      "h": "06bbaf6b1ce2",
-      "t": "**检查你每天都会用的网站。**一位用户因为交互式网站在 Zen 中显示不正常而回到了 Arc。另一位用户表示，Zen 有时会占用大量内存。"
+      "h": "3d515abb0cb3",
+      "t": "**一位回到 Arc 的用户发现交互式网站在 Zen 中显示异常，另一位用户发现 Zen 有时占用大量内存。**"
     },
     "alt:arc:app:zen.rev.q[0].text": {
       "h": "8d4bd6b2db00",
@@ -285,8 +273,8 @@
       "t": "Brave 左侧边栏显示五个标签页，页面是虚构的 Larkhollow Journal 杂志，配有湖泊、山峰和海岸灯塔的照片"
     },
     "alt:arc:app:brave.slides[1].alt": {
-      "h": "24924880501c",
-      "t": "Brave 打开了 Shields 面板，覆盖在本地 Larkhollow Journal 页面上，显示 Shields 已开启，已拦截 0 个跟踪器、广告等内容"
+      "h": "8d8b2c6a7a82",
+      "t": "Brave 在本地日程页面上方打开了 Shields 面板，显示 Shields 已开启，拦截了 5 个跟踪器、广告等，并展开了高级选项。"
     },
     "alt:arc:app:brave.slides[2].alt": {
       "h": "46833aaba8a3",
@@ -309,8 +297,8 @@
       "t": "**拦截广告无需安装扩展程序。**Brave 表示，Shields 默认会拦截第三方广告和跟踪器。"
     },
     "alt:arc:app:brave.rev.bad[0]": {
-      "h": "ee7585caecbd",
-      "t": "**留意你打开工作链接的方式。**Brave 可以将链接发送到容器，但需要先启用实验性“Enable Traffic Control”标记；该标记默认关闭。"
+      "h": "e8f9351d05a7",
+      "t": "**工作链接只有在启用实验性开关后才会用容器打开。** Brave 可以将链接发送到容器，但“Enable Traffic Control”默认处于关闭状态，因此你必须先开启它。"
     },
     "alt:arc:app:brave.rev.bad[1]": {
       "h": "227a38a4af9c",
@@ -505,8 +493,8 @@
       "t": "**如果你使用 Arc 是因为它的空间、固定标签页和链接预览，就优先选择 Zen。**\n\n**如果你依赖 Chrome 扩展程序，或想在手机上使用同一款浏览器，就选择 Brave。**\n\n**如果你想从 Arc 导入密码和扩展程序，并且愿意继续使用同一家公司，就选择 Dia。**"
     },
     "cmp:arc:method": {
-      "h": "5be7b1a37c4f",
-      "t": "最近更新于 2026 年 12 月。功能表涵盖 Arc、Zen 和 Brave。表中信息来自开发者网站、文档、发布说明、公开代码，以及关于 Arc 的已发布反馈。我们于 2026 年 12 月 23 日亲自测试了 Brave 1.101.68，检查旧标签页、链接预览以及在指定空间中打开链接。我们也于 2026 年 12 月 23 日亲自试用了 Zen 1.27.1b 的 Glance：按住 Shift 点击会在测试链接上方打开预览。Zen 的空间路由规则和受保护视频修复信息来自 1.28b 发布说明，该版本晚于我们评测的 1.27.1b。关于 Arc 停止服务的所有信息都来自其开发者网站，我们在停止服务当天查看了该网站。由于 Arc 已经停止服务，我们无法使用 Arc，也无法尝试导入 Zen。功能表没有列入书签和电脑间同步，因为我们无法在 Arc 中检查这些功能。Zen 的导入内容信息来自其发布说明和源代码。这份清单反映了一些 Arc 用户的需求，例如导入 Arc 空间，因此这些评分与我们 Chrome 页面上的评分不同。Zen 的视频回答适用于 Mac 和 Windows。Brave 不支持 Arc 空间这一结论，依据的是版本 1.101.67 的 Mac 导入代码。上面 13 项功能中，Brave 有一项仍无法确认；在确认之前按零分计算。"
+      "h": "c62b52b8efb1",
+      "t": "最后更新于 2026年12月。功能表涵盖 Arc、Zen 和 Brave。其答案来自各厂商的网站、文档、发布说明和公开代码，以及关于 Arc 的公开报道。我们于 2026年12月23日亲自测试了 Brave 1.101.68 的旧标签页、链接预览和在指定工作区打开链接功能。我们于 2026年12月23日亲自在 Zen 1.27.1b 中试用了 Zen 的 Glance 功能：按住 Shift 点击在页面上打开了我们的测试链接。Zen 的工作区路由规则和受保护视频的修复来自其 1.28b 发布说明，该版本晚于我们评测的 1.27.1b 构建。关于 Arc 关闭的全部信息均来自其厂商网站，该网站是在 Arc 关闭当天查看的。由于 Arc 已经关闭，我们无法使用 Arc，也无法尝试将内容导入 Zen。我们将书签和跨电脑同步排除在功能表之外，因为我们无法在 Arc 中核查这些功能。Zen 可以导入什么内容来自其发布说明和源代码。该清单反映了部分 Arc 用户的需求，例如将 Arc 工作区迁移过来，因此这些评分与我们 Chrome 页面上的评分有所不同。Zen 的视频答案适用于 Mac 和 Windows。Brave 不支持 Arc 工作区的结论来自 1.101.67 版本中的 Mac 导入代码。有两行未给 Arc 任何分数。我们无法验证 Netflix 播放效果，且从 Arc 导入工作区仅适用于你切换到的浏览器。"
     },
     "cmp:arc:row:a-space-for-each-project.note": {
       "h": "7954db48262c",
@@ -763,14 +751,6 @@
     "gr:alternatives/arc:Arc:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "未测试"
-    },
-    "gr:alternatives/arc:Arc:Development.s": {
-      "h": "2f877c021dc4",
-      "t": "Arc 已于 2026年12月22日 停止在 Mac 和 Windows 上运行。"
-    },
-    "gr:alternatives/arc:Arc:Development.st": {
-      "h": "4bc7f76d36ad",
-      "t": "已停止提供"
     },
     "gr:alternatives/arc:Arc:Features.s": {
       "h": "2f877c021dc4",

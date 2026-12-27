@@ -29,8 +29,8 @@
       "t": "**有离线选项。** tldraw 说其免费桌面应用不需账户就能用你电脑上的文件。"
     },
     "alt:tldraw:orig.rev.bad[0]": {
-      "h": "7542278f803d",
-      "t": "**注册前先保存你的图。** 一位用户报告加入 tldraw 云服务时丢了浏览器存储里的文件。"
+      "h": "3b79214ff58e",
+      "t": "**浏览器保存的图形可能会在注册时消失。** 一位用户报告，加入 tldraw 云服务时，浏览器存储中的文件丢失了。"
     },
     "alt:tldraw:orig.rev.bad[1]": {
       "h": "e1fdcdef8923",
@@ -121,12 +121,12 @@
       "t": "Excalidraw 是一款免费的白板工具，方便您**无需账号就能一起画草图**。请将已有白板留在 tldraw 中，因为 Excalidraw 无法打开它的文件。"
     },
     "alt:tldraw:app:excalidraw.slides[0].alt": {
-      "h": "31aef7811ff5",
-      "t": "Excalidraw 里的发布计划。Build 方框往右拖再拖回，箭头一直连着。"
+      "h": "b73d1aee06a2",
+      "t": "Excalidraw 中一个共享链接访问流程图。“Has access?” 菱形被向下拖动，与之绑定的三条箭头随之移动，随后撤销回到起点。"
     },
     "alt:tldraw:app:excalidraw.slides[0].clip.alt": {
-      "h": "31aef7811ff5",
-      "t": "Excalidraw 里的发布计划。Build 方框往右拖再拖回，箭头一直连着。"
+      "h": "b73d1aee06a2",
+      "t": "Excalidraw 中一个共享链接访问流程图。“Has access?” 菱形被向下拖动，与之绑定的三条箭头随之移动，随后撤销回到起点。"
     },
     "alt:tldraw:app:excalidraw.slides[1].alt": {
       "h": "9eff4aec2802",
@@ -221,8 +221,8 @@
       "t": "我从 Excalidraw 发的 PNG 还能继续编辑吗？"
     },
     "alt:tldraw:app:excalidraw.rev.qa[1].a": {
-      "h": "b5ce5e600892",
-      "t": "PNG 菜单提供“Include drawing data”。我们没检查 PNG 能否重新打开编辑。图文件也请保留。"
+      "h": "655fda9cebb8",
+      "t": "PNG 菜单提供“Include drawing data”。我们还没有检查导出的 PNG 能否重新打开编辑。"
     },
     "alt:tldraw:app:excalidraw.rev.qa[1].sources[0]": {
       "h": "9303c16b6f7a",
@@ -357,8 +357,8 @@
       "t": "无法打开 tldraw 文件"
     },
     "alt:tldraw:compat.table.row[1].c[1]": {
-      "h": "fa896e54f4c8",
-      "t": "AFFiNE 的“导入”菜单**没有列出 tldraw**，导入 .tldr 文件也不会创建文档。"
+      "h": "a90d9dc71baf",
+      "t": "AFFiNE 的 Import 菜单**没有列出 tldraw**，把 .tldr 文件喂给它的 Markdown 导入器也没有创建任何文档。"
     },
     "orig:tldraw:plans": {
       "h": "50dac0b4cb0e",
@@ -731,6 +731,10 @@
     "cmp:tldraw:trial.gn[AFFiNE]": {
       "h": "7ba1c703a94c",
       "t": "这个评级来自网页应用中一张有 560 张图片的画板，页面加载后处于离线状态。"
+    },
+    "alt:tldraw:app:affine.slides[1].alt": {
+      "h": "abc038f33861",
+      "t": "AFFiNE 里一页叫“春季画册计划”，有清单、一张小价格表和一张老巴士照片"
     }
   }
 }

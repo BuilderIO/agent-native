@@ -105,8 +105,8 @@
       "t": "O OmniGraffle funciona no meu Mac mais antigo?"
     },
     "alt:omnigraffle:orig.rev.qa[1].a": {
-      "h": "93623f87199a",
-      "t": "Você precisa do macOS 14 ou posterior em um Mac, ou da versão 16 ou posterior em um iPhone ou iPad. Experimente a avaliação gratuita de 14 dias antes de pagar."
+      "h": "95c7be72c54e",
+      "t": "Você precisa do macOS 14 ou mais recente em um Mac, ou da versão 16 ou mais recente em um iPhone ou iPad. A Omni Group oferece um período de teste gratuito de 14 dias."
     },
     "alt:omnigraffle:orig.rev.qa[1].sources[0]": {
       "h": "0f2947f6762e",
@@ -137,12 +137,12 @@
       "t": "O Excalidraw é um quadro branco gratuito para desenhar com colegas. Eles podem **participar pelo navegador sem criar uma conta**."
     },
     "alt:omnigraffle:app:excalidraw.slides[0].alt": {
-      "h": "31aef7811ff5",
-      "t": "Um plano de lançamento no Excalidraw. A caixa Build é arrastada para a direita e de volta, e as setas continuam conectadas."
+      "h": "b73d1aee06a2",
+      "t": "Um fluxograma de acesso com link compartilhado no Excalidraw. O losango “Has access?” é arrastado para baixo com as três setas vinculadas acompanhando, e depois volta com desfazer ao ponto de partida."
     },
     "alt:omnigraffle:app:excalidraw.slides[0].clip.alt": {
-      "h": "31aef7811ff5",
-      "t": "Um plano de lançamento no Excalidraw. A caixa Build é arrastada para a direita e de volta, e as setas continuam conectadas."
+      "h": "b73d1aee06a2",
+      "t": "Um fluxograma de acesso com link compartilhado no Excalidraw. O losango “Has access?” é arrastado para baixo com as três setas vinculadas acompanhando, e depois volta com desfazer ao ponto de partida."
     },
     "alt:omnigraffle:app:excalidraw.rev.intro": {
       "h": "a53890c4d8a1",
@@ -165,8 +165,8 @@
       "t": "**Não há escala de desenho nem acabamento formal.** Você não tem réguas nem unidades reais para plantas, e uma pessoa alerta que o visual de esboço parece pouco profissional em diagramas voltados a clientes."
     },
     "alt:omnigraffle:app:excalidraw.rev.bad[1]": {
-      "h": "1dfc25dec9ca",
-      "t": "**Desenhos existentes do OmniGraffle não vêm junto.** O Excalidraw não consegue abrir arquivos do OmniGraffle, e um SVG exportado chega como uma única imagem plana e não editável."
+      "h": "d55917223d36",
+      "t": "**Desenhos existentes do OmniGraffle não são transferidos.** O Excalidraw não consegue abrir arquivos OmniGraffle, e um SVG exportado pode chegar como uma imagem plana e não editável (o nosso chegou assim)."
     },
     "alt:omnigraffle:app:excalidraw.rev.bad[2]": {
       "h": "201f01b76c3d",
@@ -305,8 +305,8 @@
       "t": "**Você não consegue arrastar uma linha para fora do caminho.** Fluxogramas podem acabar com desvios longos, e seus únicos controles são o estilo DOT ou trocar os layouts."
     },
     "alt:omnigraffle:app:graphviz.rev.bad[2]": {
-      "h": "42f8c0ba161e",
-      "t": "**Redes muito grandes podem falhar no navegador.** Um usuário relatou que um diagrama grande falhou no editor web, então teste primeiro uma parte."
+      "h": "0aeb1cf416fb",
+      "t": "**Redes muito grandes podem falhar no navegador.** Um usuário relatou que um diagrama grande falhou no editor web."
     },
     "alt:omnigraffle:app:graphviz.rev.q[0].text": {
       "h": "c3f1a2e4d8e7",
@@ -397,8 +397,8 @@
       "t": "Não abre arquivos do OmniGraffle"
     },
     "alt:omnigraffle:compat.table.row[0].c[1]": {
-      "h": "26dc4727d649",
-      "t": "O SVG abre como uma única imagem plana"
+      "h": "2055b6e8c2d9",
+      "t": "SVG pode abrir como uma imagem plana"
     },
     "alt:omnigraffle:compat.table.row[0].c[2]": {
       "h": "3eebd3a6af4f",
@@ -697,8 +697,8 @@
       "t": "Qual deles abre arquivos do Visio?"
     },
     "cmp:omnigraffle:qa[4][1]": {
-      "h": "79e6af68cffb",
-      "t": "**Apenas o OmniGraffle, com a versão Pro.** Confira o texto e as formas depois de importar um arquivo."
+      "h": "f5f38ce681f0",
+      "t": "**Somente o OmniGraffle, com o Pro.** A Omni Group lista a importação de Visio como um recurso Pro; não testamos um arquivo Visio aqui."
     },
     "cmp:omnigraffle:qa[4][2]": {
       "h": "8b2748fcd748",

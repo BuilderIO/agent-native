@@ -181,12 +181,12 @@
       "t": "**Importe um vídeo público do Loom.** O Clips salva uma cópia quando o Loom oferece um arquivo MP4 para download. Caso contrário, usa o player do Loom. Não testamos uma importação."
     },
     "alt:loom:app:clips.rev.bad[0]": {
-      "h": "4cf3b355f5e3",
-      "t": "**O armazenamento pode ter custo extra.** Você pode conectar o Builder.io, que tem um plano grátis, ou usar seu próprio armazenamento compatível com S3. Confira quanto vai pagar à medida que sua biblioteca crescer."
+      "h": "d63f99533de5",
+      "t": "**O armazenamento pode custar extra conforme sua biblioteca cresce.** Você pode conectar o Builder.io, que tem um nível gratuito, ou usar seu próprio armazenamento compatível com S3."
     },
     "alt:loom:app:clips.rev.bad[1]": {
-      "h": "abfbc5aa4445",
-      "t": "**Por padrão, as novas gravações são públicas.** Qualquer pessoa com o link pode assistir, a menos que você ou um administrador altere essa configuração. Confira antes de enviar o link."
+      "h": "ff327bce6210",
+      "t": "**Novas gravações são públicas por padrão.** Qualquer pessoa com o link pode assistir, a menos que você ou um administrador altere a configuração."
     },
     "alt:loom:app:clips.rev.qa[0].q": {
       "h": "67fee0f73d21",
@@ -209,8 +209,8 @@
       "t": "Como saber se tenho uma cópia do meu vídeo do Loom?"
     },
     "alt:loom:app:clips.rev.qa[1].a": {
-      "h": "5648d83a2b74",
-      "t": "**Se o editor do Clips não aparecer, o vídeo ainda será reproduzido pelo Loom.** Nesse caso, mantenha o original no Loom.\n\nAinda não testamos uma importação."
+      "h": "6ee71e0823be",
+      "t": "**Se o editor do Clips não aparecer, o vídeo ainda reproduz a partir do Loom.** Não tentamos uma importação por conta própria."
     },
     "alt:loom:app:clips.rev.qa[1].sources[0]": {
       "h": "e78fa5ed74e6",
@@ -229,16 +229,16 @@
       "t": "Seus vídeos do Loom vão abrir no Cap ou no Clips?"
     },
     "alt:loom:compat.body": {
-      "h": "51ca31b47dbe",
-      "t": "**Confira a cópia antes de cancelar o Loom.** Reproduza o vídeo transferido e teste um corte.\n\nSe ele ainda for reproduzido pelo Loom, você ainda não tem uma cópia própria. O importador do Loom no Cap exige o Cap Pro.\n\nO Clips precisa de um servidor e de um armazenamento conectado por você."
+      "h": "8cd68ac76571",
+      "t": "**Um vídeo que ainda reproduz a partir do Loom ainda não é uma cópia sua.** O importador de Loom do Cap precisa do Cap Pro.\n\nO Clips precisa de um servidor com armazenamento que você conecta."
     },
     "alt:loom:compat.evidence": {
       "h": "5d2ddf1cfc39",
       "t": "Guia do Cap para migrar do Loom"
     },
     "alt:loom:compat.table.takeaway": {
-      "h": "768d47253ae0",
-      "t": "Mantenha o original no Loom **até conferir a cópia**."
+      "h": "b73ea064f539",
+      "t": "**O Clips só pode incorporar um vídeo do Loom quando o Loom não oferece MP4.**"
     },
     "alt:loom:compat.table.caption": {
       "h": "428a621674e1",
@@ -397,8 +397,8 @@
       "t": "Posso trazer meus vídeos do Loom para o Agent-Native Clips?"
     },
     "cmp:loom:qa[0][1]": {
-      "h": "177cb1e76612",
-      "t": "**Sim, um link público por vez.** O Clips copia o vídeo quando o Loom disponibiliza o arquivo, junto com qualquer transcrição pública.\n\nQuando isso não acontece, o vídeo continua sendo reproduzido pelo Loom, mas não pode ser editado no Clips. Por isso, mantenha o original no Loom. Não testamos isso por conta própria."
+      "h": "ae0eb0fa4f2d",
+      "t": "**Sim, um link público por vez.** O Clips copia o vídeo quando o Loom disponibiliza o arquivo, junto com qualquer transcrição pública.\n\nQuando não disponibiliza, o vídeo ainda reproduz a partir do Loom e não pode ser editado no Clips. Não tentamos isso por conta própria."
     },
     "cmp:loom:qa[0][2]": {
       "h": "e78fa5ed74e6",
@@ -409,8 +409,8 @@
       "t": "O Agent-Native Clips é mesmo gratuito?"
     },
     "cmp:loom:qa[1][1]": {
-      "h": "c3090459eb58",
-      "t": "**O aplicativo é, mas o armazenamento e a IA podem não ser.** Você conecta o Builder.io, que tem um plano gratuito, ou seu próprio armazenamento. Confira as cobranças do seu serviço de armazenamento antes de transferir uma biblioteca grande."
+      "h": "faee7967c4e4",
+      "t": "**O app é, mas armazenamento e IA podem não ser.** Você conecta o Builder.io, que tem um nível gratuito, ou seu próprio armazenamento, e as cobranças de armazenamento crescem com a biblioteca que você move."
     },
     "cmp:loom:qa[1][2]": {
       "h": "8b78c2dc025a",
@@ -421,8 +421,8 @@
       "t": "Quem pode assistir ao que gravo no Agent-Native Clips?"
     },
     "cmp:loom:qa[2][1]": {
-      "h": "57a86ca3b806",
-      "t": "**Qualquer pessoa com o link, a menos que você ou o administrador da sua equipe altere isso.** Você pode limitar o vídeo à sua equipe ou só a você, ou adicionar uma senha. Faça isso antes de enviar o link."
+      "h": "9a1c86c2c0d6",
+      "t": "**Qualquer pessoa com o link, a menos que você ou o administrador da sua equipe altere isso.** Você pode limitar um vídeo à sua equipe ou a você mesmo, ou adicionar uma senha."
     },
     "cmp:loom:qa[2][2]": {
       "h": "333a1d661736",

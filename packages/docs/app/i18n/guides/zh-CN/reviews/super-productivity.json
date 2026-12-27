@@ -109,8 +109,8 @@
       "t": "导入内容"
     },
     "rev:super-productivity:compat.table.takeaway": {
-      "h": "1c228903bfd7",
-      "t": "先试着导入一个项目。在停止使用 Todoist 前，检查重复日期并重新设置提醒。"
+      "h": "ea7077a3312d",
+      "t": "分区、提醒、附件文件、已完成任务和子任务标签在导入时不会保留，而且 Todoist CSV 文件无法读取。"
     },
     "rev:super-productivity:compat.table.col[0]": {
       "h": "6e7d50e84f47",

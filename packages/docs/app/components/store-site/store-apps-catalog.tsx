@@ -208,7 +208,7 @@ export function StoreApps() {
                           e.target.value === "category" ? "" : e.target.value,
                         )
                       }
-                      className="rounded-full border border-solid border-[var(--b-border-default)] bg-[var(--b-bg-raised)] px-3 py-2 text-sm text-[var(--b-text-primary)]"
+                      className="rounded-[var(--b-radius)] border border-solid border-[var(--b-border-default)] bg-[var(--b-bg-raised)] px-3 py-2 text-sm text-[var(--b-text-primary)]"
                     >
                       <option value="category">{t("store.category")}</option>
                       <option value="stars">{t("store.stars")}</option>

@@ -85,7 +85,7 @@ export const omnigraffleAlternatives: AlternativesGuide = {
         },
         {
           q: "Will OmniGraffle run on my older Mac?",
-          a: "You need macOS 14 or newer on a Mac, or version 16 or newer on an iPhone or iPad. Try the free 14-day trial before you pay.",
+          a: "You need macOS 14 or newer on a Mac, or version 16 or newer on an iPhone or iPad. Omni Group offers a free 14-day trial.",
           sources: [
             [
               "OmniGraffle’s prices",
@@ -126,7 +126,7 @@ export const omnigraffleAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**There’s no drawing scale or formal polish.** You get no rulers or real-world units for floor plans, and one user warns its sketchy look feels unprofessional for customer-facing diagrams.",
-          "**Existing OmniGraffle drawings don’t come over.** Excalidraw can’t open OmniGraffle files, and an exported SVG arrives as one flat, uneditable picture.",
+          "**Existing OmniGraffle drawings don’t come over.** Excalidraw can’t open OmniGraffle files, and an exported SVG can arrive as one flat, uneditable picture (ours did).",
           "**Managing multiple drawings is clumsy.** The free editor keeps one drawing in browser storage, which clearing browser data can erase.",
         ],
         quotes: [
@@ -229,7 +229,7 @@ export const omnigraffleAlternatives: AlternativesGuide = {
         bad: [
           "**You can’t nudge a single box or label.** Unlike OmniGraffle, every tweak has to be typed in DOT text or solved by switching layout algorithms.",
           "**You can’t drag a line out of the way.** Flowcharts can end up with long detours, and your only controls are DOT styling or switching layouts.",
-          "**Very large networks can fail in the browser.** One user reported a large diagram failing in the web editor, so test a slice first.",
+          "**Very large networks can fail in the browser.** One user reported a large diagram failing in the web editor.",
         ],
         quotes: [
           {
@@ -294,7 +294,7 @@ export const omnigraffleAlternatives: AlternativesGuide = {
           app: "Excalidraw",
           cells: [
             { status: "missing", text: "Cannot open OmniGraffle files" },
-            { status: "missing", text: "SVG opens as one flat picture" },
+            { status: "missing", text: "SVG can open as one flat picture" },
             "You’ll need to **redraw any shapes you want to edit separately**.",
           ],
         },

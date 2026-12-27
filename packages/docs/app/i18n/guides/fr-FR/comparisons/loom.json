@@ -181,12 +181,12 @@
       "t": "**Importez une vidéo Loom publique.** Clips enregistre une copie lorsque Loom propose un fichier MP4 téléchargeable ; sinon, il utilise le lecteur de Loom. Nous n’avons pas essayé d’importer une vidéo."
     },
     "alt:loom:app:clips.rev.bad[0]": {
-      "h": "4cf3b355f5e3",
-      "t": "**Le stockage peut entraîner des frais supplémentaires.** Vous pouvez connecter Builder.io, qui propose une offre gratuite, ou utiliser votre propre espace de stockage compatible S3. Vérifiez le coût à mesure que votre bibliothèque grandit."
+      "h": "d63f99533de5",
+      "t": "**Le stockage peut coûter plus cher à mesure que votre bibliothèque grandit.** Vous pouvez connecter Builder.io, qui propose un niveau gratuit, ou utiliser votre propre stockage compatible S3."
     },
     "alt:loom:app:clips.rev.bad[1]": {
-      "h": "abfbc5aa4445",
-      "t": "**Les nouveaux enregistrements sont publics par défaut.** Toute personne qui a le lien peut les regarder, sauf si vous ou un administrateur modifiez le réglage. Vérifiez-le avant d’envoyer le lien."
+      "h": "ff327bce6210",
+      "t": "**Les nouveaux enregistrements sont publics par défaut.** Toute personne disposant du lien peut les regarder, sauf si vous ou un administrateur modifiez le réglage."
     },
     "alt:loom:app:clips.rev.qa[0].q": {
       "h": "67fee0f73d21",
@@ -209,8 +209,8 @@
       "t": "Comment savoir si j’ai ma propre copie d’une vidéo Loom ?"
     },
     "alt:loom:app:clips.rev.qa[1].a": {
-      "h": "5648d83a2b74",
-      "t": "**Si l’éditeur Clips ne s’affiche pas, la vidéo est toujours lue depuis Loom.** Dans ce cas, gardez l’original dans Loom.\n\nNous n’avons pas essayé d’importer une vidéo nous-mêmes."
+      "h": "6ee71e0823be",
+      "t": "**Si l’éditeur Clips ne s’affiche pas, la vidéo continue de se lire depuis Loom.** Nous n’avons pas essayé d’importation nous-mêmes."
     },
     "alt:loom:app:clips.rev.qa[1].sources[0]": {
       "h": "e78fa5ed74e6",
@@ -229,16 +229,16 @@
       "t": "Vos vidéos Loom s’ouvriront-elles dans Cap ou Clips ?"
     },
     "alt:loom:compat.body": {
-      "h": "51ca31b47dbe",
-      "t": "**Vérifiez la copie avant de résilier Loom.** Lisez la vidéo transférée et essayez de la découper.\n\nSi elle est toujours lue depuis Loom, vous n’avez pas encore votre propre copie. L’outil d’importation Loom de Cap nécessite Cap Pro.\n\nClips nécessite un serveur avec un espace de stockage que vous connectez."
+      "h": "8cd68ac76571",
+      "t": "**Une vidéo qui se lit encore depuis Loom n’est pas encore votre propre copie.** L’importateur Loom de Cap requiert Cap Pro.\n\nClips requiert un serveur avec un stockage que vous connectez."
     },
     "alt:loom:compat.evidence": {
       "h": "5d2ddf1cfc39",
       "t": "Guide de Cap pour passer de Loom"
     },
     "alt:loom:compat.table.takeaway": {
-      "h": "768d47253ae0",
-      "t": "Gardez l’original dans Loom **jusqu’à ce que vous ayez vérifié la copie**."
+      "h": "b73ea064f539",
+      "t": "**Clips peut intégrer une vidéo Loom uniquement quand Loom ne propose pas de MP4.**"
     },
     "alt:loom:compat.table.caption": {
       "h": "428a621674e1",
@@ -397,8 +397,8 @@
       "t": "Puis-je importer mes vidéos Loom dans Agent-Native Clips ?"
     },
     "cmp:loom:qa[0][1]": {
-      "h": "177cb1e76612",
-      "t": "**Oui, avec un seul lien public à la fois.** Clips copie la vidéo lorsque Loom rend le fichier disponible, ainsi que toute transcription publique.\n\nSi Loom ne rend pas le fichier disponible, la vidéo reste lisible depuis Loom, mais ne peut pas être modifiée dans Clips. Gardez donc l’original dans Loom. Nous ne l’avons pas essayé nous-mêmes."
+      "h": "ae0eb0fa4f2d",
+      "t": "**Oui, un lien public à la fois.** Clips copie la vidéo quand Loom met le fichier à disposition, ainsi que toute transcription publique.\n\nQuand Loom ne le fait pas, la vidéo continue de se lire depuis Loom et ne peut pas être modifiée dans Clips. Nous n’avons pas essayé nous-mêmes."
     },
     "cmp:loom:qa[0][2]": {
       "h": "e78fa5ed74e6",
@@ -409,8 +409,8 @@
       "t": "Agent-Native Clips est-il vraiment gratuit ?"
     },
     "cmp:loom:qa[1][1]": {
-      "h": "c3090459eb58",
-      "t": "**L’application est gratuite, mais le stockage et l’IA peuvent être payants.** Vous connectez Builder.io, qui propose une offre gratuite, ou votre propre espace de stockage. Vérifiez les frais de stockage avant d’y déplacer une grande vidéothèque."
+      "h": "faee7967c4e4",
+      "t": "**L’app l’est, mais pas nécessairement le stockage ni l’IA.** Vous connectez Builder.io, qui propose un niveau gratuit, ou votre propre stockage, et les frais de stockage augmentent avec la bibliothèque que vous déplacez."
     },
     "cmp:loom:qa[1][2]": {
       "h": "8b78c2dc025a",
@@ -421,8 +421,8 @@
       "t": "Qui peut regarder mes enregistrements dans Agent-Native Clips ?"
     },
     "cmp:loom:qa[2][1]": {
-      "h": "57a86ca3b806",
-      "t": "**Toute personne ayant le lien, sauf si vous ou l’administrateur de votre équipe modifiez ce réglage.** Vous pouvez limiter l’accès à votre équipe ou à vous-même, ou ajouter un mot de passe. Faites-le avant d’envoyer le lien."
+      "h": "9a1c86c2c0d6",
+      "t": "**Toute personne disposant du lien, sauf si vous ou l’administrateur de votre équipe modifiez cela.** Vous pouvez limiter une vidéo à votre équipe ou à vous-même, ou ajouter un mot de passe."
     },
     "cmp:loom:qa[2][2]": {
       "h": "333a1d661736",

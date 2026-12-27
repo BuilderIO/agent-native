@@ -34,7 +34,7 @@ export const openpencil: AppGuide = {
     ],
     bad: [
       "**Clients can’t click through a flow.** Switches and menus can respond in a preview and you can present slides, but use Figma or FigCraft to link whole screens.",
-      "**Check the design in Figma before signing off.** Files that looked different in OpenPencil often looked right again in Figma.",
+      "**OpenPencil’s own view can look wrong even when the saved file is fine.** All 11 files we could judge looked different inside OpenPencil, while 19 of 20 returned copies matched back in Figma.",
       "**Pictures can disappear or lose color.** Imported images can turn into gray boxes, lose embedded logos or flatten into black silhouettes.",
       "**Building a design system takes extra work.** You can’t replace text across a design, create new text and color styles or connect to Figma’s libraries.",
     ],
@@ -77,12 +77,13 @@ export const openpencil: AppGuide = {
       "OpenPencil documents code export, but lacks a full inspect view. Figma’s full Dev Mode needs a Dev or Full seat.",
     ai: "Figma’s AI has a credit limit. OpenPencil documents an AI chat, which we haven’t tried.",
     "own-ai":
-      "OpenPencil works with a paid AI account of your own, or your ChatGPT plan in the desktop app. Figma lists AI models and credit limits, but the pages we checked don’t say whether you can connect your own AI account.",
+      "OpenPencil works with a paid AI account of your own, or your ChatGPT plan in the desktop app. You can connect an outside AI agent to edit Figma designs. We couldn’t confirm that you can use your own account with Figma’s built-in AI.",
     "own-files":
       "Figma keeps your files on its servers, and you can save copies. OpenPencil keeps ordinary files on your computer.",
     "open-figma":
       "OpenPencil works directly with local Figma files. Use Save As to keep the original.",
-    "save-figma": "Check complex designs in Figma before you send them back.",
+    "save-figma":
+      "Colors, text and parts of components can change in complex designs.",
     components:
       "Change the main button and every copy follows, in Figma and in OpenPencil.",
     "auto-layout": "Both can resize and space a design as its contents change.",
@@ -95,14 +96,14 @@ export const openpencil: AppGuide = {
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "Use Save As and check any complex .fig file back in Figma before sending it to a teammate.",
+        "**19 of 20 returned copies matched in Figma**, though every design we could judge looked different inside OpenPencil itself.",
       columns: ["Result", "What to expect"],
       rows: [
         {
           app: "Local Figma files (.fig)",
           cells: [
             { status: "partial", text: "19 of 20 matched in Figma" },
-            "Figma reopened all 20 copies cleanly, and **19 matched apart from the edit**. Files often look different inside OpenPencil itself, and a large design can time out on Linux.",
+            "Figma reopened all 20 copies cleanly, and **19 matched apart from the edit**. Every design we could judge on opening looked different inside OpenPencil itself, and one timed out on Linux.",
           ],
         },
         {
@@ -128,7 +129,7 @@ export const openpencil: AppGuide = {
     },
   },
   takeaway:
-    "**Choose OpenPencil for small edits and exports** from local Figma files without an account. Check the copy in Figma before sending it back.\n\nKeep Figma for prototypes, plugins and shared libraries.",
+    "**Choose OpenPencil for small edits and exports** from local Figma files without an account, though complex designs can still shift.\n\nKeep Figma for prototypes, plugins and shared libraries.",
   feedback:
     "One person uses OpenPencil in place of Figma. Another found it slow for sketching.",
   method: [
@@ -181,12 +182,12 @@ export const openpencil: AppGuide = {
       blocks: [
         {
           text: [
-            "**OpenPencil works well for quick wording changes.** Text edits stay editable when the file goes back to Figma.",
+            "**OpenPencil works well for quick wording changes.** Every changed heading stayed editable when our copies went back to Figma.",
           ],
         },
         {
           text: [
-            "Check the final layout in Figma because files can look different in OpenPencil. Missing or substituted fonts (five in the screen below) can shift line breaks.",
+            "Files can look different in OpenPencil than in Figma, and missing or substituted fonts can shift line breaks.",
           ],
         },
         {

@@ -29,8 +29,8 @@
       "t": "**오프라인 옵션이 있습니다.** tldraw는 무료 데스크톱 앱이 계정 없이 컴퓨터 파일로 동작한다고 말합니다."
     },
     "alt:tldraw:orig.rev.bad[0]": {
-      "h": "7542278f803d",
-      "t": "**가입하기 전에 그림을 저장하세요.** 사용자 한 사람은 tldraw 클라우드 서비스에 가입했을 때 브라우저 저장소 파일들을 잃었다고 보고했습니다."
+      "h": "3b79214ff58e",
+      "t": "**브라우저에 저장한 그림은 가입할 때 사라질 수 있습니다.** 한 사용자는 tldraw 클라우드 서비스에 가입할 때 브라우저 저장소의 파일을 잃었다고 보고했습니다."
     },
     "alt:tldraw:orig.rev.bad[1]": {
       "h": "e1fdcdef8923",
@@ -121,12 +121,12 @@
       "t": "Excalidraw는 **계정 없이 함께 스케치할 수 있는** 무료 화이트보드입니다. Excalidraw는 tldraw 파일을 열 수 없으므로 기존 보드는 tldraw에 보관하세요."
     },
     "alt:tldraw:app:excalidraw.slides[0].alt": {
-      "h": "31aef7811ff5",
-      "t": "Excalidraw의 출시 계획. Build 상자가 오른쪽으로 끌려갔다 돌아오고 화살표는 붙어 남습니다."
+      "h": "b73d1aee06a2",
+      "t": "Excalidraw에서 공유 링크 액세스 흐름도를 보여준다. Has access? 마름모를 아래로 끌면 연결된 화살표 세 개가 모두 따라오고, 이후 실행 취소로 처음 위치로 돌아온다."
     },
     "alt:tldraw:app:excalidraw.slides[0].clip.alt": {
-      "h": "31aef7811ff5",
-      "t": "Excalidraw의 출시 계획. Build 상자가 오른쪽으로 끌려갔다 돌아오고 화살표는 붙어 남습니다."
+      "h": "b73d1aee06a2",
+      "t": "Excalidraw에서 공유 링크 액세스 흐름도를 보여준다. Has access? 마름모를 아래로 끌면 연결된 화살표 세 개가 모두 따라오고, 이후 실행 취소로 처음 위치로 돌아온다."
     },
     "alt:tldraw:app:excalidraw.slides[1].alt": {
       "h": "9eff4aec2802",
@@ -221,8 +221,8 @@
       "t": "Excalidraw에서 보낸 PNG를 계속 편집할 수 있나요?"
     },
     "alt:tldraw:app:excalidraw.rev.qa[1].a": {
-      "h": "b5ce5e600892",
-      "t": "PNG 메뉴는 “Include drawing data”를 제공합니다. PNG가 편집용으로 다시 열리는지는 확인하지 않았습니다. 그림 파일도 보관하세요."
+      "h": "655fda9cebb8",
+      "t": "PNG 메뉴는 “Include drawing data”를 제공합니다. 내보낸 PNG가 편집을 위해 다시 열리는지는 확인하지 않았습니다."
     },
     "alt:tldraw:app:excalidraw.rev.qa[1].sources[0]": {
       "h": "9303c16b6f7a",
@@ -357,8 +357,8 @@
       "t": "tldraw 파일을 열 수 없음"
     },
     "alt:tldraw:compat.table.row[1].c[1]": {
-      "h": "fa896e54f4c8",
-      "t": "AFFiNE의 가져오기 메뉴에는 **tldraw가 없습니다**. .tldr 파일을 가져와도 문서가 만들어지지 않습니다."
+      "h": "a90d9dc71baf",
+      "t": "AFFiNE의 Import 메뉴는 **tldraw를 명시하지 않으며**, .tldr 파일을 Markdown 가져오기에 넣어도 문서가 생기지 않았습니다."
     },
     "orig:tldraw:plans": {
       "h": "50dac0b4cb0e",
@@ -731,6 +731,10 @@
     "cmp:tldraw:trial.gn[AFFiNE]": {
       "h": "7ba1c703a94c",
       "t": "이 등급은 로딩 후 오프라인 상태의 웹 앱에서 그림 560개가 있는 보드 하나로 측정한 것입니다."
+    },
+    "alt:tldraw:app:affine.slides[1].alt": {
+      "h": "abc038f33861",
+      "t": "체크리스트, 작은 가격 표, 낡은 버스 사진이 있는 AFFiNE의 Spring catalogue plan 페이지"
     }
   }
 }

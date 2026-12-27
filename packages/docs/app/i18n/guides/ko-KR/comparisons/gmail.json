@@ -269,8 +269,8 @@
       "t": "**Gmail 계정을 위한 무료 데스크톱 앱을 원한다면 먼저 Thunderbird를 사용해 보세요.** 오프라인으로 사용할 수 있고 여러 계정을 한곳에서 관리할 수 있습니다.\n\n**같은 받은편지함을 웹에서 다른 방식으로 보고 싶다면 Agent-Native Mail을 사용해 보세요.** 휴대전화에서 Gmail 앱을 자주 사용한다면 Gmail을 계속 사용하세요."
     },
     "cmp:gmail:method": {
-      "h": "4dc4b2464539",
-      "t": "블로그 게시물, 모바일 업데이트, 제한적 롤아웃은 완전한 웹 릴리스 기록을 주지 않으므로 Gmail Development 등급을 제거했습니다.\n\nGmail 답변은 Google 도움말 페이지에서 가져왔습니다. 이 페이지는 새 Agent-Native Mail 웹 앱을 다룹니다. Apps & Mods 목록과 공개 모드 그림을 사용했습니다. 확인할 수 없는 내용은 알 수 없음으로 표시합니다. Agent-Native Mail은 당사가 만듭니다.\n\nThunderbird 답변은 공개 코드와 릴리스 날짜에서 가져왔습니다. 그림을 위해 가상의 메일과 이벤트로 Linux에서 Thunderbird 153.9 장기 릴리스를 열었습니다. 계정을 연결하거나 기능을 테스트하지 않았습니다.\n\n여기서 호환성은 저장된 메일 파일(.eml, .mbox)을 여는 것을 의미합니다. 세 앱 모두 Gmail 사서함과 작동하므로, 메일을 파일로 보관할 때만 중요합니다.\n\nGemini 모델이 이 페이지의 사용자 리뷰 정리를 도왔습니다. 그 제작자인 Google은 Gmail도 만듭니다.\n\nGmail은 Google LLC의 상표입니다. 이 가이드는 어떤 방식으로도 Google의 지지나 제휴가 아닙니다."
+      "h": "d48df25fa9e4",
+      "t": "웹에서 Gmail 업데이트가 다섯 달 동안 있었던 것을 확인했습니다. Google 발표는 모든 출시가 끝난 시점을 알려 주지 않습니다.\n\nGmail 답변은 Google 도움말 페이지에서 가져왔습니다. 이 페이지는 더 새로운 Agent-Native Mail 웹 앱을 다룹니다. Apps & Mods의 목록과 공개된 모드 사진을 사용했습니다. 확인할 수 없는 내용은 알 수 없음으로 표시했습니다. Agent-Native Mail은 저희가 만듭니다.\n\nThunderbird 답변은 공개 코드와 릴리스 날짜에서 가져왔습니다. 사진에서는 Linux에서 만든 메일과 일정으로 Thunderbird 153.9, 장기 릴리스를 열었습니다. 계정은 연결하지 않았고 기능은 시험하지 않았습니다.\n\n여기서 호환성이란 저장한 메일 파일(.eml 및 .mbox)을 여는 것입니다. 세 앱 모두 Gmail 받은편지함과 함께 작동하므로, 메일을 파일로 보관할 때만 중요합니다.\n\nGemini 모델이 이 페이지의 사용자 리뷰를 정리하는 데 도움을 줬습니다. 그 제조사인 Google은 Gmail도 만듭니다.\n\nGmail은 Google LLC의 상표입니다. 이 가이드는 Google의 승인이나 제휴를 받지 않았습니다."
     },
     "cmp:gmail:row:accounts.note": {
       "h": "a4ba24ad75c3",
@@ -465,8 +465,8 @@
       "t": "테스트하지 않음"
     },
     "gr:alternatives/gmail:Gmail:Development.s": {
-      "h": "2cb908aa5fc8",
-      "t": "모바일 업데이트와 단계적 출시 안내는 웹에서의 Gmail 출시 전체 기록을 제공하지 않습니다."
+      "h": "312d8727c8da",
+      "t": "웹에서 Gmail 업데이트가 다섯 달 동안 있었던 것을 확인했습니다. Google 발표는 모든 출시가 끝난 시점을 알려 주지 않습니다."
     },
     "gr:alternatives/gmail:Gmail:Development.st": {
       "h": "5f1009f86533",
@@ -489,8 +489,8 @@
       "t": "보고서 부족"
     },
     "alt:gmail:app:mail.rev.bad[1]": {
-      "h": "9ef6f9cfcc00",
-      "t": "**휴대폰의 Gmail 앱을 완전히 대체하지 못할 수도 있어요.** 휴대폰 앱, 오프라인 메일 또는 여러 계정을 한 목록에서 볼 수 있는지 확인하지 않았어요."
+      "h": "c7ae89c45b55",
+      "t": "**연결이 필요합니다.** Agent-Native Mail에는 오프라인 모드도 자체 휴대폰 앱도 없습니다."
     },
     "cmp:gmail:speed[Thunderbird]": {
       "h": "e9a55cb8c91f",

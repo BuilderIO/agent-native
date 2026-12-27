@@ -12,7 +12,7 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
       "Can you edit a diagram in drawDB or ChartDB and take it back to dbdiagram.io?",
     table: {
       takeaway:
-        "Keep your original DBML. We graded drawDB on the round trip and ChartDB only on opening files, so the grades measure different things.",
+        "The grades measure different things: drawDB on the round trip, ChartDB only on opening files. Keep your original DBML beside any copy you move.",
       columns: [
         "DBML from dbdiagram.io",
         "Saving and reopening",
@@ -40,12 +40,12 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
           cells: [
             { status: "partial", text: "4 of 10 opened with every table" },
             { status: "partial", text: "1 of 20 complete" },
-            "Many designs may not open, and empty text defaults can be lost. Links between tables went unchecked, because none of the opened copies had any.",
+            "Many designs may not open, and empty text defaults can be lost. Links between tables went unchecked because none of the opened copies had any, and we reopened copies only in ChartDB, not dbdiagram.io.",
           ],
         },
       ],
     },
-    body: "**Check column defaults and indexes after moving a DBML file.** In drawDB, an empty-string default can disappear while a text default survives. Its DBML export includes table and column notes but leaves out areas and sticky notes.",
+    body: "**Column defaults and indexes can break when moving a DBML file.** In drawDB, an empty-string default can disappear while a text default survives, and renaming a column left an index pointing at the old column name in two of our exports. Its DBML export includes table and column notes but leaves out areas and sticky notes.",
     evidence: {
       label: "How we check file compatibility",
       href: "/oss-benchmarks/methodology/#scoring",
@@ -65,7 +65,7 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
       ],
       bad: [
         "**Export may require an account.** One user reported having to sign in to export a diagram.",
-        "**Check the layout before presenting.** One user reported that dbdiagram.io sometimes moved their tables.",
+        "**A user reported dbdiagram.io moved their tables during a presentation.**",
         "**Grouping tables costs extra.** dbdiagram.io lists groups, sticky notes and colored headers under Personal Pro, at $8 a month paid yearly.",
       ],
       quotes: [
@@ -215,7 +215,7 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
     },
     chartdb: {
       intro:
-        "ChartDB is an open-source diagram editor for people who **start from SQL and want to export SQL again**. Check imported DBML carefully.",
+        "ChartDB is an open-source diagram editor for people who **start from SQL and want to export SQL again**.",
       slides: [
         {
           src: "/store-preview/guides/dbdiagram-io/diagram-chartdb.webp",

@@ -216,10 +216,6 @@
       "h": "5f410d0f28cf",
       "t": "**Ja. Wählen Sie in einem Git-Projekt im Modellauswahlmenü eines neuen Threads mehrere Modelle mit Umschalt-Klick aus.** Jedes Modell bearbeitet dieselbe Anfrage in einem eigenen Thread und einer eigenen Projektkopie. Die Ergebnisse vergleichen Sie selbst."
     },
-    "rev:t3:story:several-models.b[1].img[0].alt": {
-      "h": "621d21b9375e",
-      "t": "T3 Code mit einer Unterhaltungsliste links und einer Anfrage, an der Claude, Codex, Muse und Gemini arbeiten"
-    },
     "rev:t3:story:several-models.credit[0]": {
       "h": "949b2bad4e06",
       "t": "Quellen: "

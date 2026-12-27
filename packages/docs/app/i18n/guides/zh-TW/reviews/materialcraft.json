@@ -29,8 +29,8 @@
       "t": "如果要製作簡單的牆面或彩繪表面，MaterialCraft 就能完成整個流程。您可以建立圖樣、在模型上查看、用滑桿調整，並儲存遊戲或 3D 應用程式所需的圖像。"
     },
     "rev:materialcraft:snag": {
-      "h": "fe17f93aa054",
-      "t": "先用您需要的尺寸試算細緻圖樣，再繼續建立材質的其他部分。有些素材庫區塊無法成功算圖。"
+      "h": "fbbce48c1f08",
+      "t": "**某些材質庫方塊在較高解析度下無法運作。** 180 個材質庫項目中有 17 個在 1024 像素下無法渲染。"
     },
     "rev:materialcraft:comparison": {
       "h": "5697d03daef4",
@@ -41,8 +41,8 @@
       "t": "**如果您需要在其他應用程式中調整材質，請選擇 Designer。**它的 SBSAR 檔案會保留滑桿設定。\n\nMaterialCraft 以大量現成素材涵蓋基本需求。Designer 則提供更多字型選擇。"
     },
     "rev:materialcraft:takeaway": {
-      "h": "65e2ce228af0",
-      "t": "**如果您的遊戲或場景需要完成的圖片，請選擇 MaterialCraft。** 如果您已在使用 Designer，建議先試著開啟最重要的幾個專案副本，再將它們存回來。\n\n**如果客戶需要可調整的 SBSAR 檔案，請繼續使用 Designer。** 趕時間時使用 Designer 也比較安心，因為簡化圖樣或縮小尺寸，不一定能解決算圖失敗的問題。"
+      "h": "481a4ffc9244",
+      "t": "**如果你的遊戲或場景需要完成的影像，可以選擇 MaterialCraft。** 12 個 Designer 專案中只有 4 個傳回時外觀正確，所以它不是處理現有 SBS 材質庫的安全往返編輯器。\n\n**如果客戶需要可調整的 SBSAR 檔案，請繼續使用 Designer。** 在趕工期時它也更安全，因為簡化圖案或縮小尺寸不一定能修復失敗的渲染。"
     },
     "rev:materialcraft:feedback": {
       "h": "5a622464285f",
@@ -73,8 +73,8 @@
       "t": "**細節繁複的材質可能會因錯誤而中止。** 有些方塊遇到太精細的圖樣就會失敗，還有一位檢查過程式碼的人找不到提高限制的設定。"
     },
     "rev:materialcraft:v.bad[1]": {
-      "h": "718440b45aa4",
-      "t": "**請保留 Designer 原始檔。**有些專案轉回時遺失了我們的變更，另一些即使保留了編輯內容，看起來也不一樣。"
+      "h": "9888d12aba72",
+      "t": "**Designer 往返並不可靠。** 12 個專案中有 5 個傳回時遺失了編輯和方塊連接，另外 3 個即使編輯保留下來，外觀也不同了。"
     },
     "rev:materialcraft:win.alt": {
       "h": "2217bb9b3095",
@@ -153,8 +153,8 @@
       "t": "可以開啟我的 Designer 專案嗎？"
     },
     "rev:materialcraft:compat.body": {
-      "h": "c7336cc582ce",
-      "t": "**請在 Designer 中將編輯後的副本與原始檔比較。**MaterialCraft 的開發者沒有保證所有變更都能轉回，而且有些副本的細節比原始檔更精細。"
+      "h": "e4f9006f668b",
+      "t": "**MaterialCraft 儲存時可能改變專案的解析度。** 製作者沒有保證每項編輯都能傳回，我們有兩個副本傳回時細節更豐富，因為 MaterialCraft 儲存了 1024 像素，而原始檔案沒有設定解析度。"
     },
     "rev:materialcraft:compat.evidence": {
       "h": "f34447b469e4",
@@ -165,8 +165,8 @@
       "t": "匯入的檔案"
     },
     "rev:materialcraft:compat.table.takeaway": {
-      "h": "6c93ad5d4228",
-      "t": "請將原始 .sbs 專案和資源資料夾放在一起，並確認副本能在 Designer 中開啟。"
+      "h": "e0741c9ec256",
+      "t": "**12 個 Designer 專案都能開啟，但只有 4 個傳回時外觀正確。** 有 5 個遺失了編輯和方塊連接，而 .sbs 檔案仍需要它獨立的資源資料夾。"
     },
     "rev:materialcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -197,8 +197,8 @@
       "t": "我需要手動畫每一塊磁磚嗎？"
     },
     "rev:materialcraft:story:ready-made-parts.body": {
-      "h": "4281623192c5",
-      "t": "**先建立一塊磁磚，再讓圖樣重複排列。**在這個釉面圖樣中，一個區塊會改變每塊磁磚的顏色，另一個則會柔化邊緣。\n\n想更快開始，可以試試素材庫中的圖樣。先以預計使用的尺寸算圖，再決定是否採用。"
+      "h": "861e940c7a4a",
+      "t": "**先做一片磁磚，讓圖案自行重複。** 在這個釉面圖案中，一個方塊會改變每片磁磚的顏色，另一個方塊則讓邊緣變柔和。\n\n你也可以從現成的材質庫圖案開始，儘管 180 個中有 17 個在 1024 像素下無法渲染。"
     },
     "rev:materialcraft:story:ready-made-parts.img[0].alt": {
       "h": "f46c83da3c61",
@@ -213,16 +213,12 @@
       "t": "轉角處的表面效果會是什麼樣子？"
     },
     "rev:materialcraft:story:check-the-finish.b[0].t[0]": {
-      "h": "3df4f1f48621",
-      "t": "**3D 預覽讓您輕鬆查看邊緣的光澤。**看著光線隨著立方體轉動照亮角落，再將表面效果與平面檢視比較。"
+      "h": "3bacc7aaf39d",
+      "t": "**3D 預覽讓你很容易判斷邊緣的光澤。**立方體旋轉時，高光會在角落之間移動，顯示表面有多光亮。"
     },
     "rev:materialcraft:story:check-the-finish.b[1].t[0]": {
-      "h": "8fe7c1f1d65e",
-      "t": "平面檢視更適合檢查圖樣。要做最後決定時，請在自己的模型上套用表面效果，並使用場景中的燈光查看。"
-    },
-    "rev:materialcraft:story:check-the-finish.clip.alt": {
-      "h": "73148ce02f05",
-      "t": "MaterialCraft 內建的 Atomic 節點圖表，開啟了 3D Rounded cube 和 2D 預覽。在 3D 檢視中拖曳會旋轉著色後的立方體，再拖回去即可恢復原始角度。"
+      "h": "c22e2bbeeb19",
+      "t": "平面檢視較容易看出平鋪重複，而 3D 預覽使用的是它自己的燈光，不是你最終場景的燈光。"
     },
     "rev:materialcraft:story:share-a-material.heading": {
       "h": "e93e100255f6",
@@ -333,16 +329,16 @@
       "t": "MaterialCraft 會使用隨專案儲存的字型，但沒有新增字型的指令。若找不到字型，通常會在未提醒的情況下改用 Liberation Mono。"
     },
     "rev:materialcraft:note:sbs-projects": {
-      "h": "4f118f5c28d6",
-      "t": "請在副本上作業。12 個專案全部開啟，7 個帶著完整編輯回到 Designer，4 個與原始外觀吻合。"
+      "h": "9877ebca1a56",
+      "t": "12 個專案都能開啟，7 個帶著完整編輯傳回 Designer，4 個與原始外觀相符（有 5 個遺失了編輯和方塊連接）。"
     },
     "rev:materialcraft:note:adjust-in-painter": {
       "h": "673d0ac308d7",
       "t": "Designer 的滑桿可在 Substance 3D Painter 中使用。如果兩個應用程式都已安裝，MaterialCraft 的滑桿可在 TextureCraft 桌面應用程式中使用。網頁版只能顯示這些滑桿。"
     },
     "rev:materialcraft:note:ready-made-blocks": {
-      "h": "d3f33da80b84",
-      "t": "在 1024 像素下，Mac 能算出素材庫中 180 個項目的 163 個。建材質前，請先確認您需要的項目。"
+      "h": "bd5d1a5ede35",
+      "t": "180 個材質庫項目中有 163 個在 1024 像素下渲染正常，17 個失敗。"
     },
     "rev:materialcraft:note:svg-artwork": {
       "h": "c3f4e52400d8",

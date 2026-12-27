@@ -25,12 +25,12 @@
       "t": "**Die Tastaturkürzel erfordern etwas Umlernen.** Drücken Sie 4 für eine Viertelnote, wie Sie es in Sibelius tun, und MuseScore Studio gibt Ihnen eine Achtelnote. Die Viertelnote liegt auf 5. Sie können die Tasten neu belegen, wenn Sie das wahnsinnig macht."
     },
     "rev:musescore:result": {
-      "h": "0d0be938f539",
-      "t": "**Jeder Spieler erhält eine eigene Stimme in einem eigenen Tab**, verknüpft mit der vollständigen Partitur. Prüfen Sie dort die Seitenumblätter, bevor Sie drucken, weil ein guter Umbruch in der vollständigen Partitur wenig über die Cello-Stimme aussagt."
+      "h": "7fd8a197639b",
+      "t": "**Jeder Spieler erhält eine eigene Stimme in einem eigenen Tab**, verknüpft mit der Gesamtpartitur. Gute Seitenwechsel in der Gesamtpartitur garantieren keine sauberen Wechsel in einer einzelnen Stimme."
     },
     "rev:musescore:snag": {
-      "h": "289f3905353f",
-      "t": "**Vergrößern Sie vor dem Drucken einer importierten Partitur die Vortragsbezeichnungen.** Wörter und Dynamikangaben können sich überlagern. Das übersieht man leicht, wenn die ganze Seite angezeigt wird."
+      "h": "123b804c4ea8",
+      "t": "**Importierte Wörter und Dynamikangaben können übereinander landen.** Überlappende Zeichen werden auf einer vollen Seite leicht übersehen."
     },
     "rev:musescore:comparison": {
       "h": "5697d03daef4",
@@ -45,8 +45,8 @@
       "t": "**Wählen Sie MuseScore Studio, wenn Sie unterrichten, für eine Schule, Kirche oder eine Gemeinschaftsgruppe arrangieren oder etwas Neues anfangen.** Verknüpfte Stimmen und der Druck sind in jeder Größe kostenlos.\n\nUm eine Sibelius-Partitur zu übernehmen, benötigen Sie einen MusicXML-Export aus einer kostenpflichtigen Sibelius-Version.\n\n**Bleiben Sie bei Sibelius, wenn ein Verlag oder Notenkopist Sibelius-Dateien erwartet**, wenn Sie sich auf das automatische Seitenlayout verlassen oder ein Konzert kurz bevorsteht und die Stimmen bereits auf den Notenpulten liegen. Wenn Sie ein Regal voller älterer Partituren haben, behalten Sie beide Programme eine Weile und übertragen Sie jedes Stück, wenn Sie es das nächste Mal brauchen."
     },
     "rev:musescore:desc": {
-      "h": "32b526e76d3f",
-      "t": "Mit MuseScore Studio können Sie kostenlos Partituren in Orchestergröße mit verknüpften Einzelstimmen schreiben, drucken und exportieren. Erfahren Sie, wie Sie eine Sibelius-Partitur übertragen und was Sie vor dem Drucken prüfen sollten."
+      "h": "c90c000afb17",
+      "t": "MuseScore Studio erstellt Gesamtpartituren mit verknüpften Stimmen, die du kostenlos in Orchestergröße drucken und exportieren kannst. Sieh dir an, was einen Wechsel von Sibelius überlebt und wo sich das Layout verschiebt."
     },
     "rev:musescore:v.intro": {
       "h": "7246e88e8739",
@@ -65,8 +65,8 @@
       "t": "**Die App läuft neben Windows und Mac auch unter Linux.** Eine Schule oder ein Chor kann dieselbe App auf allen Computern installieren. Sibelius ist für Linux nicht verfügbar."
     },
     "rev:musescore:v.bad[0]": {
-      "h": "fb1c60d78700",
-      "t": "**Eine .sib-Datei lässt sich nicht direkt öffnen.** Exportieren Sie MusicXML aus Sibelius Artist oder Ultimate, solange Sie noch Zugriff darauf haben. Speichern Sie auch die gedruckten Einzelstimmen, damit Sie das neue Layout prüfen können."
+      "h": "6f70315f5db7",
+      "t": "**Du kannst eine .sib-Datei nicht direkt öffnen.** Für den Wechsel einer Partitur musst du MusicXML aus Sibelius Artist oder Ultimate exportieren, solange du noch Zugang hast, da Sibelius First es nicht exportieren kann."
     },
     "rev:musescore:v.bad[1]": {
       "h": "a88aee258818",
@@ -121,8 +121,8 @@
       "t": "Kann ich meine Sibelius-Partituren mitnehmen?"
     },
     "rev:musescore:compat.body": {
-      "h": "ad7f5bb11496",
-      "t": "**Behalten Sie die .sib-Datei und einen Ausdruck jeder Einzelstimme.** Wenn Sie die MusicXML-Datei öffnen, vergleichen Sie Noten, Ausdruckszeichen und Umblätterstellen mit dem Ausdruck, bevor Sie Kopien austeilen."
+      "h": "478e27bf3735",
+      "t": "**MusicXML überträgt Noten und Stimmen, aber kein garantiertes Seitenlayout.** Importierte Schriften und Abstände können Seitenwechsel verschieben und Ausdruckszeichen stapeln, daher bleiben die ursprünglichen .sib-Dateien und gedruckten Stimmen die Layout-Referenz."
     },
     "rev:musescore:compat.evidence": {
       "h": "e992bc0478d4",
@@ -157,8 +157,8 @@
       "t": "8 von 12 Partituren stimmten überein"
     },
     "rev:musescore:compat.table.row[1].c[1]": {
-      "h": "eb846cefbba9",
-      "t": "Einige importierte Partituren können Text verlieren oder erfordern, **Partiturwarnungen zu ignorieren**, was Notenlängen verändern kann. Vergleichen Sie Noten und Text vor der Probe mit dem Original."
+      "h": "50b31b9f9d14",
+      "t": "Manche importierte Partituren können ihren Gesangstext verlieren oder **erfordern das Ignorieren von Partiturwarnungen**, was Notenlängen ändern kann (in unseren 12 Sibelius-Partituren verlor eine zwei Gesangstexteinträge und bei dreien mussten Warnungen ignoriert werden, wobei sich Notenlängen änderten und in einer 24 Gesangstexteinträge wegfielen)."
     },
     "rev:musescore:compat.table.row[2].c[0]": {
       "h": "5367d621b6d4",
@@ -173,8 +173,8 @@
       "t": "Kann MuseScore Studio Partituren aus anderen Apps öffnen?"
     },
     "rev:musescore:story:opening-an-imported-score.body": {
-      "h": "6259554cc8f2",
-      "t": "**Ja, über MusicXML, aber korrigieren Sie das Ergebnis.** Im Beethoven-Quartett unten kamen Bindebögen und Dynamik mit, während „sempre“ auf „pp“ landete.\n\nDiese Partitur stammte aus einer früheren MuseScore-Version, sodass ein Sibelius-Export sich anders verhalten kann. Jeder Spieler erhält dennoch seine eigene verknüpfte Parts-Seite, wie im Cello-Part unten; **prüfen Sie Markierungen in jedem Part in voller Größe, bevor Sie drucken.**"
+      "h": "be9be8bf17f1",
+      "t": "**Ja, über MusicXML, obwohl überlappende Zeichen erscheinen können.** Im Beethoven-Quartett unten wurden Bögen und Dynamik übernommen, während „sempre“ auf „pp“ landete.\n\nDiese Partitur stammte aus einer früheren Version von MuseScore, sodass ein Sibelius-Export sich anders verhalten kann."
     },
     "rev:musescore:story:opening-an-imported-score.img[0].alt": {
       "h": "f4e97a075eba",
@@ -229,8 +229,8 @@
       "t": "Warum meldet MuseScore Studio, dass meine Datei beschädigt ist?"
     },
     "rev:musescore:qa[1][1]": {
-      "h": "5ea01b32596f",
-      "t": "**Eine mögliche Ursache ist ein Takt mit zu vielen oder zu wenigen Schlägen.** Wenn die Meldung einen Takt und eine Notenzeile nennt, vergleichen Sie die Stelle mit dem Original oder einer Sicherungskopie, bevor Sie Änderungen speichern."
+      "h": "b64f50560acd",
+      "t": "**Eine mögliche Ursache ist ein Takt mit zu vielen oder zu wenigen Schlägen.** Wenn MuseScore Studio einen Takt und ein Notensystem markiert, kann das Ignorieren der Warnung Notenlängen in dieser Passage ändern."
     },
     "rev:musescore:qa[1][2]": {
       "h": "3f9da244642b",
@@ -329,16 +329,16 @@
       "t": "Sibelius transponiert eine Auswahl oder die gesamte Partitur nach Tonart oder Intervall. MuseScore Studio transponiert eine Auswahl oder die gesamte Partitur, wenn nichts ausgewählt ist."
     },
     "rev:musescore:note:musicxml": {
-      "h": "5f0d21f38a43",
-      "t": "Sibelius First öffnet MusicXML-Dateien. Artist und Ultimate können sie auch exportieren. Prüfen Sie nach dem Import die Noten, Abstände und Seitenumbrüche."
+      "h": "4e906c864eff",
+      "t": "Sibelius First öffnet MusicXML, während Artist und Ultimate es auch exportieren. Noten, Abstände und Seitenwechsel können sich beim Import verschieben."
     },
     "rev:musescore:note:parts": {
       "h": "3d49f7462f5d",
       "t": "MuseScore Studio erstellt automatisch eine Stimme für jedes Instrument. Sibelius Ultimate bietet die umfassendsten Steuerelemente zum Aufteilen und Verwalten der Stimmen."
     },
     "rev:musescore:note:pdf-parts": {
-      "h": "e16479030eb5",
-      "t": "MuseScore Studio kann alle Stimmen in einem Durchgang jeweils als separate PDF-Datei exportieren. Sibelius First kann keine PDF-Datei exportieren. Die Angaben von Avid zu Artist widersprechen sich, prüfen Sie das also vor dem Kauf."
+      "h": "3b3062cd5bef",
+      "t": "MuseScore Studio exportiert jede Stimme in einem Durchgang in eine separate PDF-Datei. Sibelius First kann keine PDF exportieren, und Avids eigene Seiten widersprechen sich darüber, ob Artist es kann."
     },
     "rev:musescore:note:midi-export": {
       "h": "805aa46b3c8a",
@@ -448,9 +448,21 @@
       "h": "a19bd6d1c9ee",
       "t": "Hacker News, 2022"
     },
-    "rev:musescore:story:opening-an-imported-score.img[2].alt": {
+    "rev:musescore:story:notation-and-parts.img[0].alt": {
       "h": "c2c9d8d327e7",
       "t": "Die Cellostimme der Großen Fuge in MuseScore Studio, mit einem Tab für jeden der vier Spieler"
+    },
+    "rev:musescore:story:notation-and-parts.clip.alt": {
+      "h": "4b482646aba2",
+      "t": "Eine Klavierpartitur mit dem Namen Harbor Prelude Study in MuseScore Studio. Eine blaue Linie bewegt sich durch die ersten Takte während der Wiedergabe und die Wiedergabe kehrt dann zum Anfang zurück."
+    },
+    "rev:musescore:story:notation-and-parts.heading": {
+      "h": "1296fa99565c",
+      "t": "Kann MuseScore Studio schreiben, abspielen und Stimmen für ein Ensemble aufteilen?"
+    },
+    "rev:musescore:story:notation-and-parts.body": {
+      "h": "6db3af79c34b",
+      "t": "**Ja, mit verknüpften Stimmen und Live-Wiedergabe in jeder Ensemble-Größe.** Notenwerte sitzen entlang der oberen Toolbar neben Paletten für Dynamik und Artikulation, und die Wiedergabe folgt der Partitur Takt für Takt in der Klavierstudie unten.\n\nJeder Spieler erhält außerdem einen verknüpften Stimm-Tab, wie in der Violoncello-Stimme von Beethovens Grosse Fuge unten, bereit für den Export als separate PDFs, Audio oder MusicXML ohne kostenpflichtige Edition."
     }
   }
 }

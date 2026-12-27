@@ -81,8 +81,8 @@
       "t": "DaVinci Resolve 能取代 After Effects 嗎？"
     },
     "alt:after-effects:orig.rev.qa[0].a": {
-      "h": "623d1b25a989",
-      "t": "**要看您多依賴特效。**一位研究過許多替代方案的人認為 Resolve 可以取代 Premiere，但至今還沒找到 After Effects 的替代品。\n\n取消訂閱前，先試著重做一個您常做的鏡頭。"
+      "h": "1ca99929217f",
+      "t": "**這取決於你對特效的依賴程度。** 一位看過許多競爭產品的人認為 Resolve 可以取代 Premiere，卻仍找不到 After Effects 的替代品。"
     },
     "alt:after-effects:orig.rev.qa[0].sources[0]": {
       "h": "5eb1ff08c44d",
@@ -105,8 +105,8 @@
       "t": "EffectCraft 是免費的開源應用程式，可用來製作標題、動態圖像和特效鏡頭。**如果您熟悉 After Effects，圖層、關鍵影格和 Graph Editor 都會讓您覺得很熟悉。**"
     },
     "alt:after-effects:app:effectcraft.unique": {
-      "h": "234867f40e85",
-      "t": "**在兩款免費應用程式中，只有 EffectCraft 能開啟 After Effects 專案。**您可以用它查看舊專案內容，但不要用它完成專案。我們重新連結遺失的片段並儲存後，影片素材卻不見了，因此請先在 After Effects 中算繪完成的鏡頭。"
+      "h": "f3281887a0bb",
+      "t": "**EffectCraft 是兩款免費應用程式中唯一能開啟 After Effects 專案的一款。** 重新連結遺失的片段，以及儲存時捨棄的影片圖層或遺留的色彩條，都出現在我們的專案中，因此完成的鏡頭仍必須在 After Effects 中渲染。"
     },
     "alt:after-effects:app:effectcraft.good": {
       "h": "2c7670166edd",
@@ -117,16 +117,12 @@
       "t": "**EffectCraft 的開發者表示它仍處於 alpha 階段，目前不建議用於付費客戶專案。**它無法執行 After Effects 外掛，也無法載入 .ffx 預設，因此若作品風格仰賴付費外掛或預設集，就得重新製作。長時間算繪也需要大量記憶體。"
     },
     "alt:after-effects:app:effectcraft.slides[0].alt": {
-      "h": "1a49896fd5d2",
-      "t": "EffectCraft 顯示自製的開場標題。將播放頭往前拖，字母、圓環和標語會逐一出現；往回拖時，可以看到它們還在逐漸顯現。"
-    },
-    "alt:after-effects:app:effectcraft.slides[0].clip.alt": {
-      "h": "1a49896fd5d2",
-      "t": "EffectCraft 顯示自製的開場標題。將播放頭往前拖，字母、圓環和標語會逐一出現；往回拖時，可以看到它們還在逐漸顯現。"
-    },
-    "alt:after-effects:app:effectcraft.slides[1].alt": {
       "h": "93de3a771f7d",
       "t": "EffectCraft 顯示 Signal Sweep 動畫，下方開啟了速度圖表和速度控制點"
+    },
+    "alt:after-effects:app:effectcraft.slides[1].alt": {
+      "h": "1a49896fd5d2",
+      "t": "EffectCraft 顯示自製的開場標題。將播放頭往前拖，字母、圓環和標語會逐一出現；往回拖時，可以看到它們還在逐漸顯現。"
     },
     "alt:after-effects:app:effectcraft.slides[2].alt": {
       "h": "95daf58e058b",
@@ -157,8 +153,8 @@
       "t": "**MP4 匯出可能會失敗。** 在 Get 所安裝的版本中，H.264 MP4 匯出每次嘗試都失敗；ProRes 可以運作，不過你要先轉換那個大檔案，才能放到網路上發布。"
     },
     "alt:after-effects:app:effectcraft.rev.bad[1]": {
-      "h": "7b0cf5018f39",
-      "t": "**長時間渲染需要充足的記憶體。** 沒有顯示卡時，一分鐘的影片用了約 8 GB，所以在記憶體較小的電腦上，請分段匯出。"
+      "h": "8db4fe722e51",
+      "t": "**長時間渲染需要大量記憶體。** 沒有顯示卡時，一分鐘的影片在耗用量最高時使用了約 8 GB，在 8 GB 的電腦上幾乎沒有其他應用程式的空間。"
     },
     "alt:after-effects:app:effectcraft.rev.bad[2]": {
       "h": "f66ebd5fd17d",
@@ -289,8 +285,8 @@
       "t": "我可以在 HyperFrames 裡編輯完整影片嗎？"
     },
     "alt:after-effects:app:hyperframes.rev.qa[0].a": {
-      "h": "87a58cf25ff6",
-      "t": "**可以，但建議先用自己的影片素材試試。** 有人用 HyperFrames 完成了一支完整影片，但覺得在 Linux 上操作時間軸慢得讓人受不了。"
+      "h": "3e21c820ef33",
+      "t": "**可以，不過時間軸編輯可能會感覺緩慢。** 一個人在 HyperFrames 中完成了一整部影片，但在 Linux 上發現時間軸慢得令人痛苦。"
     },
     "alt:after-effects:app:hyperframes.rev.qa[0].sources[0]": {
       "h": "98985d8348fd",
@@ -325,8 +321,8 @@
       "t": "EffectCraft 可讀取 After Effects 專案中的內容"
     },
     "alt:after-effects:compat.table.takeaway": {
-      "h": "bc8d724f1c28",
-      "t": "移動尚未完成的專案前，先在 After Effects 輸出已完成的鏡頭。"
+      "h": "c619a5fe37ba",
+      "t": "兩款免費應用程式都無法將完成的影片專案完整乾淨地移轉；請先在 After Effects 中渲染完成鏡頭。"
     },
     "alt:after-effects:compat.table.caption": {
       "h": "1da021f2ba39",
@@ -345,8 +341,8 @@
       "t": "開啟時有 16 個中的 13 個符合"
     },
     "alt:after-effects:compat.table.row[0].c[1]": {
-      "h": "b4c8d5bd74b7",
-      "t": "專案可以開啟，不過有些地方與原稿不同，影片片段也需要重新連結。重新連結後再儲存，**會遺失影片圖層，或讓 After Effects 在我們的專案中顯示色條**；把片段放在與專案相同的資料夾中，可能讓影片恢復。"
+      "h": "9009208bc20a",
+      "t": "專案可以開啟，不過部分內容會有所差異，影片片段需要重新連結；重新連結後儲存時，**會捨棄影片圖層，或留下 After Effects 色彩條**。當 After Effects 顯示色彩條時，將片段放入與專案相同的資料夾，在我們試過的那一個專案中便讓影片恢復了顯示。"
     },
     "alt:after-effects:compat.table.row[1].c[0]": {
       "h": "d6b2879e9da5",
@@ -377,8 +373,8 @@
       "t": "After Effects 中的日照時數圖表，下方開啟了 Graph Editor"
     },
     "cmp:after-effects:takeaway": {
-      "h": "329c967ecda0",
-      "t": "**如果你在自己的頻道製作標題、字幕條和分層圖像，而且不想再按月付費，請選 EffectCraft**。從新專案開始，並讓有期限的專案留在原處。\n\n**如果你反覆製作同一支影片，只更換文字或數字，或已經在使用程式碼代理，請選 HyperFrames**。\n\n**如果客戶會傳給你 .aep 檔、你的視覺風格仰賴付費外掛，或延遲交付的代價高於訂閱費，請繼續使用 After Effects**。兩款免費應用程式都無法執行 After Effects 外掛，也不能放心用來完成客戶專案。"
+      "h": "6e709bf75258",
+      "t": "**要在自家頻道處理標題、下方字幕條和圖層式圖形，可選用 EffectCraft**，若你厭倦按月付費。其開發團隊仍將它稱為 alpha 版本，尚未建議用於有截稿期限的工作。\n\n**若你以新的文字或數字反覆製作同一部影片**，或你已在使用程式碼代理，可選擇 HyperFrames。\n\n**若客戶寄給你 .aep 檔案，你的風格依賴付費外掛**，或延遲交付的成本高於訂閱費，請繼續使用 After Effects。兩款免費應用程式都無法執行 After Effects 外掛，也不能被信任完成客戶的專案。"
     },
     "cmp:after-effects:method": {
       "h": "0dce4f63ba16",
@@ -433,8 +429,8 @@
       "t": "HyperFrames 預設會關閉，您需要手動開啟。"
     },
     "cmp:after-effects:row:open-aep.note": {
-      "h": "fac0ad69e312",
-      "t": "EffectCraft 可以開啟這些檔案，並先列出不支援的項目，但儲存前請檢查結果。HyperFrames 無法開啟，因此請輸出所需片段或重新製作動畫。"
+      "h": "fe87d52e1319",
+      "t": "EffectCraft 可開啟這些檔案，並列出它不支援的內容，不過部分檔案在開啟時有所差異，重新連結影片則讓我們儲存的 20 個專案全部損壞。HyperFrames 無法開啟 .aep 檔案，因此請渲染完成鏡頭或重建動畫。"
     },
     "cmp:after-effects:row:plug-ins.note": {
       "h": "5ef2ca8f2b1f",
@@ -501,8 +497,8 @@
       "t": "After Effects 的價格是多少？"
     },
     "cmp:after-effects:qa[0][1]": {
-      "h": "b7b6fd880583",
-      "t": "**包含在 Adobe 訂閱中，沒有一次性購買價格。** Adobe 經常調整方案和優惠，決定前請先查看 Adobe 的頁面。EffectCraft 和 HyperFrames 免費。"
+      "h": "09d138521ae0",
+      "t": "**它隨 Adobe 訂閱提供，沒有一次付費的價格。** Adobe 經常調整其方案和優惠，而 EffectCraft 和 HyperFrames 是免費的。"
     },
     "cmp:after-effects:qa[0][2]": {
       "h": "b1dc79ebdd44",
@@ -513,8 +509,8 @@
       "t": "我可以把 EffectCraft 專案傳給使用 After Effects 的人嗎？"
     },
     "cmp:after-effects:qa[1][1]": {
-      "h": "7a97e8ae4ccf",
-      "t": "**您可以儲存 .aep 檔案，但傳送前請先在 After Effects 中檢查。** 重新選取遺失的片段後，圖層可能會遺失，或原本應該顯示影片的位置出現彩條。\n\n如果您只要更換標題，請不要理會遺失的片段。我們以這種方式儲存的每個專案，影片都完整保留。"
+      "h": "44d21c38e7d1",
+      "t": "**若其中含有影片，就不能安全地這樣做。** 在全部 20 個專案中，重新連結遺失的片段並儲存後，回到 After Effects 時都捨棄了影片圖層，或留下了色彩條。\n\n若只更改標題，放著遺失的片段不管，20 個專案中的影片都完整保留了。"
     },
     "cmp:after-effects:qa[1][2]": {
       "h": "4626a8007a73",
@@ -537,8 +533,8 @@
       "t": "哪一款可以匯出透明背景的標題？"
     },
     "cmp:after-effects:qa[3][1]": {
-      "h": "82352d743c50",
-      "t": "**三款都可以。** 在 EffectCraft 中，隱藏背景圖層並匯出 ProRes 4444。這在 Mac 上透過命令列操作成功，但我們還沒在透過 Get 安裝的版本中試過。\n\n在 HyperFrames 中，讓背景保持空白，然後匯出 MOV 供影片編輯器使用，或匯出 WebM 用於網頁。\n\n如果需要透明背景，請使用這些格式，而不是標準的 H.264 MP4。"
+      "h": "0134a80d8473",
+      "t": "**三款都可以。** 在 EffectCraft 中，隱藏背景圖層並匯出 ProRes 4444；在 Mac 上我們透過命令列成功做到了，不過尚未在 Get 安裝的版本中試過。\n\n在 HyperFrames 中，背景留空，匯出給影片編輯器使用的 MOV 或給網頁使用的 WebM。\n\n若需要透明度，請使用這些格式，而不是標準的 H.264 MP4。"
     },
     "cmp:after-effects:qa[3][2]": {
       "h": "33d427a3b2a4",
@@ -561,20 +557,12 @@
       "t": "除了 .aep 之外，我還應該向客戶索取什麼？"
     },
     "cmp:after-effects:qa[5][1]": {
-      "h": "6d33ca8f18b5",
-      "t": "**影片素材、字型和參考影片。**在 After Effects 中使用 File > Dependencies > Collect Files，收集專案及其影片素材。另外請客戶提供字型名稱和一段影片，方便您檢查是否有字型遺失或圖層移位。"
+      "h": "ff1dee7b1ab5",
+      "t": "**素材、字型和一部參考影片。** 在 After Effects 中，專案和素材請使用 File > Dependencies > Collect Files 蒐集，並另外索取字型名稱和參考影片，以便找出缺少的字型類型或移位的圖層。"
     },
     "cmp:after-effects:qa[5][2]": {
       "h": "71ff76f06b0d",
       "t": "Adobe 的檔案收集指南"
-    },
-    "gr:alternatives/after-effects:Adobe After Effects:Development.s": {
-      "h": "18116431e81a",
-      "t": "我們在五個月中確認了 After Effects 的更新：2026 年 1 月、4 月、6 月、9 月和 11 月。其他七個月的發行日期我們找不到。"
-    },
-    "gr:alternatives/after-effects:Adobe After Effects:Development.st": {
-      "h": "5f1009f86533",
-      "t": "沒有公開紀錄"
     },
     "gr:alternatives/after-effects:HyperFrames:Compatibility.s": {
       "h": "812d8622d20c",
@@ -651,6 +639,38 @@
     "cmp:after-effects:trial.gn[EffectCraft]": {
       "h": "cbd5adbac5c6",
       "t": "這個速度評級只比較 After Effects 和 EffectCraft。HyperFrames 不在這次測試中。"
+    },
+    "alt:after-effects:app:effectcraft.slides[1].clip.alt": {
+      "h": "1a49896fd5d2",
+      "t": "EffectCraft 顯示自製的開場標題。將播放頭往前拖，字母、圓環和標語會逐一出現；往回拖時，可以看到它們還在逐漸顯現。"
+    },
+    "alt:after-effects:app:effectcraft.slides[0].caption": {
+      "h": "af17052bd769",
+      "t": "時間軸下方開啟的速度圖表。"
+    },
+    "cmp:after-effects:trial.gn[HyperFrames]": {
+      "h": "68a6b232ced3",
+      "t": "我們在 Linux 上針對 EffectCraft 計時渲染時間。After Effects 沒有列入那次測試。"
+    },
+    "cmp:after-effects:add[0].scope": {
+      "h": "8fec63f40577",
+      "t": "每項工作三輪的中位數 · Linux · December 27, 2026"
+    },
+    "cmp:after-effects:add[0].summary": {
+      "h": "050b70189613",
+      "t": "在 Linux 上、配備 NVIDIA L4 的一項獨立渲染測試中，EffectCraft 每支影片花了 4.6 至 6.8 秒完成。HyperFrames 花了 8 至 9.6 秒。每個應用程式都使用各自預設的品質，所以檔案大小差很多。有畫面的那支影片在 EffectCraft 中是 9.2 MB，在 HyperFrames 中是 3.4 MB。"
+    },
+    "cmp:after-effects:add[0].method": {
+      "h": "e01628a632c6",
+      "t": "我們在每個應用程式中製作了同樣的三段十秒無聲場景。我們從處理程序啟動開始計時，直到最後一次寫入 H.264 檔案為止。我們交替哪個應用程式先執行，先從 EffectCraft 開始。全部 18 支影片都是 1920 × 1080、每秒 25 個影格，共 250 個影格。EffectCraft 在文字工作上選擇處理器，在其他兩項工作上選擇顯示卡。這些評級僅涵蓋渲染。EffectCraft 對上 After Effects 的評級來自另外那項 Mac 測試。"
+    },
+    "cmp:after-effects:add[0].gn[HyperFrames]": {
+      "h": "e4088674f7ad",
+      "t": "我們只計時渲染，在 Linux 上與 EffectCraft 對比，該機器配備 NVIDIA L4。各應用程式使用的品質設定不同。"
+    },
+    "cmp:after-effects:add[0].gn[EffectCraft]": {
+      "h": "8f130b80446b",
+      "t": "這個渲染評級與在 Mac 上對上 After Effects 的測試是分開的。"
     }
   }
 }

@@ -149,20 +149,20 @@
       "t": "**Vous pouvez commencer gratuitement.** OpenCode propose des modèles gratuits, et son créateur répertorie plus de 200 fournisseurs de modèles. Un développeur dit avoir créé des produits fonctionnels avec ces modèles et, à l’occasion, un abonnement payant."
     },
     "alt:claude-code:app:opencode.rev.good[1]": {
-      "h": "8be6c68c962f",
-      "t": "**Vous pouvez utiliser un modèle sur votre propre ordinateur.** Un développeur indique utiliser OpenCode avec Ollama pour cela. Essayez une tâche que vous connaissez bien avant de confier un travail plus important à un nouveau modèle."
+      "h": "f3ee659f0b31",
+      "t": "**Vous pouvez utiliser un modèle sur votre propre ordinateur.** Un développeur raconte qu’il utilise OpenCode avec Ollama pour cela."
     },
     "alt:claude-code:app:opencode.rev.good[2]": {
       "h": "9346041ed610",
       "t": "**Vous pouvez conserver les instructions du projet.** OpenCode indique qu’il lit normalement CLAUDE.md si le dossier ne contient pas de fichier AGENTS.md. Son mode Claude Agent ignore ces instructions de Claude Code."
     },
     "alt:claude-code:app:opencode.rev.bad[0]": {
-      "h": "ec0765e76646",
-      "t": "**Un modèle local peut rencontrer des difficultés.** Un développeur dit que son modèle s’est interrompu en plein milieu de tâches. Vérifiez les changements et exécutez vos tests avant de continuer."
+      "h": "19b4ecc4ac28",
+      "t": "**Un modèle local peut avoir du mal.** Un développeur explique que son modèle s’est arrêté au milieu des tâches."
     },
     "alt:claude-code:app:opencode.rev.bad[1]": {
-      "h": "a4c5782a4bb2",
-      "t": "**Les conditions d’utilisation varient selon les modèles gratuits.** OpenCode indique comment chaque fournisseur peut utiliser ce que vous lui envoyez. Vérifiez les conditions avant d’ouvrir le projet d’un client."
+      "h": "e056e47cc021",
+      "t": "**Les modèles gratuits ont des conditions différentes.** OpenCode indique comment chaque fournisseur peut utiliser ce que vous lui envoyez."
     },
     "alt:claude-code:app:opencode.rev.bad[2]": {
       "h": "cc9ebac0e135",
@@ -217,8 +217,8 @@
       "t": "Peut-on configurer OpenCode pour qu’il demande votre accord avant de modifier des fichiers ?"
     },
     "alt:claude-code:app:opencode.rev.qa[1].a": {
-      "h": "6630c04f808a",
-      "t": "**Oui.** OpenCode indique que vous pouvez exiger une approbation séparément pour les modifications et les commandes. Vérifiez l’ordre de vos règles, car la dernière règle correspondante l’emporte."
+      "h": "4c9f6c63b4d8",
+      "t": "**Oui.** OpenCode explique que vous pouvez exiger une approbation séparée pour les modifications et pour les commandes. La dernière règle correspondante l’emporte."
     },
     "alt:claude-code:app:opencode.rev.qa[1].sources[0]": {
       "h": "4cd239e79765",
@@ -321,8 +321,8 @@
       "t": "Pouvez-vous transférer vos instructions de projet et vos paramètres ?"
     },
     "alt:claude-code:compat.body": {
-      "h": "379bfc07d254",
-      "t": "**Vérifiez les règles d’autorisation après le transfert.** Dans OpenCode, c’est la dernière règle correspondante qui s’applique. **Les tâches de nuit varient :** les tâches cloud de Claude et les sessions Codex Cloud continuent lorsque votre ordinateur est éteint. OpenCode nécessite une machine que vous laissez allumée."
+      "h": "22b292d0af8d",
+      "t": "**Dans OpenCode, c’est la dernière règle d’autorisation correspondante qui l’emporte.** **Les tâches de nuit diffèrent :** les tâches cloud de Claude et les sessions Codex Cloud fonctionnent pendant que votre ordinateur est éteint, tandis qu’OpenCode a besoin d’une machine que vous gardez allumée."
     },
     "alt:claude-code:compat.evidence": {
       "h": "fa5d5ecc4af1",
@@ -397,8 +397,8 @@
       "t": "pour travailler dans le terminal avec les modèles de Google"
     },
     "orig:claude-code:perf.summary": {
-      "h": "c56e173c146f",
-      "t": "Claude Code et Codex CLI ont semblé à égalité pour lire des projets entiers, et tous deux y étaient plus rapides qu’OpenCode. Les recherches étaient proches entre les trois. Les réponses scriptées excluent le temps de réflexion d’un vrai modèle."
+      "h": "d04d0e92fcee",
+      "t": "Claude Code et Codex CLI ont semblé équivalents pour lire et modifier de nombreux fichiers, et tous deux ont été plus rapides qu'OpenCode sur ce point. Les recherches étaient proches dans les trois. Les réponses scriptées excluent le temps de réflexion d'un vrai modèle."
     },
     "orig:claude-code:perf.scope": {
       "h": "5894715ae997",
@@ -489,8 +489,8 @@
       "t": "**Les trois applications prennent en charge les instructions de projet, les autorisations, les compétences et les agents auxiliaires.** Claude Code et OpenCode décrivent les limites de leurs fonctions d’annulation, et Codex CLI ne permet pas d’annuler les modifications de fichiers.\n\nOpenCode prend en charge davantage de fournisseurs de modèles. Anthropic peut exécuter les tâches planifiées de Claude Code lorsque votre ordinateur est éteint, et Codex CLI peut ouvrir une session sur Codex Cloud."
     },
     "cmp:claude-code:takeaway": {
-      "h": "f455dffd3950",
-      "t": "**Passez à OpenCode** si vous souhaitez utiliser différents fournisseurs de modèles ou exécuter un modèle localement. Essayez un modèle gratuit sur un projet public et vérifiez ses modifications avant de migrer.\n\n**Passez à Codex CLI** si vous souhaitez utiliser les modèles d’OpenAI dans le terminal, un modèle sur votre ordinateur via Ollama ou LM Studio, ou une session sur Codex Cloud. Les modèles d’OpenAI nécessitent un forfait ChatGPT ou du crédit API. Un modèle local n’en nécessite pas. Gardez votre travail dans Git, car Codex CLI ne permet pas d’annuler les modifications de fichiers.\n\n**Restez sur Claude Code** si vous dépendez de vos paramètres et hooks Claude, ou si vous souhaitez qu’Anthropic exécute des tâches planifiées pendant que votre ordinateur portable est fermé."
+      "h": "e4a3c0771b52",
+      "t": "**Passez à OpenCode** si vous voulez utiliser différents fournisseurs de modèles ou exécuter un modèle en local, y compris un modèle gratuit sur un projet public. \n\n**Passez à Codex CLI** si vous voulez les modèles d’OpenAI dans le terminal, un modèle sur votre propre ordinateur via Ollama ou LM Studio, ou une session sur Codex Cloud. Les modèles d’OpenAI nécessitent un forfait ChatGPT ou du crédit API ; un modèle local ne nécessite ni l’un ni l’autre. **Codex CLI n’a pas de fonction d’annulation pour les modifications de fichiers, donc Git est votre moyen de revenir en arrière.**\n\n**Restez avec Claude Code** si vous comptez sur vos paramètres et vos hooks Claude ou si vous voulez qu’Anthropic exécute des tâches planifiées pendant que votre portable est fermé."
     },
     "cmp:claude-code:method": {
       "h": "703336e64028",
@@ -613,8 +613,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:claude-code:trial.summary": {
-      "h": "751bf1269150",
-      "t": "**Claude Code et Codex CLI ont semblé à égalité pour lire des projets entiers, et tous deux y étaient plus rapides qu’OpenCode.** Les recherches étaient proches entre les trois. Les réponses scriptées excluent le temps de réflexion d’un vrai modèle."
+      "h": "a81873676f01",
+      "t": "**Claude Code et Codex CLI ont semblé équivalents pour lire et modifier de nombreux fichiers, et tous deux ont été plus rapides qu'OpenCode sur ce point.** Les recherches étaient proches dans les trois. Les réponses scriptées excluent le temps de réflexion d'un vrai modèle."
     },
     "cmp:claude-code:trial.method": {
       "h": "2f46078e5005",
@@ -661,8 +661,8 @@
       "t": "Mon code reste-t-il sur mon ordinateur ?"
     },
     "cmp:claude-code:qa[3][1]": {
-      "h": "fd3991e0a03c",
-      "t": "**OpenCode vous permet d’exécuter un modèle localement.** Si vous utilisez un modèle hébergé, le fournisseur reçoit le code que vous lui envoyez. Vérifiez séparément les outils connectés avant de leur transmettre du code privé."
+      "h": "235c266424f6",
+      "t": "**OpenCode vous permet d’exécuter un modèle en local.** Si vous utilisez un modèle hébergé, le fournisseur reçoit le code que vous lui envoyez."
     },
     "cmp:claude-code:qa[3][2]": {
       "h": "adb7ba9de145",
@@ -709,8 +709,8 @@
       "t": "Pouvez-vous conserver la configuration de votre projet ?"
     },
     "cmp:claude-code:qa[7][1]": {
-      "h": "bf77f399d6f0",
-      "t": "**OpenCode trouve généralement les skills dans votre dossier .claude.** **Vérifiez les autorisations séparément.** OpenCode indique que la dernière règle correspondante l’emporte. Si vous vous connectez avec Claude Agent, tenez aussi compte des réglages et des skills ignorés par ce mode."
+      "h": "ad9f8f28bf4b",
+      "t": "**OpenCode trouve normalement les skills dans votre dossier .claude.** **Les autorisations sont distinctes.** OpenCode explique que la dernière règle correspondante l’emporte. Si vous vous connectez via Claude Agent, vous devrez aussi tenir compte des paramètres et des skills que ce mode ignore."
     },
     "cmp:claude-code:qa[7][2]": {
       "h": "4cd239e79765",

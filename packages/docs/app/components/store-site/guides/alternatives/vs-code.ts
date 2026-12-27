@@ -115,7 +115,7 @@ export const vsCodeAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**Remote access takes setup.** If you host code-server yourself, you need to keep that computer on and control who can connect.",
-          "**Check your extensions first.** We found Python and Jupyter in Open VSX, but Pylance, Live Share and Microsoft’s C# and C++ tools were missing.",
+          "**Open VSX is missing some of Microsoft’s most popular extensions.** Pylance, Live Share and Microsoft’s C# and C++ tools are not listed there. Python and Jupyter are.",
           "**iPads can be fussy.** Safari may pause the tab when you switch apps, and then you lose your connection.",
         ],
         quotes: [
@@ -216,7 +216,7 @@ export const vsCodeAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**Your VS Code extensions stay behind.** Zed’s own can’t add a custom panel, so some of them can’t be rebuilt for it at all.",
-          "**Try your own project before you switch.** One Python developer kept returning to PyCharm. Another found VS Code handled a large TypeScript project better.",
+          "**People coming from PyCharm often go back.** One Python developer kept returning to PyCharm. Another found VS Code handled a large TypeScript project better.",
           "**Running a cell is different from editing a notebook.** Zed shows how to run sections of an ordinary file. Microsoft’s Jupyter extension gives VS Code a dedicated notebook editor.",
         ],
         quotes: [
@@ -255,7 +255,7 @@ export const vsCodeAlternatives: AlternativesGuide = {
           },
           {
             q: "Is Zed ready for Python?",
-            a: "**Zed covers error checking, formatting and debugging for Python.** Try your project’s virtual environment and run its tests before you switch.",
+            a: "**Zed covers error checking, formatting and debugging for Python.**",
             sources: [
               ["Zed’s Python guide", "https://zed.dev/docs/languages/python"],
             ],
@@ -415,7 +415,7 @@ export const vsCodeAlternatives: AlternativesGuide = {
       caption:
         "Pylance, Live Share and Microsoft’s C# and C++ tools were missing from Open VSX when we checked.",
     },
-    body: "**Check your must-have extensions before switching.** A few missing tools can matter more than a familiar layout.",
+    body: "**A few missing tools matter more than a familiar layout.**",
     evidence: {
       label: "code-server guide",
       href: "https://coder.com/docs/code-server/guide",

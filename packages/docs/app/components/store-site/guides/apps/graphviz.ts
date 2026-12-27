@@ -34,7 +34,7 @@ export const graphviz: AppGuide = {
       "**You can’t drag a label out of the way.** Graphviz documents a way to pin shapes in some layouts, but you have to type their coordinates.",
       "**Flowcharts can be hard to follow.** Lines can cross a heading or take a long detour, and you can’t drag them clear.",
       "**Save a PNG or SVG before you go offline**, because the editor wouldn’t reload without a connection. There’s no PDF option, and you’ll need the DOT text for later edits.",
-      "**Try part of a large map first.** One person reported in 2022 that a large diagram failed in the web editor.",
+      "**Very large maps can fail in the browser.** One person reported in 2022 that a large diagram failed in the web editor.",
     ],
   },
   window: {
@@ -85,7 +85,7 @@ export const graphviz: AppGuide = {
           app: "DOT file into OmniGraffle",
           cells: [
             { status: "unknown", text: "Our file didn’t open" },
-            "OmniGraffle lists support for only part of the DOT language. Our DOT file wouldn’t open there, so test a small sample before moving a whole map.",
+            "OmniGraffle lists support for only part of the DOT language. The one DOT file we tried without an Omni account wouldn’t open, and we couldn’t tell why.",
           ],
         },
         {
@@ -97,7 +97,7 @@ export const graphviz: AppGuide = {
         },
       ],
     },
-    body: "OmniGraffle doesn’t list DOT as an export format. Going the other way, **try a small DOT file in OmniGraffle** before moving the whole map.",
+    body: "OmniGraffle doesn’t list DOT as an export format. Going the other way, **OmniGraffle lists partial DOT support**, and the one DOT file we tried without an Omni account wouldn’t open.",
     evidence: {
       label: "Which parts of DOT OmniGraffle understands",
       href: "https://support.omnigroup.com/documentation/omnigraffle/mac/7.19/en/opening-and-importing-files-in-omnigraffle/",
@@ -178,7 +178,7 @@ export const graphviz: AppGuide = {
         },
         {
           text: [
-            "Try a few layouts before you move on. You can switch between them without editing the list.",
+            "You can switch between layouts from the Engine menu without editing the DOT list.",
           ],
         },
         {
@@ -203,7 +203,7 @@ export const graphviz: AppGuide = {
       blocks: [
         {
           text: [
-            "**Check every path before sharing a flowchart.** Lines can cross a heading or take a long detour, so placing boxes by hand can make a handoff between teams clearer.",
+            "**Lines can cross a heading or take a long detour.** Placing boxes by hand in a manual editor can make a flowchart handoff between teams clearer.",
           ],
         },
         {
@@ -246,18 +246,8 @@ export const graphviz: AppGuide = {
             "**Choose OmniGraffle if you need rulers, guides and a drawing scale.** Graphviz Online won’t let you drag shapes into place, though Graphviz documents how to pin them with coordinates in some layouts.",
           ],
         },
-        {
-          images: [
-            {
-              label: "OmniGraffle, maker’s sample",
-              src: "/store-preview/guides/graphviz-review/inspector-omnigraffle.webp",
-              alt: "OmniGraffle’s own picture of its side panel, with units, scale, grid and automatic layout settings beside a logo",
-              width: 1156,
-              height: 720,
-            },
-          ],
-        },
       ],
+      clip: graphvizLayout,
       credit: [
         "Source: ",
         {
@@ -352,13 +342,13 @@ export const graphviz: AppGuide = {
     ],
     [
       "What if my map is huge?",
-      "**Try part of it first.** One person reported in 2022 that a large diagram failed in the web editor.",
+      "**Very large diagrams can fail in the browser.** One person reported in 2022 that a large diagram failed in the web editor.",
       "The report from 2022",
       "https://github.com/dreampuf/GraphvizOnline/issues/30",
     ],
     [
       "Does Graphviz Online always use the latest Graphviz?",
-      "**The web editor includes its own copy of Graphviz.** A new version of the drawing engine won’t change the site until the editor updates its copy. Check the layout again if you switch between the web editor and an installed version.",
+      "**The web editor includes its own copy of Graphviz.** A new version of the drawing engine won’t change the site until the editor updates its copy, so layouts can differ between the web editor and an installed version.",
       "The drawing engine included with Graphviz Online",
       "https://github.com/dreampuf/GraphvizOnline/blob/master/viz-global.js",
     ],

@@ -25,24 +25,24 @@
       "t": "**Seus hábitos básicos de corte continuam valendo.** O clipe de origem e sua edição ficam lado a lado acima da linha do tempo, como no Premiere, e as teclas que você usa para aparar, como Q e W, são as mesmas. As configurações de efeito de um clipe abrem em uma aba ao lado de sua origem, como na imagem aqui.\n\n**Você não vai esperar muito para encontrar uma tomada.** No app para Mac, você mal espera pela imagem enquanto pula em uma edição HD. Não cronometramos a edição da web que o Get instala."
     },
     "rev:filmcraft:result": {
-      "h": "e1614bb8b606",
-      "t": "**Reserve tempo para repetir uma exportação 4K.** O FilmCraft pode parar enquanto você trabalha com clipes 4K, e uma das nossas exportações terminou sem deixar um arquivo. Tentar de novo funcionou para nós, mas não comece sua única exportação justo antes de um prazo."
+      "h": "5a2dac7514df",
+      "t": "**Uma exportação em 4K pode falhar sem deixar nenhum arquivo.** O FilmCraft parou duas vezes enquanto trabalhávamos com clipes em 4K, uma vez no final de uma exportação, embora outra exportação com as mesmas configurações tenha funcionado."
     },
     "rev:filmcraft:snag": {
-      "h": "b08cdd5f8b4e",
-      "t": "**Comece com um projeto curto e guarde cópias.** Ainda não editamos um filme inteiro à mão no FilmCraft nem testamos como ele se recupera após uma falha."
+      "h": "186ce3d260a6",
+      "t": "**Não editamos um filme completo manualmente no FilmCraft**, nem testamos como ele se recupera após um travamento."
     },
     "rev:filmcraft:comparison": {
       "h": "5697d03daef4",
       "t": "Recursos"
     },
     "rev:filmcraft:tradeoff": {
-      "h": "116649317816",
-      "t": "**A maioria dos recursos usados no dia a dia está disponível**, incluindo edição multicâmera, sequências aninhadas e um mixer.\n\n**Traga suas próprias legendas e confira seus plug-ins.** O FilmCraft não transcreve falas nem carrega plug-ins VST3, Audio Units ou OpenFX."
+      "h": "b8f831dcc67c",
+      "t": "**A maior parte da lista de edição do dia a dia está aqui**, incluindo multicâmera, sequências aninhadas e um mixer.\n\n**Faltam legendas automáticas e plug-ins de áudio ou efeitos.** O FilmCraft não consegue transcrever fala nem carregar plug-ins VST3, Audio Units ou OpenFX."
     },
     "rev:filmcraft:takeaway": {
-      "h": "622101a74398",
-      "t": "**Experimente o FilmCraft para fazer um vídeo curto novo** se você conhece o layout do Premiere e consegue entregar um filme pronto. Abra um clipe de cada câmera, termine a edição e assista à exportação com som antes de cancelar qualquer coisa.\n\n**Continue com o Premiere Pro** se os clientes enviarem projetos editáveis, porque o FilmCraft não consegue abri-los. Ele também é a opção mais segura se você depende do After Effects ou de plug-ins."
+      "h": "d54bb9ffdd25",
+      "t": "**Experimente o FilmCraft para um novo vídeo curto** se você conhece o layout do Premiere e consegue entregar um filme finalizado.\n\n**Mantenha o Premiere Pro** se clientes enviarem projetos editáveis para você, porque o FilmCraft não consegue abri-los. Ele também é a escolha mais segura se você depende do After Effects ou de plug-ins."
     },
     "rev:filmcraft:desc": {
       "h": "fac5414a511c",
@@ -65,16 +65,16 @@
       "t": "**Você pode ajustar a mixagem enquanto ouve.** Mova um fader durante a reprodução do vídeo e depois corrija os ajustes na linha do tempo. Ainda não gravamos uma mixagem dessa forma."
     },
     "rev:filmcraft:v.bad[0]": {
-      "h": "9d3d9aaedd14",
-      "t": "**Transferir uma edição do Premiere pode exigir refazê-la.** O FilmCraft não abre projetos do Premiere, e todas as linhas do tempo que exportamos do Premiere perderam o vínculo com os clipes. Salve um filme de referência enquanto ainda tiver o Premiere."
+      "h": "970ca2c3b935",
+      "t": "**Mover uma edição do Premiere pode significar reconstruí-la.** O FilmCraft não consegue abrir projetos do Premiere, e toda linha do tempo que exportamos do Premiere perdeu o vínculo com seus clipes."
     },
     "rev:filmcraft:v.bad[1]": {
       "h": "6b79ae194600",
       "t": "**Alguns arquivos de câmera não abrem.** O FilmCraft não é compatível com câmera RAW, e arquivos H.264 e HEVC de 10 bits 4:2:2 precisam de um Mac compatível."
     },
     "rev:filmcraft:v.bad[2]": {
-      "h": "4e28dcedad19",
-      "t": "**Os desenvolvedores ainda o chamam de alfa.** Experimente um vídeo completo com seus próprios arquivos antes de aceitar trabalhos pagos."
+      "h": "e2b44972deaf",
+      "t": "**Os criadores ainda chamam de alpha.** Ele também recebe menos testes no Windows e no Linux do que no Mac."
     },
     "rev:filmcraft:win.alt": {
       "h": "f5c4c8b1f063",
@@ -173,8 +173,8 @@
       "t": "Posso levar meus projetos do Premiere Pro comigo?"
     },
     "rev:filmcraft:compat.body": {
-      "h": "c584f9cded63",
-      "t": "**Confira onde cada tomada substituta começa.** O comando Do Bin do FilmCraft pode iniciar um clipe do começo dele em vez do seu corte. Match Frame acerta depois que você define a posição.\n\n**Salve um filme de referência junto com a filmagem original.** Títulos podem sumir quando o FilmCraft salva uma edição como XML do Final Cut Pro 7 ou AAF. Escolha XML se puder, porque o AAF também pode descartar mudanças de velocidade, zooms e cor.\n\n**Confira títulos, transições e cor se você vem do Kdenlive.** A filmagem e a música podem chegar sem seus títulos ou cor, e algumas transições podem virar crossfades."
+      "h": "87956f3c80e9",
+      "t": "**Um plano de substituição pode começar no lugar errado.** O comando From Bin do FilmCraft começou um dos nossos no início do clipe em vez de no nosso corte. Match Frame acertou os quatro depois que definimos a posição.\n\n**As próprias exportações do FilmCraft podem perder trabalho.** Um título sumiu quando ele salvou uma edição como Final Cut Pro 7 XML ou AAF e a reabriu. O AAF também perdeu a alteração de velocidade, o zoom e os ajustes de cor, que o XML manteve.\n\n**Uma edição do Kdenlive pode perder títulos e cor.** No único filme que testamos, a metragem e a música foram transferidas, mas os títulos e ajustes de cor estavam faltando e três transições viraram crossfades."
     },
     "rev:filmcraft:compat.evidence": {
       "h": "f45c18b9eaf6",
@@ -185,8 +185,8 @@
       "t": "O que você traz"
     },
     "rev:filmcraft:compat.table.takeaway": {
-      "h": "6e3e2104988d",
-      "t": "Mantenha o projeto do Premiere e seus arquivos de vídeo até conferir cada corte com um vídeo de referência."
+      "h": "ef504f83b5ef",
+      "t": "**As legendas são transferidas, mas sua edição não.** Nenhuma das 12 linhas do tempo que exportamos do Premiere chegou intacta."
     },
     "rev:filmcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -209,8 +209,8 @@
       "t": "0 de 12 intactas"
     },
     "rev:filmcraft:compat.table.row[1].c[1]": {
-      "h": "fada77b0a733",
-      "t": "Os cortes chegam, mas **toda tomada faltava** no nosso. Planeje substituí-las à mão."
+      "h": "37eccdabcb4a",
+      "t": "Os cortes chegaram, mas **todos os planos estavam faltando** em todas as 12 linhas do tempo que exportamos do Premiere."
     },
     "rev:filmcraft:compat.table.row[2].c[0]": {
       "h": "2b4c8c6d38db",
@@ -237,16 +237,16 @@
       "t": "**Você pode substituir cada plano manualmente.** Isso pode funcionar para um vídeo curto, mas dá bastante trabalho em um vídeo longo."
     },
     "rev:filmcraft:story:take-over-an-edit.b[3].t[0]": {
-      "h": "0e3d07f0e46c",
-      "t": "**Envie um filme pronto, não um projeto editável.** Títulos podem sumir quando o FilmCraft salva uma edição em "
+      "h": "52f33d19fd23",
+      "t": "**Edições exportadas podem perder títulos.** Um título sumiu quando o FilmCraft salvou uma edição em "
     },
     "rev:filmcraft:story:take-over-an-edit.b[3].t[1]": {
       "h": "c3758296247b",
       "t": "formatos que outros editores conseguem abrir"
     },
     "rev:filmcraft:story:take-over-an-edit.b[3].t[2]": {
-      "h": "cdb4ee2aea69",
-      "t": "."
+      "h": "e0012c8841bb",
+      "t": " e a reabriu."
     },
     "rev:filmcraft:story:take-over-an-edit.b[4].img[0].alt": {
       "h": "1488e28a45e0",
@@ -273,8 +273,8 @@
       "t": "O FilmCraft consegue legendar uma entrevista?"
     },
     "rev:filmcraft:story:captions.body": {
-      "h": "6c8d79d27524",
-      "t": "**Sim, mas ele precisa das palavras de você.** Digite-as ou importe um arquivo SRT, e você pode salvar suas correções e o ritmo delas como um novo.\n\nO Premiere Pro pode transcrever a entrevista, o que economiza muita digitação em uma longa. Reserve tempo para corrigir algumas palavras.\n\n**Confira a configuração de legenda depois de mudar formatos.** Ela pode voltar para Nenhuma enquanto a pré-visualização ainda mostra as palavras."
+      "h": "b0966f65b912",
+      "t": "**Sim, mas ele precisa das palavras de você.** Digite-as ou importe um arquivo SRT, e você pode salvar suas correções e o tempo delas como um novo arquivo.\n\nO Premiere Pro pode transcrever a entrevista, o que economiza muita digitação em uma longa, embora nossa transcrição tivesse algumas palavras erradas.\n\n**Mudar de formato pode desligar as legendas.** A configuração pode voltar para None enquanto a prévia ainda mostra as palavras."
     },
     "rev:filmcraft:story:captions.img[0].alt": {
       "h": "c206ff8cb947",
@@ -329,8 +329,8 @@
       "t": "O FilmCraft consegue criar vídeos verticais para TikTok e Reels?"
     },
     "rev:filmcraft:story:vertical.body": {
-      "h": "45a8973ac011",
-      "t": "**Sim, mas planeje conferir o enquadramento por conta própria.** O espaço de trabalho Vertical dá à imagem um painel alto próprio, para você ver se o título ainda cabe na tela de um celular.\n\nPreencher um quadro 9:16 com vídeo 16:9 corta cerca de dois terços da largura. O Auto Reframe acompanha o assunto apenas de forma aproximada, então assista ao vídeo inteiro antes de publicá-lo."
+      "h": "5fe8c5336df0",
+      "t": "**Sim, em um espaço de trabalho criado para isso.** O espaço de trabalho Vertical dá à imagem um painel alto próprio, então você pode ver se um título ainda cabe na tela do celular.\n\nPreencher um quadro 9:16 com metragem 16:9 corta cerca de dois terços da largura. O Auto Reframe apenas acompanha seu assunto aproximadamente."
     },
     "rev:filmcraft:story:vertical.img[0].alt": {
       "h": "f67b3716fdb5",
@@ -353,8 +353,8 @@
       "t": "O FilmCraft tem um mixer de áudio completo?"
     },
     "rev:filmcraft:story:audio.body": {
-      "h": "7582e39c3cbc",
-      "t": "**Sim, e o visual será familiar para quem usa o Premiere.** Você pode baixar a música enquanto uma voz toca e depois corrigir os movimentos do fader na linha do tempo. Ainda não gravamos uma mixagem.\n\n**Confira primeiro seus plug-ins de áudio.** O FilmCraft não carrega VST3 nem Audio Units, então uma mixagem que dependa deles precisa ser refeita."
+      "h": "837467ffa830",
+      "t": "**Sim, e vai parecer familiar para quem usa o Premiere.** Você pode baixar a música sob uma voz enquanto ela toca, e depois ajustar os movimentos do fader na linha do tempo. Não gravamos uma mixagem nós mesmos.\n\n**Plug-ins de áudio ficam de fora.** O FilmCraft não consegue carregar VST3 nem Audio Units, então uma mixagem que depende deles precisa ser reconstruída."
     },
     "rev:filmcraft:story:audio.img[0].alt": {
       "h": "876f51a69c01",
@@ -421,8 +421,8 @@
       "t": "Posso recuperar uma edição depois de uma falha?"
     },
     "rev:filmcraft:qa[2][1]": {
-      "h": "e700833df66f",
-      "t": "**Foi feito para isso.** O FilmCraft salva automaticamente e mantém um registro das alterações recentes, mas ainda não provocamos uma falha para conferir.\n\nMantenha uma cópia separada dos projetos importantes."
+      "h": "c02d685a99a7",
+      "t": "**Ele foi feito para isso.** O FilmCraft salva automaticamente e mantém um registro das alterações recentes, mas não forçamos um travamento para verificar."
     },
     "rev:filmcraft:qa[2][2]": {
       "h": "f15928b0e461",
@@ -433,8 +433,8 @@
       "t": "Minhas gravações da câmera vão abrir no Windows ou Linux?"
     },
     "rev:filmcraft:qa[3][1]": {
-      "h": "73cb026eb1c4",
-      "t": "**Se forem H.264 ou HEVC de 10 bits 4:2:2, não.** Esses arquivos precisam de um Mac compatível.\n\nTeste um clipe de cada câmera antes de começar a edição."
+      "h": "c4e9f474dbc2",
+      "t": "**Não se for 10-bit 4:2:2 H.264 ou HEVC.** Esses arquivos precisam de um Mac compatível."
     },
     "rev:filmcraft:qa[3][2]": {
       "h": "da505dafc6e6",
@@ -445,8 +445,8 @@
       "t": "Posso importar uma linha do tempo do Final Cut Pro para o FilmCraft?"
     },
     "rev:filmcraft:qa[4][1]": {
-      "h": "f79c27ddd3b6",
-      "t": "**Não com tudo preservado.** Nenhum dos arquivos publicados que testamos manteve os títulos na linha do tempo principal.\n\nO FilmCraft também lista versões do FCPXML mais antigas do que as que a Apple indica para exportação, então mantenha sua biblioteca e a filmagem original."
+      "h": "ee89e7037773",
+      "t": "**Não com tudo no lugar.** Nenhum dos arquivos publicados que testamos manteve os títulos na linha do tempo principal.\n\nO FilmCraft também lista versões mais antigas do FCPXML do que as que a Apple lista para exportação."
     },
     "rev:filmcraft:qa[4][2]": {
       "h": "f45c18b9eaf6",
@@ -481,8 +481,8 @@
       "t": "A Máscara de objeto do Premiere contornou uma pessoa em um quadro. Não conferimos o rastreamento. O FilmCraft não tem essa ferramenta. O Ultra Key removeu um fundo verde uniforme de uma forma desenhada, mas a borda suave ficou mais estreita e com uma leve tonalidade."
     },
     "rev:filmcraft:note:steady": {
-      "h": "9d2cf8b90f22",
-      "t": "O estabilizador do FilmCraft corrige apenas em duas dimensões. Teste-o com seus próprios vídeos feitos à mão antes de depender dele."
+      "h": "2002347433a4",
+      "t": "O estabilizador do FilmCraft corrige apenas em duas dimensões. Não testamos com metragem feita à mão."
     },
     "rev:filmcraft:note:linux": {
       "h": "896ca3d2e2d1",
@@ -584,22 +584,6 @@
       "h": "f83d298e6751",
       "t": "Sem avaliação"
     },
-    "gr:reviews/filmcraft:Premiere Pro:Development.s": {
-      "h": "dc3402f52085",
-      "t": "Confirmamos atualizações do Premiere Pro em cinco meses: janeiro, abril, junho, setembro e novembro de 2026. Não conseguimos encontrar datas de lançamento dos outros sete."
-    },
-    "gr:reviews/filmcraft:Premiere Pro:Development.st": {
-      "h": "5f1009f86533",
-      "t": "Sem registro público"
-    },
-    "gr:reviews/filmcraft:Premiere Pro:Performance.s": {
-      "h": "83a8b7a185cb",
-      "t": "O Premiere Pro 27.0.1 não iniciava depois que negamos acesso às pastas Documents, Desktop e Downloads. Em um teste anterior, cronometramos apenas duas etapas pequenas, e uma nota exige três tarefas compartilhadas."
-    },
-    "gr:reviews/filmcraft:Premiere Pro:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "Sem nota"
-    },
     "rev:filmcraft:slides[0].credit.text": {
       "h": "4af16dbcf78f",
       "t": "anotherview"
@@ -639,6 +623,10 @@
     "rev:filmcraft:method[19][0]": {
       "h": "f362275f2191",
       "t": "O Premiere Pro é a referência para o próprio formato, então não o testamos separadamente. Ele recebe a pontuação máxima em Geral."
+    },
+    "rev:filmcraft:perf": {
+      "h": "9812225ab8f5",
+      "t": "Cronometramos os quatro editores no mesmo Mac, com os mesmos clipes, em 27 de dezembro de 2026. Modelos de IA que não viram os tempos verificaram onde cada etapa terminou. A quarta rodada do Premiere Pro parou depois da última etapa cronometrada, e mantivemos os tempos dela. O Premiere Pro fez cinco rodadas, e os outros três editores, três cada. A nota usa o tempo mediano. O Premiere Pro abriu o projeto em cerca de 1.5 segundo em duas rodadas e em cerca de 6 segundos nas outras três. Só com as três primeiras rodadas, ele receberia C (62.0). O ícone “Progress Dashboard” do Premiere Pro muda uma segunda vez cerca de cinco segundos depois que o projeto abre. Não contamos essa segunda mudança. Com ela, o Premiere Pro receberia D (38.1). Os tempos do Kdenlive para abrir e importar incluem pequenas mensagens do próprio aplicativo, que somem quando tudo está carregado. Sem elas, o Kdenlive receberia D (30.1)."
     }
   }
 }

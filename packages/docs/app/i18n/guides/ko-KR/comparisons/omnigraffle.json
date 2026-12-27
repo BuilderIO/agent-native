@@ -105,8 +105,8 @@
       "t": "오래된 Mac에서도 OmniGraffle을 실행할 수 있나요?"
     },
     "alt:omnigraffle:orig.rev.qa[1].a": {
-      "h": "93623f87199a",
-      "t": "Mac에서는 macOS 14 이상, iPhone 또는 iPad에서는 버전 16 이상이 필요합니다. 결제하기 전에 14일 무료 체험을 이용해 보세요."
+      "h": "95c7be72c54e",
+      "t": "Mac에서는 macOS 14 이상, iPhone이나 iPad에서는 버전 16 이상이 필요하다. Omni Group은 14일 무료 체험을 제공한다."
     },
     "alt:omnigraffle:orig.rev.qa[1].sources[0]": {
       "h": "0f2947f6762e",
@@ -137,12 +137,12 @@
       "t": "Excalidraw는 동료들과 함께 스케치할 수 있는 무료 화이트보드입니다. 동료들은 **계정을 만들지 않고 브라우저에서 참여할 수 있습니다**."
     },
     "alt:omnigraffle:app:excalidraw.slides[0].alt": {
-      "h": "31aef7811ff5",
-      "t": "Excalidraw의 출시 계획. Build 상자를 오른쪽으로 드래그했다가 다시 옮겨도 화살표가 상자에 연결된 상태로 유지됩니다."
+      "h": "b73d1aee06a2",
+      "t": "Excalidraw에서 공유 링크 액세스 흐름도를 보여준다. Has access? 마름모를 아래로 끌면 연결된 화살표 세 개가 모두 따라오고, 이후 실행 취소로 처음 위치로 돌아온다."
     },
     "alt:omnigraffle:app:excalidraw.slides[0].clip.alt": {
-      "h": "31aef7811ff5",
-      "t": "Excalidraw의 출시 계획. Build 상자를 오른쪽으로 드래그했다가 다시 옮겨도 화살표가 상자에 연결된 상태로 유지됩니다."
+      "h": "b73d1aee06a2",
+      "t": "Excalidraw에서 공유 링크 액세스 흐름도를 보여준다. Has access? 마름모를 아래로 끌면 연결된 화살표 세 개가 모두 따라오고, 이후 실행 취소로 처음 위치로 돌아온다."
     },
     "alt:omnigraffle:app:excalidraw.rev.intro": {
       "h": "a53890c4d8a1",
@@ -165,8 +165,8 @@
       "t": "**축척 도면 기능이나 전문적인 완성도는 기대하기 어렵습니다.** 평면도를 그릴 때 필요한 눈금자나 실제 단위가 없으며, 한 사용자는 손으로 그린 듯한 모양이 고객에게 보여 주는 다이어그램에는 전문성이 떨어져 보인다고 지적했습니다."
     },
     "alt:omnigraffle:app:excalidraw.rev.bad[1]": {
-      "h": "1dfc25dec9ca",
-      "t": "**기존 OmniGraffle 그림은 그대로 넘어오지 않습니다.** Excalidraw는 OmniGraffle 파일을 열 수 없으며, 내보낸 SVG는 편집할 수 없는 평평한 그림 하나로 도착합니다."
+      "h": "d55917223d36",
+      "t": "**기존 OmniGraffle 그림은 넘어오지 않습니다.** Excalidraw는 OmniGraffle 파일을 열 수 없으며, 내보낸 SVG는 편집할 수 없는 하나의 평면 사진으로 도착할 수 있습니다(저희 파일이 그랬습니다)."
     },
     "alt:omnigraffle:app:excalidraw.rev.bad[2]": {
       "h": "201f01b76c3d",
@@ -305,8 +305,8 @@
       "t": "**선을 끌어서 치울 수 없습니다.** 흐름도에 긴 우회가 생길 수 있고, 제어 방법은 DOT 스타일링이나 레이아웃 전환뿐입니다."
     },
     "alt:omnigraffle:app:graphviz.rev.bad[2]": {
-      "h": "42f8c0ba161e",
-      "t": "**브라우저에서 아주 큰 네트워크를 처리하지 못할 수 있습니다.** 한 사용자는 웹 편집기에서 큰 다이어그램이 실패했다고 전했으니, 먼저 일부만 시험해 보세요."
+      "h": "0aeb1cf416fb",
+      "t": "**매우 큰 네트워크는 브라우저에서 실패할 수 있습니다.** 한 사용자는 큰 다이어그램이 웹 편집기에서 실패했다고 보고했습니다."
     },
     "alt:omnigraffle:app:graphviz.rev.q[0].text": {
       "h": "c3f1a2e4d8e7",
@@ -397,8 +397,8 @@
       "t": "OmniGraffle 파일을 열 수 없음"
     },
     "alt:omnigraffle:compat.table.row[0].c[1]": {
-      "h": "26dc4727d649",
-      "t": "SVG는 평평한 그림 하나로 열립니다"
+      "h": "2055b6e8c2d9",
+      "t": "SVG는 하나의 평면 사진으로 열릴 수 있습니다"
     },
     "alt:omnigraffle:compat.table.row[0].c[2]": {
       "h": "3eebd3a6af4f",
@@ -697,8 +697,8 @@
       "t": "Visio 파일을 여는 앱은 무엇인가요?"
     },
     "cmp:omnigraffle:qa[4][1]": {
-      "h": "79e6af68cffb",
-      "t": "**Pro가 설치된 OmniGraffle만 가능합니다.** 파일을 가져온 후 텍스트와 도형을 확인하세요."
+      "h": "f5f38ce681f0",
+      "t": "**OmniGraffle만 해당하며, Pro가 필요하다.** Omni Group은 Visio 가져오기를 Pro 기능으로 열거하며, 저희는 여기서 Visio 파일을 테스트하지 않았다."
     },
     "cmp:omnigraffle:qa[4][2]": {
       "h": "8b2748fcd748",

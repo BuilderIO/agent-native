@@ -81,8 +81,8 @@
       "t": "**Die Smartphone-Apps sind noch nicht einsatzbereit.** Für Android gibt es eine Testversion, und die iPhone-App ist noch nicht erschienen. Wenn Ihre To-do-Liste auf dem Smartphone verfügbar sein muss, bleiben Sie bei Todoist."
     },
     "rev:vikunja:v.bad[2]": {
-      "h": "3a817a034034",
-      "t": "**Prüfen Sie Ihre Daten.** Es kann nicht nach einer Regel wie am ersten Dienstag des Monats wiederholen, und ein CSV-Import kann wiederkehrende Regeln wie „every Friday“ ohne Datum, ohne Wiederholung und ohne Warnung fallen lassen."
+      "h": "19a61a6f7f5f",
+      "t": "**Sich wiederholende Daten haben Grenzen und können beim CSV-Import verschwinden.** Vikunja kann nicht nach einer Regel wie dem ersten Dienstag des Monats wiederholen, und unser CSV-Import entfernte „every Friday“ ohne Datum, ohne Wiederholung und ohne Warnung."
     },
     "rev:vikunja:win.alt": {
       "h": "79d03d9025f0",
@@ -113,8 +113,8 @@
       "t": "Was Sie importieren"
     },
     "rev:vikunja:compat.table.takeaway": {
-      "h": "bee3a2bf6a7d",
-      "t": "Prüfen Sie alle importierten Aufgaben, bevor Sie etwas in Todoist löschen."
+      "h": "dd931853f23f",
+      "t": "Weder ein direkter Todoist-Import noch ein echter Todoist-CSV-Export wurde hier getestet, und unsere CSV-Datei mit zwei Zeilen entfernte ein sich wiederholendes Datum ohne Warnung."
     },
     "rev:vikunja:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -137,16 +137,16 @@
       "t": "Funktioniert nach Zuordnung der Spalten"
     },
     "rev:vikunja:compat.table.row[1].c[1]": {
-      "h": "c277457fa38a",
-      "t": "Ordnen Sie die Spalten für Titel und Fälligkeitsdatum selbst zu (lassen Sie die Priorität unzugeordnet), damit Namen und einfache Daten sauber importiert werden. Beschriftungen im Titel bleiben Klartext, und **wiederkehrende Daten wie „every Friday“ können ohne Datum, ohne Wiederholung und ohne Warnung ankommen**."
+      "h": "75e7e5386456",
+      "t": "Lege die Spalten für Titel und Fälligkeitsdatum selbst fest (in unserer CSV-Datei mit zwei Zeilen brachte es, wenn Priority unzugeordnet blieb, beide Namen und das einfache Datum mit, während ein Etikett wie @Rooms im Titel blieb). **Sich wiederholende Daten wie „every Friday“ können ohne Datum, ohne Wiederholung und ohne Warnung ankommen**."
     },
     "rev:vikunja:story:sharing-in-vikunja.heading": {
       "h": "9a3f2bf6abb9",
       "t": "Kann ich ein Projekt in Vikunja teilen?"
     },
     "rev:vikunja:story:sharing-in-vikunja.body": {
-      "h": "06d3cfeaffa7",
-      "t": "**Ja, aber die kostenlose Freigabe von Todoist reicht Ihnen vielleicht schon.** Bei Todoist können bis zu fünf Personen auf jedes von fünf persönlichen Projekten zugreifen, zusätzlich gibt es fünf Teamprojekte.\n\nVikunja ist sinnvoll, wenn Sie darüber hinauswachsen oder Ihre Aufgaben auf Ihrem eigenen Server haben möchten, wo die Freigabe für beliebig viele Personen kostenlos ist. Wir selbst haben kein Projekt freigegeben.\n\nSie können mit einer Person, mit einem Team oder über einen Link freigeben, der auch ohne Konto funktioniert. Sie entscheiden für jede Freigabe, ob die jeweilige Person nur ansehen kann oder auch Aufgaben hinzufügen kann, und Sie können einen Link mit einem Passwort schützen oder ihn löschen, um den Zugriff zu beenden. In unserer selbst gehosteten Linux-Instanz zeigte das Panel leere Benutzer- und Teamlisten und eine Schaltfläche zum Teilen per Link; wir haben keinen Link erstellt und nichts freigegeben.\n\n**Prüfen Sie den Tarif, wenn Sie das kostenpflichtige Hosting nutzen würden.** Mit dem €4-Tarif ist die Freigabe nur per Link möglich.\n\nDie Freigabe zwischen Konten gibt es ab €10 pro Monat für bis zu fünf Personen."
+      "h": "7b2035d4d9a3",
+      "t": "**Ja, aber Todoists kostenloses Teilen reicht vielleicht schon.** Todoist lässt bis zu fünf Personen in jedes von fünf persönlichen Projekten, dazu fünf Teamprojekte.\n\nVikunja ergibt Sinn, wenn du darüber hinauswächst oder die Aufgaben auf deinem eigenen Server willst, wo Teilen für beliebig viele Personen kostenlos ist. Wir haben selbst kein Projekt geteilt.\n\nDu kannst mit einer Person, mit einem Team oder über einen Link teilen, der ohne Konto funktioniert. Du entscheidest, ob jede nur schauen oder auch Aufgaben hinzufügen kann, und du kannst einen Link mit einem Passwort schützen oder ihn löschen, um den Zugriff zu beenden. In unserer selbstgehosteten Linux-Instanz zeigte das Panel leere Nutzer- und Teamlisten und einen Link-Sharing-Schaltknopf; wir haben keinen Link erstellt und nichts geteilt.\n\n**Bezahltes Hosting teilt das Teilen nach Plan auf.** Der €4-Plan teilt nur per Link, während das Teilen zwischen Konten ab €10 pro Monat für bis zu fünf Personen beginnt."
     },
     "rev:vikunja:story:sharing-in-vikunja.credit[0]": {
       "h": "a2d53a534aab",
@@ -209,8 +209,8 @@
       "t": "Kann Vikunja Aufgaben wiederholen und mich erinnern?"
     },
     "rev:vikunja:story:repeating-in-vikunja.body": {
-      "h": "b3131157676f",
-      "t": "**Für „alle 2 Wochen“ geeignet, aber nicht für „jeden dritten Freitag“.** Prüfen Sie danach das Fälligkeitsdatum, denn „alle 2 Wochen“ setzt es ebenfalls auf heute.\n\nEine Aufgabe kann jeden Monat am selben Tag wiederholt werden. Kompliziertere Regeln werden derzeit noch nicht unterstützt. Wenn Sie darauf angewiesen sind, bleiben Sie bei Todoist.\n\n**Erinnerungen sind kostenlos, aber für E-Mails ist eine Einrichtung nötig.** Sie können einer Aufgabe mehrere Erinnerungen hinzufügen. Diese werden in der App angezeigt.\n\nFür E-Mails muss der Server so eingerichtet sein, dass er sie versendet. Die Testversion für Android erinnert Sie auch auf Ihrem Smartphone.\n\nBei Todoist ist für eine separate Erinnerung zu einer Aufgabe ein kostenpflichtiger Tarif nötig."
+      "h": "823ae241199e",
+      "t": "**Gut für „every 2 weeks“, aber nicht für „every third Friday“.** Die Eingabe von „every 2 weeks“ setzt das Fälligkeitsdatum außerdem auf heute.\n\nEine Aufgabe kann jeden Monat am selben Tag wiederholt werden, aber kompliziertere Regeln werden noch nicht unterstützt. Bleibe bei Todoist, wenn du dich auf diese verlässt.\n\n**Erinnerungen sind kostenlos, aber E-Mail braucht Einrichtung.** Du kannst mehrere zu einer Aufgabe hinzufügen, und sie erscheinen in der App.\n\nFür E-Mail muss der Server so eingerichtet sein, dass er sie senden kann. Die Android-Testversion erinnert dich auch auf deinem Telefon.\n\nIn Todoist braucht eine separate Erinnerung für eine Aufgabe einen bezahlten Plan."
     },
     "rev:vikunja:story:repeating-in-vikunja.img[0].alt": {
       "h": "1816a58d66ea",

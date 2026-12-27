@@ -7,12 +7,12 @@ export const opencode: AppGuide = {
   path: "/apps/reviews/opencode/",
   title: "OpenCode review 2027: Can it replace Claude Code?",
   description:
-    "OpenCode lets you switch between local and hosted AI models in the terminal or desktop app. Check which project instructions it reads before you leave Claude Code.",
+    "OpenCode lets you switch between local and hosted AI models in the terminal or desktop app.",
   intro:
     "OpenCode is a free coding agent that lets you bring your own AI provider, local or hosted. **What do you gain by choosing the model yourself, and what setup lands on you?**",
   verdict: {
     intro:
-      "**Can OpenCode pick up your Claude Code project, instructions and all?** Check your project instructions before you give it a job. If a folder has both CLAUDE.md and AGENTS.md, Claude Code gives CLAUDE.md priority.\n\nOpenCode gives AGENTS.md priority.",
+      "**Can OpenCode pick up your Claude Code project, instructions and all?** If a folder has both CLAUDE.md and AGENTS.md, Claude Code gives CLAUDE.md priority.\n\nOpenCode gives AGENTS.md priority.",
     good: [
       "**You can assign different models to different jobs.** Each helper can run its own model, whereas Claude Code centers on Claude models unless routed through a gateway.",
       "**You can start without paying.** Free models are included, and you can also connect an existing ChatGPT Plus or Pro plan.",
@@ -51,7 +51,7 @@ export const opencode: AppGuide = {
   headline: "How does OpenCode look next to Claude Code?",
   body: "**OpenCode’s desktop app puts the files it changed beside the test results.** Claude Code can work inside VS Code, where a new test appears beside the original function.",
   result:
-    "In OpenCode, the model’s name sits at the bottom of the message box. Check it before you send a request.",
+    "In OpenCode, the model’s name sits at the bottom of the message box, so you can see which model will answer.",
   snag: "More choice means more to decide. Before your first real job you’ll want to pick a model, read its terms and set your permissions.",
   comparison: "Features: can OpenCode replace Claude Code?",
   tradeoff:
@@ -84,7 +84,7 @@ export const opencode: AppGuide = {
       blocks: [
         {
           text: [
-            "**You can switch models when you hit a plan limit.** One developer does that to keep working, or picks a model to suit the job. Check which one is selected before you send any code.",
+            "**You can switch models when you hit a plan limit.** One developer does that to keep working, or picks a model to suit the job.",
           ],
         },
         {
@@ -105,7 +105,7 @@ export const opencode: AppGuide = {
         },
         {
           text: [
-            "**The catch** is that each provider sets its own terms. Check what happens to your code before using a free model on a private project.",
+            "**The catch** is that each provider sets its own terms for what you send it, free model or not.",
           ],
         },
       ],
@@ -248,7 +248,7 @@ export const opencode: AppGuide = {
         },
         {
           text: [
-            "**Check what undo covers.** OpenCode says it needs Git and skips ignored files and new files over 2 MB. Anthropic says Claude Code misses files changed only by shell commands and most edits by helper agents.",
+            "**Undo has limits.** OpenCode says it needs Git and skips ignored files and new files over 2 MB. Anthropic says Claude Code misses files changed only by shell commands and most edits by helper agents.",
           ],
         },
       ],
@@ -382,13 +382,13 @@ export const opencode: AppGuide = {
     ],
     [
       "What’s the catch with OpenCode’s free models?",
-      "**Check how the provider uses your code.** OpenCode lists which models may use what you send to improve them. Read the terms for the model you choose before sharing private work.",
+      "**Providers decide how your code is used.** OpenCode lists which models may use what you send to improve them.",
       "Privacy for each OpenCode model",
       "https://opencode.ai/docs/zen/",
     ],
     [
       "Does OpenCode work inside VS Code?",
-      "**OpenCode lists a chat panel for VS Code, and it’s in beta.** Check that it supports the way you work before switching.",
+      "**OpenCode lists a chat panel for VS Code, and it’s in beta.**",
       "OpenCode’s chat panel for VS Code",
       "https://marketplace.visualstudio.com/items?itemName=sst-dev.opencode-v2",
     ],

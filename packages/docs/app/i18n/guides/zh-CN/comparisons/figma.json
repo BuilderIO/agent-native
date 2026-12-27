@@ -197,8 +197,8 @@
       "t": "**Get 版本不包含 AI 助手。**您需要使用 FigCraft 桌面应用才能打开 Agent 标签页。"
     },
     "alt:figma:app:figcraft.rev.bad[2]": {
-      "h": "195dc366e5d6",
-      "t": "**您的 Figma 插件无法运行。**如果每周工作离不开其中两三个插件，迁移前先确认没有它们该如何工作。"
+      "h": "cc71280e8c7e",
+      "t": "**你的 Figma 插件将无法运行。** FigCraft 只有一套自有小型插件系统，因此 Figma 插件无法随你迁移。"
     },
     "alt:figma:app:figcraft.rev.q[0].text": {
       "h": "1b2cfd173f24",
@@ -297,12 +297,12 @@
       "t": "**客户无法逐步点击体验流程。**OpenPencil 目前还不能将屏幕链接成原型。"
     },
     "alt:figma:app:openpencil.rev.bad[1]": {
-      "h": "51d3c906cda7",
-      "t": "**交付复杂设计前先检查。**颜色、文字和组件的部分内容可能会发生变化。"
+      "h": "06ce866b1837",
+      "t": "**复杂的设计返回后可能发生变化。** 即使在你没有编辑过的区域，颜色、文本和组件的某些部分也可能改变。"
     },
     "alt:figma:app:openpencil.rev.bad[2]": {
-      "h": "6a39736829b5",
-      "t": "**导入后请检查每一张图片。** 导入的图片可能会显示成灰色方框，嵌入的标志可能会消失。"
+      "h": "daa0a2b940e0",
+      "t": "**图片和徽标在导入时可能丢失。** 导入的图片可能显示为灰色方块，嵌入的徽标可能消失。"
     },
     "alt:figma:app:openpencil.rev.bad[3]": {
       "h": "89612ca5474d",
@@ -437,8 +437,8 @@
       "t": "OpenPencil 关于 Figma 文件的说明"
     },
     "alt:figma:compat.table.takeaway": {
-      "h": "c6a95a0956d8",
-      "t": "保留原文件，并在 Figma 中**检查返回的副本**。"
+      "h": "9afd3b3018fd",
+      "t": "**返回的 Figma 文件可能丢失评论、图案或视觉保真度**，具体取决于所用的编辑器。"
     },
     "alt:figma:compat.table.caption": {
       "h": "4a76fdb91ed1",
@@ -477,8 +477,8 @@
       "t": "目前无法链接屏幕"
     },
     "alt:figma:compat.table.row[1].c[2]": {
-      "h": "a12ebe1f8771",
-      "t": "请在 Figma 中将副本与原稿进行对比。在交还文件前，检查**颜色、文本和组件的部分内容**。"
+      "h": "34de5b7cc5e9",
+      "t": "**颜色、文本和组件的某些部分**即使在 Figma 重新打开复杂设计时也可能发生改变。"
     },
     "alt:figma:compat.table.row[2].c[0]": {
       "h": "9edbe9696899",
@@ -561,16 +561,16 @@
       "t": "当团队**共享素材库或依赖插件时**，Figma 更有优势。四款应用都支持形状、评论和自动布局，自动布局会根据内容变化调整设计大小。\n\n在原型方面，FigCraft 可以连接画面并播放设计。OpenPencil 目前还不能连接画面。"
     },
     "cmp:figma:takeaway": {
-      "h": "fcc587316a89",
-      "t": "**如果您独自进行设计，可以试试 FigCraft 制作离线原型。**使用 OpenPencil 编辑本地 Figma 文件，并在发回之前于 Figma 中检查副本。\n\n**如果您想从描述开始制作交互式网页，且不需要把 Figma 文件发回，可以选择 Agent-Native Design。**\n\n**如果团队会一起编辑、共享组件库、依赖插件，或每天交换可编辑文件，请继续使用 Figma。**"
+      "h": "9fbd61d58f82",
+      "t": "**如果你独自设计，可以试用 FigCraft 进行离线原型开发。** 如果要快速编辑本地 Figma 文件，可以使用 OpenPencil，但需知道复杂设计可能发生变化。\n\n**如果你想从文字描述开始，且不需要将 Figma 文件返回，可以选择 Agent-Native Design 创建交互式网页。**\n\n**如果你的团队需要协作编辑**，共享组件库，依赖插件，或者每天都要交换可编辑文件，请继续使用 Figma。"
     },
     "cmp:figma:method": {
       "h": "aff1ce82ad27",
       "t": "FigCraft 的“功能”分数里，它的桌面助手和连接你自己的 AI 账户各按半分计。\n\n格式限制我们用各制作方的文档。功能来自各项目的文档，以及我们说明的地方，来自实际试用。在 FigCraft 0.20.0 网页版中，我们检查了 Share、资源库、Publish 和 Agent 控件。其他 FigCraft 功能来自它的文档。OpenPencil 的功能我们按它的文档和 Agent-Native 版本里的设置评分。Get 安装 FigCraft 网页版。有些只有桌面应用能做的，我们算部分支持。Agent-Native Design 我们读了文档和代码，包括可复用组件的测试。设计工具我们还没有试过。“功能”分数是一个应用覆盖清单的比例的部分支持按一半计。\n\n我们在每个编辑器里都试了同样的 21 个 Figma 设计。文件检查在桌面版 OpenPencil 0.18.0 和浏览器里的 FigCraft 0.20.0 中进行。\n\nGet 安装 OpenPencil 的网页应用。我们拿回的 20 个副本来自它的 Mac 应用。有个设计在 Linux 桌面应用里超时了，我们把那次重复排除在计数之外。FigCraft 回来了 19 个副本，在导入两个设计时崩溃了。Figma 在不修复的情况下打开了全部 39 个返回的副本。每一个里，我们改过的标题都和我们输入的一模一样，位置正确，仍可编辑。\n\n除那处编辑外，我们在 Figma 里核查的视图，与 20 个 OpenPencil 副本中的 19 个原稿相符，19 个 FigCraft 副本中只有 5 个相符。我们只能判断 20 个 OpenPencil 副本中有 11 个、19 个 FigCraft 副本中有 6 个首次在另一个编辑器里看起来如何。那些第一眼里每个都有差异。有个设计里，OpenPencil 把两张图片画成了灰色方框，还漏掉了 Figma 标志。任一步骤失败的设计我们只算一次。这给了我们 FigCraft 18 个明确结果，OpenPencil 12 个，包括两次崩溃和一次超时。有三个 FigCraft 副本和九个 OpenPencil 副本在 Figma 里看起来正确，我们把它们排除在外，因为无法检查它们的第一眼。这可能让等级看起来更难看。Agent-Native Design 在 Linux 上打开了全部 21 个设计，标题文字完整，所以它的单独等级只涵盖打开文件。我们没有检查它们看起来如何，也没有把副本发回 Figma。Figma 是它自己格式的参照，所以我们没有单独测试它。它在“总体”一项中算满分。\n\n我们在 Safari 中用 Figma 启动字体服务运行，在 Figma 里检查了原件和返回的副本。我们用 Safari 是因为在我们环境里完成不了桌面登录。两个设计里，我们编辑它们的 Mac 和检查它们的 Mac 上 Avenir 和 Avenir Next 的版本不同。\n\n“开发”是自首个发布以来有公开发布的完整自然月份所占的比例，最多算最近 12 个。一个应用如果完整月份不足六个月，还需要在首个发布之后有两次公开更新，且至少相隔两周。FigCraft 首次发布于 2026年10月，所以它的等级只涵盖一个月。\n\n每个应用的用户反馈来源列在各自的报告里。等级是正面反馈的占比，混合评价按一半计，一个应用需要 10 份报告才能得到等级。OpenPencil 和 Agent-Native Design 的报告数我们还没有核实够。GitHub 上报告的问题从不计入等级。"
     },
     "cmp:figma:row:open-figma.note": {
-      "h": "d4b4473119be",
-      "t": "FigCraft 和 OpenPencil 可以打开本地 Figma 文件，但设计中的部分内容可能会发生变化。请保留原稿，以便对照检查。Agent-Native Design 会将 Figma 文件转换为网页，因此某些效果会近似还原。"
+      "h": "76623a4e97cd",
+      "t": "FigCraft 和 OpenPencil 都可以打开本地 Figma 文件，但设计的部分内容在导入时可能改变。Agent-Native Design 会将 Figma 文件转换为网页，因此某些效果只能近似呈现。"
     },
     "cmp:figma:row:shape-tools.note": {
       "h": "f0a42d8fd170",
@@ -609,8 +609,8 @@
       "t": "任何人都可以在 Figma 中免费查看尺寸和复制代码，完整 Dev Mode 需要 Dev 或 Full 席位。FigCraft 提供尺寸、备注和代码，但不包含 Dev Mode 的所有工具。OpenPencil 提供 HTML、React 和 Vue 代码选项，但没有完整的检查视图。\n\nOpenPencil 的本地 MCP 服务器需要桌面应用或开发环境，不能在 Get 安装的网页应用中运行。\n\nAgent-Native Design 会显示所选内容的尺寸、样式和 HTML。"
     },
     "cmp:figma:row:save-figma.note": {
-      "h": "6b0e53f37a73",
-      "t": "FigCraft 导出的 Figma 文件会遗漏批注、开发者备注、标注尺寸和图案填充。复杂设计在 OpenPencil 中可能会发生变化，因此请在 Figma 中检查副本。Agent-Native Design 可以通过 SVG 向 Figma 导出可编辑形状，但无法保存 .fig 文件。"
+      "h": "1e226fd498b6",
+      "t": "FigCraft 导出为 Figma 文件时会省略评论、开发者备注、尺寸标注和图案填充。复杂设计在 OpenPencil 中可能发生变化。Agent-Native Design 可以通过 SVG 将可编辑图形导出到 Figma，但无法保存为 .fig 文件。"
     },
     "cmp:figma:row:plugins.note": {
       "h": "d6b4a4b35d30",
@@ -621,8 +621,8 @@
       "t": "Figma 的 AI 有积分上限，Agent-Native Design 内置的 AI 也有积分上限。FigCraft 桌面应用提供 Agent 标签页，但浏览器版和 Agent-Native 版本没有。OpenPencil 提供 AI 聊天功能，云套餐包含 AI 积分。我们没有试用这些助手。Agent-Native Design 的智能代理在同一个窗口中运行。"
     },
     "cmp:figma:row:own-ai.note": {
-      "h": "4d1fb1f71a38",
-      "t": "Figma 列出了 AI 模型和额度限制，但我们查看的页面并未说明是否可以连接你自己的 AI 账号。FigCraft 的桌面端应用可以连接你已付费的 AI 账号。网页版在 Agent 设置背后并没有内置助手，连接账号的功能也尚未测试。OpenPencil 同样支持使用你自己的 AI 账号。Agent-Native Design 的发布说明表示你可以使用自己的 AI 密钥，也可以通过 Claude、ChatGPT 或 Codex 访问它。"
+      "h": "3afea97fc01f",
+      "t": "你可以连接外部 AI 智能体来编辑 Figma 设计。我们无法确认你能否使用自己的账户操作 Figma 内置的 AI 功能。FigCraft 的桌面应用可以连接你已付费的 AI 账户。网页版在其 Agent 设置背后没有助手，且连接账户的功能尚未经过测试。OpenPencil 同样可以使用你自己的 AI 账户。Agent-Native Design 的发布说明称你可以使用自己的 AI 密钥，你也可以通过 Claude、ChatGPT 或 Codex 使用它。"
     },
     "cmp:figma:row:own-files.note": {
       "h": "ba275700e4b4",
@@ -737,8 +737,8 @@
       "t": "我的 Figma 组件还能正常使用吗？"
     },
     "cmp:figma:qa[2][1]": {
-      "h": "4aeea7d77432",
-      "t": "**发回文件前先检查。**OpenPencil 可能会改变复杂文件中的组件内容，FigCraft 会省略评论和图案填充。请保留原稿。Agent-Native Design 打开了我们试用的全部 21 个 Figma 设计，标题文字保持完整，但我们没有检查它们的显示效果。"
+      "h": "7426ef57996e",
+      "t": "**复杂文件中的组件部分内容可能发生变化。** OpenPencil 返回文件时可能改变组件，而 FigCraft 会省略评论和图案填充。Agent-Native Design 打开了我们试用的全部 21 份 Figma 设计，标题文本完整无损，不过我们没有检查其外观效果。"
     },
     "cmp:figma:qa[2][2]": {
       "h": "e818ccb1977c",

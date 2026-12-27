@@ -29,8 +29,8 @@
       "t": "**Há uma opção offline.** O tldraw diz que seu app desktop gratuito funciona com arquivos no seu computador sem uma conta."
     },
     "alt:tldraw:orig.rev.bad[0]": {
-      "h": "7542278f803d",
-      "t": "**Salve seu desenho antes de se cadastrar.** Um usuário relatou ter perdido os arquivos no armazenamento do navegador quando entrou no serviço em nuvem do tldraw."
+      "h": "3b79214ff58e",
+      "t": "**Desenhos salvos no navegador podem sumir no cadastro.** Um usuário relatou ter perdido os arquivos no armazenamento do navegador quando entrou no serviço de nuvem do tldraw."
     },
     "alt:tldraw:orig.rev.bad[1]": {
       "h": "e1fdcdef8923",
@@ -121,12 +121,12 @@
       "t": "O Excalidraw é um quadro branco gratuito para **fazer esboços em grupo sem contas**. Mantenha os quadros existentes no tldraw, porque o Excalidraw não consegue abrir os arquivos dele."
     },
     "alt:tldraw:app:excalidraw.slides[0].alt": {
-      "h": "31aef7811ff5",
-      "t": "Um plano de lançamento no Excalidraw. A caixa Build é arrastada para a direita e de volta, e suas setas permanecem ligadas."
+      "h": "b73d1aee06a2",
+      "t": "Um fluxograma de acesso com link compartilhado no Excalidraw. O losango “Has access?” é arrastado para baixo com as três setas vinculadas acompanhando, e depois volta com desfazer ao ponto de partida."
     },
     "alt:tldraw:app:excalidraw.slides[0].clip.alt": {
-      "h": "31aef7811ff5",
-      "t": "Um plano de lançamento no Excalidraw. A caixa Build é arrastada para a direita e de volta, e suas setas permanecem ligadas."
+      "h": "b73d1aee06a2",
+      "t": "Um fluxograma de acesso com link compartilhado no Excalidraw. O losango “Has access?” é arrastado para baixo com as três setas vinculadas acompanhando, e depois volta com desfazer ao ponto de partida."
     },
     "alt:tldraw:app:excalidraw.slides[1].alt": {
       "h": "9eff4aec2802",
@@ -221,8 +221,8 @@
       "t": "Posso continuar editando um PNG que envio do Excalidraw?"
     },
     "alt:tldraw:app:excalidraw.rev.qa[1].a": {
-      "h": "b5ce5e600892",
-      "t": "O menu PNG oferece “Include drawing data”. Não verificamos se o PNG reabriria para edição. Mantenha também seu arquivo de desenho."
+      "h": "655fda9cebb8",
+      "t": "O menu PNG oferece “Include drawing data”. Não verificamos se o PNG exportado reabre para edição."
     },
     "alt:tldraw:app:excalidraw.rev.qa[1].sources[0]": {
       "h": "9303c16b6f7a",
@@ -357,8 +357,8 @@
       "t": "Não é possível abrir arquivos do tldraw"
     },
     "alt:tldraw:compat.table.row[1].c[1]": {
-      "h": "fa896e54f4c8",
-      "t": "O menu Import do AFFiNE **não lista o tldraw**, e importar um arquivo .tldr não cria documento nenhum."
+      "h": "a90d9dc71baf",
+      "t": "O menu Import do AFFiNE **não lista o tldraw**, e alimentar seu importador Markdown com um arquivo .tldr não criou nenhum documento."
     },
     "orig:tldraw:plans": {
       "h": "50dac0b4cb0e",
@@ -731,6 +731,10 @@
     "cmp:tldraw:trial.gn[AFFiNE]": {
       "h": "7ba1c703a94c",
       "t": "Esta nota vem de um quadro com 560 imagens nos apps web, offline após o carregamento."
+    },
+    "alt:tldraw:app:affine.slides[1].alt": {
+      "h": "abc038f33861",
+      "t": "Uma página chamada Plano do catálogo da primavera no AFFiNE, com uma lista de tarefas, uma pequena tabela de preços e uma foto de um ônibus antigo"
     }
   }
 }

@@ -29,8 +29,8 @@
       "t": "**分頁群組在 Brave 中的外觀和用法都很熟悉。** 和 Chrome 一樣，您可以命名群組、將分頁移到側邊欄，或並排檢視兩個頁面。"
     },
     "rev:brave:result": {
-      "h": "d9b705a72b16",
-      "t": "Brave 表示，您可以從 Chrome 線上應用程式商店安裝擴充功能。搬移整套設定前，先試試您常用的擴充功能。"
+      "h": "5a26d8657cfa",
+      "t": "Brave 表示，您可以從 Chrome 線上應用程式商店安裝擴充功能。"
     },
     "rev:brave:snag": {
       "h": "2297df2ec097",
@@ -45,8 +45,8 @@
       "t": "**最大的差異在於安裝廣告封鎖器之前會發生什麼事。**Chrome 只會過濾最惱人的廣告，而 Brave 表示，Shields 預設會封鎖第三方廣告和追蹤器。"
     },
     "rev:brave:takeaway": {
-      "h": "a095106f0021",
-      "t": "**如果你喜歡 Chrome 的版面，又想少看點廣告，可以試試 Brave。** 檢查登入狀態和工作上會用到的網站時，先保留已安裝的 Chrome。\n\n如果公司管理你的 Chrome，或你希望手機和電腦透過 Google 持續分享分頁，就繼續使用 Chrome。\n\n如果你想為每個專案使用獨立空間，而且可以使用 Firefox 附加元件，也可以試試 Zen。"
+      "h": "b0eff4959ca5",
+      "t": "**若你喜歡 Chrome 的版面，而且想減少廣告，可以試試 Brave。** 密碼不會從 Chrome 移到 Brave，因此一開始登入時請保留 Chrome。\n\n若你的公司負責管理 Chrome，或你希望手機和電腦透過 Google 繼續共用分頁，就應該繼續使用 Chrome。\n\n若你想要每個專案都有獨立空間，而且可以接受 Firefox 外掛，可以試試 Zen。"
     },
     "rev:brave:feedback": {
       "h": "2f465d2421f3",
@@ -85,8 +85,8 @@
       "t": "**有些網站會要求額外驗證。** 有位使用者表示，以前能直接開啟的網站，現在會要求他證明自己不是機器人。"
     },
     "rev:brave:v.bad[2]": {
-      "h": "0e63101752b2",
-      "t": "**Google 帳戶不會同步這兩個瀏覽器。** 設為主要瀏覽器前，請先確認能登入工作用網站。"
+      "h": "2f36037dbd38",
+      "t": "**你的 Google Account 不會讓兩款瀏覽器同步。**密碼和分頁不會透過它移動。"
     },
     "rev:brave:v.bad[3]": {
       "h": "c0305b399838",
@@ -149,8 +149,8 @@
       "t": "可以帶走哪些內容"
     },
     "rev:brave:compat.table.takeaway": {
-      "h": "69253ca8f5ac",
-      "t": "Google 帳戶不會將密碼和分頁同步到 Brave，請在切換前先做好準備。"
+      "h": "710aa442d03f",
+      "t": "你的 Google 帳戶不會把密碼和分頁帶進 Brave。"
     },
     "rev:brave:compat.table.caption": {
       "h": "7490d038f7ea",
@@ -225,8 +225,8 @@
       "t": "Brave 自家的起始頁面上仍可能會看到廣告。"
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[0].alt": {
-      "h": "24924880501c",
-      "t": "Brave 開啟 Shields 面板，顯示在本機 Larkhollow Journal 頁面上方，並顯示 Shields 已啟用，以及已封鎖 0 個追蹤器、廣告等內容"
+      "h": "8d8b2c6a7a82",
+      "t": "Brave 在本機排程頁面上方開啟 Shields 面板，顯示 Shields 已啟用、5 個追蹤器、廣告等已被封鎖，並展開進階選項"
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[0].detail": {
       "h": "106bd5433860",
@@ -353,8 +353,8 @@
       "t": "我的 Chrome 擴充功能能用嗎？"
     },
     "rev:brave:qa[3][1]": {
-      "h": "e19eb8d22830",
-      "t": "**Brave 表示，您可以從 Chrome 線上應用程式商店安裝擴充功能。**我們沒有測試個別擴充功能。請確認您工作時使用的擴充功能是否適用，尤其是密碼管理工具。"
+      "h": "9c7d4963e9d7",
+      "t": "**Brave 會從 Chrome Web Store 安裝擴充功能。** 我們沒有逐一測試擴充功能，因此密碼管理工具在那裡可能無法運作。"
     },
     "rev:brave:qa[3][2]": {
       "h": "148dd6e284c7",

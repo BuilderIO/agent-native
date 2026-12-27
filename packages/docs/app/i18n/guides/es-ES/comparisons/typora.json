@@ -57,8 +57,8 @@
       "t": "**Cuente las columnas antes de editar una tabla.** Al editar una celda y guardar, se borró texto de una fila con más celdas que encabezados. En cambio, al editar el párrafo de abajo, el texto sobrante se conservó."
     },
     "alt:typora:orig.rev.bad[3]": {
-      "h": "59f0584b7e06",
-      "t": "**Reemplazar todo puede pasar por alto algunas coincidencias.** Reemplazar todo en Typora dejó 118 sin cambiar hasta que lo ejecutamos una segunda vez. Zettlr los cambió todos de una vez."
+      "h": "8c2b3bb58935",
+      "t": "**Replace All puede pasar por alto algunas coincidencias.** Replace All de Typora dejó 118 de 5,149 coincidencias sin cambios hasta ejecutarlo por segunda vez, mientras que Zettlr las cambió todas de una vez."
     },
     "alt:typora:orig.rev.q[0].text": {
       "h": "b601af63e4af",
@@ -125,8 +125,8 @@
       "t": "**MarkText es lo más parecido a la página con formato en tiempo real de Typora, gratis**, pero un error al guardar tablas en Linux y un posible bloqueo al abrirlo en Mac hacen recomendable trabajar primero con copias."
     },
     "alt:typora:app:marktext.rev.good[0]": {
-      "h": "9f454be4e15b",
-      "t": "**Puedes cambiar al código fuente en Markdown.** La mayoría de las marcas de formato desaparecen al escribir. Para una tabla ancha, haz primero tu edición en la vista de código fuente (Ctrl+E) y trabaja sobre una copia."
+      "h": "dacedfc96ec1",
+      "t": "**Puedes cambiar a la fuente Markdown.** La mayoría de las marcas de formato desaparecen mientras escribes. En tablas anchas, editar primero en vista de fuente (Ctrl+E) evitó que se borraran celdas extra al guardar."
     },
     "alt:typora:app:marktext.rev.good[1]": {
       "h": "03c863f2cb89",
@@ -137,12 +137,12 @@
       "t": "**Es gratis, sin nada que desbloquear.** No hay prueba ni licencia que mover entre ordenadores, y cualquiera puede leer o cambiar su código."
     },
     "alt:typora:app:marktext.rev.bad[0]": {
-      "h": "d4072a2f4c0e",
-      "t": "**Puede perder texto de las tablas sin avisar.** Al guardar después de cambiar un título, se pueden borrar para siempre celdas adicionales de las filas más anchas que sus encabezados, y Deshacer no las recupera. Trabaja primero con copias; editar primero en la vista de código fuente (Ctrl+E) conservó el texto."
+      "h": "2a52277ecb77",
+      "t": "**Puede perder texto de tabla sin avisar.** Guardar después de cambiar un título puede borrar para siempre celdas extra en filas más anchas que sus títulos, y Deshacer no las trae de vuelta; editar primero en vista de fuente (Ctrl+E) conservó el texto."
     },
     "alt:typora:app:marktext.rev.bad[1]": {
-      "h": "0039b8d44777",
-      "t": "**Comprueba la página web antes de publicarla.** Una página exportada puede enlazar a una imagen que solo existe en tu ordenador, así que quien la abra en otro lugar no podrá verla."
+      "h": "3b99167ace28",
+      "t": "**Una página web exportada puede enlazar a una imagen de tu propio ordenador.** Cualquiera que la abra en otro lugar se perdería la imagen."
     },
     "alt:typora:app:marktext.rev.bad[2]": {
       "h": "18c25f219acd",
@@ -317,8 +317,8 @@
       "t": "¿Puedo abrir mi carpeta de Typora en MarkText o Zettlr?"
     },
     "alt:typora:compat.body": {
-      "h": "b8e5630ab6b4",
-      "t": "Para guardar un archivo de Word desde MarkText hace falta una configuración adicional: instalar Pandoc y activar su menú en la configuración. **Haga primero copias cuando las tablas sean anchas.**"
+      "h": "7c87c37a5fb3",
+      "t": "Guardar un archivo de Word desde MarkText requiere configuración adicional: instalar Pandoc y activar su menú en los ajustes. **Las tablas anchas pueden perder celdas extra al guardar.**"
     },
     "alt:typora:compat.evidence": {
       "h": "1c601622487f",
@@ -365,8 +365,8 @@
       "t": "Algunas tablas se ven como código"
     },
     "alt:typora:compat.table.row[1].c[2]": {
-      "h": "b18d7fec5123",
-      "t": "En Linux, cambiar un encabezado no afectó al resto del archivo. **Pruebe con un capítulo que incluya imágenes y tablas antes de cambiarse**."
+      "h": "ccfef4c86375",
+      "t": "En Linux, cambiar un encabezado dejó intacto el resto del archivo, pero algunas tablas se mostraban como texto plano."
     },
     "orig:typora:plans": {
       "h": "fd15f2ce8c29",

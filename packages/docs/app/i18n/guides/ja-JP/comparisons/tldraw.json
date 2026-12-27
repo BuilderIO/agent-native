@@ -29,8 +29,8 @@
       "t": "**オフラインの選択肢があります。** tldraw は無料デスクトップアプリがアカウントなしでコンピューター上のファイルで動作すると言っています。"
     },
     "alt:tldraw:orig.rev.bad[0]": {
-      "h": "7542278f803d",
-      "t": "**登録する前に描画を保存してください。** tldraw のクラウドサービスに参加したときにブラウザー保存領域のファイルを失ったと報告したユーザーもいます。"
+      "h": "3b79214ff58e",
+      "t": "**ブラウザーに保存した描画は、サインアップ時に消えることがあります。** tldrawのクラウドサービスに登録したときにブラウザーストレージのファイルを失ったとユーザーが1人報告しています。"
     },
     "alt:tldraw:orig.rev.bad[1]": {
       "h": "e1fdcdef8923",
@@ -121,12 +121,12 @@
       "t": "Excalidraw は、**アカウントなしで一緒にスケッチできる**無料のホワイトボードです。Excalidraw では tldraw のファイルを開けないため、既存のボードは tldraw に残しておきましょう。"
     },
     "alt:tldraw:app:excalidraw.slides[0].alt": {
-      "h": "31aef7811ff5",
-      "t": "Excalidraw での打ち合わせ計画。Build ボックスを右にドラッグして戻し、その矢印は付いたままです。"
+      "h": "b73d1aee06a2",
+      "t": "Excalidraw の共有リンク用アクセス フローチャートです。「Has access?」のひし形を下にドラッグすると、結ばれた 3 本の矢印も一緒に移動します。その後、元に戻します。"
     },
     "alt:tldraw:app:excalidraw.slides[0].clip.alt": {
-      "h": "31aef7811ff5",
-      "t": "Excalidraw での打ち合わせ計画。Build ボックスを右にドラッグして戻し、その矢印は付いたままです。"
+      "h": "b73d1aee06a2",
+      "t": "Excalidraw の共有リンク用アクセス フローチャートです。「Has access?」のひし形を下にドラッグすると、結ばれた 3 本の矢印も一緒に移動します。その後、元に戻します。"
     },
     "alt:tldraw:app:excalidraw.slides[1].alt": {
       "h": "9eff4aec2802",
@@ -221,8 +221,8 @@
       "t": "Excalidraw から送る PNG を編集し続けられますか？"
     },
     "alt:tldraw:app:excalidraw.rev.qa[1].a": {
-      "h": "b5ce5e600892",
-      "t": "PNG メニューは「Include drawing data」を提供します。PNG が編集できるよう再開するかは確認していません。描画ファイルも保持してください。"
+      "h": "655fda9cebb8",
+      "t": "PNGメニューには「Include drawing data」があります。書き出したPNGを編集用に再オープンできるかどうかは確認していません。"
     },
     "alt:tldraw:app:excalidraw.rev.qa[1].sources[0]": {
       "h": "9303c16b6f7a",
@@ -357,8 +357,8 @@
       "t": "tldraw のファイルは開けません"
     },
     "alt:tldraw:compat.table.row[1].c[1]": {
-      "h": "fa896e54f4c8",
-      "t": "AFFiNEのImportメニューには**tldrawが記載されておらず**、.tldrファイルを取り込んでもドキュメントは作成されません。"
+      "h": "a90d9dc71baf",
+      "t": "AFFiNEのImportメニューには**tldrawがありません**し、.tldrファイルをそのMarkdownインポーターに渡してもドキュメントは作成されませんでした。"
     },
     "orig:tldraw:plans": {
       "h": "50dac0b4cb0e",
@@ -731,6 +731,10 @@
     "cmp:tldraw:trial.gn[AFFiNE]": {
       "h": "7ba1c703a94c",
       "t": "この評価は、読み込み後にオフラインになったウェブアプリで、画像560枚のボード1つを使ったテストによるものです。"
+    },
+    "alt:tldraw:app:affine.slides[1].alt": {
+      "h": "abc038f33861",
+      "t": "AFFiNE の「Spring catalogue plan」というページ。チェックリスト、小さな価格表、古いバスの写真があります"
     }
   }
 }

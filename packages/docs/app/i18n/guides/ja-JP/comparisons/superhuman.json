@@ -117,8 +117,8 @@
       "t": "**あとで送信は時刻指定ではありません。** Send Later ボタンは、今すぐ送信する代わりに、あとで送信するメッセージを保存します。組み込みアプリに時刻を選ぶオプションは見つかりませんでした。"
     },
     "alt:superhuman:app:thunderbird.rev.bad[2]": {
-      "h": "89e475ee70af",
-      "t": "**仕事用アカウントでは、頼る前に確認してください。** セットアップで Microsoft Exchange と Office 365 のサーバーが見つかる場合がありますが、勤務先が別のメールアプリを許可していない可能性もあります。"
+      "h": "f84c8cf8c056",
+      "t": "**セットアップで Exchange サーバーと Office 365 サーバーが見つかります。** ただし、雇用主が別のメール アプリを許可する必要がある場合があります。"
     },
     "alt:superhuman:app:thunderbird.rev.qa[0].q": {
       "h": "a9591a1709d5",
@@ -177,8 +177,8 @@
       "t": "**キーボードでメールを整理できます。** コードでは、J と K または矢印キーでスレッド間を移動し、E でアーカイブ、R で返信するように割り当てられています。"
     },
     "alt:superhuman:app:mail.rev.bad[0]": {
-      "h": "f678ec09a031",
-      "t": "**仕事用メールの利用先を確認してください。** Agent-Native Mail が接続できるのは Gmail のみです。Microsoft 365 を使っている場合は、Thunderbird を選ぶか、Superhuman を使い続けてください。"
+      "h": "430aa631c26a",
+      "t": "**Agent-Native Mail が接続できるのは Gmail のみです。** Microsoft 365 のメールには Thunderbird または Superhuman が必要です。"
     },
     "alt:superhuman:app:mail.rev.bad[1]": {
       "h": "d885432ae24e",

@@ -21,8 +21,8 @@
       "t": "Ableton Live 讓你在節拍不停時嘗試片段的新組合。錄音、樂器、效果和自動化都有，**你可以一次買斷而非租用**。你也可以使用 VST 外掛。"
     },
     "alt:ableton-live:orig.bad": {
-      "h": "b0e4991f0b62",
-      "t": "**Live Intro 止於 16 軌。**買之前先數你想分開混音的鼓組、背景人聲和其他部分。"
+      "h": "af7a4df4f0c5",
+      "t": "**Live Intro 最多只能有 16 個音軌。** 鼓、和聲與合成器的獨立音軌很快就會填滿這個上限。"
     },
     "alt:ableton-live:orig.slides[0].alt": {
       "h": "67ecce9ea9c8",
@@ -53,8 +53,8 @@
       "t": "**入門版音軌上限偏低。**Live Intro 止於 16 軌，如果你把鼓和人聲分開混音，很快就會用完。"
     },
     "alt:ableton-live:orig.rev.bad[1]": {
-      "h": "3241edb95590",
-      "t": "**Live 延遲可能讓表演者措手不及。**一位吉他手透過 Live 聽到足夠延遲，回去用效果踏板了，所以演出前請測試你的音效介面。"
+      "h": "e3d2f691265d",
+      "t": "**Live 的延遲可能會讓表演者措手不及。** 一位吉他手透過 Live 聽到的延遲大到讓他回到踏板效果器。"
     },
     "alt:ableton-live:orig.rev.q[0].text": {
       "h": "45ab05e0eb0a",
@@ -81,8 +81,8 @@
       "t": "Ableton Live 會經常當機嗎？"
     },
     "alt:ableton-live:orig.rev.qa[0].a": {
-      "h": "51a2511d7b9d",
-      "t": "**一份回報無法告訴您 Live 多常當機。**有位音樂人表示，幾乎每次工作階段都會當機。\n\n在舞台上依賴 Live 之前，請先用您自己的外掛測試一個負載較高的曲目。"
+      "h": "4db75e754c16",
+      "t": "**一份報告無法告訴你 Live 有多常當機。** 一位音樂家回報幾乎每次工作階段都會當機，不過我們尚未在 Live 上進行穩定性測試。"
     },
     "alt:ableton-live:orig.rev.qa[0].sources[0]": {
       "h": "26a2664722ef",
@@ -197,8 +197,8 @@
       "t": "我可以在 openDAW 開始一首歌，在 Ableton Live 完成它嗎？"
     },
     "alt:ableton-live:app:opendaw.rev.qa[0].a": {
-      "h": "c1a400a4aa2d",
-      "t": "**將混音以音訊匯入 Live。**您可以在 Live 中為它錄製人聲。\n\n如果您想修改音符或重新平衡樂器，請保留 openDAW 專案。"
+      "h": "e9b925a574d7",
+      "t": "**將混音以音訊形式帶入 Live。** 你可以在 Live 中在其上方錄製演唱。\n\n音訊匯出會鎖定混音，因此音符編輯與重新平衡仍保留在 openDAW 專案中。"
     },
     "alt:ableton-live:app:opendaw.rev.qa[0].sources[0]": {
       "h": "4980b1d0e033",
@@ -349,8 +349,8 @@
       "t": "從 Ableton Live 匯出"
     },
     "alt:ableton-live:compat.table.takeaway": {
-      "h": "34178b4b28fb",
-      "t": "請保留 Live Set，**直到匯出的音訊和 MIDI 逐小節對齊**。"
+      "h": "a02c765af7df",
+      "t": "**兩款免費應用程式都無法開啟 Live Sets (.als)。** 完成內容請匯出音訊，想重寫的部分請匯出 MIDI。"
     },
     "alt:ableton-live:compat.table.caption": {
       "h": "d9ea629efe59",
@@ -437,8 +437,8 @@
       "t": "持續演奏的和弦能變成逐個音符演奏的音型嗎？"
     },
     "orig:ableton-live:st:helio-arpeggios.body": {
-      "h": "fd961ce53eb8",
-      "t": "Live 內建琶音器。**Helio 需要先有音型。** 您可以從選取的音符建立音型，或安裝 Arpeggio patterns 模組來新增五種音型。試著套用在至少包含三個音符的和弦上。按下復原即可還原和弦。"
+      "h": "03f447d56503",
+      "t": "Live 內含琶音器，而 **Helio 需要先有一個模式。** 你可以從選取的音符建立模式，或使用 Arpeggio patterns mod 新增五個。\n\n每個模式都套用於至少三個音符組成的和弦，而「Undo」會還原為原始和弦。"
     },
     "orig:ableton-live:st:helio-arpeggios.img[0].alt": {
       "h": "976852e40adb",

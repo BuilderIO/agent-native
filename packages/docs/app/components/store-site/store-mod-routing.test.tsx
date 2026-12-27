@@ -539,8 +539,9 @@ it("links to NoteCraft's download and leaves held apps out of every plain-text p
   expect(text).toContain("#store=app/appflowy");
   // oracle-change: NoteCraft can be installed again, so its links are back.
   expect(text).toContain("#store=app/notecraft");
-  expect(text).not.toContain("#store=mod/notecraft");
-  expect(text).not.toContain("an-mod@latest notecraft");
+  expect(text).toContain("#store=mod/excalidraw-run-diagram");
+  expect(text).not.toContain("#store=mod/figcraft-explode-layers");
+  expect(text).not.toContain("an-mod@latest figcraft figcraft-explode-layers");
   for (const { id } of storeApps.filter((app) => !isReleased(app.id)))
     expect(text).not.toMatch(new RegExp("#store=(app|mod)/" + id));
 });

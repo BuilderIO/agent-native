@@ -29,8 +29,8 @@
       "t": "**Puedes arrastrar una foto a cualquiera de las dos apps, pero TinyPNG elige los ajustes.** Squoosh te permite comparar la imagen comprimida con la original mientras ajustas la calidad."
     },
     "rev:squoosh:result": {
-      "h": "6f4eacaeedca",
-      "t": "Si la foto es más ancha de lo que necesita, cambia su tamaño antes de reducir la calidad. Comprueba los detalles finos al tamaño al que se verá y vigila el tamaño del archivo de salida, porque subir la calidad al 100% puede hacer que pese más que el original."
+      "h": "f75a80488744",
+      "t": "Redimensionar una foto ancha antes de bajar la calidad suele ahorrar más bytes con menos desenfoque. Subir la calidad al 100% puede hacer que un archivo sea más grande que el original."
     },
     "rev:squoosh:snag": {
       "h": "235c2f0a007e",
@@ -121,8 +121,8 @@
       "t": "Qué necesita"
     },
     "rev:squoosh:compat.table.takeaway": {
-      "h": "6984d7ccd61f",
-      "t": "Conserve el original y, si una foto no se abre, exporte primero una copia JPEG."
+      "h": "5213e58a46ac",
+      "t": "**El soporte de HEIC depende de tu navegador, y los SVG se guardan como píxeles planos.** Exportar primero una copia en JPEG soluciona la falta de soporte HEIC de Chrome."
     },
     "rev:squoosh:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -153,8 +153,8 @@
       "t": "OxiPNG/WebP conservan la transparencia"
     },
     "rev:squoosh:compat.table.row[2].c[1]": {
-      "h": "f88e31f0e954",
-      "t": "**JPEG no puede conservar un fondo transparente**. Si Reduce palette está activado, comprueba los bordes y los colores antes de guardar."
+      "h": "700b9b86b7f3",
+      "t": "**JPEG no puede conservar un fondo transparente.** Activar Reduce palette recorta los colores y puede provocar bandas en los bordes suaves."
     },
     "rev:squoosh:story:quality.heading": {
       "h": "1e5ec8d296b9",
@@ -177,8 +177,8 @@
       "t": "¿Un logotipo conservará la transparencia?"
     },
     "rev:squoosh:story:transparent.b[0].t[0]": {
-      "h": "fc0a6fe8a757",
-      "t": "**Usa OxiPNG o WebP para conservar un fondo transparente.** JPEG no puede guardar transparencia, y activar Reduce palette puede crear bandas en sombras suaves o degradados, así que revisa los bordes al tamaño completo antes de guardar. Nuestro logotipo transparente inventado pasó de 46.8 kB a 21.3 kB como OxiPNG y a 18.1 kB como WebP sin pérdida, con la misma transparencia en cada píxel."
+      "h": "97568a4f75c8",
+      "t": "**OxiPNG y WebP sin pérdida conservaron la misma transparencia en cada píxel** (redujeron nuestro logotipo de 46.8 kB a 21.3 kB y 18.1 kB). JPEG elimina la transparencia, y activar Reduce palette puede provocar bandas en sombras o degradados suaves."
     },
     "rev:squoosh:story:many-images.heading": {
       "h": "7d1b5f3479af",
@@ -425,8 +425,8 @@
       "t": "Google es una marca comercial de Google LLC. Esta reseña no cuenta con el respaldo de Google ni está afiliada a esta empresa de ninguna manera."
     },
     "rev:squoosh:compat.body": {
-      "h": "697c1db2c301",
-      "t": "**Guarda una copia antes de convertir a AVIF o JPEG XL.** Squoosh sigue etiquetando JPEG XL como beta y un usuario de Android informó de un error de memoria al cambiar a AVIF."
+      "h": "02b225b4d8ff",
+      "t": "**AVIF y JPEG XL tienen aspectos mejorables en Squoosh.** Squoosh sigue marcando JPEG XL como beta, y un usuario de Android informó de un error de memoria al cambiar a AVIF."
     },
     "rev:squoosh:compat.table.row[3].c[0]": {
       "h": "b4a94b7abf29",
@@ -529,8 +529,8 @@
       "t": "La web gratuita de TinyPNG tiene un límite de 5 MB, mientras que sus herramientas para desarrolladores aceptan hasta 500 MB (500 imágenes gratuitas al mes). Squoosh no establece ningún límite, aunque las exportaciones AVIF grandes pueden superar la memoria disponible en los teléfonos."
     },
     "rev:squoosh:note:convert-to-jpeg-xl": {
-      "h": "7f9a7d047200",
-      "t": "Ambas herramientas convierten a JPEG XL. Squoosh sigue etiquetando JPEG XL como beta, así que conserva una copia JPEG para los navegadores antiguos."
+      "h": "feb0aea19551",
+      "t": "Ambos convierten a JPEG XL. Squoosh sigue marcando JPEG XL como beta, y es posible que navegadores antiguos no lo abran."
     },
     "hl:squoosh[0].text": {
       "h": "347604a87c15",
@@ -569,8 +569,8 @@
       "t": " mod. El fondo azul mate es una composición de vista previa del mod, no una exportación nativa con transparencia de Squoosh."
     },
     "rev:squoosh:story:transparent.b[3].t[0]": {
-      "h": "2f9cd12a12ce",
-      "t": "Si un sitio requiere un JPEG para un logotipo transparente, el mod opcional Choose background de Agent-Native combina el logotipo con un color hexadecimal exacto antes de exportarlo. Si has importado el SVG original, consérvalo, porque Squoosh guarda píxeles y no vectores editables."
+      "h": "a2beb1d78c91",
+      "t": "Si un sitio requiere JPEG para un logotipo transparente, el mod opcional Choose background de Agent-Native compone el logotipo sobre un color hexadecimal exacto antes de la exportación. Squoosh guarda los SVG importados como imágenes de píxeles planos en lugar de vectores editables."
     },
     "rev:squoosh:story:transparent.b[4].img[0].alt": {
       "h": "2b5004d340bf",

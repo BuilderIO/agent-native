@@ -81,8 +81,8 @@
       "t": "**Elija un servidor de confianza.** Quien lo gestione puede leer incluso las notas marcadas como privadas, y si lo administra usted tendrá que encargarse de las actualizaciones y las copias de seguridad."
     },
     "rev:memos:v.bad[2]": {
-      "h": "946deb57979b",
-      "t": "**Por ahora, conserva Apple Notes.** No encontramos ninguna forma de importarlas en la página de importación de Memos. Pruébalo con notas nuevas antes de trasladar tu archivo."
+      "h": "e2ba5e96b6cc",
+      "t": "**Sin acceso para archivos de Apple Notes.** La página de importación de Memos espera su propia copia ZIP y rechazó nuestros archivos Markdown de Apple Notes."
     },
     "rev:memos:perf": {
       "h": "7fbe86993c7d",
@@ -93,8 +93,8 @@
       "t": "Los resultados de búsqueda resaltados son de Agent-Native. En Linux, Memos rechazó las diez notas Markdown publicadas desde Apple Notes porque su importador espera un archivo ZIP de Memos."
     },
     "rev:memos:method[1][0]": {
-      "h": "735d8e034a69",
-      "t": "Quitamos la nota de Desarrollo de Apple Notes porque las actualizaciones de seguridad de Apple indican la fecha de las versiones de macOS, pero no cuándo cambió Notes."
+      "h": "ff4365ad3c3d",
+      "t": "Confirmamos dos actualizaciones de Apple Notes en Mac, pero no pudimos saber si Notes cambió en otros cinco meses."
     },
     "rev:memos:method[2][0]": {
       "h": "4ffd84393340",
@@ -125,8 +125,8 @@
       "t": "Qué puedes importar"
     },
     "rev:memos:compat.table.takeaway": {
-      "h": "75633ba39c0a",
-      "t": "**Empiece con notas nuevas.** Deje su archivo de Apple Notes donde está."
+      "h": "37361dcebee2",
+      "t": "**Los archivos de Apple Notes se quedan en Apple Notes.** Memos acepta su propia copia en ZIP."
     },
     "rev:memos:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -201,12 +201,12 @@
       "t": "**Haga una copia de seguridad de la base de datos y los archivos adjuntos antes de actualizar.** Una exportación normal no incluye las cuentas ni la configuración."
     },
     "rev:memos:story:look-after-memos.b[2].t[0]": {
-      "h": "ba2ae9381902",
-      "t": "Lea la guía de actualización antes de omitir una versión. Un usuario no pudo abrir Memos después de saltarse una versión obligatoria."
+      "h": "8ad4993f8605",
+      "t": "Un usuario no pudo abrir Memos después de saltarse una versión obligatoria."
     },
     "rev:memos:story:look-after-memos.b[3].t[0]": {
-      "h": "cd45be2c59a9",
-      "t": "La versión de Agent-Native evita la configuración, pero sus notas se quedan en un solo Mac. Si las exporta, compruebe que el archivo haya llegado."
+      "h": "49c1077798a8",
+      "t": "La versión de Agent-Native evita la configuración, pero tus notas se quedan en un solo Mac. Una exportación puede no llegar."
     },
     "rev:memos:story:share-a-list.heading": {
       "h": "894d1120b76a",
@@ -215,14 +215,6 @@
     "rev:memos:story:share-a-list.b[0].t[0]": {
       "h": "f123df76aea9",
       "t": "**Guarde una lista compartida de equipaje en Apple Notes.** Memos está bien para sus propios recados, pero una familia necesita ver qué ha guardado ya cada persona."
-    },
-    "rev:memos:story:share-a-list.b[1].img[0].alt": {
-      "h": "cb6c18b819ae",
-      "t": "Apple Notes en un Mac, con una lista de tareas con dos elementos marcados encima de una foto de un faro"
-    },
-    "rev:memos:story:share-a-list.b[2].t[0]": {
-      "h": "ca8922e6de56",
-      "t": "Una persona usuaria de Memos comentó que quienes tenían acceso a una lista compartida no podían marcar los elementos. Un enlace funciona mejor si su familia solo necesita leer la lista. Puede configurarlo para que caduque al cabo de un día, una semana o un mes."
     },
     "rev:memos:qa[0][0]": {
       "h": "e5003c81a339",
@@ -265,8 +257,8 @@
       "t": "¿Se instalan sin problemas las actualizaciones de Memos?"
     },
     "rev:memos:qa[3][1]": {
-      "h": "792565db5282",
-      "t": "**Consulte primero la guía de actualización.** Una persona no pudo abrir Memos después de saltarse una versión obligatoria.\n\nHaga una copia de seguridad de la base de datos y los archivos adjuntos antes de actualizar. La exportación por sí sola no incluye las cuentas ni la configuración."
+      "h": "f946a6ef8ab9",
+      "t": "**Saltarse una versión obligatoria dejó a una persona sin poder abrir Memos.**\n\nHaz una copia de seguridad de la base de datos y los adjuntos antes de actualizar. La exportación por sí sola deja fuera cuentas y ajustes."
     },
     "rev:memos:qa[3][2]": {
       "h": "e9f3f4d9597e",
@@ -357,8 +349,8 @@
       "t": "Sin puntuación"
     },
     "gr:reviews/memos:Apple Notes:Development.s": {
-      "h": "fda59cbf897b",
-      "t": "Las actualizaciones de seguridad de Apple indican las fechas de macOS, pero no cuándo cambió Apple Notes."
+      "h": "ff4365ad3c3d",
+      "t": "Confirmamos dos actualizaciones de Apple Notes en Mac, pero no pudimos saber si Notes cambió en otros cinco meses."
     },
     "gr:reviews/memos:Apple Notes:Development.st": {
       "h": "5f1009f86533",
@@ -543,6 +535,10 @@
     "hl:memos[4].source": {
       "h": "8bdfbd742036",
       "t": "GitHub, 2026"
+    },
+    "rev:memos:story:share-a-list.b[1].t[0]": {
+      "h": "ca8922e6de56",
+      "t": "Una persona usuaria de Memos comentó que quienes tenían acceso a una lista compartida no podían marcar los elementos. Un enlace funciona mejor si su familia solo necesita leer la lista. Puede configurarlo para que caduque al cabo de un día, una semana o un mes."
     }
   }
 }

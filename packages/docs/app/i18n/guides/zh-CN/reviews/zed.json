@@ -69,16 +69,16 @@
       "t": "**用户觉得它用起来轻快。** 一些从 VS Code 切换过来的用户称赞 Zed 速度快。"
     },
     "rev:zed:v.bad[0]": {
-      "h": "d2984f97ef75",
-      "t": "**切换之前先检查你需要的扩展。** Zed 文档中介绍的扩展选项不包括数据库浏览器这类自定义面板。"
+      "h": "2c5c6adab42f",
+      "t": "**Zed 扩展无法添加自定义面板，例如数据库浏览器。**"
     },
     "rev:zed:v.bad[1]": {
       "h": "b8be6abd29b5",
       "t": "**Zed 没有完整的笔记本编辑器。** Zed 表示，您可以在普通文件中运行代码单元并查看结果。VS Code 可通过免费扩展打开 Jupyter 笔记本。"
     },
     "rev:zed:v.bad[2]": {
-      "h": "2566590df3db",
-      "t": "**先试试项目所需的语言工具。** 一位 Python 开发者后来还是经常回到 PyCharm。另一位用户发现，VS Code 处理大型 TypeScript 项目更顺手。"
+      "h": "4d696b655c73",
+      "t": "**从 PyCharm 转过来的人常常又会回去。** 一位 Python 开发者不断回到 PyCharm。另一位发现 VS Code 处理大型 TypeScript 项目更出色。"
     },
     "rev:zed:win.alt": {
       "h": "62042fd90867",
@@ -105,8 +105,8 @@
       "t": "你的 VS Code 配置在 Zed 中能用吗？"
     },
     "rev:zed:compat.body": {
-      "h": "073aeac9bcbd",
-      "t": "**迁移前，先在 Zed 的目录中搜索您常用的扩展。** 也请在实际项目中试用格式化工具和调试器。"
+      "h": "03d2ad41a967",
+      "t": "**Zed 有自己的扩展目录，而且无法运行 VS Code 扩展。**"
     },
     "rev:zed:compat.evidence": {
       "h": "033267ecf12b",
@@ -117,8 +117,8 @@
       "t": "可以带过来的内容"
     },
     "rev:zed:compat.table.takeaway": {
-      "h": "271cf4dc5b7e",
-      "t": "**你的项目文件在 Zed 里仍可用。** 小幅编辑能干净传回，只有一个文件多了一个结尾换行。"
+      "h": "036591c627bb",
+      "t": "**你的项目文件在 Zed 中仍可使用。** 我们的编辑与原文件几乎逐字节一致；有一个文件末尾多了一个换行符。"
     },
     "rev:zed:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -161,8 +161,8 @@
       "t": "**Zed 表示，您可以连接 Claude、Codex、Copilot 或 OpenCode。** 登录和计费由服务提供商处理，Zed 不会另收连接费。"
     },
     "rev:zed:story:agents.b[1].t[0]": {
-      "h": "b953e8721acf",
-      "t": "**请确认你的套餐涵盖了想使用的智能体。**"
+      "h": "cdffbeedc09d",
+      "t": "**你可以使用哪个智能体取决于你的提供商套餐。**"
     },
     "rev:zed:story:agents.b[2].img[0].alt": {
       "h": "7723e22d9236",
@@ -365,8 +365,8 @@
       "t": "Zed 在脚本的第 16 行暂停，代码下方依次显示调试器的堆栈帧、控制台和终端"
     },
     "rev:zed:story:debugging.b[3].t[0]": {
-      "h": "ab366366823a",
-      "t": "编程语言比布局更重要。请确认 Zed 支持你所用语言的调试器，然后在自己的项目中试一试。"
+      "h": "d30fe5a355a4",
+      "t": "**你的语言比布局更重要。** Zed 开箱即支持 Python、JavaScript、Go、Rust 和 C++，其他语言则需要扩展。"
     },
     "rev:zed:story:debugging.credit[0]": {
       "h": "c707ee4ecc24",
@@ -421,8 +421,8 @@
       "t": "Zed 支持我使用的编程语言吗？"
     },
     "rev:zed:qa[3][1]": {
-      "h": "d8a3c9b5f330",
-      "t": "**请先查看 Zed 支持的语言。** Zed 列出的内置支持语言包括 Python、JavaScript、Go、Rust 和 C++。其他语言需要安装扩展。"
+      "h": "2bbac4819c93",
+      "t": "**Zed 开箱即支持 Python、JavaScript、Go、Rust 和 C++。** 其他语言需要扩展。"
     },
     "rev:zed:qa[3][2]": {
       "h": "d1ade182444f",
@@ -573,12 +573,12 @@
       "t": "Zed 可以直接在搜索结果中编辑文件。VS Code 可以同时显示多个已更改文件供编辑，但它的搜索结果不支持这种操作。"
     },
     "rev:zed:note:web-requests": {
-      "h": "cdc9df0294ac",
-      "t": "VS Code 有一个名为 httpYac 的免费扩展。Zed 的 Kulala HTTP 扩展也需要单独的工具，以及你自己设置的命令。"
+      "h": "9185a238bd4d",
+      "t": "VS Code 有免费的 httpYac 扩展。Zed 的 Kulala HTTP 扩展需要一个单独的工具。"
     },
     "rev:zed:note:collab": {
-      "h": "30cd71eb8892",
-      "t": "Zed 内置实时协作功能。VS Code 中的实时协作尚未验证。"
+      "h": "ab5b112cc5f7",
+      "t": "Zed 内置了实时协作功能。在 VS Code 中，协作者使用微软的免费 Live Share 扩展。"
     },
     "rev:zed:note:containers": {
       "h": "6e2698e26603",
@@ -613,8 +613,8 @@
       "t": "两个编辑器都可以在整个项目中重命名符号，或将一段代码转换为函数。可用选项取决于语言。"
     },
     "rev:zed:note:debugging": {
-      "h": "e3b110bbf382",
-      "t": "Zed 内置调试器。"
+      "h": "b3d135a497ec",
+      "t": "Zed 和 VS Code 都有调试器。"
     },
     "rev:zed:note:ai": {
       "h": "02505c0830f1",
@@ -629,8 +629,8 @@
       "t": "在任一编辑器中，你都可以保留代理所做的一项更改，并舍弃其余更改。"
     },
     "rev:zed:note:agents": {
-      "h": "2c843abd4143",
-      "t": "两款编辑器都列出了 Claude Code 和 Codex。"
+      "h": "8a8d0c97cbbb",
+      "t": "两款编辑器都支持 Claude Code 和 Codex。"
     },
     "rev:zed:note:parallel": {
       "h": "c33376d0d134",
@@ -657,8 +657,8 @@
       "t": "两个编辑器都可以打开在另一台电脑上运行的网站。在 Zed 中，连接前请先在设置中列出端口。"
     },
     "rev:zed:note:vim": {
-      "h": "278b02743e81",
-      "t": "Zed 内置 Vim 模式。VS Code 需要使用扩展。"
+      "h": "06d8ea519bc2",
+      "t": "Zed 内置了 Vim 模式。VS Code 有免费的 Vim 扩展。"
     },
     "orig:vs-code:plans": {
       "h": "d45c80cb7e3c",
@@ -833,8 +833,8 @@
       "t": "未评分"
     },
     "gr:reviews/zed:Cursor:Performance.s": {
-      "h": "99703a5e9b19",
-      "t": "Cursor 现在叫 Grok Build，使用前需要登录，所以我们无法计时。"
+      "h": "4693b95c5b1d",
+      "t": "自从 Cursor 成为 Grok Build 以来，我们还没有对它进行计时。"
     },
     "gr:reviews/zed:Cursor:Performance.st": {
       "h": "51e3a01219f2",

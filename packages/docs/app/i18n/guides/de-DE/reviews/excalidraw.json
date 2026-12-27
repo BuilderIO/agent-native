@@ -73,8 +73,8 @@
       "t": "**Dort weitermachen, wo Sie aufgehört haben.** Ein verschobenes Kästchen und die daran befestigten Pfeile blieben nach dem erneuten Laden online an ihrem Platz."
     },
     "rev:excalidraw:v.bad[0]": {
-      "h": "78159516ed22",
-      "t": "**Speichern Sie eine Datei, bevor Sie ein weiteres Board anfangen.** Die kostenlose Version von Excalidraw speichert eine Zeichnung im Browser. Beim Löschen der Browserdaten kann sie verloren gehen. Mit Plus bietet Excalidraw Online-Ordner."
+      "h": "762f7a76d504",
+      "t": "**Das kostenlose Excalidraw behält nur eine Zeichnung im Browser.** Das Löschen von Browserdaten kann sie löschen, und Onlineordner erfordern Plus."
     },
     "rev:excalidraw:v.bad[1]": {
       "h": "98212befda3b",
@@ -161,8 +161,8 @@
       "t": "Quelldaten wurden nicht aktualisiert"
     },
     "rev:excalidraw:compat.table.row[2].c[1]": {
-      "h": "c28fb3c4f53d",
-      "t": "**Halten Sie den Mermaid-Text separat aktuell.** Das Bearbeiten eines umgewandelten Diagramms auf der Zeichenfläche aktualisiert den ursprünglichen Mermaid-Quelltext nicht."
+      "h": "6df8382c1420",
+      "t": "**Halte den Mermaid-Text separat aktuell.** Das Bearbeiten eines umgewandelten Diagramms aktualisiert den ursprünglichen Mermaid-Text nicht (bei unserer Prüfung mit der Umwandlungsbibliothek von Excalidraw ließ das Ändern einer Beschriftung den Quelltext unverändert)."
     },
     "rev:excalidraw:story:join-without-signing-up.heading": {
       "h": "2a1e77ec09d9",
@@ -197,8 +197,8 @@
       "t": "Für eine Präsentation können Sie das Diagramm direkt auf der Arbeitsfläche fertigstellen. Soll das Diagramm in einem Dokument stehen, behalten Sie den Mermaid-Text als Masterkopie."
     },
     "rev:excalidraw:story:typed-flowchart.b[2].t[0]": {
-      "h": "7c4e2ffcc405",
-      "t": "Wenn Sie den Plan ändern, aktualisieren Sie diesen Text und wandeln Sie ihn erneut um, weil Bearbeitungen auf der Zeichenfläche nicht zum Mermaid-Quelltext zurückfließen."
+      "h": "a5328cdc6c9a",
+      "t": "Wenn du den Plan änderst, aktualisiere diesen Text und wandle ihn erneut um, denn Bearbeitungen auf der Zeichenfläche fließen nicht zurück in die Mermaid-Quelle (das Ändern einer Beschriftung in der Umwandlungsbibliothek von Excalidraw ließ unsere unverändert)."
     },
     "rev:excalidraw:story:typed-flowchart.credit[0]": {
       "h": "949b2bad4e06",
@@ -248,17 +248,13 @@
       "h": "aa62c1d75920",
       "t": "**Verschieben Sie einen Schritt im Flussdiagramm, ohne die Pfeile neu zu verbinden.** Miro eignet sich besser, wenn das Team auch die daraus entstehenden Aufgaben auf dem Board nachverfolgen muss."
     },
-    "rev:excalidraw:story:arrows-stay-attached.clip.alt": {
-      "h": "31aef7811ff5",
-      "t": "Ein Einführungsplan in Excalidraw. Die Box „Build“ wird nach rechts und zurück gezogen, die Pfeile bleiben verbunden."
-    },
     "rev:excalidraw:story:many-drawings.heading": {
       "h": "4dcf7f646e24",
       "t": "Wo sollten Sie eine Sammlung von Zeichnungen aufbewahren?"
     },
     "rev:excalidraw:story:many-drawings.b[0].t[0]": {
-      "h": "26e6e85131f8",
-      "t": "**Im kostenlosen Tarif von Miro bleiben drei Boards bearbeitbar, sodass Sie jede Woche leichter zu ihnen zurückkehren können.** Excalidraw Free merkt sich eine Zeichnung im Browser. Speichern Sie daher für jedes Projekt eine Datei oder nutzen Sie Plus für Online-Ordner."
+      "h": "28e6a815f064",
+      "t": "**Der kostenlose Plan von Miro hält drei Boards bearbeitbar und erleichtert es, sie jede Woche erneut aufzusuchen.** Das kostenlose Excalidraw erinnert sich nur an eine Zeichnung im Browser, während Plus Onlineordner hinzufügt."
     },
     "rev:excalidraw:story:many-drawings.credit[0]": {
       "h": "949b2bad4e06",
@@ -309,8 +305,8 @@
       "t": "Kann meine Arbeit in Excalidraw verloren gehen?"
     },
     "rev:excalidraw:qa[2][1]": {
-      "h": "dd10a51d5475",
-      "t": "**Ja, wenn Sie sich nur auf den Browser verlassen.** Wenn Sie die Browserdaten löschen, kann die darin gespeicherte Zeichnung verschwinden. Speichern Sie wichtige Ergebnisse als Datei."
+      "h": "db5c3c0ea83a",
+      "t": "**Ja, wenn du dich allein auf den Browser verlässt.** Das Löschen deiner Browserdaten kann die einzige Zeichnung löschen, die er behält."
     },
     "rev:excalidraw:qa[2][2]": {
       "h": "9097373b4ebc",
@@ -333,8 +329,8 @@
       "t": "Funktioniert Excalidraw offline?"
     },
     "rev:excalidraw:qa[4][1]": {
-      "h": "6a2c2e829bc2",
-      "t": "**Excalidraw führt Offline-Unterstützung für seine Web-App auf**, obwohl wir das Neuladen offline nicht getestet haben. Speichern Sie eine lokale Datei, wenn Sie ohne Verbindung arbeiten werden."
+      "h": "6153e1e226b3",
+      "t": "**Excalidraw führt Offline-Unterstützung für seine Web-App auf.** Unsere Zeichnung überlebte ein Neuladen im Online-Modus, aber wir haben das Neuladen offline nicht getestet."
     },
     "rev:excalidraw:qa[4][2]": {
       "h": "b263ba30e2c9",
@@ -559,6 +555,10 @@
     "hl:excalidraw[4].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News, 2026"
+    },
+    "rev:excalidraw:story:arrows-stay-attached.b[1].img[0].alt": {
+      "h": "b3c6bdc555c6",
+      "t": "Ein dreistufiges Ablaufdiagramm zur Fehler-Triage in Excalidraw, nachdem die Box Triage nach oben gezogen wurde, wobei die Pfeile von File report und zu Ship fix weiterhin verbunden sind"
     }
   }
 }

@@ -109,16 +109,12 @@
       "t": "SolidCraft는 브라우저에서 **다시 살펴볼 수 있는 편집 기록**을 제공하는 무료 오픈소스 모델링 프로그램입니다."
     },
     "alt:solidworks:app:solidcraft.slides[0].alt": {
-      "h": "bc379eb6efb9",
-      "t": "SolidCraft의 회색 판에 솟아 있는 원통 하나와 구멍 두 개가 있습니다. 드래그하면 부품을 중심으로 시점이 약 3분의 1바퀴 돌아간 뒤 처음 위치로 돌아옵니다."
-    },
-    "alt:solidworks:app:solidcraft.slides[0].clip.alt": {
-      "h": "bc379eb6efb9",
-      "t": "SolidCraft의 회색 판에 솟아 있는 원통 하나와 구멍 두 개가 있습니다. 드래그하면 부품을 중심으로 시점이 약 3분의 1바퀴 돌아간 뒤 처음 위치로 돌아옵니다."
-    },
-    "alt:solidworks:app:solidcraft.slides[1].alt": {
       "h": "5fece645ebce",
       "t": "내부를 보여 주도록 절단한 SolidCraft 부품. 절단면에는 해칭이 표시되어 있습니다."
+    },
+    "alt:solidworks:app:solidcraft.slides[1].alt": {
+      "h": "bc379eb6efb9",
+      "t": "SolidCraft의 회색 판에 솟아 있는 원통 하나와 구멍 두 개가 있습니다. 드래그하면 부품을 중심으로 시점이 약 3분의 1바퀴 돌아간 뒤 처음 위치로 돌아옵니다."
     },
     "alt:solidworks:app:solidcraft.rev.intro": {
       "h": "875e54cc893a",
@@ -133,8 +129,8 @@
       "t": "**원하는 슬라이서를 사용하세요.** SolidCraft는 STL 및 3MF 내보내기를 지원하지만, 저희가 직접 내보내기를 테스트하지는 않았습니다."
     },
     "alt:solidworks:app:solidcraft.rev.good[2]": {
-      "h": "14738d7cc72d",
-      "t": "**Mac에 사본을 보관하세요.** 다운로드한 설계를 다시 열었을 때 솔리드 바디가 그대로 유지되어 있었습니다."
+      "h": "e959a73bed36",
+      "t": "**브라우저 디자인은 로컬 .sc 파일로 내려받아집니다.** 내려받은 파일을 다시 열어도 솔리드 바디가 온전했습니다."
     },
     "alt:solidworks:app:solidcraft.rev.good[3]": {
       "h": "603c4bd2ce39",
@@ -249,12 +245,12 @@
       "t": "**어셈블리, 나사산, 도면도 모두 포함됩니다.** 폭발 핀 뷰, 모델링한 나사산, 도면 시트를 처리했습니다. 다만 저희 도면에는 홀 콜아웃과 포켓 깊이를 추가해야 했습니다."
     },
     "alt:solidworks:app:freecad.rev.bad[0]": {
-      "h": "e3772c07f24a",
-      "t": "**SOLIDWORKS에 접근할 수 없게 되기 전에 STEP 사본을 요청하세요.** 두 무료 앱 모두 저희 STEP 파일을 열었지만, 네이티브 부품 파일은 하나도 열지 못했습니다."
+      "h": "52bd435d8d22",
+      "t": "**네이티브 SOLIDWORKS 부품은 열리지 않았습니다.** 두 무료 앱 모두 STEP 파일은 열었지만, 네이티브 .sldprt 부품 10개 중 어느 것도 열지 못했습니다."
     },
     "alt:solidworks:app:freecad.rev.bad[1]": {
-      "h": "dc6df0a9916e",
-      "t": "**크기 조정 후 둥근 모서리를 확인하세요.** 모터 마운트의 새 크기는 유지됐지만, 둥근 모서리 하나가 참조를 잃었습니다."
+      "h": "ac29eade3311",
+      "t": "**부품 크기를 바꾸면 둥근 모서리가 깨질 수 있습니다.** 모터 마운트는 새 크기를 유지했지만 둥근 모서리 하나가 참조를 잃었습니다."
     },
     "alt:solidworks:app:freecad.rev.bad[2]": {
       "h": "6bf8862cc3ce",
@@ -421,8 +417,8 @@
       "t": "Premium 요금제가 필요합니다."
     },
     "orig:solidworks:perf.summary": {
-      "h": "c5a1f6fb5075",
-      "t": "**SolidCraft는 무거운 STEP 어셈블리를 열고 내보낼 때 FreeCAD보다 훨씬 경쾌하게 느껴집니다.** 전체 모델 크기를 조정할 때는 FreeCAD가 조금 더 빠르다고 느낄 수 있지만, 저희 것도 크기 조정 중 한 번 충돌했으므로 먼저 저장하세요.\n\nSOLIDWORKS는 Windows에서만 실행되므로 여기서는 시간을 재지 않았으며, 속도는 다른 모델에서 다를 수 있습니다."
+      "h": "0b4ca7e3b9b6",
+      "t": "**무거운 STEP 어셈블리를 열고 내보낼 때 SolidCraft는 FreeCAD보다 훨씬 빠르게 느껴집니다.** FreeCAD는 모델 전체를 확대할 때 약간 더 빨랐지만, 그 작업 중 한 번 충돌했습니다.\n\nSOLIDWORKS는 Windows에서만 실행되므로 시간을 재지 않았고, 다른 모델에서는 속도가 다를 수 있습니다."
     },
     "orig:solidworks:perf.scope": {
       "h": "a691251ea6ff",
@@ -461,12 +457,12 @@
       "t": "FreeCAD에서 구멍 안의 나사산을 가까이서 본 모습"
     },
     "orig:solidworks:st:shop-drawing-and-overlaps.heading": {
-      "h": "63fed8b55d21",
-      "t": "도면을 작업장에 보내기 전에 무엇을 확인해야 하나요?"
+      "h": "d662a2760e1c",
+      "t": "FreeCAD 제작 도면에는 아직 무엇이 필요할까요?"
     },
     "orig:solidworks:st:shop-drawing-and-overlaps.body": {
-      "h": "87841f775c1f",
-      "t": "FreeCAD 도면을 PDF로 내보내니 네 가지 뷰와 치수 여섯 개가 모두 남았습니다. 보내기 전에 **표제란의 예시 재료와 공차 값을 확인하세요**. 저희 도면에는 구멍 주석과 포켓 깊이도 추가해야 했습니다. 별도의 브래킷에서는 두 부품이 겹치는지 확인했습니다. 파란 초승달 모양은 해당 위치에서 부품끼리 충돌하는 부분을 보여 줍니다. 전체 가동 범위는 테스트하지 않았습니다."
+      "h": "176e5059e2c5",
+      "t": "**FreeCAD 도면 템플릿은 제목 블록에 자리 표시자 재질 및 공차 값과 함께 제공됩니다.** 내보낸 PDF에는 네 개의 뷰와 여섯 개의 치수가 모두 유지되었지만, 구멍 주석과 포켓 깊이는 여전히 필요했습니다.\n\nFreeCAD는 고정 위치에서 두 개의 선택한 부품이 겹치는 부분을 강조 표시할 수도 있습니다. 여기서는 파란색 초승달 모양으로 표시됩니다. 전체 동작 범위에 걸친 충돌 감지는 테스트하지 않았습니다."
     },
     "orig:solidworks:st:shop-drawing-and-overlaps.img[0].alt": {
       "h": "26d391c79fd1",
@@ -493,8 +489,8 @@
       "t": "**SolidCraft는 3D 프린팅용 부품 설계에 필요한 기본 기능을 제공합니다.** FreeCAD에서는 밀링용 절삭 계획도 세울 수 있습니다.\n\n스케치나 어셈블리 메이트를 편집해야 한다면 원본 SOLIDWORKS 파일을 보관하세요. STEP 사본에는 둘 다 남지 않습니다."
     },
     "cmp:solidworks:takeaway": {
-      "h": "fa26dd8e6037",
-      "t": "**고객에게 편집 가능한 어셈블리를 돌려줘야 한다면 SOLIDWORKS를 계속 사용하세요.** 기존 설계에서 스케치 하나를 바꾸고 변경 사항을 반영할 수도 있습니다.\n\n**새로 설계할 부품을 3D 프린팅할 예정이라면 SolidCraft를 사용해 보세요.** 익숙한 부품으로 시작하고 슬라이서에서 치수를 확인하세요.\n\n**무료 데스크톱 앱 하나로 부품을 모델링하고 가공 계획까지 세우고 싶다면 FreeCAD를 사용해 보세요.** 전개도를 약속하기 전에 판금 설정을 테스트하세요."
+      "h": "8206f02247d9",
+      "t": "**고객이 편집 가능한 어셈블리를 되돌려 받아야 한다면 SOLIDWORKS를 계속 사용하세요.** 스케치 하나를 바꾸고 그 변경을 기존 디자인에 이어갈 수도 있습니다.\n\n**3D 프린트할 새 부품에는 SolidCraft를 시도해 보세요.** 슬라이서용 STL과 3MF를 내보내지만, 어느 내보내기도 시험하지 않았습니다.\n\n**한 무료 데스크톱 앱에서 부품을 모델링하고 가공 계획까지 하려면 FreeCAD를 시도해 보세요.** 판금에는 별도 SheetMetal 애드온과 Python 의존성이 필요합니다."
     },
     "cmp:solidworks:method": {
       "h": "1a9449157107",
@@ -681,8 +677,8 @@
       "t": "Hacker News, 2025, 버전 1.0에 대한 의견"
     },
     "cmp:solidworks:trial.summary": {
-      "h": "c5a1f6fb5075",
-      "t": "**SolidCraft는 무거운 STEP 어셈블리를 열고 내보낼 때 FreeCAD보다 훨씬 경쾌하게 느껴집니다.** 전체 모델 크기를 조정할 때는 FreeCAD가 조금 더 빠르다고 느낄 수 있지만, 저희 것도 크기 조정 중 한 번 충돌했으므로 먼저 저장하세요.\n\nSOLIDWORKS는 Windows에서만 실행되므로 여기서는 시간을 재지 않았으며, 속도는 다른 모델에서 다를 수 있습니다."
+      "h": "0b4ca7e3b9b6",
+      "t": "**무거운 STEP 어셈블리를 열고 내보낼 때 SolidCraft는 FreeCAD보다 훨씬 빠르게 느껴집니다.** FreeCAD는 모델 전체를 확대할 때 약간 더 빨랐지만, 그 작업 중 한 번 충돌했습니다.\n\nSOLIDWORKS는 Windows에서만 실행되므로 시간을 재지 않았고, 다른 모델에서는 속도가 다를 수 있습니다."
     },
     "cmp:solidworks:trial.method": {
       "h": "94da5623872d",
@@ -729,8 +725,8 @@
       "t": "SolidCraft에서 FreeCAD 스케치를 계속 편집할 수 있나요?"
     },
     "cmp:solidworks:qa[2][1]": {
-      "h": "5c2524619980",
-      "t": "SolidCraft의 파일 안내에는 FCStd 파일에서 읽을 수 있는 스케치, 패드, 포켓 등의 기능이 나와 있습니다. 일부 부품은 솔리드와 스케치로 변환됩니다. 프로젝트를 옮기기 전에 필요한 치수를 계속 변경할 수 있는지 확인하세요."
+      "h": "979b559651ba",
+      "t": "SolidCraft 파일 가이드에는 FCStd 파일에서 읽을 수 있는 스케치, 패드, 포켓 등 기능이 나열되어 있습니다. 일부 부품은 전체 기능 이력 없이 솔리드와 스케치만으로 들어옵니다."
     },
     "cmp:solidworks:qa[2][2]": {
       "h": "9fbf51d0bbe3",
@@ -753,8 +749,8 @@
       "t": "STEP 어셈블리의 모든 겹침을 간섭 검사로 찾을 수 있나요?"
     },
     "cmp:solidworks:qa[4][1]": {
-      "h": "a529f89bab25",
-      "t": "SolidCraft의 STEP 안내에 따르면 간섭 검사에서는 열린 표면을 건너뜁니다. 결과를 신뢰하기 전에 비교하려는 부품이 솔리드로 가져와졌는지 확인하세요."
+      "h": "ddb83f16b9f7",
+      "t": "**아니요.** SolidCraft의 STEP 가이드에 따르면 간섭 검사는 열린 면을 건너뛰므로 닫힌 솔리드만 비교합니다."
     },
     "cmp:solidworks:qa[4][2]": {
       "h": "a5657fb25820",
@@ -791,6 +787,14 @@
     "gr:alternatives/solidworks:SolidCraft:Compatibility.st": {
       "h": "6cd49c0652e4",
       "t": "아직 테스트할 수 없음"
+    },
+    "alt:solidworks:app:solidcraft.slides[1].clip.alt": {
+      "h": "bc379eb6efb9",
+      "t": "SolidCraft의 회색 판에 솟아 있는 원통 하나와 구멍 두 개가 있습니다. 드래그하면 부품을 중심으로 시점이 약 3분의 1바퀴 돌아간 뒤 처음 위치로 돌아옵니다."
+    },
+    "alt:solidworks:app:solidcraft.slides[0].caption": {
+      "h": "05c4669b86cc",
+      "t": "내부를 보여주도록 잘라낸 부품."
     }
   }
 }

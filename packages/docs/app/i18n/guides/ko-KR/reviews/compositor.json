@@ -45,12 +45,12 @@
       "t": "기능"
     },
     "rev:compositor:tradeoff": {
-      "h": "27d77016764d",
-      "t": "**수정할 수 있도록 원본 프로젝트를 보관하세요.** Compositor에서는 텍스트, 레이어, 마스크, 색상 조정을 편집할 수 있지만, Photoshop 사본을 만들면 텍스트가 픽셀로 변환되고 Curves 같은 조정 레이어가 사라집니다."
+      "h": "7219ca0633f1",
+      "t": "**프로젝트는 PSD보다 편집 가능한 레이어를 더 많이 유지합니다.** Compositor에서는 type, layers, masks, color adjustments를 편집할 수 있지만, Photoshop 사본은 type을 픽셀로 바꾸고 Curves 같은 adjustment layers를 제거합니다."
     },
     "rev:compositor:takeaway": {
-      "h": "1ccac4b0730f",
-      "t": "Apple silicon을 탑재하고 macOS 26 이상을 실행하는 Mac에서 **직접 그래픽을 만들려면 Compositor를 선택하세요**. 같은 .comp 프로젝트를 팟캐스트 표지나 투어 포스터마다 재사용하고 새 PNG로 내보낼 수 있습니다.\n\n**클라이언트의 PSD는 모두 확인한 후 돌려보내세요.** Compositor는 PSD를 내보낼 때 텍스트를 픽셀로 변환하고, 조정 레이어를 제외하며, Smart Objects를 병합합니다. 가져올 때 색상이나 글자가 달라질 수도 있습니다.\n\n**레이어가 있는 PSD를 주고받거나** 액션, UXP 패널, 구형 Mac에 의존한다면 Photoshop을 계속 사용하세요. Windows, Linux 또는 브라우저 편집기가 필요하다면 PhotoCraft를 사용해 보세요."
+      "h": "7e782bdd8bb4",
+      "t": "**Apple silicon과 macOS 26 이상을 사용한다면 Mac 그래픽을 직접 만들 때 Compositor를 선택하세요.** 같은 .comp 프로젝트를 팟캐스트 커버나 투어 포스터마다 재사용하고 새 PNG로 내보낼 수 있습니다.\n\n**Clients는 편집 가능한 레이어를 잃을 수 있습니다.** Compositor는 PSD로 내보낼 때 text를 픽셀로 바꾸고 adjustment layers를 제거하며 Smart Objects를 평탄화하고, 가져오기 과정에서 색상이나 lettering이 달라질 수 있습니다.\n\n**계층 PSD를 주고받거나 actions, UXP panels, 오래된 Mac에 의존한다면 Photoshop을 유지하세요.** Windows, Linux 또는 브라우저 편집기가 필요하면 PhotoCraft를 사용해 보세요."
     },
     "rev:compositor:desc": {
       "h": "4d008dba801d",
@@ -73,12 +73,12 @@
       "t": "**PhotoCraft보다 배경을 더 많이 지웠습니다.** Photoshop은 올빼미의 가늘고 흩날리는 깃털을 더 잘 유지했습니다."
     },
     "rev:compositor:v.bad[0]": {
-      "h": "a8958bdf870b",
-      "t": "**캔버스뿐 아니라 내보낸 사진도 확인하세요.** 녹색 그림자가 노란색으로 바뀌었고 도시 이름은 두 곳 모두에서 마지막 글자를 잃었습니다."
+      "h": "3cae72f0a8bf",
+      "t": "**색상이 달라질 수 있고 글자가 사라질 수 있습니다.** Hubble 사진에서는 녹색 그림자가 노란색으로 바뀌었고, 도시 이름은 화면에서와 내보낸 이미지에서 모두 마지막 글자를 잃었습니다."
     },
     "rev:compositor:v.bad[1]": {
-      "h": "7bfa3e358531",
-      "t": "**수정할 수 있도록 프로젝트를 보관하세요.** 포스터를 PSD로 다시 보내자 텍스트가 픽셀로 바뀌었고, Smart Object에 반복해서 들어간 로고는 직접 바꿔야 했습니다."
+      "h": "d13ab6d0535e",
+      "t": "**PSD는 편집 가능한 type을 잃을 수 있습니다.** 포스터를 PSD로 다시 보내자 text가 픽셀로 바뀌었고, Smart Object 안에 반복된 로고는 직접 교체해야 합니다."
     },
     "rev:compositor:v.bad[2]": {
       "h": "d5f911130579",
@@ -101,8 +101,8 @@
       "t": "리비에라 해안선 뒤에서 해가 왼쪽으로 이동한 Compositor 화면"
     },
     "rev:compositor:perf": {
-      "h": "0e1ad4bacdb3",
-      "t": "**Compositor가 전체 크기 PNG를 같은 Mac에서 PhotoCraft가 걸린 시간의 약 절반 시간에 내보냈습니다.** 겹겹의 PSD를 열고 저장하는 데는 차이가 양방향 모두 0.5초 미만이었습니다."
+      "h": "562314cf48bf",
+      "t": "**Compositor는 같은 Mac에서 PhotoCraft가 걸린 시간의 약 절반 만에 전체 크기 PNG를 내보냈습니다.** Compositor는 layered PSD를 열고 저장하는 속도도 더 빨랐습니다. 작업당 차이로는 반 초 미만입니다."
     },
     "rev:compositor:method[0][0]": {
       "h": "1c48a9b2eb7d",
@@ -133,8 +133,8 @@
       "t": "Photoshop과 파일 공유"
     },
     "rev:compositor:compat.body": {
-      "h": "f4cf095d9264",
-      "t": "**경고가 없어도 색상과 텍스트를 확인하세요.** Compositor는 가져오기 문제 대부분을 표시했지만, 클리핑과 혼합 모드가 함께 적용된 파일은 경고 없이 달라졌습니다.\n\n완성된 디자인만 필요한 고객에게는 PNG를 보내세요."
+      "h": "9b3208c0a55e",
+      "t": "**가져오기는 경고 없이 달라질 수 있습니다.** Compositor는 대부분의 문제를 목록으로 알려 주었지만, clipping과 blend modes를 결합한 파일이 바뀐 경우에는 경고하지 않았습니다."
     },
     "rev:compositor:compat.evidence": {
       "h": "c7db2f782044",
@@ -145,8 +145,8 @@
       "t": "준비할 것"
     },
     "rev:compositor:compat.table.takeaway": {
-      "h": "43af229d7ceb",
-      "t": "수정 작업에는 Compositor 프로젝트 원본을 보관하고, 완성된 그래픽은 PNG로 보내세요. 가져오거나 Photoshop으로 다시 보내는 PSD는 하나씩 확인하세요."
+      "h": "edc759a9b4ab",
+      "t": "**PSD는 제대로 보이는 것처럼 보여도 편집 가능한 레이어를 잃을 수 있습니다.** Compositor 자체 프로젝트 형식은 type을 편집 가능한 상태로 유지합니다."
     },
     "rev:compositor:compat.table.caption": {
       "h": "0a0bf2aa3b9c",
@@ -165,16 +165,16 @@
       "t": "19개 중 10개 통과"
     },
     "rev:compositor:compat.table.row[0].c[1]": {
-      "h": "1bc9faf5a370",
-      "t": "디자인을 Photoshop으로 되돌리기 전에 **텍스처와 셰이딩을 확인하세요.** 템플릿 일곱 개는 텍스처나 셰이딩을 잃었고 두 개는 색상이 바뀌었습니다."
+      "h": "5cc0634f7def",
+      "t": "**일곱 개 템플릿은 질감이나 음영을 잃었고** 두 개는 색상이 바뀌었습니다. 19개 중 10개는 두 앱 모두에서 외관과 편집 내용이 그대로 유지됐습니다."
     },
     "rev:compositor:compat.table.row[1].c[0]": {
       "h": "997503d55a90",
       "t": "22개 중 10개가 제대로 보임"
     },
     "rev:compositor:compat.table.row[1].c[1]": {
-      "h": "734af7edea46",
-      "t": "**먼저 색상 조정 레이어를 확인하세요.** Compositor는 Brightness/Contrast, Exposure, Invert, Threshold 레이어를 적용하지 않았고, Curves도 눈에 띄는 차이를 만들지 않았습니다."
+      "h": "d2be943d7419",
+      "t": "**일부 조정은 효과가 없었습니다.** Compositor는 Brightness/Contrast, Exposure, Invert, Threshold 레이어를 건너뛰었고, Curves는 눈에 띄는 차이를 만들지 않았습니다."
     },
     "rev:compositor:compat.table.row[2].c[0]": {
       "h": "d3405af2f065",
@@ -197,8 +197,8 @@
       "t": "시도한 10개 파일 모두 열지 못함"
     },
     "rev:compositor:compat.table.row[4].c[1]": {
-      "h": "99037ace405a",
-      "t": "Pixelmator Pro에서 먼저 **PNG나 PSD를 내보내세요.** Compositor는 PXD 파일을 지원하지 않습니다."
+      "h": "a9997fbb5ce1",
+      "t": "**Compositor는 PXD 파일을 열 수 없습니다.** Pixelmator Pro는 대신 PNG나 PSD로 내보낼 수 있습니다."
     },
     "rev:compositor:story:daily-editing.heading": {
       "h": "28dffc89b9c5",
@@ -221,8 +221,8 @@
       "t": "배경 제거 결과는 어떤가요?"
     },
     "rev:compositor:story:cutouts.b[0].t[0]": {
-      "h": "b2b92bb959e6",
-      "t": "**오려낸 이미지를 인쇄하기 전에 가장자리를 확인하세요.** Compositor는 배경을 거의 모두 지웠지만, 올빼미의 귀 깃털 사이에 배경 조각이 남았고 얼굴 둘레가 울퉁불퉁했습니다."
+      "h": "19296a05b1a4",
+      "t": "**오려낸 결과물의 가장자리가 거칠었습니다.** Compositor는 배경을 거의 모두 제거했지만, 올빼미의 귀 깃털 사이에는 패치가 남았고 얼굴 주위에는 들쭉날쭉한 테두리가 생겼습니다."
     },
     "rev:compositor:story:cutouts.b[1].t[0]": {
       "h": "2f1edff9af18",
@@ -437,20 +437,20 @@
       "t": "Photoshop의 색상이 옮긴 뒤에도 유지되나요?"
     },
     "rev:compositor:st:color-adjustments.body": {
-      "h": "5a69e83ae9b2",
-      "t": "**색상 작업은 시작한 곳에서 마무리하세요.** 성운 사진의 레이어 12개는 모두 가져와졌지만 녹색 그림자가 겨자색으로 바뀌었고 내보낸 파일에는 파란색이 없었습니다.\n\nCompositor는 조정 결과가 다르게 보일 수 있다고 경고했습니다. 레이아웃 작업에는 색상을 완성한 뒤 평면 이미지로 가져오세요."
+      "h": "bef1be746956",
+      "t": "**12개 레이어는 모두 남아 있었지만 색상이 바뀌었습니다.** 성운 사진에서는 녹색 그림자가 겨자색으로 바뀌었고 내보낸 결과물에는 파란색이 들어 있지 않았습니다.\n\nCompositor는 조정이 다르게 보일 수 있다고 경고했습니다."
     },
     "rev:compositor:st:template-test.heading": {
       "h": "a8665f6b4955",
       "t": "글자가 제대로 표시될까요?"
     },
     "rev:compositor:st:template-test.result": {
-      "h": "68f727507c79",
-      "t": "**게시하기 전에 각 줄의 마지막 글자를 확인하세요.** 글꼴이 설치되어 있어도 Compositor는 화면과 내보낸 파일에서 NICE를 NIC로, LYON을 LYO로 표시했습니다.\n\nPhotoshop과 PhotoCraft에서는 두 단어가 모두 온전히 표시됐습니다. 글자가 많은 포스터에는 먼저 PhotoCraft를 사용해 보세요."
+      "h": "bfedb0dcad0f",
+      "t": "**도시 이름이 마지막 글자를 잃었습니다.** Compositor는 폰트를 설치한 상태에서도 화면과 내보낸 결과물에서 NICE를 NIC로, LYON을 LYO로 표시했습니다.\n\nPhotoshop과 PhotoCraft는 두 단어를 모두 온전히 표시했습니다."
     },
     "rev:compositor:st:template-test.advice": {
-      "h": "17d840f49763",
-      "t": "글자용 공간을 여유 있게 두세요. 텍스트 상자를 넓히자 마지막 글자가 돌아왔지만 단어를 다시 가운데 정렬해야 했습니다."
+      "h": "3fe96e08a4bf",
+      "t": "텍스트 상자를 넓히자 마지막 글자가 돌아왔지만, 단어를 다시 가운데 정렬해야 했습니다."
     },
     "rev:compositor:st:template-test.evidence": {
       "h": "e71770fb5ef9",

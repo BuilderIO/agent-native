@@ -29,8 +29,8 @@
       "t": "En connectant votre compte Google, vous autorisez l’application à accéder à votre agenda. S’il s’agit d’un compte professionnel ou scolaire, demandez d’abord l’autorisation, car votre organisation peut bloquer les applications externes et avoir des règles sur les personnes qui peuvent voir vos réunions."
     },
     "rev:calendar:snag": {
-      "h": "a066593aaf8e",
-      "t": "Si votre semaine inclut des réunions récurrentes, gardez Google Calendar sous la main. Agent-Native Calendar **rejette les fichiers de calendrier avec des événements récurrents** et vous dirige vers Google Calendar."
+      "h": "2afbed936cda",
+      "t": "Si votre semaine comprend des réunions récurrentes, gardez Google Calendar à portée de main. Agent-Native Calendar a **rejeté les quatre fichiers d'événements récurrents que nous avons essayés** et nous a dirigés vers Google Calendar à la place."
     },
     "rev:calendar:comparison": {
       "h": "5697d03daef4",
@@ -69,8 +69,8 @@
       "t": "**L’application de Google fonctionne toujours à côté.** Gardez-la sur votre téléphone et activez les notifications pour recevoir vos alertes."
     },
     "rev:calendar:v.bad[0]": {
-      "h": "09ff9c869025",
-      "t": "**C’est une version alpha gratuite.** Testez-la avec des événements que vous ne craindriez pas de perdre."
+      "h": "9cf2a613430c",
+      "t": "**Il s'agit d'une version alpha gratuite.** La synchronisation bidirectionnelle avec Google et les pages de réservation n'ont pas été testées en conditions réelles ici."
     },
     "rev:calendar:v.bad[1]": {
       "h": "fff168e57b37",
@@ -297,8 +297,8 @@
       "t": "Non évalué"
     },
     "gr:reviews/calendar:Google Calendar:Development.s": {
-      "h": "61e760518cfc",
-      "t": "Les annonces de Google ne nous indiquent pas quelles mises à jour ont été déployées dans Calendar sur le Web chaque mois que nous avons vérifié."
+      "h": "293c25568143",
+      "t": "Nous avons confirmé des mises à jour de Google Calendar sur le web dans sept mois. Les annonces de Google ne nous disent pas quand chaque déploiement s'est terminé."
     },
     "gr:reviews/calendar:Google Calendar:Development.st": {
       "h": "5f1009f86533",
@@ -357,8 +357,8 @@
       "t": "0 fichier échantillon sur 4"
     },
     "rev:calendar:compat.table.row[3].c[1]": {
-      "h": "962b3f9e3e5d",
-      "t": "Agent-Native Calendar **rejette les fichiers avec des événements récurrents** et vous invite à les importer dans Google Calendar."
+      "h": "4a2746f4154e",
+      "t": "Agent-Native Calendar a **rejeté les quatre fichiers d'événements récurrents que nous avons essayés** et nous a dirigés vers leur importation dans Google Calendar à la place."
     },
     "rev:calendar:story:shortcuts-and-booking-links.heading": {
       "h": "f68ee15ec914",

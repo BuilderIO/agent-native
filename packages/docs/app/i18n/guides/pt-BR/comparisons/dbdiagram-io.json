@@ -33,8 +33,8 @@
       "t": "**Exportar pode exigir uma conta.** Um usuário relatou ter de entrar para exportar um diagrama."
     },
     "alt:dbdiagram-io:orig.rev.bad[1]": {
-      "h": "3a7789497259",
-      "t": "**Confira o layout antes de apresentar.** Um usuário relatou que o dbdiagram.io às vezes movia suas tabelas."
+      "h": "2923c9ce3938",
+      "t": "**Um usuário relatou que o dbdiagram.io moveu suas tabelas durante uma apresentação.**"
     },
     "alt:dbdiagram-io:orig.rev.bad[2]": {
       "h": "644da45445e1",
@@ -241,8 +241,8 @@
       "t": "Notas de lançamento do drawDB"
     },
     "alt:dbdiagram-io:app:chartdb.intro": {
-      "h": "8ce06d361c81",
-      "t": "O ChartDB é um editor de diagramas de código aberto para quem **começa com SQL e quer exportar SQL novamente**. Confira com atenção o DBML importado."
+      "h": "e190adc49974",
+      "t": "O ChartDB é um editor de diagramas de código aberto para quem **começa a partir do SQL e quer exportar para SQL novamente**."
     },
     "alt:dbdiagram-io:app:chartdb.slides[0].alt": {
       "h": "10d5b3df212c",
@@ -321,16 +321,16 @@
       "t": "Você pode editar um diagrama no drawDB ou no ChartDB e levá-lo de volta ao dbdiagram.io?"
     },
     "alt:dbdiagram-io:compat.body": {
-      "h": "d32cc3ba4c7f",
-      "t": "**Confira padrões de coluna e índices depois de mover um arquivo DBML.** No drawDB, um padrão de string vazia pode sumir enquanto um padrão de texto sobrevive. Sua exportação DBML inclui notas de tabelas e colunas, mas deixa de fora áreas e notas adesivas."
+      "h": "abfadd5e4f0b",
+      "t": "**Padrões de coluna e índices podem quebrar ao mover um arquivo DBML.** No drawDB, um padrão de string vazia pode desaparecer enquanto um padrão de texto sobrevive, e renomear uma coluna deixou um índice apontando para o nome antigo da coluna em duas das nossas exportações. Sua exportação DBML inclui notas de tabela e coluna, mas omite áreas e notas adesivas."
     },
     "alt:dbdiagram-io:compat.evidence": {
       "h": "18d162c64365",
       "t": "Como conferimos a compatibilidade de arquivos"
     },
     "alt:dbdiagram-io:compat.table.takeaway": {
-      "h": "86153e871dae",
-      "t": "Mantenha seu DBML original. Avaliamos o drawDB no ciclo completo e o ChartDB apenas na abertura de arquivos, então as notas medem coisas diferentes."
+      "h": "2282060a6ef7",
+      "t": "As notas medem coisas diferentes: o drawDB na ida e volta, o ChartDB apenas na abertura de arquivos. Mantenha seu DBML original ao lado de qualquer cópia que você mover."
     },
     "alt:dbdiagram-io:compat.table.col[0]": {
       "h": "8c11916bc824",
@@ -377,8 +377,8 @@
       "t": "1 de 20 completos"
     },
     "alt:dbdiagram-io:compat.table.row[2].c[2]": {
-      "h": "9f3854113b19",
-      "t": "Muitos designs talvez não abram, e padrões de texto vazios podem se perder. Links entre tabelas não foram conferidos, porque nenhuma das cópias abertas tinha nenhum."
+      "h": "bbec8a849ab8",
+      "t": "Muitos desenhos podem não abrir, e padrões de texto vazios podem ser perdidos. Links entre tabelas não foram verificados porque nenhuma das cópias abertas tinha nenhum, e reabrimos cópias apenas no ChartDB, não no dbdiagram.io."
     },
     "orig:dbdiagram-io:plans": {
       "h": "e5d79c6c2bfc",
@@ -413,8 +413,8 @@
       "t": "O que pode desaparecer mesmo quando o diagrama abre?"
     },
     "orig:dbdiagram-io:st:drawdb-empty-default.body": {
-      "h": "be1eb07cf7ff",
-      "t": "**Uma string vazia e a ausência de um valor padrão são configurações diferentes.** No nosso arquivo DBML de exemplo, a versão do drawDB instalada pelo Agent-Native removeu um valor padrão vazio de uma coluna de texto. Ela manteve um valor não vazio em uma segunda cópia. Confira as configurações da coluna antes de usar o diagrama."
+      "h": "66be53fd99de",
+      "t": "**Uma string vazia e a falta de um padrão são configurações diferentes.** No nosso arquivo de exemplo DBML, a edição drawDB instalada pelo Agent-Native descartou um valor padrão vazio em uma coluna de texto. Ela manteve um valor não vazio em uma segunda cópia."
     },
     "orig:dbdiagram-io:st:drawdb-empty-default.img[0].alt": {
       "h": "df51fd741ffd",
@@ -425,8 +425,8 @@
       "t": "**Os dois editores gratuitos permitem agrupar tabelas.** No dbdiagram.io, os grupos fazem parte de um plano pago, mas ele pode sair mais barato para uma equipe pequena que edita em conjunto."
     },
     "cmp:dbdiagram-io:takeaway": {
-      "h": "c5b9de5bc027",
-      "t": "Troque para o drawDB se você cria bancos de dados por conta própria escrevendo DBML, quer SQL sem se cadastrar ou prefere combinar a escrita com cliques. Ele redesenha enquanto você digita. **Mantenha seu DBML original até conferir as chaves e relações na sua cópia.** A maioria dos nossos diagramas perdeu algo após uma renomeação no drawDB.\n\nTroque para o ChartDB se você começa com arquivos SQL ou um banco de dados ativo e quer obter SQL no final. Ele importa arquivos SQL, DBML e o resultado de uma consulta no seu banco de dados, e gera SQL sem exigir uma conta. Alguns dos nossos projetos DBML não abriram. Você pode adicionar tabelas, áreas e observações com o mouse.\n\nContinue com o dbdiagram.io se você trabalha nos diagramas com alguns colegas, mantém arquivos DBML no VS Code ou publica documentação a partir do mesmo texto. Para um grupo pequeno, uma conta paga lá pode custar menos do que uma licença do drawDB para cada pessoa.\n\nEm dúvida? Importe um diagrama real para o drawDB ou o ChartDB. Você não precisa de uma conta em nenhum dos dois para conferir."
+      "h": "a19a2eaa4c5a",
+      "t": "Mude para o drawDB se você projeta bancos de dados sozinho digitando DBML, quer SQL sem se cadastrar, ou gosta de misturar digitação com cliques. Ele redesenha enquanto você digita. **A maioria dos nossos diagramas perdeu algo depois de uma renomeação, então mantenha seu DBML original ao lado da cópia.**\n\nMude para o ChartDB se você começa de arquivos SQL ou de um banco de dados ativo e quer SQL de volta no final. Ele importa arquivos SQL, DBML e o resultado de uma consulta no seu banco de dados, e escreve SQL de volta sem uma conta. Alguns dos nossos desenhos DBML nem abriram. Você pode adicionar tabelas, áreas e notas com o mouse.\n\nFique com o dbdiagram.io se você trabalha em diagramas com alguns colegas, mantém arquivos DBML no VS Code ou publica documentação a partir do mesmo texto. Para um grupo pequeno, uma conta paga lá pode custar menos do que um assento do drawDB para todos.\n\nNão sabe qual escolher? Traga um diagrama real para o drawDB ou o ChartDB. Você não precisa de uma conta em nenhum deles para descobrir."
     },
     "cmp:dbdiagram-io:method": {
       "h": "335cd2831984",
@@ -605,8 +605,8 @@
       "t": "O ChartDB consegue abrir meu diagrama do dbdiagram.io?"
     },
     "cmp:dbdiagram-io:qa[0][1]": {
-      "h": "6ea3070d609b",
-      "t": "**Não de forma confiável.** Às vezes, o ChartDB aceitava o texto DBML, mas nada acontecia quando escolhíamos Import. Confira os valores padrão dos campos de texto mesmo que o diagrama abra."
+      "h": "9daa8b58df15",
+      "t": "**O ChartDB pode aceitar DBML e ainda assim não fazer nada ao importar.** Os valores padrão de campos de texto podem estar errados mesmo em diagramas que abrem."
     },
     "cmp:dbdiagram-io:qa[0][2]": {
       "h": "cd112c165a26",
@@ -617,8 +617,8 @@
       "t": "O drawDB consegue abrir meu diagrama do dbdiagram.io?"
     },
     "cmp:dbdiagram-io:qa[1][1]": {
-      "h": "e807b8a221d1",
-      "t": "**Mantenha seu DBML original.** Depois de renomear algo no drawDB, algumas cópias não reabriram e outra perdeu definições de chaves. Confira as chaves e os valores padrão das colunas antes de trocar."
+      "h": "6410b5ce3a04",
+      "t": "**Uma renomeação no drawDB pode quebrar a reabertura e perder chaves.** Algumas cópias não reabriram e outra perdeu definições de chave; mantenha seu DBML original ao lado da cópia que você mover."
     },
     "cmp:dbdiagram-io:qa[1][2]": {
       "h": "28617e55a868",
@@ -711,6 +711,10 @@
     "gr:alternatives/dbdiagram-io:ChartDB:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "Relatos insuficientes"
+    },
+    "orig:dbdiagram-io:win.alt": {
+      "h": "1f6d9d62d313",
+      "t": "O dbdiagram.io mostra um esquema de banco de dados como código ao lado das tabelas vinculadas que ele descreve"
     }
   }
 }

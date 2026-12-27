@@ -25,12 +25,12 @@
       "t": "**您仍然可以輸入指令並以原尺寸繪圖。**也可以用圖層整理平面圖，但您在這裡取得的應用程式需要使用 DXF 檔案，而不是 DWG。"
     },
     "rev:cadcraft:result": {
-      "h": "29d06b0780eb",
-      "t": "CADCraft 列出的儲存格式包含 DXF 2000 至 2018，因此如果製圖室需要 R12，您得使用其他工具。請對方提供每張圖紙的 PDF，以便檢查比例和註記位置。"
+      "h": "1c8b5f410622",
+      "t": "CADCraft 列出的儲存選項是 DXF 2000 到 2018，所以如果店家需要 R12，你還需要其他工具。"
     },
     "rev:cadcraft:snag": {
-      "h": "ca84d16e43f8",
-      "t": "**查看標註多個位置的備註。**指向同一則備註的不同箭頭可以合併。"
+      "h": "180349daff8a",
+      "t": "**指向同一註記的箭頭可能會合併。**"
     },
     "rev:cadcraft:comparison": {
       "h": "5697d03daef4",
@@ -41,8 +41,8 @@
       "t": "**如果您要管理多張圖面中的圖紙，請保留 AutoCAD。**CADCraft 支援在個別圖紙上使用依比例縮放的視圖，但沒有 AutoCAD 的 Sheet Set Manager 和 eTransmit，無法用來彙整連結檔案。\n\nDWG、連結表格和連結圖面的評分包含 CADCraft 桌面應用程式的表現。您在這裡取得的應用程式無法附加連結圖面。"
     },
     "rev:cadcraft:takeaway": {
-      "h": "9ef531d704e2",
-      "t": "**如果您要繪製個人用的 2D 平面圖，且不需要再交回 AutoCAD，可以考慮 CADCraft。**若要編輯並傳回，請索取 DXF；如果收件者只需要列印，則傳送 PDF。\n\nAgent-Native 安裝的早期版本無法開啟 DWG，也不能附加連結圖面。它沒有自動儲存功能，請勤加儲存並保留備份。\n\n**如果您要處理客戶的 DWG、3D 建模或多圖紙圖面集，請繼續使用 AutoCAD。**CADCraft 對 Visual LISP 的支援不完整，也無法匯入 AutoCAD 的二進位列印樣式。"
+      "h": "4ffe39f6dc97",
+      "t": "**如果你的個人 2D 圖面不需要傳回 AutoCAD，可以考慮 CADCraft。** 你可以編輯 DXF，並傳送 PDF 供列印。\n\nAgent-Native 安裝的早期版本無法開啟 DWG 或附加連結圖面。它沒有自動儲存，所以關閉分頁可能會遺失尚未儲存的編輯。\n\n**客戶 DWG、3D 建模或多圖面圖紙組，請保留 AutoCAD。** CADCraft 對 Visual LISP 的支援有缺口，也無法匯入 AutoCAD 的二進位印表機樣式。"
     },
     "rev:cadcraft:feedback": {
       "h": "67f1acdfe41d",
@@ -69,8 +69,8 @@
       "t": "**您可以依比例配置圖面。**在圖紙上縮放視圖，同時讓模型維持實際尺寸。"
     },
     "rev:cadcraft:v.bad[0]": {
-      "h": "aa2c6b72ebc7",
-      "t": "**請對方提供一份包含背景的 DXF。**獨立的桌面應用程式支援 DWG 和連結圖面，但儲存為 DWG 時可能會遺失物件。"
+      "h": "4b9fda81ae1a",
+      "t": "**連結圖面在這裡不會出現在平面圖中。** 獨立的桌面應用程式支援 DWG 和連結圖面，但儲存 DWG 可能會丟失物件。"
     },
     "rev:cadcraft:v.bad[1]": {
       "h": "931218d46c92",
@@ -81,8 +81,8 @@
       "t": "**把圖面傳回使用 AutoCAD 的辦公室有風險。**即使看起來正確的圖面，傳回後也可能出現變更。"
     },
     "rev:cadcraft:win.alt": {
-      "h": "0f927c5b575b",
-      "t": "我們在 CADCraft 中繪製的樣板，選取左側圓形並在 Properties 中顯示半徑 49、直徑 98"
+      "h": "08b01e2a4e94",
+      "t": "青色斜線填滿 CADCraft 中的 Jubilee 背板，並留出孔洞和縫隙"
     },
     "rev:cadcraft:slides[0].alt": {
       "h": "76be905536fe",
@@ -157,8 +157,8 @@
       "t": "同事能在 AutoCAD 中接手繼續編輯嗎？"
     },
     "rev:cadcraft:compat.body": {
-      "h": "96a71ce65411",
-      "t": "**也要在桌面版檢查配置。**有位使用者回報，CADCraft 桌面版儲存的 DWG 可在 AutoCAD 中開啟，但只能切換配置一次。"
+      "h": "86dcf11c1e73",
+      "t": "**一位使用者在開啟 CADCraft 桌面應用程式儲存的 DWG 後，於 AutoCAD 中只能切換一次版面配置**。"
     },
     "rev:cadcraft:compat.evidence": {
       "h": "a64636727e44",
@@ -169,8 +169,8 @@
       "t": "你帶來的內容"
     },
     "rev:cadcraft:compat.table.takeaway": {
-      "h": "dca5324ea2ab",
-      "t": "保留原始 DWG，並請同事在 AutoCAD 中檢查一份 DXF 範例、一次編輯和每個配置頁籤，再決定是否依賴這些檔案。"
+      "h": "f75de0432d4c",
+      "t": "**連 DXF 都可能傳回時已改變。** 在一張圖面中，鑽孔註記下方的兩條線傳回時變短了。"
     },
     "rev:cadcraft:compat.table.caption": {
       "h": "d4dfcd7e0820",
@@ -197,8 +197,8 @@
       "t": "20 份中 0 份通過"
     },
     "rev:cadcraft:compat.table.row[1].c[1]": {
-      "h": "ad6c44ad7425",
-      "t": "**AutoCAD 無法開啟一份已儲存的副本。** 也請檢查鑽孔註記周圍的線條，因為一份圖面中有兩條回來時變短了。"
+      "h": "40cf319e53b2",
+      "t": "**AutoCAD 無法開啟其中一個儲存副本。** CADCraft 將一張圖面中鑽孔註記下方的兩條線截短，並在 18 個副本中有 17 個加入了空圖層。"
     },
     "rev:cadcraft:compat.table.row[2].c[0]": {
       "h": "ecaf4b6fcb42",
@@ -213,8 +213,8 @@
       "t": "這裡無法使用連結圖面"
     },
     "rev:cadcraft:compat.table.row[3].c[1]": {
-      "h": "6a5d846b330d",
-      "t": "請索取自包含的平面圖，因為連結的 DXF 是在另一個分頁中開啟的。桌面應用程式支援連結，但關閉檔案時會忘記你卸載了哪些連結。"
+      "h": "43096be7f52a",
+      "t": "**連結的 DXF 在獨立分頁中開啟**，而不是出現在平面圖中。桌面應用程式支援連結，但關閉檔案時會忘記你卸載了哪些連結。"
     },
     "rev:cadcraft:story:draft-a-panel.heading": {
       "h": "1488a5368bdf",
@@ -225,12 +225,8 @@
       "t": "**您可以配置重複的孔洞、調整孔距，並標示孔洞周圍的材料。**CADCraft 支援貼齊圓心和交點，也可以調整格狀或圓形排列的間距和數量。"
     },
     "rev:cadcraft:story:draft-a-panel.b[1].t[0]": {
-      "h": "962c297b6642",
-      "t": "我們重新開啟 DXF 後，剖面線仍可編輯，孔洞也保持清楚。圖案以黑色印在 PDF 上；但如果製圖室使用 AutoCAD 出圖樣式，請自行檢查線寬。"
-    },
-    "rev:cadcraft:story:draft-a-panel.b[2].t[0]": {
-      "h": "90ca7c1fc607",
-      "t": "如果要以不同比例顯示細節，可以在圖紙上放置縮放視圖，並讓零件維持實際尺寸。在切割材料前，請先用已知尺寸核對 PDF。"
+      "h": "7b30debfcf44",
+      "t": "青色圖案填充留出了孔洞，重新開啟 DXF 時仍可編輯。它在單色 PDF 中以黑色印出，不過 CADCraft 無法匯入 AutoCAD 用於線寬的二進位繪圖樣式。"
     },
     "rev:cadcraft:story:check-a-hole.heading": {
       "h": "e1caf5850297",
@@ -241,12 +237,8 @@
       "t": "**點選圓圈即可讀取其直徑。** Properties 會同時顯示半徑和直徑。"
     },
     "rev:cadcraft:story:check-a-hole.b[1].t[0]": {
-      "h": "a277d78ee4d2",
-      "t": "左邊的孔測量結果為 98 個圖面單位。只有在圖面使用毫米時，這才代表 98 mm。"
-    },
-    "rev:cadcraft:story:check-a-hole.b[2].img[0].alt": {
-      "h": "7b3962586c36",
-      "t": "在 CADCraft 中選取雙通風孔樣板上的左側圓形，Properties 顯示 Diameter 98.0000 和 Radius 49"
+      "h": "a6c2228c0abf",
+      "t": "在另一塊雙通風口板上，左邊孔洞量起來是 98 個圖面單位。只有圖面使用毫米時，這才代表 98 mm。"
     },
     "rev:cadcraft:story:floor-plan.heading": {
       "h": "576e30476020",
@@ -281,8 +273,8 @@
       "t": "CADCraft 能在 Linux 上執行嗎？"
     },
     "rev:cadcraft:qa[1][1]": {
-      "h": "c07668b808d2",
-      "t": "**您可以下載 Linux 版 CADCraft。**如果您改用瀏覽器工作，收到 DWG 時請對方提供 DXF 版本。"
+      "h": "9f5f3c28bbd2",
+      "t": "**CADCraft 提供 Linux 版本。** 瀏覽器版本需要 DWG 的 DXF 副本。"
     },
     "rev:cadcraft:qa[1][2]": {
       "h": "723b7163f2c8",
@@ -293,8 +285,8 @@
       "t": "我可以在 CADCraft 中使用 AutoCAD 字型嗎？"
     },
     "rev:cadcraft:qa[2][1]": {
-      "h": "f86845fbec54",
-      "t": "**請檢查是否有字型缺漏。**CADCraft 表示桌面版可以載入與圖面放在同一個資料夾中的 SHX 字型。列印前，請對照參考 PDF 檢查標籤。"
+      "h": "d093b778223d",
+      "t": "**桌面應用程式可以載入存放在圖面旁的 SHX 字型**，這是 CADCraft 所說的。"
     },
     "rev:cadcraft:qa[2][2]": {
       "h": "f38a4769ca25",
@@ -465,8 +457,8 @@
       "t": "兩者都支援變更陣列複製和環形複製的數量與間距。"
     },
     "rev:cadcraft:note:drawing-comparison": {
-      "h": "4b29bef0e661",
-      "t": "AutoCAD 比較模型空間；CADCraft 比較目前分頁，因此請分別檢查每個配置。"
+      "h": "e1cdd8d6536b",
+      "t": "AutoCAD 比較模型空間。CADCraft 只比較目前的分頁。"
     },
     "orig:autocad:plans": {
       "h": "c61dafb50eab",
@@ -519,6 +511,30 @@
     "orig:autocad:st:librecad-stretch-dimensions.img[1].alt": {
       "h": "bdcb1f29f260",
       "t": "LibreCAD 中的區段現在標註為 47，階梯原本方正的兩側變成了斜肩"
+    },
+    "rev:cadcraft:story:draft-a-panel.b[3].t[0]": {
+      "h": "7340baa51d6b",
+      "t": "若要以不同比例呈現細節，請在圖紙上放一個縮放檢視，並讓零件保持全尺寸。"
+    },
+    "rev:cadcraft:story:draft-a-panel.credit[1]": {
+      "h": "32ebb1abcc1c",
+      "t": "（"
+    },
+    "rev:cadcraft:story:draft-a-panel.credit[2]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:cadcraft:story:draft-a-panel.b[2].img[0].alt": {
+      "h": "08b01e2a4e94",
+      "t": "青色斜線填滿 CADCraft 中的 Jubilee 背板，並留出孔洞和縫隙"
+    },
+    "rev:cadcraft:story:draft-a-panel.credit[0]": {
+      "h": "bf6a4e981522",
+      "t": "Joshua Vasquez 的 Jubilee 背板"
+    },
+    "rev:cadcraft:story:draft-a-panel.credit[3]": {
+      "h": "75d0c45c6c13",
+      "t": "）。我們加入了圖案填充。"
     }
   }
 }

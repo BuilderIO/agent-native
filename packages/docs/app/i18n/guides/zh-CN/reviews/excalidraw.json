@@ -73,8 +73,8 @@
       "t": "**接着上次继续。** 在线重新加载后，移动过的方框及其连接的箭头仍保持原位。"
     },
     "rev:excalidraw:v.bad[0]": {
-      "h": "78159516ed22",
-      "t": "**开始新建白板前先保存文件。** Excalidraw 免费版会在浏览器中保留一幅图，清除浏览器数据可能会将其删除。Excalidraw Plus 提供在线文件夹。"
+      "h": "762f7a76d504",
+      "t": "**免费版 Excalidraw 在浏览器中只保留一张图。** 清除浏览器数据可能把它抹掉，在线文件夹则需要 Plus。"
     },
     "rev:excalidraw:v.bad[1]": {
       "h": "98212befda3b",
@@ -161,8 +161,8 @@
       "t": "源文本没有更新"
     },
     "rev:excalidraw:compat.table.row[2].c[1]": {
-      "h": "c28fb3c4f53d",
-      "t": "**请单独保持 Mermaid 文本最新。** 在画布上编辑转换后的图不会更新原始 Mermaid 源文本。"
+      "h": "6df8382c1420",
+      "t": "**请单独维护 Mermaid 文本的更新。** 编辑转换后的图表不会更新原始 Mermaid 文本（在我们用 Excalidraw 转换库的检查中，改标签时源文本没有变）。"
     },
     "rev:excalidraw:story:join-without-signing-up.heading": {
       "h": "2a1e77ec09d9",
@@ -197,8 +197,8 @@
       "t": "用于演示时，你可以直接在画布上完成图表。如果图表要放在文档中，请将 Mermaid 文本作为主版本保留。"
     },
     "rev:excalidraw:story:typed-flowchart.b[2].t[0]": {
-      "h": "7c4e2ffcc405",
-      "t": "如果你改了方案，请更新那段文本并重新转换，因为画布上的编辑不会回流到 Mermaid 源。"
+      "h": "a5328cdc6c9a",
+      "t": "如果方案有变，请更新那段文本并重新转换，因为画布上的编辑不会回流到 Mermaid 源文本（在 Excalidraw 转换库里改标签，我们的源文本保持不变）。"
     },
     "rev:excalidraw:story:typed-flowchart.credit[0]": {
       "h": "949b2bad4e06",
@@ -248,17 +248,13 @@
       "h": "aa62c1d75920",
       "t": "**移动流程图中的步骤时，无需重新连接箭头。** 如果团队还需要在白板上跟进由此产生的任务，Miro 会更合适。"
     },
-    "rev:excalidraw:story:arrows-stay-attached.clip.alt": {
-      "h": "31aef7811ff5",
-      "t": "Excalidraw 中的发布计划。将“构建”方框拖到右侧再拖回来，箭头始终与方框相连。"
-    },
     "rev:excalidraw:story:many-drawings.heading": {
       "h": "4dcf7f646e24",
       "t": "应该在哪里保存一组图？"
     },
     "rev:excalidraw:story:many-drawings.b[0].t[0]": {
-      "h": "26e6e85131f8",
-      "t": "**Miro 免费套餐允许编辑三个白板，更方便您每周回顾。** Excalidraw 免费版会在浏览器中记住一张图；您可以为每个项目保存一个文件，或使用 Plus 在线整理文件夹。"
+      "h": "28e6a815f064",
+      "t": "**Miro 免费版让三块画板保持可编辑，每周回看更容易。** 免费版 Excalidraw 在浏览器中只记住一张图，Plus 则增加在线文件夹。"
     },
     "rev:excalidraw:story:many-drawings.credit[0]": {
       "h": "949b2bad4e06",
@@ -309,8 +305,8 @@
       "t": "我会丢失 Excalidraw 中的作品吗？"
     },
     "rev:excalidraw:qa[2][1]": {
-      "h": "dd10a51d5475",
-      "t": "**如果只依赖浏览器，可能会。**清除浏览器数据可能会抹掉浏览器保存的图画。完成重要内容后，请保存文件。"
+      "h": "db5c3c0ea83a",
+      "t": "**是的，但前提是你只依赖浏览器。** 清除浏览器数据可能抹掉它保存的那一张图。"
     },
     "rev:excalidraw:qa[2][2]": {
       "h": "9097373b4ebc",
@@ -333,8 +329,8 @@
       "t": "Excalidraw 可以离线使用吗？"
     },
     "rev:excalidraw:qa[4][1]": {
-      "h": "6a2c2e829bc2",
-      "t": "**Excalidraw 标明其网页应用支持离线**，不过我们还没有测试离线重载。如果你要在无连接时工作，请保存一个本地文件。"
+      "h": "6153e1e226b3",
+      "t": "**Excalidraw 列出了其网页版的离线支持。** 联网时重新加载后我们的图还在，不过我们还没有测试离线重载。"
     },
     "rev:excalidraw:qa[4][2]": {
       "h": "b263ba30e2c9",
@@ -559,6 +555,10 @@
     "hl:excalidraw[4].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News，2026"
+    },
+    "rev:excalidraw:story:arrows-stay-attached.b[1].img[0].alt": {
+      "h": "b3c6bdc555c6",
+      "t": "将 Triage 方框向上拖动后，Excalidraw 中的三步缺陷分诊流程图，从 File report 和到 Ship fix 的箭头仍保持连接"
     }
   }
 }

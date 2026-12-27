@@ -37,12 +37,12 @@
       "t": "Recursos"
     },
     "rev:librecad:tradeoff": {
-      "h": "4279a3e47888",
-      "t": "**O LibreCAD funcionou melhor quando conseguimos concluir o trabalho em uma única folha.** Editamos blocos, ajustamos as cotas aos pontos finais e preenchemos anéis sem cobrir os furos.\n\nAs cópias salvas perderam os layouts de papel, e o LibreCAD não tem uma ferramenta para posicionar várias vistas em escala em uma folha. Muitas das linhas ausentes correspondem a ferramentas do AutoCAD para trabalho em 3D, arquivos vinculados e projetos com várias folhas.\n\nPara uma planta baixa ou uma peça plana, confira primeiro as camadas, os blocos, os ajustes e o DXF."
+      "h": "34bb1ef1a2e7",
+      "t": "**O LibreCAD funcionou melhor quando conseguimos terminar o trabalho em uma folha.** Editamos blocos, encaixamos cotas nos pontos finais e preenchemos anéis sem cobrir seus furos.\n\nNossas cópias salvas perderam layouts de papel, e o LibreCAD não tem ferramenta para colocar várias vistas escaladas em uma folha. Muitas das linhas ausentes são ferramentas do AutoCAD para trabalho 3D, arquivos vinculados e projetos com muitas folhas."
     },
     "rev:librecad:takeaway": {
-      "h": "64580ea712e4",
-      "t": "**Usaríamos o LibreCAD para anotar uma planta baixa em DXF ou desenhar uma peça para uma única folha.** Você pode trabalhar com coordenadas, manter os símbolos consistentes e conferir uma dimensão conhecida no PDF exportado.\n\nA nota de Recursos é baixa porque comparamos o aplicativo com as ferramentas profissionais do AutoCAD, incluindo modelagem 3D e conjuntos de folhas. Se você só precisa de desenhos 2D simples, pode dispensar muitos desses recursos.\n\n**Manteríamos o AutoCAD se o contrato exigir DWG ou um conjunto de layouts editáveis.** Folhas inteiras podem voltar vazias.\n\nTroque primeiro um exemplo e mantenha os originais até que o destinatário confira a cópia."
+      "h": "c1e5a02a2e58",
+      "t": "**Usaríamos o LibreCAD para marcar uma planta baixa DXF ou desenhar uma peça para uma única folha.** Você pode trabalhar por coordenadas, manter símbolos consistentes e exportar um PDF em escala.\n\nSua nota de Recursos é baixa porque comparamos com as ferramentas profissionais do AutoCAD, incluindo modelagem 3D e conjuntos de folhas. Se você só precisa de desenhos 2D simples, pode viver sem muitas delas.\n\n**Manteríamos o AutoCAD se o contrato exige DWG ou um conjunto de layouts editáveis.** Folhas inteiras podem voltar vazias."
     },
     "rev:librecad:feedback": {
       "h": "2df6a12d2e1d",
@@ -69,12 +69,12 @@
       "t": "**Exporte um plano em escala.** Nosso PDF em 1:50 manteve a medida exata ao milímetro mais próximo."
     },
     "rev:librecad:v.bad[0]": {
-      "h": "cb9b1607c06c",
-      "t": "**Peça um DXF e confira o que volta.** Nenhum DWG abriu, e até DXFs que pareciam corretos no AutoCAD voltaram com alterações."
+      "h": "e01d8837a937",
+      "t": "**Nenhum dos nossos DWGs abriu.** Até DXFs que pareceram corretos no AutoCAD voltaram com alterações."
     },
     "rev:librecad:v.bad[1]": {
-      "h": "c8c512087f33",
-      "t": "**Guarde as folhas originais.** Uma planta continuou intacta depois de ser salva no LibreCAD, mas um layout vazio substituiu as duas folhas nomeadas."
+      "h": "8a0643c4b74c",
+      "t": "**Ambas as folhas nomeadas desapareceram.** O LibreCAD manteve a planta baixa, mas substituiu as folhas por um único layout vazio."
     },
     "rev:librecad:v.bad[2]": {
       "h": "983603229ee1",
@@ -197,8 +197,8 @@
       "t": "Abrir desenhos do AutoCAD e devolvê-los"
     },
     "rev:librecad:compat.body": {
-      "h": "5ca1b66e7257",
-      "t": "**Compare as cotas e o texto com o PDF.** O LibreCAD nos avisou sobre suporte incompleto a DWG."
+      "h": "828c9d87f6c9",
+      "t": "**O LibreCAD nos avisou que o suporte a DWG é incompleto.** Nossas cópias DXF também puderam perder abas de folha ou mudar de unidades."
     },
     "rev:librecad:compat.evidence": {
       "h": "51d83cbdef06",
@@ -209,8 +209,8 @@
       "t": "Teste"
     },
     "rev:librecad:compat.table.takeaway": {
-      "h": "11c43ae1f8a1",
-      "t": "Peça um DXF, envie um PDF de referência com suas edições e peça ao destinatário que confira uma cópia devolvida antes de seguir com o projeto."
+      "h": "376aaf14cb8e",
+      "t": "**Um DXF pode voltar com unidades diferentes** mesmo quando o desenho parece correto no AutoCAD."
     },
     "rev:librecad:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -225,24 +225,24 @@
       "t": "0 de 5 abriram"
     },
     "rev:librecad:compat.table.row[0].c[1]": {
-      "h": "ddbc988d1e81",
-      "t": "**Peça DXF mesmo para desenhos mais antigos.** Nenhum dos nossos arquivos R14 abriu."
+      "h": "3c5779aa4e98",
+      "t": "**Nenhum dos nossos cinco DWGs abriu** no importador básico do LibreCAD, incluindo os dois desenhos R14 mais antigos."
     },
     "rev:librecad:compat.table.row[1].c[0]": {
       "h": "734233f14d7d",
       "t": "0 de 20 cópias idênticas"
     },
     "rev:librecad:compat.table.row[1].c[1]": {
-      "h": "1fea730c1c1b",
-      "t": "**Confira as unidades e as abas de página antes de enviar um DXF.** Três desenhos que ficaram corretos mudaram de unidades, quatro cópias perderam abas e o AutoCAD não conseguiu abrir uma cópia."
+      "h": "e7aa02d1fc73",
+      "t": "**Três desenhos que pareceram corretos mudaram de unidades**, e quatro cópias perderam abas de página. Todas as 18 cópias ganharam tipos de linha não utilizados, e o AutoCAD não conseguiu abrir uma."
     },
     "rev:librecad:compat.table.row[2].c[0]": {
       "h": "1a838798cc2c",
       "t": "As folhas podem se perder"
     },
     "rev:librecad:compat.table.row[2].c[1]": {
-      "h": "7007bafa5a97",
-      "t": "**Salve um PDF de cada folha.** Nossa planta baixa sobreviveu, mas um layout vazio substituiu as duas folhas nomeadas."
+      "h": "8a0643c4b74c",
+      "t": "**Ambas as folhas nomeadas desapareceram.** O LibreCAD manteve a planta baixa, mas substituiu as folhas por um único layout vazio."
     },
     "rev:librecad:story:repeated-symbols.heading": {
       "h": "0c0c68b21a88",
@@ -265,8 +265,8 @@
       "t": "A peça mantém o formato se eu esticá-la?"
     },
     "rev:librecad:story:stretch-dimensions.body": {
-      "h": "6e8a8e66305a",
-      "t": "**Confira a forma mesmo quando a cota parece certa.** Inclua os pontos de cota ao esticar uma peça.\n\nOs ombros quadrados da nossa peça viraram rampas mesmo com a cota atualizada. Não conseguimos confirmar que as cotas acompanham as edições automaticamente."
+      "h": "0678d51837ea",
+      "t": "**Esticar distorceu nossa peça mesmo com a cota atualizada.** Com os pontos da cota incluídos, a medida mudou de 37 para 47, mas ombros retos viraram rampas.\n\nNão conseguimos confirmar se as cotas seguem as edições automaticamente."
     },
     "rev:librecad:story:stretch-dimensions.img[0].alt": {
       "h": "ff59c1498ae5",
@@ -281,8 +281,8 @@
       "t": "Posso exportar uma planta em escala?"
     },
     "rev:librecad:story:print-a-plan.body": {
-      "h": "e2f8c9a82e62",
-      "t": "**Sim, para uma folha única.** Confira primeiro as unidades do desenho, porque uma confusão entre metros e milímetros pode parecer convincente na pré-visualização.\n\nVerificamos a escala apenas no PDF. Para uma cópia em papel, imprima em tamanho real e confira um comprimento conhecido com uma régua."
+      "h": "87a44735e33c",
+      "t": "**Sim, para uma única folha.** Com as unidades de desenho corretas, nosso PDF 1:50 correspondeu ao comprimento esperado com precisão de milímetro.\n\nUma confusão entre metros e milímetros ainda pode parecer convincente na prévia. Medimos apenas o PDF, não uma impressão em papel."
     },
     "rev:librecad:story:print-a-plan.img[0].alt": {
       "h": "b990baea857f",
@@ -297,8 +297,8 @@
       "t": "Os rótulos de uma planta de corte vão continuar legíveis?"
     },
     "rev:librecad:story:part-labels.body": {
-      "h": "0ff0202eac18",
-      "t": "**Peça um PDF de referência** para distinguir um problema de exibição de um número de peça incorreto. Vimos instruções de fonte nos rótulos de uma planta de corte e losangos no lugar de algumas letras cirílicas."
+      "h": "3b57690084eb",
+      "t": "**Um rótulo pode parecer errado mesmo com o texto intacto.** Vimos instruções de fonte nos rótulos de um plano de corte e losangos no lugar de algumas letras cirílicas."
     },
     "rev:librecad:story:part-labels.img[0].alt": {
       "h": "d47b4c71d6a2",
@@ -321,8 +321,8 @@
       "t": "Quais versões de DWG deram problemas no LibreCAD?"
     },
     "rev:librecad:qa[0][1]": {
-      "h": "442217c902df",
-      "t": "**R14, 2007, 2013 e 2018.** O LibreCAD descreve o suporte a DWG como básico, então peça uma cópia em DXF."
+      "h": "365228ef12ec",
+      "t": "**R14, 2007, 2013 e 2018.** O LibreCAD descreve o suporte a DWG como básico."
     },
     "rev:librecad:qa[0][2]": {
       "h": "ef32298e7428",
@@ -369,8 +369,8 @@
       "t": "E se o texto correto estiver no arquivo, mas eu vir losangos?"
     },
     "rev:librecad:qa[4][1]": {
-      "h": "fd15dfe6be57",
-      "t": "**Confira suas fontes antes de digitar os rótulos novamente.** Nosso diagrama elétrico mostrava losangos no lugar das letras cirílicas, mas o texto original estava intacto. Não conseguimos determinar a causa."
+      "h": "c5722af5915b",
+      "t": "**Nosso diagrama elétrico manteve seu texto** mesmo com algumas letras cirílicas aparecendo como losangos. Não conseguimos estabelecer a causa."
     },
     "rev:librecad:qa[4][2]": {
       "h": "35207cdba655",
@@ -441,8 +441,8 @@
       "t": "Hacker News, 2021"
     },
     "rev:librecad:note:dwg-files": {
-      "h": "1231b7212de5",
-      "t": "O importador básico de DWG do LibreCAD não conseguiu abrir nenhum dos nossos cinco arquivos. Peça DXF."
+      "h": "44f2872441a7",
+      "t": "O importador básico de DWG do LibreCAD não conseguiu abrir nenhum dos nossos cinco arquivos DWG."
     },
     "rev:librecad:note:hatches": {
       "h": "075bc4a0f37e",

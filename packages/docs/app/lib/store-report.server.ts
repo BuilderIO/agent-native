@@ -373,7 +373,7 @@ function sharedSpeed(slug: string, name: string, reviewId?: string) {
   if (slug === "powerpoint" && name === "DeckCraft")
     return {
       source: "pitch",
-      note: "DeckCraft’s web edition got this speed letter in our test with Pitch and Open Slide. PowerPoint wasn’t in that test, and the letter doesn’t cover DeckCraft for Mac.",
+      note: "This speed letter covers DeckCraft’s web edition against Pitch and Open Slide (not PowerPoint, and not DeckCraft for Mac).",
     };
   if ((slug === "gmail" || slug === "superhuman") && name === "Thunderbird")
     return {
@@ -383,7 +383,7 @@ function sharedSpeed(slug: string, name: string, reviewId?: string) {
   if (slug === "powerpoint" && name === "Open Slide")
     return {
       source: "pitch",
-      note: "Open Slide got its speed letter in our test with Pitch and DeckCraft. PowerPoint wasn’t in that test.",
+      note: "This speed letter comes from timing Open Slide against Pitch and DeckCraft, not PowerPoint.",
     };
   if (
     slug === "google-sheets" &&
@@ -481,7 +481,11 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
         : index === original && review && !participants.includes(review.name)
           ? (trial?.untimedReviewNote ?? trial?.gradeNotes?.[timed])
           : index === original && review && trial?.originalReviewNote
-            ? [trial.originalReviewNote, trial.gradeNotes?.[timed]]
+            ? [
+                trial.originalReviewNote,
+                trial.originalReviewExtra?.[review.id],
+                trial.gradeNotes?.[timed],
+              ]
                 .filter(Boolean)
                 .join(" ")
             : trial?.gradeNotes?.[timed]);

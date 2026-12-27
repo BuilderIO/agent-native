@@ -85,8 +85,8 @@
       "t": "**Guarda un PNG o SVG antes de quedarte sin conexión**, porque el editor no se volvería a cargar sin conexión. No hay opción de PDF y necesitarás el texto DOT para editarlo más adelante."
     },
     "rev:graphviz:v.bad[3]": {
-      "h": "7363071f9e9d",
-      "t": "**Prueba primero una parte de un mapa grande.** Una persona comentó en 2022 que un diagrama grande no se abrió en el editor web."
+      "h": "7e39f6df81ed",
+      "t": "**Los mapas muy grandes pueden fallar en el navegador.** Una persona informó en 2022 de que un diagrama grande falló en el editor web."
     },
     "rev:graphviz:win.alt": {
       "h": "f0205664809a",
@@ -157,8 +157,8 @@
       "t": "¿Puedo mover diagramas entre Graphviz Online y OmniGraffle?"
     },
     "rev:graphviz:compat.body": {
-      "h": "9b94c9586fea",
-      "t": "OmniGraffle no incluye DOT como formato de exportación. En sentido contrario, **prueba un archivo DOT pequeño en OmniGraffle** antes de mover el mapa completo."
+      "h": "4359ee24dd95",
+      "t": "OmniGraffle no incluye DOT como formato de exportación. En sentido contrario, **OmniGraffle indica soporte parcial de DOT**, y el único archivo DOT que probamos sin una cuenta Omni no se abrió."
     },
     "rev:graphviz:compat.evidence": {
       "h": "dd0d3b016a74",
@@ -193,8 +193,8 @@
       "t": "Nuestro archivo no se abrió"
     },
     "rev:graphviz:compat.table.row[1].c[1]": {
-      "h": "50c83a8dbaa0",
-      "t": "OmniGraffle indica compatibilidad solo con parte del lenguaje DOT. Nuestro archivo DOT no se abrió allí, así que prueba una muestra pequeña antes de mover un mapa entero."
+      "h": "6919558da9d8",
+      "t": "OmniGraffle indica soporte solo para parte del lenguaje DOT. El único archivo DOT que probamos sin una cuenta Omni no se abrió, y no pudimos saber por qué."
     },
     "rev:graphviz:compat.table.row[2].c[0]": {
       "h": "4285c3b25dc4",
@@ -225,8 +225,8 @@
       "t": "Las mismas ciudades en Graphviz Online, separadas para que los círculos no se toquen entre sí"
     },
     "rev:graphviz:story:arrange.b[2].t[0]": {
-      "h": "a943b481d385",
-      "t": "Pruebe varios diseños antes de continuar. Puede cambiar entre ellos sin editar la lista."
+      "h": "3fd358830aad",
+      "t": "Puedes cambiar entre diseños desde el menú Engine sin editar la lista DOT."
     },
     "rev:graphviz:story:arrange.b[3].t[0]": {
       "h": "08d1a4661784",
@@ -249,8 +249,8 @@
       "t": "¿Puede Graphviz Online dibujar un buen diagrama de flujo?"
     },
     "rev:graphviz:story:flowchart.b[0].t[0]": {
-      "h": "a09223a552aa",
-      "t": "**Revisa todas las rutas antes de compartir un diagrama de flujo.** Las líneas pueden cruzar un título o dar un rodeo largo, así que colocar las cajas a mano puede aclarar el traspaso entre equipos."
+      "h": "74c6a23e861c",
+      "t": "**Las líneas pueden cruzar un encabezado o dar un rodeo largo.** Colocar las cajas a mano en un editor manual puede hacer más clara la entrega de un diagrama de flujo entre equipos."
     },
     "rev:graphviz:story:flowchart.b[1].img[0].alt": {
       "h": "50cb75c3d48a",
@@ -275,10 +275,6 @@
     "rev:graphviz:story:exact.b[0].t[0]": {
       "h": "5994d54ef318",
       "t": "**Elija OmniGraffle si necesita reglas, guías y una escala de dibujo.** Graphviz Online no permite arrastrar las formas para colocarlas, aunque la documentación de Graphviz explica cómo fijarlas con coordenadas en algunos diseños."
-    },
-    "rev:graphviz:story:exact.b[1].img[0].alt": {
-      "h": "2486a80c1d9f",
-      "t": "Una imagen de OmniGraffle de su panel lateral, con las unidades, la escala, la cuadrícula y los ajustes de diseño automático junto a un logotipo"
     },
     "rev:graphviz:story:exact.credit[0]": {
       "h": "c707ee4ecc24",
@@ -393,8 +389,8 @@
       "t": "¿Qué pasa si mi mapa es enorme?"
     },
     "rev:graphviz:qa[4][1]": {
-      "h": "aad11f3ff2fd",
-      "t": "**Pruebe primero con una parte.** En 2022, una persona informó de que un diagrama grande daba error en el editor web."
+      "h": "3626b0e570ab",
+      "t": "**Los diagramas muy grandes pueden fallar en el navegador.** Una persona informó en 2022 de que un diagrama grande falló en el editor web."
     },
     "rev:graphviz:qa[4][2]": {
       "h": "735292d5db0b",
@@ -405,8 +401,8 @@
       "t": "¿Graphviz Online siempre usa la última versión de Graphviz?"
     },
     "rev:graphviz:qa[5][1]": {
-      "h": "01d399713245",
-      "t": "**El editor web incluye su propia copia de Graphviz.** Una nueva versión del motor de dibujo no cambiará el sitio hasta que el editor actualice su copia. Vuelva a comprobar el diseño si alterna entre el editor web y una versión instalada."
+      "h": "6623e90a77e7",
+      "t": "**El editor web incluye su propia copia de Graphviz.** Una nueva versión del motor de dibujo no cambiará el sitio hasta que el editor actualice su copia, así que los diseños pueden diferir entre el editor web y una versión instalada."
     },
     "rev:graphviz:qa[5][2]": {
       "h": "3491e4c88e9f",
@@ -583,6 +579,10 @@
     "rev:graphviz:slides[3].clip.alt": {
       "h": "193ca7001e06",
       "t": "Rutas aéreas diseñadas como una red con el motor fdp en Graphviz Online, con el texto DOT a la izquierda y el grafo a la derecha. Arrastrar desplaza toda la red dentro del marco y luego vuelve a donde empezó."
+    },
+    "rev:graphviz:story:exact.clip.alt": {
+      "h": "3d344c28721d",
+      "t": "Una lista inventada de rutas de ferry en Graphviz Online. Elegir circo en el menú Engine vuelve a dibujar el mapa con Harbor en el centro y las demás paradas a su alrededor. El mapa se mueve y se vuelve a colocar, y luego dot devuelve el primer diseño."
     }
   }
 }

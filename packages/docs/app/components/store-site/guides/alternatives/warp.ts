@@ -31,11 +31,11 @@ export const warpAlternatives: AlternativesGuide = {
       good: [
         "**You can fix a typo with the mouse.** Warp says you can click into the middle of a long command and edit it like a sentence, even over SSH.",
         "**Results stay with the command that made them.** Copy or search one command’s output without selecting it from a wall of text.",
-        "**You can share just the error.** Warp lets you choose which parts of a result to put in a link. Check the text before sharing it, since anyone with the link can read it.",
+        "**Anyone with the link can read what you share.** Warp lets you choose which parts of a result to put in a link.",
       ],
       bad: [
         "**It wants to be more than a terminal.** Agents, cloud jobs and shared notes surround the prompt. AI starts switched on, though one setting turns all of it off.",
-        "**Check what you’re sharing.** Warp says “Help improve Warp” can collect AI chats and terminal content along with usage data. Crash reports have a separate switch.",
+        "**Warp says “Help improve Warp” can collect AI chats and terminal content along with usage data.** Crash reports have a separate switch.",
         "**Memory use put one person off.** They went back to iTerm after seeing Warp regularly use more than 1 GB.",
       ],
       quotes: [

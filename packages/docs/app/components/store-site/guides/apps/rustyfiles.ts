@@ -57,7 +57,8 @@ export const rustyfiles: AppGuide = {
     heading: "Using it beside Finder",
     table: {
       rowLabel: "What you bring",
-      takeaway: "**Check what arrived before deleting the originals.**",
+      takeaway:
+        "**Your folders carry over unchanged, but its ZIPs can lose linked files.**",
       columns: ["Result", "What to expect"],
       rows: [
         {
@@ -71,7 +72,7 @@ export const rustyfiles: AppGuide = {
           app: "ZIP made in RustyFiles",
           cells: [
             { status: "partial", text: "Linked files left out" },
-            "RustyFiles left out a linked file without warning, and a program in the same ZIP wouldn’t run after unpacking.\n\nThe version Agent-Native installs does the same.",
+            "RustyFiles left out a linked file without warning, and a program in the same ZIP wouldn’t run after unpacking.\n\nThe version Agent-Native installs has the same code for skipping links.",
           ],
         },
         {
@@ -83,20 +84,20 @@ export const rustyfiles: AppGuide = {
         },
       ],
     },
-    body: "**Keep a backup.** The Mac app is still in beta and needs macOS 26 or later.",
+    body: "**The Mac app is still in beta and needs macOS 26 or later.**",
     evidence: {
       label: "RustyFiles’ documentation",
       href: "https://github.com/gelenmedya/rustyfiles#readme",
     },
   },
   takeaway:
-    "**Add RustyFiles if you often sort photos between folders or look inside ZIP files.** Keep a backup and check what arrived before deleting the originals.\n\n**Stick with Finder if you rely on iCloud or use a Mac running anything older than macOS 26.** For apps and code projects, check that your archive preserves links and lets programs run before you hand it off.",
+    "**Add RustyFiles if you often sort photos between folders or look inside ZIP files.** Its ZIPs can leave out linked files, so apps and code projects are safer in Finder.\n\n**Stick with Finder if you rely on iCloud or use a Mac running anything older than macOS 26.**",
   original: "finder",
   studies: {},
   method: [
     ...finderNotes.map((note) => [note]),
     [
-      "We left Finder’s Development grade blank. We confirmed Finder updates in three of the 12 months (February, September and October 2026) and none in four others (January, April, June and November). We couldn’t tell whether Finder changed in the remaining five.",
+      "We left Finder’s Development grade blank. We confirmed Finder updates in three of the 12 months (February, September and October 2026) and none in five others (January, April, June, August and November). We couldn’t tell whether Finder changed in the remaining four.",
     ],
     [
       "Last updated December 2026, for RustyFiles 1.3.3 on macOS 26. Agent-Native installs 1.3.0.\n\nIn 1.3.3, we copied, moved, renamed and compressed files, opened a ZIP, used Undo and measured a folder. Other answers come from its documentation, public source and open bug reports, and our Finder notes draw on Apple’s Mac User Guide and reports from Mac users.\n\nWe also tried four things ourselves in Finder 26.3 on macOS 26.3.1: sorting folders by size, opening nested folders in columns, giving a file a color tag, and previewing a file on the desktop and moving it into a new folder. On December 24, 2026, in Finder 27.3, we moved a file to the Trash and found another by its name and by a word inside it. We also typed a server’s address into Connect to Server, but didn’t connect. RustyFiles 1.3.3 skips linked files when it makes a ZIP, as ",
@@ -193,13 +194,11 @@ export const rustyfiles: AppGuide = {
         },
         {
           text: [
-            "**Use another tool to pack up an app or a code project.** A ZIP made in RustyFiles can leave out a linked file, with no warning. A program in the archive wouldn’t run after unpacking.",
+            "**Use another tool to pack up an app or a code project.** A ZIP made in RustyFiles can leave out a linked file without warning, and a bundled program can fail to run after unpacking (ours wouldn’t).",
           ],
         },
         {
-          text: [
-            "Test an unpacked copy of your own project before you hand it off.",
-          ],
+          text: ["**An unpacked copy can be missing linked files.**"],
         },
       ],
     },

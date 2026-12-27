@@ -313,8 +313,8 @@
       "t": "Syncthing 能替代你的备份吗？"
     },
     "alt:dropbox:app:syncthing.rev.qa[1].a": {
-      "h": "f8223b73e2cc",
-      "t": "**不行，而且删除操作可能会同步传播：删除的文件可能会从你的其他设备上消失。**除非为每个文件夹开启文件版本控制，否则没有类似 Dropbox 的 30 天恢复功能。也请保留一份单独的备份。"
+      "h": "4d7d9b0f35d5",
+      "t": "**不可以，删除会扩散到你的其他设备。** 只有在接收设备上为该文件夹开启版本控制时，Syncthing 才会保存早期副本。"
     },
     "alt:dropbox:app:syncthing.rev.qa[1].sources[0]": {
       "h": "ae2fabfc9216",
@@ -421,16 +421,16 @@
       "t": "我能把文件搬到 Nextcloud、Syncthing 或 Google Drive 吗？"
     },
     "alt:dropbox:compat.body": {
-      "h": "b9e00950ad01",
-      "t": "**取消任何东西之前，先拿一个文件夹试一周。** 用 Nextcloud 链接共享时，设密码和结束日期。"
+      "h": "ad62a165e2bf",
+      "t": "**Nextcloud 可以用密码和有效期来限制共享链接的访问。**"
     },
     "alt:dropbox:compat.evidence": {
       "h": "78f21850f4d6",
       "t": "Nextcloud 关于公开链接共享"
     },
     "alt:dropbox:compat.table.takeaway": {
-      "h": "65db4efde8b5",
-      "t": "**这些服务都不能替代单独的备份，**所以搬迁当天就设置好备份。"
+      "h": "b1ce6add9b7e",
+      "t": "**同步文件夹并不等于有了单独的备份。** 删除可能会扩散到其他设备。"
     },
     "alt:dropbox:compat.table.col[0]": {
       "h": "58854684dff0",
@@ -781,8 +781,8 @@
       "t": "在 Syncthing 里，两台设备编辑同一文件会怎样？"
     },
     "cmp:dropbox:qa[6][1]": {
-      "h": "6850833b03e4",
-      "t": "Syncthing 两份都留，在一份文件名里加上“sync-conflict”。对比两份，决定保留哪些改动。"
+      "h": "495901feaf7f",
+      "t": "**Syncthing 会保留两份副本**，并把“sync-conflict”写进其中一个文件名。保留哪些编辑由你决定。"
     },
     "cmp:dropbox:qa[6][2]": {
       "h": "116868e8f436",
@@ -793,8 +793,8 @@
       "t": "怎样搬去 Syncthing？"
     },
     "cmp:dropbox:qa[7][1]": {
-      "h": "9914fdbe6184",
-      "t": "先试一个文件夹。让它离线可用，把它从 Dropbox 文件夹里拷出来，在两台电脑之间用 Syncthing 共享那份副本，用一周再取消任何东西。改去 Nextcloud 的话，把副本放进服务器上的文件夹，从那里共享。"
+      "h": "bd7309022de4",
+      "t": "**让 Dropbox 文件夹可离线使用**，然后把它复制到 Dropbox 之外。通过 Syncthing 共享该副本，并在另一台计算机上接受。\n\n对于 Nextcloud，就在你的服务器文件夹中放一份副本，再从那里共享。"
     },
     "cmp:dropbox:qa[7][2]": {
       "h": "e660a749f026",

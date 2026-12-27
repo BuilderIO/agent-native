@@ -137,8 +137,8 @@
       "t": "**VS Code (OSS) ist für Ihre Hände und Erweiterungen der einfachste Wechsel**, aber planen Sie ein, Ihre eigenen KI-Tools hinzuzufügen, statt die von Cursor zu erwarten."
     },
     "alt:cursor:app:code-server.rev.good[0]": {
-      "h": "05a5d296bcb5",
-      "t": "**Der Erweiterungskatalog ist vertraut.** Cursor und code-server nutzen beide Open VSX. Suchen Sie Ihre Erweiterungen also zuerst dort. Prüfen Sie vor dem Wechsel, ob sie in VS Code (OSS) funktionieren."
+      "h": "e9a9214d28cb",
+      "t": "**Der Erweiterungskatalog kommt dir bekannt vor.** Cursor und code-server nutzen beide Open VSX, und eine dort gelistete Erweiterung kann möglicherweise trotzdem nicht in VS Code (OSS) funktionieren."
     },
     "alt:cursor:app:code-server.rev.good[1]": {
       "h": "f2fe1228b532",
@@ -361,8 +361,8 @@
       "t": "Zed zu Tastaturkürzeln"
     },
     "alt:cursor:compat.table.takeaway": {
-      "h": "ce5818d753c3",
-      "t": "**Prüfen Sie zuerst die Erweiterungen in Open VSX** und behalten Sie den alten Editor, bis Ihre Tools passen."
+      "h": "62260cb19a67",
+      "t": "**Open VSX listet nicht jede Microsoft-Erweiterung.** Pylance, Live Share und die C#- und C++-Tools von Microsoft fehlen dort."
     },
     "alt:cursor:compat.table.caption": {
       "h": "ae921d6f28a4",
@@ -837,8 +837,8 @@
       "t": "Kein öffentlicher Nachweis"
     },
     "gr:alternatives/cursor:Cursor:Performance.s": {
-      "h": "99703a5e9b19",
-      "t": "Cursor ist jetzt Grok Build. Dort müssen Sie sich anmelden, bevor Sie die App verwenden können. Deshalb konnten wir die Zeit nicht messen."
+      "h": "4693b95c5b1d",
+      "t": "Wir haben Cursor nicht gestoppt, seit er zu Grok Build wurde."
     },
     "gr:alternatives/cursor:Cursor:Performance.st": {
       "h": "51e3a01219f2",

@@ -117,8 +117,8 @@
       "t": "可以將 Google 相簿的相片庫搬到 Immich 嗎？"
     },
     "rev:immich:compat.body": {
-      "h": "2603f26eb509",
-      "t": "**刪除任何內容前，請檢查每個 Takeout 下載檔。**大型相簿庫可能分散在多個檔案中，請比對編輯過的照片日期和說明，也找找您不想遺失的舊照片。"
+      "h": "8d5ab79008c4",
+      "t": "**Google Takeout 匯出可能分成多次下載。**一位 Google Photos 使用者回報，Takeout 漏掉了照片。"
     },
     "rev:immich:compat.evidence": {
       "h": "b8373b0a951a",
@@ -129,8 +129,8 @@
       "t": "匯入內容"
     },
     "rev:immich:compat.table.takeaway": {
-      "h": "f0e19e03f2b4",
-      "t": "確認照片、相簿和說明都已搬過來之前，請保留 Google 相簿。我們尚未測試搬移流程。"
+      "h": "4fa580356668",
+      "t": "**我們尚未測試從 Google Photos 遷移。**我們不知道每一張照片、每個相簿和每則說明是否都能轉移到 Immich。"
     },
     "rev:immich:compat.table.col[0]": {
       "h": "6e7d50e84f47",

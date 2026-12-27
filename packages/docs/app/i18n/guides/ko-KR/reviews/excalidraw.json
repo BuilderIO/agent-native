@@ -73,8 +73,8 @@
       "t": "**하던 작업을 이어 가세요.** 온라인에서 새로고침한 뒤에도 옮긴 상자와 연결된 화살표가 그대로 유지됐습니다."
     },
     "rev:excalidraw:v.bad[0]": {
-      "h": "78159516ed22",
-      "t": "**다른 보드를 시작하기 전에 파일을 저장하세요.** Excalidraw 무료 버전은 브라우저에 그림 하나만 보관하며, 브라우저 데이터를 지우면 그림이 사라질 수 있습니다. Excalidraw Plus에서는 온라인 폴더를 제공합니다."
+      "h": "762f7a76d504",
+      "t": "**무료 Excalidraw는 브라우저에 그림을 하나만 유지합니다.** 브라우저 데이터를 지우면 그림이 사라질 수 있고, 온라인 폴더는 Plus가 필요합니다."
     },
     "rev:excalidraw:v.bad[1]": {
       "h": "98212befda3b",
@@ -161,8 +161,8 @@
       "t": "원본이 업데이트되지 않음"
     },
     "rev:excalidraw:compat.table.row[2].c[1]": {
-      "h": "c28fb3c4f53d",
-      "t": "**Mermaid 텍스트는 별도로 최신 상태로 유지하세요.** 캔버스에서 변환한 다이어그램을 편집해도 원래 Mermaid 소스 텍스트는 업데이트되지 않습니다."
+      "h": "6df8382c1420",
+      "t": "**Mermaid 텍스트는 별도로 최신 상태로 유지하세요.** 변환된 다이어그램을 편집해도 원래 Mermaid 텍스트는 업데이트되지 않습니다(Excalidraw 변환 라이브러리로 확인했을 때 레이블을 바꿔도 소스 텍스트는 그대로였습니다)."
     },
     "rev:excalidraw:story:join-without-signing-up.heading": {
       "h": "2a1e77ec09d9",
@@ -197,8 +197,8 @@
       "t": "발표용이라면 캔버스에서 다이어그램을 완성하세요. 문서에 넣을 다이어그램이라면 Mermaid 텍스트를 원본으로 보관하세요."
     },
     "rev:excalidraw:story:typed-flowchart.b[2].t[0]": {
-      "h": "7c4e2ffcc405",
-      "t": "계획이 바뀌면 그 텍스트를 업데이트하고 다시 변환하세요. 캔버스 편집은 Mermaid 소스로 되돌아가지 않기 때문입니다."
+      "h": "a5328cdc6c9a",
+      "t": "계획을 바꾸면 해당 텍스트를 업데이트하고 다시 변환하세요. 캔버스 편집 내용이 Mermaid 소스로 되돌아가지 않기 때문입니다(Excalidraw 변환 라이브러리에서 레이블을 바꿔도 저희 소스는 그대로였습니다)."
     },
     "rev:excalidraw:story:typed-flowchart.credit[0]": {
       "h": "949b2bad4e06",
@@ -248,17 +248,13 @@
       "h": "aa62c1d75920",
       "t": "**화살표를 다시 연결하지 않고 흐름도의 단계를 옮기세요.** 팀에서 보드에 관련 작업도 함께 관리해야 한다면 Miro가 더 적합합니다."
     },
-    "rev:excalidraw:story:arrows-stay-attached.clip.alt": {
-      "h": "31aef7811ff5",
-      "t": "Excalidraw의 출시 계획입니다. Build 상자를 오른쪽으로 옮겼다가 다시 되돌려도 화살표가 연결된 상태로 유지됩니다."
-    },
     "rev:excalidraw:story:many-drawings.heading": {
       "h": "4dcf7f646e24",
       "t": "그림 모음은 어디에 보관하는 게 좋을까요?"
     },
     "rev:excalidraw:story:many-drawings.b[0].t[0]": {
-      "h": "26e6e85131f8",
-      "t": "**Miro 무료 요금제에서는 보드 세 개를 편집할 수 있어 매주 다시 확인하기가 더 쉽습니다.** Excalidraw 무료 버전은 브라우저에 그림 하나만 기억하므로, 프로젝트마다 파일을 저장하거나 온라인 폴더를 사용할 수 있는 Plus를 이용하세요."
+      "h": "28e6a815f064",
+      "t": "**Miro 무료 요금제는 보드 세 개를 편집 가능 상태로 유지해 매주 다시 방문하기가 더 쉽습니다.** 무료 Excalidraw는 브라우저에 그림을 하나만 기억하고, Plus는 온라인 폴더를 추가합니다."
     },
     "rev:excalidraw:story:many-drawings.credit[0]": {
       "h": "949b2bad4e06",
@@ -309,8 +305,8 @@
       "t": "Excalidraw에서 작업물이 사라질 수 있나요?"
     },
     "rev:excalidraw:qa[2][1]": {
-      "h": "dd10a51d5475",
-      "t": "**브라우저에만 의존하면 그럴 수 있습니다.** 브라우저 데이터를 지우면 브라우저에 저장된 그림이 사라질 수 있습니다. 중요한 작업을 마치면 파일로 저장하세요."
+      "h": "db5c3c0ea83a",
+      "t": "**네, 브라우저에만 의존한다면 그렇습니다.** 브라우저 데이터를 지우면 보관 중인 그림 하나가 사라질 수 있습니다."
     },
     "rev:excalidraw:qa[2][2]": {
       "h": "9097373b4ebc",
@@ -333,8 +329,8 @@
       "t": "Excalidraw는 오프라인에서도 작동하나요?"
     },
     "rev:excalidraw:qa[4][1]": {
-      "h": "6a2c2e829bc2",
-      "t": "**Excalidraw는 웹 앱의 오프라인 지원을 나열합니다.** 다만 오프라인 다시 불러오기는 테스트하지 않았습니다. 연결 없이 작업할 예정이면 로컬 파일을 저장하세요."
+      "h": "6153e1e226b3",
+      "t": "**Excalidraw는 웹 앱의 오프라인 지원을 안내합니다.** 저희 그림은 온라인 상태에서 새로고침해도 남아 있었지만, 오프라인 새로고침은 테스트하지 않았습니다."
     },
     "rev:excalidraw:qa[4][2]": {
       "h": "b263ba30e2c9",
@@ -559,6 +555,10 @@
     "hl:excalidraw[4].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News, 2026"
+    },
+    "rev:excalidraw:story:arrows-stay-attached.b[1].img[0].alt": {
+      "h": "b3c6bdc555c6",
+      "t": "Triage 상자를 위로 끌고 온 뒤의 Excalidraw 3단계 버그 분류 플로차트, File report에서 Ship fix로 향하는 화살표가 여전히 연결되어 있습니다"
     }
   }
 }

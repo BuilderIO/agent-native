@@ -237,8 +237,8 @@
       "t": "En la versión completa puedes adjuntar un archivo y hacerle preguntas, o reunir los documentos que usas a menudo en una colección reutilizable y buscar entre ellos. En nuestra prueba, una imagen de un telescopio adjunta encima del prompt recibió una etiqueta de galería y una tabla. Settings también muestra Import Chats y un gestor de archivos para los archivos subidos."
     },
     "rev:open-webui:story:documents.b[3].t[0]": {
-      "h": "3c03a36d2380",
-      "t": "**Ventaja:** Las citas integradas enlazan al pasaje de origen para que puedas verificar las respuestas."
+      "h": "33b78a977ef8",
+      "t": "**El inconveniente:** La recuperación puede pasar por alto pasajes en archivos largos. Para enviar el documento entero, tienes que activar Preload files, y el texto completo debe caber en la memoria del modelo."
     },
     "rev:open-webui:story:documents.credit[0]": {
       "h": "949b2bad4e06",
@@ -684,17 +684,17 @@
       "h": "c129f189b2ed",
       "t": "Hacker News, 2025"
     },
-    "rev:open-webui:story:documents.b[4].t[0]": {
-      "h": "33b78a977ef8",
-      "t": "**El inconveniente:** La recuperación puede pasar por alto pasajes en archivos largos. Para enviar el documento entero, tienes que activar Preload files, y el texto completo debe caber en la memoria del modelo."
+    "rev:open-webui:story:documents.b[2].t[0]": {
+      "h": "3c03a36d2380",
+      "t": "**Ventaja:** Las citas integradas enlazan al pasaje de origen para que puedas verificar las respuestas."
     },
-    "rev:open-webui:story:documents.b[2].img[0].alt": {
-      "h": "07b99d73284e",
-      "t": "Chat de Open WebUI con una imagen del telescopio James Webb adjunta encima del prompt y, debajo, la respuesta con la etiqueta de galería del modelo"
+    "rev:open-webui:win.alt": {
+      "h": "f12fc7585d69",
+      "t": "Open WebUI con una imagen de un telescopio adjunta a un chat y la etiqueta de galería sugerida por el modelo"
     },
-    "rev:open-webui:story:documents.b[2].img[0].detail": {
-      "h": "7ad67173c95b",
-      "t": "encima del prompt"
+    "rev:open-webui:perf": {
+      "h": "8e3ccacf37b7",
+      "t": "La velocidad mide lo rápido que puedes usar la app. No mide lo rápido que llegan las respuestas de la IA. Cronometramos abrir la app para escribir, abrir un chat largo guardado y cambiar a otro chat largo. Usamos las mismas conversaciones sintéticas en un Mac y tomamos la mediana de tres ejecuciones. El servidor local de Open WebUI ya estaba en funcionamiento cuando abrimos Chrome. Iniciar también el servidor llevó su tiempo mediano de apertura a 5.51 segundos."
     }
   }
 }

@@ -23,8 +23,7 @@ export const brave: AppGuide = {
   hideOriginalGallery: true,
   headline: "What can I keep from Chrome?",
   body: "**Your tab groups can look much the same in Brave.** As in Chrome, you can name a group, move your tabs to a sidebar or put two pages side by side.",
-  result:
-    "Brave says you can install extensions from the Chrome Web Store. Try the ones you rely on before you move your whole setup.",
+  result: "Brave says you can install extensions from the Chrome Web Store.",
   snag: "Brave won’t sync your passwords or tabs through your Google Account. It uses its own sync service.",
   notes: {
     translate: "Chrome and Brave translate a whole page without an add-on.",
@@ -58,7 +57,7 @@ export const brave: AppGuide = {
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "Your Google Account won’t carry your passwords and tabs into Brave, so plan for that before you switch.",
+        "Your Google Account won’t carry your passwords and tabs into Brave.",
       columns: ["Result", "What to expect"],
       rows: [
         {
@@ -99,7 +98,7 @@ export const brave: AppGuide = {
     },
   },
   takeaway:
-    "**Try Brave if you like Chrome’s layout and want fewer ads.** Keep Chrome installed while you check your sign-ins and the sites you use at work.\n\nStay with Chrome if your employer manages it or if you want your phone and computer to keep sharing tabs through Google.\n\nTry Zen if you want a separate space for each project and can use Firefox add-ons.",
+    "**Try Brave if you like Chrome’s layout and want fewer ads.** Passwords don’t move from Chrome to Brave, so keep Chrome for sign-ins at first.\n\nStay with Chrome if your employer manages it or if you want your phone and computer to keep sharing tabs through Google.\n\nTry Zen if you want a separate space for each project and can use Firefox add-ons.",
   feedback:
     "This review compares Brave with Google Chrome. The Arc guide uses a different checklist.",
   original: "google-chrome",
@@ -168,10 +167,10 @@ export const brave: AppGuide = {
             {
               label: "Brave",
               detail: "Shields on",
-              src: "/store-preview/guides/google-chrome/brave-shields.webp",
-              alt: "Brave with the Shields panel open over the local Larkhollow Journal page, showing Shields up and 0 trackers, ads, and more blocked",
-              width: 1440,
-              height: 900,
+              src: "/store-preview/guides/google-chrome/brave-shields.webp?v=6cf9374530",
+              alt: "Brave with the Shields panel open over a local schedule page, showing Shields up, 5 trackers, ads, and more blocked, and the expanded advanced options",
+              width: 1280,
+              height: 800,
             },
             {
               label: "Brave",
@@ -298,7 +297,7 @@ export const brave: AppGuide = {
     ],
     [
       "Will my Chrome extensions work?",
-      "**You can install extensions from the Chrome Web Store, Brave says.** We didn’t test individual extensions. Check the ones you use for work, especially your password manager.",
+      "**Brave installs extensions from the Chrome Web Store.** Individual extensions weren’t tested, so a password manager may not work there.",
       "Brave’s comparison with Chrome",
       "https://brave.com/compare/chrome-vs-brave/",
     ],
@@ -373,7 +372,7 @@ export const brave: AppGuide = {
     bad: [
       "**You may still see ads on the start page.** One person says that’s why they left. Its crypto wallet and rewards program stay off unless you turn them on.",
       "**Some sites ask for extra checks.** One user says sites that used to open straight away now ask them to prove they’re human.",
-      "**Your Google Account won’t keep the two browsers in sync.** Make sure you can sign in to your work sites before you make Brave your main browser.",
+      "**Your Google Account won’t keep the two browsers in sync.** Passwords and tabs don’t move through it.",
       "**Tab groups only go so far.** You get named tab groups, along the top or down the side. If you want a separate place for each project, look at Zen.",
     ],
   },

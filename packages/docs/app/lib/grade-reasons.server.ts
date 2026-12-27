@@ -33,24 +33,13 @@ export const gradeReasons: Partial<
     },
   },
   "alternatives/after-effects": {
-    "Adobe After Effects": {
-      Development: {
-        sentence:
-          "We confirmed After Effects updates in five months: January, April, June, September and November 2026. We couldn’t find release dates for the other seven.",
-        status: "No public record",
-      },
-    },
+    "Adobe After Effects": {},
     EffectCraft: {},
     HyperFrames: {
       Compatibility: {
         sentence:
           "We didn’t have the paid Bodymovin add-on to export animations from After Effects for testing in HyperFrames.",
         status: "Can't test yet",
-      },
-      Performance: {
-        sentence:
-          "We haven’t timed this, because we don’t have one project that the apps all open.",
-        status: "Not tested",
       },
     },
   },
@@ -94,7 +83,7 @@ export const gradeReasons: Partial<
       },
       Development: {
         sentence:
-          "Apple’s security updates give dates for macOS, but they don’t tell us when Apple Notes changed.",
+          "We confirmed two Apple Notes updates on Mac, but couldn’t tell whether Notes changed in five other months.",
         status: "No public record",
       },
       Features: {
@@ -115,11 +104,6 @@ export const gradeReasons: Partial<
         sentence:
           "Arc shut down on December 22, 2026, and we had no installed copy to test moving bookmarks and settings from.",
         status: "Not tested",
-      },
-      Development: {
-        sentence:
-          "Arc stopped working on Mac and Windows on December 22, 2026.",
-        status: "No longer available",
       },
       Features: {
         sentence:
@@ -153,13 +137,7 @@ export const gradeReasons: Partial<
     },
   },
   "alternatives/audition": {
-    "Adobe Audition": {
-      Development: {
-        sentence:
-          "We couldn’t open Adobe’s release notes and found no other list that dates every Adobe Audition update.",
-        status: "No public record",
-      },
-    },
+    "Adobe Audition": {},
   },
   "alternatives/autocad": {
     AutoCAD: {},
@@ -197,23 +175,12 @@ export const gradeReasons: Partial<
         status: "Can't test yet",
       },
     },
-    "Open WebUI": {
-      Performance: {
-        sentence:
-          "ChatGPT’s answers come from OpenAI’s servers, while Open WebUI waits for a model you connect, so a time would measure that model, not the app.",
-        status: "Can't test yet",
-      },
-    },
+    "Open WebUI": {},
     Gemini: {
       Compatibility: {
         sentence:
           "We didn’t check whether past chats carry over. Gemini needs a Google account.",
         status: "Not tested",
-      },
-      Development: {
-        sentence:
-          "We couldn’t confirm which months Google released Gemini updates to everyone.",
-        status: "No public record",
       },
       Performance: {
         sentence:
@@ -226,11 +193,6 @@ export const gradeReasons: Partial<
         sentence:
           "Jan 0.8.8 indexed the text of all 10 files in each of three new projects on a Mac. We wrote the files ourselves, so there’s no grade. We didn’t test answers about the files or import past chats from ChatGPT.",
         status: "Not graded",
-      },
-      Performance: {
-        sentence:
-          "With ChatGPT running on OpenAI’s servers and Jan using a local model, we’d mostly be timing the models and the hardware.",
-        status: "Not tested",
       },
       "User feedback": {
         sentence:
@@ -308,8 +270,7 @@ export const gradeReasons: Partial<
         status: "No public record",
       },
       Performance: {
-        sentence:
-          "Cursor is now Grok Build, which asks you to sign in before you can use it, so we couldn’t time it.",
+        sentence: "We haven’t timed Cursor since it became Grok Build.",
         status: "Not tested",
       },
     },
@@ -470,7 +431,7 @@ export const gradeReasons: Partial<
       },
       Development: {
         sentence:
-          "We confirmed Finder updates in three months and none in four others. We couldn’t tell whether Finder changed in the remaining five.",
+          "We confirmed Finder updates in three months and none in five others. We couldn’t tell whether Finder changed in the remaining four.",
         status: "No public record",
       },
     },
@@ -539,7 +500,7 @@ export const gradeReasons: Partial<
       },
       Development: {
         sentence:
-          "Mobile updates and announcements of gradual rollouts don’t give us a complete record of Gmail releases on the web.",
+          "We confirmed Gmail updates on the web in five months. Google’s announcements don’t tell us when every rollout finished.",
         status: "No public record",
       },
       Performance: {
@@ -597,7 +558,7 @@ export const gradeReasons: Partial<
       },
       Development: {
         sentence:
-          "Google’s announcements don’t tell us which updates reached Calendar on the web in every month we checked.",
+          "We confirmed Google Calendar updates on the web in seven months. Google’s announcements don’t tell us when every rollout finished.",
         status: "No public record",
       },
       Performance: {
@@ -658,7 +619,7 @@ export const gradeReasons: Partial<
       },
       Development: {
         sentence:
-          "We couldn’t verify every month of Google Docs updates on the web from Google’s announcements.",
+          "We confirmed Google Docs updates on the web in seven months. Google’s announcements don’t tell us when every rollout finished.",
         status: "No public record",
       },
       Performance: {
@@ -699,7 +660,7 @@ export const gradeReasons: Partial<
       },
       Development: {
         sentence:
-          "We couldn’t read a complete dated record of Google Sheets updates on the web.",
+          "We confirmed Google Sheets updates on the web in nine months. Google’s announcements don’t tell us when every rollout finished.",
         status: "No public record",
       },
       Performance: {
@@ -920,11 +881,6 @@ export const gradeReasons: Partial<
       },
     },
     OpenClaw: {
-      Compatibility: {
-        sentence:
-          "OpenClaw 2026.12.21 read the names, descriptions and instructions in 10 of 10 local skill files in each of three runs. We wrote the files ourselves, so there’s no grade. We didn’t run the skills or transfer chats from Manus.",
-        status: "Not graded",
-      },
       Performance: {
         sentence:
           "Manus runs in the cloud, while OpenClaw runs on a computer you choose with a model you supply, so a time would measure the computer and model, not the app.",
@@ -932,11 +888,6 @@ export const gradeReasons: Partial<
       },
     },
     "Hermes Agent": {
-      Compatibility: {
-        sentence:
-          "Hermes Agent 0.23.5 read the names, descriptions and instructions in 10 of 10 local skill files in each of three runs. We wrote the files ourselves, so there’s no grade. We didn’t run the skills or transfer chats from Manus.",
-        status: "Not graded",
-      },
       Performance: {
         sentence:
           "Manus and Hermes Agent can take different steps each time they tackle a task, and how long they take also depends on the AI model used.",
@@ -960,7 +911,7 @@ export const gradeReasons: Partial<
       },
       Development: {
         sentence:
-          "We couldn’t read a complete dated record of updates to the Midjourney app.",
+          "We confirmed changes to Midjourney on the web in April, June and July. We couldn’t verify the other nine months.",
         status: "No public record",
       },
       Performance: {
@@ -1175,7 +1126,7 @@ export const gradeReasons: Partial<
       },
       Development: {
         sentence:
-          "Google’s announcements don’t show when Slides updates reached everyone in each of the 12 months.",
+          "We confirmed Google Slides updates on the web in five months. Google’s announcements don’t tell us when every rollout finished.",
         status: "No public record",
       },
       Performance: {
@@ -1199,15 +1150,7 @@ export const gradeReasons: Partial<
       },
     },
   },
-  "alternatives/premiere-pro": {
-    "Premiere Pro": {
-      Development: {
-        sentence:
-          "We confirmed Premiere Pro updates in five months: January, April, June, September and November 2026. We couldn’t find release dates for the other seven.",
-        status: "No public record",
-      },
-    },
-  },
+  "alternatives/premiere-pro": {},
   "alternatives/sibelius": {
     Sibelius: {
       Development: {
@@ -1443,19 +1386,13 @@ export const gradeReasons: Partial<
   },
   "alternatives/vs-code": {
     Cursor: {
-      Compatibility: {
-        sentence:
-          "When we opened Cursor without an account, we saw only the sign-in screen. We couldn’t check whether it saved our edit in the 10 projects.",
-        status: "Not tested",
-      },
       Development: {
         sentence:
           "We verified desktop releases in seven months, including January’s update with subagents, but couldn’t confirm the other five months.",
         status: "No public record",
       },
       Performance: {
-        sentence:
-          "Cursor is now Grok Build, which asks you to sign in before you can use it, so we couldn’t time it.",
+        sentence: "We haven’t timed Cursor since it became Grok Build.",
         status: "Not tested",
       },
     },
@@ -1530,13 +1467,7 @@ export const gradeReasons: Partial<
     },
   },
   "reviews/audacity": {
-    "Adobe Audition": {
-      Development: {
-        sentence:
-          "We couldn’t open Adobe’s release notes and found no other list that dates every Adobe Audition update.",
-        status: "No public record",
-      },
-    },
+    "Adobe Audition": {},
   },
   "reviews/brave": {
     Brave: {
@@ -1598,7 +1529,7 @@ export const gradeReasons: Partial<
       },
       Development: {
         sentence:
-          "Google’s announcements don’t tell us which updates reached Calendar on the web in every month we checked.",
+          "We confirmed Google Calendar updates on the web in seven months. Google’s announcements don’t tell us when every rollout finished.",
         status: "No public record",
       },
       Performance: {
@@ -1662,8 +1593,7 @@ export const gradeReasons: Partial<
     },
     Cursor: {
       Performance: {
-        sentence:
-          "Cursor is now Grok Build, which asks you to sign in before you can use it, so we couldn’t time it.",
+        sentence: "We haven’t timed Cursor since it became Grok Build.",
         status: "Not tested",
       },
     },
@@ -1684,7 +1614,7 @@ export const gradeReasons: Partial<
       },
       Development: {
         sentence:
-          "We couldn’t read a complete dated record of updates to the Midjourney app.",
+          "We confirmed changes to Midjourney on the web in April, June and July. We couldn’t verify the other nine months.",
         status: "No public record",
       },
       Performance: {
@@ -1805,13 +1735,7 @@ export const gradeReasons: Partial<
     },
   },
   "reviews/effectcraft": {
-    "Adobe After Effects": {
-      Development: {
-        sentence:
-          "We confirmed After Effects updates in five months: January, April, June, September and November 2026. We couldn’t find release dates for the other seven.",
-        status: "No public record",
-      },
-    },
+    "Adobe After Effects": {},
     EffectCraft: {},
   },
   "reviews/excalidraw": {
@@ -1849,13 +1773,6 @@ export const gradeReasons: Partial<
         sentence:
           "We graded FilmCraft’s speed in our [CapCut comparison](/apps/alternatives/capcut/#performance).",
         status: "Not graded",
-      },
-    },
-    "Premiere Pro": {
-      Development: {
-        sentence:
-          "We confirmed Premiere Pro updates in five months: January, April, June, September and November 2026. We couldn’t find release dates for the other seven.",
-        status: "No public record",
       },
     },
   },
@@ -1927,28 +1844,12 @@ export const gradeReasons: Partial<
     },
   },
   "reviews/hyperframes": {
-    "Adobe After Effects": {
-      Development: {
-        sentence:
-          "We confirmed After Effects updates in five months: January, April, June, September and November 2026. We couldn’t find release dates for the other seven.",
-        status: "No public record",
-      },
-      Performance: {
-        sentence:
-          "We haven’t timed this, because we don’t have one project that both apps open.",
-        status: "Not tested",
-      },
-    },
+    "Adobe After Effects": {},
     HyperFrames: {
       Compatibility: {
         sentence:
           "We didn’t have the paid Bodymovin add-on to export animations from After Effects for testing in HyperFrames.",
         status: "Can't test yet",
-      },
-      Performance: {
-        sentence:
-          "We haven’t timed this, because we don’t have one project that both apps open.",
-        status: "Not tested",
       },
     },
   },
@@ -1972,13 +1873,6 @@ export const gradeReasons: Partial<
     },
   },
   "reviews/kdenlive": {
-    "Premiere Pro": {
-      Development: {
-        sentence:
-          "We confirmed Premiere Pro updates in five months: January, April, June, September and November 2026. We couldn’t find release dates for the other seven.",
-        status: "No public record",
-      },
-    },
     Kdenlive: {
       Performance: {
         sentence:
@@ -2044,7 +1938,7 @@ export const gradeReasons: Partial<
       },
       Development: {
         sentence:
-          "Mobile updates and announcements of gradual rollouts don’t give us a complete record of Gmail releases on the web.",
+          "We confirmed Gmail updates on the web in five months. Google’s announcements don’t tell us when every rollout finished.",
         status: "No public record",
       },
       Performance: {
@@ -2123,7 +2017,7 @@ export const gradeReasons: Partial<
       },
       Development: {
         sentence:
-          "Apple’s security updates give dates for macOS, but they don’t tell us when Apple Notes changed.",
+          "We confirmed two Apple Notes updates on Mac, but couldn’t tell whether Notes changed in five other months.",
         status: "No public record",
       },
       Features: {
@@ -2219,20 +2113,8 @@ export const gradeReasons: Partial<
         status: "Can't test yet",
       },
     },
-    "Open WebUI": {
-      Performance: {
-        sentence:
-          "ChatGPT’s answers come from OpenAI’s servers, while Open WebUI waits for a model you connect, so a time would measure that model, not the app.",
-        status: "Can't test yet",
-      },
-    },
-    Jan: {
-      Performance: {
-        sentence:
-          "With ChatGPT running on OpenAI’s servers and Jan using a local model, we’d mostly be timing the models and the hardware.",
-        status: "Not tested",
-      },
-    },
+    "Open WebUI": {},
+    Jan: {},
     Gemini: {
       Performance: {
         sentence:
@@ -2255,11 +2137,6 @@ export const gradeReasons: Partial<
       },
     },
     OpenClaw: {
-      Compatibility: {
-        sentence:
-          "OpenClaw 2026.12.21 read the names, descriptions and instructions in 10 of 10 local skill files in each of three runs. We wrote the files ourselves, so there’s no grade. We didn’t run the skills or transfer chats from Manus.",
-        status: "Not graded",
-      },
       Performance: {
         sentence:
           "Manus runs in the cloud, while OpenClaw runs on a computer you choose with a model you supply, so a time would measure the computer and model, not the app.",
@@ -2372,7 +2249,7 @@ export const gradeReasons: Partial<
       },
       Development: {
         sentence:
-          "We confirmed Finder updates in three months and none in four others. We couldn’t tell whether Finder changed in the remaining five.",
+          "We confirmed Finder updates in three months and none in five others. We couldn’t tell whether Finder changed in the remaining four.",
         status: "No public record",
       },
     },
@@ -2390,13 +2267,6 @@ export const gradeReasons: Partial<
     },
   },
   "reviews/shotcut": {
-    "Premiere Pro": {
-      Development: {
-        sentence:
-          "We confirmed Premiere Pro updates in five months: January, April, June, September and November 2026. We couldn’t find release dates for the other seven.",
-        status: "No public record",
-      },
-    },
     Shotcut: {
       Performance: {
         sentence:
@@ -2427,13 +2297,7 @@ export const gradeReasons: Partial<
     },
   },
   "reviews/soundcraft": {
-    "Adobe Audition": {
-      Development: {
-        sentence:
-          "We couldn’t open Adobe’s release notes and found no other list that dates every Adobe Audition update.",
-        status: "No public record",
-      },
-    },
+    "Adobe Audition": {},
   },
   "reviews/squoosh": {
     Squoosh: {
@@ -2612,8 +2476,7 @@ export const gradeReasons: Partial<
     },
     Cursor: {
       Performance: {
-        sentence:
-          "Cursor is now Grok Build, which asks you to sign in before you can use it, so we couldn’t time it.",
+        sentence: "We haven’t timed Cursor since it became Grok Build.",
         status: "Not tested",
       },
     },
@@ -2624,11 +2487,6 @@ export const gradeReasons: Partial<
         sentence:
           "Arc shut down on December 22, 2026, and we had no installed copy to test moving bookmarks and settings from.",
         status: "Not tested",
-      },
-      Development: {
-        sentence:
-          "Arc stopped working on Mac and Windows on December 22, 2026.",
-        status: "No longer available",
       },
       Features: {
         sentence:

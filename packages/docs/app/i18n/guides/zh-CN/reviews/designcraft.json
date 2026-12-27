@@ -29,8 +29,8 @@
       "t": "如果你使用 InDesign，**文本框和段落样式会让你感觉很熟悉**。为每一栏绘制一个框架，并应用样式，以保持跨版面排版的一致性。"
     },
     "rev:designcraft:result": {
-      "h": "db74585c6fb1",
-      "t": "将文本框链接起来后，晚期编辑的内容可以流到下一栏。你还可以将图片跨越页面移动，并查看文字如何环绕它。"
+      "h": "1e8e2ea27b8c",
+      "t": "将文本框链接起来，后期的修改就会直接流到跨页的下一栏。"
     },
     "rev:designcraft:snag": {
       "h": "7bf8a991be11",
@@ -81,12 +81,12 @@
       "t": "**与 InDesign 交接不可靠。**16 份版面中只有 5 份能完整地回到 InDesign。"
     },
     "rev:designcraft:v.bad[2]": {
-      "h": "9c6795c24aef",
-      "t": "**打印前检查渐变。**有用户发现 PDF/X-1a 文件中的蓝色渐变出现灰色或棕色条带。"
+      "h": "e1a97b05c534",
+      "t": "**蓝色渐变在 PDF/X-1a 中可能出现条带。** 一位用户反馈，导出为 PDF/X-1a 的蓝色渐变出现了灰色或棕色条带。"
     },
     "rev:designcraft:win.alt": {
-      "h": "5438e662bd48",
-      "t": "DesignCraft 中一页名为 Ripe at last 的杂志版面，包含一幅静物画和环绕画作排列的文字栏"
+      "h": "628393c9275c",
+      "t": "DesignCraft 中名为 Notes on the Grid 的双页杂志跨页，带有链接的文本栏、引文和右侧的 Text Frame 设置"
     },
     "rev:designcraft:slides[0].alt": {
       "h": "7107a9ec2b5b",
@@ -129,8 +129,8 @@
       "t": "你需要提供什么"
     },
     "rev:designcraft:compat.table.takeaway": {
-      "h": "1429931733b3",
-      "t": "交付可编辑文件时，请附上 PDF 示例，让同事准确了解页面应该是什么样子。"
+      "h": "e4614c12c0bf",
+      "t": "**返回的 16 个 IDML 版式中只有 5 个在 InDesign 中一致**，9 个带链接图片的版式没有一个通过。"
     },
     "rev:designcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -169,8 +169,8 @@
       "t": "链接文本框后，您就不用在页面之间剪切和粘贴段落了。我们在顶部添加一行文字后，多出的文字直接流入了下一个文本框。"
     },
     "rev:designcraft:story:missing-text.b[2].t[0]": {
-      "h": "6fdd14104389",
-      "t": "文章末尾的最后一个文本框仍可能容纳不下所有内容。大幅修改后请检查最后一句，尤其是在页数固定时。"
+      "h": "dbd69370202f",
+      "t": "当页数固定时，文章在最后一个框架末尾仍可能没有足够空间，导致结尾被截断。"
     },
     "rev:designcraft:story:missing-text.clip.alt": {
       "h": "045617fba3c2",
@@ -181,16 +181,16 @@
       "t": "我可以重复使用旧的 InDesign 版面吗？"
     },
     "rev:designcraft:story:open-indd.b[0].t[0]": {
-      "h": "c557f8e3788c",
-      "t": "**请预料要修复缺失文字。** DesignCraft 的单独导入工具能打开 .indd 文件，但我们试的每一个都丢了文字。"
+      "h": "e6396b78187c",
+      "t": "**导入的 .indd 文件丢失了文字。** DesignCraft 单独的导入工具打开了我们试过的全部 4 个文件，而每个文件都丢了文字。"
     },
     "rev:designcraft:story:open-indd.b[1].t[0]": {
-      "h": "bca7b9802a8e",
-      "t": "缺失字体会导致文字大面积溢出，即便装上了原字体和图片，框架仍可能截断文字。"
+      "h": "a367b6a2c21f",
+      "t": "缺失字体可能导致文字大面积溢出，即使原字体和图片都已安装，框架仍可能截断文字。"
     },
     "rev:designcraft:story:open-indd.b[2].t[0]": {
-      "h": "fc7d9cac4066",
-      "t": "在无法再使用 InDesign 之前，请先保存 PDF，以便检查每一页。另存一份尾注，因为 DesignCraft 会在不提示的情况下将其丢弃。"
+      "h": "9d65bd36ba64",
+      "t": "DesignCraft 还会在无警告的情况下丢弃尾注，而且无法保存回 .indd。"
     },
     "rev:designcraft:story:open-indd.b[3].t[0]": {
       "h": "0e238a86cb4d",
@@ -217,8 +217,8 @@
       "t": "对于重复出现的徽标或页码，请将其放在母版页上。只需移动一次，所有使用该版式的页面都会同步更新。"
     },
     "rev:designcraft:story:styles.b[4].t[0]": {
-      "h": "5d6eed8693ea",
-      "t": "更改样式后请检查版面适配情况。更大的标题可能会为图片或首段留出更少的空间。"
+      "h": "042e18c28564",
+      "t": "更大的标题样式可能把文字挤出框架，或让图片旁边的空间更少。"
     },
     "rev:designcraft:story:data-merge.heading": {
       "h": "8c3287592cb2",
@@ -229,20 +229,20 @@
       "t": "**制作个性化信件或邀请函时，请继续使用 InDesign。**我们无法在 DesignCraft 的 Data Merge 中选择地址列表，因此无法生成每位收件人的单独副本。"
     },
     "rev:designcraft:story:data-merge.b[1].t[0]": {
-      "h": "dac0d03a4abe",
-      "t": "如果您有单独的桌面应用，请先试用几个地址。它列出了 CSV 导入功能，但我们尚未验证它能否完成批量寄送。"
+      "h": "699983f561d9",
+      "t": "DesignCraft 单独的桌面应用列出了 CSV 导入功能，但我们还没有验证它能否完成一次邮件合并。"
     },
     "rev:designcraft:story:print-pdf.heading": {
       "h": "2304fc9fe75e",
       "t": "DesignCraft 能为印刷店制作 PDF 吗？"
     },
     "rev:designcraft:story:print-pdf.b[0].t[0]": {
-      "h": "227567725e3c",
-      "t": "**可以，但请先询问印刷厂接受哪种 PDF 标准。**即使选择了 Commercial Printing 预设，您仍需自行选择 PDF/X-1a 或 PDF/X-4。"
+      "h": "33eab6c21876",
+      "t": "**可以，但你必须自己选择 PDF/X-1a 或 PDF/X-4。** Commercial Printing 预设不会自动选定 PDF/X 标准。"
     },
     "rev:designcraft:story:print-pdf.b[1].t[0]": {
-      "h": "ee9528a05f19",
-      "t": "置入的 PDF 或使用 RGB 颜色的版面可能无法通过 PDF/X-4 检查。如果使用 PDF/X-1a，请先订购校样，尤其是有天空或其他平滑渐变时。"
+      "h": "46d16c132f37",
+      "t": "版式中放置的 PDF 或 RGB 颜色可能没通过 PDF/X-4 检查。PDF/X-1a 会自动转换 RGB，不过有用户反馈蓝色渐变出现了灰色或棕色条带。"
     },
     "rev:designcraft:qa[0][0]": {
       "h": "64a65ac7793f",
@@ -273,8 +273,8 @@
       "t": "DesignCraft 适合用于收费印刷项目吗？"
     },
     "rev:designcraft:qa[2][1]": {
-      "h": "1ccf1496d62a",
-      "t": "**DesignCraft 仍处于 pre-alpha 阶段。**请先从小型项目开始，并在承诺大批量印刷前检查印刷校样。"
+      "h": "50d02b6d8402",
+      "t": "**DesignCraft 仍处于 pre-alpha 阶段。** 16 次 IDML 交付中只有 5 次完整返回，RGB 颜色可能没通过 PDF/X-4 检查，PDF/X-1a 还有已反馈的渐变条带问题。"
     },
     "rev:designcraft:qa[2][2]": {
       "h": "f7b8528380d0",
@@ -285,8 +285,8 @@
       "t": "取消 InDesign 后，我可以在 DesignCraft 中打开旧版面吗？"
     },
     "rev:designcraft:qa[3][1]": {
-      "h": "4d2203cd20fd",
-      "t": "**取消前请保存 PDF 副本**，以便检查文本是否缺失或换行是否改变。独立导入工具无需安装 InDesign 即可读取 .indd 文件，但我们尚未尝试在此处提供的应用中打开这些文件。"
+      "h": "9059bda8f7ab",
+      "t": "**我们导入的每个 .indd 文件都丢失了文字**，DesignCraft 还会在无警告的情况下丢弃尾注。它的单独导入工具无需安装 InDesign 就能读取 .indd，不过我们还没有在你这里能拿到的版本中试过导入 .indd。"
     },
     "rev:designcraft:qa[3][2]": {
       "h": "6e8cc8039d9e",
@@ -309,8 +309,8 @@
       "t": "DesignCraft 能可靠地保存我的工作吗？"
     },
     "rev:designcraft:qa[5][1]": {
-      "h": "9c895db1d697",
-      "t": "**请手动保存，并在开始长期项目之前重新打开副本。**此处提供的应用会丢失未保存的修改；有用户报告说，一份长文档可以打开，却无法保存。"
+      "h": "02940ffc857e",
+      "t": "**在你这里能拿到的应用版本中，未保存的编辑会丢失**，还有一位用户反馈一份长文档能打开却无法保存。"
     },
     "rev:designcraft:qa[5][2]": {
       "h": "039cf9db6f6d",
@@ -413,8 +413,8 @@
       "t": "两款应用都可以逐一预览油墨，包括专色。"
     },
     "rev:designcraft:note:epub-books": {
-      "h": "8c3ae2c1a4f1",
-      "t": "两款应用都支持导出 EPUB。在 DesignCraft 中，我们将标题标记为 h1、启用 Split Document，并按导出标签拆分后，两章都出现在目录中。在 DesignCraft 中，固定版面页面会变成图片，因此请另外检查阅读顺序。"
+      "h": "71465deef666",
+      "t": "两个应用都能导出 EPUB。在 DesignCraft 中，我们把标题标为 h1、启用 Split Document 并按导出标签拆分后，两章都出现在了目录中。在 DesignCraft 里，固定页面会导出为图片，而不是活文本。"
     },
     "rev:designcraft:note:contents-indexes-and-multi-file-books": {
       "h": "047787fbad0d",
@@ -429,16 +429,16 @@
       "t": "DesignCraft 支持自己的脚本和 AI 助手。InDesign 插件和脚本无法在其中运行。"
     },
     "rev:designcraft:note:open-and-save-idml": {
-      "h": "03837a09836c",
-      "t": "两个应用都通过 IDML 交换版面。请另存一份尾注，因为 DesignCraft 导入时会将其丢弃。"
+      "h": "8e38faccae10",
+      "t": "两个应用都通过 IDML 交换版式，不过 DesignCraft 导入时会无警告地丢弃尾注。"
     },
     "rev:designcraft:note:text-that-flows-from-frame-to-frame": {
       "h": "f57cbb111a2b",
       "t": "两款应用都能在关联的页面中延续文本。在 DesignCraft 中手动关联页面，避免增加额外页面。"
     },
     "rev:designcraft:note:pdf-x-files-for-printers": {
-      "h": "e70ca7f9bdbe",
-      "t": "DesignCraft 可以标记 PDF/X-4 文件中的 RGB 颜色。下大批量订单前，请先检查打印样张上的渐变效果。"
+      "h": "8e73f9c8eaba",
+      "t": "DesignCraft 可以标记 PDF/X-4 文件中的 RGB 颜色，有用户反馈 PDF/X-1a 的蓝色渐变出现了条带。"
     },
     "orig:indesign:plans": {
       "h": "bc85f6774933",

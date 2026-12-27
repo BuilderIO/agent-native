@@ -45,8 +45,8 @@
       "t": "**화면을 연결해 프로토타입을 만들 수 없습니다.** 여기서 자동 레이아웃, 컴포넌트, 변수를 사용할 수 있지만 실시간 룸과 호스팅 라이브러리는 사용할 수 없습니다."
     },
     "rev:openpencil:takeaway": {
-      "h": "30ec72cf568c",
-      "t": "계정 없이 로컬 Figma 파일을 조금 수정하고 내보낼 때는 **OpenPencil을 선택하세요**. 파일을 다시 보내기 전에 Figma에서 문구를 확인하세요.\n\n프로토타입, 플러그인, 공유 라이브러리는 Figma를 사용하세요."
+      "h": "7c3fdfde82ec",
+      "t": "**계정 없이 로컬 Figma 파일에서 작은 편집과 내보내기를 하려면 OpenPencil을 선택하세요.** 다만 복잡한 디자인은 여전히 이동할 수 있습니다.\n\n프로토타입, 플러그인, 공유 라이브러리에는 Figma를 유지하세요."
     },
     "rev:openpencil:feedback": {
       "h": "8d80afced0d4",
@@ -77,8 +77,8 @@
       "t": "**고객이 흐름을 직접 클릭해 볼 수는 없어요.** 미리 보기에서는 토글과 메뉴가 반응하고 슬라이드를 발표할 수도 있지만, 전체 화면을 연결하려면 Figma나 FigCraft를 사용하세요."
     },
     "rev:openpencil:v.bad[1]": {
-      "h": "f0fe77ad58ae",
-      "t": "**최종 확인 전에 Figma에서 디자인을 점검하세요.** OpenPencil에서 다르게 보였던 파일이 Figma에서는 제대로 보이는 경우가 많았어요."
+      "h": "edc560eeea5c",
+      "t": "**저장된 파일이 멀쩡해도 OpenPencil 자체 뷰는 잘못 보일 수 있습니다.** 판단할 수 있었던 파일 11개 모두 OpenPencil 안에서는 다르게 보였고, 돌아간 사본 20개 중 19개는 Figma에서 일치했습니다."
     },
     "rev:openpencil:v.bad[2]": {
       "h": "fc3eb113b37c",
@@ -173,8 +173,8 @@
       "t": "파일을 가져올 때"
     },
     "rev:openpencil:compat.table.takeaway": {
-      "h": "8bbbd44a8061",
-      "t": "Save As를 사용하고, 복잡한 .fig 파일은 팀원에게 보내기 전에 Figma에서 다시 확인하세요."
+      "h": "fd66507ffbee",
+      "t": "**돌아온 사본 20개 중 19개가 Figma와 일치했습니다.** 다만 판단할 수 있었던 모든 디자인은 OpenPencil 자체에서는 다르게 보였습니다."
     },
     "rev:openpencil:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -189,8 +189,8 @@
       "t": "Figma에서 20개 중 19개 일치"
     },
     "rev:openpencil:compat.table.row[0].c[1]": {
-      "h": "c2e47da98fd2",
-      "t": "Figma는 사본 20개를 모두 깨끗하게 다시 열었고, **편집한 부분을 제외하고 19개가 일치했습니다**. 파일은 OpenPencil 자체에서는 종종 다르게 보이며, 큰 디자인은 Linux에서 시간 초과가 날 수 있습니다."
+      "h": "53dcbc3360cf",
+      "t": "Figma는 사본 20개를 모두 깨끗하게 다시 열었고, **편집 내용을 제외하고 19개가 일치했습니다.** 열 때 판단할 수 있었던 모든 디자인은 OpenPencil 자체에서 다르게 보였고, 한 파일은 Linux에서 시간 초과됐습니다."
     },
     "rev:openpencil:compat.table.row[1].c[0]": {
       "h": "5af8de185be2",
@@ -213,12 +213,12 @@
       "t": "Figma 파일에서 텍스트를 바꿀 수 있나요?"
     },
     "rev:openpencil:story:edit-a-figma-file.b[0].t[0]": {
-      "h": "f4ac1bb4b1d8",
-      "t": "**OpenPencil은 빠른 문구 수정에 잘 어울립니다.** 파일을 Figma로 되돌렸을 때 텍스트 편집이 그대로 편집 가능합니다."
+      "h": "5d3aa07b6f4c",
+      "t": "**OpenPencil은 빠른 문구 수정에 잘 맞습니다.** 수정한 모든 제목은 사본을 Figma로 다시 가져갔을 때도 편집 가능한 상태로 남았습니다."
     },
     "rev:openpencil:story:edit-a-figma-file.b[1].t[0]": {
-      "h": "4d1493af8f17",
-      "t": "파일이 OpenPencil에서는 다르게 보일 수 있으니 최종 레이아웃은 Figma에서 확인하세요. 아래 화면의 폰트 5개처럼 없는 폰트나 대체된 폰트는 줄 바꿈을 밀어낼 수 있습니다."
+      "h": "789857b12bcc",
+      "t": "파일은 OpenPencil에서 Figma와 다르게 보일 수 있으며, 누락되거나 대체된 글꼴 때문에 줄 바꿈이 달라질 수 있습니다."
     },
     "rev:openpencil:story:edit-a-figma-file.b[2].img[0].alt": {
       "h": "8def77b8f98f",
@@ -461,8 +461,8 @@
       "t": "Figma의 AI에는 크레딧 한도가 있습니다. OpenPencil은 AI 채팅을 제공한다고 안내하지만, 직접 사용해 보지는 않았습니다."
     },
     "rev:openpencil:note:own-ai": {
-      "h": "eba281177578",
-      "t": "OpenPencil은 본인의 유료 AI 계정이나 데스크톱 앱의 ChatGPT 요금제와 함께 사용할 수 있습니다. Figma는 AI 모델과 크레딧 한도를 안내하지만, 우리가 확인한 페이지에는 본인 AI 계정을 연결할 수 있는지 나와 있지 않습니다."
+      "h": "7ac86d30afe1",
+      "t": "OpenPencil은 본인의 유료 AI 계정이나 데스크톱 앱의 ChatGPT 플랜으로 작동합니다. 외부 AI 에이전트를 연결해 Figma 디자인을 편집할 수 있습니다. Figma 내장 AI에 본인 계정을 사용할 수 있는지는 확인하지 못했습니다."
     },
     "rev:openpencil:note:own-files": {
       "h": "ed4f5b1d82a2",
@@ -473,8 +473,8 @@
       "t": "OpenPencil은 로컬 Figma 파일을 바로 사용할 수 있습니다. 원본을 보관하려면 Save As를 사용하세요."
     },
     "rev:openpencil:note:save-figma": {
-      "h": "8addeb8e626b",
-      "t": "복잡한 디자인은 다시 보내기 전에 Figma에서 확인하세요."
+      "h": "c144b637cab1",
+      "t": "복잡한 디자인에서는 색상, 텍스트, 구성 요소 일부가 달라질 수 있습니다."
     },
     "rev:openpencil:note:components": {
       "h": "7ed32cc3e590",

@@ -41,8 +41,8 @@
       "t": "**Sobre el papel, Shotcut cubre casi todo lo que necesita para una edición sencilla:** subtítulos, ruedas de color, estabilización de tomas movidas, zooms animados y medidores de volumen.\n\n**Sus carencias se notan en proyectos más grandes.** No permite editar con varias cámaras, no puede aislar a una persona sin una pantalla verde y todavía no tiene curvas de color."
     },
     "rev:shotcut:takeaway": {
-      "h": "6f628593acd4",
-      "t": "**Elija Shotcut si hace sus propios vídeos de principio a fin.** Es una buena opción para tutoriales, vídeos a cámara, proyectos escolares y vídeos familiares.\n\nHaga primero un vídeo corto, vea la exportación completa y solo entonces cancele cualquier suscripción.\n\n**Siga con Premiere Pro si otras personas le envían proyectos**, si graba con varias cámaras o si sus títulos y gráficos vienen de After Effects.\n\n**Siga con Final Cut Pro si depende de su línea de tiempo magnética**, de su edición multicámara o de su búsqueda de material."
+      "h": "ba9e5ec25420",
+      "t": "**Elige Shotcut si haces tus propios vídeos de principio a fin.** Es una buena opción para tutoriales, cabezas parlantes, proyectos escolares y películas familiares.\n\n**Quédate con Premiere Pro si otras personas te envían proyectos**, si grabas con varias cámaras, o si tus títulos y gráficos proceden de After Effects.\n\n**Quédate con Final Cut Pro si dependes de su línea de tiempo magnética**, su multicámara o su búsqueda de metraje."
     },
     "rev:shotcut:feedback": {
       "h": "ea11937c59c3",
@@ -69,12 +69,12 @@
       "t": "**Puede bajar el volumen de la música cuando hay una voz.** Otra herramienta sugiere un nivel para cada pista. No hemos probado ninguna de las dos."
     },
     "rev:shotcut:v.bad[0]": {
-      "h": "c10ac176a6be",
-      "t": "**Sus proyectos de Premiere Pro no se abrirán.** Tampoco encontramos una forma de importar una línea de tiempo editable desde Premiere. Termine el trabajo que haya empezado en Premiere antes de cambiarse."
+      "h": "7570191ac221",
+      "t": "**Tus proyectos de Premiere Pro no se abrirán.** Tampoco encontramos ninguna forma de importar una línea de tiempo editable desde Premiere."
     },
     "rev:shotcut:v.bad[1]": {
-      "h": "b05f193de06f",
-      "t": "**Cierra tu proyecto antes de salir.** Shotcut se cerró cada vez que salimos con un proyecto abierto, aunque nuestro trabajo guardado estaba intacto. Otras personas informan de todo, desde bloqueos frecuentes hasta ningún problema, así que guarda a menudo."
+      "h": "d04e4ebbcf7e",
+      "t": "**Cierra tu proyecto antes de salir.** Shotcut se cerró todas las 14 veces que salimos con uno abierto, aunque nuestro trabajo guardado estaba intacto, y nunca en 11 intentos cuando lo cerramos primero. Otras personas informan de todo, desde congelaciones frecuentes hasta ningún problema en absoluto."
     },
     "rev:shotcut:v.bad[2]": {
       "h": "2b4b56e0d496",
@@ -169,8 +169,8 @@
       "t": "¿Puedo llevarme mis proyectos de Premiere Pro?"
     },
     "rev:shotcut:compat.body": {
-      "h": "8786a2198457",
-      "t": "**Guárdelo todo en una carpeta.** Un proyecto de Shotcut solo apunta a sus clips, no los contiene, así que si mueve únicamente el proyecto, el material de vídeo se queda atrás."
+      "h": "e28078bf4b1c",
+      "t": "**Un proyecto de Shotcut no contiene tu metraje.** Solo apunta a tus clips, así que mover solo el proyecto los deja atrás."
     },
     "rev:shotcut:compat.evidence": {
       "h": "4c5aaa3915f7",
@@ -181,8 +181,8 @@
       "t": "Qué se lleva"
     },
     "rev:shotcut:compat.table.takeaway": {
-      "h": "78c62b0a1408",
-      "t": "Antes de dejar Premiere, exporte una película de alta calidad de cada proyecto y guarde el material original junto a ella."
+      "h": "4d0fe2c2592b",
+      "t": "**Tu metraje y tus vídeos terminados vienen contigo, pero tus ediciones no.** Ninguno de los proyectos ni líneas de tiempo que probamos se abrió como una edición."
     },
     "rev:shotcut:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -197,24 +197,24 @@
       "t": "No compatible con Linux"
     },
     "rev:shotcut:compat.table.row[0].c[1]": {
-      "h": "e10366f1afff",
-      "t": "Shotcut no tiene forma de importarlos. Termina los proyectos que has empezado antes de cambiar."
+      "h": "e833d8d96bd6",
+      "t": "Shotcut no tiene ninguna forma de importarlos, y ninguno de los tres proyectos de muestra que probamos se abrió."
     },
     "rev:shotcut:compat.table.row[1].c[0]": {
       "h": "e348a0880736",
       "t": "Ninguno se abrió como una edición"
     },
     "rev:shotcut:compat.table.row[1].c[1]": {
-      "h": "6775c13f553c",
-      "t": "Tus cortes no se trasladarán. La importación de EDL y OpenTimelineIO está prevista. Por ahora, **planifica llevar solo tu material y tus vídeos terminados**."
+      "h": "3f3d49b030de",
+      "t": "Ninguno de los nuestros se abrió como una edición cuando probamos uno de cada tipo. La importación de EDL y OpenTimelineIO está prevista, así que por ahora **solo el metraje y los vídeos terminados se trasladan**."
     },
     "rev:shotcut:compat.table.row[2].c[0]": {
       "h": "9f47a18ae11e",
       "t": "Limitaciones indicadas por sus creadores"
     },
     "rev:shotcut:compat.table.row[2].c[1]": {
-      "h": "fbfdcbd49623",
-      "t": "Premiere debería poder leerlo, con limitaciones. Incluye una pista de vídeo y **normalmente omite los títulos, los efectos, el color y los cambios de velocidad**. No hemos probado ninguno en Premiere, así que compárelo con un vídeo de referencia."
+      "h": "dc7132f6f40c",
+      "t": "Premiere debería poder leerlo, con limitaciones. Abarca una pista de vídeo y **normalmente deja fuera títulos, efectos, color y cambios de velocidad**. No hemos probado ninguno en Premiere."
     },
     "rev:shotcut:story:sound.heading": {
       "h": "b1e3c282c9d2",
@@ -289,20 +289,20 @@
       "t": "¿Puede confiar en Shotcut para un proyecto largo?"
     },
     "rev:shotcut:story:can-you-trust-shotcut-with-a-long-project.b[0].t[0]": {
-      "h": "eefa69b45b37",
-      "t": "**Pruebe primero con un proyecto corto.** No hemos editado a mano un largometraje completo en Shotcut, y un crítico informó de tirones al reproducir un clip con texto o efectos."
+      "h": "2e5af58b088d",
+      "t": "**No podemos dar fe de uno.** No hemos editado una película completa a mano en Shotcut, y un crítico informó de tirones al reproducir un clip con texto o un efecto."
     },
     "rev:shotcut:story:can-you-trust-shotcut-with-a-long-project.b[1].t[0]": {
-      "h": "d3b959f279da",
-      "t": "**Guarde a menudo y cambie Backup a Hourly en los ajustes.** Shotcut solo conserva una copia anterior aproximadamente una vez al día, y solo cuando guarda."
+      "h": "c46b45152b08",
+      "t": "**Cambia Backup a Hourly en los ajustes.** Por defecto, Shotcut solo conserva una copia antigua aproximadamente una vez al día, y solo cuando guardas."
     },
     "rev:shotcut:story:can-you-trust-shotcut-with-a-long-project.b[2].t[0]": {
       "h": "8d5bfe49bc94",
       "t": "También guarda una copia de recuperación mientras trabaja y la ofrece al volver a abrir un proyecto tras un fallo. No probamos si podía recuperar una edición larga."
     },
     "rev:shotcut:story:can-you-trust-shotcut-with-a-long-project.b[3].t[0]": {
-      "h": "986ec0077916",
-      "t": "**Cierre el proyecto antes de salir**, porque Shotcut se cerró inesperadamente cada vez que salimos con un proyecto abierto. El trabajo guardado estaba intacto, pero guarde también una copia aparte del proyecto y de sus vídeos."
+      "h": "9c5693267867",
+      "t": "**Cierra tu proyecto antes de salir**, porque Shotcut se cerró cada vez que salimos con uno abierto. Nuestro trabajo guardado estaba intacto."
     },
     "rev:shotcut:story:vertical.heading": {
       "h": "bcf23f08bd5a",
@@ -329,8 +329,8 @@
       "t": "**La versión apaisada se conserva tal como estaba.** Desactive Reframe y también podrá exportarla."
     },
     "rev:shotcut:story:vertical.b[3].t[0]": {
-      "h": "dbe196bdf771",
-      "t": "**Shotcut no encontrará el sujeto por usted.** Revise cada toma o haga que el encuadre siga algo que haya seguido. El tamaño del encuadre se mantiene igual durante todo el vídeo."
+      "h": "9d26bcea6e15",
+      "t": "**Shotcut no encontrará el sujeto por ti.** Colocas el encuadre tú mismo, o haces que siga algo que hayas rastreado. El encuadre mantiene un tamaño para todo el vídeo."
     },
     "rev:shotcut:story:vertical.b[4].t[0]": {
       "h": "6a4d987dd21e",
@@ -445,8 +445,8 @@
       "t": "¿Puede Shotcut añadir subtítulos automáticamente?"
     },
     "rev:shotcut:qa[0][1]": {
-      "h": "4489dde43000",
-      "t": "**Sí.** Abra Subtitles en la línea de tiempo y elija Speech to Text. Allí también puede obtener el modelo de voz que necesita. No lo hemos probado.\n\nRevise las palabras y la sincronización antes de exportar. También puede importar un archivo de subtítulos que ya tenga."
+      "h": "6f27aee8beec",
+      "t": "**Sí.** Abre Subtitles en la línea de tiempo y elige Speech to Text, donde también puedes obtener el modelo de voz que necesita. No lo hemos probado.\n\nTambién puedes traer un archivo de subtítulos que ya tengas."
     },
     "rev:shotcut:qa[0][2]": {
       "h": "c119e77abbfc",
@@ -493,8 +493,8 @@
       "t": "¿Shotcut es un buen sustituto de Final Cut Pro?"
     },
     "rev:shotcut:qa[4][1]": {
-      "h": "d16583e7a6cb",
-      "t": "**Sí, para vídeos sencillos**, y también funciona en Windows y Linux. Perdería la línea de tiempo magnética, la edición multicámara, la búsqueda en el metraje por su contenido y la opción de recortar a una persona sin una pantalla verde.\n\nFinal Cut Pro también puede adaptar por sí solo un plano apaisado al formato de un teléfono. En nuestro Mac, las exportaciones tardaron unas cuatro veces más en Shotcut.\n\nEl único archivo XML de Final Cut Pro que probamos no se abrió como montaje, así que conserve el proyecto original."
+      "h": "73a9dd1fd3b0",
+      "t": "**Para vídeos sencillos, sí**, y también se ejecuta en Windows y Linux. Perderías la línea de tiempo magnética, la multicámara, buscar tu metraje por lo que aparece en él y recortar a una persona sin pantalla verde.\n\nFinal Cut Pro también puede reencuadrar una toma ancha para un teléfono por sí solo. Una película de cinco minutos tardó unas cuatro veces más en exportarse en Shotcut en nuestro Mac.\n\nEl único archivo XML de Final Cut Pro que probamos no se abrió como una edición."
     },
     "rev:shotcut:qa[4][2]": {
       "h": "c22c6c95fb7f",
@@ -620,22 +620,6 @@
       "h": "19a208e5c570",
       "t": "CC BY-SA 3.0 IGO"
     },
-    "gr:reviews/shotcut:Premiere Pro:Development.s": {
-      "h": "dc3402f52085",
-      "t": "Confirmamos actualizaciones de Premiere Pro en cinco meses: enero, abril, junio, septiembre y noviembre de 2026. No encontramos fechas de lanzamiento para los otros siete."
-    },
-    "gr:reviews/shotcut:Premiere Pro:Development.st": {
-      "h": "5f1009f86533",
-      "t": "No hay registros públicos"
-    },
-    "gr:reviews/shotcut:Premiere Pro:Performance.s": {
-      "h": "83a8b7a185cb",
-      "t": "Premiere Pro 27.0.1 no se inició después de que le denegáramos el acceso a las carpetas Documents, Desktop y Downloads. En una prueba anterior cronometramos solo dos pasos pequeños, y una calificación necesita tres tareas compartidas."
-    },
-    "gr:reviews/shotcut:Premiere Pro:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "Sin calificar"
-    },
     "gr:reviews/shotcut:Shotcut:Performance.s": {
       "h": "cb8df975949b",
       "t": "Evaluamos la velocidad de Shotcut en nuestra [comparativa con CapCut](/apps/alternatives/capcut/#performance)."
@@ -707,6 +691,10 @@
     "rev:shotcut:slides[1].credit[1]": {
       "h": "ccb21f20e016",
       "t": "Kevin MacLeod"
+    },
+    "rev:shotcut:perf": {
+      "h": "9812225ab8f5",
+      "t": "Medimos los cuatro editores en el mismo Mac y con los mismos clips el 27 de diciembre de 2026. Modelos de IA que no vieron los tiempos comprobaron dónde terminaba cada paso. La cuarta ronda de Premiere Pro se detuvo después del último paso cronometrado y conservamos sus tiempos. Premiere Pro hizo cinco rondas y los otros tres editores, tres cada uno. La nota usa el tiempo mediano. Premiere Pro abrió el proyecto en unos 1.5 segundos en dos rondas y en unos 6 segundos en las otras tres. Solo con sus tres primeras rondas, obtendría una C (62.0). El icono «Progress Dashboard» de Premiere Pro cambia por segunda vez unos cinco segundos después de abrirse el proyecto. No contamos ese segundo cambio. Con él, Premiere Pro obtendría D (38.1). Los tiempos de Kdenlive para abrir e importar incluyen pequeños mensajes propios que desaparecen cuando todo está cargado. Sin ellos, Kdenlive obtendría D (30.1)."
     }
   }
 }

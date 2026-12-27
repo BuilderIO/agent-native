@@ -232,7 +232,7 @@ export const chatgptAlternatives: AlternativesGuide = {
           },
           {
             q: "Can Jan search the web for you?",
-            a: "**Not reliably with the starter model.** Jan’s guide says built-in web search is on by default and uses a free service that needs no key, with a model that can use tools. On a 16 GB Mac, the starter model ran out of room instead of answering. If that happens, turn search off from the chat toolbar and check facts yourself.",
+            a: "**Not reliably with the starter model.** Jan’s guide says built-in web search is on by default and uses a free service that needs no key, with a model that can use tools. On a 16 GB Mac, the starter model ran out of room instead of answering; turning search off from the chat toolbar stops that.",
             sources: [
               [
                 "Jan’s web search guide",

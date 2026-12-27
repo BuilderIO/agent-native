@@ -85,8 +85,8 @@
       "t": "**Si vous connaissez Painter, les idées se transposent.** Vous travaillez avec calques et masques, et un générateur peut ajouter de l’usure le long des bords d’un modèle."
     },
     "alt:substance-3d-painter:app:texturecraft.bad": {
-      "h": "d2d7dcdd66b3",
-      "t": "**C’est une version précoce.** Ses créateurs l’appellent alpha et disent que le format du projet peut changer. Gardez une copie séparée de vos textures finies."
+      "h": "c5d0bdc3f79a",
+      "t": "**C’est une version précoce.** Ses éditeurs la qualifient d’alpha et précisent que le format de projet peut changer, donc les projets enregistrés ne sont pas garantis rester lisibles."
     },
     "alt:substance-3d-painter:app:texturecraft.slides[0].alt": {
       "h": "41cca8e36994",
@@ -117,8 +117,8 @@
       "t": "**Essayez File > New Project si un fichier OBJ ne s'ouvre pas directement.** Cela a fonctionné lorsque l'ouverture directe d'un modèle a échoué."
     },
     "alt:substance-3d-painter:app:texturecraft.rev.bad[1]": {
-      "h": "a9855e976d14",
-      "t": "**Prévoyez de la place pour les fichiers volumineux.** Un utilisateur a indiqué qu’un projet TextureCraft avec quatre grandes tuiles de texture et quelques calques dépassait 1 GB."
+      "h": "3f9400890478",
+      "t": "**Les fichiers de projet peuvent dépasser 1 GB.** Un utilisateur a signalé qu’un projet TextureCraft avec quatre grandes tuiles de texture et quelques calques dépassait 1 GB."
     },
     "alt:substance-3d-painter:app:texturecraft.rev.q[0].text": {
       "h": "f413b47801d5",
@@ -317,8 +317,8 @@
       "t": "Puis-je continuer à travailler sur mes projets Painter ?"
     },
     "alt:substance-3d-painter:compat.body": {
-      "h": "1c92a9ebdb54",
-      "t": "**Continuez à exporter des textures au fur et à mesure** avec TextureCraft, et gardez une copie séparée du travail fini pendant que son format peut encore changer. Gardez le SPP et une copie de Painter."
+      "h": "db862d159d3f",
+      "t": "**Le format de projet propre de TextureCraft n’est pas encore final.** Ses éditeurs le qualifient d’alpha, et aucun de ces remplaçants ne peut ouvrir un projet SPP."
     },
     "alt:substance-3d-painter:compat.evidence": {
       "h": "4ff818425c5c",
@@ -441,8 +441,8 @@
       "t": "**TextureCraft liste la plupart des outils quotidiens d’un peintre.** ArmorPaint a les bases, des masques à la cuisson et aux exports de jeu. Material Maker vous permet de construire un motif répétitif et de peindre avec lui dans la même application."
     },
     "cmp:substance-3d-painter:takeaway": {
-      "h": "692fc5480a5d",
-      "t": "**Gardez Substance 3D Painter si vous partagez des projets avec une équipe** ou si vous devez terminer d’anciens projets. Aucune de ces solutions n’a ouvert nos projets SPP.\n\n**Essayez TextureCraft pour retrouver des calques et des masques familiers** sur de nouveaux objets, si vous pouvez accepter une version encore jeune. Gardez des copies de votre travail, car son format de fichier peut encore changer.\n\n**Pensez à ArmorPaint si vous préférez payer une seule fois** pour une application dont la version dépasse 1.0, ou **choisissez Material Maker** si vous aimez créer des matériaux et ne peignez qu’occasionnellement."
+      "h": "d368c6e7f45c",
+      "t": "**Restez avec Substance 3D Painter si vous partagez des projets avec une équipe** ou si vous avez d’anciens projets à terminer. Aucun de ces remplaçants n’a ouvert nos projets SPP.\n\n**Essayez TextureCraft pour des calques et des masques familiers** sur de nouveaux accessoires si vous pouvez vivre avec une version précoce. Son format de projet est encore en alpha et peut changer.\n\n**Regardez ArmorPaint si vous préférez payer une seule fois** pour une application au-delà de la 1.0, ou **choisissez Material Maker** si vous aimez construire des matériaux et ne peignez que parfois."
     },
     "cmp:substance-3d-painter:method": {
       "h": "a5c11e40902c",
@@ -533,8 +533,8 @@
       "t": "TextureCraft prend-il en charge la pression du stylet ?"
     },
     "cmp:substance-3d-painter:qa[0][1]": {
-      "h": "bb3bf5da295e",
-      "t": "**Sur les applications de bureau Mac et Linux, mais pas dans les navigateurs de bureau**, selon les notes de version et le guide de TextureCraft. Nous n’avons pas essayé de stylet ; testez le vôtre d’abord si la pression est importante pour vous."
+      "h": "d62009d8fb8c",
+      "t": "**Sur les applications de bureau Mac et Linux, pas dans les navigateurs de bureau**, selon les notes de version et le guide de TextureCraft. Nous n’avons pas testé de tablette graphique."
     },
     "cmp:substance-3d-painter:qa[0][2]": {
       "h": "24da7b2577c3",
@@ -569,8 +569,8 @@
       "t": "Comment envoyer un modèle peint à quelqu’un sans TextureCraft ?"
     },
     "cmp:substance-3d-painter:qa[3][1]": {
-      "h": "b21a2e16e646",
-      "t": "**Exportez un fichier GLB**, qui regroupe le modèle et ses textures, puis vérifiez-le dans le visualiseur qu’ils utiliseront."
+      "h": "7b778a201f10",
+      "t": "**Exportez un fichier GLB**, qui regroupe le modèle et ses textures ensemble."
     },
     "cmp:substance-3d-painter:qa[3][2]": {
       "h": "51e4acb14b28",
@@ -593,8 +593,8 @@
       "t": "Aura-t-il le bon aspect dans mon jeu ?"
     },
     "cmp:substance-3d-painter:qa[5][1]": {
-      "h": "9c6768149b9c",
-      "t": "**Vérifiez les réglages de texture avant d’accuser la peinture.** Les moteurs rangent la brillance et le métal dans des canaux de couleur différents. Un mauvais choix peut transformer tout un objet en chrome.\n\nTextureCraft et Material Maker indiquent proposer des exports pour Unreal, Unity et Godot, et ArmorPaint pour Unreal et Unity. Vérifiez le résultat dans votre moteur avant de texturer le reste."
+      "h": "61c737b90ccf",
+      "t": "**Les préréglages d’export correspondent au conditionnement des canaux de chaque moteur.** Les moteurs conditionnent le brillant et le métal dans différents canaux de couleur, donc un mauvais préréglage peut transformer un accessoire en chrome.\n\nTextureCraft et Material Maker listent des exports pour Unreal, Unity et Godot, et ArmorPaint pour Unreal et Unity, même si nous ne les avons pas testés dans un moteur de jeu."
     },
     "cmp:substance-3d-painter:qa[5][2]": {
       "h": "65ef2dabf683",

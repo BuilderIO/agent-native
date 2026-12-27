@@ -5,8 +5,8 @@
       "t": "Escribe “llama al enmarcador martes sí, martes no” y Todoist lo convierte en una tarea periódica. ¿Puede Super Productivity ayudarte a **encajar esa llamada en un día ajetreado**, o prefieres compartir el proyecto con alguien en Vikunja?"
     },
     "alt:todoist:overview": {
-      "h": "02b29441f725",
-      "t": "Super Productivity añade un temporizador y un plan para cada día, y guarda tus tareas en tus propios dispositivos. Vikunja permite compartir proyectos con otras personas.\n\nAmbas ofrecen herramientas para importar desde Todoist, aunque no hemos trasladado ninguna cuenta real. Comprueba las fechas, las repeticiones y las etiquetas después de importar."
+      "h": "97bf149e0019",
+      "t": "Super Productivity añade un temporizador y un plan para cada día, y conserva tus tareas en tus propios dispositivos. Vikunja es compatible con proyectos compartidos con otras personas.\n\nAmbas ofrecen importadores de Todoist, aunque no hemos trasladado una cuenta real, y nuestra pequeña comprobación CSV de Vikunja eliminó una fecha repetida sin avisar."
     },
     "alt:todoist:orig.intro": {
       "h": "4f0866e2d21c",
@@ -317,16 +317,16 @@
       "t": "¿Puedo traer mis proyectos y tareas de Todoist?"
     },
     "alt:todoist:compat.body": {
-      "h": "8eceeada0311",
-      "t": "**Mueve primero un proyecto y compáralo con el original.** Ninguna de las dos aplicaciones se probó con una cuenta real de Todoist.\n\nUna importación CSV en Vikunja puede eliminar tanto la fecha como la repetición de una tarea con vencimiento «every Friday» sin avisar."
+      "h": "726027aa0bb1",
+      "t": "**Ninguna de las dos aplicaciones se probó con una cuenta real de Todoist.**\n\nEn nuestra comprobación CSV de dos filas, Vikunja eliminó tanto la fecha como la repetición de una tarea con vencimiento “every Friday” sin avisar."
     },
     "alt:todoist:compat.evidence": {
       "h": "9b0137d3a04b",
       "t": "Guía de importación y exportación de Vikunja"
     },
     "alt:todoist:compat.table.takeaway": {
-      "h": "a04759c91e44",
-      "t": "Importa y luego **comprueba las fechas, las repeticiones y las etiquetas antes de fiarte de la lista**."
+      "h": "dc0dde452321",
+      "t": "**Ningún importador se probó con una cuenta real de Todoist**, y una importación CSV de Vikunja puede eliminar fechas repetidas sin avisar."
     },
     "alt:todoist:compat.table.col[0]": {
       "h": "7bb0ccfb7d7b",

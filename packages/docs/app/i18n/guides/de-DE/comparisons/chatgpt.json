@@ -238,7 +238,7 @@
     },
     "alt:chatgpt:app:jan.rev.good[0]": {
       "h": "ab8dd2a8d6a2",
-      "t": "**Es öffnet sich und arbeitet.** Sein eigenes 2.8 GB großes Modell lädt herunter, und Antworten kommen ohne Server, Konto oder Schlüssel."
+      "t": "**Es startet und funktioniert.** Jan lädt sein eigenes 2,8 GB großes Modell herunter, und Sie erhalten Antworten ohne Server, Konto oder Schlüssel."
     },
     "alt:chatgpt:app:jan.rev.good[1]": {
       "h": "40b3d71a9e44",
@@ -277,8 +277,8 @@
       "t": "Kann Jan für Sie im Web suchen?"
     },
     "alt:chatgpt:app:jan.rev.qa[1].a": {
-      "h": "e9cf50cbafa9",
-      "t": "**Nicht zuverlässig mit dem Startermodell.** Jans Guide sagt, die eingebaute Websuche sei standardmäßig eingeschaltet und verwende einen kostenlosen Dienst, der keinen Schlüssel braucht, mit einem Modell, das Werkzeuge verwenden kann. Auf einem 16 GB Mac ging dem Startermodell der Platz aus, statt zu antworten. Passiert das, schalten Sie die Suche in der Chat-Symbolleiste aus und prüfen Sie Fakten selbst."
+      "h": "f2175d3828cb",
+      "t": "**Nicht zuverlässig mit dem Starter-Modell.** Die Anleitung von Jan sagt, die eingebaute Websuche sei standardmäßig an und nutze einen kostenlosen Dienst, der keinen Schlüssel braucht, mit einem Modell, das Werkzeuge nutzen kann. Auf einem 16 GB Mac ging dem Starter-Modell der Platz aus, statt zu antworten; die Suche über die Chat-Symbolleiste auszuschalten stoppt das."
     },
     "alt:chatgpt:app:jan.rev.qa[1].sources[0]": {
       "h": "ac32132d9752",
@@ -469,8 +469,8 @@
       "t": "**Wechseln Sie zu Open WebUI**, wenn Sie die meisten Alltagswerkzeuge von ChatGPT auf einem Server möchten, den Sie betreiben, einschließlich Stimme, Gedächtnis über Chats hinweg und Prompts nach Zeitplan, oder Chat für eine Familie oder ein Team. \n\n**Wechseln Sie zu Jan**, wenn Sie eine App herunterladen und mit einem Modell auf Ihrem eigenen Computer chatten möchten, ohne einen Server zu betreiben. Chats mit seinem eigenen Modell bleiben auf Ihrem Computer, aber dieses Modell ist klein, prüfen Sie also die Fakten, die es Ihnen gibt.\n\n**Bleiben Sie bei ChatGPT**, wenn Sie ein einsatzbereites Modell möchten oder auf Bilderstellung, Live-Video oder eine Telefon-App angewiesen sind.\n\nSie können ChatGPT auch für eingebaute Werkzeuge verwenden und Open WebUI oder Jan mit einem lokalen Modell für Chats betreiben, die Sie auf Ihrem Computer behalten möchten."
     },
     "cmp:chatgpt:method": {
-      "h": "d87cb461c72f",
-      "t": "Wir haben Funktionen und Einschränkungen anhand der Dokumentation von OpenAI, Open WebUI, Jan und Google geprüft. Die Funktionstabelle bezieht sich auf die vollständige Version von Open WebUI und die stabile Jan-Desktop-App. Außerdem haben wir Jan 0.8.8 mit dem eigenen Modell auf einem Mac mini mit 16 GB Arbeitsspeicher ausprobiert.\n\nNutzer-Feedback. Die Quellen zu jeder App sind bei den jeweiligen Berichten aufgeführt. Ein positiver Bericht zählt einen Punkt, ein gemischter einen halben.\n\nBei der Entwicklung zählen die Monate mit einer datierten Veröffentlichung der App. Wir konnten nicht bestätigen, in welchen Monaten Google Gemini-Updates für alle veröffentlicht hat.\n\nBilder. Die ChatGPT-Bilder stammen von OpenAI und von der App-Store-Seite. Beide Jan-Bilder haben wir selbst aufgenommen.\n\nOpenAI entwickelt ChatGPT und das GPT-Modell, mit dem diese Anleitung bearbeitet wurde. Anthropic’s Claude hat den Entwurf erstellt. Zwei weitere konkurrierende Assistenten, Google’s Gemini und Meta’s Muse, haben beim Sortieren der Nutzerberichte geholfen."
+      "h": "4259e516f203",
+      "t": "Wir prüften Funktionen und Grenzen in der Dokumentation von OpenAI, Open WebUI, Jan und Google. Die Funktionstabelle deckt die Vollversion von Open WebUI und die stabile Jan-Desktop-App ab. Wir probierten außerdem Jan 0.8.8 mit seinem eigenen Modell auf einem Mac mini mit 16 GB Arbeitsspeicher.\n\nNutzerfeedback. Die Quellen jeder App sind bei ihren Berichten aufgeführt. Ein positiver Bericht gibt einen Punkt und ein gemischter einen halben.\n\nEntwicklung zählt Monate mit einer datierten Veröffentlichung der App. Die Veröffentlichungsnotizen und Workspace-Ankündigungen von Google zeigen Updates der Gemini-Web-App in allen 12 Monaten.\n\nBilder. Die Bilder von ChatGPT stammen von OpenAI selbst, von seiner App Store-Seite. Beide Jan-Bilder stammen von uns.\n\nOpenAI erstellt ChatGPT und das GPT-Modell, das diesen Leitfaden redigiert hat. Claude von Anthropic hat ihn entworfen, und zwei konkurrierende Assistenten, Gemini von Google und Muse von Meta, halfen, Nutzerberichte zu sortieren."
     },
     "cmp:chatgpt:row:web-search.note": {
       "h": "e8807c43fc7b",
@@ -716,14 +716,6 @@
       "h": "51e3a01219f2",
       "t": "Nicht getestet"
     },
-    "gr:alternatives/chatgpt:Gemini:Development.s": {
-      "h": "81694126b5e3",
-      "t": "Wir konnten nicht bestätigen, in welchen Monaten Google Gemini-Updates für alle veröffentlicht hat."
-    },
-    "gr:alternatives/chatgpt:Gemini:Development.st": {
-      "h": "5f1009f86533",
-      "t": "Keine öffentlichen Angaben"
-    },
     "gr:alternatives/chatgpt:Gemini:Performance.s": {
       "h": "c8f8fea7ec23",
       "t": "Gemini-Antworten kommen von KI-Modellen auf den Servern von Google. Eine Zeitmessung würde daher die Geschwindigkeit dieser Server messen, nicht die der App."
@@ -755,6 +747,46 @@
     "gr:alternatives/chatgpt:Jan:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "Zu wenige Berichte"
+    },
+    "orig:chatgpt:perf.summary": {
+      "h": "8e3ccacf37b7",
+      "t": "Die Geschwindigkeit misst, wie schnell du die App nutzen kannst. Sie misst nicht, wie schnell KI-Antworten eintreffen. Wir haben gemessen, wie lange es dauert, die App zum Tippen zu öffnen, einen langen gespeicherten Chat zu öffnen und zu einem anderen langen Chat zu wechseln. Wir haben dieselben synthetischen Konversationen auf einem Mac verwendet und die mittlere Zeit von drei Durchgängen genommen. Open WebUIs lokaler Server lief bereits, als wir Chrome gestartet haben. Mit Serverstart lag seine mediane Startzeit bei 5,51 Sekunden."
+    },
+    "orig:chatgpt:perf.scope": {
+      "h": "d63962c323e7",
+      "t": "Median von drei Durchgängen pro Aufgabe · Mac · 27. Dezember 2026"
+    },
+    "orig:chatgpt:perf.method": {
+      "h": "9b612fa1c468",
+      "t": "Auf einem M4 Mac mit macOS 27.2.1 haben wir Open WebUI 0.14.3 in Chrome 161 und Jan 0.8.8 auf dem Desktop abwechselnd verwendet, beginnend mit Open WebUI. Wir haben vom Start bis zur Eingabe eines Zeichens im Composer gemessen. Aus einer Bibliothek mit 2.000 Chats haben wir einen Chat mit 600 Nachrichten und 300 Tabellen geöffnet und dann zu einem anderen mit 300 Codeblöcken und einer Tabelle mit 512 Zeilen gewechselt. Bei jedem Chat haben wir gestoppt, als seine letzte Zeile erschien."
+    },
+    "orig:chatgpt:perf.limits": {
+      "h": "f48f5925702a",
+      "t": "Open WebUIs separater Start mit gestopptem Server dauerte 5,4 bis 6,6 Sekunden. Er fließt nicht in die Bewertung ein. ChatGPT und Gemini haben wir nicht gemessen."
+    },
+    "orig:chatgpt:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "So haben wir gemessen, alle Durchläufe"
+    },
+    "cmp:chatgpt:trial.scope": {
+      "h": "d63962c323e7",
+      "t": "Median von drei Durchgängen pro Aufgabe · Mac · 27. Dezember 2026"
+    },
+    "cmp:chatgpt:trial.summary": {
+      "h": "8e3ccacf37b7",
+      "t": "Die Geschwindigkeit misst, wie schnell du die App nutzen kannst. Sie misst nicht, wie schnell KI-Antworten eintreffen. Wir haben gemessen, wie lange es dauert, die App zum Tippen zu öffnen, einen langen gespeicherten Chat zu öffnen und zu einem anderen langen Chat zu wechseln. Wir haben dieselben synthetischen Konversationen auf einem Mac verwendet und die mittlere Zeit von drei Durchgängen genommen. Open WebUIs lokaler Server lief bereits, als wir Chrome gestartet haben. Mit Serverstart lag seine mediane Startzeit bei 5,51 Sekunden."
+    },
+    "cmp:chatgpt:trial.method": {
+      "h": "14c63b2449e2",
+      "t": "Auf einem M4 Mac mit macOS 27.2.1 haben wir Open WebUI 0.14.3 in Chrome 161 und Jan 0.8.8 auf dem Desktop abwechselnd verwendet, beginnend mit Open WebUI. Wir haben vom Start bis zur Eingabe eines Zeichens im Composer gemessen. Aus einer Bibliothek mit 2.000 Chats haben wir einen Chat mit 600 Nachrichten und 300 Tabellen geöffnet und dann zu einem anderen mit 300 Codeblöcken und einer Tabelle mit 512 Zeilen gewechselt. Bei jedem Chat haben wir gestoppt, als seine letzte Zeile erschien. Open WebUIs separater Start mit gestopptem Server dauerte 5,4 bis 6,6 Sekunden. Er fließt nicht in die Bewertung ein. ChatGPT und Gemini haben wir nicht gemessen."
+    },
+    "cmp:chatgpt:trial.gn[Open WebUI]": {
+      "h": "63589b14e41c",
+      "t": "Der lokale Server lief bereits. Diese Zeiten messen die Oberfläche, nicht KI-Antworten."
+    },
+    "cmp:chatgpt:trial.gn[Jan]": {
+      "h": "825570c0d09d",
+      "t": "Wir haben gemessen, wie lange die Desktop-App zum Starten und zum Öffnen gespeicherter Chats braucht. KI-Antworten haben wir nicht gemessen."
     }
   }
 }

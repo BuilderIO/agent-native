@@ -41,8 +41,8 @@
       "t": "**Sur le papier, Shotcut couvre la plupart des besoins d’un montage simple :** sous-titres, roues chromatiques, stabilisation des plans tremblants, zooms animés et indicateurs de niveau sonore.\n\n**Ses limites se font sentir sur les projets plus importants.** Il ne propose pas de montage multicaméra, ne peut pas détourer une personne sans fond vert et n’a pas encore de courbes colorimétriques."
     },
     "rev:shotcut:takeaway": {
-      "h": "6f628593acd4",
-      "t": "**Choisissez Shotcut si vous réalisez vos vidéos vous-même, de bout en bout.** Il convient bien aux tutoriels, aux vidéos face caméra, aux projets scolaires et aux films de famille.\n\nRéalisez une courte vidéo avec Shotcut, regardez l’export en entier, puis résiliez seulement après.\n\n**Gardez Premiere Pro si d’autres personnes vous envoient des projets**, si vous filmez avec plusieurs caméras ou si vos titres et graphiques viennent d’After Effects.\n\n**Gardez Final Cut Pro si vous comptez sur sa timeline magnétique**, son montage multicaméra ou sa recherche dans les séquences."
+      "h": "ba9e5ec25420",
+      "t": "**Choisissez Shotcut si vous réalisez vos propres vidéos du début à la fin.** C’est un bon choix pour les tutoriels, les têtes parlantes, les projets scolaires et les films de famille.\n\n**Restez avec Premiere Pro si d’autres personnes vous envoient des projets**, si vous filmez avec plusieurs caméras, ou si vos titres et graphismes viennent d’After Effects.\n\n**Restez avec Final Cut Pro si vous comptez sur sa timeline magnétique**, son multicaméra ou sa recherche d’images."
     },
     "rev:shotcut:feedback": {
       "h": "ea11937c59c3",
@@ -69,12 +69,12 @@
       "t": "**Il peut baisser le volume de la musique sous une voix.** Un autre outil suggère un niveau pour chaque piste. Nous n’avons essayé ni l’un ni l’autre."
     },
     "rev:shotcut:v.bad[0]": {
-      "h": "c10ac176a6be",
-      "t": "**Vos projets Premiere Pro ne s’ouvriront pas.** Nous n’avons pas non plus trouvé de moyen d’importer une timeline modifiable depuis Premiere. Terminez le travail commencé dans Premiere avant de changer de logiciel."
+      "h": "7570191ac221",
+      "t": "**Vos projets Premiere Pro ne s’ouvriront pas.** Nous n’avons trouvé aucun moyen d’importer non plus une timeline modifiable depuis Premiere."
     },
     "rev:shotcut:v.bad[1]": {
-      "h": "b05f193de06f",
-      "t": "**Fermez votre projet avant de quitter.** Shotcut a planté à chaque fois que nous quittions avec un projet ouvert, même si notre travail enregistré était intact. D'autres personnes signalent tout, de gels fréquents à aucun problème, alors enregistrez souvent."
+      "h": "d04e4ebbcf7e",
+      "t": "**Fermez votre projet avant de quitter.** Shotcut a planté les 14 fois où nous avons quitté avec un projet ouvert, bien que notre travail enregistré fût intact, et jamais en 11 essais lorsque nous l’avons fermé d’abord. D’autres personnes signalent tout, de gels fréquents à aucun problème."
     },
     "rev:shotcut:v.bad[2]": {
       "h": "2b4b56e0d496",
@@ -169,8 +169,8 @@
       "t": "Puis-je récupérer mes projets Premiere Pro ?"
     },
     "rev:shotcut:compat.body": {
-      "h": "8786a2198457",
-      "t": "**Regroupez tout dans un seul dossier.** Un projet Shotcut pointe vers vos clips sans les contenir. Si vous déplacez seulement le projet, vos séquences resteront à leur emplacement d’origine."
+      "h": "e28078bf4b1c",
+      "t": "**Un projet Shotcut ne contient pas vos images.** Il ne fait que pointer vers vos clips, si bien que déplacer le projet seul les laisse derrière."
     },
     "rev:shotcut:compat.evidence": {
       "h": "4c5aaa3915f7",
@@ -181,8 +181,8 @@
       "t": "Ce que vous apportez"
     },
     "rev:shotcut:compat.table.takeaway": {
-      "h": "78c62b0a1408",
-      "t": "Avant de quitter Premiere, exportez un fichier vidéo de haute qualité pour chaque projet et gardez les séquences originales à côté."
+      "h": "4d0fe2c2592b",
+      "t": "**Vos images et vos vidéos finies vous suivent, mais pas vos montages.** Aucun des projets ni des timelines que nous avons essayés ne s’est ouvert comme un montage."
     },
     "rev:shotcut:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -197,24 +197,24 @@
       "t": "Non pris en charge sous Linux"
     },
     "rev:shotcut:compat.table.row[0].c[1]": {
-      "h": "e10366f1afff",
-      "t": "Shotcut ne peut pas les importer. Terminez les projets commencés avant de déménager."
+      "h": "e833d8d96bd6",
+      "t": "Shotcut n’a aucun moyen de les importer, et aucun des trois projets d’exemple que nous avons essayés ne s’est ouvert."
     },
     "rev:shotcut:compat.table.row[1].c[0]": {
       "h": "e348a0880736",
       "t": "Aucun ne s’est ouvert comme montage"
     },
     "rev:shotcut:compat.table.row[1].c[1]": {
-      "h": "6775c13f553c",
-      "t": "Vos coupes ne passeront pas. L'import EDL et OpenTimelineIO est prévu. Pour l'instant, **prévoyez de n'emporter que vos rushes et vos vidéos terminées**."
+      "h": "3f3d49b030de",
+      "t": "Aucun des nôtres ne s’est ouvert comme un montage lorsque nous avons essayé l’un de chaque. L’import EDL et OpenTimelineIO est prévu, si bien que pour l’instant **seules les images et les vidéos finies sont transférées**."
     },
     "rev:shotcut:compat.table.row[2].c[0]": {
       "h": "9f47a18ae11e",
       "t": "Limites signalées par les créateurs"
     },
     "rev:shotcut:compat.table.row[2].c[1]": {
-      "h": "fbfdcbd49623",
-      "t": "Premiere devrait pouvoir le lire, avec des limites. Il couvre une seule piste vidéo et **laisse généralement de côté les titres, les effets, la couleur et les changements de vitesse**. Nous n’en avons pas essayé dans Premiere : vérifiez donc le résultat avec une vidéo de référence."
+      "h": "dc7132f6f40c",
+      "t": "Premiere devrait pouvoir le lire, avec des limites. Il couvre une piste vidéo et **omet généralement les titres, les effets, la couleur et les changements de vitesse**. Nous n’en avons pas essayé un dans Premiere."
     },
     "rev:shotcut:story:sound.heading": {
       "h": "b1e3c282c9d2",
@@ -289,20 +289,20 @@
       "t": "Pouvez-vous confier un projet long à Shotcut ?"
     },
     "rev:shotcut:story:can-you-trust-shotcut-with-a-long-project.b[0].t[0]": {
-      "h": "eefa69b45b37",
-      "t": "**Commencez par un petit projet.** Nous n’avons pas monté de film complet manuellement dans Shotcut, et une personne qui l’a évalué a signalé des saccades lors de la lecture d’un plan avec du texte ou un effet."
+      "h": "2e5af58b088d",
+      "t": "**Nous ne pouvons pas nous porter garant pour un projet long.** Nous n’avons pas monté un film complet à la main dans Shotcut, et un critique a signalé des saccades lors de la lecture d’un clip avec du texte ou un effet."
     },
     "rev:shotcut:story:can-you-trust-shotcut-with-a-long-project.b[1].t[0]": {
-      "h": "d3b959f279da",
-      "t": "**Enregistrez souvent et réglez Backup sur Hourly dans les paramètres.** Shotcut ne conserve une ancienne copie qu’environ une fois par jour, et uniquement lorsque vous enregistrez."
+      "h": "c46b45152b08",
+      "t": "**Passez Backup à Hourly dans les paramètres.** Par défaut, Shotcut ne conserve une copie plus ancienne qu’environ une fois par jour, et seulement lorsque vous enregistrez."
     },
     "rev:shotcut:story:can-you-trust-shotcut-with-a-long-project.b[2].t[0]": {
       "h": "8d5bfe49bc94",
       "t": "Shotcut conserve aussi une copie de récupération pendant que vous travaillez et vous la propose lorsque vous rouvrez un projet après un plantage. Nous n’avons pas vérifié s’il pouvait récupérer un montage long."
     },
     "rev:shotcut:story:can-you-trust-shotcut-with-a-long-project.b[3].t[0]": {
-      "h": "986ec0077916",
-      "t": "**Fermez votre projet avant de quitter**, car Shotcut a planté chaque fois que nous avons quitté l’application avec un projet ouvert. Notre travail enregistré était intact, mais conservez aussi une copie distincte de votre projet et de ses séquences."
+      "h": "9c5693267867",
+      "t": "**Fermez votre projet avant de quitter**, car Shotcut a planté à chaque fois que nous avons quitté avec un projet ouvert. Notre travail enregistré était intact."
     },
     "rev:shotcut:story:vertical.heading": {
       "h": "bcf23f08bd5a",
@@ -329,8 +329,8 @@
       "t": "**Votre version au format large reste telle quelle.** Désactivez Reframe pour pouvoir aussi l’exporter."
     },
     "rev:shotcut:story:vertical.b[3].t[0]": {
-      "h": "dbe196bdf771",
-      "t": "**Shotcut ne repère pas le sujet à votre place.** Vérifiez chaque plan vous-même ou faites suivre le cadre par un élément que vous avez suivi. La taille du cadre reste la même pendant toute la vidéo."
+      "h": "9d26bcea6e15",
+      "t": "**Shotcut ne trouvera pas le sujet pour vous.** Vous placez le cadre vous-même, ou lui faites suivre quelque chose que vous avez suivi. Le cadre garde la même taille pendant toute la vidéo."
     },
     "rev:shotcut:story:vertical.b[4].t[0]": {
       "h": "6a4d987dd21e",
@@ -445,8 +445,8 @@
       "t": "Shotcut peut-il ajouter automatiquement des sous-titres ?"
     },
     "rev:shotcut:qa[0][1]": {
-      "h": "4489dde43000",
-      "t": "**Oui.** Ouvrez Subtitles dans la timeline et choisissez Speech to Text. Vous pouvez aussi y obtenir le modèle vocal nécessaire. Nous n’avons pas essayé cette fonction.\n\nVérifiez le texte et le minutage avant l’exportation. Vous pouvez aussi importer un fichier de sous-titres que vous avez déjà."
+      "h": "6f27aee8beec",
+      "t": "**Oui.** Ouvrez Subtitles sur la timeline et choisissez Speech to Text, où vous pouvez aussi obtenir le modèle vocal dont il a besoin. Nous ne l’avons pas essayé.\n\nVous pouvez aussi apporter un fichier de légendes que vous avez déjà."
     },
     "rev:shotcut:qa[0][2]": {
       "h": "c119e77abbfc",
@@ -493,8 +493,8 @@
       "t": "Shotcut est-il un bon remplacement de Final Cut Pro ?"
     },
     "rev:shotcut:qa[4][1]": {
-      "h": "d16583e7a6cb",
-      "t": "**Pour les vidéos simples, oui**, et il fonctionne aussi sous Windows et Linux. Vous perdriez la timeline magnétique, le multicaméra, la recherche de séquences selon leur contenu et le détourage d’une personne sans fond vert.\n\nFinal Cut Pro peut aussi recadrer automatiquement un plan large pour un téléphone. Sur notre Mac, les exportations ont pris environ quatre fois plus de temps dans Shotcut.\n\nLe seul fichier XML Final Cut Pro que nous avons essayé ne s’est pas ouvert sous forme de montage : conservez donc le projet d’origine."
+      "h": "73a9dd1fd3b0",
+      "t": "**Pour des vidéos simples, oui**, et il fonctionne aussi sur Windows et Linux. Vous perdriez la timeline magnétique, le multicaméra, la recherche dans vos images selon leur contenu et le détourage d’une personne sans fond vert.\n\nFinal Cut Pro peut aussi recadrer seul un plan large pour un téléphone. Un film de cinq minutes a mis environ quatre fois plus de temps à s’exporter dans Shotcut sur notre Mac.\n\nLe seul fichier XML Final Cut Pro que nous avons essayé ne s’est pas ouvert comme un montage."
     },
     "rev:shotcut:qa[4][2]": {
       "h": "c22c6c95fb7f",
@@ -620,22 +620,6 @@
       "h": "19a208e5c570",
       "t": "CC BY-SA 3.0 IGO"
     },
-    "gr:reviews/shotcut:Premiere Pro:Development.s": {
-      "h": "dc3402f52085",
-      "t": "Nous avons confirmé des mises à jour de Premiere Pro dans cinq mois : janvier, avril, juin, septembre et novembre 2026. Nous n’avons pas trouvé de dates de sortie pour les sept autres."
-    },
-    "gr:reviews/shotcut:Premiere Pro:Development.st": {
-      "h": "5f1009f86533",
-      "t": "Aucune information publique"
-    },
-    "gr:reviews/shotcut:Premiere Pro:Performance.s": {
-      "h": "83a8b7a185cb",
-      "t": "Premiere Pro 27.0.1 n'a pas démarré après que nous lui avons refusé l'accès aux dossiers Documents, Bureau et Téléchargements. Lors d'un test précédent, nous n'avions chronométré que deux petites étapes, et une note exige trois tâches communes."
-    },
-    "gr:reviews/shotcut:Premiere Pro:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "Non noté"
-    },
     "gr:reviews/shotcut:Shotcut:Performance.s": {
       "h": "cb8df975949b",
       "t": "Nous avons évalué la vitesse de Shotcut dans notre [comparatif avec CapCut](/apps/alternatives/capcut/#performance)."
@@ -707,6 +691,10 @@
     "rev:shotcut:slides[1].credit[1]": {
       "h": "ccb21f20e016",
       "t": "Kevin MacLeod"
+    },
+    "rev:shotcut:perf": {
+      "h": "9812225ab8f5",
+      "t": "Nous avons chronométré les quatre éditeurs sur le même Mac, avec les mêmes clips, le 27 décembre 2026. Des modèles d’IA qui n’ont vu aucun temps ont vérifié où chaque étape se terminait. La quatrième manche de Premiere Pro s’est arrêtée après sa dernière étape chronométrée, et nous avons gardé ses temps. Premiere Pro a fait cinq manches et les trois autres éditeurs trois chacun. La note utilise le temps médian. Premiere Pro a ouvert le projet en 1.5 seconde environ lors de deux manches et en 6 secondes environ lors des trois autres. Avec ses trois premières manches seulement, il obtiendrait C (62.0). L’icône « Progress Dashboard » de Premiere Pro change une seconde fois environ cinq secondes après l’ouverture du projet. Nous n’avons pas compté ce second changement. En le comptant, Premiere Pro obtiendrait D (38.1). Les temps d’ouverture et d’importation de Kdenlive incluent de petits messages de l’application, qui disparaissent une fois que tout est chargé. Sans eux, Kdenlive obtiendrait D (30.1)."
     }
   }
 }

@@ -109,19 +109,16 @@ it("gives the only app with pictures the full width", () => {
   const app = { ...stackeditWithoutCloseups(), hideOriginalGallery: false };
   const section = (review: AppGuide) =>
     render(review).split('id="interface"').at(1)?.split("</section>").at(0);
-  const alone = section({ ...app, slides: [] });
+  // oracle-change: A lone original is hidden, so give the app a gallery picture distinct from its opening.
+  const slides = [
+    { src: "/opening.webp", alt: "Opening window", caption: "Opening." },
+    { src: "/detail.webp", alt: "Second window", caption: "Detail." },
+  ];
+  const alone = section({ ...app, slides, hideOriginalGallery: true });
   expect(alone?.match(/<figure/g)).toHaveLength(1);
+  expect(alone).toContain("/detail.webp");
   expect(alone).not.toContain("md:grid-cols-2");
-  const both = section({
-    ...app,
-    slides: [
-      {
-        src: "/made-up.webp",
-        alt: "A made-up window",
-        caption: "A made-up caption.",
-      },
-    ],
-  });
+  const both = section({ ...app, slides });
   expect(both?.match(/<figure/g)).toHaveLength(2);
   expect(both).toContain("md:grid-cols-2");
 });

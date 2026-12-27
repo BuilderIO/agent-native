@@ -109,8 +109,8 @@
       "t": "**비용이 없고 새 계정이 필요하지 않습니다.** 앱은 무료입니다. 이미 가진 메일과 캘린더 계정만 필요합니다."
     },
     "alt:outlook:app:thunderbird.rev.bad[0]": {
-      "h": "341e0477e79d",
-      "t": "**오래된 .pst 파일만으로는 부족합니다.** Thunderbird는 같은 Windows 컴퓨터에서 Outlook 자체를 통해서만 Outlook 메일을 가져옵니다. 사본을 확인하기 전까지 원본 파일을 보관하세요."
+      "h": "5f2e3978ec6f",
+      "t": "**오래된 .pst 파일만으로는 부족하다.** Thunderbird는 같은 Windows 컴퓨터에서 Outlook을 통해서만 Outlook 메일을 가져온다. .pst 파일 자체만으로는 아무것도 가져오지 못한다."
     },
     "alt:outlook:app:thunderbird.rev.bad[1]": {
       "h": "962853f86be7",
@@ -201,8 +201,8 @@
       "t": "**회사가 들이지 않을 수 있습니다.** 사람 한 사람의 업무 계정은 고용주가 외부 앱을 허용하지 않아 거부했습니다. 먼저 IT 팀에 물으세요."
     },
     "alt:outlook:app:mailcraft.rev.bad[1]": {
-      "h": "6626c434ee7f",
-      "t": "**메일을 받을 수 있는지만큼 보낼 수 있는지도 확인하세요.** MailCraft 개발사는 일부 Outlook.com 계정에서 보낸 메일이 보낼 편지함에 멈출 수 있다고 안내합니다. 전환하기 전에 데스크톱 앱에서 본인에게 테스트 메일을 보내세요."
+      "h": "8317456cf415",
+      "t": "**일부 Outlook.com 계정에서는 발신 메일이 보낸편지함에 막혀 남는다.** MailCraft 개발사가 이를 경고한다."
     },
     "alt:outlook:app:mailcraft.rev.bad[2]": {
       "h": "5c948ee38f15",
@@ -285,8 +285,8 @@
       "t": "MailCraft 문서"
     },
     "alt:outlook:compat.table.takeaway": {
-      "h": "54ed1e2fad78",
-      "t": "사본을 확인할 때까지 원본 .pst를 보관하고, **회사 계정에 의존하기 전에 메일을 보내 보세요**."
+      "h": "a0d211dc77de",
+      "t": "**오래된 .pst 보관 파일은 Windows의 Outlook 자체가 있어야 이동할 수 있다.**"
     },
     "alt:outlook:compat.table.caption": {
       "h": "0522e5c60099",
@@ -433,8 +433,8 @@
       "t": "MailCraft의 데스크톱 앱은 연결할 수 있지만 회사의 승인이 먼저 필요할 수 있습니다. 여기 browser edition은 연결할 수 없습니다. Thunderbird에서는 Microsoft 365 계정을 설정할 수 있습니다. 발송이 되는지 확인하지 않았으므로 업무에 사용하기 전에 직접 확인하세요."
     },
     "cmp:outlook:row:outlook-com.note": {
-      "h": "dbd2374a1458",
-      "t": "MailCraft는 이 메일을 받을 수 있습니다. 많은 새 계정에서 Microsoft가 다른 앱에서 보내기를 껐으니 메시지가 받은편지함에 기다립니다. 보내는 회의 초대와 답장이 도착하지 않을 수 있습니다. Thunderbird는 Microsoft 로그인으로 Outlook.com과 Hotmail 계정에 로그인할 수 있습니다. 계정에서 보내기가 동작하는지 의존하기 전에 확인하세요."
+      "h": "789c74f2058f",
+      "t": "MailCraft는 이 메일을 받을 수 있다. 많은 최신 계정에서 Microsoft가 다른 앱에서의 발송을 꺼 두었으므로 메시지가 보낸편지함에 대기한다. 보내는 회의 초대와 답장이 도착하지 않을 수 있다. Thunderbird는 Microsoft 로그인으로 Outlook.com과 Hotmail 계정에 로그인할 수 있다."
     },
     "cmp:outlook:row:phone.note": {
       "h": "135640f155b4",
@@ -585,8 +585,8 @@
       "t": "Outlook을 그만 사용하면 메일이 삭제되나요?"
     },
     "cmp:outlook:qa[5][1]": {
-      "h": "46c1f04f67eb",
-      "t": "**Outlook을 제거하기 전에 MailCraft에서 메일을 확인할 수 있는지 살펴보세요.** 컴퓨터에만 저장된 항목은 백업하세요."
+      "h": "a4fd5dbd7ad7",
+      "t": "**MailCraft가 같은 메일을 보여준 뒤에만 Outlook을 제거할 수 있다.** 본인 컴퓨터에만 저장된 것은 다른 곳에 존재하지 않는다."
     },
     "cmp:outlook:qa[5][2]": {
       "h": "e0fe5948aef3",

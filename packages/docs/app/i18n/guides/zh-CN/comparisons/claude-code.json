@@ -149,20 +149,20 @@
       "t": "**你可以免费开始使用。**OpenCode 提供免费模型，其开发者列出了 200 多家模型服务商。一位开发者说，他们用这些模型和偶尔购买的付费订阅，做出了可正常运行的产品。"
     },
     "alt:claude-code:app:opencode.rev.good[1]": {
-      "h": "8be6c68c962f",
-      "t": "**你可以在自己的电脑上使用模型。**一位开发者表示，他们用 OpenCode 搭配 Ollama 实现了这一点。在让新模型处理更大的任务前，先用你熟悉的任务试试。"
+      "h": "f3ee659f0b31",
+      "t": "**你可以在自己的电脑上使用模型。** 一位开发者报告称，他为此使用 OpenCode 搭配 Ollama。"
     },
     "alt:claude-code:app:opencode.rev.good[2]": {
       "h": "9346041ed610",
       "t": "**你可以保留项目说明。** OpenCode 表示，如果文件夹中没有 AGENTS.md，它通常会读取 CLAUDE.md。它的 Claude Agent 模式会跳过这些 Claude Code 说明。"
     },
     "alt:claude-code:app:opencode.rev.bad[0]": {
-      "h": "ec0765e76646",
-      "t": "**本地模型可能会遇到困难。**一位开发者说，他们的模型在任务进行到一半时停止了，所以继续之前，请检查更改并运行测试。"
+      "h": "19b4ecc4ac28",
+      "t": "**本地模型可能会遇到困难。** 一位开发者表示，他的模型在任务进行到一半时会停止工作。"
     },
     "alt:claude-code:app:opencode.rev.bad[1]": {
-      "h": "a4c5782a4bb2",
-      "t": "**免费模型的条款各不相同。**OpenCode 列出了各服务商如何使用你发送的内容。打开客户项目之前，请先查看相关条款。"
+      "h": "e056e47cc021",
+      "t": "**免费模型有不同的使用条款。** OpenCode 会列出每个提供商可以如何使用你发送的内容。"
     },
     "alt:claude-code:app:opencode.rev.bad[2]": {
       "h": "cc9ebac0e135",
@@ -217,8 +217,8 @@
       "t": "可以让 OpenCode 在编辑文件前先询问吗？"
     },
     "alt:claude-code:app:opencode.rev.qa[1].a": {
-      "h": "6630c04f808a",
-      "t": "**可以。** OpenCode 表示，你可以分别要求在编辑和执行命令前获得批准。请检查规则顺序，因为最后一条匹配的规则会生效。"
+      "h": "4c9f6c63b4d8",
+      "t": "**可以。** OpenCode 表示，你可以分别要求对编辑和命令进行审批。最后匹配到的规则生效。"
     },
     "alt:claude-code:app:opencode.rev.qa[1].sources[0]": {
       "h": "4cd239e79765",
@@ -321,8 +321,8 @@
       "t": "可以迁移项目说明和设置吗？"
     },
     "alt:claude-code:compat.body": {
-      "h": "379bfc07d254",
-      "t": "**迁移后请检查权限规则。**在 OpenCode 中，最后一条匹配的规则生效。**夜间任务的运行方式也有区别：**Claude 云端任务和 Codex Cloud 会话可以在电脑关机时运行；OpenCode 则需要一台保持开机的机器。"
+      "h": "22b292d0af8d",
+      "t": "**在 OpenCode 中，最后匹配到的权限规则生效。** **夜间任务有所不同：** Claude 云端任务和 Codex Cloud 会话可以在电脑关机时运行，而 OpenCode 需要一台你保持开机的机器。"
     },
     "alt:claude-code:compat.evidence": {
       "h": "fa5d5ecc4af1",
@@ -397,8 +397,8 @@
       "t": "适合在终端中使用 Google 的模型"
     },
     "orig:claude-code:perf.summary": {
-      "h": "c56e173c146f",
-      "t": "Claude Code 和 Codex CLI 读取整个项目的感觉不相上下，两款在这一点上都比 OpenCode 快。三款搜索起来都差不多接近。脚本回复没有算进真实模型的思考时间。"
+      "h": "d04d0e92fcee",
+      "t": "Claude Code 和 Codex CLI 在读取和编辑大量文件时表现相近，两者都比 OpenCode 快。搜索方面，三者都差不多。用脚本模拟的回复没有计入真实模型的思考时间。"
     },
     "orig:claude-code:perf.scope": {
       "h": "5894715ae997",
@@ -489,8 +489,8 @@
       "t": "**这三款应用都支持项目指令、权限、技能和辅助代理。**Claude Code 和 OpenCode 都说明了各自的撤销限制；Codex CLI 则无法撤销文件编辑。\n\nOpenCode 支持更多模型服务商。Anthropic 可以在您的电脑关机时运行 Claude Code 的定时任务，Codex CLI 则可以在 Codex Cloud 中开启会话。"
     },
     "cmp:claude-code:takeaway": {
-      "h": "f455dffd3950",
-      "t": "**如果您想使用不同的模型提供商，或在本地运行模型，请切换到 OpenCode**。先在公开项目中试用一个免费模型，并检查它所做的修改，再决定是否迁移。\n\n**如果您想在终端中使用 OpenAI 的模型、通过 Ollama 或 LM Studio 在自己的电脑上运行模型，或使用 Codex Cloud 中的会话，请切换到 Codex CLI**。使用 OpenAI 的模型需要 ChatGPT 套餐或 API 额度；本地模型则两者都不需要。请将工作保存在 Git 中，因为 Codex CLI 无法撤销文件修改。\n\n**如果您依赖 Claude 设置和钩子，或希望 Anthropic 在笔记本电脑关闭时运行计划任务，请继续使用 Claude Code**。"
+      "h": "e4a3c0771b52",
+      "t": "**改用 OpenCode，** 如果你想使用不同的模型提供商，或在本地运行模型，包括在公开项目中使用免费模型。\n\n**改用 Codex CLI，** 如果你想在终端中使用 OpenAI 的模型、通过 Ollama 或 LM Studio 在自己的电脑上使用模型，或使用 Codex Cloud 上的会话。OpenAI 的模型需要 ChatGPT 套餐或 API 额度；本地模型两者都不需要。**Codex CLI 没有撤销文件编辑的功能，所以 Git 是你的回退方式。**\n\n**继续使用 Claude Code，** 如果你依赖自己的 Claude 设置和 hooks，或希望在笔记本电脑合上时由 Anthropic 运行定时任务。"
     },
     "cmp:claude-code:method": {
       "h": "703336e64028",
@@ -613,8 +613,8 @@
       "t": "Hacker News，2026"
     },
     "cmp:claude-code:trial.summary": {
-      "h": "751bf1269150",
-      "t": "**Claude Code 和 Codex CLI 读取整个项目的感觉不相上下，两款在这一点上都比 OpenCode 快。** 三款搜索起来都差不多接近。脚本回复没有算进真实模型的思考时间。"
+      "h": "a81873676f01",
+      "t": "**Claude Code 和 Codex CLI 在读取和编辑大量文件时表现相近，两者都比 OpenCode 快。** 搜索方面，三者都差不多。用脚本模拟的回复没有计入真实模型的思考时间。"
     },
     "cmp:claude-code:trial.method": {
       "h": "2f46078e5005",
@@ -661,8 +661,8 @@
       "t": "我的代码会留在电脑上吗？"
     },
     "cmp:claude-code:qa[3][1]": {
-      "h": "fd3991e0a03c",
-      "t": "**OpenCode 可以在本地运行模型。** 如果使用托管模型，你发送的代码会交给模型提供商处理。使用私人代码前，请单独检查已连接的工具。"
+      "h": "235c266424f6",
+      "t": "**OpenCode 让你可以在本地运行模型。** 如果你使用托管模型，提供商会收到你发送的代码。"
     },
     "cmp:claude-code:qa[3][2]": {
       "h": "adb7ba9de145",
@@ -709,8 +709,8 @@
       "t": "可以保留现有的项目设置吗？"
     },
     "cmp:claude-code:qa[7][1]": {
-      "h": "bf77f399d6f0",
-      "t": "**OpenCode 通常会在你的 .claude 文件夹中查找技能。** **请单独检查权限。** OpenCode 表示，最后一条匹配的规则会生效。如果你通过 Claude Agent 连接，还需要考虑该模式跳过的设置和技能。"
+      "h": "ad9f8f28bf4b",
+      "t": "**OpenCode 通常会在你的 .claude 文件夹中查找技能。** **权限是单独的。** OpenCode 表示最后匹配到的规则生效。如果你通过 Claude Agent 连接，你还需要考虑该模式跳过的设置和技能。"
     },
     "cmp:claude-code:qa[7][2]": {
       "h": "4cd239e79765",

@@ -73,8 +73,8 @@
       "t": "**Reprenez là où vous en étiez.** Après le rechargement en ligne, une case déplacée et les flèches qui lui étaient attachées sont restées en place."
     },
     "rev:excalidraw:v.bad[0]": {
-      "h": "78159516ed22",
-      "t": "**Enregistrez un fichier avant de commencer un autre tableau.** La version gratuite d’Excalidraw conserve un dessin dans le navigateur, et la suppression des données du navigateur peut l’effacer. Excalidraw propose des dossiers en ligne avec Plus."
+      "h": "762f7a76d504",
+      "t": "**Excalidraw gratuit ne conserve qu’un seul dessin dans le navigateur.** Effacer les données du navigateur peut l’effacer, et les dossiers en ligne nécessitent Plus."
     },
     "rev:excalidraw:v.bad[1]": {
       "h": "98212befda3b",
@@ -161,8 +161,8 @@
       "t": "La source ne s’est pas mise à jour"
     },
     "rev:excalidraw:compat.table.row[2].c[1]": {
-      "h": "c28fb3c4f53d",
-      "t": "**Gardez le texte Mermaid à jour séparément.** Modifier un diagramme converti sur le canvas ne met pas à jour le texte source Mermaid original."
+      "h": "6df8382c1420",
+      "t": "**Gardez le texte Mermaid à jour séparément.** Modifier un diagramme converti ne mettra pas à jour le texte Mermaid d’origine (dans notre vérification avec la bibliothèque de conversion d’Excalidraw, changer une étiquette laissait le texte source inchangé)."
     },
     "rev:excalidraw:story:join-without-signing-up.heading": {
       "h": "2a1e77ec09d9",
@@ -197,8 +197,8 @@
       "t": "Pour une présentation, vous pouvez terminer le diagramme sur le canevas. Pour un diagramme intégré à un document, gardez le texte Mermaid comme version de référence."
     },
     "rev:excalidraw:story:typed-flowchart.b[2].t[0]": {
-      "h": "7c4e2ffcc405",
-      "t": "Si vous changez le plan, mettez ce texte à jour et convertissez-le à nouveau, car les modifications sur le canvas ne refluent pas vers la source Mermaid."
+      "h": "a5328cdc6c9a",
+      "t": "Si vous changez le plan, mettez ce texte à jour et convertissez-le à nouveau, car les modifications sur le canevas ne remontent pas vers la source Mermaid (changer une étiquette dans la bibliothèque de conversion d’Excalidraw laissait la nôtre inchangée)."
     },
     "rev:excalidraw:story:typed-flowchart.credit[0]": {
       "h": "949b2bad4e06",
@@ -248,17 +248,13 @@
       "h": "aa62c1d75920",
       "t": "**Déplacez une étape dans un organigramme sans reconnecter les flèches.** Miro convient mieux si l’équipe doit aussi suivre les tâches qui en découlent sur le tableau."
     },
-    "rev:excalidraw:story:arrows-stay-attached.clip.alt": {
-      "h": "31aef7811ff5",
-      "t": "Un plan de lancement dans Excalidraw. La case Build est déplacée vers la droite puis remise en place, et ses flèches restent attachées."
-    },
     "rev:excalidraw:story:many-drawings.heading": {
       "h": "4dcf7f646e24",
       "t": "Où conserver une collection de dessins ?"
     },
     "rev:excalidraw:story:many-drawings.b[0].t[0]": {
-      "h": "26e6e85131f8",
-      "t": "**L’offre gratuite de Miro permet de modifier trois tableaux, ce qui facilite leur consultation chaque semaine.** La version gratuite d’Excalidraw mémorise un dessin dans le navigateur ; enregistrez donc un fichier pour chaque projet ou utilisez Plus pour accéder aux dossiers en ligne."
+      "h": "28e6a815f064",
+      "t": "**Le plan gratuit de Miro conserve trois tableaux modifiables, ce qui facilite leur consultation chaque semaine.** Excalidraw gratuit ne retient qu’un seul dessin dans le navigateur, tandis que Plus ajoute les dossiers en ligne."
     },
     "rev:excalidraw:story:many-drawings.credit[0]": {
       "h": "949b2bad4e06",
@@ -309,8 +305,8 @@
       "t": "Puis-je perdre mon travail dans Excalidraw ?"
     },
     "rev:excalidraw:qa[2][1]": {
-      "h": "dd10a51d5475",
-      "t": "**Oui, si vous comptez uniquement sur le navigateur.** Effacer les données de votre navigateur peut supprimer le dessin qui y était enregistré. Enregistrez un fichier quand vous terminez quelque chose qui compte pour vous."
+      "h": "db5c3c0ea83a",
+      "t": "**Oui, si vous ne comptez que sur le navigateur.** Effacer les données de votre navigateur peut effacer le seul dessin qu’il conserve."
     },
     "rev:excalidraw:qa[2][2]": {
       "h": "9097373b4ebc",
@@ -333,8 +329,8 @@
       "t": "Excalidraw fonctionne-t-il hors ligne ?"
     },
     "rev:excalidraw:qa[4][1]": {
-      "h": "6a2c2e829bc2",
-      "t": "**Excalidraw annonce une prise en charge hors ligne pour son application web**, même si nous n'avons pas testé un rechargement hors ligne. Enregistrez un fichier local si vous allez travailler sans connexion."
+      "h": "6153e1e226b3",
+      "t": "**Excalidraw indique une prise en charge hors ligne pour son application web.** Notre dessin a survécu à un rechargement en ligne, même si nous n’avons pas testé le rechargement hors ligne."
     },
     "rev:excalidraw:qa[4][2]": {
       "h": "b263ba30e2c9",
@@ -559,6 +555,10 @@
     "hl:excalidraw[4].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News, 2026"
+    },
+    "rev:excalidraw:story:arrows-stay-attached.b[1].img[0].alt": {
+      "h": "b3c6bdc555c6",
+      "t": "Organigramme de triage de bogues en trois étapes dans Excalidraw après avoir fait glisser la boîte Triage vers le haut, avec les flèches depuis File report et vers Ship fix toujours attachées"
     }
   }
 }

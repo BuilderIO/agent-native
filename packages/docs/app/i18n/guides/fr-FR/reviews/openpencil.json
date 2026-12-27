@@ -45,8 +45,8 @@
       "t": "**Vous ne pouvez pas relier des écrans pour créer un prototype.** Vous pouvez utiliser la mise en page automatique, les composants et les variables ici, mais les espaces de travail en direct et les bibliothèques hébergées ne sont pas disponibles."
     },
     "rev:openpencil:takeaway": {
-      "h": "30ec72cf568c",
-      "t": "**Choisissez OpenPencil pour apporter de petites modifications et exporter des fichiers Figma locaux** sans compte. Vérifiez le contenu dans Figma avant de le renvoyer.\n\nGardez Figma pour les prototypes, les plugins et les bibliothèques partagées."
+      "h": "7c3fdfde82ec",
+      "t": "**Choisissez OpenPencil pour de petites modifications et exportations** depuis des fichiers Figma locaux sans compte, même si des designs complexes peuvent toujours changer.\n\nGardez Figma pour les prototypes, les plugins et les bibliothèques partagées."
     },
     "rev:openpencil:feedback": {
       "h": "8d80afced0d4",
@@ -77,8 +77,8 @@
       "t": "**Les clients ne peuvent pas parcourir un parcours en cliquant.** Les interrupteurs et les menus peuvent réagir dans un aperçu et vous pouvez présenter des diapositives, mais utilisez Figma ou FigCraft pour relier des écrans entiers."
     },
     "rev:openpencil:v.bad[1]": {
-      "h": "f0fe77ad58ae",
-      "t": "**Vérifiez le design dans Figma avant de le valider.** Les fichiers qui semblaient différents dans OpenPencil retrouvaient souvent leur apparence correcte dans Figma."
+      "h": "edc560eeea5c",
+      "t": "**La vue propre à OpenPencil peut sembler fausse même lorsque le fichier enregistré est correct.** Les 11 fichiers que nous avons pu juger semblaient tous différents dans OpenPencil, tandis que 19 des 20 copies retournées correspondaient de retour dans Figma."
     },
     "rev:openpencil:v.bad[2]": {
       "h": "fc3eb113b37c",
@@ -173,8 +173,8 @@
       "t": "Ce que vous apportez"
     },
     "rev:openpencil:compat.table.takeaway": {
-      "h": "8bbbd44a8061",
-      "t": "Utilisez Enregistrer sous et vérifiez tout fichier .fig complexe dans Figma avant de l’envoyer à un collègue."
+      "h": "fd66507ffbee",
+      "t": "**19 copies retournées sur 20 correspondaient dans Figma**, même si chaque design que nous avons pu juger semblait différent dans OpenPencil lui-même."
     },
     "rev:openpencil:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -189,8 +189,8 @@
       "t": "19 sur 20 correspondaient dans Figma"
     },
     "rev:openpencil:compat.table.row[0].c[1]": {
-      "h": "c2e47da98fd2",
-      "t": "Figma a rouvert les 20 copies sans problème, et **19 correspondaient hormis la modification**. Les fichiers paraissent souvent différents dans OpenPencil lui-même, et un grand design peut dépasser le délai sous Linux."
+      "h": "53dcbc3360cf",
+      "t": "Figma a rouvert les 20 copies sans problème, et **19 correspondaient hormis la modification**. Chaque design que nous avons pu juger à l’ouverture semblait différent dans OpenPencil lui-même, et l’un a dépassé le délai d’attente sous Linux."
     },
     "rev:openpencil:compat.table.row[1].c[0]": {
       "h": "5af8de185be2",
@@ -213,12 +213,12 @@
       "t": "Peut-on modifier le texte dans un fichier Figma ?"
     },
     "rev:openpencil:story:edit-a-figma-file.b[0].t[0]": {
-      "h": "f4ac1bb4b1d8",
-      "t": "**OpenPencil convient bien pour des changements rapides de formulation.** Les modifications de texte restent modifiables lorsque le fichier retourne dans Figma."
+      "h": "5d3aa07b6f4c",
+      "t": "**OpenPencil convient bien pour des modifications rapides de texte.** Chaque titre modifié est resté modifiable lorsque nos copies sont revenues dans Figma."
     },
     "rev:openpencil:story:edit-a-figma-file.b[1].t[0]": {
-      "h": "4d1493af8f17",
-      "t": "Vérifiez la mise en page finale dans Figma, car les fichiers peuvent sembler différents dans OpenPencil. Des polices manquantes ou substituées (cinq dans l'écran ci-dessous) peuvent décaler les sauts de ligne."
+      "h": "789857b12bcc",
+      "t": "Les fichiers peuvent avoir un aspect différent dans OpenPencil que dans Figma, et des polices manquantes ou remplacées peuvent modifier les retours à la ligne."
     },
     "rev:openpencil:story:edit-a-figma-file.b[2].img[0].alt": {
       "h": "8def77b8f98f",
@@ -461,8 +461,8 @@
       "t": "L’IA de Figma est soumise à une limite de crédits. La documentation d’OpenPencil mentionne un chat IA que nous n’avons pas essayé."
     },
     "rev:openpencil:note:own-ai": {
-      "h": "eba281177578",
-      "t": "OpenPencil fonctionne avec votre propre compte d'IA payant, ou avec votre abonnement ChatGPT dans l'application de bureau. Figma indique les modèles d'IA et les limites de crédits, mais les pages que nous avons consultées ne précisent pas si vous pouvez connecter votre propre compte d'IA."
+      "h": "7ac86d30afe1",
+      "t": "OpenPencil fonctionne avec votre propre compte IA payant, ou votre abonnement ChatGPT dans l’application de bureau. Vous pouvez connecter un agent IA externe pour modifier des designs Figma. Nous n’avons pas pu confirmer que vous pouvez utiliser votre propre compte avec l’IA intégrée de Figma."
     },
     "rev:openpencil:note:own-files": {
       "h": "ed4f5b1d82a2",
@@ -473,8 +473,8 @@
       "t": "OpenPencil fonctionne directement avec les fichiers Figma locaux. Utilisez Enregistrer sous pour conserver l’original."
     },
     "rev:openpencil:note:save-figma": {
-      "h": "8addeb8e626b",
-      "t": "Vérifiez les créations complexes dans Figma avant de les renvoyer."
+      "h": "c144b637cab1",
+      "t": "Les couleurs, le texte et des parties de composants peuvent changer dans des conceptions complexes."
     },
     "rev:openpencil:note:components": {
       "h": "7ed32cc3e590",

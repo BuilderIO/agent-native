@@ -1,5 +1,4 @@
 import { abletonLivePerformance } from "../ableton-live-performance";
-import { helioScale } from "../clips";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -37,7 +36,7 @@ export const helio: AppGuide = {
     bad: [
       "**You’ll need a separate recorder.** Helio takes notes from a MIDI keyboard, but you can’t record a voice or guitar alongside them.",
       "**There are no preset arpeggios.** Helio’s Arpeggiate menu starts empty. You can make a pattern from a selection or add five with the mod from Apps & Mods.",
-      "**Check your instruments before you commit.** One musician reported that the VST version of the Vital synth crashed Helio.",
+      "**Some VST instruments can crash Helio.** One musician reported crashes when loading the VST version of the Vital synth.",
     ],
   },
   hideOriginalGallery: true,
@@ -45,7 +44,7 @@ export const helio: AppGuide = {
   body: "**Expect a different way of working.** Every part shares one large note grid, each in its own color, so you can see how a melody moves against the bass.\n\nUse another app to record audio, mix tracks or launch clips on stage.",
   result:
     "**You can write the tune here and finish it in another app.** Exported MIDI notes can keep their pitches and timing, though ours came out slightly softer.\n\nWe haven’t opened a Helio MIDI file in another app yet.",
-  snag: "**The same note can have different names in two editors.** Helio calls MIDI note 72 C5, so compare MIDI numbers before you transpose anything.",
+  snag: "**The same note can have different names in two editors.** Helio labels MIDI note 72 as C5, which can sit an octave off from another editor’s octave numbering.",
   comparison: "Features",
   tradeoff:
     "**Helio can repeat a passage while you work on it.** Live lets you launch different groups of clips as you play.\n\nIf you’re trying a new ending at your desk, Helio’s version history lets you keep the old one too.",
@@ -117,7 +116,6 @@ export const helio: AppGuide = {
       kind: "images",
       id: "scales",
       heading: "Can Helio help me write in a scale I don’t know?",
-      clip: helioScale,
       body: "**Yes. Helio lights up the rows that belong to your scale**, so it’s easier to spot a note that doesn’t fit.\n\nA tune can change scale partway through, and the lighter rows change with it. The Custom scale mod adds Studio Blues, a scale you can edit yourself. In the clip, Morning Tune goes from C Ionian to C Phrygian when C Phrygian is chosen and Apply is pressed, so a different set of rows lights up. Undo then brings C Ionian back. That built-in change is separate from the Studio Blues still beside it.\n\nListen through the passage again after changing its scale, because some notes can move.",
       images: [
         {
@@ -149,7 +147,7 @@ export const helio: AppGuide = {
       kind: "images",
       id: "saving",
       heading: "Can you go back to an earlier version?",
-      body: "**Yes. You can save versions inside a project**, so trying a new idea doesn’t mean losing the old one or keeping a folder full of copies. The Versions page lists the project changes on the left, track by track, with a revision tree on the right that begins at Project start.\n\nYour current work stayed saved when we quit and reopened Helio, though you should still keep a separate backup of the project.",
+      body: "**Yes. You can save versions inside a project**, so trying a new idea doesn’t mean losing the old one or keeping a folder full of copies. The Versions page lists the project changes on the left, track by track, with a revision tree on the right that begins at Project start.\n\nAn edited melody stayed saved across a quit and reopen.",
       images: [
         {
           label: "Helio Versions page",
@@ -195,13 +193,13 @@ export const helio: AppGuide = {
     ],
     [
       "Can Helio use my VST plug-ins?",
-      "**On a computer, yes.** Try the instruments you rely on before moving a whole piece.\n\nOne musician reported that the VST version of Vital crashed Helio.",
+      "**On a computer, yes, though plug-in stability varies.** One musician reported that the VST version of Vital crashed Helio.",
       "Plug-in reports for Helio",
       "https://github.com/helio-fm/helio-sequencer/issues/352",
     ],
     [
       "Can Helio export a finished song?",
-      "**Yes, as WAV, FLAC or OGG**, and as MIDI if you’ll finish it elsewhere. We haven’t exported sound from Helio ourselves, so listen to the whole file before you share it.",
+      "**Yes, as WAV, FLAC or OGG**, and as MIDI if you’ll finish it elsewhere. We haven’t tested audio export from Helio ourselves.",
       "Helio’s export menu, in its code",
       "https://github.com/helio-fm/helio-sequencer/blob/3.18/Source/UI/Menus/ProjectMenu.cpp#L272-L282",
     ],

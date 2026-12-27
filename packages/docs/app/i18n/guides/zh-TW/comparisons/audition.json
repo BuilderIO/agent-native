@@ -113,8 +113,8 @@
       "t": "和 Audition 一樣，您可以在 Audacity 的頻譜圖中單獨選取嗶聲，不影響人聲。**Audacity 4 可以讓您同時選取多個片段，一起移動、修剪或拉伸**，編排整集節目時很方便。"
     },
     "alt:audition:app:audacity.bad": {
-      "h": "9de3abb367e4",
-      "t": "**Audacity 重新設計後，有些工具沒有保留下來。**Audacity 4 缺少批次巨集、混音器面板和 MIDI 音軌；升級前，請先確認每週處理資料夾的流程是否會受影響。Agent-Native 版本也不支援外部外掛程式。"
+      "h": "a900b35bf5fd",
+      "t": "**Audacity 的重新設計落下了一些工具。** 批次巨集、混音器面板和 MIDI 軌道在 Audacity 4 中缺失，Agent-Native 版本也省略了外部外掛。"
     },
     "alt:audition:app:audacity.slides[0].alt": {
       "h": "8b090cb3aba5",
@@ -157,8 +157,8 @@
       "t": "**多聲道麥克風可能會遇到限制。** 一位使用 8 聲道麥克風的人，在 4 版中只能選擇一或兩個聲道。"
     },
     "alt:audition:app:audacity.rev.bad[2]": {
-      "h": "2a976081f07d",
-      "t": "**穩定性問題常被提起。** 使用者回報程式會當機、工作內容會遺失，因此長時間錄音時請儲存備份。"
+      "h": "ba11c0bbe5ad",
+      "t": "**穩定性是反覆被抱怨的問題。** 使用者回報發生當機並遺失工作，而 Audacity 4 尚無自動當機恢復功能。"
     },
     "alt:audition:app:audacity.rev.q[0].text": {
       "h": "fabc83c8c527",
@@ -245,8 +245,8 @@
       "t": "放大畫面，顯示一段完整、虛構的六秒 SoundCraft 音訊錄音。"
     },
     "alt:audition:app:soundcraft.rev.intro": {
-      "h": "a9694af72133",
-      "t": "**SoundCraft 是免費的多軌混音器**，適合錄音已經乾淨的節目和歌曲。請在其他地方完成錄音和清理，並保留原始檔，因為開發者仍稱它為 pre-alpha。"
+      "h": "c686b025292e",
+      "t": "**SoundCraft 是免費的多軌混音器**，適合錄音已經乾淨的表演和歌曲。其開發團隊仍將它稱為 pre-alpha 版本，錄音或降噪清理應在其他應用程式中進行。"
     },
     "alt:audition:app:soundcraft.rev.good[0]": {
       "h": "e55d4b4678cf",
@@ -265,8 +265,8 @@
       "t": "**請先用其他工具錄音。** 從 Get 安裝的版本無法使用麥克風。SoundCraft 官網提供的桌面版可以。"
     },
     "alt:audition:app:soundcraft.rev.bad[1]": {
-      "h": "90826c92524f",
-      "t": "**長時間錄音可能會悄悄遺失結尾。**我們遇到這種情況時，錄音和工作階段使用了不同的取樣率。請讓兩者取樣率一致，並在匯入後檢查音訊長度。"
+      "h": "976179bd919e",
+      "t": "**長錄音可能會無聲地遺失結尾。** 我們的錄音在錄音與工作階段使用不同取樣率時，遺失了最後 22 分鐘；將工作階段設定為錄音的取樣率後，檔案便完整保留。"
     },
     "alt:audition:app:soundcraft.rev.bad[2]": {
       "h": "d80f69f8d7b2",
@@ -337,8 +337,8 @@
       "t": "從 Audition 匯出"
     },
     "alt:audition:compat.table.takeaway": {
-      "h": "2d3ca1c11cec",
-      "t": "每個音軌都匯出成 WAV，並且**對照參考混音檢查時間是否一致**。"
+      "h": "f63455b79f36",
+      "t": "**多軌工作階段無法直接移轉。** 請從相同起點為每個音軌匯出一份 WAV；我們尚未試過將 Audition 工作階段匯入任一款應用程式。"
     },
     "alt:audition:compat.table.caption": {
       "h": "64be95f2af6b",
@@ -377,8 +377,8 @@
       "t": "尚未測試"
     },
     "alt:audition:compat.table.row[1].c[2]": {
-      "h": "1b1d61505c2f",
-      "t": "短的單聲道 WAV 編輯傳回來時完好無損，不過 SoundCraft 會把 16 位元檔案存成 24 位元，因此副本比較大。請檢查長錄音的長度：我們的錄音在取樣率不相符時，**匯入時遺失了最後 22 分鐘**。"
+      "h": "a67a58621dab",
+      "t": "短單聲道 WAV 編輯存回後完整無缺，不過 SoundCraft 會將 16 位元檔案儲存為 24 位元，因此副本較大。我們那段將近兩小時的錄音在匯入時 **遺失了最後 22 分鐘**，且沒有任何警告，原因是取樣率不符。"
     },
     "alt:audition:cred[0].text": {
       "h": "ccb21f20e016",
@@ -413,8 +413,8 @@
       "t": "Kevin MacLeod"
     },
     "orig:audition:perf.summary": {
-      "h": "c162f16bf8b6",
-      "t": "**長錄音準備匯出時，Audition 和 Audacity 讓你等得比較少。** 限制音量並儲存一段半小時的錄音，在這兩款中都只花幾秒，SoundCraft 則將近一分鐘，每次重做匯出你都會感受到這段停頓。\n\n開啟長錄音和混音十幾首短音軌，在這三款中都夠快，不會成為決定因素。其他編輯工作和特效沒有計時。"
+      "h": "cdf73527ec31",
+      "t": "**當一段長錄音準備好要匯出時，Audition 和 Audacity 讓你等待的時間較少。** 無論使用哪一款，對一段半小時錄音進行限幅並儲存都只需幾秒鐘，相較之下 SoundCraft 需要將近一分鐘，每次重做匯出時你都會感受到這段停頓。\n\n三款應用程式開啟長錄音和混音十幾首短音軌的速度都夠快，不會成為決定因素。其他編輯工作和特效不計時。"
     },
     "orig:audition:perf.scope": {
       "h": "171f83ad8584",
@@ -569,8 +569,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:audition:trial.summary": {
-      "h": "c162f16bf8b6",
-      "t": "**長錄音準備匯出時，Audition 和 Audacity 讓你等得比較少。** 限制音量並儲存一段半小時的錄音，在這兩款中都只花幾秒，SoundCraft 則將近一分鐘，每次重做匯出你都會感受到這段停頓。\n\n開啟長錄音和混音十幾首短音軌，在這三款中都夠快，不會成為決定因素。其他編輯工作和特效沒有計時。"
+      "h": "cdf73527ec31",
+      "t": "**當一段長錄音準備好要匯出時，Audition 和 Audacity 讓你等待的時間較少。** 無論使用哪一款，對一段半小時錄音進行限幅並儲存都只需幾秒鐘，相較之下 SoundCraft 需要將近一分鐘，每次重做匯出時你都會感受到這段停頓。\n\n三款應用程式開啟長錄音和混音十幾首短音軌的速度都夠快，不會成為決定因素。其他編輯工作和特效不計時。"
     },
     "cmp:audition:trial.method": {
       "h": "93a0c54b5a04",
@@ -635,14 +635,6 @@
     "cmp:audition:qa[4][2]": {
       "h": "6790adaa0263",
       "t": "從 Audacity 匯出"
-    },
-    "gr:alternatives/audition:Adobe Audition:Development.s": {
-      "h": "34df1488d852",
-      "t": "我們無法開啟 Adobe 的版本說明，也沒有找到其他列出每次 Adobe Audition 更新日期的清單。"
-    },
-    "gr:alternatives/audition:Adobe Audition:Development.st": {
-      "h": "5f1009f86533",
-      "t": "沒有公開紀錄"
     },
     "cmp:audition:gridIntro": {
       "h": "e1ece926be71",

@@ -109,8 +109,8 @@
       "t": "Was übernommen wird"
     },
     "rev:super-productivity:compat.table.takeaway": {
-      "h": "1c228903bfd7",
-      "t": "Probiere es zuerst mit einem Projekt aus. Prüfe wiederkehrende Termine und richte Erinnerungen neu ein, bevor du Todoist nicht mehr nutzt."
+      "h": "ea7077a3312d",
+      "t": "Abschnitte, Erinnerungen, angehängte Dateien, erledigte Aufgaben und Unteraufgaben-Labels bleiben beim Import zurück, und Todoist CSV-Dateien können nicht gelesen werden."
     },
     "rev:super-productivity:compat.table.col[0]": {
       "h": "6e7d50e84f47",

@@ -57,8 +57,8 @@
       "t": "**La lecture d'un plan de requête demande plus de travail.** Un plan visuel est toujours une requête dans TablePlus. Sur PostgreSQL, vous pouvez exécuter EXPLAIN vous-même et lire le texte qu'il renvoie."
     },
     "alt:tableplus:orig.rev.bad[2]": {
-      "h": "3e368d571c9d",
-      "t": "**Vérifiez d'abord votre base de données.** TablePlus ne répertorie pas Firebird ou Teradata parmi ses bases de données prises en charge. DBeaver Community répertorie les deux."
+      "h": "d07b644a05f8",
+      "t": "**TablePlus n'annonce ni Firebird ni Teradata.** DBeaver Community annonce les deux."
     },
     "alt:tableplus:orig.rev.q[0].text": {
       "h": "b1c36d994d3c",
@@ -109,8 +109,8 @@
       "t": "Comment la licence unique de TablePlus résiste-t-elle ?"
     },
     "alt:tableplus:orig.rev.qa[0].a": {
-      "h": "120cb87b5521",
-      "t": "**Vous conservez l'application, pas les mises à jour les plus récentes.** Une licence de bureau unique vous permet de conserver la dernière version couverte par votre année de mises à jour, bien qu'un utilisateur de TablePlus pense que l'application s'est mise à jour au-delà de ce que couvrait sa licence. Vérifiez les conditions de renouvellement séparément si vous bénéficiez d’un forfait d’équipe annuel."
+      "h": "476396086f88",
+      "t": "**Vous gardez l’app, pas les mises à jour plus récentes.** Une licence bureau unique vous permet de conserver la dernière version couverte par votre année de mises à jour, même si un utilisateur de TablePlus pense que l’app s’est mise à jour au-delà de ce que sa licence couvrait."
     },
     "alt:tableplus:orig.rev.qa[0].sources[0]": {
       "h": "265a92ad3e89",

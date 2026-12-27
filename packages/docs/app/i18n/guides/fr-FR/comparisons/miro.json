@@ -29,16 +29,16 @@
       "t": "**Les gens peuvent voter là où sont les idées.** Miro liste le vote et un chronomètre à partir de Starter. Vous pouvez donner à tout le monde quelques minutes pour choisir les suggestions à discuter."
     },
     "alt:miro:orig.rev.bad[0]": {
-      "h": "7d7c2f03581b",
-      "t": "**Inviter un membre de l'équipe peut alourdir votre facture.** Miro facture les sièges membres sur les plans payants. Vérifiez si un lien visiteur suffira avant d'ajouter un client à votre équipe."
+      "h": "b534d1b8f60d",
+      "t": "**Inviter un membre d'équipe peut alourdir votre facture.** Miro facture les sièges membres sur les formules payantes, même lorsqu'un lien visiteur suffirait pour un client."
     },
     "alt:miro:orig.rev.bad[1]": {
       "h": "593474d22db4",
       "t": "**Retrouver une ancienne idée peut prendre plus de temps.** Un utilisateur de Miro dit qu'il lui faut plus de temps pour retrouver le dessin d'un coéquipier sur le tableau que pour retrouver un texte dans un document."
     },
     "alt:miro:orig.rev.bad[2]": {
-      "h": "ed901ea00f94",
-      "t": "**Les visiteurs ne peuvent que regarder sur Free.** Miro liste l'édition par les visiteurs à partir de Starter. Vérifiez votre plan avant d'inviter des clients à ajouter des idées sur un tableau."
+      "h": "2642a9f14a47",
+      "t": "**Les visiteurs peuvent seulement regarder en formule Free.** Miro réserve la modification visiteur à partir de Starter, donc les clients ne peuvent pas ajouter d'idées à un tableau sur la formule gratuite."
     },
     "alt:miro:orig.rev.q[0].text": {
       "h": "1453930b6b09",
@@ -133,12 +133,12 @@
       "t": "Excalidraw est un tableau blanc gratuit pour dessiner avec des invités. Ils peuvent **rejoindre avec un lien sans créer de compte**."
     },
     "alt:miro:app:excalidraw.slides[0].alt": {
-      "h": "31aef7811ff5",
-      "t": "Un plan de lancement dans Excalidraw. La boîte Build est déplacée vers la droite puis ramenée, et ses flèches restent attachées."
+      "h": "b73d1aee06a2",
+      "t": "Un organigramme d’accès par lien partagé dans Excalidraw. Le losange Has access? est tiré vers le bas avec ses trois flèches liées qui suivent, puis l’action est annulée pour revenir au point de départ."
     },
     "alt:miro:app:excalidraw.slides[0].clip.alt": {
-      "h": "31aef7811ff5",
-      "t": "Un plan de lancement dans Excalidraw. La boîte Build est déplacée vers la droite puis ramenée, et ses flèches restent attachées."
+      "h": "b73d1aee06a2",
+      "t": "Un organigramme d’accès par lien partagé dans Excalidraw. Le losange Has access? est tiré vers le bas avec ses trois flèches liées qui suivent, puis l’action est annulée pour revenir au point de départ."
     },
     "alt:miro:app:excalidraw.slides[1].alt": {
       "h": "9eff4aec2802",
@@ -169,8 +169,8 @@
       "t": "**Vous mènerez l'atelier vous-même.** Le plan gratuit d'Excalidraw ne liste ni vote ni chronomètre, vous comptez donc les mains et surveillez l'horloge."
     },
     "alt:miro:app:excalidraw.rev.bad[1]": {
-      "h": "d00946a3d2c7",
-      "t": "**Enregistrez un fichier par tableau.** Excalidraw gratuit garde un seul dessin dans le navigateur, et effacer ses données peut l'effacer. Excalidraw liste les dossiers en ligne sous Plus."
+      "h": "226fcad381ee",
+      "t": "**Excalidraw gratuit ne conserve qu'un seul dessin dans le navigateur.** Effacer les données du navigateur peut l'effacer ; Excalidraw réserve les dossiers en ligne à Plus."
     },
     "alt:miro:app:excalidraw.rev.bad[2]": {
       "h": "312da7966dae",
@@ -353,16 +353,16 @@
       "t": "Puis-je continuer à modifier un tableau Miro si je change d'outil ?"
     },
     "alt:miro:compat.body": {
-      "h": "2724d92c9035",
-      "t": "**Enregistrez une copie du tableau terminé pour le partager**, puis recommencez le dessin en direct dans le nouvel outil."
+      "h": "a84369702ccb",
+      "t": "**Les tableaux Miro entiers ne sont pas transférables comme fichiers modifiables.** Ni Excalidraw ni Mermaid Live Editor n’importe un tableau Miro, donc les nouveaux dessins en direct y repartent de zéro."
     },
     "alt:miro:compat.evidence": {
       "h": "95d2e04f236c",
       "t": "Les plans d'Excalidraw pour les outils de migration"
     },
     "alt:miro:compat.table.takeaway": {
-      "h": "5c1f59f0a80a",
-      "t": "Conservez l’original dans Miro tant que votre équipe le modifie encore. Aucune des deux alternatives ne liste de moyen d’importer un tableau Miro entier."
+      "h": "bd3fce736b47",
+      "t": "**Aucune des deux alternatives n’importe un tableau Miro entier.** Seuls les organigrammes Mermaid (.mmd) passent comme diagrammes modifiables."
     },
     "alt:miro:compat.table.caption": {
       "h": "e180eaf4bf65",

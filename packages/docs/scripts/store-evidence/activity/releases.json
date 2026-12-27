@@ -10,17 +10,16 @@
     "released": 12
   },
   "Adobe After Effects": {
-    "source": "https://github.com/AdobeDocs/after-effects-feature-history",
-    "secondSource": "https://www.provideocoalition.com/tag/after-effects/",
+    "source": "https://github.com/ThioJoe/Adobe-Apps-Version-History/blob/main/data/AEFT.json",
+    "secondSource": "https://github.com/cocopuff2u/AOFA/blob/master/latest_adobe_files/adobe_version_history.json",
     "counted": 12,
-    "released": 5,
-    "unknown": 7
+    "released": 5
   },
   "Adobe Audition": {
-    "source": "https://helpx.adobe.com/audition/kb/fixed-issues.html",
+    "source": "https://github.com/ThioJoe/Adobe-Apps-Version-History/blob/main/data/AUDT.json",
+    "secondSource": "https://github.com/cocopuff2u/AOFA/blob/master/latest_adobe_files/adobe_version_history.json",
     "counted": 12,
-    "released": 0,
-    "unknown": 12
+    "released": 4
   },
   "Adobe Illustrator": {
     "source": "https://helpx.adobe.com/illustrator/release-notes.html",
@@ -77,16 +76,19 @@
     "released": 12
   },
   "Apple Notes": {
-    "source": "https://support.apple.com/en-us/100100",
+    "source": "https://github.com/CVEProject/cvelistV5/blob/main/cves/2025/43xxx/CVE-2025-43410.json",
+    "secondSource": "https://www.macrumors.com/2026/09/17/new-features-changes-macos-27/",
     "counted": 12,
-    "released": 0,
-    "unknown": 12
+    "released": 2,
+    "unknown": 5
   },
   "Arc": {
-    "source": "https://resources.arc.net/hc/en-us/articles/44412972248471-Arc-Sunset-Key-Dates-and-What-to-Expect",
+    "source": "https://github.com/Homebrew/homebrew-cask/commits/master/Casks/a/arc.rb",
+    "secondSource": "https://resources.arc.net/hc/en-us/articles/44412972248471-Arc-Sunset-Key-Dates-and-What-to-Expect",
     "counted": 12,
-    "released": 0,
-    "discontinued": true
+    "released": 12,
+    "discontinued": true,
+    "historicalPeriod": "12/2025–11/2026"
   },
   "ArmorPaint": {
     "source": "https://github.com/armory3d/armory/releases",
@@ -283,7 +285,7 @@
     "secondSource": "https://github.com/blacktop/ipsw-diffs",
     "counted": 12,
     "released": 3,
-    "unknown": 5
+    "unknown": 4
   },
   "Firefox": {
     "source": "https://github.com/Homebrew/homebrew-cask/commits/HEAD/Casks/f/firefox.rb",
@@ -296,10 +298,10 @@
     "released": 4
   },
   "Gemini": {
-    "source": "https://support.google.com/gemini/answer/18560919",
+    "source": "https://gemini.google/release-notes/",
+    "secondSource": "https://workspaceupdates.googleblog.com/feeds/posts/default/-/Gemini%20App",
     "counted": 12,
-    "released": 0,
-    "unknown": 12
+    "released": 12
   },
   "GenOffice Docs": {
     "source": "https://github.com/genspark-ai/genoffice/releases",
@@ -326,15 +328,17 @@
     "released": 5
   },
   "Gmail": {
-    "source": "https://workspaceupdates.googleblog.com/search/label/Gmail",
+    "source": "https://knowledge.workspace.google.com/admin/releases/whats-new",
+    "secondSource": "https://workspaceupdates.googleblog.com/feeds/posts/default/-/Gmail",
     "counted": 12,
     "released": 5,
-    "unknown": 4
+    "unknown": 7
   },
   "Google Calendar": {
-    "source": "https://workspaceupdates.googleblog.com/search/label/Google%20Calendar",
+    "source": "https://knowledge.workspace.google.com/admin/releases/whats-new",
+    "secondSource": "https://workspaceupdates.googleblog.com/feeds/posts/default/-/Google%20Calendar",
     "counted": 12,
-    "released": 4,
+    "released": 7,
     "unknown": 5
   },
   "Google Chrome": {
@@ -344,9 +348,10 @@
   },
   "Google Docs": {
     "source": "https://knowledge.workspace.google.com/admin/releases/whats-new",
+    "secondSource": "https://workspaceupdates.googleblog.com/feeds/posts/default/-/Google%20Docs",
     "counted": 12,
-    "released": 0,
-    "unknown": 12
+    "released": 7,
+    "unknown": 5
   },
   "Google Drive": {
     "source": "https://github.com/Homebrew/homebrew-cask/commits/HEAD/Casks/g/google-drive.rb",
@@ -361,15 +366,17 @@
   },
   "Google Sheets": {
     "source": "https://knowledge.workspace.google.com/admin/releases/whats-new",
+    "secondSource": "https://workspaceupdates.googleblog.com/feeds/posts/default/-/Google%20Sheets",
     "counted": 12,
-    "released": 0,
-    "unknown": 12
+    "released": 9,
+    "unknown": 3
   },
   "Google Slides": {
     "source": "https://knowledge.workspace.google.com/admin/releases/whats-new",
+    "secondSource": "https://workspaceupdates.googleblog.com/feeds/posts/default/-/Google%20Slides",
     "counted": 12,
-    "released": 0,
-    "unknown": 12
+    "released": 5,
+    "unknown": 7
   },
   "Graphviz Online": {
     "source": "https://api.github.com/repos/dreampuf/GraphvizOnline/deployments?environment=github-pages&per_page=100",
@@ -544,10 +551,10 @@
     "released": 12
   },
   "Midjourney": {
-    "source": "https://www.midjourney.com/release-notes",
+    "source": "https://felloai.com/midjourney-v8-1-review/",
     "counted": 12,
-    "released": 0,
-    "unknown": 12
+    "released": 3,
+    "unknown": 9
   },
   "Miro": {
     "source": "https://miro.com/whats-new/",
@@ -664,11 +671,10 @@
     "released": 12
   },
   "Premiere Pro": {
-    "source": "https://www.provideocoalition.com/tag/premiere-pro/",
-    "secondSource": "https://postperspective.com/tag/adobe/",
+    "source": "https://github.com/ThioJoe/Adobe-Apps-Version-History/blob/main/data/PPRO.json",
+    "secondSource": "https://github.com/cocopuff2u/AOFA/blob/master/latest_adobe_files/adobe_version_history.json",
     "counted": 12,
-    "released": 5,
-    "unknown": 7
+    "released": 10
   },
   "QCAD Community": {
     "source": "https://qcad.org/en/changelog/",

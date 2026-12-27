@@ -29,20 +29,20 @@
       "t": "Wenn Sie zehn statt zwanzig Minuten haben, blenden Sie die Folien aus, die Sie überspringen können. Sie bleiben für den längeren Vortrag im Deck."
     },
     "rev:deckcraft:snag": {
-      "h": "994278ce693d",
-      "t": "Prüfen Sie das Layout auf dem Computer, von dem aus Sie präsentieren werden. Einige Folien sahen hier anders aus, obwohl die Änderungen in PowerPoint übernommen wurden."
+      "h": "89cf60aa50c8",
+      "t": "**Manche Folien sahen auf dem Präsentationscomputer anders aus, obwohl die Bearbeitungen es zurück nach PowerPoint schafften.**"
     },
     "rev:deckcraft:comparison": {
       "h": "5697d03daef4",
       "t": "Funktionen"
     },
     "rev:deckcraft:tradeoff": {
-      "h": "d136f5ac6c2d",
-      "t": "**Üben Sie Folien, die Schritt für Schritt aufgebaut werden.** DeckCraft unterstützt nur einige PowerPoint-Animationen.\n\nDeckCraft führt einen MCP-Server auf, mit dem ein Coding-Agent Folien bearbeiten kann. Für PowerPoint-Makros brauchen Sie weiterhin PowerPoint, da DeckCraft keine .pptm-Dateien öffnen kann."
+      "h": "c2a1af7cec2b",
+      "t": "**DeckCraft unterstützt nur einige PowerPoint-Animationen.** Folien, die Schritt für Schritt aufgebaut werden, können Schritte verlieren.\n\nDeckCraft führt einen MCP-Server auf, mit dem ein Coding-Agent Folien bearbeiten kann. Für PowerPoint-Makros brauchen Sie weiterhin PowerPoint, weil DeckCraft .pptm-Dateien nicht öffnen kann."
     },
     "rev:deckcraft:takeaway": {
-      "h": "36beaf61a365",
-      "t": "DeckCraft eignet sich für Vorträge, die Sie selbst schreiben, wenn Sie auf dem Präsentationscomputer proben können. Für eine Firmentypografie verwenden Sie die Mac-App mit installierter Schrift.\n\n**Behalten Sie PowerPoint für Video, komplexe Animationen oder Diagramme, die ein Kollege aktualisieren muss.** Eine Probe kann ein kaputtes Video offenbaren, aber ein Diagramm kann gut aussehen, selbst nachdem es seine Daten verloren hat."
+      "h": "ecb440232039",
+      "t": "DeckCraft eignet sich für Vorträge, die du selbst schreibst. Für eine Firmentypografie verwende die Mac-App mit installierter Schrift.\n\n**Behalte PowerPoint für Video, komplexe Animationen oder Diagramme, die ein Kollege aktualisieren muss.** Ein Diagramm kann gut aussehen, nachdem es seine Daten verloren hat."
     },
     "rev:deckcraft:feedback": {
       "h": "615e661943df",
@@ -73,12 +73,12 @@
       "t": "**Unternehmensschriftarten können sich ändern.** Die Version, die Sie hier installieren, kann keine Schriftarten auf Ihrem Computer verwenden. DeckCraft für Mac kann das."
     },
     "rev:deckcraft:v.bad[1]": {
-      "h": "cdfb3c8c5c5d",
-      "t": "**Bewahren Sie eine Kopie aller Diagramme mit eingebetteten Daten auf.** Die eigenen Tests von DeckCraft zeigen, dass beim Bearbeiten eines Diagramms die Excel-Arbeitsmappe entfernt werden kann."
+      "h": "03d9d9b64fe4",
+      "t": "**Das Bearbeiten eines Diagramms mit eingebetteten Daten kann seine Excel-Arbeitsmappe entfernen.** Die eigenen Tests von DeckCraft zeigten, dass die eingebetteten Daten nach dem Bearbeiten eines Diagramms verschwunden waren."
     },
     "rev:deckcraft:v.bad[2]": {
-      "h": "852166af73e8",
-      "t": "**Üben Sie mit angeschlossenem Präsentationsbildschirm.** Nutzer haben von Abstürzen, nicht abgespielten Videos und Sprechernotizen auf dem Bildschirm des Publikums berichtet."
+      "h": "951d4365636e",
+      "t": "**Abstürze, Videos, die nicht abgespielt werden, und Referentennotizen auf dem Publikum-Bildschirm wurden gemeldet.**"
     },
     "rev:deckcraft:v.bad[3]": {
       "h": "252e6cb76583",
@@ -137,8 +137,8 @@
       "t": "Was Sie mitbringen"
     },
     "rev:deckcraft:compat.table.takeaway": {
-      "h": "c89931274b3b",
-      "t": "Behalten Sie das Original, bis Ihr Kollege bestätigt, dass sich die Diagrammdaten weiterhin bearbeiten lassen."
+      "h": "195ac04782c2",
+      "t": "**Das Bearbeiten eines Diagramms kann seine verknüpfte Excel-Arbeitsmappe entfernen.**"
     },
     "rev:deckcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -153,8 +153,8 @@
       "t": "12 von 19 sahen in beiden Apps richtig aus"
     },
     "rev:deckcraft:compat.table.row[0].c[1]": {
-      "h": "21dafe30a82f",
-      "t": "Jede Datei behielt Ihre Änderung, und 18 von 19 sahen in PowerPoint wieder richtig aus. Einige Folien können in DeckCraft selbst anders aussehen, prüfen Sie also beide, bevor Sie senden."
+      "h": "8f0ffaa2ecb7",
+      "t": "Alle 19 Decks behielten unsere Bearbeitung, und 18 sahen zurück in PowerPoint richtig aus. Sieben von 19 sahen im Webeditor von DeckCraft selbst anders aus."
     },
     "rev:deckcraft:compat.table.row[1].c[0]": {
       "h": "c0a3d0212a5c",
@@ -177,8 +177,8 @@
       "t": "Kann ich mich bei einer Präsentation vor Publikum auf DeckCraft verlassen?"
     },
     "rev:deckcraft:story:presenting-with-deckcraft.body": {
-      "h": "1cbb2267113c",
-      "t": "**Proben Sie Folienwechsel auf dem Computer, von dem aus Sie präsentieren werden.** Beide Apps legen Effekte zwischen Folien auf der Registerkarte Transitions ab, aber manche Effekte sehen in DeckCraft anders aus.\n\nDeckCraft öffnet Referentennotizen in einem separaten Fenster. Halten Sie es auf Ihrem eigenen Bildschirm und prüfen Sie die Zuschaueranzeige, weil ein Präsentator die Notizen dort ebenfalls sah.\n\nDeckCraft führt 64 Animationseffekte auf und unterstützt kein WMV-Video. Nutzer meldeten einen Absturz auf einem MacBook Pro mit Touch Bar und ein Video, das unter Linux nicht startete."
+      "h": "a956153d9d23",
+      "t": "**Effekte können in DeckCraft anders aussehen, und Sprechernotizen können das Publikumsdisplay erreichen.** Beide Apps legen Effekte zwischen Folien auf der Registerkarte Transitions ab, aber manche Effekte sehen in DeckCraft anders aus.\n\nDeckCraft öffnet Sprechernotizen in einem separaten Fenster. Behalte es auf deinem eigenen Bildschirm, denn ein Präsentator sah die Notizen auch auf dem Publikumsdisplay.\n\nDeckCraft führt 64 Animationseffekte auf und unterstützt kein WMV-Video. Nutzer meldeten einen Absturz auf einem MacBook Pro mit Touch Bar und ein Video, das unter Linux nicht startete."
     },
     "rev:deckcraft:story:presenting-with-deckcraft.img[0].alt": {
       "h": "3b351f54d371",
@@ -381,8 +381,8 @@
       "t": "GitHub, 2026"
     },
     "rev:deckcraft:note:editable-pptx-files": {
-      "h": "fde81b151fe7",
-      "t": "DeckCraft öffnet und speichert PPTX-Dateien. Arbeiten Sie mit einer Kopie, wenn Sie Änderungen zurücksenden müssen."
+      "h": "943ecd89c86e",
+      "t": "DeckCraft öffnet und speichert PPTX-Dateien, aber Bearbeitungen können eingebettete Diagrammdaten und einige Animationen verlieren."
     },
     "rev:deckcraft:note:live-editing": {
       "h": "8bea2a5a4be1",
@@ -417,12 +417,12 @@
       "t": "Hinterlassen Sie einen Kommentar auf einer Folie in DeckCraft."
     },
     "rev:deckcraft:note:slide-transitions": {
-      "h": "e0c18ba317c2",
-      "t": "Einige Effekte sehen in DeckCraft anders aus. Üben Sie die wichtigen Effekte."
+      "h": "66b2b0c29ef1",
+      "t": "Einige Effekte sehen in DeckCraft anders aus."
     },
     "rev:deckcraft:note:font-replacement": {
-      "h": "27370831538c",
-      "t": "DeckCraft ändert jeweils eine Schriftart. Prüfen Sie nach jeder Änderung die kleinen Beschriftungen."
+      "h": "f419f559bfe9",
+      "t": "DeckCraft ändert eine Typografie nach der anderen, sodass kleine Beschriftungen eine separate Änderung brauchen."
     },
     "orig:powerpoint:plans": {
       "h": "5a9830b3be3d",

@@ -69,16 +69,16 @@
       "t": "**Certains trouvent l’application légère.** Des personnes passées de VS Code apprécient la rapidité de Zed."
     },
     "rev:zed:v.bad[0]": {
-      "h": "d2984f97ef75",
-      "t": "**Vérifiez vos extensions avant de changer.** Les options d’extension documentées par Zed ne comprennent pas de panneaux personnalisés, comme un explorateur de base de données."
+      "h": "2c5c6adab42f",
+      "t": "**Les extensions Zed ne peuvent pas ajouter de panneaux personnalisés, comme un navigateur de base de données.**"
     },
     "rev:zed:v.bad[1]": {
       "h": "b8be6abd29b5",
       "t": "**Il n’y a pas d’éditeur complet pour les notebooks.** Zed indique qu’il peut exécuter des cellules de code dans un fichier ordinaire et afficher les résultats. VS Code ouvre les notebooks Jupyter avec une extension gratuite."
     },
     "rev:zed:v.bad[2]": {
-      "h": "2566590df3db",
-      "t": "**Essayez d’abord les outils propres au langage de votre projet.** Un développeur Python revenait régulièrement à PyCharm. Un autre a trouvé que VS Code gérait mieux un grand projet TypeScript."
+      "h": "4d696b655c73",
+      "t": "**Les personnes qui viennent de PyCharm y reviennent souvent.** Un développeur Python continuait de revenir à PyCharm. Un autre a trouvé que VS Code gérait mieux un gros projet TypeScript."
     },
     "rev:zed:win.alt": {
       "h": "62042fd90867",
@@ -105,8 +105,8 @@
       "t": "Votre configuration VS Code fonctionne-t-elle dans Zed ?"
     },
     "rev:zed:compat.body": {
-      "h": "073aeac9bcbd",
-      "t": "**Avant de changer d’outil, cherchez dans le catalogue de Zed les extensions dont vous dépendez.** Testez aussi votre formateur de code et votre débogueur sur un vrai projet."
+      "h": "03d2ad41a967",
+      "t": "**Zed a son propre catalogue d’extensions et ne peut pas exécuter les extensions VS Code.**"
     },
     "rev:zed:compat.evidence": {
       "h": "033267ecf12b",
@@ -117,8 +117,8 @@
       "t": "Ce que vous conservez"
     },
     "rev:zed:compat.table.takeaway": {
-      "h": "271cf4dc5b7e",
-      "t": "**Vos fichiers de projet restent utilisables dans Zed.** Une petite modification revient propre, à part un fichier qui a gagné un saut de ligne final."
+      "h": "036591c627bb",
+      "t": "**Vos fichiers de projet restent utilisables dans Zed.** Nos modifications correspondaient presque octet pour octet aux originaux ; un fichier a gagné un saut de ligne final."
     },
     "rev:zed:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -161,8 +161,8 @@
       "t": "**Selon Zed, vous pouvez vous connecter à Claude, Codex, Copilot ou OpenCode.** Votre fournisseur gère la connexion et la facturation, et Zed ne facture pas de frais supplémentaires pour la connexion."
     },
     "rev:zed:story:agents.b[1].t[0]": {
-      "h": "b953e8721acf",
-      "t": "**Vérifiez que votre forfait couvre l’agent que vous souhaitez utiliser.**"
+      "h": "cdffbeedc09d",
+      "t": "**L’agent que vous pouvez utiliser dépend du forfait de votre fournisseur.**"
     },
     "rev:zed:story:agents.b[2].img[0].alt": {
       "h": "7723e22d9236",
@@ -365,8 +365,8 @@
       "t": "Zed en pause à la ligne 16 d’un script, avec les cadres du débogueur, la console et le terminal alignés sous le code"
     },
     "rev:zed:story:debugging.b[3].t[0]": {
-      "h": "ab366366823a",
-      "t": "Votre langage compte plus que la disposition. Vérifiez que Zed propose un débogueur pour le vôtre, puis essayez-le sur votre projet."
+      "h": "d30fe5a355a4",
+      "t": "**Votre langage compte plus que la disposition.** Zed prend en charge Python, JavaScript, Go, Rust et C++ dès l’installation, et les autres langages nécessitent une extension."
     },
     "rev:zed:story:debugging.credit[0]": {
       "h": "c707ee4ecc24",
@@ -421,8 +421,8 @@
       "t": "Zed prend-il en charge mon langage de programmation ?"
     },
     "rev:zed:qa[3][1]": {
-      "h": "d8a3c9b5f330",
-      "t": "**Vérifiez d’abord les langages pris en charge par Zed.** Zed cite Python, JavaScript, Go, Rust et C++ parmi les langages pris en charge d’emblée. Les autres langages nécessitent une extension."
+      "h": "2bbac4819c93",
+      "t": "**Zed prend en charge Python, JavaScript, Go, Rust et C++ dès l’installation.** Les autres langages nécessitent une extension."
     },
     "rev:zed:qa[3][2]": {
       "h": "d1ade182444f",
@@ -573,12 +573,12 @@
       "t": "Zed vous permet de modifier les fichiers directement dans les résultats de recherche. VS Code peut afficher plusieurs fichiers modifiés ensemble pour les modifier, mais ses résultats de recherche ne fonctionnent pas de cette façon."
     },
     "rev:zed:note:web-requests": {
-      "h": "cdc9df0294ac",
-      "t": "VS Code propose une extension gratuite appelée httpYac pour cela. L’extension HTTP Kulala de Zed nécessite aussi un outil distinct et une commande à configurer vous-même."
+      "h": "9185a238bd4d",
+      "t": "VS Code dispose de l’extension gratuite httpYac. L’extension HTTP Kulala de Zed nécessite un outil distinct."
     },
     "rev:zed:note:collab": {
-      "h": "30cd71eb8892",
-      "t": "La collaboration en direct est intégrée à Zed. Elle n’est pas vérifiée dans VS Code."
+      "h": "ab5b112cc5f7",
+      "t": "Zed intègre la collaboration en direct. Dans VS Code, les collaborateurs utilisent l’extension gratuite Live Share de Microsoft."
     },
     "rev:zed:note:containers": {
       "h": "6e2698e26603",
@@ -613,8 +613,8 @@
       "t": "Les deux éditeurs peuvent renommer un symbole dans tout un projet ou transformer un bloc de code en fonction. Les options dépendent du langage."
     },
     "rev:zed:note:debugging": {
-      "h": "e3b110bbf382",
-      "t": "Zed inclut des débogueurs."
+      "h": "b3d135a497ec",
+      "t": "Zed et VS Code ont tous deux des débogueurs."
     },
     "rev:zed:note:ai": {
       "h": "02505c0830f1",
@@ -629,8 +629,8 @@
       "t": "Dans les deux éditeurs, vous pouvez conserver une modification d’un agent et supprimer les autres."
     },
     "rev:zed:note:agents": {
-      "h": "2c843abd4143",
-      "t": "Les deux éditeurs citent Claude Code et Codex."
+      "h": "8a8d0c97cbbb",
+      "t": "Les deux éditeurs prennent en charge Claude Code et Codex."
     },
     "rev:zed:note:parallel": {
       "h": "c33376d0d134",
@@ -657,8 +657,8 @@
       "t": "Les deux éditeurs vous permettent d’ouvrir un site exécuté sur un autre ordinateur. Dans Zed, indiquez les ports dans vos paramètres avant de vous connecter."
     },
     "rev:zed:note:vim": {
-      "h": "278b02743e81",
-      "t": "Zed intègre un mode Vim. VS Code utilise une extension."
+      "h": "06d8ea519bc2",
+      "t": "Zed intègre le mode Vim. VS Code dispose d’une extension Vim gratuite."
     },
     "orig:vs-code:plans": {
       "h": "d45c80cb7e3c",
@@ -833,8 +833,8 @@
       "t": "Non noté"
     },
     "gr:reviews/zed:Cursor:Performance.s": {
-      "h": "99703a5e9b19",
-      "t": "Cursor s’appelle maintenant Grok Build et exige une connexion avant utilisation. Nous n’avons donc pas pu le chronométrer."
+      "h": "4693b95c5b1d",
+      "t": "Nous n’avons pas chronométré Cursor depuis qu’il est devenu Grok Build."
     },
     "gr:reviews/zed:Cursor:Performance.st": {
       "h": "51e3a01219f2",

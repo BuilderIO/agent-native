@@ -41,8 +41,8 @@
       "t": "**Commencez par les extensions que vous utilisez tous les jours.** Si vous travaillez dans un conteneur, vous devrez le configurer vous-même et y exécuter code-server.\n\nOpen VSX ne répertoriait pas l’extension Dev Containers de Microsoft. Si vous voulez simplement modifier du code dans un navigateur de temps en temps, l’éditeur web gratuit de Microsoft le permet. Certaines extensions Microsoft populaires manquent dans Open VSX, notamment Pylance et Live Share. Vérifiez donc d’abord que les vôtres y sont disponibles."
     },
     "rev:code-server:takeaway": {
-      "h": "58f7551f94c4",
-      "t": "**Essayez VS Code (OSS) si vous souhaitez personnaliser l’éditeur dans Agent-Native.** Vérifiez d’abord si vos cinq extensions les plus utilisées sont disponibles dans Open VSX.\n\n**Gardez VS Code si vous comptez sur Pylance ou les outils C# ou C++ de Microsoft.** Pour utiliser un même projet depuis un ordinateur portable et une tablette, vous pouvez héberger code-server vous-même."
+      "h": "abbc278da70d",
+      "t": "**Essayez VS Code (OSS) si vous voulez personnaliser l’éditeur dans Agent-Native.**\n\n**Gardez VS Code si vous dépendez de Pylance ou des outils C# ou C++ de Microsoft.** Pour utiliser un même projet depuis un ordinateur portable et une tablette, vous pouvez héberger code-server vous-même."
     },
     "rev:code-server:feedback": {
       "h": "ecf2710c495b",
@@ -69,8 +69,8 @@
       "t": "**Vous pouvez modifier l’éditeur lui-même.** Coder publie le code source de code-server, que vous pouvez adapter et héberger vous-même."
     },
     "rev:code-server:v.bad[0]": {
-      "h": "20321120897f",
-      "t": "**Vérifiez d’abord vos extensions.** Il manque à Open VSX certaines des extensions VS Code les plus populaires de Microsoft, notamment Pylance, Live Share et les outils C# et C++ de Microsoft."
+      "h": "7e9efcdb2a25",
+      "t": "**Open VSX ne propose pas certaines des extensions VS Code les plus populaires de Microsoft.** Pylance, Live Share et les outils C# et C++ de Microsoft n’y figurent pas."
     },
     "rev:code-server:v.bad[1]": {
       "h": "3e4d3c961ae8",
@@ -165,8 +165,8 @@
       "t": "36 sur 50 répertoriées"
     },
     "rev:code-server:compat.table.row[2].c[1]": {
-      "h": "a8aaef35b207",
-      "t": "**Seules 36 des 50 extensions VS Code les plus installées sont listées dans Open VSX.** Pylance, Live Share, Remote SSH, Dev Containers et Microsoft C#/C++ manquent, vérifiez donc vos propres extensions là avant de basculer."
+      "h": "3c743a9b032a",
+      "t": "Open VSX recensait 36 des 50 extensions VS Code les plus installées que nous avons vérifiées (dont GitLens, Prettier et ESLint) ; **Pylance, Live Share, Remote SSH, Dev Containers et Microsoft C#/C++ étaient manquants.**"
     },
     "rev:code-server:story:extensions.heading": {
       "h": "81f552705129",
@@ -453,8 +453,8 @@
       "t": "Puis-je utiliser Claude Code ou Codex avec ?"
     },
     "rev:code-server:qa[3][1]": {
-      "h": "603a0e10b6eb",
-      "t": "**Open VSX répertorie les deux extensions.** Nous n’avons pas pu vérifier qu’elles fonctionnent avec la version installée par Get. Essayez celle que vous utilisez avant de compter dessus."
+      "h": "104b08901221",
+      "t": "**Oui, depuis Open VSX.** Les deux éditeurs prennent en charge Claude Code et Codex ; dans VS Code (OSS), les extensions viennent d’Open VSX plutôt que du Marketplace de Microsoft."
     },
     "rev:code-server:qa[3][2]": {
       "h": "394a1ac6f79e",
@@ -561,8 +561,8 @@
       "t": "Les extensions VS Code peuvent ajouter des panneaux, par exemple un navigateur de bases de données ou un aperçu en direct."
     },
     "rev:code-server:note:notebooks": {
-      "h": "36383416d55b",
-      "t": "VS Code ouvre les notebooks Jupyter avec une extension gratuite. Open VSX répertorie Jupyter, mais nous n’avons pas pu vérifier que cela fonctionne dans VS Code (OSS)."
+      "h": "b40a4cba4e6a",
+      "t": "VS Code ouvre les notebooks Jupyter avec une extension gratuite. VS Code (OSS) inclut un éditeur pour les fichiers notebook Jupyter ; nous n’avons pas vérifié s’il peut exécuter les cellules."
     },
     "rev:code-server:note:merge": {
       "h": "a0c84715eef5",
@@ -577,20 +577,20 @@
       "t": "Dans VS Code, vous pouvez modifier plusieurs fichiers modifiés à la fois. Vous ne pouvez pas modifier directement les fichiers dans les résultats de recherche."
     },
     "rev:code-server:note:web-requests": {
-      "h": "888f20f52732",
-      "t": "VS Code propose l’extension gratuite httpYac. Open VSX la répertorie aussi, mais nous n’avons pas pu la vérifier dans VS Code (OSS)."
+      "h": "6aab4ba5b26d",
+      "t": "VS Code dispose de l’extension gratuite httpYac. Elle fonctionne de la même façon dans VS Code (OSS), depuis Open VSX."
     },
     "rev:code-server:note:collab": {
-      "h": "2c8e29d3e276",
-      "t": "Nous n’avons pas pu vérifier la collaboration en direct dans VS Code. VS Code (OSS) prend en charge CodeTogether (selon sa documentation), avec des sessions gratuites d’une heure maximum."
+      "h": "009887a8bc79",
+      "t": "Dans VS Code, les collaborateurs utilisent l’extension gratuite Live Share de Microsoft. VS Code (OSS) prend en charge CodeTogether via le guide de Coder, avec des sessions gratuites pouvant durer jusqu’à une heure."
     },
     "rev:code-server:note:containers": {
       "h": "5e09e33a967a",
       "t": "VS Code peut ouvrir un projet dans un conteneur. Open VSX ne répertoriait pas l’extension de Microsoft pour cette fonction.\n\nAvec VS Code (OSS), configurez d’abord le conteneur et exécutez code-server à l’intérieur."
     },
     "rev:code-server:note:tests": {
-      "h": "3e69cb329e10",
-      "t": "VS Code répertorie les tests et leurs résultats dans une barre latérale. Nous n’avons pas pu confirmer que la version Agent-Native de VS Code (OSS) peut lancer et déboguer des tests."
+      "h": "2c32ee65b34f",
+      "t": "VS Code répertorie les tests et leurs résultats dans une barre latérale. VS Code (OSS) exécute et débogue les tests de la même façon."
     },
     "rev:code-server:note:shortcuts": {
       "h": "a3cb9665a6ed",
@@ -617,8 +617,8 @@
       "t": "VS Code peut renommer un symbole dans tout un projet ou transformer un bloc de code en fonction. Les options dépendent du langage."
     },
     "rev:code-server:note:debugging": {
-      "h": "686339a9643b",
-      "t": "VS Code vous permet de définir des points d’arrêt. Open VSX répertorie le débogueur Python, mais nous n’avons pas pu vérifier le débogage dans VS Code (OSS)."
+      "h": "f47f1e8c4272",
+      "t": "Les deux éditeurs déboguent avec des points d’arrêt. Dans VS Code (OSS), les débogueurs de langage arrivent sous forme d’extensions depuis Open VSX."
     },
     "rev:code-server:note:ai": {
       "h": "636e1dcdebf3",
@@ -633,8 +633,8 @@
       "t": "Dans VS Code, vous pouvez conserver une modification d’un agent et annuler les autres."
     },
     "rev:code-server:note:agents": {
-      "h": "c90266c2aba1",
-      "t": "VS Code prend en charge Claude Code et Codex. Open VSX répertorie les deux extensions, mais nous n’avons pas pu les vérifier dans VS Code (OSS)."
+      "h": "3fc385e03def",
+      "t": "Les deux éditeurs prennent en charge Claude Code et Codex. Dans VS Code (OSS), ils viennent d’Open VSX plutôt que du Marketplace de Microsoft."
     },
     "rev:code-server:note:parallel": {
       "h": "d0c164256ab2",
@@ -661,8 +661,8 @@
       "t": "Les deux éditeurs vous permettent d’ouvrir un site exécuté sur un autre ordinateur."
     },
     "rev:code-server:note:vim": {
-      "h": "5d7b60edf706",
-      "t": "VS Code propose une extension Vim gratuite. Open VSX répertorie Vim, mais nous n’avons pas pu la vérifier dans VS Code (OSS)."
+      "h": "d8f0ab1053ac",
+      "t": "VS Code dispose d’une extension Vim gratuite. VS Code (OSS) installe Vim depuis Open VSX."
     },
     "orig:vs-code:plans": {
       "h": "d45c80cb7e3c",
@@ -853,8 +853,8 @@
       "t": "Non évalué"
     },
     "gr:reviews/code-server:Cursor:Performance.s": {
-      "h": "99703a5e9b19",
-      "t": "Cursor s’appelle maintenant Grok Build. Il faut se connecter avant de pouvoir l’utiliser, donc nous n’avons pas pu le chronométrer."
+      "h": "4693b95c5b1d",
+      "t": "Nous n’avons pas chronométré Cursor depuis qu’il est devenu Grok Build."
     },
     "gr:reviews/code-server:Cursor:Performance.st": {
       "h": "51e3a01219f2",

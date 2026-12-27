@@ -137,8 +137,8 @@
       "t": "**VS Code (OSS) est le plus facile à prendre en main et à utiliser avec vos extensions**, mais prévoyez d’ajouter vos propres outils d’IA au lieu de compter sur ceux de Cursor."
     },
     "alt:cursor:app:code-server.rev.good[0]": {
-      "h": "05a5d296bcb5",
-      "t": "**Le catalogue d'extensions est familier.** Cursor et code-server utilisent tous deux Open VSX, alors recherchez d'abord vos extensions. Vérifiez qu'ils fonctionnent dans VS Code (OSS) avant de changer."
+      "h": "e9a9214d28cb",
+      "t": "**Le catalogue d’extensions est familier.** Cursor et code-server utilisent tous deux Open VSX, et une extension qui y figure peut malgré tout ne pas fonctionner dans VS Code (OSS)."
     },
     "alt:cursor:app:code-server.rev.good[1]": {
       "h": "f2fe1228b532",
@@ -361,8 +361,8 @@
       "t": "Zed sur les raccourcis"
     },
     "alt:cursor:compat.table.takeaway": {
-      "h": "ce5818d753c3",
-      "t": "**Vérifiez d’abord les extensions sur Open VSX** et gardez votre ancien éditeur jusqu’à ce que vos outils soient compatibles."
+      "h": "62260cb19a67",
+      "t": "**Open VSX ne répertorie pas toutes les extensions Microsoft.** Pylance, Live Share et les outils C# et C++ de Microsoft y sont absents."
     },
     "alt:cursor:compat.table.caption": {
       "h": "ae921d6f28a4",
@@ -837,8 +837,8 @@
       "t": "Aucun enregistrement public"
     },
     "gr:alternatives/cursor:Cursor:Performance.s": {
-      "h": "99703a5e9b19",
-      "t": "Cursor est maintenant Grok Build, qui vous demande de vous connecter avant de l’utiliser. Nous n’avons donc pas pu le chronométrer."
+      "h": "4693b95c5b1d",
+      "t": "Nous n’avons pas chronométré Cursor depuis qu’il est devenu Grok Build."
     },
     "gr:alternatives/cursor:Cursor:Performance.st": {
       "h": "51e3a01219f2",

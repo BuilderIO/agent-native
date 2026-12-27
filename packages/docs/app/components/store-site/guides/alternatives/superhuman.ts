@@ -102,7 +102,7 @@ export const superhumanAlternatives: AlternativesGuide = {
         bad: [
           "**It is not built around the keyboard.** Shortcuts exist, including a button for its filter bar, but clearing mail without the mouse is not the routine Thunderbird is organized around.",
           "**Sending later is not a clock.** Its Send Later button saves a message to send later instead of sending it now. We found no pick-a-time option in the built-in app.",
-          "**Check a work account before you rely on it.** Setup can find Microsoft Exchange and Office 365 servers, and your employer may still need to allow another mail app.",
+          "**Setup finds Exchange and Office 365 servers.** Your employer may still need to allow another mail app.",
         ],
         questions: [
           {
@@ -166,7 +166,7 @@ export const superhumanAlternatives: AlternativesGuide = {
           "**Custom split tabs, snooze, send later and snippets are built in.** You can also file mail with plain-English rules and ask the agent to summarize long threads or search across accounts.",
         ],
         bad: [
-          "**Check where your work mail lives.** Agent-Native Mail connects only to Gmail. If you use Microsoft 365, choose Thunderbird or keep Superhuman.",
+          "**Agent-Native Mail connects only to Gmail.** Microsoft 365 mail needs Thunderbird or Superhuman.",
           "**No phone app or offline mode yet.** It runs in a browser or inside the Agent-Native desktop app, so keep Gmail on your phone and expect to need a connection.",
           "**Disconnecting doesn’t delete what it stored.** Its privacy policy says you have to get in touch to have that removed.",
         ],

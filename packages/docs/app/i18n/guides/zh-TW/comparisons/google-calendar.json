@@ -189,8 +189,8 @@
       "t": "**邀請對象可以自行選擇時間。**他們可以從 Agent-Native Calendar 中選擇你開放預約的時段。"
     },
     "alt:google-calendar:app:calendar.rev.bad[0]": {
-      "h": "66238042b524",
-      "t": "**收取預約費用前請先確認。**我們無法確認 Agent-Native Calendar 是否能讓你收款或向訪客詢問自訂問題。"
+      "h": "32ac46b937d4",
+      "t": "**收款與自訂問題尚未確認。** 我們無法確認 Agent-Native Calendar 是否讓你收款或向賓客提出你自己的問題。"
     },
     "alt:google-calendar:app:calendar.rev.qa[0].q": {
       "h": "a0004c7e5575",
@@ -481,8 +481,8 @@
       "t": "未評分"
     },
     "gr:alternatives/google-calendar:Google Calendar:Development.s": {
-      "h": "61e760518cfc",
-      "t": "Google 發布的公告無法讓我們確認，在每個檢查月份中，哪些更新已套用至網頁版 Calendar。"
+      "h": "293c25568143",
+      "t": "我們確認 Google Calendar 網頁版在七個月內推出更新。Google 的公告沒有說明每次推播何時完成。"
     },
     "gr:alternatives/google-calendar:Google Calendar:Development.st": {
       "h": "5f1009f86533",
@@ -515,6 +515,14 @@
     "alt:google-calendar:heroNote": {
       "h": "a5817ea35b99",
       "t": "畫面中的 Agent-Native Calendar 搭配我們選配的 Focus Blocks 模組顯示，並非內建功能。"
+    },
+    "alt:google-calendar:app:calendar.slides[0].alt": {
+      "h": "b1905f1a3ccb",
+      "t": "Conflict Preview 模組將下午 1 點標為第一個可選時段，讓 Design Critique 避開預算會議。第二個選項是下午 2 點。"
+    },
+    "alt:google-calendar:app:calendar.slides[0].caption": {
+      "h": "83af58472a77",
+      "t": "搭配我們的 Conflict Preview 模組顯示。"
     }
   }
 }

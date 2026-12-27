@@ -113,8 +113,8 @@
       "t": "No espectrograma do Audacity, você pode selecionar um bipe separado da voz, assim como no Audition. **O Audacity 4 permite selecionar vários clipes e movê-los, cortá-los ou esticá-los juntos**, o que ajuda a organizar um programa inteiro."
     },
     "alt:audition:app:audacity.bad": {
-      "h": "9de3abb367e4",
-      "t": "**A reformulação do Audacity deixou algumas ferramentas de fora.** As macros em lote, o painel de mixagem e as trilhas MIDI não estão no Audacity 4, então confira sua rotina semanal de processamento de pastas antes de atualizar. A versão Agent-Native também não inclui plug-ins externos."
+      "h": "a900b35bf5fd",
+      "t": "**O redesign do Audacity deixou algumas ferramentas para trás.** Macros em lote, o painel do mixer e faixas MIDI faltam no Audacity 4, e a versão do Agent-Native deixa de fora plug-ins externos."
     },
     "alt:audition:app:audacity.slides[0].alt": {
       "h": "8b090cb3aba5",
@@ -157,8 +157,8 @@
       "t": "**Microfones com vários canais podem ter limitações.** Uma pessoa com um microfone de 8 canais só conseguia escolher um ou dois canais na versão 4."
     },
     "alt:audition:app:audacity.rev.bad[2]": {
-      "h": "2a976081f07d",
-      "t": "**A estabilidade é uma reclamação frequente.** Usuários relatam travamentos e perda de trabalho, então salve cópias de segurança de gravações longas."
+      "h": "ba11c0bbe5ad",
+      "t": "**Estabilidade é uma reclamação recorrente.** Usuários relatam travamentos e trabalho perdido, e o Audacity 4 ainda não tem recuperação automática após travamento."
     },
     "alt:audition:app:audacity.rev.q[0].text": {
       "h": "fabc83c8c527",
@@ -245,8 +245,8 @@
       "t": "Ampliando para mostrar uma gravação completa de um tom inventado de seis segundos no SoundCraft."
     },
     "alt:audition:app:soundcraft.rev.intro": {
-      "h": "a9694af72133",
-      "t": "**O SoundCraft é um mixer multitrilha gratuito** para programas e músicas cujas gravações já estão limpas. Grave e faça a limpeza em outro lugar, e mantenha os originais, pois os fabricantes ainda o chamam de pré-alfa."
+      "h": "c686b025292e",
+      "t": "**O SoundCraft é um mixer multipista gratuito** para shows e músicas cujas gravações já estão limpas. Seus fabricantes ainda o chamam de pré-alfa, e gravação ou limpeza de ruído pertencem a outro aplicativo."
     },
     "alt:audition:app:soundcraft.rev.good[0]": {
       "h": "e55d4b4678cf",
@@ -265,8 +265,8 @@
       "t": "**Grave em outro lugar primeiro.** A edição que você instala com Get não pode usar um microfone. A versão para desktop do próprio site do SoundCraft pode."
     },
     "alt:audition:app:soundcraft.rev.bad[1]": {
-      "h": "90826c92524f",
-      "t": "**Gravações longas podem perder o final sem aviso.** Isso aconteceu conosco quando a gravação e a sessão usavam taxas de amostragem diferentes. Use a mesma taxa e confira a duração depois da importação."
+      "h": "976179bd919e",
+      "t": "**Gravações longas podem perder o final silenciosamente.** A nossa perdeu os últimos 22 minutos quando a gravação e a sessão usaram taxas de amostragem diferentes; definir a sessão para a taxa da gravação manteve o arquivo completo."
     },
     "alt:audition:app:soundcraft.rev.bad[2]": {
       "h": "d80f69f8d7b2",
@@ -337,8 +337,8 @@
       "t": "Exportar do Audition"
     },
     "alt:audition:compat.table.takeaway": {
-      "h": "2d3ca1c11cec",
-      "t": "Exporte um WAV para cada trilha e **confira a sincronização com uma mixagem de referência**."
+      "h": "f63455b79f36",
+      "t": "**Sessões multipista não são transferidas diretamente.** Exporte um WAV para cada faixa a partir do mesmo ponto inicial; não tentamos importar uma sessão do Audition para nenhum dos dois aplicativos."
     },
     "alt:audition:compat.table.caption": {
       "h": "64be95f2af6b",
@@ -377,8 +377,8 @@
       "t": "Não testado"
     },
     "alt:audition:compat.table.row[1].c[2]": {
-      "h": "1b1d61505c2f",
-      "t": "Edições curtas em WAV mono voltaram intactas, embora o SoundCraft salve arquivos de 16 bits como 24 bits, então as cópias são maiores. Confira o comprimento de gravações longas: a nossa **perdeu os últimos 22 minutos na importação** quando as taxas de amostragem não coincidiram."
+      "h": "a67a58621dab",
+      "t": "Edições curtas em WAV mono voltaram intactas, embora o SoundCraft salve arquivos de 16 bits como 24 bits, então as cópias são maiores. Nossa gravação de quase duas horas **perdeu os últimos 22 minutos na importação**, sem aviso, quando as taxas de amostragem não combinaram."
     },
     "alt:audition:cred[0].text": {
       "h": "ccb21f20e016",
@@ -413,8 +413,8 @@
       "t": "Kevin MacLeod"
     },
     "orig:audition:perf.summary": {
-      "h": "c162f16bf8b6",
-      "t": "**Audition e Audacity fazem você esperar menos quando uma gravação longa está pronta para exportar.** Limitar e salvar uma gravação de meia hora leva apenas alguns segundos em qualquer um dos dois, contra quase um minuto no SoundCraft, uma pausa que você vai sentir toda vez que refizer uma exportação.\n\nAbrir uma gravação longa e misturar uma dúzia de trilhas curtas são rápidos o suficiente nos três para não decidirem. Outras tarefas de edição e efeitos não foram cronometrados."
+      "h": "cdf73527ec31",
+      "t": "**Audition e Audacity fazem você esperar menos quando uma gravação longa está pronta para exportar.** Limitar e salvar uma gravação de meia hora levou apenas alguns segundos em qualquer um dos dois, comparado com quase um minuto no SoundCraft, uma pausa que você vai sentir toda vez que refizer uma exportação.\n\nAbrir uma gravação longa e mixar uma dúzia de faixas curtas foram rápidos o suficiente nos três para não decidirem a escolha. Outros trabalhos de edição e efeitos não foram cronometrados."
     },
     "orig:audition:perf.scope": {
       "h": "171f83ad8584",
@@ -569,8 +569,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:audition:trial.summary": {
-      "h": "c162f16bf8b6",
-      "t": "**Audition e Audacity fazem você esperar menos quando uma gravação longa está pronta para exportar.** Limitar e salvar uma gravação de meia hora leva apenas alguns segundos em qualquer um dos dois, contra quase um minuto no SoundCraft, uma pausa que você vai sentir toda vez que refizer uma exportação.\n\nAbrir uma gravação longa e misturar uma dúzia de trilhas curtas são rápidos o suficiente nos três para não decidirem. Outras tarefas de edição e efeitos não foram cronometrados."
+      "h": "cdf73527ec31",
+      "t": "**Audition e Audacity fazem você esperar menos quando uma gravação longa está pronta para exportar.** Limitar e salvar uma gravação de meia hora levou apenas alguns segundos em qualquer um dos dois, comparado com quase um minuto no SoundCraft, uma pausa que você vai sentir toda vez que refizer uma exportação.\n\nAbrir uma gravação longa e mixar uma dúzia de faixas curtas foram rápidos o suficiente nos três para não decidirem a escolha. Outros trabalhos de edição e efeitos não foram cronometrados."
     },
     "cmp:audition:trial.method": {
       "h": "93a0c54b5a04",
@@ -635,14 +635,6 @@
     "cmp:audition:qa[4][2]": {
       "h": "6790adaa0263",
       "t": "Como exportar do Audacity"
-    },
-    "gr:alternatives/audition:Adobe Audition:Development.s": {
-      "h": "34df1488d852",
-      "t": "Não conseguimos abrir as notas de versão da Adobe e não encontramos outra lista com as datas de cada atualização do Adobe Audition."
-    },
-    "gr:alternatives/audition:Adobe Audition:Development.st": {
-      "h": "5f1009f86533",
-      "t": "Não há registro público"
     },
     "cmp:audition:gridIntro": {
       "h": "e1ece926be71",

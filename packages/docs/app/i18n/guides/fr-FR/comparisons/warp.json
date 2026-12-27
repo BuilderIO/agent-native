@@ -33,16 +33,16 @@
       "t": "**Les résultats restent avec la commande qui les a produits.** Copiez ou cherchez la sortie d'une commande sans la sélectionner dans un mur de texte."
     },
     "alt:warp:orig.rev.good[2]": {
-      "h": "7efde4f95808",
-      "t": "**Vous pouvez partager juste l'erreur.** Warp vous laisse choisir quelles parties d'un résultat placer dans un lien. Vérifiez le texte avant de le partager, car toute personne avec le lien peut le lire."
+      "h": "31ba6fac6a08",
+      "t": "**Toute personne disposant du lien peut lire ce que vous partagez.** Warp vous permet de choisir quelles parties d’un résultat placer dans un lien."
     },
     "alt:warp:orig.rev.bad[0]": {
       "h": "c3834934cd6f",
       "t": "**Il veut être plus qu'un terminal.** Des agents, des tâches cloud et des notes partagées entourent l'invite. L'IA démarre activée, même si un paramètre désactive tout cela."
     },
     "alt:warp:orig.rev.bad[1]": {
-      "h": "283e078bfcb6",
-      "t": "**Vérifiez ce que vous partagez.** Warp indique que « Help improve Warp » peut collecter les chats IA et le contenu du terminal en plus des données d'utilisation. Les rapports de plantage ont un interrupteur séparé."
+      "h": "7f19fc68fe0a",
+      "t": "**Warp explique que « Help improve Warp » peut collecter les conversations IA et le contenu du terminal, ainsi que des données d’utilisation.** Les rapports de plantage ont un interrupteur distinct."
     },
     "alt:warp:orig.rev.bad[2]": {
       "h": "246fce923770",
@@ -429,8 +429,8 @@
       "t": "Un collègue peut-il lire le résultat sans exécuter la commande ?"
     },
     "orig:warp:st:ghostty-output.body": {
-      "h": "ab456702eb7a",
-      "t": "**Warp peut afficher une commande et son résultat sur une page que toute personne disposant du lien peut consulter.** Vérifiez d’abord que le résultat ne contient pas d’informations privées. Dans Ghostty, l’intégration au shell permet de sélectionner et copier le résultat d’une commande pour vous l’envoyer."
+      "h": "9b5bb8109358",
+      "t": "**Warp peut placer une commande et son résultat sur une page que toute personne disposant du lien peut lire, détails privés inclus.** Dans Ghostty, l’intégration du shell vous permet de sélectionner et de copier le résultat d’une commande pour l’envoyer vous-même."
     },
     "orig:warp:st:ghostty-output.img[0].alt": {
       "h": "55c06dc392eb",

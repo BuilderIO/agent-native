@@ -161,8 +161,8 @@
       "t": "**Designer の習慣はそのまま引き継げます。** MaterialCraft のガイドでは、ブロックを検索して接続し、右側のパネルで調整する方法が説明されています。"
     },
     "alt:substance-3d-designer:app:materialcraft.bad": {
-      "h": "70c15fa08204",
-      "t": "**パターンを使う前に、実寸で試しましょう。** プレビューでは問題なくても、より細かなテクスチャが必要になると失敗することがあります。"
+      "h": "3b1718346e8b",
+      "t": "**一部のブロックは高解像度で失敗します。** 小さいサイズでよくプレビューできるパターンでも、解像度を上げるとエラーで止まることがあります。"
     },
     "alt:substance-3d-designer:app:materialcraft.slides[0].alt": {
       "h": "58ef3c1b6bab",
@@ -181,8 +181,8 @@
       "t": "MaterialCraft でレンダリングしたプレビューボール上の釉薬緑タイルマテリアル"
     },
     "alt:substance-3d-designer:app:materialcraft.rev.intro": {
-      "h": "a2527d92882b",
-      "t": "Designer のプロジェクトはバックアップを残しておきましょう。ファイルが開けても、Designer に戻したときに編集内容が失われることがあります。"
+      "h": "4e18f5cb339a",
+      "t": "MaterialCraft で開く Designer プロジェクトでも、戻す途中で編集やブロック接続が失われることがあります。"
     },
     "alt:substance-3d-designer:app:materialcraft.rev.good[0]": {
       "h": "5ee48c1623d9",
@@ -201,8 +201,8 @@
       "t": "**できあいのノイズの一部は大きなサイズで壊れます。** 小さなプレビューで正しく見えるパターンも、解像度を上げると失敗することがあります。"
     },
     "alt:substance-3d-designer:app:materialcraft.rev.bad[1]": {
-      "h": "783da9306930",
-      "t": "**プロジェクトページは以前のライブラリを示します。** 特定のマテリアルに頼る前に現在のリストを確認してください。"
+      "h": "c46582aafe22",
+      "t": "**プロジェクトページには古いライブラリが表示されています。** その一覧は現在のマテリアル一式に追いついていません。"
     },
     "alt:substance-3d-designer:app:materialcraft.rev.q[0].text": {
       "h": "081c4f63b2c1",
@@ -217,8 +217,8 @@
       "t": "MaterialCraft の明るいピンクのブロックは私のミスですか？"
     },
     "alt:substance-3d-designer:app:materialcraft.rev.qa[0].a": {
-      "h": "13cd5daccb81",
-      "t": "**いいえ。ブロックが失敗したことを意味します。** 一部のノイズは組み込み制限に当たります。Dirt 4 は512ピクセルで機能し、1024で失敗したと報告するユーザーがいます。より小さなサイズか、別のノイズを試してください。"
+      "h": "a60def8ce0fe",
+      "t": "**いいえ。ブロックが組み込みの上限に当たったという意味です。** あるユーザーは、Dirt 4 が 512 ピクセルで動作し、1024 ピクセルで失敗したと報告しています。そのため、サイズを下げるかノイズを切り替えると、そのエラーを回避できます。"
     },
     "alt:substance-3d-designer:app:materialcraft.rev.qa[0].sources[0]": {
       "h": "d788b854fea3",
@@ -253,16 +253,16 @@
       "t": "Designer プロジェクトは持ってこられますか？"
     },
     "alt:substance-3d-designer:compat.body": {
-      "h": "786ef481f616",
-      "t": "**コピーで作業し、元の SBS ファイルとそのリソースフォルダを保持してください。** Designer でプロジェクトを開き直す際はテクスチャ解像度を確認してください。MaterialCraft は元のデフォルトサイズより大きなサイズで保存することがあるためです。"
+      "h": "7bd6f33e0d15",
+      "t": "**MaterialCraft は保存テクスチャの解像度を上げることがあります。** 私たちのコピー 2 件は、MaterialCraft が元のサイズ未設定箇所（Designer のデフォルトは 256 ピクセル）に 1024 ピクセルを保存したため、より細かいディテールを持って Designer に戻りました。"
     },
     "alt:substance-3d-designer:compat.evidence": {
       "h": "681317bd2c7b",
       "t": "SBSAR ファイルに関する Adobe"
     },
     "alt:substance-3d-designer:compat.table.takeaway": {
-      "h": "130a4d9cedab",
-      "t": "**ライブラリを移す前に、ひとつコピーして新しいアプリへ移し、元のアプリに戻してみましょう。**"
+      "h": "26ab3c2b2e6f",
+      "t": "**Designer プロジェクト 12 件のうち、MaterialCraft から正しく戻ったのは 4 件だけです。** 5 件は編集とブロック接続を失い、Material Maker は SBS ファイルを開けません。"
     },
     "alt:substance-3d-designer:compat.table.col[0]": {
       "h": "d10f2545fa08",
@@ -349,8 +349,8 @@
       "t": "MaterialCraft には日常的に使うツールのほとんどと、大規模なライブラリがそろっています。**Designer の SBSAR ファイルなら、スライダーをほかのアプリに引き継げます。** Material Maker にも制作ツールの多くがそろっていますが、対応するプロジェクト形式に SBS は含まれていません。"
     },
     "cmp:substance-3d-designer:takeaway": {
-      "h": "12b67fef1e2c",
-      "t": "**他の人が Painter で SBSAR ファイル経由でマテリアルを調整する場合は、Substance 3D Designer のままでいてください。** または Designer のライブラリに頼っている場合もです。\n\n**ゲーム用マテリアル（Unity、Unreal、Godot）を作成し、持ち込む Designer プロジェクトがない場合は Material Maker を検討してください。** 最初はよく保存してください。当社が作業中に一度クラッシュしましたが、プロジェクトを開き直すと正常に動作しました。\n\n**Designer のようなレイアウトでマテリアルを構築したい場合は MaterialCraft を試してください。** 必要なのが完成画像のみの場合に限ります。"
+      "h": "58fb405db16d",
+      "t": "**ほかの人が SBSAR ファイル経由で Painter 内であなたのマテリアルを調整する場合や、そのライブラリに頼る場合は Substance 3D Designer を使い続けてください。**\n\n**ゲーム向けマテリアルを作る場合（Unity、Unreal、Godot）で、持ってくる Designer プロジェクトがない場合は Material Maker を検討してください。** 再試行で動作する前に 1 回クラッシュしました。\n\n**Designer のようなレイアウトでマテリアルを構築したい場合で、完成画像だけが必要な場合は MaterialCraft をお試しください。**"
     },
     "cmp:substance-3d-designer:method": {
       "h": "55ccc6622471",
@@ -365,8 +365,8 @@
       "t": "3つすべてが作業しながらモデル上でマテリアルを表示します。Linux で Material Maker プロジェクト1つを開き直すと、平坦画像は正しいままモデルがピンクに変わりました。理由は分かりません。"
     },
     "cmp:substance-3d-designer:row:sbs-projects.note": {
-      "h": "5c04a88dd4c3",
-      "t": "コピーで作業し、元は保持してください。Designer プロジェクト 12 件すべてが MaterialCraft で開き、7 件が編集保持のまま Designer に戻り、4 件が元の見た目と一致しました。MaterialCraft の提供元はすべての変更が戻ることを約束していません。SBS は Material Maker が挙げるプロジェクト種別ではありません。"
+      "h": "0fb8a6b9cf73",
+      "t": "Designer プロジェクト 12 件すべてが MaterialCraft で開け、7 件が編集を保ったまま Designer に戻り、4 件が元の見た目と一致しました（5 件は編集とブロック接続を失いました）。MaterialCraft の開発元は、すべての変更を戻せるとは約束していません。SBS は Material Maker が掲載するプロジェクト形式の 1 つではありません。"
     },
     "cmp:substance-3d-designer:row:ready-made-blocks.note": {
       "h": "eea2da0ace02",

@@ -235,6 +235,19 @@ export function GradeTable({
       );
   const everyNote = [
     ...(reference ? [t("grades.referenceNote")] : []),
+    ...(notice ? [notice] : []),
+    ...products.flatMap(({ name, cells }) =>
+      cells.flatMap((item, i) => {
+        if (
+          !shown[i + 1] ||
+          item.value == null ||
+          !item.fileResult?.openingOnly
+        )
+          return [];
+        const sample = gradeSampleLabel(item, english, t);
+        return sample ? [name + " · " + sample] : [];
+      }),
+    ),
     ...ranges,
     ...notes,
   ];
@@ -298,11 +311,6 @@ export function GradeTable({
           </tbody>
         </table>
       </div>
-      {notice && (
-        <p className="mt-3 mb-0 text-sm text-[var(--b-text-secondary)]">
-          {notice}
-        </p>
-      )}
       {((english && about) || everyNote.length > 0) && (
         <GuideQuestion question={t("grades.about")}>
           <div className="pb-6">
@@ -472,12 +480,19 @@ function Row({
               reference={item.standard && textCopy.reference}
             />
           );
+          const period =
+            item.gone &&
+            column === "Development" &&
+            development(name)?.releases?.historicalPeriod;
+          const caption = period
+            ? `${period} · ${textCopy.discontinued}`
+            : undefined;
           const grade =
-            sample && item.fileResult?.openingOnly && !dash && value != null ? (
+            caption && !dash && value != null ? (
               <span className="flex flex-col items-start gap-1">
                 {mark}
                 <span className="max-w-24 sm:max-w-36 whitespace-normal text-xs leading-4 text-[var(--b-text-secondary)]">
-                  {sample}
+                  {caption}
                 </span>
               </span>
             ) : (

@@ -13,8 +13,8 @@
       "t": "Uma alternativa gratuita ao Adobe Acrobat para editar PDFs"
     },
     "rev:pdfcraft:reason": {
-      "h": "7013e9bf3a5f",
-      "t": "O PdfCraft permite combinar PDFs e reorganizar páginas de graça. Confira o resultado com atenção se você alterar o texto ou remover informações privadas."
+      "h": "f662863ba3e9",
+      "t": "O PdfCraft permite combinar PDFs e reorganizar páginas de graça. Edições de texto podem mudar o layout, e uma palavra tarjada ainda pode estar no arquivo."
     },
     "rev:pdfcraft:headline": {
       "h": "70954e1bd173",
@@ -41,8 +41,8 @@
       "t": "**Continue usando o Acrobat para garantir registros de data e hora confiáveis nas assinaturas.** O PdfCraft permite ler, comentar e reorganizar páginas, mas você precisará de outro aplicativo para digitalizar documentos em papel."
     },
     "rev:pdfcraft:takeaway": {
-      "h": "d467a0732346",
-      "t": "**Escolha o PdfCraft para ler, preencher formulários comuns e organizar páginas.** Você pode combinar arquivos, reorganizar páginas e adicionar comentários.\n\nAlterar uma palavra pode mudar o layout. Confira a cópia salva e faça um teste de impressão antes de precisar de cópias em papel.\n\n**Continue usando o Acrobat para carimbos de data e hora confiáveis.** A Adobe explica como adicionar um, mas confira as condições de cancelamento antes de assinar.\n\n**Use outra ferramenta para ocultar informações confidenciais.** Uma caixa preta na página pode esconder uma palavra que ainda está no arquivo."
+      "h": "5cb7685161c4",
+      "t": "**Escolha o PdfCraft para ler, preencher formulários comuns e organizar páginas.** Você pode combinar arquivos, reorganizar páginas e adicionar comentários.\n\nAlterar uma palavra pode mudar o layout, e a impressão passa pelo visualizador de PDF do seu computador.\n\n**Mantenha o Acrobat para carimbos de data/hora confiáveis.** A Adobe explica como adicionar um.\n\n**Use outra ferramenta para tarjamentos sensíveis.** Uma caixa preta na página pode esconder uma palavra que ainda está no arquivo."
     },
     "rev:pdfcraft:activity": {
       "h": "d394e115e481",
@@ -61,8 +61,8 @@
       "t": "**Encontre uma página pela miniatura.** Você pode identificar uma digitalização de cabeça para baixo ou uma página duplicada em um documento longo sem abrir cada página."
     },
     "rev:pdfcraft:v.good[1]": {
-      "h": "4083dad738aa",
-      "t": "**Preencha formulários comuns.** Três formulários mantiveram as respostas em outro leitor depois de serem salvos pela linha de comando. Confira-os no Acrobat se esse for o aplicativo usado pelo destinatário."
+      "h": "3fc36f8da025",
+      "t": "**Preencha formulários comuns.** Três formulários mantiveram suas respostas em outro leitor após um salvamento pela linha de comando, embora não os tenhamos verificado no Acrobat."
     },
     "rev:pdfcraft:v.good[2]": {
       "h": "6bdfd55e31c7",
@@ -73,24 +73,24 @@
       "t": "**O editor web salva uma cópia.** Procure o PDF editado em Downloads. O original permanece onde você o deixou."
     },
     "rev:pdfcraft:v.bad[0]": {
-      "h": "d469ddca5b66",
-      "t": "**Não confie no PdfCraft para ocultar informações confidenciais.** Um nome coberto por uma tarja preta pode continuar na descrição de uma imagem, que um leitor de tela lê em voz alta. No Mac, uma tarja apagou a foto atrás da palavra."
+      "h": "6c7563f57f47",
+      "t": "**Não dependa do PdfCraft para tarjamentos sensíveis.** Um nome tarjado pode permanecer em uma descrição de imagem que um leitor de tela lê em voz alta, e tarjar uma palavra pode apagar a foto atrás dela (a nossa apagou no Mac)."
     },
     "rev:pdfcraft:v.bad[1]": {
-      "h": "f5b73cbcffa6",
-      "t": "**Alterar uma palavra pode deslocar uma lista inteira.** Confira os marcadores e recuos depois de editar o texto. O PdfCraft também avisa que a exportação para Word perde o layout."
+      "h": "4dd455d724a2",
+      "t": "**Alterar uma palavra pode mover uma lista inteira.** Marcadores e recuos se deslocaram em uma página após uma edição de uma palavra. O PdfCraft também avisa que a exportação para Word perde o layout."
     },
     "rev:pdfcraft:v.bad[2]": {
       "h": "b13e80e2f59d",
       "t": "**Imprimir exige uma etapa extra no Agent-Native.** Print abre um PDF no visualizador de PDF do seu computador. Escolha Print lá, ou use a caixa de diálogo de impressão do Chrome se estiver trabalhando no navegador."
     },
     "rev:pdfcraft:v.bad[3]": {
-      "h": "8f9be9c16ea0",
-      "t": "**Confira o tamanho do papel e a cor.** Usuários relataram papel A3 em vez de A4 e páginas coloridas com a opção de escala de cinza selecionada."
+      "h": "e13702d686f7",
+      "t": "**Tamanho de papel e cor podem sair errados.** Usuários relataram A3 em vez de A4 e páginas coloridas com escala de cinza selecionada."
     },
     "rev:pdfcraft:v.bad[4]": {
-      "h": "c68db2299255",
-      "t": "**Dê um novo nome ao arquivo na ferramenta de linha de comando.** Por padrão, ela substitui o original, como aconteceu quando salvamos sem usar um novo nome."
+      "h": "b0fa578969d2",
+      "t": "**A ferramenta de linha de comando sobrescreve seu original por padrão.** Informe um novo nome de arquivo se quiser deixar o PDF-fonte intacto."
     },
     "rev:pdfcraft:win.alt": {
       "h": "9d671fbf382f",
@@ -157,20 +157,20 @@
       "t": "Nossos 23 PDFs incluíam três originais e 20 criados a partir de apresentações publicadas. Separadamente, dividimos um livro em dez arquivos e preenchemos três formulários pela linha de comando no Mac. Conferimos as respostas no MuPDF, não no Acrobat."
     },
     "rev:pdfcraft:method[2][0]": {
-      "h": "f3f711156689",
-      "t": "Em 23 de dezembro de 2026, experimentamos edição de texto, exportação para Word e preenchimento de formulários no Acrobat Pro 26.003.22210, e os três funcionaram. Não conseguimos verificar a assinatura com certificado no Pro. Contar essa linha como zero deixa sua letra em Features inalterada."
+      "h": "0ac8a82ba2cc",
+      "t": "Em 23 de dezembro de 2026, testamos edição de texto, exportação para Word e preenchimento de formulários no Acrobat Pro 26.003.22210, e os três funcionaram. Nossa primeira tentativa de criar um ID digital parou na etapa da senha."
     },
     "rev:pdfcraft:method[3][0]": {
       "h": "4f0d6062e04b",
       "t": "Em 26 de dezembro de 2026, assinamos um PDF de teste no Acrobat Reader 26.003.22210 gratuito para Mac sem fazer login. Usamos um certificado que criamos e salvamos em um arquivo."
     },
     "rev:pdfcraft:method[4][0]": {
-      "h": "099e6a84e4e3",
-      "t": "O Reader confirmou que a cópia assinada não tinha mudado desde a assinatura. A hora veio do relógio do Mac, e não verificamos se um destinatário confiaria na assinatura."
+      "h": "dea8d0c41fbd",
+      "t": "Em 27 de dezembro, assinamos um PDF separado no Acrobat Pro for Mac enquanto estávamos conectados, usando um novo certificado salvo em um arquivo. Tanto o Pro quanto o Reader marcaram nossas próprias assinaturas como válidas ao reabrir e confirmaram que os documentos não haviam mudado."
     },
     "rev:pdfcraft:method[5][0]": {
-      "h": "3fa7b4612c15",
-      "t": "Experimentamos o PdfCraft 0.23.2 para Mac e o Acrobat Pro 26.003.22210 para Mac. Usamos a ferramenta de linha de comando do PdfCraft em um Mac para edições de texto, formulários, assinaturas, comentários e leitura de digitalizações, como verificações separadas que não fazem parte da contagem de arquivos. Testamos a redação nos dois apps para Mac e com a ferramenta de linha de comando do PdfCraft. Outros recursos vêm da documentação dos criadores. Problemas na lista pública de problemas do PdfCraft não afetam uma nota."
+      "h": "d1b61c53f664",
+      "t": "Cada horário de assinatura veio do relógio do Mac. Não verificamos se o software do destinatário confiaria em qualquer um dos certificados."
     },
     "rev:pdfcraft:cred[0].text": {
       "h": "1a24c6a6758b",
@@ -181,8 +181,8 @@
       "t": "O que muda quando você salva um PDF no PdfCraft?"
     },
     "rev:pdfcraft:compat.body": {
-      "h": "664c34cb15a0",
-      "t": "**Confira a cópia salva no leitor que você costuma usar.** A avaliação do arquivo considera apenas a rotação e a exclusão de páginas. Ela não indica se um formulário manteve as respostas ou se um nome desapareceu de todos os lugares."
+      "h": "8dbb488a667b",
+      "t": "**Esta nota cobre apenas girar e excluir páginas.** Ela não diz se um formulário manteve suas respostas ou se um nome desapareceu em todos os lugares que verificamos."
     },
     "rev:pdfcraft:compat.evidence": {
       "h": "9fdb26421f37",
@@ -193,8 +193,8 @@
       "t": "O que você precisa trazer"
     },
     "rev:pdfcraft:compat.table.takeaway": {
-      "h": "134607ffe3d2",
-      "t": "Mantenha os originais assinados. Confira formulários, edições de texto e remoções de informações separadamente antes de compartilhar uma cópia."
+      "h": "205d437f4fc6",
+      "t": "A nota cobre apenas girar e excluir páginas. Ela não diz nada sobre formulários, edições de texto ou tarjamentos."
     },
     "rev:pdfcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -209,16 +209,16 @@
       "t": "10 de 23 pareciam corretos"
     },
     "rev:pdfcraft:compat.table.row[0].c[1]": {
-      "h": "1d9043e04954",
-      "t": "Todos os 23 PDFs mantiveram a primeira página girada e a segunda removida. Seis arquivos apresentaram diferenças e sete foram difíceis demais para julgar."
+      "h": "17e097a88746",
+      "t": "Todos os 23 PDFs mantiveram as duas edições de página. Seis arquivos mostraram diferenças visuais e sete foram próximos demais para decidir."
     },
     "rev:pdfcraft:compat.table.row[1].c[0]": {
       "h": "d9c19d970804",
       "t": "Certificação invalidada"
     },
     "rev:pdfcraft:compat.table.row[1].c[1]": {
-      "h": "326753c2f593",
-      "t": "**Editar um PDF assinado quebra sua certificação.** O Acrobat marcou um documento certificado como inválido depois que suas páginas foram alteradas, então faça as mudanças antes que alguém assine e guarde o original assinado."
+      "h": "a05f7ed14550",
+      "t": "**Editar um PDF assinado quebra sua certificação.** O Acrobat marcou um documento certificado como inválido depois que suas páginas foram alteradas."
     },
     "rev:pdfcraft:compat.table.row[2].c[0]": {
       "h": "c195ff7084a2",
@@ -233,8 +233,8 @@
       "t": "O PdfCraft consegue combinar, dividir e reorganizar páginas?"
     },
     "rev:pdfcraft:story:pages.body": {
-      "h": "a8a62fe986f3",
-      "t": "**A exibição em miniaturas facilita encontrar uma página fora de ordem.** Girar e excluir páginas manteve as duas mudanças em todos os arquivos, embora algumas páginas tenham ficado diferentes.\n\nCombinar arquivos dá a cada um seu próprio marcador, com seus marcadores originais abaixo dele. **Dividir pode alterar discretamente o texto por baixo.** As páginas parecem iguais, mas um título pode sumir do texto pesquisável e um hífen pode mudar. Pesquise um título e copie uma passagem antes de distribuir os capítulos."
+      "h": "6c15fcacd225",
+      "t": "**A visualização em miniaturas facilita notar uma página fora de ordem.** Girar e excluir páginas manteve as duas mudanças em todos os 23 arquivos que testamos, embora algumas páginas tenham parecido diferentes.\n\nCombinar arquivos dá a cada um seu próprio marcador, com seus marcadores originais abaixo. **Dividir pode mudar silenciosamente o texto por baixo:** as páginas parecem iguais, mas no nosso livro dividido um título desapareceu do texto pesquisável e um hífen mudou."
     },
     "rev:pdfcraft:story:pages.img[0].alt": {
       "h": "7b65abc66796",
@@ -261,8 +261,8 @@
       "t": "O PdfCraft pode preencher e assinar um formulário?"
     },
     "rev:pdfcraft:story:forms.body": {
-      "h": "da50ebd37254",
-      "t": "**Confira o formulário salvo no leitor que o destinatário usa.** As respostas continuaram visíveis em outro leitor, mas não as verificamos no Acrobat, então reabra um formulário preenchido nele antes de enviar. O PdfCraft avisa que alguns formulários governamentais mais antigos têm suporte limitado.\n\nVocê pode digitar uma assinatura e a data, como mostrado aqui. Não é possível adicionar um carimbo de data e hora confiável para provar quando você assinou."
+      "h": "f85ea609ad0e",
+      "t": "**Respostas comuns de formulário permaneceram visíveis em outro leitor, embora não as tenhamos verificado no Acrobat.** O PdfCraft avisa que alguns formulários governamentais mais antigos têm suporte limitado.\n\nVocê pode digitar uma assinatura e uma data, como mostrado aqui. Não é possível adicionar um carimbo de data/hora confiável para provar quando você assinou."
     },
     "rev:pdfcraft:story:forms.img[0].alt": {
       "h": "5724f9b03b61",
@@ -369,8 +369,8 @@
       "t": "O PdfCraft consegue ler um documento digitalizado?"
     },
     "rev:pdfcraft:qa[2][1]": {
-      "h": "f2dfab9836dd",
-      "t": "**Um texto impresso em inglês com boa qualidade pode se tornar pesquisável.** O PdfCraft reconheceu cerca de 95 a cada 100 palavras em digitalizações simuladas processadas pela linha de comando.\n\nConfira nomes e números antes de copiá-los. Acentos podem aparecer como pontos de interrogação."
+      "h": "22783156ada7",
+      "t": "**Impressão limpa em inglês pode se tornar pesquisável.** O PdfCraft reconheceu cerca de 95 em cada 100 palavras em digitalizações simuladas processadas pela linha de comando. Acentos podem sair como pontos de interrogação, então nomes e números copiados podem estar errados."
     },
     "rev:pdfcraft:qa[2][2]": {
       "h": "ac87d36371cc",
@@ -449,8 +449,8 @@
       "t": "GitHub, 2026"
     },
     "rev:pdfcraft:note:sign-documents": {
-      "h": "83a15ff5fa6c",
-      "t": "O PdfCraft suporta assinaturas digitadas e com certificado pela linha de comando no Mac. Seus criadores também listam assinaturas desenhadas. O Acrobat Reader gratuito nos permitiu assinar um PDF com um certificado sem estar conectado. O Reader mostrou a assinatura como válida quando reabrimos a cópia no mesmo Mac. No Acrobat Pro, paramos na etapa da senha para um novo ID digital."
+      "h": "c06b7b8b3c09",
+      "t": "Assinamos PDFs com certificados no Acrobat Pro enquanto estávamos conectados e no Acrobat Reader gratuito enquanto estávamos desconectados. Cada app marcou nossa própria assinatura como válida quando reabrimos a cópia no mesmo Mac.\n\nO leitor de PDF do destinatário pode não confiar em um certificado criado por você mesmo.\n\nA ferramenta de linha de comando para Mac do PdfCraft suporta assinaturas digitadas e com certificado. Seus criadores também listam assinaturas desenhadas."
     },
     "orig:acrobat:plans": {
       "h": "f099735d2c81",
@@ -553,8 +553,8 @@
       "t": "Uma anotação e um destaque adicionados com a ferramenta de linha de comando do PdfCraft apareceram em outro leitor de PDF."
     },
     "rev:pdfcraft:note:organize-pages": {
-      "h": "72b7252bc4f2",
-      "t": "Salvar aplica as mudanças de página na hora. O editor da web baixa uma cópia, mas a ferramenta de linha de comando sobrescreve o original se você não der um novo nome de arquivo a ele, então guarde uma cópia de segurança."
+      "h": "6c429b566f55",
+      "t": "Salvar aplica mudanças de página imediatamente. O editor web baixa uma cópia, enquanto a ferramenta de linha de comando sobrescreve seu original, a menos que você informe um novo nome de arquivo."
     },
     "rev:pdfcraft:note:combine-pdfs": {
       "h": "97c840dbaa9b",
@@ -609,10 +609,14 @@
       "t": "A página é fictícia."
     },
     "rev:pdfcraft:method[6][0]": {
+      "h": "3fa7b4612c15",
+      "t": "Experimentamos o PdfCraft 0.23.2 para Mac e o Acrobat Pro 26.003.22210 para Mac. Usamos a ferramenta de linha de comando do PdfCraft em um Mac para edições de texto, formulários, assinaturas, comentários e leitura de digitalizações, como verificações separadas que não fazem parte da contagem de arquivos. Testamos a redação nos dois apps para Mac e com a ferramenta de linha de comando do PdfCraft. Outros recursos vêm da documentação dos criadores. Problemas na lista pública de problemas do PdfCraft não afetam uma nota."
+    },
+    "rev:pdfcraft:method[7][0]": {
       "h": "24d4e56f60da",
       "t": "Para compatibilidade, giramos a primeira página e excluímos a segunda na edição web do PdfCraft. Todos os 23 mantiveram as duas edições. Em 10 as páginas pareceram corretas, seis falharam, e em sete nossos leitores de IA não conseguiram dizer se as páginas correspondiam. Esses sete não contam como aprovados. 16 arquivos tiveram resultados claros. Um A anterior foi removido porque era para a ferramenta de linha de comando do PdfCraft, e agora testamos a edição web. Comparamos 91 das 886 páginas com os originais. O PdfCraft mostrou uma linha branca de até dois pixels de largura na borda de algumas páginas, e o Acrobat não. Tínhamos decidido antes da contagem que essa linha sozinha não reprova uma página. Nenhum arquivo foi aprovado por causa disso, mas três terminaram como “não foi possível dizer” em vez de reprovar. Escolhemos a primeira, terceira, do meio e a última página de cada documento, e três páginas do documento mais curto. Leitores de IA compararam os originais no PdfCraft e no Acrobat, e os originais com as cópias alteradas. A Adobe criou o PDF, então contamos a Compatibilidade do Acrobat como 100. Não testamos a compatibilidade separadamente."
     },
-    "rev:pdfcraft:method[7][0]": {
+    "rev:pdfcraft:method[8][0]": {
       "h": "7cc5f653725f",
       "t": "Para a verificação de digitalizações, a ferramenta de linha de comando do PdfCraft em um Mac leu dez páginas em inglês convertidas em imagens. Contamos as palavras correspondentes independentemente da ordem. Não testamos escrita à mão nem um scanner."
     }

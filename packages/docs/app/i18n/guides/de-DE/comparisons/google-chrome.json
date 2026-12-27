@@ -21,8 +21,8 @@
       "t": "**Das originale uBlock Origin läuft darin nicht mehr.** Chrome entfernt selbst nur die aufdringlichsten Werbeanzeigen. Für den Rest brauchen Sie einen neueren, stärker eingeschränkten Blocker-Typ."
     },
     "alt:google-chrome:orig.slides[0].alt": {
-      "h": "e9cbf3c155aa",
-      "t": "Google Chrome mit fünf Tabs oben, drei davon in einer blauen Tabgruppe „Winter trip“, mit einem erfundenen Larkhollow-Journal-Artikel und einem Foto eines Küstenleuchtturms"
+      "h": "2957cef5e71a",
+      "t": "Google Chrome mit zwei NASA-Seiten nebeneinander, das Sambesi-Flussdelta neben einer Luftaufnahme des Lena-Deltas"
     },
     "alt:google-chrome:orig.rev.intro": {
       "h": "8faca5ee22f0",
@@ -141,20 +141,16 @@
       "t": "**Brave hat seine eigene Synchronisierung.** Wenn Sie Ihre Tabs auf dem Telefon wollen, brauchen Sie Brave dort auch. Eine Person berichtet außerdem von mehr Prüfungen, ob sie ein Mensch ist."
     },
     "alt:google-chrome:app:brave.slides[0].alt": {
+      "h": "8d8b2c6a7a82",
+      "t": "Brave mit geöffnetem Shields-Panel über einer lokalen Zeitplanseite, mit aktiviertem Shields, 5 blockierten Trackern, Anzeigen und mehr sowie den aufgeklappten erweiterten Optionen"
+    },
+    "alt:google-chrome:app:brave.slides[1].alt": {
       "h": "8fd3b09a2b2a",
       "t": "Brave mit fünf Tabs in der linken Seitenleiste und einem erfundenen Magazin namens Larkhollow Journal mit Fotos eines Sees, eines Berggipfels und eines Küstenleuchtturms"
     },
-    "alt:google-chrome:app:brave.slides[1].alt": {
-      "h": "77c9ffa1c576",
-      "t": "Eine erfundene Harbor-Picknick-Notizseite in Brave. Die Seite scrollt an farbigen Karten vorbei nach unten, hält an und scrollt dann zurück nach oben."
-    },
-    "alt:google-chrome:app:brave.slides[1].clip.alt": {
-      "h": "77c9ffa1c576",
-      "t": "Eine erfundene Harbor-Picknick-Notizseite in Brave. Die Seite scrollt an farbigen Karten vorbei nach unten, hält an und scrollt dann zurück nach oben."
-    },
     "alt:google-chrome:app:brave.slides[2].alt": {
-      "h": "24924880501c",
-      "t": "Brave mit offenem Shields-Panel über der lokalen Larkhollow-Journal-Seite. Es zeigt Shields aktiv und 0 blockierte Tracker, Werbeanzeigen und mehr"
+      "h": "77c9ffa1c576",
+      "t": "Eine erfundene Harbor-Picknick-Notizseite in Brave. Die Seite scrollt an farbigen Karten vorbei nach unten, hält an und scrollt dann zurück nach oben."
     },
     "alt:google-chrome:app:brave.slides[3].alt": {
       "h": "46833aaba8a3",
@@ -185,8 +181,8 @@
       "t": "**Manche Seiten verlangen zusätzliche Prüfungen.** Eine Person sagt, Seiten, die sie früher problemlos besuchte, baten sie nun, zu beweisen, dass sie ein Mensch ist."
     },
     "alt:google-chrome:app:brave.rev.bad[2]": {
-      "h": "988d5ed2e1a5",
-      "t": "**Prüfen Sie Ihre gespeicherten Passwörter vor dem Wechsel.** Behalten Sie Chrome, bis Sie sich aus Brave bei den benötigten Seiten anmelden können."
+      "h": "9cac81773b86",
+      "t": "**Gespeicherte Passwörter wechseln nicht von Chrome zu Brave.** Behalte Chrome verfügbar, bis du dich bei den Websites, die du brauchst, von Brave aus anmelden kannst."
     },
     "alt:google-chrome:app:brave.rev.q[0].text": {
       "h": "a3b2b252438c",
@@ -273,8 +269,8 @@
       "t": "**Jedes Projekt bekommt seine eigenen Tabs.** Sie können bis zu vier Seiten in ein Fenster setzen oder einen Link ansehen, ohne Ihre Stelle zu verlieren."
     },
     "alt:google-chrome:app:zen.bad": {
-      "h": "098ab001d359",
-      "t": "**Prüfen Sie zuerst Ihre Erweiterungen und Streaming-Dienste.** Zen benötigt Firefox-Add-ons und hat keine Smartphone-App. In der von uns getesteten Version gab es Probleme beim Streaming. Laut Zen behebt Version 1.28b Probleme mit geschützten Videos."
+      "h": "4f6b46a15eab",
+      "t": "**Zen braucht Firefox-Add-ons statt Chrome-Erweiterungen und hat keine Handy-App.** Streaming hatte in der von uns geprüften Version Schwierigkeiten. Zen sagt, eine spätere Version behebe das Problem mit geschützten Videos."
     },
     "alt:google-chrome:app:zen.slides[0].alt": {
       "h": "a5115b13e8f0",
@@ -287,14 +283,6 @@
     "alt:google-chrome:app:zen.slides[0].credit[1]": {
       "h": "23a3bd8b5611",
       "t": "NASA/Bill Anders"
-    },
-    "alt:google-chrome:app:zen.slides[1].alt": {
-      "h": "4b10f76f9bc7",
-      "t": "Eine erfundene Harbor-Home-Seite in Zen mit den Tabs in einer Seitenleiste links. Die Seite scrollt durch nummerierte Notizen nach unten, hält an und kehrt dann nach oben zurück."
-    },
-    "alt:google-chrome:app:zen.slides[1].clip.alt": {
-      "h": "4b10f76f9bc7",
-      "t": "Eine erfundene Harbor-Home-Seite in Zen mit den Tabs in einer Seitenleiste links. Die Seite scrollt durch nummerierte Notizen nach unten, hält an und kehrt dann nach oben zurück."
     },
     "alt:google-chrome:app:zen.rev.intro": {
       "h": "6180040cb71b",
@@ -313,16 +301,16 @@
       "t": "**Sie können einen Link prüfen, ohne Ihre Stelle zu verlieren.** Glance öffnet ihn über der aktuellen Seite. Schließen Sie ihn oder behalten Sie ihn als Tab. Bis zu vier Seiten können auch nebeneinander stehen."
     },
     "alt:google-chrome:app:zen.rev.bad[0]": {
-      "h": "33df6f3de8a5",
-      "t": "**Prüfen Sie Ihre Streaming-Seiten nach dem Update.** Zen sagt, Version 1.28b habe geschützte Videos und Musik behoben, die nicht abspielten. Wir haben 1.27.1b getestet und die Behebung nicht geprüft."
+      "h": "ffc2afcea0cc",
+      "t": "**Geschützte Videos und Musik spielten in der von uns geprüften Version nicht ab.** Zen sagt, eine spätere Version behebe das, auch wenn wir die Behebung nicht getestet haben."
     },
     "alt:google-chrome:app:zen.rev.bad[1]": {
       "h": "21f735352c6d",
       "t": "**Es gibt keine Zen-Telefon-App.** Sie können Firefox auf Ihrem Telefon mit demselben Mozilla-Konto nutzen."
     },
     "alt:google-chrome:app:zen.rev.bad[2]": {
-      "h": "89bee1b7cd6e",
-      "t": "**Testen Sie zuerst Ihre alltäglichen Seiten.** Eine Person sagt, interaktive Seiten sahen in Zen falsch aus. Eine andere sagt, Zen verbraucht manchmal ihren Speicher."
+      "h": "fe236be93f16",
+      "t": "**Interaktive Seiten sahen für eine Person in Zen falsch aus, und Zen verbraucht für eine andere manchmal viel Speicher.**"
     },
     "alt:google-chrome:app:zen.rev.q[0].text": {
       "h": "ebf48108fc57",
@@ -449,8 +437,8 @@
       "t": "Googles Schritte zum Exportieren von Passwörtern"
     },
     "alt:google-chrome:compat.table.takeaway": {
-      "h": "b0e74f03dda3",
-      "t": "**Brave, Zen und Firefox importieren Chrome-Lesezeichen.** Prüfen Sie daher zuerst Ihre Erweiterungen und Passwörter."
+      "h": "8452f4c8a55a",
+      "t": "**Brave, Zen und Firefox importieren Chrome-Lesezeichen.** Erweiterungen und Passwörter kommen dabei nicht mit."
     },
     "alt:google-chrome:compat.table.caption": {
       "h": "08c088797943",
@@ -561,8 +549,8 @@
       "t": "Brave bietet fast alles, was Chrome kann, und ergänzt die Blockierfunktionen, die Chrome fehlen. **Was Brave nicht ersetzen kann, ist das Google-Konto.**\n\nZen ist eine andere Art von Browser: stark bei der Organisation von Tabs, aber ohne Smartphone-App. Firefox bietet die Add-ons und die Synchronisierung von Mozilla, mit einer anderen Oberfläche."
     },
     "cmp:google-chrome:takeaway": {
-      "h": "dcce3998f39e",
-      "t": "**Bleiben Sie bei Chrome**, wenn Ihre Passwörter, Ihr Smartphone und Ihre Arbeit alle über ein Google-Konto laufen oder Ihr Arbeitgeber Ihren Browser verwaltet.\n\nWechseln Sie zu Brave, wenn Sie vor allem Werbung loswerden möchten. **Sie können Erweiterungen aus dem Chrome Web Store installieren** und Chrome installiert lassen, während Sie die Websites prüfen, auf die Sie angewiesen sind.\n\nWechseln Sie zu Zen, wenn Sie vor allem zu viele Tabs haben und hauptsächlich am Computer arbeiten. Wenn Sie Videos im Browser streamen, prüfen Sie zuerst, ob Ihre Dienste mit Version 1.28b oder höher funktionieren."
+      "h": "71d55a84afb1",
+      "t": "**Bleibe bei Chrome**, wenn deine Passwörter, dein Handy und deine Arbeit alle über ein Google-Konto laufen oder wenn ein Arbeitgeber deinen Browser verwaltet.\n\nWechsle zu Brave, wenn du vor allem die Werbung loswerden willst. **Es installiert Erweiterungen aus dem Chrome Web Store**, und du kannst Chrome installiert lassen, während du die Websites prüfst, auf die du angewiesen bist.\n\nWechsle zu Zen, wenn dein eigentliches Problem zu viele Tabs sind und du hauptsächlich an einem Computer arbeitest. Geschützte Videos und Musik spielten in der von uns geprüften Version nicht ab, auch wenn Zen sagt, eine spätere Version behebe das."
     },
     "cmp:google-chrome:method": {
       "h": "bbb7fa4a7171",
@@ -847,6 +835,22 @@
     "gr:alternatives/google-chrome:Zen:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "Nicht getestet"
+    },
+    "alt:google-chrome:orig.slides[2].alt": {
+      "h": "e9cbf3c155aa",
+      "t": "Google Chrome mit fünf Tabs oben, drei davon in einer blauen Tabgruppe „Winter trip“, mit einem erfundenen Larkhollow-Journal-Artikel und einem Foto eines Küstenleuchtturms"
+    },
+    "alt:google-chrome:app:brave.slides[2].clip.alt": {
+      "h": "77c9ffa1c576",
+      "t": "Eine erfundene Harbor-Picknick-Notizseite in Brave. Die Seite scrollt an farbigen Karten vorbei nach unten, hält an und scrollt dann zurück nach oben."
+    },
+    "orig:google-chrome:win.alt": {
+      "h": "e9cbf3c155aa",
+      "t": "Google Chrome mit fünf Tabs oben, drei davon in einer blauen Tabgruppe „Winter trip“, mit einem erfundenen Larkhollow-Journal-Artikel und einem Foto eines Küstenleuchtturms"
+    },
+    "alt:google-chrome:orig.slides[1].alt": {
+      "h": "3bd08af3bb3b",
+      "t": "Google Chrome mit Tabs entlang der linken Seitenleiste, die die Seite NASA Earth Observatory zeigt"
     }
   }
 }

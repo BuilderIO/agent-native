@@ -534,8 +534,8 @@
       "t": "Freefall, Opensky, DeskDive et LocalDive sont présentés sur cette page sans notes attribuées. Leurs colonnes montrent ce que nos tests Linux et la documentation de leurs créateurs étayent, pas un classement. **Lors de nos tests du Dec 26, 2026 sur des machines Linux louées avec des modèles locaux, aucun des quatre n'a correctement modifié la cellule demandée dans un tableur inventé.** La mise en évidence de DeskDive est un guidage, pas une modification."
     },
     "cmp:openai-skydive:takeaway": {
-      "h": "ebb07666832d",
-      "t": "Aucune des quatre options gratuites n'a modifié notre cellule de test sous Linux avec un modèle local. **Nous n'avons pas exécuté Skydive lui-même, donc rien ici ne prouve qu'il réussit cette tâche. Si vous voulez une configuration locale gratuite, prévoyez d'apporter votre propre temps de modèle et vérifiez vous-même sa première modification.**"
+      "h": "79f2c29b432d",
+      "t": "Aucune des quatre options gratuites n’a modifié notre cellule de test sous Linux avec un modèle local, et nous n’avons pas testé les modèles hébergés ni Mac et Windows. **Nous n’avons pas exécuté Skydive lui-même, donc rien ici ne prouve qu’il réussit cette tâche non plus.**"
     },
     "cmp:openai-skydive:method": {
       "h": "d639a0a04457",
@@ -590,8 +590,8 @@
       "t": "**Sa modification Linux a été refusée, et sa relecture était fausse.** Le mode arrière-plan n'agit là que sur les éléments, Friday croissants est resté à 24, et au premier tour il a relu 18 (muffins) quand on lui demandait les croissants."
     },
     "cmp:openai-skydive:fb[1].take": {
-      "h": "0900daa01faf",
-      "t": "Choisissez Freefall si vous voulez de nombreux choix de modèles avec un écran de consentement clair, et testez sa première modification sur votre propre bureau avant de lui faire confiance."
+      "h": "2e5a0b7ee7b8",
+      "t": "Choisissez Freefall si vous voulez de nombreux choix de modèles avec un écran de consentement simple, même si notre modification avec un modèle local sous Linux a été refusée en mode arrière-plan."
     },
     "cmp:openai-skydive:fb[2].love": {
       "h": "a9e91cef3ffb",
@@ -614,8 +614,8 @@
       "t": "**Au premier tour, le cerveau local n'a jamais terminé de tour.** Chaque étape tapée s'est arrêtée avant d'agir sur cette machine. Sur une carte graphique, ses appels se sont terminés, mais sans produire ni réponse ni modification."
     },
     "cmp:openai-skydive:fb[3].take": {
-      "h": "c6ea91cd71c1",
-      "t": "Choisissez DeskDive si vous pilotez déjà un agent de code et voulez des mains de bureau gouvernées, et vérifiez vous-même sa première vraie modification."
+      "h": "149da79cb576",
+      "t": "Choisissez DeskDive si vous pilotez déjà un agent de codage et voulez une prise en main du bureau encadrée, même si notre exécution locale avec Ollama n’a produit que des surlignages et aucune modification."
     },
     "cmp:openai-skydive:fb[4].love": {
       "h": "9d809f9f04a2",
@@ -626,8 +626,8 @@
       "t": "**Mauvaises cellules, travail annoncé terminé.** Il a sélectionné des cellules de prix unitaire au lieu de la quantité et affirmé un travail terminé sans qu'aucune valeur ne change."
     },
     "cmp:openai-skydive:fb[4].take": {
-      "h": "24e0b2694637",
-      "t": "Choisissez LocalDive uniquement si vous voulez un assistant vocal entièrement local et pouvez vérifier vous-même son premier clic ; les deux profils que nous avons exécutés ont choisi de mauvaises cellules."
+      "h": "2527d357c4c7",
+      "t": "LocalDive garde la voix et les décisions entièrement en local, même si les deux profils que nous avons exécutés ont cliqué sur de mauvaises cellules et n’ont rien modifié."
     },
     "cmp:openai-skydive:qa[0][0]": {
       "h": "9f39ac392f09",
@@ -682,8 +682,8 @@
       "t": "Sur quels ordinateurs fonctionnent-ils ?"
     },
     "cmp:openai-skydive:qa[4][1]": {
-      "h": "55495d425284",
-      "t": "**Nos tests ont tourné sous Linux ; les créateurs citent aussi d'autres plateformes.** Le créateur de DeskDive propose des téléchargements pour macOS, Windows et Linux. Vérifiez la page de votre application pour le build et les exigences avant d'en télécharger un."
+      "h": "ba1f96737b21",
+      "t": "**Les quatre options gratuites proposent toutes des versions Mac, Windows et Linux**, même si nos tests n’ont tourné que sous Linux (et les versions Windows et Linux de Freefall sont des aperçus, tandis que LocalDive requiert X11 sous Linux). OpenAI présente Skydive pour Mac et Windows, sans version Linux."
     },
     "cmp:openai-skydive:qa[4][2]": {
       "h": "cb25f812ba2f",

@@ -109,8 +109,8 @@
       "t": "**不要钱，也不用新账户。** 应用免费。你只需要你已有的邮件和日历账户。"
     },
     "alt:outlook:app:thunderbird.rev.bad[0]": {
-      "h": "341e0477e79d",
-      "t": "**旧 .pst 文件不够。** Thunderbird 只能通过 Outlook 本身、在同一台 Windows 电脑上导入 Outlook 邮件。检查副本前保留原件。"
+      "h": "5f2e3978ec6f",
+      "t": "**旧的 .pst 文件还不够。** Thunderbird 只能通过 Outlook 本身，在同一台 Windows 计算机上导入 Outlook 邮件。单独一个 .pst 文件什么都带不进来。"
     },
     "alt:outlook:app:thunderbird.rev.bad[1]": {
       "h": "962853f86be7",
@@ -201,8 +201,8 @@
       "t": "**你的公司可能不让进。** 一人的工作账户拒绝了它，因为雇主不允许外部应用。先问 IT 团队。"
     },
     "alt:outlook:app:mailcraft.rev.bad[1]": {
-      "h": "6626c434ee7f",
-      "t": "**请确认您既能接收邮件，也能发送邮件。** MailCraft 的开发者提醒，某些 Outlook.com 帐户的邮件可能会卡在发件箱中，因此切换前请在桌面应用中给自己发送一封测试邮件。"
+      "h": "8317456cf415",
+      "t": "**有些 Outlook.com 账户会让发出的邮件卡在发件箱中。** MailCraft 的开发商对此发出了警告。"
     },
     "alt:outlook:app:mailcraft.rev.bad[2]": {
       "h": "5c948ee38f15",
@@ -285,8 +285,8 @@
       "t": "MailCraft 文档"
     },
     "alt:outlook:compat.table.takeaway": {
-      "h": "54ed1e2fad78",
-      "t": "请保留原始 .pst 文件，直到确认副本无误，并且**在依赖工作帐户前先测试邮件发送功能**。"
+      "h": "a0d211dc77de",
+      "t": "**旧的 .pst 存档必须在 Windows 上用 Outlook 本身才能迁移。**"
     },
     "alt:outlook:compat.table.caption": {
       "h": "0522e5c60099",
@@ -433,8 +433,8 @@
       "t": "MailCraft 的桌面应用可以连接该账户，不过你的公司可能需要先批准。浏览器版无法连接。你可以在 Thunderbird 中设置 Microsoft 365 账户。我们尚未确认发送功能是否正常，所以在把它用于工作之前，请先核查这一点。"
     },
     "cmp:outlook:row:outlook-com.note": {
-      "h": "dbd2374a1458",
-      "t": "MailCraft 能收这种邮件。对许多新账户微软关了用其他应用发送，所以消息卡在发件箱。你发的会议邀请和回复可能到不了。Thunderbird 能用微软登录进 Outlook.com 和 Hotmail 账户。靠它之前先确认发送行。"
+      "h": "789c74f2058f",
+      "t": "MailCraft 可以接收这类邮件。对于许多较新的账户，Microsoft 已经关闭了从其他应用发送的功能，因此邮件会滞留在发件箱中。你发出的会议邀请和回复可能无法送达。Thunderbird 可以用 Microsoft 登录方式登录 Outlook.com 和 Hotmail 账户。"
     },
     "cmp:outlook:row:phone.note": {
       "h": "135640f155b4",
@@ -585,8 +585,8 @@
       "t": "弃用 Outlook 会删除我的邮件吗？"
     },
     "cmp:outlook:qa[5][1]": {
-      "h": "46c1f04f67eb",
-      "t": "**移除 Outlook 前，请确认您能在 MailCraft 中看到邮件。** 请备份仅存储在电脑上的内容。"
+      "h": "a4fd5dbd7ad7",
+      "t": "**只有在 MailCraft 显示了相同邮件之后，才能删除 Outlook。** 只存放在你计算机上的任何内容在其他地方都不存在。"
     },
     "cmp:outlook:qa[5][2]": {
       "h": "e0fe5948aef3",

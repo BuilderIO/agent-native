@@ -21,8 +21,8 @@
       "t": "**El uBlock Origin original ya no funciona en él.** Chrome elimina por sí solo solo los anuncios más intrusivos, así que para el resto necesitas un bloqueador más nuevo y más limitado."
     },
     "alt:google-chrome:orig.slides[0].alt": {
-      "h": "e9cbf3c155aa",
-      "t": "Google Chrome con cinco pestañas en la parte superior, tres de ellas en un grupo de pestañas azul llamado Winter trip, que muestra un artículo inventado de Larkhollow Journal con una foto de un faro costero"
+      "h": "2957cef5e71a",
+      "t": "Google Chrome con dos páginas de la NASA una junto a otra, el delta del río Zambeze junto a una vista aérea del delta del Lena"
     },
     "alt:google-chrome:orig.rev.intro": {
       "h": "8faca5ee22f0",
@@ -141,20 +141,16 @@
       "t": "**Brave tiene su propia sincronización.** Si quieres tus pestañas en el teléfono, necesitarás Brave también allí. Una persona también cuenta que ve más comprobaciones de que es humano."
     },
     "alt:google-chrome:app:brave.slides[0].alt": {
+      "h": "8d8b2c6a7a82",
+      "t": "Brave con el panel Shields abierto sobre una página de programación local, mostrando Shields activado, 5 rastreadores, anuncios y más bloqueados, y las opciones avanzadas expandidas"
+    },
+    "alt:google-chrome:app:brave.slides[1].alt": {
       "h": "8fd3b09a2b2a",
       "t": "Brave con cinco pestañas en la barra lateral izquierda, que muestra una revista inventada llamada Larkhollow Journal con fotos de un lago, una cima de montaña y un faro costero"
     },
-    "alt:google-chrome:app:brave.slides[1].alt": {
-      "h": "77c9ffa1c576",
-      "t": "Una página inventada de notas de picnic de Harbor en Brave. La página se desplaza hacia abajo pasando tarjetas de colores, se detiene y luego vuelve arriba."
-    },
-    "alt:google-chrome:app:brave.slides[1].clip.alt": {
-      "h": "77c9ffa1c576",
-      "t": "Una página inventada de notas de picnic de Harbor en Brave. La página se desplaza hacia abajo pasando tarjetas de colores, se detiene y luego vuelve arriba."
-    },
     "alt:google-chrome:app:brave.slides[2].alt": {
-      "h": "24924880501c",
-      "t": "Brave con el panel Shields abierto sobre la página local de Larkhollow Journal, que muestra Shields activado y 0 rastreadores, anuncios y más bloqueados"
+      "h": "77c9ffa1c576",
+      "t": "Una página inventada de notas de picnic de Harbor en Brave. La página se desplaza hacia abajo pasando tarjetas de colores, se detiene y luego vuelve arriba."
     },
     "alt:google-chrome:app:brave.slides[3].alt": {
       "h": "46833aaba8a3",
@@ -185,8 +181,8 @@
       "t": "**Algunos sitios piden comprobaciones adicionales.** Una persona dice que sitios que antes visitaba sin problema empezaron a pedirle que demostrara que era humano."
     },
     "alt:google-chrome:app:brave.rev.bad[2]": {
-      "h": "988d5ed2e1a5",
-      "t": "**Comprueba tus contraseñas guardadas antes de cambiarte.** Mantén Chrome disponible hasta que puedas iniciar sesión en los sitios que necesitas desde Brave."
+      "h": "9cac81773b86",
+      "t": "**Las contraseñas guardadas no pasan de Chrome a Brave.** Mantén Chrome disponible hasta que puedas iniciar sesión en los sitios que necesitas desde Brave."
     },
     "alt:google-chrome:app:brave.rev.q[0].text": {
       "h": "a3b2b252438c",
@@ -273,8 +269,8 @@
       "t": "**Cada proyecto tiene su propio conjunto de pestañas.** Puedes poner hasta cuatro páginas en una ventana o echar un vistazo a un enlace sin perder tu sitio."
     },
     "alt:google-chrome:app:zen.bad": {
-      "h": "098ab001d359",
-      "t": "**Comprueba primero tus extensiones y sitios de streaming.** Zen necesita complementos de Firefox y no tiene app para el teléfono. La versión que revisamos tuvo problemas con el streaming. Zen afirma que la versión 1.28b soluciona los problemas con los vídeos protegidos."
+      "h": "4f6b46a15eab",
+      "t": "**Zen necesita complementos de Firefox en lugar de extensiones de Chrome y no tiene aplicación para móvil.** La reproducción en streaming tuvo problemas en la versión que revisamos. Zen dice que una versión posterior corrige el vídeo protegido."
     },
     "alt:google-chrome:app:zen.slides[0].alt": {
       "h": "a5115b13e8f0",
@@ -287,14 +283,6 @@
     "alt:google-chrome:app:zen.slides[0].credit[1]": {
       "h": "23a3bd8b5611",
       "t": "Bill Anders, NASA"
-    },
-    "alt:google-chrome:app:zen.slides[1].alt": {
-      "h": "4b10f76f9bc7",
-      "t": "Una página inventada de Harbor Home en Zen, con las pestañas en una barra lateral a la izquierda. La página se desplaza hacia abajo por notas numeradas, se detiene y luego vuelve arriba."
-    },
-    "alt:google-chrome:app:zen.slides[1].clip.alt": {
-      "h": "4b10f76f9bc7",
-      "t": "Una página inventada de Harbor Home en Zen, con las pestañas en una barra lateral a la izquierda. La página se desplaza hacia abajo por notas numeradas, se detiene y luego vuelve arriba."
     },
     "alt:google-chrome:app:zen.rev.intro": {
       "h": "6180040cb71b",
@@ -313,16 +301,16 @@
       "t": "**Puedes comprobar un enlace sin perder tu sitio.** Glance lo abre sobre la página en la que estás. Ciérralo o guárdalo como pestaña. Hasta cuatro páginas pueden estar también una junto a la otra."
     },
     "alt:google-chrome:app:zen.rev.bad[0]": {
-      "h": "33df6f3de8a5",
-      "t": "**Comprueba tus sitios de streaming después de actualizar.** Zen dice que la versión 1.28b solucionó el vídeo y la música protegidos que no se reproducían. Probamos la 1.27.1b y no hemos probado la solución."
+      "h": "ffc2afcea0cc",
+      "t": "**El vídeo y la música protegidos no se reproducían en la versión que revisamos.** Zen dice que una versión posterior lo corrige, aunque no hemos probado la corrección."
     },
     "alt:google-chrome:app:zen.rev.bad[1]": {
       "h": "21f735352c6d",
       "t": "**No hay aplicación de Zen para teléfono.** Puedes usar Firefox en tu teléfono con la misma cuenta de Mozilla."
     },
     "alt:google-chrome:app:zen.rev.bad[2]": {
-      "h": "89bee1b7cd6e",
-      "t": "**Prueba primero tus sitios de todos los días.** Una persona dice que los sitios interactivos se veían mal en Zen. Otra dice que a veces consume toda su memoria."
+      "h": "fe236be93f16",
+      "t": "**Los sitios interactivos se veían mal en Zen para una persona, y Zen a veces consume mucha memoria para otra.**"
     },
     "alt:google-chrome:app:zen.rev.q[0].text": {
       "h": "ebf48108fc57",
@@ -449,8 +437,8 @@
       "t": "Pasos de Google para exportar contraseñas"
     },
     "alt:google-chrome:compat.table.takeaway": {
-      "h": "b0e74f03dda3",
-      "t": "**Brave, Zen y Firefox importan los marcadores de Chrome**, así que comprueba primero tus extensiones y contraseñas."
+      "h": "8452f4c8a55a",
+      "t": "**Brave, Zen y Firefox importan los marcadores de Chrome.** Las extensiones y las contraseñas no se trasladan con ellos."
     },
     "alt:google-chrome:compat.table.caption": {
       "h": "08c088797943",
@@ -561,8 +549,8 @@
       "t": "Brave ofrece casi todo lo que hace Chrome y añade el bloqueo que le falta a Chrome. **Lo que no puede replicar es la cuenta de Google.**\n\nZen es un tipo de navegador distinto: destaca por organizar pestañas, pero no tiene aplicación para teléfonos. Firefox ofrece los complementos y la sincronización de Mozilla, con una interfaz diferente."
     },
     "cmp:google-chrome:takeaway": {
-      "h": "dcce3998f39e",
-      "t": "**Quédate con Chrome** si tus contraseñas, tu móvil y tu trabajo dependen de una cuenta de Google, o si tu empresa gestiona el navegador.\n\nCámbiate a Brave si lo que más quieres es quitar los anuncios. **Instala extensiones desde Chrome Web Store** y puedes mantener Chrome instalado mientras compruebas los sitios de los que dependes.\n\nCámbiate a Zen si tu problema son demasiadas pestañas y trabajas principalmente en un ordenador. Si ves vídeos en streaming en el navegador, comprueba primero tus servicios en la versión 1.28b o posterior."
+      "h": "71d55a84afb1",
+      "t": "**Quédate con Chrome** si tus contraseñas, tu móvil y tu trabajo pasan todos por una cuenta de Google, o si tu empresa gestiona tu navegador.\n\nCámbiate a Brave si sobre todo quieres que desaparezcan los anuncios. **Instala extensiones desde Chrome Web Store** y puedes mantener Chrome instalado mientras compruebas los sitios de los que dependes.\n\nCámbiate a Zen si tu problema real es tener demasiadas pestañas y trabajas principalmente en un ordenador. El vídeo y la música protegidos no se reproducían en la versión que revisamos, aunque Zen dice que una versión posterior lo corrige."
     },
     "cmp:google-chrome:method": {
       "h": "bbb7fa4a7171",
@@ -847,6 +835,22 @@
     "gr:alternatives/google-chrome:Zen:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "No probado"
+    },
+    "alt:google-chrome:orig.slides[2].alt": {
+      "h": "e9cbf3c155aa",
+      "t": "Google Chrome con cinco pestañas en la parte superior, tres de ellas en un grupo de pestañas azul llamado Winter trip, que muestra un artículo inventado de Larkhollow Journal con una foto de un faro costero"
+    },
+    "alt:google-chrome:app:brave.slides[2].clip.alt": {
+      "h": "77c9ffa1c576",
+      "t": "Una página inventada de notas de picnic de Harbor en Brave. La página se desplaza hacia abajo pasando tarjetas de colores, se detiene y luego vuelve arriba."
+    },
+    "orig:google-chrome:win.alt": {
+      "h": "e9cbf3c155aa",
+      "t": "Google Chrome con cinco pestañas en la parte superior, tres de ellas en un grupo de pestañas azul llamado Winter trip, que muestra un artículo inventado de Larkhollow Journal con una foto de un faro costero"
+    },
+    "alt:google-chrome:orig.slides[1].alt": {
+      "h": "3bd08af3bb3b",
+      "t": "Google Chrome con pestañas en la barra lateral izquierda, mostrando la página NASA Earth Observatory"
     }
   }
 }

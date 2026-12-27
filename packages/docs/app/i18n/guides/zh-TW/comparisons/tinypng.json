@@ -69,8 +69,8 @@
       "t": "TinyPNG 會讓我的圖片看起來變差嗎？"
     },
     "alt:tinypng:orig.rev.qa[1].a": {
-      "h": "95bdbe5395d5",
-      "t": "**請保留原始檔，並檢查銳利邊緣和高對比區域。** TinyPNG 表示變化幾乎看不出來，但遺失的細節無法復原。"
+      "h": "b70415a58dc1",
+      "t": "**壓縮是有損的，遺失的細節不會回來。** TinyPNG 稱變化幾乎看不見，但銳利邊緣和強烈對比可能會變柔和。"
     },
     "alt:tinypng:orig.rev.qa[1].sources[0]": {
       "h": "fa012ca06731",
@@ -117,8 +117,8 @@
       "t": "**照片不會離開您的裝置。** 所有處理都在瀏覽器中於本機進行，不必建立帳號；載入後可離線使用，也能直接開啟 iPhone 的 HEIC 檔案。"
     },
     "alt:tinypng:app:mazanoke.rev.good[2]": {
-      "h": "9f505f3965e4",
-      "t": "**照片變小了，但有些圖示變大了。** 下載前請先比較清單中的檔案大小。"
+      "h": "b5d439735b13",
+      "t": "**照片變小了，但小型索引 PNG 圖示變大了。** MAZANOKE 在清單中每個檔案旁都顯示新舊大小。"
     },
     "alt:tinypng:app:mazanoke.rev.bad[0]": {
       "h": "606c401c0844",
@@ -141,8 +141,8 @@
       "t": "在 MAZANOKE 中，圖片能縮小多少？"
     },
     "alt:tinypng:app:mazanoke.rev.qa[0].a": {
-      "h": "a4b6bca7a63c",
-      "t": "**照片在 80% 品質下會縮小，但小型 PNG 圖示可能變大。** 替換原始檔前，請逐一檢查圖示。"
+      "h": "f82ef2294c0b",
+      "t": "**我們的照片在 80% 品質下變小，但小型索引 PNG 圖示卻比原檔更大。** MAZANOKE 在下載按鈕旁顯示每個檔案的新大小和變化百分比。"
     },
     "alt:tinypng:app:mazanoke.rev.qa[0].sources[0]": {
       "h": "d91bb6d2b3f5",
@@ -329,12 +329,12 @@
       "t": "為什麼 HEIC 支援取決於瀏覽器"
     },
     "alt:tinypng:compat.table.takeaway": {
-      "h": "8030106c3da8",
-      "t": "不論使用哪款工具，標誌都請**保留原始 SVG**。"
+      "h": "671976e17cc9",
+      "t": "**兩款都無法把 SVG 存回可縮放向量。** 兩款都會把 SVG 標誌轉成像素圖片。"
     },
     "alt:tinypng:compat.table.caption": {
-      "h": "692e27c6129e",
-      "t": "Squoosh 的 HEIC 支援取決於你的瀏覽器。使用 MAZANOKE 的預設設定時，照片縮小了，小型索引 PNG 圖示卻變大，所以取代原始檔案前請檢查檔案大小。"
+      "h": "6dfe6947a26d",
+      "t": "Squoosh 的 HEIC 支援取決於你的瀏覽器。在 MAZANOKE 預設設定下，我們的照片變小，但小型索引 PNG 圖示卻比原檔更大。"
     },
     "alt:tinypng:compat.table.col[0]": {
       "h": "bb9738102ce4",
@@ -369,8 +369,8 @@
       "t": "存回點陣圖"
     },
     "alt:tinypng:compat.table.row[1].c[2]": {
-      "h": "fd89d34390b7",
-      "t": "下載前，請在瀏覽器中比較原始圖片和縮小後的副本。**HEIC 可在 Safari 開啟，Chrome 則不行。**"
+      "h": "81778e77835c",
+      "t": "分隔預覽會在下載前並排顯示原圖與較小的副本。**HEIC 可在 Safari 中開啟，但無法在 Chrome 中開啟。**"
     },
     "alt:tinypng:cred[0].text": {
       "h": "0eabe156eddc",
@@ -421,8 +421,8 @@
       "t": "TinyPNG 和 Squoosh 不必設定就能完成這項處理。MAZANOKE 也能縮小 JPG，並將其他圖片轉成 JPG。"
     },
     "cmp:tinypng:row:shrink-pngs-and-keep-the-transparent-background.note": {
-      "h": "33e188978a72",
-      "t": "TinyPNG 會自動減少顏色數量。在 Squoosh 中，開啟 Reduce palette 就能達到相同效果；關閉後則會保留所有顏色。MAZANOKE 的 PNG 選項會保留透明度，但減少顏色數量。請以原尺寸檢查柔和邊緣。"
+      "h": "0e61a431d134",
+      "t": "TinyPNG 會為你減少顏色數量。在 Squoosh 中開啟 Reduce palette 可達到同樣效果，或關閉它以保留所有色彩。MAZANOKE 的 PNG 選項在減少顏色數量的同時保留透明度，這可能會影響柔邊。"
     },
     "cmp:tinypng:row:choose-the-quality-and-watch-it-change.note": {
       "h": "b093cf1f81ec",

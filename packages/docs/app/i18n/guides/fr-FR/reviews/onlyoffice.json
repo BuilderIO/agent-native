@@ -41,8 +41,8 @@
       "t": "**Les styles, les tables des matières, les notes de bas de page, le suivi des modifications et les outils PDF sont intégrés.** Vous aurez besoin de plugins pour la vérification grammaticale et les citations, notamment Zotero ou Mendeley pour les références.\n\nL’aide de l’IA nécessite votre propre compte ou un modèle local. La dictée ne fonctionne pas sur ordinateur, et l’historique des versions est disponible uniquement pour les fichiers en ligne."
     },
     "rev:onlyoffice:takeaway": {
-      "h": "b5e15d9098ad",
-      "t": "**Choisissez ONLYOFFICE pour vos documents Word du quotidien** si vous voulez travailler gratuitement hors ligne. Le ruban vous sera familier si vous utilisez Word.\n\nEssayez un document avec des commentaires et des images. Ouvrez la copie enregistrée dans Word et vérifiez que les commentaires renvoient toujours aux bons passages et que les légendes sont correctes.\n\n**Gardez Word pour le publipostage ou les macros VBA sur ordinateur**, ou si votre équipe partage déjà des documents via OneDrive ou SharePoint. **Essayez LibreOffice Writer pour une thèse** si vous voulez une bibliographie intégrée."
+      "h": "2c97441a4097",
+      "t": "**Choisissez ONLYOFFICE pour les fichiers Word quotidiens** si vous voulez travailler hors ligne gratuitement. Le ruban vous semblera familier si vous utilisez Word.\n\nLes légendes d’images peuvent perdre des espaces, et les commentaires peuvent perdre leur lien avec le texte.\n\n**Restez avec Word pour le publipostage sur bureau ou les macros VBA**, ou si votre équipe partage déjà des documents via OneDrive ou SharePoint. **Essayez LibreOffice Writer pour une thèse** si vous voulez une bibliographie intégrée."
     },
     "rev:onlyoffice:feedback": {
       "h": "4e62e613721e",
@@ -77,8 +77,8 @@
       "t": "**Gardez Word pour le publipostage local et les macros VBA.** ONLYOFFICE indique que le publipostage est disponible uniquement pour les documents en ligne, et ses macros utilisent JavaScript."
     },
     "rev:onlyoffice:v.bad[2]": {
-      "h": "b3e3bd9119c0",
-      "t": "**Essayez vos styles de thèse avant de déplacer tout un document.** Une personne a eu du mal à mettre en forme des mots et des expressions précis."
+      "h": "9656bc3fde6c",
+      "t": "Une personne avait **des difficultés à mettre en forme des mots et des expressions individuels**."
     },
     "rev:onlyoffice:win.alt": {
       "h": "b3aa44bb9092",
@@ -137,8 +137,8 @@
       "t": "Puis-je renvoyer mes modifications dans Word ?"
     },
     "rev:onlyoffice:compat.body": {
-      "h": "2e6c2a76c21b",
-      "t": "**Vérifiez les légendes des images pour les mots accolés.** Les commentaires masqués peuvent perdre leur lien avec le texte et disparaître de l'affichage dans Word.\n\nLe texte principal, les tableaux et les notes de bas de page ont survécu dans nos fichiers, mais les modifications suivies ont parfois été scindées en morceaux plus petits. Un utilisateur n'a constaté aucun changement de mise en forme en modifiant un CV dans les deux applications."
+      "h": "87bd7182bb11",
+      "t": "**Les mots se collaient dans certaines légendes d’images.** Certains commentaires masqués ont perdu leurs liens avec le texte, si bien que Word peut ne plus les afficher.\n\nLe texte du corps, les tableaux et les notes de bas de page ont survécu dans nos fichiers, mais les modifications suivies se divisaient parfois en morceaux plus petits. Un utilisateur n’a vu aucun changement de mise en forme en modifiant un CV dans les deux applications."
     },
     "rev:onlyoffice:compat.evidence": {
       "h": "4c1395947948",
@@ -149,8 +149,8 @@
       "t": "Ce que vous devez prévoir"
     },
     "rev:onlyoffice:compat.table.takeaway": {
-      "h": "a02262b83aa1",
-      "t": "Gardez l’original jusqu’à ce que vous ayez vérifié les commentaires, les légendes et les modifications suivies dans Word."
+      "h": "3afef148aa3d",
+      "t": "Un fichier peut sembler correct de retour dans Word même si sa mise en page a changé dans ONLYOFFICE."
     },
     "rev:onlyoffice:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -189,8 +189,8 @@
       "t": "Mon PDF aura-t-il les mêmes sauts de page que dans Word ?"
     },
     "rev:onlyoffice:story:word-files.body": {
-      "h": "017168d074b2",
-      "t": "**Vérifiez les renvois de pages avant de partager un PDF.** Même un écart d'une page peut placer la moitié du texte sur d'autres pages.\n\nWordCraft a aussi souvent respecté le nombre de pages et gardé davantage de texte près de sa position d'origine. Ces résultats ne couvrent que les exports PDF automatisés. Ils ne vous disent pas comment les éditeurs web traitent votre fichier.\n\nL'édition serveur d'ONLYOFFICE s'est classée première parmi ces éditeurs dans une comparaison distincte. Essayez un chapitre avec illustrations avant de vous engager sur un long projet."
+      "h": "5b8185ba3c96",
+      "t": "**Une différence d’une page peut déplacer la moitié du texte.** Dans trois PDF ayant gagné ou perdu une page, au moins la moitié des mots sont arrivés sur une autre page.\n\nWordCraft a égalé aussi souvent les nombres de pages et a conservé davantage de texte près de sa position d’origine. Ces résultats ne concernent que les exportations PDF automatisées, si bien qu’ils ne nous disent rien sur les éditeurs web.\n\nL’édition serveur d’ONLYOFFICE s’est classée première parmi ces éditeurs dans une comparaison séparée."
     },
     "rev:onlyoffice:story:word-files.img[0].alt": {
       "h": "ca9978ea4c16",
@@ -229,8 +229,8 @@
       "t": "Est-il facile de relire un brouillon ?"
     },
     "rev:onlyoffice:story:reviewing.body": {
-      "h": "97aaf43d89d7",
-      "t": "**Enregistrez une copie avant de combiner les modifications.** Vous pouvez comparer ou combiner des brouillons, mais les modifications suivies se divisent parfois en segments et les commentaires masqués perdent leur lien vers la page.\n\nPour les révisions courantes, une liste à gauche associe chaque commentaire au passage concerné, un peu comme dans Word. Chaque personne qui révise a une couleur, et les options Accept et Reject se trouvent au-dessus de la page.\n\nUne personne a indiqué que son équipe avait changé d’outil après que des problèmes de modifications et de versions lui avaient fait perdre plusieurs jours de travail."
+      "h": "859c978e9bdf",
+      "t": "Vous pouvez comparer ou combiner des brouillons, mais **les modifications suivies se divisent parfois en morceaux**. Certains commentaires masqués ont perdu leurs liens avec la page.\n\nPour les révisions quotidiennes, une liste à gauche associe chaque commentaire à son passage, un peu comme celle de Word. Chaque réviseur reçoit une couleur, avec Accept et Reject au-dessus de la page.\n\nUne personne a dit que son équipe avait abandonné l’outil après que des problèmes de modifications et de versions lui ont coûté plusieurs jours de travail."
     },
     "rev:onlyoffice:story:reviewing.img[0].alt": {
       "h": "d1918b57769c",
@@ -257,8 +257,8 @@
       "t": "Une équipe peut-elle rédiger un document ensemble ?"
     },
     "rev:onlyoffice:story:writing-together.body": {
-      "h": "060c0794c52f",
-      "t": "**Oui, si votre équipe dispose d’un espace partagé pour ses documents.** ONLYOFFICE décrit la modification en direct ou l’échange des modifications à l’enregistrement via son cloud, Nextcloud, Dropbox ou votre propre serveur.\n\nUne personne a salué une année de travail en équipe, tandis qu’une mise à jour de 2023 a rompu la connexion d’une autre équipe à son serveur de fichiers. Nous n’avons pas essayé la rédaction collaborative nous-mêmes ; testez donc votre configuration avant de migrer."
+      "h": "322852574aa8",
+      "t": "**Oui, si votre équipe dispose d’un espace partagé pour les documents.** ONLYOFFICE décrit une édition en direct ou un échange de modifications à l’enregistrement via son cloud, Nextcloud, Dropbox ou votre propre serveur.\n\nUn utilisateur a salué un an d’édition en équipe, tandis qu’une mise à jour de 2023 a cassé la connexion au serveur de fichiers d’une autre équipe. Nous n’avons pas essayé la coédition nous-mêmes."
     },
     "rev:onlyoffice:story:writing-together.credit[0]": {
       "h": "889a1f10d1e2",
@@ -285,8 +285,8 @@
       "t": "Peut-il gérer une thèse ou un long rapport ?"
     },
     "rev:onlyoffice:story:long-documents.body": {
-      "h": "e5a642cf8ae6",
-      "t": "**Essayez un chapitre avec citations et vos styles habituels.** Après une modification importante, actualisez la table des matières et vérifiez que chaque entrée pointe toujours vers la bonne page.\n\nONLYOFFICE liste les notes de bas de page, les équations, un panneau Titres et des plugins pour Zotero et Mendeley. Une personne a eu du mal à mettre en forme des mots isolés.\n\nSi vous préférez une bibliographie intégrée, LibreOffice Writer en inclut une. Une personne y a rédigé un mémoire de fin d'études."
+      "h": "ef7443a5c294",
+      "t": "**Un remplacement dans tout le livre et une table des matières actualisée sont sortis correctement.** Dans un PDF budgétaire, du texte s’est déplacé dans les pages.\n\nONLYOFFICE indique des notes de bas de page, des équations, un panneau Headings et des plugins pour Zotero et Mendeley. Une personne avait des difficultés à mettre en forme des mots individuels.\n\nSi vous préférez une bibliographie intégrée, LibreOffice Writer en inclut une. Une personne y a écrit une thèse."
     },
     "rev:onlyoffice:story:long-documents.img[0].alt": {
       "h": "94ccfba226d1",

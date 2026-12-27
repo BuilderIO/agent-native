@@ -113,8 +113,8 @@
       "t": "Univer Sheets에서 Excel 통합 문서를 열 수 있나요?"
     },
     "rev:univer:compat.body": {
-      "h": "58f5f6e08d16",
-      "t": "**비용을 내지 않고 통합 문서 전체를 다루려면 LibreOffice Calc를 고려해 보세요.** 파일을 보내기 전에 Excel에서 복사본을 확인하세요."
+      "h": "070a786391f3",
+      "t": "**LibreOffice Calc은 Excel 통합 문서 전체를 무료로 엽니다.**"
     },
     "rev:univer:compat.evidence": {
       "h": "540a951cf8e7",
@@ -149,8 +149,8 @@
       "t": "셀을 확인하지 않고 붙여넣기"
     },
     "rev:univer:compat.table.row[1].c[1]": {
-      "h": "9ac7839cbac3",
-      "t": "**붙여넣은 셀을 원본과 비교해 확인하세요.** 이 방법으로 목록을 옮겨 보지는 않았습니다."
+      "h": "c089192987fa",
+      "t": "이 방식으로 목록을 옮기는 것은 시도하지 않았습니다."
     },
     "rev:univer:compat.table.row[2].c[0]": {
       "h": "91bfd82ecb8b",
@@ -241,8 +241,8 @@
       "t": "Univer Sheets 테스트 페이지의 장소별 계절별 새 수. Annual 열에 =SUM(B2:E2)가 입력되어 있습니다."
     },
     "rev:univer:story:formulas.b[2].t[0]": {
-      "h": "ad5bd88ab542",
-      "t": "XLOOKUP으로 가격을 조회하거나 FILTER로 목록을 좁힐 수 있습니다. 특정 Excel 함수를 믿고 사용하기 전에 Univer의 목록을 확인하세요."
+      "h": "e6794e19877b",
+      "t": "XLOOKUP으로 가격을 조회하거나 FILTER로 목록을 좁힐 수 있습니다. Univer는 지원하는 Excel 함수를 나열합니다."
     },
     "rev:univer:story:formulas.credit[0]": {
       "h": "c707ee4ecc24",
@@ -321,8 +321,8 @@
       "t": "Univer Sheets는 휴대폰에서도 작동하나요?"
     },
     "rev:univer:qa[3][1]": {
-      "h": "0f026392e192",
-      "t": "**휴대폰에서 사용할 계획이라면 먼저 조작 기능을 시험해 보세요.** 저희는 테스트하지 않았으며, 한 사용자가 휴대폰 크기 브라우저에서 Copy, Cut, Paste 메뉴가 보이지 않는다고 보고했습니다."
+      "h": "dab6022186fb",
+      "t": "**작은 화면에서는 편집 메뉴가 사라질 수 있습니다.** 한 사용자는 휴대폰 크기의 브라우저에서 Copy, Cut, Paste 메뉴가 없다고 보고했지만, 저희가 직접 테스트한 것은 아닙니다."
     },
     "rev:univer:qa[3][2]": {
       "h": "23d5d98d4bac",
@@ -385,8 +385,8 @@
       "t": "두 앱 모두 정렬과 필터를 지원합니다. Univer Sheets에서 판매 목록 24개 항목을 정렬했을 때 각 행의 데이터가 함께 유지됐고, 필터링된 행을 삭제해도 숨겨진 행은 그대로 남았습니다."
     },
     "rev:univer:note:cell-formulas": {
-      "h": "1c5c9b303ab9",
-      "t": "Univer Sheets에서 시험한 공식 9개는 모두 올바른 결과를 냈습니다. 통합 문서를 옮기기 전에 지원되는 함수 목록을 확인하세요."
+      "h": "b0b022182eb6",
+      "t": "9개의 수식이 Univer Sheets에서 정답을 냈습니다."
     },
     "orig:excel:plans": {
       "h": "20a08142575a",

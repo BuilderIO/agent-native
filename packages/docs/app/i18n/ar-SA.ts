@@ -1521,11 +1521,12 @@ const arSA = {
     evidence: "اقرأ التعليقات",
     love: "يحبّ المستخدمون",
     miss: "يفتقد المستخدمون",
-    countedOne: "تعليق من شخص واحد. تحتاج الدرجة إلى {{reportsNeeded}} تعليقًا.",
+    countedOne:
+      "تجربة واحدة من مستخدم واحد. الحد الأدنى للتقييم هو {{reportsNeeded}} من تجارب المستخدمين.",
     countedMany:
-      "{{count}} من التعليقات عن تجربة فعلية. تحتاج الدرجة إلى {{reportsNeeded}} تعليقًا.",
-    reportsCount: "{{total}} من التعليقات",
-    reportsCountOne: "{{total}} تعليق",
+      "عدد التجارب المباشرة {{count}}. الحد الأدنى للتقييم هو {{reportsNeeded}} من تجارب المستخدمين.",
+    reportsCount: "{{total}} من تجارب المستخدمين",
+    reportsCountOne: "تجربة مستخدم واحد ({{total}})",
     twoRecent:
       "وجدنا تجربتين حديثتين فقط من مستخدمين فعليين، وهذا لا يكفي لمنح تقييم.",
     mobileReports:

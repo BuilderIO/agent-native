@@ -145,8 +145,8 @@
       "t": "**L’accès à distance demande une configuration.** Si vous hébergez vous-même code-server, vous devez laisser cet ordinateur allumé et contrôler qui peut s’y connecter."
     },
     "alt:vs-code:app:code-server.rev.bad[1]": {
-      "h": "e3833415a4be",
-      "t": "**Commencez par vérifier vos extensions.** Nous avons trouvé Python et Jupyter dans Open VSX, mais Pylance, Live Share et les outils C# et C++ de Microsoft étaient absents."
+      "h": "4b691a356557",
+      "t": "**Open VSX ne propose pas certaines des extensions Microsoft les plus populaires.** Pylance, Live Share et les outils C# et C++ de Microsoft n’y figurent pas. Python et Jupyter y figurent."
     },
     "alt:vs-code:app:code-server.rev.bad[2]": {
       "h": "24cdcf774c58",
@@ -277,8 +277,8 @@
       "t": "**Vos extensions VS Code ne vous suivent pas.** Les extensions de Zed ne peuvent pas ajouter de panneau personnalisé, donc certaines ne peuvent pas du tout y être recréées."
     },
     "alt:vs-code:app:zed.rev.bad[1]": {
-      "h": "621d48399c34",
-      "t": "**Essayez votre propre projet avant de changer d’éditeur.** Un développeur Python est toujours revenu à PyCharm. Un autre a trouvé que VS Code gérait mieux un grand projet TypeScript."
+      "h": "37a144aaed54",
+      "t": "**Les personnes qui viennent de PyCharm y reviennent souvent.** Un développeur Python continuait de revenir à PyCharm. Un autre a trouvé que VS Code gérait mieux un gros projet TypeScript."
     },
     "alt:vs-code:app:zed.rev.bad[2]": {
       "h": "661f39694cfc",
@@ -325,8 +325,8 @@
       "t": "Zed est-il prêt pour Python ?"
     },
     "alt:vs-code:app:zed.rev.qa[1].a": {
-      "h": "ea854557a46a",
-      "t": "**Zed prend en charge la vérification des erreurs, le formatage et le débogage en Python.** Essayez l’environnement virtuel de votre projet et exécutez ses tests avant de changer d’outil."
+      "h": "638d9d34d878",
+      "t": "**Zed couvre la vérification des erreurs, le formatage et le débogage pour Python.**"
     },
     "alt:vs-code:app:zed.rev.qa[1].sources[0]": {
       "h": "37e25a587ac7",
@@ -473,8 +473,8 @@
       "t": "Puis-je récupérer ma configuration VS Code ?"
     },
     "alt:vs-code:compat.body": {
-      "h": "7af93199bf9e",
-      "t": "**Vérifiez que vos extensions indispensables sont disponibles avant de changer.** Quelques outils manquants peuvent compter davantage qu’une interface familière."
+      "h": "d2348d920b08",
+      "t": "**Quelques outils manquants comptent plus qu’une disposition familière.**"
     },
     "alt:vs-code:compat.evidence": {
       "h": "10edbe83cfcf",
@@ -992,14 +992,6 @@
       "h": "c243f4e31c79",
       "t": "Collaboration dans Zed"
     },
-    "gr:alternatives/vs-code:Cursor:Compatibility.s": {
-      "h": "96f33e0ca916",
-      "t": "Quand nous avons ouvert Cursor sans compte, seul l’écran de connexion s’affichait. Nous n’avons pas pu vérifier s’il enregistrait notre modification dans les 10 projets."
-    },
-    "gr:alternatives/vs-code:Cursor:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "Non testé"
-    },
     "gr:alternatives/vs-code:Cursor:Development.s": {
       "h": "baf003860a22",
       "t": "Nous avons vérifié les versions de bureau pendant sept mois, y compris la mise à jour de janvier avec les sous-agents, mais nous n’avons pas pu confirmer les cinq autres mois."
@@ -1009,8 +1001,8 @@
       "t": "Aucune trace publique"
     },
     "gr:alternatives/vs-code:Cursor:Performance.s": {
-      "h": "99703a5e9b19",
-      "t": "Cursor est désormais Grok Build. L’application demande de se connecter avant de pouvoir l’utiliser, nous n’avons donc pas pu la chronométrer."
+      "h": "4693b95c5b1d",
+      "t": "Nous n’avons pas chronométré Cursor depuis qu’il est devenu Grok Build."
     },
     "gr:alternatives/vs-code:Cursor:Performance.st": {
       "h": "51e3a01219f2",

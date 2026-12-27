@@ -37,12 +37,12 @@
       "t": "Funktionen"
     },
     "rev:solidcraft:tradeoff": {
-      "h": "6a9e84a5a616",
-      "t": "**Bitten Sie vor dem Wechsel um eine STEP-Kopie.** SolidCraft konnte native SOLIDWORKS-Teiledateien nicht öffnen. Mit STEP können Sie die Form bearbeiten, verlieren aber die ursprünglichen Skizzen und Verknüpfungen."
+      "h": "f515a54282f9",
+      "t": "**Native SOLIDWORKS-Teile ließen sich nicht öffnen.** Mit einer STEP-Kopie kannst du die Form in SolidCraft bearbeiten, aber die ursprünglichen Skizzen und Verknüpfungen bleiben zurück."
     },
     "rev:solidcraft:takeaway": {
-      "h": "efaf5797362c",
-      "t": "**Probieren Sie SolidCraft für neue Teile aus, die Sie drucken möchten.** Beginnen Sie mit einem Gehäuse oder einer Halterung, ändern Sie ein Maß und prüfen Sie die Zeichnung, bevor Sie sie weitergeben.\n\nFür Hobbyprojekte bietet SOLIDWORKS auch eine Makers-Edition für $48 pro Jahr an. Die kommerzielle Version von SOLIDWORKS kann native Makers-Dateien nicht öffnen.\n\n**Behalten Sie SOLIDWORKS, wenn Kunden Ihre Skizzen oder Baugruppen überarbeiten müssen.** In einer STEP-Kopie bleibt der Konstruktionsverlauf nicht erhalten.\n\nWenn Sie Schnitte für eine Fräse planen müssen, umfasst SOLIDWORKS mit einem Abonnement einfaches Fräsen. FreeCAD ist eine kostenlose Option für diese Aufgabe."
+      "h": "24026ddb1091",
+      "t": "**SolidCraft passt zu neuen Teilen, die du zu drucken planst.** Skizzen bleiben bearbeitbar und es exportiert STL, 3MF und Mehransichtenzeichnungen, wobei wir Mesh-Exporte selbst nicht getestet haben.\n\nFür Hobbyprojekte bietet SOLIDWORKS auch eine jährliche Makers Edition für $48. Kommerzielles SOLIDWORKS kann native Makers-Dateien nicht öffnen.\n\n**Behalte SOLIDWORKS, wenn Kunden deine Skizzen oder Baugruppen überarbeiten müssen.** Eine STEP-Kopie lässt die Designhistorie zurück.\n\nWenn du Schnitte für eine Fräse planen musst, enthält SOLIDWORKS mit einem Abo eine grundlegende Fräsfunktion. FreeCAD ist eine kostenlose Option für diese Aufgabe."
     },
     "rev:solidcraft:feedback": {
       "h": "9008acde0202",
@@ -81,8 +81,8 @@
       "t": "**Zum Fräsen benötigen Sie ein anderes Werkzeug.** SOLIDWORKS umfasst mit einem Abonnement einfaches Fräsen, während SolidCraft die Fertigung auf seiner Roadmap aufführt."
     },
     "rev:solidcraft:perf": {
-      "h": "c5a1f6fb5075",
-      "t": "**SolidCraft fühlt sich beim Öffnen und Exportieren einer schweren STEP-Baugruppe viel reaktionsschneller an als FreeCAD.** FreeCAD kann sich beim Skalieren des ganzen Modells etwas schneller anfühlen, aber speichern Sie zuerst, denn bei uns stürzte die App einmal beim Verändern der Größe ab.\n\nSOLIDWORKS wird hier nicht gestoppt, weil es nur unter Windows läuft, und die Geschwindigkeiten können bei anderen Modellen abweichen."
+      "h": "0b4ca7e3b9b6",
+      "t": "**SolidCraft fühlt sich beim Öffnen und Exportieren einer schweren STEP-Baugruppe deutlich flotter an als FreeCAD.** FreeCAD war beim Skalieren des gesamten Modells etwas schneller, stürzte bei dieser Aufgabe aber einmal ab.\n\nSOLIDWORKS wird hier nicht gemessen, weil es nur unter Windows läuft, und die Geschwindigkeiten können sich auf anderen Modellen unterscheiden."
     },
     "rev:solidcraft:method[0][0]": {
       "h": "df3c66419458",
@@ -113,8 +113,8 @@
       "t": "Kann ich meine SOLIDWORKS-Teile mitnehmen?"
     },
     "rev:solidcraft:compat.body": {
-      "h": "984f11d2b284",
-      "t": "**Prüfen Sie importierte Teile auf offene Flächen.** Laut SolidCraft werden sie bei den Kollisionsprüfungen übersprungen."
+      "h": "971247300d04",
+      "t": "**Kollisionsprüfungen überspringen offene Flächen.** Laut der STEP-Anleitung von SolidCraft werden nur geschlossene Volumenkörper auf Überlappungen geprüft."
     },
     "rev:solidcraft:compat.evidence": {
       "h": "f004e6185d29",
@@ -141,8 +141,8 @@
       "t": "0 von 10 Teilen öffneten sich"
     },
     "rev:solidcraft:compat.table.row[0].c[1]": {
-      "h": "d5e0b546d6ec",
-      "t": "Native Teile (.sldprt) öffneten sich nicht (0 von 10), und native Baugruppen (.sldasm) werden nicht unterstützt. **Speichern Sie eine STEP-Kopie**, solange Sie noch SOLIDWORKS haben."
+      "h": "f516a85473ce",
+      "t": "Native Teile (.sldprt) ließen sich nicht öffnen (0 von 10), und SolidCraft hat keine dokumentierte Unterstützung für native Baugruppen (.sldasm). **Du brauchst stattdessen eine STEP-Kopie** von SOLIDWORKS."
     },
     "rev:solidcraft:compat.table.row[1].c[0]": {
       "h": "63a3c2da1cc3",
@@ -157,16 +157,16 @@
       "t": "Dokumentierter Export"
     },
     "rev:solidcraft:compat.table.row[2].c[1]": {
-      "h": "d18b4c25d64e",
-      "t": "Prüfen Sie die Größe vor dem Drucken in Ihrem Slicer. Wir haben keinen der beiden Exporte getestet."
+      "h": "cfb8e2b8a7b1",
+      "t": "In der Dateianleitung von SolidCraft dokumentiert, wobei wir STL- oder 3MF-Exporte in einem Slicer nicht getestet haben."
     },
     "rev:solidcraft:compat.table.row[3].c[0]": {
       "h": "a18be42bfcd3",
       "t": "Wird erneut als Volumenkörper geöffnet"
     },
     "rev:solidcraft:compat.table.row[3].c[1]": {
-      "h": "46c631519583",
-      "t": "In Agent-Native speichert ⌘S innerhalb von SolidCraft. Verwenden Sie daher „Download design“, um eine lokale .sc-Kopie zu behalten. Das erneute Öffnen einer heruntergeladenen .sc-Datei behielt den massiven Körper intakt."
+      "h": "b406bbfa044e",
+      "t": "In Agent-Native speichert ⌘S innerhalb von SolidCraft, verwende also Download design, um eine lokale .sc-Kopie zu behalten. Beim erneuten Öffnen blieb unser Volumenkörper unversehrt."
     },
     "rev:solidcraft:story:revise-a-part.heading": {
       "h": "7a39147eb2f0",
@@ -189,8 +189,8 @@
       "t": " oder einer Oberfläche eine Dicke geben, damit ein Volumenkörper entsteht. Wenn Sie eine Halterung in mehreren Größen verkaufen, können Sie verschiedene Maßsätze in einem Entwurf speichern."
     },
     "rev:solidcraft:story:revise-a-part.b[2].t[0]": {
-      "h": "9f1c0635469c",
-      "t": "**Prüfen Sie bei einer Baugruppe, wie sich die Teile zueinander bewegen.** Eine STEP-Kopie enthält die Formen, aber keine Skizzen oder Verknüpfungen. Entsperren Sie daher die Teile und fügen Sie überall dort Gelenke hinzu, wo sie gleiten oder sich drehen sollen."
+      "h": "bf1659871c70",
+      "t": "**Importierte STEP-Baugruppen starten verriegelt miteinander.** Sie kommen ohne Skizzen oder Verknüpfungen an, verwende also Unlock Contents und füge Gelenke hinzu, wo Teile gleiten oder sich drehen sollen."
     },
     "rev:solidcraft:story:inspect-a-section.heading": {
       "h": "ea11a31f849f",
@@ -229,16 +229,16 @@
       "t": ". Alle Änderungen aus einer Anfrage lassen sich rückgängig machen."
     },
     "rev:solidcraft:story:build-with-ai.b[2].t[0]": {
-      "h": "ffeedd6f3458",
-      "t": "Wir haben den Assistenten selbst nicht ausprobiert. Prüfen Sie die Maße, bevor Sie das Bauteil anfertigen."
+      "h": "2c42576571fe",
+      "t": "Wir haben den Assistenten selbst nicht ausprobiert, daher haben wir die Genauigkeit seiner Maße nicht überprüft."
     },
     "rev:solidcraft:story:3d-printing.heading": {
       "h": "6127fee7e1e3",
       "t": "Wie mache ich ein Teil druckfertig?"
     },
     "rev:solidcraft:story:3d-printing.b[0].t[0]": {
-      "h": "bcb34b3b274d",
-      "t": "**Prüfen Sie vor dem Export, ob alle Teile ausgewählt sind, die Sie drucken möchten.** Speichern Sie eine STL- oder 3MF-Datei und prüfen Sie die Maße in Ihrem Slicer."
+      "h": "76d9340bbb17",
+      "t": "**Der Export umfasst nur ausgewählte Volumenkörper.** SolidCraft speichert STL- oder 3MF-Dateien für deinen Slicer."
     },
     "rev:solidcraft:story:3d-printing.b[1].t[0]": {
       "h": "85bb7b15b487",
@@ -413,8 +413,8 @@
       "t": "SOLIDWORKS enthält Visualize in Professional und Premium, nicht im Standard-Tarif. SolidCraft beschreibt einen integrierten Render-Arbeitsbereich."
     },
     "rev:solidcraft:note:interference": {
-      "h": "9d6428018cc1",
-      "t": "Laut SolidCrafts STEP-Leitfaden werden bei Interferenzprüfungen offene Oberflächen übersprungen. Prüfen Sie importierte Teile zuerst auf Lücken."
+      "h": "6db2d171a595",
+      "t": "Laut der STEP-Anleitung von SolidCraft überspringen Kollisionsprüfungen offene Flächen, daher werden nur geschlossene Volumenkörper geprüft."
     },
     "rev:solidcraft:note:glb-export": {
       "h": "435326df8a4b",
@@ -465,8 +465,8 @@
       "t": "Beide können Netzmodelle als Ausgangspunkt importieren."
     },
     "rev:solidcraft:note:3mf-printing": {
-      "h": "f1ad16632eeb",
-      "t": "Prüfen Sie die Anordnung vor dem Drucken in Ihrem Slicer."
+      "h": "aa7cfa978fdb",
+      "t": "Dokumentierter Export für den 3D-Druck; wir haben ihn in einem Slicer nicht getestet."
     },
     "orig:solidworks:plans": {
       "h": "544ff8d54128",

@@ -1,5 +1,4 @@
 import { browserPerformance } from "../browser-performance";
-import { clipSlide, zenScroll } from "../clips";
 import type { AppGuide } from "../types";
 import { creditParts, works } from "../works";
 
@@ -19,7 +18,21 @@ export const zen: AppGuide = {
   choice: "A free Arc browser alternative with vertical tabs",
   reason:
     "Zen puts each project’s tabs in its own space and, Zen says, lets you keep work and personal sign-ins apart with separate containers.",
-  slides: [clipSlide(zenScroll)],
+  window: {
+    src: "/store-preview/apps/zen.webp",
+    width: 2176,
+    height: 1360,
+    alt: "Two pages side by side in Zen, one with a photo of the whole Earth and one with the Earth above the Moon, and the tabs in a sidebar on the left",
+  },
+  slides: [
+    {
+      src: "/store-preview/apps/zen.webp",
+      alt: "Two pages side by side in Zen, one with a photo of the whole Earth and one with the Earth above the Moon, and the tabs in a sidebar on the left",
+      width: 2176,
+      height: 1360,
+      credit: [works.blueMarble, works.earthrise],
+    },
+  ],
   hideOriginalGallery: true,
   headline: "Can I organize tabs the way I did in Arc?",
   body: "**Each project can have its own space.** Zen puts tabs down the side, with folders for the pages you pin. You can keep a work project separate from your weekend plans without opening another window.",
@@ -84,7 +97,7 @@ export const zen: AppGuide = {
     },
   },
   takeaway:
-    "**Try Zen if you want your Arc sidebar back.** Start with one project and check the sites and sign-ins you need for it.\n\nIf you watch protected video, check your services after updating first. We haven’t tested the fix Zen describes for it. Keep a second browser if you need a Chrome extension with no Firefox equivalent.\n\nIf you want the same browser on your phone and computer, try Brave instead.",
+    "**Try Zen if you want your Arc sidebar back.**\n\nProtected video wouldn’t play on Mac or Windows in the release we reviewed; Zen says a later release fixes it, though we haven’t tested the fix. Keep a second browser if you need a Chrome extension with no Firefox equivalent.\n\nIf you want the same browser on your phone and computer, try Brave instead.",
   feedback:
     "Zen’s feature grade compares it with Arc. The Chrome guide uses a different checklist.",
   credits: [
@@ -190,7 +203,9 @@ export const zen: AppGuide = {
           ],
         },
         {
-          text: ["Check your streaming sites after you update."],
+          text: [
+            "The fix hasn’t been tested, so protected video may still fail.",
+          ],
         },
       ],
     },
@@ -268,7 +283,7 @@ export const zen: AppGuide = {
   questions: [
     [
       "How do I recover tabs I didn’t pin in Arc?",
-      "**Open Arc and export the list of links from the signed-out screen.** Keep the list while you check your new spaces.\n\nIt leaves out passwords, so check you can sign in to the sites you need too.",
+      "**Open Arc and export the list of links from the signed-out screen.** Keep the list while you check your new spaces.\n\nIt leaves out passwords, and sign-ins don’t move with the list.",
       "The Browser Company’s notice",
       "https://arc.net/",
     ],
@@ -286,7 +301,7 @@ export const zen: AppGuide = {
     ],
     [
       "Can I use my Chrome extensions?",
-      "**No, Zen uses Firefox add-ons.** Check your password manager and any extension you need for work before you switch.",
+      "**No, Zen uses Firefox add-ons.** Chrome extensions don’t carry over, including password managers.",
       "Zen’s FAQ",
       "https://docs.zen-browser.app/faq",
     ],
@@ -358,10 +373,10 @@ export const zen: AppGuide = {
       "**You can start with an ad blocker.** Zen offers to install the full uBlock Origin during setup. It’s preselected when available, and you can say no.",
     ],
     bad: [
-      "**Check streaming after updating.** Netflix, Disney+, Prime Video and Spotify’s web player wouldn’t play on Mac or Windows in the release we reviewed. Zen says a later release fixes protected video. We haven’t tested the fix.",
+      "**Protected video wouldn’t play in the release we reviewed.** Netflix, Disney+, Prime Video and Spotify’s web player failed on Mac and Windows. Zen says a later release fixes protected video, though we haven’t tested the fix.",
       "**Chrome extensions don’t work.** Look for a Firefox version of each one you rely on before you move. Many have one, but not all.",
       "**There’s no Zen phone app.** Zen says Firefox on your phone can share bookmarks, passwords and history with Zen through a Mozilla account.",
-      "**Memory and site glitches put some people off.** One user reports high memory use. Another went back to Arc because interactive sites looked wrong.\n\nTry Zen with a normal day’s tabs before you commit.",
+      "**Memory and site glitches put some people off.** One user reports high memory use. Another went back to Arc because interactive sites looked wrong.",
     ],
   },
 };

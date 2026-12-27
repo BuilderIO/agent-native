@@ -1,9 +1,4 @@
-import {
-  clipSlide,
-  excalidrawMermaid,
-  excalidrawPlan,
-  excalidrawStroke,
-} from "../clips";
+import { clipSlide, excalidrawMermaid, excalidrawStroke } from "../clips";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -28,7 +23,7 @@ export const excalidraw: AppGuide = {
       "**Pick up where you left off.** A moved box and its attached arrows stayed in place after an online reload.",
     ],
     bad: [
-      "**Save a file before you start another board.** Free Excalidraw keeps one drawing in the browser, and clearing browser data can erase it. Excalidraw offers online folders with Plus.",
+      "**Free Excalidraw keeps only one drawing in the browser.** Clearing browser data can erase it, and online folders require Plus.",
       "**A workshop needs extra tools.** Excalidraw’s free plan doesn’t list voting or a timer. You’ll need to count votes and keep time yourself.",
       "**Text formatting is limited.** You can straighten the lines and pick a plain font, but you can’t make one word bold inside a label.",
       "**Keep your Miro originals.** If you still need to change a board, keep it in Miro and start your next sketch in Excalidraw.",
@@ -69,7 +64,7 @@ export const excalidraw: AppGuide = {
           app: "Mermaid text source after editing the drawing",
           cells: [
             { status: "missing", text: "Source didn’t update" },
-            "**Keep the Mermaid text up to date separately.** Editing a converted diagram on the canvas doesn’t update the original Mermaid source text.",
+            "**Keep the Mermaid text up to date separately.** Editing a converted diagram won’t update the original Mermaid text (in our check with Excalidraw’s conversion library, changing a label left the source text unchanged).",
           ],
         },
       ],
@@ -141,7 +136,7 @@ export const excalidraw: AppGuide = {
         },
         {
           text: [
-            "If you change the plan, update that text and convert it again, because edits on the canvas don’t flow back to the Mermaid source.",
+            "If you change the plan, update that text and convert it again, because canvas edits don’t flow back to the Mermaid source (changing a label in Excalidraw’s conversion library left ours unchanged).",
           ],
         },
       ],
@@ -190,8 +185,18 @@ export const excalidraw: AppGuide = {
             "**Move a step in a flowchart without reconnecting the arrows.** Miro is a better fit if the team also needs to track the resulting tasks on the board.",
           ],
         },
+        {
+          images: [
+            {
+              label: "Excalidraw",
+              src: "/store-preview/samples/excalidraw-moved.png",
+              alt: "A three-step bug triage flowchart in Excalidraw after dragging the Triage box upward, with the arrows from File report and to Ship fix still attached",
+              width: 2400,
+              height: 1380,
+            },
+          ],
+        },
       ],
-      clip: excalidrawPlan,
     },
     {
       kind: "story",
@@ -200,7 +205,7 @@ export const excalidraw: AppGuide = {
       blocks: [
         {
           text: [
-            "**Miro’s free plan keeps three boards editable, making it easier to revisit them each week.** Free Excalidraw remembers one drawing in the browser, so save a file for each project or use Plus for online folders.",
+            "**Miro’s free plan keeps three boards editable, making it easier to revisit them each week.** Free Excalidraw remembers only one drawing in the browser, while Plus adds online folders.",
           ],
         },
       ],
@@ -255,7 +260,7 @@ export const excalidraw: AppGuide = {
     ],
     [
       "Can I lose my work in Excalidraw?",
-      "**Yes, if you rely on the browser alone.** Clearing your browser’s data can erase the drawing it was keeping. Save a file when you finish something you care about.",
+      "**Yes, if you rely on the browser alone.** Clearing your browser’s data can erase the single drawing it keeps.",
       "What Excalidraw’s free version includes",
       "https://plus.excalidraw.com/pricing",
     ],
@@ -267,7 +272,7 @@ export const excalidraw: AppGuide = {
     ],
     [
       "Does Excalidraw work offline?",
-      "**Excalidraw lists offline support for its web app**, though we haven’t tested reloading offline. Save a local file if you’ll be working without a connection.",
+      "**Excalidraw lists offline support for its web app.** Our drawing survived a reload while online, though we haven’t tested reloading offline.",
       "Excalidraw’s features",
       "https://github.com/excalidraw/excalidraw",
     ],

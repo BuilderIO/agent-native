@@ -33,8 +33,8 @@
       "t": "Compartilhar o trabalho exige mais planejamento do que no Figma. Ao trocar arquivos, combinem quem fica com a versão mais atualizada."
     },
     "rev:figcraft:snag": {
-      "h": "33b1d4071c95",
-      "t": "O FigCraft ainda está em alpha. Mantenha cópias de segurança de tudo que um cliente esteja aguardando."
+      "h": "2b10404cfe2b",
+      "t": "O FigCraft ainda é um alfa, e arquivos Figma complexos podem travá-lo na importação."
     },
     "rev:figcraft:comparison": {
       "h": "5697d03daef4",
@@ -81,8 +81,8 @@
       "t": "**Planeje revezar.** Não é possível editar um canvas compartilhado em tempo real aqui, então combinem quem fica com a cópia mais recente."
     },
     "rev:figcraft:v.bad[2]": {
-      "h": "e0aa99369b10",
-      "t": "**Os plugins do Figma não funcionam.** Antes de trocar, veja como você faria as tarefas para as quais os usa."
+      "h": "ec6d063601b2",
+      "t": "**Os plugins do Figma não rodam.** O FigCraft tem apenas um pequeno sistema de plugins próprio."
     },
     "rev:figcraft:slides[0].alt": {
       "h": "02ce8ded400f",
@@ -189,8 +189,8 @@
       "t": "O que você recebe"
     },
     "rev:figcraft:compat.table.takeaway": {
-      "h": "82b5efc5237b",
-      "t": "Mantenha o original .figcraft junto com qualquer cópia do Figma que enviar."
+      "h": "76ba4cc3df2c",
+      "t": "**Exportar para .fig descarta notas, medidas e preenchimentos de padrão**, e a maioria dos layouts retornados se deslocou visualmente (apenas 5 de 19 coincidiram no Figma)."
     },
     "rev:figcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -449,16 +449,16 @@
       "t": "A IA do Figma tem um limite de créditos. Só o app para desktop do FigCraft tem a aba Agent para usar sua própria conta de IA, recurso que não testamos."
     },
     "rev:figcraft:note:own-ai": {
-      "h": "149a59b321fc",
-      "t": "O Figma lista modelos de IA e limites de créditos, mas as páginas que verificamos não dizem se você pode conectar sua própria conta de IA. Apenas o app desktop do FigCraft permite conectar a sua, e nós não testamos isso."
+      "h": "8c0781e9bc04",
+      "t": "Você pode conectar um agente externo de IA para editar designs do Figma. Não conseguimos confirmar que você pode usar sua própria conta com a IA integrada do Figma. No FigCraft, apenas o app de desktop permite conectar sua própria conta. Não testamos essa conexão."
     },
     "rev:figcraft:note:own-files": {
       "h": "2292cab23512",
       "t": "O Figma mantém seus arquivos nos servidores dele, mas você pode salvar cópias. O FigCraft mantém os arquivos comuns no seu computador."
     },
     "rev:figcraft:note:open-figma": {
-      "h": "57fbdd2b6499",
-      "t": "O FigCraft pode importar um arquivo local do Figma. Guarde o original para conferir o design ao lado dele."
+      "h": "1decec300af7",
+      "t": "O FigCraft pode importar um arquivo Figma local, embora os layouts possam parecer diferentes ao abrir."
     },
     "rev:figcraft:note:save-figma": {
       "h": "4961cf27bbcc",
@@ -557,8 +557,8 @@
       "t": "FigCraft"
     },
     "rev:figcraft:story:trip-card-layout.b[2].t[0]": {
-      "h": "90f0c2a7295d",
-      "t": "Não testamos a quebra de texto em um layout importado do Figma, então confira as páginas importadas em cada largura que você pretende usar."
+      "h": "7c0966b93ac3",
+      "t": "Não testamos quebra de texto em um layout importado do Figma."
     },
     "hl:figcraft[0].text": {
       "h": "1b2cfd173f24",

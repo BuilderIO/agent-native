@@ -85,8 +85,8 @@
       "t": "Comment envoyer un DWG avec les dessins auxquels il est lié ?"
     },
     "alt:autocad:orig.rev.qa[1].a": {
-      "h": "cd40d266d659",
-      "t": "**Utilisez eTransmit.** Autodesk indique qu’il collecte le dessin et ses dépendances dans un paquet. Vérifiez la liste des fichiers pour le relevé et les autres références dont votre destinataire a besoin."
+      "h": "676954e69cd5",
+      "t": "**eTransmit regroupe le dessin avec ses dépendances**, y compris les références liées."
     },
     "alt:autocad:orig.rev.qa[1].sources[0]": {
       "h": "a98e30f143ce",
@@ -117,8 +117,8 @@
       "t": "**Affichez un plan à l’échelle.** Le guide de CADCraft montre comment placer une vue à l’échelle d’un dessin sur une feuille."
     },
     "alt:autocad:app:cadcraft.bad": {
-      "h": "064055adef65",
-      "t": "**La version Agent-Native ne peut pas ouvrir de DWG.** Demandez plutôt un DXF. L’application web n’a pas non plus d’enregistrement automatique, un onglet non enregistré est donc du travail perdu."
+      "h": "d91eb9341d58",
+      "t": "**La version obtenue ici a besoin de DXF pour les dessins AutoCAD.** Elle ne peut pas ouvrir les DWG et n’a pas d’enregistrement automatique, donc fermer l’onglet peut perdre du travail non enregistré."
     },
     "alt:autocad:app:cadcraft.slides[0].alt": {
       "h": "3bd69a56820d",
@@ -149,16 +149,16 @@
       "t": "**Remplissez un panneau sans recouvrir les trous.** Le motif sur notre panneau s'est imprimé en noir et est resté modifiable dans le DXF enregistré."
     },
     "alt:autocad:app:cadcraft.rev.bad[0]": {
-      "h": "b2d45f8e6be5",
-      "t": "**La version Agent-Native ne peut pas ouvrir de DWG.** Demandez plutôt un DXF. L’application web n’a pas d’enregistrement automatique, alors enregistrez souvent."
+      "h": "d91eb9341d58",
+      "t": "**La version obtenue ici a besoin de DXF pour les dessins AutoCAD.** Elle ne peut pas ouvrir les DWG et n’a pas d’enregistrement automatique, donc fermer l’onglet peut perdre du travail non enregistré."
     },
     "alt:autocad:app:cadcraft.rev.bad[1]": {
-      "h": "874de971bc2e",
-      "t": "**Demandez un dessin autonome.** CADCraft ne documente les dessins liés que pour son application de bureau. L’application web refuse une pièce jointe DWG au profit de DXF, et un DXF lié s’ouvre dans un onglet séparé."
+      "h": "f7c73f1d03b6",
+      "t": "**Les dessins liés requièrent l’application de bureau.** L’application web a rejeté une pièce jointe DWG et a ouvert un DXF lié dans un onglet séparé au lieu de l’afficher dans le plan."
     },
     "alt:autocad:app:cadcraft.rev.bad[2]": {
-      "h": "90bba9a7b28a",
-      "t": "**Gardez une copie de vos paramètres de tracé.** CADCraft indique qu’il ne peut pas lire les fichiers binaires CTB ou STB d’AutoCAD, qui contrôlent l’aspect des lignes sur papier."
+      "h": "5a8bdf22aa2e",
+      "t": "**Les styles de tracé AutoCAD ne sont pas transférés.** CADCraft ne peut pas lire les fichiers binaires CTB ou STB, qui contrôlent l’apparence des lignes sur papier."
     },
     "alt:autocad:app:cadcraft.rev.q[0].text": {
       "h": "01a433e00a87",
@@ -213,8 +213,8 @@
       "t": "Mes routines AutoLISP s’exécuteront-elles dans CADCraft ?"
     },
     "alt:autocad:app:cadcraft.rev.qa[1].a": {
-      "h": "eb49d4aec5fc",
-      "t": "**Vérifiez quelles commandes vos routines utilisent.** La feuille de route de CADCraft présente Visual LISP, les dialogues personnalisés écrits en DCL et les réacteurs comme inachevés. Essayez les routines dont votre bureau dépend avant de changer."
+      "h": "5f61e2e0ed59",
+      "t": "**Certaines routines AutoLISP peuvent nécessiter des retouches.** La feuille de route de CADCraft présente Visual LISP, les boîtes de dialogue personnalisées écrites en DCL et les reactors comme inachevés."
     },
     "alt:autocad:app:cadcraft.rev.qa[1].sources[0]": {
       "h": "6e95123e96bd",
@@ -225,8 +225,8 @@
       "t": "CADCraft sauvegarde-t-il un DWG avant de le remplacer ?"
     },
     "alt:autocad:app:cadcraft.rev.qa[2].a": {
-      "h": "fd8ac015e06a",
-      "t": "**Oui, pour un enregistrement rapide sur le bureau.** Les notes de CADCraft indiquent que QSAVE demande avant de remplacer un DWG et conserve l’ancien fichier comme copie .bak. Gardez aussi votre propre original."
+      "h": "9c9a2f04868d",
+      "t": "**Oui, pour un enregistrement rapide sur le bureau.** Les notes de CADCraft indiquent que QSAVE demande avant de remplacer un DWG et conserve l’ancien fichier comme copie .bak."
     },
     "alt:autocad:app:cadcraft.rev.qa[2].sources[0]": {
       "h": "ed43fd0d0b7a",
@@ -241,8 +241,8 @@
       "t": "**Utilisez DXF pour travailler avec des calques individuels.** Notre plan de maison a conservé son calque de vitrage séparé."
     },
     "alt:autocad:app:librecad.bad": {
-      "h": "6c560c170aaa",
-      "t": "**Demandez un DXF avant de commencer.** L'importateur DWG basique de LibreCAD n'a pu ouvrir aucun de nos cinq fichiers."
+      "h": "3c5779aa4e98",
+      "t": "**Aucun de nos cinq DWG ne s’est ouvert** dans l’importateur de base de LibreCAD, y compris les deux anciens dessins R14."
     },
     "alt:autocad:app:librecad.slides[0].alt": {
       "h": "96644ed64e72",
@@ -269,12 +269,12 @@
       "t": "**Modifiez un symbole une fois pour mettre à jour chaque copie.** Les trois copies de notre symbole de plante ont conservé le nouvel anneau dans le dessin enregistré."
     },
     "alt:autocad:app:librecad.rev.bad[0]": {
-      "h": "6c560c170aaa",
-      "t": "**Demandez un DXF avant de commencer.** L'importateur DWG basique de LibreCAD n'a pu ouvrir aucun de nos cinq fichiers."
+      "h": "3c5779aa4e98",
+      "t": "**Aucun de nos cinq DWG ne s’est ouvert** dans l’importateur de base de LibreCAD, y compris les deux anciens dessins R14."
     },
     "alt:autocad:app:librecad.rev.bad[1]": {
-      "h": "5f95c7aed1d3",
-      "t": "**Gardez un PDF de chaque feuille.** L'enregistrement dans LibreCAD a remplacé les deux feuilles nommées de notre dessin par une seule mise en page vide."
+      "h": "8a0643c4b74c",
+      "t": "**Les deux feuilles nommées ont disparu.** LibreCAD a conservé le plan au sol, mais a remplacé les feuilles par une mise en page vide."
     },
     "alt:autocad:app:librecad.rev.q[0].text": {
       "h": "44f15dd0b33c",
@@ -313,8 +313,8 @@
       "t": "Puis-je utiliser un DWG que LibreCAD n’ouvre pas ?"
     },
     "alt:autocad:app:librecad.rev.qa[0].a": {
-      "h": "41332a29a44b",
-      "t": "**Essayez une copie DXF.** La FAQ de LibreCAD recommande de convertir le dessin si l’import échoue. Demandez DXF 2000 à l’expéditeur si vous travaillez aussi avec QCAD Community."
+      "h": "38081332b849",
+      "t": "**LibreCAD recommande de convertir le dessin si l’import échoue.** DXF 2000 est aussi le format que QCAD Community pouvait enregistrer."
     },
     "alt:autocad:app:librecad.rev.qa[0].sources[0]": {
       "h": "38b0be5427cf",
@@ -341,8 +341,8 @@
       "t": "Puis-je imprimer à l’échelle depuis LibreCAD ?"
     },
     "alt:autocad:app:librecad.rev.qa[2].a": {
-      "h": "ab24f839845f",
-      "t": "**Oui, vers un PDF.** Définissez d’abord les unités du dessin, choisissez une échelle comme 1:50 dans l’aperçu avant impression, puis exportez. Mesurez une longueur connue sur l’impression pour vérifier l’échelle."
+      "h": "2aa71e98ba18",
+      "t": "**Oui, vers un PDF.** Avec les unités de dessin correctement réglées, notre PDF au 1:50 était exact au millimètre près.\n\nNous n’avons pas mesuré d’impression papier."
     },
     "alt:autocad:app:librecad.rev.qa[2].sources[0]": {
       "h": "e4c00d2e6f2a",
@@ -357,8 +357,8 @@
       "t": "**Protégez un calque pendant que vous dessinez.** Verrouillez le calque du verre et vous ne pouvez pas le sélectionner par erreur. Vous pouvez aussi le masquer et le ramener."
     },
     "alt:autocad:app:qcad.bad": {
-      "h": "1852358b04d1",
-      "t": "**Enregistrez une copie DXF avant la fin de votre essai.** La prise en charge DWG se termine avec l'essai Professional."
+      "h": "bb718b8bbaeb",
+      "t": "**L’import DWG requiert QCAD Professional.** Nos dessins R14 ne s’ouvraient pas dans Community."
     },
     "alt:autocad:app:qcad.slides[0].alt": {
       "h": "f0f7287d8f08",
@@ -401,12 +401,12 @@
       "t": "**Démarrez les outils avec deux lettres.** Utilisez Trim pour raccourcir une ligne, car TR démarre une sélection rectangulaire dans QCAD."
     },
     "alt:autocad:app:qcad.rev.bad[0]": {
-      "h": "1852358b04d1",
-      "t": "**Enregistrez une copie DXF avant la fin de votre essai.** La prise en charge DWG se termine avec l'essai Professional."
+      "h": "4cb3091b4cd2",
+      "t": "**L’import DWG disparaît à la fin de l’essai Professional.** Aucun de nos trois dessins R14 ne s’est ouvert dans Community."
     },
     "alt:autocad:app:qcad.rev.bad[1]": {
-      "h": "b2a13df0cf69",
-      "t": "**Gardez un PDF de chaque feuille.** Les deux feuilles de notre DXF enregistré ont perdu leurs images de plan. Les fenêtres de feuilles et les dessins liés nécessitent QCAD Professional."
+      "h": "eaecbc9dd664",
+      "t": "**Les deux feuilles de notre DXF enregistré ont perdu leurs images de plan.** Les fenêtres de feuille et les dessins liés requièrent QCAD Professional."
     },
     "alt:autocad:app:qcad.rev.q[0].text": {
       "h": "eb76f137959c",
@@ -429,8 +429,8 @@
       "t": "Les fichiers de l’essai QCAD s’ouvrent-ils dans Community ?"
     },
     "alt:autocad:app:qcad.rev.qa[0].a": {
-      "h": "ede60b2cbebe",
-      "t": "**La version d’essai inclut l’importateur DWG de Professional.** QCAD Community ne l’inclut pas. Community a ouvert certains fichiers DXF 2018, mais ne pouvait enregistrer qu’au format DXF 2000 (R15). Gardez l’original si vous avez besoin d’un format plus récent."
+      "h": "b1a999657e45",
+      "t": "**L’essai Professional inclut un importateur DWG.** Community l’exclut.\n\nCommunity ouvrait certains fichiers DXF 2018, mais ne pouvait enregistrer que DXF 2000 (R15)."
     },
     "alt:autocad:app:qcad.rev.qa[0].sources[0]": {
       "h": "5d671adf56c4",
@@ -457,8 +457,8 @@
       "t": "Dois-je choisir QCAD Community ou LibreCAD pour les fichiers DWG ?"
     },
     "alt:autocad:app:qcad.rev.qa[2].a": {
-      "h": "5ef341e9503b",
-      "t": "**Demandez plutôt un DXF.** Ni LibreCAD ni QCAD Community n’ont ouvert nos fichiers DWG. Si quelqu’un a besoin d’un fichier DWG en retour, il vous faudra une autre application, comme AutoCAD."
+      "h": "18b9d1b4811d",
+      "t": "**Ni LibreCAD ni QCAD Community n’ont ouvert nos DWG.** Renvoyer un DWG requiert une autre application, comme AutoCAD."
     },
     "alt:autocad:app:qcad.rev.qa[2].sources[0]": {
       "h": "efd84f76d98e",
@@ -481,16 +481,16 @@
       "t": "Puis-je renvoyer le dessin à quelqu’un qui utilise AutoCAD ?"
     },
     "alt:autocad:compat.body": {
-      "h": "0a61915b7c73",
-      "t": "**Gardez le DWG original.** Si votre client accepte le DXF, envoyez une copie avec une seule modification. Demandez-lui de l’ouvrir dans AutoCAD, de changer de présentation et de vérifier les dessins liés.\n\nL’application CADCraft disponible ici nécessite le format DXF. Ses créateurs précisent que l’application de bureau distincte peut perdre des objets lors de l’enregistrement en DWG. Un utilisateur a signalé qu’un DWG enregistré par CADCraft s’ouvrait dans AutoCAD, mais qu’il ne pouvait changer de présentation qu’une seule fois."
+      "h": "fcf9cc69e7b3",
+      "t": "**CADCraft a besoin de DXF ici.** Ses éditeurs avertissent que l’application de bureau séparée peut perdre des objets lors de l’enregistrement d’un DWG.\n\nUn utilisateur a signalé qu’un DWG enregistré par CADCraft s’ouvrait dans AutoCAD, mais ne permettait de changer de mise en page qu’une seule fois."
     },
     "alt:autocad:compat.evidence": {
       "h": "5c86c40bcca3",
       "t": "Lire le rapport de présentation CADCraft"
     },
     "alt:autocad:compat.table.takeaway": {
-      "h": "4eac82d5aa0a",
-      "t": "Convenez d’abord d’un format de retour, et envoyez un PDF de chaque feuille avec le DXF."
+      "h": "48c988a1c172",
+      "t": "**Un DXF modifié peut sembler correct et perdre quand même des données.** Aucune des trois applications gratuites n’a ramené tous les détails du dessin intacts sur l’ensemble de nos fichiers."
     },
     "alt:autocad:compat.table.caption": {
       "h": "340ba39e68b0",
@@ -517,8 +517,8 @@
       "t": "18 dessins sur 20 ouverts"
     },
     "alt:autocad:compat.table.row[0].c[2]": {
-      "h": "e04484921709",
-      "t": "**Vérifiez les lignes autour des notes de perçage.** Deux sont revenues trop courtes dans un dessin, et AutoCAD n'a pas pu ouvrir une copie enregistrée."
+      "h": "40cf319e53b2",
+      "t": "**AutoCAD n’a pas pu ouvrir une copie enregistrée.** CADCraft a raccourci deux lignes sous les notes de forage dans un dessin et a ajouté un calque vide à 17 copies sur 18."
     },
     "alt:autocad:compat.table.row[1].c[0]": {
       "h": "15bf4a1d94b3",
@@ -529,8 +529,8 @@
       "t": "18 dessins sur 20 ouverts"
     },
     "alt:autocad:compat.table.row[1].c[2]": {
-      "h": "00f06a056500",
-      "t": "**Vérifiez les unités et les onglets de pages.** Trois dessins qui semblaient corrects ont changé d'unités, quatre ont perdu leurs onglets de pages et AutoCAD n'a pas pu ouvrir une copie."
+      "h": "e7aa02d1fc73",
+      "t": "**Trois dessins qui semblaient corrects ont changé d’unités**, et quatre copies ont perdu leurs onglets de page. Les 18 copies ont toutes gagné des types de ligne inutilisés, et AutoCAD n’a pas pu en ouvrir une."
     },
     "alt:autocad:compat.table.row[2].c[0]": {
       "h": "15bf4a1d94b3",
@@ -541,8 +541,8 @@
       "t": "18 dessins sur 20 ouverts"
     },
     "alt:autocad:compat.table.row[2].c[2]": {
-      "h": "ee42f9f022be",
-      "t": "**Vérifiez les onglets de pages et les types de ligne.** QCAD a ajouté des onglets vides et des types de ligne inutilisés, et AutoCAD n'a pas pu ouvrir une copie enregistrée."
+      "h": "69c36fc64170",
+      "t": "**AutoCAD n’a pas pu ouvrir une copie enregistrée.** QCAD a ajouté un onglet de page vide à 14 copies sur 18 et des types de ligne inutilisés à 17."
     },
     "orig:autocad:plans": {
       "h": "c61dafb50eab",
@@ -585,8 +585,8 @@
       "t": "Avec une nouvelle mesure, la pièce tient-elle toujours ?"
     },
     "orig:autocad:st:librecad-stretch-dimensions.body": {
-      "h": "41b6fed6cbdd",
-      "t": "**Vérifiez le contour autant que la mesure.** Lors de notre premier étirement dans LibreCAD, l’ancienne mesure est restée en place. La suivante est passée de 37 à 47, mais les bords verticaux étaient désormais inclinés. Lors de votre sélection pour étirer, incluez les points qui définissent la cote."
+      "h": "0241eeea2a4a",
+      "t": "**La cote s’est mise à jour, mais la pièce a changé de forme.** Notre premier étirement dans LibreCAD a laissé l’ancienne mesure en place.\n\nQuand nous avons inclus les points de cote, la mesure est passée de 37 à 47, mais les bords verticaux ont commencé à pencher."
     },
     "orig:autocad:st:librecad-stretch-dimensions.img[0].alt": {
       "h": "ff59c1498ae5",
@@ -601,8 +601,8 @@
       "t": "**CADCraft dans Agent-Native ne peut pas ouvrir les DWG ni charger les dessins liés.** Ses scores pour DWG, tableaux liés et dessins liés incluent l'application bureau séparée.\n\nQCAD nécessite Professional pour les fichiers DWG, les copies le long d'un chemin, les styles de cotation, les fenêtres de feuilles et les dessins liés. Ces cinq outils obtiennent un demi-crédit.\n\nPour de simples plans 2D, commencez par les calques, les blocs, les accrochages et DXF."
     },
     "cmp:autocad:takeaway": {
-      "h": "69a29474c5a7",
-      "t": "**Gardez AutoCAD si vos clients attendent des DWG modifiables**, si vous modélisez en 3D ou si vous gérez des feuilles entre dessins. Même un DXF qui semble correct peut revenir avec des unités modifiées, des calques supplémentaires ou des onglets de pages manquants.\n\nEssayez CADCraft pour des plans 2D personnels qui n'ont pas besoin de revenir dans AutoCAD. Les fichiers DXF sont la voie d'entrée depuis un navigateur, et enregistrer souvent compte, car l'application web n'a pas d'enregistrement automatique.\n\nEssayez LibreCAD pour le travail DXF sur une seule feuille, surtout si vous réutilisez des symboles ou avez besoin d'un PDF à l'échelle. Gardez une copie des mises en page originales.\n\nEssayez QCAD Community pour le dessin au clavier si votre équipe accepte DXF 2000. Gardez l'original si vous recevez des dessins plus récents, et vérifiez les feuilles après l'enregistrement."
+      "h": "890fe60cf91a",
+      "t": "**Gardez AutoCAD si vos clients attendent des DWG modifiables**, si vous modélisez en 3D ou si vous gérez des feuilles sur plusieurs dessins. Même un DXF qui semble correct peut revenir avec des unités changées, des calques supplémentaires ou des onglets de page manquants.\n\nEssayez CADCraft pour des plans 2D personnels qui n’ont pas besoin de revenir dans AutoCAD. Les fichiers DXF sont la voie d’entrée depuis un navigateur, et fermer un onglet peut perdre des modifications non enregistrées, car il n’y a pas d’enregistrement automatique.\n\nEssayez LibreCAD pour le travail DXF sur une seule feuille, surtout si vous réutilisez des symboles ou si vous avez besoin d’un PDF à l’échelle. Une mise en page vide a remplacé les deux feuilles nommées dans notre plan.\n\nEssayez QCAD Community pour le dessin au clavier si votre équipe accepte DXF 2000. Les deux feuilles de notre DXF enregistré ont perdu leurs images de plan."
     },
     "cmp:autocad:method": {
       "h": "1866e2b14afe",
@@ -669,8 +669,8 @@
       "t": "CADCraft peut mettre en page des feuilles individuelles mais manque du Sheet Set Manager d’AutoCAD pour organiser plusieurs dessins. LibreCAD et QCAD Community n’ont pas non plus d’outil de jeu de feuilles."
     },
     "cmp:autocad:row:drawing-comparison.note": {
-      "h": "ae82c1b27783",
-      "t": "AutoCAD et CADCraft mettent en évidence les changements. AutoCAD ne compare que l’espace modèle. CADCraft compare l’onglet actuel, vérifiez donc chaque présentation séparément. LibreCAD et QCAD Community n’ont aucun outil pour cela."
+      "h": "18b2c8869eab",
+      "t": "AutoCAD met en évidence les changements dans l’espace modèle et CADCraft ne compare que l’onglet actuel. LibreCAD et QCAD Community n’ont aucun outil pour cela."
     },
     "cmp:autocad:row:trace-overlays.note": {
       "h": "bf9e3c73a0ee",
@@ -777,8 +777,8 @@
       "t": "La version Agent-Native de CADCraft peut-elle ouvrir un DWG ?"
     },
     "cmp:autocad:qa[0][1]": {
-      "h": "8a72a085e9da",
-      "t": "Non. Agent-Native utilise l’édition navigateur de CADCraft. Demandez une copie DXF ou ouvrez une copie du DWG dans l’application de bureau de CADCraft."
+      "h": "a6ec678a2e2e",
+      "t": "Non. CADCraft a besoin de DXF ici, même si son application de bureau séparée prend en charge le DWG."
     },
     "cmp:autocad:qa[0][2]": {
       "h": "ac34635230d9",
@@ -801,8 +801,8 @@
       "t": "Quel DXF dois-je demander si nous utilisons des applications de dessin différentes ?"
     },
     "cmp:autocad:qa[2][1]": {
-      "h": "eb57bfbc5db6",
-      "t": "Essayez d’abord DXF 2000 (R15). LibreCAD le liste et CADCraft peut l’enregistrer. QCAD Community sur Linux a ouvert certains DXF plus récents mais n’enregistrait que R15. Demandez au destinataire de vérifier cotes, calques et feuilles."
+      "h": "642668e0c9ab",
+      "t": "DXF 2000 (R15) est commun aux trois. LibreCAD le liste, CADCraft peut l’enregistrer et QCAD Community sous Linux ouvrait certains DXF plus récents, mais n’enregistrait que R15."
     },
     "cmp:autocad:qa[2][2]": {
       "h": "03d6c2669edf",
@@ -825,8 +825,8 @@
       "t": "CADCraft est-il prêt pour le travail client ?"
     },
     "cmp:autocad:qa[4][1]": {
-      "h": "0ff915c2b285",
-      "t": "Ses créateurs l’appellent toujours pré-alpha. Gardez votre DWG original, travaillez sur une copie et vérifiez le résultat dans AutoCAD avant de promettre à un client un fichier modifiable."
+      "h": "24ca4726b43f",
+      "t": "Ses éditeurs le qualifient encore de pré-alpha. AutoCAD n’a pas pu ouvrir l’une des copies DXF que nous avons enregistrées, et l’application de bureau peut supprimer des objets lors de l’enregistrement d’un DWG."
     },
     "cmp:autocad:qa[4][2]": {
       "h": "6e95123e96bd",

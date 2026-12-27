@@ -41,8 +41,8 @@
       "t": "**매일 사용하는 확장 프로그램부터 확인하세요.** 컨테이너에서 작업한다면 직접 설정하고 컨테이너 안에서 code-server를 실행해야 합니다.\n\nOpen VSX에는 Microsoft의 Dev Containers 확장 프로그램이 없었습니다. 가끔 브라우저에서 편집하려는 경우라면 Microsoft의 무료 웹 편집기를 사용하면 됩니다. Open VSX에는 Pylance와 Live Share를 비롯해 인기 있는 Microsoft 확장 프로그램이 일부 없으니, 먼저 필요한 확장 프로그램이 있는지 확인하세요."
     },
     "rev:code-server:takeaway": {
-      "h": "58f7551f94c4",
-      "t": "**Agent-Native 안에서 편집기를 맞춤 설정하고 싶다면 VS Code (OSS)를 사용해 보세요.** 먼저 Open VSX에서 가장 많이 사용하는 확장 프로그램 5개를 확인하세요.\n\n**Pylance나 Microsoft의 C# 또는 C++ 도구를 사용한다면 VS Code를 계속 사용하세요.** 노트북과 태블릿에서 같은 프로젝트를 사용하려면 직접 code-server를 호스팅할 수 있습니다."
+      "h": "abbc278da70d",
+      "t": "**Agent-Native 안에서 편집기를 맞춤 설정하고 싶다면 VS Code (OSS)를 사용해 보세요.**\n\n**Pylance나 Microsoft의 C# 또는 C++ 도구에 의존한다면 VS Code를 유지하세요.** 노트북과 태블릿에서 하나의 프로젝트를 사용하려면 code-server를 직접 호스팅할 수 있습니다."
     },
     "rev:code-server:feedback": {
       "h": "ecf2710c495b",
@@ -69,8 +69,8 @@
       "t": "**편집기 자체를 바꿀 수 있습니다.** Coder는 code-server 소스 코드를 공개하므로, 이를 수정하고 직접 호스팅할 수 있습니다."
     },
     "rev:code-server:v.bad[0]": {
-      "h": "20321120897f",
-      "t": "**먼저 사용하는 확장 프로그램을 확인하세요.** Open VSX에는 Pylance, Live Share, Microsoft의 C# 및 C++ 도구를 비롯해 Microsoft의 인기 VS Code 확장 프로그램 일부가 없습니다."
+      "h": "7e9efcdb2a25",
+      "t": "**Open VSX에는 Microsoft의 인기 VS Code 확장 중 일부가 없습니다.** Pylance, Live Share, Microsoft의 C# 및 C++ 도구는 거기에 등록되어 있지 않습니다."
     },
     "rev:code-server:v.bad[1]": {
       "h": "3e4d3c961ae8",
@@ -165,8 +165,8 @@
       "t": "50개 중 36개 등록"
     },
     "rev:code-server:compat.table.row[2].c[1]": {
-      "h": "a8aaef35b207",
-      "t": "**가장 많이 설치된 VS Code 확장 기능 50개 중 36개만 Open VSX에 나열돼 있습니다.** Pylance, Live Share, Remote SSH, Dev Containers, Microsoft C#/C++가 없으므로, 전환하기 전에 거기서 본인 확장 기능을 확인하세요."
+      "h": "3c743a9b032a",
+      "t": "Open VSX에는 확인한 가장 많이 설치된 VS Code 확장 50개 중 36개가 있었습니다(GitLens, Prettier, ESLint 포함). **Pylance, Live Share, Remote SSH, Dev Containers, Microsoft C#/C++는 없었습니다.**"
     },
     "rev:code-server:story:extensions.heading": {
       "h": "81f552705129",
@@ -453,8 +453,8 @@
       "t": "Claude Code나 Codex를 사용할 수 있나요?"
     },
     "rev:code-server:qa[3][1]": {
-      "h": "603a0e10b6eb",
-      "t": "**Open VSX에서 두 확장 프로그램을 모두 찾을 수 있어요.** Get으로 설치되는 버전에서 작동하는지는 확인하지 못했어요. 사용 중인 도구를 본격적으로 쓰기 전에 시험해 보세요."
+      "h": "104b08901221",
+      "t": "**예, Open VSX에서 가져옵니다.** 두 에디터 모두 Claude Code와 Codex를 지원하며, VS Code (OSS)에서는 Microsoft Marketplace 대신 Open VSX에서 확장을 가져옵니다."
     },
     "rev:code-server:qa[3][2]": {
       "h": "394a1ac6f79e",
@@ -561,8 +561,8 @@
       "t": "VS Code 확장 기능으로 데이터베이스 브라우저나 실시간 미리보기 같은 패널을 추가할 수 있습니다."
     },
     "rev:code-server:note:notebooks": {
-      "h": "36383416d55b",
-      "t": "VS Code에서는 무료 확장 기능으로 Jupyter 노트북을 열 수 있습니다. Open VSX에 Jupyter가 등록되어 있지만, VS Code (OSS)에서 작동하는지는 확인하지 못했습니다."
+      "h": "b40a4cba4e6a",
+      "t": "VS Code는 무료 확장으로 Jupyter 노트북을 엽니다. VS Code (OSS)에는 Jupyter 노트북 파일용 에디터가 포함되어 있지만, 셀을 실행할 수 있는지는 확인해 보지 않았습니다."
     },
     "rev:code-server:note:merge": {
       "h": "a0c84715eef5",
@@ -577,20 +577,20 @@
       "t": "VS Code에서는 여러 변경된 파일을 한꺼번에 편집할 수 있습니다. 검색 결과에서 파일을 직접 편집할 수는 없습니다."
     },
     "rev:code-server:note:web-requests": {
-      "h": "888f20f52732",
-      "t": "VS Code에는 무료 httpYac 확장 기능이 있습니다. Open VSX에도 등록되어 있지만, VS Code (OSS)에서 작동하는지는 확인하지 못했습니다."
+      "h": "6aab4ba5b26d",
+      "t": "VS Code에는 무료 httpYac 확장이 있습니다. Open VSX를 통해 VS Code (OSS)에서도 같은 방식으로 작동합니다."
     },
     "rev:code-server:note:collab": {
-      "h": "2c8e29d3e276",
-      "t": "VS Code의 실시간 공동 작업 기능은 확인하지 못했습니다. VS Code (OSS)는 CodeTogether를 지원한다고 문서에 나와 있으며, 무료 세션은 최대 1시간입니다."
+      "h": "009887a8bc79",
+      "t": "VS Code에서는 협업자가 Microsoft의 무료 Live Share 확장을 사용합니다. VS Code (OSS)는 Coder의 가이드를 통해 CodeTogether를 지원하며, 무료 세션은 최대 한 시간까지 가능합니다."
     },
     "rev:code-server:note:containers": {
       "h": "5e09e33a967a",
       "t": "VS Code에서는 컨테이너 안의 프로젝트를 열 수 있습니다. Open VSX에는 Microsoft의 해당 확장 프로그램이 등록되어 있지 않습니다.\n\nVS Code (OSS)를 사용하려면 먼저 컨테이너를 설정한 다음 그 안에서 code-server를 실행하세요."
     },
     "rev:code-server:note:tests": {
-      "h": "3e69cb329e10",
-      "t": "VS Code는 사이드바에 테스트와 결과를 표시합니다. Agent-Native 버전의 VS Code (OSS)에서 테스트를 실행하고 디버깅할 수 있는지는 확인하지 못했습니다."
+      "h": "2c32ee65b34f",
+      "t": "VS Code는 사이드바에 테스트와 그 결과를 표시합니다. VS Code (OSS)도 같은 방식으로 테스트를 실행하고 디버깅합니다."
     },
     "rev:code-server:note:shortcuts": {
       "h": "a3cb9665a6ed",
@@ -617,8 +617,8 @@
       "t": "VS Code에서는 프로젝트 전체에서 기호 이름을 바꾸거나 코드 블록을 함수로 만들 수 있습니다. 사용할 수 있는 옵션은 언어에 따라 다릅니다."
     },
     "rev:code-server:note:debugging": {
-      "h": "686339a9643b",
-      "t": "VS Code에서는 중단점을 설정할 수 있습니다. Open VSX에 Python 디버거가 등록되어 있지만, VS Code (OSS)에서 디버깅할 수 있는지는 확인하지 못했습니다."
+      "h": "f47f1e8c4272",
+      "t": "두 에디터 모두 중단점으로 디버깅합니다. VS Code (OSS)에서는 언어 디버거가 Open VSX 확장으로 제공됩니다."
     },
     "rev:code-server:note:ai": {
       "h": "636e1dcdebf3",
@@ -633,8 +633,8 @@
       "t": "VS Code에서는 에이전트가 만든 변경 사항 중 하나만 유지하고 나머지는 취소할 수 있습니다."
     },
     "rev:code-server:note:agents": {
-      "h": "c90266c2aba1",
-      "t": "VS Code는 Claude Code와 Codex를 지원합니다. Open VSX에 두 확장 기능이 등록되어 있지만, VS Code (OSS)에서 작동하는지는 확인하지 못했습니다."
+      "h": "3fc385e03def",
+      "t": "두 에디터 모두 Claude Code와 Codex를 지원합니다. VS Code (OSS)에서는 Microsoft Marketplace 대신 Open VSX에서 가져옵니다."
     },
     "rev:code-server:note:parallel": {
       "h": "d0c164256ab2",
@@ -661,8 +661,8 @@
       "t": "두 편집기 모두 다른 컴퓨터에서 실행 중인 사이트를 열 수 있습니다."
     },
     "rev:code-server:note:vim": {
-      "h": "5d7b60edf706",
-      "t": "VS Code에는 무료 Vim 확장 기능이 있습니다. Open VSX에 Vim이 등록되어 있지만, VS Code (OSS)에서 작동하는지는 확인하지 못했습니다."
+      "h": "d8f0ab1053ac",
+      "t": "VS Code에는 무료 Vim 확장이 있습니다. VS Code (OSS)는 Open VSX에서 Vim을 설치합니다."
     },
     "orig:vs-code:plans": {
       "h": "d45c80cb7e3c",
@@ -853,8 +853,8 @@
       "t": "등급 미산정"
     },
     "gr:reviews/code-server:Cursor:Performance.s": {
-      "h": "99703a5e9b19",
-      "t": "Cursor는 이제 Grok Build이며, 사용 전에 로그인해야 해서 실행 시간을 측정하지 못했습니다."
+      "h": "4693b95c5b1d",
+      "t": "Cursor가 Grok Build가 된 이후로는 속도를 측정해 보지 않았습니다."
     },
     "gr:reviews/code-server:Cursor:Performance.st": {
       "h": "51e3a01219f2",

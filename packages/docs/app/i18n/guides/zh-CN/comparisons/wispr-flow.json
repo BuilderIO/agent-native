@@ -7,7 +7,7 @@
     },
     "alt:wispr-flow:overview": {
       "h": "0a70646269ad",
-      "t": "Wispr Flow 在云端转录，并根据周围的应用格式化你的文字。它的免费套餐有每周额度，且默认开启模型训练。\n\nHex、Handy 和 OpenWhispr 免费开源，各自都在你自己的电脑上转录。Hex 增加清理步骤和你选择的词汇表。Handy 保持简洁且完全离线。OpenWhispr 增加 AI 清理和助手，可用本地模型或你自己连接的云提供商。"
+      "t": "Wispr Flow 在云端进行转录，并根据你当前使用的应用来调整文字格式。它的免费方案设有每周用量限制，且该方案默认开启模型训练。\n\nHex、Handy 和 OpenWhispr 均免费且开源，各自都在你自己的电脑上完成转录。Hex 增加了文本清理步骤以及可自选的词汇表。Handy 保持简洁并完全离线运行。OpenWhispr 增加了 AI 清理和助手功能，可使用本地模型或由你自行连接的云服务商。"
     },
     "alt:wispr-flow:orig.intro": {
       "h": "8d38f2c60045",

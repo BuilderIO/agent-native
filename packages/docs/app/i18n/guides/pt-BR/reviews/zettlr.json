@@ -37,8 +37,8 @@
       "t": "O sumário é útil quando você precisa ir de uma seção a outra em um capítulo longo. Para uma única página, talvez você prefira a visualização mais simples do Typora."
     },
     "rev:zettlr:snag": {
-      "h": "2c1e9bc09201",
-      "t": "Confira uma página com uma tabela complicada antes de mover uma pasta inteira. O Zettlr pode manter o arquivo intacto e, ainda assim, dificultar a leitura."
+      "h": "4606918779a2",
+      "t": "O Zettlr pode manter intacto o arquivo de uma tabela complicada e ainda dificultar a leitura."
     },
     "rev:zettlr:comparison": {
       "h": "5697d03daef4",
@@ -133,8 +133,8 @@
       "t": "O Zettlr consegue abrir meus arquivos do Typora?"
     },
     "rev:zettlr:compat.body": {
-      "h": "c417056ca4d5",
-      "t": "**Confira suas imagens, tabelas, fórmulas e diagramas antes de trocar.** No Linux, o Zettlr mostrou algumas tabelas como texto simples e, em um arquivo, um diagrama também desapareceu ou foi desenhado sobre outro.\n\nNenhum dos dois aplicativos sincroniza arquivos por conta própria. Por isso, mantenha sua pasta no Dropbox ou no iCloud se usar dois computadores."
+      "h": "4c79e11a358a",
+      "t": "No Linux, o Zettlr mostrou algumas tabelas como texto simples, e em um arquivo um diagrama também estava faltando ou desenhado sobre o vizinho.\n\nNenhum dos dois apps sincroniza sozinho, então mantenha sua pasta no Dropbox ou no iCloud se você usa dois computadores."
     },
     "rev:zettlr:compat.evidence": {
       "h": "5f308f9e2c37",
@@ -205,8 +205,8 @@
       "t": "Posso vincular e pesquisar minhas notas no Zettlr?"
     },
     "rev:zettlr:story:notes-in-zettlr.body": {
-      "h": "a51495d2f67c",
-      "t": "**Sim, e é uma boa opção para notas que fazem referência umas às outras.** Uma busca abrange uma pasta inteira e mostra as palavras ao redor de cada resultado.\n\nO Typora também busca em uma pasta. O Zettlr adiciona tags, uma lista de notas relacionadas e links escritos como [[note name]], com um mapa de como as notas se conectam. Você também pode abrir uma pasta do Obsidian.\n\n**Confira os nomes vinculados antes de exportar.** Por padrão, o Zettlr os remove completamente, então uma frase que usa o nome de uma nota pode ficar com um espaço vazio.\n\n“Unlink internal links” remove apenas os colchetes. Não testamos essa opção.\n\n**Feche um arquivo antes de alterá-lo em outro lugar.** Se você alterar um arquivo em outro programa enquanto ele estiver aberto no Zettlr (Linux), o texto antigo continuará na tela até você abrir o arquivo novamente. Uma pessoa diz que o Zettlr “always crashing” quando isso acontece."
+      "h": "b1a9774812ff",
+      "t": "**Sim, e ele é adequado para notas que se referem umas às outras.** Uma busca cobre uma pasta inteira e mostra as palavras ao redor de cada correspondência.\n\nO Typora também busca em uma pasta. O Zettlr adiciona tags, uma lista de notas relacionadas e links escritos como [[note name]], com um mapa de como as notas se conectam, e você também pode abrir uma pasta do Obsidian.\n\n**A exportação remove os nomes de notas vinculadas por padrão.** Uma frase que usa o nome de uma nota pode ficar com uma lacuna.\n\n“Unlink internal links” remove apenas os colchetes. Não testamos isso.\n\n**Feche um arquivo antes de alterá-lo em outro lugar.** Alterar um arquivo em outro programa enquanto ele está aberto no Zettlr (Linux) deixa o texto antigo na tela até ser reaberto, e uma pessoa diz que o Zettlr está “sempre travando” quando isso acontece."
     },
     "rev:zettlr:story:notes-in-zettlr.img[0].alt": {
       "h": "7aa92377f0e7",
@@ -249,8 +249,8 @@
       "t": "O Zettlr consegue transformar capítulos em um só documento?"
     },
     "rev:zettlr:story:chapters-in-zettlr.body": {
-      "h": "5afecb1bb77f",
-      "t": "**Capítulos em arquivos separados viram um livro só.** Escolha os arquivos e sua ordem em um projeto.\n\nVocê pode deixar de fora notas e rascunhos anteriores mesmo que estejam na mesma pasta. Se você renomear um capítulo ou acrescentar um, atualize a lista você mesmo.\n\nNão exportamos um livro pronto dele, então experimente um capítulo na janela de exportação antes de depender disso. Usuários do Typora pediram uma forma de combinar arquivos, e o pedido continua aberto."
+      "h": "b9343b28fcd9",
+      "t": "**Capítulos em arquivos separados viram um único livro.** Escolha os arquivos e sua ordem em um projeto.\n\nVocê pode deixar de fora notas e rascunhos anteriores mesmo que estejam na mesma pasta. Se você renomear um capítulo ou adicionar um, atualize a lista você mesmo.\n\nNão exportamos um livro concluído a partir dele. Usuários do Typora pediram uma forma de combinar arquivos, e o pedido continua aberto."
     },
     "rev:zettlr:story:chapters-in-zettlr.img[0].alt": {
       "h": "6b5b7b1870dd",
@@ -265,8 +265,8 @@
       "t": "O que devo configurar antes de começar um texto longo?"
     },
     "rev:zettlr:story:learning-zettlr.body": {
-      "h": "311a1c02edcc",
-      "t": "**Ative o salvamento automático primeiro.** Ele começa desativado, e no Linux perdemos uma frase nova duas vezes ao forçar o encerramento do Zettlr.\n\nEle não travou sozinho durante o nosso uso. Um usuário de Mac relatou nove travamentos nas versões 4.7 e 4.8, alguns nos primeiros 15 minutos depois de abrir o app.\n\nOs dois últimos, em outubro de 2026, aconteceram enquanto ele escrevia em um capítulo com cerca de 300 imagens. Esse relato continua aberto.\n\n**Experimente um capítulo no formato em que você vai enviar.** Uma página da web, um documento do Word ou um PDF simples não precisam de software extra.\n\nPara um PDF com layout de artigo impresso, você geralmente vai precisar de um programa gratuito chamado LaTeX."
+      "h": "fcc1e5216650",
+      "t": "**Ative o salvamento automático primeiro.** Ele começa desativado, e duas vezes no Linux perdemos uma frase nova quando forçamos o Zettlr a sair.\n\nEle não travou sozinho quando o usamos. Um usuário de Mac relatou nove travamentos nas versões 4.7 e 4.8, alguns dentro de 15 minutos após abrir o app.\n\nOs dois últimos, em outubro de 2026, ocorreram enquanto escrevia em um capítulo com cerca de 300 imagens. Esse relato ainda está aberto.\n\nUma página web, um documento do Word ou um PDF simples não precisa de nenhum software extra.\n\nPara um PDF formatado como um artigo impresso, você geralmente precisará de um programa gratuito chamado LaTeX."
     },
     "rev:zettlr:story:learning-zettlr.img[0].alt": {
       "h": "73aebc2b5b4d",

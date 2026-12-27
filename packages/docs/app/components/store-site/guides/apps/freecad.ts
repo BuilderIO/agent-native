@@ -21,13 +21,13 @@ export const freecad: AppGuide = {
     good: [
       "**Make several sizes from one design.** A spreadsheet can control a part’s thickness while its recess and threaded holes stay in place.",
       "**Show someone how it goes together.** Save a view with the parts pulled clear, and you can bring it back after closing the assembly.",
-      "**Check a toolpath before cutting.** The milling simulation can reveal stock the cutter will leave behind.",
+      "**Spot uncut stock before milling.** The milling simulation can reveal stock the cutter will leave behind.",
     ],
     bad: [
-      "**Ask for STEP, then inspect the geometry.** FreeCAD couldn’t open native SOLIDWORKS parts, and a reopened STEP assembly can pass FreeCAD’s validity check while still reporting an impossible negative volume.",
+      "**Native SOLIDWORKS parts didn’t open, and STEP geometry can break silently.** None of our 10 SOLIDWORKS parts opened, and a reopened STEP assembly passed FreeCAD’s validity check while reporting an impossible negative volume.",
       "**A change can break downstream features.** Resizing a part can drop a rounded edge’s reference, and older FreeCAD files can fail to convert.",
       "**Sheet metal takes extra setup.** You need the SheetMetal add-on and a Python dependency, which had to be installed by hand when FreeCAD’s built-in catalog wouldn’t load.",
-      "**Save before resizing a large model.** FreeCAD crashed once while scaling a heavy model, though reopening and retrying worked.",
+      "**FreeCAD crashed while scaling a large model.** It crashed once in our four timed runs and again in an earlier try, though retrying succeeded.",
     ],
   },
   window: {
@@ -69,14 +69,14 @@ export const freecad: AppGuide = {
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "Ask for STEP, keep the SOLIDWORKS original, and check a known dimension before sending a STEP file on. We haven’t tested sending an edited part back to SOLIDWORKS.",
+        "**Native SOLIDWORKS parts didn’t open (0 of 10), and we haven’t tested returning a FreeCAD STEP copy to SOLIDWORKS.** STEP brings in the solid shape without sketches or mates.",
       columns: ["Result", "What to expect"],
       rows: [
         {
           app: "SOLIDWORKS part (.sldprt) in",
           cells: [
             { status: "missing", text: "Refused all 10 tried, opening only" },
-            "**Ask for a STEP copy.** None of our native parts opened, and we didn’t try a native assembly.",
+            "**None of our 10 native parts opened**, and we didn’t try a native assembly. A STEP copy is required instead.",
           ],
         },
         {
@@ -97,12 +97,12 @@ export const freecad: AppGuide = {
           app: "Sheet-metal DXF (flat pattern)",
           cells: [
             { status: "verified", text: "Flat pattern and holes exported" },
-            "Unfolding a bent part exports a flat DXF with its hole cutouts intact. Confirm the bend allowance with your shop before cutting, since we haven’t bent a physical part.",
+            "Unfolding a bent part can export a flat DXF with its hole cutouts intact (ours kept all five), though we haven’t bent a physical part to verify the bend allowance.",
           ],
         },
       ],
     },
-    body: "We haven’t opened a copy saved in FreeCAD in SOLIDWORKS, so **ask the other person to check theirs** before you rely on it.",
+    body: "**Round-tripping back to SOLIDWORKS is untested.** We reopened FreeCAD’s saved copies in FreeCAD only, not in SOLIDWORKS.",
     evidence: {
       label: "See the file formats FreeCAD supports",
       href: "https://wiki.freecad.org/Import_Export",
@@ -159,7 +159,7 @@ export const freecad: AppGuide = {
       kind: "images",
       id: "flat-pattern",
       heading: "Can I get a flat pattern for a sheet metal shop?",
-      body: "**Yes, with the free SheetMetal add-on.** You can unfold a bent part and send a flat DXF to the shop.\n\nOur bracket kept all five holes, but we didn’t bend a physical part. Confirm the bend allowance with the shop before cutting.",
+      body: "**Yes, with the free SheetMetal add-on.** You can unfold a bent part and send a flat DXF to the shop.\n\nOur bracket’s flat DXF kept all five holes, though we haven’t bent a physical part to verify the bend allowance.",
       images: [
         {
           label: "FreeCAD, folded and flat",
@@ -172,7 +172,7 @@ export const freecad: AppGuide = {
       kind: "images",
       id: "milling",
       heading: "Can I plan the cuts for a CNC mill?",
-      body: "**FreeCAD is useful for spotting problems before you cut.** The simulation showed two slivers of stock left in the corners.\n\nPlan separate operations for pockets, outside profiles and threaded holes, and configure your machine profile first. We haven’t verified FreeCAD’s G-code on a physical mill.",
+      body: "**FreeCAD is useful for spotting problems before you cut.** The simulation showed two slivers of stock left in the corners.\n\nOur GRBL program covered the pocket and outside profile only, leaving the threaded holes for a separate operation, and FreeCAD warned that the machine was missing. We haven’t verified FreeCAD’s G-code on a physical mill.",
       images: [
         {
           label: "FreeCAD, cutter paths",
@@ -188,7 +188,7 @@ export const freecad: AppGuide = {
     },
   ],
   takeaway:
-    "**We’d switch for new parts we make ourselves.** FreeCAD let us revise the same part, put it on a sheet and see what the cutter would leave behind. Before moving older FreeCAD designs, try changing a dimension and checking every feature that depends on it.\n\n**We’d keep SOLIDWORKS for customers who send native parts back for revisions.** Ask whether a STEP solid is enough. If the next person needs to move a hole by editing your sketch, keep the original design in SOLIDWORKS.",
+    "**We’d switch for new parts we make ourselves.** FreeCAD let us revise the same part, put it on a sheet and see what the cutter would leave behind, though resizing broke a rounded edge on one older design and another failed to convert.\n\n**We’d keep SOLIDWORKS for customers who send native parts back for revisions.** Ask whether a STEP solid is enough. If the next person needs to move a hole by editing your sketch, keep the original design in SOLIDWORKS.",
   feedback:
     "An AI agent worked in FreeCAD 26.3.0’s own window on Linux (Debian 13.7) for the carrier, threads, assembly, intersection, drawing, sheet metal and milling. A script inside FreeCAD edited and reopened 20 files in six formats.",
   method: [
@@ -226,13 +226,13 @@ export const freecad: AppGuide = {
     ],
     [
       "Why does a dimension change back when I edit it?",
-      "**Check whether a formula sets the length.** In a scripted check on a shaft support, two direct edits to the pad length reverted, but changing the spreadsheet cell worked even after reopening.",
+      "**A formula or spreadsheet cell may override the direct value.** When two direct edits to a pad length reverted in our check, editing the linked spreadsheet cell stuck after reopening.",
       "How FreeCAD expressions work",
       "https://wiki.freecad.org/Expressions",
     ],
     [
       "Can I give a shop a drawing from FreeCAD?",
-      "**Use a TechDraw template with a title block.** We placed views and dimensions in the app, then exported a PDF. Check the template’s sample material and tolerance values and add any missing dimensions before sending it.",
+      "**Use a TechDraw template with a title block.** Templates come with sample material and tolerance values, and hole threads and pocket depths still have to be added manually.",
       "FreeCAD’s drawing tools",
       "https://wiki.freecad.org/TechDraw_Workbench",
     ],

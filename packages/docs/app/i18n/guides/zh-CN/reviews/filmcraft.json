@@ -25,24 +25,24 @@
       "t": "**基础剪辑习惯可以沿用。**源片段和你的剪辑并排位于时间线上方，如同 Premiere 中的位置，你用于修剪的按键（如 Q 和 W）也相同。片段的效果设置在一个位于源片段旁的标签页中打开，如图所示。\n\n**找镜头不用等多久。**在 Mac 应用中，在 HD 剪辑里来回跳转时你几乎等不到画面出现。我们没有为“获取”所装的网页版计时。"
     },
     "rev:filmcraft:result": {
-      "h": "e1614bb8b606",
-      "t": "**请预留时间重试 4K 导出。**使用 4K 片段工作时 FilmCraft 可能会停止，我们的一次导出结束时没有留下任何文件。重试对我们有效，但不要在截止时间前才启动你唯一的导出。"
+      "h": "5a2dac7514df",
+      "t": "**4K 导出可能会失败且不留下文件。** 我们处理 4K 片段时 FilmCraft 停止了两次，一次发生在导出结束时，不过相同设置另一次导出成功了。"
     },
     "rev:filmcraft:snag": {
-      "h": "b08cdd5f8b4e",
-      "t": "**从短项目开始，并保留副本。**我们还没有在 FilmCraft 中手动剪完一部完整影片，也没有测试它在崩溃后如何恢复。"
+      "h": "186ce3d260a6",
+      "t": "**我们没有在 FilmCraft 里手工剪完整部影片**，也没有测试它崩溃后的恢复情况。"
     },
     "rev:filmcraft:comparison": {
       "h": "5697d03daef4",
       "t": "功能"
     },
     "rev:filmcraft:tradeoff": {
-      "h": "116649317816",
-      "t": "**日常剪辑常用的大部分功能都有**，包括多机位、嵌套序列和混音器。\n\n**请自备字幕，并检查插件。**FilmCraft 无法转录语音，也无法加载 VST3、Audio Units 或 OpenFX 插件。"
+      "h": "b8f831dcc67c",
+      "t": "**日常剪辑的绝大多数功能都在这里**，包括多机位、嵌套序列和混音器。\n\n**自动字幕和音频或特效插件都缺失。** FilmCraft 无法转写语音，也无法加载 VST3、Audio Units 或 OpenFX 插件。"
     },
     "rev:filmcraft:takeaway": {
-      "h": "622101a74398",
-      "t": "**如果你熟悉 Premiere 的界面，也能独立完成成片，可以试试 FilmCraft 制作一段新短片。** 打开每台摄像机拍摄的一个片段，完成剪辑，并在取消任何内容前听着声音检查导出结果。\n\n**如果客户会发来需要继续编辑的项目，请继续使用 Premiere Pro，**因为 FilmCraft 无法打开这些项目。如果你依赖 After Effects 或插件，Premiere Pro 也是更稳妥的选择。"
+      "h": "d54bb9ffdd25",
+      "t": "**如果你熟悉 Premiere 的布局，并且需要交付成品视频，可以为新短视频试试 FilmCraft。**\n\n**如果客户会发给你可编辑项目，请继续使用 Premiere Pro**，因为 FilmCraft 打不开这些项目。如果你依赖 After Effects 或插件，它也是更稳妥的选择。"
     },
     "rev:filmcraft:desc": {
       "h": "fac5414a511c",
@@ -65,16 +65,16 @@
       "t": "**播放时可以调整混音。**视频播放时推拉推子，然后在时间线上修正这些调整。我们还没有亲自用这种方式录制混音。"
     },
     "rev:filmcraft:v.bad[0]": {
-      "h": "9d3d9aaedd14",
-      "t": "**把剪辑从 Premiere 转过来，可能需要重新制作。** FilmCraft 无法打开 Premiere 项目，而且我们从 Premiere 导出的每条时间线都丢失了与片段的链接。趁你还可以使用 Premiere，先保存一份参考视频。"
+      "h": "970ca2c3b935",
+      "t": "**从 Premiere 迁移编辑可能意味着要重做。** FilmCraft 打不开 Premiere 项目，我们从 Premiere 导出的每条时间线都丢失了与片段的关联。"
     },
     "rev:filmcraft:v.bad[1]": {
       "h": "6b79ae194600",
       "t": "**有些摄像机文件无法打开。**FilmCraft 不支持摄像机 RAW；10-bit 4:2:2 H.264 和 HEVC 文件需要兼容的 Mac。"
     },
     "rev:filmcraft:v.bad[2]": {
-      "h": "4e28dcedad19",
-      "t": "**开发者仍将它称为 alpha 版。** 承接付费工作前，先用自己的素材完成一段完整视频。"
+      "h": "e2b44972deaf",
+      "t": "**开发者仍称其为 alpha 版。** 它在 Windows 和 Linux 上的测试也比 Mac 上少。"
     },
     "rev:filmcraft:win.alt": {
       "h": "f5c4c8b1f063",
@@ -173,8 +173,8 @@
       "t": "我可以把 Premiere Pro 项目带过来吗？"
     },
     "rev:filmcraft:compat.body": {
-      "h": "c584f9cded63",
-      "t": "**请检查每个替换镜头的起始位置。**FilmCraft 的“来自素材箱”命令可能会从片段开头而非你的剪切点开始。设置好位置后，“匹配帧”就能正确处理。\n\n**请将参考影片与原始素材一同保存。**将剪辑保存为 Final Cut Pro 7 XML 或 AAF 时，标题可能消失。能选 XML 就选 XML，因为 AAF 还可能丢弃速度变化、缩放和颜色。\n\n**从 Kdenlive 迁移过来时，请检查标题、转场和颜色。**素材和音乐可能到了却丢了标题或颜色，有些转场也可能变成交叉淡化。"
+      "h": "87956f3c80e9",
+      "t": "**替换镜头可能会从错误的位置开始。** FilmCraft 的 From Bin 命令把我们的一个镜头从片段开头开始，而不是从剪辑点开始。设置位置后，Match Frame 四个都找对了。\n\n**FilmCraft 自己的导出也可能丢失内容。** 将编辑保存为 Final Cut Pro 7 XML 或 AAF 并重新打开时，一个标题消失了。AAF 还丢失了速度变化、缩放和颜色调整，而 XML 保留了这些。\n\n**Kdenlive 编辑可能会丢失标题和颜色。** 我们试的那一部影片中，素材和音乐保留了下来，但标题和颜色调整缺失，三个转场变成了交叉淡化。"
     },
     "rev:filmcraft:compat.evidence": {
       "h": "f45c18b9eaf6",
@@ -185,8 +185,8 @@
       "t": "你导入的内容"
     },
     "rev:filmcraft:compat.table.takeaway": {
-      "h": "6e3e2104988d",
-      "t": "请保留 Premiere 项目及其素材，直到你对照参考视频检查完每个剪辑点。"
+      "h": "ef504f83b5ef",
+      "t": "**字幕可以保留，但你的编辑不行。** 我们从 Premiere 导出的 12 条时间线没有一条完整到达。"
     },
     "rev:filmcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -209,8 +209,8 @@
       "t": "12 条中 0 条完整"
     },
     "rev:filmcraft:compat.table.row[1].c[1]": {
-      "h": "fada77b0a733",
-      "t": "剪切能到达，但**我们的每个镜头都缺失了**。请预备手工替换它们。"
+      "h": "37eccdabcb4a",
+      "t": "剪辑点保留了，但**每个镜头都缺失**，我们从 Premiere 导出的 12 条时间线全都如此。"
     },
     "rev:filmcraft:compat.table.row[2].c[0]": {
       "h": "2b4c8c6d38db",
@@ -237,16 +237,16 @@
       "t": "**可以手动逐个替换镜头。**短视频这样做也许没问题，但长视频会很费事。"
     },
     "rev:filmcraft:story:take-over-an-edit.b[3].t[0]": {
-      "h": "0e3d07f0e46c",
-      "t": "**发送成片，不要发送可编辑的项目。**当 FilmCraft 将剪辑保存为 "
+      "h": "52f33d19fd23",
+      "t": "**导出的编辑可能会丢失标题。** 当 FilmCraft 将编辑保存为 "
     },
     "rev:filmcraft:story:take-over-an-edit.b[3].t[1]": {
       "h": "c3758296247b",
       "t": "其他剪辑软件可以打开的格式"
     },
     "rev:filmcraft:story:take-over-an-edit.b[3].t[2]": {
-      "h": "cdb4ee2aea69",
-      "t": "。"
+      "h": "e0012c8841bb",
+      "t": " 并重新打开时，一个标题消失了。"
     },
     "rev:filmcraft:story:take-over-an-edit.b[4].img[0].alt": {
       "h": "1488e28a45e0",
@@ -273,8 +273,8 @@
       "t": "FilmCraft 能为访谈添加字幕吗？"
     },
     "rev:filmcraft:story:captions.body": {
-      "h": "6c8d79d27524",
-      "t": "**可以，但需要你提供文字。**输入文字或导入 SRT 文件，你可以将校正内容及其时值另存为新文件。\n\nPremiere Pro 可以转录访谈，长访谈能省下大量输入时间。请预留时间校正一些词语。\n\n**更改格式后请检查字幕设置。**预览中仍显示文字时，它可能会重置为“无”。"
+      "h": "b0966f65b912",
+      "t": "**可以，但需要你提供文字。** 你可以手动输入，或导入 SRT 文件，还可以把修正后的内容和时间轴保存为新的字幕文件。\n\nPremiere Pro 可以转写访谈，长访谈能省下很多输入，不过我们的转写稿里有几个错词。\n\n**切换格式可能会关闭字幕。** 预览里仍然显示文字时，设置却可能重置为 None。"
     },
     "rev:filmcraft:story:captions.img[0].alt": {
       "h": "c206ff8cb947",
@@ -329,8 +329,8 @@
       "t": "FilmCraft 能制作适合 TikTok 和 Reels 的竖屏视频吗？"
     },
     "rev:filmcraft:story:vertical.body": {
-      "h": "45a8973ac011",
-      "t": "**可以，但请做好自行检查构图的准备。**Vertical 工作区有独立的竖屏画面区域，方便你查看标题在手机屏幕上是否仍然合适。\n\n将 16:9 素材填满 9:16 画面会裁掉大约三分之二的宽度。Auto Reframe 只能大致跟随主体，所以发布前请看完整段视频。"
+      "h": "5fe8c5336df0",
+      "t": "**可以，在专门的工作区里。** Vertical 工作区为画面提供了独立的竖向面板，方便你查看标题在手机屏幕上是否还能放得下。\n\n用 16:9 素材填满 9:16 画框会裁掉约三分之二的宽度。Auto Reframe 只能大致跟随主体。"
     },
     "rev:filmcraft:story:vertical.img[0].alt": {
       "h": "f67b3716fdb5",
@@ -353,8 +353,8 @@
       "t": "FilmCraft 有专业的音频混音器吗？"
     },
     "rev:filmcraft:story:audio.body": {
-      "h": "7582e39c3cbc",
-      "t": "**可以，而且用起来会让人想起 Premiere。**播放时可以把人声下方的音乐音量调低，然后在时间线上修正推子调整。我们还没有亲自录制混音。\n\n**请先检查音频插件。**FilmCraft 无法加载 VST3 或 Audio Units，因此依赖这些插件的混音需要重新制作。"
+      "h": "837467ffa830",
+      "t": "**可以，而且操作会让你想起 Premiere。** 你可以在播放时降低人声下的音乐，再在时间线上修正推子移动。我们没有亲自录制过混音。\n\n**音频插件无法保留。** FilmCraft 无法加载 VST3 或 Audio Units，所以依赖这些插件的混音需要重做。"
     },
     "rev:filmcraft:story:audio.img[0].alt": {
       "h": "876f51a69c01",
@@ -421,8 +421,8 @@
       "t": "崩溃后能恢复编辑内容吗？"
     },
     "rev:filmcraft:qa[2][1]": {
-      "h": "e700833df66f",
-      "t": "**它就是为此设计的。**FilmCraft 会自动保存，并保留最近更改的记录，不过我们还没有通过强制崩溃来检查恢复情况。\n\n请为重要项目另存一份副本。"
+      "h": "c02d685a99a7",
+      "t": "**它就是为此设计的。** FilmCraft 会自动保存，并记录最近变更的日志，但我们没有强制让它崩溃来验证。"
     },
     "rev:filmcraft:qa[2][2]": {
       "h": "f15928b0e461",
@@ -433,8 +433,8 @@
       "t": "我的摄像机素材能在 Windows 或 Linux 上打开吗？"
     },
     "rev:filmcraft:qa[3][1]": {
-      "h": "73cb026eb1c4",
-      "t": "**如果是 10-bit 4:2:2 H.264 或 HEVC，就不行。**这些文件需要兼容的 Mac。\n\n决定是否开始剪辑前，请先试用每台摄像机拍摄的一段片段。"
+      "h": "c4e9f474dbc2",
+      "t": "**如果它是 10 位 4:2:2 H.264 或 HEVC，就不行。** 这些文件需要兼容的 Mac。"
     },
     "rev:filmcraft:qa[3][2]": {
       "h": "da505dafc6e6",
@@ -445,8 +445,8 @@
       "t": "我可以将 Final Cut Pro 时间线导入 FilmCraft 吗？"
     },
     "rev:filmcraft:qa[4][1]": {
-      "h": "f79c27ddd3b6",
-      "t": "**无法完整保留所有内容。** 我们试过的已发布文件中，没有一个能保留主时间线上的标题。\n\nFilmCraft 列出的 FCPXML 版本也比 Apple 列出的导出版本旧，因此请保留你的素材库和原始素材。"
+      "h": "ee89e7037773",
+      "t": "**无法全部保留。** 我们试过的已发布文件没有一个能保留主时间线上的标题。\n\nFilmCraft 列出的 FCPXML 版本还比 Apple 列出的导出版本旧。"
     },
     "rev:filmcraft:qa[4][2]": {
       "h": "f45c18b9eaf6",
@@ -481,8 +481,8 @@
       "t": "Premiere 的 Object Mask 在单帧中勾勒出了一个人的轮廓。我们没有检查跟踪功能。FilmCraft 没有这个工具。它的 Ultra Key 去除了绘制图形上的纯绿色背景，但柔和边缘变窄了，还带上了一点色调。"
     },
     "rev:filmcraft:note:steady": {
-      "h": "9d2cf8b90f22",
-      "t": "FilmCraft 的稳定器只能进行二维校正。依赖它之前，请用自己的手持拍摄素材测试一下。"
+      "h": "2002347433a4",
+      "t": "FilmCraft 的防抖只能进行二维校正。我们没有在手持拍摄的素材上试过。"
     },
     "rev:filmcraft:note:linux": {
       "h": "896ca3d2e2d1",
@@ -584,22 +584,6 @@
       "h": "f83d298e6751",
       "t": "未评分"
     },
-    "gr:reviews/filmcraft:Premiere Pro:Development.s": {
-      "h": "dc3402f52085",
-      "t": "我们确认 Premiere Pro 在五个月有更新：2026 年 1 月、4 月、6 月、9 月和 11 月。我们无法找到其余七个月的发布日期。"
-    },
-    "gr:reviews/filmcraft:Premiere Pro:Development.st": {
-      "h": "5f1009f86533",
-      "t": "没有公开记录"
-    },
-    "gr:reviews/filmcraft:Premiere Pro:Performance.s": {
-      "h": "83a8b7a185cb",
-      "t": "在我们拒绝授予访问 Documents、Desktop 和 Downloads 文件夹的权限后，Premiere Pro 27.0.1 无法启动。在更早的一次测试中，我们只计时了两项小操作，而评分需要三项共同任务。"
-    },
-    "gr:reviews/filmcraft:Premiere Pro:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "未评分"
-    },
     "rev:filmcraft:slides[0].credit.text": {
       "h": "4af16dbcf78f",
       "t": "anotherview"
@@ -639,6 +623,10 @@
     "rev:filmcraft:method[19][0]": {
       "h": "f362275f2191",
       "t": "Premiere Pro 是其自身格式的参照标准，因此我们没有单独测试。总体评分按满分计算。"
+    },
+    "rev:filmcraft:perf": {
+      "h": "9812225ab8f5",
+      "t": "2026 年 12 月 27 日，我们在同一台 Mac 上用相同的片段为四款编辑器计时。没有看到任何时间的 AI 模型检查了每一步在哪里结束。Premiere Pro 的第四轮在最后一个计时步骤之后停止，我们保留了这一轮的时间。Premiere Pro 跑了五轮，另外三款编辑器各跑三轮。评级采用中间时间。Premiere Pro 打开项目时，有两轮用了约 1.5 秒，另外三轮用了约 6 秒。如果只算前三轮，它的评级是 C（62.0）。项目打开约五秒后，Premiere Pro 的“Progress Dashboard”图标会再变化一次。我们没有计入这第二次变化。如果计入，Premiere Pro 会得 D（38.1）。Kdenlive 的打开和导入时间包括它自己的小提示，这些提示在全部加载完成后才消失。去掉这些提示，Kdenlive 会得 D（30.1）。"
     }
   }
 }

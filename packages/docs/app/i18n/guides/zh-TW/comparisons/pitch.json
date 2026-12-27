@@ -97,8 +97,8 @@
       "t": "我的 PowerPoint 簡報能乾淨匯入 Pitch 嗎？"
     },
     "alt:pitch:orig.rev.qa[2].a": {
-      "h": "9909d77d1e4a",
-      "t": "**即使是寬銀幕簡報，也請檢查圖片。**Pitch 刪掉了我們 NASA 封面的望遠鏡照片，把背景從黑色改成奶油色。Pitch 也警告動畫和嵌入影片不會帶過去。"
+      "h": "8b6f5384ef20",
+      "t": "**即使是寬螢幕簡報，圖片也可能遺失。** Pitch 從我們的 NASA 封面刪掉望遠鏡照片，並把背景由黑色改為乳白色。Pitch 也警告動畫和嵌入影片不會轉過去。"
     },
     "alt:pitch:orig.rev.qa[2].sources[0]": {
       "h": "87704a6dc0f3",
@@ -109,12 +109,12 @@
       "t": "DeckCraft 是一款免費編輯器，可用來編輯現有的 PowerPoint 簡報。Get 安裝的版本**無法使用您電腦上的字型**，因此請仔細檢查公司範本。"
     },
     "alt:pitch:app:deckcraft.slides[0].alt": {
-      "h": "c0a95797c71f",
-      "t": "DeckCraft 開著旅遊簡報，左側縮圖，中間是標題投影片。"
-    },
-    "alt:pitch:app:deckcraft.slides[1].alt": {
       "h": "781b4750a7c8",
       "t": "DeckCraft 中 NASA 投影片上選定的文字方塊。"
+    },
+    "alt:pitch:app:deckcraft.slides[1].alt": {
+      "h": "c0a95797c71f",
+      "t": "DeckCraft 開著旅遊簡報，左側縮圖，中間是標題投影片。"
     },
     "alt:pitch:app:deckcraft.rev.good[0]": {
       "h": "22c692b399f9",
@@ -137,8 +137,8 @@
       "t": "**隊友輪流用檔案。**DeckCraft 還沒有即時編輯，雖然製作者正在做。"
     },
     "alt:pitch:app:deckcraft.rev.bad[2]": {
-      "h": "d32ad48eba7c",
-      "t": "**它是 alpha 軟體，所以請先排練演出。**有人回報私人備註在共用畫面中可見。"
+      "h": "12ac8f978ae8",
+      "t": "**它是 alpha 軟體，且有回報指出私人備註在共用螢幕中可見。**"
     },
     "alt:pitch:app:deckcraft.rev.q[0].text": {
       "h": "a4e787752aaf",
@@ -337,8 +337,8 @@
       "t": "你的 Pitch 簡報能開啟嗎？"
     },
     "alt:pitch:compat.body": {
-      "h": "0b712c523289",
-      "t": "**請保留 Pitch 中的原始檔。** 付費 Pitch 方案可以匯出 PowerPoint 檔案供 DeckCraft 使用，但我們尚未測試這項轉換。\n\n動畫需要重新製作，上傳的影片也要替換，因為它們會變成靜態圖片。Open Slide 無法匯入匯出的簡報。"
+      "h": "d5d592e5bc46",
+      "t": "**匯出的 PowerPoint 副本尚未測試。** 付費 Pitch 方案可以匯出 PowerPoint 檔案給 DeckCraft，但我們尚未測試這次轉移。\n\n**動畫與上傳的影片無法在匯出後保留。** 影片會變成靜態圖片，且 Open Slide 無法匯入匯出的簡報。"
     },
     "alt:pitch:compat.evidence": {
       "h": "474e44d79d78",
@@ -373,8 +373,8 @@
       "t": "未試"
     },
     "alt:pitch:compat.table.row[0].c[2]": {
-      "h": "94838db90aab",
-      "t": "**在 Pitch 中開啟前，請檢查轉移過來的簡報。** 19 份 PowerPoint 檔案中有 12 份在 DeckCraft 與回到 PowerPoint 後外觀都正確，且編輯完整保留。從 Pitch 匯出的簡報尚未試過。"
+      "h": "f935cc9fcaf5",
+      "t": "19 個 PowerPoint 檔案中，**12 個在 DeckCraft 和回到 PowerPoint 時外觀正確**且編輯保留。我們尚未試過 Pitch 匯出的簡報。"
     },
     "alt:pitch:compat.table.row[1].c[0]": {
       "h": "38f12553b332",

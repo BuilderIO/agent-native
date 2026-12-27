@@ -29,8 +29,8 @@
       "t": "**Il existe une option hors ligne.** tldraw indique que son application de bureau gratuite fonctionne avec les fichiers sur votre ordinateur sans compte."
     },
     "alt:tldraw:orig.rev.bad[0]": {
-      "h": "7542278f803d",
-      "t": "** Enregistrez votre dessin avant de vous inscrire. ** Un utilisateur a signalé avoir perdu les fichiers dans le stockage du navigateur lorsqu'il a rejoint le service cloud de tldraw."
+      "h": "3b79214ff58e",
+      "t": "**Les dessins enregistrés dans le navigateur peuvent disparaître à l'inscription.** Un utilisateur a signalé la perte des fichiers dans le stockage du navigateur lorsqu'il a rejoint le service cloud de tldraw."
     },
     "alt:tldraw:orig.rev.bad[1]": {
       "h": "e1fdcdef8923",
@@ -121,12 +121,12 @@
       "t": "Excalidraw est un tableau blanc gratuit pour **dessiner ensemble sans compte**. Gardez vos tableaux existants dans tldraw, car Excalidraw ne peut pas ouvrir ses fichiers."
     },
     "alt:tldraw:app:excalidraw.slides[0].alt": {
-      "h": "31aef7811ff5",
-      "t": "Un plan de lancement dans Excalidraw. La zone de construction est déplacée vers la droite et vers l'arrière, et ses flèches restent attachées."
+      "h": "b73d1aee06a2",
+      "t": "Un organigramme d’accès par lien partagé dans Excalidraw. Le losange Has access? est tiré vers le bas avec ses trois flèches liées qui suivent, puis l’action est annulée pour revenir au point de départ."
     },
     "alt:tldraw:app:excalidraw.slides[0].clip.alt": {
-      "h": "31aef7811ff5",
-      "t": "Un plan de lancement dans Excalidraw. La zone de construction est déplacée vers la droite et vers l'arrière, et ses flèches restent attachées."
+      "h": "b73d1aee06a2",
+      "t": "Un organigramme d’accès par lien partagé dans Excalidraw. Le losange Has access? est tiré vers le bas avec ses trois flèches liées qui suivent, puis l’action est annulée pour revenir au point de départ."
     },
     "alt:tldraw:app:excalidraw.slides[1].alt": {
       "h": "9eff4aec2802",
@@ -221,8 +221,8 @@
       "t": "Puis-je continuer à modifier un PNG que j’envoie depuis Excalidraw ?"
     },
     "alt:tldraw:app:excalidraw.rev.qa[1].a": {
-      "h": "b5ce5e600892",
-      "t": "Le menu PNG propose « Inclure les données de dessin ». Nous n’avons pas vérifié si le PNG serait rouvert pour édition. Conservez également votre fichier de dessin."
+      "h": "655fda9cebb8",
+      "t": "Le menu PNG propose « Include drawing data ». Nous n'avons pas vérifié si le PNG exporté se rouvre pour modification."
     },
     "alt:tldraw:app:excalidraw.rev.qa[1].sources[0]": {
       "h": "9303c16b6f7a",
@@ -357,8 +357,8 @@
       "t": "Impossible d’ouvrir les fichiers tldraw"
     },
     "alt:tldraw:compat.table.row[1].c[1]": {
-      "h": "fa896e54f4c8",
-      "t": "Le menu Import d’AFFiNE **ne liste pas tldraw**, et importer un fichier .tldr ne crée aucun document."
+      "h": "a90d9dc71baf",
+      "t": "Le menu Import d'AFFiNE **n'annonce pas tldraw**, et lui fournir un fichier .tldr dans son importateur Markdown n'a créé aucun document."
     },
     "orig:tldraw:plans": {
       "h": "50dac0b4cb0e",
@@ -731,6 +731,10 @@
     "cmp:tldraw:trial.gn[AFFiNE]": {
       "h": "7ba1c703a94c",
       "t": "Cette note provient d'un tableau de 560 images dans les applications web, hors ligne après le chargement."
+    },
+    "alt:tldraw:app:affine.slides[1].alt": {
+      "h": "abc038f33861",
+      "t": "Une page appelée Spring catalogue plan dans AFFiNE, avec une liste de contrôle, un petit tableau de prix et une photo d'un vieux bus"
     }
   }
 }

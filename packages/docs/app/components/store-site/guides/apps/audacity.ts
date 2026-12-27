@@ -16,7 +16,7 @@ export const audacity: AppGuide = {
     "December 2026 · Audacity 4.0.2 for Mac, Windows and Linux · The Agent-Native version requires a Mac with Apple silicon",
   choice: "A free Adobe Audition alternative for voice recordings",
   reason:
-    "Audacity handles recording, cleaning up steady noise and exporting MP3s for free. Keep a backup of any Audacity 3 project before opening it in version 4.",
+    "Audacity handles recording, cleaning up steady noise and exporting MP3s for free. Opening an Audacity 3 project in version 4 converts it into a format version 3 can’t read.",
   window: {
     src: "/store-preview/guides/audacity/main-audacity.webp",
     width: 2200,
@@ -44,7 +44,7 @@ export const audacity: AppGuide = {
     bad: [
       "**Version 4 is missing some tools for now.** It has no macros for running the same effects on many files, and no time tracks or MIDI tracks. If you depend on those, stay on version 3.",
       "**There’s no mixer window.** Each track has its own volume and effects. That’s enough for an interview, but Audition is the better place for a show with twenty tracks.",
-      "**People still report crashes and lost work.** Audacity saves while you record, but it can’t recover a project by itself after a crash yet. Export a WAV of anything you couldn’t do again.",
+      "**People still report crashes and lost work.** Audacity saves while you record, but automatic crash recovery isn’t in version 4.0 yet.",
     ],
   },
   headline: "How does Audacity feel next to Adobe Audition?",
@@ -61,7 +61,7 @@ export const audacity: AppGuide = {
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "Keep your original Audition session for future edits, because its cuts and effects won’t stay editable in Audacity.",
+        "**Audition’s cuts and effects don’t stay editable in Audacity.** Moving a project takes exporting each track as audio, while edited WAV files came back intact in Audition.",
       columns: ["Result", "What to expect"],
       rows: [
         {
@@ -96,7 +96,7 @@ export const audacity: AppGuide = {
     },
   },
   takeaway:
-    "**Choose Audacity if you record people talking and want to stop paying for Audition.** Clean and cut one real episode in it before you cancel.\n\n**Stay with Audition if you process files by the folder**, build long shows from many tracks in a full mixer, or trade sessions with other people who use it.\n\n**Already happy in Audacity 3? There’s no rush.** Version 4.1 is on its way and brings macros back, though you’ll have to rebuild your own.",
+    "**Choose Audacity if you record people talking and want to stop paying for Audition.**\n\n**Stay with Audition if you process files by the folder**, build long shows from many tracks in a full mixer, or trade sessions with other people who use it.\n\n**Already happy in Audacity 3? There’s no rush.** Version 4.1 is on its way and brings macros back, though you’ll have to rebuild your own.",
   method: [
     [
       "The 20 recordings are five-second excerpts from a public collection made for sound recognition research. All 20 recordings we edited opened in Audition with the edits intact.",
@@ -215,7 +215,7 @@ export const audacity: AppGuide = {
         },
         {
           text: [
-            "At the volume we used (0.8), the tone was taller than the speech around it, so **choose a lower amplitude and listen back** before you publish. Undo brings the word back.",
+            "**At 0.8 amplitude, the bleep came out taller than the speech around it**, so lowering the amplitude keeps it closer to voice level. Undo brings the word back.",
           ],
         },
       ],
@@ -257,7 +257,7 @@ export const audacity: AppGuide = {
       kind: "images",
       id: "sibilance",
       heading: "Can Audacity soften harsh S sounds?",
-      body: "**Yes, with the Tame sibilance mod from Apps & Mods.** Some voices and microphones make every S hiss.\n\nThe mod lowers only the harsh high frequencies when they spike, leaving the rest of the voice intact.\n\n**It starts at full strength, as shown here, so turn Reduction down before applying it** and listen back. The mod runs in the Agent-Native version of Audacity, which requires an Apple silicon Mac and only opens files inside its own folder.\n\nAudition includes a de-esser out of the box.",
+      body: "**Yes, with the Tame sibilance mod from Apps & Mods.** Some voices and microphones make every S hiss.\n\nThe mod lowers only the harsh high frequencies when they spike, leaving the rest of the voice intact.\n\n**It starts at full strength, as shown here, so lower Reduction before applying it.** The mod runs in the Agent-Native version of Audacity, which requires an Apple silicon Mac and only opens files inside its own folder.\n\nAudition includes a de-esser out of the box.",
       images: [
         {
           label: "Audacity with the Tame sibilance mod",
@@ -301,7 +301,7 @@ export const audacity: AppGuide = {
     ],
     [
       "Will Audacity keep my recording safe?",
-      "**Mostly, but don’t rely on it alone.** Update to 4.0.2 first, because it brought back automatic saving while you record.\n\nAutomatic recovery after a crash is only in the test version of 4.1 so far. People still report crashes and lost work, so save as soon as you stop, then export a WAV of anything you can’t record again and play it back.",
+      "**Automatic saving is back, but crash recovery isn’t.** Version 4.0.2 restored automatic saving while you record.\n\nAutomatic recovery after a crash is only in the test version of 4.1 so far, and users still report crashes and lost work in 4.0.",
       "What Audacity 4.0.2 fixed",
       "https://github.com/audacity/audacity/releases/tag/Audacity-4.0.2",
     ],

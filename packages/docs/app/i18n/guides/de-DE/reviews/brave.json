@@ -29,8 +29,8 @@
       "t": "**Ihre Tab-Gruppen können in Brave ähnlich aussehen.** Wie in Chrome können Sie eine Gruppe benennen, Ihre Tabs in eine Seitenleiste verschieben oder zwei Seiten nebeneinander anzeigen."
     },
     "rev:brave:result": {
-      "h": "d9b705a72b16",
-      "t": "Laut Brave können Sie Erweiterungen aus dem Chrome Web Store installieren. Testen Sie die Erweiterungen, auf die Sie angewiesen sind, bevor Sie Ihre gesamte Einrichtung übertragen."
+      "h": "5a26d8657cfa",
+      "t": "Brave gibt an, dass Sie Erweiterungen aus dem Chrome Web Store installieren können."
     },
     "rev:brave:snag": {
       "h": "2297df2ec097",
@@ -45,8 +45,8 @@
       "t": "**Der größte Unterschied zeigt sich, bevor Sie einen Werbeblocker installieren.** Chrome filtert nur die aufdringlichste Werbung heraus, während Brave angibt, dass Shields standardmäßig Werbung und Tracker von Drittanbietern blockiert."
     },
     "rev:brave:takeaway": {
-      "h": "a095106f0021",
-      "t": "**Probieren Sie Brave aus, wenn Ihnen das Layout von Chrome gefällt und Sie weniger Werbung sehen möchten.** Lassen Sie Chrome installiert, während Sie Ihre Anmeldungen und die Websites prüfen, die Sie bei der Arbeit nutzen.\n\nBleiben Sie bei Chrome, wenn Ihr Arbeitgeber den Browser verwaltet oder Sie möchten, dass Ihr Smartphone und Ihr Computer weiterhin Tabs über Google teilen.\n\nProbieren Sie Zen aus, wenn Sie für jedes Projekt einen eigenen Bereich möchten und Firefox-Add-ons verwenden können."
+      "h": "b0eff4959ca5",
+      "t": "**Probiere Brave, wenn dir Chromes Layout gefällt und du weniger Werbung willst.** Passwörter werden nicht von Chrome nach Brave übertragen, also behalte Chrome anfangs für Anmeldungen.\n\nBleibe bei Chrome, wenn dein Arbeitgeber es verwaltet oder wenn du willst, dass dein Telefon und dein Computer weiterhin über Google Tabs teilen.\n\nProbiere Zen, wenn du einen separaten Bereich für jedes Projekt willst und Firefox-Add-ons verwenden kannst."
     },
     "rev:brave:feedback": {
       "h": "2f465d2421f3",
@@ -85,8 +85,8 @@
       "t": "**Manche Websites verlangen zusätzliche Prüfungen.** Ein Nutzer berichtet, dass Websites, die früher sofort geöffnet wurden, nun einen Nachweis verlangen, dass er ein Mensch ist."
     },
     "rev:brave:v.bad[2]": {
-      "h": "0e63101752b2",
-      "t": "**Ihr Google-Konto synchronisiert die beiden Browser nicht.** Prüfen Sie, ob Sie sich bei Ihren Arbeitswebsites anmelden können, bevor Sie Brave zum Hauptbrowser machen."
+      "h": "2f36037dbd38",
+      "t": "**Ihr Google Account hält die beiden Browser nicht synchron.** Passwörter und Tabs werden darüber nicht übertragen."
     },
     "rev:brave:v.bad[3]": {
       "h": "c0305b399838",
@@ -149,8 +149,8 @@
       "t": "Was Sie übernehmen"
     },
     "rev:brave:compat.table.takeaway": {
-      "h": "69253ca8f5ac",
-      "t": "Ihr Google-Konto überträgt Ihre Passwörter und Tabs nicht zu Brave. Planen Sie das ein, bevor Sie wechseln."
+      "h": "710aa442d03f",
+      "t": "Dein Google Account trägt deine Passwörter und Tabs nicht nach Brave."
     },
     "rev:brave:compat.table.caption": {
       "h": "7490d038f7ea",
@@ -225,8 +225,8 @@
       "t": "Auf der Brave-Startseite kann trotzdem Werbung erscheinen."
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[0].alt": {
-      "h": "24924880501c",
-      "t": "Brave mit geöffnetem Shields-Bereich über der lokalen Seite Larkhollow Journal. Shields ist aktiviert und zeigt 0 blockierte Tracker, Werbung und mehr."
+      "h": "8d8b2c6a7a82",
+      "t": "Brave mit geöffnetem Shields-Panel über einer lokalen Terminseite, mit Shields up, 5 blockierten Trackern, Anzeigen und mehr sowie den ausgeklappten erweiterten Optionen"
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[0].detail": {
       "h": "106bd5433860",
@@ -353,8 +353,8 @@
       "t": "Funktionieren meine Chrome-Erweiterungen?"
     },
     "rev:brave:qa[3][1]": {
-      "h": "e19eb8d22830",
-      "t": "**Brave gibt an, dass Sie Erweiterungen aus dem Chrome Web Store installieren können.** Wir haben einzelne Erweiterungen nicht getestet. Prüfen Sie die Erweiterungen, die Sie bei der Arbeit verwenden, insbesondere Ihren Passwortmanager."
+      "h": "9c7d4963e9d7",
+      "t": "**Brave installiert Erweiterungen aus dem Chrome Web Store.** Einzelne Erweiterungen wurden nicht getestet, sodass ein Passwortmanager dort möglicherweise nicht funktioniert."
     },
     "rev:brave:qa[3][2]": {
       "h": "148dd6e284c7",

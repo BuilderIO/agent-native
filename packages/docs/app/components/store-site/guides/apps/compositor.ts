@@ -22,8 +22,8 @@ export const compositor: AppGuide = {
       "**It removed more background than PhotoCraft did.** Photoshop still kept more of the owl’s wispy feathers.",
     ],
     bad: [
-      "**Check the exported picture as well as the canvas.** Green shadows turned yellow and a city name lost its last letter in both places.",
-      "**Keep your project for revisions.** Sending our poster back as a PSD turned text into pixels, and a repeated logo in a Smart Object needs replacing by hand.",
+      "**Colors can shift and letters can disappear.** Green shadows turned yellow in our Hubble photo, and a city name lost its last letter both on screen and in the exported picture.",
+      "**A PSD can lose editable type.** Sending our poster back as a PSD turned text into pixels, and a repeated logo in a Smart Object needs replacing by hand.",
       "**You need Apple silicon and macOS 26 or later.** There’s no official Windows or Linux version, but you can use PhotoCraft for free in a browser.",
     ],
   },
@@ -55,21 +55,21 @@ export const compositor: AppGuide = {
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "Keep a native Compositor project for revisions, send PNGs for finished graphics, and check every PSD you import or send back to Photoshop.",
+        "**A PSD can look right and still lose editable layers.** Compositor’s own project format keeps type editable.",
       columns: ["Result", "What to expect"],
       rows: [
         {
           app: "Photoshop templates (19 checked)",
           cells: [
             { status: "partial", text: "10 of 19 passed" },
-            "**Check texture and shading** before sending a design back to Photoshop. Seven templates lost texture or shading and two changed color.",
+            "**Seven templates lost texture or shading** and two changed color. Ten of 19 kept their appearance and our edit in both apps.",
           ],
         },
         {
           app: "Sample PSDs (22 compared)",
           cells: [
             { status: "partial", text: "10 of 22 looked right" },
-            "**Check color adjustments first.** Compositor skipped Brightness/Contrast, Exposure, Invert and Threshold layers, and Curves made no visible difference.",
+            "**Some adjustments had no effect.** Compositor skipped Brightness/Contrast, Exposure, Invert and Threshold layers, and Curves made no visible difference.",
           ],
         },
         {
@@ -90,14 +90,14 @@ export const compositor: AppGuide = {
           app: "Pixelmator Pro file (.pxd)",
           cells: [
             { status: "missing", text: "Refused all 10 tried" },
-            "**Export a PNG or PSD first** from Pixelmator Pro. Compositor doesn’t support PXD files.",
+            "**Compositor can’t open PXD files.** Pixelmator Pro can export a PNG or PSD instead.",
           ],
         },
       ],
       caption:
         "Each of the 22 small PSDs isolates a single Photoshop feature. We excluded three 32-bit files and one artboard from the original 26.",
     },
-    body: "**Check color and type even when you see no warning.** Compositor listed most import problems, but a file combining clipping and blend modes changed without warning.\n\nFor clients who only need the finished design, send a PNG.",
+    body: "**An import can change without warning.** Compositor listed most problems, but gave no warning when a file combining clipping and blend modes changed.",
     evidence: {
       label: "See all 26 results",
       href: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/psd-import/mac-apps/README.md",
@@ -131,9 +131,9 @@ export const compositor: AppGuide = {
       "Photoshop hosts UXP plug-in panels. Compositor can’t run Photoshop UXP panels.",
   },
   tradeoff:
-    "**Keep the original project for revisions.** Compositor lets you edit type, layers, masks and color adjustments, but a Photoshop copy turns type into pixels and drops adjustment layers such as Curves.",
+    "**The project keeps more editable layers than the PSD.** Compositor lets you edit type, layers, masks and color adjustments, but a Photoshop copy turns type into pixels and drops adjustment layers such as Curves.",
   takeaway:
-    "**Choose Compositor to make your own Mac graphics** if you have Apple silicon and macOS 26 or later. Reuse the same .comp project for each podcast cover or tour poster and export a fresh PNG.\n\n**Check every client PSD before sending it back.** Compositor turns text into pixels on PSD export, drops adjustment layers and flattens Smart Objects, and colors or lettering can shift on import.\n\n**Keep Photoshop if you trade layered PSDs** or rely on actions, UXP panels or an older Mac. If you need Windows, Linux or a browser editor, try PhotoCraft.",
+    "**Choose Compositor to make your own Mac graphics** if you have Apple silicon and macOS 26 or later. Reuse the same .comp project for each podcast cover or tour poster and export a fresh PNG.\n\n**Clients can lose editable layers.** Compositor turns text into pixels on PSD export, drops adjustment layers and flattens Smart Objects, and colors or lettering can shift on import.\n\n**Keep Photoshop if you trade layered PSDs** or rely on actions, UXP panels or an older Mac. If you need Windows, Linux or a browser editor, try PhotoCraft.",
   method: [
     [
       "Photoshop is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
@@ -194,7 +194,7 @@ export const compositor: AppGuide = {
       blocks: [
         {
           text: [
-            "**Check the edges before printing a cutout.** Compositor removed almost all the background but left a patch between the owl’s ear feathers and a jagged rim around the face.",
+            "**Our cutout had rough edges.** Compositor removed almost all the background but left a patch between the owl’s ear feathers and a jagged rim around the face.",
           ],
         },
         {
@@ -304,14 +304,14 @@ export const compositor: AppGuide = {
   studies: {
     "color-adjustments": {
       heading: "Will Photoshop colors survive the move?",
-      body: "**Finish color work where you started it.** All 12 layers in our nebula photo survived import, but green shadows turned mustard yellow and the export contained no blue.\n\nCompositor warned us that adjustments could look different. For layout work, bring in a flat copy once the colors are right.",
+      body: "**All 12 layers survived, but the colors changed.** In our nebula photo, green shadows turned mustard yellow and the export contained no blue.\n\nCompositor warned us that adjustments could look different.",
     },
     "template-test": {
       heading: "Will your lettering come through?",
       result:
-        "**Check the last letter of every line before publishing.** Compositor showed NICE as NIC and LYON as LYO on screen and in the export, even with the font installed.\n\nPhotoshop and PhotoCraft showed both words in full. Try PhotoCraft first for posters with lots of type.",
+        "**Our city names lost their last letter.** Compositor showed NICE as NIC and LYON as LYO on screen and in the export, even with the font installed.\n\nPhotoshop and PhotoCraft showed both words in full.",
       advice:
-        "Leave extra room for lettering. Widening our text box restored the last letter, but we had to center the word again.",
+        "Widening our text box restored the last letter, but we had to center the word again.",
       evidence: {
         label: "Compare the type layers and exports",
         href: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/visual/template-edits.md#type-on-the-riviera-poster",

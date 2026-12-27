@@ -65,7 +65,7 @@ export const afterEffectsAlternatives: AlternativesGuide = {
       questions: [
         {
           q: "Can DaVinci Resolve replace After Effects?",
-          a: "**It depends on how much you lean on effects.** One person who’s looked at lots of rivals thinks Resolve could replace Premiere but still hasn’t found a replacement for After Effects.\n\nTry rebuilding one of your usual shots before you cancel.",
+          a: "**It depends on how much you lean on effects.** One person who’s looked at lots of rivals thinks Resolve could replace Premiere but still hasn’t found a replacement for After Effects.",
           sources: [
             [
               "A user on After Effects and Resolve",
@@ -91,17 +91,18 @@ export const afterEffectsAlternatives: AlternativesGuide = {
       intro:
         "EffectCraft is a free, open-source app for titles, motion graphics and effects shots. **The layers, keyframes and Graph Editor will feel familiar** if you know After Effects.",
       unique:
-        "**EffectCraft is the only one of the two free apps that opens After Effects projects.** Use that to look inside an old project, not to finish one. When we relinked missing clips and saved, footage went missing, so render finished shots in After Effects first.",
+        "**EffectCraft is the only one of the two free apps that opens After Effects projects.** Relinking missing clips and saving dropped video layers or left color bars in our projects, so finished shots still have to be rendered in After Effects.",
       good: "EffectCraft covers much more than titles, with track mattes, motion blur, tracking, keying and 3D cameras. **Its command-line tool can export a title with a transparent background**, ready to lay over footage in your video editor.",
       bad: "**EffectCraft’s makers call it an alpha and don’t recommend it for paid client work yet.** It can’t run After Effects plug-ins or load .ffx presets, so a look built on a paid plug-in or a preset pack needs rebuilding. Long renders also need a lot of memory.",
       slides: [
-        clipSlide(effectcraftIntro),
         {
           src: "/store-preview/guides/after-effects/effectcraft-graph.webp?v=e81e04fa06",
           width: 1440,
           height: 900,
           alt: "EffectCraft showing the Signal Sweep animation with the Speed graph and velocity handles open below the timeline",
+          caption: "The Speed graph open below the timeline.",
         },
+        clipSlide(effectcraftIntro),
         clipSlide(effectcraftGraph),
       ],
       review: {
@@ -114,7 +115,7 @@ export const afterEffectsAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**MP4 export may fail.** H.264 MP4 export failed every time we tried in the edition Get installs; ProRes worked, though you’ll need to convert that large file before posting online.",
-          "**Long renders need plenty of memory.** Without a graphics card, a one-minute film used about 8 GB, so export in short sections on a computer with little memory.",
+          "**Long renders need plenty of memory.** Without a graphics card, a one-minute film used about 8 GB at its peak, leaving little room for other apps on an 8 GB computer.",
           "**Plug-in looks don’t come along.** EffectCraft can’t run After Effects plug-ins, so a shot that depends on one has to be rendered in After Effects first.",
         ],
         quotes: [
@@ -210,7 +211,7 @@ export const afterEffectsAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can I edit a whole video in HyperFrames?",
-            a: "**Yes, but try your own footage first.** One person finished a whole video in HyperFrames but found the timeline painfully slow on Linux.",
+            a: "**Yes, though timeline editing can feel slow.** One person finished a whole video in HyperFrames but found the timeline painfully slow on Linux.",
             sources: [
               [
                 "A user on editing a whole video",
@@ -237,14 +238,14 @@ export const afterEffectsAlternatives: AlternativesGuide = {
     heading: "Can I open my old After Effects projects?",
     table: {
       takeaway:
-        "Render finished shots in After Effects before moving an unfinished project.",
+        "Neither free app carries finished video projects across cleanly; render finished shots in After Effects first.",
       columns: ["After Effects project (.aep)", "What to expect"],
       rows: [
         {
           app: "EffectCraft",
           cells: [
             { status: "partial", text: "13 of 16 matched on opening" },
-            "Projects open, though some differ from the original and video clips need to be relinked. Saving after relinking **dropped video layers or left After Effects showing color bars in our projects**; putting the clips in the same folder as the project can bring video back.",
+            "Projects open, though some differ and video clips need to be relinked; saving after relinking **dropped video layers or left After Effects showing color bars in our projects**. When After Effects showed color bars, putting the clips in the same folder as the project brought video back in the one project we tried.",
           ],
         },
         {

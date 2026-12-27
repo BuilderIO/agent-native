@@ -149,20 +149,20 @@
       "t": "**Você pode começar de graça.** OpenCode oferece modelos gratuitos, e seu criador lista mais de 200 provedores de modelos. Um desenvolvedor conta que criou produtos funcionais com esses modelos e, ocasionalmente, uma assinatura paga."
     },
     "alt:claude-code:app:opencode.rev.good[1]": {
-      "h": "8be6c68c962f",
-      "t": "**Você pode usar um modelo no seu próprio computador.** Um desenvolvedor relata que usa OpenCode com Ollama para isso. Experimente uma tarefa que você conhece bem antes de confiar um trabalho maior a um modelo novo."
+      "h": "f3ee659f0b31",
+      "t": "**Você pode usar um modelo no seu próprio computador.** Um desenvolvedor relata usar o OpenCode com o Ollama para isso."
     },
     "alt:claude-code:app:opencode.rev.good[2]": {
       "h": "9346041ed610",
       "t": "**Você pode manter as instruções do projeto.** O OpenCode diz que normalmente lê CLAUDE.md se a pasta não tiver AGENTS.md. O modo Claude Agent dele ignora essas instruções do Claude Code."
     },
     "alt:claude-code:app:opencode.rev.bad[0]": {
-      "h": "ec0765e76646",
-      "t": "**Um modelo local pode ter dificuldades.** Um desenvolvedor conta que o modelo parou no meio dos trabalhos. Confira as alterações e execute seus testes antes de continuar."
+      "h": "19b4ecc4ac28",
+      "t": "**Um modelo local pode ter dificuldades.** Um desenvolvedor diz que o modelo dele parou no meio das tarefas."
     },
     "alt:claude-code:app:opencode.rev.bad[1]": {
-      "h": "a4c5782a4bb2",
-      "t": "**Modelos gratuitos têm termos diferentes.** OpenCode lista como cada provedor pode usar o que você envia. Confira os termos antes de abrir o projeto de um cliente."
+      "h": "e056e47cc021",
+      "t": "**Modelos gratuitos têm termos diferentes.** O OpenCode lista como cada provedor pode usar o que você envia."
     },
     "alt:claude-code:app:opencode.rev.bad[2]": {
       "h": "cc9ebac0e135",
@@ -217,8 +217,8 @@
       "t": "Você pode configurar OpenCode para pedir autorização antes de editar arquivos?"
     },
     "alt:claude-code:app:opencode.rev.qa[1].a": {
-      "h": "6630c04f808a",
-      "t": "**Sim.** O OpenCode diz que você pode exigir aprovação para edições e comandos separadamente. Confira a ordem das regras, porque a última regra correspondente prevalece."
+      "h": "4c9f6c63b4d8",
+      "t": "**Sim.** O OpenCode diz que você pode exigir aprovação para edições e comandos separadamente. A última regra correspondente vence."
     },
     "alt:claude-code:app:opencode.rev.qa[1].sources[0]": {
       "h": "4cd239e79765",
@@ -321,8 +321,8 @@
       "t": "É possível levar as instruções e configurações do projeto?"
     },
     "alt:claude-code:compat.body": {
-      "h": "379bfc07d254",
-      "t": "**Confira as regras de permissão depois de mudar.** No OpenCode, vale a última regra correspondente. **As tarefas durante a noite são diferentes:** as tarefas na nuvem do Claude e as sessões do Codex Cloud continuam rodando com o computador desligado. O OpenCode precisa de uma máquina que fique ligada."
+      "h": "22b292d0af8d",
+      "t": "**No OpenCode, a última regra de permissão correspondente vence.** **As tarefas noturnas são diferentes:** as tarefas na nuvem do Claude e as sessões do Codex Cloud rodam enquanto seu computador está desligado, e o OpenCode precisa de uma máquina que você mantém ligada."
     },
     "alt:claude-code:compat.evidence": {
       "h": "fa5d5ecc4af1",
@@ -397,8 +397,8 @@
       "t": "para trabalhar no terminal com os modelos do Google"
     },
     "orig:claude-code:perf.summary": {
-      "h": "c56e173c146f",
-      "t": "Claude Code e Codex CLI pareceram empatados ao ler projetos inteiros, e os dois foram mais rápidos que o OpenCode nisso. As buscas ficaram próximas nos três. Respostas roteirizadas deixam de fora o tempo de raciocínio de um modelo real."
+      "h": "d04d0e92fcee",
+      "t": "O Claude Code e o Codex CLI pareceram iguais na leitura e edição de muitos arquivos, e ambos foram mais rápidos do que o OpenCode nisso. As buscas ficaram próximas nos três. Respostas roteirizadas omitem o tempo de reflexão de um modelo real."
     },
     "orig:claude-code:perf.scope": {
       "h": "5894715ae997",
@@ -489,8 +489,8 @@
       "t": "**Os três apps oferecem suporte a instruções de projeto, permissões, habilidades e agentes auxiliares.** Claude Code e OpenCode descrevem limites para o que é possível desfazer, e o Codex CLI não tem uma função para desfazer edições de arquivos.\n\nOpenCode oferece suporte a mais provedores de modelos. A Anthropic pode executar as tarefas agendadas do Claude Code mesmo com o computador desligado, e o Codex CLI pode abrir uma sessão no Codex Cloud."
     },
     "cmp:claude-code:takeaway": {
-      "h": "f455dffd3950",
-      "t": "**Escolha o OpenCode** se quiser usar diferentes provedores de modelos ou executar um modelo localmente. Experimente um modelo gratuito em um projeto público e confira as alterações antes de mudar.\n\n**Escolha o Codex CLI** se quiser usar os modelos da OpenAI no terminal, um modelo no seu computador por meio do Ollama ou LM Studio, ou uma sessão no Codex Cloud. Para usar os modelos da OpenAI, é preciso ter um plano ChatGPT ou créditos de API. Um modelo local não exige nenhum dos dois. Mantenha seu trabalho no Git, pois o Codex CLI não tem como desfazer alterações em arquivos.\n\n**Continue com o Claude Code** se você depende das configurações e dos hooks do Claude ou quer que a Anthropic execute tarefas agendadas com o laptop fechado."
+      "h": "e4a3c0771b52",
+      "t": "**Mude para o OpenCode** se você quer usar provedores de modelo diferentes ou rodar um modelo localmente, incluindo um modelo gratuito em um projeto público. \n\n**Mude para o Codex CLI** se você quer os modelos da OpenAI no terminal, um modelo no seu próprio computador pelo Ollama ou LM Studio, ou uma sessão no Codex Cloud. Os modelos da OpenAI precisam de um plano ChatGPT ou crédito de API; um modelo local não precisa de nenhum dos dois. **O Codex CLI não tem desfazer para edições de arquivos, então o Git é seu caminho de volta.**\n\n**Fique no Claude Code** se você depende das suas configurações e hooks do Claude ou quer que a Anthropic rode tarefas agendadas enquanto seu laptop está fechado."
     },
     "cmp:claude-code:method": {
       "h": "703336e64028",
@@ -613,8 +613,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:claude-code:trial.summary": {
-      "h": "751bf1269150",
-      "t": "**Claude Code e Codex CLI pareceram empatados ao ler projetos inteiros, e os dois foram mais rápidos que o OpenCode nisso.** As buscas ficaram próximas nos três. Respostas roteirizadas deixam de fora o tempo de raciocínio de um modelo real."
+      "h": "a81873676f01",
+      "t": "**O Claude Code e o Codex CLI pareceram iguais na leitura e edição de muitos arquivos, e ambos foram mais rápidos do que o OpenCode nisso.** As buscas ficaram próximas nos três. Respostas roteirizadas omitem o tempo de reflexão de um modelo real."
     },
     "cmp:claude-code:trial.method": {
       "h": "2f46078e5005",
@@ -661,8 +661,8 @@
       "t": "Meu código fica no meu computador?"
     },
     "cmp:claude-code:qa[3][1]": {
-      "h": "fd3991e0a03c",
-      "t": "**O OpenCode permite executar um modelo localmente.** Se você usar um modelo hospedado, o provedor receberá o código enviado. Confira as ferramentas conectadas separadamente antes de usá-las com código privado."
+      "h": "235c266424f6",
+      "t": "**O OpenCode permite rodar um modelo localmente.** Se você usa um modelo hospedado, o provedor recebe o código que você envia a ele."
     },
     "cmp:claude-code:qa[3][2]": {
       "h": "adb7ba9de145",
@@ -709,8 +709,8 @@
       "t": "Dá para manter a configuração do projeto?"
     },
     "cmp:claude-code:qa[7][1]": {
-      "h": "bf77f399d6f0",
-      "t": "**O OpenCode normalmente encontra skills na sua pasta .claude.** **Confira as permissões separadamente.** O OpenCode diz que a última regra correspondente prevalece. Se você se conectar pelo Claude Agent, também precisará considerar as configurações e skills que esse modo ignora."
+      "h": "ad9f8f28bf4b",
+      "t": "**O OpenCode normalmente encontra skills na sua pasta .claude.** **As permissões são separadas.** O OpenCode diz que a última regra correspondente vence. Se você se conectar pelo Claude Agent, também precisará considerar as configurações e skills que esse modo ignora."
     },
     "cmp:claude-code:qa[7][2]": {
       "h": "4cd239e79765",

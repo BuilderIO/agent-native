@@ -85,8 +85,8 @@
       "t": "DWG를 연결한 도면과 함께 어떻게 보내나요?"
     },
     "alt:autocad:orig.rev.qa[1].a": {
-      "h": "cd40d266d659",
-      "t": "**eTransmit을 쓰세요.** Autodesk는 도면과 의존 파일을 패키지로 모은다고 해요. 받는 사람이 필요한 측량 자료와 참조 파일을 파일 목록에서 확인하세요."
+      "h": "676954e69cd5",
+      "t": "**eTransmit는 도면을 의존성과 함께 묶습니다.** 연결된 참조를 포함합니다."
     },
     "alt:autocad:orig.rev.qa[1].sources[0]": {
       "h": "a98e30f143ce",
@@ -117,8 +117,8 @@
       "t": "**도면을 축척으로 보여 주세요.** CADCraft 가이드는 도면의 축척 뷰를 시트에 올리는 방법을 보여 줘요."
     },
     "alt:autocad:app:cadcraft.bad": {
-      "h": "064055adef65",
-      "t": "**Agent-Native 버전은 DWG를 열 수 없어요.** 대신 DXF를 요청하세요. 웹 앱에는 자동 저장도 없어서 저장하지 않은 탭은 잃은 작업이 돼요."
+      "h": "d91eb9341d58",
+      "t": "**여기서 받는 버전은 AutoCAD 도면에 DXF가 필요합니다.** DWG를 열 수 없고 자동 저장이 없어서 탭을 닫으면 저장하지 않은 작업을 잃을 수 있습니다."
     },
     "alt:autocad:app:cadcraft.slides[0].alt": {
       "h": "3bd69a56820d",
@@ -149,16 +149,16 @@
       "t": "**구멍을 가리지 않고 패널을 채우세요.** 저희 패널 무늬는 검은색으로 인쇄됐고, 저장한 DXF에서도 편집 가능하게 유지됐습니다."
     },
     "alt:autocad:app:cadcraft.rev.bad[0]": {
-      "h": "b2d45f8e6be5",
-      "t": "**Agent-Native 버전은 DWG를 열 수 없어요.** 대신 DXF를 요청하세요. 웹 앱에는 자동 저장이 없으니 자주 저장하세요."
+      "h": "d91eb9341d58",
+      "t": "**여기서 받는 버전은 AutoCAD 도면에 DXF가 필요합니다.** DWG를 열 수 없고 자동 저장이 없어서 탭을 닫으면 저장하지 않은 작업을 잃을 수 있습니다."
     },
     "alt:autocad:app:cadcraft.rev.bad[1]": {
-      "h": "874de971bc2e",
-      "t": "**자기 완결적인 도면을 요청하세요.** CADCraft는 연결된 도면을 데스크톱 앱에만 문서화해요. 웹 앱은 DXF 대신 DWG 첨부를 거부하고, 연결된 DXF는 별도 탭에서 열어요."
+      "h": "f7c73f1d03b6",
+      "t": "**연결된 도면에는 데스크톱 앱이 필요합니다.** 웹 앱은 DWG 첨부를 거부했고, 도면에 표시하는 대신 연결된 DXF를 별도 탭에서 열었습니다."
     },
     "alt:autocad:app:cadcraft.rev.bad[2]": {
-      "h": "90bba9a7b28a",
-      "t": "**출력 설정 사본을 보관하세요.** CADCraft는 종이에서 선이 어떻게 보이는지 제어하는 AutoCAD의 이진 CTB나 STB 파일을 읽을 수 없다고 해요."
+      "h": "5a8bdf22aa2e",
+      "t": "**AutoCAD 플롯 스타일은 그대로 넘어오지 않는다.** CADCraft는 종이에서 선이 어떻게 보이는지 제어하는 바이너리 CTB나 STB 파일을 읽을 수 없다."
     },
     "alt:autocad:app:cadcraft.rev.q[0].text": {
       "h": "01a433e00a87",
@@ -213,8 +213,8 @@
       "t": "제 AutoLISP 루틴이 CADCraft에서 실행될까요?"
     },
     "alt:autocad:app:cadcraft.rev.qa[1].a": {
-      "h": "eb49d4aec5fc",
-      "t": "**루틴이 쓰는 명령을 확인하세요.** CADCraft 로드맵은 Visual LISP, DCL로 쓴 사용자 지정 대화 상자, 리액터를 미완으로 꼽아요. 전환하기 전에 사무실이 의존하는 루틴을 시도해 보세요."
+      "h": "5f61e2e0ed59",
+      "t": "**일부 AutoLISP 루틴은 수정이 필요할 수 있습니다.** CADCraft 로드맵에는 Visual LISP, DCL로 쓴 사용자 지정 대화상자, 리액터가 미완성으로 나열되어 있습니다."
     },
     "alt:autocad:app:cadcraft.rev.qa[1].sources[0]": {
       "h": "6e95123e96bd",
@@ -225,8 +225,8 @@
       "t": "CADCraft는 DWG를 교체하기 전에 백업하나요?"
     },
     "alt:autocad:app:cadcraft.rev.qa[2].a": {
-      "h": "fd8ac015e06a",
-      "t": "**네, 데스크톱 빠른 저장에서는요.** CADCraft 노트는 QSAVE가 DWG를 교체하기 전에 묻고 옛 파일을 .bak 사본으로 유지한다고 해요. 자기 원본도 보관하세요."
+      "h": "9c9a2f04868d",
+      "t": "**네, 데스크톱 빠른 저장용으로는 됩니다.** CADCraft 설명에 따르면 QSAVE는 DWG를 교체하기 전에 묻고 이전 파일을 .bak 사본으로 유지합니다."
     },
     "alt:autocad:app:cadcraft.rev.qa[2].sources[0]": {
       "h": "ed43fd0d0b7a",
@@ -241,8 +241,8 @@
       "t": "**개별 레이어로 작업하려면 DXF를 사용하세요.** 저희 주택 설계도는 별도의 유리 레이어를 유지했습니다."
     },
     "alt:autocad:app:librecad.bad": {
-      "h": "6c560c170aaa",
-      "t": "**시작 전에 DXF를 요청하세요.** LibreCAD의 기본 DWG 가져오기 기능은 저희 파일 다섯 개 중 어느 것도 열지 못했습니다."
+      "h": "3c5779aa4e98",
+      "t": "**DWG 다섯 개 중 어느 것도 열리지 않았습니다.** 오래된 R14 도면 두 개를 포함해 LibreCAD 기본 가져오기에서 열리지 않았습니다."
     },
     "alt:autocad:app:librecad.slides[0].alt": {
       "h": "96644ed64e72",
@@ -269,12 +269,12 @@
       "t": "**기호를 한 번 편집하면 모든 사본이 업데이트됩니다.** 저희 식물 기호 사본 세 개 모두 저장한 도면에서 새 링을 유지했습니다."
     },
     "alt:autocad:app:librecad.rev.bad[0]": {
-      "h": "6c560c170aaa",
-      "t": "**시작 전에 DXF를 요청하세요.** LibreCAD의 기본 DWG 가져오기 기능은 저희 파일 다섯 개 중 어느 것도 열지 못했습니다."
+      "h": "3c5779aa4e98",
+      "t": "**DWG 다섯 개 중 어느 것도 열리지 않았습니다.** 오래된 R14 도면 두 개를 포함해 LibreCAD 기본 가져오기에서 열리지 않았습니다."
     },
     "alt:autocad:app:librecad.rev.bad[1]": {
-      "h": "5f95c7aed1d3",
-      "t": "**각 시트의 PDF를 보관하세요.** LibreCAD에 저장하면 저희 도면의 이름 있는 시트 두 개가 빈 레이아웃 하나로 교체됐습니다."
+      "h": "8a0643c4b74c",
+      "t": "**이름 붙은 시트 두 개가 사라졌습니다.** LibreCAD는 평면도는 유지했지만 시트를 빈 레이아웃 하나로 교체했습니다."
     },
     "alt:autocad:app:librecad.rev.q[0].text": {
       "h": "44f15dd0b33c",
@@ -313,8 +313,8 @@
       "t": "LibreCAD가 열지 못하는 DWG를 쓸 수 있나요?"
     },
     "alt:autocad:app:librecad.rev.qa[0].a": {
-      "h": "41332a29a44b",
-      "t": "**DXF 사본을 써 보세요.** LibreCAD FAQ는 가져오기에 실패하면 도면을 변환하라고 권해요. QCAD Community도 쓴다면 보낸 사람에게 DXF 2000을 요청하세요."
+      "h": "38081332b849",
+      "t": "**LibreCAD는 가져오기에 실패하면 도면을 변환하라고 권장합니다.** DXF 2000은 QCAD Community가 저장할 수 있었던 형식이기도 합니다."
     },
     "alt:autocad:app:librecad.rev.qa[0].sources[0]": {
       "h": "38b0be5427cf",
@@ -341,8 +341,8 @@
       "t": "LibreCAD에서 축척대로 인쇄할 수 있나요?"
     },
     "alt:autocad:app:librecad.rev.qa[2].a": {
-      "h": "ab24f839845f",
-      "t": "**네, PDF로요.** 도면 단위를 먼저 설정하고 인쇄 미리보기에서 1:50 같은 축척을 고른 뒤 내보내세요. 알려진 길이를 출력물에서 재어 축척을 확인하세요."
+      "h": "2aa71e98ba18",
+      "t": "**네, PDF로 됩니다.** 도면 단위를 올바르게 설정하면 1:50 PDF가 가장 가까운 밀리미터까지 정확했습니다.\n\n종이 인쇄는 재지 않았습니다."
     },
     "alt:autocad:app:librecad.rev.qa[2].sources[0]": {
       "h": "e4c00d2e6f2a",
@@ -357,8 +357,8 @@
       "t": "**그리는 동안 레이어를 보호하세요.** 유리 레이어를 잠그면 실수로 선택할 수 없어요. 숨겼다가 되돌릴 수도 있어요."
     },
     "alt:autocad:app:qcad.bad": {
-      "h": "1852358b04d1",
-      "t": "**체험이 끝나기 전에 DXF 사본을 저장하세요.** DWG 지원은 Professional 체험과 함께 끝납니다."
+      "h": "bb718b8bbaeb",
+      "t": "**DWG 가져오기에는 QCAD Professional이 필요합니다.** R14 도면은 Community에서 열리지 않았습니다."
     },
     "alt:autocad:app:qcad.slides[0].alt": {
       "h": "f0f7287d8f08",
@@ -401,12 +401,12 @@
       "t": "**도구는 두 글자로 시작하세요.** TR이 QCAD에서 사각형 선택을 시작하므로, 선을 줄이려면 Trim을 사용하세요."
     },
     "alt:autocad:app:qcad.rev.bad[0]": {
-      "h": "1852358b04d1",
-      "t": "**체험이 끝나기 전에 DXF 사본을 저장하세요.** DWG 지원은 Professional 체험과 함께 끝납니다."
+      "h": "4cb3091b4cd2",
+      "t": "**Professional 시험이 끝나면 DWG 가져오기가 사라집니다.** R14 도면 세 개 중 어느 것도 Community에서 열리지 않았습니다."
     },
     "alt:autocad:app:qcad.rev.bad[1]": {
-      "h": "b2a13df0cf69",
-      "t": "**각 시트의 PDF를 보관하세요.** 저장한 DXF의 시트 두 개 모두 설계도 이미지를 잃었습니다. 시트 뷰포트와 연결된 도면은 QCAD Professional이 필요합니다."
+      "h": "eaecbc9dd664",
+      "t": "**저장한 DXF의 시트 두 개가 평면도 이미지를 잃었습니다.** 시트 뷰포트와 연결된 도면에는 QCAD Professional이 필요합니다."
     },
     "alt:autocad:app:qcad.rev.q[0].text": {
       "h": "eb76f137959c",
@@ -429,8 +429,8 @@
       "t": "QCAD 체험판의 파일을 Community에서 열 수 있나요?"
     },
     "alt:autocad:app:qcad.rev.qa[0].a": {
-      "h": "ede60b2cbebe",
-      "t": "**체험판에는 Professional의 DWG 가져오기 기능이 포함됩니다.** QCAD Community에는 이 기능이 없습니다. Community는 DXF 2018 파일 일부를 열 수 있었지만 DXF 2000 (R15)으로만 저장할 수 있었습니다. 최신 형식이 필요하면 원본을 보관하세요."
+      "h": "b1a999657e45",
+      "t": "**Professional 시험에는 DWG 가져오기가 포함됩니다.** Community는 제외합니다.\n\nCommunity는 DXF 2018 파일 일부를 열었지만 DXF 2000 (R15)만 저장할 수 있었습니다."
     },
     "alt:autocad:app:qcad.rev.qa[0].sources[0]": {
       "h": "5d671adf56c4",
@@ -457,8 +457,8 @@
       "t": "DWG 파일에는 QCAD Community와 LibreCAD 중 무엇을 고르나요?"
     },
     "alt:autocad:app:qcad.rev.qa[2].a": {
-      "h": "5ef341e9503b",
-      "t": "**대신 DXF를 요청하세요.** LibreCAD와 QCAD Community 모두 저희 DWG를 열지 못했습니다. DWG로 다시 받아야 하는 사람이 있다면 AutoCAD 같은 다른 앱이 필요합니다."
+      "h": "18b9d1b4811d",
+      "t": "**LibreCAD도 QCAD Community도 DWG를 열지 못했습니다.** DWG를 되돌려 보내려면 AutoCAD 같은 다른 앱이 필요합니다."
     },
     "alt:autocad:app:qcad.rev.qa[2].sources[0]": {
       "h": "efd84f76d98e",
@@ -481,16 +481,16 @@
       "t": "AutoCAD 쓰는 사람에게 도면을 돌려보낼 수 있나요?"
     },
     "alt:autocad:compat.body": {
-      "h": "0a61915b7c73",
-      "t": "**원본 DWG를 보관하세요.** 고객이 DXF를 받을 수 있다면 변경 사항 하나를 적용한 사본을 보내세요. 고객에게 AutoCAD에서 편집하고, 레이아웃을 전환하고, 연결된 도면을 확인해 달라고 하세요.\n\n여기서 받는 CADCraft 앱은 DXF가 필요합니다. 제작사는 별도의 데스크톱 앱으로 DWG를 저장하면 객체가 손실될 수 있다고 경고합니다. 한 사용자는 CADCraft에서 저장한 DWG가 AutoCAD에서 열렸지만 레이아웃을 한 번만 전환할 수 있었다고 보고했습니다."
+      "h": "fcf9cc69e7b3",
+      "t": "**CADCraft는 여기서 DXF가 필요합니다.** 제작사는 별도 데스크톱 앱이 DWG를 저장할 때 객체를 잃을 수 있다고 경고합니다.\n\n한 사용자는 CADCraft가 저장한 DWG가 AutoCAD에서 열렸지만 레이아웃을 한 번만 전환할 수 있었다고 보고했습니다."
     },
     "alt:autocad:compat.evidence": {
       "h": "5c86c40bcca3",
       "t": "CADCraft 레이아웃 보고 읽기"
     },
     "alt:autocad:compat.table.takeaway": {
-      "h": "4eac82d5aa0a",
-      "t": "돌려보낼 형식을 먼저 정하고 DXF와 함께 시트마다 PDF를 보내세요."
+      "h": "48c988a1c172",
+      "t": "**편집한 DXF가 제대로 보일 수 있어도 데이터를 잃습니다.** 세 무료 앱 중 어느 것도 저희 세트 전체에서 도면 디테일을 모두 온전하게 되돌려 주지 못했습니다."
     },
     "alt:autocad:compat.table.caption": {
       "h": "340ba39e68b0",
@@ -517,8 +517,8 @@
       "t": "도면 20개 중 18개 열림"
     },
     "alt:autocad:compat.table.row[0].c[2]": {
-      "h": "e04484921709",
-      "t": "**드릴 메모 주변 선을 확인하세요.** 도면 하나에서 두 개가 짧게 돌아왔고, AutoCAD는 저장한 사본 하나를 열지 못했습니다."
+      "h": "40cf319e53b2",
+      "t": "**AutoCAD는 저장한 사본 하나를 열지 못했습니다.** CADCraft는 도면 하나에서 드릴 노트 아래 선 두 개를 짧게 잘랐고, 사본 18개 중 17개에 빈 레이어를 추가했습니다."
     },
     "alt:autocad:compat.table.row[1].c[0]": {
       "h": "15bf4a1d94b3",
@@ -529,8 +529,8 @@
       "t": "도면 20개 중 18개 열림"
     },
     "alt:autocad:compat.table.row[1].c[2]": {
-      "h": "00f06a056500",
-      "t": "**단위와 페이지 탭을 확인하세요.** 제대로 보였던 도면 세 개는 단위가 바뀌었고, 네 개는 페이지 탭을 잃었으며, AutoCAD는 사본 하나를 열지 못했습니다."
+      "h": "e7aa02d1fc73",
+      "t": "**제대로 보인 도면 세 개가 단위를 바꿨고,** 사본 네 개는 페이지 탭을 잃었습니다. 사본 18개 모두 사용하지 않는 선 유형을 얻었고, AutoCAD는 하나를 열지 못했습니다."
     },
     "alt:autocad:compat.table.row[2].c[0]": {
       "h": "15bf4a1d94b3",
@@ -541,8 +541,8 @@
       "t": "도면 20개 중 18개 열림"
     },
     "alt:autocad:compat.table.row[2].c[2]": {
-      "h": "ee42f9f022be",
-      "t": "**페이지 탭과 선종을 확인하세요.** QCAD는 빈 탭과 쓰지 않는 선종을 더했고, AutoCAD는 저장한 사본 하나를 열지 못했습니다."
+      "h": "69c36fc64170",
+      "t": "**AutoCAD는 저장한 사본 하나를 열지 못했습니다.** QCAD는 사본 18개 중 14개에 빈 페이지 탭을 추가했고, 17개에 사용하지 않는 선 유형을 추가했습니다."
     },
     "orig:autocad:plans": {
       "h": "c61dafb50eab",
@@ -585,8 +585,8 @@
       "t": "치수를 새로 재면 부품이 여전히 맞을까요?"
     },
     "orig:autocad:st:librecad-stretch-dimensions.body": {
-      "h": "41b6fed6cbdd",
-      "t": "**치수와 함께 윤곽도 확인하세요.** LibreCAD에서 처음 늘이기 작업을 했을 때는 기존 치수가 그대로 남았습니다. 다음 작업에서는 37이 47로 바뀌었지만, 수직 모서리가 기울었습니다. 늘일 대상을 선택할 때 치수를 정의하는 점도 포함하세요."
+      "h": "0241eeea2a4a",
+      "t": "**치수는 업데이트됐지만 부품 모양이 바뀌었다.** LibreCAD에서 처음 늘렸을 때는 이전 측정값이 그대로 남았다.\n\n치수점을 포함했을 때는 측정값이 37에서 47로 바뀌었지만 세로 모서리가 기울기 시작했다."
     },
     "orig:autocad:st:librecad-stretch-dimensions.img[0].alt": {
       "h": "ff59c1498ae5",
@@ -601,8 +601,8 @@
       "t": "**Agent-Native의 CADCraft는 DWG를 열거나 연결된 도면을 불러올 수 없습니다.** DWG, 연결된 표, 연결된 도면에 대한 점수는 별도의 데스크톱 앱을 포함합니다.\n\nQCAD는 DWG 파일, 경로를 따라 복사, 치수 스타일, 시트 뷰포트, 연결된 도면에 Professional을 요구합니다. 이 다섯 도구는 절반 점수를 받습니다.\n\n간단한 2D 설계도에서는 레이어, 블록, 스냅, DXF부터 시작하세요."
     },
     "cmp:autocad:takeaway": {
-      "h": "69a29474c5a7",
-      "t": "**클라이언트가 편집 가능한 DWG를 기대하거나, 3D로 모델링하거나, 도면에 걸쳐 시트를 관리한다면 AutoCAD를 유지하세요.** 제대로 보이는 DXF조차 단위가 바뀐 채로, 여분 레이어와 함께, 또는 페이지 탭이 없는 상태로 돌아올 수 있습니다.\n\nAutoCAD로 돌아갈 필요가 없는 개인 2D 설계도에는 CADCraft를 시도하세요. DXF 파일이 브라우저에서 들어오는 길이고, 웹 앱에 자동 저장이 없으므로 자주 저장하는 것이 중요합니다.\n\n한 장짜리 DXF 작업, 특히 기호를 재사용하거나 축척된 PDF가 필요하면 LibreCAD를 시도하세요. 원본 레이아웃 사본을 보관하세요.\n\n팀이 DXF 2000을 받아들인다면 키보드 제도에는 QCAD Community를 시도하세요. 더 새로운 도면을 받으면 원본을 보관하고, 저장 후 시트를 확인하세요."
+      "h": "890fe60cf91a",
+      "t": "**고객이 편집 가능한 DWG를 기대하거나, 3D로 모델링하거나, 여러 도면에 걸쳐 시트를 관리한다면 AutoCAD를 계속 사용하세요.** 제대로 보이는 DXF도 단위가 바뀐 채, 추가 레이어가 붙은 채, 페이지 탭이 누락된 채 돌아올 수 있습니다.\n\nAutoCAD로 되돌려 보낼 필요가 없는 개인용 2D 도면에는 CADCraft를 시도해 보세요. DXF 파일이 브라우저에서 들어오는 길이고, 자동 저장이 없어 탭을 닫으면 저장하지 않은 편집을 잃을 수 있습니다.\n\n한 장짜리 DXF 작업, 특히 기호를 재사용하거나 축척 PDF가 필요하면 LibreCAD를 시도해 보세요. 저희 도면에서는 빈 레이아웃 하나가 이름 붙은 시트 두 개를 대신했습니다.\n\n팀이 DXF 2000을 받아들인다면 키보드 제도용으로 QCAD Community를 시도해 보세요. 저장한 DXF의 시트 두 개가 평면도 이미지를 잃었습니다."
     },
     "cmp:autocad:method": {
       "h": "1866e2b14afe",
@@ -669,8 +669,8 @@
       "t": "CADCraft는 개별 시트 배치는 할 수 있지만 여러 도면을 정리하는 AutoCAD의 Sheet Set Manager는 없어요. LibreCAD와 QCAD Community에도 시트 집합 도구는 없어요."
     },
     "cmp:autocad:row:drawing-comparison.note": {
-      "h": "ae82c1b27783",
-      "t": "AutoCAD와 CADCraft는 변경 사항을 강조해요. AutoCAD는 모델 공간만 비교해요. CADCraft는 현재 탭을 비교하므로 레이아웃을 각각 확인하세요. LibreCAD와 QCAD Community에는 이 도구가 없어요."
+      "h": "18b2c8869eab",
+      "t": "AutoCAD는 모델 공간에서 변경을 강조 표시하고 CADCraft는 현재 탭만 비교합니다. LibreCAD와 QCAD Community에는 이를 위한 도구가 없습니다."
     },
     "cmp:autocad:row:trace-overlays.note": {
       "h": "bf9e3c73a0ee",
@@ -777,8 +777,8 @@
       "t": "CADCraft Agent-Native 버전이 DWG를 열 수 있나요?"
     },
     "cmp:autocad:qa[0][1]": {
-      "h": "8a72a085e9da",
-      "t": "아니요. Agent-Native는 CADCraft 브라우저 에디션을 써요. DXF 사본을 요청하거나 CADCraft 데스크톱 앱에서 DWG 사본을 여세요."
+      "h": "a6ec678a2e2e",
+      "t": "아니요. CADCraft는 여기서 DXF가 필요하며, 별도 데스크톱 앱은 DWG를 지원합니다."
     },
     "cmp:autocad:qa[0][2]": {
       "h": "ac34635230d9",
@@ -801,8 +801,8 @@
       "t": "제도 앱이 서로 다르면 어떤 DXF를 요청하나요?"
     },
     "cmp:autocad:qa[2][1]": {
-      "h": "eb57bfbc5db6",
-      "t": "DXF 2000 (R15)을 먼저 시도하세요. LibreCAD가 꼽고 CADCraft가 저장할 수 있어요. Linux의 QCAD Community는 더 새로운 DXF 일부를 열었지만 R15만 저장했어요. 받는 사람에게 치수, 레이어, 시트를 확인해 달라고 하세요."
+      "h": "642668e0c9ab",
+      "t": "DXF 2000 (R15)이 세 가지 모두에 공통입니다. LibreCAD는 이를 나열하고, CADCraft는 저장할 수 있으며, Linux의 QCAD Community는 더 새로운 DXF 일부를 열었지만 R15만 저장했습니다."
     },
     "cmp:autocad:qa[2][2]": {
       "h": "03d6c2669edf",
@@ -825,8 +825,8 @@
       "t": "CADCraft가 고객 작업 준비가 됐나요?"
     },
     "cmp:autocad:qa[4][1]": {
-      "h": "0ff915c2b285",
-      "t": "제작자는 여전히 pre-alpha라고 불러요. 원본 DWG를 보관하고 사본에서 작업하며 고객에게 편집 가능한 파일을 약속하기 전에 AutoCAD에서 결과를 확인하세요."
+      "h": "24ca4726b43f",
+      "t": "제작사는 여전히 프리 알파라고 부릅니다. AutoCAD는 저희가 저장한 DXF 사본 하나를 열지 못했고, 데스크톱 앱은 DWG를 저장할 때 객체를 버릴 수 있습니다."
     },
     "cmp:autocad:qa[4][2]": {
       "h": "6e95123e96bd",

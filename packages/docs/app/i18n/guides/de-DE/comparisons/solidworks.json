@@ -109,16 +109,12 @@
       "t": "SolidCraft ist ein kostenloses Open-Source-Modellierungsprogramm mit **einer Bearbeitungs-Zeitleiste, die Sie im Browser erneut aufrufen können**."
     },
     "alt:solidworks:app:solidcraft.slides[0].alt": {
-      "h": "bc379eb6efb9",
-      "t": "Eine graue Platte mit einem erhöhten Zylinder und zwei Löchern in SolidCraft. Durch Ziehen dreht sich die Ansicht etwa ein Drittel um das Teil und dann zurück zur Ausgangsposition."
-    },
-    "alt:solidworks:app:solidcraft.slides[0].clip.alt": {
-      "h": "bc379eb6efb9",
-      "t": "Eine graue Platte mit einem erhöhten Zylinder und zwei Löchern in SolidCraft. Durch Ziehen dreht sich die Ansicht etwa ein Drittel um das Teil und dann zurück zur Ausgangsposition."
-    },
-    "alt:solidworks:app:solidcraft.slides[1].alt": {
       "h": "5fece645ebce",
       "t": "Ein in SolidCraft aufgeschnittenes Teil, dessen schraffierte Schnittflächen das Innere zeigen"
+    },
+    "alt:solidworks:app:solidcraft.slides[1].alt": {
+      "h": "bc379eb6efb9",
+      "t": "Eine graue Platte mit einem erhöhten Zylinder und zwei Löchern in SolidCraft. Durch Ziehen dreht sich die Ansicht etwa ein Drittel um das Teil und dann zurück zur Ausgangsposition."
     },
     "alt:solidworks:app:solidcraft.rev.intro": {
       "h": "875e54cc893a",
@@ -133,8 +129,8 @@
       "t": "**Verwenden Sie Ihren eigenen Slicer.** SolidCraft unterstützt STL- und 3MF-Exporte. Wir haben diese Exporte jedoch nicht selbst getestet."
     },
     "alt:solidworks:app:solidcraft.rev.good[2]": {
-      "h": "14738d7cc72d",
-      "t": "**Bewahren Sie eine Kopie auf Ihrem Mac auf.** Als wir das heruntergeladene Design erneut öffneten, war der Volumenkörper intakt."
+      "h": "e959a73bed36",
+      "t": "**Browser-Designs laden als lokale .sc-Dateien herunter.** Das erneute Öffnen unserer heruntergeladenen Datei behielt den massiven Körper intakt."
     },
     "alt:solidworks:app:solidcraft.rev.good[3]": {
       "h": "603c4bd2ce39",
@@ -249,12 +245,12 @@
       "t": "**Baugruppen, Gewinde und Zeichnungen sind enthalten.** Explosionsdarstellungen mit Stiften, modellierte Gewinde und Zeichnungsblätter funktionierten. In unserer Zeichnung fehlten noch Bohrungsbeschriftungen und die Taschentiefe."
     },
     "alt:solidworks:app:freecad.rev.bad[0]": {
-      "h": "e3772c07f24a",
-      "t": "**Bitten Sie um eine STEP-Kopie, bevor Sie den Zugriff auf SOLIDWORKS verlieren.** Beide kostenlosen Apps öffneten unsere STEP-Datei, aber keine unserer nativen Dateien."
+      "h": "52bd435d8d22",
+      "t": "**Native SOLIDWORKS-Teile öffneten sich nicht.** Beide kostenlosen Apps öffneten unsere STEP-Datei, während keine unsere 10 nativen .sldprt-Teile öffnete."
     },
     "alt:solidworks:app:freecad.rev.bad[1]": {
-      "h": "dc6df0a9916e",
-      "t": "**Prüfen Sie abgerundete Kanten nach einer Größenänderung.** Unsere Motorhalterung behielt ihre neue Größe, aber eine abgerundete Kante verlor ihre Referenz."
+      "h": "ac29eade3311",
+      "t": "**Das Ändern der Größe eines Teils kann abgerundete Kanten zerbrechen.** Unsere Motorhalterung behielt ihre neue Größe, aber eine abgerundete Kante verlor ihre Referenz."
     },
     "alt:solidworks:app:freecad.rev.bad[2]": {
       "h": "6bf8862cc3ce",
@@ -421,8 +417,8 @@
       "t": "Erfordert den Premium-Tarif."
     },
     "orig:solidworks:perf.summary": {
-      "h": "c5a1f6fb5075",
-      "t": "**SolidCraft fühlt sich deutlich reaktionsschneller an als FreeCAD**, wenn eine schwere STEP-Baugruppe geöffnet und exportiert wird. FreeCAD kann sich beim Skalieren des ganzen Modells etwas schneller anfühlen, speichern Sie aber zuerst, weil unsere Version beim Ändern der Größe einmal abstürzte.\n\nSOLIDWORKS wird hier nicht gemessen, weil es nur unter Windows läuft, und Geschwindigkeiten können sich bei anderen Modellen unterscheiden."
+      "h": "0b4ca7e3b9b6",
+      "t": "**SolidCraft fühlt sich beim Öffnen und Exportieren einer schweren STEP-Baugruppe deutlich flotter an als FreeCAD.** FreeCAD war beim Skalieren des ganzen Modells etwas schneller, stürzte aber einmal während dieser Aufgabe ab.\n\nSOLIDWORKS wird hier nicht zeitlich gemessen, weil es nur unter Windows läuft, und die Geschwindigkeiten können bei anderen Modellen abweichen."
     },
     "orig:solidworks:perf.scope": {
       "h": "a691251ea6ff",
@@ -461,12 +457,12 @@
       "t": "Nahaufnahme des spiralförmigen Gewindes im Bohrloch in FreeCAD"
     },
     "orig:solidworks:st:shop-drawing-and-overlaps.heading": {
-      "h": "63fed8b55d21",
-      "t": "Was sollten Sie prüfen, bevor Sie eine Zeichnung an die Werkstatt schicken?"
+      "h": "d662a2760e1c",
+      "t": "Was braucht eine FreeCAD-Werkzeichnung noch?"
     },
     "orig:solidworks:st:shop-drawing-and-overlaps.body": {
-      "h": "87841f775c1f",
-      "t": "Unsere FreeCAD-Zeichnung enthielt im PDF alle vier Ansichten und sechs Maße. **Prüfen Sie vor dem Versand den Schriftkopf auf Beispielwerte für Material und Toleranz**. Bei unserer Zeichnung fehlten noch Angaben zu den Bohrungen und zur Taschentiefe. An einem separaten Halter prüften wir zwei Teile auf Überschneidungen. Der blaue Halbmond zeigt, wo sie sich in dieser Position überschneiden würden. Den gesamten Bewegungsbereich haben wir nicht getestet."
+      "h": "176e5059e2c5",
+      "t": "**Die Zeichenmuster-Vorlage von FreeCAD enthält Platzhalter für Material und Toleranzwerte im Schriftfeld.** Unser exportiertes PDF behielt alle vier Ansichten und sechs Maße, brauchte aber noch Bohrungsbeschriftungen und Taschentiefe.\n\nFreeCAD kann außerdem hervorheben, wo sich zwei ausgewählte Teile in einer festen Position überlappen, hier gezeigt durch die blaue Sichel. Wir haben die Kollisionserkennung nicht über den vollen Bewegungsbereich getestet."
     },
     "orig:solidworks:st:shop-drawing-and-overlaps.img[0].alt": {
       "h": "26d391c79fd1",
@@ -493,8 +489,8 @@
       "t": "**SolidCraft deckt die Grundlagen ab, um ein Teil für den 3D-Druck zu entwerfen.** Mit FreeCAD können Sie außerdem Fräsarbeiten planen.\n\nBewahren Sie die ursprünglichen SOLIDWORKS-Dateien auf, wenn Sie Skizzen oder Verknüpfungen in Baugruppen bearbeiten müssen. Bei einer STEP-Kopie gehen beides verloren."
     },
     "cmp:solidworks:takeaway": {
-      "h": "fa26dd8e6037",
-      "t": "**Bleiben Sie bei SOLIDWORKS, wenn Kunden eine bearbeitbare Baugruppe zurückerhalten müssen.** Sie können auch eine Skizze ändern und diese Änderung in Ihren bestehenden Konstruktionen übernehmen.\n\n**Probieren Sie SolidCraft für neue Teile aus, die Sie im 3D-Druck fertigen möchten.** Beginnen Sie mit einem vertrauten Teil und prüfen Sie seine Maße in Ihrem Slicer.\n\n**Probieren Sie FreeCAD aus, wenn Sie ein Teil modellieren und die Bearbeitung in einer kostenlosen Desktop-App planen möchten.** Testen Sie Ihre Blechkonfiguration, bevor Sie ein flaches Abwicklungsmodell zusagen."
+      "h": "8206f02247d9",
+      "t": "**Bleibe bei SOLIDWORKS, wenn Kunden eine bearbeitbare Baugruppe zurückbrauchen.** Du kannst außerdem eine Skizze ändern und diese Änderung durch deine bestehenden Designs tragen.\n\n**Probiere SolidCraft für neue Teile, die du in 3D drucken wirst.** Es exportiert STL und 3MF für deinen Slicer, auch wenn wir keinen der beiden Exporte getestet haben.\n\n**Probiere FreeCAD, wenn du ein Teil modellieren und die Bearbeitung in einer kostenlosen Desktop-App planen willst.** Blech braucht das gesonderte Add-on SheetMetal und eine Python-Abhängigkeit."
     },
     "cmp:solidworks:method": {
       "h": "1a9449157107",
@@ -681,8 +677,8 @@
       "t": "Hacker News, 2025, zu Version 1.0"
     },
     "cmp:solidworks:trial.summary": {
-      "h": "c5a1f6fb5075",
-      "t": "**SolidCraft fühlt sich deutlich reaktionsschneller an als FreeCAD**, wenn eine schwere STEP-Baugruppe geöffnet und exportiert wird. FreeCAD kann sich beim Skalieren des ganzen Modells etwas schneller anfühlen, speichern Sie aber zuerst, weil unsere Version beim Ändern der Größe einmal abstürzte.\n\nSOLIDWORKS wird hier nicht gemessen, weil es nur unter Windows läuft, und Geschwindigkeiten können sich bei anderen Modellen unterscheiden."
+      "h": "0b4ca7e3b9b6",
+      "t": "**SolidCraft fühlt sich beim Öffnen und Exportieren einer schweren STEP-Baugruppe deutlich flotter an als FreeCAD.** FreeCAD war beim Skalieren des ganzen Modells etwas schneller, stürzte aber einmal während dieser Aufgabe ab.\n\nSOLIDWORKS wird hier nicht zeitlich gemessen, weil es nur unter Windows läuft, und die Geschwindigkeiten können bei anderen Modellen abweichen."
     },
     "cmp:solidworks:trial.method": {
       "h": "94da5623872d",
@@ -729,8 +725,8 @@
       "t": "Kann SolidCraft meine FreeCAD-Skizzen bearbeitbar halten?"
     },
     "cmp:solidworks:qa[2][1]": {
-      "h": "5c2524619980",
-      "t": "SolidCrafts Dateianleitung führt Skizzen, Aufsätze, Taschen und weitere Features auf, die sich aus FCStd-Dateien einlesen lassen. Manche Teile werden stattdessen als Volumenkörper und Skizzen übernommen. Prüfen Sie vor dem Umzug des Projekts, ob Sie ein verwendetes Maß noch ändern können."
+      "h": "979b559651ba",
+      "t": "Der Dateileitfaden von SolidCraft führt Skizzen, Pads, Taschen und andere Funktionen auf, die es aus FCStd-Dateien lesen kann. Manche Teile kommen nur als massive Körper und Skizzen durch, ohne vollständige Funktionshistorie."
     },
     "cmp:solidworks:qa[2][2]": {
       "h": "9fbf51d0bbe3",
@@ -753,8 +749,8 @@
       "t": "Findet eine Kollisionsprüfung jede Überschneidung in einer STEP-Baugruppe?"
     },
     "cmp:solidworks:qa[4][1]": {
-      "h": "a529f89bab25",
-      "t": "Laut SolidCrafts STEP-Anleitung überspringt die Kollisionsprüfung offene Flächen. Prüfen Sie, ob die zu vergleichenden Teile als Volumenkörper importiert wurden, bevor Sie sich auf das Ergebnis verlassen."
+      "h": "ddb83f16b9f7",
+      "t": "**Nein.** Der STEP-Leitfaden von SolidCraft sagt, Überschneidungsprüfungen überspringen offene Flächen, sodass nur geschlossene massive Körper verglichen werden."
     },
     "cmp:solidworks:qa[4][2]": {
       "h": "a5657fb25820",
@@ -791,6 +787,14 @@
     "gr:alternatives/solidworks:SolidCraft:Compatibility.st": {
       "h": "6cd49c0652e4",
       "t": "Noch nicht testbar"
+    },
+    "alt:solidworks:app:solidcraft.slides[1].clip.alt": {
+      "h": "bc379eb6efb9",
+      "t": "Eine graue Platte mit einem erhöhten Zylinder und zwei Löchern in SolidCraft. Durch Ziehen dreht sich die Ansicht etwa ein Drittel um das Teil und dann zurück zur Ausgangsposition."
+    },
+    "alt:solidworks:app:solidcraft.slides[0].caption": {
+      "h": "05c4669b86cc",
+      "t": "Ein aufgeschnittenes Teil, das sein Inneres zeigt."
     }
   }
 }

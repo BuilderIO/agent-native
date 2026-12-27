@@ -129,8 +129,8 @@
       "t": "PostHog peut-il me montrer où les personnes abandonnent ?"
     },
     "rev:posthog:story:funnels.body": {
-      "h": "98998e3d4b8a",
-      "t": "**Oui, et vous pouvez passer d’un abandon à l’enregistrement de ce qui s’est passé.** PostHog relie un entonnoir, par exemple consultation du produit, ajout au panier puis paiement, aux enregistrements de session des personnes qui ont abandonné. Dans le graphique de la page d’accueil à l’inscription de PostHog lui-même (données d’exemple), 403 personnes ont consulté la page d’accueil, 42 ont atteint la page d’inscription et 21 se sont inscrites, si bien que l’abandon le plus important est visible avant même l’ouverture d’un enregistrement.\n\nCela évite à un ingénieur de devoir deviner quelle page examiner.\n\n**Ne vous attendez pas à ce que vos chiffres correspondent d’emblée à ceux d’Amplitude.** PostHog ignore les étapes terminées après la date de fin du graphique, si bien qu’une inscription commencée le vendredi et convertie le samedi disparaît d’un graphique se terminant le vendredi. Vérifiez la période avant que quiconque ne signale une baisse des inscriptions."
+      "h": "207b03d407a3",
+      "t": "**Oui, et vous pouvez aller de l’abandon à un enregistrement de ce qui s’est passé.** PostHog relie un entonnoir, comme la vue produit vers le panier vers le paiement, aux enregistrements de session des personnes qui sont parties. Dans le propre graphique page d’accueil vers inscription de PostHog (données d’échantillon), 403 personnes ont vu la page d’accueil, 42 ont atteint la page d’inscription et 21 se sont inscrites, si bien que la plus grande chute est visible avant même d’ouvrir un enregistrement.\n\nCela évite à un ingénieur de deviner quelle page regarder.\n\n**Ne vous attendez pas à ce que vos chiffres correspondent à ceux d’Amplitude au début.** PostHog ignore les étapes terminées après la date de fin du graphique, si bien qu’une inscription du vendredi qui se convertit le samedi sort d’un graphique se terminant le vendredi."
     },
     "rev:posthog:story:funnels.img[0].alt": {
       "h": "560c111a679d",
@@ -161,8 +161,8 @@
       "t": "page des prix"
     },
     "rev:posthog:story:experiments.b[1].t[2]": {
-      "h": "e0dc1e4a840e",
-      "t": " ne propose le graphique des résultats que dans les offres Growth et Enterprise. Vérifiez quels résultats vous pourrez consulter avant de déplacer un test."
+      "h": "707683ce82d8",
+      "t": " propose le graphique de résultats uniquement sur Growth et Enterprise."
     },
     "rev:posthog:story:experiments.b[2].t[0]": {
       "h": "a42be145a714",
@@ -205,8 +205,8 @@
       "t": "PostHog coûtera-t-il moins cher qu’Amplitude ?"
     },
     "rev:posthog:qa[1][1]": {
-      "h": "fa064d28e0b4",
-      "t": "**Vérifiez combien d’événements sont associés à une personne.** Pour 5 millions d’événements par mois, les tarifs publiés par PostHog reviennent à environ $153 si tous les événements sont anonymes ou $560 s’ils sont tous associés à des personnes identifiées. Par défaut, les événements serveur sont considérés comme identifiés.\n\nAmplitude affiche $281 par mois pour le même volume, ou $225 par mois avec une facturation annuelle."
+      "h": "2468dd240d10",
+      "t": "**Les événements identifiés coûtent plus cher que les événements anonymes.** À 5 millions d’événements par mois, les tarifs publiés de PostHog reviennent à environ $153 si tous sont anonymes ou $560 si tous sont identifiés. Les événements serveur comptent comme identifiés par défaut.\n\nAmplitude affiche $281 par mois pour le même volume, ou $225 par mois en facturation annuelle."
     },
     "rev:posthog:qa[1][2]": {
       "h": "3c4c5396b77a",
@@ -461,8 +461,8 @@
       "t": "Amplitude et PostHog incluent des indicateurs de fonctionnalité dans leurs offres gratuites."
     },
     "rev:posthog:note:replay-masking": {
-      "h": "7f5511f36779",
-      "t": "Vérifiez séparément le texte et les champs de formulaire avant d’enregistrer un formulaire. PostHog et Amplitude masquent par défaut ce que les personnes saisissent dans les formulaires, mais le reste du texte de la page peut toujours apparaître."
+      "h": "751eb493f03a",
+      "t": "PostHog et Amplitude masquent tous deux par défaut ce que les personnes saisissent dans les formulaires, tandis que d’autres textes de la page peuvent toujours apparaître."
     },
     "rev:posthog:note:user-activity": {
       "h": "065220b7dd90",
@@ -515,6 +515,14 @@
     "rev:posthog:slides[0].caption": {
       "h": "3507fcad4a93",
       "t": "Tableau de bord des indicateurs clés (données d'exemple)."
+    },
+    "rev:posthog:win.alt": {
+      "h": "6f508b5e3d25",
+      "t": "Tableau de bord de la documentation HogFlix de PostHog avec des spectateurs actifs, les tendances de visionnage et un entonnoir d’essai gratuit (données d’exemple)"
+    },
+    "rev:posthog:win.caption": {
+      "h": "144ef691967f",
+      "t": "Tableau de bord de la documentation de PostHog (données d’exemple)."
     }
   }
 }

@@ -109,16 +109,12 @@
       "t": "SolidCraft es un modelador gratuito y de código abierto con **un historial de cambios que puedes consultar** en un navegador."
     },
     "alt:solidworks:app:solidcraft.slides[0].alt": {
-      "h": "bc379eb6efb9",
-      "t": "Una placa gris con un cilindro elevado y dos agujeros en SolidCraft. Al arrastrar, la vista gira aproximadamente un tercio de vuelta alrededor de la pieza y luego vuelve a su posición inicial."
-    },
-    "alt:solidworks:app:solidcraft.slides[0].clip.alt": {
-      "h": "bc379eb6efb9",
-      "t": "Una placa gris con un cilindro elevado y dos agujeros en SolidCraft. Al arrastrar, la vista gira aproximadamente un tercio de vuelta alrededor de la pieza y luego vuelve a su posición inicial."
-    },
-    "alt:solidworks:app:solidcraft.slides[1].alt": {
       "h": "5fece645ebce",
       "t": "Una pieza de SolidCraft seccionada para mostrar el interior, con las caras de corte rayadas"
+    },
+    "alt:solidworks:app:solidcraft.slides[1].alt": {
+      "h": "bc379eb6efb9",
+      "t": "Una placa gris con un cilindro elevado y dos agujeros en SolidCraft. Al arrastrar, la vista gira aproximadamente un tercio de vuelta alrededor de la pieza y luego vuelve a su posición inicial."
     },
     "alt:solidworks:app:solidcraft.rev.intro": {
       "h": "875e54cc893a",
@@ -133,8 +129,8 @@
       "t": "**Use su propio laminador.** SolidCraft permite exportar a STL y 3MF, aunque no hemos probado esas exportaciones."
     },
     "alt:solidworks:app:solidcraft.rev.good[2]": {
-      "h": "14738d7cc72d",
-      "t": "**Guarde una copia en su Mac.** Al volver a abrir el diseño que habíamos descargado, el cuerpo sólido estaba intacto."
+      "h": "e959a73bed36",
+      "t": "**Los diseños del navegador se descargan como archivos .sc locales.** Volver a abrir nuestro archivo descargado conservó el cuerpo sólido intacto."
     },
     "alt:solidworks:app:solidcraft.rev.good[3]": {
       "h": "603c4bd2ce39",
@@ -249,12 +245,12 @@
       "t": "**Incluye ensamblajes, roscas y dibujos.** Gestionó vistas explosionadas de pasadores, roscas modeladas y planos, aunque nuestro dibujo aún necesitaba indicaciones de taladros y la profundidad del alojamiento."
     },
     "alt:solidworks:app:freecad.rev.bad[0]": {
-      "h": "e3772c07f24a",
-      "t": "**Pida una copia STEP antes de perder el acceso a SOLIDWORKS.** Las dos aplicaciones gratuitas abrieron nuestro archivo STEP, pero ninguna abrió nuestras piezas nativas."
+      "h": "52bd435d8d22",
+      "t": "**Las piezas nativas de SOLIDWORKS no se abrieron.** Ambas aplicaciones gratuitas abrieron nuestro archivo STEP, mientras que ninguna abrió ninguna de nuestras 10 piezas nativas .sldprt."
     },
     "alt:solidworks:app:freecad.rev.bad[1]": {
-      "h": "dc6df0a9916e",
-      "t": "**Revise los bordes redondeados después de redimensionar.** El soporte del motor mantuvo el nuevo tamaño, pero uno de los bordes redondeados perdió su referencia."
+      "h": "ac29eade3311",
+      "t": "**Redimensionar una pieza puede romper los bordes redondeados.** Nuestro soporte de motor conservó su nuevo tamaño, pero un borde redondeado perdió su referencia."
     },
     "alt:solidworks:app:freecad.rev.bad[2]": {
       "h": "6bf8862cc3ce",
@@ -421,8 +417,8 @@
       "t": "Requiere el plan Premium."
     },
     "orig:solidworks:perf.summary": {
-      "h": "c5a1f6fb5075",
-      "t": "**SolidCraft se siente mucho más ágil que FreeCAD** al abrir y exportar un conjunto STEP pesado. FreeCAD puede sentirse ligeramente más rápido al escalar el modelo entero, pero guarda primero porque el nuestro se cerró una vez al cambiar el tamaño.\n\nSOLIDWORKS no se cronometra aquí porque solo funciona en Windows, y las velocidades pueden diferir en otros modelos."
+      "h": "0b4ca7e3b9b6",
+      "t": "**SolidCraft se siente mucho más ágil que FreeCAD** al abrir y exportar un ensamblaje STEP pesado. FreeCAD fue ligeramente más rápido al escalar todo el modelo, aunque se cerró inesperadamente una vez durante esa tarea.\n\nSOLIDWORKS no se cronometra aquí porque solo funciona en Windows, y las velocidades pueden diferir en otros modelos."
     },
     "orig:solidworks:perf.scope": {
       "h": "a691251ea6ff",
@@ -461,12 +457,12 @@
       "t": "Vista cercana de la rosca helicoidal dentro del orificio en FreeCAD"
     },
     "orig:solidworks:st:shop-drawing-and-overlaps.heading": {
-      "h": "63fed8b55d21",
-      "t": "¿Qué debes comprobar antes de enviar un plano al taller?"
+      "h": "d662a2760e1c",
+      "t": "¿Qué necesita todavía un plano de fabricación de FreeCAD?"
     },
     "orig:solidworks:st:shop-drawing-and-overlaps.body": {
-      "h": "87841f775c1f",
-      "t": "El plano de FreeCAD conservó las cuatro vistas y las seis cotas en el PDF. **Comprueba los valores de ejemplo del material y las tolerancias en el cajetín** antes de enviarlo. Al nuestro todavía le faltaban las indicaciones de los agujeros y la profundidad del rebaje. En otro soporte, comprobamos si dos piezas se solapaban. La media luna azul muestra dónde chocarían en esa posición. No probamos todo el rango de movimiento."
+      "h": "176e5059e2c5",
+      "t": "**La plantilla de dibujo de FreeCAD incluye valores provisionales de material y tolerancias en el cajetín.** Nuestro PDF exportado conservó las cuatro vistas y las seis cotas, pero todavía necesitaba las indicaciones de los agujeros y la profundidad del rebaje.\n\nFreeCAD también puede resaltar dónde se solapan dos piezas seleccionadas en una posición fija, como muestra aquí la media luna azul. No probamos la detección de colisiones en todo un rango de movimiento."
     },
     "orig:solidworks:st:shop-drawing-and-overlaps.img[0].alt": {
       "h": "26d391c79fd1",
@@ -493,8 +489,8 @@
       "t": "**SolidCraft cubre lo básico para diseñar una pieza para impresión 3D.** FreeCAD también le permite planificar cortes para una fresadora.\n\nConserve los archivos SOLIDWORKS originales si necesita editar croquis o relaciones de posición del ensamblaje. Una copia STEP no conserva ninguno de los dos."
     },
     "cmp:solidworks:takeaway": {
-      "h": "fa26dd8e6037",
-      "t": "**Siga con SOLIDWORKS si sus clientes necesitan recibir de vuelta un ensamblaje editable.** También puede cambiar un croquis y aplicar ese cambio a sus diseños existentes.\n\n**Pruebe SolidCraft para crear piezas nuevas que vaya a imprimir en 3D.** Empiece con una pieza conocida y compruebe sus dimensiones en el laminador.\n\n**Pruebe FreeCAD si quiere modelar una pieza y planificar el mecanizado en una sola aplicación de escritorio gratuita.** Pruebe la configuración de chapa metálica antes de prometer un desarrollo plano."
+      "h": "8206f02247d9",
+      "t": "**Quédate con SOLIDWORKS si los clientes necesitan un ensamblaje editable de vuelta.** También puedes cambiar un boceto y llevar ese cambio a tus diseños existentes.\n\n**Prueba SolidCraft para piezas nuevas que imprimirás en 3D.** Exporta STL y 3MF para tu laminador, aunque no hemos probado ninguna de las dos exportaciones.\n\n**Prueba FreeCAD si quieres modelar una pieza y planificar el mecanizado en una sola aplicación gratuita de escritorio.** La chapa necesita el complemento separado SheetMetal y una dependencia de Python."
     },
     "cmp:solidworks:method": {
       "h": "1a9449157107",
@@ -681,8 +677,8 @@
       "t": "Hacker News, 2025, sobre la versión 1.0"
     },
     "cmp:solidworks:trial.summary": {
-      "h": "c5a1f6fb5075",
-      "t": "**SolidCraft se siente mucho más ágil que FreeCAD** al abrir y exportar un conjunto STEP pesado. FreeCAD puede sentirse ligeramente más rápido al escalar el modelo entero, pero guarda primero porque el nuestro se cerró una vez al cambiar el tamaño.\n\nSOLIDWORKS no se cronometra aquí porque solo funciona en Windows, y las velocidades pueden diferir en otros modelos."
+      "h": "0b4ca7e3b9b6",
+      "t": "**SolidCraft se siente mucho más ágil que FreeCAD** al abrir y exportar un ensamblaje STEP pesado. FreeCAD fue ligeramente más rápido al escalar todo el modelo, aunque se cerró inesperadamente una vez durante esa tarea.\n\nSOLIDWORKS no se cronometra aquí porque solo funciona en Windows, y las velocidades pueden diferir en otros modelos."
     },
     "cmp:solidworks:trial.method": {
       "h": "94da5623872d",
@@ -729,8 +725,8 @@
       "t": "¿Puede SolidCraft conservar editables mis croquis de FreeCAD?"
     },
     "cmp:solidworks:qa[2][1]": {
-      "h": "5c2524619980",
-      "t": "La guía de archivos de SolidCraft enumera los croquis, salientes, vaciados y otras funciones que puede leer de archivos FCStd. Algunas piezas se importan como sólidos y croquis. Antes de trasladar el proyecto, comprueba que todavía puedas cambiar una cota que uses."
+      "h": "979b559651ba",
+      "t": "La guía de archivos de SolidCraft enumera bocetos, almohadillas, cavidades y otras funciones que puede leer de archivos FCStd. Algunas piezas llegan solo como sólidos y bocetos, sin el historial completo de funciones."
     },
     "cmp:solidworks:qa[2][2]": {
       "h": "9fbf51d0bbe3",
@@ -753,8 +749,8 @@
       "t": "¿La comprobación de interferencias detecta todas las superposiciones en un ensamblaje STEP?"
     },
     "cmp:solidworks:qa[4][1]": {
-      "h": "a529f89bab25",
-      "t": "La guía STEP de SolidCraft indica que la comprobación de interferencias omite las superficies abiertas. Antes de confiar en el resultado, comprueba que las piezas que necesitas comparar se hayan importado como sólidos."
+      "h": "ddb83f16b9f7",
+      "t": "**No.** La guía STEP de SolidCraft dice que las comprobaciones de interferencia omiten las superficies abiertas, por eso solo se comparan los sólidos cerrados."
     },
     "cmp:solidworks:qa[4][2]": {
       "h": "a5657fb25820",
@@ -791,6 +787,14 @@
     "gr:alternatives/solidworks:SolidCraft:Compatibility.st": {
       "h": "6cd49c0652e4",
       "t": "Aún no se puede probar"
+    },
+    "alt:solidworks:app:solidcraft.slides[1].clip.alt": {
+      "h": "bc379eb6efb9",
+      "t": "Una placa gris con un cilindro elevado y dos agujeros en SolidCraft. Al arrastrar, la vista gira aproximadamente un tercio de vuelta alrededor de la pieza y luego vuelve a su posición inicial."
+    },
+    "alt:solidworks:app:solidcraft.slides[0].caption": {
+      "h": "05c4669b86cc",
+      "t": "Una pieza cortada para mostrar su interior."
     }
   }
 }

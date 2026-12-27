@@ -137,8 +137,8 @@
       "t": "**操作感と拡張機能をそのまま引き継ぎやすいのは VS Code (OSS) です。** Cursor の AI 機能を期待するのではなく、自分で AI ツールを追加することを考えておきましょう。"
     },
     "alt:cursor:app:code-server.rev.good[0]": {
-      "h": "05a5d296bcb5",
-      "t": "**拡張機能カタログは馴染み深いです。** Cursor と code-server はどちらも Open VSX を使うため、まずそこで拡張機能を探してください。切り替える前に、VS Code (OSS) で動作するか確認してください。"
+      "h": "e9a9214d28cb",
+      "t": "**拡張機能カタログは見覚えがあります。** Cursor と code-server はどちらも Open VSX を使用しており、そこに掲載されている拡張機能でも VS Code (OSS) では動作しないことがあります。"
     },
     "alt:cursor:app:code-server.rev.good[1]": {
       "h": "f2fe1228b532",
@@ -361,8 +361,8 @@
       "t": "ショートカットに関する Zed の情報"
     },
     "alt:cursor:compat.table.takeaway": {
-      "h": "ce5818d753c3",
-      "t": "**まず Open VSX で拡張機能を確認し、**使うツールがそろうまで以前のエディターも残しておきましょう。"
+      "h": "62260cb19a67",
+      "t": "**Open VSX には Microsoft の拡張機能がすべて掲載されているわけではありません。** Pylance、Live Share、および Microsoft の C# と C++ ツールはそこにありません。"
     },
     "alt:cursor:compat.table.caption": {
       "h": "ae921d6f28a4",
@@ -837,8 +837,8 @@
       "t": "公開記録なし"
     },
     "gr:alternatives/cursor:Cursor:Performance.s": {
-      "h": "99703a5e9b19",
-      "t": "Cursor は Grok Build になり、利用前にサインインを求められるため、起動時間を計測できませんでした。"
+      "h": "4693b95c5b1d",
+      "t": "Cursor が Grok Build になってからは、計測していません。"
     },
     "gr:alternatives/cursor:Cursor:Performance.st": {
       "h": "51e3a01219f2",

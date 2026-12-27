@@ -17,8 +17,8 @@
       "t": "Une alternative gratuite et open-source à Microsoft OneNote"
     },
     "rev:notecraft:reason": {
-      "h": "97637a842a15",
-      "t": "**L’application de bureau NoteCraft convertit les blocs-notes OneNote en fichiers ordinaires.** Gardez les originaux, surtout si vous écrivez à la main."
+      "h": "b1911b2bb0e4",
+      "t": "**L’application de bureau propre à NoteCraft transforme les cahiers OneNote en fichiers ordinaires.** Les traits de stylo peuvent se trouver environ deux lignes trop haut sur les pages importées."
     },
     "rev:notecraft:headline": {
       "h": "654a223719c2",
@@ -33,8 +33,8 @@
       "t": "Sur Mac, des sections colorées séparent les pages. Les résultats de recherche restent à côté de la page ouverte, pour suivre un sujet dans plusieurs blocs-notes."
     },
     "rev:notecraft:snag": {
-      "h": "a6e530515303",
-      "t": "Gardez une sauvegarde hors d'Agent-Native. L'export d'un carnet a échoué, le menu File s'est figé, et supprimer une page ou une section a déclenché une erreur de corbeille de recyclage. Le menu File fonctionne dans la version web plus récente."
+      "h": "c44f20e4c732",
+      "t": "Dans Agent-Native, l’exportation d’un carnet échouait, le menu File se figeait, et la suppression d’une page ou d’une section provoquait une erreur de corbeille. Le menu File fonctionnait dans la version web plus récente."
     },
     "rev:notecraft:comparison": {
       "h": "5697d03daef4",
@@ -81,8 +81,8 @@
       "t": "**Un soulignement peut pointer vers la mauvaise phrase.** Les soulignements et surlignages peuvent se trouver environ deux lignes au-dessus des mots marqués."
     },
     "rev:notecraft:v.bad[1]": {
-      "h": "46d22e78f163",
-      "t": "**Gardez une sauvegarde.** Les créateurs présentent NoteCraft comme une version préliminaire. Votre ordinateur peut afficher un avertissement au sujet du téléchargement, car il n’est pas signé avec un certificat de confiance."
+      "h": "d25d35f1768a",
+      "t": "**Les créateurs de NoteCraft parlent d’une version précoce.** Votre ordinateur peut vous avertir au sujet du téléchargement, car il n’est pas signé avec un certificat de confiance."
     },
     "rev:notecraft:v.bad[2]": {
       "h": "576f4d50992a",
@@ -129,8 +129,8 @@
       "t": "NoteCraft peut-il ouvrir mes blocs-notes OneNote ?"
     },
     "rev:notecraft:compat.body": {
-      "h": "aaa9f010a65f",
-      "t": "**Gardez une copie dans OneNote**, surtout si vous annotez à la main, utilisez des sections protégées par mot de passe ou avez besoin des dates d’origine des pages."
+      "h": "09f8e51a60e5",
+      "t": "**Les sections protégées par mot de passe et les dates de page ne sont pas transférées lors de l’import.**"
     },
     "rev:notecraft:compat.evidence": {
       "h": "9c7185926fd1",
@@ -141,8 +141,8 @@
       "t": "Éléments importés"
     },
     "rev:notecraft:compat.table.takeaway": {
-      "h": "527bed10e932",
-      "t": "**Le A couvre le texte importé.** Les dix fichiers ont réussi ce contrôle. Vérifiez les images et l'écriture manuscrite séparément avant de ranger les originaux."
+      "h": "621f542abfd8",
+      "t": "**Le A ne concerne que le texte importé.** Les dix fichiers ont réussi ce contrôle ; les images et l’écriture manuscrite ne font pas partie de cette note."
     },
     "rev:notecraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",

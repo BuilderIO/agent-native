@@ -1,10 +1,8 @@
-import { openingWindow } from "../store-app-clips";
-import { clipSlide } from "./clips";
+import { appClip, openingWindow } from "../store-app-clips";
 import { originalGuide, reviewOriginal, reviewSections } from "./index";
 import { pictureFrame } from "./picture-frames";
 import type {
   AppGuide,
-  GuideImage,
   GuideSlide,
   GuideWindow,
   Inline,
@@ -102,83 +100,80 @@ export function withStudyPictures(
   ];
 }
 
-/**
- * The pictures of a review, for the app and the original. Each one shows its
- * own close-ups first, then its pictures from the review’s workflows, so a
- * gallery never loses a picture because a workflow uses it too.
- */
-export function reviewPictures(review: AppGuide) {
+const file = (src: string) => src.split("?")[0] ?? src;
+
+export function reviewMedia(review: AppGuide) {
   const original = reviewOriginal(review);
-  const products = [
-    { id: "app", name: review.name },
-    { id: "original", name: original.name },
-  ];
-  const more = new Map<string, GuideSlide[]>();
-  const add = (id: string, slide: GuideSlide) =>
-    more.set(id, [...(more.get(id) ?? []), slide]);
+  const used = new Set<string>();
+  const remember = (src: string) => used.add(file(src));
+  const available = ({ src }: GuideSlide) => {
+    if (used.has(file(src))) return false;
+    remember(src);
+    return true;
+  };
   for (const study of reviewSections(review)) {
-    const credits = study.kind === "edit" ? undefined : study.credit;
-    const images: GuideImage[] =
+    const images =
       study.kind === "story"
         ? study.blocks.flatMap((block) =>
             "images" in block ? block.images : [],
           )
         : study.images;
-    for (const { label, detail = "", ...picture } of images) {
-      const id = shows(label, products) ?? shows(detail, products);
-      if (id) add(id, { ...picture, ...(credits && { credits }) });
-    }
-    if (study.kind !== "edit" && study.clip) add("app", clipSlide(study.clip));
+    for (const image of images) remember(image.src);
+    if (study.kind === "edit") remember(study.original.src);
+    else if (study.clip) remember(study.clip.poster);
   }
-  // The review’s own clip plays right under the gallery already.
-  const under = review.clip?.poster;
+  if (review.clip) remember(review.clip.poster);
+  const clip = appClip(review);
+  const app = (review.pairs ? [review.pairs.slides[0]] : review.slides).filter(
+    available,
+  );
+  const originalWindow =
+    original.window && !used.has(file(original.window.src))
+      ? original.window
+      : undefined;
+  const other = (
+    review.pairs
+      ? [review.pairs.slides[1]]
+      : [...original.slides].sort(
+          (a, b) =>
+            Number(b.src === review.originalLead) -
+            Number(a.src === review.originalLead),
+        )
+  ).filter(available);
+  const first =
+    review.pairs?.windows[0] ??
+    openingWindow({ ...review, opensWithClip: !!clip }) ??
+    opening(app[0]);
+  const second =
+    review.pairs?.windows[1] ??
+    originalWindow ??
+    opening(
+      other.find(
+        (slide) =>
+          !slide.src.endsWith("-by-google.webp") &&
+          !slide.src.endsWith("notesui-outlook.webp"),
+      ),
+    );
+  const windows: [Opening | undefined, Opening | undefined] = [first, second];
+  const below = app.filter(
+    (slide) => file(slide.src) !== file(clip?.poster ?? first?.src ?? ""),
+  );
   return {
-    app: withStudyPictures(
-      review.pairs ? [review.pairs.slides[0]] : review.slides,
-      more.get("app")?.filter(({ src }) => src !== under),
-    ),
-    original: review.hideOriginalGallery
-      ? []
-      : withStudyPictures(
-          review.pairs
-            ? [review.pairs.slides[1]]
-            : [...original.slides].sort(
-                (a, b) =>
-                  Number(b.src === review.originalLead) -
-                  Number(a.src === review.originalLead),
-              ),
-          more.get("original"),
-        ),
+    windows,
+    clip,
+    app: below,
+    original:
+      review.hideOriginalGallery || !below.length
+        ? []
+        : other.filter((slide) => file(slide.src) !== file(second?.src ?? "")),
   };
 }
 
 type Opening = GuideWindow & { clip?: StudyClip | undefined };
 
-/** The gallery has the slide’s caption and credit. */
 function opening(slide: GuideSlide | undefined): Opening | undefined {
   if (!slide) return;
   const { src, alt, clip } = slide;
   const { width = 1600, height = 1000 } = clip ?? pictureFrame(slide);
   return { src, alt, width, height, clip };
-}
-
-/**
- * What a review opens with: the app, then the original. A product without a
- * window of its own opens with the first picture the review shows of it. An app
- * without any picture on its review has none here either.
- */
-export function reviewWindows(
-  review: AppGuide,
-): [app: Opening | undefined, original: Opening | undefined] {
-  if (review.pairs) return review.pairs.windows;
-  const { app, original } = reviewPictures(review);
-  return [
-    openingWindow({
-      ...review,
-      opensWithClip: app.length > 0 || review.opensWithClip === true,
-    }) ?? opening(app.at(0)),
-    review.hideOriginalGallery
-      ? undefined
-      : (reviewOriginal(review).window ?? opening(original.at(0))),
-  ];
 }

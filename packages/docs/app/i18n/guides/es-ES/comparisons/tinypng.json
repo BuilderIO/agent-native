@@ -69,8 +69,8 @@
       "t": "¿TinyPNG hará que mis imágenes se vean peor?"
     },
     "alt:tinypng:orig.rev.qa[1].a": {
-      "h": "95bdbe5395d5",
-      "t": "**Conserva el original y comprueba los bordes nítidos y el contraste intenso.** TinyPNG describe el cambio como casi imperceptible, aunque el detalle perdido no se recupera."
+      "h": "b70415a58dc1",
+      "t": "**La compresión tiene pérdidas, por lo que el detalle perdido no vuelve.** TinyPNG llama al cambio casi invisible, aunque los bordes marcados y el contraste fuerte pueden suavizarse."
     },
     "alt:tinypng:orig.rev.qa[1].sources[0]": {
       "h": "fa012ca06731",
@@ -117,8 +117,8 @@
       "t": "**Las fotos nunca salen de tu dispositivo.** Todo se procesa localmente en el navegador, sin cuenta; funciona sin conexión una vez cargado y abre directamente archivos HEIC de iPhone."
     },
     "alt:tinypng:app:mazanoke.rev.good[2]": {
-      "h": "9f505f3965e4",
-      "t": "**Las fotos ocuparon menos, pero algunos iconos crecieron.** Compara los tamaños de la lista antes de descargarlos."
+      "h": "b5d439735b13",
+      "t": "**Las fotos se hicieron más pequeñas, aunque los iconos PNG indexados pequeños crecieron.** MAZANOKE muestra el tamaño anterior y el nuevo junto a cada archivo de la lista."
     },
     "alt:tinypng:app:mazanoke.rev.bad[0]": {
       "h": "606c401c0844",
@@ -141,8 +141,8 @@
       "t": "¿Cuánto se reduce el tamaño de las imágenes en MAZANOKE?"
     },
     "alt:tinypng:app:mazanoke.rev.qa[0].a": {
-      "h": "a4b6bca7a63c",
-      "t": "**Las fotos redujeron su tamaño con una calidad del 80 %, mientras que los iconos PNG pequeños aumentaron.** Comprueba cada icono antes de sustituir el original."
+      "h": "f82ef2294c0b",
+      "t": "**Nuestras fotos se redujeron con una calidad del 80%, mientras que los iconos PNG indexados pequeños salieron más grandes que los originales.** MAZANOKE muestra el nuevo tamaño de cada archivo y el cambio porcentual junto a su botón de descarga."
     },
     "alt:tinypng:app:mazanoke.rev.qa[0].sources[0]": {
       "h": "d91bb6d2b3f5",
@@ -329,12 +329,12 @@
       "t": "Por qué HEIC depende del navegador"
     },
     "alt:tinypng:compat.table.takeaway": {
-      "h": "8030106c3da8",
-      "t": "En cualquier caso, **conserva el SVG original** de los logotipos."
+      "h": "671976e17cc9",
+      "t": "**Ninguna de las dos aplicaciones guarda un SVG de vuelta como vector escalable.** Ambas convierten los logotipos SVG en imágenes de píxeles."
     },
     "alt:tinypng:compat.table.caption": {
-      "h": "692e27c6129e",
-      "t": "El soporte de HEIC en Squoosh depende de tu navegador. Con los ajustes predeterminados de MAZANOKE, las fotos se redujeron mientras que los pequeños iconos PNG indexados crecieron, así que comprueba el tamaño de los archivos antes de reemplazar los originales."
+      "h": "6dfe6947a26d",
+      "t": "La compatibilidad con HEIC en Squoosh depende de tu navegador. Con los ajustes predeterminados de MAZANOKE, nuestras fotos se redujeron mientras que los iconos PNG indexados pequeños salieron más grandes que los originales."
     },
     "alt:tinypng:compat.table.col[0]": {
       "h": "bb9738102ce4",
@@ -369,8 +369,8 @@
       "t": "Se guarda de nuevo como píxeles"
     },
     "alt:tinypng:compat.table.row[1].c[2]": {
-      "h": "fd89d34390b7",
-      "t": "Compara el original con la copia más pequeña en el navegador antes de descargarla. **HEIC se abre en Safari, no en Chrome.**"
+      "h": "81778e77835c",
+      "t": "La vista previa dividida muestra el original junto a la copia más pequeña antes de descargarla. **HEIC se abre en Safari, no en Chrome.**"
     },
     "alt:tinypng:cred[0].text": {
       "h": "0eabe156eddc",
@@ -421,8 +421,8 @@
       "t": "TinyPNG y Squoosh lo hacen sin que tengas que configurar nada. MAZANOKE también reduce el tamaño de los JPG y puede convertir otras imágenes a JPG."
     },
     "cmp:tinypng:row:shrink-pngs-and-keep-the-transparent-background.note": {
-      "h": "33e188978a72",
-      "t": "TinyPNG reduce el número de colores por ti. En Squoosh, activa Reduce palette para hacer lo mismo o déjalo desactivado para conservar todos los colores. La opción PNG de MAZANOKE mantiene la transparencia, pero reduce el número de colores. Comprueba los bordes suaves al tamaño original."
+      "h": "0e61a431d134",
+      "t": "TinyPNG reduce el número de colores por ti. En Squoosh, activa Reduce palette para hacer lo mismo, o déjalo desactivado para conservar todos los colores. La opción PNG de MAZANOKE conserva la transparencia a la vez que reduce el número de colores, lo que puede afectar a los bordes suaves."
     },
     "cmp:tinypng:row:choose-the-quality-and-watch-it-change.note": {
       "h": "b093cf1f81ec",

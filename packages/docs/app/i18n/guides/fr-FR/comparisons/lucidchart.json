@@ -117,12 +117,12 @@
       "t": "Excalidraw est un tableau blanc gratuit dans le navigateur pour **esquisser un processus à plusieurs**."
     },
     "alt:lucidchart:app:excalidraw.slides[0].alt": {
-      "h": "31aef7811ff5",
-      "t": "Un plan de lancement dans Excalidraw. Le bloc Build est déplacé vers la droite puis ramené, et ses flèches restent attachées."
+      "h": "b73d1aee06a2",
+      "t": "Un organigramme d’accès par lien partagé dans Excalidraw. Le losange Has access? est tiré vers le bas avec ses trois flèches liées qui suivent, puis l’action est annulée pour revenir au point de départ."
     },
     "alt:lucidchart:app:excalidraw.slides[0].clip.alt": {
-      "h": "31aef7811ff5",
-      "t": "Un plan de lancement dans Excalidraw. Le bloc Build est déplacé vers la droite puis ramené, et ses flèches restent attachées."
+      "h": "b73d1aee06a2",
+      "t": "Un organigramme d’accès par lien partagé dans Excalidraw. Le losange Has access? est tiré vers le bas avec ses trois flèches liées qui suivent, puis l’action est annulée pour revenir au point de départ."
     },
     "alt:lucidchart:app:excalidraw.slides[1].alt": {
       "h": "9eff4aec2802",
@@ -397,8 +397,8 @@
       "t": "**Les grands schémas deviennent encombrés.** Selon les utilisateurs, il est difficile de naviguer parmi de nombreuses tables et la barre latérale gauche devient encombrée."
     },
     "alt:lucidchart:app:drawdb.rev.bad[2]": {
-      "h": "2e58a4406f59",
-      "t": "**Vérifiez les vues manquantes après l’import.** drawDB peut importer les tables et laisser de côté la vue sans avertissement. Un utilisateur SQLite a signalé la même chose."
+      "h": "c84d2e4df000",
+      "t": "**Les imports SQL peuvent supprimer des vues sans avertissement.** drawDB peut importer les tables et laisser de côté la vue (la nôtre l'a fait sur PostgreSQL, et un utilisateur SQLite a signalé la même chose)."
     },
     "alt:lucidchart:app:drawdb.rev.q[0].text": {
       "h": "e16782555c1c",
@@ -461,8 +461,8 @@
       "t": "draw.io propose **des modèles et des bibliothèques de formes gratuits** pour créer des diagrammes standardisés. Essayez une copie VSDX si vous importez un travail depuis Lucidchart."
     },
     "alt:lucidchart:app:drawio.rev.intro": {
-      "h": "7a4f955f77ac",
-      "t": "**Utilisez VSDX plutôt que l’ancien format VDX.** Vérifiez la ponctuation après l’importation."
+      "h": "b6f6f521de3c",
+      "t": "**Utilisez VSDX plutôt que l’ancien format VDX.**"
     },
     "alt:lucidchart:app:drawio.rev.good[0]": {
       "h": "97040ce879ae",
@@ -481,8 +481,8 @@
       "t": "**Le travail d’équipe en direct dépend de l’emplacement d’enregistrement.** Les créateurs de draw.io indiquent que plusieurs personnes peuvent modifier un diagramme ensemble en temps réel sur certaines plateformes. L’édition open source sur GitHub ne le permet pas."
     },
     "alt:lucidchart:app:drawio.rev.bad[1]": {
-      "h": "4b2db64da29a",
-      "t": "**draw.io peut importer des fichiers JSON de Lucidchart, mais il peut être difficile de les obtenir.** Ses créateurs recommandent de copier et coller le diagramme à l’aide des raccourcis clavier. Vérifiez ensuite les connecteurs."
+      "h": "4de34f24d8ee",
+      "t": "**draw.io peut importer le JSON de Lucidchart, mais ce fichier peut être difficile à obtenir.** Ses créateurs recommandent de copier et coller le diagramme avec des raccourcis clavier."
     },
     "alt:lucidchart:app:drawio.rev.bad[2]": {
       "h": "dc9f2646aae4",
@@ -545,8 +545,8 @@
       "t": "Lucidchart et Mermaid"
     },
     "alt:lucidchart:compat.table.takeaway": {
-      "h": "86ff03c54a5b",
-      "t": "Conservez l’original et vérifiez tout ce que vous transférez. Les créateurs de draw.io recommandent de copier et coller le diagramme."
+      "h": "1851b0a1cd85",
+      "t": "Les créateurs de draw.io recommandent de copier et coller le diagramme avec des raccourcis clavier."
     },
     "alt:lucidchart:compat.table.caption": {
       "h": "4de16aa5f4dc",
@@ -597,8 +597,8 @@
       "t": "Lit les fichiers SQL"
     },
     "alt:lucidchart:compat.table.row[2].c[2]": {
-      "h": "19f55dde8d98",
-      "t": "L’**export SQL de Lucidchart omet les relations**, alors gardez le diagramme pour reconnecter les tables. Nous avons ouvert 5 des 10 fichiers SQL de bases de données d’exemple publiés ici (ouverture uniquement). Les cinq autres se sont arrêtés sur une erreur de syntaxe, souvent sur des instructions au-delà de CREATE TABLE. Aucun export SQL fait par Lucidchart n’a été testé. Vérifiez aussi les vues manquantes. La vue d’un fichier PostgreSQL a été laissée de côté après l’import."
+      "h": "0d4c8899ae9e",
+      "t": "Lucidchart : l'**export SQL omet les relations**, donc les tables arrivent déconnectées. Nous avons ouvert 5 des 10 fichiers SQL de bases d'exemple publiés ici (ouverture uniquement) ; les cinq autres se sont arrêtés sur une erreur de syntaxe, souvent sur des instructions au-delà de CREATE TABLE. Aucun export SQL réalisé par Lucidchart n'a été testé, et la vue d'un fichier PostgreSQL a été omise après importation."
     },
     "alt:lucidchart:compat.table.row[3].c[0]": {
       "h": "b92c45a7f145",
@@ -661,12 +661,12 @@
       "t": "Annuler les déplacements"
     },
     "cmp:lucidchart:gridIntro": {
-      "h": "cc82b211b3bf",
-      "t": "**Vérifiez comment vous renverrez les diagrammes.** Lucidchart propose l’export Visio avec ses formules payantes. Dans draw.io, cet export nécessite l’édition Atlassian."
+      "h": "5e78f5cda50c",
+      "t": "**L'export Visio est réservé aux formules payantes.** Lucidchart le propose sur les formules payantes, et dans draw.io il requiert l'édition Atlassian."
     },
     "cmp:lucidchart:takeaway": {
-      "h": "9308646866c9",
-      "t": "Passez à Excalidraw si vos diagrammes naissent de conversations et que la rapidité compte plus que la finition.\n\nPassez à Mermaid Live Editor si vos diagrammes sont destinés à des documents ou à du code et qu’ils changent souvent.\n\nPassez à drawDB si vous concevez principalement des bases de données.\n\nChoisissez draw.io pour les diagrammes standardisés créés à partir de modèles. Vérifiez les libellés importés avant de les partager.\n\n**Restez sur Lucidchart si votre équipe partage une bibliothèque de diagrammes standardisés**, a besoin de ses icônes cloud et métier, ou échange des fichiers Visio. L’export vers Visio nécessite un forfait payant.\n\nConservez les originaux si vous ne pouvez pas vous permettre de les recréer."
+      "h": "9eb377f3a9cf",
+      "t": "Passez à Excalidraw si vos diagrammes naissent d’une conversation et si la rapidité compte plus que le fini.\n\nPassez à Mermaid Live Editor si vos diagrammes appartiennent à des documents ou au code et changent souvent.\n\nPassez à drawDB si vous concevez surtout des bases de données.\n\nChoisissez draw.io pour des diagrammes formels construits à partir de modèles.\n\n**Restez avec Lucidchart si votre équipe partage une bibliothèque de diagrammes formels**, a besoin de ses icônes cloud et métier, ou échange des fichiers Visio. L’exportation Visio requiert un plan payant.\n\nConservez les originaux si vous ne pouvez pas vous permettre de les reconstruire."
     },
     "cmp:lucidchart:method": {
       "h": "d1eb98808e65",
@@ -913,8 +913,8 @@
       "t": "Puis-je ouvrir mes fichiers Lucidchart dans une application gratuite ?"
     },
     "cmp:lucidchart:qa[2][1]": {
-      "h": "ffb3574235d9",
-      "t": "**draw.io peut importer des fichiers JSON Lucidchart, mais il peut être difficile de les obtenir.** Son équipe recommande de copier et coller le schéma avec des raccourcis clavier. Vérifiez ensuite les connecteurs. Lucid indique qu’un assistant IA connecté à Lucidchart peut convertir un schéma en texte Mermaid, que vous pouvez coller dans Mermaid Live Editor ou Excalidraw. Nous n’avons pas testé le copier-coller dans draw.io ni la conversion de schémas en Mermaid. Sinon, enregistrez vos schémas terminés au format PDF ou SVG et redessinez ceux que vous modifiez encore. Lucidchart exporte le SQL sans les relations et drawDB lit le SQL, mais nous n’avons pas vérifié le transfert."
+      "h": "6b64e05a4eb9",
+      "t": "**draw.io peut importer le JSON de Lucidchart, mais ce fichier peut être difficile à obtenir.** Ses créateurs recommandent de copier et coller le diagramme avec des raccourcis clavier. Lucid indique qu’un assistant IA connecté à Lucidchart peut transformer un diagramme en texte Mermaid, que vous pourriez coller dans Mermaid Live Editor ou Excalidraw. Nous n’avons pas testé la copie dans draw.io ni la conversion de diagrammes en Mermaid. Sinon, enregistrez les diagrammes terminés en PDF ou SVG et redessinez ceux que vous modifiez encore. Lucidchart exporte du SQL sans les relations et drawDB lit le SQL, mais nous n’avons pas vérifié le transfert."
     },
     "cmp:lucidchart:qa[2][2]": {
       "h": "22a19c726843",

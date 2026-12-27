@@ -583,7 +583,9 @@ it("counts ONLYOFFICE PDFs against Pro originals with Reader returns", () => {
   expect(fileGrade("acrobat", "ONLYOFFICE Document Editor")).toMatchObject({
     passed: 21,
     total: 23,
-    detail: expect.stringContaining("reopened the saved copies in Reader only"),
+    detail: expect.stringContaining(
+      "checked in Acrobat Reader rather than Pro",
+    ),
   });
 });
 
@@ -1389,6 +1391,33 @@ it("shows Compatibility when only the original has a grade in it", () => {
   expect(tested.note ?? "").not.toContain("Only Figma");
 });
 
+it("dates Arc’s historical A without giving it an Overall grade or a rank", () => {
+  const guide = alternatives.find((item) => item.slug === "arc");
+  assert.isDefined(guide);
+  const arc = originalGrades(
+    "Arc",
+    "Arc",
+    "/arc.svg",
+    guideScores(guide).originalScores,
+    "reports",
+  );
+  const view = render(<GradeTable products={[arc]} />);
+  const cell = view
+    .getByText("12/2025–11/2026 · No longer available")
+    .closest("td");
+  expect(cell?.textContent).toContain("A");
+  expect(gradesMarkdown(arc, [true, true, true, true, true, true])).toContain(
+    "- Development · A · 100/100. Arc had a release every month from December 2025 to November 2026. It shut down on December 22, 2026.",
+  );
+  expect(arc.overall).toBeNull();
+  expect(overallLine(arc)).toBe("- Overall · No longer available");
+  expect(
+    rankApps(benchmarkRows().map(guideScore)).ranked.some(
+      (row) => row.app === "Arc",
+    ),
+  ).toBe(false);
+});
+
 it("doesn’t wait for grades of a product that’s no longer available", () => {
   const arc = originalValues({
     name: "Arc",
@@ -1530,7 +1559,7 @@ it("names the sole source under the table and beside the grade in Markdown", () 
   ).not.toContain(feedbackSource);
 });
 
-it("keeps the opening-only label with the sample in the table and text edition", () => {
+it("folds opening-only counts into the notes and keeps them accessible in the table and text edition", () => {
   const compatibility = fileGrade("sample", "One", {
     sample: {
       openingOnly: true,
@@ -1557,8 +1586,12 @@ it("keeps the opening-only label with the sample in the table and text edition",
   expect(gradesMarkdown(product, Array(6).fill(true))).toContain(
     "- Compatibility · B · 80/100 · " + sample,
   );
-  const label = render(<GradeTable products={[product]} />).getByText(sample);
-  expect(label.closest(".sr-only, [hidden]")).toBeNull();
+  const view = render(<GradeTable products={[product]} />);
+  const label = view.getByText(sample);
+  expect(label.closest(".sr-only")).not.toBeNull();
+  expect(
+    view.container.querySelector("details:not([open])")?.textContent,
+  ).toContain("One · " + sample);
   expect(label.closest("td")?.textContent).toContain("80");
 });
 
@@ -1642,10 +1675,9 @@ it("grades an original from at least 10 results and shows its evidence once", ()
     "reports",
   );
   expect(product.cells.at(1)?.standard).toBeUndefined();
-  // oracle-change: Adobe Audition now has its December 26 speed grade, so Performance is no longer missing from its Overall coverage line.
+  // oracle-change: Audition’s four active months complete its coverage and bring Overall to B.
   expect(gradesMarkdown(product, [true, false, true])).toEqual([
-    // oracle-change: The line says how much we’ve tested without naming Performance as missing.
-    expect.stringMatching(/^- Overall · A · [\d.]+\/100 · \d+% tested$/),
+    "- Overall · B · 89.9/100",
     "- Compatibility · A · 100/100 · 20 of 20 files",
   ]);
   const panel = gradePanels({
@@ -1910,6 +1942,8 @@ it("counts AutoCAD’s and CADCraft’s speed in their Overall, with no note abo
 
 it("pins every generated separate-tests note across comparisons and reviews and counts 3+ tests", () => {
   const expectedBySlug: Record<string, string> = {
+    "after-effects":
+      "Speed grades here come from two separate tests, so they can’t all be compared with each other. HyperFrames was tested on Linux, Adobe After Effects and EffectCraft on a Mac. EffectCraft ran in both, and its grade comes from the Mac.",
     // oracle-change: Only the separate 2,400-page test grades GenOffice Docs.
     word: "The table uses the illustrated Word test. We graded GenOffice Docs separately against LibreOffice Writer on a 2,400-page document. Writer keeps its Word test grade here.",
     // oracle-change: The separate PDF jobs have their own grades outside the Acrobat table.
@@ -1927,8 +1961,7 @@ it("pins every generated separate-tests note across comparisons and reviews and 
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. Scribus was tested on Linux, Adobe InDesign and DesignCraft on a Mac. DesignCraft ran in both, and its grade comes from the Mac.",
     autocad:
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. LibreCAD and QCAD Community were tested on Linux, AutoCAD and CADCraft on a Mac. CADCraft ran in both, and its grade comes from the Mac.",
-    lucidchart:
-      "Speed grades here come from two separate tests, so they can’t all be compared with each other. Graphviz Online and Mermaid Live Editor were timed separately from draw.io.",
+    // oracle-change: Lucidchart has no note. Graphviz Online and Mermaid Live Editor show their grades only under Performance.
     warp: "Speed grades here come from two separate tests, so they can’t all be compared with each other. Warp appears in both tests; its grade comes from the one with Ghostty.",
     "google-chrome":
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. Firefox was tested on Linux, Google Chrome, Brave and Zen on a Mac. Brave and Zen ran in both, and their grades come from the Mac.",
@@ -1966,7 +1999,9 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     );
     const table = view.container.querySelector("table");
     assert(table && noticeEl);
-    expect(noticeEl.closest("details")).toBeNull();
+    expect(
+      noticeEl.closest("details")?.querySelector("summary")?.textContent,
+    ).toContain("About these grades");
   }
   expect(actualBySlug).toEqual(expectedBySlug);
 
@@ -1978,6 +2013,8 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     }
   }
   expect(actualReviews).toEqual({
+    hyperframes:
+      "HyperFrames and Adobe After Effects were timed in separate tests, so their speed grades can’t be compared directly.",
     // oracle-change: StackEdit was timed against Zettlr separately from Typora.
     stackedit:
       "StackEdit and Typora were timed in separate tests, so their speed grades can’t be compared directly.",

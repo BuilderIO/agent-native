@@ -29,8 +29,8 @@
       "t": "Al conectar tu cuenta de Google, la app obtiene acceso a tu calendario. Si pertenece a tu empresa o centro educativo, consúltalo antes, porque pueden bloquear apps externas y tener normas sobre quién puede ver tus reuniones."
     },
     "rev:calendar:snag": {
-      "h": "a066593aaf8e",
-      "t": "Si tu semana incluye reuniones recurrentes, ten Google Calendar a mano. Agent-Native Calendar **rechaza los archivos de calendario con eventos repetidos** y te remite a Google Calendar en su lugar."
+      "h": "2afbed936cda",
+      "t": "Si tu semana incluye reuniones recurrentes, ten a mano Google Calendar. Agent-Native Calendar **rechazó los cuatro archivos de eventos recurrentes que probamos** y nos remitió a Google Calendar en su lugar."
     },
     "rev:calendar:comparison": {
       "h": "5697d03daef4",
@@ -69,8 +69,8 @@
       "t": "**La aplicación de Google sigue funcionando junto a esta.** Mantenla en tu teléfono, con las notificaciones activadas, para recibir avisos."
     },
     "rev:calendar:v.bad[0]": {
-      "h": "09ff9c869025",
-      "t": "**Es una versión alfa gratuita.** Pruébela con eventos que no le importe perder."
+      "h": "9cf2a613430c",
+      "t": "**Es una versión alpha gratuita.** La sincronización bidireccional con Google y las páginas de reserva no se han probado en vivo aquí."
     },
     "rev:calendar:v.bad[1]": {
       "h": "fff168e57b37",
@@ -297,8 +297,8 @@
       "t": "Sin puntuación"
     },
     "gr:reviews/calendar:Google Calendar:Development.s": {
-      "h": "61e760518cfc",
-      "t": "Los anuncios de Google no nos indican qué actualizaciones llegaron a Calendar en la web en cada uno de los meses que comprobamos."
+      "h": "293c25568143",
+      "t": "Confirmamos actualizaciones de Google Calendar en la web en siete meses. Los anuncios de Google no nos indican cuándo terminó cada despliegue."
     },
     "gr:reviews/calendar:Google Calendar:Development.st": {
       "h": "5f1009f86533",
@@ -357,8 +357,8 @@
       "t": "0 de 4 archivos de muestra"
     },
     "rev:calendar:compat.table.row[3].c[1]": {
-      "h": "962b3f9e3e5d",
-      "t": "Agent-Native Calendar **rechaza los archivos con eventos repetidos** y te remite a importarlos en Google Calendar en su lugar."
+      "h": "4a2746f4154e",
+      "t": "Agent-Native Calendar **rechazó los cuatro archivos de eventos recurrentes que probamos** y nos remitió a importarlos en Google Calendar en su lugar."
     },
     "rev:calendar:story:shortcuts-and-booking-links.heading": {
       "h": "f68ee15ec914",

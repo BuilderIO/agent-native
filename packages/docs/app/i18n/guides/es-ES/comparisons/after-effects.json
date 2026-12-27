@@ -81,8 +81,8 @@
       "t": "¿Puede DaVinci Resolve sustituir a After Effects?"
     },
     "alt:after-effects:orig.rev.qa[0].a": {
-      "h": "623d1b25a989",
-      "t": "**Depende de cuánto uses los efectos.** Una persona que ha probado muchos programas de la competencia cree que Resolve podría sustituir a Premiere, pero todavía no ha encontrado un sustituto para After Effects.\n\nPrueba a recrear uno de tus planos habituales antes de cancelar."
+      "h": "1ca99929217f",
+      "t": "**Depende de cuánto dependas de los efectos.** Una persona que ha revisado un montón de alternativas cree que Resolve podría sustituir a Premiere, pero aún no ha encontrado un sustituto para After Effects."
     },
     "alt:after-effects:orig.rev.qa[0].sources[0]": {
       "h": "5eb1ff08c44d",
@@ -105,8 +105,8 @@
       "t": "EffectCraft es una aplicación gratuita y de código abierto para títulos, gráficos animados y efectos visuales. **Las capas, los fotogramas clave y el Editor de gráficos te resultarán familiares** si conoces After Effects."
     },
     "alt:after-effects:app:effectcraft.unique": {
-      "h": "234867f40e85",
-      "t": "**EffectCraft es la única de las dos aplicaciones gratuitas que abre proyectos de After Effects.** Úsala para revisar un proyecto antiguo, no para terminarlo. Al volver a vincular los clips que faltaban y guardar, se perdió metraje, así que primero renderiza los planos terminados en After Effects."
+      "h": "f3281887a0bb",
+      "t": "**EffectCraft es la única de las dos aplicaciones gratuitas que abre proyectos de After Effects.** Volver a enlazar clips perdidos y guardar eliminó capas de vídeo o dejó barras de color en nuestros proyectos, por eso los planos terminados aún tienen que renderizarse en After Effects."
     },
     "alt:after-effects:app:effectcraft.good": {
       "h": "2c7670166edd",
@@ -117,16 +117,12 @@
       "t": "**Quienes crean EffectCraft la consideran una versión alfa y aún no la recomiendan para trabajos remunerados para clientes.** No puede ejecutar plugins de After Effects ni cargar ajustes preestablecidos .ffx, así que tendrás que reconstruir los estilos creados con un plugin de pago o un paquete de ajustes preestablecidos. Los renderizados largos también necesitan mucha memoria."
     },
     "alt:after-effects:app:effectcraft.slides[0].alt": {
-      "h": "1a49896fd5d2",
-      "t": "EffectCraft con su propio título de introducción. Al arrastrar el cabezal de reproducción hacia delante aparecen las letras, los círculos y el eslogan; al arrastrarlo hacia atrás, se ve que siguen apareciendo."
-    },
-    "alt:after-effects:app:effectcraft.slides[0].clip.alt": {
-      "h": "1a49896fd5d2",
-      "t": "EffectCraft con su propio título de introducción. Al arrastrar el cabezal de reproducción hacia delante aparecen las letras, los círculos y el eslogan; al arrastrarlo hacia atrás, se ve que siguen apareciendo."
-    },
-    "alt:after-effects:app:effectcraft.slides[1].alt": {
       "h": "93de3a771f7d",
       "t": "EffectCraft muestra la animación Signal Sweep con el gráfico de velocidad y los controles de velocidad abiertos debajo de la línea de tiempo"
+    },
+    "alt:after-effects:app:effectcraft.slides[1].alt": {
+      "h": "1a49896fd5d2",
+      "t": "EffectCraft con su propio título de introducción. Al arrastrar el cabezal de reproducción hacia delante aparecen las letras, los círculos y el eslogan; al arrastrarlo hacia atrás, se ve que siguen apareciendo."
     },
     "alt:after-effects:app:effectcraft.slides[2].alt": {
       "h": "95daf58e058b",
@@ -157,8 +153,8 @@
       "t": "**La exportación a MP4 puede fallar.** La exportación a MP4 en H.264 falló cada vez que lo intentamos en la edición que instala Get; ProRes funcionó, aunque tendrás que convertir ese archivo grande antes de publicarlo en línea."
     },
     "alt:after-effects:app:effectcraft.rev.bad[1]": {
-      "h": "7b0cf5018f39",
-      "t": "**Los renders largos necesitan mucha memoria.** Sin tarjeta gráfica, una película de un minuto usó unos 8 GB, así que exporta por partes cortas en un ordenador con poca memoria."
+      "h": "8db4fe722e51",
+      "t": "**Los renderizados largos necesitan mucha memoria.** Sin una tarjeta gráfica, una película de un minuto usó unos 8 GB en su pico, dejando poco espacio para otras aplicaciones en un ordenador de 8 GB."
     },
     "alt:after-effects:app:effectcraft.rev.bad[2]": {
       "h": "f66ebd5fd17d",
@@ -289,8 +285,8 @@
       "t": "¿Puedo editar un vídeo entero en HyperFrames?"
     },
     "alt:after-effects:app:hyperframes.rev.qa[0].a": {
-      "h": "87a58cf25ff6",
-      "t": "**Sí, pero prueba primero con tus propios vídeos.** Una persona terminó un vídeo entero en HyperFrames, pero le pareció desesperadamente lenta la línea de tiempo en Linux."
+      "h": "3e21c820ef33",
+      "t": "**Sí, aunque editar la línea de tiempo puede parecer lento.** Una persona terminó un vídeo completo en HyperFrames pero encontró la línea de tiempo dolorosamente lenta en Linux."
     },
     "alt:after-effects:app:hyperframes.rev.qa[0].sources[0]": {
       "h": "98985d8348fd",
@@ -325,8 +321,8 @@
       "t": "Qué lee EffectCraft de un proyecto de After Effects"
     },
     "alt:after-effects:compat.table.takeaway": {
-      "h": "bc8d724f1c28",
-      "t": "Renderiza las tomas terminadas en After Effects antes de trasladar un proyecto sin terminar."
+      "h": "c619a5fe37ba",
+      "t": "Ninguna aplicación gratuita traslada los proyectos de vídeo terminados con limpieza; renderiza primero los planos terminados en After Effects."
     },
     "alt:after-effects:compat.table.caption": {
       "h": "1da021f2ba39",
@@ -345,8 +341,8 @@
       "t": "13 de 16 coincidieron al abrirse"
     },
     "alt:after-effects:compat.table.row[0].c[1]": {
-      "h": "b4c8d5bd74b7",
-      "t": "Los proyectos se abren, aunque algunos difieren del original y los clips de vídeo hay que volver a enlazarlos. Guardar tras volver a enlazarlos **eliminó capas de vídeo o dejó que After Effects mostrara barras de color en nuestros proyectos**; poner los clips en la misma carpeta que el proyecto puede recuperar el vídeo."
+      "h": "9009208bc20a",
+      "t": "Los proyectos se abren, aunque algunos difieren y los clips de vídeo necesitan volver a enlazarse; guardar después de volver a enlazar **eliminó capas de vídeo o dejó que After Effects mostrara barras de color en nuestros proyectos**. Cuando After Effects mostró barras de color, poner los clips en la misma carpeta que el proyecto devolvió el vídeo en el único proyecto que probamos."
     },
     "alt:after-effects:compat.table.row[1].c[0]": {
       "h": "d6b2879e9da5",
@@ -377,8 +373,8 @@
       "t": "Un gráfico de las horas de luz en After Effects, con el Editor de gráficos abierto debajo"
     },
     "cmp:after-effects:takeaway": {
-      "h": "329c967ecda0",
-      "t": "**Elige EffectCraft para títulos, rótulos inferiores y gráficos por capas** en tu propio canal si estás cansado de pagar cada mes. Empieza algo nuevo y deja donde está el proyecto que tiene fecha de entrega.\n\n**Elige HyperFrames si haces el mismo vídeo una y otra vez** con palabras o números nuevos, o si ya trabajas con un agente de programación.\n\n**Quédate con After Effects si los clientes te envían archivos .aep, tu estilo depende de complementos de pago** o una entrega tardía cuesta más que la suscripción. Ninguna de las dos apps gratuitas ejecuta complementos de After Effects ni es de fiar para terminar un proyecto de un cliente."
+      "h": "6e709bf75258",
+      "t": "**Elige EffectCraft para títulos, rótulos inferiores y gráficos por capas** en tu propio canal, si estás cansado de pagar cada mes. Sus creadores aún lo llaman alfa y todavía no lo recomiendan para trabajos con plazos.\n\n**Elige HyperFrames si haces el mismo vídeo una y otra vez** con palabras o números nuevos, o si ya trabajas con un agente de programación.\n\n**Quédate con After Effects si los clientes te envían archivos .aep, si tu aspecto depende de complementos de pago**, o si una entrega tardía cuesta más que la suscripción. Ninguna aplicación gratuita ejecuta complementos de After Effects ni puede terminar con confianza el proyecto de un cliente."
     },
     "cmp:after-effects:method": {
       "h": "0dce4f63ba16",
@@ -433,8 +429,8 @@
       "t": "En HyperFrames está desactivado hasta que lo activas."
     },
     "cmp:after-effects:row:open-aep.note": {
-      "h": "fac0ad69e312",
-      "t": "EffectCraft los abre e indica primero qué elementos no admite, pero comprueba el resultado antes de guardar. HyperFrames no puede abrirlos, así que renderiza las partes que necesitas o reconstruye la animación."
+      "h": "fe87d52e1319",
+      "t": "EffectCraft los abre y enumera lo que no admite, aunque algunos difirieron al abrirlos y volver a enlazar el vídeo rompió los 20 proyectos que guardamos. HyperFrames no puede abrir archivos .aep, así que renderiza los planos terminados o reconstruye la animación."
     },
     "cmp:after-effects:row:plug-ins.note": {
       "h": "5ef2ca8f2b1f",
@@ -501,8 +497,8 @@
       "t": "¿Cuánto cuesta After Effects?"
     },
     "cmp:after-effects:qa[0][1]": {
-      "h": "b7b6fd880583",
-      "t": "**Se incluye con una suscripción a Adobe y no tiene un precio de compra única.** Adobe cambia sus planes y ofertas a menudo, así que consulta su página antes de decidirte. EffectCraft y HyperFrames son gratis."
+      "h": "09d138521ae0",
+      "t": "**Viene con una suscripción a Adobe y no hay precio único.** Adobe cambia sus planes y ofertas a menudo, mientras que EffectCraft y HyperFrames son gratuitos."
     },
     "cmp:after-effects:qa[0][2]": {
       "h": "b1dc79ebdd44",
@@ -513,8 +509,8 @@
       "t": "¿Puedo enviar un proyecto de EffectCraft a alguien que use After Effects?"
     },
     "cmp:after-effects:qa[1][1]": {
-      "h": "7a97e8ae4ccf",
-      "t": "**Puedes guardar un archivo .aep, pero compruébalo en After Effects antes de enviarlo.** Cuando volvimos a elegir los clips que faltaban, se perdieron capas o aparecieron barras de color donde debía estar el vídeo.\n\nSi solo vas a cambiar un título, deja los clips que faltan como están. Todos los proyectos que guardamos de esa forma conservaron sus vídeos."
+      "h": "44d21c38e7d1",
+      "t": "**No con seguridad si contiene vídeo.** Volver a conectar los clips perdidos y guardar eliminó capas de vídeo o dejó barras de color en los 20 proyectos que probamos al volver a After Effects.\n\nPara un cambio solo de título, dejar los clips perdidos en paz conservó los vídeos en los 20 proyectos."
     },
     "cmp:after-effects:qa[1][2]": {
       "h": "4626a8007a73",
@@ -537,8 +533,8 @@
       "t": "¿Cuál puede exportar un título con fondo transparente?"
     },
     "cmp:after-effects:qa[3][1]": {
-      "h": "82352d743c50",
-      "t": "**Los tres pueden hacerlo.** En EffectCraft, oculta las capas de fondo y exporta en ProRes 4444. Funcionó desde la línea de comandos en un Mac, pero no lo hemos probado en la edición que instalas con Get.\n\nEn HyperFrames, deja el fondo vacío y exporta un MOV para un editor de vídeo o un WebM para una página web.\n\nUsa esos formatos en lugar del MP4 H.264 estándar si necesitas transparencia."
+      "h": "0134a80d8473",
+      "t": "**Las tres pueden.** En EffectCraft, oculta las capas de fondo y exporta ProRes 4444; eso funcionó desde la línea de comandos en un Mac, aunque no lo hemos probado en la edición que Get instala.\n\nEn HyperFrames, deja el fondo vacío y exporta un MOV para un editor de vídeo o un WebM para una página web.\n\nUsa esos formatos en lugar del estándar H.264 MP4 si necesitas transparencia."
     },
     "cmp:after-effects:qa[3][2]": {
       "h": "33d427a3b2a4",
@@ -561,20 +557,12 @@
       "t": "¿Qué debería pedirle al cliente además del archivo .aep?"
     },
     "cmp:after-effects:qa[5][1]": {
-      "h": "6d33ca8f18b5",
-      "t": "**El metraje, las fuentes y un vídeo de referencia.** En After Effects, usa File > Dependencies > Collect Files para recopilar el proyecto y su metraje. Pide por separado los nombres de las fuentes y un vídeo para detectar si falta algún tipo de letra o se ha movido alguna capa."
+      "h": "ff1dee7b1ab5",
+      "t": "**El material, las fuentes y una película de referencia.** Usa File > Dependencies > Collect Files en After Effects para el proyecto y el material, y pide por separado los nombres de las fuentes y una película de referencia para detectar texto que falte o capas desplazadas."
     },
     "cmp:after-effects:qa[5][2]": {
       "h": "71ff76f06b0d",
       "t": "Guía de Adobe para recopilar archivos"
-    },
-    "gr:alternatives/after-effects:Adobe After Effects:Development.s": {
-      "h": "18116431e81a",
-      "t": "Confirmamos actualizaciones de After Effects en cinco meses: enero, abril, junio, septiembre y noviembre de 2026. No pudimos encontrar fechas de versión para los otros siete."
-    },
-    "gr:alternatives/after-effects:Adobe After Effects:Development.st": {
-      "h": "5f1009f86533",
-      "t": "Sin registro público"
     },
     "gr:alternatives/after-effects:HyperFrames:Compatibility.s": {
       "h": "812d8622d20c",
@@ -651,6 +639,38 @@
     "cmp:after-effects:trial.gn[EffectCraft]": {
       "h": "cbd5adbac5c6",
       "t": "Esta calificación de velocidad compara solo After Effects y EffectCraft. HyperFrames no estaba en esta prueba."
+    },
+    "alt:after-effects:app:effectcraft.slides[1].clip.alt": {
+      "h": "1a49896fd5d2",
+      "t": "EffectCraft con su propio título de introducción. Al arrastrar el cabezal de reproducción hacia delante aparecen las letras, los círculos y el eslogan; al arrastrarlo hacia atrás, se ve que siguen apareciendo."
+    },
+    "alt:after-effects:app:effectcraft.slides[0].caption": {
+      "h": "af17052bd769",
+      "t": "El gráfico de velocidad abierto bajo la línea de tiempo."
+    },
+    "cmp:after-effects:trial.gn[HyperFrames]": {
+      "h": "68a6b232ced3",
+      "t": "Cronometramos el renderizado frente a EffectCraft en Linux. After Effects no formó parte de esa prueba."
+    },
+    "cmp:after-effects:add[0].scope": {
+      "h": "8fec63f40577",
+      "t": "Mediana de tres rondas por tarea · Linux · 27 de diciembre de 2026"
+    },
+    "cmp:after-effects:add[0].summary": {
+      "h": "050b70189613",
+      "t": "En una prueba de renderizado independiente en Linux con una NVIDIA L4, EffectCraft terminó cada vídeo en 4.6 a 6.8 segundos. HyperFrames tardó de 8 a 9.6 segundos. Cada app usó su calidad predeterminada, así que los tamaños de archivo difirieron mucho. El vídeo con imágenes ocupó 9.2 MB en EffectCraft y 3.4 MB en HyperFrames."
+    },
+    "cmp:after-effects:add[0].method": {
+      "h": "e01628a632c6",
+      "t": "Creamos las mismas tres escenas silenciosas de diez segundos en cada app. Cronometramos cada renderizado desde que empezaba el proceso hasta la última escritura en el archivo H.264. Alternamos qué app se ejecutaba primero, empezando por EffectCraft. Los 18 vídeos contenían 250 fotogramas a 1920 × 1080 y 25 fotogramas por segundo. EffectCraft eligió el procesador para el texto y la tarjeta gráfica para los otros dos trabajos. Estas calificaciones cubren solo el renderizado. La calificación de EffectCraft frente a After Effects procede de la prueba independiente en Mac."
+    },
+    "cmp:after-effects:add[0].gn[HyperFrames]": {
+      "h": "e4088674f7ad",
+      "t": "Cronometramos solo el renderizado, frente a EffectCraft en Linux con una NVIDIA L4. Las apps usaron ajustes de calidad distintos."
+    },
+    "cmp:after-effects:add[0].gn[EffectCraft]": {
+      "h": "8f130b80446b",
+      "t": "Esta calificación de renderizado es independiente de la prueba en Mac frente a After Effects."
     }
   }
 }

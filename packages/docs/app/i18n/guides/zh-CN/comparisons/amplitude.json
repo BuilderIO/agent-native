@@ -141,8 +141,8 @@
       "t": "**菜单可能碍事。** 一位用户找不到合适的工具，最后让 Claude 通过 PostHog 的 MCP 连接来改东西。"
     },
     "alt:amplitude:app:posthog.rev.bad[1]": {
-      "h": "f70b00186a71",
-      "t": "**上限会让图表出现缺口。** PostHog 说，超过支出上限的数据会在短暂宽限期后被丢弃。设置前先看看你采集了多少。"
+      "h": "bb856af917c4",
+      "t": "**限额可能会在你的图表中留下空缺。** PostHog 表示，在短暂的宽限期后，它会丢弃超出你支出限额的数据。"
     },
     "alt:amplitude:app:posthog.rev.bad[2]": {
       "h": "d1e8bf8ba0c9",
@@ -473,8 +473,8 @@
       "t": "Amplitude 在录制访问和图表里展示错误。PostHog 有独立的错误追踪，每月免费 100,000 个错误。打开错误采集后，Umami 把错误归成可标记已解决或已忽略的问题。"
     },
     "cmp:amplitude:row:replay-masking.note": {
-      "h": "10875c984683",
-      "t": "录制表单之前，先单独检查文字和表单字段。Umami 默认遮蔽所有表单字段，严格级别连页面所有文字也遮蔽。"
+      "h": "ea627e1b00cc",
+      "t": "**Umami 默认遮蔽所有表单字段。** 其严格级别还会遮蔽页面上的全部文本。"
     },
     "cmp:amplitude:row:self-hosting.note": {
       "h": "003cc079578a",
@@ -605,8 +605,8 @@
       "t": "PostHog 和 Umami 能在录制里藏住私密信息吗？"
     },
     "cmp:amplitude:qa[5][1]": {
-      "h": "539d3d3fa944",
-      "t": "**能，两者都能藏文字和表单字段。** 打开录制前先检查这些设置。Amplitude 也有录制的隐私设置。"
+      "h": "459fd6df2366",
+      "t": "**可以，两者都能隐藏文本和表单字段。** Amplitude 也有录制的隐私设置。"
     },
     "cmp:amplitude:qa[5][2]": {
       "h": "accac8226051",

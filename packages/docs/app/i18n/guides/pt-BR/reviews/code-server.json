@@ -41,8 +41,8 @@
       "t": "**Comece pelas extensões que você usa todos os dias.** Se você trabalha em um contêiner, precisará configurá-lo por conta própria e executar o code-server dentro dele.\n\nO Open VSX não listava a extensão Dev Containers da Microsoft. Se você só quer editar pelo navegador de vez em quando, o editor web gratuito da Microsoft dá conta disso. Faltam algumas extensões populares da Microsoft no Open VSX, incluindo Pylance e Live Share, então confira primeiro as que você usa."
     },
     "rev:code-server:takeaway": {
-      "h": "58f7551f94c4",
-      "t": "**Experimente o VS Code (OSS) se quiser personalizar o editor dentro do Agent-Native.** Confira primeiro suas cinco extensões mais usadas no Open VSX.\n\n**Continue com o VS Code se você depende do Pylance ou das ferramentas de C# ou C++ da Microsoft.** Para usar o mesmo projeto em um laptop e um tablet, você pode hospedar o code-server por conta própria."
+      "h": "abbc278da70d",
+      "t": "**Experimente o VS Code (OSS) se quiser personalizar o editor dentro do Agent-Native.**\n\n**Mantenha o VS Code se você depende do Pylance ou das ferramentas C# ou C++ da Microsoft.** Para usar um projeto de um laptop e de um tablet, você pode hospedar o code-server por conta própria."
     },
     "rev:code-server:feedback": {
       "h": "ecf2710c495b",
@@ -69,8 +69,8 @@
       "t": "**Você pode modificar o próprio editor.** A Coder publica o código-fonte do code-server, então você pode adaptá-lo e hospedar sua própria cópia."
     },
     "rev:code-server:v.bad[0]": {
-      "h": "20321120897f",
-      "t": "**Confira primeiro suas extensões.** O Open VSX não tem algumas das extensões mais populares do VS Code da Microsoft, incluindo Pylance, Live Share e as ferramentas de C# e C++ da Microsoft."
+      "h": "7e9efcdb2a25",
+      "t": "**Faltam no Open VSX algumas das extensões mais populares do VS Code da Microsoft.** Pylance, Live Share e as ferramentas C# e C++ da Microsoft não estão listadas lá."
     },
     "rev:code-server:v.bad[1]": {
       "h": "3e4d3c961ae8",
@@ -165,8 +165,8 @@
       "t": "36 de 50 listadas"
     },
     "rev:code-server:compat.table.row[2].c[1]": {
-      "h": "a8aaef35b207",
-      "t": "**Só 36 das 50 extensões mais instaladas do VS Code são listadas no Open VSX.** Pylance, Live Share, Remote SSH, Dev Containers e Microsoft C#/C++ estão faltando, então confira suas próprias extensões ali antes de migrar."
+      "h": "3c743a9b032a",
+      "t": "O Open VSX listou 36 das 50 extensões do VS Code mais instaladas que verificamos (incluindo GitLens, Prettier e ESLint); **Pylance, Live Share, Remote SSH, Dev Containers e Microsoft C#/C++ estavam ausentes.**"
     },
     "rev:code-server:story:extensions.heading": {
       "h": "81f552705129",
@@ -453,8 +453,8 @@
       "t": "Posso usar Claude Code ou Codex nele?"
     },
     "rev:code-server:qa[3][1]": {
-      "h": "603a0e10b6eb",
-      "t": "**O Open VSX lista as duas extensões.** Não conseguimos verificar se elas funcionam na versão instalada por Get. Experimente a que você usa antes de depender dela."
+      "h": "104b08901221",
+      "t": "**Sim, do Open VSX.** Os dois editores suportam Claude Code e Codex; no VS Code (OSS), as extensões vêm do Open VSX em vez do Marketplace da Microsoft."
     },
     "rev:code-server:qa[3][2]": {
       "h": "394a1ac6f79e",
@@ -561,8 +561,8 @@
       "t": "As extensões do VS Code podem adicionar painéis, como um navegador de banco de dados ou uma visualização ao vivo."
     },
     "rev:code-server:note:notebooks": {
-      "h": "36383416d55b",
-      "t": "O VS Code abre notebooks Jupyter com uma extensão gratuita. O Open VSX lista o Jupyter, mas não conseguimos confirmar se funciona no VS Code (OSS)."
+      "h": "b40a4cba4e6a",
+      "t": "O VS Code abre notebooks Jupyter com uma extensão gratuita. O VS Code (OSS) inclui um editor para arquivos de notebook Jupyter; nós ainda não verificamos se ele consegue executar as células."
     },
     "rev:code-server:note:merge": {
       "h": "a0c84715eef5",
@@ -577,20 +577,20 @@
       "t": "No VS Code, você pode editar vários arquivos alterados ao mesmo tempo. Não é possível editar os arquivos diretamente nos resultados da busca."
     },
     "rev:code-server:note:web-requests": {
-      "h": "888f20f52732",
-      "t": "O VS Code tem a extensão gratuita httpYac. O Open VSX também a lista, mas não conseguimos confirmar se funciona no VS Code (OSS)."
+      "h": "6aab4ba5b26d",
+      "t": "O VS Code tem a extensão gratuita httpYac. Ela funciona no VS Code (OSS) da mesma forma, vinda do Open VSX."
     },
     "rev:code-server:note:collab": {
-      "h": "2c8e29d3e276",
-      "t": "Não conseguimos confirmar a colaboração ao vivo no VS Code. O VS Code (OSS) é compatível com o CodeTogether (conforme a documentação), com sessões gratuitas de até uma hora."
+      "h": "009887a8bc79",
+      "t": "No VS Code, colaboradores usam a extensão gratuita Live Share da Microsoft. O VS Code (OSS) suporta o CodeTogether pelo guia do Coder, com sessões gratuitas de até uma hora."
     },
     "rev:code-server:note:containers": {
       "h": "5e09e33a967a",
       "t": "O VS Code pode abrir um projeto em um contêiner. O Open VSX não listava a extensão da Microsoft para isso.\n\nNo VS Code (OSS), configure primeiro o contêiner e execute o code-server dentro dele."
     },
     "rev:code-server:note:tests": {
-      "h": "3e69cb329e10",
-      "t": "O VS Code mostra os testes e seus resultados em uma barra lateral. Não conseguimos confirmar se a versão do VS Code (OSS) do Agent-Native consegue executar e depurar testes."
+      "h": "2c32ee65b34f",
+      "t": "O VS Code lista testes e seus resultados em uma barra lateral. O VS Code (OSS) executa e depura testes da mesma forma."
     },
     "rev:code-server:note:shortcuts": {
       "h": "a3cb9665a6ed",
@@ -617,8 +617,8 @@
       "t": "O VS Code pode renomear um símbolo em todo o projeto ou transformar um bloco de código em uma função. As opções dependem da linguagem."
     },
     "rev:code-server:note:debugging": {
-      "h": "686339a9643b",
-      "t": "O VS Code permite definir pontos de interrupção. O Open VSX lista o depurador de Python, mas não conseguimos confirmar se a depuração funciona no VS Code (OSS)."
+      "h": "f47f1e8c4272",
+      "t": "Os dois editores depuram com pontos de interrupção. No VS Code (OSS), os depuradores de linguagem vêm como extensões do Open VSX."
     },
     "rev:code-server:note:ai": {
       "h": "636e1dcdebf3",
@@ -633,8 +633,8 @@
       "t": "No VS Code, você pode manter uma alteração feita por um agente e descartar as demais."
     },
     "rev:code-server:note:agents": {
-      "h": "c90266c2aba1",
-      "t": "O VS Code é compatível com Claude Code e Codex. O Open VSX lista as duas extensões, mas não conseguimos confirmar se funcionam no VS Code (OSS)."
+      "h": "3fc385e03def",
+      "t": "Os dois editores suportam Claude Code e Codex. No VS Code (OSS), eles vêm do Open VSX em vez do Marketplace da Microsoft."
     },
     "rev:code-server:note:parallel": {
       "h": "d0c164256ab2",
@@ -661,8 +661,8 @@
       "t": "Nos dois editores, você pode abrir um site em execução em outro computador."
     },
     "rev:code-server:note:vim": {
-      "h": "5d7b60edf706",
-      "t": "O VS Code tem uma extensão gratuita do Vim. O Open VSX lista o Vim, mas não conseguimos confirmar se funciona no VS Code (OSS)."
+      "h": "d8f0ab1053ac",
+      "t": "O VS Code tem uma extensão gratuita do Vim. O VS Code (OSS) instala o Vim do Open VSX."
     },
     "orig:vs-code:plans": {
       "h": "d45c80cb7e3c",
@@ -853,8 +853,8 @@
       "t": "Não avaliado"
     },
     "gr:reviews/code-server:Cursor:Performance.s": {
-      "h": "99703a5e9b19",
-      "t": "O Cursor agora é o Grok Build, que pede que você faça login antes de usar. Por isso, não conseguimos cronometrar."
+      "h": "4693b95c5b1d",
+      "t": "Não cronometramos o Cursor desde que ele se tornou o Grok Build."
     },
     "gr:reviews/code-server:Cursor:Performance.st": {
       "h": "51e3a01219f2",

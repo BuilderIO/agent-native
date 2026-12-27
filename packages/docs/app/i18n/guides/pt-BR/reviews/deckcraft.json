@@ -29,20 +29,20 @@
       "t": "Se você tiver dez minutos em vez de vinte, oculte os slides que pode pular. Eles continuarão no deck para a palestra mais longa."
     },
     "rev:deckcraft:snag": {
-      "h": "994278ce693d",
-      "t": "Confira o layout no computador que você vai usar para apresentar. Alguns slides ficaram diferentes aqui, embora as edições tenham sido mantidas no PowerPoint."
+      "h": "89cf60aa50c8",
+      "t": "**Alguns slides pareceram diferentes no computador de apresentação, mesmo que as edições tenham voltado para o PowerPoint.**"
     },
     "rev:deckcraft:comparison": {
       "h": "5697d03daef4",
       "t": "Recursos"
     },
     "rev:deckcraft:tradeoff": {
-      "h": "d136f5ac6c2d",
-      "t": "**Ensaie os slides que aparecem aos poucos, uma etapa de cada vez.** O DeckCraft é compatível com apenas algumas animações do PowerPoint.\n\nO DeckCraft lista um servidor MCP que permite que um agente de programação edite slides. Para usar macros do PowerPoint, você ainda vai precisar do PowerPoint, pois o DeckCraft não abre arquivos .pptm."
+      "h": "c2a1af7cec2b",
+      "t": "**O DeckCraft suporta apenas algumas animações do PowerPoint.** Slides que avançam etapa por etapa podem perder etapas.\n\nO DeckCraft lista um servidor MCP que permite que um agente de codificação edite slides. Para macros do PowerPoint, você ainda precisará do PowerPoint porque o DeckCraft não consegue abrir arquivos .pptm."
     },
     "rev:deckcraft:takeaway": {
-      "h": "36beaf61a365",
-      "t": "O DeckCraft serve para palestras que você escreve sozinho se puder ensaiar no computador de apresentação. Para uma fonte corporativa, use o app para Mac com a fonte instalada.\n\n**Mantenha o PowerPoint para vídeo, animações complexas ou gráficos que um colega precise atualizar.** Um ensaio pode revelar um vídeo quebrado, mas um gráfico pode parecer correto depois de perder seus dados."
+      "h": "ecb440232039",
+      "t": "O DeckCraft serve para palestras que você escreve por conta própria. Para uma fonte corporativa, use o app para Mac com a fonte instalada.\n\n**Mantenha o PowerPoint para vídeo, animações complexas ou gráficos que um colega precisa atualizar.** Um gráfico pode parecer certo depois de perder seus dados."
     },
     "rev:deckcraft:feedback": {
       "h": "615e661943df",
@@ -73,12 +73,12 @@
       "t": "**As fontes da empresa podem mudar.** A versão que você instala aqui não pode usar as fontes do seu computador. O DeckCraft para Mac pode."
     },
     "rev:deckcraft:v.bad[1]": {
-      "h": "cdfb3c8c5c5d",
-      "t": "**Guardem uma cópia dos gráficos com dados incorporados.** Os próprios testes do DeckCraft mostram que editar um gráfico pode remover a pasta de trabalho do Excel."
+      "h": "03d9d9b64fe4",
+      "t": "**Editar um gráfico com dados incorporados pode remover sua pasta de trabalho do Excel.** Os próprios testes do DeckCraft encontraram os dados incorporados desaparecidos depois de editar um gráfico."
     },
     "rev:deckcraft:v.bad[2]": {
-      "h": "852166af73e8",
-      "t": "**Ensaiem com a tela de apresentação conectada.** Há relatos de falhas, vídeos que não tocaram e anotações do apresentador exibidas na tela da audiência."
+      "h": "951d4365636e",
+      "t": "**Foram relatados travamentos, vídeos que não reproduzem e notas do apresentador na tela do público.**"
     },
     "rev:deckcraft:v.bad[3]": {
       "h": "252e6cb76583",
@@ -137,8 +137,8 @@
       "t": "O que você traz"
     },
     "rev:deckcraft:compat.table.takeaway": {
-      "h": "c89931274b3b",
-      "t": "Mantenha o original até que seu colega confirme que ainda consegue editar os dados do gráfico."
+      "h": "195ac04782c2",
+      "t": "**Editar um gráfico pode remover sua pasta de trabalho vinculada do Excel.**"
     },
     "rev:deckcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -153,8 +153,8 @@
       "t": "12 de 19 pareceram corretos nos dois apps"
     },
     "rev:deckcraft:compat.table.row[0].c[1]": {
-      "h": "21dafe30a82f",
-      "t": "Todos os arquivos mantiveram sua edição, e 18 de 19 voltaram com aparência correta no PowerPoint. Alguns slides podem ficar diferentes no próprio DeckCraft, então confira os dois antes de enviar."
+      "h": "8f0ffaa2ecb7",
+      "t": "Todos os 19 decks mantiveram nossa edição, e 18 pareceram certos de volta no PowerPoint. Sete de 19 pareceram diferentes no próprio editor web do DeckCraft."
     },
     "rev:deckcraft:compat.table.row[1].c[0]": {
       "h": "c0a3d0212a5c",
@@ -177,8 +177,8 @@
       "t": "Posso confiar no DeckCraft para uma apresentação ao vivo?"
     },
     "rev:deckcraft:story:presenting-with-deckcraft.body": {
-      "h": "1cbb2267113c",
-      "t": "**Ensaie as mudanças de slide no computador em que você apresentará.** Os dois apps colocam os efeitos entre slides na guia Transitions, mas alguns efeitos parecem diferentes no DeckCraft.\n\nO DeckCraft abre as notas do apresentador em uma janela separada. Mantenha-a na sua própria tela e verifique a tela do público, porque um apresentador viu as notas lá também.\n\nO DeckCraft lista 64 efeitos de animação e não suporta vídeo WMV. Usuários relataram uma falha em um MacBook Pro com Touch Bar e um vídeo que não iniciaria no Linux."
+      "h": "a956153d9d23",
+      "t": "**Efeitos podem parecer diferentes no DeckCraft, e notas do apresentador podem alcançar a tela do público.** Os dois apps colocam efeitos entre slides na aba Transições, mas alguns efeitos parecem diferentes no DeckCraft.\n\nO DeckCraft abre notas do apresentador em uma janela separada. Mantenha-a na sua própria tela, porque um apresentador viu as notas também na tela do público.\n\nO DeckCraft lista 64 efeitos de animação e não suporta vídeo WMV. Usuários relataram um travamento em um MacBook Pro com Touch Bar e um vídeo que não iniciava no Linux."
     },
     "rev:deckcraft:story:presenting-with-deckcraft.img[0].alt": {
       "h": "3b351f54d371",
@@ -381,8 +381,8 @@
       "t": "GitHub, 2026"
     },
     "rev:deckcraft:note:editable-pptx-files": {
-      "h": "fde81b151fe7",
-      "t": "O DeckCraft abre e salva arquivos PPTX. Trabalhe em uma cópia se precisar enviar as alterações de volta."
+      "h": "943ecd89c86e",
+      "t": "O DeckCraft abre e salva arquivos PPTX, mas edições podem perder dados incorporados de gráficos e algumas animações."
     },
     "rev:deckcraft:note:live-editing": {
       "h": "8bea2a5a4be1",
@@ -417,12 +417,12 @@
       "t": "Deixe um comentário em um slide no DeckCraft."
     },
     "rev:deckcraft:note:slide-transitions": {
-      "h": "e0c18ba317c2",
-      "t": "Alguns efeitos ficam diferentes no DeckCraft. Ensaie os que forem importantes."
+      "h": "66b2b0c29ef1",
+      "t": "Alguns efeitos ficam diferentes no DeckCraft."
     },
     "rev:deckcraft:note:font-replacement": {
-      "h": "27370831538c",
-      "t": "O DeckCraft altera uma fonte por vez. Confiram os rótulos pequenos após cada alteração."
+      "h": "f419f559bfe9",
+      "t": "O DeckCraft muda uma fonte de cada vez, então rótulos pequenos precisam de uma alteração separada."
     },
     "orig:powerpoint:plans": {
       "h": "5a9830b3be3d",

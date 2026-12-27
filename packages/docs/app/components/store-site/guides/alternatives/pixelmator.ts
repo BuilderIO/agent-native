@@ -95,7 +95,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
         },
         {
           q: "Can Pixelmator Pro open a layered Photoshop file?",
-          a: "**Yes, the layers stayed separate in our seven-layer poster.** In the subscription app we could select the title, mask and Curves adjustment individually.\n\nWe didn’t edit the poster or send it back to Photoshop.",
+          a: "**Yes, the text, mask and Curves adjustment stayed separate.** We opened one seven-layer poster in the subscription app without editing it or sending it back to Photoshop.",
           sources: [
             [
               "Our poster in Pixelmator Pro",
@@ -113,7 +113,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
       unique:
         "Compositor is **the closest of the two to a simple Mac app**. The options above the canvas change with the tool, so there are few panels to hunt through.",
       good: "Compositor projects keep text and images editable alongside masks and color adjustments. You also get background removal, Warp and RAW controls.",
-      bad: "**You need an Apple silicon Mac with macOS 26 or later.** There are no templates or pen tool for logos, and PSD export turns text into pixels and drops adjustment layers.\n\nCheck imported colors and lettering. Our nebula turned yellow and a word lost its last letter until we widened the text box.",
+      bad: "**You need an Apple silicon Mac with macOS 26 or later.** There are no templates or pen tool for logos, and PSD export turns text into pixels and drops adjustment layers.\n\n**Imports can change colors and clip letters.** Our nebula turned yellow and a word lost its last letter until we widened the text box.",
       slides: [
         {
           src: "/store-preview/samples/lake-compositor.webp",
@@ -134,7 +134,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**It needs a recent Mac.** Compositor runs only on Apple silicon with macOS 26 or later.",
-          "**Check imported colors and lettering.** Our nebula turned yellow, and a word lost its last letter until we widened the text box.",
+          "**Imports can change colors and clip letters.** Our nebula turned yellow, and a word lost its last letter until we widened the text box.",
           "**Logo work is limited.** Compositor offers rectangles, ellipses and lines, but we couldn’t confirm a pen tool for custom shapes.",
         ],
         quotes: [
@@ -201,7 +201,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
       unique:
         "In **PhotoCraft’s Mac app**, we changed the city name on a poster and saved a PSD. The text was still editable in Photoshop.",
       good: "PhotoCraft can edit in CMYK for print and run recorded steps over a folder of images. It also has a pen tool for logos and **runs on older Intel Macs**.",
-      bad: "**Save often and keep copies because PhotoCraft is in early alpha.** Cutouts needed cleanup on the Mac, and there’s no AI enlargement tool.",
+      bad: "**Users report crashes in PhotoCraft, which is still in early alpha.** Cutouts needed cleanup on the Mac, and there’s no AI enlargement tool.",
       slides: [
         clipSlide(photocraftBrightness),
         {
@@ -220,8 +220,8 @@ export const pixelmatorAlternatives: AlternativesGuide = {
           "**It runs almost anywhere.** There are versions for Windows, Linux and both Intel and Apple silicon Macs.",
         ],
         bad: [
-          "**It's early software.** Its makers call it early alpha, so save often and keep a copy of anything important.",
-          "**Allow time to clean up cutouts.** PhotoCraft left much of the background around our owl, and even a tighter selection left patches behind its head and between the ear tufts.",
+          "**Users report crashes while editing**, including when merging layers. The makers describe PhotoCraft as early alpha.",
+          "**Cutouts can leave patches of background.** PhotoCraft left much of the background around our owl, and even a tighter selection left patches behind its head and between the ear tufts.",
           "**It can feel crowded.** If you never learned Photoshop, all those panels are a lot to take in.",
         ],
         clip: {
@@ -271,7 +271,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
           },
           {
             q: "Can PhotoCraft open RAW photos from my camera?",
-            a: "**Try a file from your camera first.** The version you get here showed a blank RAW preview for our one Canon CR2, but the brighter picture appeared in the editor and saved as a PSD.\n\nThe separate Mac command-line tool handled all ten RAW files, including a Canon CR3, but lacked a color profile for one camera.",
+            a: "**Yes, but the RAW preview stayed blank.** With our one Canon CR2 in the version you get here, we saw the brighter exposure only in the editor, where we saved it as a PSD.\n\nThe separate Mac command-line tool handled all ten RAW files, including a Canon CR3, but lacked a color profile for one camera.",
             sources: [
               [
                 "Our RAW test in the web edition",
@@ -291,7 +291,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
     heading: "Can the free apps open your Pixelmator files?",
     table: {
       takeaway:
-        "**Keep your Pixelmator files where they are**, and move work only through a Photoshop copy you have checked.",
+        "**Neither editor opened our Pixelmator projects.** A PSD copy can preserve the look of a design while losing editable layers.",
       columns: ["Pixelmator file (.pxd)", "Layered PSD", "What to expect"],
       rows: [
         {
@@ -299,7 +299,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
           cells: [
             { status: "missing", text: "0 of 10 opened" },
             { status: "partial", text: "10 of 19 passed in 1.9.5" },
-            "**Keep your original for revisions.** All ten PSDs that passed in Compositor 1.9.5 came back less editable, and we haven’t repeated the full comparison in 2.1.1.",
+            "**None of our ten PXD files opened.** All ten PSDs that passed in Compositor 1.9.5 came back less editable, and we haven’t repeated the full comparison in 2.1.1.",
           ],
         },
         {
@@ -307,12 +307,12 @@ export const pixelmatorAlternatives: AlternativesGuide = {
           cells: [
             { status: "missing", text: "0 of 10 opened" },
             { status: "partial", text: "16 of 19 passed" },
-            "**Export a PSD copy from Pixelmator Pro.** Check that layered templates still look right before you start editing.",
+            "**None of our ten PXD files opened.** With layered Photoshop files, 16 of 19 templates kept their appearance and our edit.",
           ],
         },
       ],
       caption:
-        "PSD counts are from our Photoshop template test. Pixelmator Pro opened our seven-layer poster with text, mask and Curves separate; we did not edit it or save a copy to try in Photoshop.",
+        "The PSD counts cover Photoshop templates. Pixelmator Pro kept the text, mask and Curves adjustment separate when we opened one poster. We didn’t edit it or send it back to Photoshop.",
     },
     body: "**Keep Pixelmator Pro around for old .pxd projects**, since neither free app opens them. Read Compositor’s import list before opening a PSD, because Smart Objects become ordinary pictures and lose their link to the originals.",
     evidence: {

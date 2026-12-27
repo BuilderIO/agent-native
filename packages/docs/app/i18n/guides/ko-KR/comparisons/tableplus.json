@@ -57,8 +57,8 @@
       "t": "**쿼리 계획은 읽는 데 손이 더 갑니다.** 시각 계획은 여전히 TablePlus의 요청입니다. PostgreSQL에서는 직접 EXPLAIN을 실행해 반환 텍스트를 읽을 수 있습니다."
     },
     "alt:tableplus:orig.rev.bad[2]": {
-      "h": "3e368d571c9d",
-      "t": "**데이터베이스를 먼저 확인하세요.** TablePlus는 지원하는 데이터베이스 가운데 Firebird나 Teradata를 나열하지 않습니다. DBeaver Community는 둘 다 나열합니다."
+      "h": "d07b644a05f8",
+      "t": "**TablePlus는 Firebird나 Teradata를 명시하지 않습니다.** DBeaver Community는 둘 다 명시합니다."
     },
     "alt:tableplus:orig.rev.q[0].text": {
       "h": "b1c36d994d3c",
@@ -109,8 +109,8 @@
       "t": "TablePlus 일회성 라이선스는 어떻게 유지되나요?"
     },
     "alt:tableplus:orig.rev.qa[0].a": {
-      "h": "120cb87b5521",
-      "t": "**앱은 유지하지만 최신 업데이트는 유지하지 못합니다.** 일회성 데스크톱 라이선스로 업데이트 1년 기간이 다루는 마지막 버전을 유지할 수 있지만, TablePlus 사용자 한 사람은 앱이 라이선스가 다루는 범위를 넘어 스스로 업데이트됐다고 생각합니다. 연간 팀 요금제라면 갱신 조건을 따로 확인하세요."
+      "h": "476396086f88",
+      "t": "**앱은 유지하지만 최신 업데이트는 유지하지 못한다.** 일회성 데스크톱 라이선스로 1년간의 업데이트 기간에 포함된 마지막 버전을 계속 사용할 수 있지만, 한 TablePlus 사용자는 앱이 라이선스 범위를 넘어 스스로 업데이트됐다고 생각한다."
     },
     "alt:tableplus:orig.rev.qa[0].sources[0]": {
       "h": "265a92ad3e89",

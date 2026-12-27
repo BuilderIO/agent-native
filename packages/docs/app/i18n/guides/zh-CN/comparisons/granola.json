@@ -7,7 +7,7 @@
     },
     "alt:granola:overview": {
       "h": "c84353044b5e",
-      "t": "先试试 Meetily。**每次我们给它虚构的通话时，它的第一份摘要都把每一项工作和最终截止日期写对了**，不过它也添加了没人说过的细节。\n\nYogurt 评级最高是因为它功能更多。评级不计算每个应用跟随我们通话的好坏，所以也要读每个应用的那一节。如果你用手机记笔记，就留在 Granola。"
+      "t": "先试试 Meetily。**每次我们给它输入那段虚构的通话时，它的第一份摘要都准确记录了每一项任务和最终截止日期**，不过它也添加了一些没人说过的细节。\n\nYogurt 评分最高是因为它提供的功能更多。评分并不衡量各款应用捕捉会议内容的准确度，因此也请阅读每款应用的详细评测。如果你习惯在手机上记笔记，请继续使用 Granola。"
     },
     "alt:granola:orig.intro": {
       "h": "718bf460b8b1",
@@ -78,16 +78,16 @@
       "t": "来自 Linux 上三次实时通话中的第一次。其中的下一步行动全部正确。"
     },
     "alt:granola:app:yogurt.slides[1].alt": {
-      "h": "a84d7c760ce6",
-      "t": "Yogurt 对虚构通话的转录，一位发言人的话在右侧，另一位在左侧 Them 之下"
+      "h": "f0f3a25f1ea7",
+      "t": "Yogurt 摘要的特写。下一步：John 须在 1 月 15 日星期五前测试预订表单，Sam 须在 1 月 12 日星期二前发送照片授权，Priya 须在 1 月 14 日星期四前撰写发布邮件"
     },
     "alt:granola:app:yogurt.slides[1].caption": {
-      "h": "fa51e181af47",
-      "t": "你自己的发言在右侧。另一个人是 Them。"
+      "h": "a94b817e4ef8",
+      "t": "在 Linux 上的第一次通话后，Yogurt 为每项任务都指定了负责人和日期。它接下来的两份摘要出现了错误。"
     },
     "alt:granola:app:yogurt.slides[2].alt": {
-      "h": "4494dbf9daac",
-      "t": "录音中的 Yogurt 会议，My notes 下有打字笔记“ask Priya about the old logo”"
+      "h": "a84d7c760ce6",
+      "t": "Yogurt 对虚构通话的转录，一位发言人的话在右侧，另一位在左侧 Them 之下"
     },
     "alt:granola:app:yogurt.rev.intro": {
       "h": "626de31c07af",
@@ -127,7 +127,7 @@
     },
     "alt:granola:app:yogurt.rev.bad[5]": {
       "h": "b07568be962e",
-      "t": "**第一次启动时要下载很多东西。** 在我们内存为 16 GB 的 Mac 上，Yogurt 0.3.126 在我们回答第一个设置问题之前就下载了 6.8 GB 模型。对于一台内存为 48 GB、默认英文设置的 Apple silicon Mac，我们根据其设置代码估算约 21 GB，其中包括一次模型升级。我们内存为 60 GB 的 Linux 电脑上，模型一开始占用了 19 GB 存储，之后占用 14 GB。"
+      "t": "**首次启动需要下载大量文件。** 在我们配备 16 GB 内存的 Mac 上，Yogurt 0.3.126 在我们回答第一个设置问题之前就下载了 6.8 GB 的模型。对于配备 48 GB 内存、采用默认英文设置的 Apple silicon Mac，我们根据其设置代码估算约为 21 GB，其中包含一次模型升级。在我们配备 60 GB 内存的 Linux 电脑上，这些模型最初占用了 19 GB 磁盘空间，之后占用 14 GB。"
     },
     "alt:granola:app:yogurt.rev.q[0].text": {
       "h": "f06763b9ea18",
@@ -676,6 +676,14 @@
     "gr:alternatives/granola:Yogurt:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "报告太少"
+    },
+    "alt:granola:app:yogurt.slides[2].caption": {
+      "h": "fa51e181af47",
+      "t": "你自己的发言在右侧。另一个人是 Them。"
+    },
+    "alt:granola:app:yogurt.slides[3].alt": {
+      "h": "4494dbf9daac",
+      "t": "录音中的 Yogurt 会议，My notes 下有打字笔记“ask Priya about the old logo”"
     }
   }
 }

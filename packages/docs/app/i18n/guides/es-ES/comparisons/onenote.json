@@ -165,12 +165,12 @@
       "t": "**La escritura a mano puede caer en el sitio equivocado.** Los subrayados y resaltados pueden quedar unas dos líneas por encima de sus palabras."
     },
     "alt:onenote:app:notecraft.rev.bad[1]": {
-      "h": "3c988faba7d1",
-      "t": "**No confíes en la exportación como tu única copia de seguridad.** La exportación falló y el menú Archivo se congeló cuando lo probamos, así que conserva otra copia."
+      "h": "1ec16dfb73eb",
+      "t": "**La exportación de cuadernos falló en Agent-Native.** El menú File se quedó congelado y no pudimos exportar un cuaderno cuando lo intentamos."
     },
     "alt:onenote:app:notecraft.rev.bad[2]": {
-      "h": "477933db0414",
-      "t": "**Guarda una copia de seguridad.** Sus creadores la llaman una versión temprana. Si compartes un bloc, edita por turnos porque NoteCraft no puede fusionar cambios."
+      "h": "f2b5bf714a48",
+      "t": "**Los creadores de NoteCraft lo llaman una versión temprana.** Dos personas que comparten un cuaderno tienen que turnarse para editar, porque NoteCraft no puede fusionar cambios."
     },
     "alt:onenote:app:notecraft.rev.bad[3]": {
       "h": "bafbc73bf336",
@@ -277,8 +277,8 @@
       "t": "**Mantén los detalles juntos.** Puedes poner una lista de verificación y una tabla en la misma página."
     },
     "alt:onenote:app:affine.rev.bad[0]": {
-      "h": "a1f0d30bc849",
-      "t": "**Conserva el bloc original.** La app de escritorio de AFFiNE enumera la importación de OneNote como experimental. Pruébala con una copia."
+      "h": "fe81dd983a8a",
+      "t": "**La importación de OneNote es experimental en AFFiNE.** La nuestra rechazó una sección por mal formada y perdió la escritura a mano."
     },
     "alt:onenote:app:affine.rev.bad[1]": {
       "h": "6755872dd075",
@@ -385,8 +385,8 @@
       "t": "NoteCraft puede importar blocs de OneNote, pero **las imágenes y los trazos del lápiz pueden cambiar al transferirlos**. AFFiNE califica su importación de OneNote como experimental."
     },
     "cmp:onenote:takeaway": {
-      "h": "941c3adefbae",
-      "t": "**Elige la app de escritorio de NoteCraft para abrir cuadernos antiguos** y guardar páginas en carpetas de las que puedas hacer copias de seguridad. Conserva los originales hasta que confíes en la copia.\n\n**Elige AFFiNE para empezar de cero** con una mezcla de escritura y bocetos. Quédate con OneNote para cuadernos compartidos o cuando los trazos del lápiz deban permanecer exactamente donde los pusiste.\n\nConsulta con tu centro educativo o empresa antes de llevarte una copia de un cuaderno que les pertenezca."
+      "h": "e5317e3a5eb6",
+      "t": "**Elige la aplicación de escritorio de NoteCraft para abrir cuadernos antiguos** y guarda páginas en carpetas que puedas respaldar. **Elige AFFiNE para empezar de cero** mezclando escritura y bocetos. Quédate con OneNote para cuadernos compartidos o cuando las marcas de lápiz deben quedarse exactamente donde las pusiste.\n\nConsulta con tu centro educativo o empleador antes de llevarte una copia de un cuaderno que les pertenece."
     },
     "cmp:onenote:method": {
       "h": "a3db23eff878",
@@ -569,8 +569,8 @@
       "t": "¿Es seguro NoteCraft para notas importantes?"
     },
     "cmp:onenote:qa[4][1]": {
-      "h": "cf24f21a08c5",
-      "t": "**Haz una copia de seguridad, como recomiendan los creadores de NoteCraft.** Su aplicación de escritorio guarda archivos que puedes copiar, pero no pudimos exportar un bloc desde Agent-Native."
+      "h": "70a3cf10ebc6",
+      "t": "**Los creadores de NoteCraft recomiendan una copia de seguridad.** Su propia aplicación de escritorio guarda las páginas en carpetas que puedes copiar tú mismo; la exportación desde Agent-Native nos falló."
     },
     "cmp:onenote:qa[4][2]": {
       "h": "6108bf063147",

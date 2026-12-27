@@ -29,8 +29,8 @@
       "t": "**O aplicativo para desktop do OpenCode mostra os arquivos alterados ao lado dos resultados dos testes.** O Claude Code pode funcionar dentro do VS Code, onde um novo teste aparece ao lado da função original."
     },
     "rev:opencode:result": {
-      "h": "e3aac5e03aea",
-      "t": "No OpenCode, o nome do modelo fica na parte inferior da caixa de mensagem. Confira antes de enviar uma solicitação."
+      "h": "81531399f3cd",
+      "t": "No OpenCode, o nome do modelo fica na parte inferior da caixa de mensagem, então você pode ver qual modelo vai responder."
     },
     "rev:opencode:snag": {
       "h": "395b38d59c1d",
@@ -53,12 +53,12 @@
       "t": "**Os dois aplicativos lançaram uma versão numerada por mês** de dezembro de 2025 a novembro de 2026."
     },
     "rev:opencode:desc": {
-      "h": "b3c595609e18",
-      "t": "O OpenCode permite alternar entre modelos de IA locais e hospedados no terminal ou no aplicativo para desktop. Confira quais instruções do projeto ele lê antes de deixar o Claude Code."
+      "h": "601491539783",
+      "t": "O OpenCode permite alternar entre modelos de IA locais e hospedados no terminal ou no app para desktop."
     },
     "rev:opencode:v.intro": {
-      "h": "0f18fa721b4f",
-      "t": "**O OpenCode consegue pegar seu projeto do Claude Code com todas as instruções?** Verifique as instruções do seu projeto antes de dar uma tarefa a ele. Se uma pasta tiver tanto CLAUDE.md quanto AGENTS.md, o Claude Code dá prioridade ao CLAUDE.md.\n\nO OpenCode dá prioridade ao AGENTS.md."
+      "h": "804be1afc472",
+      "t": "**O OpenCode consegue aproveitar seu projeto do Claude Code, instruções e tudo?** Se uma pasta tem CLAUDE.md e AGENTS.md, o Claude Code dá prioridade ao CLAUDE.md.\n\nO OpenCode dá prioridade ao AGENTS.md."
     },
     "rev:opencode:v.good[0]": {
       "h": "6b2956f61b22",
@@ -201,8 +201,8 @@
       "t": "Você pode escolher o modelo no OpenCode?"
     },
     "rev:opencode:story:models.b[0].t[0]": {
-      "h": "40fa97ea56f0",
-      "t": "**Você pode trocar de modelo quando atingir o limite do plano.** Um desenvolvedor faz isso para continuar trabalhando ou escolhe um modelo adequado à tarefa. Confira qual está selecionado antes de enviar código."
+      "h": "020cd3893e53",
+      "t": "**Você pode trocar de modelo quando atinge o limite do plano.** Um desenvolvedor faz isso para continuar trabalhando, ou escolhe um modelo conforme a tarefa."
     },
     "rev:opencode:story:models.b[1].img[0].alt": {
       "h": "a2ed153d654a",
@@ -213,8 +213,8 @@
       "t": "**Você pode combinar modelos locais e hospedados em diferentes tarefas**, de acordo com a privacidade e o orçamento."
     },
     "rev:opencode:story:models.b[3].t[0]": {
-      "h": "478b7bd685b1",
-      "t": "**O ponto é** que cada provedor define seus próprios termos. Confira o que acontece com seu código antes de usar um modelo gratuito em um projeto privado."
+      "h": "3da3956f47b4",
+      "t": "**O detalhe** é que cada provedor define seus próprios termos para o que você envia a ele, seja um modelo gratuito ou não."
     },
     "rev:opencode:story:models.credit[0]": {
       "h": "949b2bad4e06",
@@ -361,8 +361,8 @@
       "t": "**Você pode ler as alterações linha por linha.** O OpenCode mostra os resultados dos testes abaixo da edição no terminal. O Claude Code agrupa as edições por arquivo no aplicativo para desktop."
     },
     "rev:opencode:story:review.b[4].t[0]": {
-      "h": "548c8b5b75ec",
-      "t": "**Confira o que o recurso de desfazer abrange.** O OpenCode diz que precisa do Git e ignora arquivos ignorados e arquivos novos com mais de 2 MB. A Anthropic diz que o Claude Code não detecta arquivos alterados apenas por comandos do shell nem a maioria das edições feitas por agentes auxiliares."
+      "h": "07feef9c5a50",
+      "t": "**O desfazer tem limites.** O OpenCode diz que precisa do Git e ignora arquivos ignorados e arquivos novos com mais de 2 MB. A Anthropic diz que o Claude Code não percebe arquivos alterados apenas por comandos do shell e a maioria das edições feitas por agentes auxiliares."
     },
     "rev:opencode:story:review.credit[0]": {
       "h": "949b2bad4e06",
@@ -445,8 +445,8 @@
       "t": "Qual é a desvantagem dos modelos gratuitos do OpenCode?"
     },
     "rev:opencode:qa[2][1]": {
-      "h": "bc69fdea763f",
-      "t": "**Confira como o provedor usa seu código.** O OpenCode informa quais modelos podem usar o que você envia para aprimorá-los. Leia os termos do modelo escolhido antes de compartilhar trabalhos privados."
+      "h": "ae71cd54d65b",
+      "t": "**Os provedores decidem como seu código é usado.** O OpenCode lista quais modelos podem usar o que você envia para aprimorá-los."
     },
     "rev:opencode:qa[2][2]": {
       "h": "00f8d2cca42b",
@@ -457,8 +457,8 @@
       "t": "O OpenCode funciona dentro do VS Code?"
     },
     "rev:opencode:qa[3][1]": {
-      "h": "650e702f234d",
-      "t": "**O OpenCode lista um painel de chat para o VS Code, que está em beta.** Confira se ele é compatível com seu jeito de trabalhar antes de trocar."
+      "h": "7a63e29c9e05",
+      "t": "**O OpenCode lista um painel de chat para o VS Code, e ele está em beta.**"
     },
     "rev:opencode:qa[3][2]": {
       "h": "bb37199e4982",

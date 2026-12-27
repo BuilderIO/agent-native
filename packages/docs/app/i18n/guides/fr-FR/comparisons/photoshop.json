@@ -65,8 +65,8 @@
       "t": "Y a-t-il des frais pour résilier Photoshop avant la fin ?"
     },
     "alt:photoshop:orig.rev.qa[0].a": {
-      "h": "202c02b4793f",
-      "t": "Pour un forfait annuel américain payé au mois, Adobe indique qu’une résiliation après 14 jours peut coûter la moitié du solde restant. Avec trois mois restants à 22.99 $, cela fait environ 34 $.\n\nVérifiez les frais avant de confirmer, car les conditions varient en Californie et hors des États-Unis."
+      "h": "19f1596c839d",
+      "t": "Pour un abonnement annuel US payé par mensualités, Adobe indique qu'une résiliation après 14 jours peut coûter la moitié du solde restant. Avec trois mois restants à $22.99, cela fait environ $34.\n\nLes conditions varient en Californie et hors des États-Unis."
     },
     "alt:photoshop:orig.rev.qa[0].sources[0]": {
       "h": "ad19cc3e52b1",
@@ -141,12 +141,12 @@
       "t": "**Vous pourrez affiner un détourage plus tard.** Le masque de notre projet enregistré était toujours modifiable à la réouverture."
     },
     "alt:photoshop:app:photocraft.rev.bad[0]": {
-      "h": "cb445aa97342",
-      "t": "**Enregistrez souvent et gardez l’original.** Des utilisateurs signalent des plantages, et l’un d’eux a attendu plusieurs secondes avant que les menus s’ouvrent."
+      "h": "564d5af29c83",
+      "t": "**Les utilisateurs signalent des plantages et des menus lents.** Une personne a attendu plusieurs secondes pour que les menus s'ouvrent."
     },
     "alt:photoshop:app:photocraft.rev.bad[1]": {
-      "h": "60c0b077238f",
-      "t": "**Essayez vos pinceaux avant de changer d’outil.** Un mouvement rapide de souris avec un petit pinceau dur s’est transformé en segments droits et courts."
+      "h": "797221f1aee2",
+      "t": "**Les coups de brosse rapides peuvent avoir un aspect anguleux.** Un coup de souris rapide avec une petite brosse dure s'est décomposé en courts segments droits."
     },
     "alt:photoshop:app:photocraft.rev.bad[2]": {
       "h": "a2f1520a5e0c",
@@ -193,8 +193,8 @@
       "t": "Puis-je importer mes pinceaux Photoshop dans PhotoCraft ?"
     },
     "alt:photoshop:app:photocraft.rev.qa[0].a": {
-      "h": "0941e0bed831",
-      "t": "Vous pouvez charger un fichier ABR avec Import Brushes dans le panneau Brushes. Nous n’avons pas comparé les traits, alors essayez d’abord vos favoris."
+      "h": "f14be4041b57",
+      "t": "Vous pouvez charger un fichier ABR via Import Brushes dans le panneau Brushes. Nous n'avons pas comparé les traits à ceux de Photoshop."
     },
     "alt:photoshop:app:photocraft.rev.qa[0].sources[0]": {
       "h": "5d1da77c6790",
@@ -209,8 +209,8 @@
       "t": "PhotoCraft fonctionne-t-il avec une tablette graphique ?"
     },
     "alt:photoshop:app:photocraft.rev.qa[1].a": {
-      "h": "88bd1c452a20",
-      "t": "Nous n’avons pas essayé de tablette, mais PhotoCraft indique prendre en charge la pression sur Mac, Windows et Linux. Sur Windows, l’inclinaison nécessite une tablette compatible et l’activation de WinTab.\n\nUn utilisateur Windows a signalé des variations soudaines de pression, et un autre témoignage décrit des boutons de tablette qui ne fonctionnent plus dans la version 0.24.6. Essayez d’abord votre tablette."
+      "h": "a84325712bf8",
+      "t": "Nous n'avons pas essayé de tablette, mais PhotoCraft annonce la prise en charge de la pression sur Mac, Windows et Linux. Sous Windows, l'inclinaison requiert une tablette compatible et l'activation de WinTab.\n\nUn utilisateur Windows a signalé des sauts brusques de pression, et un autre rapport décrit des boutons de tablette défaillants dans la version 0.24.6."
     },
     "alt:photoshop:app:photocraft.rev.qa[1].sources[0]": {
       "h": "73501bcb3d0f",
@@ -273,12 +273,12 @@
       "t": "**Les demandes sont bien prises en compte.** La fonction Trim et l’exportation PSD avec calques ont toutes deux été demandées sur GitHub et sont maintenant disponibles dans l’application."
     },
     "alt:photoshop:app:compositor.rev.bad[0]": {
-      "h": "cb68bf3afeba",
-      "t": "**Vérifiez les couleurs et le lettrage avant impression.** Les ombres vertes ont viré au jaune sur notre photo de Hubble, et un nom de ville a perdu sa dernière lettre."
+      "h": "3cae72f0a8bf",
+      "t": "**Les couleurs peuvent changer et des lettres peuvent disparaître.** Des ombres vertes sont devenues jaunes dans notre photo Hubble, et un nom de ville a perdu sa dernière lettre à l'écran comme dans l'image exportée."
     },
     "alt:photoshop:app:compositor.rev.bad[1]": {
-      "h": "6e75c6260eec",
-      "t": "**Gardez le projet d’origine pour les révisions.** Un PSD exporté peut perdre des ajustements et transformer les formes ou le texte en pixels, vous obligeant à retaper un titre."
+      "h": "afaa7de36f15",
+      "t": "**Un export PSD peut vous obliger à retaper un titre.** Compositor peut supprimer des réglages et transformer des formes ou du texte en pixels."
     },
     "alt:photoshop:app:compositor.rev.bad[2]": {
       "h": "7f47506fb417",
@@ -381,12 +381,12 @@
       "t": "**Attendez-vous à devoir réapprendre certaines retouches courantes.** Après des années d’utilisation, une personne habituée à Photoshop trouvait encore les tâches de base difficiles dans GIMP."
     },
     "alt:photoshop:app:gimp.rev.bad[1]": {
-      "h": "17fea27961b9",
-      "t": "**Vérifiez d’abord vos automatisations Photoshop.** Nous n’avons pas pu tester les actions ni les panneaux Photoshop dans GIMP."
+      "h": "cb77a23a6ae9",
+      "t": "**L'automatisation Photoshop reste une question ouverte.** Nous n'avons pas pu tester les actions ou les panneaux Photoshop dans GIMP."
     },
     "alt:photoshop:app:gimp.rev.bad[2]": {
-      "h": "26edf95486a7",
-      "t": "**Gardez votre PSD d’origine.** Nos calques et notre masque ont survécu, mais le calque Curves était vide et le texte est devenu des pixels à l’import comme à l’export."
+      "h": "7aa63cc83a22",
+      "t": "**Notre PSD a perdu son texte modifiable et son réglage Curves.** Les calques et le masque ont survécu, mais le calque Curves était vide et le texte est devenu des pixels à l'importation comme à l'exportation."
     },
     "alt:photoshop:app:gimp.rev.q[0].text": {
       "h": "17c19626ff0b",
@@ -413,8 +413,8 @@
       "t": "GIMP est-il toujours mis à jour ou s’agit-il d’un ancien logiciel ?"
     },
     "alt:photoshop:app:gimp.rev.qa[1].a": {
-      "h": "97add5fc4414",
-      "t": "**GIMP reçoit toujours des mises à jour.** La série 3.2 en 2026 comprenait des correctifs pour Mac et Windows. Consultez les téléchargements du projet pour trouver la version adaptée à votre système."
+      "h": "274b02455f97",
+      "t": "**GIMP reçoit toujours des mises à jour.** La série 3.2 en 2026 a inclus des correctifs pour Mac et Windows."
     },
     "alt:photoshop:app:gimp.rev.qa[1].sources[0]": {
       "h": "cf313684d75f",
@@ -457,8 +457,8 @@
       "t": "pour le dessin et la peinture numérique"
     },
     "orig:photoshop:perf.summary": {
-      "h": "0e1ad4bacdb3",
-      "t": "**Compositor a exporté un PNG pleine taille en environ la moitié du temps** de PhotoCraft sur le même Mac. Pour ouvrir et enregistrer un PSD en calques, l’écart était inférieur à une demi-seconde dans les deux sens."
+      "h": "562314cf48bf",
+      "t": "**Compositor a exporté un PNG en pleine taille en environ la moitié du temps** de PhotoCraft sur le même Mac. Compositor a aussi ouvert et enregistré un PSD en calques plus vite, de moins d'une demi-seconde par tâche."
     },
     "orig:photoshop:perf.scope": {
       "h": "548f7bbb1897",
@@ -605,8 +605,8 @@
       "t": "Quel travail reste-t-il après la suppression d’un grand objet ?"
     },
     "orig:photoshop:st:compositor-removing-objects.body": {
-      "h": "8b5ce7ca9384",
-      "t": "**Regardez la colline derrière le bus.** Le paysage désertique de Photoshop est assez convaincant. Compositor a coupé net la colline et a brouillé le ciel. PhotoCraft a répété des zones de roche et a laissé un contour à nettoyer. Les petites étoiles brillantes sur un arrière-plan doux ont été détourées proprement dans les trois applications Mac."
+      "h": "6b345e7be323",
+      "t": "**La colline derrière le bus trahissait le montage** dans les deux apps gratuites. Compositor a coupé la colline net et a bavé le ciel, tandis que PhotoCraft répétait des zones de rocher et laissait un contour.\n\nLe désert de Photoshop semblait pour l’essentiel crédible. Les trois apps Mac ont supprimé proprement de petites étoiles brillantes sur un fond doux."
     },
     "orig:photoshop:st:compositor-removing-objects.img[0].alt": {
       "h": "04a1b65e6e11",
@@ -653,8 +653,8 @@
       "t": "Pas assez de témoignages"
     },
     "cmp:photoshop:trial.summary": {
-      "h": "0e1ad4bacdb3",
-      "t": "**Compositor a exporté un PNG pleine taille en environ la moitié du temps** de PhotoCraft sur le même Mac. Pour ouvrir et enregistrer un PSD en calques, l’écart était inférieur à une demi-seconde dans les deux sens."
+      "h": "562314cf48bf",
+      "t": "**Compositor a exporté un PNG en pleine taille en environ la moitié du temps** de PhotoCraft sur le même Mac. Compositor a aussi ouvert et enregistré un PSD en calques plus vite, de moins d'une demi-seconde par tâche."
     },
     "cmp:photoshop:trial.method": {
       "h": "6d8f76062226",

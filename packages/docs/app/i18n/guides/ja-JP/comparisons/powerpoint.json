@@ -97,16 +97,16 @@
       "t": "**DeckCraftはPowerPointファイルを開いて保存でき**、タブやサムネイル、発表者ノートもPowerPointユーザーになじみのある配置です。"
     },
     "alt:powerpoint:app:deckcraft.slides[0].alt": {
+      "h": "781b4750a7c8",
+      "t": "DeckCraft の NASA スライドで選択されたテキストボックスです。"
+    },
+    "alt:powerpoint:app:deckcraft.slides[1].alt": {
       "h": "c0a95797c71f",
       "t": "DeckCraft で開いた旅行スライドショー。左にサムネイル、中央にタイトルスライドがあります。"
     },
-    "alt:powerpoint:app:deckcraft.slides[1].alt": {
+    "alt:powerpoint:app:deckcraft.slides[2].alt": {
       "h": "4ffa4094d973",
       "t": "DeckCraft の NASA の表紙スライドです。"
-    },
-    "alt:powerpoint:app:deckcraft.slides[2].alt": {
-      "h": "781b4750a7c8",
-      "t": "DeckCraft の NASA スライドで選択されたテキストボックスです。"
     },
     "alt:powerpoint:app:deckcraft.slides[3].alt": {
       "h": "f443db4604c4",
@@ -149,8 +149,8 @@
       "t": "**発表自体が弱点です。** 動画が始まらない、スペースバーでスライドが進まなくなる、共有画面に非公開ノートが見える、といった報告があります。発表に使うコンピュータでリハーサルしてください。"
     },
     "alt:powerpoint:app:deckcraft.rev.bad[1]": {
-      "h": "eac361cbe0ee",
-      "t": "**発表前に見出しと記号を確認してください。** Webエディターでは一部のテキストが余分な行に折り返し、一部の記号が空の四角として表示されました。そのため、発表用コンピュータでリハーサルしてください。"
+      "h": "213488e6540e",
+      "t": "**テキストや記号がウェブエディターでずれることがあります。** 私たちのテストでは、一部のテキストが余分な行に折り返し、一部の記号が空のボックスとして現れました。"
     },
     "alt:powerpoint:app:deckcraft.rev.q[0].text": {
       "h": "c7f7d2c68726",
@@ -181,8 +181,8 @@
       "t": "私の PowerPoint デッキは DeckCraft で同じように見えますか？"
     },
     "alt:powerpoint:app:deckcraft.rev.qa[0].a": {
-      "h": "bb20ba127123",
-      "t": "**まずフォントを確認してください。** ウェブ版はコンピュータのフォントを使えません。見出しが収まらなくなったら、元のフォントをインストールしたデスクトップアプリを試してください。"
+      "h": "c33d7d2307d2",
+      "t": "**ウェブ版はコンピューターのフォントを使えません。** 見出しが収まらなくなった場合は、元のフォントをインストールしたデスクトップアプリを試してください。"
     },
     "alt:powerpoint:app:deckcraft.rev.qa[0].sources[0]": {
       "h": "66914afce769",
@@ -333,8 +333,8 @@
       "t": "ビデオ通話で Open Slide から発表できますか？"
     },
     "alt:powerpoint:app:openslide.rev.qa[2].a": {
-      "h": "dd56012f3b28",
-      "t": "**はい。ただし通話のリハーサルをしてください。** 共有タブが全画面表示から外れるとプレゼンテーションが終わり、発表者ウィンドウがスライドを制御しなくなると報告する発表者がいます。"
+      "h": "511353c3edad",
+      "t": "**タブが落ちるとショーは終わることがあります。** 共有タブがフルスクリーンから外れるとショーが終わり、プレゼンターウィンドウがスライドを操作できなくなると発表者が1人報告しています。"
     },
     "alt:powerpoint:app:openslide.rev.qa[2].sources[0]": {
       "h": "e324884418ac",
@@ -353,8 +353,8 @@
       "t": "Open Slide issue 467"
     },
     "alt:powerpoint:app:google-slides.intro": {
-      "h": "5777047f1538",
-      "t": "**Google Slidesならチームが1つのプレゼンテーションをブラウザで編集できます。** 試したPowerPointファイルはすべて開きましたが、レイアウトと往復編集は未確認であるため、忠実な移行には頼らないでください。"
+      "h": "bcace6e9f58a",
+      "t": "**Google Slidesでは、チームがブラウザーで1つのプレゼンテーションを編集できます。** 私たちが試したPowerPointファイル11件すべてを開きましたが、レイアウトや往復編集は確認していません。"
     },
     "alt:powerpoint:app:google-slides.rev.intro": {
       "h": "28cfe085b11d",
@@ -417,8 +417,8 @@
       "t": "PowerPoint デッキは開きますか？"
     },
     "alt:powerpoint:compat.body": {
-      "h": "869d567785c8",
-      "t": "**発表前にDeckCraftの保存コピーをPowerPointで確認してください。** 一部のスライドは開いた後に見た目が変わり、Open SlideはPowerPointデッキをまったく取り込めません。\n\n**Google Slidesはすべてのファイルを開きましたが、レイアウトは評価していません。** 最終スライドに到達したかどうかだけを確認したため、その評価はスライドの見た目や編集がPowerPointに戻るかどうかを示していません。"
+      "h": "2fd1a9efb1c6",
+      "t": "**DeckCraftはPowerPointファイル19件すべてを開きましたが、19件中7件はウェブエディターで見た目が異なっていました**（PowerPointに戻した場合は19件中18件が正しく見えました）。Open SlideはPowerPointデッキをまったくインポートできません。\n\n**Google Slidesは別のセットの11ファイルをすべて開きましたが、レイアウトは評価されていません。** 最後のスライドにたどり着けることだけを確認したため、この評価はスライドの見た目や編集がPowerPointに戻るかどうかについては何も述べていません。"
     },
     "alt:powerpoint:compat.evidence": {
       "h": "bbb33b2f76dc",
@@ -453,8 +453,8 @@
       "t": "損失付きで開く"
     },
     "alt:powerpoint:compat.table.row[0].c[2]": {
-      "h": "b6e878009f9e",
-      "t": "**ほとんどのデッキはどこかが変わって戻ってきます。** DeckCraftでは19件中12件が正しく見えました。PowerPointに戻すと、すべてのファイルが編集内容を保持し、18件が正しく見えたため、送る前にコピーを確認してください。古い.pptファイルはDeckCraftで**アニメーション、音声、動画を失います**。"
+      "h": "38fddc3ac74e",
+      "t": "DeckCraftのウェブエディターでは、19デッキ中12件が正しく見えました。PowerPointに戻すと、19件すべてが私たちの編集を保持し、18件が正しく見えました。旧式の.pptファイルはDeckCraftでは**アニメーション、音声、動画を失います**。"
     },
     "alt:powerpoint:compat.table.row[1].c[0]": {
       "h": "38f12553b332",
@@ -781,8 +781,8 @@
       "t": "まだテストできません"
     },
     "gr:alternatives/powerpoint:Google Slides:Development.s": {
-      "h": "6defb4c19cc4",
-      "t": "Googleの発表からは、Slidesの更新が12か月それぞれで全員に届いた時期が分かりません。"
+      "h": "d85d64dd42c1",
+      "t": "私たちはウェブでGoogle Slidesの更新を5か月で確認しました。Googleの発表では、すべての展開がいつ完了したかは分かりません。"
     },
     "gr:alternatives/powerpoint:Google Slides:Development.st": {
       "h": "5f1009f86533",
@@ -813,12 +813,12 @@
       "t": "レポートが不足"
     },
     "cmp:powerpoint:speed[DeckCraft]": {
-      "h": "c46adb987371",
-      "t": "DeckCraft の Web 版は、Pitch および Open Slide とのテストでこの速度評価を得ました。PowerPoint はそのテストには含まれていません。また、この評価は Mac 版 DeckCraft には対応していません。DeckCraft の D は C に近い評価です。タイマーが Open Slide の起動時とすべての画像切り替え時に 57 ms 早く停止していた場合（DeckCraft ではそうでない場合）、DeckCraft は C になっていました。"
+      "h": "284ae50d4fd7",
+      "t": "このスピード評価は、DeckCraftのウェブ版をPitchとOpen Slideと比較したもので（PowerPointではなく、Mac版DeckCraftでもありません）、DeckCraftのDはCに近いです。もし私たちのタイマーがOpen Slideの開始時とすべての画像切り替え時に57 ms早く止まっていたのに、DeckCraftではそうでなければ、DeckCraftはCになっていたでしょう。"
     },
     "cmp:powerpoint:speed[Open Slide]": {
-      "h": "6ec4c29db8c1",
-      "t": "Open SlideはPitchとDeckCraftとのテストで速度評価を得ました。PowerPointはそのテストには含まれていませんでした。より厳しい数え方ではCに近いです。"
+      "h": "ee0be74a2a30",
+      "t": "このスピード評価は、PowerPointではなく、Open SlideをPitchとDeckCraftと比較した計時に基づきます。より厳しい数え方ではCに近いです。"
     }
   }
 }

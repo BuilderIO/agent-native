@@ -13,8 +13,8 @@
       "t": "一款免费开源的 Adobe Premiere Pro 替代品"
     },
     "rev:kdenlive:reason": {
-      "h": "50f52871a1e2",
-      "t": "Kdenlive 无需订阅，就能在 Mac、Windows 和 Linux 上提供色轮、示波器和字幕。有些编辑者反映会遇到崩溃，请另外保存一份项目副本。"
+      "h": "cd03e67aecb3",
+      "t": "Kdenlive 在 Mac、Windows 和 Linux 上无需订阅即可提供色轮、示波器和字幕。一些剪辑师报告了崩溃问题。"
     },
     "rev:kdenlive:headline": {
       "h": "cc338ef7d0ce",
@@ -29,8 +29,8 @@
       "t": "**你整天伸手要用的工具都在这里：**波纹和滑动修剪、交叉淡化、动画运动，以及可放入其他序列内部的序列。\n\n要在机位之间剪切，你可以在画面播放时点击图像或按数字键。我们自己尚未尝试过。\n\n在很长的剪辑里来回跳转需要耐心。每个新画面出现前都会有明显的停顿。"
     },
     "rev:kdenlive:snag": {
-      "h": "e4d6c1710293",
-      "t": "**较旧的教程可能会把你带错地方**，因为 Kdenlive 在 2025 年 12 月重新整理了菜单。请找一份之后发布的教程。\n\n如果你之前用的是 Final Cut Pro，请记住，标题和音乐不会跟着镜头一起移动，除非你先把它们和镜头编组。"
+      "h": "f65dd9165d79",
+      "t": "**旧教程可能会把你带到错误的位置**，因为 Kdenlive 在 2025 年 12 月重新组织了菜单。\n\n如果你是从 Final Cut Pro 转过来的，请记得标题和音乐只有先与镜头分组才会跟随镜头移动。"
     },
     "rev:kdenlive:comparison": {
       "h": "5697d03daef4",
@@ -41,8 +41,8 @@
       "t": "**从参数上看，Kdenlive 在大多数日常功能上都能对标 Premiere Pro**，包括多机位、代理剪辑以及防抖稳定。语音转字幕和人物抠像也有提供，但需要先进行一番配置。\n\n**音频部分是你会明显感受到差距的地方。**混音器可以调节每条音轨的音量，但我们没找到录制推子移动的方法。Kdenlive 可以将混音调整到广播响度标准，但我们未找到用于检查该标准的响度表。"
     },
     "rev:kdenlive:takeaway": {
-      "h": "e20eb6289399",
-      "t": "**如果您从头到尾自己制作视频，并且不想再租用剪辑软件，就选 Kdenlive**。如果您觉得简单的剪辑软件不够用了，它也是自然的下一步。\n\n取消任何订阅前，先用它制作一段完整的视频。\n\n**如果客户或同事会把 Premiere Pro 项目发给您，或者您的工作离不开 After Effects，就继续使用 Premiere Pro**。两个软件之间的剪辑无法安全地互相转换。\n\n**如果您喜欢 Final Cut Pro 的磁性时间线，就继续使用它**，因为 Kdenlive 没有类似的功能。\n\n**如果您在手机上剪辑，或者使用 CapCut 的现成视频作为起点，就继续使用 CapCut**。"
+      "h": "10edcb756c99",
+      "t": "**如果你从头到尾自己制作视频，并想停止租用剪辑软件，请选择 Kdenlive。** 当简单剪辑软件开始显得不够用时，它也是自然的下一步。\n\n**如果客户或同事会发给你 Premiere Pro 项目，或者你的工作依赖 After Effects，请继续使用 Premiere Pro。** 两者之间的编辑无法安全迁移。\n\n**如果你喜欢 Final Cut Pro 的磁性时间线，请继续使用 Final Cut Pro**，因为 Kdenlive 没有类似功能。\n\n**如果你在手机上剪辑，或者从它现成的视频开始，请继续使用 CapCut。**"
     },
     "rev:kdenlive:feedback": {
       "h": "45ad372ac0f9",
@@ -69,8 +69,8 @@
       "t": "**它一直在维护。**从 2025 年 12 月到 2026 年 11 月，Kdenlive 每个月都发布了一个版本。"
     },
     "rev:kdenlive:v.bad[0]": {
-      "h": "898ee08af67f",
-      "t": "**请自行备份。** 有些编辑器用户反映，添加效果后会崩溃或预览卡顿。Kdenlive 会保留项目的旧版本，但也请在其他地方保存一份自己的备份。"
+      "h": "ccea7cf56809",
+      "t": "**一些剪辑师报告，添加特效时会出现崩溃或预览卡顿。** Kdenlive 会保留项目的旧副本，你可以回退到那些版本。"
     },
     "rev:kdenlive:v.bad[1]": {
       "h": "669ce68b7168",
@@ -193,8 +193,8 @@
       "t": "我可以把 Premiere Pro 或 Final Cut Pro 项目带到 Kdenlive 中吗？"
     },
     "rev:kdenlive:compat.body": {
-      "h": "0e8eaf618fac",
-      "t": "**请保留原始项目和素材。** Premiere Pro 可以将时间线导出为 OpenTimelineIO，Kdenlive 也能打开，但我们的项目转换后都无法正常保留。\n\n如果是客户项目，也请发送完成的视频。"
+      "h": "38513e7a781d",
+      "t": "**导出的时间线只能解决一部分问题。** Premiere Pro 可以将时间线导出为 OpenTimelineIO，Kdenlive 也能打开，但我们测试的没有一个能完整保留。"
     },
     "rev:kdenlive:compat.evidence": {
       "h": "3b47e28dd47e",
@@ -205,8 +205,8 @@
       "t": "你要导入的内容"
     },
     "rev:kdenlive:compat.table.takeaway": {
-      "h": "28c18e8744dd",
-      "t": "先尝试一个短场景，并将剪辑点、标题和声音与参考影片进行对照，再迁移整个项目。"
+      "h": "927a64c2f418",
+      "t": "**我们从 Premiere 导出的 12 条时间线没有一条完整回来。** Kdenlive 也打不开我们的 Premiere 项目和 Final Cut Pro 测试项目。"
     },
     "rev:kdenlive:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -221,8 +221,8 @@
       "t": "Mac 版不支持"
     },
     "rev:kdenlive:compat.table.row[0].c[1]": {
-      "h": "5411a06ec704",
-      "t": "我们的文件打不开。请先从 Premiere 导出时间线，并预备修复。"
+      "h": "f7f0d38760a6",
+      "t": "我们的打不开。迁移编辑需要导出的时间线，而我们的 12 条没有一条完整回来。"
     },
     "rev:kdenlive:compat.table.row[1].c[0]": {
       "h": "b7d31ce7540c",
@@ -237,24 +237,24 @@
       "t": "无法打开"
     },
     "rev:kdenlive:compat.table.row[2].c[1]": {
-      "h": "927a9be8d49b",
-      "t": "我们的文件打不开。请从原始素材或成品影片开始。"
+      "h": "3801e5fcac08",
+      "t": "我们的 FCPXML 项目打不开。你能带过来的只有原始素材或成品视频。"
     },
     "rev:kdenlive:compat.table.row[3].c[0]": {
       "h": "13c94cdae329",
       "t": "12 条中 0 条完好无损"
     },
     "rev:kdenlive:compat.table.row[3].c[1]": {
-      "h": "318a6f52b3ca",
-      "t": "请预备修复。**标题或淡入淡出可能消失**，镜头尺寸也可能出错，有时要等剪辑回到 Premiere 后才显现。"
+      "h": "0925a49a8f56",
+      "t": "我们的有九个打开时**缺少标题、缺少淡入淡出**，或画面尺寸和位置不对。其余三个回到 Premiere 时镜头变小了。"
     },
     "rev:kdenlive:compat.table.row[4].c[0]": {
       "h": "ecb803ee6597",
       "t": "标题和调色丢失"
     },
     "rev:kdenlive:compat.table.row[4].c[1]": {
-      "h": "5b855fd3df79",
-      "t": "我们的文件保留了片段和音乐，但**标题为空**，颜色也丢失了。有些转场还变成了交叉淡化，所以请同时发送一份成品影片。"
+      "h": "28b125be5fb0",
+      "t": "我们的保留了片段和音乐，但**标题是空的**，颜色调整也消失了。三个转场还变成了交叉淡化。"
     },
     "rev:kdenlive:story:can-kdenlive-add-captions-for-you.heading": {
       "h": "29a463a50421",
@@ -305,16 +305,16 @@
       "t": "重要项目可以放心交给 Kdenlive 吗？"
     },
     "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[0].t[0]": {
-      "h": "82d71dc9bffa",
-      "t": "**这取决于你问谁，因此请务必保留一份可打开的备份。**一位剪辑师已经用 Kdenlive 制作纪录片长达七年，另一位则表示丢失进度的情况比 Premiere Pro 更少。不过也有第三位用户反映早期版本存在崩溃问题。"
+      "h": "4bbf3b27973b",
+      "t": "**这取决于你问谁。** 一位剪辑师用 Kdenlive 做了七年纪录片，另一位说它丢工作的情况比 Premiere Pro 少。第三位报告说早期版本会崩溃。"
     },
     "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[1].t[0]": {
       "h": "03042d27fcb6",
       "t": "**你可以回退到更早的存档。**每次保存时 Kdenlive 都会生成一份备份，并保留最近一小时、一天和一周内的旧备份。在 File 菜单中选择 Open Backup File 即可打开。"
     },
     "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[2].t[0]": {
-      "h": "f7bcead39194",
-      "t": "**不要只依赖自动保存。**我们尚未测试崩溃恢复功能。请经常手动保存，并在每天结束工作时将项目复制到另一块硬盘上。"
+      "h": "37e520525b62",
+      "t": "**我们没有测试崩溃恢复**，所以无法告诉你能恢复多少编辑内容。"
     },
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.heading": {
       "h": "20cfaaf45ce3",
@@ -325,8 +325,8 @@
       "t": "Kdenlive 的“Color”布局，冻结的瀑布画面旁有红、绿、蓝示波图和矢量示波图，右侧有三个色轮"
     },
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.b[1].t[0]": {
-      "h": "484b6aee2d94",
-      "t": "**可以满足大多数视频的需求，但处理 10-bit 素材时要小心。** 独立的色轮可以调整阴影、中间调和高光，示波器则能显示每次调整对画面的影响。"
+      "h": "55844aa1427c",
+      "t": "**可以，适合大多数视频，但 10 位素材可能会失去额外的色深。** 独立的色轮可以分别调整阴影、中间调和高光，示波器则显示每次调整对画面的影响。"
     },
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.b[2].t[0]": {
       "h": "633ceedbdb38",
@@ -337,8 +337,8 @@
       "t": "**你可以查看示波器来匹配两个镜头，不必靠猜。** 你也可以加载现成的风格预设，也就是 LUT。"
     },
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.b[4].t[0]": {
-      "h": "57939bc73430",
-      "t": "**如果你用 10-bit 拍摄是为了之后调整色彩，就要三思。** 只有在不使用任何效果或转场时，完成的视频才会"
+      "h": "a159adb09cb8",
+      "t": "**为了后期调色而用 10 位拍摄可能不值得。** 成品视频 "
     },
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.b[4].t[1]": {
       "h": "b96dc6c96435",
@@ -381,8 +381,8 @@
       "t": "Kdenlive 不用绿幕也能抠出人物吗？"
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[0].t[0]": {
-      "h": "b20af7ed0cba",
-      "t": "**可以，使用名为 Object Mask 的工具。**你只需点击人物或在其周围画一个框，Kdenlive 就会为该段画面生成遮罩。我们尚未亲自测试，因此在围绕它规划拍摄前，请先用自己的素材试一试。"
+      "h": "49b5d982b09d",
+      "t": "**可以，使用名为 Object Mask 的工具。** 你点击人物或在人物周围画一个框，Kdenlive 就会为片段的该部分生成遮罩。我们没有试过。"
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[1].t[0]": {
       "h": "370694f2b441",
@@ -425,8 +425,8 @@
       "t": "Kdenlive 能编辑 HDR 视频吗？"
     },
     "rev:kdenlive:qa[2][1]": {
-      "h": "548a08c03957",
-      "t": "**暂时别向客户承诺。** 许多效果和转场会丢失 10-bit 色彩，而且我们还没测试 HDR。\n\n请先导出一小段检查效果。"
+      "h": "a91065ad35f6",
+      "t": "**我们不能说它已经准备好了。** 许多特效和转场会丢失 10 位色彩，而且我们没有测试 HDR。"
     },
     "rev:kdenlive:qa[2][2]": {
       "h": "e59c9136fddd",
@@ -437,8 +437,8 @@
       "t": "Kdenlive 适合替代 Final Cut Pro 吗？"
     },
     "rev:kdenlive:qa[3][1]": {
-      "h": "a5ecb3d467a4",
-      "t": "**如果你要离开 Mac 平台，或想用免费软件，那就值得切换。** 你会失去磁性时间线、通过描述来查找镜头，以及竖屏视频自动构图功能。\n\n你仍然可以使用色轮、多机位剪辑和对象跟踪。在我们的 Mac 上，导出耗时超过 Final Cut Pro 的两倍。"
+      "h": "6cf052e594ff",
+      "t": "**如果你要离开 Mac，或者想要免费软件，那就适合。** 你会失去磁性时间线、通过描述找镜头，以及竖屏视频的自动取景。\n\n你仍保留色轮、多机位编辑和对象跟踪。在我们这台 Mac 上，一部五分钟短片的导出时间是 Final Cut Pro 的两倍多。"
     },
     "rev:kdenlive:qa[3][2]": {
       "h": "53f703dd9dd4",
@@ -473,8 +473,8 @@
       "t": "我们在 Mac 上试用的 3 个 Premiere Pro 项目，Kdenlive 都无法打开。"
     },
     "rev:kdenlive:note:exchange": {
-      "h": "0a1206322e6e",
-      "t": "我们从 Premiere 导出的 12 条时间线，在 Kdenlive 中稍作编辑后，没有一条能完整保留。Kdenlive 打开时，其中 9 条看起来已经不对，另外 3 条回到 Premiere 后镜头变短了。迁移整个项目之前，请先检查一小段序列。"
+      "h": "bc5d33127496",
+      "t": "我们从 Premiere 导出的 12 条时间线，在 Kdenlive 里稍作编辑后没有一条完整保留。Kdenlive 打开时已有九条看起来不对，其余三条回到 Premiere 时镜头变小了。"
     },
     "rev:kdenlive:note:multicam": {
       "h": "6b7469f433fa",
@@ -580,22 +580,6 @@
       "h": "19a208e5c570",
       "t": "CC BY-SA 3.0 IGO"
     },
-    "gr:reviews/kdenlive:Premiere Pro:Development.s": {
-      "h": "dc3402f52085",
-      "t": "我们确认 Premiere Pro 在五个月有更新：2026 年 1 月、4 月、6 月、9 月和 11 月。我们无法找到其余七个月的发布日期。"
-    },
-    "gr:reviews/kdenlive:Premiere Pro:Development.st": {
-      "h": "5f1009f86533",
-      "t": "没有公开记录"
-    },
-    "gr:reviews/kdenlive:Premiere Pro:Performance.s": {
-      "h": "83a8b7a185cb",
-      "t": "在我们拒绝授予访问 Documents、Desktop 和 Downloads 文件夹的权限后，Premiere Pro 27.0.1 无法启动。在更早的一次测试中，我们只计时了两项小操作，而评分需要三项共同任务。"
-    },
-    "gr:reviews/kdenlive:Premiere Pro:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "未评分"
-    },
     "gr:reviews/kdenlive:Kdenlive:Performance.s": {
       "h": "1bcd84994b19",
       "t": "我们在 [CapCut 对比](/apps/alternatives/capcut/#performance)中评估了 Kdenlive 的速度。"
@@ -651,6 +635,10 @@
     "rev:kdenlive:method[20][0]": {
       "h": "385c0fcd048d",
       "t": "崩溃报告来自公开帖子和评论。我们没有复现这些问题。"
+    },
+    "rev:kdenlive:perf": {
+      "h": "9812225ab8f5",
+      "t": "2026 年 12 月 27 日，我们在同一台 Mac 上用相同的片段为四款编辑器计时。没有看到任何时间的 AI 模型检查了每一步在哪里结束。Premiere Pro 的第四轮在最后一个计时步骤之后停止，我们保留了这一轮的时间。Premiere Pro 跑了五轮，另外三款编辑器各跑三轮。评级采用中间时间。Premiere Pro 打开项目时，有两轮用了约 1.5 秒，另外三轮用了约 6 秒。如果只算前三轮，它的评级是 C（62.0）。项目打开约五秒后，Premiere Pro 的“Progress Dashboard”图标会再变化一次。我们没有计入这第二次变化。如果计入，Premiere Pro 会得 D（38.1）。Kdenlive 的打开和导入时间包括它自己的小提示，这些提示在全部加载完成后才消失。去掉这些提示，Kdenlive 会得 D（30.1）。"
     }
   }
 }

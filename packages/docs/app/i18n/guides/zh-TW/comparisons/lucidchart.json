@@ -117,12 +117,12 @@
       "t": "Excalidraw 是免費的瀏覽器白板，適合**一起草擬流程**。"
     },
     "alt:lucidchart:app:excalidraw.slides[0].alt": {
-      "h": "31aef7811ff5",
-      "t": "Excalidraw 中的發布計畫。將 Build 方塊往右拖再拖回來，箭頭仍會連在方塊上。"
+      "h": "b73d1aee06a2",
+      "t": "Excalidraw 中以共用連結存取的流程圖。「Has access?」菱形圖形被往下拖曳，三條綁定的箭頭全都跟著移動，接著又復原回起點。"
     },
     "alt:lucidchart:app:excalidraw.slides[0].clip.alt": {
-      "h": "31aef7811ff5",
-      "t": "Excalidraw 中的發布計畫。將 Build 方塊往右拖再拖回來，箭頭仍會連在方塊上。"
+      "h": "b73d1aee06a2",
+      "t": "Excalidraw 中以共用連結存取的流程圖。「Has access?」菱形圖形被往下拖曳，三條綁定的箭頭全都跟著移動，接著又復原回起點。"
     },
     "alt:lucidchart:app:excalidraw.slides[1].alt": {
       "h": "9eff4aec2802",
@@ -397,8 +397,8 @@
       "t": "**大型結構圖會變得擁擠。**使用者表示，瀏覽許多資料表很困難，左側邊欄也容易變得雜亂。"
     },
     "alt:lucidchart:app:drawdb.rev.bad[2]": {
-      "h": "2e58a4406f59",
-      "t": "**匯入後請檢查是否缺少檢視表。** drawDB 可能匯入資料表，卻不警告就漏掉檢視表。一名 SQLite 使用者回報相同情況。"
+      "h": "c84d2e4df000",
+      "t": "**匯入 SQL 時可能無警示地捨棄檢視表。** drawDB 可匯入表格但漏掉檢視表（我們的在 PostgreSQL 上如此，一名 SQLite 使用者也回報相同情況）。"
     },
     "alt:lucidchart:app:drawdb.rev.q[0].text": {
       "h": "e16782555c1c",
@@ -461,8 +461,8 @@
       "t": "draw.io 提供**免費範本和圖形庫**，適合製作正式圖表。如果要把 Lucidchart 的作品搬過來，可以試試 VSDX 副本。"
     },
     "alt:lucidchart:app:drawio.rev.intro": {
-      "h": "7a4f955f77ac",
-      "t": "**請使用 VSDX，不要使用較舊的 VDX 格式。**匯入後請檢查標點符號。"
+      "h": "b6f6f521de3c",
+      "t": "**請使用 VSDX，不要使用舊的 VDX 格式。**"
     },
     "alt:lucidchart:app:drawio.rev.good[0]": {
       "h": "97040ce879ae",
@@ -481,8 +481,8 @@
       "t": "**即時協作取決於儲存位置。**draw.io 的開發者表示，在部分平台上，使用者可以即時共同編輯。GitHub 上的開源版本則不支援此功能。"
     },
     "alt:lucidchart:app:drawio.rev.bad[1]": {
-      "h": "4b2db64da29a",
-      "t": "**draw.io 可以匯入 Lucidchart JSON，但這種檔案可能不容易取得。**開發團隊建議使用鍵盤快捷鍵複製並貼上圖表。完成後請檢查連接線。"
+      "h": "4de34f24d8ee",
+      "t": "**draw.io 可以匯入 Lucidchart JSON，但取得該檔案可能很困難。** 其開發商建議使用鍵盤快捷鍵複製並貼上圖表。"
     },
     "alt:lucidchart:app:drawio.rev.bad[2]": {
       "h": "dc9f2646aae4",
@@ -545,8 +545,8 @@
       "t": "Lucidchart 的 Mermaid 支援"
     },
     "alt:lucidchart:compat.table.takeaway": {
-      "h": "86ff03c54a5b",
-      "t": "請保留原始檔，並檢查轉移的內容。draw.io 的開發團隊建議複製並貼上圖表。"
+      "h": "1851b0a1cd85",
+      "t": "draw.io 的開發商建議使用鍵盤快捷鍵複製並貼上圖表。"
     },
     "alt:lucidchart:compat.table.caption": {
       "h": "4de16aa5f4dc",
@@ -597,8 +597,8 @@
       "t": "可讀取 SQL 檔案"
     },
     "alt:lucidchart:compat.table.row[2].c[2]": {
-      "h": "19f55dde8d98",
-      "t": "Lucidchart 的 **SQL 匯出會省略關係**，所以請保留圖表以便重新連結資料表。我們在此開啟了 10 份已發布的範例資料庫 SQL 檔案中的 5 份（只測試開啟）。其餘五份都以語法錯誤停下，常常出在 CREATE TABLE 以外的敘述。未測試任何 Lucidchart 製作的 SQL 匯出。也請檢查是否缺少檢視表。一份 PostgreSQL 檔案的檢視表在匯入後被漏掉。"
+      "h": "0d4c8899ae9e",
+      "t": "Lucidchart 的 **SQL 匯出會省略關聯**，因此表格到達時彼此未連接。我們在此開啟了 10 個已發布的範例資料庫 SQL 檔案中的 5 個（僅開啟）；其餘五個以語法錯誤停止，通常出在 CREATE TABLE 以外的敘述。未測試任何 Lucidchart 產生的 SQL 匯出，而且一個 PostgreSQL 檔案的檢視表在匯入後被遺漏。"
     },
     "alt:lucidchart:compat.table.row[3].c[0]": {
       "h": "b92c45a7f145",
@@ -661,12 +661,12 @@
       "t": "復原移動"
     },
     "cmp:lucidchart:gridIntro": {
-      "h": "cc82b211b3bf",
-      "t": "**請確認您要如何將圖表傳回去。**Lucidchart 的 Visio 匯出功能需使用付費方案。在 draw.io 中，這項匯出功能需要 Atlassian 版本。"
+      "h": "5e78f5cda50c",
+      "t": "**Visio 匯出只在付費方案中提供。** Lucidchart 在付費方案提供此功能，在 draw.io 中則需要 Atlassian 版本。"
     },
     "cmp:lucidchart:takeaway": {
-      "h": "9308646866c9",
-      "t": "如果您的圖表從討論開始，而且速度比精緻度更重要，請改用 Excalidraw。\n\n如果圖表會放在文件或程式碼中，而且經常變動，請改用 Mermaid Live Editor。\n\n如果您主要設計資料庫，請改用 drawDB。\n\n使用 draw.io 製作以範本為基礎的正式圖表。分享前請檢查匯入的標籤。\n\n**如果團隊共用正式圖表庫**、需要 Lucidchart 的雲端和商業圖示，或經常交換 Visio 檔案，建議繼續使用 Lucidchart。匯出 Visio 檔案需要付費方案。\n\n如果您無法負擔重做的成本，請保留原始檔案。"
+      "h": "9eb377f3a9cf",
+      "t": "如果你的圖表一開始是從對話發展出來的，且速度比精緻度更重要，請改用 Excalidraw。\n\n如果你的圖表屬於文件或程式碼的一部分，而且經常變動，請改用 Mermaid Live Editor。\n\n如果你主要設計的是資料庫，請改用 drawDB。\n\n若要使用範本建立正式圖表，請選擇 draw.io。\n\n**如果你的團隊共用一套正式圖表函式庫**，需要其雲端與商業圖示，或需要交換 Visio 檔案，請繼續使用 Lucidchart。Visio 匯出需要付費方案。\n\n如果你無力重建原檔，請保留原檔。"
     },
     "cmp:lucidchart:method": {
       "h": "d1eb98808e65",
@@ -913,8 +913,8 @@
       "t": "可以用免費應用程式開啟 Lucidchart 檔案嗎？"
     },
     "cmp:lucidchart:qa[2][1]": {
-      "h": "ffb3574235d9",
-      "t": "**draw.io 可以匯入 Lucidchart JSON，但不容易取得這種檔案。** 開發團隊建議使用鍵盤快捷鍵複製並貼上圖表。之後請檢查連接線。Lucid 表示，連接到 Lucidchart 的 AI 助理可以將圖表轉成 Mermaid 文字，之後可以貼到 Mermaid Live Editor 或 Excalidraw。我們尚未測試貼到 draw.io，或將圖表轉成 Mermaid。另一種做法是將完成的圖表儲存為 PDF 或 SVG，並重新繪製仍需修改的圖表。Lucidchart 可以匯出不含關聯的 SQL，drawDB 可以讀取 SQL，但我們尚未確認這兩者間的轉換效果。"
+      "h": "6b64e05a4eb9",
+      "t": "**draw.io 可以匯入 Lucidchart JSON，但取得該檔案可能很困難。** 其開發商建議使用鍵盤快捷鍵複製並貼上圖表。Lucid 表示，連接 Lucidchart 的 AI 助手可以將圖表轉成 Mermaid 文字，再貼到 Mermaid Live Editor 或 Excalidraw 中。我們尚未測試複製到 draw.io 或將圖表轉換為 Mermaid。否則，請將完成的圖表存成 PDF 或 SVG，並重新繪製你仍會修改的圖表。Lucidchart 匯出的 SQL 不含關聯，而 drawDB 可以讀取 SQL，但我們尚未驗證這次轉移。"
     },
     "cmp:lucidchart:qa[2][2]": {
       "h": "22a19c726843",

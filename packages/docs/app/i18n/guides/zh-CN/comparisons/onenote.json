@@ -165,12 +165,12 @@
       "t": "**手写可能落错位置。** 下划线和高亮可能比它们的词高出大约两行。"
     },
     "alt:onenote:app:notecraft.rev.bad[1]": {
-      "h": "3c988faba7d1",
-      "t": "**不要只靠导出做备份。** 我们尝试导出时失败了，“文件”菜单也冻结了，所以请保留另一份副本。"
+      "h": "1ec16dfb73eb",
+      "t": "**Notebook 导出在 Agent-Native 中失败了。** 我们尝试时 File 菜单卡住了，无法导出 notebook。"
     },
     "alt:onenote:app:notecraft.rev.bad[2]": {
-      "h": "477933db0414",
-      "t": "**留好备份。** NoteCraft 开发商说这是早期版本。如果共享笔记本，要轮流编辑，因为 NoteCraft 无法合并修改。"
+      "h": "f2b5bf714a48",
+      "t": "**NoteCraft 的开发商称其为早期版本。** 两人共享一个笔记本时必须轮流编辑，因为 NoteCraft 无法合并更改。"
     },
     "alt:onenote:app:notecraft.rev.bad[3]": {
       "h": "bafbc73bf336",
@@ -277,8 +277,8 @@
       "t": "**细节放在一起。** 清单和表格可以放在同一页。"
     },
     "alt:onenote:app:affine.rev.bad[0]": {
-      "h": "a1f0d30bc849",
-      "t": "**保留原笔记本。** AFFiNE 桌面应用把 OneNote 导入列为实验功能。用副本试。"
+      "h": "fe81dd983a8a",
+      "t": "**AFFiNE 中的 OneNote 导入是实验性的。** 我们的导入拒绝了一个格式错误的部分，并丢失了手写内容。"
     },
     "alt:onenote:app:affine.rev.bad[1]": {
       "h": "6755872dd075",
@@ -385,8 +385,8 @@
       "t": "NoteCraft 可以导入 OneNote 笔记本，但**迁移后图片和笔迹可能会发生变化**。AFFiNE 将其 OneNote 导入功能标为实验性功能。"
     },
     "cmp:onenote:takeaway": {
-      "h": "941c3adefbae",
-      "t": "**如果你要打开旧笔记本**，并希望将页面存放在可备份的文件夹中，就选择 NoteCraft 桌面应用。确认副本无误之前，请保留原件。\n\n**如果你想从头开始，结合文字和草图**，就选择 AFFiNE。如果需要共享笔记本，或必须让笔迹保持原位，请继续使用 OneNote。\n\n复制学校或雇主的笔记本前，请先征得他们同意。"
+      "h": "e5317e3a5eb6",
+      "t": "**选择 NoteCraft 的桌面应用来打开旧笔记本**，并把页面存放在可自行备份的文件夹中。**选择 AFFiNE 从零开始**，把写作和草图混在一起。共享笔记本，或笔迹必须精确留在原位置时，请继续使用 OneNote。\n\n从学校或雇主那里拿走笔记本副本前，请先向他们确认。"
     },
     "cmp:onenote:method": {
       "h": "a3db23eff878",
@@ -569,8 +569,8 @@
       "t": "NoteCraft 存重要笔记安全吗？"
     },
     "cmp:onenote:qa[4][1]": {
-      "h": "cf24f21a08c5",
-      "t": "**请按 NoteCraft 制作者的建议保留备份。**它自家的桌面应用会保存可供复制的文件，但我们无法从 Agent-Native 导出笔记本。"
+      "h": "70a3cf10ebc6",
+      "t": "**NoteCraft 的开发商建议备份。** 其桌面应用会把页面存入可自行复制的文件夹，从 Agent-Native 导出在我们的测试中失败了。"
     },
     "cmp:onenote:qa[4][2]": {
       "h": "6108bf063147",

@@ -25,8 +25,8 @@
       "t": "**如果你会在 Ableton Live 中启动片段，openDAW 用起来会很熟悉。**和 Session View 一样，你可以同时启动一组片段。这样，在为副歌选定方案之前，你可以先试试两条贝斯线搭配同一组鼓点的效果。"
     },
     "rev:opendaw:result": {
-      "h": "953cadb54097",
-      "t": "**歌曲完成后，您可以将混音导出为音频。**也请保留 openDAW 项目，这样您之后还能修改音符和速度。"
+      "h": "cce083c82b0d",
+      "t": "**歌曲完成后，你可以把混音导出为音频。** 音符和速度编辑只留在 openDAW 项目本身中。"
     },
     "rev:opendaw:snag": {
       "h": "b412c6a6fe60",
@@ -105,8 +105,8 @@
       "t": "可以带过来的内容"
     },
     "rev:opendaw:compat.table.takeaway": {
-      "h": "a248f37686bc",
-      "t": "保留 Ableton Live Set，并将声部以 MIDI 和对齐的音轨形式移过来。"
+      "h": "9b2d621af2a8",
+      "t": "**openDAW 无法打开 Ableton Live Sets（.als）。** 请以 MIDI 迁移片段以保留可编辑音符，以对齐的音轨迁移成品声音。"
     },
     "rev:opendaw:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -197,8 +197,8 @@
       "t": "如果没有项目包，两个版本会各自保存一份副本，因此你在一个版本中开始制作的歌曲不会出现在另一个版本中。"
     },
     "rev:opendaw:story:saving.b[2].t[0]": {
-      "h": "1ad6e6f2d328",
-      "t": "我们尚未确认项目包在另一台 Mac 上打开时是否能保留声音，因此也请保存一份完成后的音频混音。"
+      "h": "2cea0379926a",
+      "t": "我们还没有检查打包文件在另一台电脑上打开时声音是否完整。"
     },
     "rev:opendaw:story:vst-instruments.heading": {
       "h": "f4e97b8afc2d",

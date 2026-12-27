@@ -105,8 +105,8 @@
       "t": "Läuft OmniGraffle auf meinem älteren Mac?"
     },
     "alt:omnigraffle:orig.rev.qa[1].a": {
-      "h": "93623f87199a",
-      "t": "Sie benötigen macOS 14 oder neuer auf einem Mac oder Version 16 oder neuer auf einem iPhone oder iPad. Testen Sie die kostenlose 14-tägige Testversion, bevor Sie bezahlen."
+      "h": "95c7be72c54e",
+      "t": "Du brauchst macOS 14 oder neuer auf einem Mac oder Version 16 oder neuer auf einem iPhone oder iPad. Omni Group bietet eine kostenlose 14-tägige Testversion an."
     },
     "alt:omnigraffle:orig.rev.qa[1].sources[0]": {
       "h": "0f2947f6762e",
@@ -137,12 +137,12 @@
       "t": "Excalidraw ist ein kostenloses Whiteboard zum Skizzieren mit Kollegen. Sie können **im Browser mitmachen, ohne ein Konto anzulegen**."
     },
     "alt:omnigraffle:app:excalidraw.slides[0].alt": {
-      "h": "31aef7811ff5",
-      "t": "Ein Einführungsplan in Excalidraw. Der Kasten „Build“ wird nach rechts und zurück gezogen, und seine Pfeile bleiben verbunden."
+      "h": "b73d1aee06a2",
+      "t": "Ein Zugriffs-Flussdiagramm mit geteiltem Link in Excalidraw. Die Raute „Has access?“ wird nach unten gezogen, alle drei verbundenen Pfeile folgen, dann wird alles auf den Anfang zurückgesetzt."
     },
     "alt:omnigraffle:app:excalidraw.slides[0].clip.alt": {
-      "h": "31aef7811ff5",
-      "t": "Ein Einführungsplan in Excalidraw. Der Kasten „Build“ wird nach rechts und zurück gezogen, und seine Pfeile bleiben verbunden."
+      "h": "b73d1aee06a2",
+      "t": "Ein Zugriffs-Flussdiagramm mit geteiltem Link in Excalidraw. Die Raute „Has access?“ wird nach unten gezogen, alle drei verbundenen Pfeile folgen, dann wird alles auf den Anfang zurückgesetzt."
     },
     "alt:omnigraffle:app:excalidraw.rev.intro": {
       "h": "a53890c4d8a1",
@@ -165,8 +165,8 @@
       "t": "**Es gibt keinen Zeichenmaßstab und keinen formellen Feinschliff.** Für Grundrisse stehen weder Lineale noch reale Maße zur Verfügung. Ein Nutzer warnt, der skizzenhafte Stil wirke bei Diagrammen für Kunden unprofessionell."
     },
     "alt:omnigraffle:app:excalidraw.rev.bad[1]": {
-      "h": "1dfc25dec9ca",
-      "t": "**Bestehende OmniGraffle-Zeichnungen kommen nicht mit.** Excalidraw kann OmniGraffle-Dateien nicht öffnen, und ein exportiertes SVG kommt als ein flaches, nicht bearbeitbares Bild an."
+      "h": "d55917223d36",
+      "t": "**Vorhandene OmniGraffle-Zeichnungen kommen nicht mit.** Excalidraw kann keine OmniGraffle-Dateien öffnen, und ein exportiertes SVG kann als ein flaches, nicht bearbeitbares Bild ankommen (bei uns geschah das)."
     },
     "alt:omnigraffle:app:excalidraw.rev.bad[2]": {
       "h": "201f01b76c3d",
@@ -305,8 +305,8 @@
       "t": "**Sie können eine Linie nicht aus dem Weg ziehen.** Flussdiagramme können mit langen Umwegen enden, und Ihre einzigen Kontrollen sind DOT-Styling oder das Wechseln von Layouts."
     },
     "alt:omnigraffle:app:graphviz.rev.bad[2]": {
-      "h": "42f8c0ba161e",
-      "t": "**Sehr große Netzwerke können im Browser scheitern.** Ein Nutzer berichtete, dass ein großes Diagramm im Webeditor nicht funktionierte. Testen Sie daher zuerst einen Ausschnitt."
+      "h": "0aeb1cf416fb",
+      "t": "**Sehr große Netzwerke können im Browser scheitern.** Ein Nutzer meldete, ein großes Diagramm sei im Web-Editor gescheitert."
     },
     "alt:omnigraffle:app:graphviz.rev.q[0].text": {
       "h": "c3f1a2e4d8e7",
@@ -397,8 +397,8 @@
       "t": "Kann OmniGraffle-Dateien nicht öffnen"
     },
     "alt:omnigraffle:compat.table.row[0].c[1]": {
-      "h": "26dc4727d649",
-      "t": "SVG öffnet sich als ein flaches Bild"
+      "h": "2055b6e8c2d9",
+      "t": "SVG kann sich als ein flaches Bild öffnen"
     },
     "alt:omnigraffle:compat.table.row[0].c[2]": {
       "h": "3eebd3a6af4f",
@@ -697,8 +697,8 @@
       "t": "Welche App kann Visio-Dateien öffnen?"
     },
     "cmp:omnigraffle:qa[4][1]": {
-      "h": "79e6af68cffb",
-      "t": "**Nur OmniGraffle, und dafür brauchst du Pro.** Prüfe nach dem Import den Text und die Formen."
+      "h": "f5f38ce681f0",
+      "t": "**Nur OmniGraffle, mit Pro.** Omni Group führt den Visio-Import als Pro-Funktion; wir haben hier keine Visio-Datei getestet."
     },
     "cmp:omnigraffle:qa[4][2]": {
       "h": "8b2748fcd748",

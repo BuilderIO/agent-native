@@ -296,7 +296,7 @@ export const lucidchartAlternatives: AlternativesGuide = {
         bad: [
           "**It does databases and nothing else.** Flowcharts, org charts and architecture diagrams need another tool.",
           "**Large schemas get crowded.** Users say navigating many tables is hard and the left sidebar gets cluttered.",
-          "**Check for missing views after import.** drawDB can import the tables and leave out the view without warning. A SQLite user reported the same.",
+          "**SQL imports can drop views with no warning.** drawDB can import the tables and leave out the view (ours did on PostgreSQL, and a SQLite user reported the same).",
         ],
         quotes: [
           {
@@ -356,8 +356,7 @@ export const lucidchartAlternatives: AlternativesGuide = {
       intro:
         "draw.io offers **free templates and shape libraries** for formal diagrams. Try a VSDX copy if you’re bringing work over from Lucidchart.",
       review: {
-        intro:
-          "**Use VSDX rather than the older VDX format.** Check punctuation after importing.",
+        intro: "**Use VSDX rather than the older VDX format.**",
         good: [
           "**Formal shapes that look finished.** draw.io is built around shape libraries and templates, so a flowchart or architecture diagram can look made for customers.",
           "**Free, with the source open.** The desktop app is free to use, and the editor source is open, so you can run draw.io on your own computer instead of keeping every diagram in Lucidchart’s cloud.",
@@ -365,7 +364,7 @@ export const lucidchartAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**Live teamwork depends on where you save.** draw.io’s makers say people can edit together in real time on some platforms. The open-source edition on GitHub can’t do that.",
-          "**draw.io can import Lucidchart JSON, but that file can be hard to get.** Its makers recommend copying and pasting the diagram with keyboard shortcuts. Check the connectors afterwards.",
+          "**draw.io can import Lucidchart JSON, but that file can be hard to get.** Its makers recommend copying and pasting the diagram with keyboard shortcuts.",
           "**SVG exports are for embedding, not for editing elsewhere.** draw.io’s makers warn that it is not an SVG editor and that SVG export is intended for embedding in web pages.",
         ],
         quotes: [
@@ -420,7 +419,7 @@ export const lucidchartAlternatives: AlternativesGuide = {
     heading: "Will your Lucidchart diagrams open?",
     table: {
       takeaway:
-        "Keep the original and check anything you move. draw.io’s makers recommend copying and pasting the diagram.",
+        "draw.io’s makers recommend copying and pasting the diagram with keyboard shortcuts.",
       columns: [
         "Lucidchart diagram in",
         "Database / SQL transfer",
@@ -457,7 +456,7 @@ export const lucidchartAlternatives: AlternativesGuide = {
               text: "SQL opens in part, Lucid route not tested",
             },
             { status: "partial", text: "Reads SQL files" },
-            "Lucidchart's **SQL export omits relationships**, so keep the diagram to reconnect tables. We opened 5 of 10 published sample-database SQL files here (opening only). The other five stopped with a syntax error, often on statements beyond CREATE TABLE. No Lucidchart-made SQL export was tested. Check for missing views too. A PostgreSQL file's view was left out after import.",
+            "Lucidchart's **SQL export omits relationships**, so tables arrive unconnected. We opened 5 of 10 published sample-database SQL files here (opening only); the other five stopped with a syntax error, often on statements beyond CREATE TABLE. No Lucidchart-made SQL export was tested, and a PostgreSQL file's view was left out after import.",
           ],
         },
         {

@@ -81,8 +81,8 @@
       "t": "**Les applications mobiles ne sont pas prêtes.** Android propose une version de test et l’application iPhone n’est pas encore sortie. Si votre liste de tâches est sur votre téléphone, gardez Todoist."
     },
     "rev:vikunja:v.bad[2]": {
-      "h": "3a817a034034",
-      "t": "**Vérifiez vos dates.** Il ne peut pas répéter selon une règle comme le premier mardi du mois, et un import CSV peut supprimer des règles de récurrence comme « every Friday » sans date, sans répétition et sans avertissement."
+      "h": "19a61a6f7f5f",
+      "t": "**Les dates répétitives ont des limites et peuvent disparaître à l’importation CSV.** Vikunja ne peut pas répéter selon une règle comme le premier mardi du mois, et notre importation CSV a supprimé “every Friday” sans date, sans répétition et sans avertissement."
     },
     "rev:vikunja:win.alt": {
       "h": "79d03d9025f0",
@@ -113,8 +113,8 @@
       "t": "Ce que vous importez"
     },
     "rev:vikunja:compat.table.takeaway": {
-      "h": "bee3a2bf6a7d",
-      "t": "Vérifiez chaque tâche importée avant de supprimer quoi que ce soit dans Todoist."
+      "h": "dd931853f23f",
+      "t": "Ni l’importation directe depuis Todoist ni une vraie exportation CSV de Todoist n’ont été testées ici, et notre CSV à deux lignes a supprimé une date répétitive sans avertissement."
     },
     "rev:vikunja:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -137,16 +137,16 @@
       "t": "Fonctionne après l’association des colonnes"
     },
     "rev:vikunja:compat.table.row[1].c[1]": {
-      "h": "c277457fa38a",
-      "t": "Mappez vous-même les colonnes de titre et de date d'échéance (en laissant la priorité non mappée) pour que les noms et les dates simples s'importent proprement. Les étiquettes dans le titre restent comme du texte brut, et **les dates récurrentes comme « every Friday » peuvent arriver sans date, sans répétition et sans avertissement**."
+      "h": "75e7e5386456",
+      "t": "Définissez vous-même les colonnes du titre et de la date d’échéance (dans notre CSV à deux lignes, laisser la priorité non mappée a emporté les deux noms et la date simple, tandis qu’une étiquette comme @Rooms restait dans le titre). **Les dates répétitives comme “every Friday” peuvent arriver sans date, sans répétition et sans avertissement**."
     },
     "rev:vikunja:story:sharing-in-vikunja.heading": {
       "h": "9a3f2bf6abb9",
       "t": "Puis-je partager un projet dans Vikunja ?"
     },
     "rev:vikunja:story:sharing-in-vikunja.body": {
-      "h": "06d3cfeaffa7",
-      "t": "**Oui, mais le partage gratuit de Todoist peut déjà suffire.** Todoist permet à cinq personnes au maximum d’accéder à chacun de cinq projets personnels, auxquels s’ajoutent cinq projets d’équipe.\n\nVikunja est intéressant lorsque vous dépassez ces limites ou que vous souhaitez héberger les tâches sur votre propre serveur, où le partage est gratuit quel que soit le nombre de personnes. Nous n’avons pas partagé de projet nous-mêmes.\n\nVous pouvez partager avec une personne, une équipe ou via un lien accessible sans compte. Vous choisissez si chacun peut uniquement consulter le projet ou aussi ajouter des tâches. Vous pouvez protéger un lien par un mot de passe ou le supprimer pour mettre fin à l’accès. Sur notre instance Linux auto-hébergée, le panneau affichait les listes d’utilisateurs et d’équipes vides et un seul bouton de partage par lien ; nous n’avons créé aucun lien et n’avons rien partagé.\n\n**Vérifiez l’offre si vous comptez utiliser son hébergement payant.** L’offre à €4 permet uniquement le partage par lien.\n\nLe partage entre comptes commence à €10 par mois pour cinq personnes au maximum."
+      "h": "7b2035d4d9a3",
+      "t": "**Oui, mais le partage gratuit de Todoist peut déjà suffire.** Todoist permet jusqu’à cinq personnes dans chacun de ses cinq projets personnels, avec cinq projets d’équipe en plus.\n\nVikunja a du sens lorsque vous dépassez ce cadre, ou si vous voulez les tâches sur votre propre serveur, où le partage est gratuit pour un nombre illimité de personnes. Nous n’avons pas partagé de projet nous-mêmes.\n\nVous pouvez partager avec une personne, avec une équipe, ou par un lien qui fonctionne sans compte. Vous décidez si chacun peut seulement regarder ou aussi ajouter des tâches, et vous pouvez mettre un mot de passe sur un lien ou le supprimer pour mettre fin à l’accès. Sur notre instance Linux auto-hébergée, le panneau affichait des listes d’utilisateurs et d’équipes vides et un bouton de partage par lien ; nous n’avons créé aucun lien et rien partagé.\n\n**L’hébergement payant divise le partage selon le plan.** Le plan à €4 ne partage que par lien, tandis que le partage entre comptes commence à €10 par mois pour jusqu’à cinq personnes."
     },
     "rev:vikunja:story:sharing-in-vikunja.credit[0]": {
       "h": "a2d53a534aab",
@@ -209,8 +209,8 @@
       "t": "Vikunja peut-il répéter des tâches et m’envoyer des rappels ?"
     },
     "rev:vikunja:story:repeating-in-vikunja.body": {
-      "h": "b3131157676f",
-      "t": "**Ça convient pour « toutes les 2 semaines », mais pas pour « tous les troisièmes vendredis ».** Vérifiez ensuite la date d’échéance, car « toutes les 2 semaines » la définit aussi à aujourd’hui.\n\nUne tâche peut se répéter le même jour chaque mois, mais les règles plus complexes ne sont pas encore prises en charge. Restez sur Todoist si vous en avez besoin.\n\n**Les rappels sont gratuits, mais l’envoi par e-mail nécessite une configuration.** Vous pouvez en ajouter plusieurs à une tâche ; ils s’affichent dans l’application.\n\nPour recevoir des e-mails, le serveur doit être configuré pour les envoyer. La version de test Android envoie aussi des rappels sur votre téléphone.\n\nDans Todoist, un rappel distinct pour une tâche nécessite une offre payante."
+      "h": "823ae241199e",
+      "t": "**Parfait pour “every 2 weeks”, mais pas pour “every third Friday”.** Taper “every 2 weeks” définit aussi la date d’échéance à aujourd’hui.\n\nUne tâche peut se répéter le même jour chaque mois, mais des règles plus compliquées ne sont pas encore prises en charge. Restez avec Todoist si vous dépendez de celles-ci.\n\n**Les rappels sont gratuits, mais l’e-mail nécessite une configuration.** Vous pouvez en ajouter plusieurs à une tâche, et ils apparaissent dans l’application.\n\nPour l’e-mail, le serveur doit être configuré pour l’envoyer. Sa version de test Android vous rappelle aussi sur votre téléphone.\n\nDans Todoist, un rappel séparé pour une tâche nécessite un plan payant."
     },
     "rev:vikunja:story:repeating-in-vikunja.img[0].alt": {
       "h": "1816a58d66ea",

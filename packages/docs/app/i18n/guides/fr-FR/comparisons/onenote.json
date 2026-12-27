@@ -165,12 +165,12 @@
       "t": "**L’écriture manuscrite peut arriver au mauvais endroit.** Les soulignements et les surlignages peuvent se trouver environ deux lignes au-dessus de leurs mots."
     },
     "alt:onenote:app:notecraft.rev.bad[1]": {
-      "h": "3c988faba7d1",
-      "t": "**Ne comptez pas sur l’export comme seule sauvegarde.** L’export a échoué et le menu File s’est figé lors de notre essai, alors gardez une autre copie."
+      "h": "1ec16dfb73eb",
+      "t": "**L'export de bloc-notes a échoué dans Agent-Native.** Le menu File s'est figé et nous n'avons pas pu exporter un bloc-notes lors de notre essai."
     },
     "alt:onenote:app:notecraft.rev.bad[2]": {
-      "h": "477933db0414",
-      "t": "**Gardez une sauvegarde.** Les créateurs de NoteCraft l'appellent une version précoce. Si vous partagez un bloc-notes, modifiez-le à tour de rôle car NoteCraft ne peut pas fusionner les changements."
+      "h": "f2b5bf714a48",
+      "t": "**Les créateurs de NoteCraft la présentent comme une version précoce.** Deux personnes qui partagent un carnet doivent modifier à tour de rôle, car NoteCraft ne peut pas fusionner les modifications."
     },
     "alt:onenote:app:notecraft.rev.bad[3]": {
       "h": "bafbc73bf336",
@@ -277,8 +277,8 @@
       "t": "**Gardez les détails ensemble.** Vous pouvez placer une liste de contrôle et un tableau sur la même page."
     },
     "alt:onenote:app:affine.rev.bad[0]": {
-      "h": "a1f0d30bc849",
-      "t": "**Gardez le bloc-notes original.** L'application de bureau d'AFFiNE liste l'import OneNote comme expérimental. Essayez-le avec une copie."
+      "h": "fe81dd983a8a",
+      "t": "**L’importation OneNote est expérimentale dans AFFiNE.** La nôtre a rejeté une section comme mal formée et a perdu l’écriture manuscrite."
     },
     "alt:onenote:app:affine.rev.bad[1]": {
       "h": "6755872dd075",
@@ -385,8 +385,8 @@
       "t": "NoteCraft peut importer des blocs-notes OneNote, mais **les images et les tracés au stylet peuvent changer lors du transfert**. AFFiNE indique que l’importation depuis OneNote est expérimentale."
     },
     "cmp:onenote:takeaway": {
-      "h": "941c3adefbae",
-      "t": "**Choisissez l’application de bureau de NoteCraft pour ouvrir d’anciens carnets** et stocker les pages dans des dossiers que vous pouvez sauvegarder. Gardez les originaux jusqu’à ce que vous ayez confiance dans la copie.\n\n**Choisissez AFFiNE pour repartir de zéro** en mêlant écriture et croquis. Gardez OneNote pour les carnets partagés ou si les traits du stylet doivent rester exactement à leur place.\n\nVérifiez auprès de votre école ou de votre employeur avant de copier un carnet qui leur appartient."
+      "h": "e5317e3a5eb6",
+      "t": "**Choisissez l’app bureau de NoteCraft pour ouvrir d’anciens carnets** et stocker les pages dans des dossiers que vous pouvez sauvegarder. **Choisissez AFFiNE pour repartir de zéro** en mêlant écriture et croquis. Gardez OneNote pour les carnets partagés ou lorsque les marques au stylet doivent rester exactement où vous les avez placées.\n\nVérifiez auprès de votre école ou de votre employeur avant de copier un carnet qui leur appartient."
     },
     "cmp:onenote:method": {
       "h": "a3db23eff878",
@@ -569,8 +569,8 @@
       "t": "NoteCraft est-il sûr pour des notes importantes ?"
     },
     "cmp:onenote:qa[4][1]": {
-      "h": "cf24f21a08c5",
-      "t": "**Gardez une sauvegarde, comme le recommandent les créateurs de NoteCraft.** Leur application de bureau enregistre des fichiers que vous pouvez copier, mais nous n’avons pas pu exporter de bloc-notes depuis Agent-Native."
+      "h": "70a3cf10ebc6",
+      "t": "**Les créateurs de NoteCraft recommandent une sauvegarde.** Sa propre app bureau enregistre les pages dans des dossiers que vous pouvez copier vous-même ; l’exportation depuis Agent-Native a échoué chez nous."
     },
     "cmp:onenote:qa[4][2]": {
       "h": "6108bf063147",

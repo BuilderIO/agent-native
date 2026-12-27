@@ -7,7 +7,7 @@ export const lightroomAlternatives: AlternativesGuide = {
   slug: "lightroom",
   lead: "What happens to **years of ratings and edits** when you move your photos out of Lightroom?",
   overview:
-    "All three let you keep photos on your computer. Stay with Lightroom if you rely on phone edits or shared online albums, and check ratings, albums and color before moving a library.",
+    "All three let you keep photos on your computer. Stay with Lightroom if you rely on phone edits or shared online albums, or if existing ratings, albums and RAW colors need to match.",
   original: {
     intro:
       "Adobe Lightroom is where many photographers **sort, edit and store their pictures**, from a quick phone fix to a whole wedding.",
@@ -110,7 +110,7 @@ export const lightroomAlternatives: AlternativesGuide = {
   apps: {
     darktable: {
       intro:
-        "darktable is a free, open-source organizer and RAW editor for photographers who want **detailed control over a whole shoot**. Allow time to learn it.",
+        "darktable is a free, open-source organizer and RAW editor for photographers who want **detailed control over a whole shoot**. Its modules and layout take longer to learn than Lightroom’s.",
       slides: [
         {
           ...clipSlide({
@@ -142,8 +142,8 @@ export const lightroomAlternatives: AlternativesGuide = {
           "**It covers the everyday jobs.** You get star ratings, albums that fill themselves, comparing shots side by side, copying edits across a shoot, HDR and printing.",
         ],
         bad: [
-          "**The Mac download we checked had no developer signature.** Get it only from the makers’ site and check their installation guidance if macOS blocks it.",
-          "**Try a finished shoot first.** The many tools and unfamiliar names can slow you down in the first week.",
+          "**The Mac download we checked had no developer signature.** macOS blocks it on first launch until you allow it in Privacy and Security.",
+          "**Its many tools and unfamiliar names have a steep learning curve.** Finding everyday adjustments can slow you down in the first week.",
           "**AI tools need setup.** Each job needs a model download, from selecting a subject to reducing noise or enlarging a photo, and there’s no dedicated Sky or Subject button.",
           "**There’s no phone app or online storage.** You’ll need to sync folders yourself to use a second computer.",
         ],
@@ -160,7 +160,7 @@ export const lightroomAlternatives: AlternativesGuide = {
           },
           {
             q: "Will my RAW photos look the same in darktable?",
-            a: "**Expect to adjust brightness first.** Most photos looked darker than their camera previews, so check one before copying edits across a shoot.",
+            a: "**Most RAW photos looked darker than their camera previews.** You will likely need to raise exposure before matching a Lightroom export.",
             sources: [
               ["Where our RAW photos came from", "https://raw.pixls.us/"],
             ],
@@ -224,17 +224,17 @@ export const lightroomAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "In LightCraft for Mac, you can go from comparing two shots to adjusting the light without leaving the app. Look closely at the colors before you move a whole library.",
+          "In LightCraft for Mac, you can go from comparing two shots to adjusting the light without leaving the app. RAW color rendering differs from Lightroom’s, even with matching sliders.",
         good: [
           "**Import a Classic catalog with the desktop app.** It brings over ratings, flags, collections and many edits.",
           "**You keep the originals.** The desktop app saves changes separately on your computer.",
           "**Compare photos side by side.** In LightCraft for Mac, we could rate the two shots and flag a favorite.",
         ],
         bad: [
-          "**Check the catalog and presets before moving a shoot.** The web app couldn’t import a catalog or let us select a preset file.",
-          "**Compare RAW color before switching.** PHLEARN and Manuel Rossi both found older releases produced a flatter look than Lightroom.",
-          "**Check automatic masks.** Sky included part of the mountains in our lake photo, so draw a gradient by hand for more control.",
-          "**Keep a backup.** Its makers call it alpha software, and it doesn’t keep a second copy online.",
+          "**The web app can’t import a Lightroom catalog or open its preset picker.** Catalog and preset import require the standalone desktop app.",
+          "**RAW color can look flatter than Lightroom’s.** PHLEARN and Manuel Rossi both found older releases produced a flatter result from the same files.",
+          "**Automatic masks can spill into the background.** Sky included part of the mountains in our lake photo, so a hand-drawn gradient gives tighter control.",
+          "**It’s still alpha software with no cloud backup.** Everything stays on one computer, with no online copy to fall back on.",
         ],
         clip: {
           src: "/store-preview/guides/lightroom/lightcraft-temp-clip.mp4?v=22227f614c",
@@ -256,7 +256,7 @@ export const lightroomAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Does LightCraft work with my camera?",
-            a: "**Try a full-size export from your own camera.** The Mac app opened our Canon files, but the web app crashed on some high-resolution photos.\n\nLightCraft lists only preview support for Nikon High Efficiency files, uncompressed files from some Nikon models and compressed Olympus and OM System files.",
+            a: "**Most Canon, Nikon, Sony, Fujifilm and Panasonic RAW files are supported, though large web exports crashed.** The Mac app opened our Canon files, while the web app crashed on our 45-to-60-megapixel exports and most 42-megapixel batches.\n\nLightCraft lists only preview support for Nikon High Efficiency files, uncompressed files from some Nikon models and compressed Olympus and OM System files.",
             sources: [
               [
                 "LightCraft’s camera notes",
@@ -276,7 +276,7 @@ export const lightroomAlternatives: AlternativesGuide = {
           },
           {
             q: "Will my Lightroom presets look right in LightCraft?",
-            a: "**Check the result on a familiar photo.** LightCraft’s desktop app can import preset files, but photographer Manuel Rossi found that even matching slider values gave a dark photo a gray, hazy look.",
+            a: "**Colors can differ even with matching slider values.** LightCraft’s desktop app imports preset files, but photographer Manuel Rossi found matching settings gave a dark photo a gray, hazy look.",
             sources: [
               [
                 "A photographer’s side-by-side test",
@@ -312,7 +312,7 @@ export const lightroomAlternatives: AlternativesGuide = {
         bad: [
           "**RawTherapee doesn’t manage a catalog like Lightroom’s.** You can give photos star ratings, but darktable also keeps a library database with collections on your computer.",
           "**Printing and uploading are not part of it.** You export a finished photo and print or share it from another app.",
-          "**Plan to learn its ways.** Its makers aim it at people who are eager to learn and ready to read the documentation, so expect to spend time learning them before a shoot depends on it.",
+          "**It has a steeper learning curve than Lightroom.** Its makers aim it at photographers willing to learn its controls and read the documentation.",
         ],
         quotes: [
           {
@@ -349,7 +349,7 @@ export const lightroomAlternatives: AlternativesGuide = {
           },
           {
             q: "Does RawTherapee work with my camera?",
-            a: "**Try a few RAW files from your camera first.** RawTherapee supports many cameras, but some files need extra steps to open.",
+            a: "**RawTherapee supports many cameras, though some files need extra steps to open.** All 20 Canon, Nikon, Sony and Fujifilm RAW files we tried opened and exported.",
             sources: [
               [
                 "RawTherapee’s GitHub page",
@@ -381,7 +381,7 @@ export const lightroomAlternatives: AlternativesGuide = {
     heading: "Will your Lightroom library open?",
     table: {
       takeaway:
-        "**Move a finished shoot first**, and keep the Lightroom library until the copies match.",
+        "**None of the three brings over a full Lightroom library unchanged.** RAW files open widely, but catalogs, Smart Collections and color rendering differ.",
       columns: ["Lightroom catalog / XMP in", "RAW files", "What to expect"],
       rows: [
         {
@@ -415,7 +415,7 @@ export const lightroomAlternatives: AlternativesGuide = {
       caption:
         "We opened RAW files but didn’t test catalog or XMP import. LightCraft opens some Nikon, Olympus and OM System files only as previews.",
     },
-    body: "Export a full-size photo before moving the rest. Compare skin tones and bright skies against your finished version because even matching Lightroom preset values can produce different colors in LightCraft.",
+    body: "Even matching Lightroom preset values can produce different skin tones and skies in LightCraft, and large RAW exports crashed its web app.",
     evidence: {
       label: "darktable's manual on importing sidecar files from other apps",
       href: "https://docs.darktable.org/usermanual/5.8/en/overview/sidecar-files/sidecar-import/",
