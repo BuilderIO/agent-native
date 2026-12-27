@@ -546,6 +546,10 @@ function gradeCell(r: Listed, { field, i }: (typeof everyColumn)[number]) {
         ? r.reports + (r.reports === 1 ? " report" : " reports")
         : undefined,
     details: details.filter(Boolean).join(" "),
+    evidence:
+      field === "Performance" && r.performanceHref?.startsWith("https://")
+        ? r.performanceHref
+        : undefined,
   };
 }
 
@@ -613,7 +617,16 @@ function NarrowGrades({ item: r, hidden }: { item: Listed; hidden: boolean }) {
                   </dd>
                   {grade.details && (
                     <dd className="m-0 w-full leading-relaxed">
-                      {grade.details}
+                      {grade.evidence ? (
+                        <a
+                          className="relative z-10 underline"
+                          href={grade.evidence}
+                        >
+                          {grade.details}
+                        </a>
+                      ) : (
+                        grade.details
+                      )}
                     </dd>
                   )}
                 </div>
@@ -695,7 +708,10 @@ function Row({
       </td>
       {everyColumn.map((column) => {
         const { field } = column;
-        const { value, status, reports, details } = gradeCell(r, column);
+        const { value, status, reports, details, evidence } = gradeCell(
+          r,
+          column,
+        );
         const explanation = [reports, details].filter(Boolean).join(" · ");
         const grade =
           value === null ? (
@@ -716,7 +732,7 @@ function Row({
               <GradeLink
                 name={r.app}
                 label={field}
-                href={r.href}
+                href={evidence ?? r.href}
                 go={text.open}
                 side="bottom"
                 className="relative z-10 inline-flex rounded py-1"

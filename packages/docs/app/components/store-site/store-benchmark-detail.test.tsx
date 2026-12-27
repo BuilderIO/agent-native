@@ -345,6 +345,14 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
       ] as const)
         if (row.id === "marktext")
           delete (expected as Record<string, unknown>)[key];
+      // oracle-change: Only the tldraw comparison uses the new picture board. The ranking retains Excalidraw’s seating-chart evidence.
+      if (slug === "tldraw" && row.id === "excalidraw") {
+        expect(row.performance).toBe(100);
+        expect(row.performanceHref).toContain("/tldraw-excalidraw/README.md");
+        expect(guideEntry?.performance).toBe(row.performance);
+        delete (expected as Record<string, unknown>).performanceHref;
+        delete (expected as Record<string, unknown>).performanceNote;
+      }
       expect(page.scores).toContainEqual(expect.objectContaining(expected));
       expect(html.split('id="score-' + row.id + '"')).toHaveLength(2);
       expect(decodeHtml(html)).toContain(row.app);
