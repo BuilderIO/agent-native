@@ -585,12 +585,12 @@
       "WordCraft": 5,
       "ONLYOFFICE Document Editor": 4
     },
-    "note": "Graded on opening only. We used 12 DOCX files published on GOV.UK, the same format Google Docs can download. These were original Word documents, not exports from Google Docs. We compared them with Word’s layout.",
+    "note": "The grade covers opening 12 Word files, not saving changes. They were original documents, not Google Docs downloads.",
     "notes": {
-      "GenOffice Docs": "GenOffice Docs 0.15.259 on a Mac repeated some link text in one document and showed question marks in place of checkboxes in another.",
-      "LibreOffice Writer": "We compared PDFs made by LibreOffice Writer 26.8.4.1 on Linux without opening a window. The computer used substitute fonts, which can change line and page breaks. We checked layout, not the exact shape of the letters.",
-      "WordCraft": "We used WordCraft 0.21.0’s web edition on a Mac and loaded the Mac’s fonts from the toolbar.",
-      "ONLYOFFICE Document Editor": "Four originals kept their layout in ONLYOFFICE 10.0.0 on a Mac. In a volunteer form, part of the table for available days ran off the right edge of the page."
+      "GenOffice Docs": "One document showed the same link text twice. Another showed question marks instead of checkboxes.",
+      "LibreOffice Writer": "Substitute fonts can shift line and page breaks. The grade covers PDF layout, not the exact shapes of letters.",
+      "WordCraft": "The layout grade covers WordCraft with the Mac’s fonts loaded from the toolbar.",
+      "ONLYOFFICE Document Editor": "Check wide tables before printing. Part of a volunteer schedule ran off the right edge of the page."
     }
   },
   "indesign": {
