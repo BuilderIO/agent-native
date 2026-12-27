@@ -77,8 +77,8 @@
       "t": "**Las canciones grandes pueden ir lentas.** Cambiar o exportar una canción muy densa en el sitio web tardó lo suficiente como para interrumpir el trabajo."
     },
     "rev:opendaw:perf": {
-      "h": "29a9d368a242",
-      "t": "**Espera pausas cuando una canción se hace grande.** En una canción muy densa en el sitio web de openDAW, mover cada nota a una nueva tonalidad llevó varios segundos y guardar el audio llevó casi medio minuto.\n\nEl gráfico lo muestra junto a Helio, un editor de notas gratuito que hizo cada uno de esos trabajos en menos de un segundo. Las canciones más pequeñas pueden parecer más rápidas, pero no cronometramos ninguna.\n\nNo cronometramos Ableton Live ni la edición que instalas con Get."
+      "h": "347ff8350ff0",
+      "t": "**Espera pausas cuando una canción se hace grande.** En una canción muy densa en el sitio web de openDAW, trasladar todas las notas a una nueva tonalidad llevó varios segundos y guardar el audio casi medio minuto.\n\nEl gráfico lo muestra junto a Helio, un editor de notas gratuito que hizo cada una de esas tareas en menos de un segundo. Las canciones más pequeñas pueden parecer más rápidas, pero no cronometramos ninguna.\n\nCronometramos el sitio web frente a Ableton Live por separado en un Mac con 16 pistas de audio. La nota aquí procede de la prueba en Linux frente a Helio."
     },
     "rev:opendaw:method[0][0]": {
       "h": "8e84ecfc1894",
@@ -435,14 +435,6 @@
     "orig:ableton-live:st:helio-arpeggios.img[0].alt": {
       "h": "976852e40adb",
       "t": "Cinco patrones de arpegio en un menú de Helio, de Alberti a Up and down, junto a las notas que generó uno de ellos"
-    },
-    "gr:reviews/opendaw:Ableton Live:Performance.s": {
-      "h": "b89f13cf6a1a",
-      "t": "No medimos Ableton Live porque no tenemos una copia con la sesión iniciada."
-    },
-    "gr:reviews/opendaw:Ableton Live:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "Aún no se puede probar"
     },
     "rev:opendaw:note:cut-clips": {
       "h": "e45244cdc445",

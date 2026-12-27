@@ -85,8 +85,8 @@
       "t": "Quatro partes em cores diferentes no editor de notas do Helio, com A Dorian e A Ionian indicadas na parte superior"
     },
     "rev:helio:perf": {
-      "h": "3a2456c3c3cc",
-      "t": "**Helio continua rápido até com uma música muito densa.** Abrir as notas, mudar todas para um novo tom e salvar o áudio final levou menos de um segundo em cada tarefa.\n\nNo openDAW, tivemos que esperar com a mesma música. Mover todas as notas levou vários segundos e salvar o áudio quase meio minuto, então espere pausas em um arranjo grande. Músicas menores podem parecer mais rápidas, mas não cronometramos nenhuma.\n\nCronometramos o site do openDAW, não a edição instalada pelo Get. Não cronometramos Ableton Live."
+      "h": "46054e8734b3",
+      "t": "**Helio continua rápido até com uma música muito densa.** Abrir as notas, mudar todas para um novo tom e salvar o áudio final levou menos de um segundo em cada tarefa.\n\nNo openDAW, tivemos que esperar com a mesma música. Mover todas as notas levou vários segundos e salvar o áudio quase meio minuto, então espere pausas em um arranjo grande. Músicas menores podem parecer mais rápidas, mas não cronometramos nenhuma.\n\nCronometramos o site do openDAW, não a edição instalada pelo Get. Testamos o Ableton Live separadamente em um Mac com 16 faixas de áudio."
     },
     "rev:helio:method[0][0]": {
       "h": "8e84ecfc1894",
@@ -411,14 +411,6 @@
     "orig:ableton-live:st:helio-arpeggios.img[0].alt": {
       "h": "976852e40adb",
       "t": "Cinco padrões de arpejo em um menu do Helio, de Alberti a Up and down, ao lado das notas geradas por um deles"
-    },
-    "gr:reviews/helio:Ableton Live:Performance.s": {
-      "h": "b89f13cf6a1a",
-      "t": "Não cronometramos o Ableton Live porque não temos uma cópia com sessão iniciada."
-    },
-    "gr:reviews/helio:Ableton Live:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "Ainda não dá para testar"
     },
     "rev:helio:note:cut-clips": {
       "h": "17d64408c1fe",
