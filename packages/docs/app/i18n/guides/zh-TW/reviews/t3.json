@@ -153,8 +153,8 @@
       "t": "**T3 Code 表示，您可以從電腦匯入這些檔案。**"
     },
     "rev:t3:compat.table.row[2].c[0]": {
-      "h": "d16948e73a68",
-      "t": "未檢查"
+      "h": "b717b8284ec0",
+      "t": "測試需要登入 Conductor"
     },
     "rev:t3:compat.table.row[2].c[1]": {
       "h": "235bf1e7ee13",

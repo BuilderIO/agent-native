@@ -546,8 +546,8 @@
       "t": "OpenAI 說明其在 Mac 與 Windows 上提供語音輸入。我們在 Skydive 中使用打字要求，沒有測試語音輸入。DeskDive 需要額外的語音服務，該服務可以在本機執行。我們在 DeskDive 與 Freefall 中打字輸入，Freefall 的 Linux 版本沒有語音輸入。Opensky 在顯示卡上正確以語音讀回星期五的數量。LocalDive 在離線狀態下執行，但兩次要求都聽錯，並以提問回覆而非採取行動。"
     },
     "cmp:openai-skydive:row:starts-while-talking.note": {
-      "h": "1b4ed3b7d945",
-      "t": "OpenAI 表示 Skydive 常在你尚未說完時就開始動作。我們沒有測試那個時間點。Freefall 的命令列工具可以從部分轉錄內容開始執行。DeskDive 與 LocalDive 要等到最終轉錄內容完成才開始任務。我們無法確認 Opensky 何時開始。我們的 Linux 測試使用打字要求或預先錄好的句子，因此無法呈現這一點。"
+      "h": "5009ac815149",
+      "t": "OpenAI 表示 Skydive 常在你尚未說完時就開始動作。我們沒有測試那個時間點。Freefall 的命令列工具可以從部分轉錄內容開始執行。DeskDive 與 LocalDive 要等到最終轉錄內容完成才開始任務。Opensky 的程式碼會在你說話時顯示文字，但要等你停頓後才送出要求。我們的 Linux 測試使用打字要求或預先錄好的句子，因此無法呈現這一點。"
     },
     "cmp:openai-skydive:row:spreadsheet-edit.note": {
       "h": "f503841ab558",
@@ -720,6 +720,10 @@
     "alt:openai-skydive:app:freefall.slides[1].alt": {
       "h": "d948898cec2e",
       "t": "開啟了我們測試中使用的 Freefall 本地模型設定文字視窗的 LibreOffice Calc 工作表，顯示本機 Ollama 提供者且沒有託管服務"
+    },
+    "cmp:openai-skydive:row:spreadsheet-edit.reasons.why[0]": {
+      "h": "0105bd477764",
+      "t": "未列出 Linux 版本"
     }
   }
 }

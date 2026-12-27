@@ -546,8 +546,8 @@
       "t": "OpenAI 介绍称其在 Mac 和 Windows 上支持语音输入。我们在 Skydive 中使用的是打字请求，没有测试语音输入。DeskDive 需要单独的语音服务，该服务可以本地运行。我们在 DeskDive 和 Freefall 中都使用打字输入，后者的 Linux 构建没有语音输入功能。Opensky 在显卡机器上正确读出了星期五的数量。LocalDive 可以离线运行，但两次请求都被听错，最终以提问代替执行操作。"
     },
     "cmp:openai-skydive:row:starts-while-talking.note": {
-      "h": "1b4ed3b7d945",
-      "t": "OpenAI 表示 Skydive 经常在您说完话之前就开始操作。我们没有测试这个时序。Freefall 的命令行工具可以根据不完整的转写开始执行。DeskDive 和 LocalDive 要等最终转写完成后才开始任务。我们无法确认 Opensky 的启动时机。我们的 Linux 测试使用的是打字请求或预录的句子，无法展示这一点。"
+      "h": "5009ac815149",
+      "t": "OpenAI 表示 Skydive 经常在您说完话之前就开始操作。我们没有测试这个时序。Freefall 的命令行工具可以根据不完整的转写开始执行。DeskDive 和 LocalDive 要等最终转写完成后才开始任务。Opensky 的代码会在你说话时显示文字，但要等你停顿后才发送请求。我们的 Linux 测试使用的是打字请求或预录的句子，无法展示这一点。"
     },
     "cmp:openai-skydive:row:spreadsheet-edit.note": {
       "h": "f503841ab558",
@@ -720,6 +720,10 @@
     "alt:openai-skydive:app:freefall.slides[1].alt": {
       "h": "d948898cec2e",
       "t": "打开了我们测试中使用的 Freefall 本地模型配置文本窗口的 LibreOffice Calc 工作表，显示本地 Ollama 提供商且没有托管服务"
+    },
+    "cmp:openai-skydive:row:spreadsheet-edit.reasons.why[0]": {
+      "h": "0105bd477764",
+      "t": "未列出 Linux 版本"
     }
   }
 }

@@ -185,7 +185,15 @@ const trial = fields({
 const comparison = fields(
   {
     ...words("gridIntro", "takeaway", "method"),
-    grid: ["", fields({ rows: [":row", byId(fields({ note: text }))] })],
+    grid: [
+      "",
+      fields({
+        rows: [
+          ":row",
+          byId(fields({ note: text, reasons: [".why", list(text)] })),
+        ],
+      }),
+    ],
     feedback: [":fb", feedback],
     trial,
     additionalTrials: [":add", list(trial)],

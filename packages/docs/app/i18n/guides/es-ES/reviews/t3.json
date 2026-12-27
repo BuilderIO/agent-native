@@ -153,8 +153,8 @@
       "t": "**T3 Code dice que puede importarlos desde su ordenador.**"
     },
     "rev:t3:compat.table.row[2].c[0]": {
-      "h": "d16948e73a68",
-      "t": "No comprobado"
+      "h": "b717b8284ec0",
+      "t": "Probarlo exige iniciar sesión en Conductor"
     },
     "rev:t3:compat.table.row[2].c[1]": {
       "h": "235bf1e7ee13",

@@ -48,7 +48,7 @@ const marks = {
   missing: [IconX, "bg-white/5 text-[var(--b-text-secondary)]"],
   unknown: [IconQuestionMark, "bg-white/5 text-[var(--b-text-secondary)]"],
 } as const;
-export function Mark({ status }: { status: Status }) {
+export function Mark({ status, label }: { status: Status; label?: string }) {
   const t = useT();
   const { locale } = useOptionalLocale() ?? { locale: "en-US" as const };
   const [Glyph, style] = marks[status];
@@ -61,7 +61,8 @@ export function Mark({ status }: { status: Status }) {
     >
       <Glyph size={14} stroke={2.3} aria-hidden />
       <span className="sr-only">
-        {locale === "en-US" ? labels[status] : t(statusTextKeys[status])}
+        {label ??
+          (locale === "en-US" ? labels[status] : t(statusTextKeys[status]))}
       </span>
     </span>
   );
@@ -293,8 +294,19 @@ export function FeatureReport({
                 </thead>
                 <tbody>
                   {rows.map((row, index) => {
-                    const { id, name, values, note, sources, mod, tested } =
-                      row;
+                    const {
+                      id,
+                      name,
+                      values,
+                      reasons,
+                      note,
+                      sources,
+                      mod,
+                      tested,
+                    } = row;
+                    const cellLabel = (status: Status, i: number) =>
+                      (status === "unknown" && reasons?.[i]) ||
+                      statusLabel(status);
                     const hidden = !more && index >= limit;
                     const key = "matrix-" + id;
                     const open = expanded.includes(id);
@@ -361,18 +373,21 @@ export function FeatureReport({
                                         " · " +
                                         name +
                                         " · " +
-                                        statusLabel(status)
+                                        cellLabel(status, i)
                                       }
                                       aria-controls={key + "-notes"}
                                       aria-expanded={open}
                                       onClick={toggle}
                                       className="inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center"
                                     >
-                                      <Mark status={status} />
+                                      <Mark
+                                        status={status}
+                                        label={cellLabel(status, i)}
+                                      />
                                     </button>
                                   </TooltipTrigger>
                                   <TooltipContent className="max-w-xs">
-                                    {note || statusLabel(status)}
+                                    {note || cellLabel(status, i)}
                                   </TooltipContent>
                                 </Tooltip>
                               )}
@@ -389,6 +404,18 @@ export function FeatureReport({
                                 <p className="mt-0 mb-3 text-base leading-relaxed text-[var(--b-text-secondary)]">
                                   {note}
                                 </p>
+                              )}
+                              {apps.map(
+                                (app, i) =>
+                                  values[i] === "unknown" &&
+                                  reasons?.[i] && (
+                                    <p
+                                      key={app}
+                                      className="mt-0 mb-3 text-sm text-[var(--b-text-secondary)]"
+                                    >
+                                      {app} · {reasons[i]}
+                                    </p>
+                                  ),
                               )}
                               <div className="flex flex-wrap gap-x-5 gap-y-2">
                                 {sources.map((url, i) => {

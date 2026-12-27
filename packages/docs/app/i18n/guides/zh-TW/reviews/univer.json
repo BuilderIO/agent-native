@@ -145,12 +145,12 @@
       "t": "Univer 將 **Excel 匯入和匯出列為商業功能**，每月 $99 起。我們尚未試用商業版。"
     },
     "rev:univer:compat.table.row[1].c[0]": {
-      "h": "deba899946cd",
-      "t": "依其程式碼內建貼上功能"
+      "h": "688a964d1bf3",
+      "t": "已貼到不同儲存格"
     },
     "rev:univer:compat.table.row[1].c[1]": {
-      "h": "c089192987fa",
-      "t": "我們尚未嘗試以這種方式移轉清單。"
+      "h": "e5652ab291dc",
+      "t": "我們貼上了一個虛構的小清單，每個值都進到各自的儲存格。"
     },
     "rev:univer:compat.table.row[2].c[0]": {
       "h": "91bfd82ecb8b",
