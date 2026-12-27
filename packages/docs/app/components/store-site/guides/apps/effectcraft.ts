@@ -1,5 +1,10 @@
 import { afterEffectsPerformance } from "../after-effects-performance";
-import { clipSlide, effectcraftTilt3d, effectcraftTitle } from "../clips";
+import {
+  clipSlide,
+  effectcraftArctic,
+  effectcraftTilt3d,
+  effectcraftTitle,
+} from "../clips";
 import type { AppGuide } from "../types";
 import { creditParts, works } from "../works";
 
@@ -256,17 +261,6 @@ export const effectcraft: AppGuide = {
           ],
         },
         {
-          images: [
-            {
-              label: "EffectCraft",
-              src: "/store-preview/guides/effectcraft-review/effectcraft-title.webp",
-              alt: "A white title over a drawn harbor at sunset in EffectCraft, with the title’s layer above harbor.mp4 in the timeline",
-              width: 2880,
-              height: 1800,
-            },
-          ],
-        },
-        {
           text: [
             "**To add the title in another video editor, save it as ProRes 4444**, which keeps the background see-through.",
           ],
@@ -277,6 +271,7 @@ export const effectcraft: AppGuide = {
           ],
         },
       ],
+      clip: effectcraftArctic,
       credit: [
         "Source: ",
         {
