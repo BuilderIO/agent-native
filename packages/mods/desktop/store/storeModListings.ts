@@ -24,7 +24,8 @@ interface LocalWebModListing {
   readonly summary: string;
 }
 
-export const nativeToolListings = [
+// Keep these tools out of Store search until the Hex host is listed.
+export const hexToolListings = [
   {
     appId: "hex",
     id: "batch-transcription",
@@ -41,6 +42,9 @@ export const nativeToolListings = [
       "Find names and acronyms in pasted text, then add the ones you choose to Hex.",
     ),
   },
+] as const;
+
+export const nativeToolListings = [
   {
     appId: "bruno",
     id: "check-import",
