@@ -311,7 +311,7 @@ export const indesignAlternatives: AlternativesGuide = {
         },
       ],
       caption:
-        "We judged 16 of 20 IDML layouts after editing in DesignCraft and returning to InDesign. For Scribus, we checked a separate set of 20 on opening only.",
+        "DesignCraft counts layouts edited and reopened in InDesign; Scribus counts opening only, since it can’t save IDML.",
     },
     body: "Send a sample back to InDesign before moving the whole job. Front pages disappeared, line breaks changed, frames moved and some text lost italics or spacing.\n\nOne file crashed InDesign on reopening. Colors shifted in files that had lost their color profiles, though we didn’t establish the cause.\n\nKeep the original artwork. Choosing the pictures’ folder in DesignCraft’s Links panel brought back missing pictures and embedded them, but EPS art stayed missing.\n\nCheck the last line in every frame after installing the original fonts. Keep endnotes in InDesign because DesignCraft drops them without warning.",
     evidence: {
