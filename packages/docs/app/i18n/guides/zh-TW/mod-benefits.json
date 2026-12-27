@@ -2,7 +2,7 @@
   "units": {
     "mod:simple-sidebar:intro": {
       "h": "0dd00b27a208",
-      "t": "新訊息進來時，已釘選的聊天會留在原位。跨專案依序顯示「Pinned」和「Recents」，後者依最後傳送時間排列。每列只顯示提供者標誌、標題，以及一個狀態標記或簡短時間。"
+      "t": "**新訊息進來時，已釘選的聊天會留在原位**。跨專案依序顯示「Pinned」和「Recents」，後者依最後傳送時間排列。每列只顯示提供者標誌、標題，以及一個狀態標記或簡短時間。"
     },
     "mod:simple-sidebar:points.0": {
       "h": "85011d3749f7",
@@ -22,7 +22,7 @@
     },
     "mod:mail-priority-inbox:intro": {
       "h": "719072f5d62e",
-      "t": "優先查看需要你處理的對話，並依高、中、低分組，而不是面對一份沒有區別的清單。"
+      "t": "**優先查看需要你處理的對話，並依高、中、低分組**，而不是面對一份沒有區別的清單。"
     },
     "mod:mail-priority-inbox:points.0": {
       "h": "a01db5d6f0bc",
@@ -38,7 +38,7 @@
     },
     "mod:figcraft-classic-tools:intro": {
       "h": "f4fc21a9168a",
-      "t": "將工具列移到視窗頂端，左側放「Layers」、右側放「Design」，就像 Figma 早期的版面配置。"
+      "t": "**將工具列移到視窗頂端**，左側放「Layers」、右側放「Design」，就像 Figma 早期的版面配置。"
     },
     "mod:figcraft-classic-tools:points.0": {
       "h": "ee9ada9cbba3",
@@ -62,7 +62,7 @@
     },
     "mod:calendar-conflict-preview:intro": {
       "h": "f2ca52f0bcfc",
-      "t": "發送邀請前，先查看提議的會議時間會與哪些行程重疊。"
+      "t": "發送邀請前，先查看**提議的會議時間會與哪些行程重疊**。"
     },
     "mod:calendar-conflict-preview:points.0": {
       "h": "1b7a4598b97d",
@@ -78,7 +78,7 @@
     },
     "mod:browser-element-picker:intro": {
       "h": "ddc7d7a0447a",
-      "t": "在聊天旁的瀏覽器中選取頁面元素，它就會以可移除的標籤形式加入下一則訊息，顯示在撰寫區上方。標籤會標示元素名稱，讓你的要求指向頁面上的正確位置。"
+      "t": "在聊天旁的瀏覽器中**選取頁面元素，它就會以可移除的標籤形式加入下一則訊息**，顯示在撰寫區上方。標籤會標示元素名稱，讓你的要求指向頁面上的正確位置。"
     },
     "mod:browser-element-picker:points.0": {
       "h": "74457f3a12a5",
@@ -98,7 +98,7 @@
     },
     "mod:mail-split-pane:intro": {
       "h": "33a6e74ad524",
-      "t": "左側保留收件匣清單，右側閱讀選取的對話，不必逐一開啟訊息。"
+      "t": "**左側保留收件匣清單，右側閱讀選取的對話**，不必逐一開啟訊息。"
     },
     "mod:mail-split-pane:points.0": {
       "h": "0c1e0e4ed202",
@@ -114,7 +114,7 @@
     },
     "mod:excalidraw-code-window:intro": {
       "h": "c007b9e955e1",
-      "t": "在圖表相關部分旁邊放上易讀的程式碼範例。"
+      "t": "在圖表相關部分旁邊放上**易讀的程式碼範例**。"
     },
     "mod:excalidraw-code-window:points.0": {
       "h": "8021e987c6af",
@@ -130,7 +130,7 @@
     },
     "mod:inbox:intro": {
       "h": "c3a459bc821e",
-      "t": "「Inbox」位於「Pinned」和「Recents」上方，彙整跨專案等待處理的問題、核准事項和計畫審查。每個待處理聊天只會顯示一次；在原聊天中回覆後，就會回到原本的位置。"
+      "t": "「Inbox」位於「Pinned」和「Recents」上方，彙整**跨專案等待處理的問題、核准事項和計畫審查**。每個待處理聊天只會顯示一次；在原聊天中回覆後，就會回到原本的位置。"
     },
     "mod:inbox:points.0": {
       "h": "affa97e71f47",
@@ -150,7 +150,7 @@
     },
     "mod:photocraft-history-wipe:intro": {
       "h": "4893b8e2754d",
-      "t": "不用來回切換，就能查看編輯造成的變化。畫布上會同時顯示較早版本和目前畫面，中間有一道可拖曳的分隔線。"
+      "t": "不用來回切換，就能**查看編輯造成的變化**。畫布上會同時顯示較早版本和目前畫面，中間有一道可拖曳的分隔線。"
     },
     "mod:photocraft-history-wipe:points.0": {
       "h": "39ce1357974e",
@@ -174,7 +174,7 @@
     },
     "mod:calendar-focus-blocks:intro": {
       "h": "2668ac614eb2",
-      "t": "在忙碌的行事曆中找出一段完整的一到兩小時空檔，不必自己逐一檢查。"
+      "t": "在忙碌的行事曆中**找出一段完整的一到兩小時空檔**，不必自己逐一檢查。"
     },
     "mod:calendar-focus-blocks:points.0": {
       "h": "cc4f784cf8c4",
@@ -190,7 +190,7 @@
     },
     "mod:mail-compose-dock:intro": {
       "h": "8f509904ea40",
-      "t": "撰寫草稿時仍可查看收件匣，不會有撰寫視窗蓋住你正在回覆的郵件。"
+      "t": "撰寫草稿時**仍可查看收件匣**，不會有撰寫視窗蓋住你正在回覆的郵件。"
     },
     "mod:mail-compose-dock:points.0": {
       "h": "36f54328ef76",
@@ -202,7 +202,7 @@
     },
     "mod:mail-unanswered-questions:intro": {
       "h": "14e4c5cfd350",
-      "t": "發送回覆前，先找出對方訊息中的問題是否有尚未在草稿中回答。"
+      "t": "發送回覆前，先**找出對方訊息中的問題是否有尚未在草稿中回答**。"
     },
     "mod:mail-unanswered-questions:points.0": {
       "h": "da88744304c1",
@@ -214,7 +214,7 @@
     },
     "mod:calendar-meeting-briefs:intro": {
       "h": "b8442ab818ea",
-      "t": "準備會議時，可在活動中直接閱讀一份私人簡報。"
+      "t": "準備會議時，可在活動中直接閱讀**一份私人簡報**。"
     },
     "mod:calendar-meeting-briefs:points.0": {
       "h": "49022043c4ad",
@@ -270,7 +270,7 @@
     },
     "mod:squoosh-batch-compression:intro": {
       "h": "5fae88364937",
-      "t": "使用 Squoosh 的預設 JPEG 設定，將多張照片壓縮成 JPEG，並比較每張照片的原始大小和壓縮結果。您可以將完成的 JPEG 存成一個 ZIP 檔，或逐張下載。"
+      "t": "**使用 Squoosh 的預設 JPEG 設定，將多張照片壓縮成 JPEG**，並比較每張照片的原始大小和壓縮結果。您可以將完成的 JPEG 存成一個 ZIP 檔，或逐張下載。"
     },
     "mod:squoosh-batch-compression:points.0": {
       "h": "ecc984443478",
@@ -290,7 +290,7 @@
     },
     "mod:super-productivity-freshstart:intro": {
       "h": "1acd9089bb28",
-      "t": "一次將選取的逾期每日計畫移到今天或之後的日期，不會變更任何截止日。選取列會顯示可移動的選取任務數量。"
+      "t": "**一次將選取的逾期每日計畫移到今天或之後的日期**，不會變更任何截止日。選取列會顯示可移動的選取任務數量。"
     },
     "mod:super-productivity-freshstart:points.0": {
       "h": "e5f12ddcb96e",
@@ -310,7 +310,7 @@
     },
     "mod:super-productivity-focus3:intro": {
       "h": "0a9145be90fe",
-      "t": "在 Today 中最多將三個任務加上星號，讓它們固定在頂端，其餘任務則收合。高優先級任務和今天或更早到期的截止事項仍會顯示。"
+      "t": "**在 Today 中最多將三個任務加上星號，讓它們固定在頂端，其餘任務則收合**。高優先級任務和今天或更早到期的截止事項仍會顯示。"
     },
     "mod:super-productivity-focus3:points.0": {
       "h": "e74f12e5d908",
@@ -326,7 +326,7 @@
     },
     "mod:dbeaver-assistant:intro": {
       "h": "71a41c502cd5",
-      "t": "請助理說明一段較長 SQL 查詢中的某個部分。"
+      "t": "請助理**說明一段較長 SQL 查詢中的某個部分**。"
     },
     "mod:dbeaver-assistant:points.0": {
       "h": "ee6efe7cbbfe",
@@ -342,7 +342,7 @@
     },
     "mod:excalidraw-slides:intro": {
       "h": "e2cb86832335",
-      "t": "逐個畫格展示白板，並隱藏繪圖工具。"
+      "t": "**逐個畫格展示白板**，並隱藏繪圖工具。"
     },
     "mod:excalidraw-slides:points.0": {
       "h": "0a15e4a3277a",
@@ -358,7 +358,7 @@
     },
     "mod:excalidraw-dark:intro": {
       "h": "a7e406da8af2",
-      "t": "將 Desktop 切換為深色模式時，讓白板使用黑色畫布。"
+      "t": "將 Desktop 切換為深色模式時，讓白板使用**黑色畫布**。"
     },
     "mod:excalidraw-dark:points.0": {
       "h": "897b433c79c3",
@@ -374,7 +374,7 @@
     },
     "mod:opencode-review:intro": {
       "h": "a4c75873b3a8",
-      "t": "逐一檢視代理程式的變更檔案，完成檢視後標記為已檢閱，隨時掌握還有哪些檔案待處理。"
+      "t": "**逐一檢視代理程式的變更檔案**，完成檢視後標記為已檢閱，隨時掌握還有哪些檔案待處理。"
     },
     "mod:opencode-review:points.0": {
       "h": "ecbf976f60ed",
@@ -394,7 +394,7 @@
     },
     "mod:photocraft-darkroom:intro": {
       "h": "36c632155c51",
-      "t": "讓寬幅照片有更多空間，將編輯面板浮在深色畫布上。"
+      "t": "**讓寬幅照片有更多空間**，將編輯面板浮在深色畫布上。"
     },
     "mod:photocraft-darkroom:points.0": {
       "h": "da142ab163c6",
@@ -422,7 +422,7 @@
     },
     "mod:appflowy-assistant:intro": {
       "h": "21b10f441b90",
-      "t": "選取頁面上的文字後，直接詢問助理，不必先將文字複製到其他地方。"
+      "t": "**選取頁面上的文字後，直接詢問助理**，不必先將文字複製到其他地方。"
     },
     "mod:appflowy-assistant:points.0": {
       "h": "684d8b16b88a",
@@ -446,7 +446,7 @@
     },
     "mod:photocraft-agent-mentions:intro": {
       "h": "c395890e1718",
-      "t": "直接詢問助理您正在編輯的圖層，不必把圖層尺寸複製到聊天室。"
+      "t": "直接詢問助理**您正在編輯的圖層**，不必把圖層尺寸複製到聊天室。"
     },
     "mod:photocraft-agent-mentions:points.0": {
       "h": "452d2c8b53ea",
@@ -462,7 +462,7 @@
     },
     "mod:appflowy-export-markdown:intro": {
       "h": "903f83193050",
-      "t": "將 AppFlowy 中的頁面、空間或整個工作區匯出為一般 Markdown 檔案，方便您隨處保存、搜尋和編輯。"
+      "t": "將 AppFlowy 中的頁面、空間或整個工作區匯出為**一般 Markdown 檔案，方便您隨處保存、搜尋和編輯**。"
     },
     "mod:appflowy-export-markdown:points.0": {
       "h": "95f955f20010",
@@ -482,7 +482,7 @@
     },
     "mod:chrome-devtools-responsive-bar:intro": {
       "h": "a6faadea2633",
-      "t": "分享本機建置版本前，先找出需要左右捲動的頁面。"
+      "t": "分享本機建置版本前，先**找出需要左右捲動的頁面**。"
     },
     "mod:chrome-devtools-responsive-bar:points.0": {
       "h": "41b89e63ef86",
@@ -534,7 +534,7 @@
     },
     "mod:excalidraw-agent-mentions:intro": {
       "h": "cc60997a39d6",
-      "t": "將請求釘選在圖表中你希望代理程式修改的確切位置。"
+      "t": "**將請求釘選**在圖表中你希望代理程式修改的確切位置。"
     },
     "mod:excalidraw-agent-mentions:points.0": {
       "h": "1047a1a599c1",
@@ -550,7 +550,7 @@
     },
     "mod:excalidraw-export-grid:intro": {
       "h": "6fd16b62ee97",
-      "t": "分享在方格紙上繪製的平面圖時，讓比例保持可見。"
+      "t": "分享在方格紙上繪製的平面圖時，**讓比例保持可見**。"
     },
     "mod:excalidraw-export-grid:points.0": {
       "h": "df1cb40ff096",
@@ -582,7 +582,7 @@
     },
     "mod:excalidraw-insert-equation:intro": {
       "h": "470f8944b213",
-      "t": "將排版好的方程式放到畫布上，並保留之後修改所需的 LaTeX。"
+      "t": "將排版好的方程式放到畫布上，並**保留之後修改所需的 LaTeX**。"
     },
     "mod:excalidraw-insert-equation:points.0": {
       "h": "b7c51b0d100a",
@@ -598,7 +598,7 @@
     },
     "mod:excalidraw-paste-table:intro": {
       "h": "04472939afb6",
-      "t": "將試算表中的範圍放到畫布上，做成可編輯的表格。"
+      "t": "將試算表中的範圍放到畫布上，做成**可編輯的表格**。"
     },
     "mod:excalidraw-paste-table:points.0": {
       "h": "ff258d1c9e3c",
@@ -614,7 +614,7 @@
     },
     "mod:figcraft-compare-gaps:intro": {
       "h": "e991f3b243b8",
-      "t": "清楚看出一排卡片的欄或列從哪裡開始不再整齊。每對相鄰圖層之間的間距都會直接在畫布上以像素標示。"
+      "t": "**清楚看出一排卡片的欄或列從哪裡開始不再整齊**。每對相鄰圖層之間的間距都會直接在畫布上以像素標示。"
     },
     "mod:figcraft-compare-gaps:points.0": {
       "h": "068ded7219c9",
@@ -634,7 +634,7 @@
     },
     "mod:figcraft-export-presets:intro": {
       "h": "78108d51d67c",
-      "t": "一次將同一個圖層或外框匯出為 1x、2x 和 3x，不必手動逐一新增並命名各種尺寸。"
+      "t": "**一次將同一個圖層或外框匯出為 1x、2x 和 3x**，不必手動逐一新增並命名各種尺寸。"
     },
     "mod:figcraft-export-presets:points.0": {
       "h": "926fc5bbfcc5",
@@ -674,7 +674,7 @@
     },
     "mod:figcraft-simulate-colorblindness:intro": {
       "h": "7e8a84d0362d",
-      "t": "預覽色覺差異的讀者可能看到的頁面，找出只靠顏色才能理解的內容。"
+      "t": "預覽色覺差異的讀者可能看到的頁面，**找出只靠顏色才能理解的內容**。"
     },
     "mod:figcraft-simulate-colorblindness:points.0": {
       "h": "d7b1916b65fc",
@@ -694,7 +694,7 @@
     },
     "mod:vscode-canvas:intro": {
       "h": "dce7550b61f5",
-      "t": "將開啟的分頁攤開在可縮放的畫布上，每張卡片都是真正的編輯器。沿著匯入連線找到載入的檔案，並直接在那裡編輯。"
+      "t": "**將開啟的分頁攤開在可縮放的畫布上，每張卡片都是真正的編輯器**。沿著匯入連線找到載入的檔案，並直接在那裡編輯。"
     },
     "mod:vscode-canvas:points.0": {
       "h": "6cd09af83f54",
@@ -714,7 +714,7 @@
     },
     "mod:vscode-live-component:intro": {
       "h": "a972775c5cd3",
-      "t": "在 JSX 標籤正下方查看 React 元件的呈現結果。按住 Command 並拖曳數字，即可即時修改結果，不必先儲存。"
+      "t": "**在 JSX 標籤正下方查看 React 元件的呈現結果**。按住 Command 並拖曳數字，即可即時修改結果，不必先儲存。"
     },
     "mod:vscode-live-component:points.0": {
       "h": "504df6bbf158",
@@ -734,7 +734,7 @@
     },
     "mod:vscode-agent-workbench:intro": {
       "h": "2ac5670971a9",
-      "t": "用精簡的深色版面，讓聊天視窗和程式碼並排顯示，並在專屬的 Agents 視窗瀏覽代理程式工作階段。用一個快捷鍵即可在兩者間切換。"
+      "t": "**用精簡的深色版面，讓聊天視窗和程式碼並排顯示**，並在專屬的 Agents 視窗瀏覽代理程式工作階段。用一個快捷鍵即可在兩者間切換。"
     },
     "mod:vscode-agent-workbench:points.0": {
       "h": "d54d74951840",
@@ -754,7 +754,7 @@
     },
     "mod:vscode-code-move:intro": {
       "h": "73498fa9cf31",
-      "t": "將程式碼移到另一個檔案時，通常會顯示成大量刪除和大量新增。你可以先查看程式碼區塊移到哪裡，再只閱讀剩下的內容。"
+      "t": "**將程式碼移到另一個檔案時，通常會顯示成大量刪除和大量新增**。你可以先查看程式碼區塊移到哪裡，再只閱讀剩下的內容。"
     },
     "mod:vscode-code-move:points.0": {
       "h": "f6aa98b3f2eb",
@@ -774,7 +774,7 @@
     },
     "mod:vscode-pr-map:intro": {
       "h": "e3473fe20fae",
-      "t": "以檔案磚呈現提取要求中變更的所有檔案，依資料夾分組，變更越多的檔案磚越大。點選檔案磚即可開啟差異檢視。"
+      "t": "**以檔案磚呈現提取要求中變更的所有檔案**，依資料夾分組，變更越多的檔案磚越大。點選檔案磚即可開啟差異檢視。"
     },
     "mod:vscode-pr-map:points.0": {
       "h": "b8c5a5b4455f",
@@ -798,7 +798,7 @@
     },
     "mod:vscode-peel-stack:intro": {
       "h": "81fa530650b4",
-      "t": "將一疊提取要求合併成一個差異檢視，再抽出任一層，單獨查看該層的變更。"
+      "t": "**將一疊提取要求合併成一個差異檢視**，再抽出任一層，單獨查看該層的變更。"
     },
     "mod:vscode-peel-stack:points.0": {
       "h": "1f8a9ba459cf",
@@ -818,7 +818,7 @@
     },
     "mod:figcraft-explode-layers:intro": {
       "h": "5c5668e760da",
-      "t": "將畫框中的圖層在空間中分開，方便你選取被其他圖層遮住的圖層，不會更改文件。"
+      "t": "將畫框中的圖層在空間中分開，**方便你選取被其他圖層遮住的圖層**，不會更改文件。"
     },
     "mod:figcraft-explode-layers:points.0": {
       "h": "0b749a68623a",
@@ -838,7 +838,7 @@
     },
     "mod:figcraft-stress-test-text:intro": {
       "h": "338c35422fac",
-      "t": "在設計空間還不太緊之前，先查看翻譯後的文字變長約三分之一時，按鈕或標籤是否仍放得下。"
+      "t": "在設計空間還不太緊之前，先查看翻譯後的文字變長約三分之一時，**按鈕或標籤是否仍放得下**。"
     },
     "mod:figcraft-stress-test-text:points.0": {
       "h": "aa6f385ce5e6",
@@ -878,7 +878,7 @@
     },
     "mod:ghostty-fix-this-error:intro": {
       "h": "1aa3dac76734",
-      "t": "選取終端機錯誤訊息並按 Shift-Command-I，即可在 Ghostty 上方的浮動覆蓋視窗中取得建議的修正指令。只有選擇 Insert 時才會貼上指令，且不會自行執行。"
+      "t": "**選取終端機錯誤訊息並按 Shift-Command-I，即可在 Ghostty 上方的浮動覆蓋視窗中取得建議的修正指令**。只有選擇 Insert 時才會貼上指令，且不會自行執行。"
     },
     "mod:ghostty-fix-this-error:points.0": {
       "h": "206727e4168f",
@@ -914,7 +914,7 @@
     },
     "mod:ghostty-tag-agent:intro": {
       "h": "a3135e5cd068",
-      "t": "在配備 Apple 晶片的 Mac 上，於空白的 Ghostty Tag 提示字元輸入標籤，讓已登入的代理程式說明終端機錯誤，並在提示字元放入一個建議指令。按 Return 執行前，指令不會執行。"
+      "t": "在配備 Apple 晶片的 Mac 上，於空白的 Ghostty Tag 提示字元**輸入標籤，讓已登入的代理程式說明終端機錯誤**，並在提示字元放入一個建議指令。按 Return 執行前，指令不會執行。"
     },
     "mod:ghostty-tag-agent:points.0": {
       "h": "502e9a394b8e",
@@ -958,7 +958,7 @@
     },
     "mod:helio-arpeggio-patterns:intro": {
       "h": "d88be3d8d10c",
-      "t": "將選取的和弦以琶音模式播放，不必逐個寫出音符。"
+      "t": "將選取的和弦以琶音模式播放，**不必逐個寫出音符**。"
     },
     "mod:helio-arpeggio-patterns:points.0": {
       "h": "3cb40611f8b7",
@@ -982,7 +982,7 @@
     },
     "mod:lapce-review-changes:intro": {
       "h": "df10e9f9c45f",
-      "t": "從選單列逐項檢視 Git 專案的變更，並標記已實際檢查的項目。"
+      "t": "從選單列逐項檢視 Git 專案的變更，並**標記已實際檢查的項目**。"
     },
     "mod:lapce-review-changes:points.0": {
       "h": "704256c6d7af",
@@ -998,7 +998,7 @@
     },
     "mod:openclaw-prompt-preflight:intro": {
       "h": "b3769c4534af",
-      "t": "如果提示內容符合風險模式，送出時會先暫停並顯示警告，不會立即送出。您可以編輯提示，或選擇仍要送出。"
+      "t": "如果提示內容符合風險模式，**送出時會先暫停並顯示警告，不會立即送出**。您可以編輯提示，或選擇仍要送出。"
     },
     "mod:openclaw-prompt-preflight:points.0": {
       "h": "8155f7e9e1f4",
@@ -1034,7 +1034,7 @@
     },
     "mod:opencode-diff-bookmarks:intro": {
       "h": "7b8f14f805bb",
-      "t": "釘選常用的檔案和差異區塊，並一眼查看各工作區已檢查的進度。"
+      "t": "**釘選常用的檔案和差異區塊**，並一眼查看各工作區已檢查的進度。"
     },
     "mod:opencode-diff-bookmarks:points.0": {
       "h": "807911bc3de6",
@@ -1054,7 +1054,7 @@
     },
     "mod:opendaw-select-alternates:intro": {
       "h": "a576d3e4dc98",
-      "t": "讓每隔一個 hi-hat 音變輕，不必逐個挑出弱拍。"
+      "t": "**讓每隔一個 hi-hat 音變輕**，不必逐個挑出弱拍。"
     },
     "mod:opendaw-select-alternates:points.0": {
       "h": "22531e3b2ecc",
@@ -1070,7 +1070,7 @@
     },
     "mod:opendaw-strip-silence:intro": {
       "h": "4fb1b909d38d",
-      "t": "剪掉錄音中的安靜空檔，同時讓每個樂句與其他音軌保持同步。"
+      "t": "**剪掉錄音中的安靜空檔**，同時讓每個樂句與其他音軌保持同步。"
     },
     "mod:opendaw-strip-silence:points.0": {
       "h": "a9ec844deb49",
@@ -1218,7 +1218,7 @@
     },
     "mod:openslide-agent-mentions:intro": {
       "h": "54d21482d13b",
-      "t": "在投影片留言中標記 @Claude 或 @ChatGPT，就能針對選取的文字或區域取得建議，回覆會留在同一串討論中。只有你在留言或回覆中明確標記並發布的內容才會傳送，而且只會傳給已連線的助理；未標記的留言會留在本機。"
+      "t": "在投影片留言中標記 @Claude 或 @ChatGPT，就能**針對選取的文字或區域取得建議**，回覆會留在同一串討論中。只有你在留言或回覆中明確標記並發布的內容才會傳送，而且只會傳給已連線的助理；未標記的留言會留在本機。"
     },
     "mod:openslide-agent-mentions:points.0": {
       "h": "0eda83efc8d8",
@@ -1254,7 +1254,7 @@
     },
     "mod:openslide-print-handouts:intro": {
       "h": "7b6d72384357",
-      "t": "製作講義，每張 A4 紙上並排三張投影片和有橫線的筆記區，每張投影片旁有八行筆記空間。先儲存成 PDF 檢查圖表標籤是否太小，再列印給現場使用。"
+      "t": "製作講義，**每張 A4 紙上並排三張投影片和有橫線的筆記區**，每張投影片旁有八行筆記空間。先儲存成 PDF 檢查圖表標籤是否太小，再列印給現場使用。"
     },
     "mod:openslide-print-handouts:points.0": {
       "h": "767e61a384a4",
@@ -1274,7 +1274,7 @@
     },
     "mod:openslide-speaker-notes:intro": {
       "h": "a8f29fbf7471",
-      "t": "在 Presenter view 中為每張投影片設定時間目標，排練時就能一眼看出哪些投影片超時。目標會儲存在這台裝置上，觀眾看不到計時器。"
+      "t": "在 Presenter view 中為每張投影片設定時間目標，**排練時就能一眼看出哪些投影片超時**。目標會儲存在這台裝置上，觀眾看不到計時器。"
     },
     "mod:openslide-speaker-notes:points.0": {
       "h": "67526a7d18f1",
@@ -1294,7 +1294,7 @@
     },
     "mod:pdfcraft-agent-mentions:intro": {
       "h": "25dc176f8b33",
-      "t": "在相關條款旁提出問題，並將回答留在留言串中。"
+      "t": "在相關條款旁提出問題，並**將回答留在留言串中**。"
     },
     "mod:pdfcraft-agent-mentions:points.0": {
       "h": "370bbd5e36d7",
@@ -1310,7 +1310,7 @@
     },
     "mod:pdfcraft-find-duplicates:intro": {
       "h": "334fef9ec58f",
-      "t": "PdfCraft 在本機比較頁面，保留第一次出現的頁面，只選取後面的副本。"
+      "t": "PdfCraft 在本機比較頁面，保留第一次出現的頁面，**只選取後面的副本**。"
     },
     "mod:pdfcraft-find-duplicates:points.0": {
       "h": "e74b2d202356",
@@ -1342,7 +1342,7 @@
     },
     "mod:openpencil-copy-all-text:intro": {
       "h": "d456f9a6eadd",
-      "t": "從標題到按鈕文案，整張卡片的文字都能貼成純文字。"
+      "t": "從標題到按鈕文案，整張卡片的文字都能**貼成純文字**。"
     },
     "mod:openpencil-copy-all-text:points.0": {
       "h": "59a98d97b856",
@@ -1374,7 +1374,7 @@
     },
     "mod:photocraft-separate-texture:intro": {
       "h": "245854d76534",
-      "t": "修整大範圍色彩時保留細節，不會把細節磨平。"
+      "t": "修整大範圍色彩時**保留細節，不會把細節磨平**。"
     },
     "mod:photocraft-separate-texture:points.0": {
       "h": "f27b06eabbac",
@@ -1390,7 +1390,7 @@
     },
     "mod:squoosh-choose-background:intro": {
       "h": "46119336d912",
-      "t": "編碼前先將透明圖片合成到指定的十六進位色碼背景上，讓匯出的檔案帶有你選擇的背景。"
+      "t": "**編碼前先將透明圖片合成到指定的十六進位色碼背景上**，讓匯出的檔案帶有你選擇的背景。"
     },
     "mod:squoosh-choose-background:points.0": {
       "h": "e5369927f745",
@@ -1410,7 +1410,7 @@
     },
     "mod:squoosh-crop-freely:intro": {
       "h": "34b9582cc191",
-      "t": "將兩個 Squoosh 輸出項目都裁切到想要的範圍，再以同一張圖片比較兩種編碼器。移除裁切前，都可以還原。"
+      "t": "**將兩個 Squoosh 輸出項目都裁切到想要的範圍**，再以同一張圖片比較兩種編碼器。移除裁切前，都可以還原。"
     },
     "mod:squoosh-crop-freely:points.0": {
       "h": "873123ae74d9",
@@ -1430,7 +1430,7 @@
     },
     "mod:squoosh-limit-size:intro": {
       "h": "341a294f946f",
-      "t": "設定檔案大小上限，Squoosh 會降低品質，直到匯出檔符合限制。"
+      "t": "**設定檔案大小上限**，Squoosh 會降低品質，直到匯出檔符合限制。"
     },
     "mod:squoosh-limit-size:points.0": {
       "h": "48b5f35663ac",
@@ -1450,7 +1450,7 @@
     },
     "mod:squoosh-presets:intro": {
       "h": "30b9d743136d",
-      "t": "從命名的壓縮預設開始，不必手動設定格式和品質。"
+      "t": "**從命名的壓縮預設開始**，不必手動設定格式和品質。"
     },
     "mod:squoosh-presets:points.0": {
       "h": "a6d85e13e22b",
@@ -1466,7 +1466,7 @@
     },
     "mod:rustyfiles-compare-folders:intro": {
       "h": "5c813d451454",
-      "t": "比較兩個資料夾的內容，找出缺少或已變更的檔案。比較過程只會讀取檔案，不會複製、移動或刪除任何內容。"
+      "t": "**比較兩個資料夾的內容，找出缺少或已變更的檔案**。比較過程只會讀取檔案，不會複製、移動或刪除任何內容。"
     },
     "mod:rustyfiles-compare-folders:points.0": {
       "h": "40b32d409050",
@@ -1482,7 +1482,7 @@
     },
     "mod:storybook-viewport-bar:intro": {
       "h": "f13330b80c41",
-      "t": "在元件送到你的應用程式之前，找出它是否超出窄螢幕的邊界。"
+      "t": "在元件送到你的應用程式之前，**找出它是否超出窄螢幕的邊界**。"
     },
     "mod:storybook-viewport-bar:points.0": {
       "h": "1e84c0152a6c",
@@ -1498,7 +1498,7 @@
     },
     "mod:univer-agent-mentions:intro": {
       "h": "4f228b6cf187",
-      "t": "直接在儲存格的留言串中提問，使用 @Claude 或 @ChatGPT 標記助理，並在原本的提問位置查看回答。"
+      "t": "**直接在儲存格的留言串中提問**，使用 @Claude 或 @ChatGPT 標記助理，並在原本的提問位置查看回答。"
     },
     "mod:univer-agent-mentions:points.0": {
       "h": "45b499dd9ad8",
@@ -1518,7 +1518,7 @@
     },
     "mod:univer-compare-sheets:intro": {
       "h": "b11126cc4371",
-      "t": "查看工作表兩個版本之間所有變更的值，新增和刪除的列會與單純的價格變動分開顯示。"
+      "t": "**查看工作表兩個版本之間所有變更的值**，新增和刪除的列會與單純的價格變動分開顯示。"
     },
     "mod:univer-compare-sheets:points.0": {
       "h": "73fda7ae5694",
@@ -1538,7 +1538,7 @@
     },
     "mod:univer-formula-auditor:intro": {
       "h": "acb3f3cc5d19",
-      "t": "追查錯誤總計，找出第一個出錯的輸入值，免得猜測要修改計算鏈中的哪個儲存格。"
+      "t": "**追查錯誤總計，找出第一個出錯的輸入值**，免得猜測要修改計算鏈中的哪個儲存格。"
     },
     "mod:univer-formula-auditor:points.0": {
       "h": "63ff2dceac7d",
@@ -1558,7 +1558,7 @@
     },
     "mod:univer-match-names:intro": {
       "h": "2e11f53f9f6b",
-      "t": "即使公司名稱拼法不同，也能配對兩份清單中的同一家公司，並將不確定的配對留待人工檢查。"
+      "t": "**即使公司名稱拼法不同，也能配對兩份清單中的同一家公司**，並將不確定的配對留待人工檢查。"
     },
     "mod:univer-match-names:points.0": {
       "h": "c23cf78b1419",
@@ -1578,7 +1578,7 @@
     },
     "mod:univer-split-rows:intro": {
       "h": "f658819c433c",
-      "t": "將一個儲存格中的整份姓名清單拆成每人一列，並在每個姓名旁重複顯示該列的其他內容。"
+      "t": "**將一個儲存格中的整份姓名清單拆成每人一列**，並在每個姓名旁重複顯示該列的其他內容。"
     },
     "mod:univer-split-rows:points.0": {
       "h": "1c6ea36a24ae",
@@ -1598,7 +1598,7 @@
     },
     "mod:univer-unpivot-columns:intro": {
       "h": "0feb6e4bed95",
-      "t": "將十二個月份欄位整理成每月一列，並讓每位客戶的資料都保留在每列中。"
+      "t": "**將十二個月份欄位整理成每月一列**，並讓每位客戶的資料都保留在每列中。"
     },
     "mod:univer-unpivot-columns:points.0": {
       "h": "056fa4607f47",
@@ -1618,7 +1618,7 @@
     },
     "mod:zed-test-screenshot:intro": {
       "h": "50ec0273df63",
-      "t": "在失敗的程式碼行下方查看截圖測試實際捕捉到的內容，不必自己並排開啟預期和實際圖片。"
+      "t": "**在失敗的程式碼行下方查看截圖測試實際捕捉到的內容**，不必自己並排開啟預期和實際圖片。"
     },
     "mod:zed-test-screenshot:points.0": {
       "h": "3663c5cd1689",
@@ -1650,7 +1650,7 @@
     },
     "mod:zed-compare-syntax:intro": {
       "h": "c5dea50a71eb",
-      "t": "閱讀程式碼差異時去除格式造成的雜訊，讓你專注查看變更的計算內容。"
+      "t": "**閱讀程式碼差異時去除格式造成的雜訊**，讓你專注查看變更的計算內容。"
     },
     "mod:zed-compare-syntax:points.0": {
       "h": "19edebecc44a",
@@ -1670,7 +1670,7 @@
     },
     "mod:zed-open-workspace:intro": {
       "h": "424458f76e03",
-      "t": "只要開啟一次 VS Code 工作區檔案，就能在同一個 Zed 視窗中開啟所有本機專案資料夾。"
+      "t": "只要開啟一次 VS Code 工作區檔案，就能**在同一個 Zed 視窗中開啟所有本機專案資料夾**。"
     },
     "mod:zed-open-workspace:points.0": {
       "h": "b6f476a09c87",
@@ -1706,7 +1706,7 @@
     },
     "mod:zen-ask-my-tabs:intro": {
       "h": "86bf1f3a29bb",
-      "t": "向助理詢問你選取的網頁內容，並在送出前清楚查看將分享的內容。"
+      "t": "向助理詢問你選取的網頁內容，並**在送出前清楚查看將分享的內容**。"
     },
     "mod:zen-ask-my-tabs:points.0": {
       "h": "abde2ba335db",
@@ -1722,7 +1722,7 @@
     },
     "mod:zen-link-scrolling:intro": {
       "h": "fef9cf3fc29e",
-      "t": "在分割畫面中同步捲動文件的兩個版本，閱讀時對應的位置會保持對齊。"
+      "t": "**在分割畫面中同步捲動文件的兩個版本**，閱讀時對應的位置會保持對齊。"
     },
     "mod:zen-link-scrolling:points.0": {
       "h": "1c7b8619b12a",
@@ -1750,7 +1750,7 @@
     },
     "mod:zen-snooze-tabs:intro": {
       "h": "bb50287dab62",
-      "t": "將研究用分頁暫時移出工作區，直到明天早上再放回，等你需要時就能繼續使用。"
+      "t": "將研究用分頁暫時移出工作區，直到明天早上再放回，**等你需要時就能繼續使用**。"
     },
     "mod:zen-snooze-tabs:points.0": {
       "h": "f97b67e2cc9e",
@@ -1770,7 +1770,7 @@
     },
     "mod:zen-tab-cleanup:intro": {
       "h": "cc88b6e34d69",
-      "t": "一次關閉重複和閒置的分頁，需要時再還原。"
+      "t": "一次關閉重複和閒置的分頁，**需要時再還原**。"
     },
     "mod:zen-tab-cleanup:points.0": {
       "h": "375e5694658f",
@@ -1786,7 +1786,7 @@
     },
     "mod:zen-website-redesign:intro": {
       "h": "d3e8345c1d9b",
-      "t": "為特定網站設定專屬閱讀樣式，並儲存字體大小和對比設定。"
+      "t": "**為特定網站設定專屬閱讀樣式**，並儲存字體大小和對比設定。"
     },
     "mod:zen-website-redesign:points.0": {
       "h": "32d8ca7943fa",
@@ -1798,7 +1798,7 @@
     },
     "mod:code-server-ask-selection:intro": {
       "h": "5a2b47711326",
-      "t": "一步複製選取的程式碼和檔名，方便貼到聊天中。"
+      "t": "**一步複製選取的程式碼和檔名**，方便貼到聊天中。"
     },
     "mod:code-server-ask-selection:points.0": {
       "h": "e427e2fa7431",
@@ -1814,7 +1814,7 @@
     },
     "mod:code-server-modern-workbench:intro": {
       "h": "7d8887a4eba5",
-      "t": "不用離開目前檢視的程式碼，就能向助理提問；並可在工具列位於側邊欄上方的視窗中工作。"
+      "t": "**不用離開目前檢視的程式碼，就能向助理提問**；並可在工具列位於側邊欄上方的視窗中工作。"
     },
     "mod:code-server-modern-workbench:points.0": {
       "h": "8bc905249e67",
@@ -1830,7 +1830,7 @@
     },
     "mod:code-server-vertical-tabs:intro": {
       "h": "d5c273787654",
-      "t": "在側邊欄的直向清單中，依編輯器窗格分組查看已開啟的檔案，不必在編輯器分頁中尋找。"
+      "t": "**在側邊欄的直向清單中，依編輯器窗格分組查看已開啟的檔案**，不必在編輯器分頁中尋找。"
     },
     "mod:code-server-vertical-tabs:points.0": {
       "h": "72bc2974dea7",
@@ -1846,7 +1846,7 @@
     },
     "mod:immich-library-shortcuts:intro": {
       "h": "80410dc457e3",
-      "t": "不用伸手操作側邊欄，就能在 Photos、Albums 和 Favorites 之間切換。"
+      "t": "不用伸手操作側邊欄，就能**在 Photos、Albums 和 Favorites 之間切換**。"
     },
     "mod:immich-library-shortcuts:points.0": {
       "h": "17a16d5966ed",
@@ -1862,7 +1862,7 @@
     },
     "mod:immich-selection-focus:intro": {
       "h": "1594d6a997bf",
-      "t": "在擁擠的網格中清楚看出你選了哪些照片。"
+      "t": "在擁擠的網格中清楚看出**你選了哪些照片**。"
     },
     "mod:immich-selection-focus:points.0": {
       "h": "92a4c10858e9",
@@ -1878,7 +1878,7 @@
     },
     "mod:immich-thumbnail-privacy:intro": {
       "h": "b7d1bbe8a8c1",
-      "t": "分享螢幕畫面時模糊縮圖，一次只顯示一張照片。"
+      "t": "分享螢幕畫面時**模糊縮圖**，一次只顯示一張照片。"
     },
     "mod:immich-thumbnail-privacy:points.0": {
       "h": "f86346cff11f",
@@ -1894,7 +1894,7 @@
     },
     "mod:dbeaver-query-studio:intro": {
       "h": "b028461432f9",
-      "t": "隱藏多餘的工具列控制項和圖示，為 SQL 和查詢結果騰出更多空間。"
+      "t": "隱藏多餘的工具列控制項和圖示，**為 SQL 和查詢結果騰出更多空間**。"
     },
     "mod:dbeaver-query-studio:points.0": {
       "h": "9878a64cee98",
@@ -1910,7 +1910,7 @@
     },
     "mod:syncthing-sync-help:intro": {
       "h": "2c8fc36e409b",
-      "t": "確認同步報告內容後，複製報告以便在發生問題時分享。"
+      "t": "確認同步報告內容後，**複製報告以便在發生問題時分享**。"
     },
     "mod:syncthing-sync-help:points.0": {
       "h": "dc88f2890cd9",
@@ -1922,7 +1922,7 @@
     },
     "mod:appflowy-agent-mentions:intro": {
       "h": "3a380799eab2",
-      "t": "在段落末尾或選取的文字上標註 @Claude 或 @ChatGPT，回覆就會顯示在筆記旁邊。"
+      "t": "在段落末尾或選取的文字上標註 @Claude 或 @ChatGPT，**回覆就會顯示在筆記旁邊**。"
     },
     "mod:appflowy-agent-mentions:points.0": {
       "h": "8c835777a6ab",
@@ -1942,7 +1942,7 @@
     },
     "mod:comfyui-compare-workflows:intro": {
       "h": "26e691d178fc",
-      "t": "將目前開啟的工作流程與已儲存的 JSON 檔案比較，逐步查看相符的差異。逐一比對節點的種子、步驟、取樣器和輸入連結。"
+      "t": "**將目前開啟的工作流程與已儲存的 JSON 檔案比較，逐步查看相符的差異**。逐一比對節點的種子、步驟、取樣器和輸入連結。"
     },
     "mod:comfyui-compare-workflows:points.0": {
       "h": "032447c86d1d",
@@ -1962,7 +1962,7 @@
     },
     "mod:excalidraw-run-diagram:intro": {
       "h": "c48dcfd3d43f",
-      "t": "沿著流程圖中的流程追蹤脈衝，看看每個決策會通往何處。"
+      "t": "**沿著流程圖中的流程追蹤脈衝**，看看每個決策會通往何處。"
     },
     "mod:excalidraw-run-diagram:points.0": {
       "h": "da17bf3164ba",
@@ -1978,7 +1978,7 @@
     },
     "mod:excalidraw-select-branch:intro": {
       "h": "2dae900378bf",
-      "t": "移動流程圖的一個分支，不會連帶拉動圖表的其他部分。"
+      "t": "**移動流程圖的一個分支**，不會連帶拉動圖表的其他部分。"
     },
     "mod:excalidraw-select-branch:points.0": {
       "h": "c05f2e86d766",
@@ -1994,7 +1994,7 @@
     },
     "mod:excalidraw-tidy-diagram:intro": {
       "h": "8f91e4c5c64e",
-      "t": "將雜亂的流程圖整理成列，不必手動重新連接箭頭。"
+      "t": "**將雜亂的流程圖整理成列**，不必手動重新連接箭頭。"
     },
     "mod:excalidraw-tidy-diagram:points.0": {
       "h": "fcde681c4454",
@@ -2042,7 +2042,7 @@
     },
     "mod:memos-carry-unfinished:intro": {
       "h": "375042095f56",
-      "t": "開始撰寫下一份備忘錄時，只帶入尚未完成的任務，並連結回原本的備忘錄。"
+      "t": "**開始撰寫下一份備忘錄時，只帶入尚未完成的任務**，並連結回原本的備忘錄。"
     },
     "mod:memos-carry-unfinished:points.0": {
       "h": "d38c74108572",
@@ -2054,7 +2054,7 @@
     },
     "mod:memos-split-headings:intro": {
       "h": "8a6af29844e0",
-      "t": "檢視即將建立的內容後，將一份長備忘錄依 Markdown 標題拆成多份連結備忘錄。"
+      "t": "檢視即將建立的內容後，**將一份長備忘錄依 Markdown 標題拆成多份連結備忘錄**。"
     },
     "mod:memos-split-headings:points.0": {
       "h": "a42fc479380a",
@@ -2086,7 +2086,7 @@
     },
     "mod:super-productivity-quick-capture:intro": {
       "h": "2a8bb0d7853d",
-      "t": "從加號按鈕或鍵盤開啟 Quick capture，將輸入的一行文字轉成任務，並加上日期、專案和時長。輸入時會顯示解析結果預覽。"
+      "t": "從加號按鈕或鍵盤開啟 Quick capture，**將輸入的一行文字轉成任務**，並加上日期、專案和時長。輸入時會顯示解析結果預覽。"
     },
     "mod:super-productivity-quick-capture:points.0": {
       "h": "df56497941b8",
@@ -2106,7 +2106,7 @@
     },
     "mod:univer-highlight-duplicates:intro": {
       "h": "e57e875a95c1",
-      "t": "找出選取範圍中所有重複的值或列，然後將整理好的資料複製到新工作表，不必手動挑出重複項目。"
+      "t": "**找出選取範圍中所有重複的值或列**，然後將整理好的資料複製到新工作表，不必手動挑出重複項目。"
     },
     "mod:univer-highlight-duplicates:points.0": {
       "h": "933fec76974c",
@@ -2126,7 +2126,7 @@
     },
     "mod:univer-quick-pivot:intro": {
       "h": "0e27cd2935c2",
-      "t": "只要設定幾個選項，就能依兩種分類彙總表格，例如將銷售額依地區和月份分組，並放到新工作表。"
+      "t": "只要設定幾個選項，就能**依兩種分類彙總表格，例如將銷售額依地區和月份分組**，並放到新工作表。"
     },
     "mod:univer-quick-pivot:points.0": {
       "h": "ca620a1aee96",
@@ -2146,7 +2146,7 @@
     },
     "mod:zed-cursor-mode:intro": {
       "h": "bc93fec12498",
-      "t": "讓 Zed 擁有 Cursor 的外觀和操作感：霧面質感的 Cursor Dark Midnight 和 Cursor Light 主題，以及你熟悉的快速鍵。"
+      "t": "**讓 Zed 擁有 Cursor 的外觀和操作感**：霧面質感的 Cursor Dark Midnight 和 Cursor Light 主題，以及你熟悉的快速鍵。"
     },
     "mod:zed-cursor-mode:points.0": {
       "h": "52247a4af43f",
@@ -2166,7 +2166,7 @@
     },
     "mod:syncthing-test-ignores:intro": {
       "h": "e1309d92359d",
-      "t": "儲存前先查看哪條忽略規則符合路徑，不必等到下次同步出錯才發現。"
+      "t": "**儲存前先查看哪條忽略規則符合路徑**，不必等到下次同步出錯才發現。"
     },
     "mod:syncthing-test-ignores:points.0": {
       "h": "40d428a2da94",
@@ -2178,7 +2178,7 @@
     },
     "mod:code-server-route-comments:intro": {
       "h": "08242a8c0b27",
-      "t": "讓代理程式依照你已寫在程式碼中的審查註記採取動作，並在修改檔案前檢視指定範圍的編輯內容。"
+      "t": "**讓代理程式依照你已寫在程式碼中的審查註記採取動作**，並在修改檔案前檢視指定範圍的編輯內容。"
     },
     "mod:code-server-route-comments:points.0": {
       "h": "d7df66ebf03d",
@@ -2194,7 +2194,7 @@
     },
     "mod:immich-compare-details:intro": {
       "h": "8d09cc2c9844",
-      "t": "並排比較兩張照片中的相同細節，即使放大也能比較。"
+      "t": "**並排比較兩張照片中的相同細節**，即使放大也能比較。"
     },
     "mod:immich-compare-details:points.0": {
       "h": "0bd461a7054e",
@@ -2210,7 +2210,7 @@
     },
     "mod:immich-rank-sharpness:intro": {
       "h": "e6bd50a76183",
-      "t": "從一組相似照片中找出值得保留的照片，再決定要留下哪些。"
+      "t": "從一組相似照片中**找出值得保留的照片**，再決定要留下哪些。"
     },
     "mod:immich-rank-sharpness:points.0": {
       "h": "de051e368075",
@@ -2226,7 +2226,7 @@
     },
     "mod:posthog-pin-baseline:intro": {
       "h": "fcb8446fdaf1",
-      "t": "固定已載入數字圖塊的目前數值，重新整理儀表板，並在每個圖塊上查看帶正負號的變化標記。基準值只會保留在此儀表板檢視畫面中，不會儲存到共用儀表板。"
+      "t": "**固定已載入數字圖塊的目前數值**，重新整理儀表板，並在每個圖塊上查看帶正負號的變化標記。基準值只會保留在此儀表板檢視畫面中，不會儲存到共用儀表板。"
     },
     "mod:posthog-pin-baseline:points.0": {
       "h": "ec6e3389a3b8",
@@ -2246,7 +2246,7 @@
     },
     "mod:univer-keep-latest:intro": {
       "h": "51ad40fef400",
-      "t": "每個 ID 只保留最新的一筆記錄，較舊的列另存一處；有疑慮的項目則送交審查，不會自行猜測。"
+      "t": "**每個 ID 只保留最新的一筆記錄**，較舊的列另存一處；有疑慮的項目則送交審查，不會自行猜測。"
     },
     "mod:univer-keep-latest:points.0": {
       "h": "a702f5d42c60",
@@ -2266,7 +2266,7 @@
     },
     "mod:actual-budget-check-balances:intro": {
       "h": "08b6c09835b3",
-      "t": "匯入 YNAB 預算前，先找出與交易紀錄不符的帳戶餘額。"
+      "t": "匯入 YNAB 預算前，先**找出與交易紀錄不符的帳戶餘額**。"
     },
     "mod:actual-budget-check-balances:points.0": {
       "h": "d3c5a9ca5bb1",
@@ -2282,7 +2282,7 @@
     },
     "mod:actual-budget-find-repeats:intro": {
       "h": "98d3c28e174e",
-      "t": "找出可能重複輸入的付款和存款，不會刪除任何項目。"
+      "t": "找出**可能重複輸入的付款和存款**，不會刪除任何項目。"
     },
     "mod:actual-budget-find-repeats:points.0": {
       "h": "4a6cca0a3cf0",
@@ -2298,7 +2298,7 @@
     },
     "mod:clips-copy-chapters:intro": {
       "h": "b3510200bb77",
-      "t": "複製與剪輯後影片時間戳記相符的章節清單。"
+      "t": "複製**與剪輯後影片時間戳記相符**的章節清單。"
     },
     "mod:clips-copy-chapters:points.0": {
       "h": "ce5f71db4c16",
@@ -2314,7 +2314,7 @@
     },
     "mod:clips-loop-selection:intro": {
       "h": "aff9289bfdaf",
-      "t": "重播一段難懂的語音時，不必每次都拖曳播放頭。"
+      "t": "**重播一段難懂的語音**時，不必每次都拖曳播放頭。"
     },
     "mod:clips-loop-selection:points.0": {
       "h": "47b677e8003e",
@@ -2330,7 +2330,7 @@
     },
     "mod:design-check-tap-zones:intro": {
       "h": "6b5d80ec0f6a",
-      "t": "標出太小或彼此重疊的觸控目標，避免手機版面上的問題直到測試時才被發現。"
+      "t": "**標出太小或彼此重疊的觸控目標**，避免手機版面上的問題直到測試時才被發現。"
     },
     "mod:design-check-tap-zones:points.0": {
       "h": "dbe720cb0925",
@@ -2342,7 +2342,7 @@
     },
     "mod:design-stress-text:intro": {
       "h": "0ae56c530d63",
-      "t": "預覽標籤放大約 35% 後是否仍放得下，模擬翻譯文字常見的增長情況，而且不會改動設計。"
+      "t": "**預覽標籤放大約 35% 後是否仍放得下**，模擬翻譯文字常見的增長情況，而且不會改動設計。"
     },
     "mod:design-stress-text:points.0": {
       "h": "a82162c91ffe",
@@ -2354,7 +2354,7 @@
     },
     "mod:drawdb-copy-join:intro": {
       "h": "d548d6c6a8fc",
-      "t": "找出圖表中兩個資料表之間最短的 SQL 連接路徑，必要時也會經過中間資料表。你可以複製結果並用在自己的查詢中。"
+      "t": "**找出圖表中兩個資料表之間最短的 SQL 連接路徑**，必要時也會經過中間資料表。你可以複製結果並用在自己的查詢中。"
     },
     "mod:drawdb-copy-join:points.0": {
       "h": "00ce47c31958",
@@ -2378,7 +2378,7 @@
     },
     "mod:drawdb-find-unindexed-keys:intro": {
       "h": "18f955c30ae2",
-      "t": "列出沒有相符索引的外鍵，以及子資料表欄位和各自參照的父資料表。只有索引以外鍵欄位依序開頭時，才算符合。"
+      "t": "**列出沒有相符索引的外鍵**，以及子資料表欄位和各自參照的父資料表。只有索引以外鍵欄位依序開頭時，才算符合。"
     },
     "mod:drawdb-find-unindexed-keys:points.0": {
       "h": "3a30a1a035eb",
@@ -2398,7 +2398,7 @@
     },
     "mod:stackedit-paste-table:intro": {
       "h": "836914c86c50",
-      "t": "將試算表儲存格貼到 Markdown 文件，不必手動輸入表格分隔符號。"
+      "t": "**將試算表儲存格貼到 Markdown 文件**，不必手動輸入表格分隔符號。"
     },
     "mod:stackedit-paste-table:points.0": {
       "h": "269af4663313",
@@ -2414,7 +2414,7 @@
     },
     "mod:stackedit-check-anchors:intro": {
       "h": "f64218b51dcc",
-      "t": "找出重新命名標題後失效的連結。"
+      "t": "找出重新命名標題後**失效的連結**。"
     },
     "mod:stackedit-check-anchors:points.0": {
       "h": "7bc3cdb6f03f",
@@ -2430,7 +2430,7 @@
     },
     "mod:mermaid-rename-node:intro": {
       "h": "c3d1440e6d9b",
-      "t": "先查看所有會受影響的程式碼行，再重新命名流程圖節點 ID。"
+      "t": "**先查看所有會受影響的程式碼行**，再重新命名流程圖節點 ID。"
     },
     "mod:mermaid-rename-node:points.0": {
       "h": "fa169cd2b169",
@@ -2442,7 +2442,7 @@
     },
     "mod:mermaid-number-edges:intro": {
       "h": "38dff1a95c0d",
-      "t": "點擊流程圖箭頭旁的行號，直接跳到該箭頭所在的程式碼行。"
+      "t": "點擊流程圖箭頭旁的行號，**直接跳到該箭頭所在的程式碼行**。"
     },
     "mod:mermaid-number-edges:points.0": {
       "h": "b6ed9db7e1b2",
@@ -2454,7 +2454,7 @@
     },
     "mod:plannotator-check-overlaps:intro": {
       "h": "f54dcf4b3d61",
-      "t": "在送出回饋前，找出草稿編輯內容中涉及相同字詞的衝突。只有涉及刪除的衝突會標示，因為註解彼此重疊不受限制。"
+      "t": "**在送出回饋前，找出草稿編輯內容中涉及相同字詞的衝突**。只有涉及刪除的衝突會標示，因為註解彼此重疊不受限制。"
     },
     "mod:plannotator-check-overlaps:points.0": {
       "h": "836ecbf6f76d",
@@ -2478,7 +2478,7 @@
     },
     "mod:plannotator-check-anchors:intro": {
       "h": "0816e48652ba",
-      "t": "找出計畫 Markdown 中無法前往任何位置的連結，並直接跳到每個連結。涵蓋失效的標題錨點和不存在的相對檔案連結；外部連結會略過。"
+      "t": "**找出計畫 Markdown 中無法前往任何位置的連結，並直接跳到每個連結**。涵蓋失效的標題錨點和不存在的相對檔案連結；外部連結會略過。"
     },
     "mod:plannotator-check-anchors:points.0": {
       "h": "441881a05b72",
@@ -2502,7 +2502,7 @@
     },
     "mod:open-webui-compare-answers:intro": {
       "h": "42ea2bf7e8ab",
-      "t": "精確查看同一個提示的兩個回答之間有哪些變更。"
+      "t": "精確查看同一個提示的**兩個回答之間有哪些變更**。"
     },
     "mod:open-webui-compare-answers:points.0": {
       "h": "25830e80bae9",
@@ -2518,7 +2518,7 @@
     },
     "mod:open-webui-collect-code:intro": {
       "h": "21e5a34f02b7",
-      "t": "將單則回覆中的所有程式碼區塊儲存成一個 Markdown 檔案。"
+      "t": "將單則回覆中的**所有程式碼區塊**儲存成一個 Markdown 檔案。"
     },
     "mod:open-webui-collect-code:points.0": {
       "h": "8a1fcf5de7a7",
@@ -2554,7 +2554,7 @@
     },
     "mod:graphviz-trace-branch:intro": {
       "h": "ac7a72c49583",
-      "t": "查看所選節點永遠無法到達哪些已繪製節點，不必改寫 DOT 原始碼。"
+      "t": "**查看所選節點永遠無法到達哪些已繪製節點**，不必改寫 DOT 原始碼。"
     },
     "mod:graphviz-trace-branch:points.0": {
       "h": "7556ecbfa942",
@@ -2566,7 +2566,7 @@
     },
     "mod:graphviz-shortest-route:intro": {
       "h": "8852fddc1ab6",
-      "t": "在已繪製的圖表上醒目標示兩個節點之間邊數最少的路徑。"
+      "t": "在已繪製的圖表上**醒目標示兩個節點之間邊數最少的路徑**。"
     },
     "mod:graphviz-shortest-route:points.0": {
       "h": "15a5e044dc12",
@@ -2578,7 +2578,7 @@
     },
     "mod:jsoncrack-create-patch:intro": {
       "h": "d9aa0c45ab54",
-      "t": "將目前的 JSON 文件和貼上的目標版本轉換為標準 RFC 6902 JSON Patch。Patch 會列出可在其他工具中重複使用的 add、remove 和 replace 操作。"
+      "t": "**將目前的 JSON 文件和貼上的目標版本轉換為標準 RFC 6902 JSON Patch**。Patch 會列出可在其他工具中重複使用的 add、remove 和 replace 操作。"
     },
     "mod:jsoncrack-create-patch:points.0": {
       "h": "7e4a06c58820",
@@ -2598,7 +2598,7 @@
     },
     "mod:jsoncrack-find-outliers:intro": {
       "h": "5bdfe601a185",
-      "t": "在物件陣列上按右鍵，找出不符合其他項目模式的項目。每個結果都會指出缺少、多出或拼寫錯誤的鍵，方便直接跳到該處。"
+      "t": "**在物件陣列上按右鍵，找出不符合其他項目模式的項目**。每個結果都會指出缺少、多出或拼寫錯誤的鍵，方便直接跳到該處。"
     },
     "mod:jsoncrack-find-outliers:points.0": {
       "h": "7c2812ea49b3",
@@ -2618,7 +2618,7 @@
     },
     "mod:dbeaver-compare-results:intro": {
       "h": "e581b7a5ec48",
-      "t": "比較兩個已開啟的查詢結果，找出新增、移除和變更的值，不必重新執行任何查詢。"
+      "t": "比較兩個已開啟的查詢結果，**找出新增、移除和變更的值**，不必重新執行任何查詢。"
     },
     "mod:dbeaver-compare-results:points.0": {
       "h": "d8ff08ef711f",
@@ -2634,7 +2634,7 @@
     },
     "mod:figcraft-check-tap-zones:intro": {
       "h": "230fbf58e606",
-      "t": "在任何人測試前檢查原型的點擊目標，並直接跳到尺寸過小或彼此重疊的目標。"
+      "t": "**在任何人測試前檢查原型的點擊目標**，並直接跳到尺寸過小或彼此重疊的目標。"
     },
     "mod:figcraft-check-tap-zones:points.0": {
       "h": "6b62dc1f0432",
@@ -2674,7 +2674,7 @@
     },
     "mod:openslide-speaker-teleprompter:intro": {
       "h": "250d8e0b7977",
-      "t": "以捲動檢視閱讀演講者備忘稿，同時查看目前投影片、下一張投影片和經過時間。此視窗會顯示備忘稿，請使用另一個觀眾檢視畫面向他人簡報。"
+      "t": "**以捲動檢視閱讀演講者備忘稿**，同時查看目前投影片、下一張投影片和經過時間。此視窗會顯示備忘稿，請使用另一個觀眾檢視畫面向他人簡報。"
     },
     "mod:openslide-speaker-teleprompter:points.0": {
       "h": "8a8038cce836",
@@ -2718,7 +2718,7 @@
     },
     "mod:pdfcraft-interleave-scans:intro": {
       "h": "d8b4088b1206",
-      "t": "將分開掃描的正面和背面依閱讀順序合併成一份 PDF。"
+      "t": "將分開掃描的正面和背面**依閱讀順序合併成一份 PDF**。"
     },
     "mod:pdfcraft-interleave-scans:points.0": {
       "h": "32adba835257",
@@ -2734,7 +2734,7 @@
     },
     "mod:pdfcraft-split-spreads:intro": {
       "h": "2fd02bbfcc4c",
-      "t": "將打開的書本掃描內容轉成可逐頁閱讀的 PDF。"
+      "t": "將打開的書本掃描內容轉成**可逐頁閱讀**的 PDF。"
     },
     "mod:pdfcraft-split-spreads:points.0": {
       "h": "78619053dcad",
@@ -2750,7 +2750,7 @@
     },
     "mod:jspaint-mirror-brush:intro": {
       "h": "0f5893daa820",
-      "t": "用一次筆刷筆觸畫出蝴蝶的兩側翅膀。"
+      "t": "用一次筆刷筆觸畫出**蝴蝶的兩側翅膀**。"
     },
     "mod:jspaint-mirror-brush:points.0": {
       "h": "11a153269830",
@@ -2766,7 +2766,7 @@
     },
     "mod:jspaint-tile-preview:intro": {
       "h": "0db6d0c93450",
-      "t": "繪製時查看重複圖樣的邊緣是否對齊。"
+      "t": "繪製時查看**重複圖樣的邊緣是否對齊**。"
     },
     "mod:jspaint-tile-preview:points.0": {
       "h": "c26942a37338",
@@ -2834,7 +2834,7 @@
     },
     "mod:designcraft-size-cover:intro": {
       "h": "befd2cd5fc3e",
-      "t": "計算書籍封面的寬度，讓封面、書背和封底能正確拼合。"
+      "t": "計算**書籍封面的寬度**，讓封面、書背和封底能正確拼合。"
     },
     "mod:designcraft-size-cover:points.0": {
       "h": "91e12d3290fe",
@@ -2850,7 +2850,7 @@
     },
     "mod:designcraft-weigh-copies:intro": {
       "h": "fff6aaa8fbc6",
-      "t": "估算一本小冊子或整批印刷需要攜帶多少紙張。"
+      "t": "估算一本小冊子或整批印刷**需要攜帶多少紙張**。"
     },
     "mod:designcraft-weigh-copies:points.0": {
       "h": "e73c5c87be19",
@@ -2866,7 +2866,7 @@
     },
     "mod:cadcraft-total-paths:intro": {
       "h": "068866c5875f",
-      "t": "加總各圖層的路徑長度並複製總數，以估算裁切用量，無需逐一測量物件。"
+      "t": "**加總各圖層的路徑長度並複製總數，以估算裁切用量**，無需逐一測量物件。"
     },
     "mod:cadcraft-total-paths:points.0": {
       "h": "1748fa95cd1e",
@@ -2886,7 +2886,7 @@
     },
     "mod:cadcraft-group-circles:intro": {
       "h": "acc3e887a759",
-      "t": "比較圓的直徑並複製各圖層的圓心座標，方便在加工前確認哪些圓是孔洞。"
+      "t": "比較圓的直徑並複製各圖層的圓心座標，**方便在加工前確認哪些圓是孔洞**。"
     },
     "mod:cadcraft-group-circles:points.0": {
       "h": "e291f93a8975",
@@ -2942,7 +2942,7 @@
     },
     "mod:soundcraft-select-alternates:intro": {
       "h": "b73e1f390302",
-      "t": "讓穩定的 MIDI 節拍在弱拍上聽起來柔和一些，不必逐一手動選取音符。"
+      "t": "讓穩定的 MIDI 節拍**在弱拍上聽起來柔和一些**，不必逐一手動選取音符。"
     },
     "mod:soundcraft-select-alternates:points.0": {
       "h": "6462ac44c350",
@@ -2958,7 +2958,7 @@
     },
     "mod:soundcraft-strum-chords:intro": {
       "h": "544e4c996994",
-      "t": "稍微拉開 MIDI 和弦中各音符的間距，讓聽起來更像撥弦。"
+      "t": "稍微拉開 MIDI 和弦中各音符的間距，**讓聽起來更像撥弦**。"
     },
     "mod:soundcraft-strum-chords:points.0": {
       "h": "1cbde6c30fb3",
@@ -2974,7 +2974,7 @@
     },
     "mod:materialcraft-find-dead-ends:intro": {
       "h": "3441e3723630",
-      "t": "跳到材質圖中無法連到任何輸出的分支，讓無效作業不再藏在圖中。"
+      "t": "**跳到材質圖中無法連到任何輸出的分支**，讓無效作業不再藏在圖中。"
     },
     "mod:materialcraft-find-dead-ends:points.0": {
       "h": "c238d64264ca",
@@ -2990,7 +2990,7 @@
     },
     "mod:materialcraft-trace-impact:intro": {
       "h": "e0e9b7993a18",
-      "t": "變更上游內容前，查看選取節點到每個受影響輸出的最短路徑。"
+      "t": "變更上游內容前，**查看選取節點到每個受影響輸出的最短路徑**。"
     },
     "mod:materialcraft-trace-impact:points.0": {
       "h": "203df86454aa",
@@ -3090,7 +3090,7 @@
     },
     "mod:mailcraft-check-audience:intro": {
       "h": "99dae5351190",
-      "t": "寄出前，找出 Reply All 中不知不覺新增的外部、新增或相似地址收件者。"
+      "t": "寄出前，**找出 Reply All 中不知不覺新增的外部、新增或相似地址收件者**。"
     },
     "mod:mailcraft-check-audience:points.0": {
       "h": "2eb8b8b8748c",
@@ -3110,7 +3110,7 @@
     },
     "mod:vectorcraft-compare-gaps:intro": {
       "h": "41a7a9103518",
-      "t": "Compare gaps 會找出所選列或欄中不均勻的間距，並在畫布上標示該處間距，旁邊附上間距大小和一般間距大小。"
+      "t": "**Compare gaps 會找出所選列或欄中不均勻的間距**，並在畫布上標示該處間距，旁邊附上間距大小和一般間距大小。"
     },
     "mod:vectorcraft-compare-gaps:points.0": {
       "h": "0f704942407b",
@@ -3134,7 +3134,7 @@
     },
     "mod:vectorcraft-flag-fractional-edges:intro": {
       "h": "de5e24220c9f",
-      "t": "「標示小數像素邊緣」會檢查圖形邊緣在儲存的匯出比例下，是否對齊整數輸出像素。未對齊的圖形會以外框標示，方便您在匯出前修正。"
+      "t": "**「標示小數像素邊緣」會檢查圖形邊緣在儲存的匯出比例下，是否對齊整數輸出像素**。未對齊的圖形會以外框標示，方便您在匯出前修正。"
     },
     "mod:vectorcraft-flag-fractional-edges:points.0": {
       "h": "029564950ce2",
@@ -3158,7 +3158,7 @@
     },
     "mod:lightcraft-focus-peaking:intro": {
       "h": "adf8bbfb2996",
-      "t": "查看要放大哪些位置，才能檢查照片的對焦情況。"
+      "t": "查看**要放大哪些位置**，才能檢查照片的對焦情況。"
     },
     "mod:lightcraft-focus-peaking:points.0": {
       "h": "fc84701e92cf",
@@ -3174,7 +3174,7 @@
     },
     "mod:lightcraft-blink-compare:intro": {
       "h": "fd1a6ee1e21b",
-      "t": "在同一位置交替顯示兩張照片，找出對焦或曝光上的細微差異。"
+      "t": "在同一位置交替顯示兩張照片，**找出對焦或曝光上的細微差異**。"
     },
     "mod:lightcraft-blink-compare:points.0": {
       "h": "01e2288a33ee",
@@ -3190,7 +3190,7 @@
     },
     "mod:solidcraft-check-bed-fit:intro": {
       "h": "895cde14a14b",
-      "t": "將實體與印表機的列印空間比對，檢查全部六種軸向擺放方式，並找出最合適的列印方向。"
+      "t": "**將實體與印表機的列印空間比對，檢查全部六種軸向擺放方式**，並找出最合適的列印方向。"
     },
     "mod:solidcraft-check-bed-fit:points.0": {
       "h": "a1215390f1dd",
@@ -3210,7 +3210,7 @@
     },
     "mod:solidcraft-compare-blanks:intro": {
       "h": "838c3c98315b",
-      "t": "切割實體前，比較矩形鋼胚和圓棒料，並查看各選項會浪費多少材料。"
+      "t": "**切割實體前，比較矩形鋼胚和圓棒料**，並查看各選項會浪費多少材料。"
     },
     "mod:solidcraft-compare-blanks:points.0": {
       "h": "492d13ad51d3",
@@ -3270,7 +3270,7 @@
     },
     "mod:photocraft-check-fringes:intro": {
       "h": "691d241ffab6",
-      "t": "接受遮色片前，找出去背物件周圍可能出現的淺色或深色邊緣。"
+      "t": "接受遮色片前，**找出去背物件周圍可能出現的淺色或深色邊緣**。"
     },
     "mod:photocraft-check-fringes:points.0": {
       "h": "5a5a9748482c",
@@ -3286,7 +3286,7 @@
     },
     "mod:photocraft-keep-the-warp:intro": {
       "h": "0211a929b112",
-      "t": "替換曲面標籤上的圖稿，不必手動彎曲新設計。"
+      "t": "替換曲面標籤上的圖稿，**不必手動彎曲新設計**。"
     },
     "mod:photocraft-keep-the-warp:points.0": {
       "h": "0c86d9459c45",
@@ -3302,7 +3302,7 @@
     },
     "mod:photocraft-smooth-brush:intro": {
       "h": "b9387193a36a",
-      "t": "修整用小筆刷快速畫出弧線時可能出現的尖角。"
+      "t": "修整用小筆刷快速畫出弧線時**可能出現的尖角**。"
     },
     "mod:photocraft-smooth-brush:points.0": {
       "h": "43c05df37b98",
@@ -3318,7 +3318,7 @@
     },
     "mod:posthog-rotate-dashboards:intro": {
       "h": "0685391483c4",
-      "t": "在共用螢幕上以全螢幕輪播多個儀表板，每個儀表板顯示 30 秒、60 秒或 2 分鐘。每個儀表板會保留自己的篩選條件，輪播只會持續到本次工作階段結束。"
+      "t": "**在共用螢幕上以全螢幕輪播多個儀表板**，每個儀表板顯示 30 秒、60 秒或 2 分鐘。每個儀表板會保留自己的篩選條件，輪播只會持續到本次工作階段結束。"
     },
     "mod:posthog-rotate-dashboards:points.0": {
       "h": "56927bd9901c",
@@ -3338,7 +3338,7 @@
     },
     "mod:opendesign-comments:intro": {
       "h": "e7e4798b07b5",
-      "t": "針對設計留言取得回饋，同時保留原本的討論脈絡。"
+      "t": "**針對設計留言取得回饋**，同時保留原本的討論脈絡。"
     },
     "mod:opendesign-comments:points.0": {
       "h": "c313db2beaf7",
@@ -3354,7 +3354,7 @@
     },
     "mod:opendesign-check-tap-targets:intro": {
       "h": "b03aa698e850",
-      "t": "找出在窄版版面中可能難以點選的按鈕和連結。"
+      "t": "找出在窄版版面中**可能難以點選的按鈕和連結**。"
     },
     "mod:opendesign-check-tap-targets:points.0": {
       "h": "79bb0481048e",
@@ -3370,7 +3370,7 @@
     },
     "mod:presenton-comments:intro": {
       "h": "56d47d6c266f",
-      "t": "在投影片的留言串中 @Claude，請它精簡內容或釐清重點。"
+      "t": "在投影片的留言串中 @Claude，請它**精簡內容或釐清重點**。"
     },
     "mod:presenton-comments:points.0": {
       "h": "556ede5ebe09",
@@ -3386,7 +3386,7 @@
     },
     "mod:presenton-flag-overflow:intro": {
       "h": "d569a12ab590",
-      "t": "逐一檢查簡報，找出文字仍會被截斷的投影片，避免到匯出時才發現。"
+      "t": "逐一檢查簡報，**找出文字仍會被截斷的投影片**，避免到匯出時才發現。"
     },
     "mod:presenton-flag-overflow:points.0": {
       "h": "3300ceb15808",
@@ -3406,7 +3406,7 @@
     },
     "mod:pireel-import-captions:intro": {
       "h": "f4bf35071410",
-      "t": "將本機 SRT 檔案直接放到時間軸上，做為可編輯的定時字幕，無須轉錄。匯入時會先詢問是否取代目前的字幕，並保留編輯後時間軸上的字幕時間。"
+      "t": "**將本機 SRT 檔案直接放到時間軸上，做為可編輯的定時字幕**，無須轉錄。匯入時會先詢問是否取代目前的字幕，並保留編輯後時間軸上的字幕時間。"
     },
     "mod:pireel-import-captions:points.0": {
       "h": "3f0e386183ec",
@@ -3426,7 +3426,7 @@
     },
     "mod:pireel-correct-all:intro": {
       "h": "5c37c31b5cdf",
-      "t": "一次修正字幕中所有拼錯的人名或詞句，不會變更時間或錄音。套用前可查看符合筆數，並用一次復原操作取消所有變更。"
+      "t": "**一次修正字幕中所有拼錯的人名或詞句**，不會變更時間或錄音。套用前可查看符合筆數，並用一次復原操作取消所有變更。"
     },
     "mod:pireel-correct-all:points.0": {
       "h": "064173d5f797",
@@ -3446,7 +3446,7 @@
     },
     "mod:musescore-find-parallels:intro": {
       "h": "8200b5c34f68",
-      "t": "找出可能的平行五度和八度，不會在樂譜中為音符上色。"
+      "t": "**找出可能的平行五度和八度**，不會在樂譜中為音符上色。"
     },
     "mod:musescore-find-parallels:points.0": {
       "h": "3f3077a226ff",
@@ -3462,7 +3462,7 @@
     },
     "mod:musescore-check-page-turns:intro": {
       "h": "689e0a49d808",
-      "t": "找出換頁時留給演奏者時間太短的地方。"
+      "t": "找出**換頁時留給演奏者時間太短的地方**。"
     },
     "mod:musescore-check-page-turns:points.0": {
       "h": "540949e763a5",
@@ -3478,7 +3478,7 @@
     },
     "mod:audacity-detect-plosives:intro": {
       "h": "bf8f572603bb",
-      "t": "標記人聲錄音中的爆破音和低沉撞擊聲，方便您在發生的位置逐一修正。"
+      "t": "標記人聲錄音中的爆破音和低沉撞擊聲，**方便您在發生的位置逐一修正**。"
     },
     "mod:audacity-detect-plosives:points.0": {
       "h": "2986a534f17b",
@@ -3494,7 +3494,7 @@
     },
     "mod:audacity-tame-sibilance:intro": {
       "h": "c1891d8ec709",
-      "t": "柔化人聲中刺耳的 S 和 SH 音，不會讓整體音量變小。"
+      "t": "柔化人聲中刺耳的 S 和 SH 音，**不會讓整體音量變小**。"
     },
     "mod:audacity-tame-sibilance:points.0": {
       "h": "15b704e5df89",

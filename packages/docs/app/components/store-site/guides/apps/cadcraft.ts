@@ -3,6 +3,13 @@ import { cadcraftMenu, cadcraftPlan, clipSlide } from "../clips";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
+const jubileePanel = {
+  src: "/store-preview/guides/cadcraft/jubilee-hatch.png",
+  width: 1440,
+  height: 900,
+  alt: "Cyan diagonal lines fill the Jubilee back panel in CADCraft, leaving the holes and slots clear",
+};
+
 export const cadcraft: AppGuide = {
   id: "cadcraft",
   name: "CADCraft",
@@ -28,12 +35,7 @@ export const cadcraft: AppGuide = {
       "**Sending a drawing back to an AutoCAD office is risky.** Even drawings that looked right came back with changes.",
     ],
   },
-  window: {
-    src: "/store-preview/guides/cadcraft/twin-vent.png",
-    width: 1440,
-    height: 900,
-    alt: "Our sample plate in CADCraft with the left circle selected and Properties showing a radius of 49 and a diameter of 98",
-  },
+  window: jubileePanel,
   hideOriginalGallery: true,
   slides: [clipSlide(cadcraftPlan), clipSlide(cadcraftMenu)],
   headline: "How much of my AutoCAD drafting routine carries over?",
@@ -143,14 +145,29 @@ export const cadcraft: AppGuide = {
         },
         {
           text: [
-            "Our hatch left the holes clear and stayed editable after we reopened the DXF. The pattern printed in black on the PDF, but CADCraft can’t import AutoCAD’s binary plot styles for line weights.",
+            "The cyan hatch left the holes clear and stayed editable when we reopened the DXF. It printed in black in the monochrome PDF, though CADCraft can’t import AutoCAD’s binary plot styles for line weights.",
           ],
+        },
+        {
+          images: [{ label: "CADCraft", ...jubileePanel }],
         },
         {
           text: [
             "For a detail at a different scale, put a scaled view on the sheet and leave the part at full size.",
           ],
         },
+      ],
+      credit: [
+        {
+          text: "Jubilee back panel by Joshua Vasquez",
+          href: "https://github.com/machineagency/jubilee/blob/c877bd2e889560c83da2a68479641a4f7f0d9b83/frame/fabrication_exports/machined_parts/panels/machined_back_panel/back_panel.DXF",
+        },
+        " (",
+        {
+          text: "CC BY 4.0",
+          href: "https://creativecommons.org/licenses/by/4.0/",
+        },
+        "). We added the hatch.",
       ],
     },
     {
@@ -165,18 +182,7 @@ export const cadcraft: AppGuide = {
         },
         {
           text: [
-            "The left hole measures 98 drawing units. That means 98 mm only if the drawing uses millimeters.",
-          ],
-        },
-        {
-          images: [
-            {
-              label: "CADCraft",
-              src: "/store-preview/guides/cadcraft/twin-vent.png",
-              width: 1440,
-              height: 900,
-              alt: "The left circle on a two-vent plate selected in CADCraft, with Diameter 98.0000 and Radius 49 in Properties",
-            },
+            "On a separate two-vent plate, the left hole measured 98 drawing units. That means 98 mm only if the drawing uses millimeters.",
           ],
         },
       ],

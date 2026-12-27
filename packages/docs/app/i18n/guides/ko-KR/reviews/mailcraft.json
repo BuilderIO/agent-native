@@ -42,7 +42,7 @@
     },
     "rev:mailcraft:takeaway": {
       "h": "6bcb7557fd6b",
-      "t": "**고전적인 Outlook이 그립거나 Linux용 데스크톱 메일 앱을 원한다면 MailCraft를 사용해 보세요.** Mac에서는 Get이 Mac edition을 빌드합니다. browser mailbox를 Mac edition으로 복사하기 전에 열려 있는 초안을 저장하세요. MailCraft의 데스크톱 앱에서는 계정 하나로 시작해 본인에게 메시지를 보내 보세요.\n\nMicrosoft 365를 사용한다면 회의 초대에도 답장해 보세요. 계정이 제대로 작동하는지 확인하는 동안 Outlook을 설치된 상태로 두세요.\n\n**Quick Steps에 의존하거나 고용주가 다른 메일 앱을 승인하지 않는다면 Outlook을 계속 사용하세요.**"
+      "t": "**클래식 Outlook이 그립거나 Linux용 데스크톱 메일 앱을 찾고 있다면 MailCraft를 사용해 보세요.** Mac에서는 Get이 Mac 버전을 빌드합니다. 브라우저 메일함을 Mac 버전으로 복사하기 전에 열려 있는 임시 보관 메일을 저장하세요. MailCraft 데스크톱 앱에서는 계정 하나로 시작해 본인에게 메시지를 보내 보세요.\n\nMicrosoft 365를 사용한다면 회의 초대에도 답장해 보세요. 계정이 정상적으로 작동하는지 확인하는 동안에는 Outlook을 설치된 상태로 두세요.\n\n**Quick Steps에 의존하고 있거나 회사에서 다른 메일 앱을 승인하지 않는다면 Outlook을 계속 사용하세요.**"
     },
     "rev:mailcraft:feedback": {
       "h": "17f979e51df5",
