@@ -930,7 +930,7 @@ describe("runDuplicateScreen", () => {
     });
 
     // A single keyboard duplicate also has a batch id. Keep its specific error.
-    runDuplicateScreen(args, "source", {
+    void runDuplicateScreen(args, "source", {
       mode: "cmd-d",
       historyBatchId: "single",
       duplicateStackSourceIds: ["source"],
