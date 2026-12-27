@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:illustrator:lead": {
-      "h": "9c16acdf6bcb",
-      "t": "Un logotipo puede verse perfecto en una página web aunque sus letras se hayan convertido en contornos. Esto importa cuando un cliente pide **un último cambio en Illustrator**."
+      "h": "30ae968c7eb5",
+      "t": "Si se cambia a una aplicación de dibujo gratuita, **¿podrá un cliente seguir editando las letras** al abrir su logotipo en Illustrator?"
     },
     "alt:illustrator:overview": {
       "h": "571a445493c8",
@@ -389,8 +389,8 @@
       "t": "11 de 20 dibujos superaron la prueba"
     },
     "alt:illustrator:compat.table.row[0].c[3]": {
-      "h": "8b77bf8f8245",
-      "t": "Algunos pinceles y efectos se convierten en formas planas. Ocho SVG fallaron y un resultado no quedó claro."
+      "h": "9cea9ccca7e0",
+      "t": "Algunos **pinceles y efectos se convierten en formas simples**. Ocho SVG dieron error y el resultado de uno no quedó claro."
     },
     "alt:illustrator:compat.table.row[1].c[0]": {
       "h": "3340a18108ef",
@@ -405,8 +405,8 @@
       "t": "13 de 20 dibujos superaron la prueba"
     },
     "alt:illustrator:compat.table.row[1].c[3]": {
-      "h": "c7193973525c",
-      "t": "Necesita una copia en SVG primero. Su PDF contiene una imagen plana, así que los bordes pueden volverse blandos al ampliar."
+      "h": "aa00f287a144",
+      "t": "Primero necesita una copia SVG. **Su PDF contiene una imagen plana**, así que los bordes pueden verse borrosos al ampliarla."
     },
     "alt:illustrator:compat.table.row[2].c[0]": {
       "h": "2d46072aa6d7",

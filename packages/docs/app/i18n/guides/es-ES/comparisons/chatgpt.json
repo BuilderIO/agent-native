@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:chatgpt:lead": {
-      "h": "1969fc855654",
-      "t": "ChatGPT viene con un modelo listo para responder a su primera pregunta. Con Jan o Open WebUI, usted elige el modelo y **puede que su propio ordenador tenga que hacer el trabajo**."
+      "h": "96464d57e16a",
+      "t": "**¿Está pensando en dejar ChatGPT? ¿Prefiere ejecutar un modelo en su propio ordenador o usar uno que esté listo al abrir la aplicación?** Jan es una aplicación de escritorio que descarga y abre, con un modelo que se ejecuta localmente. Open WebUI también le permite elegir el modelo, una vez que configure un servidor y conecte uno."
     },
     "alt:chatgpt:overview": {
       "h": "e7de0c28406c",
@@ -409,8 +409,8 @@
       "t": "Importa conversations.json"
     },
     "alt:chatgpt:compat.table.row[0].c[2]": {
-      "h": "972639a28fa6",
-      "t": "Descomprime tu exportación de ChatGPT e importa conversations.json desde ella. Guarda las imágenes y adjuntos por separado. La versión de Agent-Native deja fuera la búsqueda en documentos."
+      "h": "13621b6514bd",
+      "t": "Descomprima la exportación de ChatGPT e importe conversations.json. **Guarde las imágenes y los archivos adjuntos por separado**. La versión de Agent-Native no incluye la búsqueda en documentos."
     },
     "alt:chatgpt:compat.table.row[1].c[0]": {
       "h": "a8a50594e06f",
@@ -433,8 +433,8 @@
       "t": "Importa chats desde otras plataformas"
     },
     "alt:chatgpt:compat.table.row[2].c[2]": {
-      "h": "19f4d6143381",
-      "t": "Para importar conversaciones de ChatGPT en Gemini, necesitas una cuenta personal de Google y tener al menos 18 años. La importación actualmente no está disponible en el EEE, Suiza ni el Reino Unido. Adjunta los archivos por separado para chats nuevos."
+      "h": "8b380b37b255",
+      "t": "Para importar conversaciones de ChatGPT a Gemini, necesita una cuenta personal de Google y tener al menos 18 años. **La importación no está disponible actualmente en el EEE, Suiza ni el Reino Unido**. Adjunte los archivos por separado en los chats nuevos."
     },
     "alt:chatgpt:cred[0].text": {
       "h": "0efdc7dfa3d5",

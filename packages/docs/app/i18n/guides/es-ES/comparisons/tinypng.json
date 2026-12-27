@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:tinypng:lead": {
-      "h": "7e23603c9bae",
-      "t": "Una tienda necesita cientos de fotos pequeñas de productos y una imagen de portada nítida. El reto es **conservar los detalles que hacen que el producto se venda** sin ralentizar la página."
+      "h": "3f3412caf021",
+      "t": "¿Puede sustituir a TinyPNG y **reducir el tamaño de un lote completo de fotos de producto** o tiene que ajustar la calidad de una imagen cada vez?"
     },
     "alt:tinypng:overview": {
       "h": "a9387df443bc",
@@ -245,12 +245,12 @@
       "t": "**El desarrollo parece estancado.** El código principal de Squoosh no ha cambiado desde agosto de 2024, y un usuario comenta que parece abandonado."
     },
     "alt:tinypng:app:squoosh.rev.q[0].text": {
-      "h": "e8c69a5f97e5",
-      "t": "¡Me encanta Squoosh! Es una de las pocas aplicaciones web progresivas que tengo instaladas y que uso de verdad con regularidad."
+      "h": "dfd90e783304",
+      "t": "squoosh es bastante bueno si quiere reducir el tamaño al máximo o comparar distintos formatos"
     },
     "alt:tinypng:app:squoosh.rev.q[0].source": {
-      "h": "c129f189b2ed",
-      "t": "Hacker News, 2025"
+      "h": "851acb668940",
+      "t": "Foro de Blocs, 2025"
     },
     "alt:tinypng:app:squoosh.rev.q[1].text": {
       "h": "47b94da9e95a",
@@ -357,8 +357,8 @@
       "t": "Se guarda de nuevo como PNG"
     },
     "alt:tinypng:compat.table.row[0].c[2]": {
-      "h": "a3ff7f2e717c",
-      "t": "Guarda en JPG, PNG, WebP o ICO. Un SVG se convierte en una imagen PNG, así que no puedes ampliarla indefinidamente."
+      "h": "159b3f482c64",
+      "t": "Guarda archivos JPG, PNG, WebP o ICO. **Un SVG se convierte en una imagen PNG**, así que no puede ampliarse indefinidamente."
     },
     "alt:tinypng:compat.table.row[1].c[0]": {
       "h": "9648b522dfb9",

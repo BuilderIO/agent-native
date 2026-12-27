@@ -353,8 +353,8 @@
       "t": "Sin vuelta editable encontrada"
     },
     "alt:onenote:compat.table.row[0].c[2]": {
-      "h": "74b0704d62f1",
-      "t": "La importación avisó de imágenes o archivos que faltaban en dos blocs. En el que abrimos, los subrayados y resaltados quedaron unas dos líneas por encima de sus palabras en ambas páginas que comprobamos."
+      "h": "753d1b492eb5",
+      "t": "La importación indicó que faltaban imágenes o archivos en dos cuadernos. En el que abrimos, **los subrayados y resaltados aparecían unas dos líneas por encima de las palabras** en las dos páginas que revisamos."
     },
     "alt:onenote:compat.table.row[1].c[0]": {
       "h": "f6ef148414de",

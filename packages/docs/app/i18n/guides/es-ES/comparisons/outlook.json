@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:outlook:lead": {
-      "h": "ce9e6520a445",
-      "t": "Thunderbird es una aplicación gratuita de correo y calendario para usar varias cuentas a la vez. MailCraft recupera las carpetas, el panel de lectura y la cinta de opciones del Outlook clásico.\n\n**¿Pueden Thunderbird o MailCraft gestionar el correo del trabajo y tus antiguos archivos de Outlook?**"
+      "h": "53a5b4d4851f",
+      "t": "**¿Está pensando en dejar Outlook? ¿Pueden Thunderbird o MailCraft gestionar el correo del trabajo y los antiguos archivos de Outlook?** Thunderbird es una app gratuita de correo y calendario para usar varias cuentas a la vez. MailCraft recupera las carpetas, el panel de lectura y la cinta de opciones del Outlook clásico."
     },
     "alt:outlook:overview": {
       "h": "2dbf0662e33c",
@@ -213,32 +213,32 @@
       "t": "Esta mañana, Outlook se quedó atascado en «Trying to connect», mientras que MailCraft se conectó y funcionó sin ningún problema."
     },
     "alt:outlook:app:mailcraft.rev.q[0].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (no incluido en el recuento)"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "alt:outlook:app:mailcraft.rev.q[1].text": {
       "h": "89e4395288e0",
       "t": "El tenant de Microsoft 365 de mi organización no permite aplicaciones personalizadas (de terceros), así que no puedo iniciar sesión en MailCraft con mi cuenta del trabajo."
     },
     "alt:outlook:app:mailcraft.rev.q[1].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (no incluido en el recuento)"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "alt:outlook:app:mailcraft.rev.q[2].text": {
       "h": "240a868c25a5",
       "t": "Llevo usándolo un tiempo en varias cuentas de correo distintas y me ha impresionado de verdad el rendimiento, la interfaz limpia y el enfoque general."
     },
     "alt:outlook:app:mailcraft.rev.q[2].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (no incluido en el recuento)"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "alt:outlook:app:mailcraft.rev.q[3].text": {
       "h": "5664ff7ef715",
       "t": "Quería configurar todas mis cuentas pop3 (solo tengo pop3) en MailCraft, pero parece imposible."
     },
     "alt:outlook:app:mailcraft.rev.q[3].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (no incluido en el recuento)"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "alt:outlook:app:mailcraft.rev.qa[0].q": {
       "h": "cc6fd15eb4b5",
@@ -313,8 +313,8 @@
       "t": "Varias cuentas en una sola lista"
     },
     "alt:outlook:compat.table.row[0].c[2]": {
-      "h": "82c10e9aef56",
-      "t": "Tu empresa aún puede tener que permitir otra app de correo, y una cuenta laboral debe poder enviar, no solo recibir."
+      "h": "3f3cfca446d9",
+      "t": "Puede que su empresa aún tenga que autorizar otra app de correo, y **la cuenta del trabajo debe poder enviar mensajes, no solo recibirlos**."
     },
     "alt:outlook:compat.table.row[1].c[0]": {
       "h": "2a97b62fa263",
@@ -325,8 +325,8 @@
       "t": "La app de escritorio puede mostrar el mismo correo del servidor (documentación)"
     },
     "alt:outlook:compat.table.row[1].c[2]": {
-      "h": "216ec6e05ae4",
-      "t": "Un .pst importado es una copia separada, así que los cambios posteriores no se trasladarán. Quick Steps no tiene equivalente."
+      "h": "5b14ef28e912",
+      "t": "Un archivo .pst importado es una copia independiente, así que **los cambios posteriores no se reflejarán en ella**. No hay una función equivalente a Pasos rápidos."
     },
     "alt:outlook:cred[0].text": {
       "h": "4b34b9f76eec",
@@ -489,16 +489,16 @@
       "t": "Esta mañana, Outlook se quedó atascado en «Trying to connect», mientras que MailCraft se conectó y funcionó sin ningún problema. Una función que nos impide cambiar es la falta de compatibilidad con el botón KnowBe4 Phish Alert Button (PAB)."
     },
     "cmp:outlook:fb[1].q[0].source": {
-      "h": "bac57ac38f0c",
-      "t": "GitHub, diciembre de 2026 (no incluido en el recuento)"
+      "h": "ffeace8ab3c9",
+      "t": "GitHub, diciembre de 2026"
     },
     "cmp:outlook:fb[1].q[1].text": {
       "h": "89e4395288e0",
       "t": "El tenant de Microsoft 365 de mi organización no permite aplicaciones personalizadas (de terceros), así que no puedo iniciar sesión en MailCraft con mi cuenta del trabajo."
     },
     "cmp:outlook:fb[1].q[1].source": {
-      "h": "bac57ac38f0c",
-      "t": "GitHub, diciembre de 2026 (no incluido en el recuento)"
+      "h": "ffeace8ab3c9",
+      "t": "GitHub, diciembre de 2026"
     },
     "cmp:outlook:trial.scope": {
       "h": "6c442352092a",
@@ -617,8 +617,8 @@
       "t": "Aún no se puede probar"
     },
     "gr:alternatives/outlook:Microsoft Outlook:Performance.s": {
-      "h": "ada522ea7df9",
-      "t": "No hemos medido Outlook. En nuestra prueba de correo usamos mensajes ficticios y ninguna cuenta."
+      "h": "a2a1a628d6db",
+      "t": "No hemos medido el tiempo de Outlook. Nuestra prueba de correo se realizó en Linux, y Microsoft ofrece su app de escritorio Outlook para Windows y Mac."
     },
     "gr:alternatives/outlook:Microsoft Outlook:Performance.st": {
       "h": "51e3a01219f2",

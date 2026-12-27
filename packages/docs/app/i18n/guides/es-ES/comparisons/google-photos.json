@@ -313,12 +313,12 @@
       "t": "Hacker News, 2026"
     },
     "alt:google-photos:app:immich.rev.q[2].text": {
-      "h": "4ec8e24315bc",
-      "t": "Cuando me pasé a Immich, las apps móviles eran un poco toscas, pero las mejoraron hace poco y ahora son geniales."
+      "h": "2ecad0b52cb8",
+      "t": "La aplicación nativa de Immich sincroniza mis fotos sin ningún problema."
     },
     "alt:google-photos:app:immich.rev.q[2].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
+      "h": "7067f92c033f",
+      "t": "Level1Techs, 2025"
     },
     "alt:google-photos:app:immich.rev.q[3].text": {
       "h": "8f77a922b5d1",
@@ -421,8 +421,8 @@
       "t": "Los álbumes viven en su base de datos"
     },
     "alt:google-photos:compat.table.row[0].c[2]": {
-      "h": "8e35fa871013",
-      "t": "immich-go es una herramienta comunitaria separada que lee los archivos de detalle junto a tus fotos. Respalda la base de datos con las fotos."
+      "h": "afa6fc8f0819",
+      "t": "immich-go es una herramienta comunitaria independiente que lee los archivos de detalles que hay junto a tus fotos. **Haz una copia de seguridad de la base de datos junto con las fotos**."
     },
     "alt:google-photos:compat.table.row[1].c[0]": {
       "h": "e73e62123f59",
@@ -569,12 +569,12 @@
       "t": "Hacker News, 2024"
     },
     "cmp:google-photos:fb[0].q[1].text": {
-      "h": "649b447d7238",
-      "t": "en Google Photos puedo retroceder hasta 2007, cuando empezó mi colección de fotos digitales"
+      "h": "1277ecd302b4",
+      "t": "Llevo años sincronizando mis fotos tanto con Apple Photos como con Google Photos. Google ofrece mejores búsquedas, pero cada servicio tiene sus ventajas."
     },
     "cmp:google-photos:fb[0].q[1].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
+      "h": "d0e8975662cc",
+      "t": "Mac Power Users, 2023"
     },
     "cmp:google-photos:fb[0].q[2].text": {
       "h": "1c4974099ff5",
@@ -601,12 +601,12 @@
       "t": "Hacker News, 2026"
     },
     "cmp:google-photos:fb[1].q[1].text": {
-      "h": "4ec8e24315bc",
-      "t": "Cuando me pasé a Immich, las apps móviles eran un poco toscas, pero las mejoraron hace poco y ahora son geniales."
+      "h": "2ecad0b52cb8",
+      "t": "La aplicación nativa de Immich sincroniza mis fotos sin ningún problema."
     },
     "cmp:google-photos:fb[1].q[1].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
+      "h": "7067f92c033f",
+      "t": "Level1Techs, 2025"
     },
     "cmp:google-photos:fb[1].q[2].text": {
       "h": "f6584e73ecb6",

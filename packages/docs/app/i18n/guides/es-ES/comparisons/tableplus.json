@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:tableplus:lead": {
-      "h": "2c9b525d1943",
-      "t": "Dos tablas y la consulta que las combina ocupan tres pestañas. Para quien está acostumbrado a TablePlus, el reto es **mantener las tres abiertas gratis** sin abarrotar la pantalla."
+      "h": "bd42328a2737",
+      "t": "Dos tablas y la consulta que las une ocupan tres pestañas. **¿Puede una alternativa gratuita a TablePlus mantener las tres abiertas** sin abarrotar la pantalla?"
     },
     "alt:tableplus:overview": {
       "h": "931b302c6983",
@@ -425,8 +425,8 @@
       "t": "No comprobado aquí"
     },
     "alt:tableplus:compat.table.row[1].c[2]": {
-      "h": "6273ff1091a2",
-      "t": "No comprobamos si DbGate puede traerlos, así que deja tiempo para volver a configurarlos."
+      "h": "19baeeb0e36e",
+      "t": "No comprobamos si DbGate puede importarlas, así que **reserve tiempo para configurarlas de nuevo**."
     },
     "alt:tableplus:cred[0].text": {
       "h": "4cb990cdb5df",

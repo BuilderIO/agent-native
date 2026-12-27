@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:after-effects:lead": {
-      "h": "fe81662a6e6b",
-      "t": "After Effects te sigue cobrando entre proyecto y proyecto. EffectCraft y HyperFrames son gratis y funcionan de formas muy distintas. **Puede que no te acompañen todos tus proyectos antiguos, tus plug-ins y años de costumbre**."
+      "h": "09ab72dff92e",
+      "t": "Si cancelas After Effects, **¿podrás seguir abriendo tus proyectos antiguos y usando los plug-ins de los que depende tu trabajo?** EffectCraft y HyperFrames son gratis, y cada uno te propone animar de una forma muy distinta."
     },
     "alt:after-effects:overview": {
       "h": "780c082899bc",
@@ -153,8 +153,8 @@
       "t": "**Funciona donde After Effects no.** Una persona lo usa porque su versión de macOS es demasiado antigua para las versiones más recientes de After Effects."
     },
     "alt:after-effects:app:effectcraft.rev.bad[0]": {
-      "h": "0267b9a5b4ad",
-      "t": "**La exportación a MP4 puede fallar.** En la versión que instala Get, fallaron todos los MP4 H.264 que probamos. ProRes funcionó, pero tendrías que convertir ese archivo grande antes de publicarlo en internet."
+      "h": "713a0cbac242",
+      "t": "**Es posible que falle la exportación a MP4.** En la edición que instalas con Get, fallaron todos los archivos MP4 H.264 que probamos. ProRes funcionó, pero tendrías que convertir ese archivo grande antes de publicarlo en Internet."
     },
     "alt:after-effects:app:effectcraft.rev.bad[1]": {
       "h": "dc03f7eb9497",
@@ -169,32 +169,32 @@
       "t": "¡Me está gustando mucho EffectCraft! Me funciona de maravilla."
     },
     "alt:after-effects:app:effectcraft.rev.q[0].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (no incluido en el recuento)"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "alt:after-effects:app:effectcraft.rev.q[1].text": {
       "h": "c4a16d672246",
       "t": "EffectCraft ha supuesto un gran cambio para quienes trabajamos con versiones antiguas de macOS y no podemos ejecutar versiones más recientes de After Effects."
     },
     "alt:after-effects:app:effectcraft.rev.q[1].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (no incluido en el recuento)"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "alt:after-effects:app:effectcraft.rev.q[2].text": {
       "h": "f97aabf4c088",
       "t": "Al renderizar con la GPU, el uso de VRAM aumenta con cada fotograma y no se libera."
     },
     "alt:after-effects:app:effectcraft.rev.q[2].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (no incluido en el recuento)"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "alt:after-effects:app:effectcraft.rev.q[3].text": {
       "h": "db80d89b60fb",
       "t": "En Windows funciona igual que AE o incluso mejor: va rápido y con fluidez, pero en Linux, madre mía, siempre hay retraso al arrastrar cosas…"
     },
     "alt:after-effects:app:effectcraft.rev.q[3].source": {
-      "h": "f53241f0adad",
-      "t": "GitHub, 2026, de una persona que lo considera fluido en Windows (no incluido en el recuento)"
+      "h": "cc2d865c3f9d",
+      "t": "GitHub, 2026, de alguien a quien le parece ágil en Windows"
     },
     "alt:after-effects:app:effectcraft.rev.qa[0].q": {
       "h": "921e073a8253",
@@ -249,8 +249,8 @@
       "t": "HyperFrames es menos un sustituto de After Effects que una forma de automatizar vídeos que haces una y otra vez."
     },
     "alt:after-effects:app:hyperframes.rev.good[0]": {
-      "h": "7a7fdd448a14",
-      "t": "**Un gráfico semanal se convierte en una plantilla.** La documentación de HyperFrames muestra cómo darle nuevos valores a una plantilla para que cambien los números mientras se mantienen el diseño y el movimiento."
+      "h": "dc3225ed7029",
+      "t": "**Un gráfico semanal se convierte en una plantilla.** Le das nuevos valores a la plantilla, así que cambian los números mientras el diseño y la animación se mantienen."
     },
     "alt:after-effects:app:hyperframes.rev.good[1]": {
       "h": "790eadc475c4",
@@ -281,8 +281,8 @@
       "t": "…editar en la línea de tiempo es desesperadamente lento, aunque sigue siendo útil para pequeños cambios, ya sabes."
     },
     "alt:after-effects:app:hyperframes.rev.q[1].source": {
-      "h": "f2e71b1d0615",
-      "t": "GitHub, 2026, sobre Linux (no incluido en el recuento)"
+      "h": "c96148755742",
+      "t": "GitHub, 2026, en Linux"
     },
     "alt:after-effects:app:hyperframes.rev.qa[0].q": {
       "h": "e50d79c6e75a",
@@ -345,8 +345,8 @@
       "t": "13 de 16 coincidieron al abrirse"
     },
     "alt:after-effects:compat.table.row[0].c[1]": {
-      "h": "da7ca6dc7b7b",
-      "t": "Los proyectos se abren, pero algunos no quedan igual que el original. En los proyectos con vídeo, tuvimos que volver a elegir los clips que faltaban. Después de guardar, algunos habían perdido capas de vídeo y los demás mostraban barras de color en After Effects. Si te pasa, prueba a poner los clips en la misma carpeta que el proyecto."
+      "h": "a691c7de3339",
+      "t": "Los proyectos se abren, pero algunos son distintos del original. En los proyectos con vídeo, tuvimos que volver a elegir los clips que faltaban. Después de guardar, **algunos habían perdido las capas de vídeo** y los demás mostraban barras de color en After Effects. Si te pasa, prueba a poner los clips en la misma carpeta que el proyecto."
     },
     "alt:after-effects:compat.table.row[1].c[0]": {
       "h": "d6b2879e9da5",
@@ -401,8 +401,8 @@
       "t": "HyperFrames puede seguir una mano y encontrar una cara, pero no tiene un rastreador general. EffectCraft puede aplicar el movimiento rastreado a una capa."
     },
     "cmp:after-effects:row:keying.note": {
-      "h": "7fdcb3a87b9b",
-      "t": "HyperFrames puede recortar personas, pero no tiene un keyer de color propio. Su guía te remite a FFmpeg."
+      "h": "499b60a7f6e8",
+      "t": "HyperFrames puede recortar a las personas, pero no tiene su propio chroma key. Para eso usarías FFmpeg."
     },
     "cmp:after-effects:row:cameras.note": {
       "h": "365d77633c73",
@@ -413,8 +413,8 @@
       "t": "HyperFrames muestra cómo revelar un degradado a través de las formas de las letras mediante código. No pudimos confirmar que se pueda usar otra pista de vídeo como máscara."
     },
     "cmp:after-effects:row:mp4.note": {
-      "h": "ca55c35ad62b",
-      "t": "EffectCraft ofrece exportación a MP4, pero nos falló en la versión que instala Get. HyperFrames crea MP4 desde la línea de comandos. En el editor que instala Get, la exportación falló en un Mac porque no pudo encontrar ni descargar Chrome."
+      "h": "09b7e2e9c575",
+      "t": "EffectCraft indica que permite exportar a MP4, pero en nuestro caso falló en la edición que instalas con Get. HyperFrames crea archivos MP4 desde la línea de comandos. En el editor que instalas con Get, la exportación falló en un Mac porque no pudo encontrar ni descargar Chrome."
     },
     "cmp:after-effects:row:nesting.note": {
       "h": "202d2ab3d83f",
@@ -513,8 +513,8 @@
       "t": "¿Puedo enviar un proyecto de EffectCraft a alguien que use After Effects?"
     },
     "cmp:after-effects:qa[1][1]": {
-      "h": "4eac6ca7fd91",
-      "t": "**Puedes guardar un .aep, pero revísalo en After Effects antes de enviarlo.** En nuestras pruebas, volver a elegir los clips que faltaban hizo que se perdieran capas o aparecieran barras de color donde debería estar el metraje.\n\nSi solo vas a cambiar un título, deja como están los clips que faltan. Todos los proyectos que guardamos así conservaron sus vídeos."
+      "h": "7a97e8ae4ccf",
+      "t": "**Puedes guardar un archivo .aep, pero compruébalo en After Effects antes de enviarlo.** Cuando volvimos a elegir los clips que faltaban, se perdieron capas o aparecieron barras de color donde debía estar el vídeo.\n\nSi solo vas a cambiar un título, deja los clips que faltan como están. Todos los proyectos que guardamos de esa forma conservaron sus vídeos."
     },
     "cmp:after-effects:qa[1][2]": {
       "h": "4626a8007a73",
@@ -537,8 +537,8 @@
       "t": "¿Cuál puede exportar un título con fondo transparente?"
     },
     "cmp:after-effects:qa[3][1]": {
-      "h": "4ecf6015c2a1",
-      "t": "**Los tres pueden hacerlo.** En EffectCraft, oculta las capas de fondo y exporta ProRes 4444. Funcionó con su herramienta de línea de comandos en un Mac, pero no lo hemos probado en la versión que instala Get.\n\nEn HyperFrames, la guía indica que dejes el fondo vacío y exportes un MOV para un editor de vídeo o un WebM para una página web.\n\nUsa esos formatos en lugar del MP4 H.264 estándar si necesitas transparencia."
+      "h": "82352d743c50",
+      "t": "**Los tres pueden hacerlo.** En EffectCraft, oculta las capas de fondo y exporta en ProRes 4444. Funcionó desde la línea de comandos en un Mac, pero no lo hemos probado en la edición que instalas con Get.\n\nEn HyperFrames, deja el fondo vacío y exporta un MOV para un editor de vídeo o un WebM para una página web.\n\nUsa esos formatos en lugar del MP4 H.264 estándar si necesitas transparencia."
     },
     "cmp:after-effects:qa[3][2]": {
       "h": "33d427a3b2a4",
