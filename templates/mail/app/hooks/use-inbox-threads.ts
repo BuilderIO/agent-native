@@ -53,6 +53,21 @@ export function inboxThreadsQueryKey(input: ListInboxThreadsInput) {
   return ["action", "list-inbox-threads", input] as const;
 }
 
+export function inboxFirstPageInput(params: {
+  tab?: string | undefined;
+  accountEmails?: string[] | undefined;
+  inboxFilter?: string | undefined;
+}): ListInboxThreadsInput {
+  return {
+    tab: params.tab,
+    accountEmails: params.accountEmails,
+    limit: INBOX_PAGE_SIZE,
+    offset: 0,
+    includePreviews: false,
+    ...(params.inboxFilter ? { inboxFilter: params.inboxFilter } : {}),
+  };
+}
+
 const SYNCING_POLL_MS = INBOX_SYNC_POLL_MS.pending;
 const IDLE_POLL_MS = 20_000;
 const INBOX_THREADS_STALE_TIME_MS = Infinity;

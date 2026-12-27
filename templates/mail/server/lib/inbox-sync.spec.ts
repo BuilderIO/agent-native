@@ -3606,7 +3606,7 @@ describe("syncInboxAccount — managed workspace grant", () => {
     expect(upserted[0].fromEmail).toBe("ext@example.com");
   });
 
-  it("starts gmailListThreads in parallel with gmailGetProfile on initial sync", async () => {
+  it("reads gmailGetProfile before calling gmailListThreads on initial sync so the cursor never moves past missed mail", async () => {
     currentRow = baseRow({
       historyId: null,
       fullSyncHistoryId: null,
@@ -3629,13 +3629,46 @@ describe("syncInboxAccount — managed workspace grant", () => {
     const pending = syncInboxAccount(OWNER, ACCOUNT, { budgetMs: 5_000 });
     await vi.waitFor(() => {
       expect(mocks.gmailGetProfile).toHaveBeenCalledTimes(1);
-      expect(mocks.gmailListThreads).toHaveBeenCalledTimes(1);
     });
+    expect(mocks.gmailListThreads).not.toHaveBeenCalled();
 
     releaseProfile();
     const result = await pending;
+    expect(mocks.gmailListThreads).toHaveBeenCalledTimes(1);
     expect(result.state).toBe("ready");
     expect(currentRow.historyId).toBe("9001");
+  });
+
+  it("handles a failing parallel label refresh without emitting an unhandled rejection while history is still running", async () => {
+    currentRow = baseRow({
+      historyId: "1000",
+      labelsUpdatedAt: Date.now() - 10 * 60_000,
+    });
+    const unhandled: unknown[] = [];
+    const onUnhandled = (reason: unknown) => {
+      unhandled.push(reason);
+    };
+    process.on("unhandledRejection", onUnhandled);
+    try {
+      mocks.gmailListLabels.mockRejectedValueOnce(
+        new Error("labels temporary 500"),
+      );
+      mocks.gmailListHistory.mockImplementation(
+        () =>
+          new Promise((resolve) => {
+            setTimeout(() => resolve({ historyId: "1000", history: [] }), 20);
+          }),
+      );
+
+      const result = await syncInboxAccount(OWNER, ACCOUNT, {
+        budgetMs: 5_000,
+      });
+      expect(unhandled).toEqual([]);
+      expect(result.state).toBe("error");
+      expect(result.error).toContain("labels temporary 500");
+    } finally {
+      process.off("unhandledRejection", onUnhandled);
+    }
   });
 
   it("starts gmailListHistory in parallel with stale gmailListLabels during steady-state sync", async () => {

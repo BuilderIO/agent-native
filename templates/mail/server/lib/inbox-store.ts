@@ -20,6 +20,7 @@ import {
   isNull,
   lt,
   lte,
+  ne,
   or,
   sql,
 } from "drizzle-orm";
@@ -1822,6 +1823,7 @@ export async function claimSyncAccount(
     .where(
       and(
         eq(schema.mailSyncAccounts.id, rowId(owner, account)),
+        ne(schema.mailSyncAccounts.status, "needs_reauth"),
         or(
           isNull(schema.mailSyncAccounts.syncClaimId),
           lt(schema.mailSyncAccounts.syncClaimedAt, staleBefore),

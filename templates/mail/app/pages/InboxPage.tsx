@@ -51,6 +51,7 @@ import {
 import { useGoogleAuthStatus } from "@/hooks/use-google-auth";
 import {
   INBOX_PAGE_SIZE,
+  inboxFirstPageInput,
   invalidateInboxThreads,
   inboxThreadsHasNextPage,
   mergeInboxThreadPages,
@@ -613,14 +614,11 @@ export function InboxPage() {
   const inboxAccountEmails =
     activeAccounts.size > 0 ? [...activeAccounts] : undefined;
   const inboxThreads = useInboxThreads(
-    {
+    inboxFirstPageInput({
       tab: resolvedInboxTab,
       accountEmails: inboxAccountEmails,
-      limit: INBOX_PAGE_SIZE,
-      offset: 0,
-      includePreviews: false,
-      ...(inboxFilter ? { inboxFilter } : {}),
-    },
+      inboxFilter,
+    }),
     { enabled: view === "inbox" },
   );
   const inboxOverview = useInboxOverview(inboxAccountEmails);

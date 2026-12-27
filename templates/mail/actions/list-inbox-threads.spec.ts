@@ -1300,4 +1300,35 @@ describe("list-inbox-threads action — managed workspace grant (no per-user OAu
       true,
     );
   });
+
+  it("keeps tab previews for paginated and filtered reads unless includePreviews is explicitly false", async () => {
+    mocks.readInboxThreads.mockResolvedValue([
+      row({ threadId: "t1", latestMessageId: "m1", latestDate: 2_000 }),
+      row({ threadId: "t2", latestMessageId: "m2", latestDate: 1_000 }),
+    ]);
+
+    const paginated = await action.run(
+      { tab: "__inbox_all__", limit: 1, offset: 1 },
+      undefined as unknown as Parameters<typeof action.run>[1],
+    );
+    expect(paginated.tabPreviews.__inbox_all__).toHaveLength(2);
+
+    const unreadOnly = await action.run(
+      { tab: "__inbox_all__", limit: 50, offset: 0, unreadOnly: true },
+      undefined as unknown as Parameters<typeof action.run>[1],
+    );
+    expect(unreadOnly.tabPreviews.__inbox_all__).toHaveLength(2);
+
+    const explicitPreviews = await action.run(
+      { tab: "__inbox_all__", limit: 1, offset: 1, includePreviews: true },
+      undefined as unknown as Parameters<typeof action.run>[1],
+    );
+    expect(explicitPreviews.tabPreviews.__inbox_all__).toHaveLength(2);
+
+    const skippedPreviews = await action.run(
+      { tab: "__inbox_all__", limit: 50, offset: 0, includePreviews: false },
+      undefined as unknown as Parameters<typeof action.run>[1],
+    );
+    expect(skippedPreviews.tabPreviews).toEqual({});
+  });
 });

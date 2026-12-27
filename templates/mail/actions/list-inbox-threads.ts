@@ -388,10 +388,7 @@ export default defineAction({
           )
         : true,
     );
-    const includePreviews =
-      args.includePreviews !== false &&
-      page.offset === 0 &&
-      page.accepts === undefined;
+    const includePreviews = args.includePreviews !== false;
     if (connectedAccounts.length === 0) {
       const [emails, localSetting] = await Promise.all([
         readLocalEmails(ownerEmail),
