@@ -53,8 +53,8 @@
       "t": "Mit ONLYOFFICE können Sie Word-Dateien kostenlos und offline bearbeiten. Wir haben geprüft, was mit Seitenumbrüchen, Kommentaren und nachverfolgten Änderungen passiert, wenn wir eine Kopie für jemanden speichern, der Word verwendet."
     },
     "rev:onlyoffice:v.intro": {
-      "h": "3d3fe077377b",
-      "t": "ONLYOFFICE ist ein kostenloses Office-Paket, das Word-Dateien offline öffnet. Wenn zwei Personen einen Entwurf kommentieren, **muss jeder Kommentar der richtigen Textstelle zugeordnet bleiben**."
+      "h": "c662472a7cbf",
+      "t": "Wenn zwei Personen einen Entwurf kommentieren, **muss jeder Kommentar bei der passenden Textstelle bleiben**. Was passiert, wenn Sie das Dokument zurück nach Word senden?"
     },
     "rev:onlyoffice:v.good[0]": {
       "h": "5178c65ea000",
@@ -417,8 +417,8 @@
       "t": "**Viele schätzen den Umgang mit Word-Dateien.** Eine Person bearbeitet einen Lebenslauf in beiden Apps, ohne Unterschiede bei der Formatierung zu sehen."
     },
     "rev:onlyoffice:rep:fb[1].miss": {
-      "h": "d5c649c24b75",
-      "t": "**Eine zuverlässige Änderungsverfolgung ist wichtig.** Eine Person sagt, ihr Team sei vor einigen Jahren gegangen, nachdem es mehrere Arbeitstage verloren hatte."
+      "h": "46d084d6680a",
+      "t": "**Zuverlässige Änderungsverfolgung ist wichtig.** Eine Person berichtet, dass ihr Team vor einigen Jahren gegangen ist, nachdem mehrere Arbeitstage verloren gegangen waren. Einer anderen fiel beim Tippen eine Verzögerung auf."
     },
     "rev:onlyoffice:rep:fb[1].q[0].text": {
       "h": "6f61e63a9cee",
@@ -435,6 +435,22 @@
     "rev:onlyoffice:rep:fb[1].q[1].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News, 2026"
+    },
+    "rev:onlyoffice:rep:fb[1].q[2].text": {
+      "h": "f153abc16674",
+      "t": "Beim Tippen gibt es eine Verzögerung. Sie ist zwar nicht besonders groß, aber wenn man von MS Word kommt, fällt sie wirklich auf und hält mich davon ab, nur OnlyOffice zu verwenden."
+    },
+    "rev:onlyoffice:rep:fb[1].q[2].source": {
+      "h": "82debee20cbd",
+      "t": "ONLYOFFICE-Forum, 2026"
+    },
+    "rev:onlyoffice:note:word-files": {
+      "h": "99224435edcc",
+      "t": "Beide können .docx-Dateien öffnen, bearbeiten und speichern."
+    },
+    "rev:onlyoffice:note:print": {
+      "h": "f83e328188d0",
+      "t": "In beiden Druckfenstern können wir einen Seitenbereich auswählen. Wir haben mit keiner der beiden Apps gedruckt."
     },
     "rev:onlyoffice:note:mail-merge": {
       "h": "cb7f72d7ba38",

@@ -377,8 +377,8 @@
       "t": "**Wie wenig man sich darum kümmern muss.**"
     },
     "rev:brave:rep:fb[0].miss": {
-      "h": "b948cf04d165",
-      "t": "**Weniger Werbung und Unterbrechungen.** Eine Person wechselte wegen Werbung auf dem Startbildschirm weg. Eine andere bemerkte mehr Abfragen, ob sie ein Mensch ist."
+      "h": "dae81dbae291",
+      "t": "**Weniger Werbung und Unterbrechungen.** Eine Person wechselte wegen der Werbung auf dem Startbildschirm. Eine andere stieg auf Firefox um, weil Chrome langsam geworden war."
     },
     "rev:brave:rep:fb[0].q[0].text": {
       "h": "897ae0565cdf",
@@ -435,6 +435,26 @@
     "rev:brave:rep:fb[1].q[2].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News, 2026"
+    },
+    "rev:brave:note:translate": {
+      "h": "dba28ca62172",
+      "t": "Chrome und Brave übersetzen eine ganze Seite ohne Add-on."
+    },
+    "rev:brave:note:profiles": {
+      "h": "ee3d1aa1ffdb",
+      "t": "Chrome hat für jedes Profil eigene Lesezeichen, Passwörter und Erweiterungen. Brave macht das genauso."
+    },
+    "rev:brave:note:tab-groups": {
+      "h": "f6a48833acc5",
+      "t": "Chrome und Brave nennen sie Tab-Gruppen."
+    },
+    "rev:brave:note:reading-list": {
+      "h": "24dd67cf4e2a",
+      "t": "Chrome und Brave haben eine separate Leseliste für Seiten, die Sie später lesen möchten."
+    },
+    "rev:brave:note:private-windows": {
+      "h": "48a667389124",
+      "t": "Brave: mit einem optionalen Tor-Fenster."
     },
     "rev:brave:note:chrome-web-store-extensions": {
       "h": "5a26d8657cfa",

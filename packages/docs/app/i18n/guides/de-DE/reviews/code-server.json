@@ -489,8 +489,8 @@
       "t": "Nutzer schätzen es, **auf einem Tablet oder im Browser zu programmieren**, während die eigentliche Arbeit auf einem anderen Computer läuft. Einige hosten es selbst."
     },
     "rev:code-server:rep:fb[0].miss": {
-      "h": "6cf6a5636809",
-      "t": "**Den vollen Umfang der VS Code-Erweiterungen.** Nutzer auf dem iPad berichten auch von verlorenen Tastenkürzeln oder Verbindungsabbrüchen, wenn sie zwischen Tabs wechseln."
+      "h": "830c6d87f0d1",
+      "t": "**Der volle Umfang der VS Code-Erweiterungen.** Nutzer auf Smartphones und iPads berichten auch von Problemen mit der Tastatur oder Verbindungsabbrüchen beim Wechseln zwischen Tabs."
     },
     "rev:code-server:rep:fb[0].q[0].text": {
       "h": "8bcdfe04abc5",
@@ -547,6 +547,10 @@
     "rev:code-server:rep:fb[1].q[2].source": {
       "h": "9fcfda51ebac",
       "t": "Hacker News, April 2024"
+    },
+    "rev:code-server:note:open-source": {
+      "h": "f559a2c9264f",
+      "t": "VS Code (OSS) basiert auf dem Open-Source-Kern von VS Code. Die App, die Sie von Microsoft herunterladen, ergänzt diesen Kern um proprietäre Komponenten."
     },
     "rev:code-server:note:vscode-extensions": {
       "h": "b34a0b72c039",

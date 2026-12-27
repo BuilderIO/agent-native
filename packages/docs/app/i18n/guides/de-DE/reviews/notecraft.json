@@ -353,8 +353,8 @@
       "t": "Noch nicht testbar"
     },
     "gr:reviews/notecraft:NoteCraft:Performance.s": {
-      "h": "4056fd6d012b",
-      "t": "Wir haben unter Linux eine Notiz mit 90.000 Wörtern in NoteCraft und AFFiNE eingefügt, aber noch keine drei Aufgaben gefunden, die sich in beiden Apps fair zeitlich vergleichen lassen."
+      "h": "d0d1e73f7f79",
+      "t": "Wir haben einen etwa 176,000 Wörter langen Leitfaden in NoteCraft auf einem Mac eingefügt. Der gesamte Text wurde übernommen, aber die Seite blieb ganz oben. Deshalb konnte unser Timer nicht erkennen, wann das Einfügen abgeschlossen war."
     },
     "gr:reviews/notecraft:NoteCraft:Performance.st": {
       "h": "6cd49c0652e4",
