@@ -45,7 +45,6 @@ import { pnpmCommand, startCommand } from "./lib/pnpm-command.ts";
 import {
   baseEnv,
   dropDatabase,
-  fetchReadWithOneRetry,
   fetchWithTimeout,
   findNetlifySite,
   makeNetlifySitePublic,
@@ -1000,8 +999,10 @@ async function exerciseApp(
     : `deploy-paths-${randomBytes(4).toString("hex")}@example.com`;
 
   await step("the server reports no missing deploy settings", async () => {
-    const response = await fetchReadWithOneRetry(
+    const response = await fetchWithTimeout(
       `${app.baseUrl}/_agent-native/ping?configuration=1`,
+      {},
+      undefined,
       (firstFailure) =>
         warn(
           `The configuration probe got no response (${firstFailure}); retrying once.`,

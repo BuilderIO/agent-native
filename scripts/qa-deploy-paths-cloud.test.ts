@@ -5,7 +5,6 @@ import { afterEach, beforeEach, describe, it } from "node:test";
 
 import {
   baseEnv,
-  fetchReadWithOneRetry,
   fetchWithTimeout,
   NETLIFY_CLI_PACKAGE,
   netlifyCliArgs,
@@ -236,11 +235,12 @@ describe("a request to the app under test", () => {
       else response.end("pong");
     });
     const retries: string[] = [];
-    const response = await fetchReadWithOneRetry(url, (failure) =>
-      retries.push(failure),
-    );
-    assert.equal(await response.text(), "pong");
+    const [outcome] = await Promise.allSettled([
+      fetchWithTimeout(url, {}, undefined, (failure) => retries.push(failure)),
+    ]);
     assert.equal(requests, 2);
+    assert.ok(outcome.status === "fulfilled");
+    assert.equal(await outcome.value.text(), "pong");
     assert.match(retries.join(), /^TypeError \((ECONNRESET|UND_ERR_SOCKET)\)$/);
   });
 
@@ -251,7 +251,7 @@ describe("a request to the app under test", () => {
       request.socket.resetAndDestroy();
     });
     await assert.rejects(
-      fetchReadWithOneRetry(url, () => {}),
+      fetchWithTimeout(url, {}, undefined, () => {}),
       { name: "TypeError", message: "fetch failed" },
     );
     assert.equal(requests, 2);
@@ -265,7 +265,7 @@ describe("a request to the app under test", () => {
       response.end("unavailable");
     });
     const retries: string[] = [];
-    const response = await fetchReadWithOneRetry(url, (failure) =>
+    const response = await fetchWithTimeout(url, {}, undefined, (failure) =>
       retries.push(failure),
     );
     assert.equal(response.status, 503);

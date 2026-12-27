@@ -190,29 +190,28 @@ export const REQUEST_TIMEOUT_MS = 20_000;
 // that accepts a connection and never answers would otherwise hold a request
 // past the deadline of the loop around it, and past the cleanup that follows,
 // until the job's own timeout kills the process and skips cleanup.
-export function fetchWithTimeout(
+//
+// Pass `onRetry` only for a read: a request that got no response may still have
+// reached the server. The summary it receives leaves out error messages because
+// they can name the deployment's host.
+export async function fetchWithTimeout(
   url: string,
   init: RequestInit = {},
   timeoutMs = REQUEST_TIMEOUT_MS,
+  onRetry?: (firstFailure: string) => void,
 ): Promise<Response> {
-  return fetch(url, { ...init, signal: AbortSignal.timeout(timeoutMs) });
-}
-
-// Takes no `init`, so a write cannot be repeated through it. The failure summary
-// leaves out error messages because they can name the deployment's host.
-export async function fetchReadWithOneRetry(
-  url: string,
-  onRetry: (firstFailure: string) => void,
-): Promise<Response> {
+  const send = () =>
+    fetch(url, { ...init, signal: AbortSignal.timeout(timeoutMs) });
   try {
-    return await fetchWithTimeout(url);
+    return await send();
   } catch (error) {
+    if (!onRetry) throw error;
     assert.ok(error instanceof Error);
     const code = (error.cause as { code?: unknown } | undefined)?.code;
     onRetry(
       typeof code === "string" ? `${error.name} (${code})` : `${error.name}`,
     );
-    return fetchWithTimeout(url);
+    return send();
   }
 }
 
