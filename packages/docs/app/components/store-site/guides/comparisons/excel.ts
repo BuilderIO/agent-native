@@ -363,7 +363,7 @@ export const excel: GuideData = {
       "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/excel/speed.md",
     gradeNotes: {
       "GenOffice Sheets":
-        "We timed opening a workbook and CSV, pasting and saving against GridCraft on a Mac using 120,000 rows.",
+        "On a Mac, we compared GenOffice Sheets with GridCraft on opening a workbook and a CSV, pasting and saving with 120,000 rows.",
       GridCraft:
         "We timed GridCraft for Mac. Get installs the web edition, which we haven’t timed.",
     },

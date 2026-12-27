@@ -14,7 +14,7 @@ export const wordTrial: Trial = {
   fullGroup: true,
   gradeNotes: {
     "GenOffice Docs":
-      "We timed opening, editing, saving and replacing text against LibreOffice Writer on a Mac using a 2,400-page document.",
+      "On a Mac, we compared GenOffice Docs with LibreOffice Writer on opening, editing, saving and replacing text in a 2,400-page document.",
   },
   separateGradeSources: {
     shared: "LibreOffice Writer",

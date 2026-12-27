@@ -20,7 +20,7 @@ export const acrobatTrial: Trial = {
   },
   gradeNotes: {
     "ONLYOFFICE Document Editor":
-      "We timed opening a 600-page PDF, jumping between pages and deleting a page before saving against PdfCraft on a Mac.",
+      "On a Mac, we compared ONLYOFFICE with PdfCraft on opening a 600-page PDF, jumping between pages and saving after deleting a page.",
     "Adobe Acrobat": closeCall,
     PdfCraft: closeCall,
   },
