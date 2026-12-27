@@ -61,8 +61,8 @@
       "t": "**Você pode continuar usando seu endereço.** Nossa página do Mail diz que você pode usar a conta do Gmail que já tem."
     },
     "rev:mail:v.good[1]": {
-      "h": "70738c709809",
-      "t": "**Você pode trabalhar usando o teclado.** Nossa listagem diz que você pode navegar pelas conversas usando o teclado e ver a conversa enquanto responde."
+      "h": "0d2fbfad038b",
+      "t": "**Você pode trabalhar pelo teclado.** Navegue pelas conversas com j e k ou pelas teclas de seta e veja a conversa enquanto responde."
     },
     "rev:mail:v.bad[0]": {
       "h": "9ef6f9cfcc00",
@@ -177,8 +177,8 @@
       "t": "Ele consegue identificar uma pergunta que esqueci de responder?"
     },
     "rev:mail:story:missed-questions.body": {
-      "h": "e8e74f89ad62",
-      "t": "**O mod Unanswered questions foi criado para identificar perguntas sem resposta em um rascunho.** Imagine que alguém pergunta quanto um trabalho vai custar, quando ficará pronto e quem dará a aprovação.\n\nVocê informa um preço e uma data.\n\nA resposta que falta é um nome.\n\nNosso exemplo publicado mostra o mod apontando uma pergunta sem resposta. Não o testamos com e-mails reais, então compare uma resposta importante com a mensagem original antes de enviá-la."
+      "h": "00194a38c1e4",
+      "t": "**O mod Unanswered questions foi criado para identificar lacunas em um rascunho.** Imagine que alguém pergunte quanto um trabalho vai custar, quando ficará pronto e quem dará a aprovação.\n\nVocê informa o preço e a data, e falta dizer um nome. Nosso exemplo publicado mostra o mod apontando essa pergunta sem resposta.\n\nNão testamos o mod com emails reais, então compare uma resposta importante com a mensagem original antes de enviá-la."
     },
     "rev:mail:story:missed-questions.img[0].alt": {
       "h": "c81159ba8829",
@@ -189,8 +189,8 @@
       "t": "Posso ler os e-mails ao lado da lista?"
     },
     "rev:mail:story:reading-pane.body": {
-      "h": "b4a4c3eda658",
-      "t": "**Sim, e o Gmail já faz isso.** Ative o painel de leitura nas configurações da Caixa de entrada do Gmail se isso for tudo de que você precisa.\n\nNo exemplo publicado, o mod opcional Split Reading Pane mantém a caixa de entrada do Agent-Native Mail à esquerda e abre uma conversa à direita. O remetente e o assunto ocupam duas linhas curtas na lista.\n\nNão testamos o mod."
+      "h": "8c5436908ee9",
+      "t": "**Sim, e o Gmail já faz isso.** Ative o painel de leitura nas configurações da Caixa de entrada do Gmail, se isso for tudo de que você precisa.\n\nO mod opcional Split Reading Pane mantém a caixa de entrada à esquerda e abre uma conversa à direita. O remetente e o assunto ocupam duas linhas curtas na lista, e não testamos o mod."
     },
     "rev:mail:story:reading-pane.img[0].alt": {
       "h": "9d304311e419",
@@ -267,6 +267,66 @@
     "rev:mail:qa[5][2]": {
       "h": "31cdd64dcf8c",
       "t": "Agent-Native Mail"
+    },
+    "rev:mail:note:accounts": {
+      "h": "ad54038895af",
+      "t": "O app do Gmail para celular tem uma visualização de todas as caixas de entrada. No computador, você alterna entre as contas. O Agent-Native Mail reúne várias contas do Gmail em uma só caixa de entrada."
+    },
+    "rev:mail:note:search-mail": {
+      "h": "677e2af11289",
+      "t": "O Gmail permite pesquisar por remetente, assunto e palavras nas mensagens. O Agent-Native Mail pesquisa em todas as caixas de entrada conectadas com uma única consulta."
+    },
+    "rev:mail:note:attach-files": {
+      "h": "2bc6ccb827be",
+      "t": "No Gmail, você anexa arquivos ao escrever uma mensagem e pode baixar os anexos recebidos. O Agent-Native Mail permite anexar arquivos enquanto você escreve e baixar os que recebe."
+    },
+    "rev:mail:note:reading-pane": {
+      "h": "cc1ff97677bf",
+      "t": "No Gmail, ative o painel de leitura nas configurações da Caixa de entrada. No Agent-Native Mail, há o mod Split Reading Pane. Uma imagem publicada mostra o mod, mas não o testamos."
+    },
+    "rev:mail:note:labels": {
+      "h": "03feababa831",
+      "t": "O Agent-Native Mail mantém seus marcadores do Gmail e adiciona marcadores próprios, cada um com sua própria aba."
+    },
+    "rev:mail:note:tabs": {
+      "h": "62cacb019630",
+      "t": "O Gmail tem abas predefinidas, como Promoções e Social. O Agent-Native Mail tem um botão Add Split para você criar as suas."
+    },
+    "rev:mail:note:rules": {
+      "h": "230751cb3f23",
+      "t": "O Gmail usa filtros. O Agent-Native Mail organiza os emails com regras que você descreve em palavras simples, incluindo a aplicação de marcadores e o arquivamento."
+    },
+    "rev:mail:note:snooze": {
+      "h": "7417d234352a",
+      "t": "O Agent-Native Mail adia uma mensagem até o horário que você escolher."
+    },
+    "rev:mail:note:send-later": {
+      "h": "650cd0bac26f",
+      "t": "O Agent-Native Mail envia mensagens mais tarde, no horário que você escolher."
+    },
+    "rev:mail:note:offline": {
+      "h": "98d101b7bd26",
+      "t": "O Gmail funciona sem conexão no Chrome depois que você ativa esse recurso. O Agent-Native Mail precisa de conexão. Não encontramos um modo offline nele."
+    },
+    "rev:mail:note:summaries": {
+      "h": "09e19c9fac61",
+      "t": "O Gmail resume conversas longas gratuitamente nos idiomas compatíveis, quando os recursos inteligentes estão ativados. O Agent-Native Mail resume uma conversa quando você pede."
+    },
+    "rev:mail:note:shortcuts": {
+      "h": "8fffca16a122",
+      "t": "Muitos atalhos do Gmail ficam desativados até você ativá-los nas configurações. No Agent-Native Mail, j e k ou as teclas de seta permitem navegar pelas conversas."
+    },
+    "rev:mail:note:share": {
+      "h": "a87fbf608af3",
+      "t": "O Agent-Native Mail pode copiar um link para uma conversa."
+    },
+    "rev:mail:note:phone": {
+      "h": "bd929d5aea4f",
+      "t": "O Gmail tem seus próprios apps para Android e iPhone. O Agent-Native Mail não tem app próprio para celular."
+    },
+    "rev:mail:note:address": {
+      "h": "a75adc9fb25f",
+      "t": "Nossa página do Mail informa que você pode continuar usando sua conta do Gmail."
     },
     "orig:gmail:plans": {
       "h": "d1ad841e7c71",

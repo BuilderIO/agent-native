@@ -460,6 +460,46 @@
       "h": "c129f189b2ed",
       "t": "Hacker News, 2025"
     },
+    "rev:rustyfiles:note:search-files": {
+      "h": "3ca69d7ce25d",
+      "t": "O Finder encontra arquivos pelo nome e pelas palavras dentro deles. O RustyFiles pesquisa nomes de arquivos, mas não as palavras dentro deles."
+    },
+    "rev:rustyfiles:note:make-and-open-zip-files": {
+      "h": "bf3c3d204584",
+      "t": "Finder: cria e abre arquivos ZIP. RustyFiles: não inclui arquivos vinculados nos arquivos ZIP que cria."
+    },
+    "rev:rustyfiles:note:color-tags": {
+      "h": "5531c1b3c674",
+      "t": "RustyFiles: usa os mesmos."
+    },
+    "rev:rustyfiles:note:rename-many-files-at-once": {
+      "h": "097ea37cf835",
+      "t": "RustyFiles: avisa quando há conflitos."
+    },
+    "rev:rustyfiles:note:airdrop": {
+      "h": "c628820c8ab4",
+      "t": "RustyFiles: o compartilhamento por proximidade está desativado na versão Agent-Native. O download para Mac no site do desenvolvedor inclui o AirDrop."
+    },
+    "rev:rustyfiles:note:smart-folders": {
+      "h": "adf41c6cab11",
+      "t": "RustyFiles: abre Pastas Inteligentes criadas no Finder."
+    },
+    "rev:rustyfiles:note:run-the-desktop-and-its-icons": {
+      "h": "b2dbe0bc5eb5",
+      "t": "RustyFiles: só a versão para Windows consegue fazer isso."
+    },
+    "rev:rustyfiles:note:see-whats-filling-your-disk": {
+      "h": "a17e4acbdd13",
+      "t": "Finder: mostra os tamanhos das pastas e permite ordenar por eles quando você ativa Calculate all sizes. O RustyFiles soma o espaço ocupado por todos os arquivos e pastas."
+    },
+    "rev:rustyfiles:note:compare-two-folders": {
+      "h": "120dc34b52b3",
+      "t": "O RustyFiles precisa do mod Compare folders para isso."
+    },
+    "rev:rustyfiles:note:copy-move-delete": {
+      "h": "cb2234eda360",
+      "t": "Ambos copiam, movem, renomeiam e apagam arquivos, e os arquivos excluídos vão para o Lixo. No RustyFiles, você faz isso entre os dois painéis."
+    },
     "orig:finder:plans": {
       "h": "f55277071a8e",
       "t": "O Finder vem com todos os Macs. Não há nada para comprar."

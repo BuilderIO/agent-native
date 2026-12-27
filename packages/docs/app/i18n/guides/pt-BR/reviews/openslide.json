@@ -328,6 +328,22 @@
       "h": "059b5760536b",
       "t": "GitHub, 2026, sobre transições e animações"
     },
+    "rev:openslide:note:pictures-and-charts": {
+      "h": "01968992bd0f",
+      "t": "No PowerPoint para Mac, adicionamos uma imagem e um gráfico que se atualizou quando os números mudaram. A versão de terminal do Open Slide pode adicionar imagens, mas a inserção de imagens está desativada na versão Agent-Native. Os gráficos exigem código."
+    },
+    "rev:openslide:note:themes": {
+      "h": "3adbf43a992f",
+      "t": "Os temas e os mestres de slides do PowerPoint definem cores, fontes e layouts. Na versão de terminal do Open Slide, um agente pode aplicar as fontes e cores de um tema nomeado à apresentação inteira."
+    },
+    "rev:openslide:note:shapes": {
+      "h": "3d23ccaa31f6",
+      "t": "O PowerPoint permite digitar dentro de formas e controlar o alinhamento e a ordem delas. O Open Slide pode alinhar e empilhar retângulos, retângulos arredondados, elipses e linhas. Não conseguimos confirmar se é possível digitar dentro delas."
+    },
+    "rev:openslide:note:tables": {
+      "h": "612bb79aef77",
+      "t": "O PowerPoint insere uma tabela editável. O Open Slide não tem um botão para adicioná-la, mas você ou um agente de programação pode escrever uma tabela no código do slide."
+    },
     "rev:openslide:note:editable-pptx-files": {
       "h": "6b558a6914f2",
       "t": "Não encontramos um importador do PowerPoint no código do Open Slide, embora as notas da versão descrevam exportações editáveis para o PowerPoint."

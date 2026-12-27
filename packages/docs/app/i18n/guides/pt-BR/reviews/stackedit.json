@@ -25,8 +25,8 @@
       "t": "Como é usar o StackEdit em comparação com o Typora?"
     },
     "rev:stackedit:body": {
-      "h": "637e0323bc72",
-      "t": "O guia do Typora mostra como a formatação substitui os símbolos do Markdown enquanto você digita em uma única página. **O StackEdit oferece dois painéis.**\n\n**No StackEdit, é mais fácil encontrar erros, porque o texto digitado fica visível ao lado da página pronta.** Os dois painéis rolam juntos.\n\nSe os símbolos distraem você, o Typora é mais tranquilo."
+      "h": "7b8474c22613",
+      "t": "O Typora substitui os símbolos Markdown pela formatação enquanto você digita em uma única página. **O StackEdit oferece dois painéis.**\n\n**No StackEdit, é mais fácil perceber erros, porque o que você digitou continua visível ao lado da página pronta.** Os dois painéis rolam juntos.\n\nSe os símbolos distraírem você, o Typora é mais tranquilo."
     },
     "rev:stackedit:result": {
       "h": "7c8b963a05e9",
@@ -41,8 +41,8 @@
       "t": "Recursos"
     },
     "rev:stackedit:tradeoff": {
-      "h": "823d0751c268",
-      "t": "**Para uma tabela que você edita com frequência, o Typora é mais fácil.** O guia mostra como editar as células diretamente.\n\nO StackEdit pode inserir uma tabela vazia, mas você precisa digitar entre as barras verticais para preenchê-la."
+      "h": "0e4a560b871e",
+      "t": "**Para uma tabela que você editará com frequência, o Typora é mais fácil.** No Typora, você edita as células diretamente.\n\nO StackEdit pode inserir uma tabela vazia, mas você digita entre as barras verticais para preenchê-la."
     },
     "rev:stackedit:takeaway": {
       "h": "e3b920b06e9e",
@@ -181,12 +181,8 @@
       "t": "**Não, se elas forem importantes para a página final.** O StackEdit importa um arquivo Markdown por vez, sem as imagens salvas junto com ele."
     },
     "rev:stackedit:story:preview-in-stackedit.b[1].t[0]": {
-      "h": "c22901bdf550",
-      "t": "Diagramas Mermaid podem aparecer como código, como aconteceu com os quatro em um dos nossos arquivos. Confira a visualização de leitura antes de compartilhar uma página."
-    },
-    "rev:stackedit:story:preview-in-stackedit.b[2].t[0]": {
-      "h": "9d1bf655ef67",
-      "t": "Se você guarda imagens junto com seus textos, o Typora é mais adequado."
+      "h": "6928161beaeb",
+      "t": "Diagramas Mermaid podem aparecer como código, como aconteceu com os quatro em um dos nossos arquivos. Confira a visualização de leitura antes de compartilhar uma página. Se você mantém imagens junto com seus textos, o Typora é mais adequado."
     },
     "rev:stackedit:story:math-in-stackedit.heading": {
       "h": "0aad27820f4c",
@@ -209,26 +205,18 @@
       "t": "**O StackEdit lista os dois, mas confira a primeira cópia antes de depender da sincronização.** A página de boas-vindas diz para escolher “Save on” em cada documento."
     },
     "rev:stackedit:story:sync-in-stackedit.b[1].t[0]": {
-      "h": "61763e565067",
-      "t": "O menu lista Google Drive, Dropbox, GitHub e GitLab. Alguns usuários relataram que o Google bloqueou o acesso ao Drive."
-    },
-    "rev:stackedit:story:sync-in-stackedit.b[2].t[0]": {
-      "h": "52506e6a9380",
-      "t": "Abra uma nota curta no destino antes de transferir mais conteúdo."
+      "h": "92f41cce9358",
+      "t": "O menu lista Google Drive, Dropbox, GitHub e GitLab. Alguns usuários relataram que o Google bloqueou o acesso ao Drive, então abra uma nota curta no destino antes de mover mais trabalho."
     },
     "rev:stackedit:story:keeping-notes-safe-in-stackedit.heading": {
       "h": "73d6ee88c451",
       "t": "Minhas anotações estarão seguras no StackEdit?"
     },
     "rev:stackedit:story:keeping-notes-safe-in-stackedit.b[0].t[0]": {
-      "h": "e5aea2d5f32a",
-      "t": "**Um backup só ajuda se contiver o documento inteiro.** O código público do StackEdit define um limite de 250,000 caracteres."
+      "h": "6810bdf2f94e",
+      "t": "**Um backup só ajuda se contiver o documento inteiro.** O código público do StackEdit define um limite de 250,000 caracteres. Confira se o último parágrafo corresponde ao original antes de substituí-lo."
     },
     "rev:stackedit:story:keeping-notes-safe-in-stackedit.b[1].t[0]": {
-      "h": "ba70b65a82f2",
-      "t": "Compare o último parágrafo com o original antes de substituí-lo."
-    },
-    "rev:stackedit:story:keeping-notes-safe-in-stackedit.b[2].t[0]": {
       "h": "e66f7b94a461",
       "t": "O StackEdit mantém as notas no navegador em que você as escreveu. Salve uma cópia em Markdown em outro lugar antes de limpar os dados do navegador ou trocar de computador."
     },

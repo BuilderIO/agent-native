@@ -340,6 +340,118 @@
       "h": "c129f189b2ed",
       "t": "Hacker News, 2025"
     },
+    "rev:dbeaver:note:browse-tables": {
+      "h": "acb0ac66ab29",
+      "t": "Os dois permitem ordenar e filtrar sem escrever SQL. No DataGrip, use as setas no cabeçalho para ordenar e o menu Filter by de uma célula para pesquisar a tabela inteira. O filtro do cabeçalho pesquisa apenas as linhas carregadas, que no nosso exemplo eram 500."
+    },
+    "rev:dbeaver:note:completion": {
+      "h": "b6bcf05c51b3",
+      "t": "DataGrip e DBeaver sugerem tabelas, colunas e palavras-chave."
+    },
+    "rev:dbeaver:note:pending-edits": {
+      "h": "3034fb9a1b63",
+      "t": "Nos dois, você pode inspecionar o SQL gerado por uma edição de célula antes de salvá-la."
+    },
+    "rev:dbeaver:note:manual-commit": {
+      "h": "1d9a70f2fed9",
+      "t": "DataGrip e DBeaver têm um modo manual que mantém as alterações abertas até você confirmá-las ou revertê-las."
+    },
+    "rev:dbeaver:note:protect-production": {
+      "h": "d915b7d6a4b0",
+      "t": "DataGrip e DBeaver podem tornar uma conexão somente leitura. O DBeaver também pode pedir confirmação antes de cada alteração."
+    },
+    "rev:dbeaver:note:common-databases": {
+      "h": "7ac50790ea04",
+      "t": "DataGrip e DBeaver se conectam aos seis bancos. O DBeaver faz isso gratuitamente."
+    },
+    "rev:dbeaver:note:import-csv": {
+      "h": "b9284d0704af",
+      "t": "DataGrip e DBeaver carregam um CSV em uma tabela."
+    },
+    "rev:dbeaver:note:export-text": {
+      "h": "f3aae4c231c7",
+      "t": "DataGrip e DBeaver exportam uma tabela ou o resultado de uma consulta."
+    },
+    "rev:dbeaver:note:safe-rename": {
+      "h": "0112bbf8dd3f",
+      "t": "O DataGrip mostra onde o nome antigo aparece antes de atualizar essas referências. Renomear um alias em todo um script salvo ainda é uma solicitação em aberto para o DBeaver."
+    },
+    "rev:dbeaver:note:join-completion": {
+      "h": "16b4e3c89a18",
+      "t": "DataGrip e DBeaver podem preencher as colunas correspondentes de um join usando as relações entre suas tabelas."
+    },
+    "rev:dbeaver:note:diagrams": {
+      "h": "5ee8dcf3cb57",
+      "t": "DataGrip e DBeaver desenham suas tabelas e as relações entre elas, e ambos podem exportar a imagem."
+    },
+    "rev:dbeaver:note:query-plans": {
+      "h": "134904a32522",
+      "t": "DataGrip e DBeaver mostram uma árvore com os custos, e o DataGrip também pode desenhar um diagrama. A versão gratuita do DBeaver não inclui planos de execução para alguns bancos de dados, como SQL Server e ClickHouse."
+    },
+    "rev:dbeaver:note:compare-data": {
+      "h": "067e928f3f83",
+      "t": "Comparar tabelas inteiras exige o DBeaver Enterprise ou Ultimate. Na versão gratuita do DBeaver, o mod Compare results compara dois resultados abertos, usando apenas as linhas já carregadas."
+    },
+    "rev:dbeaver:note:compare-structure": {
+      "h": "56ac37be3cf0",
+      "t": "DataGrip e DBeaver listam as diferenças. O DataGrip também gera o script que as corrige, recurso que no DBeaver está disponível nos planos Enterprise e Ultimate."
+    },
+    "rev:dbeaver:note:result-charts": {
+      "h": "1afddbe398d7",
+      "t": "Os gráficos do DBeaver para resultados de consultas estão disponíveis a partir da edição paga Lite."
+    },
+    "rev:dbeaver:note:export-excel": {
+      "h": "8152e9a7f4c5",
+      "t": "DataGrip e DBeaver salvam uma tabela ou o resultado de uma consulta como arquivo Excel, e o DBeaver faz isso gratuitamente."
+    },
+    "rev:dbeaver:note:copy-tables": {
+      "h": "be9c0a007971",
+      "t": "DataGrip e DBeaver podem copiar dados entre duas conexões."
+    },
+    "rev:dbeaver:note:ssh": {
+      "h": "aba12f702bac",
+      "t": "DataGrip e DBeaver acessam um banco de dados privado por meio de um túnel SSH."
+    },
+    "rev:dbeaver:note:backups": {
+      "h": "e925c1ab6306",
+      "t": "O DataGrip cobre PostgreSQL e MySQL usando as ferramentas de backup próprias desses bancos. O DBeaver tem sua própria lista de bancos de dados compatíveis."
+    },
+    "rev:dbeaver:note:git": {
+      "h": "330777a82173",
+      "t": "A versão gratuita do DBeaver precisa de uma extensão para Git. O DataGrip já inclui esse recurso."
+    },
+    "rev:dbeaver:note:visual-query-builder": {
+      "h": "34042c3a50fb",
+      "t": "É uma solicitação antiga para o DataGrip. O DBeaver oferece esse recurso nas edições Lite e superiores."
+    },
+    "rev:dbeaver:note:plugins": {
+      "h": "82db2d35b362",
+      "t": "DataGrip e DBeaver aceitam plug-ins. Os do DBeaver vêm do ecossistema Eclipse."
+    },
+    "rev:dbeaver:note:scheduled-tasks": {
+      "h": "0ff8dc24d53e",
+      "t": "O DataGrip não tem um agendador de consultas integrado. O DBeaver oferece o agendador nas edições Enterprise e Ultimate."
+    },
+    "rev:dbeaver:note:ai-chat": {
+      "h": "5d08a73a81fa",
+      "t": "O assistente do DataGrip é um plug-in que exige um plano JetBrains AI, sua própria chave de IA ou um modelo no seu computador. O chat da versão gratuita do DBeaver funciona com OpenAI, GitHub Copilot ou um modelo no seu computador por meio do Ollama."
+    },
+    "rev:dbeaver:note:coding-agents": {
+      "h": "05ca72cd1b46",
+      "t": "O DataGrip pode permitir que um agente, como o Claude Code, trabalhe por meio dele. Na versão gratuita do DBeaver, isso é feito pelo DataDam, um serviço online no qual você precisa entrar. Fazer isso no seu próprio computador é um recurso pago."
+    },
+    "rev:dbeaver:note:mongodb": {
+      "h": "ca6ff08934a6",
+      "t": "O DBeaver se conecta ao MongoDB nas edições Lite e superiores."
+    },
+    "rev:dbeaver:note:less-common-databases": {
+      "h": "8b01b3d8e6cc",
+      "t": "O DataGrip se conecta aos dois com suporte básico. A versão gratuita do DBeaver lista ambos."
+    },
+    "rev:dbeaver:note:postgres-debugger": {
+      "h": "f50c2e0a200c",
+      "t": "O DataGrip não tem depurador para PostgreSQL. A versão gratuita do DBeaver precisa de uma extensão, e o servidor também precisa de uma."
+    },
     "rev:dbeaver:st:everyday-query.heading": {
       "h": "12aaa773da4a",
       "t": "O DBeaver dá conta das consultas do dia a dia?"

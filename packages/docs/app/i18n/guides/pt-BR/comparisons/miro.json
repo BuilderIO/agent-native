@@ -173,8 +173,8 @@
       "t": "**Salve um arquivo para cada quadro.** O Excalidraw gratuito mantém um desenho no navegador, e limpar seus dados pode apagá-lo. O Excalidraw lista pastas online no Plus."
     },
     "alt:miro:app:excalidraw.rev.bad[2]": {
-      "h": "9658df54ea8a",
-      "t": "**Tabelas precisam de um mod.** O próprio Excalidraw as lista em seu roteiro. Na versão do Agent-Native, o mod Paste table transforma células copiadas de planilha em uma tabela editável. Sem ele, mantenha sua lista de responsáveis e prazos em outro lugar."
+      "h": "abc72bf47e67",
+      "t": "**Use o mod Paste table** para transformar células de uma planilha em uma tabela editável no Agent-Native. O próprio Excalidraw ainda lista tabelas no roteiro de desenvolvimento. Sem o mod, você vai precisar de outro lugar para acompanhar responsáveis e prazos."
     },
     "alt:miro:app:excalidraw.rev.q[0].text": {
       "h": "f9f1c28a823a",

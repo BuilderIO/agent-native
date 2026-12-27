@@ -472,6 +472,58 @@
       "h": "8bdfbd742036",
       "t": "GitHub, 2026"
     },
+    "rev:pdfcraft:note:fill-forms": {
+      "h": "cefc18710e6f",
+      "t": "A ferramenta de linha de comando do PdfCraft manteve as respostas em três formulários comuns. Ela oferece suporte parcial a um tipo de formulário antigo usado por alguns governos. No Acrobat Pro, o texto, a caixa de seleção e a seleção de lista em um formulário continuaram editáveis depois de salvar e abrir o arquivo novamente."
+    },
+    "rev:pdfcraft:note:edit-text": {
+      "h": "820f24996fe9",
+      "t": "A ferramenta de linha de comando do PdfCraft substituiu uma palavra, mas os marcadores e recuos mudaram em uma página. Ela se recusou a editar um arquivo assinado. Os criadores avisam que a edição de texto é limitada. No Acrobat Pro, uma alteração de uma palavra manteve as mesmas quebras de linha depois de abrir o arquivo novamente. Não testamos colunas, tabelas nem digitalizações."
+    },
+    "rev:pdfcraft:note:review-comments": {
+      "h": "f47430769771",
+      "t": "Uma nota e um destaque adicionados com a ferramenta de linha de comando do PdfCraft apareceram em outro leitor de PDF."
+    },
+    "rev:pdfcraft:note:organize-pages": {
+      "h": "8ad6486fb29b",
+      "t": "O PdfCraft aplica as alterações nas páginas quando você salva. O editor web baixa uma cópia. A ferramenta de linha de comando substitui o arquivo original, a menos que você informe um novo nome de arquivo."
+    },
+    "rev:pdfcraft:note:combine-pdfs": {
+      "h": "97c840dbaa9b",
+      "t": "A ferramenta de linha de comando do PdfCraft criou um marcador para cada arquivo e manteve os marcadores originais abaixo deles."
+    },
+    "rev:pdfcraft:note:searchable-scans": {
+      "h": "c0e24fc720f8",
+      "t": "O PdfCraft pode ler um PDF ou vários PDFs selecionados no seu computador."
+    },
+    "rev:pdfcraft:note:word-export": {
+      "h": "36e3bcd04b5a",
+      "t": "Depois de exportar do PdfCraft, conte com a necessidade de corrigir o layout no Word. Em uma exportação simples de duas páginas do Acrobat Pro, o texto continuou editável e as quebras de linha e a lista numerada foram mantidas. O título em negrito foi para o cabeçalho da página, junto com a numeração automática. O documento não tinha colunas, tabelas, imagens nem digitalizações."
+    },
+    "rev:pdfcraft:note:direct-scanning": {
+      "h": "f1eb4e54e686",
+      "t": "Digitalize primeiro em outro app e depois abra o PDF no PdfCraft."
+    },
+    "rev:pdfcraft:note:ocr-corrections": {
+      "h": "a3ed9990147e",
+      "t": "O Acrobat sinaliza palavras sobre as quais não tem certeza. O PdfCraft só as destaca se você instalar o Tesseract, um leitor de texto gratuito."
+    },
+    "rev:pdfcraft:note:compare-versions": {
+      "h": "d1f6fc1f0d19",
+      "t": "O PdfCraft mostra as duas versões lado a lado, mas agrupa as alterações em imagens, comentários e formatação."
+    },
+    "rev:pdfcraft:note:accented-text-recognition": {
+      "h": "4faefec9e133",
+      "t": "O leitor integrado do PdfCraft não reconhece acentos, então confira nomes como José. A instalação do Tesseract, um leitor de texto gratuito, adiciona mais idiomas."
+    },
+    "rev:pdfcraft:note:permanent-redaction": {
+      "h": "b3387ae161b3",
+      "t": "Evite o PdfCraft para digitalizações, fotos e informações confidenciais. A palavra visível desapareceu, mas o aplicativo para Mac também excluiu a foto por trás dela. A ferramenta de linha de comando deixou a palavra nas descrições ocultas da imagem. O Acrobat manteve a foto. Com a limpeza ativada, removeu a palavra oculta, mas transformou a maioria das páginas em imagens sem texto selecionável. Com a limpeza desativada, a palavra oculta permaneceu."
+    },
+    "rev:pdfcraft:note:trusted-timestamps": {
+      "h": "a7d10919ffe7",
+      "t": "O PdfCraft não consegue pedir a um servidor de carimbo de data e hora que verifique quando você assinou."
+    },
     "rev:pdfcraft:note:sign-documents": {
       "h": "3ab84350d519",
       "t": "O PdfCraft oferece suporte a assinaturas digitadas e com certificado pela linha de comando no Mac. Seus criadores também mencionam assinaturas desenhadas."
