@@ -12429,9 +12429,11 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
     );
   }, [canvasFrames]);
   const editorProtectedScreenIds = useMemo(() => {
-    // Selecting frames as a group only needs their canvas handles. Keep their
-    // previews mounted without booting a separate editor for each tiny frame.
-    const protectedIds = new Set(selectedIdSet.size === 1 ? selectedIdSet : []);
+    // Small boards mount selected frames immediately. In a large overview,
+    // group handles work without booting an editor for every selected frame.
+    const protectedIds = new Set(
+      !largeBoard || selectedIdSet.size === 1 ? selectedIdSet : [],
+    );
     if (activeId) protectedIds.add(activeId);
     if (hoverPromotedScreenId) protectedIds.add(hoverPromotedScreenId);
     if (interactScreenId) protectedIds.add(interactScreenId);
@@ -12449,6 +12451,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
     gradientEditTarget,
     hoverPromotedScreenId,
     interactScreenId,
+    largeBoard,
     selectedIdSet,
     selectedLayerSelectorGroupsByScreen,
   ]);
