@@ -150,3 +150,13 @@ We timed FilmCraft 0.21.1’s standalone Mac app on the same Mac mini, with the 
 - **Thumbnails:** FilmCraft’s thumbnails on the timeline filled in clip by clip inside the timed 0.27 to 0.29 seconds.
 - **Reader:** A separate reader saw the 11 pictures of each of FilmCraft’s three openings with no times, no grades and no timer result and marked frame 10 each time, the frame of the timer’s last change; the picture five seconds later looked identical.
 - **Later pictures:** In round 1 the picture five seconds after the last change differed only in the translucent notification area, by at most 2 of 255 per color channel. In round 3 it differed only by window corner antialiasing.
+
+## Where the jumps landed
+
+For the jump job we checked that every jump showed the right clip, and every jump did, in every round. We also measured how far each landing was from its target frame. Largest miss: FilmCraft 6 frames, Shotcut 15, CapCut 6 (only four of its eight jumps could be read), Kdenlive 50 (2.0 seconds). Two more Kdenlive jumps missed by 33 frames (1.3 seconds); its other five missed by at most 17. Where a frame could be read, it was the same in every round. For Kdenlive the cause is that the plan used 171 and 1066 as the two ends of its timeline ruler; calculated from where the jumps landed, they are 169 and 1069. Even with the fastest possible jumps, Kdenlive's score would be about 25.5, still a D.
+
+## CapCut's cache
+
+CapCut keeps thumbnails and waveforms in a cache that was not put back between jobs. By the file dates, no file in its thumbnail and waveform folders was written during the three rounds, so the cache was already filled before round 1 and did not grow. Its import did not get faster from round to round (1,167, 1,193 and 1,203 ms). We can't say how much the cache helped in all three rounds together. CapCut would drop to a D only if its import took about 4 seconds instead of 1.2.
+
+Full quality was checked by reading the preview quality, proxy and saved-preview settings in each app's own windows and settings during practice; the same settings were put back before every job.
