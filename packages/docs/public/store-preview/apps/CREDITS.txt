@@ -2538,6 +2538,8 @@ helio.webp: Captured from the verified official Apple silicon Helio.app scale pi
   with the Custom scale mod enabled (Studio Blues scale in Documents/Helio/scales.json).
 helio-2.webp: Captured from Helio.app after applying Studio Blues to a synthetic piano
   roll project and reopening it from the isolated Agent-Native profile.
+helio-versions.webp: Captured from Helio.app Versions page (guides/ableton-live) showing a
+  branching revision tree in a built-in demo project we made.
 Helio icon extracted at 256px from Contents/Resources/Icon.icns of helio-3.18.dmg.
 
 Audacity 4.0.2, https://github.com/audacity/audacity (GPL-3.0-only)
@@ -2831,7 +2833,7 @@ openpencil-clip.mp4
 openpencil-clip.webp
 openpencil-clip-640.webp
 openpencil-clip-960.webp
-  Recorded in our own build of OpenPencil (MIT) with our mods in it, on a sample card we made using OpenPencil’s bundled Inter font (no missing-font banner). One mod shows: the “PNG 1x · 2x · 3x + SVG” export button. Captured as stepped pointer drag frames and encoded at 30 fps.
+  Recorded in the official OpenPencil (MIT) web build on a made-up Summit Pass card we made. The coral EARLY ACCESS badge is dragged right and back to its starting place. We captured it frame by frame and sped it up.
 
 markmap-clip.mp4
 markmap-clip.webp
@@ -2853,7 +2855,7 @@ code-server-fold-clip-960.webp
 
 syncthing-clip.mp4
 syncthing-clip.webp
-  Recorded in Syncthing 2.2.0 (MPL-2.0) with a made-up Harbor notes folder, in a separate setup from our two-copy test. We added the pointer.
+  Recorded in Syncthing 2.2.0 (MPL-2.0) on Studio Mac with a made-up Studio Archive folder we made. The folder card expands to show its details, then collapses back. We captured it frame by frame and sped it up.
 
 openslide-notes-clip.mp4
 openslide-notes-clip.webp
@@ -2865,7 +2867,7 @@ Clip of adding a column in drawDB. The poster is the clip's first frame.
 
 openpencil-badge-clip.mp4
 openpencil-badge-clip.webp
-  Badge-fill clip recorded in our own build of OpenPencil (MIT) with our mods in it, on a sample card we made. One mod shows: the “PNG 1x · 2x · 3x + SVG” export button. We added the pointer and trimmed pauses between clicks.
+  Badge-fill clip recorded in the official OpenPencil (MIT) web build on a made-up Summit Pass card we made. The coral EARLY ACCESS badge fill is dragged in the color picker to royal blue #4AB7FF, then undone back to coral. We captured it frame by frame and sped it up.
 
 Clips of zooming in SoundCraft, rounding corners in FigCraft and changing exposure in LightCraft. Each poster is the clip's first frame.
   /store-preview/guides/audition/soundcraft-zoom-clip.mp4, soundcraft-zoom-clip.webp
@@ -2881,7 +2883,7 @@ actual-budget-clip.webp
 
 Clips of adjusting brightness in PhotoCraft and resizing in Squoosh. Each poster is the clip's first frame.
   /store-preview/guides/photocraft/photocraft-brightness-clip.mp4, photocraft-brightness-clip.webp
-  Brightness-slider clip recorded in PhotoCraft (MIT or Apache-2.0), web edition, on a made-up harbor-photo.png sample image. We added the pointer and smoothed the playback.
+  Brightness-slider clip recorded in PhotoCraft (MIT or Apache-2.0), web edition. Photo: Heceta Head Lighthouse by Carol M. Highsmith, Library of Congress, https://www.loc.gov/item/2011630340/ (no known restrictions). The Color & Tone Brightness slider is dragged from 0% to +69%, then back to 0%. We captured it frame by frame and sped it up.
   /store-preview/guides/squoosh/squoosh-resize-clip.mp4, squoosh-resize-clip.webp
   Resize clip recorded in our own build of Squoosh (Apache-2.0) with our mods in it, on a made-up harbor-photo.png sample image. Two mods show in the panel: Crop and Limit size. We added the pointer, trimmed pauses and smoothed the playback.
 
@@ -2913,7 +2915,7 @@ musescore-clip.mp4
 musescore-clip.webp
 musescore-clip-640.webp
 musescore-clip-960.webp
-  Recorded in MuseScore Studio 4.7.8 (GPL-3.0-only) playing an invented Harbor Prelude Study piano score; trimmed static pauses.
+  Recorded in MuseScore Studio 4.7.8 (GPL-3.0-only) playing a made-up four-staff String Quartet in G score we wrote. The blue playhead sweeps across the bars, then returns to the start. We trimmed static pauses.
 
 /store-preview/guides/google-chrome/brave-tabs.webp
   Captured in Brave 1.101.68 with Larkhollow Journal, a fictional magazine we built for the browser comparison and served locally.
@@ -2979,7 +2981,7 @@ plannotator-clip.mp4
 plannotator-clip.webp
 plannotator-clip-640.webp
 plannotator-clip-960.webp
-  Recorded in Plannotator 0.29.29 (MIT or Apache-2.0), with a made-up ferry rollout plan. Nothing was sent. We added the pointer.
+  Recorded in Plannotator 0.29.58 (MIT or Apache-2.0) with a made-up Regional CDN Failover Plan we wrote. Selecting "three consecutive failed checks" adds a comment card in the Annotations panel, then the comment is deleted. Nothing was sent. We captured it frame by frame and sped it up.
 
 opencut-clip.mp4
 opencut-clip.webp

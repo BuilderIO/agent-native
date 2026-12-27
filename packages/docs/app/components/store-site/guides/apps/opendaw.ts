@@ -66,8 +66,8 @@ export const opendaw: AppGuide = {
         {
           app: "Project bundle (.odb)",
           cells: [
-            { status: "partial", text: "Can be saved" },
-            "You can save one from the website or the edition you install with Get. We haven’t checked whether it opens with its sounds on another Mac.",
+            { status: "verified", text: "Reopened on a second Mac" },
+            "On the website, all 16 audio tracks played on the second Mac. We didn’t test a transfer between editions.",
           ],
         },
       ],
@@ -167,12 +167,12 @@ export const opendaw: AppGuide = {
         },
         {
           text: [
-            "Without a bundle, the two editions keep separate copies, so a song you start in one won’t appear in the other.",
+            "On a second Mac, we opened the bundle in a fresh browser profile on the openDAW website. **All 16 audio tracks played, and the stereo WAV export matched the first Mac’s file byte for byte.**",
           ],
         },
         {
           text: [
-            "We haven’t checked whether a bundle opens with its sounds on another computer.",
+            "The website and the edition you install with Get keep separate libraries. We haven’t tried moving a bundle between them.",
           ],
         },
       ],
