@@ -167,7 +167,10 @@ import {
   readShareAttribution,
 } from "../../shared/share-attribution";
 import { resolveDashboardRedirect } from "../../shared/share-dashboard-redirect";
-import { privateShareLoaderData } from "../../shared/share-loader-response";
+import {
+  privateShareLoaderData,
+  publicShareLoaderData,
+} from "../../shared/share-loader-response";
 import {
   buildClipsShareMeta,
   clipsSharePageTitle,
@@ -236,7 +239,7 @@ function shareLoaderData(
   privateAgentAccess = false,
   varyByQuery = false,
 ) {
-  if (!privateAgentAccess) return payload;
+  if (!privateAgentAccess) return publicShareLoaderData(payload);
   return privateShareLoaderData(payload, 200, varyByQuery);
 }
 
@@ -252,7 +255,7 @@ function failureDetail(reason: string | null | undefined): string | null {
 
 export async function loader({ params, url }: LoaderFunctionArgs) {
   const id = params.shareId;
-  if (!id) return emptyLoaderData(url);
+  if (!id) return shareLoaderData(emptyLoaderData(url));
   const [
     { getRequestUserEmail, verifyScopedAgentAccessToken },
     { resolveAccess },

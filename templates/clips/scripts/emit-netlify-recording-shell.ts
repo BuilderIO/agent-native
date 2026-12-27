@@ -44,9 +44,38 @@ export function assertImpersonalRecordingShellHtml(html: string): void {
   }
 }
 
+/**
+ * The same file answers every `/r/<id>.data`, so it may only hold the root
+ * loader. A loader added to a `/r/<id>` route would otherwise be silently
+ * missing from client navigations on the deployed site.
+ */
+export function assertImpersonalRecordingShellData(data: string): void {
+  const [firstChunk = ""] = data.split("\n", 1);
+  const table: unknown = JSON.parse(firstChunk);
+  if (!Array.isArray(table) || typeof table[0] !== "object" || !table[0]) {
+    throw new Error("Prerendered recording shell data is not route data.");
+  }
+  const routeIds = Object.keys(table[0]).map(
+    (key) => table[Number(key.slice(1))],
+  );
+  if (routeIds.length !== 1 || routeIds[0] !== "root") {
+    throw new Error(
+      `Prerendered recording shell data must only hold the root loader, but holds: ${routeIds.join(", ")}.`,
+    );
+  }
+  for (const { label, pattern } of FORBIDDEN_SHELL_PATTERNS) {
+    if (label !== "video URL" && label !== "thumbnail URL") continue;
+    if (pattern.test(data)) {
+      throw new Error(
+        `Prerendered recording shell data must stay impersonal, but matched forbidden ${label} (${pattern}).`,
+      );
+    }
+  }
+}
+
 export function emitNetlifyRecordingShell(
   options: { publishDir?: string } = {},
-): { htmlTarget: string; dataTarget: string | null } {
+): { htmlTarget: string; dataTarget: string } {
   const publishDir = options.publishDir ?? DEFAULT_PUBLISH_DIR;
   const relShellPath = PRERENDERED_RECORDING_SHELL_PATH.replace(/^\/+/, "");
   const sourceHtml = path.join(publishDir, relShellPath, "index.html");
@@ -66,11 +95,14 @@ export function emitNetlifyRecordingShell(
   copyFileSync(sourceHtml, htmlTarget);
 
   const sourceData = path.join(publishDir, `${relShellPath}.data`);
-  let dataTarget: string | null = null;
-  if (existsSync(sourceData)) {
-    dataTarget = path.join(publishDir, STATIC_RECORDING_SHELL_DATA);
-    copyFileSync(sourceData, dataTarget);
+  if (!existsSync(sourceData)) {
+    throw new Error(
+      `Expected prerendered recording shell data at ${sourceData}.`,
+    );
   }
+  assertImpersonalRecordingShellData(readFileSync(sourceData, "utf8"));
+  const dataTarget = path.join(publishDir, STATIC_RECORDING_SHELL_DATA);
+  copyFileSync(sourceData, dataTarget);
 
   return { htmlTarget, dataTarget };
 }
@@ -81,6 +113,6 @@ if (
 ) {
   const { htmlTarget, dataTarget } = emitNetlifyRecordingShell();
   console.log(
-    `[clips-recording-shell] Emitted impersonal static /r/* shell at ${path.basename(htmlTarget)}${dataTarget ? ` and ${path.basename(dataTarget)}` : ""}.`,
+    `[clips-recording-shell] Emitted impersonal static /r/* shell at ${path.basename(htmlTarget)} and ${path.basename(dataTarget)}.`,
   );
 }

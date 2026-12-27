@@ -2,7 +2,7 @@
 // oracle-change(templates/clips/actions/request-recording-access.test.ts): Clips' own request action is gone; requests go through the framework's request-resource-access, covered by Core's tests and the shared-screen tests below.
 // oracle-change(templates/clips/actions/approve-recording-access-request.test.ts): Clips' own approval action is gone; approval goes through the framework's approval page and action, covered by Core's and Toolkit's tests.
 // oracle-change(templates/clips/app/lib/missing-share-retry.test.ts): The share page no longer polls the share API after a missing-record 404; these rendering tests of the unavailable state replace the deleted polling-helper tests.
-
+import { SSR_MAX_AGE_HEADER } from "@agent-native/core/shared";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
@@ -570,14 +570,18 @@ describe("share page server data for a clip in Trash", () => {
 
   async function loadShare(row?: Record<string, unknown>) {
     mocks.recordingRows = row ? [row] : [];
-    const pageData = await loader({
+    const response = (await loader({
       params: { shareId: SHARE_ID },
       url: new URL(`https://clips.example.test/share/${SHARE_ID}`),
-    } as unknown as Parameters<typeof loader>[0]);
+    } as unknown as Parameters<typeof loader>[0])) as unknown as {
+      data: Record<string, unknown>;
+      init: { status?: number; headers: Record<string, string> };
+    };
+    const pageData = response.data;
     const tags = meta({ loaderData: pageData } as unknown as Parameters<
       typeof meta
     >[0]);
-    return { pageData, tags };
+    return { response, pageData, tags };
   }
 
   it.each(["public", "private"])(
@@ -589,11 +593,15 @@ describe("share page server data for a clip in Trash", () => {
       );
 
       expect(trashed).toEqual(missing);
+      expect(trashed.response.init.headers).toEqual({
+        [SSR_MAX_AGE_HEADER]: "60",
+      });
     },
   );
 
   it("keeps the title and image of a public clip that is not in Trash", async () => {
-    const { pageData, tags } = await loadShare(recordingRow());
+    const { response, pageData, tags } = await loadShare(recordingRow());
+    expect(response.init.headers).toEqual({ [SSR_MAX_AGE_HEADER]: "60" });
 
     expect(pageData).toMatchObject({
       recording: { title: "Quarterly roadmap" },
@@ -608,11 +616,11 @@ describe("share page server data for a clip in Trash", () => {
   });
 
   it("keeps the no-access page data for a private clip", async () => {
-    const { pageData } = await loadShare(
+    const { response } = await loadShare(
       recordingRow({ visibility: "private" }),
     );
 
-    expect(pageData).toMatchObject({
+    expect(response).toMatchObject({
       data: { recording: null, accessDeniedStatus: 401 },
       init: { status: 401 },
     });
