@@ -313,9 +313,9 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "The version here starts offline with update checks off and leaves out document search. Groups of more than 50 people in any 30 days must keep Open WebUI’s name and logo unless they get written permission or a license.",
   ],
   openclaw: [
-    "Chat with an AI assistant from the Control UI on your own computer. Watch tool runs as they work and **manage local sessions without sending your setup to a hosted service**.",
-    "The version here turns messaging channels and scheduled jobs off, so recurring work waits for OpenClaw’s own download.",
-    "You choose the model and pay any usage charges yourself. If you use a hosted model, your messages go to that provider.",
+    "Keep a separate conversation for each project. For a trail guide, you could ask OpenClaw what’s left to do, then use the same chat to choose a cover photo.",
+    "You can **run the model on your computer or use a hosted provider**. A hosted provider receives your messages, and you pay any usage charges.",
+    "The version you get here turns off scheduled jobs and chat apps. For a daily update in WhatsApp, use OpenClaw’s own download and leave the computer running.",
   ],
   stackedit: [
     "Write a post, README or set of notes in Markdown on the left **while the finished page builds beside it and scrolls along as you type**. Nothing needs to be installed.",
@@ -352,6 +352,11 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
 };
 
 export const appHighlights: Partial<Record<string, readonly string[]>> = {
+  openclaw: [
+    "Review the tools your assistant uses",
+    "Save reusable instructions as skills",
+    "Choose which files the assistant can access",
+  ],
   opencode: [
     "Choose a free model or connect your own provider",
     "Resume an earlier coding session",
