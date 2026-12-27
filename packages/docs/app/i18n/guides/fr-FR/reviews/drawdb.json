@@ -109,8 +109,8 @@
       "t": "Boîte de dialogue d’exportation de drawDB pour un schéma portuaire fictif."
     },
     "rev:drawdb:perf": {
-      "h": "f659e7eab512",
-      "t": "Pour un grand diagramme que vous revisitez souvent, **drawDB nous a remis au travail plus tôt après la réouverture du diagramme ou la réorganisation des tables.** ChartDB n’a été plus rapide qu’après l’importation du fichier SQL.\n\nDans drawDB, le diagramme s’affiche vite, puis la page se fige un moment. Nos temps incluent cette attente.\n\nLes diagrammes plus petits peuvent se comporter différemment. Nous avons testé dbdiagram.io séparément face à drawDB avec 1,600 tables."
+      "h": "9ef495e661ae",
+      "t": "Pour un grand diagramme que vous revisitez souvent, **drawDB nous a remis au travail plus tôt après la réouverture du diagramme ou la réorganisation des tables.** ChartDB n’a été plus rapide qu’après l’importation du fichier SQL.\n\nDans drawDB, le diagramme s’affiche vite, puis la page se fige un moment. Nos temps incluent cette attente.\n\nLes diagrammes plus petits peuvent se comporter différemment."
     },
     "rev:drawdb:method[0][0]": {
       "h": "7b8fafd1174b",
@@ -579,6 +579,14 @@
     "rev:drawdb:note:no-account": {
       "h": "6a95c0482f3f",
       "t": "Un utilisateur de dbdiagram.io indique qu’il faut se connecter pour exporter. drawDB a enregistré un PNG sans compte."
+    },
+    "gr:reviews/drawdb:dbdiagram.io:Performance.s": {
+      "h": "33f6d0997cc6",
+      "t": "Nous chronométrons à nouveau dbdiagram.io. Lors de notre premier test, nous avons arrêté le chronomètre avant de pouvoir utiliser la page."
+    },
+    "gr:reviews/drawdb:dbdiagram.io:Performance.st": {
+      "h": "f83d298e6751",
+      "t": "Non noté"
     }
   }
 }

@@ -445,28 +445,22 @@ it("uses all five and seven PDF rounds and retains the separate seating chart gr
   expect(old?.gradeNotes?.["draw.io"]).toContain("Without round one");
 });
 
-// oracle-change: The 1,600-table test adds dbdiagram.io and leaves the 2,000-table grades intact.
-it("keeps the saved diagram test separate from the ChartDB comparison", () => {
+// oracle-change: Both clocks in the 1,600-table test stopped before the page was usable.
+it("uses only the completed 2,000-table comparison for database diagrams", () => {
   const guide = alternatives.find((page) => page.slug === "dbdiagram-io");
   assert(guide);
   const { originalScores, rows, fieldwork } = guideScores(guide);
-  expect(originalScores.performance).toBeCloseTo(40.2091, 4);
-  const saved = fieldwork?.additionalTrials?.find((t) => t.apart);
-  assert(saved);
-  expect(speedScores(["dbdiagram.io", "drawDB"], saved)[1]?.score).toBeCloseTo(
-    70.1221,
-    4,
-  );
+  expect(originalScores.performance).toBeNull();
+  expect(fieldwork?.additionalTrials ?? []).toHaveLength(0);
   const speed = (id: string) => rows.find((row) => row.id === id)?.performance;
   const summary = fieldwork?.trial?.summary;
-  // oracle-change: drawDB takes its grade from the test with dbdiagram.io, the page’s own product.
-  expect(speed("drawdb")).toBeCloseTo(70.1221, 2);
+  expect(speed("drawdb")).toBeCloseTo(68.29, 2);
   expect(speed("chartdb")).toBeCloseTo(55.6566, 2);
   expect(summary).toContain(
     "ChartDB was quicker only after importing the SQL file",
   );
   expect(summary).toContain("Smaller diagrams may behave differently.");
-  expect(summary).toContain("We tested dbdiagram.io separately");
+  expect(summary).not.toContain("1,600");
 });
 
 // oracle-change: The Mac trial now grades Outlook and Thunderbird separately from MailCraft on Linux.

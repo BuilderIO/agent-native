@@ -1983,9 +1983,6 @@ it("pins every generated separate-tests note across comparisons and reviews and 
       "We graded VS Code, Cursor and Zed together on December 27. Only VS Code (OSS) keeps its grade from December 24, when we used different files and jobs.",
     "ableton-live":
       "Ableton Live’s and openDAW’s speed grades compare them on a Mac with 16 audio tracks. Helio’s grade compares it with openDAW on MIDI jobs on Linux.",
-    // oracle-change: drawDB keeps its ChartDB grade and has a separate test with dbdiagram.io.
-    "dbdiagram-io":
-      "Speed grades here come from two separate tests, so they can’t all be compared with each other. drawDB appears in both tests; its grade comes from the one with dbdiagram.io.",
     dropbox:
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. Nextcloud was tested on Linux, Syncthing, Dropbox and Google Drive on a Mac. Syncthing ran in both, and its grade comes from the Mac.",
 

@@ -389,8 +389,8 @@
       "t": "比較 dbdiagram.io 的替代方案"
     },
     "orig:dbdiagram-io:perf.summary": {
-      "h": "f659e7eab512",
-      "t": "若是經常重開的大型圖表，**drawDB 在重新開啟或重新排列資料表之後，都能讓我們更快回到工作狀態。** ChartDB 僅在匯入 SQL 檔案後較快。\n\n在 drawDB 中，圖表會很快出現，接著頁面會凍結一段時間。我們的測時包含這段等待。\n\n較小的圖表表現可能不同。我們另外以 1,600 張資料表測試了 dbdiagram.io 與 drawDB 的比較。"
+      "h": "9ef495e661ae",
+      "t": "若是經常重開的大型圖表，**drawDB 在重新開啟或重新排列資料表之後，都能讓我們更快回到工作狀態。** ChartDB 僅在匯入 SQL 檔案後較快。\n\n在 drawDB 中，圖表會很快出現，接著頁面會凍結一段時間。我們的測時包含這段等待。\n\n較小的圖表表現可能不同。"
     },
     "orig:dbdiagram-io:perf.scope": {
       "h": "aecd04a902a6",
@@ -585,8 +585,8 @@
       "t": "頁面再次可用的中位時間，每次三輪 · 2026 年 12 月 26 日"
     },
     "cmp:dbdiagram-io:trial.summary": {
-      "h": "f659e7eab512",
-      "t": "若是經常重開的大型圖表，**drawDB 在重新開啟或重新排列資料表之後，都能讓我們更快回到工作狀態。** ChartDB 僅在匯入 SQL 檔案後較快。\n\n在 drawDB 中，圖表會很快出現，接著頁面會凍結一段時間。我們的測時包含這段等待。\n\n較小的圖表表現可能不同。我們另外以 1,600 張資料表測試了 dbdiagram.io 與 drawDB 的比較。"
+      "h": "9ef495e661ae",
+      "t": "若是經常重開的大型圖表，**drawDB 在重新開啟或重新排列資料表之後，都能讓我們更快回到工作狀態。** ChartDB 僅在匯入 SQL 檔案後較快。\n\n在 drawDB 中，圖表會很快出現，接著頁面會凍結一段時間。我們的測時包含這段等待。\n\n較小的圖表表現可能不同。"
     },
     "cmp:dbdiagram-io:trial.method": {
       "h": "7d9516fbe264",
@@ -684,29 +684,13 @@
       "h": "1f6d9d62d313",
       "t": "dbdiagram.io 以程式碼形式顯示資料庫結構圖，旁邊是它所描述的相關聯資料表"
     },
-    "cmp:dbdiagram-io:add[0].scope": {
-      "h": "81c16c8e14b9",
-      "t": "1,600 張資料表 · 同一台 Mac 上三輪測試 · 2026 年 12 月 27 日"
+    "gr:alternatives/dbdiagram-io:dbdiagram.io:Performance.s": {
+      "h": "33f6d0997cc6",
+      "t": "我們正在重新測量 dbdiagram.io 的速度。第一次測試時，頁面還不能使用，計時就已停止。"
     },
-    "cmp:dbdiagram-io:add[0].summary": {
-      "h": "8b4f57808c18",
-      "t": "dbdiagram.io 匯入 SQL 檔案用時 1.5 秒，相較之下 drawDB 用了 4.7 秒。刪除資料表與重新開啟圖表時，drawDB 較快。"
-    },
-    "cmp:dbdiagram-io:add[0].method": {
-      "h": "b0edd7be6f40",
-      "t": "我們在 M4 Mac 上輪流決定哪款應用先行，並取三個時間的中間值。匯入測時至全部 1,600 張資料表出現為止，刪除測時至剩餘 1,599 張為止。在 dbdiagram.io 中，我們等到側邊欄更新完成。重新開啟專案時，我們在全新的瀏覽器中開啟每個編輯器。我們登出使用 dbdiagram.io 線上版，因此將存好的圖表貼回。在本機執行的 drawDB 副本會自動還原其存好的圖表。兩款應用的重新命名都遠低於一秒，因此不列入計算。"
-    },
-    "cmp:dbdiagram-io:add[0].gn[dbdiagram.io]": {
-      "h": "5df9b9f6d86d",
-      "t": "我們登出使用 dbdiagram.io 線上版並進行測試。我們把存好的圖表貼回，而 drawDB 則在本機執行並自動還原。"
-    },
-    "cmp:dbdiagram-io:add[0].gn[drawDB]": {
-      "h": "e7e76734d663",
-      "t": "此評分以 1,600 個資料表比較 drawDB 與 dbdiagram.io。dbdiagram.io 在線上執行，因此需要把儲存的圖表重新貼上；drawDB 在本機執行，會自動還原圖表。"
-    },
-    "cmp:dbdiagram-io:speed[drawDB]": {
-      "h": "e7e76734d663",
-      "t": "此評分以 1,600 個資料表比較 drawDB 與 dbdiagram.io。dbdiagram.io 在線上執行，因此需要把儲存的圖表重新貼上；drawDB 在本機執行，會自動還原圖表。"
+    "gr:alternatives/dbdiagram-io:dbdiagram.io:Performance.st": {
+      "h": "f83d298e6751",
+      "t": "未評級"
     }
   }
 }
