@@ -247,21 +247,25 @@ export const stackedit: AppGuide = {
       quotes: [
         {
           text: "StackEdit has fully taken over all of my Markdown note writing. It's a fabulous free little PWA that keeps things simple and gets the job done.",
+          emphasis: "It's a fabulous free little PWA",
           source: "Hacker News, 2022",
           href: "https://news.ycombinator.com/item?id=32798041",
         },
         {
           text: "browser based, easy to use, and easy to sync with git repos.",
+          emphasis: "easy to use, and easy to sync",
           source: "Hacker News, 2021",
           href: "https://news.ycombinator.com/item?id=26508961",
         },
         {
           text: "stopped using it because of bugs when trying to edit on mobile. And it basically abandoned for the last 2 years",
+          emphasis: "stopped using it because of bugs",
           source: "Hacker News, 2021",
           href: "https://news.ycombinator.com/item?id=28735659",
         },
         {
           text: "new text I write is always spliced into incoherent places.",
+          emphasis: "always spliced into incoherent places",
           source: "GitHub, 2025",
           href: "https://github.com/benweet/stackedit/issues/1882",
         },
