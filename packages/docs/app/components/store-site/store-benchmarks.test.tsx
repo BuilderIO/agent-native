@@ -347,6 +347,19 @@ it("labels separate opening grades outside Overall", () => {
 });
 
 // oracle-change: These 19 apps had no place before December 24, 2026. Steve approved showing every app with a grade that counts.
+it("leaves closed apps out of the open source ranking", () => {
+  const ids = benchmarkRows().map(({ id }) => id);
+  for (const id of ["cursor", "gemini", "google-drive", "google-slides"])
+    expect(ids).not.toContain(id);
+  // An app that has its own page of open source alternatives is closed.
+  const originals = new Set(alternatives.map(({ name }) => name));
+  expect(
+    benchmarkRows()
+      .map(({ app }) => app)
+      .filter((app) => originals.has(app)),
+  ).toEqual([]);
+});
+
 it("ranks the apps whose scores were on hold", () => {
   const { ranked, ungraded } = rankApps(benchmarkRows().map(guideScore));
   // oracle-change: Development alone doesn’t make an Overall. Brave and Umami have Features grades again.

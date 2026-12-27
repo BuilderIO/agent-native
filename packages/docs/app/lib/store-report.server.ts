@@ -734,6 +734,8 @@ export function benchmarkRows() {
   return [...rows.values()].flatMap((row) => {
     const listed = storeApps.find((app) => app.id === row.id);
     if (listed && !listed.source) return [];
+    // A guide can compare closed apps too. They keep their grades there, without a place here.
+    if (ranking.closedSource.includes(row.id)) return [];
     if (ranking.notRanked.some(({ id }) => id === row.id)) return [];
     if (row.slug === "tldraw" && row.id === "excalidraw")
       return [{ ...withoutSpeed(row), ...seatingChartSpeed() }];
