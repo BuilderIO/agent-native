@@ -691,6 +691,10 @@
     "alt:todoist:app:vikunja.slides[4].alt": {
       "h": "e01ddd65537d",
       "t": "Vikunja com as tarefas da exposição em uma tabela"
+    },
+    "alt:todoist:app:super-productivity.slides[0].caption": {
+      "h": "4dae5bf2ee75",
+      "t": "Esboçar o layout do jardim levou 1 minuto até aqui, contra uma estimativa de 30 minutos."
     }
   }
 }

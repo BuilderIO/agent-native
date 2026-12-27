@@ -728,14 +728,6 @@
       "h": "00ce8159e51f",
       "t": "Alles zu OmniGraffle Standard und Pro"
     },
-    "gr:alternatives/omnigraffle:Graphviz Online:Development.s": {
-      "h": "2ca086dbfb2c",
-      "t": "Wir haben ein März-Update von Graphviz Online bestätigt. Aktualisierungen des Web-Editors konnten wir in den anderen elf Monaten nicht verifizieren."
-    },
-    "gr:alternatives/omnigraffle:Graphviz Online:Development.st": {
-      "h": "5f1009f86533",
-      "t": "Kein öffentlicher Eintrag"
-    },
     "gr:alternatives/omnigraffle:Graphviz Online:Performance.s": {
       "h": "f2a817bed0cf",
       "t": "Graphviz Online ordnet Diagramme anhand von Text an, während visuelle Editoren Formen platzieren. Deshalb ist das Ändern einer Beschriftung mit anderer Arbeit verbunden."

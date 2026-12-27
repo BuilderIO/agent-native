@@ -548,14 +548,6 @@
       "h": "6f24b2e49e8a",
       "t": "لإنشاء الإطارات السلكية وتصميم التطبيقات"
     },
-    "gr:reviews/graphviz:Graphviz Online:Development.s": {
-      "h": "2ca086dbfb2c",
-      "t": "أكدنا تحديثا في مارس لـ Graphviz Online. ولم نتمكن من التحقق من تحديثات محرر الويب في الأشهر الأحد عشر الأخرى."
-    },
-    "gr:reviews/graphviz:Graphviz Online:Development.st": {
-      "h": "5f1009f86533",
-      "t": "لا سجل عام"
-    },
     "gr:reviews/graphviz:Graphviz Online:Performance.s": {
       "h": "f2a817bed0cf",
       "t": "ينشئ Graphviz Online تخطيطات للمخططات من النص، بينما تضع المحررات المرئية الأشكال، لذا يتطلب تغيير تسمية طريقة عمل مختلفة."

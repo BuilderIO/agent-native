@@ -507,6 +507,14 @@
     "rev:posthog:story:funnels.img[0].detail": {
       "h": "dfc7cec91641",
       "t": "Entonnoir de la page d’accueil à l’inscription (données d’exemple)"
+    },
+    "rev:posthog:slides[0].alt": {
+      "h": "e32d148db4ad",
+      "t": "Un tableau de bord PostHog avec les inscriptions hebdomadaires, les inscriptions par pays, un graphique d'activation et un tableau de rétention des nouveaux utilisateurs (données d'exemple)"
+    },
+    "rev:posthog:slides[0].caption": {
+      "h": "3507fcad4a93",
+      "t": "Tableau de bord des indicateurs clés (données d'exemple)."
     }
   }
 }

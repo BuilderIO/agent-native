@@ -691,6 +691,10 @@
     "alt:todoist:app:vikunja.slides[4].alt": {
       "h": "e01ddd65537d",
       "t": "Vikunja con las tareas de la exposición en una tabla"
+    },
+    "alt:todoist:app:super-productivity.slides[0].caption": {
+      "h": "4dae5bf2ee75",
+      "t": "Bosquejar el diseño del jardín ha llevado 1 minuto hasta ahora, frente a una estimación de 30 minutos."
     }
   }
 }

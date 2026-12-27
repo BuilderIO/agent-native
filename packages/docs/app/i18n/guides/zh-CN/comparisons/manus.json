@@ -181,12 +181,12 @@
       "t": "OpenClaw 是一款由您自行运行的开源助手，**专为日常小任务和可自行编辑的记忆文件而设计**。"
     },
     "alt:manus:app:openclaw.slides[0].alt": {
-      "h": "a14abee8aca8",
-      "t": "OpenClaw 左侧显示一段关于逾期发票的聊天，右侧显示包含图表和客户列表的仪表板"
+      "h": "52395d45a112",
+      "t": "OpenClaw 每周望远镜新闻自动化，已设置为每周一早上发送到某个聊天，目前尚无活动"
     },
     "alt:manus:app:openclaw.slides[1].alt": {
-      "h": "90cd7585fb80",
-      "t": "OpenClaw 聊天中有一张比较 Victoria 和 Vancouver 费用的表格，随后发出一条票价下降的提醒"
+      "h": "a14abee8aca8",
+      "t": "OpenClaw 左侧显示一段关于逾期发票的聊天，右侧显示包含图表和客户列表的仪表板"
     },
     "alt:manus:app:openclaw.rev.intro": {
       "h": "c7896c14db36",
@@ -667,6 +667,10 @@
     "cmp:manus:fb[1].q[4].source": {
       "h": "e0d9042b83aa",
       "t": "Bluesky, March 2026"
+    },
+    "alt:manus:app:openclaw.slides[2].alt": {
+      "h": "90cd7585fb80",
+      "t": "OpenClaw 聊天中有一张比较 Victoria 和 Vancouver 费用的表格，随后发出一条票价下降的提醒"
     }
   }
 }

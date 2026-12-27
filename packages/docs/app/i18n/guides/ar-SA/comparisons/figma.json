@@ -261,24 +261,20 @@
       "t": "**يناسب OpenPencil التعديلات السريعة** على عنوان أو زر في ملف .fig محلي."
     },
     "alt:figma:app:openpencil.slides[0].alt": {
-      "h": "128fbccdb97e",
-      "t": "يعرض OpenPencil ثلاثة تصاميم جنبًا إلى جنب على مساحة العمل: برنامج معرض وملصق وتذكرة، وكلها تُظهر طبعة هوكوساي لجبل فوجي. تظهر أزرار PNG 1× و2× و3× وSVG على اليمين عند استخدام تعديل Export sets الاختياري."
+      "h": "541823f5d23f",
+      "t": "نص محدد أسفل العنوان في تصميم IT-Wallet في OpenPencil، الذي يحذر من أن خمسة أوجه خط غير متاحة أو مستبدلة"
     },
     "alt:figma:app:openpencil.slides[1].alt": {
-      "h": "621c5cce1b39",
-      "t": "بطاقة Weekend ferry مختلقة في OpenPencil. وتُسحب الشارة البرتقالية Boarding وتسميتها إلى اليمين بعد زر Book seats، ثم تعودان إلى موضعهما البدئي."
-    },
-    "alt:figma:app:openpencil.slides[1].clip.alt": {
-      "h": "621c5cce1b39",
-      "t": "بطاقة Weekend ferry مختلقة في OpenPencil. وتُسحب الشارة البرتقالية Boarding وتسميتها إلى اليمين بعد زر Book seats، ثم تعودان إلى موضعهما البدئي."
+      "h": "6072f982b94c",
+      "t": "تحديد ترويسة IT-Wallet في OpenPencil مع خيارات Color وNavigation وUser Status وتحذير بشأن خمسة خطوط مفقودة أو مستبدلة"
     },
     "alt:figma:app:openpencil.slides[2].alt": {
-      "h": "0bf34024dfb1",
-      "t": "بطاقة Weekend ferry مختلقة في OpenPencil. تحديد شارة Boarding البرتقالية والنقر على الزائد إلى جانب Fill يضيف تعبئة رمادية تغطي البرتقالية. التراجع في قائمة Edit يعيد البرتقالية."
+      "h": "621c5cce1b39",
+      "t": "بطاقة Weekend ferry مختلقة في OpenPencil. وتُسحب الشارة البرتقالية Boarding وتسميتها إلى اليمين بعد زر Book seats، ثم تعودان إلى موضعهما البدئي."
     },
     "alt:figma:app:openpencil.slides[2].clip.alt": {
-      "h": "0bf34024dfb1",
-      "t": "بطاقة Weekend ferry مختلقة في OpenPencil. تحديد شارة Boarding البرتقالية والنقر على الزائد إلى جانب Fill يضيف تعبئة رمادية تغطي البرتقالية. التراجع في قائمة Edit يعيد البرتقالية."
+      "h": "621c5cce1b39",
+      "t": "بطاقة Weekend ferry مختلقة في OpenPencil. وتُسحب الشارة البرتقالية Boarding وتسميتها إلى اليمين بعد زر Book seats، ثم تعودان إلى موضعهما البدئي."
     },
     "alt:figma:app:openpencil.rev.intro": {
       "h": "d9df19131c4d",
@@ -803,6 +799,30 @@
     "gr:alternatives/figma:Figma:Performance.st": {
       "h": "51e3a01219f2",
       "t": "لم يُختبر"
+    },
+    "alt:figma:app:openpencil.slides[0].credit.text": {
+      "h": "261c3ed0efc9",
+      "t": "Designers Italia"
+    },
+    "alt:figma:app:openpencil.slides[1].credit.text": {
+      "h": "261c3ed0efc9",
+      "t": "Designers Italia"
+    },
+    "alt:figma:app:openpencil.slides[3].alt": {
+      "h": "0bf34024dfb1",
+      "t": "بطاقة Weekend ferry مختلقة في OpenPencil. تحديد شارة Boarding البرتقالية والنقر على الزائد إلى جانب Fill يضيف تعبئة رمادية تغطي البرتقالية. التراجع في قائمة Edit يعيد البرتقالية."
+    },
+    "alt:figma:app:openpencil.slides[3].clip.alt": {
+      "h": "0bf34024dfb1",
+      "t": "بطاقة Weekend ferry مختلقة في OpenPencil. تحديد شارة Boarding البرتقالية والنقر على الزائد إلى جانب Fill يضيف تعبئة رمادية تغطي البرتقالية. التراجع في قائمة Edit يعيد البرتقالية."
+    },
+    "alt:figma:app:openpencil.slides[0].caption": {
+      "h": "3d8669fd2d68",
+      "t": "حدد النص لتحريره. يحذر OpenPencil من أن خمسة خطوط مفقودة أو مستبدلة هنا."
+    },
+    "alt:figma:app:openpencil.slides[1].caption": {
+      "h": "bb06c9f31f99",
+      "t": "مكون ترويسة محدد، مع تحذير الخطوط نفسه."
     }
   }
 }

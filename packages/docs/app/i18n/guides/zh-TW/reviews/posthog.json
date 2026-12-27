@@ -507,6 +507,14 @@
     "rev:posthog:story:funnels.img[0].detail": {
       "h": "dfc7cec91641",
       "t": "首頁到註冊的漏斗（範例資料）"
+    },
+    "rev:posthog:slides[0].alt": {
+      "h": "e32d148db4ad",
+      "t": "PostHog 儀表板，顯示每週註冊人數、依國家劃分的註冊人數、啟用圖表，以及新使用者留存表格（範例資料）"
+    },
+    "rev:posthog:slides[0].caption": {
+      "h": "3507fcad4a93",
+      "t": "關鍵指標儀表板（範例資料）。"
     }
   }
 }

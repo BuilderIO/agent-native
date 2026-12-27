@@ -172,14 +172,6 @@
       "h": "5330ef01707d",
       "t": "Agent-Native Calendar 是一款免费日历，专为与 Google Calendar 配合使用而设计。它目前处于 alpha 阶段，也就是早期版本。"
     },
-    "alt:google-calendar:app:calendar.slides[0].alt": {
-      "h": "f00538e19e98",
-      "t": "Agent-Native Calendar 的一周工作安排，底部列出了三个建议的专注时段"
-    },
-    "alt:google-calendar:app:calendar.slides[0].caption": {
-      "h": "7d6604f99e56",
-      "t": "配合我们的 Focus Blocks 模组展示。"
-    },
     "alt:google-calendar:app:calendar.rev.intro": {
       "h": "09cf945c4bfe",
       "t": "我们开发了 Agent-Native Calendar。这里介绍的是它的**较新版网页应用，与开源版本分开**。"

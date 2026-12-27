@@ -507,6 +507,14 @@
     "rev:posthog:story:funnels.img[0].detail": {
       "h": "dfc7cec91641",
       "t": "홈페이지에서 가입까지의 퍼널 (샘플 데이터)"
+    },
+    "rev:posthog:slides[0].alt": {
+      "h": "e32d148db4ad",
+      "t": "주간 가입자, 국가별 가입자, 활성화 차트, 신규 사용자 유지 테이블이 있는 PostHog 대시보드(예시 데이터)"
+    },
+    "rev:posthog:slides[0].caption": {
+      "h": "3507fcad4a93",
+      "t": "핵심 지표 대시보드(예시 데이터)."
     }
   }
 }

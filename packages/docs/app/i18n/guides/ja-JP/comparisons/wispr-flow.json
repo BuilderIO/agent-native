@@ -442,12 +442,12 @@
       "t": "Wispr Flow は修正した単語を自動的に辞書に追加できます。Hex には語彙リストがあります。私たちの Linux 再テストでは Priya Nair を追加しても変わらず、合成音声の発音は依然として誤りました。Handy にはカスタムワードリストがあります。私たちの Linux 再テストでも Priya Nair を追加しても名前は修正されませんでした。OpenWhispr には辞書がありますが、開発者によればデフォルトの Ribbon 1 モデルは音声入力にそれを使えないため、追加した単語は結果を変えませんでした。"
     },
     "cmp:wispr-flow:row:translate.note": {
-      "h": "2e683e795f6d",
-      "t": "OpenWhispr は翻訳ホットキーを説明しています。私たちが読んだページでは、他の3つに翻訳モードは見つかりませんでした。"
+      "h": "e113eafb39a5",
+      "t": "OpenWhispr には翻訳ショートカットがあります。Wispr Flow Pro では、ディクテーション後にテキストを選択し、Command Mode に翻訳を依頼してください。Handy は互換性のあるモデルでのみ英語への翻訳を行います。Hex は翻訳を Mac 向け開発ビルド専用としています。"
     },
     "cmp:wispr-flow:row:repaste.note": {
-      "h": "43390ae19af5",
-      "t": "Wispr Flow のヘルプページには直前の音声入力を再び貼り付けられるかどうかは書かれておらず、私たちは検証していません。Hex は直前の音声入力を再び貼り付けるショートカットを挙げており、Ctrl+Alt+V は私たちの Linux テストでそのとおりに動作し、1回の押しで1コピーでした。私たちの Linux テストでは、Handy 0.10.3 でも OpenWhispr 1.12.8 の Shortcuts ページでも直前の音声入力を再び貼り付けるショートカットは見つかりませんでした。Handy の履歴にはコピーボタンとともに直近5件の音声入力が保持され、OpenWhispr は Home ページに過去の音声入力を挙げています。"
+      "h": "e493b1787337",
+      "t": "Wispr Flow は Mac と Windows 向けに「Paste last transcript」ショートカットを挙げています。私たちの Linux テストでは、Ctrl+Alt+V を押すたびに Hex に 1 コピーが貼り付けられました。Handy と OpenWhispr には同等のショートカットは見つかりませんでした。どちらのアプリでも、履歴からディクテーションをコピーして自分で貼り付けてください。"
     },
     "cmp:wispr-flow:row:phones.note": {
       "h": "0a8a56590893",

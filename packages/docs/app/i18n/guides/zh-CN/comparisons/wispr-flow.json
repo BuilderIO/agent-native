@@ -442,12 +442,12 @@
       "t": "Wispr Flow 可以把你更正的词自动加入其词典。Hex 有词汇表；把 Priya Nair 加进去也没有改变我们的 Linux 复测，合成声音的发音仍写错。Handy 有自定义词列表；把 Priya Nair 加进去在我们的 Linux 复测中也没有纠正名字。OpenWhispr 有词典，但其制造方表示默认 Ribbon 1 模型不能用它进行听写，所以添加的词没有改变我们的结果。"
     },
     "cmp:wispr-flow:row:translate.note": {
-      "h": "2e683e795f6d",
-      "t": "OpenWhispr 记录了翻译快捷键。我们在读到的页面上没有找到其他三款有翻译模式。"
+      "h": "e113eafb39a5",
+      "t": "OpenWhispr 有一个翻译快捷键。使用 Wispr Flow Pro 时，在口述完成后选中文字，让 Command Mode 翻译它。Handy 只能用兼容的模型翻译成英文。Hex 在 Mac 上把翻译功能留给了开发版本。"
     },
     "cmp:wispr-flow:row:repaste.note": {
-      "h": "43390ae19af5",
-      "t": "Wispr Flow 的帮助页面没有说明能否再次粘贴上一次听写，我们也没有核实。Hex 列出了再次粘贴上一次听写的快捷键，Ctrl+Alt+V 在我们的 Linux 测试中做到了，每按一次复制一份。我们在 Linux 测试的 Handy 0.10.3 中或 OpenWhispr 1.12.8 的 Shortcuts 页面上没有找到再次粘贴上一次听写的快捷键。Handy 的历史记录保留最近五次听写及复制按钮，OpenWhispr 在其 Home 页面上列出过去的听写。"
+      "h": "e493b1787337",
+      "t": "Wispr Flow 列出了适用于 Mac 和 Windows 的“粘贴上一段转录稿”快捷键。在我们的 Linux 测试中，在 Hex 中每按一次 Ctrl+Alt+V 就会粘贴一份副本。我们在 Handy 或 OpenWhispr 中没有找到等效的快捷键。在这两个应用里，请从历史记录中复制口述内容，然后自己粘贴。"
     },
     "cmp:wispr-flow:row:phones.note": {
       "h": "0a8a56590893",

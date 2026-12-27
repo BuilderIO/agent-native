@@ -101,8 +101,8 @@
       "t": "في لحن من 16 نغمة صدّرناه من Helio على جهاز Mac، تطابقت كل درجة ووقت بداية ومدة نغمة مع ما كتبناه. وانخفضت سرعة MIDI لكل نغمة من 96 إلى 95."
     },
     "rev:helio:method[3][0]": {
-      "h": "bcd65419e84b",
-      "t": "قرأنا مصدر Helio 3.18: يتيح مربع فتح الملفات استيراد ملفات .helio وMIDI، ولا يظهر في الشيفرة أي محمّل لمجموعة Live. بنينا Helio 3.18 على جهاز Mac، لكن لم تتوفر لدينا مجموعة Live فارغة موثّق صلاحيتها للاختبار."
+      "h": "53704dfd55fb",
+      "t": "في Helio 3.18 على جهاز Mac، اخترنا Set فارغة من Ableton Live 9.1.5 في Open a project. عاد Helio إلى Studio دون إضافة المشروع. فتح الأمر نفسه ملف MIDI الخاص بنا ذا النوتتين. لم نجد أي قارئ Live Set في كود Helio."
     },
     "rev:helio:cred[0].text": {
       "h": "693cd19b74b9",
@@ -417,14 +417,6 @@
       "t": "لم نقس أداء Ableton Live لأننا لا نملك نسخة مسجّلة الدخول."
     },
     "gr:reviews/helio:Ableton Live:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "يتعذر الاختبار حاليًا"
-    },
-    "gr:reviews/helio:Helio:Compatibility.s": {
-      "h": "b10a6386f2d7",
-      "t": "لم يتوفر لدينا Live Set فارغ تم التحقق منه أو ملفات MIDI مصدّرة من Live لاختبارها في Helio."
-    },
-    "gr:reviews/helio:Helio:Compatibility.st": {
       "h": "6cd49c0652e4",
       "t": "يتعذر الاختبار حاليًا"
     },
