@@ -201,8 +201,8 @@
       "t": "MarkText 가이드"
     },
     "alt:typora:app:zettlr.intro": {
-      "h": "eae52b75405a",
-      "t": "Zettlr는 **자료, 각주, 마감일을 활용해 글을 쓰는** 무료 Markdown 편집기입니다."
+      "h": "acc3d761485a",
+      "t": "Zettlr는 **출처, 각주, 마감 기한을 함께 다루며 글을 쓰는** 무료 Markdown 편집기입니다. 모든 파일에서 검색하면 챕터 내 모든 일치 항목이 목록으로 표시되고, 결과를 선택하면 해당 챕터의 일치 위치가 열립니다."
     },
     "alt:typora:app:zettlr.slides[0].alt": {
       "h": "e180f52445a1",
@@ -671,6 +671,10 @@
     "cmp:typora:speed[marktext:MarkText]": {
       "h": "e614adea2cf2",
       "t": "Linux에서 MarkText와 Zettlr을 각각 세 라운드씩 측정했습니다. Typora는 이 테스트에 포함되지 않았습니다."
+    },
+    "alt:typora:app:zettlr.rev.clip.alt": {
+      "h": "82f38e67c792",
+      "t": "가상의 Mountain Lakes 노트를 대상으로 mountain을 검색하는 Zettlr. 결과 목록에는 챕터 전반의 일치 항목이 표시되고, 하나를 선택하면 해당 챕터의 일치 위치가 열립니다."
     }
   }
 }

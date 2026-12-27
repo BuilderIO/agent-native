@@ -89,8 +89,8 @@
       "t": "Um usuário que se arrepende de ter escolhido o Sibelius"
     },
     "alt:sibelius:app:musescore.intro": {
-      "h": "56c2e191a333",
-      "t": "O MuseScore Studio é um app gratuito e de código aberto para escrever partituras. **Não há limite de oito pautas**, então uma banda escolar e uma sinfônica têm acesso às mesmas ferramentas."
+      "h": "15072442b5a6",
+      "t": "O MuseScore Studio é um app gratuito e de código aberto para escrever partituras. **Não há limite de oito pautas**, então uma banda escolar e uma orquestra sinfônica têm as mesmas ferramentas. No clipe, a linha azul acompanha os primeiros compassos de um estudo para piano e depois volta ao início."
     },
     "alt:sibelius:app:musescore.slides[0].alt": {
       "h": "c6f892327bd5",
@@ -639,6 +639,10 @@
     "cmp:sibelius:fb[1].q[1].source": {
       "h": "a19bd6d1c9ee",
       "t": "Hacker News, 2022"
+    },
+    "alt:sibelius:app:musescore.rev.clip.alt": {
+      "h": "4b482646aba2",
+      "t": "Uma partitura para piano chamada Harbor Prelude Study no MuseScore Studio. Uma linha azul atravessa os primeiros compassos durante a reprodução e depois a execução volta ao início."
     }
   }
 }

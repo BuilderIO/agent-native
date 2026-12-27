@@ -642,6 +642,23 @@ export const opencodeMention: StudyClip = {
   alt: "OpenCode desktop app with a made-up ferry project open. Typing @src in the message box opens a picker listing the src folder and two made-up TypeScript files.",
 };
 
+export const thunderbirdOrders: StudyClip = {
+  src: "/store-preview/guides/thunderbird/thunderbird-orders-clip.mp4?v=5bd87fda67",
+  poster:
+    "/store-preview/guides/thunderbird/thunderbird-orders-clip.webp?v=475f28645f",
+  width: 1280,
+  height: 800,
+  alt: "Thunderbird with an invented Orders folder. Order is already in the Quick Filter and 24 messages are selected. Tag 1 Important turns the selected rows red, then Remove All Tags clears every tag on the selection and restores the blue rows.",
+};
+
+export const helioScale: StudyClip = {
+  src: "/store-preview/guides/helio/helio-scale-clip.mp4?v=59dd660e50",
+  poster: "/store-preview/guides/helio/helio-scale-clip.webp?v=6abd81f879",
+  width: 1280,
+  height: 800,
+  alt: "In Morning Tune, choosing C Phrygian changes the highlighted rows on Helio's piano roll. Apply closes the dialog and Undo restores C Ionian.",
+};
+
 export const shotcutTracking: StudyClip = {
   src: "/store-preview/guides/shotcut/shotcut-tracking-clip.mp4?v=fac3e84cf4",
   poster:
@@ -658,6 +675,23 @@ export const shotcutVertical: StudyClip = {
   width: 1280,
   height: 800,
   alt: "Shotcut fifteen-second vertical export of an invented ferry clip.",
+};
+
+export const qcadMove: StudyClip = {
+  src: "/store-preview/guides/qcad-review/qcad-move-clip.mp4?v=7295403dd0",
+  poster: "/store-preview/guides/qcad-review/qcad-move-clip.webp?v=aa1fe798b3",
+  width: 1280,
+  height: 800,
+  alt: "In QCAD, 14 selected parts of a bracket move 120 units to the right with @120,0. Undo returns them to the starting position.",
+};
+
+export const marktextHandle: StudyClip = {
+  src: "/store-preview/guides/marktext/marktext-handle-clip.mp4?v=1f93cfe560",
+  poster:
+    "/store-preview/guides/marktext/marktext-handle-clip.webp?v=1870c0101d",
+  width: 1280,
+  height: 800,
+  alt: "In MarkText, the right-edge handle moves Menu cards above Poster run and back, with Bluefin Cafe and 120 prints following the row.",
 };
 
 export const zettlrSearchClip: StudyClip = {
@@ -1004,4 +1038,13 @@ export const immichLandscapes: StudyClip = {
   width: 1280,
   height: 800,
   alt: "Immich's Landscapes album with 13 photos in a grid. The first photo, white houses above a green coast, opens full-screen, then steps to a dusky valley and a misty heath before returning to the grid.",
+};
+
+export const librecadIsland: StudyClip = {
+  src: "/store-preview/guides/librecad/librecad-island-clip.mp4?v=c8f67ee3ad",
+  poster:
+    "/store-preview/guides/librecad/librecad-island-clip.webp?v=decf111c91",
+  width: 1280,
+  height: 800,
+  alt: "LibreCAD floor plan of a made-up studio. Window Zoom boxes the kitchen island, showing its 2410 dimension, then Auto Zoom returns to the full plan.",
 };

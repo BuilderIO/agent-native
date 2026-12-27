@@ -2771,6 +2771,10 @@ Clip of Kdenlive 26.12.0 for Mac, recorded by us on Dec 25, 2026. The poster is 
   /store-preview/guides/kdenlive/kdenlive-play-clip.mp4, kdenlive-play-clip.webp
   Recorded in Kdenlive 26.12.0 (GPL-3.0-or-later, https://kdenlive.org/) with sunset and lighthouse clips we made up.
 
+Clip of QCAD Community 3.33.1 on Ubuntu 24.04, recorded by us on Dec 27, 2026. The poster is the clip's first frame.
+  /store-preview/guides/qcad-review/qcad-move-clip.mp4, qcad-move-clip.webp
+  Original screen recording of a synthetic bracket drawing in QCAD Community 3.33.1 on Ubuntu 24.04. No third-party drawing or sample media.
+
 Clip of SVG-Edit, recorded by us on Dec 25, 2026. The poster is the clip's first frame.
   /store-preview/apps/svgedit-clip.mp4, svgedit-clip.webp, svgedit-clip-640.webp, svgedit-clip-960.webp
   Recorded in SVG-Edit 7.5.0 (MIT, https://github.com/SVG-Edit/svgedit), editing and saving a harbor drawing we made up. We trimmed static pauses and added the pointer.
@@ -3212,3 +3216,6 @@ Clips on the Hex and OpenWhispr reviews, recorded by us on Dec 26, 2026, on Linu
 Stills of Audacity word bleep, captured by us on Dec 26, 2026.
   /store-preview/guides/audacity/audacity-bleep-before.webp, audacity-bleep-after.webp
   Captured in Audacity 4.0.2 (GPL-3.0-only) on macOS with a synthetic spoken sentence generated via macOS say; one word selected (1.18 to 1.74 s) and replaced via Generate > Tone (1,000 Hz sine, amplitude 0.8), cropped to 1280x480.
+Clip of MarkText 0.24.0 on Linux, recorded by us on Dec 27, 2026. The poster is the clip's first frame.
+  /store-preview/guides/marktext/marktext-handle-clip.mp4, marktext-handle-clip.webp
+  Original screen recording of MarkText 0.24.0 on Linux with a fictional print shop table. Official Debian package SHA-256 3c668b582bc5f18686bf9b47879f3b3e93a41c5e154fb35e00ac85c4c68137ed, offline sandboxed capture. One uninterrupted interval [2.600, 8.300) seconds including both real drags, native 60 fps, silent.

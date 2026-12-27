@@ -253,8 +253,8 @@
       "t": "Ente Photos sobre los metadatos de Google Takeout"
     },
     "alt:google-photos:app:immich.intro": {
-      "h": "d60ed0ab77f1",
-      "t": "La versión completa de immich.app ofrece **copias de seguridad del teléfono, búsqueda por caras y álbumes compartidos en tu propio servidor**. La edición de Agent-Native funciona en un ordenador Linux con Intel o AMD y Docker, y no incluye grupos de caras, mapa ni búsqueda por descripción."
+      "h": "87104ae1922e",
+      "t": "La versión completa de immich.app ofrece **copia de seguridad del teléfono, búsqueda por rostros y álbumes compartidos en tu propio servidor**. La edición de Agent-Native funciona en un ordenador Linux Intel o AMD con Docker y no tiene grupos de rostros, mapa ni búsqueda por descripción. Encontrar una foto a mano significa hojear: abrir el álbum Landscapes, abrir una foto, avanzar por el álbum y luego volver a la cuadrícula."
     },
     "alt:google-photos:app:immich.slides[0].alt": {
       "h": "1a77d108cf62",
@@ -787,6 +787,10 @@
     "cmp:google-photos:trial.gn[Ente Photos]": {
       "h": "f668a8c46b35",
       "t": "Cronometramos aplicaciones web autoalojadas en un ordenador Linux. El primer inicio de sesión en un navegador nuevo incluye la espera hasta que las vistas previas se ven con nitidez. Ente también cifra y descifra las fotos en el navegador."
+    },
+    "alt:google-photos:app:immich.rev.clip.alt": {
+      "h": "eff54c48bc1d",
+      "t": "El álbum Landscapes de Immich con 13 fotos en una cuadrícula. La primera foto, casas blancas sobre una costa verde, se abre a pantalla completa, luego pasa a un valle crepuscular y a un páramo brumoso antes de volver a la cuadrícula."
     }
   }
 }

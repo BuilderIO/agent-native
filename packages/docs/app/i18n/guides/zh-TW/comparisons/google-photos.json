@@ -253,8 +253,8 @@
       "t": "Ente 相簿談 Google Takeout 中繼資料"
     },
     "alt:google-photos:app:immich.intro": {
-      "h": "d60ed0ab77f1",
-      "t": "immich.app 的完整版可在自己的伺服器上提供**手機備份、人臉搜尋和共用相簿**。Agent-Native 版本可在一台安裝 Docker 的 Intel 或 AMD Linux 電腦上執行，沒有人臉群組、地圖或依描述搜尋功能。"
+      "h": "87104ae1922e",
+      "t": "immich.app 提供的完整版本提供 **在自己的伺服器上進行手機備份、人臉搜尋和共享相簿**。Agent-Native 版本可在配備 Docker 的一台 Intel 或 AMD Linux 電腦上運作，沒有人臉群組、地圖或依描述搜尋的功能。手動找照片只能靠瀏覽：開啟 Landscapes 相簿，開啟一張照片，逐張瀏覽整個相簿，然後回到網格畫面。"
     },
     "alt:google-photos:app:immich.slides[0].alt": {
       "h": "1a77d108cf62",
@@ -787,6 +787,10 @@
     "cmp:google-photos:trial.gn[Ente Photos]": {
       "h": "f668a8c46b35",
       "t": "我們在一台 Linux 電腦上為自架網頁應用程式計時。在新瀏覽器中首次登入包含等待預覽圖變清晰的時間。Ente 也會在瀏覽器中加密與解密相片。"
+    },
+    "alt:google-photos:app:immich.rev.clip.alt": {
+      "h": "eff54c48bc1d",
+      "t": "Immich 的 Landscapes 相簿以網格顯示 13 張照片。第一張照片是綠色海岸上方的白房子，以全螢幕開啟，然後依序切換到幽暗的山谷和霧氣朦朧的荒原，最後回到網格畫面。"
     }
   }
 }

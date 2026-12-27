@@ -77,8 +77,8 @@
       "t": "صفحة مساعدة Google"
     },
     "alt:gmail:app:thunderbird.intro": {
-      "h": "79443fcd5bd6",
-      "t": "Thunderbird هو تطبيق بريد مجاني لسطح المكتب من Mozilla يتصل بحساباتك الحالية ويحتفظ بنسخ من بريدك على جهازك."
+      "h": "b23212dfb72f",
+      "t": "Thunderbird تطبيق بريد مجاني لسطح المكتب من Mozilla يتصل بحساباتك الحالية ويحتفظ بنسخ من بريدك على جهازك. في المقطع، كلمة Order موجودة أصلاً في Quick Filter مع تحديد 24 رسالة مختلقة، وTag 1 Important يحول الصفوف المحددة إلى اللون الأحمر يدويًا. ثم يمسح Remove All Tags كل وسم من التحديد - إنه يساعد على الفرز، وليس قاعدة تلقائية."
     },
     "alt:gmail:app:thunderbird.slides[0].alt": {
       "h": "1e0045b3a19c",
@@ -495,6 +495,14 @@
     "cmp:gmail:speed[Thunderbird]": {
       "h": "f6add060af12",
       "t": "حصل Thunderbird على درجة السرعة الخاصة به في اختبارنا مع MailCraft. لم يكن Gmail مشاركاً في ذلك الاختبار. قمنا بقياس MailCraft و Thunderbird على Linux، مقابل بعضهما فقط، مع 100,000 رسالة وهمية في مجلد محلي. قمنا بقياس تطبيق سطح المكتب الخاص بـ MailCraft، وليس نسخة الويب التي يثبتها Get. كان بحث Thunderbird هو المرشح السريع Quick Filter الخاص به. وبالعد فقط حتى ظهور النتائج لأول مرة، سيحصل Thunderbird على D."
+    },
+    "alt:gmail:app:thunderbird.rev.clip.alt": {
+      "h": "95b97ee8b730",
+      "t": "Thunderbird مع مجلد Orders مختلق. كلمة Order موجودة أصلاً في Quick Filter وتم تحديد 24 رسالة. يحول Tag 1 Important الصفوف المحددة إلى اللون الأحمر، ثم يمسح Remove All Tags كل وسم من التحديد ويعيد الصفوف الزرقاء."
+    },
+    "alt:gmail:cred[1].text": {
+      "h": "661dff04b06f",
+      "t": "مقطع Thunderbird: تسجيلنا لمجلد Orders مختلق - لا توجد رسائل حقيقية."
     }
   }
 }

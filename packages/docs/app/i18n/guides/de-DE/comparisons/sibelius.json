@@ -89,8 +89,8 @@
       "t": "Ein Nutzer, der seine Wahl von Sibelius bereut"
     },
     "alt:sibelius:app:musescore.intro": {
-      "h": "56c2e191a333",
-      "t": "MuseScore Studio ist eine kostenlose Open-Source-App zum Schreiben von Noten. **Es gibt keine Beschränkung auf acht Notensysteme**, sodass eine Schulband und ein Symphonieorchester dieselben Werkzeuge nutzen können."
+      "h": "15072442b5a6",
+      "t": "MuseScore Studio ist eine kostenlose Open-Source-App zum Schreiben von Noten. **Es gibt keine Begrenzung auf acht Notensysteme**, sodass eine Schulband und ein Sinfonieorchester dieselben Werkzeuge erhalten. Im Clip folgt die blaue Linie den ersten Takten einer Klavieretüde und kehrt dann zum Anfang zurück."
     },
     "alt:sibelius:app:musescore.slides[0].alt": {
       "h": "c6f892327bd5",
@@ -639,6 +639,10 @@
     "cmp:sibelius:fb[1].q[1].source": {
       "h": "a19bd6d1c9ee",
       "t": "Hacker News, 2022"
+    },
+    "alt:sibelius:app:musescore.rev.clip.alt": {
+      "h": "4b482646aba2",
+      "t": "Eine Klavierpartitur mit dem Namen Harbor Prelude Study in MuseScore Studio. Eine blaue Linie bewegt sich durch die ersten Takte während der Wiedergabe und die Wiedergabe kehrt dann zum Anfang zurück."
     }
   }
 }

@@ -1,4 +1,5 @@
 import { linuxCadPerformance } from "../autocad-performance";
+import { qcadMove } from "../clips";
 import type { AppGuide } from "../types";
 import { creditParts, works } from "../works";
 
@@ -99,7 +100,7 @@ export const qcad: AppGuide = {
       kind: "images",
       id: "keyboard-drafting",
       heading: "Can I draw precisely from the keyboard?",
-      body: "**Type coordinates, lengths and angles to position each corner.** Wait for the intersection marker before adding a dimension or you can measure the wrong points.",
+      body: "**Type coordinates, lengths and angles to position each corner.** Wait for the intersection marker before adding a dimension or you can measure the wrong points. Move 14 selected elements by typing @120,0, 120 units right and zero up or down, confirm the move, then Undo from the toolbar returns them.",
       images: [
         {
           label: "QCAD, coordinate entry",
@@ -108,6 +109,7 @@ export const qcad: AppGuide = {
         },
       ],
       credit: [...creditParts([works.qcadIcons])],
+      clip: qcadMove,
     },
     {
       kind: "images",

@@ -161,8 +161,8 @@
       "t": "Kann Helio mir helfen, in einer Tonleiter zu schreiben, die ich nicht kenne?"
     },
     "rev:helio:story:scales.body": {
-      "h": "65f440d2aefe",
-      "t": "**Ja. Helio hebt die Zeilen hervor, die zu Ihrer Tonleiter gehören**, damit Sie leichter erkennen, wenn eine Note nicht passt.\n\nEine Melodie kann zwischendurch die Tonleiter wechseln. Dann ändern sich auch die helleren Zeilen. Der Custom scale-Mod fügt Studio Blues hinzu, eine Tonleiter, die Sie selbst bearbeiten können.\n\nHören Sie sich die Passage nach dem Ändern der Tonleiter noch einmal an, denn einige Noten können sich verschieben."
+      "h": "00b0c4965da2",
+      "t": "**Ja. Helio hebt die Zeilen hervor, die zu Ihrer Tonleiter gehören**, damit Sie leichter erkennen, wenn eine Note nicht passt.\n\nEine Melodie kann zwischendurch die Tonleiter wechseln. Dann ändern sich auch die helleren Zeilen. Der Custom scale-Mod fügt Studio Blues hinzu, eine Tonleiter, die Sie selbst bearbeiten können. Im Clip wechselt Morning Tune von C Ionian zu C Phrygian, wenn C Phrygian gewählt und Apply gedrückt wird, sodass ein anderer Satz von Zeilen aufleuchtet. Mit Undo kommt C Ionian dann zurück. Diese eingebaute Änderung ist getrennt von Studio Blues, der weiterhin daneben steht.\n\nHören Sie sich die Passage nach dem Ändern der Tonleiter noch einmal an, denn einige Noten können sich verschieben."
     },
     "rev:helio:story:scales.img[0].alt": {
       "h": "05c970186158",
@@ -463,6 +463,14 @@
     "hl:helio[3].source": {
       "h": "816df8a68d4a",
       "t": "GitHub, 2025"
+    },
+    "rev:helio:cred[1].text": {
+      "h": "0022098b395c",
+      "t": "Originale Bildschirmaufnahme von Helio 3.18 unter Ubuntu 24.04 mit einem erfundenen dreispurigen MIDI-Projekt namens Morning Tune."
+    },
+    "rev:helio:story:scales.clip.alt": {
+      "h": "f27ea9599673",
+      "t": "In Morning Tune ändern sich durch die Wahl von C Phrygian die hervorgehobenen Zeilen in der Piano-Rolle von Helio. Apply schließt den Dialog und Undo stellt C Ionian wieder her."
     }
   }
 }

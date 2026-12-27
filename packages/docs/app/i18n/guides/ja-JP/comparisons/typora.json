@@ -201,8 +201,8 @@
       "t": "MarkText のガイド"
     },
     "alt:typora:app:zettlr.intro": {
-      "h": "eae52b75405a",
-      "t": "Zettlrは、**資料、脚注、締め切りを扱いながら執筆する**ための無料Markdownエディターです。"
+      "h": "acc3d761485a",
+      "t": "Zettlr は、**資料、脚注、締切を管理しながら執筆する**ための無料の Markdown エディタです。すべてのファイルを横断検索すると各チャプター内のすべての一致箇所が一覧表示され、結果を選ぶとそのチャプターが一致箇所の位置で開きます。"
     },
     "alt:typora:app:zettlr.slides[0].alt": {
       "h": "e180f52445a1",
@@ -671,6 +671,10 @@
     "cmp:typora:speed[marktext:MarkText]": {
       "h": "e614adea2cf2",
       "t": "LinuxでMarkTextとZettlrを比較し、それぞれ3ラウンド計測しました。Typoraはこのテストには含まれていませんでした。"
+    },
+    "alt:typora:app:zettlr.rev.clip.alt": {
+      "h": "82f38e67c792",
+      "t": "Zettlr が架空の Mountain Lakes ノートを「mountain」で検索している様子。結果にはすべてのチャプターにわたる一致箇所が一覧表示され、1 件を選ぶとそのチャプターが一致箇所で開きます。"
     }
   }
 }

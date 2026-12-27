@@ -21,8 +21,8 @@
       "t": "Wie vertraut ist LibreCAD nach AutoCAD?"
     },
     "rev:librecad:body": {
-      "h": "9358543af2b6",
-      "t": "**Ebenen und Fangfunktionen sind vertraut, aber die Tastenkürzel ändern sich.** Sie können weiterhin einen Punkt relativ zum letzten eingeben, indem Sie @ verwenden."
+      "h": "974e29901491",
+      "t": "**Ebenen und Fangpunkte kommen Ihnen bekannt vor, aber die Tastenkürzel ändern sich.** Sie können weiterhin einen Punkt relativ zum letzten Punkt mit @ eingeben. Um ein Detail zu prüfen, rahmt Window Zoom die 2,410 mm lange Kücheninsel ein, und Auto Zoom kehrt zum vollständigen Plan zurück."
     },
     "rev:librecad:result": {
       "h": "c8f093dcec19",
@@ -575,6 +575,14 @@
     "orig:autocad:st:librecad-stretch-dimensions.img[1].alt": {
       "h": "bdcb1f29f260",
       "t": "Der Abschnitt in LibreCAD zeigt jetzt 47. Die Schultern verlaufen schräg, wo die Stufe zuvor rechtwinklig war"
+    },
+    "rev:librecad:slides[2].alt": {
+      "h": "308c89b95d4c",
+      "t": "LibreCAD-Grundriss eines erfundenen Studios. Window Zoom rahmt die Kücheninsel ein und zeigt ihre 2410-Bemaßung, dann kehrt Auto Zoom zum vollständigen Plan zurück."
+    },
+    "rev:librecad:slides[2].clip.alt": {
+      "h": "308c89b95d4c",
+      "t": "LibreCAD-Grundriss eines erfundenen Studios. Window Zoom rahmt die Kücheninsel ein und zeigt ihre 2410-Bemaßung, dann kehrt Auto Zoom zum vollständigen Plan zurück."
     }
   }
 }

@@ -201,8 +201,8 @@
       "t": "MarkTexts Guide"
     },
     "alt:typora:app:zettlr.intro": {
-      "h": "eae52b75405a",
-      "t": "Zettlr ist ein kostenloser Markdown-Editor zum **Schreiben mit Quellen, Fußnoten und Abgabeterminen**."
+      "h": "acc3d761485a",
+      "t": "Zettlr ist ein kostenloser Markdown-Editor zum **Schreiben mit Quellen, Fußnoten und Fristen**. Die Suche über alle Dateien listet jeden Treffer in Ihren Kapiteln auf, und wenn Sie ein Ergebnis auswählen, öffnet sich das betreffende Kapitel an der Trefferstelle."
     },
     "alt:typora:app:zettlr.slides[0].alt": {
       "h": "e180f52445a1",
@@ -671,6 +671,10 @@
     "cmp:typora:speed[marktext:MarkText]": {
       "h": "e614adea2cf2",
       "t": "Wir haben MarkText gegen Zettlr unter Linux gestoppt, jeweils drei Runden. Typora war in diesem Test nicht enthalten."
+    },
+    "alt:typora:app:zettlr.rev.clip.alt": {
+      "h": "82f38e67c792",
+      "t": "Zettlr durchsucht erfundene Mountain-Lakes-Notizen nach mountain. Die Ergebnisliste zeigt Treffer in allen Kapiteln, und wenn Sie einen auswählen, öffnet sich das betreffende Kapitel an der Trefferstelle."
     }
   }
 }

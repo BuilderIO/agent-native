@@ -161,8 +161,8 @@
       "t": "잘 모르는 음계로 곡을 쓰는 데 Helio가 도움이 되나요?"
     },
     "rev:helio:story:scales.body": {
-      "h": "65f440d2aefe",
-      "t": "**네. Helio에서는 음계에 속하는 행이 밝게 표시되어**, 음계에 맞지 않는 음표를 더 쉽게 찾을 수 있습니다.\n\n곡 중간에 음계가 바뀌면 밝게 표시되는 행도 함께 바뀝니다. Custom scale 모드를 사용하면 직접 편집할 수 있는 음계인 Studio Blues가 추가됩니다.\n\n음계를 바꾼 뒤에는 해당 구간을 다시 들어 보세요. 일부 음표가 이동할 수 있습니다."
+      "h": "00b0c4965da2",
+      "t": "**네. Helio에서는 음계에 속하는 행이 밝게 표시되어**, 음계에 맞지 않는 음표를 더 쉽게 찾을 수 있습니다.\n\n곡 중간에 음계가 바뀌면 밝게 표시되는 행도 함께 바뀝니다. Custom scale 모드를 사용하면 직접 편집할 수 있는 음계인 Studio Blues가 추가됩니다. 클립에서는 C Phrygian을 선택하고 Apply를 누르면 Morning Tune이 C Ionian에서 C Phrygian으로 바뀌어 다른 행 집합이 밝게 표시됩니다. 그런 다음 Undo를 하면 C Ionian으로 돌아옵니다. 이 내장 변경 사항은 옆에 그대로 남아 있는 Studio Blues와는 별개입니다.\n\n음계를 바꾼 뒤에는 해당 구간을 다시 들어 보세요. 일부 음표가 이동할 수 있습니다."
     },
     "rev:helio:story:scales.img[0].alt": {
       "h": "05c970186158",
@@ -463,6 +463,14 @@
     "hl:helio[3].source": {
       "h": "816df8a68d4a",
       "t": "GitHub, 2025"
+    },
+    "rev:helio:cred[1].text": {
+      "h": "0022098b395c",
+      "t": "Ubuntu 24.04에서 Helio 3.18을 실행해 만든 원본 화면 녹화본으로, 가상의 3트랙 MIDI 프로젝트 Morning Tune이 포함되어 있습니다."
+    },
+    "rev:helio:story:scales.clip.alt": {
+      "h": "f27ea9599673",
+      "t": "Morning Tune에서는 C Phrygian을 선택하면 Helio 피아노 롤에서 강조 표시되는 행이 바뀝니다. Apply를 누르면 대화 상자가 닫히고, Undo를 누르면 C Ionian으로 복원됩니다."
     }
   }
 }

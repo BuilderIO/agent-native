@@ -161,8 +161,8 @@
       "t": "Helio peut-il m’aider à écrire dans une gamme que je ne connais pas ?"
     },
     "rev:helio:story:scales.body": {
-      "h": "65f440d2aefe",
-      "t": "**Oui. Helio met en évidence les lignes correspondant à votre gamme**, ce qui vous aide à repérer les notes qui ne s’y accordent pas.\n\nUne mélodie peut changer de gamme en cours de route, et les lignes plus claires s’adaptent. Le mod Custom scale ajoute Studio Blues, une gamme que vous pouvez modifier vous-même.\n\nRéécoutez le passage après avoir changé sa gamme, car certaines notes peuvent se déplacer."
+      "h": "00b0c4965da2",
+      "t": "**Oui. Helio met en évidence les lignes correspondant à votre gamme**, ce qui vous aide à repérer les notes qui ne s’y accordent pas.\n\nUne mélodie peut changer de gamme en cours de route, et les lignes plus claires s’adaptent. Le mod Custom scale ajoute Studio Blues, une gamme que vous pouvez modifier vous-même. Dans le clip, Morning Tune passe de C Ionian à C Phrygian lorsque C Phrygian est choisi et que Apply est enfoncé, de sorte qu’un autre groupe de lignes s’allume. Undo ramène ensuite C Ionian. Ce changement intégré est distinct du Studio Blues qui se trouve toujours à côté.\n\nRéécoutez le passage après avoir changé sa gamme, car certaines notes peuvent se déplacer."
     },
     "rev:helio:story:scales.img[0].alt": {
       "h": "05c970186158",
@@ -463,6 +463,14 @@
     "hl:helio[3].source": {
       "h": "816df8a68d4a",
       "t": "GitHub, 2025"
+    },
+    "rev:helio:cred[1].text": {
+      "h": "0022098b395c",
+      "t": "Enregistrement d’écran original de Helio 3.18 sous Ubuntu 24.04 avec un projet MIDI inventé à trois pistes, Morning Tune."
+    },
+    "rev:helio:story:scales.clip.alt": {
+      "h": "f27ea9599673",
+      "t": "Dans Morning Tune, le choix de C Phrygian modifie les lignes mises en évidence dans le piano roll de Helio. Apply ferme la boîte de dialogue et Undo restaure C Ionian."
     }
   }
 }

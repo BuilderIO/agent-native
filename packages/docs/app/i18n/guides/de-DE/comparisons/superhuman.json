@@ -81,8 +81,8 @@
       "t": "Die Website von Superhuman"
     },
     "alt:superhuman:app:thunderbird.intro": {
-      "h": "961811936345",
-      "t": "Thunderbird ist eine kostenlose Desktop-Mail-App von Mozilla, die **mit Gmail und Microsoft 365 funktioniert und Kopien offline speichert**."
+      "h": "12ef13b151f9",
+      "t": "Thunderbird ist eine kostenlose Desktop-Mail-App von Mozilla, die **mit Gmail und Microsoft 365 funktioniert und Kopien offline behält**. Im Clip steht Order bereits im Quick Filter, 24 erfundene Nachrichten sind ausgewählt, und Tag 1 Important färbt die ausgewählten Zeilen manuell rot. Remove All Tags entfernt dann alle Tags aus der Auswahl - eine Hilfe beim Sortieren, keine automatische Regel."
     },
     "alt:superhuman:app:thunderbird.slides[0].alt": {
       "h": "1e0045b3a19c",
@@ -563,6 +563,14 @@
     "cmp:superhuman:speed[Thunderbird]": {
       "h": "a5953d12c308",
       "t": "Thunderbird erhielt seine Geschwindigkeitsnote in unserem Test mit MailCraft. Superhuman war in diesem Test nicht dabei. Wir haben MailCraft und Thunderbird unter Linux gemessen, nur gegeneinander, mit 100.000 fiktiven Nachrichten in einem lokalen Ordner. Wir haben die Desktop-App von MailCraft gemessen, nicht die Webedition, die Get installiert. Die Suche von Thunderbird war sein Quick Filter. Wenn nur bis zum ersten Erscheinen der Ergebnisse gezählt würde, würde Thunderbird weiterhin ein D erhalten."
+    },
+    "alt:superhuman:app:thunderbird.rev.clip.alt": {
+      "h": "95b97ee8b730",
+      "t": "Thunderbird mit einem erfundenen Orders-Ordner. Order steht bereits im Quick Filter und 24 Nachrichten sind ausgewählt. Tag 1 Important färbt die ausgewählten Zeilen rot, dann entfernt Remove All Tags alle Tags aus der Auswahl und stellt die blauen Zeilen wieder her."
+    },
+    "alt:superhuman:cred[1].text": {
+      "h": "661dff04b06f",
+      "t": "Thunderbird-Clip: unsere Aufnahme eines erfundenen Orders-Ordners - keine echten Nachrichten."
     }
   }
 }

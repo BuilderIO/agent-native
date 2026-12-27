@@ -161,8 +161,8 @@
       "t": "Helio 能幫我用不熟悉的音階寫曲子嗎？"
     },
     "rev:helio:story:scales.body": {
-      "h": "65f440d2aefe",
-      "t": "**可以。Helio 會標亮音階中的音符列，**讓您更容易看出不符合音階的音符。\n\n曲子可以在中途改變音階，標亮的音符列也會跟著改變。Custom scale 模組會新增 Studio Blues，這個音階可以自行編輯。\n\n更改音階後，請再聽一次這段樂句，因為有些音符可能會移動。"
+      "h": "00b0c4965da2",
+      "t": "**可以。Helio 會標亮音階中的音符列，**讓您更容易看出不符合音階的音符。\n\n曲子可以在中途改變音階，標亮的音符列也會跟著改變。Custom scale 模組會新增 Studio Blues，這個音階可以自行編輯。在影片片段中，選擇 C Phrygian 並按下 Apply 時，Morning Tune 會從 C Ionian 變為 C Phrygian，因此另一組音符列會被點亮。接著 Undo 會恢復 C Ionian。這個內建更改與仍在其旁邊的 Studio Blues 是分開的。\n\n更改音階後，請再聽一次這段樂句，因為有些音符可能會移動。"
     },
     "rev:helio:story:scales.img[0].alt": {
       "h": "05c970186158",
@@ -463,6 +463,14 @@
     "hl:helio[3].source": {
       "h": "816df8a68d4a",
       "t": "GitHub, 2025"
+    },
+    "rev:helio:cred[1].text": {
+      "h": "0022098b395c",
+      "t": "在 Ubuntu 24.04 上錄製的 Helio 3.18 原始螢幕錄影，包含一個虛構的三軌 MIDI 專案 Morning Tune。"
+    },
+    "rev:helio:story:scales.clip.alt": {
+      "h": "f27ea9599673",
+      "t": "在 Morning Tune 中，選擇 C Phrygian 會改變 Helio 鋼琴捲軸編輯器中標亮的列。Apply 會關閉對話方塊，Undo 則會恢復 C Ionian。"
     }
   }
 }

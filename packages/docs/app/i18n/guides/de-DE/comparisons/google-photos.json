@@ -253,8 +253,8 @@
       "t": "Ente Photos zu Google-Takeout-Metadaten"
     },
     "alt:google-photos:app:immich.intro": {
-      "h": "d60ed0ab77f1",
-      "t": "Die vollständige Version von immich.app bietet **Smartphone-Sicherung, Gesichtssuche und geteilte Alben auf Ihrem eigenen Server**. Die Agent-Native-Version läuft auf einem einzelnen Linux-Computer mit Intel- oder AMD-Prozessor und Docker. Gesichtsgruppen, eine Karte und die Suche nach Beschreibung sind nicht enthalten."
+      "h": "87104ae1922e",
+      "t": "Die Vollversion von immich.app bietet **Handy-Backup, Gesichtssuche und gemeinsame Alben auf Ihrem eigenen Server**. Die Agent-Native-Edition läuft auf einem Intel- oder AMD-Linux-Computer mit Docker und hat keine Gesichtsgruppen, keine Karte und keine Suche nach Beschreibung. Ein Foto manuell zu finden bedeutet stöbern: Album Landscapes öffnen, ein Foto öffnen, durch das Album blättern und dann zum Raster zurückkehren."
     },
     "alt:google-photos:app:immich.slides[0].alt": {
       "h": "1a77d108cf62",
@@ -787,6 +787,10 @@
     "cmp:google-photos:trial.gn[Ente Photos]": {
       "h": "f668a8c46b35",
       "t": "Wir haben selbst gehostete Web-Apps auf einem Linux-Computer zeitlich gemessen. Die erste Anmeldung in einem neuen Browser umfasst das Warten auf scharfe Vorschauen. Ente verschlüsselt und entschlüsselt Fotos außerdem im Browser."
+    },
+    "alt:google-photos:app:immich.rev.clip.alt": {
+      "h": "eff54c48bc1d",
+      "t": "Das Landscapes-Album von Immich mit 13 Fotos in einem Raster. Das erste Foto, weiße Häuser über einer grünen Küste, öffnet sich im Vollbildmodus und geht dann zu einem düsteren Tal und einer nebligen Heide weiter, bevor es zum Raster zurückkehrt."
     }
   }
 }
