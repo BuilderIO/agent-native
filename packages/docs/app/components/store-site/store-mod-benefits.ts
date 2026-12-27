@@ -74,7 +74,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "excalidraw-highlight-words": {
     intro:
-      "**Highlight “Friday at noon”** in yellow and keep the whole sentence in one text box.",
+      "**Highlight “Friday”** in yellow and keep the whole sentence in one text box.",
     points: [
       "The mark follows the words as you edit the sentence.",
       "Resizing the box keeps the highlight on the same words even when the line breaks move.",
@@ -204,13 +204,13 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "pdfcraft-compare-ocr": {
     intro:
-      "**Fix searchable text** that doesn’t match a scanned page without changing the picture of the page.",
+      "**Correct the searchable text** in a scanned PDF while keeping the page image intact.",
     points: [
-      "Compare the PDF’s text with a fresh local OCR reading. A packing slip might show B104 where the text says BI04.",
+      "PdfCraft reads the scan again on your computer and flags differences. For example, the scan might say “soon” where the searchable text says “now”.",
       "Zoom in on a mismatch and choose which corrections to apply. You can undo the batch in one step.",
     ],
     howTo:
-      "Open OCR Verify, review the differences and select only the replacements you want.",
+      "In Scan & OCR, choose Correct recognized text. Turn on Compare embedded text and click Run OCR.",
   },
   "pdfcraft-find-duplicates": {
     intro:
@@ -244,10 +244,10 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "pdfcraft-find-blanks": {
     intro:
-      "**Find blank backs** in a double-sided scan without deleting anything automatically.",
+      "**Spot blank pages** in a double-sided scan before you share the PDF.",
     points: [
-      "PdfCraft checks the pages locally and selects likely blanks for review.",
-      "Check the thumbnails for faint initials or pencil marks before deleting pages.",
+      "PdfCraft checks pages on your computer and selects likely blanks. It deletes nothing until you confirm.",
+      "Look for faint initials or pencil marks before deleting. Undo restores the whole group.",
     ],
     howTo:
       "Choose Edit → Pages → Find blank pages. Command-click a thumbnail on Mac or Ctrl-click it on Windows to keep that page.",
@@ -256,11 +256,11 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "Ask a question beside the clause it concerns and **keep the answer in the comment thread**.",
     points: [
-      "Highlight a renewal clause and ask when the notice period starts.",
-      "Posting a tagged comment sends its text, a short page excerpt and, for a reply, the parent comment to the assistant.",
+      "Highlight a renewal clause and ask when the notice period starts. Anyone you share the saved PDF with can read the conversation.",
+      "Posting or saving a tagged comment sends it to the assistant with a short page excerpt if available. Replies also include the parent comment.",
     ],
     howTo:
-      "Type @ in the Comments panel and choose a connected assistant. Check the text before posting.",
+      "Type @ in the Comments panel and choose a connected assistant. If the page has no readable text, quote the relevant passage in your comment.",
   },
   "pdfcraft-interleave-scans": {
     intro:

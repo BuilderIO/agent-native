@@ -58,7 +58,7 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
       "Insert equation turns LaTeX you type into a sharp equation on your board, one you can reopen and edit later.",
     heading: "Turn it into the variance formula", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "Right-click the formula and choose Edit equation. Replace the text with \\sigma^2 = \\frac{1}{N}\\sum_{i=1}^{N}(x_i - \\mu)^2 and click Apply. If you see “Check the LaTeX and try again.”, look for a missing brace or a stray dollar sign. Undo brings back the previous formula.",
+      "Replace the text with \\sigma^2 = \\frac{1}{N}\\sum_{i=1}^{N}(x_i - \\mu)^2 and click Apply. If you see “Check the LaTeX and try again.”, look for a missing brace or a stray dollar sign. Undo brings back the previous formula.",
     language: "latex",
     sample: "\\sigma = \\sqrt{\\frac{1}{N}\\sum_{i=1}^{N}(x_i - \\mu)^2}",
     sampleInSteps: true,
@@ -68,7 +68,7 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
       "The grid is made of editable shapes and labels. You can move it as a group, ungroup it to rearrange cells, or keep editing it after removing the mod.",
     heading: "Try it with a release plan", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "Paste the table beside your roadmap. If Mobile search slips to May 12, edit the date directly on the canvas. If you don’t see Table when you paste, use a rectangular range with at most 1,000 cells.",
+      "Paste the table beside your roadmap. If you don’t see Table when you paste, use a rectangular range with at most 1,000 cells.",
     sample:
       "Workstream\tOwner\tMilestone\tStatus\nOnboarding\tMina\tMay 06\tIn review\nMobile search\tLeon\tMay 09\tIn progress\nReporting\tAri\tMay 14\tReady\nHelp center\tNoor\tMay 21\tPlanned",
   },
@@ -333,13 +333,6 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
     heading: "Why is the avatar still so large?", // i18n-ignore: English exercise, gated by modExample.
     example:
       "Recipes leave the picture’s dimensions alone, so a wide photo stays just as wide with Avatar. Turn on Resize and enter a width of 400, then choose Avatar. Your resize settings stay in place when you switch recipes. For a flat logo, try Tiny PNG, which reduces the image to 256 colors.",
-  },
-  "hyperframes-linked-narration": {
-    intro:
-      "Replace a spoken line and its caption together, with one Undo for both.",
-    heading: "Fit a correction between two cues", // i18n-ignore: English exercise, gated by modExample.
-    example:
-      "Suppose a line starts at 00:12 and the next one starts at 00:15. A four-second take would overlap the next cue by a second. Trim the lead-in or record a shorter line, then listen across the transition to catch a clipped final word.",
   },
   "openslide-print-handouts": {
     intro:
