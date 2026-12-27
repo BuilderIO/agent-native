@@ -902,6 +902,21 @@
         "label": "G2",
         "counts": [0, 10, 0],
         "href": "https://www.g2.com/products/chartdb/reviews"
+      },
+      {
+        "label": "Hacker News",
+        "counts": [0, 1, 0],
+        "href": "https://news.ycombinator.com/"
+      },
+      {
+        "label": "Lemmy",
+        "counts": [0, 1, 0],
+        "href": "https://lemmy.world/"
+      },
+      {
+        "label": "Mastodon",
+        "counts": [0, 0, 1],
+        "href": "https://mastodon.social/"
       }
     ]
   },
@@ -1538,13 +1553,14 @@
     "sources": [
       {
         "label": "OS X Daily",
-        "counts": [2, 1, 0],
+        "counts": [2, 1, 2],
         "href": "https://osxdaily.com/2026/09/21/check-out-compositor-for-mac-a-free-lightweight-photoshop-alternative/"
       }
     ],
     "bugReports": {
       "GitHub": 28
-    }
+    },
+    "note": "macLaunch"
   },
   "Concat": {
     "finalCheck": true,
@@ -1888,8 +1904,23 @@
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [11, 4, 3],
+        "counts": [14, 4, 4],
         "href": "https://news.ycombinator.com/"
+      },
+      {
+        "label": "Lemmy",
+        "counts": [6, 0, 0],
+        "href": "https://lemmy.world/"
+      },
+      {
+        "label": "Mastodon",
+        "counts": [2, 0, 1],
+        "href": "https://mastodon.social/"
+      },
+      {
+        "label": "AlternativeTo",
+        "counts": [5, 0, 0],
+        "href": "https://alternativeto.net/software/ente/about/"
       }
     ]
   },
@@ -2093,6 +2124,21 @@
         "label": "Linux app store reviews",
         "counts": [31, 10, 6],
         "href": "https://odrs.gnome.org/1.0/reviews/api/app/org.mozilla.firefox"
+      },
+      {
+        "label": "Lemmy",
+        "counts": [6, 2, 2],
+        "href": "https://lemmy.world/"
+      },
+      {
+        "label": "Hacker News",
+        "counts": [2, 2, 6],
+        "href": "https://news.ycombinator.com/"
+      },
+      {
+        "label": "AlternativeTo",
+        "counts": [5, 1, 1],
+        "href": "https://alternativeto.net/software/firefox/about/"
       }
     ]
   },
@@ -2193,8 +2239,24 @@
         "label": "Apple App Store (iPhone and iPad)",
         "counts": [46, 6, 0],
         "href": "https://apps.apple.com/us/app/id6477489729?see-all=reviews"
+      },
+      {
+        "label": "AlternativeTo",
+        "counts": [4, 1, 2],
+        "href": "https://alternativeto.net/software/google-bard/about/"
+      },
+      {
+        "label": "Hacker News",
+        "counts": [4, 7, 12],
+        "href": "https://news.ycombinator.com/"
+      },
+      {
+        "label": "Trustpilot",
+        "counts": [1, 1, 16],
+        "href": "https://www.trustpilot.com/"
       }
-    ]
+    ],
+    "note": "newerOnComputer"
   },
   "GenOffice Docs": {
     "finalCheck": true,
@@ -2294,6 +2356,16 @@
         "label": "Linux app store reviews",
         "counts": [13, 16, 13],
         "href": "https://odrs.gnome.org/1.0/reviews/api/app/org.gimp.GIMP"
+      },
+      {
+        "label": "Hacker News",
+        "counts": [4, 0, 4],
+        "href": "https://news.ycombinator.com/"
+      },
+      {
+        "label": "Lemmy",
+        "counts": [4, 0, 5],
+        "href": "https://lemmy.world/"
       }
     ]
   },
@@ -2585,8 +2657,29 @@
         "label": "Apple App Store (iPhone and iPad)",
         "counts": [29, 4, 19],
         "href": "https://apps.apple.com/us/app/id507874739?see-all=reviews"
+      },
+      {
+        "label": "AlternativeTo",
+        "counts": [3, 1, 3],
+        "href": "https://alternativeto.net/software/google-drive/about/"
+      },
+      {
+        "label": "Bluesky",
+        "counts": [0, 0, 1],
+        "href": "https://bsky.app/"
+      },
+      {
+        "label": "Hacker News",
+        "counts": [5, 0, 10],
+        "href": "https://news.ycombinator.com/"
+      },
+      {
+        "label": "Lemmy",
+        "counts": [1, 0, 0],
+        "href": "https://lemmy.world/"
       }
-    ]
+    ],
+    "note": "newerOnComputer"
   },
   "Google Photos": {
     "finalCheck": true,
@@ -2700,8 +2793,34 @@
         "label": "Apple App Store (iPhone and iPad)",
         "counts": [18, 13, 21],
         "href": "https://apps.apple.com/us/app/id879478102?see-all=reviews"
+      },
+      {
+        "label": "Bluesky",
+        "counts": [0, 0, 3],
+        "href": "https://bsky.app/"
+      },
+      {
+        "label": "Hacker News",
+        "counts": [6, 1, 14],
+        "href": "https://news.ycombinator.com/"
+      },
+      {
+        "label": "Lemmy",
+        "counts": [2, 0, 2],
+        "href": "https://lemmy.world/"
+      },
+      {
+        "label": "Mastodon",
+        "counts": [0, 1, 0],
+        "href": "https://mastodon.social/"
+      },
+      {
+        "label": "Trustpilot",
+        "counts": [1, 0, 3],
+        "href": "https://www.trustpilot.com/review/slides.google.com"
       }
-    ]
+    ],
+    "note": "newerOnComputer"
   },
   "Graphviz Online": {
     "finalCheck": true,
@@ -2912,6 +3031,16 @@
         "label": "Linux app store reviews",
         "counts": [14, 28, 4],
         "href": "https://odrs.gnome.org/1.0/reviews/api/app/org.inkscape.Inkscape"
+      },
+      {
+        "label": "Hacker News",
+        "counts": [2, 0, 5],
+        "href": "https://news.ycombinator.com/"
+      },
+      {
+        "label": "Lemmy",
+        "counts": [5, 2, 3],
+        "href": "https://lemmy.world/"
       }
     ]
   },
@@ -2922,6 +3051,16 @@
         "label": "Hacker News",
         "counts": [5, 4, 3],
         "href": "https://news.ycombinator.com/"
+      },
+      {
+        "label": "Lemmy",
+        "counts": [2, 0, 1],
+        "href": "https://lemmy.world/"
+      },
+      {
+        "label": "AlternativeTo",
+        "counts": [0, 1, 0],
+        "href": "https://alternativeto.net/software/invokeai/about/"
       }
     ]
   },
@@ -3251,8 +3390,18 @@
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [8, 4, 1],
+        "counts": [9, 5, 2],
         "href": "https://news.ycombinator.com/"
+      },
+      {
+        "label": "Lemmy",
+        "counts": [4, 0, 1],
+        "href": "https://lemmy.world/"
+      },
+      {
+        "label": "Mastodon",
+        "counts": [2, 0, 0],
+        "href": "https://mastodon.social/"
       }
     ]
   },
@@ -4978,6 +5127,21 @@
         "counts": [3, 13, 0],
         "href": "https://www.capterra.com/p/230120/Scribus/reviews/",
         "reviewYears": "2021 to 2024"
+      },
+      {
+        "label": "Hacker News",
+        "counts": [3, 1, 5],
+        "href": "https://news.ycombinator.com/"
+      },
+      {
+        "label": "Lemmy",
+        "counts": [0, 4, 4],
+        "href": "https://lemmy.world/"
+      },
+      {
+        "label": "AlternativeTo",
+        "counts": [2, 0, 1],
+        "href": "https://alternativeto.net/software/scribus/about/"
       }
     ]
   },
@@ -5603,8 +5767,23 @@
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [16, 4, 5],
+        "counts": [17, 4, 5],
         "href": "https://news.ycombinator.com/"
+      },
+      {
+        "label": "Lemmy",
+        "counts": [1, 0, 0],
+        "href": "https://lemmy.world/"
+      },
+      {
+        "label": "Mastodon",
+        "counts": [0, 0, 1],
+        "href": "https://mastodon.social/"
+      },
+      {
+        "label": "AlternativeTo",
+        "counts": [2, 1, 0],
+        "href": "https://alternativeto.net/software/umami/about/"
       }
     ]
   },
@@ -6179,8 +6358,18 @@
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [3, 4, 3],
+        "counts": [6, 4, 5],
         "href": "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/draw-io.md"
+      },
+      {
+        "label": "Lemmy",
+        "counts": [5, 1, 2],
+        "href": "https://lemmy.world/"
+      },
+      {
+        "label": "Mastodon",
+        "counts": [2, 0, 0],
+        "href": "https://mastodon.social/"
       }
     ]
   },
@@ -6252,7 +6441,7 @@
     "sources": [
       {
         "label": "AlternativeTo",
-        "counts": [0, 1, 0],
+        "counts": [1, 1, 0],
         "href": "https://alternativeto.net/software/mucommander/about/"
       },
       {
@@ -6270,7 +6459,8 @@
         "counts": [1, 0, 0],
         "href": "https://bsky.app/profile/mguhlin.bsky.social/post/3m4i7rex53h2b"
       }
-    ]
+    ],
+    "note": "alternativeToSince2023"
   },
   "openDAW": {
     "finalCheck": true,

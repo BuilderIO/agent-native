@@ -1571,6 +1571,11 @@ const jaJP = {
     twoRecent:
       "最近の利用者の体験談は2件だけで、評価に必要な件数に達しませんでした。",
     mobileReports: "{{total}}件のうち{{mobile}}件はiPhone・iPad版の感想です。",
+    newerOnComputer:
+      "iPhoneとiPadについての報告は以前のものです。新しい報告の多くは、パソコンやウェブでの利用についてです。",
+    macLaunch:
+      "否定的な報告は2件とも、Mac（macOS Sequoia）で起動できなかった人によるものです。",
+    alternativeToSince2023: "AlternativeToの報告は2023年以降のものです。",
     noneFound: "評価のもとになる利用者の感想は見つかりませんでした。",
     designSearch:
       "Agent-Native チーム以外の利用者による最近の体験談は見つかりませんでした。",
