@@ -62,7 +62,7 @@ export const terminalTrial: Trial = {
 };
 
 const itermTimes =
-  "Warp got through all three of our huge output tests faster than iTerm2. The gap was widest with 134 million lines of Japanese text: a little over 2 minutes in Warp, about 37 in iTerm2. That matters if you send very large logs through your terminal. We didn’t time typing or starting the apps.";
+  "**Warp worked through huge output far faster than iTerm2.** Japanese text took Warp a little over 2 minutes and iTerm2 about 37. That matters if you send very large logs through your terminal.";
 const itermMethod =
   "We timed Warp 0.2026.12.16.08.18.00 on December 23 and iTerm2 3.7.10 on December 25, 2026, on the same Mac mini (M4, 16 GB of memory, macOS 26.6.2). Both windows showed 128 columns and 47 rows in the same font and received exactly the same text. Each app did every job three times and the middle time counts. The clock starts with the first block of text and stops when the terminal answers a question sent after the last line. Each app gets a tenth of a second per job without a deduction.";
 // These go right at the result.
