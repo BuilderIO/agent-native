@@ -596,8 +596,6 @@ it("shows separate file grades without changing Overall or file-only rankings", 
     ["claude-code", "OpenCode", 10, 10, false],
     // oracle-change: Codex CLI saved one extra blank line in nine Linux projects and one Mac project.
     ["claude-code", "Codex CLI", 10, 10, false],
-    // oracle-change: ONLYOFFICE has a return-only grade on the Word guide.
-    ["word", "ONLYOFFICE Document Editor", 9, 12, false],
     ["amplitude", "PostHog", 10, 10, true],
     ["chatgpt", "Open WebUI", 10, 10, true],
     ["sibelius", "MuseScore Studio", 8, 12, true],
@@ -642,13 +640,21 @@ it("shows separate file grades without changing Overall or file-only rankings", 
   const parser = fileGrade("amplitude", "PostHog");
   assert(parser);
   expect(fileSample(parser)).toBe("10 of 10 events, parser only");
-  const returned = fileGrade("word", "ONLYOFFICE Document Editor");
-  assert(returned);
-  expect(fileSample(returned)).toBe("9 of 12 documents, return to Word only");
   expect(fileGrade("dbdiagram-io", "drawDB")).toMatchObject({
     passed: 2,
     total: 16,
   });
+});
+
+// oracle-change: Four of the nine successful returns also matched Word in the editor.
+it("grades ONLYOFFICE on both checks for Word and opening alone for Google Docs", () => {
+  const word = fileGrade("word", "ONLYOFFICE Document Editor");
+  const docs = fileGrade("google-docs", "ONLYOFFICE Document Editor");
+  assert(word && docs);
+  expect(fileSample(word)).toBe("4 of 12 files");
+  expect(word.separate).toBeFalsy();
+  expect(word.detail).toContain("9 of 12 edited copies");
+  expect(fileSample(docs)).toBe("4 of 12 files, opening only");
 });
 
 it("gives the same page data the same Overall in the ranking and on the page", () => {

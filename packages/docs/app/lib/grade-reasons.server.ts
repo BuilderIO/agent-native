@@ -697,13 +697,7 @@ export const gradeReasons: Partial<
       },
     },
     "LibreOffice Writer": {},
-    "ONLYOFFICE Document Editor": {
-      Compatibility: {
-        sentence:
-          "ONLYOFFICE asked for Keychain access before showing the first of the 12 Word documents. We stopped without granting access, so we couldn’t check how the layouts looked in the editor.",
-        status: "Not graded",
-      },
-    },
+    "ONLYOFFICE Document Editor": {},
     WordCraft: {},
   },
   "alternatives/google-photos": {
