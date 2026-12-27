@@ -19,7 +19,7 @@ export const openslide: AppGuide = {
   slides: [],
   verdict: {
     intro:
-      "Open Slide is a free presentation editor that lets you build a talk by hand or with a coding agent. **How much can a colleague edit in PowerPoint** when you send the slides over?",
+      "You’ve finished your slides, but a colleague needs to update them before the talk. **How much can they edit in PowerPoint**?",
     good: [
       "**Give your agent several revisions at once.** In the terminal version, pin a note to each part of the deck you want Claude Code or Codex to change.",
       "**You can build slides by hand in Agent-Native.** Add slides, text boxes and shapes yourself.",

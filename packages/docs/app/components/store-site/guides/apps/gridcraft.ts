@@ -13,13 +13,13 @@ export const gridcraft: AppGuide = {
   edition:
     "Reviewed December 2026 · GridCraft 0.20.0 · Compared with Microsoft Excel for Mac",
   intro:
-    "GridCraft is a free spreadsheet editor with familiar Excel controls. If you share a sales report, **the totals and formatting need to survive the trip back to Excel**.",
+    "When a colleague opens your sales report in Excel, **will the totals and formatting still match**?",
   choice: "A free, open-source alternative to Excel",
   reason:
     "GridCraft keeps Excel’s layout and saves Excel files, so there’s little to relearn. It’s a young app that can’t run Excel macros, refresh Power Query or let two people edit at once.",
   verdict: {
     intro:
-      "GridCraft is a free spreadsheet editor with familiar Excel controls. If you share a sales report, **the totals and formatting need to survive the trip back to Excel**.",
+      "When a colleague opens your sales report in Excel, **will the totals and formatting still match**?",
     good: [
       "**You can start working right away.** The tabs, the Name Box and the formula bar are in their Excel places, so most of what you know still applies.",
       "**Summarize sales by region and month.** Our PivotTable on Mac matched Excel’s totals.",
@@ -377,7 +377,7 @@ export const gridcraft: AppGuide = {
   studies: {},
   notes: {
     "print-sheet":
-      "Excel lets you choose the area, orientation and scale. In Chrome, GridCraft printed a selected area in landscape and fit a sheet on one page. In Agent-Native Desktop, pressing Print did nothing.",
+      "Excel lets you choose the area, orientation and scale. In Chrome, GridCraft let us print a selection, use landscape orientation and fit a sheet on one page. In Agent-Native Desktop, pressing Print did nothing.",
     csv: "Both open CSV files in editable columns. GridCraft guesses the separator and text encoding, so check that the columns and characters look right.",
     tables:
       "Both can add a total row. In GridCraft, typing directly below a table didn’t extend it to include the new row.",

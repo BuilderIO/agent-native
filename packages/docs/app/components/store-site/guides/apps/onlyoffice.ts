@@ -18,7 +18,7 @@ export const onlyoffice: AppGuide = {
     "ONLYOFFICE opens and saves Word files offline. To edit the same draft together, connect it to a shared service or your own server.",
   verdict: {
     intro:
-      "ONLYOFFICE is a free office suite that opens Word files offline. When two reviewers mark up a draft, **each comment needs to stay with the right passage**.",
+      "When two reviewers mark up a draft, **each comment needs to stay with the right passage**. What happens when you send the document back to Word?",
     good: [
       "**You can work offline without an account.** Save your draft as a Word file and send it back without converting it.",
       "**See a style before applying it.** The toolbar shows a sample of each style, and the left sidebar keeps headings and comments within reach.",

@@ -22,7 +22,7 @@ export const graphviz: AppGuide = {
     "Type the connections as a list and the layout is drawn for you. Moving a label or routing a line by hand is where the typed list stops helping.",
   verdict: {
     intro:
-      "Give Graphviz Online a list of connections and it draws the network for you. The tricky part is **keeping every route readable** as the lines multiply.",
+      "A map of airline routes can turn into a tangle of lines. The challenge is **following one route across the map** when Graphviz chooses where each city goes.",
     good: [
       "**Try several layouts without retyping a route.** A circle makes each city’s routes easier to trace, while a network groups neighboring cities.",
       "**Your list can come from somewhere else.** If the names are already in a spreadsheet, you add arrows, quotation marks and a line above and below the list. One researcher has a statistics program write the text.",

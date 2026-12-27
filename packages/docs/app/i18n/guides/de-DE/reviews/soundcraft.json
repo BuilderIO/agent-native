@@ -25,8 +25,8 @@
       "t": "**Wenn Sie Pro Tools genutzt haben, ja.** SoundCraft ist genauso aufgebaut: mit einer Zeitleiste zum Anordnen und einem separaten Mixer zum Abstimmen.\n\nWenn Sie von Audacity kommen, müssen Sie sich erst einarbeiten. Die Oberfläche wirkt einschüchternd, bis Sie sehen, dass jede Stimme und jedes Musikstück denselben Streifen mit denselben wenigen Bedienelementen hat."
     },
     "rev:soundcraft:result": {
-      "h": "2ab7be503dc0",
-      "t": "Mit dem Maximizer können Sie eine leise Folge auf eine festgelegte Lautstärke anheben. Das ist für die meisten Podcasts der letzte Schritt.\n\nSoundCraft zeigt die Lautstärke erst nach dem Export an. Prüfen Sie sie dort und passen Sie sie bei Bedarf noch einmal an."
+      "h": "984dd7efade6",
+      "t": "**Der Maximizer kann eine leise Folge auf eine festgelegte Lautheit anheben**. Das ist bei den meisten Podcasts der letzte Schritt.\n\nSoundCraft zeigt die Lautheit erst nach dem Export an. Prüfen Sie sie dort und passen Sie sie bei Bedarf erneut an."
     },
     "rev:soundcraft:snag": {
       "h": "ba1a336365e5",
@@ -37,8 +37,8 @@
       "t": "Funktionen"
     },
     "rev:soundcraft:tradeoff": {
-      "h": "5df3ab981b80",
-      "t": "SoundCraft eignet sich besser zum Mischen als zum Reparieren.\n\n**Es hat einen De-Esser und ein Noise Gate, aber keine Funktion, die einen Ventilator oder ein Brummen erkennt und entfernt.** Die Agent-Native-Version kann auch nicht über ein Mikrofon aufnehmen. Nehmen Sie daher an anderer Stelle auf und bereinigen Sie die Aufnahme dort."
+      "h": "15195fc56c59",
+      "t": "**SoundCraft eignet sich besser zum Mischen als zum Reparieren.** Es hat einen De-Esser und ein Noise Gate, aber keine Funktion, die einen Lüfter oder ein Brummen erkennt und entfernt.\n\nDie Agent-Native-Version kann auch nicht über ein Mikrofon aufnehmen. Nehmen Sie daher an anderer Stelle auf und bereinigen Sie die Aufnahme dort."
     },
     "rev:soundcraft:takeaway": {
       "h": "2934548b9793",
@@ -49,8 +49,8 @@
       "t": "SoundCraft ist ein kostenloses Open-Source-Mischstudio, um aus sauberen Stimmen und Musik eine fertige Sendung zu machen. Bei verrauschten Aufnahmen und gemeinsamen Teamsitzungen hat Audition die Nase vorn."
     },
     "rev:soundcraft:v.intro": {
-      "h": "ebb2484eca82",
-      "t": "SoundCraft ist ein kostenloses Studio zum Mischen von Stimmen und Musik, mit einem Regler für jede Spur. Audition kann auch eine schlechte Aufnahme reparieren. Ob sich das Abo kündigen lässt, hängt also davon ab, **wie sauber Ihre Aufnahmen vor dem Abmischen sind**."
+      "h": "54da1befb48e",
+      "t": "SoundCraft bietet kostenlos ein komplettes Mischpult auf dem Bildschirm, mit Fader, EQ und Kompressor für jede Stimme. Audition kann auch schlechte Aufnahmen reparieren. Ob Sie auf das Abo verzichten können, hängt also davon ab, **wie sauber Ihre Aufnahmen sind, bevor Sie mit dem Mischen beginnen**."
     },
     "rev:soundcraft:v.good[0]": {
       "h": "f6e58e06ff98",
@@ -189,8 +189,8 @@
       "t": "Übertragung nicht getestet"
     },
     "rev:soundcraft:compat.table.row[0].c[1]": {
-      "h": "152c384f4f62",
-      "t": "Behalten Sie die Audition-Sitzung für bearbeitbare Schnitte, Fades und Effekte. Exportieren Sie jede Spur ab demselben Startpunkt als WAV und prüfen Sie das Timing in SoundCraft. Diese Übertragung wurde hier nicht getestet."
+      "h": "062294a7a87e",
+      "t": "Behalten Sie die Audition-Session für bearbeitbare Schnitte, Überblendungen und Effekte. Exportieren Sie jede Spur als WAV mit demselben Startpunkt und prüfen Sie das Timing in SoundCraft. Wir haben diese Übertragung nicht ausprobiert."
     },
     "rev:soundcraft:compat.table.row[1].c[0]": {
       "h": "61391fa3ea30",
@@ -205,16 +205,16 @@
       "t": "MP3-Speichern nicht möglich"
     },
     "rev:soundcraft:compat.table.row[2].c[1]": {
-      "h": "90cec8b7bf4e",
-      "t": "SoundCraft öffnet MP3-Dateien und speichert als WAV, AIFF oder FLAC. Für die fertige MP3-Datei brauchen Sie eine andere App."
+      "h": "2c087b4857d2",
+      "t": "SoundCraft öffnet MP3-Dateien und speichert als WAV, AIFF oder FLAC. **Für die finale MP3-Datei brauchen Sie eine andere App.**"
     },
     "rev:soundcraft:compat.table.row[3].c[0]": {
       "h": "84f17e3f1886",
       "t": "Auf dem Mac fehlen die letzten ~22 min"
     },
     "rev:soundcraft:compat.table.row[3].c[1]": {
-      "h": "6b12f2645409",
-      "t": "Dieselbe 115-minütige Aufnahme behielt in einer Sitzung mit 44.1 kHz ihre volle Länge. Stimmen Sie die Sitzung daher auf die Aufnahme ab."
+      "h": "7ec7953b080f",
+      "t": "Dieselbe 115-minütige Aufnahme behielt in einer 44.1-kHz-Session ihre volle Länge. **Passen Sie die Session an die Aufnahme an.**"
     },
     "rev:soundcraft:story:music-under-voice.heading": {
       "h": "607a1518a82d",
@@ -309,8 +309,8 @@
       "t": "Kann SoundCraft meine Plug-ins ausführen?"
     },
     "rev:soundcraft:qa[2][1]": {
-      "h": "c2d2dff4e801",
-      "t": "**Laut der Dokumentation sollte die Desktop-App von der eigenen Website VST3, CLAP und Audio Units unterstützen.** In der Agent-Native-Version haben wir keine davon ausprobiert.\n\nPrüfen Sie die Wiedergabe und einen kurzen Export, bevor Sie sich auf ein Plug-in verlassen."
+      "h": "60e36dde275a",
+      "t": "**Die Desktop-App von der eigenen Website sollte VST3, CLAP und Audio Units unterstützen.** Wir haben dort und in der Agent-Native-Version keine Plug-ins ausprobiert.\n\nPrüfen Sie die Wiedergabe und einen kurzen Export, bevor Sie sich auf ein Plug-in verlassen."
     },
     "rev:soundcraft:qa[2][2]": {
       "h": "c9ba9fa8ea83",
@@ -365,8 +365,8 @@
       "t": "SoundCraft kann eine Sitzung nicht als OMF-Datei verpacken. Senden Sie stattdessen einzelne WAV-Dateien, die alle am selben Zeitpunkt beginnen."
     },
     "rev:soundcraft:note:macros": {
-      "h": "8f98aa9012a1",
-      "t": "Audition kann einen Ordner mit Aufnahmen auf einmal bearbeiten. Ob SoundCraft das auch kann, ist nicht bestätigt."
+      "h": "92cf7820adc9",
+      "t": "Audition kann einen Ordner mit Aufnahmen auf einmal verarbeiten. SoundCraft kann gespeicherte Befehle ausführen, aber wir haben das nicht mit einem Ordner ausprobiert."
     },
     "rev:soundcraft:note:sibilance": {
       "h": "60333f4f0a7c",

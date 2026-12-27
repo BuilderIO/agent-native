@@ -61,8 +61,8 @@
       "t": "**Conserva tu Google Calendar.** La aplicación funciona con el calendario que ya tienes, así que no hay nada que trasladar. Está diseñada para guardar tus cambios en Google, pero no lo hemos comprobado personalmente."
     },
     "rev:calendar:v.good[1]": {
-      "h": "8aca4189e407",
-      "t": "**Los invitados pueden elegir sus propios horarios en la página de reservas.** Así lo indica la ficha; no lo hemos probado."
+      "h": "b01f8190cec7",
+      "t": "**Los clientes pueden elegir la hora que prefieran en la página de reservas.** No lo hemos probado."
     },
     "rev:calendar:v.good[2]": {
       "h": "d187e3bb1412",
@@ -97,8 +97,8 @@
       "t": "¿Puedo añadir calendarios de Outlook o iCloud?"
     },
     "rev:calendar:compat.body": {
-      "h": "6f98d6974a8e",
-      "t": "**Mantén Google Calendar en el móvil si combinas agendas.** Sus apps para el móvil pueden mostrar calendarios de Outlook e iCloud y permiten añadir eventos.\n\nLa versión web solo acepta enlaces públicos. Mantén privados los calendarios privados.\n\nNo pudimos confirmar que Agent-Native Calendar sea compatible con calendarios ajenos a Google.\n\nLa importación de archivos es independiente: se aceptaron los archivos sin eventos recurrentes, pero se rechazaron todos los que los contenían y se indicó que se importaran desde Google Calendar."
+      "h": "afcc4b784e55",
+      "t": "**Mantenga Google Calendar en su teléfono si combina calendarios.** Sus apps para el teléfono pueden mostrar calendarios de Outlook e iCloud y permitirle añadir eventos en ellos.\n\nEn la web solo acepta enlaces públicos. Mantenga privados los calendarios privados.\n\nNo pudimos confirmar la compatibilidad con calendarios ajenos a Google en Agent-Native Calendar.\n\nLa importación de archivos es un proceso aparte: se aceptaron archivos sin eventos recurrentes, pero se rechazaron todos los que los incluían y se indicó que se importaran en Google Calendar."
     },
     "rev:calendar:compat.evidence": {
       "h": "958618c766b7",

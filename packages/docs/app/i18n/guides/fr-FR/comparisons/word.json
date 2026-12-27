@@ -225,8 +225,8 @@
       "t": "Que se passe-t-il si WordCraft plante pendant que j’écris ?"
     },
     "alt:word:app:wordcraft.rev.qa[0].a": {
-      "h": "4a726e96c492",
-      "t": "Selon la documentation de WordCraft, l’application de bureau enregistre des copies de récupération, sauf pour les fichiers protégés par mot de passe. Nous n’avons pas vérifié la récupération dans la version web. Gardez une sauvegarde distincte de vos brouillons importants."
+      "h": "2138a13b8a34",
+      "t": "**Conservez une copie de sauvegarde séparée de vos brouillons importants.** L’application de bureau WordCraft enregistre des copies de récupération, sauf pour les fichiers protégés par mot de passe. Nous n’avons pas vérifié la récupération dans la version web."
     },
     "alt:word:app:wordcraft.rev.qa[0].sources[0]": {
       "h": "b0b246d2efc7",

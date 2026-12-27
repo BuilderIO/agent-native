@@ -477,8 +477,8 @@
       "t": "Con la sincronización propia de Brave"
     },
     "alt:google-chrome:compat.table.row[0].c[2]": {
-      "h": "0a3ac300260b",
-      "t": "Las extensiones vienen de la misma Chrome Web Store. Para ver tus pestañas en el teléfono, necesitas Brave también allí."
+      "h": "cb65ec869c5b",
+      "t": "Las extensiones provienen de la misma Chrome Web Store. Para ver tus pestañas en el móvil, **también necesitas tener Brave allí**."
     },
     "alt:google-chrome:compat.table.row[1].c[0]": {
       "h": "f4c748768db1",

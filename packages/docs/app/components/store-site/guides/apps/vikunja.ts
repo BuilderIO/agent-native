@@ -12,7 +12,7 @@ export const vikunja: AppGuide = {
     "Vikunja is an open-source to-do app for people who share projects and want no per-person bill. **You run it on your own server or pay to have it hosted**, and the same tasks show as a list, board, table or timeline.",
   verdict: {
     intro:
-      "Vikunja lets a team share unlimited projects and tasks for free on its own server. Before you move your deadlines there, decide **who on your team looks after that server**.",
+      "**Before you move your deadlines there, decide who on your team looks after that server.** Vikunja lets a team share unlimited projects and tasks on its own server.",
     good: [
       "**You can share with as many people as you like.** A project can go to a person, a team or anyone with the link, free on your own server; Todoist’s free plan stops at five personal projects with five people each, plus five team projects.",
       "**You can see a project four ways.** The same tasks can be a list, a board, a table or a timeline.",
@@ -222,7 +222,7 @@ export const vikunja: AppGuide = {
     {
       name: "Vikunja",
       love: "**Sharing a shopping list.** One person who runs Vikunja at home says their household no longer runs out of milk because of poor communication.",
-      miss: "**Keyboard controls.** One person running Vikunja locally wished they could do more from the keyboard.",
+      miss: "**Keyboard controls.** One person trying Vikunja found that common keyboard shortcuts don’t work everywhere.",
       quotes: [
         {
           text: "Finally I found vikunja, put it on my home cluster, and it's been a game changer. We never run out of milk due to a lack of communication",
@@ -237,10 +237,10 @@ export const vikunja: AppGuide = {
           href: "https://news.ycombinator.com/item?id=45801077",
         },
         {
-          text: "I've also been using Vikunja locally for myself, but the UX really isn't the best and it isn't keyboard-driven which is a bit of a shame.",
-          emphasis: "the UX really isn't the best",
-          source: "Hacker News, 2025",
-          href: "https://news.ycombinator.com/item?id=44158301",
+          text: "However the webinterface often requires many clicks for basic things. Typical keyboard shortcuts (ESC to close, CTRL+ENTER to save, ...) don't work everywhere.",
+          emphasis: "requires many clicks for basic things",
+          source: "Mastodon, 2026",
+          href: "https://fosstodon.org/@nobodyinperson/116839614426302190",
         },
       ],
     },

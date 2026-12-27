@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:audition:lead": {
-      "h": "33183bca645d",
-      "t": "Audition repariert schlechte Aufnahmen und mischt die ganze Sendung in einer App. Audacity und SoundCraft sind kostenlos, aber **können Sie die Arbeit auf beide aufteilen, ohne dabei etwas zu verlieren?**"
+      "h": "000728fb6c0a",
+      "t": "**Könnten Sie Audition kündigen und trotzdem eine verrauschte Aufnahme retten?** Audacity und SoundCraft sind kostenlos, aber für Ihre alten Sessions, Plug-ins und Stapelverarbeitungsaufträge müssten Sie alle eine neue Lösung finden."
     },
     "alt:audition:overview": {
       "h": "d6bd6acf4af9",
@@ -205,8 +205,8 @@
       "t": "Jede SoundCraft-Spur kann eine Effektkette enthalten, darunter Kompressor, Limiter, De-Esser und Hall. Nach jedem Export zeigt SoundCraft an, wie laut die Sendung geworden ist, und **Softwareinstrumente können neben der Erzählstimme mitspielen**."
     },
     "alt:audition:app:soundcraft.bad": {
-      "h": "4156b16c42cc",
-      "t": "**Nehmen Sie zuerst woanders auf.** Die Edition, die Get installiert, kann kein Mikrofon verwenden. SoundCraft bietet keine Funktion, die das Geräusch gleichmäßigen Rauschens erlernt und entfernt. Beim Export des Mixes wurden unsere Monoaufnahmen außerdem in leisere Stereodateien umgewandelt."
+      "h": "d3eb2849f26b",
+      "t": "**Nehmen Sie zunächst anderswo auf.** Die Version, die Sie über Get installieren, kann kein Mikrofon verwenden, und SoundCraft bietet nichts, das das Geräusch eines gleichmäßigen Rauschens erkennt und entfernt. Beim Export des Mixes wurden unsere Monoaufnahmen außerdem zu leiseren Stereoaufnahmen."
     },
     "alt:audition:app:soundcraft.slides[0].alt": {
       "h": "8880404a6b22",
@@ -261,8 +261,8 @@
       "t": "**Ein KI-Agent kann die Bedienelemente steuern.** Ein Toningenieur berichtete, dass die MCP-Verbindung in echten Arbeitsabläufen reibungslos funktionierte."
     },
     "alt:audition:app:soundcraft.rev.bad[0]": {
-      "h": "7f13cb1591ad",
-      "t": "**Nehmen Sie zuerst woanders auf.** Die Edition, die Get installiert, kann kein Mikrofon verwenden. Die Desktop-Version von der SoundCraft-Website kann das."
+      "h": "8ada905bdf19",
+      "t": "**Nehmen Sie zunächst anderswo auf.** Die Version, die Sie über Get installieren, kann kein Mikrofon verwenden. Die Desktop-Version von der SoundCraft-Website kann es."
     },
     "alt:audition:app:soundcraft.rev.bad[1]": {
       "h": "90826c92524f",
@@ -285,12 +285,12 @@
       "t": "GitHub, 2026, zur Nutzung mit einem KI-Agenten"
     },
     "alt:audition:app:soundcraft.rev.q[1].text": {
-      "h": "0dbe5ec83937",
-      "t": "Für mich ist nichts intuitiv."
+      "h": "b55feda43c1b",
+      "t": "Es erinnert stellenweise an Reaper, aber Soundcraft kommt bei Benutzerfreundlichkeit und Zusammenhalt nicht annähernd heran"
     },
     "alt:audition:app:soundcraft.rev.q[1].source": {
-      "h": "013c2e196c1a",
-      "t": "GitHub, 2026, von einem Audacity-Nutzer"
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
     },
     "alt:audition:app:soundcraft.rev.q[2].text": {
       "h": "bab96c3d0f25",
@@ -377,8 +377,8 @@
       "t": "Nicht getestet"
     },
     "alt:audition:compat.table.row[1].c[2]": {
-      "h": "25e8a9d0ec5d",
-      "t": "Die Änderungen waren in allen 20 kurzen Monoaufnahmen erhalten. SoundCraft speichert 16-Bit-Aufnahmen als 24-Bit-Dateien, daher sind die Kopien größer. Prüfen Sie bei langen Aufnahmen die Länge: Beim Import fehlten in einer fast zweistündigen Aufnahme die letzten 22 Minuten, weil die Sampleraten nicht übereinstimmten."
+      "h": "5e029720ee8a",
+      "t": "Die Bearbeitungen waren in allen 20 kurzen Monoaufnahmen erhalten. SoundCraft speichert 16-Bit-Aufnahmen als 24-Bit-Dateien, daher sind die Kopien größer. Prüfen Sie die Länge langer Aufnahmen, denn bei einer knapp zweistündigen Aufnahme **fehlten nach dem Import die letzten 22 Minuten**, weil die Abtastraten nicht übereinstimmten."
     },
     "alt:audition:cred[0].text": {
       "h": "ccb21f20e016",
@@ -605,8 +605,8 @@
       "t": "Kann ich meine VST-Plug-ins verwenden?"
     },
     "cmp:audition:qa[2][1]": {
-      "h": "d784667c6628",
-      "t": "**Audacity von der eigenen Website unterstützt VST3.** In der Agent-Native-Version von Audacity fehlen externe Plug-ins.\n\nSoundCraft dokumentiert VST3-Unterstützung in seiner Desktop-App. Plug-ins in der Edition, die Get installiert, haben wir nicht ausprobiert."
+      "h": "54cc81712370",
+      "t": "**Audacity von der eigenen Website unterstützt VST3.** Bei der Agent-Native-Version von Audacity fehlen externe Plug-ins.\n\nAuch die SoundCraft-Desktop-App sollte VST3 unterstützen. Wir haben Plug-ins in keiner der beiden SoundCraft-Versionen ausprobiert."
     },
     "cmp:audition:qa[2][2]": {
       "h": "08f4c670bc1d",

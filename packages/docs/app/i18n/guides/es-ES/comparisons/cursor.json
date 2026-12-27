@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:cursor:lead": {
-      "h": "914d43079785",
-      "t": "Si deja Cursor, **¿puede conservar su agente de programación y los atajos que usa cada día?** Comparamos Cursor, ahora llamado Grok Build, con dos editores gratuitos y de código abierto: VS Code (OSS) y Zed."
+      "h": "3bb459f5c5c2",
+      "t": "Si deja Cursor, **¿puede conservar su agente de programación y los atajos que usa a diario?** VS Code (OSS) y Zed son los editores gratuitos que analizamos, y sus extensiones y ajustes tendrían que funcionar en uno de ellos."
     },
     "alt:cursor:overview": {
       "h": "53955bbbc502",
@@ -401,8 +401,8 @@
       "t": "Las extensiones de VS Code no se ejecutan"
     },
     "alt:cursor:compat.table.row[1].c[2]": {
-      "h": "361ae7465fb0",
-      "t": "El catálogo de Zed es propio, y las extensiones no pueden añadir paneles personalizados, así que algunas extensiones de VS Code ni siquiera pueden reconstruirse para él."
+      "h": "73285fd54fb9",
+      "t": "El catálogo de Zed es propio y las extensiones no pueden añadir paneles personalizados, así que **algunas extensiones de VS Code no se pueden recrear en Zed**."
     },
     "orig:cursor:plans": {
       "h": "40f902672f8b",

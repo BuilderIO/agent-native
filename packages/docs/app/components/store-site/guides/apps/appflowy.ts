@@ -11,7 +11,7 @@ export const appflowy: AppGuide = {
   description:
     "AppFlowy suits people who like how Notion works but want their notes on their own computer. Keep Notion if other people depend on your workspace.",
   intro:
-    "AppFlowy brings notes, boards and calendars together in a free workspace. For a project already under way in Notion, **even a one-day shift in a deadline matters**.",
+    "Can you move a project out of Notion **without shifting deadlines or losing pictures** in your notes?",
   edition:
     "Reviewed December 2026 · Mac, without an account (also available on Windows, Linux, iPhone, iPad, Android and the web)",
   choice: "A free, open-source workspace much like Notion",
@@ -37,7 +37,7 @@ export const appflowy: AppGuide = {
   originalLead: "/store-preview/guides/notion/official-notion.webp",
   verdict: {
     intro:
-      "AppFlowy brings notes, boards and calendars together in a free workspace. For a project already under way in Notion, **even a one-day shift in a deadline matters**.",
+      "Can you move a project out of Notion **without shifting deadlines or losing pictures** in your notes?",
     good: [
       "**You can start without signing up.** AppFlowy opens to a page where you can mix text, pictures, checklists and tables. Used this way it’s free, and it keeps working when you’re offline.",
       "**One list can be a table, a board and a calendar.** A change to a task appears in all three views.",

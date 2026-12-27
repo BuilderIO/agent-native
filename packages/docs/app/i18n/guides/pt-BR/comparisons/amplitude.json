@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:amplitude:lead": {
-      "h": "660792e3217e",
-      "t": "O plano gratuito do Amplitude cobre o dobro de eventos que o do **PostHog**, e o Umami não cobra nada quando você roda ele mesmo. Quando os cadastros caem, qual deles ajuda você a descobrir se um erro atrapalhou?"
+      "h": "802b02c7ca9b",
+      "t": "**Quando o número de inscrições cai, qual deles ajuda você a descobrir se um bug atrapalhou?** PostHog e Umami contam seus visitantes e cobram por eles de maneiras diferentes."
     },
     "alt:amplitude:overview": {
       "h": "b9ef890b0e20",
@@ -13,8 +13,8 @@
       "t": "O Amplitude é um serviço de análise de produto para equipes que querem saber o que as pessoas fazem antes de se cadastrar, ficar ou sair."
     },
     "alt:amplitude:orig.rev.intro": {
-      "h": "4a17b3998433",
-      "t": "**O Amplitude combina com equipes onde gerentes de produto e profissionais de marketing fazem a maior parte da investigação, mas o limite de gráficos do plano gratuito pode morder antes de você ficar sem eventos.**"
+      "h": "8836905e2cf1",
+      "t": "**O Amplitude é adequado para equipes em que gerentes de produto e profissionais de marketing fazem a maior parte das análises**, mas o limite de gráficos do plano gratuito pode ser um problema antes de você atingir o limite de eventos."
     },
     "alt:amplitude:orig.rev.good[0]": {
       "h": "f0050e327a68",
@@ -121,8 +121,8 @@
       "t": "Dados de exemplo."
     },
     "alt:amplitude:app:posthog.rev.intro": {
-      "h": "ab5902887d50",
-      "t": "**O PostHog é a combinação mais próxima para a maioria das equipes que saem do Amplitude, especialmente se engenheiros vão operá-lo, mas seus menus e sua cobrança exigem mais cuidado.**"
+      "h": "d5de2cd781f9",
+      "t": "**O PostHog é a opção mais parecida para a maioria das equipes que estão saindo do Amplitude, especialmente se os engenheiros forem executá-lo**, mas é preciso ter mais cuidado com os menus e a cobrança."
     },
     "alt:amplitude:app:posthog.rev.good[0]": {
       "h": "14feaba0c2f5",
@@ -245,8 +245,8 @@
       "t": "Dados de exemplo."
     },
     "alt:amplitude:app:umami.rev.intro": {
-      "h": "84d0f6ac034b",
-      "t": "**O Umami combina com um site que quer funis e gravações no próprio servidor sem conta de eventos, mas seus relatórios de retenção e jornada são básicos perto dos do Amplitude.**"
+      "h": "58bebc307e78",
+      "t": "**O Umami é adequado para um site que quer funis e gravações no próprio servidor sem pagar por eventos**, mas os relatórios de retenção e jornada são básicos em comparação com os do Amplitude."
     },
     "alt:amplitude:app:umami.rev.good[0]": {
       "h": "58b4b6d6fe6b",
@@ -365,8 +365,8 @@
       "t": "Refazer"
     },
     "alt:amplitude:compat.table.row[0].c[2]": {
-      "h": "d11076a50ac9",
-      "t": "O guia do PostHog cobre a importação de eventos. Você precisa de um plano pago do PostHog para rodá-la, embora a importação em si seja gratuita. Coortes também precisam ser refeitas."
+      "h": "1631ceee8a5b",
+      "t": "O guia do PostHog explica como importar eventos. Você precisa de um plano pago do PostHog para fazer isso, embora a importação em si seja gratuita. **Também é preciso criar os grupos de novo.**"
     },
     "alt:amplitude:compat.table.row[1].c[0]": {
       "h": "1e6b7d9ee1db",
@@ -377,12 +377,44 @@
       "t": "Refaça tudo"
     },
     "alt:amplitude:compat.table.row[1].c[2]": {
-      "h": "459da7df2838",
-      "t": "O Umami não consegue importar eventos anteriores do Amplitude. Configure o rastreamento no Umami e recrie seus funis por lá. Mantenha o Amplitude para consultar seus relatórios anteriores."
+      "h": "283a2053b7c3",
+      "t": "O Umami **não consegue importar eventos anteriores do Amplitude**. Configure o rastreamento no Umami e recrie seus funis nele. Mantenha o Amplitude para consultar seus relatórios anteriores."
     },
     "alt:amplitude:cred[0].text": {
       "h": "0d29ce9f9480",
       "t": "Imagens do PostHog: a versão auto-hospedada, não o PostHog Cloud."
+    },
+    "orig:amplitude:plans": {
+      "h": "bd48281ab276",
+      "t": "O Amplitude é **gratuito para até 2 milhões de eventos por mês**, com 10.000 gravações de sessão, 10 gráficos salvos e sem limite de integrantes na equipe. O Plus exige um cartão e mantém os primeiros 2 milhões de eventos gratuitos. Com 5 milhões de eventos por mês, custa $281 por mês ou $225 por mês no pagamento anual. Os planos Growth e Enterprise têm preços sob consulta. Preços verificados em dezembro de 2026."
+    },
+    "orig:amplitude:guideLink": {
+      "h": "3e003fd8af8d",
+      "t": "Compare alternativas ao Amplitude"
+    },
+    "orig:amplitude:ch[0].fit": {
+      "h": "6b54e26bb213",
+      "t": "para outra ferramenta hospedada, voltada a questões sobre o produto"
+    },
+    "orig:amplitude:ch[1].fit": {
+      "h": "bd31ca516bb2",
+      "t": "para estatísticas do site no seu próprio servidor"
+    },
+    "orig:amplitude:ch[2].fit": {
+      "h": "648138eddaba",
+      "t": "para dados simples do site sem cookies"
+    },
+    "orig:amplitude:st:posthog-funnels.heading": {
+      "h": "ce050cf9e470",
+      "t": "Por que uma conversão pode não aparecer em um funil?"
+    },
+    "orig:amplitude:st:posthog-funnels.body": {
+      "h": "f29ab7a11f59",
+      "t": "Imagine que alguém se inscreva na sexta-feira e faça upgrade no sábado. **Um funil do PostHog que termina na sexta-feira não mostra o upgrade.** Amplie o período para incluir o sábado antes de comparar os totais com seu gráfico do Amplitude."
+    },
+    "orig:amplitude:st:posthog-funnels.img[0].alt": {
+      "h": "a9f5c4554728",
+      "t": "Ilustração do Amplitude de um funil de conversão que vai de uma página de boas-vindas até um upgrade."
     },
     "cmp:amplitude:gridIntro": {
       "h": "2176e0aaf616",

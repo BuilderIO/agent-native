@@ -14,7 +14,7 @@ export const stackedit: AppGuide = {
     "StackEdit is a free Markdown editor in your browser, for short pieces you can finish in one tab. You write on the left while **the finished page builds beside it**, so mistakes are easy to spot.",
   verdict: {
     intro:
-      "StackEdit is a free Markdown editor that runs in your browser, with the finished page beside your text. It’s handy for a quick post. With a long one, **the last paragraph is the one to check**.",
+      "**With a long one, the last paragraph is the one to check.** StackEdit is a Markdown editor that runs in your browser, with the finished page beside your text. For a quick post, it’s handy.",
     good: [
       "**You see your text and the finished page side by side.** The preview keeps up as you type, and the two sides scroll together, so mistakes are easy to spot.",
       "**There’s nothing to install, and you can start without an account.** Writing and saving Markdown or a web page are free; saving PDF or Word needs a Google sign-in and a sponsorship from $5 for three months, while Typora costs $14.99 once.",

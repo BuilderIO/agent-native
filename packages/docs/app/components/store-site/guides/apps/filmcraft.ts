@@ -27,6 +27,13 @@ export const filmcraft: AppGuide = {
   },
   originalLead: `${shared}/main-premiere-pro.webp`,
   slides: [
+    {
+      src: `${shared}/main-filmcraft.webp`,
+      alt: "FilmCraft with a clip’s motion settings beside the Arctic Norway travel film, above its footage and timeline",
+      credit: works.fjords,
+      width: 3200,
+      height: 2000,
+    },
     clipSlide(filmcraftColorClip),
     {
       src: "/store-preview/guides/premiere-pro/color-filmcraft.webp",
@@ -45,7 +52,7 @@ export const filmcraft: AppGuide = {
   ],
   verdict: {
     intro:
-      "In FilmCraft your footage sits beside your cut, and Q and W trim the way they do in Premiere Pro, for free. Finding your way around is the easy part, but **what happens to the edits you’ve already started?**",
+      "Halfway through an edit is a bad time to find out that your clips have gone missing. **What happens to the projects you’ve already started** when you open them in FilmCraft, and will it read what your camera records?",
     good: [
       "**Your source and your cut stay in view.** They sit side by side above the timeline, and the ripple, roll, slip and slide tools are there too.",
       "**Your captions stay editable.** You can import an SRT file, correct the words and save them as a separate file again.",
@@ -58,9 +65,9 @@ export const filmcraft: AppGuide = {
     ],
   },
   headline: "What will feel familiar from Premiere Pro?",
-  body: "**Your basic cutting habits carry over.** The source clip and your edit sit side by side above the timeline, as they do in Premiere, and the keys you use to trim, such as Q and W, are the same.",
+  body: "**Your basic cutting habits carry over.** The source clip and your edit sit side by side above the timeline, as they do in Premiere, and the keys you use to trim, such as Q and W, are the same. A clip’s effect settings open in a tab beside its source, as pictured here.\n\n**You won’t wait long to find a shot.** In the Mac app, jumping to another moment in an HD edit took under a tenth of a second. We haven’t timed the web edition Get installs.",
   result:
-    "**Leave time to retry a 4K export.** FilmCraft stopped twice while we worked with 4K clips: once as we jumped along the timeline, and once at the end of an export, which left no file.\n\nBoth worked on another try, but don’t start your only export just before a deadline.",
+    "**Leave time to retry a 4K export.** FilmCraft stopped twice while we worked with 4K clips: once as we jumped along the timeline, and once at the end of an export, which left no file. Both worked on another try, but don’t start your only export just before a deadline.",
   snag: "**Start with a short project and keep copies.** We haven’t cut a full film by hand in FilmCraft or tested how it recovers after a crash.",
   comparison: "Features",
   tradeoff:
@@ -96,7 +103,7 @@ export const filmcraft: AppGuide = {
         },
       ],
     },
-    body: "**Check where each replacement shot starts.** FilmCraft’s From Bin command can start a clip at its beginning instead of at your cut. Match Frame gets it right once you set the position.\n\n**Save a reference movie alongside the original footage.** A title disappeared when FilmCraft saved an edit as Final Cut Pro 7 XML or AAF and reopened it.\n\nXML kept the cuts, dissolves, speed change, zoom, music level and basic color adjustments. AAF also lost the speed change, zoom and color adjustments.\n\n**Check titles, transitions and color if you’re coming from Kdenlive.** In the one film we tried, the footage and music came through, but the titles were missing and three transitions became crossfades.\n\nKdenlive had already left out the color adjustments.",
+    body: "**Check where each replacement shot starts.** FilmCraft’s From Bin command can start a clip at its beginning instead of at your cut. Match Frame gets it right once you set the position.\n\n**Save a reference movie alongside the original footage.** A title disappeared when FilmCraft saved an edit as Final Cut Pro 7 XML or AAF and reopened it. XML kept the cuts, dissolves, speed change, zoom, music level and basic color adjustments. AAF also lost the speed change, zoom and color adjustments.\n\n**Check titles, transitions and color if you’re coming from Kdenlive.** In the one film we tried, the footage and music came through, but the titles were missing and three transitions became crossfades. Kdenlive had already left out the color adjustments.",
     evidence: {
       label: "FilmCraft’s timeline formats",
       href: "https://github.com/storytold/filmcraft/blob/v0.21.1/README.md?plain=1#L216-L224",
@@ -161,7 +168,7 @@ export const filmcraft: AppGuide = {
       kind: "images",
       id: "captions",
       heading: "Can FilmCraft caption an interview?",
-      body: "**Yes, but it needs the words from you.** Type them or import an SRT file.\n\nPremiere Pro can transcribe the interview, which saves a lot of typing on a long one. We still had to correct some words.\n\nYour corrections and their timing carry over to a separate SRT file.\n\n**Check the caption setting after changing formats.** It can reset to None while the preview still shows the words.",
+      body: "**Yes, but it needs the words from you.** Type them or import an SRT file, and you can save your corrections and their timing as a new one.\n\nPremiere Pro can transcribe the interview, which saves a lot of typing on a long one. We still had to correct some words.\n\n**Check the caption setting after changing formats.** It can reset to None while the preview still shows the words.",
       images: [
         {
           label: "FilmCraft",

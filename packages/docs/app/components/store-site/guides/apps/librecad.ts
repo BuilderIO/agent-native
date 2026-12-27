@@ -16,7 +16,7 @@ export const librecad: AppGuide = {
     "LibreCAD suits 2D work you can finish on one sheet. You can draft from measurements and send a scaled PDF, but a client who expects an editable AutoCAD drawing back may need to change how you exchange files.",
   verdict: {
     intro:
-      "LibreCAD lets you move a wall, update its dimensions and print a floor plan to scale. **Will the sheets still look right** when your client reopens the drawing?",
+      "You move a wall in a floor plan and send the drawing back to your client. **Will every sheet still be there** when they open it in AutoCAD?",
     good: [
       "**You can print only what matters.** Hide the furniture while you work on the walls, or keep a whole layer out of the print. Switch it back on and everything returns.",
       "**Keep repeated symbols consistent.** Copies of the same block update together, even after you close and reopen the drawing.",

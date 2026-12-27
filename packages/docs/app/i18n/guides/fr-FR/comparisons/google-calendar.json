@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:google-calendar:lead": {
-      "h": "26f3d15255c4",
-      "t": "Google Calendar permet déjà aux gens de prendre rendez-vous avec vous. Thunderbird est une application de calendrier gratuite qui affiche vos événements Google sur votre ordinateur.\n\nNous proposons Agent-Native Calendar, qui fonctionne avec ces mêmes calendriers. **Que vous apporte l’ouverture d’une deuxième application, et quand Google Calendar suffit-il ?**"
+      "h": "a80a46659d0d",
+      "t": "**Vous envisagez d’ouvrir une deuxième application de calendrier : qu’est-ce qu’elle vous apporterait que Google Calendar ne vous offre pas déjà ?** Google Calendar permet aux autres de réserver un créneau avec vous. Thunderbird est une application de calendrier gratuite qui affiche vos événements Google sur votre ordinateur. Agent-Native Calendar, que nous développons, fonctionne avec ces mêmes calendriers."
     },
     "alt:google-calendar:overview": {
       "h": "c0503cb92edf",
