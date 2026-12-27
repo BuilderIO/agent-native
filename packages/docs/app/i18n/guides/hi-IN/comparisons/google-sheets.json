@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:google-sheets:lead": {
-      "h": "1bfdeca4eef2",
-      "t": "**GridCraft और LibreOffice Calc उन स्प्रेडशीट के लिए सही हैं जिन्हें आप अपने कंप्यूटर पर रखते हैं।** साझा बजट, दूसरी फ़ाइलों से तुरंत अपडेट या बदलावों को वापस लेने की ज़रूरत वाली टीम के लिए Google Sheets का इस्तेमाल जारी रखें।"
+      "h": "bf543fae3f5d",
+      "t": "आपकी टीम ऐसा बजट साझा करती है जिसमें कीमतें किसी दूसरी स्प्रेडशीट से आती हैं। अगर आप इसे Google Sheets से बाहर ले जाएँ, तो **क्या सभी के लिए नंबर अपडेट होते रहेंगे**?"
     },
     "alt:google-sheets:overview": {
       "h": "a2ccc71a5d70",
@@ -173,12 +173,12 @@
       "t": "**वापस जाने के लिए वर्शन हिस्ट्री नहीं है।** बड़े बदलाव करने से पहले एक कॉपी सेव कर लें, ताकि ज़रूरत पड़ने पर वापस जा सकें।"
     },
     "alt:google-sheets:app:gridcraft.rev.q[0].text": {
-      "h": "9b484f1bab27",
-      "t": "मैंने gridcraft इस्तेमाल किया और यह मेरी ज़रूरतों के लिए बहुत अच्छी तरह काम किया।"
+      "h": "783e323325be",
+      "t": "बहुत तेज़ ऐप, LibreOffice से कहीं बेहतर"
     },
     "alt:google-sheets:app:gridcraft.rev.q[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
+      "h": "3b4cf2f27654",
+      "t": "Linux ऐप स्टोर की समीक्षाएँ, 2026"
     },
     "alt:google-sheets:app:gridcraft.rev.q[1].text": {
       "h": "085a1b87fbdc",
@@ -461,8 +461,8 @@
       "t": "लाइव एडिटिंग नहीं"
     },
     "alt:google-sheets:compat.table.row[0].c[2]": {
-      "h": "918faa1453a9",
-      "t": "जिन फ़ॉर्मूलों को अपडेट होना चाहिए, उन्हें दोबारा लिखें। वैल्यू बदलने के बाद QUERY, ARRAYFORMULA और SPLIT के नतीजे पुराने ही रहे। दो शर्तों वाले FILTER ने बिना चेतावनी गलत कुल दिया। SORT ने बड़े से छोटे क्रम में सॉर्ट करते समय एक गड़बड़ी दिखाई।"
+      "h": "f6b2ad3fe9ac",
+      "t": "जिन फ़ॉर्मूलों को अपडेट होना ज़रूरी है, उन्हें दोबारा लिखें। वैल्यू बदलने के बाद QUERY, ARRAYFORMULA और SPLIT पुराने नतीजे दिखाते रहे। दो शर्तों वाला FILTER **बिना किसी चेतावनी के गलत कुल दिखा रहा था**। SORT में बड़ी से छोटी वैल्यू क्रम में लगाने पर त्रुटि आई।"
     },
     "alt:google-sheets:compat.table.row[1].c[0]": {
       "h": "f743ef6fa94d",
@@ -485,8 +485,8 @@
       "t": "साझा की गई फ़ाइल, बदलाव सहेजे गए"
     },
     "alt:google-sheets:compat.table.row[2].c[2]": {
-      "h": "d65294150c3f",
-      "t": "Google Sheets में अपनी स्प्रेडशीट को Microsoft Excel फ़ाइल के रूप में डाउनलोड करें, फिर .xlsx फ़ाइल को Calc में खोलें। शेयरिंग, वर्शन हिस्ट्री और Apps Script Google की मूल फ़ाइल के साथ ही रहते हैं, इसलिए कुल जोड़ और सहेजी गई कॉपी जाँच लें।"
+      "h": "843c443beda2",
+      "t": "Google Sheets में अपनी स्प्रेडशीट को Microsoft Excel फ़ाइल के रूप में डाउनलोड करें, फिर .xlsx फ़ाइल को Calc में खोलें। **शेयरिंग, वर्शन हिस्ट्री और Apps Script मूल Google फ़ाइल के साथ ही रहेंगे**, इसलिए कुल रकम और सेव की हुई कॉपी जाँच लें।"
     },
     "alt:google-sheets:cred[0].text": {
       "h": "cc5f9137f98e",
@@ -496,13 +496,49 @@
       "h": "ca0584aff9a2",
       "t": "Excel टेम्पलेट: Microsoft"
     },
+    "orig:google-sheets:plans": {
+      "h": "23ff96ea8310",
+      "t": "आपको घर पर Google Sheets के लिए **पैसे नहीं देने पड़ते**।"
+    },
+    "orig:google-sheets:guideLink": {
+      "h": "d828e1b292c5",
+      "t": "Google Sheets के विकल्पों की तुलना करें"
+    },
+    "orig:google-sheets:st:gridcraft-formulas.heading": {
+      "h": "80d3ab605b17",
+      "t": "क्या मैं कीमत देखने के नतीजे पर भरोसा कर सकता हूँ?"
+    },
+    "orig:google-sheets:st:gridcraft-formulas.body": {
+      "h": "2bd1d5bb057b",
+      "t": "**छोटी सूची में XLOOKUP का इस्तेमाल करने पर GridCraft और Excel ने एक ही कीमत दिखाई।** हमने Mac ऐप्स की तुलना की, इसलिए ऑर्डर के लिए इस्तेमाल करने से पहले अपने डाउनलोड में कुछ कीमतें जाँच लें।"
+    },
+    "orig:google-sheets:st:gridcraft-formulas.img[0].alt": {
+      "h": "c5526e476491",
+      "t": "छोटी सूची में मॉनिटर आर्म की कीमत ढूँढ़ता GridCraft का XLOOKUP फ़ॉर्मूला"
+    },
+    "orig:google-sheets:st:gridcraft-formulas.img[1].alt": {
+      "h": "6f2d0662ca73",
+      "t": "Microsoft Excel में वही XLOOKUP फ़ॉर्मूला, वही नतीजे के साथ"
+    },
+    "orig:google-sheets:st:gridcraft-formulas.credit[0]": {
+      "h": "c707ee4ecc24",
+      "t": "स्रोत: "
+    },
+    "orig:google-sheets:st:gridcraft-formulas.credit[1]": {
+      "h": "1172f0e1e957",
+      "t": "GridCraft के फ़ंक्शन की सूची"
+    },
+    "orig:google-sheets:st:gridcraft-formulas.credit[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
     "cmp:google-sheets:gridIntro": {
       "h": "2cca75cea4c7",
       "t": "चारों ऐप फ़ॉर्मूले, सॉर्टिंग और फ़िल्टरिंग संभालते हैं। अगर आप साथ मिलकर काम करते हैं, तो **Google Sheets टाइप करते ही बदलाव दिखाता है।** LibreOffice Calc साझा फ़ाइल सेव करने पर बदलावों को जोड़ता है।"
     },
     "cmp:google-sheets:takeaway": {
-      "h": "2cbbe36a334f",
-      "t": "अगर फ़ाइल सिर्फ़ आप संभालते हैं, तो GridCraft या Calc आज़माएँ। **साझा लिंक, अनुमतियों और वर्शन हिस्ट्री के लिए Sheets का इस्तेमाल जारी रखें।**"
+      "h": "0d5c5f7fccd2",
+      "t": "अपने कंप्यूटर पर खुद संभाली जाने वाली स्प्रेडशीट के लिए GridCraft या LibreOffice Calc आज़माएँ। **साझा लिंक, अनुमतियों और वर्शन हिस्ट्री के लिए Google Sheets का इस्तेमाल जारी रखें।**\n\nअगर साझा बजट में किसी दूसरी फ़ाइल से कीमतें या कुल रकम अपडेट करने के लिए IMPORTRANGE का इस्तेमाल होता है, तो उसे Sheets में ही रखें।"
     },
     "cmp:google-sheets:method": {
       "h": "31dbfa37df12",
@@ -597,12 +633,12 @@
       "t": "**Excel की कुछ सुविधाएँ अभी इसमें नहीं हैं** और कुछ फ़ॉन्ट सूची में नहीं दिखते। कुछ लोगों का कहना है कि बड़ी फ़ाइलें धीमी हो जाती हैं या विंडो अटक जाती है। एक व्यक्ति का काम खो गया।"
     },
     "cmp:google-sheets:fb[1].q[0].text": {
-      "h": "9b484f1bab27",
-      "t": "मैंने GridCraft इस्तेमाल किया और यह मेरे काम के लिए बहुत अच्छा रहा।"
+      "h": "783e323325be",
+      "t": "बहुत तेज़ ऐप, LibreOffice से कहीं बेहतर"
     },
     "cmp:google-sheets:fb[1].q[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
+      "h": "3b4cf2f27654",
+      "t": "Linux ऐप स्टोर की समीक्षाएँ, 2026"
     },
     "cmp:google-sheets:fb[2].love": {
       "h": "885598f6cf7b",
