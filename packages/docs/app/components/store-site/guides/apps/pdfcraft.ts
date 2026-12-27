@@ -61,7 +61,7 @@ export const pdfcraft: AppGuide = {
     bad: [
       "**Don’t rely on PdfCraft for sensitive redactions.** A blacked-out name can remain in a picture description that a screen reader reads aloud. On Mac, one redaction erased the photo behind the word.",
       "**Changing one word can move a whole list.** Check bullets and indents after a text edit. PdfCraft also warns that Word export loses the layout.",
-      "**Try printing before you need a paper copy.** Print opened a dialog in Chrome but did nothing in Agent-Native Desktop.",
+      "**Printing takes an extra step in Agent-Native.** Print opens a PDF in your computer’s PDF viewer. Choose Print there, or use Chrome’s print dialog if you’re working in the browser.",
       "**Check paper size and color.** Users have reported A3 instead of A4 and color pages with grayscale selected.",
       "**Give the command-line tool a new filename.** It overwrites the original by default, as it did when we saved without a new name.",
     ],

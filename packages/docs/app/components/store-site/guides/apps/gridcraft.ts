@@ -386,7 +386,7 @@ export const gridcraft: AppGuide = {
   studies: {},
   notes: {
     "print-sheet":
-      "Excel lets you choose the area, orientation and scale. In Chrome, GridCraft let us print a selection, use landscape orientation and fit a sheet on one page. In Agent-Native Desktop, pressing Print did nothing.",
+      "Excel lets you choose the area, orientation and scale. In Chrome, GridCraft lets you print a selection, use landscape orientation and fit a sheet on one page. GridCraft can cut off text that spills into an empty neighboring column. Widen the column containing the text first. In Agent-Native, Print opens a PDF. Print it from your PDF viewer.",
     csv: "Both open CSV files in editable columns. GridCraft guesses the separator and text encoding, so check that the columns and characters look right.",
     tables:
       "Both can add a total row. In GridCraft, typing directly below a table didn’t extend it to include the new row.",
@@ -457,9 +457,9 @@ export const gridcraft: AppGuide = {
     ],
     [
       "Can I print a spreadsheet in GridCraft?",
-      "**Print opened a dialog in Chrome but did nothing in Agent-Native Desktop.** Both used the same version of GridCraft.",
-      "Our print test",
-      "#scoring",
+      "**Yes. In Agent-Native, Print opens a PDF.** Print it from your computer’s PDF viewer. Text that spills into an empty neighboring column can get cut off. Widen the column containing the text before printing.",
+      "How Agent-Native opens print previews",
+      "https://github.com/BuilderIO/agent-native-desktop/pull/3723",
     ],
     [
       "Can two people use the same GridCraft file?",
