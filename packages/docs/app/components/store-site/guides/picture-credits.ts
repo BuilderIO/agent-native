@@ -656,6 +656,10 @@ credit(
   "/store-preview/guides/shotcut/shotcut-tracking-clip.mp4",
   "/store-preview/guides/shotcut/shotcut-tracking-clip.webp",
 );
+credit(
+  works.goodFortuneCove,
+  "/store-preview/guides/shotcut/export-shotcut.webp",
+);
 
 for (const picture of Object.values(publisherScreens))
   if (picture && !pictures.has(picture.src))

@@ -451,11 +451,11 @@ export const squooshResize: StudyClip = {
 };
 
 export const ghosttySplit: StudyClip = {
-  src: "/store-preview/apps/ghostty-clip.mp4?v=ea5f85a741",
-  poster: "/store-preview/apps/ghostty-clip.webp?v=2e58689265",
+  src: "/store-preview/apps/ghostty-clip.mp4?v=1ce8b9fc19",
+  poster: "/store-preview/apps/ghostty-clip.webp?v=de564eb0fb",
   width: 1280,
   height: 800,
-  alt: "Ghostty with a list of harbor files and three passing checks. The window splits in two, with a fresh prompt on the right. Then the right side closes.",
+  alt: "Ghostty with a list of project files and three passing checks. The window splits in two, git status runs on the right, the divider widens and returns, and then the right pane closes.",
 };
 
 export const musescorePlay: StudyClip = {
