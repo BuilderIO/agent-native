@@ -258,9 +258,10 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "To use the same setup from another laptop or an iPad, you can host code-server yourself on a computer that stays on. Keep password protection enabled and use SSH or HTTPS for remote access.",
   ],
   ghostty: [
-    "Open straight into your shell on Mac or Linux with tabs, split panes and native system shortcuts. No account is required.",
-    "When an error is buried in a long log, search highlights every visible match and picks out the current one in a different color. Give Ghostty a shortcut and **it can drop down over your other apps for a quick command, then hide again**.",
-    "There is no Windows version. You change settings by editing a text file, and on Linux your tabs and panes do not reopen where you left them.",
+    "Ghostty opens straight to your shell without an account. You can **watch a server log beside the commands you run** and see which request triggered an error.",
+    "On a Mac, search highlights every visible match and marks the current one in a different color.",
+    "You can assign a shortcut to drop a terminal over your other apps and hide it again. This works on a Mac and some Linux desktops, but not on GNOME or X11.",
+    "On a Mac, you can set Ghostty to reopen your tabs and panes after you quit. Linux users need to arrange them again, and there’s no Windows version.",
   ],
   posthog: [
     "Connect your PostHog Cloud account to see which features people use and where they leave. When signups dip, **open a session recording from the funnel** to see what happened at that step.",
@@ -351,6 +352,11 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
 };
 
 export const appHighlights: Partial<Record<string, readonly string[]>> = {
+  ghostty: [
+    "Give each project its own tab",
+    "Drag panes into a new arrangement",
+    "Change settings in a text file",
+  ],
   zed: [
     "Review Git changes alongside your code",
     "Run commands in the built-in terminal",
