@@ -282,8 +282,8 @@
     "source": "https://eclecticlight.co/system-updates/",
     "secondSource": "https://github.com/blacktop/ipsw-diffs",
     "counted": 12,
-    "released": 7,
-    "unknown": 1
+    "released": 3,
+    "unknown": 5
   },
   "Firefox": {
     "source": "https://github.com/Homebrew/homebrew-cask/commits/HEAD/Casks/f/firefox.rb",
