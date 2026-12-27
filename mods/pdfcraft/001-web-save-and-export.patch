@@ -345,7 +345,7 @@ index d4dc91ffc..7b303a034 100644
              Some(crate::canvas::ViewAction::Split) => self.open_split(ctx, false),
              // Split before the selected pages: the dialog opens over the selection scope.
 diff --git a/crates/ui-egui/src/editing/tests.rs b/crates/ui-egui/src/editing/tests.rs
-index 97446c245..2e2bab291 100644
+index 97446c245..53bbdcb15 100644
 --- a/crates/ui-egui/src/editing/tests.rs
 +++ b/crates/ui-egui/src/editing/tests.rs
 @@ -180,6 +180,38 @@ fn refused_greek_in_a_winansi_times_resource_stays_editable_and_can_be_retried()
@@ -360,18 +360,18 @@ index 97446c245..2e2bab291 100644
 +    let dir = staging_dir("selected-pages");
 +    let (mut h, files, jobs) = shown_with_picks();
 +    let ctx = h.ctx.clone();
-+    h.state_mut().open_bytes(&ctx, "doc.pdf", None, crate::export_ui::tests::pages_pdf(12)).unwrap();
++    h.state_mut().open_bytes(&ctx, "doc.pdf", None, crate::export_ui::tests::pages_pdf(10)).unwrap();
 +    h.state_mut().set_option(&ctx, "organize", "on").unwrap();
 +    h.run_steps(3);
 +    assert!(h.query_by_label("Save selected pages").is_none(), "nothing is selected yet");
-+    h.state_mut().views[0].select_pages(&(2..11).collect::<Vec<_>>());
++    h.state_mut().views[0].select_pages(&(2..7).collect::<Vec<_>>());
 +    h.run_steps(2);
 +    h.get_by_label("Save selected pages").click();
 +    h.run_steps(1);
 +    assert!(h.state().pages_save.is_some() && files.requests().is_empty(), "the notice shows before the work starts");
 +    h.run_steps(4);
 +    let asked = files.requests();
-+    assert_eq!(asked.last().and_then(|r| r.file_name.as_deref()), Some("doc (pages 3-11).pdf"));
++    assert_eq!(asked.last().and_then(|r| r.file_name.as_deref()), Some("doc (pages 3-7).pdf"));
 +
 +    let dest = dir.join("out.pdf");
 +    answer_save(&mut h, &files, &jobs, &dest);
@@ -379,7 +379,7 @@ index 97446c245..2e2bab291 100644
 +    let mut session = pdfcraft_engine::Session::new();
 +    let id = session.open("out.pdf", None, Arc::new(saved.to_vec()), None).unwrap();
 +    let widths: Vec<f32> = session.get(id).unwrap().info.pages.iter().map(|p| p.width).collect();
-+    assert_eq!(widths, (203..=211).map(|w| w as f32).collect::<Vec<_>>());
++    assert_eq!(widths, (203..=207).map(|w| w as f32).collect::<Vec<_>>());
 +    let doc = h.state().views[0].id;
 +    assert!(!h.state().session.get(doc).unwrap().dirty, "the open document stays as it was");
 +}
@@ -576,7 +576,7 @@ index 000000000..0f1ec2f68
 +    Ok(())
 +}
 diff --git a/crates/ui-egui/src/workflows/export_ui.rs b/crates/ui-egui/src/workflows/export_ui.rs
-index 7c44ae1e8..bfe09cd33 100644
+index 7c44ae1e8..4551bab56 100644
 --- a/crates/ui-egui/src/workflows/export_ui.rs
 +++ b/crates/ui-egui/src/workflows/export_ui.rs
 @@ -7,6 +7,7 @@ use std::path::PathBuf;
@@ -896,7 +896,7 @@ index 7c44ae1e8..bfe09cd33 100644
          }
      }
  }
-@@ -365,3 +485,71 @@ struct ExportTask_ {
+@@ -365,3 +485,72 @@ struct ExportTask_ {
      pages: Vec<usize>,
      stem: String,
  }
@@ -949,16 +949,17 @@ index 7c44ae1e8..bfe09cd33 100644
 +    #[test]
 +    fn a_long_document_comes_out_as_one_archive_that_holds_every_page() {
 +        // More pages than a browser takes downloads at once, and one that isn't there.
-+        let (zip, end, said) = web_export(12, (0..13).collect());
++        let (zip, end, said) = web_export(100, (0..101).collect());
 +        assert_eq!(end, Bundled::Zip);
 +        let said = said.unwrap();
-+        assert!(said.contains("Exported 12 images") && said.contains("1 not exported: page 13"), "{said}");
-+        let mut zip = craft::zip::Archive::open(&zip, craft::zip::Limits { max_entries: 100, max_total_bytes: 1 << 26 }).unwrap();
-+        for page in 1..=12 {
++        assert!(said.contains("Exported 100 images") && said.contains("1 not exported: page 101"), "{said}");
++        let mut zip = craft::zip::Archive::open(&zip, craft::zip::Limits { max_entries: 200, max_total_bytes: 1 << 28 }).unwrap();
++        assert_eq!(zip.names().count(), 100);
++        for page in 1..=100 {
 +            let image = zip.read(&format!("doc_page_{page}.png"), 1 << 24).unwrap().unwrap();
-+            // The width in the PNG's header: each file is the page its name says.
-+            assert_eq!(image.get(..8), Some(&b"\x89PNG\r\n\x1a\n"[..]));
-+            assert_eq!(image.get(16..20), Some(&(200 + page as u32).to_be_bytes()[..]), "page {page}");
++            // Each file decodes, and its width says it is the page its name says.
++            let image = image::load_from_memory_with_format(&image, image::ImageFormat::Png).unwrap();
++            assert_eq!(image.width(), 200 + page, "page {page}");
 +        }
 +
 +        let (_, end, said) = web_export(1, vec![0]);
