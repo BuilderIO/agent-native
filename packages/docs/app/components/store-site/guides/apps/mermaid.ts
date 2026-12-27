@@ -16,7 +16,7 @@ export const mermaid: AppGuide = {
     "For diagrams that keep changing, **edit a line of text and the whole picture rearranges itself.** Save the text with your documentation so the next person can update it.",
   verdict: {
     intro:
-      "Mermaid Live Editor turns text into diagrams. When a process changes every week, **the time you spend rearranging boxes** can matter more than drawing the first version.",
+      "Mermaid Live Editor turns a few lines of text into a flowchart. When the plan changes, **how much rearranging will you have to do?**",
     good: [
       "**It’s at its best showing who does what, and when.** List the messages in order and the layout takes care of itself. Numbered steps, notes and “either this or that” boxes take a short line each.",
       "**Start with a working diagram.** Load a sample from the sidebar and replace its labels with your own. The picture changes as you type.",
@@ -92,7 +92,7 @@ export const mermaid: AppGuide = {
         },
       ],
     },
-    body: "**Save the Mermaid text as well as the picture**, so the next person can update it. There’s no PDF export; send a PNG if a colleague can’t open the SVG.",
+    body: "**Save the Mermaid text as well as the picture**, so the next person can update it. There’s no PDF export, so send a PNG if a colleague can’t open the SVG.",
     evidence: {
       label: "How Lucidchart handles Mermaid text",
       href: "https://help.lucid.co/hc/en-us/articles/29549366940948-Diagram-as-code-with-Mermaid-in-Lucidchart",
@@ -168,7 +168,7 @@ export const mermaid: AppGuide = {
       blocks: [
         {
           text: [
-            "**Mermaid makes handoffs easy to follow because events appear in the order you write them.** When a flight runs late, the diagram shows who checks the crew’s hours and who tells the passengers.",
+            "**Each handoff appears in the order you write it.** When a flight runs late, the diagram shows who checks the crew’s hours and who tells the passengers.",
           ],
         },
         {
@@ -222,7 +222,7 @@ export const mermaid: AppGuide = {
       blocks: [
         {
           text: [
-            "**Mermaid works well when you can describe the tables, keys and links in text.** If you need the diagram built from the database itself, Lucidchart documents a direct way to do that.",
+            "**Mermaid works well when you can describe the tables, keys and links in text.** Lucidchart can build the diagram directly from the database.",
           ],
         },
         {
@@ -332,7 +332,7 @@ export const mermaid: AppGuide = {
     ],
     [
       "Is my diagram private?",
-      "**It stays in your browser and in the page’s address**, according to the editor’s own notice. Anyone who has that address can read the diagram. Some export buttons and the AI repair send it to other services, and the page marks those when you point at them.",
+      "**Anyone with the page address can read your diagram.** The editor stores it in your browser and in the address itself.\n\nAI repair and some export options send your diagram to other services. Point at a button to check before you use it.",
       "Mermaid Live Editor’s privacy notice",
       "https://github.com/mermaid-js/mermaid-live-editor/blob/develop/src/lib/components/Privacy.svelte",
     ],
