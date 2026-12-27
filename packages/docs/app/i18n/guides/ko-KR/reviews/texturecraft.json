@@ -41,8 +41,8 @@
       "t": "**스튜디오에서 SPP 프로젝트나 Designer의 조정 가능한 SBSAR 재질을 공유한다면 Painter를 계속 사용하세요.** TextureCraft는 자체 프로젝트 형식을 사용합니다.\n\nPainter는 OpenColorIO 색상 설정도 지원합니다. TextureCraft에는 해당 설정이 표시되지만 비활성화되어 있습니다."
     },
     "rev:texturecraft:takeaway": {
-      "h": "2c43c8084e7f",
-      "t": "재질을 무료로 칠하고 마스크를 적용하고 싶다면 **새 소품에 TextureCraft를 사용해 보세요.** 평소 작업하는 크기의 모델을 사용하고, 저장한 프로젝트를 다시 열어 대상 앱에서 내보낸 파일을 확인하세요.\n\n팀에서 SPP 파일을 주고받거나 SBSAR 재질을 조정하거나 OpenColorIO에 의존한다면 **Painter를 계속 사용하세요.** 내보낸 이미지 폴더만으로는 그런 편집 기능을 사용할 수 없습니다."
+      "h": "c2e84cc34c53",
+      "t": "무료로 재질을 페인팅하고 마스킹하고 싶다면 **새 소품에 TextureCraft를 사용해 보세요**. 아직 알파 버전이므로 다시 작업해도 괜찮은 것을 선택하세요.\n\n평소 작업하는 크기의 모델을 사용하고, 저장한 프로젝트를 다시 열어 대상 앱에서 내보낸 파일을 확인하세요.\n\n팀에서 SPP 파일을 주고받거나 SBSAR 재질을 조정하거나 OpenColorIO에 의존한다면 **Painter를 계속 사용하세요**. 내보낸 이미지 폴더만으로는 그런 편집 기능을 사용할 수 없습니다."
     },
     "rev:texturecraft:feedback": {
       "h": "be52d520875c",
@@ -53,8 +53,8 @@
       "t": "TextureCraft는 3D 모델을 그릴 수 있는 무료 오픈 소스 앱으로, Painter와 비슷한 레이아웃을 사용합니다. 왼쪽에는 재질, 가운데에는 모델, 오른쪽에는 레이어가 있습니다. SPP 파일을 읽을 수 없으므로 공유된 Painter 프로젝트는 Painter에서 계속 작업해야 합니다."
     },
     "rev:texturecraft:v.intro": {
-      "h": "c17e8f6e74b7",
-      "t": "**TextureCraft는 새 3D 모델에 재질을 칠하고 레이어로 쌓을 수 있는 무료 앱입니다.** 아직 알파 버전이므로 다시 만들 수 있는 소품에 사용해 보고, 원래 SPP 레이어가 필요한 프로젝트에는 Painter를 사용하세요."
+      "h": "cd99e7d45d8a",
+      "t": "TextureCraft를 사용하면 3D 모델을 무료로 페인팅할 수 있습니다. Painter에서 프로젝트를 진행 중이라면 전환 여부는 **레이어와 마스크를 편집 가능한 상태로 유지하는 것**에 달려 있습니다."
     },
     "rev:texturecraft:v.good[0]": {
       "h": "b3e6ff7d76fc",
@@ -217,16 +217,16 @@
       "t": "SPP 파일을 읽을 수 없음"
     },
     "rev:texturecraft:compat.table.row[0].c[1]": {
-      "h": "b0f3d6c0c681",
-      "t": "TextureCraft 명령줄 도구는 Painter 프로젝트 12개를 모두 열지 못했습니다. 로드맵에도 SPP 파일을 읽는 기능이 없다고 나와 있습니다."
+      "h": "db9215a095dd",
+      "t": "TextureCraft의 명령줄 도구는 Painter 프로젝트 12개를 모두 **거부했습니다**. 로드맵에 따르면 SPP 리더는 제공할 계획이 없습니다."
     },
     "rev:texturecraft:compat.table.row[1].c[0]": {
       "h": "7a312ff52de6",
       "t": "개발팀 설명에 따르면 채우기 레이어 하나"
     },
     "rev:texturecraft:compat.table.row[1].c[1]": {
-      "h": "ccba5f67cbfa",
-      "t": "TextureCraft에 따르면 맵 폴더를 가져오면 개별 마스크나 레이어 없이 하나의 채우기 레이어가 됩니다. Painter에서 내보낸 파일로는 확인하지 않았습니다."
+      "h": "6b41d2e04749",
+      "t": "TextureCraft에 따르면 맵 폴더를 개별 마스크나 레이어가 **없는 단일 채우기 레이어로** 변환합니다. Painter에서 내보낸 파일로는 확인해 보지 않았습니다."
     },
     "rev:texturecraft:compat.table.row[2].c[0]": {
       "h": "a8d1bd49f3ba",

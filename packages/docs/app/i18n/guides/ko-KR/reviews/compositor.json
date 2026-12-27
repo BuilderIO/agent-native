@@ -9,8 +9,8 @@
       "t": "2026년 12월 테스트 · Compositor 2.1.1, 일부 항목은 1.9.5로 확인 · Apple silicon, macOS 26 이상"
     },
     "rev:compositor:intro": {
-      "h": "5b02c3e6fe2c",
-      "t": "Photoshop을 사용해 보셨다면 왼쪽의 도구와 오른쪽의 레이어가 익숙하실 거예요. Compositor는 그림을 더 넓게 볼 수 있습니다."
+      "h": "bf8609b03ee3",
+      "t": "Compositor는 Mac에서 사진, 텍스트, 효과를 조합하는 앱입니다. 오늘 바로 인쇄할 수 있는 포스터도 다음 달에는 **Photoshop에서 한 번 더 편집해야 할 수 있습니다**."
     },
     "rev:compositor:choice": {
       "h": "8b24839d118a",
@@ -57,8 +57,8 @@
       "t": "Compositor는 최신 Mac을 사용하고, 간단한 사진 편집기로 이미지를 편집해 주로 공유하는 분에게 잘 맞습니다. 레이어가 포함된 PSD 파일을 주고받는다면 Photoshop을 계속 사용하세요."
     },
     "rev:compositor:v.intro": {
-      "h": "edb7f99ddeb2",
-      "t": "**최근 Mac에서 계속 수정할 포스터와 표지를 만든다면 Compositor가 잘 맞습니다.** Photoshop 사용자에게 레이어를 넘겨야 한다면 일부 레이어는 더 이상 편집할 수 없습니다."
+      "h": "bf8609b03ee3",
+      "t": "Compositor는 Mac에서 사진, 텍스트, 효과를 조합하는 앱입니다. 오늘 바로 인쇄할 수 있는 포스터도 다음 달에는 **Photoshop에서 한 번 더 편집해야 할 수 있습니다**."
     },
     "rev:compositor:v.good[0]": {
       "h": "62e667f35c5d",
@@ -169,8 +169,8 @@
       "t": "19개 중 10개 통과"
     },
     "rev:compositor:compat.table.row[0].c[1]": {
-      "h": "041b72942535",
-      "t": "템플릿 19개 중 10개는 Compositor 1.9.5와 Photoshop에서 수정 사항이 유지된 상태로 제대로 보였습니다. 7개에서는 질감이나 음영이 사라졌고 2개에서는 색상이 달라졌습니다."
+      "h": "c39c9b59f32e",
+      "t": "19개 템플릿 중 10개는 Compositor 1.9.5에서 제대로 보였고, 편집 내용도 그대로 유지된 채 Photoshop에서 다시 열렸습니다. **7개는 텍스처나 음영이 사라졌고** 2개는 색상이 달라졌습니다."
     },
     "rev:compositor:compat.table.row[1].c[0]": {
       "h": "997503d55a90",
@@ -185,8 +185,8 @@
       "t": "10개 중 9개가 제대로 보임"
     },
     "rev:compositor:compat.table.row[2].c[1]": {
-      "h": "f7b45dae8268",
-      "t": "2.1.1에서 빈 레이어를 추가한 뒤에도 10개 중 9개가 Photoshop에서 제대로 보였습니다. 이 중 5개는 편집하기 어려워졌습니다. 별도의 포스터에서는 버전 1.9.5가 텍스트를 픽셀로 바꿨습니다."
+      "h": "cf83db56caa8",
+      "t": "2.1.1에서 빈 레이어를 추가한 뒤, 사본 10개 중 9개는 Photoshop에서 여전히 제대로 보였습니다. 이 9개 중 5개는 편집하기가 더 어려웠습니다. 별도의 포스터에서는 버전 1.9.5가 **글자를 픽셀로 변환했습니다**."
     },
     "rev:compositor:compat.table.row[3].c[0]": {
       "h": "8cd8a2e671f9",
@@ -389,8 +389,8 @@
       "t": "텍스트 레이어와 내보낸 결과 비교"
     },
     "orig:photoshop:plans": {
-      "h": "f62b7c325b25",
-      "t": "Adobe Photography 플랜에는 Photoshop과 Lightroom이 포함됩니다. 미국에서 연간 플랜을 월별로 결제하면 월 $19.99입니다. Lightroom을 쓰려고 이 플랜을 유지한다면 편집기를 바꿔도 비용을 아낄 수 없습니다. 가격은 2026년 12월에 확인했습니다."
+      "h": "203c94b75c74",
+      "t": "Adobe Photography 플랜에는 Photoshop과 Lightroom이 포함되며, 미국에서는 연간 약정으로 매월 청구할 때 **월 $19.99**입니다.\n\nLightroom을 사용하기 위해 이 플랜을 유지한다면, 사진 편집 앱을 바꿔도 비용을 아낄 수 없습니다. 가격은 2026년 12월에 확인했습니다."
     },
     "orig:photoshop:guideLink": {
       "h": "90710b6964b9",

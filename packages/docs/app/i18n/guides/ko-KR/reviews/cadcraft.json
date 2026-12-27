@@ -41,8 +41,8 @@
       "t": "**여러 도면에 걸쳐 시트를 관리한다면 AutoCAD를 계속 사용하세요.** CADCraft는 개별 시트에서 축척이 적용된 뷰를 지원하지만, 연결된 파일을 모으는 AutoCAD의 Sheet Set Manager와 eTransmit은 지원하지 않아요.\n\nDWG, 연결된 테이블, 연결된 도면 점수에는 CADCraft 데스크톱 앱이 포함돼요. 웹 버전에서는 연결된 도면을 첨부할 수 없어요."
     },
     "rev:cadcraft:takeaway": {
-      "h": "b602a1e806bc",
-      "t": "**AutoCAD로 다시 가져갈 필요가 없는 개인용 2D 도면이라면 CADCraft를 고려해 보세요.** 다른 사람의 도면으로 시작한다면 DXF 파일을 요청하세요. 자주 저장하고 백업도 보관하세요.\n\n**고객이 보낸 DWG, 3D 모델링, 여러 도면으로 구성된 시트 세트에는 AutoCAD를 계속 사용하세요.** CADCraft는 Visual LISP 지원이 부족하고 AutoCAD의 바이너리 플롯 스타일을 가져올 수 없어요."
+      "h": "9ef531d704e2",
+      "t": "**AutoCAD로 다시 가져올 필요가 없는 개인용 2D 도면이라면 CADCraft를 고려해 보세요.** 편집할 도면은 DXF로 요청하고, 받는 사람이 출력물만 필요하다면 PDF를 보내세요.\n\nAgent-Native에서 설치하는 초기 버전은 DWG를 열거나 링크된 도면을 첨부할 수 없습니다. 자동 저장 기능이 없으니 자주 저장하고 백업을 보관하세요.\n\n**고객의 DWG, 3D 모델링 또는 여러 도면으로 구성된 시트 세트를 다룬다면 AutoCAD를 계속 사용하세요.** CADCraft는 Visual LISP 지원이 제한적이며 AutoCAD의 바이너리 플롯 스타일을 가져올 수 없습니다."
     },
     "rev:cadcraft:feedback": {
       "h": "67f1acdfe41d",
@@ -53,8 +53,8 @@
       "t": "CADCraft의 무료 웹 앱은 AutoCAD로 다시 가져갈 필요가 없는 DXF 도면에 적합합니다. 고객이 편집 가능한 도면을 돌려받아야 하거나 3D 모델 또는 연결된 시트 세트가 필요하다면 AutoCAD를 계속 사용하세요."
     },
     "rev:cadcraft:v.intro": {
-      "h": "86b99370ba87",
-      "t": "**CADCraft는 DXF나 PDF로 공유할 수 있는 2D 도면을 만드는 무료 오픈소스 제도 앱이에요.** Agent-Native가 설치하는 초기 웹 버전은 DWG, 연결된 도면, 자동 저장을 지원하지 않으므로, 이런 기능이 필요한 고객 작업에는 AutoCAD를 계속 사용하세요."
+      "h": "659d6e85bae3",
+      "t": "CADCraft는 2D 도면을 그리는 무료 앱입니다. 고객이 수정할 도면을 보내왔다면, **상대방이 계속 편집할 수 있는 형식으로 돌려보낼 수 있을까요?**"
     },
     "rev:cadcraft:v.good[0]": {
       "h": "111a755d0b57",
@@ -189,16 +189,16 @@
       "t": "웹 버전에서 2개 중 0개"
     },
     "rev:cadcraft:compat.table.row[0].c[1]": {
-      "h": "c9a2905d61e3",
-      "t": "CADCraft는 DWG를 거부하고 DXF를 제안했어요. CADCraft에 따르면 데스크톱 앱은 DWG를 읽을 수 있지만, 저장할 때 객체가 빠질 수 있어요."
+      "h": "95810682fa88",
+      "t": "**CADCraft는 DWG를 거부하고** DXF를 제안했습니다. CADCraft는 데스크톱 앱에서 DWG를 읽을 수 있다고 안내하지만, 저장하면 일부 객체가 사라질 수 있습니다."
     },
     "rev:cadcraft:compat.table.row[1].c[0]": {
       "h": "a64bbacd8c75",
       "t": "20개 중 0개 통과"
     },
     "rev:cadcraft:compat.table.row[1].c[1]": {
-      "h": "0e2fe64ecc7a",
-      "t": "CADCraft는 DXF 18개를 모두 열었지만 DWG는 둘 다 열지 못했어요. 도면 14개는 두 앱에서 모두 제대로 보였어요. 그래도 사본 17개에 빈 레이어가 추가됐어요. 도면 하나에서는 드릴 주석 아래의 선 두 개가 짧아졌어요. AutoCAD는 저장된 사본 하나를 열지 못했어요."
+      "h": "dc400c074566",
+      "t": "CADCraft는 DXF 18개를 모두 열었고 DWG는 하나도 열지 못했습니다. 두 앱에서 도면 14개는 제대로 보였습니다. 그래도 복사본 17개에는 빈 레이어가 추가됐습니다. 한 도면에서는 드릴 메모 아래의 선 두 개가 짧게 잘렸습니다. **AutoCAD는 저장된 복사본 하나를 열지 못했습니다.**"
     },
     "rev:cadcraft:compat.table.row[2].c[0]": {
       "h": "ecaf4b6fcb42",
