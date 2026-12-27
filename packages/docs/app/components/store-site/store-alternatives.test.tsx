@@ -41,7 +41,8 @@ import { decodeHtml } from "./store-test-pages";
 const siteUrl = "https://www.agent-native.com";
 
 it("keeps the same two outside editors on the English and German Typora pages", () => {
-  const guide = alternatives.find(({ slug }) => slug === "typora")!;
+  const guide = alternatives.find(({ slug }) => slug === "typora");
+  assert(guide);
   for (const locale of ["en-US", "de-DE"]) {
     expect(guideApps(guide, locale)).toEqual([]);
     expect(guideAppNames(guide, locale, {}).split(", ").sort()).toEqual([
