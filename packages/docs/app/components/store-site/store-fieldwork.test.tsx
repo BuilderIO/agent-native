@@ -1818,14 +1818,17 @@ it.each([
   },
 );
 
-it("grades only the three apps that completed the dictation test", () => {
+// oracle-change: Wispr Flow completed all three recordings in a later session on the same Mac.
+it("grades four dictation apps including the later Wispr Flow session", () => {
   const trial = storeFieldwork("en-US", "wispr-flow")?.trial;
   assert(trial?.apart);
   expect(trial.runs.map((run) => run.app)).toEqual([
     "Handy",
     "Hex",
     "OpenWhispr",
+    "Wispr Flow",
   ]);
+  expect(trial.ownSession).toEqual(["Wispr Flow"]);
   const scores = speedScores(
     ["Handy", "Hex", "OpenWhispr", "Wispr Flow"],
     trial,
@@ -1833,7 +1836,7 @@ it("grades only the three apps that completed the dictation test", () => {
   expect(scores[0]?.score).toBe(100);
   expect(scores[1]?.score).toBeCloseTo(46.64, 2);
   expect(scores[2]?.score).toBeCloseTo(24.56, 2);
-  expect(scores[3]).toBeNull();
+  expect(scores[3]?.score).toBeCloseTo(57.31, 2);
 });
 
 // oracle-change: Superhuman now has its own paired trial. Gmail and Mail retain the Gmail retest.
