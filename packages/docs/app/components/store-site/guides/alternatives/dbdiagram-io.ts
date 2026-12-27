@@ -4,7 +4,7 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const dbdiagramIoAlternatives: AlternativesGuide = {
   slug: "dbdiagram-io",
-  lead: "A database diagram can look complete even when a key is missing. Before moving out of dbdiagram.io, you’ll want to know **which links survive an edit**.",
+  lead: "If you move a design out of dbdiagram.io, **what happens to the links between tables** when you edit it and bring it back?",
   overview:
     "ChartDB can start from SQL or a live database and write SQL without an account. For teams editing the same diagram, a dbdiagram.io Personal Pro subscriber can invite up to four free editors.",
   compatibility: {
