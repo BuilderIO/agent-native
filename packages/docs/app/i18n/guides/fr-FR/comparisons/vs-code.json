@@ -1001,12 +1001,12 @@
       "t": "Aucune trace publique"
     },
     "gr:alternatives/vs-code:Cursor:Performance.s": {
-      "h": "4693b95c5b1d",
-      "t": "Nous n’avons pas chronométré Cursor depuis qu’il est devenu Grok Build."
+      "h": "2e9bdaaf987f",
+      "t": "Cursor et VS Code ont pris à peu près le même temps sur trois tâches avec de gros fichiers. Il n’y a pas encore de lettre, car Zed n’a pas terminé le même test."
     },
     "gr:alternatives/vs-code:Cursor:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Non testé"
+      "h": "f83d298e6751",
+      "t": "Non noté"
     },
     "gr:alternatives/vs-code:VS Code (OSS):Features.s": {
       "h": "585f6e7e2cf3",

@@ -833,12 +833,12 @@
       "t": "Sin puntuar"
     },
     "gr:reviews/zed:Cursor:Performance.s": {
-      "h": "4693b95c5b1d",
-      "t": "No hemos cronometrado Cursor desde que se convirtió en Grok Build."
+      "h": "2e9bdaaf987f",
+      "t": "Cursor y VS Code tardaron aproximadamente lo mismo en tres tareas con archivos grandes. Todavía no hay ninguna nota porque Zed aún no ha terminado la misma prueba."
     },
     "gr:reviews/zed:Cursor:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "No probado"
+      "h": "f83d298e6751",
+      "t": "Sin nota"
     },
     "rev:zed:note:open-source": {
       "h": "384c4e9dd500",

@@ -765,20 +765,12 @@
       "t": "評価対象外"
     },
     "gr:alternatives/powerpoint:Google Slides:Compatibility.s": {
-      "h": "4f4bec59348b",
-      "t": "Googleアカウントが必要なGoogle Slidesでは、PowerPointファイルを開いていません。"
+      "h": "59e9078f4689",
+      "t": "1 つのプレゼンテーションを計測しました。PowerPoint ファイルの一式が Google Slides で編集と保存を経た後にどの程度保持されるかは、まだ確認していません。"
     },
     "gr:alternatives/powerpoint:Google Slides:Compatibility.st": {
-      "h": "6cd49c0652e4",
-      "t": "まだテストできません"
-    },
-    "gr:alternatives/powerpoint:Google Slides:Performance.s": {
-      "h": "7c40b94ad1b9",
-      "t": "Google Slidesと他のアプリを公平に速度比較する方法が見つかりませんでした。Googleのサーバーと連携するため、計測時間にはインターネット接続の影響も含まれます。"
-    },
-    "gr:alternatives/powerpoint:Google Slides:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "まだテストできません"
+      "h": "51e3a01219f2",
+      "t": "未テスト"
     },
     "gr:alternatives/powerpoint:Microsoft PowerPoint:Performance.s": {
       "h": "1f2aaa9cc3aa",
@@ -795,6 +787,22 @@
     "cmp:powerpoint:speed[Open Slide]": {
       "h": "ee0be74a2a30",
       "t": "このスピード評価は、PowerPointではなく、Open SlideをPitchとDeckCraftと比較した計時に基づきます。より厳しい数え方ではCに近いです。"
+    },
+    "cmp:powerpoint:trial.scope": {
+      "h": "f3a525350424",
+      "t": "開く処理は 3 ラウンド、各書き出しは 5 ラウンド · Mac · 2026年12月27日"
+    },
+    "cmp:powerpoint:trial.summary": {
+      "h": "9e1c262ba2cb",
+      "t": "Google Slides は PDF を 19 秒で作成しました。DeckCraft は 3 分以上かかりましたが、PowerPoint ファイルの保存は 0.18 秒で、Google の 6.11 秒と比べて速かったです。"
+    },
+    "cmp:powerpoint:trial.method": {
+      "h": "f4e7b6fa4283",
+      "t": "1 台の Mac で、Chrome 159 で同じ 465 スライドの PowerPoint プレゼンテーションの新しいコピーを開きました。Google Slides はオンラインで実行し、DeckCraft web 0.20.0 はローカルで実行しました。Google は計測前にファイルを変換し、310 件のスライド番号が失われました。DeckCraft はフォントを置き換えました。最後のスライドとそのロゴが表示され、そのサムネイルが選択された時点で計測を終えました。書き出しについては、ダウンロードが完了するまでを計測しました。1 ラウンド目では、Google のプレースホルダー PDF を再試行しました。完了した 20 件の書き出しはすべて 465 ページまたはスライドがあり、各アプリがインポートしたテキストと一致していました。どちらのアプリを先に実行するかを、Google を先にして交互に変えました。3 ラウンド実行し、時間が 15% を超えてばらついたため、両方の書き出しに 2 ラウンド追加しました。Google の PowerPoint ダウンロードにはネットワークの待ち時間が含まれ、5.1 秒から 9.1 秒の範囲でした。その範囲を中央値で割った値は、そのダウンロードで 65.4%、Google の PDF で 23.3%、DeckCraft の PowerPoint ファイルで 15.2% でした。"
+    },
+    "cmp:powerpoint:trial.gn[Google Slides]": {
+      "h": "2ba6c04f4a8d",
+      "t": "1 台の Mac で、465 スライドのデッキを開いて書き出す時間を DeckCraft と比較して計測しました。Google Slides はオンラインで実行し、DeckCraft はローカルで実行しました。PowerPoint はこのテストの対象外でした。"
     }
   }
 }

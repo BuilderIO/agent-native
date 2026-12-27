@@ -765,20 +765,12 @@
       "t": "Nicht bewertet"
     },
     "gr:alternatives/powerpoint:Google Slides:Compatibility.s": {
-      "h": "4f4bec59348b",
-      "t": "Wir haben die PowerPoint-Dateien nicht in Google Slides geöffnet. Dafür ist ein Google-Konto erforderlich."
+      "h": "59e9078f4689",
+      "t": "Wir haben eine Präsentation zeitlich gemessen. Wir haben noch nicht geprüft, wie gut sich ein Satz von PowerPoint-Dateien in Google Slides bearbeiten und speichern lässt."
     },
     "gr:alternatives/powerpoint:Google Slides:Compatibility.st": {
-      "h": "6cd49c0652e4",
-      "t": "Noch nicht testbar"
-    },
-    "gr:alternatives/powerpoint:Google Slides:Performance.s": {
-      "h": "7c40b94ad1b9",
-      "t": "Wir haben keine faire Möglichkeit gefunden, Google Slides mit den anderen Apps hier zeitlich zu vergleichen. Die App nutzt Googles Server, daher würden unsere Messzeiten teilweise auch die Internetverbindung erfassen."
-    },
-    "gr:alternatives/powerpoint:Google Slides:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "Noch nicht testbar"
+      "h": "51e3a01219f2",
+      "t": "Nicht getestet"
     },
     "gr:alternatives/powerpoint:Microsoft PowerPoint:Performance.s": {
       "h": "1f2aaa9cc3aa",
@@ -795,6 +787,22 @@
     "cmp:powerpoint:speed[Open Slide]": {
       "h": "ee0be74a2a30",
       "t": "Dieser Geschwindigkeitsbuchstabe stammt aus der Zeitmessung von Open Slide im Vergleich zu Pitch und DeckCraft, nicht zu PowerPoint. Nahe an einem C bei strengerer Zählung."
+    },
+    "cmp:powerpoint:trial.scope": {
+      "h": "f3a525350424",
+      "t": "Drei Runden zum Öffnen und fünf für jeden Export · Mac · 27. Dezember 2026"
+    },
+    "cmp:powerpoint:trial.summary": {
+      "h": "9e1c262ba2cb",
+      "t": "Google Slides hat das PDF in 19 Sekunden erstellt. DeckCraft brauchte über drei Minuten, hat eine PowerPoint-Datei aber in 0.18 Sekunden gespeichert, gegenüber Googles 6.11 Sekunden."
+    },
+    "cmp:powerpoint:trial.method": {
+      "h": "f4e7b6fa4283",
+      "t": "Wir haben frische Kopien derselben PowerPoint-Präsentation mit 465 Folien in Chrome 159 auf einem Mac geöffnet. Google Slides lief online und DeckCraft web 0.20.0 lief lokal. Google hat die Datei vor der Zeitmessung umgewandelt und dabei 310 Foliennummern verloren. DeckCraft hat Schriftarten ersetzt. Wir haben gestoppt, als die letzte Folie und ihr Logo erschienen und ihre Miniaturansicht ausgewählt war. Für Exporte haben wir bis zum abgeschlossenen Download gemessen. Wir haben ein Platzhalter-PDF von Google in Runde eins erneut versucht. Alle 20 abgeschlossenen Exporte hatten 465 Seiten oder Folien und stimmten mit dem Text überein, den jede App importiert hatte. Wir haben abgewechselt, welche App zuerst an der Reihe war, beginnend mit Google. Wir haben drei Runden durchgeführt und für beide Exporte zwei hinzugefügt, weil die Zeiten um mehr als 15% schwankten. Googles PowerPoint-Download enthielt die Netzwerkwartezeit und reichte von 5.1 bis 9.1 Sekunden. Die Spanne geteilt durch den Median betrug 65.4% für diesen Download, 23.3% für Googles PDF und 15.2% für DeckCrafts PowerPoint-Datei."
+    },
+    "cmp:powerpoint:trial.gn[Google Slides]": {
+      "h": "2ba6c04f4a8d",
+      "t": "Wir haben das Öffnen und Exportieren eines Foliensatzes mit 465 Folien gegen DeckCraft auf einem Mac gemessen. Google Slides lief online und DeckCraft lief lokal. PowerPoint war außerhalb dieses Tests."
     }
   }
 }
