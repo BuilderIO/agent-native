@@ -1526,13 +1526,12 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "**Code moved to another file normally reads as a large deletion plus a large addition**. Watch the block travel to its new place, then read only what is left.",
     points: [
-      "Moved runs fold into a row in both files that says where the code went and how many lines it holds, so you can jump between the two ends.",
-      "Lines that were also edited stay visible in both files for you to read.",
-      "Pressing the shortcut again brings every line back.",
+      "Moved runs fold into a row in both files showing where the code went and how many lines it holds.",
+      "Lines that were also edited stay visible in both files.",
       "Only long unchanged runs fold (ten lines of code, or five when a whole file moved), copied or reindented code does not, comparisons over 200,000 lines or 12 million characters are too large to check, and review comments on folded lines stay hidden until you show the lines again.",
     ],
     howTo:
-      "Open changes from several files in one diff and press Option-F7, or use the arrows button in the editor title bar. Click a file name on a folded row to jump to the other end.",
+      "Open changes from several files in one diff and press Option-F7 (or use the arrows button in the editor title bar). Click a file name on a folded row to jump to the other end, or press Option-F7 again to show every line.",
   },
   "vscode-pr-map": {
     intro:
