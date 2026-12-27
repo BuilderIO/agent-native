@@ -1946,7 +1946,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "**Get the shortest SQL join between two tables in the diagram**, including through intermediate tables when needed. You copy the result to use in your own query.",
     points: [
-      "The mod builds the FROM and JOIN clauses along the shortest foreign key path between your two tables.",
+      "You get the FROM and JOIN clauses for the shortest foreign key path between your two tables.",
       "If several shortest paths tie, choose the foreign key to follow. Parallel keys are listed separately.",
       "Identifier quoting follows the database set in your diagram.",
       "If no foreign key path connects the tables, the dialog says so and offers nothing to copy.",
