@@ -20,7 +20,7 @@ export const concat: AppGuide = {
     good: [
       "**You can take your captions with you.** Fix mistakes in the caption list beside the video and export the corrected words and timings as an SRT file you can reuse outside Concat.",
       "**You can finish a video without paying.** You don’t need an account, and our export had no watermark (we didn’t check 4K). In CapCut, some caption options can trigger a Pro prompt at export.",
-      "**Moving a file doesn’t mean rebuilding the edit.** Concat flags the clips that use a video you’ve moved, and locating it once reconnects them.",
+      "**Moving a file doesn’t mean rebuilding the edit.** Concat flags the clips that use a video you’ve moved, and locating it once reconnects them all. They stayed connected after we saved and reopened.",
     ],
     bad: [
       "**Subtitles can run past the last shot.** If an imported subtitle file is longer than your edit, the export keeps going over a black screen. Remove any lines past the last shot before exporting.",
@@ -74,7 +74,7 @@ export const concat: AppGuide = {
       kind: "images",
       id: "correct-captions",
       heading: "How much work is it to fix automatic captions?",
-      body: "**Not much if Concat gets the same word wrong throughout.** Replace all fixes every one at once, and you can save the corrected captions as an SRT file for another app.\n\nYou can also make them larger or put a dark strip behind them. Style them in the Text panel, because a new style in the caption-generation panel doesn’t change captions you already have.",
+      body: "**Not much if Concat gets the same word wrong throughout.** Replace all fixes every one at once.\n\nYou can also make them larger or put a dark strip behind them. Style them in the Text panel, because a new style in the caption-generation panel doesn’t change captions you already have.",
       images: [
         {
           label: "Concat, corrected words",
@@ -93,7 +93,7 @@ export const concat: AppGuide = {
       kind: "images",
       id: "speed-curves",
       heading: "What happens to your edit when you change a clip’s speed?",
-      body: "**Captions keep up with the voice, but you may have to close gaps yourself.** When we sped up and slowed down a narration, its captions shifted to match.\n\nWe haven’t checked the timing by ear.\n\nThe next clip doesn’t move over when one gets shorter. One of our clips left an empty gap after it, so you’d have to drag the next one into place.",
+      body: "**Captions keep up with the voice, but you may have to close gaps yourself.** When we sped up and slowed down a narration, its captions shifted to match. We haven’t checked the timing by ear.\n\nThe next clip doesn’t move over when one gets shorter. One of our clips left an empty gap after it, so you’d have to drag the next one into place.",
       images: [
         {
           label: "Concat, voiceover",
@@ -112,7 +112,7 @@ export const concat: AppGuide = {
       kind: "images",
       id: "vertical-video",
       heading: "Can you make one video for both TikTok and YouTube?",
-      body: "**Yes, but expect to reframe it shot by shot.** In a wide video, vertical clips get black bars at the sides unless you enlarge them.\n\nYou can zoom and pan within a shot to keep the subject in view.\n\nWe’ve only exported a vertical version, and it was made from animated photos, so try a recording from your own phone before you switch.",
+      body: "**Yes, but expect to reframe it shot by shot.** In a wide video, vertical clips get black bars at the sides unless you enlarge them. You can also zoom and pan within a shot to keep the subject in view.\n\nWe’ve only exported a vertical version, and it was made from animated photos, so try a recording from your own phone before you switch.",
       images: [
         {
           label: "Concat, vertical crop",
@@ -154,7 +154,7 @@ export const concat: AppGuide = {
           app: "CapCut project",
           cells: [
             { status: "partial", text: "One-way import" },
-            "Our simple project opened with all three clips in order. In a larger one, which we’d never opened in CapCut, the five shots, two sound clips and six text blocks came in.",
+            "Our simple project opened with all three clips in order, though deleting the middle one left a gap. In a larger one, which we’d never opened in CapCut, the five shots, two sound clips and six text blocks came in.",
           ],
         },
         {
@@ -175,7 +175,7 @@ export const concat: AppGuide = {
       caption:
         "There’s no grade for this import, because we couldn’t find 10 published CapCut projects with their original media. Only our 18-second edit came from CapCut itself. We haven’t tried encrypted or complex projects, vertical phone footage, 4K camera footage or HDR.",
     },
-    body: "**Keep the original CapCut project.** Only the basic cut is likely to come across.\n\nEffects, filters, transitions, stickers, keyframes and masks stay behind. All three clips from our simple project arrived in order, but deleting the middle one left a gap in the timeline.\n\n**Select the individual project folder.** Choosing its parent folder gives an error.",
+    body: "**Keep the original CapCut project.** Only the basic cut is likely to come across. Effects, filters, transitions, stickers, keyframes and masks stay behind.\n\n**Select the individual project folder.** Choosing its parent folder gives an error.",
     evidence: {
       label: "What Concat leaves out on import",
       href: "https://github.com/jub0t/Concat/blob/v0.2.14/src/crates/concat-host/src/capcut.rs#L90-L95",
@@ -334,7 +334,7 @@ export const concat: AppGuide = {
     ],
     [
       "Can Concat caption a video offline?",
-      "**Yes, once you’ve downloaded a speech model.** Concat misheard two words from a clear computer voice, so proofread names and similar-sounding words before posting.",
+      "**Yes, once you’ve downloaded a speech model.** The audio then stays on your device. Proofread names and similar-sounding words before posting.",
       "How Concat makes captions",
       "https://concatapp.com/guides/auto-captions",
     ],
@@ -343,12 +343,6 @@ export const concat: AppGuide = {
       "Use **Fill** if you can crop the edges, or fit the entire shot inside the vertical frame with a blurred background. Check whether anyone walks out of the crop.",
       "Concat’s vertical video guide",
       "https://concatapp.com/guides/vertical-video",
-    ],
-    [
-      "Will I lose my Concat edits if I move the footage?",
-      "**No, as long as you still have the moved file.** Point Concat to a moved video once and every clip that uses it comes back. The links held after we saved and reopened the project.",
-      "How we tried moving footage",
-      "#scoring",
     ],
     [
       "Does Concat run on my phone or computer?",

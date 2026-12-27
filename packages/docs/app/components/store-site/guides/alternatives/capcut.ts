@@ -34,11 +34,12 @@ export const capcutAlternatives: AlternativesGuide = {
         "**CapCut is at its best when you start from a template on your phone.** The computer version has a smaller gallery, and some tools need a Pro plan before you can export.",
       good: [
         "**Start with a template on your phone.** Replace the photos and clips in an existing design with your own.",
-        "**Add captions on any of the three platforms.** CapCut documents automatic captions on phones, computers and the web. Desktop and web users can also import a subtitle file.",
+        "**Add captions wherever you edit.** CapCut has automatic captions on phones, computers and the web. On desktop and web you can also import a subtitle file.",
+        "**Exports finish quickly.** A one-minute video took 4.8 seconds on a Mac, the fastest of the four editors we timed.",
       ],
       bad: [
-        "**A single Pro effect can hold up an export.** CapCut says you can try paid tools while editing, but you must remove or replace them, or upgrade, before exporting. Some automatic caption options also require Pro.",
-        "**The desktop gallery is smaller.** CapCut lists official templates there, while community templates stay on the phone app.",
+        "**A single Pro effect can hold up an export.** You can try paid tools while editing, but you must remove or replace them, or upgrade, before exporting. Some automatic caption options also require Pro.",
+        "**The desktop gallery is smaller.** It has CapCut’s official templates, while community templates stay on the phone app.",
       ],
       quotes: [
         {
@@ -154,7 +155,7 @@ export const capcutAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Concat suits captioned shorts you make on a computer. You can correct the words beside the picture and save them as a separate subtitle file.",
+          "Concat suits **captioned shorts you make on a computer**. You can correct the words beside the picture and save them as a separate subtitle file.",
         good: [
           "**Speed up speech without retiming every caption.** When we sped up a narration in Concat, its captions moved along with it.",
           "**Keep the whole shot in a vertical frame.** You can blur the empty space behind a wide clip. If the subject is in the middle, you can fill the frame and crop the edges instead.",
@@ -242,10 +243,10 @@ export const capcutAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Kdenlive suits interviews, where the color of each shot and the timing of the subtitles can both be checked in the same project. One Linux app store reviewer has made documentaries in it for seven years.",
+          "Kdenlive suits **interviews, where shots need to match and subtitles need care**. One Linux app store reviewer has made documentaries in it for seven years.",
         good: [
-          "**Match color across shots.** Color wheels sit beside scopes, so the brightness and color of two shots can be compared.",
-          "**Keep captions separate from the picture.** Each subtitle has its own place on the timeline, separate from the picture, so where a line starts and ends can be checked against the audio.",
+          "**Match color across shots.** Color wheels sit beside scopes, so you can compare the brightness and color of two shots.",
+          "**Keep captions separate from the picture.** Subtitles have their own track on the timeline, so you can check where each line starts and ends against the audio.",
         ],
         bad: [
           "**A tutorial can help you get started.** Some Linux app store reviewers found Kdenlive hard to learn at first. One said the editor became easy to use after a few tutorials.",
@@ -326,10 +327,10 @@ export const capcutAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Shotcut covers basic edits on older computers. One editor reported good results on a 2014 MacBook Pro.",
+          "Shotcut covers **basic edits on older computers**. One editor reported good results on a 2014 MacBook Pro.",
         good: [
           "**Make captions from a recording.** You download a speech model from the Speech to Text window. We haven’t tried it.",
-          "**Reuse the settings you like.** Shotcut lists saved layouts and filter presets. Its Elements panel includes animated text, transitions and graphics.",
+          "**Reuse the settings you like.** You can save layouts and filter presets. The Elements panel includes animated text, transitions and graphics.",
         ],
         bad: [
           "**Text, size and position live under Filters.** One Linux app store reviewer says the filters take some learning.",
@@ -407,8 +408,9 @@ export const capcutAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "If someone sends you a rough cut, FilmCraft lists several ways to bring it in. Its makers call it an alpha, so check the clips, titles and transitions before you take over an edit.",
+          "FilmCraft suits **short videos you’ll finish yourself**. Its makers call it an alpha, so check a complete export before you rely on it.",
         good: [
+          "**Drag along the timeline and the picture follows.** Of the four editors we timed, FilmCraft’s Mac app was also the quickest to open a project and bring in footage. We haven’t timed the web edition Get installs.",
           "**Keep captions editable.** We corrected an imported subtitle and could still edit it after reopening the project. You can burn the words into the video or save a separate subtitle file.",
         ],
         bad: [
@@ -509,9 +511,9 @@ export const capcutAlternatives: AlternativesGuide = {
         },
       ],
       caption:
-        "Our 18-second edit was the only project we tested that came from CapCut. A script made the Linux example, and we never opened it in CapCut. We couldn’t find 10 published projects with their original media, so we didn’t grade this import. We didn’t test encrypted projects. We tried one MP4 with a separate caption file.",
+        "Only one project we tried came from CapCut, an 18-second edit. We couldn’t find 10 published projects with their original media, so this import has no grade. We didn’t test encrypted projects.",
     },
-    body: "Save your subtitles separately. In CapCut on a computer, choose SRT at export if it’s offered for your automatic captions.\n\nKeep any files you imported, too. **Text overlays and some imported captions can be left out.**\n\nCheck the license before reusing music from CapCut. Keep your original clips and export a reference video, so you can compare the rebuilt edit.\n\nMoving from Kdenlive to FilmCraft? FilmCraft opened one Kdenlive timeline with its cuts and media links intact.\n\nThe titles were empty and the color adjustments were missing, and three transitions became crossfades.",
+    body: "Save your subtitles separately. In CapCut on a computer, choose SRT at export if it’s offered for your automatic captions.\n\nKeep any files you imported, too. **Text overlays and some imported captions can be left out.**\n\nCheck the license before reusing music from CapCut. Keep your original clips and export a reference video, so you can compare the rebuilt edit.",
     evidence: {
       label: "How to save captions from CapCut",
       href: "https://www.capcut.com/resource/how-to-edit-subtitles-in-capcut",

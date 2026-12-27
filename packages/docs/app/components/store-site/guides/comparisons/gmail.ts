@@ -132,10 +132,10 @@ export const gmail: GuideData = {
         id: "shortcuts",
         name: "Keyboard shortcuts",
         values: ["verified", "verified", "verified"],
-        note: "Many Gmail shortcuts are off until you turn them on in Settings. Our listing says you can work through your inbox from the keyboard. Thunderbird lists Keyboard Shortcuts in its app menu.",
+        note: "Many Gmail shortcuts are off until you turn them on in Settings. In Agent-Native Mail, j and k or the arrow keys move through conversations. Thunderbird lists Keyboard Shortcuts in its app menu.",
         sources: [
           "https://support.google.com/mail/answer/6594?hl=en",
-          "https://www.agent-native.com/apps/store/mail/",
+          "https://github.com/BuilderIO/agent-native/blob/main/templates/mail/app/components/email/EmailList.tsx",
           "https://github.com/thunderbird/thunderbird-desktop/blob/79386e4eb5f7e185cb58f6f158041a1fe05714d4/mail/locales/en-US/messenger/appmenu.ftl",
         ],
       },
