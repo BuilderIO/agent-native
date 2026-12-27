@@ -23,7 +23,7 @@ export const gradeReasons: Partial<
     openDAW: {
       Development: {
         sentence:
-          "openDAW’s first dated release notes came out on November 30, 2026, and we found no dated releases of the app before that.",
+          "We confirmed openDAW updates in seven months. We couldn’t verify public updates in the other five.",
         status: "No public record",
       },
     },
@@ -923,13 +923,6 @@ export const gradeReasons: Partial<
     },
   },
   "alternatives/lucidchart": {
-    Excalidraw: {
-      Development: {
-        sentence:
-          "The dated releases we found cover Excalidraw’s drawing library and paid service, leaving no dated record for the free web app.",
-        status: "No dated releases",
-      },
-    },
     Lucidchart: {
       Compatibility: {
         sentence: "We haven’t tested this. It needs a Lucidchart account.",
@@ -949,8 +942,8 @@ export const gradeReasons: Partial<
     "Mermaid Live Editor": {
       Development: {
         sentence:
-          "We couldn’t find dated releases for Mermaid Live Editor itself, separate from the diagram language it uses.",
-        status: "No dated releases",
+          "We confirmed changes to Mermaid Live Editor in seven months. We couldn’t verify updates to the editor itself in the other five.",
+        status: "No public record",
       },
       Performance: {
         sentence:
@@ -1038,18 +1031,11 @@ export const gradeReasons: Partial<
     },
   },
   "alternatives/miro": {
-    Excalidraw: {
-      Development: {
-        sentence:
-          "The dated releases we found cover Excalidraw’s drawing library and paid service, leaving no dated record for the free web app.",
-        status: "No dated releases",
-      },
-    },
     "Mermaid Live Editor": {
       Development: {
         sentence:
-          "We couldn’t find dated releases for Mermaid Live Editor itself, separate from the diagram language it uses.",
-        status: "No dated releases",
+          "We confirmed changes to Mermaid Live Editor in seven months. We couldn’t verify updates to the editor itself in the other five.",
+        status: "No public record",
       },
       Performance: {
         sentence:
@@ -1086,18 +1072,11 @@ export const gradeReasons: Partial<
     },
   },
   "alternatives/omnigraffle": {
-    Excalidraw: {
-      Development: {
-        sentence:
-          "The dated releases we found cover Excalidraw’s drawing library and paid service, leaving no dated record for the free web app.",
-        status: "No dated releases",
-      },
-    },
     "Graphviz Online": {
       Development: {
         sentence:
-          "We found no dated releases for Graphviz Online itself, the web editor used here.",
-        status: "No dated releases",
+          "We confirmed a March update to Graphviz Online. We couldn’t verify updates to the web editor in the other eleven months.",
+        status: "No public record",
       },
       Performance: {
         sentence:
@@ -1480,13 +1459,6 @@ export const gradeReasons: Partial<
     },
   },
   "alternatives/tldraw": {
-    Excalidraw: {
-      Development: {
-        sentence:
-          "The dated releases we found cover Excalidraw’s drawing library and paid service, leaving no dated record for the free web app.",
-        status: "No dated releases",
-      },
-    },
     tldraw: {
       Compatibility: {
         sentence:
@@ -1495,8 +1467,8 @@ export const gradeReasons: Partial<
       },
       Development: {
         sentence:
-          "The release notes we found cover tools for developers, so they can’t tell us when the tldraw web app changed.",
-        status: "No dated releases",
+          "We confirmed updates to tldraw’s web app in eight months. We couldn’t verify when changes reached the site in the other four.",
+        status: "No public record",
       },
     },
     AFFiNE: {
@@ -1923,13 +1895,6 @@ export const gradeReasons: Partial<
     EffectCraft: {},
   },
   "reviews/excalidraw": {
-    Excalidraw: {
-      Development: {
-        sentence:
-          "The dated releases we found cover Excalidraw’s drawing library and paid service, leaving no dated record for the free web app.",
-        status: "No dated releases",
-      },
-    },
     Miro: {
       Compatibility: {
         sentence: "We haven’t tested this. It needs a Miro account.",
@@ -2027,8 +1992,8 @@ export const gradeReasons: Partial<
     "Graphviz Online": {
       Development: {
         sentence:
-          "We found no dated releases for Graphviz Online itself, the web editor used here.",
-        status: "No dated releases",
+          "We confirmed a March update to Graphviz Online. We couldn’t verify updates to the web editor in the other eleven months.",
+        status: "No public record",
       },
       Performance: {
         sentence:
@@ -2321,8 +2286,8 @@ export const gradeReasons: Partial<
     "Mermaid Live Editor": {
       Development: {
         sentence:
-          "We couldn’t find dated releases for Mermaid Live Editor itself, separate from the diagram language it uses.",
-        status: "No dated releases",
+          "We confirmed changes to Mermaid Live Editor in seven months. We couldn’t verify updates to the editor itself in the other five.",
+        status: "No public record",
       },
       Performance: {
         sentence:
@@ -2469,7 +2434,7 @@ export const gradeReasons: Partial<
     openDAW: {
       Development: {
         sentence:
-          "openDAW’s first dated release notes came out on November 30, 2026, and we found no dated releases of the app before that.",
+          "We confirmed openDAW updates in seven months. We couldn’t verify public updates in the other five.",
         status: "No public record",
       },
     },
