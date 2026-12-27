@@ -99,13 +99,13 @@ export const onenote: GuideData = {
       {
         id: "ink-to-text",
         name: "Turn handwriting into text",
-        values: ["verified", "partial", "unknown"],
+        values: ["verified", "partial", "missing"],
         sources: [
           "https://vteo.vt.edu/tutorials/onenote-getting-started-guide.html",
           "https://github.com/AlienTechSoftware/notecraft/blob/main/docs/gaps.md",
-          "",
+          "https://github.com/toeverything/AFFiNE/blob/v0.27.4/blocksuite/affine/gfx/brush/src/adapter/plain-text/index.ts#L3-L10",
         ],
-        note: "OneNote’s desktop app can turn pen strokes into typed text. NoteCraft needs its text reader set up first, and that’s made for printed text, so expect mistakes. We haven’t tried it. We couldn’t confirm that AFFiNE turns handwriting into typed text in its menus, documentation or public code.",
+        note: "OneNote’s desktop app can turn pen strokes into typed text. NoteCraft needs its text reader set up first, and that’s made for printed text, so expect mistakes. We haven’t tried it. AFFiNE’s whiteboard brush toolbar only changes stroke width and color, and converting strokes to plain text outputs “Brush Stroke” without reading handwriting.",
       },
       {
         id: "history",
