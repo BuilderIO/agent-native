@@ -165,8 +165,8 @@
       "t": "**沒有繪圖比例，也不夠正式精緻。** 它沒有尺規或適用於平面圖的實際單位；一位使用者也提醒，手繪風格用在面向客戶的圖表上會顯得不夠專業。"
     },
     "alt:omnigraffle:app:excalidraw.rev.bad[1]": {
-      "h": "d2afe0b4bc9c",
-      "t": "**無法匯入現有的 OmniGraffle 圖稿。** Excalidraw 無法開啟 OmniGraffle 檔案，而從 OmniGraffle 匯出的 SVG 會變成一張無法編輯的平面圖片。"
+      "h": "1dfc25dec9ca",
+      "t": "**既有的 OmniGraffle 圖稿無法帶過去。** Excalidraw 無法開啟 OmniGraffle 檔案，匯出的 SVG 也會變成一張扁平、不可編輯的圖片。"
     },
     "alt:omnigraffle:app:excalidraw.rev.bad[2]": {
       "h": "201f01b76c3d",
@@ -301,8 +301,8 @@
       "t": "**您無法單獨微調某個方框或標籤的位置。**和 OmniGraffle 不同，每項調整都得輸入 DOT 文字，或改用其他排版演算法。"
     },
     "alt:omnigraffle:app:graphviz.rev.bad[1]": {
-      "h": "b3718126708a",
-      "t": "**您無法拖曳線條來調整位置。**我們的流程圖中有些線條繞了很長的路。您可以用文字設定樣式，也可以試試其他版面配置。"
+      "h": "bce993e2e3c9",
+      "t": "**你無法拖曳線條避開路線。** 流程圖可能繞了遠路，你能控制的只有 DOT 樣式或切換版面。"
     },
     "alt:omnigraffle:app:graphviz.rev.bad[2]": {
       "h": "42f8c0ba161e",
@@ -377,8 +377,8 @@
       "t": "**如果圖還需要修改，就保留 OmniGraffle 檔案**；這次轉換應視為重新繪製。"
     },
     "alt:omnigraffle:compat.table.caption": {
-      "h": "060a4ccde0f7",
-      "t": "我們試過的兩份 OmniGraffle 圖稿，Graphviz Online 都無法開啟。OmniGraffle 僅將 DOT 列為匯入格式。"
+      "h": "a0714afa434c",
+      "t": "Graphviz Online 無法直接開啟 OmniGraffle（.graffle）檔案，OmniGraffle 也只將 DOT 列為匯入格式。"
     },
     "alt:omnigraffle:compat.table.col[0]": {
       "h": "1620f5db1ff8",
@@ -397,8 +397,8 @@
       "t": "無法開啟 OmniGraffle 檔案"
     },
     "alt:omnigraffle:compat.table.row[0].c[1]": {
-      "h": "f85d1007ed08",
-      "t": "我們的 SVG 以單張圖片的形式開啟"
+      "h": "26dc4727d649",
+      "t": "SVG 以一張扁平圖片開啟"
     },
     "alt:omnigraffle:compat.table.row[0].c[2]": {
       "h": "3eebd3a6af4f",

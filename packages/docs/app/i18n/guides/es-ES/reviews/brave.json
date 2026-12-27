@@ -101,8 +101,8 @@
       "t": "Una página ficticia de notas para un pícnic en Harbor, en Brave. La página baja pasando por tarjetas de colores, se detiene y luego vuelve a subir hasta el principio."
     },
     "rev:brave:perf": {
-      "h": "cbd5d6405dc1",
-      "t": "**Zen dibujó una página de miniaturas más de tres veces más rápido** que Chrome y Brave. También terminó antes el manual largo y la tabla grande. Chrome y Brave quedaron muy igualados en las tres pruebas, pese a sus distintas notas."
+      "h": "a56643c261a0",
+      "t": "**Zen dibujó una página de miniaturas mucho más rápido que Chrome o Brave**, y también terminó primero el manual largo y la tabla grande. Chrome y Brave estuvieron igualados en los tres trabajos."
     },
     "rev:brave:method[0][0]": {
       "h": "cf1ef947663f",

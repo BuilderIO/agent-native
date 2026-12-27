@@ -25,8 +25,8 @@
       "t": "**和 Premiere Pro 一樣，Kdenlive 也為不同工作提供獨立工作區。**你可以在同一個專案中，從整理影片素材切換到剪輯、混音和調色。"
     },
     "rev:kdenlive:result": {
-      "h": "ce44f8993e47",
-      "t": "**日常最常使用的工具都在這裡：**波紋與滑動修剪、交叉淡入淡出、動態移動，以及可放入其他序列中的巢狀序列。\n\n要在不同攝影機畫面之間切換，您可以在影片播放時點擊畫面或按下數字鍵。我們尚未親自測試這項功能。\n\n在長篇剪輯中跳轉需要一點耐心。在我們 Mac 上的一個十分鐘專案中，每次跳轉都花了半秒以上。"
+      "h": "27c550b760c3",
+      "t": "**你日常最常拿來用的工具都在這裡：**波紋剪接和滑動剪接、交叉淡化、動畫移動，還有可以放在其他序列之內的序列。\n\n要在攝影機之間切換畫面時，你可以在影片播放時點選畫面或按數字鍵。我們自己還沒有試過。\n\n在長剪輯中來回跳轉需要耐心。每個新畫面出現前，可能會有明顯的停頓。"
     },
     "rev:kdenlive:snag": {
       "h": "e4d6c1710293",
@@ -161,8 +161,8 @@
       "t": "並不是：從一開始就找到剪輯時，畫面完全相同。"
     },
     "rev:kdenlive:method[15][0]": {
-      "h": "9b9d16cb1016",
-      "t": "OpenTimelineIO 範例使用了一部 35 秒的影片。我們將影片從 Kdenlive 26.12 儲存為 OpenTimelineIO，並使用 FilmCraft 0.21.1 的命令列工具開啟，沒有使用它的視窗。"
+      "h": "142e631b9299",
+      "t": "在 OpenTimelineIO 範例中，我們使用了一部 35 秒的影片。我們從 Kdenlive 26.12 以 OpenTimelineIO 格式儲存它，再用 FilmCraft 0.21.1 的命令列工具（不開啟其視窗）開啟。三個轉場變成了交叉淡化，而且 Kdenlive 未將色彩調整寫入檔案。"
     },
     "rev:kdenlive:method[16][0]": {
       "h": "ef02d567ba8d",
@@ -181,12 +181,12 @@
       "t": "一部五分鐘的影片在 Kdenlive 花了 99 秒匯出，在 Final Cut Pro 則花了 43 秒。"
     },
     "rev:kdenlive:method[18][0]": {
-      "h": "6c4dc1049c9c",
-      "t": "我們透過 Open、OpenTimelineIO 匯入、Add Clip 和拖放，在 Kdenlive 26.12.0 中測試了 FCPXML 1.13 專案。使用手冊列出 Open 可開啟 .kdenlive 專案，並將 OpenTimelineIO 匯入列為另一個選項。"
+      "h": "6c803d4cdfe4",
+      "t": "在 Mac mini 上的十分鐘專案中，沿著時間軸每次跳轉都要超過半秒。"
     },
     "rev:kdenlive:method[19][0]": {
-      "h": "385c0fcd048d",
-      "t": "當機回報來自公開貼文和評論。我們沒有重現這些問題。"
+      "h": "6c4dc1049c9c",
+      "t": "我們透過 Open、OpenTimelineIO 匯入、Add Clip 和拖放，在 Kdenlive 26.12.0 中測試了 FCPXML 1.13 專案。使用手冊列出 Open 可開啟 .kdenlive 專案，並將 OpenTimelineIO 匯入列為另一個選項。"
     },
     "rev:kdenlive:compat.heading": {
       "h": "fe8f109548d9",
@@ -221,8 +221,8 @@
       "t": "Mac 版不支援"
     },
     "rev:kdenlive:compat.table.row[0].c[1]": {
-      "h": "36cf5dbc62ba",
-      "t": "Kdenlive 無法開啟我們測試的專案。請先從 Premiere Pro 匯出時間軸。"
+      "h": "5411a06ec704",
+      "t": "我們的無法開啟。請先從 Premiere 匯出時間軸，並預期需要修復。"
     },
     "rev:kdenlive:compat.table.row[1].c[0]": {
       "h": "b7d31ce7540c",
@@ -237,24 +237,24 @@
       "t": "無法開啟"
     },
     "rev:kdenlive:compat.table.row[2].c[1]": {
-      "h": "21c991baf88a",
-      "t": "我們用各種方式試過，Kdenlive 都無法開啟測試專案。請從原始素材或完成的影片開始。"
+      "h": "927a9be8d49b",
+      "t": "我們的無法開啟。請從原始影片或完成品電影開始。"
     },
     "rev:kdenlive:compat.table.row[3].c[0]": {
       "h": "13c94cdae329",
       "t": "12 個中 0 個完整還原"
     },
     "rev:kdenlive:compat.table.row[3].c[1]": {
-      "h": "f555e27b5510",
-      "t": "有 9 個專案開啟後出現**標題遺失、淡化效果遺失**，或畫面尺寸與位置錯誤。Kdenlive 中只做了小幅編輯後，另外 3 個專案回到 Premiere 時，鏡頭畫面變小了。"
+      "h": "318a6f52b3ca",
+      "t": "請預期需要修復。**標題或淡化可能會遺失**，鏡頭尺寸也可能錯誤，有時要等剪輯回到 Premiere 後才會發現。"
     },
     "rev:kdenlive:compat.table.row[4].c[0]": {
       "h": "ecb803ee6597",
       "t": "標題和色彩設定遺失"
     },
     "rev:kdenlive:compat.table.row[4].c[1]": {
-      "h": "d44f23c0693b",
-      "t": "在我們試做的那支短片中，片段和音樂都還在原位，3 個轉場也變成了交叉淡化。**標題是空白的**，而且 Kdenlive 遺漏了色彩調整。"
+      "h": "5b855fd3df79",
+      "t": "我們的保留了片段和音樂，但**標題是空的**，色彩也遺失了。有些轉場還變成了交叉淡化，所以請一併寄出完成品電影。"
     },
     "rev:kdenlive:story:can-kdenlive-add-captions-for-you.heading": {
       "h": "29a463a50421",
@@ -285,8 +285,8 @@
       "t": "**您可以看到每段字幕如何對齊影片。**選取一段字幕後，文字和時間會在時間軸旁開啟，方便您修改。"
     },
     "rev:kdenlive:story:can-kdenlive-add-captions-for-you.b[4].t[0]": {
-      "h": "f6cf5a2e8ca7",
-      "t": "**在 Mac 上，您得自行查找設定方式。**您需要 Python 和語音模型，而 Kdenlive 的 Python 安裝步驟只適用於 Windows 和 Linux。Premiere Pro 有轉錄我們的片段，但我們還是得修正一些文字。"
+      "h": "eb059481030a",
+      "t": "**在 Mac 上，請預期要自己查設定方法。** 你需要 Python 和語音模型，而 Kdenlive 的 Python 步驟只涵蓋 Windows 和 Linux。Premiere Pro 也能轉錄語音，不過你需要校正一些用字。"
     },
     "rev:kdenlive:story:can-kdenlive-add-captions-for-you.credit[0]": {
       "h": "1e549c5316aa",
@@ -647,6 +647,10 @@
     "rev:kdenlive:slides[3].clip.alt": {
       "h": "ec97d2b47e80",
       "t": "Mac 上的 Kdenlive，兩條影片軌道分別放著日落片段和燈塔片段。播放頭沿著時間軸移動時，預覽中的燈塔光束轉動、停下，接著回到起點。"
+    },
+    "rev:kdenlive:method[20][0]": {
+      "h": "385c0fcd048d",
+      "t": "當機回報來自公開貼文和評論。我們沒有重現這些問題。"
     }
   }
 }

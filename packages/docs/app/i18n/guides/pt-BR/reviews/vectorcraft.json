@@ -101,16 +101,16 @@
       "t": "Colaboradores do VectorCraft"
     },
     "rev:vectorcraft:perf": {
-      "h": "5451df834ad6",
-      "t": "O Illustrator e o VectorCraft abriram nosso mapa detalhado em cerca de 3.5 segundos, aproximadamente um segundo antes do SVG-Edit. Em um logotipo simples, talvez você perceba menos diferença.\n\n**Salvar um SVG foi rápido nos três aplicativos.** O VectorCraft terminou primeiro, e até o mais lento levou menos de 2.5 segundos."
+      "h": "d16caa7e82ba",
+      "t": "**Illustrator e VectorCraft abriram um mapa detalhado em ritmo parecido**, com o SVG-Edit atrás por cerca de um segundo. Em um logotipo simples você quase não percebe a diferença.\n\n**Salvar como SVG pareceu rápido nos três**, com o VectorCraft um pouco à frente."
     },
     "rev:vectorcraft:method[0][0]": {
       "h": "4b9fcecc5b6f",
       "t": "O Illustrator é a referência para o próprio formato, então não o testamos separadamente. Ele recebe nota máxima em Geral."
     },
     "rev:vectorcraft:method[1][0]": {
-      "h": "59db946fb315",
-      "t": "Testamos o Image Trace com 16 cores e o Expand em uma imagem de borboleta com 2,000 pixels de largura no VectorCraft 0.25.3 para a web. Em um SVG, movemos um ponto com o Direct Selection e a curva adjacente se moveu junto. Em Separations Preview, pudemos ver apenas a tinta ciano em tons de cinza. Não imprimimos o desenho. As informações sobre o suporte a .ai vêm da documentação dos criadores. Não testamos a malha de gradiente nem várias pranchetas em um arquivo."
+      "h": "662ae0ae1f37",
+      "t": "Tentamos Image Trace com 16 cores e Expand em uma imagem de borboleta de 2.000 pixels de largura no VectorCraft 0.25.3 para a web. Em um SVG, movemos um ponto com Direct Selection e a curva adjacente se moveu com ele. Em Separations Preview, pudemos ver só a tinta ciano em tons de cinza. Não imprimimos o desenho. Nossa informação sobre suporte a .ai vem da documentação dos fabricantes, e lemos o código-fonte do servidor MCP sem executá-lo. Não testamos malha em gradiente nem várias pranchetas em um arquivo."
     },
     "rev:vectorcraft:method[2][0]": {
       "h": "014aaba12576",
@@ -165,12 +165,12 @@
       "t": "**As camadas e os efeitos dinâmicos podem mudar** quando você salva como .ai."
     },
     "rev:vectorcraft:compat.table.row[2].c[0]": {
-      "h": "1a2ddaaf5ce7",
-      "t": "11 de 20 aprovados em nosso teste"
+      "h": "ce9f1a9cf898",
+      "t": "11 de 20 foram aprovados"
     },
     "rev:vectorcraft:compat.table.row[2].c[1]": {
-      "h": "8f6fb113e737",
-      "t": "Confira se há **caixas rosa atrás do texto** e linhas finas atravessando áreas sólidas em mapas. Esses foram os problemas mais comuns nos oito desenhos que deram errado. Não foi possível avaliar um dos 20."
+      "h": "c323d4dc3797",
+      "t": "Procure **caixas rosas atrás do texto** e linhas finas em áreas sólidas em mapas, os dois problemas mais comuns."
     },
     "rev:vectorcraft:story:logo.heading": {
       "h": "284ecc5414fa",
@@ -205,8 +205,8 @@
       "t": "A vetorização de imagens é boa o suficiente para usar?"
     },
     "rev:vectorcraft:story:trace-a-photo.body": {
-      "h": "91c02a39009e",
-      "t": "**A vetorização funciona melhor com artes estilizadas do que para fazer uma cópia fiel.** O tom laranja da nossa borboleta ficou marrom, e os detalhes finos ficaram pontilhados.\n\nO Expand permite recolorir formas individuais, mas isso é demorado em uma foto cheia de detalhes. O VectorCraft recomenda começar com uma imagem de no máximo 1,500 pixels de largura."
+      "h": "2bd6de1c8f2e",
+      "t": "**Traçar funciona melhor para arte estilizada do que para uma cópia fiel.** As cores podem mudar e detalhes finos podem parecer pontilhados, como nesta borboleta em que o laranja virou marrom.\n\nO Expand permite recolorir formas individuais, mas isso é lento em uma foto cheia. O VectorCraft recomenda começar com uma imagem de no máximo 1.500 pixels de largura."
     },
     "rev:vectorcraft:story:trace-a-photo.img[0].alt": {
       "h": "d12dbbf84d84",
@@ -217,8 +217,8 @@
       "t": "Um desenvolvedor pode automatizar um desenho?"
     },
     "rev:vectorcraft:qa[0][1]": {
-      "h": "3b65bf9bf555",
-      "t": "**Um assistente de IA pode criar e inspecionar ilustrações** pelo servidor MCP no aplicativo de linha de comando separado do VectorCraft. Conferimos o código sem executar o servidor."
+      "h": "a7056cef50f5",
+      "t": "**Um assistente de IA pode desenhar e inspecionar arte** por meio do servidor MCP no app de linha de comando separado do VectorCraft. Não executamos o servidor nós mesmos."
     },
     "rev:vectorcraft:qa[0][2]": {
       "h": "9554575bfbf8",
@@ -393,8 +393,8 @@
       "t": "**O VectorCraft cobre o essencial para impressão em papel, mas teste textos e PDFs antes de assumir um trabalho.** Ele oferece exportação PDF/X, estilos de texto reutilizáveis e Separations Preview, em que visualizamos a tinta ciano isoladamente, sem imprimir."
     },
     "rev:vectorcraft:story:print-and-type.b[1].t[0]": {
-      "h": "92b77b71e483",
-      "t": "Usuários relatam controles deslizantes de fontes variáveis ausentes, textos estilizados do Illustrator divididos em linhas separadas ao colar e transições irregulares de traços nos PDFs exportados. No nosso teste de ida e volta com SVG, fontes ausentes também geraram caixas rosas atrás do texto."
+      "h": "a7c02290009b",
+      "t": "Usuários relatam controles deslizantes de fonte variável faltando, texto estilizado do Illustrator se dividindo em linhas separadas ao colar, e transições de traço irregulares indo para PDFs exportados. Fontes faltando em um SVG importado também podem deixar caixas rosas atrás do texto."
     },
     "rev:vectorcraft:story:print-and-type.b[2].t[0]": {
       "h": "43f542e7f991",
@@ -405,8 +405,8 @@
       "t": "servidor MCP"
     },
     "rev:vectorcraft:story:print-and-type.b[2].t[2]": {
-      "h": "4e98c30f9400",
-      "t": " para desenhar e inspecionar trabalhos. Conferimos esse código sem executar o servidor."
+      "h": "d33fa3bfc242",
+      "t": " para desenhar e inspecionar arte. Não executamos o servidor nós mesmos."
     },
     "rev:vectorcraft:note:export-artwork": {
       "h": "b36c0211a3fc",

@@ -437,8 +437,8 @@
       "t": "Cada aplicación permite asignar un nivel de prioridad a las tareas. Todoist tiene cuatro niveles y Super Productivity tiene Alta, Media y Baja."
     },
     "rev:super-productivity:perf": {
-      "h": "d2a9df8ac372",
-      "t": "**Super Productivity abrió el proyecto en 1,2 segundos, frente a los 2,8 de Vikunja.** Volver a cargarlo llevó unos 2 segundos en Super Productivity y 2,8 en Vikunja. Una vez abierto el proyecto, las ocho búsquedas tardaron unos 1,8 segundos en total en cualquiera de las dos aplicaciones. Todoist limita cada proyecto a 300 tareas abiertas, así que no pudimos incluirlo."
+      "h": "5ee0cabc9493",
+      "t": "**Super Productivity abre y vuelve a cargar un proyecto grande notablemente más rápido que Vikunja.** Una vez abierto el proyecto, buscar se siente igual de rápido en ambos; Todoist limita los proyectos a 300 tareas abiertas, así que no está en estos tiempos."
     },
     "orig:todoist:perf.summary": {
       "h": "d2a9df8ac372",

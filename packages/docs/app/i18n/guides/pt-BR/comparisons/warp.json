@@ -397,8 +397,8 @@
       "t": "para usar o mesmo terminal no Mac, Linux e Windows"
     },
     "orig:warp:perf.summary": {
-      "h": "828dcdaa0b0b",
-      "t": "**O Ghostty processou um registro enorme de servidor em cerca de um minuto.** O Warp levou mais de seis minutos. O Ghostty também terminou antes de exibir a saída colorida e o texto em japonês, tudo em modo de tela cheia e sem histórico para rolar."
+      "h": "cb0b177082e4",
+      "t": "**O Ghostty lidou com saída enorme bem mais rápido que o Warp.** Um log de servidor enorme levou cerca de um minuto no Ghostty e mais de seis no Warp. Saída colorida e texto em japonês também foram mais rápidos no Ghostty."
     },
     "orig:warp:perf.scope": {
       "h": "57778abae4c2",
@@ -605,16 +605,16 @@
       "t": "Hacker News, 2026"
     },
     "cmp:warp:trial.summary": {
-      "h": "828dcdaa0b0b",
-      "t": "**O Ghostty processou um enorme registro de servidor em cerca de um minuto.** O Warp levou mais de seis minutos. O Ghostty também terminou antes a saída colorida e o texto em japonês, tudo em modo de tela cheia e sem histórico de rolagem."
+      "h": "cb0b177082e4",
+      "t": "**O Ghostty lidou com saída enorme bem mais rápido que o Warp.** Um log de servidor enorme levou cerca de um minuto no Ghostty e mais de seis no Warp. Saída colorida e texto em japonês também foram mais rápidos no Ghostty."
     },
     "cmp:warp:trial.method": {
       "h": "40c9f253ba93",
       "t": "23 de dezembro de 2026 · Medimos quanto tempo cada terminal levou para processar três enormes fluxos de texto: um registro de servidor com cerca de 403 milhões de linhas (31.8 GB), uma saída colorida de testes (6.8 GB) e uma lista de produtos em japonês (12.9 GB). Ambos rodaram em modo de tela cheia, no qual o terminal não guarda linhas anteriores para rolar até elas. O Warp normalmente mostra a saída em blocos, e não medimos esse modo. Não medimos saídas curtas, digitação, rolagem nem inicialização. Fizemos os testes em um Mac mini com M4, 16 GB e macOS 26.6.2. Warp 0.2026.12.16.08.18.00 e Ghostty 1.4.0, sem iniciar sessão. Foram três rodadas, alternando quem começava. Cada medição vai do primeiro texto enviado ao terminal até a resposta do terminal depois da última linha, o que não garante que a imagem final já esteja na tela. Os dois apps tinham a mesma área de texto, com 128 colunas por 47 linhas. Para isso, ocultamos a barra lateral de abas do Warp e ajustamos o tamanho da janela; a janela dele ficou 63 pixels mais alta. Descartamos e repetimos uma rodada dos dois apps porque o macOS registrou atividade nas notificações durante a rodada. Repetimos o ensaio após uma falha no nosso método. O macOS registrou atividade de atualização durante a terceira rodada contabilizada. Nossos registros não mostram em qual tarefa isso ocorreu. O Warp abriu por padrão com uma segunda aba ociosa. Não medimos separadamente o uso do processador por essa aba. Descartamos uma série anterior de três rodadas antes de alguém consultar os tempos, porque duas notificações do macOS cobriram um canto da área de texto do Warp."
     },
     "cmp:warp:add[0].summary": {
-      "h": "1fbbde24566a",
-      "t": "O Warp passou pelos três testes enormes de saída mais rápido que o iTerm2. A diferença foi maior com 134 milhões de linhas de texto em japonês: pouco mais de 2 minutos no Warp, cerca de 37 no iTerm2. Isso importa se você envia registros muito grandes pelo seu terminal. Não cronometramos digitação nem inicialização dos apps."
+      "h": "08ecf7ec355a",
+      "t": "**O Warp processou saída enorme bem mais rápido que o iTerm2.** O texto em japonês levou um pouco mais de 2 minutos no Warp e cerca de 37 no iTerm2. Isso importa se você envia logs muito grandes pelo seu terminal."
     },
     "cmp:warp:add[0].method": {
       "h": "d49be7403296",

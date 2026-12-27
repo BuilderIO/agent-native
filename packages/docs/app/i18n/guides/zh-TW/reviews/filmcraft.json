@@ -21,12 +21,12 @@
       "t": "哪些地方會讓您想起 Premiere Pro？"
     },
     "rev:filmcraft:body": {
-      "h": "6b7903f64d6c",
-      "t": "**基本剪輯習慣都能沿用。**來源片段和您的編輯內容會並排顯示在時間軸上方，和 Premiere 一樣；修剪片段時用的 Q 和 W 等快捷鍵也相同。片段的效果設定會在來源旁的分頁中開啟，如圖所示。\n\n**找鏡頭不必等太久。**在 Mac App 中，於 HD 剪輯裡跳到另一個時間點不到十分之一秒。我們尚未測量網頁版 Get 安裝項目的速度。"
+      "h": "f0f86ebe0451",
+      "t": "**你基本剪輯習慣可以延續使用。** 原始片段和你的剪輯並排顯示在時間軸上方，就像在 Premiere 中一樣，用於修邊的按鍵（例如 Q 和 W）也相同。片段的效果設定會在其來源旁的分頁中開啟，如圖所示。\n\n**找鏡頭不用等很久。** 在 Mac 應用程式中，你在 HD 剪輯裡來回跳轉時，幾乎不必等畫面出現。Get 安裝的網頁版本我們還沒有計時。"
     },
     "rev:filmcraft:result": {
-      "h": "81ee074ff09e",
-      "t": "**請預留時間重試 4K 匯出。**使用 4K 片段時，FilmCraft 停止運作兩次：一次是在時間軸上跳轉時，另一次是在匯出結束時，結果沒有產生檔案。重試後都成功了，但別在期限將至時才開始唯一一次匯出。"
+      "h": "e1614bb8b606",
+      "t": "**匯出 4K 時請預留重試時間。** 使用 4K 片段工作時，FilmCraft 可能會停止，我們有一次匯出結束時連檔案都沒有留下。再試一次對我們有效，但不要在截止期限前才開始你唯一的匯出。"
     },
     "rev:filmcraft:snag": {
       "h": "b08cdd5f8b4e",
@@ -137,8 +137,8 @@
       "t": "FilmCraft 可以匯入 SRT 字幕，並將字幕另存為獨立的 SRT 檔案。在網頁版中，匯出的 MP4 和 MOV 都保留了字幕和聲音。"
     },
     "rev:filmcraft:method[10][0]": {
-      "h": "2bc9651169f6",
-      "t": "兩次 4K 中斷都發生在 FilmCraft 0.21.1 網頁版，使用的裝置是搭載 M5 Pro、配備 48 GB 記憶體並執行 macOS 27.2 的 MacBook。重新開啟工作階段後，沿時間軸跳轉的 8 次操作全部成功；使用相同設定再次匯出 H.264 也成功了。"
+      "h": "9710caa47f5d",
+      "t": "使用 4K 片段時，FilmCraft 停止了兩次：一次是在沿時間軸跳轉時，一次是在 H.264 匯出結束時，而且那次匯出沒有留下檔案。兩次都發生在 FilmCraft 0.21.1 網頁版本，在配備 48 GB 記憶體的 M5 Pro MacBook 上，系統為 macOS 27.2。在全新工作階段中，沿時間軸的八次跳轉全部順利，另一次使用相同設定的 H.264 匯出也成功了。"
     },
     "rev:filmcraft:method[11][0]": {
       "h": "cf5589292236",
@@ -149,32 +149,32 @@
       "t": "我們用 FilmCraft 的命令列工具建立圖中所示的專案，並在 Mac 應用程式中開啟。我們也用該工具放大並重新定位極光影片素材。"
     },
     "rev:filmcraft:method[13][0]": {
-      "h": "58a3c02b08db",
-      "t": "該工具也開啟了一部從 Kdenlive 匯出為 OpenTimelineIO 的短片，並將三個無法辨識的轉場處理為交叉淡化。另外，我們用它將一段 FilmCraft 剪輯匯出為 Final Cut Pro 7 XML 和 AAF，再重新開啟這兩個檔案。"
+      "h": "34a34a344170",
+      "t": "該工具也開啟了一部從 Kdenlive 以 OpenTimelineIO 匯出的短片，並將三個無法辨識的轉場當成交叉淡化。影片和音樂傳過來了，標題遺失了，而且 Kdenlive 未將色彩調整寫入檔案。"
     },
     "rev:filmcraft:method[14][0]": {
+      "h": "1a51fc93fe0e",
+      "t": "另外，我們用它將一部 FilmCraft 剪輯匯出為 Final Cut Pro 7 XML 和 AAF，並重新開啟兩個檔案。標題在兩者中都遺失了。XML 保留了剪輯、溶接、速度變更、縮放、音樂音量和基本色彩調整，而 AAF 還遺失了速度變更、縮放和色彩調整。"
+    },
+    "rev:filmcraft:method[15][0]": {
+      "h": "807321ec529f",
+      "t": "在 Mac 應用程式中，在 HD 剪輯中跳到另一個時間點不到十分之一秒。"
+    },
+    "rev:filmcraft:method[16][0]": {
       "h": "4e1ccba7d1c6",
       "t": "我們在網頁版中開啟了 11 個公開的 FCPXML 檔案。Apple 列出的匯出格式為 FCPXML 1.13 至 1.15，而 FilmCraft 0.21.1 列出的是 1.9 至 1.11。"
     },
-    "rev:filmcraft:method[15][0]": {
+    "rev:filmcraft:method[17][0]": {
       "h": "2bdb54667bad",
       "t": "我們也在 FilmCraft 的工作區和 0.21.1 說明文件中檢查了其他功能，包括字幕、外掛程式和攝影機格式的限制。"
-    },
-    "rev:filmcraft:method[16][0]": {
-      "h": "792422c29820",
-      "t": "我們在 Premiere Pro 27.0.1 中試用了字幕、SRT 檔案、色彩控制、關鍵影格、單一影格遮罩和時間軸匯入功能。其他控制項則透過選單和說明文件檢查。"
-    },
-    "rev:filmcraft:method[17][0]": {
-      "h": "f362275f2191",
-      "t": "Premiere Pro 是其自有格式的參考標準，因此我們沒有另外測試。整體評分給予滿分。"
     },
     "rev:filmcraft:compat.heading": {
       "h": "2c3e66bee86d",
       "t": "我可以把 Premiere Pro 專案帶過來嗎？"
     },
     "rev:filmcraft:compat.body": {
-      "h": "7cf3ca97cf05",
-      "t": "**請檢查每個替換鏡頭的起始位置。**FilmCraft 的 From Bin 指令可能會讓片段從開頭開始，而不是從剪輯點開始。設定好位置後，Match Frame 就能正確對齊。\n\n**請將參考影片和原始素材一起儲存。**FilmCraft 將剪輯另存為 Final Cut Pro 7 XML 或 AAF 再重新開啟時，有一個標題消失了。XML 保留了剪接、溶接、變速、縮放、音樂音量和基本色彩調整。AAF 也遺失了變速、縮放和色彩調整。\n\n**如果您是從 Kdenlive 轉換，請檢查標題、轉場和色彩。**在我們測試的那部影片中，素材和音樂都有匯入，但標題不見了，三個轉場也變成了交叉淡化。Kdenlive 原本就沒有匯出色彩調整。"
+      "h": "c584f9cded63",
+      "t": "**請檢查每個替換鏡頭的起始位置。** FilmCraft 的 From Bin 指令可能會從片段開頭開始，而不是從你的剪接點開始。設定位置後，Match Frame 會做對。\n\n**請連同原始影片一併儲存一份參考電影。** FilmCraft 將剪輯儲存為 Final Cut Pro 7 XML 或 AAF 時，標題可能會消失。能選 XML 的話請選 XML，因為 AAF 也可能遺失速度變更、縮放和色彩。\n\n**如果你是從 Kdenlive 過來，請檢查標題、轉場和色彩。** 影片和音樂可能在沒有標題和色彩的情況下到達，有些轉場也可能變成交叉淡化。"
     },
     "rev:filmcraft:compat.evidence": {
       "h": "f45c18b9eaf6",
@@ -209,8 +209,8 @@
       "t": "12 條中 0 條完整"
     },
     "rev:filmcraft:compat.table.row[1].c[1]": {
-      "h": "decc109f9fcf",
-      "t": "12 個時間軸都能開啟，但 FilmCraft **無法連結素材**，所以每個鏡頭都不見了。"
+      "h": "fada77b0a733",
+      "t": "剪輯到達了，但**每個鏡頭都遺失了**。請預期要手動替換。"
     },
     "rev:filmcraft:compat.table.row[2].c[0]": {
       "h": "2b4c8c6d38db",
@@ -229,24 +229,24 @@
       "t": "**不適合用來繼續編輯的專案。** FilmCraft 無法開啟 Premiere 專案，而我們從 Premiere 匯出的時間軸沒有一個能正確開啟。"
     },
     "rev:filmcraft:story:take-over-an-edit.b[1].t[0]": {
-      "h": "1ef9de0ab292",
-      "t": "剪輯點有匯入，但即使我們告訴 FilmCraft 素材的位置，片段還是缺失。這個例子中，左側的片段可以播放，但剪輯內容無法使用它。"
+      "h": "e383a0cdefd4",
+      "t": "你只會拿到剪輯，沒有畫面，而且告訴 FilmCraft 去哪裡找影片也沒有讓我們的畫面回來。在這一個中，片段在左側可以播放，但剪輯無法使用它。"
     },
     "rev:filmcraft:story:take-over-an-edit.b[2].t[0]": {
       "h": "91628e684a9d",
       "t": "**你可以手動替換每個鏡頭。**短片也許還可以，但長片會很費工。"
     },
     "rev:filmcraft:story:take-over-an-edit.b[3].t[0]": {
-      "h": "37df63d84ec9",
-      "t": "**請匯出完成的影片，不要匯出可編輯的專案。**FilmCraft 將剪輯內容儲存為 "
+      "h": "0e3d07f0e46c",
+      "t": "**請寄出完成品電影，不要寄可編輯的專案。** FilmCraft 將剪輯儲存為"
     },
     "rev:filmcraft:story:take-over-an-edit.b[3].t[1]": {
       "h": "c3758296247b",
       "t": "其他剪輯軟體可以開啟的格式"
     },
     "rev:filmcraft:story:take-over-an-edit.b[3].t[2]": {
-      "h": "363f9f3cf1d5",
-      "t": "並重新開啟後，有一個標題不見了。"
+      "h": "cdb4ee2aea69",
+      "t": "。"
     },
     "rev:filmcraft:story:take-over-an-edit.b[4].img[0].alt": {
       "h": "1488e28a45e0",
@@ -273,8 +273,8 @@
       "t": "FilmCraft 能為訪談加上字幕嗎？"
     },
     "rev:filmcraft:story:captions.body": {
-      "h": "2fe205651f49",
-      "t": "**可以，但文字需要由您提供。**您可以輸入文字或匯入 SRT 檔案，也可以將修改內容和時間另存為新的檔案。\n\nPremiere Pro 可以轉錄訪談內容，長篇訪談能省下不少打字時間。我們仍然需要修正一些文字。\n\n**更換格式後請檢查字幕設定。**設定可能會重設為 None，即使預覽中仍看得到字幕。"
+      "h": "6c8d79d27524",
+      "t": "**可以，但需要你提供文字。** 你可以打字輸入，或匯入 SRT 檔案，並可將校正內容和時間軸另存為新檔案。\n\nPremiere Pro 可以轉錄訪談，長訪談時能省下許多打字時間。請預留校正一些用字的時間。\n\n**更換格式後請檢查字幕設定。** 預覽仍顯示文字時，它可能已重設為 None。"
     },
     "rev:filmcraft:story:captions.img[0].alt": {
       "h": "c206ff8cb947",
@@ -631,6 +631,14 @@
     "hl:filmcraft[1].source": {
       "h": "703348293bad",
       "t": "ProVideo Coalition, 2026"
+    },
+    "rev:filmcraft:method[18][0]": {
+      "h": "792422c29820",
+      "t": "我們在 Premiere Pro 27.0.1 中試用了字幕、SRT 檔案、色彩控制、關鍵影格、單一影格遮罩和時間軸匯入功能。其他控制項則透過選單和說明文件檢查。"
+    },
+    "rev:filmcraft:method[19][0]": {
+      "h": "f362275f2191",
+      "t": "Premiere Pro 是自家格式的參考標準，因此我們沒有另外測試。整體評分將它列為滿分。"
     }
   }
 }

@@ -453,12 +453,12 @@
       "t": "Ainda não é possível testar"
     },
     "gr:reviews/openclaw:OpenClaw:Compatibility.s": {
-      "h": "47af779912ed",
-      "t": "O OpenClaw importa sessões anteriores apenas de outra instalação do OpenClaw, por meio do gateway em execução. Por isso, não foi possível testar a transferência de conversas sobre receitas nesta rodada."
+      "h": "eb69c6b95a4d",
+      "t": "O OpenClaw 2026.12.21 leu os nomes, as descrições e as instruções em 10 de 10 arquivos locais de skill em cada uma das três execuções. Escrevemos os arquivos nós mesmos, então não há nota. Não executamos as skills nem transferimos conversas do Manus."
     },
     "gr:reviews/openclaw:OpenClaw:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "Não testado"
+      "h": "f83d298e6751",
+      "t": "Não avaliado"
     },
     "gr:reviews/openclaw:OpenClaw:Performance.s": {
       "h": "0c259b1045f5",

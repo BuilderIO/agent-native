@@ -345,8 +345,8 @@
       "t": "**Gardez un PDF créé dans InDesign à côté de la mise en page**, quelle que soit l’application dans laquelle vous l’ouvrez."
     },
     "alt:indesign:compat.table.caption": {
-      "h": "0c86c64aa02f",
-      "t": "Nous avons évalué 16 des 20 mises en page IDML après les avoir modifiées dans DesignCraft puis renvoyées dans InDesign. Pour Scribus, nous avons vérifié un autre ensemble de 20 fichiers, uniquement à l’ouverture."
+      "h": "9c3a44249aa8",
+      "t": "DesignCraft compte les mises en page modifiées puis rouvertes dans InDesign ; Scribus ne compte que l’ouverture, car il ne peut pas enregistrer en IDML."
     },
     "alt:indesign:compat.table.col[0]": {
       "h": "dd5442e4a641",
@@ -417,8 +417,8 @@
       "t": "Une page composée de cercles et de carrés colorés dans InDesign, avec un carré sélectionné et ses réglages à droite"
     },
     "orig:indesign:perf.summary": {
-      "h": "4d4e7318c253",
-      "t": "**DesignCraft fait gagner le plus de temps lors de l’envoi d’épreuves.** Nous avons pu exporter un nouveau PDF du livre entier en environ 2.5 secondes, contre près de 15 secondes dans InDesign.\n\nDesignCraft a aussi ouvert le fichier IDML plus vite. L’écart comptait moins pour les petites corrections, car les deux applications mettaient environ une seconde à remplacer un mot dans tout le livre."
+      "h": "0629665e660a",
+      "t": "**DesignCraft fait gagner le plus de temps lorsque vous envoyez des épreuves.** Exporter un PDF de livre entier a semblé environ six fois plus rapide que dans InDesign.\n\nDesignCraft a aussi ouvert un long livre sensiblement plus vite, tandis que le rechercher-remplacer dans tout le livre a semblé rapide dans les deux cas."
     },
     "orig:indesign:perf.scope": {
       "h": "0b066cf2a6d9",
@@ -437,8 +437,8 @@
       "t": "Comment nous avons chronométré les tâches, avec tous les essais"
     },
     "cmp:indesign:gridIntro": {
-      "h": "3311c2f95e7d",
-      "t": "**InDesign prend l’avantage pour les livres longs, les grands tableaux et les validations en équipe.** Les trois applications couvrent les besoins courants en mise en page.\n\nPour les fichiers .indd et PDF/X, nous avons vérifié uniquement l’outil en ligne de commande distinct de DesignCraft."
+      "h": "49cd2da6c288",
+      "t": "**InDesign prend l’avantage sur les longs livres, les gros tableaux et les relectures en équipe.** Les trois couvrent le travail de mise en page quotidien.\n\nPour DesignCraft, l’import .indd et PDF/X n’ont pas été testés dans la version que Get installe, mais seulement dans son outil en ligne de commande séparé."
     },
     "cmp:indesign:takeaway": {
       "h": "588421388731",
@@ -545,16 +545,16 @@
       "t": "Hacker News, 2026"
     },
     "cmp:indesign:trial.summary": {
-      "h": "4d4e7318c253",
-      "t": "**DesignCraft fait gagner le plus de temps lors de l’envoi des épreuves.** Nous avons pu exporter un nouveau PDF du livre entier en environ 2.5 secondes, contre près de 15 secondes dans InDesign.\n\nDesignCraft a aussi ouvert le fichier IDML plus vite. L’écart comptait moins pour les petites corrections : les deux applications mettaient environ une seconde à remplacer un mot dans tout le livre."
+      "h": "0629665e660a",
+      "t": "**DesignCraft fait gagner le plus de temps lorsque vous envoyez des épreuves.** Exporter un PDF de livre entier a semblé environ six fois plus rapide que dans InDesign.\n\nDesignCraft a aussi ouvert un long livre sensiblement plus vite, tandis que le rechercher-remplacer dans tout le livre a semblé rapide dans les deux cas."
     },
     "cmp:indesign:trial.method": {
       "h": "84466bd0322f",
       "t": "Nous avons chronométré chaque application sur son propre Mac mini du même modèle (M4, 10 cœurs, 16 Go de mémoire, macOS 26.6.2), le 25 décembre 2026. Nous avons utilisé Adobe InDesign 2027 (22.0.1.10) et DesignCraft 0.22.0 dans Google Chrome 159 avec un profil vide. Chaque application a effectué chaque tâche trois fois, et nous retenons le temps médian. Le chronomètre s’arrête lorsque l’image cesse de changer ou que le fichier est terminé. Chaque application bénéficie d’un dixième de seconde par tâche sans pénalité, et une tâche n’est prise en compte que si au moins une application a mis une seconde ou plus. Le livre est un fichier IDML de 69.8 MB avec ses images intégrées, créé à partir d’un livret de 28 pages répété quatre fois. Pour l’ouverture, le chronométrage commence au premier clic sur File > Open et s’arrête lorsque la première page a fini de s’afficher. Pour le remplacement, il commence au premier clic sur Edit > Find/Change et s’arrête lorsque l’application a signalé 52 remplacements, que sa fenêtre est fermée et que la page a fini de changer. Pour l’exportation, il commence au premier clic sur File > Export et s’arrête lorsque le PDF du livre contenant le mot remplacé est entièrement écrit. Le lancement des applications n’a pas été chronométré. InDesign nécessite deux clics supplémentaires, qui sont comptés : OK après le remplacement (environ 0.24 secondes) et Continue to Export dans sa fenêtre Check Document (environ 0.9 secondes). Sans ces clics, InDesign obtient 38.1, soit toujours un D. Les applications ont tourné sur deux Mac. Accélérer ou ralentir de 5 % les temps de l’une ou l’autre application ne change aucune note. Nous avons vérifié chaque PDF : 112 pages, les 52 libellés remplacés, les textes, les polices et les images. Les images ont été compressées, mais pas réduites, et le PDF n’était pas balisé. Les deux applications avaient déjà ouvert une fois un fichier de 28 pages avant le début du chronométrage."
     },
     "cmp:indesign:add[0].summary": {
-      "h": "06f3e6df8327",
-      "t": "**DesignCraft accélère aussi les envois répétés d’épreuves sur Linux.** L’export d’un livre illustré en PDF a pris environ 2 secondes dans DesignCraft et 14 dans Scribus.\n\nDesignCraft a aussi ouvert le livre plus vite et remplacé un mot dans tout le texte en environ deux fois moins de temps."
+      "h": "102b8f3b8bd6",
+      "t": "**DesignCraft accélère aussi les épreuves répétées sous Linux.** Exporter un livre illustré en PDF a semblé plusieurs fois plus rapide que dans Scribus.\n\nDesignCraft a aussi ouvert le livre plus vite et a réduit environ de moitié le rechercher-remplacer dans tout le livre."
     },
     "cmp:indesign:add[0].method": {
       "h": "6609e6a2d979",

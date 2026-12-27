@@ -397,8 +397,8 @@
       "t": "**Les grands schémas deviennent encombrés.** Selon les utilisateurs, il est difficile de naviguer parmi de nombreuses tables et la barre latérale gauche devient encombrée."
     },
     "alt:lucidchart:app:drawdb.rev.bad[2]": {
-      "h": "be8d58e6c78e",
-      "t": "**Vérifiez les vues manquantes après l’importation.** drawDB a importé les deux tables de notre fichier PostgreSQL, mais a omis la vue sans avertissement. Un utilisateur de SQLite a également signalé des vues manquantes."
+      "h": "2e58a4406f59",
+      "t": "**Vérifiez les vues manquantes après l’import.** drawDB peut importer les tables et laisser de côté la vue sans avertissement. Un utilisateur SQLite a signalé la même chose."
     },
     "alt:lucidchart:app:drawdb.rev.q[0].text": {
       "h": "e16782555c1c",
@@ -597,8 +597,8 @@
       "t": "Lit les fichiers SQL"
     },
     "alt:lucidchart:compat.table.row[2].c[2]": {
-      "h": "478385f6bc91",
-      "t": "L’**export SQL de Lucidchart omet les relations**. Conservez donc le diagramme pour reconnecter les tables. Nous avons ouvert 5 des 10 fichiers SQL de bases de données exemples publiés, en choisissant pour chaque fichier le type de base de données correspondant (ouverture uniquement). Les cinq autres se sont arrêtés sur une erreur de syntaxe, souvent dans des instructions après CREATE TABLE. Aucun export SQL créé par Lucidchart n’a été testé. Vérifiez aussi qu’il ne manque pas de vues. Après l’importation, la vue d’un fichier PostgreSQL était absente."
+      "h": "19f55dde8d98",
+      "t": "L’**export SQL de Lucidchart omet les relations**, alors gardez le diagramme pour reconnecter les tables. Nous avons ouvert 5 des 10 fichiers SQL de bases de données d’exemple publiés ici (ouverture uniquement). Les cinq autres se sont arrêtés sur une erreur de syntaxe, souvent sur des instructions au-delà de CREATE TABLE. Aucun export SQL fait par Lucidchart n’a été testé. Vérifiez aussi les vues manquantes. La vue d’un fichier PostgreSQL a été laissée de côté après l’import."
     },
     "alt:lucidchart:compat.table.row[3].c[0]": {
       "h": "b92c45a7f145",

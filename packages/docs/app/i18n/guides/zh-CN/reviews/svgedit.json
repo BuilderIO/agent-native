@@ -97,8 +97,8 @@
       "t": "在 SVG-Edit 7.5.0 中绘制的虚构露营地。选中了绿色的大帐篷，帐篷向右移动到湖边，然后回到原位。"
     },
     "rev:svgedit:perf": {
-      "h": "5451df834ad6",
-      "t": "Illustrator 和 VectorCraft 打开我们的详细地图约需 3.5 秒，比 SVG-Edit 快约一秒。处理简单 Logo 时，差异可能没那么明显。\n\n**三款应用保存 SVG 都很快。** VectorCraft 最先完成，最慢的也不到 2.5 秒。"
+      "h": "d16caa7e82ba",
+      "t": "**Illustrator 和 VectorCraft 打开精细地图的速度大致相同**，SVG-Edit 慢了大约一秒。在简单标志上你几乎感觉不到差距。\n\n**保存为 SVG 在三款里都感觉很快**，VectorCraft 稍微领先一点。"
     },
     "rev:svgedit:method[0][0]": {
       "h": "4b9fcecc5b6f",
@@ -357,8 +357,8 @@
       "t": "**可以，您可以取消形状组合来编辑标签或曲线，但请在之后检查文件。** 在 SVG-Edit 中，钢笔称为 Path 工具；右键点击组合即可取消组合元素，然后编辑其中一个部分。"
     },
     "rev:svgedit:story:ungroup-and-curves.b[1].t[0]": {
-      "h": "9ee4cf418788",
-      "t": "在我们的回存测试中，20 个 Illustrator SVG 里有 13 个在编辑并于 Illustrator 中重新打开后显示正常，不过有两个文件中的文本被拆分成了额外部分。大多数问题与颜色或阴影有关。"
+      "h": "6a240f885a89",
+      "t": "20个 Illustrator SVG 里有13个编辑后看起来正确，不过两个把文字拆成了额外的片段，大多数问题涉及颜色或着色。"
     },
     "rev:svgedit:story:ungroup-and-curves.b[2].t[0]": {
       "h": "9f7058598614",

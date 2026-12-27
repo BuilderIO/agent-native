@@ -329,8 +329,8 @@
       "t": "Kann ein Teammitglied mein SOLIDWORKS-Teil weiterhin bearbeiten?"
     },
     "alt:solidworks:compat.body": {
-      "h": "71070a4c90cb",
-      "t": "**Verwenden Sie STEP für die Form und schicken Sie eine Zeichnung mit, wenn die Farben wichtig sind.** Zwei Teile verloren ihre Farben, als wir ihre Kanten in FreeCAD abrundeten.\n\nWir haben nicht geprüft, ob die Teilenamen bei einem SOLIDWORKS-Export erhalten bleiben."
+      "h": "e110a2c4bf1d",
+      "t": "**Verwenden Sie STEP für die Form und senden Sie eine Zeichnung mit, wenn Farben wichtig sind.** Das Abrunden von Kanten an einem importierten STEP-Teil in FreeCAD kann Gesichtsfarben fallen lassen (zwei Teile verloren ihre).\n\nOb Teilnamen einen SOLIDWORKS-Export überleben, haben wir nicht geprüft."
     },
     "alt:solidworks:compat.evidence": {
       "h": "75ad7daec42e",
@@ -385,8 +385,8 @@
       "t": "STEP-Form, keine Skizzen"
     },
     "alt:solidworks:compat.table.row[2].c[2]": {
-      "h": "424e8d28abc8",
-      "t": "In einer gesonderten Prüfung über sechs Formate **behielten 17 von 20 Dateien ihre Form**, nachdem ein Skript sie in FreeCAD unter Linux gespeichert und erneut geöffnet hatte. Beide IGES-Dateien öffneten sich als Flächen, sodass wir sie nicht als massive Teile bearbeiten konnten."
+      "h": "c221dd9e02a7",
+      "t": "Über sechs CAD- und Mesh-Formate hinweg **behielten 17 von 20 Dateien ihre Form** nach dem Speichern und erneuten Öffnen in FreeCAD. IGES-Dateien können als Oberflächen statt als bearbeitbare Volumenkörper importiert werden."
     },
     "alt:solidworks:cred[0].text": {
       "h": "774127309286",
@@ -421,8 +421,8 @@
       "t": "Erfordert den Premium-Tarif."
     },
     "orig:solidworks:perf.summary": {
-      "h": "0aa6b1dbffed",
-      "t": "**SolidCraft wirkte im Vergleich zu FreeCAD schnell**, besonders beim Öffnen unseres großen Modells. In SolidCraft konnten wir das gesamte Modell nach etwa einer Sekunde sehen, in FreeCAD dauerte es acht Sekunden.\n\nSolidCraft exportierte das Modell ebenfalls in etwa der halben Zeit. FreeCAD skalierte es eine halbe Sekunde schneller, stürzte bei diesem Arbeitsschritt jedoch einmal ab.\n\nWir haben ein großes Modell auf einem Mac getestet. SOLIDWORKS, das unter Windows läuft, haben wir nicht zeitlich gemessen."
+      "h": "c5a1f6fb5075",
+      "t": "**SolidCraft fühlt sich deutlich reaktionsschneller an als FreeCAD**, wenn eine schwere STEP-Baugruppe geöffnet und exportiert wird. FreeCAD kann sich beim Skalieren des ganzen Modells etwas schneller anfühlen, speichern Sie aber zuerst, weil unsere Version beim Ändern der Größe einmal abstürzte.\n\nSOLIDWORKS wird hier nicht gemessen, weil es nur unter Windows läuft, und Geschwindigkeiten können sich bei anderen Modellen unterscheiden."
     },
     "orig:solidworks:perf.scope": {
       "h": "a691251ea6ff",
@@ -681,8 +681,8 @@
       "t": "Hacker News, 2025, zu Version 1.0"
     },
     "cmp:solidworks:trial.summary": {
-      "h": "0aa6b1dbffed",
-      "t": "**SolidCraft wirkte im Vergleich zu FreeCAD schnell**, besonders beim Öffnen unseres großen Modells. In SolidCraft konnten wir das gesamte Modell nach etwa einer Sekunde sehen, in FreeCAD dauerte es acht Sekunden.\n\nSolidCraft exportierte das Modell ebenfalls in etwa der halben Zeit. FreeCAD skalierte es eine halbe Sekunde schneller, stürzte bei diesem Arbeitsschritt jedoch einmal ab.\n\nWir haben ein großes Modell auf einem Mac getestet. SOLIDWORKS, das unter Windows läuft, haben wir nicht zeitlich gemessen."
+      "h": "c5a1f6fb5075",
+      "t": "**SolidCraft fühlt sich deutlich reaktionsschneller an als FreeCAD**, wenn eine schwere STEP-Baugruppe geöffnet und exportiert wird. FreeCAD kann sich beim Skalieren des ganzen Modells etwas schneller anfühlen, speichern Sie aber zuerst, weil unsere Version beim Ändern der Größe einmal abstürzte.\n\nSOLIDWORKS wird hier nicht gemessen, weil es nur unter Windows läuft, und Geschwindigkeiten können sich bei anderen Modellen unterscheiden."
     },
     "cmp:solidworks:trial.method": {
       "h": "94da5623872d",

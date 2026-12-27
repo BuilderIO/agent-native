@@ -37,8 +37,8 @@
       "t": "Fonctionnalités"
     },
     "rev:solidcraft:tradeoff": {
-      "h": "ab6b518fecb6",
-      "t": "**Demandez une copie STEP avant de changer d’outil.** SolidCraft n’a réussi à ouvrir aucun de nos fichiers de pièce SOLIDWORKS. Avec STEP, vous pouvez modifier la forme, mais vous perdez les esquisses et les contraintes d’assemblage d’origine."
+      "h": "6a9e84a5a616",
+      "t": "**Demandez une copie STEP avant de changer.** SolidCraft n'a pas pu ouvrir les fichiers de pièces SOLIDWORKS natifs. Avec STEP, vous pouvez modifier la forme, mais vous perdez les esquisses et les appariements d'origine."
     },
     "rev:solidcraft:takeaway": {
       "h": "efaf5797362c",
@@ -69,8 +69,8 @@
       "t": "**Des utilisateurs disent créer des pièces avec l’IA.** La discussion sur ordinateur prend en charge Claude Code et Codex."
     },
     "rev:solidcraft:v.bad[0]": {
-      "h": "de24b302cd43",
-      "t": "**Vous aurez besoin d’une copie STEP.** Aucune de nos pièces natives SOLIDWORKS ne s’est ouverte, et SolidCraft ne dispose pas non plus de méthode documentée pour ouvrir des assemblages."
+      "h": "ef66e06c6763",
+      "t": "**Vous aurez besoin d'une copie STEP.** SolidCraft n'a pas pu ouvrir les pièces SOLIDWORKS natives, et ne prend en charge, d'après sa documentation, aucun assemblage natif non plus."
     },
     "rev:solidcraft:v.bad[1]": {
       "h": "f866485e25ef",
@@ -81,8 +81,8 @@
       "t": "**Il vous faudra un autre outil pour le fraisage.** SOLIDWORKS inclut des fonctions de fraisage de base avec un abonnement, tandis que SolidCraft indique que l’usinage figure sur sa feuille de route."
     },
     "rev:solidcraft:perf": {
-      "h": "0aa6b1dbffed",
-      "t": "**SolidCraft nous a semblé rapide par rapport à FreeCAD**, surtout à l’ouverture de notre grand modèle. Nous avons pu voir le modèle entier en environ une seconde dans SolidCraft, contre huit secondes dans FreeCAD.\n\nSolidCraft a aussi exporté le modèle en environ deux fois moins de temps. FreeCAD l’a redimensionné une demi-seconde plus vite, mais a planté une fois pendant cette opération.\n\nNous avons testé un grand modèle sur un Mac. Nous n’avons pas chronométré SOLIDWORKS, qui fonctionne sous Windows."
+      "h": "c5a1f6fb5075",
+      "t": "**SolidCraft semble beaucoup plus réactif que FreeCAD** à l'ouverture et à l'export d'un gros assemblage STEP. FreeCAD peut sembler légèrement plus rapide pour redimensionner tout le modèle, mais enregistrez d'abord, car le nôtre a planté une fois pendant un redimensionnement.\n\nSOLIDWORKS n'est pas chronométré ici car il ne fonctionne que sous Windows, et les vitesses peuvent différer sur d'autres modèles."
     },
     "rev:solidcraft:method[0][0]": {
       "h": "df3c66419458",
@@ -137,12 +137,12 @@
       "t": "À quoi s’attendre"
     },
     "rev:solidcraft:compat.table.row[0].c[0]": {
-      "h": "d65401ccdf4c",
-      "t": "A refusé les 10 fichiers testés, et n’a ouvert que"
+      "h": "603a7f9eceab",
+      "t": "0 pièce sur 10 ouverte"
     },
     "rev:solidcraft:compat.table.row[0].c[1]": {
-      "h": "104f54ce51ae",
-      "t": "SolidCraft n’a ouvert aucune de nos 10 pièces (.sldprt). Pour les pièces et les assemblages (.sldasm), **enregistrez une copie STEP** tant que vous avez encore SOLIDWORKS."
+      "h": "d5e0b546d6ec",
+      "t": "Les pièces natives (.sldprt) ne se sont pas ouvertes (0 sur 10), et les assemblages natifs (.sldasm) ne sont pas pris en charge. **Enregistrez une copie STEP** tant que vous avez encore SOLIDWORKS."
     },
     "rev:solidcraft:compat.table.row[1].c[0]": {
       "h": "63a3c2da1cc3",
@@ -165,8 +165,8 @@
       "t": "Rouvre comme corps solide"
     },
     "rev:solidcraft:compat.table.row[3].c[1]": {
-      "h": "55e8b55d3d1b",
-      "t": "Dans Agent-Native, ⌘S enregistre dans SolidCraft. Utilisez donc Download design pour conserver un fichier .sc sur votre Mac. Le corps solide était toujours présent lorsque nous avons rouvert notre fichier."
+      "h": "46c631519583",
+      "t": "Dans Agent-Native, ⌘S enregistre dans SolidCraft, utilisez donc Télécharger le design pour conserver une copie locale .sc. Rouvrir un fichier .sc téléchargé a conservé le corps solide intact."
     },
     "rev:solidcraft:story:revise-a-part.heading": {
       "h": "7a39147eb2f0",

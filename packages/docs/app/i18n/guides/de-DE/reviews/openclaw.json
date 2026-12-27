@@ -453,12 +453,12 @@
       "t": "Noch nicht testbar"
     },
     "gr:reviews/openclaw:OpenClaw:Compatibility.s": {
-      "h": "47af779912ed",
-      "t": "OpenClaw importiert frühere Sitzungen nur von einer anderen OpenClaw-Installation über deren laufendes Gateway. Deshalb konnten wir in dieser Runde nicht testen, ob sich Chats mit Rezepten übertragen lassen."
+      "h": "eb69c6b95a4d",
+      "t": "OpenClaw 2026.12.21 las die Namen, Beschreibungen und Anweisungen in 10 von 10 lokalen Skill-Dateien in jedem von drei Durchläufen. Wir schrieben die Dateien selbst, daher gibt es keine Note. Die Skills führten wir nicht aus und übertrugen keine Chats von Manus."
     },
     "gr:reviews/openclaw:OpenClaw:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "Nicht getestet"
+      "h": "f83d298e6751",
+      "t": "Nicht bewertet"
     },
     "gr:reviews/openclaw:OpenClaw:Performance.s": {
       "h": "0c259b1045f5",

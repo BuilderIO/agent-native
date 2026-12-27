@@ -329,8 +329,8 @@
       "t": "¿Puedo seguir trabajando con mis sesiones de Audition?"
     },
     "alt:audition:compat.body": {
-      "h": "c412be77547d",
-      "t": "**Los cambios de volumen en archivos WAV mono cortos se conservaron al volver a Audition en ambas aplicaciones**, aunque Audacity añadió un ruido muy leve y SoundCraft guardó los archivos de 16 bits como archivos de 24 bits. Conserve la sesión de Audition si aún necesita editar cortes multipista, fundidos o efectos."
+      "h": "7671b96b3c29",
+      "t": "**Conserva la sesión de Audition siempre que aún necesites cortes multipista editables, fundidos o efectos.** Las ediciones simples de volumen en WAV pueden volver a Audition desde cualquiera de las dos apps, con los pequeños cambios de archivo indicados en la tabla."
     },
     "alt:audition:compat.evidence": {
       "h": "1de01eda638f",
@@ -365,8 +365,8 @@
       "t": "No probado"
     },
     "alt:audition:compat.table.row[0].c[2]": {
-      "h": "9eb68e4a61e5",
-      "t": "Los cambios se conservaron en las 20 grabaciones mono cortas. Audacity también añadió **un ruido muy leve fuera de la parte editada**, demasiado tenue para verlo en la vista normal de Audition."
+      "h": "00cb26d6d465",
+      "t": "Las ediciones cortas en mono WAV volvieron intactas, aunque Audacity puede añadir **un ruido muy leve fuera de la parte editada**, demasiado pequeño para verlo en la vista normal de Audition."
     },
     "alt:audition:compat.table.row[1].c[0]": {
       "h": "fc951583f382",
@@ -377,8 +377,8 @@
       "t": "No probado"
     },
     "alt:audition:compat.table.row[1].c[2]": {
-      "h": "5e029720ee8a",
-      "t": "Las ediciones se conservaron intactas en las 20 grabaciones mono cortas. SoundCraft guarda las grabaciones de 16 bits como archivos de 24 bits, por lo que las copias ocupan más espacio. Compruebe la duración de las grabaciones largas, porque una de casi dos horas **perdió sus últimos 22 minutos al importarla** cuando las frecuencias de muestreo no coincidían."
+      "h": "1b1d61505c2f",
+      "t": "Las ediciones cortas en mono WAV volvieron intactas, aunque SoundCraft guarda los archivos de 16 bits como de 24 bits, así que las copias son más grandes. Comprueba la duración de las grabaciones largas: la nuestra **perdió sus últimos 22 minutos al importar** cuando las frecuencias de muestreo no coincidían."
     },
     "alt:audition:cred[0].text": {
       "h": "ccb21f20e016",
@@ -413,8 +413,8 @@
       "t": "Kevin MacLeod"
     },
     "orig:audition:perf.summary": {
-      "h": "66a9a48f2774",
-      "t": "**Audition y Audacity le hacen esperar menos cuando una grabación larga está lista para exportarse.** Ajustar los picos de una grabación de media hora y guardarla llevó unos siete segundos en cada una y unos 49 en SoundCraft, una espera que notará cada vez que vuelva a exportarla.\n\nAbrir una grabación larga y mezclar una docena de pistas cortas llevó unos segundos en las tres, así que eso no determinará su elección. Son los únicos trabajos que cronometramos."
+      "h": "c162f16bf8b6",
+      "t": "**Audition y Audacity te hacen esperar menos cuando una grabación larga está lista para exportar.** Limitar y guardar una grabación de media hora lleva solo unos segundos en cualquiera de las dos, frente a casi un minuto en SoundCraft, una pausa que notarás cada vez que repitas una exportación.\n\nAbrir una grabación larga y mezclar una docena de pistas cortas es lo bastante rápido en las tres apps como para no decidirlo. Otras tareas de edición y efectos no se cronometraron."
     },
     "orig:audition:perf.scope": {
       "h": "171f83ad8584",
@@ -501,8 +501,8 @@
       "t": "SoundCraft abre archivos MP3, pero no puede guardarlos. Exporte un WAV y conviértalo a MP3 en Audacity."
     },
     "cmp:audition:row:spectral-selection.note": {
-      "h": "796c9925ab69",
-      "t": "En Audition y Audacity, seleccionamos un pitido por tiempo y frecuencia. No probamos a eliminarlo. SoundCraft selecciona un tramo de tiempo en todas las pistas."
+      "h": "a4e7c9d81353",
+      "t": "Tanto Audition como Audacity te permiten seleccionar un pitido por tiempo y frecuencia, aunque no hemos probado a eliminarlo. SoundCraft selecciona un tramo de tiempo en varias pistas."
     },
     "cmp:audition:row:sibilance.note": {
       "h": "12feab4ab49a",
@@ -569,8 +569,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:audition:trial.summary": {
-      "h": "66a9a48f2774",
-      "t": "**Audition y Audacity le hacen esperar menos cuando una grabación larga está lista para exportar.** Limitar los picos de una grabación de media hora y guardarla llevó unos siete segundos en cada una de esas aplicaciones y unos 49 en SoundCraft. Esa espera se nota cada vez que vuelve a exportar.\n\nAbrir una grabación larga y mezclar una docena de pistas cortas llevó unos segundos en las tres, así que esas tareas no deciden cuál elegir. Son las únicas tareas que cronometramos."
+      "h": "c162f16bf8b6",
+      "t": "**Audition y Audacity te hacen esperar menos cuando una grabación larga está lista para exportar.** Limitar y guardar una grabación de media hora lleva solo unos segundos en cualquiera de las dos, frente a casi un minuto en SoundCraft, una pausa que notarás cada vez que repitas una exportación.\n\nAbrir una grabación larga y mezclar una docena de pistas cortas es lo bastante rápido en las tres apps como para no decidirlo. Otras tareas de edición y efectos no se cronometraron."
     },
     "cmp:audition:trial.method": {
       "h": "93a0c54b5a04",

@@ -85,8 +85,8 @@
       "t": "A primeira página da Grosse Fuge de Beethoven para quarteto de cordas aberta no MuseScore Studio"
     },
     "rev:musescore:perf": {
-      "h": "036e81867409",
-      "t": "**O MuseScore Studio acompanha você enquanto edita.** Ele abriu uma partitura de 240 compassos em cerca de um segundo, e mudou a tonalidade da peça inteira em cerca de um terço de segundo.\n\nO gráfico o mostra ao lado do LilyPond, um programa gratuito onde você digita a música como texto. O LilyPond recalcula cada página de novo após uma mudança, então a nova tonalidade levou mais de dez segundos para aparecer.\n\nPeças mais curtas podem ser mais rápidas, mas não cronometramos uma. Não cronometramos o Sibelius."
+      "h": "4868c23f907c",
+      "t": "**O MuseScore Studio acompanha você enquanto você edita.** Abrir e transpor uma partitura longa parecem quase instantâneos.\n\nNo gráfico abaixo, o LilyPond (um gravador gratuito baseado em texto) recalcula cada página depois de cada mudança, causando uma pausa perceptível em uma partitura longa. Peças mais curtas podem parecer mais rápidas, embora não tenhamos cronometrado uma, e não cronometramos o Sibelius."
     },
     "rev:musescore:method[0][0]": {
       "h": "cc9d49790e90",
@@ -157,8 +157,8 @@
       "t": "8 de 12 partituras corresponderam"
     },
     "rev:musescore:compat.table.row[1].c[1]": {
-      "h": "6b54b925368a",
-      "t": "Uma perdeu algumas palavras, e **três só abriram quando ignoramos os avisos**, com algumas durações de notas alteradas. Compare as notas e as letras com o original antes do ensaio."
+      "h": "eb846cefbba9",
+      "t": "Algumas partituras importadas podem perder as letras ou **exigir ignorar avisos da partitura**, o que pode alterar a duração das notas. Compare notas e letras com o original antes do ensaio."
     },
     "rev:musescore:compat.table.row[2].c[0]": {
       "h": "5367d621b6d4",
@@ -173,8 +173,8 @@
       "t": "O MuseScore Studio pode abrir partituras de outros aplicativos?"
     },
     "rev:musescore:story:opening-an-imported-score.body": {
-      "h": "72c50a676997",
-      "t": "**Sim, por MusicXML, mas revise o resultado com atenção.** As ligaduras e dinâmicas apareceram no quarteto de Beethoven que importamos, mas a palavra “sempre” ficou sobre “pp”.\n\nEssa partitura foi criada em uma versão anterior do MuseScore, então uma exportação do Sibelius pode apresentar problemas diferentes.\n\nCada músico recebe seu próprio documento de parte: a terceira imagem mostra a parte de Violoncello do quarteto de Beethoven importado, com uma guia para cada um dos quatro músicos. **Confira as marcações na parte de cada músico em tamanho real antes de imprimir.**"
+      "h": "6259554cc8f2",
+      "t": "**Sim, pelo MusicXML, mas revise o resultado.** No quarteto de Beethoven abaixo, ligaduras e dinâmicas vieram, enquanto “sempre” caiu sobre “pp”.\n\nEssa partitura veio de uma versão anterior do MuseScore, então uma exportação do Sibelius pode se comportar de forma diferente. Cada músico ainda recebe sua própria aba de parte vinculada, como na parte do violoncelo abaixo; **confira as marcações em cada parte em tamanho real antes de imprimir.**"
     },
     "rev:musescore:story:opening-an-imported-score.img[0].alt": {
       "h": "f4e97a075eba",

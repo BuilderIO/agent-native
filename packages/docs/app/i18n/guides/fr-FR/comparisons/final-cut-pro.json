@@ -61,8 +61,8 @@
       "t": "**Essayez une autre prise au même endroit.** Les auditions vous permettent de comparer plusieurs plans au même endroit sur la timeline."
     },
     "alt:final-cut-pro:orig.rev.good[2]": {
-      "h": "2b4ddabe68b0",
-      "t": "**Exportez rapidement vos vidéos terminées.** Un film de cinq minutes a été exporté en 43 secondes. L’application suivante la plus rapide, Kdenlive, a pris 99 secondes."
+      "h": "8fb2a63e74e8",
+      "t": "**Obtenez rapidement vos vidéos terminées.** Les exports ont pris moins de la moitié du temps de Kdenlive, l'application suivante la plus rapide chronométrée."
     },
     "alt:final-cut-pro:orig.rev.good[3]": {
       "h": "8b26b2d81aaf",
@@ -293,8 +293,8 @@
       "t": "Parmi ces trois applications, seule FilmCraft propose **un moyen d’échanger des fichiers XML Final Cut Pro (FCPXML)**. Les versions indiquées sont plus anciennes que celles proposées par Apple pour l’export."
     },
     "alt:final-cut-pro:app:filmcraft.rev.good[0]": {
-      "h": "6e56ea59436b",
-      "t": "**Faites glisser le curseur sur la timeline et l’image suit.** Dans l’application Mac, le passage à un autre moment prenait moins d’un dixième de seconde. Nous n’avons pas mesuré le temps d’installation de l’édition web Get."
+      "h": "4b9ff5bd88dc",
+      "t": "**Faites glisser le long de la timeline et l'image suit.** Dans l'application Mac, vous attendez à peine l'image suivante. Nous n'avons pas chronométré l'édition web installée par Get."
     },
     "alt:final-cut-pro:app:filmcraft.rev.good[1]": {
       "h": "93e3a0f72e73",
@@ -305,8 +305,8 @@
       "t": "**Prévoyez de refaire une partie du montage.** FilmCraft ignore les titres, les clips audio séparés, les clips multicaméras et les clips synchronisés lorsqu’il lit un fichier FCPXML."
     },
     "alt:final-cut-pro:app:filmcraft.rev.bad[1]": {
-      "h": "993aa9369e42",
-      "t": "**Vérifiez les ralentis progressifs.** Quand nous avons réglé un plan pour qu’il ralentisse progressivement, FilmCraft l’a lu à vitesse normale, dans l’aperçu comme dans le fichier exporté."
+      "h": "774d38ed08ef",
+      "t": "**Vérifiez les ralentissements progressifs.** FilmCraft peut les lire à vitesse normale, même dans la vidéo terminée. La nôtre l'a fait, regardez donc l'export avant de l'envoyer."
     },
     "alt:final-cut-pro:app:filmcraft.rev.bad[2]": {
       "h": "8a086efa49c8",
@@ -429,8 +429,8 @@
       "t": "**Prévoyez du temps pour les titres et les effets.** Les commandes de texte et de taille se trouvent sous Filtres. Un ancien utilisateur de Final Cut Pro regrettait l’absence d’effets prêts à l’emploi."
     },
     "alt:final-cut-pro:app:shotcut.rev.bad[1]": {
-      "h": "af5f102efcd5",
-      "t": "**Prévoyez du temps pour les exports.** Shotcut a mis 186 secondes pour exporter notre film de cinq minutes, soit presque deux fois plus longtemps que Kdenlive."
+      "h": "deda7b02db3f",
+      "t": "**Laissez du temps pour les exports.** Shotcut a pris près du double de Kdenlive et plus de quatre fois le temps de Final Cut Pro."
     },
     "alt:final-cut-pro:app:shotcut.rev.bad[2]": {
       "h": "23c079159660",
@@ -545,8 +545,8 @@
       "t": "Notre fichier de test ne s’est pas ouvert"
     },
     "alt:final-cut-pro:compat.table.row[0].c[2]": {
-      "h": "ab2ab97abe6d",
-      "t": "Kdenlive n’a pas ouvert notre projet FCPXML de test. Repartez des séquences originales ou d’un film terminé."
+      "h": "08cd40d87c1e",
+      "t": "Partez des séquences originales ou d'un film terminé."
     },
     "alt:final-cut-pro:compat.table.row[1].c[0]": {
       "h": "8707cb6b5755",
@@ -569,8 +569,8 @@
       "t": "Le fichier d’exemple ne s’est pas ouvert"
     },
     "alt:final-cut-pro:compat.table.row[2].c[2]": {
-      "h": "56f60800e8d5",
-      "t": "Shotcut n’a pas ouvert le seul fichier FCPXML d’exemple que nous avons essayé. Pour modifier des plans individuellement, prévoyez de refaire le montage."
+      "h": "0d8ebef01dcc",
+      "t": "Pour modifier des plans individuels, prévoyez de reconstruire le montage."
     },
     "alt:final-cut-pro:cred[0].text": {
       "h": "4af16dbcf78f",
@@ -645,8 +645,8 @@
       "t": "pour découper des enregistrements sans réencoder la vidéo"
     },
     "orig:final-cut-pro:perf.summary": {
-      "h": "de61a5dd8863",
-      "t": "**Choisissez Final Cut Pro si vous attendez souvent la fin des exports.** Il a terminé un film d’une minute en environ neuf secondes, contre 14 avec Kdenlive. L’écart était plus grand pour un film de cinq minutes.\n\nAucune des deux applications ne vous ralentira quand vous vous déplacez dans la timeline. Kdenlive était un peu plus rapide à cet égard, et les deux applications ont mis environ cinq secondes à ouvrir un projet de dix minutes."
+      "h": "67a439fd5512",
+      "t": "**Choisissez Final Cut Pro si vous attendez souvent après les exports.** Kdenlive nous a fait attendre plus longtemps même pour un film d'une minute, et l'écart était plus large avec un film de cinq minutes.\n\nSe déplacer dans la timeline ne vous ralentira dans aucun des deux. Kdenlive y était un peu plus rapide, et les deux ont pris environ cinq secondes pour ouvrir un projet de dix minutes."
     },
     "orig:final-cut-pro:perf.scope": {
       "h": "ec32621fadc7",
@@ -657,8 +657,8 @@
       "t": "Nous avons chronométré Final Cut Pro 13.0.1 le 25 décembre 2026 et Kdenlive 26.12.0 le 26 décembre, sur le même modèle de MacBook Pro (M5 Pro, 18 cœurs, 48 Go de mémoire, macOS 27.2). Nous avons effectué cinq essais avec Final Cut Pro et trois avec Kdenlive, puis retenu le temps médian. Chaque application reçoit un dixième de seconde par tâche sans pénalité, ainsi qu’un dixième par saut. Une tâche n’est comptabilisée que si au moins une application a mis une seconde ou plus. Pour l’ouverture, le chronomètre démarre à la première commande et s’arrête quand le montage terminé de dix minutes ne change plus à l’écran, avec l’application déjà lancée. Pour les sauts, nous avons cliqué sur les mêmes huit endroits de la timeline dans les deux applications et additionné les huit temps d’attente, chacun jusqu’à l’affichage de l’image finale. L’export est un montage distinct d’une minute en 1080p, à 25 images par seconde et en H.264. Le chronomètre s’arrête quand le fichier terminé cesse de changer. Les montages utilisent des plans 4K, un titre et de la musique."
     },
     "orig:final-cut-pro:perf.limits": {
-      "h": "54331e3e62fd",
-      "t": "Les deux applications ont été testées à des jours différents. Kdenlive fonctionnait sur secteur. Nous n’avons pas noté la source d’alimentation de Final Cut Pro. Le temps d’ouverture des projets dans Final Cut Pro a le plus varié, de 4.5 à 6.8 secondes. Pendant les sauts, l’image de Final Cut Pro était plus grande : 597 par 336 points, contre 420 par 236 dans Kdenlive. Final Cut Pro a exporté avec son réglage H.264 monopasse plus rapide, qui choisit lui-même le débit. Kdenlive a exporté avec l’encodeur matériel d’Apple à un débit moyen de 20 Mb/s. Nous avons vérifié chaque fichier exporté, sans comparer la qualité d’image."
+      "h": "fd8f2ec1210d",
+      "t": "Les deux applications ont tourné des jours différents. Notre comparaison CapCut a chronométré Kdenlive sur un autre modèle de Mac. Kdenlive tournait sur secteur. Nous n'avons pas consigné la source d'alimentation pour Final Cut Pro. L'ouverture de projet de Final Cut Pro a le plus varié, de 4.5 à 6.8 secondes. L'image de Final Cut Pro était plus grande pendant les sauts, 597 par 336 points contre 420 par 236 dans Kdenlive. Final Cut Pro a exporté avec son réglage H.264 à passage unique plus rapide, qui choisit lui-même le débit de données. Kdenlive a exporté avec l'encodeur matériel d'Apple à une moyenne de 20 Mb/s. Nous avons vérifié chaque fichier exporté, sans comparer la qualité d'image."
     },
     "orig:final-cut-pro:perf.evidence": {
       "h": "807d499e54d6",
@@ -849,20 +849,16 @@
       "t": "Boutique d’applications Linux, mai 2026"
     },
     "cmp:final-cut-pro:trial.summary": {
-      "h": "de61a5dd8863",
-      "t": "**Choisissez Final Cut Pro si vous attendez souvent la fin des exportations.** Il a terminé un film d’une minute en environ neuf secondes, contre 14 pour Kdenlive, et l’écart était plus grand pour un film de cinq minutes.\n\nDans aucun des deux logiciels, les déplacements dans la timeline ne vous feront attendre. Kdenlive était un peu plus rapide, et les deux ont mis environ cinq secondes à ouvrir un projet de dix minutes."
+      "h": "67a439fd5512",
+      "t": "**Choisissez Final Cut Pro si vous attendez souvent après les exports.** Kdenlive nous a fait attendre plus longtemps même pour un film d'une minute, et l'écart était plus large avec un film de cinq minutes.\n\nSe déplacer dans la timeline ne vous ralentira dans aucun des deux. Kdenlive y était un peu plus rapide, et les deux ont pris environ cinq secondes pour ouvrir un projet de dix minutes."
     },
     "cmp:final-cut-pro:trial.method": {
-      "h": "314b27d0d9c4",
-      "t": "Nous avons chronométré Final Cut Pro 13.0.1 le 25 décembre 2026 et Kdenlive 26.12.0 le 26 décembre, sur le même modèle de MacBook Pro (M5 Pro, 18 cœurs, 48 GB de mémoire, macOS 27.2). Final Cut Pro a effectué cinq séries et Kdenlive trois ; nous retenons le temps médian. Chaque application dispose d’un dixième de seconde par tâche sans pénalité, et pour les déplacements, d’un dixième de seconde par déplacement. Une tâche ne compte que si au moins une application a mis une seconde ou plus. L’ouverture est chronométrée de la première commande jusqu’à ce que le montage terminé de dix minutes cesse de changer à l’écran, avec l’application déjà lancée. Pour les déplacements, nous avons cliqué aux mêmes huit endroits de la timeline dans les deux applications et additionné les huit temps d’attente, jusqu’à l’apparition de l’image finale à chaque fois. L’exportation porte sur un montage distinct d’une minute en 1080p et à 25 images par seconde en H.264. Le chronomètre s’arrête à la dernière modification du fichier terminé. Les montages utilisent des plans 4K, un titre et de la musique. Les deux applications ont été testées à des jours différents. Kdenlive fonctionnait sur secteur. Nous n’avons pas noté la source d’alimentation de Final Cut Pro. Le temps d’ouverture de projet de Final Cut Pro variait le plus, de 4.5 à 6.8 secondes. L’image de Final Cut Pro était plus grande pendant les déplacements, avec 597 par 336 points contre 420 par 236 dans Kdenlive. Final Cut Pro a exporté avec son réglage H.264 plus rapide en une seule passe, qui choisit lui-même le débit. Kdenlive a exporté avec l’encodeur matériel d’Apple à un débit moyen de 20 Mb/s. Nous avons vérifié chaque fichier exporté, mais n’avons pas comparé la qualité d’image."
-    },
-    "cmp:final-cut-pro:trial.gn[Final Cut Pro]": {
-      "h": "fbeeae206ee1",
-      "t": "Nous avons chronométré Final Cut Pro et Kdenlive à des jours différents, sur le même modèle de MacBook Pro."
+      "h": "cb8cc3d23b7e",
+      "t": "Nous avons chronométré Final Cut Pro 13.0.1 le 25 décembre 2026 et Kdenlive 26.12.0 le 26 décembre, sur le même modèle de MacBook Pro (M5 Pro, 18 cœurs, 48 GB de mémoire, macOS 27.2). Final Cut Pro a fait cinq manches et Kdenlive trois, et le temps médian compte. Chaque application dispose d'un dixième de seconde par tâche sans déduction, pour les sauts d'un dixième par saut, et une tâche ne compte que si au moins une application a demandé une seconde ou plus. L'ouverture va de la première commande jusqu'à ce que le montage fini de dix minutes ait cessé de changer à l'écran, l'application étant déjà en marche. Pour les sauts, nous avons cliqué les mêmes huit endroits sur la timeline dans les deux applications et additionné les huit attentes, chacune jusqu'à l'arrivée de l'image finale. L'export est un montage séparé d'une minute en 1080p et 25 images par seconde en H.264. Il se termine lorsque le fichier fini change pour la dernière fois. Les montages utilisent des clips 4K, un titre et de la musique. Les deux applications ont tourné des jours différents. Notre comparaison CapCut a chronométré Kdenlive sur un autre modèle de Mac. Kdenlive tournait sur secteur. Nous n'avons pas consigné la source d'alimentation pour Final Cut Pro. L'ouverture de projet de Final Cut Pro a le plus varié, de 4.5 à 6.8 secondes. L'image de Final Cut Pro était plus grande pendant les sauts, 597 par 336 points contre 420 par 236 dans Kdenlive. Final Cut Pro a exporté avec son réglage H.264 à passage unique plus rapide, qui choisit lui-même le débit de données. Kdenlive a exporté avec l'encodeur matériel d'Apple à une moyenne de 20 Mb/s. Nous avons vérifié chaque fichier exporté, sans comparer la qualité d'image."
     },
     "cmp:final-cut-pro:trial.gn[Kdenlive]": {
-      "h": "f77f061402a5",
-      "t": "Cette note vient de notre test avec Final Cut Pro. Dans notre comparaison avec CapCut, nous avons chronométré d’autres tâches sur un autre modèle de Mac ; la note de Kdenlive y est donc différente."
+      "h": "919830a6dd40",
+      "t": "Cette note compare Kdenlive avec Final Cut Pro. Elle est plus basse dans notre comparaison CapCut, qui couvre des tâches différentes."
     },
     "cmp:final-cut-pro:add[0].metric": {
       "h": "ae8e2f2db3fc",

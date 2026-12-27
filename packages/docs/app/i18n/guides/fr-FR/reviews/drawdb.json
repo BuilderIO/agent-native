@@ -109,8 +109,8 @@
       "t": "Boîte de dialogue d’exportation de drawDB pour un schéma portuaire fictif."
     },
     "rev:drawdb:perf": {
-      "h": "00eb61796ce8",
-      "t": "Pour un grand diagramme que vous consultez souvent, **drawDB nous a permis de reprendre le travail plus vite après sa réouverture ou le réagencement des tables.** ChartDB était plus rapide après l’importation du fichier SQL, avec environ 10 secondes contre 32 pour drawDB.\n\nDans drawDB, le diagramme apparaissait en moins de deux secondes à chaque fois, mais la page cessait ensuite de répondre pendant un moment. Nos temps comprennent cette attente.\n\nLes petits diagrammes peuvent se comporter différemment. Nous n’avons pas chronométré dbdiagram.io."
+      "h": "1a57a9a85278",
+      "t": "Pour un grand schéma que vous revisitez souvent, **drawDB nous a remis au travail plus tôt après sa réouverture ou un rearrangement des tables.** ChartDB n'a été plus rapide qu'après l'import du fichier SQL.\n\nDans drawDB, le schéma apparaît vite, puis la page se fige un moment. Nos temps incluent cette attente.\n\nLes petits schémas peuvent se comporter différemment. Nous n'avons pas chronométré dbdiagram.io."
     },
     "rev:drawdb:method[0][0]": {
       "h": "7b8fafd1174b",
@@ -213,8 +213,8 @@
       "t": "Est-il plus facile d’utiliser drawDB avec la souris ou avec du code ?"
     },
     "rev:drawdb:story:type-or-click.b[0].t[0]": {
-      "h": "b30284d6a60d",
-      "t": "**Saisissez une table une seule fois en DBML et elle apparaît dans le diagramme.** Dans l’éditeur web, nous avons saisi une table crew et l’avons reliée à la table flights."
+      "h": "994e528009cb",
+      "t": "**Tapez une table une fois en DBML et elle apparaît dans le schéma.** Les liens entre tables se mettent à jour au fur et à mesure de la saisie."
     },
     "rev:drawdb:story:type-or-click.b[1].img[0].alt": {
       "h": "6457c821296b",
@@ -225,8 +225,8 @@
       "t": "drawDB préserve-t-il la structure de ma base de données ?"
     },
     "rev:drawdb:story:sql.b[0].t[0]": {
-      "h": "637ef3fdfcfe",
-      "t": "**Vérifiez qu’il ne manque aucune vue après l’importation.** Les deux tables de notre fichier PostgreSQL ont bien été importées, mais la vue, une requête enregistrée, manquait. Un utilisateur de SQLite a signalé le même problème."
+      "h": "2f2680f41055",
+      "t": "**Vérifiez les vues manquantes après l'import.** Les tables peuvent passer alors que la vue, une requête enregistrée, manque. Un utilisateur SQLite a signalé le même problème."
     },
     "rev:drawdb:story:sql.b[1].t[0]": {
       "h": "71411677e724",
@@ -249,8 +249,8 @@
       "t": "Puis-je faire confiance aux valeurs par défaut des colonnes importées ?"
     },
     "rev:drawdb:story:empty-default.b[0].t[0]": {
-      "h": "557544e987e1",
-      "t": "**Même un import qui s’ouvre peut perdre la valeur par défaut d’une colonne.** Dans notre table books, la colonne note a perdu sa chaîne vide, tandis qu’une valeur par défaut contenant du texte a été conservée."
+      "h": "5031f1fad721",
+      "t": "**Même un import qui s'ouvre peut perdre la valeur par défaut d'une colonne.** Une valeur par défaut de chaîne vide peut être perdue tandis qu'une valeur par défaut de texte survit."
     },
     "rev:drawdb:story:empty-default.b[1].t[0]": {
       "h": "6233c7b4cb60",

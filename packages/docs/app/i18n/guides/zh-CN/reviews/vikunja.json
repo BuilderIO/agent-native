@@ -81,8 +81,8 @@
       "t": "**手机应用尚未准备好。**Android 版还处于测试阶段，iPhone 应用也尚未推出，因此如果您的待办清单主要在手机上使用，请继续使用 Todoist。"
     },
     "rev:vikunja:v.bad[2]": {
-      "h": "f44a6dfa3ea8",
-      "t": "**请检查日期。**它不支持按“每月第一个星期二”这样的规则重复；将 Todoist 格式的两行 CSV 导入后，“每周五”没有日期、没有重复设置，也没有任何提示。"
+      "h": "3a817a034034",
+      "t": "**请核对日期。** 它不能按“每月第一个周二”这类规则重复，CSV 导入还可能在没有日期、没有重复、没有警告的情况下丢掉“every Friday”（每周五）这类循环规则。"
     },
     "rev:vikunja:win.alt": {
       "h": "79d03d9025f0",
@@ -101,8 +101,8 @@
       "t": "可以把 Todoist 任务转移到 Vikunja 吗？"
     },
     "rev:vikunja:compat.body": {
-      "h": "975f8964c393",
-      "t": "**需要自行设置列：根据 Vikunja 的选项，Todoist 格式的文件（为本次测试制作，并非由 Todoist 保存）会导入为两项没有标题、设为紧急且没有日期的任务**。"
+      "h": "f5d3e4cabe7d",
+      "t": "**导入 Todoist 风格的 CSV 时请自己设置列。** Vikunja 的默认映射可能把行变成没有日期的紧急未命名任务，我们还没有测试直接从 Todoist 导出的文件。"
     },
     "rev:vikunja:compat.evidence": {
       "h": "0f008dec05a6",
@@ -137,8 +137,8 @@
       "t": "映射列后可用"
     },
     "rev:vikunja:compat.table.row[1].c[1]": {
-      "h": "cddb6aa7b40c",
-      "t": "设置好标题列和截止日期列后，不包含优先级，两款应用都保留了名称和普通日期。写成 @Rooms 的标签留在了任务标题中，而**截止日期设为“每周五”的任务没有日期、没有重复规则，也没有任何提醒**。"
+      "h": "c277457fa38a",
+      "t": "请自己映射标题和截止日期列（优先级不映射），这样名称和简单日期能干净导入。标题里的标签保留为纯文本，**“every Friday”（每周五）这类重复日期可能无日期、无重复、无警告地到达**。"
     },
     "rev:vikunja:story:sharing-in-vikunja.heading": {
       "h": "9a3f2bf6abb9",
@@ -405,8 +405,8 @@
       "t": "未测试"
     },
     "rev:vikunja:perf": {
-      "h": "d2a9df8ac372",
-      "t": "**Super Productivity 打开项目用时 1.2 秒，而 Vikunja 用时 2.8 秒。** 重新加载在 Super Productivity 中约需 2 秒，在 Vikunja 中为 2.8 秒。项目打开后，两款应用完成八次搜索的总用时均约为 1.8 秒。Todoist 将每个项目的未完成任务限制为 300 个，因此我们未能将其纳入测试。"
+      "h": "5ee0cabc9493",
+      "t": "**打开和重新加载大型项目时，Super Productivity 明显比 Vikunja 快。** 项目打开后，两款搜索的速度感一样；Todoist 把项目限制在300个未完成任务，因此没有参加这些计时。"
     },
     "orig:todoist:perf.summary": {
       "h": "d2a9df8ac372",

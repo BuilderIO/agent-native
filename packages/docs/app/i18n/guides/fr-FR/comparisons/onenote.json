@@ -161,12 +161,12 @@
       "t": "**Vous choisissez où conserver le dossier.** Gardez-le sur un seul ordinateur ou synchronisez-le avec Dropbox ou iCloud sans compte NoteCraft."
     },
     "alt:onenote:app:notecraft.rev.bad[0]": {
-      "h": "59da8859b498",
-      "t": "**L’écriture manuscrite peut se retrouver au mauvais endroit.** Dans le bloc-notes que nous avons ouvert, les soulignements et les surlignages apparaissaient environ deux lignes au-dessus des mots concernés."
+      "h": "cbd274776546",
+      "t": "**L’écriture manuscrite peut arriver au mauvais endroit.** Les soulignements et les surlignages peuvent se trouver environ deux lignes au-dessus de leurs mots."
     },
     "alt:onenote:app:notecraft.rev.bad[1]": {
-      "h": "cd493a547552",
-      "t": "**Ne comptez pas sur l’exportation comme seule sauvegarde.** Dans Agent-Native, le menu File s’est figé et nous n’avons pas pu exporter de bloc-notes."
+      "h": "3c988faba7d1",
+      "t": "**Ne comptez pas sur l’export comme seule sauvegarde.** L’export a échoué et le menu File s’est figé lors de notre essai, alors gardez une autre copie."
     },
     "alt:onenote:app:notecraft.rev.bad[2]": {
       "h": "477933db0414",
@@ -601,8 +601,8 @@
       "t": "Trop peu d'avis"
     },
     "orig:onenote:perf.summary": {
-      "h": "12d35024d955",
-      "t": "**NoteCraft a ouvert la note en environ un quart de seconde. AFFiNE a pris 17.5 secondes.** Les deux applications ont trouvé le mot dans la dernière ligne et ont exporté chaque mot, y compris les tableaux. Nous avons comparé uniquement NoteCraft et AFFiNE sur une note inventée d’environ 176,000 mots. Les notes plus courtes peuvent sembler bien plus proches. NoteCraft a enregistré la note entière, mais sa copie en texte brut a omis les 1,332 mots des tableaux. Nous avons chronométré l’exportation HTML à la place."
+      "h": "a165076dc42c",
+      "t": "**NoteCraft a ouvert la note en environ un quart de seconde. AFFiNE a pris 17,5 secondes.** Une note inventée d’environ 176 000 mots ; les notes plus courtes peuvent sembler bien plus proches. NoteCraft a enregistré toute la note, mais sa copie en texte brut a omis les 1 332 mots des tableaux, alors nous avons chronométré l’export HTML à la place."
     },
     "orig:onenote:perf.scope": {
       "h": "be5f17cabe97",
@@ -621,20 +621,20 @@
       "t": "Comment nous l’avons chronométré, et chaque exécution"
     },
     "cmp:onenote:trial.summary": {
-      "h": "12d35024d955",
-      "t": "**NoteCraft a ouvert la note en environ un quart de seconde. AFFiNE a pris 17.5 secondes.** Les deux applications ont trouvé le mot dans la dernière ligne et ont exporté chaque mot, y compris les tableaux. Nous avons comparé uniquement NoteCraft et AFFiNE sur une note inventée d’environ 176,000 mots. Les notes plus courtes peuvent sembler bien plus proches. NoteCraft a enregistré la note entière, mais sa copie en texte brut a omis les 1,332 mots des tableaux. Nous avons chronométré l’exportation HTML à la place."
+      "h": "a165076dc42c",
+      "t": "**NoteCraft a ouvert la note en environ un quart de seconde. AFFiNE a pris 17,5 secondes.** Une note inventée d’environ 176 000 mots ; les notes plus courtes peuvent sembler bien plus proches. NoteCraft a enregistré toute la note, mais sa copie en texte brut a omis les 1 332 mots des tableaux, alors nous avons chronométré l’export HTML à la place."
     },
     "cmp:onenote:trial.method": {
       "h": "605207a394b9",
       "t": "Nous avons chronométré les applications Mac autonomes NoteCraft 0.0.42 et AFFiNE 0.27.4, le 26 décembre 2026. Nous avons utilisé le même Mac mini (M4, 16 GB, macOS 26.6.2) hors ligne. Nous avons importé la note avant le chronométrage. Nous avons alterné quelle application commençait en premier et pris le temps médian de trois manches pour chaque tâche. Nous avons répété une manche parce que l’activité en arrière-plan différait trop.\n\nNous avons cliqué sur la note enregistrée et attendu le premier écran de texte. Puis nous avons saisi “marigold” dans la boîte Find de la note et attendu que l’unique correspondance apparaisse dans la dernière phrase. Nous avons compté la première image correcte qui est restée immobile pendant 0.2 secondes, en excluant cette attente. Notre chronomètre peut manquer un léger fondu. Accorder 57 millisecondes supplémentaires pour cela n’a changé aucune des deux notes. Pour l’exportation HTML, nous avons inclus le temps pour préparer le fichier et l’écrire sur le disque. Nous avons exclu le temps passé à choisir un dossier et à confirmer.\n\nAFFiNE 0.27.4 a planté lorsque nous l’avons quittée après le chronométrage. Nous avons revérifié le dernier fichier HTML après le plantage. Les 176,271 mots et les 32 tableaux y étaient tous."
     },
     "cmp:onenote:trial.gn[NoteCraft]": {
-      "h": "d89a744cb42d",
-      "t": "Nous avons comparé uniquement NoteCraft et AFFiNE sur une note inventée d’environ 176,000 mots. Les notes plus courtes peuvent sembler bien plus proches. NoteCraft a enregistré la note entière, mais sa copie en texte brut a omis les 1,332 mots des tableaux. Nous avons chronométré l’exportation HTML à la place."
+      "h": "5246dbbda056",
+      "t": "Une note inventée d’environ 176 000 mots ; les notes plus courtes peuvent sembler bien plus proches. NoteCraft a enregistré toute la note, mais sa copie en texte brut a omis les 1 332 mots des tableaux, alors nous avons chronométré l’export HTML à la place."
     },
     "cmp:onenote:trial.gn[AFFiNE]": {
-      "h": "d89a744cb42d",
-      "t": "Nous avons comparé uniquement NoteCraft et AFFiNE sur une note inventée d’environ 176,000 mots. Les notes plus courtes peuvent sembler bien plus proches. NoteCraft a enregistré la note entière, mais sa copie en texte brut a omis les 1,332 mots des tableaux. Nous avons chronométré l’exportation HTML à la place."
+      "h": "5246dbbda056",
+      "t": "Une note inventée d’environ 176 000 mots ; les notes plus courtes peuvent sembler bien plus proches. NoteCraft a enregistré toute la note, mais sa copie en texte brut a omis les 1 332 mots des tableaux, alors nous avons chronométré l’export HTML à la place."
     }
   }
 }

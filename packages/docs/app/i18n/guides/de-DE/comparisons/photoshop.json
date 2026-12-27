@@ -33,8 +33,8 @@
       "t": "**Ihre Plug-ins und Aktionen laufen damit.** Die Photoshop-Paletten lassen sich in PhotoCraft nicht laden. Eine Aktion kann dort an einem nicht unterstützten Schritt anhalten."
     },
     "alt:photoshop:orig.rev.good[3]": {
-      "h": "df4dbbe79f9a",
-      "t": "**Ein kleiner Pinsel folgt einer schnellen Bewegung.** Dieselbe Mausbewegung ergab in Photoshop glatte Schlaufen und in der Mac-App von PhotoCraft kurze gerade Linien."
+      "h": "82dce215abdc",
+      "t": "**Ein kleiner Pinsel folgt einem schnellen Strich.** Enge Schleifen kamen in Photoshop weich und in PhotoCraft eckig heraus."
     },
     "alt:photoshop:orig.rev.bad[0]": {
       "h": "3464952d9f89",
@@ -129,16 +129,16 @@
       "t": "**Photoshop-Nutzer erkennen die Bedienfelder und Tastenkürzel wieder.** PhotoCraft läuft offline auf Mac, Windows und Linux, ganz ohne Konto oder Abo."
     },
     "alt:photoshop:app:photocraft.rev.good[0]": {
-      "h": "115505b9e07e",
-      "t": "**Ein Teammitglied kann in Photoshop weiterarbeiten.** Wir haben den Stadtnamen auf einem Poster geändert und eine PSD-Datei gespeichert. Photoshop konnte den Text weiterhin bearbeiten, Schriftart, Größe und Abstände blieben erhalten."
+      "h": "af10d0c5479e",
+      "t": "**Ein Teammitglied kann in Photoshop weitermachen.** Der neue Stadtname auf unserem Poster blieb in der PSD bearbeitbar, mit Schrift, Größe und Abstand intakt."
     },
     "alt:photoshop:app:photocraft.rev.good[1]": {
       "h": "ec282e19a838",
       "t": "**Überblenden Sie zwei Fotos, ohne eines davon freizustellen.** Im Modus „Screen“ scheint der Leuchtturm mit der Küste durch das Bergfoto, bis Sie wieder zu „Normal“ wechseln."
     },
     "alt:photoshop:app:photocraft.rev.good[2]": {
-      "h": "fa95b2fcfc25",
-      "t": "**Sie können einen Freisteller später verfeinern.** Nach dem erneuten Öffnen des Projekts konnten wir dieselbe Maske wieder übermalen."
+      "h": "8a990b9b4974",
+      "t": "**Sie können eine Freistellung später verfeinern.** Die Maske in unserem gespeicherten Projekt war beim erneuten Öffnen noch bearbeitbar."
     },
     "alt:photoshop:app:photocraft.rev.bad[0]": {
       "h": "cb445aa97342",
@@ -149,8 +149,8 @@
       "t": "**Testen Sie Ihre Pinsel vor dem Wechsel.** Ein schneller Mausstrich mit einem kleinen harten Pinsel wurde in kurze gerade Linien unterteilt."
     },
     "alt:photoshop:app:photocraft.rev.bad[2]": {
-      "h": "0c696d278fa2",
-      "t": "**Feine Kanten müssen Sie vermutlich von Hand nachbearbeiten.** Ein Klick ließ viel Hintergrund um eine Eule zurück, während Photoshop die Federn sauber freistellte."
+      "h": "a2f1520a5e0c",
+      "t": "**Rechnen Sie damit, feine Kanten von Hand fertigzustellen.** PhotoCraft ließ viel vom Hintergrund um die Federn unserer Eule stehen, wo Photoshop eine saubere Freistellung machte."
     },
     "alt:photoshop:app:photocraft.rev.q[0].text": {
       "h": "0d2117d7eff4",
@@ -273,12 +273,12 @@
       "t": "**Anfragen werden umgesetzt.** Auf GitHub wurden Beschnitt und der Export von PSDs mit Ebenen gewünscht. Beides ist jetzt in der App verfügbar."
     },
     "alt:photoshop:app:compositor.rev.bad[0]": {
-      "h": "9de4b2b8c704",
-      "t": "**Prüfen Sie Farben und Zeilenenden.** Compositor 2.1.1 färbte Teile eines Hubble-Fotos gelb und schnitt den letzten Buchstaben eines Stadtnamens ab."
+      "h": "cb68bf3afeba",
+      "t": "**Prüfen Sie Farben und Beschriftung vor dem Drucken.** Grüne Schatten wurden in unserem Hubble-Foto gelb, und ein Stadtname verlor seinen letzten Buchstaben."
     },
     "alt:photoshop:app:compositor.rev.bad[1]": {
-      "h": "bb8d8e5aaaca",
-      "t": "**Behalten Sie das Originalprojekt für spätere Änderungen.** Bei einer exportierten PSD-Datei können Korrekturen verloren gehen und Formen in Pixel umgewandelt werden. Außerdem musste eine Posterüberschrift aus Compositor 1.9.5 neu eingegeben werden."
+      "h": "6e75c6260eec",
+      "t": "**Behalten Sie das Originalprojekt für Überarbeitungen.** Eine exportierte PSD kann Anpassungen verlieren und Formen oder Text in Pixel verwandeln, sodass Sie eine Überschrift neu tippen müssen."
     },
     "alt:photoshop:app:compositor.rev.bad[2]": {
       "h": "7f47506fb417",
@@ -385,8 +385,8 @@
       "t": "**Prüfen Sie zuerst Ihre Photoshop-Automatisierungen.** Wir konnten Photoshop-Aktionen oder Bedienfelder in GIMP nicht testen."
     },
     "alt:photoshop:app:gimp.rev.bad[2]": {
-      "h": "e4f2537f4a4e",
-      "t": "**Behalten Sie Ihre PSD-Datei im Original.** Unsere Ebenen und Maske blieben beim Import erhalten, aber die Kurvenebene war leer und sowohl importierter als auch neu exportierter Text wurde in Pixel umgewandelt."
+      "h": "26edf95486a7",
+      "t": "**Behalten Sie Ihre originale PSD.** Unsere Ebenen und Maske überstanden es, aber die Curves-Ebene war leer und Text wurde beim Import und Export zu Pixeln."
     },
     "alt:photoshop:app:gimp.rev.q[0].text": {
       "h": "17c19626ff0b",
@@ -457,8 +457,8 @@
       "t": "zum Zeichnen und digitalen Malen"
     },
     "orig:photoshop:perf.summary": {
-      "h": "ab4735a165b3",
-      "t": "**Compositor sparte auf dem Mac die meiste Zeit bei PNG-Exporten in voller Größe.** Ein PNG dauerte rund 1,6 Sekunden in Compositor und 3,3 in PhotoCraft.\n\nBeim Öffnen der mehrschichtigen PSD und beim erneuten Speichern lagen sie näher beieinander. Compositor beendete jede Aufgabe weniger als eine halbe Sekunde vor PhotoCraft."
+      "h": "0e1ad4bacdb3",
+      "t": "**Compositor exportierte ein PNG in voller Größe in etwa der Hälfte der Zeit**, die PhotoCraft auf demselben Mac brauchte. Beim Öffnen und Speichern einer PSD mit Ebenen betrug der Unterschied in beide Richtungen weniger als eine halbe Sekunde."
     },
     "orig:photoshop:perf.scope": {
       "h": "548f7bbb1897",
@@ -653,8 +653,8 @@
       "t": "Zu wenige Berichte"
     },
     "cmp:photoshop:trial.summary": {
-      "h": "ab4735a165b3",
-      "t": "**Compositor sparte auf dem Mac die meiste Zeit bei PNG-Exporten in voller Größe.** Ein PNG dauerte rund 1,6 Sekunden in Compositor und 3,3 in PhotoCraft.\n\nBeim Öffnen der mehrschichtigen PSD und beim erneuten Speichern lagen sie näher beieinander. Compositor beendete jede Aufgabe weniger als eine halbe Sekunde vor PhotoCraft."
+      "h": "0e1ad4bacdb3",
+      "t": "**Compositor exportierte ein PNG in voller Größe in etwa der Hälfte der Zeit**, die PhotoCraft auf demselben Mac brauchte. Beim Öffnen und Speichern einer PSD mit Ebenen betrug der Unterschied in beide Richtungen weniger als eine halbe Sekunde."
     },
     "cmp:photoshop:trial.method": {
       "h": "6d8f76062226",
@@ -665,20 +665,20 @@
       "t": "Compositor und PhotoCraft auf einem Mac"
     },
     "cmp:photoshop:trial.gn[Compositor]": {
-      "h": "f912486ba18a",
-      "t": "Wir haben Compositor auf einem Mac mit der Webversion von PhotoCraft gemessen. Photoshop war in diesem Test nicht dabei."
+      "h": "45144e553b05",
+      "t": "Diese Mac-Ergebnisse vergleichen Compositor mit PhotoCraft in einem Browser. Photoshop war in diesem Test nicht enthalten."
     },
     "cmp:photoshop:trial.gn[PhotoCraft]": {
-      "h": "f912486ba18a",
-      "t": "Wir haben Compositor auf einem Mac mit der Webversion von PhotoCraft gemessen. Photoshop war in diesem Test nicht dabei."
+      "h": "45144e553b05",
+      "t": "Diese Mac-Ergebnisse vergleichen Compositor mit PhotoCraft in einem Browser. Photoshop war in diesem Test nicht enthalten."
     },
     "cmp:photoshop:add[0].metric": {
       "h": "c97e9d7f75cd",
       "t": "GIMP und PhotoCraft unter Linux"
     },
     "cmp:photoshop:add[0].summary": {
-      "h": "269ff2de5918",
-      "t": "**GIMP war bei allen drei Aufgaben unter Linux schneller.** Wenn Sie häufig Dateien mit Ebenen speichern, war der größte Unterschied beim Schreiben einer PSD: etwa neun Sekunden in GIMP gegenüber 19 in PhotoCraft.\n\nBeide Programme behielten das Bild in PNG und PSD unverändert bei. Es handelte sich um einfache Bildebenen, daher sagt das Ergebnis nichts darüber aus, wie sich Text oder Effekte später bearbeiten lassen."
+      "h": "7994cc12ea75",
+      "t": "**GIMP war unter Linux bei allen drei Aufgaben schneller.** Die größte Ersparnis kam beim Schreiben einer PSD mit Ebenen, was ungefähr halb so lange dauerte wie in PhotoCraft.\n\nBeide bewahrten das Bild in PNG und PSD. Die Ebenen waren einfache Bilder, sodass wir nicht sagen können, ob Text oder Effekte bearbeitbar blieben."
     },
     "cmp:photoshop:add[0].method": {
       "h": "e227e061788d",

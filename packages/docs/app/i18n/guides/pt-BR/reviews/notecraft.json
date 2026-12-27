@@ -33,8 +33,8 @@
       "t": "No Mac, seções coloridas separam as páginas. Os resultados da busca ficam ao lado da página aberta para você acompanhar um assunto em vários blocos de anotações."
     },
     "rev:notecraft:snag": {
-      "h": "cfc2d13a45fa",
-      "t": "Mantenha um backup fora do Agent-Native. Não conseguimos exportar um caderno, o menu File travou e, ao excluir uma página ou seção, apareceu um erro da lixeira. O menu File funcionou na versão web mais recente."
+      "h": "a6e530515303",
+      "t": "Mantenha um backup fora do Agent-Native. Exportar um caderno falhou, o menu Arquivo congelou, e excluir uma página ou seção trouxe um erro de lixeira. O menu Arquivo funciona na versão web mais nova."
     },
     "rev:notecraft:comparison": {
       "h": "5697d03daef4",
@@ -77,8 +77,8 @@
       "t": "**Você pode ler suas anotações sem o NoteCraft.** O aplicativo de desktop próprio do NoteCraft salva cada página em uma pasta com seu texto e suas imagens. Para usar outro computador, mantenha o bloco de anotações em uma pasta sincronizada pelo Dropbox ou iCloud."
     },
     "rev:notecraft:v.bad[0]": {
-      "h": "80121b24abb2",
-      "t": "**Um sublinhado pode apontar para a frase errada.** Nas páginas importadas que conferimos, os sublinhados e destaques ficavam cerca de duas linhas acima das palavras marcadas."
+      "h": "4a635c475a00",
+      "t": "**Um sublinhado pode apontar para a frase errada.** Sublinhados e destaques podem ficar cerca de duas linhas acima das palavras que marcaram."
     },
     "rev:notecraft:v.bad[1]": {
       "h": "46d22e78f163",
@@ -113,8 +113,8 @@
       "t": "Em uma verificação separada no Mac, dois dos cinco cadernos de curso continham mais de 1.000 imagens cada. Verificamos o posicionamento da caneta em duas páginas de um caderno."
     },
     "rev:notecraft:method[2][0]": {
-      "h": "55dcd0265d3a",
-      "t": "O menu File funcionou na versão web 0.0.42. No Agent-Native Desktop 0.2.2099, o NoteCraft 0.0.34 travou quando abrimos File e Send Page deu um erro de exportação."
+      "h": "6424c51b4531",
+      "t": "O menu Arquivo congelou no NoteCraft 0.0.34 no Agent-Native Desktop 0.2.2099, e o Enviar Página deu um erro de exportação; funcionou na versão web 0.0.42."
     },
     "rev:notecraft:method[3][0]": {
       "h": "b8e757bb181c",
@@ -141,8 +141,8 @@
       "t": "O que você importa"
     },
     "rev:notecraft:compat.table.takeaway": {
-      "h": "295e3cc969c0",
-      "t": "**A nota A cobre o texto importado.** Todos os dez arquivos passaram nessa verificação no Linux. Verifique imagens e escrita à mão separadamente antes de guardar os originais."
+      "h": "527bed10e932",
+      "t": "**O A cobre o texto importado.** Todos os dez arquivos passaram nessa conferência. Confira imagens e escrita à mão separadamente antes de guardar os originais."
     },
     "rev:notecraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -157,8 +157,8 @@
       "t": "5 de 5 convertidos"
     },
     "rev:notecraft:compat.table.row[0].c[1]": {
-      "h": "c6b01fd8ac3c",
-      "t": "Em uma verificação separada, o importador do Mac sinalizou **imagens ou arquivos ausentes** em dois de cinco cadernos. Nas duas páginas que inspecionamos em um caderno, os traços de caneta ficaram cerca de duas linhas acima do esperado."
+      "h": "22cc498983e2",
+      "t": "O importador Mac sinalizou **imagens ou arquivos faltando** em dois dos cinco cadernos, e marcas de caneta podem ficar cerca de duas linhas altas demais."
     },
     "rev:notecraft:compat.table.row[1].c[0]": {
       "h": "12698ce1ea5c",
@@ -181,8 +181,8 @@
       "t": "Posso colocar anotações ao lado de imagens?"
     },
     "rev:notecraft:story:typing-anywhere-in-notecraft.body": {
-      "h": "b720e56801ca",
-      "t": "**Você pode mover um rótulo sem mover a imagem.** Isso deixa espaço para uma legenda abaixo de uma gravura e um comentário ao lado de outra.\n\nNo Agent-Native, nossas notas digitadas permaneceram onde as colocamos mesmo após reiniciar."
+      "h": "0a380ec20a6b",
+      "t": "**Você pode mover um rótulo sem mover a imagem.** Isso deixa espaço para uma legenda sob uma impressão e um comentário ao lado de outra.\n\nNotas digitadas ficaram onde as colocamos, mesmo depois de uma reinicialização."
     },
     "rev:notecraft:story:typing-anywhere-in-notecraft.img[0].alt": {
       "h": "9659fad838c5",
@@ -285,8 +285,8 @@
       "t": "NoteCraft em Apps & Mods"
     },
     "rev:notecraft:note:open-onenote": {
-      "h": "056f9bf40b5d",
-      "t": "A ferramenta de importação do NoteCraft para Mac converteu os cinco cadernos, mas sinalizou imagens ou arquivos ausentes em dois deles. Nas duas páginas que verificamos no aplicativo para Mac, os traços da caneta ficaram cerca de duas linhas acima do lugar certo."
+      "h": "7043c60032f3",
+      "t": "A ferramenta de importação Mac do NoteCraft converteu todos os cinco cadernos, mas sinalizou imagens ou arquivos faltando em dois. Marcas de caneta podem ficar cerca de duas linhas altas demais."
     },
     "rev:notecraft:note:take-out": {
       "h": "858e34721f50",
@@ -365,8 +365,8 @@
       "t": "O Homebrew lista uma nova versão do OneNote para Mac em cada um dos 12 meses que verificamos."
     },
     "rev:notecraft:perf": {
-      "h": "12d35024d955",
-      "t": "**O NoteCraft abriu a nota em cerca de um quarto de segundo. O AFFiNE levou 17.5 segundos.** Os dois apps encontraram a palavra na última linha e exportaram todas as palavras, incluindo as tabelas. Comparamos apenas NoteCraft e AFFiNE em uma nota inventada de cerca de 176,000 palavras. Notas mais curtas podem parecer muito mais próximas. O NoteCraft salvou a nota inteira, mas sua cópia em texto puro omitiu todas as 1,332 palavras das tabelas. Cronometramos a exportação HTML."
+      "h": "a165076dc42c",
+      "t": "**O NoteCraft abriu a nota em cerca de um quarto de segundo. O AFFiNE levou 17,5 segundos.** Uma nota inventada de cerca de 176.000 palavras; notas mais curtas podem parecer bem mais próximas. O NoteCraft salvou a nota inteira, mas sua cópia em texto simples deixou de fora todas as 1.332 palavras das tabelas, então cronometramos a exportação HTML."
     },
     "rev:notecraft:method[7][0]": {
       "h": "ae8e694cd403",

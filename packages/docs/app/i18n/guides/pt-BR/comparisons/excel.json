@@ -565,8 +565,8 @@
       "t": "O modelo Project Planner da Microsoft aberto no Microsoft Excel"
     },
     "orig:excel:perf.summary": {
-      "h": "bc072fa02fc1",
-      "t": "**O GridCraft e o LibreOffice Calc classificaram a pasta de trabalho em menos de três segundos.** O Excel levou quase dez.\n\nO Calc também terminou primeiro quando alteramos uma taxa ou filtramos a lista. O Excel foi o mais rápido para salvar a pasta de trabalho e atualizar uma Tabela Dinâmica."
+      "h": "db43eeb5f8e6",
+      "t": "**GridCraft e Calc cortaram a espera por uma ordenação grande de quase dez segundos no Excel para menos de três.** O Calc também recalculou e filtrou mais rápido.\n\nO Excel salvou a pasta de trabalho e atualizou uma Tabela Dinâmica mais rápido."
     },
     "orig:excel:perf.scope": {
       "h": "4f06e3783db3",
@@ -837,8 +837,8 @@
       "t": "Cinco trabalhos do dia a dia em uma pasta de trabalho grande"
     },
     "cmp:excel:trial.summary": {
-      "h": "6fdca6166752",
-      "t": "**GridCraft e LibreOffice Calc classificaram a pasta de trabalho em menos de três segundos. O Excel levou quase dez.**\n\nO Excel superou o GridCraft no recálculo e na filtragem, embora o Calc tenha sido o mais rápido nas duas tarefas. O Excel salvou e atualizou uma Tabela Dinâmica mais rápido."
+      "h": "32d13500f6cb",
+      "t": "**Ordenar uma pasta de trabalho grande foi bem mais rápido no GridCraft e no Calc do que no Excel.** Para recalcular e filtrar, o Calc liderou o Excel e o Excel venceu o GridCraft.\n\nO Excel salvou a pasta de trabalho e atualizou uma Tabela Dinâmica mais rápido."
     },
     "cmp:excel:trial.method": {
       "h": "c865a38e07a9",
@@ -857,8 +857,8 @@
       "t": "Abertura, busca e salvamento no Linux"
     },
     "cmp:excel:add[0].summary": {
-      "h": "22f5e2a50801",
-      "t": "**O Calc encontrou todas as 120 correspondências em 0.597 segundos, contra 1.424 segundos do GenOffice Sheets.** O GenOffice salvou uma cópia mais rápido, em 2.047 segundos contra 2.423 do Calc.\n\nAbrir 120,000 linhas e pular para a última célula levou 1.623 segundos no GenOffice e 1.573 no Calc. Deixamos de fora fórmulas e PivotTables porque, em 22 de dezembro, o GenOffice não recalculou a pasta de trabalho de teste do Excel e recusou ordená-la ou atualizar sua PivotTable.\n\nNo Linux, o GenOffice Sheets 0.15.893 recebeu um B e o LibreOffice Calc 24.2.7 mais antigo do Ubuntu recebeu um A. Essas notas valem apenas para essas versões nessas três tarefas e não podem ser comparadas com as notas de Mac na tabela."
+      "h": "ad6dfbdfac1f",
+      "t": "**No Linux, o Calc encontrou todas as ocorrências em menos da metade do tempo que o GenOffice Sheets levou.** O GenOffice salvou uma cópia um pouco mais rápido, e abrir a pasta de trabalho levou cerca do mesmo tempo nos dois.\n\nAs notas do Linux cobrem apenas aquelas três tarefas e não são comparáveis às notas de Mac. Na pasta de trabalho de teste do Excel, o GenOffice falhou ao recalcular, ordenar ou atualizar uma Tabela Dinâmica."
     },
     "cmp:excel:add[0].method": {
       "h": "0cf24f9e2ade",
@@ -1015,6 +1015,10 @@
     "orig:excel:slides[1].alt": {
       "h": "2de4cbce5949",
       "t": "O XLOOKUP encontra o preço de $95 de um suporte de monitor no Excel."
+    },
+    "cmp:excel:add[0].dn[GenOffice Sheets]": {
+      "h": "3434eb1c4f3f",
+      "t": "O GenOffice Sheets 0.15.893 ganhou um B e o LibreOffice Calc 24.2.7 do Ubuntu ganhou um A. Deixamos de fora fórmulas e Tabelas Dinâmicas porque em 22 de dezembro o GenOffice não recalculou a pasta de trabalho do Excel e se recusou a ordená-la ou atualizar sua Tabela Dinâmica."
     }
   }
 }

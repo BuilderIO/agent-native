@@ -81,8 +81,8 @@
       "t": "Blocs reliés et carreau vert émaillé sur un cube arrondi dans MaterialCraft sur Mac"
     },
     "rev:materialcraft:perf": {
-      "h": "7fcaee5a7976",
-      "t": "**Material Maker facilite le réglage précis d’une texture**, une modification à la fois. Un réglage Levels a pris une fraction de seconde dans Material Maker et près de neuf secondes dans MaterialCraft.\n\nMaterial Maker a aussi ouvert le projet et exporté ses textures plus rapidement. Nous avons chronométré un matériau et n’avons pas pu inclure Designer, car il fallait se connecter à Adobe."
+      "h": "8efadeb4a751",
+      "t": "**Material Maker semble beaucoup plus réactif quand on ajuste un matériau** un changement à la fois. Y régler les niveaux se met à jour presque instantanément, tandis que MaterialCraft peut marquer une pause de près de neuf secondes.\n\nMaterial Maker ouvre aussi les projets et exporte les textures terminées plus vite. Substance 3D Designer n'est pas inclus ici, et les résultats peuvent différer sur d'autres graphes."
     },
     "rev:materialcraft:method[0][0]": {
       "h": "1692883ed0a6",
@@ -177,12 +177,12 @@
       "t": "À quoi s’attendre"
     },
     "rev:materialcraft:compat.table.row[0].c[0]": {
-      "h": "a645794e7947",
-      "t": "7 sur 12 ont conservé notre modification, 4 avaient un rendu correct"
+      "h": "ee47f39c9b20",
+      "t": "7 sur 12 ont conservé les modifications, 4 semblaient corrects"
     },
     "rev:materialcraft:compat.table.row[0].c[1]": {
-      "h": "1f867fed6d61",
-      "t": "Les 12 se sont ouverts dans MaterialCraft, mais **cinq ont perdu nos modifications au retour**. Ces cinq outils étaient des métaux construits à partir des mêmes blocs. Sept sont revenus dans Designer sans réparation, et les deux lecteurs IA ont convenu que quatre de ces sept avaient l’air corrects."
+      "h": "e6911fc0f6d9",
+      "t": "Les 12 projets se sont ouverts, mais **cinq ont perdu des modifications et des connexions de blocs au retour vers Designer**. Sept sont revenus intacts, et quatre correspondaient à l'apparence d'origine."
     },
     "rev:materialcraft:compat.table.row[1].c[0]": {
       "h": "8a160fdb8a84",
@@ -333,8 +333,8 @@
       "t": "MaterialCraft utilise une police enregistrée avec le projet, mais ne propose aucune commande pour en ajouter une. Si la police est introuvable, elle est généralement remplacée par Liberation Mono, sans avertissement."
     },
     "rev:materialcraft:note:sbs-projects": {
-      "h": "d6fa6ced90fe",
-      "t": "Travaillez sur une copie. Les 12 projets se sont ouverts dans MaterialCraft, mais seuls sept ont conservé nos modifications dans Designer sans réparation. Les deux lecteurs IA ont convenu que quatre de ces sept avaient l’air corrects."
+      "h": "4f118f5c28d6",
+      "t": "Travaillez sur une copie. Les 12 projets se sont ouverts, 7 sont revenus vers Designer avec leurs modifications intactes, et 4 correspondaient à l'apparence d'origine."
     },
     "rev:materialcraft:note:adjust-in-painter": {
       "h": "673d0ac308d7",

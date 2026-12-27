@@ -437,8 +437,8 @@
       "t": "Jede App bietet Aufgaben mit einer Prioritätsstufe. Todoist hat vier Stufen, Super Productivity bietet Hoch, Mittel und Niedrig."
     },
     "rev:super-productivity:perf": {
-      "h": "d2a9df8ac372",
-      "t": "**Super Productivity öffnete das Projekt in 1,2 Sekunden, verglichen mit 2,8 bei Vikunja.** Das Neuladen dauerte etwa 2 Sekunden in Super Productivity und 2,8 in Vikunja. Sobald das Projekt geöffnet war, dauerten die acht Suchen in beiden Apps insgesamt etwa 1,8 Sekunden. Todoist begrenzt jedes Projekt auf 300 offene Aufgaben, sodass wir es nicht einbeziehen konnten."
+      "h": "5ee0cabc9493",
+      "t": "**Super Productivity öffnet und lädt ein großes Projekt spürbar schneller neu als Vikunja.** Sobald das Projekt geöffnet ist, fühlt sich die Suche in beiden gleich schnell an; Todoist begrenzt Projekte auf 300 offene Aufgaben, daher ist es in diesen Zeiten nicht enthalten."
     },
     "orig:todoist:perf.summary": {
       "h": "d2a9df8ac372",

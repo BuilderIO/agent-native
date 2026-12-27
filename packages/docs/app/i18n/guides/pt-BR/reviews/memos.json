@@ -85,8 +85,8 @@
       "t": "**Por enquanto, mantenha o Apple Notes.** Não encontramos uma forma de importar suas notas na página de importação do Memos. Experimente com notas novas antes de migrar seu arquivo."
     },
     "rev:memos:perf": {
-      "h": "c3336ca8e274",
-      "t": "**O Apple Notes abriu uma nota com cerca de 176,000 palavras em 0.14 segundos.** O Memos levou 0.79 segundos e o AFFiNE, 18.3. O Memos foi o mais rápido para colar o texto, levando 0.40 segundos antes de Salvar, contra 1.17 segundos no Apple Notes e 4 minutos e 51 segundos no AFFiNE. Para encontrar uma palavra, o Memos levou 0.13 segundos usando a busca do Chrome, o Apple Notes levou 0.19 e o AFFiNE, 1.86. Com notas mais curtas, o desempenho pode ser bem parecido."
+      "h": "7fbe86993c7d",
+      "t": "**O Apple Notes abriu uma nota de cerca de 176.000 palavras em 0,14 segundos.** O Memos levou 0,79 segundos e o AFFiNE levou 18,3. Colar foi mais rápido no Memos e mais lento no AFFiNE, por minutos. Encontrar uma palavra foi rápido no Apple Notes e no Memos e mais lento no AFFiNE. Notas mais curtas podem parecer bem mais próximas."
     },
     "rev:memos:method[0][0]": {
       "h": "005524f72f14",

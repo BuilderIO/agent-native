@@ -25,8 +25,8 @@
       "t": "**Painter-Nutzer erkennen den Ebenenstapel und die flache Textur neben dem Modell wieder.** Ziehen Sie ein Material auf das Modell, um eine Füllebene zu erstellen, und maskieren Sie sie anschließend, damit sie nur das Leder an einem Kameragehäuse bedeckt."
     },
     "rev:texturecraft:result": {
-      "h": "1dff230559a0",
-      "t": "Sie können OBJ-, FBX-, glTF- und USD-Dateien importieren. Auf unserem Mac konnten wir beim Start eines neuen Projekts eine OBJ-Datei verwenden, die sich nicht direkt öffnen ließ."
+      "h": "f1908e291071",
+      "t": "Sie können OBJ-, FBX-, glTF- und USD-Dateien importieren. Wenn sich ein OBJ nicht direkt öffnet, erstellen Sie zuerst ein neues Projekt und bringen Sie das Mesh dort hinein."
     },
     "rev:texturecraft:snag": {
       "h": "227a9bbe7693",
@@ -61,8 +61,8 @@
       "t": "**Sie können Ihre Bemalung während der Arbeit prüfen.** Auf dem Mac wird ein Strich auf der flachen Textur auch auf dem 3D-Modell angezeigt. So erkennen Sie früh, wenn eine Markierung an der falschen Stelle sitzt."
     },
     "rev:texturecraft:v.good[1]": {
-      "h": "5aa058b3ad79",
-      "t": "**Sie können ein Finish auch ohne Pinsel erstellen.** Mit Ebenen und Masken haben wir unserer Kamera einen Ledertrageriemen, eine Glaslinse und abgenutzte Metallränder verpasst. Dieses Finish haben wir über die Befehlszeile erstellt."
+      "h": "37232721d4f2",
+      "t": "**Sie können eine Oberfläche ohne Pinsel aufbauen.** Stapeln Sie Füllebenen, Masken und Kantennutzung, um Leder, Metall und Glas über ein Modell zu kombinieren."
     },
     "rev:texturecraft:v.good[2]": {
       "h": "692ef45ae19b",
@@ -105,8 +105,8 @@
       "t": "Die Kamera in TextureCrafts Baking-Modus in Grau, links eine Liste der zu backenden Maps"
     },
     "rev:texturecraft:perf": {
-      "h": "be6f7b96f4ea",
-      "t": "ArmorPaint **war insgesamt am schnellsten**: Das skulptierte Modell wurde in 1.7 Sekunden geöffnet und die 4K-Shading-Map in 2.6 Sekunden gebacken. TextureCraft exportierte die drei 4K-Spieltexturen am schnellsten (2.1 Sekunden gegenüber 2.6 in ArmorPaint und 6.4 in Material Maker). Das Baking dauerte in TextureCraft 5.7 Sekunden und in Material Maker 25 Sekunden.\n\nTextureCraft hatte eine A, bevor ArmorPaint hinzukam, weil die Bewertung jede App mit der schnellsten App für die jeweilige Aufgabe vergleicht. Substance 3D Painter haben wir nicht gemessen, da eine Adobe-Anmeldung erforderlich ist."
+      "h": "dcc713ed1754",
+      "t": "**ArmorPaint fühlt sich insgesamt am schnellsten an**, besonders beim Öffnen eines detaillierten Modells und beim Backen einer 4K-Map. TextureCraft exportiert fertige 4K-Spietexturen etwas schneller, während Material Maker beim Backen weit zurückliegt.\n\nSubstance 3D Painter wird hier nicht gestoppt, und die Geschwindigkeit kann bei schwereren Projekten mit mehreren Kacheln abweichen."
     },
     "rev:texturecraft:method[0][0]": {
       "h": "243ac3c9dad7",
@@ -217,8 +217,8 @@
       "t": "Kein SPP-Reader"
     },
     "rev:texturecraft:compat.table.row[0].c[1]": {
-      "h": "db9215a095dd",
-      "t": "Das Befehlszeilentool von TextureCraft **hat alle 12 Painter-Projekte abgelehnt**. Laut Roadmap gibt es keinen SPP-Reader."
+      "h": "76cd9c25ff23",
+      "t": "**Alle 12 Painter-Projekte wurden abgelehnt**, und TextureCrafts Roadmap sagt, dass es keinen SPP-Reader gibt."
     },
     "rev:texturecraft:compat.table.row[1].c[0]": {
       "h": "7a312ff52de6",
@@ -233,16 +233,16 @@
       "t": "Funktioniert über New Project"
     },
     "rev:texturecraft:compat.table.row[2].c[1]": {
-      "h": "a43c300a578f",
-      "t": "Als sich eine OBJ-Datei nicht direkt öffnen ließ, konnten wir sie trotzdem über File > New Project laden."
+      "h": "f6287c18273d",
+      "t": "Beginnen Sie stattdessen mit File > New Project, womit sich ein OBJ öffnete, das beim direkten Öffnen abgelehnt worden war."
     },
     "rev:texturecraft:story:wear-and-scratches.heading": {
       "h": "448612f0d0e3",
       "t": "Kann ich bemalte Kanten abgenutzt aussehen lassen?"
     },
     "rev:texturecraft:story:wear-and-scratches.body": {
-      "h": "abb65a3aa221",
-      "t": "**Mit dem Generator für Kantenabnutzung können Sie Metall unter der Farbe sichtbar machen, ohne jede Kante selbst nachzuzeichnen.** Bei unserer Kamera legte die Maske Nickel entlang der Linsenränder frei.\n\nBacken Sie das Modell zuerst und überprüfen Sie den Bake erneut, wenn sich das Modell ändert. Achten Sie auf eine Uhr neben Maps, die aktualisiert werden müssen.\n\nAuch Adobes Metal Edge Wear-Tool verwendet gebackene Maps, um Kanten zu finden."
+      "h": "b626e4e18214",
+      "t": "**Der Kantennutzungs-Generator kann Metall unter der Farbe freilegen, ohne dass Sie jede Kante nachzeichnen müssen.** Hier zeigt er helles Nickel entlang der Linsenränder, sobald die Oberflächen-Maps gebacken sind.\n\nBacken Sie das Modell zuerst und prüfen Sie das Bake erneut, wenn sich das Modell ändert. Achten Sie auf eine Uhr neben Maps, die aktualisiert werden müssen.\n\nAdobes Werkzeug „Metal Edge Wear“ verwendet ebenfalls gebackene Maps, um Kanten zu finden."
     },
     "rev:texturecraft:story:wear-and-scratches.img[0].alt": {
       "h": "eade9216d864",
@@ -257,8 +257,8 @@
       "t": "Kann ich von Hand auf dem Modell malen?"
     },
     "rev:texturecraft:story:painting-by-hand.body": {
-      "h": "17ddcbb93752",
-      "t": "**Gut, um Markierungen zu setzen. Probieren Sie aber erst Ihren eigenen Stift aus, bevor Sie sich darauf verlassen.** Sie können auf die flache Textur malen und sehen, wo der Strich auf dem Modell landet.\n\nAuf dem Mac erschien ein Häkchen, das wir auf die flache Textur gemalt hatten, sowohl in der exportierten Farb- als auch in der Rauheits-Map. TextureCraft beschreibt außerdem, wie man direkt auf dem Modell über Nahtstellen hinweg malt, ohne die Rückseite zu markieren.\n\n**Die Stiftunterstützung ist neuer als bei Painter.** In den Versionshinweisen von TextureCraft wird die Druckempfindlichkeit auf Mac und Linux beschrieben. Im Desktop-Browser schließt die Anleitung sie jedoch aus.\n\nEine Person sagt, es sei schwierig, die Pinselgröße mit einem Stift zu ändern, ohne dabei auch die Härte zu verändern. Adobe dokumentiert in Painter die Druckempfindlichkeit für Größe und Fluss.\n\nWir haben in keiner der beiden Apps ein Grafiktablett getestet."
+      "h": "803b01c35bfa",
+      "t": "**Gut zum Platzieren von Markierungen, aber probieren Sie Ihren eigenen Stift aus, bevor Sie sich darauf verlassen.** Sie können auf die flache Textur malen und sehen, wo der Strich auf dem Modell landet.\n\nAuf der flachen Textur gemalte Markierungen werden in exportierte Farb- und Rauigkeits-Maps übernommen. TextureCraft unterstützt auch das Malen über Nähte direkt auf dem Modell, ohne die Rückseite zu markieren.\n\n**Die Stiftunterstützung ist neuer als die von Painter.** TextureCrafts Versionshinweise beschreiben Druckunterstützung auf Mac und Linux, aber sein Handbuch schließt sie in Desktop-Browsern aus.\n\nEine Person sagt, es sei schwer, die Pinselgröße mit einem Stift zu ändern, ohne auch die Härte zu ändern. Adobe dokumentiert Druck für Größe und Fluss in Painter.\n\nWir haben in keiner der beiden Apps ein Tablet getestet."
     },
     "rev:texturecraft:story:painting-by-hand.img[0].alt": {
       "h": "cf92c8009750",

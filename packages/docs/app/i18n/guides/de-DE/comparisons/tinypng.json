@@ -129,8 +129,8 @@
       "t": "**Als Ausgabeformate stehen nur JPG, PNG, WebP und ICO zur Verfügung.** AVIF und JPEG XL lassen sich öffnen, aber nicht als diese Formate speichern."
     },
     "alt:tinypng:app:mazanoke.rev.bad[2]": {
-      "h": "8c6725e7dfc0",
-      "t": "**Der Export großer PNG-Dateien kann lange dauern.** Bei unserem großen Foto dauerte WebP weniger als drei Sekunden, PNG dagegen deutlich mehr als eine Minute."
+      "h": "51401d4928e3",
+      "t": "**Große PNG-Exporte können lange dauern.** Ein sehr großes Foto als PNG zu exportieren kann über eine Minute dauern, während WebP in Sekunden fertig ist."
     },
     "alt:tinypng:app:mazanoke.rev.bad[3]": {
       "h": "8031445883b6",
@@ -333,8 +333,8 @@
       "t": "**Behalten Sie in jedem Fall das originale SVG** für Logos."
     },
     "alt:tinypng:compat.table.caption": {
-      "h": "b685ce2e4f0c",
-      "t": "Die HEIC-Unterstützung in Squoosh hängt von Ihrem Browser ab. Bei der standardmäßigen Qualität von 80 % in MAZANOKE wurden fünf Fotos um 8 % bis 62 % kleiner. Vier kleine Symbole wurden als PNGs mit bis zu 256 Farben um 9 % bis 20 % größer."
+      "h": "692e27c6129e",
+      "t": "Die HEIC-Unterstützung in Squoosh hängt von Ihrem Browser ab. Bei den Standardeinstellungen von MAZANOKE schrumpften Fotos, während kleine indizierte PNG-Symbole wuchsen, prüfen Sie also die Dateigrößen, bevor Sie Originale ersetzen."
     },
     "alt:tinypng:compat.table.col[0]": {
       "h": "bb9738102ce4",
@@ -385,8 +385,8 @@
       "t": "Die kostenlose TinyPNG-Alternative im Vergleich"
     },
     "orig:tinypng:perf.summary": {
-      "h": "c6c99b37130e",
-      "t": "**Bei einem großen WebP war MAZANOKE am schnellsten.** Bei PNG brauchte Squoosh mit Browser PNG etwa zwei Sekunden, MAZANOKE dagegen eine Minute und 45 Sekunden.\n\nSquoosh behält jeden Pixel bei, während MAZANOKE die Farben reduziert und eine Datei speichert, die nur ein Drittel so groß ist. Probieren Sie Browser PNG aus, wenn OxiPNG hängen bleibt, wie es bei uns der Fall war.\n\nDer langsame PNG-Export hat MAZANOKEs Bewertung nach unten gezogen. Den Online-Dienst von TinyPNG haben wir nicht zeitlich gemessen."
+      "h": "204652e09133",
+      "t": "**MAZANOKE ist für WebP schneller, während Squoosh Browser PNG für große PNGs weit schneller ist.** Squoosh behält jedes Pixel, während MAZANOKE die Farben reduziert und eine Datei mit einem Drittel der Größe speichert.\n\nProbieren Sie Browser PNG aus, wenn OxiPNG bei einem großen Bild hängt (bei uns hing es). Der langsame PNG-Export drückte die Note von MAZANOKE, und TinyPNG wurde nicht zeitlich gemessen, weil es auf seinen eigenen Servern läuft."
     },
     "orig:tinypng:perf.scope": {
       "h": "694dea681fb9",
@@ -413,8 +413,8 @@
       "t": "**Verwenden Sie MAZANOKE, um einen Ordner auf Ihrem Computer zu verkleinern**, ohne die Dateigrößenbegrenzung von 5 MB bei TinyPNG. **Wählen Sie Squoosh, um feine Details** in einem einzelnen Foto vor dem Speichern zu prüfen.\n\n**Bleiben Sie bei TinyPNG, wenn Ihre Website neue Uploads automatisch komprimiert** oder Sie eine Funktion zum Entfernen des Hintergrunds brauchen. Beide kostenlosen Tools arbeiten lokal, ohne die Originale hochzuladen.\n\nDer Hauptcode von Squoosh wurde zuletzt im August 2024 geändert. Die letzte stabile Version von MAZANOKE stammt aus September 2026."
     },
     "cmp:tinypng:method": {
-      "h": "e83dd6f60d5a",
-      "t": "Wir haben die kostenlose Website von TinyPNG, die Standard-Web-App von Squoosh und die Web-App von MAZANOKE anhand der Dokumentation der Entwickler und des öffentlich zugänglichen Codes verglichen. Für die Stapelverarbeitung in Squoosh ist der Mod Compress multiple images in Agent-Native erforderlich. MAZANOKE verkleinert Dateien in Ihrem Browser auf Ihrem Gerät, auf der gehosteten Seite oder in einer selbst betriebenen Kopie. Wir haben Version 1.1.7 in Chrome auf einem Mac selbst ausgeführt und die Einstellungen unverändert gelassen, mit einer Qualität von 80%. Wir haben fünf Fotos und vier kleine PNG-Symbole getestet. Bei den Fotos haben wir die von der App angezeigten Einsparungen übernommen. Bei den Symbolen haben wir die Dateigrößen selbst verglichen.\n\nFür die Entwicklung zählen wir die Monate, in denen eine datierte Version der App veröffentlicht wurde. Codeänderungen zählen nicht als Veröffentlichungen.\n\nEin Gemini-Modell half dabei, die Nutzerbewertungen auf dieser Seite zu sortieren. Google, der Hersteller des Modells, entwickelt auch Squoosh.\n\nGoogle ist eine Marke von Google LLC. Dieser Leitfaden wird in keiner Weise von Google unterstützt und steht in keiner Verbindung zu Google."
+      "h": "1ab93e7d077e",
+      "t": "Wir verglichen die kostenlose Website von TinyPNG, die Standard-Web-App Squoosh und die Web-App MAZANOKE anhand der Dokumentation der Hersteller und des öffentlichen Codes. Die Stapeloption in Squoosh erfordert den Mod Compress multiple images in Agent-Native. MAZANOKE verkleinert Dateien in Ihrem Browser auf Ihrem Gerät, auf seiner gehosteten Seite oder in einer Kopie, die Sie selbst ausführen. Wir führten unsere eigene Kopie von Version 1.1.7 in Chrome auf einem Mac aus und ließen seine Einstellungen unverändert, mit der Qualität bei 80%. Wir probierten fünf Fotos und vier kleine PNG-Symbole (gespeichert mit bis zu 256 Farben). Bei der Standardqualität von 80% schrumpften die fünf Fotos um 8% bis 62% (anhand der von der App angezeigten Ersparnis), während die vier kleinen Symbole um 9% bis 20% wuchsen, als wir die Dateigrößen selbst verglichen.\n\nFür Development zählen wir Monate mit einer datierten Veröffentlichung der App. Änderungen am Code zählen nicht als Veröffentlichungen.\n\nEin Gemini-Modell half, die Nutzerrezensionen auf dieser Seite zu sortieren. Sein Hersteller, Google, stellt auch Squoosh her.\n\nGoogle ist eine Marke von Google LLC. Dieser Leitfaden wird in keiner Weise von Google unterstützt oder ist mit Google verbunden."
     },
     "cmp:tinypng:row:shrink-jpeg-photos.note": {
       "h": "0d17de6ee48a",
@@ -529,8 +529,8 @@
       "t": "Hacker News, 2025"
     },
     "cmp:tinypng:trial.summary": {
-      "h": "c6c99b37130e",
-      "t": "**Bei einem großen WebP war MAZANOKE schneller.** Bei PNG brauchte Squoosh mit „Browser PNG“ etwa zwei Sekunden, MAZANOKE dagegen eine Minute und 45 Sekunden.\n\nSquoosh behält jedes Pixel bei, während MAZANOKE die Farben reduziert und eine Datei speichert, die nur ein Drittel so groß ist. Probieren Sie „Browser PNG“, wenn OxiPNG hängen bleibt, wie es bei uns der Fall war.\n\nDer langsame PNG-Export hat MAZANOKEs Bewertung gesenkt. Den Online-Dienst von TinyPNG haben wir nicht gemessen."
+      "h": "204652e09133",
+      "t": "**MAZANOKE ist für WebP schneller, während Squoosh Browser PNG für große PNGs weit schneller ist.** Squoosh behält jedes Pixel, während MAZANOKE die Farben reduziert und eine Datei mit einem Drittel der Größe speichert.\n\nProbieren Sie Browser PNG aus, wenn OxiPNG bei einem großen Bild hängt (bei uns hing es). Der langsame PNG-Export drückte die Note von MAZANOKE, und TinyPNG wurde nicht zeitlich gemessen, weil es auf seinen eigenen Servern läuft."
     },
     "cmp:tinypng:trial.method": {
       "h": "bb3cf7e5c4da",
@@ -541,8 +541,8 @@
       "t": "TinyPNG verkleinert Bilder auf eigenen Servern. Deshalb haben wir nur Apps gemessen, die auf Ihrem Computer arbeiten."
     },
     "cmp:tinypng:trial.gn[Squoosh]": {
-      "h": "84f506fe8f0e",
-      "t": "Der PNG-Auftrag entscheidet über diese Note. Ohne ihn bekäme Squoosh ein C. Wir haben squoosh.app gemessen, nicht die leicht veränderte Kopie, die Get installiert."
+      "h": "1d2c8e688e46",
+      "t": "Die PNG-Aufgabe entscheidet diese Note. Ohne sie würde Squoosh ein C erhalten. Diese Note gilt für squoosh.app, nicht für die veränderte Kopie, die Get installiert."
     },
     "cmp:tinypng:trial.gn[MAZANOKE]": {
       "h": "22f0789b797e",
@@ -671,6 +671,18 @@
     "gr:alternatives/tinypng:MAZANOKE:Compatibility.st": {
       "h": "9346653a9693",
       "t": "Nicht zutreffend"
+    },
+    "alt:tinypng:app:squoosh.slides[3].alt": {
+      "h": "8dd06872ba56",
+      "t": "Ein erfundenes transparentes Logo mit Sonnenuntergang in Squoosh auf dem Schachbrettmuster: Rechts ist das OxiPNG 21.3 kB statt der ursprünglichen 46.8 kB, die Transparenz blieb erhalten"
+    },
+    "alt:tinypng:app:squoosh.slides[4].alt": {
+      "h": "d7f8c0c63771",
+      "t": "Dasselbe erfundene transparente Logo mit Sonnenuntergang in Squoosh auf dem Schachbrettmuster: Rechts ist das verlustfreie WebP 18.1 kB statt der ursprünglichen 46.8 kB, die Transparenz blieb erhalten"
+    },
+    "alt:tinypng:cred[1].text": {
+      "h": "50cbe44f38f1",
+      "t": "Bilder zur nativen Transparenz in Squoosh: Standard-Squoosh unter Linux, 27. Dezember 2026, mit unserem erfundenen transparenten Logo. Wir dekodierten die exportierten OxiPNG- und WebP-Dateien und fanden an jedem Pixel dieselbe Transparenz wie im Original."
     }
   }
 }

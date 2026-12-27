@@ -137,8 +137,8 @@
       "t": "Excalidraw 中選取的兩個圓角方框。點擊藍色筆觸色票，會把兩者的外框都變藍，再點擊黑色又變回去。"
     },
     "alt:tldraw:app:excalidraw.rev.good[0]": {
-      "h": "5c243b90f27d",
-      "t": "**重新排列流程圖時，不必重接箭頭。**我們移動流程圖中間的方框時，兩條箭頭都還接著。"
+      "h": "f05d36298e70",
+      "t": "**不用重新連接箭頭也能重新排列流程圖。** 將方塊拖到新位置，附著的箭頭會跟著走。"
     },
     "alt:tldraw:app:excalidraw.rev.good[1]": {
       "h": "0dba0d971e21",
@@ -157,8 +157,8 @@
       "t": "**標籤的格式選項比較少。** tldraw 支援在標籤中使用粗體文字、清單和連結；Excalidraw 則無法只將單一字詞設為粗體。"
     },
     "alt:tldraw:app:excalidraw.rev.bad[2]": {
-      "h": "81a02870916b",
-      "t": "**請繼續在 tldraw 中編輯既有看板。**我們把看板貼進 Excalidraw 時，方框和箭頭都遺失了。"
+      "h": "2973a36b12ab",
+      "t": "**既有看板請繼續在 tldraw 中編輯。** 將 tldraw 看板貼到 Excalidraw 後，方塊與箭頭會遺失，只剩下純文字。"
     },
     "alt:tldraw:app:excalidraw.rev.q[0].text": {
       "h": "17507e468d6e",
@@ -349,16 +349,16 @@
       "t": "圖形遺失"
     },
     "alt:tldraw:compat.table.row[0].c[1]": {
-      "h": "6cd521271077",
-      "t": "我們從 tldraw 貼上的 20 個畫板**匯入後都只有純文字**。您需要在 Excalidraw 重新畫出方框和箭頭。"
+      "h": "7fde2178a9a5",
+      "t": "將 tldraw 看板貼上**只會帶入純文字**（我們貼上的 20 個看板沒有一個保留圖形）。你需要在 Excalidraw 中重畫方塊與箭頭。"
     },
     "alt:tldraw:compat.table.row[1].c[0]": {
       "h": "44c23fb4e5a7",
       "t": "無法開啟 tldraw 檔案"
     },
     "alt:tldraw:compat.table.row[1].c[1]": {
-      "h": "dd38f26627b9",
-      "t": "AFFiNE 的 Import 選單**沒有列出 tldraw**；嘗試透過 Markdown 匯入 .tldr 檔案也失敗，沒有建立文件。"
+      "h": "fa896e54f4c8",
+      "t": "AFFiNE 的「匯入」選單**沒有列出 tldraw**，匯入 .tldr 檔案也不會建立任何文件。"
     },
     "orig:tldraw:plans": {
       "h": "50dac0b4cb0e",
@@ -369,8 +369,8 @@
       "t": "比較 tldraw 替代方案"
     },
     "orig:tldraw:perf.summary": {
-      "h": "919e9cc05505",
-      "t": "**tldraw 和 Excalidraw 的速度都很快。** 兩者處理任何作業都不超過三分之一秒。在 tldraw 中還原 560 張已刪除的圖片花了 0.31 秒，在 Excalidraw 中花了 0.08 秒。光是這一項差距，就讓 tldraw 落後一個等級。AFFiNE 還原圖片花了 3.5 秒，移動圖片花了 7 秒，分組花了 12.1 秒。"
+      "h": "e82f50511ed2",
+      "t": "**tldraw 與 Excalidraw 感覺都瞬間完成**，每項工作都在三分之一秒或更短內完成，不過 Excalidraw 較快的復原讓它領先一個評級。在同一看板上，AFFiNE 明顯落後，每次編輯要花好幾秒。"
     },
     "orig:tldraw:perf.scope": {
       "h": "d647cce2abdc",
@@ -593,8 +593,8 @@
       "t": "三輪測試之中位數 · 2026 年 12 月 26 日"
     },
     "cmp:tldraw:trial.summary": {
-      "h": "919e9cc05505",
-      "t": "**tldraw 和 Excalidraw 的速度都很快。** 兩者處理任何作業都不超過三分之一秒。在 tldraw 中還原 560 張已刪除的圖片花了 0.31 秒，在 Excalidraw 中花了 0.08 秒。光是這一項差距，就讓 tldraw 落後一個等級。AFFiNE 還原圖片花了 3.5 秒，移動圖片花了 7 秒，分組花了 12.1 秒。"
+      "h": "e82f50511ed2",
+      "t": "**tldraw 與 Excalidraw 感覺都瞬間完成**，每項工作都在三分之一秒或更短內完成，不過 Excalidraw 較快的復原讓它領先一個評級。在同一看板上，AFFiNE 明顯落後，每次編輯要花好幾秒。"
     },
     "cmp:tldraw:trial.method": {
       "h": "3db64b5809f0",

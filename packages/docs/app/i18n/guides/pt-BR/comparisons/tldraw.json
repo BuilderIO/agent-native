@@ -137,8 +137,8 @@
       "t": "Duas caixas arredondadas selecionadas no Excalidraw. Clicar na amostra azul do traço deixa os dois contornos azuis, depois clicar em preto os devolve."
     },
     "alt:tldraw:app:excalidraw.rev.good[0]": {
-      "h": "5c243b90f27d",
-      "t": "**Você pode reorganizar um fluxograma sem reconectar as setas.** Quando movemos a caixa do meio em um fluxograma, as duas setas permaneceram ligadas."
+      "h": "f05d36298e70",
+      "t": "**Você pode reorganizar um fluxograma sem religar as setas.** Arraste uma caixa para um novo lugar e suas setas anexadas acompanham."
     },
     "alt:tldraw:app:excalidraw.rev.good[1]": {
       "h": "0dba0d971e21",
@@ -157,8 +157,8 @@
       "t": "**Os rótulos têm menos opções de formatação.** O tldraw aceita texto em negrito, listas e links dentro de um rótulo, enquanto o Excalidraw não permite colocar uma única palavra em negrito."
     },
     "alt:tldraw:app:excalidraw.rev.bad[2]": {
-      "h": "81a02870916b",
-      "t": "**Continue editando quadros existentes no tldraw.** Perdemos as caixas e setas quando colamos os quadros no Excalidraw."
+      "h": "2973a36b12ab",
+      "t": "**Continue editando quadros existentes no tldraw.** Colar um quadro do tldraw no Excalidraw descarta as caixas e as setas, deixando só texto simples."
     },
     "alt:tldraw:app:excalidraw.rev.q[0].text": {
       "h": "17507e468d6e",
@@ -349,16 +349,16 @@
       "t": "Formas perdidas"
     },
     "alt:tldraw:compat.table.row[0].c[1]": {
-      "h": "6cd521271077",
-      "t": "Todos os 20 quadros que colamos do tldraw **chegaram apenas como texto simples**. Você precisará redesenhar as caixas e setas no Excalidraw."
+      "h": "7fde2178a9a5",
+      "t": "Colar um quadro do tldraw **traz apenas texto simples** (nenhum dos nossos 20 quadros colados manteve formas). Você precisará redesenhar as caixas e as setas no Excalidraw."
     },
     "alt:tldraw:compat.table.row[1].c[0]": {
       "h": "44c23fb4e5a7",
       "t": "Não é possível abrir arquivos do tldraw"
     },
     "alt:tldraw:compat.table.row[1].c[1]": {
-      "h": "dd38f26627b9",
-      "t": "O menu Import do AFFiNE **não lista o tldraw**, e tentar abrir um arquivo .tldr pela importação de Markdown não funcionou nem criou um documento."
+      "h": "fa896e54f4c8",
+      "t": "O menu Import do AFFiNE **não lista o tldraw**, e importar um arquivo .tldr não cria documento nenhum."
     },
     "orig:tldraw:plans": {
       "h": "50dac0b4cb0e",
@@ -369,8 +369,8 @@
       "t": "Compare alternativas ao tldraw"
     },
     "orig:tldraw:perf.summary": {
-      "h": "919e9cc05505",
-      "t": "**tldraw e Excalidraw pareceram rápidos.** Nenhum dos dois levou mais de um terço de segundo em nenhuma tarefa. Restaurar 560 imagens excluídas levou 0.31 segundos no tldraw e 0.08 no Excalidraw. Essa diferença sozinha colocou o tldraw uma nota abaixo. O AFFiNE levou 3.5 segundos para restaurar as imagens, 7 segundos para movê-las e 12.1 segundos para agrupá-las."
+      "h": "e82f50511ed2",
+      "t": "**tldraw e Excalidraw pareceram instantâneos**, terminando cada tarefa em um terço de segundo ou menos, embora o desfazer mais rápido do Excalidraw o tenha colocado uma nota à frente. O AFFiNE ficou visivelmente atrás no mesmo quadro, levando vários segundos por edição."
     },
     "orig:tldraw:perf.scope": {
       "h": "d647cce2abdc",
@@ -593,8 +593,8 @@
       "t": "Mediana de três rodadas · 26 de dezembro de 2026"
     },
     "cmp:tldraw:trial.summary": {
-      "h": "919e9cc05505",
-      "t": "**tldraw e Excalidraw pareceram rápidos.** Nenhum dos dois levou mais de um terço de segundo em nenhuma tarefa. Restaurar 560 imagens excluídas levou 0.31 segundos no tldraw e 0.08 no Excalidraw. Essa diferença sozinha colocou o tldraw uma nota abaixo. O AFFiNE levou 3.5 segundos para restaurar as imagens, 7 segundos para movê-las e 12.1 segundos para agrupá-las."
+      "h": "e82f50511ed2",
+      "t": "**tldraw e Excalidraw pareceram instantâneos**, terminando cada tarefa em um terço de segundo ou menos, embora o desfazer mais rápido do Excalidraw o tenha colocado uma nota à frente. O AFFiNE ficou visivelmente atrás no mesmo quadro, levando vários segundos por edição."
     },
     "cmp:tldraw:trial.method": {
       "h": "3db64b5809f0",

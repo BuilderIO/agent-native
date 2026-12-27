@@ -137,16 +137,16 @@
       "t": "No se encontró ningún importador"
     },
     "rev:openslide:compat.table.row[0].c[1]": {
-      "h": "16232c2d3092",
-      "t": "**Cuenta con tener que rehacer las diapositivas existentes.** Al arrastrar un archivo de PowerPoint a Agent-Native, se descargó una copia sin añadir ninguna diapositiva. No encontramos ningún importador en el código de Open Slide."
+      "h": "15a768b2b2fd",
+      "t": "**Open Slide no puede importar una presentación de PowerPoint.** Arrastrar una solo descarga una copia y no añade ninguna diapositiva, así que planifica reconstruir las diapositivas existentes."
     },
     "rev:openslide:compat.table.row[1].c[0]": {
       "h": "4bcb4c0bc1a4",
       "t": "Solo se comprobó el texto"
     },
     "rev:openslide:compat.table.row[1].c[1]": {
-      "h": "235894947aba",
-      "t": "**Los nueve cuadros de texto se pudieron seguir editando** en las tres diapositivas en PowerPoint para Mac. Eso nos dice poco sobre diseños complejos, tablas o animaciones."
+      "h": "8ef181c2f643",
+      "t": "**Los cuadros de texto siguen siendo editables, pero las diapositivas complejas no se han probado.** Nueve cuadros de texto siguieron siendo editables en tres diapositivas en PowerPoint. Eso nos dice poco sobre diseños complejos, tablas o animaciones."
     },
     "rev:openslide:story:agent.heading": {
       "h": "30bb2b0d3bce",
@@ -217,8 +217,8 @@
       "t": "**Para que la vea, envíe una página web o un PDF.** La guía de Open Slide recomienda usar Chrome para crear el PDF, ya que Safari no puede hacerlo."
     },
     "rev:openslide:story:share-the-deck.b[1].t[0]": {
-      "h": "0a102bdf7339",
-      "t": "**Si van a editarla en PowerPoint, compruebe el archivo antes de entregarlo.** Nuestras diapositivas de texto se abrieron con el texto editable, pero no comprobamos las tablas ni las animaciones."
+      "h": "7a58d0232135",
+      "t": "**Para editar en PowerPoint, comprueba el archivo antes de entregarlo.** Las diapositivas de texto se abrieron con texto editable, pero no se comprobaron las tablas ni las animaciones."
     },
     "rev:openslide:story:share-the-deck.b[2].t[0]": {
       "h": "57ca394b6d31",

@@ -97,12 +97,12 @@
       "t": "La couverture d’un magazine de démonstration dans DesignCraft. L’ouverture du panneau Pages affiche un article sur deux pages, puis revient à la couverture."
     },
     "rev:designcraft:perf": {
-      "h": "4d4e7318c253",
-      "t": "**DesignCraft fait gagner le plus de temps quand vous envoyez des épreuves.** Nous avons pu exporter un nouveau PDF du livre entier en environ 2.5 secondes, contre près de 15 secondes dans InDesign.\n\nDesignCraft a aussi ouvert le fichier IDML plus rapidement. L’écart était moins important pour les petites corrections : les deux applications mettaient environ une seconde à remplacer un mot dans tout le livre."
+      "h": "0629665e660a",
+      "t": "**DesignCraft fait gagner le plus de temps lors de l'envoi d'épreuves.** Exporter un PDF de livre complet a semblé environ six fois plus rapide que dans InDesign.\n\nDesignCraft a aussi ouvert un long livre nettement plus vite, tandis qu'un rechercher-remplacer sur tout le livre a semblé rapide dans les deux."
     },
     "rev:designcraft:method[0][0]": {
-      "h": "54203e1ae415",
-      "t": "Nous avons utilisé DesignCraft 0.22.0 pour le Web, la version disponible ici. Nous avons vérifié l’importation de .indd et le PDF/X avec l’outil distinct en ligne de commande 0.23.0."
+      "h": "334dc1d7d2fa",
+      "t": "Nous avons utilisé DesignCraft 0.22.0 pour le web, la version disponible ici. Nous avons vérifié l'import .indd et le PDF/X avec l'outil en ligne de commande séparé 0.23.0. Les quatre fichiers .indd s'y sont ouverts, mais chacun a perdu du texte : sans les polices originales, le texte ne tenait plus en 24 endroits dans un prospectus, et même avec les polices et images originales, trois cadres tronquaient du texte dans un livret de 28 pages."
     },
     "rev:designcraft:method[1][0]": {
       "h": "9a54990ef9e8",
@@ -117,8 +117,8 @@
       "t": "Peut-on renvoyer un projet DesignCraft dans InDesign ?"
     },
     "rev:designcraft:compat.body": {
-      "h": "d5ac6b808d6c",
-      "t": "**Vous pouvez envoyer une copie modifiable, mais vous ne pouvez pas enregistrer de fichier InDesign .indd.** DesignCraft exporte au format IDML, qu’InDesign peut ouvrir.\n\nSi la mise en page doit rester parfaitement identique, continuez à la modifier dans InDesign. Même avec les mêmes valeurs de couleur, trois mises en page sont revenues avec des couleurs différentes."
+      "h": "298c21f2cac9",
+      "t": "**Vous pouvez envoyer une copie modifiable, mais vous ne pouvez pas enregistrer un fichier InDesign .indd.** DesignCraft exporte de l'IDML, qu'InDesign peut ouvrir.\n\nSi la mise en page doit correspondre exactement, continuez à modifier dans InDesign. Les couleurs peuvent décaler au retour même si les valeurs de couleur restent les mêmes."
     },
     "rev:designcraft:compat.evidence": {
       "h": "c42683ae1a25",
@@ -145,8 +145,8 @@
       "t": "5 mises en page sur 16 validées"
     },
     "rev:designcraft:compat.table.row[0].c[1]": {
-      "h": "676290aa33c1",
-      "t": "Les couleurs ont changé, le texte s’est réparti sur des lignes différentes et **deux mises en page ont perdu leur première page**. Un fichier faisait planter InDesign à chaque ouverture."
+      "h": "85d422b015cb",
+      "t": "Les couleurs ont décalé, les sauts de ligne ont bougé, **deux mises en page ont perdu leur première page**, et un fichier exporté a fait planter InDesign à l'ouverture."
     },
     "rev:designcraft:compat.table.row[1].c[0]": {
       "h": "0855ed41239f",
@@ -181,12 +181,12 @@
       "t": "Puis-je réutiliser une ancienne mise en page InDesign ?"
     },
     "rev:designcraft:story:open-indd.b[0].t[0]": {
-      "h": "61832dc67b2e",
-      "t": "**Prévoyez de corriger les textes manquants.** Les quatre fichiers .indd se sont ouverts dans l’outil d’importation distinct de DesignCraft, mais chacun a perdu une partie du texte."
+      "h": "c557f8e3788c",
+      "t": "**Attendez-vous à réparer du texte manquant.** L'outil d'import séparé de DesignCraft peut ouvrir les fichiers .indd, mais chacun de ceux essayés a perdu du texte."
     },
     "rev:designcraft:story:open-indd.b[1].t[0]": {
-      "h": "c44eb3e9ccb7",
-      "t": "Sans les polices d’origine, le texte ne tenait plus à 24 endroits dans un prospectus. Même avec les bonnes polices et les bonnes images, trois blocs coupaient le texte dans un livret de 28 pages."
+      "h": "bca7b9802a8e",
+      "t": "Les polices manquantes provoquent un débordement de texte répandu, et les cadres peuvent toujours tronquer le texte même lorsque les polices et images originales sont installées."
     },
     "rev:designcraft:story:open-indd.b[2].t[0]": {
       "h": "fc7d9cac4066",

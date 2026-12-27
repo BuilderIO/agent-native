@@ -405,8 +405,8 @@
       "t": "**共享不再是一键的事了。** 每个人都需要能访问同一个云服务，或者有人得照看一台服务器。在 Docs 里，你发个链接就行。"
     },
     "alt:google-docs:app:onlyoffice.rev.bad[1]": {
-      "h": "578eaf105d21",
-      "t": "**请检查题注和批注。**一些保存的文件中，图片题注里的文字连在了一起，或是隐藏批注不再指向正确的段落。"
+      "h": "6ed51443b03d",
+      "t": "**保存后请检查图注和批注。** 图注里的词可能会黏在一起，隐藏的批注可能会失去与原文段落的关联。"
     },
     "alt:google-docs:app:onlyoffice.rev.bad[2]": {
       "h": "9d813d3c008a",
@@ -505,12 +505,12 @@
       "t": "**你可以离线工作。** GenOffice 说，你可以关闭助手，无需账户就能在电脑上编辑文件；只有联网助手会把文本发出去。"
     },
     "alt:google-docs:app:genoffice-docs.rev.bad[0]": {
-      "h": "d7ec15f3b64b",
-      "t": "**发送 PDF 前检查信头。** 几份联合国文件在导出为 PDF 时丢失了信头或特殊的首页。"
+      "h": "55803461004b",
+      "t": "**发送 PDF 前请检查第一页。** 自动导出可能会丢掉信头或自定义的第一页。"
     },
     "alt:google-docs:app:genoffice-docs.rev.bad[1]": {
-      "h": "e96f47712aed",
-      "t": "**审阅者可能看不到脚本编辑。** 当脚本做出编辑时，即使开启了跟踪，GenOffice Docs 也把它保存为普通文本。我们还没有检查在窗口中键入的情况。"
+      "h": "fa9d508984c6",
+      "t": "**审阅者可能会漏掉脚本编辑**，因为即使开了修订跟踪，它看起来也可能和普通文本一样。我们还没有检查直接在文档里输入的修改。"
     },
     "alt:google-docs:app:genoffice-docs.rev.bad[2]": {
       "h": "a0fcdbd50712",
@@ -601,8 +601,8 @@
       "t": "逐条接受或拒绝"
     },
     "alt:google-docs:compat.table.row[0].c[2]": {
-      "h": "d24b92a753da",
-      "t": "在网页编辑器中保存为 .docx 的短文档，但**导出 PDF 时没有生成文件**。"
+      "h": "a376be2a8f25",
+      "t": "**请保留一份 Word 副本。** 网页编辑器把我们的草稿保存为 .docx，但没有生成 PDF。"
     },
     "alt:google-docs:compat.table.row[1].c[0]": {
       "h": "e55ce6468643",
@@ -637,8 +637,8 @@
       "t": "可能漏掉新编辑"
     },
     "alt:google-docs:compat.table.row[3].c[2]": {
-      "h": "eaa34b6ab422",
-      "t": "你可以接受或拒绝跟踪修改，但**当脚本做出新编辑时，即使开启了跟踪，它也被保存为普通文本**。我们还没有检查在窗口中键入的情况。"
+      "h": "19b9c843e4f5",
+      "t": "**修订跟踪可能会漏掉脚本编辑。** 其中一处显示成了普通文本，我们还没有检查直接在文档里输入的修改。"
     },
     "alt:google-docs:cred[0].text": {
       "h": "86ea9fa7d2af",
@@ -721,8 +721,8 @@
       "t": "**日常协作继续用 Google Docs。** 如果你的团队能把它连接到共享服务，可以试试 ONLYOFFICE。\n\n**想要更控制打印页面**，长报告可以试 LibreOffice Writer，熟悉 Word 工具可以试 WordCraft。GenOffice Docs 增加了 AI 助手，但要检查审阅者能否看到你的编辑。"
     },
     "cmp:google-docs:method": {
-      "h": "d0c169b0dc33",
-      "t": "我们在 Mac 上使用 WordCraft 的命令行工具生成 PDF。联合国的预算文件从 44 页增加到 53 页。\n\n在 Linux 上，LibreOffice Writer 填写了姓名和地址，却漏掉了两处语法错误。我们检查了在 ONLYOFFICE 桌面窗口中保存的文件里的隐藏批注和图片说明。\n\nONLYOFFICE 命令行工具生成的 PDF，其页数与作者原始页数一致的文档有 22 份中的 18 份。一款竞品工具的开发方在另外一项包含 1,000 个文件的测试中比较了服务器版。\n\n在兼容性方面，我们只检查了打开文档这一步。我们使用了 GOV.UK 上公开发布的 12 个 DOCX 文件，并将它们的版面与 Word 的版面进行比较。Google Docs 可以以这种格式下载文档，但我们没有将这些文件通过 Google Docs 处理。我们在 Mac 上检查了 WordCraft 0.21.0 网页版、GenOffice Docs 0.15.259 和 ONLYOFFICE 10.0.0 build 564 中的版面。对于 LibreOffice Writer 26.8.4.1，我们检查了它在 Linux 上无窗口生成的 PDF。它使用的替代字体，可能解释了部分行尾和分页变化的原因。\n\nGoogle 的发布说明并不总是说明更新何时覆盖所有用户，因此我们无法确认 Google Docs 一整年的发布日期。\n\n为了比较换行和分页，我们使用 4 款替代应用各自的命令行工具，尝试处理了 22 个公开发布的 Word 文件。GenOffice Docs 完成了 21 个，其他应用都完成了全部 22 个。对于 WordCraft，我们在 Mac 上使用的是 0.21.0 版的命令行工具。Agent-Native 安装的是 WordCraft 的网页版，我们还没有用那 22 个文件对它做过这项检查。我们单独测试了它的“导出”菜单。我们还在 WordCraft 的 Mac 应用 0.21.0 版中，将一份简短文档导出为 PDF。在编辑和保存方面，我们使用了 ONLYOFFICE 自己的窗口、一个在不打开窗口的情况下运行 LibreOffice Writer 的脚本，以及 WordCraft 和 GenOffice Docs 的命令行工具。在那项命令行检查中，即使开启了修订跟踪，GenOffice Docs 仍将新的编辑保存为普通文本，而且它命令行工具生成的几份联合国 PDF 丢失了信头或特殊的首页。我们还没有尝试在 ONLYOFFICE 中协作写作，也没有尝试 GenOffice Docs 中的 AI 助手。对于 Google Docs，我们参考的是 Google 自己的文档和用户的反馈。\n\n我们只把讨论了某个编辑器本身，或评估了该编辑器独有功能的报告，计入该编辑器的报告数。关于办公套件的一般评论不计在内。我们找到了 17 份关于 GenOffice Docs 的一手报告。\n\n一个 Gemini 模型帮助我们整理了本页的用户评价。它的开发方 Google 同时也开发了 Google Docs。\n\nGoogle Docs 是 Google LLC 的商标。本指南与 Google 没有任何认可或隶属关系。"
+      "h": "535df65ed5b9",
+      "t": "我们在 Mac 上用 WordCraft 的命令行工具制作 PDF。联合国预算从 44 页增至 53 页。\n\n几份联合国文档用 GenOffice Docs 的命令行工具生成的 PDF，丢了信头或特别的第一页。\n\n在 Linux 上，Writer 填入了姓名和地址，漏掉了两个语法错误。我们检查了在 ONLYOFFICE 桌面窗口里保存的文件中的隐藏批注和图片图注。\n\nONLYOFFICE 命令行工具生成的 PDF，在 22 份文档中有 18 份页数与作者的相符。一个竞品工具的制作方在单独的 1,000 文件测试中比较了服务器版。\n\n兼容性方面我们只检查打开。我们用了 GOV.UK 公布的 12 个 DOCX 文件，并把它们的版式与 Word 的做了比较。Google Docs 可以下载这种格式的文档，但我们没有把这些文件过一遍 Google Docs。在 Mac 上，我们在 WordCraft 0.21.0 网页版、GenOffice Docs 0.15.259 和 ONLYOFFICE 10.0.0 build 564 中检查了版式。我们从 WordCraft 的工具栏加载了 Mac 的字体。\n\n对于 LibreOffice Writer 26.8.4.1，我们在 Linux 上检查了它不打开窗口生成的 PDF。它的替代字体可能解释了部分行和页断的变化。\n\nGoogle 的发行说明并不总是说明更新何时覆盖所有人，所以我们无法确认 Google Docs 完整的交付日期记录。\n\n为比较行和页断，我们用四个替代品各自的命令行工具试了 22 个公布的 Word 文件。GenOffice Docs 完成了 21 个，其余都完成了全部 22 个。对于 WordCraft，我们用的是 Mac 上 0.21.0 版的命令行工具。Agent-Native 安装的是 WordCraft 网页版，我们没有让它做那 22 文件的检查。我们单独测试了它的“导出”菜单。我们还在 WordCraft Mac 应用 0.21.0 版里把一份短文档导出了 PDF。编辑和保存方面，我们用了 ONLYOFFICE 自己的窗口、一个不打开窗口运行 LibreOffice Writer 的脚本，以及 WordCraft 和 GenOffice Docs 的命令行工具。在那个命令行检查中，即使开了修订跟踪，GenOffice Docs 也把一处新编辑保存成了普通文本，它命令行工具生成的好几份联合国 PDF 也丢了信头或特别的第一页。我们还没有试 ONLYOFFICE 的共同写作，也没有试 GenOffice Docs 的 AI 助手。Google Docs 方面靠的是 Google 自己的文档和用户的报告。\n\n只有明确讨论某个编辑器本身，或者评估它独有功能的报告，我们才算给那个编辑器计。我们找到 17 份关于 GenOffice Docs 的第一手报告。\n\n一个 Gemini 模型帮我们在本页归类用户评论。它的制作方 Google 也制作 Google Docs。\n\nGoogle Docs 是 Google LLC 的商标。本指南与 Google 没有任何背书或隶属关系。"
     },
     "cmp:google-docs:row:spelling-and-grammar.note": {
       "h": "246e7d0e6826",

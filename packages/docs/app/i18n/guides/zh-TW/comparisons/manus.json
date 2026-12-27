@@ -613,12 +613,12 @@
       "t": "目前無法測試"
     },
     "gr:alternatives/manus:OpenClaw:Compatibility.s": {
-      "h": "47af779912ed",
-      "t": "OpenClaw 只能透過正在執行的 gateway，從另一個 OpenClaw 設定匯入過去的工作階段，因此這次我們無法測試將食譜聊天記錄移入其中。"
+      "h": "eb69c6b95a4d",
+      "t": "OpenClaw 2026.12.21 在三次執行中，每次都讀取了 10 份本機技能檔案中全部 10 份的名稱、描述與說明。檔案由我們自己撰寫，所以沒有評級。我們沒有執行這些技能，也沒有從 Manus 轉移聊天。"
     },
     "gr:alternatives/manus:OpenClaw:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "尚未測試"
+      "h": "f83d298e6751",
+      "t": "未評級"
     },
     "gr:alternatives/manus:OpenClaw:Performance.s": {
       "h": "0c259b1045f5",
@@ -629,12 +629,12 @@
       "t": "目前無法測試"
     },
     "gr:alternatives/manus:Hermes Agent:Compatibility.s": {
-      "h": "1af6adff0803",
-      "t": "Hermes Agent 只能從 Claude Code 或 Codex 匯入過去的工作階段，因此我們無法測試將食譜聊天記錄移入其中。"
+      "h": "b822b288833b",
+      "t": "Hermes Agent 0.23.5 在三次執行中，每次都讀取了 10 份本機技能檔案中全部 10 份的名稱、描述與說明。檔案由我們自己撰寫，所以沒有評級。我們沒有執行這些技能，也沒有從 Manus 轉移聊天。"
     },
     "gr:alternatives/manus:Hermes Agent:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "尚未測試"
+      "h": "f83d298e6751",
+      "t": "未評級"
     },
     "gr:alternatives/manus:Hermes Agent:Performance.s": {
       "h": "b99d0ea80cb5",

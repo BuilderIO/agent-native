@@ -113,32 +113,32 @@
       "t": "另一項針對 1,000 份檔案的比較中，ONLYOFFICE 伺服器版排名高於 WordCraft 0.19.1、LibreOffice 和 GenOffice Docs。我們的長文件檢查包含一本 336 頁的書，以及一份使用命令列工具後仍維持 44 頁的聯合國預算。"
     },
     "rev:onlyoffice:method[3][0]": {
+      "h": "f9ef238e245b",
+      "t": "全書取代和更新後的目錄都正確無誤。預算 PDF 中有些文字在頁面內移位了。"
+    },
+    "rev:onlyoffice:method[4][0]": {
+      "h": "22a65ea26c9b",
+      "t": "在另一組已儲存的文件中，有些隱藏批註與頁面的連結遺失了。"
+    },
+    "rev:onlyoffice:method[5][0]": {
       "h": "c7ab263b670f",
       "t": "Word 是自家格式的參照標準，因此我們沒有另外測試。整體評分中，Word 以滿分計算。"
     },
-    "rev:onlyoffice:method[4][0]": {
+    "rev:onlyoffice:method[6][0]": {
       "h": "a17698e92bf3",
       "t": "我們取用 GOV.UK（英國政府網站）發布的 20 份 Word 文件。AI 代理自行挑選了其中 18 份文件的網頁，另外兩份則由固定規則挑選。在計入的 12 份文件中，代理挑選了 11 份。兩份網頁清單都在任何應用程式儲存副本前就已確定。後來，我們將含有電子郵件地址的三份文件，換成同一份網頁清單中通過檢查的其他文件。當時有些應用程式已儲存那三份文件的副本，但我們尚未在 Word 中開啟它們。腳本在每份文件中做了一項小修改並儲存。我們使用 ONLYOFFICE 10.0.0 的原生視窗。接著在 Microsoft Word 中開啟儲存的副本，並與原稿比較頁面。只有 12 份文件納入計算，因為其餘八份使用的字型並未同時安裝在我們兩台測試用 Mac 上。"
     },
-    "rev:onlyoffice:method[5][0]": {
+    "rev:onlyoffice:method[7][0]": {
       "h": "1dee423842e8",
       "t": "對於這四款應用程式，原稿必須在編輯器中顯示正確，編輯後的副本傳回 Word 後也必須正確。AI 模型在不知道是哪款應用程式儲存的情況下，比較了傳回的頁面。第一次計數後，我們增加了一項檢查。那 12 份文件中有 8 份，編輯本身就可能移動了某些內容，因此我們在 Word 中做了相同的編輯並再次比較。Word 也會造成的變化，不計入應用程式的問題。我們在看到新結果之前就先決定了這項規則。由其中一個 AI 模型 Claude Opus 5.6 執行這第二次比較。它讓 ONLYOFFICE 的計數多了一份文件。我們在已安裝全部五種字型的 Mac 上，使用 ONLYOFFICE 10.0.0 build 564 檢查了每一頁。有四份原稿的版面與 Word 一致。在其餘八份中的一份，表格超出頁面右緣。"
-    },
-    "rev:onlyoffice:method[6][0]": {
-      "h": "3a4b3f76cbc0",
-      "t": "我們查閱的 12 個月份中，Homebrew 每個月都列出一個新版 Mac 版 Word。"
-    },
-    "rev:onlyoffice:method[7][0]": {
-      "h": "910ce01d0df0",
-      "t": "我們在 2026 年 12 月 23 日親自測試 Word 16.118 的引用、其 AI 寫作面板、文字欄和尋找與取代。2026 年 12 月 24 日，我們在未實際列印的情況下，查看 Word、ONLYOFFICE 10.0.0 和 GenOffice Docs 0.15.259 列印視窗中頁面的選擇方式。在 Chrome 中，WordCraft 把第 2 和第 3 頁列印為 PDF。Agent-Native 的簽署版本在 Preview 中開啟了 WordCraft 的 PDF，但我們尚未檢查從那裡列印選取的頁面。桌面版 Word 沒有 Microsoft 的 Linux 版本，因此「在 Linux 上執行」在 Word 上計為零，不改變其 Features 評級。"
     },
     "rev:onlyoffice:compat.heading": {
       "h": "c6fc9a768e38",
       "t": "我可以把編輯內容傳回 Word 嗎？"
     },
     "rev:onlyoffice:compat.body": {
-      "h": "20e3525832ca",
-      "t": "**請留意遺失的註解，以及圖片說明中黏在一起的文字。**在另一組檔案中，有些隱藏註解失去與頁面的連結，因此 Word 可能不會顯示這些註解。\n\n追蹤修訂有時會被拆成較小的片段。我們儲存的已發佈檔案中，本文、表格和註腳都保持完整；也有一位使用者表示，在兩個應用程式中編輯履歷時，格式沒有變動。"
+      "h": "2e6c2a76c21b",
+      "t": "**檢查圖片說明是否有文字黏在一起的情況。** 隱藏批註可能會與文字失去連結，並在 Word 中不再顯示。\n\n我們的檔案中，正文、表格和頁尾註解都完整保留，但追蹤修訂有時會被拆成較小的片段。一名使用者在兩個應用程式中編輯履歷時，沒有看到任何格式變更。"
     },
     "rev:onlyoffice:compat.evidence": {
       "h": "4c1395947948",
@@ -165,16 +165,16 @@
       "t": "12 份中有 9 份看起來正常"
     },
     "rev:onlyoffice:compat.table.row[0].c[1]": {
-      "h": "cd596b34ce4a",
-      "t": "在 ONLYOFFICE 中開啟以及在 Word 中重新開啟時，外觀都正確的只有 12 份文件中的 4 份。其中一份回傳的文件全文都多了連字號。"
+      "h": "cf8603efbe4f",
+      "t": "**12 份中只有 4 份在兩個應用程式中都看起來正確。** 其中一份回來時全文多了連字號。"
     },
     "rev:onlyoffice:compat.table.row[1].c[0]": {
       "h": "e18c3180e3d7",
       "t": "22 份中有 18 份頁數相同"
     },
     "rev:onlyoffice:compat.table.row[1].c[1]": {
-      "h": "57e57dd4e023",
-      "t": "另外四份文件的頁數都差了一頁。**即使頁數相同，頁面內的文字位置仍可能改變**。"
+      "h": "5eb6283ba474",
+      "t": "**行文可能會移位**，即使頁數相同。"
     },
     "rev:onlyoffice:compat.table.row[2].c[0]": {
       "h": "731724f78369",
@@ -189,8 +189,8 @@
       "t": "我的 PDF 會和 Word 有相同的分頁嗎？"
     },
     "rev:onlyoffice:story:word-files.body": {
-      "h": "fd12728039b7",
-      "t": "**即使總頁數相同，也請檢查頁碼參照。**在三份頁數只增減一頁的文件中，至少一半的文字移到了其他頁面。\n\nWordCraft 的頁數符合比例同樣高，而且保留了更多原始文字位置。兩組 PDF 都是透過命令列工具產生，因此這項比較無法說明網頁編輯器處理您檔案的效果。\n\n在另一項比較中，ONLYOFFICE 的伺服器版本在這些編輯器中排名第一。投入長期專案前，請先試編一個有插圖的章節。"
+      "h": "017168d074b2",
+      "t": "**分享 PDF 前請檢查頁面參照。** 即使只有一頁的差異，也可能讓一半的文字跑到不同的頁面。\n\nWordCraft 的頁數吻合次數一樣多，而且有更多文字保持在接近原始位置。這些結果僅涵蓋自動匯出的 PDF，無法告訴你網頁編輯器如何處理你的檔案。\n\n在另一項比較中，ONLYOFFICE 的伺服器版本在這些編輯器中排名第一。在投入長期專案之前，先試一個包含插圖的章節。"
     },
     "rev:onlyoffice:story:word-files.img[0].alt": {
       "h": "ca9978ea4c16",
@@ -285,8 +285,8 @@
       "t": "能處理論文或長篇報告嗎？"
     },
     "rev:onlyoffice:story:long-documents.body": {
-      "h": "d5ed1f0af751",
-      "t": "**請試編一個含引文並使用您常用樣式的章節。**全書取代文字和更新後的目錄都正確顯示，不過在一份精簡版 PDF 中，有些文字在頁面內的位置改變了。\n\nONLYOFFICE 列有註腳、方程式、Headings 面板，以及 Zotero 和 Mendeley 外掛。有一位使用者表示，個別文字的樣式不容易調整。\n\n如果您偏好內建書目功能，LibreOffice Writer 有提供。一位使用者曾用它撰寫論文。"
+      "h": "e5a642cf8ae6",
+      "t": "**試一個包含引文和你常用樣式的章節。** 大幅編輯後，請重新整理目錄，並檢查每個項目是否仍指向正確的頁面。\n\nONLYOFFICE 提供頁尾註解、方程式、Headings 面板，以及 Zotero 和 Mendeley 外掛。有一名使用者的個別文字樣式出了問題。\n\n如果你想要內建的書目，LibreOffice Writer 就有。一名使用者曾在其中寫過論文。"
     },
     "rev:onlyoffice:story:long-documents.img[0].alt": {
       "h": "94ccfba226d1",
@@ -691,6 +691,14 @@
     "rev:onlyoffice:slides[3].clip.alt": {
       "h": "732869b4b85c",
       "t": "ONLYOFFICE 試算表編輯器中一份虛構的渡輪時刻表。把剩下的自行車從 6 改為 10，總數會從 23 更新到 27，復原則會還原兩者。"
+    },
+    "rev:onlyoffice:method[8][0]": {
+      "h": "3a4b3f76cbc0",
+      "t": "我們查閱的 12 個月份中，Homebrew 每個月都列出一個新版 Mac 版 Word。"
+    },
+    "rev:onlyoffice:method[9][0]": {
+      "h": "910ce01d0df0",
+      "t": "我們在 2026 年 12 月 23 日親自測試 Word 16.118 的引用、其 AI 寫作面板、文字欄和尋找與取代。2026 年 12 月 24 日，我們在未實際列印的情況下，查看 Word、ONLYOFFICE 10.0.0 和 GenOffice Docs 0.15.259 列印視窗中頁面的選擇方式。在 Chrome 中，WordCraft 把第 2 和第 3 頁列印為 PDF。Agent-Native 的簽署版本在 Preview 中開啟了 WordCraft 的 PDF，但我們尚未檢查從那裡列印選取的頁面。桌面版 Word 沒有 Microsoft 的 Linux 版本，因此「在 Linux 上執行」在 Word 上計為零，不改變其 Features 評級。"
     }
   }
 }

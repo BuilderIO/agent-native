@@ -89,8 +89,8 @@
       "t": "Zed 中打开了排期项目，中间显示 round-robin.ts 代码，右侧显示项目文件"
     },
     "rev:zed:perf": {
-      "h": "32cbd392755e",
-      "t": "**VS Code 在大文件中最先完成了“全部替换”。** Zed 在排序超过一百万行时快了好几秒，在同时编辑方面也领先。Agent-Native 中的 VS Code (OSS) 在这三项测试中都耗时最长。"
+      "h": "9a4eb835f530",
+      "t": "**对于大文件，VS Code 替换全篇文字最快。Zed 排序和一次编辑多处最快。** Agent-Native 里的 VS Code（OSS）在三项任务里都最慢。"
     },
     "rev:zed:method[0][0]": {
       "h": "a92319ca80eb",
@@ -117,8 +117,8 @@
       "t": "可以带过来的内容"
     },
     "rev:zed:compat.table.takeaway": {
-      "h": "2d1f2baff257",
-      "t": "**您的项目文件在 Zed 中仍然可以正常使用。** 编辑后的内容与原文件几乎完全一致；有一个文件末尾多了换行符。"
+      "h": "271cf4dc5b7e",
+      "t": "**你的项目文件在 Zed 里仍可用。** 小幅编辑能干净传回，只有一个文件多了一个结尾换行。"
     },
     "rev:zed:compat.table.col[0]": {
       "h": "6e7d50e84f47",

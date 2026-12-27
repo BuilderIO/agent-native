@@ -101,16 +101,16 @@
       "t": "Contributeurs de VectorCraft"
     },
     "rev:vectorcraft:perf": {
-      "h": "5451df834ad6",
-      "t": "Illustrator et VectorCraft ont ouvert notre carte détaillée en environ 3.5 secondes, soit à peu près une seconde avant SVG-Edit. Sur un logo simple, la différence pourrait être moins visible.\n\n**L’enregistrement d’un SVG a été rapide dans les trois applications.** VectorCraft a terminé en premier, et même la plus lente a mis moins de 2.5 secondes."
+      "h": "d16caa7e82ba",
+      "t": "**Illustrator et VectorCraft ont ouvert une carte détaillée à peu près au même rythme**, avec SVG-Edit derrière d'environ une seconde. Sur un logo simple, vous remarquerez à peine l'écart.\n\n**L'enregistrement en SVG a semblé rapide dans les trois**, avec VectorCraft légèrement devant."
     },
     "rev:vectorcraft:method[0][0]": {
       "h": "4b9fcecc5b6f",
       "t": "Illustrator est la référence pour son propre format : nous ne l’avons donc pas testé séparément. Il obtient la note maximale dans Global."
     },
     "rev:vectorcraft:method[1][0]": {
-      "h": "59db946fb315",
-      "t": "Nous avons essayé Image Trace avec 16 couleurs et Expand sur une image de papillon de 2,000 pixels de large dans VectorCraft 0.25.3 pour le web. Dans un SVG, nous avons déplacé un point avec Direct Selection et la courbe adjacente s’est déplacée avec lui. Dans Separations Preview, nous avons pu afficher uniquement l’encre cyan en nuances de gris. Nous n’avons pas imprimé le dessin. Les informations sur la prise en charge des fichiers .ai viennent de la documentation des créateurs. Nous n’avons pas testé le filet de dégradé ni l’utilisation de plusieurs plans de travail dans un même fichier."
+      "h": "662ae0ae1f37",
+      "t": "Nous avons essayé Image Trace avec 16 couleurs et Expand sur une image de papillon de 2,000 pixels de large dans VectorCraft 0.25.3 pour le web. Dans un SVG, nous avons déplacé un point avec Direct Selection et la courbe adjacente a bougé avec lui. Dans Separations Preview, nous pouvions voir seulement l'encre cyan en nuances de gris. Nous n'avons pas imprimé le dessin. Nos informations sur la prise en charge .ai proviennent de la documentation des éditeurs, et nous avons lu le source du serveur MCP sans l'exécuter. Nous n'avons pas testé le dégradé mesh ni plusieurs planches dans un même fichier."
     },
     "rev:vectorcraft:method[2][0]": {
       "h": "014aaba12576",
@@ -165,12 +165,12 @@
       "t": "**Les calques et les effets dynamiques peuvent changer** lorsque vous enregistrez au format .ai."
     },
     "rev:vectorcraft:compat.table.row[2].c[0]": {
-      "h": "1a2ddaaf5ce7",
-      "t": "11 fichiers sur 20 ont réussi notre test"
+      "h": "ce9f1a9cf898",
+      "t": "11 fichiers sur 20 ont réussi"
     },
     "rev:vectorcraft:compat.table.row[2].c[1]": {
-      "h": "8f6fb113e737",
-      "t": "Vérifiez s’il y a des **carrés roses derrière le texte** et de fines lignes qui traversent les aplats sur les cartes. C’étaient les problèmes les plus fréquents parmi les huit dessins présentant des erreurs. Nous n’avons pas pu évaluer l’un des 20."
+      "h": "c323d4dc3797",
+      "t": "Vérifiez la présence de **boîtes roses derrière le texte** et de fines lignes sur les zones pleines des cartes, les deux problèmes les plus courants."
     },
     "rev:vectorcraft:story:logo.heading": {
       "h": "284ecc5414fa",
@@ -205,8 +205,8 @@
       "t": "La vectorisation d’images est-elle assez bonne pour être utilisée ?"
     },
     "rev:vectorcraft:story:trace-a-photo.body": {
-      "h": "91c02a39009e",
-      "t": "**La vectorisation convient mieux aux créations stylisées qu’à une reproduction fidèle.** L’orange de notre papillon est devenu marron et les détails fins semblaient mouchetés.\n\nExpand permet de recolorer chaque forme, mais c’est long sur une photo chargée. VectorCraft recommande de commencer avec une image d’au plus 1,500 pixels de large."
+      "h": "2bd6de1c8f2e",
+      "t": "**Le tracé fonctionne mieux pour une illustration stylisée que pour une copie fidèle.** Les couleurs peuvent décaler et les détails fins peuvent paraître mouchetés, comme sur ce papillon où l'orange est devenu marron.\n\nExpand permet de recolorer des formes individuelles, mais cela est lent sur une photo chargée. VectorCraft recommande de commencer avec une image de 1,500 pixels de large maximum."
     },
     "rev:vectorcraft:story:trace-a-photo.img[0].alt": {
       "h": "d12dbbf84d84",
@@ -217,8 +217,8 @@
       "t": "Un développeur peut-il automatiser un dessin ?"
     },
     "rev:vectorcraft:qa[0][1]": {
-      "h": "3b65bf9bf555",
-      "t": "**Un assistant IA peut dessiner et examiner des illustrations** grâce au serveur MCP de l’application en ligne de commande distincte de VectorCraft. Nous avons vérifié le code sans lancer le serveur."
+      "h": "a7056cef50f5",
+      "t": "**Un assistant IA peut dessiner et inspecter des illustrations** via le serveur MCP dans l'application en ligne de commande séparée de VectorCraft. Nous n'avons pas exécuté le serveur nous-mêmes."
     },
     "rev:vectorcraft:qa[0][2]": {
       "h": "9554575bfbf8",
@@ -393,8 +393,8 @@
       "t": "**VectorCraft couvre les bases de l’impression sur papier, mais testez les polices et les PDF avant de vous engager sur un projet.** Il prend en charge l’export PDF/X, les styles de texte réutilisables et Separations Preview, qui nous a permis de visualiser l’encre cyan seule sans imprimer."
     },
     "rev:vectorcraft:story:print-and-type.b[1].t[0]": {
-      "h": "92b77b71e483",
-      "t": "Des utilisateurs signalent l’absence de curseurs pour les polices variables, le découpage en lignes distinctes du texte Illustrator mis en forme après collage et des transitions de contour irrégulières dans les PDF exportés. Lors de notre test d’aller-retour SVG, les polices manquantes ont aussi créé des cases roses derrière le texte."
+      "h": "a7c02290009b",
+      "t": "Les utilisateurs signalent des sliders de polices variables manquants, un texte Illustrator stylisé qui se divise en lignes séparées au coller, et des transitions de trait inégales qui passent dans les PDF exportés. Des polices manquantes dans un SVG importé peuvent aussi laisser des boîtes roses derrière le texte."
     },
     "rev:vectorcraft:story:print-and-type.b[2].t[0]": {
       "h": "43f542e7f991",
@@ -405,8 +405,8 @@
       "t": "serveur MCP"
     },
     "rev:vectorcraft:story:print-and-type.b[2].t[2]": {
-      "h": "4e98c30f9400",
-      "t": " pour dessiner et inspecter des illustrations. Nous avons vérifié ce code sans lancer le serveur."
+      "h": "d33fa3bfc242",
+      "t": " pour dessiner et inspecter des illustrations. Nous n'avons pas exécuté le serveur nous-mêmes."
     },
     "rev:vectorcraft:note:export-artwork": {
       "h": "b36c0211a3fc",

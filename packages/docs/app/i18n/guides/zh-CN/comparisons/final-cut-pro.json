@@ -61,8 +61,8 @@
       "t": "**在原位置试用其他镜头。**您可以通过试镜，在时间线上的同一位置比较多个镜头。"
     },
     "alt:final-cut-pro:orig.rev.good[2]": {
-      "h": "2b4ddabe68b0",
-      "t": "**快速导出成片。**一部五分钟的影片导出耗时 43 秒。速度第二快的应用 Kdenlive 耗时 99 秒。"
+      "h": "8fb2a63e74e8",
+      "t": "**很快拿到成片。** 导出耗时不到我们计时的下一快的应用 Kdenlive 的一半。"
     },
     "alt:final-cut-pro:orig.rev.good[3]": {
       "h": "8b26b2d81aaf",
@@ -293,8 +293,8 @@
       "t": "这三款应用中，只有 FilmCraft 列出了**交换 Final Cut Pro XML (FCPXML) 的方式**。它列出的版本比 Apple 提供的导出版本更旧。"
     },
     "alt:final-cut-pro:app:filmcraft.rev.good[0]": {
-      "h": "6e56ea59436b",
-      "t": "**沿着时间轴拖动，画面会随之更新。**在 Mac 应用中，跳到另一个时间点不到十分之一秒。我们没有测量网页版 Get 的安装耗时。"
+      "h": "4b9ff5bd88dc",
+      "t": "**沿时间线拖动，画面跟得上。** 在 Mac 应用里你几乎不用等下一帧画面。我们还没有对 Get 安装的网页版计时。"
     },
     "alt:final-cut-pro:app:filmcraft.rev.good[1]": {
       "h": "93e3a0f72e73",
@@ -305,8 +305,8 @@
       "t": "**请预留时间重做部分剪辑。**FilmCraft 读取 FCPXML 时会跳过标题、独立音频片段、多机位片段和同步片段。"
     },
     "alt:final-cut-pro:app:filmcraft.rev.bad[1]": {
-      "h": "993aa9369e42",
-      "t": "**检查渐进减速效果。**我们设置片段逐渐减速时，FilmCraft 在预览和导出文件中都以正常速度播放。"
+      "h": "774d38ed08ef",
+      "t": "**请核对渐进减速。** FilmCraft 可能以正常速度播放它们，成片里也一样。我们的就是这样，因此发送前请看一遍导出。"
     },
     "alt:final-cut-pro:app:filmcraft.rev.bad[2]": {
       "h": "8a086efa49c8",
@@ -429,8 +429,8 @@
       "t": "**请预留时间处理标题和效果。**文字和大小设置都在“滤镜”中。一位曾使用 Final Cut Pro 的用户觉得缺少现成效果。"
     },
     "alt:final-cut-pro:app:shotcut.rev.bad[1]": {
-      "h": "af5f102efcd5",
-      "t": "**为导出留出时间。**Shotcut 导出我们五分钟的影片用了 186 秒，耗时几乎是 Kdenlive 的两倍。"
+      "h": "deda7b02db3f",
+      "t": "**请为导出留出时间。** Shotcut 的耗时接近 Kdenlive 的两倍，是 Final Cut Pro 的四倍多。"
     },
     "alt:final-cut-pro:app:shotcut.rev.bad[2]": {
       "h": "23c079159660",
@@ -545,8 +545,8 @@
       "t": "我们的测试文件无法打开"
     },
     "alt:final-cut-pro:compat.table.row[0].c[2]": {
-      "h": "ab2ab97abe6d",
-      "t": "Kdenlive 无法打开我们的 FCPXML 测试项目。请从原始素材或成片开始剪辑。"
+      "h": "08cd40d87c1e",
+      "t": "从原始素材或成片开始。"
     },
     "alt:final-cut-pro:compat.table.row[1].c[0]": {
       "h": "8707cb6b5755",
@@ -569,8 +569,8 @@
       "t": "示例文件无法打开"
     },
     "alt:final-cut-pro:compat.table.row[2].c[2]": {
-      "h": "56f60800e8d5",
-      "t": "Shotcut 无法打开我们测试的那个 FCPXML 示例文件。如果要单独调整镜头，请做好重建剪辑的准备。"
+      "h": "0d8ebef01dcc",
+      "t": "要修改单个镜头，请计划重新搭建这条剪辑。"
     },
     "alt:final-cut-pro:cred[0].text": {
       "h": "4af16dbcf78f",
@@ -645,8 +645,8 @@
       "t": "无需重新编码视频即可裁剪录制内容"
     },
     "orig:final-cut-pro:perf.summary": {
-      "h": "de61a5dd8863",
-      "t": "**如果您经常需要等待导出，请选择 Final Cut Pro。**它大约用九秒完成了一段一分钟的影片，而 Kdenlive 用了 14 秒；五分钟影片的差距更大。\n\n在两个软件中，浏览时间线都不会拖慢您。Kdenlive 在这方面稍快一些，两者打开一个十分钟项目都用了约五秒。"
+      "h": "67a439fd5512",
+      "t": "**如果你经常等导出，就选 Final Cut Pro。** 就连一分钟的影片，Kdenlive 也让我们等得更久；五分钟的影片差距更大。\n\n在时间线上移动，两款都不会拖你后腿。Kdenlive 在这一点上稍快一点，两款打开一个十分钟项目都大约需要五秒。"
     },
     "orig:final-cut-pro:perf.scope": {
       "h": "ec32621fadc7",
@@ -657,8 +657,8 @@
       "t": "我们于 2026 年 12 月 25 日测试了 Final Cut Pro 13.0.1，并于 12 月 26 日测试了 Kdenlive 26.12.0。两者使用同一型号的 MacBook Pro（M5 Pro，18 核，48 GB 内存，macOS 27.2）。Final Cut Pro 测试五轮，Kdenlive 测试三轮，取中间值。每个软件每项任务得 0.1 分，不扣分；每次跳转得 0.1 分；只有至少一个软件耗时达到一秒的任务才计入。打开项目的计时从发出第一个命令开始，到屏幕上完成的十分钟剪辑不再变化为止，测试时软件已在运行。测试跳转时，我们在两个软件中都点击时间线上的相同八个位置，并将八次等待时间相加，每次都计时到最终画面显示为止。导出测试使用单独的一段一分钟剪辑，分辨率为 1080p，帧率为每秒 25 帧，格式为 H.264。计时到输出文件最后一次发生变化为止。剪辑使用 4K 片段、标题和音乐。"
     },
     "orig:final-cut-pro:perf.limits": {
-      "h": "54331e3e62fd",
-      "t": "两个软件在不同日期运行。Kdenlive 使用了市电。我们没有记录 Final Cut Pro 的供电方式。Final Cut Pro 打开项目的用时波动最大，从 4.5 秒到 6.8 秒不等。跳转时，Final Cut Pro 的画面更大，为 597 × 336 点；Kdenlive 为 420 × 236 点。Final Cut Pro 使用更快的单遍 H.264 设置导出，由软件自动确定数据速率。Kdenlive 使用 Apple 硬件编码器导出，平均码率为 20 Mb/s。我们检查了每个导出文件，但没有比较画质。"
+      "h": "fd8f2ec1210d",
+      "t": "两款应用在不同日子运行。我们的 CapCut 对比在另一款 Mac 机型上对 Kdenlive 计时。Kdenlive 用市电运行。Final Cut Pro 的电源来源我们没有记录。Final Cut Pro 打开项目的时间波动最大，从4.5秒到6.8秒不等。跳转时 Final Cut Pro 的画面更大，为597乘336点，对比 Kdenlive 的420乘236点。Final Cut Pro 用它更快的单通道 H.264 设置导出，由其自行选择数据速率。Kdenlive 用 Apple 的硬件编码器以平均20 Mb/s 导出。我们检查了每个导出文件，但没有比较画质。"
     },
     "orig:final-cut-pro:perf.evidence": {
       "h": "807d499e54d6",
@@ -849,20 +849,16 @@
       "t": "Linux 应用商店，2026年5月"
     },
     "cmp:final-cut-pro:trial.summary": {
-      "h": "de61a5dd8863",
-      "t": "**如果你经常要等导出完成，选择 Final Cut Pro。**它导出一段一分钟的影片大约用了九秒，而 Kdenlive 用了 14 秒；导出五分钟影片时，差距更大。\n\n在时间线上移动时，两款应用都不会让你久等。Kdenlive 在这方面稍快一些，而且两款应用打开一个十分钟的项目都用了大约五秒。"
+      "h": "67a439fd5512",
+      "t": "**如果你经常等导出，就选 Final Cut Pro。** 就连一分钟的影片，Kdenlive 也让我们等得更久；五分钟的影片差距更大。\n\n在时间线上移动，两款都不会拖你后腿。Kdenlive 在这一点上稍快一点，两款打开一个十分钟项目都大约需要五秒。"
     },
     "cmp:final-cut-pro:trial.method": {
-      "h": "314b27d0d9c4",
-      "t": "我们于 2026 年 12 月 25 日测试了 Final Cut Pro 13.0.1，于 12 月 26 日测试了 Kdenlive 26.12.0，两次使用的是同一型号的 MacBook Pro（M5 Pro，18 核，48 GB 内存，macOS 27.2）。Final Cut Pro 测试了五轮，Kdenlive 测试了三轮，采用中间值。每项任务的耗时允许有十分之一秒的误差，不扣分；时间线跳转的每次跳转也允许十分之一秒的误差。只有至少一款应用耗时达到一秒的任务才计入。打开项目的计时从发出第一条命令开始，到完整的十分钟剪辑在屏幕上停止变化为止，计时前应用已启动。测试跳转时，我们在两款应用的时间线上点击相同的八个位置，并将八次等待时间相加，每次等到最终画面显示为止。导出测试使用单独的一分钟剪辑，设置为 1080p、每秒 25 帧、H.264。文件停止变化时计时结束。剪辑使用 4K 片段、标题和音乐。两款应用在不同日期运行。Kdenlive 使用电源适配器供电。我们没有记录 Final Cut Pro 的供电方式。Final Cut Pro 打开项目的耗时波动最大，从 4.5 秒到 6.8 秒不等。跳转时，Final Cut Pro 显示的画面更大，为 597 × 336 点；Kdenlive 为 420 × 236 点。Final Cut Pro 使用了速度更快的单次编码 H.264 设置导出，由应用自行选择数据速率。Kdenlive 使用 Apple 硬件编码器导出，平均码率为 20 Mb/s。我们检查了每个导出文件，但没有比较画质。"
-    },
-    "cmp:final-cut-pro:trial.gn[Final Cut Pro]": {
-      "h": "fbeeae206ee1",
-      "t": "我们在不同日期、使用同一型号的 MacBook Pro 测试了 Final Cut Pro 和 Kdenlive。"
+      "h": "cb8cc3d23b7e",
+      "t": "我们于2026年12月25日对 Final Cut Pro 13.0.1 计时，于12月26日对 Kdenlive 26.12.0 计时，两者都在同一款 MacBook Pro 机型上（M5 Pro，18核，48 GB 内存，macOS 27.2）。Final Cut Pro 做了五轮，Kdenlive 做了三轮，取中间耗时。每款应用每项任务有0.1秒不扣分，跳转每跳0.1秒不扣分，且至少有一款应用需要一秒或更久时，该任务才计分。打开从第一条命令开始，直到已运行的应用里那个成片的十分钟剪辑停止在屏幕上变化为止。跳转时，我们在两款应用的时间线上点击了同样的八个位置，把八次等待加总，每次都等到最终画面出现时为止。导出是一个单独的一分钟剪辑，分辨率1080p，每秒25帧，H.264 编码。导出在成片文件最后一次变化时结束。这些剪辑用到4K片段、一个标题和音乐。两款应用在不同日子运行。我们的 CapCut 对比在另一款 Mac 机型上对 Kdenlive 计时。Kdenlive 用市电运行。Final Cut Pro 的电源来源我们没有记录。Final Cut Pro 打开项目的时间波动最大，从4.5秒到6.8秒不等。跳转时 Final Cut Pro 的画面更大，为597乘336点，对比 Kdenlive 的420乘236点。Final Cut Pro 用它更快的单通道 H.264 设置导出，由其自行选择数据速率。Kdenlive 用 Apple 的硬件编码器以平均20 Mb/s 导出。我们检查了每个导出文件，但没有比较画质。"
     },
     "cmp:final-cut-pro:trial.gn[Kdenlive]": {
-      "h": "f77f061402a5",
-      "t": "这封评级字母来自我们对 Final Cut Pro 的测试。我们与 CapCut 的比较在另一款 Mac 上测试了其他任务，因此 Kdenlive 在那里的评级字母不同。"
+      "h": "919830a6dd40",
+      "t": "这个评级比较的是 Kdenlive 与 Final Cut Pro。它低于我们在 CapCut 对比中的评级，那里覆盖的是不同的任务。"
     },
     "cmp:final-cut-pro:add[0].metric": {
       "h": "ae8e2f2db3fc",

@@ -93,8 +93,8 @@
       "t": "Squoosh에서 가상의 harbor-photo.png 이미지를 연 화면입니다. Resize를 켜고 Width를 640에서 320으로 바꾸면 Height가 240으로 조정되고 출력 파일 크기가 3.83 kB에서 1.91 kB로 줄어듭니다. 그런 다음 Resize를 끄면 처음 상태로 돌아갑니다."
     },
     "rev:squoosh:perf": {
-      "h": "c6c99b37130e",
-      "t": "**용량이 큰 WebP는 MAZANOKE가 먼저 작업을 마쳤습니다.** PNG의 경우 Squoosh의 Browser PNG는 약 2초가 걸렸고, MAZANOKE는 1분 45초가 걸렸습니다.\n\nSquoosh는 모든 픽셀을 유지하지만 MAZANOKE는 색상을 줄여 파일 크기를 3분의 1로 저장합니다. 저희가 사용했을 때처럼 OxiPNG가 멈추면 Browser PNG를 사용해 보세요.\n\n느린 PNG 내보내기 때문에 MAZANOKE의 등급이 낮아졌습니다. TinyPNG 온라인 서비스의 작업 시간은 측정하지 않았습니다."
+      "h": "204652e09133",
+      "t": "**MAZANOKE는 WebP에서 더 빠르고, Squoosh의 Browser PNG는 큰 PNG에서 훨씬 더 빠릅니다.** Squoosh는 모든 픽셀을 유지하지만, MAZANOKE는 색상을 줄여 크기가 3분의 1인 파일을 저장합니다.\n\nOxiPNG가 큰 이미지에서 멈추면 Browser PNG를 시도하세요(저희는 멈췄습니다). 느린 PNG 내보내기가 MAZANOKE 등급을 끌어내렸고, TinyPNG는 자체 서버에서 실행되므로 시간을 재지 않았습니다."
     },
     "rev:squoosh:method[0][0]": {
       "h": "40542c7c911c",

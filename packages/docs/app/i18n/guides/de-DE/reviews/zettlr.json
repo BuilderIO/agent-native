@@ -69,8 +69,8 @@
       "t": "**Aus einzelnen Kapiteln wird ein Dokument.** Ordnen Sie sie in einem Projekt, legen Sie die Reihenfolge fest und speichern Sie alles als eine Datei."
     },
     "rev:zettlr:v.good[2]": {
-      "h": "9f9c087c3f99",
-      "t": "**Unsere Änderungen an Überschriften ließen den übrigen Text unverändert.** Unter Linux blieben in den gespeicherten Dateien alle Wörter erhalten, auch wenn sie auf dem Bildschirm anders aussahen."
+      "h": "0820c2a56fd7",
+      "t": "**Unsere Überschriftenbearbeitungen ließen den restlichen Text in Ruhe.** Gespeicherte Dateien behielten jedes Wort, selbst wenn sie auf dem Bildschirm anders aussahen (getestet unter Linux)."
     },
     "rev:zettlr:v.bad[0]": {
       "h": "feda4e11a620",
@@ -249,8 +249,8 @@
       "t": "Kann Zettlr Kapitel zu einem Dokument zusammenfügen?"
     },
     "rev:zettlr:story:chapters-in-zettlr.body": {
-      "h": "a98f9e1b7bbd",
-      "t": "**Aus Kapiteln in einzelnen Dateien wird ein Buch.** Wählen Sie die Dateien und ihre Reihenfolge in einem Projekt aus.\n\nSie können Notizen und frühere Entwürfe auslassen, auch wenn sie sich im selben Ordner befinden. Wenn Sie ein Kapitel umbenennen oder eines hinzufügen, müssen Sie die Liste selbst aktualisieren.\n\nWir haben das Exportfenster auf einem Mac angesehen, aber kein fertiges Buch exportiert. Typora-Nutzer haben nach einer Möglichkeit gefragt, Dateien zusammenzuführen. Die Anfrage ist noch offen."
+      "h": "5afecb1bb77f",
+      "t": "**Kapitel in separaten Dateien werden zu einem Buch.** Wählen Sie die Dateien und ihre Reihenfolge in einem Projekt.\n\nSie können Notizen und frühere Entwürfe auslassen, selbst wenn sie im selben Ordner sind. Wenn Sie ein Kapitel umbenennen oder hinzufügen, aktualisieren Sie die Liste selbst.\n\nWir haben daraus noch kein fertiges Buch exportiert, probieren Sie also ein Kapitel im Exportfenster, bevor Sie sich darauf verlassen. Typora-Nutzer haben um eine Möglichkeit gebeten, Dateien zu kombinieren, und die Anfrage ist weiterhin offen."
     },
     "rev:zettlr:story:chapters-in-zettlr.img[0].alt": {
       "h": "6b5b7b1870dd",
@@ -265,8 +265,8 @@
       "t": "Was sollte ich einrichten, bevor ich mit einem langen Entwurf beginne?"
     },
     "rev:zettlr:story:learning-zettlr.body": {
-      "h": "f5838b2125a9",
-      "t": "**Aktivieren Sie zuerst das automatische Speichern.** Es ist standardmäßig ausgeschaltet. Unter Linux ging uns zweimal ein neuer Satz verloren, als wir das Beenden von Zettlr erzwangen.\n\nWährend unseres Linux-Tests stürzte die App nie von selbst ab. Eine Person mit einem Mac berichtete von neun Abstürzen in den Versionen 4.7 und 4.8, einige davon innerhalb von 15 Minuten nach dem Öffnen der App.\n\nDie letzten beiden Abstürze im Oktober 2026 traten beim Schreiben in einem Kapitel mit etwa 300 Bildern auf. Der Bericht ist noch offen.\n\n**Probieren Sie ein Kapitel in dem Format aus, in dem Sie es einreichen werden.** Für eine Webseite, ein Word-Dokument oder ein einfaches PDF ist keine zusätzliche Software nötig.\n\nFür ein PDF im Layout einer gedruckten wissenschaftlichen Arbeit benötigen Sie in der Regel ein kostenloses Programm namens LaTeX."
+      "h": "311a1c02edcc",
+      "t": "**Aktivieren Sie zuerst die automatische Speicherung.** Sie ist standardmäßig ausgeschaltet, und zweimal verloren wir unter Linux einen neuen Satz, als wir Zettlr zum Beenden zwangen.\n\nVon selbst ist die App bei unserer Nutzung nicht abgestürzt. Ein Mac-Nutzer meldete neun Abstürze in den Versionen 4.7 und 4.8, einige innerhalb von 15 Minuten nach dem Öffnen der App.\n\nDie letzten beiden, im Oktober 2026, traten während der Arbeit an einem Kapitel mit etwa 300 Bildern auf. Diese Meldung ist noch offen.\n\n**Probieren Sie ein Kapitel in dem Format aus, in dem Sie einreichen werden.** Eine Webseite, ein Word-Dokument oder ein einfaches PDF braucht keine zusätzliche Software.\n\nFür ein PDF, das wie ein gedrucktes Papier gestaltet ist, brauchen Sie in der Regel ein kostenloses Programm namens LaTeX."
     },
     "rev:zettlr:story:learning-zettlr.img[0].alt": {
       "h": "73aebc2b5b4d",

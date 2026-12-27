@@ -25,8 +25,8 @@
       "t": "**두 창을 나란히 두면 두 폴더를 모두 보면서** 파일을 정리할 수 있습니다. 탭을 사용하면 다른 폴더도 열어 둘 수 있습니다."
     },
     "rev:rustyfiles:result": {
-      "h": "c5ee8dac97b5",
-      "t": "Finder의 색상 태그가 RustyFiles 사이드바에 표시됐습니다."
+      "h": "e15e38baa860",
+      "t": "Finder의 컬러 태그가 RustyFiles에도 표시됩니다."
     },
     "rev:rustyfiles:snag": {
       "h": "40b76d40ebbb",
@@ -129,8 +129,8 @@
       "t": "RustyFiles에서 저장 공간을 가장 많이 차지하는 항목을 확인하는 모습"
     },
     "rev:rustyfiles:perf": {
-      "h": "a4a82cac0ab3",
-      "t": "일반 파일이 든 큰 폴더를 자주 ZIP으로 압축한다면 RustyFiles가 확실한 선택입니다. Finder와 muCommander가 20초 넘게 걸린 작업을 약 3초 만에 끝냈습니다. **ZIP에서 연결된 파일이나 프로그램이 제대로 작동해야 한다면 다른 도구를 사용하세요.** 압축 해제는 Finder가 가장 빠르고, 복사는 RustyFiles보다 몇 초 정도만 더 걸립니다. 폴더 복사에는 muCommander가 약 24초 걸렸고 Finder는 13초 걸렸습니다. 압축 해제에는 약 두 배의 시간이 걸렸습니다. 파일 86,602개가 든 폴더로 시험했으므로 이런 차이는 파일이 많은 경우에 체감할 수 있습니다."
+      "h": "bc52b0469833",
+      "t": "**큰 폴더를 ZIP으로 묶는 작업에서는 RustyFiles가 앞서고, 압축을 푸는 작업에서는 Finder가 가장 빠릅니다.** ZIP에 연결 파일이나 프로그램이 작동하는 상태로 유지되어야 한다면 다른 도구를 사용하세요. muCommander는 복사하고 푸는 데 더 느립니다. 이 시간은 폴더 하나가 매우 클 때 기준이므로 작은 폴더에서는 차이가 덜 느껴질 것입니다."
     },
     "rev:rustyfiles:method[0][0]": {
       "h": "539c116f48a2",
@@ -237,8 +237,8 @@
       "t": "연결된 파일 누락"
     },
     "rev:rustyfiles:compat.table.row[1].c[1]": {
-      "h": "5f67b03c18ce",
-      "t": "RustyFiles는 연결된 파일을 경고 없이 누락했고, 같은 ZIP에 든 프로그램은 압축을 푼 뒤 실행되지 않았습니다.\n\nAgent-Native에서 설치하는 버전에도 링크를 건너뛰는 동일한 코드가 있습니다."
+      "h": "b9177fb0f2b4",
+      "t": "RustyFiles는 경고 없이 연결 파일을 빠뜨렸고, 같은 ZIP 안의 프로그램은 압축을 푼 뒤 실행되지 않았습니다.\n\nAgent-Native가 설치하는 버전도 마찬가지입니다."
     },
     "rev:rustyfiles:compat.table.row[2].c[0]": {
       "h": "5c62db0012fb",
@@ -289,8 +289,8 @@
       "t": "**네, 큰 다운로드 파일을 풀기 전에 확인할 수 있습니다.** ZIP을 두 번 클릭해 폴더처럼 내용을 살펴보세요. 파일 하나만 따로 복사할 수도 있습니다."
     },
     "rev:rustyfiles:story:can-i-look-inside-a-zip-without-unpacking-it.b[2].t[0]": {
-      "h": "cdccebc9f35a",
-      "t": "**앱이나 코드 프로젝트를 압축할 때는 다른 도구를 사용하세요.** RustyFiles로 만든 ZIP에서 연결된 파일이 경고 없이 빠졌습니다. 압축 파일에 든 프로그램은 압축을 푼 뒤 실행되지 않았습니다."
+      "h": "ff6bf156581a",
+      "t": "**앱이나 코드 프로젝트를 묶을 때는 다른 도구를 사용하세요.** RustyFiles로 만든 ZIP은 경고 없이 연결 파일을 빠뜨릴 수 있습니다. 아카이브 안의 프로그램은 압축을 푼 뒤 실행되지 않았습니다."
     },
     "rev:rustyfiles:story:can-i-look-inside-a-zip-without-unpacking-it.b[3].t[0]": {
       "h": "04ed03f7103f",

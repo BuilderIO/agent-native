@@ -57,8 +57,8 @@
       "t": "**표를 편집하기 전에 열 개수를 확인하세요.** 머리글보다 셀이 많은 행에서 셀을 편집하고 저장하자 텍스트가 사라졌지만, 아래 문단을 편집했을 때는 남는 텍스트가 그대로 유지됐습니다."
     },
     "alt:typora:orig.rev.bad[3]": {
-      "h": "364c366b0375",
-      "t": "**모두 바꾸기가 일부 일치를 놓칠 수 있어요.** 일치 5,149개 문서에서 Typora 모두 바꾸기는 두 번째 실행 전까지 118개를 그대로 뒀어요. Zettlr은 한 번에 모두 바꿨어요."
+      "h": "59f0584b7e06",
+      "t": "**모두 바꾸기는 일부 일치 항목을 놓칠 수 있습니다.** Typora의 모두 바꾸기는 두 번째로 실행하기 전까지 118개를 그대로 두었습니다. Zettlr은 한 번에 모두 바꿨습니다."
     },
     "alt:typora:orig.rev.q[0].text": {
       "h": "b601af63e4af",
@@ -149,8 +149,8 @@
       "t": "**Word 파일을 만들려면 별도 설정이 필요합니다.** MarkText에서는 Pandoc이라는 무료 도구를 따로 설치하고 설정에서 해당 메뉴를 켜야 합니다."
     },
     "alt:typora:app:marktext.rev.bad[3]": {
-      "h": "777859f20a15",
-      "t": "**Mac이 처음에 MarkText를 차단할 수 있어요.** Mac 명령줄 검사가 MarkText 다운로드를 거부해 Linux에서 테스트했어요."
+      "h": "ba8bf97b8b00",
+      "t": "**Mac이 처음에 MarkText를 차단할 수 있습니다.** Mac 다운로드에 서명이 없으므로 허용하기 전까지 macOS가 열기를 거부할 수 있습니다."
     },
     "alt:typora:app:marktext.rev.q[0].text": {
       "h": "857efd17d06e",
@@ -353,8 +353,8 @@
       "t": "여분 셀 위험"
     },
     "alt:typora:compat.table.row[0].c[2]": {
-      "h": "37ac381aebae",
-      "t": "File을 선택한 다음 Open Folder를 선택하세요. Typora의 테마는 함께 가져오지 않습니다. Linux에서는 서식 보기에서 표의 추가 셀이 숨겨졌고, **저장할 때 해당 셀이 사라졌습니다. 소스 보기에서는 그대로 유지됐습니다**."
+      "h": "719030191f14",
+      "t": "파일, 폴더 열기를 선택하세요. Typora 테마는 따라오지 않습니다. 서식 보기에서는 추가 표 셀이 숨겨졌고 **저장할 때 지워졌지만, 소스 보기에서는 그대로 유지됐습니다**."
     },
     "alt:typora:compat.table.row[1].c[0]": {
       "h": "73891669dc3d",
@@ -397,8 +397,8 @@
       "t": "오픈 소스 여부가 중요하지 않다면 연결된 노트에 적합합니다"
     },
     "orig:typora:perf.summary": {
-      "h": "cec9c8690a37",
-      "t": "Mac에서는 **Zettlr이 책 거의 전체를 자르고 PDF로 저장하는 데 더 빨랐고, Typora가 웹 페이지로 저장하는 데 더 빨랐습니다.** 자르는 작업은 Typora 약 1.86초, Zettlr 0.24초였습니다. PDF는 Typora 약 6.2초, Zettlr 3.7초, 웹 페이지(HTML)는 Typora 약 1.9초, Zettlr 2.8초였습니다. 두 앱 모두 두 내보내기에서 책의 모든 글자를 유지했습니다."
+      "h": "7d098ddfad5e",
+      "t": "Mac에서는 **Zettlr이 책 거의 전체를 잘라 내고 PDF로 저장하는 속도가 더 빨랐고, Typora는 웹 페이지로 저장하는 속도가 더 빨랐습니다.** 자르기에는 Typora가 약 1.86초, Zettlr이 0.24초가 걸렸습니다. PDF는 Typora가 약 6.2초, Zettlr이 3.7초, 웹 페이지(HTML)는 Typora가 약 1.9초, Zettlr이 2.8초가 걸렸습니다."
     },
     "orig:typora:perf.scope": {
       "h": "741bb8d2cbe8",
@@ -645,8 +645,8 @@
       "t": "테스트하지 않음"
     },
     "cmp:typora:trial.summary": {
-      "h": "cec9c8690a37",
-      "t": "Mac에서는 **Zettlr이 책 거의 전체를 자르고 PDF로 저장하는 데 더 빨랐고, Typora가 웹 페이지로 저장하는 데 더 빨랐습니다.** 자르는 작업은 Typora 약 1.86초, Zettlr 0.24초였습니다. PDF는 Typora 약 6.2초, Zettlr 3.7초, 웹 페이지(HTML)는 Typora 약 1.9초, Zettlr 2.8초였습니다. 두 앱 모두 두 내보내기에서 책의 모든 글자를 유지했습니다."
+      "h": "7d098ddfad5e",
+      "t": "Mac에서는 **Zettlr이 책 거의 전체를 잘라 내고 PDF로 저장하는 속도가 더 빨랐고, Typora는 웹 페이지로 저장하는 속도가 더 빨랐습니다.** 자르기에는 Typora가 약 1.86초, Zettlr이 0.24초가 걸렸습니다. PDF는 Typora가 약 6.2초, Zettlr이 3.7초, 웹 페이지(HTML)는 Typora가 약 1.9초, Zettlr이 2.8초가 걸렸습니다."
     },
     "cmp:typora:trial.method": {
       "h": "15c2a61813ae",
@@ -657,12 +657,12 @@
       "t": "Mac에서 Typora와 Zettlr"
     },
     "cmp:typora:trial.gn[Typora]": {
-      "h": "db212d36fb42",
-      "t": "Mac에서 Typora와 Zettlr를 각 여섯 라운드씩 비교해 시간을 측정했습니다. 이 Mac에서의 시간은 최대 5.1%까지 변동했습니다. 두 앱의 시간이 그만큼 반대 방향으로 변동했다면 Typora는 C 등급을 받을 수 있었을 것입니다."
+      "h": "1af320193972",
+      "t": "아슬아슬한 경우입니다. 더 안정적인 실행에서는 Typora가 C를 받을 수 있습니다. Mac에서 Zettlr과 비교해 여섯 라운드씩 측정했습니다."
     },
     "cmp:typora:trial.gn[Zettlr]": {
-      "h": "8d41433fa5ed",
-      "t": "근소한 차이입니다: 이 Mac에서의 시간은 최대 5.1%까지 변동했고, 그 정도의 변동만으로도 Zettlr이 B 등급이 될 수 있었습니다. Mac에서 Typora와 비교해 각 여섯 라운드씩 시간을 측정했습니다."
+      "h": "a6d9ae4a36b7",
+      "t": "아슬아슬한 경우입니다. 더 안정적인 실행에서는 Zettlr이 B를 받을 수 있습니다. Mac에서 Typora와 비교해 여섯 라운드씩 측정했습니다."
     },
     "cmp:typora:speed[stackedit:StackEdit]": {
       "h": "1919390e6960",

@@ -493,8 +493,8 @@
       "t": "**Elle ne remplacera peut-être pas l’application Gmail sur votre téléphone.** Nous n’avons pas confirmé l’existence d’une application pour téléphone, du courrier hors connexion ou d’une liste regroupant plusieurs comptes."
     },
     "cmp:gmail:speed[Thunderbird]": {
-      "h": "f6add060af12",
-      "t": "Thunderbird a obtenu sa note de vitesse dans notre test avec MailCraft. Gmail ne faisait pas partie de ce test. Nous avons mesuré MailCraft et Thunderbird sous Linux, uniquement l'un contre l'autre, avec 100,000 messages fictifs dans un dossier local. Nous avons mesuré l'application bureau de MailCraft, et non la version web que Get installe. La recherche de Thunderbird était son filtre rapide. En comptant uniquement jusqu'à l'apparition des premiers résultats, Thunderbird aurait toujours un D."
+      "h": "e9a55cb8c91f",
+      "t": "Thunderbird a obtenu sa note de vitesse lors de notre test avec MailCraft. Gmail n'en faisait pas partie. Chronométré sous Linux dans un dossier local de 100,000 messages fictifs ; Outlook n'a pas été chronométré. L'application bureau de MailCraft a été chronométrée, pas l'édition navigateur ni Mac. La recherche de Thunderbird était son Quick Filter. Thunderbird obtiendrait toujours un D compté jusqu'aux premiers résultats."
     },
     "alt:gmail:app:thunderbird.rev.clip.alt": {
       "h": "95b97ee8b730",

@@ -101,12 +101,12 @@
       "t": "XLOOKUP findet den $95-Preis eines Monitorarms in GridCraft für Mac."
     },
     "rev:gridcraft:perf": {
-      "h": "3b7812ace01b",
-      "t": "**GridCraft sortierte eine große Arbeitsmappe in weniger als drei Sekunden, Excel brauchte fast zehn.** Bei Änderungen an einem Satz, beim Filtern einer Liste, beim Aktualisieren einer PivotTable oder beim Speichern der Datei ließ Excel uns weniger warten."
+      "h": "f64aeca9bfe2",
+      "t": "**GridCraft war bei großen Sortierungen schneller.** Excel war schneller beim Neu berechnen nach einer Zinsänderung, beim Filtern der Liste, beim Aktualisieren einer PivotTable und beim Speichern der Arbeitsmappe."
     },
     "rev:gridcraft:method[0][0]": {
-      "h": "576c42297c54",
-      "t": "Wir bearbeiteten und speicherten 20 Arbeitsmappen im Web-Editor von GridCraft. Alle 20 behielten unsere Bearbeitung, 11 sahen in Excel richtig aus und sechs sahen in beiden Apps richtig aus. In einer separaten Prüfung auf einem Mac gruppierten wir 180 Verkäufe von Hand nach Monat. Die PivotTable entsprach der Summe von $147,567 von Excel. Beim erneuten Öffnen in Excel behielt sie die Zahlen, verlor aber die Dollarzeichen."
+      "h": "3731d9f9c021",
+      "t": "Wir bearbeiteten und speicherten 20 Arbeitsmappen im Web-Editor von GridCraft. Alle 20 behielten unsere Änderung, 11 sahen in Excel wieder richtig aus und sechs sahen in beiden Apps richtig aus. In einer separaten Prüfung auf einem Mac gruppierten wir 180 Verkäufe manuell nach Monat, nachdem GridCraft die Daten zuerst als Beträge hinzugefügt hatte. Die PivotTable stimmte mit Excels Summe von $147,567 überein. Beim erneuten Öffnen in Excel behielt sie die Zahlen, verlor aber die Dollarzeichen."
     },
     "rev:gridcraft:method[1][0]": {
       "h": "e88c776dff37",
@@ -173,16 +173,16 @@
       "t": "6 von 20 unverändert"
     },
     "rev:gridcraft:compat.table.row[0].c[1]": {
-      "h": "9eaca521e9fd",
-      "t": "Alle 20 Arbeitsmappen behielten unsere Bearbeitung. Elf sahen in Excel richtig aus, aber **nur sechs sahen in beiden Apps richtig aus**."
+      "h": "4e3706b5f00a",
+      "t": "**Eine Änderung kann überleben, selbst wenn sich das Layout ändert.** Alle 20 behielten die Änderung, aber nur 11 sahen in Excel richtig aus und sechs in beiden Apps."
     },
     "rev:gridcraft:compat.table.row[1].c[0]": {
       "h": "d2975b6a34a9",
       "t": "Hängt vom Dateiformat ab"
     },
     "rev:gridcraft:compat.table.row[1].c[1]": {
-      "h": "42ad092ad188",
-      "t": "Das Speichern unseres Rechners als .xlsx **entfernte seine Makros**. Behalten Sie die ursprüngliche .xlsm-Datei, selbst wenn Sie nur eine Zelle ändern."
+      "h": "22bb658a1958",
+      "t": "**Bewahren Sie die ursprüngliche .xlsm-Datei auf.** Das Speichern als .xlsx kann ihre Makros entfernen, selbst wenn Sie nur eine Zelle ändern."
     },
     "rev:gridcraft:compat.table.row[2].c[0]": {
       "h": "578e75647774",
@@ -269,16 +269,16 @@
       "t": " an."
     },
     "rev:gridcraft:story:macros.b[1].t[0]": {
-      "h": "e65810c61d82",
-      "t": "Beim Speichern unseres Rechners entstand hier eine "
+      "h": "22a3e6435026",
+      "t": "Bewahren Sie die ursprüngliche .xlsm-Datei auf. Wenn Sie unseren Rechner als "
     },
     "rev:gridcraft:story:macros.b[1].t[1]": {
       "h": "5103585525ce",
       "t": ".xlsx-Kopie"
     },
     "rev:gridcraft:story:macros.b[1].t[2]": {
-      "h": "14cc392c2309",
-      "t": " ohne Makros. Behalten Sie die ursprüngliche .xlsm-Datei."
+      "h": "e140c191f6e6",
+      "t": " speichern, werden seine Makros entfernt."
     },
     "rev:gridcraft:story:macros.b[2].t[0]": {
       "h": "204ecb577b2a",
@@ -289,12 +289,12 @@
       "t": "Kann GridCraft PivotTables erstellen?"
     },
     "rev:gridcraft:story:pivottables.b[0].t[0]": {
-      "h": "34e5bf809a73",
-      "t": "**Ja, aber Sie müssen Datumsangaben möglicherweise von Hand gruppieren.** Unsere monatlichen Verkaufssummen entsprachen denen von Excel, sobald wir das taten."
+      "h": "62e36c6c0280",
+      "t": "**Ja, aber prüfen Sie, wie GridCraft Daten gruppiert.** Es kann sie als Beträge addieren, statt Verkäufe nach Monat zu gruppieren."
     },
     "rev:gridcraft:story:pivottables.b[1].t[0]": {
-      "h": "aef5c858f6b4",
-      "t": "Excel gruppierte die Verkäufe automatisch nach Monaten. GridCraft fügte die Datumsangaben zunächst so hinzu, als wären es Beträge."
+      "h": "6275b74c7a81",
+      "t": "Excel gruppierte die Daten automatisch. Das Gruppieren nach Monat in GridCraft ergab auf dem Mac dieselben Summen."
     },
     "rev:gridcraft:story:pivottables.b[2].img[0].alt": {
       "h": "76788e3c708f",
@@ -341,8 +341,8 @@
       "t": " auf. Sie können einer PivotTable keine Datenschnitte oder berechneten Elemente hinzufügen und sie nicht nach Werten filtern."
     },
     "rev:gridcraft:story:pivottables.b[6].t[0]": {
-      "h": "79990ee170ae",
-      "t": "**Prüfen Sie die Summen und die Formatierung in Excel zurück.** Die Summen stimmten, aber die Dollarzeichen waren verschwunden."
+      "h": "9c6a487b89a1",
+      "t": "**Prüfen Sie die Währungsformatierung zurück in Excel.** Unsere PivotTable behielt die Summen, verlor aber die Dollarzeichen."
     },
     "rev:gridcraft:story:pivottables.b[7].t[0]": {
       "h": "c5388903b2b6",
@@ -405,24 +405,24 @@
       "t": "."
     },
     "rev:gridcraft:story:big-files.b[1].t[0]": {
-      "h": "9f227da0a974",
-      "t": "Allein an der Dateigröße lässt sich nicht erkennen, was sich öffnen lässt. Eine Person öffnete ein Tabellenblatt mit "
+      "h": "1f4469c1dbf9",
+      "t": "**Ein großes Blatt kann verhindern, dass sich die ganze Arbeitsmappe öffnet.** Eine Person öffnete ein Blatt mit "
     },
     "rev:gridcraft:story:big-files.b[1].t[1]": {
       "h": "be7fa91a1e40",
       "t": "8.4 Millionen ausgefüllten Zellen"
     },
     "rev:gridcraft:story:big-files.b[1].t[2]": {
-      "h": "3333acb86904",
-      "t": ", während eine 74 MB große Arbeitsmappe an die "
+      "h": "0d1319a64baa",
+      "t": ", aber eine andere Arbeitsmappe erreichte die "
     },
     "rev:gridcraft:story:big-files.b[1].t[3]": {
       "h": "40caef2f118c",
       "t": "Größenbeschränkung"
     },
     "rev:gridcraft:story:big-files.b[1].t[4]": {
-      "h": "7d77f961fea8",
-      "t": " stieß, weil sich ein Tabellenblatt auf mehr als 512 MB vergrößerte."
+      "h": "a115bace35d5",
+      "t": ", als ein einzelnes Blatt über 512 MB hinauswuchs."
     },
     "rev:gridcraft:qa[0][0]": {
       "h": "ec4a5d53748f",

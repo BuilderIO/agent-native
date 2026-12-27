@@ -93,8 +93,8 @@
       "t": "Aplicación de escritorio de OpenCode, con las pruebas superadas y un resumen a la izquierda, y dos archivos modificados a la derecha"
     },
     "rev:opencode:perf": {
-      "h": "a5f5664685fb",
-      "t": "**OpenCode pareció más lento al leer y editar muchos archivos: tardó unos nueve segundos más que Claude Code o Codex CLI, mientras que las búsquedas fueron similares en los tres.** Estas mediciones usaron respuestas programadas, así que habría que sumar el tiempo de razonamiento de un modelo real."
+      "h": "fe05b9af1f0c",
+      "t": "**OpenCode se sintió más lento que Claude Code y Codex CLI al leer y editar muchos archivos. Las búsquedas estuvieron cerca en los tres.** Estos tiempos dejan fuera el tiempo de reflexión de un modelo real."
     },
     "rev:opencode:method[0][0]": {
       "h": "25f02d7c3f2d",
