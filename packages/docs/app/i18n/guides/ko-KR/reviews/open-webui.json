@@ -236,10 +236,6 @@
       "h": "f4064fa85ffd",
       "t": "전체 버전에서는 파일을 첨부해 한 번만 질문하거나, 자주 쓰는 문서들을 모아 채팅 전반에 걸쳐 검색할 수 있는 컬렉션으로 만들 수 있습니다."
     },
-    "rev:open-webui:story:documents.b[3].t[0]": {
-      "h": "b60c13011543",
-      "t": "**검색이 긴 파일의 구절을 놓칠 수 있습니다.** 문서 전체를 보내려면 Preload files를 켜야 하며, 전체 텍스트가 여전히 모델의 메모리에 들어가야 합니다."
-    },
     "rev:open-webui:story:documents.credit[0]": {
       "h": "949b2bad4e06",
       "t": "출처: "
@@ -356,41 +352,13 @@
       "h": "a691e28f81a6",
       "t": "**다음에 답할 모델을 고르려면 /model을 입력하세요.** 대화는 같은 스레드에서 이어갈 수 있습니다."
     },
-    "rev:open-webui:story:models-and-tools.b[1].t[0]": {
+    "rev:open-webui:story:models-and-tools.b[2].t[0]": {
       "h": "bd5c4d03f407",
       "t": "또한 "
     },
-    "rev:open-webui:story:models-and-tools.b[1].t[1]": {
-      "h": "e7a669cee7b3",
-      "t": "프롬프트, 파일, 도구를 각각 지정해 모델을 저장하고"
-    },
-    "rev:open-webui:story:models-and-tools.b[1].t[2]": {
-      "h": "e2001e110bb4",
-      "t": ", "
-    },
-    "rev:open-webui:story:models-and-tools.b[1].t[3]": {
-      "h": "ab37d12b6a9e",
-      "t": "브라우저에서 Python을 실행하고"
-    },
-    "rev:open-webui:story:models-and-tools.b[1].t[4]": {
-      "h": "72896fa84ae8",
-      "t": " 패키지를 고정해 사용할 수 있으며, "
-    },
-    "rev:open-webui:story:models-and-tools.b[1].t[5]": {
-      "h": "a193def6141b",
-      "t": "예약 자동화를"
-    },
-    "rev:open-webui:story:models-and-tools.b[1].t[6]": {
-      "h": "469da76ba68c",
-      "t": ". 일부 사람들은 가족과 서버를 공유하거나 팀을 위해 MCP 도구를 연결합니다."
-    },
-    "rev:open-webui:story:models-and-tools.b[2].t[0]": {
+    "rev:open-webui:story:models-and-tools.b[3].t[0]": {
       "h": "d34d5b4d0dd2",
       "t": "**공유 서버의 관리자는 다른 사용자의 채팅을 읽을 수 있을지도 모릅니다.** 호스팅에도 리소스가 필요합니다. 사용자들은 큰 Docker 다운로드를 포기했고, 모든 모델을 다른 곳에서 호스팅했음에도 메모리를 거의 1기가바이트 사용했다고 보고했습니다."
-    },
-    "rev:open-webui:story:models-and-tools.b[3].t[0]": {
-      "h": "f1f0d1078920",
-      "t": "Agent-Native 에디션은 업데이트 확인과 텔레메트리가 꺼진 오프라인 상태로 시작하므로, 설정에서 연결을 추가하기 전에는 모델 제공업체에 아무것도 전송되지 않습니다."
     },
     "rev:open-webui:story:models-and-tools.credit[0]": {
       "h": "949b2bad4e06",
@@ -661,8 +629,8 @@
       "t": "Hacker News, 2025"
     },
     "rev:open-webui:story:documents.b[2].t[0]": {
-      "h": "3c502669db47",
-      "t": "인라인 인용을 클릭하면 답변 뒤에 있는 원문으로 돌아갈 수 있습니다. 문서에서 원문을 얼마나 정확하게 찾는지는 직접 확인하지 않았습니다."
+      "h": "788726ec0b8d",
+      "t": "인용을 열면 답변 옆에 출처가 표시됩니다. 갤러리 브리프에서 답변과 13번 줄 모두 벤치가 남쪽 벽에서 2미터 떨어져 있다고 합니다. 문서 전반에서 관련 구절을 얼마나 안정적으로 찾아내는지는 측정하지 않았습니다."
     },
     "rev:open-webui:win.alt": {
       "h": "f12fc7585d69",
@@ -691,6 +659,50 @@
     "rev:open-webui:story:bring-chats.b[2].img[0].detail": {
       "h": "9c390b68ea2c",
       "t": "채팅 세 개를 별도로 가져온 것"
+    },
+    "rev:open-webui:story:models-and-tools.b[1].img[0].alt": {
+      "h": "3f394ed4f161",
+      "t": "채팅에 /model을 입력하면 모델 명령어가 나타납니다"
+    },
+    "rev:open-webui:story:models-and-tools.b[1].img[1].alt": {
+      "h": "253790555873",
+      "t": "Qwen 2.5 7B가 선택된 Open WebUI의 모델 선택기"
+    },
+    "rev:open-webui:story:documents.b[3].img[0].alt": {
+      "h": "628221a3db43",
+      "t": "답변에서는 벤치가 남쪽 벽에서 2미터 떨어져 있다고 합니다. 옆에 강조 표시된 갤러리 브리프의 13번 줄에도 같은 거리가 적혀 있습니다."
+    },
+    "rev:open-webui:story:models-and-tools.b[2].t[1]": {
+      "h": "e7a669cee7b3",
+      "t": "프롬프트, 파일, 도구를 각각 지정해 모델을 저장하고"
+    },
+    "rev:open-webui:story:models-and-tools.b[2].t[2]": {
+      "h": "e2001e110bb4",
+      "t": ", "
+    },
+    "rev:open-webui:story:models-and-tools.b[2].t[3]": {
+      "h": "ab37d12b6a9e",
+      "t": "브라우저에서 Python을 실행하고"
+    },
+    "rev:open-webui:story:models-and-tools.b[2].t[4]": {
+      "h": "72896fa84ae8",
+      "t": " 패키지를 고정해 사용할 수 있으며, "
+    },
+    "rev:open-webui:story:models-and-tools.b[2].t[5]": {
+      "h": "a193def6141b",
+      "t": "예약 자동화를"
+    },
+    "rev:open-webui:story:models-and-tools.b[2].t[6]": {
+      "h": "469da76ba68c",
+      "t": ". 일부 사람들은 가족과 서버를 공유하거나 팀을 위해 MCP 도구를 연결합니다."
+    },
+    "rev:open-webui:story:models-and-tools.b[4].t[0]": {
+      "h": "f1f0d1078920",
+      "t": "Agent-Native 에디션은 업데이트 확인과 텔레메트리가 꺼진 오프라인 상태로 시작하므로, 설정에서 연결을 추가하기 전에는 모델 제공업체에 아무것도 전송되지 않습니다."
+    },
+    "rev:open-webui:story:documents.b[4].t[0]": {
+      "h": "b60c13011543",
+      "t": "**검색이 긴 파일의 구절을 놓칠 수 있습니다.** 문서 전체를 보내려면 Preload files를 켜야 하며, 전체 텍스트가 여전히 모델의 메모리에 들어가야 합니다."
     }
   }
 }
