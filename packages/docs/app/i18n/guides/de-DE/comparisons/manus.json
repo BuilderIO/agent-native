@@ -633,8 +633,8 @@
       "t": "OpenClaw-Chat mit einer Tabelle zum Vergleich der Kosten für Victoria und Vancouver und einem späteren Hinweis auf gesunkene Preise"
     },
     "orig:manus:perf.summary": {
-      "h": "3c9b53a9dfff",
-      "t": "Manus war beim Tippen schneller, und OpenClaw wechselte schneller zwischen den Bildschirmen. Wir haben das Nachrichtenfeld und die Menüs in beiden Desktop-Apps getestet. Wir haben nicht gemessen, wie schnell einer der beiden Assistenten antwortet."
+      "h": "890dd7b9a819",
+      "t": "Manus gab Text schneller im Desktop-Nachrichtenfeld ein. OpenClaw wechselte schneller zwischen Bildschirmen. Wir haben nicht gemessen, wie schnell einer der beiden Assistenten antwortet."
     },
     "orig:manus:perf.scope": {
       "h": "bec2f0036a3f",
@@ -657,8 +657,8 @@
       "t": "Mittlere Zeit pro Aufgabe auf einem Mac · Fünf Runden Tippen und Löschen, drei Runden Wechseln · 27. Dezember 2026"
     },
     "cmp:manus:trial.summary": {
-      "h": "3c9b53a9dfff",
-      "t": "Manus war beim Tippen schneller, und OpenClaw wechselte schneller zwischen den Bildschirmen. Wir haben das Nachrichtenfeld und die Menüs in beiden Desktop-Apps getestet. Wir haben nicht gemessen, wie schnell einer der beiden Assistenten antwortet."
+      "h": "890dd7b9a819",
+      "t": "Manus gab Text schneller im Desktop-Nachrichtenfeld ein. OpenClaw wechselte schneller zwischen Bildschirmen. Wir haben nicht gemessen, wie schnell einer der beiden Assistenten antwortet."
     },
     "cmp:manus:trial.method": {
       "h": "b06aeabb0448",
@@ -669,12 +669,12 @@
       "t": "Wir haben das Nachrichtenfeld und die Menüs von Manus mit denen von OpenClaw verglichen. Wir haben keine KI-Antworten gestoppt."
     },
     "cmp:manus:trial.gn[OpenClaw]": {
-      "h": "0ecfbe6244c8",
-      "t": "Diese Note stammt aus dem Test gegen Manus. In einem separaten Test von Terminalbefehlen erhielt OpenClaw ein C gegen Hermes Agent."
+      "h": "e22ec41ddf72",
+      "t": "OpenClaw erhielt ein B für Desktop-Steuerungen gegen Manus und ein C für Terminalbefehle gegen Hermes Agent. Die Tabelle zeigt die Desktop-Note."
     },
     "cmp:manus:trial.gn[Hermes Agent]": {
-      "h": "6ed31380941c",
-      "t": "Diese Note stammt aus einem separaten Test gegen OpenClaw. Wir haben Hermes Agent nicht gegen Manus gestoppt."
+      "h": "d5dc5b0b8ab8",
+      "t": "Hermes Agent erhielt sein B für Terminalbefehle gegen OpenClaw. Wir haben Hermes Agent gegen Manus zeitlich nicht gemessen."
     },
     "cmp:manus:add[0].method": {
       "h": "182fb2d385d0",

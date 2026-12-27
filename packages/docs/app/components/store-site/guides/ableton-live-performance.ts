@@ -86,14 +86,14 @@ export const abletonLivePerformance = {
 };
 
 const audioSummary =
-  "Ableton Live was ready to play all 16 tracks in 2.05 seconds. openDAW took 5.51 seconds. Live also finished the WAV export and reopened the saved session sooner.";
+  "All 16 tracks appeared in about a fifth of a second in Ableton Live and five and a half seconds in openDAW. Live can play the tracks while it draws their waveforms. Live also finished the WAV export and reopened the saved session sooner.";
 export const liveAudioTrial: Trial = {
   summary: audioSummary,
   metric: "Mixing 16 audio tracks on a Mac",
   scope:
     "Three imports, three exports and five reopens · Mac · December 27, 2026",
   method:
-    "On one M4 Mac with 16 GB of memory and macOS 26.6.2, we imported 16 synthetic stereo WAV files of 90 seconds each into the Ableton Live 12 Suite desktop trial and openDAW in Chrome 159. openDAW took the same files in an uncompressed ZIP. We stopped when all tracks were in place and ready to play. Pressing the space bar immediately afterwards started playback in every round. Live continued analysing for about 11 seconds after that. We didn’t measure when its waveforms appeared. We timed each stereo mix through the last change to the complete WAV on disk, leaving out time spent entering the path. We checked the 44.1 kHz, 16-bit files after timing. We repeated import and export for both apps because the first clocks stopped at different points. We used the three new rounds for those tasks and kept the five original rounds for reopening each app’s own saved session. Live’s reopening times ranged from 0.82 to 1.01 seconds. We alternated which app went first.",
+    "On one M4 Mac with 16 GB of memory and macOS 26.6.2, we imported 16 synthetic stereo WAV files of 90 seconds each into the Ableton Live 12 Suite desktop trial and openDAW in Chrome 159. openDAW took the same files in an uncompressed ZIP. We repeated the imports using screen recordings because the earlier software checks could lag behind the screen. We stopped at the first frame showing all 16 tracks in place with the import dialog gone. The median was 192.8 ms in Live and 5594.9 ms in openDAW. In a separate check, both apps started playback on the first press of the space bar. Live was still drawing its waveforms. We timed each stereo mix through the last change to the complete WAV on disk, leaving out time spent entering the path. We checked the 44.1 kHz, 16-bit files after timing. We repeated the exports because the original clocks stopped at different points. We kept all five rounds for reopening each app’s own saved session. Live’s reopening times ranged from 0.82 to 1.01 seconds. We alternated which app went first.",
   platform: "mac",
   graded: true,
   apart: true,
@@ -107,7 +107,7 @@ export const liveAudioTrial: Trial = {
       tasks: [
         {
           task: "Import 16 audio tracks",
-          ms: [1886.92307472229, 2046.0009574890137, 2067.086935043335],
+          ms: [149.1, 192.8, 195.7],
           rounds: [1, 2, 3],
         },
         {
@@ -127,7 +127,7 @@ export const liveAudioTrial: Trial = {
       tasks: [
         {
           task: "Import 16 audio tracks",
-          ms: [5450.26707649231, 5505.249261856079, 5561.355113983154],
+          ms: [5491.0, 5594.9, 5609.6],
           rounds: [1, 2, 3],
         },
         {

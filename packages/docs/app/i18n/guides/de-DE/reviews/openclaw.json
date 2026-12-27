@@ -673,8 +673,8 @@
       "t": "OpenClaw-Berechtigungsmenü mit den Optionen Agent default, Read only, Ask me, Auto-review und Full access"
     },
     "rev:openclaw:perf": {
-      "h": "3c9b53a9dfff",
-      "t": "Manus war beim Tippen schneller, und OpenClaw wechselte schneller zwischen den Bildschirmen. Wir haben das Nachrichtenfeld und die Menüs in beiden Desktop-Apps getestet. Wir haben nicht gemessen, wie schnell einer der beiden Assistenten antwortet."
+      "h": "890dd7b9a819",
+      "t": "Manus gab Text schneller im Desktop-Nachrichtenfeld ein. OpenClaw wechselte schneller zwischen Bildschirmen. Wir haben nicht gemessen, wie schnell einer der beiden Assistenten antwortet."
     }
   }
 }

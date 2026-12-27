@@ -633,8 +633,8 @@
       "t": "OpenClaw 聊天畫面中有一張比較維多利亞和溫哥華費用的表格，後續還出現票價下降的提醒"
     },
     "orig:manus:perf.summary": {
-      "h": "3c9b53a9dfff",
-      "t": "Manus 輸入速度較快，OpenClaw 切換畫面速度較快。我們測試了兩個桌面應用程式中的留言框和選單。我們沒有測量任一助手回覆的速度。"
+      "h": "890dd7b9a819",
+      "t": "Manus 在桌面訊息框中輸入文字的速度較快。OpenClaw 切換畫面的速度較快。我們沒有測量兩款助理回答的速度。"
     },
     "orig:manus:perf.scope": {
       "h": "bec2f0036a3f",
@@ -657,8 +657,8 @@
       "t": "在一台 Mac 上，每項工作的中間時間 · 輸入與刪除共五輪，畫面切換共三輪 · 2026年12月27日"
     },
     "cmp:manus:trial.summary": {
-      "h": "3c9b53a9dfff",
-      "t": "Manus 輸入速度較快，OpenClaw 切換畫面速度較快。我們測試了兩個桌面應用程式中的留言框和選單。我們沒有測量任一助手回覆的速度。"
+      "h": "890dd7b9a819",
+      "t": "Manus 在桌面訊息框中輸入文字的速度較快。OpenClaw 切換畫面的速度較快。我們沒有測量兩款助理回答的速度。"
     },
     "cmp:manus:trial.method": {
       "h": "b06aeabb0448",
@@ -669,12 +669,12 @@
       "t": "我們比較了 Manus 的留言框和選單與 OpenClaw 的留言框和選單。我們沒有計時 AI 回覆。"
     },
     "cmp:manus:trial.gn[OpenClaw]": {
-      "h": "0ecfbe6244c8",
-      "t": "這個等級來自與 Manus 的桌面測試。在另一項終端機命令測試中，OpenClaw 對上 Hermes Agent 得到 C 級。"
+      "h": "e22ec41ddf72",
+      "t": "OpenClaw 在與 Manus 的桌面控制比較中獲得 B 級，在與 Hermes Agent 的終端機命令比較中獲得 C 級。表格顯示的是桌面評級。"
     },
     "cmp:manus:trial.gn[Hermes Agent]": {
-      "h": "6ed31380941c",
-      "t": "這個等級來自與 OpenClaw 的另一項獨立測試。我們沒有測量 Hermes Agent 對上 Manus 的時間。"
+      "h": "d5dc5b0b8ab8",
+      "t": "Hermes Agent 在與 OpenClaw 的終端機命令比較中獲得 B 級。我們沒有測量 Hermes Agent 與 Manus 的速度。"
     },
     "cmp:manus:add[0].method": {
       "h": "182fb2d385d0",

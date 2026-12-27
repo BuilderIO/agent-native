@@ -673,8 +673,8 @@
       "t": "Menu de permissões do OpenClaw com as opções Agent default, Read only, Ask me, Auto-review e Full access"
     },
     "rev:openclaw:perf": {
-      "h": "3c9b53a9dfff",
-      "t": "O Manus foi mais rápido na digitação, e o OpenClaw trocou de tela mais rápido. Testamos a caixa de mensagem e os menus nos dois apps para desktop. Não medimos a rapidez com que cada assistente responde."
+      "h": "890dd7b9a819",
+      "t": "O Manus inseriu texto mais rápido na caixa de mensagens da área de trabalho. O OpenClaw alternou entre telas mais rápido. Não medimos a rapidez com que cada assistente responde."
     }
   }
 }

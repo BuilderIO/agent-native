@@ -624,11 +624,6 @@ export const gradeReasons: Partial<
           "We haven’t tested this, because we don’t have 10 Outlook drafts by other people that we’re allowed to use.",
         status: "Can't test yet",
       },
-      Performance: {
-        sentence:
-          "We haven’t timed Outlook. Our mail test ran on Linux, and Microsoft makes its desktop Outlook app for Windows and Mac.",
-        status: "Not tested",
-      },
     },
     Thunderbird: {},
   },
@@ -1238,11 +1233,6 @@ export const gradeReasons: Partial<
         sentence:
           "We haven’t tested this, because we don’t have 10 Outlook drafts by other people that we’re allowed to use.",
         status: "Can't test yet",
-      },
-      Performance: {
-        sentence:
-          "We haven’t timed Outlook. Our mail test ran on Linux, and Microsoft makes its desktop Outlook app for Windows and Mac.",
-        status: "Not tested",
       },
     },
   },

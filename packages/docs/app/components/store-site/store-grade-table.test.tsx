@@ -2001,6 +2001,9 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     // oracle-change: The desktop comparison supplies OpenClaw’s grade alongside the separate Hermes terminal test.
     manus:
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. OpenClaw appears in both tests; its grade comes from the one with Manus.",
+    // oracle-change: Only MailCraft keeps the separate Linux grade on the Outlook page.
+    outlook:
+      "Outlook and Thunderbird have grades from the Mac comparison. MailCraft’s grade comes from a separate Linux comparison with Thunderbird.",
     // oracle-change: OneNote was timed against NoteCraft on December 27, apart from the AFFiNE test.
     onenote:
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. NoteCraft appears in both tests; its grade comes from the one with AFFiNE.",
@@ -2071,6 +2074,9 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     }
   }
   expect(actualReviews).toEqual({
+    // oracle-change: The new Mac Outlook trial is separate from MailCraft’s Linux trial.
+    mailcraft:
+      "MailCraft and Microsoft Outlook were timed in separate tests, so their speed grades can’t be compared directly.",
     // oracle-change: The new Lucidchart test is separate from the Linux flowchart trial.
     mermaid:
       "Mermaid Live Editor and Lucidchart were timed in separate tests, so their speed grades can’t be compared directly.",

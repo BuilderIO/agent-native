@@ -1,3 +1,4 @@
+import { clipSlide, shotcutTracking, shotcutVertical } from "../clips";
 import type { AppGuide } from "../types";
 import { creditParts, works } from "../works";
 
@@ -34,6 +35,8 @@ export const shotcut: AppGuide = {
       width: 3200,
       height: 2000,
     },
+    clipSlide(shotcutVertical),
+    { ...clipSlide(shotcutTracking), credit: works.dingleSurfer },
   ],
   verdict: {
     intro:
@@ -214,16 +217,18 @@ export const shotcut: AppGuide = {
             },
             {
               label: "Shotcut",
-              detail: "completed export in the Jobs panel",
-              src: "/store-preview/guides/shotcut/export-shotcut.webp",
-              alt: "Shotcut 26.11.15 on macOS showing a graded coastline title card on the timeline and a completed export checked in the Jobs panel",
+              detail: "Separate export example",
+              src: "/store-preview/guides/shotcut/export-shotcut.webp?v=de55ce7135",
+              alt: "Shotcut 26.11.15 on macOS showing a coastline title card on the timeline and a completed export checked in the Jobs panel",
               width: 1280,
               height: 800,
             },
           ],
         },
       ],
-      credit: [...creditParts([works.fjords, works.macleod])],
+      credit: [
+        ...creditParts([works.fjords, works.macleod, works.goodFortuneCove]),
+      ],
     },
     {
       kind: "story",

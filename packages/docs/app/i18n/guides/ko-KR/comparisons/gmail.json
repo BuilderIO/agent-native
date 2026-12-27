@@ -461,8 +461,8 @@
       "t": "**연결이 필요합니다.** Agent-Native Mail에는 오프라인 모드도 자체 휴대폰 앱도 없습니다."
     },
     "cmp:gmail:speed[Thunderbird]": {
-      "h": "e9a55cb8c91f",
-      "t": "Thunderbird는 MailCraft와의 테스트에서 속도 등급 문자를 받았습니다. Gmail은 그 테스트에 포함되지 않았습니다. Linux에서 만든 메시지 100,000개가 든 로컬 폴더로 시간을 쟀습니다. Outlook은 시간을 재지 않았습니다. MailCraft의 데스크톱 앱을 측정했고, 브라우저나 Mac 에디션은 측정하지 않았습니다. Thunderbird의 검색은 Quick Filter였습니다. Thunderbird는 첫 결과까지만 세어도 여전히 D를 받습니다."
+      "h": "b95d8f6c88cf",
+      "t": "Thunderbird는 MailCraft와의 테스트에서 속도 등급을 받았습니다. Gmail은 그 테스트에 포함되지 않았습니다. Linux 비교에서는 가상의 메시지 100,000개로 만든 로컬 폴더를 사용했습니다. 시간을 측정한 것은 MailCraft 데스크톱 앱이며, 브라우저판이나 Mac판이 아닙니다. Thunderbird의 검색은 Quick Filter였습니다. 첫 결과까지만 측정해도 Thunderbird는 여전히 D 등급을 받습니다."
     },
     "alt:gmail:app:thunderbird.rev.clip.alt": {
       "h": "95b97ee8b730",

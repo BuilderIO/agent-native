@@ -217,8 +217,8 @@
       "t": "**Cada comentário está ligado a um ponto na linha do tempo.** Um revisor pode sinalizar um erro sem precisar anotar o horário."
     },
     "rev:clips:story:comments.b[1].t[0]": {
-      "h": "9eddce7efb28",
-      "t": "Marcadores na linha do tempo mostram onde estão os comentários, e você pode marcar cada um como resolvido. Não testamos a adição de comentários."
+      "h": "cc00b4ad7d60",
+      "t": "Marcadores na linha do tempo mostram onde estão os comentários, e você pode marcar cada um como resolvido."
     },
     "rev:clips:qa[0][0]": {
       "h": "8e912913775e",
@@ -309,8 +309,8 @@
       "t": "O Clips pode mostrar a imagem da sua webcam sobre a tela que você está gravando."
     },
     "rev:clips:note:comments": {
-      "h": "5c66565ec7dd",
-      "t": "Nos dois aplicativos, você pode deixar um comentário em um momento específico do vídeo. Não testamos os comentários."
+      "h": "f89db2ed19be",
+      "t": "Nos dois apps, você pode deixar um comentário em um momento específico do vídeo. Clicar no timestamp de um comentário no Clips leva diretamente a esse quadro."
     },
     "rev:clips:note:viewers": {
       "h": "dbba4829b77d",
@@ -415,6 +415,10 @@
     "rev:clips:perf": {
       "h": "a8e1051996d9",
       "t": "O Cap exportou um vídeo de 20 segundos em 1.55 segundos e o Clips levou 12.93 segundos. Ambos geraram um novo vídeo. O Clips gerou o arquivo menor, 6.3 MB contra 18.5 MB. Importar um vídeo de dois minutos levou pouco menos de dez segundos nos dois aplicativos."
+    },
+    "rev:clips:story:comments.clip.alt": {
+      "h": "8832efe9f6f5",
+      "t": "Agent-Native Clips mostrando uma demonstração inventada da Juniper Supply pausada no início. Clicar no timestamp do comentário em 0:08 leva o player diretamente para Delivery and settings com o comentário destacado na linha do tempo, e depois voltar retorna ao início."
     }
   }
 }
