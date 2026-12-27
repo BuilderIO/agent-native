@@ -3,7 +3,7 @@
 import { AgentNativeI18nProvider } from "@agent-native/core/client/i18n";
 import { cleanup, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, assert, describe, expect, it } from "vitest";
 
 import { docsI18nCatalog } from "../../i18n";
 import { StoreSeedProvider } from "../../store-seed";
@@ -14,7 +14,7 @@ import { apps } from "./store-content";
 
 afterEach(cleanup);
 
-if (!Element.prototype.scrollIntoView) {
+if (!Object.hasOwn(Element.prototype, "scrollIntoView")) {
   Element.prototype.scrollIntoView = () => {};
 }
 
@@ -81,8 +81,8 @@ describe("Store rendering performance", () => {
 
   it("renders related guide links on Store app detail pages", () => {
     const figcraft = apps.find((app) => app.id === "figcraft");
-    expect(figcraft).toBeDefined();
-    renderStore("/apps/store/figcraft/", <AppDetail app={figcraft!} />);
+    assert.isDefined(figcraft);
+    renderStore("/apps/store/figcraft/", <AppDetail app={figcraft} />);
     const figmaGuide = screen
       .getAllByRole("link")
       .find((link) =>
