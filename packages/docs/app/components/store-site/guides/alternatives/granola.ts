@@ -98,6 +98,7 @@ export const granolaAlternatives: AlternativesGuide = {
           "**It finds your own notes too.** Searching for a word we had only typed brought up all three meetings.",
         ],
         bad: [
+          "**Check names and dates.** Yogurt followed both changes of plan in all three live calls, but only the first summary had every name and date right. The second called Jon “Client” and lost the email’s deadline. The third put the launch on the wrong day of the week.",
           "**It’s very new.** The project went public in November 2026 and gets frequent updates, so keep copies of important notes.",
           "**A smaller computer may do worse.** On a Mac with 16 GB of memory, where Yogurt picked a smaller model, all three summaries of one recording gave Sam’s job to Maya. The third listed Sam as well.",
           "**Your own notes may stay separate.** The reminder we typed was saved every time, but no first summary mentioned it. It appeared once we asked for a new one.",
@@ -168,7 +169,8 @@ export const granolaAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**Check the dates.** Two of three transcripts turned January 15 into January 5, and the summaries repeated the mistake. Fix the transcript first, then ask for a new summary.",
-          "**The free setup can come back empty.** Qwen 3.5 4B in Ollama gave us no summary in three tries, because the text was cut off at Ollama’s standard length limit. Raising the OLLAMA_CONTEXT_LENGTH setting to 16384 gave us one all three times, each with a few made-up details.",
+          "**The summary depends on the model you set up.** With Llama 3.2, the one its guide suggests, none of our three summaries was ready to send.",
+          "**The free setup can come back empty.** Qwen 3.5 4B in Ollama gave us no summary in three tries, because the text was cut off at Ollama’s standard length limit. Raising the OLLAMA_CONTEXT_LENGTH setting to 16384 gave us one all three times. Each had the right person on every job and a few made-up details.",
           "**Free private summaries take some setup.** You install a second program, such as Ollama, or use your own AI account. Hosted AI needs Pro at $14 a month.",
           "**Search missed words in our notes and transcripts.** It found meetings by title, but nothing for “gift card” or “logo”.",
           "**Windows and Linux are still in beta.** Live transcription on your own computer needs an Apple silicon Mac.",
@@ -219,13 +221,13 @@ export const granolaAlternatives: AlternativesGuide = {
         ],
         good: [
           "**No account or second program needed.** Meetily comes with its own way to run a summary model, and it can also use Ollama, Claude and others.",
-          "**It kept up when plans changed.** The task table had the right person and the final date for each job. The call times it lists beside them can point to the older date.",
+          "**It kept up when plans changed.** Its first summary had every job and final deadline right all four times we gave it our made-up call. The call times it lists beside them can point to the older date.",
         ],
         bad: [
           "**It doesn’t tell you who spoke**, and we found no way to fix a misheard word. Speaker names are part of Meetily Pro, which costs $10 per user a month, billed yearly.",
           "**There’s no notepad for the call.** You can add context before making a summary, but there was nowhere to type while recording. The note we added afterward didn’t make it into any of the three summaries, and the box was empty after a restart.",
           "**A second summary can be worse than the first.** The one we asked for replaced our edit and moved Priya’s deadline from Thursday to Tuesday.",
-          "**It can fill in details that aren’t true.** Two of its first four summaries said the website was being handed to another team, when it was Maya who was changing teams.",
+          "**It adds things nobody said.** Each of those four summaries did. Two said the website was being handed to another team, when it was Maya who was changing teams.",
         ],
         questions: [
           {
