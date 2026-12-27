@@ -489,8 +489,8 @@
       "t": "Les utilisateurs apprécient **de coder depuis une tablette ou un navigateur**, tandis que le travail s’exécute sur un autre ordinateur. Plusieurs l’hébergent eux-mêmes."
     },
     "rev:code-server:rep:fb[0].miss": {
-      "h": "6cf6a5636809",
-      "t": "**Toute la gamme d’extensions de VS Code.** Les utilisateurs d’iPad signalent aussi la perte de raccourcis clavier ou des déconnexions lorsqu’ils changent d’onglet."
+      "h": "830c6d87f0d1",
+      "t": "**L’ensemble complet d’extensions de VS Code.** Sur téléphone et iPad, des utilisateurs signalent aussi des problèmes de clavier ou des déconnexions lorsqu’ils changent d’onglet."
     },
     "rev:code-server:rep:fb[0].q[0].text": {
       "h": "8bcdfe04abc5",
@@ -547,6 +547,10 @@
     "rev:code-server:rep:fb[1].q[2].source": {
       "h": "9fcfda51ebac",
       "t": "Hacker News, avril 2024"
+    },
+    "rev:code-server:note:open-source": {
+      "h": "f559a2c9264f",
+      "t": "VS Code (OSS) est basé sur le cœur open source de VS Code. L’application que vous téléchargez depuis Microsoft ajoute des composants propriétaires à ce cœur."
     },
     "rev:code-server:note:vscode-extensions": {
       "h": "b34a0b72c039",

@@ -49,8 +49,8 @@
       "t": "MuseScore Studio permite escribir partituras completas con partes vinculadas, imprimirlas y exportarlas gratis, incluso para orquestas. Descubra cómo trasladar una partitura de Sibelius y qué revisar antes de imprimir."
     },
     "rev:musescore:v.intro": {
-      "h": "8199425e703f",
-      "t": "Con MuseScore Studio puede escribir una melodía, escucharla e imprimir una parte para cada intérprete, gratis. Antes de dejar Sibelius, averigüe **qué pasaría con sus partituras antiguas y con los pasos de página de los que dependen sus intérpretes**."
+      "h": "7246e88e8739",
+      "t": "Con MuseScore Studio, puede escribir una melodía, escucharla y preparar una parte para cada intérprete. Antes de dejar Sibelius por esta opción, descubra **qué pasaría con sus partituras antiguas y con los cambios de página en los que confían sus intérpretes**."
     },
     "rev:musescore:v.good[0]": {
       "h": "537daeb7d7a4",
@@ -289,8 +289,8 @@
       "t": "Hacker News, 26 de febrero de 2022"
     },
     "rev:musescore:rep:fb[1].love": {
-      "h": "d11d161fd04f",
-      "t": "**Puede oír las notas mientras las introduce.** Un músico elogió la reproducción inmediata y la rapidez con la que aparecían las notas en la página."
+      "h": "23dfe22cfbf0",
+      "t": "**Puede ser suficiente frente a los programas de pago.** Una persona probó programas comerciales y volvió a MuseScore."
     },
     "rev:musescore:rep:fb[1].miss": {
       "h": "e75917739d85",
@@ -303,6 +303,30 @@
     "rev:musescore:rep:fb[1].q[0].source": {
       "h": "a19bd6d1c9ee",
       "t": "Hacker News, 2022"
+    },
+    "rev:musescore:note:midi-entry": {
+      "h": "a1a7637082d4",
+      "t": "MuseScore Studio permite introducir las notas una a una o tocando. En Sibelius, tocar a la vez se llama Flexi-time."
+    },
+    "rev:musescore:note:chords-and-lyrics": {
+      "h": "e27795c8882d",
+      "t": "Ambos permiten añadir cifrado de acordes y letras a las notas seleccionadas, y estos permanecen vinculados a ellas."
+    },
+    "rev:musescore:note:playing-marks": {
+      "h": "83af127cb28e",
+      "t": "Ambos permiten añadir matices, ligaduras y articulaciones a las notas. En Sibelius, puede seleccionar una nota y usar estilos de texto, atajos o el teclado numérico."
+    },
+    "rev:musescore:note:breaks": {
+      "h": "8517959e7d09",
+      "t": "Añada un salto después de un silencio para evitar un cambio de página en un pasaje difícil."
+    },
+    "rev:musescore:note:repeats": {
+      "h": "3bbb0c5b3e6d",
+      "t": "Ambos permiten añadir compases de repetición, primeras y segundas casillas y marcas de ensayo."
+    },
+    "rev:musescore:note:transpose": {
+      "h": "3f958178e677",
+      "t": "Sibelius transpone una selección o la partitura completa, por tonalidad o por intervalo. MuseScore Studio transpone una selección o la partitura completa si no hay nada seleccionado."
     },
     "rev:musescore:note:musicxml": {
       "h": "5f0d21f38a43",

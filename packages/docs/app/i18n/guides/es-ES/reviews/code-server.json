@@ -489,8 +489,8 @@
       "t": "A la gente le gusta **programar desde una tableta o un navegador**, mientras el trabajo se ejecuta en otro ordenador. Varias personas lo alojan por su cuenta."
     },
     "rev:code-server:rep:fb[0].miss": {
-      "h": "6cf6a5636809",
-      "t": "**Toda la colección de extensiones de VS Code.** Quienes usan un iPad también comentan que pierden los atajos de teclado o se desconectan al cambiar de pestaña."
+      "h": "830c6d87f0d1",
+      "t": "**Todo el catálogo de extensiones de VS Code.** Los usuarios de móviles y iPad también mencionan problemas con el teclado o desconexiones al cambiar de pestaña."
     },
     "rev:code-server:rep:fb[0].q[0].text": {
       "h": "8bcdfe04abc5",
@@ -547,6 +547,10 @@
     "rev:code-server:rep:fb[1].q[2].source": {
       "h": "9fcfda51ebac",
       "t": "Hacker News, abril de 2024"
+    },
+    "rev:code-server:note:open-source": {
+      "h": "f559a2c9264f",
+      "t": "VS Code (OSS) se basa en el núcleo de código abierto de VS Code. La aplicación que descarga de Microsoft añade componentes propietarios a ese núcleo."
     },
     "rev:code-server:note:vscode-extensions": {
       "h": "b34a0b72c039",

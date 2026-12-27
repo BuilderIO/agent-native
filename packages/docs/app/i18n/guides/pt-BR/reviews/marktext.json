@@ -57,8 +57,8 @@
       "t": "MarkText é um editor de Markdown gratuito e de código aberto que formata seu texto no próprio lugar, como o Typora. É adequado para anotações simples, mas confira as tabelas antes de salvar. As verificações do Mac rejeitam o download para Mac."
     },
     "rev:marktext:v.intro": {
-      "h": "37d23c5e6805",
-      "t": "O MarkText é gratuito e mostra seu Markdown como uma página pronta enquanto você escreve, assim como o Typora. Antes de abrir suas próprias anotações nele, **descubra o que ele pode fazer com uma tabela larga**."
+      "h": "b908acb0375a",
+      "t": "**Antes de abrir suas próprias anotações nele, descubra o que ele faz com uma tabela larga.** O MarkText mostra seu Markdown como uma página pronta enquanto você escreve."
     },
     "rev:marktext:v.good[0]": {
       "h": "aa8cb93075af",
@@ -185,8 +185,8 @@
       "t": "**Sim para tabelas criadas por você, mas com limitações para as que você cola.** Você escolhe o tamanho da tabela e digita direto nas células, sem ver símbolos Markdown. Também pode arrastar linhas e colunas para mudar a ordem.\n\nTexto colado separado por tabulações pode parar em uma única célula, então confira a tabela colada antes de confiar nela. O Typora também permite escolher um tamanho e digitar nas células, então as tabelas não são um motivo para trocar."
     },
     "rev:marktext:story:tables-in-marktext.img[0].alt": {
-      "h": "541b4f938d6c",
-      "t": "Typora com uma tabela de impressões e sem símbolos à mostra"
+      "h": "4370243a0f26",
+      "t": "MarkText exibindo duas tabelas em um relatório de passagem, sem símbolos de Markdown"
     },
     "rev:marktext:story:tables-in-marktext.credit[0]": {
       "h": "51cb56d0f985",
@@ -197,8 +197,8 @@
       "t": "Posso manter uma pasta inteira de notas no MarkText?"
     },
     "rev:marktext:story:folders-in-marktext.body": {
-      "h": "700edd34dc99",
-      "t": "**Abra uma pasta e veja os arquivos ao lado da página, prontos para uma busca conjunta.** Clique em um resultado para abrir o arquivo.\n\nOs arquivos abrem em abas, e a versão mais recente permite adicionar mais de uma pasta à janela.\n\nAssim como o Typora, ele não tem links entre notas escritos como [[nome da nota]]. Há anos, usuários pedem esse recurso nos dois apps. Para notas que se conectam entre si, conheça o Zettlr."
+      "h": "0ac8b7533115",
+      "t": "**Abra uma pasta e os arquivos dela ficam ao lado da sua página, prontos para pesquisar de uma só vez.** Clique em um resultado para abrir o arquivo.\n\nOs arquivos abrem em abas, e a versão mais recente permite adicionar mais de uma pasta a uma janela. Assim como o Typora, ele não tem links entre anotações escritos como [[note name]]. As pessoas pedem esse recurso nos dois apps há anos. Para anotações que se conectam entre si, confira o Zettlr."
     },
     "rev:marktext:story:folders-in-marktext.credit[0]": {
       "h": "a3e52a22bfcb",
@@ -213,8 +213,8 @@
       "t": "O MarkText pode salvar um PDF ou documento do Word?"
     },
     "rev:marktext:story:export-in-marktext.body": {
-      "h": "326663d8acc3",
-      "t": "**O guia do MarkText lista a exportação para PDF. Para arquivos do Word, é preciso um programa extra.**\n\nPara PDF ou página da web, o guia descreve três estilos e configurações de tamanho do papel, margens, cabeçalhos e rodapés. O MarkText e o Typora usam um auxiliar gratuito chamado Pandoc para arquivos do Word, e não testamos a exportação de nenhum dos dois.\n\n**Escolha o Typora se precisar de números de página.** O guia de exportação mostra como adicioná-los.\n\nA solicitação de números de página para o MarkText ainda está em aberto. Quando salvamos uma página da web no Linux, o link de uma imagem ainda apontava para nosso próprio computador, então confira os links antes de publicar."
+      "h": "81e7c264f9e2",
+      "t": "**O MarkText lista a exportação para PDF. Para arquivos do Word, é preciso um programa extra.** Para um PDF ou uma página da web, você tem três estilos e configurações para tamanho do papel, margens, cabeçalhos e rodapés.\n\nO MarkText e o Typora usam um programa auxiliar gratuito chamado Pandoc para arquivos do Word, e não testamos nenhuma das exportações. **Escolha o Typora se precisar de números de página.**\n\nO pedido de números de página no MarkText continua em aberto. Quando salvamos uma página da web no Linux, o link de uma imagem ainda apontava para o nosso próprio computador. Por isso, confira os links antes de publicar."
     },
     "rev:marktext:story:export-in-marktext.credit[0]": {
       "h": "5acbbc1e691b",
@@ -313,20 +313,20 @@
       "t": "MarkText no GitHub"
     },
     "rev:marktext:rep:fb[0].love": {
-      "h": "55b82afb0ae3",
-      "t": "**Escrevendo no MarkText.** Uma pessoa que alterna entre VS Code e MarkText diz que ele faz o trabalho perfeitamente."
+      "h": "12cba7792bb2",
+      "t": "**Escrevendo no MarkText.** Uma pessoa usa o app todos os dias para fazer anotações em uma pasta sincronizada com o Git."
     },
     "rev:marktext:rep:fb[0].miss": {
       "h": "d9e1b4d33618",
       "t": "Em 2021, uma pessoa chamou o MarkText de “bastante cheio de bugs” e disse que havia perdido dados. A reclamação antiga de que ninguém o atualizava não se aplica mais."
     },
     "rev:marktext:rep:fb[0].q[0].text": {
-      "h": "375ee4c74466",
-      "t": "Alterno entre VS Code e MarkText. Ele faz o trabalho perfeitamente."
+      "h": "857efd17d06e",
+      "t": "O MarkText 0.21.1 é um grande avanço, muito obrigado! Uso o app todos os dias para fazer anotações em uma pasta com arquivos Markdown sincronizada com o Git."
     },
     "rev:marktext:rep:fb[0].q[0].source": {
-      "h": "c129f189b2ed",
-      "t": "Hacker News, 2025"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "rev:marktext:rep:fb[0].q[1].text": {
       "h": "f4decbe04d70",

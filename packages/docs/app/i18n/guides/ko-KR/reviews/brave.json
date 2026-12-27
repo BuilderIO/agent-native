@@ -377,8 +377,8 @@
       "t": "**신경 쓸 일이 얼마나 적은지.**"
     },
     "rev:brave:rep:fb[0].miss": {
-      "h": "b948cf04d165",
-      "t": "**광고와 방해 요소가 줄어듭니다.** 한 사용자는 시작 화면 광고 때문에 떠났습니다. 다른 사용자는 본인 인증 확인이 더 자주 표시된다고 했습니다."
+      "h": "dae81dbae291",
+      "t": "**광고와 방해 요소가 줄어듭니다.** 한 사용자는 시작 화면의 광고 때문에 떠났습니다. 다른 사용자는 속도가 느려지자 Firefox로 옮겼습니다."
     },
     "rev:brave:rep:fb[0].q[0].text": {
       "h": "897ae0565cdf",
@@ -435,6 +435,26 @@
     "rev:brave:rep:fb[1].q[2].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News, 2026"
+    },
+    "rev:brave:note:translate": {
+      "h": "dba28ca62172",
+      "t": "Chrome과 Brave는 추가 기능 없이 페이지 전체를 번역합니다."
+    },
+    "rev:brave:note:profiles": {
+      "h": "ee3d1aa1ffdb",
+      "t": "Chrome에서는 프로필마다 북마크, 비밀번호, 확장 프로그램을 따로 사용할 수 있습니다. Brave도 마찬가지입니다."
+    },
+    "rev:brave:note:tab-groups": {
+      "h": "f6a48833acc5",
+      "t": "Chrome과 Brave에서는 이를 탭 그룹이라고 합니다."
+    },
+    "rev:brave:note:reading-list": {
+      "h": "24dd67cf4e2a",
+      "t": "Chrome과 Brave에는 나중에 읽으려고 저장한 페이지를 위한 별도의 읽기 목록이 있습니다."
+    },
+    "rev:brave:note:private-windows": {
+      "h": "48a667389124",
+      "t": "Brave: 선택 사항인 Tor 창을 사용할 수 있습니다."
     },
     "rev:brave:note:chrome-web-store-extensions": {
       "h": "5a26d8657cfa",
