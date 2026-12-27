@@ -38,7 +38,7 @@ const deDE = {
       "google-docs":
         "Prüfe eine Kopie in WordCraft mit aktivierter Änderungsverfolgung. Wenn ihr gleichzeitig am Dokument arbeitet, teste diese Funktion vor dem Wechsel.",
       outlook:
-        "MailCraft bringt E-Mails, Termine, Kontakte und Aufgaben in ein Fenster. Die Browser-Edition öffnet ein Offline-Beispielpostfach, damit Sie das Layout erkunden können, ohne Ihr Konto zu verbinden. Auf einem Mac baut \"Get\" die Mac-Edition.",
+        'MailCraft bringt E-Mails, Termine, Kontakte und Aufgaben in ein Fenster. Die Browser-Edition öffnet ein Offline-Beispielpostfach, damit Sie das Layout erkunden können, ohne Ihr Konto zu verbinden. Auf einem Mac baut "Get" die Mac-Edition.',
       figma:
         "Öffne eine Figma-Datei in OpenPencil. Verbinde in FigCraft zwei Ansichten zu einem klickbaren Prototyp, bevor du eine gemeinsame Bibliothek überträgst.",
       "google-photos":
@@ -927,7 +927,7 @@ const deDE = {
       "notecraft-find-broken-links":
         "Finde Links zu fehlenden Seiten in dem Teil deines Notizbuchs, den du gerade durchsuchst.",
       "mailcraft-split-inbox":
-        "Probieren Sie die Tabs \"Direct\" und \"Lists\" im Beispielpostfach von MailCraft aus. Auf einem Mac beenden Sie MailCraft, bevor Sie diesen Mod hinzufügen; er baut die App neu. Sie können in der Browser-Edition gespeicherte .eml- und .mbox-Dateien importieren, aber Sie können hier kein Live-Postfach verbinden.",
+        'Probieren Sie die Tabs "Direct" und "Lists" im Beispielpostfach von MailCraft aus. Auf einem Mac beenden Sie MailCraft, bevor Sie diesen Mod hinzufügen; er baut die App neu. Sie können in der Browser-Edition gespeicherte .eml- und .mbox-Dateien importieren, aber Sie können hier kein Live-Postfach verbinden.',
       "mailcraft-check-audience":
         "Hebe bei Allen antworten seit der letzten Antwort hinzugefügte Empfänger samt Prüfungen auf externe und ähnliche Adressen hervor.",
       "figcraft-explode-layers":
@@ -1403,7 +1403,7 @@ const deDE = {
       notecraft:
         "Schreibe und skizziere Notizen. Deine Seiten bleiben in der App.",
       mailcraft:
-        "Probieren Sie Beispiel-E-Mails oder importieren Sie gespeicherte .eml- und .mbox-Dateien. Auf einem Mac baut \"Get\" die Mac-Edition.",
+        'Probieren Sie Beispiel-E-Mails oder importieren Sie gespeicherte .eml- und .mbox-Dateien. Auf einem Mac baut "Get" die Mac-Edition.',
       artcraft: "Erstelle Bilder und Videos mit KI.",
       anicraft: "Animiere 2D-Vektorgrafiken.",
       fontcraft: "Vergleiche und ordne Schriften.",

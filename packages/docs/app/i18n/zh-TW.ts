@@ -1259,7 +1259,8 @@ const messages = {
       materialcraft: "用模組為 3D 模型製作可重複拼接的紋理。",
       solidcraft: "根據標註尺寸的草圖設計 3D 列印零件。",
       notecraft: "記筆記，畫草圖。頁面會保留在應用程式內。",
-      mailcraft: "試用範例郵件，或匯入已儲存的 .eml 和 .mbox 檔案。在 Mac 上，Get 會建立 Mac 版。",
+      mailcraft:
+        "試用範例郵件，或匯入已儲存的 .eml 和 .mbox 檔案。在 Mac 上，Get 會建立 Mac 版。",
       artcraft: "用 AI 產生圖片和影片。",
       anicraft: "製作二維向量動畫。",
       fontcraft: "比較和管理字型。",
