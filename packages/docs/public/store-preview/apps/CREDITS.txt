@@ -3236,3 +3236,7 @@ Super Productivity 20.4.0WB web app on Linux, Dec 27, 2026. Native crop of the t
 Clip on the Chrome DevTools app page, recorded by us on Dec 27, 2026. The poster is the clip's first frame.
   /store-preview/apps/chrome-devtools-clip.mp4, chrome-devtools-clip.webp, chrome-devtools-clip-960.webp, chrome-devtools-clip-640.webp
   Recorded in Chrome DevTools inspecting an invented Lumen Desk pricing page. The page animates the space between cards and the Styles panel shows the changing value. We combined two views recorded frame by frame (with DevTools screencast preview off) and adjusted the timing with dedupe and holds, no motion interpolation.
+
+Clip on the Excalidraw guide, recorded by us on Dec 27, 2026. The poster is the clip's first frame.
+  /store-preview/guides/excalidraw/excalidraw-stroke-clip.mp4, excalidraw-stroke-clip.webp
+  Recorded in Excalidraw (MIT) web edition applying a muted blue stroke to two selected boxes with a custom hex color. We captured it frame by frame and sped it up.
