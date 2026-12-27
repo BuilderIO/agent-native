@@ -199,7 +199,8 @@ export const typoraAlternatives: AlternativesGuide = {
           },
           {
             kind: "bad",
-            emphasis: "not being able to open other directories than /Documents",
+            emphasis:
+              "not being able to open other directories than /Documents",
             text: "Only complaint I had was not being able to open other directories than /Documents. But I learned access can be given with Flatseal.",
             source: "Flathub, 2025",
             url: "https://flathub.org/apps/com.zettlr.Zettlr",
