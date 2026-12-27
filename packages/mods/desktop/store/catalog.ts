@@ -256,12 +256,6 @@ const curatedExtraApps = (t3Id: string, t3Name: string) =>
       "Sketch melodies and arrange music in a piano roll sequencer on an Apple silicon Mac.",
     ],
     [
-      "handy",
-      "Handy",
-      "Audio",
-      "Dictate into any text field with speech recognition on your Mac.",
-    ],
-    [
       "audacity",
       "Audacity",
       "Audio",

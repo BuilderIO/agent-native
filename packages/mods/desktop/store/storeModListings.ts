@@ -128,7 +128,6 @@ export const nativeToolListings = [
       "Find missing and changed files in two folders from the menu bar.",
     ),
   },
-  ...handyToolListings,
 ] as const;
 
 export const immichModListings = [
