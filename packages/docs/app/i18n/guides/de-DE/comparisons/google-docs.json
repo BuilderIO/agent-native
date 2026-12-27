@@ -1037,12 +1037,12 @@
       "t": "Was Google Docs umfasst"
     },
     "gr:alternatives/google-docs:GenOffice Docs:Performance.s": {
-      "h": "543232642982",
-      "t": "Wir haben GenOffice Docs aus dem Geschwindigkeitstest ausgeschlossen, weil wir keine der drei Aufgaben zuverlässig in der Praxis messen konnten."
+      "h": "a1726b606be0",
+      "t": "Unser Zeitmesswerkzeug unterstützte GenOffice Docs nicht für die drei Aufgaben im veranschaulichten Word-Test. In einem [separaten Test mit einem 2,400-seitigen Dokument](https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/genoffice-writer/README.md) erhielt GenOffice Docs ein D und LibreOffice Writer ein A."
     },
     "gr:alternatives/google-docs:GenOffice Docs:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Nicht getestet"
+      "h": "f83d298e6751",
+      "t": "Nicht bewertet"
     },
     "gr:alternatives/google-docs:Google Docs:Compatibility.s": {
       "h": "81dca15370a6",

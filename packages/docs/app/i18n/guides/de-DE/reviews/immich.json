@@ -408,22 +408,6 @@
       "h": "51e3a01219f2",
       "t": "Nicht getestet"
     },
-    "gr:reviews/immich:Immich:Performance.s": {
-      "h": "d3cc1a521557",
-      "t": "Bei einem Testlauf mit 300 Fotos luden Immich und Ente die Bibliothek jeweils in weniger als einer Sekunde erneut. Das ging für einen fairen Vergleich in unserem Test zu schnell. Daher hatten wir nur zwei der drei nötigen Aufgaben für eine Leistungsbewertung."
-    },
-    "gr:reviews/immich:Immich:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "Nicht bewertet"
-    },
-    "gr:reviews/immich:Ente Photos:Performance.s": {
-      "h": "2e58365efe0c",
-      "t": "Ein selbst gehosteter Ente-Server mit dem standardmäßigen Ratenlimit nahm in einem Durchgang nur 400 von 520 Fotos an. Deshalb testeten wir mit 300 Fotos. In dieser Größe luden Ente und Immich die Bibliothek jeweils in weniger als einer Sekunde erneut. Das ging für einen fairen Vergleich in unserem Test zu schnell. Daher hatten wir nur zwei der drei nötigen Aufgaben für eine Leistungsbewertung."
-    },
-    "gr:reviews/immich:Ente Photos:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "Nicht bewertet"
-    },
     "rev:immich:note:automatic-phone-backup": {
       "h": "6b1dcade3a9b",
       "t": "Beide Apps können Fotos auf iPhone und Android automatisch sichern. Bei Immich können Sie Alben auswählen. Sie brauchen die Vollversion von Immich, da Ihr Smartphone keine Verbindung zur hier verfügbaren Kopie herstellen kann."
@@ -535,6 +519,10 @@
     "hl:immich[4].source": {
       "h": "c129f189b2ed",
       "t": "Hacker News, 2025"
+    },
+    "rev:immich:perf": {
+      "h": "0cbd18b2c1ab",
+      "t": "Mit bereits 3,900 Fotos in der Bibliothek brauchte **Immich 25 Sekunden, um 300 weitere Fotos hinzuzufügen und jede Vorschau anzuzeigen**. Ente Photos brauchte 1 Minute und 53 Sekunden. Das Herunterladen desselben Albums dauerte in Immich 0.95 Sekunden und in Ente 13.75 Sekunden.\n\nDie erste Anmeldung in einem neuen Browser dauerte in Immich 0.55 Sekunden und in Ente 5.73 Sekunden. In der Praxis luden beide Apps eine geöffnete Bibliothek in unter einer Sekunde neu, daher haben wir diese alltägliche Aufgabe durch die erste Anmeldung ersetzt."
     }
   }
 }

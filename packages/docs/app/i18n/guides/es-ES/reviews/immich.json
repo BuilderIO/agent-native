@@ -408,22 +408,6 @@
       "h": "51e3a01219f2",
       "t": "No probado"
     },
-    "gr:reviews/immich:Immich:Performance.s": {
-      "h": "d3cc1a521557",
-      "t": "En una prueba con 300 fotos, Immich y Ente volvieron a cargar la biblioteca en menos de un segundo. Es demasiado rápido para que nuestra prueba permita compararlos de forma justa, así que solo pudimos evaluar dos de las tres tareas necesarias para obtener una nota de velocidad."
-    },
-    "gr:reviews/immich:Immich:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "Sin calificar"
-    },
-    "gr:reviews/immich:Ente Photos:Performance.s": {
-      "h": "2e58365efe0c",
-      "t": "Un servidor de Ente alojado por cuenta propia con el límite de velocidad predeterminado solo aceptó 400 de las 520 fotos de un lote, así que hicimos la prueba con 300. Con esa cantidad, Ente e Immich volvieron a cargar la biblioteca en menos de un segundo. Es demasiado rápido para que nuestra prueba permita compararlos de forma justa, así que solo pudimos evaluar dos de las tres tareas necesarias para obtener una nota de velocidad."
-    },
-    "gr:reviews/immich:Ente Photos:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "Sin calificar"
-    },
     "rev:immich:note:automatic-phone-backup": {
       "h": "6b1dcade3a9b",
       "t": "Ambas aplicaciones pueden hacer copias de seguridad automáticas de las fotos en iPhone y Android, e Immich permite elegir álbumes. Necesitas la versión completa de Immich porque tu teléfono no puede conectarse a la copia disponible aquí."
@@ -535,6 +519,10 @@
     "hl:immich[4].source": {
       "h": "c129f189b2ed",
       "t": "Hacker News, 2025"
+    },
+    "rev:immich:perf": {
+      "h": "0cbd18b2c1ab",
+      "t": "Con 3,900 fotos ya en la biblioteca, **Immich tardó 25 segundos en añadir 300 más y mostrar todas las vistas previas**. Ente Photos tardó 1 minuto y 53 segundos. Descargar el mismo álbum llevó 0.95 segundos en Immich y 13.75 segundos en Ente.\n\nEl primer inicio de sesión en un navegador nuevo llevó 0.55 segundos en Immich y 5.73 segundos en Ente. En la práctica, ambas aplicaciones recargaron una biblioteca abierta en menos de un segundo, así que sustituimos esa tarea cotidiana por el primer inicio de sesión."
     }
   }
 }

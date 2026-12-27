@@ -138,8 +138,8 @@
       "t": "**Ein gesprochenes New paragraph bleibt Worte.** „New paragraph“ wurde eingetippt, statt einen neuen Absatz zu beginnen."
     },
     "alt:wispr-flow:app:hex.rev.bad[2]": {
-      "h": "96a3c6d60ea0",
-      "t": "**Wenn du Hex zum ersten Mal öffnest, werden automatisch mehr als 730 MB an Modellen zur Sprach- und Textbereinigung heruntergeladen.**"
+      "h": "a7c8e4f0db64",
+      "t": "**Auf unserem Mac hat Hex beim ersten Öffnen automatisch etwa 733 MB Sprachmodelldateien heruntergeladen.**"
     },
     "alt:wispr-flow:app:hex.rev.bad[3]": {
       "h": "d9cbac461c9b",
@@ -382,8 +382,8 @@
       "t": "passt zu Ihnen, wenn Sie Offline-Diktat wollen, das an Ihrem Cursor mit entfernten Füllwörtern einfügt; prüfen Sie die Namen, die es schreibt, auch solche, die Sie zu seinem Vokabular hinzugefügt haben"
     },
     "orig:wispr-flow:ch[0].free": {
-      "h": "2c3d57d5721c",
-      "t": "Kostenlos und Open Source (MIT). Hex lädt Modelle zur Sprach- und Textbereinigung beim ersten Öffnen automatisch herunter."
+      "h": "a18d22d76d2b",
+      "t": "Kostenlos und Open Source (MIT). Hex lädt Sprachmodelle beim ersten Öffnen automatisch herunter."
     },
     "orig:wispr-flow:ch[0].src": {
       "h": "426df2a93f3e",

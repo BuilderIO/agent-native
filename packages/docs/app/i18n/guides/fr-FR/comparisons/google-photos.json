@@ -724,22 +724,6 @@
       "h": "51e3a01219f2",
       "t": "Non testé"
     },
-    "gr:alternatives/google-photos:Immich:Performance.s": {
-      "h": "d3cc1a521557",
-      "t": "Lors d’un essai avec 300 photos, Immich et Ente ont tous deux rechargé la bibliothèque en moins d’une seconde. C’est trop rapide pour que notre test permette une comparaison équitable : nous n’avons donc pu effectuer que deux des trois tâches nécessaires pour attribuer une note de vitesse."
-    },
-    "gr:alternatives/google-photos:Immich:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "Non évalué"
-    },
-    "gr:alternatives/google-photos:Ente Photos:Performance.s": {
-      "h": "2e58365efe0c",
-      "t": "Un serveur Ente auto-hébergé avec la limite de débit par défaut n’a accepté que 400 des 520 photos d’un envoi groupé. Nous avons donc fait l’essai avec 300 photos. À cette taille, Ente et Immich ont tous deux rechargé la bibliothèque en moins d’une seconde. C’est trop rapide pour que notre test permette une comparaison équitable : nous n’avons donc pu effectuer que deux des trois tâches nécessaires pour attribuer une note de vitesse."
-    },
-    "gr:alternatives/google-photos:Ente Photos:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "Non évalué"
-    },
     "alt:google-photos:orig.rev.q[4].text": {
       "h": "b54d4819cb22",
       "t": "Je déteste que Google Photos ne semble plus pouvoir synchroniser automatiquement les photos avec votre ordinateur."
@@ -747,6 +731,62 @@
     "alt:google-photos:orig.rev.q[4].source": {
       "h": "6c28bd25fb65",
       "t": "Hacker News, 2023"
+    },
+    "orig:google-photos:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "Notre méthode de chronométrage et chaque essai"
+    },
+    "orig:google-photos:perf.summary": {
+      "h": "0cbd18b2c1ab",
+      "t": "Avec 3,900 photos déjà dans la bibliothèque, **Immich a pris 25 secondes pour ajouter 300 photos supplémentaires et afficher chaque aperçu**. Ente Photos a pris 1 minute et 53 secondes. Le téléchargement du même album a pris 0.95 seconde dans Immich et 13.75 secondes dans Ente.\n\nLa première connexion dans un nouveau navigateur a pris 0.55 seconde dans Immich et 5.73 secondes dans Ente. Dans la pratique, les deux applications rechargeaient une bibliothèque déjà ouverte en moins d'une seconde, nous avons donc remplacé cette tâche quotidienne par la première connexion."
+    },
+    "orig:google-photos:perf.scope": {
+      "h": "1e8edd03bca7",
+      "t": "Médiane de trois séries sur un même ordinateur Linux · 26-27 décembre 2026"
+    },
+    "orig:google-photos:perf.method": {
+      "h": "6671b4b127b0",
+      "t": "Nous avons exécuté les deux applications web auto-hébergées dans Chromium sur le même ordinateur Linux, l'une après l'autre. Nous avons créé 4,200 fichiers distincts à partir de 13 photos en modifiant leurs dates et leurs noms. Après chaque import, nous avons vérifié immédiatement les 300 aperçus, puis toutes les 10 secondes jusqu'à ce qu'ils soient prêts. Nous avons chronométré la connexion jusqu'à ce que le premier écran soit net. Les deux applications ont renvoyé un seul fichier ZIP. Après le chronométrage, nous avons vérifié chaque fichier original octet par octet."
+    },
+    "orig:google-photos:perf.limits": {
+      "h": "40265e2ad216",
+      "t": "Les temps d'Ente incluent le chiffrement et le déchiffrement. Sa liste facultative de villes n'a pas pu se charger hors ligne. Lors d'essais précédents, la limite par défaut d'Ente autorisait 400 fichiers sur 520 dans un seul lot. Nous avons laissé les limites inchangées et utilisé des lots de 300 fichiers. Nous n'avons pas testé la sauvegarde depuis un téléphone, la connexion Internet ni Google Photos."
+    },
+    "orig:google-photos:perf.note": {
+      "h": "a6b2ff65d9d4",
+      "t": "Immich est passé en premier à la série 1 et Ente aux séries 2 et 4. Nous avons abandonné la série 3 pour les deux applications après que deux images sont arrivées dans le désordre dans Ente, y compris lors de la seule nouvelle tentative. La série 4 l'a remplacée. Les relevés du processeur incluent les applications elles-mêmes, nous n'avons donc pas pu comparer séparément l'utilisation en arrière-plan."
+    },
+    "orig:google-photos:perf.short[c14af7083c40]": {
+      "h": "865e89de78d9",
+      "t": "Import"
+    },
+    "orig:google-photos:perf.short[3c5cbd28599d]": {
+      "h": "636cfa13531d",
+      "t": "Première connexion"
+    },
+    "orig:google-photos:perf.short[d29bf05af23b]": {
+      "h": "d6eafe823591",
+      "t": "Téléchargement"
+    },
+    "cmp:google-photos:trial.scope": {
+      "h": "1e8edd03bca7",
+      "t": "Médiane de trois séries sur un même ordinateur Linux · 26-27 décembre 2026"
+    },
+    "cmp:google-photos:trial.summary": {
+      "h": "0cbd18b2c1ab",
+      "t": "Avec 3,900 photos déjà dans la bibliothèque, **Immich a pris 25 secondes pour ajouter 300 photos supplémentaires et afficher chaque aperçu**. Ente Photos a pris 1 minute et 53 secondes. Le téléchargement du même album a pris 0.95 seconde dans Immich et 13.75 secondes dans Ente.\n\nLa première connexion dans un nouveau navigateur a pris 0.55 seconde dans Immich et 5.73 secondes dans Ente. Dans la pratique, les deux applications rechargeaient une bibliothèque déjà ouverte en moins d'une seconde, nous avons donc remplacé cette tâche quotidienne par la première connexion."
+    },
+    "cmp:google-photos:trial.method": {
+      "h": "67ba25901824",
+      "t": "Nous avons exécuté les deux applications web auto-hébergées dans Chromium sur le même ordinateur Linux, l'une après l'autre. Nous avons créé 4,200 fichiers distincts à partir de 13 photos en modifiant leurs dates et leurs noms. Après chaque import, nous avons vérifié immédiatement les 300 aperçus, puis toutes les 10 secondes jusqu'à ce qu'ils soient prêts. Nous avons chronométré la connexion jusqu'à ce que le premier écran soit net. Les deux applications ont renvoyé un seul fichier ZIP. Après le chronométrage, nous avons vérifié chaque fichier original octet par octet. Les temps d'Ente incluent le chiffrement et le déchiffrement. Sa liste facultative de villes n'a pas pu se charger hors ligne. Lors d'essais précédents, la limite par défaut d'Ente autorisait 400 fichiers sur 520 dans un seul lot. Nous avons laissé les limites inchangées et utilisé des lots de 300 fichiers. Nous n'avons pas testé la sauvegarde depuis un téléphone, la connexion Internet ni Google Photos. Immich est passé en premier à la série 1 et Ente aux séries 2 et 4. Nous avons abandonné la série 3 pour les deux applications après que deux images sont arrivées dans le désordre dans Ente, y compris lors de la seule nouvelle tentative. La série 4 l'a remplacée. Les relevés du processeur incluent les applications elles-mêmes, nous n'avons donc pas pu comparer séparément l'utilisation en arrière-plan."
+    },
+    "cmp:google-photos:trial.gn[Immich]": {
+      "h": "f668a8c46b35",
+      "t": "Nous avons chronométré des applications web auto-hébergées sur un ordinateur Linux. La première connexion dans un nouveau navigateur inclut l'attente des aperçus nets. Ente chiffre et déchiffre aussi les photos dans le navigateur."
+    },
+    "cmp:google-photos:trial.gn[Ente Photos]": {
+      "h": "f668a8c46b35",
+      "t": "Nous avons chronométré des applications web auto-hébergées sur un ordinateur Linux. La première connexion dans un nouveau navigateur inclut l'attente des aperçus nets. Ente chiffre et déchiffre aussi les photos dans le navigateur."
     }
   }
 }

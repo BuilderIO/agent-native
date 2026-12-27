@@ -701,7 +701,7 @@ const frFR = {
     listing: {
       hex: {
         overview:
-          "Dictez un message ou un brouillon sur un Mac Apple silicon sous macOS 15 ou version ultérieure.\n\nLa première fois que vous ouvrez Hex, plus de 730 MB de modèles de nettoyage vocal et textuel sont téléchargés automatiquement. L’application de 49.8 MB est distincte. Une fois les modèles prêts, vous pouvez dicter hors ligne.\n\nLa démo montre Hex sous Linux.",
+          "Dictez un message ou un brouillon sur un Mac Apple silicon sous macOS 15 ou une version ultérieure.\n\nSur notre Mac, Hex a automatiquement téléchargé environ 733 MB de fichiers de modèle vocal la première fois que nous l'avons ouvert. L'application de 49.8 MB est distincte. Une fois les modèles prêts, vous pouvez dicter hors ligne.\n\nLa démo montre Hex sous Linux.",
         features: {
           "0": "Collez le texte dicté au curseur",
           "1": "Supprimez les mots parasites",

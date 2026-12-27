@@ -1037,12 +1037,12 @@
       "t": "Google Docs में क्या शामिल है"
     },
     "gr:alternatives/google-docs:GenOffice Docs:Performance.s": {
-      "h": "543232642982",
-      "t": "हमने GenOffice Docs को स्पीड टेस्ट में शामिल नहीं किया, क्योंकि व्यवहार में तीनों कामों का समय भरोसेमंद तरीके से मापना संभव नहीं था।"
+      "h": "a1726b606be0",
+      "t": "हमारे टाइमिंग टूल ने सचित्र Word परीक्षण के तीन कार्यों के लिए GenOffice Docs का समर्थन नहीं किया। [2,400-पृष्ठ दस्तावेज़ पर एक अलग परीक्षण](https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/genoffice-writer/README.md) में, GenOffice Docs को D और LibreOffice Writer को A मिला।"
     },
     "gr:alternatives/google-docs:GenOffice Docs:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "परीक्षण नहीं किया गया"
+      "h": "f83d298e6751",
+      "t": "ग्रेड नहीं दिया गया"
     },
     "gr:alternatives/google-docs:Google Docs:Compatibility.s": {
       "h": "81dca15370a6",

@@ -1037,12 +1037,12 @@
       "t": "Google Docs에 포함된 것"
     },
     "gr:alternatives/google-docs:GenOffice Docs:Performance.s": {
-      "h": "543232642982",
-      "t": "실제로 세 작업 중 어느 것도 안정적으로 시간을 측정할 수 없어 GenOffice Docs는 속도 테스트에서 제외했습니다."
+      "h": "a1726b606be0",
+      "t": "저희 타이밍 도구는 그림으로 설명된 Word 테스트의 세 가지 작업에서 GenOffice Docs를 지원하지 않았습니다. [2,400페이지 문서에 대한 별도의 테스트](https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/genoffice-writer/README.md)에서 GenOffice Docs는 D를, LibreOffice Writer는 A를 받았습니다."
     },
     "gr:alternatives/google-docs:GenOffice Docs:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "테스트하지 않음"
+      "h": "f83d298e6751",
+      "t": "등급 없음"
     },
     "gr:alternatives/google-docs:Google Docs:Compatibility.s": {
       "h": "81dca15370a6",

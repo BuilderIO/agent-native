@@ -408,22 +408,6 @@
       "h": "51e3a01219f2",
       "t": "Non testé"
     },
-    "gr:reviews/immich:Immich:Performance.s": {
-      "h": "d3cc1a521557",
-      "t": "Lors d’un essai avec 300 photos, Immich et Ente ont tous deux rechargé la photothèque en moins d’une seconde. C’est trop rapide pour comparer équitablement les résultats de notre test : nous n’avons donc pu réaliser que deux des trois tâches nécessaires pour attribuer une note de vitesse."
-    },
-    "gr:reviews/immich:Immich:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "Non évalué"
-    },
-    "gr:reviews/immich:Ente Photos:Performance.s": {
-      "h": "2e58365efe0c",
-      "t": "Avec les limites de débit par défaut, un serveur Ente auto-hébergé n’a accepté que 400 photos sur 520 en un seul envoi. Nous avons donc fait l’essai avec 300 photos. À cette taille, Ente et Immich ont tous deux rechargé la photothèque en moins d’une seconde. C’est trop rapide pour comparer équitablement les résultats de notre test : nous n’avons donc pu réaliser que deux des trois tâches nécessaires pour attribuer une note de vitesse."
-    },
-    "gr:reviews/immich:Ente Photos:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "Non évalué"
-    },
     "rev:immich:note:automatic-phone-backup": {
       "h": "6b1dcade3a9b",
       "t": "Les deux applications peuvent sauvegarder automatiquement vos photos sur iPhone et Android. Immich vous permet aussi de choisir des albums. Vous avez besoin de la version complète d’Immich, car votre téléphone ne peut pas se connecter à la copie disponible ici."
@@ -535,6 +519,10 @@
     "hl:immich[4].source": {
       "h": "c129f189b2ed",
       "t": "Hacker News, 2025"
+    },
+    "rev:immich:perf": {
+      "h": "0cbd18b2c1ab",
+      "t": "Avec 3,900 photos déjà dans la bibliothèque, **Immich a pris 25 secondes pour ajouter 300 photos supplémentaires et afficher chaque aperçu**. Ente Photos a pris 1 minute et 53 secondes. Le téléchargement du même album a pris 0.95 seconde dans Immich et 13.75 secondes dans Ente.\n\nLa première connexion dans un nouveau navigateur a pris 0.55 seconde dans Immich et 5.73 secondes dans Ente. Dans la pratique, les deux applications rechargeaient une bibliothèque déjà ouverte en moins d'une seconde, nous avons donc remplacé cette tâche quotidienne par la première connexion."
     }
   }
 }

@@ -1133,12 +1133,28 @@
       "t": "Word 包含的功能"
     },
     "gr:alternatives/word:GenOffice Docs:Performance.s": {
-      "h": "543232642982",
-      "t": "我们没有将 GenOffice Docs 纳入速度测试，因为实际操作中，我们无法可靠地测量这三项任务的耗时。"
+      "h": "a1726b606be0",
+      "t": "我们的计时工具不支持图示 Word 测试中的三个任务所使用的 GenOffice Docs。在[一项针对 2,400 页文档的单独测试](https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/genoffice-writer/README.md)中，GenOffice Docs 得分为 D，LibreOffice Writer 得分为 A。"
     },
     "gr:alternatives/word:GenOffice Docs:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未经测试"
+      "h": "f83d298e6751",
+      "t": "未评分"
+    },
+    "cmp:word:add[0].scope": {
+      "h": "f15cb4c5073c",
+      "t": "在一台 Mac 上进行三轮测试，2026年12月26日和27日"
+    },
+    "cmp:word:add[0].metric": {
+      "h": "bc6add2ecb65",
+      "t": "编辑一份 2,400 页的 Word 文档"
+    },
+    "cmp:word:add[0].summary": {
+      "h": "b8f59e0e0c40",
+      "t": "**LibreOffice Writer 打开文档并编辑最后一行用了 2.74 秒，GenOffice Docs 用了 34.92 秒。** GenOffice 中文字出现得更早，但我们需要等到最后一页。约 33 秒花在等待全部 2,400 页加载完成上。较短的文档感受可能不同。\n\nGenOffice 三次打开时间从 32.26 秒到 46.86 秒不等，差距占中位数的 42%。由于这种差异不会改变任何一方的评级，我们在三轮后就停止了。即使从两款应用的每次运行中减去加载等待时间，GenOffice 仍然是 D 级（20.6 分）。\n\nGenOffice Docs 获评 D 级，LibreOffice Writer 获评 A 级。我们在带图示的 Word 测试中使用了不同的文件和任务，因此两个测试之间的评级不可直接比较。"
+    },
+    "cmp:word:add[0].method": {
+      "h": "2dc4e3c5370b",
+      "t": "我们在同一台 Mac 上每轮都重启每款应用，并采用三次计时中的中间值。我们先打开一个短文件，然后计时通过文件选择器打开一份 837,604 词的文档、跳到末尾并删除最后一个数字。我们还计时了删除该数字并将新副本原地保存，以及将 “sluice” 替换为 “floodgate” 共 2,743 次的操作。\n\n在我们三页测试文件的两次 PDF 导出中，GenOffice 都将一行拆到了第 2 页底部和第 3 页顶部，截断了字母。Writer 导出正确。我们在计时前选择了“全部替换”而不是 PDF 导出。第一轮之后，在任何人查看计时结果之前，由于计时器不断拒绝保存窗口，我们将两款应用的操作从“另存为”改成了“保存”。一次练习运行失败后，我们将文件检查之间允许的最长间隔从 10 毫秒提高到 50 毫秒。\n\n两款应用均在未登录但可联网的状态下运行。GenOffice 在启动时和任务之间会自动建立连接。我们测试了 GenOffice 0.15.259 和 LibreOffice 26.8.4.1。GenOffice 提示了 0.15.893，我们没有安装它。"
     }
   }
 }

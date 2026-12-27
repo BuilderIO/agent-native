@@ -138,8 +138,8 @@
       "t": "**Un nouveau paragraphe prononcé reste des mots.** « New paragraph » a été tapé au lieu de commencer un nouveau paragraphe."
     },
     "alt:wispr-flow:app:hex.rev.bad[2]": {
-      "h": "96a3c6d60ea0",
-      "t": "**La première fois que vous ouvrez Hex, plus de 730 MB de modèles de nettoyage vocal et textuel sont téléchargés automatiquement.**"
+      "h": "a7c8e4f0db64",
+      "t": "**Sur notre Mac, Hex a automatiquement téléchargé environ 733 MB de fichiers de modèle vocal la première fois que nous l'avons ouvert.**"
     },
     "alt:wispr-flow:app:hex.rev.bad[3]": {
       "h": "d9cbac461c9b",
@@ -382,8 +382,8 @@
       "t": "vous convient si vous voulez une dictée hors ligne qui colle à votre curseur avec les mots de remplissage supprimés ; vérifiez les noms qu'il écrit, même ceux que vous avez ajoutés à son vocabulaire"
     },
     "orig:wispr-flow:ch[0].free": {
-      "h": "2c3d57d5721c",
-      "t": "Gratuit et open source (MIT). Hex télécharge automatiquement des modèles de nettoyage vocal et textuel à la première ouverture."
+      "h": "a18d22d76d2b",
+      "t": "Gratuit et open source (MIT). Hex télécharge automatiquement les modèles vocaux à la première ouverture."
     },
     "orig:wispr-flow:ch[0].src": {
       "h": "426df2a93f3e",

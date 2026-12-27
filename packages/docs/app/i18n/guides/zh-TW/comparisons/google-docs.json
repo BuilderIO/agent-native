@@ -1037,12 +1037,12 @@
       "t": "Google Docs 包含什麼"
     },
     "gr:alternatives/google-docs:GenOffice Docs:Performance.s": {
-      "h": "543232642982",
-      "t": "我們沒有將 GenOffice Docs 納入速度測試，因為實際操作時，無法可靠地計時這三項工作。"
+      "h": "a1726b606be0",
+      "t": "我們的計時工具不支援圖示 Word 測試中三項工作所使用的 GenOffice Docs。在[一項針對 2,400 頁文件的個別測試](https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/genoffice-writer/README.md)中，GenOffice Docs 得到 D，LibreOffice Writer 得到 A。"
     },
     "gr:alternatives/google-docs:GenOffice Docs:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未測試"
+      "h": "f83d298e6751",
+      "t": "未評級"
     },
     "gr:alternatives/google-docs:Google Docs:Compatibility.s": {
       "h": "81dca15370a6",

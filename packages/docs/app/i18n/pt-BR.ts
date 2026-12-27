@@ -697,7 +697,7 @@ const ptBR = {
     listing: {
       hex: {
         overview:
-          "Dite uma mensagem ou um rascunho em um Mac com Apple silicon executando macOS 15 ou posterior.\n\nNa primeira vez que você abre o Hex, mais de 730 MB de modelos de limpeza de fala e texto são baixados automaticamente. O aplicativo de 49.8 MB é separado. Quando os modelos estiverem prontos, você pode ditar offline.\n\nA demo mostra o Hex no Linux.",
+          "Dite uma mensagem ou um rascunho em um Mac com Apple silicon executando macOS 15 ou posterior.\n\nNo nosso Mac, o Hex baixou automaticamente cerca de 733 MB de arquivos de modelo de fala na primeira vez que o abrimos. O app de 49.8 MB é separado. Quando os modelos estiverem prontos, você pode ditar offline.\n\nA demonstração mostra o Hex no Linux.",
         features: {
           "0": "Cole o texto ditado no cursor",
           "1": "Remova palavras de preenchimento",
