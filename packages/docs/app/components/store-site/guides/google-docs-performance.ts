@@ -1,7 +1,7 @@
 import type { Trial } from "../store-fieldwork";
 
 const summary =
-  "**Replacing a word 3,599 times took WordCraft half a second and Google Docs 15 seconds.** Undoing it took 0.36 seconds in WordCraft and 21 in Google Docs. Downloading a Word file was closer, at 0.69 and 1.13 seconds.";
+  "**Replacing a word 3,599 times took WordCraft half a second and Google Docs 15 seconds.** Undoing it took 0.36 seconds in WordCraft and 21 in Google Docs. Downloading a Word file was closer, at 0.69 and 1.13 seconds. We also planned to time pasting, but in WordCraft 0.21.0 on the web, pasting with Command-V left the page blank in both of our tries.";
 
 export const googleDocsTrial: Trial = {
   fullGroup: true,

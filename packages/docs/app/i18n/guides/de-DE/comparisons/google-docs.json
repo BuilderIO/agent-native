@@ -1069,8 +1069,8 @@
       "t": "Bearbeiten und Herunterladen einer Word-Datei mit 116,000 Wörtern"
     },
     "cmp:google-docs:trial.summary": {
-      "h": "34c3ff405765",
-      "t": "**Das Ersetzen eines Wortes 3,599 Mal dauerte in WordCraft eine halbe Sekunde und in Google Docs 15 Sekunden.** Das Rückgängig machen dauerte in WordCraft 0.36 Sekunden und in Google Docs 21 Sekunden. Das Herunterladen einer Word-Datei lag näher beieinander, bei 0.69 und 1.13 Sekunden."
+      "h": "5964590384e1",
+      "t": "**Das Ersetzen eines Wortes 3,599 Mal dauerte in WordCraft eine halbe Sekunde und in Google Docs 15 Sekunden.** Das Rückgängig machen dauerte in WordCraft 0.36 Sekunden und in Google Docs 21 Sekunden. Das Herunterladen einer Word-Datei lag näher beieinander, bei 0.69 und 1.13 Sekunden. Wir wollten auch die Zeit fürs Einfügen messen, aber in WordCraft 0.21.0 im Web blieb die Seite beim Einfügen mit Command-V in beiden Versuchen leer."
     },
     "cmp:google-docs:trial.method": {
       "h": "bafe624143de",

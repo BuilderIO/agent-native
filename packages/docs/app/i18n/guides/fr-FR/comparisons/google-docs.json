@@ -1069,8 +1069,8 @@
       "t": "Modification et téléchargement d’un fichier Word de 116,000 mots"
     },
     "cmp:google-docs:trial.summary": {
-      "h": "34c3ff405765",
-      "t": "**Le remplacement d’un mot 3,599 fois a pris une demi-seconde à WordCraft et 15 secondes à Google Docs.** L’annulation a pris 0.36 seconde dans WordCraft et 21 secondes dans Google Docs. Le téléchargement d’un fichier Word a été plus serré, avec 0.69 et 1.13 secondes."
+      "h": "5964590384e1",
+      "t": "**Le remplacement d’un mot 3,599 fois a pris une demi-seconde à WordCraft et 15 secondes à Google Docs.** L’annulation a pris 0.36 seconde dans WordCraft et 21 secondes dans Google Docs. Le téléchargement d’un fichier Word a été plus serré, avec 0.69 et 1.13 secondes. Nous comptions aussi chronométrer le collage, mais dans WordCraft 0.21.0 sur le web, coller avec Command-V a laissé la page vide lors de nos deux essais."
     },
     "cmp:google-docs:trial.method": {
       "h": "bafe624143de",
