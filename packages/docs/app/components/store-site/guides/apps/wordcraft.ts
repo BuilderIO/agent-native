@@ -82,7 +82,7 @@ export const wordcraft: AppGuide = {
           app: "Word file saved by WordCraft, reopened in Word",
           cells: [
             { status: "partial", text: "9 of 12 came back right" },
-            "**Only 4 of 12 looked right in both apps.** That’s what the grade measures. In one of the three that came back wrong in Word, a table lost its black shading and its white headings turned black on white.",
+            "**Only 4 of 12 looked right in both apps.** One table came back to Word with black headings on white instead of white on black.",
           ],
         },
         {
@@ -96,7 +96,7 @@ export const wordcraft: AppGuide = {
           app: "Long tables in a PDF",
           cells: [
             { status: "partial", text: "44 pages became 53" },
-            "A 44-page United Nations budget **became 53 pages** in WordCraft’s PDF. Check page references wherever a long table spans several pages.",
+            "**Long tables can push text onto later pages.** Check page references in the PDF before sharing it.",
           ],
         },
       ],
