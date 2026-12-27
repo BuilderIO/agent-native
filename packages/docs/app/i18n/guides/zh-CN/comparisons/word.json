@@ -1132,14 +1132,6 @@
       "h": "5bd6b25b51b2",
       "t": "Word 包含的功能"
     },
-    "gr:alternatives/word:GenOffice Docs:Performance.s": {
-      "h": "a1726b606be0",
-      "t": "我们的计时工具不支持图示 Word 测试中的三个任务所使用的 GenOffice Docs。在[一项针对 2,400 页文档的单独测试](https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/genoffice-writer/README.md)中，GenOffice Docs 得分为 D，LibreOffice Writer 得分为 A。"
-    },
-    "gr:alternatives/word:GenOffice Docs:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "未评分"
-    },
     "cmp:word:add[0].scope": {
       "h": "f15cb4c5073c",
       "t": "在一台 Mac 上进行三轮测试，2026年12月26日和27日"
@@ -1155,6 +1147,10 @@
     "cmp:word:add[0].method": {
       "h": "2dc4e3c5370b",
       "t": "我们在同一台 Mac 上每轮都重启每款应用，并采用三次计时中的中间值。我们先打开一个短文件，然后计时通过文件选择器打开一份 837,604 词的文档、跳到末尾并删除最后一个数字。我们还计时了删除该数字并将新副本原地保存，以及将 “sluice” 替换为 “floodgate” 共 2,743 次的操作。\n\n在我们三页测试文件的两次 PDF 导出中，GenOffice 都将一行拆到了第 2 页底部和第 3 页顶部，截断了字母。Writer 导出正确。我们在计时前选择了“全部替换”而不是 PDF 导出。第一轮之后，在任何人查看计时结果之前，由于计时器不断拒绝保存窗口，我们将两款应用的操作从“另存为”改成了“保存”。一次练习运行失败后，我们将文件检查之间允许的最长间隔从 10 毫秒提高到 50 毫秒。\n\n两款应用均在未登录但可联网的状态下运行。GenOffice 在启动时和任务之间会自动建立连接。我们测试了 GenOffice 0.15.259 和 LibreOffice 26.8.4.1。GenOffice 提示了 0.15.893，我们没有安装它。"
+    },
+    "cmp:word:trial.gn[GenOffice Docs]": {
+      "h": "dac4aeaccd5b",
+      "t": "在 Mac 上，我们将 GenOffice Docs 与 LibreOffice Writer 进行了对比，任务是在一份 2,400 页的文档中打开、编辑、保存和替换文本。"
     }
   }
 }

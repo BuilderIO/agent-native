@@ -504,14 +504,6 @@
       "h": "645992b16433",
       "t": "PivotTable نفسه في إصدار GridCraft على الويب، بالإجمالي الكلي نفسه وقدره $147,567"
     },
-    "gr:reviews/univer:Univer Sheets:Performance.s": {
-      "h": "0b55850977f4",
-      "t": "لا تستطيع النسخة المجانية من Univer Sheets فتح ملف Excel أو حفظه، لذلك لا يمكنها تنفيذ المهام نفسها التي ينفذها Excel."
-    },
-    "gr:reviews/univer:Univer Sheets:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "لم يُختبر"
-    },
     "rev:univer:note:print-sheet": {
       "h": "e0fdd4f4ba2d",
       "t": "يتيح لك Excel اختيار المنطقة والاتجاه والمقياس. تتطلب الطباعة في Univer Sheets خطة مدفوعة."

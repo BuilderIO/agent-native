@@ -436,14 +436,6 @@
       "h": "6cd49c0652e4",
       "t": "Impossible à tester pour l'instant"
     },
-    "gr:alternatives/superhuman:Agent-Native Mail:Performance.s": {
-      "h": "6390bc643520",
-      "t": "Nous n’avons pas chronométré ces applications. Superhuman nécessite une offre payante."
-    },
-    "gr:alternatives/superhuman:Agent-Native Mail:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Non testé"
-    },
     "gr:alternatives/superhuman:Agent-Native Mail:User feedback.s": {
       "h": "bbe21f821464",
       "t": "Aucun avis public pour l’instant."
@@ -563,6 +555,10 @@
     "alt:superhuman:cred[1].text": {
       "h": "661dff04b06f",
       "t": "Clip Thunderbird : notre enregistrement d’un dossier Orders fictif - aucun vrai message."
+    },
+    "cmp:superhuman:speed[Agent-Native Mail]": {
+      "h": "8577b4ba11c3",
+      "t": "Nous avons chronométré la boîte de réception, la recherche et un fil de 44 messages contre Gmail dans Chrome sur un Mac M4 avec environ 200 conversations. Superhuman n’en faisait pas partie."
     }
   }
 }

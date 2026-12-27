@@ -628,14 +628,6 @@
       "h": "db20c231ef01",
       "t": "Typora रिलीज़ इतिहास"
     },
-    "gr:alternatives/typora:MarkText:Performance.s": {
-      "h": "2e47387a4838",
-      "t": "हमने MarkText का समय केवल Zettlr के विरुद्ध, Linux पर, प्रत्येक के तीन राउंड मापा। [Linux पर हमारा MarkText और Zettlr परीक्षण](/apps/reviews/marktext/#performance) देखें।"
-    },
-    "gr:alternatives/typora:MarkText:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "परीक्षण नहीं किया गया।"
-    },
     "cmp:typora:trial.summary": {
       "h": "7d098ddfad5e",
       "t": "Mac पर, **Zettlr लगभग पूरी किताब काटने और उसे PDF के रूप में save करने में तेज़ था, और Typora उसे web page के रूप में save करने में तेज़ था।** काटने में Typora में करीब 1.86 सेकंड और Zettlr में 0.24 लगे। PDF में Typora में करीब 6.2 सेकंड और Zettlr में 3.7, और web page (HTML) करीब Typora में 1.9 और Zettlr में 2.8 लगे।"
@@ -683,6 +675,10 @@
     "cmp:typora:add[0].scope": {
       "h": "da91f3222bcc",
       "t": "एक Mac पर तीन दौर · 27 दिसंबर, 2026"
+    },
+    "cmp:typora:speed[MarkText]": {
+      "h": "2bd4d96556e3",
+      "t": "हमने Linux पर Zettlr के विरुद्ध 1.8 MB की किताब काटने और सहेजने तथा HTML और PDF एक्सपोर्ट करने का समय मापा। Typora इस परीक्षण में नहीं था।"
     }
   }
 }

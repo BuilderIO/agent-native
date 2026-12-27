@@ -960,22 +960,6 @@
       "h": "a396f0d83273",
       "t": "اقرأ دليل Google Sheets"
     },
-    "gr:alternatives/excel:GenOffice Sheets:Performance.s": {
-      "h": "03a05db8ee33",
-      "t": "لم نتمكن من قياس وقت GenOffice Sheets مقابل Excel. في 22 ديسمبر، لم يعِد حساب مصنفنا ورفض فرز PivotTable الخاص به أو تحديثه. حصل على درجة B مقابل LibreOffice Calc في ثلاث مهام أخف في [اختبار Linux المنفصل](#performance)."
-    },
-    "gr:alternatives/excel:GenOffice Sheets:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "غير مقيّم"
-    },
-    "gr:alternatives/excel:Univer Sheets:Performance.s": {
-      "h": "0b55850977f4",
-      "t": "لا تستطيع النسخة المجانية من Univer Sheets فتح أو حفظ ملف Excel، لذا لا تستطيع فعل الأعمال نفسها كـ Excel."
-    },
-    "gr:alternatives/excel:Univer Sheets:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "لم يتم اختباره بعد"
-    },
     "cmp:excel:add[1].scope": {
       "h": "ac2dd7ee5b18",
       "t": "ثلاث جولات على جهاز Linux واحد، 26 ديسمبر 2026"
@@ -1035,6 +1019,14 @@
     "cmp:excel:add[2].method": {
       "h": "251d558a2375",
       "t": "وقّتنا أيضًا بدء كل تطبيق وفتح المصنف، لكن تلك الأوقات لا تُحسب نحو الدرجة، لأن كل تطبيق فُتح بحجم نافذته الخاص. للأعمال الخمسة الأخرى، كانت النوافذ كلها بالحجم نفسه. حتى 23 ديسمبر، كانت أوقات الفتح تُحسب. تركها غيّر درجة Excel من 63.9 إلى 58.4، وGridCraft من 34.3 إلى 29.0 وLibreOffice Calc من 75.7 إلى 77.0. لم يتغير أي حرف."
+    },
+    "cmp:excel:trial.gn[GenOffice Sheets]": {
+      "h": "4681cc78af3e",
+      "t": "على جهاز Mac، قارنا GenOffice Sheets بـ GridCraft في فتح مصنف وملف CSV، واللصق والحفظ مع 120,000 صف."
+    },
+    "cmp:excel:speed[Univer Sheets]": {
+      "h": "35617653983e",
+      "t": "قسنا زمن اللصق والملء وإعادة حساب 25,000 صف مقابل GridCraft في Chrome على Linux. ولم نستخدم ملفات Excel. وكان بإمكان المؤقت أن يتوقف متأخرًا بما يصل إلى 0.35 ثانية، وهو ما يكفي لتغيير الدرجة."
     }
   }
 }

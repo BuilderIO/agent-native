@@ -1036,14 +1036,6 @@
       "h": "b3f39a11a93e",
       "t": "Google Docs 包含什么"
     },
-    "gr:alternatives/google-docs:GenOffice Docs:Performance.s": {
-      "h": "a1726b606be0",
-      "t": "我们的计时工具不支持图示 Word 测试中的三个任务所使用的 GenOffice Docs。在[一项针对 2,400 页文档的单独测试](https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/genoffice-writer/README.md)中，GenOffice Docs 得分为 D，LibreOffice Writer 得分为 A。"
-    },
-    "gr:alternatives/google-docs:GenOffice Docs:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "未评分"
-    },
     "gr:alternatives/google-docs:Google Docs:Compatibility.s": {
       "h": "81dca15370a6",
       "t": "第一次测试时，我们分不清差异是来自应用还是来自替换字体。第二次测试在设置阶段停住了，没法检查字体，也没法给任何文件评分。"
@@ -1071,6 +1063,10 @@
     "cmp:google-docs:speed[ONLYOFFICE Document Editor]": {
       "h": "44e6e0bb622e",
       "t": "ONLYOFFICE Document Editor 的速度评级来自我们与 Microsoft Word 的测试。Google Docs 没有参与该测试。"
+    },
+    "cmp:google-docs:speed[GenOffice Docs]": {
+      "h": "4ce2a595e7ee",
+      "t": "Google Docs 未参加此次测试。在 Mac 上，我们将 GenOffice Docs 与 LibreOffice Writer 进行了对比，任务是在一份 2,400 页的文档中打开、编辑、保存和替换文本。"
     }
   }
 }

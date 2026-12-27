@@ -628,14 +628,6 @@
       "h": "db20c231ef01",
       "t": "Typora 릴리스 기록"
     },
-    "gr:alternatives/typora:MarkText:Performance.s": {
-      "h": "2e47387a4838",
-      "t": "Linux에서 라운드 세 번씩 Zettlr과만 MarkText를 측정했습니다. [Linux에서 당사 MarkText와 Zettlr 테스트](/apps/reviews/marktext/#performance)를 참조하세요."
-    },
-    "gr:alternatives/typora:MarkText:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "테스트하지 않음"
-    },
     "cmp:typora:trial.summary": {
       "h": "7d098ddfad5e",
       "t": "Mac에서는 **Zettlr이 책 거의 전체를 잘라 내고 PDF로 저장하는 속도가 더 빨랐고, Typora는 웹 페이지로 저장하는 속도가 더 빨랐습니다.** 자르기에는 Typora가 약 1.86초, Zettlr이 0.24초가 걸렸습니다. PDF는 Typora가 약 6.2초, Zettlr이 3.7초, 웹 페이지(HTML)는 Typora가 약 1.9초, Zettlr이 2.8초가 걸렸습니다."
@@ -683,6 +675,10 @@
     "cmp:typora:add[0].scope": {
       "h": "da91f3222bcc",
       "t": "한 대의 Mac에서 세 차례 테스트 · 2026년 12월 27일"
+    },
+    "cmp:typora:speed[MarkText]": {
+      "h": "2bd4d96556e3",
+      "t": "Linux에서 Zettlr과 비교해 1.8 MB 책을 자르고 저장하고 HTML과 PDF로 내보내는 시간을 측정했습니다. Typora는 이 테스트에 포함되지 않았습니다."
     }
   }
 }

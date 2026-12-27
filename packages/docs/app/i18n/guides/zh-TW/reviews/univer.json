@@ -504,14 +504,6 @@
       "h": "645992b16433",
       "t": "GridCraft 網頁版中的同一張樞紐分析表，總計同樣為 $147,567"
     },
-    "gr:reviews/univer:Univer Sheets:Performance.s": {
-      "h": "0b55850977f4",
-      "t": "Univer Sheets 免費版無法開啟或儲存 Excel 檔案，因此無法完成與 Excel 相同的工作。"
-    },
-    "gr:reviews/univer:Univer Sheets:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未測試"
-    },
     "rev:univer:note:print-sheet": {
       "h": "e0fdd4f4ba2d",
       "t": "Excel 讓您選擇範圍、方向和縮放比例。使用 Univer Sheets 列印需要付費方案。"

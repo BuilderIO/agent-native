@@ -628,14 +628,6 @@
       "h": "db20c231ef01",
       "t": "Typora-Versionsgeschichte"
     },
-    "gr:alternatives/typora:MarkText:Performance.s": {
-      "h": "2e47387a4838",
-      "t": "Wir haben MarkText nur gegen Zettlr unter Linux gestoppt, drei Runden jede. Siehe [unseren MarkText- und Zettlr-Test unter Linux](/apps/reviews/marktext/#performance)."
-    },
-    "gr:alternatives/typora:MarkText:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Nicht getestet"
-    },
     "cmp:typora:trial.summary": {
       "h": "7d098ddfad5e",
       "t": "Auf einem Mac war **Zettlr schneller beim Ausschneiden fast eines ganzen Buchs und beim Speichern als PDF, und Typora war schneller beim Speichern als Webseite.** Das Ausschneiden dauerte etwa 1.86 Sekunden in Typora und 0.24 in Zettlr. Die PDF dauerte etwa 6.2 Sekunden in Typora und 3.7 in Zettlr, und die Webseite (HTML) etwa 1.9 in Typora und 2.8 in Zettlr."
@@ -683,6 +675,10 @@
     "cmp:typora:add[0].scope": {
       "h": "da91f3222bcc",
       "t": "Drei Durchgänge auf einem Mac · 27. Dezember 2026"
+    },
+    "cmp:typora:speed[MarkText]": {
+      "h": "2bd4d96556e3",
+      "t": "Wir haben das Ausschneiden und Speichern eines 1.8 MB großen Buchs und den Export als HTML und PDF gegen Zettlr unter Linux gestoppt. Typora war in diesem Test nicht dabei."
     }
   }
 }

@@ -1036,14 +1036,6 @@
       "h": "b3f39a11a93e",
       "t": "ما يتضمنه Google Docs"
     },
-    "gr:alternatives/google-docs:GenOffice Docs:Performance.s": {
-      "h": "a1726b606be0",
-      "t": "لم يدعم أداة التوقيت لدينا GenOffice Docs في المهام الثلاث في اختبار Word الموضح. في [اختبار منفصل على مستند من 2,400 صفحة](https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/genoffice-writer/README.md)، حصل GenOffice Docs على درجة D وحصل LibreOffice Writer على درجة A."
-    },
-    "gr:alternatives/google-docs:GenOffice Docs:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "لم يتم التقييم"
-    },
     "gr:alternatives/google-docs:Google Docs:Compatibility.s": {
       "h": "81dca15370a6",
       "t": "في اختبارنا الأول، لم نستطع معرفة ما إذا جاءت الاختلافات من التطبيقات أو من خطوط بديلة. توقف الاختبار الثاني أثناء الإعداد، قبل أن نستطيع التحقق من الخطوط أو تقييم أي ملفات."
@@ -1071,6 +1063,10 @@
     "cmp:google-docs:speed[ONLYOFFICE Document Editor]": {
       "h": "44e6e0bb622e",
       "t": "حصل ONLYOFFICE Document Editor على درجة السرعة الخاصة به في اختبارنا مع Microsoft Word. لم يكن Google Docs مشاركاً في ذلك الاختبار."
+    },
+    "cmp:google-docs:speed[GenOffice Docs]": {
+      "h": "4ce2a595e7ee",
+      "t": "لم يكن Google Docs مشاركًا في هذا الاختبار. على جهاز Mac، قارنا GenOffice Docs بـ LibreOffice Writer في فتح مستند من 2,400 صفحة وتحريره وحفظه واستبدال النص فيه."
     }
   }
 }

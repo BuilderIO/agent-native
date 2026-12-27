@@ -960,22 +960,6 @@
       "h": "a396f0d83273",
       "t": "Leia o guia do Google Sheets"
     },
-    "gr:alternatives/excel:GenOffice Sheets:Performance.s": {
-      "h": "03a05db8ee33",
-      "t": "Não conseguimos cronometrar o GenOffice Sheets contra o Excel. Em 22 de dezembro, ele não recalculou nossa pasta de trabalho e recusou ordená-la ou atualizar sua PivotTable. Ele recebeu um B contra o LibreOffice Calc em três tarefas mais leves no [teste separado no Linux](#performance)."
-    },
-    "gr:alternatives/excel:GenOffice Sheets:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "Sem nota"
-    },
-    "gr:alternatives/excel:Univer Sheets:Performance.s": {
-      "h": "0b55850977f4",
-      "t": "A versão gratuita do Univer Sheets não pode abrir nem salvar um arquivo do Excel, então não pode fazer os mesmos trabalhos que o Excel."
-    },
-    "gr:alternatives/excel:Univer Sheets:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Não testado"
-    },
     "cmp:excel:add[1].scope": {
       "h": "ac2dd7ee5b18",
       "t": "Três rodadas em um computador Linux, 26 de dezembro de 2026"
@@ -1035,6 +1019,14 @@
     "cmp:excel:add[2].method": {
       "h": "251d558a2375",
       "t": "Também cronometramos iniciar cada app e abrir a pasta de trabalho, mas esses tempos não contam para a nota, porque cada app abriu em seu próprio tamanho de janela. Para os outros cinco trabalhos, todas as janelas tinham o mesmo tamanho. Até 23 de dezembro, os tempos de abertura contavam. Deixá-los de fora mudou a pontuação do Excel de 63.9 para 58.4, a do GridCraft de 34.3 para 29.0 e a do LibreOffice Calc de 75.7 para 77.0. Nenhuma letra mudou."
+    },
+    "cmp:excel:trial.gn[GenOffice Sheets]": {
+      "h": "4681cc78af3e",
+      "t": "Em um Mac, comparamos o GenOffice Sheets com o GridCraft ao abrir uma pasta de trabalho e um CSV, colar e salvar com 120,000 linhas."
+    },
+    "cmp:excel:speed[Univer Sheets]": {
+      "h": "35617653983e",
+      "t": "Cronometramos colar, preencher e recalcular 25,000 linhas contra o GridCraft no Chrome no Linux. Não usamos arquivos do Excel. O cronômetro poderia parar até 0.35 segundos atrasado, o suficiente para mudar a nota."
     }
   }
 }
