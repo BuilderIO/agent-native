@@ -426,7 +426,7 @@ export const googleDocsAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**Check the letterhead before sending a PDF.** Several United Nations documents lost their letterhead or special first page when exported to PDF.",
-          "**A reviewer could miss your changes.** A new edit was saved as ordinary text even with tracking on.",
+          "**A reviewer could miss scripted edits.** When a script made the edit, GenOffice Docs saved it as ordinary text even with tracking on. We haven’t checked typing in the window.",
           "**You can’t write in it together.** One person edits at a time. It keeps a copy before each change the assistant makes, but not of your own edits.",
         ],
         quotes: [
@@ -499,7 +499,7 @@ export const googleDocsAlternatives: AlternativesGuide = {
           cells: [
             { status: "verified", text: "Opens .docx" },
             { status: "partial", text: "Can miss new edits" },
-            "You can accept or reject tracked changes, but **a new edit was saved as ordinary text even with tracking on**.",
+            "You can accept or reject tracked changes, but **when a script made a new edit it was saved as ordinary text even with tracking on**. We haven’t checked typing in the window.",
           ],
         },
       ],
