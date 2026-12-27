@@ -546,8 +546,8 @@
       "t": "OpenAI décrit la saisie vocale sur Mac et Windows. Nous avons utilisé des demandes tapées dans Skydive et n’avons pas testé la saisie vocale. DeskDive nécessite un service vocal séparé, qui peut tourner en local. Nous avons tapé dans DeskDive et dans Freefall, dont le build Linux n’avait pas de saisie vocale. Opensky a relu correctement la quantité du vendredi sur une carte graphique. LocalDive a tourné hors ligne mais a mal entendu les deux demandes et a posé une question au lieu d’agir."
     },
     "cmp:openai-skydive:row:starts-while-talking.note": {
-      "h": "1b4ed3b7d945",
-      "t": "OpenAI indique que Skydive démarre souvent avant la fin de votre phrase. Nous n’avons pas testé ce chronométrage. L’outil en ligne de commande de Freefall peut démarrer à partir d’une transcription partielle. DeskDive et LocalDive attendent la transcription finale pour démarrer une tâche. Nous n’avons pas pu confirmer quand Opensky démarre. Nos tests sous Linux utilisaient des demandes tapées ou des phrases préenregistrées, ils ne pouvaient donc pas le montrer."
+      "h": "5009ac815149",
+      "t": "OpenAI indique que Skydive démarre souvent avant la fin de votre phrase. Nous n’avons pas testé ce chronométrage. L’outil en ligne de commande de Freefall peut démarrer à partir d’une transcription partielle. DeskDive et LocalDive attendent la transcription finale pour démarrer une tâche. D’après son code, Opensky affiche vos mots pendant que vous parlez, mais n’envoie la demande qu’après une pause. Nos tests sous Linux utilisaient des demandes tapées ou des phrases préenregistrées, ils ne pouvaient donc pas le montrer."
     },
     "cmp:openai-skydive:row:spreadsheet-edit.note": {
       "h": "f503841ab558",
@@ -720,6 +720,10 @@
     "alt:openai-skydive:app:freefall.slides[1].alt": {
       "h": "d948898cec2e",
       "t": "Feuille LibreOffice Calc avec une fenêtre de texte ouverte sur la configuration du modèle local Freefall utilisée dans notre test, affichant le fournisseur local Ollama et aucun service hébergé"
+    },
+    "cmp:openai-skydive:row:spreadsheet-edit.reasons.why[0]": {
+      "h": "0105bd477764",
+      "t": "Aucune version Linux indiquée"
     }
   }
 }

@@ -9,6 +9,7 @@ import {
   benchmarkIndex,
   benchmarkMethodology,
 } from "./benchmark-pages";
+import { reviewsDirectory } from "./reviews-directory";
 import { alternatives, alternativesPath } from "./store-alternatives-data";
 import { Ranking, type RankingRows } from "./store-benchmark-ranking";
 import { CategoryFilter, categoryFrom } from "./store-category-filter";
@@ -206,6 +207,9 @@ export function StoreBenchmarks({ rows }: { rows: RankingRows }) {
             <nav className="mt-4 flex flex-wrap gap-x-6 gap-y-3 text-sm [&_a]:underline! [&_a]:underline-offset-4">
               <Link to={path(benchmarkMethodology.path) + "#evidence"}>
                 {copy.methods}
+              </Link>
+              <Link to={path(reviewsDirectory.path)}>
+                {reviewsDirectory.title}
               </Link>
             </nav>
           </section>

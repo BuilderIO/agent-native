@@ -546,8 +546,8 @@
       "t": "OpenAI beschreibt Spracheingabe auf Mac und Windows. Wir haben in Skydive getippte Anfragen verwendet und die Spracheingabe nicht getestet. DeskDive braucht einen separaten Sprachdienst, der lokal laufen kann. Wir haben in DeskDive und in Freefall getippt, dessen Linux Build keine Spracheingabe hatte. Opensky hat die Menge vom Freitag auf einer Grafikkarte per Sprache korrekt vorgelesen. LocalDive lief offline, verstand aber beide Anfragen falsch und stellte eine Frage, statt zu handeln."
     },
     "cmp:openai-skydive:row:starts-while-talking.note": {
-      "h": "1b4ed3b7d945",
-      "t": "OpenAI sagt, Skydive startet oft, bevor Sie zu Ende gesprochen haben. Wir haben diesen Zeitpunkt nicht getestet. Freefalls Befehlszeilen-Tool kann von einem Teiltranskript aus starten. DeskDive und LocalDive warten auf das endgültige Transkript, bevor sie eine Aufgabe starten. Wir konnten nicht bestätigen, wann Opensky startet. Unsere Linux-Tests nutzten getippte Anfragen oder voraufgezeichnete Sätze, also konnten sie das nicht zeigen."
+      "h": "5009ac815149",
+      "t": "OpenAI sagt, Skydive startet oft, bevor Sie zu Ende gesprochen haben. Wir haben diesen Zeitpunkt nicht getestet. Freefalls Befehlszeilen-Tool kann von einem Teiltranskript aus starten. DeskDive und LocalDive warten auf das endgültige Transkript, bevor sie eine Aufgabe starten. Laut Code zeigt Opensky deine Worte beim Sprechen an, sendet die Anfrage aber erst nach einer Pause. Unsere Linux-Tests nutzten getippte Anfragen oder voraufgezeichnete Sätze, also konnten sie das nicht zeigen."
     },
     "cmp:openai-skydive:row:spreadsheet-edit.note": {
       "h": "f503841ab558",
@@ -720,6 +720,10 @@
     "alt:openai-skydive:app:freefall.slides[1].alt": {
       "h": "d948898cec2e",
       "t": "LibreOffice Calc-Tabelle mit geöffnetem Textfenster mit der in unserem Test verwendeten Freefall-Konfiguration für das lokale Modell, die den lokalen Ollama-Anbieter und keine gehosteten Dienste zeigt"
+    },
+    "cmp:openai-skydive:row:spreadsheet-edit.reasons.why[0]": {
+      "h": "0105bd477764",
+      "t": "Keine Linux-Version aufgeführt"
     }
   }
 }

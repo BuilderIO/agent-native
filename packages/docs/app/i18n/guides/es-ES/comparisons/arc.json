@@ -807,6 +807,14 @@
     "alt:arc:app:zen.slides[1].clip.alt": {
       "h": "b1180a643652",
       "t": "Zen se desplaza hacia abajo en un artículo sobre árboles urbanos hasta un gráfico de temperaturas y luego vuelve hacia la parte superior."
+    },
+    "cmp:arc:row:netflix-and-other-protected-video.reasons.why[0]": {
+      "h": "f2c0b5dce793",
+      "t": "No se indica; Arc está descontinuado"
+    },
+    "cmp:arc:row:your-arc-spaces-imported.reasons.why[0]": {
+      "h": "b3a763fd224a",
+      "t": "No se aplica a Arc"
     }
   }
 }

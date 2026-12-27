@@ -52,6 +52,13 @@ function wrap(ui: ReactNode) {
 
 it("lists every published review, each card leading to its review", () => {
   const { container } = wrap(<StoreReviewsPage scores={scores} />);
+  expect(container.querySelectorAll(".store-hero")).toHaveLength(1);
+  expect(container.querySelectorAll(".store-review-row")).toHaveLength(
+    reviews.length - 1,
+  );
+  expect(container.querySelector(".store-review-row")?.textContent).toContain(
+    reviews[1]?.reason,
+  );
   const heading = container.querySelector("h1");
   ok(heading);
   expect(heading.textContent.trim()).toBe(reviewsDirectory.title);

@@ -69,7 +69,7 @@ export const brave: AppGuide = {
               source:
                 "https://github.com/brave/brave-core/blob/v1.101.67/common/importer/chrome_importer_utils.cc#L134-L266",
             },
-            "**Brave says it imports Chrome bookmarks.** We didn’t test importing them.",
+            "**Brave imports Chrome bookmarks.** All three of our test bookmarks arrived with their folders.",
           ],
         },
         {
@@ -123,7 +123,7 @@ export const brave: AppGuide = {
       "Last updated December 2026. We compared Brave 1.101.67 and Google Chrome 159.0.8154.113 for Mac using the browsers’ documentation and release notes.",
     ],
     [
-      "Our answers about importing bookmarks, syncing devices and blocking ads come from Brave. We didn’t verify playback with a Netflix account.",
+      "We tried importing bookmarks from made-up Chrome data. Our answers about syncing devices and blocking ads come from Brave. We didn’t verify playback with a Netflix account.",
     ],
     [
       "A Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Google Chrome.",
@@ -381,7 +381,7 @@ export const brave: AppGuide = {
     good: [
       "**Ad blocking is on from the start.** Brave says Shields blocks third-party ads and trackers without any setup.",
       "**You can still use the full uBlock Origin.** Chrome no longer runs it, while Brave keeps its own copy in extension settings for finer control alongside the Chrome Web Store.",
-      "**You can bring your bookmarks.** Brave says it imports them from Chrome. Keep both browsers while you check the sites you depend on.",
+      "**You can bring your bookmarks.** Ours arrived from Chrome with their folders. Keep both browsers while you check the sites you depend on.",
       "**Your phone can keep up without an account.** Install Brave there and link your devices with a private code. Brave says that syncs bookmarks, passwords and open tabs.",
     ],
     bad: [

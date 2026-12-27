@@ -60,3 +60,29 @@
     contain-intrinsic-size: auto 480px;
   }
 }
+
+.store-review-list .store-hero {
+  margin-bottom: 8px;
+}
+@container (width >= 480px) {
+  .store-review-list .store-hero-picture {
+    width: 44%;
+  }
+}
+.store-review-list .group:has(.store-review-row) + .group {
+  border-top: 1px solid var(--b-border-subtle);
+  border-radius: 0;
+}
+@container (width < 600px) {
+  .store-review-row > div:first-child {
+    align-items: start;
+    gap: 12px;
+  }
+  .store-review-row > div:first-child > img {
+    width: 36px !important;
+    height: 36px !important;
+  }
+  .store-review-row [data-card-action] {
+    display: none;
+  }
+}

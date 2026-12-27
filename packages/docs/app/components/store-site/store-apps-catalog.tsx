@@ -15,6 +15,10 @@ import {
   useSeeAll,
 } from "./store-browse";
 import {
+  listableCommunityMods,
+  useCommunityMods,
+} from "./store-community-mods";
+import {
   type App,
   appGroups,
   mixApps,
@@ -23,7 +27,7 @@ import {
   appsInGroup,
 } from "./store-content";
 import { listingText } from "./store-listing-copy";
-import { unlistedHosts } from "./store-mod-hosts";
+import { publicHost, unlistedHosts } from "./store-mod-hosts";
 import { DiscoverMods, ModRows } from "./store-mod-rows";
 import { type Mod, mods } from "./store-mods-data";
 import { StoreDisclaimer } from "./store-parts";
@@ -80,6 +84,11 @@ export function StoreApps() {
   }
   const query = params.get("q") ?? "";
   const term = query.trim().toLowerCase();
+  const communityFeed = useCommunityMods();
+  const discoverCommunity = listableCommunityMods(
+    communityFeed.mods,
+    (id) => publicHost(id) !== undefined,
+  ).filter((mod) => mod.featured);
   const matchesMod = useModSearch(term);
   const catalog = category ? appsInGroup(category.id) : storeApps;
   let matchingMods: Mod[] = [];
@@ -268,7 +277,7 @@ export function StoreApps() {
                           action={seeAll(storePath("/apps/mods"))}
                           className="store-defer-shelf"
                         >
-                          <DiscoverMods />
+                          <DiscoverMods community={discoverCommunity} />
                         </Shelf>
                       )}
                     </Fragment>

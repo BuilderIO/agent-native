@@ -691,6 +691,7 @@ function inOrder(
           ...row,
           values: move(row.values),
           sources: move(row.sources),
+          ...(row.reasons && { reasons: move(row.reasons) }),
           ...(row.tested && {
             tested: row.tested.map((i) => columns.indexOf(i)),
           }),

@@ -83,7 +83,8 @@ it("shows Brave story breaks as separate paragraphs", () => {
   expect(
     separate(
       "Last updated December 2026",
-      "Our answers about importing bookmarks",
+      // oracle-change: Brave’s bookmark import is now tested.
+      "We tried importing bookmarks",
     ),
   ).toBe(true);
 });

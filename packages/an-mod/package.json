@@ -9,6 +9,7 @@
     "directory": "packages/an-mod"
   },
   "bin": {
+    "an": "./cli.js",
     "an-mod": "./cli.js"
   },
   "files": [

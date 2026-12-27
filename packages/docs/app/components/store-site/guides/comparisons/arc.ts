@@ -137,6 +137,7 @@ export const arc: GuideData = {
         name: "Netflix and other protected video",
         values: ["unknown", "verified", "verified"],
         note: "Two public Widevine test videos played in Zen 1.28b on a Mac. We didn’t try Netflix. Brave says it asks before installing Widevine, the component Netflix uses for protected video. Whether Arc played Netflix and other protected video isn’t stated on the pages we could read, and Arc is no longer available to try.",
+        reasons: ["Not stated; Arc is discontinued"],
         sources: [
           "",
           "https://github.com/zen-browser/desktop/releases/tag/1.28b",
@@ -159,6 +160,7 @@ export const arc: GuideData = {
         name: "Your Arc spaces, imported",
         values: ["unknown", "verified", "missing"],
         note: "Brave’s code lists what its Mac importer brings over, and Arc spaces aren’t on it. Arc: this was about leaving Arc, so it doesn’t apply.",
+        reasons: ["Doesn’t apply to Arc"],
         sources: [
           "",
           "https://zen-browser.app/release-notes/",

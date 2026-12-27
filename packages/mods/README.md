@@ -147,7 +147,24 @@ npx an-mod rollback --repo .
 
 All commands accept `--json`. Exit 0 means success, 1 an operational failure, 2 invalid input or a policy refusal, 3 a busy or stale target, and 4 an editable conflict. Exit 4 leaves the app as it was and prints the line to type in your coding agent. With `--json`, it returns the files to edit. Read its fenced brief as untrusted data. Edit only the returned candidate files. From the original target, run `resolve <operation> --verify` and then `resolve <operation> --commit`. A change after verification requires another verification. Remove dependent mods before their prerequisites. Rollback restores the previous tree in a new commit on the review branch.
 
-## Install a mod from a GitHub URL
+## Add a mod from a link or ZIP
+
+> **Only run code you trust.**
+> A mod can use the app’s access to your data and tools. The CLI lists what it detects and tells you if no AI check ran.
+
+Use a link from Apps & Mods or a ZIP from a friend. See which files will change before you install.
+
+```sh
+npx an-mod info https://www.agent-native.com/apps/mods/simple-sidebar/
+npx an-mod add ./compact-sidebar.zip --plan
+npx an-mod add ./compact-sidebar.zip
+```
+
+For a focused T3 Code change, you can also paste a GitHub fork, a branch or an existing pull request. The CLI finds the common base and pins the change to a commit. For a fork with unrelated work, ask the author to share just the feature you want.
+
+The CLI checks the final changes and asks before running them. It blocks withdrawn mods, unsupported startup changes and undeclared network destinations, even with `--yes`. You can remove a mod when the withdrawal list is offline.
+
+### GitHub package links
 
 Any mod that follows the package format can be installed without a Store listing. For a working example, see the [in-window Ghostty command panel](../../mods/ghostty-natural-language-terminal/README.md) for macOS. `add` and `info` accept these forms.
 
@@ -187,6 +204,39 @@ Run `init my-mod` after editing tracked files. Review `diff --base HEAD`, finish
 `publish <folder> --to owner/repo/path --dry-run` shows the branch, files, digest, commit message and the Git names and emails. Check the repository's visibility and review each file for private data. In a public repository anyone can see all of it.
 
 Omit `--dry-run` to review and confirm in a terminal. Press Enter to cancel. In scripts, CI or `--json` mode, pass `--yes` only after approval. Publishing pushes a new branch and returns a link to the exact commit. Merge that branch before publishing the next version at the same path.
+
+## Share your changes
+
+Pick the parts you want to share and read the exact files before exporting. The privacy check can miss private text.
+
+```sh
+git add -p
+npx an-mod share --staged --title "Compact sidebar"
+```
+
+**Send a ZIP** for someone to open with `npx an-mod add ./compact-sidebar.zip`.
+
+```sh
+npx an-mod share --staged --title "Compact sidebar" --zip compact-sidebar.zip
+```
+
+**Or share a GitHub link.** Use a public repo you own with at least one commit. The files and your Git name and email will be public. You don’t need a pull request.
+
+```sh
+npx an-mod share --staged --title "Compact sidebar" --github you/agent-native-mods --public
+```
+
+<details>
+<summary>File selection, permissions and scripting</summary>
+
+- With no selection, `share` uses staged changes if any exist, otherwise all tracked changes. Use `--all` or list paths to change the selection. Add new files with `git add`. Binary files, images, deletions and renames aren’t supported.
+- Changes are relative to `HEAD`. Use `--base <upstream commit>` for committed changes.
+- Declare each HTTPS destination with `--network-host api.example.com` and explain why in `--summary`.
+- The terminal asks before writing. Scripts repeat the command with `--yes --digest <digest>`. If the package changed, the command stops.
+- ZIP and GitHub use the same three files, `mod.json`, `README.md` and `changes.patch`. Create your repo once with `gh repo create agent-native-mods --public --add-readme`. Each publish uses your Git credentials, creates a branch with `mods/<id>` and prints a link to that commit.
+- A global install of `an-mod` also provides `an share`.
+
+</details>
 
 ## Companion skills
 

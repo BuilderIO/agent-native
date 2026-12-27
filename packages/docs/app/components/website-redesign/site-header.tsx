@@ -184,11 +184,6 @@ export function SiteHeader({ starCount }: SiteHeaderProps) {
             href: storePath("/apps/mods"),
             analyticsEvent: "nav_mods_click",
           },
-          {
-            label: t("store.reviews"),
-            href: storePath("/apps/reviews/"),
-            analyticsEvent: "nav_reviews_click",
-          },
           ...(locale === "en-US"
             ? [
                 {

@@ -153,8 +153,8 @@
       "t": "**T3 Code kann sie laut eigener Aussage von Ihrem Computer importieren.**"
     },
     "rev:t3:compat.table.row[2].c[0]": {
-      "h": "d16948e73a68",
-      "t": "Nicht geprüft"
+      "h": "b717b8284ec0",
+      "t": "Test nur mit Conductor-Anmeldung"
     },
     "rev:t3:compat.table.row[2].c[1]": {
       "h": "235bf1e7ee13",

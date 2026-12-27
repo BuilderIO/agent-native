@@ -807,6 +807,14 @@
     "alt:arc:app:zen.slides[1].clip.alt": {
       "h": "b1180a643652",
       "t": "Zen은 가로수에 관한 기사를 기온 차트까지 아래로 스크롤한 뒤 다시 위쪽으로 돌아갑니다."
+    },
+    "cmp:arc:row:netflix-and-other-protected-video.reasons.why[0]": {
+      "h": "f2c0b5dce793",
+      "t": "명시 없음, Arc는 개발 중단"
+    },
+    "cmp:arc:row:your-arc-spaces-imported.reasons.why[0]": {
+      "h": "b3a763fd224a",
+      "t": "Arc에는 해당 없음"
     }
   }
 }

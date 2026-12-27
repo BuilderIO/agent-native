@@ -546,8 +546,8 @@
       "t": "A OpenAI descreve a entrada de voz no Mac e no Windows. Usamos pedidos digitados no Skydive e não testamos a entrada de voz. O DeskDive precisa de um serviço de fala separado, que pode rodar localmente. Digitamos no DeskDive e no Freefall, cuja build para Linux não tinha entrada de voz. O Opensky leu de volta corretamente por voz a quantidade de sexta-feira em uma placa de vídeo. O LocalDive rodou offline, mas ouviu mal os dois pedidos e fez uma pergunta em vez de agir."
     },
     "cmp:openai-skydive:row:starts-while-talking.note": {
-      "h": "1b4ed3b7d945",
-      "t": "A OpenAI diz que o Skydive costuma começar antes de você terminar de falar. Não testamos esse tempo. A ferramenta de linha de comando do Freefall pode começar a partir de uma transcrição parcial. O DeskDive e o LocalDive esperam a transcrição final para começar uma tarefa. Não conseguimos confirmar quando o Opensky começa. Nossos testes no Linux usaram pedidos digitados ou frases pré-gravadas, então não puderam mostrar isso."
+      "h": "5009ac815149",
+      "t": "A OpenAI diz que o Skydive costuma começar antes de você terminar de falar. Não testamos esse tempo. A ferramenta de linha de comando do Freefall pode começar a partir de uma transcrição parcial. O DeskDive e o LocalDive esperam a transcrição final para começar uma tarefa. Pelo código, o Opensky mostra suas palavras enquanto você fala, mas só envia o pedido depois de uma pausa. Nossos testes no Linux usaram pedidos digitados ou frases pré-gravadas, então não puderam mostrar isso."
     },
     "cmp:openai-skydive:row:spreadsheet-edit.note": {
       "h": "f503841ab558",
@@ -720,6 +720,10 @@
     "alt:openai-skydive:app:freefall.slides[1].alt": {
       "h": "d948898cec2e",
       "t": "Planilha do LibreOffice Calc com uma janela de texto aberta na configuração do modelo local do Freefall usada em nosso teste, mostrando o provedor local do Ollama e nenhum serviço hospedado"
+    },
+    "cmp:openai-skydive:row:spreadsheet-edit.reasons.why[0]": {
+      "h": "0105bd477764",
+      "t": "Nenhuma versão para Linux listada"
     }
   }
 }

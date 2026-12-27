@@ -24,20 +24,21 @@ export const openaiSkydive: GuideData = {
       {
         id: "starts-while-talking",
         name: "Starts the first step while you still talk",
-        values: ["verified", "partial", "unknown", "missing", "missing"],
+        values: ["verified", "partial", "missing", "missing", "missing"],
         sources: [
           skydive,
           "https://github.com/walidboulanouar/freefall/blob/23c2f77a6c980ef8a0a006e224c8325723bce5bb/src/freefall/cli.py#L1155",
-          "https://github.com/saadkamal/opensky",
+          "https://github.com/saadkamal/opensky/blob/1b636fa00452f1afd73c7362b0e013066e1661f8/app/speech.js",
           "https://github.com/lymvista/DeskDive/blob/629a2292328dca6d7052e32d193662d581e40d87/src/control/owner/dialogue/turn.rs#L1525",
           "https://github.com/EschatiaLabs/localdive/blob/cbc2d696a7ad99f3d3e57b7aecab61d6def90f85/src/localdive/session/duplex.py#L494",
         ],
-        note: "OpenAI says Skydive often starts before you finish speaking. We didn’t test that timing. Freefall’s command-line tool can start from a partial transcript. DeskDive and LocalDive wait for the final transcript to start a task. We couldn’t confirm when Opensky starts. Our Linux tests used typed requests or prerecorded sentences, so they couldn’t show this.",
+        note: "OpenAI says Skydive often starts before you finish speaking. We didn’t test that timing. Freefall’s command-line tool can start from a partial transcript. DeskDive and LocalDive wait for the final transcript to start a task. Opensky’s code shows your words while you talk but sends the request only after you pause. Our Linux tests used typed requests or prerecorded sentences, so they couldn’t show this.",
       },
       {
         id: "spreadsheet-edit",
         name: "Changed the cell in our Linux test",
         values: ["unknown", "missing", "missing", "missing", "missing"],
+        reasons: ["No Linux version listed"],
         sources: [
           skydive,
           "https://github.com/walidboulanouar/freefall",

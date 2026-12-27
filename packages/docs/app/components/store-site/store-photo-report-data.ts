@@ -267,6 +267,8 @@ export type FeatureGrid = {
     values: Status[];
     /** Left out when the marks say it all. */
     note?: string | undefined;
+    /** Said instead of “Unverified”, by column. */
+    reasons?: string[];
     sources: string[];
     mod?: string;
     tested?: number[];
