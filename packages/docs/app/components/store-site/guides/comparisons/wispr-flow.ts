@@ -42,7 +42,7 @@ export const wisprFlow: GuideData = {
           "https://github.com/cjpais/Handy",
           "https://github.com/OpenWhispr/openwhispr",
         ],
-        note: "Wispr Flow formats with the app and textbox around your words. Hex removed \"um\" and \"you know\" when dictating on Linux and turned \"one thousand two hundred forty dollars\" into $1,240, but a spoken new-paragraph instruction stayed as words; in a Mac file test the same fillers stayed, so the result depends on the input. OpenWhispr documents an AI cleanup pass. Handy's maker describes plain transcription, and its Mac file test returned the same words as Hex on the same script. Our Linux dictation test for Handy and OpenWhispr is still to come.",
+        note: "Wispr Flow formats with the app and textbox around your words. Hex removed \"um\" and \"you know\" when dictating on Linux and turned \"one thousand two hundred forty dollars\" into $1,240, but a spoken new-paragraph instruction stayed as words; in a Mac file test the same fillers stayed. OpenWhispr documents an AI cleanup pass. Handy's maker describes plain transcription, and its Mac file test returned the same words as Hex on the same script. Our Linux dictation test for Handy and OpenWhispr is still to come.",
         tested: [1],
       },
       {
