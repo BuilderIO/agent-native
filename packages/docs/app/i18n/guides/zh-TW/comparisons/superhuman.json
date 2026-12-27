@@ -537,8 +537,8 @@
       "t": "Superhuman 社群討論串"
     },
     "cmp:superhuman:speed[Thunderbird]": {
-      "h": "23adb68890fe",
-      "t": "Thunderbird 的速度評級來自我們與 MailCraft 的測試。Superhuman 不在那次測試中。計時是在 Linux 上、一個有 100,000 封虛構郵件的本機資料夾中進行的；Outlook 沒有計時。我們計時的是 MailCraft 的桌面應用程式，而不是瀏覽器版或 Mac 版。Thunderbird 使用的是它的快速篩選搜尋。即使只計算到首次出現結果，Thunderbird 仍然會得到 D。"
+      "h": "fdde67ce4255",
+      "t": "Thunderbird 的速度等級來自我們與 MailCraft 的測試。Superhuman 不在該測試中。Linux 比較使用了包含 100,000 封虛構郵件的本機資料夾。計時的是 MailCraft 的桌面應用程式，不是瀏覽器版或 Mac 版。Thunderbird 的搜尋使用其快速篩選功能。即使只計時到首次出現結果，Thunderbird 仍會得到 D 級。"
     },
     "alt:superhuman:app:thunderbird.rev.clip.alt": {
       "h": "95b97ee8b730",
