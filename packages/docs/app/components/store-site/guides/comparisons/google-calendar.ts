@@ -43,7 +43,7 @@ export const googleCalendar: GuideData = {
         id: "google-events",
         name: "Your Google events",
         values: ["verified", "verified", "verified"],
-        note: "Our listing says Agent-Native Calendar can sync changes with Google Calendar. Thunderbird can show and change your Google events, with no add-on. The events stay in Google Calendar.",
+        note: "Agent-Native Calendar can sync changes with Google Calendar. Thunderbird can show and change your Google events, with no add-on. The events stay in Google Calendar.",
         sources: [
           "https://support.google.com/calendar/answer/2465776?hl=en",
           "https://www.agent-native.com/apps/store/calendar/",
@@ -98,7 +98,7 @@ export const googleCalendar: GuideData = {
         id: "booking",
         name: "Booking page",
         values: ["verified", "verified", "missing"],
-        note: "A free personal Google account gets one booking page, but Workspace Frontline and Essentials don’t include any. Our listing says guests can choose from your bookable hours in Agent-Native Calendar. Thunderbird’s desktop calendar has no booking page. Its makers’ separate Appointment service makes one and asks you to sign in with a Thunderbird account.",
+        note: "A free personal Google account gets one booking page, but Workspace Frontline and Essentials don’t include any. Guests can choose from your bookable hours in Agent-Native Calendar. Thunderbird’s desktop calendar has no booking page. Its makers’ separate Appointment service makes one and asks you to sign in with a Thunderbird account.",
         sources: [
           "https://support.google.com/calendar/answer/16287038?hl=en",
           "https://www.agent-native.com/apps/store/calendar/",
@@ -215,13 +215,13 @@ export const googleCalendar: GuideData = {
     ],
     [
       "Will my Google Calendar events move?",
-      "You can keep your Google Calendar. Our listing says Agent-Native Calendar syncs changes with it.",
+      "You can keep your Google Calendar. Agent-Native Calendar syncs changes with it.",
       "Agent-Native Calendar in Apps & Mods",
       "https://www.agent-native.com/apps/store/calendar/",
     ],
     [
       "Is Agent-Native Calendar a free Calendly alternative?",
-      "Our listing says guests can choose from your bookable hours. A free personal Google account already includes one booking page, so start there.",
+      "Guests can choose from your bookable hours. A free personal Google account already includes one booking page, so start there.",
       "What Google’s free and paid booking pages include",
       "https://support.google.com/calendar/answer/16287038?hl=en",
     ],
