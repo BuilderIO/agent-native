@@ -2062,10 +2062,8 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "**Find the crowded moments in an animation**, where several layers are on screen at once. Select one to jump straight to it.",
     points: [
-      "Each result in the work area shows where at least two layers overlap, how many there are and their names.",
-      "Spans are ranked by simultaneous layer count, with ties in time order, so the first result is the peak.",
-      "This measures layer timing only. It does not inspect pixels or opacity.",
-      "No edits are made, and Escape restores the original playhead position.",
+      "Ranks work-area spans with at least two overlapping layers from busiest first (ties in time order) and lists each layer’s name, without changing your composition.",
+      "Measures layer timing plus enabled and solo switches only (not pixels or opacity), and ignores guide, adjustment and environment layers.",
     ],
     howTo:
       "Right-click the work area bar in the timeline and choose Find busy frames, then step through results with Previous and Next. Press Escape to return to your original playhead position.",
