@@ -4506,6 +4506,9 @@ const deDE = {
     appsTitle: "Kostenlose, unbegrenzt anpassbare Apps.",
     appsBody:
       "Skizziere einen Entwurf, bearbeite Fotos, schreibe Code oder surfe im Web.",
+    benchmarksBody:
+      "Noch unentschlossen? Hier kannst du Open-Source-Apps testen und vergleichen.",
+    benchmarksLink: "Zu den Benchmarks",
     subscriptionTitle: "Nutze dein bestehendes Abo",
     subscriptionBody:
       "Nutze dein ChatGPT-Abo mit Codex oder dein Claude-Abo mit Claude Code. Agent-Native unterstützt auch Antigravity, Muse Code, Grok Build, OpenCode und weitere Tools.",

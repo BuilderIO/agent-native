@@ -7,11 +7,11 @@ import { GridInner, PageSection } from "../website-redesign/page-grid";
 import { benchmarkIndex, benchmarkMethodology } from "./benchmark-pages";
 import { alternatives, alternativesPath } from "./store-alternatives-data";
 import { Ranking, type RankingRows } from "./store-benchmark-ranking";
+import { CategoryFilter, categoryFrom } from "./store-category-filter";
 import { guideScore } from "./store-file-results";
 import { StoreDisclaimer } from "./store-parts";
 import { rankApps } from "./store-scoring";
 import { useStorePath } from "./store-site-flag";
-type CategoryId = "all" | "creative" | "editors" | "office" | "data";
 const copy = {
   pageTitle: benchmarkIndex.title,
   intro:
@@ -25,19 +25,7 @@ const copy = {
   anyOriginal: "All",
   compare: "Compare the free {{name}} alternatives",
   tested: "At least 80% tested",
-  catAll: "All",
-  catCreative: "Creative",
-  catEditors: "Coding tools",
-  catOffice: "Office",
-  catData: "Data, diagrams & web",
 };
-const categoryOptions: { id: CategoryId; textKey: keyof typeof copy }[] = [
-  { id: "all", textKey: "catAll" },
-  { id: "creative", textKey: "catCreative" },
-  { id: "editors", textKey: "catEditors" },
-  { id: "office", textKey: "catOffice" },
-  { id: "data", textKey: "catData" },
-];
 
 const wellTested = 80;
 /** The filters in the address, in the order they narrow the list. */
@@ -47,9 +35,6 @@ type Filters = Partial<Record<(typeof filterNames)[number], string>>;
 const guides = [...alternatives].sort((a, b) =>
   a.name.localeCompare(b.name, "en"),
 );
-
-const pillBase =
-  "cursor-pointer border-b-2 border-transparent py-2 text-sm font-medium text-[var(--b-text-secondary)] hover:text-[var(--b-text-primary)] aria-pressed:border-current aria-pressed:text-[var(--b-text-primary)]";
 
 export function StoreBenchmarks({ rows }: { rows: RankingRows }) {
   const path = useStorePath();
@@ -73,8 +58,7 @@ export function StoreBenchmarks({ rows }: { rows: RankingRows }) {
       },
       { preventScrollReset: true },
     );
-  const category =
-    categoryOptions.find(({ id }) => id === chosen("category"))?.id ?? "all";
+  const category = categoryFrom(chosen("category"));
   const everyone = rows.map(guideScore);
   const inCategory = everyone.filter(
     (app) => category === "all" || category === app.category,
@@ -129,28 +113,13 @@ export function StoreBenchmarks({ rows }: { rows: RankingRows }) {
             }
             notes={notes}
           >
-            <div
-              role="group"
-              aria-label={copy.filterCategoryGroup}
-              className="flex flex-wrap gap-x-4"
-            >
-              {categoryOptions.map((opt) => (
-                <button
-                  type="button"
-                  key={opt.id}
-                  aria-pressed={category === opt.id}
-                  onClick={() =>
-                    setFilters({
-                      category: opt.id === "all" ? "" : opt.id,
-                      original: "",
-                    })
-                  }
-                  className={pillBase}
-                >
-                  {copy[opt.textKey]}
-                </button>
-              ))}
-            </div>
+            <CategoryFilter
+              label={copy.filterCategoryGroup}
+              value={category}
+              onChange={(id) =>
+                setFilters({ category: id === "all" ? "" : id, original: "" })
+              }
+            />
             <div className="flex w-full flex-wrap items-center gap-x-6 gap-y-3 text-sm">
               {originals.length > 0 && (
                 <label className="flex items-center gap-2 max-sm:w-full">

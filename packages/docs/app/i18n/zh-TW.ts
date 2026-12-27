@@ -4218,6 +4218,9 @@ const messages = {
     use: "使用",
     appsTitle: "免費應用程式，都能隨心自訂。",
     appsBody: "繪製設計草圖、編輯相片、撰寫程式碼或瀏覽網頁。",
+    benchmarksBody:
+      "不知道該選哪個？在這裡查看開源應用程式的基準測試並進行比較。",
+    benchmarksLink: "查看基準測試",
     subscriptionTitle: "使用你現有的訂閱",
     subscriptionBody:
       "透過 ChatGPT 訂閱使用 Codex，或透過 Claude 訂閱使用 Claude Code。Agent-Native 也支援 Antigravity、Muse Code、Grok Build、OpenCode 等。",

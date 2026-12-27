@@ -69,12 +69,12 @@ const KEYS: Key[] = [
   [20.15, 790, 360, 1.4, GENTLE],
   [21.45, 790, 360, 1.4],
   [22.0, ...C0, 1.0, GENTLE],
-  // T3 Code: composer (slower typing + hold), then the board with the top bar in frame
+  // T3 Code: composer (slower typing + hold), then the whole chat beside the board, top bar in frame
   [23.0, ...C0, 1.0],
   [23.55, 330, 470, 1.75, GENTLE],
   [25.9, 330, 470, 1.75],
-  [26.55, 660, 196, 1.6, GENTLE],
-  [29.45, 660, 196, 1.6],
+  [26.55, 587, 220, 1.3, GENTLE],
+  [29.45, 587, 220, 1.3],
   [30.05, ...C0, 1.0, GENTLE],
 ];
 

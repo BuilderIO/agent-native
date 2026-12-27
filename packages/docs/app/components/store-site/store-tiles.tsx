@@ -141,6 +141,7 @@ export function FeatureCard({
   eager = false,
   hero = false,
   note,
+  grade,
   action,
 }: {
   to: string;
@@ -157,6 +158,8 @@ export function FeatureCard({
   hero?: boolean;
   /** A line about the picture, such as its credit. */
   note?: { text: string; href?: string } | undefined;
+  /** Across from the name. */
+  grade?: ReactNode;
   action: string;
 }) {
   // A playback button or a credit's link can't sit inside a link, so a card
@@ -203,11 +206,14 @@ export function FeatureCard({
   );
   const headingBlock = (
     <>
-      <h3
-        className={`m-0 font-bold leading-[1.1] tracking-[-0.035em] [overflow-wrap:anywhere] [&:lang(ja)]:[word-break:auto-phrase] ${hero ? "text-[clamp(20px,3.4cqw,40px)]" : "text-[clamp(18px,3.6cqw,22px)]"}`}
-      >
-        {title}
-      </h3>
+      <div className="flex items-baseline justify-between gap-3 self-stretch">
+        <h3
+          className={`m-0 min-w-0 font-bold leading-[1.1] tracking-[-0.035em] [overflow-wrap:anywhere] [&:lang(ja)]:[word-break:auto-phrase] ${hero ? "text-[clamp(20px,3.4cqw,40px)]" : "text-[clamp(18px,3.6cqw,22px)]"}`}
+        >
+          {title}
+        </h3>
+        {grade}
+      </div>
       <p className="m-0 text-pretty text-base leading-snug text-[var(--b-text-secondary)] [&:lang(ja)]:[word-break:auto-phrase] [&:lang(ja)]:[overflow-wrap:anywhere]">
         {stripHighlights(summary)}
       </p>
