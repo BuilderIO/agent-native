@@ -174,12 +174,12 @@
       "t": "Anarlog は自分のメモ、要約、トランスクリプトを並べて保持します。**会議を読む AI を自分で選びたい人に適しています。** 以前は Hyprnote と呼ばれていました。"
     },
     "alt:granola:app:anarlog.slides[0].alt": {
-      "h": "9bd4085bdb16",
-      "t": "作ったコールに対する Anarlog のトランスクリプトで、各行に You または Speaker 1 と印が付けられています"
+      "h": "ae2ddf42a854",
+      "t": "Anarlogのトランスクリプトのクローズアップです。話者1が予約フォームを1月15日金曜日に移動し、あなたが写真ライセンスをSamに渡します。Priyaの名前はPREAと聞き間違えられています。"
     },
     "alt:granola:app:anarlog.slides[0].caption": {
-      "h": "a1be053ff6a0",
-      "t": "このトランスクリプトは January 15 を保持しました。次の2つは January 5 と書きました。"
+      "h": "45221a309934",
+      "t": "Anarlogはこの通話での2つの変更を捉えましたが、Priyaの名前を聞き間違えていました。"
     },
     "alt:granola:app:anarlog.slides[1].alt": {
       "h": "a1a842dc030d",
@@ -190,8 +190,8 @@
       "t": "Llama 3.2 を使うと、Next Steps は3つの作業すべてを取りこぼしました。"
     },
     "alt:granola:app:anarlog.slides[2].alt": {
-      "h": "42ccd699d5e9",
-      "t": "「ask Priya about the old logo」とタイプしたメモと Listening ボタンがあり、録音中の Anarlog メモです"
+      "h": "9bd4085bdb16",
+      "t": "作ったコールに対する Anarlog のトランスクリプトで、各行に You または Speaker 1 と印が付けられています"
     },
     "alt:granola:app:anarlog.rev.intro": {
       "h": "b7d7d15449a2",
@@ -262,20 +262,20 @@
       "t": "Meetily は自分のコンピューターでコールを文字起こしして要約し、AI モデルを選べます。**主にプライベートなトランスクリプトと要約が欲しい人に適しています。**"
     },
     "alt:granola:app:meetily.slides[0].alt": {
+      "h": "d1466c01bb30",
+      "t": "Meetilyのアクションアイテムのクローズアップです。Johnは1月15日金曜日までに予約フォームをテストし、Samは1月12日火曜日までに写真ライセンスを送信し、Priyaは1月14日木曜日までにローンチメールを作成します。"
+    },
+    "alt:granola:app:meetily.slides[0].caption": {
+      "h": "2a2202048c15",
+      "t": "各タスクに適切な担当者と期限が設定されています。"
+    },
+    "alt:granola:app:meetily.slides[1].alt": {
       "h": "77687f04fb9c",
       "t": "トランスクリプトの横にある作ったコールに対する Meetily の要約です。表では John に January 15 までに予約フォームを、Sam に January 12 までに写真ライセンスを、Priya に January 14 までにローンチメールを割り当てています"
     },
-    "alt:granola:app:meetily.slides[0].caption": {
+    "alt:granola:app:meetily.slides[1].caption": {
       "h": "617423caa4aa",
       "t": "表は正しいです。最初の文はウェブサイトを誤って Cedar チームに渡しています。"
-    },
-    "alt:granola:app:meetily.slides[1].alt": {
-      "h": "45005ee4460a",
-      "t": "行ごとに埋められていくトランスクリプトとともに、録音中の Meetily です"
-    },
-    "alt:granola:app:meetily.slides[1].caption": {
-      "h": "9b3621036814",
-      "t": "各行には時刻がありますが、名前はありません。"
     },
     "alt:granola:app:meetily.rev.intro": {
       "h": "c979b29085ca",
@@ -684,6 +684,22 @@
     "alt:granola:app:yogurt.slides[3].alt": {
       "h": "4494dbf9daac",
       "t": "My notes の下に「ask Priya about the old logo」とタイプしたメモがあり、録音中の Yogurt 会議です"
+    },
+    "alt:granola:app:anarlog.slides[2].caption": {
+      "h": "a1be053ff6a0",
+      "t": "このトランスクリプトは January 15 を保持しました。次の2つは January 5 と書きました。"
+    },
+    "alt:granola:app:anarlog.slides[3].alt": {
+      "h": "42ccd699d5e9",
+      "t": "「ask Priya about the old logo」とタイプしたメモと Listening ボタンがあり、録音中の Anarlog メモです"
+    },
+    "alt:granola:app:meetily.slides[2].alt": {
+      "h": "45005ee4460a",
+      "t": "行ごとに埋められていくトランスクリプトとともに、録音中の Meetily です"
+    },
+    "alt:granola:app:meetily.slides[2].caption": {
+      "h": "9b3621036814",
+      "t": "各行には時刻がありますが、名前はありません。"
     }
   }
 }

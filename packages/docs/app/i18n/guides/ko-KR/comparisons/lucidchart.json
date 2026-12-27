@@ -125,12 +125,12 @@
       "t": "Excalidraw에서 공유 링크 액세스 흐름도를 보여준다. Has access? 마름모를 아래로 끌면 연결된 화살표 세 개가 모두 따라오고, 이후 실행 취소로 처음 위치로 돌아온다."
     },
     "alt:lucidchart:app:excalidraw.slides[1].alt": {
-      "h": "9eff4aec2802",
-      "t": "Excalidraw에서 둥근 모서리 상자 두 개를 선택한 모습. 파란색 선 색상 견본을 클릭하면 두 상자의 테두리가 파란색으로 바뀌고, 검은색을 클릭하면 다시 검은색으로 바뀝니다."
+      "h": "e49c9b436257",
+      "t": "Excalidraw에서 화살표로 연결된 레이블이 붙은 컴포넌트 박스 두 개(Share dialog와 Access check). 둘 다 선택하고 은은한 파란색 hex 색상 코드를 입력하면 두 요소의 윤곽선과 레이블이 모두 파란색으로 바뀌고, 실행 취소하면 숯색으로 돌아갑니다."
     },
     "alt:lucidchart:app:excalidraw.slides[1].clip.alt": {
-      "h": "9eff4aec2802",
-      "t": "Excalidraw에서 둥근 모서리 상자 두 개를 선택한 모습. 파란색 선 색상 견본을 클릭하면 두 상자의 테두리가 파란색으로 바뀌고, 검은색을 클릭하면 다시 검은색으로 바뀝니다."
+      "h": "e49c9b436257",
+      "t": "Excalidraw에서 화살표로 연결된 레이블이 붙은 컴포넌트 박스 두 개(Share dialog와 Access check). 둘 다 선택하고 은은한 파란색 hex 색상 코드를 입력하면 두 요소의 윤곽선과 레이블이 모두 파란색으로 바뀌고, 실행 취소하면 숯색으로 돌아갑니다."
     },
     "alt:lucidchart:app:excalidraw.rev.intro": {
       "h": "1df2192f5f40",

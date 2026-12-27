@@ -174,12 +174,12 @@
       "t": "يحتفظ Anarlog بملاحظاتك الخاصة والملخص والنص المفرغ جنبا إلى جنب. **يناسب الأشخاص الذين يريدون اختيار أي ذكاء اصطناعي يقرأ اجتماعاتهم.** كان يسمى سابقا Hyprnote."
     },
     "alt:granola:app:anarlog.slides[0].alt": {
-      "h": "9bd4085bdb16",
-      "t": "نص Anarlog المفرغ للمكالمة المختلقة، مع كل سطر موسوما You أو Speaker 1"
+      "h": "ae2ddf42a854",
+      "t": "لقطة مقرّبة من محضر Anarlog. ينقل المتحدث 1 نموذج الحجز إلى الجمعة، 15 يناير، وتسلّم أنت تراخيص الصور إلى Sam. يُسمَع اسم Priya خطأً على أنه PREA"
     },
     "alt:granola:app:anarlog.slides[0].caption": {
-      "h": "a1be053ff6a0",
-      "t": "احتفظ هذا النص بـ January 15. كتب الآخران January 5."
+      "h": "45221a309934",
+      "t": "التقط Anarlog التغييرين كليهما في هذه المكالمة، لكنه أساء سماع اسم Priya."
     },
     "alt:granola:app:anarlog.slides[1].alt": {
       "h": "a1a842dc030d",
@@ -190,8 +190,8 @@
       "t": "مع Llama 3.2، فوت Next Steps الأعمال الثلاثة كلها."
     },
     "alt:granola:app:anarlog.slides[2].alt": {
-      "h": "42ccd699d5e9",
-      "t": "ملاحظة Anarlog أثناء التسجيل، مع الملاحظة المكتوبة “ask Priya about the old logo” وزر Listening"
+      "h": "9bd4085bdb16",
+      "t": "نص Anarlog المفرغ للمكالمة المختلقة، مع كل سطر موسوما You أو Speaker 1"
     },
     "alt:granola:app:anarlog.rev.intro": {
       "h": "b7d7d15449a2",
@@ -262,20 +262,20 @@
       "t": "ينسخ Meetily المكالمات ويلخصها على حاسوبك، مع اختيار نماذج ذكاء اصطناعي. **يناسب الأشخاص الذين يريدون أساسا نصا مفرغا وملخصا خاصين.**"
     },
     "alt:granola:app:meetily.slides[0].alt": {
+      "h": "d1466c01bb30",
+      "t": "لقطة مقرّبة من مهام المتابعة في Meetily. يختبر John نموذج الحجز بحلول الجمعة، 15 يناير، ويرسل Sam تراخيص الصور بحلول الثلاثاء، 12 يناير، وتكتب Priya رسالة الإطلاق بحلول الخميس، 14 يناير"
+    },
+    "alt:granola:app:meetily.slides[0].caption": {
+      "h": "2a2202048c15",
+      "t": "لكل مهمة مسؤولها الصحيح وموعدها النهائي الصحيح."
+    },
+    "alt:granola:app:meetily.slides[1].alt": {
       "h": "77687f04fb9c",
       "t": "ملخص Meetily للمكالمة المختلقة بجانب نصه المفرغ. جدول يعطي John نموذج الحجز بحلول January 15، وSam تراخيص الصور بحلول January 12 وPriya بريد الإطلاق بحلول January 14"
     },
-    "alt:granola:app:meetily.slides[0].caption": {
+    "alt:granola:app:meetily.slides[1].caption": {
       "h": "617423caa4aa",
       "t": "الجدول صحيح. الجملة الأولى تسلم الموقع خطأ إلى فريق Cedar."
-    },
-    "alt:granola:app:meetily.slides[1].alt": {
-      "h": "45005ee4460a",
-      "t": "Meetily أثناء التسجيل، مع النص المفرغ يمتلئ سطرا بسطر"
-    },
-    "alt:granola:app:meetily.slides[1].caption": {
-      "h": "9b3621036814",
-      "t": "كل سطر فيه وقت، لكن لا اسم."
     },
     "alt:granola:app:meetily.rev.intro": {
       "h": "c979b29085ca",
@@ -684,6 +684,22 @@
     "alt:granola:app:yogurt.slides[3].alt": {
       "h": "4494dbf9daac",
       "t": "اجتماع Yogurt أثناء التسجيل، مع الملاحظة المكتوبة “ask Priya about the old logo” تحت My notes"
+    },
+    "alt:granola:app:anarlog.slides[2].caption": {
+      "h": "a1be053ff6a0",
+      "t": "احتفظ هذا النص بـ January 15. كتب الآخران January 5."
+    },
+    "alt:granola:app:anarlog.slides[3].alt": {
+      "h": "42ccd699d5e9",
+      "t": "ملاحظة Anarlog أثناء التسجيل، مع الملاحظة المكتوبة “ask Priya about the old logo” وزر Listening"
+    },
+    "alt:granola:app:meetily.slides[2].alt": {
+      "h": "45005ee4460a",
+      "t": "Meetily أثناء التسجيل، مع النص المفرغ يمتلئ سطرا بسطر"
+    },
+    "alt:granola:app:meetily.slides[2].caption": {
+      "h": "9b3621036814",
+      "t": "كل سطر فيه وقت، لكن لا اسم."
     }
   }
 }

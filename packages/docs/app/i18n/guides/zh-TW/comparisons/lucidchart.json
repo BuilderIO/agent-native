@@ -125,12 +125,12 @@
       "t": "Excalidraw 中以共用連結存取的流程圖。「Has access?」菱形圖形被往下拖曳，三條綁定的箭頭全都跟著移動，接著又復原回起點。"
     },
     "alt:lucidchart:app:excalidraw.slides[1].alt": {
-      "h": "9eff4aec2802",
-      "t": "Excalidraw 中兩個已選取的圓角方塊。點選藍色描邊色票後，兩個方塊的外框都會變藍；再點選黑色，就會恢復原色。"
+      "h": "e49c9b436257",
+      "t": "Excalidraw 中兩個帶標籤的元件框（分享對話框和存取檢查）以箭頭連接。選取兩者並輸入柔和的藍色十六進位色碼後，兩者的外框和標籤都會變成藍色，接著復原即可恢復為深炭灰色。"
     },
     "alt:lucidchart:app:excalidraw.slides[1].clip.alt": {
-      "h": "9eff4aec2802",
-      "t": "Excalidraw 中兩個已選取的圓角方塊。點選藍色描邊色票後，兩個方塊的外框都會變藍；再點選黑色，就會恢復原色。"
+      "h": "e49c9b436257",
+      "t": "Excalidraw 中兩個帶標籤的元件框（分享對話框和存取檢查）以箭頭連接。選取兩者並輸入柔和的藍色十六進位色碼後，兩者的外框和標籤都會變成藍色，接著復原即可恢復為深炭灰色。"
     },
     "alt:lucidchart:app:excalidraw.rev.intro": {
       "h": "1df2192f5f40",

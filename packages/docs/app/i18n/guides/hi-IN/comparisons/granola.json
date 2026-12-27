@@ -174,12 +174,12 @@
       "t": "Anarlog आपके अपने नोट्स, सारांश और ट्रांसक्रिप्ट को साथ-साथ रखता है। **यह उन लोगों के लिए उपयुक्त है जो चुनना चाहते हैं कि कौन सा AI उनकी मीटिंग पढ़े।** इसे पहले Hyprnote कहा जाता था।"
     },
     "alt:granola:app:anarlog.slides[0].alt": {
-      "h": "9bd4085bdb16",
-      "t": "बनाई गई कॉल का Anarlog ट्रांसक्रिप्ट, हर पंक्ति You या Speaker 1 के रूप में चिह्नित"
+      "h": "ae2ddf42a854",
+      "t": "Anarlog के ट्रांसक्रिप्ट का क्लोज़-अप। वक्ता 1 बुकिंग फॉर्म की तारीख शुक्रवार, 15 जनवरी कर देता है, और आप फोटो लाइसेंस Sam को सौंप देते हैं। Priya का नाम गलत सुनकर PREA समझ लिया गया है"
     },
     "alt:granola:app:anarlog.slides[0].caption": {
-      "h": "a1be053ff6a0",
-      "t": "इस ट्रांसक्रिप्ट ने January 15 रखा। अगले दो ने January 5 लिखा।"
+      "h": "45221a309934",
+      "t": "Anarlog ने इस कॉल में दोनों बदलाव पकड़ लिए, लेकिन Priya का नाम गलत सुन लिया।"
     },
     "alt:granola:app:anarlog.slides[1].alt": {
       "h": "a1a842dc030d",
@@ -190,8 +190,8 @@
       "t": "Llama 3.2 के साथ, Next Steps ने तीनों काम छोड़े।"
     },
     "alt:granola:app:anarlog.slides[2].alt": {
-      "h": "42ccd699d5e9",
-      "t": "रिकॉर्डिंग के दौरान Anarlog नोट, टाइप किया नोट “ask Priya about the old logo” और Listening बटन के साथ"
+      "h": "9bd4085bdb16",
+      "t": "बनाई गई कॉल का Anarlog ट्रांसक्रिप्ट, हर पंक्ति You या Speaker 1 के रूप में चिह्नित"
     },
     "alt:granola:app:anarlog.rev.intro": {
       "h": "b7d7d15449a2",
@@ -262,20 +262,20 @@
       "t": "Meetily आपके अपने कंप्यूटर पर कॉल ट्रांसक्राइब और सारांशित करता है, AI मॉडलों के चुनाव के साथ। **यह उन लोगों के लिए उपयुक्त है जो मुख्य रूप से प्राइवेट ट्रांसक्रिप्ट और सारांश चाहते हैं।**"
     },
     "alt:granola:app:meetily.slides[0].alt": {
+      "h": "d1466c01bb30",
+      "t": "Meetily के किए जाने वाले कामों का क्लोज़-अप। John शुक्रवार, 15 जनवरी तक बुकिंग फॉर्म का परीक्षण करता है, Sam मंगलवार, 12 जनवरी तक फोटो लाइसेंस भेजता है और Priya गुरुवार, 14 जनवरी तक लॉन्च ईमेल लिखती है"
+    },
+    "alt:granola:app:meetily.slides[0].caption": {
+      "h": "2a2202048c15",
+      "t": "हर काम का सही जिम्मेदार व्यक्ति और अंतिम तिथि तय है।"
+    },
+    "alt:granola:app:meetily.slides[1].alt": {
       "h": "77687f04fb9c",
       "t": "इसके ट्रांसक्रिप्ट के बगल में बनाई गई कॉल का Meetily सारांश। तालिका John को January 15 तक बुकिंग फॉर्म, Sam को January 12 तक फ़ोटो लाइसेंस और Priya को January 14 तक लॉन्च ईमेल देती है"
     },
-    "alt:granola:app:meetily.slides[0].caption": {
+    "alt:granola:app:meetily.slides[1].caption": {
       "h": "617423caa4aa",
       "t": "तालिका सही है। पहला वाक्य गलत वेबसाइट Cedar टीम को सौंपता है।"
-    },
-    "alt:granola:app:meetily.slides[1].alt": {
-      "h": "45005ee4460a",
-      "t": "रिकॉर्डिंग के दौरान Meetily, ट्रांसक्रिप्ट पंक्ति-दर-पंक्ति भरता हुआ"
-    },
-    "alt:granola:app:meetily.slides[1].caption": {
-      "h": "9b3621036814",
-      "t": "हर पंक्ति में समय है, लेकिन नाम नहीं।"
     },
     "alt:granola:app:meetily.rev.intro": {
       "h": "c979b29085ca",
@@ -684,6 +684,22 @@
     "alt:granola:app:yogurt.slides[3].alt": {
       "h": "4494dbf9daac",
       "t": "रिकॉर्डिंग के दौरान Yogurt मीटिंग, “My notes” के नीचे टाइप किया नोट “ask Priya about the old logo”"
+    },
+    "alt:granola:app:anarlog.slides[2].caption": {
+      "h": "a1be053ff6a0",
+      "t": "इस ट्रांसक्रिप्ट ने January 15 रखा। अगले दो ने January 5 लिखा।"
+    },
+    "alt:granola:app:anarlog.slides[3].alt": {
+      "h": "42ccd699d5e9",
+      "t": "रिकॉर्डिंग के दौरान Anarlog नोट, टाइप किया नोट “ask Priya about the old logo” और Listening बटन के साथ"
+    },
+    "alt:granola:app:meetily.slides[2].alt": {
+      "h": "45005ee4460a",
+      "t": "रिकॉर्डिंग के दौरान Meetily, ट्रांसक्रिप्ट पंक्ति-दर-पंक्ति भरता हुआ"
+    },
+    "alt:granola:app:meetily.slides[2].caption": {
+      "h": "9b3621036814",
+      "t": "हर पंक्ति में समय है, लेकिन नाम नहीं।"
     }
   }
 }

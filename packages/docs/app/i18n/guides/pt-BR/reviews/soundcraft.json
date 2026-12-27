@@ -241,8 +241,8 @@
       "t": "**Sim, embora a loudness só apareça após a exportação.** Coloque o maximizador na faixa master e reduza seu limiar para aumentar o nível.\n\nComo não há medição de loudness ao vivo durante a mixagem, acertar um alvo exige exportar uma vez e ajustar se necessário."
     },
     "rev:soundcraft:story:podcast-loudness.img[0].alt": {
-      "h": "2618d6e9b2c5",
-      "t": "O maximizador na faixa master do SoundCraft, definido com um limite de -5.5 dB"
+      "h": "1c60271b5cac",
+      "t": "Mixer na versão web do SoundCraft, com dez canais. No Maximizer do canal principal, o limite é arrastado de 0 até −17 dB e depois volta a 0."
     },
     "rev:soundcraft:story:podcast-loudness.credit[0]": {
       "h": "ccb21f20e016",

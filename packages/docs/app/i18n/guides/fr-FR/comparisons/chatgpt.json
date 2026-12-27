@@ -712,14 +712,6 @@
       "h": "6cd49c0652e4",
       "t": "Pas encore testable"
     },
-    "gr:alternatives/chatgpt:Jan:Compatibility.s": {
-      "h": "cd7a4fa83da1",
-      "t": "Jan 0.8.8 a indexé le texte des 10 fichiers de chacun des trois nouveaux projets sur un Mac. Nous avons écrit les fichiers nous-mêmes, il n'y a donc pas de note. Nous n'avons pas testé les réponses portant sur ces fichiers ni l'importation d'anciennes conversations depuis ChatGPT."
-    },
-    "gr:alternatives/chatgpt:Jan:Compatibility.st": {
-      "h": "f83d298e6751",
-      "t": "Non noté"
-    },
     "gr:alternatives/chatgpt:Jan:User feedback.s": {
       "h": "cbe8195fa1c4",
       "t": "Nous n’avons pas vérifié les 10 avis de première main nécessaires pour évaluer les avis des utilisateurs de Jan."

@@ -1,18 +1,9 @@
-import { premiereProTrial } from "../premiere-pro-performance";
 import type { OriginalGuide } from "../types";
 import { creditParts, works } from "../works";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const premierePro: OriginalGuide = {
   slug: "premiere-pro",
-  performance: {
-    summary:
-      "FilmCraft finished the four jobs fastest overall. We timed its Mac app. Get installs its web edition.",
-    scope: premiereProTrial.scope,
-    method: premiereProTrial.method,
-    limits: "We used the same clips and project settings in each editor.",
-    evidence: "How we timed it, and every run",
-  },
   name: "Premiere Pro",
   icon: "/store-preview/brands/premiere-pro.png",
   slides: [

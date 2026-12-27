@@ -141,12 +141,12 @@
       "t": "Un organigramme d’accès par lien partagé dans Excalidraw. Le losange Has access? est tiré vers le bas avec ses trois flèches liées qui suivent, puis l’action est annulée pour revenir au point de départ."
     },
     "alt:miro:app:excalidraw.slides[1].alt": {
-      "h": "9eff4aec2802",
-      "t": "Deux boîtes arrondies sélectionnées dans Excalidraw. Cliquer sur l'échantillon de trait bleu rend les deux contours bleus, puis cliquer sur le noir les rend à nouveau noirs."
+      "h": "e49c9b436257",
+      "t": "Deux boîtes de composants étiquetées (Share dialog et Access check) reliées par une flèche dans Excalidraw. En sélectionnant les deux et en saisissant une couleur hex bleue atténuée, leurs contours et leurs étiquettes passent tous deux au bleu, puis l'annulation rétablit le gris anthracite."
     },
     "alt:miro:app:excalidraw.slides[1].clip.alt": {
-      "h": "9eff4aec2802",
-      "t": "Deux boîtes arrondies sélectionnées dans Excalidraw. Cliquer sur l'échantillon de trait bleu rend les deux contours bleus, puis cliquer sur le noir les rend à nouveau noirs."
+      "h": "e49c9b436257",
+      "t": "Deux boîtes de composants étiquetées (Share dialog et Access check) reliées par une flèche dans Excalidraw. En sélectionnant les deux et en saisissant une couleur hex bleue atténuée, leurs contours et leurs étiquettes passent tous deux au bleu, puis l'annulation rétablit le gris anthracite."
     },
     "alt:miro:app:excalidraw.rev.intro": {
       "h": "c26b1a897e47",

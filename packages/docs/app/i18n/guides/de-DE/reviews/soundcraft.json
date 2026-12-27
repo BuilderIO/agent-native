@@ -241,8 +241,8 @@
       "t": "**Ja, wobei die Lautheit erst nach dem Export sichtbar wird.** Lege den Maximizer auf die Master-Spur und senke seine Schwelle, um den Pegel anzuheben.\n\nDa es beim Mischen keine Live-Anzeige der Lautheit gibt, erreichst du einen Zielwert mit einem Export und bei Bedarf einer Anpassung."
     },
     "rev:soundcraft:story:podcast-loudness.img[0].alt": {
-      "h": "2618d6e9b2c5",
-      "t": "Der Maximizer auf SoundCrafts Masterspur, eingestellt auf einen Schwellenwert von -5.5 dB"
+      "h": "1c60271b5cac",
+      "t": "Der Mixer in der Webversion von SoundCraft mit zehn Kanälen. Im Maximizer auf dem Master-Kanal wird der Schwellenwert von 0 auf −17 dB und wieder zurück auf 0 gezogen."
     },
     "rev:soundcraft:story:podcast-loudness.credit[0]": {
       "h": "ccb21f20e016",

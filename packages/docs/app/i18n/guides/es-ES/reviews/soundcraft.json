@@ -241,8 +241,8 @@
       "t": "**Sí, aunque la sonoridad solo aparece tras exportar.** Pon el maximizador en la pista máster y baja su umbral para subir el nivel.\n\nComo no hay lectura de sonoridad en vivo mientras mezclas, acertar un objetivo implica exportar una vez y ajustar si hace falta."
     },
     "rev:soundcraft:story:podcast-loudness.img[0].alt": {
-      "h": "2618d6e9b2c5",
-      "t": "El maximizador en la pista maestra de SoundCraft, ajustado a un umbral de -5.5 dB"
+      "h": "1c60271b5cac",
+      "t": "El mezclador de la versión web de SoundCraft con diez canales. En Maximizer, del canal maestro, el umbral se arrastra de 0 a −17 dB y luego vuelve a 0."
     },
     "rev:soundcraft:story:podcast-loudness.credit[0]": {
       "h": "ccb21f20e016",

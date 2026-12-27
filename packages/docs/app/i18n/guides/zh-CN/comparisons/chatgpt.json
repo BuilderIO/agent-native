@@ -712,14 +712,6 @@
       "h": "6cd49c0652e4",
       "t": "目前无法测试"
     },
-    "gr:alternatives/chatgpt:Jan:Compatibility.s": {
-      "h": "cd7a4fa83da1",
-      "t": "Jan 0.8.8 在 Mac 上为三个新项目中的每个项目索引了全部 10 个文件的文本。这些文件都是我们自己写的，所以没有评分。我们没有测试关于这些文件的问答，也没有测试从 ChatGPT 导入过往聊天记录。"
-    },
-    "gr:alternatives/chatgpt:Jan:Compatibility.st": {
-      "h": "f83d298e6751",
-      "t": "未评分"
-    },
     "gr:alternatives/chatgpt:Jan:User feedback.s": {
       "h": "cbe8195fa1c4",
       "t": "我们尚未核实 Jan 用户反馈评分所需的 10 条第一手意见。"

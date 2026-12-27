@@ -241,8 +241,8 @@
       "t": "**可以，不過響度只在匯出後才會出現。** 將最大化器放在主音軌上，降低其門檻值就能提高音量。\n\n混音時沒有即時響度讀數，所以要達到目標值，需要先匯出一次，再視需要調整。"
     },
     "rev:soundcraft:story:podcast-loudness.img[0].alt": {
-      "h": "2618d6e9b2c5",
-      "t": "SoundCraft 主控音軌上的最大化器，閾值設為 -5.5 dB"
+      "h": "1c60271b5cac",
+      "t": "SoundCraft 網頁版中有十個聲道的混音器。在主控聲道的 Maximizer 中，將閾值從 0 拖到 −17 dB，再拖回 0。"
     },
     "rev:soundcraft:story:podcast-loudness.credit[0]": {
       "h": "ccb21f20e016",

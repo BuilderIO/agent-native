@@ -174,12 +174,12 @@
       "t": "O Anarlog mantém as suas próprias anotações, o resumo e a transcrição lado a lado. **Ele combina com pessoas que querem escolher qual IA lê as reuniões delas.** Ele já se chamou Hyprnote."
     },
     "alt:granola:app:anarlog.slides[0].alt": {
-      "h": "9bd4085bdb16",
-      "t": "A transcrição do Anarlog da chamada inventada, com cada linha marcada You ou Speaker 1"
+      "h": "ae2ddf42a854",
+      "t": "Close-up da transcrição do Anarlog. O Orador 1 muda o formulário de reserva para sexta-feira, 15 de janeiro, e você entrega as licenças das fotos para Sam. O nome de Priya é ouvido incorretamente como PREA"
     },
     "alt:granola:app:anarlog.slides[0].caption": {
-      "h": "a1be053ff6a0",
-      "t": "Esta transcrição manteve January 15. As duas seguintes escreveram January 5."
+      "h": "45221a309934",
+      "t": "Anarlog captou as duas alterações nesta chamada, mas ouviu incorretamente o nome de Priya."
     },
     "alt:granola:app:anarlog.slides[1].alt": {
       "h": "a1a842dc030d",
@@ -190,8 +190,8 @@
       "t": "Com o Llama 3.2, Next Steps perdeu as três tarefas."
     },
     "alt:granola:app:anarlog.slides[2].alt": {
-      "h": "42ccd699d5e9",
-      "t": "Uma anotação do Anarlog durante a gravação, com a nota digitada “ask Priya about the old logo” e um botão Listening"
+      "h": "9bd4085bdb16",
+      "t": "A transcrição do Anarlog da chamada inventada, com cada linha marcada You ou Speaker 1"
     },
     "alt:granola:app:anarlog.rev.intro": {
       "h": "b7d7d15449a2",
@@ -262,20 +262,20 @@
       "t": "O Meetily transcreve e resume chamadas no seu próprio computador, com uma escolha de modelos de IA. **Ele combina com pessoas que querem principalmente uma transcrição e um resumo privados.**"
     },
     "alt:granola:app:meetily.slides[0].alt": {
+      "h": "d1466c01bb30",
+      "t": "Close-up dos itens de ação do Meetily. John testa o formulário de reserva até sexta-feira, 15 de janeiro, Sam envia as licenças das fotos até terça-feira, 12 de janeiro e Priya escreve o e-mail de lançamento até quinta-feira, 14 de janeiro"
+    },
+    "alt:granola:app:meetily.slides[0].caption": {
+      "h": "2a2202048c15",
+      "t": "Cada tarefa tem o responsável e o prazo corretos."
+    },
+    "alt:granola:app:meetily.slides[1].alt": {
       "h": "77687f04fb9c",
       "t": "O resumo do Meetily da chamada inventada ao lado da transcrição dele. Uma tabela dá a John o formulário de reserva até January 15, ao Sam as licenças de fotos até January 12 e à Priya o e-mail de lançamento até January 14"
     },
-    "alt:granola:app:meetily.slides[0].caption": {
+    "alt:granola:app:meetily.slides[1].caption": {
       "h": "617423caa4aa",
       "t": "A tabela está certa. A primeira frase entrega o site à equipe Cedar por engano."
-    },
-    "alt:granola:app:meetily.slides[1].alt": {
-      "h": "45005ee4460a",
-      "t": "O Meetily durante a gravação, com a transcrição se preenchendo linha por linha"
-    },
-    "alt:granola:app:meetily.slides[1].caption": {
-      "h": "9b3621036814",
-      "t": "Cada linha tem um horário, mas nenhum nome."
     },
     "alt:granola:app:meetily.rev.intro": {
       "h": "c979b29085ca",
@@ -684,6 +684,22 @@
     "alt:granola:app:yogurt.slides[3].alt": {
       "h": "4494dbf9daac",
       "t": "Uma reunião do Yogurt durante a gravação, com a nota digitada “ask Priya about the old logo” em My notes"
+    },
+    "alt:granola:app:anarlog.slides[2].caption": {
+      "h": "a1be053ff6a0",
+      "t": "Esta transcrição manteve January 15. As duas seguintes escreveram January 5."
+    },
+    "alt:granola:app:anarlog.slides[3].alt": {
+      "h": "42ccd699d5e9",
+      "t": "Uma anotação do Anarlog durante a gravação, com a nota digitada “ask Priya about the old logo” e um botão Listening"
+    },
+    "alt:granola:app:meetily.slides[2].alt": {
+      "h": "45005ee4460a",
+      "t": "O Meetily durante a gravação, com a transcrição se preenchendo linha por linha"
+    },
+    "alt:granola:app:meetily.slides[2].caption": {
+      "h": "9b3621036814",
+      "t": "Cada linha tem um horário, mas nenhum nome."
     }
   }
 }

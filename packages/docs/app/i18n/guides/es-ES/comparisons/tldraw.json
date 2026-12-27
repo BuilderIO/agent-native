@@ -129,12 +129,12 @@
       "t": "Un diagrama de flujo de acceso con enlace compartido en Excalidraw. El rombo «Has access?» se arrastra hacia abajo y las tres flechas vinculadas lo siguen, y luego se deshace el movimiento hasta volver al inicio."
     },
     "alt:tldraw:app:excalidraw.slides[1].alt": {
-      "h": "9eff4aec2802",
-      "t": "Dos cuadros redondeados seleccionados en Excalidraw. Al pulsar la muestra de trazo azul, ambos contornos se vuelven azules; al pulsar negro, vuelven a su color."
+      "h": "e49c9b436257",
+      "t": "Dos cuadros de componentes etiquetados (cuadro de diálogo para compartir y comprobación de acceso) unidos por una flecha en Excalidraw. Al seleccionar ambos e introducir un código hexadecimal de color azul apagado, tanto los contornos como las etiquetas pasan a azul y, al deshacer, vuelven al color carbón."
     },
     "alt:tldraw:app:excalidraw.slides[1].clip.alt": {
-      "h": "9eff4aec2802",
-      "t": "Dos cuadros redondeados seleccionados en Excalidraw. Al pulsar la muestra de trazo azul, ambos contornos se vuelven azules; al pulsar negro, vuelven a su color."
+      "h": "e49c9b436257",
+      "t": "Dos cuadros de componentes etiquetados (cuadro de diálogo para compartir y comprobación de acceso) unidos por una flecha en Excalidraw. Al seleccionar ambos e introducir un código hexadecimal de color azul apagado, tanto los contornos como las etiquetas pasan a azul y, al deshacer, vuelven al color carbón."
     },
     "alt:tldraw:app:excalidraw.rev.good[0]": {
       "h": "f05d36298e70",

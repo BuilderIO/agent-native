@@ -712,14 +712,6 @@
       "h": "6cd49c0652e4",
       "t": "目前無法測試"
     },
-    "gr:alternatives/chatgpt:Jan:Compatibility.s": {
-      "h": "cd7a4fa83da1",
-      "t": "Jan 0.8.8 在 Mac 上為三個新專案各自的全部 10 個檔案建立了文字索引。這些檔案由我們自行撰寫，因此不評分。我們未測試針對檔案內容的問答，也未測試從 ChatGPT 匯入過往對話。"
-    },
-    "gr:alternatives/chatgpt:Jan:Compatibility.st": {
-      "h": "f83d298e6751",
-      "t": "未評級"
-    },
     "gr:alternatives/chatgpt:Jan:User feedback.s": {
       "h": "cbe8195fa1c4",
       "t": "我們尚未確認 Jan 有足夠的 10 則第一手意見可供評估使用者回饋。"

@@ -174,12 +174,12 @@
       "t": "Anarlog behält Ihre eigenen Notizen, die Zusammenfassung und das Transkript nebeneinander. **Es passt zu Menschen, die wählen wollen, welche KI ihre Besprechungen liest.** Früher hieß es Hyprnote."
     },
     "alt:granola:app:anarlog.slides[0].alt": {
-      "h": "9bd4085bdb16",
-      "t": "Anarlogs Transkript des erfundenen Anrufs, mit jeder Zeile als You oder Speaker 1 markiert"
+      "h": "ae2ddf42a854",
+      "t": "Nahaufnahme des Transkripts von Anarlog. Sprecher 1 verschiebt das Buchungsformular auf Freitag, den 15. Januar, und du übergibst die Fotolizenzen an Sam. Priyas Name wird als PREA falsch verstanden."
     },
     "alt:granola:app:anarlog.slides[0].caption": {
-      "h": "a1be053ff6a0",
-      "t": "Dieses Transkript behielt January 15. Die nächsten beiden schrieben January 5."
+      "h": "45221a309934",
+      "t": "Anarlog hat beide Änderungen in diesem Gespräch erfasst, aber Priyas Namen falsch gehört."
     },
     "alt:granola:app:anarlog.slides[1].alt": {
       "h": "a1a842dc030d",
@@ -190,8 +190,8 @@
       "t": "Mit Llama 3.2 verpassten die Next Steps alle drei Arbeiten."
     },
     "alt:granola:app:anarlog.slides[2].alt": {
-      "h": "42ccd699d5e9",
-      "t": "Eine Anarlog-Notiz während der Aufnahme, mit der eingetippten Notiz „ask Priya about the old logo“ und einer Listening-Schaltfläche"
+      "h": "9bd4085bdb16",
+      "t": "Anarlogs Transkript des erfundenen Anrufs, mit jeder Zeile als You oder Speaker 1 markiert"
     },
     "alt:granola:app:anarlog.rev.intro": {
       "h": "b7d7d15449a2",
@@ -262,20 +262,20 @@
       "t": "Meetily transkribiert und fasst Anrufe auf Ihrem eigenen Computer zusammen, mit einer Auswahl an KI-Modellen. **Es passt zu Menschen, die hauptsächlich ein privates Transkript und eine private Zusammenfassung wollen.**"
     },
     "alt:granola:app:meetily.slides[0].alt": {
+      "h": "d1466c01bb30",
+      "t": "Nahaufnahme der Action Items von Meetily. John testet das Buchungsformular bis Freitag, den 15. Januar, Sam sendet die Fotolizenzen bis Dienstag, den 12. Januar, und Priya schreibt die Launch-E-Mail bis Donnerstag, den 14. Januar"
+    },
+    "alt:granola:app:meetily.slides[0].caption": {
+      "h": "2a2202048c15",
+      "t": "Jede Aufgabe hat die richtige zuständige Person und die richtige Frist."
+    },
+    "alt:granola:app:meetily.slides[1].alt": {
       "h": "77687f04fb9c",
       "t": "Meetilys Zusammenfassung des erfundenen Anrufs neben seinem Transkript. Eine Tabelle gibt John das Buchungsformular bis January 15, Sam die Fotolizenzen bis January 12 und Priya die Start-E-Mail bis January 14"
     },
-    "alt:granola:app:meetily.slides[0].caption": {
+    "alt:granola:app:meetily.slides[1].caption": {
       "h": "617423caa4aa",
       "t": "Die Tabelle ist richtig. Der erste Satz übergibt die Webseite fälschlich an das Cedar-Team."
-    },
-    "alt:granola:app:meetily.slides[1].alt": {
-      "h": "45005ee4460a",
-      "t": "Meetily während der Aufnahme, mit dem Zeile für Zeile gefüllten Transkript"
-    },
-    "alt:granola:app:meetily.slides[1].caption": {
-      "h": "9b3621036814",
-      "t": "Jede Zeile hat eine Zeit, aber keinen Namen."
     },
     "alt:granola:app:meetily.rev.intro": {
       "h": "c979b29085ca",
@@ -684,6 +684,22 @@
     "alt:granola:app:yogurt.slides[3].alt": {
       "h": "4494dbf9daac",
       "t": "Eine Yogurt-Besprechung während der Aufnahme, mit der eingetippten Notiz „ask Priya about the old logo“ unter My notes"
+    },
+    "alt:granola:app:anarlog.slides[2].caption": {
+      "h": "a1be053ff6a0",
+      "t": "Dieses Transkript behielt January 15. Die nächsten beiden schrieben January 5."
+    },
+    "alt:granola:app:anarlog.slides[3].alt": {
+      "h": "42ccd699d5e9",
+      "t": "Eine Anarlog-Notiz während der Aufnahme, mit der eingetippten Notiz „ask Priya about the old logo“ und einer Listening-Schaltfläche"
+    },
+    "alt:granola:app:meetily.slides[2].alt": {
+      "h": "45005ee4460a",
+      "t": "Meetily während der Aufnahme, mit dem Zeile für Zeile gefüllten Transkript"
+    },
+    "alt:granola:app:meetily.slides[2].caption": {
+      "h": "9b3621036814",
+      "t": "Jede Zeile hat eine Zeit, aber keinen Namen."
     }
   }
 }

@@ -712,14 +712,6 @@
       "h": "6cd49c0652e4",
       "t": "まだテストできません"
     },
-    "gr:alternatives/chatgpt:Jan:Compatibility.s": {
-      "h": "cd7a4fa83da1",
-      "t": "Jan 0.8.8 は Mac 上の新しいプロジェクト 3 件それぞれについて、10 ファイルすべてのテキストをインデックス化しました。ファイルは私たちが作成したものなので、評価はありません。ファイル内容に関する回答や、ChatGPT からの過去のチャットのインポートはテストしていません。"
-    },
-    "gr:alternatives/chatgpt:Jan:Compatibility.st": {
-      "h": "f83d298e6751",
-      "t": "評価なし"
-    },
     "gr:alternatives/chatgpt:Jan:User feedback.s": {
       "h": "cbe8195fa1c4",
       "t": "Janのユーザー評価を採点するのに必要な、実体験に基づく10件の意見は確認できていません。"

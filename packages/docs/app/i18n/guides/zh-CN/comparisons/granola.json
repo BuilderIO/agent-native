@@ -174,12 +174,12 @@
       "t": "Anarlog 把你自己的笔记、摘要和转录并排放在一起。**它适合想选择哪个 AI 读自己会议的人。** 它以前叫 Hyprnote。"
     },
     "alt:granola:app:anarlog.slides[0].alt": {
-      "h": "9bd4085bdb16",
-      "t": "Anarlog 对虚构通话的转录，每一行都标为 You 或 Speaker 1"
+      "h": "ae2ddf42a854",
+      "t": "Anarlog 会议记录的特写。发言人 1 将预订表单的日期改到 1 月 15 日星期五，你把照片授权交给 Sam。Priya 的名字被听错成了 PREA。"
     },
     "alt:granola:app:anarlog.slides[0].caption": {
-      "h": "a1be053ff6a0",
-      "t": "这份转录保留了 January 15。接下来的两份写成 January 5。"
+      "h": "45221a309934",
+      "t": "Anarlog 在这次通话中捕捉到了两处变更，但听错了 Priya 的名字。"
     },
     "alt:granola:app:anarlog.slides[1].alt": {
       "h": "a1a842dc030d",
@@ -190,8 +190,8 @@
       "t": "使用 Llama 3.2 时，Next Steps 漏掉了全部三项工作。"
     },
     "alt:granola:app:anarlog.slides[2].alt": {
-      "h": "42ccd699d5e9",
-      "t": "录音中的 Anarlog 笔记，有打字笔记“ask Priya about the old logo”和一个 Listening 按钮"
+      "h": "9bd4085bdb16",
+      "t": "Anarlog 对虚构通话的转录，每一行都标为 You 或 Speaker 1"
     },
     "alt:granola:app:anarlog.rev.intro": {
       "h": "b7d7d15449a2",
@@ -262,20 +262,20 @@
       "t": "Meetily 在你自己的电脑上转录和摘要通话，可选择 AI 模型。**它适合主要想要私密转录和摘要的人。**"
     },
     "alt:granola:app:meetily.slides[0].alt": {
+      "h": "d1466c01bb30",
+      "t": "Meetily 行动项的特写。John 须在 1 月 15 日星期五前测试预订表单，Sam 须在 1 月 12 日星期二前发送照片授权，Priya 须在 1 月 14 日星期四前撰写发布邮件。"
+    },
+    "alt:granola:app:meetily.slides[0].caption": {
+      "h": "2a2202048c15",
+      "t": "每项任务都有正确的负责人和截止日期。"
+    },
+    "alt:granola:app:meetily.slides[1].alt": {
       "h": "77687f04fb9c",
       "t": "Meetily 对虚构通话的摘要旁边是其转录。一张表格显示 John 在 January 15 前完成预订表，Sam 在 January 12 前完成照片授权，Priya 在 January 14 前完成发布邮件"
     },
-    "alt:granola:app:meetily.slides[0].caption": {
+    "alt:granola:app:meetily.slides[1].caption": {
       "h": "617423caa4aa",
       "t": "表格是对的。第一句话错误地把网站交给了 Cedar 团队。"
-    },
-    "alt:granola:app:meetily.slides[1].alt": {
-      "h": "45005ee4460a",
-      "t": "录音中的 Meetily，转录逐行填入"
-    },
-    "alt:granola:app:meetily.slides[1].caption": {
-      "h": "9b3621036814",
-      "t": "每一行都有时间，但没有名字。"
     },
     "alt:granola:app:meetily.rev.intro": {
       "h": "c979b29085ca",
@@ -684,6 +684,22 @@
     "alt:granola:app:yogurt.slides[3].alt": {
       "h": "4494dbf9daac",
       "t": "录音中的 Yogurt 会议，My notes 下有打字笔记“ask Priya about the old logo”"
+    },
+    "alt:granola:app:anarlog.slides[2].caption": {
+      "h": "a1be053ff6a0",
+      "t": "这份转录保留了 January 15。接下来的两份写成 January 5。"
+    },
+    "alt:granola:app:anarlog.slides[3].alt": {
+      "h": "42ccd699d5e9",
+      "t": "录音中的 Anarlog 笔记，有打字笔记“ask Priya about the old logo”和一个 Listening 按钮"
+    },
+    "alt:granola:app:meetily.slides[2].alt": {
+      "h": "45005ee4460a",
+      "t": "录音中的 Meetily，转录逐行填入"
+    },
+    "alt:granola:app:meetily.slides[2].caption": {
+      "h": "9b3621036814",
+      "t": "每一行都有时间，但没有名字。"
     }
   }
 }
