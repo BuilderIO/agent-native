@@ -109,6 +109,7 @@ export interface ModListing {
   href: string;
   icon: ReactNode;
   image?: string | undefined;
+  framed?: boolean;
   video?: StoreClip | undefined;
   dimensions?: { width: number; height: number } | undefined;
 }
@@ -116,8 +117,10 @@ export interface ModListing {
 export function CommunityModIcon({
   mod,
   size = 52,
+  showHost = true,
 }: {
   mod: CommunityMod;
+  showHost?: boolean;
   size?: number;
 }) {
   const badge = (
@@ -140,23 +143,11 @@ export function CommunityModIcon({
           src={mod.icon}
           alt=""
         />
-        {badge}
+        {showHost && badge}
       </span>
     );
   }
-  const initial = (mod.creator.trim().at(0) ?? "?").toUpperCase();
-  return (
-    <span className="relative shrink-0" style={{ width: size, height: size }}>
-      <span
-        aria-hidden="true"
-        className="grid size-full place-items-center rounded-[22%] bg-[var(--b-bg-raised)] text-[var(--b-text-primary)] ring-1 ring-[var(--b-border-subtle)]"
-        style={{ fontSize: Math.round(size * 0.42), fontWeight: 600 }}
-      >
-        {initial}
-      </span>
-      {badge}
-    </span>
-  );
+  return <AppBadge app={mod.app as ModAppId} size={size} />;
 }
 
 type Translate = ReturnType<typeof useT>;
@@ -166,46 +157,41 @@ export function communityModListing(
   mod: CommunityMod,
   t: Translate,
   path: StorePathFn,
+  includeOrigin = true,
 ): ModListing {
-  const checks =
-    mod.checks.aiScan === "passed"
-      ? t("store.community.aiPassedShort", { defaultValue: "AI scan passed" })
-      : t("store.community.aiNotRunShort", {
-          defaultValue: "No Agent-Native AI scan",
-        });
+  const creator = t("store.community.byCreator", {
+    defaultValue: "By {{creator}}",
+    creator: mod.creator,
+  });
   return {
     key: mod.slug,
     app: mod.app,
     name: mod.name,
     summary: mod.summary,
-    suffix:
-      t("store.community.byCreator", {
-        defaultValue: "By {{creator}}",
-        creator: mod.creator,
-      }) +
-      " · " +
-      t("store.community.community", { defaultValue: "Community" }) +
-      " · " +
-      checks,
+    suffix: includeOrigin
+      ? creator +
+        " · " +
+        t("store.community.community", { defaultValue: "Community" })
+      : creator,
     href: path(communityModPath(mod)),
     icon: <CommunityModIcon mod={mod} />,
-    image: mod.screenshots[1] ?? mod.screenshots[0],
+    image: mod.screenshots[0],
+    framed: true,
   };
 }
 
 function ListingCard({ listing }: { listing: ModListing }) {
   const t = useT();
-  const text = stripHighlights(
-    listing.suffix ? `${listing.summary} · ${listing.suffix}` : listing.summary,
-  );
   return (
     <FeatureCard
       to={listing.href}
       name={listing.name}
-      summary={text}
+      summary={listing.summary}
+      note={listing.suffix ? { text: listing.suffix } : undefined}
       action={t("store.viewDetails")}
-      icon={listing.icon}
+      icon={listing.framed ? undefined : listing.icon}
       image={listing.image}
+      framed={listing.framed ?? false}
       video={listing.video}
       {...(listing.dimensions ? { dimensions: listing.dimensions } : {})}
     />
@@ -335,8 +321,8 @@ export function ModListingRows({
   stack,
 }: {
   listings: readonly ModListing[];
-  showApp?: boolean;
-  stack?: boolean;
+  showApp?: boolean | undefined;
+  stack?: boolean | undefined;
 }) {
   const appName = useAppName();
   const t = useT();
@@ -361,7 +347,9 @@ export function ModListingRows({
                 </>
               )}
               {stripHighlights(listing.summary)}
-              {listing.suffix ? " · " + listing.suffix : ""}
+              {listing.suffix && (
+                <span className="mt-1 block text-sm">{listing.suffix}</span>
+              )}
             </>
           }
           action={t("store.viewDetails")}
@@ -379,8 +367,8 @@ export function ModRows({
 }: {
   list: readonly Mod[];
   summaries?: ModSummaries | undefined;
-  showApp?: boolean;
-  stack?: boolean;
+  showApp?: boolean | undefined;
+  stack?: boolean | undefined;
 }) {
   const path = useStorePath();
   const copy = useModCopy();

@@ -796,7 +796,7 @@ export async function githubMod(input: string): Promise<Mod> {
       label: location.ref
         ? location.repo + " branch " + location.ref
         : location.repo + " default branch",
-      preferSubject: !location.ref || !!oid(location.ref ?? ""),
+      preferSubject: !location.ref || !!oid(location.ref),
     }),
   );
 }

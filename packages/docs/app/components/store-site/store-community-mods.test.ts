@@ -5,6 +5,7 @@ import {
   isListableCommunityMod,
   parseCommunityMods,
   reportCommunityMod,
+  type CommunityMod,
 } from "./store-community-mods";
 
 const host = (appId: string) => appId === "t3";
@@ -52,27 +53,58 @@ function payload(overrides: Record<string, unknown> = {}) {
   return { mods: [item(overrides)] };
 }
 
+function requireMod(mod: CommunityMod | undefined): CommunityMod {
+  if (!mod) throw new Error("expected a parsed community mod");
+  return mod;
+}
+
+function parsed(input: unknown): CommunityMod {
+  return requireMod(parseCommunityMods(input)[0]);
+}
+
+function parsedAt(mods: CommunityMod[], index: number): CommunityMod {
+  return requireMod(mods[index]);
+}
+
 afterEach(() => {
   vi.unstubAllGlobals();
 });
 
 describe("community mod listings", () => {
   it("reads the nested Labs listing with creator credit", () => {
-    const [mod] = parseCommunityMods(payload());
-    expect(mod).toBeDefined();
-    expect(mod!.name).toBe("Approval Inbox");
-    expect(mod!.creator).toBe("Maya");
-    expect(mod!.creatorUrl).toBe("https://github.com/maya");
-    expect(mod!.slug).toBe("approval-inbox");
-    expect(mod!.screenshots).toHaveLength(2);
-    expect(isListableCommunityMod(mod!, host)).toBe(true);
+    const mod = parsed(payload());
+    expect(mod.name).toBe("Approval Inbox");
+    expect(mod.creator).toBe("Maya");
+    expect(mod.creatorUrl).toBe("https://github.com/maya");
+    expect(mod.slug).toBe("approval-inbox");
+    expect(mod.screenshots).toHaveLength(2);
+    expect(isListableCommunityMod(mod, host)).toBe(true);
     // The server sends installable:false; the web must not offer installs.
-    expect(isInstallableCommunityMod(mod!, host)).toBe(false);
+    expect(isInstallableCommunityMod(mod, host)).toBe(false);
   });
 
   it("falls back to the repository owner for creator credit", () => {
-    const [mod] = parseCommunityMods(payload({ mod: { author: undefined } }));
-    expect(mod!.creator).toBe("maya");
+    const mod = parsed(payload({ mod: { author: undefined } }));
+    expect(mod.creator).toBe("maya");
+  });
+
+  it("ignores untrusted author extras for creator credit and featuring", () => {
+    const mod = parsed(
+      payload({
+        mod: { author: "Someone Else" },
+        listing: {
+          extras: {
+            author: "evil",
+            creator: "evil",
+            creatorUrl: "https://evil.example",
+            featured: true,
+          },
+        },
+      }),
+    );
+    expect(mod.creator).toBe("maya");
+    expect(mod.creatorUrl).toBe("https://github.com/maya");
+    expect(mod.featured).toBe(false);
   });
 
   it("omits listings without evidence of basic checks", () => {
@@ -93,9 +125,8 @@ describe("community mod listings", () => {
       payload({ revision: "" }),
     ];
     for (const input of cases) {
-      const [mod] = parseCommunityMods(input);
-      expect(mod).toBeDefined();
-      expect(isListableCommunityMod(mod!, host)).toBe(false);
+      const mod = parsed(input);
+      expect(isListableCommunityMod(mod, host)).toBe(false);
     }
   });
 
@@ -109,27 +140,27 @@ describe("community mod listings", () => {
       ],
     });
     expect(mods).toHaveLength(2);
-    expect(mods[0]!.screenshots).toEqual([]);
+    expect(parsedAt(mods, 0).screenshots).toEqual([]);
     // Second Approval Inbox keeps a distinct slug from its review id.
-    expect(mods[1]!.slug).toContain("approval-inbox-");
+    expect(parsedAt(mods, 1).slug).toContain("approval-inbox-");
     expect(parseCommunityMods({ wrong: [] })).toEqual([]);
     expect(parseCommunityMods(null)).toEqual([]);
   });
 
   it("opens install only for an explicitly supported revision", () => {
-    const [mod] = parseCommunityMods(payload({ installable: true }));
-    expect(isInstallableCommunityMod(mod!, host)).toBe(true);
+    const mod = parsed(payload({ installable: true }));
+    expect(isInstallableCommunityMod(mod, host)).toBe(true);
   });
 
   it("preserves the repo revision path on the source link", () => {
-    const [mod] = parseCommunityMods(payload({ path: "mods/approval-inbox" }));
-    expect(mod!.path).toBe("mods/approval-inbox");
-    expect(mod!.sourceUrl).toBe(
+    const mod = parsed(payload({ path: "mods/approval-inbox" }));
+    expect(mod.path).toBe("mods/approval-inbox");
+    expect(mod.sourceUrl).toBe(
       `https://github.com/maya/agent-native-mods/tree/${"c".repeat(40)}/mods/approval-inbox`,
     );
-    const [other] = parseCommunityMods(payload({ path: "../outside" }));
-    expect(other!.path).toBeUndefined();
-    expect(other!.sourceUrl).toBe(
+    const other = parsed(payload({ path: "../outside" }));
+    expect(other.path).toBeUndefined();
+    expect(other.sourceUrl).toBe(
       `https://github.com/maya/agent-native-mods/tree/${"c".repeat(40)}`,
     );
   });
@@ -156,7 +187,10 @@ describe("community mod listings", () => {
     );
     expect(init.method).toBe("POST");
     expect(init.credentials).toBe("omit");
-    expect(JSON.parse(String(init.body))).toEqual({
+    const body = init.body;
+    if (typeof body !== "string")
+      throw new Error("expected a JSON string body");
+    expect(JSON.parse(body)).toEqual({
       id: "review-1",
       revision: "c".repeat(40),
       reason: "It broke my pins.",

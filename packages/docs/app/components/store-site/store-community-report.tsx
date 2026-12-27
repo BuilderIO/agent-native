@@ -1,4 +1,5 @@
 import { useT } from "@agent-native/core/client/i18n";
+import { IconFlag, IconX } from "@tabler/icons-react";
 import { useId, useState, type FormEvent } from "react";
 
 import {
@@ -9,7 +10,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "../ui/dialog";
-import { Button } from "../website-redesign/ds/button";
+import { Button, buttonClassName } from "../website-redesign/ds/button";
 import { reportCommunityMod, type CommunityMod } from "./store-community-mods";
 
 const maxReason = 500;
@@ -47,13 +48,20 @@ export function ReportCommunityMod({ mod }: { mod: CommunityMod }) {
         if (!next && status !== "sending") setStatus("idle");
       }}
     >
-      <DialogTrigger className="inline-flex min-h-11 cursor-pointer items-center rounded-lg px-2 text-sm font-medium text-[var(--b-text-secondary)] underline-offset-4 hover:text-[var(--b-text-primary)] hover:underline sm:min-h-0">
+      <DialogTrigger className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 text-sm font-medium text-[var(--b-text-secondary)] underline-offset-4 hover:text-[var(--b-text-primary)] hover:underline sm:min-h-0">
+        <IconFlag size={15} aria-hidden />
         {t("store.report.button", { defaultValue: "Report" })}
       </DialogTrigger>
       <DialogContent className="builder-brand-tokens max-h-[90dvh] overflow-y-auto rounded-2xl border border-solid border-[var(--b-border-default)] bg-[var(--b-bg-page)] px-6 py-6 text-[var(--b-text-primary)] shadow-xl">
+        <DialogClose
+          aria-label={t("store.report.cancel", { defaultValue: "Cancel" })}
+          className="absolute end-4 top-4 grid size-8 cursor-pointer place-items-center rounded-full text-[var(--b-text-secondary)] hover:bg-[var(--b-bg-raised)]"
+        >
+          <IconX aria-hidden size={18} />
+        </DialogClose>
         {status === "sent" ? (
           <div className="flex flex-col gap-3">
-            <DialogTitle className="m-0 text-xl font-medium leading-tight tracking-tight">
+            <DialogTitle className="m-0 pe-8 text-xl font-medium leading-tight tracking-tight">
               {t("store.report.sentTitle", {
                 defaultValue: "Thanks for reporting",
               })}
@@ -83,14 +91,13 @@ export function ReportCommunityMod({ mod }: { mod: CommunityMod }) {
               </DialogTitle>
               <DialogDescription className="m-0 text-base leading-relaxed text-[var(--b-text-secondary)]">
                 {t("store.report.body", {
-                  defaultValue:
-                    "Tell us what’s wrong with this revision of {{name}}. We’ll review it and can block it if needed.",
+                  defaultValue: "Tell us what happened with {{name}}.",
                   name: mod.name,
                 })}
               </DialogDescription>
             </div>
             <div className="flex flex-col gap-1.5">
-              <label htmlFor={id} className="text-sm font-medium">
+              <label htmlFor={id} className="sr-only">
                 {t("store.report.reasonLabel", {
                   defaultValue: "What’s wrong?",
                 })}
@@ -105,21 +112,20 @@ export function ReportCommunityMod({ mod }: { mod: CommunityMod }) {
                 value={reason}
                 onChange={(event) => setReason(event.target.value)}
                 aria-describedby={id + "-hint"}
-                placeholder={t("store.report.reasonPlaceholder", {
-                  defaultValue: "Describe the problem with this revision.",
-                })}
-                className="w-full resize-y rounded-lg border border-solid border-[var(--b-border-default)] bg-[var(--b-bg-page)] p-2.5 text-base text-[var(--b-text-primary)]"
+                className="w-full resize-y focus-visible:border-[var(--b-text-primary)] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--b-text-primary)] rounded-lg border border-solid border-[var(--b-border-default)] bg-[var(--b-bg-page)] p-2.5 text-base text-[var(--b-text-primary)]"
               />
               <p
                 id={id + "-hint"}
                 className="m-0 text-sm text-[var(--b-text-secondary)]"
               >
                 {t("store.report.reasonHint", {
-                  defaultValue:
-                    "Don’t include passwords, tokens, or private details. {{count}} of {{max}} characters.",
-                  count: reason.trim().length,
-                  max: maxReason,
+                  defaultValue: "Leave out passwords and private details.",
                 })}
+                {reason.length >= maxReason - 80 && (
+                  <span className="ms-2 tabular-nums">
+                    {reason.length} / {maxReason}
+                  </span>
+                )}
               </p>
             </div>
             {(status === "error" || status === "limit") && (
@@ -139,7 +145,7 @@ export function ReportCommunityMod({ mod }: { mod: CommunityMod }) {
             )}
             <div className="flex flex-wrap items-center justify-end gap-2">
               <DialogClose
-                className="inline-flex min-h-11 cursor-pointer items-center rounded-lg px-3 text-sm font-medium hover:bg-[var(--b-bg-raised)] sm:min-h-0"
+                className={buttonClassName({ variant: "tertiary" })}
                 disabled={status === "sending"}
               >
                 {t("store.report.cancel", { defaultValue: "Cancel" })}

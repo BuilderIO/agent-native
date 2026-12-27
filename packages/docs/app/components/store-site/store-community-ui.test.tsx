@@ -60,7 +60,7 @@ function fixtureMod(
     featured?: string;
   } = {},
 ): CommunityMod {
-  const [mod] = parseCommunityMods({
+  const mod = parseCommunityMods({
     mods: [
       {
         id: overrides.id ?? "review-approval-inbox",
@@ -94,7 +94,7 @@ function fixtureMod(
         },
       },
     ],
-  });
+  }).at(0);
   if (!mod) throw new Error("fixture did not parse");
   return mod;
 }
@@ -146,7 +146,7 @@ function stubFeed(mods: CommunityMod[]) {
 }
 
 describe("community listings in the shared row template", () => {
-  it("shows creator, origin, and checks on the row", () => {
+  it("shows creator and origin separately from the benefit", () => {
     const mod = fixtureMod();
     const t = ((key: string, options?: Record<string, unknown>) => {
       let text = (options?.defaultValue as string | undefined) ?? key;
@@ -166,9 +166,7 @@ describe("community listings in the shared row template", () => {
       </MemoryRouter>,
     );
     expect(screen.getByText(/Approval Inbox/)).toBeTruthy();
-    expect(
-      screen.getByText(/By Maya · Community · No Agent-Native AI scan/),
-    ).toBeTruthy();
+    expect(screen.getByText(/By Maya · Community/)).toBeTruthy();
     const link = screen.getByRole("link", { name: /Approval Inbox/ });
     expect(link.getAttribute("href")).toBe("/apps/mods/approval-inbox/");
   });
@@ -208,11 +206,9 @@ describe("community mod detail in the shared template", () => {
     expect(
       screen.getByText(/Only install this if you trust Maya/),
     ).toBeTruthy();
-    expect(screen.getByText(/Passed for listing/)).toBeTruthy();
+    expect(screen.getByText(/Basic checks passed/)).toBeTruthy();
     expect(screen.getByText(/No Agent-Native AI scan/)).toBeTruthy();
-    expect(
-      screen.getByText(/Installation isn’t available for this revision yet/),
-    ).toBeTruthy();
+    expect(screen.getByText(/Not available to install yet/)).toBeTruthy();
     const source = screen.getByRole("link", { name: /View source/ });
     expect(source.getAttribute("href")).toBe(
       `https://github.com/maya/agent-native-mods/tree/${"c".repeat(40)}/mods/approval-inbox`,
@@ -229,7 +225,9 @@ describe("community mod detail in the shared template", () => {
     const calls = vi.mocked(fetch).mock.calls;
     const reportCall = calls.find(([url]) => String(url).endsWith("/report"));
     expect(reportCall).toBeDefined();
-    expect(JSON.parse(String((reportCall?.[1] as RequestInit)?.body))).toEqual({
+    const body = reportCall?.[1]?.body;
+    if (typeof body !== "string") throw new Error("missing report");
+    expect(JSON.parse(body)).toEqual({
       id: mod.id,
       revision: mod.revision,
       reason: "It hid my pinned chats.",

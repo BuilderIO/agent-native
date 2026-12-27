@@ -34,15 +34,15 @@ export interface CommunityMod {
   tags: string[];
   /** Repository owner, using the author’s casing when it matches. */
   creator: string;
-  creatorUrl?: string;
+  creatorUrl?: string | undefined;
   /** "owner/name" GitHub repository holding this revision. */
   repo: string;
   /** Git revision (shared ownership / report key with id). */
   revision: string;
   /** Canonical package path in the repo, exactly "mods/<slug>" when bound. */
-  path?: string;
+  path?: string | undefined;
   /** github.com/<repo>/tree/<revision>[/<path>] for this exact revision. */
-  sourceUrl?: string;
+  sourceUrl?: string | undefined;
   baseRevision: string;
   instructions: string;
   /** Curated for Discover. Featuring is separate from passing checks. */
@@ -52,12 +52,12 @@ export interface CommunityMod {
   revoked: boolean;
   /** Only an explicit true from the server opens an install action. */
   installable: boolean;
-  homepage?: string;
+  homepage?: string | undefined;
   /** Validated PNG data URLs from the listing, at most two. */
   screenshots: string[];
   /** Listing icon name (extras.icon) when it is not a URL. */
-  iconName?: string;
-  icon?: string;
+  iconName?: string | undefined;
+  icon?: string | undefined;
   /** Declared host capabilities, shown before install. Never inferred. */
   access: string[];
 }
@@ -95,6 +95,7 @@ function httpsUrl(value: unknown): string | undefined {
   try {
     return new URL(url).protocol === "https:" ? url : undefined;
   } catch {
+    // coercion-ok: an unparsable URL is absent (undefined), never a usable https URL
     return undefined;
   }
 }
@@ -344,7 +345,8 @@ export function useCommunityMods(): CommunityModsState {
     };
   }, []);
   if (!started) return { status: "loading", mods: [], retry };
-  return { ...state, retry };
+  if (state.status === "error") return { status: "error", mods: [], retry };
+  return { status: "ready", mods: state.mods, retry };
 }
 
 export type ReportResult = "ok" | "limit" | "error";

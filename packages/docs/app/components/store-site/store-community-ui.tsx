@@ -1,54 +1,39 @@
 import { useT } from "@agent-native/core/client/i18n";
-import { IconCheck, IconCopy } from "@tabler/icons-react";
+import {
+  IconCheck,
+  IconCopy,
+  IconMinus,
+  IconChevronDown,
+} from "@tabler/icons-react";
 import { useState } from "react";
 import { Link } from "react-router";
 
+import { buttonClassName } from "../website-redesign/ds/button";
 import { copyText } from "../website-redesign/ds/clipboard";
 import { communityModPath, type CommunityMod } from "./store-community-mods";
 import { hostApp } from "./store-mod-hosts";
 import { useStorePath } from "./store-site-flag";
-import { AppIcon } from "./store-tiles";
 
 /** The supported-host rule shared by listings, search, and detail pages. */
 export function communityHostName(appId: string): string | undefined {
   return hostApp(appId)?.name;
 }
 
-function checkLine(passed: boolean, label: string, detail: string) {
+function checkLine(passed: boolean, detail: string) {
+  const Icon = passed ? IconCheck : IconMinus;
   return (
-    <div className="flex items-start gap-2">
-      {passed ? (
-        <IconCheck
-          size={16}
-          aria-hidden
-          className="mt-0.5 shrink-0 text-[var(--b-text-primary)]"
-        />
-      ) : (
-        <span
-          aria-hidden="true"
-          className="mt-[7px] size-1.5 shrink-0 rounded-full bg-[var(--b-text-secondary)]"
-        />
-      )}
-      <span className="min-w-0">
-        <b className="font-medium text-[var(--b-text-primary)]">{label}</b>
-        <br />
-        <span>{detail}</span>
-      </span>
+    <div className="flex items-center gap-2">
+      <Icon size={16} aria-hidden className="shrink-0" />
+      {detail}
     </div>
   );
 }
-
-/**
- * The one checks summary for community listings and detail pages. Origin
- * (who published it) and checks (what was verified) stay separate lines,
- * and a scan is only ever described as pending when the server says so.
- */
 export function CommunityChecks({ mod }: { mod: CommunityMod }) {
   const t = useT();
   const basicPassed = mod.checks.basic === "passed";
   const basicDetail = basicPassed
     ? t("store.community.basicPassedDetail", {
-        defaultValue: "Passed for listing.",
+        defaultValue: "Basic checks passed",
       })
     : mod.checks.basic === "failed"
       ? t("store.community.basicFailed", {
@@ -78,33 +63,40 @@ export function CommunityChecks({ mod }: { mod: CommunityMod }) {
               defaultValue: "No Agent-Native AI scan",
             });
   return (
-    <div className="flex max-w-[68ch] flex-col gap-3">
-      <div className="grid gap-2.5 rounded-xl bg-[var(--b-bg-raised)] p-4 text-sm leading-relaxed text-[var(--b-text-secondary)]">
-        {checkLine(
-          basicPassed,
-          t("store.community.basicChecks", {
-            defaultValue: "Agent-Native · Basic checks",
-          }),
-          basicDetail,
-        )}
-        {checkLine(
-          mod.checks.aiScan === "passed",
-          t("store.community.aiCheck", {
-            defaultValue: "Agent-Native · AI scan",
-          }),
-          aiDetail,
-        )}
-      </div>
-      <details className="text-sm text-[var(--b-text-secondary)]">
-        <summary className="cursor-pointer">
+    <div className="grid gap-2 text-sm leading-relaxed text-[var(--b-text-secondary)]">
+      {checkLine(basicPassed, basicDetail)}
+      {checkLine(mod.checks.aiScan === "passed", aiDetail)}
+      <details className="group">
+        <summary className="inline-flex min-h-8 cursor-pointer list-none items-center gap-1 font-medium text-[var(--b-text-primary)] [&::-webkit-details-marker]:hidden">
           {t("store.community.howChecksWork", {
             defaultValue: "How checks work",
           })}
+          <IconChevronDown
+            size={15}
+            aria-hidden
+            className="group-open:rotate-180"
+          />
         </summary>
         <p className="m-0 mt-2 max-w-[68ch] leading-relaxed">
           {t("store.community.howChecksBody", {
             defaultValue:
               "Checks can miss harmful code. A mod can use the same files, accounts and tools as its app. Removing it cannot undo actions it already took.",
+          })}
+        </p>
+        {mod.instructions && (
+          <p className="m-0 mt-3">
+            <strong className="block font-medium text-[var(--b-text-primary)]">
+              {t("store.community.instructions", {
+                defaultValue: "Author instructions",
+              })}
+            </strong>
+            {mod.instructions}
+          </p>
+        )}
+        <p className="m-0 mt-3 font-mono text-xs">
+          {t("store.community.revision", {
+            defaultValue: "Revision {{revision}}",
+            revision: mod.revision.slice(0, 8),
           })}
         </p>
       </details>
@@ -128,7 +120,7 @@ export function CommunityHostWarning({ mod }: { mod: CommunityMod }) {
         creator: mod.creator,
       });
   return (
-    <p className="m-0 max-w-[68ch] text-base leading-relaxed text-[var(--b-text-secondary)]">
+    <p className="m-0 max-w-[68ch] text-[15px] leading-relaxed text-[var(--b-text-secondary)]">
       <b className="font-medium text-[var(--b-text-primary)]">{text}</b>
     </p>
   );
@@ -136,23 +128,29 @@ export function CommunityHostWarning({ mod }: { mod: CommunityMod }) {
 
 export function CommunityOrigin({ mod }: { mod: CommunityMod }) {
   const t = useT();
+  const creator = t("store.community.byCreator", {
+    defaultValue: "By {{creator}}",
+    creator: mod.creator,
+  });
   return (
-    <span>
-      {t("store.community.byCreator", {
-        defaultValue: "By {{creator}}",
-        creator: mod.creator,
-      })}
-      {" · "}
+    <>
+      {mod.creatorUrl ? (
+        <a
+          href={mod.creatorUrl}
+          target="_blank"
+          rel="noreferrer"
+          className="text-inherit no-underline hover:underline"
+        >
+          {creator}
+        </a>
+      ) : (
+        creator
+      )}
+      <span>·</span>
       {t("store.community.community", { defaultValue: "Community" })}
-      {" · "}
-      {t("store.community.revision", {
-        defaultValue: "Revision {{revision}}",
-        revision: mod.revision.slice(0, 8),
-      })}
-    </span>
+    </>
   );
 }
-
 export function ShareCommunityMod({ slug }: { slug: string }) {
   const t = useT();
   const [copied, setCopied] = useState<boolean>();
@@ -176,21 +174,21 @@ export function ShareCommunityMod({ slug }: { slug: string }) {
     <span className="inline-flex flex-wrap items-center gap-2">
       <button
         type="button"
-        className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-lg border border-solid border-[var(--b-border-default)] px-3.5 py-1.5 text-sm font-medium text-[var(--b-text-primary)] hover:bg-[var(--b-bg-raised)] sm:min-h-0"
+        className={buttonClassName({ variant: "secondary" })}
         onClick={() => void share()}
       >
         <IconCopy size={15} aria-hidden />
         {t("store.community.share", { defaultValue: "Copy link" })}
       </button>
-      <span role="status" className="text-sm text-[var(--b-text-secondary)]">
-        {copied === undefined
-          ? null
-          : copied
+      {copied !== undefined && (
+        <span role="status" className="text-sm text-[var(--b-text-secondary)]">
+          {copied
             ? t("store.community.copied", { defaultValue: "Link copied" })
             : t("store.community.copyFailed", {
                 defaultValue: "Copy the link from your address bar.",
               })}
-      </span>
+        </span>
+      )}
     </span>
   );
 }
@@ -201,10 +199,9 @@ export function CommunityHostLink({ mod }: { mod: CommunityMod }) {
   if (!host) return null;
   return (
     <Link
-      className="mt-1 inline-flex items-center gap-1.5 text-sm text-[var(--b-text-secondary)] underline-offset-4 hover:underline"
+      className="inline-flex items-center gap-1.5 text-sm text-[var(--b-text-secondary)] underline-offset-4 hover:underline"
       to={path("/apps/store/" + host.id)}
     >
-      <AppIcon app={host} size={18} />
       {host.name}
     </Link>
   );

@@ -678,7 +678,7 @@ it.each([
   const first = document
     .querySelector('[data-mods="rows"]')
     ?.querySelector("a");
-  assert.isDefined(first);
+  if (!first) throw new Error("expected the first mod row link");
   expect(first.textContent).toMatch(
     term === "Merge shades"
       ? /^Merge shades/

@@ -532,7 +532,10 @@ const BEATS: Beat[] = SPLITS.map(([name, a, b]) => ({
   len: s(b) - s(a),
   C: ({ f }: { f: number }) => <Scene t={f + s(a)} />,
 }));
-const PADDED_BEATS: Beat[] = SPLITS.map(([name, a, b]) => ({
+// Start the homepage at the first customization with FigCraft already open.
+const PADDED_BEATS: Beat[] = SPLITS.filter(
+  ([name]) => name !== "connect" && name !== "store",
+).map(([name, a, b]) => ({
   name,
   len: s(b) - s(a),
   C: ({ f }: { f: number }) => <Scene t={f + s(a)} pad />,

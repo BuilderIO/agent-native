@@ -75,6 +75,7 @@ function brandingOnly(
       !!branded && branded !== original && read(join(source, file)) === branded
     );
   } catch {
+    // coercion-ok: an unreadable file is simply not branding-only
     return false;
   }
 }
@@ -155,6 +156,7 @@ export function ensureActiveSource(app: Installed, commit: string) {
     try {
       return git(source, ["rev-parse", "-q", "--verify", rev + ":" + file]);
     } catch {
+      // coercion-ok: a missing path at a revision reads as absent, distinctly
       return undefined;
     }
   };
@@ -589,8 +591,11 @@ export async function openApp(
   const runtime = appEnvironment(app, cwd);
   const env: NodeJS.ProcessEnv = runtime ?? { ...process.env };
   delete env.ELECTRON_RUN_AS_NODE;
-  if (app.id === "t3")
-    env.T3CODE_HOME = join(rootOf(app.root).common, "agent-native", "t3-home");
+  const t3Home =
+    app.id === "t3"
+      ? join(rootOf(app.root).common, "agent-native", "t3-home")
+      : undefined;
+  if (t3Home) env.T3CODE_HOME = t3Home;
   if (
     app.setup[0] !== "cargo" &&
     (state.published || !managed || runtime) &&
@@ -605,14 +610,8 @@ export async function openApp(
       ? [figCraftLaunch(cwd, rootOf(app.root).common, env, cargo)]
       : app.launch[0] === "cargo"
         ? [cargo()]
-        : app.id === "t3" && app.launch[2] === "dev"
-          ? [
-              ...app.launch,
-              "--browser",
-              "--home-dir",
-              env.T3CODE_HOME!,
-              "--no-seed",
-            ]
+        : t3Home && app.launch[2] === "dev"
+          ? [...app.launch, "--browser", "--home-dir", t3Home, "--no-seed"]
           : app.launch;
   const [executable, ...args] = launch;
   check(executable, "No known launch command");

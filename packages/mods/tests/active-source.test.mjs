@@ -41,9 +41,9 @@ const git = (cwd, ...args) =>
 function setup(t, { id = "fixture", product = false } = {}) {
   const home = realpathSync(mkdtempSync(join(tmpdir(), "an-source-")));
   const previousHome = process.env.HOME;
-  process.env.HOME = home;
+  process.env.HOME = home; // guard:allow-env-mutation - test fixture isolates HOME per test
   t.after(() => {
-    process.env.HOME = previousHome;
+    process.env.HOME = previousHome; // guard:allow-env-mutation - restore HOME after the test
     rmSync(home, { recursive: true, force: true });
   });
   const src = join(home, "src");
@@ -373,7 +373,7 @@ test("launcher branding alone does not block a source sync", (t) => {
   assert.ok(existsSync(source));
 });
 
-process.env.HOME = savedEnv.HOME;
+process.env.HOME = savedEnv.HOME; // guard:allow-env-mutation - restore HOME after the suite
 
 test("T3 uses one explicit home without seeding personal data when the mod changes", async (t) => {
   const { home, root, app, publish } = setup(t, { id: "t3" });

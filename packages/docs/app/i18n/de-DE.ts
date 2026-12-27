@@ -1319,7 +1319,7 @@ const deDE = {
       byCreator: "Von {{creator}}",
       revision: "Revision {{revision}}",
       basicChecks: "Agent-Native · Grundprüfungen",
-      basicPassedDetail: "Für die Listung bestanden.",
+      basicPassedDetail: "Grundprüfung bestanden",
       basicFailed: "Grundprüfungen fehlgeschlagen",
       basicPending: "Grundprüfungen ausstehend",
       basicNotRun: "Grundprüfungen nicht ausgeführt",
@@ -1346,8 +1346,7 @@ const deDE = {
       copied: "Link kopiert",
       copyFailed: "Kopiere den Link aus deiner Adressleiste.",
       get: "In Agent-Native holen",
-      notInstallable:
-        "Installation ist für diese Revision noch nicht verfügbar.",
+      notInstallable: "Noch nicht installierbar.",
       homepage: "Homepage des Erstellers",
       source: "Quellcode ansehen",
       creatorProfile: "{{creator}}",
@@ -1356,11 +1355,10 @@ const deDE = {
     report: {
       button: "Melden",
       title: "Diesen Mod melden",
-      body: "Sag uns, was mit dieser Revision von {{name}} nicht stimmt. Wir prüfen sie und können sie bei Bedarf blockieren.",
+      body: "Was ist mit {{name}} passiert?",
       reasonLabel: "Was ist falsch?",
       reasonPlaceholder: "Beschreibe das Problem mit dieser Revision.",
-      reasonHint:
-        "Keine Passwörter, Tokens oder privaten Details. {{count}} von {{max}} Zeichen.",
+      reasonHint: "Lass Passwörter und private Angaben weg.",
       send: "Bericht senden",
       sending: "Wird gesendet…",
       cancel: "Abbrechen",
@@ -4602,8 +4600,7 @@ const deDE = {
       "Beschreibe einfach, was du möchtest. Dein Agent setzt die Änderung direkt in der App um.",
     changeVideo: "Ein Agent ändert {{app}} auf eine Chat-Anfrage hin",
     modsTitle: "Füge mit einem Mod eine Funktion hinzu",
-    modsBody:
-      "Ein Mod ist eine Änderung, die jemand gemacht und geteilt hat. Lege ihn neben deine anderen Mods, etwa einen Genehmigungs-Posteingang neben Simple Sidebar, und entferne jederzeit einen davon. Hast du selbst eine Änderung gemacht? Teile sie genauso.",
+    modsBody: "Probiere eine geteilte Änderung aus. Entferne sie jederzeit.",
     browseMods: "Alle Mods ansehen",
     modVideo: "Ein Community-Mod wird in {{app}} installiert",
     agentTitle: "Ein Agent für alle deine Apps",

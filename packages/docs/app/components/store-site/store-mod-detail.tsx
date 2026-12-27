@@ -121,17 +121,22 @@ function ModDetailHeader({
           <h1 className="m-0 text-balance text-[length:var(--b-t-heading-3)] font-medium leading-tight tracking-[-0.035em]">
             {name}
           </h1>
-          {host}
-          {originLine && (
-            <p className="m-0 mt-1 text-sm text-[var(--b-text-secondary)]">
+          {originLine ? (
+            <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-[var(--b-text-secondary)]">
+              {host}
+              <span>·</span>
               {originLine}
-            </p>
+            </div>
+          ) : (
+            host
           )}
         </div>
       </div>
-      <div className="flex min-w-0 flex-col items-start gap-2 sm:ms-auto sm:items-end">
-        {actions}
-      </div>
+      {actions && (
+        <div className="flex min-w-0 flex-col items-start gap-2 sm:ms-auto sm:items-end">
+          {actions}
+        </div>
+      )}
     </header>
   );
 }
@@ -146,7 +151,7 @@ function CommunityGet({ mod }: { mod: CommunityMod }) {
     return (
       <p className="m-0 text-sm text-[var(--b-text-secondary)]">
         {t("store.community.notInstallable", {
-          defaultValue: "Installation isn’t available for this revision yet.",
+          defaultValue: "Not available to install yet.",
         })}
       </p>
     );
@@ -170,123 +175,98 @@ function CommunityGet({ mod }: { mod: CommunityMod }) {
   );
 }
 
-function CommunityExternalLinks({ mod }: { mod: CommunityMod }) {
-  const t = useT();
-  const links = [
-    mod.sourceUrl
-      ? {
-          href: mod.sourceUrl,
-          label: t("store.community.source", { defaultValue: "View source" }),
-        }
-      : undefined,
-    mod.homepage
-      ? {
-          href: mod.homepage,
-          label: t("store.community.homepage", {
-            defaultValue: "Creator homepage",
-          }),
-        }
-      : undefined,
-    mod.creatorUrl
-      ? {
-          href: mod.creatorUrl,
-          label: t("store.community.creatorProfile", {
-            defaultValue: "{{creator}}",
-            creator: mod.creator,
-          }),
-        }
-      : undefined,
-  ].filter((link) => link !== undefined);
-  if (!links.length) return null;
-  return (
-    <p className="m-0 flex flex-wrap gap-x-4 gap-y-1 text-sm">
-      {links.map((link) => (
-        <a
-          key={link.href}
-          href={link.href}
-          target="_blank"
-          rel="noreferrer"
-          className="inline-flex items-center gap-1 font-medium text-[var(--b-text-primary)] underline underline-offset-4"
-        >
-          {link.label}
-          <IconArrowUpRight size={14} aria-hidden />
-        </a>
-      ))}
-    </p>
-  );
-}
-
-/** Community body inside the official mod-page template. */
 function CommunityModDetailBody({ mod }: { mod: CommunityMod }) {
   const t = useT();
   const listed = isListableCommunityMod(mod, isSupportedCommunityHost);
-  const frames = mod.screenshots.map((src) => ({ src, alt: mod.name }));
+  const available = isInstallableCommunityMod(mod, isSupportedCommunityHost);
+  const frames = mod.screenshots.map((src) => ({
+    src,
+    alt: mod.name,
+  }));
+  const first = frames.at(0);
+  const second = frames.at(1);
   const detailsSection = (
-    <section className="flex min-w-0 max-w-[68ch] flex-col items-start gap-3">
-      {listed && <CommunityHostWarning mod={mod} />}
-      <CommunityChecks mod={mod} />
-      {mod.instructions && (
-        <details className="text-sm text-[var(--b-text-secondary)]">
-          <summary className="cursor-pointer">
-            {t("store.community.instructions", {
-              defaultValue: "Author instructions",
-            })}
-          </summary>
-          <p className="m-0 mt-2 leading-relaxed">{mod.instructions}</p>
-        </details>
-      )}
+    <section className="flex w-full min-w-0 max-w-[68ch] flex-col gap-4">
       {listed && (
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <>
+          <div className="flex flex-wrap items-center gap-2">
+            {available && <CommunityGet mod={mod} />}
+            {mod.sourceUrl && (
+              <a
+                href={mod.sourceUrl}
+                target="_blank"
+                rel="noreferrer"
+                className={buttonClassName({
+                  variant: available ? "secondary" : "cta",
+                })}
+              >
+                {t("store.community.source", { defaultValue: "View source" })}
+                <IconArrowUpRight size={16} aria-hidden />
+              </a>
+            )}
+            <ShareCommunityMod slug={mod.slug} />
+          </div>
+          {!available && <CommunityGet mod={mod} />}
+          <div className="border-t border-solid border-[var(--b-border-default)] pt-5">
+            <CommunityHostWarning mod={mod} />
+          </div>
+        </>
+      )}
+      <CommunityChecks mod={mod} />
+      {listed && (
+        <div className="flex flex-wrap items-center gap-5 border-t border-solid border-[var(--b-border-default)] pt-4 text-sm text-[var(--b-text-secondary)]">
+          {mod.homepage && (
+            <a
+              className="inline-flex items-center gap-1 text-inherit hover:underline"
+              href={mod.homepage}
+              target="_blank"
+              rel="noreferrer"
+            >
+              {t("store.community.homepage", {
+                defaultValue: "Creator homepage",
+              })}
+              <IconArrowUpRight size={14} aria-hidden />
+            </a>
+          )}
           {mod.revision && <ReportCommunityMod mod={mod} />}
-          <CommunityExternalLinks mod={mod} />
         </div>
       )}
     </section>
   );
-  const media =
-    frames.length > 0 ? (
-      <ModGallery
-        key={mod.slug}
-        name={mod.name}
-        compare={false}
-        thumbnails={
-          frames.length > 1 ? ([frames[0], frames[1]] as const) : undefined
-        }
-      >
-        {(alternate) => {
-          const frame = frames[alternate && frames[1] ? 1 : 0] ?? frames[0];
-          if (!frame) return null;
-          return (
+  const media = first ? (
+    <ModGallery
+      key={mod.slug}
+      name={mod.name}
+      compare={false}
+      thumbnails={second ? [first, second] : undefined}
+    >
+      {(alternate) => {
+        const frame = alternate && second ? second : first;
+        return (
+          <a
+            href={frame.src}
+            className="store-image-stage aspect-[8/5] cursor-zoom-in rounded-xl"
+          >
             <img
               src={frame.src}
               alt={frame.alt}
               loading="lazy"
               decoding="async"
-              className="block h-auto w-full rounded-xl border border-solid border-[var(--b-border-subtle)]"
+              className="store-framed-image"
             />
-          );
-        }}
-      </ModGallery>
-    ) : null;
+          </a>
+        );
+      }}
+    </ModGallery>
+  ) : null;
   return (
     <article className="flex min-w-0 flex-col gap-6">
       <ModDetailHeader
-        icon={<CommunityModIcon mod={mod} size={56} />}
+        icon={<CommunityModIcon mod={mod} size={56} showHost={false} />}
         name={mod.name}
         host={<CommunityHostLink mod={mod} />}
         originLine={<CommunityOrigin mod={mod} />}
-        actions={
-          <>
-            {listed ? (
-              <CommunityGet mod={mod} />
-            ) : (
-              <p className="m-0 max-w-[36ch] text-sm text-[var(--b-text-secondary)]">
-                {t("store.modDetail.unavailable", { name: mod.name })}
-              </p>
-            )}
-            <ShareCommunityMod slug={mod.slug} />
-          </>
-        }
+        actions={null}
       />
       {!listed && (
         <p className="m-0 max-w-[68ch] text-lg leading-relaxed">
@@ -318,7 +298,15 @@ export function StoreModDetail(
   if ("community" in props) {
     return <CommunityModDetailBody mod={props.community} />;
   }
-  const { mod, translated } = props;
+  return <OfficialModDetail {...props} />;
+}
+function OfficialModDetail({
+  mod,
+  translated,
+}: {
+  mod: Mod;
+  translated?: ReturnType<typeof modBenefits>;
+}) {
   const t = useT();
   const path = useStorePath();
   const copy = useModCopy();

@@ -12,7 +12,6 @@ import { Link, useLocation, useSearchParams } from "react-router";
 
 import { useShellSettled } from "../../shell-ready";
 import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover";
-import { StoreFilters } from "./store-browse";
 import {
   listableCommunityMods,
   useCommunityMods,
@@ -20,7 +19,11 @@ import {
 } from "./store-community-mods";
 import { type AppGroupId, appGroups, apps, groupForApp } from "./store-content";
 import { hostApp, publicHost, unlistedHosts } from "./store-mod-hosts";
-import { communityModListing, ModListingRows } from "./store-mod-rows";
+import {
+  communityModListing,
+  ModListingPromoGrid,
+  ModListingRows,
+} from "./store-mod-rows";
 import {
   AppBadge,
   hasManyMods,
@@ -301,7 +304,9 @@ function CommunitySection({
       </p>
     );
   }
-  const listings = listed.map((mod) => communityModListing(mod, t, path));
+  const listings = listed.map((mod) =>
+    communityModListing(mod, t, path, origin !== "community"),
+  );
   if (term) return <ModListingRows listings={listings} showApp />;
   const hostIds = [...new Set(listed.map((mod) => mod.app))].sort(
     (a, b) =>
@@ -334,7 +339,11 @@ function CommunitySection({
                 </span>
               )}
             </h3>
-            <ModListingRows listings={items} />
+            {items.some((item) => item.image) ? (
+              <ModListingPromoGrid listings={items} />
+            ) : (
+              <ModListingRows listings={items} />
+            )}
           </section>
         );
       })}
@@ -407,43 +416,40 @@ export function ModsBrowser({
   const showOfficial = origin !== "community";
   return (
     <section className={"flex flex-col " + (term ? "gap-4" : "gap-10")}>
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <h2 className="m-0 text-[length:var(--b-t-heading-4)] font-medium leading-tight tracking-[-0.025em]">
-          {t("store.modsShelf")}
-        </h2>
-        <ModAppFilter appId={appId} onSelect={setAppId} />
-        <div className="w-full min-w-0">
-          <StoreFilters
-            label={t("store.community.originLabel", {
+      <div className="flex flex-col gap-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-solid border-[var(--b-border-default)]">
+          <nav
+            aria-label={t("store.community.originLabel", {
               defaultValue: "Origin",
             })}
-            items={[
-              {
-                id: "all",
-                label: t("store.community.all", { defaultValue: "All" }),
-                to: originHref("all"),
-                current: origin === "all",
-              },
-              {
-                id: "official",
-                label: t("store.community.official", {
-                  defaultValue: "Official",
-                }),
-                to: originHref("official"),
-                current: origin === "official",
-              },
-              {
-                id: "community",
-                label: t("store.community.community", {
-                  defaultValue: "Community",
-                }),
-                to: originHref("community"),
-                current: origin === "community",
-              },
-            ]}
-          />
+            className="flex flex-wrap gap-x-6"
+          >
+            {(["all", "official", "community"] as const).map((value) => (
+              <Link
+                key={value}
+                to={originHref(value)}
+                aria-current={origin === value ? "page" : undefined}
+                className="-mb-px border-b-2 border-solid border-transparent py-4 text-base font-medium text-[var(--b-text-secondary)] no-underline hover:text-[var(--b-text-primary)] aria-[current=page]:border-[var(--b-text-primary)] aria-[current=page]:text-[var(--b-text-primary)]"
+              >
+                {value === "all"
+                  ? t("store.community.all", { defaultValue: "All" })
+                  : value === "official"
+                    ? t("store.community.official", {
+                        defaultValue: "Official",
+                      })
+                    : t("store.community.community", {
+                        defaultValue: "Community",
+                      })}
+              </Link>
+            ))}
+          </nav>
+          <div className="pb-2 sm:pb-0">
+            <ModAppFilter appId={appId} onSelect={setAppId} />
+          </div>
         </div>
-        {filters && <div className="w-full min-w-0">{filters}</div>}
+        {filters && (origin !== "community" || category) && (
+          <div className="w-full min-w-0">{filters}</div>
+        )}
       </div>
       {showOfficial &&
         (!list.length ? (

@@ -1312,7 +1312,7 @@ const ptBR = {
       byCreator: "Por {{creator}}",
       revision: "Revisão {{revision}}",
       basicChecks: "Agent-Native · Verificações básicas",
-      basicPassedDetail: "Aprovado para listagem.",
+      basicPassedDetail: "Verificações básicas concluídas com sucesso",
       basicFailed: "Verificações básicas falharam",
       basicPending: "Verificações básicas pendentes",
       basicNotRun: "Verificações básicas não executadas",
@@ -1339,8 +1339,7 @@ const ptBR = {
       copied: "Link copiado",
       copyFailed: "Copie o link da barra de endereços.",
       get: "Obter no Agent-Native",
-      notInstallable:
-        "A instalação ainda não está disponível para esta revisão.",
+      notInstallable: "Instalação ainda indisponível.",
       homepage: "Página do criador",
       source: "Ver código-fonte",
       creatorProfile: "{{creator}}",
@@ -1349,11 +1348,10 @@ const ptBR = {
     report: {
       button: "Denunciar",
       title: "Denunciar este mod",
-      body: "Conte o que está errado nesta revisão de {{name}}. Vamos analisá-la e podemos bloqueá-la se necessário.",
+      body: "Conte o que aconteceu com {{name}}.",
       reasonLabel: "O que está errado?",
       reasonPlaceholder: "Descreva o problema com esta revisão.",
-      reasonHint:
-        "Não inclua senhas, tokens nem detalhes privados. {{count}} de {{max}} caracteres.",
+      reasonHint: "Não inclua senhas nem dados privados.",
       send: "Enviar denúncia",
       sending: "Enviando…",
       cancel: "Cancelar",
@@ -4569,8 +4567,7 @@ const ptBR = {
       "Descreva o que você quer com suas próprias palavras. Seu agente faz a alteração direto no app.",
     changeVideo: "Um agente muda o {{app}} a partir de um pedido no chat",
     modsTitle: "Adicione um recurso com um mod",
-    modsBody:
-      "Um mod é uma alteração que alguém fez e compartilhou. Adicione-o junto aos seus outros mods, como uma caixa de aprovação ao lado do Simple Sidebar, e remova qualquer um quando quiser. Fez uma alteração? Compartilhe da mesma forma.",
+    modsBody: "Experimente uma mudança compartilhada. Remova quando quiser.",
     browseMods: "Ver todos os mods",
     modVideo: "Um mod da comunidade é instalado no {{app}}",
     agentTitle: "Um agente para todos os seus apps",

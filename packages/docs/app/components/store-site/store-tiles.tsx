@@ -136,6 +136,7 @@ export function FeatureCard({
   image,
   icon,
   imageAlt = "",
+  framed = false,
   video,
   dimensions,
   eager = false,
@@ -152,6 +153,7 @@ export function FeatureCard({
   /** Beside the name and the summary. */
   icon?: ReactNode;
   imageAlt?: string | undefined;
+  framed?: boolean;
   video?: StoreClip | undefined;
   dimensions?: { width: number; height: number };
   eager?: boolean;
@@ -201,7 +203,11 @@ export function FeatureCard({
       width={dimensions?.width}
       height={dimensions?.height}
       alt={imageAlt}
-      className={`absolute inset-0 size-full rounded-[inherit] ${tall ? "object-cover object-top" : "object-contain object-top"}`}
+      className={
+        framed
+          ? "store-framed-image"
+          : `absolute inset-0 size-full rounded-[inherit] ${tall ? "object-cover object-top" : "object-contain object-top"}`
+      }
     />
   );
   const headingBlock = (
@@ -246,7 +252,11 @@ export function FeatureCard({
           }}
         >
           {clip}
-          {still}
+          {framed ? (
+            <div className="store-image-stage absolute inset-0">{still}</div>
+          ) : (
+            still
+          )}
         </div>
       )}
       <div

@@ -527,7 +527,12 @@ export function AppPlayer({
         </>
       }
       bar={
-        <div ref={row} className="home-picks-row">
+        <div
+          ref={row}
+          className="home-picks-row"
+          data-at-start={!scroller.edges.start}
+          data-at-end={!scroller.edges.end}
+        >
           <div
             ref={list}
             className="home-picks"

@@ -10,8 +10,10 @@ import {
 
 import { StoreCommunityModDetailPage } from "../components/store-site/store-community-detail";
 import { storeModMeta } from "../components/store-site/store-meta";
+import type { modBenefits } from "../components/store-site/store-mod-benefits";
 import { StoreModDetail } from "../components/store-site/store-mod-detail";
 import { ModHost } from "../components/store-site/store-mods";
+import type { Mod } from "../components/store-site/store-mods-data";
 import { publicMod, storeModPath } from "../components/store-site/store-pages";
 import { StoreDisclaimer } from "../components/store-site/store-parts";
 import {
@@ -28,10 +30,20 @@ import { socialCard } from "../lib/social-card.server";
 import type { loader as rootLoader } from "../root";
 import type { loader as localizedLoader } from "./$locale.apps.mods.$slug";
 
+/** Loader shapes for this route: a catalog mod, a community slug, or the 404 response. */
+export type ModRouteLoaderData =
+  | {
+      mod: Mod;
+      card?: string;
+      benefits?: ReturnType<typeof modBenefits>;
+    }
+  | { communitySlug: string }
+  | ReturnType<typeof data<null>>;
+
 export function clientLoader({
   params,
   request,
-}: Pick<LoaderFunctionArgs, "params" | "request">) {
+}: Pick<LoaderFunctionArgs, "params" | "request">): ModRouteLoaderData {
   if (!storeRequestEnabled(request)) return data(null, { status: 404 });
   const mod = publicMod(params.slug);
   if (mod) return { mod };
@@ -42,7 +54,9 @@ export function clientLoader({
   return data(null, { status: 404 });
 }
 
-export function loader(args: Pick<LoaderFunctionArgs, "params" | "request">) {
+export function loader(
+  args: Pick<LoaderFunctionArgs, "params" | "request">,
+): ModRouteLoaderData {
   const result = clientLoader(args);
   if (!("mod" in result)) return result;
   const card = socialCard(storeModPath(result.mod));

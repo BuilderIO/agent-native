@@ -58,11 +58,11 @@ function setup(t, forkExtra) {
     ["https://github.com/example/", "file://" + home + "/"],
     ["https://github.com/stranger/", "file://" + home + "/stranger/"],
   ];
-  process.env.HOME = home;
-  process.env.GIT_CONFIG_GLOBAL = "/dev/null";
-  process.env.GIT_CONFIG_SYSTEM = "/dev/null";
-  process.env.GIT_ALLOW_PROTOCOL = "file";
-  process.env.GIT_CONFIG_COUNT = String(mappings.length);
+  process.env.HOME = home; // guard:allow-env-mutation - subprocess git fixture isolation
+  process.env.GIT_CONFIG_GLOBAL = "/dev/null"; // guard:allow-env-mutation - subprocess git fixture isolation
+  process.env.GIT_CONFIG_SYSTEM = "/dev/null"; // guard:allow-env-mutation - subprocess git fixture isolation
+  process.env.GIT_ALLOW_PROTOCOL = "file"; // guard:allow-env-mutation - subprocess git fixture isolation
+  process.env.GIT_CONFIG_COUNT = String(mappings.length); // guard:allow-env-mutation - subprocess git fixture isolation
   mappings.forEach(([from, to], i) => {
     process.env["GIT_CONFIG_KEY_" + i] = "url." + to + ".insteadOf";
     process.env["GIT_CONFIG_VALUE_" + i] = from;
@@ -152,7 +152,6 @@ function publishPackage(fixture, branch, folder) {
       checks: [{ file: "item.txt", includes: "feature" }],
     },
   };
-  const dir = folder ? join(pkgWork, folder) : pkgWork;
   write(
     pkgWork,
     join(folder ?? "", "mod.json").replace(/^\//, ""),

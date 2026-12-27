@@ -814,3 +814,4 @@ only in code.
 - `ZED_WORKTREE_ROOT` selects the starting directory for Zed workspace file selection when no current file is available.
 - `NOTECRAFT_URL` sets the loopback URL serving a local NoteCraft web Trunk `dist` directory for NoteCraft browser e2e tests.
 - `NOTECRAFT_GUEST` points to Desktop's `NoteFilesGuest.ts` helper module for NoteCraft browser e2e tests.
+- `FIXTURE_REVOCATIONS` supplies the fake community-mod revocation list (a JSON array, or `offline`) to `packages/mods` subprocess tests through their revocations fixture. Test-only; never set in production.

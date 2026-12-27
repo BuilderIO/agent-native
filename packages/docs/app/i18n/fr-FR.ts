@@ -1324,7 +1324,7 @@ const frFR = {
       byCreator: "Par {{creator}}",
       revision: "Révision {{revision}}",
       basicChecks: "Agent-Native · Vérifications de base",
-      basicPassedDetail: "Réussies pour la publication.",
+      basicPassedDetail: "Vérifications de base réussies",
       basicFailed: "Échec des vérifications de base",
       basicPending: "Vérifications de base en attente",
       basicNotRun: "Vérifications de base non exécutées",
@@ -1352,8 +1352,7 @@ const frFR = {
       copied: "Lien copié",
       copyFailed: "Copiez le lien depuis votre barre d’adresse.",
       get: "L’obtenir dans Agent-Native",
-      notInstallable:
-        "L’installation n’est pas encore disponible pour cette révision.",
+      notInstallable: "Installation indisponible pour le moment.",
       homepage: "Page du créateur",
       source: "Voir le code source",
       creatorProfile: "{{creator}}",
@@ -1362,11 +1361,10 @@ const frFR = {
     report: {
       button: "Signaler",
       title: "Signaler ce mod",
-      body: "Dites-nous ce qui ne va pas dans cette révision de {{name}}. Nous l’examinerons et pourrons la bloquer si besoin.",
+      body: "Que s’est-il passé avec {{name}} ?",
       reasonLabel: "Qu’est-ce qui ne va pas ?",
       reasonPlaceholder: "Décrivez le problème avec cette révision.",
-      reasonHint:
-        "N’incluez pas de mots de passe, de jetons ni de détails privés. {{count}} caractères sur {{max}}.",
+      reasonHint: "Ne donnez aucun mot de passe ni renseignement privé.",
       send: "Envoyer le signalement",
       sending: "Envoi…",
       cancel: "Annuler",
@@ -4622,8 +4620,7 @@ const frFR = {
       "Décrivez ce que vous voulez avec vos mots. Votre agent effectue la modification directement dans l’appli.",
     changeVideo: "Un agent modifie {{app}} à partir d’une demande dans le chat",
     modsTitle: "Ajoutez une fonction avec un mod",
-    modsBody:
-      "Un mod est un changement créé et partagé par quelqu’un. Ajoutez-le à côté de vos autres mods, comme une boîte d’approbation à côté de Simple Sidebar, et retirez l’un ou l’autre à tout moment. Vous avez créé un changement ? Partagez-le de la même façon.",
+    modsBody: "Essayez une modification partagée. Retirez-la à tout moment.",
     browseMods: "Voir tous les mods",
     modVideo: "Un mod de la communauté s’installe dans {{app}}",
     agentTitle: "Un seul agent pour toutes vos applis",
