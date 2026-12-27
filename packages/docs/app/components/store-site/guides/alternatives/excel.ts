@@ -180,12 +180,12 @@ export const excelAlternatives: AlternativesGuide = {
         intro:
           "**Excel users will recognize the ribbon, formula bar and sheet tabs.** The version Get installs runs locally and downloads a copy when you save.",
         good: [
-          "**It goes well past the basics.** Our PivotTable in GridCraft’s Mac app matched Excel’s totals. GridCraft’s documentation also lists Flash Fill and Forecast Sheet.",
+          "**You can summarize sales by region or month.** Our PivotTable in GridCraft for Mac matched Excel’s totals. GridCraft also lists Flash Fill and Forecast Sheet.",
           "**You can add what’s missing.** Pick a ready-made mod, or describe a change and have an agent build it.",
         ],
         bad: [
-          "**Check pictures and PivotTable fields in Excel.** Most files failed our round trip, and one person saw a repair prompt for a workbook with pictures.",
-          "**Some reported bugs can cost you work.** Deleting rows while a filter is on also deletes the hidden ones, so clear the filter first. One person lost work when GridCraft closed without asking to save.",
+          "**Check pictures and PivotTable fields in Excel.** All 20 workbooks kept our edit, but only six looked right in both apps. One user saw a repair prompt for a workbook with pictures.",
+          "**Clear the filter before deleting rows.** Otherwise you can lose the hidden rows too. One user also lost work when GridCraft closed without asking to save.",
           "**Saving can be awkward.** In GridCraft’s own Mac app, Save As can leave out XLSX or close the app.",
           "**There are no Excel macros, Power Query or live co-editing.** If your team works in one file together, this isn’t the app for it.",
         ],
@@ -325,7 +325,7 @@ export const excelAlternatives: AlternativesGuide = {
           },
           {
             q: "How close are GenOffice Sheets charts to Excel’s?",
-            a: "Everyday charts are saved as real Excel charts. Its documentation says they won’t match Excel exactly, and that second axes, trendlines and 3D effects may be missing on screen. A Pareto chart stayed blank in our test.",
+            a: "**You can edit ordinary charts in Excel.** Their appearance can change in GenOffice Sheets, where a second axis, trendline or 3D effect may be missing. Our Pareto chart appeared blank.",
             sources: [
               [
                 "What GenOffice Sheets supports",
