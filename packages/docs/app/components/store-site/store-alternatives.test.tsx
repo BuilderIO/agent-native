@@ -1590,6 +1590,9 @@ for (const { slug, names, sources } of [
       expect(html).not.toContain('id="customization"');
       for (const match of html.matchAll(/href="#([^"]+)"/g))
         expect(html).toContain('id="' + match[1] + '"');
+      expect(html.includes("https://github.com/anomalyco/hex")).toBe(
+        slug === "wispr-flow",
+      );
       for (const name of names) {
         expect(html).toContain('id="option-' + name.toLowerCase() + '"');
         const id = name.toLowerCase();
@@ -1597,8 +1600,7 @@ for (const { slug, names, sources } of [
         expect(html.includes("/download/#store=app/" + id + '"')).toBe(
           id === "hex",
         );
-        if (id === "hex")
-          expect(html).toContain("https://github.com/anomalyco/hex");
+
         expect(html).not.toContain('id="score-' + name.toLowerCase() + '"');
       }
     },
