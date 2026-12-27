@@ -235,7 +235,7 @@ export const wisprFlowAlternatives: AlternativesGuide = {
         bad: [
           "**Its punctuation varied and names came out wrong.** The same recording got different punctuation between tries, final full stops were missing every time, and adding Priya Nair to its custom words did not correct the name.",
           "**\"You know\" stayed.** Handy removed \"um\" in our test, but \"you know\" stayed and a spoken new-paragraph instruction was typed as words.",
-          "**There is no phone app, and no shortcut pastes the last dictation again.** Handy is a desktop app for Windows, Mac and Linux. Its history keeps the last five dictations with copy buttons.",
+          "**There is no phone app.** Handy is a desktop app for Windows, Mac and Linux. We found no shortcut to paste the last dictation again in Handy 0.10.3 on Linux; its history keeps the last five dictations with copy buttons.",
         ],
         questions: [
           {
