@@ -368,7 +368,6 @@ export const appHighlights: Partial<Record<string, readonly string[]>> = {
   figcraft: [
     "Keep buttons, menus and cards consistent with reusable components.",
     "Draw custom icons and illustrations with vector tools.",
-    "Link screens into a clickable prototype to try out a flow.",
     "Share measurements and code with developers.",
   ],
   audacity: [
