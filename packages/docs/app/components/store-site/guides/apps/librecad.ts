@@ -37,13 +37,13 @@ export const librecad: AppGuide = {
   },
   slides: [
     {
+      src: "/store-preview/guides/librecad-review/plan.webp",
+      alt: "LibreCAD shows the furnished River House floor plan in green and cyan beside the Layer Tree",
+    },
+    {
       src: "/store-preview/guides/librecad-review/house.webp",
       alt: "A three-bedroom home with labeled rooms and a carport in LibreCAD, with glazing highlighted in the Layer Tree",
       credit: works.floorplan,
-    },
-    {
-      src: "/store-preview/guides/librecad-review/plan.webp",
-      alt: "LibreCAD shows the furnished River House floor plan in green and cyan beside the Layer Tree",
     },
     clipSlide(librecadIsland),
   ],

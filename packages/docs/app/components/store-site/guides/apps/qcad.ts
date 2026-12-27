@@ -37,14 +37,14 @@ export const qcad: AppGuide = {
   },
   slides: [
     {
-      src: "/store-preview/guides/qcad-review/01-plan.webp",
-      alt: "Garden House floor plan open in QCAD Community with the glazing layer selected in the layer list",
-      credit: works.qcadIcons,
-    },
-    {
       src: "/store-preview/guides/qcad-review/02-keyboard.webp",
       alt: "A keyboard plate in QCAD Community with an orange edge above the switch openings",
       credit: [works.atomicPlate, works.qcadIcons],
+    },
+    {
+      src: "/store-preview/guides/qcad-review/01-plan.webp",
+      alt: "Garden House floor plan open in QCAD Community with the glazing layer selected in the layer list",
+      credit: works.qcadIcons,
     },
   ],
   originalLead: "/store-preview/guides/autocad/office-plan-autocad.webp",

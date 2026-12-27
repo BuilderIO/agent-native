@@ -22,16 +22,16 @@ export const shotcut: AppGuide = {
   },
   slides: [
     {
-      src: "/store-preview/guides/premiere-pro/main-shotcut.webp",
-      alt: "A travel film open in Shotcut, with a contrast filter on the left, a snowy fjord with the title Arctic Norway in the preview, and titles, footage and music on the timeline",
-      credit: [works.fjords, works.macleod],
+      src: "/store-preview/guides/capcut/color-shotcut.webp",
+      alt: "Shotcut with its color tools beside a frozen waterfall",
+      credit: works.fjords,
       width: 3200,
       height: 2000,
     },
     {
-      src: "/store-preview/guides/capcut/color-shotcut.webp",
-      alt: "Shotcut with its color tools beside a frozen waterfall",
-      credit: works.fjords,
+      src: "/store-preview/guides/premiere-pro/main-shotcut.webp",
+      alt: "A travel film open in Shotcut, with a contrast filter on the left, a snowy fjord with the title Arctic Norway in the preview, and titles, footage and music on the timeline",
+      credit: [works.fjords, works.macleod],
       width: 3200,
       height: 2000,
     },
