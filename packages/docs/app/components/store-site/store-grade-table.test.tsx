@@ -1958,7 +1958,8 @@ it("pins every generated separate-tests note across comparisons and reviews and 
 
     // oracle-change: Open WebUI keeps the Jan result across both separate composer tests.
     // oracle-change: The Figma viewing result is distinct from the three editing grades.
-    figma: "Figma’s speed grade covers viewing in its signed-out online preview, including the network wait. FigCraft ran locally and keeps its grade from the separate editing test with OpenPencil and Agent-Native Design.",
+    figma:
+      "Figma’s speed grade covers viewing in its signed-out online preview, including the network wait. FigCraft ran locally and keeps its grade from the separate editing test with OpenPencil and Agent-Native Design.",
     chatgpt:
       "Speed grades here come from three separate tests, so they can’t all be compared with each other. Open WebUI appears in more than one test; its grade comes from the one with Jan.",
     // oracle-change: The two new Mac tests keep the Linux photo and Cap editing grades separate.

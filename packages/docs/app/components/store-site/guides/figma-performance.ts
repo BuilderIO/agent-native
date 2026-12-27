@@ -11,7 +11,8 @@ export const figmaTrial: Trial = {
     shared: "FigCraft",
     extra: "Figma",
     other: "OpenPencil",
-    sentence: "Figma’s speed grade covers viewing in its signed-out online preview, including the network wait. FigCraft ran locally and keeps its grade from the separate editing test with OpenPencil and Agent-Native Design.",
+    sentence:
+      "Figma’s speed grade covers viewing in its signed-out online preview, including the network wait. FigCraft ran locally and keeps its grade from the separate editing test with OpenPencil and Agent-Native Design.",
   },
   fullGroup: true,
   translatedNotes: ["speed.designAppsTimed"],
