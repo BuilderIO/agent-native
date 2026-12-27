@@ -189,6 +189,7 @@ const comparison = fields(
     feedback: [":fb", feedback],
     trial,
     additionalTrials: [":add", list(trial)],
+    speedNotes: [":speed", byKey(text, (name) => "[" + name + "]")],
     questions: [":qa", list(question)],
     links: [":link", list(fields({ label: ["", text] }))],
   },
