@@ -5,9 +5,9 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "In Excalidraw’s web editor, guests can join a drawing session by link without an account. Save a separate .excalidraw file for each project so you can pick up where you left off.",
   ],
   openpencil: [
-    "OpenPencil is a design editor that opens Figma files on your computer. You can **explore a new direction in a local copy** while your team keeps working in the original.",
+    "**Explore a new direction in your own copy** while your team keeps working in the original. Your layers are on the left and the settings for whatever you select are on the right, as in Figma.",
     "Try a longer label on a button and use auto layout to let the button grow with the text. You can give the same button several states and share colors and spacing across the design.",
-    "Check the design back in Figma for missing pictures or shifted text, and keep shared library work in Figma.",
+    "You can’t link screens into a clickable prototype or connect to Figma’s shared libraries, so keep that work in Figma. Check your copy there too, because pictures can go missing and text can shift.",
   ],
   photocraft: [
     "Retouch portraits, combine photos and design layered graphics offline. Its layers keep photos, text and artwork separate, so you can **change one part of a composition without rebuilding the rest**.",
@@ -71,10 +71,10 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "On Linux, Clips can’t capture the computer’s own sound.",
   ],
   effectcraft: [
-    "Animate titles, explainers and layered visual effects. Stack video, artwork and type, then **use keyframes to decide when each one moves**.",
+    "Stack video, artwork and type, then **use keyframes to decide when each one moves**. If you know After Effects, you’ll find the layers and the Graph Editor in the same place, below the picture.",
     "Try an opening title for your channel. Slide the name in, let the logo follow half a second later and use the Graph Editor to ease both to a gentle stop.",
     "EffectCraft is in alpha and isn’t recommended for client work yet. After Effects plug-ins and .ffx presets won’t run.",
-    "H.264 export can fail. Choose ProRes if that happens.",
+    "Export your video as ProRes. H.264 MP4 export failed all three times we tried it in this edition.",
   ],
   filmcraft: [
     "Keep your source clip, your cut and a multitrack timeline in view at once. **Trim footage with ripple, roll, slip and slide tools** alongside audio and captions.",
@@ -98,7 +98,7 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "VST plug-ins won’t load. Projects here are separate from the website, so save a project bundle to keep your own copy.",
   ],
   soundcraft: [
-    "Mix podcasts, spoken shows and music with a dedicated track and mixer strip for every voice and instrument.",
+    "Every voice and instrument gets its own track and its own strip in the mixer. If you’ve used Pro Tools, the layout will feel familiar.",
     "Bring in two clean voice recordings and a theme tune. **Balance the voices, draw the music down whenever someone speaks** and use the maximizer to make a quiet episode louder.",
     "SoundCraft is still in pre-alpha. It can’t record from a microphone here, so record in another app first.",
     "Match the session to your recording’s sample rate, or a long file can lose its ending. Clear your selection before exporting the whole show.",
@@ -114,13 +114,13 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "The sample runs without an AI model, but generating pictures from text requires your own model files. ComfyUI Desktop on a Mac requires Apple silicon and at least 8 GB of memory.",
   ],
   compositor: [
-    "Compositor builds **posters, covers and layered graphics** on a Mac.",
+    "Compositor **keeps the canvas uncluttered**, with a toolbar and layers that Photoshop users will find easily. Select a headline and its size and alignment appear above the picture.",
     "For a concert series, put the band photo, venue and date on separate layers. Save the Compositor project so you can swap in next week’s photo and change the date without rebuilding the poster.",
     "You’ll need a Mac with Apple silicon running macOS Tahoe or later. Recent files can appear in other copies of Compositor.",
-    "Keep the original project if you export a Photoshop file, since text can turn into pixels.",
+    "Keep the original project if you export a Photoshop file, because its text turns into pixels there.",
   ],
   designcraft: [
-    "DesignCraft lays out **newsletters, magazines and reports to share as PDFs**.",
+    "Change a heading style once and **every heading that uses it follows**. Move a picture and the text wraps around it in its new place.",
     "Lay out a magazine story in two columns and link the last column to a text frame on the next page. Add a paragraph near the top and the extra lines flow onto the next page.",
     "DesignCraft is still in pre-alpha and can’t save InDesign’s .indd files. If someone needs to edit your layout in InDesign, send an IDML copy and a PDF so they can spot any changes.",
   ],
@@ -415,10 +415,9 @@ export const appHighlights: Partial<Record<string, readonly string[]>> = {
     "PNG and SVG exports, plus editable .excalidraw files",
   ],
   openpencil: [
-    "Local editing of Figma files",
-    "Auto layout for frames that resize with their contents",
-    "Component variants for states like hover and disabled",
-    "Design tokens for shared colors and spacing",
+    "Edit a main button and every copy follows",
+    "Pin a comment to the spot you mean",
+    "Draw custom shapes",
   ],
   photocraft: [
     "Adjust contrast and bring out shadow detail with curves.",
@@ -443,9 +442,9 @@ export const appHighlights: Partial<Record<string, readonly string[]>> = {
     "Search the transcript to find a moment.",
   ],
   effectcraft: [
-    "Time each layer separately with keyframes.",
-    "Shape the speed of a move in the Graph Editor.",
-    "Combine video, artwork and type in one composition.",
+    "Use one layer’s shape to reveal another.",
+    "Track movement in a shot.",
+    "Remove a green-screen background.",
     "Set how each layer blends with the ones below.",
   ],
   filmcraft: [
@@ -478,10 +477,9 @@ export const appHighlights: Partial<Record<string, readonly string[]>> = {
     "Change the tempo partway through a song.",
   ],
   soundcraft: [
-    "Draw volume changes to fade music under a voice.",
     "Add effects such as compression, reverb and a de-esser.",
     "Arrange recordings alongside software instruments.",
-    "Export the finished mix as WAV, AIFF or FLAC.",
+    "Export the finished mix as WAV, AIFF or FLAC, but not MP3.",
   ],
   pireel: [
     "Arrange clips on a timeline.",
@@ -496,8 +494,7 @@ export const appHighlights: Partial<Record<string, readonly string[]>> = {
     "Save a workflow for the next picture",
   ],
   designcraft: [
-    "Place text and pictures on a page",
-    "Link text frames across columns and pages",
+    "Repeat page numbers and artwork with parent pages",
     "Export a PDF for proofing",
   ],
   squoosh: [

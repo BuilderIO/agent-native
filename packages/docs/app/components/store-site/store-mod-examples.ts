@@ -154,7 +154,7 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
       "Focus peaking draws amber marks over the sharpest edges of a photo in the Loupe, so you can see where to check focus.",
     heading: "Compare two takes without counting amber", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "Compare the same tree edge in both photos at 100%. Each photo gets its own marks over up to about 8% of the frame, so more amber doesn’t mean a sharper shot. “No sharp edges found” means no edge met the threshold.",
+      "Because each photo is judged against its own sharpest edges, even a soft take can light up with amber. Use the marks to find the same tree edge in both shots, then zoom to 100% to judge which one is truly crisp.",
   },
   "opendaw-strip-silence": {
     intro:
@@ -270,7 +270,7 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
   "openpencil-remap-fonts": {
     intro:
       "Remap fonts lets you choose a replacement for each weight when you switch typefaces.",
-    heading: "Will the headline still fit?",
+    heading: "Will the headline still fit?", // i18n-copy-ignore: i18n-ignore English exercise gated by modExample.
     example:
       "On the Mountain Weather poster, the title takes up two lines. Select just the title and try the new font there first to see whether wider letters push a word onto a third line.",
   },
