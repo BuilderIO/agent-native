@@ -58,7 +58,7 @@ it("shows the Lumen cover first in the German Figma guide", async () => {
     ?.split("</section>")[0];
   assert(section);
   expect(
-    section.match(/<img[^>]+src="(\/store-preview\/apps\/[^"]+)"/)?.[1],
+    section.match(/\ssrc="(\/store-preview\/apps\/[^"]+)"/)?.[1],
   ).toContain("/store-preview/apps/openpencil.webp");
 });
 
