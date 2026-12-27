@@ -120,7 +120,7 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "Keep the original project if you export a Photoshop file, because its text turns into pixels there.",
   ],
   designcraft: [
-    "DesignCraft lays out **newsletters, magazines and reports to share as PDFs**.",
+    "Change a heading style once and **every heading that uses it follows**. Move a picture and the text wraps around it in its new place.",
     "Lay out a magazine story in two columns and link the last column to a text frame on the next page. Add a paragraph near the top and the extra lines flow onto the next page.",
     "DesignCraft is still in pre-alpha and can’t save InDesign’s .indd files. If someone needs to edit your layout in InDesign, send an IDML copy and a PDF so they can spot any changes.",
   ],
@@ -496,8 +496,7 @@ export const appHighlights: Partial<Record<string, readonly string[]>> = {
     "Save a workflow for the next picture",
   ],
   designcraft: [
-    "Place text and pictures on a page",
-    "Link text frames across columns and pages",
+    "Repeat page numbers and artwork with parent pages",
     "Export a PDF for proofing",
   ],
   squoosh: [
