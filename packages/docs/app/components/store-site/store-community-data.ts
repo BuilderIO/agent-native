@@ -209,7 +209,6 @@ export function feedbackFinding(
   | "twoRecent"
   | "threeRecent"
   | "noneFound"
-  | "graphvizSearch"
   | "designSearch"
   | undefined {
   if (
@@ -222,7 +221,6 @@ export function feedbackFinding(
     return "twoRecent";
   if (total === 3 && name === "Compositor") return "threeRecent";
   if (total === 0 && name === "MaterialCraft") return "noneFound";
-  if (total === 0 && name === "Graphviz Online") return "graphvizSearch";
   if (
     total === 0 &&
     (name === "Agent-Native Design" || name === "Agent-Native Clips")
