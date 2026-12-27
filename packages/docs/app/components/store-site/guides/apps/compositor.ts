@@ -294,6 +294,7 @@ export const compositor: AppGuide = {
           ],
         },
       ],
+      credit: [...creditParts([works.desertBus])],
     },
   ],
   studies: {
