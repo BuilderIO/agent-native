@@ -896,7 +896,9 @@ it("switches AppFlowy screenshots and full-size links together, with no words th
   // oracle-change: The Figma guide has no FigCraft gallery now. AppFlowy’s gallery on the Notion guide has three or more pictures.
   const slides = alternativesGuide("notion")?.apps.appflowy?.slides ?? [];
   // oracle-change: AppFlowy now opens on a clip. Both stills must still link to the full image.
-  const [clip, first, next] = slides;
+  const clip = slides.at(0);
+  const first = slides.at(1);
+  const next = slides.at(2);
   if (!clip?.clip || !first || !next)
     throw Error("Missing AppFlowy clip or screenshots");
   expect(slides.length).toBeGreaterThanOrEqual(3);
