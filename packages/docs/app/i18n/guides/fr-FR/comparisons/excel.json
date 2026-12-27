@@ -960,22 +960,6 @@
       "h": "a396f0d83273",
       "t": "Lire le guide Google Sheets"
     },
-    "gr:alternatives/excel:GenOffice Sheets:Performance.s": {
-      "h": "03a05db8ee33",
-      "t": "Nous n’avons pas pu chronométrer GenOffice Sheets par rapport à Excel. Le 22 décembre, il n’a pas recalculé notre classeur et a refusé de le trier ou d’actualiser son PivotTable. Il a obtenu un B face à LibreOffice Calc sur trois tâches plus légères dans le [test Linux séparé](#performance)."
-    },
-    "gr:alternatives/excel:GenOffice Sheets:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "Non noté"
-    },
-    "gr:alternatives/excel:Univer Sheets:Performance.s": {
-      "h": "0b55850977f4",
-      "t": "La version gratuite d’Univer Sheets ne peut ni ouvrir ni enregistrer un fichier Excel, elle ne peut donc pas faire les mêmes tâches qu’Excel."
-    },
-    "gr:alternatives/excel:Univer Sheets:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Non testé"
-    },
     "cmp:excel:add[1].scope": {
       "h": "ac2dd7ee5b18",
       "t": "Trois séries sur un même ordinateur Linux, le 26 décembre 2026"
@@ -1035,6 +1019,14 @@
     "cmp:excel:add[2].method": {
       "h": "251d558a2375",
       "t": "Nous avons aussi chronométré le démarrage de chaque application et l’ouverture du classeur, mais ces temps ne comptent pas pour la note, car chaque application s’ouvrait à sa propre taille de fenêtre. Pour les cinq autres tâches, toutes les fenêtres avaient la même taille. Jusqu’au 23 décembre, les temps d’ouverture comptaient. Les retirer a fait passer le score d’Excel de 63.9 à 58.4, celui de GridCraft de 34.3 à 29.0 et celui de LibreOffice Calc de 75.7 à 77.0. Aucune lettre n’a changé."
+    },
+    "cmp:excel:trial.gn[GenOffice Sheets]": {
+      "h": "4681cc78af3e",
+      "t": "Sur un Mac, nous avons comparé GenOffice Sheets à GridCraft sur l’ouverture d’un classeur et d’un CSV, le collage et l’enregistrement avec 120,000 lignes."
+    },
+    "cmp:excel:speed[Univer Sheets]": {
+      "h": "35617653983e",
+      "t": "Nous avons chronométré le collage, le remplissage et le recalcul de 25,000 lignes contre GridCraft dans Chrome sous Linux. Nous n’avons pas utilisé de fichiers Excel. Le chronomètre pouvait s’arrêter jusqu’à 0.35 secondes en retard, assez pour changer la note."
     }
   }
 }

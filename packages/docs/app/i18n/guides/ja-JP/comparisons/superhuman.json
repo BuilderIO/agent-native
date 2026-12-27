@@ -436,14 +436,6 @@
       "h": "6cd49c0652e4",
       "t": "まだテストできません"
     },
-    "gr:alternatives/superhuman:Agent-Native Mail:Performance.s": {
-      "h": "6390bc643520",
-      "t": "これらのアプリの所要時間は計測していません。Superhuman の利用には有料プランが必要です。"
-    },
-    "gr:alternatives/superhuman:Agent-Native Mail:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未テスト"
-    },
     "gr:alternatives/superhuman:Agent-Native Mail:User feedback.s": {
       "h": "bbe21f821464",
       "t": "公開レビューはまだありません。"
@@ -563,6 +555,10 @@
     "alt:superhuman:cred[1].text": {
       "h": "661dff04b06f",
       "t": "Thunderbird のクリップ: 架空の Orders フォルダを収録したものです。実際のメッセージは含まれていません。"
+    },
+    "cmp:superhuman:speed[Agent-Native Mail]": {
+      "h": "8577b4ba11c3",
+      "t": "約200件の会話がある M4 Mac の Chrome で、受信トレイ、検索、44件のメッセージのスレッドを Gmail と比較して計測しました。Superhuman はこのテストには含まれていませんでした。"
     }
   }
 }

@@ -628,14 +628,6 @@
       "h": "db20c231ef01",
       "t": "Typora のリリース履歴"
     },
-    "gr:alternatives/typora:MarkText:Performance.s": {
-      "h": "2e47387a4838",
-      "t": "MarkText は Linux で Zettlr に対してのみ、各3ラウンドで計測しました。[Linux での MarkText と Zettlr テスト](/apps/reviews/marktext/#performance) を参照してください。"
-    },
-    "gr:alternatives/typora:MarkText:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未テスト"
-    },
     "cmp:typora:trial.summary": {
       "h": "7d098ddfad5e",
       "t": "Macでは、**ほぼ書籍1冊分の切り取りとPDFとして保存する処理はZettlrが速く、Webページとして保存する処理はTyporaが速くなりました。** 切り取りはTyporaで約1.86秒、Zettlrで0.24秒でした。PDFはTyporaで約6.2秒、Zettlrで3.7秒、Webページ（HTML）はTyporaで約1.9秒、Zettlrで2.8秒でした。"
@@ -683,6 +675,10 @@
     "cmp:typora:add[0].scope": {
       "h": "da91f3222bcc",
       "t": "Mac 1 台で 3 ラウンド · 2026年12月27日"
+    },
+    "cmp:typora:speed[MarkText]": {
+      "h": "2bd4d96556e3",
+      "t": "Linux では、1.8 MB の書籍を切り取って保存することと、HTML および PDF を書き出すことを、Zettlr と比較して計測しました。Typora はこのテストには含まれていませんでした。"
     }
   }
 }

@@ -504,14 +504,6 @@
       "h": "645992b16433",
       "t": "GridCraft के वेब वर्शन में वही PivotTable, जिसमें कुल योग $147,567 है"
     },
-    "gr:reviews/univer:Univer Sheets:Performance.s": {
-      "h": "0b55850977f4",
-      "t": "Univer Sheets का मुफ़्त वर्शन Excel फ़ाइल खोल या सहेज नहीं सकता, इसलिए यह Excel जैसे काम नहीं कर सकता।"
-    },
-    "gr:reviews/univer:Univer Sheets:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "जाँच नहीं की गई"
-    },
     "rev:univer:note:print-sheet": {
       "h": "e0fdd4f4ba2d",
       "t": "Excel में आप क्षेत्र, पेज की दिशा और स्केल चुन सकते हैं। Univer Sheets में प्रिंट करने के लिए सशुल्क प्लान चाहिए।"

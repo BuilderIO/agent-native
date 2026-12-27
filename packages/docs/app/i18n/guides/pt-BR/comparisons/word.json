@@ -1132,14 +1132,6 @@
       "h": "5bd6b25b51b2",
       "t": "O que o Word inclui"
     },
-    "gr:alternatives/word:GenOffice Docs:Performance.s": {
-      "h": "a1726b606be0",
-      "t": "Nossa ferramenta de tempo não suportava o GenOffice Docs para as três tarefas do teste do Word ilustrado. Em um [teste separado em um documento de 2,400 páginas](https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/genoffice-writer/README.md), o GenOffice Docs obteve um D e o LibreOffice Writer um A."
-    },
-    "gr:alternatives/word:GenOffice Docs:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "Não avaliado"
-    },
     "cmp:word:add[0].scope": {
       "h": "f15cb4c5073c",
       "t": "Três rodadas em um Mac, 26 e 27 de dezembro de 2026"
@@ -1155,6 +1147,10 @@
     "cmp:word:add[0].method": {
       "h": "2dc4e3c5370b",
       "t": "Reiniciamos cada app a cada turno no mesmo Mac e usamos o valor do meio entre os três tempos. Primeiro abrimos um arquivo curto, depois cronometramos a abertura de um documento de 837,604 palavras pelo seletor de arquivos, pulando para o fim e excluindo o último dígito. Também cronometramos a exclusão desse dígito e o salvamento de uma cópia nova no mesmo local, e a substituição de “sluice” por “floodgate” 2,743 vezes.\n\nNas duas exportações em PDF do nosso arquivo de teste de três páginas, o GenOffice dividiu uma linha entre o final da página 2 e o início da página 3, cortando as letras. O Writer exportou corretamente. Escolhemos Substituir Tudo em vez da exportação em PDF antes da cronometragem. Após a primeira rodada, antes que alguém lesse os tempos, trocamos de Salvar Como para Salvar nos dois apps porque nosso cronômetro continuava rejeitando a janela de salvamento. Depois que uma execução de teste falhou, aumentamos o intervalo máximo permitido entre verificações de arquivo de 10 para 50 milissegundos.\n\nOs dois apps foram executados desconectados, mas com acesso à rede. O GenOffice fez conexões automáticas na inicialização e entre tarefas. Testamos o GenOffice 0.15.259 e o LibreOffice 26.8.4.1. O GenOffice ofereceu a versão 0.15.893 e a deixamos desinstalada."
+    },
+    "cmp:word:trial.gn[GenOffice Docs]": {
+      "h": "dac4aeaccd5b",
+      "t": "Em um Mac, comparamos o GenOffice Docs com o LibreOffice Writer ao abrir, editar, salvar e substituir texto em um documento de 2,400 páginas."
     }
   }
 }

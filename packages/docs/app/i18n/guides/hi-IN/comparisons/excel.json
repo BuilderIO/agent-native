@@ -960,22 +960,6 @@
       "h": "a396f0d83273",
       "t": "Google Sheets गाइड पढ़ें"
     },
-    "gr:alternatives/excel:GenOffice Sheets:Performance.s": {
-      "h": "03a05db8ee33",
-      "t": "हम Excel के विरुद्ध GenOffice Sheets का समय माप नहीं सके। 22 दिसंबर को, उसने हमारे workbook की पुनः गणना नहीं की और उसे sort करने या उसका PivotTable refresh करने से इनकार कर दिया। उसे [अलग Linux परीक्षण](#performance) में तीन हल्के कार्यों पर LibreOffice Calc के विरुद्ध B मिला।"
-    },
-    "gr:alternatives/excel:GenOffice Sheets:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "श्रेणी नहीं दी गई"
-    },
-    "gr:alternatives/excel:Univer Sheets:Performance.s": {
-      "h": "0b55850977f4",
-      "t": "Univer Sheets का मुफ़्त संस्करण Excel फ़ाइल खोल या सहेज नहीं सकता, इसलिए यह Excel जैसे काम नहीं कर सकता।"
-    },
-    "gr:alternatives/excel:Univer Sheets:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "परीक्षण नहीं किया गया"
-    },
     "cmp:excel:add[1].scope": {
       "h": "ac2dd7ee5b18",
       "t": "26 दिसंबर, 2026 को एक ही Linux कंप्यूटर पर तीन दौर"
@@ -1035,6 +1019,14 @@
     "cmp:excel:add[2].method": {
       "h": "251d558a2375",
       "t": "हमने हर ऐप शुरू करने और वर्कबुक खोलने का समय भी मापा, लेकिन वे समय ग्रेड में नहीं गिने जाते, क्योंकि हर ऐप अपने स्वयं के विंडो आकार पर खुला। अन्य पाँच कामों के लिए, सभी विंडो एक ही आकार की थीं। 23 दिसंबर तक, खुलने के समय गिने जाते थे। उन्हें छोड़ देने से Excel का स्कोर 63.9 से 58.4, GridCraft का 34.3 से 29.0 और LibreOffice Calc का 75.7 से 77.0 हो गया। कोई अक्षर नहीं बदला।"
+    },
+    "cmp:excel:trial.gn[GenOffice Sheets]": {
+      "h": "4681cc78af3e",
+      "t": "Mac पर हमने 120,000 पंक्तियों के साथ एक वर्कबुक और CSV खोलने, चिपकाने और सहेजने पर GenOffice Sheets की GridCraft से तुलना की।"
+    },
+    "cmp:excel:speed[Univer Sheets]": {
+      "h": "35617653983e",
+      "t": "हमने Linux पर Chrome में GridCraft के विरुद्ध 25,000 पंक्तियाँ चिपकाने, भरने और फिर से गणना करने का समय मापा। हमने Excel फ़ाइलें इस्तेमाल नहीं कीं। टाइमर 0.35 सेकंड तक देर से रुक सकता था, जो ग्रेड बदलने के लिए काफ़ी था।"
     }
   }
 }
