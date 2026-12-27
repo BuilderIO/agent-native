@@ -301,7 +301,7 @@ export const word: GuideData = {
         id: "equations",
         name: "Equations",
         values: ["verified", "verified", "verified", "verified", "verified"],
-        note: "All five have an equation editor. GenOffice Docs opens Word’s equations, but check the symbols. In our research paper, the bar over one y was out of place.",
+        note: "All five have an equation editor. GenOffice Docs opens Word’s equations.\n\nIn our research paper, the bar over one y was out of place.",
         sources: [
           "https://learn.microsoft.com/en-us/office365/servicedescriptions/office-online-service-description/word-online#equations",
           "https://github.com/storytold/wordcraft/blob/main/docs/target-app-parity.md",
@@ -484,13 +484,13 @@ export const word: GuideData = {
   questions: [
     [
       "What is the best free alternative to Microsoft Word?",
-      "**Start with LibreOffice Writer for your own documents.** It covers more of the Word features we checked than the other three.\n\nWordCraft felt closest to Word and kept text positions more often than ONLYOFFICE in our PDFs. It’s still in alpha, so keep the originals.\n\nONLYOFFICE is more established, and its server edition scored higher in a separate comparison. Try GenOffice Docs if you want an AI assistant beside the page.",
+      "**Start with LibreOffice Writer for your own documents.** It covers more of the Word features we checked than the other three.\n\nWordCraft felt closest to Word and kept text positions more often than ONLYOFFICE in our PDFs. It’s still in alpha.\n\nONLYOFFICE is more established, and its server edition scored higher in a separate comparison. Try GenOffice Docs if you want an AI assistant beside the page.",
       "Every feature we compared",
       "#matrix",
     ],
     [
       "Will my tracked changes survive?",
-      "**All four kept existing tracked changes in the files we inspected.** WordCraft, LibreOffice Writer and ONLYOFFICE tracked our new edit.\n\nIn GenOffice Docs, a scripted edit came back as ordinary text even with tracking on. We haven’t checked edits typed directly in the document.\n\nWe didn’t check how the changes look in Word. Send one edited copy to your colleague before you rely on it.",
+      "**All four kept existing tracked changes in the files we inspected.** WordCraft, LibreOffice Writer and ONLYOFFICE tracked our new edit.\n\nIn GenOffice Docs, a scripted edit came back as ordinary text even with tracking on. We haven’t checked edits typed directly in GenOffice Docs or how the tracked changes look in Word.",
       "Tracked changes in ONLYOFFICE",
       "https://helpcenter.onlyoffice.com/docs/userguides/document-editor/collaboration/review",
     ],

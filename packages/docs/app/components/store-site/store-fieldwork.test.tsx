@@ -14,7 +14,7 @@ import {
   recordedFieldwork,
   storeFieldwork,
 } from "../../lib/store-fieldwork.server";
-import { guideScores } from "../../lib/store-report.server";
+import { benchmarkRows, guideScores } from "../../lib/store-report.server";
 import { reviewReport } from "../../lib/store-review.server";
 import { reviews } from "./guides";
 import { concatWindowNote, startScreens } from "./guides/capcut-performance";
@@ -25,7 +25,9 @@ import {
   gradedTasks,
   matchedTasks,
   speedRatios,
+  speedScores,
   trialNames,
+  withoutQuickTasks,
   type Trial,
   WorkflowTrial,
 } from "./store-fieldwork";
@@ -1342,9 +1344,13 @@ it.each([
 ])("leaves old timings out of the %s guide", (slug) => {
   const data = storeFieldwork("en-US", slug);
   assert.isDefined(data?.grid);
-  expect(data.trial).toEqual(guideData(slug)?.trial);
+  // oracle-change: Both diagram editors exported in under a second, so the page omits that task.
+  const guide = guideData(slug);
+  expect(data.trial).toEqual(guide?.trial && withoutQuickTasks(guide.trial));
   expect(data.additionalTrials ?? []).toEqual(
-    guideData(slug)?.additionalTrials ?? [],
+    guide?.additionalTrials?.flatMap(
+      (trial) => withoutQuickTasks(trial) ?? [],
+    ) ?? [],
   );
 });
 
@@ -1538,4 +1544,32 @@ it("grades ArmorPaint, TextureCraft and Material Maker on the Substance 3D Paint
     rows.find((row) => row.app === "Material Maker")?.performance,
   ).toBeCloseTo(19.643, 2);
   expect(originalScores.performance).toBeNull();
+});
+
+it("keeps the separate Linux flowchart grades out of reviews and common rankings", () => {
+  const ranked = benchmarkRows();
+  for (const [slug, id, name] of [
+    ["lucidchart", "mermaid", "Mermaid Live Editor"],
+    ["omnigraffle", "graphviz", "Graphviz Online"],
+  ] as const) {
+    const guide = alternatives.find((g) => g.slug === slug);
+    const review = reviews.find((r) => r.id === id);
+    assert(guide && review);
+    const { rows, fieldwork } = guideScores(guide);
+    const trial =
+      slug === "lucidchart"
+        ? fieldwork?.additionalTrials?.find((t) => t.apart)
+        : fieldwork?.trial;
+    assert(trial?.apart);
+    expect(trial.runs.map((run) => run.tasks.length)).toEqual([3, 3]);
+    const [graphviz, mermaid] = speedScores(
+      ["Graphviz Online", "Mermaid Live Editor"],
+      trial,
+    );
+    expect(graphviz?.score).toBeCloseTo(16.4, 1);
+    expect(mermaid?.score).toBe(100);
+    expect(rows.find((row) => row.app === name)?.performance).toBeNull();
+    expect(reviewReport(review).score.performance).toBeNull();
+    expect(ranked.find((row) => row.id === id)?.performance).toBeNull();
+  }
 });

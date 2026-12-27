@@ -997,6 +997,7 @@ function StickyMedia({ children }: { children: ReactNode }) {
 
 /** One section per product, the original last: people come for the alternatives. */
 function AppSections({
+  opening,
   guide,
   apps,
   page,
@@ -1007,6 +1008,7 @@ function AppSections({
   guide: Comparison;
   apps: Comparison["apps"];
   page: Page;
+  opening: ComponentProps<typeof EditorWindows>["windows"][number] | undefined;
   screens: ReturnType<typeof guideScreens>;
   grades: GradedProduct[];
   grid: FeatureGrid | undefined;
@@ -1068,6 +1070,10 @@ function AppSections({
       <h2 className="sr-only">{t("section.interface")}</h2>
       {products.map((product) => {
         const { id, name, app, outside, text, slides } = product;
+        const shownAbove =
+          guide.slug !== "loom" && opening?.name === name
+            ? (opening.clip ?? opening.shot)
+            : undefined;
         const listed = app ?? outside;
         const item = app && storeItem(page, app.id);
         if (app && !item)
@@ -1233,6 +1239,7 @@ function AppSections({
               <AppReview
                 text={{ ...text.review, intro: text.intro }}
                 slides={gallery}
+                shownAbove={shownAbove}
                 grades={
                   own && (
                     <PreviewGrades
@@ -1303,7 +1310,11 @@ function AppSections({
                 </div>
                 {gallery.length > 0 ? (
                   <StickyMedia>
-                    <InterfaceGallery slides={gallery} largeThumbs />
+                    <InterfaceGallery
+                      slides={gallery}
+                      shownAbove={shownAbove}
+                      largeThumbs
+                    />
                   </StickyMedia>
                 ) : (
                   illustration && (
@@ -1538,6 +1549,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
         />
       )}
       <AppSections
+        opening={hero.windows[0]}
         guide={guide}
         apps={apps}
         page={page}

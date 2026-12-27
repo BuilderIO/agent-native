@@ -228,7 +228,7 @@ export const sibeliusAlternatives: AlternativesGuide = {
     heading: "Can another app open my Sibelius score?",
     table: {
       takeaway:
-        "**Export MusicXML and a PDF reference** before a paid Sibelius edition ends, and test one real score first.",
+        "**Neither free app opens .sib files.** Export MusicXML while you still have a paid Sibelius edition, since Sibelius First can’t export it.",
       columns: ["MusicXML score in", "Parts from the score", "What to expect"],
       rows: [
         {
@@ -244,7 +244,7 @@ export const sibeliusAlternatives: AlternativesGuide = {
           cells: [
             { status: "partial", text: "8 of 12 scores matched" },
             { status: "verified", text: "Parts linked in tabs" },
-            "Most imported Sibelius scores kept their parts, notes and lyrics, though some lost words or **needed score warnings ignored**, changing note lengths. Check notes, words and page turns against a printout.",
+            "8 of 12 imported Sibelius scores kept their parts, notes and lyrics; one lost two lyrics, and **three opened only when warnings were ignored**, changing some note lengths.",
           ],
         },
         {
@@ -257,7 +257,7 @@ export const sibeliusAlternatives: AlternativesGuide = {
         },
       ],
     },
-    body: "**Compare each part with the printed original.** Imported breaks can move with different fonts and spacing, so a turn that fell on a rest can land mid-phrase.\n\nCheck the flagged short rests in each part.",
+    body: "**Imported page turns can shift mid-phrase.** Different fonts and spacing move breaks away from rests, and MuseScore Studio’s Check page turns mod flags the short rests left behind.",
     evidence: {
       label: "MuseScore Studio’s MusicXML guide",
       href: "https://handbook.musescore.org/en_gb/file-management/working-with-musicxml-files",

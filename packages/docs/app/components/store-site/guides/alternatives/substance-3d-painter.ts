@@ -74,7 +74,7 @@ export const substance3dPainterAlternatives: AlternativesGuide = {
       intro:
         "A free app for painting 3D models, with **layers, masks and materials that wear at the edges**.",
       good: "**If you know Painter, the ideas carry over.** You work with layers and masks, and a generator can add wear along a model’s edges.",
-      bad: "**It’s an early version.** Its makers call it an alpha and say the project format may change. Keep a separate copy of your finished textures.",
+      bad: "**It’s an early version.** Its makers call it an alpha and say the project format may change, so saved projects aren’t guaranteed to stay readable.",
       slides: [
         {
           src: "/store-preview/guides/substance-3d-painter/camera-texturecraft.webp",
@@ -98,7 +98,7 @@ export const substance3dPainterAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**Try File > New Project if an OBJ file won’t open directly.** That worked when opening a model directly failed.",
-          "**Leave room for large files.** One user reported that a TextureCraft project with four large texture tiles and a couple of layers took more than 1 GB.",
+          "**Project files can grow past 1 GB.** One user reported that a TextureCraft project with four large texture tiles and a couple of layers exceeded 1 GB.",
         ],
         quotes: [
           {
@@ -320,7 +320,7 @@ export const substance3dPainterAlternatives: AlternativesGuide = {
         },
       ],
     },
-    body: "**Keep exporting textures as you go** with TextureCraft, and keep a separate copy of finished work while its format may still change. Hold on to the SPP and a copy of Painter.",
+    body: "**TextureCraft’s own project format isn’t final yet.** Its makers call it an alpha, and none of these alternatives can open an SPP project.",
     evidence: {
       label: "TextureCraft’s plans for Painter files",
       href: "https://github.com/storytold/texturecraft/blob/v0.7.3/ROADMAP.md?plain=1#L17-L21",

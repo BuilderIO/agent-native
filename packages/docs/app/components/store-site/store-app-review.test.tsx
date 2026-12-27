@@ -645,3 +645,68 @@ it("emphasizes exact words and favors a second source for the other viewpoint", 
   expect(link?.classList.contains("block")).toBe(false);
   expect(visible[1]?.textContent).toContain(other.text);
 });
+
+it("starts past a repeated opening clip without moving its thumbnail or losing its captioned neighbor", () => {
+  const clip = {
+    src: "/clip.mp4?v=2",
+    poster: "/poster.webp",
+    width: 1280,
+    height: 800,
+    alt: "Opening clip",
+  };
+  const view = render(
+    <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+      <AppReview
+        text={{ ...text([]), clip }}
+        shownAbove={{ src: "/clip.mp4?v=1", poster: "/old.webp" }}
+        slides={[
+          { src: "/detail.webp", alt: "Detail", caption: "The second view" },
+        ]}
+        feedbackId="reports-app"
+        actions={null}
+      />
+    </AgentNativeI18nProvider>,
+  );
+  const buttons = view.container.querySelectorAll(
+    "figure button[aria-pressed]",
+  );
+  expect([...buttons].map((b) => b.getAttribute("aria-pressed"))).toEqual([
+    "false",
+    "true",
+  ]);
+  expect(view.container.querySelector("figcaption")?.textContent).toBe(
+    "The second view",
+  );
+  fireEvent.click(screen.getByRole("button", { name: "Opening clip" }));
+  expect(view.container.querySelector("video")).not.toBeNull();
+});
+
+it.each(["lucidchart", "omnigraffle"])(
+  "shows the separate Linux grades together on %s",
+  async (slug) => {
+    const root = await servedPage(slug);
+    const pair = [...root.querySelectorAll("ul")].find((list) =>
+      list.textContent.includes("Graphviz OnlineD16.4"),
+    );
+    assert(pair);
+    expect(pair.textContent).toContain("Mermaid Live EditorA100");
+    expect(pair.nextElementSibling?.textContent).toContain(
+      "separate Linux test",
+    );
+  },
+);
+
+it("keeps the Clips recording first on Loom and shows a new view below the Darktable clip", async () => {
+  const loom = await servedPage("loom");
+  expect(
+    loom.querySelector("#option-clips figure img")?.getAttribute("src"),
+  ).toContain("clips-recording.png");
+  const lightroom = await servedPage("lightroom");
+  const gallery = lightroom.querySelector("#option-darktable figure");
+  expect(gallery?.querySelector("img")?.getAttribute("src")).toContain(
+    "mask-darktable.webp",
+  );
+  expect(gallery?.querySelector("button img")?.getAttribute("src")).toContain(
+    "darktable-compare-clip.webp",
+  );
+});

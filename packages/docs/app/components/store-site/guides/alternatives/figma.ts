@@ -142,7 +142,7 @@ export const figmaAlternatives: AlternativesGuide = {
         bad: [
           "**A client sees a simpler prototype.** The exported web page leaves out scrolling and overlays.",
           "**Get leaves out the AI assistant.** You need FigCraft’s desktop app for the Agent tab.",
-          "**Your Figma plugins won’t run.** If your week depends on two or three of them, check what you’d do without them before you move.",
+          "**Your Figma plugins won’t run.** FigCraft has only a small plugin system of its own, so Figma plugins can’t come with you.",
         ],
         quotes: [
           {
@@ -202,7 +202,8 @@ export const figmaAlternatives: AlternativesGuide = {
           width: 2880,
           height: 1800,
           alt: "Text selected below the heading in the IT-Wallet design in OpenPencil, which warns five font faces are unavailable or substituted",
-          caption: "Select text to edit it. OpenPencil warns five fonts are missing or replaced here.",
+          caption:
+            "Select text to edit it. OpenPencil warns five fonts are missing or replaced here.",
           credit: works.wallet,
         },
         {
@@ -226,8 +227,8 @@ export const figmaAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**Clients can’t click through a flow.** OpenPencil doesn’t link screens into prototypes yet.",
-          "**Check complex designs before handing them back.** Colors, text and parts of components can change.",
-          "**Check every picture after import.** Imported images can show up as gray boxes, and embedded logos can disappear.",
+          "**Complex designs can shift on return.** Colors, text and parts of components can change even in areas you didn’t edit.",
+          "**Pictures and logos can go missing on import.** Imported images can show up as gray boxes, and embedded logos can disappear.",
           "**You can’t create text or color styles or use find and replace.** You can reuse existing styles and create variables for colors and sizes.",
         ],
         quotes: [
@@ -333,7 +334,7 @@ export const figmaAlternatives: AlternativesGuide = {
     heading: "Can you send an editable file back to Figma?",
     table: {
       takeaway:
-        "Keep the original file and **check the returned copy in Figma**.",
+        "**Returned Figma files can lose comments, patterns or visual fidelity**, depending on the editor.",
       columns: ["Saved back to Figma", "Clickable prototype", "What to expect"],
       rows: [
         {
@@ -349,7 +350,7 @@ export const figmaAlternatives: AlternativesGuide = {
           cells: [
             { status: "partial", text: "Complex designs can change" },
             { status: "missing", text: "Screens can’t be linked yet" },
-            "Compare the copy with the original in Figma. Check **colors, text and parts of components** before handing it back.",
+            "**Colors, text and parts of components** can change in complex designs even when Figma reopens the file.",
           ],
         },
         {

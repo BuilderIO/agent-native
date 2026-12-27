@@ -215,6 +215,7 @@ it.each(reviews)(
     );
     expect(prose.includes("user report highlight")).toBe(quotes.length > 2);
     const leads = section.split('id="reports-' + review.id + '-more"')[0];
+    assert.isDefined(leads);
     for (const kind of new Set(quotes.map((q) => q.kind))) {
       expect(
         quotes.some(

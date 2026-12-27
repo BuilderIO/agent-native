@@ -282,7 +282,7 @@ export const googleSheets: GuideData = {
   questions: [
     [
       "What’s the best free alternative to Google Sheets?",
-      "**GridCraft, if you work alone.** Check each spreadsheet you bring over, because GridCraft can change how it looks. For a team, Google Sheets is already free and hard to replace. Developers building their own tool should look at Univer Sheets.",
+      "**GridCraft suits solo work**, though spreadsheets can change appearance. Google Sheets is already free for teams.\n\nUniver Sheets lets developers build a spreadsheet into their own app.",
       "Get GridCraft",
       "/apps/store/gridcraft/",
     ],

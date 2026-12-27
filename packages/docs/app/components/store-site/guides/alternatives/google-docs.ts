@@ -57,7 +57,7 @@ export const googleDocsAlternatives: AlternativesGuide = {
       ],
       bad: [
         "**Strict layouts can push you out.** One person drafted most of a dissertation in Docs, then moved to Word for the department’s formatting rules. That was in 2015. In 2020, another said they regularly export to a desktop suite to format documents.",
-        "**Your drafts live in Google Drive.** You need a Google Account to create a document. Download a copy before you move to another editor.",
+        "**Your drafts live in Google Drive.** You need a Google Account to create a document.",
         "**Offline work takes planning.** Google’s instructions say to turn on offline access in Chrome or Edge while you’re still online.",
       ],
       quotes: [
@@ -106,7 +106,7 @@ export const googleDocsAlternatives: AlternativesGuide = {
         },
         {
           q: "If I download my documents, are they gone from Google?",
-          a: "No. Downloading makes copies and leaves the originals where they are. Check that the copies open in your new app before you delete anything.",
+          a: "No. Downloading makes copies and leaves the originals where they are.",
           sources: [
             [
               "Google’s help page",
@@ -149,9 +149,9 @@ export const googleDocsAlternatives: AlternativesGuide = {
           "**You can build a bibliography from a Zotero library.** WordCraft lists citation styles including APA and MLA.",
         ],
         bad: [
-          "**It’s an early release.** WordCraft’s makers call it an alpha. Save a copy before a big edit, especially if you’re working to a deadline.",
-          "**Check page breaks before printing.** Long tables added nine pages to a United Nations budget in WordCraft’s PDF.",
-          "**You lose both of Docs’s safety nets.** Two people can’t type in one document, and there’s no version history to go back to. Save dated copies.",
+          "**WordCraft is still in alpha**, according to its makers.",
+          "**Long tables can change page breaks.** They added nine pages to a United Nations budget in WordCraft’s PDF.",
+          "**You lose both of Docs’s safety nets.** Two people can’t type in one document, and there’s no version history to go back to.",
         ],
         quotes: [
           {
@@ -179,7 +179,7 @@ export const googleDocsAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "What happens if WordCraft crashes while I’m writing?",
-            a: "**Keep a separate backup of important drafts.** WordCraft’s desktop app saves recovery copies except for password-protected files. We haven’t checked recovery in the web edition.",
+            a: "WordCraft says its desktop app **saves recovery copies except for password-protected files**. We haven’t checked recovery in the web edition.",
             sources: [
               [
                 "WordCraft’s documentation",
@@ -233,13 +233,13 @@ export const googleDocsAlternatives: AlternativesGuide = {
         intro: "",
         good: [
           "**It holds up over hundreds of pages.** One person wrote a whole dissertation in it, and another calls writing a novel there a pleasure. Change one heading style and every chapter follows.",
-          "**Writer can personalize a batch of letters.** It filled in names and addresses from our list, but check the address order before printing.",
+          "**Writer can personalize a batch of letters.** It filled in names and addresses from our list.",
           "**You can write without signing in.** Open a file on your computer and start editing. You don’t need a cloud account.",
         ],
         bad: [
           "**You’ll need to exchange copies.** Writer’s desktop app doesn’t let two people type in the same document at once. Decide who will combine the edits.",
           "**It looks crowded after Docs.** The buttons are small and there are many. Expect to hunt at first.",
-          "**Check the proofreading settings.** Writer caught spelling errors but missed grammar mistakes, and its help explains how to turn on LanguageTool for grammar checks.",
+          "Writer caught spelling errors but **missed grammar mistakes**. Its help explains how to turn on LanguageTool for grammar checks.",
         ],
         quotes: [
           {
@@ -338,8 +338,8 @@ export const googleDocsAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**Sharing isn’t one click any more.** Everyone needs access to the same cloud service, or somebody has to look after a server. In Docs, you’d send a link.",
-          "**Check captions and comments after saving.** Words can run together in captions, and hidden comments can lose their link to the passage.",
-          "**One team lost days of work.** They moved off it after bugs in how it tracked changes to a file. Keep a backup before you combine several drafts.",
+          "**Saved files can lose spaces in picture captions.** In some files, hidden comments also lost their links to the text.",
+          "**One team lost days of work.** They switched editors after problems with tracked changes and file versions.",
         ],
         quotes: [
           {
@@ -425,7 +425,7 @@ export const googleDocsAlternatives: AlternativesGuide = {
           "**You can work offline.** GenOffice says you can close the assistant and edit files on your computer without an account; only an online assistant sends text out.",
         ],
         bad: [
-          "**Check the first page before sending a PDF.** Automated exports can lose the letterhead or a custom first page.",
+          "**Automated PDF exports can lose the first-page layout.** Several United Nations documents lost their letterhead or custom first page.",
           "**A reviewer could miss a scripted edit** because it can look like ordinary text even with tracking on. We haven’t checked changes typed directly into the document.",
           "**You can’t write in it together.** One person edits at a time. It keeps a copy before each change the assistant makes, but not of your own edits.",
         ],
@@ -466,8 +466,7 @@ export const googleDocsAlternatives: AlternativesGuide = {
   compatibility: {
     heading: "Can I take my drafts with me?",
     table: {
-      takeaway:
-        "**Download the document as a Word file** and check the copy before deleting the Google original.",
+      takeaway: "**A Word download leaves the original in Google Drive.**",
       columns: ["Word file (.docx)", "Tracked changes", "What to expect"],
       rows: [
         {
@@ -475,7 +474,7 @@ export const googleDocsAlternatives: AlternativesGuide = {
           cells: [
             { status: "verified", text: "Opens .docx" },
             { status: "verified", text: "Accept or reject each one" },
-            "**Keep a Word copy.** The web editor saved our draft as .docx but produced no PDF.",
+            "**PDF export produced no file** in the web editor. The same draft saved as .docx.",
           ],
         },
         {
