@@ -11,7 +11,7 @@ describe("docs search ranking", () => {
     ["install", "/docs/desktop/"],
     ["publish", "/docs/mod-cli-publish/"],
   ])("lists the right page first for %s", async (query, path) => {
-    const [first] = search(query, await buildSearchIndex());
-    expect(first?.path).toBe(path);
+    const results = search(query, await buildSearchIndex());
+    expect(results.map((result) => result.path)[0]).toBe(path);
   });
 });
