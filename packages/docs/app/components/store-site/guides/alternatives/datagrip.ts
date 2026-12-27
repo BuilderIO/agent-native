@@ -4,7 +4,7 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const datagripAlternatives: AlternativesGuide = {
   slug: "datagrip",
-  lead: "Renaming a column takes seconds. **Can a free SQL editor show you which queries might break** before you make the change?",
+  lead: "Before you rename a column, DataGrip shows you which queries use it. **Will a free replacement flag the same queries** before you make the change?",
   overview:
     "DBeaver covers the widest range of databases and shows the SQL behind an edit before you save it. DbGate includes MongoDB for free and writes a join from the links between tables.",
   original: {
