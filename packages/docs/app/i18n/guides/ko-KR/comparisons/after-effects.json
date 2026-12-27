@@ -81,8 +81,8 @@
       "t": "DaVinci Resolve가 After Effects를 대체할 수 있나요?"
     },
     "alt:after-effects:orig.rev.qa[0].a": {
-      "h": "623d1b25a989",
-      "t": "**효과 기능을 얼마나 많이 쓰느냐에 따라 달라요.** 여러 경쟁 제품을 살펴본 한 사용자는 Resolve가 Premiere는 대체할 수 있을 것 같지만 After Effects를 대신할 앱은 아직 찾지 못했다고 합니다.\n\n구독을 취소하기 전에 평소 작업하는 장면 하나를 다시 만들어 보세요."
+      "h": "1ca99929217f",
+      "t": "**얼마나 효과에 의존하느냐에 달렸습니다.** 라이벌 제품을 많이 본 한 사람은 Resolve가 Premiere를 대신할 수 있다고 생각하지만 After Effects를 대신할 것은 여전히 찾지 못했다고 합니다."
     },
     "alt:after-effects:orig.rev.qa[0].sources[0]": {
       "h": "5eb1ff08c44d",
@@ -105,8 +105,8 @@
       "t": "EffectCraft는 타이틀, 모션 그래픽, 효과 장면을 위한 무료 오픈 소스 앱입니다. After Effects를 알고 있다면 **레이어, 키프레임, 그래프 편집기가 익숙하게 느껴질 거예요.**"
     },
     "alt:after-effects:app:effectcraft.unique": {
-      "h": "234867f40e85",
-      "t": "**무료 앱 두 개 중 After Effects 프로젝트를 여는 앱은 EffectCraft뿐입니다.** 예전 프로젝트를 살펴볼 때 사용하세요. 완성 작업에는 권하지 않습니다. 누락된 클립을 다시 연결하고 저장해 보니 영상 소스가 사라졌습니다. 따라서 완성된 장면은 먼저 After Effects에서 렌더링하세요."
+      "h": "f3281887a0bb",
+      "t": "**EffectCraft는 무료 앱 두 개 중 After Effects 프로젝트를 여는 유일한 앱입니다.** 누락된 클립을 다시 연결하고 저장하면 비디오 레이어가 빠지거나 색상 막대가 남아서, 완성된 샷은 여전히 After Effects에서 렌더링해야 합니다."
     },
     "alt:after-effects:app:effectcraft.good": {
       "h": "2c7670166edd",
@@ -157,8 +157,8 @@
       "t": "**MP4 내보내기가 실패할 수 있습니다.** Get이 설치하는 에디션에서는 H.264 MP4 내보내기가 시도할 때마다 실패했습니다. ProRes는 작동했지만, 온라인에 게시하기 전에 그 큰 파일을 변환해야 합니다."
     },
     "alt:after-effects:app:effectcraft.rev.bad[1]": {
-      "h": "7b0cf5018f39",
-      "t": "**긴 렌더링에는 메모리가 많이 필요합니다.** 그래픽 카드 없이 1분짜리 영상이 약 8 GB를 사용했으므로, 메모리가 적은 컴퓨터에서는 짧은 구간으로 내보내세요."
+      "h": "8db4fe722e51",
+      "t": "**긴 렌더링에는 메모리가 넉넉히 필요합니다.** 그래픽 카드가 없으면 1분짜리 영화가 피크에 약 8 GB를 사용해, 8 GB 컴퓨터에서는 다른 앱을 쓸 여유가 거의 남지 않았습니다."
     },
     "alt:after-effects:app:effectcraft.rev.bad[2]": {
       "h": "f66ebd5fd17d",
@@ -289,8 +289,8 @@
       "t": "HyperFrames에서 영상 전체를 편집할 수 있나요?"
     },
     "alt:after-effects:app:hyperframes.rev.qa[0].a": {
-      "h": "87a58cf25ff6",
-      "t": "**네, 하지만 먼저 직접 촬영한 영상으로 시험해 보세요.** 한 사용자는 HyperFrames에서 영상 전체를 완성했지만 Linux에서 타임라인이 너무 느리다고 했습니다."
+      "h": "3e21c820ef33",
+      "t": "**네, 다만 타임라인 편집이 느리게 느껴질 수 있습니다.** 한 사람은 HyperFrames로 비디오 전체를 완성했지만 Linux에서는 타임라인이 고통스러울 정도로 느리다고 했습니다."
     },
     "alt:after-effects:app:hyperframes.rev.qa[0].sources[0]": {
       "h": "98985d8348fd",
@@ -325,8 +325,8 @@
       "t": "EffectCraft가 After Effects 프로젝트에서 읽는 항목"
     },
     "alt:after-effects:compat.table.takeaway": {
-      "h": "bc8d724f1c28",
-      "t": "미완성 프로젝트를 옮기기 전에 완성된 장면을 After Effects에서 렌더링하세요."
+      "h": "c619a5fe37ba",
+      "t": "두 무료 앱 모두 완성된 비디오 프로젝트를 깔끔하게 옮기지 못합니다. 완성된 샷은 먼저 After Effects에서 렌더링하세요."
     },
     "alt:after-effects:compat.table.caption": {
       "h": "1da021f2ba39",
@@ -345,8 +345,8 @@
       "t": "열어 본 16개 중 13개가 일치"
     },
     "alt:after-effects:compat.table.row[0].c[1]": {
-      "h": "b4c8d5bd74b7",
-      "t": "프로젝트는 열리지만, 일부는 원본과 다르고 비디오 클립을 다시 연결해야 합니다. 다시 연결한 뒤 저장하면 **비디오 레이어가 사라지거나 After Effects가 저희 프로젝트에서 색상 막대를 표시했습니다**. 클립을 프로젝트와 같은 폴더에 두면 비디오를 되살릴 수 있습니다."
+      "h": "9009208bc20a",
+      "t": "프로젝트는 열리지만 일부가 다르고 비디오 클립은 다시 연결해야 합니다. 다시 연결한 뒤 저장하면 **비디오 레이어가 빠지거나 After Effects가 우리 프로젝트에서 색상 막대를 표시했습니다**. After Effects가 색상 막대를 표시했을 때, 클립을 프로젝트와 같은 폴더에 넣으면 시험한 프로젝트 하나에서 비디오가 돌아왔습니다."
     },
     "alt:after-effects:compat.table.row[1].c[0]": {
       "h": "d6b2879e9da5",
@@ -377,8 +377,8 @@
       "t": "아래에 그래프 편집기가 열린 상태로 After Effects에 표시된 일조 시간 차트"
     },
     "cmp:after-effects:takeaway": {
-      "h": "329c967ecda0",
-      "t": "월 구독료가 부담스럽고 개인 채널에서 타이틀, 하단 자막, 레이어 그래픽을 만든다면 **EffectCraft를 선택하세요**. 새 프로젝트부터 시작하고, 마감이 임박한 프로젝트는 그대로 두세요.\n\n새로운 문구나 숫자를 넣어 같은 영상을 반복해서 만들거나, 이미 코딩 에이전트를 사용한다면 **HyperFrames를 선택하세요**.\n\n고객에게서 .aep 파일을 받거나, 유료 플러그인에 의존하거나, 납품이 늦어지는 비용이 구독료보다 크다면 **After Effects를 계속 사용하세요**. 두 무료 앱 모두 After Effects 플러그인을 실행하지 못하며 고객 프로젝트를 마무리하는 데 믿고 쓸 수 없습니다."
+      "h": "6e709bf75258",
+      "t": "**본인 채널에서 제목, 하단 자막, 레이어 그래픽에는 EffectCraft를 선택하세요.** 매달 돈을 내는 것이 지겹다면 그렇습니다. 제작사는 여전히 알파라고 부르며 마감 작업에는 아직 권장하지 않습니다.\n\n**새로운 단어나 숫자로 같은 비디오를 계속 만든다면 HyperFrames를 선택하세요.** 이미 코딩 에이전트와 함께 작업한다면 그렇게 하세요.\n\n**고객이 .aep 파일을 보내거나, 유료 플러그인에 모습이 달려 있거나, 늦은 납품 비용이 구독료보다 비싸다면 After Effects를 계속 사용하세요.** 두 무료 앱 모두 After Effects 플러그인을 실행하지 못하고 고객 프로젝트를 끝낼 만큼 믿을 수 없습니다."
     },
     "cmp:after-effects:method": {
       "h": "0dce4f63ba16",
@@ -433,8 +433,8 @@
       "t": "HyperFrames에서는 직접 켜기 전까지 비활성화되어 있습니다."
     },
     "cmp:after-effects:row:open-aep.note": {
-      "h": "fac0ad69e312",
-      "t": "EffectCraft에서는 파일을 열 수 있고 지원하지 않는 항목도 먼저 확인할 수 있지만, 저장하기 전에 결과를 확인하세요. HyperFrames에서는 열 수 없으므로 필요한 부분을 렌더링하거나 애니메이션을 다시 만드세요."
+      "h": "fe87d52e1319",
+      "t": "EffectCraft는 파일을 열고 지원하지 않는 것을 나열하지만, 일부는 열 때 달랐고 비디오를 다시 연결하면 저장한 프로젝트 20개 모두 망가졌습니다. HyperFrames는 .aep 파일을 열 수 없으므로 완성된 샷을 렌더링하거나 애니메이션을 다시 만드세요."
     },
     "cmp:after-effects:row:plug-ins.note": {
       "h": "5ef2ca8f2b1f",
@@ -501,8 +501,8 @@
       "t": "After Effects는 얼마인가요?"
     },
     "cmp:after-effects:qa[0][1]": {
-      "h": "b7b6fd880583",
-      "t": "**Adobe 구독에 포함되어 있으며, 일회성 구매 가격은 없습니다.** Adobe는 요금제와 혜택을 자주 변경하므로 결정하기 전에 해당 페이지를 확인하세요. EffectCraft와 HyperFrames는 무료입니다."
+      "h": "09d138521ae0",
+      "t": "**Adobe 구독과 함께 오며, 일회성 가격은 없습니다.** Adobe는 플랜과 혜택을 자주 바꾸고, EffectCraft와 HyperFrames는 무료입니다."
     },
     "cmp:after-effects:qa[0][2]": {
       "h": "b1dc79ebdd44",
@@ -513,8 +513,8 @@
       "t": "EffectCraft 프로젝트를 After Effects를 사용하는 사람에게 보낼 수 있나요?"
     },
     "cmp:after-effects:qa[1][1]": {
-      "h": "7a97e8ae4ccf",
-      "t": "**.aep 파일을 저장할 수 있지만, 보내기 전에 After Effects에서 확인하세요.** 누락된 클립을 다시 선택했을 때 레이어가 사라지거나 영상이 있어야 할 자리에 컬러 바가 표시됐습니다.\n\n제목만 바꾸는 경우라면 누락된 클립은 그대로 두세요. 그렇게 저장한 모든 프로젝트에서 영상이 유지됐습니다."
+      "h": "44d21c38e7d1",
+      "t": "**비디오가 들어 있으면 안전하지 않습니다.** 누락된 클립을 다시 연결하고 저장하면 After Effects로 돌아온 프로젝트 20개 모두에서 비디오 레이어가 빠지거나 색상 막대가 남았습니다.\n\n제목만 바꾸는 경우에는 누락된 클립을 그대로 두면 프로젝트 20개 모두에서 비디오가 유지됐습니다."
     },
     "cmp:after-effects:qa[1][2]": {
       "h": "4626a8007a73",
@@ -537,8 +537,8 @@
       "t": "투명 배경으로 제목을 내보낼 수 있는 앱은 무엇인가요?"
     },
     "cmp:after-effects:qa[3][1]": {
-      "h": "82352d743c50",
-      "t": "**세 가지 모두 가능합니다.** EffectCraft에서는 배경 레이어를 숨기고 ProRes 4444로 내보내세요. Mac 명령줄에서는 작동했지만, Get으로 설치하는 버전에서는 아직 테스트하지 않았습니다.\n\nHyperFrames에서는 배경을 비워 둔 채 동영상 편집기용 MOV 또는 웹페이지용 WebM으로 내보내세요.\n\n투명도가 필요하면 기본 H.264 MP4 대신 이 형식을 사용하세요."
+      "h": "0134a80d8473",
+      "t": "**세 가지 모두 가능합니다.** EffectCraft에서는 배경 레이어를 숨기고 ProRes 4444로 내보내세요. Mac 명령줄에서는 작동했지만 Get이 설치하는 에디션에서는 시험하지 않았습니다.\n\nHyperFrames에서는 배경을 비워 두고 비디오 편집기용으로 MOV를, 웹 페이지용으로 WebM을 내보내세요.\n\n투명도가 필요하면 표준 H.264 MP4 대신 그런 형식을 사용하세요."
     },
     "cmp:after-effects:qa[3][2]": {
       "h": "33d427a3b2a4",
@@ -561,20 +561,12 @@
       "t": ".aep 외에 고객에게 무엇을 요청해야 하나요?"
     },
     "cmp:after-effects:qa[5][1]": {
-      "h": "6d33ca8f18b5",
-      "t": "**영상 파일, 글꼴, 참고용 영상입니다.** After Effects에서 File > Dependencies > Collect Files를 사용해 프로젝트와 영상 파일을 모으세요. 누락된 글꼴이나 위치가 바뀐 레이어를 확인할 수 있도록 글꼴 이름과 참고용 영상도 따로 요청하세요."
+      "h": "ff1dee7b1ab5",
+      "t": "**영상, 폰트, 참고 영화입니다.** After Effects에서 프로젝트와 영상을 위해 File > Dependencies > Collect Files를 사용하고, 누락된 글자나 이동한 레이어를 찾기 위해 폰트 이름과 참고 영화는 따로 요청하세요."
     },
     "cmp:after-effects:qa[5][2]": {
       "h": "71ff76f06b0d",
       "t": "파일 수집에 관한 Adobe 가이드"
-    },
-    "gr:alternatives/after-effects:Adobe After Effects:Development.s": {
-      "h": "18116431e81a",
-      "t": "다섯 달에 After Effects 업데이트를 확인했습니다. 2026년 1월, 4월, 6월, 9월, 11월. 나머지 일곱 달의 릴리스 날짜는 찾지 못했습니다."
-    },
-    "gr:alternatives/after-effects:Adobe After Effects:Development.st": {
-      "h": "5f1009f86533",
-      "t": "공개 기록 없음"
     },
     "gr:alternatives/after-effects:HyperFrames:Compatibility.s": {
       "h": "812d8622d20c",

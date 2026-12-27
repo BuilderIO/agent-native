@@ -13,8 +13,8 @@
       "t": "一款用于人声录制的免费 Adobe Audition 替代品"
     },
     "rev:audacity:reason": {
-      "h": "640a19c01bab",
-      "t": "Audacity 可免费录音、清理持续噪声并导出 MP3。将 Audacity 3 项目备份后，再用版本 4 打开。"
+      "h": "08e58e9932a6",
+      "t": "Audacity 可以免费录音、清理持续噪音并导出 MP3。用版本 4 打开 Audacity 3 项目会将其转换为版本 3 无法读取的格式。"
     },
     "rev:audacity:headline": {
       "h": "f39783fc2043",
@@ -41,8 +41,8 @@
       "t": "**Audacity 能覆盖大多数配音工作所需的清理和剪辑。** 对于大批量或复杂的混音，Audition 仍然是更好的选择。它可以对一个文件夹中的文件运行同一套效果，而 Audacity 4 还没有宏功能。"
     },
     "rev:audacity:takeaway": {
-      "h": "b353ab98aaf4",
-      "t": "**如果你录制真人说话并想停止为 Audition 付费，就选 Audacity。** 取消订阅前，请在其中完整清理剪辑一期真实节目。\n\n**如果你按文件夹处理文件、在完整调音台中用多轨道构建长节目，或者与使用 Audition 的其他人交换会话，请继续使用 Audition。**\n\n**已经在 Audacity 3 中用得满意？不必着急。** 4.1 版本即将推出并带回宏功能，尽管你需要自己重建宏。"
+      "h": "838cc056b329",
+      "t": "**如果你录制的是人声，并且不再想为 Audition 付费，可以选择 Audacity。**\n\n**如果你按文件夹批量处理文件**，在完整混音器里用很多轨道拼成长节目，或者需要和用 Audition 的人交换会话，请继续使用 Audition。\n\n**已经在 Audacity 3 里用得顺手？不用着急。** 版本 4.1 即将推出，并会带回宏功能，不过你自己的宏需要重新搭建。"
     },
     "rev:audacity:desc": {
       "h": "b4d2ab3e24c3",
@@ -73,8 +73,8 @@
       "t": "**它没有混音器窗口。**每条音轨都有自己的音量和效果。采访节目用这些功能足够了，但如果节目有二十条音轨，Audition 会更合适。"
     },
     "rev:audacity:v.bad[2]": {
-      "h": "f04caf53c482",
-      "t": "**仍有用户反馈应用崩溃和工作成果丢失。** Audacity 会在录音时保存，但崩溃后目前还不能自行恢复工程。无法重录的内容，请导出为 WAV 文件备份。"
+      "h": "d741e5c33f6d",
+      "t": "**仍然有人报告崩溃和工作丢失。** Audacity 会在录音时保存，但版本 4.0 还没有自动崩溃恢复功能。"
     },
     "rev:audacity:win.alt": {
       "h": "8b090cb3aba5",
@@ -85,8 +85,8 @@
       "t": "Audacity 4 中的一期解说节目，旁白、主题、衬底和结尾音乐各有不同颜色的轨道"
     },
     "rev:audacity:perf": {
-      "h": "c162f16bf8b6",
-      "t": "**长录音准备导出时，Audition 和 Audacity 让你的等待更少。**半小时录音的限幅和保存在这两个应用中都只需几秒，而 SoundCraft 接近一分钟，重新导出时你每次都会感受到这段停顿。\n\n打开长录音和混音几条短轨道在三款应用中都足够快，不会成为决定因素。其他编辑任务和效果未经计时。"
+      "h": "cdf73527ec31",
+      "t": "**长录音准备导出时，Audition 和 Audacity 的等待时间更短。** 对一段半小时的录音做限幅并保存，两个应用都只需几秒，而 SoundCraft 接近一分钟，每次重新导出你都会感觉到这段等待。\n\n打开长录音和混 12 条短轨道在三个应用里都足够快，不会成为决定因素。其他编辑操作和效果没有计时。"
     },
     "rev:audacity:method[0][0]": {
       "h": "e5e4098b2a26",
@@ -137,8 +137,8 @@
       "t": "导入内容"
     },
     "rev:audacity:compat.table.takeaway": {
-      "h": "53dd0efa6501",
-      "t": "请保留原始 Audition 项目，以便日后编辑，因为其中的剪辑和效果在 Audacity 中无法继续编辑。"
+      "h": "84e55644796e",
+      "t": "**Audition 里的剪辑和效果在 Audacity 里无法继续编辑。** 迁移项目需要把每条轨道导出为音频，而编辑过的 WAV 文件在 Audition 里能完整还原。"
     },
     "rev:audacity:compat.table.caption": {
       "h": "49a374fbc8c6",
@@ -253,8 +253,8 @@
       "t": "Audacity 能减轻刺耳的 S 音吗？"
     },
     "rev:audacity:story:sibilance.body": {
-      "h": "7df46f7e0b9b",
-      "t": "**可以，使用“应用和模组”中的 Tame sibilance 模组即可。** 有些人声和麦克风会让每个 S 音都带有嘶声。\n\n这个模组只会在刺耳的高频突然增强时将其压低，同时保留人声的其余部分。\n\n**如图所示，模组启动时效果为最大，因此应用前请调低 Reduction** 并试听。这个模组运行于 Agent-Native 版 Audacity，需要搭载 Apple 芯片的 Mac，而且只能打开其自身文件夹中的文件。\n\nAudition 已内置去齿音器。"
+      "h": "4676454d2783",
+      "t": "**可以，使用 Apps & Mods 里的 Tame sibilance mod。** 有些声音和麦克风会让每个 S 音都带嘶声。\n\n这个 mod 只在高频尖锐峰值出现时才降低它，其余人声保持不变。\n\n**它默认是满强度，如这里所示，所以应用前请先调低 Reduction。** 这个 mod 运行于 Agent-Native 版 Audacity，需要 Apple silicon Mac，且只能打开它自己文件夹里的文件。\n\nAudition 开箱即带 de-esser。"
     },
     "rev:audacity:story:sibilance.img[0].alt": {
       "h": "dcc78f07e86d",
@@ -277,8 +277,8 @@
       "t": "Audacity 能确保我的录音安全吗？"
     },
     "rev:audacity:qa[1][1]": {
-      "h": "ca5275160ba1",
-      "t": "**大体可以，但别只依赖它。**请先更新到 4.0.2，因为这个版本恢复了录音时自动保存的功能。\n\n目前只有 4.1 测试版支持崩溃后自动恢复。仍有人反馈崩溃和工作丢失，因此录完后请立即保存；无法重录的内容请导出为 WAV，并播放检查。"
+      "h": "82b3fdd3791a",
+      "t": "**自动保存回来了，但崩溃恢复还没有。** 版本 4.0.2 恢复了录音时的自动保存。\n\n崩溃后的自动恢复目前只在 4.1 的测试版里，用户仍在版本 4.0 里报告崩溃和工作丢失。"
     },
     "rev:audacity:qa[1][2]": {
       "h": "f0eed38ad345",
@@ -444,14 +444,6 @@
       "h": "c46701fbec13",
       "t": "CC BY 4.0"
     },
-    "gr:reviews/audacity:Adobe Audition:Development.s": {
-      "h": "34df1488d852",
-      "t": "我们无法打开 Adobe 的发行说明，也没有找到其他列出每次 Adobe Audition 更新日期的清单。"
-    },
-    "gr:reviews/audacity:Adobe Audition:Development.st": {
-      "h": "5f1009f86533",
-      "t": "没有公开记录"
-    },
     "rev:audacity:note:cut-clips": {
       "h": "578a71944aa8",
       "t": "两者都可以剪切、修剪录音片段并移动它们。"
@@ -509,8 +501,8 @@
       "t": "Audacity"
     },
     "rev:audacity:story:bleep-word.b[2].t[0]": {
-      "h": "db54e7cf0ff2",
-      "t": "在我们使用的音量（0.8）下，音调比周围语音更高，因此**发布前请选较低的振幅并回听**。撤销可恢复该词。"
+      "h": "354e9734b423",
+      "t": "**振幅为 0.8 时，哔声会比周围的人声更高**，所以降低振幅能让它更接近人声音量。用 Undo 可以恢复那个词。"
     },
     "hl:audacity[0].text": {
       "h": "fabc83c8c527",

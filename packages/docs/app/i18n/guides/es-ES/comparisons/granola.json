@@ -78,16 +78,16 @@
       "t": "De la primera de tres llamadas en directo en Linux. Todos sus próximos pasos son correctos."
     },
     "alt:granola:app:yogurt.slides[1].alt": {
-      "h": "a84d7c760ce6",
-      "t": "La transcripción de Yogurt de la llamada inventada, con las líneas de un orador a la derecha y las del otro a la izquierda bajo Them"
+      "h": "f0f3a25f1ea7",
+      "t": "Primer plano del resumen de Yogurt. Próximos pasos: John prueba el formulario de reserva antes del viernes, 15 de enero, Sam envía las licencias de las fotos antes del martes, 12 de enero y Priya escribe el correo de lanzamiento antes del jueves, 14 de enero"
     },
     "alt:granola:app:yogurt.slides[1].caption": {
-      "h": "fa51e181af47",
-      "t": "Tus propias líneas están a la derecha. La otra persona es Them."
+      "h": "a94b817e4ef8",
+      "t": "Yogurt asignó un responsable y una fecha a cada tarea después de nuestra primera llamada en Linux. Sus dos siguientes resúmenes tenían errores."
     },
     "alt:granola:app:yogurt.slides[2].alt": {
-      "h": "4494dbf9daac",
-      "t": "Una reunión de Yogurt durante la grabación, con la nota escrita “ask Priya about the old logo” bajo My notes"
+      "h": "a84d7c760ce6",
+      "t": "La transcripción de Yogurt de la llamada inventada, con las líneas de un orador a la derecha y las del otro a la izquierda bajo Them"
     },
     "alt:granola:app:yogurt.rev.intro": {
       "h": "626de31c07af",
@@ -676,6 +676,14 @@
     "gr:alternatives/granola:Yogurt:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "Demasiados pocos informes"
+    },
+    "alt:granola:app:yogurt.slides[2].caption": {
+      "h": "fa51e181af47",
+      "t": "Tus propias líneas están a la derecha. La otra persona es Them."
+    },
+    "alt:granola:app:yogurt.slides[3].alt": {
+      "h": "4494dbf9daac",
+      "t": "Una reunión de Yogurt durante la grabación, con la nota escrita “ask Priya about the old logo” bajo My notes"
     }
   }
 }

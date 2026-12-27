@@ -45,8 +45,8 @@
       "t": "**여러 아트보드, 그라디언트 메시, 이미지 트레이싱을 사용해 한 파일에서 로고 세트를 완성할 수 있습니다.** VectorCraft에는 고객 검토용 링크가 없으며, 글로 설명한 내용을 바탕으로 그림을 그릴 수 없습니다."
     },
     "rev:vectorcraft:takeaway": {
-      "h": "7dc56ad27839",
-      "t": "**PDF 또는 SVG로 납품할 수 있다면 직접 로고, 아이콘, 포스터를 만들 때 VectorCraft를 선택하세요.** 도구와 단축키가 Illustrator와 비슷하고, 큰 지도 파일을 열 때는 Illustrator만큼 빠르면서 SVG 저장은 더 빨랐습니다.\n\n**편집 가능한 .ai 파일, 가변 글꼴 조절 기능 또는 매일 태블릿으로 작업해야 한다면 Illustrator를 계속 사용하세요.** VectorCraft는 아직 알파 버전이므로 백업을 보관하고, 납품 전에 내보낸 PDF나 SVG를 모두 확인하세요.\n\n다중 페이지를 지원하는 안정적인 무료 SVG 편집기를 찾는다면 Inkscape도 선택할 수 있습니다."
+      "h": "8ab22fa40e68",
+      "t": "**PDF나 SVG로 납품할 수 있다면 자신만의 로고, 아이콘, 포스터에는 VectorCraft를 선택하세요.** 도구와 단축키는 Illustrator에 가깝게 느껴지며, 큰 지도를 여는 속도는 Illustrator와 같았고 SVG 저장은 더 빨랐습니다.\n\n**편집 가능한 .ai 파일, variable font 제어 기능, 매일 태블릿으로 작업하는 경우에는 Illustrator를 유지하세요.** VectorCraft는 여전히 alpha이며 충돌, 고르지 못한 PDF 획, SVG 폰트 버그가 보고돼 있습니다.\n\n멀티페이지 지원을 갖춘 완성도 높은 무료 SVG 편집기가 필요하면 Inkscape도 다른 선택지입니다."
     },
     "rev:vectorcraft:feedback": {
       "h": "95a54daa3f74",
@@ -61,8 +61,8 @@
       "t": "여기서 로고나 포스터를 만든 뒤 고객이 Illustrator에서 열면 **그림의 어느 부분까지 편집할 수 있을까요**? 유료 작업에 쓸 만큼 알파 버전이 안정적일까요?"
     },
     "rev:vectorcraft:v.good[0]": {
-      "h": "f6049793ac99",
-      "t": "**먼저 .ai 파일을 복사해 열어 보세요.** VectorCraft는 여러 Illustrator 파일을 연다고 하지만, 저희는 테스트하지 않았습니다."
+      "h": "09d09dacb4b1",
+      "t": "**네이티브 .ai 가져오기가 내장돼 있습니다.** VectorCraft는 많은 Illustrator 파일을 연다고 말하지만, 저희는 아직 테스트하지 않았습니다."
     },
     "rev:vectorcraft:v.good[1]": {
       "h": "e15b7c78f04a",
@@ -73,12 +73,12 @@
       "t": "**복잡한 그림을 화면에서 잠시 치워 둘 수 있습니다.** 레이어를 끄면 장면 전체가 숨겨지고, 그룹을 끄면 개별 개체 하나가 숨겨집니다."
     },
     "rev:vectorcraft:v.bad[0]": {
-      "h": "372a65c455bf",
-      "t": "**원본 Illustrator 파일을 보관하세요.** 제작진은 브러시와 효과가 가져오기 과정에서 단순한 도형으로 바뀔 수 있고, 저장한 .ai 파일에서 레이어와 효과가 사라질 수 있다고 경고합니다."
+      "h": "3a40fbe5219f",
+      "t": "**브러시, 레이어, 효과는 평탄해지거나 사라질 수 있습니다.** 제작진은 가져오기 과정에서 브러시와 효과가 일반 도형으로 바뀔 수 있고, .ai로 다시 저장하면 레이어와 효과가 사라질 수 있다고 경고합니다."
     },
     "rev:vectorcraft:v.bad[1]": {
-      "h": "12e23b8a62e5",
-      "t": "**작업을 백업하고 태블릿을 먼저 테스트하세요.** 사용자들은 앱이 충돌하거나 클릭을 놓치고, 펜 압력이 반영되지 않는 획이 생긴다고 보고합니다."
+      "h": "87814d0cc911",
+      "t": "**충돌과 태블릿 버그가 보고돼 있습니다.** 사용자는 충돌, 클릭 누락, 펜 압력을 무시하는 획을 보고하고 있습니다."
     },
     "rev:vectorcraft:win.alt": {
       "h": "67b4a64c74ed",
@@ -101,8 +101,8 @@
       "t": "VectorCraft 기여자"
     },
     "rev:vectorcraft:perf": {
-      "h": "d16caa7e82ba",
-      "t": "**Illustrator와 VectorCraft는 상세한 지도를 대략 같은 속도로 열었고**, SVG-Edit이 약 1초 뒤처졌습니다. 간단한 로고에서는 격차를 거의 느끼지 못할 것입니다.\n\n**SVG로 저장은 셋 다 빠르게 느껴졌고**, VectorCraft가 조금 앞섰습니다."
+      "h": "79c1b093e979",
+      "t": "**Illustrator와 VectorCraft는 상세한 지도를 거의 같은 속도로 열었고**, SVG-Edit는 약 1초 늦었습니다. 단순한 로고에서는 차이를 덜 느낄 수 있습니다.\n\n**SVG로 저장은 세 앱 모두 빠르게 느껴졌으며**, VectorCraft가 약간 앞섰습니다."
     },
     "rev:vectorcraft:method[0][0]": {
       "h": "4b9fcecc5b6f",
@@ -125,8 +125,8 @@
       "t": "Illustrator 파일을 VectorCraft에서 열 수 있나요?"
     },
     "rev:vectorcraft:compat.body": {
-      "h": "6573bb407bdf",
-      "t": "**누군가에게 전달하기 전에 저장한 파일을 Illustrator에서 확인하세요.**"
+      "h": "27e0beba83f9",
+      "t": "**.ai로 다시 저장하면 레이어와 live effects가 달라질 수 있으며**, 내보낸 SVG 20개 중 8개가 Illustrator에서 돌아오지 못했습니다(1개는 판별이 어려웠습니다)."
     },
     "rev:vectorcraft:compat.evidence": {
       "h": "5475403f046b",
@@ -137,8 +137,8 @@
       "t": "가져오는 파일"
     },
     "rev:vectorcraft:compat.table.takeaway": {
-      "h": "333df97e63a6",
-      "t": "나중에 브러시나 효과를 조정해야 한다면 원본을 보관하세요."
+      "h": "3c0a4ef2a5d8",
+      "t": "**브러시와 효과는 일반 도형으로 평탄해질 수 있으며**, 내보낸 SVG 20개 중 온전히 돌아간 것은 11개뿐이었습니다."
     },
     "rev:vectorcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -169,8 +169,8 @@
       "t": "20개 중 11개 통과"
     },
     "rev:vectorcraft:compat.table.row[2].c[1]": {
-      "h": "c323d4dc3797",
-      "t": "가장 흔한 문제 두 가지인 지도에서 **텍스트 뒤의 분홍색 상자**와 단색 영역을 가로지르는 가는 선이 있는지 확인하세요."
+      "h": "978d0d672b61",
+      "t": "**텍스트 뒤의 분홍색 상자**와 지도에서 단색 영역을 가로지르는 가는 선이 실패한 여덟 개 그림에서 가장 흔한 두 가지 문제였습니다."
     },
     "rev:vectorcraft:story:logo.heading": {
       "h": "284ecc5414fa",
@@ -193,12 +193,12 @@
       "t": "사용 중인 펜 태블릿이 작동하나요?"
     },
     "rev:vectorcraft:story:pen-tablet.b[0].t[0]": {
-      "h": "d470c1e07b02",
-      "t": "**레터링이나 일러스트 작업을 옮기기 전에 태블릿을 테스트하세요.** VectorCraft 버그 트래커에는 클릭이 누락되거나 압력에 반응하지 않는 선이 생긴다는 보고가 있습니다. 한 Linux 사용자는 업데이트 후 문제가 해결됐다고 합니다."
+      "h": "69ec2f3b77bc",
+      "t": "**드로잉 태블릿에는 열린 버그 보고가 있습니다.** VectorCraft 버그 트래커의 사람들은 클릭 누락과 압력을 무시하는 선을 보고하지만, Linux 사용자 한 명은 업데이트로 해결됐다고 말합니다."
     },
     "rev:vectorcraft:story:pen-tablet.b[1].t[0]": {
-      "h": "f1192d094d41",
-      "t": "태블릿은 직접 테스트하지 않았습니다. 사용자들은 Mac에서 레이어 순서 변경 단축키를 다시 지정해야 하고, 외피 변형 후 조절점이 멈추는 경우도 있다고 보고합니다. 먼저 작은 그림에서 자주 쓰는 단축키를 테스트하세요."
+      "h": "61b67bb4bca0",
+      "t": "저희는 태블릿을 직접 테스트하지 않았습니다. 사용자는 Mac에서 레이어 스택 단축키를 다시 매핑하는 문제와 envelope distortion 후 제어점이 멈추는 문제도 보고하고 있습니다."
     },
     "rev:vectorcraft:story:trace-a-photo.heading": {
       "h": "3012de4c1e01",
@@ -229,8 +229,8 @@
       "t": "VectorCraft에서 .ai 파일을 열 수 있나요?"
     },
     "rev:vectorcraft:qa[1][1]": {
-      "h": "c18bd8eecb07",
-      "t": "**다양한 .ai 파일을 열 수 있지만 원본은 보관하세요.** 일부 브러시와 효과는 단순한 도형으로 바뀝니다."
+      "h": "18ff91e99fdf",
+      "t": "**제작진에 따르면 많은 .ai 파일을 엽니다.** 다만 일부 브러시와 효과는 일반 도형으로 바뀝니다."
     },
     "rev:vectorcraft:qa[1][2]": {
       "h": "8e7a3e1e28ab",
@@ -241,8 +241,8 @@
       "t": "Illustrator를 사용하는 사람에게 VectorCraft 파일을 보낼 수 있나요?"
     },
     "rev:vectorcraft:qa[2][1]": {
-      "h": "c225350aa71a",
-      "t": "**PDF를 보내서 화면으로 보거나 인쇄할 수 있고**, SVG를 Illustrator에서 확인한 뒤 편집을 요청할 수도 있습니다. VectorCraft는 .ai 파일도 저장하지만 레이어와 효과가 사라질 수 있습니다."
+      "h": "b2b3787d1aa5",
+      "t": "**PDF는 보거나 인쇄하는 용도로 동작합니다.** 내보낸 SVG 20개 중 11개가 Illustrator에서 온전히 돌아왔습니다. VectorCraft는 .ai 파일도 저장하지만, 레이어와 효과가 사라질 수 있습니다."
     },
     "rev:vectorcraft:qa[2][2]": {
       "h": "d5c8e608b514",
@@ -253,8 +253,8 @@
       "t": "VectorCraft는 유료 작업에 쓸 수 있나요?"
     },
     "rev:vectorcraft:qa[3][1]": {
-      "h": "e752b62efc43",
-      "t": "**SVG, PNG 또는 PDF로 납품할 수 있는 간단한 작업부터 시작하세요.** VectorCraft는 아직 alpha 단계이므로 백업을 만들고 최종 파일을 확인하세요."
+      "h": "e2a50d9df213",
+      "t": "**단순한 SVG, PNG, PDF 작업에는 맞습니다.** 다만 여전히 alpha이며 충돌과 고르지 못한 PDF 획이 보고돼 있습니다."
     },
     "rev:vectorcraft:qa[3][2]": {
       "h": "14eb0adda435",
@@ -377,8 +377,8 @@
       "t": "VectorCraft 0.25.3에서 추적한 나비를 보여 주며, 위쪽 날개에 갈색 조각이 있습니다"
     },
     "rev:vectorcraft:v.bad[2]": {
-      "h": "60c6c45a7dea",
-      "t": "**텍스트와 내보내기 기능에서 알파 버전의 미흡한 점을 확인하세요.** 사용자들은 가변 글꼴 슬라이더가 없고, Illustrator에서 붙여넣은 텍스트가 줄별로 나뉘며, PDF에서 선 굵기가 고르지 않고, SVG에서 글꼴이 없으면 텍스트 뒤에 분홍색 상자가 생긴다고 보고합니다."
+      "h": "b6d828fb678d",
+      "t": "**텍스트와 내보내기 결과에는 여전히 alpha 버그가 보입니다.** 사용자는 variable font 슬라이더 누락, 붙여넣은 Illustrator 텍스트가 줄로 나뉘는 현상, PDF의 고르지 못한 획, SVG에서 누락된 폰트 뒤의 분홍색 상자를 보고하고 있습니다."
     },
     "rev:vectorcraft:story:logo.b[3].t[0]": {
       "h": "89c5d3a22e64",
@@ -389,8 +389,8 @@
       "t": "타이포그래피, 인쇄용 파일, 자동화는 어떻게 처리하나요?"
     },
     "rev:vectorcraft:story:print-and-type.b[0].t[0]": {
-      "h": "a83ec4f5efc1",
-      "t": "**VectorCraft는 인쇄에 필요한 기본 기능을 제공하지만, 작업을 맡기기 전에 글꼴과 PDF를 테스트하세요.** PDF/X 내보내기, 재사용 가능한 텍스트 스타일, 별색 미리보기 기능을 지원합니다. 별색 미리보기에서는 인쇄하지 않고 시안 잉크만 따로 확인했습니다."
+      "h": "1e75e3e6c465",
+      "t": "**VectorCraft는 인쇄에 필수적인 기능을 안내하지만, type과 PDF 버그는 남아 있습니다.** PDF/X 내보내기, 재사용 가능한 text styles, Separations Preview를 지원하며, 그곳에서 인쇄 없이 cyan 잉크만 따로 확인했습니다."
     },
     "rev:vectorcraft:story:print-and-type.b[1].t[0]": {
       "h": "a7c02290009b",

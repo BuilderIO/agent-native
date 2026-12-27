@@ -85,8 +85,8 @@
       "t": "**Painter를 알면 아이디어가 넘어와요.** 레이어와 마스크로 작업하고 생성기는 모델 가장자리를 따라 닳음을 더할 수 있어요."
     },
     "alt:substance-3d-painter:app:texturecraft.bad": {
-      "h": "d2d7dcdd66b3",
-      "t": "**초기 버전이에요.** 제작자는 알파라고 부르고 프로젝트 형식이 바뀔 수 있다고 해요. 완성 텍스처 별도 사본을 보관하세요."
+      "h": "c5d0bdc3f79a",
+      "t": "**초기 버전입니다.** 제작사는 알파라고 부르고 프로젝트 형식이 바뀔 수 있다고 하므로, 저장한 프로젝트가 계속 읽을 수 있다는 보장은 없습니다."
     },
     "alt:substance-3d-painter:app:texturecraft.slides[0].alt": {
       "h": "41cca8e36994",
@@ -117,8 +117,8 @@
       "t": "**OBJ 파일이 직접 열리지 않으면 File > New Project를 시도하세요.** 모델을 직접 여는 것이 실패했을 때 이 방법이 통했습니다."
     },
     "alt:substance-3d-painter:app:texturecraft.rev.bad[1]": {
-      "h": "a9855e976d14",
-      "t": "**대용량 파일을 저장할 공간을 확보하세요.** 한 사용자는 큰 텍스처 타일 네 개와 레이어 몇 개가 있는 TextureCraft 프로젝트가 1 GB를 넘었다고 전했습니다."
+      "h": "3f9400890478",
+      "t": "**프로젝트 파일이 1 GB를 넘을 수 있습니다.** 한 사용자는 큰 텍스처 타일 네 개와 레이어 몇 개를 가진 TextureCraft 프로젝트가 1 GB를 넘었다고 보고했습니다."
     },
     "alt:substance-3d-painter:app:texturecraft.rev.q[0].text": {
       "h": "f413b47801d5",
@@ -317,8 +317,8 @@
       "t": "Painter 프로젝트 작업을 계속할 수 있나요?"
     },
     "alt:substance-3d-painter:compat.body": {
-      "h": "1c92a9ebdb54",
-      "t": "**TextureCraft로 진행하며 텍스처를 계속 내보내고** 형식이 여전히 바뀔 수 있어 완성 작업 별도 사본을 보관하세요. SPP와 Painter 사본을 보관하세요."
+      "h": "db862d159d3f",
+      "t": "**TextureCraft 자체 프로젝트 형식은 아직 최종이 아닙니다.** 제작사는 알파라고 부르고, 이 대안 중 어느 것도 SPP 프로젝트를 열지 못합니다."
     },
     "alt:substance-3d-painter:compat.evidence": {
       "h": "4ff818425c5c",
@@ -441,8 +441,8 @@
       "t": "**TextureCraft는 칠하기 사람 일상 도구 대부분을 꼽아요.** ArmorPaint는 마스크부터 베이킹, 게임 내보내기까지 기본을 갖추고 있어요. Material Maker는 반복 패턴을 만들고 같은 앱에서 칠하게 해요."
     },
     "cmp:substance-3d-painter:takeaway": {
-      "h": "692fc5480a5d",
-      "t": "**팀과 프로젝트를 공유하거나 마무리해야 할 기존 프로젝트가 있다면 Substance 3D Painter를 계속 사용하세요.** 이 대안 앱들은 모두 저희 SPP 프로젝트를 열지 못했습니다.\n\n**익숙한 레이어와 마스크를 새 소품에 적용하고 싶다면 TextureCraft를 사용해 보세요.** 초기 버전을 감수할 수 있어야 합니다. 파일 형식이 바뀔 수도 있으니 작업 사본을 보관하세요.\n\n**앱을 한 번만 구매하고 싶다면 ArmorPaint를 살펴보세요.** 1.0 이후 버전이 출시됐습니다. 재질을 만드는 작업이 즐겁고 가끔만 칠한다면 **Material Maker를 선택하세요.**"
+      "h": "d368c6e7f45c",
+      "t": "**팀과 프로젝트를 공유하거나 끝낼 오래된 프로젝트가 있다면 Substance 3D Painter를 계속 사용하세요.** 이 대안 중 어느 것도 저희 SPP 프로젝트를 열지 못했습니다.\n\n**초기 버전을 감수할 수 있다면 새 소품에서 익숙한 레이어와 마스크용으로 TextureCraft를 시도해 보세요.** 프로젝트 형식은 여전히 알파이고 바뀔 수 있습니다.\n\n**1.0을 넘은 앱에 한 번만 내고 싶다면 ArmorPaint를 보거나**, 재료 만들기를 즐기고 가끔만 그리는 경우 **Material Maker를 선택하세요.**"
     },
     "cmp:substance-3d-painter:method": {
       "h": "a5c11e40902c",
@@ -533,8 +533,8 @@
       "t": "TextureCraft가 펜 압력을 지원하나요?"
     },
     "cmp:substance-3d-painter:qa[0][1]": {
-      "h": "bb3bf5da295e",
-      "t": "**TextureCraft 릴리스 노트와 가이드에 따르면 Mac과 Linux 데스크톱 앱에서 지원되며 데스크톱 브라우저에서는 지원되지 않습니다.** 펜은 시험하지 않았으니 압력이 중요하다면 먼저 직접 확인하세요."
+      "h": "d62009d8fb8c",
+      "t": "**Mac 및 Linux 데스크톱 앱에서는 되고, 데스크톱 브라우저에서는 안 됩니다.** TextureCraft 릴리스 노트와 가이드에 따르면 그렇습니다. 펜 태블릿은 시험하지 않았습니다."
     },
     "cmp:substance-3d-painter:qa[0][2]": {
       "h": "24da7b2577c3",
@@ -569,8 +569,8 @@
       "t": "TextureCraft 없는 사람에게 칠한 모델을 어떻게 보내나요?"
     },
     "cmp:substance-3d-painter:qa[3][1]": {
-      "h": "b21a2e16e646",
-      "t": "**모델과 텍스처가 함께 들어가는 GLB 파일로 내보낸 다음**, 상대방이 사용할 뷰어에서 확인하세요."
+      "h": "7b778a201f10",
+      "t": "**GLB 파일을 내보내세요.** 모델과 텍스처를 함께 묶어 줍니다."
     },
     "cmp:substance-3d-painter:qa[3][2]": {
       "h": "51e4acb14b28",
@@ -593,8 +593,8 @@
       "t": "제 게임에서 올바르게 보일까요?"
     },
     "cmp:substance-3d-painter:qa[5][1]": {
-      "h": "9c6768149b9c",
-      "t": "**페인트 문제라고 단정하기 전에 텍스처 설정을 확인하세요.** 엔진마다 광택과 금속 값을 서로 다른 색상 채널에 담습니다. 설정 하나만 잘못돼도 소품 전체가 크롬처럼 보일 수 있습니다.\n\nTextureCraft와 Material Maker는 Unreal, Unity, Godot용 내보내기를 지원한다고 안내하고, ArmorPaint는 Unreal과 Unity용 내보내기를 지원합니다. 나머지에 텍스처 작업을 하기 전에 엔진에서 결과를 확인하세요."
+      "h": "61c737b90ccf",
+      "t": "**내보내기 프리셋은 각 엔진의 채널 패킹과 일치합니다.** 엔진은 광택과 금속을 서로 다른 색상 채널에 패킹하므로, 잘못된 프리셋은 소품을 크롬으로 바꿀 수 있습니다.\n\nTextureCraft와 Material Maker는 Unreal, Unity, Godot용 내보내기를 나열하고, ArmorPaint는 Unreal과 Unity용을 나열하지만, 게임 엔진 안에서는 시험하지 않았습니다."
     },
     "cmp:substance-3d-painter:qa[5][2]": {
       "h": "65ef2dabf683",

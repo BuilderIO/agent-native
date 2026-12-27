@@ -84,7 +84,7 @@ export const tableplusAlternatives: AlternativesGuide = {
       questions: [
         {
           q: "How does TablePlus’s one-time license hold up?",
-          a: "**You keep the app, not newer updates.** A one-time desktop license lets you keep the last version covered by your year of updates, though one TablePlus user thinks the app updated itself past what their license covered. Check the renewal terms separately if you’re on a yearly team plan.",
+          a: "**You keep the app, not newer updates.** A one-time desktop license lets you keep the last version covered by your year of updates, though one TablePlus user thinks the app updated itself past what their license covered.",
           sources: [
             [
               "TablePlus on licenses",

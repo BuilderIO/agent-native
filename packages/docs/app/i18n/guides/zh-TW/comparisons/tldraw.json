@@ -29,8 +29,8 @@
       "t": "**有離線選項。**tldraw 表示它的免費桌面應用程式不需帳戶，就能使用電腦上的檔案。"
     },
     "alt:tldraw:orig.rev.bad[0]": {
-      "h": "7542278f803d",
-      "t": "**請在註冊前先存好你的圖。**一位使用者回報，加入 tldraw 雲端服務時，瀏覽器儲存空間裡的檔案遺失了。"
+      "h": "3b79214ff58e",
+      "t": "**儲存在瀏覽器中的圖稿在註冊時可能消失。** 一名使用者回報加入 tldraw 雲端服務時遺失了瀏覽器儲存中的檔案。"
     },
     "alt:tldraw:orig.rev.bad[1]": {
       "h": "e1fdcdef8923",
@@ -221,8 +221,8 @@
       "t": "我能繼續編輯從 Excalidraw 寄出的 PNG 嗎？"
     },
     "alt:tldraw:app:excalidraw.rev.qa[1].a": {
-      "h": "b5ce5e600892",
-      "t": "PNG 選單提供「包含圖畫資料」。我們沒有檢查 PNG 是否能重新開啟編輯。請保留你的圖畫檔案。"
+      "h": "655fda9cebb8",
+      "t": "PNG 選單提供 “Include drawing data”。我們未檢查匯出的 PNG 是否可重新開啟編輯。"
     },
     "alt:tldraw:app:excalidraw.rev.qa[1].sources[0]": {
       "h": "9303c16b6f7a",
@@ -357,8 +357,8 @@
       "t": "無法開啟 tldraw 檔案"
     },
     "alt:tldraw:compat.table.row[1].c[1]": {
-      "h": "fa896e54f4c8",
-      "t": "AFFiNE 的「匯入」選單**沒有列出 tldraw**，匯入 .tldr 檔案也不會建立任何文件。"
+      "h": "a90d9dc71baf",
+      "t": "AFFiNE 的 Import 選單**未列出 tldraw**，而且將 .tldr 檔案餵給其 Markdown 匯入器沒有建立任何文件。"
     },
     "orig:tldraw:plans": {
       "h": "50dac0b4cb0e",

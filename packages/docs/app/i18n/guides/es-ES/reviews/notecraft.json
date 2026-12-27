@@ -33,8 +33,8 @@
       "t": "En un Mac, las secciones de colores separan las páginas. Los resultados de búsqueda permanecen junto a la página abierta para que pueda seguir un tema entre varios blocs de notas."
     },
     "rev:notecraft:snag": {
-      "h": "a6e530515303",
-      "t": "Guarda una copia fuera de Agent-Native. Exportar un cuaderno falló, el menú File se congeló, y eliminar una página o sección generó un error de papelera de reciclaje. El menú File funciona en la versión web más reciente."
+      "h": "c44f20e4c732",
+      "t": "En Agent-Native, exportar un cuaderno falló, el menú File se congeló, y eliminar una página o una sección provocó un error de la papelera de reciclaje. El menú File funcionaba en la versión web más reciente."
     },
     "rev:notecraft:comparison": {
       "h": "5697d03daef4",
@@ -141,8 +141,8 @@
       "t": "Qué se importa"
     },
     "rev:notecraft:compat.table.takeaway": {
-      "h": "527bed10e932",
-      "t": "**La A cubre el texto importado.** Los diez archivos pasaron esa comprobación. Comprueba las imágenes y la escritura a mano por separado antes de guardar los originales."
+      "h": "621f542abfd8",
+      "t": "**La A cubre solo el texto importado.** Los diez archivos superaron esa comprobación; las imágenes y la escritura a mano no forman parte de esa nota."
     },
     "rev:notecraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",

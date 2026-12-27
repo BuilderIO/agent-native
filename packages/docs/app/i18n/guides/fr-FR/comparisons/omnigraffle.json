@@ -165,8 +165,8 @@
       "t": "**Il n’y a ni échelle de dessin ni finition professionnelle.** Vous n’avez pas de règles ni d’unités réelles pour les plans d’étage, et un utilisateur prévient que son aspect esquissé donne une impression peu professionnelle aux diagrammes destinés aux clients."
     },
     "alt:omnigraffle:app:excalidraw.rev.bad[1]": {
-      "h": "1dfc25dec9ca",
-      "t": "**Les dessins OmniGraffle existants ne passent pas.** Excalidraw ne peut pas ouvrir les fichiers OmniGraffle, et un SVG exporté arrive comme une seule image plate et non modifiable."
+      "h": "d55917223d36",
+      "t": "**Les dessins OmniGraffle existants ne sont pas repris.** Excalidraw ne peut pas ouvrir les fichiers OmniGraffle, et un SVG exporté peut arriver sous forme d'une seule image plate non modifiable (le nôtre l'a fait)."
     },
     "alt:omnigraffle:app:excalidraw.rev.bad[2]": {
       "h": "201f01b76c3d",
@@ -305,8 +305,8 @@
       "t": "**Vous ne pouvez pas écarter une ligne d’un glissement.** Les organigrammes peuvent finir avec de longs détours, et vos seuls réglages sont le style DOT ou le changement de mise en page."
     },
     "alt:omnigraffle:app:graphviz.rev.bad[2]": {
-      "h": "42f8c0ba161e",
-      "t": "**Les très grands réseaux peuvent échouer dans le navigateur.** Un utilisateur a signalé qu’un grand schéma ne fonctionnait pas dans l’éditeur Web. Essayez d’abord avec une partie du schéma."
+      "h": "0aeb1cf416fb",
+      "t": "**Les très grands réseaux peuvent échouer dans le navigateur.** Un utilisateur a signalé qu'un grand diagramme échouait dans l'éditeur web."
     },
     "alt:omnigraffle:app:graphviz.rev.q[0].text": {
       "h": "c3f1a2e4d8e7",
@@ -397,8 +397,8 @@
       "t": "Impossible d’ouvrir les fichiers OmniGraffle"
     },
     "alt:omnigraffle:compat.table.row[0].c[1]": {
-      "h": "26dc4727d649",
-      "t": "Le SVG s’ouvre comme une seule image plate"
+      "h": "2055b6e8c2d9",
+      "t": "Le SVG peut s'ouvrir sous forme d'une seule image plate"
     },
     "alt:omnigraffle:compat.table.row[0].c[2]": {
       "h": "3eebd3a6af4f",

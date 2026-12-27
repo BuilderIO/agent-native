@@ -33,8 +33,8 @@
       "t": "Auf einem Mac trennen farbige Abschnitte die Seiten. Suchergebnisse bleiben neben der geöffneten Seite, damit Sie einem Thema über mehrere Notizbücher hinweg folgen können."
     },
     "rev:notecraft:snag": {
-      "h": "a6e530515303",
-      "t": "Behalten Sie ein Backup außerhalb von Agent-Native. Der Export eines Notizbuchs schlug fehl, das Dateimenü fror ein, und das Löschen einer Seite oder Sektion brachte einen Papierkorbfehler. Das Dateimenü funktioniert in der neueren Webversion."
+      "h": "c44f20e4c732",
+      "t": "In Agent-Native schlug der Export eines Notizbuchs fehl, das File-Menü fror ein, und das Löschen einer Seite oder eines Abschnitts brachte eine Papierkorbfehlermeldung. Das File-Menü funktionierte in der neueren Webversion."
     },
     "rev:notecraft:comparison": {
       "h": "5697d03daef4",
@@ -141,8 +141,8 @@
       "t": "Was Sie übernehmen"
     },
     "rev:notecraft:compat.table.takeaway": {
-      "h": "527bed10e932",
-      "t": "**Das A umfasst importierten Text.** Alle zehn Dateien bestanden diese Prüfung. Prüfen Sie Bilder und Handschrift separat, bevor Sie die Originale weglegen."
+      "h": "621f542abfd8",
+      "t": "**Das A gilt nur für importierten Text.** Alle zehn Dateien bestanden diese Prüfung; Bilder und Handschrift sind nicht Teil dieser Note."
     },
     "rev:notecraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",

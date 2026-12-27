@@ -5,8 +5,8 @@
       "t": "輸入「每隔一個星期二打電話給大樓管理員」，Todoist 就會把它設成重複任務。Super Productivity 能幫您**把這通電話安排進忙碌的一天**嗎？還是您想在 Vikunja 和別人共用專案？"
     },
     "alt:todoist:overview": {
-      "h": "02b29441f725",
-      "t": "Super Productivity 會為每天安排計時器和計畫，並將任務留在您自己的裝置上。Vikunja 則支援與其他人共用專案。\n\n兩者都有 Todoist 匯入工具，不過我們沒有實際匯入過帳戶。匯入後請檢查日期、重複設定和標籤。"
+      "h": "97bf149e0019",
+      "t": "Super Productivity 為每天加入計時器和計畫，並把你的任務留在自己裝置上。Vikunja 支援與他人共享專案。\n\n兩者都提供 Todoist 匯入器，但我們尚未搬移真實帳號，而且我們小型 Vikunja CSV 檢查無警示地捨棄了一個重複日期。"
     },
     "alt:todoist:orig.intro": {
       "h": "4f0866e2d21c",
@@ -317,16 +317,16 @@
       "t": "我能帶走我的 Todoist 專案和任務嗎？"
     },
     "alt:todoist:compat.body": {
-      "h": "8eceeada0311",
-      "t": "**先搬移一個專案，並與原始專案比較。** 兩款應用程式都沒有用真實 Todoist 帳號測試。\n\nVikunja 的 CSV 匯入可能無預警同時遺失截止日期與「每週五」這類重複設定。"
+      "h": "726027aa0bb1",
+      "t": "**兩款都未以真實 Todoist 帳號測試。**\n\n在我們的兩列 CSV 檢查中，Vikunja 無警示地捨棄了標示 “every Friday” 的任務的日期和重複設定。"
     },
     "alt:todoist:compat.evidence": {
       "h": "9b0137d3a04b",
       "t": "Vikunja 的匯入與匯出指南"
     },
     "alt:todoist:compat.table.takeaway": {
-      "h": "a04759c91e44",
-      "t": "匯入後，請先**檢查日期、重複設定和標籤，再依照清單安排工作**。"
+      "h": "dc0dde452321",
+      "t": "**兩款匯入器都未以真實 Todoist 帳號測試**，而且 Vikunja 的 CSV 匯入可能無警示地捨棄重複日期。"
     },
     "alt:todoist:compat.table.col[0]": {
       "h": "7bb0ccfb7d7b",

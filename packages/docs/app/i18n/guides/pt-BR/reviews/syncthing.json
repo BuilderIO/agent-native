@@ -349,8 +349,8 @@
       "t": "Funciona no celular?"
     },
     "rev:syncthing:qa[1][1]": {
-      "h": "6d46e850fdad",
-      "t": "**O Syncthing lista apps da comunidade para Android e iPhone.** Eles não foram testados aqui, então experimente sincronizar uma pasta no seu celular antes de trocar."
+      "h": "279cde65ed54",
+      "t": "**O Syncthing lista apps da comunidade para Android e iPhone, não testados aqui.** A sincronização pelo celular não foi testada, então esses apps podem não se comportar como os de desktop."
     },
     "rev:syncthing:qa[1][2]": {
       "h": "73efabd370a7",

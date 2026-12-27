@@ -584,14 +584,6 @@
       "h": "f83d298e6751",
       "t": "등급 미산정"
     },
-    "gr:reviews/filmcraft:Premiere Pro:Development.s": {
-      "h": "dc3402f52085",
-      "t": "Premiere Pro 업데이트가 다섯 달 동안 있었다는 것을 확인했습니다. 2026년 1월, 4월, 6월, 9월, 11월입니다. 나머지 일곱 달의 릴리스 날짜는 찾지 못했습니다."
-    },
-    "gr:reviews/filmcraft:Premiere Pro:Development.st": {
-      "h": "5f1009f86533",
-      "t": "공개 기록 없음"
-    },
     "gr:reviews/filmcraft:Premiere Pro:Performance.s": {
       "h": "83a8b7a185cb",
       "t": "Premiere Pro 27.0.1은 Documents, Desktop, Downloads 폴더 접근 권한을 거부한 후 실행되지 않았습니다. 이전 테스트에서는 작은 단계 두 가지만 측정했고, 등급을 매기려면 공통 작업 세 가지가 필요합니다."

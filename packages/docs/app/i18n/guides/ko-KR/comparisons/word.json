@@ -5,8 +5,8 @@
       "t": "동료가 계약서 12페이지의 조항을 확인해 달라고 합니다. Word의 무료 대체 앱에서 열어도 **두 사람 모두 12페이지가 같은 내용을 가리킬까요**?"
     },
     "alt:word:overview": {
-      "h": "c47e34e68b6f",
-      "t": "**독자가 사용하는 편집기에서 변경 내용, 각주, 페이지 나누기를 확인하세요.** 네 가지 대안 모두 Mac, Windows, Linux에서 무료로 사용할 수 있습니다.\n\nWordCraft에는 익숙한 탭이 있고, LibreOffice Writer에서는 사이드바로 긴 보고서를 관리할 수 있습니다. ONLYOFFICE에서는 팀이 온라인에서 문서 하나를 함께 편집할 수 있습니다. GenOffice에 따르면 어시스턴트는 편집 내용을 변경 내용 추적으로 표시할 수 있습니다."
+      "h": "3c75a63f6897",
+      "t": "**페이지 줄 바꿈, 각주와 변경 추적은 편집기 사이에서 밀릴 수 있습니다.** 네 대안 모두 Mac, Windows와 Linux에서 무료입니다.\n\nWordCraft는 익숙한 탭을 가지고 있고, LibreOffice Writer는 사이드바에서 긴 보고서를 관리하게 합니다.\n\nONLYOFFICE는 팀이 온라인에서 사본 하나를 편집하게 합니다. GenOffice는 어시스턴트가 편집을 변경 추적으로 표시할 수 있다고 말합니다."
     },
     "alt:word:orig.intro": {
       "h": "d58a2825025c",
@@ -81,8 +81,8 @@
       "t": "Microsoft 365 구독을 취소해도 Word 파일을 계속 열 수 있나요?"
     },
     "alt:word:orig.rev.qa[0].a": {
-      "h": "8ef7bbd05d21",
-      "t": "네. Microsoft 계정이 있으면 웹용 Word를 무료로 사용할 수 있고, 여기 소개된 무료 편집기 네 가지 모두 Word 파일을 열 수 있습니다. 구독을 취소하기 전에 문서 사본을 컴퓨터에 보관하세요."
+      "h": "26510942430d",
+      "t": "예. 웹용 Word는 Microsoft 계정으로 무료이며, 여기 무료 편집기 네 가지 모두 Word 파일을 열 수 있습니다."
     },
     "alt:word:orig.rev.qa[0].sources[0]": {
       "h": "217fa167f8dd",
@@ -185,16 +185,16 @@
       "t": "**서지 목록을 만들 수 있습니다.** WordCraft는 APA와 MLA를 포함한 인용 스타일과 Zotero 라이브러리 지원을 나열합니다."
     },
     "alt:word:app:wordcraft.rev.bad[0]": {
-      "h": "ea06453819b3",
-      "t": "**초기 버전입니다.** WordCraft 제작사는 이 앱을 알파 버전이라고 안내합니다. 큰 폭으로 수정하기 전에는 사본을 저장하세요. 특히 마감이 임박했다면 꼭 저장하세요."
+      "h": "5e4b581c8777",
+      "t": "**WordCraft는 여전히 알파 단계입니다**. 제작자가 그렇게 말합니다."
     },
     "alt:word:app:wordcraft.rev.bad[1]": {
-      "h": "bdea33e6a19c",
-      "t": "**인쇄하기 전에 페이지 나누기를 확인하세요.** WordCraft에서 긴 표가 포함된 UN 예산 문서를 PDF로 내보내자 페이지가 아홉 장 늘어났습니다."
+      "h": "56b51786fda9",
+      "t": "**긴 테이블은 페이지 줄 바꿈을 바꿀 수 있습니다.** WordCraft PDF에서는 United Nations 예산에 페이지가 아홉 페이지 늘어났습니다."
     },
     "alt:word:app:wordcraft.rev.bad[2]": {
-      "h": "d8ad5ccda205",
-      "t": "**여러 사람이 함께 작성할 수 없습니다.** 한 번에 한 사람만 편집할 수 있고, 이전 버전으로 돌아갈 버전 기록도 없습니다. 날짜를 붙여 사본을 저장하세요."
+      "h": "b1f5d80b9940",
+      "t": "**함께 쓸 수 없습니다.** 한 번에 한 사람만 편집하고, 돌아갈 버전 기록도 없습니다."
     },
     "alt:word:app:wordcraft.rev.q[0].text": {
       "h": "3c068a6a74db",
@@ -225,8 +225,8 @@
       "t": "글을 쓰다가 WordCraft가 충돌하면 어떻게 되나요?"
     },
     "alt:word:app:wordcraft.rev.qa[0].a": {
-      "h": "2138a13b8a34",
-      "t": "**중요한 초안은 별도로 백업해 두세요.** WordCraft 데스크톱 앱은 암호로 보호된 파일을 제외하고 복구용 사본을 저장합니다. 웹 버전의 복구 기능은 확인하지 않았습니다."
+      "h": "866d0f38671b",
+      "t": "WordCraft는 데스크톱 앱이 **암호로 보호된 파일을 제외하고 복구 사본을 저장한다**고 말합니다. 웹 에디션에서는 복구를 확인하지 않았습니다."
     },
     "alt:word:app:wordcraft.rev.qa[0].sources[0]": {
       "h": "b0b246d2efc7",
@@ -253,8 +253,8 @@
       "t": "레이아웃을 정확히 유지해야 할 때 문서를 어떻게 공유하나요?"
     },
     "alt:word:app:wordcraft.rev.qa[2].a": {
-      "h": "8666e274eba1",
-      "t": "**PDF를 보내고 받는 사람이 사용하는 PDF 뷰어에서 확인하세요.** WordCraft Mac 앱에서는 짧은 문서를 내보낼 수 있었지만, 웹 편집기에서는 .docx만 저장되고 PDF는 만들 수 없었습니다."
+      "h": "f4fa0e8618b6",
+      "t": "**WordCraft Mac 앱은 저희 짧은 문서를 PDF로 내보냈습니다.** 웹 편집기는 .docx를 저장했지만 PDF는 만들지 못했습니다."
     },
     "alt:word:app:wordcraft.rev.qa[2].sources[0]": {
       "h": "b0b246d2efc7",
@@ -301,16 +301,16 @@
       "t": "**로그인하지 않고도 글을 쓸 수 있습니다.** 컴퓨터에 있는 파일을 열고 바로 편집하세요. 클라우드 계정이 필요하지 않습니다."
     },
     "alt:word:app:libreoffice-writer.rev.bad[0]": {
-      "h": "4c81de502ea0",
-      "t": "**각주와 페이지 참조를 확인하세요.** 내보낸 PDF 일부에서 페이지 나누기가 바뀌었고, 한 문서를 Word에서 다시 열었을 때 각주 번호가 1이 아니라 8부터 시작했습니다."
+      "h": "ad001f30aa92",
+      "t": "**각주는 번호가 바뀔 수 있습니다.** 한 문서에서는 Word로 돌아갔을 때 1이 아닌 8에서 시작했고, 일부 내보낸 PDF에서는 페이지 줄 바꿈이 이동했습니다."
     },
     "alt:word:app:libreoffice-writer.rev.bad[1]": {
       "h": "db4a4dffbcc7",
       "t": "**버튼이 작고 종류가 많습니다.** Word의 탭 방식에 익숙하다면 처음에는 원하는 기능을 찾느라 헤맬 수 있습니다."
     },
     "alt:word:app:libreoffice-writer.rev.bad[2]": {
-      "h": "ac29d3194552",
-      "t": "**맞춤법 및 문법 검사 설정을 확인하세요.** Writer는 맞춤법 오류는 찾아냈지만, 문서에서 문법 오류 두 개를 놓쳤습니다. 도움말에서 문법 검사를 위해 LanguageTool을 켜는 방법을 확인할 수 있습니다."
+      "h": "cdb1d8db2421",
+      "t": "Writer는 철자 오류를 잡았지만 저희 문서에서 **문법 실수 두 개를 놓쳤습니다**. 도움말에서는 문법 검사를 위해 LanguageTool을 켜는 방법을 설명합니다."
     },
     "alt:word:app:libreoffice-writer.rev.q[0].text": {
       "h": "1a4af8dce540",
@@ -413,16 +413,16 @@
       "t": "**Word를 써 봤다면 익숙하게 느껴집니다.** 상단에서 Home, Insert, Layout을 찾을 수 있고, Home 탭에는 각 스타일의 예시가 표시됩니다."
     },
     "alt:word:app:onlyoffice.rev.bad[0]": {
-      "h": "4f288a7c55bd",
-      "t": "**캡션과 댓글을 확인하세요.** ONLYOFFICE에서 저장한 일부 문서에서는 그림 캡션의 단어가 붙어 있었고, 숨겨진 댓글 몇 개는 페이지와의 연결이 끊겼습니다."
+      "h": "b03d6cf130e1",
+      "t": "**저장한 파일은 사진 설명의 공백을 잃을 수 있습니다.** 일부 파일에서는 숨은 댓글도 텍스트와의 연결을 잃었습니다."
     },
     "alt:word:app:onlyoffice.rev.bad[1]": {
       "h": "e8311d8bd952",
       "t": "**메일 병합에는 온라인 문서가 필요합니다.** 컴퓨터에 저장된 편지에 이름 목록을 병합할 수 없습니다. Word용으로 작성한 매크로도 다시 작성해야 합니다."
     },
     "alt:word:app:onlyoffice.rev.bad[2]": {
-      "h": "9d813d3c008a",
-      "t": "**한 팀은 며칠치 작업을 잃었습니다.** 파일의 변경 내용을 추적하는 기능의 버그 때문에 다른 프로그램으로 옮겼습니다. 여러 초안을 합치기 전에 백업해 두세요."
+      "h": "6307b3710cc1",
+      "t": "**한 팀은 며칠치 작업을 잃었습니다.** 변경 추적과 파일 버전 문제 뒤 편집기를 바꿨습니다."
     },
     "alt:word:app:onlyoffice.rev.q[0].text": {
       "h": "5951a45a634f",
@@ -517,12 +517,12 @@
       "t": "**오프라인으로 작업할 수 있습니다.** GenOffice에 따르면 어시스턴트를 닫고 계정 없이 컴퓨터의 파일을 편집할 수 있습니다. 온라인 어시스턴트만 텍스트를 밖으로 보냅니다."
     },
     "alt:word:app:genoffice-docs.rev.bad[0]": {
-      "h": "276f28d8c9ba",
-      "t": "**첫 페이지를 확인하세요.** GenOffice에서 만든 PDF 몇 개에서는 유엔 문서의 레터헤드나 별도 첫 페이지가 사라졌습니다."
+      "h": "7648343f5203",
+      "t": "**자동 PDF 내보내기는 첫 페이지 레이아웃을 잃을 수 있습니다.** United Nations 문서 여러 개가 레터헤드나 맞춤 첫 페이지를 잃었습니다."
     },
     "alt:word:app:genoffice-docs.rev.bad[1]": {
-      "h": "b1e19908aa2c",
-      "t": "**공유하기 전에 스크립트 편집을 확인하세요.** 스크립트가 편집을 했을 때 GenOffice Docs는 추적이 켜져 있어도 보통 텍스트로 저장했습니다. 창에서 타이핑하는 것은 확인하지 않았습니다."
+      "h": "fffb0ead4e8d",
+      "t": "**추적에서 스크립트 편집을 놓쳤습니다.** 추적이 켜져 있어도 GenOffice Docs는 이를 일반 텍스트로 저장했고, 창에서의 입력은 확인하지 않았습니다."
     },
     "alt:word:app:genoffice-docs.rev.bad[2]": {
       "h": "a0fcdbd50712",
@@ -577,16 +577,16 @@
       "t": "Word 문서를 가져올 수 있나요?"
     },
     "alt:word:compat.body": {
-      "h": "0ca50e458a61",
-      "t": "**Microsoft 365를 해지하기 전에 컴퓨터에 문서 사본을 보관하세요.** 계정이 있으면 Word 웹 버전을 무료로 사용할 수 있고, 여기 소개한 네 가지 편집기 모두 Word 파일을 열 수 있습니다."
+      "h": "428404b4e21a",
+      "t": "**네 편집기 모두 Microsoft 365 구독 없이 Word 파일을 열 수 있습니다.** 웹용 Word도 계정으로 무료입니다."
     },
     "alt:word:compat.evidence": {
       "h": "67f04a20af3f",
       "t": "Word 파일과 PDF를 확인한 방법"
     },
     "alt:word:compat.table.takeaway": {
-      "h": "87196c518f52",
-      "t": "편집한 사본 하나를 Word에서 열고 의지하기 전에 나누기, 각주, 첫 페이지를 확인하세요."
+      "h": "2fe186243f80",
+      "t": "**편집기를 바꾸면 페이지 줄 바꿈, 각주와 첫 페이지가 바뀔 수 있습니다.**"
     },
     "alt:word:compat.table.caption": {
       "h": "10d2a6e428f5",
@@ -717,8 +717,8 @@
       "t": "Word 파일이 똑같이 보일까요?"
     },
     "orig:word:st:word-file-layout.body": {
-      "h": "48004e70d1fd",
-      "t": "**페이지가 나뉘는 위치를 확인하세요.** Word와 비교한 PDF에서 WordCraft는 원래 위치 근처에 단어를 가장 자주 유지했습니다.\n\nLibreOffice Writer에서는 한 문서의 첫 줄이 이전 페이지로 옮겨졌습니다. GenOffice Docs로 만든 일부 PDF에서는 레터헤드가 사라졌으므로 첫 페이지도 확인하세요.\n\n**편집 내용을 주고받을 때는 원본을 보관하세요.** Writer에서 저장한 문서 하나에서는 각주가 1이 아니라 8부터 시작했습니다.\n\n일부 ONLYOFFICE 파일에서는 숨겨진 댓글의 페이지 연결이 사라졌고 그림 설명의 단어가 서로 붙었습니다."
+      "h": "d9ea626342d1",
+      "t": "**WordCraft는 Word와 비교한 PDF에서 단어를 원래 위치 근처에 가장 자주 유지했습니다**.\n\nLibreOffice Writer는 한 문서에서 첫 줄을 이전 페이지로 옮겼습니다. 일부 GenOffice Docs PDF는 레터헤드를 잃었습니다.\n\nWriter가 저장한 문서에서는 **각주가 1이 아닌 8에서 시작했습니다**.\n\n일부 ONLYOFFICE 파일에서는 숨은 댓글이 페이지와의 연결을 잃었고 사진 설명에서 단어가 붙었습니다."
     },
     "orig:word:st:word-file-layout.img[0].alt": {
       "h": "e36c846bb8da",
@@ -761,12 +761,12 @@
       "t": ", 경쟁 도구도 만드는 저자가 제작"
     },
     "orig:word:st:wordcraft-pictures-and-tables.heading": {
-      "h": "b027754c7b4b",
-      "t": "WordCraft 표에서 무엇을 확인해야 하나요?"
+      "h": "7ba4dd4c507a",
+      "t": "WordCraft는 테이블 레이아웃을 유지할 수 있나요?"
     },
     "orig:word:st:wordcraft-pictures-and-tables.body": {
-      "h": "dc080beae671",
-      "t": "WordCraft에서는 각 페이지에 머리글을 반복하고, 셀을 병합하고, 행을 정렬할 수 있습니다. **보고서를 보내기 전에 열 너비를 확인하세요.** 표 너비가 바뀌거나 표 스타일을 변경하기 어렵다는 사용자 의견이 있었습니다."
+      "h": "3b146272392c",
+      "t": "WordCraft는 각 페이지에 제목을 반복하고, 셀을 병합하고, 행을 정렬할 수 있습니다. 사람들은 **열 너비가 밀리는 것**과 테이블 스타일을 바꾸는 데 어려움을 겪었다고 보고했습니다."
     },
     "orig:word:st:wordcraft-pictures-and-tables.img[0].alt": {
       "h": "d429b1d7cb0b",
@@ -893,8 +893,8 @@
       "t": "WordCraft, LibreOffice Writer, ONLYOFFICE와 GenOffice Docs에서는 뉴스레터처럼 텍스트를 여러 단으로 나눌 수 있습니다. Word for Mac에서는 문서 전체를 두 단으로 설정한 뒤 저장하고 다시 열어도 그대로 유지됐습니다. 테스트 문서의 고정 너비 표는 오른쪽 가장자리 밖으로 삐져나왔습니다."
     },
     "cmp:word:row:equations.note": {
-      "h": "5752555f00b2",
-      "t": "다섯 앱 모두 수식 편집기가 있습니다. GenOffice Docs에서는 Word 수식을 열 수 있지만 기호를 확인해야 합니다. 테스트한 연구 논문에서는 y 위의 가로선 하나가 잘못된 위치에 있었습니다."
+      "h": "7ac54eeb0a5e",
+      "t": "다섯 가지 모두 수식 편집기가 있습니다. GenOffice Docs는 Word 수식을 엽니다.\n\n저희 연구 논문에서는 y 위에 있는 막대가 제자리에 있지 않았습니다."
     },
     "cmp:word:row:ai-writing-help.note": {
       "h": "9d52b89386f9",
@@ -1065,8 +1065,8 @@
       "t": "Microsoft Word의 무료 대안으로 가장 좋은 앱은 무엇인가요?"
     },
     "cmp:word:qa[0][1]": {
-      "h": "beca12a362ae",
-      "t": "**자신이 작성하는 문서에는 LibreOffice Writer부터 사용해 보세요.** 비교한 Word 기능을 나머지 세 앱보다 더 많이 지원합니다.\n\nWordCraft는 Word와 가장 비슷하게 느껴졌고, PDF에서 ONLYOFFICE보다 텍스트 위치를 더 잘 유지했습니다. 아직 알파 버전이므로 원본 파일을 보관하세요.\n\nONLYOFFICE는 더 안정적으로 자리 잡은 앱이며, 별도의 비교에서는 서버 버전이 더 높은 점수를 받았습니다. 페이지 옆에서 AI 도우미를 사용하고 싶다면 GenOffice Docs를 사용해 보세요."
+      "h": "b12560be7279",
+      "t": "**자신의 문서에는 LibreOffice Writer부터 시작하세요.** 저희가 확인한 Word 기능 중 다른 세 앱보다 더 많은 부분을 다룹니다.\n\nWordCraft는 Word에 가장 가깝게 느껴졌고 저희 PDF에서는 ONLYOFFICE보다 텍스트 위치를 더 자주 유지했습니다. 아직 알파 단계입니다.\n\nONLYOFFICE는 더 자리 잡았고, 서버 에디션은 별도 비교에서 더 높은 점수를 받았습니다. 페이지 옆 AI 어시스턴트를 원한다면 GenOffice Docs를 시도하세요."
     },
     "cmp:word:qa[0][2]": {
       "h": "1a409c1334c5",
@@ -1077,8 +1077,8 @@
       "t": "변경 내용 추적이 유지되나요?"
     },
     "cmp:word:qa[1][1]": {
-      "h": "fd4511f5d03a",
-      "t": "**네 앱 모두 검사한 파일에서 기존 변경 추적을 유지했습니다.** WordCraft, LibreOffice Writer, ONLYOFFICE는 새 편집을 추적했습니다.\n\nGenOffice Docs에서는 변경 추적을 켜도 스크립트 편집이 일반 텍스트로 돌아왔습니다. 문서에 직접 입력한 편집은 확인하지 않았습니다.\n\n변경이 Word에서 어떻게 보이는지는 확인하지 않았습니다. 의존하기 전에 편집한 사본 하나를 동료에게 보내 보세요."
+      "h": "03f67e25c1c9",
+      "t": "**검사한 파일에서는 네 제품 모두 기존 변경 추적 기록을 유지했습니다.** WordCraft, LibreOffice Writer, ONLYOFFICE는 새로 편집한 내용을 추적했습니다.\n\nGenOffice Docs에서는 변경 추적을 켜 두었는데도 스크립트로 편집한 내용이 일반 텍스트로 돌아왔습니다. GenOffice Docs에서 직접 입력해 편집한 경우나 변경 추적 내용이 Word에서 어떻게 보이는지는 확인하지 않았습니다."
     },
     "cmp:word:qa[1][2]": {
       "h": "ec437d91e0e4",

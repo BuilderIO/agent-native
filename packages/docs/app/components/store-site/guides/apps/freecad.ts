@@ -21,7 +21,7 @@ export const freecad: AppGuide = {
     good: [
       "**Make several sizes from one design.** A spreadsheet can control a part’s thickness while its recess and threaded holes stay in place.",
       "**Show someone how it goes together.** Save a view with the parts pulled clear, and you can bring it back after closing the assembly.",
-      "**Check a toolpath before cutting.** The milling simulation can reveal stock the cutter will leave behind.",
+      "**Spot uncut stock before milling.** The milling simulation can reveal stock the cutter will leave behind.",
     ],
     bad: [
       "**Native SOLIDWORKS parts didn’t open, and STEP geometry can break silently.** None of our 10 SOLIDWORKS parts opened, and a reopened STEP assembly passed FreeCAD’s validity check while reporting an impossible negative volume.",
@@ -226,7 +226,7 @@ export const freecad: AppGuide = {
     ],
     [
       "Why does a dimension change back when I edit it?",
-      "**Check whether a formula sets the length.** In a scripted check on a shaft support, two direct edits to the pad length reverted, but changing the spreadsheet cell worked even after reopening.",
+      "**A formula or spreadsheet cell may override the direct value.** When two direct edits to a pad length reverted in our check, editing the linked spreadsheet cell stuck after reopening.",
       "How FreeCAD expressions work",
       "https://wiki.freecad.org/Expressions",
     ],

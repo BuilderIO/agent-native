@@ -57,8 +57,8 @@
       "t": "Quel format d’export Notion choisir ?"
     },
     "alt:notion:orig.rev.qa[0].a": {
-      "h": "c1ab045789b5",
-      "t": "**Choisissez Markdown et CSV pour AppFlowy sur votre ordinateur.** Décompressez l’export et importez chaque fichier séparément.\n\nAFFiNE recommande HTML, mais les pages perdent leurs titres et leurs listes à puces avec ce format."
+      "h": "64b17b19ec0e",
+      "t": "**Choisissez Markdown et CSV pour AppFlowy sur votre ordinateur.** Dézippez l'export et importez chaque fichier séparément.\n\nAFFiNE recommande HTML, mais les pages peuvent y perdre titres et listes à puces."
     },
     "alt:notion:orig.rev.qa[0].sources[0]": {
       "h": "39ef5b2a52fe",
@@ -133,12 +133,12 @@
       "t": "**Vous pouvez relier des tableaux et écrire des formules.** Les notes de version d’AppFlowy mentionnent ces deux possibilités, mais vous devrez recréer les formules après l’importation d’un CSV."
     },
     "alt:notion:app:appflowy.rev.bad[0]": {
-      "h": "44a15312072a",
-      "t": "**Vérifiez chaque page si vous revenez à Notion.** Vos modifications reviennent, mais les titres, les citations et les tableaux deviennent du texte brut avec des marques de mise en forme visibles."
+      "h": "5f270d62c014",
+      "t": "**Les pages ont perdu leur mise en forme au retour vers Notion.** Nos 12 pages ont toutes conservé leurs modifications, mais les titres, citations et tableaux sont devenus du texte brut avec des marques de mise en forme visibles."
     },
     "alt:notion:app:appflowy.rev.bad[1]": {
-      "h": "ac3f39942e68",
-      "t": "**Vérifiez vos échéances.** Toutes les dates de nos fichiers CSV d’exemple apparaissaient un jour trop tôt avec le fuseau horaire du Pacifique aux États-Unis. Comparez-en quelques-unes avec votre tableau d’origine avant de déplacer le reste."
+      "h": "a9dba6cf44bd",
+      "t": "**Les dates CSV importées peuvent avancer d'un jour.** Chaque date dans nos fichiers CSV est arrivée un jour plus tôt à l'heure du Pacifique aux États-Unis."
     },
     "alt:notion:app:appflowy.rev.bad[2]": {
       "h": "39f1009a6665",
@@ -169,8 +169,8 @@
       "t": "AppFlowy peut-il importer tout mon espace de travail Notion ?"
     },
     "alt:notion:app:appflowy.rev.qa[0].a": {
-      "h": "212eda07c518",
-      "t": "**AppFlowy offre l’import de tout l’espace de travail via son cloud**, avec un e-mail quand c’est prêt. Sans compte, vous importez les fichiers un par un, et les images à côté des pages nécessitent des chemins complets."
+      "h": "4204b2bae477",
+      "t": "**AppFlowy propose l'importation de tout l'espace de travail via son cloud**, avec un email lorsqu'elle est prête. Sans compte, vous importez les fichiers un par un, et les images à côté des pages Markdown peuvent nécessiter des chemins complets."
     },
     "alt:notion:app:appflowy.rev.qa[0].sources[0]": {
       "h": "c1cf12cec4c0",
@@ -233,20 +233,20 @@
       "t": "**Ses tableaux sont plus simples que ceux de Notion.** AFFiNE ne propose ni formules ni liens entre tableaux."
     },
     "alt:notion:app:affine.rev.bad[2]": {
-      "h": "87b55823c30a",
-      "t": "**Conservez une copie séparée de vos pages importantes.** Effacer les données de votre navigateur peut supprimer le travail enregistré uniquement à cet endroit."
+      "h": "dd89824a341d",
+      "t": "**Le travail enregistré uniquement dans le navigateur est effacé lorsque vous effacez les données du navigateur.** Gardez une copie séparée des pages importantes."
     },
     "alt:notion:app:affine.rev.bad[3]": {
-      "h": "7d39a886a322",
-      "t": "**Vérifiez qui peut modifier vos pages.** Les autorisations au niveau des pages dans le cloud AFFiNE nécessitent Pro."
+      "h": "9e2200355b7e",
+      "t": "**Les autorisations au niveau page dans le cloud d'AFFiNE requièrent Pro.**"
     },
     "alt:notion:app:affine.rev.qa[0].q": {
       "h": "a57726857739",
       "t": "AFFiNE peut-il importer mes bases de données Notion ?"
     },
     "alt:notion:app:affine.rev.qa[0].a": {
-      "h": "dcfa3948c90d",
-      "t": "**Gardez vos bases de données dans Notion tant que vous n’avez pas vérifié la copie.** AFFiNE recommande HTML, mais son import expérimental perd les bases de données même si le fichier exporté contient les tableaux."
+      "h": "024192783086",
+      "t": "**L'import HTML expérimental d'AFFiNE a supprimé nos trois bases de données Notion**, alors même que le fichier exporté contenait les tableaux."
     },
     "alt:notion:app:affine.rev.qa[0].sources[0]": {
       "h": "4c6edc51140c",
@@ -333,8 +333,8 @@
       "t": "0 page sur 22 semblait correcte"
     },
     "alt:notion:compat.table.row[1].c[2]": {
-      "h": "28b6b37c3dd9",
-      "t": "**Les bases de données manquent sur les pages qui en ont une**, même si les tableaux sont dans le fichier importé. AFFiNE marque son import Notion comme expérimental."
+      "h": "558d54b5ea5d",
+      "t": "**Les bases de données peuvent disparaître à l'importation** (nos trois pages qui en contenaient ont toutes perdu la leur, alors même que les tableaux étaient dans le fichier). AFFiNE présente son importation Notion comme expérimentale."
     },
     "orig:notion:plans": {
       "h": "a069b9de89f0",
@@ -401,8 +401,8 @@
       "t": "**Essayez AppFlowy pour un projet personnel** avec des pages, des tableaux kanban et des calendriers sur votre ordinateur. AppFlowy et AFFiNE vous permettent de commencer sans compte.\n\n**Passez à AFFiNE si vous utilisez autant les tableaux blancs que les documents**, ou si vous voulez qu’un petit groupe partage son travail sans payer par personne. Prévoyez de créer de nouvelles pages, car les pages Notion importées ont perdu leurs titres et listes à puces.\n\n**Restez sur Notion si d’autres personnes dépendent de votre espace de travail.** Les bases de données partagées, les autorisations et les commentaires vous manqueront en premier, et aucune des deux solutions n’a restauré nos pages Notion intactes.\n\nSi vous travaillez seul et que garder vos notes en ligne vous convient, l’offre gratuite de Notion reste le choix le plus simple."
     },
     "cmp:notion:method": {
-      "h": "0829495b4e2f",
-      "t": "Les modifications reviennent d’AppFlowy dans Notion, mais la mise en forme devient du texte brut avec des marques comme ##, > et |. Les pages avec des bases de données les perdent dans AFFiNE. Les notes de compatibilité viennent d’une vérification séparée de l’ouverture de fichiers Markdown publiés : dix pages ouvertes dans AppFlowy ont conservé leurs titres et leur texte, et dix autres articles se sont ouverts dans AFFiNE.\n\nLa note Development de Notion est tombée de A à B lorsqu’après avoir vérifié sa liste complète de versions, nous n’y avons trouvé aucune entrée pour juin ni novembre.\n\nLa note Development d’AFFiNE est tombée de C à D après que nous avons exclu les aperçus, les mises à jour mobiles et les numéros de version sans notes de version.\n\nNous avons vérifié les fonctions, les types de colonnes, les applications et les forfaits d’AFFiNE par rapport à son code public, ses guides, ses pages de tarification et de téléchargement. Nous avons créé nous-mêmes le tableau et la page AFFiNE des images, dans la version 0.27.4 sur un Mac.\n\nPour le test de fichiers d’AFFiNE, nous avons créé 22 pages et les avons exportées depuis Notion en HTML. Nous les avons ouvertes dans AFFiNE 0.27.4, en utilisant son propre import Notion, qu’il marque comme expérimental. Vingt et une d’entre elles, dont les trois avec des bases de données, ont tourné sur un Mac sans compte et sans Internet. La première page a tourné sur un autre Mac avec Internet, et nous n’avons pas noté si AFFiNE y était connecté. Sur chaque page, nous avons changé une courte phrase, exporté la page en HTML et réimportée dans Notion. Les 22 pages ont conservé notre modification au retour dans Notion, même si aucune ne semblait correcte. La page avec des images est revenue comme un fichier ZIP, et pour la page avec deux sous-pages, nous n’avons ramené que la page principale. AFFiNE et le navigateur que nous avons utilisé pour Notion ont tourné avec un trousseau de substitution au lieu du magasin de mots de passe du Mac. Une page réussissait si elle semblait correcte dans AFFiNE et de nouveau dans Notion, avec notre modification en place. Deux modèles d’IA différents ont jugé des images de chaque page, que nous gardons privées. Nous n’avons pas testé les autres commandes d’import d’AFFiNE.\n\nPour le test de fichiers d’AppFlowy, nous avons utilisé 12 des mêmes 22 pages, cette fois exportées depuis Notion en Markdown. Nous avions arrêté notre choix des 12 avant que les deux juges voient la moindre page d’AppFlowy. Nous les avons ouvertes dans AppFlowy 0.15.3. Onze ont tourné sur un Mac sans compte et avec l’accès Internet de l’application bloqué. La première a tourné sur un autre Mac, qui était en ligne, et nous n’avons pas noté si AppFlowy lui-même était passé en ligne ou était connecté. Sur chaque page principale, nous avons changé une courte phrase, exporté la page en Markdown et réimportée dans Notion. Nous avons donné à Notion le fichier ZIP exactement tel qu’AppFlowy l’avait enregistré. Nous n’avons pas essayé de le décompresser et d’importer le fichier Markdown seul. Le navigateur utilisé pour Notion a tourné avec un trousseau de substitution au lieu du magasin de mots de passe du Mac. Une page a une base de données, que nous avons importée en CSV et jugée uniquement dans AppFlowy. Une autre a deux sous-pages, et nous n’avons jugé que sa page principale. Nous avons importé ces parties plus tard que prévu, donc nous n’avons pas tenu rigueur à AppFlowy du fait qu’elles apparaissaient comme des pages séparées. Aucune des 12 pages n’avait d’images. La règle de réussite était la même que pour AFFiNE. Dans les deux tests, un titre qui apparaissait deux fois ou qui prenait du texte supplémentaire du nom du fichier ne faisait pas échouer une page à lui seul. Les juges étaient deux modèles d’IA différents. Ils ont regardé des images de chaque page, que nous gardons privées. Le compte d’AppFlowy est sur 12 et celui d’AFFiNE sur 22, et les deux applications sont parties de formats de fichiers différents, donc ne comparez pas les comptes directement.\n\nPour les fonctions et les images d’AppFlowy, nous avons utilisé la version 0.15.3 sur un Mac réglé sur l’heure du Pacifique des États-Unis, sans compte. L’import de l’espace de travail cloud d’AppFlowy, les formules, les liens entre tableaux et les limites du forfait cloud viennent de ses guides, de ses notes de version et de sa page de tarification. Pour ceux-ci, les fichiers Markdown et CSV étaient les nôtres, disposés comme Notion les écrit, et non un vrai export. Nous ne nous sommes pas connectés à Notion pour vérifier ses fonctions. Ce que nous disons de Notion vient de ses pages d’aide, de sa page de prix et des personnes qui l’utilisent. Une ligne est différente : nous avons vu des titres, des listes, des cases à cocher et des images sur nos propres pages de test dans Notion. Nous avons laissé la recherche dans toutes les pages hors du tableau des fonctions, car nous ne pouvions pas la vérifier dans Notion. L’image de Notion est celle de son créateur. Nous donnons à AFFiNE un demi-point pour fonctionner sur votre propre serveur, car cela requiert une édition séparée que vous installez vous-même.\n\nChaque rapport est une personne qui décrit sa propre utilisation. Les sources de chaque application sont listées avec ses rapports. Les rapports montrent des tendances, et non ce que tout le monde pense. Le score compte les éloges pour un et les sentiments mitigés pour moitié, donc 100 signifierait des éloges de tout le monde. Une application n’obtient une note que lorsque nous avons 10 rapports à son sujet, et les listes de rapports de bogues ne comptent jamais, car les gens y vont lorsqu’un problème survient.\n\nL’exposition de nos images est un plan d’exemple. Les estampes sont de vraies œuvres de Katsushika Hokusai, de la collection Open Access du Met."
+      "h": "eaba74803a60",
+      "t": "Les 12 modifications AppFlowy sont toutes revenues dans Notion, mais le Markdown avait presque aucune ligne vide et des marques de mise en forme comme ##, > et | apparaissaient comme du texte. Dans le contrôle AFFiNE hors ligne sur Mac, les trois pages contenant des bases de données les ont toutes perdues. Les notes de compatibilité viennent d'un contrôle séparé d'ouverture de fichiers Markdown publiés : dix pages ouvertes dans AppFlowy ont conservé leurs titres et leur texte, et dix autres articles se sont ouverts dans AFFiNE.\n\nLa note Développement de Notion est tombée de A à B après que nous avons vérifié sa liste complète de versions et n'y avons trouvé aucune entrée pour juin ni novembre.\n\nLa note Développement d'AFFiNE est tombée de C à D après que nous avons exclu les aperçus, les mises à jour mobiles et les numéros de version sans notes de version.\n\nNous avons vérifié les fonctionnalités, types de colonnes, applications et formules d'AFFiNE dans son code public, ses guides, ses pages de tarification et de téléchargement. Nous avons créé nous-mêmes le tableau et la page AFFiNE des images, dans la version 0.27.4 sur un Mac.\n\nPour le test de fichiers AFFiNE, nous avons créé 22 pages et les avons exportées depuis Notion en HTML. Nous les avons ouvertes dans AFFiNE 0.27.4, en utilisant son propre import Notion, qu'il présente comme expérimental. Vingt et une d'entre elles, dont les trois avec bases de données, ont tourné sur un Mac sans compte et sans internet. La première page a tourné sur un autre Mac avec internet, et nous n'avons pas noté si AFFiNE y était connecté. Sur chaque page, nous avons changé une courte phrase, exporté la page en HTML et réimporté dans Notion. Les 22 pages ont toutes conservé notre modification au retour vers Notion, même si aucune ne semblait correcte. La page avec images est revenue sous forme de fichier ZIP, et pour la page avec deux sous-pages, nous n'avons ramené que la page principale. AFFiNE et le navigateur utilisé pour Notion ont tourné avec un trousseau factice au lieu du magasin de mots de passe propre au Mac. Une page réussissait si elle semblait correcte dans AFFiNE et de nouveau dans Notion, avec notre modification en place. Deux modèles IA différents ont jugé des images de chaque page, que nous gardons privées. Nous n'avons pas testé les autres commandes d'importation d'AFFiNE.\n\nPour le test de fichiers AppFlowy, nous avons utilisé 12 des mêmes 22 pages, cette fois exportées depuis Notion en Markdown. Nous avons arrêté les 12 avant que les deux juges voient une page AppFlowy. Nous les avons ouvertes dans AppFlowy 0.15.3. Onze ont tourné sur un Mac sans compte et avec l'accès internet de l'application bloqué. La première a tourné sur un autre Mac, connecté, et nous n'avons pas noté si AppFlowy lui-même était passé en ligne ou connecté. Sur chaque page principale, nous avons changé une courte phrase, exporté la page en Markdown et réimporté dans Notion. Nous avons donné à Notion le fichier ZIP exactement tel qu'AppFlowy l'avait enregistré. Nous n'avons pas essayé de le dézipper et d'importer le fichier Markdown seul. Le navigateur utilisé pour Notion a tourné avec un trousseau factice au lieu du magasin de mots de passe propre au Mac. Une page contient une base de données, que nous avons ramenée en CSV et jugée uniquement dans AppFlowy. Une autre a deux sous-pages, et nous n'avons jugé que sa page principale. Nous avons importé ces parties plus tard que prévu, donc nous n'avons pas tenu rigueur à AppFlowy de leur apparition en pages séparées. Aucune des 12 pages n'avait d'images. La règle de réussite était la même que pour AFFiNE. Dans les deux tests, un titre apparu deux fois ou ayant récupéré du texte supplémentaire du nom du fichier ne faisait pas échouer une page à lui seul. Les juges étaient deux modèles IA différents. Ils ont regardé des images de chaque page, que nous gardons privées. Le décompte d'AppFlowy est sur 12 et celui d'AFFiNE sur 22, et les deux applications sont parties de formats de fichiers différents, donc ne comparez pas les décomptes directement.\n\nPour les fonctionnalités et images d'AppFlowy, nous avons utilisé la version 0.15.3 sur un Mac réglé à l'heure du Pacifique aux États-Unis, sans compte. L'importation d'espace de travail cloud, les formules, les liens de tables et les limites de la formule cloud d'AppFlowy viennent de ses guides, notes de version et page de tarification. Pour ceux-ci, les fichiers Markdown et CSV étaient les nôtres, mis en page comme Notion les écrit, pas un vrai export. Nous ne nous sommes pas connectés à Notion pour vérifier ses fonctionnalités. Ce que nous disons sur Notion vient de ses pages d'aide, de sa page de prix et des personnes qui l'utilisent. Une ligne est différente : nous avons vu des titres, listes, cases à cocher et images sur nos propres pages de test dans Notion. Nous avons laissé la recherche dans toutes les pages hors du tableau des fonctionnalités, car nous n'avons pas pu la vérifier dans Notion. L'image Notion est celle de son créateur. Nous donnons à AFFiNE un demi-point pour fonctionner sur votre propre serveur, car cela requiert une édition séparée que vous installez vous-même.\n\nChaque rapport est une personne décrivant son propre usage. Les sources de retours utilisateurs de chaque application sont répertoriées avec ses rapports. Les rapports montrent des tendances, pas ce que tout le monde pense. Le score compte les éloges pour un et les avis mitigés pour un demi, donc 100 signifierait des éloges de tout le monde. Une application ne reçoit une note que lorsque nous avons 10 rapports à son sujet, et les listes de rapports de bogues ne comptent jamais, car les gens y vont lorsqu'un problème survient.\n\nL'exposition dans nos images est un plan d'exemple. Les estampes sont de vraies œuvres de Katsushika Hokusai, de la collection Open Access du Met."
     },
     "cmp:notion:row:format-pages.note": {
       "h": "2acb3dfb086d",
@@ -585,8 +585,8 @@
       "t": "Puis-je transférer mes bases de données Notion ?"
     },
     "cmp:notion:qa[4][1]": {
-      "h": "7df5e5b8896a",
-      "t": "**Vérifiez d’abord les tableaux.** Les bases de données disparaissent lorsque vous importez le HTML que recommande AFFiNE.\n\nAppFlowy a reconnu les étiquettes, les dates et les cases à cocher dans les fichiers CSV, mais les dates peuvent avancer d’un jour en heure du Pacifique des États-Unis. Vous devrez reconstruire les formules et les liens entre tableaux dans AppFlowy, et AFFiNE n’a ni les uns ni les autres."
+      "h": "a48ed3e4a851",
+      "t": "**Nos trois bases de données ont toutes disparu dans l'import HTML recommandé par AFFiNE.**\n\nAppFlowy a reconnu les étiquettes, dates et cases à cocher dans les fichiers CSV, même si les dates ont avancé d'un jour à l'heure du Pacifique aux États-Unis. Vous devrez reconstruire les formules et les liens entre tables dans AppFlowy, et AFFiNE n'a ni les uns ni les autres."
     },
     "cmp:notion:qa[4][2]": {
       "h": "4536001f148d",

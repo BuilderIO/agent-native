@@ -33,8 +33,8 @@
       "t": "Arbeiten zu teilen erfordert mehr Planung als in Figma. Wenn Sie Dateien hin und her schicken, sollten Sie sich darauf einigen, wer die aktuelle Version hat."
     },
     "rev:figcraft:snag": {
-      "h": "33b1d4071c95",
-      "t": "FigCraft ist noch eine Alpha-Version. Sichern Sie alles, worauf ein Kunde wartet."
+      "h": "2b10404cfe2b",
+      "t": "FigCraft ist noch eine Alpha, und komplexe Figma-Dateien können sie beim Import zum Absturz bringen."
     },
     "rev:figcraft:comparison": {
       "h": "5697d03daef4",
@@ -81,8 +81,8 @@
       "t": "**Planen Sie, sich beim Bearbeiten abzuwechseln.** Hier können Sie eine gemeinsame Arbeitsfläche nicht gleichzeitig bearbeiten. Vereinbaren Sie daher, wer die aktuelle Version hat."
     },
     "rev:figcraft:v.bad[2]": {
-      "h": "e0aa99369b10",
-      "t": "**Figma-Plugins funktionieren nicht.** Prüfen Sie vor dem Wechsel, wie Sie die Aufgaben erledigen, für die Sie sie nutzen."
+      "h": "ec6d063601b2",
+      "t": "**Figmas Plugins laufen nicht.** FigCraft hat nur sein eigenes kleines Plugin-System."
     },
     "rev:figcraft:slides[0].alt": {
       "h": "02ce8ded400f",
@@ -189,8 +189,8 @@
       "t": "Was Sie mitbringen"
     },
     "rev:figcraft:compat.table.takeaway": {
-      "h": "82b5efc5237b",
-      "t": "Bewahren Sie das Original im Format .figcraft neben jeder Figma-Kopie auf, die Sie versenden."
+      "h": "76ba4cc3df2c",
+      "t": "**Der Export nach .fig entfernt Notizen, Maßangaben und Musterfüllungen**, und die meisten zurückgegebenen Layouts verschoben sich visuell (nur 5 von 19 stimmten in Figma überein)."
     },
     "rev:figcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -457,8 +457,8 @@
       "t": "Figma speichert Ihre Dateien auf seinen Servern. Sie können Kopien speichern. FigCraft speichert gewöhnliche Dateien auf Ihrem Computer."
     },
     "rev:figcraft:note:open-figma": {
-      "h": "57fbdd2b6499",
-      "t": "FigCraft kann eine lokale Figma-Datei importieren. Bewahren Sie das Original auf, damit Sie das Design daneben prüfen können."
+      "h": "1decec300af7",
+      "t": "FigCraft kann eine lokale Figma-Datei importieren, aber Layouts können beim Öffnen anders aussehen."
     },
     "rev:figcraft:note:save-figma": {
       "h": "4961cf27bbcc",
@@ -557,8 +557,8 @@
       "t": "FigCraft"
     },
     "rev:figcraft:story:trip-card-layout.b[2].t[0]": {
-      "h": "90f0c2a7295d",
-      "t": "Wir haben den Umbruch in einem aus Figma importierten Layout nicht getestet. Prüfen Sie importierte Seiten daher bei jeder Breite, die Sie verwenden möchten."
+      "h": "7c0966b93ac3",
+      "t": "Wir haben den Umbruch bei einem aus Figma importierten Layout nicht getestet."
     },
     "hl:figcraft[0].text": {
       "h": "1b2cfd173f24",

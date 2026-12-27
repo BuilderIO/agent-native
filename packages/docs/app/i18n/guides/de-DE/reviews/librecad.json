@@ -37,12 +37,12 @@
       "t": "Funktionen"
     },
     "rev:librecad:tradeoff": {
-      "h": "4279a3e47888",
-      "t": "**LibreCAD war am besten, wenn wir die Arbeit auf einem Blatt abschließen konnten.** Wir haben Blöcke bearbeitet, Bemaßungen an Endpunkten gefangen und Ringe gefüllt, ohne ihre Löcher zu verdecken.\n\nIn unseren gespeicherten Kopien fehlten Papierlayouts, und LibreCAD hat kein Werkzeug, um mehrere maßstäbliche Ansichten auf einem Blatt zu platzieren. Viele der fehlenden Funktionen sind AutoCAD-Werkzeuge für 3D-Arbeiten, verknüpfte Dateien und Projekte mit vielen Blättern.\n\nBei einem Grundriss oder einem flachen Bauteil sollten Sie sich zuerst Ebenen, Blöcke, Fangfunktionen und DXF ansehen."
+      "h": "34bb1ef1a2e7",
+      "t": "**LibreCAD funktionierte am besten, wenn wir die Aufgabe auf einem Blatt fertigstellen konnten.** Wir haben Blöcke bearbeitet, Bemaßungen an Endpunkten gefangen und Ringe gefüllt, ohne ihre Bohrungen abzudecken.\n\nUnsere gespeicherten Kopien verloren Papierlayouts, und LibreCAD hat kein Werkzeug, um mehrere skalierte Ansichten auf ein Blatt zu legen. Viele der fehlenden Zeilen sind AutoCADs Werkzeuge für 3D-Arbeit, verknüpfte Dateien und Projekte mit vielen Blättern."
     },
     "rev:librecad:takeaway": {
-      "h": "64580ea712e4",
-      "t": "**Wir würden LibreCAD verwenden, um einen DXF-Grundriss zu kommentieren oder ein Bauteil für ein einzelnes Blatt zu zeichnen.** Sie können mit Koordinaten arbeiten, Symbole einheitlich halten und ein bekanntes Maß in der exportierten PDF-Datei überprüfen.\n\nDie Bewertung für Funktionen fällt niedrig aus, weil wir LibreCAD mit den professionellen Werkzeugen von AutoCAD vergleichen, darunter 3D-Modellierung und Plansätze. Wenn Sie nur einfache 2D-Zeichnungen benötigen, können Sie auf viele davon verzichten.\n\n**Wir würden AutoCAD behalten, wenn der Vertrag DWG oder einen Satz bearbeitbarer Layouts verlangt.** Ganze Blätter können leer zurückkommen.\n\nTauschen Sie zuerst eine Beispieldatei aus und behalten Sie die Originale, bis der Empfänger die Kopie geprüft hat."
+      "h": "c1e5a02a2e58",
+      "t": "**Wir würden LibreCAD verwenden, um einen DXF-Grundriss zu kommentieren oder ein Teil für ein einzelnes Blatt zu zeichnen.** Du kannst mit Koordinaten arbeiten, Symbole konsistent halten und eine maßstabsgetreue PDF exportieren.\n\nDie Features-Bewertung ist niedrig, weil wir sie mit den professionellen Werkzeugen von AutoCAD vergleichen, einschließlich 3D-Modellierung und Blattsets. Wenn du nur einfache 2D-Zeichnungen brauchst, kannst du auf viele davon verzichten.\n\n**Wir würden AutoCAD behalten, wenn der Vertrag DWG oder einen Satz bearbeitbarer Layouts verlangt.** Ganze Blätter können leer zurückkommen."
     },
     "rev:librecad:feedback": {
       "h": "2df6a12d2e1d",
@@ -69,12 +69,12 @@
       "t": "**Exportieren Sie einen Plan im Maßstab.** Unser PDF im Maßstab 1:50 behielt die gemessene Strecke auf den nächsten Millimeter genau."
     },
     "rev:librecad:v.bad[0]": {
-      "h": "cb9b1607c06c",
-      "t": "**Bitten Sie um eine DXF-Datei und prüfen Sie, was zurückkommt.** Keine DWG-Datei ließ sich öffnen, und selbst DXF-Dateien, die in AutoCAD richtig aussahen, kamen verändert zurück."
+      "h": "e01d8837a937",
+      "t": "**Keine unserer DWGs ließ sich öffnen.** Selbst DXFs, die in AutoCAD korrekt aussahen, kamen mit Änderungen zurück."
     },
     "rev:librecad:v.bad[1]": {
-      "h": "c8c512087f33",
-      "t": "**Bewahren Sie Ihre ursprünglichen Blätter auf.** Ein Plan blieb nach dem Speichern in LibreCAD erhalten, aber ein leeres Layout ersetzte beide benannten Blätter."
+      "h": "8a0643c4b74c",
+      "t": "**Beide benannten Blätter verschwanden.** LibreCAD behielt den Grundriss, ersetzte die Blätter aber durch ein leeres Layout."
     },
     "rev:librecad:v.bad[2]": {
       "h": "983603229ee1",
@@ -197,8 +197,8 @@
       "t": "AutoCAD-Zeichnungen öffnen und zurückgeben"
     },
     "rev:librecad:compat.body": {
-      "h": "5ca1b66e7257",
-      "t": "**Vergleichen Sie Maße und Text mit dem PDF.** LibreCAD warnte uns vor unvollständiger DWG-Unterstützung."
+      "h": "828c9d87f6c9",
+      "t": "**LibreCAD warnte uns, dass die DWG-Unterstützung unvollständig ist.** Unsere DXF-Kopien konnten außerdem Blatt-Tabs verlieren oder Einheiten ändern."
     },
     "rev:librecad:compat.evidence": {
       "h": "51d83cbdef06",
@@ -209,8 +209,8 @@
       "t": "Test"
     },
     "rev:librecad:compat.table.takeaway": {
-      "h": "11c43ae1f8a1",
-      "t": "Bitten Sie um eine DXF-Datei, senden Sie mit Ihren Änderungen ein Referenz-PDF und lassen Sie den Empfänger vor der Projektfreigabe eine zurückgesendete Kopie prüfen."
+      "h": "376aaf14cb8e",
+      "t": "**Eine DXF kann mit anderen Einheiten zurückkommen**, selbst wenn die Zeichnung in AutoCAD korrekt aussieht."
     },
     "rev:librecad:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -225,24 +225,24 @@
       "t": "0 von 5 geöffnet"
     },
     "rev:librecad:compat.table.row[0].c[1]": {
-      "h": "ddbc988d1e81",
-      "t": "**Bitten Sie auch für ältere Zeichnungen um DXF.** Keine unserer beiden R14-Dateien öffnete sich."
+      "h": "3c5779aa4e98",
+      "t": "**Keine unserer fünf DWGs ließ sich öffnen** im einfachen Importer von LibreCAD, einschließlich beider älterer R14-Zeichnungen."
     },
     "rev:librecad:compat.table.row[1].c[0]": {
       "h": "734233f14d7d",
       "t": "0 von 20 exakte Kopien"
     },
     "rev:librecad:compat.table.row[1].c[1]": {
-      "h": "1fea730c1c1b",
-      "t": "**Prüfen Sie Einheiten und Seiten-Tabs, bevor Sie eine DXF senden.** Drei Zeichnungen, die richtig aussahen, änderten Einheiten, vier Kopien verloren Tabs und AutoCAD konnte eine Kopie nicht öffnen."
+      "h": "e7aa02d1fc73",
+      "t": "**Drei Zeichnungen, die korrekt aussahen, änderten ihre Einheiten**, und vier Kopien verloren Seiten-Tabs. Alle 18 Kopien erhielten ungenutzte Linientypen, und AutoCAD konnte eine nicht öffnen."
     },
     "rev:librecad:compat.table.row[2].c[0]": {
       "h": "1a838798cc2c",
       "t": "Blätter können verloren gehen"
     },
     "rev:librecad:compat.table.row[2].c[1]": {
-      "h": "7007bafa5a97",
-      "t": "**Speichern Sie ein PDF von jedem Blatt.** Unser Grundriss überlebte, aber ein leeres Layout ersetzte beide benannten Blätter."
+      "h": "8a0643c4b74c",
+      "t": "**Beide benannten Blätter verschwanden.** LibreCAD behielt den Grundriss, ersetzte die Blätter aber durch ein leeres Layout."
     },
     "rev:librecad:story:repeated-symbols.heading": {
       "h": "0c0c68b21a88",
@@ -265,8 +265,8 @@
       "t": "Behält ein Bauteil seine Form, wenn ich es strecke?"
     },
     "rev:librecad:story:stretch-dimensions.body": {
-      "h": "6e8a8e66305a",
-      "t": "**Prüfen Sie die Form, selbst wenn das Maß richtig aussieht.** Beziehen Sie die Maßpunkte ein, wenn Sie ein Teil strecken.\n\nDie quadratischen Schultern an unserem Teil wurden zu Schrägen, obwohl sich das Maß aktualisierte. Wir konnten nicht bestätigen, dass Maße Änderungen automatisch folgen."
+      "h": "0678d51837ea",
+      "t": "**Das Strecken verzerrte unser Teil, obwohl sich die Bemaßung aktualisierte.** Mit einbezogenen Bemaßungspunkten änderte sich das Maß von 37 auf 47, aber quadratische Schultern wurden zu Schrägen.\n\nWir konnten nicht bestätigen, ob Bemaßungen Bearbeitungen automatisch folgen."
     },
     "rev:librecad:story:stretch-dimensions.img[0].alt": {
       "h": "ff59c1498ae5",
@@ -281,8 +281,8 @@
       "t": "Kann ich einen Grundriss maßstabsgetreu exportieren?"
     },
     "rev:librecad:story:print-a-plan.body": {
-      "h": "e2f8c9a82e62",
-      "t": "**Ja, für ein einzelnes Blatt.** Prüfen Sie zuerst die Zeichnungseinheiten, denn eine Verwechslung zwischen Metern und Millimetern kann in der Vorschau überzeugend aussehen.\n\nWir prüften den Maßstab nur im PDF. Für eine Papierkopie drucken Sie in tatsächlicher Größe und prüfen Sie eine bekannte Länge mit einem Lineal."
+      "h": "87a44735e33c",
+      "t": "**Ja, für ein einzelnes Blatt.** Mit den richtigen Zeichnungseinheiten entsprach unsere 1:50-PDF der erwarteten Länge auf den nächsten Millimeter genau.\n\nEine Verwechslung zwischen Metern und Millimetern kann in der Vorschau trotzdem überzeugend aussehen. Wir haben nur die PDF gemessen, keinen Papierausdruck."
     },
     "rev:librecad:story:print-a-plan.img[0].alt": {
       "h": "b990baea857f",
@@ -297,8 +297,8 @@
       "t": "Bleiben die Beschriftungen auf einem Schneideplan lesbar?"
     },
     "rev:librecad:story:part-labels.body": {
-      "h": "0ff0202eac18",
-      "t": "**Bitten Sie um eine Referenz-PDF**, damit Sie ein Anzeigeproblem von einer falschen Teilenummer unterscheiden können. Auf einem Schneidplan sahen wir in den Beschriftungen Anweisungen zur Schriftart und anstelle einiger kyrillischer Buchstaben Rauten."
+      "h": "3b57690084eb",
+      "t": "**Eine Beschriftung kann falsch aussehen, selbst wenn der Text intakt ist.** Wir sahen Schriftanweisungen in den Beschriftungen auf einem Zuschnittplan und Rauten statt mancher kyrillischer Buchstaben."
     },
     "rev:librecad:story:part-labels.img[0].alt": {
       "h": "d47b4c71d6a2",
@@ -321,8 +321,8 @@
       "t": "Mit welchen DWG-Versionen hatte LibreCAD Probleme?"
     },
     "rev:librecad:qa[0][1]": {
-      "h": "442217c902df",
-      "t": "**R14, 2007, 2013 und 2018.** LibreCAD beschreibt die DWG-Unterstützung als grundlegend. Bitten Sie daher um eine DXF-Kopie."
+      "h": "365228ef12ec",
+      "t": "**R14, 2007, 2013 und 2018.** LibreCAD beschreibt die DWG-Unterstützung als einfach."
     },
     "rev:librecad:qa[0][2]": {
       "h": "ef32298e7428",
@@ -369,8 +369,8 @@
       "t": "Was ist, wenn der richtige Text in der Datei steht, ich aber Rauten sehe?"
     },
     "rev:librecad:qa[4][1]": {
-      "h": "fd15dfe6be57",
-      "t": "**Prüfen Sie Ihre Schriftarten, bevor Sie die Beschriftungen neu eingeben.** In unserem Elektroplan wurden kyrillische Buchstaben durch Rauten ersetzt, der Originaltext war jedoch intakt. Wir konnten die Ursache nicht feststellen."
+      "h": "c5722af5915b",
+      "t": "**Unser Schaltplan behielt seinen Text**, obwohl manche kyrillischen Buchstaben als Rauten erschienen. Wir konnten die Ursache nicht feststellen."
     },
     "rev:librecad:qa[4][2]": {
       "h": "35207cdba655",
@@ -441,8 +441,8 @@
       "t": "Hacker News, 2021"
     },
     "rev:librecad:note:dwg-files": {
-      "h": "1231b7212de5",
-      "t": "LibreCADs einfacher DWG-Importer konnte keine unserer fünf Dateien öffnen. Bitten Sie stattdessen um DXF."
+      "h": "44f2872441a7",
+      "t": "Der einfache DWG-Importer von LibreCAD konnte keine unserer fünf DWG-Dateien öffnen."
     },
     "rev:librecad:note:hatches": {
       "h": "075bc4a0f37e",

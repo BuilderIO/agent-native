@@ -41,8 +41,8 @@
       "t": "**Formatvorlagen, Inhaltsverzeichnisse, Fußnoten, nachverfolgte Änderungen und PDF-Tools sind integriert.** Für Grammatikprüfungen und Zitate brauchen Sie Plugins. Für Literaturangaben können Sie Zotero oder Mendeley verwenden.\n\nFür KI-Hilfe benötigen Sie ein eigenes Konto oder ein lokales Modell. Die Diktierfunktion funktioniert auf dem Desktop nicht, und nur für Online-Dateien gibt es einen Versionsverlauf."
     },
     "rev:onlyoffice:takeaway": {
-      "h": "b5e15d9098ad",
-      "t": "**Wählen Sie ONLYOFFICE für alltägliche Word-Dateien**, wenn Sie kostenlos offline arbeiten möchten. Die Symbolleiste wird Ihnen vertraut vorkommen, wenn Sie Word nutzen.\n\nTesten Sie ein Dokument mit Kommentaren und Bildern. Öffnen Sie die gespeicherte Kopie in Word und prüfen Sie, ob die Kommentare noch den richtigen Textstellen zugeordnet sind und die Bildunterschriften korrekt angezeigt werden.\n\n**Bleiben Sie bei Word für den Seriendruck am Desktop oder VBA-Makros** oder wenn Ihr Team Dokumente bereits über OneDrive oder SharePoint teilt. **Probieren Sie LibreOffice Writer für eine Abschlussarbeit aus**, wenn Sie ein integriertes Literaturverzeichnis möchten."
+      "h": "2c97441a4097",
+      "t": "**Wähle ONLYOFFICE für alltägliche Word-Dateien,** wenn du kostenlos offline arbeiten willst. Das Menüband wird sich vertraut anfühlen, wenn du Word verwendest.\n\nBildunterschriften können Abstände verlieren, und Kommentare können ihre Verbindung zum Text verlieren.\n\n**Bleibe bei Word für Desktop-Serienbriefe oder VBA-Makros**, oder wenn dein Team Dokumente bereits über OneDrive oder SharePoint teilt. **Probiere LibreOffice Writer für eine Dissertation,** wenn du ein eingebautes Literaturverzeichnis willst."
     },
     "rev:onlyoffice:feedback": {
       "h": "4e62e613721e",
@@ -77,8 +77,8 @@
       "t": "**Verwenden Sie Word weiterhin für den lokalen Seriendruck und VBA-Makros.** Laut ONLYOFFICE ist der Seriendruck nur für Online-Dokumente verfügbar. Die Makros verwenden JavaScript."
     },
     "rev:onlyoffice:v.bad[2]": {
-      "h": "b3e3bd9119c0",
-      "t": "**Probieren Sie die Formatvorlagen Ihrer Abschlussarbeit aus, bevor Sie ein ganzes Dokument übertragen.** Eine Person hatte Schwierigkeiten, einzelne Wörter und Formulierungen zu formatieren."
+      "h": "9656bc3fde6c",
+      "t": "Eine Person hatte **Schwierigkeiten, einzelne Wörter und Phrasen zu formatieren**."
     },
     "rev:onlyoffice:win.alt": {
       "h": "b3aa44bb9092",
@@ -137,8 +137,8 @@
       "t": "Kann ich meine Änderungen an Word zurücksenden?"
     },
     "rev:onlyoffice:compat.body": {
-      "h": "2e6c2a76c21b",
-      "t": "**Prüfen Sie Bildunterschriften auf zusammengewachsene Wörter.** Ausgeblendete Kommentare können ihre Verknüpfung zum Text verlieren und in Word aus der Ansicht verschwinden.\n\nFließtext, Tabellen und Fußnoten blieben in unseren Dateien erhalten, aber nachverfolgte Änderungen spalteten sich manchmal in kleinere Teile. Ein Nutzer stellte beim Bearbeiten eines Lebenslaufs in beiden Apps keine Formatierungsänderungen fest."
+      "h": "87bd7182bb11",
+      "t": "**Wörter liefen in manchen Bildunterschriften zusammen.** Manche versteckten Kommentare verloren ihre Verbindungen zum Text, sodass Word sie möglicherweise nicht mehr zeigt.\n\nFließtext, Tabellen und Fußnoten überlebten in unseren Dateien, aber Nachverfolgte Änderungen zerfielen manchmal in kleinere Stücke. Ein Nutzer sah keine Formatierungsänderungen, als er einen Lebenslauf in beiden Apps bearbeitete."
     },
     "rev:onlyoffice:compat.evidence": {
       "h": "4c1395947948",
@@ -149,8 +149,8 @@
       "t": "Was Sie mitbringen"
     },
     "rev:onlyoffice:compat.table.takeaway": {
-      "h": "a02262b83aa1",
-      "t": "Behalten Sie das Original, bis Sie Kommentare, Bildunterschriften und nachverfolgte Änderungen in Word geprüft haben."
+      "h": "3afef148aa3d",
+      "t": "Eine Datei kann zurück in Word richtig aussehen, selbst wenn sich ihr Layout in ONLYOFFICE veränderte."
     },
     "rev:onlyoffice:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -189,8 +189,8 @@
       "t": "Entspricht mein PDF den Seitenumbrüchen in Word?"
     },
     "rev:onlyoffice:story:word-files.body": {
-      "h": "017168d074b2",
-      "t": "**Prüfen Sie Seitenverweise, bevor Sie ein PDF teilen.** Schon ein Unterschied von einer Seite kann die Hälfte des Textes auf andere Seiten verschieben.\n\nWordCraft stimmte bei den Seitenzahlen genauso oft überein und hielt mehr Text nahe seiner ursprünglichen Position. Diese Ergebnisse betreffen nur automatisierte PDF-Exporte. Sie sagen nichts darüber aus, wie die Web-Editoren Ihre Datei behandeln.\n\nDie Server-Edition von ONLYOFFICE belegte in einem separaten Vergleich den ersten Platz unter diesen Editoren. Probieren Sie ein Kapitel mit Abbildungen aus, bevor Sie sich auf ein langes Projekt festlegen."
+      "h": "5b8185ba3c96",
+      "t": "**Ein Unterschied von einer Seite kann den halben Text verschieben.** In drei PDFs, die um eine Seite wuchsen oder schrumpften, landeten mindestens die Hälfte der Wörter auf einer anderen Seite.\n\nWordCraft erreichte gleich oft dieselben Seitenzahlen und hielt mehr Text nahe seiner ursprünglichen Position. Diese Ergebnisse betreffen nur automatisierte PDF-Exporte, sagen also nichts über die Webeditoren.\n\nDie Server-Edition von ONLYOFFICE belegte in einem separaten Vergleich den ersten Platz unter diesen Editoren."
     },
     "rev:onlyoffice:story:word-files.img[0].alt": {
       "h": "ca9978ea4c16",
@@ -229,8 +229,8 @@
       "t": "Wie einfach lässt sich ein Entwurf prüfen?"
     },
     "rev:onlyoffice:story:reviewing.body": {
-      "h": "97aaf43d89d7",
-      "t": "**Speichern Sie eine Kopie, bevor Sie Änderungen zusammenführen.** Sie können Entwürfe vergleichen oder zusammenführen. Nachverfolgte Änderungen wurden jedoch manchmal in Teile aufgeteilt, und ausgeblendete Kommentare verloren ihre Seitenverknüpfung.\n\nFür alltägliche Überprüfungen ordnet eine Liste links jeden Kommentar der zugehörigen Textstelle zu, ähnlich wie in Word. Jede Person, die Änderungen vornimmt, erhält eine eigene Farbe. Über der Seite finden Sie „Accept“ und „Reject“.\n\nEine Person berichtete, dass ihr Team nach Problemen mit Änderungen und Versionen wechselte, die mehrere Arbeitstage kosteten."
+      "h": "859c978e9bdf",
+      "t": "Du kannst Entwürfe vergleichen oder verbinden, aber **nachverfolgte Änderungen zerfallen manchmal in Stücke**. Manche versteckten Kommentare verloren ihre Verbindungen zur Seite.\n\nFür alltägliche Überprüfungen paart eine Liste links jeden Kommentar mit seiner Passage, ganz ähnlich wie in Word. Jeder Prüfer erhält eine Farbe, mit Accept und Reject über der Seite.\n\nEine Person sagte, ihr Team habe nach Problemen mit Änderungen und Versionen gewechselt, die sie mehrere Tage Arbeit kosteten."
     },
     "rev:onlyoffice:story:reviewing.img[0].alt": {
       "h": "d1918b57769c",
@@ -257,8 +257,8 @@
       "t": "Kann ein Team gemeinsam schreiben?"
     },
     "rev:onlyoffice:story:writing-together.body": {
-      "h": "060c0794c52f",
-      "t": "**Ja, wenn Ihr Team einen gemeinsamen Ablageort für Dokumente hat.** Laut ONLYOFFICE können Sie über die eigene Cloud, Nextcloud, Dropbox oder einen eigenen Server gemeinsam live bearbeiten oder Änderungen beim Speichern austauschen.\n\nEine Person lobte die einjährige gemeinsame Arbeit im Team. Ein Update im Jahr 2023 unterbrach jedoch die Verbindung zum Dateiserver eines anderen Teams. Wir haben die gemeinsame Bearbeitung nicht selbst ausprobiert. Testen Sie Ihre Einrichtung daher vor dem Wechsel."
+      "h": "322852574aa8",
+      "t": "**Ja, wenn dein Team einen gemeinsamen Ort für Dokumente hat.** ONLYOFFICE beschreibt das Bearbeiten live oder den Austausch von Änderungen beim Speichern über seine Cloud, Nextcloud, Dropbox oder deinen eigenen Server.\n\nEin Nutzer lobte ein Jahr Team-Bearbeitung, während ein Update von 2023 die Dateiserververbindung eines anderen Teams brach. Wir haben das gemeinsame Bearbeiten nicht selbst ausprobiert."
     },
     "rev:onlyoffice:story:writing-together.credit[0]": {
       "h": "889a1f10d1e2",
@@ -285,8 +285,8 @@
       "t": "Eignet es sich für eine Abschlussarbeit oder einen langen Bericht?"
     },
     "rev:onlyoffice:story:long-documents.body": {
-      "h": "e5a642cf8ae6",
-      "t": "**Probieren Sie ein Kapitel mit Zitaten und Ihren üblichen Formatvorlagen aus.** Aktualisieren Sie nach einer großen Änderung die Inhaltsliste und prüfen Sie, ob jeder Eintrag noch auf die richtige Seite zeigt.\n\nONLYOFFICE führt Fußnoten, Gleichungen, ein Überschriftenfeld und Plugins für Zotero und Mendeley auf. Eine Person hatte Schwierigkeiten, einzelne Wörter zu formatieren.\n\nWenn Sie ein integriertes Literaturverzeichnis bevorzugen, enthält LibreOffice Writer eines. Eine Person schrieb darin eine Dissertation."
+      "h": "ef7443a5c294",
+      "t": "**Ein buchweiter Ersatz und eine aktualisierte Inhaltsliste kamen richtig heraus.** In einem Budget-PDF verschob sich etwas Text innerhalb von Seiten.\n\nONLYOFFICE führt Fußnoten, Gleichungen, ein Headings-Panel und Plugins für Zotero und Mendeley auf. Eine Person hatte Schwierigkeiten, einzelne Wörter zu formatieren.\n\nWenn du ein eingebautes Literaturverzeichnis bevorzugst, enthält LibreOffice Writer eines. Eine Person schrieb darin eine Dissertation."
     },
     "rev:onlyoffice:story:long-documents.img[0].alt": {
       "h": "94ccfba226d1",

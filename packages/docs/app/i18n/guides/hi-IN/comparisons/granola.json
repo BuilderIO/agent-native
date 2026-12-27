@@ -78,16 +78,16 @@
       "t": "Linux पर तीन लाइव कॉल में से पहली कॉल से। इसके अगले सभी कदम सही हैं।"
     },
     "alt:granola:app:yogurt.slides[1].alt": {
-      "h": "a84d7c760ce6",
-      "t": "बनाई गई कॉल का Yogurt ट्रांसक्रिप्ट, एक वक्ता की पंक्तियाँ दाईं ओर और दूसरे की बाईं ओर Them के नीचे"
+      "h": "f0f3a25f1ea7",
+      "t": "Yogurt के सारांश का क्लोज़-अप। आगे के कदम: John शुक्रवार, 15 जनवरी तक बुकिंग फ़ॉर्म की जाँच करेगा, Sam मंगलवार, 12 जनवरी तक फ़ोटो लाइसेंस भेजेगा, और Priya गुरुवार, 14 जनवरी तक लॉन्च ईमेल लिखेगी"
     },
     "alt:granola:app:yogurt.slides[1].caption": {
-      "h": "fa51e181af47",
-      "t": "आपकी अपनी पंक्तियाँ दाईं ओर बैठती हैं। दूसरा व्यक्ति Them है।"
+      "h": "a94b817e4ef8",
+      "t": "Linux पर हमारी पहली कॉल के बाद Yogurt ने हर कार्य के लिए एक जिम्मेदार व्यक्ति और तारीख़ दी। उसके अगले दो सारांशों में ग़लतियाँ थीं।"
     },
     "alt:granola:app:yogurt.slides[2].alt": {
-      "h": "4494dbf9daac",
-      "t": "रिकॉर्डिंग के दौरान Yogurt मीटिंग, “My notes” के नीचे टाइप किया नोट “ask Priya about the old logo”"
+      "h": "a84d7c760ce6",
+      "t": "बनाई गई कॉल का Yogurt ट्रांसक्रिप्ट, एक वक्ता की पंक्तियाँ दाईं ओर और दूसरे की बाईं ओर Them के नीचे"
     },
     "alt:granola:app:yogurt.rev.intro": {
       "h": "626de31c07af",
@@ -676,6 +676,14 @@
     "gr:alternatives/granola:Yogurt:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "बहुत कम रिपोर्ट"
+    },
+    "alt:granola:app:yogurt.slides[2].caption": {
+      "h": "fa51e181af47",
+      "t": "आपकी अपनी पंक्तियाँ दाईं ओर बैठती हैं। दूसरा व्यक्ति Them है।"
+    },
+    "alt:granola:app:yogurt.slides[3].alt": {
+      "h": "4494dbf9daac",
+      "t": "रिकॉर्डिंग के दौरान Yogurt मीटिंग, “My notes” के नीचे टाइप किया नोट “ask Priya about the old logo”"
     }
   }
 }

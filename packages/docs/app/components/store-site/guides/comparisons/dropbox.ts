@@ -255,13 +255,13 @@ export const dropbox: GuideData = {
     ],
     [
       "What happens in Syncthing if I edit the same file on two devices?",
-      "Syncthing keeps both copies and puts “sync-conflict” in one filename. Compare the two and decide which changes to keep.",
+      "**Syncthing keeps both copies** and puts “sync-conflict” in one filename. It leaves you to decide which edits to keep.",
       "How Syncthing handles conflicts",
       "https://docs.syncthing.net/users/syncing.html",
     ],
     [
       "How do I move to Syncthing?",
-      "Try one folder first. Make it available offline, copy it out of your Dropbox folder, share that copy with Syncthing between two computers, and use it for a week before you cancel anything. To move to Nextcloud instead, put a copy in a folder on your server and share from there.",
+      "**Make the Dropbox folder available offline**, then copy it outside Dropbox. Share that copy through Syncthing and accept it on the other computer.\n\nFor Nextcloud, put a copy in a folder on your server and share it from there.",
       "Syncthing’s documentation",
       "https://docs.syncthing.net/",
     ],

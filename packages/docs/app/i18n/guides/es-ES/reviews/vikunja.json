@@ -81,8 +81,8 @@
       "t": "**Las apps para móviles aún no están listas.** Android tiene una versión de prueba y la app para iPhone todavía no está disponible, así que, si su lista de tareas está en el móvil, siga con Todoist."
     },
     "rev:vikunja:v.bad[2]": {
-      "h": "3a817a034034",
-      "t": "**Comprueba tus fechas.** No puede repetirse con una regla como el primer martes del mes, y una importación CSV puede eliminar reglas recurrentes como “every Friday” sin fecha, sin repetición y sin avisar."
+      "h": "19a61a6f7f5f",
+      "t": "**Las fechas repetidas tienen límites y pueden desaparecer al importar CSV.** Vikunja no puede repetir con una regla como el primer martes del mes, y nuestra importación CSV eliminó “todos los viernes” sin fecha, sin repetición y sin aviso."
     },
     "rev:vikunja:win.alt": {
       "h": "79d03d9025f0",
@@ -113,8 +113,8 @@
       "t": "Qué importa"
     },
     "rev:vikunja:compat.table.takeaway": {
-      "h": "bee3a2bf6a7d",
-      "t": "Revise todas las tareas importadas antes de borrar nada en Todoist."
+      "h": "dd931853f23f",
+      "t": "Aquí no se probó ni la importación directa de Todoist ni una exportación CSV real de Todoist, y nuestro CSV de dos filas eliminó una fecha repetida sin avisar."
     },
     "rev:vikunja:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -137,16 +137,16 @@
       "t": "Funciona tras asignar las columnas"
     },
     "rev:vikunja:compat.table.row[1].c[1]": {
-      "h": "c277457fa38a",
-      "t": "Asigna tú mismo las columnas de título y fecha de vencimiento (dejando la prioridad sin asignar) para que los nombres y las fechas simples se importen limpios. Las etiquetas en el título permanecen como texto plano, y **las fechas repetidas como “every Friday” pueden llegar sin fecha, sin repetición y sin avisar**."
+      "h": "75e7e5386456",
+      "t": "Establece tú mismo las columnas de título y fecha de vencimiento (en nuestro CSV de dos filas, dejar la prioridad sin asignar trajo ambos nombres y la fecha simple, mientras que una etiqueta como @Rooms se quedó en el título). **Las fechas repetidas como “todos los viernes” pueden llegar sin fecha, sin repetición y sin aviso**."
     },
     "rev:vikunja:story:sharing-in-vikunja.heading": {
       "h": "9a3f2bf6abb9",
       "t": "¿Puedo compartir un proyecto en Vikunja?"
     },
     "rev:vikunja:story:sharing-in-vikunja.body": {
-      "h": "06d3cfeaffa7",
-      "t": "**Sí, pero es posible que las opciones gratuitas para compartir de Todoist ya sean suficientes.** Todoist permite que hasta cinco personas accedan a cada uno de cinco proyectos personales, además de cinco proyectos de equipo.\n\nVikunja tiene sentido cuando eso se te queda corto o si quieres tener las tareas en tu propio servidor, donde compartir es gratis y no hay límite de personas. No hemos compartido ningún proyecto personalmente.\n\nPuedes compartir con una persona, con un equipo o mediante un enlace que funciona sin cuenta. Tú decides si cada persona solo puede ver el proyecto o también puede añadir tareas. Además, puedes proteger un enlace con contraseña o eliminarlo para revocar el acceso. En nuestra instancia autoalojada en Linux, el panel mostraba vacías las listas de usuarios y de equipos y un botón para compartir por enlace; no creamos ningún enlace ni compartimos nada.\n\n**Comprueba el plan si vas a usar su alojamiento de pago.** El plan de €4 solo permite compartir mediante enlace.\n\nCompartir entre cuentas cuesta desde €10 al mes para un máximo de cinco personas."
+      "h": "7b2035d4d9a3",
+      "t": "**Sí, pero el uso compartido gratuito de Todoist puede ser suficiente.** Todoist permite hasta cinco personas en cada uno de cinco proyectos personales, con cinco proyectos de equipo adicionales.\n\nVikunja tiene sentido cuando superas eso, o cuando quieres las tareas en tu propio servidor, donde compartir es gratuito para cualquier número de personas. Nosotros no hemos compartido un proyecto.\n\nPuedes compartir con una persona, con un equipo o mediante un enlace que funciona sin cuenta. Tú decides si cada uno solo puede mirar o también puede añadir tareas, y puedes poner una contraseña a un enlace o eliminarlo para terminar el acceso. En nuestra instancia Linux autohospedada, el panel mostró listas vacías de usuarios y equipos y un botón para compartir por enlace; no creamos ningún enlace y no compartimos nada.\n\n**El alojamiento de pago divide el uso compartido por plan.** El plan de €4 solo comparte por enlace, mientras que compartir entre cuentas empieza en €10 al mes para hasta cinco personas."
     },
     "rev:vikunja:story:sharing-in-vikunja.credit[0]": {
       "h": "a2d53a534aab",
@@ -209,8 +209,8 @@
       "t": "¿Puede Vikunja repetir tareas y enviarme recordatorios?"
     },
     "rev:vikunja:story:repeating-in-vikunja.body": {
-      "h": "b3131157676f",
-      "t": "**Funciona bien con «cada 2 semanas», pero no con «cada tercer viernes».** Después, compruebe la fecha de vencimiento, porque «cada 2 semanas» también la establece para hoy.\n\nUna tarea puede repetirse el mismo día de cada mes, pero todavía no se admiten reglas más complejas. Siga con Todoist si depende de ellas.\n\n**Los recordatorios son gratis, pero el correo electrónico requiere configuración.** Puede añadir varios a una tarea y aparecen en la app.\n\nPara recibirlos por correo electrónico, hay que configurar el servidor para que los envíe. La versión de prueba para Android también le avisa en el teléfono.\n\nEn Todoist, hace falta un plan de pago para añadir un recordatorio independiente a una tarea."
+      "h": "823ae241199e",
+      "t": "**Bien para “cada 2 semanas”, pero no para “cada tercer viernes”.** Escribir “cada 2 semanas” también pone la fecha de vencimiento en hoy.\n\nUna tarea puede repetirse el mismo día cada mes, pero las reglas más complicadas aún no están admitidas. Quédate con Todoist si dependes de ellas.\n\n**Los recordatorios son gratuitos, pero el correo electrónico requiere configuración.** Puedes añadir varios a una tarea, y aparecen en la app.\n\nPara el correo electrónico, el servidor tiene que estar configurado para enviarlo. Su versión de prueba para Android también te recuerda en el móvil.\n\nEn Todoist, un recordatorio separado para una tarea necesita un plan de pago."
     },
     "rev:vikunja:story:repeating-in-vikunja.img[0].alt": {
       "h": "1816a58d66ea",

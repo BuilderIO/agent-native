@@ -78,16 +78,16 @@
       "t": "من أول مكالمة مباشرة من المكالمات الثلاث على نظام Linux. جميع خطواته التالية صحيحة."
     },
     "alt:granola:app:yogurt.slides[1].alt": {
-      "h": "a84d7c760ce6",
-      "t": "نص Yogurt المفرغ للمكالمة المختلقة، مع أسطر متحدث على اليمين وأسطر الآخر على اليسار تحت Them"
+      "h": "f0f3a25f1ea7",
+      "t": "صورة مقربة لملخص Yogurt. الخطوات التالية: يختبر John نموذج الحجز بحلول يوم الجمعة، 15 يناير، ويرسل Sam تراخيص الصور بحلول يوم الثلاثاء، 12 يناير، وتكتب Priya رسالة الإطلاق الإلكترونية بحلول يوم الخميس، 14 يناير"
     },
     "alt:granola:app:yogurt.slides[1].caption": {
-      "h": "fa51e181af47",
-      "t": "أسطرك الخاصة تجلس على اليمين. الشخص الآخر هو Them."
+      "h": "a94b817e4ef8",
+      "t": "أعطى Yogurt كل مهمة مالكا وتاريخا بعد مكالمتنا الأولى على Linux. وكان في الملخصين التاليين أخطاء."
     },
     "alt:granola:app:yogurt.slides[2].alt": {
-      "h": "4494dbf9daac",
-      "t": "اجتماع Yogurt أثناء التسجيل، مع الملاحظة المكتوبة “ask Priya about the old logo” تحت My notes"
+      "h": "a84d7c760ce6",
+      "t": "نص Yogurt المفرغ للمكالمة المختلقة، مع أسطر متحدث على اليمين وأسطر الآخر على اليسار تحت Them"
     },
     "alt:granola:app:yogurt.rev.intro": {
       "h": "626de31c07af",
@@ -676,6 +676,14 @@
     "gr:alternatives/granola:Yogurt:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "تقارير قليلة جدا"
+    },
+    "alt:granola:app:yogurt.slides[2].caption": {
+      "h": "fa51e181af47",
+      "t": "أسطرك الخاصة تجلس على اليمين. الشخص الآخر هو Them."
+    },
+    "alt:granola:app:yogurt.slides[3].alt": {
+      "h": "4494dbf9daac",
+      "t": "اجتماع Yogurt أثناء التسجيل، مع الملاحظة المكتوبة “ask Priya about the old logo” تحت My notes"
     }
   }
 }

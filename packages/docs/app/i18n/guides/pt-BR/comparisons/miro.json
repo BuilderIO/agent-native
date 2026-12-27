@@ -29,16 +29,16 @@
       "t": "**As pessoas podem votar onde estão as ideias.** O Miro lista votação e um cronômetro a partir do Starter. Você pode dar a todos alguns minutos para escolher quais sugestões discutir."
     },
     "alt:miro:orig.rev.bad[0]": {
-      "h": "7d7c2f03581b",
-      "t": "**Convidar um membro da equipe pode aumentar sua conta.** O Miro cobra por assentos de membros em planos pagos. Confira se um link de visitante resolve antes de adicionar um cliente à sua equipe."
+      "h": "b534d1b8f60d",
+      "t": "**Convidar um membro da equipe pode aumentar sua conta.** O Miro cobra por assentos de membros nos planos pagos, mesmo quando um link de visitante seria suficiente para um cliente."
     },
     "alt:miro:orig.rev.bad[1]": {
       "h": "593474d22db4",
       "t": "**Encontrar uma ideia antiga pode demorar mais.** Um usuário do Miro diz que leva mais tempo para encontrar o desenho de um colega no quadro do que para encontrar texto em um documento."
     },
     "alt:miro:orig.rev.bad[2]": {
-      "h": "ed901ea00f94",
-      "t": "**Visitantes só podem olhar no Free.** O Miro lista edição de visitantes a partir do Starter. Confira seu plano antes de convidar clientes a adicionar ideias a um quadro."
+      "h": "2642a9f14a47",
+      "t": "**Visitantes só podem olhar no Free.** O Miro lista edição de visitantes a partir do Starter, então clientes não podem adicionar ideias a um quadro no plano gratuito."
     },
     "alt:miro:orig.rev.q[0].text": {
       "h": "1453930b6b09",
@@ -169,8 +169,8 @@
       "t": "**Você vai conduzir o workshop sozinho.** O plano gratuito do Excalidraw não lista votação nem cronômetro, então você conta mãos e olha o relógio."
     },
     "alt:miro:app:excalidraw.rev.bad[1]": {
-      "h": "d00946a3d2c7",
-      "t": "**Salve um arquivo para cada quadro.** O Excalidraw gratuito mantém um desenho no navegador, e limpar seus dados pode apagá-lo. O Excalidraw lista pastas online no Plus."
+      "h": "226fcad381ee",
+      "t": "**O Excalidraw gratuito mantém apenas um desenho no navegador.** Limpar os dados do navegador pode apagá-lo; o Excalidraw lista pastas online no Plus."
     },
     "alt:miro:app:excalidraw.rev.bad[2]": {
       "h": "312da7966dae",

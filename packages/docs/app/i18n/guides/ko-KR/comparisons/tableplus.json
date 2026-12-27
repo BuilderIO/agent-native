@@ -57,8 +57,8 @@
       "t": "**쿼리 계획은 읽는 데 손이 더 갑니다.** 시각 계획은 여전히 TablePlus의 요청입니다. PostgreSQL에서는 직접 EXPLAIN을 실행해 반환 텍스트를 읽을 수 있습니다."
     },
     "alt:tableplus:orig.rev.bad[2]": {
-      "h": "3e368d571c9d",
-      "t": "**데이터베이스를 먼저 확인하세요.** TablePlus는 지원하는 데이터베이스 가운데 Firebird나 Teradata를 나열하지 않습니다. DBeaver Community는 둘 다 나열합니다."
+      "h": "d07b644a05f8",
+      "t": "**TablePlus는 Firebird나 Teradata를 명시하지 않습니다.** DBeaver Community는 둘 다 명시합니다."
     },
     "alt:tableplus:orig.rev.q[0].text": {
       "h": "b1c36d994d3c",

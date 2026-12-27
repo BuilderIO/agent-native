@@ -81,8 +81,8 @@
       "t": "DaVinci Resolve peut-il remplacer After Effects ?"
     },
     "alt:after-effects:orig.rev.qa[0].a": {
-      "h": "623d1b25a989",
-      "t": "**Cela dépend de votre utilisation des effets.** Une personne qui a étudié de nombreux outils concurrents pense que Resolve pourrait remplacer Premiere, mais n’a toujours pas trouvé de remplaçant à After Effects.\n\nEssayez de recréer l’un de vos plans habituels avant de résilier votre abonnement."
+      "h": "1ca99929217f",
+      "t": "**Cela dépend de votre recours aux effets.** Une personne qui a examiné de nombreux concurrents pense que Resolve pourrait remplacer Premiere, mais n’a toujours pas trouvé de remplaçant pour After Effects."
     },
     "alt:after-effects:orig.rev.qa[0].sources[0]": {
       "h": "5eb1ff08c44d",
@@ -105,8 +105,8 @@
       "t": "EffectCraft est une application gratuite et open source pour créer des titres, des animations graphiques et des effets visuels. **Les calques, les images clés et l’Éditeur de graphiques vous sembleront familiers** si vous connaissez After Effects."
     },
     "alt:after-effects:app:effectcraft.unique": {
-      "h": "234867f40e85",
-      "t": "**EffectCraft est la seule des deux applications gratuites à ouvrir les projets After Effects.** Servez-vous-en pour examiner un ancien projet, pas pour le terminer. Quand nous avons rétabli les liens vers des clips manquants puis enregistré le projet, des séquences ont disparu. Commencez donc par exporter les plans terminés dans After Effects."
+      "h": "f3281887a0bb",
+      "t": "**EffectCraft est la seule des deux applications gratuites qui ouvre les projets After Effects.** Le fait de relier à nouveau les clips manquants et d’enregistrer a supprimé des calques vidéo ou laissé des barres de couleur dans nos projets, donc les plans terminés doivent encore être rendus dans After Effects."
     },
     "alt:after-effects:app:effectcraft.good": {
       "h": "2c7670166edd",
@@ -157,8 +157,8 @@
       "t": "**L'export MP4 peut échouer.** L'export MP4 H.264 a échoué à chaque essai dans l'édition installée par Get ; ProRes a fonctionné, mais vous devrez convertir ce gros fichier avant de le publier en ligne."
     },
     "alt:after-effects:app:effectcraft.rev.bad[1]": {
-      "h": "7b0cf5018f39",
-      "t": "**Les longs rendus demandent beaucoup de mémoire.** Sans carte graphique, un film d'une minute a utilisé environ 8 GB, exportez donc par courtes sections sur un ordinateur peu doté en mémoire."
+      "h": "8db4fe722e51",
+      "t": "**Les longs rendus exigent beaucoup de mémoire.** Sans carte graphique, un film d’une minute a utilisé environ 8 GB au pic, laissant peu de place pour d’autres applications sur un ordinateur de 8 GB."
     },
     "alt:after-effects:app:effectcraft.rev.bad[2]": {
       "h": "f66ebd5fd17d",
@@ -289,8 +289,8 @@
       "t": "Puis-je monter une vidéo entière dans HyperFrames ?"
     },
     "alt:after-effects:app:hyperframes.rev.qa[0].a": {
-      "h": "87a58cf25ff6",
-      "t": "**Oui, mais essayez d’abord avec vos propres vidéos.** Une personne a terminé une vidéo entière dans HyperFrames, mais a trouvé la timeline terriblement lente sous Linux."
+      "h": "3e21c820ef33",
+      "t": "**Oui, même si l’édition de la timeline peut sembler lente.** Une personne a terminé une vidéo entière dans HyperFrames, mais a trouvé la timeline douloureusement lente sous Linux."
     },
     "alt:after-effects:app:hyperframes.rev.qa[0].sources[0]": {
       "h": "98985d8348fd",
@@ -325,8 +325,8 @@
       "t": "Ce que EffectCraft lit dans un projet After Effects"
     },
     "alt:after-effects:compat.table.takeaway": {
-      "h": "bc8d724f1c28",
-      "t": "Rendez les plans terminés dans After Effects avant de transférer un projet inachevé."
+      "h": "c619a5fe37ba",
+      "t": "Aucune des deux applications gratuites ne transfère proprement les projets vidéo terminés ; rendez d’abord les plans terminés dans After Effects."
     },
     "alt:after-effects:compat.table.caption": {
       "h": "1da021f2ba39",
@@ -345,8 +345,8 @@
       "t": "13 sur 16 correspondaient à l’ouverture"
     },
     "alt:after-effects:compat.table.row[0].c[1]": {
-      "h": "b4c8d5bd74b7",
-      "t": "Les projets s'ouvrent, même si certains diffèrent de l'original et que les clips vidéo doivent être reliés. L'enregistrement après liaison **a supprimé des calques vidéo ou laissé After Effects afficher des barres de couleur dans nos projets** ; placer les clips dans le même dossier que le projet peut ramener la vidéo."
+      "h": "9009208bc20a",
+      "t": "Les projets s’ouvrent, même si certains diffèrent et si les clips vidéo doivent être reliés à nouveau ; enregistrer après le relinkage a **supprimé des calques vidéo ou laissé After Effects afficher des barres de couleur dans nos projets**. Lorsque After Effects affichait des barres de couleur, placer les clips dans le même dossier que le projet a ramené la vidéo dans l’unique projet essayé."
     },
     "alt:after-effects:compat.table.row[1].c[0]": {
       "h": "d6b2879e9da5",
@@ -377,8 +377,8 @@
       "t": "Un graphique des heures de clarté dans After Effects, avec l’Éditeur de graphiques ouvert en dessous"
     },
     "cmp:after-effects:takeaway": {
-      "h": "329c967ecda0",
-      "t": "**Choisissez EffectCraft pour créer des titres, des bandeaux et des compositions graphiques en calques** pour votre propre chaîne, si vous en avez assez de payer chaque mois. Commencez par un nouveau projet et gardez votre projet avec une échéance dans son application actuelle.\n\n**Choisissez HyperFrames si vous refaites sans cesse la même vidéo** avec de nouveaux mots ou chiffres, ou si vous travaillez déjà avec un agent de programmation.\n\n**Restez sur After Effects si vos clients vous envoient des fichiers .aep, si votre style dépend de plug-ins payants**, ou si un retard de livraison vous coûterait plus cher que l’abonnement. Aucune des deux applications gratuites n’exécute les plug-ins After Effects ni ne peut terminer en toute fiabilité un projet client."
+      "h": "6e709bf75258",
+      "t": "**Choisissez EffectCraft pour les titres, les bandeaux inférieurs et les graphismes en calques** sur votre propre chaîne, si vous en avez assez de payer chaque mois. Ses éditeurs la qualifient encore d’alpha et ne la recommandent pas encore pour le travail sous délai.\n\n**Choisissez HyperFrames si vous créez sans cesse la même vidéo** avec de nouveaux mots ou nombres, ou si vous travaillez déjà avec un agent de codage.\n\n**Restez avec After Effects si des clients vous envoient des fichiers .aep, si votre rendu dépend de plugins payants**, ou si une livraison tardive coûte plus cher que l’abonnement. Aucune des deux applications gratuites n’exécute les plugins After Effects ni ne peut être fiable pour terminer un projet client."
     },
     "cmp:after-effects:method": {
       "h": "0dce4f63ba16",
@@ -433,8 +433,8 @@
       "t": "Cette option est désactivée dans HyperFrames jusqu’à ce que vous l’activiez."
     },
     "cmp:after-effects:row:open-aep.note": {
-      "h": "fac0ad69e312",
-      "t": "EffectCraft les ouvre et indique d’abord les éléments non pris en charge, mais vérifiez le résultat avant d’enregistrer. HyperFrames ne peut pas les ouvrir : exportez les éléments dont vous avez besoin ou recréez l’animation."
+      "h": "fe87d52e1319",
+      "t": "EffectCraft les ouvre et liste ce qu’il ne prend pas en charge, même si certains différaient à l’ouverture et si le relinkage vidéo a cassé nos 20 projets enregistrés. HyperFrames ne peut pas ouvrir les fichiers .aep, donc rendez les plans terminés ou reconstruisez l’animation."
     },
     "cmp:after-effects:row:plug-ins.note": {
       "h": "5ef2ca8f2b1f",
@@ -501,8 +501,8 @@
       "t": "Combien coûte After Effects ?"
     },
     "cmp:after-effects:qa[0][1]": {
-      "h": "b7b6fd880583",
-      "t": "**Il est inclus dans un abonnement Adobe, sans prix d’achat unique.** Adobe modifie souvent ses offres et ses forfaits. Consultez sa page avant de vous décider. EffectCraft et HyperFrames sont gratuits."
+      "h": "09d138521ae0",
+      "t": "**Il vient avec un abonnement Adobe, et il n’y a pas de prix unique.** Adobe change souvent ses formules et ses offres, tandis qu’EffectCraft et HyperFrames sont gratuits."
     },
     "cmp:after-effects:qa[0][2]": {
       "h": "b1dc79ebdd44",
@@ -513,8 +513,8 @@
       "t": "Puis-je envoyer un projet EffectCraft à quelqu’un qui utilise After Effects ?"
     },
     "cmp:after-effects:qa[1][1]": {
-      "h": "7a97e8ae4ccf",
-      "t": "**Vous pouvez enregistrer un fichier .aep, mais vérifiez-le dans After Effects avant de l’envoyer.** Quand nous avons sélectionné de nouveau les clips manquants, des calques ont disparu ou des barres de couleur ont remplacé les images.\n\nSi vous ne faites que modifier un titre, ne touchez pas aux clips manquants. Tous les projets enregistrés de cette façon ont conservé leurs vidéos."
+      "h": "44d21c38e7d1",
+      "t": "**Pas en toute sécurité s’il contient de la vidéo.** Reconnecter les clips manquants et enregistrer a supprimé des calques vidéo ou laissé des barres de couleur dans nos 20 projets de retour dans After Effects.\n\nPour un changement portant seulement sur un titre, laisser les clips manquants tranquilles a conservé les vidéos dans les 20 projets."
     },
     "cmp:after-effects:qa[1][2]": {
       "h": "4626a8007a73",
@@ -537,8 +537,8 @@
       "t": "Lequel peut exporter un titre sur fond transparent ?"
     },
     "cmp:after-effects:qa[3][1]": {
-      "h": "82352d743c50",
-      "t": "**Les trois le peuvent.** Dans EffectCraft, masquez les calques d’arrière-plan et exportez en ProRes 4444. Cela a fonctionné depuis la ligne de commande sur un Mac, mais nous ne l’avons pas essayé dans l’édition que vous installez avec Get.\n\nDans HyperFrames, laissez l’arrière-plan vide et exportez en MOV pour un logiciel de montage vidéo ou en WebM pour une page web.\n\nUtilisez ces formats au lieu du MP4 H.264 standard si vous avez besoin de transparence."
+      "h": "0134a80d8473",
+      "t": "**Les trois le peuvent.** Dans EffectCraft, masquez les calques d’arrière-plan et exportez en ProRes 4444 ; cela a fonctionné en ligne de commande sur un Mac, même si nous ne l’avons pas essayé dans l’édition que Get installe.\n\nDans HyperFrames, laissez l’arrière-plan vide et exportez un MOV pour un éditeur vidéo ou un WebM pour une page web.\n\nUtilisez ces formats plutôt que le H.264 MP4 standard si vous avez besoin de transparence."
     },
     "cmp:after-effects:qa[3][2]": {
       "h": "33d427a3b2a4",
@@ -561,20 +561,12 @@
       "t": "Que dois-je demander à un client en plus du fichier .aep ?"
     },
     "cmp:after-effects:qa[5][1]": {
-      "h": "6d33ca8f18b5",
-      "t": "**Les vidéos, les polices et un film de référence.** Dans After Effects, utilisez File > Dependencies > Collect Files pour rassembler le projet et ses vidéos. Demandez aussi les noms des polices et un film afin de repérer les polices manquantes ou un calque qui a bougé."
+      "h": "ff1dee7b1ab5",
+      "t": "**Les séquences, les polices et un film de référence.** Utilisez File > Dependencies > Collect Files dans After Effects pour le projet et les séquences, et demandez séparément les noms de polices et un film de référence pour repérer le texte manquant ou les calques décalés."
     },
     "cmp:after-effects:qa[5][2]": {
       "h": "71ff76f06b0d",
       "t": "Guide d’Adobe pour rassembler les fichiers"
-    },
-    "gr:alternatives/after-effects:Adobe After Effects:Development.s": {
-      "h": "18116431e81a",
-      "t": "Nous avons confirmé des mises à jour d’After Effects dans cinq mois : janvier, avril, juin, septembre et novembre 2026. Nous n’avons pas trouvé de dates de version pour les sept autres."
-    },
-    "gr:alternatives/after-effects:Adobe After Effects:Development.st": {
-      "h": "5f1009f86533",
-      "t": "Aucun historique public"
     },
     "gr:alternatives/after-effects:HyperFrames:Compatibility.s": {
       "h": "812d8622d20c",

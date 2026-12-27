@@ -161,8 +161,8 @@
       "t": "**Ihre Designer-Gewohnheiten übertragen sich.** Der Guide von MaterialCraft beschreibt, wie man nach einem Block sucht, ihn verbindet und ihn in einem Panel rechts anpasst."
     },
     "alt:substance-3d-designer:app:materialcraft.bad": {
-      "h": "70c15fa08204",
-      "t": "**Testen Sie ein Muster in voller Größe, bevor Sie darauf aufbauen.** Ein Block, der in der Vorschau gut aussieht, kann scheitern, wenn Sie eine detailliertere Textur benötigen."
+      "h": "3b1718346e8b",
+      "t": "**Manche Blöcke scheitern bei höheren Auflösungen.** Ein Muster, das in kleiner Größe gut in der Vorschau erscheint, kann mit einem Fehler abbrechen, wenn du die Auflösung erhöhst."
     },
     "alt:substance-3d-designer:app:materialcraft.slides[0].alt": {
       "h": "58ef3c1b6bab",
@@ -181,8 +181,8 @@
       "t": "Ein glasiertes grünes Kachelmuster auf einer Vorschau-Kugel, gerendert in MaterialCraft"
     },
     "alt:substance-3d-designer:app:materialcraft.rev.intro": {
-      "h": "a2527d92882b",
-      "t": "Bewahren Sie eine Sicherungskopie Ihrer Designer-Projekte auf. Selbst eine Datei, die sich öffnen lässt, kann Ihre Änderungen beim Zurückübertragen verlieren."
+      "h": "4e18f5cb339a",
+      "t": "Selbst ein Designer-Projekt, das sich in MaterialCraft öffnet, kann auf dem Rückweg deine Bearbeitungen verlieren und Verbindungen blockieren."
     },
     "alt:substance-3d-designer:app:materialcraft.rev.good[0]": {
       "h": "5ee48c1623d9",
@@ -201,8 +201,8 @@
       "t": "**Manche fertigen Rauschen brechen bei größeren Größen.** Ein Muster, das in einer kleinen Vorschau richtig aussieht, kann scheitern, wenn Sie die Auflösung erhöhen."
     },
     "alt:substance-3d-designer:app:materialcraft.rev.bad[1]": {
-      "h": "783da9306930",
-      "t": "**Die Projektseite zeigt eine frühere Bibliothek.** Prüfen Sie die aktuelle Liste, bevor Sie sich auf ein bestimmtes Material verlassen."
+      "h": "c46582aafe22",
+      "t": "**Die Projektseite zeigt eine ältere Bibliothek.** Ihre Auflistung hat mit dem aktuellen Satz an Materialien nicht Schritt gehalten."
     },
     "alt:substance-3d-designer:app:materialcraft.rev.q[0].text": {
       "h": "081c4f63b2c1",
@@ -253,16 +253,16 @@
       "t": "Kann ich meine Designer-Projekte mitbringen?"
     },
     "alt:substance-3d-designer:compat.body": {
-      "h": "786ef481f616",
-      "t": "**Arbeiten Sie an einer Kopie und behalten Sie die ursprüngliche SBS-Datei mit ihrem Ressourcenordner.** Prüfen Sie die Texturauflösung, wenn Sie ein Projekt in Designer erneut öffnen, da MaterialCraft eine höhere Standardgröße speichern kann als das Original."
+      "h": "7bd6f33e0d15",
+      "t": "**MaterialCraft kann die gespeicherte Texturauflösung erhöhen.** Zwei unserer Kopien kehrten mit feineren Details nach Designer zurück, weil MaterialCraft 1024 Pixel speicherte, wo die Originale keine Größe festlegten (Designer verwendet standardmäßig 256 Pixel)."
     },
     "alt:substance-3d-designer:compat.evidence": {
       "h": "681317bd2c7b",
       "t": "Adobe zu SBSAR-Dateien"
     },
     "alt:substance-3d-designer:compat.table.takeaway": {
-      "h": "130a4d9cedab",
-      "t": "**Testen Sie eine einzelne Kopie erst in der neuen App und dann wieder in der alten**, bevor Sie eine Bibliothek übertragen."
+      "h": "26ab3c2b2e6f",
+      "t": "**Nur 4 von 12 Designer-Projekten kehrten aus MaterialCraft richtig aussehend zurück.** Fünf verloren Bearbeitungen und Blockverbindungen, und Material Maker öffnet keine SBS-Dateien."
     },
     "alt:substance-3d-designer:compat.table.col[0]": {
       "h": "d10f2545fa08",
@@ -349,8 +349,8 @@
       "t": "MaterialCraft bietet die meisten alltäglichen Werkzeuge und eine große Bibliothek. **Die SBSAR-Dateien von Designer übertragen Ihre Schieberegler in andere Apps.** Material Maker bietet ebenfalls die meisten Werkzeuge zum Erstellen, aber SBS gehört nicht zu den dort aufgeführten Projekttypen."
     },
     "cmp:substance-3d-designer:takeaway": {
-      "h": "12b67fef1e2c",
-      "t": "**Bleiben Sie bei Substance 3D Designer, wenn andere Personen Ihre Materialien** in Painter über SBSAR-Dateien anpassen, oder wenn Sie sich auf seine Bibliothek verlassen.\n\n**Sehen Sie sich Material Maker an, wenn Sie Materialien für Spiele erstellen** (Unity, Unreal oder Godot) und keine Designer-Projekte mitbringen müssen. Speichern Sie anfangs oft: Es stürzte einmal während unserer Arbeit ab, aber das erneute Öffnen des Projekts funktionierte.\n\n**Probieren Sie MaterialCraft, wenn Sie Materialien in einem Layout wie in Designer aufbauen möchten** und nur die fertigen Bilder brauchen."
+      "h": "58fb405db16d",
+      "t": "**Bleibe bei Substance 3D Designer, wenn andere Menschen deine Materialien** in Painter über SBSAR-Dateien anpassen oder wenn du dich auf seine Bibliothek verlässt.\n\n**Sieh dir Material Maker an, wenn du Materialien für Spiele machst** (Unity, Unreal oder Godot) und keine Designer-Projekte mitzubringen hast. Es stürzte einmal ab, bevor es bei einem erneuten Versuch funktionierte.\n\n**Probiere MaterialCraft aus, wenn du Materialien in einem Layout wie dem von Designer bauen willst** und nur die fertigen Bilder brauchst."
     },
     "cmp:substance-3d-designer:method": {
       "h": "55ccc6622471",
@@ -365,8 +365,8 @@
       "t": "Alle drei zeigen das Material während der Arbeit auf einem Modell. Das erneute Öffnen eines Material-Maker-Projekts unter Linux färbte das Modell rosa, während das flache Bild richtig blieb. Wir wissen nicht warum."
     },
     "cmp:substance-3d-designer:row:sbs-projects.note": {
-      "h": "5c04a88dd4c3",
-      "t": "Arbeiten Sie an einer Kopie und behalten Sie das Original. Alle 12 Designer-Projekte öffneten sich in MaterialCraft, 7 kehrten mit intakten Bearbeitungen nach Designer zurück, und 4 passten zum ursprünglichen Aussehen. Die Anbieter von MaterialCraft versprechen nicht, dass jede Änderung zurückgehen kann. SBS ist nicht einer der Projekttypen, die Material Maker aufführt."
+      "h": "0fb8a6b9cf73",
+      "t": "Alle 12 Designer-Projekte öffneten sich in MaterialCraft, 7 kehrten mit intakten Bearbeitungen nach Designer zurück, und 4 entsprachen dem ursprünglichen Aussehen (fünf verloren Bearbeitungen und Blockverbindungen). Die Hersteller von MaterialCraft versprechen nicht, dass jede Änderung zurückgehen kann. SBS gehört nicht zu den Projekttypen, die Material Maker auflistet."
     },
     "cmp:substance-3d-designer:row:ready-made-blocks.note": {
       "h": "eea2da0ace02",

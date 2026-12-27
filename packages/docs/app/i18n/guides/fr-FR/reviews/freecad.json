@@ -41,8 +41,8 @@
       "t": "**FreeCAD permet de pousser un nouveau projet bien au-delà de l’esquisse.** Vous pouvez créer des articulations mobiles, dessiner la pièce et planifier les opérations de fraisage.\n\nSOLIDWORKS documente le fraisage de base avec un abonnement. Pour un projet existant, la grande différence tient à votre capacité à revenir à l’esquisse à l’origine d’un trou mal placé."
     },
     "rev:freecad:takeaway": {
-      "h": "5158b517a3b5",
-      "t": "**Nous choisirions FreeCAD pour les nouvelles pièces que nous concevons nous-mêmes.** FreeCAD nous a permis de réviser la même pièce, de la mettre sur une feuille et de voir ce que la fraise laisserait derrière elle. Avant de migrer d’anciens modèles FreeCAD, essayez de modifier une dimension et vérifiez chaque fonction qui en dépend.\n\n**Nous garderions SOLIDWORKS pour les clients qui renvoient des pièces natives à réviser.** Demandez si un solide STEP suffit. Si la personne qui reprend le travail doit déplacer un trou en modifiant votre esquisse, conservez la conception originale dans SOLIDWORKS."
+      "h": "5a21e3179488",
+      "t": "**Nous passerions à FreeCAD pour de nouvelles pièces que nous fabriquons nous-mêmes.** FreeCAD nous a permis de réviser la même pièce, de la placer sur une feuille et de voir ce que l'outil de coupe laisserait derrière, même si le redimensionnement a cassé un bord arrondi sur une ancienne conception et qu'une autre n'a pas pu être convertie.\n\n**Nous garderions SOLIDWORKS pour les clients qui renvoient des pièces natives pour révision.** Demandez si un solide STEP suffit. Si la personne suivante doit déplacer un trou en modifiant votre esquisse, gardez la conception d'origine dans SOLIDWORKS."
     },
     "rev:freecad:feedback": {
       "h": "78c295fe01f5",
@@ -69,8 +69,8 @@
       "t": "**Vérifiez une trajectoire d’outil avant la découpe.** La simulation de fraisage peut révéler la matière que la fraise laissera derrière elle."
     },
     "rev:freecad:v.bad[0]": {
-      "h": "0517fe8e5952",
-      "t": "**Demandez du STEP, puis inspectez la géométrie.** FreeCAD n'a pas pu ouvrir les pièces SOLIDWORKS natives, et un assemblage STEP rouvert peut passer le contrôle de validité de FreeCAD tout en signalant un volume négatif impossible."
+      "h": "5c278df83099",
+      "t": "**Les pièces SOLIDWORKS natives ne se sont pas ouvertes, et la géométrie STEP peut se casser silencieusement.** Aucune de nos 10 pièces SOLIDWORKS ne s'est ouverte, et un assemblage STEP rouvert a passé le contrôle de validité de FreeCAD tout en signalant un volume négatif impossible."
     },
     "rev:freecad:v.bad[1]": {
       "h": "5d8fe707e3ab",
@@ -81,8 +81,8 @@
       "t": "**La tolerie exige une configuration supplémentaire.** Vous avez besoin de l'extension SheetMetal et d'une dépendance Python, qu'il a fallu installer à la main quand le catalogue intégré de FreeCAD ne se chargeait pas."
     },
     "rev:freecad:v.bad[3]": {
-      "h": "889f4a2721a8",
-      "t": "**Enregistrez avant de redimensionner un gros modèle.** FreeCAD a planté une fois pendant le redimensionnement d'un modèle lourd, même si rouvrir et réessayer a fonctionné."
+      "h": "5668eb6df57e",
+      "t": "**FreeCAD a planté lors de la mise à l'échelle d'un gros modèle.** Il a planté une fois lors de nos quatre essais chronométrés et une autre fois lors d'un essai antérieur, même si un nouvel essai a réussi."
     },
     "rev:freecad:win.alt": {
       "h": "363fb836fc74",
@@ -121,8 +121,8 @@
       "t": "Une équerre grise à deux trous dans FreeCAD. La vue passe d’un angle à une vue du dessus, puis revient à l’angle initial."
     },
     "rev:freecad:perf": {
-      "h": "c5a1f6fb5075",
-      "t": "**SolidCraft semble beaucoup plus réactif que FreeCAD** à l'ouverture et à l'export d'un gros assemblage STEP. FreeCAD peut sembler légèrement plus rapide pour redimensionner tout le modèle, mais enregistrez d'abord, car le nôtre a planté une fois pendant un redimensionnement.\n\nSOLIDWORKS n'est pas chronométré ici car il ne fonctionne que sous Windows, et les vitesses peuvent différer sur d'autres modèles."
+      "h": "0b4ca7e3b9b6",
+      "t": "**SolidCraft semble beaucoup plus réactif que FreeCAD** lorsqu'il ouvre et exporte un gros assemblage STEP. FreeCAD était légèrement plus rapide pour mettre tout le modèle à l'échelle, même s'il a planté une fois pendant cette tâche.\n\nSOLIDWORKS n'est pas chronométré ici car il ne fonctionne que sous Windows, et les vitesses peuvent différer sur d'autres modèles."
     },
     "rev:freecad:method[0][0]": {
       "h": "3dc60a2d4a71",
@@ -169,8 +169,8 @@
       "t": "Puis-je renvoyer une pièce modifiée dans SOLIDWORKS ?"
     },
     "rev:freecad:compat.body": {
-      "h": "4d57c3d6a6df",
-      "t": "Nous n’avons pas ouvert dans SOLIDWORKS une copie enregistrée dans FreeCAD. **Demandez à l’autre personne de vérifier le fichier de son côté** avant de vous y fier."
+      "h": "47d725c4c302",
+      "t": "**Le retour vers SOLIDWORKS n'a pas été testé.** Nous avons rouvert les copies enregistrées par FreeCAD uniquement dans FreeCAD, pas dans SOLIDWORKS."
     },
     "rev:freecad:compat.evidence": {
       "h": "d789da2fc069",
@@ -181,8 +181,8 @@
       "t": "Ce que vous apportez"
     },
     "rev:freecad:compat.table.takeaway": {
-      "h": "e0f6fee796de",
-      "t": "Demandez un fichier STEP, conservez l’original SOLIDWORKS et vérifiez une dimension connue avant d’envoyer un fichier STEP. Nous n’avons pas testé le renvoi d’une pièce modifiée vers SOLIDWORKS."
+      "h": "de4e69d03231",
+      "t": "**Les pièces SOLIDWORKS natives ne se sont pas ouvertes (0 sur 10), et nous n'avons pas testé le retour d'une copie STEP FreeCAD vers SOLIDWORKS.** STEP apporte la forme solide sans esquisses ni contraintes."
     },
     "rev:freecad:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -197,8 +197,8 @@
       "t": "Refusé pour les 10 fichiers essayés, ouverture uniquement"
     },
     "rev:freecad:compat.table.row[0].c[1]": {
-      "h": "4001b9f8e0b6",
-      "t": "**Demandez une copie STEP.** Aucune de nos pièces natives ne s’est ouverte, et nous n’avons pas essayé d’ouvrir un assemblage natif."
+      "h": "4bff94d17c35",
+      "t": "**Aucune de nos 10 pièces natives ne s'est ouverte**, et nous n'avons pas essayé d'assemblage natif. Une copie STEP est requise à la place."
     },
     "rev:freecad:compat.table.row[1].c[0]": {
       "h": "bec9d8cd1e0b",
@@ -221,8 +221,8 @@
       "t": "Motif plat et trous exportés"
     },
     "rev:freecad:compat.table.row[3].c[1]": {
-      "h": "465ef27b792d",
-      "t": "Déplier une pièce pliée exporte un DXF plat avec ses découpes de trous intacts. Confirmez le surépaisseur de pliage avec votre atelier avant de découper, car nous n'avons plié aucune pièce physique."
+      "h": "4d8b23d37282",
+      "t": "Déplier une pièce pliée peut exporter un DXF plat avec ses découpes de trous intactes (les nôtres ont conservé les cinq), même si nous n'avons pas plié une pièce physique pour vérifier la marge de pliage."
     },
     "rev:freecad:story:resize-a-part.heading": {
       "h": "2f179b8c53ff",
@@ -269,8 +269,8 @@
       "t": "Puis-je obtenir un développé à plat pour un atelier de tôlerie ?"
     },
     "rev:freecad:story:flat-pattern.body": {
-      "h": "2a7ac586fee1",
-      "t": "**Oui, avec l’extension gratuite SheetMetal.** Vous pouvez déplier une pièce pliée et envoyer un DXF à plat à l’atelier.\n\nNotre équerre a conservé ses cinq trous, mais nous n’avons pas plié de pièce physique. Confirmez la valeur de déduction de pli avec l’atelier avant la découpe."
+      "h": "4d27cf484277",
+      "t": "**Oui, avec l'extension gratuite SheetMetal.** Vous pouvez déplier une pièce pliée et envoyer un DXF plat à l'atelier.\n\nLe DXF plat de notre équerre a conservé ses cinq trous, même si nous n'avons pas plié une pièce physique pour vérifier la marge de pliage."
     },
     "rev:freecad:story:flat-pattern.img[0].alt": {
       "h": "c8dc95b2fd04",
@@ -281,8 +281,8 @@
       "t": "Puis-je planifier les découpes pour une fraiseuse CNC ?"
     },
     "rev:freecad:story:milling.body": {
-      "h": "d1b37eec21c3",
-      "t": "**FreeCAD est utile pour repérer les problèmes avant de découper.** La simulation a montré deux lamelles de matière laissées dans les coins.\n\nPrévoyez des opérations séparées pour les poches, les profils extérieurs et les trous filetés, et configurez d'abord votre profil de machine. Nous n'avons pas vérifié le G-code de FreeCAD sur une fraiseuse physique."
+      "h": "3c519bdbe7f6",
+      "t": "**FreeCAD est utile pour repérer les problèmes avant de couper.** La simulation a montré deux lamelles de matière laissées dans les coins.\n\nNotre programme GRBL ne couvrait que la poche et le profil extérieur, en laissant les trous filetés pour une opération séparée, et FreeCAD a averti que la machine était manquante. Nous n'avons pas vérifié le G-code de FreeCAD sur une fraiseuse physique."
     },
     "rev:freecad:story:milling.img[0].alt": {
       "h": "b11c9ad41eef",
@@ -321,8 +321,8 @@
       "t": "Puis-je fournir un plan d’atelier réalisé dans FreeCAD ?"
     },
     "rev:freecad:qa[2][1]": {
-      "h": "a695168151d6",
-      "t": "**Utilisez un gabarit TechDraw avec un cartouche.** Nous avons placé les vues et les cotes dans l’application, puis exporté un PDF. Vérifiez les matériaux et tolérances indiqués dans l’exemple du gabarit, et ajoutez toute cote manquante avant de l’envoyer."
+      "h": "029a2e9dea3a",
+      "t": "**Utilisez un modèle TechDraw avec un cartouche.** Les modèles incluent des valeurs d'exemple de matériau et de tolérance, et les filets de trous et les profondeurs de poche doivent toujours être ajoutés manuellement."
     },
     "rev:freecad:qa[2][2]": {
       "h": "7b6ef58ce78b",

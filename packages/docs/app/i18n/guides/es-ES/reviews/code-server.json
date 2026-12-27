@@ -41,8 +41,8 @@
       "t": "**Empieza por las extensiones que usas a diario.** Si trabajas en un contenedor, tendrás que configurarlo tú y ejecutar code-server dentro de él.\n\nOpen VSX no incluía la extensión Dev Containers de Microsoft. Si solo quieres editar desde un navegador de vez en cuando, el editor web gratuito de Microsoft te sirve. A Open VSX le faltan algunas extensiones populares de Microsoft, como Pylance y Live Share, así que comprueba primero si están las tuyas."
     },
     "rev:code-server:takeaway": {
-      "h": "58f7551f94c4",
-      "t": "**Prueba VS Code (OSS) si quieres personalizar el editor dentro de Agent-Native.** Comprueba primero en Open VSX tus cinco extensiones más usadas.\n\n**Quédate con VS Code si dependes de Pylance o de las herramientas de C# o C++ de Microsoft.** Para usar un mismo proyecto desde un portátil y una tableta, puedes alojar code-server por tu cuenta."
+      "h": "abbc278da70d",
+      "t": "**Prueba VS Code (OSS) si quieres personalizar el editor dentro de Agent-Native.**\n\n**Quédate con VS Code si dependes de Pylance o de las herramientas C# o C++ de Microsoft.** Para usar un proyecto desde un portátil y una tableta, puedes alojar code-server tú mismo."
     },
     "rev:code-server:feedback": {
       "h": "ecf2710c495b",
@@ -165,8 +165,8 @@
       "t": "36 de 50 incluidas"
     },
     "rev:code-server:compat.table.row[2].c[1]": {
-      "h": "a8aaef35b207",
-      "t": "**Solo 36 de las 50 extensiones de VS Code más instaladas aparecen en Open VSX.** Faltan Pylance, Live Share, Remote SSH, Dev Containers y Microsoft C#/C++, así que comprueba tus propias extensiones allí antes de cambiar."
+      "h": "3c743a9b032a",
+      "t": "Open VSX incluía 36 de las 50 extensiones de VS Code más instaladas que comprobamos (incluidas GitLens, Prettier y ESLint); **faltaban Pylance, Live Share, Remote SSH, Dev Containers y Microsoft C#/C++.**"
     },
     "rev:code-server:story:extensions.heading": {
       "h": "81f552705129",

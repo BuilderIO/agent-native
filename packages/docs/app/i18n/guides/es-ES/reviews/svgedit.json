@@ -77,8 +77,8 @@
       "t": "**Primero, exporta una copia SVG desde Illustrator.** SVG-Edit no puede abrir archivos .ai, y los colores y las sombras pueden cambiar al volver a abrir el SVG."
     },
     "rev:svgedit:v.bad[2]": {
-      "h": "50f19244eae4",
-      "t": "**El soporte a largo plazo es incierto.** En diciembre de 2026, la persona responsable anunció que busca a alguien que se haga cargo, así que piénsatelo bien antes de incorporarlo a tu negocio."
+      "h": "5136e63a6886",
+      "t": "**El mantenimiento a largo plazo es incierto.** El mantenedor anunció en diciembre de 2026 que busca a alguien que se haga cargo."
     },
     "rev:svgedit:win.alt": {
       "h": "52351815a487",
@@ -97,8 +97,8 @@
       "t": "Un dibujo inventado de un campamento en SVG-Edit 7.5.0. La tienda de campaña verde grande está seleccionada y se mueve a la derecha, hacia el lago, y luego vuelve a su sitio."
     },
     "rev:svgedit:perf": {
-      "h": "d16caa7e82ba",
-      "t": "**Illustrator y VectorCraft abrieron un mapa detallado aproximadamente al mismo ritmo**, con SVG-Edit un segundo por detrás aproximadamente. En un logotipo sencillo apenas notarás la diferencia.\n\n**Guardar como SVG se sintió rápido en los tres**, con VectorCraft un poco por delante."
+      "h": "79c1b093e979",
+      "t": "**Illustrator y VectorCraft abrieron un mapa detallado aproximadamente al mismo ritmo**, con SVG-Edit un segundo por detrás aproximadamente. En un logotipo sencillo quizá notes menos diferencia.\n\n**Guardar como SVG se sintió rápido en los tres**, con VectorCraft un poco por delante."
     },
     "rev:svgedit:method[0][0]": {
       "h": "4b9fcecc5b6f",
@@ -125,8 +125,8 @@
       "t": "Lo que aporta"
     },
     "rev:svgedit:compat.table.takeaway": {
-      "h": "5e1ec0451113",
-      "t": "Pida primero una copia SVG y conserve el original con el texto editable."
+      "h": "bd415bf89ae9",
+      "t": "**SVG-Edit no puede abrir ni guardar archivos .ai**, y 13 de 20 SVG exportados volvieron correctamente en Illustrator."
     },
     "rev:svgedit:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -157,8 +157,8 @@
       "t": "Depende de la fuente"
     },
     "rev:svgedit:compat.table.row[2].c[1]": {
-      "h": "38120091842b",
-      "t": "Si falta la fuente, se muestra otra. Para un logotipo, convierte las letras en contornos en Illustrator antes de exportarlo y **guarda una copia con el texto editable**."
+      "h": "1bbb03611ec8",
+      "t": "Si falta una fuente, otra la sustituye. Contornear las letras de un logotipo en Illustrator conserva sus formas, aunque **el texto contorneado no se puede volver a escribir**."
     },
     "rev:svgedit:compat.table.row[3].c[0]": {
       "h": "97152657a9f5",
@@ -209,8 +209,8 @@
       "t": "¿Se verá igual mi texto en SVG-Edit?"
     },
     "rev:svgedit:qa[1][1]": {
-      "h": "531fdfd91e93",
-      "t": "**Si falta una fuente, cambia el aspecto del texto.** Convertir las letras del logotipo en contornos en Illustrator conserva sus formas, pero guarda una copia con el texto editable para poder modificarlo."
+      "h": "a1135b356f76",
+      "t": "**Una fuente que falta cambia el aspecto del texto.** Contornear las letras de un logotipo en Illustrator conserva las formas, aunque el texto contorneado ya no se puede editar como texto vivo."
     },
     "rev:svgedit:qa[1][2]": {
       "h": "426874587a52",
@@ -221,8 +221,8 @@
       "t": "¿Puede SVG-Edit crear un PDF para imprimir?"
     },
     "rev:svgedit:qa[2][1]": {
-      "h": "1d6c70b87b24",
-      "t": "SVG-Edit inserta **una imagen plana de tu dibujo** en el PDF, así que los bordes pueden perder nitidez al ampliarlo. Pregunta a tu imprenta si le sirve, o crea el PDF en VectorCraft o Illustrator."
+      "h": "05cd3861379b",
+      "t": "SVG-Edit pone **una imagen plana de tu dibujo** dentro del PDF, así que los bordes pueden suavizarse al ampliar. VectorCraft e Illustrator exportan PDF vectoriales en su lugar."
     },
     "rev:svgedit:qa[2][2]": {
       "h": "b4b8fa8908db",
@@ -353,16 +353,16 @@
       "t": "¿Puedes desagrupar un dibujo importado y ajustar las curvas?"
     },
     "rev:svgedit:story:ungroup-and-curves.b[0].t[0]": {
-      "h": "c9e968c5ba38",
-      "t": "**Sí, puedes desagrupar las formas para editar una etiqueta o una curva, pero comprueba el archivo después.** En SVG-Edit, la herramienta de pluma se llama Path tool. Haz clic con el botón derecho en un grupo para desagrupar sus elementos y editar una pieza."
+      "h": "7c01bfa0d55c",
+      "t": "**Sí, puedes desagrupar formas para editar una etiqueta o una curva, aunque las ilustraciones complejas pueden romperse.** En SVG-Edit, la pluma se llama Path tool, y al hacer clic derecho en un grupo puedes desagrupar los elementos para editar una pieza."
     },
     "rev:svgedit:story:ungroup-and-curves.b[1].t[0]": {
       "h": "6a240f885a89",
       "t": "13 de 20 SVG de Illustrator volvieron con buen aspecto tras editarlos, aunque dos dividieron el texto en piezas extra y la mayoría de problemas afectaban a colores o sombreado."
     },
     "rev:svgedit:story:ungroup-and-curves.b[2].t[0]": {
-      "h": "9f7058598614",
-      "t": "En el registro de errores de SVG-Edit, algunos usuarios también informan de que los diseños importados se estropean o de que los puntos de control se desplazan al desagrupar. En Linux, también señalan que los manejadores de las curvas se mueven al hacer zoom. Guarda una copia de seguridad del SVG original antes de desagrupar diseños complejos."
+      "h": "312a19c02019",
+      "t": "En el registro de errores de SVG-Edit, los usuarios también informan de que las ilustraciones importadas se rompen o de que los puntos de control se desplazan tras desagrupar, y de que los tiradores de curva se mueven al hacer zoom en Linux."
     },
     "rev:svgedit:story:limits-and-print.heading": {
       "h": "881b3d3da2dd",

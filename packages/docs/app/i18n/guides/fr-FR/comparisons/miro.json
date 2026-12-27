@@ -29,16 +29,16 @@
       "t": "**Les gens peuvent voter là où sont les idées.** Miro liste le vote et un chronomètre à partir de Starter. Vous pouvez donner à tout le monde quelques minutes pour choisir les suggestions à discuter."
     },
     "alt:miro:orig.rev.bad[0]": {
-      "h": "7d7c2f03581b",
-      "t": "**Inviter un membre de l'équipe peut alourdir votre facture.** Miro facture les sièges membres sur les plans payants. Vérifiez si un lien visiteur suffira avant d'ajouter un client à votre équipe."
+      "h": "b534d1b8f60d",
+      "t": "**Inviter un membre d'équipe peut alourdir votre facture.** Miro facture les sièges membres sur les formules payantes, même lorsqu'un lien visiteur suffirait pour un client."
     },
     "alt:miro:orig.rev.bad[1]": {
       "h": "593474d22db4",
       "t": "**Retrouver une ancienne idée peut prendre plus de temps.** Un utilisateur de Miro dit qu'il lui faut plus de temps pour retrouver le dessin d'un coéquipier sur le tableau que pour retrouver un texte dans un document."
     },
     "alt:miro:orig.rev.bad[2]": {
-      "h": "ed901ea00f94",
-      "t": "**Les visiteurs ne peuvent que regarder sur Free.** Miro liste l'édition par les visiteurs à partir de Starter. Vérifiez votre plan avant d'inviter des clients à ajouter des idées sur un tableau."
+      "h": "2642a9f14a47",
+      "t": "**Les visiteurs peuvent seulement regarder en formule Free.** Miro réserve la modification visiteur à partir de Starter, donc les clients ne peuvent pas ajouter d'idées à un tableau sur la formule gratuite."
     },
     "alt:miro:orig.rev.q[0].text": {
       "h": "1453930b6b09",
@@ -169,8 +169,8 @@
       "t": "**Vous mènerez l'atelier vous-même.** Le plan gratuit d'Excalidraw ne liste ni vote ni chronomètre, vous comptez donc les mains et surveillez l'horloge."
     },
     "alt:miro:app:excalidraw.rev.bad[1]": {
-      "h": "d00946a3d2c7",
-      "t": "**Enregistrez un fichier par tableau.** Excalidraw gratuit garde un seul dessin dans le navigateur, et effacer ses données peut l'effacer. Excalidraw liste les dossiers en ligne sous Plus."
+      "h": "226fcad381ee",
+      "t": "**Excalidraw gratuit ne conserve qu'un seul dessin dans le navigateur.** Effacer les données du navigateur peut l'effacer ; Excalidraw réserve les dossiers en ligne à Plus."
     },
     "alt:miro:app:excalidraw.rev.bad[2]": {
       "h": "312da7966dae",

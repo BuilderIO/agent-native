@@ -45,8 +45,8 @@
       "t": "O Zen cobre espaços, pastas, exibição dividida e pré-visualizações de links. **Você vai precisar de complementos do Firefox no lugar de extensões do Chrome.** O vídeo protegido não reproduzia na versão que analisamos, embora o Zen diga que uma versão posterior corrige isso. Não testamos a correção."
     },
     "rev:zen:takeaway": {
-      "h": "329a124f7b5e",
-      "t": "**Experimente o Zen se você quer sua barra lateral do Arc de volta.** Comece com um projeto e confira os sites e logins de que você precisa para ele.\n\nSe você assiste a vídeo protegido, confira seus serviços depois de atualizar primeiro. Não testamos a correção que o Zen descreve para isso. Mantenha um segundo navegador se precisar de uma extensão do Chrome sem equivalente no Firefox.\n\nSe você quer o mesmo navegador no celular e no computador, experimente o Brave."
+      "h": "354aeb0e47d1",
+      "t": "**Experimente o Zen se quiser de volta a barra lateral do Arc.**\n\nO vídeo protegido não reproduziu no Mac nem no Windows na versão que analisamos; o Zen afirma que uma versão posterior corrige isso, mas não testamos a correção. Mantenha um segundo navegador se precisar de uma extensão do Chrome sem equivalente no Firefox.\n\nSe quiser o mesmo navegador no celular e no computador, experimente o Brave."
     },
     "rev:zen:feedback": {
       "h": "a34696b769fd",
@@ -77,8 +77,8 @@
       "t": "**Você pode começar com um bloqueador de anúncios.** Durante a configuração, o Zen oferece instalar o uBlock Origin completo. Ele vem pré-selecionado quando disponível, mas você pode recusar."
     },
     "rev:zen:v.bad[0]": {
-      "h": "9735b057bcd1",
-      "t": "**Confira o streaming depois de atualizar.** Netflix, Disney+, Prime Video e o player da web do Spotify não reproduziam no Mac nem no Windows na versão que analisamos. O Zen diz que uma versão posterior corrige o vídeo protegido. Não testamos a correção."
+      "h": "c499812f97bc",
+      "t": "**O vídeo protegido não reproduziu na versão que analisamos.** Netflix, Disney+, Prime Video e o player web do Spotify falharam no Mac e no Windows. O Zen afirma que uma versão posterior corrige o vídeo protegido, mas não testamos a correção."
     },
     "rev:zen:v.bad[1]": {
       "h": "5be408a9d911",
@@ -261,8 +261,8 @@
       "t": "**A Netflix não reproduzia no Mac nem no Windows na versão que analisamos.** O Zen diz que uma versão posterior corrige o vídeo protegido, e não testamos essa correção."
     },
     "rev:zen:story:can-it-play-netflix.b[1].t[0]": {
-      "h": "ba213f0a83e2",
-      "t": "Confira seus sites de streaming depois de atualizar."
+      "h": "808574d30b4a",
+      "t": "A correção não foi testada, então o vídeo protegido ainda pode falhar."
     },
     "rev:zen:story:links-in-the-right-space.heading": {
       "h": "73d308c17a03",
@@ -325,8 +325,8 @@
       "t": "Como recupero as abas que não fixei no Arc?"
     },
     "rev:zen:qa[0][1]": {
-      "h": "4df55a0af800",
-      "t": "**Abra o Arc e exporte a lista de links na tela de desconectado.** Guarde a lista enquanto confere seus novos espaços.\n\nA lista não inclui senhas, então confira também se você consegue entrar nos sites de que precisa."
+      "h": "8c24b924a532",
+      "t": "**Abra o Arc e exporte a lista de links a partir da tela desconectada.** Guarde a lista enquanto verifica seus novos espaços.\n\nEla omite as senhas, e os logins não acompanham a lista."
     },
     "rev:zen:qa[0][2]": {
       "h": "cd8666522215",
@@ -361,8 +361,8 @@
       "t": "Posso usar minhas extensões do Chrome?"
     },
     "rev:zen:qa[3][1]": {
-      "h": "c2d450f4531e",
-      "t": "**Não, o Zen usa complementos do Firefox.** Confira seu gerenciador de senhas e qualquer extensão de que precisa para trabalhar antes de trocar."
+      "h": "0f5a8b10e3c5",
+      "t": "**Não, o Zen usa complementos do Firefox.** Extensões do Chrome não são transferidas, incluindo gerenciadores de senha."
     },
     "rev:zen:qa[3][2]": {
       "h": "f93ac185fd14",
