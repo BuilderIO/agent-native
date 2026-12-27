@@ -18,7 +18,7 @@ export const opendaw: AppGuide = {
   slides: [],
   verdict: {
     intro:
-      "Open openDAW in a browser and you can have drums, a bass line and keys going without buying a single sound. This free music studio gets a harder test **when you want to record a singer or use a synth you already own**.",
+      "Open openDAW in a browser and you can have drums, a bass line and keys going without buying a single sound. It gets a harder test **when you want to record a singer or use a synth you already own**.",
     good: [
       "**Built-in instruments are free.** Drums, synths and effects come included with no extra installs or licenses.",
       "**You can use it on almost any computer.** The website opens in a browser, so you and a bandmate can use the same studio on different machines.",

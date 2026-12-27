@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:onenote:lead": {
-      "h": "48373d21c35f",
-      "t": "**O NoteCraft é indicado para quem quer os blocos de anotações e as seções do OneNote em pastas que podem ser copiadas em um backup.** Experimente o AFFiNE para começar um projeto novo com esboços e texto, ou continue com o OneNote se você compartilha blocos de anotações ou depende de traços de caneta precisos."
+      "h": "c022baf2d02f",
+      "t": "Um sublinhado em um slide de aula pode apontar para uma palavra específica. Se você mover seus blocos de anotações do OneNote para outro aplicativo, **as marcações feitas com a caneta continuarão no lugar?**"
     },
     "alt:onenote:overview": {
       "h": "a3b47bcdb58d",
@@ -353,8 +353,8 @@
       "t": "Nenhum retorno editável encontrado"
     },
     "alt:onenote:compat.table.row[0].c[2]": {
-      "h": "74b0704d62f1",
-      "t": "A importação relatou imagens ou arquivos faltando em dois cadernos. Naquele que abrimos, sublinhados e destaques ficaram cerca de duas linhas acima de suas palavras nas duas páginas conferidas."
+      "h": "753d1b492eb5",
+      "t": "A importação informou que faltavam imagens ou arquivos em dois blocos de anotações. No que abrimos, **os sublinhados e os realces ficavam cerca de duas linhas acima das palavras** nas duas páginas que conferimos."
     },
     "alt:onenote:compat.table.row[1].c[0]": {
       "h": "f6ef148414de",
@@ -368,13 +368,25 @@
       "h": "24896010701e",
       "t": "O AFFiNE não tem cadernos divididos em seções. Experimente com uma cópia e prepare-se para reconstruir a ordem com pastas, etiquetas e links."
     },
+    "orig:onenote:plans": {
+      "h": "3dc97d3c9e97",
+      "t": "**O OneNote para a Web é gratuito com uma conta Microsoft.** Verificado em dezembro de 2026."
+    },
+    "orig:onenote:guideLink": {
+      "h": "43ceb6c6eaf9",
+      "t": "Veja alternativas ao Microsoft OneNote"
+    },
+    "orig:onenote:slides[0].alt": {
+      "h": "5a8ee2771aa1",
+      "t": "OneNote para Mac com anotações manuscritas ao redor de um diagrama de beija-flor"
+    },
     "cmp:onenote:gridIntro": {
       "h": "a4db40791f55",
       "t": "O NoteCraft pode importar blocos de anotações do OneNote, mas **imagens e traços de caneta podem mudar na transferência**. O AFFiNE classifica a importação do OneNote como experimental."
     },
     "cmp:onenote:takeaway": {
-      "h": "45269439bac0",
-      "t": "Escolha o aplicativo de desktop do NoteCraft para abrir blocos de anotações antigos e armazenar as páginas como arquivos. **Mantenha os originais até confiar na cópia.**\n\nEscolha o AFFiNE para um projeto novo que combine escrita e esboços. Continue com o OneNote para escrita à mão ou blocos de anotações compartilhados.\n\nConsulte sua escola ou seu empregador antes de fazer uma cópia de um bloco de anotações que pertence a eles."
+      "h": "4a6ee144c929",
+      "t": "Escolha o aplicativo para desktop NoteCraft para abrir blocos de anotações antigos e guardar as páginas em pastas que você pode copiar como backup. **Mantenha os originais até confiar na cópia.**\n\nEscolha o AFFiNE para um novo projeto que combine escrita e esboços. Mantenha o OneNote para blocos de anotações compartilhados ou se as marcações feitas com a caneta precisarem ficar exatamente onde você as colocou.\n\nConsulte sua escola ou seu empregador antes de fazer uma cópia de um bloco de anotações que pertença a eles."
     },
     "cmp:onenote:method": {
       "h": "720cbf47a36e",

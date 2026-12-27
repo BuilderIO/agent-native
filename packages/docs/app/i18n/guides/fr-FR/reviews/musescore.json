@@ -21,16 +21,16 @@
       "t": "À quoi ressemble MuseScore Studio quand on connaît Sibelius ?"
     },
     "rev:musescore:body": {
-      "h": "4018f21b7064",
-      "t": "**Les raccourcis clavier demandent un temps d’adaptation.**\n\n**Appuyez sur 4 pour une noire, comme dans Sibelius, et MuseScore Studio vous donne une croche.** La noire se trouve sur 5.\n\nVous pouvez réattribuer les touches si cela vous rend fou."
+      "h": "82fa1cc4e2fa",
+      "t": "**Les raccourcis clavier demandent un temps d’adaptation.** Appuyez sur 4 pour une noire, comme dans Sibelius, et MuseScore Studio vous donne une croche.\n\nLa noire se trouve sur 5. Vous pouvez réattribuer les touches si cela vous rend fou."
     },
     "rev:musescore:result": {
-      "h": "4fc9b384a438",
-      "t": "Chaque musicien a une partie dans son propre onglet, liée à la partition complète. Vérifiez-la ici avant d’imprimer.\n\nUn bon tournant de page dans la partition complète ne vous dit pas grand-chose sur les tournants dans la partie de violoncelle."
+      "h": "09a729d7ce49",
+      "t": "**Chaque instrumentiste a sa partie dans son propre onglet**, liée à la partition complète. Vérifiez-la avant d’imprimer.\n\nUn bon tour de page dans la partition complète ne vous dit pas grand-chose sur les tours de page de la partie de violoncelle."
     },
     "rev:musescore:snag": {
-      "h": "32a02bb22a7d",
-      "t": "Zoomez sur les indications d’expression avant d’imprimer une partition importée. Les mots et les nuances peuvent se chevaucher, et c’est facile à manquer quand toute la page est affichée."
+      "h": "289f3905353f",
+      "t": "**Zoomez sur les indications d’expression avant d’imprimer une partition importée.** Les mots et les nuances peuvent se chevaucher, et c’est facile à manquer quand la page entière est affichée."
     },
     "rev:musescore:comparison": {
       "h": "5697d03daef4",
@@ -49,8 +49,8 @@
       "t": "MuseScore Studio permet d’écrire des partitions complètes avec des parties liées, de les imprimer et de les exporter gratuitement, même pour un orchestre. Découvrez comment importer une partition Sibelius et quoi vérifier avant l’impression."
     },
     "rev:musescore:v.intro": {
-      "h": "0aa5b2cf345e",
-      "t": "MuseScore Studio est une application gratuite pour écrire des partitions, d’une chanson seule à une partition orchestrale complète. Avant de quitter Sibelius, découvrez **ce qu’il adviendra de vos anciennes partitions et des tournes de page sur lesquelles comptent vos musiciens**."
+      "h": "8199425e703f",
+      "t": "Avec MuseScore Studio, vous pouvez saisir un air, l’écouter et imprimer une partie pour chaque instrumentiste, gratuitement. Avant de quitter Sibelius pour l’utiliser, découvrez **ce qu’il adviendrait de vos anciennes partitions et des tours de page sur lesquels vos instrumentistes comptent**."
     },
     "rev:musescore:v.good[0]": {
       "h": "537daeb7d7a4",
@@ -149,8 +149,8 @@
       "t": "Pas d’ouverture directe"
     },
     "rev:musescore:compat.table.row[0].c[1]": {
-      "h": "7438e7e23dbe",
-      "t": "Exportez d’abord le fichier MusicXML depuis Sibelius Artist ou Ultimate. Avid indique que l’édition gratuite, Sibelius First, ne permet pas de l’exporter."
+      "h": "5af2f014dc82",
+      "t": "Exportez d’abord au format MusicXML depuis Sibelius Artist ou Ultimate. L’édition gratuite, Sibelius First, ne permet pas cet export."
     },
     "rev:musescore:compat.table.row[1].c[0]": {
       "h": "5868a93f841a",
@@ -189,8 +189,8 @@
       "t": "MuseScore Studio peut-il corriger les tournes problématiques ?"
     },
     "rev:musescore:story:page-turns.body": {
-      "h": "8ae28f73ce70",
-      "t": "**Un mod peut les repérer, mais c’est à vous de déplacer les sauts.** Lancez Check page turns sur la partie de chaque musicien, et pas seulement sur la partition complète.\n\nAllez à un tournant signalé et déplacez le saut vers un silence plus long. Avid indique que Sibelius Ultimate peut chercher les silences et placer les sauts automatiquement."
+      "h": "4ba7d59d4c8d",
+      "t": "**Un mod peut les repérer, mais c’est à vous de déplacer les sauts.** Lancez Check page turns sur la partie de chaque instrumentiste, et pas seulement sur la partition complète.\n\nAllez à un tour signalé et déplacez le saut vers un silence plus long. Sibelius Ultimate peut rechercher les silences et placer les sauts à votre place."
     },
     "rev:musescore:story:page-turns.img[0].alt": {
       "h": "467a86addeb2",

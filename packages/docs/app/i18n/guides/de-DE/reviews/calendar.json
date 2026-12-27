@@ -61,8 +61,8 @@
       "t": "**Behalten Sie Ihren Google Calendar.** Die App funktioniert mit Ihrem vorhandenen Kalender, Sie müssen also nichts übertragen. Sie ist dafür gedacht, Ihre Änderungen wieder in Google zu speichern, aber wir haben das nicht selbst überprüft."
     },
     "rev:calendar:v.good[1]": {
-      "h": "8aca4189e407",
-      "t": "**Gäste können auf der Buchungsseite selbst einen passenden Termin auswählen.** Das geht aus dem Eintrag hervor, wir haben es aber nicht getestet."
+      "h": "b01f8190cec7",
+      "t": "**Gäste können auf der Buchungsseite selbst eine passende Uhrzeit auswählen.** Wir haben es nicht getestet."
     },
     "rev:calendar:v.good[2]": {
       "h": "d187e3bb1412",
@@ -97,8 +97,8 @@
       "t": "Kann ich Outlook- oder iCloud-Kalender hinzufügen?"
     },
     "rev:calendar:compat.body": {
-      "h": "6f98d6974a8e",
-      "t": "**Behalten Sie Google Calendar auf Ihrem Smartphone, wenn Sie mehrere Kalender zusammenführen.** In den Smartphone-Apps können Sie Outlook- und iCloud-Kalender anzeigen und dort Termine hinzufügen.\n\nDie Webversion akzeptiert nur öffentliche Links. Halten Sie private Kalender privat.\n\nWir konnten nicht bestätigen, dass Agent-Native Calendar Kalender außerhalb von Google unterstützt.\n\nDer Import einer Datei ist etwas anderes: Dateien ohne wiederkehrende Termine wurden akzeptiert, aber alle Dateien mit solchen Terminen wurden abgelehnt und der Import wurde stattdessen an Google Calendar verwiesen."
+      "h": "afcc4b784e55",
+      "t": "**Behalten Sie Google Calendar auf Ihrem Smartphone, wenn Sie Kalender zusammenführen.** Die Smartphone-Apps können Outlook- und iCloud-Kalender anzeigen und Sie können dort Termine hinzufügen.\n\nIm Web werden nur öffentliche Links akzeptiert. Halten Sie private Kalender privat.\n\nWir konnten nicht bestätigen, dass Agent-Native Calendar Kalender außerhalb von Google unterstützt.\n\nDer Import einer Datei ist ein separater Vorgang: Dateien ohne wiederkehrende Termine wurden akzeptiert, aber alle Dateien mit solchen Terminen wurden abgelehnt und für den Import wurde stattdessen Google Calendar verwendet."
     },
     "rev:calendar:compat.evidence": {
       "h": "958618c766b7",

@@ -9,8 +9,8 @@
       "t": "Dezembro de 2026 · Zen 1.27.1b para Mac · Com base na documentação e no nosso teste de velocidade"
     },
     "rev:zen:intro": {
-      "h": "b1d6b7387938",
-      "t": "O Zen é um navegador gratuito e de código aberto para quem usava o Arc e organizava o trabalho em espaços. Cada projeto tem seu próprio espaço na barra lateral, com abas, fixações e pastas próprias, e os links podem abrir em um painel de visualização. A migração exige uma etapa extra para abas não fixadas e senhas, e é preciso encontrar versões equivalentes das extensões do Chrome para o Firefox."
+      "h": "10df0c6a7c38",
+      "t": "Zen é um navegador gratuito baseado no Firefox que organiza as abas em espaços por projeto. **A sua configuração do Arc, com abas, fixadas e logins, pode ser transferida?**"
     },
     "rev:zen:choice": {
       "h": "dcfd15cb73ba",
@@ -29,8 +29,8 @@
       "t": "**Cada projeto pode ter seu próprio espaço.** O Zen organiza as abas na lateral, com pastas para as páginas que você fixa. Você pode manter um projeto de trabalho separado dos planos para o fim de semana sem abrir outra janela."
     },
     "rev:zen:result": {
-      "h": "523f6968f279",
-      "t": "Segundo as notas de versão do Zen, a importação mantém as abas fixadas. Para as demais, salve a lista de links na tela do Arc sem sessão iniciada."
+      "h": "69c4e974e11a",
+      "t": "**A importação do Zen mantém as abas fixadas.** Lemos o código e as notas de versão, mas não testamos por conta própria. Por isso, salve também os links não fixados na tela do Arc quando você estiver desconectado."
     },
     "rev:zen:snag": {
       "h": "2a52955c2dfe",
@@ -41,12 +41,12 @@
       "t": "Recursos"
     },
     "rev:zen:tradeoff": {
-      "h": "fb6ffdb132fb",
-      "t": "O Zen oferece espaços, pastas, visualização dividida e prévias de links. Você precisará usar complementos do Firefox no lugar das extensões do Chrome, e, segundo o Zen, vídeos protegidos não funcionam na versão para Mac e Windows que analisamos."
+      "h": "cd639edcdc7d",
+      "t": "O Zen oferece espaços, pastas, visualização dividida e prévias de links. **Você precisará usar complementos do Firefox no lugar das extensões do Chrome.** A versão que avaliamos não reproduzia vídeos protegidos, mas o Zen diz que a versão 1.28b corrige isso. Não testamos a correção."
     },
     "rev:zen:takeaway": {
-      "h": "a60bfe6e17f6",
-      "t": "**Experimente o Zen se quiser ter de volta a barra lateral do Arc.** Comece com um projeto e confira os sites e acessos de que precisa para ele.\n\nMantenha um segundo navegador se você assiste a vídeos protegidos no Mac ou Windows ou precisa de uma extensão do Chrome sem equivalente para Firefox.\n\nSe quiser usar o mesmo navegador no celular e no computador, experimente o Brave."
+      "h": "9a23bc683cdb",
+      "t": "**Experimente o Zen se quiser ter a barra lateral do Arc de volta.** Comece com um projeto e confira os sites e logins de que precisa para ele.\n\nSe você assiste a vídeos protegidos, confira primeiro seus serviços na versão 1.28b ou posterior. Avaliamos a versão 1.27.1b e não testamos a correção. Mantenha um segundo navegador se precisar de uma extensão do Chrome sem equivalente no Firefox.\n\nSe quiser usar o mesmo navegador no celular e no computador, experimente o Brave."
     },
     "rev:zen:feedback": {
       "h": "a34696b769fd",
@@ -69,16 +69,16 @@
       "t": "**Você pode visualizar um link sem perder de onde parou.** O Glance abre o link em um painel sobre o conteúdo que você está lendo. Em uma aba comum, mantenha Shift pressionada e clique.\n\nEm uma aba fixada, os links para outros sites fazem isso sem o atalho."
     },
     "rev:zen:v.good[2]": {
-      "h": "454696fa27ad",
-      "t": "**Você pode comparar páginas em uma janela.** A visualização dividida do Zen comporta até quatro páginas. Para ler dois rascunhos lado a lado, comece com duas."
+      "h": "ffad7e0ab2d4",
+      "t": "**Você pode comparar páginas em uma janela.** A visualização dividida comporta até quatro páginas. Para ler dois rascunhos lado a lado, comece com dois."
     },
     "rev:zen:v.good[3]": {
       "h": "4f2f14f5dd87",
       "t": "**Você pode começar com um bloqueador de anúncios.** Durante a configuração, o Zen oferece instalar o uBlock Origin completo. Ele vem pré-selecionado quando disponível, mas você pode recusar."
     },
     "rev:zen:v.bad[0]": {
-      "h": "8edfd7784a2f",
-      "t": "**Conte com outro navegador para streaming.** Segundo o Zen, Netflix, Disney+, Prime Video e o player web do Spotify não funcionam na versão para Mac e Windows que analisamos."
+      "h": "0a528aaf67d1",
+      "t": "**Confira o streaming depois de atualizar.** A versão que avaliamos não reproduzia Netflix, Disney+, Prime Video nem o player da web do Spotify no Mac ou Windows. O Zen diz que a versão 1.28b corrige a reprodução de vídeos protegidos. Não testamos a correção."
     },
     "rev:zen:v.bad[1]": {
       "h": "5be408a9d911",
@@ -101,8 +101,8 @@
       "t": "Uma página fictícia do Harbor Home no Zen, com as abas em uma barra lateral à esquerda. A página rola para baixo por notas numeradas, faz uma pausa e depois volta ao topo."
     },
     "rev:zen:perf": {
-      "h": "0392e07bbe1e",
-      "t": "O Zen desenhou uma página de miniaturas mais de três vezes mais rápido que o Chrome e o Brave. Também terminou primeiro o manual longo e a tabela grande. Chrome e Brave tiveram resultados próximos nos três testes, apesar das avaliações diferentes."
+      "h": "cbd5d6405dc1",
+      "t": "**O Zen exibiu uma página de miniaturas mais de três vezes mais rápido** que o Chrome e o Brave. Também terminou primeiro o manual longo e a tabela grande. Chrome e Brave tiveram resultados parecidos nos três testes, apesar das notas diferentes."
     },
     "rev:zen:method[0][0]": {
       "h": "da6c92f1be96",
@@ -153,8 +153,8 @@
       "t": "O que você traz"
     },
     "rev:zen:compat.table.takeaway": {
-      "h": "a394949b7dcb",
-      "t": "A importação do Zen inclui abas fixadas, então salve separadamente os links das abas desafixadas."
+      "h": "7e8763a66536",
+      "t": "**Salve seus links não fixados separadamente.** A importação do Zen inclui as abas fixadas."
     },
     "rev:zen:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -169,8 +169,8 @@
       "t": "Documentado, mas não testado aqui"
     },
     "rev:zen:compat.table.row[0].c[1]": {
-      "h": "232091208673",
-      "t": "As notas de versão e o código do Zen descrevem essa importação. Escolha “All profiles” se você usava mais de um perfil.\n\nNão conseguimos testar a importação."
+      "h": "15ebbdf7650c",
+      "t": "O código e as notas de versão do Zen descrevem essa importação. **Escolha “All profiles” se você usava mais de um perfil.**\n\nNão conseguimos testar a importação por conta própria."
     },
     "rev:zen:compat.table.row[1].c[0]": {
       "h": "015492db8f77",
@@ -193,8 +193,8 @@
       "t": "Ele consegue separar trabalho e vida pessoal?"
     },
     "rev:zen:story:can-it-keep-work-and-home-apart.b[0].t[0]": {
-      "h": "282ef3d0104f",
-      "t": "**Segundo o Zen, você pode entrar duas vezes no mesmo site em uma janela.** O Zen diz que cada espaço pode ter seu próprio contêiner, então você pode abrir a caixa de entrada do trabalho em um espaço e a pessoal no outro."
+      "h": "409cde3e4dd2",
+      "t": "**O Zen diz que você pode entrar duas vezes no mesmo site em uma janela, com um contêiner separado para cada espaço.** Depois, abra sua caixa de entrada do trabalho em um espaço e a pessoal no outro."
     },
     "rev:zen:story:can-it-keep-work-and-home-apart.b[1].t[0]": {
       "h": "d868314d0e16",
@@ -225,8 +225,8 @@
       "t": "1.27b"
     },
     "rev:zen:story:can-i-see-two-pages-at-once.b[2].t[0]": {
-      "h": "62a6dc6a8656",
-      "t": "O guia do Zen diz que você pode ter até quatro páginas em uma janela. Em um laptop, sobra pouco espaço para cada uma."
+      "h": "bb9424a16944",
+      "t": "Você pode ter até quatro páginas em uma janela. Em um laptop, sobra pouco espaço para cada uma."
     },
     "rev:zen:story:can-i-see-two-pages-at-once.credit[0]": {
       "h": "0ab9772f2aab",
@@ -252,13 +252,25 @@
       "h": "cdb4ee2aea69",
       "t": "."
     },
+    "rev:zen:story:can-it-play-netflix.heading": {
+      "h": "6a4166be7a9f",
+      "t": "Ele reproduz Netflix?"
+    },
+    "rev:zen:story:can-it-play-netflix.b[0].t[0]": {
+      "h": "9977bcf29c75",
+      "t": "**A versão que avaliamos não reproduzia Netflix no Mac nem no Windows.** O Zen diz que a versão 1.28b corrige a reprodução de vídeos protegidos, mas não testamos essa correção."
+    },
+    "rev:zen:story:can-it-play-netflix.b[1].t[0]": {
+      "h": "ba213f0a83e2",
+      "t": "Confira seus sites de streaming depois de atualizar."
+    },
     "rev:zen:story:links-in-the-right-space.heading": {
       "h": "73d308c17a03",
       "t": "Os links podem abrir no espaço certo?"
     },
     "rev:zen:story:links-in-the-right-space.b[0].t[0]": {
-      "h": "5973355a69fa",
-      "t": "**As notas de lançamento do Zen descrevem uma forma de manter os links de trabalho junto com as abas de trabalho.** Se você usava o Air Traffic Control no Arc, a ideia é bem parecida."
+      "h": "84365b04bab5",
+      "t": "**Os links de trabalho podem abrir junto com suas abas de trabalho.** O Zen descreve o envio de um endereço da web escolhido para um espaço escolhido, de forma parecida com o Air Traffic Control do Arc."
     },
     "rev:zen:story:links-in-the-right-space.b[1].img[0].alt": {
       "h": "e69f20ec70fe",
@@ -269,8 +281,12 @@
       "t": "1.28b"
     },
     "rev:zen:story:links-in-the-right-space.b[2].t[0]": {
-      "h": "daa02ea3dcca",
-      "t": "Você escolhe uma parte de um endereço da web e o espaço em que os links correspondentes devem abrir. O exemplo mostra o Zen 1.28b.\n\nNão verificamos isso no 1.27.1b."
+      "h": "b06dad3d38d0",
+      "t": "Você escolhe parte de um endereço da web e o espaço em que os links correspondentes devem abrir. O exemplo mostra o Zen 1.28b."
+    },
+    "rev:zen:story:links-in-the-right-space.b[3].t[0]": {
+      "h": "f83a3f7a4d77",
+      "t": "Não verificamos isso na versão 1.27.1b."
     },
     "rev:zen:story:links-in-the-right-space.credit[0]": {
       "h": "c707ee4ecc24",
@@ -304,21 +320,13 @@
       "h": "2327684d934b",
       "t": "Glance"
     },
-    "rev:zen:story:can-it-play-netflix.heading": {
-      "h": "6a4166be7a9f",
-      "t": "Ele reproduz Netflix?"
-    },
-    "rev:zen:story:can-it-play-netflix.b[0].t[0]": {
-      "h": "101a8f0e9563",
-      "t": "**Mantenha um segundo navegador para usar a Netflix no Mac ou Windows.** As perguntas frequentes do Zen dizem que a versão analisada não reproduz vídeos protegidos da Netflix ou do Prime Video. As notas de versão descrevem uma correção na versão de prévia.\n\nNão testamos isso."
-    },
     "rev:zen:qa[0][0]": {
       "h": "795aa8d4bf97",
       "t": "Como recupero as abas que não fixei no Arc?"
     },
     "rev:zen:qa[0][1]": {
-      "h": "e33c6d59a792",
-      "t": "Abra o Arc e exporte a lista de links na tela de saída da conta. Guarde a lista enquanto confere seus novos espaços.\n\nA lista não inclui senhas, então confira também se você consegue entrar nos sites de que precisa."
+      "h": "4df55a0af800",
+      "t": "**Abra o Arc e exporte a lista de links na tela de desconectado.** Guarde a lista enquanto confere seus novos espaços.\n\nA lista não inclui senhas, então confira também se você consegue entrar nos sites de que precisa."
     },
     "rev:zen:qa[0][2]": {
       "h": "cd8666522215",
@@ -329,8 +337,8 @@
       "t": "Vai trocar o Chrome?"
     },
     "rev:zen:qa[1][1]": {
-      "h": "855969095668",
-      "t": "As notas de lançamento do Zen dizem que ele importa favoritos e histórico do Chrome. Se você depende do Google para sincronizar abas abertas, confira como vai compartilhá-las com seu celular antes de trocar."
+      "h": "fc91c257eb4f",
+      "t": "**O Zen diz que importa favoritos e histórico do Chrome.** Se você depende do Google para sincronizar abas abertas, confira como vai compartilhá-las com seu celular antes de trocar."
     },
     "rev:zen:qa[1][2]": {
       "h": "0d57c3ca823d",
@@ -341,8 +349,8 @@
       "t": "O Zen recebe as atualizações de segurança do Firefox?"
     },
     "rev:zen:qa[2][1]": {
-      "h": "a36c4fbb25da",
-      "t": "Sim. As notas de lançamento do Zen listam as correções de segurança que ele recebe do Firefox. Mantenha o Zen atualizado para receber essas correções."
+      "h": "1770c8648354",
+      "t": "**Sim, o Zen recebe as correções de segurança do Firefox.** Mantenha o Zen atualizado para receber essas correções."
     },
     "rev:zen:qa[2][2]": {
       "h": "61f1cb5a313e",
@@ -353,8 +361,8 @@
       "t": "Posso usar minhas extensões do Chrome?"
     },
     "rev:zen:qa[3][1]": {
-      "h": "31e07df02e0c",
-      "t": "Não. O Zen usa complementos do Firefox. Confira seu gerenciador de senhas e qualquer extensão de que você precise para trabalhar antes de trocar."
+      "h": "c2d450f4531e",
+      "t": "**Não, o Zen usa complementos do Firefox.** Confira seu gerenciador de senhas e qualquer extensão de que precisa para trabalhar antes de trocar."
     },
     "rev:zen:qa[3][2]": {
       "h": "f93ac185fd14",
@@ -365,8 +373,8 @@
       "t": "Ele sincroniza?"
     },
     "rev:zen:qa[4][1]": {
-      "h": "d89d4aa21b31",
-      "t": "A FAQ do Zen diz que você pode usar uma conta Mozilla para compartilhar favoritos, senhas e histórico com o Firefox no celular. As notas de lançamento do Zen também descrevem uma opção para sincronizar espaços e pastas entre computadores."
+      "h": "3c58753204d5",
+      "t": "**Sim, por meio de uma conta Mozilla.** Você pode compartilhar favoritos, senhas e histórico com o Firefox no celular, e o Zen descreve a sincronização de espaços e pastas entre computadores."
     },
     "rev:zen:qa[4][2]": {
       "h": "f93ac185fd14",
@@ -437,8 +445,8 @@
       "t": "Hacker News, 2023"
     },
     "rev:zen:note:your-arc-spaces-imported": {
-      "h": "1f61529c8f11",
-      "t": "O Zen documenta a importação. O Arc não estava instalado aqui para testá-la."
+      "h": "58dbb925b9b4",
+      "t": "O Zen documenta a importação. Não a testamos."
     },
     "rev:zen:note:a-space-for-each-project": {
       "h": "58ad0f324c31",
@@ -461,16 +469,16 @@
       "t": "O Zen chama isso de Glance."
     },
     "rev:zen:note:links-that-open-in-the-right-space": {
-      "h": "b07c037ed836",
-      "t": "As notas de lançamento do Zen descrevem como enviar um site para um espaço escolhido, de forma parecida com o Air Traffic Control do Arc."
+      "h": "07a998cef636",
+      "t": "O Zen descreve o envio de um site para um espaço escolhido, de forma parecida com o Air Traffic Control do Arc."
     },
     "rev:zen:note:change-how-a-site-looks": {
       "h": "858a8781abd2",
       "t": "O Zen também chama isso de Boosts."
     },
     "rev:zen:note:netflix-and-other-protected-video": {
-      "h": "1c5aa8e49e6d",
-      "t": "O Zen diz que vídeos protegidos não serão reproduzidos no Mac ou Windows na versão analisada. Isso não foi confirmado para o Arc."
+      "h": "57e2160928bf",
+      "t": "A versão que avaliamos não reproduzia vídeos protegidos. O Zen diz que a versão 1.28b corrige isso, mas não testamos a correção. Isso não foi confirmado para o Arc."
     },
     "rev:zen:note:pinned-tabs-that-stay-put": {
       "h": "9cb493f10909",
@@ -497,8 +505,8 @@
       "t": "do criador do Arc, para importar espaços e senhas"
     },
     "orig:arc:perf.summary": {
-      "h": "0392e07bbe1e",
-      "t": "O Zen desenhou uma página de miniaturas mais de três vezes mais rápido que o Chrome e o Brave. Também terminou primeiro o manual longo e a tabela grande. Chrome e Brave ficaram próximos nos três testes, apesar das notas diferentes."
+      "h": "cbd5d6405dc1",
+      "t": "**O Zen exibiu uma página de miniaturas mais de três vezes mais rápido** que o Chrome e o Brave. Também terminou primeiro o manual longo e a tabela grande. Chrome e Brave tiveram resultados parecidos nos três testes, apesar das notas diferentes."
     },
     "orig:arc:perf.scope": {
       "h": "57778abae4c2",
@@ -527,46 +535,6 @@
     "orig:arc:perf.short[0ef479e0d8e9]": {
       "h": "cfcfb09e5a4e",
       "t": "Desenhar miniaturas"
-    },
-    "hl:zen[0].text": {
-      "h": "8d4bd6b2db00",
-      "t": "Recomendo muito como substituto quase idêntico ao Arc, embora seja baseado no Firefox."
-    },
-    "hl:zen[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:zen[1].text": {
-      "h": "ebf48108fc57",
-      "t": "O Zen é de longe minha experiência favorita de navegação, e uso a web desde o Netscape, em 1994."
-    },
-    "hl:zen[1].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:zen[2].text": {
-      "h": "b80b16b55b99",
-      "t": "…mudei para o Zen e ele tinha quase todos os recursos de que eu precisava. Não olhei para trás desde então."
-    },
-    "hl:zen[2].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:zen[3].text": {
-      "h": "9dec1045ba05",
-      "t": "Quero muito gostar do Zen, mas de vez em quando ele consome toda a minha RAM."
-    },
-    "hl:zen[3].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:zen[4].text": {
-      "h": "c9f837c67544",
-      "t": "Tenho experimentado o navegador Zen como alternativa, mas faltam muitos recursos."
-    },
-    "hl:zen[4].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
     },
     "gr:reviews/zen:Arc:Compatibility.s": {
       "h": "f20d76e81929",

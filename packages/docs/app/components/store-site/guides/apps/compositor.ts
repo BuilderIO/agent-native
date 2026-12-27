@@ -10,12 +10,12 @@ export const compositor: AppGuide = {
   path: "/apps/reviews/compositor/",
   title: "Compositor review 2027: Can it replace Photoshop?",
   intro:
-    "Compositor combines photos, text and effects on a Mac. A poster that’s ready to print today might still need **another round of edits in Photoshop** next month.",
+    "A poster that’s ready to print today might still need **another round of edits in Photoshop** next month. Will your colors, lettering and layers survive the round trip?",
   description:
     "Compositor suits people with a newer Mac who want a simple photo editor and mostly share finished images. Keep Photoshop if you trade layered PSDs.",
   verdict: {
     intro:
-      "Compositor combines photos, text and effects on a Mac. A poster that’s ready to print today might still need **another round of edits in Photoshop** next month.",
+      "A poster that’s ready to print today might still need **another round of edits in Photoshop** next month. Will your colors, lettering and layers survive the round trip?",
     good: [
       "**Reuse one project for a series of posters.** Headlines and layers stay editable when you reopen it, so you can change the date and export a fresh image.",
       "**The photo gets most of the window.** Select a headline and its size and alignment appear just above the canvas.",
@@ -294,6 +294,7 @@ export const compositor: AppGuide = {
           ],
         },
       ],
+      credit: [...creditParts([works.desertBus])],
     },
   ],
   studies: {

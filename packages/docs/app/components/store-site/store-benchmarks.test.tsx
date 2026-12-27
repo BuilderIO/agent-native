@@ -895,16 +895,23 @@ it("updates the ranking without inventing scores for apps with no weighted evide
 it("switches AppFlowy screenshots and full-size links together, with no words that repeat the picture", async () => {
   // oracle-change: The Figma guide has no FigCraft gallery now. AppFlowy’s gallery on the Notion guide has three or more pictures.
   const slides = alternativesGuide("notion")?.apps.appflowy?.slides ?? [];
-  const next = slides.at(1);
-  if (!next) throw Error("Missing the second AppFlowy screenshot");
+  // oracle-change: AppFlowy now opens on a clip. Both stills must still link to the full image.
+  const clip = slides.at(0);
+  const first = slides.at(1);
+  const next = slides.at(2);
+  if (!clip?.clip || !first || !next)
+    throw Error("Missing AppFlowy clip or screenshots");
   expect(slides.length).toBeGreaterThanOrEqual(3);
   const view = await showGuide("notion");
   const button = view.getByRole("button", { name: next.alt });
   const gallery = button.closest("figure");
   if (!gallery) throw Error("Missing screenshot gallery");
-  expect(gallery.querySelector("a")?.getAttribute("href")).toBe(
-    slides.at(0)?.src,
-  );
+  expect(
+    view.getByRole("button", { name: clip.alt }).getAttribute("aria-pressed"),
+  ).toBe("true");
+  fireEvent.click(view.getByRole("button", { name: first.alt }));
+  expect(gallery.querySelector("a")?.getAttribute("href")).toBe(first.src);
+  expect(gallery.querySelector("a img")?.getAttribute("alt")).toBe(first.alt);
   fireEvent.click(button);
   expect(button.getAttribute("aria-pressed")).toBe("true");
   expect(gallery.querySelector("a")?.getAttribute("href")).toBe(next.src);

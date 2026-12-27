@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:loom:lead": {
-      "h": "5ed0bb5f4289",
-      "t": "L’offre gratuite de Loom est limitée à 25 vidéos, et même un simple découpage nécessite une offre payante. Cap et notre propre application, Agent-Native Clips, permettent de découper gratuitement. En changeant d’outil, vous changez **l’endroit où vos vidéos sont stockées, les personnes qui peuvent les ouvrir et ce que vous pouvez enregistrer pour le travail sans payer**."
+      "h": "a2cc50d42747",
+      "t": "Loom vous fait payer pour couper une vidéo. **Pourriez-vous passer à un enregistreur gratuit et continuer à l’utiliser pour le travail, avec vos anciens enregistrements réunis au même endroit ?** Les deux options présentées ici sont Cap et notre propre application, Agent-Native Clips."
     },
     "alt:loom:overview": {
       "h": "e20ccfd55e33",
@@ -57,8 +57,8 @@
       "t": "Combien coûte Loom ?"
     },
     "alt:loom:orig.rev.qa[0].a": {
-      "h": "3327332c19ee",
-      "t": "L’offre gratuite comprend 25 vidéos de cinq minutes maximum chacune. Business coûte $18 par personne et par mois, et Business + AI coûte $24 par personne et par mois.\n\nLe paiement à l’année revient moins cher. Ces prix proviennent d’un avis daté du December 10, 2026. Consultez la grille tarifaire de Loom avant de payer."
+      "h": "7ebc7b19c505",
+      "t": "**Gratuit jusqu’à 25 vidéos de cinq minutes chacune.** L’offre Business coûte $18 par personne et par mois, et Business + AI coûte $24 par personne et par mois.\n\nLe paiement annuel revient moins cher. Ces prix proviennent d’une vérification effectuée le December 10, 2026. Consultez donc la liste des prix de Loom avant de payer."
     },
     "alt:loom:orig.rev.qa[0].sources[0]": {
       "h": "ff4a24fdec0c",
@@ -69,8 +69,8 @@
       "t": "Quelle offre Loom propose les chapitres automatiques ?"
     },
     "alt:loom:orig.rev.qa[1].a": {
-      "h": "49b56c9533f2",
-      "t": "Business + AI, à $24 par personne et par mois. Cette offre ajoute aussi des résumés et supprime les mots de remplissage."
+      "h": "b95e304c172b",
+      "t": "**Business + AI**, à $24 par personne et par mois. Cette offre ajoute aussi des résumés et supprime les mots de remplissage."
     },
     "alt:loom:orig.rev.qa[1].sources[0]": {
       "h": "ff4a24fdec0c",
@@ -117,8 +117,8 @@
       "t": "Puis-je utiliser Cap pour enregistrer des vidéos de travail avec l’offre gratuite ?"
     },
     "alt:loom:app:cap.rev.qa[0].a": {
-      "h": "d33ce4e7a649",
-      "t": "Pas avec l’offre gratuite. Les créateurs de Cap indiquent qu’une licence Desktop payante ou Cap Pro est nécessaire à des fins commerciales. Ils précisent que cela comprend la communication entre membres d’une équipe et la promotion du produit de votre employeur."
+      "h": "2ce15f31b768",
+      "t": "**Pas avec l’offre gratuite.** Pour un usage commercial, vous avez besoin d’une licence Desktop payante ou de Cap Pro. Cap considère notamment que la communication entre membres d’une équipe et la promotion du produit de votre employeur relèvent d’un usage commercial."
     },
     "alt:loom:app:cap.rev.qa[0].sources[0]": {
       "h": "d5b1bc33dc5f",
@@ -133,8 +133,8 @@
       "t": "Combien de temps puis-je enregistrer gratuitement ?"
     },
     "alt:loom:app:cap.rev.qa[1].a": {
-      "h": "2fde4608a6b6",
-      "t": "Aussi longtemps que vous le souhaitez sur votre ordinateur, selon Cap. Toutefois, le tableau de la même page indique que les enregistrements locaux illimités sont réservés aux offres payantes, et nous n’avons pas essayé d’en faire un long.\n\nLes liens de partage gratuits sont limités à cinq minutes chacun et à 25 par mois."
+      "h": "ff21300a9d75",
+      "t": "**Aussi longtemps que vous le souhaitez sur votre propre ordinateur, selon Cap.** Mais le tableau sur la même page indique que les enregistrements locaux illimités sont réservés aux offres payantes, et nous n’avons pas testé un enregistrement de longue durée.\n\nLes liens de partage gratuits sont limités à cinq minutes chacun et à 25 par mois."
     },
     "alt:loom:app:cap.rev.qa[1].sources[0]": {
       "h": "c8672e11aa3b",
@@ -145,8 +145,8 @@
       "t": "Puis-je transférer mes vidéos Loom vers Cap ?"
     },
     "alt:loom:app:cap.rev.qa[2].a": {
-      "h": "ab227fdf1b6b",
-      "t": "Oui, avec Cap Pro. Cap propose un outil d’importation Loom pour les vidéos individuelles et les migrations plus importantes. Cap vous recommande de garder Loom jusqu’à ce que l’importation de chaque vidéo soit confirmée comme terminée."
+      "h": "8405f9fb21c7",
+      "t": "**Oui, avec Cap Pro.** Cap propose un outil d’importation Loom pour les vidéos individuelles et les migrations plus importantes. Cap vous recommande de conserver Loom jusqu’à ce que l’importation de chaque vidéo soit confirmée comme terminée."
     },
     "alt:loom:app:cap.rev.qa[2].sources[0]": {
       "h": "5d2ddf1cfc39",
@@ -193,8 +193,8 @@
       "t": "Comment savoir si j’ai ma propre copie d’une vidéo Loom ?"
     },
     "alt:loom:app:clips.rev.qa[0].a": {
-      "h": "c7926950f6a5",
-      "t": "Si la vidéo est lue depuis Loom, vous ne verrez pas l’éditeur Clips. Dans ce cas, gardez l’original dans Loom.\n\nNous n’avons pas essayé d’importer une vidéo nous-mêmes."
+      "h": "5648d83a2b74",
+      "t": "**Si l’éditeur Clips ne s’affiche pas, la vidéo reste lisible depuis Loom.** Dans ce cas, conservez l’original dans Loom.\n\nNous n’avons pas testé d’importation nous-mêmes."
     },
     "alt:loom:app:clips.rev.qa[0].sources[0]": {
       "h": "e78fa5ed74e6",
@@ -209,8 +209,8 @@
       "t": "Puis-je faire fonctionner Clips sur mon propre serveur ?"
     },
     "alt:loom:app:clips.rev.qa[1].a": {
-      "h": "43b516658683",
-      "t": "Oui. Clips est open source.\n\nVous aurez besoin d’un serveur pour le faire fonctionner et d’un espace pour stocker vos enregistrements."
+      "h": "0f14d0388d8f",
+      "t": "**Oui.** Clips est open source.\n\nVous aurez besoin d’un serveur pour l’exécuter et d’un emplacement pour stocker vos enregistrements."
     },
     "alt:loom:app:clips.rev.qa[1].sources[0]": {
       "h": "ede4619d81d0",

@@ -49,7 +49,7 @@ export const kdenlive: AppGuide = {
   ],
   verdict: {
     intro:
-      "Kdenlive is a free editor that takes a video from rough cut to finished color, sound and captions. Dropping the subscription is tempting, but **can you trust it with a project you can’t afford to lose?**",
+      "A long interview takes days to cut, color, mix and caption. **Can you trust Kdenlive with a project you can’t afford to lose**, and what happens when someone else needs to open it?",
     good: [
       "**It covers the whole edit.** You can trim, switch between cameras, balance color, add captions and mix sound in one free app. Nothing waits behind a paid version.",
       "**You can change computers and keep going.** Kdenlive runs on Windows, Mac and Linux. Premiere Pro doesn’t run on Linux, and Final Cut Pro only runs on Apple devices.",

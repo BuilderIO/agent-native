@@ -241,14 +241,14 @@ export const marktext: AppGuide = {
   reports: [
     {
       name: "MarkText",
-      love: "**Writing in MarkText.** One person who switches between VS Code and MarkText says it does the job perfectly.",
+      love: "**Writing in MarkText.** One person uses it daily for notes in a folder synced with Git.",
       miss: "In 2021 one person called MarkText “rather buggy” and said it had lost their data. The older complaint that nobody was updating it no longer holds.",
       quotes: [
         {
-          text: "I switch between VS Code and MarkText. It does the job perfectly.",
-          emphasis: "It does the job perfectly",
-          source: "Hacker News, 2025",
-          href: "https://news.ycombinator.com/item?id=44097718",
+          text: "MarkText 0.21.1 is a huge step forward, thank you! I use it daily for note-taking on a Git-synced folder of Markdown files.",
+          emphasis: "I use it daily for note-taking",
+          source: "GitHub, 2026",
+          href: "https://github.com/marktext/marktext/issues/5696",
         },
         {
           text: "Mark Text is rather buggy and has frustrated me too many times with lost data to recommend it.",

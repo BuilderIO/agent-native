@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:google-photos:lead": {
-      "h": "9f9aad7be804",
-      "t": "**서버를 관리하지 않고 가족 사진을 암호화해 백업하려면 Ente Photos를 선택하세요.** 원본을 직접 관리하는 드라이브에 저장하고 싶다면 Immich를 선택하세요. 두 앱의 정식 버전 모두 익숙한 타임라인, 앨범, 얼굴 그룹을 제공합니다."
+      "h": "cc8c3d87aee8",
+      "t": "몇 년간 모은 가족 사진을 Google Photos에서 옮기는 건 첫 단계일 뿐입니다. **백업은 누가 계속 관리할까요**, 그리고 모두가 좋아하는 사진을 계속 쉽게 찾을 수 있을까요?"
     },
     "alt:google-photos:overview": {
       "h": "ea445216d57e",
@@ -173,8 +173,8 @@
       "t": "Ente Photos는 **Ente가 라이브러리를 대신 호스팅하고 암호화해 둘 수 있어** Google Photos의 손 안 대는 느낌에 가장 가깝습니다."
     },
     "alt:google-photos:app:ente.rev.good[0]": {
-      "h": "e9116f34eea3",
-      "t": "**백업할 앨범을 선택하세요.** Ente는 원본을 백그라운드에서 업로드한다고 안내하지만, iPhone과 일부 Android 휴대폰에서는 업로드가 일관되지 않을 수 있습니다."
+      "h": "d9b904f76735",
+      "t": "**백업할 앨범을 선택하세요.** Ente는 백그라운드에서 원본을 업로드하지만, iPhone과 일부 Android 휴대전화에서는 업로드가 불안정할 수 있습니다."
     },
     "alt:google-photos:app:ente.rev.good[1]": {
       "h": "9494b78185d1",
@@ -273,16 +273,16 @@
       "t": "Immich는 제어하는 드라이브에서 Google Photos 편안함을 주지만 **서버를 계속 켜 두는 사람이 됩니다.**"
     },
     "alt:google-photos:app:immich.rev.good[0]": {
-      "h": "45d0f1a26158",
-      "t": "**사진을 찾는 방식이 익숙합니다.** Immich 가이드에는 얼굴이나 주제로 검색하고 지도를 둘러보는 방법이 나와 있지만, 편집 때문에 Google Photos를 계속 사용하는 사용자도 있습니다."
+      "h": "42b9948fe314",
+      "t": "**자체 서버에서는 얼굴이나 주제로 검색할 수 있습니다.** 사진을 지도에서 둘러볼 수도 있습니다. 한 사용자는 편집을 위해 Google Photos도 계속 사용합니다."
     },
     "alt:google-photos:app:immich.rev.good[1]": {
       "h": "15bd0c845828",
       "t": "**직접 마련한 드라이브에는 매달 내는 저장 공간 요금이 없습니다.** 컴퓨터, 전기료, 사진 보관함의 사본을 하나 더 저장할 비용을 고려하세요."
     },
     "alt:google-photos:app:immich.rev.good[2]": {
-      "h": "c17ed9a3cecc",
-      "t": "**친구가 가입하지 않고 사진을 더할 수 있습니다.** Immich 공유 가이드는 앨범 링크 게스트 업로드를 켤 수 있다고 말합니다."
+      "h": "8fbf279a9b75",
+      "t": "**친구는 가입하지 않고도 서버에 사진을 추가할 수 있습니다.** 앨범 링크에서 게스트 업로드를 켜세요."
     },
     "alt:google-photos:app:immich.rev.bad[0]": {
       "h": "ea3fd8ec3867",
@@ -421,8 +421,8 @@
       "t": "앨범이 데이터베이스에 삽니다"
     },
     "alt:google-photos:compat.table.row[0].c[2]": {
-      "h": "8e35fa871013",
-      "t": "immich-go는 사진 옆 상세 파일을 읽는 별도 커뮤니티 도구입니다. 사진과 함께 데이터베이스를 백업하세요."
+      "h": "afa6fc8f0819",
+      "t": "immich-go는 사진 옆에 있는 세부 정보 파일을 읽는 별도의 커뮤니티 도구입니다. **사진과 함께 데이터베이스도 백업하세요**."
     },
     "alt:google-photos:compat.table.row[1].c[0]": {
       "h": "e73e62123f59",
@@ -440,13 +440,49 @@
       "h": "351cb7e54b99",
       "t": "Immich 사진: Library of Congress"
     },
+    "orig:google-photos:plans": {
+      "h": "611a4c5f65d0",
+      "t": "Google은 Gmail 및 Drive와 공유하는 **15 GB를 무료로 제공합니다**.\n\n미국에서는 100 GB가 월 $1.99이고 5 TB가 $19.99입니다. 2026년 12월 확인."
+    },
+    "orig:google-photos:guideLink": {
+      "h": "28c8b507fe05",
+      "t": "무료 Google Photos 대안 비교"
+    },
+    "orig:google-photos:win.alt": {
+      "h": "edff80f58fc6",
+      "t": "최근 사진 위에 추억이 표시된 휴대전화의 Google Photos 홈 화면"
+    },
+    "orig:google-photos:slides[0].alt": {
+      "h": "edff80f58fc6",
+      "t": "최근 사진 위에 추억이 표시된 휴대전화의 Google Photos 홈 화면"
+    },
+    "orig:google-photos:slides[1].alt": {
+      "h": "326060a33b96",
+      "t": "영수증, 메모, 레시피 그룹이 표시된 Google Photos의 Documents 페이지"
+    },
+    "orig:google-photos:st:immich-share-an-album.heading": {
+      "h": "10c01521622e",
+      "t": "가족이 계정 없이 사진을 추가할 수 있나요?"
+    },
+    "orig:google-photos:st:immich-share-an-album.body": {
+      "h": "2a656ff65d1a",
+      "t": "Immich 가이드에 따르면 공유 링크를 통해 게스트가 사진을 업로드하도록 할 수 있습니다. **게스트 업로드는 기본적으로 꺼져 있으며, 모두가 서버에 접속할 방법이 있어야 합니다.** 링크에 비밀번호와 만료일을 설정할 수 있습니다. Agent-Native 에디션은 다른 기기에서 접속하도록 설정되어 있지 않아 가족이 이런 방식으로 이용할 수 없습니다."
+    },
+    "orig:google-photos:st:immich-share-an-album.img[0].alt": {
+      "h": "0f4e12f4f790",
+      "t": "상단의 Share 버튼을 가리키는 화살표가 있는 Immich 공유 앨범"
+    },
+    "orig:google-photos:st:immich-share-an-album.credit[0]": {
+      "h": "9412e72e0be9",
+      "t": "Immich"
+    },
     "cmp:google-photos:gridIntro": {
-      "h": "2acb5cd3d2b1",
-      "t": "**얼굴이나 \"red car\" 같은 구 검색은 버전에 따라 다릅니다.** 두 기능 모두 Immich Agent-Native 버전에서는 꺼져 있습니다. Ente Photos는 인식을 켜면 휴대폰과 데스크톱 앱에서 둘 다 제공하고 Google Photos는 모든 지역에서 얼굴 그룹을 제공하지 않습니다."
+      "h": "6d42e593c7bb",
+      "t": "**얼굴이나 주제로 검색할 수 있는지는 설치한 앱에 따라 다릅니다.** 여기에 있는 Immich 버전은 얼굴 검색이 꺼져 있으며 “red car”와 같은 검색어를 지원합니다.\n\nEnte Photos에서는 인식 기능을 켜면 휴대전화 앱과 데스크톱 앱에서 두 가지 검색을 모두 사용할 수 있습니다. Google Photos는 모든 지역에서 얼굴 그룹화를 지원하지 않습니다."
     },
     "cmp:google-photos:takeaway": {
-      "h": "91e34835e1e3",
-      "t": "서버를 관리하지 않고 자동 백업을 원한다면 Google Photos를 계속 사용하세요. 가족이 사용자에게 의지하고 있고 밤중에 문제를 직접 해결하고 싶지 않다면, 한 달에 몇 달러를 내는 것도 합리적인 선택입니다.\n\n첫날부터 서버를 운영하지 않고 휴대폰을 백업하고 싶다면 Ente Photos를 선택하세요. 호스팅 요금제는 10 GB 무료로 시작하며 나중에 직접 서버로 옮길 수 있습니다. 사진이 많고 컴퓨터 사용에 익숙하다면 Immich를 선택하세요. 대용량 보관함, 많은 동영상, 추억을 직접 소유하고 싶은 마음이 있다면 Immich가 적합합니다. 첫날부터 다른 장소에 사본을 하나 더 보관할 계획을 세우세요.\n\n**한동안 둘 중 하나와 Google Photos를 함께 사용해 보세요.** 가장 자주 여는 앱을 기준으로 결정하세요."
+      "h": "cbf76ece46f2",
+      "t": "저장 공간 요금을 내도 괜찮고 다른 사람이 계속 관리해 주길 원한다면 **가족 사진을 자동으로 백업하기 위해 Google Photos를 계속 사용하세요**.\n\n서버를 관리하지 않고 암호화된 백업을 원한다면 Ente Photos를 선택하세요. 호스팅 요금제는 10 GB 무료로 시작하며, 나중에 자체 서버로 옮길 수 있습니다.\n\n대용량 사진 및 동영상 라이브러리를 자체 드라이브에 저장하려면 Immich를 선택하세요. 첫날부터 다른 곳에 두 번째 사본을 보관할 계획을 세우세요.\n\n두 정식 앱 모두 익숙한 타임라인, 앨범, 얼굴 그룹을 제공합니다. 결정하기 전에 몇 달 동안 Google Photos와 함께 선택한 앱을 사용해 보세요."
     },
     "cmp:google-photos:method": {
       "h": "d6f027bd6f41",
@@ -697,8 +733,8 @@
       "t": "테스트하지 않음"
     },
     "gr:alternatives/google-photos:Immich:Performance.s": {
-      "h": "32ffbabfc537",
-      "t": "시험에서 Immich는 사진 520장을 모두 업로드했지만, 썸네일 생성이 끝난 뒤 앨범을 새로고침할 때까지 오류가 표시됐습니다. 자체 호스팅 Ente 서버가 전체 묶음을 받지 않아 업로드 속도는 비교할 수 없었습니다."
+      "h": "d3cc1a521557",
+      "t": "사진 300장으로 시험했을 때 Immich와 Ente는 모두 1초도 안 되어 라이브러리를 다시 불러왔습니다. 테스트로 공정하게 비교하기에는 너무 빨라 속도 등급에 필요한 세 가지 작업 중 두 가지만 평가할 수 있었습니다."
     },
     "gr:alternatives/google-photos:Immich:Performance.st": {
       "h": "f83d298e6751",
@@ -713,8 +749,8 @@
       "t": "테스트하지 않음"
     },
     "gr:alternatives/google-photos:Ente Photos:Performance.s": {
-      "h": "932f2fd1ce72",
-      "t": "시간을 재지 않은 한 번의 시험에서 기본 요청 제한을 적용한 자체 호스팅 Ente 서버가 한 번에 사진 520장 중 400장을 받았습니다. 나머지 120장은 요청이 너무 많다는 이유로 거부했습니다. 웹 앱 코드는 해당 업로드를 실패로 표시하고 요청을 받은 경우에만 재시도합니다. Immich와 업로드 속도를 비교할 수 없었습니다."
+      "h": "2e58365efe0c",
+      "t": "기본 속도 제한이 설정된 자체 호스팅 Ente 서버는 한 번에 사진 520장 중 400장만 받아들여서 300장으로 시험했습니다. 이 규모에서 Ente와 Immich는 모두 1초도 안 되어 라이브러리를 다시 불러왔습니다. 테스트로 공정하게 비교하기에는 너무 빨라 속도 등급에 필요한 세 가지 작업 중 두 가지만 평가할 수 있었습니다."
     },
     "gr:alternatives/google-photos:Ente Photos:Performance.st": {
       "h": "f83d298e6751",

@@ -28,7 +28,7 @@ export const musescore: AppGuide = {
   ],
   verdict: {
     intro:
-      "With MuseScore Studio you can type in a tune, hear it back and print a part for every player, for free. Before you leave Sibelius for it, find out **what would happen to your old scores and to the page turns your players rely on**.",
+      "With MuseScore Studio you can type in a tune, hear it back and print a part for every player. Before you leave Sibelius for it, find out **what would happen to your old scores and to the page turns your players rely on**.",
     good: [
       "**Nothing is held back for a paid edition.** Orchestra-sized scores, linked parts, PDFs, audio and MusicXML are all in the one free app. The free Sibelius stops at eight staves and can’t export a PDF.",
       "**You can hear the score as you write.** One musician especially liked hearing notes as they entered them. That’s useful for catching a wrong pitch before rehearsal.",
@@ -245,7 +245,7 @@ export const musescore: AppGuide = {
     },
     {
       name: "MuseScore Studio",
-      love: "**You can hear notes as you enter them.** One musician praised the immediate playback and how quickly the notes appeared on the page.",
+      love: "**It can be enough next to paid programs.** One person tried commercial ones and went back to MuseScore.",
       miss: "**Counting beats can interrupt a sketch.** One musician found it hard to experiment while keeping every bar the right length.",
       quotes: [
         {

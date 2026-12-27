@@ -16,7 +16,7 @@ export const texturecraft: AppGuide = {
     "TextureCraft puts the tools for painting a new prop in familiar places. **Projects that need their original Painter layers stay in Painter.**",
   verdict: {
     intro:
-      "TextureCraft lets you paint 3D models for free. Halfway through a project in Painter, switching hinges on **keeping your layers and masks editable**.",
+      "When you’re halfway through painting a model in Painter, switching to TextureCraft hinges on **keeping your layers and masks editable**.",
     good: [
       "**You can check your painting as you go.** On Mac, a stroke on the flat texture shows up on the 3D model, so you can catch a misplaced mark early.",
       "**You can build a finish without a brush.** Layers and masks gave our camera a leather strap, a glass lens and worn metal rims. We made that finish from the command line.",
