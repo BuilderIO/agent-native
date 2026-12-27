@@ -131,7 +131,7 @@ const setups: Partial<Record<string, Setup>> = {
   },
   "google-chrome": {
     from: "Chrome",
-    lead: "**Brave brought our test bookmarks across, but not our test history.** We tried made-up Chrome data in Brave. Zen is untested.",
+    lead: "**Brave brought our test bookmarks and history across.** We tried made-up Chrome data in Brave. Zen is untested.",
     rows: [
       {
         bring: "Bookmarks",
@@ -143,7 +143,7 @@ const setups: Partial<Record<string, Setup>> = {
       {
         bring: "History",
         results: {
-          brave: cell("partial", "Offered; ours didn’t arrive"),
+          brave: cell("verified", "All three pages arrived"),
           zen: untested,
         },
       },
@@ -166,7 +166,7 @@ const setups: Partial<Record<string, Setup>> = {
       {
         app: "brave",
         note: [
-          "We imported made-up data from Chrome 159 into Brave 1.101.68. All three bookmarks arrived with their folders. History was offered, but none of our four entries arrived. Passwords weren’t offered, and our unpacked test extensions didn’t move. Brave’s code imports Chrome Web Store extensions, which we didn’t try.",
+          "We imported made-up data from Chrome 159 into Brave 1.101.68. All three bookmarks arrived with their folders. History for the three pages we visited in Chrome arrived too. Passwords weren’t offered, and our unpacked test extensions didn’t move. Brave’s code imports Chrome Web Store extensions, which we didn’t try.",
         ],
       },
     ],
