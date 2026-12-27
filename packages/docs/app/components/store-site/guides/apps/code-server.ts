@@ -328,12 +328,12 @@ export const codeServer: AppGuide = {
           app: "VS Code extensions",
           cells: [
             { status: "partial", text: "36 of 50 listed" },
-            "Open VSX listed 36 of the 50 most installed VS Code extensions we checked (including GitLens, Prettier and ESLint). **Pylance, Live Share, Remote SSH, Dev Containers and Microsoft C#/C++ were missing.**",
+            "**Only 36 of the 50 most installed VS Code extensions are listed in Open VSX.** Pylance, Live Share, Remote SSH, Dev Containers and Microsoft C#/C++ are missing, so check your own extensions there before you switch.",
           ],
         },
       ],
       caption:
-        "We counted listings in Open VSX. We didn’t test whether the extensions work in the Agent-Native version.",
+        "Listing in Open VSX does not mean an extension works here; we didn’t test them.",
     },
     body: "**Check for .vsix packages if an extension is missing.** If Open VSX doesn’t list one you depend on, see whether the publisher offers a .vsix download for other editors.",
     evidence: {

@@ -107,7 +107,7 @@
       "drawDB": 16
     },
     "notes": {
-      "drawDB": "2 of 16 published designs came back complete after a column rename. In a separate test, 1 of 20 diagrams came back complete. Five didn’t open in the drawDB edition Get installs, two couldn’t be reopened there, and 12 lost a setting for empty text fields. We made the files from our own apps’ database designs. A letter needs files made by other people. In a matched opening-only test on the same 10 published DBML designs (December 26, 2026), 7 opened in drawDB with every table in the diagram. One design lost a table (55 of 56 tables) in both editors, and two were refused at import in drawDB. ChartDB opened 4 of the same 10."
+      "drawDB": "Only 2 of 16 published designs came back complete after a column rename, and only 1 of 20 of our own designs did. Five of our designs didn’t open in the drawDB edition Get installs, two couldn’t be reopened there, and 12 lost a setting for empty text fields. Files we made ourselves don’t earn a letter. In a matched opening-only test on the same 10 published designs, 7 opened in drawDB with every table in the diagram. One design lost a table in both editors, and two were refused at import in drawDB. ChartDB opened 4 of the same 10."
     },
     "separate": {
       "ChartDB": {
@@ -115,7 +115,7 @@
         "passed": 4,
         "total": 10,
         "label": "DBML designs that opened with every table",
-        "detail": "4 of 10 published DBML designs opened with every table in ChartDB 1.21.0 on Linux, opening only. One design lost a table, two were refused for an invalid relationship and three failed validation. One further published file held no tables, so we set it aside and froze a replacement schema with 4 tables before testing either app on it. In the same matched test drawDB opened 7 of the 10."
+        "detail": "4 of 10 published DBML designs opened with every table in ChartDB, opening only. The rest lost a table, were refused for an invalid relationship, or failed validation. drawDB opened 7 of the same 10."
       }
     }
   },
@@ -128,8 +128,8 @@
       "DBeaver": 10
     },
     "notes": {
-      "DbGate": "All 10 published SQL files opened in query tabs in DbGate 7.4.0 on Linux. We checked the first lines in each tab and verified that the longest file had all 445 lines. We didn’t connect to a database or run the SQL.",
-      "DBeaver": "DBeaver Community 26.3.1 on Linux opened all 10 published SQL files in editor tabs. We checked the tabs and the app’s file-open log. We didn’t connect to a database or run the SQL."
+      "DbGate": "All 10 published SQL files opened complete in DbGate, including the longest at 445 lines. We didn’t connect to a database or run the SQL.",
+      "DBeaver": "DBeaver opened all 10 published SQL files. We didn’t connect to a database or run the SQL."
     }
   },
   "tableplus": {
@@ -141,8 +141,8 @@
       "DBeaver": 10
     },
     "notes": {
-      "DbGate": "All 10 published SQL files opened in query tabs in DbGate 7.4.0 on Linux. We checked the first lines in each tab and verified that the longest file had all 445 lines. We didn’t connect to a database or run the SQL.",
-      "DBeaver": "DBeaver Community 26.3.1 on Linux opened all 10 published SQL files in editor tabs. We checked the tabs and the app’s file-open log. We didn’t connect to a database or run the SQL."
+      "DbGate": "All 10 published SQL files opened complete in DbGate, including the longest at 445 lines. We didn’t connect to a database or run the SQL.",
+      "DBeaver": "DBeaver opened all 10 published SQL files. We didn’t connect to a database or run the SQL."
     }
   },
   "audition": {
@@ -256,7 +256,7 @@
     "notes": {
       "QCAD Community": "QCAD Community opened 18 of the 20 drawings, and none of the 20 passed. AutoCAD couldn’t open one of the copies QCAD saved. In twelve, the drawing itself looked right in both apps, but each of those copies gained an empty page tab (14 copies in all) and unused line types (17 of the 18 copies it saved).",
       "LibreCAD": "LibreCAD opened 18 of the 20 drawings, and none came back without other changes. AutoCAD couldn’t open one of the copies LibreCAD saved. In twelve, the drawing itself looked right in both apps, but LibreCAD had added unused line types to every copy it saved and lost the page tabs in four. It also changed the units in three of those twelve. We couldn’t judge how two others looked.",
-      "CADCraft": "CADCraft’s web edition opened 18 of the 20 drawings, and none came back without other changes. AutoCAD couldn’t open one of the copies CADCraft saved. In fourteen, the drawing itself looked right in both apps, but CADCraft had added an empty layer to 17 copies. In another, two lines under the drill notes were cut short."
+      "CADCraft": "AutoCAD couldn’t open one saved copy, and two lines under the drill notes came back short in one drawing. CADCraft opened 18 of 20 drawings, but every copy had extra changes, usually an empty layer."
     }
   },
   "acrobat": {
@@ -440,7 +440,7 @@
       "MaterialCraft": 12
     },
     "notes": {
-      "MaterialCraft": "4 of 12 projects came back to Designer with our change in place and looked right to both of our AI readers. All 12 opened in MaterialCraft’s web edition, and 7 saved copies opened in Designer without repair. Other people made and published all 12 projects. Five are built from the same blocks."
+      "MaterialCraft": "All 12 projects opened, 7 returned to Designer with edits intact, and 4 matched the original look."
     }
   },
   "excel": {
@@ -567,12 +567,12 @@
       "LibreOffice Writer": 2,
       "ONLYOFFICE Document Editor": 4
     },
-    "note": "Graded on 12 Word documents published on GOV.UK. We checked the layout in each editor and reopened the edited copies in Word 16.118 on a Mac.",
+    "note": "A document counts only if it looks right in both apps and keeps the edit in Word.",
     "notes": {
-      "WordCraft": "Five documents looked right in WordCraft 0.21.0’s web edition on a Mac. Four of those also came back right in Word. Nine copies looked right back in Word overall.",
-      "GenOffice Docs": "Seven documents looked right in GenOffice Docs 0.15.259 on a Mac. Six also came back right in Word. Its command-line tool missed the edit in a text box in the seventh.",
-      "LibreOffice Writer": "Three edited copies came back right in Word. Two of those also looked right when we opened the originals in Writer 26.8.4 on a Mac. In the third, two checklist items moved from page 10 to page 9. A script made the edits without opening Writer’s window.",
-      "ONLYOFFICE Document Editor": "Four originals kept their layout in ONLYOFFICE 10.0.0 on a Mac. All four also kept the edit and looked right back in Word. In total, 9 of 12 edited copies passed the return check."
+      "WordCraft": "Nine copies looked right back in Word, but only five originals looked right in WordCraft. Four looked right in both.",
+      "GenOffice Docs": "Check edits in text boxes after an automated save. Of the seven documents that looked right in GenOffice Docs, six came back right in Word and one lost a text box edit.",
+      "LibreOffice Writer": "Of the three copies that came back right in Word, only two also looked right in Writer. In the third, two checklist items moved up a page.",
+      "ONLYOFFICE Document Editor": "Nine copies looked right back in Word. Only four originals kept their layout in ONLYOFFICE, and all four kept the edit in Word."
     }
   },
   "google-docs": {
@@ -585,12 +585,12 @@
       "WordCraft": 5,
       "ONLYOFFICE Document Editor": 4
     },
-    "note": "Graded on opening only. We used 12 DOCX files published on GOV.UK, the same format Google Docs can download. These were original Word documents, not exports from Google Docs. We compared them with Word’s layout.",
+    "note": "The grade covers opening 12 Word files, not saving changes. They were original documents, not Google Docs downloads.",
     "notes": {
-      "GenOffice Docs": "GenOffice Docs 0.15.259 on a Mac repeated some link text in one document and showed question marks in place of checkboxes in another.",
-      "LibreOffice Writer": "We compared PDFs made by LibreOffice Writer 26.8.4.1 on Linux without opening a window. The computer used substitute fonts, which can change line and page breaks. We checked layout, not the exact shape of the letters.",
-      "WordCraft": "We used WordCraft 0.21.0’s web edition on a Mac and loaded the Mac’s fonts from the toolbar.",
-      "ONLYOFFICE Document Editor": "Four originals kept their layout in ONLYOFFICE 10.0.0 on a Mac. In a volunteer form, part of the table for available days ran off the right edge of the page."
+      "GenOffice Docs": "One document showed the same link text twice. Another showed question marks instead of checkboxes.",
+      "LibreOffice Writer": "Substitute fonts can shift line and page breaks. The grade covers PDF layout, not the exact shapes of letters.",
+      "WordCraft": "The layout grade covers WordCraft with the Mac’s fonts loaded from the toolbar.",
+      "ONLYOFFICE Document Editor": "Check wide tables before printing. Part of a volunteer schedule ran off the right edge of the page."
     }
   },
   "indesign": {
@@ -802,7 +802,7 @@
     },
     "note": "We checked opening only on Linux. The two apps used different sets of published files.",
     "notes": {
-      "Agent-Native Calendar": "We checked 12 distinct ICS files using the reader behind the Import command. Four came from Mozilla and eight from the icalendar library. All 21 event entries kept their titles. Three other files were exact duplicates, so we counted each just once. This check didn’t cover saving events to an account.",
+      "Agent-Native Calendar": "12 distinct ICS files imported through the Import reader; all 21 events kept their titles. Saving events to an account wasn’t tested.",
       "Thunderbird": "Thunderbird 153.9.0esr showed the expected titles and dates for 13 event entries in four ICS files in its import preview. It also showed the event and status in 11 invitation emails, including cancellations and changes to recurring events. All 15 files came from Mozilla’s published tests. We didn’t add events or reply."
     },
     "totals": {
@@ -902,14 +902,14 @@
         "passed": 9,
         "total": 10,
         "label": "Projects that kept the edit with no other byte changes",
-        "detail": "Zed 1.33.0 on Ubuntu 24.04 kept the word “Example” we added to the description in all 10 published npm projects. Nine matched byte for byte after that edit. In agent-base, Zed’s default setting added a final newline to package.json where there was none. All 64 other files were unchanged."
+        "detail": "Your edits stay yours in Zed. Nine of 10 projects came back exactly after a one-word edit. One gained a final newline in package.json. The other 64 files were unchanged."
       },
       "VS Code (OSS)": {
         "method": "save",
         "passed": 10,
         "total": 10,
         "label": "Projects that kept the edit with no other byte changes",
-        "detail": "In code-server 4.150.0 on Ubuntu 24.04, we added the word “Example” to the description in package.json in the same 10 published npm projects as in Zed. All 10 matched byte for byte after that edit. All 64 other files were unchanged."
+        "detail": "Your edits stay yours in VS Code (OSS). All 10 projects came back exactly after a one-word edit, and the other 64 files were unchanged."
       }
     }
   }

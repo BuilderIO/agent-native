@@ -762,34 +762,51 @@ function heroWindows({
   // An app without a grade leaves the guide's own pictures as they are.
   const graded = words?.outside?.some(({ ungraded }) => !ungraded);
   if (words && (graded || guideData(slug))) {
-    const tour = [
-      ...inPageOrder(
-        slug,
-        [...apps, ...(words.outside ?? [])],
-        page.orders,
-      ).map((app) => {
-        const review = reviewFor(app.id);
-        const opening = review && openingWindow(review);
-        const slide =
-          opening || withoutPictures(app.id)
-            ? undefined
-            : words.apps[app.id]?.slides?.[0];
-        return {
-          name: app.name,
-          icon: appIcon(app),
-          clip: loop(app) ?? slide?.clip,
-          slide: opening ?? slide,
-          caption: opening?.caption,
-        };
-      }),
-      {
-        name: originalName,
-        icon: brandIcon(slug),
-        clip: undefined,
-        slide: pageOriginal(page, slug)?.window ?? words.original.slides?.[0],
-        caption: undefined,
-      },
-    ];
+    const tour = [];
+    for (const app of inPageOrder(
+      slug,
+      [...apps, ...(words.outside ?? [])],
+      page.orders,
+    )) {
+      const review = reviewFor(app.id);
+      const opening = review && openingWindow(review);
+      const copy = words.apps[app.id];
+      const slides =
+        opening || withoutPictures(app.id) ? undefined : copy.slides;
+      const first = slides?.[0];
+      if (!opening && !first) continue;
+      const clip = loop(app) ?? first?.clip;
+      const alternate: typeof first =
+        tour.length === 0 &&
+        first &&
+        !clip &&
+        !copy.review?.clip &&
+        !words.heroNote &&
+        !copy.keepsWindow &&
+        words.outside?.some(({ id }) => id === app.id)
+          ? slides.find(
+              (slide) =>
+                !slide.clip &&
+                !slide.credit &&
+                !slide.credits &&
+                slide.src.split(/[?#]/)[0] !== first.src.split(/[?#]/)[0],
+            )
+          : undefined;
+      tour.push({
+        name: app.name,
+        icon: appIcon(app),
+        clip,
+        slide: opening ?? alternate ?? first,
+        caption: opening?.caption ?? alternate?.caption,
+      });
+    }
+    tour.push({
+      name: originalName,
+      icon: brandIcon(slug),
+      clip: undefined,
+      slide: pageOriginal(page, slug)?.window ?? words.original.slides?.[0],
+      caption: undefined,
+    });
     return {
       note: words.heroNote,
       windows: tour.flatMap(({ slide, caption, ...item }) =>

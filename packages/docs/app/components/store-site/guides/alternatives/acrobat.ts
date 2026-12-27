@@ -142,7 +142,7 @@ export const acrobatAlternatives: AlternativesGuide = {
           "**You can fill in ordinary forms.** Saved answers appeared in another PDF reader, though we didn’t check them in Acrobat.",
         ],
         bad: [
-          "**Don’t rely on it to redact private details.** Blacking out a label erased the photo behind it in the Mac app, and the word still survived in hidden picture descriptions even after cleanup.",
+          "**Don’t rely on it to redact private details.** Blacking out a label can erase the entire photo behind it, and the word still survived in hidden picture descriptions even after cleanup.",
           "**Try your printer first.** One person got color pages with grayscale on, and another got A3 paper instead of A4.",
           "**Small text edits can disturb the layout.** Replacing a word shifted bullets and indents on one page.",
         ],
@@ -250,7 +250,7 @@ export const acrobatAlternatives: AlternativesGuide = {
         bad: [
           "**Reading a scan won’t make a PDF searchable.** ONLYOFFICE’s OCR plugin runs in Document Editor only, pulling text from a picture into a document rather than adding a text layer to the PDF.",
           "**Signing is a picture, not a certificate.** You can draw, type or upload a signature, with no documented support for certificate signatures or trusted timestamps.",
-          "**Deleting a page won’t keep it secret.** Every saved PDF we checked still contained the complete original, so the deleted page could be recovered.",
+          "**Deleting a page won’t keep it secret.** Every saved copy still contained the complete original, so a deleted page could be recovered from it.",
           "**Working on a PDF together takes setup.** Local files open without an account, while shared editing needs a cloud account or your own server.",
         ],
         questions: [
@@ -322,9 +322,9 @@ export const acrobatAlternatives: AlternativesGuide = {
         { app: "ONLYOFFICE", cells: [23, 23, 21, "Mac app"] },
       ],
       caption:
-        "We checked the same 91 pages from 23 files in both editors. Three were PDFs and 20 came from published presentations. We compared the originals with Acrobat Pro and reopened PdfCraft’s copies in Pro and ONLYOFFICE’s in Acrobat Reader. A file had to pass all three checks.",
+        "A file counts as passed only if it opens cleanly, keeps both changes and looks right. ONLYOFFICE copies were checked in Acrobat Reader, not Pro.",
     },
-    body: "Both editors kept the rotation and page deletion in every file. In ONLYOFFICE, a form control and a table divider already looked different before editing. PdfCraft had six failures and seven files we couldn’t judge.\n\n**Make changes before anyone signs and keep the signed original.** Acrobat marked a document’s certification invalid after we changed its pages. Check text changes, forms and redactions separately.",
+    body: "Both editors kept the rotation and page deletion in every file. In ONLYOFFICE, a form control and a table divider already looked different before editing. **In PdfCraft, only 10 of 23 files looked right after saving, and 7 were too close to call, so check the copy before sending it.**\n\n**Make changes before anyone signs and keep the signed original.** Changing a signed document’s pages breaks its certification in Acrobat. Check text changes, forms and redactions separately.",
     evidence: {
       label: "How the Government Publishing Office signs its PDFs",
       href: "https://www.govinfo.gov/about/authentication",

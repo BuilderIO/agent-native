@@ -64,9 +64,9 @@ export const filmcraft: AppGuide = {
     ],
   },
   headline: "What will feel familiar from Premiere Pro?",
-  body: "**Your basic cutting habits carry over.** The source clip and your edit sit side by side above the timeline, as they do in Premiere, and the keys you use to trim, such as Q and W, are the same. A clip’s effect settings open in a tab beside its source, as pictured here.\n\n**You won’t wait long to find a shot.** In the Mac app, jumping to another moment in an HD edit took under a tenth of a second. We haven’t timed the web edition Get installs.",
+  body: "**Your basic cutting habits carry over.** The source clip and your edit sit side by side above the timeline, as they do in Premiere, and the keys you use to trim, such as Q and W, are the same. A clip’s effect settings open in a tab beside its source, as pictured here.\n\n**You won’t wait long to find a shot.** In the Mac app you barely wait for the picture as you jump around an HD edit. We haven’t timed the web edition Get installs.",
   result:
-    "**Leave time to retry a 4K export.** FilmCraft stopped twice while we worked with 4K clips: once as we jumped along the timeline, and once at the end of an export, which left no file. Both worked on another try, but don’t start your only export just before a deadline.",
+    "**Leave time to retry a 4K export.** FilmCraft can stop while you work with 4K clips, and one of our exports ended without leaving a file. Trying again worked for us, but don’t start your only export just before a deadline.",
   snag: "**Start with a short project and keep copies.** We haven’t cut a full film by hand in FilmCraft or tested how it recovers after a crash.",
   comparison: "Features",
   tradeoff:
@@ -90,7 +90,7 @@ export const filmcraft: AppGuide = {
           app: "Exported timeline (OpenTimelineIO)",
           cells: [
             { status: "missing", text: "0 of 12 intact" },
-            "All 12 timelines opened, but FilmCraft **couldn’t link the footage**, so every shot was missing.",
+            "The cuts arrive, but **every shot was missing** in ours. Plan to replace them by hand.",
           ],
         },
         {
@@ -102,7 +102,7 @@ export const filmcraft: AppGuide = {
         },
       ],
     },
-    body: "**Check where each replacement shot starts.** FilmCraft’s From Bin command can start a clip at its beginning instead of at your cut. Match Frame gets it right once you set the position.\n\n**Save a reference movie alongside the original footage.** A title disappeared when FilmCraft saved an edit as Final Cut Pro 7 XML or AAF and reopened it. XML kept the cuts, dissolves, speed change, zoom, music level and basic color adjustments. AAF also lost the speed change, zoom and color adjustments.\n\n**Check titles, transitions and color if you’re coming from Kdenlive.** In the one film we tried, the footage and music came through, but the titles were missing and three transitions became crossfades. Kdenlive had already left out the color adjustments.",
+    body: "**Check where each replacement shot starts.** FilmCraft’s From Bin command can start a clip at its beginning instead of at your cut. Match Frame gets it right once you set the position.\n\n**Save a reference movie alongside the original footage.** Titles can vanish when FilmCraft saves an edit as Final Cut Pro 7 XML or AAF. Choose XML if you can, because AAF can also drop speed changes, zooms and color.\n\n**Check titles, transitions and color if you’re coming from Kdenlive.** The footage and music can arrive without their titles or color, and some transitions can turn into crossfades.",
     evidence: {
       label: "FilmCraft’s timeline formats",
       href: "https://github.com/storytold/filmcraft/blob/v0.21.1/README.md?plain=1#L216-L224",
@@ -124,7 +124,7 @@ export const filmcraft: AppGuide = {
         },
         {
           text: [
-            "The cuts arrived, but the clips stayed missing even after we showed FilmCraft where to find them. In this one, the clip plays on the left, but the edit can’t use it.",
+            "You get the cuts without the pictures, and showing FilmCraft where to find the footage didn’t bring ours back. In this one, the clip plays on the left, but the edit can’t use it.",
           ],
         },
         {
@@ -134,12 +134,12 @@ export const filmcraft: AppGuide = {
         },
         {
           text: [
-            "**Send a finished movie, not an editable project.** When FilmCraft saved an edit in ",
+            "**Send a finished movie, not an editable project.** Titles can vanish when FilmCraft saves an edit in ",
             {
               text: "the formats other editors can open",
               href: "https://github.com/storytold/filmcraft/blob/v0.21.1/README.md?plain=1#L216-L224",
             },
-            " and reopened it, a title was gone.",
+            ".",
           ],
         },
         {
@@ -167,7 +167,7 @@ export const filmcraft: AppGuide = {
       kind: "images",
       id: "captions",
       heading: "Can FilmCraft caption an interview?",
-      body: "**Yes, but it needs the words from you.** Type them or import an SRT file, and you can save your corrections and their timing as a new one.\n\nPremiere Pro can transcribe the interview, which saves a lot of typing on a long one. We still had to correct some words.\n\n**Check the caption setting after changing formats.** It can reset to None while the preview still shows the words.",
+      body: "**Yes, but it needs the words from you.** Type them or import an SRT file, and you can save your corrections and their timing as a new one.\n\nPremiere Pro can transcribe the interview, which saves a lot of typing on a long one. Allow time to correct some words.\n\n**Check the caption setting after changing formats.** It can reset to None while the preview still shows the words.",
       images: [
         {
           label: "FilmCraft",
@@ -291,7 +291,7 @@ export const filmcraft: AppGuide = {
       "FilmCraft can import SRT captions and save them as a separate SRT file. In the web edition, the exported MP4 and MOV kept both the captions and the sound.",
     ],
     [
-      "The two 4K interruptions were in the web edition of FilmCraft 0.21.1, on an M5 Pro MacBook with 48 GB of memory and macOS 27.2. All eight jumps along the timeline worked in a fresh session, and another H.264 export with the same settings succeeded.",
+      "FilmCraft stopped twice with 4K clips, once as we jumped along the timeline and once at the end of an H.264 export that left no file. Both were in the web edition of FilmCraft 0.21.1, on an M5 Pro MacBook with 48 GB of memory and macOS 27.2. All eight jumps along the timeline worked in a fresh session, and another H.264 export with the same settings succeeded.",
     ],
     [
       "We also checked Ultra Key in the preview and exported MOV. We edited a caption in the standalone FilmCraft 0.21.1 Mac app, reopened the project, saved the corrections as an SRT file and checked its silent MP4 and MOV exports.",
@@ -300,7 +300,13 @@ export const filmcraft: AppGuide = {
       "We built the pictured projects with FilmCraft’s command-line tool and opened them in the Mac app. We used that tool to enlarge and reposition the aurora footage.",
     ],
     [
-      "The tool also opened one short film exported from Kdenlive as OpenTimelineIO and treated three unrecognized transitions as crossfades. Separately, we used it to export one FilmCraft edit as Final Cut Pro 7 XML and AAF and reopen both files.",
+      "The tool also opened one short film exported from Kdenlive as OpenTimelineIO and treated three unrecognized transitions as crossfades. The footage and music came through, the titles were missing, and Kdenlive had left the color adjustments out of the file.",
+    ],
+    [
+      "Separately, we used it to export one FilmCraft edit as Final Cut Pro 7 XML and AAF and reopen both files. The title was missing from both. XML kept the cuts, dissolves, speed change, zoom, music level and basic color adjustments, while AAF also lost the speed change, zoom and color adjustments.",
+    ],
+    [
+      "In the Mac app, jumping to another moment in an HD edit took under a tenth of a second.",
     ],
     [
       "We opened 11 published FCPXML files in the web edition. Apple lists FCPXML 1.13 through 1.15 for export, and FilmCraft 0.21.1 lists 1.9 through 1.11.",
