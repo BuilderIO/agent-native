@@ -46,19 +46,8 @@ export const gradeReasons: Partial<
           "Adobe’s public feature list dates After Effects updates in January, April, June and September 2026 but was last changed in September, so we can’t count the full year.",
         status: "No public record",
       },
-      Performance: {
-        sentence:
-          "After Effects and EffectCraft drew our 69-layer test project the same way in all eight frames we checked. We haven’t finished timing them, so there’s no speed grade yet.",
-        status: "Not compared",
-      },
     },
-    EffectCraft: {
-      Performance: {
-        sentence:
-          "After Effects and EffectCraft drew our 69-layer test project the same way in all eight frames we checked. We haven’t finished timing them, so there’s no speed grade yet.",
-        status: "Not compared",
-      },
-    },
+    EffectCraft: {},
     HyperFrames: {
       Compatibility: {
         sentence:
@@ -1916,19 +1905,8 @@ export const gradeReasons: Partial<
           "Adobe’s public feature list dates After Effects updates in January, April, June and September 2026 but was last changed in September, so we can’t count the full year.",
         status: "No public record",
       },
-      Performance: {
-        sentence:
-          "After Effects and EffectCraft drew our 69-layer test project the same way in all eight frames we checked. We haven’t finished timing them, so there’s no speed grade yet.",
-        status: "Not compared",
-      },
     },
-    EffectCraft: {
-      Performance: {
-        sentence:
-          "After Effects and EffectCraft drew our 69-layer test project the same way in all eight frames we checked. We haven’t finished timing them, so there’s no speed grade yet.",
-        status: "Not compared",
-      },
-    },
+    EffectCraft: {},
   },
   "reviews/excalidraw": {
     Excalidraw: {

@@ -16,12 +16,12 @@ export const wordcraft: AppGuide = {
   id: "wordcraft",
   name: "WordCraft",
   path: "/apps/reviews/wordcraft/",
-  title: "WordCraft review: Can it replace Microsoft Word or Google Docs?",
+  title: "WordCraft review 2027: A free Microsoft Word alternative",
   description:
     "WordCraft is a free word processor with Word’s tabs, styles and review tools, for documents you write and edit on your own. It can’t run Word macros or edit live with colleagues.",
   edition:
     "Reviewed December 2026 · WordCraft 0.21.0 on a Mac · With reports, contracts and published Word files",
-  choice: "A free word processor with familiar Word tabs",
+  choice: "A free Microsoft Word alternative",
   reason:
     "WordCraft puts Word’s tabs, styles and review tools in a free app. **It suits a solo writer who can check page breaks before sharing a finished draft.**",
   window: {

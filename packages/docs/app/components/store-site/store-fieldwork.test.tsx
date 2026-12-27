@@ -1130,7 +1130,9 @@ it("splits blank-line paragraphs in timed and untimed WorkflowTrial summaries", 
     ],
   };
   const timedView = render(<WorkflowTrial trial={timed} names={["A", "B"]} />);
-  const timedParas = [...timedView.container.querySelectorAll("section > div p")];
+  const timedParas = [
+    ...timedView.container.querySelectorAll("section > div p"),
+  ];
   expect(timedParas.map((p) => p.textContent)).toEqual([
     "First summary paragraph.",
     "Second summary paragraph.",
