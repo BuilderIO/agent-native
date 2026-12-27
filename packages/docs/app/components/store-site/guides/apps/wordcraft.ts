@@ -161,12 +161,10 @@ export const wordcraft: AppGuide = {
         },
       ],
       credit: [
-        "The comment problem is ",
         {
-          text: "an open report",
+          text: "A reviewer’s report of comments covering the text",
           href: "https://github.com/storytold/wordcraft/issues/11389",
         },
-        ".",
       ],
     },
     {
@@ -307,7 +305,7 @@ export const wordcraft: AppGuide = {
       "Word has built-in dictation. In WordCraft, you can try your computer’s dictation tools.",
     "document-translation": "Word can translate a document. WordCraft can’t.",
     "runs-on-linux":
-      "WordCraft offers a Linux desktop app. We couldn’t confirm whether Microsoft offers a current Linux version of Word.",
+      "WordCraft offers a Linux desktop app. The Linux guide we found covers older Office releases, so we couldn’t confirm whether Microsoft offers a current Word desktop app for Linux.",
     citations: "WordCraft lists APA, MLA, Chicago and IEEE citation styles.",
     "tracked-changes": "Both let you accept or reject each change in a draft.",
     comments: "Both show comments beside the text.",

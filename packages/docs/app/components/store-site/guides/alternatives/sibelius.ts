@@ -46,6 +46,13 @@ export const sibeliusAlternatives: AlternativesGuide = {
           url: "https://conradaskland.com/why-i-use-sibelius-notation-software/",
         },
         {
+          kind: "bad",
+          text: "Trying to read a score exported from Musescore as MusicXML in Sibelius or vice versa feels worse than switching between Microsoft Office and other ostensibly compatible formats.",
+          emphasis: "feels worse than switching between Microsoft Office",
+          source: "Hacker News, 2023",
+          url: "https://news.ycombinator.com/item?id=38460821",
+        },
+        {
           kind: "good",
           text: "I found Sibelius much easier to use…",
           emphasis: "much easier to use",
@@ -112,10 +119,10 @@ export const sibeliusAlternatives: AlternativesGuide = {
         quotes: [
           {
             kind: "good",
-            text: "I've considered using Lilypond, but I really like the autoplay feature in Musescore, as well as the lack of delay between placing notes and seeing the result.",
-            emphasis: "I really like the autoplay feature",
-            source: "Hacker News, 2026",
-            url: "https://news.ycombinator.com/item?id=48905377",
+            text: "I tried it first and then said, well, let me try the commercial products, they MUST be better, right? But for what I need, I actually like MuseScore better and went back to it",
+            emphasis: "for what I need, I actually like MuseScore better",
+            source: "Mastodon, 2026",
+            url: "https://hachyderm.io/@constantorbit/117102052943709235",
           },
           {
             kind: "bad",
@@ -123,6 +130,13 @@ export const sibeliusAlternatives: AlternativesGuide = {
             emphasis: "incredibly stubborn about making sure",
             source: "Hacker News, 2022",
             url: "https://news.ycombinator.com/item?id=33992469",
+          },
+          {
+            kind: "good",
+            text: "I've considered using Lilypond, but I really like the autoplay feature in Musescore, as well as the lack of delay between placing notes and seeing the result.",
+            emphasis: "I really like the autoplay feature",
+            source: "Hacker News, 2026",
+            url: "https://news.ycombinator.com/item?id=48905377",
           },
         ],
         questions: [

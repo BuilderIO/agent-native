@@ -7,7 +7,7 @@ const method =
 const limits =
   "We tested on Linux without a graphics card. Helio uses software rendering by default on desktop operating systems, and openDAW’s timeline, piano roll, MIDI editing and offline WAV mixdown run on 2D canvas and CPU audio rather than WebGL2. Ableton Live wasn’t timed. Helio’s default SoundFont gain exported a louder song than openDAW’s, with more clipping. This test covers only three MIDI and SoundFont jobs on one synthetic score; live recording, audio warping, VST plug-ins and multi-track mixing weren’t timed.";
 const gradeNote =
-  "We timed Helio and openDAW Studio on Linux without a graphics card, using the same SoundFont. Most other checks on this page used Helio on a Mac. Opening the note editor counts in openDAW’s first job.";
+  "We timed Helio and openDAW Studio on Linux without a graphics card, using the same SoundFont. Most of our other Helio checks were on a Mac. Opening the note editor counts in openDAW’s first job.";
 
 export const abletonLiveTrial: Trial = {
   fullGroup: true,
