@@ -217,8 +217,8 @@
       "t": "**Jeder Kommentar ist an einen Punkt auf der Zeitleiste gebunden.** Ein Prüfer kann einen Fehler markieren, ohne die Zeit aufzuschreiben."
     },
     "rev:clips:story:comments.b[1].t[0]": {
-      "h": "9eddce7efb28",
-      "t": "Markierungen auf der Zeitleiste zeigen, wo die Kommentare stehen. Sie können jeden Kommentar als erledigt markieren. Das Hinzufügen von Kommentaren haben wir nicht selbst ausprobiert."
+      "h": "cc00b4ad7d60",
+      "t": "Markierungen auf der Timeline zeigen, wo sich die Kommentare befinden, und Sie können jeden davon als erledigt markieren."
     },
     "rev:clips:qa[0][0]": {
       "h": "8e912913775e",
@@ -309,8 +309,8 @@
       "t": "Clips kann Ihr Webcam-Bild über der aufgezeichneten Bildschirmaufnahme einblenden."
     },
     "rev:clips:note:comments": {
-      "h": "5c66565ec7dd",
-      "t": "In beiden Apps können Sie an einer bestimmten Stelle im Video einen Kommentar hinterlassen. Wir haben die Kommentarfunktion nicht getestet."
+      "h": "f89db2ed19be",
+      "t": "In beiden Apps können Sie zu einem bestimmten Zeitpunkt im Video einen Kommentar hinterlassen. Ein Klick auf den Zeitstempel eines Kommentars in Clips springt direkt zu diesem Frame."
     },
     "rev:clips:note:viewers": {
       "h": "dbba4829b77d",
@@ -415,6 +415,10 @@
     "rev:clips:perf": {
       "h": "a8e1051996d9",
       "t": "Cap exportierte ein 20-sekündiges Video in 1.55 Sekunden, und Clips brauchte 12.93 Sekunden. Beide erzeugten ein neues Video. Clips erzeugte die kleinere Datei, 6.3 MB gegenüber 18.5 MB. Der Import eines zweiminütigen Videos dauerte in beiden Apps knapp unter zehn Sekunden."
+    },
+    "rev:clips:story:comments.clip.alt": {
+      "h": "8832efe9f6f5",
+      "t": "Agent-Native Clips zeigt einen erfundenen Juniper Supply-Durchgang, pausiert am Anfang. Ein Klick auf den Kommentar-Zeitstempel 0:08 springt im Player direkt zu Delivery and settings, wobei der Kommentar auf der Timeline hervorgehoben ist, und Zurückspulen bringt Sie zum Anfang zurück."
     }
   }
 }
