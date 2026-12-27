@@ -96,7 +96,7 @@ export const auditionAlternatives: AlternativesGuide = {
       unique:
         "**Audacity can learn the sound of steady hiss for free.** Its manual recommends selecting a stretch of noise without speech to build a noise profile, then applying noise reduction to the recording. Loud or changing noise won’t come out as cleanly.",
       good: "In Audacity’s spectrogram you can select a beep separately from the voice, just as in Audition. **Audacity 4 lets you select several clips and move, trim or stretch them together**, which helps when you’re arranging a whole show.",
-      bad: "**Audacity’s redesign left some tools behind.** Batch macros, the mixer panel and MIDI tracks are missing in Audacity 4, so check a weekly folder-processing routine before upgrading. The Agent-Native version also leaves out outside plug-ins.",
+      bad: "**Audacity’s redesign left some tools behind.** Batch macros, the mixer panel and MIDI tracks are missing in Audacity 4, and the Agent-Native version leaves out outside plug-ins.",
       slides: [
         {
           src: "/store-preview/guides/audacity/main-audacity.webp",
@@ -116,7 +116,7 @@ export const auditionAlternatives: AlternativesGuide = {
         bad: [
           "**Audacity 4 leaves out some version 3 tools.** Batch macros, the mixer panel and MIDI tracks aren’t in Audacity 4, and one teacher couldn’t find the tape-style speed change, so keep version 3 if your routine relies on them.",
           "**Multi-channel mics can hit limits.** One person with an 8-channel microphone could only choose one or two channels in version 4.",
-          "**Stability is a recurring complaint.** Users report crashes and lost work, so save backups on long recordings.",
+          "**Stability is a recurring complaint.** Users report crashes and lost work, and Audacity 4 has no automatic crash recovery yet.",
         ],
         quotes: [
           {
@@ -181,7 +181,7 @@ export const auditionAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "**SoundCraft is a free multitrack mixer** for shows and songs whose recordings are already clean. Do your recording and cleanup elsewhere, and keep the originals, because its makers still call it pre-alpha.",
+          "**SoundCraft is a free multitrack mixer** for shows and songs whose recordings are already clean. Its makers still call it pre-alpha, and recording or noise cleanup belongs in another app.",
         good: [
           "**Full mixes and separate stems hold up.** Its maximizer brought a speech-and-music mix up to the loudness we wanted. Separate voice and music files matched the mix as it was before that.",
           "**Its mixer covers full shows.** Each track takes an effects chain, and SoundCraft documents shared reverb sends and group faders.",
@@ -189,7 +189,7 @@ export const auditionAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**Record elsewhere first.** The edition you install with Get can’t use a microphone. The desktop version from SoundCraft’s own site can.",
-          "**Long recordings can lose their ending silently.** It happened to us when the recording and the session used different sample rates. Match them and check the length after import.",
+          "**Long recordings can lose their ending silently.** Ours lost its last 22 minutes when the recording and session used different sample rates; setting the session to the recording’s rate kept the full file.",
           "**Clear your selection before exporting.** With one clip still selected, SoundCraft exported only that clip instead of the whole show. It also shows the loudness only after export.",
           "**It feels early and unfamiliar.** One Audacity user found nothing intuitive in its menus, and a DAW user said it isn’t close to Reaper in usability yet.",
         ],
@@ -245,7 +245,7 @@ export const auditionAlternatives: AlternativesGuide = {
     heading: "Can I keep working on my Audition sessions?",
     table: {
       takeaway:
-        "Export a WAV for each track, and **check the timing against a reference mix**.",
+        "**Multitrack sessions don’t transfer directly.** Export a WAV for each track from the same starting point; we haven’t tried importing an Audition session into either app.",
       columns: ["Edited WAV files", "Audition session", "What to expect"],
       rows: [
         {
@@ -261,7 +261,7 @@ export const auditionAlternatives: AlternativesGuide = {
           cells: [
             { status: "verified", text: "20 of 20 reopened in Audition" },
             { status: "unknown", text: "Not tried" },
-            "Short mono WAV edits came back intact, though SoundCraft saves 16-bit files as 24-bit, so copies are larger. Check the length of long recordings: ours **lost its last 22 minutes on import** when sample rates didn’t match.",
+            "Short mono WAV edits came back intact, though SoundCraft saves 16-bit files as 24-bit, so copies are larger. Our nearly two-hour recording **lost its last 22 minutes on import**, with no warning, when sample rates didn’t match.",
           ],
         },
       ],

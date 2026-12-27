@@ -41,7 +41,7 @@ export const typoraAlternatives: AlternativesGuide = {
         "**A folder of chapters stays separate.** Typora searches across a folder, but the request to export all chapters as one document is still open.",
         "**Connecting Zotero takes extra setup.** Typora has no built-in link. A free add-on calls for a separate plugin system and Better BibTeX in Zotero. We haven’t tried it.",
         "**Count the columns before editing a table.** Editing a cell and saving erased text in a row with more cells than headings, while editing the paragraph below left the extra text alone.",
-        "**Replace All can miss some matches.** Typora’s Replace All left 118 unchanged until we ran it a second time. Zettlr changed them all in one go.",
+        "**Replace All can miss some matches.** Typora’s Replace All left 118 of 5,149 matches unchanged until run a second time, while Zettlr changed them all in one go.",
       ],
       quotes: [
         {
@@ -101,12 +101,12 @@ export const typoraAlternatives: AlternativesGuide = {
         intro:
           "**MarkText comes closest to Typora’s live-formatted page for free**, but a table-saving bug on Linux and a possible Mac launch block mean you should work on copies first.",
         good: [
-          "**You can switch to the Markdown source.** Most formatting marks disappear as you type. For a wide table, make your edit in source view (Ctrl+E) first, and work on a copy.",
+          "**You can switch to the Markdown source.** Most formatting marks disappear as you type. On wide tables, editing in source view (Ctrl+E) first kept extra cells from being erased on save.",
           "**It helps you concentrate.** Focus mode fades everything but the paragraph you’re on, and Typewriter mode moves that paragraph toward the middle of the screen.",
           "**It’s free, with nothing to unlock.** There’s no trial or license to move between computers, and anyone can read or change its code.",
         ],
         bad: [
-          "**It can lose table text without warning.** Saving after a title change can erase extra cells in rows wider than their headings for good, and Undo doesn’t bring them back, so work on copies first; editing in source view (Ctrl+E) first kept the text.",
+          "**It can lose table text without warning.** Saving after a title change can erase extra cells in rows wider than their headings for good, and Undo doesn’t bring them back; editing in source view (Ctrl+E) first kept the text.",
           "**Check a web page before publishing it.** An exported page can link to a picture that exists only on your own computer, so anyone opening it elsewhere would miss the picture.",
           "**A Word file takes extra setup.** MarkText requires a separate free tool called Pandoc, with its menu switched on in settings.",
           "**Your Mac may block MarkText at first.** The Mac download is unsigned, so macOS may refuse to open it until you allow it.",
