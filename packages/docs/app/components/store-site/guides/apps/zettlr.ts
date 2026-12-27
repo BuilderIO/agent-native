@@ -57,6 +57,7 @@ export const zettlr: AppGuide = {
     },
   ],
   originalLead: "/store-preview/guides/typora/official-typora.webp",
+  hideOriginalGallery: true,
   headline: "How does Zettlr feel next to Typora?",
   body: "The page itself is familiar. **Zettlr shows headings, pictures and tables as you type, but some symbols stay visible and some tables appear as plain text.**\n\nWhat’s around the page is different. Zettlr can show your files on one side, an outline on the other and a row of buttons on top.\n\nIt has a distraction-free mode for when you want them gone. Typora leaves you nearly alone with your words from the start.",
   result:
