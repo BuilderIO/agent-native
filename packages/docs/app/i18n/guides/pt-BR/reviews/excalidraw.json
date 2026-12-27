@@ -45,8 +45,8 @@
       "t": "**Escolha o Excalidraw para planejar com um grupo pequeno.** Os convidados podem participar de uma sessão gratuita pelo link, sem precisar de uma conta.\n\nVocê pode mover as etapas conforme o plano muda.\n\n**Continue usando o Miro em workshops com votações e cronômetro** ou quando a equipe precisar voltar a um quadro cheio de tarefas e documentos."
     },
     "rev:excalidraw:feedback": {
-      "h": "cc2e19c7e31c",
-      "t": "Usamos o editor web gratuito do Excalidraw sem fazer login. Para sessões compartilhadas e trabalho offline, consultamos a documentação e o código do Excalidraw."
+      "h": "af0fe023cd7c",
+      "t": "Entramos no mesmo desenho gratuito em dois perfis do Chrome sem sessão iniciada em um único Mac. O convidado reabriu o link em poucos segundos enquanto o anfitrião permaneceu conectado. Para o trabalho offline, consultamos a documentação e o código do Excalidraw."
     },
     "rev:excalidraw:desc": {
       "h": "a956f520950e",
@@ -173,12 +173,12 @@
       "t": "**Convidados podem entrar por link e desenhar sem uma conta.** Segundo o Excalidraw, as sessões compartilhadas são criptografadas de ponta a ponta."
     },
     "rev:excalidraw:story:join-without-signing-up.b[1].t[0]": {
-      "h": "f626bba9dd3f",
-      "t": "O Miro oferece edição de visitantes a partir do Starter. Suas ferramentas pagas de workshop permitem executar um temporizador e coletar votos."
+      "h": "bbe46c4e0600",
+      "t": "Uma forma que o convidado desenhou apareceu na tela do anfitrião. Quando o convidado fechou a aba e reabriu o link, a forma ainda estava lá. O anfitrião permaneceu conectado, então não podemos dizer o que acontece depois que todos saem."
     },
     "rev:excalidraw:story:join-without-signing-up.b[2].t[0]": {
-      "h": "a281768e64d7",
-      "t": "Não testamos uma sessão ao vivo nem verificamos se os convidados podem voltar mais tarde para continuar editando."
+      "h": "f626bba9dd3f",
+      "t": "O Miro oferece edição de visitantes a partir do Starter. Suas ferramentas pagas de workshop permitem executar um temporizador e coletar votos."
     },
     "rev:excalidraw:story:join-without-signing-up.b[3].t[0]": {
       "h": "e276c44e1888",

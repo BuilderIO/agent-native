@@ -45,8 +45,8 @@
       "t": "**Choisissez Excalidraw pour élaborer un plan en petit groupe.** Les invités peuvent rejoindre une session gratuite via un lien, sans compte.\n\nVous pouvez déplacer les étapes au fur et à mesure que le plan évolue.\n\n**Gardez Miro pour les ateliers avec votes et minuteur**, ou lorsque l’équipe doit pouvoir revenir à un tableau rempli de tâches et de documents."
     },
     "rev:excalidraw:feedback": {
-      "h": "cc2e19c7e31c",
-      "t": "Nous avons utilisé l’éditeur web gratuit d’Excalidraw sans nous connecter. Pour les sessions partagées et le travail hors ligne, nous avons consulté la documentation et le code d’Excalidraw."
+      "h": "af0fe023cd7c",
+      "t": "Nous avons rejoint le même dessin gratuit dans deux profils Chrome déconnectés sur un seul Mac. L'invité a rouvert le lien en quelques secondes pendant que l'hôte restait connecté. Pour le travail hors ligne, nous avons consulté la documentation et le code d'Excalidraw."
     },
     "rev:excalidraw:desc": {
       "h": "a956f520950e",
@@ -173,12 +173,12 @@
       "t": "**Les invités peuvent rejoindre par lien et dessiner sans compte.** Excalidraw affirme chiffrer les sessions partagées de bout en bout."
     },
     "rev:excalidraw:story:join-without-signing-up.b[1].t[0]": {
-      "h": "f626bba9dd3f",
-      "t": "Miro propose l’édition par les visiteurs à partir de Starter. Ses outils d’atelier payants vous permettent de lancer un minuteur et de recueillir des votes."
+      "h": "bbe46c4e0600",
+      "t": "Une forme dessinée par l'invité est apparue sur le canevas de l'hôte. Quand l'invité a fermé l'onglet et rouvert le lien, la forme était toujours là. L'hôte est resté connecté, nous ne pouvons donc pas dire ce qui se passe après le départ de tout le monde."
     },
     "rev:excalidraw:story:join-without-signing-up.b[2].t[0]": {
-      "h": "a281768e64d7",
-      "t": "Nous n’avons pas essayé de session en direct ni vérifié si les invités peuvent revenir plus tard pour continuer à modifier."
+      "h": "f626bba9dd3f",
+      "t": "Miro propose l’édition par les visiteurs à partir de Starter. Ses outils d’atelier payants vous permettent de lancer un minuteur et de recueillir des votes."
     },
     "rev:excalidraw:story:join-without-signing-up.b[3].t[0]": {
       "h": "e276c44e1888",
