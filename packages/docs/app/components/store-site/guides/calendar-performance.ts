@@ -146,7 +146,7 @@ export const calendarPairNote =
 
 export const calendarPair = {
   summary:
-    "**Both calendars opened equally quickly.** Thunderbird switched months and found events in less than half the time Google Calendar needed.",
+    "**Both calendars opened equally quickly.** Thunderbird switched months and found events in less than half the time Google Calendar needed.", // i18n-ignore: Translated by the guide catalog under orig:google-calendar:perf.summary.
   scope:
     "One Mac · December 27, 2026 · Five launches, three rounds of month changes and five rounds of searches",
   method:
