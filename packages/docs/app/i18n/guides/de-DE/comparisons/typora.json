@@ -663,6 +663,14 @@
     "cmp:typora:trial.gn[Zettlr]": {
       "h": "8d41433fa5ed",
       "t": "Knappe Entscheidung: Die Zeiten auf diesem Mac variierten um bis zu 5,1 %, und eine Änderung dieser Größenordnung könnte Zettlr ein B geben. Wir haben Zettlr auf einem Mac mit Typora gemessen, jeweils in sechs Runden."
+    },
+    "cmp:typora:speed[stackedit:StackEdit]": {
+      "h": "1919390e6960",
+      "t": "Wir haben StackEdit gegen Zettlr auf einem Mac gemessen. Typora war in diesem Test nicht dabei."
+    },
+    "cmp:typora:speed[marktext:MarkText]": {
+      "h": "e614adea2cf2",
+      "t": "Wir haben MarkText gegen Zettlr unter Linux gestoppt, jeweils drei Runden. Typora war in diesem Test nicht enthalten."
     }
   }
 }
