@@ -2,7 +2,7 @@
 
 Median of three rounds per job · Mac · December 27, 2026
 
-On December 27, 2026, we opened the same signed-in test mailbox with about 200 conversations on an M4 Mac in Chrome 159. Each job began with a click in a fresh tab. We waited for ten readable inbox rows, a matching thread visible after a subject search, or the latest message in a 44-message thread. We included selecting a suggestion or expanding a message when needed. Each result had to stay visible for two frames. We alternated which app went first and took the middle time of three rounds.
+On December 27, 2026, we opened the same signed-in test mailbox with about 200 conversations on an M4 Mac in Chrome 159. Each job began with a click in a fresh tab. We waited for ten readable inbox rows, a matching thread visible after a subject search, or the latest message in a 44-message thread. Agent-Native Mail search times include selecting a matching suggestion to close the overlay when it appeared and waiting for an unobscured result. Gmail times include expanding the message when needed. Each result had to stay visible for two frames. We alternated which app went first and took the middle time of three rounds.
 
 Both apps used the network. Times include the servers and may reflect cached results. The connection measured 782 Mbps down and 798 Mbps up. Search times varied by 32.4% in Gmail and 19.5% in Mail. In an earlier set a search menu hid the result in Mail. One attempt took 36.746 seconds and another timed out. We repeated the entire search test, selecting the matching suggestion to see the thread.
 
