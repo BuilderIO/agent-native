@@ -285,6 +285,23 @@ function feedbackSource(
 
 // Recompute from the complete source test, including its other participants.
 function sharedSpeed(slug: string, name: string, reviewId?: string) {
+  if (
+    (slug === "omnigraffle" && name === "Graphviz Online") ||
+    ((slug === "lucidchart" || slug === "miro") &&
+      name === "Mermaid Live Editor")
+  ) {
+    const original =
+      slug === "omnigraffle"
+        ? "OmniGraffle"
+        : slug === "lucidchart"
+          ? "Lucidchart"
+          : "Miro";
+    return {
+      source: "omnigraffle",
+      replacesSourceNote: true,
+      note: `We timed Graphviz Online against Mermaid Live Editor on Linux. ${original} wasn’t in this test.`,
+    };
+  }
   if (name === "StackEdit" && reviewId === "stackedit")
     return {
       source: "stackedit",
