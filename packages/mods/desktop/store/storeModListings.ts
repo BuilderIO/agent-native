@@ -24,6 +24,25 @@ interface LocalWebModListing {
   readonly summary: string;
 }
 
+export const anarlogToolListings = [
+  {
+    appId: "anarlog",
+    id: "check-summary-details",
+    name: msg("Check summary details"),
+    summary: msg(
+      "Compare names, dates and amounts with related lines from the transcript.",
+    ),
+  },
+  {
+    appId: "anarlog",
+    id: "find-missed-notes",
+    name: msg("Find missed notes"),
+    summary: msg(
+      "See which lines in your memo have little in common with the summary.",
+    ),
+  },
+] as const;
+
 export const hexToolListings = [
   {
     appId: "hex",
@@ -101,6 +120,7 @@ export const openWhisprToolListings = [
 ] as const;
 
 export const nativeToolListings = [
+  ...anarlogToolListings,
   ...hexToolListings,
   ...handyToolListings,
   ...meetilyToolListings,
