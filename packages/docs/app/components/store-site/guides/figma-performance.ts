@@ -7,6 +7,12 @@ const method =
   "On Dec 26, 2026, we ran FigCraft 0.20.0 and Agent-Native Design (a1d352b14d74) locally in Chrome 159 and OpenPencil 0.18.0 as a Mac app. All three ran offline on the same Mac mini (M4, 10 cores, 16 GB of memory, macOS 26.6.2). We added the browser component Design needs for PNG export separately. The times don’t include loading the web app.\n\nThis was one design with 9,704 layers and 36 pictures. Small files may feel much closer. We used the middle of three times for each job and allowed a tenth of a second per job. Figma wasn’t in this test.\n\nOpening ran from handing over the file until all 70 visible objects could be seen. We included the wait for Fit in Design, closing the import report in FigCraft and hiding the panels in OpenPencil. Pictures of FigCraft came up to 0.84 seconds apart during opening. Counting the earliest possible finish left all three grades unchanged.\n\nFor copying, we removed five hidden objects and unlocked the rest first. We timed Cmd+D until the copies were drawn and usable, then checked the saved files. Design moved the view, leaving some copies off screen. When we reopened the board at 2% zoom, some objects looked blank until we selected all 140. In two earlier local tests, Design build 7b3da0bac267 saved only 58 and 57 of 70 copies. The new build saved all 70 every time. Design had already saved all 70 copies when it finished drawing them; saving by hand afterwards took another 7.5 seconds in FigCraft and 14.2 in OpenPencil, including our choices in the save window.\n\nFor export, we added the wait for the export window and the wait for the finished PNG. OpenPencil reported five missing or substituted font faces. FigCraft approximated some line styles and filters and didn’t draw two small glows outside the exported frame.";
 
 export const figmaTrial: Trial = {
+  separateGradeSources: {
+    shared: "FigCraft",
+    extra: "Figma",
+    other: "OpenPencil",
+    sentence: "Figma’s speed grade covers viewing in its signed-out online preview, including the network wait. FigCraft ran locally and keeps its grade from the separate editing test with OpenPencil and Agent-Native Design.",
+  },
   fullGroup: true,
   translatedNotes: ["speed.designAppsTimed"],
   summary,
