@@ -1,8 +1,10 @@
 import type { Trial } from "../store-fieldwork";
 
+const superhumanSummary =
+  "Superhuman opened the inbox in 0.65 seconds and a message in 0.71. Agent-Native Mail took 2.53 and 1.86 seconds. Mail was much faster at search. Seven searches took 0.64 seconds in total, compared with 2.14 in Superhuman.";
+
 export const superhumanPerformance = {
-  summary:
-    "Superhuman opened the inbox in 0.65 seconds and a message in 0.71. Agent-Native Mail took 2.53 and 1.86 seconds. Mail was much faster at search. Seven searches took 0.64 seconds in total, compared with 2.14 in Superhuman.",
+  summary: superhumanSummary,
   scope:
     "Five rounds for the inbox and three for each other job · Mac · December 27, 2026",
   method:
@@ -16,7 +18,7 @@ export const superhumanTrial = {
   fullGroup: true,
   platform: "mac",
   scope: superhumanPerformance.scope,
-  summary: superhumanPerformance.summary,
+  summary: superhumanSummary,
   method: superhumanPerformance.method + " " + superhumanPerformance.limits,
   source:
     "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/superhuman-mail/README.md",

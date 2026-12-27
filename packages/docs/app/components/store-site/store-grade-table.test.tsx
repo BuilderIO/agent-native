@@ -1995,6 +1995,9 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     // oracle-change: Google Calendar was timed against Agent-Native Calendar, apart from the Thunderbird test.
     "google-calendar":
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. Agent-Native Calendar appears in both tests; its grade comes from the one with Thunderbird.",
+    // oracle-change: The desktop comparison supplies OpenClaw’s grade alongside the separate Hermes terminal test.
+    manus:
+      "Speed grades here come from two separate tests, so they can’t all be compared with each other. OpenClaw appears in both tests; its grade comes from the one with Manus.",
     // oracle-change: OneNote was timed against NoteCraft on December 27, apart from the AFFiNE test.
     onenote:
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. NoteCraft appears in both tests; its grade comes from the one with AFFiNE.",
