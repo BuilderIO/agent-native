@@ -293,7 +293,7 @@ export const openaiSkydiveAlternatives: AlternativesGuide = {
     {
       id: "freefall",
       name: "Freefall",
-      icon: "freefall.png",
+      icon: "/store-preview/brands/freefall.svg",
       href: "https://github.com/walidboulanouar/freefall",
       action: "Visit Freefall",
       ungraded: true,
@@ -301,7 +301,7 @@ export const openaiSkydiveAlternatives: AlternativesGuide = {
     {
       id: "opensky",
       name: "Opensky",
-      icon: "opensky.png",
+      icon: "/store-preview/brands/opensky.png",
       href: "https://github.com/saadkamal/opensky",
       action: "Visit Opensky",
       ungraded: true,
@@ -309,7 +309,7 @@ export const openaiSkydiveAlternatives: AlternativesGuide = {
     {
       id: "deskdive",
       name: "DeskDive",
-      icon: "deskdive.png",
+      icon: "/store-preview/brands/deskdive.png",
       href: "https://github.com/lymvista/DeskDive",
       action: "Visit DeskDive",
       ungraded: true,
@@ -317,7 +317,7 @@ export const openaiSkydiveAlternatives: AlternativesGuide = {
     {
       id: "localdive",
       name: "LocalDive",
-      icon: "localdive.png",
+      icon: "/store-preview/brands/localdive.png",
       href: "https://github.com/EschatiaLabs/localdive",
       action: "Visit LocalDive",
       ungraded: true,

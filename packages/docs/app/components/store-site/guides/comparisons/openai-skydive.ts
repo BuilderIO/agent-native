@@ -117,6 +117,66 @@ export const openaiSkydive: GuideData = {
         "Stay with Skydive if you already pay for Pro and want voice control on Mac or Windows, and accept the weekly limits.",
       quotes: [],
     },
+    {
+      name: "Freefall",
+      love: "**Consent names the service before anything is sent.** In our Linux test Freefall named the hosted service it would send to, sent nothing when we refused, and its local route stayed on loopback.",
+      miss: "**Its Linux edit was refused, and its read-back was wrong.** Background mode acts on elements only there, Friday croissants stayed 24, and it read back 18 (muffins) when asked for croissants.",
+      takeaway:
+        "Choose Freefall if you want many model choices with a plain consent screen, and you test its first edit on your own desktop before trusting it.",
+      quotes: [
+        {
+          text: "Speech recognition sometimes gets one word of a request wrong.",
+          emphasis: "gets one word of a request wrong",
+          source: "Freefall issue 3443",
+          href: "https://github.com/walidboulanouar/freefall/issues/3443",
+        },
+      ],
+    },
+    {
+      name: "Opensky",
+      love: "**Built-in commands work with no model at all.** The label command ran offline in our Linux test, and Whisper transcribed our synthetic voice file.",
+      miss: "**Its suggested local model failed every model step for us.** Qwen3-VL 2B replies broke the local call or came back unusable, and no spreadsheet cell changed.",
+      takeaway:
+        "Choose Opensky if you want built-in voice commands on Mac or Windows, or a local route you set up yourself, and you accept update downloads of about 130 to 190 MB.",
+      quotes: [
+        {
+          text: "The Open Sky tutorial panel remains at the bottom of the screen and won’t close, no matter what I click.",
+          emphasis: "won’t close, no matter what I click",
+          source: "Opensky issue 902",
+          href: "https://github.com/saadkamal/opensky/issues/902",
+        },
+      ],
+    },
+    {
+      name: "DeskDive",
+      love: "**Guide mode points without clicking.** DeskDive labelled our Friday croissants cell on screen through local MCP, with no click and no change.",
+      miss: "**The local brain never finished a turn for us.** Every typed step stopped before acting on that machine, so no edit ever happened.",
+      takeaway:
+        "Choose DeskDive if you already drive a coding agent and want governed desktop hands, and you verify its first real edit yourself.",
+      quotes: [
+        {
+          text: "It doesn’t answer/click on Windows—meaning it doesn’t work.",
+          emphasis: "meaning it doesn’t work",
+          source: "DeskDive issue 365",
+          href: "https://github.com/lymvista/DeskDive/issues/365",
+        },
+      ],
+    },
+    {
+      name: "LocalDive",
+      love: "**Everything decided locally in the tiny profile.** Typed requests were grounded and decided on the rented machine, with no account and no telemetry.",
+      miss: "**Wrong cells, reported done.** It selected unit-price cells instead of the quantity and claimed work finished with no value changed.",
+      takeaway:
+        "Choose LocalDive only if you want a fully local voice assistant and can check its first click yourself; our tiny-profile test picked wrong cells.",
+      quotes: [
+        {
+          text: "It clicks the right spot and prints done, but the page stays the same.",
+          emphasis: "prints done, but the page stays the same",
+          source: "LocalDive issue 444",
+          href: "https://github.com/EschatiaLabs/localdive/issues/444",
+        },
+      ],
+    },
   ],
   questions: [
     [
@@ -141,7 +201,7 @@ export const openaiSkydive: GuideData = {
   takeaway:
     "None of the four free options changed our test cell on Linux with a local model. **We have not run Skydive itself, so nothing here proves it succeeds at this task. If you want a free local setup, expect to bring your own model time and check its first edit yourself.**",
   method:
-    "On Dec 26, 2026 we tested each free option on a rented Linux machine (some steps were retried after a failure, and the records note each try) with the same made-up Harbor Bakery spreadsheet in LibreOffice Calc, in its key-free local route: Freefall typed with a local vision model, Opensky with its suggested local model and synthetic voice file, DeskDive with a local Ollama brain and typed prompts, and LocalDive typed with its smallest (tiny) profile. All runs used Linux x86_64 builds: Freefall 0.3.2 (Freefall-linux-x86_64.AppImage), Opensky 0.9.18 (Opensky-0.9.18-linux-x64.AppImage), DeskDive 0.5.2 (deskdive-x86_64-unknown-linux-gnu.tar.gz), and LocalDive 0.3.0 (localdive-0.3.0-py3-none-any.whl, tiny profile). The acting steps ran with the internet off, failed steps stopped and were recorded, and no account, paid key or real microphone was used. Skydive itself was not run: it needs a paid ChatGPT plan, so its rows come from OpenAI’s announcement and pricing page, read Dec 26, 2026.",
+    "On Dec 26, 2026 we tested each free option on a rented Linux machine (some steps were retried after a failure, and the records note each try) with the same made-up Harbor Bakery spreadsheet in LibreOffice Calc, in its key-free local route: Freefall typed with a local vision model, Opensky with its suggested local model and synthetic voice file, DeskDive with a local Ollama brain and typed prompts, and LocalDive typed with its smallest (tiny) profile. All runs used Linux x86_64 builds: Freefall 0.3.2 (Freefall-linux-x86_64.AppImage), Opensky 0.9.18 (Opensky-0.9.18-linux-x64.AppImage, the maker's official Linux AppImage), DeskDive 0.5.2 (deskdive-x86_64-unknown-linux-gnu.tar.gz), and LocalDive 0.3.0 (localdive-0.3.0-py3-none-any.whl, tiny profile). The acting steps ran with the internet off, failed steps stopped and were recorded, and no account, paid key or real microphone was used. Skydive itself was not run: it needs a paid ChatGPT plan, so its rows come from OpenAI’s announcement and pricing page, read Dec 26, 2026.",
   links: [
     { label: "OpenAI announcement", href: skydive },
     { label: "ChatGPT pricing", href: "https://chatgpt.com/pricing" },

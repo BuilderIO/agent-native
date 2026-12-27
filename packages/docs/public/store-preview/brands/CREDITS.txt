@@ -57,3 +57,7 @@ todoist.png — https://apps.apple.com/us/app/todoist-to-do-list-calendar/id5858
 
 ../icons/immich.jpg — Immich, Apple App Store https://apps.apple.com/us/app/id1613945652 (artworkUrl512) — https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/c6/b9/23/c6b923aa-667c-ba2b-37a0-17709e8e9a7a/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.jpg
 wispr-flow.png — Wispr Flow site icon https://cdn.prod.website-files.com/682f84b3838c89f8ff7667db/68d27d1a8a10f417b5644527_flow-wc-v2.png
+freefall.svg · Freefall v0.3.2 Linux packaging icon (MIT) · https://github.com/walidboulanouar/freefall/blob/23c2f77a6c980ef8a0a006e224c8325723bce5bb/clients/linux/packaging/freefall.svg
+opensky.png · Opensky v0.9.18 app icon (MIT) · https://github.com/saadkamal/opensky/blob/84b73fba3e4b82ebfff777848c0716fd1aa8a20d/assets/icon.png
+deskdive.png · DeskDive v0.5.2 site favicon (MIT/Apache-2.0) · https://github.com/lymvista/DeskDive/blob/629a2292328dca6d7052e32d193662d581e40d87/site/assets/favicon.png
+localdive.png · LocalDive v0.3.0 app icon (Apache-2.0) · https://github.com/EschatiaLabs/localdive/blob/cbc2d696a7ad99f3d3e57b7aecab61d6def90f85/docs/brand/png/localdive-appicon-1024.png
