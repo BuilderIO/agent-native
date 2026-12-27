@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:outlook:lead": {
-      "h": "ce9e6520a445",
-      "t": "Thunderbird 是一款免费的邮件和日历应用，可同时管理多个帐户。MailCraft 则带回了经典 Outlook 的文件夹、阅读窗格和功能区。\n\n**Thunderbird 或 MailCraft 能处理您的工作邮件和旧 Outlook 邮件存档吗？**"
+      "h": "53a5b4d4851f",
+      "t": "**考虑弃用 Outlook：Thunderbird 或 MailCraft 能处理您的工作邮件和旧 Outlook 存档吗？** Thunderbird 是一款免费的邮件和日历应用，可同时管理多个账户。MailCraft 重现了经典 Outlook 的文件夹、阅读窗格和功能区。"
     },
     "alt:outlook:overview": {
       "h": "2dbf0662e33c",
@@ -17,8 +17,8 @@
       "t": "Microsoft Outlook 的邮件列表设置，选中 Focused 和 Other"
     },
     "alt:outlook:orig.rev.intro": {
-      "h": "6feaccfa6343",
-      "t": "**如果你的日子靠会议邀请运转，Outlook 难有对手，但它的搜索和同步招来抱怨。**"
+      "h": "fad958f13a8d",
+      "t": "**如果您每天都要处理会议邀请，Outlook 很难被超越**，但它的搜索和同步功能常被用户吐槽。"
     },
     "alt:outlook:orig.rev.good[0]": {
       "h": "3f45788e8955",
@@ -93,8 +93,8 @@
       "t": "Thunderbird 的过滤规则窗口，设为把订单消息移到文件夹并打标签"
     },
     "alt:outlook:app:thunderbird.rev.intro": {
-      "h": "fc801845b100",
-      "t": "**Thunderbird 适合同时管几个账户和 Google 日历的人，但它不会替你整理邮件。**"
+      "h": "9d8860d6fcd4",
+      "t": "**如果您要同时管理多个账户和 Google 日历，Thunderbird 很适合您**，但它不会帮您整理邮件。"
     },
     "alt:outlook:app:thunderbird.rev.good[0]": {
       "h": "4591fcb5ae5c",
@@ -181,8 +181,8 @@
       "t": "这是内置演示收件箱，不是真实邮箱。"
     },
     "alt:outlook:app:mailcraft.rev.intro": {
-      "h": "a3dabaa9a1cf",
-      "t": "**MailCraft 是给想念经典 Outlook 的人，真正的测试在于你的工作单位让不让它登录。**"
+      "h": "4f03bf836402",
+      "t": "**如果您怀念经典版 Outlook，可以试试 MailCraft**，关键要看您的工作单位是否允许它登录。"
     },
     "alt:outlook:app:mailcraft.rev.good[0]": {
       "h": "bd0ccdf84c57",
@@ -213,32 +213,32 @@
       "t": "今天早上，Outlook 卡在“Trying to connect”，而 MailCraft 连上了，毫无问题地工作。"
     },
     "alt:outlook:app:mailcraft.rev.q[0].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 （不计入计数）"
+      "h": "8bdfbd742036",
+      "t": "GitHub，2026"
     },
     "alt:outlook:app:mailcraft.rev.q[1].text": {
       "h": "89e4395288e0",
       "t": "我组织的 Microsoft 365 租户不允许自定义（第三方）应用，所以我无法用工作账户登录 MailCraft。"
     },
     "alt:outlook:app:mailcraft.rev.q[1].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 （不计入计数）"
+      "h": "8bdfbd742036",
+      "t": "GitHub，2026"
     },
     "alt:outlook:app:mailcraft.rev.q[2].text": {
       "h": "240a868c25a5",
       "t": "在几个不同邮箱账户上当用户用了一阵，我真的被它的性能、干净界面和整体思路打动了。"
     },
     "alt:outlook:app:mailcraft.rev.q[2].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 （不计入计数）"
+      "h": "8bdfbd742036",
+      "t": "GitHub，2026"
     },
     "alt:outlook:app:mailcraft.rev.q[3].text": {
       "h": "5664ff7ef715",
       "t": "我想在 MailCraft 里配置我所有的 pop3 账户（我只有 pop3），但好像不可能。"
     },
     "alt:outlook:app:mailcraft.rev.q[3].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 （不计入计数）"
+      "h": "8bdfbd742036",
+      "t": "GitHub，2026"
     },
     "alt:outlook:app:mailcraft.rev.qa[0].q": {
       "h": "cc6fd15eb4b5",
@@ -313,8 +313,8 @@
       "t": "几账户一个列表"
     },
     "alt:outlook:compat.table.row[0].c[2]": {
-      "h": "82c10e9aef56",
-      "t": "雇主仍可能需要允许另一个邮件应用，工作账户只能收还不够，必须能发。"
+      "h": "3f3cfca446d9",
+      "t": "您的雇主可能仍需允许您使用其他邮件应用，而且**工作账户必须能够发送邮件，不能只能接收**。"
     },
     "alt:outlook:compat.table.row[1].c[0]": {
       "h": "2a97b62fa263",
@@ -325,20 +325,60 @@
       "t": "桌面应用能显示同一服务器邮件（文档所称）"
     },
     "alt:outlook:compat.table.row[1].c[2]": {
-      "h": "216ec6e05ae4",
-      "t": "导入的 .pst 是单独副本，后来的变化不会带过来。Quick Steps 没有对应物。"
+      "h": "5b14ef28e912",
+      "t": "导入的 .pst 文件是单独的副本，因此**之后的更改不会同步过去**。快速步骤没有对应功能。"
     },
     "alt:outlook:cred[0].text": {
       "h": "4b34b9f76eec",
       "t": "MailCraft 图片：导入 .pst 文件需要使用桌面应用。"
+    },
+    "orig:outlook:plans": {
+      "h": "82727664e8c6",
+      "t": "Outlook for Mac 个人使用免费。Microsoft 提供付费的无广告电子邮件服务。Microsoft 365 Personal 包含 Word 和 Excel，在美国的价格为每月 $9.99 或每年 $99.99。价格核实于 2026 年 12 月。"
+    },
+    "orig:outlook:guideLink": {
+      "h": "e4093939fba2",
+      "t": "查看免费的 Outlook 替代品"
+    },
+    "orig:outlook:slides[0].alt": {
+      "h": "430be78d7f48",
+      "t": "Microsoft Outlook 的邮件列表设置，已选中“重点”和“其他”"
+    },
+    "orig:outlook:ch[0].fit": {
+      "h": "943d52a602bf",
+      "t": "适合使用自己的手机应用处理邮件和日历"
+    },
+    "orig:outlook:ch[1].fit": {
+      "h": "1c1c61bbc167",
+      "t": "适合将小型公司的邮件从 Microsoft 迁出"
+    },
+    "orig:outlook:perf.summary": {
+      "h": "37bb48823a12",
+      "t": "**在包含 100,000 封邮件的文件夹中，MailCraft 桌面应用完成这三项任务都更快。**按发件人排序耗时半秒，而 Thunderbird 约为 2.6 秒。查找某位发件人的邮件耗时 0.3 秒，而 Thunderbird 约为 2.7 秒。\n\nThunderbird 在一秒多后显示了首批结果，但列表仍在变化。我们的计时会持续到列表停止变化。\n\n普通邮箱中的差距可能更小。我们没有测试 Outlook 的用时。"
+    },
+    "orig:outlook:perf.scope": {
+      "h": "6c442352092a",
+      "t": "邮件列表停止变化前的中位用时，每项各测三轮 · 2026 年 12 月 26 日"
+    },
+    "orig:outlook:perf.method": {
+      "h": "6e45700557e9",
+      "t": "2026 年 12 月 26 日，我们在同一台 Linux 虚拟电脑（8 个处理器核心、Ubuntu 24.04、无实体屏幕）上运行了 MailCraft 0.19.0 和 Thunderbird 162.0。两款应用都使用了相同的 100,000 封虚构邮件，没有连接账户或邮件服务器。我们测试的是 MailCraft 桌面应用，而不是通过 Get 安装的网页版。每款应用轮流完成每项任务三次，并取中间值。每项任务允许用时 0.1 秒，且不扣分。"
+    },
+    "orig:outlook:perf.limits": {
+      "h": "05f6cf6861a4",
+      "t": "MailCraft 自行导入了邮件。对于 Thunderbird，我们将邮件文件放进一个空订阅源条目对应的本地文件夹。Thunderbird 的完整搜索不支持这类文件夹，因此我们使用了 Quick Filter，它会搜索当前打开的文件夹。每次计时从最后一次点击或粘贴开始，直到邮件列表停止变化。看到一次 Thunderbird 的用时后，我们增加了这条规则。只计算结果首次出现前的时间，字母等级也相同。我们根据间隔 0.05 秒拍摄的画面进行测量，因此 MailCraft 打开文件夹用时 0.05 秒，只表示它在下一张画面出现时已经准备就绪。我们没有在 Mac 或 Windows 上测试这两款应用，也没有连接实际账户或在下载邮件时进行测试。"
+    },
+    "orig:outlook:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "计时方法和每次测试结果"
     },
     "cmp:outlook:takeaway": {
       "h": "5d5b1b66ebed",
       "t": "如果您想用一款免费应用管理多个帐户的邮件和日历，**可以先试试 Thunderbird**。\n\n如果您怀念经典 Outlook，或需要打开旧的 .pst 文件，**可以试试 MailCraft 桌面应用**，并在试用期间继续保留 Outlook。\n\n如果雇主不允许使用其他邮件应用，请继续使用 Outlook。"
     },
     "cmp:outlook:method": {
-      "h": "72fa60aad3ba",
-      "t": "我们对照了 Microsoft 的帮助页面，以及 MailCraft 的文档、发行说明和已知问题列表。对于 Outlook for Mac 16.118，我们检查了应用文件中的英文菜单命令和帐户选项。我们没有连接邮箱、发送邮件或预订会议室。在 Agent-Native 版本 0.17.1 中，我们选择了 .pst 导入命令。MailCraft 提示浏览器无法导入该文件。我们没有选择文件或连接帐户。登录、发送邮件和安排会议方面的信息来自文档和用户报告。Thunderbird 的相关信息来自开发者提供的当前稳定版代码。制作图片时，我们在 Linux 上打开了 Thunderbird 153.9 长期支持版，并使用虚构的邮件和日程。我们没有连接帐户或测试其功能。本次比较不涉及邮件搜索或附件。"
+      "h": "c08876f2f34e",
+      "t": "我们对照了 Microsoft 的帮助页面、MailCraft 的文档、发行说明和已知问题列表。对于 Outlook for Mac 16.118，我们在应用文件中核对了英文菜单命令和账户选项。我们没有连接邮箱、发送邮件或预订会议室。在 Agent-Native 版本 0.17.1 中，我们选择了 .pst 导入命令。MailCraft 提示浏览器无法导入该文件。我们没有选择文件或连接账户。关于登录、发送邮件和安排会议的信息来自文档和用户反馈。Thunderbird 的信息来自其开发者在当前稳定版中的代码。为了查看界面截图，我们在 Linux 上打开了 Thunderbird 153.9 长期支持版，并使用虚构邮件和活动。我们没有连接账户，也没有在那里测试其功能。我们分别在 Linux 上测试了这两款免费应用。功能对比不包括邮件搜索或附件功能。"
     },
     "cmp:outlook:row:all-inboxes.note": {
       "h": "4d8516cdd836",
@@ -449,16 +489,36 @@
       "t": "今天早上，Outlook 卡在“Trying to connect”，而 MailCraft 连上了，毫无问题地工作。阻止我们切换的一个功能是缺少 KnowBe4 Phish Alert Button (PAB) 支持。"
     },
     "cmp:outlook:fb[1].q[0].source": {
-      "h": "bac57ac38f0c",
-      "t": "GitHub, 2026 年 12 月 （不计入计数）"
+      "h": "ffeace8ab3c9",
+      "t": "GitHub，2026 年 12 月"
     },
     "cmp:outlook:fb[1].q[1].text": {
       "h": "89e4395288e0",
       "t": "我组织的 Microsoft 365 租户不允许自定义（第三方）应用，所以我无法用工作账户登录 MailCraft。"
     },
     "cmp:outlook:fb[1].q[1].source": {
-      "h": "bac57ac38f0c",
-      "t": "GitHub, 2026 年 12 月 （不计入计数）"
+      "h": "ffeace8ab3c9",
+      "t": "GitHub，2026 年 12 月"
+    },
+    "cmp:outlook:trial.scope": {
+      "h": "6c442352092a",
+      "t": "邮件列表停止变化前的中位用时，每项各测三轮 · 2026 年 12 月 26 日"
+    },
+    "cmp:outlook:trial.summary": {
+      "h": "37bb48823a12",
+      "t": "**在包含 100,000 封邮件的文件夹中，MailCraft 桌面应用完成这三项任务都更快。**按发件人排序耗时半秒，而 Thunderbird 约为 2.6 秒。查找某位发件人的邮件耗时 0.3 秒，而 Thunderbird 约为 2.7 秒。\n\nThunderbird 在一秒多后显示了首批结果，但列表仍在变化。我们的计时会持续到列表停止变化。\n\n普通邮箱中的差距可能更小。我们没有测试 Outlook 的用时。"
+    },
+    "cmp:outlook:trial.method": {
+      "h": "2e9e989acb0e",
+      "t": "2026 年 12 月 26 日，我们在同一台 Linux 虚拟电脑（8 个处理器核心、Ubuntu 24.04、无实体屏幕）上运行了 MailCraft 0.19.0 和 Thunderbird 162.0。两款应用都使用了相同的 100,000 封虚构邮件，没有连接账户或邮件服务器。我们测试的是 MailCraft 桌面应用，而不是通过 Get 安装的网页版。每款应用轮流完成每项任务三次，并取中间值。每项任务允许用时 0.1 秒，且不扣分。MailCraft 自行导入了邮件。对于 Thunderbird，我们将邮件文件放进一个空订阅源条目对应的本地文件夹。Thunderbird 的完整搜索不支持这类文件夹，因此我们使用了 Quick Filter，它会搜索当前打开的文件夹。每次计时从最后一次点击或粘贴开始，直到邮件列表停止变化。看到一次 Thunderbird 的用时后，我们增加了这条规则。只计算结果首次出现前的时间，字母等级也相同。我们根据间隔 0.05 秒拍摄的画面进行测量，因此 MailCraft 打开文件夹用时 0.05 秒，只表示它在下一张画面出现时已经准备就绪。我们没有在 Mac 或 Windows 上测试这两款应用，也没有连接实际账户或在下载邮件时进行测试。"
+    },
+    "cmp:outlook:trial.gn[MailCraft]": {
+      "h": "9dba5c1cde26",
+      "t": "我们在 Linux 上测试了 MailCraft 桌面应用，而不是通过 Get 安装的网页版。它的评分仅与 Thunderbird 在包含 100,000 封虚构邮件的文件夹中的表现进行比较。"
+    },
+    "cmp:outlook:trial.gn[Thunderbird]": {
+      "h": "6f1bc2d04965",
+      "t": "我们在 Linux 上测试了 Thunderbird，并仅与 MailCraft 在包含 100,000 封虚构邮件的本地文件夹中的表现进行比较。搜索时使用了 Quick Filter。即使只计算结果首次出现前的时间，Thunderbird 的等级仍为 D。"
     },
     "cmp:outlook:qa[0][0]": {
       "h": "acba0bea31ee",
@@ -540,14 +600,6 @@
       "h": "6cd49c0652e4",
       "t": "暂时无法测试"
     },
-    "gr:alternatives/outlook:MailCraft:Performance.s": {
-      "h": "deeb0c1836c4",
-      "t": "我们还没给这些应用计时。MailCraft 开发方说它的 Mac 应用还没用 Apple 证书签名，所以我们没装它做速度测试。"
-    },
-    "gr:alternatives/outlook:MailCraft:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未测试"
-    },
     "gr:alternatives/outlook:MailCraft:User feedback.s": {
       "h": "35611fa40088",
       "t": "我们核实的 MailCraft 邮件应用第一手评价不足 10 条，因此尚未对用户反馈评分。"
@@ -565,18 +617,10 @@
       "t": "暂时无法测试"
     },
     "gr:alternatives/outlook:Microsoft Outlook:Performance.s": {
-      "h": "deeb0c1836c4",
-      "t": "我们还没给这些应用计时。MailCraft 开发方说它的 Mac 应用还没用 Apple 证书签名，所以我们没装它做速度测试。"
+      "h": "a2a1a628d6db",
+      "t": "我们没有对 Outlook 进行计时测试。我们的邮件测试在 Linux 上进行，而 Microsoft 为 Windows 和 Mac 提供桌面版 Outlook 应用。"
     },
     "gr:alternatives/outlook:Microsoft Outlook:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未测试"
-    },
-    "gr:alternatives/outlook:Thunderbird:Performance.s": {
-      "h": "89c75bc0a9a2",
-      "t": "我们没有在 Thunderbird 和 Outlook 之间进行计时比较，因为没有一个测试邮箱能在这两款应用中提供相同的邮件。"
-    },
-    "gr:alternatives/outlook:Thunderbird:Performance.st": {
       "h": "51e3a01219f2",
       "t": "未测试"
     },

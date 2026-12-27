@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:chatgpt:lead": {
-      "h": "c90db42ad74f",
-      "t": "ChatGPT 自带一个模型，可以直接回答您的第一个问题。Open WebUI 涵盖了表格中几乎所有功能，但**需要先设置服务器并连接模型**。\n\nJan 是一款普通的桌面应用，下载后打开即可使用，并自带一个可在您自己的电脑上运行的模型。"
+      "h": "96464d57e16a",
+      "t": "**考虑不再使用 ChatGPT，您更想在自己的电脑上运行模型，还是使用打开应用后即可使用的模型？** Jan 是一款需要下载并打开的桌面应用，模型在本地运行。Open WebUI 也可以让您选择模型，不过需要先设置服务器并连接模型。"
     },
     "alt:chatgpt:overview": {
-      "h": "86dbb8a12792",
-      "t": "OpenAI 将网页搜索和图像生成功能列为 ChatGPT 的内置工具。设置好之后，Open WebUI 也能使用这两项功能，还可以并排比较两个模型的回答。\n\nJan 的项目可以让其中的每个聊天都查询同一批文件。"
+      "h": "e7de0c28406c",
+      "t": "OpenAI 将网页搜索和图像生成列为 ChatGPT 内置工具。设置好后，Open WebUI 也能使用这两项功能，还可以并排比较两个模型的回答。您需要先准备一台服务器并连接模型。\n\nJan 的项目可让其中的每次聊天都查询相同的文件。"
     },
     "alt:chatgpt:orig.intro": {
       "h": "233c135c4c90",
@@ -21,8 +21,8 @@
       "t": "一段 ChatGPT 对话，有个生成的异星风景，下面是第二次请求做的热带海滩"
     },
     "alt:chatgpt:orig.rev.intro": {
-      "h": "a74bf7f272f3",
-      "t": "用 ChatGPT，你不用搭模型或服务器就能翻译一张照片或生成一张图片。"
+      "h": "3f6ad29bfb67",
+      "t": "使用 ChatGPT，您可以翻译照片或生成图像，**无需设置模型或服务器**。"
     },
     "alt:chatgpt:orig.rev.good[0]": {
       "h": "347d5d5b344d",
@@ -133,8 +133,8 @@
       "t": "这是我们写的一个示例回答。"
     },
     "alt:chatgpt:app:open-webui.rev.intro": {
-      "h": "61d3e766f4bf",
-      "t": "**Open WebUI 适合想要一个共享聊天应用、并且有人愿意照看它的家庭或小团队。**"
+      "h": "a84c6d3eecf5",
+      "t": "**Open WebUI 适合想共用一个聊天应用的家庭或小团队**，前提是有人愿意负责维护。"
     },
     "alt:chatgpt:app:open-webui.rev.good[0]": {
       "h": "9de5e4ffd368",
@@ -233,8 +233,8 @@
       "t": "“Fits”是 Jan 对我们这台 16 GB 内存 Mac 的自家标记。"
     },
     "alt:chatgpt:app:jan.rev.intro": {
-      "h": "c2cb77c94621",
-      "t": "**只要你能接受一个偶尔弄错事实的小模型，Jan 是把聊天留在自己电脑上的最简单方式。**"
+      "h": "f54e56a16629",
+      "t": "只要您能接受小型模型偶尔会弄错事实，Jan 就是**在自己的电脑上保存聊天记录的最简单方式**。"
     },
     "alt:chatgpt:app:jan.rev.good[0]": {
       "h": "ab8dd2a8d6a2",
@@ -305,8 +305,8 @@
       "t": "Gemini 是 Google 在浏览器或应用里的助手，背后是 Google 的模型。我们还没试过 Gemini。"
     },
     "alt:chatgpt:app:gemini.rev.intro": {
-      "h": "77dee5cfd28b",
-      "t": "**如果你已经在用 Google 的应用，想要一个什么都不用设置的助手，Gemini 适合你。**"
+      "h": "9d6dbb250743",
+      "t": "如果您已经在使用 Google 的应用，并且想要**无需设置的助手**，Gemini 会很适合您。"
     },
     "alt:chatgpt:app:gemini.rev.good[0]": {
       "h": "358f0c5485fd",
@@ -409,8 +409,8 @@
       "t": "导入 conversations.json"
     },
     "alt:chatgpt:compat.table.row[0].c[2]": {
-      "h": "972639a28fa6",
-      "t": "解压你的 ChatGPT 导出，导入里面的 conversations.json。图片和附件要单独保存。Agent-Native 版本没有文档搜索这个功能。"
+      "h": "13621b6514bd",
+      "t": "解压 ChatGPT 导出文件，然后从中导入 conversations.json。**图片和附件需要单独保存**。Agent-Native 版本不包含文档搜索。"
     },
     "alt:chatgpt:compat.table.row[1].c[0]": {
       "h": "a8a50594e06f",
@@ -433,12 +433,32 @@
       "t": "从其他平台导入聊天"
     },
     "alt:chatgpt:compat.table.row[2].c[2]": {
-      "h": "19f4d6143381",
-      "t": "要把 ChatGPT 对话导入 Gemini，你需要个人 Google Account，并且至少 18 岁。导入目前不在 EEA、瑞士或英国提供。新聊天的文件要单独附上。"
+      "h": "8b380b37b255",
+      "t": "要将 ChatGPT 对话导入 Gemini，您需要拥有个人 Google 账号且年满 18 岁。**目前，欧洲经济区、瑞士和英国暂不支持导入**。新聊天中的附件需要单独添加。"
     },
     "alt:chatgpt:cred[0].text": {
       "h": "0efdc7dfa3d5",
       "t": "Open WebUI 图片：我们写的一个示例回答。"
+    },
+    "orig:chatgpt:plans": {
+      "h": "91a4a5147187",
+      "t": "ChatGPT 可免费使用，但有使用限制。在美国，Go 每月 $8，可能会显示广告。Plus 每月 $20，Pro 每月 $100 起。信息核实于 2026 年 12 月。"
+    },
+    "orig:chatgpt:guideLink": {
+      "h": "6f087ec9dafd",
+      "t": "查看 ChatGPT 的替代产品"
+    },
+    "orig:chatgpt:slides[0].alt": {
+      "h": "373852c23402",
+      "t": "一段 ChatGPT 对话：用户上传西班牙语菜单照片并请求翻译，随后显示了英文菜品名称"
+    },
+    "orig:chatgpt:slides[1].alt": {
+      "h": "5b3f0204f55f",
+      "t": "一段 ChatGPT 对话：先生成外星景观图，接着根据第二个请求生成热带海滩图"
+    },
+    "orig:chatgpt:ch[0].fit": {
+      "h": "a416696adc3d",
+      "t": "适合为一群人托管聊天应用，并在一个地方接入多家模型公司"
     },
     "cmp:chatgpt:gridIntro": {
       "h": "664b871b91df",

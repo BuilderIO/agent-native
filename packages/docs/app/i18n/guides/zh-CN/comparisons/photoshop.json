@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:photoshop:lead": {
-      "h": "71ded0d30a51",
-      "t": "**如果您习惯使用图层和快捷键，可以选择 PhotoCraft**；想在 Mac 上快速编辑，可以选 Compositor；需要滤镜和脚本功能，可以选 GIMP。如果客户要求 PSD 的每个部分都能继续编辑，请继续使用 Photoshop。"
+      "h": "0a3645beb1e9",
+      "t": "客户只想改海报上的一个词。把 PSD 发回 Photoshop 后，**文字、效果和图层还能编辑吗**？"
     },
     "alt:photoshop:overview": {
       "h": "18b1729dff6a",
@@ -125,16 +125,16 @@
       "t": "**PhotoCraft 的使用体验最接近 Photoshop**，但这个早期版本无法运行 Photoshop 插件。开发者可以通过 PhotoCraft 独立的命令行应用，使用 MCP 检查文件并导出图层。"
     },
     "alt:photoshop:app:photocraft.rev.intro": {
-      "h": "f11d0f3499b9",
-      "t": "**Photoshop 用户会熟悉它的面板和快捷键。**选择 Get 会安装网页应用，但我们使用 Mac 应用制作了海报文字、画笔、抠图和蒙版。"
+      "h": "e2e9c0eef14d",
+      "t": "**Photoshop 用户会熟悉这些面板和快捷键。**我们在 Mac 上试了海报文字、画笔、抠图和蒙版。"
     },
     "alt:photoshop:app:photocraft.rev.good[0]": {
       "h": "115505b9e07e",
       "t": "**团队成员可以接着在 Photoshop 中编辑。**我们修改了海报上的城市名称并保存为 PSD，随后 Photoshop 仍能编辑文字，字体、字号和间距也都保留了。"
     },
     "alt:photoshop:app:photocraft.rev.good[1]": {
-      "h": "fa2bfb2dc3cc",
-      "t": "**无需付费，也无需注册账号。**它支持 Mac、Windows 和 Linux，文档说明它可以离线使用。"
+      "h": "1a3d5d3bf6d5",
+      "t": "**无需付费，也不用注册账号。**它可在 Mac、Windows 和 Linux 上运行，也支持离线使用。"
     },
     "alt:photoshop:app:photocraft.rev.good[2]": {
       "h": "fa95b2fcfc25",
@@ -193,8 +193,8 @@
       "t": "可以把 Photoshop 画笔导入 PhotoCraft 吗？"
     },
     "alt:photoshop:app:photocraft.rev.qa[0].a": {
-      "h": "8dedd8f710ef",
-      "t": "PhotoCraft 的文档说明，可以在 Brushes 面板中使用 Import Brushes 加载 ABR 文件。我们还没有比较实际笔画效果，建议先试试您常用的画笔。"
+      "h": "0941e0bed831",
+      "t": "您可以在“画笔”面板中使用“导入画笔”载入 ABR 文件。我们还没比较笔触效果，建议先试试您常用的画笔。"
     },
     "alt:photoshop:app:photocraft.rev.qa[0].sources[0]": {
       "h": "5d1da77c6790",
@@ -261,8 +261,8 @@
       "t": "Compositor 免费，由一人维护。"
     },
     "alt:photoshop:app:compositor.rev.good[0]": {
-      "h": "bd5ced333a7f",
-      "t": "**面板更少，图片空间更大。** Compositor 表示，许多 Photoshop 快捷键也能用，按 ⌘F 可按名称查找工具和命令。"
+      "h": "dc762a0ab207",
+      "t": "**面板更少，图片显示空间更大。**许多 Photoshop 快捷键也能用，按 ⌘F 可按名称查找工具和命令。"
     },
     "alt:photoshop:app:compositor.rev.good[1]": {
       "h": "847840362146",
@@ -293,16 +293,16 @@
       "t": "GitHub，2026"
     },
     "alt:photoshop:app:compositor.rev.q[1].text": {
-      "h": "b833b3b6eb19",
-      "t": "我一直在试用它（因为启动快，界面也清爽），但总会遇到工作流程上的问题。"
+      "h": "9671133bbd36",
+      "t": "开发者似乎明确决定不支持 Sequoia OS 15.x，所以 Compositor 目前无法在我的 M1 iMac 上运行，尽管它是 Universal 二进制文件。"
     },
     "alt:photoshop:app:compositor.rev.q[1].source": {
-      "h": "8bdfbd742036",
-      "t": "GitHub，2026"
+      "h": "91939820d0f7",
+      "t": "OSXDaily，2026"
     },
     "alt:photoshop:app:compositor.rev.q[2].text": {
-      "h": "7dce843aa285",
-      "t": "我目前运行的是更新后的 Mac OS Sequoia 15.8.1，Compositor 完全打不开。"
+      "h": "b833b3b6eb19",
+      "t": "我一直在试用它（因为启动快，界面也清爽），但总会遇到工作流程上的问题。"
     },
     "alt:photoshop:app:compositor.rev.q[2].source": {
       "h": "8bdfbd742036",
@@ -428,9 +428,205 @@
       "h": "4c5ca9c8d695",
       "t": "PhotoCraft 图片：网页版。"
     },
+    "orig:photoshop:plans": {
+      "h": "203c94b75c74",
+      "t": "Adobe 摄影计划包含 Photoshop 和 Lightroom，在美国**每月 $19.99**，按月付费，但需承诺订阅一年。\n\n如果您为了 Lightroom 保留这项计划，换用其他照片编辑器并不能省钱。价格核实于 2026 年 12 月。"
+    },
+    "orig:photoshop:guideLink": {
+      "h": "90710b6964b9",
+      "t": "比较免费的 Photoshop 替代品"
+    },
+    "orig:photoshop:win.alt": {
+      "h": "ce13a8615411",
+      "t": "Photoshop 中打开了同一张高山湖泊照片"
+    },
+    "orig:photoshop:slides[0].alt": {
+      "h": "c865fd963fca",
+      "t": "Photoshop 中显示“曲线”属性的日落图像"
+    },
+    "orig:photoshop:slides[1].alt": {
+      "h": "d1c30dc7eaee",
+      "t": "Photoshop 中图层相同的 Riviera 海报"
+    },
+    "orig:photoshop:ch[0].fit": {
+      "h": "3ef03d63a654",
+      "t": "适合无需安装、直接在浏览器中编辑"
+    },
+    "orig:photoshop:ch[1].fit": {
+      "h": "71358098e51e",
+      "t": "适合绘画和数字绘画"
+    },
+    "orig:photoshop:perf.summary": {
+      "h": "82bfc4e4e2fe",
+      "t": "**在 Mac 上，Compositor 完成三项任务都更快**，导出全尺寸 PNG 时差距最明显（约 1.6 秒，PhotoCraft 为 3.3 秒）。打开 604 MB 的 PSD 用时较接近（约 2.6 秒，PhotoCraft 为 3.1 秒），保存分层 PSD 的用时更接近（约 3.9 秒，PhotoCraft 为 4.2 秒）。\n\nPhotoCraft 得分为 74.66，略低于 B（75），所以别太在意这个字母等级的差距。Compositor 中，计时器判定图片已准备就绪时，打开对话框的淡淡残影还在消退。它的打开时间可能少算了约 53 ms，因此 PhotoCraft 的等级也可能达到 B。两款编辑器都完整保留了 PNG、PSD 预览图和全部三个栅格图层中的每个像素。这些都是简单的图像图层，因此本测试无法说明文字、蒙版或效果是否仍可编辑。我们还没计时测试 Photoshop；彩排时，我们无法确认它的窗口是否在最前面，因此正式计时尚未开始。"
+    },
+    "orig:photoshop:perf.scope": {
+      "h": "548f7bbb1897",
+      "t": "使用一个 604 MB 的三层 PSD 完成三项任务的中位时间，每项测试三轮 · 2026 年 12 月 26 日"
+    },
+    "orig:photoshop:perf.method": {
+      "h": "2ce38c780ded",
+      "t": "2026 年 12 月 26 日，我们在同一台 Mac mini（M4，10 核，16 GB 内存，macOS 26.6.2，1920 × 1080 显示屏）上运行 Compositor 1.9.5（build 91）Mac 应用和 Google Chrome 159.0.8154.113 中的 PhotoCraft 0.24.6 网页版。两款应用在同一台 Mac 上分别离线运行，没有交替测试。我们还没计时测试本页面部分功能检查所用的 Compositor 2.1.1。练习后，每款应用都对一个合成的未压缩 8192 × 6144 RGB PSD（604 MB）进行了三轮正式计时，该文件包含三个不透明的 8 位栅格图层，每项任务取中间值。每轮 PhotoCraft 测试前，我们都将 Folder 窗口恢复到相同的初始状态。打开文件的计时从在文件选择器中确认文件开始，到画布最后一次可见重绘并点击中间图层确认编辑器有响应为止，其中包括 PhotoCraft 的内存确认提示。在 Compositor 中，计时器判定图片已准备就绪时，打开对话框的淡淡残影还在消退。它的打开时间可能少算了约 53 ms，因此 PhotoCraft 的等级也可能达到 B。导出 PNG 和保存分层 PSD 的计时从执行命令开始，到文件最后一次变化为止，不包括输入路径和五秒稳定性检查。我们在查看计时结果前亲自检查了每张成品图，并核对了 PNG、PSD 预览图和全部三个图层中的每个像素。我们还没计时测试 Photoshop。彩排时，我们无法确认它的窗口是否在最前面，因此正式计时尚未开始。"
+    },
+    "orig:photoshop:perf.limits": {
+      "h": "98038099b289",
+      "t": "我们在 Mac 上测试了一个三层文件，为 PhotoCraft 网页版和 Compositor Mac 应用计时。Photoshop 未参与本次测试。"
+    },
+    "orig:photoshop:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "计时方法和每轮测试详情"
+    },
+    "orig:photoshop:st:color-adjustments.heading": {
+      "h": "f2a2fbd8c342",
+      "t": "颜色匹配得怎么样？"
+    },
+    "orig:photoshop:st:color-adjustments.body": {
+      "h": "243d3aee113a",
+      "t": "三款 Mac 应用都保留了这张哈勃照片中的 12 个图层，但只有两款保留了原始颜色。Photoshop 与原图完全一致，PhotoCraft 的版本也几乎看不出区别。Compositor 则把星云变成了黄色。它导出的 PNG 中，每个像素的蓝色值都是零。"
+    },
+    "orig:photoshop:st:color-adjustments.img[0].alt": {
+      "h": "4160f92ef9db",
+      "t": "Bug 星云中的绿色与金色云团，在 Photoshop 中与原图完全一致"
+    },
+    "orig:photoshop:st:color-adjustments.img[1].alt": {
+      "h": "631eef3baa62",
+      "t": "PhotoCraft 中相同的绿色阴影和金色高光"
+    },
+    "orig:photoshop:st:color-adjustments.img[2].alt": {
+      "h": "de6abc3108b5",
+      "t": "Compositor 中的云团和阴影变成黄色"
+    },
+    "orig:photoshop:st:color-adjustments.credit[0]": {
+      "h": "8addad66a108",
+      "t": "ESA/NASA & Albert Zijlstra"
+    },
+    "orig:photoshop:st:color-adjustments.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:photoshop:st:color-adjustments.credit[2]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "orig:photoshop:st:color-adjustments.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "orig:photoshop:st:color-adjustments.credit[4]": {
+      "h": "cbabd1039ec1",
+      "t": "查看两项颜色测试"
+    },
+    "orig:photoshop:st:template-test.heading": {
+      "h": "dfe3d4091716",
+      "t": "还能继续编辑 Photoshop 模板吗？"
+    },
+    "orig:photoshop:st:template-test.result": {
+      "h": "6fff6310df98",
+      "t": "旅行海报应该很容易重复使用：换个城市，保留原设计。我们在 Mac 应用中把 Nice 改成 Lyon 后，Photoshop 和 PhotoCraft 都导出了完整的城市名。Compositor 导出的 PNG 中，城市名只剩 LYO。"
+    },
+    "orig:photoshop:st:template-test.advice": {
+      "h": "22064e80ec57",
+      "t": "缺少字体也可能改变 Photoshop 中的版式。本例中，三款应用使用的同一台 Mac 都安装了 Arial Bold。PhotoCraft 的 PSD 在 Photoshop 中仍可编辑城市名。Compositor 1.9.5 则把它转成了图像，连缺失的字母也一并保留。"
+    },
+    "orig:photoshop:st:template-test.orig.alt": {
+      "h": "ad2bb494efdc",
+      "t": "Riviera 旅行海报，日期上方、山丘和落日下方印有 NICE"
+    },
+    "orig:photoshop:st:template-test.orig.action": {
+      "h": "4443c58fb68b",
+      "t": "下载可编辑的海报（PSD）"
+    },
+    "orig:photoshop:st:template-test.img[0].alt": {
+      "h": "2afc0e33e412",
+      "t": "Photoshop 中，日期上方居中显示 LYON"
+    },
+    "orig:photoshop:st:template-test.img[1].alt": {
+      "h": "3ecce98b98d2",
+      "t": "PhotoCraft 中，日期上方显示完整的 LYON 四个字母"
+    },
+    "orig:photoshop:st:template-test.img[2].alt": {
+      "h": "48f79c476fc3",
+      "t": "Compositor 中，日期上方只显示 LYO"
+    },
+    "orig:photoshop:st:template-test.evidence": {
+      "h": "d53a6ff03d85",
+      "t": "比较原始文字和导出结果"
+    },
+    "orig:photoshop:st:template-test.more.heading": {
+      "h": "c3d7482e50fc",
+      "t": "图层和智能对象"
+    },
+    "orig:photoshop:st:template-test.more.body": {
+      "h": "3e9044607bf5",
+      "t": "如果客户下周要更换产品图，智能对象可以在版面中保留原始素材。在两个包含智能对象的小型示例文件中，PhotoCraft 将其保留为智能对象。Compositor 则把它们转换成普通图像图层。您仍然可以移动图片，但会失去与原始素材的链接。"
+    },
+    "orig:photoshop:st:template-test.more.label": {
+      "h": "1108df32796c",
+      "t": "查看文件测试结果"
+    },
+    "orig:photoshop:st:photocraft-cutouts.heading": {
+      "h": "1c299a007716",
+      "t": "哪款抠图能保留细小的羽毛？"
+    },
+    "orig:photoshop:st:photocraft-cutouts.body": {
+      "h": "4b2e1b0799e5",
+      "t": "Photoshop 只需点击一次，就保留了猫头鹰脸部周围轻柔细软的羽毛。**PhotoCraft 保留了大部分背景。**在猫头鹰周围框选有所帮助，但会裁掉细小的羽毛。Compositor 几乎移除了全部背景，只留下细细的边缘和耳羽之间的一块背景。这些都是 Mac 应用，分别为 PhotoCraft 0.24.6 和 Compositor 2.1.1。"
+    },
+    "orig:photoshop:st:photocraft-cutouts.img[0].alt": {
+      "h": "16c3c03b2ac5",
+      "t": "在 Photoshop 中干净抠出的猫头鹰，属性面板中显示其图层蒙版"
+    },
+    "orig:photoshop:st:photocraft-cutouts.img[1].alt": {
+      "h": "1f98bc2940c9",
+      "t": "在 PhotoCraft 中点击一次后的同一只猫头鹰，大部分背景仍未移除"
+    },
+    "orig:photoshop:st:photocraft-cutouts.img[2].alt": {
+      "h": "69afae2c877d",
+      "t": "在 PhotoCraft 中框选后的猫头鹰，头部后方和两耳之间仍留有背景"
+    },
+    "orig:photoshop:st:photocraft-cutouts.img[3].alt": {
+      "h": "ba36f201fc67",
+      "t": "在 Compositor 中抠出的同一只猫头鹰，左耳羽毛之间仍留有一块背景"
+    },
+    "orig:photoshop:st:photocraft-cutouts.credit[0]": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "orig:photoshop:st:photocraft-cutouts.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:photoshop:st:photocraft-cutouts.credit[2]": {
+      "h": "9228def1f653",
+      "t": "CC BY 2.0"
+    },
+    "orig:photoshop:st:compositor-removing-objects.heading": {
+      "h": "d0fdfa8b5a31",
+      "t": "移除大型物体后，还需要处理多少？"
+    },
+    "orig:photoshop:st:compositor-removing-objects.body": {
+      "h": "8b5ce7ca9384",
+      "t": "**看看巴士后面的山坡。**Photoshop 中的沙漠大体看起来自然。Compositor 把山坡生硬地截断了，天空也被涂抹得模糊不清。PhotoCraft 重复拼接了岩石纹理，还留下了需要清理的轮廓。在柔和背景前的小块明亮星星，三款 Mac 应用都处理得很干净。"
+    },
+    "orig:photoshop:st:compositor-removing-objects.img[0].alt": {
+      "h": "04a1b65e6e11",
+      "t": "沙漠中的废弃巴士，在 Compositor 中用套索工具勾勒出轮廓"
+    },
+    "orig:photoshop:st:compositor-removing-objects.img[1].alt": {
+      "h": "f99ab609f39c",
+      "t": "Photoshop 中，巴士被替换为沙地"
+    },
+    "orig:photoshop:st:compositor-removing-objects.img[2].alt": {
+      "h": "a534ea626cee",
+      "t": "Compositor 中，巴士被替换为沙地，但山坡被生硬截断，天空还留下了一块浅色涂抹痕迹"
+    },
+    "orig:photoshop:st:compositor-removing-objects.img[3].alt": {
+      "h": "005e74d618b4",
+      "t": "PhotoCraft 中，巴士被粗糙且重复的岩石纹理覆盖"
+    },
     "gr:alternatives/photoshop:Adobe Photoshop:Performance.s": {
-      "h": "2decb259da6c",
-      "t": "我们还没有完成这些应用的计时测试。"
+      "h": "d0cc62867682",
+      "t": "我们还没计时测试 Photoshop。彩排时，我们无法确认它的窗口是否在最前面，因此正式计时尚未开始。"
     },
     "gr:alternatives/photoshop:Adobe Photoshop:Performance.st": {
       "h": "51e3a01219f2",
@@ -443,14 +639,6 @@
     "gr:alternatives/photoshop:Compositor:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "反馈数量太少"
-    },
-    "gr:alternatives/photoshop:PhotoCraft:Performance.s": {
-      "h": "2decb259da6c",
-      "t": "我们还没有完成这些应用的计时测试。"
-    },
-    "gr:alternatives/photoshop:PhotoCraft:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "尚未测试"
     }
   }
 }

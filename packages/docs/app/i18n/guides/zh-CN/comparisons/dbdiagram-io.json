@@ -1,20 +1,20 @@
 {
   "units": {
     "alt:dbdiagram-io:lead": {
-      "h": "ff5417f5bce9",
-      "t": "**如果您喜欢在 dbdiagram.io 中编写 DBML，drawDB 可以让您继续保持这种习惯。** 切换前请将导入的设计与原稿逐一核对，因为密钥或关系可能会丢失。"
+      "h": "3c42387a46fb",
+      "t": "如果您把设计从 dbdiagram.io 移出，编辑后再导入，**表之间的链接会发生什么变化**？"
     },
     "alt:dbdiagram-io:overview": {
       "h": "6e973454ad56",
       "t": "ChartDB 可以从 SQL 或实时数据库开始，也能在无需账号的情况下编写 SQL。如果团队成员要编辑同一张图，dbdiagram.io Personal Pro 订阅用户最多可邀请四位免费编辑者。"
     },
     "alt:dbdiagram-io:orig.intro": {
-      "h": "24e69cefc381",
-      "t": "dbdiagram.io 是网页编辑器，你用简短易读的文字描述数据库，它就能画出结构图。"
+      "h": "9667bd0c547a",
+      "t": "dbdiagram.io 是一款网页编辑器，你可以用**简短易读的文本描述数据库**，它会自动绘制图表。"
     },
     "alt:dbdiagram-io:orig.rev.intro": {
-      "h": "c6a964f6d845",
-      "t": "**如果小团队一起编辑 DBML 图，或把它们放在 VS Code 里，dbdiagram.io 仍然是最干净的选择，尽管给表格分组需要额外付费。**"
+      "h": "4f7f5b4e85b9",
+      "t": "**如果小团队要一起编辑 DBML 图表，或将它们保存在 VS Code 中，dbdiagram.io 仍是最简洁的选择**，不过对表进行分组需要额外付费。"
     },
     "alt:dbdiagram-io:orig.rev.good[0]": {
       "h": "16f496ee7c20",
@@ -117,8 +117,8 @@
       "t": "dbdiagram.io 的 VS Code 扩展"
     },
     "alt:dbdiagram-io:app:drawdb.intro": {
-      "h": "a43dc223806a",
-      "t": "drawDB 是一款免费开源编辑器，适合独立设计数据库。您可以边输入 DBML，边手动移动表格。"
+      "h": "7cc1c41eb3de",
+      "t": "drawDB 是一款免费开源的数据库设计编辑器，适合独自设计数据库。你可以**一边输入 DBML，一边手动移动表格**。"
     },
     "alt:dbdiagram-io:app:drawdb.slides[0].alt": {
       "h": "7011cd84bfa8",
@@ -153,8 +153,8 @@
       "t": "在 drawDB 中，为虚构的 harbor_ferries 表在 Structure 面板的字段编辑器中输入字段名。"
     },
     "alt:dbdiagram-io:app:drawdb.rev.intro": {
-      "h": "5a27296d30f6",
-      "t": "**drawDB 是用 DBML 单人设计新 schema 的不错免费选择，但把现有的 dbdiagram.io 文件搬过来可能会丢掉部分 schema。**"
+      "h": "d5f5026e5f5c",
+      "t": "**如果你要独自用 DBML 设计新架构，drawDB 是不错的免费选择**，但导入现有的 dbdiagram.io 文件时，部分架构内容可能会丢失。"
     },
     "alt:dbdiagram-io:app:drawdb.rev.good[0]": {
       "h": "5aab530750cd",
@@ -241,8 +241,8 @@
       "t": "drawDB 发行说明"
     },
     "alt:dbdiagram-io:app:chartdb.intro": {
-      "h": "e793387dcf9d",
-      "t": "ChartDB 是一款开源图表编辑器，适合从 SQL 开始并希望最后再次导出 SQL 的用户。请仔细检查导入的 DBML。"
+      "h": "8ce06d361c81",
+      "t": "ChartDB 是一款开源图表编辑器，适合**从 SQL 开始，并希望最后再次导出 SQL**的用户。请仔细检查导入的 DBML。"
     },
     "alt:dbdiagram-io:app:chartdb.slides[0].alt": {
       "h": "10d5b3df212c",
@@ -253,8 +253,8 @@
       "t": "ChartDB 的 Export SQL 窗口，里面是 PostgreSQL 代码"
     },
     "alt:dbdiagram-io:app:chartdb.rev.intro": {
-      "h": "d010ff66d3b7",
-      "t": "**ChartDB 适合从 SQL 或在线数据库开始、希望无需账户就拿回 SQL 的开发者，但如果你实时编辑 DBML，它就比较弱。**"
+      "h": "92e117dce890",
+      "t": "**ChartDB 适合从 SQL 或实时数据库开始、希望导出 SQL 且不想注册账号的开发者**；如果你要实时编辑 DBML，它就不太合适。"
     },
     "alt:dbdiagram-io:app:chartdb.rev.good[0]": {
       "h": "52bcb6ea3fe5",
@@ -365,8 +365,8 @@
       "t": "6 份导出中重新打开 3 份"
     },
     "alt:dbdiagram-io:compat.table.row[1].c[2]": {
-      "h": "e182b5bf327c",
-      "t": "在 dbdiagram.io 能打开的 16 份已发表设计中，drawDB 打不开 10 份；重命名后导出的 6 份中，3 份在哪个编辑器里都无法重新打开，1 份丢失了命名的复合键定义。在 Get 安装的版本中我们的 20 份应用设计里，5 份打不开，2 份无法重新打开，12 份丢失了让某些文本框从空开始的设置，只有 1 份完整回来。"
+      "h": "98ff7806a99b",
+      "t": "在 dbdiagram.io 能打开的 16 个已发布设计的 DBML 文件中，drawDB 有 10 个打不开；对重命名后导出的 6 个文件，**有 3 个无法在任一编辑器中重新打开**，还有 1 个丢失了命名复合键定义。在此版本通过 Get 安装的应用中，我们测试了 20 个设计：5 个打不开，2 个无法重新打开，12 个丢失了让某些文本字段初始为空的设置，只有 1 个完整保留。"
     },
     "alt:dbdiagram-io:compat.table.row[2].c[0]": {
       "h": "41d2998ef9bc",
@@ -377,16 +377,56 @@
       "t": "链接未测试"
     },
     "alt:dbdiagram-io:compat.table.row[2].c[2]": {
-      "h": "a63607e283df",
-      "t": "20 份应用设计中，7 份在 ChartDB 中打不开，能打开的 13 份里有 12 份丢失了让某些文本框从空开始的设置。这 13 份没有表格间链接，所以链接仍未测试。"
+      "h": "6ce3aa0111e5",
+      "t": "在 20 个应用设计中，ChartDB 有 7 个打不开；在能打开的 13 个中，有 12 个**丢失了让某些文本字段初始为空的设置**。这 13 个设计都没有表间关联，因此关联功能尚未测试。"
+    },
+    "orig:dbdiagram-io:plans": {
+      "h": "e5d79c6c2bfc",
+      "t": "dbdiagram.io **免费版支持十个图表**，包含一个编辑者、私有图表和不限数量的查看者。\n\n按年付费时，Personal Pro 每月 $8。它增加不限数量的图表、版本历史记录、密码保护链接，以及与少数其他人共同编辑的功能。\n\n按年计费时，Team 每月 $75，支持三位编辑者。学生、教师和研究人员可以免费使用一年 Personal Pro。\n\n价格核实于 2026 年 12 月。"
+    },
+    "orig:dbdiagram-io:guideLink": {
+      "h": "dc93e4743069",
+      "t": "比较 dbdiagram.io 的替代方案"
+    },
+    "orig:dbdiagram-io:perf.summary": {
+      "h": "00eb61796ce8",
+      "t": "对于经常查看的大型图表，**在重新打开或重新排列表格后，drawDB 能让我们更快继续工作。**导入 SQL 文件后，ChartDB 更快，大约需要 10 秒，而 drawDB 需要 32 秒。\n\n在 drawDB 中，图表每次都能在两秒内显示，但随后页面会有一段时间没有响应。我们的计时包括了这段等待时间。\n\n较小的图表表现可能不同。我们没有为 dbdiagram.io 计时。"
+    },
+    "orig:dbdiagram-io:perf.scope": {
+      "h": "aecd04a902a6",
+      "t": "页面恢复可用所需时间的中位数，每项测试三轮 · 2026 年 12 月 26 日"
+    },
+    "orig:dbdiagram-io:perf.method": {
+      "h": "36c907022e8d",
+      "t": "我们从源代码在本地运行了公开版本的 drawDB 1.9.0 和 ChartDB 1.21.0。通过 Get 安装的 drawDB 版本略有不同。ChartDB 网站在较长的使用过程中会要求登录。我们断开 Mac 的互联网连接，并给两款应用使用同一个虚构数据库，其中包含 2,000 张表、7,999 列和 1,999 个关联。测试于 2026 年 12 月 26 日进行，使用一台 Mac mini（M4，10 核，16 GB 内存，macOS 27.0.1）上的 Chrome 159，窗口未显示。每项任务取三次计时的中间值，并按每项任务允许十分之一秒的标准扣分。"
+    },
+    "orig:dbdiagram-io:perf.limits": {
+      "h": "92c46bd0106d",
+      "t": "每次计时从点击 Import、重新加载，或开始排列时的首次点击算起，直到页面再次可用为止：完整图表已显示，页面有响应，并且接下来的两秒内没有出现超过一秒的卡顿。如果出现卡顿，则计时到卡顿结束。drawDB 显示完整图表更快：导入后 1.5 秒，重新加载后 1.7 秒，排列后 1.3 秒。ChartDB 分别需要 10.1、34.4 和 29.7 秒。这些时间不计入评分。图表显示后，drawDB 页面会停止响应：导入后先约 6 秒，之后又约 22 秒；重新加载后约 24 秒；排列后约 5 秒。ChartDB 页面也会停止响应超过 20 秒，重新加载和排列时都会发生，且发生在图表完成显示之前。重新加载后，ChartDB 约 12 秒后会显示表格框，但其中还没有列。排列测试开始时的图表状态并不相同。drawDB 从 2,000 张乱序表格开始；ChartDB 从导入 SQL 后形成的长条布局开始，因为它无法加载已保存的布局。drawDB 需要点击一次，ChartDB 需要点击两次。我们测量了图表区域，并检查页面是否有响应。选择轮廓、工具提示和状态文本不计入。断网时，drawDB 的一些图标和 ChartDB 的网页字体无法显示。表格和关联内容完整。我们让独立的 AI 读取者在不知道应用名称和计时结果的情况下比较图像。"
+    },
+    "orig:dbdiagram-io:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "计时方法和每次测试结果"
+    },
+    "orig:dbdiagram-io:st:drawdb-empty-default.heading": {
+      "h": "aef457dcd20b",
+      "t": "图表能打开时，哪些内容仍可能丢失？"
+    },
+    "orig:dbdiagram-io:st:drawdb-empty-default.body": {
+      "h": "be1eb07cf7ff",
+      "t": "**空字符串和没有默认值是两种不同的设置。**在我们的 DBML 示例文件中，通过 Agent-Native 安装的 drawDB 版本丢弃了文本列上的空默认值，但保留了第二份副本中的非空值。使用图表前，请检查列设置。"
+    },
+    "orig:dbdiagram-io:st:drawdb-empty-default.img[0].alt": {
+      "h": "df51fd741ffd",
+      "t": "drawDB 的 Get 安装版本中，我们制作的简单书籍表格，已打开 note 列的设置，Default 字段为空"
     },
     "cmp:dbdiagram-io:gridIntro": {
       "h": "434699b192af",
       "t": "**两款免费编辑器都支持对表格分组。** dbdiagram.io 将分组功能放在付费方案中，但对于一起编辑的小团队来说，费用可能更低。"
     },
     "cmp:dbdiagram-io:takeaway": {
-      "h": "69e398a259cd",
-      "t": "如果您独自设计数据库、通过输入 DBML 来操作，想要无需注册即可使用 SQL，或喜欢把输入和点击操作结合起来，可以切换到 drawDB。您输入时，图表会同步重绘。**请保留原始 DBML，直到您检查完副本。** 我们的大多数图表在 drawDB 中重命名后都有内容丢失。\n\n如果您从 SQL 文件或实时数据库开始，并希望最后拿到 SQL，可以切换到 ChartDB。它能导入 SQL 文件、DBML 和数据库中某条查询的结果，还能在无需账号的情况下导出 SQL。我们有些 DBML 设计根本无法打开。您可以用鼠标添加表格、区域和备注。\n\n如果您与几位同事一起处理图表、在 VS Code 中保存 DBML 文件，或用同一份文本发布文档，可以继续使用 dbdiagram.io。对于小团队，在这里购买一个付费账号，费用可能低于为每个人购买 drawDB 席位。\n\n还不确定？把一张实际使用的图表导入 drawDB 或 ChartDB 试试。两者都无需账号即可体验。"
+      "h": "c5b9de5bc027",
+      "t": "如果你独自通过输入 DBML 设计数据库、想要 SQL 且不想注册账号，或喜欢结合输入和点击操作，可以切换到 drawDB。输入时它会重新绘制图表。在副本中检查键和关联之前，**请保留原始 DBML 文件。**我们的大多数图表在 drawDB 中重命名后都有内容丢失。\n\n如果你从 SQL 文件或实时数据库开始，并希望最后导出 SQL，可以切换到 ChartDB。它支持导入 SQL 文件、DBML 和数据库中单个查询的结果，也能在无需账号的情况下导出 SQL。我们的一些 DBML 设计完全无法打开。你可以用鼠标添加表格、区域和备注。\n\n如果你与几位同事协作处理图表、将 DBML 文件保存在 VS Code 中，或想用同一份文本发布文档，可以继续使用 dbdiagram.io。对于小团队，在那里购买一个付费账号的费用可能低于为每个人购买 drawDB 席位的费用。\n\n还不确定？把一张真实图表导入 drawDB 或 ChartDB 试试。两者都无需账号即可体验。"
     },
     "cmp:dbdiagram-io:method": {
       "h": "327ef3bcbeb8",
