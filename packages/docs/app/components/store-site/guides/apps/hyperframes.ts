@@ -20,8 +20,8 @@ export const hyperframes: AppGuide = {
   headline: "How different is HyperFrames from After Effects?",
   body: "**Expect to learn a new way of working, unless you already build web pages.** There’s a preview and a timeline, but the web page behind them is the real project.\n\nIf you don’t know HTML, an AI agent can make the changes.\n\n**HyperFrames fits videos you make again and again.** Compositing work stays in After Effects.",
   result:
-    "**Plan to export from the command line.** That made MP4s in our tests.\n\nIn the editor you install with Get, export failed on a Mac because it couldn’t find or download Chrome.",
-  snag: "You’ll also need FFmpeg and a browser for command-line exports. If you’ve never used a terminal, ask an AI agent to set them up.",
+    "**Plan to export from the command line.** That gave us working MP4s.\n\nIn the editor you install with Get, export failed on a Mac because it couldn’t find or download Chrome.",
+  snag: "**You’ll also need FFmpeg and a browser** for command-line exports. If you’ve never used a terminal, ask an AI agent to set them up.",
   comparison: "Features",
   tradeoff:
     "HyperFrames animates web graphics, including 3D scenes.\n\n**It has no green-screen keyer, no After Effects expressions and no way to open an .aep.** It can follow a hand or find a face, but not track anything you pick, so do your compositing elsewhere.",
@@ -104,12 +104,12 @@ export const hyperframes: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes, if you build the chart as a template that takes its numbers from data. Put in next year’s figures and the numbers, bars and year change.",
+            "**Yes, if you build the chart as a template that takes its numbers from data.** Put in next year’s figures and the numbers, bars and year change.",
           ],
         },
         {
           text: [
-            "**The layout stays put**, so you don’t have to build the chart again. An ordinary video won’t update this way.",
+            "The layout stays put, so you don’t have to build the chart again. An ordinary video won’t update this way.",
           ],
         },
         {
@@ -132,7 +132,7 @@ export const hyperframes: AppGuide = {
         },
         {
           text: [
-            "That suits a weekly sales report, or an intro you make for each person on a list. If you only need the video once, building a template is extra work.",
+            "**That suits a weekly sales report**, or an intro you make for each person on a list. If you only need the video once, building a template is extra work.",
           ],
         },
       ],
@@ -150,10 +150,14 @@ export const hyperframes: AppGuide = {
       id: "without-code",
       heading: "Can you change a title without touching the code?",
       blocks: [
-        { text: ["Yes, for simple changes to words and type."] },
         {
           text: [
-            "**Click the title in the preview, and its settings open on the right.** You’ll find the words there, along with the font, size, weight and spacing.",
+            "**Yes, for simple changes to words and type.** Click the title in the preview, and its settings open on the right.",
+          ],
+        },
+        {
+          text: [
+            "You’ll find the words there, along with the font, size, weight and spacing.",
           ],
         },
         {
@@ -196,11 +200,11 @@ export const hyperframes: AppGuide = {
   ],
   verdict: {
     intro:
-      "HyperFrames builds videos from web pages instead of layers and keyframes. Next week’s chart could be a quick change of numbers, but **how much hands-on editing would you give up to get there?**",
+      "With HyperFrames, next week’s chart video can be this week’s with new numbers typed in. It builds each video from a web page instead of layers, so **how much hands-on editing would you give up to get there?**",
     good: [
-      "**Reuse a chart each week.** HyperFrames’ guide describes how to pass new values into a template. You can change the figures and keep the animation.",
+      "**Reuse a chart each week.** You pass new values into a template, so the figures change and the animation stays.",
       "**An agent can get you a long way in one go.** One person let theirs look around their app and asked for a demo video. It still needed a lot of polishing, but the first try did enough to make the video feel possible.",
-      "**You can stay on your own computer.** HeyGen says its open-source command line tool and the browser editor it opens are free to use without signing in. You’ll need an account for HyperFrames Studio, on HeyGen’s website or in the app, and for HeyGen’s voices and avatars.",
+      "**You can stay on your own computer.** The open-source command line tool and the browser editor it opens are free to use without signing in. You’ll need an account for HyperFrames Studio, on HeyGen’s website or in the app, and for HeyGen’s voices and avatars.",
     ],
     bad: [
       "**You may still want a full editor.** There is no green-screen tool for compositing work.",
@@ -213,7 +217,7 @@ export const hyperframes: AppGuide = {
       "HyperFrames can’t open an .aep. Render the shots you need in After Effects first, or rebuild the animation as a web page.",
     tracking:
       "HyperFrames can follow a hand and find a face. We found no general motion tracker.",
-    titles: "HyperFrames animates text on a web page with a script.",
+    titles: "HyperFrames animates text on a web page with code.",
     easing:
       "Use easing presets or the speed curve in the editor, or set the timing in code.",
     cameras: "HyperFrames uses Three.js for camera moves.",
@@ -244,13 +248,13 @@ export const hyperframes: AppGuide = {
     ],
     [
       "Can HyperFrames export a transparent title?",
-      "**HyperFrames’ rendering guide lists MOV and WebM for transparent video.** Leave the background empty, and choose MOV if it’s going into Premiere Pro, Final Cut Pro or DaVinci Resolve.\n\nAn MP4 fills the background in.",
+      "**Yes, as MOV or WebM.** Leave the background empty, and choose MOV if it’s going into Premiere Pro, Final Cut Pro or DaVinci Resolve.\n\nAn MP4 fills the background in. We’ve only exported MP4s ourselves.",
       "HyperFrames export formats",
       "https://hyperframes.heygen.com/guides/rendering",
     ],
     [
       "What do I need before the first export?",
-      "**HyperFrames lists FFmpeg and a browser as requirements.** Try a short clip before you commit to a longer project.",
+      "**FFmpeg and a browser.** Try a short clip before you commit to a longer project.",
       "HyperFrames requirements",
       "https://github.com/heygen-com/hyperframes",
     ],
