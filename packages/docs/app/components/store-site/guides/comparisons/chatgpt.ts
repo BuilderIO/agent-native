@@ -5,6 +5,70 @@ import type { GuideData } from "./types";
 export const chatgpt: GuideData = {
   slug: "chatgpt",
   trial: chatTrial,
+  additionalTrials: [
+    {
+      graded: true,
+      apart: true,
+      fullGroup: true,
+      platform: "mac",
+      scope: "Three rounds per job · Mac · December 27, 2026",
+      summary:
+        "We timed opening the message box, pasting a long report and replacing the draft on the signed-out ChatGPT website and in Open WebUI running on the same Mac. We didn’t time AI answers. Opening times varied by about a third between rounds.",
+      method:
+        "We started a fresh Chrome 161 process on an M4 Mac running macOS 26.6.2 and waited until we could type. ChatGPT loaded over the internet. Open WebUI 0.14.3 had sign-in disabled and its local server was already running. We pasted a 10,000-row report, then selected the whole draft and replaced it with a revised report. We waited for the last line and checked the full text each time. Both editors held the 1 MB draft. We never sent it or tested message limits. We alternated which app went first and took the middle of three times.",
+      gradeNotes: {
+        ChatGPT:
+          "This grade covers editing a draft against Open WebUI. The saved-chat test with Jan used a different Mac and different tasks.",
+        "Open WebUI":
+          "Open WebUI’s grade in the main table comes from the saved-chat test with Jan.",
+      },
+      images: [],
+      source:
+        "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/chatgpt-chat/composer.md",
+      runs: [
+        {
+          app: "ChatGPT",
+          tasks: [
+            {
+              task: "Open the message box and type",
+              ms: [876.181, 653.348, 710.76],
+              rounds: [1, 2, 3],
+            },
+            {
+              task: "Paste a 10,000-row report",
+              ms: [3395.778, 3392.46, 3393.605],
+              rounds: [1, 2, 3],
+            },
+            {
+              task: "Replace the entire draft",
+              ms: [1642.747, 1641.579, 1640.578],
+              rounds: [1, 2, 3],
+            },
+          ],
+        },
+        {
+          app: "Open WebUI",
+          tasks: [
+            {
+              task: "Open the message box and type",
+              ms: [1466.456, 1449.602, 984.364],
+              rounds: [1, 2, 3],
+            },
+            {
+              task: "Paste a 10,000-row report",
+              ms: [630.004, 630.045, 630.372],
+              rounds: [1, 2, 3],
+            },
+            {
+              task: "Replace the entire draft",
+              ms: [454.866, 467.251, 459.144],
+              rounds: [1, 2, 3],
+            },
+          ],
+        },
+      ],
+    },
+  ],
   grid: {
     apps: ["ChatGPT", "Open WebUI", "Jan", "Gemini"],
     rows: [

@@ -269,3 +269,22 @@ it("shows each separate spreadsheet pair with its own scores", () => {
     view.unmount();
   }
 });
+
+it("keeps composer scores separate from opening saved chats", () => {
+  const data = storeFieldwork("en-US", "chatgpt");
+  const composer = data?.additionalTrials?.find((t) =>
+    t.runs.some((run) => run.app === "ChatGPT"),
+  );
+  assert(data?.trial && composer);
+  const pair = speedScores(["ChatGPT", "Open WebUI"], composer);
+  expect(pair[0]?.score).toBeCloseTo(41.8456, 3);
+  expect(pair[1]?.score).toBeCloseTo(82.3913, 3);
+  const table = speedScores(
+    ["ChatGPT", "Open WebUI", "Jan"],
+    data.trial,
+    data.additionalTrials,
+  );
+  expect(table[0]?.score).toBeCloseTo(41.8456, 3);
+  expect(table[1]?.score).toBeCloseTo(85.5, 1);
+  expect(table[2]?.score).toBeCloseTo(23.6, 1);
+});
