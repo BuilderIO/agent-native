@@ -58,7 +58,8 @@ it.each([
     const next = slides?.[1] ?? reviewFor(id)?.window;
     assert(first && next);
     const { html } = await comparisonPage(slug);
-    const opening = html.split("<table")[0];
+    const opening = html.split("<table").at(0);
+    assert(opening);
     expect(opening).toContain(`href="${next.src}" aria-hidden="false"`);
     if ("caption" in next && next.caption)
       assert(opening.includes(next.caption), next.caption);

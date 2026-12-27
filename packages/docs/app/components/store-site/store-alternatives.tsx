@@ -688,10 +688,9 @@ function heroWindows({
     )) {
       const review = reviewFor(app.id);
       const appLoop = loop(app);
-      // Keep both sides of a matched example together only for its original app.
       const pair =
         review?.original === slug && !pairedOriginal && !appLoop
-          ? review?.pairs?.windows
+          ? review.pairs?.windows
           : undefined;
       if (pair) pairedOriginal = pair[1];
       const opening = pair?.[0] ?? (review && openingWindow(review));
