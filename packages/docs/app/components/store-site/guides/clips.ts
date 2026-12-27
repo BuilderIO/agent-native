@@ -642,6 +642,15 @@ export const opencodeMention: StudyClip = {
   alt: "OpenCode desktop app with a made-up ferry project open. Typing @src in the message box opens a picker listing the src folder and two made-up TypeScript files.",
 };
 
+export const thunderbirdOrders: StudyClip = {
+  src: "/store-preview/guides/thunderbird/thunderbird-orders-clip.mp4?v=5bd87fda67",
+  poster:
+    "/store-preview/guides/thunderbird/thunderbird-orders-clip.webp?v=475f28645f",
+  width: 1280,
+  height: 800,
+  alt: "Thunderbird with an invented Orders folder. Order is already in the Quick Filter and 24 messages are selected. Tag 1 Important turns the selected rows red, then Remove All Tags clears every tag on the selection and restores the blue rows.",
+};
+
 export const shotcutTracking: StudyClip = {
   src: "/store-preview/guides/shotcut/shotcut-tracking-clip.mp4?v=fac3e84cf4",
   poster:
