@@ -2,12 +2,9 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 let lastExecArgs: string[] = [];
 let ffmpegExitCode = 0;
-let execExitCodes: number[] = [];
 let ffmpegProgressValues = [0.42];
 let outputTime: number | undefined;
 let readFileCount = 0;
-let deletedFiles: string[] = [];
-let deleteFileFailure: Error | null = null;
 let hangExec = false;
 let execStarted = false;
 let terminated = false;
@@ -40,23 +37,24 @@ class FakeFfmpeg {
         time: outputTime,
       });
     }
-    return execExitCodes.length > 0
-      ? (execExitCodes.shift() as number)
-      : ffmpegExitCode;
+    return ffmpegExitCode;
   }
 
   terminate(): void {
     terminated = true;
   }
 
-  async readFile(): Promise<Uint8Array> {
-    readFileCount += 1;
-    return new Uint8Array([1, 2, 3]);
+  async ffprobe(): Promise<number> {
+    return -1;
   }
 
-  async deleteFile(name: string): Promise<void> {
-    deletedFiles.push(name);
-    if (deleteFileFailure) throw deleteFileFailure;
+  async readFile(name: string): Promise<Uint8Array | string> {
+    if (name.endsWith(".json"))
+      return JSON.stringify({
+        streams: [{ codec_type: "video" }, { codec_type: "audio" }],
+      });
+    readFileCount += 1;
+    return new Uint8Array([1, 2, 3]);
   }
 }
 
@@ -79,12 +77,9 @@ const originalWindow = (globalThis as { window?: unknown }).window;
 afterEach(() => {
   lastExecArgs = [];
   ffmpegExitCode = 0;
-  execExitCodes = [];
   ffmpegProgressValues = [0.42];
   outputTime = undefined;
   readFileCount = 0;
-  deletedFiles = [];
-  deleteFileFailure = null;
   hangExec = false;
   execStarted = false;
   terminated = false;
@@ -382,35 +377,7 @@ describe("exportMp4 progress", () => {
     expect(updates.find((progress) => progress.message)?.progress).toBe(0);
   });
 
-  it("exports a trimmed recording with no sound track as video only", async () => {
-    Object.defineProperty(globalThis, "window", {
-      configurable: true,
-      value: {},
-    });
-    // Audio probe finds no stream, video probe reads the file, encode passes.
-    execExitCodes = [1, 0, 0];
-
-    await exportMp4(
-      {
-        id: "rec-1",
-        videoUrl: "/api/video/rec-1",
-        durationMs: 4_000,
-        videoFormat: "webm",
-      },
-      JSON.stringify({
-        trims: [{ startMs: 0, endMs: 1_000, excluded: true }],
-      }),
-    );
-
-    const filter = lastExecArgs[lastExecArgs.indexOf("-filter_complex") + 1];
-    expect(filter).toContain("[0:v]trim=start=1:end=4");
-    expect(filter).not.toContain("[0:a]");
-    expect(filter).toContain("concat=n=1:v=1:a=0[outv]");
-    expect(lastExecArgs).not.toContain("[outa]");
-    expect(lastExecArgs).not.toContain("-c:a");
-  });
-
-  it("rejects a failed ffmpeg command and removes its temporary files", async () => {
+  it("discards the worker and its files after a failed command", async () => {
     Object.defineProperty(globalThis, "window", {
       configurable: true,
       value: {},
@@ -430,15 +397,14 @@ describe("exportMp4 progress", () => {
     ).rejects.toThrow("ffmpeg MP4 export failed with exit code 1");
 
     expect(readFileCount).toBe(0);
-    expect(deletedFiles).toEqual(["input.webm", "output.mp4"]);
+    expect(terminated).toBe(true);
   });
 
-  it("surfaces temporary-file cleanup failures after a successful export", async () => {
+  it("discards the worker and its files after a successful export", async () => {
     Object.defineProperty(globalThis, "window", {
       configurable: true,
       value: {},
     });
-    deleteFileFailure = new Error("worker stopped before cleanup");
 
     await expect(
       exportMp4(
@@ -450,9 +416,9 @@ describe("exportMp4 progress", () => {
         },
         null,
       ),
-    ).rejects.toThrow("Failed to clean up ffmpeg export files");
+    ).resolves.toMatchObject({ durationMs: 1000 });
 
     expect(readFileCount).toBe(1);
-    expect(deletedFiles).toEqual(["input.webm", "output.mp4"]);
+    expect(terminated).toBe(true);
   });
 });

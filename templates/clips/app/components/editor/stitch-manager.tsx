@@ -51,7 +51,6 @@ interface RecordingLite {
   videoUrl?: string | null;
   width: number;
   height: number;
-  hasAudio?: boolean;
   hasCamera?: boolean;
   visibility?: string;
   hasPassword?: boolean;
@@ -201,13 +200,12 @@ export function StitchManager({
         };
       });
 
-      const { blob, width, height, durationMs } = await exportConcat(
+      const { blob, width, height, durationMs, hasAudio } = await exportConcat(
         sources.map((r) => ({
           url: r.videoUrl,
           format: r.videoFormat ?? "webm",
           width: r.width,
           height: r.height,
-          hasAudio: r.hasAudio !== false,
           durationMs: r.durationMs,
           cuts: r.cuts,
         })),
@@ -219,7 +217,6 @@ export function StitchManager({
 
       setPhase("uploading");
       setProgress(0);
-      const hasAudio = sources.every((r) => r.hasAudio !== false);
       const hasCamera = sources.some((r) => r.hasCamera === true);
       const created = await callAction<
         UploadTarget & { result?: UploadTarget },

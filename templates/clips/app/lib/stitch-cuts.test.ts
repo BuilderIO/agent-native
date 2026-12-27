@@ -1,20 +1,26 @@
-import { spawn } from "node:child_process";
 import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 import { afterEach, assert, expect, it, vi } from "vitest";
 
-import { resolveFfmpegCommand, runFfmpeg } from "../../server/lib/video-remux";
+import { probeHasAudioStream, runFfmpeg } from "../../server/lib/video-remux";
 import { exportMp4, exportConcat, resetFfmpegInstance } from "./ffmpeg-export";
 
 const execute = vi.hoisted(() => vi.fn(async (_args: string[]) => 0));
+const silent = new Set<string>();
 vi.mock("@ffmpeg/ffmpeg", () => ({
   FFmpeg: class {
     load = vi.fn();
     writeFile = vi.fn();
-    readFile = () => new Uint8Array([1]);
-    deleteFile = vi.fn();
+    ffprobe = vi.fn();
+    terminate = vi.fn();
+    readFile(name: string) {
+      if (!name.endsWith(".json")) return new Uint8Array([1]);
+      const streams = [{ codec_type: "video" }];
+      if (!silent.has(name.slice(0, -5))) streams.push({ codec_type: "audio" });
+      return JSON.stringify({ streams });
+    }
     on = vi.fn();
     off = vi.fn();
     exec = execute;
@@ -25,6 +31,7 @@ vi.mock("@ffmpeg/util", () => ({
   toBlobURL: (url: string) => url,
 }));
 afterEach(() => {
+  silent.clear();
   resetFfmpegInstance();
   vi.unstubAllGlobals();
 });
@@ -41,9 +48,7 @@ it("joins two trimmed recordings using each source's own video and audio clock",
     },
   ]);
   expect(result.durationMs).toBe(177000);
-  const call = execute.mock.calls.find(([args]) =>
-    args.includes("-filter_complex"),
-  );
+  const call = execute.mock.calls[0];
   assert.isDefined(call, "Expected FFmpeg to run");
   const [args] = call;
   const graph = args[args.indexOf("-filter_complex") + 1];
@@ -165,204 +170,111 @@ it.each([
   }
 });
 
-function runRealFfmpeg(args: string[]): Promise<number> {
-  return new Promise((resolve) => {
-    const child = spawn(resolveFfmpegCommand(), args, {
-      stdio: ["ignore", "ignore", "ignore"],
-    });
-    child.on("error", () => resolve(1));
-    child.on("close", (code) => resolve(code ?? 1));
-  });
+async function renderAfterCuts(mode: "trim" | "silent join" | "mixed join") {
+  vi.stubGlobal("window", {});
+  const dir = await mkdtemp(join(tmpdir(), "clips-tracks-"));
+  try {
+    const video = join(dir, "silent.mp4");
+    const tone = join(dir, "tone.mp4");
+    const output = join(dir, "out.mp4");
+    await runFfmpeg(["-f", "lavfi", "-i", "color=s=16x16:r=10:d=4", video]);
+    const cuts = [{ startMs: 1000, endMs: 3000, excluded: true }];
+    const src = {
+      url: "/silent.mp4",
+      format: "mp4" as const,
+      width: 16,
+      height: 16,
+      durationMs: 4000,
+      cuts,
+    };
+    const mixed = mode === "mixed join";
+    if (mixed)
+      await runFfmpeg([
+        "-i",
+        video,
+        "-f",
+        "lavfi",
+        "-i",
+        "sine=frequency=440:duration=4",
+        "-c:v",
+        "copy",
+        tone,
+      ]);
+    silent.add("input.mp4");
+    silent.add("src0.mp4");
+    if (!mixed) silent.add("src1.mp4");
+    let hasAudio: boolean | undefined;
+    if (mode === "trim") {
+      await exportMp4(
+        {
+          id: "one",
+          videoUrl: src.url,
+          videoFormat: src.format,
+          durationMs: 4000,
+        },
+        JSON.stringify({ trims: cuts }),
+      );
+    } else {
+      const result = await exportConcat([
+        src,
+        { ...src, url: mixed ? "/tone.mp4" : src.url },
+      ]);
+      hasAudio = result.hasAudio;
+    }
+    const call = execute.mock.calls[execute.mock.calls.length - 1];
+    assert.isDefined(call);
+    const files: Record<string, string> = {
+      "input.mp4": video,
+      "src0.mp4": video,
+      "src1.mp4": mixed ? tone : video,
+      "output.mp4": output,
+      "stitched.mp4": output,
+    };
+    await runFfmpeg(call[0].map((arg) => files[arg] ?? arg));
+    const audio = await probeHasAudioStream(await readFile(output), "mp4");
+    if (!mixed) return { hasAudio, audio };
+    const raw = join(dir, "samples.raw");
+    await runFfmpeg([
+      "-i",
+      output,
+      "-ac",
+      "1",
+      "-ar",
+      "8000",
+      "-f",
+      "s16le",
+      raw,
+    ]);
+    const bytes = await readFile(raw);
+    const samples = new Int16Array(
+      bytes.buffer,
+      bytes.byteOffset,
+      bytes.length / 2,
+    );
+    return { hasAudio, audio, samples };
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
 }
 
-/** Runs captured ffmpeg args for real, swapping wasm file names for paths. */
-function realExec(replacements: Record<string, string>) {
-  return async (args: string[]): Promise<number> => {
-    const mapped = args.map((arg) => replacements[arg] ?? arg);
-    if (!mapped.includes("-y")) mapped.unshift("-y");
-    return runRealFfmpeg(mapped);
-  };
-}
-
-async function streamReadable(
-  file: string,
-  selector: string,
-  scratch: string,
-): Promise<boolean> {
-  const exit = await runRealFfmpeg([
-    "-y",
-    "-i",
-    file,
-    "-map",
-    selector,
-    "-t",
-    "0.01",
-    "-f",
-    "null",
-    scratch,
-  ]);
-  return exit === 0;
-}
-
-function encodedGraph(): { args: string[]; graph: string } {
-  const call = [...execute.mock.calls]
-    .reverse()
-    .find(([args]) => args.includes("-filter_complex"));
-  assert.isDefined(call, "Expected the encode to run");
-  const [args] = call;
-  return { args, graph: args[args.indexOf("-filter_complex") + 1] as string };
-}
-
-const CUTS = JSON.stringify({
-  trims: [{ startMs: 1000, endMs: 3000, excluded: true }],
+it("exports trimmed video without a sound track", async () => {
+  expect((await renderAfterCuts("trim")).audio).toBe(false);
 });
 
-it("exports a trimmed video with no sound track as video only", async () => {
-  vi.stubGlobal("window", {});
-  const dir = await mkdtemp(join(tmpdir(), "clips-export-silent-"));
-  try {
-    const input = join(dir, "source.mkv");
-    await runFfmpeg([
-      "-f",
-      "lavfi",
-      "-i",
-      "color=gray:s=16x16:r=10:d=4",
-      "-c:v",
-      "ffv1",
-      input,
-    ]);
-    const output = join(dir, "encoded.mp4");
-    execute.mockImplementation(
-      realExec({
-        "input.mp4": input,
-        "output.mp4": output,
-        "probe.null": join(dir, "probe.null"),
-      }),
-    );
-    await exportMp4(
-      {
-        id: "demo",
-        videoUrl: "/src.webm",
-        durationMs: 4000,
-        videoFormat: "mp4",
-      },
-      CUTS,
-    );
-    const { args, graph } = encodedGraph();
-    expect(graph).not.toContain("[0:a]");
-    expect(graph).toContain("concat=n=2:v=1:a=0");
-    expect(args).not.toContain("[outa]");
-    expect(
-      await streamReadable(output, "0:v:0", join(dir, "check-v.out")),
-    ).toBe(true);
-    expect(
-      await streamReadable(output, "0:a:0", join(dir, "check-a.out")),
-    ).toBe(false);
-  } finally {
-    execute.mockImplementation(async () => 0);
-    await rm(dir, { recursive: true, force: true });
-  }
-}, 60_000);
+it("reports a video-only join as silent", async () => {
+  expect(await renderAfterCuts("silent join")).toMatchObject({
+    hasAudio: false,
+    audio: false,
+  });
+});
 
-it("keeps the sound track when exporting a trimmed video that has one", async () => {
-  vi.stubGlobal("window", {});
-  const dir = await mkdtemp(join(tmpdir(), "clips-export-sound-"));
-  try {
-    const input = join(dir, "source.mkv");
-    await runFfmpeg([
-      "-f",
-      "lavfi",
-      "-i",
-      "color=gray:s=16x16:r=10:d=4",
-      "-f",
-      "lavfi",
-      "-i",
-      "aevalsrc=0.5*sin(2*PI*440*t):s=8000:d=4",
-      "-c:v",
-      "ffv1",
-      "-c:a",
-      "pcm_s16le",
-      input,
-    ]);
-    const output = join(dir, "encoded.mp4");
-    execute.mockImplementation(
-      realExec({
-        "input.mp4": input,
-        "output.mp4": output,
-        "probe.null": join(dir, "probe.null"),
-      }),
-    );
-    await exportMp4(
-      {
-        id: "demo",
-        videoUrl: "/src.webm",
-        durationMs: 4000,
-        videoFormat: "mp4",
-      },
-      CUTS,
-    );
-    const { args, graph } = encodedGraph();
-    expect(graph).toContain("[0:a]");
-    expect(graph).toContain("concat=n=2:v=1:a=1");
-    expect(args).toContain("[outa]");
-    expect(
-      await streamReadable(output, "0:v:0", join(dir, "check-v.out")),
-    ).toBe(true);
-    expect(
-      await streamReadable(output, "0:a:0", join(dir, "check-a.out")),
-    ).toBe(true);
-  } finally {
-    execute.mockImplementation(async () => 0);
-    await rm(dir, { recursive: true, force: true });
-  }
-}, 60_000);
-
-it("joins silent sources without asking the graph for audio", async () => {
-  vi.stubGlobal("window", {});
-  const dir = await mkdtemp(join(tmpdir(), "clips-join-silent-"));
-  try {
-    const input = join(dir, "source.mkv");
-    await runFfmpeg([
-      "-f",
-      "lavfi",
-      "-i",
-      "color=gray:s=16x16:r=10:d=4",
-      "-c:v",
-      "ffv1",
-      input,
-    ]);
-    const output = join(dir, "stitched.mp4");
-    execute.mockImplementation(
-      realExec({
-        "src0.webm": input,
-        "src1.webm": input,
-        "stitched.mp4": output,
-        "probe.null": join(dir, "probe.null"),
-      }),
-    );
-    await exportConcat([
-      {
-        url: "/one.webm",
-        width: 16,
-        height: 16,
-        durationMs: 4000,
-        cuts: [{ startMs: 1000, endMs: 3000 }],
-      },
-      { url: "/two.webm", width: 16, height: 16, durationMs: 4000 },
-    ]);
-    const { args, graph } = encodedGraph();
-    expect(graph).not.toContain("[0:a]");
-    expect(graph).not.toContain("[1:a]");
-    expect(graph).toContain("concat=n=3:v=1:a=0");
-    expect(args).not.toContain("[outa]");
-    expect(
-      await streamReadable(output, "0:v:0", join(dir, "check-v.out")),
-    ).toBe(true);
-    expect(
-      await streamReadable(output, "0:a:0", join(dir, "check-a.out")),
-    ).toBe(false);
-  } finally {
-    execute.mockImplementation(async () => 0);
-    await rm(dir, { recursive: true, force: true });
-  }
-}, 60_000);
+it("keeps the tone aligned after both sides of a mixed join are cut", async () => {
+  const { hasAudio, audio, samples } = await renderAfterCuts("mixed join");
+  expect(hasAudio).toBe(true);
+  expect(audio).toBe(true);
+  assert.isDefined(samples);
+  expect(
+    samples.findIndex((sample) => Math.abs(sample) > 500) / 8000,
+  ).toBeCloseTo(2, 1);
+  expect(samples.length / 8000).toBeCloseTo(4, 1);
+});
