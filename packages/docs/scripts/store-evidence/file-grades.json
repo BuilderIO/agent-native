@@ -634,8 +634,8 @@
       "SolidCraft": 0
     },
     "notes": {
-      "FreeCAD": "FreeCAD 26.3.0 opened 0 of 10 parts in the rerun. We didn’t use the add-on importer that requires the paid CAD Exchanger app.",
-      "SolidCraft": "SolidCraft 0.73.0 opened 0 of 10 parts in the rerun. We didn’t use the Dutchman workshop plugin, which partly converted one part in a separate Mac test."
+      "FreeCAD": "Tested with built-in importers only, without the add-on that requires the paid CAD Exchanger app.",
+      "SolidCraft": "Tested with built-in importers only, without the Dutchman workshop plugin."
     }
   },
   "dropbox": {
