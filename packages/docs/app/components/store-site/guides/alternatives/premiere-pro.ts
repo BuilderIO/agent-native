@@ -13,7 +13,7 @@ export const premiereProAlternatives: AlternativesGuide = {
     "**Kdenlive suits a new interview or documentary you’ll finish yourself**, FilmCraft feels most like Premiere if you make short videos, and Shotcut handles a straightforward cut from mixed footage.",
   original: {
     intro:
-      "Premiere Pro is Adobe’s subscription video editor for Mac and Windows.",
+      "Premiere Pro is Adobe’s subscription video editor for Mac and Windows. **It links straight to After Effects**, and we found nothing like that in the free editors here.",
     slides: [
       {
         src: "/store-preview/guides/premiere-pro/main-premiere-pro.webp",
@@ -133,7 +133,7 @@ export const premiereProAlternatives: AlternativesGuide = {
   apps: {
     kdenlive: {
       intro:
-        "Kdenlive is **a free editor for big projects you start fresh**, such as an interview or a documentary. Its manual covers multi-camera editing and lighter copies of large clips, but it wouldn’t open our Premiere projects.",
+        "Kdenlive is **a free editor for big projects you start fresh**, such as an interview or a documentary. You can edit with lighter copies of large clips, but it wouldn’t open our Premiere projects.",
       slides: [
         {
           src: "/store-preview/guides/premiere-pro/main-kdenlive.webp",
@@ -166,9 +166,9 @@ export const premiereProAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Kdenlive is built for long projects you’ll finish yourself, with nested sequences and scopes that Premiere editors will recognize.",
+          "Kdenlive is built for **long projects you’ll finish yourself**, with nested sequences and scopes that Premiere editors will recognize.",
         good: [
-          "**Its manual covers multi-camera editing and proxies.** It describes switching cameras during playback and editing with lighter copies of large clips. We haven’t tried either.",
+          "**Two-camera interviews have their own tool.** You can switch angles during playback, and work with lighter copies of large clips. We haven’t tried either.",
           "**Recurring pieces live in one place.** You can place one sequence inside another, so an intro you reuse is edited once.",
           "**Grading is well supported.** Color wheels sit beside the scopes, so you can see where bright areas risk losing detail.",
         ],
@@ -239,8 +239,9 @@ export const premiereProAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "FilmCraft feels the most like Premiere of the three, though its makers still call it an alpha.",
+          "FilmCraft **feels the most like Premiere of the three**, though its makers still call it an alpha.",
         good: [
+          "**Drag along the timeline and the picture follows.** In the Mac app, jumping to another moment took under a tenth of a second. We haven’t timed the web edition Get installs.",
           "**Trim from the keyboard.** Q and W do ripple trims, and a monitor shows both sides of the cut.",
           "**Music can sit under a voice.** The mixer records fader moves during playback, so you can adjust them later. We haven’t recorded a mix.",
           "**You can burn captions into the picture.** FilmCraft’s MP4 and MOV exports kept both the words and the sound.",
@@ -314,9 +315,9 @@ export const premiereProAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Shotcut is for new projects rather than old ones, since it couldn’t bring in our Premiere projects or an editable timeline.",
+          "Shotcut is **for new projects rather than old ones**, since it couldn’t bring in our Premiere projects or an editable timeline.",
         good: [
-          "**It takes mixed footage with no import step.** Shotcut supports a wide range of audio and video formats, and you can mix sizes and frame rates on one timeline.",
+          "**It takes mixed footage with no import step.** Shotcut takes a wide range of audio and video formats, and you can mix sizes and frame rates on one timeline.",
           "**Captions need no extra software.** You download a speech model inside Shotcut, which is simpler than Kdenlive’s Python setup. We haven’t tried it.",
         ],
         bad: [
@@ -396,7 +397,7 @@ export const premiereProAlternatives: AlternativesGuide = {
       caption:
         "The 12 timelines are our own, so these results don’t count toward the Compatibility grades for FilmCraft or Kdenlive.",
     },
-    body: "**None of the free editors here can take over a Premiere edit in progress.** Kdenlive and FilmCraft get you part of the way with an exported timeline, and Shotcut starts from a finished movie.\n\nTitles are fragile in FilmCraft too. It lists Final Cut Pro 7 XML, AAF and OpenTimelineIO.\n\nThe title disappeared when FilmCraft saved one of its own edits as XML or AAF and reopened it. AAF also lost the speed change, zoom and color adjustments.",
+    body: "**None of the free editors here can take over a Premiere edit in progress.** Kdenlive and FilmCraft get you part of the way with an exported timeline, and Shotcut starts from a finished movie.\n\nTitles are fragile in FilmCraft too. One disappeared when FilmCraft saved its own edit as XML or AAF and reopened it, and AAF also lost the speed change, zoom and color adjustments.",
     evidence: {
       label: "The formats FilmCraft can open",
       href: "https://github.com/storytold/filmcraft/blob/v0.21.1/README.md?plain=1#L216",

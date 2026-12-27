@@ -37,7 +37,7 @@ export const shotcut: AppGuide = {
     good: [
       "**You can open a clip and start cutting.** There’s no import step, and you can mix sizes and frame rates on one timeline.",
       "**Captions are included.** Shotcut can listen to your video and write them on your own computer, once you’ve downloaded a speech file. We haven’t tried that part.",
-      "**It helps you balance the sound.** One tool lowers the music when the tracks above it get loud, and another suggests a level for each track. We haven’t tried either one.",
+      "**It can turn the music down under a voice.** Another tool suggests a level for each track. We haven’t tried either one.",
     ],
     bad: [
       "**Your Premiere Pro projects won’t open.** We found no way to import an editable timeline from Premiere either. Finish the work you’ve started in Premiere before you move.",
@@ -52,7 +52,7 @@ export const shotcut: AppGuide = {
   snag: "**There are no slip and slide tools yet**, so changing which part of a shot plays without moving it takes extra steps. You can still drag a cut between two clips, and close the gap as you trim.",
   comparison: "Features",
   tradeoff:
-    "**On paper, Shotcut covers most of a simple edit:** captions, color wheels, steadying shaky shots, animated zooms and loudness meters.\n\n**Its gaps show up on bigger jobs.** It has no multicam editing and can’t cut a person out without a green screen.\n\nEach track has a volume slider, but we found no way to record the moves you make on it. For color, there are wheels and scopes, but no curves yet.",
+    "**On paper, Shotcut covers most of a simple edit:** captions, color wheels, steadying shaky shots, animated zooms and loudness meters.\n\n**Its gaps show up on bigger jobs.** It has no multicam editing, can’t cut a person out without a green screen and has no color curves yet.",
   notes: {
     prproj:
       "None of the three Premiere Pro projects we tried on Linux opened in Shotcut, which has no way to import them.",
@@ -108,7 +108,7 @@ export const shotcut: AppGuide = {
     },
   },
   takeaway:
-    "**Choose Shotcut if you make your own videos from start to finish.** It’s a good fit for tutorials, talking heads, school projects and family films.\n\nMake one short video in it, watch the whole export, and only then cancel anything.\n\n**Stay with Premiere Pro if other people send you projects**, if you film with several cameras, or if your titles and graphics come from After Effects. Shotcut can’t open Premiere projects.\n\n**Stay with Final Cut Pro if you rely on its magnetic timeline**, its multicam or its footage search. If you want a free editor with multicam, look at Kdenlive, though we haven’t tried switching cameras in it.",
+    "**Choose Shotcut if you make your own videos from start to finish.** It’s a good fit for tutorials, talking heads, school projects and family films.\n\nMake one short video in it, watch the whole export, and only then cancel anything.\n\n**Stay with Premiere Pro if other people send you projects**, if you film with several cameras, or if your titles and graphics come from After Effects.\n\n**Stay with Final Cut Pro if you rely on its magnetic timeline**, its multicam or its footage search.",
   feedback:
     "Most of Shotcut’s user feedback comes from Linux app store reviews and Hacker News.",
   method: [
@@ -180,7 +180,7 @@ export const shotcut: AppGuide = {
         },
         {
           text: [
-            "If you’re not sure about the levels, the Audio Mixing Assistant asks what each track is for and lists the changes it suggests. We haven’t tried either one.",
+            "If you’re not sure about the levels, the Audio Mixing Assistant asks what each track is for and lists the changes it suggests, so you can uncheck any you don’t like. We haven’t tried either tool.",
           ],
         },
         {
@@ -206,11 +206,6 @@ export const shotcut: AppGuide = {
         },
         {
           text: [
-            "**You stay in charge of the mix.** Shotcut lists its changes first, so you can uncheck any you don’t like.",
-          ],
-        },
-        {
-          text: [
             "**Premiere Pro still gives you more control.** You can record fader moves during playback there, and we found no way to do that in Shotcut.",
           ],
         },
@@ -229,12 +224,7 @@ export const shotcut: AppGuide = {
       blocks: [
         {
           text: [
-            "**Try a short project first.** We haven’t edited a full film by hand in Shotcut.",
-          ],
-        },
-        {
-          text: [
-            "One reviewer reported stuttering when playing a clip with text or an effect.",
+            "**Try a short project first.** We haven’t edited a full film by hand in Shotcut, and one reviewer reported stuttering when playing a clip with text or an effect.",
           ],
         },
         {
@@ -249,16 +239,8 @@ export const shotcut: AppGuide = {
         },
         {
           text: [
-            "**Close your project before quitting.** Shotcut crashed every time we quit with a project open.",
+            "**Close your project before quitting**, because Shotcut crashed every time we quit with one open. Our saved work was intact, but keep a separate copy of your project and its footage too.",
           ],
-        },
-        {
-          text: [
-            "Our saved work was intact, and it didn’t crash when we closed the project first.",
-          ],
-        },
-        {
-          text: ["Keep a separate copy of your project and its footage too."],
         },
       ],
     },
@@ -289,17 +271,12 @@ export const shotcut: AppGuide = {
         },
         {
           text: [
-            "**Shotcut won’t find the subject for you.** Check every shot yourself, or have the frame follow something you’ve tracked.",
+            "**Shotcut won’t find the subject for you.** Check every shot yourself, or have the frame follow something you’ve tracked. The frame stays one size for the whole video.",
           ],
         },
         {
           text: [
-            "The frame stays one size for the whole video. Reframe isn’t available in Linear 10-bit GPU/CPU mode.",
-          ],
-        },
-        {
-          text: [
-            "If you only need a vertical version, start with a vertical project instead.",
+            "Reframe isn’t available in Linear 10-bit GPU/CPU mode. If you only need a vertical version, start with a vertical project instead.",
           ],
         },
         {
@@ -357,7 +334,7 @@ export const shotcut: AppGuide = {
         },
         {
           text: [
-            "The same movement can guide a mask or a picture you’ve placed on top. We’ve tracked one clip but haven’t tried attaching text.",
+            "You only track once: the same movement can also guide a mask or a picture you’ve placed on top. We’ve tracked one clip but haven’t tried attaching text.",
           ],
         },
         {
@@ -370,11 +347,6 @@ export const shotcut: AppGuide = {
               width: 3200,
               height: 2000,
             },
-          ],
-        },
-        {
-          text: [
-            "**You only track once.** Several things can use the same movement, so a name and an arrow can follow the same person.",
           ],
         },
         {
