@@ -29,7 +29,7 @@ function findings(markdown: string) {
   let grades = false;
   for (const line of markdown.split("\n")) {
     const heading = /^(#+) (.*)/.exec(line);
-    if (heading) {
+    if (heading?.[1] && heading[2] !== undefined) {
       const level = heading[1].length;
       if (skipLevel && level > skipLevel) continue;
       skipLevel = skipped.test(heading[2]) ? level : 0;
