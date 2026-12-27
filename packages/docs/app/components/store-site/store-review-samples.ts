@@ -479,7 +479,7 @@ const advice: Partial<Record<string, string>> = {
   cadcraft:
     "We could still edit hatches in our DXF. The version here couldn’t open our DWG files.",
   texturecraft:
-    "On Mac, check brush strokes on the 3D model as you paint. Don’t count on importing SBSAR materials.",
+    "Paint directly on a 3D model, though pen pressure needs the separate desktop app. Don’t count on importing SBSAR materials.",
   audacity:
     "Reduce steady fan noise in a recording. Version 4 lacks macros for processing files in batches.",
   soundcraft:
@@ -489,13 +489,13 @@ const advice: Partial<Record<string, string>> = {
   univer:
     "Embed a spreadsheet in a web page. Excel import and export in a finished product cost extra.",
   deckcraft:
-    "Rearrange slides on a Mac. The version here can’t use fonts installed on your computer.",
+    "Rearrange slides in the slide sorter. The version here can’t use fonts installed on your computer.",
   openslide:
-    "Open Slide describes batch edits with a coding agent. We found no PowerPoint importer in version 2.6.0.",
+    "Write a new talk by hand, or use the separate terminal edition for batch edits with a coding agent. You can’t bring in an existing PowerPoint deck.",
   pdfcraft:
     "Browse long PDFs by thumbnail on Mac. Don’t rely on it to hide sensitive text.",
   notecraft:
-    "Convert OneNote notebooks on Mac. In our test, some highlights appeared two lines too high.",
+    "Convert OneNote notebooks with the separate Mac app. Some imported highlights can shift two lines too high.",
   drawdb:
     "Start a diagram from SQL or DBML. Editing together in real time costs extra.",
   mailcraft:

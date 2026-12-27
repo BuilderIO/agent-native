@@ -854,7 +854,6 @@ export function gradePanels({
 /** Every grade for one app in a row, or three to a row on a phone. */
 export function PreviewGrades(props: Parameters<typeof gradePanels>[0]) {
   const { shown } = gradeCoverage(props.products);
-  // Missing grades are explained in the full table. Keep the app row compact.
   const graded = gradePanels(props).filter(({ label, value }) =>
     value === null
       ? props.product.ungraded && label === "Overall"

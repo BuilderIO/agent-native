@@ -6,10 +6,10 @@ export const dropboxAlternatives: AlternativesGuide = {
   slug: "dropbox",
   lead: "**Can a free app replace Dropbox without losing your share links and your online copy?** With Syncthing, your computers pass files directly between them, and both need to be online together.",
   overview:
-    "**Where will your photos be when your laptop is off?** Dropbox keeps an online copy after you upload them. Nextcloud keeps one on your server, at home or with a hosting company. Syncthing’s documentation says your devices exchange files with each other, so another device needs a copy before you shut down.",
+    "**Where will your photos be when your laptop is off?** Dropbox keeps an online copy after you upload them. Nextcloud keeps one on your server, at home or with a hosting company. Syncthing passes changes directly between your devices, so another device needs a copy before you shut down.",
   original: {
     intro:
-      "Dropbox keeps a copy online so you can reach your files even when your computers are off.",
+      "**Dropbox keeps a copy online** so you can reach your files even when your computers are off.",
     good: "**A client can open a link without an account.** Dropbox also lets you keep large files online until you need them, leaving space on your drive.",
     bad: "**Space on the free plan is limited.** Dropbox Basic includes 2 GB. A larger photo library may need a paid plan.",
     slides: [
@@ -117,7 +117,7 @@ export const dropboxAlternatives: AlternativesGuide = {
   apps: {
     nextcloud: {
       intro:
-        "Nextcloud is free, open-source software for your own online storage, with apps for your computer and phone. You run the server yourself or pay a company to run it.",
+        "**Nextcloud is free, open-source software for your own online storage**, with apps for your computer and phone. You run the server yourself or pay a company to run it.",
       slides: [
         {
           src: "/store-preview/guides/dropbox/files-nextcloud.webp",
@@ -143,7 +143,7 @@ export const dropboxAlternatives: AlternativesGuide = {
         bad: [
           "**You need a server, and that costs money.** The software is free, but an always-on computer at home or a hosting company’s monthly bill is not.",
           "**Setting it up is more work than Dropbox.** Someone has to install the server, keep it updated and back it up. That is you, or the hosting company you pay.",
-          "**Android two-way sync is not finished.** Nextcloud’s manual says its Android app can’t yet fully keep a folder matched in both directions.",
+          "**Android two-way sync is not finished.** Nextcloud says its Android app can’t yet fully keep a folder matched in both directions.",
         ],
         questions: [
           {
@@ -186,7 +186,7 @@ export const dropboxAlternatives: AlternativesGuide = {
     },
     syncthing: {
       intro:
-        "Syncthing is a free, open-source app that keeps folders in sync on devices you choose.",
+        "**Syncthing is a free, open-source app** that keeps folders in sync on devices you choose.",
       good: "**Your drives set the storage limit.** You choose which devices get each folder, and you can set one to receive changes without sending any back.",
       bad: "**Two devices have to be online together to sync.** If you close your laptop too soon, the changes wait. Syncthing has no download link to send a client.",
       review: {
@@ -247,7 +247,7 @@ export const dropboxAlternatives: AlternativesGuide = {
           },
           {
             q: "Can Syncthing replace your backup?",
-            a: "**No, and a mistake can travel.** **A deletion can spread to your other devices**, and nothing like Dropbox’s 30-day restore exists until you turn on file versioning for each folder. Keep a separate backup as well.",
+            a: "**No, and a mistake can travel: a deletion can spread to your other devices.** Nothing like Dropbox’s 30-day restore exists until you turn on file versioning for each folder. Keep a separate backup as well.",
             sources: [
               [
                 "Syncthing’s FAQ on backups",
@@ -261,7 +261,7 @@ export const dropboxAlternatives: AlternativesGuide = {
           },
           {
             q: "How much control do you get over what syncs where?",
-            a: "**Plenty, folder by folder.** You choose which devices get each folder, and a .stignore file skips files within one. A receive-only folder takes updates without sending your edits back. With two copies of Syncthing on one Mac, our new draft was still missing from the other copy eleven seconds later. What you can’t do is see a file in Finder and download it only when you open it, as Dropbox’s online-only files allow.",
+            a: "**Plenty, folder by folder.** You choose which devices get each folder, and a .stignore file skips files within one. A receive-only folder takes updates without sending your edits back. **A new draft added on one Mac was still missing from the other copy eleven seconds later on the same Mac.** What you can’t do is see a file in Finder and download it only when you open it, as Dropbox’s online-only files allow.",
             sources: [
               [
                 "Syncthing on ignoring files",
@@ -278,7 +278,7 @@ export const dropboxAlternatives: AlternativesGuide = {
     },
     "google-drive": {
       intro:
-        "Google Drive is Google’s online storage for files, in the same Google Account as Gmail and Google Photos. Files we uploaded came back unchanged, including the ones in a subfolder.",
+        "**Google Drive is Google’s online storage for files**, in the same Google Account as Gmail and Google Photos. Uploaded files came back unchanged, including the ones in a subfolder.",
       review: {
         intro:
           "**Google Drive suits you if you want a link anyone can open and a copy online, without running a server.**",
@@ -327,7 +327,7 @@ export const dropboxAlternatives: AlternativesGuide = {
     heading: "Can I move my files to Nextcloud, Syncthing or Google Drive?",
     table: {
       takeaway:
-        "None of them replaces a separate backup, so set one up on the same day you move.",
+        "**None of them replaces a separate backup,** so set one up on the same day you move.",
       columns: [
         "Online copy and links",
         "Deleted and earlier versions",
@@ -355,7 +355,7 @@ export const dropboxAlternatives: AlternativesGuide = {
           cells: [
             { status: "verified", text: "On your server" },
             { status: "verified", text: "Trash and versions" },
-            "You run the server at home or pay a hosting company. Public links need no account. Nextcloud’s manual says Android two-way sync can’t yet fully keep a folder matched.",
+            "You run the server at home or pay a hosting company. Public links need no account. Nextcloud says Android two-way sync can’t yet fully keep a folder matched.",
           ],
         },
         {
@@ -363,7 +363,7 @@ export const dropboxAlternatives: AlternativesGuide = {
           cells: [
             { status: "verified", text: "Online copy, link sharing" },
             { status: "verified", text: "30 days in Trash" },
-            "Streamed files still count toward your Google storage if you own them. Deleted files stay in Trash for 30 days, then they’re deleted forever. Restore from Trash before that. When we downloaded our test folder as a ZIP, all 17 files kept their names, locations and contents.",
+            "Streamed files still count toward your Google storage if you own them. Deleted files stay in Trash for 30 days, then they’re deleted forever. Restore from Trash before that. **All 17 files in a downloaded ZIP kept their names, locations and contents.**",
           ],
         },
       ],

@@ -15,7 +15,7 @@ type CategoryId = "all" | "creative" | "editors" | "office" | "data";
 const copy = {
   pageTitle: benchmarkIndex.title,
   intro:
-    "Compare open source apps to the products they could replace. Some of these apps also have paid or closed parts. Each app’s page says which. Open a row to see what we checked.",
+    "Which open source apps rank highest when speed or file compatibility matters most to you? Adjust the weights to see the order change. Open an app’s page to check which parts are paid or closed source.",
   methodology: "How we score apps",
   resources: "Further reading",
   guides: "All comparison guides",
