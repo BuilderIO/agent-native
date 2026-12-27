@@ -89,12 +89,12 @@
       "t": "**충돌한 편집 내용을 정리해야 합니다.** 두 기기에서 동기화 전에 같은 메모를 수정하면 복사본이 두 개 생겨 직접 정리해야 할 수 있습니다."
     },
     "rev:syncthing:slides[0].alt": {
-      "h": "eab88e577b33",
-      "t": "Mac용 Syncthing 2.2.0에서 Harbor notes라는 샘플 폴더가 나타나고, 열면 세부 정보가 표시된 다음 Syncthing에서 제거됩니다."
+      "h": "fc11a7c35c5c",
+      "t": "Studio Mac의 Syncthing 2.2.0입니다. Studio Archive 폴더 카드가 세부 정보를 보여 주도록 확장된 뒤 다시 접힙니다."
     },
     "rev:syncthing:slides[0].clip.alt": {
-      "h": "eab88e577b33",
-      "t": "Mac용 Syncthing 2.2.0에서 Harbor notes라는 샘플 폴더가 나타나고, 열면 세부 정보가 표시된 다음 Syncthing에서 제거됩니다."
+      "h": "fc11a7c35c5c",
+      "t": "Studio Mac의 Syncthing 2.2.0입니다. Studio Archive 폴더 카드가 세부 정보를 보여 주도록 확장된 뒤 다시 접힙니다."
     },
     "rev:syncthing:slides[1].alt": {
       "h": "8551677208a8",

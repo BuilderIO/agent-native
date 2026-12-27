@@ -633,8 +633,8 @@
       "t": "Hacker News, 2022"
     },
     "alt:sibelius:app:musescore.rev.clip.alt": {
-      "h": "4b482646aba2",
-      "t": "MuseScore Studio で「Harbor Prelude Study」というピアノ楽譜。再生に合わせて青い線が最初の小節を進み、その後再生位置が開始位置に戻ります。"
+      "h": "f5674e63a97a",
+      "t": "MuseScore Studio で開いた、ト調の String Quartet の 4 段譜スコアです。青いプレイヘッドが小節を横切って進み、その後開始位置に戻ります。"
     }
   }
 }

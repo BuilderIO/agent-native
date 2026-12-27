@@ -89,12 +89,12 @@
       "t": "**Les modifications en conflit demandent du travail.** Modifiez la même note sur deux appareils avant leur synchronisation : vous pourriez obtenir deux copies à réconcilier manuellement."
     },
     "rev:syncthing:slides[0].alt": {
-      "h": "eab88e577b33",
-      "t": "Dans Syncthing 2.2.0 sur un Mac, un dossier d’exemple nommé Harbor notes apparaît, s’ouvre pour afficher ses détails, puis est supprimé de Syncthing."
+      "h": "fc11a7c35c5c",
+      "t": "Syncthing 2.2.0 sur Studio Mac. La carte du dossier Studio Archive se déploie pour afficher ses détails, puis se replie."
     },
     "rev:syncthing:slides[0].clip.alt": {
-      "h": "eab88e577b33",
-      "t": "Dans Syncthing 2.2.0 sur un Mac, un dossier d’exemple nommé Harbor notes apparaît, s’ouvre pour afficher ses détails, puis est supprimé de Syncthing."
+      "h": "fc11a7c35c5c",
+      "t": "Syncthing 2.2.0 sur Studio Mac. La carte du dossier Studio Archive se déploie pour afficher ses détails, puis se replie."
     },
     "rev:syncthing:slides[1].alt": {
       "h": "8551677208a8",

@@ -93,8 +93,8 @@
       "t": "在 IT-Wallet 中选中了标题下方的文本。OpenPencil 提示有五种字体样式不可用或已被替换。"
     },
     "rev:openpencil:slides[1].alt": {
-      "h": "0bf34024dfb1",
-      "t": "OpenPencil 中虚构的 Weekend ferry 卡片。选中橙色的 Boarding 徽章并点击 Fill 旁的加号，会添加一个覆盖橙色的灰色填充。在 Edit 菜单中执行 Undo 可恢复橙色。"
+      "h": "48e74ea314de",
+      "t": "OpenPencil 中的 Summit Pass 卡片。珊瑚色的 EARLY ACCESS 徽标填充色在取色器中从珊瑚色拖到皇家蓝 #4AB7FF，然后又撤销回珊瑚色。"
     },
     "rev:openpencil:perf": {
       "h": "1d3d3bcddf69",
@@ -521,8 +521,8 @@
       "t": "IT-Wallet，作者 Designers Italia"
     },
     "rev:openpencil:slides[1].clip.alt": {
-      "h": "0bf34024dfb1",
-      "t": "OpenPencil 中虚构的 Weekend ferry 卡片。选中橙色的 Boarding 徽章并点击 Fill 旁的加号，会添加一个覆盖橙色的灰色填充。在 Edit 菜单中执行 Undo 可恢复橙色。"
+      "h": "48e74ea314de",
+      "t": "OpenPencil 中的 Summit Pass 卡片。珊瑚色的 EARLY ACCESS 徽标填充色在取色器中从珊瑚色拖到皇家蓝 #4AB7FF，然后又撤销回珊瑚色。"
     },
     "rev:openpencil:slides[2].alt": {
       "h": "128fbccdb97e",

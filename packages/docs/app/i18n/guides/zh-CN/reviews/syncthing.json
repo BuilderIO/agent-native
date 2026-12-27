@@ -89,12 +89,12 @@
       "t": "**处理冲突编辑需要花时间。**如果两台设备在同步前修改了同一条笔记，你可能会得到两个副本，需要手动整理。"
     },
     "rev:syncthing:slides[0].alt": {
-      "h": "eab88e577b33",
-      "t": "在 Mac 上运行的 Syncthing 2.2.0 中，出现了一个名为 Harbor notes 的示例文件夹。打开文件夹查看详情后，再将它从 Syncthing 中移除。"
+      "h": "fc11a7c35c5c",
+      "t": "Studio Mac 上的 Syncthing 2.2.0。Studio Archive 文件夹卡片展开显示详情，然后又收起。"
     },
     "rev:syncthing:slides[0].clip.alt": {
-      "h": "eab88e577b33",
-      "t": "在 Mac 上运行的 Syncthing 2.2.0 中，出现了一个名为 Harbor notes 的示例文件夹。打开文件夹查看详情后，再将它从 Syncthing 中移除。"
+      "h": "fc11a7c35c5c",
+      "t": "Studio Mac 上的 Syncthing 2.2.0。Studio Archive 文件夹卡片展开显示详情，然后又收起。"
     },
     "rev:syncthing:slides[1].alt": {
       "h": "8551677208a8",

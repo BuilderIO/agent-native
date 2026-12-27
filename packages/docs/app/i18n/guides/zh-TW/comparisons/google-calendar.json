@@ -456,14 +456,6 @@
       "h": "f83d298e6751",
       "t": "未評分"
     },
-    "gr:alternatives/google-calendar:Agent-Native Calendar:Performance.s": {
-      "h": "ae8725e99c92",
-      "t": "我們為兩個應用程式準備了一項有 5,000 個虛構事件的測試，但在我們能計時第一項工作之前，它在 Google Calendar 中就停下了。所以我們還沒有可以比較的時間。"
-    },
-    "gr:alternatives/google-calendar:Agent-Native Calendar:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未測試"
-    },
     "gr:alternatives/google-calendar:Agent-Native Calendar:User feedback.s": {
       "h": "bbe21f821464",
       "t": "尚無公開評論。"
@@ -481,18 +473,10 @@
       "t": "未評分"
     },
     "gr:alternatives/google-calendar:Google Calendar:Performance.s": {
-      "h": "ae8725e99c92",
-      "t": "我們為兩個應用程式準備了一項有 5,000 個虛構事件的測試，但在我們能計時第一項工作之前，它在 Google Calendar 中就停下了。所以我們還沒有可以比較的時間。"
+      "h": "e88512fa32cb",
+      "t": "我們在本機對 Agent-Native Calendar 和 Thunderbird 進行計時。我們尚未完成與 Google Calendar 的獨立測試。"
     },
     "gr:alternatives/google-calendar:Google Calendar:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未測試"
-    },
-    "gr:alternatives/google-calendar:Thunderbird:Performance.s": {
-      "h": "61eeb63d42b2",
-      "t": "我們只在 Linux 上測試 Thunderbird，因此無法公平地與 Mac 上的 Google Calendar 比較。"
-    },
-    "gr:alternatives/google-calendar:Thunderbird:Performance.st": {
       "h": "51e3a01219f2",
       "t": "未測試"
     },
@@ -511,6 +495,46 @@
     "orig:google-calendar:win.alt": {
       "h": "bb6cfa61100d",
       "t": "Google Calendar 顯示一週內的五個活動，從工作室規劃到星期五的收尾會議"
+    },
+    "orig:google-calendar:perf.summary": {
+      "h": "11bfc4a7edf4",
+      "t": "**Agent-Native Calendar 在 1.2 秒內匯入了 5,000 個活動。Thunderbird 花了將近三分鐘。** 在 Agent-Native Calendar 中瀏覽五個月也比較快。Thunderbird 尋找五個活動則稍快一點。"
+    },
+    "orig:google-calendar:perf.scope": {
+      "h": "6190e6b76186",
+      "t": "每項工作三輪 · 一台 Mac · 2026 年 12 月 27 日"
+    },
+    "orig:google-calendar:perf.method": {
+      "h": "a48a41fa4de1",
+      "t": "我們在一台 Mac 上本機執行這兩款應用程式，並交替調整先後順序。我們使用相同的 5,000 個虛構活動。Agent-Native Calendar 每個檔案最多接受 250 個活動，所以我們一次放入 20 個檔案。Thunderbird 則匯入一個包含全部 5,000 個活動的檔案。我們在開始計時前先選好檔案，並在第一次看到確認匯入完成的畫面時停止計時。\n\n兩款應用程式中，單次切換月份或搜尋都不到一秒。我們將五次切換月份的等待時間相加，並另外將五次已知活動搜尋的時間相加。我們不計算各項操作之間的間隔。每段等待都在結果可讀取時結束。我們擷取 Agent-Native Calendar 畫面的間隔約為每 16 毫秒，Thunderbird 約為每 200 至 470 毫秒，因此細微差異的確定性較低。Google Calendar 不在本次比較範圍內。"
+    },
+    "orig:google-calendar:perf.limits": {
+      "h": "57480eba1251",
+      "t": "這些結果涵蓋的是本機版 Agent-Native Calendar 與 Thunderbird 行事曆。它們不衡量 Google Calendar、託管版 Agent-Native Calendar 或電子郵件。"
+    },
+    "orig:google-calendar:perf.evidence": {
+      "h": "3632e009b46c",
+      "t": "查看全部三輪測試及我們的計時方法"
+    },
+    "cmp:google-calendar:trial.scope": {
+      "h": "6190e6b76186",
+      "t": "每項工作三輪 · 一台 Mac · 2026 年 12 月 27 日"
+    },
+    "cmp:google-calendar:trial.summary": {
+      "h": "11bfc4a7edf4",
+      "t": "**Agent-Native Calendar 在 1.2 秒內匯入了 5,000 個活動。Thunderbird 花了將近三分鐘。** 在 Agent-Native Calendar 中瀏覽五個月也比較快。Thunderbird 尋找五個活動則稍快一點。"
+    },
+    "cmp:google-calendar:trial.method": {
+      "h": "a48a41fa4de1",
+      "t": "我們在一台 Mac 上本機執行這兩款應用程式，並交替調整先後順序。我們使用相同的 5,000 個虛構活動。Agent-Native Calendar 每個檔案最多接受 250 個活動，所以我們一次放入 20 個檔案。Thunderbird 則匯入一個包含全部 5,000 個活動的檔案。我們在開始計時前先選好檔案，並在第一次看到確認匯入完成的畫面時停止計時。\n\n兩款應用程式中，單次切換月份或搜尋都不到一秒。我們將五次切換月份的等待時間相加，並另外將五次已知活動搜尋的時間相加。我們不計算各項操作之間的間隔。每段等待都在結果可讀取時結束。我們擷取 Agent-Native Calendar 畫面的間隔約為每 16 毫秒，Thunderbird 約為每 200 至 470 毫秒，因此細微差異的確定性較低。Google Calendar 不在本次比較範圍內。"
+    },
+    "cmp:google-calendar:trial.gn[Agent-Native Calendar]": {
+      "h": "fba5d7f0c18e",
+      "t": "我們在與 Thunderbird 相同的 Mac 上本機執行 Agent-Native Calendar。Google Calendar 和託管版不在本次測試範圍內。"
+    },
+    "cmp:google-calendar:trial.gn[Thunderbird]": {
+      "h": "36b8afe0db88",
+      "t": "我們將 Thunderbird 行事曆與 Agent-Native Calendar 進行計時比較。其郵件結果來自另一項測試。"
     }
   }
 }

@@ -151,16 +151,11 @@ export const lightcraft: AppGuide = {
     {
       kind: "story",
       id: "develop-and-export",
-      heading: "How do RAW edits and exports turn out in LightCraft?",
+      heading: "Will my RAW photos look the same as in Lightroom?",
       blocks: [
         {
           text: [
-            "We matched Exposure, Highlights, Shadows and Vibrance on the same Canon RAW photo. **LightCraft for Mac produced a cooler, flatter sunrise than Lightroom.**",
-          ],
-        },
-        {
-          text: [
-            "**Large RAW exports crashed the web edition.** Single photos up to 42 megapixels and batches up to 30 megapixels came out at full size, but all four files from 45 to 60 megapixels and six of eight batches with a 42-megapixel photo crashed.",
+            "**LightCraft for Mac gave the sunrise cooler colors and less contrast than Lightroom.** Both apps started with the same Canon RAW photo and the same settings for Exposure, Highlights, Shadows and Vibrance.",
           ],
         },
         {
@@ -183,6 +178,16 @@ export const lightcraft: AppGuide = {
             },
           ],
         },
+        {
+          text: [
+            "**In the web edition, large RAW files can crash the app during export.** All five individual photos up to 42 megapixels exported at full size. All four from 45 to 60 megapixels crashed the app, but the edits were still there when we reopened it.",
+          ],
+        },
+        {
+          text: [
+            "Batches of photos up to 30 megapixels worked. With a 42-megapixel photo in the batch, six of eight exports crashed.",
+          ],
+        },
       ],
       credit: [...creditParts([works.owl, works.omegaNebula, works.bugNebula])],
     },
@@ -203,7 +208,7 @@ export const lightcraft: AppGuide = {
         },
         {
           text: [
-            "Use stars if you want a rating to travel with a JPEG. A Pick flag can be dropped on export (ours was, while stars stayed).",
+            "**Stars travel better than flags.** With Metadata set to All, the exported JPEG kept all five stars but lost the Pick flag.",
           ],
         },
         {
