@@ -438,8 +438,8 @@ it("grades MailCraft and Thunderbird from one mailbox, and not Outlook", () => {
   expect(thunderbird?.performance).toBeCloseTo(12.87, 2);
 });
 
-// oracle-change: The Typora guide has its own page now, without the ungraded StackEdit timings.
-it("grades MarkText and Zettlr on the Typora guide, leaving Typora ungraded", () => {
+// oracle-change: The Mac test grades Typora and Zettlr on the Typora guide and leaves MarkText ungraded. The Linux MarkText and Zettlr test lives under the marktext slug.
+it("grades Typora and Zettlr on the Typora guide, leaving MarkText ungraded", () => {
   const data = storeFieldwork("en-US", "typora");
   assert.isDefined(data?.grid);
   assert.isDefined(data.trial);
@@ -447,9 +447,10 @@ it("grades MarkText and Zettlr on the Typora guide, leaving Typora ungraded", ()
   const byApp = Object.fromEntries(
     data.grid.apps.map((app, i) => [app, ratios.at(i) ?? null]),
   );
-  expect(byApp.Typora).toBeNull();
-  expect(byApp.MarkText).toBeGreaterThan(1);
+  expect(byApp.Typora).toBeGreaterThan(1);
+  expect(byApp.MarkText).toBeNull();
   expect(byApp.Zettlr).toBeGreaterThan(1);
+  expect(data.additionalTrials ?? []).toEqual([]);
   expect(storeFieldwork("fr-FR", "typora")).toBeUndefined();
 });
 

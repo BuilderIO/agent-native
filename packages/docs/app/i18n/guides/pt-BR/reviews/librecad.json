@@ -53,8 +53,8 @@
       "t": "O LibreCAD cria plantas e peças em 2D que você troca em DXF e imprime como uma folha PDF em escala. Veja como folhas, unidades e textos se comportam ao abrir e salvar os arquivos em outros apps."
     },
     "rev:librecad:v.intro": {
-      "h": "a4598e0c4418",
-      "t": "O LibreCAD permite mover uma parede, atualizar suas dimensões e imprimir uma planta baixa em escala. **As folhas ainda vão ficar corretas** quando seu cliente reabrir o desenho?"
+      "h": "f4bbcf337f2c",
+      "t": "Você move uma parede na planta e envia o desenho de volta ao cliente. **Todas as folhas ainda vão estar lá** quando ele abrir o arquivo no AutoCAD?"
     },
     "rev:librecad:v.good[0]": {
       "h": "1d68cf3d45b4",

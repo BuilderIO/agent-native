@@ -53,8 +53,8 @@
       "t": "Memos es un flujo privado de notas breves con listas de tareas, tablas y etiquetas, en un ordenador o servidor que gestionas tú. Descubre qué implica pasar tus notas de Apple Notes."
     },
     "rev:memos:v.intro": {
-      "h": "7579e57ca0c7",
-      "t": "Memos reúne notas breves y listas de tareas en un feed con búsqueda. Si lo ejecuta usted mismo, se encarga de **mantener sus notas disponibles y con copias de seguridad**."
+      "h": "329b036d5b8e",
+      "t": "Si gestiona su propio sistema de notas, tendrá que **mantener todas las notas disponibles y hacer copias de seguridad**. Además, el archivo de Apple Notes no se importará automáticamente y las listas compartidas funcionan de otra manera."
     },
     "rev:memos:v.good[0]": {
       "h": "c133f401f7c1",
@@ -229,8 +229,8 @@
       "t": "¿Memos es gratis?"
     },
     "rev:memos:qa[0][1]": {
-      "h": "05a44f218147",
-      "t": "Sí, todo es gratis. Solo pagas por un servidor si decides alquilar uno."
+      "h": "943afb62d017",
+      "t": "**Sí, todo.** Solo pagas por un servidor si decides alquilar uno."
     },
     "rev:memos:qa[0][2]": {
       "h": "7950fcf0a7d4",
@@ -241,8 +241,8 @@
       "t": "¿Memos funciona en mi teléfono?"
     },
     "rev:memos:qa[1][1]": {
-      "h": "c052fdb93f94",
-      "t": "Sí, desde el navegador del teléfono, siempre que pueda acceder al ordenador donde se ejecuta Memos. Si ese ordenador está apagado, el navegador no podrá acceder a tus notas. Otras personas también han creado aplicaciones para el teléfono, como Moe Memos, que funciona sin conexión."
+      "h": "5f9ad18d4bbc",
+      "t": "**Sí, desde el navegador del teléfono, siempre que pueda conectarse a tu servidor.** Si ese ordenador está apagado, el navegador no puede acceder a tus notas, aunque las apps de terceros como Moe Memos funcionan sin conexión."
     },
     "rev:memos:qa[1][2]": {
       "h": "70b6e727aea9",
@@ -277,8 +277,8 @@
       "t": "¿Memos puede escanear papel o tomar notas a mano?"
     },
     "rev:memos:qa[4][1]": {
-      "h": "81d0f7d68cce",
-      "t": "Puede adjuntar una foto, anotarla o hacer un boceto aparte. No hemos probado el dibujo en Memos. Para escanear y escribir a mano directamente en una nota, use Apple Notes."
+      "h": "2b91951769aa",
+      "t": "**Para escanear y escribir a mano directamente en una nota, usa Apple Notes.** Memos permite adjuntar una foto, marcarla o hacer un dibujo aparte, aunque no hemos probado sus herramientas de dibujo."
     },
     "rev:memos:qa[4][2]": {
       "h": "cb356457f310",
@@ -379,6 +379,130 @@
     "gr:reviews/memos:Apple Notes:Overall.st": {
       "h": "6cd49c0652e4",
       "t": "Aún no se puede probar"
+    },
+    "rev:memos:story:capture-and-platforms.heading": {
+      "h": "f95a3c545648",
+      "t": "¿Funciona bien Memos en Windows, Linux y teléfonos?"
+    },
+    "rev:memos:story:capture-and-platforms.b[0].t[0]": {
+      "h": "93a6a5c43c84",
+      "t": "**Sí, funciona en cualquier navegador de Windows, Linux, Mac o un teléfono, siempre que el dispositivo pueda conectarse a tu servidor.** Apple Notes no tiene app para Windows ni Linux y depende de iCloud.com en un navegador."
+    },
+    "rev:memos:story:capture-and-platforms.b[1].t[0]": {
+      "h": "40fb8e7902c5",
+      "t": "Puedes pegar capturas de pantalla, grabar audio (con transcripción si un administrador conecta un servicio de IA) o publicar una nota mediante un enlace público. Los usuarios combinan Memos autoalojado con "
+    },
+    "rev:memos:story:capture-and-platforms.b[1].t[1]": {
+      "h": "13afb0f8a715",
+      "t": "Moe Memos"
+    },
+    "rev:memos:story:capture-and-platforms.b[1].t[2]": {
+      "h": "68b1e15406e7",
+      "t": " para acceder a las notas sin conexión en el teléfono, o se conectan al servidor mediante una VPN privada como Tailscale o WireGuard."
+    },
+    "rev:memos:story:capture-and-platforms.b[2].t[0]": {
+      "h": "1d006102654f",
+      "t": "**El inconveniente:** Memos no guarda automáticamente los cambios, así que si te olvidas de guardar puedes perderlos, y recorrer años de notas en un solo feed puede resultar lento. La versión de Agent-Native guarda todas las notas en un único archivo SQLite local en un solo Mac, sin servidor de red."
+    },
+    "rev:memos:qa[5][0]": {
+      "h": "19bcc82cb1ad",
+      "t": "¿Puedo añadir a Memos una herramienta que falta?"
+    },
+    "rev:memos:qa[5][1]": {
+      "h": "91224dc7708d",
+      "t": "**Carry unfinished y Split headings están disponibles como mods.** Carry unfinished copia solo las tareas sin marcar de una nota en un memo nuevo enlazado, y Split headings divide una nota larga en memos enlazados por cada encabezado Markdown después de mostrar una vista previa."
+    },
+    "rev:memos:qa[5][2]": {
+      "h": "545a1701f224",
+      "t": "Qué son los mods"
+    },
+    "rev:memos:rep:fb[0].love": {
+      "h": "7add24cebd5c",
+      "t": "**Apple Notes mantiene sincronizados el iPhone, el iPad y el Mac, y facilita compartir.** Una persona dice que “funcionó perfectamente en todos los dispositivos”, y otra considera que compartir es “facilísimo, a diferencia de las otras herramientas”."
+    },
+    "rev:memos:rep:fb[0].miss": {
+      "h": "d6e3a1d848e1",
+      "t": "**Problemas al editar listas a la vez y errores en las tablas.** Una persona dice que una lista de la compra compartida “se desbarata” cuando dos personas la editan a la vez, y otra cuenta que las filas de las tablas desaparecen poco a poco en el ordenador."
+    },
+    "rev:memos:rep:fb[0].q[0].text": {
+      "h": "69e1fb16e09c",
+      "t": "Apple Notes y Reminders me servían perfectamente y funcionaban de maravilla en todos los dispositivos"
+    },
+    "rev:memos:rep:fb[0].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "rev:memos:rep:fb[0].q[1].text": {
+      "h": "8f157c85934c",
+      "t": "apple notes es realmente bueno en la última versión, y compartir es facilísimo, a diferencia de las otras herramientas. y además es gratis, ¡bien!"
+    },
+    "rev:memos:rep:fb[0].q[1].source": {
+      "h": "19fd1a0513ed",
+      "t": "Bluesky, abril de 2023"
+    },
+    "rev:memos:rep:fb[0].q[2].text": {
+      "h": "99e66d46e8c4",
+      "t": "Lo uso para compartir cosas como listas de la compra con mi mujer. Si edito algo mientras ella también está editando, se desbarata."
+    },
+    "rev:memos:rep:fb[0].q[2].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "rev:memos:rep:fb[0].q[3].text": {
+      "h": "cc7b66d00000",
+      "t": "¿Por qué Apple Notes hace esto en el ordenador? Si usas tablas, las últimas filas empiezan a desaparecer. Pasa con todas las tablas de todas las notas. Este problema existe desde hace al menos 4 años."
+    },
+    "rev:memos:rep:fb[0].q[3].source": {
+      "h": "b56190a7aca7",
+      "t": "Bluesky, abril de 2024"
+    },
+    "rev:memos:rep:fb[1].love": {
+      "h": "caa959342571",
+      "t": "**Memos da prioridad al tiempo y es ligero para autoalojar.** Un usuario dice que es la primera app de notas que usa a fondo y que trata el tiempo como una función fundamental; otra persona la considera “estupenda para anotar ideas y pensamientos rápidamente”."
+    },
+    "rev:memos:rep:fb[1].miss": {
+      "h": "ce942a93958b",
+      "t": "**Listas compartidas, exportaciones y búsqueda de notas antiguas.** Una persona dice que los demás no pueden marcar elementos en una lista compartida, otra tuvo problemas para entender cómo exportar y una tercera encuentra difícil localizar notas antiguas en un desplazamiento infinito."
+    },
+    "rev:memos:rep:fb[1].q[0].text": {
+      "h": "2dddb04b6d00",
+      "t": "Es la primera app de notas que uso a fondo y que parece tratar el tiempo como una función fundamental"
+    },
+    "rev:memos:rep:fb[1].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "rev:memos:rep:fb[1].q[1].text": {
+      "h": "325f0ad65820",
+      "t": "Es simplemente un Twitter personal, estupendo para anotar ideas y pensamientos rápidamente."
+    },
+    "rev:memos:rep:fb[1].q[1].source": {
+      "h": "74ecb215a6cf",
+      "t": "Bluesky, marzo de 2025"
+    },
+    "rev:memos:rep:fb[1].q[2].text": {
+      "h": "1dce1eeaab02",
+      "t": "La última vez que probé usememos, no logré entender cómo exportar las notas, y eso me dio mala espina"
+    },
+    "rev:memos:rep:fb[1].q[2].source": {
+      "h": "e37973a1dc15",
+      "t": "Lemmy, agosto de 2025"
+    },
+    "rev:memos:rep:fb[1].q[3].text": {
+      "h": "971c46bbedec",
+      "t": "Hace poco descubrí que otros usuarios de mi instancia de memos no pueden editar las notas que he compartido con ellos. Ni siquiera pueden marcar casillas en las listas"
+    },
+    "rev:memos:rep:fb[1].q[3].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "rev:memos:note:same-notes-everywhere": {
+      "h": "ff0f2b6476b3",
+      "t": "Apple Notes se sincroniza automáticamente entre tus dispositivos Apple cuando activas iCloud. Memos autoalojado se abre desde cualquier navegador que pueda conectarse a tu servidor, mientras que la versión de Agent-Native guarda las notas en un solo Mac."
+    },
+    "rev:memos:note:format-text": {
+      "h": "b2783f07f8ea",
+      "t": "Ambas ofrecen encabezados, texto en negrita y listas. Memos tiene una barra de formato y atajos, además de Markdown."
     }
   }
 }

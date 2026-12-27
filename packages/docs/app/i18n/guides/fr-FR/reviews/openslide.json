@@ -53,8 +53,8 @@
       "t": "Open Slide crée de nouvelles présentations au format large, soit manuellement dans Agent-Native, soit avec Claude Code et Codex dans un terminal, sans importer de fichiers PowerPoint (.pptx) existants."
     },
     "rev:openslide:v.intro": {
-      "h": "c193c221e6c6",
-      "t": "Open Slide est un éditeur de présentations gratuit qui vous permet de créer un exposé à la main ou avec un agent de codage. **Dans quelle mesure un collègue peut-il modifier les diapositives dans PowerPoint** lorsque vous les lui envoyez ?"
+      "h": "8f10aa00870d",
+      "t": "Vous avez terminé vos diapositives, mais un collègue doit les mettre à jour avant la présentation. **Que pourra-t-il modifier dans PowerPoint** ?"
     },
     "rev:openslide:v.good[0]": {
       "h": "776978049b7c",

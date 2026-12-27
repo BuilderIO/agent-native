@@ -1,16 +1,16 @@
 {
   "units": {
     "alt:finder:lead": {
-      "h": "c25f705af3c9",
-      "t": "**哪款应用能让您更轻松地整理文件夹，又不用来回切换多个窗口？** 在 Finder 中，您需要切换标签页或并排摆放两个窗口，才能看到另一个文件夹；RustyFiles 和 muCommander 则能在同一个窗口中显示两个文件夹。"
+      "h": "b40ae3195ba9",
+      "t": "在 Finder 中整理文件夹时，您需要切换标签页或并排摆放两个窗口。**双栏文件管理器能否让操作更快，同时保留 Finder 与 Mac 的集成？**"
     },
     "alt:finder:overview": {
       "h": "3de42817d03a",
       "t": "Finder、RustyFiles 和 muCommander 都能使用您现有的文件夹。**RustyFiles 和 muCommander 还可以像浏览文件夹一样浏览 ZIP 文件**，无需先解压。"
     },
     "alt:finder:orig.intro": {
-      "h": "279da0fc6f0c",
-      "t": "**Finder 仍然是与 Mac 集成最好的文件管理器**，但要在两个文件夹之间整理文件，就得来回切换窗口。"
+      "h": "0ab7f89e321b",
+      "t": "每台 Mac 都自带 Finder，并与 **iCloud、AirDrop、Quick Look 和智能文件夹**直接集成。"
     },
     "alt:finder:orig.good": {
       "h": "cb4f175de6ed",

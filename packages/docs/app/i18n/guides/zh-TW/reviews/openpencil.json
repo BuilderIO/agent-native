@@ -9,8 +9,8 @@
       "t": "2026 年 12 月審閱"
     },
     "rev:openpencil:intro": {
-      "h": "8ff9cbc625f0",
-      "t": "OpenPencil 可讓您不必使用帳戶就能編輯本機 Figma 檔案。如果您修改標題，檔案回到 Figma 時，**還有哪些地方會跟著改變？**"
+      "h": "268ac90efe6d",
+      "t": "您只需要修改標題。檔案回到 Figma 時，**還會有哪些地方改變**？"
     },
     "rev:openpencil:choice": {
       "h": "476a80ef216b",
@@ -57,8 +57,8 @@
       "t": "OpenPencil 可讓您免費編輯本機 Figma 檔案。看看它如何處理設計變更，以及哪些情況會需要原型、外掛程式和團隊程式庫。"
     },
     "rev:openpencil:v.intro": {
-      "h": "8ff9cbc625f0",
-      "t": "OpenPencil 可讓您不必使用帳戶就能編輯本機 Figma 檔案。如果您修改標題，檔案回到 Figma 時，**還有哪些地方會跟著改變？**"
+      "h": "268ac90efe6d",
+      "t": "您只需要修改標題。檔案回到 Figma 時，**還會有哪些地方改變**？"
     },
     "rev:openpencil:v.good[0]": {
       "h": "0d04df1d7c84",

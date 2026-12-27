@@ -9,8 +9,8 @@
       "t": "**¿Dónde estarán tus fotos cuando tu portátil esté apagado?** Dropbox conserva una copia en línea tras subirlas. Nextcloud guarda una en tu servidor, en casa o con una empresa de alojamiento. La documentación de Syncthing dice que tus dispositivos intercambian archivos entre sí, así que otro dispositivo necesita una copia antes de que apagues."
     },
     "alt:dropbox:orig.intro": {
-      "h": "c91ae3e694de",
-      "t": "Dropbox conserva una copia en línea para que puedas llegar a tus archivos incluso cuando tus ordenadores están apagados."
+      "h": "d16cc973b72d",
+      "t": "**Dropbox guarda una copia en línea** para que pueda acceder a sus archivos aunque sus ordenadores estén apagados."
     },
     "alt:dropbox:orig.good": {
       "h": "c72003860166",

@@ -49,8 +49,8 @@
       "t": "FilmCraft 是一款免费的视频剪辑软件，采用类似 Premiere 的时间线。看看它如何处理已有剪辑、SRT 字幕和 4K 导出。"
     },
     "rev:filmcraft:v.intro": {
-      "h": "43fdd5bfb13c",
-      "t": "在 FilmCraft 中，素材会显示在剪辑内容旁边，Q 和 W 的修剪方式也和 Premiere Pro 一样，而且免费。熟悉界面很容易，但**已经开始的剪辑会怎么样？**"
+      "h": "5beddb549546",
+      "t": "剪辑到一半才发现片段丢失，会很糟糕。用 FilmCraft 打开时，**你已经开始的项目会怎样**？它能读取相机录制的素材吗？"
     },
     "rev:filmcraft:v.good[0]": {
       "h": "7829ba891c3d",

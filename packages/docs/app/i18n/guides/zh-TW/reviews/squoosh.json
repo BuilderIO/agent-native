@@ -9,8 +9,8 @@
       "t": "2026 年 12 月審閱"
     },
     "rev:squoosh:intro": {
-      "h": "ed720687c3e6",
-      "t": "Squoosh 會在瀏覽器中壓縮圖片，並將原圖和壓縮結果並排顯示。**照片可以縮到多小**，才會開始看不清細節？"
+      "h": "b2c40a3dc687",
+      "t": "不把照片上傳到別人的伺服器，**照片最多能縮小到什麼程度**，才不會讓細節變得模糊？手動調整每張圖片，值得放棄 TinyPNG 的批次處理佇列嗎？"
     },
     "rev:squoosh:choice": {
       "h": "f772448a6e07",
@@ -29,12 +29,12 @@
       "t": "**您可以將照片拖放到任一款應用程式中，但 TinyPNG 會自行選擇設定。**Squoosh 則讓您調整畫質時，比較壓縮後的圖片和原圖。"
     },
     "rev:squoosh:result": {
-      "h": "2d07e863b3b6",
-      "t": "如果照片比頁面所需的寬度還大，請先試著調整尺寸，再降低品質。請在實際顯示大小下檢查細節。"
+      "h": "6f4eacaeedca",
+      "t": "如果照片比頁面所需的尺寸更寬，請先調整大小，再降低畫質。請以使用者實際看到的尺寸檢查細節，也留意輸出檔案大小，因為將畫質調到 100% 可能會讓檔案比原始檔還大。"
     },
     "rev:squoosh:snag": {
-      "h": "fc805df2ab06",
-      "t": "Squoosh 一次只能開啟一張圖片，因此處理含有五十張圖片的資料夾，就得重複操作五十次。"
+      "h": "235c2f0a007e",
+      "t": "Squoosh 一次只會開啟一張圖片，而且每開啟新檔案都會重設設定，因此處理 50 張圖片就得重複做 50 次相同選擇。"
     },
     "rev:squoosh:comparison": {
       "h": "5697d03daef4",
@@ -45,8 +45,8 @@
       "t": "**Squoosh 讓您自行取捨檔案大小與細節。**比較兩張圖片時，您可以調整畫質、尺寸和格式。\n\nTinyPNG 也能移除背景，並在您將圖片加入 WordPress 時進行壓縮。"
     },
     "rev:squoosh:takeaway": {
-      "h": "41c217d5cdf8",
-      "t": "**若您想仔細檢查照片或將照片留在電腦上，請使用 Squoosh。**若要批次處理商品照片，或想讓 WordPress 自動壓縮新上傳的圖片，請繼續使用 TinyPNG。"
+      "h": "74b23b821dcf",
+      "t": "**如果有重要照片想仔細檢查或保存在電腦上，請使用 Squoosh**，尤其是檔案超過 TinyPNG 免費版的 5 MB 限制時。\n\n**批次處理產品圖片、使用 WordPress 自動上傳、移除背景，或縮小 SVG 且不將它轉成像素時，請繼續使用 TinyPNG**。\n\nSquoosh 的主要程式碼上次更新於 2024 年 8 月。如果您也想免費在本機批次壓縮 WebP 或 PNG，請試試 MAZANOKE。"
     },
     "rev:squoosh:feedback": {
       "h": "939b7b6abba5",
@@ -57,8 +57,8 @@
       "t": "Squoosh 可讓您在瀏覽器中縮小照片，並在儲存前查看細節損失了多少。TinyPNG 每次免費使用最多可處理 20 張圖片。"
     },
     "rev:squoosh:v.intro": {
-      "h": "ed720687c3e6",
-      "t": "Squoosh 會在瀏覽器中壓縮圖片，並將原圖和壓縮結果並排顯示。**照片可以縮到多小**，才會開始看不清細節？"
+      "h": "b2c40a3dc687",
+      "t": "不把照片上傳到別人的伺服器，**照片最多能縮小到什麼程度**，才不會讓細節變得模糊？手動調整每張圖片，值得放棄 TinyPNG 的批次處理佇列嗎？"
     },
     "rev:squoosh:v.good[0]": {
       "h": "dbc449ba50f8",
@@ -69,20 +69,20 @@
       "t": "**您的圖片會留在自己的電腦上。**Squoosh 會將檔案大小回報給 Google Analytics，而 TinyPNG 可能會保留您上傳的圖片，最長可達 48 小時。"
     },
     "rev:squoosh:v.good[2]": {
-      "h": "e515c65625cb",
-      "t": "**在同一個畫面調整尺寸。**設定頁面所需的寬度，並比較縮小後的圖片與原圖。"
+      "h": "4fd463275113",
+      "t": "**在同一個畫面調整大小並比較新式格式。**可在 MozJPEG、OxiPNG、WebP、AVIF 和測試版 JPEG XL 之間切換，不受 TinyPNG 免費版 5 MB 檔案限制。"
     },
     "rev:squoosh:v.bad[0]": {
-      "h": "eeb4adfe1744",
-      "t": "**Squoosh 一次處理一張圖片。**免費的 Agent-Native 批次模組只會儲存 JPEG。"
+      "h": "3acc4973b62c",
+      "t": "**Squoosh 一次只處理一張圖片，而且開啟下一個檔案時會重設設定。**免費的 Agent-Native 批次模組只會儲存 JPEG。"
     },
     "rev:squoosh:v.bad[1]": {
-      "h": "0db459cd1586",
-      "t": "**若要保留透明背景，請選擇 OxiPNG 或 WebP。**TinyPNG 會保留 PNG 的原始格式，但在 Squoosh 中存成 JPEG 會失去透明背景。"
+      "h": "2893251c54f6",
+      "t": "**需要透明背景時，請選擇 OxiPNG 或 WebP。**TinyPNG 會保留 PNG 的原始格式，而在 Squoosh 中存成 JPEG 會失去透明背景。"
     },
     "rev:squoosh:v.bad[2]": {
-      "h": "90c552f2fee5",
-      "t": "**AVIF 在某些手機上可能會失敗。**有位 Android 使用者回報記憶體錯誤；若遇到這種情況，請保留原圖並試試其他格式。"
+      "h": "244295fddbdc",
+      "t": "**使用某些編碼器處理大型檔案時需要耐心等候。**在我們的測試中，OxiPNG 處理一張非常大的照片時停住了；也有一位 Android 使用者回報切換到 AVIF 時遇到記憶體錯誤。"
     },
     "rev:squoosh:slides[0].alt": {
       "h": "b3ad3d67bcf1",
@@ -101,12 +101,12 @@
       "t": "本比較參考了開發者提供的文件和公開程式碼。批次處理範例展示的是 Agent-Native 中的 Compress multiple images 模組。TinyPNG 的限制是以其免費網站為準。"
     },
     "rev:squoosh:method[1][0]": {
-      "h": "6e4e13fe4c53",
-      "t": "Gemini 模型協助整理了本頁的使用者評論。開發該模型的 Google 也是 Squoosh 的開發者。"
+      "h": "5553c884d1c6",
+      "t": "在 Mac 上使用 Chrome 處理一張 51 百萬像素的照片時，OxiPNG 兩次嘗試都在三分鐘內沒有產生檔案，而 Browser PNG 約兩秒就完成。照片載入完成前選擇 WebP，三次嘗試都沒有產生檔案，也沒有顯示訊息；載入完成後則每次都能正常使用。"
     },
     "rev:squoosh:method[2][0]": {
-      "h": "3265412cc73b",
-      "t": "Google 是 Google LLC 的商標。本評測與 Google 無關，也未獲其認可。"
+      "h": "6e4e13fe4c53",
+      "t": "本頁使用者評論由 Gemini 模型協助整理。Gemini 的開發者 Google 也開發了 Squoosh。"
     },
     "rev:squoosh:compat.heading": {
       "h": "ded027e09d1d",
@@ -165,8 +165,8 @@
       "t": "**細緻邊緣開始變模糊時就該停下來。**在燈塔照片中，將 JPEG 畫質從 75 降到 11，檔案從 374 kB 縮小到 48.8 kB，但圖片變得模糊粗糙。"
     },
     "rev:squoosh:story:quality.b[1].t[0]": {
-      "h": "d4db199dca6d",
-      "t": "TinyPNG 會替您選擇設定。Squoosh 會隨著您移動滑桿顯示圖片的變化，讓您判斷縮小檔案是否值得犧牲細節。"
+      "h": "14d5e56ef0d3",
+      "t": "TinyPNG 會自動選擇設定。Squoosh 會隨著您移動滑桿更新分割預覽，讓您判斷縮小檔案是否值得犧牲細節。"
     },
     "rev:squoosh:story:quality.clip.alt": {
       "h": "5d4cc3d66cf1",
@@ -177,20 +177,20 @@
       "t": "標誌能保留透明背景嗎？"
     },
     "rev:squoosh:story:transparent.b[0].t[0]": {
-      "h": "f7ea75bf03d3",
-      "t": "**請使用 OxiPNG 或 WebP 來保留透明背景。**JPEG 無法儲存透明度，而減少 PNG 的色盤顏色可能會改變柔和的陰影，因此請在儲存前檢查邊緣。"
+      "h": "1e0c915610a8",
+      "t": "**需要保留透明背景時，請使用 OxiPNG 或 WebP。**JPEG 無法儲存透明度，而開啟 Reduce palette 可能會讓柔和陰影或漸層出現色帶，因此儲存前請以原始尺寸檢查邊緣。"
     },
     "rev:squoosh:story:many-images.heading": {
       "h": "7d1b5f3479af",
       "t": "可以縮小整個資料夾的圖片嗎？"
     },
     "rev:squoosh:story:many-images.b[0].t[0]": {
-      "h": "c60bb893ee18",
-      "t": "**批次處理用 TinyPNG 更方便。**它的免費網站每次可處理 20 張圖片，而 Squoosh 一次只能處理一張。"
+      "h": "ab2f7e2b0191",
+      "t": "**批次處理時，TinyPNG 更方便。**免費網站每次可處理 20 張圖片，而 Squoosh 一次只會開啟一張，每開啟新檔案都會重設設定。"
     },
     "rev:squoosh:story:many-images.b[1].t[0]": {
-      "h": "c4a276151111",
-      "t": "Agent-Native 中選用的 Compress multiple images 模組可以一次儲存多張圖片，但只支援 JPEG。透明背景的標誌請逐張匯出。"
+      "h": "c8127558a0f6",
+      "t": "Agent-Native 的選用 Compress multiple images 模組可將多張 JPEG 一起存成 ZIP，或分別儲存，且不會動到原始檔。透明標誌請逐張匯出；若要在本機免費批次處理 WebP 和 PNG，也可以試試 MAZANOKE。"
     },
     "rev:squoosh:story:many-images.b[2].img[0].alt": {
       "h": "5fc056b23685",
@@ -293,8 +293,8 @@
       "t": "圖片該存成 WebP 還是 AVIF？"
     },
     "rev:squoosh:qa[4][1]": {
-      "h": "0057f7c923ec",
-      "t": "**並排比較 WebP 和 AVIF。**選擇較小的檔案前，請先檢查細節。"
+      "h": "caf9fb770ebd",
+      "t": "**請先使用支援度廣的 WebP，並在最大張的照片上比較 AVIF。**AVIF 通常能產生較小的檔案，但有一位 Android 使用者回報記憶體錯誤，因此請保留原始檔。"
     },
     "rev:squoosh:qa[4][2]": {
       "h": "5e5158a9ebb4",
@@ -419,6 +419,122 @@
     "gr:reviews/squoosh:TinyPNG:Performance.st": {
       "h": "6cd49c0652e4",
       "t": "目前無法測試"
+    },
+    "rev:squoosh:method[3][0]": {
+      "h": "3265412cc73b",
+      "t": "Google 是 Google LLC 的商標。本評測未獲 Google 背書，也與 Google 毫無關聯。"
+    },
+    "rev:squoosh:compat.body": {
+      "h": "697c1db2c301",
+      "t": "**轉換成 AVIF 或 JPEG XL 前，請先保留一份副本。**Squoosh 仍將 JPEG XL 標示為測試版，也有一位 Android 使用者回報切換到 AVIF 時遇到記憶體錯誤。"
+    },
+    "rev:squoosh:compat.table.row[3].c[0]": {
+      "h": "b4a94b7abf29",
+      "t": "沒有檔案大小上限"
+    },
+    "rev:squoosh:compat.table.row[3].c[1]": {
+      "h": "bdf4df758301",
+      "t": "TinyPNG 免費網站的上限是 5 MB。Squoosh 沒有檔案大小上限，但**選擇 WebP 前，請等非常大的照片載入完成**；如果 OxiPNG 停住了，請改用 Browser PNG。"
+    },
+    "rev:squoosh:story:quality.b[2].t[0]": {
+      "h": "c19449e16f93",
+      "t": "也請留意輸出檔案大小。使用者回報，將畫質調到 100% 或使用高畫質 WebP，可能會產生比原始檔更大的檔案；先縮小寬幅照片，通常能減少更多位元組，也較不容易模糊。"
+    },
+    "rev:squoosh:story:transparent.b[1].t[0]": {
+      "h": "295464ae3dbe",
+      "t": "處理非常大的照片時，OxiPNG 可能會停住。在我們的測試中，改用 Browser PNG 約兩秒就完成，不過它會保留所有色彩，並產生大得多的檔案。"
+    },
+    "rev:squoosh:story:transparent.b[2].t[0]": {
+      "h": "2f9cd12a12ce",
+      "t": "如果網站要求透明標誌使用 JPEG，可在 Agent-Native 使用選用的 Choose background 模組，先將標誌合成到指定的十六進位色碼背景，再匯出。如果您匯入的是 SVG，請保留原始 SVG，因為 Squoosh 儲存的是像素，而不是可編輯的向量圖。"
+    },
+    "rev:squoosh:story:formats-and-limits.heading": {
+      "h": "240d49d460e9",
+      "t": "可以比較格式或指定精確的檔案大小嗎？"
+    },
+    "rev:squoosh:story:formats-and-limits.b[0].t[0]": {
+      "h": "80c99ff16459",
+      "t": "**在兩邊載入同一張照片，比較 MozJPEG、WebP、AVIF 或測試版 JPEG XL。**下載前，您可以並排查看節省的位元組和細節。"
+    },
+    "rev:squoosh:story:formats-and-limits.b[1].t[0]": {
+      "h": "b6855ce409e4",
+      "t": "處理非常大的照片時，請等 Squoosh 載入完成再切換到 WebP，否則可能不會產生檔案，也不會顯示警告。使用 JPEG XL 時請保留一份 JPEG；如果手機使用 AVIF 時出現記憶體錯誤，也請保留原始檔。"
+    },
+    "rev:squoosh:story:formats-and-limits.b[2].t[0]": {
+      "h": "d930f7b0cff5",
+      "t": "由於 Squoosh 每開啟一個檔案都會重設設定，Agent-Native 提供可選用的模組，方便重複匯出：Limit size 可將 MozJPEG、有損 WebP 或 AVIF 控制在指定 KB 上限內；Compression recipes 可從 Web hero 或 Social JPG 等預設開始；Crop freely 則可在比較編碼器前先裁切圖片。"
+    },
+    "rev:squoosh:qa[5][0]": {
+      "h": "ca3a925689fc",
+      "t": "可以為 Squoosh 加上批次壓縮、裁切或檔案大小限制嗎？"
+    },
+    "rev:squoosh:qa[5][1]": {
+      "h": "84b35b79eaaf",
+      "t": "**Agent-Native 有五個可直接使用的模組：**Compress multiple images、Crop freely、Limit size、Choose background 和 Compression recipes。您也可以描述想新增的模組，或自行編輯 Squoosh 的開放原始碼。"
+    },
+    "rev:squoosh:qa[5][2]": {
+      "h": "545a1701f224",
+      "t": "什麼是模組"
+    },
+    "rev:squoosh:note:shrink-jpeg-photos": {
+      "h": "484588b23b7e",
+      "t": "兩者都能直接壓縮 JPEG，無需設定。Squoosh 預設使用 MozJPEG，您可以自行調整畫質。"
+    },
+    "rev:squoosh:note:shrink-pngs-and-keep-the-transparent-background": {
+      "h": "4d04dffbc5cd",
+      "t": "TinyPNG 會自動減少色彩數量。在 Squoosh 中，開啟 Reduce palette 就能做出相同取捨；若要保留所有色彩，請關閉此選項，並以原始尺寸檢查柔和邊緣。"
+    },
+    "rev:squoosh:note:choose-the-quality-and-watch-it-change": {
+      "h": "d11d86a0a632",
+      "t": "Squoosh 會隨著您移動滑桿更新分割預覽。TinyPNG 會自動選擇壓縮設定，沒有畫質滑桿。"
+    },
+    "rev:squoosh:note:make-the-picture-smaller-in-pixels": {
+      "h": "cec6d5f640ed",
+      "t": "Squoosh 在預覽旁提供 Resize 開關。TinyPNG 只能透過開發者工具調整大小。"
+    },
+    "rev:squoosh:note:several-pictures-at-once": {
+      "h": "e7959d13c6d6",
+      "t": "TinyPNG 免費網站每次可處理 20 張圖片。Squoosh 一次只會開啟一張，而 Agent-Native 的選用 Compress multiple images 模組只會儲存 JPEG。"
+    },
+    "rev:squoosh:note:convert-to-webp": {
+      "h": "b818facdcfc4",
+      "t": "TinyPNG 免費版每次可轉換三次格式。Squoosh 可自由轉換，但處理非常大的照片時，請等載入完成再選擇 WebP。"
+    },
+    "rev:squoosh:note:open-iphone-heic-photos": {
+      "h": "66a0edb0d09e",
+      "t": "Squoosh 依賴瀏覽器解碼 HEIC，因此可在 Safari 使用，但無法在 Chrome 使用。TinyPNG 可在任何瀏覽器接受 HEIC，並輸出 JPEG。"
+    },
+    "rev:squoosh:note:convert-to-avif": {
+      "h": "d0143a5bf20e",
+      "t": "TinyPNG 免費版的三次轉換額度由所有格式共用。Squoosh 一次只會轉換一張圖片，但有一位 Android 使用者回報使用 AVIF 時遇到記憶體錯誤。"
+    },
+    "rev:squoosh:note:shrink-svg-files": {
+      "h": "872ebb411ead",
+      "t": "TinyPNG 可縮小 SVG 檔案。Squoosh 會將 SVG 轉成像素圖片，因此請保留標誌的原始 SVG。"
+    },
+    "rev:squoosh:note:remove-a-background": {
+      "h": "575608366a5f",
+      "t": "TinyPNG 免費版每天可移除五個背景。Squoosh 沒有移除背景的工具。"
+    },
+    "rev:squoosh:note:connect-it-to-your-website-or-design-app": {
+      "h": "4ac014220e3d",
+      "t": "TinyPNG 有 WordPress 外掛、Figma 外掛和開發者工具。Squoosh 的開發者於 2023 年移除了開發者版本。"
+    },
+    "rev:squoosh:note:pictures-stay-on-your-computer": {
+      "h": "8e3e66ed878e",
+      "t": "TinyPNG 最多會保留上傳檔案 48 小時。Squoosh 在瀏覽器本機執行，但會將壓縮前後的檔案大小傳送給 Google Analytics。"
+    },
+    "rev:squoosh:note:works-without-internet": {
+      "h": "410a8a5f7584",
+      "t": "TinyPNG 需要網路連線。Squoosh 只要先在線上開啟一次，就能在該瀏覽器中離線使用。"
+    },
+    "rev:squoosh:note:pictures-over-5-mb-for-free": {
+      "h": "f4ac047cc53e",
+      "t": "TinyPNG 免費網站的上限是 5 MB，而開發者工具可處理最大 500 MB 的檔案（每月免費處理 500 張圖片）。Squoosh 沒有檔案大小上限，但手機匯出大型 AVIF 時可能會遇到記憶體限制。"
+    },
+    "rev:squoosh:note:convert-to-jpeg-xl": {
+      "h": "7f9a7d047200",
+      "t": "兩者都能轉換成 JPEG XL。Squoosh 仍將 JPEG XL 標示為測試版，因此請保留一份 JPEG，以便在較舊的瀏覽器中使用。"
     }
   }
 }

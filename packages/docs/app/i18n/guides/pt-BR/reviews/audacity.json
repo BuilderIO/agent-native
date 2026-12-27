@@ -49,8 +49,8 @@
       "t": "O Audacity é uma boa opção para quem grava e limpa áudios de fala e quer parar de pagar. Continue com o Audition se você processa arquivos por pasta ou troca sessões com outras pessoas."
     },
     "rev:audacity:v.intro": {
-      "h": "986e7e5eb714",
-      "t": "O Audacity pega uma gravação de voz com ruído, reduz o barulho do ventilador ao fundo e entrega um MP3, tudo de graça. Se você paga pelo Audition todo mês, **será que ele dá conta do seu programa mais longo e da sua gravação mais ruidosa?**"
+      "h": "1e6f2b06dabb",
+      "t": "O Audacity pega uma gravação de voz irregular, reduz o ruído do ventilador ao fundo e entrega um MP3. Se você paga pelo Audition todo mês, **ele daria conta do seu programa mais longo e da sua gravação mais ruidosa?**"
     },
     "rev:audacity:v.good[0]": {
       "h": "90dc46e799c5",

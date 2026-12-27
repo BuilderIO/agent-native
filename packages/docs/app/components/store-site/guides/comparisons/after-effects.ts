@@ -214,6 +214,7 @@ export const afterEffects: GuideData = {
     {
       name: "HyperFrames",
       love: "**A useful first draft.** One person said the first version made the job feel possible, though it still needed a lot of polishing.",
+      miss: "**Faster timeline editing.** One person on Linux found it painfully slow, though still useful for small edits.",
       quotes: [
         {
           text: "It needed a lot of polishing after that, but the start was the 80% I needed to make this feel possible.",

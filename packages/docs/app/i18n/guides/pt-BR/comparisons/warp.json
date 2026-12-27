@@ -9,8 +9,8 @@
       "t": "**A diferença aparece quando você volta a um comando antigo.** O Warp dá a cada resultado sua própria caixa, com um menu para copiá-lo ou compartilhá-lo. Com o Ghostty você seleciona o que um comando imprimiu. Com o iTerm2 você pode clicar em um comando e pesquisar só sua saída."
     },
     "alt:warp:orig.intro": {
-      "h": "cd874de8d922",
-      "t": "O Warp é um terminal reconstruído em torno de blocos e um editor de texto, com um agente de codificação incluído."
+      "h": "52253da63095",
+      "t": "O Warp é um terminal repensado em torno de **blocos de comandos e um editor de texto**, com um agente de programação integrado."
     },
     "alt:warp:orig.slides[0].alt": {
       "h": "d71ec782ea31",

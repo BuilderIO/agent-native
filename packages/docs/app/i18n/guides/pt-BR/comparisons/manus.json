@@ -1,16 +1,16 @@
 {
   "units": {
     "alt:manus:lead": {
-      "h": "bb6bb8e0609f",
-      "t": "**Pensando em deixar o Manus: você quer que ele continue trabalhando depois que fechar o laptop ou prefere escolher o computador em que ele será executado?** O Manus continua trabalhando em uma tarefa de pesquisa na nuvem enquanto seu laptop está fechado. O Hermes Agent e o OpenClaw são executados em um computador que você escolhe, então essa máquina precisa ficar ligada."
+      "h": "d4acbe92a6ed",
+      "t": "O Manus executa tarefas de pesquisa na nuvem enquanto seu laptop está fechado. Se você mudar para um assistente de código aberto que executa por conta própria, **ele consegue continuar trabalhando em um horário programado sem os custos de créditos do Manus?**"
     },
     "alt:manus:overview": {
       "h": "42053d4035a4",
       "t": "O Manus é a opção hospedada: ele funciona em um navegador na nuvem, você pode acompanhar ou assumir o controle e editar os slides antes de baixá-los. O Hermes Agent e o OpenClaw rodam no computador que você escolher, então qualquer tarefa programada só acontece enquanto essa máquina estiver ligada.\n\nNo dia a dia, o que muda é quem mantém a máquina ligada, quem paga pelo modelo e quanto da configuração fica por sua conta."
     },
     "alt:manus:orig.intro": {
-      "h": "55e3d517734e",
-      "t": "O Manus é um assistente hospedado. O guia mostra como ele planeja uma tarefa e a executa em um computador na nuvem."
+      "h": "d7ffc49db094",
+      "t": "O Manus executa tarefas de pesquisa em um computador na nuvem, então **as tarefas continuam mesmo depois que você fecha o laptop**."
     },
     "alt:manus:orig.slides[0].alt": {
       "h": "76317f1cf4f5",

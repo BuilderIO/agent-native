@@ -53,8 +53,8 @@
       "t": "O Graphviz Online é uma página gratuita que organiza um mapa de conexões a partir de uma lista digitada. Plantas, wireframes e rótulos posicionados manualmente são áreas em que o OmniGraffle se diferencia."
     },
     "rev:graphviz:v.intro": {
-      "h": "69ffd56af7f8",
-      "t": "Dê ao Graphviz Online uma lista de conexões e ele desenhará a rede para você. O desafio é **manter cada caminho legível** à medida que as linhas se multiplicam."
+      "h": "9a86a661e99f",
+      "t": "Um mapa de rotas aéreas pode virar um emaranhado de linhas. O desafio é **acompanhar uma rota pelo mapa** quando o Graphviz escolhe onde cada cidade fica."
     },
     "rev:graphviz:v.good[0]": {
       "h": "6be4e98da184",

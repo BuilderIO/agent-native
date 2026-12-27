@@ -53,8 +53,8 @@
       "t": "TextureCraft est une application gratuite et open source pour peindre des modèles 3D. Son interface reprend celle de Painter : les matériaux à gauche, votre modèle au centre et les calques à droite. Elle ne peut pas lire les fichiers SPP, donc les projets Painter partagés restent dans Painter."
     },
     "rev:texturecraft:v.intro": {
-      "h": "cd99e7d45d8a",
-      "t": "TextureCraft vous permet de peindre des modèles 3D gratuitement. Si vous êtes à mi-parcours d’un projet dans Painter, le passage à TextureCraft dépend de votre capacité à **garder vos calques et masques modifiables**."
+      "h": "8b9ecab6fb71",
+      "t": "Quand vous avez commencé à peindre un modèle dans Painter, passer à TextureCraft dépend de votre capacité à **garder vos calques et masques modifiables**."
     },
     "rev:texturecraft:v.good[0]": {
       "h": "b3e6ff7d76fc",

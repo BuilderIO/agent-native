@@ -53,8 +53,8 @@
       "t": "L’application web gratuite de CADCraft convient aux plans DXF qui ne retourneront pas dans AutoCAD. Gardez AutoCAD si vos clients ont besoin de récupérer des dessins modifiables, de modèles 3D ou de jeux de feuilles liés."
     },
     "rev:cadcraft:v.intro": {
-      "h": "f6cd1bcccf80",
-      "t": "CADCraft vous permet de dessiner un plan à l’échelle et de l’imprimer gratuitement. Si un client vous envoie un dessin AutoCAD, **que reste-t-il après le retour ?**"
+      "h": "0a5434ab3885",
+      "t": "Un client vous envoie un dessin AutoCAD pour une petite modification. **Pourra-t-il encore le modifier** quand vous le lui renverrez ?"
     },
     "rev:cadcraft:v.good[0]": {
       "h": "111a755d0b57",

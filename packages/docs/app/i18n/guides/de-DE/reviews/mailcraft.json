@@ -177,8 +177,8 @@
       "t": "Kann ich jahrelange alte E-Mails übernehmen?"
     },
     "rev:mailcraft:story:old-mail.body": {
-      "h": "1d214748c7c6",
-      "t": "**Die Desktop-App von MailCraft kann ein altes Outlook-Archiv importieren, das Ergebnis bleibt jedoch eine separate Kopie.** Prüfen Sie zuerst, wo Ihre alten E-Mails gespeichert sind.\n\nWenn sie noch auf dem Server liegen, verbinden Sie das Konto in der Desktop-App von MailCraft. Wenn die einzige Kopie eine Outlook-.pst-Datei ist, kann die Desktop-App sie importieren und anzeigen, welche E-Mails übernommen wurden.\n\nEine .ost-Datei kann sie nicht öffnen.\n\n**Bewahren Sie das ursprüngliche Archiv auf.** Bei den importierten E-Mails handelt es sich um eine separate Kopie.\n\nÄnderungen werden nicht an Outlook übertragen, und MailCraft kann keine neue .pst-Datei speichern. Wir haben den Import in der Desktop-App nicht ausprobiert.\n\nIn der Agent-Native-Version weist der Importbefehl darauf hin, dass der Browser das nicht kann."
+      "h": "221d0da7965f",
+      "t": "**Die Desktop-App von MailCraft kann ein altes Outlook-Archiv importieren, das Ergebnis bleibt aber eine separate Kopie.** Prüfen Sie zuerst, wo die alten E-Mails liegen. Eine .ost-Datei kann die App nicht öffnen.\n\nWenn die E-Mails noch auf dem Server liegen, verbinden Sie das Konto dort. Wenn die einzige Kopie eine Outlook-.pst-Datei ist, importieren Sie sie in der Desktop-App und prüfen Sie, was übernommen wurde.\n\n**Bewahren Sie das Originalarchiv auf.** Die importierten E-Mails sind eine separate Kopie, Änderungen werden nicht zurück zu Outlook übertragen und MailCraft kann keine neue .pst-Datei speichern. Wir haben den Import über die Desktop-App nicht ausprobiert. Prüfen Sie daher das Ergebnis, bevor Sie sich darauf verlassen."
     },
     "rev:mailcraft:story:old-mail.img[0].alt": {
       "h": "9d55ac04bb58",
@@ -205,16 +205,16 @@
       "t": "Bei einem persönlichen Outlook.com-Konto sollten Sie Outlook weiterhin nutzen. Einladungen, Antworten und Absagen kommen möglicherweise nie an."
     },
     "rev:mailcraft:story:meetings.b[3].t[0]": {
-      "h": "b3f1efadee81",
-      "t": "MailCraft kann keine Einladungen per E-Mail von einem Gmail-Konto oder einem Kalender versenden, der nur auf Ihrem Computer gespeichert ist."
+      "h": "2b04bf7c8179",
+      "t": "Bei einem persönlichen Outlook.com-Konto sollten Sie Outlook weiter verwenden. Einladungen, Antworten und Absagen kommen möglicherweise nie an. Außerdem kann MailCraft keine Einladungen von einem Gmail-Konto oder einem Kalender versenden, der nur auf Ihrem Computer gespeichert ist."
     },
     "rev:mailcraft:story:newsletters.heading": {
       "h": "e6c36dd11520",
       "t": "Kann die App Newsletter von echten Personen fernhalten?"
     },
     "rev:mailcraft:story:newsletters.body": {
-      "h": "491a31f74c83",
-      "t": "**Gmail-Nutzerinnen und -Nutzer haben einen Vorsprung.** Die Desktop-App zeigt die Gruppen von Gmail an, darunter „Werbung“ und „Soziale Netzwerke“.\n\nBei anderen Konten erstellen Sie eine Regel, indem Sie mit der rechten Maustaste auf einen Newsletter klicken.\n\nIhre eigenen E-Mail-Regeln müssen Sie weiterhin in der Desktop-App einrichten."
+      "h": "d62e2336214d",
+      "t": "**Gmail-Nutzer haben einen Vorsprung.** Die Desktop-App zeigt die eigenen Gruppen von Gmail an, darunter Promotions und Social. Bei anderen Konten können Sie eine Regel erstellen, indem Sie mit der rechten Maustaste auf einen Newsletter klicken.\n\nIhre eigenen E-Mails müssen Sie in MailCraft weiterhin mit Regeln sortieren. Unser Split inbox Mod zeigt Direktnachrichten und Listen-E-Mails in separaten Tabs an."
     },
     "rev:mailcraft:qa[0][0]": {
       "h": "29ea1fa382f6",
@@ -391,6 +391,78 @@
     "gr:reviews/mailcraft:Microsoft Outlook:Performance.st": {
       "h": "51e3a01219f2",
       "t": "Nicht getestet"
+    },
+    "rev:mailcraft:story:meetings.b[2].img[0].alt": {
+      "h": "574a3d03d394",
+      "t": "Eine Woche mit erfundenen Besprechungen im Kalender von MailCraft"
+    },
+    "rev:mailcraft:story:newsletters.img[0].alt": {
+      "h": "fa47a3234e9d",
+      "t": "Der Posteingang von MailCraft, aufgeteilt in die Tabs Direktnachrichten und Listen-E-Mails durch unseren Split inbox Mod"
+    },
+    "rev:mailcraft:note:all-inboxes": {
+      "h": "5c43be41027f",
+      "t": "In New Outlook für Windows gibt es diese Funktion seit Ende 2026. In MailCraft heißt sie All Inboxes."
+    },
+    "rev:mailcraft:note:focused": {
+      "h": "9f59046abd56",
+      "t": "In Outlook heißt diese Funktion Focused Inbox. Wir konnten nicht bestätigen, für welche Konten sie verfügbar ist. MailCraft kann die eigenen Gruppen von Gmail anzeigen, zum Beispiel Promotions, aber nur bei Gmail-Konten. Mit selbst eingerichteten Filtern können Sie E-Mails sortieren."
+    },
+    "rev:mailcraft:note:invites": {
+      "h": "eed17f225f8c",
+      "t": "MailCraft versendet Einladungen und verfolgt Antworten bei Microsoft 365-Geschäftskonten. Exchange-Server werden als Vorschau unterstützt, Einladungen von Outlook.com-Konten kommen möglicherweise nicht an und Einladungen aus einem Kalender, der auf Ihrem Computer gespeichert ist, kann die App nicht versenden."
+    },
+    "rev:mailcraft:note:rules": {
+      "h": "04d2916cf8bd",
+      "t": "In MailCraft bleiben die Regeln eines Microsoft-Kontos auf dem Microsoft-Server, wenn sie dort ausgeführt werden können. Andere Regeln laufen auf Ihrem Computer. Lassen Sie die App daher geöffnet."
+    },
+    "rev:mailcraft:note:snooze": {
+      "h": "3f53939b4611",
+      "t": "Auf dem Mac kann Outlook eine Nachricht zu einem von Ihnen gewählten Zeitpunkt zurück in den Posteingang verschieben. MailCraft hat noch keine Schlummerfunktion, Sie können aber eine Erinnerung für eine Nachricht einrichten."
+    },
+    "rev:mailcraft:note:send-later": {
+      "h": "639ca698f209",
+      "t": "In Outlook für Mac heißt diese Funktion Schedule Send. MailCraft speichert die Nachricht bis zum Versandzeitpunkt auf Ihrem Computer. Ist die App dann geschlossen, wird die Nachricht erst später gesendet, wenn Sie MailCraft das nächste Mal öffnen."
+    },
+    "rev:mailcraft:note:other-mail": {
+      "h": "30dfd5751324",
+      "t": "MailCraft funktioniert mit Gmail, Yahoo und anderen E-Mail-Diensten, die IMAP verwenden, einem gängigen Standard für Mail-Apps. Entwürfe, die Sie dort schreiben, bleiben auf diesem Computer. Sie finden sie also nicht auf Ihrem Smartphone."
+    },
+    "rev:mailcraft:note:google-calendar": {
+      "h": "400914913d42",
+      "t": "Outlook für Mac synchronisiert Google-Kalender. Unter Windows erfordert das Synchronisierungstool von Google ein Workspace-Konto. MailCraft kann einen solchen Kalender nur über einen Weblink anzeigen. Sie können ihn dort also nicht ändern."
+    },
+    "rev:mailcraft:note:shared": {
+      "h": "06961ca98ebc",
+      "t": "In Outlook für Mac können Sie ein freigegebenes Postfach öffnen, wenn Sie die Berechtigung dazu haben. In MailCraft benötigen Sie dafür ein Geschäfts- oder Schulkonto. Die Funktion ist mit Microsoft 365 verfügbar, aber noch nicht mit einem Exchange-Server."
+    },
+    "rev:mailcraft:note:rooms": {
+      "h": "35e7fe05fa5b",
+      "t": "Outlooks Room Finder verwendet die Raumlisten Ihrer Organisation. MailCraft kann anzeigen, wann Personen verfügbar sind, aber keine Räume."
+    },
+    "rev:mailcraft:note:encrypted": {
+      "h": "3af6c36bc956",
+      "t": "Outlook für Mac unterstützt S/MIME mit einem Zertifikat. Die Desktop-App von MailCraft kann E-Mails signieren und verschlüsseln. Dateien, die an eine verschlüsselte Nachricht angehängt sind, können Sie derzeit jedoch noch nicht öffnen oder speichern."
+    },
+    "rev:mailcraft:note:pst": {
+      "h": "fd18eb3ce22f",
+      "t": "Outlook für Mac bietet einen Importbefehl für Windows-.pst-Archive. Die Desktop-App von MailCraft importiert die Datei, kann aber keine solche Datei speichern. Die Agent-Native-Version kann sie nicht importieren."
+    },
+    "rev:mailcraft:note:m365": {
+      "h": "2498b3e33ec8",
+      "t": "Die Desktop-App von MailCraft kann eine Verbindung herstellen, möglicherweise muss Ihr Unternehmen sie vorher genehmigen. Die Agent-Native-Version kann das nicht."
+    },
+    "rev:mailcraft:note:outlook-com": {
+      "h": "aca136cb2fb1",
+      "t": "MailCraft kann diese E-Mails empfangen. Bei vielen neueren Konten hat Microsoft den Versand über andere Apps deaktiviert, sodass Nachrichten im Postausgang warten. Besprechungseinladungen und Antworten, die Sie senden, kommen möglicherweise nicht an."
+    },
+    "rev:mailcraft:note:phone": {
+      "h": "7854d5eb532d",
+      "t": "MailCraft hat eine Android-App nur für Microsoft-Konten und keine App für das iPhone. Richten Sie Benachrichtigungen auf Ihrem Smartphone zusätzlich in einer anderen App ein."
+    },
+    "rev:mailcraft:note:linux": {
+      "h": "2d77f7847038",
+      "t": "Unter Linux verwenden Sie Outlook im Browser. Die inoffizielle Linux-App verpackt die Webversion. MailCraft hat eine eigene Linux-App."
     }
   }
 }

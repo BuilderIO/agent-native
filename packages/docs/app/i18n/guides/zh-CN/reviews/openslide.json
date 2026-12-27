@@ -53,8 +53,8 @@
       "t": "Open Slide 可以手动在 Agent-Native 中制作新的宽屏演示文稿，也可以在终端中通过 Claude Code 和 Codex 制作，无需导入现有 PowerPoint (.pptx) 文件。"
     },
     "rev:openslide:v.intro": {
-      "h": "c193c221e6c6",
-      "t": "Open Slide 是一款免费的演示文稿编辑器，您可以手动制作演讲稿，也可以借助编码代理来制作。**您把幻灯片发给同事后，他们能在 PowerPoint 中编辑多少内容**？"
+      "h": "8f10aa00870d",
+      "t": "幻灯片已经做好，但同事需要在演讲前更新。**他们能在 PowerPoint 中编辑多少内容？**"
     },
     "rev:openslide:v.good[0]": {
       "h": "776978049b7c",

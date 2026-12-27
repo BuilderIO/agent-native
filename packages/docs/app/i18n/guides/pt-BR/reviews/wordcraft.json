@@ -53,8 +53,8 @@
       "t": "O WordCraft é um processador de texto gratuito com guias, estilos e ferramentas de revisão do Word, para documentos que você escreve e edita por conta própria. Ele não executa macros do Word nem permite editar documentos ao vivo com colegas."
     },
     "rev:wordcraft:v.intro": {
-      "h": "c7243f003f00",
-      "t": "O WordCraft é um processador de texto gratuito com guias familiares do Word. Se um relatório tiver tabelas e imagens, **os números das páginas continuarão iguais** quando um colega abri-lo no Word?"
+      "h": "dcb555325b3b",
+      "t": "Se um relatório tiver tabelas e imagens, **a numeração das páginas ainda vai bater** quando um colega abri-lo no Word?"
     },
     "rev:wordcraft:v.good[0]": {
       "h": "ce9bb7a76d4a",

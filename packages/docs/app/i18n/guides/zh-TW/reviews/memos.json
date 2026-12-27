@@ -53,8 +53,8 @@
       "t": "Memos 是一個私人短筆記串流，支援檢查清單、表格和標籤，可在自己的電腦或伺服器上使用。看看從 Apple Notes 搬過來需要做些什麼。"
     },
     "rev:memos:v.intro": {
-      "h": "7579e57ca0c7",
-      "t": "Memos 將短篇備忘錄和檢查清單整理成可搜尋的動態消息。自行架設後，您需要負責**確保備忘錄隨時可用並做好備份**。"
+      "h": "329b036d5b8e",
+      "t": "自行維護筆記動態消息，代表您要負責**讓每則筆記都能存取並做好備份**。Apple Notes 封存檔也不會自動匯入，共用檢查清單的運作方式也不同。"
     },
     "rev:memos:v.good[0]": {
       "h": "c133f401f7c1",
@@ -229,8 +229,8 @@
       "t": "Memos 免費嗎？"
     },
     "rev:memos:qa[0][1]": {
-      "h": "05a44f218147",
-      "t": "是，所有功能都免費。只有在您決定租用伺服器時才需要付費。"
+      "h": "943afb62d017",
+      "t": "**可以，全部都免費。** 只有在您決定租用伺服器時才需要付費。"
     },
     "rev:memos:qa[0][2]": {
       "h": "7950fcf0a7d4",
@@ -241,8 +241,8 @@
       "t": "Memos 能在手機上使用嗎？"
     },
     "rev:memos:qa[1][1]": {
-      "h": "c052fdb93f94",
-      "t": "可以，在手機瀏覽器中使用即可，但手機必須能連上執行 Memos 的電腦。電腦關機時，瀏覽器就無法連到筆記。其他人也有開發手機應用程式，例如 Moe Memos，支援離線使用。"
+      "h": "5f9ad18d4bbc",
+      "t": "**可以，在手機瀏覽器上使用，只要手機能連上您的伺服器即可。** 如果那台電腦關機，瀏覽器就無法存取您的筆記，不過 Moe Memos 等第三方應用程式可以離線使用。"
     },
     "rev:memos:qa[1][2]": {
       "h": "70b6e727aea9",
@@ -277,8 +277,8 @@
       "t": "Memos 可以掃描紙本或記錄手寫內容嗎？"
     },
     "rev:memos:qa[4][1]": {
-      "h": "81d0f7d68cce",
-      "t": "您可以附加照片、在照片上標註，或另外畫草圖。我們尚未試用 Memos 的繪圖功能。若要掃描紙本並直接在備忘錄中手寫，請使用 Apple Notes。"
+      "h": "2b91951769aa",
+      "t": "**如果您要直接在筆記中掃描或手寫，請使用 Apple Notes。** Memos 可以附加照片、在照片上標註，或另外畫一張草圖，不過我們還沒試用它的繪圖工具。"
     },
     "rev:memos:qa[4][2]": {
       "h": "cb356457f310",
@@ -379,6 +379,130 @@
     "gr:reviews/memos:Apple Notes:Overall.st": {
       "h": "6cd49c0652e4",
       "t": "目前無法測試"
+    },
+    "rev:memos:story:capture-and-platforms.heading": {
+      "h": "f95a3c545648",
+      "t": "Memos 在 Windows、Linux 和手機上都好用嗎？"
+    },
+    "rev:memos:story:capture-and-platforms.b[0].t[0]": {
+      "h": "93a6a5c43c84",
+      "t": "**可以，只要裝置能連上您的伺服器，就能在 Windows、Linux、Mac 或手機上的任何瀏覽器使用。** Apple Notes 沒有 Windows 或 Linux 版應用程式，只能透過瀏覽器使用 iCloud.com。"
+    },
+    "rev:memos:story:capture-and-platforms.b[1].t[0]": {
+      "h": "40fb8e7902c5",
+      "t": "您可以貼上螢幕截圖、錄製音訊（若管理員連接 AI 服務，還能轉錄文字），或透過公開連結分享筆記。有些使用者會搭配 "
+    },
+    "rev:memos:story:capture-and-platforms.b[1].t[1]": {
+      "h": "13afb0f8a715",
+      "t": "Moe Memos"
+    },
+    "rev:memos:story:capture-and-platforms.b[1].t[2]": {
+      "h": "68b1e15406e7",
+      "t": "，在手機上離線使用自架的 Memos；也可以透過 Tailscale 或 WireGuard 等私人 VPN 連線到伺服器。"
+    },
+    "rev:memos:story:capture-and-platforms.b[2].t[0]": {
+      "h": "1d006102654f",
+      "t": "**需要注意的是：** Memos 不會自動儲存編輯內容，忘記儲存可能會遺失變更；在同一個動態消息中瀏覽多年的筆記，也可能會覺得速度慢。Agent-Native 版本會將所有筆記存放在單一 Mac 上的一個本機 SQLite 檔案中，不需要網路伺服器。"
+    },
+    "rev:memos:qa[5][0]": {
+      "h": "19bcc82cb1ad",
+      "t": "可以為 Memos 加入缺少的工具嗎？"
+    },
+    "rev:memos:qa[5][1]": {
+      "h": "91224dc7708d",
+      "t": "**Carry unfinished 和 Split headings 已可作為模組使用。** Carry unfinished 會將筆記中尚未勾選的待辦事項複製到一則新的關聯備忘錄；Split headings 會先顯示預覽，再依照 Markdown 標題將一則長筆記拆成多則關聯備忘錄。"
+    },
+    "rev:memos:qa[5][2]": {
+      "h": "545a1701f224",
+      "t": "模組介紹"
+    },
+    "rev:memos:rep:fb[0].love": {
+      "h": "7add24cebd5c",
+      "t": "**Apple Notes 能讓 iPhone、iPad 和 Mac 保持同步，也讓分享變得簡單。** 有人說它「在不同裝置間運作得非常好」，也有人稱讚分享「簡單得不得了，其他工具都比不上」。"
+    },
+    "rev:memos:rep:fb[0].miss": {
+      "h": "d6e3a1d848e1",
+      "t": "**同時編輯清單時會出問題，表格也有錯誤。** 有人表示兩個人同時編輯共享購物清單時，內容會「亂成一團」；也有人反映桌面版的表格列會逐漸消失。"
+    },
+    "rev:memos:rep:fb[0].q[0].text": {
+      "h": "69e1fb16e09c",
+      "t": "Apple Notes 和 Reminders 完全夠用，而且在不同裝置間運作得非常好"
+    },
+    "rev:memos:rep:fb[0].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "rev:memos:rep:fb[0].q[1].text": {
+      "h": "8f157c85934c",
+      "t": "最新版的 Apple Notes 真的很好用，分享也簡單得不得了，其他工具都比不上。而且免費，太棒了"
+    },
+    "rev:memos:rep:fb[0].q[1].source": {
+      "h": "19fd1a0513ed",
+      "t": "Bluesky，2023 年 4 月"
+    },
+    "rev:memos:rep:fb[0].q[2].text": {
+      "h": "99e66d46e8c4",
+      "t": "我用它和太太分享購物清單之類的東西。如果我在她也編輯時修改內容，清單就會亂成一團。"
+    },
+    "rev:memos:rep:fb[0].q[2].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News，2024"
+    },
+    "rev:memos:rep:fb[0].q[3].text": {
+      "h": "cc7b66d00000",
+      "t": "為什麼 Apple Notes 桌面版會這樣？如果使用表格，最後幾列就會開始逐漸消失。每則筆記裡的每個表格都會發生這個問題。這個問題至少已經存在 4 年了。"
+    },
+    "rev:memos:rep:fb[0].q[3].source": {
+      "h": "b56190a7aca7",
+      "t": "Bluesky，2024 年 4 月"
+    },
+    "rev:memos:rep:fb[1].love": {
+      "h": "caa959342571",
+      "t": "**Memos 重視時間，也很適合輕鬆自架。** 有位使用者說，這是他第一個全心投入使用、並將時間視為核心功能的筆記應用程式；另一位則稱它「很適合快速記下筆記和想法」。"
+    },
+    "rev:memos:rep:fb[1].miss": {
+      "h": "ce942a93958b",
+      "t": "**共享核取清單、匯出和尋找舊筆記。** 有人說其他使用者無法勾選共享清單中的項目；有人不太清楚如何匯出；還有人覺得在無限捲動的內容中很難找到舊筆記。"
+    },
+    "rev:memos:rep:fb[1].q[0].text": {
+      "h": "2dddb04b6d00",
+      "t": "這是我第一個全心投入使用、而且似乎將時間視為核心功能的筆記應用程式"
+    },
+    "rev:memos:rep:fb[1].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025"
+    },
+    "rev:memos:rep:fb[1].q[1].text": {
+      "h": "325f0ad65820",
+      "t": "這就是個人版 Twitter，很適合快速記下筆記和想法。"
+    },
+    "rev:memos:rep:fb[1].q[1].source": {
+      "h": "74ecb215a6cf",
+      "t": "Bluesky，2025 年 3 月"
+    },
+    "rev:memos:rep:fb[1].q[2].text": {
+      "h": "1dce1eeaab02",
+      "t": "上次試用 usememos 時，我搞不清楚怎麼匯出筆記，讓我有點不放心"
+    },
+    "rev:memos:rep:fb[1].q[2].source": {
+      "h": "e37973a1dc15",
+      "t": "Lemmy，2025 年 8 月"
+    },
+    "rev:memos:rep:fb[1].q[3].text": {
+      "h": "971c46bbedec",
+      "t": "最近才發現，我的 Memos 執行個體上的其他使用者無法編輯我分享給他們的筆記。他們甚至不能勾選清單中的核取方塊"
+    },
+    "rev:memos:rep:fb[1].q[3].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub，2026"
+    },
+    "rev:memos:note:same-notes-everywhere": {
+      "h": "ff0f2b6476b3",
+      "t": "開啟 iCloud 後，Apple Notes 會自動同步到您的 Apple 裝置。自架的 Memos 可透過任何能連上伺服器的瀏覽器開啟；Agent-Native 版本則會將筆記存放在一台 Mac 上。"
+    },
+    "rev:memos:note:format-text": {
+      "h": "b2783f07f8ea",
+      "t": "兩者都支援標題、粗體文字和清單。Memos 除了 Markdown，也提供格式工具列和快捷鍵。"
     }
   }
 }

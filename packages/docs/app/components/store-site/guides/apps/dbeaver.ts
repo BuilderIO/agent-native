@@ -57,13 +57,20 @@ export const dbeaver: AppGuide = {
     "**DBeaver Community shows where two database schemas differ.** To generate the SQL that makes them match, you need Enterprise or Ultimate.\n\nThose editions can also check whether two tables hold the same rows. DataGrip includes both tools.",
   performance: datagripPerformance.summary,
   compatibility: {
-    heading: "Can I bring my database connections over?",
+    heading: "Can I bring my SQL files and connections over?",
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "Your data stays in the database, so DBeaver can run alongside your current app until the connections are set up.",
+        "The grade covers only opening SQL files. You can keep using your current app while you set up connections in DBeaver.",
       columns: ["Result", "What to expect"],
       rows: [
+        {
+          app: "Saved SQL files",
+          cells: [
+            { status: "verified", text: "10 of 10 opened" },
+            "DBeaver opened all ten files in editor tabs. We didn’t connect to a database or run the SQL.",
+          ],
+        },
         {
           app: "DataGrip project",
           cells: [
@@ -87,7 +94,7 @@ export const dbeaver: AppGuide = {
         },
       ],
     },
-    body: "Keep the project folder so you can **import your DataGrip project into DBeaver**.",
+    body: "**Keep your DataGrip project folder** if you want to import its connections.",
     evidence: {
       label: "How DBeaver imports connections",
       href: "https://github.com/dbeaver/dbeaver/wiki/How-to-import-Connections-from-External-Tools",
@@ -98,6 +105,9 @@ export const dbeaver: AppGuide = {
   feedback:
     "This review covers DBeaver Community for Mac. We used the makers’ documentation for project imports, comparison tools, SQL suggestions, toolbar settings and AI chat.",
   method: [
+    [
+      "We opened 10 published SQL files in DBeaver Community 26.3.1 on Linux and checked the editor tabs and the file-open log.",
+    ],
     [
       "We checked how version 26.3.1 displayed 50,000 rows after we raised the limit from 200. We measured one pause with PostgreSQL and two with SQLite.\n\nThe waits were about 20 seconds with PostgreSQL and about eight with SQLite.",
     ],

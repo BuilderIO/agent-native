@@ -9,8 +9,8 @@
       "t": "2026年12月评测 · Alpha"
     },
     "rev:lightcraft:intro": {
-      "h": "20267da31f2b",
-      "t": "LightCraft 是一款免费的编辑器，可在一台电脑上整理和处理一组照片。从 Lightroom 切换过来，**色彩一致性和全尺寸导出**都要经受考验。"
+      "h": "c7115694f7b2",
+      "t": "把一组照片从 Lightroom 迁出，不只是打开 RAW 文件。你还需要为客户保留**一致的色彩和原尺寸导出**。"
     },
     "rev:lightcraft:choice": {
       "h": "47ad58cdca69",
@@ -57,8 +57,8 @@
       "t": "LightCraft 的布局让人感觉很熟悉，和 Lightroom 类似。我们测试的网页版在导出大型 RAW 文件时崩溃了，因此目前已暂停 Get。"
     },
     "rev:lightcraft:v.intro": {
-      "h": "20267da31f2b",
-      "t": "LightCraft 是一款免费的编辑器，可在一台电脑上整理和处理一组照片。从 Lightroom 切换过来，**色彩一致性和全尺寸导出**都要经受考验。"
+      "h": "c7115694f7b2",
+      "t": "把一组照片从 Lightroom 迁出，不只是打开 RAW 文件。你还需要为客户保留**一致的色彩和原尺寸导出**。"
     },
     "rev:lightcraft:v.good[0]": {
       "h": "ef3a42ccd28d",
@@ -587,6 +587,126 @@
     "gr:reviews/lightcraft:LightCraft:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "未测试"
+    },
+    "rev:lightcraft:note:open-raw-photos": {
+      "h": "631937bede50",
+      "t": "LightCraft 支持大多数 Canon、Nikon、Sony、Fujifilm 和 Panasonic 文件。LightCraft 0.23.0 for Mac 能打开我们的 Canon RAW 照片。对于经过压缩的 Olympus 和 OM System 文件、Nikon High Efficiency 文件，以及部分未压缩的 Nikon 文件，LightCraft 只能打开 JPEG 预览。转移拍摄素材前，请先检查您的相机。在 0.23.0 网页版中，五张单独的照片（最高 42 megapixels）都能按原尺寸导出；但包含一张 42-megapixel 照片的批次中有 6 of 8 次导出失败，45 到 60 megapixels 的四次单张导出也全部失败。重新打开后，我们的编辑内容仍然保留。"
+    },
+    "rev:lightcraft:note:import-photos": {
+      "h": "6ea6b512e215",
+      "t": "两款应用都可以从文件夹或存储卡导入一次拍摄的照片。LightCraft 还可以直接为原位置的文件建立目录，但我们尚未检查这里提供的版本是否支持此功能。"
+    },
+    "rev:lightcraft:note:light-and-color": {
+      "h": "22d4f7645af2",
+      "t": "两款应用都可以调整曝光、对比度、高光、阴影和饱和度。我们在 Mac 上调整了曝光、高光、阴影和鲜艳度；还在 LightCraft 0.23.0 网页版中，逐张提高了九张 RAW 照片的曝光。"
+    },
+    "rev:lightcraft:note:white-balance": {
+      "h": "24928d0346f7",
+      "t": "在 Lightroom 和 LightCraft 中，您可以调整色温和色调，也可以用吸管选取中性色点。我们在 0.22.0 网页版中试用了 Temp 滑块，没有在 0.23.0 中测试。"
+    },
+    "rev:lightcraft:note:hand-drawn-masks": {
+      "h": "2278d6ec0f5d",
+      "t": "Adobe Lightroom 和 LightCraft 都有画笔、用于天空的直线渐变，以及用于人脸或光线的圆形渐变。我们在两款 Mac 应用和 LightCraft 网页版中试用了直线渐变。"
+    },
+    "rev:lightcraft:note:straighten": {
+      "h": "57ee3a1355ad",
+      "t": "Adobe Lightroom 和 LightCraft 都有裁剪工具和用于校正倾斜墙面的滑块。LightCraft 的自动拉直功能有时无法正确处理真实建筑，因此您可能需要使用滑块。"
+    },
+    "rev:lightcraft:note:bring-lightroom-presets": {
+      "h": "d4d261fadb9f",
+      "t": "LightCraft 桌面应用可以导入这些文件，但无法读取 Adobe 自有的色彩配置文件。依赖这些文件之前，请先检查几个样本。"
+    },
+    "rev:lightcraft:note:export-photo": {
+      "h": "d6d2ae043a86",
+      "t": "两款应用都可以调整 JPEG 的尺寸和画质。LightCraft 0.23.0 网页版将五张单独的 RAW 照片（最高 42 megapixels）都按原尺寸导出。包含一张 42-megapixel 照片的批次，8 次尝试中有 6 次失败；45 到 60 megapixels 的四次单张导出也全部失败。"
+    },
+    "rev:lightcraft:note:ratings-and-flags": {
+      "h": "79a58c93c374",
+      "t": "两款应用都可以给喜欢的照片评分，并标记不需要的照片。在 Mac 上，有些键盘快捷键有所不同。"
+    },
+    "rev:lightcraft:note:compare-two-photos": {
+      "h": "4b7eba78a390",
+      "t": "Lightroom 和 LightCraft for Mac 可以同步放大两张照片，以比较对焦情况。"
+    },
+    "rev:lightcraft:note:copy-edits": {
+      "h": "2da5529b7c31",
+      "t": "先调整一张照片，再将它的设置粘贴到其他照片上。"
+    },
+    "rev:lightcraft:note:albums": {
+      "h": "061598ee7f4e",
+      "t": "Adobe Lightroom 和 LightCraft 都可以根据评分或相机等规则，自动为您整理相册。"
+    },
+    "rev:lightcraft:note:find-by-date-or-keyword": {
+      "h": "4cfee1bc1658",
+      "t": "Lightroom 可以按日期、关键词或相机型号筛选。LightCraft 桌面版有 Keywords 和 By Date 视图，但我们尚未检查其网页版是否支持这些视图。"
+    },
+    "rev:lightcraft:note:clean-up-noise": {
+      "h": "fd2f3701f826",
+      "t": "LightCraft 桌面应用有一个开关，可清理大多数相机拍摄的 RAW 文件，但不支持 Fujifilm X-Trans 文件或 JPEG。除非您添加 AI 模型，否则它不会使用 AI 模型。Lightroom 和 LightCraft 也都有可手动调整的降噪滑块。"
+    },
+    "rev:lightcraft:note:remove-objects": {
+      "h": "f2ad300692c8",
+      "t": "LightCraft 会用照片附近的内容填补选定区域，适合清除灰尘和小瑕疵。Lightroom 还可以生成新细节来填补较大的区域。"
+    },
+    "rev:lightcraft:note:select-sky-or-subject": {
+      "h": "eed717a9a3b2",
+      "t": "对于大多数照片，LightCraft 的 Sky 和 Subject 按钮采用简单规则处理，不使用 AI 模型。在网页版中处理一张湖景照片时，天空选择区域也包含了山脉。LightCraft 桌面应用还可以选择您点击或描述的对象，但您得先自行获取并设置一个大型 AI 模型。"
+    },
+    "rev:lightcraft:note:select-parts-of-a-person": {
+      "h": "294d1931c6ab",
+      "t": "Lightroom 会识别每个人物，并让您选择要调整的对象。在 LightCraft 中，您需要手动刷选对应区域。"
+    },
+    "rev:lightcraft:note:merge-photos": {
+      "h": "638e41221ecf",
+      "t": "LightCraft 可以制作全景图并合并曝光以生成 HDR，但合并后的照片无法使用一键降噪功能。请改用降噪滑块。如果 JPEG 缺少曝光时间信息，合并结果会保留相机调整过的亮度。"
+    },
+    "rev:lightcraft:note:help-picking-the-best": {
+      "h": "27725dfbe3b7",
+      "t": "Adobe Lightroom 和 LightCraft 都可以将相似照片分组，并识别模糊照片。LightCraft 无法判断某人是否闭着眼睛。"
+    },
+    "rev:lightcraft:note:find-people": {
+      "h": "a2a542aac1ec",
+      "t": "LightCraft 桌面应用需要额外下载内容，才能识别人脸并建议姓名。"
+    },
+    "rev:lightcraft:note:move-a-classic-catalog": {
+      "h": "affd8b942756",
+      "t": "Lightroom 会保留智能收藏集、文件夹结构和编辑历史。LightCraft 桌面应用会将智能收藏集转换为普通相册，还可能改变已编辑照片的外观。这里提供的版本无法导入 Lightroom 目录。"
+    },
+    "rev:lightcraft:note:print-photos": {
+      "h": "6e04841ecbec",
+      "t": "通过 Adobe 购买后附带的 Lightroom Classic 可以直接打印。LightCraft 桌面应用可以排版并为您保存 PDF，供您打印。"
+    },
+    "rev:lightcraft:note:enlarge-with-ai": {
+      "h": "499cb6d39184",
+      "t": "Lightroom 的 Super Resolution 会将照片的宽度和高度各扩大一倍。LightCraft 没有对应功能。"
+    },
+    "rev:lightcraft:note:shoot-while-connected": {
+      "h": "b89e008311e9",
+      "t": "拍摄时，Lightroom 可以将每张照片直接保存到电脑。使用 LightCraft 时，您需要之后再导入存储卡中的照片。"
+    },
+    "rev:lightcraft:note:edit-video": {
+      "h": "1849e0c34124",
+      "t": "LightCraft 可以列出您的视频片段，但无法播放或编辑。"
+    },
+    "rev:lightcraft:note:use-without-an-account": {
+      "h": "547c215bb2a6",
+      "t": "免费试用一周后，Lightroom 需要 Adobe 方案。LightCraft 始终无需登录。"
+    },
+    "rev:lightcraft:note:linux": {
+      "h": "3b65c0f137cf",
+      "t": "Adobe Lightroom 和 LightCraft 都可以在 Mac 和 Windows 上运行。LightCraft 还有 Linux 版本。"
+    },
+    "rev:lightcraft:note:share-web-galleries": {
+      "h": "a84fe5fa8c22",
+      "t": "Lightroom 可以为朋友或客户生成相册链接。使用 LightCraft 时，您需要导出照片，再通过其他方式分享。"
+    },
+    "rev:lightcraft:note:cloud-sync": {
+      "h": "55f61caed9f2",
+      "t": "Lightroom 会将原始照片存储在线上，并在每台设备上显示。LightCraft 将照片库保存在一台电脑上，因此您需要自行备份。"
+    },
+    "rev:lightcraft:note:edit-on-a-phone": {
+      "h": "1d0009be8ba5",
+      "t": "Lightroom 有适用于 iPhone、iPad 和 Android 的应用。LightCraft 适用于电脑。"
     }
   }
 }

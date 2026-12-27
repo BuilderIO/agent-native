@@ -9,8 +9,8 @@
       "t": "**Les trois modifient votre projet, exécutent ses tests et montrent les changements sans quitter la conversation.** Claude Code peut le faire à côté de votre fichier dans VS Code, et OpenCode dans son application de bureau. Codex CLI fonctionne dans un terminal, et ses créateurs indiquent que vous pouvez aussi poursuivre dans son application de bureau ou sur Codex Cloud."
     },
     "alt:claude-code:orig.intro": {
-      "h": "7ca9666a61e1",
-      "t": "Claude Code est l’agent de programmation d’Anthropic pour les modèles Claude. Vous pouvez l’utiliser avec une formule Claude payante à partir de Pro, ou payer à l’usage de l’API."
+      "h": "bd837983a393",
+      "t": "**Claude Code est l’agent de codage d’Anthropic pour les modèles Claude.** Vous pouvez l’utiliser avec un abonnement Claude payant à partir de Pro, ou payer à l’usage de l’API."
     },
     "alt:claude-code:orig.slides[0].alt": {
       "h": "ee6e11ac2cda",

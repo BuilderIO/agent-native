@@ -9,8 +9,8 @@
       "t": "**3つとも、会話を続けながらプロジェクトを編集し、テストを実行して、変更内容を表示できます。** Claude Code は VS Code でファイルの横に表示でき、OpenCode はデスクトップアプリで使えます。Codex CLI はターミナルで動作し、開発元によると、デスクトップアプリや Codex Cloud でも続けて作業できます。"
     },
     "alt:claude-code:orig.intro": {
-      "h": "7ca9666a61e1",
-      "t": "Claude Code は、Claude モデル向けの Anthropic のコーディングエージェントです。Pro 以上の有料 Claude プランで利用するか、API の使用量に応じて支払えます。"
+      "h": "bd837983a393",
+      "t": "**Claude Codeは、Claudeのモデル向けにAnthropicが提供するコーディングエージェントです。**Proから始まる有料のClaudeプラン、またはAPI利用料を支払って使えます。"
     },
     "alt:claude-code:orig.slides[0].alt": {
       "h": "ee6e11ac2cda",
