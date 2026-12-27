@@ -5,6 +5,12 @@ export const googleCalendar: OriginalGuide = {
   slug: "google-calendar",
   name: "Google Calendar",
   icon: "/store-preview/brands/google-calendar.png",
+  window: {
+    src: "/store-preview/guides/originals/google-calendar.jpg",
+    alt: "Google Calendar showing five events in a week, from studio planning to Friday wrap-up",
+    width: 1512,
+    height: 945,
+  },
   slides: [
     {
       src: "/store-preview/guides/google-calendar-alternatives/google-calendar-booking-setup-by-google.webp",

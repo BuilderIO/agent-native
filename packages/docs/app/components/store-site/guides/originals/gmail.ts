@@ -5,6 +5,12 @@ export const gmail: OriginalGuide = {
   slug: "gmail",
   name: "Gmail",
   icon: "/store-preview/brands/gmail.png",
+  window: {
+    src: "/store-preview/guides/originals/gmail.jpg",
+    alt: "An unsent Gmail draft with an agenda for a design workshop",
+    width: 1320,
+    height: 825,
+  },
   slides: [
     {
       src: "/store-preview/guides/gmail-alternatives/gmail-compose-by-google.webp",
