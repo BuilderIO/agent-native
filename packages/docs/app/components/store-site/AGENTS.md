@@ -41,6 +41,7 @@ These apply when writing or checking listings, mods, reviews, comparisons, ranki
 - Aim for two sentences or fewer in a paragraph. Never drop a limit, failure or safety warning to get there.
 - Put the key takeaway in white with `**…**`, once in the opening text and once in each section. In the intro highlight the stakes. Elsewhere mark the specific conclusion a reader should remember, usually a short sentence or phrase, and never a whole paragraph, a label or metadata. Read alone, the marked phrases should give a fair summary, limits included. Use the marks only where the page renders them with `Highlights`; elsewhere the asterisks show.
 - Write performance openings around what felt quick or slow, compared with which app, and where the difference mattered. Name any major competitor missing from the timings.
+- Keep grade rows to labels and grades. Keep report counts with user feedback and file counts and edition notes in the details. Check that a full row fits on desktop and groups cleanly on phones.
 - In user feedback, keep each quote exact. Set `emphasis` to a short verbatim phrase that carries the point, including any necessary qualifier. Keep source links secondary. Prefer distinct firsthand voices from different sites and discussions when they support the same takeaway. Never pad a sample for variety.
 - In “What to expect” cells, use occasional `**…**` for a consequential limit or next step.
 - Back every comparison with a specific difference you checked. If the original is the safer choice, name the feature that makes it so.

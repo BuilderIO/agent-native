@@ -1204,7 +1204,7 @@ it("grades feedback without a feature column and keeps the sample size", () => {
   expect(product.cells[0]?.value).toBeUndefined();
 });
 
-it("shows ungraded user feedback from the first reports on", () => {
+it("keeps ungraded report counts out of an app’s grade row", () => {
   const product = appGrades(
     app,
     "PhotoCraft",
@@ -1227,14 +1227,15 @@ it("shows ungraded user feedback from the first reports on", () => {
         }}
       />,
     );
-    return view.container.textContent;
+    return view.container;
   };
-  // oracle-change: Steve approved showing the counts from the first report on, on December 24, 2026.
-  // oracle-change: Without a letter, the row shows only the count.
-  // oracle-change: The Overall panel names the missing grade now that it counts.
-  expect(feedback(9)).toContain("User feedback isn’t graded.");
-  expect(feedback(9)).toContain("19 reports");
-  expect(feedback(10)).toContain("20 reports");
+  // oracle-change: Counts stay in feedback details, including for small samples.
+  for (const n of [9, 10]) {
+    const row = feedback(n);
+    expect(row.textContent).toContain("User feedback isn’t graded.");
+    expect(row.querySelector("button[aria-controls]")).toBeNull();
+    expect(row.textContent).not.toContain(n + 10 + " reports");
+  }
 });
 
 // oracle-change: Reasons now cover individual cells as well as empty columns.
