@@ -3308,3 +3308,6 @@ guides/lightcraft/web-library-backup.webp
   Detail of our LightCraft web 0.23.0 screenshot in Chrome on macOS after backing up one edited RAW photo.
   Heath at sunrise (IMG_8994) by Kees, CC0.
   https://discuss.pixls.us/t/13804
+
+guides/mailcraft/new-meeting-local.webp
+  Our screenshot of MailCraft 0.19.0 on macOS, cropped to the New Meeting controls. Local calendar with fictional attendees. No account connected and no invitation sent.
