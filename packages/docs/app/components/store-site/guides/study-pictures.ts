@@ -127,6 +127,10 @@ export function reviewMedia(review: AppGuide) {
   const app = (review.pairs ? [review.pairs.slides[0]] : review.slides).filter(
     available,
   );
+  const originalWindow =
+    original.window && !used.has(file(original.window.src))
+      ? original.window
+      : undefined;
   const other = (
     review.pairs
       ? [review.pairs.slides[1]]
@@ -142,7 +146,7 @@ export function reviewMedia(review: AppGuide) {
     opening(app[0]);
   const second =
     review.pairs?.windows[1] ??
-    original.window ??
+    originalWindow ??
     opening(
       other.find(
         (slide) =>
