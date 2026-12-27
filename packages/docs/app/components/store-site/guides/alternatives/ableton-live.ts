@@ -170,7 +170,7 @@ export const abletonLiveAlternatives: AlternativesGuide = {
           alt: "Four parts in different colors in Helio’s note editor, with A Dorian and A Ionian named along the top",
         },
         {
-          src: "/store-preview/guides/ableton-live/helio-versions.webp",
+          src: "/store-preview/guides/ableton-live/helio-versions.webp?v=f8442c49af",
           alt: "Helio’s Versions page, with a list of changed tracks on the left and the project’s start on the right",
         },
       ],
