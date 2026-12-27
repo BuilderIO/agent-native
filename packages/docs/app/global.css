@@ -2378,6 +2378,16 @@ hr {
   background: var(--code-bg);
 }
 
+.code-block[data-wrap] pre,
+.code-block[data-wrap] pre code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.code-block[data-wrap] pre {
+  padding-inline-end: 48px;
+}
+
 .code-block[data-collapsed] pre,
 .code-block[data-collapsed] .shiki {
   border-bottom-right-radius: 0;
