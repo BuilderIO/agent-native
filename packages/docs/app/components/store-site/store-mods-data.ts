@@ -1066,13 +1066,13 @@ const siteClips: Record<string, ModClip> = {
     },
   },
   "figcraft-compare-gaps": {
-    src: "/store-preview/mods/figcraft-compare-gaps.mp4?v=5a3c17b8d2",
+    src: "/store-preview/mods/figcraft-compare-gaps.mp4?v=ef019aa354",
     width: 1280,
     height: 800,
     alone: {
       poster:
-        "/store-preview/mods/figcraft-compare-gaps-result.webp?v=e57f1b5c16",
-      alt: "Four squares in a row on a FigCraft canvas. Selecting them and opening Compare gaps labels the two 24 pixel gaps and highlights the wider 40 pixel gap in red, then clears the selection.",
+        "/store-preview/mods/figcraft-compare-gaps-result.webp?v=04a7dfe9c7",
+      alt: "A music-player screen in FigCraft with four stat tiles in a row. Selecting the tiles and choosing Compare gaps labels the two 12-pixel gaps and highlights the wider 28-pixel gap in red, then Escape clears the measurements.",
     },
   },
   "figcraft-classic-tools": {
