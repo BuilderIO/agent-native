@@ -192,14 +192,21 @@ export function SearchBar({
   const showDropdown =
     isFocused && !dismissed && (matchedContacts.length > 0 || showLocalResults);
 
+  // Read the results query itself: right after submitting, nothing is being
+  // fetched yet, so "not fetching" would close the panel before results load.
+  const remoteSearchSettled = queryClient
+    .getQueryCache()
+    .findAll({ queryKey: ["emails", "all", query.trim()] })
+    .some((result) => result.state.status !== "pending");
+
   // Close the panel once the results for the submitted text have loaded,
   // unless the user already moved onto a suggestion with the arrow keys.
   useEffect(() => {
     if (!submittedQuery || submittedQuery !== query.trim()) return;
-    if (remoteSearchPending) return;
+    if (!remoteSearchSettled) return;
     if (selectionEngagedRef.current || selectedIndex >= 0) return;
     setDismissed(true);
-  }, [submittedQuery, query, remoteSearchPending, selectedIndex]);
+  }, [submittedQuery, query, remoteSearchSettled, selectedIndex]);
 
   useEffect(() => {
     setSelectedIndex(-1);
@@ -242,6 +249,7 @@ export function SearchBar({
         result_type: "contact",
       });
       setQuery(q);
+      setDismissed(true);
       lastSyncedQueryRef.current = q;
       void navigate(`/all?q=${encodeURIComponent(q)}`);
       inputRef.current?.blur();
@@ -252,6 +260,7 @@ export function SearchBar({
   const selectThread = useCallback(
     (thread: ThreadSummary) => {
       cancelScheduledSearch();
+      setDismissed(true);
       lastSyncedQueryRef.current = query.trim();
       const email = thread.latestMessage;
       const targetThreadId = email.threadId || email.id;

@@ -40,6 +40,7 @@ const mocks = vi.hoisted(() => ({
   ],
   getQueriesData: vi.fn(),
   inboxThreads: [] as Array<Record<string, unknown>>,
+  loadedSearches: new Set<string>(),
   queryCacheListeners: new Set<(event: any) => void>(),
   queryClient: null as any,
   subscribeToQueryCache: vi.fn((listener: (event: any) => void) => {
@@ -153,13 +154,34 @@ function SearchPaletteHarness({
   );
 }
 
+function loadResults(query: string) {
+  act(() => {
+    mocks.loadedSearches.add(query);
+    for (const listener of mocks.queryCacheListeners) {
+      listener({ query: { queryKey: ["emails", "all", query] } });
+    }
+  });
+}
+
 describe("SearchBar suggestion selection", () => {
   beforeEach(() => {
     mocks.inboxThreads = [];
     mocks.queryCacheListeners.clear();
+    mocks.loadedSearches.clear();
     mocks.queryClient = {
       getQueriesData: mocks.getQueriesData,
-      getQueryCache: () => ({ subscribe: mocks.subscribeToQueryCache }),
+      getQueryCache: () => ({
+        subscribe: mocks.subscribeToQueryCache,
+        findAll: ({ queryKey }: { queryKey: string[] }) => [
+          {
+            state: {
+              status: mocks.loadedSearches.has(queryKey[2])
+                ? "success"
+                : "pending",
+            },
+          },
+        ],
+      }),
     };
     mocks.getQueriesData.mockImplementation(({ queryKey }) => {
       if (queryKey[0] === "action") {
@@ -513,10 +535,12 @@ describe("SearchBar suggestion selection", () => {
     fireEvent.change(input, { target: { value: "ada" } });
     expect(screen.getAllByRole("option")).toHaveLength(1);
 
-    // The 400 ms automatic search runs and the results load: the panel
-    // closes by itself while focus and text stay put.
+    // The 400 ms automatic search runs. Suggestions stay until its results
+    // load, then the panel closes by itself while focus and text stay put.
     void act(() => vi.advanceTimersByTime(400));
     expect(mocks.navigate).toHaveBeenCalledWith("/all?q=ada");
+    expect(screen.getByRole("listbox")).toBeTruthy();
+    loadResults("ada");
     expect(screen.queryByRole("listbox")).toBeNull();
     expect(screen.queryAllByRole("option")).toHaveLength(0);
     expect(input.getAttribute("aria-expanded")).toBe("false");
@@ -559,6 +583,7 @@ describe("SearchBar suggestion selection", () => {
     // Results for "ada" load while a suggestion is selected: no auto-close.
     void act(() => vi.advanceTimersByTime(400));
     expect(mocks.navigate).toHaveBeenCalledWith("/all?q=ada");
+    loadResults("ada");
     expect(screen.getByRole("listbox")).toBeTruthy();
 
     // Backing off the selection does not close it either; typing does.
