@@ -21,6 +21,18 @@ export const googleChromeAlternatives: AlternativesGuide = {
     bad: "**The original uBlock Origin no longer runs in it.** Chrome removes only the most intrusive ads by itself, so for the rest you need a newer, more limited kind of blocker.",
     slides: [
       {
+        src: "/store-preview/guides/google-chrome/chrome-split.webp",
+        alt: "Google Chrome with two NASA pages side by side, the Zambezi River Delta next to an aerial view of the Lena Delta",
+        width: 2560,
+        height: 1600,
+      },
+      {
+        src: "/store-preview/guides/google-chrome/chrome-vertical.webp",
+        alt: "Google Chrome with tabs down the left sidebar, showing the NASA Earth Observatory page",
+        width: 2560,
+        height: 1600,
+      },
+      {
         src: "/store-preview/guides/google-chrome/chrome-tabs.webp",
         alt: "Google Chrome with five tabs across the top, three of them in a blue Winter trip tab group, showing an invented Larkhollow Journal article with a coastal lighthouse photo",
         width: 1440,
@@ -117,18 +129,18 @@ export const googleChromeAlternatives: AlternativesGuide = {
       bad: "**Brave has its own sync.** If you want your tabs on your phone, you’ll need Brave there too. One person also reports seeing more checks that they’re human.",
       slides: [
         {
+          src: "/store-preview/guides/google-chrome/brave-shields.webp",
+          alt: "Brave with the Shields panel open over the local Larkhollow Journal page, showing Shields up and 0 trackers, ads, and more blocked",
+          width: 1440,
+          height: 900,
+        },
+        {
           src: "/store-preview/guides/google-chrome/brave-tabs.webp",
           alt: "Brave with five tabs down the left sidebar, showing an invented magazine called Larkhollow Journal with photos of a lake, a mountain peak and a coastal lighthouse",
           width: 1440,
           height: 900,
         },
         clipSlide(braveScroll),
-        {
-          src: "/store-preview/guides/google-chrome/brave-shields.webp",
-          alt: "Brave with the Shields panel open over the local Larkhollow Journal page, showing Shields up and 0 trackers, ads, and more blocked",
-          width: 1440,
-          height: 900,
-        },
         {
           src: "/store-preview/guides/google-chrome/brave-shields-options.webp",
           alt: "Brave with Shields advanced options open over the local Larkhollow Journal page, showing controls for trackers and ads, HTTPS upgrades, scripts, fingerprinting and third-party cookies",
