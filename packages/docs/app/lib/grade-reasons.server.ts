@@ -898,11 +898,6 @@ export const gradeReasons: Partial<
       },
     },
     OpenClaw: {
-      Compatibility: {
-        sentence:
-          "OpenClaw 2026.12.21 read the names, descriptions and instructions in 10 of 10 local skill files in each of three runs. We wrote the files ourselves, so there’s no grade. We didn’t run the skills or transfer chats from Manus.",
-        status: "Not graded",
-      },
       Performance: {
         sentence:
           "Manus runs in the cloud, while OpenClaw runs on a computer you choose with a model you supply, so a time would measure the computer and model, not the app.",
@@ -910,11 +905,6 @@ export const gradeReasons: Partial<
       },
     },
     "Hermes Agent": {
-      Compatibility: {
-        sentence:
-          "Hermes Agent 0.23.5 read the names, descriptions and instructions in 10 of 10 local skill files in each of three runs. We wrote the files ourselves, so there’s no grade. We didn’t run the skills or transfer chats from Manus.",
-        status: "Not graded",
-      },
       Performance: {
         sentence:
           "Manus and Hermes Agent can take different steps each time they tackle a task, and how long they take also depends on the AI model used.",
@@ -2216,11 +2206,6 @@ export const gradeReasons: Partial<
       },
     },
     OpenClaw: {
-      Compatibility: {
-        sentence:
-          "OpenClaw 2026.12.21 read the names, descriptions and instructions in 10 of 10 local skill files in each of three runs. We wrote the files ourselves, so there’s no grade. We didn’t run the skills or transfer chats from Manus.",
-        status: "Not graded",
-      },
       Performance: {
         sentence:
           "Manus runs in the cloud, while OpenClaw runs on a computer you choose with a model you supply, so a time would measure the computer and model, not the app.",

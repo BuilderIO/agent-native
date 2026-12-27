@@ -61,8 +61,8 @@ export const openclaw: AppGuide = {
         {
           app: "Skills (SKILL.md)",
           cells: [
-            { status: "unknown", text: "Documented, not tested" },
-            "Both makers document the same format. We haven’t tested moving skills between the two. Expect to edit any that use a Manus tool.",
+            { status: "partial", text: "8 of 10 matched exactly" },
+            "OpenClaw read all 10 local skill files from Anthropic. It left off the final line break in two descriptions but kept all the instructions. We didn’t run the skills or move them from Manus.",
           ],
         },
         {
