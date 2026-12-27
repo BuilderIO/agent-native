@@ -13,6 +13,8 @@ export type NativeExternalAppId =
   | "helio"
   | "handy"
   | "hex"
+  | "meetily"
+  | "openwhispr"
   | "audacity"
   | "mixxx";
 

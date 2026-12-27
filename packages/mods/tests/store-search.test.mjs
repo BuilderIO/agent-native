@@ -39,3 +39,41 @@ test("dictation and reading text aloud are opposite directions", () => {
     );
   }
 });
+
+test("Meetily's copy tools match the requested meeting task", () => {
+  const match = createStoreSearch(
+    [
+      { id: "meetily", name: "Meetily Community", text: "Audio" },
+      { modFor: "meetily", name: "Correct transcript", text: "Fix names" },
+      { modFor: "meetily", name: "Label speakers", text: "Select words" },
+      { id: "hex", name: "Hex", text: "Offline dictation" },
+    ],
+    (item) => item,
+  );
+  assert.equal(match("meeting transcription")[0]?.id, "meetily");
+  assert.equal(match("manual speaker labels")[0]?.name, "Label speakers");
+  assert.equal(
+    match("replace misspelled names")[0]?.name,
+    "Correct transcript",
+  );
+  assert.equal(match("offline dictation")[0]?.id, "hex");
+});
+
+test("OpenWhispr and its file tools match distinct searches", () => {
+  const match = createStoreSearch(
+    [
+      { id: "openwhispr", name: "OpenWhispr", text: "Audio" },
+      { modFor: "openwhispr", name: "Fix transcript terms", text: "Names" },
+      { modFor: "openwhispr", name: "Check captions", text: "Subtitles" },
+      { id: "meetily", name: "Meetily Community", text: "Audio" },
+    ],
+    (item) => item,
+  );
+  assert.equal(match("open whispr")[0]?.id, "openwhispr");
+  assert.equal(
+    match("replace repeated names")[0]?.name,
+    "Fix transcript terms",
+  );
+  assert.equal(match("caption reading speed")[0]?.name, "Check captions");
+  assert.equal(match("meeting transcription")[0]?.id, "meetily");
+});

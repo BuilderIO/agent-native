@@ -27,7 +27,7 @@ interface MusicApp extends Pick<
   | "executableName"
   | "teamId"
 > {
-  readonly id: "audacity" | "mixxx";
+  readonly id: "audacity" | "meetily" | "mixxx";
   readonly url: string;
   readonly mod?: NativeExternalModSpec;
   readonly launch: (
