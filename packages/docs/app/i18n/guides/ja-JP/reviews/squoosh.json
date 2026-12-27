@@ -559,6 +559,26 @@
     "hl:squoosh[2].source": {
       "h": "c129f189b2ed",
       "t": "Hacker News, 2025"
+    },
+    "rev:squoosh:story:transparent.credit[0]": {
+      "h": "91ba5444f5a8",
+      "t": "次の Mod を使用しています："
+    },
+    "rev:squoosh:story:transparent.b[3].img[0].alt": {
+      "h": "2b5004d340bf",
+      "t": "Squoosh で架空の港のロゴを Choose background Mod で表示しています。プレビューの右側には、JPEG で保存する前に、青い背景 (#88C8F9) の上にロゴを重ねた状態が表示されています。"
+    },
+    "rev:squoosh:story:transparent.b[3].img[0].detail": {
+      "h": "79e8129e3bdf",
+      "t": "Choose background Modを使う"
+    },
+    "rev:squoosh:story:transparent.credit[1]": {
+      "h": "01e466d1e5d4",
+      "t": "Choose background"
+    },
+    "rev:squoosh:story:transparent.credit[2]": {
+      "h": "c2fe88b8c93f",
+      "t": " Mod。青い背景は Mod によるプレビュー合成で、Squoosh の標準的な透過書き出しではありません。"
     }
   }
 }

@@ -309,8 +309,8 @@
       "t": "CC BY 4.0"
     },
     "rev:openpencil:story:developer-handoff.heading": {
-      "h": "c6867ac37090",
-      "t": "Was können Sie an eine Entwicklerin oder einen Entwickler übergeben?"
+      "h": "f1c9ff355b77",
+      "t": "Welche Typografie-Einstellungen kann ein Entwickler ablesen?"
     },
     "rev:openpencil:story:developer-handoff.b[0].t[0]": {
       "h": "29587cba43a4",
@@ -320,25 +320,9 @@
       "h": "0c86bb622012",
       "t": "Figma zeigt CSS, wobei hier die letzte Zeile abgeschnitten ist. OpenPencil zeigt Design JSX."
     },
-    "rev:openpencil:story:developer-handoff.b[2].t[0]": {
+    "rev:openpencil:story:developer-handoff.b[3].t[0]": {
       "h": "953be25eb75b",
       "t": "Für Messungen über ein Layout hinweg bietet Figma eine umfassendere Inspektionsansicht. Für den vollen Dev Mode ist ein Dev- oder Full-Sitz erforderlich. OpenPencil bietet den Export nach HTML, React und Vue. Wir haben jedoch nicht ausprobiert, diesen Code wiederzuverwenden."
-    },
-    "rev:openpencil:story:developer-handoff.b[3].t[0]": {
-      "h": "08ffd4965008",
-      "t": "**Für MCP ist bei OpenPencil eine separate Einrichtung nötig.** Figma und OpenPencil bieten beide MCP-Server, die ein Design an einen KI-Codierassistenten übergeben können."
-    },
-    "rev:openpencil:story:developer-handoff.b[4].img[0].alt": {
-      "h": "4eeb5eebb8db",
-      "t": "Figeas Dev Mode zeigt Größe, Zeilenhöhe und Farbe der Überschrift sowie eine teilweise sichtbare CSS-Auflistung."
-    },
-    "rev:openpencil:story:developer-handoff.b[4].img[1].alt": {
-      "h": "59dbf6d87062",
-      "t": "OpenPencils Design JSX für dieselbe Überschrift zeigt Größe 40, Zeilenhöhe 48 und Farbe #1A1A1A."
-    },
-    "rev:openpencil:story:developer-handoff.b[4].img[1].detail": {
-      "h": "4b5e57f6eb2f",
-      "t": "web"
     },
     "rev:openpencil:story:developer-handoff.credit[0]": {
       "h": "4d0b5206c28b",
@@ -603,6 +587,22 @@
     "hl:openpencil[1].source": {
       "h": "2cbd504c585d",
       "t": "Open Source Design Forum, 2026"
+    },
+    "rev:openpencil:story:developer-handoff.b[2].img[0].alt": {
+      "h": "4eeb5eebb8db",
+      "t": "Figeas Dev Mode zeigt Größe, Zeilenhöhe und Farbe der Überschrift sowie eine teilweise sichtbare CSS-Auflistung."
+    },
+    "rev:openpencil:story:developer-handoff.b[2].img[1].alt": {
+      "h": "59dbf6d87062",
+      "t": "OpenPencils Design JSX für dieselbe Überschrift zeigt Größe 40, Zeilenhöhe 48 und Farbe #1A1A1A."
+    },
+    "rev:openpencil:story:developer-handoff.b[2].img[1].detail": {
+      "h": "4b5e57f6eb2f",
+      "t": "web"
+    },
+    "rev:openpencil:story:developer-handoff.b[4].t[0]": {
+      "h": "08ffd4965008",
+      "t": "**Für MCP ist bei OpenPencil eine separate Einrichtung nötig.** Figma und OpenPencil bieten beide MCP-Server, die ein Design an einen KI-Codierassistenten übergeben können."
     }
   }
 }

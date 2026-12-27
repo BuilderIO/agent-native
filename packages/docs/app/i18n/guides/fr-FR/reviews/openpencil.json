@@ -309,8 +309,8 @@
       "t": "CC BY 4.0"
     },
     "rev:openpencil:story:developer-handoff.heading": {
-      "h": "c6867ac37090",
-      "t": "Que pouvez-vous transmettre à un développeur ?"
+      "h": "f1c9ff355b77",
+      "t": "Quels paramètres de texte un développeur peut-il lire ?"
     },
     "rev:openpencil:story:developer-handoff.b[0].t[0]": {
       "h": "29587cba43a4",
@@ -320,25 +320,9 @@
       "h": "0c86bb622012",
       "t": "Figma affiche le CSS, dont la dernière ligne est coupée ici. OpenPencil affiche Design JSX."
     },
-    "rev:openpencil:story:developer-handoff.b[2].t[0]": {
+    "rev:openpencil:story:developer-handoff.b[3].t[0]": {
       "h": "953be25eb75b",
       "t": "Pour mesurer les éléments d’une mise en page, Figma propose une vue d’inspection plus complète, et le Mode Dev complet nécessite une licence Dev ou Full. OpenPencil propose l’export HTML, React et Vue, mais nous n’avons pas essayé de réutiliser ce code."
-    },
-    "rev:openpencil:story:developer-handoff.b[3].t[0]": {
-      "h": "08ffd4965008",
-      "t": "**OpenPencil nécessite une configuration distincte pour MCP.** Figma et OpenPencil proposent tous deux des serveurs MCP qui peuvent transmettre un design à un assistant de programmation IA."
-    },
-    "rev:openpencil:story:developer-handoff.b[4].img[0].alt": {
-      "h": "4eeb5eebb8db",
-      "t": "Le Dev Mode de Figma affiche la taille, la hauteur de ligne et la couleur du titre, ainsi qu’une portion de code CSS."
-    },
-    "rev:openpencil:story:developer-handoff.b[4].img[1].alt": {
-      "h": "59dbf6d87062",
-      "t": "Le Design JSX d’OpenPencil pour le même titre affiche une taille de 40, une hauteur de ligne de 48 et la couleur #1A1A1A."
-    },
-    "rev:openpencil:story:developer-handoff.b[4].img[1].detail": {
-      "h": "4b5e57f6eb2f",
-      "t": "web"
     },
     "rev:openpencil:story:developer-handoff.credit[0]": {
       "h": "4d0b5206c28b",
@@ -603,6 +587,22 @@
     "hl:openpencil[1].source": {
       "h": "2cbd504c585d",
       "t": "Forum Open Source Design, 2026"
+    },
+    "rev:openpencil:story:developer-handoff.b[2].img[0].alt": {
+      "h": "4eeb5eebb8db",
+      "t": "Le Dev Mode de Figma affiche la taille, la hauteur de ligne et la couleur du titre, ainsi qu’une portion de code CSS."
+    },
+    "rev:openpencil:story:developer-handoff.b[2].img[1].alt": {
+      "h": "59dbf6d87062",
+      "t": "Le Design JSX d’OpenPencil pour le même titre affiche une taille de 40, une hauteur de ligne de 48 et la couleur #1A1A1A."
+    },
+    "rev:openpencil:story:developer-handoff.b[2].img[1].detail": {
+      "h": "4b5e57f6eb2f",
+      "t": "web"
+    },
+    "rev:openpencil:story:developer-handoff.b[4].t[0]": {
+      "h": "08ffd4965008",
+      "t": "**OpenPencil nécessite une configuration distincte pour MCP.** Figma et OpenPencil proposent tous deux des serveurs MCP qui peuvent transmettre un design à un assistant de programmation IA."
     }
   }
 }

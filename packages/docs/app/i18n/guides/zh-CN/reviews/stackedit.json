@@ -185,8 +185,8 @@
       "t": "StackEdit 能与 Google Drive 或 Dropbox 同步吗？"
     },
     "rev:stackedit:story:sync-in-stackedit.b[0].t[0]": {
-      "h": "fee31b75371c",
-      "t": "**StackEdit 列出了这两种方式，但依赖同步前请先检查第一个副本。** 欢迎页面提示您为每篇文档选择“Save on”。"
+      "h": "3d5c57b7c227",
+      "t": "**StackEdit 列出了这两者，但依赖同步前请先检查第一个副本。**打开 Synchronize，查看可以添加哪些账号。我们没有关联任何账号，也没有测试传输。"
     },
     "rev:stackedit:story:keeping-notes-safe-in-stackedit.heading": {
       "h": "73d6ee88c451",

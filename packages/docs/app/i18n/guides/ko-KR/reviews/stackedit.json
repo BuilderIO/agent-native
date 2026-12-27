@@ -185,8 +185,8 @@
       "t": "StackEdit은 Google Drive나 Dropbox와 동기화되나요?"
     },
     "rev:stackedit:story:sync-in-stackedit.b[0].t[0]": {
-      "h": "fee31b75371c",
-      "t": "**StackEdit에 두 옵션이 모두 표시되지만, 동기화를 믿고 사용하기 전에 첫 사본을 확인하세요.** 환영 페이지에서는 문서마다 “Save on”을 선택하라고 안내합니다."
+      "h": "3d5c57b7c227",
+      "t": "**StackEdit에서는 둘 다 표시되지만, 동기화를 믿고 사용하기 전에 첫 사본을 확인하세요.** Synchronize를 열어 어떤 계정을 추가할 수 있는지 확인하세요. 계정을 연결하지도 않았고 전송을 테스트하지도 않았습니다."
     },
     "rev:stackedit:story:keeping-notes-safe-in-stackedit.heading": {
       "h": "73d6ee88c451",

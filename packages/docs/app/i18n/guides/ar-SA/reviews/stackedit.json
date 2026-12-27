@@ -185,8 +185,8 @@
       "t": "هل يتزامن StackEdit مع Google Drive أو Dropbox؟"
     },
     "rev:stackedit:story:sync-in-stackedit.b[0].t[0]": {
-      "h": "fee31b75371c",
-      "t": "**يعرض StackEdit الخيارين، لكن تحقّق من النسخة الأولى قبل الاعتماد على المزامنة.** وتطلب صفحة الترحيب اختيار “Save on” لكل مستند."
+      "h": "3d5c57b7c227",
+      "t": "**يعرض StackEdit كليهما، لكن تحقّق من النسخة الأولى قبل الاعتماد على المزامنة.** افتح Synchronize لمعرفة الحسابات التي يمكنك إضافتها. لم نربط حسابًا ولم نختبر أي نقل."
     },
     "rev:stackedit:story:keeping-notes-safe-in-stackedit.heading": {
       "h": "73d6ee88c451",
