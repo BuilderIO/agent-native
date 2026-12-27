@@ -133,8 +133,8 @@
       "t": "HyperFrames 支持视频、图片、音频和字体。您可以在 After Effects 中渲染需要保留的内容，再将它作为素材放进 HyperFrames；也可以把动画重新制作成网页。"
     },
     "rev:hyperframes:compat.table.row[1].c[0]": {
-      "h": "51e3a01219f2",
-      "t": "未测试"
+      "h": "1ad5a99adb92",
+      "t": "据 HeyGen 称支持 Lottie"
     },
     "rev:hyperframes:compat.table.row[1].c[1]": {
       "h": "a790dcdc51c6",

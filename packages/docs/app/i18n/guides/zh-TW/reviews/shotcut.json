@@ -205,8 +205,8 @@
       "t": "我們每一種各試了一個，沒有一個能以編輯形式開啟。EDL 和 OpenTimelineIO 匯入還在計畫中，所以目前**只有片段和完成影片能帶過去**。"
     },
     "rev:shotcut:compat.table.row[2].c[0]": {
-      "h": "9f47a18ae11e",
-      "t": "開發者提到的限制"
+      "h": "afc2e6af09e6",
+      "t": "單一影片軌道的剪輯點"
     },
     "rev:shotcut:compat.table.row[2].c[1]": {
       "h": "dc7132f6f40c",

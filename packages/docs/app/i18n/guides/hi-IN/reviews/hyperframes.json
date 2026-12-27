@@ -133,8 +133,8 @@
       "t": "HyperFrames में वीडियो, इमेज, ऑडियो और फ़ॉन्ट लिए जा सकते हैं। After Effects में जिस हिस्से को रखना हो उसे रेंडर करके फुटेज के तौर पर HyperFrames में डालें, या एनिमेशन को वेब पेज के रूप में फिर से बनाएँ।"
     },
     "rev:hyperframes:compat.table.row[1].c[0]": {
-      "h": "51e3a01219f2",
-      "t": "परीक्षण नहीं किया"
+      "h": "1ad5a99adb92",
+      "t": "HeyGen के अनुसार Lottie समर्थित"
     },
     "rev:hyperframes:compat.table.row[1].c[1]": {
       "h": "a790dcdc51c6",

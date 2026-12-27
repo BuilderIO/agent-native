@@ -171,7 +171,7 @@ export const abletonLiveAlternatives: AlternativesGuide = {
         },
         {
           src: "/store-preview/guides/ableton-live/helio-versions.webp?v=f8442c49af",
-          alt: "Helio’s Versions page, with a list of changed tracks on the left and the project’s start on the right",
+          alt: "Helio’s Versions page, with a Revision tree where Base arrangement branches into Alternate ending and Strings variation above Project start",
         },
       ],
       review: {

@@ -225,8 +225,8 @@
       "t": "La nôtre ne s’ouvrait pas. Déplacer un montage demande une timeline exportée, et aucune de nos 12 n’est revenue intacte."
     },
     "rev:kdenlive:compat.table.row[1].c[0]": {
-      "h": "b7d31ce7540c",
-      "t": "Aucun import documenté"
+      "h": "d6dfb15a5464",
+      "t": "Aucun import de bibliothèque indiqué"
     },
     "rev:kdenlive:compat.table.row[1].c[1]": {
       "h": "c2c10c467367",

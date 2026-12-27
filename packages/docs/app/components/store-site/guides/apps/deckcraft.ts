@@ -97,7 +97,7 @@ export const deckcraft: AppGuide = {
     "The GitHub issues quoted here describe problems people encountered. They don’t count toward the feedback grade.",
   method: [
     [
-      "Our notes on the presenter window, handout printing, PDF options and font replacement refer to the Mac app. The paste warnings and English-only menus refer to DeckCraft 0.20.",
+      "Our notes on the presenter window, handout printing, PDF options and font replacement refer to the Mac app. We tried each paste action once in DeckCraft 0.20.0 on the web, using a web page to fill the clipboard in headless Chromium on a Mac. We didn’t test paste in the Mac app. The English-only menus refer to DeckCraft 0.20.",
     ],
     [
       "PowerPoint is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
@@ -204,7 +204,7 @@ export const deckcraft: AppGuide = {
       kind: "images",
       id: "copy-and-paste-in-deckcraft",
       heading: "How much of an existing deck can I reuse?",
-      body: "**You can’t copy slides or shapes between two DeckCraft windows.** If a pasted picture doesn’t appear, use the Picture button. People reported this problem on several systems.\n\nFor text from another app, try the keyboard shortcut. Users say the Paste button and right-click Paste can erase selected text without inserting the replacement.\n\nPress Undo if that happens. We haven’t tried pasting from other apps ourselves.",
+      body: "**Use Command-V for plain text in the web editor.** Both the ribbon’s Paste button and right-click Paste erased the selected title without inserting anything. Undo brought it back.\n\nCommand-V kept the words from a web page but dropped bold, italics, a link and bullets. With nothing selected, the text landed in a new box over the title.\n\nA pasted PNG never appeared, so use the Picture button for images. You can’t copy slides or shapes between two DeckCraft windows.",
       images: [
         {
           label: "PowerPoint’s Home tab",

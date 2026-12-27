@@ -205,8 +205,8 @@
       "t": "Ninguno de los nuestros se abrió como una edición cuando probamos uno de cada tipo. La importación de EDL y OpenTimelineIO está prevista, así que por ahora **solo el metraje y los vídeos terminados se trasladan**."
     },
     "rev:shotcut:compat.table.row[2].c[0]": {
-      "h": "9f47a18ae11e",
-      "t": "Limitaciones indicadas por sus creadores"
+      "h": "afc2e6af09e6",
+      "t": "Cortes de una pista de vídeo"
     },
     "rev:shotcut:compat.table.row[2].c[1]": {
       "h": "dc7132f6f40c",

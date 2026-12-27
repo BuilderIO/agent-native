@@ -177,8 +177,8 @@
       "t": "예상 결과"
     },
     "rev:soundcraft:compat.table.row[0].c[0]": {
-      "h": "a1f51aa1164c",
-      "t": "전송 테스트 미완료"
+      "h": "1229dbd0e5c8",
+      "t": "세션 가져오기 안내 없음"
     },
     "rev:soundcraft:compat.table.row[0].c[1]": {
       "h": "fe26fdbd9ac5",

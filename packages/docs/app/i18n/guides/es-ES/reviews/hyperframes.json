@@ -133,8 +133,8 @@
       "t": "HyperFrames admite vídeo, imágenes, audio y fuentes. Exporte desde After Effects lo que quiera conservar y añádalo a HyperFrames como metraje, o vuelva a crear la animación como una página."
     },
     "rev:hyperframes:compat.table.row[1].c[0]": {
-      "h": "51e3a01219f2",
-      "t": "No probado"
+      "h": "1ad5a99adb92",
+      "t": "Admite Lottie, según HeyGen"
     },
     "rev:hyperframes:compat.table.row[1].c[1]": {
       "h": "a790dcdc51c6",

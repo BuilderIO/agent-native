@@ -54,7 +54,12 @@ export const soundcraft: AppGuide = {
         {
           app: "Audition session into SoundCraft",
           cells: [
-            { status: "unknown", text: "Transfer untested" },
+            {
+              status: "missing",
+              text: "No session import listed",
+              source:
+                "https://github.com/storytold/soundcraft/blob/main/docs/file-format-parity.md",
+            },
             "SoundCraft doesn’t open Audition sessions, so editable cuts, fades and effects stay in Audition. Moving tracks takes exporting each one as WAV from the same starting point, which we haven’t tried.",
           ],
         },

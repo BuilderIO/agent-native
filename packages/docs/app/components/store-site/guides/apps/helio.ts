@@ -147,12 +147,12 @@ export const helio: AppGuide = {
       kind: "images",
       id: "saving",
       heading: "Can you go back to an earlier version?",
-      body: "**Yes. You can save versions inside a project**, so trying a new idea doesn’t mean losing the old one or keeping a folder full of copies. The Versions page lists the project changes on the left, track by track, with a revision tree on the right that begins at Project start.\n\nAn edited melody stayed saved across a quit and reopen.",
+      body: "**Helio saves versions inside the project and branches from any earlier point.** Trying a new idea doesn’t mean losing the old one or keeping a folder full of copies.\n\nIn the Revision tree on the right, Base arrangement splits into Alternate ending and Strings variation. An edited melody stayed saved across a quit and reopen.",
       images: [
         {
           label: "Helio Versions page",
           src: "/store-preview/guides/ableton-live/helio-versions.webp?v=f8442c49af",
-          alt: "Helio’s Versions page with a Project changes list on the left and a Revision tree showing Project start on the right",
+          alt: "Helio’s Versions page with an empty Project changes pane on the left and a Revision tree on the right where Base arrangement branches into Alternate ending and Strings variation above Project start",
           width: 1280,
           height: 800,
         },

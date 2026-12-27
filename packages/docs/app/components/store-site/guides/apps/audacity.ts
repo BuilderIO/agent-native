@@ -65,7 +65,12 @@ export const audacity: AppGuide = {
         {
           app: "Audition session",
           cells: [
-            { status: "unknown", text: "Export tracks as audio" },
+            {
+              status: "missing",
+              text: "No session import listed",
+              source:
+                "https://manual.audacityteam.org/man/importing_audio.html",
+            },
             "We haven’t tested this transfer from Audition; export each track as its own audio file.",
           ],
         },

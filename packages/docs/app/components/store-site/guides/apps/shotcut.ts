@@ -99,7 +99,12 @@ export const shotcut: AppGuide = {
         {
           app: "Shotcut EDL into Premiere",
           cells: [
-            { status: "unknown", text: "Limits reported by its makers" },
+            {
+              status: "partial",
+              text: "Cuts from one video track",
+              source:
+                "https://github.com/mltframework/shotcut/blob/master/src/qml/export-edl/export-edl.js",
+            },
             "Premiere should be able to read it, with limits. It covers one video track and **usually leaves out titles, effects, color and speed changes**. We haven’t tried one in Premiere.",
           ],
         },
