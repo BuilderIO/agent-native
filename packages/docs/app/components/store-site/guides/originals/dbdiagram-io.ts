@@ -17,7 +17,7 @@ export const dbdiagramIo: OriginalGuide = {
       kind: "images",
       id: "drawdb-empty-default",
       heading: "What can disappear even when the diagram opens?",
-      body: "**An empty string and no default are different settings.** In our sample DBML file, the drawDB edition installed by Agent-Native dropped an empty default on a text column. It kept a nonempty value in a second copy. Check the column settings before using the diagram.",
+      body: "**An empty string and no default are different settings.** In our sample DBML file, the drawDB edition installed by Agent-Native dropped an empty default on a text column. It kept a nonempty value in a second copy.",
       images: [
         {
           label: "drawDB, empty default",

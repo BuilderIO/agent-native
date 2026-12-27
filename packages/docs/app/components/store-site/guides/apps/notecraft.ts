@@ -16,7 +16,7 @@ export const notecraft: AppGuide = {
     "Reviewed December 2026 · Mac (also available on Windows and Linux, with an Android test version)",
   choice: "A free, open-source Microsoft OneNote alternative",
   reason:
-    "**NoteCraft’s own desktop app turns OneNote notebooks into ordinary files.** Keep the originals, especially if you write by hand.",
+    "**NoteCraft’s own desktop app turns OneNote notebooks into ordinary files.** Pen marks can sit about two lines too high on imported pages.",
   window: {
     src: "/store-preview/guides/onenote/page-notecraft.webp",
     width: 1920,
@@ -46,7 +46,7 @@ export const notecraft: AppGuide = {
     ],
     bad: [
       "**An underline can point to the wrong sentence.** Underlines and highlights can sit about two lines above the words they marked.",
-      "**Keep a backup.** The makers call NoteCraft an early version. Your computer may warn you about the download because it isn’t signed with a trusted certificate.",
+      "**NoteCraft’s makers call it an early version.** Your computer may warn you about the download because it isn’t signed with a trusted certificate.",
       "**It’s hard to share or take with you.** In NoteCraft’s own desktop app, two people can use the same folder, but they have to take turns. There’s no iPhone or iPad app, and the Android one is a test version.",
       "**Sending a notebook back is a problem.** We found a way to import OneNote sections, but no way to send an editable notebook back.",
     ],
@@ -91,7 +91,7 @@ export const notecraft: AppGuide = {
         },
       ],
     },
-    body: "**Keep a copy in OneNote**, especially if you annotate by hand, use password-protected sections or need the original page dates.",
+    body: "**Password-protected sections and page dates don’t come across on import.**",
     evidence: {
       label: "What NoteCraft brings in from OneNote",
       href: "https://github.com/AlienTechSoftware/notecraft#readme",

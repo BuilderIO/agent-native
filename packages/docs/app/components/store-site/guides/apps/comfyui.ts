@@ -184,7 +184,7 @@ export const comfyui: AppGuide = {
         },
         {
           text: [
-            "Keep the original photo, models and add-ons alongside the PNG, since the workflow only tells ComfyUI which files to use. Strip the metadata from shared copies if you want your prompts and settings to stay private.",
+            "The saved PNG stores only the workflow graph, not the source photo, models or add-ons it points to. Strip the metadata from shared copies if you want your prompts and settings to stay private.",
           ],
         },
         {

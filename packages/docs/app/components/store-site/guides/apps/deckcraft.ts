@@ -39,8 +39,8 @@ export const deckcraft: AppGuide = {
     ],
     bad: [
       "**Company fonts can change.** The version you install here can’t use fonts on your computer. DeckCraft for Mac can.",
-      "**Keep a copy of any charts with embedded data.** DeckCraft’s own tests show that editing a chart can remove its Excel workbook.",
-      "**Rehearse with your presentation screen connected.** People have reported crashes, videos that didn’t play and speaker notes showing on the audience’s screen.",
+      "**Editing a chart with embedded data can remove its Excel workbook.** DeckCraft’s own tests found the embedded data gone after editing a chart.",
+      "**Crashes, videos that won’t play and speaker notes on the audience screen have been reported.**",
       "**You have to remember to save.** DeckCraft can recover work after a crash, but it doesn’t save as you go.",
     ],
   },
@@ -51,13 +51,13 @@ export const deckcraft: AppGuide = {
   snag: "**Some slides looked different on the presenting computer, even though the edits made it back to PowerPoint.**",
   comparison: "Features",
   tradeoff:
-    "**Rehearse slides that build up one step at a time.** DeckCraft supports only some PowerPoint animations.\n\nDeckCraft lists an MCP server that lets a coding agent edit slides. For PowerPoint macros you’ll still need PowerPoint because DeckCraft can’t open .pptm files.",
+    "**DeckCraft supports only some PowerPoint animations.** Slides that build up one step at a time can lose steps.\n\nDeckCraft lists an MCP server that lets a coding agent edit slides. For PowerPoint macros you’ll still need PowerPoint because DeckCraft can’t open .pptm files.",
   compatibility: {
     heading: "What should I check before sending a deck back?",
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "Keep the original until your colleague confirms they can still edit the chart data.",
+        "**Editing a chart can remove its linked Excel workbook.**",
       columns: ["Result", "What to expect"],
       rows: [
         {
@@ -243,7 +243,7 @@ export const deckcraft: AppGuide = {
     tables:
       "Both let you insert a table and edit its cells directly on the slide.",
     "editable-pptx-files":
-      "DeckCraft opens and saves PPTX files. Work on a copy if you need to send changes back.",
+      "DeckCraft opens and saves PPTX files, but edits can lose embedded chart data and some animations.",
     "live-editing": "Take turns editing the DeckCraft file.",
     "macro-decks": "DeckCraft doesn’t support PPTM files.",
     "slide-layouts":

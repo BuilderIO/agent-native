@@ -7,7 +7,7 @@
     },
     "alt:wispr-flow:overview": {
       "h": "0a70646269ad",
-      "t": "Wispr Flow transcribe en la nube y formatea tus palabras con la app que las rodea. Su plan gratuito tiene una asignación semanal y el entrenamiento de modelos está activado por defecto allí.\n\nHex, Handy y OpenWhispr son gratuitos y de código abierto, y cada uno transcribe en tu propio ordenador. Hex añade pasos de limpieza y una lista de vocabulario que tú eliges. Handy lo mantiene sencillo y totalmente sin conexión. OpenWhispr añade limpieza con IA y un asistente, con modelos locales o un proveedor en la nube que conectas tú mismo."
+      "t": "Wispr Flow transcribe en la nube y da formato a tus palabras según la app activa en ese momento. Su plan gratuito tiene un límite semanal de uso y el entrenamiento de modelos está activado por defecto en él.\n\nHex, Handy y OpenWhispr son gratuitos y de código abierto, y cada uno transcribe en tu propio ordenador. Hex añade pasos de limpieza y una lista de vocabulario que tú eliges. Handy es sencillo y funciona totalmente sin conexión. OpenWhispr añade limpieza con IA y un asistente, con modelos locales o un proveedor en la nube que conectas tú mismo."
     },
     "alt:wispr-flow:orig.intro": {
       "h": "8d38f2c60045",
