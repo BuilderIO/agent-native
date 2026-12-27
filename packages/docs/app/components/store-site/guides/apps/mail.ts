@@ -8,7 +8,7 @@ export const mail: AppGuide = {
   description:
     "Agent-Native Mail is a quieter inbox for the Gmail account you already have, and you can move through conversations with the keyboard. See what it can and cannot do beside Gmail.",
   edition: "Reviewed December 2026",
-  choice: "A free, early inbox for the Gmail account you already have",
+  choice: "A free email client for Gmail",
   reason:
     "Agent-Native Mail is a free, early inbox for the Gmail account you already have, for people who find Gmail’s page too busy and want to move through conversations from the keyboard. Keep Gmail beside it: we haven’t confirmed a phone app, offline mail or several accounts in one list yet, and it is our own app.",
   verdict: {

@@ -13,7 +13,7 @@ export const notecraft: AppGuide = {
     "NoteCraft lets you arrange text, pictures and sketches anywhere on a notebook page. Can you **keep a copy you can read outside the app**?",
   edition:
     "Reviewed December 2026 · Mac (also available on Windows and Linux, with an Android test version)",
-  choice: "A free, open-source notebook much like OneNote",
+  choice: "A free, open-source Microsoft OneNote alternative",
   reason:
     "**NoteCraft’s own desktop app turns OneNote notebooks into ordinary files.** Keep the originals, especially if you write by hand.",
   window: {

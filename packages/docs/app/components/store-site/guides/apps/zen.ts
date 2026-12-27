@@ -16,7 +16,7 @@ export const zen: AppGuide = {
   performance: browserPerformance.summary,
   edition:
     "December 2026 · Zen 1.27.1b for Mac · Based on documentation, plus our speed test",
-  choice: "A free, open-source browser that works like Arc",
+  choice: "A free Arc browser alternative with vertical tabs",
   reason:
     "Zen puts each project’s tabs in its own space and, Zen says, lets you keep work and personal sign-ins apart with separate containers.",
   slides: [clipSlide(zenScroll)],

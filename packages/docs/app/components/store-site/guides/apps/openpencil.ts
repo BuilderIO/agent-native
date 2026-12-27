@@ -35,8 +35,7 @@ export const openpencil: AppGuide = {
     ],
   },
   edition: "Reviewed December 2026",
-  choice:
-    "A free, open-source Figma alternative for reviewing and editing Figma files",
+  choice: "A free, open-source Figma alternative for editing .fig files",
   reason:
     "OpenPencil is handy for editing a copy of a Figma file. Keep Figma for clickable prototypes and shared team libraries.",
   slides: [

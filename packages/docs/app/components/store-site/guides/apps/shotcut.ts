@@ -11,7 +11,7 @@ export const shotcut: AppGuide = {
   description:
     "Shotcut suits people who make their own tutorials, talking heads and family films. Keep Premiere Pro if people send you its projects or you use several cameras.",
   edition: "December 2026 · Shotcut 26.11.15 for Mac, Windows and Linux",
-  choice: "A free, open-source Premiere Pro alternative for simple videos",
+  choice: "A free Adobe Premiere Pro alternative for simple edits",
   reason:
     "Shotcut covers cutting, titles, captions and color without a subscription. It suits people who finish their own videos and don’t trade projects with other editors.",
   window: {

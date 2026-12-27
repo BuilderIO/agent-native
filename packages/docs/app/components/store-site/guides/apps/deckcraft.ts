@@ -12,7 +12,7 @@ export const deckcraft: AppGuide = {
     "DeckCraft is a free, open-source editor for talks you write yourself, with tabs, thumbnails and speaker notes where PowerPoint puts them. Video in a talk and complex animations need rehearsal, and the web edition can’t use fonts installed on your computer.",
   edition:
     "DeckCraft 0.20.0 for Mac, tested in December 2026. Get installs the web edition.",
-  choice: "A free, open-source PowerPoint alternative",
+  choice: "A free, open-source Microsoft PowerPoint alternative",
   reason:
     "DeckCraft puts tabs and speaker notes where PowerPoint users expect them. **Rehearse with your own slides** because fonts and animations can change.",
   window: {
