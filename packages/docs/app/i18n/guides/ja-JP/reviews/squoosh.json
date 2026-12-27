@@ -535,6 +535,30 @@
     "rev:squoosh:note:convert-to-jpeg-xl": {
       "h": "7f9a7d047200",
       "t": "どちらも JPEG XL に変換できます。Squoosh では JPEG XL が現在もベータ版と表示されているため、古いブラウザー向けに JPEG のコピーを残しておきましょう。"
+    },
+    "hl:squoosh[0].text": {
+      "h": "347604a87c15",
+      "t": "デフォルトのオプションである品質 75% の MozJPEG は、サイズを半分以上、2.24MB まで小さくし、高倍率でも目立った品質低下はありませんでした。"
+    },
+    "hl:squoosh[0].source": {
+      "h": "26b65dbf458d",
+      "t": "Hacker News, 2019"
+    },
+    "hl:squoosh[1].text": {
+      "h": "dfd90e783304",
+      "t": "squoosh は、最後まで絞り込みたい場合や異なる形式を比較したい場合にかなり役立ちます"
+    },
+    "hl:squoosh[1].source": {
+      "h": "851acb668940",
+      "t": "Blocs Forum, 2025"
+    },
+    "hl:squoosh[2].text": {
+      "h": "bd565eac4631",
+      "t": "Google を離れてからは CLI プロジェクトは放棄され、Web アプリもそう感じられます。"
+    },
+    "hl:squoosh[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
     }
   }
 }

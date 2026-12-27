@@ -353,8 +353,8 @@
       "t": "兩款應用程式都有人提出這項功能的需求，目前都還沒有處理。"
     },
     "rev:marktext:note:daily-count": {
-      "h": "26910e488abf",
-      "t": "兩款應用程式都會統計文件字數。我們在 MarkText 的程式碼中找不到每日總計功能。Typora 的指南沒有提到這項功能，而且它的程式碼並未公開，因此我們無法確認是否有這項功能。"
+      "h": "a8cc39ca9e80",
+      "t": "兩者都會計算文件中的字數。我們在 MarkText 的程式碼中沒有找到每日總數，Typora 也沒有內建：其指南只列出文件計數。廠商的 Writing Stats 附加元件會計算你每天寫的字數，但需要 Typora 2.0 beta。"
     },
     "rev:marktext:note:format-in-place": {
       "h": "7b0fef41cb4a",

@@ -369,8 +369,8 @@
       "t": "아래에 그래프 편집기를 열어 둔 After Effects의 일조 시간 차트"
     },
     "gr:reviews/hyperframes:Adobe After Effects:Development.s": {
-      "h": "6fd4aec0e81c",
-      "t": "Adobe의 공개 기능 목록에는 After Effects 업데이트 날짜가 2026년 1월, 4월, 6월, 9월로 나와 있습니다. 하지만 마지막 수정일이 9월이라 한 해 전체를 평가할 수는 없습니다."
+      "h": "18116431e81a",
+      "t": "After Effects 업데이트가 다섯 달 동안 있었다는 것을 확인했습니다. 2026년 1월, 4월, 6월, 9월, 11월입니다. 나머지 일곱 달의 릴리스 날짜는 찾지 못했습니다."
     },
     "gr:reviews/hyperframes:Adobe After Effects:Development.st": {
       "h": "5f1009f86533",
@@ -403,6 +403,22 @@
     "rev:hyperframes:note:keyframes": {
       "h": "061fa94db4cd",
       "t": "두 앱 모두 위치, 크기, 회전, 불투명도를 키프레임으로 설정할 수 있습니다."
+    },
+    "hl:hyperframes[0].text": {
+      "h": "a9f0580528c3",
+      "t": "그 뒤에 많이 다듬어야 했지만, 시작점은 이 일을 가능하게 만드는 데 필요한 80%였습니다."
+    },
+    "hl:hyperframes[0].source": {
+      "h": "ecacd9ea577e",
+      "t": "Hacker News, 2026, 자체 앱용 비디오에 대해"
+    },
+    "hl:hyperframes[1].text": {
+      "h": "48c85652167a",
+      "t": "…타임라인 편집은 고통스레 느립니다 - 아시다시피 작은 편집에는 여전히 유용합니다."
+    },
+    "hl:hyperframes[1].source": {
+      "h": "c96148755742",
+      "t": "GitHub, 2026, Linux에서"
     }
   }
 }

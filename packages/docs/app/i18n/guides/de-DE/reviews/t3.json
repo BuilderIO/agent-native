@@ -469,8 +469,8 @@
       "t": "Kommentare werden als Anweisungen an den Agent zurückgegeben."
     },
     "rev:t3:note:agent-finished": {
-      "h": "3ab5a1e130ab",
-      "t": "T3 Code gruppiert Threads, die gerade laufen, im Bereich Working und zeigt sie wieder an, wenn sie abgeschlossen sind, fehlschlagen oder Eingaben benötigen. Wir haben dies für Conductor nicht bestätigt."
+      "h": "e304b03f7373",
+      "t": "T3 Code gruppiert aktiv laufende Threads in einem Abschnitt namens Working und gibt sie zurück, wenn sie fertig sind, fehlschlagen oder Eingaben benötigen. Conductor sendet eine Abschlussbenachrichtigung, wenn ein Agent fertig ist, auch in lokalen Workspaces."
     },
     "rev:t3:note:pull-requests": {
       "h": "c238091bfb46",
@@ -503,6 +503,38 @@
     "rev:t3:note:separate-copies": {
       "h": "7b75ac71a83c",
       "t": "In T3 Code wählen Sie für jeden Thread eine separate Kopie aus oder legen eine als Standard fest. Conductor erstellt automatisch für jede Aufgabe eine eigene Kopie."
+    },
+    "hl:t3[0].text": {
+      "h": "ec8c8ff8e9eb",
+      "t": "Ich liebe T3 code. Es arbeitet wie Inbox Zero und blendet laufende Threads aus, bis Claude Eingaben benötigt oder fertig ist."
+    },
+    "hl:t3[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:t3[1].text": {
+      "h": "fcbe264e277e",
+      "t": "Ich habe es auf meinem Laptop installiert, den t3 connect-Tunnel von meinem Telefon eingerichtet und kann von überall mehrere Agents/Threads auf meinem Laptop ausführen."
+    },
+    "hl:t3[1].source": {
+      "h": "642d35380ece",
+      "t": "Bluesky, 2026"
+    },
+    "hl:t3[2].text": {
+      "h": "a9564cbd662d",
+      "t": "Ich habe T3 code kurz ausprobiert, fand es aber zu fehleranfällig und mit fehlenden Funktionen, die mir aus Claude Code Desktop fehlen."
+    },
+    "hl:t3[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:t3[3].text": {
+      "h": "a33bbf0b2190",
+      "t": "Ich bin von T3Code wegmigriert, es ist technisch super fortschrittlich und ausgearbeitet, aber der ganze Thread/PR-basierte Workflow ist nicht wirklich meins, ich habe mich damit sehr abgekämpft"
+    },
+    "hl:t3[3].source": {
+      "h": "642d35380ece",
+      "t": "Bluesky, 2026"
     }
   }
 }

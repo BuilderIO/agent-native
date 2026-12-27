@@ -381,12 +381,12 @@
       "t": "STEP entra; SLDPRT 0 de 10, somente abertura"
     },
     "alt:solidworks:compat.table.row[2].c[1]": {
-      "h": "28ae589b7825",
-      "t": "17 de 20 arquivos aprovados"
+      "h": "7623f9aa891d",
+      "t": "Forma STEP, sem esboços"
     },
     "alt:solidworks:compat.table.row[2].c[2]": {
-      "h": "63872686bee4",
-      "t": "**17 de 20 arquivos mantiveram a forma** quando os salvamos e reabrimos no FreeCAD no Linux. Os dois arquivos IGES foram abertos como superfícies, então não pudemos editá-los como peças sólidas."
+      "h": "424e8d28abc8",
+      "t": "Em uma verificação separada em seis formatos, **17 de 20 arquivos mantiveram sua forma** depois que um script os salvou e reabriu no FreeCAD no Linux. Ambos os arquivos IGES abriram como superfícies, então não conseguimos editá-los como peças sólidas."
     },
     "alt:solidworks:cred[0].text": {
       "h": "774127309286",

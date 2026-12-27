@@ -361,32 +361,34 @@ it("grades FigCraft and OpenPencil from one design, and not Figma", () => {
   );
 });
 
-it("grades the two embedded whiteboards across eight charts and leaves AFFiNE untimed", () => {
+// oracle-change: All three public web editors completed the same picture board.
+it("grades the three web editors together on the picture board", () => {
   const guide = alternatives.find((page) => page.slug === "tldraw");
   assert(guide);
   const { originalScores, rows } = guideScores(guide);
-  expect(originalScores.performance).toBe(100);
+  expect(originalScores.performance).toBeCloseTo(83.7682, 3);
   expect(rows.find((row) => row.app === "Excalidraw")?.performance).toBe(100);
-  expect(rows.find((row) => row.app === "AFFiNE")?.performance).toBeNull();
+  expect(rows.find((row) => row.app === "AFFiNE")?.performance).toBeCloseTo(
+    2.6523,
+    3,
+  );
+  expect(
+    rows.find((row) => row.app === "Excalidraw")?.performanceNote,
+  ).toContain("560 pictures");
 });
 
 it.each(["miro", "lucidchart", "omnigraffle"])(
-  "attributes Excalidraw’s speed to tldraw on the %s guide",
+  "keeps Excalidraw’s seating-chart speed on the %s guide",
   (slug) => {
     const guide = alternatives.find((page) => page.slug === slug);
     assert(guide);
     const row = guideScores(guide).rows.find(
       (item) => item.app === "Excalidraw",
     );
-    const source = alternatives.find((page) => page.slug === "tldraw");
-    assert(source);
-    const result = guideScores(source).rows.find(
-      (item) => item.app === "Excalidraw",
-    );
-    assert(result?.performance != null);
-    expect(row?.performance).toBe(result.performance);
+    // oracle-change: These guides retain the earlier seating charts, including the evidence link.
+    expect(row?.performance).toBe(100);
     expect(row?.performanceNote).toContain("ran offline");
-    expect(row?.performanceHref).toBe("/apps/alternatives/tldraw/#performance");
+    expect(row?.performanceHref).toContain("/tldraw-excalidraw/README.md");
     expect(row?.performanceNote).toContain(
       `${guide.name} wasn’t in that test.`,
     );

@@ -208,10 +208,6 @@
       "h": "a60452741c15",
       "t": "Site web de Superhuman"
     },
-    "alt:superhuman:app:mail.rev.qa[1].sources[1]": {
-      "h": "59ff769a3501",
-      "t": "Politique de confidentialité d'Agent-Native"
-    },
     "alt:superhuman:out:thunderbird.action": {
       "h": "1f8ceab721eb",
       "t": "Visitez Thunderbird"
@@ -245,8 +241,8 @@
       "t": "**Essayez d’abord Thunderbird** si vous voulez une application gratuite pour ordinateur qui fonctionne hors ligne, regroupe plusieurs comptes dans une seule boîte de réception ou doit se connecter à Microsoft 365.\n\n**Essayez Agent-Native Mail à côté de votre application actuelle** si vous utilisez Gmail et voulez trier au clavier, utiliser des onglets séparés, des rappels et des résumés par IA dans un navigateur, sans frais mensuels.\n\n**Gardez Superhuman** si vous comptez sur sa rapidité, ses rappels de suivi, ses confirmations de lecture ou son assistance iPhone et hors ligne, réunis au même endroit."
     },
     "cmp:superhuman:method": {
-      "h": "ee8673ca8f82",
-      "t": "Les informations sur Superhuman proviennent de ses offres, de ses pages d’aide et de son forum communautaire. Nous ne l’avons pas utilisé. Cette page porte sur la nouvelle application web Agent-Native Mail. Nous avons vérifié son code public dans templates/mail, sa fiche dans Apps & Mods et les images de mods publiées. Tout élément que nous n’avons pas pu confirmer est indiqué comme inconnu. Nous ne notons pas les fonctionnalités d’une application tant que les éléments inconnus peuvent modifier sa note. Nous créons Agent-Native Mail. Les informations sur Thunderbird proviennent de son code public et des dates de sortie. Pour les captures d’écran, nous avons ouvert la version de support à long terme Thunderbird 153.9 sur Linux avec des e-mails et des événements fictifs. Nous n’avons connecté aucun compte et testé aucune fonctionnalité. Les sources des avis des utilisateurs de chaque application sont indiquées avec les avis. Une note d’avis des utilisateurs nécessite 10 avis. La compatibilité ne s’applique pas ici. Les trois applications ouvrent la même boîte aux lettres et aucune n’a son propre format de fichier qu’une autre application pourrait ouvrir. Nous avons exclu la recherche dans les e-mails et les pièces jointes du tableau des fonctionnalités, car nous n’avons pas pu les vérifier dans Superhuman."
+      "h": "ff3c01b412b3",
+      "t": "Les réponses de Superhuman viennent de ses plans et pages d’aide et de son forum communautaire, et nous ne l’avons pas utilisé. Cette page couvre la nouvelle application web Agent-Native Mail. Nous avons vérifié son code public dans templates/mail, sa fiche dans Apps & Mods et des images de mods publiées. Tout ce que nous n’avons pas pu confirmer est marqué inconnu. Nous ne notons pas les fonctionnalités d’une application lorsque les inconnues pourraient changer sa note. Nous créons Agent-Native Mail. Les réponses de Thunderbird viennent de son code public et de ses dates de version. Pour les images, nous avons ouvert Thunderbird 153.9, sa version à long terme, sous Linux avec des courriels et événements inventés. Nous n’avons connecté aucun compte ni testé ses fonctionnalités. Chaque application liste ses sources de commentaires des utilisateurs avec ses rapports. Une note de commentaires des utilisateurs requiert 10 rapports. La compatibilité ici signifie l’ouverture de fichiers de courriel enregistrés (.eml et .mbox). Les trois applications peuvent fonctionner avec la même boîte Gmail, donc elle ne compte que si vous conservez vos courriels comme fichiers. Nous avons laissé la recherche de courriels et la pièce jointe de fichiers hors du tableau de fonctionnalités, car nous n’avons pas pu les vérifier dans Superhuman."
     },
     "cmp:superhuman:row:accounts.note": {
       "h": "0e247720e8b3",
@@ -449,8 +445,8 @@
       "t": "Non testé"
     },
     "gr:alternatives/superhuman:Agent-Native Mail:User feedback.s": {
-      "h": "66cf4d9d547e",
-      "t": "Nous n’avons pas vérifié les 10 avis de première main nécessaires pour évaluer les avis des utilisateurs d’Agent-Native Mail."
+      "h": "512665d5a966",
+      "t": "Nous n’avons trouvé aucun rapport récent de première main sur Agent-Native Mail de personnes hors de l’équipe Agent-Native. Une note en requiert 10."
     },
     "gr:alternatives/superhuman:Agent-Native Mail:User feedback.st": {
       "h": "a1854e1350e4",

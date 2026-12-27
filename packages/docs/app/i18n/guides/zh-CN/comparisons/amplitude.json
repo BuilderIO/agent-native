@@ -425,8 +425,8 @@
       "t": "**如果主要由产品经理和营销人员分析数据、免费方案够用，或团队已经信任 Amplitude 的图表，就继续使用 Amplitude。** 重建这种信任比迁移数据花的时间更久。\n\n**如果由工程师负责运行，或想在图表旁边使用错误追踪工具和功能开关，就选择 PostHog。** 它的队列和留存率图表比 Umami 更灵活。\n\n**如果想在自己的服务器上使用更轻量的工具，并获得漏斗、错误问题和回放功能且无需按事件付费，就选择 Umami。** 如果需要功能开关或每周留存率，可搭配另一款工具。\n\n**如果你只是因为价格想换工具**，先用上个月的事件数量估算 Amplitude 和 PostHog 的费用。结果可能会让你意外。"
     },
     "cmp:amplitude:method": {
-      "h": "8deec5ccf56a",
-      "t": "功能、限制和价格均来自各公司的官方文档和定价页面。为了测试历史数据迁移，我们按 Amplitude Export API 的格式创建了 10 个事件，并于 December 26, 2026 在 Linux 上进行了测试。PostHog 的解析器成功转换了全部 10 个事件，并保留了事件时间和属性。它的单独评分仅针对这项转换，不影响排名。我们没有运行 PostHog 服务器来检查数据存储情况。Umami 无法导入 Amplitude 事件。\n\n我们使用 78,750 次虚构的页面浏览量，对自托管的 PostHog（构建版本 91bf421c）和 Umami 3.5.1 进行了计时。两者都在一台 Linux 机器上本地运行，使用 Chromium 156，配备 16 个虚拟 CPU 核心和 61 GiB 内存。每项任务各进行三轮，并取中位数。这些时间不代表云服务的性能。\n\n重新打开报告时，对于一张包含 90 天页面浏览量的表格，PostHog 用时 1.0 s，Umami 用时 0.6 s。对于一个三步注册转化漏斗，PostHog 用时 1.1 s，Umami 用时 89.7 s。PostHog 显示的是几分钟前保存的结果，而 Umami 每次都会重新计算报告。\n\n从头计算时，表格在 PostHog 中用时 205 ms，在 Umami 中用时 624 ms；转化漏斗在 PostHog 中用时 278 ms，在 Umami 中用时 89.8 s。计时从我们在已打开的 PostHog 报告中点击 Refresh，或在 Umami 中打开报告时开始，因此只有 Umami 的用时包含页面加载时间。Umami 会对屏幕上显示的转化漏斗数量取整。我们查看了报告响应中的精确数量。页面浏览量达到 315,000 时，Umami 的转化漏斗运行了五分钟仍未完成。\n\n将表格范围缩小到 30 天，PostHog 用时 0.45 s，Umami 用时 0.21 s。两者用时都不到一秒，因此在速度评分所需的三项任务中，目前只有两项符合条件。\n\nPostHog 的用户反馈大多来自 Hacker News。支持帖和错误报告不计入评分。5 million 个事件的费用按 Amplitude 和 PostHog 公布的费率计算。Umami 的各项数据来自其自身文档、定价页面和 3.5.1 版本代码。为了获取 Umami 的图片，我们自行运行了 3.5.1 版本，并填入虚构的访问数据。我们还没有试用它的错误收集或录制功能。PostHog 的图片展示的是 December 2026 构建版本，我们于 December 23, 2026 在自己的服务器上运行了该版本，并使用其自带的演示数据。本指南介绍的是 PostHog Cloud，我们 Store 中的版本连接到该服务。"
+      "h": "3375f006aeec",
+      "t": "功能、限制和价格来自每家公司自己的文档和定价页面。为转移历史数据，我们用 Amplitude 的 Export API 格式制作了 10 个事件，并于 2026 年 12 月 26 日在 Linux 上试用。PostHog 的解析器转换了全部 10 个，并保留了它们的时间和属性。它单独的评级只涵盖这一次转换，不影响排名。我们没有检查 PostHog 是否储存了这些导入的事件。Umami 没有导入 Amplitude 事件的办法。\n\nPostHog 的大多数用户反馈来自 Hacker News。支持帖子和错误报告不计入评级。500 万事件的账单使用 Amplitude 和 PostHog 已发布的费率。Umami 的各行内容来自其自己的文档、定价页面和 3.5.1 版本的代码。Umami 的图片是我们自己运行 3.5.1 版本并填入虚构访问数据拍的。我们还没有试用它的错误收集或录像功能。PostHog 的图片展示的是 2026 年 12 月的一个构建，我们于 2026 年 12 月 23 日在自己的服务器上运行它，使用了它自带的演示数据。本指南描述的是 PostHog Cloud，我们 Store 的版本连接的就是它。"
     },
     "cmp:amplitude:row:event-charts.note": {
       "h": "d3b2f7f74974",
@@ -636,14 +636,6 @@
       "h": "a1854e1350e4",
       "t": "报告太少"
     },
-    "gr:alternatives/amplitude:PostHog:Performance.s": {
-      "h": "4378f62292c3",
-      "t": "我们在 Linux 上对 PostHog 和 Umami 进行了计时。只有两项任务耗时足够长，符合评分条件。速度评分需要三项任务。"
-    },
-    "gr:alternatives/amplitude:PostHog:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "未评分"
-    },
     "gr:alternatives/amplitude:Umami:Compatibility.s": {
       "h": "88915e9462cc",
       "t": "我们还没有测试历史事件、图表和设置在这些工具之间迁移的效果如何。"
@@ -651,14 +643,6 @@
     "gr:alternatives/amplitude:Umami:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "未测试"
-    },
-    "gr:alternatives/amplitude:Umami:Performance.s": {
-      "h": "4378f62292c3",
-      "t": "我们在 Linux 上对 PostHog 和 Umami 进行了计时。只有两项任务耗时足够长，符合评分条件。速度评分需要三项任务。"
-    },
-    "gr:alternatives/amplitude:Umami:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "未评分"
     },
     "gr:alternatives/amplitude:Umami:User feedback.s": {
       "h": "956fa1a94073",
@@ -671,6 +655,42 @@
     "alt:amplitude:cred[1].text": {
       "h": "049375c0aee4",
       "t": "Umami 图片：虚构家具店的示例数据。"
+    },
+    "orig:amplitude:perf.summary": {
+      "h": "df4adbd0eccf",
+      "t": "**Umami 更早显示了页面计数，但我们等它的注册漏斗等了约 91 秒。** PostHog 在 1.2 秒内重新打开了同一漏斗。如果你定期检查人们在注册期间在哪一步离开，这一点就很重要。\n\nPostHog 复用了一个保存的结果。Umami 重新计算了漏斗。我们对带有 78,750 次虚构页面浏览的自托管版本进行了计时。我们无法给 Amplitude 计时，因为我们没有账户访问权限。"
+    },
+    "orig:amplitude:perf.scope": {
+      "h": "13fb39e56416",
+      "t": "三轮的中位等待时间 · 2026 年 12 月 26 日"
+    },
+    "orig:amplitude:perf.method": {
+      "h": "554c803572fc",
+      "t": "我们在一个离线的 Linux 服务器上运行了 PostHog build 91bf421c 和 Umami 3.5.1，该服务器有 16 个虚拟 CPU 核和 61 GiB 内存。我们使用了没有可见窗口的 Chromium 156。这些结果不测量云服务。\n\n我们打开了一张 90 天页面浏览表格，改了八次开始日期，并打开了一个三步注册漏斗。Umami 在表格和八次改动上更快。我们把八次等待加总，不计选择日期的时间。Umami 在屏幕上对漏斗计数取了整。我们在报告响应中核对了确切总数。\n\n在第一次测试中，一次日期改动在两款应用中都不到一秒。这样只剩下两项任务计入。我们为第二次测试选择了八次改动，并重新对三项任务计时。一位看不到时间的 AI 审阅者发现，我们的计时器在 Umami 的表格准备好后，还在等一个下载图标。我们重新检查了每份录像，并在报告完成时停止。\n\n我们还测量了每份报告的三次全新计算。PostHog 表格用了 218 ms，八个时间范围用了 2.31 秒，漏斗用了 296 ms。Umami 用了 426 ms、2.76 秒和 90.56 秒。我们点击了已打开的 PostHog 报告中的 Refresh，并在 Umami 中打开了一个新页面，所以只有 Umami 的时间包含加载页面的时间。这些单独检查不计入评级。"
+    },
+    "orig:amplitude:perf.limits": {
+      "h": "9ea3338ecaf7",
+      "t": "我们在 Linux 上对 PostHog 和 Umami 的自托管版本进行了计时。Store 连接到 PostHog Cloud。我们没有可测试的 Amplitude 账户。"
+    },
+    "orig:amplitude:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "我们如何计时，以及每次运行的结果"
+    },
+    "cmp:amplitude:trial.scope": {
+      "h": "13fb39e56416",
+      "t": "三轮的中位等待时间 · 2026 年 12 月 26 日"
+    },
+    "cmp:amplitude:trial.summary": {
+      "h": "df4adbd0eccf",
+      "t": "**Umami 更早显示了页面计数，但我们等它的注册漏斗等了约 91 秒。** PostHog 在 1.2 秒内重新打开了同一漏斗。如果你定期检查人们在注册期间在哪一步离开，这一点就很重要。\n\nPostHog 复用了一个保存的结果。Umami 重新计算了漏斗。我们对带有 78,750 次虚构页面浏览的自托管版本进行了计时。我们无法给 Amplitude 计时，因为我们没有账户访问权限。"
+    },
+    "cmp:amplitude:trial.method": {
+      "h": "554c803572fc",
+      "t": "我们在一个离线的 Linux 服务器上运行了 PostHog build 91bf421c 和 Umami 3.5.1，该服务器有 16 个虚拟 CPU 核和 61 GiB 内存。我们使用了没有可见窗口的 Chromium 156。这些结果不测量云服务。\n\n我们打开了一张 90 天页面浏览表格，改了八次开始日期，并打开了一个三步注册漏斗。Umami 在表格和八次改动上更快。我们把八次等待加总，不计选择日期的时间。Umami 在屏幕上对漏斗计数取了整。我们在报告响应中核对了确切总数。\n\n在第一次测试中，一次日期改动在两款应用中都不到一秒。这样只剩下两项任务计入。我们为第二次测试选择了八次改动，并重新对三项任务计时。一位看不到时间的 AI 审阅者发现，我们的计时器在 Umami 的表格准备好后，还在等一个下载图标。我们重新检查了每份录像，并在报告完成时停止。\n\n我们还测量了每份报告的三次全新计算。PostHog 表格用了 218 ms，八个时间范围用了 2.31 秒，漏斗用了 296 ms。Umami 用了 426 ms、2.76 秒和 90.56 秒。我们点击了已打开的 PostHog 报告中的 Refresh，并在 Umami 中打开了一个新页面，所以只有 Umami 的时间包含加载页面的时间。这些单独检查不计入评级。"
+    },
+    "cmp:amplitude:trial.gn[PostHog]": {
+      "h": "ddd5eb50fc5a",
+      "t": "我们对自托管 PostHog 进行了计时。Store 连接到 PostHog Cloud。"
     }
   }
 }

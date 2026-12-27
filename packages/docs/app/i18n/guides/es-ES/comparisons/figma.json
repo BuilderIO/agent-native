@@ -265,12 +265,12 @@
       "t": "OpenPencil con tres diseños uno al lado del otro en el lienzo: un programa de exposición, un póster y una entrada, todos con la estampa de Hokusai del monte Fuji. El mod opcional Export sets añade a la derecha los botones PNG 1×, 2×, 3× y SVG."
     },
     "alt:figma:app:openpencil.slides[1].alt": {
-      "h": "1618cde744e9",
-      "t": "Una tarjeta inventada de ferry de fin de semana en OpenPencil. La insignia naranja de Embarque se vuelve azul y se deshace de vuelta a naranja, luego la insignia y su etiqueta se arrastran a la derecha y de vuelta."
+      "h": "621c5cce1b39",
+      "t": "Una tarjeta inventada de ferri de fin de semana en OpenPencil. La insignia naranja Boarding y su etiqueta se arrastran a la derecha más allá del botón Book seats, y luego de vuelta a su lugar inicial."
     },
     "alt:figma:app:openpencil.slides[1].clip.alt": {
-      "h": "1618cde744e9",
-      "t": "Una tarjeta inventada de ferry de fin de semana en OpenPencil. La insignia naranja de Embarque se vuelve azul y se deshace de vuelta a naranja, luego la insignia y su etiqueta se arrastran a la derecha y de vuelta."
+      "h": "621c5cce1b39",
+      "t": "Una tarjeta inventada de ferri de fin de semana en OpenPencil. La insignia naranja Boarding y su etiqueta se arrastran a la derecha más allá del botón Book seats, y luego de vuelta a su lugar inicial."
     },
     "alt:figma:app:openpencil.slides[2].alt": {
       "h": "0bf34024dfb1",
@@ -811,14 +811,6 @@
     "gr:alternatives/figma:Figma:Performance.st": {
       "h": "51e3a01219f2",
       "t": "No probado"
-    },
-    "gr:alternatives/figma:OpenPencil:User feedback.s": {
-      "h": "3ff8c6866903",
-      "t": "Verificamos menos de 10 opiniones de primera mano sobre el editor de diseño OpenPencil, así que no hemos evaluado las opiniones de los usuarios."
-    },
-    "gr:alternatives/figma:OpenPencil:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "Pocos informes"
     }
   }
 }

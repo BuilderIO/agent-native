@@ -109,8 +109,8 @@
       "t": "**在像我们这样的 Mac 上，使用任一应用，每张图片都至少预留一分钟。**InvokeAI 比 ComfyUI 约早 13 秒生成第一张图片，但在两款应用中编辑已有图片所需的时间差不多。\n\n我们计时的是图像生成和编辑，而不是控件的响应速度。对比不包括 Midjourney，也不包括 Get 安装的修改版 ComfyUI。"
     },
     "rev:comfyui:method[0][0]": {
-      "h": "664ec112f2a0",
-      "t": "我们无法确认 Midjourney 支持哪些电脑。"
+      "h": "d6e2ecdb1236",
+      "t": "我们于 2026 年 12 月 26 日查看了 ClickUp 的硬件对比和 Zapier 的 Midjourney 网页应用指南。我们没有测试单个浏览器或操作系统。"
     },
     "rev:comfyui:method[1][0]": {
       "h": "b546599e090a",
@@ -195,10 +195,6 @@
     "rev:comfyui:story:boxes.b[1].img[0].alt": {
       "h": "055b97a5afbb",
       "t": "ComfyUI 中三个相连的方框，分别用于打开蝴蝶照片、调整尺寸和显示结果"
-    },
-    "rev:comfyui:story:boxes.b[1].img[0].detail": {
-      "h": "4c80b519de97",
-      "t": "0.49.0"
     },
     "rev:comfyui:story:boxes.b[2].t[0]": {
       "h": "3aad716c140f",
@@ -344,22 +340,6 @@
       "h": "51e3a01219f2",
       "t": "未经测试"
     },
-    "gr:reviews/comfyui:Midjourney:Features.s": {
-      "h": "6a993cac6cf6",
-      "t": "我们无法确认所比较的 14 项 Midjourney 功能中的 5 项，因此没有为其功能打分。"
-    },
-    "gr:reviews/comfyui:Midjourney:Features.st": {
-      "h": "f83d298e6751",
-      "t": "未评分"
-    },
-    "gr:reviews/comfyui:Midjourney:Overall.s": {
-      "h": "6a993cac6cf6",
-      "t": "我们无法确认所比较的 14 项 Midjourney 功能中的 5 项，因此没有为其功能打分。"
-    },
-    "gr:reviews/comfyui:Midjourney:Overall.st": {
-      "h": "f83d298e6751",
-      "t": "未评分"
-    },
     "gr:reviews/comfyui:Midjourney:Compatibility.s": {
       "h": "ddde4f8d3b4a",
       "t": "Midjourney 生成的成图不包含 ComfyUI 工作流。我们尚未测试提示词和参考图片能否很好地迁移。"
@@ -501,12 +481,52 @@
       "t": "ComfyUI 工作流可以导出为 JSON，并通过其 API 自动运行。Midjourney 的条款不允许自动化输入。"
     },
     "rev:comfyui:note:works-on-any-computer": {
-      "h": "ddb73598d2d2",
-      "t": "我们查看过的 Midjourney 帮助页面没有说明其网站支持哪些电脑或浏览器。ComfyUI Desktop 在 Mac 上需要 Apple 芯片和至少 8 GB 内存，建议使用 16 GB。"
+      "h": "c835fe7728a7",
+      "t": "Midjourney 在其服务器上生成图片，因此你可以在没有强大显卡的情况下使用网页浏览器。ComfyUI Desktop 在 Mac 上需要 Apple 芯片和至少 8 GB 内存，推荐 16 GB。"
     },
     "rev:comfyui:note:work-offline": {
       "h": "1e13dad68915",
       "t": "将模型下载到电脑后，ComfyUI 可以离线使用。Midjourney 在自有服务器上生成内容，需要连接互联网。"
+    },
+    "hl:comfyui[0].text": {
+      "h": "f872d1a0c12f",
+      "t": "……习惯之后我发现它是一个不错的界面。如果你迷路了，可以复制粘贴一个工作流开始上手。"
+    },
+    "hl:comfyui[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "hl:comfyui[1].text": {
+      "h": "de0458251f0c",
+      "t": "我最近在使用 ComfyUI，文档告诉我拖入一张节点配置的截图就能加载它。我当时不敢相信，但它真的有效。"
+    },
+    "hl:comfyui[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News，2024"
+    },
+    "hl:comfyui[2].text": {
+      "h": "2dda1759d981",
+      "t": "我喜欢通过 ComfyUI 在本地运行 Flux2。"
+    },
+    "hl:comfyui[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "hl:comfyui[3].text": {
+      "h": "e4091a16e312",
+      "t": "在 ComfyUI 中使用默认的 z-image 工作流，生成一张图片花了我 399 秒，期间电脑死机，我的 airpods 也没了声音。"
+    },
+    "hl:comfyui[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025"
+    },
+    "hl:comfyui[4].text": {
+      "h": "a647514b3392",
+      "t": "我用的是全 AMD 系统，配 9070（不是 XT），我已经与 Comfy UI 较劲几周了……"
+    },
+    "hl:comfyui[4].source": {
+      "h": "7067f92c033f",
+      "t": "Level1Techs，2025"
     }
   }
 }

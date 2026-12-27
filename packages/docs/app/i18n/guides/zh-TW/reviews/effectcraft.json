@@ -84,10 +84,6 @@
       "h": "0c3fd987c16f",
       "t": "在 EffectCraft 中開啟一部關於北極挪威的影片，左側為發光效果設定，雪河上方顯示標題，底部則是圖層列"
     },
-    "rev:effectcraft:slides[0].clip.alt": {
-      "h": "d80aa2aa22d1",
-      "t": "將 EffectCraft 中虛構的 Harbor Nights 標題圖層大小從 72px 調整為 92px。"
-    },
     "rev:effectcraft:method[0][0]": {
       "h": "b9f27fe36549",
       "t": "After Effects 是自家格式的參照標準，因此我們沒有另外測試。整體評分中，After Effects 視為滿分。"
@@ -232,14 +228,6 @@
       "h": "9f419f3f1b5a",
       "t": "如果客戶要求交回原始專案檔，請繼續使用 After Effects，因為它能直接開啟自己的檔案而不需經過此轉換。"
     },
-    "rev:effectcraft:story:back-to-after-effects.b[4].t[0]": {
-      "h": "9f419f3f1b5a",
-      "t": "如果客戶預期會收到專案，請繼續使用 After Effects，因為它能直接開啟自己的檔案，不必經過這種轉換。"
-    },
-    "rev:effectcraft:story:back-to-after-effects.b[5].img[0].alt": {
-      "h": "183b8faec48e",
-      "t": "EffectCraft 列出的 After Effects 專案副本會漏掉或變更的內容"
-    },
     "rev:effectcraft:story:back-to-after-effects.credit[0]": {
       "h": "4af16dbcf78f",
       "t": "anotherview"
@@ -303,10 +291,6 @@
     "rev:effectcraft:story:three-d.b[1].t[0]": {
       "h": "fa2930d92692",
       "t": "在規劃自己的場景前，請先開啟範例並移動攝影機試試。我們尚未從零開始建立過場景。"
-    },
-    "rev:effectcraft:story:three-d.b[2].t[0]": {
-      "h": "fa2930d92692",
-      "t": "開始規劃自己的場景前，先開啟範例並移動攝影機。我們尚未從頭建立場景。"
     },
     "rev:effectcraft:story:three-d.credit[0]": {
       "h": "c707ee4ecc24",
@@ -477,28 +461,12 @@
       "t": "After Effects 中的日照時數圖表，下方開啟了 Graph Editor"
     },
     "gr:reviews/effectcraft:Adobe After Effects:Development.s": {
-      "h": "6fd4aec0e81c",
-      "t": "Adobe 公開的功能清單列出 After Effects 在 2026 年 1 月、4 月、6 月和 9 月的更新，但最後一次修改是在 9 月，因此我們無法計算完整年度。"
+      "h": "18116431e81a",
+      "t": "我們確認 After Effects 在五個月有更新：2026 年 1 月、4 月、6 月、9 月和 11 月。其他七個月的發行日期我們找不到。"
     },
     "gr:reviews/effectcraft:Adobe After Effects:Development.st": {
       "h": "5f1009f86533",
       "t": "沒有公開紀錄"
-    },
-    "gr:reviews/effectcraft:Adobe After Effects:Performance.s": {
-      "h": "2653c63cc1bc",
-      "t": "我們的 69 層測試專案在 After Effects 和 EffectCraft 中繪製出的效果相同，檢查的八個影格都是如此。我們還沒完成計時，因此尚未評定速度。"
-    },
-    "gr:reviews/effectcraft:Adobe After Effects:Performance.st": {
-      "h": "18e7c18acb71",
-      "t": "未比較"
-    },
-    "gr:reviews/effectcraft:EffectCraft:Performance.s": {
-      "h": "2653c63cc1bc",
-      "t": "我們的 69 層測試專案在 After Effects 和 EffectCraft 中繪製出的效果相同，檢查的八個影格都是如此。我們還沒完成計時，因此尚未評定速度。"
-    },
-    "gr:reviews/effectcraft:EffectCraft:Performance.st": {
-      "h": "18e7c18acb71",
-      "t": "未比較"
     },
     "rev:effectcraft:note:keyframes": {
       "h": "061fa94db4cd",

@@ -655,6 +655,38 @@
     "rev:open-webui:note:local-model": {
       "h": "542afb1dd604",
       "t": "ChatGPT सिर्फ़ OpenAI के होस्ट किए गए मॉडल चलाता है। Open WebUI लोकल मॉडल या होस्ट किए गए प्रदाताओं से जुड़ता है।"
+    },
+    "hl:open-webui[0].text": {
+      "h": "331ddcf0de52",
+      "t": "मैं Open WebUI का उपयोग कर रहा हूँ और हैरान रह गया हूँ, यह ChatGPT से बेहतर ChatGPT इंटरफ़ेस है!"
+    },
+    "hl:open-webui[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "hl:open-webui[1].text": {
+      "h": "355a5a8b7469",
+      "t": "इसमें बेहतरीन फ़ीचर सेट है, MCPs के लिए अच्छा समर्थन है, और इसे खड़ा करना व बनाए रखना आसान है।"
+    },
+    "hl:open-webui[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "hl:open-webui[2].text": {
+      "h": "2e78a18a7abd",
+      "t": "Ollama + Open WebUI आपको पूरी तरह ऑफ़लाइन, उपभोक्ता हार्डवेयर पर चलने वाला ChatGPT जैसा अनुभव देता है। गोपनीयता-संवेदनशील काम या API लागतों के बिना बस प्रयोग के लिए, इसे हराना कठिन है।"
+    },
+    "hl:open-webui[2].source": {
+      "h": "e0d9042b83aa",
+      "t": "Bluesky, मार्च 2026"
+    },
+    "hl:open-webui[3].text": {
+      "h": "5e23505469ea",
+      "t": "मैं Open WebUI का बहुत उपयोग करता हूँ, लेकिन इसमें कुछ पहलुओं (UI, बड़े Docker इमेज) की कमी है, और इसका व्यावसायीकरण पर ध्यान मुझे योगदान देने के लिए प्रेरित नहीं करता।"
+    },
+    "hl:open-webui[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
     }
   }
 }

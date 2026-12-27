@@ -537,8 +537,8 @@
       "t": "**Continue usando o Midjourney para ideias rápidas**, como uma capa de livro ou ilustração para um slide, quando quiser digitar uma frase e não precisar configurar modelos.\n\n**Escolha o InvokeAI para criar uma imagem a partir de um prompt e retocar uma parte de cada vez.** O painel Generate é um formulário, e o Model Manager instala um modelo inicial para você.\n\n**Escolha o ComfyUI para um catálogo de fotos de produtos que precisam do mesmo tratamento.** Você pode salvar as etapas, alterar uma parte e executá-las de novo.\n\nAs duas ferramentas locais mantêm as fotos dos clientes no seu computador se você fornecer um modelo local e tiver memória suficiente (recomendamos pelo menos 16 GB em um Mac). Recrie uma imagem real antes de cancelar."
     },
     "cmp:midjourney:method": {
-      "h": "6b91aaf2ad9f",
-      "t": "Consultamos a documentação dos três aplicativos e lemos relatos de usuários. Não conseguimos confirmar quais computadores são compatíveis com o Midjourney. As informações sobre o InvokeAI vêm da documentação da versão 7.0.1. Criamos imagens com o aplicativo, mas não testamos os recursos da tabela. Não compramos um plano do Midjourney nem testamos o quanto qualquer aplicativo segue um prompt ou uma imagem de referência. Deixamos a criação de variações de uma imagem fora da tabela de recursos porque não conseguimos verificar esse recurso no Midjourney. O botão Get instala uma cópia modificada do ComfyUI 0.49.0, que não testamos. Criamos a imagem da chaleira no InvokeAI em 24 de dezembro de 2026, em um Mac com 16 GB de memória e com um modelo no mesmo Mac. As imagens finais do Midjourney são exemplos compartilhados por Dennis Sylvester Hurd e Chikorita.\n\nÚltima atualização: dezembro de 2026."
+      "h": "1400b0d08d22",
+      "t": "Verificamos a documentação dos três apps e lemos relatos em primeira mão. Verificamos a comparação de hardware do ClickUp e o guia do Zapier para o app web do Midjourney em 26 de dezembro de 2026. Não testamos navegadores ou sistemas operacionais individuais. As linhas do InvokeAI vêm da documentação da sua versão 7.0.1. Fizemos imagens com o app, mas não testamos os recursos da tabela. Não compramos um plano do Midjourney nem testamos quão de perto qualquer app segue um prompt ou uma imagem de referência. Deixamos criar variações de uma imagem fora da tabela de recursos, porque não conseguimos verificá-lo no Midjourney. O Get instala uma cópia modificada do ComfyUI 0.49.0 que não testamos. Fizemos a imagem da chaleira do InvokeAI em 24 de dezembro de 2026, em um Mac com 16 GB de memória, com um modelo no mesmo Mac. As imagens concluídas do Midjourney são exemplos compartilhados por Dennis Sylvester Hurd e Chikorita.\n\nÚltima atualização em dezembro de 2026."
     },
     "cmp:midjourney:row:pictures-from-a-description.note": {
       "h": "4d684e8dd2cf",
@@ -589,8 +589,8 @@
       "t": "É possível controlar o ComfyUI com um script. Os termos do Midjourney não permitem entrada automatizada, então um script não pode fazer esse trabalho por você. No InvokeAI, um workflow pode repetir as mesmas etapas para cada item de uma coleção."
     },
     "cmp:midjourney:row:works-on-any-computer.note": {
-      "h": "41b4e2f5b290",
-      "t": "As páginas de ajuda do Midjourney que consultamos não dizem quais computadores ou navegadores são compatíveis com o site. O ComfyUI recomenda pelo menos 16 GB de memória para seu aplicativo de desktop para Mac, que exige um chip da Apple e pelo menos 8 GB. O InvokeAI funciona no macOS 14 ou posterior, e todos os Macs com Apple silicon são compatíveis. A recomendação é ter 16 GB ou mais de memória."
+      "h": "8b4e5e9f31b6",
+      "t": "O Midjourney cria imagens em seus servidores, então você pode usar um navegador web sem uma placa de vídeo potente. O ComfyUI recomenda pelo menos 16 GB de memória para seu app de desktop para Mac, que exige um chip Apple e pelo menos 8 GB. O InvokeAI roda no macOS 14 ou posterior, e todos os Macs com Apple silicon funcionam com 16 GB ou mais de memória recomendados."
     },
     "cmp:midjourney:row:work-offline.note": {
       "h": "67e812d30e05",
@@ -755,22 +755,6 @@
     "gr:alternatives/midjourney:ComfyUI:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "Não testado"
-    },
-    "gr:alternatives/midjourney:Midjourney:Features.s": {
-      "h": "6a993cac6cf6",
-      "t": "Não pudemos confirmar cinco dos 14 recursos do Midjourney que comparamos, então ele não tem nota de Recursos."
-    },
-    "gr:alternatives/midjourney:Midjourney:Features.st": {
-      "h": "f83d298e6751",
-      "t": "Não avaliada"
-    },
-    "gr:alternatives/midjourney:Midjourney:Overall.s": {
-      "h": "6a993cac6cf6",
-      "t": "Não pudemos confirmar cinco dos 14 recursos do Midjourney que comparamos, então ele não tem nota de Recursos."
-    },
-    "gr:alternatives/midjourney:Midjourney:Overall.st": {
-      "h": "f83d298e6751",
-      "t": "Não avaliada"
     },
     "gr:alternatives/midjourney:Midjourney:Compatibility.s": {
       "h": "ddde4f8d3b4a",

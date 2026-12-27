@@ -651,66 +651,6 @@
     "gr:alternatives/photoshop:Compositor:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "Pas assez de témoignages"
-    },
-    "cmp:photoshop:qa[0][0]": {
-      "h": "3000c23fa363",
-      "t": "Puis-je renvoyer un PSD de PhotoCraft à quelqu'un qui utilise Photoshop ?"
-    },
-    "cmp:photoshop:qa[0][1]": {
-      "h": "3e98d5f3e3e2",
-      "t": "**Oui, pour la révision que nous avons essayée.** Dans l'application Mac de PhotoCraft, nous avons changé le nom de la ville sur une affiche et enregistré un PSD. Photoshop pouvait toujours modifier le texte. Si votre client doit remplacer une photo à l'intérieur d'un objet dynamique, essayez cela séparément avant de vous engager dans le changement."
-    },
-    "cmp:photoshop:qa[0][2]": {
-      "h": "c4a99c2c2b9e",
-      "t": "Lire notre avis sur PhotoCraft"
-    },
-    "cmp:photoshop:qa[1][0]": {
-      "h": "e24fd204a32f",
-      "t": "Existe-t-il un éditeur gratuit qui fait tout ce que fait Photoshop ?"
-    },
-    "cmp:photoshop:qa[1][1]": {
-      "h": "8c99ad23a86c",
-      "t": "**Ni PhotoCraft ni Compositor ne couvre tous les flux de travail de Photoshop.** Par exemple, PhotoCraft ne peut pas exécuter les panneaux UXP de Photoshop, et Compositor convertit les objets dynamiques importés en pixels. Si vous dépendez d'un plug-in particulier ou d'une maquette réutilisable, c'est la première chose à vérifier."
-    },
-    "cmp:photoshop:qa[1][2]": {
-      "h": "4ed20bc1fbf3",
-      "t": "Comparer les fonctionnalités d'édition"
-    },
-    "cmp:photoshop:qa[2][0]": {
-      "h": "7319fab13192",
-      "t": "Puis-je continuer à modifier un titre Compositor dans Photoshop ?"
-    },
-    "cmp:photoshop:qa[2][1]": {
-      "h": "4e6d406cc7bd",
-      "t": "**Enregistrez le projet .comp pour de futures révisions.** Compositor exporte le texte sous forme de pixels dans un PSD. Si quelqu'un de votre équipe doit réécrire le titre dans Photoshop, conservez une version Photoshop avec un calque de texte modifiable."
-    },
-    "cmp:photoshop:qa[2][2]": {
-      "h": "6e400aba60d1",
-      "t": "Lire notre avis sur Compositor"
-    },
-    "cmp:photoshop:qa[3][0]": {
-      "h": "4bb262245762",
-      "t": "Pourquoi mon PSD semble-t-il différent alors que tous les calques sont toujours là ?"
-    },
-    "cmp:photoshop:qa[3][1]": {
-      "h": "4c79f5279d5d",
-      "t": "L'éditeur peut conserver un calque tout en **dessinant ses effets différemment**. Nous l'avons observé avec les motifs et les réglages de couleur. Comparez un PNG exporté avec l'original avant d'aplatir un fichier ou de l'envoyer à l'impression."
-    },
-    "cmp:photoshop:qa[3][2]": {
-      "h": "3d0b3e78297c",
-      "t": "Inspecter les différences de pixels"
-    },
-    "cmp:photoshop:qa[4][0]": {
-      "h": "65dfaedfe3ba",
-      "t": "Puis-je réutiliser mes actions Photoshop dans PhotoCraft ?"
-    },
-    "cmp:photoshop:qa[4][1]": {
-      "h": "ad973a4f6d36",
-      "t": "**Certaines actions nécessitent des ajustements.** PhotoCraft s'arrête à une étape qu'il ne peut pas exécuter et indique cette étape. Essayez votre action sur une copie d'une photo avant de l'appliquer à toute une séance."
-    },
-    "cmp:photoshop:qa[4][2]": {
-      "h": "5e500dbb9da0",
-      "t": "Vérifier la prise en charge des actions"
     }
   }
 }

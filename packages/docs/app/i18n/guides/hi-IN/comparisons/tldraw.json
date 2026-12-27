@@ -680,14 +680,6 @@
       "h": "2a68f7d87267",
       "t": "AFFiNE वर्कस्पेस कैसे काम करते हैं"
     },
-    "gr:alternatives/tldraw:Excalidraw:Development.s": {
-      "h": "f82d7b4ce3c8",
-      "t": "हमें जिन दिनांकित रिलीज़ों का पता चला वे Excalidraw की ड्राइंग लाइब्रेरी और सशुल्क सेवा को कवर करती हैं, मुफ़्त वेब ऐप के लिए कोई दिनांकित रिकॉर्ड नहीं छोड़तीं।"
-    },
-    "gr:alternatives/tldraw:Excalidraw:Development.st": {
-      "h": "987258b91c64",
-      "t": "कोई दिनांकित रिलीज़ नहीं"
-    },
     "gr:alternatives/tldraw:tldraw:Compatibility.s": {
       "h": "d5deac8cfaf7",
       "t": "हमने Excalidraw का परीक्षण करने के लिए tldraw के अपने बोर्ड इस्तेमाल किए और tldraw को स्वयं उन पर ग्रेड नहीं दिया है।"
@@ -697,12 +689,12 @@
       "t": "परीक्षण नहीं किया गया"
     },
     "gr:alternatives/tldraw:tldraw:Development.s": {
-      "h": "9d63f72d1652",
-      "t": "हमें जिन रिलीज़ नोट्स का पता चला वे डेवलपरों के उपकरणों को कवर करते हैं, इसलिए वे हमें नहीं बता सकते कि tldraw वेब ऐप कब बदला।"
+      "h": "57d1decf663c",
+      "t": "हमने आठ महीनों में tldraw के वेब ऐप में अपडेट्स की पुष्टि की। अन्य चार महीनों में बदलाव साइट तक कब पहुंचे, यह हम सत्यापित नहीं कर सके।"
     },
     "gr:alternatives/tldraw:tldraw:Development.st": {
-      "h": "987258b91c64",
-      "t": "कोई दिनांकित रिलीज़ नहीं"
+      "h": "5f1009f86533",
+      "t": "कोई सार्वजनिक रिकॉर्ड नहीं।"
     },
     "gr:alternatives/tldraw:AFFiNE:Performance.s": {
       "h": "e12a24e15c53",

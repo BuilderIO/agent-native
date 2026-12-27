@@ -101,8 +101,8 @@
       "t": "리비에라 해안선 뒤에서 해가 왼쪽으로 이동한 Compositor 화면"
     },
     "rev:compositor:perf": {
-      "h": "d0aa3c5b962d",
-      "t": "**Mac에서 세 가지 작업 모두 Compositor가 더 빨랐습니다.** 차이가 가장 뚜렷했던 작업은 전체 크기 PNG 내보내기였습니다. PhotoCraft의 약 3.3초에 비해 Compositor는 약 1.6초였습니다. 604 MB PSD 열기는 차이가 더 적었고(약 2.6초와 3.1초), 레이어가 있는 PSD 저장은 그보다도 차이가 적었습니다(약 3.9초와 4.2초).\n\nPhotoCraft는 74.66점을 받아 B(75점)에 조금 못 미쳤으므로, 등급 차이에 큰 의미를 두지 마세요. Compositor에서는 타이머가 그림을 준비된 것으로 기록했을 때 열기 대화상자의 희미한 흔적이 아직 사라지는 중이었습니다. 열기 시간은 최대 약 53 ms 짧게 측정됐을 수 있으며, 그렇다면 PhotoCraft의 등급은 B일 수도 있습니다.\n\n두 편집기 모두 PNG, PSD 미리보기, 세 raster 레이어의 픽셀을 그대로 유지했습니다. 단순한 이미지 레이어로 테스트했으므로 텍스트, 마스크, 효과를 편집 가능한 상태로 유지하는지는 확인하지 않았습니다.\n\n이 비교를 위한 Photoshop 시간 측정은 아직 끝나지 않았습니다."
+      "h": "ab4735a165b3",
+      "t": "**Mac에서는 Compositor가 전체 크기 PNG 내보내기에서 시간을 가장 많이 절약했습니다.** PNG 하나를 내보내는 데 Compositor에서는 약 1.6초, PhotoCraft에서는 3.3초가 걸렸습니다.\n\n레이어 PSD를 열고 다시 저장하는 작업은 더 비슷했습니다. Compositor가 각 작업을 PhotoCraft보다 반 초도 안 되는 차이로 먼저 마쳤습니다."
     },
     "rev:compositor:method[0][0]": {
       "h": "1c48a9b2eb7d",
@@ -683,6 +683,22 @@
     "gr:reviews/compositor:Compositor:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "후기가 너무 적음"
+    },
+    "hl:compositor[0].text": {
+      "h": "624937724c76",
+      "t": "현대 오픈소스 개발의 힘을 보여주는 놀라운 사례로, 저는 Filter Layers(흐림과 선명도 조정용 레이어로, 조정 레이어와 비슷합니다)를 추가해 달라고 요청했고, 하루 안에 앱에 추가되었습니다."
+    },
+    "hl:compositor[0].source": {
+      "h": "703348293bad",
+      "t": "ProVideo Coalition, 2026"
+    },
+    "hl:compositor[1].text": {
+      "h": "9671133bbd36",
+      "t": "개발자가 Sequoia OS 15.x를 구체적으로 지원하지 않기로 결정한 것으로 보입니다. 그래서 Universal 바이너리임에도 불구하고 제 M1 iMac에서는 지금 Compositor를 실행할 수 없습니다."
+    },
+    "hl:compositor[1].source": {
+      "h": "91939820d0f7",
+      "t": "OSXDaily, 2026"
     }
   }
 }

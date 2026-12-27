@@ -393,8 +393,32 @@
       "t": "Illustrator एक फ़ाइल में कई आर्टबोर्ड का समर्थन करता है। SVG-Edit एक बार में एक ही कैनवस पर काम करता है।"
     },
     "rev:svgedit:note:export-artwork": {
-      "h": "f7a692a65bf5",
-      "t": "SVG-Edit SVG सेव करता है और PNG या सपाट PDF एक्सपोर्ट करता है। Illustrator SVG और PDF एक्सपोर्ट करता है। हमने Illustrator में PNG एक्सपोर्ट की पुष्टि नहीं की है।"
+      "h": "1abfc72d9c33",
+      "t": "दोनों ऐप्स SVG, PNG और PDF फ़ाइलें सहेज सकते हैं। SVG-Edit की PDF एक समतल तस्वीर है।"
+    },
+    "hl:svgedit[0].text": {
+      "h": "0c17bd058aec",
+      "t": "यह एक पुरानी परियोजना है लेकिन जब मुझे कुछ SVG बनाना हो (बहुत अक्सर नहीं) तो यह मेरे लिए काफ़ी अच्छी तरह काम करती है।"
+    },
+    "hl:svgedit[0].source": {
+      "h": "c867eaca3eaa",
+      "t": "Hacker News, 2015"
+    },
+    "hl:svgedit[1].text": {
+      "h": "d2928634b18a",
+      "t": "वेक्टर ड्रॉइंग के लिए बहुत सुविधाजनक ऑनलाइन टूल।"
+    },
+    "hl:svgedit[1].source": {
+      "h": "e4294e3af75c",
+      "t": "Hacker News, 2013"
+    },
+    "hl:svgedit[2].text": {
+      "h": "b5723f06a676",
+      "t": "…SVG Edit इंटरफ़ेस सचमुच उपयोगकर्ता के अनुकूल नहीं है।"
+    },
+    "hl:svgedit[2].source": {
+      "h": "b790d9018dc6",
+      "t": "LightBurn Software Forum, 2023"
     }
   }
 }

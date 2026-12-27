@@ -389,8 +389,8 @@
       "t": "**如果要開啟舊筆記本，並將頁面存放在方便備份的資料夾中，請選擇 NoteCraft 桌面應用程式。**在確認副本可靠之前，請保留原始檔。\n\n**如果想重新開始，並結合寫作與草圖，請選擇 AFFiNE。**若要共用筆記本，或筆跡必須留在原處，請繼續使用 OneNote。\n\n若筆記本屬於學校或雇主，複製前請先詢問。"
     },
     "cmp:onenote:method": {
-      "h": "669c426202f7",
-      "t": "檔案（File）選單在 NoteCraft 網頁版 0.0.42 中可正常運作，但在 Agent-Native Desktop 的 0.0.34 版中會凍結。\n\n我們參考了大學指南與文件來匯入 OneNote 筆記本。我們沒有安裝 OneNote，也無法讀取 Microsoft 官方的說明頁面，因此目前版本是否無需帳號即可啟動仍未經證實。\n\nNoteCraft 在功能（Features）項目獲得 C 級。在 Agent-Native Desktop 中，NoteCraft 0.0.34 在我們嘗試從「傳送頁面」（Send Page）匯出時發生錯誤，因此無法匯出筆記本。我們提供的版本也缺少錄音與分區鎖定功能。\n\n在我們檢查的 12 個月中，Homebrew 每個月都列出了新版 OneNote for Mac。\n\n在排除了預覽版、行動裝置更新以及沒有發行說明的版本號之後，AFFiNE 的開發（Development）評級從 C 降至 D。\n\n我們在 Mac 上使用 NoteCraft 0.0.42 搭配自己的筆記進行測試。我們也針對五本學生公開分享的真實課程筆記本執行了其匯入工具，並在 NoteCraft 中開啟了其中一本。由於這些筆記本屬於其他人，我們不予展示。針對 AFFiNE，我們使用了其公開的 0.27.4 程式碼與文件。圖片中的 AFFiNE 白板與頁面是我們自己在 Mac 上以 0.27.4 版本製作的。2026 年 12 月 24 日，我們在 Mac 上的 Agent-Native Desktop 0.2.2099 中試用了 NoteCraft 0.0.34。我們結束並重新開啟應用程式，點擊「檔案」（File）並嘗試匯出筆記本。我們並未登入 OneNote。由於無法在 OneNote 中確認，我們將「把筆記整理進筆記本與分區」這項功能從功能表中移除。OneNote 的圖片來自 Microsoft 官方。\n\n每則報告都是一位使用者對自身使用經驗的描述。每款應用程式的使用者回饋來源皆與其報告一併列出。計分方式將好評計為一分、正負參半計為半分，因此 100 分代表所有人都給予好評。一款應用程式必須累積滿 10 則報告才會獲得評級，且錯誤回報清單一律不予計入，因為人們通常只有在東西壞掉時才會去那裡回報。\n\n我們圖片中的展覽是一個範例企劃。其中的版畫是葛飾北齋（Katsushika Hokusai）的真實作品，出自大都會藝術博物館（The Met）的開放取用（Open Access）典藏。"
+      "h": "a3db23eff878",
+      "t": "File 選單在 NoteCraft 網頁版 0.0.42 中可以運作，但在 Agent-Native Desktop 的 0.0.34 中會凍結。\n\n匯入 OneNote 筆記本我們用了大學指南和文件。\n\n2026 年 12 月 26 日，我們在登出的情況下，開啟了全新安裝的 OneNote 16.118.1 for Mac。歡迎畫面只提供了「Sign up for free」和「Sign in」。\n\n開啟或建立筆記本和新增頁面的指令都被停用了。我們就在那裡停止，所以沒有檢查筆記的儲存或重新開啟。\n\nNoteCraft 的功能得到 C。在 Agent-Native Desktop 中，我們嘗試從 Send Page 匯出時，NoteCraft 0.0.34 給了錯誤，所以我們拿不到筆記本。我們提供的版本也缺少音訊錄製和區段鎖定。\n\nHomebrew 在我們檢查的 12 個月中，每個月都列出了一款新的 OneNote for Mac 版本。\n\n排除預覽、行動版更新和沒有發行說明號的版本號之後，AFFiNE 的開發等級從 C 跌到 D。\n\n我們在 Mac 上用 NoteCraft 0.0.42 配合我們自己的筆記。我們也用它的匯入工具，處理了學生公開分享的五本真實課程筆記本，並在 NoteCraft 中開啟了其中一本。那些筆記本屬於別人，所以我們不展示它們。AFFiNE 方面我們用了它已發表的 0.27.4 程式碼和文件。圖片中的 AFFiNE 看板和頁面是我們自己在 Mac 上的 0.27.4 版中做的。2026 年 12 月 24 日，我們在 Mac 的 Agent-Native Desktop 0.2.2099 中試了 NoteCraft 0.0.34。我們結束並重新開啟它，點 File，並嘗試匯出一個筆記本。把筆記分類到筆記本和區段，我們留在了功能表格之外，因為我們無法在 OneNote 中檢查這一點。OneNote 的圖片是 Microsoft 自己的。\n\n每份回報是一個人描述自己的使用情形。每個應用程式的使用者意見回饋來源都列在它的回報旁。分數把讚美算 1 分，混合感受算 0.5 分，所以 100 代表每個人都讚美。一個應用程式要等我們有了 10 份關於它的回報才會得到等級，錯誤回報清單永遠不算，因為人們是在出問題時才去那裡。\n\n我們圖片中的展覽是一份樣本企劃。印刷品是葛飾北齋的真實作品，來自 The Met 的 Open Access 收藏。"
     },
     "cmp:onenote:row:write-anywhere.note": {
       "h": "ccc27b957ee6",
@@ -449,8 +449,8 @@
       "t": "Windows 版 OneNote 可以將筆記本存在電腦上。Mac 版沒有這個選項。NoteCraft 自家的桌面應用程式會將每個頁面存放在電腦上的資料夾中。在 Agent-Native Desktop 中，NoteCraft 會將筆記留在 Mac 上，並存放於應用程式內，重新啟動後仍可使用。"
     },
     "cmp:onenote:row:no-account.note": {
-      "h": "1a8024dd0b23",
-      "t": "我們找到一份 2021 年的指南，說明如何在未登入的情況下啟動較舊的 Windows 版本，但由於沒有安裝 OneNote 來檢查目前版本，也無法讀取 Microsoft 官方的說明頁面，因此無法確認該方法是否仍然有效。"
+      "h": "78dd0af56119",
+      "t": "在 Mac 上，第一次啟動 OneNote 時，你需要 Microsoft 帳號才能開啟或建立筆記本。我們沒有檢查目前的 Windows 版本。"
     },
     "cmp:onenote:row:linux.note": {
       "h": "011f48840d69",
@@ -592,14 +592,6 @@
       "h": "51e3a01219f2",
       "t": "未測試"
     },
-    "gr:alternatives/onenote:NoteCraft:Performance.s": {
-      "h": "59acbcd60cdf",
-      "t": "NoteCraft 完整儲存了我們這份 176,271 字的筆記，但當我們以純文字複製時，表格中的 1,332 個字卻遺失了。這使得只剩下兩項作業可以比較，而速度評級需要三項。"
-    },
-    "gr:alternatives/onenote:NoteCraft:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "未評級"
-    },
     "gr:alternatives/onenote:NoteCraft:User feedback.s": {
       "h": "1e63d9eb63dd",
       "t": "我們找不到關於 NoteCraft 的近期第一手報告。評級需要 10 則報告。"
@@ -607,6 +599,42 @@
     "gr:alternatives/onenote:NoteCraft:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "回報太少"
+    },
+    "orig:onenote:perf.summary": {
+      "h": "12d35024d955",
+      "t": "**NoteCraft 在大約四分之一秒內開啟了筆記。AFFiNE 花了 17.5 秒。** 兩個應用程式都在最後一行找到了那個字，並匯出了每一個字，包括表格。我們只在一篇約 176,000 字的虛構筆記上比較了 NoteCraft 和 AFFiNE。較短的筆記感覺可能接近得多。NoteCraft 儲存了整篇筆記，但它的純文字副本漏掉了表格中的全部 1,332 個字。我們改為計時 HTML 匯出。"
+    },
+    "orig:onenote:perf.scope": {
+      "h": "be5f17cabe97",
+      "t": "單篇約 176,000 字筆記的中間時間，每個應用程式三輪 · 2026 年 12 月 26 日"
+    },
+    "orig:onenote:perf.method": {
+      "h": "605207a394b9",
+      "t": "2026 年 12 月 26 日，我們計時了獨立的 Mac 應用程式 NoteCraft 0.0.42 和 AFFiNE 0.27.4。我們離線使用同一台 Mac mini（M4、16 GB、macOS 26.6.2）。計時前我們先匯入筆記。我們輪流讓哪個應用程式先跑，每項工作取三輪的中間時間。因為背景活動差異太大，我們重做了一輪。\n\n我們點了儲存的筆記，等第一屏文字出現。然後我們在筆記的 Find 方塊中輸入「marigold」，等唯一符合出現在最後一句。我們算第一張正確、且靜止 0.2 秒的圖片，不含那段等待。我們的計時器可能會漏掉輕微的淡入。再多給它 57 毫秒也不會改變任一等級。HTML 匯出方面，我們算入準備檔案和寫入磁碟的時間。選資料夾和確認的時間我們不算。\n\nAFFiNE 0.27.4 在我們計時後結束它時當機了。當機後我們又檢查了最後一個 HTML 檔案。176,271 個字和全部 32 張表格都在。"
+    },
+    "orig:onenote:perf.limits": {
+      "h": "8c81878f15ba",
+      "t": "我們沒有登入 OneNote，所以無法計時它。我們計時的是 NoteCraft 的獨立 Mac 應用程式。Agent-Native Desktop 中的版本是 0.0.34。"
+    },
+    "orig:onenote:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "我們如何計時，以及每一次執行"
+    },
+    "cmp:onenote:trial.summary": {
+      "h": "12d35024d955",
+      "t": "**NoteCraft 在大約四分之一秒內開啟了筆記。AFFiNE 花了 17.5 秒。** 兩個應用程式都在最後一行找到了那個字，並匯出了每一個字，包括表格。我們只在一篇約 176,000 字的虛構筆記上比較了 NoteCraft 和 AFFiNE。較短的筆記感覺可能接近得多。NoteCraft 儲存了整篇筆記，但它的純文字副本漏掉了表格中的全部 1,332 個字。我們改為計時 HTML 匯出。"
+    },
+    "cmp:onenote:trial.method": {
+      "h": "605207a394b9",
+      "t": "2026 年 12 月 26 日，我們計時了獨立的 Mac 應用程式 NoteCraft 0.0.42 和 AFFiNE 0.27.4。我們離線使用同一台 Mac mini（M4、16 GB、macOS 26.6.2）。計時前我們先匯入筆記。我們輪流讓哪個應用程式先跑，每項工作取三輪的中間時間。因為背景活動差異太大，我們重做了一輪。\n\n我們點了儲存的筆記，等第一屏文字出現。然後我們在筆記的 Find 方塊中輸入「marigold」，等唯一符合出現在最後一句。我們算第一張正確、且靜止 0.2 秒的圖片，不含那段等待。我們的計時器可能會漏掉輕微的淡入。再多給它 57 毫秒也不會改變任一等級。HTML 匯出方面，我們算入準備檔案和寫入磁碟的時間。選資料夾和確認的時間我們不算。\n\nAFFiNE 0.27.4 在我們計時後結束它時當機了。當機後我們又檢查了最後一個 HTML 檔案。176,271 個字和全部 32 張表格都在。"
+    },
+    "cmp:onenote:trial.gn[NoteCraft]": {
+      "h": "d89a744cb42d",
+      "t": "我們只在一篇約 176,000 字的虛構筆記上比較了 NoteCraft 和 AFFiNE。較短的筆記感覺可能接近得多。NoteCraft 儲存了整篇筆記，但它的純文字副本漏掉了表格中的全部 1,332 個字。我們改為計時 HTML 匯出。"
+    },
+    "cmp:onenote:trial.gn[AFFiNE]": {
+      "h": "d89a744cb42d",
+      "t": "我們只在一篇約 176,000 字的虛構筆記上比較了 NoteCraft 和 AFFiNE。較短的筆記感覺可能接近得多。NoteCraft 儲存了整篇筆記，但它的純文字副本漏掉了表格中的全部 1,332 個字。我們改為計時 HTML 匯出。"
     }
   }
 }

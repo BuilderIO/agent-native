@@ -545,8 +545,8 @@
       "t": "इस ग्रेड का फ़ैसला PNG वाला काम करता है। इसके बिना Squoosh को C मिलता। हमने squoosh.app का समय मापा, Get से इंस्टॉल होने वाली थोड़ी बदली हुई कॉपी का नहीं।"
     },
     "cmp:tinypng:trial.gn[MAZANOKE]": {
-      "h": "ce85ea6b5d5f",
-      "t": "इस ग्रेड का फ़ैसला PNG वाला काम करता है। इसके बिना MAZANOKE को A मिलता और उसका समग्र ग्रेड D के बजाय C होता।"
+      "h": "22f0789b797e",
+      "t": "PNG काम इस ग्रेड को तय करता है। उसके बिना, MAZANOKE को A मिलता।"
     },
     "cmp:tinypng:qa[0][0]": {
       "h": "2d2ffcbad42e",
@@ -671,14 +671,6 @@
     "gr:alternatives/tinypng:MAZANOKE:Compatibility.st": {
       "h": "9346653a9693",
       "t": "लागू नहीं होता"
-    },
-    "gr:alternatives/tinypng:MAZANOKE:User feedback.s": {
-      "h": "899123c1e5b4",
-      "t": "हमें हाल की पाँच प्रत्यक्ष उपयोगकर्ता रिपोर्ट मिलीं, जो ग्रेड देने के लिए बहुत कम हैं।"
-    },
-    "gr:alternatives/tinypng:MAZANOKE:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "रिपोर्ट बहुत कम"
     }
   }
 }

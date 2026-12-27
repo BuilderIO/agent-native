@@ -173,12 +173,12 @@
       "t": "Hacker News, 2026"
     },
     "alt:conductor:app:t3.rev.q[1].text": {
-      "h": "f778c07dd576",
-      "t": "Aquí T3 Code. He usado Conductor intensamente durante bastante tiempo, pero T3 es excelente."
+      "h": "fcbe264e277e",
+      "t": "Lo instalé en mi portátil, configuré el túnel de t3 connect desde mi teléfono y puedo ejecutar varios agentes/hilos en mi portátil desde cualquier lugar."
     },
     "alt:conductor:app:t3.rev.q[1].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
+      "h": "642d35380ece",
+      "t": "Bluesky, 2026"
     },
     "alt:conductor:app:t3.rev.q[2].text": {
       "h": "a9564cbd662d",
@@ -189,12 +189,12 @@
       "t": "Hacker News, 2026"
     },
     "alt:conductor:app:t3.rev.q[3].text": {
-      "h": "1a9a4e123864",
-      "t": "Me he pasado a T3Code, pero de verdad echo de menos algunas de las funciones que Conductor incluye de serie."
+      "h": "a33bbf0b2190",
+      "t": "migré fuera de T3Code, es súper avanzado técnicamente y pulido, pero todo el flujo basado en hilos/pr no es realmente lo mío, me estaba costando mucho"
     },
     "alt:conductor:app:t3.rev.q[3].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
+      "h": "642d35380ece",
+      "t": "Bluesky, 2026"
     },
     "alt:conductor:app:t3.rev.qa[0].q": {
       "h": "41a0c52bf37c",
@@ -243,10 +243,6 @@
     "alt:conductor:app:emdash.slides[1].alt": {
       "h": "9b17d6eb8992",
       "t": "Lista de tareas de Emdash con seis tareas para una tienda ficticia y el número de líneas añadidas y eliminadas en cada una"
-    },
-    "alt:conductor:app:emdash.slides[1].caption": {
-      "h": "3320b9ecf858",
-      "t": "Hicimos los cambios a mano, sin un agente de IA."
     },
     "alt:conductor:app:emdash.rev.intro": {
       "h": "939e10ba2373",
@@ -413,8 +409,8 @@
       "t": "**Cámbiate a T3 Code** si usas Windows o Linux, tienes un móvil Android o necesitas varios repositorios en una misma tarea.\n\n**Cámbiate a Emdash** si quieres seguir trabajando de una forma parecida a como lo haces en Conductor. Cada tarea tiene su propia copia del proyecto, con los cambios y la solicitud de incorporación de cambios en una sola ventana. Es gratis en Mac, Windows y Linux.\n\n**Quédate con Conductor** si quieres que los agentes trabajen en la nube sin tener que ocuparte de un servidor, o si ya te resulta cómodo su proceso desde la tarea hasta la solicitud de incorporación de cambios fusionada.\n\nAgent-Native Desktop, que desarrollamos nosotros, está basado en T3 Code."
     },
     "cmp:conductor:method": {
-      "h": "ea3e6667c0e4",
-      "t": "Conductor obtiene la mitad de los puntos por las tareas en la nube, que requieren al menos un plan Pro.\n\nVersiones. Conductor 0.107.2, T3 Code 0.1.17 (Beta) y Emdash v1.2.24, diciembre de 2026. Las funciones y los precios proceden de las páginas de cada producto, consultadas el 24 de diciembre de 2026.\n\nPuntuación de funciones. Un punto si está disponible, medio punto si es parcial y ninguno si falta, en 13 filas. Conductor obtiene 10 puntos, T3 Code 12 y Emdash 9,5. Emdash pierde puntos porque no tiene app para el teléfono ni chat compartido, solo permite un repositorio por proyecto y necesita una máquina remota propia para seguir funcionando con el portátil cerrado.\n\nCompatibilidad. No hemos probado si los mismos proyectos conservan una edición en cada app.\n\nOpiniones de los usuarios. La mayoría de las opiniones sobre Conductor y T3 Code proceden de Hacker News. Sin Hacker News, solo quedarían 5 de las 55 opiniones de Conductor, muy pocas para ponerle una nota. Las opiniones favorables y las críticas sobre Conductor estuvieron casi igualadas. Una opinión positiva vale un punto y una mixta, medio punto. La lista pública de incidencias de T3 Code solo recoge problemas, así que no cuenta. Para poner una nota de opiniones hacen falta 10 experiencias de primera mano.\n\nDesarrollo. Número de meses con un lanzamiento público fechado, de los últimos 12 meses completos, o de todos los meses completos desde el primer lanzamiento si ese periodo es más corto. Conductor tuvo lanzamientos en 12 de 12 meses. T3 Code lanzó una versión en cada uno de los ocho meses completos de abril a noviembre de 2026. Emdash tuvo un lanzamiento estable para escritorio en cada uno de los 12 meses de diciembre de 2025 a noviembre de 2026.\n\nImágenes. Todas las imágenes de Conductor y T3 Code son de sus creadores, y algunas muestran proyectos inventados. Hicimos las dos capturas de Emdash en un Mac. La tienda que aparece es inventada y realizamos los cambios a mano, sin un agente. No usamos una cuenta de Conductor, así que nada de lo que contamos sobre Conductor procede de nuestras propias pruebas. Lo que contamos sobre T3 Code procede de su documentación y sus usuarios. Lo que contamos sobre Emdash procede de su documentación y su código.\n\nClaude redactó esta guía, GPT la editó y los modelos Gemini y Muse ayudaron a clasificar las opiniones de los usuarios. Conductor ahora forma parte de Meta, que también crea Muse, y Anthropic, OpenAI y Google tienen sus propias apps para ejecutar agentes de programación."
+      "h": "f51089e26f1f",
+      "t": "Conductor obtiene medio crédito por las tareas en la nube, que requieren al menos un plan Pro.\n\nVersiones para la comparación de funciones. Conductor 0.107.2, T3 Code 0.1.17 (Beta) y Emdash v1.2.24, diciembre de 2026. Las funciones y los precios proceden de las páginas propias de cada producto, leídas el 24 de diciembre de 2026.\n\nPuntuación de funciones. Un punto por compatible, medio por parcial, ninguno por ausente, en 13 filas. Conductor obtiene 10, T3 Code 12 y Emdash 9.5. Emdash pierde puntos porque no tiene app de teléfono ni chat compartido, mantiene un repositorio por proyecto, y necesita una máquina remota propia para seguir trabajando con tu portátil cerrado.\n\nCompatibilidad. T3 Code 0.1.18 y Emdash 1.2.26 guardaron cada uno nuestra edición en 10 de 10 proyectos npm publicados. En el editor de archivos de cada app, añadimos la palabra «Example» y un espacio al principio de cada descripción en package.json. Comparamos los 74 archivos byte a byte. Solo cambiaron las 10 descripciones. Esta prueba independiente cubre guardar ediciones sin un agente de IA. No volvimos a abrir los proyectos en Conductor.\n\nComentarios de usuarios. La mayoría de los informes sobre Conductor y T3 Code proceden de Hacker News. Sin Hacker News, solo quedarían 5 de los 55 informes de Conductor, demasiado pocos para una nota. Los elogios y las críticas a Conductor estaban casi a partes iguales. Un informe positivo vale un punto y uno mixto, medio. La lista pública de incidencias de T3 Code solo recoge problemas, así que no cuenta. Una nota de comentarios necesita 10 informes de primera mano.\n\nDesarrollo. El número de meses con una versión pública con fecha, de los últimos 12 meses completos, o de todos los meses completos desde la primera versión si ese periodo es más corto. Conductor tuvo versiones en 12 de 12 meses. T3 Code publicó una versión en cada uno de los ocho meses completos de abril a noviembre de 2026. Emdash tuvo una versión estable de escritorio en cada uno de los 12 meses de diciembre de 2025 a noviembre de 2026.\n\nImágenes. Todas las imágenes de Conductor y T3 Code son de sus propios creadores, y algunas muestran proyectos inventados. Hicimos nosotros mismos las dos imágenes de Emdash en un Mac. La tienda que aparece es inventada, e hicimos los cambios a mano, sin un agente. No usamos una cuenta de Conductor, así que nada sobre Conductor procede de nuestras propias pruebas. Para la comparación de funciones, usamos la documentación y los informes de usuarios de T3 Code, y la documentación y el código de Emdash.\n\nClaude redactó esta guía, GPT la editó, y los modelos Gemini y Muse ayudaron a ordenar las reseñas de usuarios. Conductor ahora forma parte de Meta, que también crea Muse, y Anthropic, OpenAI y Google tienen sus propias apps para ejecutar agentes de codificación."
     },
     "cmp:conductor:row:separate-copies.note": {
       "h": "121170ce0e3d",
@@ -429,8 +425,8 @@
       "t": "Los comentarios se envían al agente como instrucciones. En Emdash, los comentarios se colocan en las líneas modificadas de la diferencia."
     },
     "cmp:conductor:row:agent-finished.note": {
-      "h": "b1e403985af5",
-      "t": "T3 Code agrupa los hilos que están en curso en una sección Working y los devuelve cuando terminan, fallan o necesitan indicaciones. No hemos podido confirmar que Conductor haga lo mismo. Emdash muestra el estado de cada agente junto a su tarea en la barra lateral."
+      "h": "39bb02ee1ba2",
+      "t": "T3 Code agrupa los hilos en ejecución activa en una sección Working y los devuelve cuando terminan, fallan o necesitan información. Conductor envía una notificación de finalización cuando un agente termina, también en espacios de trabajo locales. Emdash muestra el estado de cada agente junto a su tarea en la barra lateral."
     },
     "cmp:conductor:row:pull-requests.note": {
       "h": "2f85732b3429",
@@ -656,14 +652,6 @@
       "h": "51e3a01219f2",
       "t": "No probado"
     },
-    "gr:alternatives/conductor:Emdash:Compatibility.s": {
-      "h": "d8f998bc6f14",
-      "t": "No pudimos seleccionar las carpetas del proyecto en Emdash porque el selector de archivos del Mac requería un permiso adicional para controlarlo."
-    },
-    "gr:alternatives/conductor:Emdash:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "No probado"
-    },
     "gr:alternatives/conductor:Emdash:Performance.s": {
       "h": "26e3de8e843b",
       "t": "No conseguimos que un mismo conjunto de pasos funcionara igual en T3 Code y Emdash, así que no tenemos tiempos comparables."
@@ -679,6 +667,18 @@
     "gr:alternatives/conductor:Emdash:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "Muy pocas opiniones"
+    },
+    "cmp:conductor:fb[1].q[4].text": {
+      "h": "fcbe264e277e",
+      "t": "Lo instalé en mi portátil, configuré el túnel de t3 connect desde mi teléfono y puedo ejecutar varios agentes/hilos en mi portátil desde cualquier lugar."
+    },
+    "cmp:conductor:fb[1].q[4].source": {
+      "h": "642d35380ece",
+      "t": "Bluesky, 2026"
+    },
+    "cmp:conductor:link[0]": {
+      "h": "5ce0faed26bc",
+      "t": "Flujo de trabajo de Conductor"
     }
   }
 }

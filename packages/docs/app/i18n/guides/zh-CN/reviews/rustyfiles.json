@@ -161,8 +161,8 @@
       "t": "第一次测试前，有几次预演在计时之前就停止了。其中一次是 macOS 正在处理 Apple 更新活动，而我们的稳定性检查会因此停止测试。这些预演没有产生任何计时数据。"
     },
     "rev:rustyfiles:method[7][0]": {
-      "h": "f6c020920deb",
-      "t": "我们移除了 Finder 的开发评分，因为 Apple 会在 macOS 发布版本中注明安全更新日期，却不会说明 Finder 何时发生变化。"
+      "h": "5e2f34e528fe",
+      "t": "我们将 Finder 的 Development 等级留空。我们确认 Finder 在 12 个月中的三个月有更新（2026 年 2 月、9 月和 10 月），另外四个月没有更新（1 月、4 月、6 月和 11 月）。我们无法判断 Finder 在其余五个月是否有变化。"
     },
     "rev:rustyfiles:method[8][0]": {
       "h": "a4c6b7062419",
@@ -509,8 +509,8 @@
       "t": "未测试"
     },
     "gr:reviews/rustyfiles:Finder:Development.s": {
-      "h": "1bc7f1d73168",
-      "t": "Apple 的安全更新会标注 macOS 的日期，但没有说明 Finder 何时发生了变化。"
+      "h": "8fc0fbb827a3",
+      "t": "我们确认 Finder 在三个月有更新，另外四个月没有更新。我们无法判断 Finder 在其余五个月是否有变化。"
     },
     "gr:reviews/rustyfiles:Finder:Development.st": {
       "h": "5f1009f86533",

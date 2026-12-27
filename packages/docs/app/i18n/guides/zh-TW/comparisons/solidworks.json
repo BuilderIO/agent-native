@@ -381,12 +381,12 @@
       "t": "可匯入 STEP；SLDPRT 0 of 10，僅測試開啟"
     },
     "alt:solidworks:compat.table.row[2].c[1]": {
-      "h": "28ae589b7825",
-      "t": "20 個檔案中有 17 個通過"
+      "h": "7623f9aa891d",
+      "t": "STEP 形狀，沒有草圖"
     },
     "alt:solidworks:compat.table.row[2].c[2]": {
-      "h": "63872686bee4",
-      "t": "在 Linux 上以 FreeCAD 儲存並重新開啟時，**20 個檔案中有 17 個保留了原有形狀**。兩個 IGES 檔案都以曲面開啟，因此我們無法將它們作為實體零件編輯。"
+      "h": "424e8d28abc8",
+      "t": "在六種格式的獨立檢查中，**20 個檔案中有 17 個保留了它們的形狀**，經指令碼在 Linux 的 FreeCAD 中儲存並重新開啟後。兩個 IGES 檔案都開啟成曲面，所以我們無法把它們當固體零件編輯。"
     },
     "alt:solidworks:cred[0].text": {
       "h": "774127309286",

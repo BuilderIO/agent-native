@@ -449,8 +449,8 @@
       "t": "Hacker News, 2024"
     },
     "rev:memos:rep:fb[0].q[3].text": {
-      "h": "cc7b66d00000",
-      "t": "Warum macht Apple Notes das auf dem Desktop? Wenn du Tabellen verwendest, verblassen die letzten Zeilen nach und nach. Das passiert bei jeder Tabelle in jeder einzelnen Notiz. Dieses Problem besteht schon seit mindestens 4 Jahren."
+      "h": "5bab58661b09",
+      "t": "Wenn Sie Tabellen verwenden, beginnen die letzten Zeilen zu verblassen. Das passiert bei jeder Tabelle in jeder einzelnen Notiz."
     },
     "rev:memos:rep:fb[0].q[3].source": {
       "h": "b56190a7aca7",
@@ -503,6 +503,46 @@
     "rev:memos:note:format-text": {
       "h": "b2783f07f8ea",
       "t": "Beide bieten Überschriften, Fettdruck und Listen. Memos hat eine Formatierungsleiste und Tastenkürzel sowie Markdown."
+    },
+    "hl:memos[0].text": {
+      "h": "2dddb04b6d00",
+      "t": "Es ist die erste Notiz-App, in die ich voll eingestiegen bin und die die Zeit anscheinend zu einem erstklassigen Merkmal macht"
+    },
+    "hl:memos[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "hl:memos[1].text": {
+      "h": "325f0ad65820",
+      "t": "Das ist einfach persönliches Twitter, was für schnelle Notizen und Gedanken herrlich ist."
+    },
+    "hl:memos[1].source": {
+      "h": "74ecb215a6cf",
+      "t": "Bluesky, März 2025"
+    },
+    "hl:memos[2].text": {
+      "h": "534ba9b99d7f",
+      "t": "Ich hoste https://usememos.com/ seit den letzten 6 Monaten auf meinem Tailnet selbst und es funktioniert großartig ohne Probleme"
+    },
+    "hl:memos[2].source": {
+      "h": "093ff09c5db1",
+      "t": "Lemmy, September 2026"
+    },
+    "hl:memos[3].text": {
+      "h": "1dce1eeaab02",
+      "t": "Als ich usememos das letzte Mal ausprobierte, konnte ich nicht herausfinden, wie man die Notizen exportiert, was mir ein schlechtes Gefühl gab"
+    },
+    "hl:memos[3].source": {
+      "h": "e37973a1dc15",
+      "t": "Lemmy, August 2025"
+    },
+    "hl:memos[4].text": {
+      "h": "971c46bbedec",
+      "t": "Kürzlich entdeckt, dass andere Nutzer auf meiner memos-Instanz keine Notizen bearbeiten können, die ich mit ihnen geteilt habe. Sie können nicht einmal Häkchen in Listen setzen"
+    },
+    "hl:memos[4].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     }
   }
 }

@@ -100,10 +100,6 @@
       "h": "b7021eff9ee4",
       "t": "أسبوع عمل في تقويم Thunderbird، مع أحداث من ثلاثة تقويمات بألوان مختلفة"
     },
-    "alt:google-calendar:app:thunderbird.slides[1].alt": {
-      "h": "1e0045b3a19c",
-      "t": "Thunderbird مع المجلدات على اليسار، وقائمة الطلبات في الوسط، وطلب مفتوح على اليمين"
-    },
     "alt:google-calendar:app:thunderbird.rev.intro": {
       "h": "21ce742ff5c0",
       "t": "يتضمن تقويم Thunderbird عروض اليوم والأسبوع والشهر، وقائمة مهام بجانبه. تتناول هذه المراجعة التقويم المدمج.\n\nيختلف تقويم Thunderbird لسطح المكتب عن خدمة حجز المواعيد المنفصلة التي يقدمها مطوّروه."
@@ -469,16 +465,16 @@
       "t": "لم يُقيّم"
     },
     "gr:alternatives/google-calendar:Agent-Native Calendar:Performance.s": {
-      "h": "46c7ff17af4a",
-      "t": "لم نقس زمن استجابة هذه التطبيقات بعد. يعمل Google Calendar مع خوادم Google، لذا يجب أن يمنع الاختبار العادل اتصال الإنترنت من التأثير في النتيجة."
+      "h": "ae8725e99c92",
+      "t": "جهّزنا اختبارًا بـ 5,000 حدث مختلق لكلا التطبيقين، لكنه توقف في Google Calendar قبل أن نستطيع قياس العمل الأول. لذا لا توجد لدينا أوقات للمقارنة بعد."
     },
     "gr:alternatives/google-calendar:Agent-Native Calendar:Performance.st": {
       "h": "51e3a01219f2",
       "t": "لم يُختبر"
     },
     "gr:alternatives/google-calendar:Agent-Native Calendar:User feedback.s": {
-      "h": "7d54035ebbb5",
-      "t": "لم نتحقق من العدد المطلوب، وهو 10 آراء مباشرة، لتقييم آراء المستخدمين حول Agent-Native Calendar."
+      "h": "0e5dbb37b3a8",
+      "t": "لم نجد تقارير مباشرة حديثة حول Agent-Native Calendar من أشخاص خارج فريق Agent-Native. وتحتاج الدرجة إلى 10."
     },
     "gr:alternatives/google-calendar:Agent-Native Calendar:User feedback.st": {
       "h": "a1854e1350e4",
@@ -501,8 +497,8 @@
       "t": "لا يوجد سجل علني"
     },
     "gr:alternatives/google-calendar:Google Calendar:Performance.s": {
-      "h": "46c7ff17af4a",
-      "t": "لم نقس زمن استجابة هذه التطبيقات بعد. يعمل Google Calendar مع خوادم Google، لذا يجب أن يمنع الاختبار العادل اتصال الإنترنت من التأثير في النتيجة."
+      "h": "ae8725e99c92",
+      "t": "جهّزنا اختبارًا بـ 5,000 حدث مختلق لكلا التطبيقين، لكنه توقف في Google Calendar قبل أن نستطيع قياس العمل الأول. لذا لا توجد لدينا أوقات للمقارنة بعد."
     },
     "gr:alternatives/google-calendar:Google Calendar:Performance.st": {
       "h": "51e3a01219f2",

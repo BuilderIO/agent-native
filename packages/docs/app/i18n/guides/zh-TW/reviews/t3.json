@@ -469,8 +469,8 @@
       "t": "留言會回傳給代理程式，作為指示。"
     },
     "rev:t3:note:agent-finished": {
-      "h": "3ab5a1e130ab",
-      "t": "T3 Code 會將正在執行的工作階段集中到 Working 區段，並在完成、失敗或需要輸入時移回原處。我們尚未確認 Conductor 是否也有這項功能。"
+      "h": "e304b03f7373",
+      "t": "T3 Code 會把正在執行的執行緒歸在 Working 區段，完成、失敗或需要輸入時再還給你。在本地工作區中，Conductor 也會在代理完成時傳送完成通知。"
     },
     "rev:t3:note:pull-requests": {
       "h": "c238091bfb46",
@@ -503,6 +503,38 @@
     "rev:t3:note:separate-copies": {
       "h": "7b75ac71a83c",
       "t": "在 T3 Code 中，您可以為每個工作階段選擇個別副本，或將它設為預設值。Conductor 會自動為每項工作建立專屬副本。"
+    },
+    "hl:t3[0].text": {
+      "h": "ec8c8ff8e9eb",
+      "t": "我愛 T3 code。運作方式像收件匣歸零一樣，會隱藏執行中的執行緒，直到 Claude 需要輸入或完成為止。"
+    },
+    "hl:t3[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:t3[1].text": {
+      "h": "fcbe264e277e",
+      "t": "我把它裝在筆電上，從手機設定了 t3 connect 隧道，就能隨時隨地在筆電上執行多個代理／執行緒。"
+    },
+    "hl:t3[1].source": {
+      "h": "642d35380ece",
+      "t": "Bluesky, 2026"
+    },
+    "hl:t3[2].text": {
+      "h": "a9564cbd662d",
+      "t": "我短暫試過 T3 code，但發現它錯誤太多，而且缺少我在 Claude Code Desktop 中懷念的功能。"
+    },
+    "hl:t3[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:t3[3].text": {
+      "h": "a33bbf0b2190",
+      "t": "我已從 T3Code 遷出，它技術上非常先進且精緻，但整個以執行緒／PR 為基礎的工作流程不太適合我，我一直在跟它搏鬥"
+    },
+    "hl:t3[3].source": {
+      "h": "642d35380ece",
+      "t": "Bluesky, 2026"
     }
   }
 }

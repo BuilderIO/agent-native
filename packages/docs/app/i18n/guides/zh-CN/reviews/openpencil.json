@@ -92,10 +92,6 @@
       "h": "8def77b8f98f",
       "t": "在 IT-Wallet 中选中了标题下方的文本。OpenPencil 提示有五种字体样式不可用或已被替换。"
     },
-    "rev:openpencil:slides[0].clip.alt": {
-      "h": "0bf34024dfb1",
-      "t": "OpenPencil 中一张虚构的 Weekend 渡轮卡片。选中橙色的 Boarding 徽标并点击 Fill 旁边的加号，会添加灰色填充并盖住橙色。使用 Edit 菜单中的 Undo 可恢复橙色。"
-    },
     "rev:openpencil:slides[1].alt": {
       "h": "0bf34024dfb1",
       "t": "OpenPencil 中虚构的 Weekend ferry 卡片。选中橙色的 Boarding 徽章并点击 Fill 旁的加号，会添加一个覆盖橙色的灰色填充。在 Edit 菜单中执行 Undo 可恢复橙色。"
@@ -579,14 +575,6 @@
     "gr:reviews/openpencil:Figma:Performance.st": {
       "h": "51e3a01219f2",
       "t": "未测试"
-    },
-    "gr:reviews/openpencil:OpenPencil:User feedback.s": {
-      "h": "3ff8c6866903",
-      "t": "我们核实到的关于 OpenPencil 设计编辑器的一手评价少于 10 条，因此没有对用户反馈评分。"
-    },
-    "gr:reviews/openpencil:OpenPencil:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "报告太少"
     },
     "gr:reviews/openpencil:Agent-Native Design:Performance.s": {
       "h": "14c0a670aa49",

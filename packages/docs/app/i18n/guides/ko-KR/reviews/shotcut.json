@@ -88,25 +88,13 @@
       "h": "63db6670c378",
       "t": "Shotcut에 열린 여행 영상 프로젝트. 왼쪽에 대비 필터가 있고, 미리보기에 Arctic Norway 제목이 들어간 눈 덮인 피오르드가 보이며, 타임라인에 제목, 영상, 음악이 배치되어 있습니다."
     },
-    "rev:shotcut:slides[0].clip.alt": {
-      "h": "13a1e61f106b",
-      "t": "Shotcut에서 가상의 페리 조사 영상의 한 지점을 미리보기 화면에서 추적하는 모습."
-    },
     "rev:shotcut:slides[1].alt": {
       "h": "97c5723802de",
       "t": "얼어붙은 폭포 옆에 색상 도구가 열린 Shotcut 화면"
     },
-    "rev:shotcut:slides[1].clip.alt": {
-      "h": "e263fb3247cb",
-      "t": "Shotcut에서 가상의 페리 영상을 15초 세로 영상으로 내보내는 모습."
-    },
     "rev:shotcut:slides[2].alt": {
       "h": "e263fb3247cb",
       "t": "가상의 페리 클립을 15초 세로 영상으로 내보낸 Shotcut 화면."
-    },
-    "rev:shotcut:slides[2].credit.text": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
     },
     "rev:shotcut:method[0][0]": {
       "h": "f362275f2191",
@@ -268,10 +256,6 @@
       "h": "6afa7496c136",
       "t": "녹음 파일을 세밀하게 수정하려면 Shotcut 제작사에서 무료 사운드 편집기인 Audacity를 안내합니다."
     },
-    "rev:shotcut:story:sound.b[6].t[0]": {
-      "h": "6afa7496c136",
-      "t": "녹음 파일을 세밀하게 보정하려면 Shotcut 개발자가 무료 사운드 편집기 Audacity를 사용하라고 안내합니다."
-    },
     "rev:shotcut:story:sound.credit[0]": {
       "h": "4af16dbcf78f",
       "t": "anotherview"
@@ -320,18 +304,6 @@
       "h": "986ec0077916",
       "t": "**종료하기 전에 프로젝트를 닫으세요.** 프로젝트를 연 채로 종료할 때마다 Shotcut이 충돌했습니다. 저장한 작업은 그대로였지만 프로젝트와 영상 파일도 따로 복사해 두세요."
     },
-    "rev:shotcut:story:can-you-trust-shotcut-with-a-long-project.b[4].t[0]": {
-      "h": "7d46fcdde177",
-      "t": "**종료하기 전에 프로젝트를 닫으세요.** 프로젝트를 연 채 종료할 때마다 Shotcut이 충돌했습니다."
-    },
-    "rev:shotcut:story:can-you-trust-shotcut-with-a-long-project.b[5].t[0]": {
-      "h": "b81d88db3ddf",
-      "t": "저장된 작업은 그대로 남아 있었고, 프로젝트를 먼저 닫으면 충돌하지 않았습니다."
-    },
-    "rev:shotcut:story:can-you-trust-shotcut-with-a-long-project.b[6].t[0]": {
-      "h": "284de0fce980",
-      "t": "프로젝트와 영상 원본도 별도로 복사해 두세요."
-    },
     "rev:shotcut:story:vertical.heading": {
       "h": "bcf23f08bd5a",
       "t": "Shotcut에서 와이드 영상을 TikTok이나 Reels용으로 바꿀 수 있나요?"
@@ -363,18 +335,6 @@
     "rev:shotcut:story:vertical.b[4].t[0]": {
       "h": "6a4d987dd21e",
       "t": "Linear 10-bit GPU/CPU 모드에서는 Reframe을 사용할 수 없습니다. 세로 버전만 필요하다면 처음부터 세로 프로젝트로 시작하세요."
-    },
-    "rev:shotcut:story:vertical.b[5].t[0]": {
-      "h": "17cd50281a4e",
-      "t": "세로 버전만 필요하다면 처음부터 세로 프로젝트로 시작하세요."
-    },
-    "rev:shotcut:story:vertical.b[6].img[0].alt": {
-      "h": "adc9f8c7b5fb",
-      "t": "Shotcut의 세로 영상에 오로라가 보이고, ‘오로라를 위에서 보면 이런 모습입니다’라는 문구가 표시된 장면"
-    },
-    "rev:shotcut:story:vertical.b[6].img[0].detail": {
-      "h": "0d676b1c21f4",
-      "t": "세로 프로젝트에 가로 클립을 확대해 화면을 채운 모습"
     },
     "rev:shotcut:story:vertical.credit[0]": {
       "h": "8c91b740e64f",
@@ -451,10 +411,6 @@
     "rev:shotcut:story:tracking.b[3].t[0]": {
       "h": "77b045b025d9",
       "t": "**자잘한 수정은 마지막에 하세요.** 움직임을 직접 조정한 다음 트랙을 다시 불러오면 조정한 내용이 사라집니다."
-    },
-    "rev:shotcut:story:tracking.b[4].t[0]": {
-      "h": "77b045b025d9",
-      "t": "**사소한 수정은 마지막에 하세요.** 움직임을 직접 조정한 뒤 트랙을 다시 불러오면 수정 내용이 사라집니다."
     },
     "rev:shotcut:story:tracking.credit[0]": {
       "h": "4af16dbcf78f",
@@ -665,8 +621,8 @@
       "t": "CC BY-SA 3.0 IGO"
     },
     "gr:reviews/shotcut:Premiere Pro:Development.s": {
-      "h": "0de17dbb2dc9",
-      "t": "Adobe의 공개 개발자 노트에는 새 Premiere 버전이 출시일 없이 나와 있어 월간 업데이트 횟수를 셀 수 없습니다."
+      "h": "dc3402f52085",
+      "t": "Premiere Pro 업데이트가 다섯 달 동안 있었다는 것을 확인했습니다. 2026년 1월, 4월, 6월, 9월, 11월입니다. 나머지 일곱 달의 릴리스 날짜는 찾지 못했습니다."
     },
     "gr:reviews/shotcut:Premiere Pro:Development.st": {
       "h": "5f1009f86533",

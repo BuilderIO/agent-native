@@ -265,12 +265,12 @@
       "t": "يعرض OpenPencil ثلاثة تصاميم جنبًا إلى جنب على مساحة العمل: برنامج معرض وملصق وتذكرة، وكلها تُظهر طبعة هوكوساي لجبل فوجي. تظهر أزرار PNG 1× و2× و3× وSVG على اليمين عند استخدام تعديل Export sets الاختياري."
     },
     "alt:figma:app:openpencil.slides[1].alt": {
-      "h": "1618cde744e9",
-      "t": "بطاقة Weekend ferry مختلقة في OpenPencil. شارة Boarding البرتقالية تتحول إلى الأزرق وتتراجع إلى البرتقالي، ثم تُسحب الشارة وملصقها إلى اليمين وتعود."
+      "h": "621c5cce1b39",
+      "t": "بطاقة Weekend ferry مختلقة في OpenPencil. وتُسحب الشارة البرتقالية Boarding وتسميتها إلى اليمين بعد زر Book seats، ثم تعودان إلى موضعهما البدئي."
     },
     "alt:figma:app:openpencil.slides[1].clip.alt": {
-      "h": "1618cde744e9",
-      "t": "بطاقة Weekend ferry مختلقة في OpenPencil. شارة Boarding البرتقالية تتحول إلى الأزرق وتتراجع إلى البرتقالي، ثم تُسحب الشارة وملصقها إلى اليمين وتعود."
+      "h": "621c5cce1b39",
+      "t": "بطاقة Weekend ferry مختلقة في OpenPencil. وتُسحب الشارة البرتقالية Boarding وتسميتها إلى اليمين بعد زر Book seats، ثم تعودان إلى موضعهما البدئي."
     },
     "alt:figma:app:openpencil.slides[2].alt": {
       "h": "0bf34024dfb1",
@@ -811,14 +811,6 @@
     "gr:alternatives/figma:Figma:Performance.st": {
       "h": "51e3a01219f2",
       "t": "لم يُختبر"
-    },
-    "gr:alternatives/figma:OpenPencil:User feedback.s": {
-      "h": "3ff8c6866903",
-      "t": "تحققنا من أقل من 10 آراء مباشرة عن محرر التصميم OpenPencil، لذلك لم نقيّم آراء المستخدمين."
-    },
-    "gr:alternatives/figma:OpenPencil:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "تقارير قليلة جدًا"
     }
   }
 }

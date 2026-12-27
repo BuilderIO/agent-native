@@ -404,14 +404,6 @@
       "h": "51e3a01219f2",
       "t": "테스트하지 않음"
     },
-    "gr:reviews/vikunja:Vikunja:Performance.s": {
-      "h": "1c18172652ba",
-      "t": "목록에 작업 300개가 있을 때 세 앱 모두 각 작업을 대체로 1초 안에 처리했습니다. 테스트 결과를 공정하게 비교하기에는 너무 빨라서 속도 등급은 없습니다."
-    },
-    "gr:reviews/vikunja:Vikunja:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "등급 미산정"
-    },
     "rev:vikunja:perf": {
       "h": "d2a9df8ac372",
       "t": "**Super Productivity는 프로젝트를 1.2초 만에 열었고, Vikunja는 2.8초가 걸렸습니다.** 다시 불러오기는 Super Productivity에서 약 2초, Vikunja에서 2.8초가 걸렸습니다. 프로젝트가 열린 뒤 여덟 번의 검색은 두 앱 모두 총 약 1.8초가 걸렸습니다. Todoist는 프로젝트당 미완료 작업을 300개로 제한하므로 포함할 수 없었습니다."

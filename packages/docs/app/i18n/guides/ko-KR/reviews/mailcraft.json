@@ -89,24 +89,12 @@
       "t": "리본 전체가 열린 MailCraft 받은 편지함. 왼쪽에는 폴더가 있고 오른쪽에는 메시지가 표시됩니다"
     },
     "rev:mailcraft:slides[0].alt": {
-      "h": "574a3d03d394",
-      "t": "MailCraft 일정에 입력한 가상의 일주일 회의 일정"
+      "h": "fbf4ec8f5918",
+      "t": "스크롤 중인 MailCraft 0.17.1의 내장 데모 받은편지함. 녹화 속도가 빨라졌고 포인터가 보입니다."
     },
     "rev:mailcraft:slides[1].alt": {
-      "h": "fbf4ec8f5918",
-      "t": "MailCraft 0.17.1의 내장 데모 받은 편지함을 스크롤하는 모습입니다. 녹화 영상은 빠르게 재생되며 포인터가 보입니다."
-    },
-    "rev:mailcraft:slides[1].caption": {
-      "h": "6af48e7875d6",
-      "t": "실제 메일함이 아닌 내장 데모 받은 편지함입니다."
-    },
-    "rev:mailcraft:slides[1].clip.alt": {
-      "h": "fbf4ec8f5918",
-      "t": "MailCraft 0.17.1의 내장 데모 받은 편지함을 스크롤하는 모습입니다. 녹화 영상은 빠르게 재생되며 포인터가 보입니다."
-    },
-    "rev:mailcraft:slides[1].clip.caption": {
-      "h": "6af48e7875d6",
-      "t": "실제 메일함이 아닌 내장 데모 받은 편지함입니다."
+      "h": "574a3d03d394",
+      "t": "MailCraft 캘린더의 가상의 회의 일주일"
     },
     "rev:mailcraft:perf": {
       "h": "37bb48823a12",
@@ -199,10 +187,6 @@
     "rev:mailcraft:story:meetings.b[1].t[0]": {
       "h": "b91b3d2b786c",
       "t": "앱은 업데이트나 취소 내용을 보내기 전에 확인을 요청합니다. 이 기능은 직접 사용해 보지 않았으니 동료에게 초대장을 하나 보내 먼저 확인하세요."
-    },
-    "rev:mailcraft:story:meetings.b[2].t[0]": {
-      "h": "c67a989334b5",
-      "t": "개인 Outlook.com 계정을 사용한다면 Outlook을 계속 사용하세요. 초대장과 답변, 취소 알림이 도착하지 않을 수 있습니다."
     },
     "rev:mailcraft:story:meetings.b[3].t[0]": {
       "h": "2b04bf7c8179",
@@ -463,6 +447,18 @@
     "rev:mailcraft:note:linux": {
       "h": "2d77f7847038",
       "t": "Linux에서는 브라우저로 Outlook을 사용하세요. 비공식 Linux 앱은 웹 버전을 감싸서 제공합니다. MailCraft에는 자체 Linux 앱이 있습니다."
+    },
+    "rev:mailcraft:slides[0].caption": {
+      "h": "6af48e7875d6",
+      "t": "내장 데모 받은편지함으로, 실제 사서함이 아닙니다."
+    },
+    "rev:mailcraft:slides[0].clip.alt": {
+      "h": "fbf4ec8f5918",
+      "t": "스크롤 중인 MailCraft 0.17.1의 내장 데모 받은편지함. 녹화 속도가 빨라졌고 포인터가 보입니다."
+    },
+    "rev:mailcraft:slides[0].clip.caption": {
+      "h": "6af48e7875d6",
+      "t": "내장 데모 받은편지함으로, 실제 사서함이 아닙니다."
     }
   }
 }

@@ -69,16 +69,16 @@
       "t": "**Confira o percurso da ferramenta antes de cortar.** A simulação de fresagem pode revelar material que a ferramenta deixará para trás."
     },
     "rev:freecad:v.bad[0]": {
-      "h": "4ea60fdf408c",
-      "t": "**Peça um arquivo STEP e confira a geometria.** O FreeCAD recusou duas vezes nossa válvula do SOLIDWORKS. Em uma verificação separada por script, o FreeCAD considerou válida a geometria de um motor, mas atribuiu a ela um volume negativo quando reabrimos a cópia STEP."
+      "h": "6e6997d066fe",
+      "t": "**Peça STEP e depois confira a forma.** O FreeCAD não conseguiu abrir nossa válvula SOLIDWORKS, e um motor que ele chamou de válido tinha volume negativo quando reabrimos o arquivo STEP."
     },
     "rev:freecad:v.bad[1]": {
-      "h": "f567c2f1d4ce",
-      "t": "**Confira a peça, além do número.** Quando reabrimos um suporte de motor que havíamos alterado, a nova dimensão ainda estava lá, mas uma aresta arredondada tinha perdido sua referência. Quando abrimos uma peça antiga do FreeCAD, a conversão falhou antes que pudéssemos editá-la."
+      "h": "e34c47d30f71",
+      "t": "**Uma mudança pode quebrar outra parte do design.** Nosso suporte de motor manteve suas novas dimensões, mas perdeu a referência de uma borda arredondada. Um arquivo mais antigo falhou ao converter por completo."
     },
     "rev:freecad:v.bad[2]": {
-      "h": "c5c0e6361e27",
-      "t": "**Reserve tempo para configurar as ferramentas de chapas metálicas.** Quando o Addon Manager do FreeCAD não conseguiu carregar o catálogo, tivemos que instalar separadamente o complemento gratuito SheetMetal e um pacote Python."
+      "h": "d8c32244adcc",
+      "t": "**Chapa metálica exige configuração extra.** Quando o catálogo do FreeCAD não carregava, tivemos que instalar o complemento SheetMetal e um pacote Python manualmente."
     },
     "rev:freecad:v.bad[3]": {
       "h": "9de0d3cc1c00",

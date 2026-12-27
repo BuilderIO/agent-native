@@ -93,36 +93,32 @@
       "t": "Graphviz Online 左侧是航空路线列表，右侧是根据同一列表绘制的城市环形图"
     },
     "rev:graphviz:slides[0].alt": {
-      "h": "3d344c28721d",
-      "t": "Graphviz Online 中一份虚构的渡轮路线列表。在 Engine 菜单中选择 circo 后，地图会重新绘制，Harbor 位于中央，其他站点环绕在周围。地图被移开后又放回原处，接着选择 dot，恢复为初始布局。"
-    },
-    "rev:graphviz:slides[0].clip.alt": {
-      "h": "3d344c28721d",
-      "t": "Graphviz Online 中一份虚构的渡轮路线列表。在 Engine 菜单中选择 circo 后，地图会重新绘制，Harbor 位于中央，其他站点环绕在周围。地图被移开后又放回原处，接着选择 dot，恢复为初始布局。"
+      "h": "50cb75c3d48a",
+      "t": "Graphviz Online 中一张晚班航班计划，包含运营、机组和乘客分组"
     },
     "rev:graphviz:slides[1].alt": {
-      "h": "a8b942d410af",
-      "t": "Graphviz Online 显示了由两个相连流程组成的示例图。图表先向右下方移动，再移回原处。接着，第一个分组的标签从 process #1 改为 process #1 revised，文本和图表都随之更新，然后又改回原来的标签。"
+      "h": "3d344c28721d",
+      "t": "Graphviz Online 中一份虚构的渡轮路线列表。在 Engine 菜单中选择 circo，会以 Harbor 为中心、其他停靠点环绕四周重绘地图。地图被移动又放回，然后 dot 恢复了最初布局。"
     },
     "rev:graphviz:slides[1].clip.alt": {
-      "h": "a8b942d410af",
-      "t": "Graphviz Online 显示了由两个相连流程组成的示例图。图表先向右下方移动，再移回原处。接着，第一个分组的标签从 process #1 改为 process #1 revised，文本和图表都随之更新，然后又改回原来的标签。"
+      "h": "3d344c28721d",
+      "t": "Graphviz Online 中一份虚构的渡轮路线列表。在 Engine 菜单中选择 circo，会以 Harbor 为中心、其他停靠点环绕四周重绘地图。地图被移动又放回，然后 dot 恢复了最初布局。"
     },
     "rev:graphviz:slides[2].alt": {
-      "h": "193ca7001e06",
-      "t": "在 Graphviz Online 中使用 fdp 引擎将航空路线布局为网络图，左侧是 DOT 文本，右侧是图表。拖动时，整个网络会在框架内平移，然后回到起始位置。"
+      "h": "a8b942d410af",
+      "t": "Graphviz Online 及其两个关联流程的示例图。该图向下滑并向右移，然后移回。接着第一个组的标签从 process #1 变为 process #1 revised，出现在文本和绘图中，然后又变回去。"
     },
     "rev:graphviz:slides[2].clip.alt": {
-      "h": "193ca7001e06",
-      "t": "在 Graphviz Online 中使用 fdp 引擎将航空路线布局为网络图，左侧是 DOT 文本，右侧是图表。拖动时，整个网络会在框架内平移，然后回到起始位置。"
+      "h": "a8b942d410af",
+      "t": "Graphviz Online 及其两个关联流程的示例图。该图向下滑并向右移，然后移回。接着第一个组的标签从 process #1 变为 process #1 revised，出现在文本和绘图中，然后又变回去。"
     },
     "rev:graphviz:slides[3].alt": {
-      "h": "df8afd79ba96",
-      "t": "Graphviz Online 中的同一组城市，彼此拉开间距，圆圈之间互不接触"
+      "h": "193ca7001e06",
+      "t": "Graphviz Online 中用 fdp 引擎布局为网络的航线，左侧是 DOT 文本，右侧是图。拖动可平移框架内的整个网络，然后移回起始位置。"
     },
     "rev:graphviz:slides[4].alt": {
-      "h": "50cb75c3d48a",
-      "t": "Graphviz Online 中的一份临近出发的航班计划，分为运营、机组和乘客几个分组"
+      "h": "df8afd79ba96",
+      "t": "Graphviz Online 中的相同城市，间距使任何两个圆圈都不接触"
     },
     "rev:graphviz:slides[5].alt": {
       "h": "58300d39f7bf",
@@ -157,12 +153,12 @@
       "t": "我们使用相同的 18 个地点和 51 条路线比较了八种布局。Patchwork 显示了全部 18 个地点，但没有显示任何路线。其余七种布局都显示了所有路线。"
     },
     "rev:graphviz:compat.heading": {
-      "h": "bd90bcb10f29",
-      "t": "我可以把图表移到 OmniGraffle 里吗？"
+      "h": "75fa7d4c15cf",
+      "t": "我可以在 Graphviz Online 和 OmniGraffle 之间移动图表吗？"
     },
     "rev:graphviz:compat.body": {
-      "h": "45eed1dbe4cf",
-      "t": "**Graphviz Online 无法打开 OmniGraffle 图表。**我们尝试的两个文件都报了语法错误。OmniGraffle 未将 DOT 列为导出格式。"
+      "h": "9b94c9586fea",
+      "t": "OmniGraffle 未将 DOT 列为导出格式。反方向，**在移动整张地图之前，先在 OmniGraffle 中试用一个小 DOT 文件**。"
     },
     "rev:graphviz:compat.evidence": {
       "h": "dd0d3b016a74",
@@ -173,8 +169,8 @@
       "t": "你需要准备什么"
     },
     "rev:graphviz:compat.table.takeaway": {
-      "h": "4dd50ca13bfc",
-      "t": "保留 DOT 文件，并先在 OmniGraffle 中试着打开一张小图，再迁移整张地图。"
+      "h": "e8cc01e65eec",
+      "t": "Graphviz Online 无法打开我们试过的任何 OmniGraffle 绘图。两者都因编辑器期望 DOT 文本而出现语法错误。"
     },
     "rev:graphviz:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -473,12 +469,12 @@
       "t": "Hacker News，2020"
     },
     "rev:graphviz:rep:fb[1].q[1].text": {
-      "h": "069c4716172f",
-      "t": "我也用这个工具快速绘制图表草稿"
+      "h": "f070eafb0155",
+      "t": "谢谢你做的工作，我一直用它快速画图。"
     },
     "rev:graphviz:rep:fb[1].q[1].source": {
-      "h": "a19bd6d1c9ee",
-      "t": "Hacker News，2022"
+      "h": "12d20acc6218",
+      "t": "GitHub，2024"
     },
     "rev:graphviz:note:from-text": {
       "h": "eb133029ad0e",
@@ -553,12 +549,12 @@
       "t": "适合制作线框图和应用设计的用户"
     },
     "gr:reviews/graphviz:Graphviz Online:Development.s": {
-      "h": "b57379e3c5fa",
-      "t": "我们没有找到 Graphviz Online 本身的带日期版本发布记录。本文使用的是这款网页编辑器。"
+      "h": "2ca086dbfb2c",
+      "t": "我们确认 Graphviz Online 在 3 月有更新。我们无法验证网页编辑器在其他十一个月是否有更新。"
     },
     "gr:reviews/graphviz:Graphviz Online:Development.st": {
-      "h": "987258b91c64",
-      "t": "没有带日期的版本发布记录"
+      "h": "5f1009f86533",
+      "t": "无公开记录"
     },
     "gr:reviews/graphviz:Graphviz Online:Performance.s": {
       "h": "f2a817bed0cf",
@@ -569,8 +565,8 @@
       "t": "暂时无法测试"
     },
     "gr:reviews/graphviz:Graphviz Online:User feedback.s": {
-      "h": "6faf9950de38",
-      "t": "我们找到了关于 Graphviz 的报告，但没有近期用户描述他们使用这款网页编辑器体验的报告。"
+      "h": "e78565bbc1b0",
+      "t": "我们找到了 3 份关于 Graphviz Online 的一手报告。定级需要 10 份。"
     },
     "gr:reviews/graphviz:Graphviz Online:User feedback.st": {
       "h": "a1854e1350e4",
@@ -591,6 +587,10 @@
     "rev:graphviz:note:arrange": {
       "h": "de1774bb12ad",
       "t": "两者使用相同的布局引擎。OmniGraffle 还允许您手动调整结果。"
+    },
+    "rev:graphviz:slides[3].clip.alt": {
+      "h": "193ca7001e06",
+      "t": "Graphviz Online 中用 fdp 引擎布局为网络的航线，左侧是 DOT 文本，右侧是图。拖动可平移框架内的整个网络，然后移回起始位置。"
     }
   }
 }

@@ -393,8 +393,32 @@
       "t": "Illustrator에서는 한 파일에 여러 아트보드를 사용할 수 있습니다. SVG-Edit은 한 번에 하나의 캔버스에서 작업합니다."
     },
     "rev:svgedit:note:export-artwork": {
-      "h": "f7a692a65bf5",
-      "t": "SVG-Edit은 SVG를 저장하고 PNG나 평면 PDF로 내보냅니다. Illustrator는 SVG와 PDF로 내보낼 수 있습니다. Illustrator에서 PNG 내보내기는 확인하지 못했습니다."
+      "h": "1abfc72d9c33",
+      "t": "두 앱 모두 SVG, PNG, PDF 파일을 저장할 수 있습니다. SVG-Edit의 PDF는 평평한 그림입니다."
+    },
+    "hl:svgedit[0].text": {
+      "h": "0c17bd058aec",
+      "t": "오래된 프로젝트지만 SVG를 그릴 때(자주 있는 일은 아닙니다) 제게는 꽤 잘 작동합니다."
+    },
+    "hl:svgedit[0].source": {
+      "h": "c867eaca3eaa",
+      "t": "Hacker News, 2015"
+    },
+    "hl:svgedit[1].text": {
+      "h": "d2928634b18a",
+      "t": "벡터 드로잉에 매우 편리한 온라인 도구입니다."
+    },
+    "hl:svgedit[1].source": {
+      "h": "e4294e3af75c",
+      "t": "Hacker News, 2013"
+    },
+    "hl:svgedit[2].text": {
+      "h": "b5723f06a676",
+      "t": "…SVG Edit 인터페이스는 정말 사용자 친화적이지 않습니다."
+    },
+    "hl:svgedit[2].source": {
+      "h": "b790d9018dc6",
+      "t": "LightBurn Software Forum, 2023"
     }
   }
 }

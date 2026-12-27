@@ -205,12 +205,12 @@
       "t": "Hacker News，2026 年"
     },
     "alt:arc:app:zen.rev.q[1].text": {
-      "h": "b80b16b55b99",
-      "t": "……我换用了 Zen，它几乎具备了我需要的所有功能，从那以后就没再回头。"
+      "h": "88ff53101eea",
+      "t": "在我那台较旧的机器上表现得太出色了（出乎意料）。一开始我对所有 mod 都不屑一顾，但现在试过几个后就上瘾了。"
     },
     "alt:arc:app:zen.rev.q[1].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News，2026 年"
+      "h": "54a0ad7979dc",
+      "t": "Flathub, 2026"
     },
     "alt:arc:app:zen.rev.q[2].text": {
       "h": "9dec1045ba05",
@@ -221,12 +221,12 @@
       "t": "Hacker News，2026 年"
     },
     "alt:arc:app:zen.rev.q[3].text": {
-      "h": "c9f837c67544",
-      "t": "我一直在试用 Zen 浏览器作为替代品，但很多功能都缺失了。"
+      "h": "fd93f86a5926",
+      "t": "Zen 的 UI 真的很棒，也有很多提升生活质量的功能，但不幸的是有些问题，比如没有用硬件解码，在 Fedora 上缺少编解码器支持（普通 Firefox 好像没问题）。这导致它在某些网站上卡得厉害。"
     },
     "alt:arc:app:zen.rev.q[3].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News，2026 年"
+      "h": "54a0ad7979dc",
+      "t": "Flathub, 2026"
     },
     "alt:arc:app:zen.rev.qa[0].q": {
       "h": "0d09a4e5cdf6",
@@ -337,12 +337,12 @@
       "t": "Hacker News，2026"
     },
     "alt:arc:app:brave.rev.q[2].text": {
-      "h": "899461998427",
-      "t": "以前不会弹出验证码和 Cloudflare 防护页面的很多网站，现在开始经常弹出这些内容。"
+      "h": "1c39317e3a7b",
+      "t": "我个人使用 Brave Browser 大概是从 2019 年开始的，就在本周终于受不了它变慢了，转投 Firefox。"
     },
     "alt:arc:app:brave.rev.q[2].source": {
-      "h": "c129f189b2ed",
-      "t": "Hacker News，2025"
+      "h": "da41a55ad764",
+      "t": "Mastodon, 2026"
     },
     "alt:arc:app:brave.rev.q[3].text": {
       "h": "a6ac9c4c3623",
@@ -549,8 +549,8 @@
       "t": "Zen：这也叫 Boosts。Brave：需要使用扩展程序。"
     },
     "cmp:arc:row:netflix-and-other-protected-video.note": {
-      "h": "248f8854efd6",
-      "t": "Zen 表示，较新的预览版可以播放受保护的视频，但我们尚未测试。Brave 表示，在安装 Widevine 前会询问用户；Netflix 使用这个组件播放受保护视频。我们无法确认 Arc 是否支持此功能。"
+      "h": "e776ca6b8d20",
+      "t": "Zen 说它的较新预览版能播放受保护视频，我们还没有测试。Brave 说它会在安装 Widevine 之前先询问，Widevine 是 Netflix 用于受保护视频的组件。Arc 是否播放了 Netflix 和其他受保护视频，我们能读到的页面上没有说明，而且 Arc 已经无法试用了。"
     },
     "cmp:arc:row:your-arc-spaces-imported.note": {
       "h": "d3ef42d8b295",
@@ -605,16 +605,16 @@
       "t": "Hacker News，2026"
     },
     "cmp:arc:fb[1].q[1].text": {
-      "h": "c394c82bf621",
-      "t": "我喜欢它的用户体验，很多方面甚至胜过 Arc。但它在我的 M1 Max 上实在太慢了"
+      "h": "88ff53101eea",
+      "t": "在我那台较旧的机器上表现得太出色了（出乎意料）。一开始我对所有 mod 都不屑一顾，但现在试过几个后就上瘾了。"
     },
     "cmp:arc:fb[1].q[1].source": {
-      "h": "c129f189b2ed",
-      "t": "Hacker News，2025"
+      "h": "54a0ad7979dc",
+      "t": "Flathub, 2026"
     },
     "cmp:arc:fb[1].q[2].text": {
-      "h": "69bbcfce49bb",
-      "t": "几乎所有交互式网站在 Firefox 引擎上看起来都很糟"
+      "h": "c394c82bf621",
+      "t": "我喜欢它的 UX，在很多地方甚至超过 Arc。但它在 M1 Max 上对我来说太慢了"
     },
     "cmp:arc:fb[1].q[2].source": {
       "h": "c129f189b2ed",
@@ -811,6 +811,22 @@
     "gr:alternatives/arc:Zen:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "未测试"
+    },
+    "cmp:arc:fb[1].q[3].text": {
+      "h": "69bbcfce49bb",
+      "t": "几乎所有交互式网站在 Firefox 引擎上看起来都很糟糕"
+    },
+    "cmp:arc:fb[1].q[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:arc:fb[2].q[2].text": {
+      "h": "1c39317e3a7b",
+      "t": "我个人使用 Brave Browser 大概是从 2019 年开始的，就在本周终于受不了它变慢了，转投 Firefox。"
+    },
+    "cmp:arc:fb[2].q[2].source": {
+      "h": "da41a55ad764",
+      "t": "Mastodon, 2026"
     }
   }
 }

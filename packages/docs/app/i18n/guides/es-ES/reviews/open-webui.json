@@ -655,6 +655,38 @@
     "rev:open-webui:note:local-model": {
       "h": "542afb1dd604",
       "t": "ChatGPT solo ejecuta los modelos alojados de OpenAI. Open WebUI se conecta a modelos locales o a proveedores alojados."
+    },
+    "hl:open-webui[0].text": {
+      "h": "331ddcf0de52",
+      "t": "He estado usando Open WebUI y me ha dejado alucinado, ¡es una mejor interfaz de ChatGPT que ChatGPT!"
+    },
+    "hl:open-webui[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "hl:open-webui[1].text": {
+      "h": "355a5a8b7469",
+      "t": "Tiene un gran conjunto de funciones, buen soporte para MCP y es fácil de poner en marcha y mantener."
+    },
+    "hl:open-webui[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "hl:open-webui[2].text": {
+      "h": "2e78a18a7abd",
+      "t": "Ollama + Open WebUI te ofrece una experiencia similar a ChatGPT totalmente sin conexión, ejecutándose en hardware doméstico. Para trabajos sensibles a la privacidad o simplemente para experimentar sin costes de API, es difícil de superar."
+    },
+    "hl:open-webui[2].source": {
+      "h": "e0d9042b83aa",
+      "t": "Bluesky, marzo de 2026"
+    },
+    "hl:open-webui[3].text": {
+      "h": "5e23505469ea",
+      "t": "Uso mucho Open WebUI, pero le faltan algunos aspectos (UI, imágenes Docker enormes) y su enfoque en la comercialización no me motiva a contribuir."
+    },
+    "hl:open-webui[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
     }
   }
 }

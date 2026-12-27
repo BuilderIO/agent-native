@@ -100,10 +100,6 @@
       "h": "102422f4a771",
       "t": "NoteCraft에서 호쿠사이 판화 옆에 손글씨 화살표와 메모가 적혀 있는 화면"
     },
-    "rev:notecraft:slides[0].clip.alt": {
-      "h": "cb40366ef979",
-      "t": "가상의 페리 출항 작업이 적힌 NoteCraft 체크리스트."
-    },
     "rev:notecraft:slides[1].alt": {
       "h": "cb40366ef979",
       "t": "가상으로 만든 페리 출항 작업이 담긴 NoteCraft 체크리스트"
@@ -121,20 +117,12 @@
       "t": "웹 버전 0.0.42에서는 File 메뉴가 정상 작동했습니다. Agent-Native Desktop 0.2.2099의 NoteCraft 0.0.34에서는 File을 열 때 멈췄고 Send Page에서는 내보내기 오류가 발생했습니다."
     },
     "rev:notecraft:method[3][0]": {
-      "h": "95b2a67b849d",
-      "t": "OneNote 전자필기장 가져오기는 대학 안내서와 공식 문서를 참고했습니다. 현재 버전을 계정 없이 시작할 수 있는지는 확인하지 못했습니다."
-    },
-    "rev:notecraft:method[3][1]": {
-      "h": "e9ef3b8c4c4c",
-      "t": "NoteCraft에서 내보낼 수 있는 항목"
-    },
-    "rev:notecraft:method[3][2]": {
-      "h": "cdb4ee2aea69",
-      "t": "을 참고하세요."
+      "h": "b8e757bb181c",
+      "t": "OneNote 노트북을 가져오는 데는 대학 가이드와 문서를 사용했습니다."
     },
     "rev:notecraft:method[4][0]": {
-      "h": "167830bcaf85",
-      "t": "Homebrew에는 우리가 확인한 12개월 동안 매달 새로운 OneNote for Mac 버전이 올라와 있었습니다."
+      "h": "266547f16d13",
+      "t": "2026년 12월 26일에, 저희는 로그인하지 않은 상태로 Mac용 OneNote 16.118.1의 새 설치를 열었습니다. 시작 화면에서는 \"Sign up for free\"와 \"Sign in\"만 제공했습니다."
     },
     "rev:notecraft:compat.heading": {
       "h": "71e076d9887b",
@@ -352,14 +340,6 @@
       "h": "51e3a01219f2",
       "t": "테스트 안 함"
     },
-    "gr:reviews/notecraft:NoteCraft:Performance.s": {
-      "h": "59acbcd60cdf",
-      "t": "NoteCraft는 176,271단어 분량의 노트 전체를 저장했지만, 일반 텍스트로 복사했을 때 표 안에 있던 1,332단어가 누락되었습니다. 그로 인해 비교할 작업이 두 개만 남았고, 속도 등급을 매기려면 세 개가 필요합니다."
-    },
-    "gr:reviews/notecraft:NoteCraft:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "등급 없음"
-    },
     "gr:reviews/notecraft:NoteCraft:User feedback.s": {
       "h": "1e63d9eb63dd",
       "t": "NoteCraft에 대한 최근 직접 사용 후기를 찾지 못했습니다. 등급을 매기려면 10건이 필요합니다."
@@ -377,20 +357,32 @@
       "t": "체크리스트, 호쿠사이의 가나가와 해변의 큰 파도, 판화 표가 함께 있는 NoteCraft 화면"
     },
     "rev:notecraft:method[5][0]": {
+      "h": "0eff7e0c0e7d",
+      "t": "노트북을 열거나 만들거나 페이지를 추가하는 명령은 비활성화되어 있었습니다. 거기서 멈췄으므로 노트를 저장하거나 다시 여는 것은 확인하지 않았습니다."
+    },
+    "rev:notecraft:method[6][0]": {
+      "h": "167830bcaf85",
+      "t": "Homebrew에서는 저희가 확인한 12개월 각각에 Mac용 OneNote의 새 버전이 나열되어 있습니다."
+    },
+    "rev:notecraft:perf": {
+      "h": "12d35024d955",
+      "t": "**NoteCraft는 약 4분의 1초 만에 노트를 열었습니다. AFFiNE는 17.5초가 걸렸습니다.** 두 앱 모두 마지막 줄의 단어를 찾았고 표를 포함해 모든 단어를 내보냈습니다. 저희는 약 176,000단어 분량의 만들어낸 노트 하나로 NoteCraft와 AFFiNE만 비교했습니다. 더 짧은 노트에서는 차이가 훨씬 작게 느껴질 수 있습니다. NoteCraft는 노트 전체를 저장했지만 일반 텍스트 복사본에서는 표의 1,332단어가 전부 빠졌습니다. 그래서 대신 HTML 내보내기를 측정했습니다."
+    },
+    "rev:notecraft:method[7][0]": {
       "h": "ae8e694cd403",
       "t": "다른 파일 형식은 "
     },
-    "rev:notecraft:method[5][1]": {
+    "rev:notecraft:method[7][1]": {
       "h": "e9ef3b8c4c4c",
-      "t": "NoteCraft에서 내보낼 수 있는 형식"
+      "t": "NoteCraft가 내보낼 수 있는 항목"
     },
-    "rev:notecraft:method[5][2]": {
+    "rev:notecraft:method[7][2]": {
       "h": "cdb4ee2aea69",
-      "t": "을 참고하세요."
+      "t": "."
     },
-    "rev:notecraft:method[6][0]": {
-      "h": "348e87f7b6f5",
-      "t": "2026년 12월 Mac에서 직접 작성한 메모로 NoteCraft 0.0.42를 사용했습니다. 또한 학생들이 공개적으로 공유한 수업용 전자필기장 5개에 가져오기 도구를 실행해 보고 그중 하나를 NoteCraft에서 열었습니다. 2026년 12월 24일에는 Mac의 Agent-Native Desktop 0.2.2099에서 NoteCraft 0.0.34를 테스트했습니다. 앱을 종료했다가 다시 열고, File을 클릭한 뒤 전자필기장 내보내기를 시도했습니다. OneNote에는 로그인하지 않았습니다."
+    "rev:notecraft:method[8][0]": {
+      "h": "1fab4e12c2bd",
+      "t": "저희는 2026년 12월 Mac에서 직접 만든 노트들로 NoteCraft 0.0.42를 사용했습니다. 학생들이 공개적으로 공유한 강의 노트북 5개에 가져오기 도구를 실행해 그중 하나를 NoteCraft에서 열기도 했습니다. 2026년 12월 24일에는 Mac에서 Agent-Native Desktop 0.2.2099의 NoteCraft 0.0.34를 시도했습니다. 종료하고 다시 연 뒤 File을 클릭해 노트북을 내보내려고 했습니다."
     }
   }
 }

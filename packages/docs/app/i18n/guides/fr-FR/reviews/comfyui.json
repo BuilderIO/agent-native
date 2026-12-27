@@ -109,8 +109,8 @@
       "t": "**Prévoyez au moins une minute par image dans chaque application sur un Mac comme le nôtre.** InvokeAI a produit la première image environ 13 secondes plus vite que ComfyUI, mais la retouche d’une image existante a pris à peu près autant de temps dans les deux applications.\n\nNous avons chronométré la génération et la retouche d’images, pas la réactivité des commandes. La comparaison exclut Midjourney et la version modifiée de ComfyUI installée par Get."
     },
     "rev:comfyui:method[0][0]": {
-      "h": "664ec112f2a0",
-      "t": "Nous n’avons pas pu confirmer quels ordinateurs sont compatibles avec Midjourney."
+      "h": "d6e2ecdb1236",
+      "t": "Nous avons vérifié la comparaison matérielle de ClickUp et le guide de Zapier sur l’application web de Midjourney le 26 décembre 2026. Nous n’avons pas testé de navigateurs ni de systèmes d’exploitation individuels."
     },
     "rev:comfyui:method[1][0]": {
       "h": "b546599e090a",
@@ -195,10 +195,6 @@
     "rev:comfyui:story:boxes.b[1].img[0].alt": {
       "h": "055b97a5afbb",
       "t": "Trois boîtes reliées dans ComfyUI qui ouvrent une photo de papillon, la redimensionnent et affichent le résultat"
-    },
-    "rev:comfyui:story:boxes.b[1].img[0].detail": {
-      "h": "4c80b519de97",
-      "t": "0.49.0"
     },
     "rev:comfyui:story:boxes.b[2].t[0]": {
       "h": "3aad716c140f",
@@ -344,22 +340,6 @@
       "h": "51e3a01219f2",
       "t": "Non testé"
     },
-    "gr:reviews/comfyui:Midjourney:Features.s": {
-      "h": "6a993cac6cf6",
-      "t": "Nous n’avons pas pu confirmer cinq des 14 fonctionnalités de Midjourney que nous comparons. L’application n’a donc pas de note pour ses fonctionnalités."
-    },
-    "gr:reviews/comfyui:Midjourney:Features.st": {
-      "h": "f83d298e6751",
-      "t": "Non noté"
-    },
-    "gr:reviews/comfyui:Midjourney:Overall.s": {
-      "h": "6a993cac6cf6",
-      "t": "Nous n’avons pas pu confirmer cinq des 14 fonctionnalités de Midjourney que nous comparons. L’application n’a donc pas de note pour ses fonctionnalités."
-    },
-    "gr:reviews/comfyui:Midjourney:Overall.st": {
-      "h": "f83d298e6751",
-      "t": "Non noté"
-    },
     "gr:reviews/comfyui:Midjourney:Compatibility.s": {
       "h": "ddde4f8d3b4a",
       "t": "Une image Midjourney terminée ne contient pas de workflow ComfyUI. Nous n’avons pas testé la qualité du transfert des prompts et des images de référence."
@@ -501,12 +481,52 @@
       "t": "Les workflows ComfyUI s’exportent au format JSON et peuvent être automatisés avec son API. Les conditions de Midjourney interdisent les entrées automatisées."
     },
     "rev:comfyui:note:works-on-any-computer": {
-      "h": "ddb73598d2d2",
-      "t": "Les pages d’aide de Midjourney que nous avons consultées ne précisent pas quels ordinateurs ou navigateurs sont compatibles avec son site web. ComfyUI Desktop nécessite une puce Apple et au moins 8 GB de mémoire sur Mac. 16 GB sont recommandés."
+      "h": "c835fe7728a7",
+      "t": "Midjourney crée des images sur ses serveurs, donc vous pouvez utiliser un navigateur web sans carte graphique puissante. ComfyUI Desktop nécessite une puce Apple et au moins 8 GB de mémoire sur un Mac, avec 16 GB recommandés."
     },
     "rev:comfyui:note:work-offline": {
       "h": "1e13dad68915",
       "t": "Une fois les modèles téléchargés sur votre ordinateur, ComfyUI fonctionne hors ligne. Midjourney génère les images sur ses propres serveurs et nécessite une connexion Internet."
+    },
+    "hl:comfyui[0].text": {
+      "h": "f872d1a0c12f",
+      "t": "…je l’ai trouvé agréable une fois qu’on s’y habitue. Copiez-collez un workflow pour commencer si vous êtes perdu."
+    },
+    "hl:comfyui[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:comfyui[1].text": {
+      "h": "de0458251f0c",
+      "t": "J’utilisais ComfyUI récemment et la documentation me disait de faire glisser une capture d’écran d’une configuration de nœud pour la charger. J’étais incrédule, mais cela a fonctionné."
+    },
+    "hl:comfyui[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "hl:comfyui[2].text": {
+      "h": "2dda1759d981",
+      "t": "J’adore exécuter Flux2 en local via ComfyUI."
+    },
+    "hl:comfyui[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:comfyui[3].text": {
+      "h": "e4091a16e312",
+      "t": "Dans ComfyUI avec le workflow z-image par défaut, générer une seule image m’a juste pris 399 secondes, pendant lesquelles l’ordinateur a gelé et mes AirPods ont perdu le son."
+    },
+    "hl:comfyui[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "hl:comfyui[4].text": {
+      "h": "a647514b3392",
+      "t": "Je suis sur un système entièrement AMD avec une 9070 (pas XT), je me bats avec ComfyUI depuis des semaines…"
+    },
+    "hl:comfyui[4].source": {
+      "h": "7067f92c033f",
+      "t": "Level1Techs, 2025"
     }
   }
 }

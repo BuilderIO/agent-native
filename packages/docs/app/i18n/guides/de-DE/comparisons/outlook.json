@@ -513,12 +513,12 @@
       "t": "Am 26. Dezember 2026 haben wir MailCraft 0.19.0 und Thunderbird 162.0 auf demselben virtuellen Linux-Computer ausgeführt (8 Prozessorkerne, Ubuntu 24.04, kein physischer Bildschirm). Beide enthielten dieselben 100,000 erfundenen Nachrichten, ohne Konto oder Mailserver. Gemessen haben wir die Desktop-App von MailCraft, nicht die Webversion, die Get installiert. Jede App führte jede Aufgabe abwechselnd dreimal aus; gewertet wurde die mittlere Zeit. Jede App erhält pro Aufgabe eine Zehntelsekunde, ohne Punkte zu verlieren. MailCraft importierte die Nachrichten selbst. Für Thunderbird legten wir die Mail-Datei in einen lokalen Ordner, der zu einem leeren Feed-Eintrag gehört. Die vollständige Suche erfasst diesen Ordnertyp nicht, daher verwendeten wir Quick Filter, das den geöffneten Ordner durchsucht. Jede Messung beginnt mit dem letzten Klick oder Einfügen und endet, sobald sich die Nachrichtenliste nicht mehr ändert. Diese Regel ergänzten wir, nachdem wir eine Zeit für Thunderbird gesehen hatten. Misst man nur bis zum ersten Erscheinen der Ergebnisse, bleiben die Noten gleich. Wir maßen anhand von Bildern, die im Abstand von 0.05 Sekunden aufgenommen wurden. MailCrafts 0.05 Sekunden zum Öffnen des Ordners bedeuten daher nur, dass die App beim nächsten Bild bereit war. Wir haben keine der beiden Apps auf einem Mac oder Windows, mit einem aktiven Konto oder während des Herunterladens von E-Mails getestet."
     },
     "cmp:outlook:trial.gn[MailCraft]": {
-      "h": "9dba5c1cde26",
-      "t": "Wir haben die Desktop-App von MailCraft unter Linux gemessen, nicht die Webversion, die Get installiert. Die Note vergleicht MailCraft ausschließlich mit Thunderbird in einem Ordner mit 100,000 erfundenen Nachrichten."
+      "h": "cac83bd421fe",
+      "t": "Wir haben MailCraft und Thunderbird unter Linux gestoppt, nur gegeneinander, mit 100,000 erfundenen Nachrichten in einem lokalen Ordner. Wir haben die Desktop-App von MailCraft gestoppt, nicht die Web-Edition, die Get installiert. Die Suche von Thunderbird war sein Schnellfilter. Nur bis zum ersten Erscheinen von Ergebnissen gezählt würde Thunderbird immer noch ein D erhalten."
     },
     "cmp:outlook:trial.gn[Thunderbird]": {
-      "h": "6f1bc2d04965",
-      "t": "Wir haben Thunderbird unter Linux ausschließlich mit MailCraft verglichen, in einem lokalen Ordner mit 100,000 erfundenen Nachrichten. Für die Suche verwendeten wir Quick Filter. Misst man nur bis zum ersten Erscheinen der Ergebnisse, erhielte Thunderbird weiterhin die Note D."
+      "h": "cac83bd421fe",
+      "t": "Wir haben MailCraft und Thunderbird unter Linux gestoppt, nur gegeneinander, mit 100,000 erfundenen Nachrichten in einem lokalen Ordner. Wir haben die Desktop-App von MailCraft gestoppt, nicht die Web-Edition, die Get installiert. Die Suche von Thunderbird war sein Schnellfilter. Nur bis zum ersten Erscheinen von Ergebnissen gezählt würde Thunderbird immer noch ein D erhalten."
     },
     "cmp:outlook:qa[0][0]": {
       "h": "acba0bea31ee",

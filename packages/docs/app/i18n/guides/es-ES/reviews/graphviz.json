@@ -93,36 +93,32 @@
       "t": "Una lista de rutas aéreas a la izquierda y las mismas rutas dibujadas como un círculo de ciudades a la derecha en Graphviz Online"
     },
     "rev:graphviz:slides[0].alt": {
-      "h": "3d344c28721d",
-      "t": "Una lista inventada de rutas de ferri en Graphviz Online. Al elegir circo en el menú Engine, el mapa se vuelve a dibujar con Harbor en el centro y las demás paradas alrededor. El mapa se mueve y se devuelve a su sitio; después, dot recupera la distribución inicial."
-    },
-    "rev:graphviz:slides[0].clip.alt": {
-      "h": "3d344c28721d",
-      "t": "Una lista inventada de rutas de ferri en Graphviz Online. Al elegir circo en el menú Engine, el mapa se vuelve a dibujar con Harbor en el centro y las demás paradas alrededor. El mapa se mueve y se devuelve a su sitio; después, dot recupera la distribución inicial."
-    },
-    "rev:graphviz:slides[1].alt": {
-      "h": "a8b942d410af",
-      "t": "Graphviz Online con su diagrama de muestra de dos procesos enlazados. El diagrama se desplaza hacia abajo y a la derecha, y luego vuelve. Después, la etiqueta del primer grupo cambia de process #1 a process #1 revised, tanto en el texto como en el dibujo, y luego vuelve a cambiar."
-    },
-    "rev:graphviz:slides[1].clip.alt": {
-      "h": "a8b942d410af",
-      "t": "Graphviz Online con su diagrama de muestra de dos procesos enlazados. El diagrama se desplaza hacia abajo y a la derecha, y luego vuelve. Después, la etiqueta del primer grupo cambia de process #1 a process #1 revised, tanto en el texto como en el dibujo, y luego vuelve a cambiar."
-    },
-    "rev:graphviz:slides[2].alt": {
-      "h": "193ca7001e06",
-      "t": "Rutas aéreas organizadas como una red con el motor fdp en Graphviz Online, con el texto DOT a la izquierda y el grafo a la derecha. Al arrastrar, toda la red se desplaza dentro del marco y luego vuelve a su posición inicial."
-    },
-    "rev:graphviz:slides[2].clip.alt": {
-      "h": "193ca7001e06",
-      "t": "Rutas aéreas organizadas como una red con el motor fdp en Graphviz Online, con el texto DOT a la izquierda y el grafo a la derecha. Al arrastrar, toda la red se desplaza dentro del marco y luego vuelve a su posición inicial."
-    },
-    "rev:graphviz:slides[3].alt": {
-      "h": "df8afd79ba96",
-      "t": "Las mismas ciudades en Graphviz Online, separadas para que los círculos no se toquen entre sí"
-    },
-    "rev:graphviz:slides[4].alt": {
       "h": "50cb75c3d48a",
       "t": "Un plan de vuelo tardío en Graphviz Online, con grupos para operaciones, tripulación y pasajeros"
+    },
+    "rev:graphviz:slides[1].alt": {
+      "h": "3d344c28721d",
+      "t": "Una lista inventada de rutas de ferry en Graphviz Online. Elegir circo en el menú Engine vuelve a dibujar el mapa con Harbor en el centro y las demás paradas a su alrededor. El mapa se mueve y se vuelve a colocar, y luego dot devuelve el primer diseño."
+    },
+    "rev:graphviz:slides[1].clip.alt": {
+      "h": "3d344c28721d",
+      "t": "Una lista inventada de rutas de ferry en Graphviz Online. Elegir circo en el menú Engine vuelve a dibujar el mapa con Harbor en el centro y las demás paradas a su alrededor. El mapa se mueve y se vuelve a colocar, y luego dot devuelve el primer diseño."
+    },
+    "rev:graphviz:slides[2].alt": {
+      "h": "a8b942d410af",
+      "t": "Graphviz Online con su diagrama de muestra de dos procesos enlazados. El diagrama se desliza hacia abajo y a la derecha, y luego vuelve. Después, la etiqueta del primer grupo cambia de process #1 a process #1 revised, tanto en el texto como en el dibujo, y vuelve a cambiar."
+    },
+    "rev:graphviz:slides[2].clip.alt": {
+      "h": "a8b942d410af",
+      "t": "Graphviz Online con su diagrama de muestra de dos procesos enlazados. El diagrama se desliza hacia abajo y a la derecha, y luego vuelve. Después, la etiqueta del primer grupo cambia de process #1 a process #1 revised, tanto en el texto como en el dibujo, y vuelve a cambiar."
+    },
+    "rev:graphviz:slides[3].alt": {
+      "h": "193ca7001e06",
+      "t": "Rutas aéreas diseñadas como una red con el motor fdp en Graphviz Online, con el texto DOT a la izquierda y el grafo a la derecha. Arrastrar desplaza toda la red dentro del marco y luego vuelve a donde empezó."
+    },
+    "rev:graphviz:slides[4].alt": {
+      "h": "df8afd79ba96",
+      "t": "Las mismas ciudades en Graphviz Online, espaciadas para que ningún círculo toque a otro"
     },
     "rev:graphviz:slides[5].alt": {
       "h": "58300d39f7bf",
@@ -157,12 +153,12 @@
       "t": "Comparamos ocho diseños con las mismas 18 ubicaciones y 51 rutas. Patchwork mostró las 18 ubicaciones, pero ninguna ruta. Los otros siete mostraron todas las rutas."
     },
     "rev:graphviz:compat.heading": {
-      "h": "bd90bcb10f29",
-      "t": "¿Puedo pasar un diagrama a OmniGraffle?"
+      "h": "75fa7d4c15cf",
+      "t": "¿Puedo mover diagramas entre Graphviz Online y OmniGraffle?"
     },
     "rev:graphviz:compat.body": {
-      "h": "45eed1dbe4cf",
-      "t": "**Graphviz Online no puede abrir dibujos de OmniGraffle.** Los dos archivos que probamos dieron un error de sintaxis. OmniGraffle no incluye DOT entre los formatos de exportación."
+      "h": "9b94c9586fea",
+      "t": "OmniGraffle no incluye DOT como formato de exportación. En sentido contrario, **prueba un archivo DOT pequeño en OmniGraffle** antes de mover el mapa completo."
     },
     "rev:graphviz:compat.evidence": {
       "h": "dd0d3b016a74",
@@ -173,8 +169,8 @@
       "t": "Lo que aportas"
     },
     "rev:graphviz:compat.table.takeaway": {
-      "h": "4dd50ca13bfc",
-      "t": "Guarda el archivo DOT y prueba un diagrama pequeño en OmniGraffle antes de pasar el mapa entero."
+      "h": "e8cc01e65eec",
+      "t": "Graphviz Online no pudo abrir ninguno de los dibujos de OmniGraffle que probamos. Ambos dieron un error de sintaxis porque el editor espera texto DOT."
     },
     "rev:graphviz:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -473,12 +469,12 @@
       "t": "Hacker News, 2020"
     },
     "rev:graphviz:rep:fb[1].q[1].text": {
-      "h": "069c4716172f",
-      "t": "También uso esta herramienta para esbozar gráficos rápidamente"
+      "h": "f070eafb0155",
+      "t": "Gracias por tu trabajo en esta herramienta, la uso todo el tiempo para diagramas rápidos."
     },
     "rev:graphviz:rep:fb[1].q[1].source": {
-      "h": "a19bd6d1c9ee",
-      "t": "Hacker News, 2022"
+      "h": "12d20acc6218",
+      "t": "GitHub, 2024"
     },
     "rev:graphviz:note:from-text": {
       "h": "eb133029ad0e",
@@ -553,12 +549,12 @@
       "t": "para crear wireframes y diseños de apps"
     },
     "gr:reviews/graphviz:Graphviz Online:Development.s": {
-      "h": "b57379e3c5fa",
-      "t": "No encontramos versiones con fecha de Graphviz Online, el editor web que se usa aquí."
+      "h": "2ca086dbfb2c",
+      "t": "Confirmamos una actualización de Graphviz Online en marzo. No pudimos verificar actualizaciones del editor web en los otros once meses."
     },
     "gr:reviews/graphviz:Graphviz Online:Development.st": {
-      "h": "987258b91c64",
-      "t": "No hay versiones con fecha"
+      "h": "5f1009f86533",
+      "t": "Sin registro público"
     },
     "gr:reviews/graphviz:Graphviz Online:Performance.s": {
       "h": "f2a817bed0cf",
@@ -569,8 +565,8 @@
       "t": "Aún no se puede probar"
     },
     "gr:reviews/graphviz:Graphviz Online:User feedback.s": {
-      "h": "6faf9950de38",
-      "t": "Encontramos opiniones sobre Graphviz, pero ninguna de usuarios recientes que describiera su experiencia con este editor web."
+      "h": "e78565bbc1b0",
+      "t": "Encontramos 3 informes de primera mano sobre Graphviz Online. Una nota necesita 10."
     },
     "gr:reviews/graphviz:Graphviz Online:User feedback.st": {
       "h": "a1854e1350e4",
@@ -591,6 +587,10 @@
     "rev:graphviz:note:arrange": {
       "h": "de1774bb12ad",
       "t": "Ambos usan el mismo motor de diseño. OmniGraffle también te permite ajustar el resultado a mano."
+    },
+    "rev:graphviz:slides[3].clip.alt": {
+      "h": "193ca7001e06",
+      "t": "Rutas aéreas diseñadas como una red con el motor fdp en Graphviz Online, con el texto DOT a la izquierda y el grafo a la derecha. Arrastrar desplaza toda la red dentro del marco y luego vuelve a donde empezó."
     }
   }
 }

@@ -265,12 +265,12 @@
       "t": "OpenPencil 画布上并排显示着三款设计：展览日程、海报和门票，三者都展示了葛饰北斋的富士山版画。可选的 Export sets 模组会在右侧添加 PNG 1×、2×、3× 和 SVG 按钮。"
     },
     "alt:figma:app:openpencil.slides[1].alt": {
-      "h": "1618cde744e9",
-      "t": "OpenPencil 中的一张虚构 Weekend 渡轮卡片。橙色的 Boarding 徽标变成蓝色，再撤销恢复成橙色；接着将徽标及其标签拖到右侧，再拖回来。"
+      "h": "621c5cce1b39",
+      "t": "OpenPencil 中一张虚构的 Weekend ferry 卡片。橙色的 Boarding 徽章及其标签被拖到 Book seats 按钮右边，又被拖回原位。"
     },
     "alt:figma:app:openpencil.slides[1].clip.alt": {
-      "h": "1618cde744e9",
-      "t": "OpenPencil 中的一张虚构 Weekend 渡轮卡片。橙色的 Boarding 徽标变成蓝色，再撤销恢复成橙色；接着将徽标及其标签拖到右侧，再拖回来。"
+      "h": "621c5cce1b39",
+      "t": "OpenPencil 中一张虚构的 Weekend ferry 卡片。橙色的 Boarding 徽章及其标签被拖到 Book seats 按钮右边，又被拖回原位。"
     },
     "alt:figma:app:openpencil.slides[2].alt": {
       "h": "0bf34024dfb1",
@@ -811,14 +811,6 @@
     "gr:alternatives/figma:Figma:Performance.st": {
       "h": "51e3a01219f2",
       "t": "未测试"
-    },
-    "gr:alternatives/figma:OpenPencil:User feedback.s": {
-      "h": "3ff8c6866903",
-      "t": "我们核实的关于 OpenPencil 设计编辑器的亲身评价不足 10 条，因此没有对用户反馈进行评分。"
-    },
-    "gr:alternatives/figma:OpenPencil:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "报告太少"
     }
   }
 }

@@ -369,8 +369,8 @@
       "t": "After Effects 中的日照時數圖表，下方開啟了圖表編輯器"
     },
     "gr:reviews/hyperframes:Adobe After Effects:Development.s": {
-      "h": "6fd4aec0e81c",
-      "t": "Adobe 公開的功能清單列出 After Effects 在 2026 年 1 月、4 月、6 月和 9 月的更新，但清單最後更新於 9 月，因此我們無法計入全年。"
+      "h": "18116431e81a",
+      "t": "我們確認 After Effects 在五個月有更新：2026 年 1 月、4 月、6 月、9 月和 11 月。其他七個月的發行日期我們找不到。"
     },
     "gr:reviews/hyperframes:Adobe After Effects:Development.st": {
       "h": "5f1009f86533",
@@ -403,6 +403,22 @@
     "rev:hyperframes:note:keyframes": {
       "h": "061fa94db4cd",
       "t": "兩者都能為位置、縮放、旋轉和不透明度設定關鍵影格。"
+    },
+    "hl:hyperframes[0].text": {
+      "h": "a9f0580528c3",
+      "t": "之後還需要大量打磨，但起點就是我需要的 80%，讓這一切感覺可能實現了。"
+    },
+    "hl:hyperframes[0].source": {
+      "h": "ecacd9ea577e",
+      "t": "Hacker News, 2026, on a video for their own app"
+    },
+    "hl:hyperframes[1].text": {
+      "h": "48c85652167a",
+      "t": "…在時間軸上編輯痛到不行 - 而且你知道，這對小編輯還是很有用。"
+    },
+    "hl:hyperframes[1].source": {
+      "h": "c96148755742",
+      "t": "GitHub, 2026, on Linux"
     }
   }
 }

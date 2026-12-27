@@ -353,8 +353,8 @@
       "t": "有人在这两款应用中都提出过这个需求，目前请求仍未解决。"
     },
     "rev:marktext:note:daily-count": {
-      "h": "26910e488abf",
-      "t": "两款应用都会统计文档字数。我们在 MarkText 的代码中没有找到每日字数统计。Typora 的指南没有提到这一功能，而且它的代码不公开，因此我们无法排除它有此功能的可能。"
+      "h": "a8cc39ca9e80",
+      "t": "两者都统计文档中的字词。我们在 MarkText 代码中没有找到每日总计，Typora 本身也没有内置：其指南仅列出了文档计数。其厂商的 Writing Stats 插件可以统计你每天写下的字词，但需要 Typora 2.0 beta。"
     },
     "rev:marktext:note:format-in-place": {
       "h": "7b0fef41cb4a",

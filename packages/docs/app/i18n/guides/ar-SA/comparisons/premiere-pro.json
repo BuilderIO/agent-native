@@ -140,10 +140,6 @@
       "h": "ec97d2b47e80",
       "t": "يظهر Kdenlive على Mac مع مقطع لغروب الشمس ومقطع لمنارة على مساري فيديو. يتحرك رأس التشغيل على امتداد الخط الزمني بينما يدور شعاع المنارة في المعاينة، ويتوقف، ثم يعود إلى موضعه الأول."
     },
-    "alt:premiere-pro:app:kdenlive.slides[0].credit.text": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
-    },
     "alt:premiere-pro:app:kdenlive.slides[1].alt": {
       "h": "c66df5e9f252",
       "t": "Kdenlive مفتوح مع فيلم السفر في شمال النرويج"
@@ -163,14 +159,6 @@
     "alt:premiere-pro:app:kdenlive.slides[3].alt": {
       "h": "0cb422e6bed7",
       "t": "Kdenlive مع تسميات توضيحية على مشهد من Tears of Steel"
-    },
-    "alt:premiere-pro:app:kdenlive.slides[3].credit[0]": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
-    },
-    "alt:premiere-pro:app:kdenlive.slides[3].credit[1]": {
-      "h": "ccb21f20e016",
-      "t": "Kevin MacLeod"
     },
     "alt:premiere-pro:app:kdenlive.rev.intro": {
       "h": "be3004a0acec",
@@ -901,8 +889,8 @@
       "t": "إعدادات التعرّف على الكلام في Shotcut"
     },
     "gr:alternatives/premiere-pro:Premiere Pro:Development.s": {
-      "h": "0de17dbb2dc9",
-      "t": "تسرد ملاحظات المطوّرين العامة من Adobe إصدارات Premiere الجديدة دون تواريخ إصدار، لذلك لا يمكننا احتساب تحديثاته الشهرية."
+      "h": "dc3402f52085",
+      "t": "أكدنا تحديثات Premiere Pro في خمسة أشهر: يناير وأبريل ويونيو وسبتمبر ونوفمبر 2026. ولم نجد تواريخ إصدار للشهور السبعة الأخرى."
     },
     "gr:alternatives/premiere-pro:Premiere Pro:Development.st": {
       "h": "5f1009f86533",

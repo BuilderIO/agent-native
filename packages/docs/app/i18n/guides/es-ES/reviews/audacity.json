@@ -37,12 +37,12 @@
       "t": "Funciones"
     },
     "rev:audacity:tradeoff": {
-      "h": "5722535e67d2",
-      "t": "**Audacity cubre la limpieza y el montaje que necesita la mayoría de los trabajos de voz.**\n\n**Audition sigue siendo la mejor opción para procesar muchos archivos o hacer una mezcla complicada.** Puede aplicar el mismo conjunto de efectos a una carpeta de archivos, y Audacity 4 aún no tiene macros.\n\nTampoco tiene una ventana de mezclas, así que ajustas las pistas de una en una junto a la línea de tiempo."
+      "h": "5c1cbc4aa77f",
+      "t": "**Audacity cubre la limpieza y el corte que necesita la mayoría del trabajo de voz.** Audition sigue siendo el mejor lugar para un lote grande o una mezcla complicada. Puede ejecutar el mismo conjunto de efectos sobre una carpeta de archivos, y Audacity 4 todavía no tiene macros."
     },
     "rev:audacity:takeaway": {
-      "h": "e63e6449e77a",
-      "t": "**Elija Audacity si graba a personas hablando y quiere dejar de pagar Audition.** Limpie y corte un episodio real con la aplicación antes de cancelar.\n\n**Quédese con Audition si procesa archivos por carpeta**, crea programas largos a partir de muchas pistas en una mesa de mezclas completa o intercambia sesiones con otras personas que lo usan. ¿Ya está a gusto con Audacity 3?\n\nNo hay prisa. La versión 4.1 está en camino e incluye de nuevo las macros, aunque tendrá que reconstruir las suyas."
+      "h": "b353ab98aaf4",
+      "t": "**Elige Audacity si grabas a personas hablando y quieres dejar de pagar por Audition.** Limpia y monta un episodio real en él antes de cancelar.\n\n**Quédate con Audition si procesas archivos por carpeta**, montas programas largos a partir de muchas pistas en un mezclador completo o intercambias sesiones con otras personas que lo usan.\n\n**¿Ya estás contento en Audacity 3? No hay prisa.** La versión 4.1 está en camino y trae de vuelta las macros, aunque tendrás que reconstruir las tuyas."
     },
     "rev:audacity:desc": {
       "h": "b4d2ab3e24c3",
@@ -81,20 +81,8 @@
       "t": "Un episodio narrado en Audacity 4, con una pista de color distinto para la narradora, la sintonía, la música de fondo y la música de cierre"
     },
     "rev:audacity:slides[0].alt": {
-      "h": "a83f4a770119",
-      "t": "Reducción de ruido en Audacity 4.0.2 con audio sintético de prueba y un perfil creado a partir de una selección que solo contiene ruido."
-    },
-    "rev:audacity:slides[0].caption": {
-      "h": "85bbe9e64092",
-      "t": "Audio sintético de prueba. Se han recortado las pausas; se reproduce más rápido que en tiempo real."
-    },
-    "rev:audacity:slides[0].clip.alt": {
-      "h": "a83f4a770119",
-      "t": "Reducción de ruido en Audacity 4.0.2 con audio sintético de prueba y un perfil creado a partir de una selección que solo contiene ruido."
-    },
-    "rev:audacity:slides[0].clip.caption": {
-      "h": "85bbe9e64092",
-      "t": "Audio sintético de prueba. Se han recortado las pausas; se reproduce más rápido que en tiempo real."
+      "h": "8b090cb3aba5",
+      "t": "Un episodio narrado en Audacity 4, con una pista de color para el narrador, el tema, la música de fondo y la música de cierre"
     },
     "rev:audacity:perf": {
       "h": "66a9a48f2774",
@@ -121,8 +109,8 @@
       "t": "Los modelos de IA evaluaron imágenes de las formas de onda, no el sonido, y nadie escuchó los archivos. Un archivo se aprobó con dos de tres votos. El leve ruido que añadió Audacity no apareció en copias editadas del mismo modo en SoundCraft."
     },
     "rev:audacity:method[5][0]": {
-      "h": "73a7fab832d6",
-      "t": "Las imágenes de reducción de ruido y pitido muestran Audacity 4.0.2 para Mac."
+      "h": "2bd18b8e6589",
+      "t": "Las imágenes de reducción de ruido, pitido y beep muestran Audacity 4.0.2 para Mac. La frase que censuramos fue leída por una voz de ordenador."
     },
     "rev:audacity:cred[0].text": {
       "h": "cba01306d651",
@@ -225,20 +213,16 @@
       "t": "¿Se puede mezclar una voz con música en Audacity?"
     },
     "rev:audacity:story:voice-and-music.b[0].t[0]": {
-      "h": "15c3688e3036",
-      "t": "**Sí, con una pista para la voz y otra para cada pieza musical.** En el episodio que aparece cerca de la parte superior de esta página, la voz del narrador, la sintonía, la música de fondo y la música de cierre tienen un color distinto."
+      "h": "fcea55285095",
+      "t": "**Sí, con una pista para la voz y otra para cada pieza de música.** En el episodio que se muestra bajo \"How does Audacity feel next to Adobe Audition?\", el narrador, el tema, la música de fondo y la música de cierre tienen cada uno un color."
     },
     "rev:audacity:story:voice-and-music.b[1].t[0]": {
       "h": "0cd1f8e9545e",
       "t": "**Puedes bajar el volumen de la música en el propio clip mientras suena la voz** y volver a subirlo cuando termina la voz."
     },
     "rev:audacity:story:voice-and-music.b[2].t[0]": {
-      "h": "9de35ab54b76",
-      "t": "**No hay una ventana de mezclas**, así que ajustas el volumen y los efectos de una pista a la vez. Para una entrevista, es suficiente."
-    },
-    "rev:audacity:story:voice-and-music.b[3].t[0]": {
-      "h": "1454dac2b045",
-      "t": "Para un programa con veinte pistas, Audition es más fácil de manejar."
+      "h": "c28cbebe6481",
+      "t": "**No hay ventana de mezclador**, así que ajustas el volumen y los efectos pista a pista. Eso está bien para una entrevista. Para un programa con veinte pistas, Audition es más fácil de gestionar."
     },
     "rev:audacity:story:beep.heading": {
       "h": "a9b88a627273",
@@ -261,12 +245,8 @@
       "t": "Borrado espectral"
     },
     "rev:audacity:story:beep.b[2].t[2]": {
-      "h": "91eade7e5311",
-      "t": " elimina el sonido. No hemos probado ese paso."
-    },
-    "rev:audacity:story:beep.b[3].t[0]": {
-      "h": "45c688c702ed",
-      "t": "Si un pitido tapa parte de una palabra y tiene la misma frecuencia, puede que también pierda parte de la palabra."
+      "h": "d73e29d3f32e",
+      "t": " elimina el sonido. No hemos probado ese paso. Si un pitido cubre parte de una palabra con el mismo tono, también puedes perder parte de la palabra."
     },
     "rev:audacity:story:sibilance.heading": {
       "h": "168d5913a953",
@@ -483,6 +463,70 @@
     "rev:audacity:note:loudness": {
       "h": "4ead3e5f8da2",
       "t": "Audition iguala el volumen de varios clips a la vez. Audacity ajusta el audio seleccionado a un nivel de volumen objetivo, así que tienes que igualar los clips uno por uno."
+    },
+    "rev:audacity:slides[0].credit.text": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "rev:audacity:slides[1].alt": {
+      "h": "a83f4a770119",
+      "t": "Noise Reduction ejecutándose en Audacity 4.0.2 con audio sintético de banco de pruebas con una selección de perfil solo de ruido."
+    },
+    "rev:audacity:slides[1].caption": {
+      "h": "85bbe9e64092",
+      "t": "Audio sintético de banco de pruebas. Pausas recortadas; se reproduce más rápido que en tiempo real."
+    },
+    "rev:audacity:slides[1].clip.alt": {
+      "h": "a83f4a770119",
+      "t": "Noise Reduction ejecutándose en Audacity 4.0.2 con audio sintético de banco de pruebas con una selección de perfil solo de ruido."
+    },
+    "rev:audacity:slides[1].clip.caption": {
+      "h": "85bbe9e64092",
+      "t": "Audio sintético de banco de pruebas. Pausas recortadas; se reproduce más rápido que en tiempo real."
+    },
+    "rev:audacity:story:bleep-word.heading": {
+      "h": "1bbc2b968903",
+      "t": "¿Puedes censurar una palabra con un pitido en Audacity?"
+    },
+    "rev:audacity:story:bleep-word.b[0].t[0]": {
+      "h": "868e38403740",
+      "t": "**Sí. Selecciona la palabra y luego elige Generar > Tono.** El tono rellena exactamente la parte que seleccionaste, así que el resto de la frase se queda donde estaba."
+    },
+    "rev:audacity:story:bleep-word.b[1].img[0].alt": {
+      "h": "c85c0c86a36e",
+      "t": "La forma de onda de una frase hablada en Audacity 4, con la palabra Tuesday seleccionada"
+    },
+    "rev:audacity:story:bleep-word.b[1].img[0].detail": {
+      "h": "cf21dbcf13fc",
+      "t": "Audacity"
+    },
+    "rev:audacity:story:bleep-word.b[1].img[1].alt": {
+      "h": "0de747a306ca",
+      "t": "La misma frase con un bloque sólido de tono donde estaba la palabra y el habla a ambos lados sin cambios"
+    },
+    "rev:audacity:story:bleep-word.b[1].img[1].detail": {
+      "h": "cf21dbcf13fc",
+      "t": "Audacity"
+    },
+    "rev:audacity:story:bleep-word.b[2].t[0]": {
+      "h": "db54e7cf0ff2",
+      "t": "Con el volumen que usamos (0.8), el tono fue más alto que el habla a su alrededor, así que **elige una amplitud menor y escúchalo de nuevo** antes de publicar. Deshacer devuelve la palabra."
+    },
+    "hl:audacity[0].text": {
+      "h": "fabc83c8c527",
+      "t": "Uso REAPER para la mayoría de las cosas, pero Audacity ha encontrado un pequeño nicho agradable cuando se trata de grabar clips de voz porque simplemente lo hace con menos molestias."
+    },
+    "hl:audacity[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:audacity[1].text": {
+      "h": "8dd1f6ff3722",
+      "t": "Estoy extremadamente decepcionado con Audacity 4.0 y he decidido dejar de usar esta versión porque sus numerosos problemas hacen que incluso la edición básica de audio sea innecesariamente difícil."
+    },
+    "hl:audacity[1].source": {
+      "h": "0a1dccdc95a6",
+      "t": "Audacity Forum, 2026"
     }
   }
 }

@@ -655,6 +655,38 @@
     "rev:open-webui:note:local-model": {
       "h": "542afb1dd604",
       "t": "ChatGPT が実行するのは OpenAI のホスト型モデルのみです。Open WebUI はローカルモデルやホスト型プロバイダーに接続できます。"
+    },
+    "hl:open-webui[0].text": {
+      "h": "331ddcf0de52",
+      "t": "Open WebUI を使っていて圧倒されています。ChatGPT より優れた ChatGPT インターフェースです!"
+    },
+    "hl:open-webui[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "hl:open-webui[1].text": {
+      "h": "355a5a8b7469",
+      "t": "優れた機能セット、MCP への良好なサポートがあり、立ち上げや保守も簡単です。"
+    },
+    "hl:open-webui[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "hl:open-webui[2].text": {
+      "h": "2e78a18a7abd",
+      "t": "Ollama + Open WebUI は、コンシューマー向けハードウェアで完全にオフラインに動作しながら ChatGPT のような体験を提供します。プライバシーに配慮が必要な作業や、API コストなしに試す場合には比類がありません。"
+    },
+    "hl:open-webui[2].source": {
+      "h": "e0d9042b83aa",
+      "t": "Bluesky、2026 年 3 月"
+    },
+    "hl:open-webui[3].text": {
+      "h": "5e23505469ea",
+      "t": "Open WebUI をよく使いますが、いくつか不足した面 (UI、巨大な Docker イメージ) があり、商業化に注力する姿勢は貢献意欲を削ぎます。"
+    },
+    "hl:open-webui[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
     }
   }
 }

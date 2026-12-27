@@ -125,12 +125,12 @@
       "t": "Kevin MacLeod"
     },
     "alt:audition:app:audacity.slides[1].alt": {
-      "h": "a7a2e9d11fc9",
-      "t": "Audacity에서 짧고 가상의 음을 만든 트랙입니다. 확대된 파형을 따라 재생 헤드가 움직이고 레벨 미터가 올라갑니다. 재생이 멈춘 뒤 처음으로 돌아갑니다."
+      "h": "8c3da430ac1e",
+      "t": "Audacity 4의 말한 문장으로, 단어 하나가 1.18초에서 1.74초 구간에서 강조되어 있습니다. 부드러운 와이프가 선택된 단어를 단단한 1,000 Hz 사인톤 블록으로 교체한 뒤 말한 파형을 복원합니다. 잘림."
     },
     "alt:audition:app:audacity.slides[1].clip.alt": {
-      "h": "a7a2e9d11fc9",
-      "t": "Audacity에서 짧고 가상의 음을 만든 트랙입니다. 확대된 파형을 따라 재생 헤드가 움직이고 레벨 미터가 올라갑니다. 재생이 멈춘 뒤 처음으로 돌아갑니다."
+      "h": "8c3da430ac1e",
+      "t": "Audacity 4의 말한 문장으로, 단어 하나가 1.18초에서 1.74초 구간에서 강조되어 있습니다. 부드러운 와이프가 선택된 단어를 단단한 1,000 Hz 사인톤 블록으로 교체한 뒤 말한 파형을 복원합니다. 잘림."
     },
     "alt:audition:app:audacity.rev.intro": {
       "h": "ddba946d58f5",
@@ -647,6 +647,22 @@
     "cmp:audition:gridIntro": {
       "h": "e1ece926be71",
       "t": "**무료 편집기 어느 쪽도 Audition의 두 가지 역할을 혼자서 모두 대신할 수는 없습니다.** Audacity는 녹음, 스펙트럼 선택, 일정한 잡음 제거를 지원하고, SoundCraft는 센드, 버스, 기본 제공 디에서가 있는 더 완성도 높은 믹싱 콘솔을 제공합니다.\n\n폴더 전체에 적용하는 일괄 매크로나 다른 스튜디오로 보내는 OMF 작업이 필요하다면, 여기 소개된 앱 중 두 기능을 모두 제공하는 것은 Audition뿐입니다."
+    },
+    "alt:audition:app:audacity.rev.q[1].text": {
+      "h": "8dd1f6ff3722",
+      "t": "Audacity 4.0에 극도로 실망했고, 수많은 문제가 기본 오디오 편집까지 불필요하게 어렵게 만들어 이 버전을 중단하기로 결정했습니다."
+    },
+    "alt:audition:app:audacity.rev.q[1].source": {
+      "h": "0a1dccdc95a6",
+      "t": "Audacity Forum, 2026"
+    },
+    "cmp:audition:fb[1].q[1].text": {
+      "h": "8dd1f6ff3722",
+      "t": "Audacity 4.0에 극도로 실망했고, 수많은 문제가 기본 오디오 편집까지 불필요하게 어렵게 만들어 이 버전을 중단하기로 결정했습니다."
+    },
+    "cmp:audition:fb[1].q[1].source": {
+      "h": "0a1dccdc95a6",
+      "t": "Audacity Forum, 2026"
     }
   }
 }

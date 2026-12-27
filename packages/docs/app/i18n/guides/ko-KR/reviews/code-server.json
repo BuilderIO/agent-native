@@ -859,6 +859,54 @@
     "gr:reviews/code-server:Cursor:Performance.st": {
       "h": "51e3a01219f2",
       "t": "테스트하지 않음"
+    },
+    "hl:code-server[0].text": {
+      "h": "74e1e14ee97f",
+      "t": "컴퓨터를 클라우드로 옮기고 그래픽을 많이 요구하는 작업을 할 필요가 없다면, 성능이 부족한 태블릿을 매일 사용하는 일을 매우 쉽게 만들어 줍니다."
+    },
+    "hl:code-server[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "hl:code-server[1].text": {
+      "h": "8bcdfe04abc5",
+      "t": "Bluetooth 키보드를 단 Boox 태블릿에서 많이 사용하는데 아주 잘 작동합니다."
+    },
+    "hl:code-server[1].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "hl:code-server[2].text": {
+      "h": "5358fe361f64",
+      "t": "…사실 어디에서 연결하든 거의 똑같은 경험을 합니다."
+    },
+    "hl:code-server[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:code-server[3].text": {
+      "h": "e8821cd1cc16",
+      "t": "독점 확장과 관련해 code-server와 vscodium 등에서 문제가 너무 많아서 안타깝게도 제 고생이 컸고, 제 실제 개발 머신은 클라우드에 있어서 Remote Dev 확장에 의존합니다."
+    },
+    "hl:code-server[3].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "hl:code-server[4].text": {
+      "h": "ad1c001b96d5",
+      "t": "그래서 에디터에서 웹페이지로 전환하면 에디터가 자주 일시 중단되고, 돌아오면 새로고침을 강요당해 SSH 연결이나 디버거나 실행 중이던 다른 것들을 잃게 됩니다."
+    },
+    "hl:code-server[4].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "hl:code-server[5].text": {
+      "h": "caa57f1c883f",
+      "t": "휴대폰에서 code-server를 실제 에디터로 사용했는데 기본적인 문제에 부딪혔습니다. 에디터 안 어디를 탭하든 화면 키보드가 즉시 팝업되는 것입니다."
+    },
+    "hl:code-server[5].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     }
   }
 }

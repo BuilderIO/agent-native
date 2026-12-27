@@ -469,8 +469,8 @@
       "t": "Os comentários voltam para o agente como instruções."
     },
     "rev:t3:note:agent-finished": {
-      "h": "3ab5a1e130ab",
-      "t": "O T3 Code agrupa as conversas que estão em andamento em uma seção Working e as move de volta quando terminam, falham ou precisam de informações. Não confirmamos isso no Conductor."
+      "h": "e304b03f7373",
+      "t": "O T3 Code agrupa as threads em execução ativa em uma seção Working e as devolve quando terminam, falham ou precisam de entrada. O Conductor envia uma notificação de conclusão quando um agente termina, inclusive em espaços de trabalho locais."
     },
     "rev:t3:note:pull-requests": {
       "h": "c238091bfb46",
@@ -503,6 +503,38 @@
     "rev:t3:note:separate-copies": {
       "h": "7b75ac71a83c",
       "t": "No T3 Code, você escolhe uma cópia separada para cada conversa ou define uma como padrão. O Conductor cria automaticamente uma cópia para cada tarefa."
+    },
+    "hl:t3[0].text": {
+      "h": "ec8c8ff8e9eb",
+      "t": "Adoro o T3 Code. Funciona como inbox zero, ocultando threads em execução até o Claude precisar de entrada ou terminar."
+    },
+    "hl:t3[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:t3[1].text": {
+      "h": "fcbe264e277e",
+      "t": "Instalei no meu laptop, configurei o túnel T3 Connect a partir do celular e posso executar vários agentes/threads no meu laptop de qualquer lugar."
+    },
+    "hl:t3[1].source": {
+      "h": "642d35380ece",
+      "t": "Bluesky, 2026"
+    },
+    "hl:t3[2].text": {
+      "h": "a9564cbd662d",
+      "t": "Experimentei o T3 Code por um breve momento, mas achei muito bugado e sentindo falta de recursos do Claude Code Desktop."
+    },
+    "hl:t3[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:t3[3].text": {
+      "h": "a33bbf0b2190",
+      "t": "migrei para fora do T3Code, é super tecnicamente avançado e polido, mas todo o fluxo baseado em thread/PR não é bem a minha cara, eu estava brigando muito com ele"
+    },
+    "hl:t3[3].source": {
+      "h": "642d35380ece",
+      "t": "Bluesky, 2026"
     }
   }
 }

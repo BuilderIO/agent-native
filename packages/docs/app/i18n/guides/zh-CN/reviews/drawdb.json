@@ -165,8 +165,8 @@
       "t": "导入内容"
     },
     "rev:drawdb:compat.table.takeaway": {
-      "h": "9f020d9e3100",
-      "t": "在检查返回的设计之前，请保留原始 DBML 的副本。"
+      "h": "213808c9b3d2",
+      "t": "保留你的原始 DBML。评分只计算那些在重命名列后能完整返回的已发布设计。"
     },
     "rev:drawdb:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -181,16 +181,16 @@
       "t": "16 个中有 2 个完整保留"
     },
     "rev:drawdb:compat.table.row[0].c[1]": {
-      "h": "baafc0fbd3f5",
-      "t": "只有两份导出文件是完整的。下面的问题可能会同时出现。16 份中有 10 份无法在 drawDB 中打开。我们在另外 6 份中重命名了一列。**其中三份导出文件无法在 drawDB 或 dbdiagram.io 中重新打开**，还有一份丢失了已命名的复合键定义。两份导出文件中的索引仍使用旧列名。"
+      "h": "fc5a3a31e085",
+      "t": "十个设计无法打开。在我们编辑的六个中，**三个导出在 drawDB 或 dbdiagram.io 中无法重新打开**。一个丢失了命名的复合键定义，两个在索引中保留了旧列名。有些导出有多个问题。"
     },
     "rev:drawdb:compat.table.row[1].c[0]": {
       "h": "15781b751ca7",
       "t": "10 个中有 7 个包含所有表并成功打开"
     },
     "rev:drawdb:compat.table.row[1].c[1]": {
-      "h": "e462298ff04d",
-      "t": "ChartDB 完整打开了 10 个相同设计中的 4 个。两个编辑器都在一个包含 56 个表的设计中漏掉了一个表，drawDB 还无法打开另外两个文件。"
+      "h": "f97463e23439",
+      "t": "在一次单独的打开测试中，drawDB 从一个包含 56 张表的设计中丢掉了一张表，并拒绝了另外两个文件。"
     },
     "rev:drawdb:compat.table.row[2].c[0]": {
       "h": "41d2998ef9bc",
@@ -597,8 +597,8 @@
       "t": "您可以免费让代理编辑 dbdiagram.io 文件并更新图表。drawDB 的付费连接允许代理读取图表，但不能修改。"
     },
     "rev:drawdb:note:self-host": {
-      "h": "94c4d4977a68",
-      "t": "您可以通过 Docker 在自己的服务器上运行 drawDB，无需使用其付费功能。我们无法从 dbdiagram.io 的文档中确认它是否支持自托管。"
+      "h": "c4d4ea5d5750",
+      "t": "你可以在自己的服务器上用 Docker 运行 drawDB，无需其付费功能。我们无法确认你是否可以自行托管 dbdiagram.io，因为我们找到的公开代码只涵盖 DBML 工具。"
     },
     "rev:drawdb:note:no-account": {
       "h": "6a95c0482f3f",

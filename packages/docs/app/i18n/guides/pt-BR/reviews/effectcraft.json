@@ -84,10 +84,6 @@
       "h": "0c3fd987c16f",
       "t": "Um filme sobre o Ártico norueguês aberto no EffectCraft, com as configurações de um efeito de brilho à esquerda, o título sobre um rio nevado e as camadas na parte inferior"
     },
-    "rev:effectcraft:slides[0].clip.alt": {
-      "h": "d80aa2aa22d1",
-      "t": "Aumentando o tamanho de uma camada de título fictícia de Harbor Nights no EffectCraft, de 72px para 92px."
-    },
     "rev:effectcraft:method[0][0]": {
       "h": "b9f27fe36549",
       "t": "O After Effects é a referência para o próprio formato, então não o testamos separadamente. Ele recebe a pontuação máxima em Geral."
@@ -232,14 +228,6 @@
       "h": "9f419f3f1b5a",
       "t": "Se os clientes esperam o projeto de volta, fique no After Effects, porque ele abre os próprios arquivos sem essa conversão."
     },
-    "rev:effectcraft:story:back-to-after-effects.b[4].t[0]": {
-      "h": "9f419f3f1b5a",
-      "t": "Se os clientes esperam receber o projeto de volta, continue usando o After Effects, que abre os próprios arquivos sem essa conversão."
-    },
-    "rev:effectcraft:story:back-to-after-effects.b[5].img[0].alt": {
-      "h": "183b8faec48e",
-      "t": "Lista do EffectCraft do que será removido ou alterado em uma cópia do projeto para o After Effects"
-    },
     "rev:effectcraft:story:back-to-after-effects.credit[0]": {
       "h": "4af16dbcf78f",
       "t": "anotherview"
@@ -303,10 +291,6 @@
     "rev:effectcraft:story:three-d.b[1].t[0]": {
       "h": "fa2930d92692",
       "t": "Abra o exemplo e mova a câmera antes de planejar uma cena própria. Não construímos uma do zero."
-    },
-    "rev:effectcraft:story:three-d.b[2].t[0]": {
-      "h": "fa2930d92692",
-      "t": "Abra o exemplo e mova a câmera antes de planejar sua própria cena. Ainda não criamos uma do zero."
     },
     "rev:effectcraft:story:three-d.credit[0]": {
       "h": "c707ee4ecc24",
@@ -477,28 +461,12 @@
       "t": "Um gráfico de horas de luz do dia no After Effects, com o Graph Editor aberto abaixo"
     },
     "gr:reviews/effectcraft:Adobe After Effects:Development.s": {
-      "h": "6fd4aec0e81c",
-      "t": "A lista pública de recursos da Adobe registra atualizações do After Effects em janeiro, abril, junho e setembro de 2026, mas foi alterada pela última vez em setembro, então não podemos contabilizar o ano inteiro."
+      "h": "18116431e81a",
+      "t": "Confirmamos atualizações do After Effects em cinco meses: janeiro, abril, junho, setembro e novembro de 2026. Não conseguimos encontrar datas de lançamento dos outros sete."
     },
     "gr:reviews/effectcraft:Adobe After Effects:Development.st": {
       "h": "5f1009f86533",
       "t": "Sem registro público"
-    },
-    "gr:reviews/effectcraft:Adobe After Effects:Performance.s": {
-      "h": "2653c63cc1bc",
-      "t": "O After Effects e o EffectCraft renderizaram nosso projeto de teste com 69 camadas da mesma forma nos oito quadros que verificamos. Ainda não terminamos de cronometrar, então não há uma nota de velocidade."
-    },
-    "gr:reviews/effectcraft:Adobe After Effects:Performance.st": {
-      "h": "18e7c18acb71",
-      "t": "Não comparado"
-    },
-    "gr:reviews/effectcraft:EffectCraft:Performance.s": {
-      "h": "2653c63cc1bc",
-      "t": "O After Effects e o EffectCraft renderizaram nosso projeto de teste com 69 camadas da mesma forma nos oito quadros que verificamos. Ainda não terminamos de cronometrar, então não há uma nota de velocidade."
-    },
-    "gr:reviews/effectcraft:EffectCraft:Performance.st": {
-      "h": "18e7c18acb71",
-      "t": "Não comparado"
     },
     "rev:effectcraft:note:keyframes": {
       "h": "061fa94db4cd",

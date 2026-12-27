@@ -37,8 +37,8 @@
       "t": "功能"
     },
     "rev:concat:tradeoff": {
-      "h": "1d6f2780f300",
-      "t": "**標籤不會自動跟著人物移動。**CapCut 可以自動追蹤，但在 Concat 中，您需要自行設定位置關鍵影格，否則人物移開後，標籤還會留在原處。\n\n「文字」下方的「追蹤」設定只會調整字母間距。"
+      "h": "fd6a2ed9c6cf",
+      "t": "**標籤不會自己跟著人移動。**CapCut 可以自動做到，但在 Concat 中，你得自己為位置設定關鍵影格，否則標籤會停在原地，而主體移走。不要被 Text 下的 Tracking 設定誤導，它只改變字元之間的間距。"
     },
     "rev:concat:takeaway": {
       "h": "2394d551d11f",
@@ -353,8 +353,8 @@
       "t": "可以在 Concat 中把圖片疊在影片上嗎？"
     },
     "rev:concat:story:background-removal.body": {
-      "h": "059be5e541fa",
-      "t": "**可以，適合簡單的畫中畫效果。** 遮罩可以把照片裁成圓形，再疊在鏡頭上。\n\n重新開啟專案後，我們設定的遮罩仍保留著。我們還沒試過搭配第二段影片，例如網路攝影機錄影。\n\n**別指望 Concat 能取代不均勻的背景。** 它清除了大部分藍色天空，但發射塔周圍仍有條紋。\n\n我們沒有測試真正的綠幕，也沒有測試人物自動去背功能。"
+      "h": "a1f0e1d3d173",
+      "t": "**可以，適合簡單的畫中畫。**遮罩可以把照片裁成圓形並放到鏡頭上方。我們重新開啟專案後它還在原位。我們尚未與第二支影片（例如網路攝影機錄影）試過。\n\n**不要指望 Concat 能取代不均勻的背景。**它清除了大部分藍天，但發射塔周圍仍有殘痕。我們沒有測試真正的綠幕或其人物自動摳圖。"
     },
     "rev:concat:story:background-removal.img[0].alt": {
       "h": "3c84f964edc5",
@@ -411,18 +411,6 @@
     "rev:concat:qa[3][2]": {
       "h": "284a6c61cab8",
       "t": "Concat 的系統需求"
-    },
-    "rev:concat:qa[4][0]": {
-      "h": "4c6cdc53bbb9",
-      "t": "Concat 可以在手機或電腦上執行嗎？"
-    },
-    "rev:concat:qa[4][1]": {
-      "h": "370704e9fd24",
-      "t": "**可以，除非您使用的是 iPhone。**Concat 有 Windows、Mac、Linux 和 Android 版本，但目前沒有 iPhone 版本。"
-    },
-    "rev:concat:qa[4][2]": {
-      "h": "284a6c61cab8",
-      "t": "Concat 系統需求"
     },
     "rev:concat:rep:fb[0].love": {
       "h": "ba885aa28d7b",
@@ -592,14 +580,6 @@
       "h": "51e3a01219f2",
       "t": "未測試"
     },
-    "gr:reviews/concat:CapCut:Performance.s": {
-      "h": "5f0597073f3f",
-      "t": "CapCut 在我們的 CapCut 比較中已有速度評級。由於 Concat 在前三輪中的耗時波動過大，我們將在對 Concat 進行另外兩輪測試後在此比較這兩款軟體。"
-    },
-    "gr:reviews/concat:CapCut:Performance.st": {
-      "h": "18e7c18acb71",
-      "t": "未比較"
-    },
     "gr:reviews/concat:Concat:Compatibility.s": {
       "h": "29e951f6f47c",
       "t": "我們測試了一個用 CapCut 製作的專案。評分需要 10 個由其他人發布且附有原始媒體的專案。"
@@ -609,8 +589,8 @@
       "t": "未評分"
     },
     "gr:reviews/concat:Concat:Performance.s": {
-      "h": "01720f4893db",
-      "t": "在我們的前三輪測試中，Concat 開啟專案與匯入片段的耗時波動過大。在為其速度評級之前，我們正進行另外兩輪測試。"
+      "h": "50630e63673a",
+      "t": "我們在我們的 [CapCut 比較](/apps/alternatives/capcut/#performance) 中為 Concat 的速度評級。"
     },
     "gr:reviews/concat:Concat:Performance.st": {
       "h": "f83d298e6751",

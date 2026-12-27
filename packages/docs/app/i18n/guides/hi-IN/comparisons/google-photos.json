@@ -717,18 +717,10 @@
       "t": "कोई सार्वजनिक रिकॉर्ड नहीं"
     },
     "gr:alternatives/google-photos:Google Photos:Performance.s": {
-      "h": "0ebb75d23793",
-      "t": "हमने इन दोनों का समय नहीं नापा है क्योंकि दोनों में वही फ़ोटो लाइब्रेरी सेटअप नहीं है।"
+      "h": "7965026c5cf9",
+      "t": "Google Photos आपकी लाइब्रेरी को Google के सर्वरों पर रखता है, इसलिए हमारे समय आंशिक रूप से उन सर्वरों और आपके कनेक्शन को ही मापते। हमारे पास इसमें कोई मेल खाती फोटो लाइब्रेरी भी नहीं थी।"
     },
     "gr:alternatives/google-photos:Google Photos:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "परखा नहीं गया"
-    },
-    "gr:alternatives/google-photos:Immich:Compatibility.s": {
-      "h": "ceeb718f9fb5",
-      "t": "हम Google Photos से इंपोर्ट की जाँच के लिए अलग Immich लाइब्रेरी सेट अप नहीं कर पाए।"
-    },
-    "gr:alternatives/google-photos:Immich:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "परखा नहीं गया"
     },
@@ -739,14 +731,6 @@
     "gr:alternatives/google-photos:Immich:Performance.st": {
       "h": "f83d298e6751",
       "t": "ग्रेड नहीं दिया गया"
-    },
-    "gr:alternatives/google-photos:Ente Photos:Compatibility.s": {
-      "h": "0ba97ad02c8c",
-      "t": "हमें Ente Photos में थंबनेल दिखे, लेकिन हर पूरी आकार वाली तस्वीर जाँचने से पहले परीक्षण लाइब्रेरी हटा दी गई।"
-    },
-    "gr:alternatives/google-photos:Ente Photos:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "परखा नहीं गया"
     },
     "gr:alternatives/google-photos:Ente Photos:Performance.s": {
       "h": "2e58365efe0c",

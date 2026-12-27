@@ -92,10 +92,6 @@
       "h": "8def77b8f98f",
       "t": "IT-Wallet에서 제목 아래 텍스트가 선택된 화면. OpenPencil이 5개 글꼴 스타일을 사용할 수 없거나 대체되었다고 경고합니다."
     },
-    "rev:openpencil:slides[0].clip.alt": {
-      "h": "0bf34024dfb1",
-      "t": "OpenPencil에서 만든 Weekend 페리 카드입니다. 주황색 Boarding 배지를 선택하고 Fill 옆의 더하기 버튼을 누르면 주황색을 덮는 회색 채우기가 추가됩니다. Edit 메뉴에서 Undo를 선택하면 주황색이 다시 표시됩니다."
-    },
     "rev:openpencil:slides[1].alt": {
       "h": "0bf34024dfb1",
       "t": "OpenPencil에서 만든 가상의 Weekend ferry 카드. 주황색 Boarding 배지를 선택하고 Fill 옆의 더하기 버튼을 클릭하면 주황색을 덮는 회색 채우기가 추가됩니다. Edit 메뉴에서 Undo를 선택하면 다시 주황색으로 돌아옵니다."
@@ -579,14 +575,6 @@
     "gr:reviews/openpencil:Figma:Performance.st": {
       "h": "51e3a01219f2",
       "t": "테스트하지 않음"
-    },
-    "gr:reviews/openpencil:OpenPencil:User feedback.s": {
-      "h": "3ff8c6866903",
-      "t": "OpenPencil 디자인 편집기에 대한 직접 사용 후기를 10개 미만으로 확인해 사용자 피드백 등급을 매기지 않았습니다."
-    },
-    "gr:reviews/openpencil:OpenPencil:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "후기 부족"
     },
     "gr:reviews/openpencil:Agent-Native Design:Performance.s": {
       "h": "14c0a670aa49",

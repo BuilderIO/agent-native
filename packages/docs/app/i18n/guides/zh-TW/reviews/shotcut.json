@@ -88,25 +88,13 @@
       "h": "63db6670c378",
       "t": "在 Shotcut 中開啟的旅遊影片，左側為對比度濾鏡，預覽畫面為帶有 Arctic Norway 標題的雪白峽灣，時間軸上則有標題、影片與音樂"
     },
-    "rev:shotcut:slides[0].clip.alt": {
-      "h": "13a1e61f106b",
-      "t": "Shotcut 在預覽畫面中追蹤一段虛構渡輪勘查片段中的一個點。"
-    },
     "rev:shotcut:slides[1].alt": {
       "h": "97c5723802de",
       "t": "Shotcut 的色彩工具並排於結冰瀑布畫面旁"
     },
-    "rev:shotcut:slides[1].clip.alt": {
-      "h": "e263fb3247cb",
-      "t": "Shotcut 匯出一段 15 秒的虛構渡輪直式影片。"
-    },
     "rev:shotcut:slides[2].alt": {
       "h": "e263fb3247cb",
       "t": "Shotcut 匯出的 15 秒直式自製渡輪片段。"
-    },
-    "rev:shotcut:slides[2].credit.text": {
-      "h": "4af16dbcf78f",
-      "t": "另一個畫面"
     },
     "rev:shotcut:method[0][0]": {
       "h": "f362275f2191",
@@ -268,10 +256,6 @@
       "h": "6afa7496c136",
       "t": "若要仔細修復錄音，Shotcut 的製作者建議使用 Audacity 這款免費音訊編輯器。"
     },
-    "rev:shotcut:story:sound.b[6].t[0]": {
-      "h": "6afa7496c136",
-      "t": "如果要細修錄音，Shotcut 的開發者會建議您使用 Audacity 這款免費音訊編輯軟體。"
-    },
     "rev:shotcut:story:sound.credit[0]": {
       "h": "4af16dbcf78f",
       "t": "anotherview"
@@ -320,18 +304,6 @@
       "h": "986ec0077916",
       "t": "**結束前請先關閉專案**，因為我們每次在專案開啟時結束 Shotcut 都會遇到當機。已儲存的工作內容都完好無缺，但也請另外保留一份專案和素材的副本。"
     },
-    "rev:shotcut:story:can-you-trust-shotcut-with-a-long-project.b[4].t[0]": {
-      "h": "7d46fcdde177",
-      "t": "**結束程式前請先關閉專案。** 專案仍開啟時，我們每次結束 Shotcut 都會當機。"
-    },
-    "rev:shotcut:story:can-you-trust-shotcut-with-a-long-project.b[5].t[0]": {
-      "h": "b81d88db3ddf",
-      "t": "我們儲存的工作完好無缺，先關閉專案再結束程式也沒有當機。"
-    },
-    "rev:shotcut:story:can-you-trust-shotcut-with-a-long-project.b[6].t[0]": {
-      "h": "284de0fce980",
-      "t": "也請另外備份專案和影片素材。"
-    },
     "rev:shotcut:story:vertical.heading": {
       "h": "bcf23f08bd5a",
       "t": "Shotcut 能把寬畫面影片轉成適合 TikTok 或 Reels 的格式嗎？"
@@ -363,18 +335,6 @@
     "rev:shotcut:story:vertical.b[4].t[0]": {
       "h": "6a4d987dd21e",
       "t": "Linear 10-bit GPU/CPU 模式不支援 Reframe。如果您只需要直式版本，請改用直式專案開始。"
-    },
-    "rev:shotcut:story:vertical.b[5].t[0]": {
-      "h": "17cd50281a4e",
-      "t": "如果您只需要直向版本，請直接以直向專案開始。"
-    },
-    "rev:shotcut:story:vertical.b[6].img[0].alt": {
-      "h": "adc9f8c7b5fb",
-      "t": "Shotcut 中的極光直向影片，上面有文字 This is what aurora looks like from above"
-    },
-    "rev:shotcut:story:vertical.b[6].img[0].detail": {
-      "h": "0d676b1c21f4",
-      "t": "直向專案，將橫向片段放大以填滿畫面"
     },
     "rev:shotcut:story:vertical.credit[0]": {
       "h": "8c91b740e64f",
@@ -451,10 +411,6 @@
     "rev:shotcut:story:tracking.b[3].t[0]": {
       "h": "77b045b025d9",
       "t": "**請把小幅調整留到最後。**如果您手動調整移動效果後又重新載入追蹤資料，調整就會消失。"
-    },
-    "rev:shotcut:story:tracking.b[4].t[0]": {
-      "h": "77b045b025d9",
-      "t": "**最後再做細部調整。** 如果您手動調整追蹤動作後又重新載入追蹤資料，手動調整就會消失。"
     },
     "rev:shotcut:story:tracking.credit[0]": {
       "h": "4af16dbcf78f",
@@ -665,8 +621,8 @@
       "t": "CC BY-SA 3.0 IGO"
     },
     "gr:reviews/shotcut:Premiere Pro:Development.s": {
-      "h": "0de17dbb2dc9",
-      "t": "Adobe 公開的開發者說明列出 Premiere 新版本，但沒有發布日期，因此我們無法計算它每月更新的次數。"
+      "h": "dc3402f52085",
+      "t": "我們確認 Premiere Pro 在五個月有更新：2026 年 1 月、4 月、6 月、9 月和 11 月。其他七個月的發布日期我們找不到。"
     },
     "gr:reviews/shotcut:Premiere Pro:Development.st": {
       "h": "5f1009f86533",

@@ -193,12 +193,12 @@
       "t": "Hacker News, 2026"
     },
     "alt:warp:app:ghostty.rev.q[2].text": {
-      "h": "7c14d6207b81",
-      "t": "J'adorerais utiliser Ghostty mais il rend les polices si laides sur les moniteurs externes que c'est impossible à utiliser."
+      "h": "7320f10faccb",
+      "t": "J’aimais vraiment ghostty mais j’ai dû revenir à iTerm parce que (à ma grande surprise) ghostty n’avait ni défilement persistant, ni prise en charge de tmux, ni (je crois) le démon en arrière-plan qui garde l’interface d’iTerm indépendante de ses sessions shell et rend le redémarrage non perturbateur."
     },
     "alt:warp:app:ghostty.rev.q[2].source": {
-      "h": "c129f189b2ed",
-      "t": "Hacker News, 2025"
+      "h": "3de26845a16d",
+      "t": "Lobsters, 2026"
     },
     "alt:warp:app:ghostty.rev.qa[0].q": {
       "h": "f0c2509166df",
@@ -715,6 +715,22 @@
     "gr:alternatives/warp:iTerm2:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "Trop peu d'avis"
+    },
+    "alt:warp:app:ghostty.rev.q[3].text": {
+      "h": "7c14d6207b81",
+      "t": "J’adorerais utiliser Ghostty mais il rend les polices si laides sur les moniteurs externes qu’il est impossible de l’utiliser"
+    },
+    "alt:warp:app:ghostty.rev.q[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:warp:fb[1].q[4].text": {
+      "h": "7320f10faccb",
+      "t": "J’aimais vraiment ghostty mais j’ai dû revenir à iTerm parce que (à ma grande surprise) ghostty n’avait ni défilement persistant, ni prise en charge de tmux, ni (je crois) le démon en arrière-plan qui garde l’interface d’iTerm indépendante de ses sessions shell et rend le redémarrage non perturbateur."
+    },
+    "cmp:warp:fb[1].q[4].source": {
+      "h": "3de26845a16d",
+      "t": "Lobsters, 2026"
     }
   }
 }

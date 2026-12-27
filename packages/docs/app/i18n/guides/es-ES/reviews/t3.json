@@ -469,8 +469,8 @@
       "t": "Los comentarios vuelven al agente como instrucciones."
     },
     "rev:t3:note:agent-finished": {
-      "h": "3ab5a1e130ab",
-      "t": "T3 Code agrupa los hilos que siguen en marcha en una sección Working y los mueve de allí cuando terminan, fallan o necesitan que intervenga. No hemos confirmado que Conductor haga lo mismo."
+      "h": "e304b03f7373",
+      "t": "T3 Code agrupa los hilos que están activos en una sección Working y los devuelve cuando terminan, fallan o necesitan información. Conductor envía una notificación de finalización cuando un agente termina, también en espacios de trabajo locales."
     },
     "rev:t3:note:pull-requests": {
       "h": "c238091bfb46",
@@ -503,6 +503,38 @@
     "rev:t3:note:separate-copies": {
       "h": "7b75ac71a83c",
       "t": "En T3 Code, eliges una copia distinta para cada hilo o la estableces como predeterminada. Conductor crea automáticamente una copia para cada tarea."
+    },
+    "hl:t3[0].text": {
+      "h": "ec8c8ff8e9eb",
+      "t": "Me encanta T3 code. Funciona como la bandeja de entrada a cero, ocultando los hilos en ejecución hasta que Claude necesita información o ha terminado."
+    },
+    "hl:t3[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:t3[1].text": {
+      "h": "fcbe264e277e",
+      "t": "Lo instalé en mi portátil, configuré el túnel t3 connect desde mi teléfono y puedo ejecutar varios agentes/hilos en mi portátil desde cualquier lugar."
+    },
+    "hl:t3[1].source": {
+      "h": "642d35380ece",
+      "t": "Bluesky, 2026"
+    },
+    "hl:t3[2].text": {
+      "h": "a9564cbd662d",
+      "t": "Probé T3 code durante un instante, pero lo encontré demasiado inestable y le faltaban funciones que echaba de menos de Claude Code Desktop."
+    },
+    "hl:t3[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:t3[3].text": {
+      "h": "a33bbf0b2190",
+      "t": "migré desde T3Code, es súper avanzado técnicamente y está muy pulido, pero todo el flujo basado en hilos/PR no es lo mío, me costó mucho adaptarme"
+    },
+    "hl:t3[3].source": {
+      "h": "642d35380ece",
+      "t": "Bluesky, 2026"
     }
   }
 }

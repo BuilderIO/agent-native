@@ -728,21 +728,13 @@
       "h": "00ce8159e51f",
       "t": "Tudo sobre o OmniGraffle Standard e Pro"
     },
-    "gr:alternatives/omnigraffle:Excalidraw:Development.s": {
-      "h": "f82d7b4ce3c8",
-      "t": "Os lançamentos datados que encontramos abrangem a biblioteca de desenho e o serviço pago do Excalidraw, mas não há registros datados do aplicativo web gratuito."
-    },
-    "gr:alternatives/omnigraffle:Excalidraw:Development.st": {
-      "h": "987258b91c64",
-      "t": "Nenhum lançamento datado"
-    },
     "gr:alternatives/omnigraffle:Graphviz Online:Development.s": {
-      "h": "b57379e3c5fa",
-      "t": "Não encontramos lançamentos datados do próprio Graphviz Online, o editor web usado aqui."
+      "h": "2ca086dbfb2c",
+      "t": "Confirmamos uma atualização de março no Graphviz Online. Não conseguimos verificar atualizações do editor web nos outros onze meses."
     },
     "gr:alternatives/omnigraffle:Graphviz Online:Development.st": {
-      "h": "987258b91c64",
-      "t": "Nenhum lançamento datado"
+      "h": "5f1009f86533",
+      "t": "Nenhum registro público"
     },
     "gr:alternatives/omnigraffle:Graphviz Online:Performance.s": {
       "h": "f2a817bed0cf",
@@ -753,8 +745,8 @@
       "t": "Ainda não dá para avaliar"
     },
     "gr:alternatives/omnigraffle:Graphviz Online:User feedback.s": {
-      "h": "6faf9950de38",
-      "t": "Encontramos relatos sobre o Graphviz, mas nenhum de usuários recentes descrevendo a experiência com este editor web."
+      "h": "e78565bbc1b0",
+      "t": "Encontramos 3 relatos em primeira mão sobre o Graphviz Online. Uma nota precisa de 10."
     },
     "gr:alternatives/omnigraffle:Graphviz Online:User feedback.st": {
       "h": "a1854e1350e4",

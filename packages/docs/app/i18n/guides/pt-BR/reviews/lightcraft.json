@@ -25,12 +25,12 @@
       "t": "Como é usar o LightCraft em comparação com o Lightroom?"
     },
     "rev:lightcraft:body": {
-      "h": "3a1658eb720b",
-      "t": "**Quem usa o Lightroom vai reconhecer a ordem dos controles de luz, cor, efeitos e detalhes.** O app para Mac ainda está em fase alfa, então mantenha uma segunda cópia de tudo que não puder fotografar de novo."
+      "h": "38aff45384d6",
+      "t": "Nos dois apps, **a tira de filme fica abaixo da foto e os controles deslizantes ficam à direita**. O app para Mac ainda está em alpha, então mantenha uma segunda cópia de tudo o que você não pode refotografar."
     },
     "rev:lightcraft:result": {
-      "h": "e055f7e011de",
-      "t": "No Mac, as classificações por estrelas continuaram lá depois de reiniciar e foram junto com o JPEG exportado."
+      "h": "591a5a54cff0",
+      "t": "No Mac, nossas classificações por estrela sobreviveram a uma reinicialização e permaneceram no JPEG exportado."
     },
     "rev:lightcraft:snag": {
       "h": "b69f3987a657",
@@ -93,32 +93,24 @@
       "t": "Uma charneca roxa coberta de neblina ao nascer do sol no LightCraft para Mac, com miniaturas abaixo e controles deslizantes de luz e cor à direita"
     },
     "rev:lightcraft:slides[0].alt": {
-      "h": "2b9bfa61bf7e",
-      "t": "Uma natureza-morta escura com frutas e vinho no LightCraft. Um oval brilhante se move da taça e da maçã cortada até as uvas e depois volta."
-    },
-    "rev:lightcraft:slides[0].clip.alt": {
-      "h": "2b9bfa61bf7e",
-      "t": "Uma natureza-morta escura com frutas e vinho no LightCraft. Um oval brilhante se move da taça e da maçã cortada até as uvas e depois volta."
+      "h": "413757304d04",
+      "t": "Uma charneca roxa enevoada ao nascer do sol no LightCraft para Mac, com miniaturas abaixo e controles deslizantes de luz e cor à direita"
     },
     "rev:lightcraft:slides[1].alt": {
-      "h": "74cc23636793",
-      "t": "Duas fotos de uma charneca ao nascer do sol, lado a lado no LightCraft, com estrelas abaixo de cada uma"
+      "h": "2b9bfa61bf7e",
+      "t": "Uma natureza-morta escura de frutas e vinho no LightCraft. Um óvalo brilhante se move da taça e da maçã cortada até as uvas e volta."
     },
     "rev:lightcraft:slides[2].alt": {
-      "h": "bc8fb765869e",
-      "t": "Um farol branco, uma casa de madeira e uma árvore inclinada pelo vento à beira-mar no LightCraft. Um gradiente desce pela foto e a escurece do céu até a cerca, depois sobe de volta."
-    },
-    "rev:lightcraft:slides[2].clip.alt": {
-      "h": "bc8fb765869e",
-      "t": "Um farol branco, uma casa de madeira e uma árvore inclinada pelo vento à beira-mar no LightCraft. Um gradiente desce pela foto e a escurece do céu até a cerca, depois sobe de volta."
+      "h": "74cc23636793",
+      "t": "Duas fotos do nascer do sol de uma charneca lado a lado no LightCraft com estrelas sob cada uma"
     },
     "rev:lightcraft:slides[3].alt": {
-      "h": "e0cd53414bd6",
-      "t": "O LightCraft está com a paisagem de amostra LC01347, incluída no app, aberta. Ao arrastar o controle deslizante Exposure de 0.00 para +2.34, a imagem clareia e o histograma se desloca para a direita. Depois, um clique duplo no controle redefine Exposure para 0.00."
+      "h": "bc8fb765869e",
+      "t": "Um farol branco, uma casa de madeira e uma árvore açoitada pelo vento junto ao mar no LightCraft. Um gradiente se move pela foto de cima para baixo e a escurece do céu até a cerca, depois volta para cima."
     },
     "rev:lightcraft:slides[3].clip.alt": {
-      "h": "e0cd53414bd6",
-      "t": "O LightCraft está com a paisagem de amostra LC01347, incluída no app, aberta. Ao arrastar o controle deslizante Exposure de 0.00 para +2.34, a imagem clareia e o histograma se desloca para a direita. Depois, um clique duplo no controle redefine Exposure para 0.00."
+      "h": "bc8fb765869e",
+      "t": "Um farol branco, uma casa de madeira e uma árvore açoitada pelo vento junto ao mar no LightCraft. Um gradiente se move pela foto de cima para baixo e a escurece do céu até a cerca, depois volta para cima."
     },
     "rev:lightcraft:clip.alt": {
       "h": "4b54470b166b",
@@ -257,8 +249,8 @@
       "t": "Você pode corrigir uma parte da foto no LightCraft?"
     },
     "rev:lightcraft:story:darken-the-sky.body": {
-      "h": "16a6c6ea181d",
-      "t": "**Um gradiente funciona bem para o céu.** A sobreposição vermelha mostra onde o efeito desaparece antes de chegar ao chão.\n\n**Confira as máscaras automáticas antes de aplicá-las.** Ao selecionar o céu sobre um lago, o app web do LightCraft incluiu parte das montanhas.\n\nO Lightroom pode selecionar o cabelo ou a pele de uma pessoa. No LightCraft, você teria que pincelar essas áreas à mão, o que leva tempo em um ensaio inteiro."
+      "h": "6f40c79f151a",
+      "t": "**Você pode escurecer o céu sem escurecer o chão.** A sobreposição vermelha mostra onde o gradiente desaparece.\n\nConfira as máscaras automáticas antes de aplicá-las. O app web do LightCraft incluiu parte das montanhas quando selecionamos o céu sobre um lago.\n\nO Lightroom pode selecionar o cabelo ou a pele de uma pessoa. No LightCraft, você precisaria pintar essas áreas à mão, o que leva tempo em todo um ensaio fotográfico."
     },
     "rev:lightcraft:story:darken-the-sky.img[0].alt": {
       "h": "76a8fb44a96a",
@@ -707,6 +699,30 @@
     "rev:lightcraft:note:edit-on-a-phone": {
       "h": "1d0009be8ba5",
       "t": "O Lightroom tem apps para iPhone, iPad e Android. O LightCraft é para computadores."
+    },
+    "rev:lightcraft:slides[0].credit[0]": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "rev:lightcraft:slides[0].credit[1]": {
+      "h": "94d6a11f3fd4",
+      "t": "Agência Espacial Europeia, NASA e J. Hester (Arizona State University)"
+    },
+    "rev:lightcraft:slides[0].credit[2]": {
+      "h": "8addad66a108",
+      "t": "ESA/NASA & Albert Zijlstra"
+    },
+    "rev:lightcraft:slides[1].clip.alt": {
+      "h": "2b9bfa61bf7e",
+      "t": "Uma natureza-morta escura de frutas e vinho no LightCraft. Um óvalo brilhante se move da taça e da maçã cortada até as uvas e volta."
+    },
+    "rev:lightcraft:slides[4].alt": {
+      "h": "e0cd53414bd6",
+      "t": "LightCraft com sua paisagem de exemplo embutida LC01347 aberta. Arrastar o controle deslizante Exposure de 0.00 para +2.34 clareia a imagem e desloca o histograma para a direita, depois clicar duas vezes no controle restaura Exposure para 0.00."
+    },
+    "rev:lightcraft:slides[4].clip.alt": {
+      "h": "e0cd53414bd6",
+      "t": "LightCraft com sua paisagem de exemplo embutida LC01347 aberta. Arrastar o controle deslizante Exposure de 0.00 para +2.34 clareia a imagem e desloca o histograma para a direita, depois clicar duas vezes no controle restaura Exposure para 0.00."
     }
   }
 }

@@ -237,8 +237,8 @@
       "t": "Dans quelle mesure le passage de DataGrip à DBeaver est-il facile ?"
     },
     "alt:datagrip:app:dbeaver.rev.qa[0].a": {
-      "h": "388b79a61515",
-      "t": "**Facile pour les connexions, tant que vous avez vos mots de passe.** Choisissez Fichier, puis Importer et sélectionnez votre dossier de projet DataGrip. Les mots de passe et les clés SSH ne sont pas visibles, alors gardez-les à portée de main."
+      "h": "e0d1dba09b2e",
+      "t": "**Conservez votre dossier de projet DataGrip.** DBeaver documente comment importer les connexions depuis ce dossier. Vous devrez fournir séparément les mots de passe et les clés SSH."
     },
     "alt:datagrip:app:dbeaver.rev.qa[0].sources[0]": {
       "h": "3761412b9347",
@@ -385,8 +385,8 @@
       "t": "Comment DBeaver importe les connexions"
     },
     "alt:datagrip:compat.table.takeaway": {
-      "h": "c9cd6bcd6a51",
-      "t": "Vos données restent dans votre base de données ; quels changements concernent la gestion de la connexion et quelles fonctionnalités de comparaison sont gratuites."
+      "h": "f092b33abaca",
+      "t": "DBeaver et DbGate ont chacun ouvert les 10 fichiers SQL publiés. Les notes de fichiers couvrent l’ouverture de ces fichiers, pas l’exécution de requêtes ni le déplacement des connexions."
     },
     "alt:datagrip:compat.table.col[0]": {
       "h": "946497bec32e",
@@ -413,16 +413,16 @@
       "t": "Répertorie les requêtes touchées par un changement de nom avant de renommer et écrit le script qui met en ligne deux schémas. Abonnement pour travail rémunéré."
     },
     "alt:datagrip:compat.table.row[1].c[0]": {
-      "h": "f306840407b9",
-      "t": "Les deux ouverts"
+      "h": "144d0bf265b7",
+      "t": "SQL ouvert, importation documentée"
     },
     "alt:datagrip:compat.table.row[1].c[1]": {
       "h": "f3e7615e2f8e",
       "t": "Structure répertoriée gratuitement"
     },
     "alt:datagrip:compat.table.row[1].c[2]": {
-      "h": "419bcf5b6747",
-      "t": "Importez le dossier du projet DataGrip (« File », puis « Import ») ; **les mots de passe et les clés SSH sont à ajouter séparément**. La comparaison des scripts correspondants et des données de tables entières nécessite Enterprise ou Ultimate."
+      "h": "20ec07a94166",
+      "t": "Pour les connexions, importez le dossier de projet DataGrip et **fournissez séparément les mots de passe et les clés SSH**. Générer un script pour faire correspondre les schémas ou comparer des tables entières requiert Enterprise ou Ultimate."
     },
     "alt:datagrip:compat.table.row[2].c[0]": {
       "h": "8c3e12edb678",

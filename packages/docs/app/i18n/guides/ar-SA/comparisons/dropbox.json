@@ -601,8 +601,8 @@
       "t": "Syncthing: من تطوير مطورين آخرين. Nextcloud: تطوّر تطبيق Android، لكن دليلها يذكر أن المزامنة ثنائية الاتجاه على Android لم تُنفّذ بالكامل بعد. Google Drive: تطوّر تطبيق Android."
     },
     "cmp:dropbox:row:straight-across-your-home-or-office-network.note": {
-      "h": "e0e6cd250639",
-      "t": "Dropbox: غير متاح في إصدار Mac الذي توصي به Dropbox. Nextcloud: تتم مزامنة أجهزة الكمبيوتر مع خادمك، وليس مباشرةً مع بعضها. يساعد وجود خادم في المنزل على إبقاء عمليات النقل ضمن شبكتك. لم نتمكن من التحقق مما إذا كان Google Drive يزامن الملفات مباشرةً بين أجهزة الكمبيوتر على شبكتك."
+      "h": "99b8bba6c443",
+      "t": "Dropbox: غير موجود في نسخة Mac التي يوصي بها Dropbox. وNextcloud: تتزامن الحواسيب مع خادمك، لا مع بعضها مباشرة. والخادم في المنزل يبقي تلك النقلات على شبكتك. ويزامن Google Drive كل حاسوب مع سحابة Google، لذا يمر حاسوبان على شبكة واحدة عبر خوادم Google."
     },
     "cmp:dropbox:row:no-storage-limit.note": {
       "h": "e64b4fe54bf9",

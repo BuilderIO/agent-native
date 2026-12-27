@@ -555,6 +555,46 @@
     "rev:syncthing:note:straight-across-your-home-or-office-network": {
       "h": "9e2ed45cedcc",
       "t": "Dropbox: no está disponible en la versión para Mac que recomienda Dropbox. Syncthing: los ordenadores se sincronizan directamente entre sí."
+    },
+    "hl:syncthing[0].text": {
+      "h": "891960efcdfa",
+      "t": "La forma en que lo uso es un reemplazo 1:1 de la forma en que usaba Dropbox: un directorio de archivos que se sincronizan continuamente entre diferentes máquinas, con una copia central duradera que recibe copias de seguridad con instantáneas periódicas."
+    },
+    "hl:syncthing[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:syncthing[1].text": {
+      "h": "e4ed1cfd4df6",
+      "t": "En realidad me mudé de Dropbox a Syncthing porque encontré Syncthing más fiable, ya que Dropbox a veces generaba conflictos espurios incluso entre mis dispositivos de escritorio."
+    },
+    "hl:syncthing[1].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "hl:syncthing[2].text": {
+      "h": "8f229ad07d1b",
+      "t": "Me encanta syncthing, lo he estado usando durante más de un año para hacer copias de seguridad de todo mi trabajo en mi servidor y nunca he tenido problemas. Excepto cuando intenté ejecutarlo en mi estúpido iPad"
+    },
+    "hl:syncthing[2].source": {
+      "h": "642d35380ece",
+      "t": "Bluesky, 2026"
+    },
+    "hl:syncthing[3].text": {
+      "h": "b432264ff3c4",
+      "t": "Obtengo muchos más conflictos de sincronización con SyncThing que con iCloud Drive."
+    },
+    "hl:syncthing[3].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "hl:syncthing[4].text": {
+      "h": "a2bfc878b2e4",
+      "t": "Perdí mis partidas guardadas de FFVI y Symphony of the night hace mucho tiempo debido a una mala configuración de Syncthing y no me he recuperado mentalmente de eso, de verdad"
+    },
+    "hl:syncthing[4].source": {
+      "h": "642d35380ece",
+      "t": "Bluesky, 2026"
     }
   }
 }

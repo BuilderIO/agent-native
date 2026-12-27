@@ -208,10 +208,6 @@
       "h": "a60452741c15",
       "t": "Superhuman 웹사이트"
     },
-    "alt:superhuman:app:mail.rev.qa[1].sources[1]": {
-      "h": "59ff769a3501",
-      "t": "Agent-Native 개인정보처리방침"
-    },
     "alt:superhuman:out:thunderbird.action": {
       "h": "1f8ceab721eb",
       "t": "Thunderbird 방문하기"
@@ -245,8 +241,8 @@
       "t": "무료 데스크톱 앱으로 오프라인에서도 사용하고 싶거나, 여러 계정을 하나의 받은편지함에 모으고 싶거나, Microsoft 365에 연결해야 한다면 **먼저 Thunderbird를 사용해 보세요**.\n\nGmail을 사용하며 월 이용료 없이 브라우저에서 키보드 메일 분류, 분할 탭, 나중에 알림, AI 요약 기능을 원한다면 **현재 앱과 함께 Agent-Native Mail을 사용해 보세요**.\n\n속도, 후속 알림, 읽음 확인, iPhone 지원이나 오프라인 지원을 한곳에서 이용하고 있다면 **Superhuman을 계속 사용하세요**."
     },
     "cmp:superhuman:method": {
-      "h": "ee8673ca8f82",
-      "t": "Superhuman에 관한 답변은 요금제 및 도움말 페이지와 커뮤니티 포럼을 바탕으로 작성했으며, 저희는 Superhuman을 사용해 보지 않았습니다. 이 페이지에서는 더 최근에 나온 Agent-Native Mail 웹 앱을 다룹니다. templates/mail의 공개 코드, Apps & Mods의 등록 정보, 공개된 모드 이미지를 확인했습니다. 확인할 수 없는 내용은 알 수 없음으로 표시했습니다. 알 수 없는 항목이 등급을 바꿀 수 있는 경우 앱의 기능 등급을 매기지 않습니다. Agent-Native Mail은 저희가 만듭니다. Thunderbird에 관한 답변은 공개 코드와 출시일을 바탕으로 작성했습니다. 이미지는 Linux에서 장기 지원 버전인 Thunderbird 153.9를 열어 가상의 메일과 일정을 넣어 확인했습니다. 계정을 연결하거나 기능을 테스트하지는 않았습니다. 각 앱의 사용자 피드백 출처는 해당 앱의 보고서에 표시되어 있습니다. 사용자 피드백 등급을 받으려면 보고서가 10개 필요합니다. 여기서는 호환성이 해당되지 않습니다. 세 앱 모두 같은 메일함을 열며, 다른 앱에서 열 수 있도록 자체 파일 형식을 사용하는 앱은 없습니다. Superhuman에서 확인하지 못한 메일 검색과 파일 첨부는 기능 표에서 제외했습니다."
+      "h": "ff3c01b412b3",
+      "t": "Superhuman 답변은 요금제와 도움말 페이지, 커뮤니티 포럼에서 가져왔으며 사용하지 않았습니다. 이 페이지는 새 Agent-Native Mail 웹 앱을 다룹니다. templates/mail의 공개 코드, Apps & Mods 목록, 공개 모드 그림을 확인했습니다. 확인할 수 없는 내용은 알 수 없음으로 표시합니다. 알 수 없는 항목이 등급을 바꿀 수 있는 동안 앱 기능에 등급을 매기지 않습니다. Agent-Native Mail은 당사가 만듭니다. Thunderbird 답변은 공개 코드와 릴리스 날짜에서 가져왔습니다. 그림을 위해 가상의 메일과 이벤트로 Linux에서 Thunderbird 153.9 장기 릴리스를 열었습니다. 계정을 연결하거나 기능을 테스트하지 않았습니다. 각 앱의 사용자 피드백 출처는 보고와 함께 나열됩니다. 사용자 피드백 등급에는 보고 10개가 필요합니다. 여기서 호환성은 저장된 메일 파일(.eml, .mbox)을 여는 것을 의미합니다. 세 앱 모두 같은 Gmail 사서함과 작동할 수 있으므로, 메일을 파일로 보관할 때만 중요합니다. Superhuman에서 확인할 수 없어 메일 검색과 파일 첨부는 기능 표에서 제외했습니다."
     },
     "cmp:superhuman:row:accounts.note": {
       "h": "0e247720e8b3",
@@ -449,8 +445,8 @@
       "t": "시험하지 않음"
     },
     "gr:alternatives/superhuman:Agent-Native Mail:User feedback.s": {
-      "h": "66cf4d9d547e",
-      "t": "Agent-Native Mail의 사용자 피드백 등급을 매기는 데 필요한 직접 작성 의견 10개를 확인하지 못했습니다."
+      "h": "512665d5a966",
+      "t": "Agent-Native 팀 외의 사람들로부터 Agent-Native Mail에 대한 최근 직접 보고를 찾지 못했습니다. 등급에는 10개가 필요합니다."
     },
     "gr:alternatives/superhuman:Agent-Native Mail:User feedback.st": {
       "h": "a1854e1350e4",

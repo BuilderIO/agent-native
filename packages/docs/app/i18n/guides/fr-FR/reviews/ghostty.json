@@ -599,6 +599,46 @@
     "rev:ghostty:note:mac-linux": {
       "h": "55a7ede4e62e",
       "t": "Warp et Ghostty sont disponibles sur Mac et Linux."
+    },
+    "hl:ghostty[0].text": {
+      "h": "03ae59fca62f",
+      "t": "La majeure partie de ma journée vit dans des terminaux, et Ghostty semble juste rapide, épuré et discret dans le meilleur sens possible."
+    },
+    "hl:ghostty[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:ghostty[1].text": {
+      "h": "e8c0856de87e",
+      "t": "Je viens de vérifier et le fichier de configuration de mon terminal d’utilisation quotidienne fait 3 lignes."
+    },
+    "hl:ghostty[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:ghostty[2].text": {
+      "h": "57d6ee6172fb",
+      "t": "Je vais probablement abandonner Ghostty parce qu’il plante trop sur Linux"
+    },
+    "hl:ghostty[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:ghostty[3].text": {
+      "h": "d0b4082617e1",
+      "t": "J’ai dû abandonner Ghostty à cause de son problème de fuite de mémoire."
+    },
+    "hl:ghostty[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:ghostty[4].text": {
+      "h": "7320f10faccb",
+      "t": "J’aimais vraiment Ghostty, mais j’ai dû revenir à iTerm parce que (à ma grande surprise) Ghostty n’avait pas d’historique de défilement persistant, ni de support tmux, ni (je crois) le démon d’arrière-plan qui rend l’application UI d’iTerm indépendante de ses sessions shell et rend les redémarrages non perturbateurs."
+    },
+    "hl:ghostty[4].source": {
+      "h": "3de26845a16d",
+      "t": "Lobsters, 2026"
     }
   }
 }

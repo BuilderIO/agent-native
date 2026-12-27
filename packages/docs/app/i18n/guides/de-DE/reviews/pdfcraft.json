@@ -81,8 +81,8 @@
       "t": "**Wenn Sie ein Wort ändern, kann sich eine ganze Liste verschieben.** Prüfen Sie nach einer Textänderung Aufzählungszeichen und Einzüge. PdfCraft weist außerdem darauf hin, dass beim Word-Export das Layout verloren geht."
     },
     "rev:pdfcraft:v.bad[2]": {
-      "h": "459b8a6e62b9",
-      "t": "**Versuchen Sie zu drucken, bevor Sie eine Papierkopie brauchen.** „Print“ öffnete in Chrome ein Dialogfenster, bewirkte in Agent-Native Desktop aber nichts."
+      "h": "b13e80e2f59d",
+      "t": "**Das Drucken erfordert in Agent-Native einen zusätzlichen Schritt.** Print öffnet eine PDF in Ihrem PDF-Viewer. Wählen Sie dort Print, oder verwenden Sie den Druckdialog von Chrome, wenn Sie im Browser arbeiten."
     },
     "rev:pdfcraft:v.bad[3]": {
       "h": "8f9be9c16ea0",
@@ -100,10 +100,6 @@
       "h": "9998b5e8c7fc",
       "t": "NASAs Earth at Night geöffnet in PdfCraft, mit einer Werkzeugliste links, Doppelseiten in der Mitte und Lesezeichen rechts"
     },
-    "rev:pdfcraft:slides[0].clip.alt": {
-      "h": "021490284b6d",
-      "t": "Die Ansicht „Organize pages“ in PdfCraft mit einem erfundenen dreiseitigen PDF. Ein Klick auf die Drehen-Schaltfläche unter Seite zwei dreht sie im Uhrzeigersinn in vier Vierteldrehungen zurück in die aufrechte Position."
-    },
     "rev:pdfcraft:slides[1].alt": {
       "h": "021490284b6d",
       "t": "PdfCrafts Ansicht Seiten organisieren mit einem erfundenen dreiseitigen PDF. Ein Klick auf den Drehen-Button unter Seite zwei dreht sie im Uhrzeigersinn über vier Vierteldrehungen wieder aufrecht."
@@ -116,25 +112,13 @@
       "h": "6454c9a4c2ff",
       "t": "PdfCrafts Ansicht Seiten organisieren mit einem erfundenen zweiseitigen PDF. Ein Klick auf das Vorschaubild von Seite 2 wählt sie aus und ändert Ausgewählte Seiten von 1 auf 2, dann wählt ein Klick auf Seite 1 wieder diese Seite aus."
     },
-    "rev:pdfcraft:slides[2].caption": {
-      "h": "0f07397b7d54",
-      "t": "Die Seite ist erfunden."
-    },
     "rev:pdfcraft:slides[2].clip.alt": {
       "h": "6454c9a4c2ff",
       "t": "PdfCrafts Ansicht Seiten organisieren mit einem erfundenen zweiseitigen PDF. Ein Klick auf das Vorschaubild von Seite 2 wählt sie aus und ändert Ausgewählte Seiten von 1 auf 2, dann wählt ein Klick auf Seite 1 wieder diese Seite aus."
     },
-    "rev:pdfcraft:slides[2].clip.caption": {
-      "h": "0f07397b7d54",
-      "t": "Die Seite ist erfunden."
-    },
     "rev:pdfcraft:slides[3].alt": {
       "h": "4636059a8485",
       "t": "PdfCrafts Ansicht Textkorrektur mit einer erfundenen Seite, die nur ein Bild ist. Das Ausführen von OCR liest die Zeile Harbor ferry at nine und zeichnet einen Rahmen um jedes der vier Wörter."
-    },
-    "rev:pdfcraft:slides[3].credit.text": {
-      "h": "06552eff6885",
-      "t": "NASA"
     },
     "rev:pdfcraft:slides[4].alt": {
       "h": "05f1fb7959f0",
@@ -173,20 +157,20 @@
       "t": "Unsere 23 PDFs umfassten drei Originale und 20 Dateien aus veröffentlichten Präsentationen. Zusätzlich teilten wir auf dem Mac ein Buch in zehn Dateien auf und füllten über die Befehlszeile drei Formulare aus. Die Antworten prüften wir in MuPDF, nicht in Acrobat."
     },
     "rev:pdfcraft:method[2][0]": {
-      "h": "587805e33202",
-      "t": "Am 23. Dezember 2026 haben wir in Acrobat Pro 26.003.22210 Textbearbeitung, Word-Export und das Ausfüllen von Formularen ausprobiert. Alle drei Funktionen klappten. Das Unterschreiben konnten wir nicht bestätigen. Dafür gibt es null Punkte, und beide möglichen Ergebnisse ändern die Bewertung der Funktionen nicht."
+      "h": "f3f711156689",
+      "t": "Am 23. Dezember 2026 probierten wir Textbearbeitung, Word-Export und Formularausfüllung in Acrobat Pro 26.003.22210 aus, und alle drei funktionierten. Wir konnten die Zertifikatssignatur in Pro nicht verifizieren. Das Zählen dieser Zeile als null lässt seinen Features-Buchstaben unverändert."
     },
     "rev:pdfcraft:method[3][0]": {
-      "h": "3fa7b4612c15",
-      "t": "Wir haben PdfCraft 0.23.2 für Mac und Acrobat Pro 26.003.22210 für Mac ausprobiert. Für Textänderungen, Formulare, Unterschriften, Kommentare und das Lesen von Scans verwendeten wir PdfCrafts Befehlszeilenwerkzeug auf einem Mac. Diese Prüfungen sind nicht Teil der Dateianzahl. Schwärzungen testeten wir in beiden Mac-Apps und mit PdfCrafts Befehlszeilenwerkzeug. Angaben zu anderen Funktionen stammen aus der Dokumentation der Entwickler. Probleme in PdfCrafts öffentlicher Problemliste wirken sich nicht auf die Bewertung aus."
+      "h": "4f0d6062e04b",
+      "t": "Am 26. Dezember 2026 signierten wir eine Test-PDF im kostenlosen Acrobat Reader 26.003.22210 für Mac, ohne uns anzumelden. Wir verwendeten ein Zertifikat, das wir erstellt und als Datei gespeichert hatten."
     },
     "rev:pdfcraft:method[4][0]": {
-      "h": "24d4e56f60da",
-      "t": "Für die Kompatibilitätsprüfung drehten wir die erste Seite und löschten die zweite in PdfCrafts Webversion. Alle 23 Dateien behielten beide Änderungen. In 10 sahen die Seiten korrekt aus, sechs schlugen fehl, und bei sieben konnten unsere KI-Reader nicht feststellen, ob die Seiten übereinstimmten. Diese sieben zählen nicht als bestanden. Für 16 Dateien gab es eindeutige Ergebnisse. Eine frühere Bestnote wurde abgezogen, weil sie für PdfCrafts Befehlszeilenwerkzeug galt. Jetzt testen wir die Webversion. Wir verglichen 91 der 886 Seiten mit den Originalen. PdfCraft zeigte am Rand einiger Seiten eine bis zu zwei Pixel breite weiße Linie, Acrobat nicht. Vor der Zählung hatten wir festgelegt, dass diese Linie allein nicht zum Durchfallen führt. Wegen der Linie bestand keine Datei, aber bei drei lautete das Ergebnis „nicht eindeutig“ statt „durchgefallen“. Wir wählten die erste, dritte, mittlere und letzte Seite jedes Dokuments sowie drei Seiten des kürzesten Dokuments aus. KI-Reader verglichen die Originale in PdfCraft und Acrobat sowie die Originale mit den geänderten Kopien. Adobe hat PDF entwickelt, deshalb bewerten wir Acrobats Kompatibilität mit 100. Die Kompatibilität haben wir nicht separat getestet."
+      "h": "099e6a84e4e3",
+      "t": "Reader bestätigte, dass sich die signierte Kopie seit der Signatur nicht geändert hatte. Die Zeit stammte von der Uhr des Mac, und wir prüften nicht, ob ein Empfänger der Signatur vertrauen würde."
     },
     "rev:pdfcraft:method[5][0]": {
-      "h": "7cc5f653725f",
-      "t": "Für die Scanprüfung las PdfCrafts Befehlszeilenwerkzeug auf einem Mac zehn englische Seiten, die in Bilder umgewandelt worden waren. Wir zählten übereinstimmende Wörter unabhängig von ihrer Reihenfolge. Handschrift und Scanner haben wir nicht getestet."
+      "h": "3fa7b4612c15",
+      "t": "Wir probierten PdfCraft 0.23.2 für Mac und Acrobat Pro 26.003.22210 für Mac aus. Wir nutzten das Befehlszeilenwerkzeug von PdfCraft auf einem Mac für Textbearbeitungen, Formulare, Signaturen, Kommentare und das Lesen von Scans, als separate Prüfungen, die nicht Teil der Dateizählung sind. Wir testeten die Schwärzung in beiden Mac-Apps und mit dem Befehlszeilenwerkzeug von PdfCraft. Weitere Funktionen stammen aus der Dokumentation der Hersteller. Probleme auf der öffentlichen Issue-Liste von PdfCraft beeinflussen keine Bewertung."
     },
     "rev:pdfcraft:cred[0].text": {
       "h": "1a24c6a6758b",
@@ -269,14 +253,6 @@
       "t": " · "
     },
     "rev:pdfcraft:story:pages.credit[2]": {
-      "h": "06552eff6885",
-      "t": "NASA"
-    },
-    "rev:pdfcraft:story:pages.credit[3]": {
-      "h": "a137f17a19a0",
-      "t": " · "
-    },
-    "rev:pdfcraft:story:pages.credit[4]": {
       "h": "06552eff6885",
       "t": "NASA"
     },
@@ -473,8 +449,8 @@
       "t": "GitHub, 2026"
     },
     "rev:pdfcraft:note:sign-documents": {
-      "h": "b2dcbf885f94",
-      "t": "PdfCraft unterstützt getippte und Zertifikatssignaturen über die Kommandozeile auf dem Mac. Seine Macher nennen auch gezeichnete Signaturen. Wir konnten das PDF in Acrobat Pro nicht signieren, weil das Erstellen einer digitalen ID ein Passwort erforderte, das wir nicht eingegeben haben."
+      "h": "83a15ff5fa6c",
+      "t": "PdfCraft unterstützt getippte und Zertifikatssignaturen von der Befehlszeile auf dem Mac. Seine Hersteller führen auch gezeichnete Signaturen auf. Der kostenlose Acrobat Reader ließ uns eine PDF mit einem Zertifikat signieren, während wir abgemeldet waren. Reader zeigte die Signatur als gültig an, als wir die Kopie auf demselben Mac erneut öffneten. In Acrobat Pro hörten wir beim Passwortschritt für eine neue digitale ID auf."
     },
     "orig:acrobat:plans": {
       "h": "f099735d2c81",
@@ -631,6 +607,14 @@
     "rev:pdfcraft:slides[3].clip.caption": {
       "h": "0f07397b7d54",
       "t": "Die Seite ist erfunden."
+    },
+    "rev:pdfcraft:method[6][0]": {
+      "h": "24d4e56f60da",
+      "t": "Für die Kompatibilität drehten wir die erste Seite und löschten die zweite in der Web-Edition von PdfCraft. Alle 23 behielten beide Änderungen. In 10 sahen die Seiten richtig aus, sechs scheiterten, und bei sieben konnten unsere KI-Leser nicht sagen, ob die Seiten übereinstimmten. Diese sieben zählen nicht als bestanden. 16 Dateien hatten klare Ergebnisse. Ein früheres A wurde entfernt, weil es für das Befehlszeilenwerkzeug von PdfCraft galt, und wir testen nun die Web-Edition. Wir verglichen 91 der 886 Seiten mit den Originalen. PdfCraft zeigte eine weiße Linie bis zu zwei Pixel Breite am Rand mancher Seiten, und Acrobat tat dies nicht. Wir hatten vor dem Zählen entschieden, dass diese Linie allein eine Seite nicht scheitern lässt. Keine Datei bestand wegen dieser Linie, aber drei endeten als „nicht zu sagen“ statt als gescheitert. Wir wählten die erste, dritte, mittlere und letzte Seite jedes Dokuments sowie drei Seiten des kürzesten. KI-Leser verglichen die Originale in PdfCraft und Acrobat sowie die Originale mit den geänderten Kopien. Adobe erstellte PDF, sodass wir die Kompatibilität von Acrobat als 100 zählen. Wir testeten die Kompatibilität nicht separat."
+    },
+    "rev:pdfcraft:method[7][0]": {
+      "h": "7cc5f653725f",
+      "t": "Für die Scan-Prüfung las das Befehlszeilenwerkzeug von PdfCraft auf einem Mac zehn englische Seiten, die in Bilder umgewandelt worden waren. Wir zählten übereinstimmende Wörter unabhängig von der Reihenfolge. Wir testeten weder Handschrift noch einen Scanner."
     }
   }
 }

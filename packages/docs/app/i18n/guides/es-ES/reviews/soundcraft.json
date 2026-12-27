@@ -25,8 +25,8 @@
       "t": "**Sí, si has usado Pro Tools.** SoundCraft está organizado de la misma forma, con una línea de tiempo para montar el audio y un mezclador aparte para ajustar los niveles.\n\nSi vienes de Audacity, prepárate para una curva de aprendizaje. Al principio intimida, hasta que ves que cada voz y cada pieza musical tienen la misma pista con los mismos pocos controles."
     },
     "rev:soundcraft:result": {
-      "h": "984dd7efade6",
-      "t": "**El maximizador puede ajustar un episodio con poco volumen a un nivel de sonoridad establecido**, que es el último paso para la mayoría de los pódcast.\n\nSoundCraft solo muestra la sonoridad después de exportar, así que revísala ahí y vuelve a ajustarla si hace falta."
+      "h": "6de6e1384ea7",
+      "t": "**Planifica un paso más si publicas un MP3.** SoundCraft guarda WAV, AIFF o FLAC, así que necesitarás otra aplicación para el archivo final."
     },
     "rev:soundcraft:snag": {
       "h": "ba1a336365e5",
@@ -89,20 +89,12 @@
       "t": "SoundCraft con seis pistas de batería, bajo, teclas, pads, melodía principal y arpegio en la línea de tiempo"
     },
     "rev:soundcraft:slides[0].alt": {
-      "h": "8880404a6b22",
-      "t": "SoundCraft con la sesión Midnight Groove y una pista de arpegio de puerto inventada. Al acercarse en la línea de tiempo, el sonido de la pista nueva se ve como una onda suave; al alejarse, se vuelve a la vista general."
-    },
-    "rev:soundcraft:slides[0].clip.alt": {
-      "h": "8880404a6b22",
-      "t": "SoundCraft con la sesión Midnight Groove y una pista de arpegio de puerto inventada. Al acercarse en la línea de tiempo, el sonido de la pista nueva se ve como una onda suave; al alejarse, se vuelve a la vista general."
+      "h": "c93e5bac4b85",
+      "t": "Un episodio narrado en SoundCraft, con clips de voz en una pista y líneas de volumen que bajan debajo de ellos en dos pistas de música"
     },
     "rev:soundcraft:slides[1].alt": {
-      "h": "c372ff394f42",
-      "t": "El mezclador de SoundCraft con las ventanas del ecualizador, el compresor y el maximizador abiertas"
-    },
-    "rev:soundcraft:slides[1].credit.text": {
-      "h": "ccb21f20e016",
-      "t": "Kevin MacLeod"
+      "h": "8880404a6b22",
+      "t": "SoundCraft con la sesión Midnight Groove y una pista inventada de arpegio de puerto. Acercar la línea de tiempo muestra el sonido de la nueva pista como una onda suave, y luego alejarla vuelve a la vista más amplia."
     },
     "rev:soundcraft:perf": {
       "h": "66a9a48f2774",
@@ -269,8 +261,8 @@
       "t": "¿Puede SoundCraft manejar una grabación larga?"
     },
     "rev:soundcraft:story:long-recording.body": {
-      "h": "b07c0b1e778e",
-      "t": "**Sí, si la sesión tiene la misma frecuencia de muestreo que la grabación.** Si no coincide, el final puede perderse sin previo aviso.\n\nNuestra grabación de casi dos horas perdió los últimos 22 minutos en una sesión configurada con otra frecuencia. Al igualar las frecuencias, se importó completa.\n\nComprueba la frecuencia antes de importar una entrevista larga y luego comprueba la duración."
+      "h": "51d98dfed0ff",
+      "t": "**Sí, si la sesión coincide con la frecuencia de muestreo de la grabación.** Si no coincide, el final puede desaparecer sin aviso.\n\nNuestra grabación de casi dos horas perdió sus últimos 22 minutos en una sesión configurada con una frecuencia distinta. Con las frecuencias coincidentes, entró todo, así que comprueba la frecuencia antes de importar una entrevista larga y la duración después."
     },
     "rev:soundcraft:story:long-recording.img[0].alt": {
       "h": "2a0093680422",
@@ -467,6 +459,22 @@
     "rev:soundcraft:note:recording": {
       "h": "7d6b6cfc5304",
       "t": "La edición de SoundCraft que se instala con Get no puede usar un micrófono. La versión de escritorio de su propio sitio web sí permite grabar."
+    },
+    "rev:soundcraft:slides[0].credit.text": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "rev:soundcraft:slides[1].clip.alt": {
+      "h": "8880404a6b22",
+      "t": "SoundCraft con la sesión Midnight Groove y una pista inventada de arpegio de puerto. Acercar la línea de tiempo muestra el sonido de la nueva pista como una onda suave, y luego alejarla vuelve a la vista más amplia."
+    },
+    "rev:soundcraft:slides[2].alt": {
+      "h": "c372ff394f42",
+      "t": "El mezclador de SoundCraft con ventanas de EQ, compresor y maximizador abiertas"
+    },
+    "rev:soundcraft:slides[2].credit.text": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
     }
   }
 }

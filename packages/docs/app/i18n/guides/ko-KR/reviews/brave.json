@@ -551,6 +551,38 @@
     "gr:reviews/brave:Google Chrome:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "테스트하지 않음"
+    },
+    "hl:brave[0].text": {
+      "h": "b24d82db8f8d",
+      "t": "빠르고 배터리 소모가 가벼우며 Brave를 쓴 뒤로는 광고를 전혀 본 적이 없습니다."
+    },
+    "hl:brave[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "hl:brave[1].text": {
+      "h": "638b5c4d80ca",
+      "t": "제가 아는 한 Chromium 기반 브라우저 중 Manifest V2를 계속 지원하는 유일한 브라우저가 Brave여서 UBlock Origin을 쓸 수 있는데, 제 사용 사례에서는 그게 중요합니다."
+    },
+    "hl:brave[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:brave[2].text": {
+      "h": "1c39317e3a7b",
+      "t": "아마 2019년부터 개인용으로 Brave Browser를 사용해 왔는데, 이번 주에 마침내 너무 느려진 것에 짜증이 나서 Firefox로 옮겼습니다."
+    },
+    "hl:brave[2].source": {
+      "h": "da41a55ad764",
+      "t": "Mastodon, 2026"
+    },
+    "hl:brave[3].text": {
+      "h": "a6ac9c4c3623",
+      "t": "스플래시 화면에 광고를 밀어 넣기 시작한 뒤로 Brave 사용을 멈췄습니다."
+    },
+    "hl:brave[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
     }
   }
 }

@@ -169,8 +169,8 @@
       "t": "ما الذي تقدمه"
     },
     "rev:mermaid:compat.table.takeaway": {
-      "h": "e55a69728eb0",
-      "t": "احتفظ بنص Mermaid مع مشروعك، وأرسل رابطًا جديدًا بعد كل تغيير."
+      "h": "df1a50e1675f",
+      "t": "تغطي الدرجة فتح ملفات Mermaid فقط. لم نتحقق مما ينجو من انتقال من Lucidchart."
     },
     "rev:mermaid:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -181,28 +181,28 @@
       "t": "ما الذي تتوقعه"
     },
     "rev:mermaid:compat.table.row[0].c[0]": {
-      "h": "31eb0c2ec6ce",
-      "t": "موثّق، ولم نختبره هنا"
+      "h": "55c3b16c903d",
+      "t": "10 من 10 عُرضت"
     },
     "rev:mermaid:compat.table.row[0].c[1]": {
-      "h": "ea9c1d37d93e",
-      "t": "تقول Lucid إن مستخدمي Lucidchart المدفوعين يمكنهم لصق نص Mermaid المدعوم وتعديله كتعليمة برمجية. يحوّل خيار “Disconnect from code” المخطط إلى أشكال يمكن تحريكها. لا تظهر مسارات السباحة في قائمة Lucid للميزات المدعومة. لم نختبر ذلك."
+      "h": "6c83190a8a64",
+      "t": "عُرضت المخططات التدفقية المنشورة العشرة كلها في Mermaid Live Editor. ولا واحد منها جاء من Lucidchart."
     },
     "rev:mermaid:compat.table.row[1].c[0]": {
-      "h": "4c3a2c0884d1",
-      "t": "عبر Lucid MCP، ولم نختبره"
+      "h": "31eb0c2ec6ce",
+      "t": "موثّق، لم يُختبر هنا"
     },
     "rev:mermaid:compat.table.row[1].c[1]": {
-      "h": "90aee3934345",
-      "t": "El menú de exportación de Lucidchart no incluye Mermaid. El servidor MCP de Lucid puede exportar un diagrama existente como código Mermaid para guardarlo como .mmd, pero no usamos esa opción, así que **no hemos verificado qué se conserva**. El paso inicial sí funciona: los 10 diagramas de flujo .mmd publicados que abrimos con Open MMD file se mostraron en este editor."
+      "h": "ea9c1d37d93e",
+      "t": "يقول Lucid إن مستخدمي Lucidchart المدفوعين يمكنهم لصق نص Mermaid المدعوم وتحريره ككود. \"Disconnect from code\" يحول المخطط إلى أشكال يمكنهم نقلها. مسارات السباحة ليست في قائمة Lucid المدعومة. لم نختبر هذا."
     },
     "rev:mermaid:compat.table.row[2].c[0]": {
-      "h": "c72ec2682ba5",
-      "t": "لقطة وقت المشاركة"
+      "h": "4c3a2c0884d1",
+      "t": "عبر Lucid MCP، لم يُختبر"
     },
     "rev:mermaid:compat.table.row[2].c[1]": {
-      "h": "d68512ff1642",
-      "t": "توضح ملاحظات المشاركة في المحرر أن **الرابط يحتفظ بالمخططط كما كان وقت مشاركته**."
+      "h": "aa72c7aece8e",
+      "t": "قائمة تصدير Lucidchart لا تدرج Mermaid. يمكن لخادم MCP في Lucid تصدير مخطط ككود Mermaid لحفظه كـ .mmd، لكننا لم نجرّب ذلك الطريق."
     },
     "rev:mermaid:story:sequence.heading": {
       "h": "437f166c930c",
@@ -589,12 +589,12 @@
       "t": "يتعذر الاختبار حاليًا"
     },
     "gr:reviews/mermaid:Mermaid Live Editor:Development.s": {
-      "h": "7d8d5f6f4b7c",
-      "t": "لم نعثر على إصدارات مؤرخة لـ Mermaid Live Editor نفسه، منفصلة عن لغة المخططات التي يستخدمها."
+      "h": "4fd1573def43",
+      "t": "أكدنا تغييرات في Mermaid Live Editor في سبعة أشهر. ولم نتمكن من التحقق من تحديثات المحرر نفسه في الخمسة الأخرى."
     },
     "gr:reviews/mermaid:Mermaid Live Editor:Development.st": {
-      "h": "987258b91c64",
-      "t": "لا توجد إصدارات مؤرخة"
+      "h": "5f1009f86533",
+      "t": "لا سجل عام"
     },
     "gr:reviews/mermaid:Mermaid Live Editor:Performance.s": {
       "h": "9922ce507d89",
@@ -603,6 +603,14 @@
     "gr:reviews/mermaid:Mermaid Live Editor:Performance.st": {
       "h": "6cd49c0652e4",
       "t": "يتعذر الاختبار حاليًا"
+    },
+    "rev:mermaid:compat.table.row[3].c[0]": {
+      "h": "c72ec2682ba5",
+      "t": "لقطة عند وقت المشاركة"
+    },
+    "rev:mermaid:compat.table.row[3].c[1]": {
+      "h": "d68512ff1642",
+      "t": "تقول ملاحظات مشاركة المحرر إن **رابطا يحتفظ بالمخطط كما كان عند مشاركتك له**."
     }
   }
 }

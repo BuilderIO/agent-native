@@ -579,6 +579,30 @@
     "gr:reviews/solidcraft:SolidCraft:Compatibility.st": {
       "h": "6cd49c0652e4",
       "t": "暂时无法测试"
+    },
+    "hl:solidcraft[0].text": {
+      "h": "4afb8e3a20a1",
+      "t": "从大多数 CAD 程序编辑 stl 文件并不容易，但 solidcraft 的转换选项是第一个让这件事变得稍微容易的。"
+    },
+    "hl:solidcraft[0].source": {
+      "h": "82ba6e847eec",
+      "t": "Family Woodworking，2026 年 11 月 29 日"
+    },
+    "hl:solidcraft[1].text": {
+      "h": "1f0fff9737e4",
+      "t": "我给它一张铅笔草图的照片和一段文字；几分钟后我得到一个 3D 模型。"
+    },
+    "hl:solidcraft[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "hl:solidcraft[2].text": {
+      "h": "65f706c1050f",
+      "t": "我最近也试用过 Solidcraft，它令人印象深刻，软件很强但非常慢，我不断遇到 bug，所以目前 FreeCAD 仍然胜出。"
+    },
+    "hl:solidcraft[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
     }
   }
 }

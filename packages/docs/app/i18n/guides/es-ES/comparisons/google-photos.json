@@ -717,18 +717,10 @@
       "t": "Sin registro público"
     },
     "gr:alternatives/google-photos:Google Photos:Performance.s": {
-      "h": "0ebb75d23793",
-      "t": "No hemos cronometrado a estas dos porque no tenemos la misma biblioteca de fotos configurada en ambas."
+      "h": "7965026c5cf9",
+      "t": "Google Photos guarda tu biblioteca en los servidores de Google, así que nuestros tiempos medirían en parte esos servidores y tu conexión. Además, no teníamos ninguna biblioteca de fotos equivalente en la app."
     },
     "gr:alternatives/google-photos:Google Photos:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "No probado"
-    },
-    "gr:alternatives/google-photos:Immich:Compatibility.s": {
-      "h": "ceeb718f9fb5",
-      "t": "No pudimos configurar una biblioteca aislada de Immich para la prueba de importación de Google Photos."
-    },
-    "gr:alternatives/google-photos:Immich:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "No probado"
     },
@@ -739,14 +731,6 @@
     "gr:alternatives/google-photos:Immich:Performance.st": {
       "h": "f83d298e6751",
       "t": "Sin calificar"
-    },
-    "gr:alternatives/google-photos:Ente Photos:Compatibility.s": {
-      "h": "0ba97ad02c8c",
-      "t": "Vimos miniaturas en Ente Photos, pero la biblioteca de prueba se eliminó antes de que pudiéramos comprobar cada imagen a tamaño completo."
-    },
-    "gr:alternatives/google-photos:Ente Photos:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "No probado"
     },
     "gr:alternatives/google-photos:Ente Photos:Performance.s": {
       "h": "2e58365efe0c",

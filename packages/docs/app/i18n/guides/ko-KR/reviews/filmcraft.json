@@ -84,17 +84,9 @@
       "h": "5177af3cbfb4",
       "t": "FilmCraft에서 클립의 모션 설정을 열어 둔 모습. 영상과 타임라인 위에 북극 노르웨이 여행 영상이 보입니다."
     },
-    "rev:filmcraft:slides[0].clip.alt": {
-      "h": "07e19a6aa281",
-      "t": "가상의 페리 영상 클립의 색을 보정하는 FilmCraft 색상 조절 도구."
-    },
     "rev:filmcraft:slides[1].alt": {
       "h": "fcaa9982435d",
       "t": "FilmCraft의 Color Grading 작업 공간에서 Dawn.mp4 산악 풍경 클립의 Basic Correction Temperature(-55.2)를 조정하는 모습과 실시간 RGB Parade 스코프."
-    },
-    "rev:filmcraft:slides[1].credit.text": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
     },
     "rev:filmcraft:slides[2].alt": {
       "h": "3e57a138fa6b",
@@ -593,8 +585,8 @@
       "t": "등급 미산정"
     },
     "gr:reviews/filmcraft:Premiere Pro:Development.s": {
-      "h": "0de17dbb2dc9",
-      "t": "Adobe의 공개 개발자 노트에는 새 Premiere 버전이 출시일 없이 나열되어 있어 월별 업데이트 횟수를 셀 수 없습니다."
+      "h": "dc3402f52085",
+      "t": "Premiere Pro 업데이트가 다섯 달 동안 있었다는 것을 확인했습니다. 2026년 1월, 4월, 6월, 9월, 11월입니다. 나머지 일곱 달의 릴리스 날짜는 찾지 못했습니다."
     },
     "gr:reviews/filmcraft:Premiere Pro:Development.st": {
       "h": "5f1009f86533",

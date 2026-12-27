@@ -89,24 +89,12 @@
       "t": "Caixa de entrada do MailCraft com a faixa de opções completa aberta, pastas à esquerda e uma mensagem à direita"
     },
     "rev:mailcraft:slides[0].alt": {
-      "h": "574a3d03d394",
-      "t": "Uma semana de reuniões fictícias no calendário do MailCraft"
+      "h": "fbf4ec8f5918",
+      "t": "Caixa de entrada de demonstração embutida do MailCraft 0.17.1 sendo rolada. A gravação está acelerada e mostra um ponteiro."
     },
     "rev:mailcraft:slides[1].alt": {
-      "h": "fbf4ec8f5918",
-      "t": "A caixa de entrada de demonstração integrada do MailCraft 0.17.1 sendo percorrida. A gravação está acelerada e mostra um cursor."
-    },
-    "rev:mailcraft:slides[1].caption": {
-      "h": "6af48e7875d6",
-      "t": "A caixa de entrada de demonstração integrada, não uma caixa de e-mail real."
-    },
-    "rev:mailcraft:slides[1].clip.alt": {
-      "h": "fbf4ec8f5918",
-      "t": "A caixa de entrada de demonstração integrada do MailCraft 0.17.1 sendo percorrida. A gravação está acelerada e mostra um cursor."
-    },
-    "rev:mailcraft:slides[1].clip.caption": {
-      "h": "6af48e7875d6",
-      "t": "A caixa de entrada de demonstração integrada, não uma caixa de e-mail real."
+      "h": "574a3d03d394",
+      "t": "Uma semana de reuniões inventadas no calendário do MailCraft"
     },
     "rev:mailcraft:perf": {
       "h": "37bb48823a12",
@@ -199,10 +187,6 @@
     "rev:mailcraft:story:meetings.b[1].t[0]": {
       "h": "b91b3d2b786c",
       "t": "O aplicativo pergunta antes de enviar atualizações ou cancelamentos. Não testamos esse recurso, então experimente primeiro com um convite para um colega."
-    },
-    "rev:mailcraft:story:meetings.b[2].t[0]": {
-      "h": "c67a989334b5",
-      "t": "Para uma conta pessoal do Outlook.com, continue usando o Outlook. Convites, respostas e cancelamentos podem não chegar."
     },
     "rev:mailcraft:story:meetings.b[3].t[0]": {
       "h": "2b04bf7c8179",
@@ -463,6 +447,18 @@
     "rev:mailcraft:note:linux": {
       "h": "2d77f7847038",
       "t": "No Linux, use o Outlook no navegador. O app não oficial para Linux é uma versão da web dentro de um aplicativo. O MailCraft tem seu próprio app para Linux."
+    },
+    "rev:mailcraft:slides[0].caption": {
+      "h": "6af48e7875d6",
+      "t": "A caixa de entrada de demonstração embutida, não uma caixa de correio real."
+    },
+    "rev:mailcraft:slides[0].clip.alt": {
+      "h": "fbf4ec8f5918",
+      "t": "Caixa de entrada de demonstração embutida do MailCraft 0.17.1 sendo rolada. A gravação está acelerada e mostra um ponteiro."
+    },
+    "rev:mailcraft:slides[0].clip.caption": {
+      "h": "6af48e7875d6",
+      "t": "A caixa de entrada de demonstração embutida, não uma caixa de correio real."
     }
   }
 }

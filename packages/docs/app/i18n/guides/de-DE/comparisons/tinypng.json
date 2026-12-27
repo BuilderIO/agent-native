@@ -545,8 +545,8 @@
       "t": "Der PNG-Auftrag entscheidet über diese Note. Ohne ihn bekäme Squoosh ein C. Wir haben squoosh.app gemessen, nicht die leicht veränderte Kopie, die Get installiert."
     },
     "cmp:tinypng:trial.gn[MAZANOKE]": {
-      "h": "ce85ea6b5d5f",
-      "t": "Der PNG-Auftrag entscheidet über diese Note. Ohne ihn bekäme MAZANOKE ein A und bei Gesamt ein C statt eines D."
+      "h": "22f0789b797e",
+      "t": "Die PNG-Aufgabe entscheidet diese Note. Ohne sie würde MAZANOKE ein A erhalten."
     },
     "cmp:tinypng:qa[0][0]": {
       "h": "2d2ffcbad42e",
@@ -671,14 +671,6 @@
     "gr:alternatives/tinypng:MAZANOKE:Compatibility.st": {
       "h": "9346653a9693",
       "t": "Nicht zutreffend"
-    },
-    "gr:alternatives/tinypng:MAZANOKE:User feedback.s": {
-      "h": "899123c1e5b4",
-      "t": "Wir haben fünf aktuelle Erfahrungsberichte aus erster Hand gefunden. Das sind zu wenige für eine Note."
-    },
-    "gr:alternatives/tinypng:MAZANOKE:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "Zu wenige Erfahrungsberichte"
     }
   }
 }

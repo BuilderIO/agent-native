@@ -25,8 +25,8 @@
       "t": "¿Qué tal se compara AppFlowy con Notion?"
     },
     "rev:appflowy:body": {
-      "h": "92d073420cd7",
-      "t": "**Un proyecto puede empezar como una página de notas.** Crea una página anidada para cada parte del trabajo y coloca una lista de tareas junto a una imagen, igual que harías en Notion."
+      "h": "d18468b4563c",
+      "t": "**Puedes planificar un proyecto en un calendario en cualquiera de las dos aplicaciones.** Aquí AppFlowy muestra fechas de exposiciones y Notion muestra una campaña de marketing.\n\nPara los detalles, anida una página para cada parte del trabajo y coloca una lista de verificación junto a una imagen, tal como lo harías en Notion."
     },
     "rev:appflowy:result": {
       "h": "2d4e2d150aa4",
@@ -97,20 +97,16 @@
       "t": "AppFlowy con ocho estampas de Hokusai en una tabla y etiquetas de colores para la sala y el estado"
     },
     "rev:appflowy:slides[0].alt": {
-      "h": "7b7a1f54bc94",
-      "t": "AppFlowy con parte de La gran ola de Hokusai, una lista de tareas y una tabla de estampas en una página"
+      "h": "e2e1d26dda4b",
+      "t": "Tareas de exposición por fecha en el calendario de AppFlowy."
     },
     "rev:appflowy:slides[1].alt": {
-      "h": "6b7fd5c528f1",
-      "t": "Ventana de importación de AppFlowy con dos opciones: Text & Markdown y CSV"
+      "h": "7b7a1f54bc94",
+      "t": "AppFlowy con parte de La gran ola de Hokusai, una lista de verificación y una tabla de grabados en una página"
     },
     "rev:appflowy:slides[2].alt": {
-      "h": "6e6ad6bb7bc1",
-      "t": "Lista de tareas ficticia de Harbor Crew en AppFlowy. “Check bikes on MV Alder” aparece marcada y luego desmarcada."
-    },
-    "rev:appflowy:slides[2].clip.alt": {
-      "h": "6e6ad6bb7bc1",
-      "t": "Lista de tareas ficticia de Harbor Crew en AppFlowy. “Check bikes on MV Alder” aparece marcada y luego desmarcada."
+      "h": "6b7fd5c528f1",
+      "t": "La ventana de importación de AppFlowy con dos opciones, Text & Markdown y CSV"
     },
     "rev:appflowy:perf": {
       "h": "51f63282ac1b",
@@ -443,6 +439,30 @@
     "rev:appflowy:note:format-pages": {
       "h": "9972eb490b37",
       "t": "Ambas permiten usar encabezados, listas, casillas de verificación e imágenes. Las páginas de Notion que usamos incluían los cuatro elementos."
+    },
+    "rev:appflowy:slides[3].alt": {
+      "h": "6e6ad6bb7bc1",
+      "t": "Una lista de verificación inventada de Harbor Crew en AppFlowy. \"Check bikes on MV Alder\" está marcada y luego se desmarca."
+    },
+    "rev:appflowy:slides[3].clip.alt": {
+      "h": "6e6ad6bb7bc1",
+      "t": "Una lista de verificación inventada de Harbor Crew en AppFlowy. \"Check bikes on MV Alder\" está marcada y luego se desmarca."
+    },
+    "hl:appflowy[0].text": {
+      "h": "51e35c7e288b",
+      "t": "Bueno para hacer planes, listas de tareas, organizar proyectos y demás."
+    },
+    "hl:appflowy[0].source": {
+      "h": "9ba3cbbb17ad",
+      "t": "Linux app store, 2024"
+    },
+    "hl:appflowy[1].text": {
+      "h": "da065c900e6a",
+      "t": "Solía funcionar bien, pero después de la actualización más reciente se rompió por completo en mi sistema, y purgarlo y reinstalarlo no solucionó el problema."
+    },
+    "hl:appflowy[1].source": {
+      "h": "f8d8d3ab1734",
+      "t": "Linux app store, 2026"
     }
   }
 }

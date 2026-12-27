@@ -492,10 +492,6 @@
       "h": "ca0584aff9a2",
       "t": "Excel 模板：Microsoft"
     },
-    "alt:google-sheets:cred[1].text": {
-      "h": "ca0584aff9a2",
-      "t": "Excel 模板：Microsoft"
-    },
     "orig:google-sheets:plans": {
       "h": "23ff96ea8310",
       "t": "您**在家使用 Google Sheets 无需付费**。"
@@ -541,8 +537,8 @@
       "t": "**个人电子表格可在本地电脑上尝试 GridCraft 或 LibreOffice Calc。****共享链接、权限管理和版本历史记录则建议继续使用 Google Sheets。**\n\n如果共享预算表依赖 IMPORTRANGE 从其他文件更新价格或总计，请继续留在 Sheets 中。"
     },
     "cmp:google-sheets:method": {
-      "h": "cc420a9fc701",
-      "t": "Univer Sheets 图片展示的是我们的测试页面；Apps & Mods 中的版本在外观上略有不同。Google 的发布说明并不总是标明更新何时向所有用户推送，因此我们无法确认 Google Sheets 整整一年的发布日期。\n\n功能信息来自各项目的文档及实际使用体验。我们在 GridCraft 的 Mac 应用中制作了数据透视表，并使用 GridCraft 的命令行工具检查了公式。我们通过浏览器脚本在 Univer Sheets 1.6.3 中检查了公式、排序和筛选功能。2026 年 12 月 24 日，我们在通过 Get 安装的版本中测试了日期、货币、颜色和边框格式化。同一天，我们在 Agent-Native Desktop 0.2.2068 和 Chrome 中尝试了 GridCraft 0.20.0 网页版的打印功能。其余功能信息均来自官方文档。Univer 将 Excel 导入和导出列为付费功能。得分为应用覆盖清单功能的比例，部分支持或通过扩展模块支持计一半分。90 分及以上为 A，75 分及以上为 B，50 分及以上为 C。Univer Sheets 的功能评分从 D 升至 C，因为我们现在为其商业付费版中销售的功能计入半分，而免费版本身并未改变。\n\nGridCraft 于 2026 年 10 月首次发布，其开发活跃度评分涵盖了一个完整月份。\n\n我们用开发商提供的免费组件包组装了 Univer Sheets 1.6.3，并打开了所有菜单。其中没有任何功能可以打开或保存 Excel 文件，包括从 Google Sheets 下载的文件。我们共运行了两轮检查，因为第一轮漏掉了四个小箭头。我们没有测试快捷键、侧边栏或直接将文件拖入表格。通过 Get 安装的版本多出四个免费组件。我们未在该版本中测试 Excel 文件，但检索了开发商为同一版本公开的代码，未发现任何打开或保存 Excel 文件的方式。\n\nLibreOffice Calc 的兼容性和速度评分均来自我们的 Excel 对比测试。脚本在 Calc 中编辑并保存了 20 个公开发布的 Excel 工作簿，其中 7 个在 Calc 和再次用 Excel 打开时均显示正常且保留了我们的编辑。我们在一个包含 120,000 行的工作簿上对比了 Calc、Excel 和 GridCraft 的耗时。我们没有在 Calc 中测试 Google Sheets 的耗时或 Google Sheets 下载文件。\n\nGridCraft 在此处的兼容性评分仅涵盖打开文件。其命令行工具正确打开了 10 个公开发布的 Excel 工作簿中的 8 个，工作表名称和单元格内容均准确无误。我们未测试将副本保存回 Google Sheets。\n\n在公式检查中，我们制作了一个小型工作簿，按照 Google Sheets 导出为 Excel 时的格式存储公式。我们使用 GridCraft 的命令行工具打开该工作簿，修改了一个数字并保存。SUM 和单条件 FILTER 给出了新结果。QUERY 和 ARRAYFORMULA 本应随之变化，却保留了旧结果。在第二个文件中，SPLIT 保留了旧结果，双条件 FILTER 给出了错误的总计，从高到低的 SORT 则显示错误。GridCraft 对冻结的公式和错误的总计未给出任何警告。我们没有测试实时的 IMPORTRANGE。GridCraft 文档指出这类公式会保留其保存时的数值。一条关于缺少警告的反馈已于 2026 年 12 月 17 日（0.20.0 版本发布之后）关闭，因此后续版本可能会给出提示。\n\n我们统计最近 12 个月内包含有日期记录的应用发布的完整月份比例。我们需要完整的记录。不足六个月的应用还需在首次发布后至少有两次间隔两周以上的公开更新。Univer Sheets 通过其所属项目进行统计。图表展示的是代码变更情况，不影响评分。\n\n每款应用的用户反馈来源均随其报告一并列出。评分为正面反馈所占比例，混合评价计一半分。我们不统计 Google Sheets iPhone 和 iPad 应用的评价。人们常在 GitHub 上报告问题，因此那里的内容可能会出现在引用中，但绝不计入评分。\n\n本页面上的用户评价由 Gemini 模型协助分类。其开发商 Google 同时也是 Google Sheets 的开发商。\n\nGoogle Sheets 是 Google LLC 的商标。本指南未获得 Google 的任何认可或关联。"
+      "h": "cc0408a418e1",
+      "t": "Univer Sheets 的图片展示的是我们的测试页面；Apps & Mods 中的版本看起来略有不同。Google 的发布说明并不总是说更新何时送达每个人，所以我们无法确认 Google Sheets 一整年的发布日期。\n\nGoogle Sheets 打印方面，我们阅读了 Google 的帮助和 Spreadsheet Point 2021 年 2 月 27 日的指南。我们于 2026 年 12 月 26 日核对了两个来源。我们在 GridCraft 的 Mac 应用中制作了一个 PivotTable。我们用 GridCraft 的命令行工具检查了公式。我们用浏览器中的脚本检查了 Univer Sheets 1.6.3 中的公式、排序和筛选。2026 年 12 月 24 日，我们在 Get 安装的版本中格式化了日期、货币、颜色和边框。在 Chrome 中，GridCraft 可以打印选区、使用横向方向，并把工作表缩放到一页。在 Agent-Native 中，PDF 在 Preview 中打开，但延伸进空列的文本可能会被截断。其他功能来自文档。Univer 把 Excel 导入和导出列为付费功能。得分是该应用涵盖清单的份额，部分支持，或通过 mod 支持，算一半。A 级是 90 或以上，B 级是 75 或以上，C 级是 50 或以上。因为现在我们对其制作者在付费商用版中销售的功能给半分，Univer Sheets 的功能评级从 D 级升到了 C 级。免费版没有变。\n\nGridCraft 于 2026 年 10 月首次发布。它的 Development 评级涵盖一个完整月份。\n\n我们把 Univer Sheets 1.6.3 从其制作者的免费套件组装起来，并打开了每个菜单。那里没有任何东西打开或保存 Excel 文件，包括从 Google Sheets 下载的一个文件。我们检查了两轮，因为第一轮漏掉了四个小箭头。我们没有试键盘快捷键、侧边面板，或把文件拖到工作表上。你用 Get 安装的版本多了四个免费部件。我们没有在那个版本中试 Excel 文件，但我们检索了其制作者为相同版本发布的代码，没有找到在那里打开或保存 Excel 文件的办法。\n\nLibreOffice Calc 的兼容性与速度评级来自我们的 Excel 比较。一个脚本在 Calc 中编辑并保存了 20 个已发布的 Excel 工作簿。七个在 Calc 中看起来正确，在 Excel 中再次打开时我们的编辑也完好。我们用一个有 120,000 行的工作簿给 Calc 与 Excel 和 GridCraft 计时对比。我们没有给 Google Sheets 计时，也没有测试在 Calc 中下载 Google Sheets 文件。\n\n这里 GridCraft 的兼容性评级只涵盖打开文件。它的命令行工具打开了 10 个已发布的 Excel 工作簿中的 8 个，工作表名称和单元格内容正确。我们没有测试把副本存回 Google Sheets。\n\n公式检查时，我们制作了一个小工作簿，公式按 Google Sheets 在 Excel 下载中存储的方式存储。我们用 GridCraft 的命令行工具打开它，改一个数字并保存。SUM 和带一个条件的 FILTER 给出了新答案。QUERY 和 ARRAYFORMULA 本应也改变，却保留了旧答案。在第二个文件中，SPLIT 保留了旧答案，带两个条件的 FILTER 给出了错误总数，SORT 从高到低显示错误。GridCraft 对冻结的公式或错误总数没有给出任何警告。我们没有测试实时的 IMPORTRANGE。GridCraft 的文档说，此类公式保留其保存的值。一份关于缺少警告的报告在 0.20.0 版本发布后于 2026 年 12 月 17 日关闭，所以较晚的版本可能就会提醒你了。\n\n我们统计有标注日期的应用发布完整月份数的占比，最多统计过去 12 个月。我们需要完整的记录。一款应用如果少于六个完整月份，还需要在第一次发布之后至少间隔两周有两次公开更新。Univer Sheets 是通过它所属的项目来计数的。图表展示的是代码变化，不影响得分。\n\n每个应用的用户反馈来源都随其报告一起列出。评级是正面报告的占比，混合报告算一半。我们不计 Google Sheets iPhone 和 iPad 应用的评论。人们用 GitHub 报告问题，所以他们在那里的说法可以出现在引用中，但永远不计入评级。\n\n一个 Gemini 模型协助整理了本页的用户评论。它的制作者 Google 也制作 Google Sheets。\n\nGoogle Sheets 是 Google LLC 的商标。本指南不以任何方式获得 Google 的背书或与其关联。"
     },
     "cmp:google-sheets:row:cell-formulas.note": {
       "h": "df76749627bd",
@@ -585,8 +581,8 @@
       "t": "Google Sheets 会在人们输入时显示编辑内容。Univer Sheets 只有付费商业版支持此功能。在 Calc 中，多人可以共同编辑共享文件，但更改会在保存时合并。"
     },
     "cmp:google-sheets:row:print-sheet.note": {
-      "h": "c2d6697f2b84",
-      "t": "GridCraft 列出了打印区域、方向和缩放比例。在 Agent-Native Desktop 中，点击打印没有任何反应，不过同一网页版在 Chrome 中可以正常打开打印窗口。Univer Sheets 仅在付费版中提供打印功能。Google 的打印说明涵盖了打印区域和方向，但未说明是否可以通过缩放将工作表调整到一页内。"
+      "h": "10c1f0ec49ae",
+      "t": "在 Google Sheets 中，选择 Current sheet，设置方向，并选择 Scale → Fit to page，即可把整张工作表打印在一页上。GridCraft 列出了打印区域、方向和缩放。GridCraft 可能会截断溢出到空邻列的文字。先加宽包含文本的那一列。在 Agent-Native 中，Print 会打开一个 PDF。从你的 PDF 查看器打印。Univer Sheets 只有付费版才有打印功能。"
     },
     "cmp:google-sheets:row:cell-comments.note": {
       "h": "138fa1b0f77d",
@@ -773,16 +769,16 @@
       "t": "获取 Univer Sheets"
     },
     "cmp:google-sheets:link[0]": {
+      "h": "2994089e97ee",
+      "t": "Google Sheets：打印区域与方向"
+    },
+    "cmp:google-sheets:link[1]": {
       "h": "f50a1f14f39f",
       "t": "Google Sheets：工作表操作"
     },
-    "cmp:google-sheets:link[1]": {
+    "cmp:google-sheets:link[2]": {
       "h": "1425f7cd4ac3",
       "t": "Google Sheets：公式说明"
-    },
-    "cmp:google-sheets:link[2]": {
-      "h": "618c6229acd1",
-      "t": "Univer Sheets：冻结选区命令"
     },
     "gr:alternatives/google-sheets:Google Sheets:Compatibility.s": {
       "h": "a3729e13b5f4",
@@ -815,6 +811,10 @@
     "gr:alternatives/google-sheets:Univer Sheets:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "评价太少"
+    },
+    "cmp:google-sheets:link[3]": {
+      "h": "618c6229acd1",
+      "t": "Univer Sheets：冻结选区命令"
     }
   }
 }

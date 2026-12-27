@@ -425,8 +425,8 @@
       "t": "**Continue com a Amplitude** se gerentes de produto e profissionais de marketing fazem a maior parte das análises, se o plano gratuito atende às suas necessidades ou se sua equipe já confia nos gráficos. Reconquistar essa confiança leva mais tempo do que migrar os dados.\n\n**Escolha o PostHog** se os engenheiros forem cuidar da ferramenta ou se você quiser um rastreador de erros e sinalizadores de recursos junto aos gráficos. Os grupos de usuários e gráficos de retenção são mais flexíveis que os do Umami.\n\n**Escolha o Umami** se quiser uma ferramenta mais simples no seu próprio servidor, com funis, problemas de erro e gravações, sem cobrança por evento. Combine-o com outra ferramenta se precisar de sinalizadores de recursos ou retenção semanal.\n\n**Se você está saindo só por causa do preço**, primeiro estime os custos da Amplitude e do PostHog usando a contagem de eventos do mês passado. O resultado pode surpreender você."
     },
     "cmp:amplitude:method": {
-      "h": "8deec5ccf56a",
-      "t": "Os recursos, limites e preços vêm da documentação e da página de preços de cada empresa. Para testar a importação do histórico, criamos 10 eventos no formato da Export API do Amplitude e os testamos no Linux em 26 de dezembro de 2026. O parser do PostHog converteu os 10 eventos e manteve seus horários e propriedades. A nota separada considera apenas essa conversão e não afeta a classificação. Não iniciamos um servidor do PostHog para verificar o armazenamento. O Umami não tem como importar eventos do Amplitude.\n\nMedimos os tempos do PostHog auto-hospedado (build 91bf421c) e do Umami 3.5.1 com 78,750 visualizações de página fictícias. Os dois rodaram localmente com Chromium 156 em uma máquina Linux com 16 núcleos virtuais de CPU e 61 GiB de memória. Calculamos a mediana de três rodadas para cada tarefa. Esses tempos não medem os serviços na nuvem.\n\nPara abrir um relatório novamente, uma tabela de visualizações de página de 90 dias levou 1.0 s no PostHog e 0.6 s no Umami. Para um funil de cadastro em três etapas, levou 1.1 s no PostHog e 89.7 s no Umami. O PostHog mostrou resultados que havia salvado alguns minutos antes, enquanto o Umami calculou cada relatório novamente.\n\nO cálculo do zero levou 205 ms no PostHog e 624 ms no Umami para a tabela, e 278 ms no PostHog e 89.8 s no Umami para o funil. A contagem do tempo começou quando clicamos em Refresh em um relatório aberto no PostHog ou abrimos o relatório no Umami. Por isso, os tempos do Umami incluem o carregamento da página. O Umami arredonda as contagens do funil na tela. Conferimos as contagens exatas na resposta do relatório. Com 315,000 visualizações de página, o funil do Umami ainda estava em execução depois de cinco minutos.\n\nFiltrar a tabela para 30 dias levou 0.45 s no PostHog e 0.21 s no Umami. Os dois tempos ficaram abaixo de um segundo, então só duas das três tarefas necessárias para uma nota de velocidade foram concluídas.\n\nA maior parte do feedback dos usuários sobre o PostHog vem do Hacker News. Publicações sobre suporte e relatórios de bugs não contam para a nota. O custo para 5 milhões de eventos usa as tarifas publicadas pelo Amplitude e pelo PostHog. Os dados do Umami vêm da documentação, da página de preços e do código na versão 3.5.1. Para as imagens do Umami, executamos a versão 3.5.1 e a preenchemos com visitas fictícias. Não testamos a coleta de erros nem as gravações. As imagens do PostHog mostram uma build de dezembro de 2026, executada em nosso próprio servidor em 23 de dezembro de 2026, com os dados de demonstração incluídos. O guia descreve o PostHog Cloud, ao qual a versão da nossa Store se conecta."
+      "h": "3375f006aeec",
+      "t": "Recursos, limites e preços vêm da documentação e da página de preços de cada empresa. Para trazer o histórico, fizemos 10 eventos no formato Export API do Amplitude e os testamos no Linux em 26 de dezembro de 2026. O parser do PostHog converteu todos os 10 e manteve seus tempos e propriedades. Sua nota separada cobre apenas essa conversão e não afeta os rankings. Não verificamos se o PostHog armazenou esses eventos importados. O Umami não tem jeito de importar eventos do Amplitude.\n\nA maior parte do feedback dos usuários do PostHog vem do Hacker News. Posts de suporte e relatórios de bug não contam para uma nota. A conta com 5 milhões de eventos usa as taxas publicadas do Amplitude e do PostHog. As linhas do Umami vêm da sua própria documentação, página de preços e código na versão 3.5.1. Para as imagens do Umami, executamos a versão 3.5.1 nós mesmos e a preenchemos com visitas inventadas. Não testamos sua coleta de erros nem gravações. As imagens do PostHog mostram uma build de dezembro de 2026 que executamos no nosso próprio servidor em 23 de dezembro de 2026, com os dados de demonstração que a acompanham. O guia descreve o PostHog Cloud, ao qual a versão da nossa Store conecta."
     },
     "cmp:amplitude:row:event-charts.note": {
       "h": "d3b2f7f74974",
@@ -636,14 +636,6 @@
       "h": "a1854e1350e4",
       "t": "Relatos insuficientes"
     },
-    "gr:alternatives/amplitude:PostHog:Performance.s": {
-      "h": "4378f62292c3",
-      "t": "Medimos o PostHog e o Umami no Linux. Apenas duas tarefas demoraram o suficiente para contar. Precisamos de três para dar uma nota de velocidade."
-    },
-    "gr:alternatives/amplitude:PostHog:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "Sem nota"
-    },
     "gr:alternatives/amplitude:Umami:Compatibility.s": {
       "h": "88915e9462cc",
       "t": "Não testamos quão bem eventos passados, gráficos e configurações se movem entre estas ferramentas."
@@ -651,14 +643,6 @@
     "gr:alternatives/amplitude:Umami:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "Não testado"
-    },
-    "gr:alternatives/amplitude:Umami:Performance.s": {
-      "h": "4378f62292c3",
-      "t": "Medimos o PostHog e o Umami no Linux. Apenas duas tarefas demoraram o suficiente para contar. Precisamos de três para dar uma nota de velocidade."
-    },
-    "gr:alternatives/amplitude:Umami:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "Sem nota"
     },
     "gr:alternatives/amplitude:Umami:User feedback.s": {
       "h": "956fa1a94073",
@@ -671,6 +655,42 @@
     "alt:amplitude:cred[1].text": {
       "h": "049375c0aee4",
       "t": "Imagens do Umami: dados de exemplo de uma loja de móveis fictícia."
+    },
+    "orig:amplitude:perf.summary": {
+      "h": "df4adbd0eccf",
+      "t": "**O Umami mostrou as contagens de páginas mais cedo, mas esperamos cerca de 91 segundos pelo seu funil de cadastro.** O PostHog reabriu o mesmo funil em 1.2 segundos. Isso importa se você verifica regularmente onde as pessoas saem durante o cadastro.\n\nO PostHog reutilizou um resultado salvo. O Umami calculou o funil de novo. Cronometramos versões auto-hospedadas com 78,750 visualizações de página inventadas. Não conseguimos cronometrar o Amplitude porque não tínhamos acesso a uma conta."
+    },
+    "orig:amplitude:perf.scope": {
+      "h": "13fb39e56416",
+      "t": "Espera mediana em três rodadas · 26 de dezembro de 2026"
+    },
+    "orig:amplitude:perf.method": {
+      "h": "554c803572fc",
+      "t": "Executamos a build 91bf421c do PostHog e a versão 3.5.1 do Umami em um servidor Linux offline com 16 núcleos de CPU virtual e 61 GiB de memória. Usamos o Chromium 156 sem janela visível. Esses resultados não medem os serviços na nuvem.\n\nAbrimos uma tabela de visualizações de página em 90 dias, mudamos a data inicial oito vezes e abrimos um funil de cadastro em três etapas. O Umami foi mais rápido para a tabela e para as oito mudanças. Somamos as oito esperas, deixando de fora o tempo gasto escolhendo datas. O Umami arredondou suas contagens do funil na tela. Verificamos os totais exatos na resposta do relatório.\n\nNo primeiro teste, uma mudança de data levou menos de um segundo nos dois apps. Isso deixou apenas duas tarefas que contaram. Escolhemos oito mudanças para o segundo teste e cronometramos as três tarefas de novo. Um revisor de IA que não podia ver os tempos percebeu que nosso cronômetro estava esperando um ícone de download depois que a tabela do Umami estava pronta. Verificamos cada gravação de novo e paramos no relatório concluído.\n\nTambém medimos três cálculos novos para cada relatório. O PostHog levou 218 ms para a tabela, 2.31 segundos para os oito intervalos e 296 ms para o funil. O Umami levou 426 ms, 2.76 segundos e 90.56 segundos. Clicamos em Atualizar em um relatório aberto do PostHog e abrimos uma nova página no Umami, então apenas os tempos do Umami incluem carregar a página. Essas verificações separadas não contam para as notas."
+    },
+    "orig:amplitude:perf.limits": {
+      "h": "9ea3338ecaf7",
+      "t": "Cronometramos versões auto-hospedadas do PostHog e do Umami no Linux. A Store conecta ao PostHog Cloud. Não tínhamos uma conta do Amplitude para testar."
+    },
+    "orig:amplitude:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "Como cronometramos, e cada execução"
+    },
+    "cmp:amplitude:trial.scope": {
+      "h": "13fb39e56416",
+      "t": "Espera mediana em três rodadas · 26 de dezembro de 2026"
+    },
+    "cmp:amplitude:trial.summary": {
+      "h": "df4adbd0eccf",
+      "t": "**O Umami mostrou as contagens de páginas mais cedo, mas esperamos cerca de 91 segundos pelo seu funil de cadastro.** O PostHog reabriu o mesmo funil em 1.2 segundos. Isso importa se você verifica regularmente onde as pessoas saem durante o cadastro.\n\nO PostHog reutilizou um resultado salvo. O Umami calculou o funil de novo. Cronometramos versões auto-hospedadas com 78,750 visualizações de página inventadas. Não conseguimos cronometrar o Amplitude porque não tínhamos acesso a uma conta."
+    },
+    "cmp:amplitude:trial.method": {
+      "h": "554c803572fc",
+      "t": "Executamos a build 91bf421c do PostHog e a versão 3.5.1 do Umami em um servidor Linux offline com 16 núcleos de CPU virtual e 61 GiB de memória. Usamos o Chromium 156 sem janela visível. Esses resultados não medem os serviços na nuvem.\n\nAbrimos uma tabela de visualizações de página em 90 dias, mudamos a data inicial oito vezes e abrimos um funil de cadastro em três etapas. O Umami foi mais rápido para a tabela e para as oito mudanças. Somamos as oito esperas, deixando de fora o tempo gasto escolhendo datas. O Umami arredondou suas contagens do funil na tela. Verificamos os totais exatos na resposta do relatório.\n\nNo primeiro teste, uma mudança de data levou menos de um segundo nos dois apps. Isso deixou apenas duas tarefas que contaram. Escolhemos oito mudanças para o segundo teste e cronometramos as três tarefas de novo. Um revisor de IA que não podia ver os tempos percebeu que nosso cronômetro estava esperando um ícone de download depois que a tabela do Umami estava pronta. Verificamos cada gravação de novo e paramos no relatório concluído.\n\nTambém medimos três cálculos novos para cada relatório. O PostHog levou 218 ms para a tabela, 2.31 segundos para os oito intervalos e 296 ms para o funil. O Umami levou 426 ms, 2.76 segundos e 90.56 segundos. Clicamos em Atualizar em um relatório aberto do PostHog e abrimos uma nova página no Umami, então apenas os tempos do Umami incluem carregar a página. Essas verificações separadas não contam para as notas."
+    },
+    "cmp:amplitude:trial.gn[PostHog]": {
+      "h": "ddd5eb50fc5a",
+      "t": "Cronometramos o PostHog auto-hospedado. A Store conecta ao PostHog Cloud."
     }
   }
 }

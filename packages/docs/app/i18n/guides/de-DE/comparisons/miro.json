@@ -173,8 +173,8 @@
       "t": "**Speichern Sie eine Datei für jedes Board.** Kostenloses Excalidraw behält eine Zeichnung im Browser, und das Löschen seiner Daten kann sie auslöschen. Excalidraw führt Online-Ordner unter Plus auf."
     },
     "alt:miro:app:excalidraw.rev.bad[2]": {
-      "h": "abc72bf47e67",
-      "t": "**Mit dem Paste table-Mod können Sie Tabellenzellen aus einer Tabellenkalkulation in eine bearbeitbare Tabelle in Agent-Native umwandeln.** Excalidraw führt Tabellen weiterhin auf seiner Roadmap. Ohne den Mod benötigen Sie also einen anderen Ort, um Zuständige und Fristen festzuhalten."
+      "h": "312da7966dae",
+      "t": "**Bearbeitbare Tabellen brauchen einen Mod.** Verwenden Sie in Agent-Native die Funktion „Tabelle einfügen“, um Eigentümer und Fristen aus einer Tabelle zu übernehmen. Excalidraw führt eingebaute Tabellen auf seiner Roadmap."
     },
     "alt:miro:app:excalidraw.rev.q[0].text": {
       "h": "f9f1c28a823a",
@@ -361,36 +361,36 @@
       "t": "Excalidraws Pläne für Migrationswerkzeuge"
     },
     "alt:miro:compat.table.takeaway": {
-      "h": "e48288c3baa0",
-      "t": "Behalten Sie das Original in Miro, solange irgendetwas noch verschoben werden muss; planen Sie, das Live-Board neu aufzubauen."
+      "h": "5c1f59f0a80a",
+      "t": "Behalten Sie das Original in Miro, solange Ihr Team es noch bearbeitet. Keine der Alternativen führt einen Weg auf, ein ganzes Miro-Board zu importieren."
     },
     "alt:miro:compat.table.caption": {
-      "h": "952bad1e0ae2",
-      "t": "Nur das Öffnen: Wir haben veröffentlichte .mmd-Flussdiagramme in beiden Apps getestet, also das Format, das Miro für Mermaid-Diagramme exportiert. Wir haben keine Boards direkt aus Miro exportiert und den Rückweg nicht geprüft. Für allgemeine Miro-Boards gibt es weiterhin kein Übertragungstool."
+      "h": "e180eaf4bf65",
+      "t": "Beide Noten decken das Öffnen derselben 10 veröffentlichten Flussdiagramme im .mmd-Format ab, das Miro für Mermaid-Diagramme exportiert. Wir haben sie nicht aus Miro exportiert oder die Rückreise getestet."
     },
     "alt:miro:compat.table.col[0]": {
-      "h": "edbcf263ca62",
-      "t": "Miro-Board"
+      "h": "f1a1dbe53946",
+      "t": "Mermaid-Flussdiagramme"
     },
     "alt:miro:compat.table.col[1]": {
       "h": "7ef84dcd839c",
       "t": "Was Sie erwartet"
     },
     "alt:miro:compat.table.row[0].c[0]": {
-      "h": "421cf21e99da",
-      "t": "Öffnet Miro-.mmd-Flussdiagramme"
+      "h": "a9608e1a7e4c",
+      "t": "10 von 10 bearbeitbar"
     },
     "alt:miro:compat.table.row[0].c[1]": {
-      "h": "b1ab20914682",
-      "t": "Miro exportiert ein Mermaid-Diagramm als .mmd-Datei. Fügen Sie den Text in das Mermaid-Tool von Excalidraw ein und wählen Sie Insert. So erhalten Sie bearbeitbare Kästen und Pfeile. Alle 10 veröffentlichten .mmd-Flussdiagramme, die wir ausprobiert haben, ließen sich so öffnen."
+      "h": "57dcaa19628a",
+      "t": "Fügen Sie den Text aus der .mmd-Datei in Excalidraws Mermaid-Tool ein, um bearbeitbare Kästen und Pfeile zu erhalten."
     },
     "alt:miro:compat.table.row[1].c[0]": {
-      "h": "9ba6793284e7",
-      "t": "Öffnet .mmd-Dateien"
+      "h": "55c3b16c903d",
+      "t": "10 von 10 angezeigt"
     },
     "alt:miro:compat.table.row[1].c[1]": {
-      "h": "32691f8566e4",
-      "t": "Öffnen Sie einen Miro-Export im Format .mmd mit „Open MMD file“. Das Diagramm wird zur Bearbeitung als Text dargestellt. Alle 10 veröffentlichten .mmd-Flussdiagramme, die wir ausprobiert haben, ließen sich so öffnen. Über einen Link erhält weiterhin jede Person **eine eigene Kopie, die sie allein bearbeiten kann**."
+      "h": "ff18ed59c883",
+      "t": "Öffnen Sie die .mmd-Datei und bearbeiten Sie den Text, um das Diagramm zu ändern. Ein geteilter Link gibt jeder Person **eine separate Kopie**."
     },
     "orig:miro:plans": {
       "h": "c16180f45e9a",
@@ -417,8 +417,8 @@
       "t": "**Miro bietet die größte Auswahl an Workshop-Tools.** Excalidraw eignet sich zum gemeinsamen Skizzieren, während Mermaid Diagramme als Text bearbeitbar hält."
     },
     "cmp:miro:takeaway": {
-      "h": "71494d9b8f5b",
-      "t": "Wechseln Sie zu Excalidraw, wenn Sie hauptsächlich in kleinen Gruppen skizzieren, erklären und Ideen sammeln. Gäste können kostenlos gemeinsam skizzieren.\n\nWechseln Sie zum Mermaid Live Editor, wenn Ihre Diagramme zu Code oder Dokumenten gehören und sich häufig ändern.\n\nVerwenden Sie beide, wenn Sie erst laut denken und es später aufschreiben. Excalidraw kann den Text von Mermaid öffnen.\n\n**Bleiben Sie bei Miro, wenn Sie Workshops veranstalten**, viele Gäste einladen oder langfristige Boards führen, auf die sich ein ganzes Team verlässt. Die Starter- und höheren Tarife bieten einen Timer und Abstimmungen.\n\nDie kostenlosen Alternativen hier bieten nicht die Kombination aus Workshop-Tools, Vorlagen und Verbindungen zu anderen Apps, die Miro bietet."
+      "h": "914570298978",
+      "t": "Wechseln Sie zu Excalidraw, wenn Sie meist in kleinen Gruppen skizzieren, erklären und brainstormen. Gäste können kostenlos gemeinsam skizzieren.\n\nWechseln Sie zu Mermaid Live Editor, wenn Ihre Diagramme neben Code oder Dokumenten stehen und sich oft ändern.\n\nWenn Sie bereits ein Mermaid-Flussdiagramm haben, fügen Sie seinen Text in Excalidraw ein, damit die Gruppe die Kästen gemeinsam neu anordnen kann. Behalten Sie den ursprünglichen Text, weil Änderungen an der Zeichnung ihn nicht aktualisieren.\n\n**Bleiben Sie bei Miro, wenn Sie Workshops durchführen**, viele Gäste einladen oder langlebige Boards pflegen, auf die ein ganzes Team angewiesen ist. Starter- und höhere Pläne enthalten einen Timer und Abstimmungen.\n\nDie kostenlosen Alternativen hier kommen an Miros Kombination aus Workshop-Tools, Vorlagen und Verbindungen zu anderen Apps nicht heran."
     },
     "cmp:miro:method": {
       "h": "4b9827e0baf2",
@@ -664,21 +664,13 @@
       "h": "6731602c2a75",
       "t": "Alles in Miros Tarifen"
     },
-    "gr:alternatives/miro:Excalidraw:Development.s": {
-      "h": "f82d7b4ce3c8",
-      "t": "Die gefundenen datierten Veröffentlichungen decken Excalidraws Zeichenbibliothek und kostenpflichtigen Dienst ab und lassen keine datierte Aufzeichnung für die kostenlose Web-App."
-    },
-    "gr:alternatives/miro:Excalidraw:Development.st": {
-      "h": "987258b91c64",
-      "t": "Keine datierten Veröffentlichungen"
-    },
     "gr:alternatives/miro:Mermaid Live Editor:Development.s": {
-      "h": "7d8d5f6f4b7c",
-      "t": "Wir konnten keine datierten Veröffentlichungen für Mermaid Live Editor selbst finden, getrennt von der Diagrammsprache, die es nutzt."
+      "h": "4fd1573def43",
+      "t": "Wir haben Änderungen an Mermaid Live Editor in sieben Monaten bestätigt. Aktualisierungen des Editors selbst konnten wir in den anderen fünf nicht verifizieren."
     },
     "gr:alternatives/miro:Mermaid Live Editor:Development.st": {
-      "h": "987258b91c64",
-      "t": "Keine datierten Veröffentlichungen"
+      "h": "5f1009f86533",
+      "t": "Kein öffentlicher Eintrag"
     },
     "gr:alternatives/miro:Mermaid Live Editor:Performance.s": {
       "h": "d40c2b15478e",

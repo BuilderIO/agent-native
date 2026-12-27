@@ -1439,13 +1439,6 @@ export const gradeReasons: Partial<
         status: "No public record",
       },
     },
-    AFFiNE: {
-      Performance: {
-        sentence:
-          "We tested two drawing editors inside our own web pages. We didn’t run AFFiNE’s workspace in those pages.",
-        status: "Not tested",
-      },
-    },
   },
   "alternatives/todoist": {
     Todoist: {

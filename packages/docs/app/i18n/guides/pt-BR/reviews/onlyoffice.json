@@ -85,28 +85,16 @@
       "t": "Um relatório sobre Yosemite no ONLYOFFICE, com abas curtas e amostras grandes de estilos acima da página."
     },
     "rev:onlyoffice:slides[0].alt": {
-      "h": "230e5c0c14df",
-      "t": "Documento do ONLYOFFICE com o painel de conteúdo aberto em um horário fictício de balsa."
-    },
-    "rev:onlyoffice:slides[0].clip.alt": {
-      "h": "230e5c0c14df",
-      "t": "Documento do ONLYOFFICE com o painel de conteúdo aberto em um horário fictício de balsa."
+      "h": "9298dd1a8460",
+      "t": "Comentários de dois revisores à esquerda de um contrato de fotografia no ONLYOFFICE."
     },
     "rev:onlyoffice:slides[1].alt": {
-      "h": "dde878268b88",
-      "t": "Um boletim informativo com uma foto ampla de uma nebulosa no ONLYOFFICE."
-    },
-    "rev:onlyoffice:slides[1].credit.text": {
-      "h": "dc1b0c4ed9c6",
-      "t": "NASA, ESA, CSA e STScI"
+      "h": "230e5c0c14df",
+      "t": "Documento do ONLYOFFICE com seu painel de conteúdo aberto em um horário de balsa inventado."
     },
     "rev:onlyoffice:slides[2].alt": {
-      "h": "732869b4b85c",
-      "t": "Um horário fictício de balsa no editor de planilhas do ONLYOFFICE. Ao mudar de 6 para 10 o número de bicicletas restantes, o total passa de 23 para 27; depois, desfazer restaura os dois valores."
-    },
-    "rev:onlyoffice:slides[2].clip.alt": {
-      "h": "732869b4b85c",
-      "t": "Um horário fictício de balsa no editor de planilhas do ONLYOFFICE. Ao mudar de 6 para 10 o número de bicicletas restantes, o total passa de 23 para 27; depois, desfazer restaura os dois valores."
+      "h": "dde878268b88",
+      "t": "Um boletim informativo com uma foto panorâmica de nebulosa no ONLYOFFICE."
     },
     "rev:onlyoffice:perf": {
       "h": "bdb5695d0c5e",
@@ -141,8 +129,8 @@
       "t": "O Homebrew lista uma nova versão do Word para Mac em cada um dos 12 meses que verificamos."
     },
     "rev:onlyoffice:method[7][0]": {
-      "h": "5b4e6fd5b1e5",
-      "t": "Testamos o Word 16.118 em 23 de dezembro de 2026 para verificar citações, o painel de escrita com IA, colunas de texto e a função de localizar e substituir. Em 24 de dezembro, procuramos a opção de páginas nas janelas de impressão do Word, ONLYOFFICE 10.0.0 e GenOffice Docs 0.15.259, sem imprimir. No mesmo dia, tentamos imprimir pela edição web do WordCraft 0.21.0 no Agent-Native Desktop 0.2.2068 e no Chrome. Não conseguimos confirmar se o Word funciona no Linux. Isso conta como zero, e qualquer uma das respostas mantém a mesma nota em Recursos."
+      "h": "910ce01d0df0",
+      "t": "Testamos o Word 16.118 nós mesmos em 23 de dezembro de 2026 para citações, seu painel de escrita com IA, colunas de texto e localizar e substituir. Em 24 de dezembro, procuramos a escolha de páginas nas janelas de impressão do Word, do ONLYOFFICE 10.0.0 e do GenOffice Docs 0.15.259, sem imprimir. No Chrome, o WordCraft imprimiu as páginas 2 e 3 em um PDF. Uma build assinada do Agent-Native abriu o PDF do WordCraft no Preview, mas não verificamos a impressão de páginas selecionadas a partir daí. O Word para desktop não tem versão para Linux da Microsoft, então Runs on Linux conta como zero para o Word e deixa sua letra em Features inalterada."
     },
     "rev:onlyoffice:compat.heading": {
       "h": "c6fc9a768e38",
@@ -477,8 +465,8 @@
       "t": "O Word tem um comando integrado para traduzir documentos. O plugin gratuito do ONLYOFFICE traduz o texto selecionado. A ajuda do serviço diz que ele também pode traduzir um documento inteiro depois que você conecta uma IA."
     },
     "rev:onlyoffice:note:runs-on-linux": {
-      "h": "42829164375b",
-      "t": "O ONLYOFFICE oferece um aplicativo para desktop Linux."
+      "h": "668deb19cea5",
+      "t": "O ONLYOFFICE oferece um app para desktop no Linux. O Word para desktop roda apenas no Windows e no Mac, e não há versão para Linux da Microsoft. O Word na web é uma edição separada."
     },
     "rev:onlyoffice:note:live-coauthoring": {
       "h": "d4df2aaca663",
@@ -687,6 +675,22 @@
     "orig:word:st:wordcraft-pictures-and-tables.credit[5]": {
       "h": "cdb4ee2aea69",
       "t": "."
+    },
+    "rev:onlyoffice:slides[1].clip.alt": {
+      "h": "230e5c0c14df",
+      "t": "Documento do ONLYOFFICE com seu painel de conteúdo aberto em um horário de balsa inventado."
+    },
+    "rev:onlyoffice:slides[2].credit.text": {
+      "h": "dc1b0c4ed9c6",
+      "t": "NASA, ESA, CSA e STScI"
+    },
+    "rev:onlyoffice:slides[3].alt": {
+      "h": "732869b4b85c",
+      "t": "Um horário de balsa inventado no editor de planilhas do ONLYOFFICE. Mudar as bicicletas restantes de 6 para 10 atualiza o total de 23 para 27, depois desfazer restaura os dois valores."
+    },
+    "rev:onlyoffice:slides[3].clip.alt": {
+      "h": "732869b4b85c",
+      "t": "Um horário de balsa inventado no editor de planilhas do ONLYOFFICE. Mudar as bicicletas restantes de 6 para 10 atualiza o total de 23 para 27, depois desfazer restaura os dois valores."
     }
   }
 }

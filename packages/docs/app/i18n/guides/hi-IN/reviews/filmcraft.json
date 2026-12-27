@@ -84,17 +84,9 @@
       "h": "5177af3cbfb4",
       "t": "FilmCraft में क्लिप की मोशन सेटिंग्स, Arctic Norway यात्रा फ़िल्म के साथ, उसके फ़ुटेज और टाइमलाइन के ऊपर दिख रही हैं"
     },
-    "rev:filmcraft:slides[0].clip.alt": {
-      "h": "07e19a6aa281",
-      "t": "FilmCraft के रंग नियंत्रण, एक काल्पनिक फ़ेरी क्लिप की ग्रेडिंग करते हुए।"
-    },
     "rev:filmcraft:slides[1].alt": {
       "h": "fcaa9982435d",
       "t": "FilmCraft के Color Grading वर्कस्पेस में Dawn.mp4 के पहाड़ी लैंडस्केप क्लिप पर Basic Correction Temperature (-55.2) बदला जा रहा है। साथ में लाइव RGB Parade स्कोप दिख रहे हैं।"
-    },
-    "rev:filmcraft:slides[1].credit.text": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
     },
     "rev:filmcraft:slides[2].alt": {
       "h": "3e57a138fa6b",
@@ -593,8 +585,8 @@
       "t": "ग्रेड नहीं दिया गया"
     },
     "gr:reviews/filmcraft:Premiere Pro:Development.s": {
-      "h": "0de17dbb2dc9",
-      "t": "Adobe के सार्वजनिक डेवलपर नोट्स में Premiere के नए वर्शन दिए गए हैं, लेकिन रिलीज़ की तारीखें नहीं हैं। इसलिए हम इसके मासिक अपडेट नहीं गिन सकते।"
+      "h": "dc3402f52085",
+      "t": "हमने पाँच महीनों में Premiere Pro अपडेट की पुष्टि की: जनवरी, अप्रैल, जून, सितंबर और नवंबर 2026। हम अन्य सात की रिलीज़ तिथियाँ नहीं खोज सके।"
     },
     "gr:reviews/filmcraft:Premiere Pro:Development.st": {
       "h": "5f1009f86533",

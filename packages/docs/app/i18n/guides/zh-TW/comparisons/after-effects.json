@@ -569,28 +569,12 @@
       "t": "Adobe 的檔案收集指南"
     },
     "gr:alternatives/after-effects:Adobe After Effects:Development.s": {
-      "h": "6fd4aec0e81c",
-      "t": "Adobe 公開的功能清單列出 After Effects 在 2026 年 1 月、4 月、6 月和 9 月的更新，但該清單最後於 9 月修改，因此我們無法計入全年更新。"
+      "h": "18116431e81a",
+      "t": "我們在五個月中確認了 After Effects 的更新：2026 年 1 月、4 月、6 月、9 月和 11 月。其他七個月的發行日期我們找不到。"
     },
     "gr:alternatives/after-effects:Adobe After Effects:Development.st": {
       "h": "5f1009f86533",
       "t": "沒有公開紀錄"
-    },
-    "gr:alternatives/after-effects:Adobe After Effects:Performance.s": {
-      "h": "2653c63cc1bc",
-      "t": "在我們檢查的全部八個影格中，After Effects 和 EffectCraft 繪製 69 層測試專案的結果都相同。我們還沒完成速度測試，因此尚未評定速度。"
-    },
-    "gr:alternatives/after-effects:Adobe After Effects:Performance.st": {
-      "h": "18e7c18acb71",
-      "t": "未比較"
-    },
-    "gr:alternatives/after-effects:EffectCraft:Performance.s": {
-      "h": "2653c63cc1bc",
-      "t": "在我們檢查的全部八個影格中，After Effects 和 EffectCraft 繪製 69 層測試專案的結果都相同。我們還沒完成速度測試，因此尚未評定速度。"
-    },
-    "gr:alternatives/after-effects:EffectCraft:Performance.st": {
-      "h": "18e7c18acb71",
-      "t": "未比較"
     },
     "gr:alternatives/after-effects:HyperFrames:Compatibility.s": {
       "h": "812d8622d20c",
@@ -623,6 +607,50 @@
     "cmp:after-effects:fb[1].q[1].source": {
       "h": "153caa894202",
       "t": "Hashnode，2026"
+    },
+    "orig:after-effects:perf.summary": {
+      "h": "14f9768ed222",
+      "t": "**在 EffectCraft 中渲染時，請預期要等很久。** 12 秒的 1080p 視訊它花了大約 91 秒，After Effects 花了不到九秒。\n\n預覽比較接近。準備 300 幀供流暢播放花了大約 13 秒，而 After Effects 花了九秒，以全解析度顯示八幀花了大約三秒，而它花了一秒。\n\n我們在 Chrome 中以 EffectCraft 網頁版搭配一個由移動矩形組成的專案計時，所以含視訊、文字或特效的專案表現可能不同。"
+    },
+    "orig:after-effects:perf.scope": {
+      "h": "b8e3637e53ec",
+      "t": "有一個 69 圖層專案的三項工作中間時間，每項各三輪 · 2026 年 12 月 26 日"
+    },
+    "orig:after-effects:perf.method": {
+      "h": "423edd949c0d",
+      "t": "2026 年 12 月 26 日，我們在同一台配備 M4 晶片、16 GB 記憶體和 macOS 26.6.2 的 Mac 上，在 Chrome 159.0.8154.113 中計時 Adobe After Effects 27.0.1 和 EffectCraft 網頁版 0.26.0。每個應用程式跑了三輪，中間時間算數。兩個都開啟同一個專案：五個合成中的 69 個圖層，含 2,400 個會移動、淡化和彼此混合的矩形，解析度 1,920 乘 1,080 像素，每秒 25 幀。第一項工作從開啟 Cache Frames When Idle 到預覽列停止變化，準備全部 300 幀供流暢播放。第二項顯示八幀全解析度，並加總八次等待。第三項從點選 Render 到視訊檔案完整，以 ProRes 422 HQ 渲染 12 秒的 1080p 視訊。兩個應用程式在填滿預覽之前都會等，After Effects 等 2 秒（它接受的最低值），EffectCraft 等 1 秒，那些等待算在第一項工作的時間裡。每個應用程式每項工作有 0.1 秒不用扣分，八幀給 0.8 秒，而且一項工作只有在至少一個應用程式需要一秒以上時才算數。"
+    },
+    "orig:after-effects:perf.limits": {
+      "h": "cedf5499f30a",
+      "t": "我們測試了一個由矩形組成的專案。它沒有模糊、文字、影片片段、圖片、遮罩、3D 或特效，所以結果對那些什麼都沒說。我們在 Chrome 中計時 EffectCraft 的網頁版，不是 Mac 上的應用程式。我們沒有比較畫面品質。After Effects 不會顯示它如何編碼視訊，所以我們說不出渲染為何花更久。"
+    },
+    "orig:after-effects:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "我們如何計時，以及每一次執行"
+    },
+    "cmp:after-effects:fb[2].miss": {
+      "h": "7102132bf46e",
+      "t": "**時間軸編輯更快。** Linux 上有一人發現它痛得要命地慢，不過對小編輯還是很有用。"
+    },
+    "cmp:after-effects:trial.metric": {
+      "h": "e624ef9f0d57",
+      "t": "Mac 上的 After Effects 和 EffectCraft"
+    },
+    "cmp:after-effects:trial.summary": {
+      "h": "14f9768ed222",
+      "t": "**在 EffectCraft 中渲染時，請預期要等很久。** 12 秒的 1080p 視訊它花了大約 91 秒，After Effects 花了不到九秒。\n\n預覽比較接近。準備 300 幀供流暢播放花了大約 13 秒，而 After Effects 花了九秒，以全解析度顯示八幀花了大約三秒，而它花了一秒。\n\n我們在 Chrome 中以 EffectCraft 網頁版搭配一個由移動矩形組成的專案計時，所以含視訊、文字或特效的專案表現可能不同。"
+    },
+    "cmp:after-effects:trial.method": {
+      "h": "f88456ae385d",
+      "t": "2026 年 12 月 26 日，我們在同一台配備 M4 晶片、16 GB 記憶體和 macOS 26.6.2 的 Mac 上，在 Chrome 159.0.8154.113 中計時 Adobe After Effects 27.0.1 和 EffectCraft 網頁版 0.26.0。每個應用程式跑了三輪，中間時間算數。兩個都開啟同一個專案：五個合成中的 69 個圖層，含 2,400 個會移動、淡化和彼此混合的矩形，解析度 1,920 乘 1,080 像素，每秒 25 幀。第一項工作從開啟 Cache Frames When Idle 到預覽列停止變化，準備全部 300 幀供流暢播放。第二項顯示八幀全解析度，並加總八次等待。第三項從點選 Render 到視訊檔案完整，以 ProRes 422 HQ 渲染 12 秒的 1080p 視訊。兩個應用程式在填滿預覽之前都會等，After Effects 等 2 秒（它接受的最低值），EffectCraft 等 1 秒，那些等待算在第一項工作的時間裡。每個應用程式每項工作有 0.1 秒不用扣分，八幀給 0.8 秒，而且一項工作只有在至少一個應用程式需要一秒以上時才算數。我們測試了一個由矩形組成的專案。它沒有模糊、文字、影片片段、圖片、遮罩、3D 或特效，所以結果對那些什麼都沒說。我們在 Chrome 中計時 EffectCraft 的網頁版，不是 Mac 上的應用程式。我們沒有比較畫面品質。After Effects 不會顯示它如何編碼視訊，所以我們說不出渲染為何花更久。"
+    },
+    "cmp:after-effects:trial.gn[Adobe After Effects]": {
+      "h": "f47994aeaf23",
+      "t": "我們在 Mac 上於 Chrome 中針對 EffectCraft 網頁版計時了 After Effects。HyperFrames 不在這次測試中。"
+    },
+    "cmp:after-effects:trial.gn[EffectCraft]": {
+      "h": "f47994aeaf23",
+      "t": "我們在 Mac 上於 Chrome 中針對 EffectCraft 網頁版計時了 After Effects。HyperFrames 不在這次測試中。"
     }
   }
 }

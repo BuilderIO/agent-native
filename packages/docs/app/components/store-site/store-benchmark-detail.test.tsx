@@ -280,6 +280,19 @@ it("ranks each app against the original picked for it", () => {
   for (const row of rows) expect(development(row.app)).toBeDefined();
 });
 
+it("keeps Excalidraw’s seating chart in the ranking and the picture board on tldraw", async () => {
+  const ranked = benchmarkRows().find((row) => row.id === "excalidraw");
+  const { page } = await renderGuide("tldraw");
+  const compared = page.scores?.find((row) => row.id === "excalidraw");
+  expect(ranked?.slug).toBe("tldraw");
+  expect(ranked?.performance).toBe(100);
+  expect(ranked?.performanceHref).toContain("/tldraw-excalidraw/README.md");
+  expect(compared?.performance).toBe(ranked?.performance);
+  expect(page.fieldwork?.trial?.source).toContain(
+    "/whiteboard-pictures/README.md",
+  );
+});
+
 // oracle-change: The guide now owns the full matrix, interfaces and scores for all candidates.
 it("resolves every ranking to a unique score and the evidence in the shared guide", async () => {
   const pages = new Map<string, string>();
@@ -345,6 +358,11 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
       ] as const)
         if (row.id === "marktext")
           delete (expected as Record<string, unknown>)[key];
+      // oracle-change: Only the tldraw comparison uses the new picture board. The ranking retains Excalidraw’s seating-chart evidence.
+      if (slug === "tldraw" && row.id === "excalidraw") {
+        delete (expected as Record<string, unknown>).performanceHref;
+        delete (expected as Record<string, unknown>).performanceNote;
+      }
       expect(page.scores).toContainEqual(expect.objectContaining(expected));
       expect(html.split('id="score-' + row.id + '"')).toHaveLength(2);
       expect(decodeHtml(html)).toContain(row.app);

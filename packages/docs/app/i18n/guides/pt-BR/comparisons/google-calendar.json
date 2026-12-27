@@ -100,10 +100,6 @@
       "h": "b7021eff9ee4",
       "t": "Uma semana de trabalho no calendário do Thunderbird, com eventos de três calendários em três cores"
     },
-    "alt:google-calendar:app:thunderbird.slides[1].alt": {
-      "h": "1e0045b3a19c",
-      "t": "Thunderbird com pastas à esquerda, uma lista de pedidos no meio e um pedido aberto à direita"
-    },
     "alt:google-calendar:app:thunderbird.rev.intro": {
       "h": "21ce742ff5c0",
       "t": "O calendário do Thunderbird tem visualizações de dia, semana e mês, além de uma lista de tarefas ao lado. Esta análise cobre o calendário incluído no aplicativo.\n\nO calendário para computador do Thunderbird e o serviço separado de agendamento Appointment, criado pelos responsáveis pelo aplicativo, têm recursos diferentes."
@@ -469,16 +465,16 @@
       "t": "Não avaliado"
     },
     "gr:alternatives/google-calendar:Agent-Native Calendar:Performance.s": {
-      "h": "46c7ff17af4a",
-      "t": "Ainda não medimos o tempo de resposta desses aplicativos. O Google Calendar funciona com os servidores do Google, então, para um teste justo, é preciso garantir que a conexão com a internet não determine o resultado."
+      "h": "ae8725e99c92",
+      "t": "Preparamos um teste com 5,000 eventos inventados para os dois apps, mas ele parou no Google Calendar antes que pudéssemos cronometrar a primeira tarefa. Então ainda não temos tempos para comparar."
     },
     "gr:alternatives/google-calendar:Agent-Native Calendar:Performance.st": {
       "h": "51e3a01219f2",
       "t": "Não testado"
     },
     "gr:alternatives/google-calendar:Agent-Native Calendar:User feedback.s": {
-      "h": "7d54035ebbb5",
-      "t": "Ainda não verificamos as 10 opiniões em primeira mão necessárias para avaliar o feedback dos usuários sobre o Agent-Native Calendar."
+      "h": "0e5dbb37b3a8",
+      "t": "Não encontramos relatos recentes em primeira mão sobre o Agent-Native Calendar de pessoas fora da equipe Agent-Native. Uma nota precisa de 10."
     },
     "gr:alternatives/google-calendar:Agent-Native Calendar:User feedback.st": {
       "h": "a1854e1350e4",
@@ -501,8 +497,8 @@
       "t": "Sem registro público"
     },
     "gr:alternatives/google-calendar:Google Calendar:Performance.s": {
-      "h": "46c7ff17af4a",
-      "t": "Ainda não medimos o tempo de resposta desses aplicativos. O Google Calendar funciona com os servidores do Google, então, para um teste justo, é preciso garantir que a conexão com a internet não determine o resultado."
+      "h": "ae8725e99c92",
+      "t": "Preparamos um teste com 5,000 eventos inventados para os dois apps, mas ele parou no Google Calendar antes que pudéssemos cronometrar a primeira tarefa. Então ainda não temos tempos para comparar."
     },
     "gr:alternatives/google-calendar:Google Calendar:Performance.st": {
       "h": "51e3a01219f2",

@@ -233,12 +233,12 @@
       "t": "Hacker News, 2026"
     },
     "alt:manus:app:openclaw.rev.q[2].text": {
-      "h": "e619becf9268",
-      "t": "bem, ainda quero usar, mas no primeiro dia em que testei openclaw + opus, me custou ~$500..."
+      "h": "4566d9f1579d",
+      "t": "Uso o bot OpenClaw há cerca de um mês e fiquei bem satisfeito com ele."
     },
     "alt:manus:app:openclaw.rev.q[2].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
+      "h": "e0d9042b83aa",
+      "t": "Bluesky, março de 2026"
     },
     "alt:manus:app:openclaw.rev.qa[0].q": {
       "h": "27419b8e5105",
@@ -397,8 +397,8 @@
       "t": "**Troque primeiro para o Hermes Agent** se quiser instalar por conta própria e já ter agendamentos e apps de chat, usar um modelo no seu próprio computador ou importar uma configuração existente do OpenClaw.\n\n**Troque para o OpenClaw** se você se sente à vontade para configurar software, quer automatizar tarefas pequenas e recorrentes gastando pouco ou precisa manter o modelo e os arquivos no seu próprio computador. A versão do Agent-Native é mais simples e vem com agendamentos e apps de chat desativados.\n\n**Continue com o Manus** se quiser relatórios, slides ou sites bem-acabados sem configuração, ou tarefas que continuem depois que você fechar o laptop.\n\nSe o seu principal problema é ficar sem créditos, experimente a mesma tarefa no Hermes Agent ou no OpenClaw com um modelo barato ou local antes de cancelar."
     },
     "cmp:manus:method": {
-      "h": "28aceda4f38c",
-      "t": "O 9to5Mac noticiou o lançamento do Manus para desktop em 17 de março de 2026. O Homebrew registrou atualizações de maio a novembro. Não conseguimos verificar outros quatro meses, então deixamos Desenvolvimento sem nota.\n\nConferimos recursos e preços nas páginas dos próprios criadores e verificamos as configurações da versão Agent-Native no código público. As informações sobre o Hermes Agent vêm da documentação e do código publicados pelos criadores, que consultamos. Fizemos uma tarefa no app, mas não testamos os recursos da tabela. As imagens do Manus e do OpenClaw vêm dos próprios criadores. Tiramos as duas imagens do Hermes Agent em 24 de dezembro de 2026, com a versão 1.1.0, em dois Macs. Para o resumo, usamos o modelo hospedado gratuito dos criadores, sem uma conta. Foram necessárias três solicitações porque esquecemos de anexar a pasta de arquivos às duas primeiras. Um arquivo nessa pasta descrevia o resumo que queríamos, então o exemplo não mostra como o Hermes Agent funciona sem essa ajuda.\n\nNota de recursos. O Manus recebeu 11 de 12 pontos, sem ponto na linha que não conseguimos confirmar. O Hermes Agent recebeu 11, e o OpenClaw, 10. O OpenClaw recebe metade dos pontos em agendamentos e apps de chat porque a versão que oferecemos desativa os dois. O Hermes Agent recebe metade dos pontos por continuar trabalhando com o laptop fechado e por permitir editar slides e sites, pois precisa de uma máquina ligada e não tem editor visual de slides.\n\nFeedback dos usuários. Contamos 74 relatos sobre o Manus, 50 sobre o OpenClaw e 138 sobre o Hermes Agent. Mostramos comentários selecionados sobre o Manus e o OpenClaw.\n\nO OpenClaw publicou uma versão em cada um dos últimos 12 meses completos. O Hermes Agent publicou versões estáveis todos os meses de março a novembro de 2026.\n\nClaude preparou este guia, GPT o editou, e Gemini e Muse ajudaram a organizar os relatos dos usuários. Seus criadores, Anthropic, OpenAI, Google e Meta, oferecem assistentes de IA que concorrem com Manus, OpenClaw e Hermes Agent."
+      "h": "b391a681b566",
+      "t": "O blog do Manus e o Homebrew mostram atualizações em pelo menos 11 dos 12 meses. Não conseguimos confirmar que a atualização de janeiro chegou a todos.\n\nVerificamos recursos e preços nas páginas dos próprios criadores e verificamos as configurações da versão Agent-Native no seu código público. As linhas do Hermes Agent vêm da documentação e do código publicados pelos seus criadores, que lemos. Executamos uma tarefa no app, mas não testamos os recursos da tabela. As imagens do Manus e do OpenClaw vêm dos seus criadores. Tiramos as duas imagens do Hermes Agent em 24 de dezembro de 2026, com a versão 1.1.0 em dois Macs. Para o resumo, usamos o modelo hospedado gratuito dos seus criadores sem uma conta. Levou três solicitações, porque esquecemos de anexar a pasta de arquivos às duas primeiras. Um arquivo nessa pasta descrevia o resumo que queríamos, então o exemplo não mostra quão bem o Hermes Agent funciona sem essa ajuda.\n\nPontuação de recursos. O Manus ganhou 11 de 12 pontos, com nenhum para a linha que não conseguimos confirmar. O Hermes Agent ganhou 11, e o OpenClaw 10. O OpenClaw recebe meio crédito por agendamentos e apps de chat porque a edição que oferecemos desliga os dois. O Hermes Agent recebe meio crédito por manter o trabalho em andamento com o laptop fechado e por slides e sites editáveis, porque precisa de uma máquina que fica ligada e não tem editor visual de slides.\n\nFeedback dos usuários. Contamos 74 relatos para o Manus, 50 para o OpenClaw e 138 para o Hermes Agent. Mostramos comentários selecionados para Manus e OpenClaw.\n\nO OpenClaw publicou um lançamento em cada um dos últimos 12 meses completos. O Hermes Agent publicou lançamentos estáveis em todos os meses de março a novembro de 2026.\n\nClaude rascunhou este guia, o GPT o editou, e Gemini e Muse ajudaram a organizar os relatos de usuários. Seus criadores, Anthropic, OpenAI, Google e Meta, todos oferecem assistentes de IA que competem com Manus, OpenClaw e Hermes Agent."
     },
     "cmp:manus:row:research-many.note": {
       "h": "4fa58df26916",
@@ -445,8 +445,8 @@
       "t": "No Manus, você adiciona sua própria chave de desenvolvedor, que está em beta. No Hermes Agent, você troca de modelos e provedores com um único comando."
     },
     "cmp:manus:row:local-model.note": {
-      "h": "82f779583e6f",
-      "t": "O Manus funciona na nuvem. Não conseguimos confirmar se ele pode usar um modelo no seu próprio computador."
+      "h": "050bf3675b66",
+      "t": "O Manus é um serviço gerenciado: seus criadores rodam o agente e seus ambientes de trabalho, e o Manus Flex conecta o modelo de um provedor por chave de API. As páginas do Manus que conseguimos ler não dizem que você pode rodar um modelo no seu próprio computador."
     },
     "cmp:manus:fb[0].love": {
       "h": "6552cb359474",
@@ -604,14 +604,6 @@
       "h": "51e3a01219f2",
       "t": "Não testado"
     },
-    "gr:alternatives/manus:Manus:Development.s": {
-      "h": "76616b6aff40",
-      "t": "O 9to5Mac noticiou o lançamento para desktop em março, e o Homebrew lista atualizações de maio a novembro. Não conseguimos verificar os outros quatro meses."
-    },
-    "gr:alternatives/manus:Manus:Development.st": {
-      "h": "5f1009f86533",
-      "t": "Sem registro público"
-    },
     "gr:alternatives/manus:Manus:Performance.s": {
       "h": "0c259b1045f5",
       "t": "O Manus funciona na nuvem, enquanto o OpenClaw é executado em um computador escolhido por você, usando um modelo fornecido por você. Por isso, uma medição de tempo refletiria o computador e o modelo, não o aplicativo."
@@ -651,6 +643,30 @@
     "gr:alternatives/manus:Hermes Agent:Performance.st": {
       "h": "51e3a01219f2",
       "t": "Não testado"
+    },
+    "alt:manus:app:openclaw.rev.q[3].text": {
+      "h": "8acc02fc683e",
+      "t": "Às vezes a briga contra o modelo é exaustiva no openclaw. O modelo principal que você escolhe é um equilíbrio entre inteligência e custo. O que é um bom equilíbrio na maior parte do tempo, até deixar de ser."
+    },
+    "alt:manus:app:openclaw.rev.q[3].source": {
+      "h": "e0d9042b83aa",
+      "t": "Bluesky, março de 2026"
+    },
+    "alt:manus:app:openclaw.rev.q[4].text": {
+      "h": "e619becf9268",
+      "t": "bem, ainda quero usá-lo, mas no primeiro dia em que testei openclaw + opus, me custou ~$500..."
+    },
+    "alt:manus:app:openclaw.rev.q[4].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:manus:fb[1].q[4].text": {
+      "h": "8acc02fc683e",
+      "t": "Às vezes a briga contra o modelo é exaustiva no openclaw. O modelo principal que você escolhe é um equilíbrio entre inteligência e custo. O que é um bom equilíbrio na maior parte do tempo, até deixar de ser."
+    },
+    "cmp:manus:fb[1].q[4].source": {
+      "h": "e0d9042b83aa",
+      "t": "Bluesky, março de 2026"
     }
   }
 }

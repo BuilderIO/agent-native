@@ -525,12 +525,12 @@
       "t": "我們只測量了 AppFlowy 和 AFFiNE 的速度。測試中沒有 Notion，因此它沒有速度評級。"
     },
     "cmp:notion:trial.gn[AppFlowy]": {
-      "h": "f6d272bcfc78",
-      "t": "這項評級只比較 AppFlowy 和 AFFiNE，測試頁面約有 90,000 個字。測試中沒有 Notion。"
+      "h": "9d895e7d6762",
+      "t": "這個等級只比較 AppFlowy 和 AFFiNE，在大約 90,000 字的頁面上。短頁面感覺可能接近得多。Notion 不在那次測試中。"
     },
     "cmp:notion:trial.gn[AFFiNE]": {
-      "h": "28440454f972",
-      "t": "這項評級只比較 AFFiNE 和 AppFlowy，測試頁面約有 90,000 個字。短頁面的使用體驗可能更接近。測試中沒有 Notion。"
+      "h": "9d895e7d6762",
+      "t": "這個等級只比較 AppFlowy 和 AFFiNE，在大約 90,000 字的頁面上。短頁面感覺可能接近得多。Notion 不在那次測試中。"
     },
     "cmp:notion:qa[0][0]": {
       "h": "210a60751104",

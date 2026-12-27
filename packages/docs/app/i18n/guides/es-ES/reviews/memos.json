@@ -449,8 +449,8 @@
       "t": "Hacker News, 2024"
     },
     "rev:memos:rep:fb[0].q[3].text": {
-      "h": "cc7b66d00000",
-      "t": "¿Por qué Apple Notes hace esto en el ordenador? Si usas tablas, las últimas filas empiezan a desaparecer. Pasa con todas las tablas de todas las notas. Este problema existe desde hace al menos 4 años."
+      "h": "5bab58661b09",
+      "t": "Si usas tablas, las últimas filas empiezan a desvanecerse. Esto ocurre en todas las tablas de todas las notas."
     },
     "rev:memos:rep:fb[0].q[3].source": {
       "h": "b56190a7aca7",
@@ -503,6 +503,46 @@
     "rev:memos:note:format-text": {
       "h": "b2783f07f8ea",
       "t": "Ambas ofrecen encabezados, texto en negrita y listas. Memos tiene una barra de formato y atajos, además de Markdown."
+    },
+    "hl:memos[0].text": {
+      "h": "2dddb04b6d00",
+      "t": "Es la primera aplicación para tomar notas con la que me he volcado por completo y que parece hacer del tiempo una característica de primer nivel"
+    },
+    "hl:memos[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "hl:memos[1].text": {
+      "h": "325f0ad65820",
+      "t": "Esto es simplemente un Twitter personal, lo cual es encantador para notas y pensamientos rápidos."
+    },
+    "hl:memos[1].source": {
+      "h": "74ecb215a6cf",
+      "t": "Bluesky, marzo de 2025"
+    },
+    "hl:memos[2].text": {
+      "h": "534ba9b99d7f",
+      "t": "Llevo alojando https://usememos.com/ por mi cuenta durante los últimos 6 meses en mi Tailnet y ha estado funcionando de maravilla sin problemas"
+    },
+    "hl:memos[2].source": {
+      "h": "093ff09c5db1",
+      "t": "Lemmy, septiembre de 2026"
+    },
+    "hl:memos[3].text": {
+      "h": "1dce1eeaab02",
+      "t": "La última vez que probé usememos no pude averiguar cómo puedes exportar las notas, lo que me dio mala espina"
+    },
+    "hl:memos[3].source": {
+      "h": "e37973a1dc15",
+      "t": "Lemmy, agosto de 2025"
+    },
+    "hl:memos[4].text": {
+      "h": "971c46bbedec",
+      "t": "Recientemente descubrí que otros usuarios en mi instancia de memos no pueden editar las notas que les comparto. Ni siquiera pueden marcar las casillas en las listas"
+    },
+    "hl:memos[4].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     }
   }
 }

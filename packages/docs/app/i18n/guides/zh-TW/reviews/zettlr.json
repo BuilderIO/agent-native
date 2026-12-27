@@ -13,8 +13,8 @@
       "t": "Zettlr 是免費的 Markdown 編輯器，適合需要長篇寫作，且**草稿會逐漸擴展成需要引用來源的章節**的作者。內建引用、連結筆記和整份文件匯出功能；短篇內容不需要這麼多工具。"
     },
     "rev:zettlr:speed": {
-      "h": "6172178bc2a4",
-      "t": "在 Linux 上與 MarkText 比較計時，每款各測三輪。這次測試未包含 Typora。"
+      "h": "86cf6a5c6a88",
+      "t": "在 Mac 上與 Typora 計時比較，每款各六回合。在 Linux 上與 MarkText 比較時，Zettlr 得到 D（34.4），因為 MarkText 匯出快得多。"
     },
     "rev:zettlr:choice": {
       "h": "644461021962",
@@ -113,8 +113,8 @@
       "t": "Zettlr 顯示一張繪圖、一個圖表，以及表示已寫 50 個字中的 46 個字的圓環"
     },
     "rev:zettlr:perf": {
-      "h": "79745814533c",
-      "t": "**Zettlr 刪除整本書的文字並儲存，約花 0.3 秒；匯出 HTML 和 PDF 則分別約花 4.6 秒和 5.7 秒。**MarkText 匯出 HTML 不到半秒、匯出 PDF 約花 1.8 秒，刪除文字並儲存約花 3.6 秒。兩款都是在 Linux 上計時；這次測試未包含 Typora。"
+      "h": "55cfabb91cb0",
+      "t": "**在 Mac 上，Zettlr 在約 3.7 秒內把一整本書儲存為 PDF，Typora 約需 6.2 秒。**剪掉這本書幾乎全部內容再儲存，Zettlr 約需 0.24 秒，Typora 需 1.86 秒。Typora 在把這本書存成網頁（HTML）時較快，約 1.9 秒對 2.8 秒。在一項與 MarkText 在 Linux 上的單獨測試中，Zettlr 得到 D（34.4），因為 MarkText 匯出快得多。那項測試載於我們的 MarkText 評測。"
     },
     "rev:zettlr:method[0][0]": {
       "h": "e0f24061c343",
@@ -389,8 +389,8 @@
       "t": "在 Zettlr 中，可以將資料夾設為一個專案。有人曾要求 Typora 加入這項功能，目前要求仍未結案。"
     },
     "rev:zettlr:note:daily-count": {
-      "h": "613e4b77bc05",
-      "t": "Typora 會計算文件中的字數。它的指南沒有提到每日字數總計，而且程式碼並未公開，因此我們無法排除它有這項功能。"
+      "h": "3fe8896b317c",
+      "t": "Typora 會計算文件中的字數。Typora 本身沒有每日總數。廠商的 Writing Stats 附加元件會計算你每天寫的字數，但需要 Typora 2.0 beta。"
     },
     "rev:zettlr:note:export-word": {
       "h": "05d8b24d0bef",
@@ -479,14 +479,6 @@
     "orig:typora:st:zettlr-chapters-in-zettlr.credit[0]": {
       "h": "fe8e421e0918",
       "t": "如何在 Zettlr 中設定專案"
-    },
-    "gr:reviews/zettlr:Typora:Performance.s": {
-      "h": "540d487adeea",
-      "t": "我們沒有為 Typora 計時評分。在一次單獨測試中，我們使用一本 1.8 MB 的書籍，並在每個指令執行約 1.25 秒後查看結果。當時兩款編輯器都已插入文字，並在整本書中取代了一個詞。Zettlr 也已刪除全文；Typora 還在處理這項操作。Typora 無法開啟我們的 3.7 MB 檔案。"
-    },
-    "gr:reviews/zettlr:Typora:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未測試"
     },
     "gr:reviews/zettlr:Typora:Development.s": {
       "h": "e6d09f6b428f",

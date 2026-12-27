@@ -369,8 +369,8 @@
       "t": "Um gráfico de horas de luz do dia no After Effects, com o Graph Editor aberto abaixo"
     },
     "gr:reviews/hyperframes:Adobe After Effects:Development.s": {
-      "h": "6fd4aec0e81c",
-      "t": "A lista pública de recursos da Adobe registra atualizações do After Effects em janeiro, abril, junho e setembro de 2026, mas foi alterada pela última vez em setembro, então não podemos contabilizar o ano todo."
+      "h": "18116431e81a",
+      "t": "Confirmamos atualizações do After Effects em cinco meses: janeiro, abril, junho, setembro e novembro de 2026. Não conseguimos encontrar datas de lançamento dos outros sete."
     },
     "gr:reviews/hyperframes:Adobe After Effects:Development.st": {
       "h": "5f1009f86533",
@@ -403,6 +403,22 @@
     "rev:hyperframes:note:keyframes": {
       "h": "061fa94db4cd",
       "t": "Os dois permitem usar quadros-chave para posição, escala, rotação e opacidade."
+    },
+    "hl:hyperframes[0].text": {
+      "h": "a9f0580528c3",
+      "t": "Ele precisou de muito polimento depois disso, mas o começo foram os 80% de que eu precisava para tornar isso possível."
+    },
+    "hl:hyperframes[0].source": {
+      "h": "ecacd9ea577e",
+      "t": "Hacker News, 2026, em um vídeo para o próprio app deles"
+    },
+    "hl:hyperframes[1].text": {
+      "h": "48c85652167a",
+      "t": "…editar na linha do tempo é dolorosamente lento - e ainda é útil para edições pequenas, como você sabe."
+    },
+    "hl:hyperframes[1].source": {
+      "h": "c96148755742",
+      "t": "GitHub, 2026, no Linux"
     }
   }
 }

@@ -100,10 +100,6 @@
       "h": "102422f4a771",
       "t": "NoteCraftで北斎の版画の横に描かれた手書きの矢印とメモ。"
     },
-    "rev:notecraft:slides[0].clip.alt": {
-      "h": "cb40366ef979",
-      "t": "架空のフェリー就航タスクを並べた NoteCraft のチェックリスト。"
-    },
     "rev:notecraft:slides[1].alt": {
       "h": "cb40366ef979",
       "t": "架空のフェリー運航開始タスクが並んだNoteCraftのチェックリスト。"
@@ -121,20 +117,12 @@
       "t": "Web版0.0.42ではFileメニューが動作しました。Agent-Native Desktop 0.2.2099上のNoteCraft 0.0.34では、Fileを開くとフリーズし、Send Pageはエクスポートエラーになりました。"
     },
     "rev:notecraft:method[3][0]": {
-      "h": "95b2a67b849d",
-      "t": "OneNoteノートブックのインポートに関する大学のガイドやドキュメントを参照しました。現在のバージョンをアカウントなしで起動できるかは確認できませんでした。"
-    },
-    "rev:notecraft:method[3][1]": {
-      "h": "e9ef3b8c4c4c",
-      "t": "NoteCraft でエクスポートできる形式"
-    },
-    "rev:notecraft:method[3][2]": {
-      "h": "cdb4ee2aea69",
-      "t": "をご覧ください。"
+      "h": "b8e757bb181c",
+      "t": "OneNote ノートブックのインポートについては大学のガイドとドキュメントを使いました。"
     },
     "rev:notecraft:method[4][0]": {
-      "h": "167830bcaf85",
-      "t": "Homebrewには、確認した12か月すべてでMac版OneNoteの新しいバージョンが掲載されています。"
+      "h": "266547f16d13",
+      "t": "2026 年 12 月 26 日、サインアウトした状態で Mac 用 OneNote 16.118.1 の新規インストールを開きました。ウェルカム画面では「Sign up for free」と「Sign in」だけが提供されました。"
     },
     "rev:notecraft:compat.heading": {
       "h": "71e076d9887b",
@@ -352,14 +340,6 @@
       "h": "51e3a01219f2",
       "t": "未テスト"
     },
-    "gr:reviews/notecraft:NoteCraft:Performance.s": {
-      "h": "59acbcd60cdf",
-      "t": "NoteCraft は 176,271 語あるノート全体を保存できましたが、プレーンテキストとしてコピーした際に表の中の 1,332 語が抜け落ちました。そのため比較できる作業が2つしか残らず、速度評価に必要な3つを満たせませんでした。"
-    },
-    "gr:reviews/notecraft:NoteCraft:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "未評価"
-    },
     "gr:reviews/notecraft:NoteCraft:User feedback.s": {
       "h": "1e63d9eb63dd",
       "t": "NoteCraftに関する最近の一次体験レポートは見つかりませんでした。評価には10件必要です。"
@@ -377,20 +357,32 @@
       "t": "チェックリスト、北斎の神奈川沖浪裏、版画の一覧表を表示したNoteCraft"
     },
     "rev:notecraft:method[5][0]": {
-      "h": "ae8e694cd403",
-      "t": "その他のファイル形式については、"
-    },
-    "rev:notecraft:method[5][1]": {
-      "h": "e9ef3b8c4c4c",
-      "t": "NoteCraftがエクスポートできる形式"
-    },
-    "rev:notecraft:method[5][2]": {
-      "h": "cdb4ee2aea69",
-      "t": "をご覧ください。"
+      "h": "0eff7e0c0e7d",
+      "t": "ノートブックを開いたり作成したり、ページを追加したりするコマンドは無効化されていました。そこで止めたため、ノートの保存や再オープンについては確認していません。"
     },
     "rev:notecraft:method[6][0]": {
-      "h": "348e87f7b6f5",
-      "t": "2026年12月にMac上でNoteCraft 0.0.42を使い、独自のノートで試しました。また、学生が公開していた5つの講義ノートブックに対してインポートツールを実行し、そのうち1つをNoteCraftで開きました。2026年12月24日には、Mac上のAgent-Native Desktop 0.2.2099でNoteCraft 0.0.34を試しました。終了して再起動し、Fileをクリックしてノートブックのエクスポートを試みました。OneNoteにはサインインしていません。"
+      "h": "167830bcaf85",
+      "t": "Homebrew によれば、確認した 12 か月のそれぞれで Mac 用 OneNote の新バージョンが挙げられています。"
+    },
+    "rev:notecraft:perf": {
+      "h": "12d35024d955",
+      "t": "**NoteCraft は約 4 分の 1 秒でノートを開きました。AFFiNE は 17.5 秒かかりました。**どちらのアプリも最終行の単語を見つけ、表も含めてすべての単語をエクスポートしました。比較したのは NoteCraft と AFFiNE のみで、約 176,000 語の作り話のノート 1 件です。短いノートでは差はかなり小さくなる可能性があります。NoteCraft はノート全体を保存しましたが、プレーンテキスト版では表の 1,332 語すべてが欠落していました。代わりに HTML エクスポートの時間を計測しました。"
+    },
+    "rev:notecraft:method[7][0]": {
+      "h": "ae8e694cd403",
+      "t": "他のファイル形式については、"
+    },
+    "rev:notecraft:method[7][1]": {
+      "h": "e9ef3b8c4c4c",
+      "t": "NoteCraft がエクスポートできる内容"
+    },
+    "rev:notecraft:method[7][2]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "rev:notecraft:method[8][0]": {
+      "h": "1fab4e12c2bd",
+      "t": "2026 年 12 月、自分のノートを用いて Mac 上で NoteCraft 0.0.42 を使いました。また、学生が公開共有した 5 件の講義ノートブックでインポートツールを実行し、その 1 件を NoteCraft で開きました。2026 年 12 月 24 日、Mac 上の Agent-Native Desktop 0.2.2099 で NoteCraft 0.0.34 を試しました。終了して再オープンし、File をクリックしてノートブックのエクスポートを試みました。"
     }
   }
 }

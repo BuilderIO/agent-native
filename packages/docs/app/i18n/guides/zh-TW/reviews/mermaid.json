@@ -169,8 +169,8 @@
       "t": "您提供的內容"
     },
     "rev:mermaid:compat.table.takeaway": {
-      "h": "e55a69728eb0",
-      "t": "將 Mermaid 文字和專案放在一起，每次修改後都傳送新的連結。"
+      "h": "df1a50e1675f",
+      "t": "評級僅涵蓋開啟 Mermaid 檔案。我們尚未驗證從 Lucidchart 搬過去之後什麼能保留下來。"
     },
     "rev:mermaid:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -181,28 +181,28 @@
       "t": "預期情況"
     },
     "rev:mermaid:compat.table.row[0].c[0]": {
-      "h": "31eb0c2ec6ce",
-      "t": "有文件記載，本文未測試"
+      "h": "55c3b16c903d",
+      "t": "10 個中有 10 個已顯示"
     },
     "rev:mermaid:compat.table.row[0].c[1]": {
-      "h": "ea9c1d37d93e",
-      "t": "Lucid 表示，付費 Lucidchart 使用者可以貼上支援的 Mermaid 文字，並以程式碼方式編輯。「Disconnect from code」會將圖表轉成可移動的圖形。Lucid 列出的支援項目中沒有泳道。我們尚未測試此功能。"
+      "h": "6c83190a8a64",
+      "t": "十張已發佈的流程圖全部都在 Mermaid Live Editor 中渲染完成。沒有一張來自 Lucidchart。"
     },
     "rev:mermaid:compat.table.row[1].c[0]": {
-      "h": "4c3a2c0884d1",
-      "t": "透過 Lucid MCP，本文未測試"
+      "h": "31eb0c2ec6ce",
+      "t": "有文件記載，未在此處測試"
     },
     "rev:mermaid:compat.table.row[1].c[1]": {
-      "h": "90aee3934345",
-      "t": "Lucidchart 的匯出選單沒有 Mermaid 選項。Lucid 的 MCP 伺服器可以將現有圖表匯出為 Mermaid 程式碼，並儲存為 .mmd，但我們沒有使用這個方式，因此**尚未確認哪些內容會保留下來**。開啟檔案的步驟本身可正常運作：我們用 Open MMD file 開啟的 10 個已發布 .mmd 流程圖，全都能在此編輯器中顯示。"
+      "h": "ea9c1d37d93e",
+      "t": "Lucid 表示，付費的 Lucidchart 使用者可以貼上受支援的 Mermaid 文字並以程式碼方式編輯。「與程式碼中斷連線」會把圖表變成可移動的形狀。Swimlanes 不在 Lucid 的受支援清單上。我們尚未測試這一點。"
     },
     "rev:mermaid:compat.table.row[2].c[0]": {
-      "h": "c72ec2682ba5",
-      "t": "分享當下的快照"
+      "h": "4c3a2c0884d1",
+      "t": "透過 Lucid MCP，未測試"
     },
     "rev:mermaid:compat.table.row[2].c[1]": {
-      "h": "d68512ff1642",
-      "t": "編輯器的分享說明指出，**連結會保留分享當時的圖表內容**。"
+      "h": "aa72c7aece8e",
+      "t": "Lucidchart 的匯出選單沒有列出 Mermaid。Lucid 的 MCP 伺服器可以把圖表匯出為 Mermaid 程式碼並存為 .mmd，但我們沒有試那條路。"
     },
     "rev:mermaid:story:sequence.heading": {
       "h": "437f166c930c",
@@ -589,12 +589,12 @@
       "t": "目前無法測試"
     },
     "gr:reviews/mermaid:Mermaid Live Editor:Development.s": {
-      "h": "7d8d5f6f4b7c",
-      "t": "我們找不到 Mermaid Live Editor 本身的發行日期紀錄，只有它使用的圖表語言相關紀錄。"
+      "h": "4fd1573def43",
+      "t": "我們確認 Mermaid Live Editor 在七個月中有變更。其他五個月編輯器本身的更新，我們無法驗證。"
     },
     "gr:reviews/mermaid:Mermaid Live Editor:Development.st": {
-      "h": "987258b91c64",
-      "t": "沒有日期紀錄的版本"
+      "h": "5f1009f86533",
+      "t": "沒有公開紀錄"
     },
     "gr:reviews/mermaid:Mermaid Live Editor:Performance.s": {
       "h": "9922ce507d89",
@@ -603,6 +603,14 @@
     "gr:reviews/mermaid:Mermaid Live Editor:Performance.st": {
       "h": "6cd49c0652e4",
       "t": "目前無法測試"
+    },
+    "rev:mermaid:compat.table.row[3].c[0]": {
+      "h": "c72ec2682ba5",
+      "t": "分享時的快照"
+    },
+    "rev:mermaid:compat.table.row[3].c[1]": {
+      "h": "d68512ff1642",
+      "t": "編輯器的分享說明表示，**連結會保存你分享時那一刻的圖表**。"
     }
   }
 }

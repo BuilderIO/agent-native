@@ -21,8 +21,8 @@
       "t": "WordCraft 用起來像 Microsoft Word 嗎？"
     },
     "rev:wordcraft:body": {
-      "h": "213443fa3344",
-      "t": "**標題清單和頁邊註解對 Word 使用者來說會很熟悉。** 如果您是從 Google Docs 轉過來，預期會看到更多按鈕，而且每份草稿都會是獨立檔案。"
+      "h": "64f09e4ceb44",
+      "t": "**兩款應用程式都把留言放在草稿旁邊。**這裡的留言在 WordCraft 中的合約和 Word 中的文章上。\n\nWordCraft 的標題清單運作方式也與 Word 很像。從 Google Docs 過來的人，請預期更多按鈕，並且每份草稿是一個單獨檔案。"
     },
     "rev:wordcraft:result": {
       "h": "40a6c34832da",
@@ -85,60 +85,48 @@
       "t": "WordCraft 中一份關於優勝美地的報告，開啟「設計」索引標籤，標題上方有一張山谷照片"
     },
     "rev:wordcraft:slides[0].alt": {
-      "h": "53d14a76a0cf",
-      "t": "WordCraft 中的 Open Studio Handbook 範本。拖曳選取標題中的 “share a studio?”，再按一下 Italic，選取文字就會變成斜體；再按一次 Italic，文字便會恢復正體。"
-    },
-    "rev:wordcraft:slides[0].clip.alt": {
-      "h": "53d14a76a0cf",
-      "t": "WordCraft 中的 Open Studio Handbook 範本。拖曳選取標題中的 “share a studio?”，再按一下 Italic，選取文字就會變成斜體；再按一次 Italic，文字便會恢復正體。"
+      "h": "25801b1b2fb8",
+      "t": "WordCraft 中一份攝影合約旁邊有兩位審閱者的留言。"
     },
     "rev:wordcraft:slides[1].alt": {
-      "h": "7699e2e2189d",
-      "t": "WordCraft 0.21.0 中的 Open Studio Handbook 範本。按一下 Why share a studio? 標題並選擇 Center align，標題就會在頁面置中；再選擇 Left align，標題便會回到左邊界。最後再按一下標題，游標就會回到標題文字中。"
+      "h": "53d14a76a0cf",
+      "t": "WordCraft 中的 Open Studio Handbook 範本。在標題中拖過「share a studio?」，按下 Italic 會讓選取文字傾斜，再按一次 Italic 就恢復成直立文字。"
     },
     "rev:wordcraft:slides[1].clip.alt": {
-      "h": "7699e2e2189d",
-      "t": "WordCraft 0.21.0 中的 Open Studio Handbook 範本。按一下 Why share a studio? 標題並選擇 Center align，標題就會在頁面置中；再選擇 Left align，標題便會回到左邊界。最後再按一下標題，游標就會回到標題文字中。"
+      "h": "53d14a76a0cf",
+      "t": "WordCraft 中的 Open Studio Handbook 範本。在標題中拖過「share a studio?」，按下 Italic 會讓選取文字傾斜，再按一次 Italic 就恢復成直立文字。"
     },
     "rev:wordcraft:slides[2].alt": {
-      "h": "557798b1e2b6",
-      "t": "WordCraft 0.21.0 中一份虛構的 Harbor 四行檢查清單備忘錄。選取三行檢查項目並按一下 Bullets，就會變成縮排的項目符號清單；再按一次 Bullets，便會還原成一般文字。"
+      "h": "7699e2e2189d",
+      "t": "WordCraft 0.21.0 中的 Open Studio Handbook 範本。按一下 Why share a studio? 標題並選擇 Center align，標題會在頁面中置中；按 Left align 則回到左邊距。最後按一下把游標放回標題中。"
     },
     "rev:wordcraft:slides[2].clip.alt": {
-      "h": "557798b1e2b6",
-      "t": "WordCraft 0.21.0 中一份虛構的 Harbor 四行檢查清單備忘錄。選取三行檢查項目並按一下 Bullets，就會變成縮排的項目符號清單；再按一次 Bullets，便會還原成一般文字。"
+      "h": "7699e2e2189d",
+      "t": "WordCraft 0.21.0 中的 Open Studio Handbook 範本。按一下 Why share a studio? 標題並選擇 Center align，標題會在頁面中置中；按 Left align 則回到左邊距。最後按一下把游標放回標題中。"
     },
     "rev:wordcraft:slides[3].alt": {
-      "h": "b026a4edce8d",
-      "t": "WordCraft 中一份有大型照片和雙欄文字的電子報。"
-    },
-    "rev:wordcraft:slides[3].credit.text": {
-      "h": "dc1b0c4ed9c6",
-      "t": "NASA、ESA、CSA 和 STScI"
+      "h": "557798b1e2b6",
+      "t": "WordCraft 0.21.0 中一份虛構的四行 Harbor 檢核表備忘錄。選取三行檢核表項目並按下 Bullets，它們會變成縮排的項目符號清單；再按一次 Bullets 就恢復成普通行文。"
     },
     "rev:wordcraft:slides[4].alt": {
-      "h": "bc31215f4be5",
-      "t": "在 WordCraft 中為一份虛構報告套用標題樣式。"
-    },
-    "rev:wordcraft:slides[4].clip.alt": {
-      "h": "bc31215f4be5",
-      "t": "在 WordCraft 中為一份虛構報告套用標題樣式。"
+      "h": "b026a4edce8d",
+      "t": "WordCraft 中一份通訊，帶有寬幅照片和兩欄文字。"
     },
     "rev:wordcraft:slides[5].alt": {
-      "h": "24acbbe3d2bc",
-      "t": "在 WordCraft 中加寬一份虛構行程表的表格欄。"
+      "h": "bc31215f4be5",
+      "t": "在 WordCraft 中對虛構報告套用標題樣式。"
     },
     "rev:wordcraft:slides[5].clip.alt": {
-      "h": "24acbbe3d2bc",
-      "t": "在 WordCraft 中加寬一份虛構行程表的表格欄。"
+      "h": "bc31215f4be5",
+      "t": "在 WordCraft 中對虛構報告套用標題樣式。"
     },
     "rev:wordcraft:slides[6].alt": {
-      "h": "199c9fffb533",
-      "t": "在 WordCraft 中將一封虛構三行信件的日期加粗。"
+      "h": "24acbbe3d2bc",
+      "t": "在 WordCraft 中寬化虛構行程中的表格欄。"
     },
     "rev:wordcraft:slides[6].clip.alt": {
-      "h": "199c9fffb533",
-      "t": "在 WordCraft 中將一封虛構三行信件的日期加粗。"
+      "h": "24acbbe3d2bc",
+      "t": "在 WordCraft 中寬化虛構行程中的表格欄。"
     },
     "rev:wordcraft:perf": {
       "h": "bdb5695d0c5e",
@@ -157,8 +145,8 @@
       "t": "在我們檢查的 12 個月份中，Homebrew 每個月都列出一個新版 Word for Mac。"
     },
     "rev:wordcraft:method[3][0]": {
-      "h": "5b4e6fd5b1e5",
-      "t": "我們在 2026 年 12 月 23 日親自測試 Word 16.118 的引用功能、AI 寫作面板、文字欄和尋找及取代功能。12 月 24 日，我們查看 Word、ONLYOFFICE 10.0.0 和 GenOffice Docs 0.15.259 列印視窗中的頁面選擇功能，沒有實際列印。同一天，我們在 Agent-Native Desktop 0.2.2068 和 Chrome 中，嘗試從 WordCraft 0.21.0 網頁版列印。我們無法確認 Word 是否能在 Linux 上執行，因此這項計為零；無論答案為何，功能等級都不會改變。"
+      "h": "910ce01d0df0",
+      "t": "我們在 2026 年 12 月 23 日親自測試 Word 16.118 的引用、其 AI 寫作面板、文字欄和尋找與取代。2026 年 12 月 24 日，我們在未實際列印的情況下，查看 Word、ONLYOFFICE 10.0.0 和 GenOffice Docs 0.15.259 列印視窗中頁面的選擇方式。在 Chrome 中，WordCraft 把第 2 和第 3 頁列印為 PDF。Agent-Native 的簽署版本在 Preview 中開啟了 WordCraft 的 PDF，但我們尚未檢查從那裡列印選取的頁面。桌面版 Word 沒有 Microsoft 的 Linux 版本，因此「在 Linux 上執行」在 Word 上計為零，不改變其 Features 評級。"
     },
     "rev:wordcraft:method[4][0]": {
       "h": "cdf54c1fec08",
@@ -173,12 +161,12 @@
       "t": "直接在 WordCraft 中檢查時，12 份原始文件有 5 份看起來和在 Word 中一樣。這五份中，有四份在 Word 中開啟後也保持正確。這項檢查使用 WordCraft 的一個命令來載入 Mac 內建字型，您必須自行將它加入工具列。"
     },
     "rev:wordcraft:method[7][0]": {
-      "h": "16fac4e09317",
-      "t": "在先前的檢查中，我們用 Mac 上的 WordCraft 0.21.0 命令列工具，修改並儲存已發布的 Word 檔案。我們檢查了儲存檔案的內容，但沒有在 Word 中開啟。我們另外測試了網頁版的 Export 選單，也在 0.21.0 版 Mac 應用程式中將一份短文件匯出為 PDF。"
+      "h": "54e3a1ff0f98",
+      "t": "在先前的一項檢查中，我們在 Mac 上用 WordCraft 0.21.0 的命令列工具變更並儲存了已發佈的 Word 檔案。我們在儲存的檔案中找到文字、留言、腳註、表格和追蹤變更。我們沒有在 Word 中開啟那些副本。我們另外測試了網頁版的 Export 選單。我們也在 Mac 版應用程式（0.21.0 版）中把一份短文件匯出為 PDF。"
     },
     "rev:wordcraft:method[8][0]": {
-      "h": "85393775c653",
-      "t": "為了另外檢查分頁，我們比較了命令列工具產生的 PDF，以及作者用 Word 製作的 PDF。22 份文件中有 18 份頁數相同。另外兩份文件的字型無法匹配，一份是阿拉伯文，另一份是中文，兩份都多了一頁。"
+      "h": "a76bbb790e2e",
+      "t": "為了單獨檢查換頁，我們把在 Mac 上用 WordCraft 命令列工具製作的 PDF，與作者在 Word 中製作的 PDF 比較。在 22 份文件中，18 份保持頁數。長表格把一份 44 頁的 United Nations 預算在 WordCraft 的 PDF 中拉長到 53 頁。ONLYOFFICE 仍保持 44 頁。有另外兩份檔案（一份阿拉伯文、一份中文）我們無法配對字體，兩份都多了一頁。一份「"
     },
     "rev:wordcraft:method[8][1]": {
       "h": "85c45dc10e8e",
@@ -193,8 +181,8 @@
       "t": "將 Word 檔案儲存時，WordCraft 會保留哪些內容？"
     },
     "rev:wordcraft:compat.body": {
-      "h": "2c3448ce03ac",
-      "t": "**更換佈景主題後，請檢查字型。** WordCraft 將佈景主題字型換成固定字型，因此原本的字體可能會保留下來。\n\n另外檢查時，從命令列儲存的檔案仍保有文字、註解、註腳、表格和追蹤修訂。我們沒有在 Word 中開啟這些副本。"
+      "h": "213130b983c7",
+      "t": "**變更主題後，請檢查字體。**WordCraft 用固定字體取代了主題字體，所以舊字型可能會留在原地。"
     },
     "rev:wordcraft:compat.evidence": {
       "h": "dcc34b85bee8",
@@ -221,8 +209,8 @@
       "t": "12 份中有 9 份在 Word 中開啟後保持正確"
     },
     "rev:wordcraft:compat.table.row[0].c[1]": {
-      "h": "a3b14dd26f85",
-      "t": "三份看起來不同的文件中，有一份表格的黑色底紋消失了。白色標題變成白底黑字。"
+      "h": "2cd7bf08ac98",
+      "t": "**12 份中只有 4 份在兩款應用程式中看起來正確。**評級衡量的就是這一點。在三份放回 Word 後外觀錯誤的檔案中，有一份表格失去了黑色底紋，白色標題變成白底黑字。"
     },
     "rev:wordcraft:compat.table.row[1].c[0]": {
       "h": "09b6c1ce0ae1",
@@ -237,8 +225,8 @@
       "t": "44 頁變成 53 頁"
     },
     "rev:wordcraft:compat.table.row[2].c[1]": {
-      "h": "2d7125b265a0",
-      "t": "一份 44 頁的聯合國預算報告，透過 Mac 命令列製作成 PDF 後**變成 53 頁**。請檢查長表格中的頁碼參照。"
+      "h": "29a72bba7883",
+      "t": "一份 44 頁的 United Nations 預算在 WordCraft 的 PDF 中**變成 53 頁**。只要長表格跨多頁，請檢查頁面參照。"
     },
     "rev:wordcraft:story:reviewing.heading": {
       "h": "9dc1893ce81a",
@@ -253,16 +241,8 @@
       "t": "WordCraft 中的一份合約，兩位審閱者的修訂以不同顏色標示，註解顯示在邊界。"
     },
     "rev:wordcraft:story:reviewing.credit[0]": {
-      "h": "3913f28852e8",
-      "t": "註解問題的"
-    },
-    "rev:wordcraft:story:reviewing.credit[1]": {
-      "h": "3e61fa94d2e0",
-      "t": "未結報告"
-    },
-    "rev:wordcraft:story:reviewing.credit[2]": {
-      "h": "cdb4ee2aea69",
-      "t": "。"
+      "h": "17ac877b3647",
+      "t": "一位審閱者關於留言涵蓋文字的報告"
     },
     "rev:wordcraft:story:word-files.heading": {
       "h": "c7d01bf7aa3d",
@@ -273,8 +253,8 @@
       "t": "**同事若告訴您頁碼，請改用表格標題查找。** 即使頁數相同，表格也可能移到下一頁。"
     },
     "rev:wordcraft:story:word-files.b[1].t[0]": {
-      "h": "f09a3c8c7885",
-      "t": "我們在這裡編輯的大多數文件，重新以 Word 開啟時看起來都正常，但只有少數文件在兩個應用程式中都正常。另外透過命令列比對 PDF 時，WordCraft 中的長表格讓一份 44 頁的預算報告延伸到 53 頁，而 ONLYOFFICE 則維持 44 頁。"
+      "h": "8a3e20665a64",
+      "t": "即使報告在 WordCraft 中跨頁方式不同，放回 Word 時可能看起來正確。如果你要寄 PDF，請檢查長表格的起訖位置。"
     },
     "rev:wordcraft:story:pictures-and-tables.heading": {
       "h": "a1e4868c95a7",
@@ -529,8 +509,8 @@
       "t": "Word 可以翻譯文件，WordCraft 則不行。"
     },
     "rev:wordcraft:note:runs-on-linux": {
-      "h": "8ab88f305408",
-      "t": "WordCraft 提供 Linux 桌面應用程式。我們無法確認 Microsoft 是否提供目前版本的 Linux 版 Word。"
+      "h": "3d4c5b72fab5",
+      "t": "WordCraft 提供 Linux 桌面應用程式。桌面版 Word 僅在 Windows 和 Mac 上執行，Microsoft 沒有 Linux 版本。網頁版 Word 是另一個版本。"
     },
     "rev:wordcraft:note:citations": {
       "h": "1994bb62b69f",
@@ -741,8 +721,48 @@
       "t": "兩者都能開啟、編輯並儲存 .docx 檔案。"
     },
     "rev:wordcraft:note:print": {
-      "h": "ee7f8a78391a",
-      "t": "在 Chrome 中，WordCraft 將第 2 和第 3 頁列印成 PDF。在 Agent-Native Desktop 中，按下 Print 沒有反應。Word 提供頁碼範圍選項，但我們沒有用它列印。"
+      "h": "a0e77757db06",
+      "t": "Word 讓你選擇頁面範圍。在 Agent-Native 中，請在 WordCraft 中選 Print，再從你的 PDF 檢視器列印。需要選取頁面時，請用 Chrome 的列印對話框。我們尚未透過 Agent-Native 驗證頁面範圍。"
+    },
+    "rev:wordcraft:slides[3].clip.alt": {
+      "h": "557798b1e2b6",
+      "t": "WordCraft 0.21.0 中一份虛構的四行 Harbor 檢核表備忘錄。選取三行檢核表項目並按下 Bullets，它們會變成縮排的項目符號清單；再按一次 Bullets 就恢復成普通行文。"
+    },
+    "rev:wordcraft:slides[4].credit.text": {
+      "h": "dc1b0c4ed9c6",
+      "t": "NASA、ESA、CSA 與 STScI"
+    },
+    "rev:wordcraft:slides[7].alt": {
+      "h": "199c9fffb533",
+      "t": "在 WordCraft 中把虛構三行信件的日期行加粗。"
+    },
+    "rev:wordcraft:slides[7].clip.alt": {
+      "h": "199c9fffb533",
+      "t": "在 WordCraft 中把虛構三行信件的日期行加粗。"
+    },
+    "hl:wordcraft[0].text": {
+      "h": "3c068a6a74db",
+      "t": "它沒有讓我那當機過，而且已有 90% 的功能到位。"
+    },
+    "hl:wordcraft[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:wordcraft[1].text": {
+      "h": "3d9ddc5c7ead",
+      "t": "…把文字改成標題讓它直接在我的 M4 MacBook 上當機，在此之前它還變得非常慢，完全無反應長達 3 分鐘。"
+    },
+    "hl:wordcraft[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:wordcraft[2].text": {
+      "h": "2664d17eb383",
+      "t": "我無法透過 ibus-unikey、m17n 輸入越南文"
+    },
+    "hl:wordcraft[2].source": {
+      "h": "3b4cf2f27654",
+      "t": "Linux app store reviews, 2026"
     }
   }
 }

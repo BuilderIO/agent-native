@@ -409,8 +409,8 @@
       "t": "必須先取得 SVG 副本。**它的 PDF 內是平面圖片**，放大時邊緣可能會變模糊。"
     },
     "alt:illustrator:compat.table.row[2].c[0]": {
-      "h": "2d46072aa6d7",
-      "t": "12 個 .ai 檔案中有 11 個成功開啟"
+      "h": "1159ea789b7e",
+      "t": "12 個檔案中有 11 個在 Inkscape 1.2.2 中開啟"
     },
     "alt:illustrator:compat.table.row[2].c[1]": {
       "h": "54c1de4b0947",
@@ -421,8 +421,8 @@
       "t": "SVG 保留了我們在 Inkscape 中所做的編輯"
     },
     "alt:illustrator:compat.table.row[2].c[3]": {
-      "h": "acbefca184ec",
-      "t": "Inkscape 成功開啟了 11 個含有 PDF 副本的檔案，但無法開啟較舊的 PostScript 檔案。我們尚未在新版中重做測試，也尚未將編輯過的 SVG 放回 Illustrator 檢查。"
+      "h": "bdea66b2a35f",
+      "t": "11 個有 PDF 副本的檔案全都開啟了，但一個較舊的 PostScript 檔案沒有。在 Inkscape 1.4.3 的另一項檢查中，**只有帶有 PDF 圖稿的地圖出現**。我們沒有把編輯過的 SVG 放回 Illustrator 檢查。"
     },
     "orig:illustrator:plans": {
       "h": "b7e6fa8904a8",
@@ -473,12 +473,12 @@
       "t": "如果您交付 PDF 或 SVG，**可選擇 VectorCraft 製作標誌、圖示、海報和地圖**。它能開啟許多較舊的 .ai 檔案，但如果客戶需要可編輯的 .ai 檔案，或您整天使用繪圖板創作，建議繼續使用 Illustrator。\n\n製作可編輯的 SVG 和多頁繪圖，可選擇 Inkscape。若只是偶爾需要修改圖示中的顏色、曲線或文字，可使用 SVG-Edit。\n\nSVG-Edit 的維護者正在尋找接手人，因此不建議用它處理長期工作。"
     },
     "cmp:illustrator:method": {
-      "h": "778bbb5325e9",
-      "t": "Illustrator 是自家格式的參考標準，因此我們沒有單獨測試它。在「整體」評分中，Illustrator 算滿分。\n\n我們在 Illustrator 中開啟每張已發布的繪圖，再匯出為 SVG 供其他應用程式使用。20 張繪圖中有 14 張原本就是 SVG。將匯出的繪圖在 Illustrator 中重新開啟時，有 20 張中的 7 張看起來已經不同。如果 Illustrator 自己顯示的 SVG 版本也有差異，我們就不計入。這個規則影響了每款應用程式的兩張繪圖。若不採用這項規則，SVG-Edit 仍會是 C，VectorCraft 則會有 20 張中的 9 張通過，而不是 11 張。兩種不同的 AI 模型比較了圖片。如果兩者意見不同，就由另一位讀者判定，他使用的模型與前兩者之一相同。在 SVG-Edit 中，20 張繪圖有 15 張看起來正確，其中 14 張保留了我們的編輯，13 張在 Illustrator 中重新開啟時也看起來正確。在 VectorCraft 中，12 張看起來正確，這 12 張都保留了我們的編輯，其中 11 張在 Illustrator 中重新開啟時也看起來正確。第 12 張在 VectorCraft 中看起來正確，但讀者對於將副本重新放回 Illustrator 後的結果看法不一，因此我們無法判定，VectorCraft 有 19 張明確結果。兩款應用程式分別在不同 Mac 的桌面瀏覽器中執行，因此安裝的字型不同；Illustrator 則在同一台 Mac 上重新開啟儲存的副本。繪圖必須在應用程式中看起來正確、在 Illustrator 中重新開啟時不需修復提示且保留我們的編輯，並且在 Illustrator 中仍看起來正確，才算通過。有一張繪圖因為也是這組中的另一張繪圖的一部分而排除，最後共計 20 張。\n\n在 Linux 上，我們曾試著用 Inkscape 1.2.2 開啟 12 個 Illustrator 檔案。在 1.4.3 中，我們只確認「Open」選單是否列出 .ai 檔案。\n\n我們對 VectorCraft .ai 支援的說明，依據的是其製作團隊提供的文件。"
+      "h": "db7686b2cde9",
+      "t": "Illustrator 是自家格式的基準，所以我們沒有另外測試它。它在總分中計為滿分。\n\n我們在 Illustrator 中開啟每一張已發表的圖稿，並匯出成 SVG 供其他應用程式使用。20 張中有 14 張原本就是 SVG。20 張匯出的圖稿中，有 7 張在我們於 Illustrator 重新開啟時就已經看起來不一樣了。我們不計那些 Illustrator 自家版本的 SVG 也會顯示的差異。這個規則決定了每個應用程式中的兩張圖稿。沒有這個規則，SVG-Edit 會保住它的 C，VectorCraft 的通過數會是 20 張中有 9 張，而不是 11 張。兩個不同的 AI 模型比較了這些圖片，意見不一致的地方由另一位檢視者決定，使用與前兩者之一相同的模型。在 SVG-Edit 中，20 張圖稿有 15 張看起來正確，其中 14 張保住了我們的編輯，13 張放回 Illustrator 後也看起來正確。在 VectorCraft 中，12 張看起來正確，12 張全都保住了我們的編輯，11 張放回 Illustrator 後也看起來正確。我們無法判斷第十二張，它在 VectorCraft 中看起來正確，但在 Illustrator 副本上我們的檢視者意見分歧，所以 VectorCraft 有 19 項明確結果。兩個應用程式在不同 Mac 上的桌面瀏覽器中執行，所以安裝的字型不同；Illustrator 在一台 Mac 上重新開啟儲存的副本。一張圖稿通過的條件是：它在該程式中看起來正確，在 Illustrator 中重新開啟時沒有修復提示且我們的編輯還在，並且在那裡仍然看起來正確。有一張圖稿被排除，因為它同時也是這組圖稿中另一張的一部分，所以剩下 20 張。\n\n12 個檔案的開啟次數來自 Linux 上的 Inkscape 1.2.2。我們另外在 Linux 上以預設 PDF 匯入設定（包括「Draw missing fonts」）在 Inkscape 1.4.3 中開啟了兩張國家公園管理局的地圖。我們沒有嘗試儲存並重新開啟這些地圖。\n\n我們關於 VectorCraft 的 .ai 支援的說法來自其開發者的文件。"
     },
     "cmp:illustrator:row:open-ai-files.note": {
-      "h": "5b6815c5a2d4",
-      "t": "VectorCraft 能開啟許多 .ai 檔案。含有效果、多個填色或某些筆刷的物件，會以一般形狀匯入。SVG-Edit 需要 SVG 檔案。Inkscape 1.4.3 的開啟視窗會列出 Illustrator 檔案，但我們只在較舊版本中實際測試過檔案。"
+      "h": "82231da3c82e",
+      "t": "VectorCraft 可以開啟許多 .ai 檔案。帶有特效、多重填色或某些筆刷的物件會以普通形狀匯入。SVG-Edit 需要 SVG。Linux 上的 Inkscape 1.4.3 保留了 Denali 地圖的圖層，但缺少其字型，標籤變成了形狀。Yosemite 檔案沒有 PDF 圖稿，所以只出現 Adobe 的通知。"
     },
     "cmp:illustrator:row:draw-and-reshape-curves.note": {
       "h": "afa72da0c7a7",
@@ -501,8 +501,8 @@
       "t": "只要變更一次樣式，所有使用該樣式的標題都會跟著更新。SVG-Edit 必須個別設定每段文字的格式。在 Inkscape 中，我們為兩個標題套用相同的 CSS 類別，便能一起變更。"
     },
     "cmp:illustrator:row:export-artwork.note": {
-      "h": "4a144ecf0158",
-      "t": "VectorCraft 和 SVG-Edit 都能將作品儲存為 SVG、PNG 和 PDF。SVG-Edit 匯出的 PDF 是平面圖片。我們尚未確認 Adobe Illustrator 是否能匯出 PNG。Inkscape 列出這三種格式，它的 PDF 保留了可編輯的圖形和文字。"
+      "h": "cf2e478e0cec",
+      "t": "Illustrator、VectorCraft 和 SVG-Edit 都能儲存 SVG、PNG 和 PDF 檔案。Inkscape 列出全部三種格式。SVG-Edit 的 PDF 是平面圖片，而 Inkscape 的保留了可編輯的形狀和文字。"
     },
     "cmp:illustrator:row:turn-a-picture-into-vector-shapes.note": {
       "h": "cec0c903748c",

@@ -431,6 +431,10 @@
     "gr:reviews/materialcraft:Substance 3D Designer:Performance.st": {
       "h": "51e3a01219f2",
       "t": "Non testé"
+    },
+    "rev:materialcraft:slides[0].alt": {
+      "h": "748949bf1687",
+      "t": "Un mur de pierre sur un cylindre et dans un aperçu plat à côté du graphe, avec Stones across réglé sur 11, Surface grain sur 0.55 et Gap width sur 2.50"
     }
   }
 }

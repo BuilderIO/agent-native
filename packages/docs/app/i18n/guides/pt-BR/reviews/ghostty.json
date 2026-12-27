@@ -599,6 +599,46 @@
     "rev:ghostty:note:mac-linux": {
       "h": "55a7ede4e62e",
       "t": "Warp e Ghostty têm versões para Mac e Linux."
+    },
+    "hl:ghostty[0].text": {
+      "h": "03ae59fca62f",
+      "t": "A maior parte do meu dia vive em terminais, e o Ghostty simplesmente parece rápido, limpo e fora do caminho no melhor sentido possível."
+    },
+    "hl:ghostty[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:ghostty[1].text": {
+      "h": "e8c0856de87e",
+      "t": "Acabei de conferir e o arquivo de configuração da minha configuração de terminal de uso diário tem 3 linhas."
+    },
+    "hl:ghostty[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:ghostty[2].text": {
+      "h": "57d6ee6172fb",
+      "t": "Provavelmente vou abandonar o Ghostty porque ele trava muito no Linux"
+    },
+    "hl:ghostty[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:ghostty[3].text": {
+      "h": "d0b4082617e1",
+      "t": "Tive que desistir do Ghostty por causa do problema de vazamento de memória dele."
+    },
+    "hl:ghostty[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:ghostty[4].text": {
+      "h": "7320f10faccb",
+      "t": "Eu gostava muito do Ghostty, mas tive que voltar para o iTerm porque (para minha surpresa) o Ghostty não tinha scrollback persistente, nem suporte a tmux, nem (acho) o daemon em segundo plano que mantém o app de UI do iTerm independente de suas sessões de shell e torna a reinicialização não disruptiva."
+    },
+    "hl:ghostty[4].source": {
+      "h": "3de26845a16d",
+      "t": "Lobsters, 2026"
     }
   }
 }

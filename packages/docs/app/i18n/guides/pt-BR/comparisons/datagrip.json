@@ -237,8 +237,8 @@
       "t": "Quão fácil é a mudança do DataGrip para o DBeaver?"
     },
     "alt:datagrip:app:dbeaver.rev.qa[0].a": {
-      "h": "388b79a61515",
-      "t": "**Fácil para conexões, desde que você tenha suas senhas.** Escolha File e depois Import, e selecione a pasta do projeto do DataGrip. Senhas e chaves SSH não são transferidas, então tenha-as à mão."
+      "h": "e0d1dba09b2e",
+      "t": "**Mantenha sua pasta de projeto do DataGrip.** O DBeaver documenta como importar conexões dela. Você precisará fornecer senhas e chaves SSH separadamente."
     },
     "alt:datagrip:app:dbeaver.rev.qa[0].sources[0]": {
       "h": "3761412b9347",
@@ -385,8 +385,8 @@
       "t": "Como o DBeaver importa conexões"
     },
     "alt:datagrip:compat.table.takeaway": {
-      "h": "c9cd6bcd6a51",
-      "t": "Seus dados permanecem no seu banco de dados; o que muda é o tratamento de conexões e quais recursos de comparação são gratuitos."
+      "h": "f092b33abaca",
+      "t": "DBeaver e DbGate abriram cada um todos os 10 arquivos SQL publicados. As notas de arquivo cobrem abrir esses arquivos, não executar consultas nem mover conexões."
     },
     "alt:datagrip:compat.table.col[0]": {
       "h": "946497bec32e",
@@ -413,16 +413,16 @@
       "t": "Lista as consultas afetadas por uma renomeação antes de você renomear, e escreve o script que alinha dois esquemas. Assinatura para trabalho remunerado."
     },
     "alt:datagrip:compat.table.row[1].c[0]": {
-      "h": "f306840407b9",
-      "t": "Ambos abrem"
+      "h": "144d0bf265b7",
+      "t": "SQL aberto, importação documentada"
     },
     "alt:datagrip:compat.table.row[1].c[1]": {
       "h": "f3e7615e2f8e",
       "t": "Estrutura listada gratuitamente"
     },
     "alt:datagrip:compat.table.row[1].c[2]": {
-      "h": "419bcf5b6747",
-      "t": "Importe a pasta do projeto do DataGrip (File e depois Import); **as senhas e chaves SSH precisam ser importadas separadamente**. A comparação de scripts correspondentes e de dados de tabelas inteiras exige o Enterprise ou o Ultimate."
+      "h": "20ec07a94166",
+      "t": "Para conexões, importe a pasta do projeto do DataGrip e **forneça senhas e chaves SSH separadamente**. Gerar um script para igualar esquemas ou comparar tabelas inteiras exige Enterprise ou Ultimate."
     },
     "alt:datagrip:compat.table.row[2].c[0]": {
       "h": "8c3e12edb678",

@@ -449,8 +449,8 @@
       "t": "Hacker News, 2024"
     },
     "rev:memos:rep:fb[0].q[3].text": {
-      "h": "cc7b66d00000",
-      "t": "Apple Notes는 데스크톱에서 왜 이럴까요? 표를 쓰면 마지막 몇 개 행이 흐려지기 시작합니다. 모든 메모에 있는 모든 표에서 이런 일이 생깁니다. 이 문제는 적어도 4년 동안 계속되고 있어요."
+      "h": "5bab58661b09",
+      "t": "표만 쓰면 마지막 몇 행이 서서히 사라지기 시작합니다. 모든 노트에서 쓰는 모든 표에 발생합니다."
     },
     "rev:memos:rep:fb[0].q[3].source": {
       "h": "b56190a7aca7",
@@ -503,6 +503,46 @@
     "rev:memos:note:format-text": {
       "h": "b2783f07f8ea",
       "t": "둘 다 제목, 굵은 글씨, 목록을 지원합니다. Memos에는 서식 도구 모음과 단축키가 있고 Markdown도 사용할 수 있습니다."
+    },
+    "hl:memos[0].text": {
+      "h": "2dddb04b6d00",
+      "t": "시간을 일급 기능으로 만드는 것처럼 보이는 노트 앱에 완전히 몰입한 것은 이번이 처음입니다"
+    },
+    "hl:memos[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "hl:memos[1].text": {
+      "h": "325f0ad65820",
+      "t": "이건 그냥 개인 Twitter로, 빠른 메모와 생각을 남기기에 사랑스럽습니다."
+    },
+    "hl:memos[1].source": {
+      "h": "74ecb215a6cf",
+      "t": "Bluesky, 2025년 3월"
+    },
+    "hl:memos[2].text": {
+      "h": "534ba9b99d7f",
+      "t": "지난 6개월 동안 Tailnet에서 https://usememos.com/를 직접 호스팅해 왔는데 문제없이 아주 잘 작동하고 있습니다"
+    },
+    "hl:memos[2].source": {
+      "h": "093ff09c5db1",
+      "t": "Lemmy, 2026년 9월"
+    },
+    "hl:memos[3].text": {
+      "h": "1dce1eeaab02",
+      "t": "마지막으로 usememos를 시도했을 때는 노트를 어떻게 내보내는지 알 수 없어서 기분이 좋지 않았습니다"
+    },
+    "hl:memos[3].source": {
+      "h": "e37973a1dc15",
+      "t": "Lemmy, 2025년 8월"
+    },
+    "hl:memos[4].text": {
+      "h": "971c46bbedec",
+      "t": "최근에 제 memos 인스턴스에서 다른 사용자들이 제가 공유한 노트를 편집할 수 없다는 것을 발견했습니다. 목록의 체크마크 표시조차 할 수 없습니다"
+    },
+    "hl:memos[4].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     }
   }
 }

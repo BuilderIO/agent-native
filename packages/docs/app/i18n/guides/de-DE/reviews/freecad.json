@@ -69,16 +69,16 @@
       "t": "**Prüfen Sie den Werkzeugweg vor dem Fräsen.** In der Frässimulation sehen Sie, ob Material stehen bleibt, das der Fräser abtragen sollte."
     },
     "rev:freecad:v.bad[0]": {
-      "h": "4ea60fdf408c",
-      "t": "**Fragen Sie nach STEP und prüfen Sie dann die Geometrie.** FreeCAD lehnte unser SOLIDWORKS-Ventil zweimal ab. Bei einer separaten Prüfung per Skript stufte FreeCAD die Geometrie eines Motors als gültig ein, gab ihr aber ein negatives Volumen, als wir die STEP-Kopie erneut öffneten."
+      "h": "6e6997d066fe",
+      "t": "**Fordern Sie STEP an und prüfen Sie dann die Form.** FreeCAD konnte unser SOLIDWORKS-Ventil nicht öffnen, und ein Motor, den es als gültig bezeichnete, hatte beim erneuten Öffnen der STEP-Datei ein negatives Volumen."
     },
     "rev:freecad:v.bad[1]": {
-      "h": "f567c2f1d4ce",
-      "t": "**Prüfen Sie das Bauteil und den angezeigten Wert.** Als wir eine geänderte Motorhalterung erneut öffneten, war das neue Maß noch vorhanden, aber eine abgerundete Kante hatte ihre Referenz verloren. Beim Öffnen eines älteren FreeCAD-Bauteils schlug die Konvertierung fehl, bevor wir es bearbeiten konnten."
+      "h": "e34c47d30f71",
+      "t": "**Eine Änderung kann einen anderen Teil des Entwurfs zerbrechen.** Unsere Motorhalterung behielt ihre neuen Abmessungen, verlor aber den Verweis auf eine gerundete Kante. Eine ältere Datei ließ sich überhaupt nicht konvertieren."
     },
     "rev:freecad:v.bad[2]": {
-      "h": "c5c0e6361e27",
-      "t": "**Planen Sie Zeit für die Einrichtung der Blechwerkzeuge ein.** Als FreeCADs Addon Manager den Katalog nicht laden konnte, mussten wir das kostenlose SheetMetal-Add-on und ein Python-Paket separat installieren."
+      "h": "d8c32244adcc",
+      "t": "**Blech braucht zusätzliche Einrichtung.** Als sich der Katalog von FreeCAD nicht laden ließ, mussten wir das SheetMetal-Add-on und ein Python-Paket von Hand installieren."
     },
     "rev:freecad:v.bad[3]": {
       "h": "9de0d3cc1c00",

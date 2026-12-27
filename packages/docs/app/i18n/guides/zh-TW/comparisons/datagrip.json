@@ -237,8 +237,8 @@
       "t": "從 DataGrip 搬到 DBeaver 有多容易？"
     },
     "alt:datagrip:app:dbeaver.rev.qa[0].a": {
-      "h": "388b79a61515",
-      "t": "**只要你有密碼，連線部分就容易。**選擇「檔案」，再選「匯入」，並選取你的 DataGrip 專案資料夾。密碼和 SSH 金鑰不會帶過去，所以請先備好。"
+      "h": "e0d1dba09b2e",
+      "t": "**保留你的 DataGrip 專案資料夾。** DBeaver 有文件說明如何從中匯入連線。你需要另外提供密碼和 SSH 金鑰。"
     },
     "alt:datagrip:app:dbeaver.rev.qa[0].sources[0]": {
       "h": "3761412b9347",
@@ -385,8 +385,8 @@
       "t": "DBeaver 如何匯入連線"
     },
     "alt:datagrip:compat.table.takeaway": {
-      "h": "c9cd6bcd6a51",
-      "t": "你的資料留在你的資料庫裡；變的是連線處理方式，以及哪些比對功能是免費的。"
+      "h": "f092b33abaca",
+      "t": "DBeaver 和 DbGate 都開啟了全部 10 個已發表的 SQL 檔案。檔案等級涵蓋的是開啟那些檔案，而不是執行查詢或搬移連線。"
     },
     "alt:datagrip:compat.table.col[0]": {
       "h": "946497bec32e",
@@ -413,16 +413,16 @@
       "t": "列出重新命名會影響的查詢，再寫出讓兩個結構描述一致的腳本。付費工作需要訂閱。"
     },
     "alt:datagrip:compat.table.row[1].c[0]": {
-      "h": "f306840407b9",
-      "t": "兩者都能開啟"
+      "h": "144d0bf265b7",
+      "t": "SQL 已開啟，匯入已有文件"
     },
     "alt:datagrip:compat.table.row[1].c[1]": {
       "h": "f3e7615e2f8e",
       "t": "結構差異列出是免費的"
     },
     "alt:datagrip:compat.table.row[1].c[2]": {
-      "h": "419bcf5b6747",
-      "t": "匯入 DataGrip 專案資料夾（選擇 File，再選 Import）；**密碼和 SSH 金鑰需要另外處理**。比對相符的指令碼和整個資料表的資料比較功能需要 Enterprise 或 Ultimate。"
+      "h": "20ec07a94166",
+      "t": "連線方面，請匯入 DataGrip 專案資料夾，並**另外提供密碼和 SSH 金鑰**。產生符合綱要的指令碼或比較完整資料表需要 Enterprise 或 Ultimate。"
     },
     "alt:datagrip:compat.table.row[2].c[0]": {
       "h": "8c3e12edb678",

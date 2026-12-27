@@ -597,8 +597,8 @@
       "t": "Der Abschnitt in LibreCAD zeigt jetzt 47; die Schultern an der Stelle der früher rechtwinkligen Stufe sind schräg"
     },
     "cmp:autocad:gridIntro": {
-      "h": "3fbfa3b97d67",
-      "t": "Prüfen Sie zuerst die Dateiformate. **CADCraft in Agent-Native kann keine DWG öffnen und keine verknüpften Zeichnungen laden.** Die Bewertungen für DWG, verknüpfte Tabellen und verknüpfte Zeichnungen beziehen sich auf die Desktop-App. QCAD Community erhält die halbe Punktzahl für fünf Werkzeuge, die QCAD Professional erfordern. Dazu gehören DWG-Dateien, Kopien entlang eines Pfads, Bemaßungsstile, Blattansichtsfenster und verknüpfte Zeichnungen. In diesen Zeilen vergleichen wir jede App mit den professionellen Werkzeugen von AutoCAD. Bei einfachen 2D-Plänen sollten Sie zuerst auf Ebenen, Blöcke, Fangfunktionen und DXF achten."
+      "h": "2dfdc9226930",
+      "t": "**CADCraft in Agent-Native kann DWG nicht öffnen oder verknüpfte Zeichnungen laden.** Seine Punktzahlen für DWG, verknüpfte Tabellen und verknüpfte Zeichnungen umfassen die gesonderte Desktop-App.\n\nQCAD Community erhält einen halben Punkt für fünf Tools, die QCAD Professional erfordern. Diese decken DWG-Dateien, Kopien entlang eines Pfades, Bemaßungsstile, Blatt-Ansichtsfenster und verknüpfte Zeichnungen ab.\n\nBeginnen Sie für einfache 2D-Pläne mit Ebenen, Blöcken, Fangfunktionen und DXF."
     },
     "cmp:autocad:takeaway": {
       "h": "1815748794c2",
@@ -769,8 +769,8 @@
       "t": "Am 26. Dezember 2026 haben wir jeden Vorgang dreimal auf einem Ubuntu-24.04-Cloudcomputer mit 16 virtuellen CPUs und einer NVIDIA L4 ausgeführt. LibreCAD 2.2.1.7 und QCAD Community 3.33.1 haben wir aus dem öffentlichen Quellcode ihrer Hersteller erstellt. Beide verwendeten Qt 5.15.13. Wir haben dieselbe 28,8 MB große DXF mit 300.000 Objekten auf sechs Ebenen verwendet. Beim Öffnen haben wir bis zum Erscheinen der vollständigen Zeichnung gemessen, einschließlich des zusätzlichen Befehls Zoom Auto in LibreCAD. Zum Anpassen der Zeichnung haben wir die Wartezeiten aus vier Nahansichten addiert. Für das Verschieben haben wir die Wartezeiten zum Auswählen aller Elemente, zum Aufrufen von Move, zur Eingabe des Start- und Endpunkts und zum Bestätigen addiert, einschließlich des Öffnens des Menüs in LibreCAD. Wir haben alles um 420 Einheiten nach rechts und 297 nach oben verschoben. Nach jedem Befehl haben wir bis zur letzten sichtbaren Änderung gemessen. CADCraft 0.21.0 lief im selben Linux-System in Chrome for Testing 159.0.8154.112. QCAD und CADCraft zeigten beim Öffnen die gesamte Zeichnung. Alle drei Durchläufe wurden berücksichtigt. Gemessen wird eine einzelne große Zeichnung."
     },
     "cmp:autocad:add[0].gn[CADCraft]": {
-      "h": "73c6e2130f71",
-      "t": "CADCraft erhält hier eine B-Note und auf der eigenen Seite eine A-Note. Wir haben CADCraft unter Linux in Chrome for Testing mit LibreCAD und QCAD Community verglichen. Auf dem Mac haben wir es mit AutoCAD verglichen. Daher sind die beiden Noten nicht vergleichbar."
+      "h": "73c2e9361c51",
+      "t": "CADCraft erhielt ein B unter Linux gegen LibreCAD und QCAD Community. Es erhielt ein A in einem gesonderten Mac-Test gegen AutoCAD. Die beiden Noten sind nicht vergleichbar."
     },
     "cmp:autocad:qa[0][0]": {
       "h": "1f17388fe4d1",

@@ -25,8 +25,8 @@
       "t": "AppFlowy는 Notion과 비교해 어떻게 느껴질까요?"
     },
     "rev:appflowy:body": {
-      "h": "92d073420cd7",
-      "t": "**프로젝트는 메모 페이지로 시작할 수 있습니다.** Notion에서처럼 작업의 각 부분을 위한 페이지를 만들고 사진 옆에 체크리스트를 배치하세요."
+      "h": "d18468b4563c",
+      "t": "**어느 앱에서든 캘린더로 프로젝트를 계획할 수 있습니다.** 여기에서 AppFlowy는 전시 날짜를, Notion은 마케팅 캠페인을 보여 줍니다.\n\n자세한 내용은 작업의 각 부분마다 페이지를 중첩하고 Notion에서처럼 그림 옆에 체크리스트를 두면 됩니다."
     },
     "rev:appflowy:result": {
       "h": "2d4e2d150aa4",
@@ -97,20 +97,16 @@
       "t": "AppFlowy 표에 호쿠사이 판화 8점이 있고 방과 상태를 나타내는 색상 태그가 표시된 모습"
     },
     "rev:appflowy:slides[0].alt": {
-      "h": "7b7a1f54bc94",
-      "t": "AppFlowy 한 페이지에 호쿠사이의 큰 파도 일부, 체크리스트, 판화 표가 표시된 모습"
+      "h": "e2e1d26dda4b",
+      "t": "AppFlowy 캘린더의 날짜별 전시 작업."
     },
     "rev:appflowy:slides[1].alt": {
-      "h": "6b7fd5c528f1",
-      "t": "Text & Markdown과 CSV 두 가지 선택지가 표시된 AppFlowy 가져오기 창"
+      "h": "7b7a1f54bc94",
+      "t": "한 페이지에 호쿠사이의 Great Wave 일부, 체크리스트, 그리고 판화 표가 있는 AppFlowy"
     },
     "rev:appflowy:slides[2].alt": {
-      "h": "6e6ad6bb7bc1",
-      "t": "AppFlowy에서 만든 Harbor Crew 체크리스트. “Check bikes on MV Alder” 항목을 완료 표시했다가 해제한 모습."
-    },
-    "rev:appflowy:slides[2].clip.alt": {
-      "h": "6e6ad6bb7bc1",
-      "t": "AppFlowy에서 만든 Harbor Crew 체크리스트. “Check bikes on MV Alder” 항목을 완료 표시했다가 해제한 모습."
+      "h": "6b7fd5c528f1",
+      "t": "Text & Markdown과 CSV라는 선택지 두 개가 있는 AppFlowy 가져오기 창"
     },
     "rev:appflowy:perf": {
       "h": "51f63282ac1b",
@@ -443,6 +439,30 @@
     "rev:appflowy:note:format-pages": {
       "h": "9972eb490b37",
       "t": "두 앱 모두 제목, 목록, 체크박스, 이미지를 지원합니다. 사용한 Notion 페이지에는 네 가지가 모두 포함되어 있었습니다."
+    },
+    "rev:appflowy:slides[3].alt": {
+      "h": "6e6ad6bb7bc1",
+      "t": "AppFlowy의 만들어낸 Harbor Crew 체크리스트. \"MV Alder에서 자전거 점검하기\"에 체크가 됐다가 해제됩니다."
+    },
+    "rev:appflowy:slides[3].clip.alt": {
+      "h": "6e6ad6bb7bc1",
+      "t": "AppFlowy의 만들어낸 Harbor Crew 체크리스트. \"MV Alder에서 자전거 점검하기\"에 체크가 됐다가 해제됩니다."
+    },
+    "hl:appflowy[0].text": {
+      "h": "51e35c7e288b",
+      "t": "계획, 할 일 목록, 프로젝트 정리 등을 만드는 데 좋습니다."
+    },
+    "hl:appflowy[0].source": {
+      "h": "9ba3cbbb17ad",
+      "t": "Linux app store, 2024"
+    },
+    "hl:appflowy[1].text": {
+      "h": "da065c900e6a",
+      "t": "예전에는 잘 작동했는데 최근 업데이트 이후 제 시스템에서 완전히 망가졌고, 삭제 후 재설치해도 문제가 해결되지 않았습니다."
+    },
+    "hl:appflowy[1].source": {
+      "h": "f8d8d3ab1734",
+      "t": "Linux app store, 2026"
     }
   }
 }

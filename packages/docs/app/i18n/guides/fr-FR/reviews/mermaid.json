@@ -169,8 +169,8 @@
       "t": "Ce que vous apportez"
     },
     "rev:mermaid:compat.table.takeaway": {
-      "h": "e55a69728eb0",
-      "t": "Gardez le texte Mermaid avec votre projet et envoyez un nouveau lien après chaque modification."
+      "h": "df1a50e1675f",
+      "t": "La note ne couvre que l’ouverture des fichiers Mermaid. Nous n’avons pas vérifié ce qui survit à un transfert depuis Lucidchart."
     },
     "rev:mermaid:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -181,28 +181,28 @@
       "t": "À quoi s’attendre"
     },
     "rev:mermaid:compat.table.row[0].c[0]": {
-      "h": "31eb0c2ec6ce",
-      "t": "Documenté, mais non testé ici"
+      "h": "55c3b16c903d",
+      "t": "10 sur 10 affichés"
     },
     "rev:mermaid:compat.table.row[0].c[1]": {
-      "h": "ea9c1d37d93e",
-      "t": "Lucid indique que les utilisateurs payants de Lucidchart peuvent coller du texte Mermaid compatible et le modifier comme du code. « Disconnect from code » transforme le diagramme en formes que vous pouvez déplacer. Les couloirs ne figurent pas dans la liste des éléments pris en charge par Lucid. Nous n’avons pas testé cette fonction."
+      "h": "6c83190a8a64",
+      "t": "Les dix organigrammes publiés se sont tous affichés dans Mermaid Live Editor. Aucun ne venait de Lucidchart."
     },
     "rev:mermaid:compat.table.row[1].c[0]": {
+      "h": "31eb0c2ec6ce",
+      "t": "Documenté, non testé ici"
+    },
+    "rev:mermaid:compat.table.row[1].c[1]": {
+      "h": "ea9c1d37d93e",
+      "t": "Lucid indique que les utilisateurs payants de Lucidchart peuvent coller du texte Mermaid pris en charge et le modifier comme du code. « Disconnect from code » transforme le diagramme en formes déplaçables. Les swimlanes ne figurent pas sur la liste prise en charge de Lucid. Nous n’avons pas testé cela."
+    },
+    "rev:mermaid:compat.table.row[2].c[0]": {
       "h": "4c3a2c0884d1",
       "t": "Via Lucid MCP, non testé"
     },
-    "rev:mermaid:compat.table.row[1].c[1]": {
-      "h": "90aee3934345",
-      "t": "Le menu d’exportation de Lucidchart ne propose pas Mermaid. Le serveur MCP de Lucid peut exporter un diagramme existant en code Mermaid à enregistrer au format .mmd, mais nous n’avons pas utilisé cette méthode. **Nous n’avons pas vérifié ce qui est conservé**. La première étape fonctionne : les 10 organigrammes .mmd publiés que nous avons ouverts avec Open MMD file se sont affichés dans cet éditeur."
-    },
-    "rev:mermaid:compat.table.row[2].c[0]": {
-      "h": "c72ec2682ba5",
-      "t": "Instantané au moment du partage"
-    },
     "rev:mermaid:compat.table.row[2].c[1]": {
-      "h": "d68512ff1642",
-      "t": "Les notes de partage de l’éditeur indiquent qu’**un lien conserve le diagramme tel qu’il était au moment du partage**."
+      "h": "aa72c7aece8e",
+      "t": "Le menu d’export de Lucidchart ne liste pas Mermaid. Le serveur MCP de Lucid peut exporter un diagramme sous forme de code Mermaid à enregistrer en .mmd, mais nous n’avons pas essayé cette voie."
     },
     "rev:mermaid:story:sequence.heading": {
       "h": "437f166c930c",
@@ -589,12 +589,12 @@
       "t": "Pas encore testable"
     },
     "gr:reviews/mermaid:Mermaid Live Editor:Development.s": {
-      "h": "7d8d5f6f4b7c",
-      "t": "Nous n’avons pas trouvé de versions datées pour Mermaid Live Editor lui-même, indépendamment du langage de diagrammes qu’il utilise."
+      "h": "4fd1573def43",
+      "t": "Nous avons confirmé des changements de Mermaid Live Editor dans sept mois. Nous n’avons pas pu vérifier de mises à jour de l’éditeur lui-même dans les cinq autres."
     },
     "gr:reviews/mermaid:Mermaid Live Editor:Development.st": {
-      "h": "987258b91c64",
-      "t": "Aucune version datée"
+      "h": "5f1009f86533",
+      "t": "Aucun enregistrement public"
     },
     "gr:reviews/mermaid:Mermaid Live Editor:Performance.s": {
       "h": "9922ce507d89",
@@ -603,6 +603,14 @@
     "gr:reviews/mermaid:Mermaid Live Editor:Performance.st": {
       "h": "6cd49c0652e4",
       "t": "Pas encore testable"
+    },
+    "rev:mermaid:compat.table.row[3].c[0]": {
+      "h": "c72ec2682ba5",
+      "t": "Instantané au moment du partage"
+    },
+    "rev:mermaid:compat.table.row[3].c[1]": {
+      "h": "d68512ff1642",
+      "t": "Les notes de partage de l’éditeur indiquent qu’**un lien conserve le diagramme tel qu’il était quand vous l’avez partagé**."
     }
   }
 }

@@ -643,6 +643,38 @@
     "rev:opencode:note:desktop-app": {
       "h": "f75e4c2bf7f0",
       "t": "لدى كليهما تطبيقات لسطح المكتب، لذا يمكنك العمل خارج الطرفية أيضًا."
+    },
+    "hl:opencode[0].text": {
+      "h": "7e4c9a4bf4d4",
+      "t": "أستخدم opencode مع نماذج Qwen 3.6 أو GLM 4.7 المحلية، تعمل في llama.cpp، وأنا راضٍ جدا عنه في أعمال ترميز وتحليل كود كثيرة."
+    },
+    "hl:opencode[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News، 2026"
+    },
+    "hl:opencode[1].text": {
+      "h": "2a32ed584c4b",
+      "t": "أستخدم فقط نماذج OpenCode المجانية واشتراكا عرضيا بـ 20$ من OpenAi أو Anthropic. وأحصل على منتجات كاملة/عامل منهم."
+    },
+    "hl:opencode[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News، 2026"
+    },
+    "hl:opencode[2].text": {
+      "h": "19cd7d8ea04b",
+      "t": "كنت أستخدم OpenCode لاستخدام API الخاص بي، لكن هناك مشكلات كثيرة لم تُصلح ومشكلات غريبة كثيرة تعبت من العمل حولها، فانتقلت إلى Oh my Pi."
+    },
+    "hl:opencode[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News، 2026"
+    },
+    "hl:opencode[3].text": {
+      "h": "2618a4cab086",
+      "t": "آخر مرة جرّبت فيها OpenCode كانت على VPS صغير توقف عن الاستجابة عندما حاول OpenCode التهام أكثر من 2GB من RAM عند الإقلاع."
+    },
+    "hl:opencode[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News، 2026"
     }
   }
 }

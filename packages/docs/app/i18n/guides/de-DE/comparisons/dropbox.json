@@ -601,8 +601,8 @@
       "t": "Syncthing: Von anderen Entwicklern erstellt. Nextcloud: Der Anbieter entwickelt die Android-App, aber laut Handbuch ist die bidirektionale Synchronisierung auf Android noch nicht vollständig umgesetzt. Google Drive: Der Anbieter entwickelt eine Android-App."
     },
     "cmp:dropbox:row:straight-across-your-home-or-office-network.note": {
-      "h": "e0e6cd250639",
-      "t": "Dropbox: Nicht in der Mac-Version, die Dropbox empfiehlt. Nextcloud: Computer synchronisieren sich mit Ihrem Server, nicht direkt miteinander. Ein Server zu Hause hält diese Übertragungen in Ihrem Netzwerk. Wir konnten nicht bestätigen, ob Google Drive direkt zwischen Computern in Ihrem Netzwerk synchronisiert."
+      "h": "99b8bba6c443",
+      "t": "Dropbox: Nicht in der Mac-Version, die Dropbox empfiehlt. Nextcloud: Computer synchronisieren mit Ihrem Server, nicht direkt miteinander. Ein Server zu Hause hält diese Übertragungen in Ihrem Netzwerk. Google Drive synchronisiert jeden Computer mit Googles Cloud, sodass zwei Computer in einem Netzwerk immer noch über die Server von Google laufen."
     },
     "cmp:dropbox:row:no-storage-limit.note": {
       "h": "e64b4fe54bf9",

@@ -21,8 +21,8 @@
       "t": "¿Qué aspecto tiene Agent-Native Calendar?"
     },
     "rev:calendar:body": {
-      "h": "b7761728b8b2",
-      "t": "La vista semanal usa bloques de colores, muy parecidos a los de Google Calendar. **Las horas sugeridas que aparecen debajo proceden de Focus Blocks**, un mod opcional."
+      "h": "95b64ff10023",
+      "t": "La cuadrícula semanal usa bloques de colores muy parecidos a Google Calendar. **El panel de solapamientos de abajo procede de Conflict Preview, y los horarios sugeridos de arriba proceden de Focus Blocks**, ambas mods opcionales."
     },
     "rev:calendar:result": {
       "h": "173ce84fffb8",
@@ -277,16 +277,16 @@
       "t": "Sin puntuación"
     },
     "gr:reviews/calendar:Agent-Native Calendar:Performance.s": {
-      "h": "46c7ff17af4a",
-      "t": "Aún no hemos cronometrado estas aplicaciones. Google Calendar funciona con los servidores de Google, así que para que la prueba sea justa hay que evitar que la conexión a Internet determine el resultado."
+      "h": "ae8725e99c92",
+      "t": "Preparamos una prueba con 5,000 eventos inventados para ambas aplicaciones, pero se detuvo en Google Calendar antes de que pudiéramos cronometrar el primer trabajo. Así que aún no tenemos tiempos para comparar."
     },
     "gr:reviews/calendar:Agent-Native Calendar:Performance.st": {
       "h": "51e3a01219f2",
       "t": "No probado"
     },
     "gr:reviews/calendar:Agent-Native Calendar:User feedback.s": {
-      "h": "7d54035ebbb5",
-      "t": "No hemos verificado las 10 opiniones de primera mano necesarias para puntuar las opiniones de los usuarios de Agent-Native Calendar."
+      "h": "0e5dbb37b3a8",
+      "t": "No encontramos informes recientes de primera mano sobre Agent-Native Calendar de personas externas al equipo de Agent-Native. Una nota necesita 10."
     },
     "gr:reviews/calendar:Agent-Native Calendar:User feedback.st": {
       "h": "a1854e1350e4",
@@ -309,8 +309,8 @@
       "t": "Sin registro público"
     },
     "gr:reviews/calendar:Google Calendar:Performance.s": {
-      "h": "46c7ff17af4a",
-      "t": "Todavía no hemos cronometrado estas apps. Google Calendar funciona con los servidores de Google, así que una prueba justa debe evitar que la conexión a internet determine el resultado."
+      "h": "ae8725e99c92",
+      "t": "Preparamos una prueba con 5,000 eventos inventados para ambas aplicaciones, pero se detuvo en Google Calendar antes de que pudiéramos cronometrar el primer trabajo. Así que aún no tenemos tiempos para comparar."
     },
     "gr:reviews/calendar:Google Calendar:Performance.st": {
       "h": "51e3a01219f2",
@@ -409,8 +409,8 @@
       "t": "¿Puedo añadir una herramienta que falte a Agent-Native Calendar?"
     },
     "rev:calendar:qa[6][1]": {
-      "h": "712b6520eec6",
-      "t": "**Conflict Preview, Focus Blocks y Meeting Briefs están disponibles como mods.** Marcan eventos que coinciden y proponen horarios alternativos, sugieren huecos libres de entre 60 y 120 minutos para concentrarte como borradores y preparan informes privados de reuniones, aunque no los hemos probado en directo."
+      "h": "ba2eb441959f",
+      "t": "**Conflict Preview, Focus Blocks y Pre-Meeting Briefs están listos para usarse como mods.** Marcan eventos solapados con horarios alternativos, sugieren huecos libres de 60 a 120 minutos para concentrarse como borradores y preparan resúmenes privados de reuniones, aunque no los hemos probado en vivo."
     },
     "rev:calendar:qa[6][2]": {
       "h": "545a1701f224",

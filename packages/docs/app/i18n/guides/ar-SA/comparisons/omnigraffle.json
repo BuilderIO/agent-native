@@ -728,21 +728,13 @@
       "h": "00ce8159e51f",
       "t": "كل ما في OmniGraffle Standard وPro"
     },
-    "gr:alternatives/omnigraffle:Excalidraw:Development.s": {
-      "h": "f82d7b4ce3c8",
-      "t": "تشمل الإصدارات المؤرخة التي عثرنا عليها مكتبة الرسومات والخدمة المدفوعة في Excalidraw، ولم نعثر على سجل مؤرخ لتطبيق الويب المجاني."
-    },
-    "gr:alternatives/omnigraffle:Excalidraw:Development.st": {
-      "h": "987258b91c64",
-      "t": "لا توجد إصدارات مؤرخة"
-    },
     "gr:alternatives/omnigraffle:Graphviz Online:Development.s": {
-      "h": "b57379e3c5fa",
-      "t": "لم نعثر على إصدارات مؤرخة لـ Graphviz Online نفسه، وهو محرر الويب المستخدم هنا."
+      "h": "2ca086dbfb2c",
+      "t": "أكدنا تحديثًا في مارس لـ Graphviz Online. ولم نتمكن من التحقق من تحديثات محرر الويب في الأشهر الأحد عشر الأخرى."
     },
     "gr:alternatives/omnigraffle:Graphviz Online:Development.st": {
-      "h": "987258b91c64",
-      "t": "لا توجد إصدارات مؤرخة"
+      "h": "5f1009f86533",
+      "t": "لا يوجد سجل عام"
     },
     "gr:alternatives/omnigraffle:Graphviz Online:Performance.s": {
       "h": "f2a817bed0cf",
@@ -753,8 +745,8 @@
       "t": "لا يمكن اختباره بعد"
     },
     "gr:alternatives/omnigraffle:Graphviz Online:User feedback.s": {
-      "h": "6faf9950de38",
-      "t": "عثرنا على آراء حول Graphviz، لكن لم نعثر على آراء حديثة لمستخدمين تصف تجربتهم مع محرر الويب هذا."
+      "h": "e78565bbc1b0",
+      "t": "وجدنا 3 تقارير مباشرة حول Graphviz Online. وتحتاج الدرجة إلى 10."
     },
     "gr:alternatives/omnigraffle:Graphviz Online:User feedback.st": {
       "h": "a1854e1350e4",

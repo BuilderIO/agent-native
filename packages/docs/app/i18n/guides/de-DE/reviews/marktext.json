@@ -353,8 +353,8 @@
       "t": "Nutzer haben darum bei beiden Apps gebeten. Die Anfragen sind noch offen."
     },
     "rev:marktext:note:daily-count": {
-      "h": "26910e488abf",
-      "t": "Beide Apps zählen die Wörter in einem Dokument. Im Code von MarkText haben wir keine Tagesgesamtzahl gefunden. In der Anleitung von Typora wird sie nicht erwähnt, und da der Quellcode nicht öffentlich ist, können wir nicht ausschließen, dass es sie gibt."
+      "h": "a8cc39ca9e80",
+      "t": "Beide zählen die Wörter in einem Dokument. Wir fanden keine Tagessumme im Code von MarkText, und Typora hat auch keine eingebaute: seine Anleitung führt nur Dokumentenzahlen auf. Das Writing Stats-Add-on seiner Hersteller zählt die Wörter, die Sie jeden Tag schreiben, benötigt aber die Typora 2.0 Beta."
     },
     "rev:marktext:note:format-in-place": {
       "h": "7b0fef41cb4a",

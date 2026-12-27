@@ -92,10 +92,6 @@
       "h": "8def77b8f98f",
       "t": "نص محدد أسفل العنوان في IT-Wallet. يحذر OpenPencil من أن خمسة خطوط غير متوفرة أو تم استبدالها."
     },
-    "rev:openpencil:slides[0].clip.alt": {
-      "h": "0bf34024dfb1",
-      "t": "بطاقة عبّارة افتراضية بعنوان Weekend في OpenPencil. عند تحديد شارة Boarding البرتقالية والنقر على علامة الجمع بجانب Fill، تُضاف تعبئة رمادية تغطي اللون البرتقالي. يعيدك خيار Undo في قائمة Edit إلى اللون البرتقالي."
-    },
     "rev:openpencil:slides[1].alt": {
       "h": "0bf34024dfb1",
       "t": "بطاقة عبارة Weekend مختلقة في OpenPencil. يؤدي تحديد شارة Boarding البرتقالية والنقر على علامة الزائد بجانب Fill إلى إضافة تعبئة رمادية تغطي اللون البرتقالي. التراجع من قائمة Edit يعيد اللون البرتقالي."
@@ -579,14 +575,6 @@
     "gr:reviews/openpencil:Figma:Performance.st": {
       "h": "51e3a01219f2",
       "t": "لم يُختبر"
-    },
-    "gr:reviews/openpencil:OpenPencil:User feedback.s": {
-      "h": "3ff8c6866903",
-      "t": "تحققنا من أقل من 10 آراء مباشرة حول محرر التصميم OpenPencil، لذلك لم نقيّم آراء المستخدمين."
-    },
-    "gr:reviews/openpencil:OpenPencil:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "تقارير قليلة جدًا"
     },
     "gr:reviews/openpencil:Agent-Native Design:Performance.s": {
       "h": "14c0a670aa49",

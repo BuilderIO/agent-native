@@ -21,24 +21,24 @@
       "t": "O Agent-Native Clips é parecido com o Loom?"
     },
     "rev:clips:body": {
-      "h": "0ea870454c77",
-      "t": "Assim como no Loom, **você grava a tela, para e envia um link.**\n\n**Cada gravação tem sua própria página**, onde as pessoas podem reagir ou comentar em um momento específico do vídeo."
+      "h": "7f1acacee100",
+      "t": "**Você grava sua tela, para e envia um link**, exatamente como no Loom. Cada gravação tem sua própria página onde as pessoas podem reagir ou deixar um comentário em um momento específico do vídeo."
     },
     "rev:clips:result": {
       "h": "0244c9947af8",
       "t": "**Você pode cortar e dividir gravações na linha do tempo de graça.** O armazenamento e os recursos de IA podem ter custo extra."
     },
     "rev:clips:snag": {
-      "h": "23bc2ffa8258",
-      "t": "**Continue usando o Loom para demonstrações pelo celular.** Não encontramos um app do Clips para gravar a tela do celular."
+      "h": "4fdc8a692cda",
+      "t": "**Você precisa ativar o editor primeiro**, porque ele ainda é uma prévia."
     },
     "rev:clips:comparison": {
       "h": "5697d03daef4",
       "t": "Recursos"
     },
     "rev:clips:tradeoff": {
-      "h": "1902245bf634",
-      "t": "O Loom armazena seus vídeos para você.\n\n**No Clips, você pode cortar gravações e adicionar senhas de graça.** A extensão gratuita do Chrome pode incluir registros do navegador nos relatórios de bugs. O Loom cobra por esses recursos.\n\nO Loom gera transcrições em todos os planos. O Clips tenta transcrever primeiro no seu dispositivo e pode usar créditos de IA como alternativa."
+      "h": "99172e9c352a",
+      "t": "**O Clips permite cortar gravações e adicionar senhas gratuitamente.** Sua extensão gratuita para Chrome pode incluir registros do navegador em relatórios de bugs. O Loom cobra por esses recursos.\n\n**O Loom armazena seus vídeos para você** e escreve transcrições em todos os planos. O Clips tenta transcrever no seu dispositivo primeiro e pode usar créditos de IA como reserva."
     },
     "rev:clips:takeaway": {
       "h": "8c5bc09b5741",
@@ -180,14 +180,6 @@
       "h": "657f4b32ea5c",
       "t": "**O corte só altera o que é reproduzido.** Os trechos cortados continuam no arquivo original. Se eles mostrarem algo privado, exporte o vídeo editado, confira e compartilhe uma nova cópia enviada."
     },
-    "rev:clips:story:fix-a-mistake.b[2].t[0]": {
-      "h": "375ad65be041",
-      "t": "O editor ainda está em prévia e precisa ser ativado."
-    },
-    "rev:clips:story:fix-a-mistake.b[3].img[0].alt": {
-      "h": "1bfc7d95b343",
-      "t": "O editor do Agent-Native Clips, com o começo e o fim de uma gravação em cinza na linha do tempo"
-    },
     "rev:clips:story:hide-private-details.heading": {
       "h": "7300bf7f996b",
       "t": "Posso ocultar um endereço de e-mail em uma gravação?"
@@ -197,16 +189,8 @@
       "t": "**Você pode desenhar uma caixa desfocada sobre ele, mas isso não basta.** Até aplicar a caixa ao vídeo, ele ainda mostra tudo, e o Clips avisa você disso."
     },
     "rev:clips:story:hide-private-details.b[1].t[0]": {
-      "h": "fd633a4ba625",
-      "t": "Aplicar a caixa cria um novo vídeo e apaga o original de vez. Por isso, confira primeiro se ela cobre todos os endereços. Assista ao vídeo final antes de compartilhá-lo."
-    },
-    "rev:clips:story:hide-private-details.b[2].t[0]": {
-      "h": "33443883e01e",
-      "t": "Se puder, oculte os detalhes privados antes de gravar."
-    },
-    "rev:clips:story:hide-private-details.b[3].img[0].alt": {
-      "h": "498306d267c1",
-      "t": "O editor do Agent-Native Clips, com uma caixa desfocada sobre três endereços de e-mail e um aviso de que o vídeo continua mostrando tudo até que a caixa seja aplicada"
+      "h": "1502281b6c26",
+      "t": "Gravar isso permanentemente cria um novo vídeo e exclui o original para sempre, então confira se a caixa cobre todos os endereços primeiro. Assista ao vídeo finalizado antes de compartilhá-lo. Se puder, oculte detalhes privados antes de gravar."
     },
     "rev:clips:story:who-can-watch.heading": {
       "h": "00a260dd1407",
@@ -443,6 +427,18 @@
     "rev:clips:note:phone": {
       "h": "817cc209eef2",
       "t": "O Loom tem aplicativos para iPhone e Android. Não encontramos um aplicativo do Clips para instalar no celular."
+    },
+    "rev:clips:story:fix-a-mistake.b[2].img[0].alt": {
+      "h": "1bfc7d95b343",
+      "t": "O editor Agent-Native Clips com a primeira e a última partes de uma gravação esmaecidas na linha do tempo"
+    },
+    "rev:clips:story:hide-private-details.b[2].img[0].alt": {
+      "h": "498306d267c1",
+      "t": "O editor Agent-Native Clips com uma caixa desfocada sobre três endereços de e-mail, e um aviso de que o vídeo ainda mostra tudo até a caixa ser gravada permanentemente"
+    },
+    "rev:clips:rep:fb[0].miss": {
+      "h": "466c8bd293f1",
+      "t": "**A reprodução a partir do seu próprio armazenamento falhou para uma pessoa.** Este é um relatório de bug no GitHub, agora fechado, e não contamos esses como análises."
     }
   }
 }

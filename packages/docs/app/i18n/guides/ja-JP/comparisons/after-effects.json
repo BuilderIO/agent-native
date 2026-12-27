@@ -569,28 +569,12 @@
       "t": "ファイルの収集に関するAdobeのガイド"
     },
     "gr:alternatives/after-effects:Adobe After Effects:Development.s": {
-      "h": "6fd4aec0e81c",
-      "t": "Adobeの公開機能一覧ではAfter Effectsのアップデート日が2026年1月、4月、6月、9月とされていますが、最終更新は9月のため、1年分すべてを確認できません。"
+      "h": "18116431e81a",
+      "t": "After Effects の更新を5か月分確認しました。2026年1月、4月、6月、9月、11月です。他の7か月についてはリリース日を見つけられませんでした。"
     },
     "gr:alternatives/after-effects:Adobe After Effects:Development.st": {
       "h": "5f1009f86533",
       "t": "公開記録なし"
-    },
-    "gr:alternatives/after-effects:Adobe After Effects:Performance.s": {
-      "h": "2653c63cc1bc",
-      "t": "69レイヤーのテストプロジェクトを、確認した8つのフレームすべてで After Effects と EffectCraft は同じように描画しました。速度の計測はまだ終わっていないため、速度の評価はありません。"
-    },
-    "gr:alternatives/after-effects:Adobe After Effects:Performance.st": {
-      "h": "18e7c18acb71",
-      "t": "比較対象外"
-    },
-    "gr:alternatives/after-effects:EffectCraft:Performance.s": {
-      "h": "2653c63cc1bc",
-      "t": "69レイヤーのテストプロジェクトを、確認した8つのフレームすべてで After Effects と EffectCraft は同じように描画しました。速度の計測はまだ終わっていないため、速度の評価はありません。"
-    },
-    "gr:alternatives/after-effects:EffectCraft:Performance.st": {
-      "h": "18e7c18acb71",
-      "t": "比較対象外"
     },
     "gr:alternatives/after-effects:HyperFrames:Compatibility.s": {
       "h": "812d8622d20c",
@@ -623,6 +607,50 @@
     "cmp:after-effects:fb[1].q[1].source": {
       "h": "153caa894202",
       "t": "Hashnode, 2026"
+    },
+    "orig:after-effects:perf.summary": {
+      "h": "14f9768ed222",
+      "t": "**EffectCraft でレンダリングすると長い待機が予想されます。** 12秒の1080p動画に約91秒かかりましたが、After Effects では9秒未満でした。\n\nプレビューは近くなっています。スムーズな再生用に300フレームを準備するのに約13秒対9秒かかり、フル解像度で8フレームを表示するのに約3秒対1秒かかりました。\n\nEffectCraft のウェブ版を Chrome で、移動する長方形から作ったプロジェクト1件で計測しました。そのため動画、テキスト、エフェクトを持つプロジェクトでは異なる動作になる場合があります。"
+    },
+    "orig:after-effects:perf.scope": {
+      "h": "b8e3637e53ec",
+      "t": "69レイヤープロジェクト1件の3作業、各3ラウンドの中央値時間 · 2026年12月26日"
+    },
+    "orig:after-effects:perf.method": {
+      "h": "423edd949c0d",
+      "t": "2026年12月26日に Adobe After Effects 27.0.1 と EffectCraft ウェブ版0.26.0 を Chrome 159.0.8154.113 で、M4 チップ、メモリー16 GB、macOS 26.6.2 の同じ Mac で計測しました。各アプリは3ラウンドを実行し、中央値が採用されます。どちらのアプリも同じプロジェクトを開きました。5コンポジションに69レイヤー、移動、フェード、重なり合う2,400枚の長方形、1,920 x 1,080ピクセル、1秒あたり25フレームです。第1作業は Cache Frames When Idle をオンにすることからプレビューバーが変化しなくなるまで、スムーズな再生用に300フレームすべてを準備します。第2作業はフル解像度で8フレームを表示し、8回の待機を合計します。第3作業は ProRes 422 HQ で12秒の1080p動画を Render クリックから動画ファイル完了までレンダリングします。どちらのアプリもプレビューを埋める前に待ちます。After Effects では2秒（受け付ける最低値）、EffectCraft では1秒であり、それらの待機は第1作業の時間に含まれます。各アプリには作業ごとに減点なしで0.1秒、8フレームには0.8秒が与えられ、作業が数えるのは少なくとも一方のアプリが1秒以上必要とした場合のみです。"
+    },
+    "orig:after-effects:perf.limits": {
+      "h": "cedf5499f30a",
+      "t": "長方形から作ったプロジェクト1件をテストしました。ぼかし、テキスト、動画クリップ、画像、マスク、3D、エフェクトはありません。そのため結果はそれらについて何も示しません。EffectCraft のウェブ版を Chrome で計測し、Mac 上のアプリではありませんでした。画質は比較していません。After Effects は動画のエンコード方法を示さないため、レンダリングが長くかかった理由は言えません。"
+    },
+    "orig:after-effects:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "計測方法とすべての実行結果"
+    },
+    "cmp:after-effects:fb[2].miss": {
+      "h": "7102132bf46e",
+      "t": "**より速いタイムライン編集です。** Linux の1人は苦痛なほど遅いと見つけましたが、小さな編集には依然として有用でした。"
+    },
+    "cmp:after-effects:trial.metric": {
+      "h": "e624ef9f0d57",
+      "t": "Mac 上の After Effects と EffectCraft"
+    },
+    "cmp:after-effects:trial.summary": {
+      "h": "14f9768ed222",
+      "t": "**EffectCraft でレンダリングすると長い待機が予想されます。** 12秒の1080p動画に約91秒かかりましたが、After Effects では9秒未満でした。\n\nプレビューは近くなっています。スムーズな再生用に300フレームを準備するのに約13秒対9秒かかり、フル解像度で8フレームを表示するのに約3秒対1秒かかりました。\n\nEffectCraft のウェブ版を Chrome で、移動する長方形から作ったプロジェクト1件で計測しました。そのため動画、テキスト、エフェクトを持つプロジェクトでは異なる動作になる場合があります。"
+    },
+    "cmp:after-effects:trial.method": {
+      "h": "f88456ae385d",
+      "t": "2026年12月26日に Adobe After Effects 27.0.1 と EffectCraft ウェブ版0.26.0 を Chrome 159.0.8154.113 で、M4 チップ、メモリー16 GB、macOS 26.6.2 の同じ Mac で計測しました。各アプリは3ラウンドを実行し、中央値が採用されます。どちらのアプリも同じプロジェクトを開きました。5コンポジションに69レイヤー、移動、フェード、重なり合う2,400枚の長方形、1,920 x 1,080ピクセル、1秒あたり25フレームです。第1作業は Cache Frames When Idle をオンにすることからプレビューバーが変化しなくなるまで、スムーズな再生用に300フレームすべてを準備します。第2作業はフル解像度で8フレームを表示し、8回の待機を合計します。第3作業は ProRes 422 HQ で12秒の1080p動画を Render クリックから動画ファイル完了までレンダリングします。どちらのアプリもプレビューを埋める前に待ちます。After Effects では2秒（受け付ける最低値）、EffectCraft では1秒であり、それらの待機は第1作業の時間に含まれます。各アプリには作業ごとに減点なしで0.1秒、8フレームには0.8秒が与えられ、作業が数えるのは少なくとも一方のアプリが1秒以上必要とした場合のみです。 長方形から作ったプロジェクト1件をテストしました。ぼかし、テキスト、動画クリップ、画像、マスク、3D、エフェクトはありません。そのため結果はそれらについて何も示しません。EffectCraft のウェブ版を Chrome で計測し、Mac 上のアプリではありませんでした。画質は比較していません。After Effects は動画のエンコード方法を示さないため、レンダリングが長くかかった理由は言えません。"
+    },
+    "cmp:after-effects:trial.gn[Adobe After Effects]": {
+      "h": "f47994aeaf23",
+      "t": "Mac 上の Chrome で After Effects を EffectCraft ウェブ版に対して計測しました。HyperFrames はこのテストには含まれていませんでした。"
+    },
+    "cmp:after-effects:trial.gn[EffectCraft]": {
+      "h": "f47994aeaf23",
+      "t": "Mac 上の Chrome で After Effects を EffectCraft ウェブ版に対して計測しました。HyperFrames はこのテストには含まれていませんでした。"
     }
   }
 }

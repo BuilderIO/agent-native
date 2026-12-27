@@ -25,12 +25,12 @@
       "t": "LightCraft 用起来和 Lightroom 相比怎么样？"
     },
     "rev:lightcraft:body": {
-      "h": "3a1658eb720b",
-      "t": "**Lightroom 用户会熟悉光线、色彩、效果和细节控件的排列顺序。** Mac 应用仍处于 alpha 阶段，请为任何无法重拍的内容保留一份副本。"
+      "h": "38aff45384d6",
+      "t": "在两款应用中，**胶片条位于照片下方，滑块位于右侧**。Mac 应用仍处于 alpha 阶段，因此任何无法重拍的内容都请保留第二份副本。"
     },
     "rev:lightcraft:result": {
-      "h": "e055f7e011de",
-      "t": "在 Mac 上，星级评分在重启后仍然保留，并随导出的 JPEG 一起保存。"
+      "h": "591a5a54cff0",
+      "t": "在 Mac 上，我们的星级评分在重启后得以保留，并出现在导出的 JPEG 中。"
     },
     "rev:lightcraft:snag": {
       "h": "b69f3987a657",
@@ -93,32 +93,24 @@
       "t": "Mac 版 LightCraft 中一片日出时分、笼罩在薄雾中的紫色荒原，下方有缩略图，右侧是光线和颜色滑块"
     },
     "rev:lightcraft:slides[0].alt": {
-      "h": "2b9bfa61bf7e",
-      "t": "LightCraft 中一幅水果和葡萄酒的暗调静物图。一道明亮的椭圆形光斑从酒杯和切开的苹果移向葡萄，然后再移回来。"
-    },
-    "rev:lightcraft:slides[0].clip.alt": {
-      "h": "2b9bfa61bf7e",
-      "t": "LightCraft 中一幅水果和葡萄酒的暗调静物图。一道明亮的椭圆形光斑从酒杯和切开的苹果移向葡萄，然后再移回来。"
+      "h": "413757304d04",
+      "t": "Mac 版 LightCraft 中，日出时分雾蒙蒙的紫色荒原，下方是缩略图，右侧是亮度和色彩滑块"
     },
     "rev:lightcraft:slides[1].alt": {
-      "h": "74cc23636793",
-      "t": "LightCraft 中两张并排的荒原日出照片，每张下方都有星级评分"
+      "h": "2b9bfa61bf7e",
+      "t": "LightCraft 中昏暗的水果与葡萄酒静物照片。一个明亮的椭圆从玻璃杯和切开的苹果移动到葡萄，然后再移回来。"
     },
     "rev:lightcraft:slides[2].alt": {
-      "h": "bc8fb765869e",
-      "t": "LightCraft 中海边的一座白色灯塔、一栋木屋和一棵被风吹斜的树。一道渐变效果从照片上方向下移动，使天空到栅栏的区域逐渐变暗，然后再向上移动。"
-    },
-    "rev:lightcraft:slides[2].clip.alt": {
-      "h": "bc8fb765869e",
-      "t": "LightCraft 中海边的一座白色灯塔、一栋木屋和一棵被风吹斜的树。一道渐变效果从照片上方向下移动，使天空到栅栏的区域逐渐变暗，然后再向上移动。"
+      "h": "74cc23636793",
+      "t": "LightCraft 中并排的两张荒原日出照片，每张下方都有星级评分"
     },
     "rev:lightcraft:slides[3].alt": {
-      "h": "e0cd53414bd6",
-      "t": "LightCraft 打开了内置的 LC01347 风景示例。将 Exposure 滑块从 0.00 拖到 +2.34 后，图像变亮，直方图向右移动；双击滑块后，Exposure 恢复为 0.00。"
+      "h": "bc8fb765869e",
+      "t": "LightCraft 中海边的白色灯塔、木房子和一棵被风吹弯的树。一个渐变从照片上方向下移动，从天空到栅栏逐渐变暗，然后再向上移动。"
     },
     "rev:lightcraft:slides[3].clip.alt": {
-      "h": "e0cd53414bd6",
-      "t": "LightCraft 打开了内置的 LC01347 风景示例。将 Exposure 滑块从 0.00 拖到 +2.34 后，图像变亮，直方图向右移动；双击滑块后，Exposure 恢复为 0.00。"
+      "h": "bc8fb765869e",
+      "t": "LightCraft 中海边的白色灯塔、木房子和一棵被风吹弯的树。一个渐变从照片上方向下移动，从天空到栅栏逐渐变暗，然后再向上移动。"
     },
     "rev:lightcraft:clip.alt": {
       "h": "4b54470b166b",
@@ -257,8 +249,8 @@
       "t": "可以在 LightCraft 中只修整照片的一部分吗？"
     },
     "rev:lightcraft:story:darken-the-sky.body": {
-      "h": "16a6c6ea181d",
-      "t": "**渐变很适合调整天空。** 红色叠加层显示效果在到达地面前逐渐淡出的区域。\n\n**应用自动蒙版前请先检查选区。** 我们在湖泊照片上选择天空时，LightCraft 网页应用也选中了部分山体。\n\nLightroom 可以选择某个人的头发或皮肤。在 LightCraft 中，您需要手动涂抹这些区域，处理整组照片时会比较耗时。"
+      "h": "6f40c79f151a",
+      "t": "**无需让地面变暗即可压暗天空。** 红色叠加层显示渐变淡出的位置。\n\n应用自动蒙版前请先检查。在我们从湖面上选定天空时，LightCraft 网页应用包含了一部分山峦。\n\nLightroom 可以选择某个人的头发或皮肤。在 LightCraft 中，你需要手动在这些区域涂抹，处理整个拍摄素材会耗时更久。"
     },
     "rev:lightcraft:story:darken-the-sky.img[0].alt": {
       "h": "76a8fb44a96a",
@@ -707,6 +699,30 @@
     "rev:lightcraft:note:edit-on-a-phone": {
       "h": "1d0009be8ba5",
       "t": "Lightroom 有适用于 iPhone、iPad 和 Android 的应用。LightCraft 适用于电脑。"
+    },
+    "rev:lightcraft:slides[0].credit[0]": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "rev:lightcraft:slides[0].credit[1]": {
+      "h": "94d6a11f3fd4",
+      "t": "European Space Agency、NASA 和 J. Hester（Arizona State University）"
+    },
+    "rev:lightcraft:slides[0].credit[2]": {
+      "h": "8addad66a108",
+      "t": "ESA/NASA 与 Albert Zijlstra"
+    },
+    "rev:lightcraft:slides[1].clip.alt": {
+      "h": "2b9bfa61bf7e",
+      "t": "LightCraft 中昏暗的水果与葡萄酒静物照片。一个明亮的椭圆从玻璃杯和切开的苹果移动到葡萄，然后再移回来。"
+    },
+    "rev:lightcraft:slides[4].alt": {
+      "h": "e0cd53414bd6",
+      "t": "LightCraft 打开了其内置示例风景 LC01347。将 Exposure 滑块从 0.00 拖到 +2.34 会使图像变亮，并将直方图向右移动；双击该滑块则会将 Exposure 重置为 0.00。"
+    },
+    "rev:lightcraft:slides[4].clip.alt": {
+      "h": "e0cd53414bd6",
+      "t": "LightCraft 打开了其内置示例风景 LC01347。将 Exposure 滑块从 0.00 拖到 +2.34 会使图像变亮，并将直方图向右移动；双击该滑块则会将 Exposure 重置为 0.00。"
     }
   }
 }

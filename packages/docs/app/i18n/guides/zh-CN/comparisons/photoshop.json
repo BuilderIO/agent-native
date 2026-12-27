@@ -651,66 +651,6 @@
     "gr:alternatives/photoshop:Compositor:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "反馈数量太少"
-    },
-    "cmp:photoshop:qa[0][0]": {
-      "h": "3000c23fa363",
-      "t": "我可以把 PhotoCraft 保存的 PSD 发回给使用 Photoshop 的人吗？"
-    },
-    "cmp:photoshop:qa[0][1]": {
-      "h": "3e98d5f3e3e2",
-      "t": "**对于我们测试的修改操作来说可以。**在 PhotoCraft 的 Mac 应用中，我们修改了海报上的城市名称并保存为 PSD，Photoshop 依然可以编辑这段文字。如果你的客户需要替换智能对象中的照片，请在决定切换前单独测试该功能。"
-    },
-    "cmp:photoshop:qa[0][2]": {
-      "h": "c4a99c2c2b9e",
-      "t": "阅读我们的 PhotoCraft 评测"
-    },
-    "cmp:photoshop:qa[1][0]": {
-      "h": "e24fd204a32f",
-      "t": "有没有一款能完成 Photoshop 所有功能的免费编辑器？"
-    },
-    "cmp:photoshop:qa[1][1]": {
-      "h": "8c99ad23a86c",
-      "t": "**PhotoCraft 和 Compositor 都无法覆盖 Photoshop 的全部工作流。**例如，PhotoCraft 无法运行 Photoshop 的 UXP 面板，而 Compositor 会将导入的智能对象转换为像素。如果你依赖特定插件或可复用的样机模板，请首先检查这一点。"
-    },
-    "cmp:photoshop:qa[1][2]": {
-      "h": "4ed20bc1fbf3",
-      "t": "对比编辑功能"
-    },
-    "cmp:photoshop:qa[2][0]": {
-      "h": "7319fab13192",
-      "t": "我可以在 Photoshop 中继续编辑 Compositor 的标题文字吗？"
-    },
-    "cmp:photoshop:qa[2][1]": {
-      "h": "4e6d406cc7bd",
-      "t": "**请保存 .comp 项目以便日后修改。**Compositor 在导出 PSD 时会将文字转为像素。如果团队中有人需要在 Photoshop 里重写标题，请保留一份带有可编辑文字图层的 Photoshop 版本。"
-    },
-    "cmp:photoshop:qa[2][2]": {
-      "h": "6e400aba60d1",
-      "t": "阅读我们的 Compositor 评测"
-    },
-    "cmp:photoshop:qa[3][0]": {
-      "h": "4bb262245762",
-      "t": "为什么所有图层都在，我的 PSD 看起来却不一样？"
-    },
-    "cmp:photoshop:qa[3][1]": {
-      "h": "4c79f5279d5d",
-      "t": "编辑器可能会保留图层，但**以不同的方式渲染其效果**。我们在图案和色彩调整上都观察到了这种情况。在拼合文件或送印前，请先将导出的 PNG 与原图进行对比。"
-    },
-    "cmp:photoshop:qa[3][2]": {
-      "h": "3d0b3e78297c",
-      "t": "查看像素差异"
-    },
-    "cmp:photoshop:qa[4][0]": {
-      "h": "65dfaedfe3ba",
-      "t": "我可以在 PhotoCraft 中复用我的 Photoshop 动作吗？"
-    },
-    "cmp:photoshop:qa[4][1]": {
-      "h": "ad973a4f6d36",
-      "t": "**部分动作需要调整。**PhotoCraft 会在无法运行的步骤处停下并提示该步骤的名称。在将动作应用到整组照片之前，请先用一张照片的副本进行测试。"
-    },
-    "cmp:photoshop:qa[4][2]": {
-      "h": "5e500dbb9da0",
-      "t": "查看动作支持情况"
     }
   }
 }

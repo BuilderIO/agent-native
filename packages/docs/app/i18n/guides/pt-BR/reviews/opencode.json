@@ -643,6 +643,38 @@
     "rev:opencode:note:desktop-app": {
       "h": "f75e4c2bf7f0",
       "t": "Os dois têm apps para desktop, então você também pode trabalhar fora do terminal."
+    },
+    "hl:opencode[0].text": {
+      "h": "7e4c9a4bf4d4",
+      "t": "Uso o opencode com modelos locais Qwen 3.6 ou GLM 4.7, rodando no llama.cpp, e estou muito satisfeito com ele para muito trabalho de programação e análise de código."
+    },
+    "hl:opencode[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:opencode[1].text": {
+      "h": "2a32ed584c4b",
+      "t": "Uso apenas os modelos gratuitos do OpenCode e uma assinatura ocasional de 20$ do OpenAI ou da Anthropic. E consigo produtos completos e funcionais com eles."
+    },
+    "hl:opencode[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:opencode[2].text": {
+      "h": "19cd7d8ea04b",
+      "t": "Eu usava o OpenCode para meu uso de API, mas há muitos problemas não resolvidos e muitos problemas estranhos que cansei de contornar, então mudei para o Oh my Pi."
+    },
+    "hl:opencode[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:opencode[3].text": {
+      "h": "2618a4cab086",
+      "t": "A última vez que tentei o OpenCode foi em um VPS minúsculo que parou de responder quando o OpenCode tentou consumir mais de 2GB de RAM na inicialização."
+    },
+    "hl:opencode[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
     }
   }
 }

@@ -509,8 +509,8 @@
       "t": "توثق Adobe استيراد شبكة Alembic. يُحضر Painter وTextureCraft إطارًا واحدًا. يستبعد TextureCraft ملفات HDF5 الأقدم. مجهول ما إذا فتح Painter ذلك التنسيق الأقدم. رفض ArmorPaint مكعب Alembic على Linux، ودليل Material Maker لا يدرج التنسيق."
     },
     "cmp:substance-3d-painter:row:studio-color.note": {
-      "h": "4b57bcada033",
-      "t": "يعرض TextureCraft إعداد OpenColorIO، لكنه لا يتيح استخدامه. يستطيع ArmorPaint تحميل جدول بحث للألوان، لكن لم نتمكن من التحقق من دعمه لإعدادات OpenColorIO. لم نعثر على إعدادات OpenColorIO في Material Maker على Mac."
+      "h": "eecee7a571fb",
+      "t": "يُظهر TextureCraft إعداد OpenColorIO لكنه لا يتيح استخدامه. ويستطيع ArmorPaint تطبيق جدول بحث .cube على المعاينة، لكنه لا يستطيع تحميل تكوين OpenColorIO لاستوديو. ولم تُوجد إعدادات OpenColorIO في Material Maker على Mac."
     },
     "cmp:substance-3d-painter:fb[1].miss": {
       "h": "22d8b4dc0e3a",

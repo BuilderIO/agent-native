@@ -469,8 +469,8 @@
       "t": "评论会作为指令发回给智能体。"
     },
     "rev:t3:note:agent-finished": {
-      "h": "3ab5a1e130ab",
-      "t": "T3 Code 会将正在运行的对话集中在 Working 区域，并在它们完成、失败或需要输入时显示出来。我们尚未确认 Conductor 是否支持这一点。"
+      "h": "e304b03f7373",
+      "t": "T3 Code 会将正在运行的线程归入 Working 区域，并在它们完成、失败或需要输入时将它们返回。Conductor 在代理完成时会发送完成通知，在本地工作区也是如此。"
     },
     "rev:t3:note:pull-requests": {
       "h": "c238091bfb46",
@@ -503,6 +503,38 @@
     "rev:t3:note:separate-copies": {
       "h": "7b75ac71a83c",
       "t": "在 T3 Code 中，您可以为每个对话选择一个单独副本，也可以将其设为默认选项。Conductor 会自动为每个任务创建单独副本。"
+    },
+    "hl:t3[0].text": {
+      "h": "ec8c8ff8e9eb",
+      "t": "我喜欢 T3 Code。它就像收件箱归零一样工作，在 Claude 需要输入或完成之前隐藏正在运行的线程。"
+    },
+    "hl:t3[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "hl:t3[1].text": {
+      "h": "fcbe264e277e",
+      "t": "我把它装在笔记本上，从手机设置了 t3 connect 隧道，这样我可以在任何地方运行笔记本上的多个代理/线程。"
+    },
+    "hl:t3[1].source": {
+      "h": "642d35380ece",
+      "t": "Bluesky，2026"
+    },
+    "hl:t3[2].text": {
+      "h": "a9564cbd662d",
+      "t": "我短暂试用过 T3 Code，但发现它 bug 太多，而且缺少我在 Claude Code Desktop 中习惯的功能。"
+    },
+    "hl:t3[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "hl:t3[3].text": {
+      "h": "a33bbf0b2190",
+      "t": "从 T3Code 迁移了出来，它在技术上非常先进也很精致，但整个基于线程/PR 的工作流并不适合我，我一直在与之较劲。"
+    },
+    "hl:t3[3].source": {
+      "h": "642d35380ece",
+      "t": "Bluesky，2026"
     }
   }
 }

@@ -100,10 +100,6 @@
       "h": "b7021eff9ee4",
       "t": "Thunderbird 行事曆中的一週工作行程，顯示來自三個行事曆的活動，分別以三種顏色標示"
     },
-    "alt:google-calendar:app:thunderbird.slides[1].alt": {
-      "h": "1e0045b3a19c",
-      "t": "Thunderbird 畫面左側是資料夾，中間是訂單清單，右側開啟一筆訂單"
-    },
     "alt:google-calendar:app:thunderbird.rev.intro": {
       "h": "21ce742ff5c0",
       "t": "Thunderbird 行事曆有日、週和月檢視，旁邊還有工作清單。這篇評測介紹內建行事曆。\n\nThunderbird 桌面版行事曆與其製作者另行提供的 Appointment 預約服務，功能各不相同。"
@@ -469,16 +465,16 @@
       "t": "未評分"
     },
     "gr:alternatives/google-calendar:Agent-Native Calendar:Performance.s": {
-      "h": "46c7ff17af4a",
-      "t": "我們尚未為這些應用程式計時。Google Calendar 需要連線至 Google 伺服器，因此公平的測試必須確保網路連線不會左右結果。"
+      "h": "ae8725e99c92",
+      "t": "我們為兩個應用程式準備了一項有 5,000 個虛構事件的測試，但在我們能計時第一項工作之前，它在 Google Calendar 中就停下了。所以我們還沒有可以比較的時間。"
     },
     "gr:alternatives/google-calendar:Agent-Native Calendar:Performance.st": {
       "h": "51e3a01219f2",
       "t": "未測試"
     },
     "gr:alternatives/google-calendar:Agent-Native Calendar:User feedback.s": {
-      "h": "7d54035ebbb5",
-      "t": "我們尚未核實評估 Agent-Native Calendar 使用者回饋所需的 10 則第一手意見。"
+      "h": "0e5dbb37b3a8",
+      "t": "我們沒有找到 Agent-Native 團隊以外的人，最近關於 Agent-Native Calendar 的第一手回報。評級需要 10 份。"
     },
     "gr:alternatives/google-calendar:Agent-Native Calendar:User feedback.st": {
       "h": "a1854e1350e4",
@@ -501,8 +497,8 @@
       "t": "沒有公開紀錄"
     },
     "gr:alternatives/google-calendar:Google Calendar:Performance.s": {
-      "h": "46c7ff17af4a",
-      "t": "我們尚未為這些應用程式計時。Google Calendar 需要連線至 Google 伺服器，因此公平的測試必須確保網路連線不會左右結果。"
+      "h": "ae8725e99c92",
+      "t": "我們為兩個應用程式準備了一項有 5,000 個虛構事件的測試，但在我們能計時第一項工作之前，它在 Google Calendar 中就停下了。所以我們還沒有可以比較的時間。"
     },
     "gr:alternatives/google-calendar:Google Calendar:Performance.st": {
       "h": "51e3a01219f2",

@@ -409,8 +409,8 @@
       "t": "Erfordert zuerst eine SVG-Kopie. **Das PDF enthält ein flaches Bild**, dessen Kanten beim Vergrößern unscharf werden können."
     },
     "alt:illustrator:compat.table.row[2].c[0]": {
-      "h": "2d46072aa6d7",
-      "t": "11 von 12 .ai-Dateien geöffnet"
+      "h": "1159ea789b7e",
+      "t": "11 von 12 in Inkscape 1.2.2 geöffnet"
     },
     "alt:illustrator:compat.table.row[2].c[1]": {
       "h": "54c1de4b0947",
@@ -421,8 +421,8 @@
       "t": "Die SVG-Datei enthielt unsere Bearbeitung in Inkscape"
     },
     "alt:illustrator:compat.table.row[2].c[3]": {
-      "h": "acbefca184ec",
-      "t": "Inkscape öffnete alle 11 Dateien mit einer PDF-Kopie, lehnte aber eine ältere PostScript-Datei ab. Wir haben das in der neueren Version nicht erneut ausprobiert und die bearbeitete SVG-Datei nicht wieder in Illustrator geprüft."
+      "h": "bdea66b2a35f",
+      "t": "Alle 11 Dateien mit einer PDF-Kopie wurden geöffnet, aber eine ältere PostScript-Datei nicht. In einer separaten Prüfung mit Inkscape 1.4.3 **erschien nur die Karte mit PDF-Grafiken**. Wir haben die bearbeitete SVG nicht zurück in Illustrator geprüft."
     },
     "orig:illustrator:plans": {
       "h": "b7e6fa8904a8",
@@ -473,12 +473,12 @@
       "t": "**Wählen Sie VectorCraft für Logos, Symbole, Poster und Karten**, wenn Sie PDFs oder SVGs liefern. Die App kann viele ältere .ai-Dateien öffnen. Behalten Sie Illustrator aber, wenn Kunden eine bearbeitbare .ai-Datei zurückerwarten oder Sie den ganzen Tag mit einem Tablet zeichnen.\n\nWählen Sie Inkscape für bearbeitbare SVGs und mehrseitige Zeichnungen. Nutzen Sie SVG-Edit, wenn Sie gelegentlich eine Farbe, Kurve oder ein Wort in einem Symbol korrigieren möchten.\n\nDer Maintainer von SVG-Edit sucht nach einer Nachfolgeperson. Verlassen Sie sich daher bei langfristigen Projekten nicht darauf."
     },
     "cmp:illustrator:method": {
-      "h": "778bbb5325e9",
-      "t": "Illustrator ist der Maßstab für sein eigenes Format. Deshalb haben wir es nicht separat getestet. Bei der Gesamtbewertung zählt es als volle Punktzahl.\n\nWir haben jede veröffentlichte Zeichnung in Illustrator geöffnet und für die anderen Apps als SVG exportiert. Vierzehn der 20 Dateien lagen bereits als SVG vor. Sieben der 20 exportierten Zeichnungen sahen schon beim erneuten Öffnen in Illustrator anders aus. Unterschiede, die auch Illustrators eigene Version der SVG-Datei zeigte, haben wir nicht gezählt. Das war für jeweils 2 Zeichnungen in jeder App ausschlaggebend. Ohne diese Regel hätte SVG-Edit sein C behalten und VectorCraft 9 von 20 statt 11 bestanden. Zwei verschiedene KI-Modelle verglichen die Bilder. Bei unterschiedlichen Ergebnissen entschied eine weitere Person, die dasselbe Modell wie eines der ersten beiden verwendete. In SVG-Edit sahen 15 der 20 Zeichnungen richtig aus, 14 davon behielten unsere Bearbeitung bei und 13 sahen auch nach dem erneuten Öffnen in Illustrator richtig aus. In VectorCraft sahen 12 richtig aus, alle 12 behielten unsere Bearbeitung bei und 11 sahen auch nach dem erneuten Öffnen in Illustrator richtig aus. Beim zwölften Ergebnis konnten wir uns nicht sicher sein: In VectorCraft sah die Zeichnung richtig aus, doch unsere Leser waren sich beim erneuten Öffnen in Illustrator uneinig. Daher hat VectorCraft 19 eindeutige Ergebnisse. Die beiden Apps liefen in Desktop-Browsern auf getrennten Macs, sodass sich die installierten Schriftarten unterschieden. Illustrator öffnete die gespeicherten Kopien auf einem Mac erneut. Eine Zeichnung galt nur dann als bestanden, wenn sie in der App richtig aussah, sich in Illustrator ohne Reparaturhinweis und mit unserer Bearbeitung öffnen ließ und dort weiterhin richtig aussah. Eine Zeichnung haben wir ausgelassen, weil sie auch Teil einer anderen Zeichnung im Set ist. So blieben 20.\n\nUnter Linux haben wir versucht, 12 Illustrator-Dateien in Inkscape 1.2.2 zu öffnen. In 1.4.3 haben wir nur geprüft, ob im Menü „Open“ .ai-Dateien aufgeführt waren.\n\nUnsere Angaben zur .ai-Unterstützung von VectorCraft beruhen auf der Dokumentation der Entwickler."
+      "h": "db7686b2cde9",
+      "t": "Illustrator ist die Referenz für sein eigenes Format, daher haben wir es nicht gesondert getestet. Es zählt als volle Punktzahl in der Gesamtbewertung.\n\nWir haben jede veröffentlichte Zeichnung in Illustrator geöffnet und als SVG für die anderen Apps exportiert. Vierzehn der 20 waren bereits SVGs. Sieben der 20 exportierten Zeichnungen sahen beim erneuten Öffnen in Illustrator bereits anders aus. Wir haben Unterschiede nicht gezählt, die auch Illustrators eigene SVG-Version zeigt. Das entschied über zwei Zeichnungen in jeder App. Ohne diese Regel würde SVG-Edit sein C behalten und VectorCraft hätte 9 von 20 bestandenen statt 11. Zwei verschiedene KI-Modelle verglichen die Bilder. Wo sie sich uneinig waren, entschied ein weiterer Leser, mit demselben Modell wie einer der ersten beiden. In SVG-Edit sahen 15 der 20 Zeichnungen richtig aus, 14 davon behielten unsere Bearbeitung, und 13 sahen auch zurück in Illustrator richtig aus. In VectorCraft sahen 12 richtig aus, alle 12 behielten unsere Bearbeitung, und 11 sahen auch zurück in Illustrator richtig aus. Bei der zwölften konnten wir es nicht sagen, die in VectorCraft richtig aussah, bei der Kopie zurück in Illustrator aber unsere Leser spaltete, sodass VectorCraft 19 klare Ergebnisse hat. Die beiden Apps liefen in Desktop-Browsern auf getrennten Macs, sodass ihre installierten Schriften unterschiedlich waren; Illustrator öffnete die gespeicherten Kopien auf einem Mac. Eine Zeichnung bestand nur, wenn sie in der App richtig aussah, sich in Illustrator ohne Reparaturaufforderung mit unserer Bearbeitung erneut öffnen ließ und dort weiterhin richtig aussah. Eine Zeichnung wurde ausgelassen, weil sie auch Teil einer anderen Zeichnung im Set ist, sodass 20 übrig bleiben.\n\nDie Zahl von 12 geöffneten Dateien stammt aus Inkscape 1.2.2 unter Linux. Wir haben zwei Karten des National Park Service gesondert in Inkscape 1.4.3 unter Linux mit den standardmäßigen PDF-Importeinstellungen geöffnet, einschließlich „Fehlende Schriften zeichnen“. Wir haben nicht versucht, die Karten zu speichern und erneut zu öffnen.\n\nWas wir über die .ai-Unterstützung von VectorCraft sagen, stammt aus der Dokumentation der Hersteller."
     },
     "cmp:illustrator:row:open-ai-files.note": {
-      "h": "5b6815c5a2d4",
-      "t": "VectorCraft öffnet viele .ai-Dateien. Objekte mit Effekten, mehreren Füllungen oder bestimmten Pinseln werden als einfache Formen importiert. SVG-Edit benötigt eine SVG-Datei. Inkscape 1.4.3 listete Illustrator-Dateien im Öffnen-Fenster auf. Tatsächliche Dateien haben wir aber nur mit einer älteren Version geprüft."
+      "h": "82231da3c82e",
+      "t": "VectorCraft öffnet viele .ai-Dateien. Objekte mit Effekten, mehreren Füllungen oder einigen Pinseln kommen als einfache Formen herein. SVG-Edit benötigt eine SVG. Inkscape 1.4.3 unter Linux behielt die Ebenen der Denali-Karte, aber ihre Schrift fehlte und die Beschriftungen wurden zu Formen. Die Yosemite-Datei hatte keine PDF-Grafiken, sodass nur der Hinweis von Adobe erschien."
     },
     "cmp:illustrator:row:draw-and-reshape-curves.note": {
       "h": "afa72da0c7a7",
@@ -501,8 +501,8 @@
       "t": "Ändern Sie einen Stil, übernehmen alle Überschriften, die ihn verwenden, die Änderung. SVG-Edit formatiert jeden Textabschnitt einzeln. In Inkscape änderten wir zwei Überschriften gemeinsam, indem wir ihnen dieselbe CSS-Klasse zuwiesen."
     },
     "cmp:illustrator:row:export-artwork.note": {
-      "h": "4a144ecf0158",
-      "t": "VectorCraft und SVG-Edit speichern Grafiken als SVG, PNG und PDF. Das PDF von SVG-Edit ist ein flaches Bild. Den PNG-Export in Adobe Illustrator haben wir nicht bestätigt. Inkscape führt alle drei Formate auf. Im PDF blieben Formen und Text bearbeitbar."
+      "h": "cf2e478e0cec",
+      "t": "Illustrator, VectorCraft und SVG-Edit speichern SVG-, PNG- und PDF-Dateien. Inkscape listet alle drei Formate. Die PDF von SVG-Edit ist ein flaches Bild, während die von Inkscape bearbeitbare Formen und Text behielt."
     },
     "cmp:illustrator:row:turn-a-picture-into-vector-shapes.note": {
       "h": "cec0c903748c",

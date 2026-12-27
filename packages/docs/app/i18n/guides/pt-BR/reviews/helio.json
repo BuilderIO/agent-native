@@ -431,6 +431,38 @@
     "rev:helio:note:cut-clips": {
       "h": "17d64408c1fe",
       "t": "O Ableton Live permite dividir, cortar e mover áudio na linha do tempo. O Helio trabalha com notas, não com gravações."
+    },
+    "hl:helio[0].text": {
+      "h": "285936d831de",
+      "t": "Devo dizer, meu recurso favorito até agora é a roda de sugestão de acordes (não sei se esta interface tem um nome)."
+    },
+    "hl:helio[0].source": {
+      "h": "449545b8d69d",
+      "t": "Hacker News, 2017"
+    },
+    "hl:helio[1].text": {
+      "h": "40fb4d6ae3b2",
+      "t": "Eu realmente gostei da UI deste app. Ela parece muito fluida e tem uma aparência incrível."
+    },
+    "hl:helio[1].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News, 2021"
+    },
+    "hl:helio[2].text": {
+      "h": "cebc42bc5828",
+      "t": "Mesmo com todos esses recursos esotéricos, não existe algo como, digamos, Eb. Só existe D#."
+    },
+    "hl:helio[2].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "hl:helio[3].text": {
+      "h": "79e8ac2974ea",
+      "t": "Estou tentando fazer o Vital funcionar com o Helio, mas isso parece travar o aplicativo quando tento executar a versão VST do plugin a partir do app"
+    },
+    "hl:helio[3].source": {
+      "h": "816df8a68d4a",
+      "t": "GitHub, 2025"
     }
   }
 }

@@ -84,10 +84,6 @@
       "h": "0c3fd987c16f",
       "t": "EffectCraft में खुली आर्कटिक नॉर्वे के बारे में एक फिल्म, जिसमें बाईं ओर ग्लो इफेक्ट की सेटिंग्स, बर्फीली नदी के ऊपर टाइटल और नीचे लेयर्स हैं"
     },
-    "rev:effectcraft:slides[0].clip.alt": {
-      "h": "d80aa2aa22d1",
-      "t": "EffectCraft में एक काल्पनिक Harbor Nights टाइटल लेयर का आकार 72px से 92px तक बढ़ाना।"
-    },
     "rev:effectcraft:method[0][0]": {
       "h": "b9f27fe36549",
       "t": "After Effects अपने फ़ाइल फ़ॉर्मैट के लिए मानक है, इसलिए हमने इसे अलग से नहीं परखा। समग्र स्कोर में इसे पूरे अंक मिले।"
@@ -232,14 +228,6 @@
       "h": "9f419f3f1b5a",
       "t": "अगर क्लाइंट प्रोजेक्ट वापस पाने की उम्मीद करते हैं, तो After Effects के साथ ही रहें, क्योंकि यह इस रूपांतरण के बिना अपनी फाइलें खोलता है।"
     },
-    "rev:effectcraft:story:back-to-after-effects.b[4].t[0]": {
-      "h": "9f419f3f1b5a",
-      "t": "अगर क्लाइंट को प्रोजेक्ट वापस चाहिए, तो After Effects का इस्तेमाल जारी रखें, क्योंकि वह अपने प्रोजेक्ट बिना इस कन्वर्ज़न के खोलता है।"
-    },
-    "rev:effectcraft:story:back-to-after-effects.b[5].img[0].alt": {
-      "h": "183b8faec48e",
-      "t": "प्रोजेक्ट की After Effects कॉपी में क्या छूटेगा या बदलेगा, इसकी EffectCraft की सूची"
-    },
     "rev:effectcraft:story:back-to-after-effects.credit[0]": {
       "h": "4af16dbcf78f",
       "t": "anotherview"
@@ -303,10 +291,6 @@
     "rev:effectcraft:story:three-d.b[1].t[0]": {
       "h": "fa2930d92692",
       "t": "अपना खुद का सीन प्लान करने से पहले सैंपल खोलें और कैमरे को हिलाकर देखें। हमने शुरुआत से कोई सीन नहीं बनाया है।"
-    },
-    "rev:effectcraft:story:three-d.b[2].t[0]": {
-      "h": "fa2930d92692",
-      "t": "अपना सीन बनाने की योजना से पहले नमूना खोलें और कैमरा घुमाकर देखें। हमने शुरुआत से कोई सीन नहीं बनाया है।"
     },
     "rev:effectcraft:story:three-d.credit[0]": {
       "h": "c707ee4ecc24",
@@ -477,28 +461,12 @@
       "t": "After Effects में दिन के उजाले के घंटों का चार्ट, जिसके नीचे Graph Editor खुला है"
     },
     "gr:reviews/effectcraft:Adobe After Effects:Development.s": {
-      "h": "6fd4aec0e81c",
-      "t": "Adobe की सार्वजनिक सुविधा सूची में After Effects के अपडेट जनवरी, अप्रैल, जून और सितंबर 2026 के हैं, लेकिन इसे आख़िरी बार सितंबर में बदला गया था। इसलिए हम पूरे साल की गिनती नहीं कर सकते।"
+      "h": "18116431e81a",
+      "t": "हमने पाँच महीनों में After Effects अपडेट की पुष्टि की: जनवरी, अप्रैल, जून, सितंबर और नवंबर 2026। हम अन्य सात की रिलीज़ तिथियाँ नहीं खोज सके।"
     },
     "gr:reviews/effectcraft:Adobe After Effects:Development.st": {
       "h": "5f1009f86533",
       "t": "कोई सार्वजनिक रिकॉर्ड नहीं"
-    },
-    "gr:reviews/effectcraft:Adobe After Effects:Performance.s": {
-      "h": "2653c63cc1bc",
-      "t": "After Effects और EffectCraft ने हमारे 69-लेयर वाले टेस्ट प्रोजेक्ट को जाँचे गए सभी 8 फ़्रेम में एक जैसा बनाया। हमने अभी उनकी गति मापना पूरा नहीं किया है, इसलिए अभी गति की कोई ग्रेडिंग नहीं है।"
-    },
-    "gr:reviews/effectcraft:Adobe After Effects:Performance.st": {
-      "h": "18e7c18acb71",
-      "t": "तुलना नहीं की गई"
-    },
-    "gr:reviews/effectcraft:EffectCraft:Performance.s": {
-      "h": "2653c63cc1bc",
-      "t": "After Effects और EffectCraft ने हमारे 69 लेयर वाले टेस्ट प्रोजेक्ट को जाँचे गए सभी 8 फ़्रेम में एक जैसा बनाया। हमने अभी उनकी गति का समय मापना पूरा नहीं किया है, इसलिए प्रदर्शन का कोई ग्रेड अभी नहीं है।"
-    },
-    "gr:reviews/effectcraft:EffectCraft:Performance.st": {
-      "h": "18e7c18acb71",
-      "t": "तुलना नहीं की गई"
     },
     "rev:effectcraft:note:keyframes": {
       "h": "061fa94db4cd",
