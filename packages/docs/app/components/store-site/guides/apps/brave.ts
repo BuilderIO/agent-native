@@ -27,6 +27,7 @@ export const brave: AppGuide = {
     "Brave says you can install extensions from the Chrome Web Store. Try the ones you rely on before you move your whole setup.",
   snag: "Brave won’t sync your passwords or tabs through your Google Account. It uses its own sync service.",
   notes: {
+    "private-windows": "Brave: with an optional Tor window.",
     "chrome-web-store-extensions":
       "Brave says you can install extensions from the Chrome Web Store.",
     "google-account-passwords-bookmarks-and-tabs":

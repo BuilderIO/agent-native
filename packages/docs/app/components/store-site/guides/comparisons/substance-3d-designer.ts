@@ -8,8 +8,15 @@ export const substance3dDesigner: GuideData = {
   feedback: [
     {
       name: "Substance 3D Designer",
-      miss: "One artist says complex materials take a lot of effort to make.",
+      love: "Artists who use Designer like **its node-based approach to building materials**.",
+      miss: "One artist says **complex materials take a lot of effort** to build.",
       quotes: [
+        {
+          emphasis: "really liked the approach",
+          text: "I've done a bit of texturing with Substance Designer and really liked the approach, just not been doing this kind of 3D work lately.",
+          source: "Hacker News, July 4, 2021",
+          href: "https://news.ycombinator.com/item?id=27733108",
+        },
         {
           emphasis: "A LOT of effort",
           text: "Truthfully it takes A LOT of effort to create complex materials in SD.",
@@ -20,7 +27,7 @@ export const substance3dDesigner: GuideData = {
     },
     {
       name: "MaterialCraft",
-      miss: "One person reported that some library noises fail at higher scales.",
+      miss: "**Some library noises fail at higher scales**, one user reported.",
       quotes: [
         {
           emphasis: "fail at higher scales",
@@ -62,7 +69,7 @@ export const substance3dDesigner: GuideData = {
         id: "sbs-projects",
         name: "Opening SBS projects",
         values: ["verified", "partial", "missing"],
-        note: "All 12 Designer projects tried in MaterialCraft’s web edition opened there. Of the saved copies, 7 reopened in Designer with the change in place and no repair, and 4 of those 7 looked right to both AI readers used to judge them. MaterialCraft’s makers don’t promise every change can go back, so keep the original and work on a copy. SBS isn’t one of the project types Material Maker lists.",
+        note: "All 12 Designer projects tried in MaterialCraft’s web edition opened there. Of the saved copies, 7 reopened in Designer with the change in place and no repair, and 4 looked right on inspection. MaterialCraft’s makers don’t promise every change can go back, so keep the original and work on a copy. SBS isn’t one of the project types Material Maker lists.",
         sources: [
           "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/substance-graphs/publishing-substance-3d-asset-files-sbsar",
           "https://github.com/storytold/materialcraft/issues/376#issuecomment-7606990116",
@@ -74,7 +81,7 @@ export const substance3dDesigner: GuideData = {
         id: "ready-made-blocks",
         name: "Ready-made patterns and noises",
         values: ["verified", "partial", "verified"],
-        note: "MaterialCraft has a large library. Of its 180 patterns, noises and finished materials, 163 worked with its command-line tool on a Mac at 1024 pixels. The other 17 didn't. We changed the brick pattern in Material Maker on Linux.",
+        note: "MaterialCraft has a large library. Of its 180 patterns, noises and finished materials, 163 rendered cleanly at 1024 pixels on a Mac and 17 failed. We changed the brick pattern in Material Maker on Linux.",
         sources: [
           "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/substance-graphs/nodes-reference-for-substance-graphs/node-library/texture-generators/texture-generators",
           "https://github.com/storytold/materialcraft/issues/548",
@@ -213,7 +220,7 @@ export const substance3dDesigner: GuideData = {
         id: "fx-maps",
         name: "FX-Maps",
         values: ["verified", "verified", "partial"],
-        note: "Scatter and repeat shapes by rule. We used two FX-Maps with MaterialCraft’s command-line tool. Material Maker can use an image to vary each copy’s place, size and angle, but we couldn’t confirm rules that run separately for each copy.",
+        note: "Scatter and repeat shapes by rule. We ran two FX-Maps in MaterialCraft. Material Maker can use an image to vary each copy’s place, size and angle, but we couldn’t confirm rules that run separately for each copy.",
         sources: [
           "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/substance-function-graphs/fx-maps/how-it-works",
           "https://github.com/storytold/materialcraft/blob/v0.5.0/docs/atomic-workflow.md",
@@ -248,37 +255,37 @@ export const substance3dDesigner: GuideData = {
   questions: [
     [
       "Can someone else adjust the material I make?",
-      "**If your team works with SBSAR files, stay with Designer.** It publishes a file with only the controls you choose. Material Maker exports finished images. One of its material types also exports a live shader for Godot, Unity and Unreal, but your own sliders become fixed values in the Godot and Unity versions. MaterialCraft has its own format, and its makers say that keeps the sliders working in TextureCraft’s desktop app if both apps are installed.",
+      "**If your team works with SBSAR files, stay with Designer.** It publishes a file with only the controls you choose.\n\nMaterial Maker exports finished images (and live shaders whose own sliders become fixed in Godot and Unity), while MaterialCraft’s format keeps sliders working only when TextureCraft and MaterialCraft desktop apps are both installed.",
       "Material Maker’s live shaders",
       "https://rodzill4.github.io/material-maker/doc/node_material_dynamic.html",
     ],
     [
       "Which free app is closest to Designer?",
-      "MaterialCraft looks closest and lists SBS import. Material Maker works on the same idea and has been around longer.",
+      "**MaterialCraft looks closest and lists SBS import**, while Material Maker uses the same node approach and has a longer track record.",
       "MaterialCraft on GitHub",
       "https://github.com/storytold/materialcraft",
     ],
     [
       "Can I edit an SBSAR in a free app?",
-      "An SBSAR only holds the controls its author chose. To change the pattern itself, ask for the original SBS project.",
+      "**No, ask for the original SBS project** if you need to change the pattern itself; an SBSAR only exposes the controls its author chose.",
       "Adobe on SBSAR files",
       "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/substance-graphs/publishing-substance-3d-asset-files-sbsar",
     ],
     [
       "Can I use these materials in Blender?",
-      "Yes. Export the images and connect them in Blender’s shader editor.",
+      "**Yes.** Export the finished images and connect them in Blender’s shader editor.",
       "Material Maker’s export guide",
       "https://rodzill4.github.io/material-maker/doc/export.html",
     ],
     [
       "Do I need Painter as well as Designer?",
-      "Only if you want to paint on models by hand. Adobe’s $59.99 Substance 3D Collection includes both, and so does the $24.99 Indie plan on Steam.",
+      "**Only if you want to paint on models by hand.** Adobe’s $59.99 Substance 3D Collection includes both, and so does the $24.99 Indie plan on Steam.",
       "Substance 3D Painter alternatives",
       "/apps/alternatives/substance-3d-painter/",
     ],
     [
       "Why did my MaterialCraft project lose its images on another computer?",
-      "An SBS project keeps its images in a separate “resources” folder beside it. Send the SBS file and that folder together, or save an MCRAFT project instead, which packs everything into one file.",
+      "**Send the SBS file and its “resources” folder together**, or save an MCRAFT project instead, which packs everything into one file.",
       "MaterialCraft on GitHub",
       "https://github.com/storytold/materialcraft",
     ],
@@ -286,7 +293,7 @@ export const substance3dDesigner: GuideData = {
   gridIntro:
     "MaterialCraft has most of the everyday tools and a big library. **Designer’s SBSAR files carry your sliders into other apps.** Material Maker has most of the building tools too, but SBS isn’t one of the project types it lists.",
   takeaway:
-    "Stay with Substance 3D Designer if other people adjust your materials, or if you rely on its library. Export an SBSAR file so a teammate can adjust the material in Painter.\n\nLook at Material Maker if you make materials for games or your own 3D work and don’t have Designer projects to bring along. It exports for Unity, Unreal and Godot. Try a small project first. On Linux, Material Maker crashed once before working on a retry. The images from its Blender export opened.\n\nTry MaterialCraft if you want to **build materials from scratch in a layout like Designer’s** and only need the finished images.",
+    "**Stay with Substance 3D Designer if other people adjust your materials** in Painter via SBSAR files, or if you rely on its library.\n\n**Look at Material Maker if you make materials for games** (Unity, Unreal or Godot) and don’t have Designer projects to bring along. Try a small project first, because it crashed once on Linux before working on a retry.\n\n**Try MaterialCraft if you want to build materials in a layout like Designer’s** and only need the finished images.",
   method:
     "We took Substance 3D Designer’s features from Adobe’s documentation. SBS is Designer’s own format, so we count its Compatibility as 100. We didn’t test compatibility separately.\n\nGet installs MaterialCraft’s web edition. We used the Mac app and command-line tool for the tile and image exports. We also checked the makers’ documentation and source code.\n\nWe tried 12 Designer projects in MaterialCraft’s web edition (0.5.0) and Designer 16.1.2, both on Mac. Other people made and published all 12. Five are metals built from the same six blocks with different values.\n\nWe opened each one in MaterialCraft within 15 minutes, changed one value, saved it as SBS and opened the copy in Designer next to the original with the same change. Partway through, we set a 30-minute limit for recalculating after the change.\n\nTwo projects got a second try because the first ended without a result, and only the second counts. All 12 opened in MaterialCraft, 7 of the 12 saved copies opened in Designer with our change in place and no repair, and 4 of those 7 looked right to both of our AI readers. Two of the 7, a stone and a rust, showed finer detail than the originals. MaterialCraft saves a picture size of 1024 px into the copy. Those originals set none, so Designer draws them at 256 px. The readers disagreed about the last one, a set of wood planks. The other five copies are the metals. They opened in Designer without the connections between their blocks, and our change wasn’t in place there. In MaterialCraft, their specular and gloss pictures were black, though the originals show colors in Designer. We didn’t score how the other seven looked inside MaterialCraft, because we hadn’t set the two apps to the same picture size or the same 3D light. That was our mistake, and we decided to leave that comparison out after seeing the readers’ answers.\n\nOn a Mac, MaterialCraft’s command-line tool rendered 163 of 180 patterns, noises and materials at 1024 pixels. The other 17 failed, including Dirt 4.\n\nWe checked Material Maker 1.8 on Linux and on a Mac. All six images from its Blender export opened. On Linux we checked connected blocks, the library, the 3D preview, SVG artwork, exports, SBSAR publishing and adjustable materials.\n\nOn the Mac we looked for graph bookmarks. We also tried to open one SBS file there, which we’d made ourselves with MaterialCraft, and nothing opened. Material Maker’s code only loads its own two project file types, so its compatibility score is 0. Each row says what we tried, and the rest comes from its documentation and source code.\n\nWe calculate the feature score twice, first skipping unknowns and then counting them as missing. If the letters match, we use the lower score. We give no grade if the letters differ or more than one in five features is unknown.\n\nWe timed MaterialCraft and Material Maker on the same 4096-pixel material graph on Linux with an NVIDIA L4 GPU; Substance 3D Designer needs an Adobe sign-in, so it wasn’t in this Linux test.",
 };
