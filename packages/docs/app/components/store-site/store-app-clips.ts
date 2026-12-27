@@ -23,6 +23,7 @@ import {
   musescorePlay,
   notecraftDrag,
   opencutTimeline,
+  opencodeMention,
   opendawPlay,
   openpencilCard,
   openslideDeck,
@@ -71,13 +72,7 @@ const clips: Record<string, AppClip> = {
     height: 800,
     alt: "Lapce editor with invented TypeScript ferry route code and a comment added.",
   },
-  opencode: {
-    src: "/store-preview/apps/opencode-clip.mp4?v=490c6cecb3",
-    poster: "/store-preview/apps/opencode-clip.webp?v=5776948e92",
-    width: 1280,
-    height: 800,
-    alt: "OpenCode session with an @ mention picker over invented ferry source files.",
-  },
+  opencode: opencodeMention,
   rustyfiles: {
     src: "/store-preview/apps/rustyfiles-clip.mp4?v=8f7b7c11f8",
     poster: "/store-preview/apps/rustyfiles-clip.webp?v=eb57e08d94",
