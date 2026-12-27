@@ -480,8 +480,7 @@ export const graphvizMods: readonly LocalWebMod[] = [
   {
     id: "shortest-route",
     name: "Shortest route",
-    description:
-      "See the route with the fewest edges between two nodes.",
+    description: "See the route with the fewest edges between two nodes.",
     style: GRAPHVIZ_SHARED_STYLE,
     script: SHORTEST_ROUTE_SCRIPT,
   },
