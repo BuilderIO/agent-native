@@ -94,7 +94,7 @@ export const sibeliusAlternatives: AlternativesGuide = {
     musescore: {
       keepsWindow: true,
       intro:
-        "MuseScore Studio is a free, open-source app for writing sheet music. **There’s no limit of eight staves**, so a school band and a symphony get the same tools. Press Play in the clip and the blue line moves through a made-up piano study as it sounds, then goes back to the start.",
+        "MuseScore Studio is a free, open-source app for writing sheet music. **There’s no limit of eight staves**, so a school band and a symphony get the same tools. In the clip, the blue line follows the first few bars of a piano study, then returns to the start.",
       slides: [
         {
           src: "/store-preview/guides/sibelius-alternatives/musescore-main.webp",
