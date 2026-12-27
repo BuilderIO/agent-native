@@ -1,9 +1,6 @@
 import type { Trial } from "../store-fieldwork";
 import { filmcraftNote } from "./capcut-performance";
 
-// i18n-raw-literal-disable-file: Guide copy is published in English only.
-
-// Milliseconds for each job, one number per round, in round order.
 const premiereRounds = [1, 2, 3, 4, 5];
 
 const premiereNote =
@@ -12,8 +9,6 @@ const premiereNote =
 const kdenliveNote =
   "Kdenlive’s times for opening and importing include small messages of its own that disappear once everything is loaded. Without them, Kdenlive would get D (30.1).";
 
-// Premiere Pro’s opening times were the only ones whose slowest round was more
-// than 15% above the fastest.
 const variedNotes: string[] = [
   "Premiere Pro opened the project in about 1.5 seconds in two rounds and about 6 seconds in the other three. With its first three rounds alone, it would get C (62.0).",
 ];
