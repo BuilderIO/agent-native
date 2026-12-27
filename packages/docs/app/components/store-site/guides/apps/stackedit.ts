@@ -120,11 +120,23 @@ export const stackedit: AppGuide = {
           ],
         },
         {
+          images: [
+            {
+              label: "StackEdit",
+              src: "/store-preview/apps/stackedit.webp",
+              alt: "StackEdit with Markdown text on the left and the formatted page on the right, both showing the same Camera bag checklist with two items checked",
+              width: 2880,
+              height: 1800,
+            },
+          ],
+        },
+        {
           text: [
             "**Pictures stored beside a Markdown file don’t come along**, so check a page with pictures before you share it.",
           ],
         },
       ],
+      credit: ["StackEdit (Apache-2.0). Editor example with our fictional notes."],
     },
     {
       kind: "story",
