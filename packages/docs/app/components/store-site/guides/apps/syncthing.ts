@@ -33,19 +33,19 @@ export const syncthing: AppGuide = {
     },
   ],
   headline: "How do I share a folder?",
-  body: "**Start with the two computers you want to connect.** Syncthing’s setup guide says to add the laptop’s device ID on the desktop and the desktop’s ID on the laptop.\n\nShare a folder from one computer, then accept it on the other and choose where to save it.\n\nDropbox is simpler when a file has to reach a client. On a Mac, you can copy a link from Finder, and the client can open it in a browser.",
+  body: "**Start with the two computers you want to connect.** Add each computer’s device ID on the other, share a folder from one, then accept it on the other and choose where to save it.\n\nDropbox is simpler when a file has to reach a client. On a Mac, you can copy a link from Finder, and the client can open it in a browser.",
   result:
     "**A deletion travels just like an edit.** If you delete a photo on one computer, it can disappear from the other too. Keep a separate backup.",
   snag: "For someone who just wants to read a PDF, pairing devices is a lot to ask.",
   comparison: "Features",
   tradeoff:
-    "Dropbox says it keeps an online copy you can reach from another computer. **Syncthing lets you decide which devices store each folder** and which can send changes back. It gives no link to send other people. There is no online copy waiting when every computer is off.",
+    "**Syncthing lets you decide which devices store each folder** and which can send changes back. There is no online copy waiting when every computer is off, and no link to send other people.",
   compatibility: {
     heading: "Moving a folder from Dropbox",
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "Copy one folder out of Dropbox and try Syncthing for a week before cancelling anything.",
+        "**Copy one folder out of Dropbox and try Syncthing for a week** before cancelling anything.",
       columns: ["Result", "What to expect"],
       rows: [
         {
@@ -66,14 +66,14 @@ export const syncthing: AppGuide = {
           app: "Draft added to a receive-only folder",
           cells: [
             { status: "verified", text: "Stayed off the other copy" },
-            "A receive-only folder can take changes without sending local edits back. In our test on one Mac, a new draft was still absent from the other copy after eleven seconds.",
+            "A receive-only folder can take changes without sending local edits back. **A new draft added on one Mac was still missing from the other copy eleven seconds later on the same Mac.**",
           ],
         },
         {
           app: "Recovery of a deleted file",
           cells: [
             { status: "partial", text: "Versioning must be on first" },
-            "Turn on versioning for each folder on the receiving device. It won’t save its own deletions.\n\nSyncthing listed an older copy of the JPEG we deleted, but we didn’t try restoring it.",
+            "Turn on versioning for each folder on the receiving device. It won’t save its own deletions.\n\nSyncthing listed an older copy of the deleted JPEG. **We didn’t try restoring it.**",
           ],
         },
       ],
@@ -144,7 +144,7 @@ export const syncthing: AppGuide = {
       blocks: [
         {
           text: [
-            "With two computers, **both need to be online at the same time**. If you edit a photo on your desktop while your laptop is asleep, keep the desktop on until the laptop can get the photo.",
+            "**Both computers need to be online at the same time.** If you edit a photo on your desktop while your laptop is asleep, keep the desktop on until the laptop can get the photo.",
           ],
         },
         {
@@ -183,12 +183,12 @@ export const syncthing: AppGuide = {
         },
         {
           text: [
-            "Both copies are kept if they change before they sync, by Syncthing’s documentation. **Look for “sync-conflict” in one of the filenames** and compare it with the other copy.",
+            "**Both copies are kept if they change before they sync.** Look for “sync-conflict” in one of the filenames and compare it with the other copy.",
           ],
         },
         {
           text: [
-            "One Obsidian user describes sorting out conflicting notes by hand. Dropbox’s help pages also describe how two people editing offline can end up with a conflicted copy.",
+            "One Obsidian user describes sorting out conflicting notes by hand. Dropbox describes the same problem when two people edit offline: a conflicted copy to sort out.",
           ],
         },
       ],
@@ -200,7 +200,7 @@ export const syncthing: AppGuide = {
       blocks: [
         {
           text: [
-            "**Only if you turned on versioning beforehand.** Syncthing’s versioning guide says a device can save an older copy when it receives a change from another device. It’s off by default, and you choose it separately for each folder on each device.",
+            "**Only if you turned on versioning beforehand.** A device can then save an older copy when it receives a change. It’s off by default, for each folder on each device.",
           ],
         },
         {
@@ -245,7 +245,7 @@ export const syncthing: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes. A receive-only folder keeps your local edits from spreading while it still takes updates from your other computers.** In our test, a draft added on Laptop was absent from Studio eleven seconds later.",
+            "**Yes. A receive-only folder keeps your local edits from spreading while it still takes updates from your other computers.** A draft added on one copy was still missing from the other eleven seconds later.",
           ],
         },
         {
@@ -275,31 +275,31 @@ export const syncthing: AppGuide = {
   questions: [
     [
       "Is Syncthing safe?",
-      "Syncthing says it encrypts transfers between paired devices. The files are still on each computer, so anyone who can open the folder there can read them.",
+      "**Syncthing says it encrypts transfers between paired devices.** The files are still on each computer, so anyone who can open the folder there can read them.",
       "Syncthing",
       "https://syncthing.net/",
     ],
     [
       "Does it work on a phone?",
-      "Syncthing lists community apps for Android and iPhone. They are untested here, so try syncing a folder on your phone before you switch.",
+      "**Syncthing lists community apps for Android and iPhone.** They’re untested here, so try syncing a folder on your phone before you switch.",
       "Syncthing’s list of community apps",
       "https://docs.syncthing.net/users/contrib.html",
     ],
     [
       "Can I keep some folders off my laptop?",
-      "Yes. Don’t share them with it, or add rules for the files it should skip.",
+      "**Yes. Don’t share those folders with it.** Or add rules for the files it should skip.",
       "Rules for ignoring files",
       "https://docs.syncthing.net/users/ignoring.html",
     ],
     [
       "Does it work away from home?",
-      "Syncthing says that when your devices can’t connect directly, a relay can pass along the encrypted files. Both devices still need to be online.",
+      "**Yes, through a relay.** Syncthing says that when devices can’t connect directly, a relay can pass along the encrypted files. Both devices still need to be online.",
       "Syncthing’s FAQ",
       "https://docs.syncthing.net/users/faq.html",
     ],
     [
       "Can Syncthing replace my backup?",
-      "No. Deleting a file can remove it from the other devices too. Keep a separate backup even if you turn on file versioning.",
+      "**No.** Deleting a file can remove it from the other devices too. Keep a separate backup even if you turn on file versioning.",
       "Syncthing’s advice on backups",
       "https://docs.syncthing.net/users/faq.html",
     ],
@@ -312,21 +312,25 @@ export const syncthing: AppGuide = {
       quotes: [
         {
           text: "I have never had any issues, and I have been running this setup for many years",
+          emphasis: "I have never had any issues",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=48186974",
         },
         {
           text: "pretty much frictionless",
+          emphasis: "pretty much frictionless",
           source: "Hacker News, 2022",
           href: "https://news.ycombinator.com/item?id=30498781",
         },
         {
           text: "It requires that at least two machines be up for syncing to happen, but if you have a home server that isn’t a problem",
+          emphasis: "at least two machines be up for syncing to happen",
           source: "Hacker News, 2023",
           href: "https://news.ycombinator.com/item?id=38051636",
         },
         {
           text: "i have regular conflicts which i just deal with manually",
+          emphasis: "regular conflicts which i just deal with manually",
           source: "Hacker News, 2023",
           href: "https://news.ycombinator.com/item?id=37253055",
         },
@@ -337,10 +341,10 @@ export const syncthing: AppGuide = {
     intro:
       "**Syncthing is a good fit if you use Dropbox mostly to move files between your own computers.** Keep Dropbox if clients need to open a link in a browser or you want to reach your files when your computers are off.",
     good: [
-      "**Your files stay local.** Syncthing’s FAQ explains how each device keeps its own copy. You can edit files offline and sync later.",
+      "**Your files stay local.** Each device keeps its own copy. You can edit files offline and sync later.",
       "**You supply the storage.** Syncthing is free and needs no account. Your drives set the limit, and Syncthing says the files are encrypted in transit.",
       "**A home server can keep the latest copy.** One user described syncing through a central computer that also backs up the files.",
-      "**You decide which edits travel.** Syncthing says you can set a folder to receive changes without sending any back.",
+      "**You decide which edits travel.** You can set a folder to receive changes without sending any back.",
     ],
     bad: [
       "**With two computers, timing matters.** If you close your laptop before the desktop gets your changes, they have to wait until both computers are online again.",

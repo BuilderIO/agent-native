@@ -143,7 +143,7 @@ export const dbeaver: AppGuide = {
     },
     "fixing-data": {
       heading: "Can I check a database edit before it goes live?",
-      body: "**You can read the SQL behind a changed cell before you save it.** DataGrip and TablePlus also hold table edits until you submit them.\n\nCheck the connection type before editing live data. DBeaver’s guide says the Production setting marks the connection in red and asks you to confirm changes.\n\nOne person who works this way says, “I sorta stopped making unrecoverable mistakes.”",
+      body: "**You can read the SQL behind a changed cell before you save it.** DataGrip and TablePlus also hold table edits until you submit them.\n\nCheck the connection type before editing live data. DBeaver lists two safeguards for Production connections. It marks them in red and asks you to confirm changes.\n\nOne person who works this way says, “I sorta stopped making unrecoverable mistakes.”",
       images: [
         {
           label: "DBeaver, a change waiting",
@@ -224,7 +224,7 @@ export const dbeaver: AppGuide = {
     },
     "slow-query": {
       heading: "Can DBeaver tell me why a query is slow?",
-      body: "**DBeaver shows which steps PostgreSQL expects to cost the most.** These are estimates, so the plan tells you where to investigate.\n\nDataGrip shows a similar tree, while a visual query plan is still an open request in TablePlus. DBeaver’s guide says SQL Server and ClickHouse plans require a paid edition.",
+      body: "**DBeaver shows which steps PostgreSQL expects to cost the most.** These are estimates, so the plan tells you where to investigate.\n\nDataGrip shows a similar tree, while a visual query plan is still an open request in TablePlus. DBeaver reserves SQL Server and ClickHouse plans for paid editions.",
       images: [
         {
           label: "DBeaver",

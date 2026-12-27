@@ -23,13 +23,13 @@ export const lucidchartAlternatives: AlternativesGuide = {
         "Lucidchart is the polished all-rounder here, with **formal icon packs and live team editing**, though everything we note about it comes from Lucid’s own pages and users.",
       good: [
         "**Polished icons are ready to drag in.** Lucidchart lists libraries for flowcharts and cloud systems, and one user praises its built-in AWS icons. Some libraries need a paid plan.",
-        "**Data can draw the diagram for you.** Lucid’s guide says even the free plan can import a spreadsheet into an org chart or read a database structure into tables.",
-        "**Teams can comment on the exact step.** Lucid’s guide describes live editing and comments pinned to shapes, which suits formal review.",
+        "**Data can draw the diagram for you.** Even on the free plan, you can turn a spreadsheet into an org chart or import a database structure as tables.",
+        "**Teams can comment on the exact step.** While teammates edit together, a reviewer can pin a comment to the shape that needs work.",
       ],
       bad: [
         "**The free plan stops at three editable diagrams**, so regular use pushes you to pay.",
-        "**Version history costs extra.** Lucid’s plan table lists it only from the Team plan up.",
-        "**Offline work takes planning.** Lucid says to open a diagram before disconnecting and keep its tab open, and you can’t open another while offline.",
+        "**Version history costs extra.** You need the Team plan or higher.",
+        "**Offline work takes planning.** Open the diagram before disconnecting and keep its tab open. You can’t open another while offline.",
       ],
       quotes: [
         {
@@ -472,7 +472,7 @@ export const lucidchartAlternatives: AlternativesGuide = {
       caption:
         "What we say about Lucidchart comes from Lucid’s documentation. The opening grades use published Mermaid files for Excalidraw and Mermaid Live Editor, and sample SQL files for drawDB. None came from Lucidchart. We graded draw.io on 10 published Lucidchart VSDX exports. The older VDX files didn’t count toward that grade. We didn’t use Lucid’s MCP conversion.",
     },
-    body: "**Expect some rework when you move.** With draw.io, you can try copying and pasting the diagram. Going back, Lucidchart can import draw.io files, but editing them requires a paid plan. Going back with Mermaid also requires a paid plan, and Lucidchart’s 11 listed Mermaid types don’t include swimlanes.",
+    body: "**Expect some rework when you move.** You can try pasting a diagram into draw.io, though we haven’t tested that route.\n\nLucidchart can import draw.io files, but you need a paid plan to edit them or to bring Mermaid diagrams back. Swimlanes are missing from the 11 Mermaid types Lucidchart lists.",
     evidence: {
       label: "Lucidchart on Mermaid",
       href: "https://help.lucid.co/hc/en-us/articles/29549366940948-Diagram-as-code-with-Mermaid-in-Lucidchart",
