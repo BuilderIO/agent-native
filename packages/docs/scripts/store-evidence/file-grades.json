@@ -552,23 +552,15 @@
     "passed": {
       "WordCraft": 4,
       "GenOffice Docs": 6,
-      "LibreOffice Writer": 2
+      "LibreOffice Writer": 2,
+      "ONLYOFFICE Document Editor": 4
     },
     "note": "Graded on 12 Word documents published on GOV.UK. We checked the layout in each editor and reopened the edited copies in Word 16.118 on a Mac.",
     "notes": {
       "WordCraft": "Five documents looked right in WordCraft 0.21.0’s web edition on a Mac. Four of those also came back right in Word. Nine copies looked right back in Word overall.",
       "GenOffice Docs": "Seven documents looked right in GenOffice Docs 0.15.259 on a Mac. Six also came back right in Word. Its command-line tool missed the edit in a text box in the seventh.",
-      "LibreOffice Writer": "Three edited copies came back right in Word. Two of those also looked right when we opened the originals in Writer 26.8.4 on a Mac. In the third, two checklist items moved from page 10 to page 9. A script made the edits without opening Writer’s window."
-    },
-    "separate": {
-      "ONLYOFFICE Document Editor": {
-        "method": "return",
-        "sampleLabel": "documents, return to Word only",
-        "passed": 9,
-        "total": 12,
-        "label": "Edited documents that came back right in Word",
-        "detail": "In 9 of 12 GOV.UK documents, the edit survived and the layout looked right when we reopened the file in Word 16.118. A script made one small edit in ONLYOFFICE 10.0.0 on a Mac. We couldn’t check how the originals looked in ONLYOFFICE. The PDF test was separate."
-      }
+      "LibreOffice Writer": "Three edited copies came back right in Word. Two of those also looked right when we opened the originals in Writer 26.8.4 on a Mac. In the third, two checklist items moved from page 10 to page 9. A script made the edits without opening Writer’s window.",
+      "ONLYOFFICE Document Editor": "Four originals kept their layout in ONLYOFFICE 10.0.0 on a Mac. All four also kept the edit and looked right back in Word. In total, 9 of 12 edited copies passed the return check."
     }
   },
   "google-docs": {
@@ -578,13 +570,15 @@
     "passed": {
       "GenOffice Docs": 7,
       "LibreOffice Writer": 5,
-      "WordCraft": 5
+      "WordCraft": 5,
+      "ONLYOFFICE Document Editor": 4
     },
     "note": "Graded on opening only. We used 12 DOCX files published on GOV.UK, the same format Google Docs can download. These were original Word documents, not exports from Google Docs. We compared them with Word’s layout.",
     "notes": {
       "GenOffice Docs": "GenOffice Docs 0.15.259 on a Mac repeated some link text in one document and showed question marks in place of checkboxes in another.",
       "LibreOffice Writer": "We compared PDFs made by LibreOffice Writer 26.8.4.1 on Linux without opening a window. The computer used substitute fonts, which can change line and page breaks. We checked layout, not the exact shape of the letters.",
-      "WordCraft": "We used WordCraft 0.21.0’s web edition on a Mac and loaded the Mac’s fonts from the toolbar."
+      "WordCraft": "We used WordCraft 0.21.0’s web edition on a Mac and loaded the Mac’s fonts from the toolbar.",
+      "ONLYOFFICE Document Editor": "Four originals kept their layout in ONLYOFFICE 10.0.0 on a Mac. In a volunteer form, part of the table for available days ran off the right edge of the page."
     }
   },
   "indesign": {
