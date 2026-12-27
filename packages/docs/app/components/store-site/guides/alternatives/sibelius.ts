@@ -244,7 +244,7 @@ export const sibeliusAlternatives: AlternativesGuide = {
           cells: [
             { status: "partial", text: "8 of 12 scores matched" },
             { status: "verified", text: "Parts linked in tabs" },
-            "Most scores exported from Sibelius kept their parts, notes and lyrics. One lost a few words, and **three opened only when we ignored warnings**, with some note lengths changed. Check the notes, words and page turns against a printout.",
+            "Most imported Sibelius scores kept their parts, notes and lyrics, though some lost words or **needed score warnings ignored**, changing note lengths. Check notes, words and page turns against a printout.",
           ],
         },
         {

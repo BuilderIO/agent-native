@@ -58,7 +58,7 @@ export const effectcraft: AppGuide = {
           app: "Video projects after relinking and saving",
           cells: [
             { status: "missing", text: "0 of 20 intact" },
-            "Missing clips must be chosen again before saving. **Eight of 20 projects lost video layers on save.**",
+            "Missing clips must be chosen again before saving. **Eight of our 20 projects lost video layers on save.**",
           ],
         },
         {
@@ -141,7 +141,7 @@ export const effectcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "**Not safely if it has video in it.** Reconnecting missing clips and saving either dropped video layers or left After Effects showing color bars instead of footage.",
+            "**Not safely if it has video in it.** Reconnecting missing clips and saving either dropped video layers or left After Effects showing color bars in our projects.",
           ],
         },
         {
@@ -297,8 +297,8 @@ export const effectcraft: AppGuide = {
       "**A title can keep its transparent background.** ProRes 4444 exports from the command line can stay see-through over another clip, though we haven’t tried that in the edition Get installs.",
     ],
     bad: [
-      "**MP4 export failed.** H.264 exports produced no video in the edition Get installs; ProRes worked, so plan around that.",
-      "**Your After Effects work doesn’t move over cleanly.** Relinking footage and saving either dropped video layers or left color bars back in After Effects, and After Effects plug-ins and .ffx presets don’t work.",
+      "**MP4 export failed.** H.264 export failed every time we tried in the edition Get installs; ProRes worked, so plan around that.",
+      "**Your After Effects work doesn’t move over cleanly.** Relinking footage and saving either dropped video layers or left color bars back in After Effects in our projects, and After Effects plug-ins and .ffx presets don’t work.",
       "**Long renders need plenty of memory.** One person rendering on a graphics card saw video memory climb with every frame.",
     ],
   },
@@ -314,7 +314,7 @@ export const effectcraft: AppGuide = {
       "EffectCraft supports JavaScript expressions such as wiggle and loopOut. Check the result on each layer.",
     cameras: "EffectCraft has cameras and lights for 3D layers.",
     keying: "EffectCraft includes a green-screen keyer.",
-    mp4: "H.264 MP4 export failed without producing a video in the edition Get installs.",
+    mp4: "H.264 MP4 export failed every time we tried in the edition Get installs.",
     mattes:
       "Use a track matte to control which parts of another layer show through.",
     nesting: "You can put one composition inside another.",

@@ -22,7 +22,7 @@ export const solidcraft: AppGuide = {
       "**Users report making parts with AI.** Desktop chat supports Claude Code and Codex.",
     ],
     bad: [
-      "**You’ll need a STEP copy.** None of our native SOLIDWORKS parts opened, and SolidCraft has no documented way to open assemblies either.",
+      "**You’ll need a STEP copy.** SolidCraft couldn’t open native SOLIDWORKS parts, and has no documented support for native assemblies either.",
       "**You’ll need the desktop app for AI chat or a direct connection to your slicer.** In a browser, export a file for your slicer instead.",
       "**You’ll need another tool for milling.** SOLIDWORKS includes basic milling with a subscription, while SolidCraft lists machining on its roadmap.",
     ],
@@ -36,7 +36,7 @@ export const solidcraft: AppGuide = {
   snag: "SolidCraft uses joints where SOLIDWORKS uses mates. A STEP copy leaves the original mates behind, so you’ll need to set up the movement again.",
   comparison: "Features",
   tradeoff:
-    "**Ask for a STEP copy before you switch.** SolidCraft couldn’t open any of our SOLIDWORKS part files. With STEP you can edit the shape, but you lose the original sketches and mates.",
+    "**Ask for a STEP copy before you switch.** SolidCraft couldn’t open native SOLIDWORKS part files. With STEP you can edit the shape, but you lose the original sketches and mates.",
   performance: solidworksPerformance.summary,
   compatibility: {
     heading: "Can I bring my SOLIDWORKS parts with me?",
@@ -49,8 +49,8 @@ export const solidcraft: AppGuide = {
         {
           app: "Native SOLIDWORKS part or assembly in",
           cells: [
-            { status: "missing", text: "Refused all 10 tried, opening only" },
-            "SolidCraft opened none of our 10 parts (.sldprt). For parts and assemblies (.sldasm), **save a STEP copy** while you still have SOLIDWORKS.",
+            { status: "missing", text: "0 of 10 parts opened" },
+            "Native parts (.sldprt) didn’t open (0 of 10), and native assemblies (.sldasm) aren’t supported. **Save a STEP copy** while you still have SOLIDWORKS.",
           ],
         },
         {
@@ -68,10 +68,10 @@ export const solidcraft: AppGuide = {
           ],
         },
         {
-          app: ".sc file from the web version (Mac)",
+          app: ".sc file from the browser",
           cells: [
             { status: "verified", text: "Reopens as solid body" },
-            "In Agent-Native, ⌘S saves inside SolidCraft, so use Download design to keep a .sc file on your Mac. The solid body was still there when we reopened our file.",
+            "In Agent-Native, ⌘S saves inside SolidCraft, so use Download design to keep a local .sc copy. Reopening a downloaded .sc file kept the solid body intact.",
           ],
         },
       ],

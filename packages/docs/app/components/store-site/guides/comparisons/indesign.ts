@@ -194,7 +194,7 @@ export const indesign: GuideData = {
     ],
   },
   gridIntro:
-    "**InDesign pulls ahead on long books, big tables and team reviews.** All three cover everyday layout work.\n\nFor .indd files and PDF/X, we checked only DesignCraft’s separate command-line tool.",
+    "**InDesign pulls ahead on long books, big tables and team reviews.** All three cover everyday layout work.\n\nFor DesignCraft, .indd import and PDF/X haven’t been tested in the version Get installs, only in its separate command-line tool.",
   feedback: [
     {
       name: "Adobe InDesign",

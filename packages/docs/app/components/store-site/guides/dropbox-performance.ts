@@ -1,7 +1,7 @@
 import type { Trial } from "../store-fieldwork";
 
 const summary =
-  "Syncthing got 400 small files to the second folder in about 12 seconds, compared with 44 seconds for Nextcloud. Adding a 1 GiB file took about 16 seconds in Syncthing and 42 in Nextcloud.\n\nChanging just 8 MiB in the middle of that file took almost as long as sending the whole thing. We waited 16 seconds in Syncthing and 41 in Nextcloud.";
+  "Syncthing moved 400 small files to a second folder much faster than Nextcloud, and a 1 GiB file came across in well under half the time. Changing a small part of that file took almost as long as sending all of it in both, so small edits don’t save you much time.";
 const scope =
   "Median time until the second folder had a complete copy, five rounds · December 26, 2026";
 const method =
