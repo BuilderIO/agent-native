@@ -253,7 +253,7 @@ export const auditionAlternatives: AlternativesGuide = {
           cells: [
             { status: "verified", text: "20 of 20 reopened in Audition" },
             { status: "unknown", text: "Not tried" },
-            "The edits were intact in all 20 short mono recordings. Audacity added **very faint noise outside the edited part**, too small to see in Audition’s normal view.",
+            "Short mono WAV edits came back intact, though Audacity can add **very faint noise outside the edited part**, too small to see in Audition’s normal view.",
           ],
         },
         {
@@ -261,14 +261,14 @@ export const auditionAlternatives: AlternativesGuide = {
           cells: [
             { status: "verified", text: "20 of 20 reopened in Audition" },
             { status: "unknown", text: "Not tried" },
-            "The edits were intact in all 20 short mono recordings. SoundCraft saves 16-bit recordings as 24-bit files, so the copies are larger. Check the length of long recordings, because a nearly two-hour one **lost its last 22 minutes on import** when the sample rates didn’t match.",
+            "Short mono WAV edits came back intact, though SoundCraft saves 16-bit files as 24-bit, so copies are larger. Check the length of long recordings: ours **lost its last 22 minutes on import** when sample rates didn’t match.",
           ],
         },
       ],
       caption:
         "We haven’t tried the transfer from Audition into either app. Export a WAV for each track from the same starting point and place them all at the start of the new project.",
     },
-    body: "**Volume edits in short mono WAV files survived the trip back to Audition in both apps**, though Audacity added faint noise and SoundCraft saved 16-bit files as 24-bit. Keep the Audition session itself whenever you still need editable multitrack cuts, fades or effects.",
+    body: "**Keep the Audition session itself whenever you still need editable multitrack cuts, fades or effects.** Simple WAV volume edits can travel back to Audition from either app, with the small file changes noted in the table.",
     evidence: {
       label: "Exporting from Audition",
       href: "https://helpx.adobe.com/audition/desktop/saving-and-exporting/saving-exporting-files1.html",
