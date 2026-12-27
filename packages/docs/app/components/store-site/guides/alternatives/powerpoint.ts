@@ -136,7 +136,7 @@ export const powerpointAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**The show itself is the weak spot.** People have reported video that won’t start, a space bar that stops moving the slides on, and private notes visible in a shared screen. Rehearse on the computer you’ll present from.",
-          "**Expect to fix some slides.** When published decks failed in the web edition, the usual faults were text wrapping onto an extra line and symbols showing as empty boxes.",
+          "**Check headings and symbols before presenting.** In DeckCraft’s web editor, some text wrapped onto an extra line and some symbols appeared as empty boxes.",
         ],
         quotes: [
           {
@@ -364,7 +364,7 @@ export const powerpointAlternatives: AlternativesGuide = {
           cells: [
             { status: "partial", text: "12 of 19 passed" },
             { status: "partial", text: "Opens, with losses" },
-            "In DeckCraft’s web edition 0.20.0, 12 of 19 decks looked right on the slides we checked. Back in PowerPoint, all 19 kept our edit and 18 looked right. Old .ppt files **lose animations, sound and video** in DeckCraft.",
+            "In DeckCraft’s web editor, 12 of 19 decks looked right on the slides we checked. Back in PowerPoint, all 19 kept our edit and 18 looked right. Old .ppt files **lose animations, sound and video** in DeckCraft.",
           ],
         },
         {

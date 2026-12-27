@@ -181,6 +181,8 @@ export const superProductivity: AppGuide = {
     ],
   ],
   notes: {
+    priorities:
+      "Each app gives a task a priority level. Todoist has four levels, and Super Productivity has High, Medium and Low.",
     "time-tracking":
       "Todoist needs the Toggl Track browser extension and an account for this, and it works only in Todoist’s web app. Toggl says you don’t need one of its paid plans.",
     "plan-day":
