@@ -93,10 +93,6 @@ export const googleCalendarAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/google-calendar/calendar-thunderbird.webp",
           alt: "A working week in Thunderbird’s calendar with events from three calendars in three colors",
         },
-        {
-          src: "/store-preview/guides/google-calendar/mail-thunderbird.webp",
-          alt: "Thunderbird with folders on the left, a list of orders in the middle and one order open on the right",
-        },
       ],
       review: {
         intro:
@@ -163,9 +159,9 @@ export const googleCalendarAlternatives: AlternativesGuide = {
         intro:
           "We make Agent-Native Calendar, and this covers its **newer web app, separate from the open-source version**.",
         good: [
-          "**Keep your Google Calendar.** Our listing says changes sync with it.",
+          "**Keep your Google Calendar.** Changes you make sync with it.",
           "**Your family doesn’t have to change anything.** Sharing is set in Google Calendar, so a shared calendar stays shared.",
-          "**Guests can pick a time.** Our listing says they can choose from your bookable hours.",
+          "**Guests can pick a time.** They choose from your bookable hours in Agent-Native Calendar.",
         ],
         bad: [
           "**Check before taking paid bookings.** We couldn’t confirm whether Agent-Native Calendar lets you collect payments or ask guests your own questions.",

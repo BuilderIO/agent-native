@@ -33,7 +33,7 @@ export const afterEffectsAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "After Effects is the standard that clients and templates assume, so its layers and keyframes can travel with the finished movie when someone needs to change the timing later.",
+        "After Effects is **the standard that clients and templates assume**, so its layers and keyframes can travel with the finished movie when someone needs to change the timing later.",
       good: [
         "**Someone has probably made what you need.** One user says the plug-ins, tutorials and templates are too useful to give up, and nothing here comes close to that library.",
         "**Timing can be shaped precisely.** In the Graph Editor, you can see exactly where a chart bar speeds up and slows down.",
@@ -92,7 +92,7 @@ export const afterEffectsAlternatives: AlternativesGuide = {
         "EffectCraft is a free, open-source app for titles, motion graphics and effects shots. **The layers, keyframes and Graph Editor will feel familiar** if you know After Effects.",
       unique:
         "**EffectCraft is the only one of the two free apps that opens After Effects projects.** Use that to look inside an old project, not to finish one. When we relinked missing clips and saved, footage went missing, so render finished shots in After Effects first.",
-      good: "EffectCraft covers much more than titles, with track mattes, motion blur, tracking, keying and 3D cameras all in its documentation. **Its command-line tool can export a title with a transparent background**, ready to lay over footage in your video editor.",
+      good: "EffectCraft covers much more than titles, with track mattes, motion blur, tracking, keying and 3D cameras. **Its command-line tool can export a title with a transparent background**, ready to lay over footage in your video editor.",
       bad: "**EffectCraft’s makers call it an alpha and don’t recommend it for paid client work yet.** It can’t run After Effects plug-ins or load .ffx presets, so a look built on a paid plug-in or a preset pack needs rebuilding. Long renders also need a lot of memory.",
       slides: [
         clipSlide(effectcraftIntro),
@@ -106,10 +106,10 @@ export const afterEffectsAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "EffectCraft is the closest free match for After Effects’ way of working, and the place to start a new project rather than finish a client’s.",
+          "EffectCraft is the closest free match for After Effects’ way of working, and **the place to start a new project rather than finish a client’s**.",
         good: [
           "**Titles can sit over other footage.** EffectCraft’s command-line tool exported a transparent title that we could lay over a finished clip.",
-          "**It goes beyond titles.** The documentation covers track mattes, motion blur, tracking, keying and 3D cameras, so you can plan a whole shot in it.",
+          "**Tracked movement can drive a layer.** You can pin a title to something that moves, or key out a green screen behind it. We haven’t tried either.",
           "**It runs where After Effects won’t.** One person uses it because their macOS is too old for newer versions of After Effects.",
         ],
         bad: [
@@ -133,10 +133,10 @@ export const afterEffectsAlternatives: AlternativesGuide = {
             kind: "good",
           },
           {
-            text: "When rendering with the GPU, VRAM use climbs with every frame rendered and is not released.",
-            emphasis: "VRAM use climbs with every frame rendered",
-            source: "GitHub, 2026",
-            url: "https://github.com/storytold/effectcraft/issues/879",
+            text: "my first wiggle expression broke the sun rays layer. EffectCraft flagged it right away, but I had to rewrite it with plain math.",
+            emphasis: "broke the sun rays layer",
+            source: "Hashnode, 2026",
+            url: "https://rainytech.hashnode.dev/effectcraft-review-tutorial-free-after-effects-alternative-tested-on-gta-6",
             kind: "bad",
           },
           {
@@ -181,7 +181,7 @@ export const afterEffectsAlternatives: AlternativesGuide = {
       slides: [clipSlide(hyperframesFilm)],
       review: {
         intro:
-          "HyperFrames is less an After Effects replacement than a way to automate videos you make again and again.",
+          "HyperFrames is less an After Effects replacement than **a way to automate videos you make again and again**.",
         good: [
           "**A weekly chart becomes one template.** You give a template new values, so the numbers change while the layout and motion stay.",
           "**An AI agent can do the editing.** The animation lives in a web page, so a coding agent can change a title or adjust its timing.",

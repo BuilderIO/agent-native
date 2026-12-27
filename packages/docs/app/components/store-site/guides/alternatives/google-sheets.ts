@@ -122,14 +122,14 @@ export const googleSheetsAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "A sales list or budget can work well as a separate file. Check any totals that depend on Google’s formulas before you use them.",
+          "**Check totals that depend on Google’s formulas.** The formula results below apply to GridCraft’s command-line tool with a workbook modeled on a Google Sheets download.",
         good: [
           "**Your files stay with you.** They’re ordinary Excel files on your own computer, so you can copy them, back them up or open them in Excel, with no account in the way.",
-          "**Simple formulas can keep working.** In a workbook we modeled on a Google Sheets download, GridCraft’s command-line tool recalculated SUM and a FILTER with one condition correctly.",
+          "**Simple totals can still update.** SUM and a FILTER with one condition recalculated correctly.",
           "**You can summarize sales by region or month.** GridCraft’s separate Mac app gave the same PivotTable totals as Excel.",
         ],
         bad: [
-          "**A total can look right and still be wrong.** GridCraft’s command-line tool kept an old QUERY result without warning and returned the wrong total for a two-condition FILTER.",
+          "**A total can look right and still be wrong.** QUERY kept an old result without warning, and a FILTER with two conditions returned the wrong total.",
           "**It’s for one person at a time.** Save downloads a copy, so anyone using the original Google Sheets link won’t see your changes, and two people’s copies have to be combined by hand.",
           "**There’s no version history to fall back on.** Save a copy before making big changes so you have a way back.",
         ],
@@ -152,7 +152,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Will Google formulas still update?",
-            a: "**Rewrite formulas that need to stay current.** GridCraft’s command-line tool kept the old QUERY result after a value changed, and GridCraft says to expect the same with IMPORTRANGE.\n\n**Check FILTER and SORT too.** Filtering on two conditions gave a wrong total, and sorting from high to low returned an error.",
+            a: "**Rewrite formulas that need to stay current.** GridCraft’s command-line tool kept the old QUERY result after a value changed. GridCraft warns that IMPORTRANGE can do the same.\n\nCheck FILTER and SORT too. Filtering on two conditions gave a wrong total, and sorting from high to low returned an error.",
             sources: [
               [
                 "GridCraft on files from Google Sheets",
