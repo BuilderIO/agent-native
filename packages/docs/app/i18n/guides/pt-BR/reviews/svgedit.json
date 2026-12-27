@@ -9,8 +9,8 @@
       "t": "Revisado em dezembro de 2026"
     },
     "rev:svgedit:intro": {
-      "h": "4048b5438a5b",
-      "t": "O SVG-Edit permite alterar um ícone no navegador ou editar o código diretamente. Até um pequeno ajuste pode exigir **preservar cada curva e sombra** ao redor da parte alterada."
+      "h": "aca4f6e826ce",
+      "t": "Ao corrigir uma cor ou um rótulo em um desenho, o restante vai **manter todas as curvas, fontes e sombras** quando voltar ao Illustrator ou for enviado a um desenvolvedor?"
     },
     "rev:svgedit:choice": {
       "h": "200eb27d1fd8",
@@ -45,8 +45,8 @@
       "t": "**O SVG-Edit dá conta de pequenos ajustes** em formas, curvas, texto, camadas e gradientes. Use o VectorCraft ou o Illustrator se precisar recortar uma forma de outra, vetorizar uma imagem ou trabalhar com várias pranchetas."
     },
     "rev:svgedit:takeaway": {
-      "h": "f0ac2d8e4bef",
-      "t": "**Use o SVG-Edit para ajustes ocasionais.** A pessoa responsável pela manutenção está procurando alguém para assumir, então evite depender dele a longo prazo.\n\nEscolha o VectorCraft para criar trabalhos novos ou o Illustrator para arquivos de clientes e materiais para impressão."
+      "h": "c26d7530d7be",
+      "t": "**Use o SVG-Edit para pequenos reparos em SVGs da web** quando quiser recolorir uma forma, corrigir um rótulo ou editar a marcação diretamente no navegador.\n\n**Escolha VectorCraft ou Inkscape para criar logos e ilustrações com várias páginas**, pois o SVG-Edit não consegue recortar formas umas das outras, vetorizar fotos nem exportar PDFs vetoriais. Continue usando o Illustrator para arquivos de clientes no formato .ai e trabalhos de impressão.\n\nO responsável pela manutenção do SVG-Edit anunciou em dezembro de 2026 que está procurando alguém para assumir o projeto, então evite criar um fluxo de trabalho de longo prazo com ele."
     },
     "rev:svgedit:feedback": {
       "h": "b95ce3711e5c",
@@ -57,8 +57,8 @@
       "t": "O SVG-Edit facilita ajustes rápidos em ícones e logotipos. Veja onde ele deixa a desejar para ilustrações originais, arquivos do Illustrator e impressão."
     },
     "rev:svgedit:v.intro": {
-      "h": "4048b5438a5b",
-      "t": "O SVG-Edit permite alterar um ícone no navegador ou editar o código diretamente. Até um pequeno ajuste pode exigir **preservar cada curva e sombra** ao redor da parte alterada."
+      "h": "aca4f6e826ce",
+      "t": "Ao corrigir uma cor ou um rótulo em um desenho, o restante vai **manter todas as curvas, fontes e sombras** quando voltar ao Illustrator ou for enviado a um desenvolvedor?"
     },
     "rev:svgedit:v.good[0]": {
       "h": "bacccf70c78d",
@@ -173,8 +173,8 @@
       "t": "O SVG-Edit pode mudar a cor de um ícone?"
     },
     "rev:svgedit:story:recolor-icon.body": {
-      "h": "9cb9b05df034",
-      "t": "**Sim, e é uma boa opção para mudar uma cor rapidamente.** Abra o SVG diretamente em vez de importá-lo, selecione a forma e escolha uma cor na faixa."
+      "h": "6b2f9121d7ba",
+      "t": "**Sim, e é uma boa opção para uma mudança rápida de cor.** Abra o SVG diretamente, em vez de importá-lo, para manter cada elemento selecionável. Depois, clique em uma forma e escolha uma cor na faixa.\n\nSe precisar atualizar a mesma cor sólida em um ícone inteiro no Agent-Native, o mod opcional Select matching paint seleciona todas as formas desbloqueadas que usam exatamente o mesmo preenchimento ou traço."
     },
     "rev:svgedit:story:recolor-icon.img[0].alt": {
       "h": "1d9b62f3b503",
@@ -265,8 +265,8 @@
       "t": "Formate cada trecho de texto separadamente no SVG-Edit."
     },
     "rev:svgedit:note:see-each-ink-before-printing": {
-      "h": "ea21723e3f19",
-      "t": "Útil para tintas pré-misturadas, chamadas de cores especiais, e para detectar texto que seria impresso com a tinta errada."
+      "h": "b971a8e2320c",
+      "t": "O Illustrator mostra uma prévia das tintas individuais usadas na impressão, como cores especiais. O SVG-Edit não oferece prévia de separação de tintas."
     },
     "rev:svgedit:note:pdf-x-files-for-printers": {
       "h": "60ca3a3aed61",
@@ -343,6 +343,58 @@
     "gr:reviews/svgedit:SVG-Edit:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "Poucos relatos"
+    },
+    "rev:svgedit:v.good[2]": {
+      "h": "41fa67891580",
+      "t": "**Não precisa instalar nada e é rápido salvar.** Mesmo em um mapa detalhado com 19,533 formas, o SVG-Edit recoloriu as formas e salvou o SVG em poucos segundos."
+    },
+    "rev:svgedit:story:ungroup-and-curves.heading": {
+      "h": "1273d3f2b3a4",
+      "t": "É possível desagrupar um desenho importado e ajustar as curvas?"
+    },
+    "rev:svgedit:story:ungroup-and-curves.b[0].t[0]": {
+      "h": "c9e968c5ba38",
+      "t": "**Sim, você pode desagrupar formas para editar um rótulo ou uma curva, mas confira o arquivo depois.** No SVG-Edit, a caneta se chama Path tool. Clique com o botão direito em um grupo para desagrupar os elementos e editar uma parte."
+    },
+    "rev:svgedit:story:ungroup-and-curves.b[1].t[0]": {
+      "h": "9ee4cf418788",
+      "t": "No nosso teste de retorno, 13 dos 20 SVGs do Illustrator continuaram com a aparência correta depois de editados e reabertos no Illustrator, embora dois tenham voltado com o texto dividido em partes extras. A maioria dos problemas envolveu cores ou sombreamento."
+    },
+    "rev:svgedit:story:ungroup-and-curves.b[2].t[0]": {
+      "h": "9f7058598614",
+      "t": "No rastreador de bugs do SVG-Edit, usuários também relatam que ilustrações importadas se danificam ou que os pontos de controle se deslocam depois de desagrupar, além de alças de curva que mudam de lugar ao ampliar no Linux. Mantenha uma cópia de segurança do SVG original antes de desagrupar artes complexas."
+    },
+    "rev:svgedit:story:limits-and-print.heading": {
+      "h": "881b3d3da2dd",
+      "t": "Quais são os limites do SVG-Edit para logos e impressão?"
+    },
+    "rev:svgedit:story:limits-and-print.b[0].t[0]": {
+      "h": "9568412624c1",
+      "t": "**Use o SVG-Edit para pequenos ajustes na web em uma única tela, não para projetos completos de identidade visual ou impressão.** Ele não consegue combinar formas ou recortar uma da outra, vetorizar fotos, reutilizar estilos de texto nem manter várias pranchetas em um arquivo."
+    },
+    "rev:svgedit:story:limits-and-print.b[1].t[0]": {
+      "h": "b79bdb85acca",
+      "t": "A exportação para PDF envolve uma imagem plana em pixels em vez de vetores editáveis e não oferece PDF/X nem prévia de separação de tintas para gráficas. No Linux, o navegador usado no nosso teste também bloqueou a janela Salvar como do SVG-Edit."
+    },
+    "rev:svgedit:qa[4][0]": {
+      "h": "5b0066994991",
+      "t": "Posso recolorir todas as formas com a mesma cor de uma só vez?"
+    },
+    "rev:svgedit:qa[4][1]": {
+      "h": "96c5095ee3bf",
+      "t": "**Sim, com o mod opcional Select matching paint no Agent-Native.** Selecione uma forma para selecionar todas as outras formas visíveis e desbloqueadas que tenham exatamente a mesma cor sólida de preenchimento ou traço."
+    },
+    "rev:svgedit:qa[4][2]": {
+      "h": "459c04be92fe",
+      "t": "Mod Select matching paint"
+    },
+    "rev:svgedit:note:several-artboards-in-one-file": {
+      "h": "b57d2510bcac",
+      "t": "O Illustrator permite várias pranchetas em um arquivo. O SVG-Edit trabalha com uma tela por vez."
+    },
+    "rev:svgedit:note:export-artwork": {
+      "h": "f7a692a65bf5",
+      "t": "O SVG-Edit salva em SVG e exporta para PNG ou PDF plano. O Illustrator exporta para SVG e PDF; ainda não confirmamos a exportação para PNG no Illustrator."
     }
   }
 }

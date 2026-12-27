@@ -9,8 +9,8 @@
       "t": "Brave 使用的扩展程序商店与 Chrome 相同，并且默认会拦截第三方广告。**Zen 为每个项目提供独立空间，但需要使用 Firefox 附加组件**。"
     },
     "alt:google-chrome:orig.intro": {
-      "h": "2f297fc3b779",
-      "t": "Google 的浏览器在你登录时，让书签和密码在各设备间随时可用。"
+      "h": "95a404547daa",
+      "t": "**登录后，Google 的浏览器可在不同设备间同步书签和密码，方便您随时使用。**"
     },
     "alt:google-chrome:orig.good": {
       "h": "76fe72907feb",

@@ -53,8 +53,8 @@
       "t": "LibreCAD permite dibujar planos y piezas en 2D para intercambiarlos como DXF e imprimirlos en una hoja PDF a escala. Descubre cómo conserva las hojas, las unidades y el texto al guardar y volver a abrir los archivos."
     },
     "rev:librecad:v.intro": {
-      "h": "a4598e0c4418",
-      "t": "LibreCAD le permite mover una pared, actualizar sus dimensiones e imprimir un plano a escala. **¿Seguirán viéndose bien las láminas** cuando su cliente vuelva a abrir el dibujo?"
+      "h": "f4bbcf337f2c",
+      "t": "Mueve una pared en un plano y devuelve el dibujo al cliente. **¿Seguirán estando todas las láminas** cuando lo abra en AutoCAD?"
     },
     "rev:librecad:v.good[0]": {
       "h": "1d68cf3d45b4",

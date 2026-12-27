@@ -49,8 +49,8 @@
       "t": "Super Productivity est une liste de tâches gratuite avec un minuteur et un planificateur quotidien qui additionne les durées estimées, pour les personnes qui organisent leur travail heure par heure. Elle convient à une personne sur un seul ordinateur ; Todoist est plus adapté si vous ajoutez des tâches depuis votre téléphone tout au long de la journée ou si vous partagez des projets."
     },
     "rev:super-productivity:v.intro": {
-      "h": "35ccdd34c4cd",
-      "t": "Super Productivity ajoute un minuteur et un plan quotidien à chaque tâche, afin que vous puissiez comparer le temps prévu au temps passé. **Cette vision plus précise de votre journée vaut-elle l’effort supplémentaire par rapport à une simple liste de dates limites ?**"
+      "h": "c805d19e7595",
+      "t": "Comparer le temps prévu au temps passé permet de voir comment votre journée de travail s’est réellement déroulée. **Ce regard plus précis sur votre journée vaut-il plus d’efforts qu’une simple liste d’échéances ?**"
     },
     "rev:super-productivity:v.good[0]": {
       "h": "8fd6c051f0d3",
@@ -89,8 +89,8 @@
       "t": "Trois tâches fictives dans la vue Aujourd’hui de Super Productivity. L’ouverture du panneau de détails de Draft field report définit sa priorité sur High, puis la remet sur None et ferme le panneau."
     },
     "rev:super-productivity:method[0][0]": {
-      "h": "8f73792b6b9c",
-      "t": "Notre description de Super Productivity s’appuie sur ses guides. Nous n’avons pas transféré de compte Todoist réel."
+      "h": "cc08fee1bdc2",
+      "t": "Notre description de Super Productivity s’appuie sur ses guides, les notes de la version locale d’Agent-Native et les avis d’utilisateurs sur le magasin d’applications Linux, Bluesky, Lemmy et le Mac App Store. Nous n’avons pas transféré de véritable compte Todoist."
     },
     "rev:super-productivity:compat.heading": {
       "h": "c679699442dc",
@@ -197,8 +197,8 @@
       "t": "Super Productivity est-elle vraiment gratuite ?"
     },
     "rev:super-productivity:qa[0][1]": {
-      "h": "dccc122ad556",
-      "t": "Oui. Il n’y a pas de version payante, pas de publicité et aucun compte à créer. Vous pouvez faire un don si l’application vous plaît."
+      "h": "37fb37d718a4",
+      "t": "**Oui, sans version payante, publicité ni compte.** Vous pouvez faire un don si vous le souhaitez."
     },
     "rev:super-productivity:qa[0][2]": {
       "h": "5a6b4c6a1ee7",
@@ -209,8 +209,8 @@
       "t": "Super Productivity fonctionne-t-elle sans Internet ?"
     },
     "rev:super-productivity:qa[1][1]": {
-      "h": "61a5aeb2f369",
-      "t": "Oui. L’application de bureau conserve vos tâches sur votre ordinateur. Vous n’avez besoin d’une connexion que pour synchroniser ou récupérer du travail depuis des services comme GitHub."
+      "h": "738ba5787531",
+      "t": "**Oui.** L’application de bureau conserve vos tâches sur votre ordinateur. Une connexion est nécessaire uniquement pour les synchroniser ou importer des tâches depuis des services comme GitHub."
     },
     "rev:super-productivity:qa[1][2]": {
       "h": "ec018a238ea7",
@@ -221,8 +221,8 @@
       "t": "Super Productivity fonctionne-t-elle avec Jira et GitHub ?"
     },
     "rev:super-productivity:qa[2][1]": {
-      "h": "f86392dca43b",
-      "t": "Oui. Elle peut récupérer des tickets depuis ces deux services et plusieurs outils similaires."
+      "h": "076647e4f9be",
+      "t": "**Oui.** Elle importe les tickets de Jira, GitHub et de plusieurs outils similaires, et des utilisateurs indiquent pouvoir enregistrer le temps passé dans Jira."
     },
     "rev:super-productivity:qa[2][2]": {
       "h": "0b231b93ddc4",
@@ -233,8 +233,8 @@
       "t": "Super Productivity peut-elle me rappeler une tâche ?"
     },
     "rev:super-productivity:qa[3][1]": {
-      "h": "96efa1858664",
-      "t": "Oui, gratuitement, et vous choisissez l’heure. Sur iPhone, les rappels définis sur un autre appareil n’arrivent qu’après l’ouverture de l’application. Dans Todoist, un seul réglage couvre gratuitement toutes les tâches ; un rappel distinct par tâche nécessite Pro."
+      "h": "cae8c5b5a5bb",
+      "t": "**Oui, gratuitement, et quand vous le souhaitez.** Sur iPhone, les rappels configurés sur un autre appareil n’arrivent qu’à l’ouverture de l’application. Dans Todoist, un seul réglage couvre gratuitement toutes les tâches, mais il faut Pro pour définir un rappel différent pour chaque tâche."
     },
     "rev:super-productivity:qa[3][2]": {
       "h": "224bb1be9799",
@@ -245,8 +245,8 @@
       "t": "Qu’est-ce qui distingue la version Agent-Native de Super Productivity ?"
     },
     "rev:super-productivity:qa[4][1]": {
-      "h": "039052a7ad8d",
-      "t": "La version Agent-Native conserve les tâches sur l’ordinateur où vous l’installez et ne peut pas se connecter à un service de synchronisation. Utilisez la version complète si vous voulez retrouver les mêmes tâches sur votre téléphone."
+      "h": "b939c4ca7993",
+      "t": "**Elle conserve les tâches sur un seul ordinateur et ne peut pas se connecter à un service de synchronisation.** Ajouter ou supprimer des mods ne modifie pas vos tâches locales. Si vous souhaitez retrouver les mêmes tâches sur votre téléphone, vous pouvez utiliser la version complète proposée par son créateur."
     },
     "rev:super-productivity:qa[4][2]": {
       "h": "471f3512531c",
@@ -319,6 +319,134 @@
     "gr:reviews/super-productivity:Todoist:Performance.st": {
       "h": "f83d298e6751",
       "t": "Non évalué"
+    },
+    "rev:super-productivity:story:integrations-and-focus.heading": {
+      "h": "ca8b469df39f",
+      "t": "Gère-t-il bien les sessions de concentration, les raccourcis et les outils de suivi des tickets ?"
+    },
+    "rev:super-productivity:story:integrations-and-focus.b[0].t[0]": {
+      "h": "3c09b361a61e",
+      "t": "**Super Productivity intègre des sessions de concentration et des liens vers les outils de suivi des tickets, mais la saisie rapide des dates est plus stricte que dans Todoist.** Activez "
+    },
+    "rev:super-productivity:story:integrations-and-focus.b[0].t[1]": {
+      "h": "047cfdebdd83",
+      "t": "Mode concentration"
+    },
+    "rev:super-productivity:story:integrations-and-focus.b[0].t[2]": {
+      "h": "ab899ea7b227",
+      "t": " dans les paramètres pour lancer des sessions chronométrées avec des pauses, et "
+    },
+    "rev:super-productivity:story:integrations-and-focus.b[0].t[3]": {
+      "h": "29d175711059",
+      "t": "Vue Agenda"
+    },
+    "rev:super-productivity:story:integrations-and-focus.b[0].t[4]": {
+      "h": "86d087ed1594",
+      "t": " pour utiliser un calendrier intégré, réservé aux abonnés Pro dans Todoist."
+    },
+    "rev:super-productivity:story:integrations-and-focus.b[1].t[0]": {
+      "h": "d833039be85e",
+      "t": "Pour saisir les dates au clavier, Super Productivity comprend des expressions comme « every friday » ou « next tuesday 10am » uniquement si vous les faites précéder d’un @. L’application importe aussi les tickets de "
+    },
+    "rev:super-productivity:story:integrations-and-focus.b[1].t[1]": {
+      "h": "1d85814fcc90",
+      "t": "Jira, GitHub et d’outils similaires"
+    },
+    "rev:super-productivity:story:integrations-and-focus.b[1].t[2]": {
+      "h": "b714fd8cb051",
+      "t": ", et des utilisateurs indiquent pouvoir enregistrer le temps passé directement dans Jira tout en conservant leurs données sur leur propre ordinateur."
+    },
+    "rev:super-productivity:story:integrations-and-focus.b[2].t[0]": {
+      "h": "e9d25a96bf54",
+      "t": "**À savoir :** la synchronisation entre appareils nécessite une configuration manuelle via Dropbox, WebDAV ou un serveur local. Un utilisateur a perdu la possibilité de modifier ses tâches après avoir synchronisé un fichier via Nextcloud. Un autre a signalé des plantages lorsqu’il réduit l’application en mode concentration."
+    },
+    "rev:super-productivity:qa[5][0]": {
+      "h": "75ae0d1d16cf",
+      "t": "Puis-je ajouter un outil manquant à Super Productivity ?"
+    },
+    "rev:super-productivity:qa[5][1]": {
+      "h": "1e1b1492e0d0",
+      "t": "**Quick capture, Today three et Reschedule overdue tasks sont disponibles sous forme de mods.** Ils permettent de saisir une tâche sur une ligne avec une date en langage naturel, d’épingler jusqu’à trois priorités en repliant les autres et de reprogrammer en groupe les tâches flexibles en retard sans déplacer les échéances fixes."
+    },
+    "rev:super-productivity:qa[5][2]": {
+      "h": "545a1701f224",
+      "t": "Que sont les mods"
+    },
+    "rev:super-productivity:rep:fb[0].love": {
+      "h": "7b9a268d30fb",
+      "t": "**Todoist gère les tâches récurrentes et les plannings à long terme de manière fiable.** Une personne dit que les tâches récurrentes la « fidélisent à Todoist », et une autre affirme qu’une fois configuré, « ça marche à merveille, surtout pour les tâches et corvées récurrentes »."
+    },
+    "rev:super-productivity:rep:fb[0].miss": {
+      "h": "fc7c8961bc64",
+      "t": "**Dates de début et problèmes de synchronisation du calendrier.** Une personne passe plusieurs heures par semaine à contourner l’absence de dates de début. Une autre a constaté qu’après la synchronisation avec Google Calendar, « d’anciennes tâches réapparaissaient comme non terminées »."
+    },
+    "rev:super-productivity:rep:fb[0].q[0].text": {
+      "h": "c1ec9cd117d4",
+      "t": "Les tâches récurrentes ou prévues très longtemps à l’avance, c’est ce qui me fidélise à Todoist."
+    },
+    "rev:super-productivity:rep:fb[0].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "rev:super-productivity:rep:fb[0].q[1].text": {
+      "h": "bdf2984794dd",
+      "t": "Pour les tâches en particulier, j’aime beaucoup Todoist. La configuration peut être un peu laborieuse, mais une fois terminée, ça marche à merveille, surtout pour les tâches et corvées récurrentes."
+    },
+    "rev:super-productivity:rep:fb[0].q[1].source": {
+      "h": "8da06752f9a2",
+      "t": "Bluesky, mars 2024"
+    },
+    "rev:super-productivity:rep:fb[0].q[2].text": {
+      "h": "2de32f3ee17d",
+      "t": "Je passe plusieurs bonnes heures par semaine à essayer de contourner l’absence de dates de début dans Todoist, haha."
+    },
+    "rev:super-productivity:rep:fb[0].q[2].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News, 2021"
+    },
+    "rev:super-productivity:rep:fb[0].q[3].text": {
+      "h": "acebef64f198",
+      "t": "Pour une raison ou une autre, mon Todoist fonctionne mal ces derniers temps. Je soupçonne l’intégration avec Google Calendar, qui fait soudainement réapparaître d’anciennes tâches comme non terminées. Pourtant, tout était bien configuré et fonctionnait comme ça depuis environ 11 mois..."
+    },
+    "rev:super-productivity:rep:fb[0].q[3].source": {
+      "h": "b56190a7aca7",
+      "t": "Bluesky, avril 2024"
+    },
+    "rev:super-productivity:rep:fb[1].love": {
+      "h": "37d67b7e6bb9",
+      "t": "**Super Productivity aide à organiser sa journée et à suivre le temps passé.** Un utilisateur dit que l’application lui facilite grandement ces deux tâches, et une autre personne la recommande après l’avoir utilisée tous les jours pendant deux mois."
+    },
+    "rev:super-productivity:rep:fb[1].miss": {
+      "h": "83377aab0699",
+      "t": "**Un mode concentration plus stable.** En 2026, une personne a signalé que l’application plante lorsqu’elle la réduit en mode concentration."
+    },
+    "rev:super-productivity:rep:fb[1].q[0].text": {
+      "h": "c16c57cdf797",
+      "t": "Le suivi de mon temps et l’organisation de ma journée sont tellement plus faciles."
+    },
+    "rev:super-productivity:rep:fb[1].q[0].source": {
+      "h": "f8d8d3ab1734",
+      "t": "Magasin d’applications Linux, 2026"
+    },
+    "rev:super-productivity:rep:fb[1].q[1].text": {
+      "h": "9b44e62bc7b5",
+      "t": "J’utilise l’application de productivité #opensource \"Super Productivity\" depuis 2 mois et je la recommande vraiment."
+    },
+    "rev:super-productivity:rep:fb[1].q[1].source": {
+      "h": "728c73559467",
+      "t": "Bluesky, février 2026"
+    },
+    "rev:super-productivity:rep:fb[1].q[2].text": {
+      "h": "5334d4ef9eea",
+      "t": "En mode concentration, réduire l’application la fait planter et disparaître."
+    },
+    "rev:super-productivity:rep:fb[1].q[2].source": {
+      "h": "f8d8d3ab1734",
+      "t": "Magasin d’applications Linux, 2026"
+    },
+    "rev:super-productivity:note:priorities": {
+      "h": "d0fab25dc1b0",
+      "t": "Chaque application permet d’attribuer un niveau de priorité à une tâche. Todoist en propose quatre, et Super Productivity propose High, Medium et Low."
     }
   }
 }

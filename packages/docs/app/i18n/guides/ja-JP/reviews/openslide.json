@@ -53,8 +53,8 @@
       "t": "Open Slideでは、Agent-Nativeで手作業するか、ターミナルでClaude CodeやCodexを使って、新しいワイド画面向けスライドを作成できます。既存のPowerPoint（.pptx）ファイルは読み込めません。"
     },
     "rev:openslide:v.intro": {
-      "h": "c193c221e6c6",
-      "t": "Open Slide は、手作業またはコーディングエージェントを使ってプレゼンテーションを作成できる無料の編集ソフトです。スライドを共有したとき、**同僚は PowerPoint でどの程度編集できますか**？"
+      "h": "8f10aa00870d",
+      "t": "スライドが完成しましたが、同僚が発表前に更新する必要があります。**PowerPointでどこまで編集できるでしょうか**？"
     },
     "rev:openslide:v.good[0]": {
       "h": "776978049b7c",

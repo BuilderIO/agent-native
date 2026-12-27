@@ -53,8 +53,8 @@
       "t": "Open Slide erstellt neue Präsentationen im Breitbildformat, entweder manuell in Agent-Native oder über Claude Code und Codex im Terminal. Bestehende PowerPoint-Dateien (.pptx) lassen sich nicht importieren."
     },
     "rev:openslide:v.intro": {
-      "h": "c193c221e6c6",
-      "t": "Open Slide ist ein kostenloser Präsentationseditor, mit dem Sie einen Vortrag von Hand oder mit einem Programmier-Agenten erstellen können. **Wie viel kann ein Kollege in PowerPoint bearbeiten**, wenn Sie ihm die Folien schicken?"
+      "h": "8f10aa00870d",
+      "t": "Sie haben Ihre Folien fertiggestellt, aber ein Kollege muss sie vor dem Vortrag noch aktualisieren. **Wie viel kann er in PowerPoint bearbeiten**?"
     },
     "rev:openslide:v.good[0]": {
       "h": "776978049b7c",

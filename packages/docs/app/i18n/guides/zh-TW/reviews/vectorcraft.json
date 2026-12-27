@@ -9,8 +9,8 @@
       "t": "2026 年 12 月評測 · Alpha"
     },
     "rev:vectorcraft:intro": {
-      "h": "9f1c120b98c4",
-      "t": "VectorCraft 是一款免費繪圖應用程式，適合製作標誌、圖示和字樣。客戶在 Illustrator 中開啟時，**有多少繪圖內容仍可編輯**？"
+      "h": "2a5e6e08b105",
+      "t": "在這裡製作標誌或海報後，客戶用 Illustrator 開啟時，**有多少圖稿仍可編輯**？alpha 版夠穩定，能用於付費工作嗎？"
     },
     "rev:vectorcraft:choice": {
       "h": "78f6cbfc41f2",
@@ -45,8 +45,8 @@
       "t": "**您可以在一個檔案中繪製一整套標誌**，並使用多個畫板、漸層網格和影像描圖。VectorCraft 沒有客戶審閱連結，也無法根據文字描述繪圖。"
     },
     "rev:vectorcraft:takeaway": {
-      "h": "f1cde19bcfdb",
-      "t": "**如果您能交付 PDF 或 SVG，VectorCraft 適合用來創作自己的作品。**若需要可編輯的 .ai 檔案或每天使用繪圖板，請繼續使用 Illustrator。"
+      "h": "7dc56ad27839",
+      "t": "**如果您能交付 PDF 或 SVG，且要製作自己的標誌、圖示和海報，請選擇 VectorCraft。**它的工具和快捷鍵用起來很像 Illustrator；開啟大型地圖的速度與 Illustrator 相當，儲存 SVG 的速度則更快。\n\n**若您需要可編輯的 .ai 檔案、可變字體控制項，或每天使用平板工作，請繼續使用 Illustrator。**VectorCraft 仍處於 alpha 階段，請保留備份，並在交付前檢查每個匯出的 PDF 或 SVG。\n\n如果您想找支援多頁面的成熟免費 SVG 編輯器，也可以考慮 Inkscape。"
     },
     "rev:vectorcraft:feedback": {
       "h": "95a54daa3f74",
@@ -57,8 +57,8 @@
       "t": "VectorCraft 是一款免費的開源繪圖應用程式，介面配置、工具和快捷鍵都與 Illustrator 相似，適合製作標誌、圖示、海報和地圖。開發者表示它能開啟許多 .ai 檔案，但圖層和即時效果存回 .ai 時可能無法保留。"
     },
     "rev:vectorcraft:v.intro": {
-      "h": "9f1c120b98c4",
-      "t": "VectorCraft 是一款免費繪圖應用程式，適合製作標誌、圖示和字樣。客戶在 Illustrator 中開啟時，**有多少繪圖內容仍可編輯**？"
+      "h": "2a5e6e08b105",
+      "t": "在這裡製作標誌或海報後，客戶用 Illustrator 開啟時，**有多少圖稿仍可編輯**？alpha 版夠穩定，能用於付費工作嗎？"
     },
     "rev:vectorcraft:v.good[0]": {
       "h": "f6049793ac99",
@@ -85,12 +85,12 @@
       "t": "VectorCraft 中的帆船圖，綠色船帆上有錨點，右側顯示面板"
     },
     "rev:vectorcraft:slides[0].alt": {
-      "h": "e1191e6d5ceb",
-      "t": "編輯時仍保留路徑的 VectorCraft 標誌圖。"
+      "h": "43334330dc47",
+      "t": "VectorCraft 中的 Summit.svg，顯示層疊的山脊和對齊目標中點的太陽；圖層面板中保留了個別向量路徑。"
     },
     "rev:vectorcraft:slides[0].clip.alt": {
-      "h": "e1191e6d5ceb",
-      "t": "編輯時仍保留路徑的 VectorCraft 標誌圖。"
+      "h": "43334330dc47",
+      "t": "VectorCraft 中的 Summit.svg，顯示層疊的山脊和對齊目標中點的太陽；圖層面板中保留了個別向量路徑。"
     },
     "rev:vectorcraft:slides[1].alt": {
       "h": "5a495464ae77",
@@ -197,8 +197,8 @@
       "t": "**轉移字樣或插畫工作前，請先測試繪圖板。**VectorCraft 的錯誤追蹤頁面有人反映點擊沒有反應、線條不受筆壓控制；不過有位 Linux 使用者表示更新後問題已解決。"
     },
     "rev:vectorcraft:story:pen-tablet.b[1].t[0]": {
-      "h": "89e15bb19bcf",
-      "t": "我們自己沒有測試繪圖板。若是用滑鼠製作標誌，這點就沒那麼重要。"
+      "h": "f1192d094d41",
+      "t": "我們沒有親自測試平板。使用者也回報，在 Mac 上需要重新指定圖層堆疊快捷鍵，以及信封變形後控制點會卡住，因此請先用小型繪圖測試您每天使用的快捷鍵。"
     },
     "rev:vectorcraft:story:trace-a-photo.heading": {
       "h": "3012de4c1e01",
@@ -375,6 +375,50 @@
     "orig:illustrator:st:vectorcraft-trace-a-photo.img[0].alt": {
       "h": "d12dbbf84d84",
       "t": "VectorCraft 0.25.3 顯示描圖後的蝴蝶，上方翅膀有一塊棕色區域"
+    },
+    "rev:vectorcraft:v.bad[2]": {
+      "h": "60c6c45a7dea",
+      "t": "**請留意 alpha 版在文字和匯出方面仍有一些問題。**使用者回報缺少可變字體滑桿、貼上的 Illustrator 文字會拆成多行、PDF 中的筆畫不均勻，以及 SVG 中缺少字體時文字後方會出現粉紅色方塊。"
+    },
+    "rev:vectorcraft:story:logo.b[3].t[0]": {
+      "h": "89c5d3a22e64",
+      "t": "在 Agent-Native 中，有兩個唯讀模組可協助您在匯出前修整圖示：「Compare gaps」會標示一排或一列形狀中不尋常的間距；「Flag fractional edges」會框出邊緣落在匯出比例下非整數像素位置的形狀。"
+    },
+    "rev:vectorcraft:story:print-and-type.heading": {
+      "h": "e8c0b2e5ca0b",
+      "t": "它處理字體排版、印刷檔案和自動化的表現如何？"
+    },
+    "rev:vectorcraft:story:print-and-type.b[0].t[0]": {
+      "h": "a83ec4f5efc1",
+      "t": "**VectorCraft 在紙上看來涵蓋了印刷所需的基本功能，但在承接工作前，請先測試字體和 PDF。**它支援 PDF/X 匯出、可重複使用的文字樣式，以及「Separations Preview」分色預覽；我們曾在其中單獨檢視青色油墨，沒有實際列印。"
+    },
+    "rev:vectorcraft:story:print-and-type.b[1].t[0]": {
+      "h": "92b77b71e483",
+      "t": "使用者回報缺少可變字體滑桿、貼上時經過樣式設定的 Illustrator 文字會拆成多行，以及匯出的 PDF 中會出現不均勻的筆畫轉折。在我們的 SVG 往返測試中，缺少字體也會讓文字後方出現粉紅色方塊。"
+    },
+    "rev:vectorcraft:story:print-and-type.b[2].t[0]": {
+      "h": "43f542e7f991",
+      "t": "若用於開發者或 AI 工作流程，VectorCraft 獨立的命令列應用程式內含"
+    },
+    "rev:vectorcraft:story:print-and-type.b[2].t[1]": {
+      "h": "d938c8168e3a",
+      "t": "MCP server"
+    },
+    "rev:vectorcraft:story:print-and-type.b[2].t[2]": {
+      "h": "4e98c30f9400",
+      "t": "，可用來繪製和檢視圖稿。我們檢查了該程式碼，但沒有執行伺服器。"
+    },
+    "rev:vectorcraft:note:export-artwork": {
+      "h": "0d95c0d7cc68",
+      "t": "VectorCraft 可匯出 SVG、PNG 和 PDF。Illustrator 可匯出 SVG 和 PDF；我們尚未確認 Illustrator 是否支援匯出 PNG。"
+    },
+    "rev:vectorcraft:note:see-each-ink-before-printing": {
+      "h": "d5fe24ae63a8",
+      "t": "兩者都能在列印前預覽個別油墨。在 VectorCraft 的「Separations Preview」中，青色會以灰階呈現；我們尚未用它列印。"
+    },
+    "rev:vectorcraft:note:gradient-mesh": {
+      "h": "2085c4a12dd5",
+      "t": "兩者都支援漸層網格，可在表面上柔和地混合色彩。我們尚未親自測試 VectorCraft 的漸層網格。"
     }
   }
 }

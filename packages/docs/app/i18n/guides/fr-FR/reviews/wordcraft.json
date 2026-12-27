@@ -53,8 +53,8 @@
       "t": "WordCraft est un traitement de texte gratuit avec les onglets, les styles et les outils de révision de Word, pour les documents que vous rédigez et modifiez vous-même. Il ne peut pas exécuter les macros Word ni vous permettre de modifier un document en direct avec des collègues."
     },
     "rev:wordcraft:v.intro": {
-      "h": "c7243f003f00",
-      "t": "WordCraft est un traitement de texte gratuit avec les onglets Word habituels. Si un rapport contient des tableaux et des images, **la pagination sera-t-elle toujours la même** lorsqu’un collègue l’ouvrira dans Word ?"
+      "h": "dcb555325b3b",
+      "t": "Si un rapport contient des tableaux et des images, **la pagination restera-t-elle la même** quand un collègue l’ouvrira dans Word ?"
     },
     "rev:wordcraft:v.good[0]": {
       "h": "ce9bb7a76d4a",

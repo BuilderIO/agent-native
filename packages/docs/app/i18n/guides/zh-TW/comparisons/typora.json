@@ -9,8 +9,8 @@
       "t": "MarkText 保留了 Typora 的完成頁面檢視效果。在 Linux 上，於 MarkText 修改標題時，未經編輯的表格文字也不見了。\n\nZettlr 保留了文字完整，並提供引用和章節工具。不過，有些表格在 Zettlr 中仍像程式碼。"
     },
     "alt:typora:orig.intro": {
-      "h": "7ad6c9caae52",
-      "t": "Typora 是一款付費 Markdown 編輯器，你的文字在打字時就呈現完成樣貌。"
+      "h": "f52418527263",
+      "t": "Typora 是一款付費 Markdown 編輯器，**讓您的文字在輸入時就呈現完成後的樣貌**。"
     },
     "alt:typora:orig.slides[0].alt": {
       "h": "4a71db8827be",

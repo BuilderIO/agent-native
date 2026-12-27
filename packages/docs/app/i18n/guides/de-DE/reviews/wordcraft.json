@@ -53,8 +53,8 @@
       "t": "WordCraft ist ein kostenloses Textverarbeitungsprogramm mit den Registerkarten, Formatvorlagen und Korrekturwerkzeugen von Word. Es eignet sich für Dokumente, die Sie selbst schreiben und bearbeiten. Word-Makros laufen darin nicht, und Sie können nicht gleichzeitig mit anderen daran arbeiten."
     },
     "rev:wordcraft:v.intro": {
-      "h": "c7243f003f00",
-      "t": "WordCraft ist eine kostenlose Textverarbeitung mit den vertrauten Word-Registerkarten. Wenn ein Bericht Tabellen und Bilder enthält, **stimmen die Seitenzahlen dann noch**, wenn ein Kollege ihn in Word öffnet?"
+      "h": "dcb555325b3b",
+      "t": "Wenn ein Bericht Tabellen und Bilder enthält, **stimmen die Seitenzahlen noch**, wenn ein Kollege ihn in Word öffnet?"
     },
     "rev:wordcraft:v.good[0]": {
       "h": "ce9bb7a76d4a",

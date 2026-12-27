@@ -1,16 +1,16 @@
 {
   "units": {
     "alt:amplitude:lead": {
-      "h": "802b02c7ca9b",
-      "t": "**當註冊數下降時，哪個工具能幫您找出是不是有錯誤造成影響？** PostHog 和 Umami 都會計算訪客數，也都會用各自的方式收費。"
+      "h": "dce77cf374c8",
+      "t": "Amplitude 中的註冊數下降時，您可以追查使用者在哪個環節離開，但儲存圖表和價格可能很快就變得吃緊。**PostHog 或 Umami 能以較低成本幫您找出流失環節和背後的錯誤嗎？**"
     },
     "alt:amplitude:overview": {
       "h": "b9ef890b0e20",
       "t": "Amplitude 和 PostHog 都能秀從註冊圖表到錄製造訪的路徑。**Amplitude 能秀哪一步流失最多人，**PostHog 則把錯誤分組為工程師能接手處理的問題。Umami 也有漏斗、留存圖表與錄製，全都能放在你自己的伺服器上。"
     },
     "alt:amplitude:orig.intro": {
-      "h": "00317225f1c3",
-      "t": "Amplitude 是產品分析服務，給想知道人在註冊、留下或離開前做什麼的團隊。"
+      "h": "334c105cf495",
+      "t": "Amplitude 是一項產品分析服務，可**追蹤使用者在註冊、留下或離開之前的行為**。"
     },
     "alt:amplitude:orig.rev.intro": {
       "h": "8836905e2cf1",

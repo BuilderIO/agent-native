@@ -9,8 +9,8 @@
       "t": "Super Productivity bietet einen Timer und einen Tagesplan. Deine Aufgaben bleiben auf deinen eigenen Geräten. Mit Vikunja kannst du Projekte mit anderen teilen.\n\nBeide Apps bieten einen Todoist-Importer. Wir haben den Import jedoch nicht mit einem echten Konto getestet. Prüfe nach dem Import die Datumsangaben, Wiederholungen und Labels."
     },
     "alt:todoist:orig.intro": {
-      "h": "64ea71131212",
-      "t": "Todoist ist eine Aufgabenliste, die aus einem getippten Satz eine Aufgabe mit Datum macht."
+      "h": "4f0866e2d21c",
+      "t": "Todoist macht aus einem einfachen eingegebenen Satz **eine wiederkehrende Aufgabe mit bereits festgelegtem Datum**."
     },
     "alt:todoist:orig.rev.intro": {
       "h": "104fa3facfb1",

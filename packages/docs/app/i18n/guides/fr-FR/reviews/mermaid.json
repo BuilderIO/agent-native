@@ -53,8 +53,8 @@
       "t": "Mermaid Live Editor transforme du texte en diagrammes de séquence, organigrammes et diagrammes de base de données qui se réorganisent à mesure que vous écrivez. Découvrez dans quels cas la mise en page manuelle reste préférable."
     },
     "rev:mermaid:v.intro": {
-      "h": "6544ab06046a",
-      "t": "Mermaid Live Editor transforme quelques lignes de texte en organigramme. Quand le plan change, **combien de réorganisation devrez-vous faire ?**"
+      "h": "0aab623ac335",
+      "t": "L’ajout d’une étape au milieu d’un organigramme peut obliger à déplacer les flèches alentour. **Jusqu’où pouvez-vous laisser Mermaid réorganiser le diagramme ?**"
     },
     "rev:mermaid:v.good[0]": {
       "h": "a5b125dc2d1c",

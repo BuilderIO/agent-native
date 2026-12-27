@@ -53,8 +53,8 @@
       "t": "TextureCraft es una app gratuita y de código abierto para pintar modelos 3D, con una distribución similar a la de Painter: materiales a la izquierda, el modelo en el centro y capas a la derecha. No puede leer archivos SPP, así que los proyectos compartidos de Painter se quedan en Painter."
     },
     "rev:texturecraft:v.intro": {
-      "h": "cd99e7d45d8a",
-      "t": "TextureCraft le permite pintar modelos 3D gratis. Si lleva medio proyecto en Painter, cambiarse depende de **poder seguir editando las capas y las máscaras**."
+      "h": "8b9ecab6fb71",
+      "t": "Si está pintando un modelo en Painter, pasarse a TextureCraft depende de **poder seguir editando las capas y las máscaras**."
     },
     "rev:texturecraft:v.good[0]": {
       "h": "b3e6ff7d76fc",

@@ -9,8 +9,8 @@
       "t": "MarkText conserva la vista de página terminada de Typora. En Linux, al cambiar un encabezado en MarkText se perdió texto de una tabla que no se había tocado.\n\nZettlr mantuvo intacto el texto y añade herramientas para citas y capítulos. Algunas tablas seguían pareciendo código en Zettlr."
     },
     "alt:typora:orig.intro": {
-      "h": "7ad6c9caae52",
-      "t": "Typora es un editor de Markdown de pago donde tu escritura toma su forma acabada mientras escribes."
+      "h": "f52418527263",
+      "t": "Typora es un editor de Markdown de pago en el que **su texto va tomando su forma definitiva a medida que escribe**."
     },
     "alt:typora:orig.slides[0].alt": {
       "h": "4a71db8827be",

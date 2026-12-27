@@ -9,8 +9,8 @@
       "t": "2026 年 12 月审核"
     },
     "rev:comfyui:intro": {
-      "h": "2bfdda45401f",
-      "t": "ComfyUI 可让您连接将提示词转化为图片的各个步骤。第一张产品图调整满意后，要把**同样的编辑应用到整个产品目录**，需要做多少工作？"
+      "h": "ccdaec4f225b",
+      "t": "第一张产品图调整好之后，要花多少工夫才能**把同样的编辑应用到整个商品目录**？而且，当 AI 模型由你自己提供时，硬件跟得上吗？"
     },
     "rev:comfyui:choice": {
       "h": "e0f3c0cf64d0",
@@ -45,8 +45,8 @@
       "t": "**在 ComfyUI 中，您可以根据任务选择模型**，无论是画漫画、放大照片还是制作视频。在 Midjourney 中，您可以输入几个词开始创作，再通过给图片排序来调整风格。"
     },
     "rev:comfyui:takeaway": {
-      "h": "db305cf189fe",
-      "t": "**如果您需要对一系列商品重复相同的编辑，可以选择 ComfyUI。**试着先设置好一张商品图，再把这些步骤用到另一张图上。\n\n**如果您更喜欢尝试创意，而不想挑选模型，可以继续使用 Midjourney。**取消每月 $10 的 Basic 方案前，请先确认自己的电脑能制作所需的图片。"
+      "h": "f2e253cd7e65",
+      "t": "**如果你经常要对一批图片重复相同的编辑，或者需要让客户图片留在自己的电脑上，可以选择 ComfyUI。**试着先设置好一张产品图，再把这些步骤用到另一张图上。\n\n**如果你更喜欢通过提示词探索创意，而不是挑选模型，可以继续使用 Midjourney。**取消每月 $10 的 Basic 套餐前，请确认你的电脑能生成所需的图片。\n\n如果你想在本地生成图片，同时使用更简单的表单和引导式入门模型，InvokeAI 也是一个免费的选择。"
     },
     "rev:comfyui:feedback": {
       "h": "cc2c8a9399ec",
@@ -57,16 +57,16 @@
       "t": "ComfyUI 可以保存生成图片的步骤，方便您免费重复使用。既然在 Midjourney 里输入一句话就能开始，这些额外的设置值得吗？"
     },
     "rev:comfyui:v.intro": {
-      "h": "2bfdda45401f",
-      "t": "ComfyUI 可让您连接将提示词转化为图片的各个步骤。第一张产品图调整满意后，要把**同样的编辑应用到整个产品目录**，需要做多少工作？"
+      "h": "ccdaec4f225b",
+      "t": "第一张产品图调整好之后，要花多少工夫才能**把同样的编辑应用到整个商品目录**？而且，当 AI 模型由你自己提供时，硬件跟得上吗？"
     },
     "rev:comfyui:v.good[0]": {
       "h": "4b194688b196",
       "t": "**您可以用自己的风格。**有位用户用基于自己画作训练的模型制作了一部漫画。"
     },
     "rev:comfyui:v.good[1]": {
-      "h": "29397b82988a",
-      "t": "**用同一套工作流处理整个商品目录。**设置好商品照片的尺寸，再用脚本将其余图片加入队列。"
+      "h": "627b0f3b093d",
+      "t": "**用一个工作流处理整批图片。**设置一次构图或尺寸调整，将工作流导出为 JSON，然后通过 ComfyUI 的 API 自动完成其余操作。"
     },
     "rev:comfyui:v.good[2]": {
       "h": "f87462f29c2e",
@@ -201,32 +201,32 @@
       "t": "0.49.0"
     },
     "rev:comfyui:story:boxes.b[2].t[0]": {
-      "h": "8252bb1bcfca",
-      "t": "这个简单示例只调整照片尺寸，因此不需要 AI 模型。从文字生成图片则需要更多方框和模型文件。"
+      "h": "3aad716c140f",
+      "t": "工作流图搭建好后，"
     },
     "rev:comfyui:story:recipe-in-picture.heading": {
       "h": "f349388f5150",
       "t": "可以重新打开旧工作流吗？"
     },
     "rev:comfyui:story:recipe-in-picture.b[0].t[0]": {
-      "h": "8d2ba2224f93",
-      "t": "**可以，只要 PNG 文件中仍包含工作流。**也请保留原始照片、模型和附加组件，因为工作流只会告诉 ComfyUI 使用哪些文件。"
+      "h": "f25d1d2aee04",
+      "t": "**是的，把 ComfyUI PNG 拖到画布上就能还原其中的工作流**，前提是文件中仍保留元数据。有用户表示，只要把文档中的截图拖进编辑器，就能加载完整布局。"
     },
     "rev:comfyui:story:many-pictures.heading": {
       "h": "e421f94f429c",
       "t": "可以一次编辑一个文件夹里的照片吗？"
     },
     "rev:comfyui:story:many-pictures.b[0].t[0]": {
-      "h": "e9bfe7e28a9b",
-      "t": "**您需要编写脚本，将每张照片依次加入队列并应用相同的编辑。**发布前请检查结果，因为适合鞋子的方形裁剪可能会把手提包的提手裁掉。"
+      "h": "ec501d1e85c1",
+      "t": "**将工作流导出为 JSON，并通过 ComfyUI 的 API 自动运行。**Midjourney 的条款不允许自动化输入，因此如果数十张图片需要使用相同的构图或尺寸调整，ComfyUI 会更合适。"
     },
     "rev:comfyui:story:one-area.heading": {
       "h": "16053d6d4ad9",
       "t": "可以只修改图片的一部分吗？"
     },
     "rev:comfyui:story:one-area.b[0].t[0]": {
-      "h": "4a2a05133255",
-      "t": "**可以，但标出区域和更改区域是两个独立步骤。**例如，遮罩可以告诉 ComfyUI 外套的位置，再由另一个步骤为外套换色。"
+      "h": "0b96015f95e7",
+      "t": "**可以，搭配蒙版或参考图，并使用合适的模型即可。**蒙版可以告诉 ComfyUI 外套的位置，再通过另一个步骤为它更换颜色；控制模型则可以按照轮廓、姿势或 3D 蒙版生成。"
     },
     "rev:comfyui:qa[0][0]": {
       "h": "303b751dadc9",
@@ -383,6 +383,130 @@
     "gr:reviews/comfyui:Midjourney:Performance.st": {
       "h": "6cd49c0652e4",
       "t": "暂时无法测试"
+    },
+    "rev:comfyui:story:boxes.b[2].t[1]": {
+      "h": "d54081f1225f",
+      "t": "应用模式"
+    },
+    "rev:comfyui:story:boxes.b[2].t[2]": {
+      "h": "9a8fae22b510",
+      "t": "可以把它变成简单的表单，让你无需操作节点框就能更改提示词或尺寸。在 Agent-Native 中，可选的 Trace inputs 模组会高亮显示所有影响某个结果的上游节点；Compare workflows 可以逐项查看当前工作流与已保存 JSON 文件在随机种子、步数、采样器和输入连接上的差异。"
+    },
+    "rev:comfyui:story:boxes.b[3].t[0]": {
+      "h": "9cf53fde9ae0",
+      "t": "这个小示例只调整照片尺寸，因此不需要 AI 模型。要从文字生成图片，需要添加更多节点和一个数 GB 大小的模型文件。"
+    },
+    "rev:comfyui:story:recipe-in-picture.b[1].t[0]": {
+      "h": "b8f4283aff36",
+      "t": "请将原始照片、模型和附加组件与 PNG 一起保存，因为工作流只会告诉 ComfyUI 使用哪些文件。如果想让提示词和设置保持私密，请从分享的副本中移除元数据。"
+    },
+    "rev:comfyui:story:recipe-in-picture.b[2].t[0]": {
+      "h": "d380f4f30f7d",
+      "t": "我们还没有亲自测试重新打开工作流 PNG。你也可以将工作流导出为 JSON，用于分享或跟踪更改。"
+    },
+    "rev:comfyui:story:many-pictures.b[1].t[0]": {
+      "h": "0a1b1ee01fe1",
+      "t": "发布前请检查结果，因为适合鞋子的方形裁剪可能会把手提包的提手裁掉。在我们的计时测试中，一台 16 GB 的 Mac 连续生成四张图片花了六分半钟以上，因此请根据硬件速度安排时间。"
+    },
+    "rev:comfyui:story:one-area.b[1].t[0]": {
+      "h": "77485442d6f3",
+      "t": "用户还会加载称为 LoRA 的风格文件，让漫画中的画风保持一致；也有人先修复老胶片照片，再用 Photoshop 或 Lightroom 完成处理。我们还没有亲自测试局部重绘或参考控制。"
+    },
+    "rev:comfyui:story:hardware.heading": {
+      "h": "404f2dcdad1a",
+      "t": "生成图片或视频需要什么硬件？"
+    },
+    "rev:comfyui:story:hardware.b[0].t[0]": {
+      "h": "df22a73def54",
+      "t": "**使用 16 GB 的 Mac 时，每张图片至少要预留一分钟，生成视频则需要久得多。**ComfyUI Desktop 需要 Apple 芯片和至少 8 GB 内存，建议使用 16 GB；较大的模型需要更多内存。"
+    },
+    "rev:comfyui:story:hardware.b[1].t[0]": {
+      "h": "e6dc783d4f7c",
+      "t": "用户反馈显示，不同设备之间的速度差异很大：一个复杂工作流让一台 24 GB 的 MacBook Pro 卡了六分多钟；一段 9 秒的视频在一台 64 GB 的 MacBook Pro 上耗时一小时以上。专用 NVIDIA 显卡快得多，有用户表示，在 RTX 3080 Ti 上生成图片不到一秒，而 Mac Studio 上约需六秒。"
+    },
+    "rev:comfyui:story:hardware.b[2].t[0]": {
+      "h": "82c28d957ee4",
+      "t": "AMD 和 Intel 显卡也能使用，不过有几位用户反馈需要额外设置或采用变通方案。如果电脑运行卡顿，可以付费使用 Comfy Cloud 的远程硬件，也可以用 Midjourney 在其自有服务器上生成图片。"
+    },
+    "rev:comfyui:qa[4][0]": {
+      "h": "a2cc57c2ceba",
+      "t": "我可以出售用 ComfyUI 制作的图片吗？"
+    },
+    "rev:comfyui:qa[4][1]": {
+      "h": "cb25c0045806",
+      "t": "**ComfyUI 本身是开源的，因此要看模型的许可证。**有些开放模型限制商业用途，请查看每个下载模型的条款。使用 Midjourney 时，出售任何内容前请先查看其当前条款。"
+    },
+    "rev:comfyui:qa[4][2]": {
+      "h": "ffbc3679a780",
+      "t": "Midjourney 的条款"
+    },
+    "rev:comfyui:qa[5][0]": {
+      "h": "7a92a4a83608",
+      "t": "可以添加工具，让大型工作流更容易查看吗？"
+    },
+    "rev:comfyui:qa[5][1]": {
+      "h": "e8399c6a0b52",
+      "t": "**Trace inputs 和 Compare workflows 可作为模组直接使用。**Trace inputs 会高亮显示所有影响某个结果的节点；Compare workflows 可以逐项查看与已保存 JSON 文件之间的差异。"
+    },
+    "rev:comfyui:qa[5][2]": {
+      "h": "545a1701f224",
+      "t": "什么是模组"
+    },
+    "rev:comfyui:note:pictures-from-a-description": {
+      "h": "1c94e5ce1bc0",
+      "t": "Midjourney 会自动添加自己的风格。在 ComfyUI 中，最终效果取决于你选择的模型文件。"
+    },
+    "rev:comfyui:note:change-one-part-of-a-picture": {
+      "h": "808e14530b02",
+      "t": "在 Midjourney 的编辑器中擦除某个区域，或在 ComfyUI 中绘制蒙版，并将它连接到局部重绘步骤。"
+    },
+    "rev:comfyui:note:follow-a-reference-picture": {
+      "h": "24a8e82a8958",
+      "t": "Midjourney 会把参考图用作灵感。搭配合适的模型，ComfyUI 也可以按照参考图的轮廓、深度或姿势生成。"
+    },
+    "rev:comfyui:note:make-a-picture-larger": {
+      "h": "29bd9053d922",
+      "t": "Midjourney 提供创意放大功能。ComfyUI 可以直接调整尺寸，也可以运行放大模型。"
+    },
+    "rev:comfyui:note:browse-other-people-s-pictures-for-ideas": {
+      "h": "b3c867b20f90",
+      "t": "Midjourney 的 Explore 页面会展示其他人的图片、视频和提示词。ComfyUI 则提供现成工作流模板浏览器，而不是公开图库。"
+    },
+    "rev:comfyui:note:works-without-setting-up-a-model": {
+      "h": "a6be972e5da2",
+      "t": "Midjourney 在线即可使用。ComfyUI 的模板会列出缺失的模型并提供下载，不过请做好下载数 GB 文件的准备。"
+    },
+    "rev:comfyui:note:keep-pictures-private": {
+      "h": "f0d130812d8c",
+      "t": "Midjourney 创建的内容默认公开；隐身模式需要 Pro 或 Mega 套餐。除非你选择云端模型，否则 ComfyUI 会将图片保存在自己的电脑上。"
+    },
+    "rev:comfyui:note:short-videos": {
+      "h": "1a02740db4cf",
+      "t": "每种 Midjourney 套餐都可以把起始图片生成 5 秒视频并延长视频。在 ComfyUI 中，视频时长取决于模型和内存。"
+    },
+    "rev:comfyui:note:learns-your-taste": {
+      "h": "4d2a53e2c846",
+      "t": "Midjourney 会根据你评选的图片生成风格。在 ComfyUI 中，你可以添加称为 LoRA 的小型风格文件。"
+    },
+    "rev:comfyui:note:choose-your-model": {
+      "h": "ade20afc76b6",
+      "t": "Midjourney 提供自有模型版本。ComfyUI 可运行多种开放模型系列，也支持可选的托管模型。"
+    },
+    "rev:comfyui:note:reopen-the-steps-behind-a-picture": {
+      "h": "f141d9bf271d",
+      "t": "将包含已保存工作流的 ComfyUI PNG 拖到画布上，即可重新打开其中的步骤。Midjourney 则允许你重复使用提示词和随机种子编号。"
+    },
+    "rev:comfyui:note:run-a-job-on-many-files-by-itself": {
+      "h": "3b348a911456",
+      "t": "ComfyUI 工作流可以导出为 JSON，并通过其 API 自动运行。Midjourney 的条款不允许自动化输入。"
+    },
+    "rev:comfyui:note:works-on-any-computer": {
+      "h": "ddb73598d2d2",
+      "t": "我们查看过的 Midjourney 帮助页面没有说明其网站支持哪些电脑或浏览器。ComfyUI Desktop 在 Mac 上需要 Apple 芯片和至少 8 GB 内存，建议使用 16 GB。"
+    },
+    "rev:comfyui:note:work-offline": {
+      "h": "1e13dad68915",
+      "t": "将模型下载到电脑后，ComfyUI 可以离线使用。Midjourney 在自有服务器上生成内容，需要连接互联网。"
     }
   }
 }
