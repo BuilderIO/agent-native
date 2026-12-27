@@ -83,7 +83,7 @@ export const ghostty: AppGuide = {
 
         {
           text: [
-            "**Getting them back after you quit takes a setting on a Mac, and isn’t possible on Linux.** "On a Mac, set window-save-state to always and Ghostty restores your tabs and panes. Warp reopens tabs, panes and recent output by default.",
+            "**Getting them back after you quit takes a setting on a Mac, and isn’t possible on Linux.** On a Mac, set window-save-state to always and Ghostty restores your tabs and panes. Warp reopens tabs, panes and recent output by default.",
           ],
         },
       ],
