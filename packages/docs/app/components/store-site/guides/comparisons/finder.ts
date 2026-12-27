@@ -6,7 +6,7 @@ export const finder: GuideData = {
   slug: "finder",
   trial: finderTrial,
   gridIntro:
-    "All three cover everyday work.\n\n**RustyFiles is better for handling a lot of files at once.** muCommander is **better for moving files between two folders and connecting to a server**. Finder is **better connected to iCloud and the rest of your Mac**.",
+    "All three cover everyday copying, moving and renaming. **RustyFiles and muCommander put two folders side by side and open ZIPs without unpacking**, while Finder stays best connected to iCloud, AirDrop and the rest of your Mac.",
   grid: {
     apps: ["Finder", "RustyFiles", "muCommander"],
     rows: [
@@ -232,10 +232,8 @@ export const finder: GuideData = {
     },
     {
       name: "RustyFiles",
-      love: "",
-      miss: "",
-      takeaway:
-        "**Choose RustyFiles if you often make ZIPs of large photo folders.** Choose muCommander if you work between two folders or connect to servers. Stay with Finder if iCloud and the rest of macOS matter most, if you mostly unpack ZIPs, or if your projects contain linked files or programs.",
+      love: "**Fast photo thumbnails.** One reviewer on Windows said thumbnails appeared almost instantly while scrolling a large photo folder.",
+      miss: "**Reliable drag-and-drop.** One Windows 11 user reported that starting a drag on files or folders intermittently fails.",
       quotes: [
         {
           text: "I opened one of my photo folders, and the thumbnails appeared almost instantly as I scrolled through the large collection.",
@@ -245,7 +243,7 @@ export const finder: GuideData = {
         },
         {
           text: "Initiating a drag operation on files or folders intermittently fails.",
-          emphasis: "a drag operation on files or folders intermittently fails",
+          emphasis: "drag operation on files or folders intermittently fails",
           source: "GitHub, 2026, on Windows 11",
           href: "https://github.com/gelenmedya/rustyfiles/issues/1067",
         },
@@ -262,43 +260,43 @@ export const finder: GuideData = {
     ],
     [
       "Is RustyFiles safe?",
-      "Its source is public and it doesn’t need an account. Download it only from Apps & Mods, rustyfiles.com, its GitHub page or another source its GitHub page lists. Its maker warns that rustyfiles.org hands out a copy with a hidden cryptocurrency miner.",
+      "**Yes, if you download it from an official source.** Its source is public and it doesn’t need an account. Download it only from Apps & Mods, rustyfiles.com or its GitHub page, because its maker warns that rustyfiles.org hands out a copy with a hidden cryptocurrency miner.",
       "The maker’s warning about the lookalike site",
       "https://github.com/gelenmedya/rustyfiles/issues/1204",
     ],
     [
       "Will RustyFiles replace Finder?",
-      "Not completely. RustyFiles opens in its own window beside Finder, and its version of the desktop is only on Windows for now.",
+      "**Not completely.** RustyFiles opens in its own window beside Finder, and its version of the desktop is only on Windows for now.",
       "RustyFiles’ documentation",
       "https://github.com/gelenmedya/rustyfiles#readme",
     ],
     [
       "Will my tags and folders stay the same?",
-      "Yes. Finder and RustyFiles show the same files and the same tags. Nothing is imported or moved. muCommander’s code shows that it can copy existing Mac color tags. You set them in Finder.",
+      "**Yes.** Finder and RustyFiles show the same files and the same tags, with nothing imported or moved. muCommander’s code shows it can copy existing Mac color tags, though you still set them in Finder.",
       "RustyFiles’ documentation",
       "https://github.com/gelenmedya/rustyfiles#readme",
     ],
     [
       "Can I look inside a ZIP before unpacking it?",
-      "Yes, in RustyFiles and muCommander. Double-click the ZIP to browse it like a folder.",
+      "**Yes, in RustyFiles and muCommander.** Double-click the ZIP to browse it like a folder.",
       "RustyFiles’ documentation",
       "https://github.com/gelenmedya/rustyfiles#readme",
     ],
     [
       "Can I use AirDrop from RustyFiles?",
-      "Not from the copy in Apps & Mods, which has nearby sharing switched off. In the maker’s own Mac download, AirDrop shows under Send with Ferry when you right-click a file. We didn’t send a file with it.",
+      "**Not from the copy in Apps & Mods**, which has nearby sharing switched off. In the maker’s own Mac download, AirDrop shows under Send with Ferry when you right-click a file. We didn’t send a file with it.",
       "How the Agent-Native version is set up",
       "https://github.com/BuilderIO/agent-native/blob/main/mods/rustyfiles/README.md",
     ],
     [
       "Does RustyFiles work on older Macs?",
-      "It needs macOS 26 or later.",
+      "**No, it needs macOS 26 or later.**",
       "RustyFiles’ documentation",
       "https://github.com/gelenmedya/rustyfiles#readme",
     ],
   ],
   takeaway:
-    "Which one is best depends on what you do with your files.\n\nStay with Finder if it does what you need, you live in iCloud, or your Mac runs anything older than macOS 26.\n\nAdd RustyFiles if you sort photos, deliver projects or often work between two folders. **Add it, don’t switch to it.**\n\nAdd muCommander if you move files between folders all day or connect to servers. **Comparing two folders is built in.** It isn’t in Apps & Mods.\n\nLook at ForkLift if you want two panes from a longer-established Mac app and don’t mind paying. It isn’t in Apps & Mods and we haven’t graded it.",
+    "**Stay with Finder** if it does what you need, you live in iCloud, or your Mac runs anything older than macOS 26.\n\n**Add RustyFiles alongside Finder** if you sort photos, deliver projects or often work between two folders. Keep a backup and check copies while the Mac app is in beta.\n\n**Add muCommander** if you move files between folders all day, compare folders or connect to servers. It isn’t in Apps & Mods.\n\nLook at ForkLift if you want two panes from a longer-established Mac app and don’t mind paying. It isn’t in Apps & Mods and we haven’t graded it.",
   method:
     "We removed Finder’s Development grade because Apple’s security updates date macOS releases without saying when Finder changed.\n\nLast updated December 2026. We used Apple’s guide and support pages for Finder’s features. We also tried four things ourselves in Finder 26.3 on macOS 26.3.1. We turned on Calculate all sizes and sorted folders by size, and we opened nested folders in columns. We also gave a file a green tag. The Green tag in the sidebar showed nothing at first, and listed the file after we had copied it to the desktop. On the desktop, we previewed a file and moved it into a new folder, but we didn’t rearrange icons. On December 24, 2026, in Finder 27.3, we moved a file to the Trash and found another by its name and by a word inside it. We also typed a server’s address into Connect to Server, but didn’t connect. The comments about column view come from Mac users. RustyFiles answers come from its documentation, public source and open bug reports, and from using version 1.3.3 on a Mac. Agent-Native installs 1.3.0. We checked its code and documentation for the features in the table. RustyFiles 1.3.3 skips linked files when it makes a ZIP, as its public code shows. The Agent-Native version, 1.3.0, has the same code. The open bug report about ZIPs and skipped files is issue 4021 on RustyFiles’ GitHub page. A grade needs at least 10 reports in total, and bug reports don’t count. Reports include older versions. Finder’s picture comes from an earlier folder copy test in Finder 26.4. The photographs in RustyFiles’ pictures are NASA’s. For muCommander we read its website and the source code for version 1.6.2. We opened version 1.6.2 on December 24, 2026, only to take its two pictures. In them we marked files and opened a ZIP. On December 26 we also tried copying folders, but we couldn’t finish the test. Some of the dates in its file lists are made up." +
     "\n\n" +
