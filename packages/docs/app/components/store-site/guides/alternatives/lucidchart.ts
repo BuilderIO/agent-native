@@ -296,7 +296,7 @@ export const lucidchartAlternatives: AlternativesGuide = {
         bad: [
           "**It does databases and nothing else.** Flowcharts, org charts and architecture diagrams need another tool.",
           "**Large schemas get crowded.** Users say navigating many tables is hard and the left sidebar gets cluttered.",
-          "**Check for missing views after import.** drawDB can import the tables and leave out the view without warning. A SQLite user reported the same.",
+          "**SQL imports can drop views with no warning.** drawDB can import the tables and leave out the view (ours did on PostgreSQL, and a SQLite user reported the same).",
         ],
         quotes: [
           {
@@ -457,7 +457,7 @@ export const lucidchartAlternatives: AlternativesGuide = {
               text: "SQL opens in part, Lucid route not tested",
             },
             { status: "partial", text: "Reads SQL files" },
-            "Lucidchart's **SQL export omits relationships**, so keep the diagram to reconnect tables. We opened 5 of 10 published sample-database SQL files here (opening only). The other five stopped with a syntax error, often on statements beyond CREATE TABLE. No Lucidchart-made SQL export was tested. Check for missing views too. A PostgreSQL file's view was left out after import.",
+            "Lucidchart's **SQL export omits relationships**, so tables arrive unconnected. We opened 5 of 10 published sample-database SQL files here (opening only); the other five stopped with a syntax error, often on statements beyond CREATE TABLE. No Lucidchart-made SQL export was tested, and a PostgreSQL file's view was left out after import.",
           ],
         },
         {
