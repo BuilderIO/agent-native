@@ -26,7 +26,8 @@ export const vikunja: AppGuide = {
       "**Check your dates.** It can’t repeat on a rule like the first Tuesday of the month, and a two-row CSV in Todoist’s layout imported “every Friday” with no date, no repeat and no warning.",
     ],
   },
-  edition: "Tested December 2026 in a browser on a Mac",
+  edition:
+    "Tested December 2026 in a browser on a Mac. The sharing panel was looked at on a self-hosted Vikunja 2.9.1 instance on Linux with invented local accounts; no project was shared.",
   choice: "A free, open-source Todoist alternative for sharing projects",
   reason:
     "Vikunja keeps shared projects on a server you run yourself, or on paid hosting, without Todoist’s project limits. **Sharing is free on your own server for any number of people.**",
@@ -95,9 +96,25 @@ export const vikunja: AppGuide = {
       kind: "images",
       id: "sharing-in-vikunja",
       heading: "Can I share a project in Vikunja?",
-      body: "**Yes, but Todoist’s free sharing may already be enough.** Todoist lets up to five people into each of five personal projects, with five team projects on top.\n\nVikunja makes sense when you outgrow that, or want the tasks on your own server, where sharing is free for any number of people. We haven’t shared a project ourselves.\n\nYou can share with a person, with a team, or by a link that works without an account. You decide whether each one can only look or can add tasks too, and you can put a password on a link or delete it to end access.\n\n**Check the plan if you’d use its paid hosting.** The €4 plan shares only by link.\n\nSharing between accounts starts at €10 a month for up to five people.",
-      images: [],
+      body: "**Yes, but Todoist’s free sharing may already be enough.** Todoist lets up to five people into each of five personal projects, with five team projects on top.\n\nVikunja makes sense when you outgrow that, or want the tasks on your own server, where sharing is free for any number of people. We haven’t shared a project ourselves.\n\nYou can share with a person, with a team, or by a link that works without an account. You decide whether each one can only look or can add tasks too, and you can put a password on a link or delete it to end access. On our self-hosted Linux instance, the panel showed empty user and team lists and one link-share button; we created no link and shared nothing.\n\n**Check the plan if you’d use its paid hosting.** The €4 plan shares only by link.\n\nSharing between accounts starts at €10 a month for up to five people.",
+      images: [
+        {
+          label: "Vikunja",
+          src: "/store-preview/guides/vikunja/sharing-project-vikunja.webp",
+          alt: "Vikunja's Share this project panel for our fictional Seed swap project, with empty user and team lists and a Create a link share button",
+          width: 1392,
+          height: 1244,
+        },
+        {
+          label: "Vikunja",
+          src: "/store-preview/guides/vikunja/sharing-permissions-vikunja.webp",
+          alt: "Vikunja's link-share form with the Permission menu open on Read only, with Read & write and Admin also offered, and an empty optional password field",
+          width: 692,
+          height: 883,
+        },
+      ],
       credit: [
+        "Self-hosted Vikunja 2.9.1 on Linux, panel only. Our fictional Seed swap project; no project was shared.",
         {
           text: "How sharing works",
           href: "https://vikunja.io/help/sharing-and-teams",
