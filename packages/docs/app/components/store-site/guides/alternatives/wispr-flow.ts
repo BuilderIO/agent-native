@@ -88,8 +88,51 @@ export const wisprFlowAlternatives: AlternativesGuide = {
     hex: {
       intro:
         "Hex is free, open-source dictation that **transcribes on your device and pastes where you are**.",
-      slides: [],
+      slides: [
+        {
+          src: "/store-preview/guides/wispr-flow/hex-document.webp",
+          alt: "A blank document holding the passage dictated by Hex on Linux, with PRIAR misheard and the spoken words New paragraph typed as text.",
+          source: "https://github.com/anomalyco/hex",
+          width: 2560,
+          height: 1600,
+        },
+        {
+          src: "/store-preview/guides/wispr-flow/hex-draft.webp",
+          alt: "The same dictated passage in an unsent message draft addressed to Priya Nair.",
+          source: "https://github.com/anomalyco/hex",
+          width: 2560,
+          height: 1600,
+        },
+        {
+          src: "/store-preview/guides/wispr-flow/hex-settings.webp",
+          alt: "Hex settings on Linux after the dictation test.",
+          source: "https://github.com/anomalyco/hex",
+          width: 1960,
+          height: 1472,
+        },
+        {
+          src: "/store-preview/guides/wispr-flow/hex-models.webp",
+          alt: "Hex speech model choices on Linux, with Parakeet Unified English selected.",
+          source: "https://github.com/anomalyco/hex",
+          width: 1960,
+          height: 1472,
+        },
+        {
+          src: "/store-preview/guides/wispr-flow/hex-while-talking.webp",
+          alt: "The Hex app window during our Linux dictation test.",
+          source: "https://github.com/anomalyco/hex",
+          width: 2560,
+          height: 1600,
+        },
+      ],
       review: {
+        clip: {
+          src: "/store-preview/guides/wispr-flow/hex-dictation.mp4",
+          poster: "/store-preview/guides/wispr-flow/hex-document.webp",
+          width: 1280,
+          height: 800,
+          alt: "Hex dictating the test passage into a blank document on Linux.",
+        },
         intro:
           "**Hex removed our filler words when dictating on Linux, but got the name wrong every time.** With synthetic speech through a virtual microphone, Hex pasted at the cursor in a blank document and an unsent message draft, transcribed the spoken correction word for word rather than applying it, and kept the $1,240 invoice, and brought a 26-second passage through complete. Its cleanup is on by default, and output can also run through steps you choose.",
       quotes: [
@@ -129,8 +172,44 @@ export const wisprFlowAlternatives: AlternativesGuide = {
     handy: {
       intro:
         "Handy is a free, open-source speech-to-text app that **works completely offline**.",
-      slides: [],
+      slides: [
+        {
+          src: "/store-preview/guides/wispr-flow/handy-document.webp",
+          alt: "A blank document holding the passage dictated by Handy on Linux, with Prior misheard, 430 without a colon, and no full stops.",
+          source: "https://github.com/cjpais/Handy",
+          width: 2560,
+          height: 1600,
+        },
+        {
+          src: "/store-preview/guides/wispr-flow/handy-draft.webp",
+          alt: "The same dictated passage in an unsent message draft addressed to Priya Nair.",
+          source: "https://github.com/cjpais/Handy",
+          width: 2560,
+          height: 1600,
+        },
+        {
+          src: "/store-preview/guides/wispr-flow/handy-settings.webp",
+          alt: "Handy settings on Linux after the dictation test.",
+          source: "https://github.com/cjpais/Handy",
+          width: 1440,
+          height: 1200,
+        },
+        {
+          src: "/store-preview/guides/wispr-flow/handy-models.webp",
+          alt: "Handy speech model choices on Linux.",
+          source: "https://github.com/cjpais/Handy",
+          width: 1440,
+          height: 1200,
+        },
+      ],
       review: {
+        clip: {
+          src: "/store-preview/guides/wispr-flow/handy-dictation.mp4",
+          poster: "/store-preview/guides/wispr-flow/handy-document.webp",
+          width: 1280,
+          height: 800,
+          alt: "Handy dictating the test passage into a blank document on Linux.",
+        },
         intro:
           "**Handy is the plain, offline pick.** Press a shortcut, speak, and Handy pastes the transcription into your text field. Its maker says nothing is sent to the cloud.",
         quotes: [
@@ -175,8 +254,58 @@ export const wisprFlowAlternatives: AlternativesGuide = {
     openwhispr: {
       intro:
         "OpenWhispr is free, open-source dictation with **local models, or a cloud provider you connect**.",
-      slides: [],
+      slides: [
+        {
+          src: "/store-preview/guides/wispr-flow/openwhispr-document.webp",
+          alt: "A blank document holding the passage dictated by OpenWhispr on Linux, spelled harbour, with is$1,240 missing its space.",
+          source: "https://github.com/OpenWhispr/openwhispr",
+          width: 2560,
+          height: 1600,
+        },
+        {
+          src: "/store-preview/guides/wispr-flow/openwhispr-draft.webp",
+          alt: "The same dictated passage in an unsent message draft addressed to Priya Nair.",
+          source: "https://github.com/OpenWhispr/openwhispr",
+          width: 2560,
+          height: 1600,
+        },
+        {
+          src: "/store-preview/guides/wispr-flow/openwhispr-settings.webp",
+          alt: "OpenWhispr settings on Linux after the dictation test.",
+          source: "https://github.com/OpenWhispr/openwhispr",
+          width: 2560,
+          height: 1600,
+        },
+        {
+          src: "/store-preview/guides/wispr-flow/openwhispr-cloud-or-device.webp",
+          alt: "OpenWhispr's choice between cloud dictation and on-device transcription during setup.",
+          source: "https://github.com/OpenWhispr/openwhispr",
+          width: 2560,
+          height: 1600,
+        },
+        {
+          src: "/store-preview/guides/wispr-flow/openwhispr-privacy.webp",
+          alt: "OpenWhispr privacy settings, with data-sharing choices off by default.",
+          source: "https://github.com/OpenWhispr/openwhispr",
+          width: 2560,
+          height: 1600,
+        },
+        {
+          src: "/store-preview/guides/wispr-flow/openwhispr-while-talking.webp",
+          alt: "The OpenWhispr app window during our Linux dictation test.",
+          source: "https://github.com/OpenWhispr/openwhispr",
+          width: 2560,
+          height: 1600,
+        },
+      ],
       review: {
+        clip: {
+          src: "/store-preview/guides/wispr-flow/openwhispr-dictation.mp4",
+          poster: "/store-preview/guides/wispr-flow/openwhispr-document.webp",
+          width: 1280,
+          height: 800,
+          alt: "OpenWhispr dictating the test passage into a blank document on Linux.",
+        },
         intro:
           "**OpenWhispr is the feature-rich pick.** Its maker lists local speech models whose audio never leaves your device, optional cloud processing with your own API key, AI cleanup, and a voice assistant that edits highlighted text in place.",
         quotes: [
