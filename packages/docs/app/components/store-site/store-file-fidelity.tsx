@@ -419,6 +419,7 @@ export function PsdFidelity({
           </>
         )}
         <p className="my-4 lg:max-w-[75%]">{article.thresholdKey}</p>
+        <p className="my-4 lg:max-w-[75%]">{article.omegaResult}</p>
         <GradingLinks folder="psd-import" />
 
         <table className="w-full table-fixed text-left text-xs [overflow-wrap:anywhere] sm:text-sm">
@@ -541,6 +542,8 @@ const article = {
     "Three 32-bit files needed a different color comparison, and one artboard exported at different sizes. We excluded those four.",
   photoshopMisses:
     "In PhotoCraft, about one pixel in ten exceeded the limit on patterns and Hue/Saturation. The other three misses involved masks, clipping and blending.",
+  omegaResult:
+    "In the separate Omega Nebula example, we hid the adjustment on the red exposure in Photoshop and PhotoCraft on Mac. The exports differed by no more than six levels per color channel.",
   thresholdKey:
     "The number under Pass or Fail is the largest difference we found, in the app or in Photoshop after saving. These samples are separate from the artwork above.",
   psdMethod:
