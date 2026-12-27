@@ -1640,10 +1640,9 @@ it("grades an original from at least 10 results and shows its evidence once", ()
     "reports",
   );
   expect(product.cells.at(1)?.standard).toBeUndefined();
-  // oracle-change: Adobe Audition now has its December 26 speed grade, so Performance is no longer missing from its Overall coverage line.
+  // oracle-change: Audition’s four active months complete its coverage and bring Overall to B.
   expect(gradesMarkdown(product, [true, false, true])).toEqual([
-    // oracle-change: The line says how much we’ve tested without naming Performance as missing.
-    expect.stringMatching(/^- Overall · A · [\d.]+\/100 · \d+% tested$/),
+    "- Overall · B · 89.9/100",
     "- Compatibility · A · 100/100 · 20 of 20 files",
   ]);
   const panel = gradePanels({

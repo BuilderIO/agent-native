@@ -35,7 +35,7 @@ export const effectcraft: AppGuide = {
   body: "**You’ll know your way around.** Layers and their timing sit below the picture, and the Graph Editor opens there too, as in After Effects.",
   result:
     "**It suits animated titles and layered graphics**, with keyframes to time each layer.",
-  snag: "**Give long renders plenty of memory.** Without a graphics card, a one-minute film used about 8 GB at its peak, which leaves little room for other apps on an 8 GB laptop.",
+  snag: "**Long renders need plenty of memory.** Without a graphics card, a one-minute film used about 8 GB at its peak, which leaves little room for other apps on an 8 GB laptop.",
   comparison: "Features",
   tradeoff:
     "**The tools for most motion graphics are here**, with tracking, keying, 3D cameras, expressions and hundreds of effects.\n\n**What it can’t do is run the plug-ins or .ffx presets you’ve collected.** If your signature look comes from one of those, you’d be rebuilding it by hand.",
@@ -44,7 +44,7 @@ export const effectcraft: AppGuide = {
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "Leave missing clips alone for a title-only edit, and check the saved copy in After Effects first.",
+        "Relinking missing clips and saving broke video in all 20 of our projects; leaving missing clips alone for a title-only edit kept video intact.",
       columns: ["Result", "What to expect"],
       rows: [
         {
@@ -77,7 +77,7 @@ export const effectcraft: AppGuide = {
         },
       ],
     },
-    body: "**If After Effects shows color bars, try putting the clips in the same folder as the project.** That brought the video back in the one project we tried.\n\nArial titles can look slightly wider in EffectCraft than in After Effects, but the saved files kept Arial.",
+    body: "**If After Effects shows color bars, putting the clips in the same folder as the project can help.** That brought the video back in the one project we tried.\n\nArial titles can look slightly wider in EffectCraft than in After Effects, but the saved files kept Arial.",
     evidence: {
       label: "See what EffectCraft can read from an After Effects project",
       href: "https://github.com/storytold/effectcraft/blob/main/docs/aep-import.md",
@@ -151,7 +151,7 @@ export const effectcraft: AppGuide = {
         },
         {
           text: [
-            "**EffectCraft lists what the copy will leave out or change**, so read that before you export. For this film, it names two effects and 12 text layers.",
+            "**EffectCraft lists what the copy will leave out or change before export.** For this film, it named two effects and 12 text layers.",
           ],
         },
         {
@@ -231,7 +231,7 @@ export const effectcraft: AppGuide = {
         },
         {
           text: [
-            "Open the sample and move the camera before you plan a scene of your own. We haven’t built one from scratch.",
+            "We only explored the sample scene and haven’t built a 3D scene from scratch.",
           ],
         },
       ],
@@ -297,7 +297,7 @@ export const effectcraft: AppGuide = {
       "**A title can keep its transparent background.** ProRes 4444 exports from the command line can stay see-through over another clip, though we haven’t tried that in the edition Get installs.",
     ],
     bad: [
-      "**MP4 export failed.** H.264 export failed every time we tried in the edition Get installs; ProRes worked, so plan around that.",
+      "**MP4 export failed.** H.264 export failed every time we tried in the edition Get installs; ProRes worked, though it creates much larger files.",
       "**Your After Effects work doesn’t move over cleanly.** Relinking footage and saving either dropped video layers or left color bars back in After Effects in our projects, and After Effects plug-ins and .ffx presets don’t work.",
       "**Long renders need plenty of memory.** One person rendering on a graphics card saw video memory climb with every frame.",
     ],
@@ -311,7 +311,7 @@ export const effectcraft: AppGuide = {
     easing:
       "EffectCraft has Easy Ease and a Graph Editor for shaping the speed of a move.",
     expressions:
-      "EffectCraft supports JavaScript expressions such as wiggle and loopOut. Check the result on each layer.",
+      "EffectCraft supports JavaScript expressions such as wiggle and loopOut, though one reviewer’s first wiggle broke a layer and had to be rewritten.",
     cameras: "EffectCraft has cameras and lights for 3D layers.",
     keying: "EffectCraft includes a green-screen keyer.",
     mp4: "H.264 MP4 export failed every time we tried in the edition Get installs.",
@@ -327,19 +327,19 @@ export const effectcraft: AppGuide = {
   questions: [
     [
       "Is EffectCraft really free?",
-      "**Yes.** EffectCraft is open source.\n\nIts makers call it an alpha, so try a personal project before relying on it for a deadline.",
+      "**Yes.** EffectCraft is open source.\n\nIts makers call it an alpha and don’t recommend it for client or deadline work yet.",
       "EffectCraft’s license",
       "https://github.com/storytold/effectcraft/blob/main/LICENSE-APACHE",
     ],
     [
       "Does EffectCraft work in a browser?",
-      "**Yes. The browser edition is the one Get installs.** Check the formats you need before you start a longer project.",
+      "**Yes. The browser edition is the one Get installs.** H.264 MP4 export failed every time we tried there, while ProRes worked.",
       "About the browser version",
       "https://github.com/storytold/effectcraft/blob/main/docs/web.md",
     ],
     [
       "Will my After Effects expressions still work?",
-      "**Many should, but check each one.** EffectCraft runs JavaScript expressions such as wiggle and loopOut.\n\nOne reviewer’s first wiggle still broke a layer. EffectCraft pointed it out, and they had to rewrite it.",
+      "**Many should, though some can break a layer.** EffectCraft runs JavaScript expressions such as wiggle and loopOut.\n\nOne reviewer’s first wiggle broke a layer; EffectCraft flagged it, and they had to rewrite it.",
       "What EffectCraft supports",
       "https://github.com/storytold/effectcraft/blob/main/README.md",
     ],

@@ -353,7 +353,7 @@ export const memos: AppGuide = {
       "The highlighted search results are from Agent-Native. On Linux, Memos rejected all ten published Markdown notes from Apple Notes because its importer expects a Memos ZIP file.",
     ],
     [
-      "We removed the Development grade for Apple Notes because Apple’s security updates date macOS releases without saying when Notes changed.",
+      "We confirmed two Apple Notes updates on Mac, but couldn’t tell whether Notes changed in five other months.",
     ],
     [
       "For Memos 26.11.3 we used its documentation, published code and user reports. We tried importing files into Apple Notes and made a sample checklist on a Mac. We also used ",

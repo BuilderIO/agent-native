@@ -1055,7 +1055,9 @@ it("gives every English comparison a table and sourced questions that start clos
       expect([section].join("").includes("Get " + name)).toBe(isReleased(id));
     }
     expect(html).toContain('id="prices"');
-    expect(html.includes("position in all six trials")).toBe(slug === "miro");
+    expect(
+      html.includes("returned to the diagram’s original position"),
+    ).toBe(slug === "miro");
     if (slug === "photoshop") {
       assert.include(html, "If you keep that plan for Lightroom");
       assert.include(

@@ -23,7 +23,7 @@ export const cadcraft: AppGuide = {
       "**You can lay out a drawing at scale.** Scale the view on the sheet while keeping the model at full size.",
     ],
     bad: [
-      "**Ask for one DXF with the background included.** The separate desktop app supports DWGs and linked drawings, but saving a DWG can drop objects.",
+      "**Linked drawings won’t appear in the plan here.** The separate desktop app supports DWGs and linked drawings, but saving a DWG can drop objects.",
       "**Save before closing the tab.** Otherwise you can lose the changes you just made.",
       "**Sending a drawing back to an AutoCAD office is risky.** Even drawings that looked right came back with changes.",
     ],
@@ -39,8 +39,8 @@ export const cadcraft: AppGuide = {
   headline: "How much of my AutoCAD drafting routine carries over?",
   body: "**You can still type commands and draw at full size.** You can organize a plan in layers too, but the app you get here needs DXF files instead of DWGs.",
   result:
-    "CADCraft lists DXF 2000 through 2018 as save options, so you’ll need another tool if the shop requires R12. Ask for a PDF of each sheet to check scale and note placement.",
-  snag: "**Check notes that point to several places.** Separate arrows leading to the same note can merge.",
+    "CADCraft lists DXF 2000 through 2018 as save options, so you’ll need another tool if the shop requires R12.",
+  snag: "**Arrows pointing to the same note can merge.**",
   comparison: "Features",
   tradeoff:
     "**Keep AutoCAD if you manage sheets across several drawings.** CADCraft supports scaled views on individual sheets, but lacks AutoCAD’s Sheet Set Manager and eTransmit for collecting linked files.\n\nScores for DWG, linked tables and linked drawings include CADCraft’s desktop app. The app you get here can’t attach linked drawings.",
@@ -50,7 +50,7 @@ export const cadcraft: AppGuide = {
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "Keep the original DWG and ask colleagues to check a sample DXF, one edit and every layout tab in AutoCAD before relying on it.",
+        "**Even a DXF can come back changed.** Two lines under the drill notes came back short in one drawing.",
       columns: ["Result", "What to expect"],
       rows: [
         {
@@ -64,7 +64,7 @@ export const cadcraft: AppGuide = {
           app: "AutoCAD round trip (18 DXFs, 2 DWGs)",
           cells: [
             { status: "missing", text: "0 of 20 passed" },
-            "**AutoCAD couldn’t open one saved copy.** Check the lines around drill notes too, since two came back short in one drawing.",
+            "**AutoCAD couldn’t open one saved copy.** CADCraft cut two lines short under the drill notes in one drawing and added an empty layer to 17 of 18 copies.",
           ],
         },
         {
@@ -78,21 +78,21 @@ export const cadcraft: AppGuide = {
           app: "Linked drawings (Xrefs)",
           cells: [
             { status: "missing", text: "No linked drawing here" },
-            "Ask for a self-contained plan because the linked DXF opened in a separate tab. The desktop app supports links but forgets which ones you unloaded when you close the file.",
+            "**The linked DXF opened in a separate tab** instead of appearing in the plan. The desktop app supports links but forgets which ones you unloaded when you close the file.",
           ],
         },
       ],
       caption:
         "We checked 18 DXFs and two DWGs in the app you get here. We used the desktop documentation for the separate download.",
     },
-    body: "**Check layouts on desktop too.** One user reported that a DWG saved by CADCraft’s desktop app opened in AutoCAD but let them switch layouts only once.",
+    body: "**One user could switch layouts only once** in AutoCAD after opening a DWG saved by CADCraft’s desktop app.",
     evidence: {
       label: "Read the report about switching layouts in AutoCAD",
       href: "https://github.com/storytold/cadcraft/issues/3451",
     },
   },
   takeaway:
-    "**Consider CADCraft for personal 2D plans that don’t need to go back to AutoCAD.** Ask for a DXF to edit and send a PDF if the recipient only needs a printout.\n\nThe early version that Agent-Native installs can’t open DWGs or attach linked drawings. There’s no autosave, so save often and keep a backup.\n\n**Keep AutoCAD for client DWGs, 3D modeling or multi-drawing sheet sets.** CADCraft has gaps in Visual LISP support and can’t import AutoCAD’s binary plot styles.",
+    "**Consider CADCraft for personal 2D plans that don’t need to go back to AutoCAD.** You can edit a DXF and send a PDF for printing.\n\nThe early version that Agent-Native installs can’t open DWGs or attach linked drawings. There’s no autosave, so closing a tab can lose unsaved edits.\n\n**Keep AutoCAD for client DWGs, 3D modeling or multi-drawing sheet sets.** CADCraft has gaps in Visual LISP support and can’t import AutoCAD’s binary plot styles.",
   feedback:
     "We used CADCraft web 0.21.0 to fill the Jubilee back panel by Joshua Vasquez (CC BY 4.0), print a one-page monochrome A4 PDF and edit the hatch after reopening the DXF. We also tried attaching a DWG and a DXF as references.",
   method: [
@@ -143,12 +143,12 @@ export const cadcraft: AppGuide = {
         },
         {
           text: [
-            "Our hatch left the holes clear and stayed editable after we reopened the DXF. The pattern printed in black on the PDF, but if the shop uses AutoCAD plot styles, check the line weights yourself.",
+            "Our hatch left the holes clear and stayed editable after we reopened the DXF. The pattern printed in black on the PDF, but CADCraft can’t import AutoCAD’s binary plot styles for line weights.",
           ],
         },
         {
           text: [
-            "For a detail at a different scale, put a scaled view on the sheet and leave the part at full size. Check the PDF against a known dimension before anyone cuts material.",
+            "For a detail at a different scale, put a scaled view on the sheet and leave the part at full size.",
           ],
         },
       ],
@@ -247,7 +247,7 @@ export const cadcraft: AppGuide = {
     "grid-and-circle-copies":
       "Both support changing the count and spacing of grid and circular copies.",
     "drawing-comparison":
-      "AutoCAD compares model space; CADCraft compares the current tab, so check each layout separately.",
+      "AutoCAD compares model space. CADCraft compares only the current tab.",
   },
   questions: [
     [
@@ -258,13 +258,13 @@ export const cadcraft: AppGuide = {
     ],
     [
       "Does CADCraft run on Linux?",
-      "**You can download CADCraft for Linux.** If you work in a browser instead, ask for a DXF copy of any DWG you receive.",
+      "**CADCraft is available for Linux.** The browser version needs a DXF copy of a DWG.",
       "CADCraft’s desktop downloads",
       "https://github.com/storytold/cadcraft/releases/tag/v0.22.1",
     ],
     [
       "Can I use my AutoCAD fonts in CADCraft?",
-      "**Check for missing fonts.** CADCraft says its desktop app can load SHX fonts stored beside the drawing. Compare the labels with a reference PDF before printing.",
+      "**The desktop app can load SHX fonts** stored beside the drawing, according to CADCraft.",
       "CADCraft’s font support",
       "https://github.com/storytold/cadcraft/blob/v0.22.1/docs/file-format-parity.md",
     ],

@@ -33,13 +33,7 @@ export const gradeReasons: Partial<
     },
   },
   "alternatives/after-effects": {
-    "Adobe After Effects": {
-      Development: {
-        sentence:
-          "We confirmed After Effects updates in five months: January, April, June, September and November 2026. We couldn’t find release dates for the other seven.",
-        status: "No public record",
-      },
-    },
+    "Adobe After Effects": {},
     EffectCraft: {},
     HyperFrames: {
       Compatibility: {
@@ -94,7 +88,7 @@ export const gradeReasons: Partial<
       },
       Development: {
         sentence:
-          "Apple’s security updates give dates for macOS, but they don’t tell us when Apple Notes changed.",
+          "We confirmed two Apple Notes updates on Mac, but couldn’t tell whether Notes changed in five other months.",
         status: "No public record",
       },
       Features: {
@@ -153,13 +147,7 @@ export const gradeReasons: Partial<
     },
   },
   "alternatives/audition": {
-    "Adobe Audition": {
-      Development: {
-        sentence:
-          "We couldn’t open Adobe’s release notes and found no other list that dates every Adobe Audition update.",
-        status: "No public record",
-      },
-    },
+    "Adobe Audition": {},
   },
   "alternatives/autocad": {
     AutoCAD: {},
@@ -209,11 +197,6 @@ export const gradeReasons: Partial<
         sentence:
           "We didn’t check whether past chats carry over. Gemini needs a Google account.",
         status: "Not tested",
-      },
-      Development: {
-        sentence:
-          "We couldn’t confirm which months Google released Gemini updates to everyone.",
-        status: "No public record",
       },
       Performance: {
         sentence:
@@ -470,7 +453,7 @@ export const gradeReasons: Partial<
       },
       Development: {
         sentence:
-          "We confirmed Finder updates in three months and none in four others. We couldn’t tell whether Finder changed in the remaining five.",
+          "We confirmed Finder updates in three months and none in five others. We couldn’t tell whether Finder changed in the remaining four.",
         status: "No public record",
       },
     },
@@ -539,7 +522,7 @@ export const gradeReasons: Partial<
       },
       Development: {
         sentence:
-          "Mobile updates and announcements of gradual rollouts don’t give us a complete record of Gmail releases on the web.",
+          "We confirmed Gmail updates on the web in five months. Google’s announcements don’t tell us when every rollout finished.",
         status: "No public record",
       },
       Performance: {
@@ -597,7 +580,7 @@ export const gradeReasons: Partial<
       },
       Development: {
         sentence:
-          "Google’s announcements don’t tell us which updates reached Calendar on the web in every month we checked.",
+          "We confirmed Google Calendar updates on the web in seven months. Google’s announcements don’t tell us when every rollout finished.",
         status: "No public record",
       },
       Performance: {
@@ -658,7 +641,7 @@ export const gradeReasons: Partial<
       },
       Development: {
         sentence:
-          "We couldn’t verify every month of Google Docs updates on the web from Google’s announcements.",
+          "We confirmed Google Docs updates on the web in seven months. Google’s announcements don’t tell us when every rollout finished.",
         status: "No public record",
       },
       Performance: {
@@ -699,7 +682,7 @@ export const gradeReasons: Partial<
       },
       Development: {
         sentence:
-          "We couldn’t read a complete dated record of Google Sheets updates on the web.",
+          "We confirmed Google Sheets updates on the web in nine months. Google’s announcements don’t tell us when every rollout finished.",
         status: "No public record",
       },
       Performance: {
@@ -960,7 +943,7 @@ export const gradeReasons: Partial<
       },
       Development: {
         sentence:
-          "We couldn’t read a complete dated record of updates to the Midjourney app.",
+          "We confirmed changes to Midjourney on the web in April, June and July. We couldn’t verify the other nine months.",
         status: "No public record",
       },
       Performance: {
@@ -1175,7 +1158,7 @@ export const gradeReasons: Partial<
       },
       Development: {
         sentence:
-          "Google’s announcements don’t show when Slides updates reached everyone in each of the 12 months.",
+          "We confirmed Google Slides updates on the web in five months. Google’s announcements don’t tell us when every rollout finished.",
         status: "No public record",
       },
       Performance: {
@@ -1201,11 +1184,6 @@ export const gradeReasons: Partial<
   },
   "alternatives/premiere-pro": {
     "Premiere Pro": {
-      Development: {
-        sentence:
-          "We confirmed Premiere Pro updates in five months: January, April, June, September and November 2026. We couldn’t find release dates for the other seven.",
-        status: "No public record",
-      },
       Performance: {
         sentence:
           "Premiere Pro 27.0.1 wouldn’t start after we refused it access to the Documents, Desktop and Downloads folders. In an earlier test we timed only two small steps, and a grade needs three shared jobs.",
@@ -1535,13 +1513,7 @@ export const gradeReasons: Partial<
     },
   },
   "reviews/audacity": {
-    "Adobe Audition": {
-      Development: {
-        sentence:
-          "We couldn’t open Adobe’s release notes and found no other list that dates every Adobe Audition update.",
-        status: "No public record",
-      },
-    },
+    "Adobe Audition": {},
   },
   "reviews/brave": {
     Brave: {
@@ -1603,7 +1575,7 @@ export const gradeReasons: Partial<
       },
       Development: {
         sentence:
-          "Google’s announcements don’t tell us which updates reached Calendar on the web in every month we checked.",
+          "We confirmed Google Calendar updates on the web in seven months. Google’s announcements don’t tell us when every rollout finished.",
         status: "No public record",
       },
       Performance: {
@@ -1689,7 +1661,7 @@ export const gradeReasons: Partial<
       },
       Development: {
         sentence:
-          "We couldn’t read a complete dated record of updates to the Midjourney app.",
+          "We confirmed changes to Midjourney on the web in April, June and July. We couldn’t verify the other nine months.",
         status: "No public record",
       },
       Performance: {
@@ -1810,13 +1782,7 @@ export const gradeReasons: Partial<
     },
   },
   "reviews/effectcraft": {
-    "Adobe After Effects": {
-      Development: {
-        sentence:
-          "We confirmed After Effects updates in five months: January, April, June, September and November 2026. We couldn’t find release dates for the other seven.",
-        status: "No public record",
-      },
-    },
+    "Adobe After Effects": {},
     EffectCraft: {},
   },
   "reviews/excalidraw": {
@@ -1857,11 +1823,6 @@ export const gradeReasons: Partial<
       },
     },
     "Premiere Pro": {
-      Development: {
-        sentence:
-          "We confirmed Premiere Pro updates in five months: January, April, June, September and November 2026. We couldn’t find release dates for the other seven.",
-        status: "No public record",
-      },
       Performance: {
         sentence:
           "Premiere Pro 27.0.1 wouldn’t start after we refused it access to the Documents, Desktop and Downloads folders. In an earlier test we timed only two small steps, and a grade needs three shared jobs.",
@@ -1938,11 +1899,6 @@ export const gradeReasons: Partial<
   },
   "reviews/hyperframes": {
     "Adobe After Effects": {
-      Development: {
-        sentence:
-          "We confirmed After Effects updates in five months: January, April, June, September and November 2026. We couldn’t find release dates for the other seven.",
-        status: "No public record",
-      },
       Performance: {
         sentence:
           "We haven’t timed this, because we don’t have one project that both apps open.",
@@ -1983,11 +1939,6 @@ export const gradeReasons: Partial<
   },
   "reviews/kdenlive": {
     "Premiere Pro": {
-      Development: {
-        sentence:
-          "We confirmed Premiere Pro updates in five months: January, April, June, September and November 2026. We couldn’t find release dates for the other seven.",
-        status: "No public record",
-      },
       Performance: {
         sentence:
           "Premiere Pro 27.0.1 wouldn’t start after we refused it access to the Documents, Desktop and Downloads folders. In an earlier test we timed only two small steps, and a grade needs three shared jobs.",
@@ -2059,7 +2010,7 @@ export const gradeReasons: Partial<
       },
       Development: {
         sentence:
-          "Mobile updates and announcements of gradual rollouts don’t give us a complete record of Gmail releases on the web.",
+          "We confirmed Gmail updates on the web in five months. Google’s announcements don’t tell us when every rollout finished.",
         status: "No public record",
       },
       Performance: {
@@ -2138,7 +2089,7 @@ export const gradeReasons: Partial<
       },
       Development: {
         sentence:
-          "Apple’s security updates give dates for macOS, but they don’t tell us when Apple Notes changed.",
+          "We confirmed two Apple Notes updates on Mac, but couldn’t tell whether Notes changed in five other months.",
         status: "No public record",
       },
       Features: {
@@ -2387,7 +2338,7 @@ export const gradeReasons: Partial<
       },
       Development: {
         sentence:
-          "We confirmed Finder updates in three months and none in four others. We couldn’t tell whether Finder changed in the remaining five.",
+          "We confirmed Finder updates in three months and none in five others. We couldn’t tell whether Finder changed in the remaining four.",
         status: "No public record",
       },
     },
@@ -2406,11 +2357,6 @@ export const gradeReasons: Partial<
   },
   "reviews/shotcut": {
     "Premiere Pro": {
-      Development: {
-        sentence:
-          "We confirmed Premiere Pro updates in five months: January, April, June, September and November 2026. We couldn’t find release dates for the other seven.",
-        status: "No public record",
-      },
       Performance: {
         sentence:
           "Premiere Pro 27.0.1 wouldn’t start after we refused it access to the Documents, Desktop and Downloads folders. In an earlier test we timed only two small steps, and a grade needs three shared jobs.",
@@ -2447,13 +2393,7 @@ export const gradeReasons: Partial<
     },
   },
   "reviews/soundcraft": {
-    "Adobe Audition": {
-      Development: {
-        sentence:
-          "We couldn’t open Adobe’s release notes and found no other list that dates every Adobe Audition update.",
-        status: "No public record",
-      },
-    },
+    "Adobe Audition": {},
   },
   "reviews/squoosh": {
     Squoosh: {

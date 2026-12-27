@@ -24,8 +24,8 @@ export const librecad: AppGuide = {
       "**Export a plan to scale.** Our 1:50 PDF kept the measured span accurate to the nearest millimeter.",
     ],
     bad: [
-      "**Ask for a DXF and check what goes back.** No DWG opened, and even DXFs that looked right in AutoCAD came back with changes.",
-      "**Keep your original sheets.** A plan survived saving in LibreCAD, but one empty layout replaced both named sheets.",
+      "**None of our DWGs opened.** Even DXFs that looked right in AutoCAD came back with changes.",
+      "**Both named sheets disappeared.** LibreCAD kept the floor plan but replaced the sheets with one empty layout.",
       "**Proofread the part numbers.** LibreCAD displayed “Arial” inside the labels on a cutting plan. On a separate electrical drawing, Cyrillic letters appeared as diamonds on our system.",
     ],
   },
@@ -55,7 +55,7 @@ export const librecad: AppGuide = {
   snag: "Snap to both endpoints before adding a dimension. Placing it by eye made our part look longer than it was.",
   comparison: "Features",
   tradeoff:
-    "**LibreCAD worked best when we could finish the job on one sheet.** We edited blocks, snapped dimensions to endpoints and filled rings without covering their holes.\n\nOur saved copies lost paper layouts, and LibreCAD has no tool for placing several scaled views on a sheet. Many of the missing rows are AutoCAD’s tools for 3D work, linked files and projects with many sheets.\n\nFor a floor plan or a flat part, look at layers, blocks, snaps and DXF first.",
+    "**LibreCAD worked best when we could finish the job on one sheet.** We edited blocks, snapped dimensions to endpoints and filled rings without covering their holes.\n\nOur saved copies lost paper layouts, and LibreCAD has no tool for placing several scaled views on a sheet. Many of the missing rows are AutoCAD’s tools for 3D work, linked files and projects with many sheets.",
   performance: linuxCadPerformance.summary,
   performanceText: linuxCadPerformance,
   compatibility: {
@@ -63,33 +63,33 @@ export const librecad: AppGuide = {
     table: {
       rowLabel: "Test",
       takeaway:
-        "Ask for a DXF, send a reference PDF with your edits, and have the recipient check one returned copy before committing a project.",
+        "**A DXF can come back with different units** even when the drawing looks right in AutoCAD.",
       columns: ["Result", "What to expect"],
       rows: [
         {
           app: "Opening five DWGs",
           cells: [
             { status: "missing", text: "0 of 5 opened" },
-            "**Ask for DXF even for older drawings.** Neither of our R14 files opened.",
+            "**None of our five DWGs opened** in LibreCAD’s basic importer, including both older R14 drawings.",
           ],
         },
         {
           app: "AutoCAD round trip (18 DXFs, 2 DWGs)",
           cells: [
             { status: "partial", text: "0 of 20 exact copies" },
-            "**Check the units and page tabs before sending a DXF.** Three drawings that looked right changed units, four copies lost tabs and AutoCAD couldn’t open one copy.",
+            "**Three drawings that looked right changed units**, and four copies lost page tabs. All 18 copies gained unused line types, and AutoCAD couldn’t open one.",
           ],
         },
         {
           app: "Multi-sheet drawing reopened",
           cells: [
             { status: "partial", text: "Sheets can be lost" },
-            "**Save a PDF of each sheet.** Our floor plan survived, but one empty layout replaced both named sheets.",
+            "**Both named sheets disappeared.** LibreCAD kept the floor plan but replaced the sheets with one empty layout.",
           ],
         },
       ],
     },
-    body: "**Compare the dimensions and text with the PDF.** LibreCAD warned us about incomplete DWG support.",
+    body: "**LibreCAD warned us that DWG support is incomplete.** Our DXF copies could also lose sheet tabs or change units.",
     evidence: {
       label: "LibreCAD’s advice on exchanging drawings",
       href: "https://dokuwiki.librecad.org/doku.php/usage:faq",
@@ -119,7 +119,7 @@ export const librecad: AppGuide = {
       kind: "images",
       id: "stretch-dimensions",
       heading: "Will a part keep its shape if I stretch it?",
-      body: "**Check the shape even when the dimension looks right.** Include the dimension points when stretching a part.\n\nThe square shoulders on our part turned into slopes even though the dimension updated. We couldn’t confirm that dimensions follow edits automatically.",
+      body: "**Stretching distorted our part even though the dimension updated.** With the dimension points included, the measurement changed from 37 to 47, but square shoulders turned into slopes.\n\nWe couldn’t confirm whether dimensions follow edits automatically.",
       images: [
         {
           label: "LibreCAD, before stretching",
@@ -137,7 +137,7 @@ export const librecad: AppGuide = {
       kind: "images",
       id: "print-a-plan",
       heading: "Can I export a floor plan to scale?",
-      body: "**Yes, for a single sheet.** Check the drawing units first because a mix-up between meters and millimeters can look convincing in the preview.\n\nWe checked the scale in the PDF only. For a paper copy, print at actual size and check a known length with a ruler.",
+      body: "**Yes, for a single sheet.** With the right drawing units, our 1:50 PDF matched the expected length to the nearest millimeter.\n\nA mix-up between meters and millimeters can still look convincing in the preview. We measured the PDF only, not a paper print.",
       images: [
         {
           label: "LibreCAD, A3 print preview",
@@ -155,7 +155,7 @@ export const librecad: AppGuide = {
       kind: "images",
       id: "part-labels",
       heading: "Will the labels on a cutting plan stay readable?",
-      body: "**Ask for a reference PDF** so you can distinguish a display problem from a wrong part number. We saw font instructions in the labels on a cutting plan and diamonds in place of some Cyrillic letters.",
+      body: "**A label can look wrong even when the text is intact.** We saw font instructions in the labels on a cutting plan and diamonds in place of some Cyrillic letters.",
       images: [
         {
           label: "LibreCAD, labels on cutting sheets",
@@ -167,7 +167,7 @@ export const librecad: AppGuide = {
     },
   ],
   takeaway:
-    "**We’d use LibreCAD to mark up a DXF floor plan or draw a part for a single sheet.** You can work by coordinates, keep symbols consistent and check a known dimension in the exported PDF.\n\nIts Features grade is low because we compare it with AutoCAD’s professional tools, including 3D modeling and sheet sets. If you only need simple 2D drawings, you can do without many of them.\n\n**We’d keep AutoCAD if the contract calls for DWG or a set of editable layouts.** Entire sheets can come back empty.\n\nExchange a sample first and keep the originals until the recipient has checked the copy.",
+    "**We’d use LibreCAD to mark up a DXF floor plan or draw a part for a single sheet.** You can work by coordinates, keep symbols consistent and export a PDF to scale.\n\nIts Features grade is low because we compare it with AutoCAD’s professional tools, including 3D modeling and sheet sets. If you only need simple 2D drawings, you can do without many of them.\n\n**We’d keep AutoCAD if the contract calls for DWG or a set of editable layouts.** Entire sheets can come back empty.",
   feedback: "We tested LibreCAD 2.2.1.6 on Linux (Debian 13.7).",
   method: [
     [
@@ -230,7 +230,7 @@ export const librecad: AppGuide = {
   questions: [
     [
       "Which DWG versions did LibreCAD have trouble with?",
-      "**R14, 2007, 2013 and 2018.** LibreCAD describes DWG support as basic, so ask for a DXF copy.",
+      "**R14, 2007, 2013 and 2018.** LibreCAD describes DWG support as basic.",
       "LibreCAD’s FAQ on DWG support",
       "https://dokuwiki.librecad.org/doku.php/usage:faq",
     ],
@@ -254,14 +254,14 @@ export const librecad: AppGuide = {
     ],
     [
       "What if the right text is in the file but I see diamonds?",
-      "**Check your fonts before retyping the labels.** Our electrical diagram showed diamonds in place of Cyrillic letters, but the original text was intact. We couldn’t establish the cause.",
+      "**Our electrical diagram kept its text** even though some Cyrillic letters appeared as diamonds. We couldn’t establish the cause.",
       "Fonts included with LibreCAD",
       "https://docs.librecad.org/en/latest/appx/fonts.html",
     ],
   ],
   notes: {
     "dwg-files":
-      "LibreCAD’s basic DWG importer couldn’t open any of our five files. Ask for DXF instead.",
+      "LibreCAD’s basic DWG importer couldn’t open any of our five DWG files.",
     hatches:
       "We filled rings and kept the holes clear by selecting both circles. We didn’t test automatic fill of complex boundaries.",
     "formatted-notes":

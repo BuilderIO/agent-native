@@ -21,7 +21,7 @@ export const calendar: AppGuide = {
       "**Google’s app still works beside it.** Keep it on your phone, with notifications on, for your alerts.",
     ],
     bad: [
-      "**It is a free alpha.** Test it with events you would not mind losing.",
+      "**It is a free alpha.** Two-way Google sync and booking pages haven’t been tested live here.",
       "**No payment collection, tasks list or phone app.** Keep Google Calendar for paid client bookings, task lists and phone alerts.",
     ],
   },
@@ -39,7 +39,7 @@ export const calendar: AppGuide = {
   body: "The weekly grid uses colored blocks much like Google Calendar. **The overlap panel below comes from Conflict Preview, and the suggested times at the top come from Focus Blocks**, both optional mods.",
   result:
     "Connecting your Google account gives the app access to your calendar. If it belongs to an employer or school, ask them first, because they can block outside apps and may have rules about who sees your meetings.",
-  snag: "If your week includes recurring meetings, keep Google Calendar handy. Agent-Native Calendar **rejects calendar files with repeating events** and directs you to Google Calendar instead.",
+  snag: "If your week includes recurring meetings, keep Google Calendar handy. Agent-Native Calendar **rejected all four repeating-event files we tried** and directed us to Google Calendar instead.",
   comparison: "Features",
   tradeoff:
     "**Agent-Native Calendar’s code includes booking pages with custom questions, multi-calendar conflict checks, guest reminder emails and working locations, though we haven’t tested them live.** We found no payment option, tasks list or phone app.\n\nGoogle Calendar gives every personal account one free booking page, while multi-calendar checks, reminders and Stripe payments sit on eligible paid plans, and working location and focus time need eligible work or school Google Workspace plans.",
@@ -76,7 +76,7 @@ export const calendar: AppGuide = {
           app: "Calendar file (.ics) with repeating events",
           cells: [
             { status: "missing", text: "0 of 4 sample files" },
-            "Agent-Native Calendar **rejects files with repeating events** and directs you to import them in Google Calendar instead.",
+            "Agent-Native Calendar **rejected all four repeating-event files we tried** and directed us to import them in Google Calendar instead.",
           ],
         },
       ],
