@@ -1964,7 +1964,8 @@ it("pins every generated separate-tests note across comparisons and reviews and 
   }
   expect(actualReviews).toEqual({
     // oracle-change: StackEdit was timed against Zettlr separately from Typora.
-    stackedit: "StackEdit and Typora were timed in separate tests, so their speed grades can’t be compared directly.",
+    stackedit:
+      "StackEdit and Typora were timed in separate tests, so their speed grades can’t be compared directly.",
     librecad:
       "LibreCAD and AutoCAD were timed in separate tests, so their speed grades can’t be compared directly.",
     qcad: "QCAD Community and AutoCAD were timed in separate tests, so their speed grades can’t be compared directly.",
