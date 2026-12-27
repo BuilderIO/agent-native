@@ -119,14 +119,14 @@ export const googleSheetsAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "**Check totals that depend on Google’s formulas.** The formula results below apply to GridCraft’s command-line tool with a workbook modeled on a Google Sheets download.",
+          "**Check totals that depend on Google’s formulas.** These results cover automated edits to a sample workbook modeled on a Sheets download.",
         good: [
           "**Your files stay with you.** They’re ordinary Excel files on your own computer, so you can copy them, back them up or open them in Excel, with no account in the way.",
-          "**Simple totals can still update.** SUM and a FILTER with one condition recalculated correctly.",
-          "**You can summarize sales by region or month.** GridCraft’s separate Mac app gave the same PivotTable totals as Excel.",
+          "**Simple totals can still update.** SUM and a single-condition FILTER gave the right answers.",
+          "**Group sales by region or month** with a PivotTable. On Mac, the totals matched Excel’s.",
         ],
         bad: [
-          "**A total can look right and still be wrong.** QUERY kept an old result without warning, and a FILTER with two conditions returned the wrong total.",
+          "**Formula errors can go unnoticed.** QUERY can show an old result, and a two-condition FILTER gave a wrong total without warning.",
           "**It’s for one person at a time.** Save downloads a copy, so anyone using the original Google Sheets link won’t see your changes, and two people’s copies have to be combined by hand.",
           "**There’s no version history to fall back on.** Save a copy before making big changes so you have a way back.",
         ],
@@ -265,11 +265,11 @@ export const googleSheetsAlternatives: AlternativesGuide = {
         good: [
           "**You get a whole office suite for free,** with a word processor and slides beside the spreadsheet.",
           "**Everyday work is covered.** LibreOffice’s documentation covers formulas, sorting and filtering, freezing panes, conditional formatting, PivotTables and print choices.",
-          "**It is less eager to make dates.** In our test, the part number 1-2 stayed as text in Calc.",
+          "**A part number can stay as text.** Calc kept 1-2 instead of turning it into a date.",
         ],
         bad: [
           "**There is no shared link like Google Sheets.** Several people can edit a shared file, but changes combine only when each person saves, and anyone on the Google link never sees your copy.",
-          "**It drops leading zeros.** In our test, Calc turned the code 00123 into 123, so check codes that start with zero.",
+          "**Check codes that start with zero.** Calc turned 00123 into 123.",
           "**Your phone gets a viewer, not a full editor.** LibreOffice’s own Android app is mainly a viewer, though Collabora Office, based on LibreOffice, can edit on iPhone and Android.",
         ],
         quotes: [
@@ -347,7 +347,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
           cells: [
             { status: "partial", text: "Opens, some formulas frozen" },
             { status: "missing", text: "No live editing" },
-            "Rewrite formulas that must update. QUERY, ARRAYFORMULA and SPLIT kept old results after a value changed. FILTER with two conditions **gave a wrong total without warning**. SORT returned an error when sorting from high to low.",
+            "**Check totals after an automated edit.** QUERY, ARRAYFORMULA and SPLIT can show old results.\n\nA two-condition FILTER gave a wrong total without warning. Sorting from high to low with SORT returned an error.",
           ],
         },
         {
@@ -370,7 +370,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
       caption:
         "Neither file grade measures a Google Sheets download: GridCraft’s grade covers opening 10 published Excel workbooks (8 passed), and Calc’s covers 20 Excel workbooks (7 passed).",
     },
-    body: "**Move a personal sheet only after you’ve checked the totals.** An Excel download leaves sharing, version history and Apps Script macros with Google.\n\nOur file grades come from Excel workbooks, so they can’t tell you whether your Google Sheets formulas will survive.",
+    body: "**Move a personal sheet only after you’ve checked the totals.** An Excel download leaves sharing, version history and Apps Script macros with Google.\n\nThe file grades don’t tell you whether your Google Sheets formulas will still update.",
     evidence: {
       label: "Google on downloading a sheet",
       href: "https://support.google.com/docs/answer/9331167?hl=en",
