@@ -116,7 +116,18 @@ export const superProductivity: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes, that’s where it has the edge over Todoist.** The timer is built in, so task and hours stay in one place.",
+            "**Yes, that’s where it has the edge over Todoist.** The timer is built in, so the task and the hours stay in one place. On the web app, our test task showed 1m spent against a 30m estimate while Working today also read 1m.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "Super Productivity",
+              src: "/store-preview/guides/super-productivity/super-productivity-timer.png",
+              alt: "Super Productivity's Today screen in the web app: the timer is running on Sketch the garden layout, showing 1m spent against its 30m estimate, and Working today reads 1m in the header",
+              width: 1280,
+              height: 320,
+            },
           ],
         },
         {
@@ -124,6 +135,9 @@ export const superProductivity: AppGuide = {
             "In Todoist, you’d add the Toggl Track browser extension and an account for it, and it works only in Todoist’s web app.",
           ],
         },
+      ],
+      credit: [
+        "Super Productivity 20.4.0WB web app on Linux, December 27, 2026. Native crop of the top of the Today screen. Opening Settings offline raised an NG0750 error below the crop, so Focus mode and Schedule are not shown.",
       ],
     },
     {
