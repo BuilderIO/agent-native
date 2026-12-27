@@ -1434,15 +1434,15 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "openpencil-remap-fonts": {
     intro:
-      "**Replace a typeface across your selection or page in one pass**, with a chosen fallback for any weight the new family lacks.",
+      "Switch typefaces across a selection or a whole page and **choose replacements for missing weights**.",
     points: [
-      "You swap a typeface across your selection or the whole page in one pass, and matching weights stay as they are.",
-      "For any weight the new family lacks, you get the nearest available face suggested and can change any row before applying, so missing Semibold can map to Medium while Bold stays for headings.",
-      "You see the affected layer count before you apply, and if a replacement fails to load you can pick another or retry first.",
-      "Only fonts available in OpenPencil can be used, and one Undo restores the original fonts.",
+      "OpenPencil keeps matching weights and suggests the closest available weight for each missing one.",
+      "You can change each suggestion. For example, use Medium for a missing Semibold and keep headings in Bold.",
+      "You can only use fonts available in OpenPencil. If one fails to load, retry or pick another before applying the change.",
+      "One Undo restores the original fonts across all affected layers.",
     ],
     howTo:
-      "Choose Text → Remap fonts, set the scope to Selection or Page, pick the new family and check the weight mappings, then click Apply.",
+      "Choose Text → Remap fonts, then Selection or Page if you have layers selected. Pick the new font and check the weights and affected layer count before you click Apply.",
   },
   "openpencil-simulate-colorblindness": {
     intro:
