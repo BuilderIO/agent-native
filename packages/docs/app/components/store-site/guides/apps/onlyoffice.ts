@@ -15,18 +15,18 @@ export const onlyoffice: AppGuide = {
     "Reviewed December 2026 · ONLYOFFICE Desktop Editors 10.0.0 on a Mac · With reports, contracts and published Word files",
   choice: "A free, tidy word processor for everyday Word files",
   reason:
-    "ONLYOFFICE works in Word’s own format, and 18 of the 22 published Word files we converted with its command-line tool kept their page count. ONLYOFFICE says you can edit together through its cloud, another service or your own server.",
+    "ONLYOFFICE opens and saves Word files offline. To edit the same draft together, connect it to a shared service or your own server.",
   verdict: {
     intro:
       "ONLYOFFICE is a free office suite that opens Word files offline. When two reviewers mark up a draft, **each comment needs to stay with the right passage**.",
     good: [
-      "**Most documents kept their page count** when we compared PDFs from ONLYOFFICE’s command-line tool with the publishers’ Word PDFs. Lines can still move between pages.",
-      "**It’s calm to work in.** Each style shows as a sample of itself, and comments and headings open from a narrow strip on the left.",
-      "**You can write together without Microsoft or Google.** Co-authoring is documented through ONLYOFFICE’s cloud, Nextcloud or your own server.",
+      "**You can work offline without an account.** Save your draft as a Word file and send it back without converting it.",
+      "**See a style before applying it.** The toolbar shows a sample of each style, and the left sidebar keeps headings and comments within reach.",
+      "**Review edits one at a time.** Each reviewer gets a color, with Accept and Reject above the page.",
     ],
     bad: [
-      "**Working together needs a shared online document.** Shared editing requires ONLYOFFICE’s cloud (free up to 2 GB), Nextcloud or your own server, which we didn’t test. Word requires OneDrive or SharePoint.",
-      "**Some office jobs are missing on your computer.** Mail merge is documented only for online documents, and macros use JavaScript rather than Word’s VBA, so existing Word macros need rewriting.",
+      "**Live editing needs a shared service.** ONLYOFFICE offers its own cloud with 2 GB free, or you can connect Nextcloud or your own server. We haven’t tried coauthoring.",
+      "**Keep Word for local mail merge and VBA macros.** ONLYOFFICE lists mail merge for online documents only, and its macros use JavaScript.",
       "**Try your thesis styles before moving a whole document.** One person had trouble styling individual words and phrases.",
     ],
   },
@@ -49,7 +49,7 @@ export const onlyoffice: AppGuide = {
   headline: "What is ONLYOFFICE like if you know Word?",
   body: "**Word users will recognize Home, Insert and Layout.** Each document opens in its own tab, and tracked changes are under Collaboration.",
   result:
-    "You get a free app that opens a Word file and saves it as a Word file, without an account. The same download also has spreadsheets and slides.",
+    "The same download opens spreadsheets and presentations. You can switch between documents without filling your desktop with windows.",
   snag: "After a year of use, one person preferred ONLYOFFICE to LibreOffice but found few settings to adjust.",
   comparison: "Features",
   tradeoff:
@@ -60,14 +60,14 @@ export const onlyoffice: AppGuide = {
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "Ask someone using Word to check your first edited copy, and keep the original if comments or tracked changes matter.",
+        "Keep the original until you’ve checked comments, captions and tracked changes in Word.",
       columns: ["Result", "What to expect"],
       rows: [
         {
           app: "Edited Word files back in Word (.docx)",
           cells: [
             { status: "partial", text: "9 of 12 looked right" },
-            "Nine of 12 documents looked right back in Word after editing in ONLYOFFICE’s desktop app. In one that didn’t, words were newly hyphenated throughout. We didn’t check the layout in ONLYOFFICE itself. In other files we saved, words ran together in some captions, tracked changes were split into smaller pieces and some hidden comments lost their links, so Word may not show them.",
+            "One returned document picked up hyphens throughout. We checked the layout in Word only.",
           ],
         },
         {
@@ -86,7 +86,7 @@ export const onlyoffice: AppGuide = {
         },
       ],
     },
-    body: "**Body text, tables and footnotes stayed intact** in published Word files saved from ONLYOFFICE’s desktop app, and one user reports editing a résumé in both apps without formatting changes.",
+    body: "**Look for missing comments and run-together words in captions.** In a separate set of files, some hidden comments lost their links to the page, so Word may not show them.\n\nTracked changes sometimes split into smaller pieces. Body text, tables and footnotes stayed intact in the published files we saved, and one user saw no formatting changes when editing a résumé in both apps.",
     evidence: {
       label: "How ONLYOFFICE handles tracked changes",
       href: "https://helpcenter.onlyoffice.com/docs/userguides/document-editor/collaboration/review",
@@ -129,7 +129,7 @@ export const onlyoffice: AppGuide = {
       kind: "images",
       id: "word-files",
       heading: "Will my PDF match Word’s page breaks?",
-      body: "**Check the page numbers you give readers.** Most PDFs kept the original page count, but even a difference of one page could put half the words on a different page.\n\nWordCraft matched page counts just as often and kept more text close to its original position. Those results came from command-line tools, so they don’t tell you how the web editor handles your file.\n\nA separate comparison ranked ONLYOFFICE’s server edition first among these editors. Try a chapter with illustrations before committing to a long project.",
+      body: "**Check page references even if the total page count matches.** In three documents that grew or shrank by just one page, at least half the words moved to another page.\n\nWordCraft matched page counts just as often and kept more text close to its original position. Both sets of PDFs came from command-line tools, so the comparison doesn’t tell you how a web editor handles your file.\n\nONLYOFFICE’s server edition placed first among these editors in a separate comparison. Try a chapter with illustrations before committing to a long project.",
       images: [
         {
           label: "The original, made with Word",
@@ -156,7 +156,7 @@ export const onlyoffice: AppGuide = {
       kind: "images",
       id: "reviewing",
       heading: "How easy is it to review a draft?",
-      body: "**It’s easy to work through a draft one comment at a time.** A list on the left pairs each note with its passage, much like Word’s comments list.\n\nEach reviewer gets a color, with Accept and Reject above the page.\n\nYou can also compare or combine two drafts.\n\n**Keep a copy before you combine edits.** In some files we saved, tracked changes split into smaller pieces and hidden comments lost their links to the page.\n\nOne person said their team left a couple of years ago after problems with changes and versions cost them several days of work.",
+      body: "**Save a copy before combining edits.** You can compare or combine drafts, but tracked changes sometimes split into pieces and hidden comments lost their links to the page.\n\nFor everyday reviews, a list on the left pairs each comment with its passage, much like Word’s. Each reviewer gets a color, with Accept and Reject above the page.\n\nOne person said their team switched away after problems with changes and versions cost them several days of work.",
       images: [
         {
           label: "Microsoft Word",
@@ -202,7 +202,7 @@ export const onlyoffice: AppGuide = {
       kind: "images",
       id: "long-documents",
       heading: "Can it handle a thesis or long report?",
-      body: "**We’d use it for long reports.** A book-wide replacement and a refreshed contents list both came out right, though some text moved within pages in a budget PDF.\n\n**Try a chapter with citations first.** ONLYOFFICE lists footnotes, equations, a Headings panel and plugins for Zotero and Mendeley.\n\nOne person had trouble styling individual words. LibreOffice Writer includes a bibliography, and another person used it for a dissertation.",
+      body: "**Try a chapter with citations and your usual styles.** A book-wide replacement and a refreshed contents list came out right, though some text moved within pages in a budget PDF.\n\nONLYOFFICE lists footnotes, equations, a Headings panel and plugins for Zotero and Mendeley. One person had trouble styling individual words.\n\nIf you prefer a built-in bibliography, LibreOffice Writer includes one. One person wrote a dissertation in it.",
       images: [
         {
           label: "ONLYOFFICE: a paper",
@@ -257,7 +257,7 @@ export const onlyoffice: AppGuide = {
     ],
     [
       "Can AI help me write in ONLYOFFICE?",
-      "**Yes, with your own AI service or local model.** Summarizing, translating and rewriting are documented once connected, though online providers may bill you. We didn’t test this.",
+      "**Yes, if you connect an AI service or local model.** ONLYOFFICE lists summaries, translation and rewriting. We haven’t tried these tools, and online providers may charge for them.",
       "AI in the ONLYOFFICE document editor",
       "https://helpcenter.onlyoffice.com/ai/userguides/ai-in-the-document-editor",
     ],
