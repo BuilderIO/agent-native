@@ -4585,7 +4585,7 @@ const deDE = {
     doesNotApply: "Entfällt",
     reference: "Referenz-App",
     referenceNote:
-      "Referenz-App (—). Die Punkte fließen in die Gesamtnote ein, aber nicht in den prozentualen Anteil der durchgeführten Tests.",
+      "Die Original-App ist der Maßstab für die Kompatibilität und erhält dafür die volle Punktzahl in der Gesamtnote. Da wir die Kompatibilität nicht gesondert getestet haben, zählt sie nicht zum getesteten Anteil.",
     borderline: "Grenzfall",
     borderlineNote:
       "{{column}} ({{app}}): Diese Bewertung ist ein Grenzfall. Mit einer ausgelassenen Runde liegt der Wert zwischen {{low}} und {{high}}.",

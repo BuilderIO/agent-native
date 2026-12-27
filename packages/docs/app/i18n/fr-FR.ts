@@ -4604,7 +4604,7 @@ const frFR = {
     doesNotApply: "Sans objet",
     reference: "Application de référence",
     referenceNote:
-      "Application de référence (—). Ces points comptent dans la note globale, mais pas dans le pourcentage testé.",
+      "L’application d’origine sert de référence pour la compatibilité. Elle obtient donc tous les points de cette rubrique dans la note globale. Faute de test distinct, cette rubrique ne compte pas dans le pourcentage testé.",
     borderline: "limite",
     borderlineNote:
       "{{column}} ({{app}}): Cette note est limite. Le score va de {{low}} à {{high}} avec une série exclue.",

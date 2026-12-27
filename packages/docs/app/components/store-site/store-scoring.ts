@@ -718,7 +718,7 @@ export function fileNotes(products: ProductGrades[]) {
 
 /** What the dash in the table means. The web page has it in the reader’s language. */
 export const referenceNote =
-  "Reference app (—). This credit counts toward Overall but not toward the percentage tested.";
+  "The original app sets the standard for compatibility, so it gets full credit in Overall. We didn’t test it separately, so it doesn’t count toward the percentage tested.";
 
 export function gradeNotesMarkdown({
   files,
