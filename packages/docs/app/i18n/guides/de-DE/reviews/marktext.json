@@ -487,6 +487,14 @@
     "rev:marktext:perfText.evidence": {
       "h": "807d499e54d6",
       "t": "Wie wir gemessen haben und jeder einzelne Durchgang"
+    },
+    "rev:marktext:story:tables-in-marktext.credit[1]": {
+      "h": "a69fdf5f32d6",
+      "t": "Originale Bildschirmaufnahme von MarkText 0.24.0 unter Linux mit einer Tabelle für einen fiktiven Druckladen."
+    },
+    "rev:marktext:story:tables-in-marktext.clip.alt": {
+      "h": "3bad7739529e",
+      "t": "In MarkText verschiebt der Griff am rechten Rand Menu cards über Poster run und wieder zurück, wobei Bluefin Cafe und 120 Drucke der Zeile folgen."
     }
   }
 }

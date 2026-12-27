@@ -487,6 +487,14 @@
     "rev:marktext:perfText.evidence": {
       "h": "807d499e54d6",
       "t": "我们的计时方式及每轮运行记录"
+    },
+    "rev:marktext:story:tables-in-marktext.credit[1]": {
+      "h": "a69fdf5f32d6",
+      "t": "在Linux上运行的MarkText 0.24.0的原创屏幕录制，内容为一家虚构印刷店的表格。"
+    },
+    "rev:marktext:story:tables-in-marktext.clip.alt": {
+      "h": "3bad7739529e",
+      "t": "在MarkText中，右侧边缘的手柄将Menu cards移动到Poster run上方并再移回，Bluefin Cafe和120份打印件跟随该行。"
     }
   }
 }

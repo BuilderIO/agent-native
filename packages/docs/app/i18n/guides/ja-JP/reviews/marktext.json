@@ -487,6 +487,14 @@
     "rev:marktext:perfText.evidence": {
       "h": "807d499e54d6",
       "t": "計測方法と全実行結果"
+    },
+    "rev:marktext:story:tables-in-marktext.credit[1]": {
+      "h": "a69fdf5f32d6",
+      "t": "架空の印刷店の表を含む、Linux上のMarkText 0.24.0のオリジナル画面録画。"
+    },
+    "rev:marktext:story:tables-in-marktext.clip.alt": {
+      "h": "3bad7739529e",
+      "t": "MarkTextでは、右端のハンドルがMenu cardsをPoster runの上に移動したり戻したりします。Bluefin Cafeと120部がその行に続きます。"
     }
   }
 }

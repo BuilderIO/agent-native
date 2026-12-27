@@ -487,6 +487,14 @@
     "rev:marktext:perfText.evidence": {
       "h": "807d499e54d6",
       "t": "Como cronometramos e cada execução"
+    },
+    "rev:marktext:story:tables-in-marktext.credit[1]": {
+      "h": "a69fdf5f32d6",
+      "t": "Gravação de tela original do MarkText 0.24.0 no Linux com uma tabela de uma gráfica fictícia."
+    },
+    "rev:marktext:story:tables-in-marktext.clip.alt": {
+      "h": "3bad7739529e",
+      "t": "No MarkText, a alça na borda direita move Menu cards para cima de Poster run e de volta, com Bluefin Cafe e 120 cópias seguindo a linha."
     }
   }
 }

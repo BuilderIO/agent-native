@@ -487,6 +487,14 @@
     "rev:marktext:perfText.evidence": {
       "h": "807d499e54d6",
       "t": "हमने इसे कैसे मापा, और हर एक रन"
+    },
+    "rev:marktext:story:tables-in-marktext.credit[1]": {
+      "h": "a69fdf5f32d6",
+      "t": "MarkText 0.24.0 की Linux पर एक काल्पनिक प्रिंट शॉप टेबल के साथ मूल स्क्रीन रिकॉर्डिंग।"
+    },
+    "rev:marktext:story:tables-in-marktext.clip.alt": {
+      "h": "3bad7739529e",
+      "t": "MarkText में, दाएं किनारे वाला हैंडल Menu cards को Poster run के ऊपर और वापस ले जाता है, Bluefin Cafe और 120 प्रिंट पंक्ति का अनुसरण करते हैं।"
     }
   }
 }

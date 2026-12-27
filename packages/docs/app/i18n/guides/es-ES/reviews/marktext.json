@@ -487,6 +487,14 @@
     "rev:marktext:perfText.evidence": {
       "h": "807d499e54d6",
       "t": "Cómo lo cronometramos y cada ejecución"
+    },
+    "rev:marktext:story:tables-in-marktext.credit[1]": {
+      "h": "a69fdf5f32d6",
+      "t": "Grabación de pantalla original de MarkText 0.24.0 en Linux con una tabla de una imprenta ficticia."
+    },
+    "rev:marktext:story:tables-in-marktext.clip.alt": {
+      "h": "3bad7739529e",
+      "t": "En MarkText, el asa del borde derecho mueve Menu cards por encima de Poster run y de vuelta, mientras Bluefin Cafe y 120 copias siguen a la fila."
     }
   }
 }

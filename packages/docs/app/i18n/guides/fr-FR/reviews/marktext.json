@@ -487,6 +487,14 @@
     "rev:marktext:perfText.evidence": {
       "h": "807d499e54d6",
       "t": "Comment nous avons chronométré, et chaque série"
+    },
+    "rev:marktext:story:tables-in-marktext.credit[1]": {
+      "h": "a69fdf5f32d6",
+      "t": "Enregistrement d'écran original de MarkText 0.24.0 sur Linux avec un tableau d'une imprimerie fictive."
+    },
+    "rev:marktext:story:tables-in-marktext.clip.alt": {
+      "h": "3bad7739529e",
+      "t": "Dans MarkText, la poignée du bord droit déplace Menu cards au-dessus de Poster run et les remet en place, Bluefin Cafe et 120 impressions suivant la ligne."
     }
   }
 }

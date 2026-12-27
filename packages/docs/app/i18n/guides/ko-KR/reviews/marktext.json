@@ -487,6 +487,14 @@
     "rev:marktext:perfText.evidence": {
       "h": "807d499e54d6",
       "t": "측정 방법과 전체 실행 기록"
+    },
+    "rev:marktext:story:tables-in-marktext.credit[1]": {
+      "h": "a69fdf5f32d6",
+      "t": "가상의 인쇄소 테이블이 담긴 Linux용 MarkText 0.24.0의 원본 화면 녹화입니다."
+    },
+    "rev:marktext:story:tables-in-marktext.clip.alt": {
+      "h": "3bad7739529e",
+      "t": "MarkText에서는 오른쪽 가장자리 핸들이 Menu cards를 Poster run 위로 이동하고 다시 되돌리며, Bluefin Cafe와 120장이 행을 따라옵니다."
     }
   }
 }

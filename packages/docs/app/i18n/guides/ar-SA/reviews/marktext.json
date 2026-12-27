@@ -487,6 +487,14 @@
     "rev:marktext:perfText.evidence": {
       "h": "807d499e54d6",
       "t": "كيف قسنا التوقيت، وكل جولة"
+    },
+    "rev:marktext:story:tables-in-marktext.credit[1]": {
+      "h": "a69fdf5f32d6",
+      "t": "تسجيل شاشة أصلي لبرنامج MarkText 0.24.0 على نظام Linux مع جدول لمطبعة خيالية."
+    },
+    "rev:marktext:story:tables-in-marktext.clip.alt": {
+      "h": "3bad7739529e",
+      "t": "في MarkText، ينقل المقبض الموجود على الحافة اليمنى بطاقات Menu cards فوق Poster run وإعادتها، مع اتباع Bluefin Cafe و120 مطبوعة للصف."
     }
   }
 }
