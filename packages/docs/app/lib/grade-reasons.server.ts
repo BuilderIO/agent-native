@@ -313,7 +313,7 @@ export const gradeReasons: Partial<
     "T3 Code": {
       Performance: {
         sentence:
-          "We haven’t timed T3 Code and Emdash against each other yet. Our trial runs stopped because of mistakes in our test instructions, not a problem in either app.",
+          "We haven’t timed T3 Code and Emdash against each other. We couldn’t get one set of steps to work the same way in both apps, so we stopped before any timed rounds.",
         status: "Not tested",
       },
     },
@@ -325,7 +325,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t timed T3 Code and Emdash against each other yet. Our trial runs stopped because of mistakes in our test instructions, not a problem in either app.",
+          "We haven’t timed T3 Code and Emdash against each other. We couldn’t get one set of steps to work the same way in both apps, so we stopped before any timed rounds.",
         status: "Not tested",
       },
       "User feedback": {
@@ -1155,7 +1155,7 @@ export const gradeReasons: Partial<
     "Adobe Photoshop": {
       Performance: {
         sentence:
-          "We haven’t timed Photoshop yet. In rehearsal, we couldn’t confirm that its window was in front, so the timed rounds haven’t started.",
+          "We haven’t finished timing Photoshop for this comparison yet.",
         status: "Not tested",
       },
     },
@@ -1798,7 +1798,7 @@ export const gradeReasons: Partial<
     "Adobe Photoshop": {
       Performance: {
         sentence:
-          "We haven’t timed Photoshop yet. In rehearsal, we couldn’t confirm that its window was in front, so the timed rounds haven’t started.",
+          "We haven’t finished timing Photoshop for this comparison yet.",
         status: "Not tested",
       },
     },
@@ -2533,7 +2533,7 @@ export const gradeReasons: Partial<
     "Adobe Photoshop": {
       Performance: {
         sentence:
-          "We haven’t timed Photoshop yet. In rehearsal, we couldn’t confirm that its window was in front, so the timed rounds haven’t started.",
+          "We haven’t finished timing Photoshop for this comparison yet.",
         status: "Not tested",
       },
     },
@@ -2773,7 +2773,7 @@ export const gradeReasons: Partial<
     "T3 Code": {
       Performance: {
         sentence:
-          "We haven’t timed T3 Code and Emdash against each other yet. Our trial runs stopped because of mistakes in our test instructions, not a problem in either app.",
+          "We haven’t timed T3 Code and Emdash against each other. We couldn’t get one set of steps to work the same way in both apps, so we stopped before any timed rounds.",
         status: "Not tested",
       },
     },
