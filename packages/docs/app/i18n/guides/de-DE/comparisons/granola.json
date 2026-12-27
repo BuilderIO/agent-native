@@ -163,7 +163,7 @@
     },
     "alt:granola:app:yogurt.rev.qa[1].a": {
       "h": "e81622d06261",
-      "t": "**Mindestens 8 GB Arbeitsspeicher.** Laut Yogurt lässt sich mit 16 GB oder mehr in der Regel ein größeres Modell ausführen, das bessere Notizen schreibt.\\n\\nEs läuft auf Macs mit Apple Silicon, Windows 10 oder neuer und Ubuntu 22.04 oder neuer."
+      "t": "**Mindestens 8 GB Arbeitsspeicher.** Laut Yogurt lässt sich mit 16 GB oder mehr in der Regel ein größeres Modell ausführen, das bessere Notizen schreibt.\n\nEs läuft auf Macs mit Apple Silicon, Windows 10 oder neuer und Ubuntu 22.04 oder neuer."
     },
     "alt:granola:app:yogurt.rev.qa[1].sources[0]": {
       "h": "cc1fbc1f1c4c",
@@ -435,7 +435,7 @@
     },
     "cmp:granola:takeaway": {
       "h": "1fd9d49b364e",
-      "t": "**Beginne mit Meetily, wenn du vor allem wissen musst, wer was bis wann erledigt.** Die erste Zusammenfassung hatte jedes Mal jede Aufgabe und jede Frist richtig, und es braucht kein Konto und kein zweites Programm. Es fügte auch Details hinzu, die niemand gesagt hat, also lies sie sorgfältig durch, bevor du sie weiterschickst.\\n\\n**Wähle Yogurt, wenn du sehen willst, wer was gesagt hat**, alte Aufnahmen hochladen oder deinen Granola-Verlauf mitbringen willst. Es hat die höchste Bewertung, weil es mehr Funktionen bietet. Die Bewertungen berücksichtigen nicht, wie gut jede App unserem Anruf gefolgt ist. Prüfe also Namen, Daten und Zuständigkeiten anhand des Transkripts.\\n\\n**Wähle Anarlog, wenn du bereits deine eigene KI betreibst** und das Transkript selbst korrigieren willst.\\n\\n**Bleib bei Granola, wenn du Notizen auf deinem Telefon machst** oder sie mit einem Team teilst. Keine dieser drei Apps hat eine Telefon-App, die sich so leicht installieren lässt."
+      "t": "**Beginne mit Meetily, wenn du vor allem wissen musst, wer was bis wann erledigt.** Die erste Zusammenfassung hatte jedes Mal jede Aufgabe und jede Frist richtig, und es braucht kein Konto und kein zweites Programm. Es fügte auch Details hinzu, die niemand gesagt hat, also lies sie sorgfältig durch, bevor du sie weiterschickst.\n\n**Wähle Yogurt, wenn du sehen willst, wer was gesagt hat**, alte Aufnahmen hochladen oder deinen Granola-Verlauf mitbringen willst. Es hat die höchste Bewertung, weil es mehr Funktionen bietet. Die Bewertungen berücksichtigen nicht, wie gut jede App unserem Anruf gefolgt ist. Prüfe also Namen, Daten und Zuständigkeiten anhand des Transkripts.\n\n**Wähle Anarlog, wenn du bereits deine eigene KI betreibst** und das Transkript selbst korrigieren willst.\n\n**Bleib bei Granola, wenn du Notizen auf deinem Telefon machst** oder sie mit einem Team teilst. Keine dieser drei Apps hat eine Telefon-App, die sich so leicht installieren lässt."
     },
     "cmp:granola:method": {
       "h": "46b3a1f164c2",
