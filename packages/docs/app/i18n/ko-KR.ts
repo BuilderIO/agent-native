@@ -1250,6 +1250,7 @@ const koKR = {
     photocraftIntro:
       "레이어와 마스크로 사진을 편집하세요. Agent-Native에서 PhotoCraft에 구분선을 추가하면 선을 드래그해 편집한 사진과 이전 버전을 비교할 수 있습니다.",
     modDetail: {
+      customizeQuestion: "앱을 원하는 대로 바꿀 수 있나요?",
       about: "{{app}} 소개",
       more: "{{app}}의 다른 모드",
       alternativeInfo:

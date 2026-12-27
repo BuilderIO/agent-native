@@ -655,27 +655,8 @@ export function buildAlternativesPages(
                 "",
                 ...(decision
                   ? [
-                      ...(shot
-                        ? [
-                            captioned(
-                              capture(
-                                decision.galleryPair?.app.alt ?? decision.alt,
-                                decision.galleryPair?.app.src ?? shot.src,
-                              ),
-                              decision.canvas,
-                            ),
-                            "",
-                          ]
-                        : []),
-                      captioned(
-                        capture(
-                          (decision.galleryPair?.original ?? decision.editor)
-                            .alt,
-                          (decision.galleryPair?.original ?? decision.editor)
-                            .src,
-                        ),
-                        decision.originalCanvas,
-                      ),
+                      ...(shot ? [capture(decision.alt, shot.src), ""] : []),
+                      capture(decision.editor.alt, decision.editor.src),
                       "",
                       link(decision.reference.name, decision.reference.url) +
                         " · " +
