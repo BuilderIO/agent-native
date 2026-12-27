@@ -9,8 +9,8 @@
       "t": "Testé en décembre 2026 · Édition web de FigCraft 0.20.0 · Alpha"
     },
     "rev:figcraft:intro": {
-      "h": "55ed79ec3338",
-      "t": "FigCraft vous permet de concevoir des sites web et de prototyper des applications hors ligne, gratuitement. L’outil convient surtout aux projets individuels pour lesquels personne n’a besoin d’un fichier Figma modifiable."
+      "h": "0057b32632cc",
+      "t": "FigCraft vous permet de concevoir des sites web et de créer gratuitement des prototypes interactifs hors ligne. Le défi se présente lorsqu’une équipe a besoin que **le même bouton reste synchronisé entre les fichiers**."
     },
     "rev:figcraft:choice": {
       "h": "49a6d049000b",
@@ -45,8 +45,8 @@
       "t": "**FigCraft couvre le dessin, les composants et la mise en page.** Choisissez Figma pour travailler en équipe en direct et bénéficier d’une gamme plus complète d’outils pour les développeurs."
     },
     "rev:figcraft:takeaway": {
-      "h": "5dc0a15e6557",
-      "t": "**Passez à FigCraft si vous travaillez seul et commencez un nouveau projet.** Un portfolio, un projet personnel ou une idée d’application sont de bons points de départ.\n\n**Restez sur Figma si vous dépendez de plugins, si votre équipe partage une bibliothèque ou si un client attend un fichier Figma à la fin.**"
+      "h": "a760501e9a9b",
+      "t": "**Passez à FigCraft si vous travaillez en solo et commencez un nouveau projet.** Un portfolio, un projet personnel ou une idée d’application sont de bons points de départ.\n\n**Restez sur Figma si vous comptez sur des plugins**, si votre équipe partage une bibliothèque ou si un client attend un fichier Figma à la fin."
     },
     "rev:figcraft:feedback": {
       "h": "6371f99bd47f",
@@ -57,8 +57,8 @@
       "t": "FigCraft est une application de design gratuite et open source qui fonctionne hors ligne. Elle permet de dessiner, de créer des prototypes et de transmettre des éléments aux développeurs, mais une copie Figma peut perdre des commentaires et des remplissages à motif."
     },
     "rev:figcraft:v.intro": {
-      "h": "e05f89020051",
-      "t": "FigCraft est une application gratuite qui permet de concevoir des sites web et de créer des prototypes cliquables hors ligne. **Elle convient mieux aux designers qui travaillent seuls qu’aux équipes** qui doivent modifier des fichiers ensemble ou partager des composants entre plusieurs fichiers."
+      "h": "0057b32632cc",
+      "t": "FigCraft vous permet de concevoir des sites web et de créer gratuitement des prototypes interactifs hors ligne. Le défi se présente lorsqu’une équipe a besoin que **le même bouton reste synchronisé entre les fichiers**."
     },
     "rev:figcraft:v.good[0]": {
       "h": "1ca5f18d4161",
@@ -205,16 +205,16 @@
       "t": "19 fichiers importés sur 21"
     },
     "rev:figcraft:compat.table.row[0].c[1]": {
-      "h": "738ce3b1d095",
-      "t": "Les six maquettes que nous avons pu comparer à l’ouverture avaient toutes un rendu différent. Nous n’avons pas pu évaluer les 13 autres importations, et deux autres fichiers ont fait planter FigCraft à l’importation."
+      "h": "174627493d7b",
+      "t": "Les six créations que nous avons pu comparer à l’ouverture semblaient toutes différentes. Nous n’avons pas pu évaluer les 13 autres importations, et **deux fichiers supplémentaires ont fait planter FigCraft à l’importation**."
     },
     "rev:figcraft:compat.table.row[1].c[0]": {
       "h": "896d8da2bd0d",
       "t": "5 correspondances sur 19, à part notre modification"
     },
     "rev:figcraft:compat.table.row[1].c[1]": {
-      "h": "afe4ccf8ddfb",
-      "t": "Dans les 19 copies, notre titre est resté modifiable et s’affichait exactement comme nous l’avions écrit. FigCraft indique que les commentaires, les notes de développeur, les mesures et les remplissages à motifs ne sont pas conservés."
+      "h": "607f0783f5f9",
+      "t": "Notre titre est resté modifiable et s’affichait exactement comme nous l’avions écrit dans les 19 copies. FigCraft indique qu’il **ne prend pas en charge les commentaires, les notes de développement, les mesures et les motifs de remplissage**."
     },
     "rev:figcraft:compat.table.row[2].c[0]": {
       "h": "0dd41d0c03e7",
@@ -485,8 +485,8 @@
       "t": "Les deux outils permettent de dessiner des rectangles, des ellipses, des lignes et des formes personnalisées."
     },
     "orig:figma:plans": {
-      "h": "dcdc412d4f4c",
-      "t": "L’offre gratuite de Figma comprend des brouillons illimités et un quota quotidien de crédits IA. Une licence Full pour le forfait Professional coûte **$16 par mois avec facturation annuelle, ou $20 au mois**. Les licences Developer coûtent $12 ou $15, et les licences Collab $3 ou $5. Les licences Full coûtent $55 avec Organization et $90 avec Enterprise, avec facturation annuelle dans les deux cas. La consultation et les commentaires sont gratuits. Vérifié en décembre 2026."
+      "h": "efd13c80f800",
+      "t": "Vous pouvez **consulter et commenter gratuitement**. L’offre gratuite de Figma comprend aussi des brouillons illimités et un quota quotidien de crédits d’IA.\n\nAvec l’offre Professional, une licence Full coûte $16 par mois avec facturation annuelle ou $20 par mois sans engagement annuel. Une licence Dev coûte $12 par mois avec facturation annuelle ou $15 par mois sans engagement annuel, et une licence Collab coûte $3 ou $5 selon les mêmes modalités.\n\nUne licence Full coûte $55 par mois avec l’offre Organization ou $90 avec l’offre Enterprise, avec facturation annuelle dans les deux cas. Vérifié en décembre 2026."
     },
     "orig:figma:guideLink": {
       "h": "691a7b678b43",

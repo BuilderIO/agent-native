@@ -37,12 +37,12 @@
       "t": "Fonctionnalités"
     },
     "rev:cadcraft:tradeoff": {
-      "h": "13801ab32b2c",
-      "t": "**Une feuille et un jeu de feuilles répondent à des besoins différents.** CADCraft prend en charge les vues à l’échelle sur des feuilles individuelles, mais ne dispose ni de Sheet Set Manager d’AutoCAD pour organiser les feuilles sur plusieurs dessins, ni d’eTransmit pour regrouper les fichiers liés. Les notes sur la prise en charge des fichiers DWG, des tableaux liés et des dessins liés incluent l’application de bureau de CADCraft ; l’édition web ne peut pas joindre de dessins liés."
+      "h": "cacd721dc002",
+      "t": "**Gardez AutoCAD si vous gérez des feuilles sur plusieurs dessins.** CADCraft prend en charge les vues à l’échelle sur des feuilles individuelles, mais ne dispose ni du gestionnaire de jeux de feuilles d’AutoCAD ni d’eTransmit pour rassembler les fichiers liés.\n\nLes notes concernant DWG, les tables liées et les dessins liés incluent l’application de bureau CADCraft. L’édition web ne permet pas de joindre des dessins liés."
     },
     "rev:cadcraft:takeaway": {
-      "h": "b602a1e806bc",
-      "t": "**Pensez à CADCraft pour vos plans 2D personnels qui n’ont pas besoin d’être réouverts dans AutoCAD.** Demandez des fichiers DXF si vous partez du dessin de quelqu’un d’autre. Enregistrez souvent et gardez une copie de sauvegarde.\n\n**Gardez AutoCAD pour les fichiers DWG de clients, la modélisation 3D ou les jeux de feuilles avec plusieurs dessins.** CADCraft prend mal en charge Visual LISP et ne peut pas importer les styles de tracé binaires d’AutoCAD."
+      "h": "9ef531d704e2",
+      "t": "**Envisagez CADCraft pour vos plans 2D personnels qui n’ont pas besoin d’être renvoyés dans AutoCAD.** Demandez un DXF à modifier et envoyez un PDF si le destinataire a seulement besoin d’un tirage.\n\nLa première version installée par Agent-Native ne peut pas ouvrir les DWG ni joindre des dessins liés. L’enregistrement automatique n’existe pas, alors enregistrez souvent et gardez une copie de sauvegarde.\n\n**Gardez AutoCAD pour les DWG de vos clients, la modélisation 3D ou les jeux de feuilles répartis sur plusieurs dessins.** La prise en charge de Visual LISP par CADCraft est limitée, et l’application ne peut pas importer les styles de tracé binaires d’AutoCAD."
     },
     "rev:cadcraft:feedback": {
       "h": "67f1acdfe41d",
@@ -53,20 +53,20 @@
       "t": "L’application web gratuite de CADCraft convient aux plans DXF qui ne retourneront pas dans AutoCAD. Gardez AutoCAD si vos clients ont besoin de récupérer des dessins modifiables, de modèles 3D ou de jeux de feuilles liés."
     },
     "rev:cadcraft:v.intro": {
-      "h": "86b99370ba87",
-      "t": "**CADCraft est une application de dessin gratuite et open source qui permet de créer des plans 2D à partager au format DXF ou PDF.** La première version web installée par Agent-Native ne prend pas en charge les DWG, les dessins liés ni l’enregistrement automatique. Gardez donc AutoCAD pour les travaux clients qui en dépendent."
+      "h": "659d6e85bae3",
+      "t": "CADCraft est une application gratuite pour dessiner des plans 2D. Si un client vous envoie un dessin à modifier, **pouvez-vous le lui renvoyer dans un format qu’il pourra encore modifier ?**"
     },
     "rev:cadcraft:v.good[0]": {
       "h": "111a755d0b57",
       "t": "**Laissez les découpes dégagées lorsque vous hachurez un panneau.** Notre hachure est restée modifiable après la réouverture du DXF et s’est imprimée en noir sans remplir les trous."
     },
     "rev:cadcraft:v.good[1]": {
-      "h": "af23637cba05",
-      "t": "**Vous pouvez aligner les murs avec précision.** La documentation de CADCraft répertorie les accroches aux extrémités, aux milieux et aux intersections des lignes."
+      "h": "6ba203f1a828",
+      "t": "**Vous pouvez aligner les murs avec précision.** Accrochez-vous aux extrémités, aux milieux et aux intersections des lignes."
     },
     "rev:cadcraft:v.good[2]": {
-      "h": "0016fe9f142b",
-      "t": "**Vous pouvez mettre un dessin à l’échelle.** La documentation de CADCraft décrit des vues de feuille qui le permettent, tandis que le modèle reste à sa taille réelle."
+      "h": "3fab73eff0db",
+      "t": "**Vous pouvez mettre un dessin à l’échelle.** Mettez la vue sur la feuille à l’échelle tout en conservant le modèle à sa taille réelle."
     },
     "rev:cadcraft:v.bad[0]": {
       "h": "aa2c6b72ebc7",
@@ -189,24 +189,24 @@
       "t": "0 sur 2 dans l’édition web"
     },
     "rev:cadcraft:compat.table.row[0].c[1]": {
-      "h": "c9a2905d61e3",
-      "t": "CADCraft a refusé les DWG et proposé le format DXF. Selon CADCraft, son application de bureau peut lire les DWG, mais l’enregistrement peut supprimer des objets."
+      "h": "95810682fa88",
+      "t": "**CADCraft refusait les DWG** et suggérait le format DXF. CADCraft indique que son application de bureau lit les DWG, mais que l’enregistrement peut supprimer des objets."
     },
     "rev:cadcraft:compat.table.row[1].c[0]": {
       "h": "a64bbacd8c75",
       "t": "0 sur 20 réussis"
     },
     "rev:cadcraft:compat.table.row[1].c[1]": {
-      "h": "0e2fe64ecc7a",
-      "t": "CADCraft a ouvert les 18 DXF, mais aucun des deux DWG. Quatorze dessins s’affichaient correctement dans les deux applications. Malgré cela, 17 copies ont gagné un calque vide. Dans un dessin, deux lignes sous les notes de perçage étaient raccourcies. AutoCAD n’a pas pu ouvrir une copie enregistrée."
+      "h": "dc400c074566",
+      "t": "CADCraft a ouvert les 18 fichiers DXF, mais aucun des deux DWG. Quatorze dessins s’affichaient correctement dans les deux applications. Malgré cela, 17 copies ont gagné un calque vide. Deux lignes sous les notes de perçage étaient raccourcies sur un dessin. **AutoCAD n’a pas pu ouvrir une copie enregistrée**."
     },
     "rev:cadcraft:compat.table.row[2].c[0]": {
       "h": "ecaf4b6fcb42",
       "t": "DXF 2000 à 2018"
     },
     "rev:cadcraft:compat.table.row[2].c[1]": {
-      "h": "6415bcf5fb64",
-      "t": "La documentation de CADCraft indique que l’application ne peut pas enregistrer au format R12. Elle avertit également que des lignes distinctes reliant plusieurs flèches à une même annotation peuvent fusionner."
+      "h": "b926ab81af39",
+      "t": "CADCraft ne peut pas enregistrer au format R12. Les lignes distinctes qui relient plusieurs flèches à une même note peuvent fusionner."
     },
     "rev:cadcraft:compat.table.row[3].c[0]": {
       "h": "9382d6a72f8f",
@@ -469,8 +469,8 @@
       "t": "AutoCAD compare l’espace objet ; CADCraft compare l’onglet actif. Vérifiez donc chaque présentation séparément."
     },
     "orig:autocad:plans": {
-      "h": "a86823428aaa",
-      "t": "Autodesk propose AutoCAD à $2,095 par an ou $260 par mois pour une licence individuelle aux États-Unis, avec un essai de 15 jours. Vérifié en décembre 2026."
+      "h": "c61dafb50eab",
+      "t": "AutoCAD coûte **$2,095 par an ou $260 par mois** pour une licence individuelle aux États-Unis, avec un essai de 15 jours. Vérifié en décembre 2026."
     },
     "orig:autocad:guideLink": {
       "h": "3f41a83d8f70",

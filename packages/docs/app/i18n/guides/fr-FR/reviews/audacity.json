@@ -49,8 +49,8 @@
       "t": "Audacity convient aux personnes qui enregistrent et nettoient des voix et veulent arrêter de payer. Gardez Audition si vous traitez les fichiers par dossier ou échangez des sessions."
     },
     "rev:audacity:v.intro": {
-      "h": "f4dd9403e02d",
-      "t": "Audacity est un éditeur audio gratuit pour enregistrer, nettoyer et monter des voix. Il **couvre les besoins de la plupart des podcasts et des voix off**, tandis qu’Audition convient mieux aux émissions avec de nombreuses pistes et au traitement de dossiers entiers de fichiers."
+      "h": "ce2e02b23c26",
+      "t": "Audition vous facture tous les mois, même si vous ne faites que nettoyer une voix. Audacity est un éditeur audio gratuit qui fait aussi cela, mais **peut-il gérer votre émission la plus longue et votre enregistrement le plus bruyant ?**"
     },
     "rev:audacity:v.good[0]": {
       "h": "fa513ec4874f",
@@ -185,8 +185,8 @@
       "t": "S’ouvre dans la version 4 (transfert à sens unique)"
     },
     "rev:audacity:compat.table.row[2].c[1]": {
-      "h": "08ba3f5fb75b",
-      "t": "La version 4 crée une copie que la version 3 ne peut pas ouvrir, et ne propose pas encore de pistes temporelles ni MIDI."
+      "h": "b0dc74202022",
+      "t": "La version 4 crée **une copie que la version 3 ne peut pas ouvrir** et ne dispose pas encore de pistes temporelles ni de pistes MIDI."
     },
     "rev:audacity:story:steady-noise.heading": {
       "h": "2b7a91685078",

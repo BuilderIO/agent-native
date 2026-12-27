@@ -57,8 +57,8 @@
       "t": "Vikunja est une application de tâches open source que vous pouvez héberger sur votre propre serveur ou faire héberger contre paiement. Les projets partagés s’affichent sous forme de liste, de tableau, de table ou de chronologie. Ses applications mobiles ne sont pas encore terminées, et les répétitions de dates sont plus simples que dans Todoist."
     },
     "rev:vikunja:v.intro": {
-      "h": "d67e62586ff2",
-      "t": "Vikunja permet à une équipe de partager gratuitement un nombre illimité de projets et de tâches sur son propre serveur. **Une personne doit gérer, mettre à jour et sauvegarder ce serveur, ou vous pouvez payer €10 par mois pour un hébergement destiné à un foyer.**"
+      "h": "293f10322b51",
+      "t": "Vikunja permet à une équipe de partager gratuitement un nombre illimité de projets et de tâches sur son propre serveur. Avant d’y déplacer vos échéances, déterminez **qui, dans votre équipe, s’occupe de ce serveur**."
     },
     "rev:vikunja:v.good[0]": {
       "h": "15605d145e68",
@@ -137,8 +137,8 @@
       "t": "Fonctionne après l’association des colonnes"
     },
     "rev:vikunja:compat.table.row[1].c[1]": {
-      "h": "17d328c2afb5",
-      "t": "Après avoir défini les colonnes du titre et de la date d’échéance et exclu la priorité, les deux noms et la date en toutes lettres ont été importés. Une étiquette saisie sous la forme @Rooms est restée dans le titre de la tâche, et une tâche avec l’échéance “every Friday” a été importée sans date ni répétition, et sans avertissement."
+      "h": "cddb6aa7b40c",
+      "t": "Avec les colonnes du titre et de la date d’échéance configurées, et sans colonne de priorité, les deux noms et la date simple ont été importés. Une étiquette écrite sous la forme @Rooms est restée dans le titre de la tâche, et **une tâche avec une échéance « every Friday » a été importée sans date, sans répétition et sans avertissement**."
     },
     "rev:vikunja:story:sharing-in-vikunja.heading": {
       "h": "9a3f2bf6abb9",
@@ -385,12 +385,12 @@
       "t": "Non testé"
     },
     "gr:reviews/vikunja:Todoist:Performance.s": {
-      "h": "902a9a736dfb",
-      "t": "Nous n’avons pas chronométré ces applications."
+      "h": "e4929c87f898",
+      "t": "Nous n’avons pas fini de mesurer le temps nécessaire pour ces applications. Nous exécutons les mêmes tâches dans les trois avec une liste de 300 tâches et devons encore vérifier les résultats."
     },
     "gr:reviews/vikunja:Todoist:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Non testé"
+      "h": "f83d298e6751",
+      "t": "Non noté"
     },
     "gr:reviews/vikunja:Vikunja:Compatibility.s": {
       "h": "3e7c09e68f08",
@@ -401,12 +401,12 @@
       "t": "Non testé"
     },
     "gr:reviews/vikunja:Vikunja:Performance.s": {
-      "h": "902a9a736dfb",
-      "t": "Nous n’avons pas chronométré ces applications."
+      "h": "e4929c87f898",
+      "t": "Nous n’avons pas fini de mesurer le temps nécessaire pour ces applications. Nous exécutons les mêmes tâches dans les trois avec une liste de 300 tâches et devons encore vérifier les résultats."
     },
     "gr:reviews/vikunja:Vikunja:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Non testé"
+      "h": "f83d298e6751",
+      "t": "Non noté"
     }
   }
 }

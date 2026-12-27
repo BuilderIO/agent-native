@@ -41,8 +41,8 @@
       "t": "**Les styles, les tables des matières, les notes de bas de page, le suivi des modifications et les outils PDF sont intégrés.** Vous aurez besoin de plugins pour la vérification grammaticale et les citations, notamment Zotero ou Mendeley pour les références.\n\nL’aide de l’IA nécessite votre propre compte ou un modèle local. La dictée ne fonctionne pas sur ordinateur, et l’historique des versions est disponible uniquement pour les fichiers en ligne."
     },
     "rev:onlyoffice:takeaway": {
-      "h": "ffd9605fdc40",
-      "t": "**Choisissez ONLYOFFICE pour vos documents Word du quotidien** si vous souhaitez travailler gratuitement hors ligne. Essayez avec un document contenant des commentaires et des images.\n\nOuvrez la copie enregistrée dans Word et vérifiez que les commentaires pointent toujours vers les bons passages et que les légendes s’affichent correctement.\n\n**Restez sur Word pour le publipostage ou les macros VBA sur ordinateur**, ou si votre équipe partage déjà ses documents via OneDrive ou SharePoint. **Essayez LibreOffice Writer pour une thèse** si vous souhaitez disposer d’une bibliographie intégrée."
+      "h": "b5e15d9098ad",
+      "t": "**Choisissez ONLYOFFICE pour vos documents Word du quotidien** si vous voulez travailler gratuitement hors ligne. Le ruban vous sera familier si vous utilisez Word.\n\nEssayez un document avec des commentaires et des images. Ouvrez la copie enregistrée dans Word et vérifiez que les commentaires renvoient toujours aux bons passages et que les légendes sont correctes.\n\n**Gardez Word pour le publipostage ou les macros VBA sur ordinateur**, ou si votre équipe partage déjà des documents via OneDrive ou SharePoint. **Essayez LibreOffice Writer pour une thèse** si vous voulez une bibliographie intégrée."
     },
     "rev:onlyoffice:feedback": {
       "h": "4e62e613721e",
@@ -53,8 +53,8 @@
       "t": "ONLYOFFICE vous permet de modifier gratuitement des fichiers Word hors ligne. Nous avons vérifié ce qu’il advenait des sauts de page, des commentaires et du suivi des modifications lorsque nous enregistrions une copie pour quelqu’un qui utilise Word."
     },
     "rev:onlyoffice:v.intro": {
-      "h": "c4c291841bcc",
-      "t": "**ONLYOFFICE est un traitement de texte gratuit pour les personnes qui modifient des fichiers Word hors ligne et les renvoient.** Son ruban est familier, mais vérifiez les commentaires et les légendes des images avant de partager votre copie."
+      "h": "3d3fe077377b",
+      "t": "ONLYOFFICE est une suite bureautique gratuite qui ouvre les fichiers Word hors ligne. Lorsque deux relecteurs annotent un brouillon, **chaque commentaire doit rester associé au bon passage**."
     },
     "rev:onlyoffice:v.good[0]": {
       "h": "f2e042499aa8",
@@ -185,16 +185,16 @@
       "t": "18 sur 22 ont conservé leur nombre de pages"
     },
     "rev:onlyoffice:compat.table.row[1].c[1]": {
-      "h": "fc016036ea7e",
-      "t": "Les quatre autres avaient chacune une page de plus ou de moins. Des lignes peuvent tout de même se déplacer sur une page lorsque le nombre de pages correspond."
+      "h": "57e57dd4e023",
+      "t": "Les quatre autres avaient chacune une page de décalage. **Les lignes peuvent toujours bouger à l’intérieur d’une page** lorsque le nombre de pages correspond."
     },
     "rev:onlyoffice:compat.table.row[2].c[0]": {
       "h": "731724f78369",
       "t": "Ne fonctionne pas"
     },
     "rev:onlyoffice:compat.table.row[2].c[1]": {
-      "h": "3154efe5f184",
-      "t": "L’aide d’ONLYOFFICE indique que les macros utilisent JavaScript au lieu de VBA de Word. Les macros existantes doivent donc être réécrites."
+      "h": "7a281f0b935b",
+      "t": "L’aide d’ONLYOFFICE indique que les macros utilisent JavaScript plutôt que le VBA de Word. **Les macros existantes doivent donc être réécrites**."
     },
     "rev:onlyoffice:story:word-files.heading": {
       "h": "016531a7d3b9",

@@ -9,8 +9,8 @@
       "t": "Testé en décembre 2026 · SVG-Edit 7.5.0"
     },
     "rev:svgedit:intro": {
-      "h": "b8f28bd4d923",
-      "t": "Si vous utilisez Illustrator pour corriger de temps en temps une icône de site web, vous reconnaîtrez les outils de sélection et la palette de couleurs. SVG-Edit vous permet aussi de modifier le code que le développeur utilisera."
+      "h": "4048b5438a5b",
+      "t": "SVG-Edit vous permet de modifier une icône dans votre navigateur ou de retoucher directement son code. Même une petite correction peut nécessiter de **préserver chaque courbe et chaque ombre** autour de la partie modifiée."
     },
     "rev:svgedit:choice": {
       "h": "200eb27d1fd8",
@@ -57,8 +57,8 @@
       "t": "SVG-Edit permet de modifier rapidement une icône ou un logo. Découvrez ses limites pour les illustrations originales, les fichiers Illustrator et l’impression."
     },
     "rev:svgedit:v.intro": {
-      "h": "abb1b9a662b4",
-      "t": "SVG-Edit est un éditeur gratuit dans le navigateur pour retoucher des icônes, des logos et des schémas. **Utilisez-le pour changer une couleur, ajuster une courbe ou corriger une faute**, et choisissez une application de dessin plus complète pour créer un logo de zéro."
+      "h": "4048b5438a5b",
+      "t": "SVG-Edit vous permet de modifier une icône dans votre navigateur ou de retoucher directement son code. Même une petite correction peut nécessiter de **préserver chaque courbe et chaque ombre** autour de la partie modifiée."
     },
     "rev:svgedit:v.good[0]": {
       "h": "bacccf70c78d",
@@ -149,16 +149,16 @@
       "t": "Impossible d’enregistrer en .ai"
     },
     "rev:svgedit:compat.table.row[1].c[1]": {
-      "h": "b4f53cd3a7b3",
-      "t": "Son PDF ne remplace pas un fichier adapté à l’impression. Il contient une image aplatie du dessin et ne propose pas l’option PDF/X."
+      "h": "9afb0c7853a1",
+      "t": "Son PDF ne le remplace pas. Il **contient une image aplatie du dessin**, sans option PDF/X."
     },
     "rev:svgedit:compat.table.row[2].c[0]": {
       "h": "64179a42ad31",
       "t": "Dépend de la police"
     },
     "rev:svgedit:compat.table.row[2].c[1]": {
-      "h": "9ed66bcfc7e7",
-      "t": "Si la police manque, une autre s’affiche. Pour un logo, convertissez les lettres en tracés dans Illustrator avant l’export et gardez une copie avec le texte modifiable."
+      "h": "38120091842b",
+      "t": "Si la police est introuvable, une autre s’affiche. Pour un logo, convertissez les lettres en tracés dans Illustrator avant l’exportation et **conservez une copie avec le texte modifiable**."
     },
     "rev:svgedit:compat.table.row[3].c[0]": {
       "h": "97152657a9f5",
@@ -335,30 +335,6 @@
     "orig:illustrator:st:vectorcraft-trace-a-photo.img[0].alt": {
       "h": "d12dbbf84d84",
       "t": "VectorCraft 0.25.3 affichant le papillon vectorisé avec une forme marron sur l’aile supérieure"
-    },
-    "hl:svgedit[0].text": {
-      "h": "0c17bd058aec",
-      "t": "C’est un projet ancien, mais il me convient assez bien quand j’ai besoin de dessiner un SVG (ce qui n’arrive pas souvent)."
-    },
-    "hl:svgedit[0].source": {
-      "h": "c867eaca3eaa",
-      "t": "Hacker News, 2015"
-    },
-    "hl:svgedit[1].text": {
-      "h": "d2928634b18a",
-      "t": "Outil en ligne très pratique pour le dessin vectoriel."
-    },
-    "hl:svgedit[1].source": {
-      "h": "e4294e3af75c",
-      "t": "Hacker News, 2013"
-    },
-    "hl:svgedit[2].text": {
-      "h": "b5723f06a676",
-      "t": "… l’interface de SVG Edit n’est pas vraiment conviviale."
-    },
-    "hl:svgedit[2].source": {
-      "h": "b790d9018dc6",
-      "t": "Forum LightBurn Software, 2023"
     },
     "gr:reviews/svgedit:SVG-Edit:User feedback.s": {
       "h": "efd76d68fb17",

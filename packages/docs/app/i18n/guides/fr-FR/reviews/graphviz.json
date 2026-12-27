@@ -37,12 +37,12 @@
       "t": "Fonctionnalités"
     },
     "rev:graphviz:tradeoff": {
-      "h": "dc42700cf9e9",
-      "t": "**La mise en page automatique est plus utile pour un réseau d’itinéraires que pour un plan.** Graphviz Online peut regrouper les villes liées. La documentation d’OmniGraffle présente aussi des règles, des calques et plusieurs canevas dans un même fichier, utiles lorsque la position exacte d’un mur ou d’une porte compte."
+      "h": "5e99adc9c600",
+      "t": "**La mise en page automatique vous aide davantage avec une carte d’itinéraire qu’avec un plan d’étage.** Graphviz Online peut regrouper les villes reliées entre elles. Pour placer précisément les murs et les portes, OmniGraffle propose des règles, des calques et plusieurs toiles dans un même fichier."
     },
     "rev:graphviz:takeaway": {
-      "h": "2adce331885b",
-      "t": "**Utilisez Graphviz Online si vous avez déjà une liste de connexions** dans un tableur ou un script. Gardez le texte DOT avec l’image pour pouvoir le mettre à jour. **Gardez OmniGraffle pour les plans, les maquettes filaires et les diagrammes où chaque ligne doit être placée à un endroit précis.**"
+      "h": "006542b41739",
+      "t": "**Utilisez Graphviz Online si vous avez déjà une liste de connexions** dans une feuille de calcul ou un script. Gardez le texte DOT avec l’image pour pouvoir le mettre à jour.\n\nVous ne pouvez pas éloigner une ligne d’une étiquette en la faisant glisser. **Préférez OmniGraffle pour les plans d’étage, les maquettes filaires et les diagrammes où chaque ligne doit être placée à un endroit précis.**"
     },
     "rev:graphviz:feedback": {
       "h": "f2a55cc69d63",
@@ -53,8 +53,8 @@
       "t": "Graphviz Online est une page gratuite qui organise un réseau de connexions à partir d’une liste saisie. Pour les plans, les maquettes filaires et les étiquettes placées à la main, OmniGraffle se distingue."
     },
     "rev:graphviz:v.intro": {
-      "h": "10ddc40a6570",
-      "t": "**Choisissez Graphviz Online si vous avez une liste de liens et souhaitez que l’application les organise pour vous.** Si une ligne passe sur un libellé, vous ne pouvez pas la déplacer."
+      "h": "69ffd56af7f8",
+      "t": "Fournissez à Graphviz Online une liste de connexions et il dessinera le réseau pour vous. Le plus difficile est de **garder chaque itinéraire lisible** à mesure que les lignes se multiplient."
     },
     "rev:graphviz:v.good[0]": {
       "h": "4edb9a14ccd3",
@@ -205,8 +205,8 @@
       "t": "PNG et SVG, pas de PDF"
     },
     "rev:graphviz:compat.table.row[2].c[1]": {
-      "h": "267f1b4ecde7",
-      "t": "Envoyez l’un ou l’autre à toute personne qui veut simplement voir le réseau. Dans l’édition Mac Agent-Native, le téléchargement d’une image ne fonctionne pas encore ; utilisez donc le site web pour cela."
+      "h": "aaea1e402909",
+      "t": "Envoyez l’un ou l’autre à toute personne qui a seulement besoin de voir la carte. Dans l’édition Mac d’Agent-Native, **le téléchargement d’une image ne fonctionne pas encore**, utilisez donc le site web pour cela."
     },
     "rev:graphviz:story:arrange.heading": {
       "h": "60ac6021c5fa",
@@ -517,8 +517,8 @@
       "t": "Graphviz Online utilise la licence BSD."
     },
     "orig:omnigraffle:plans": {
-      "h": "01b7d096e90c",
-      "t": "OmniGraffle pour Mac coûte $149.99 en achat unique pour Standard ou $249.99 pour Pro. Les versions ultérieures sont vendues à prix réduit. L’application pour iPhone et iPad est vendue séparément, à $59.99 ou $119.99 en achat unique. L’abonnement coûte $129.99 par an et inclut Pro sur Mac, iPhone et iPad. L’essai gratuit dure 14 jours. Informations vérifiées en décembre 2026."
+      "h": "ba3c0e34b721",
+      "t": "**Vous pouvez acheter OmniGraffle pour Mac en paiement unique** pour $149.99 en version Standard ou $249.99 en version Pro. Les mises à niveau sont proposées à tarif réduit.\n\nL’application pour iPhone et iPad est vendue séparément, pour $59.99 ou $119.99 en paiement unique. L’abonnement coûte $129.99 par an et inclut Pro sur Mac, iPhone et iPad.\n\nUn essai gratuit de 14 jours est disponible. Vérifié en décembre 2026."
     },
     "orig:omnigraffle:guideLink": {
       "h": "094f20970b23",

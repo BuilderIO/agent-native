@@ -9,8 +9,8 @@
       "t": "Décembre 2026 · Nous avons essayé l’édition Web 0.22.0 installée par Get et l’outil en ligne de commande 0.23.0 de DesignCraft."
     },
     "rev:designcraft:intro": {
-      "h": "4e95ed912807",
-      "t": "DesignCraft vous offre des outils familiers pour mettre en page du texte et des images sur plusieurs pages. Sa capacité à remplacer InDesign dépend des personnes qui doivent modifier la mise en page finale."
+      "h": "54fb79ff4f48",
+      "t": "DesignCraft vous permet de mettre en page un magazine ou une newsletter avec des blocs de texte liés et des styles. **Le texte tiendra-t-il toujours** quand un autre graphiste rouvrira la mise en page dans InDesign ?"
     },
     "rev:designcraft:choice": {
       "h": "c0d2c0586cd2",
@@ -49,16 +49,16 @@
       "t": "**Choisissez DesignCraft si vous maîtrisez la mise en page et livrez un PDF.** C’est particulièrement pratique pour une newsletter régulière, car vous pouvez réutiliser la typographie et relire rapidement chaque numéro.\n\n**Gardez InDesign pour une production collaborative.** Vous éviterez de devoir réparer les mises en page après un transfert, et votre équipe pourra relire le même document via un lien."
     },
     "rev:designcraft:activity": {
-      "h": "71909e09bd62",
-      "t": "DesignCraft est encore **trop récent pour juger son rythme de publication** sur la base d’un seul mois complet."
+      "h": "5706bcdf48a9",
+      "t": "DesignCraft a publié une mise à jour en novembre, **le seul mois complet de retard sur son A**. Il est trop tôt pour savoir si les mises à jour continueront à sortir chaque mois."
     },
     "rev:designcraft:desc": {
       "h": "c748801126dc",
       "t": "DesignCraft est une alternative gratuite à InDesign pour les newsletters, les magazines et les livres. L’application est idéale pour publier un PDF, mais le partage de mises en page modifiables est plus difficile."
     },
     "rev:designcraft:v.intro": {
-      "h": "f1497ea07ddc",
-      "t": "DesignCraft permet facilement de donner une apparence cohérente à tout un magazine, des titres à la façon dont le texte s’adapte autour des photos. C’est **un bon choix si vous publiez vous-même le PDF**, mais une option risquée si un client doit continuer à le modifier dans InDesign."
+      "h": "54fb79ff4f48",
+      "t": "DesignCraft vous permet de mettre en page un magazine ou une newsletter avec des blocs de texte liés et des styles. **Le texte tiendra-t-il toujours** quand un autre graphiste rouvrira la mise en page dans InDesign ?"
     },
     "rev:designcraft:v.good[0]": {
       "h": "7db000aded2b",
@@ -141,8 +141,8 @@
       "t": "5 mises en page sur 16 validées"
     },
     "rev:designcraft:compat.table.row[0].c[1]": {
-      "h": "7381954a9c14",
-      "t": "Les couleurs ont changé, le texte s’est coupé à des endroits différents et deux mises en page ont perdu leur première page. Un fichier a fait planter InDesign à chaque ouverture."
+      "h": "676290aa33c1",
+      "t": "Les couleurs ont changé, le texte s’est réparti sur des lignes différentes et **deux mises en page ont perdu leur première page**. Un fichier faisait planter InDesign à chaque ouverture."
     },
     "rev:designcraft:compat.table.row[1].c[0]": {
       "h": "0855ed41239f",

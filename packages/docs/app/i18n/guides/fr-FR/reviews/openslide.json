@@ -41,8 +41,8 @@
       "t": "**Choisissez votre méthode de travail avant de commencer.** Un développeur peut travailler sur les fichiers source d’Open Slide avec un agent de codage, tandis qu’une personne qui souhaite modifier une présentation PowerPoint existante a besoin de PowerPoint ou d’une autre application capable de l’ouvrir.\n\nLe guide d’Open Slide décrit les transitions et un mode présentateur. Dans l’édition terminal, les commentaires donnent des instructions à votre agent : ils ne fonctionnent donc pas comme les fils de discussion de révision de PowerPoint."
     },
     "rev:openslide:takeaway": {
-      "h": "8212355fc38a",
-      "t": "**Choisissez la version Agent-Native** pour partir d’une présentation modèle et la modifier vous-même. **Choisissez la version terminal** pour demander à Claude Code ou Codex de rédiger une première version.\n\nGardez PowerPoint si la plupart de vos projets commencent par un fichier PPTX."
+      "h": "c9a4f93dcbf5",
+      "t": "**Choisissez la version Agent-Native** pour partir d’un jeu de diapositives d’exemple et le modifier vous-même. **Choisissez la version pour terminal** pour demander à Claude Code ou Codex de rédiger un premier brouillon.\n\nGardez PowerPoint si la plupart de vos projets commencent par un fichier PPTX. Open Slide peut exporter du texte modifiable, mais des utilisateurs signalent que les animations disparaissent et que les tableaux sont difficiles à modifier."
     },
     "rev:openslide:feedback": {
       "h": "16c5757702c5",
@@ -53,8 +53,8 @@
       "t": "Open Slide crée de nouvelles présentations au format large, soit manuellement dans Agent-Native, soit avec Claude Code et Codex dans un terminal, sans importer de fichiers PowerPoint (.pptx) existants."
     },
     "rev:openslide:v.intro": {
-      "h": "e508c0917208",
-      "t": "**Open Slide est un éditeur de présentations gratuit pour les personnes qui créent une nouvelle présentation au format panoramique.** Vous pouvez concevoir les diapositives à la main ou en préparer une première version avec un agent de codage, mais il vous faudra un autre éditeur pour les présentations PowerPoint existantes."
+      "h": "c193c221e6c6",
+      "t": "Open Slide est un éditeur de présentations gratuit qui vous permet de créer un exposé à la main ou avec un agent de codage. **Dans quelle mesure un collègue peut-il modifier les diapositives dans PowerPoint** lorsque vous les lui envoyez ?"
     },
     "rev:openslide:v.good[0]": {
       "h": "6a84707135b5",
@@ -137,8 +137,8 @@
       "t": "Aucun importateur trouvé"
     },
     "rev:openslide:compat.table.row[0].c[1]": {
-      "h": "2f8f43ad37a8",
-      "t": "Prévoyez de recréer vos diapositives existantes. Faire glisser un fichier PowerPoint dans la version Agent-Native a téléchargé une copie sans ajouter de diapositives. Nous n’avons trouvé aucun importateur dans le code source d’Open Slide 2.6.0."
+      "h": "6eec11725c32",
+      "t": "**Plan pour recréer les diapositives existantes**. Le glisser-déposer d’un fichier PowerPoint dans la version Agent-Native a téléchargé une copie sans ajouter de diapositives. Nous n’avons trouvé aucun outil d’importation dans le code source d’Open Slide 2.6.0."
     },
     "rev:openslide:compat.table.row[1].c[0]": {
       "h": "4bcb4c0bc1a4",

@@ -37,8 +37,8 @@
       "t": "Fonctionnalités"
     },
     "rev:posthog:tradeoff": {
-      "h": "7a3c7a63cf96",
-      "t": "**Demandez-vous quelles personnes vous souhaitez suivre.** L’offre gratuite de PostHog vous permet d’enregistrer des groupes selon les actions effectuées, par exemple les personnes qui ont consulté la page d’inscription sans terminer le processus. Amplitude propose les groupes enregistrés avec Plus.\n\nL’offre gratuite de PostHog comprend des parcours de base. Les fonctionnalités avancées, comme le regroupement de pages similaires, nécessitent une offre payante. Vérifiez donc si la vue de base affiche le parcours que vous souhaitez voir."
+      "h": "ea84906a94ad",
+      "t": "**Réfléchissez aux personnes que vous souhaitez suivre.** L’offre gratuite de PostHog vous permet d’enregistrer des groupes selon les actions effectuées, par exemple les personnes qui ont visité la page d’inscription sans aller au bout. Amplitude propose l’enregistrement de groupes sur son offre Plus.\n\nL’offre gratuite de PostHog propose des parcours simples. Les fonctionnalités avancées, comme le regroupement de pages similaires, nécessitent l’offre payante. Vérifiez donc si la vue de base affiche le parcours que vous souhaitez voir. En passant d’Amplitude à PostHog, vous devrez recréer vos graphiques et tableaux de bord enregistrés."
     },
     "rev:posthog:takeaway": {
       "h": "bb1966e9644c",
@@ -53,8 +53,8 @@
       "t": "PostHog aide les équipes d’ingénierie à remonter d’une baisse des inscriptions, d’un graphique à une visite enregistrée, puis à attribuer une erreur à un membre de l’équipe."
     },
     "rev:posthog:v.intro": {
-      "h": "e01b96d3ee34",
-      "t": "**PostHog convient si les personnes qui suivent les chiffres d’inscription corrigent aussi le formulaire d’inscription.** PostHog et Amplitude permettent tous deux de passer d’un entonnoir à un enregistrement. PostHog regroupe aussi les erreurs en incidents que votre équipe peut attribuer.\n\nSi vous passez d’Amplitude, prévoyez du temps pour recréer vos tableaux de bord."
+      "h": "db603d75daf6",
+      "t": "PostHog regroupe au même endroit l’analyse produit, les enregistrements de sessions, le suivi des erreurs et les indicateurs de fonctionnalité. **Quand les inscriptions baissent, pouvez-vous passer du graphique à l’enregistrement d’une personne qui a quitté le parcours ?**"
     },
     "rev:posthog:v.good[0]": {
       "h": "9fc986502a5a",
@@ -403,38 +403,6 @@
     "orig:amplitude:st:posthog-funnels.img[0].alt": {
       "h": "a9f5c4554728",
       "t": "Illustration par Amplitude d’un entonnoir de conversion, de la page de bienvenue au passage à une offre supérieure."
-    },
-    "hl:posthog[0].text": {
-      "h": "aeebf4557278",
-      "t": "Je peux lui poser une question sur le produit, lui demander de découper et d’analyser les données, etc. Il fait un très bon travail pour passer en revue mes événements, effectuer des analyses, créer des tableaux de bord, etc."
-    },
-    "hl:posthog[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:posthog[1].text": {
-      "h": "cbb274e2300d",
-      "t": "J’adore PostHog (et je l’utilise dans presque tous nos sites et produits web), mais il est trop complet pour la plupart des usages, surtout pour les petits projets personnels et les sites ou applis."
-    },
-    "hl:posthog[1].source": {
-      "h": "1a76160646cb",
-      "t": "Hacker News, 2024"
-    },
-    "hl:posthog[2].text": {
-      "h": "89c8e9fab6af",
-      "t": "Même les requêtes les plus simples peuvent prendre une douzaine de secondes environ. J’ai aussi l’impression de perdre beaucoup d’enregistrements d’écran pour le trafic qui ne semble pas provenir de robots."
-    },
-    "hl:posthog[2].source": {
-      "h": "c129f189b2ed",
-      "t": "Hacker News, 2025"
-    },
-    "hl:posthog[3].text": {
-      "h": "888eb63e97ea",
-      "t": "J’ai récemment dû désactiver PostHog dans mon application. Il collectait tellement d’informations inutiles que mon application était devenue inutilisable tellement elle était lente."
-    },
-    "hl:posthog[3].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
     },
     "gr:reviews/posthog:Amplitude:Compatibility.s": {
       "h": "88915e9462cc",

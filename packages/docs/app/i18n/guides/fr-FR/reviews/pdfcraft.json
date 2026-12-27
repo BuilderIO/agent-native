@@ -41,8 +41,8 @@
       "t": "PdfCraft permet de lire, commenter et réorganiser des pages, **mais ne peut pas ajouter d’horodatage de signature certifié** comme Acrobat ni numériser directement depuis un scanner sans application distincte."
     },
     "rev:pdfcraft:takeaway": {
-      "h": "efd0765907d1",
-      "t": "**Choisissez PdfCraft pour lire, commenter et organiser des pages.** Vérifiez une copie enregistrée et essayez d’imprimer avant d’avoir besoin d’exemplaires papier.\n\n**Gardez Acrobat pour les horodatages fiables.** Adobe explique comment en ajouter un, mais vérifiez les conditions de résiliation avant de vous abonner.\n\n**Utilisez un autre outil pour les occultations d’informations sensibles.** Un rectangle noir sur la page peut masquer un mot qui reste pourtant dans le fichier."
+      "h": "d467a0732346",
+      "t": "**Choisissez PdfCraft pour lire des documents, remplir des formulaires courants et organiser des pages.** Vous pouvez combiner des fichiers, réorganiser des pages et ajouter des commentaires.\n\nModifier un mot peut décaler la mise en page. Vérifiez la copie enregistrée et faites un essai d’impression avant d’avoir besoin de copies papier.\n\n**Gardez Acrobat pour les horodatages fiables.** Adobe explique comment en ajouter un, mais vérifiez les conditions d’annulation avant de vous abonner.\n\n**Utilisez un autre outil pour masquer des informations sensibles.** Un rectangle noir sur la page peut cacher un mot qui figure toujours dans le fichier."
     },
     "rev:pdfcraft:activity": {
       "h": "d394e115e481",
@@ -53,8 +53,8 @@
       "t": "PdfCraft est un éditeur PDF gratuit pour combiner des fichiers, réorganiser des pages et remplir des formulaires. Lors de notre test, la modification d’un mot a décalé la mise en page, et du texte masqué a subsisté après le masquage."
     },
     "rev:pdfcraft:v.intro": {
-      "h": "3d1a0c0af966",
-      "t": "**PdfCraft est un éditeur PDF gratuit pour les personnes qui combinent des documents, remplissent des formulaires et réorganisent des pages.** Il est moins fiable pour modifier du texte, et nous ne lui confierions pas la suppression d’informations sensibles."
+      "h": "5977d1e925ac",
+      "t": "PdfCraft est un éditeur gratuit pour assembler des PDF et remplir des formulaires. Si vous masquez un nom, **quelqu’un peut-il encore le retrouver dans le fichier** ?"
     },
     "rev:pdfcraft:v.good[0]": {
       "h": "7df1cbe888ac",
@@ -233,16 +233,16 @@
       "t": "Certification invalidée"
     },
     "rev:pdfcraft:compat.table.row[1].c[1]": {
-      "h": "26f4fc9cc5f0",
-      "t": "Modifiez les pages avant toute signature. Lorsque nous avons modifié des pages d’un PDF certifié avec l’outil en ligne de commande, Acrobat a indiqué que la certification n’était plus valide."
+      "h": "0e848698de4f",
+      "t": "Modifiez les pages avant que quiconque signe. Lorsque nous avons modifié des pages dans un PDF certifié avec l’outil en ligne de commande, **Acrobat a indiqué que la certification n’était plus valide**."
     },
     "rev:pdfcraft:compat.table.row[2].c[0]": {
       "h": "c195ff7084a2",
       "t": "Mise en page perdue"
     },
     "rev:pdfcraft:compat.table.row[2].c[1]": {
-      "h": "9cbe1fd818ee",
-      "t": "Les créateurs de PdfCraft préviennent que l’export Word ne conserve pas la mise en page. Prévoyez donc de remettre le résultat en forme."
+      "h": "31c82c140653",
+      "t": "Les créateurs de PdfCraft préviennent que **l’exportation vers Word fait perdre la mise en page**. Prévoyez donc de remettre le résultat en forme."
     },
     "rev:pdfcraft:story:pages.heading": {
       "h": "92a3b3c9533b",
@@ -441,12 +441,12 @@
       "t": "Hacker News, 2026"
     },
     "rev:pdfcraft:rep:fb[0].q[1].text": {
-      "h": "f6e616835cce",
-      "t": "Et pdfCraft est tellement meilleur que tous les sites pdf sur Internet."
+      "h": "f4542893f0fa",
+      "t": "c’est comme Adobe Acrobat, mais c’est gratuit, open source et compatible avec Linux"
     },
     "rev:pdfcraft:rep:fb[0].q[1].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
+      "h": "3b4cf2f27654",
+      "t": "Avis sur les boutiques d’applications Linux, 2026"
     },
     "rev:pdfcraft:rep:fb[0].q[2].text": {
       "h": "1d1c4f6d65e2",
