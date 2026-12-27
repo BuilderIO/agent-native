@@ -1,10 +1,12 @@
 import { dropboxTrial } from "../dropbox-performance";
+import { syncTrial } from "../dropbox-sync";
 import type { GuideData } from "./types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const dropbox: GuideData = {
   slug: "dropbox",
-  trial: dropboxTrial,
+  trial: syncTrial,
+  additionalTrials: [dropboxTrial],
   gridIntro:
     "Dropbox, Syncthing and Nextcloud all keep files matched across computers and work offline. **Nextcloud is the closest match to Dropbox for links and an online copy**, but you must run a server or pay a hosting company to hold it.\n\nSyncthing pulls ahead on privacy and space, with no server to run. Google Drive matches Dropbox on links and an online copy, inside Google’s own storage limits.",
   grid: {

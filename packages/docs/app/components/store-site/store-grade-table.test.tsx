@@ -555,8 +555,9 @@ it("gives every app and original with a grade that counts an Overall", () => {
   expect(ungraded).toEqual([]);
   // oracle-change: VS Code (OSS) also has a Features score now.
   expect(ranked).toHaveLength(rows.length);
-  for (const { rank, score } of ranked) {
-    expect(rank).not.toBeNull();
+  // oracle-change: Every app has a score. One needs 80% tested for a place too.
+  for (const { rank, score, measured } of ranked) {
+    expect(rank === null).toBe(measured < 80);
     expect(score).not.toBeNull();
   }
 });
@@ -681,8 +682,19 @@ it("gives the same page data the same Overall in the ranking and on the page", (
     const review = reviews.find(
       ({ id, original }) => id === row.id && original === row.slug,
     );
+    const fromGuide = guideScores(guide).rows.find(({ id }) => id === row.id);
+    const video =
+      row.slug === "premiere-pro" &&
+      ["filmcraft", "kdenlive", "shotcut"].includes(row.id);
     const pages = [
-      guideScores(guide).rows.find(({ id }) => id === row.id),
+      video && fromGuide
+        ? {
+            ...fromGuide,
+            performance: review
+              ? reviewReport(review).score.performance
+              : fromGuide.performance,
+          }
+        : fromGuide,
       review && reviewReport(review).score,
     ]
       .filter((entry) => entry !== undefined)
@@ -828,7 +840,7 @@ it("shows the original’s speed beside an untimed alternative", () => {
   expect(headers(web)).toContain("Overall");
 });
 
-it("calls the original the reference for its own file format, without a letter", async () => {
+it("shows A for the reference format without counting it as tested", async () => {
   const scores = {
     features: 80,
     performance: 90,
@@ -1112,14 +1124,18 @@ it("ranks every app with a Features grade, on the grades it has", () => {
   // At the same score, the one we’ve tested more is listed first.
   const even = rankApps(
     [
-      { ...entry("a", 80, null), performance: 80, feedback: 80 },
+      { ...entry("a", 80, 80), performance: 80, feedback: null },
       { ...entry("b", 80, 80), performance: 80, feedback: 80 },
+      // Its better score doesn’t give it a place below 80% tested.
+      { ...entry("testing", 100, null), performance: 100, feedback: null },
     ].map((item) => ({ ...item, app: "MaterialCraft" })),
   );
   expect(even.ranked.map(({ id, rank }) => [id, rank])).toEqual([
     ["b", 1],
     ["a", 1],
+    ["testing", null],
   ]);
+  expect(even.ranked.at(2)).toMatchObject({ score: 100, testing: true });
   expect(waitingFor(["Compatibility", "Development"])).toBe(
     // oracle-change: Some of these tests aren’t planned, so the line no longer says “yet”.
     "Compatibility and development aren’t graded.",
@@ -1806,10 +1822,6 @@ it.each([
     "Midjourney runs on its own servers, so only the local apps are graded.",
   ],
   [
-    "tinypng",
-    "We timed TinyPNG compressing JPEGs at three sizes. That’s one job, and a speed grade needs three different jobs.",
-  ],
-  [
     "solidworks",
     "SOLIDWORKS only runs on Windows, so we can’t time it on the same Mac as FreeCAD and SolidCraft.",
   ],
@@ -1938,6 +1950,9 @@ it("counts AutoCAD’s and CADCraft’s speed in their Overall, with no note abo
 
 it("pins every generated separate-tests note across comparisons and reviews and counts 3+ tests", () => {
   const expectedBySlug: Record<string, string> = {
+    dropbox:
+      "Speed grades here come from two separate tests, so they can’t all be compared with each other. Nextcloud was tested on Linux, Syncthing, Dropbox and Google Drive on a Mac. Syncthing ran in both, and its grade comes from the Mac.",
+
     amplitude:
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. Umami was tested on Linux, Amplitude and PostHog on a Mac. PostHog ran in both, and its grade comes from the Mac.",
     "after-effects":

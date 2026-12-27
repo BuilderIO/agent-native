@@ -845,28 +845,43 @@ it("grades Illustrator, VectorCraft and SVG-Edit on one map", () => {
   expect(fieldwork?.trial?.method).not.toContain("SVG-Edit also kept working");
 });
 
-// oracle-change: Squoosh and MAZANOKE were timed on December 25. TinyPNG works on its own servers, so it stays untimed.
-it("grades Squoosh and MAZANOKE with their reason, and not TinyPNG", () => {
+it("grades compression and conversion across all three apps without pooling the old local test", () => {
   const guide = alternatives.find((page) => page.slug === "tinypng");
-  assert(guide);
+  const review = reviews.find((r) => r.id === "squoosh");
+  assert(guide && review);
   const { originalScores, rows, fieldwork } = guideScores(guide);
-  expect(originalScores.performance).toBeNull();
-  const app = (id: string) => rows.find((row) => row.id === id);
-  expect(app("squoosh")?.performance).toBeCloseTo(75.53, 1);
-  expect(app("mazanoke")?.performance).toBeCloseTo(27.65, 1);
-  const reason =
-    "The PNG job decides this grade. Without it, Squoosh would get a C.";
-  // oracle-change: Each note now gives only its own app’s grade without the PNG job.
-  expect(app("squoosh")?.performanceNote).toContain(reason);
-  expect(app("mazanoke")?.performanceNote).toBe(
-    "The PNG job decides this grade. Without it, MAZANOKE would get an A.",
+  expect(originalScores.performance).toBeCloseTo(12.83, 2);
+  expect(rows.find((r) => r.id === "squoosh")?.performance).toBeCloseTo(
+    47.76,
+    2,
   );
-  expect(fieldwork?.trial?.summary).toContain(
-    "Squoosh keeps every pixel, while MAZANOKE reduces the colors and saves a file a third the size.",
+  expect(rows.find((r) => r.id === "mazanoke")?.performance).toBe(100);
+  expect(reviewReport(review).score.performance).toBeCloseTo(47.76, 2);
+  expect(fieldwork?.additionalTrials?.[0]?.graded).toBeFalsy();
+  expect(fieldwork?.trial?.method).toContain("synthetic 6000 × 3200 PNG");
+});
+it("uses the same two-Mac sync test for all three apps and keeps Nextcloud separate", () => {
+  const guide = alternatives.find((page) => page.slug === "dropbox");
+  const review = reviews.find((r) => r.id === "syncthing");
+  assert(guide && review);
+  const { originalScores, rows } = guideScores(guide);
+  expect(originalScores.performance).toBeCloseTo(73.2, 1);
+  expect(rows.find((r) => r.app === "Syncthing")?.performance).toBeCloseTo(
+    76.6,
+    1,
   );
-  const review = reviews.find((item) => item.id === "squoosh");
-  assert(review);
-  expect(reviewReport(review).score.performanceNote).toContain(reason);
+  expect(rows.find((r) => r.app === "Google Drive")?.performance).toBeCloseTo(
+    14.8,
+    1,
+  );
+  expect(rows.find((r) => r.app === "Nextcloud")?.performance).toBeCloseTo(
+    34.44,
+    2,
+  );
+  expect(rows.find((r) => r.app === "Nextcloud")?.performanceNote).toContain(
+    "Linux",
+  );
+  expect(reviewReport(review).score.performance).toBeCloseTo(76.6, 1);
 });
 
 it("grades AppFlowy and AFFiNE on three long-page jobs, and not Notion", () => {

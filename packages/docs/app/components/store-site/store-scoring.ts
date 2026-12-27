@@ -200,10 +200,16 @@ export function fitScore(row: RankedApp, weights: Weights) {
 const shownScore = ({ score }: { score: number | null }) =>
   score === null ? -1 : Number(display(score));
 
+/** How much of the grade we test before an app gets a place. */
+export const rankedFrom = 80;
+/** Why the apps under "Still being tested" have a score but no place. */
+export const testingNote = `We’ve tested less than ${rankedFrom}% of the grade for these apps, so they have a score but no rank yet.`;
+
 /**
- * Every app with a Features grade has a place. Equal scores share a rank, with
- * the better tested one listed first. An app the weights leave nothing for goes
- * last without one.
+ * Every app with a Features grade and at least 80% tested has a place. Equal
+ * scores share a rank, with the better tested one listed first. An app the
+ * weights leave nothing for goes last without one. The apps we’re still testing
+ * follow in the same order, without places.
  */
 export function rankApps(
   rows: readonly RankedApp[],
@@ -214,8 +220,10 @@ export function rankApps(
     .sort((a, b) => a.app.localeCompare(b.app, "en"));
   const ranked = scored
     .filter(({ counted }) => counted.length > 0)
+    .map((row) => ({ ...row, testing: row.measured < rankedFrom }))
     .sort(
       (a, b) =>
+        Number(a.testing) - Number(b.testing) ||
         shownScore(b) - shownScore(a) ||
         b.measured - a.measured ||
         (b.score ?? 0) - (a.score ?? 0),
@@ -224,7 +232,10 @@ export function rankApps(
   return {
     ranked: ranked.map((row, i) => ({
       ...row,
-      rank: row.score === null ? null : shown.indexOf(shown[i] ?? "") + 1,
+      rank:
+        row.testing || row.score === null
+          ? null
+          : shown.indexOf(shown[i] ?? "") + 1,
     })),
     ungraded: scored
       .filter(({ counted }) => counted.length === 0)
@@ -547,7 +558,7 @@ const soFarNote =
   "When a grade is missing, the others share its weight, and the overall score can still change.";
 /** What to know before reading the ranking, while some scores are unfinished. */
 export const rankingNote = ({ ranked }: ReturnType<typeof rankApps>) =>
-  ranked.some((row) => row.rank !== null && !row.complete)
+  ranked.some((row) => row.score !== null && !row.complete)
     ? soFarNote
     : undefined;
 

@@ -23,8 +23,10 @@ import {
   outsideOverall,
   pendingText,
   rankApps,
+  rankedFrom,
   rankingNote,
   testedText,
+  testingNote,
   unrankedNote,
   type RankedApp,
   type Weights,
@@ -47,12 +49,14 @@ const text = {
   adjust: "Score weights",
   reset: "Reset",
   gap: "Adjust the weights above to match what matters to you.",
-  range: "Showing {{from}} to {{to}} of {{total}} apps",
+  range: "Showing {{from}} to {{to}} of {{total}} ranked apps",
   showAll: "Show all {{count}} apps",
   previousBars: "Previous apps in the chart",
   nextBars: "Next apps in the chart",
-  few: "{{n}} of {{total}} apps have a score with these weights.",
+  few: "{{n}} of {{total}} ranked apps have a score with these weights.",
   none: "None of these apps has a grade in the categories you gave weight to.",
+  noneRanked: "We’re still testing these apps, so none has a rank yet.",
+  testing: "Still being tested",
   rank: "Rank",
   app: "App",
   score: "Score",
@@ -62,7 +66,9 @@ const text = {
     "Development is the share of recent months with a release. Each app’s page shows its months.",
   overall: "{{n}} overall",
   testedMeans:
-    "“80% tested” means the grades we have make up 80% of the full weight. Missing grades share their weight among the rest, so an app we’ve tested less can still score high.",
+    "“80% tested” means the grades we have make up 80% of the full weight. Missing grades share their weight among the rest, so an app we’ve tested less can still score high. An app gets a rank once it’s at least " +
+    rankedFrom +
+    "% tested.",
   empty: "No apps match these filters.",
   clear: "Clear filters",
   open: "See its grades",
@@ -193,21 +199,24 @@ export function Ranking({
       : "",
     [unrankedNote(result), ...notes].filter(Boolean).join(" "),
   ].filter(Boolean);
-  const scored = ranked.filter(({ rank }) => rank !== null);
+  const placeable = ranked.filter(({ testing }) => !testing);
+  const scored = placeable.filter(({ rank }) => rank !== null);
   const chartPages = Math.ceil(scored.length / charted);
   const short = ranked.length > tabled && opened !== apps;
   const bars = scored.slice(at.page * charted, (at.page + 1) * charted);
   const caption = !scored.length
-    ? text.none
+    ? ranked.some(({ score }) => score !== null)
+      ? text.noneRanked
+      : text.none
     : chartPages > 1
       ? text.range
           .replace("{{from}}", String(at.page * charted + 1))
           .replace("{{to}}", String(at.page * charted + bars.length))
           .replace("{{total}}", String(scored.length))
-      : scored.length < ranked.length
+      : scored.length < placeable.length
         ? text.few
             .replace("{{n}}", String(scored.length))
-            .replace("{{total}}", String(ranked.length))
+            .replace("{{total}}", String(placeable.length))
         : undefined;
   return (
     <section className={rule + " pt-6"}>
@@ -425,6 +434,7 @@ export function Ranking({
               const hidden = short && i >= tabled;
               return (
                 <Fragment key={item.id}>
+                  {i === placeable.length && <TestingHeading hidden={hidden} />}
                   <Row
                     item={item}
                     overall={places?.get(item.id)}
@@ -638,6 +648,33 @@ function NarrowGrades({ item: r, hidden }: { item: Listed; hidden: boolean }) {
   );
 }
 
+/** Starts the apps that have a score but no place yet. */
+function TestingHeading({ hidden }: { hidden: boolean }) {
+  return (
+    <tr hidden={hidden}>
+      <th
+        scope="rowgroup"
+        colSpan={3}
+        className={rule + " pt-8 pb-4 text-start"}
+      >
+        <span className="block text-lg font-medium">{text.testing}</span>
+        <span
+          className={
+            "mt-1 block max-w-[74ch] text-sm leading-relaxed font-normal " +
+            muted
+          }
+        >
+          {testingNote}
+        </span>
+      </th>
+      <td
+        colSpan={everyColumn.length}
+        className={rule + " hidden lg:table-cell"}
+      />
+    </tr>
+  );
+}
+
 /** The whole row opens the app’s page. An unfinished score says why first. */
 function Row({
   item: r,
@@ -653,7 +690,7 @@ function Row({
     <tr hidden={hidden} className="group relative hover:bg-black/5">
       <td className={box + " pe-3 " + muted}>
         {overall == null ? (
-          (r.rank ?? "—")
+          (r.rank ?? (r.testing ? null : "—"))
         ) : (
           <span className="flex items-baseline gap-2 whitespace-nowrap">
             <span className="text-[var(--b-text-primary)]">{r.rank}</span>{" "}
@@ -704,7 +741,10 @@ function Row({
             <Grade value={r.score} />
           </GradeLink>
         )}
-        <span className="sr-only"> {testedText(r.measured)}</span>
+        <span className={r.testing ? "block " + fine : "sr-only"}>
+          {" "}
+          {testedText(r.measured)}
+        </span>
       </td>
       {everyColumn.map((column) => {
         const { field } = column;

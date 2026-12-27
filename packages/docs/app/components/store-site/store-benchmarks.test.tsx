@@ -22,6 +22,7 @@ import {
   defaults,
   outsideOverall,
   rankApps,
+  rankedFrom,
   rankingNote,
   testedText,
 } from "./store-scoring";
@@ -62,7 +63,7 @@ it("keeps Concat’s speed linked to CapCut and Shotcut’s measured against Pre
   const rows = benchmarkRows();
   expect(rows.find(({ id }) => id === "shotcut")).toMatchObject({
     slug: "premiere-pro",
-    performance: expect.closeTo(23.93,1),
+    performance: expect.closeTo(23.93, 1),
   });
   expect(rows.find(({ id }) => id === "concat")).toMatchObject({
     slug: "capcut",
@@ -170,7 +171,9 @@ it("counts only the apps with a score at the chosen weights", () => {
   // An app outside the Store, on two pages, ranked against its fixed original.
   expect(ranked.find(({ id }) => id === "dbgate")?.slug).toBe("datagrip");
   // oracle-change: The chart shows 12 apps at a time and turns through the rest.
-  expect(text()).toContain(`Showing 1 to 12 of ${ranked.length} apps`);
+  // oracle-change: Apps under 80% tested have a score but no place, so the chart leaves them out.
+  const placed = ranked.filter(({ rank }) => rank !== null);
+  expect(text()).toContain(`Showing 1 to 12 of ${placed.length} ranked apps`);
   compatibility();
   fireEvent.click(view.getByRole("button", { name: "Coding tools" }));
   // oracle-change: Ghostty now has a grade for 20 published color themes.
@@ -203,23 +206,25 @@ it("explains an empty ranking when no app has a grade at the chosen weight", () 
 
 it("says how many ranked apps have a score when fewer than 12 do", () => {
   const rows = benchmarkRows().map(guideScore);
-  // oracle-change: More than 12 ranked apps can have a file grade now, so only three keep theirs here.
+  // oracle-change: More than 12 ranked apps can have a file grade now, so only three keep theirs here. The others need 80% tested without it.
   const kept = new Set(
     rankApps(rows)
-      .ranked.filter(({ counted }) => counted.includes("Compatibility"))
+      .ranked.filter(
+        ({ counted, rank }) =>
+          rank !== null && counted.includes("Compatibility"),
+      )
       .slice(0, 3)
       .map(({ id }) => id),
   );
   expect(kept.size).toBe(3);
+  const fewer = rows.map((row) =>
+    kept.has(row.id) || !row.compatibility?.total
+      ? row
+      : { ...row, compatibility: undefined },
+  );
+  const without = rankApps(fewer).ranked.filter(({ rank }) => rank !== null);
   const view = show(
-    <Ranking
-      rows={rows.map((row) =>
-        kept.has(row.id) || !row.compatibility?.total
-          ? row
-          : { ...row, compatibility: undefined },
-      )}
-      notes={[]}
-    >
+    <Ranking rows={fewer} notes={[]}>
       {null}
     </Ranking>,
   );
@@ -231,7 +236,7 @@ it("says how many ranked apps have a score when fewer than 12 do", () => {
   expect(scored).toBeLessThan(12);
   // oracle-change: Changing weights still uses the same ranked apps, however many pages add.
   expect(view.container.textContent).toContain(
-    `${scored} of ${rankApps(rows).ranked.length} apps have a score with these weights.`,
+    `${scored} of ${without.length} ranked apps have a score with these weights.`,
   );
 });
 
@@ -306,7 +311,7 @@ it("opens the reason for MAZANOKE’s speed grade from its letter", () => {
     })
     .closest("tr");
   const reason =
-    "The PNG job decides this grade. Without it, MAZANOKE would get an A.";
+    "MAZANOKE finished all three jobs fastest and produced the largest compressed JPEGs.";
   expect(row?.textContent).toContain(reason);
   expect(row?.nextElementSibling?.textContent).toContain(reason);
 });
@@ -494,7 +499,7 @@ function ranking(view: ReturnType<typeof show>) {
       .getAllByRole("row", { hidden: true })
       .slice(1)
       // oracle-change: Below each app, narrow screens get a second row with the grades that have no column.
-      .filter((row) => within(row).queryByRole("rowheader", { hidden: true }))
+      .filter((row) => row.querySelector("th a"))
       .map((row) => {
         const cells = within(row).getAllByRole("cell", { hidden: true });
         const rank = cells.at(0);
@@ -549,7 +554,7 @@ it("filters the ranking and the chart, and links to the methodology", () => {
     expect(rows[0]?.rank).toBe("1");
     expect(chart(view)).toEqual(
       rows
-        .filter(({ rank }) => rank !== "—")
+        .filter(({ rank }) => /^\d+$/.test(rank ?? ""))
         // oracle-change: The chart starts with the top 12 and turns to the others.
         .slice(0, 12)
         .map(({ app }) => app),
@@ -608,9 +613,10 @@ it("keeps the filters in the address, and goes back through them", () => {
       .filter(({ app }) => rows.some((row) => row.app === app))
       .map(({ app, score }) => [app, score]),
   );
+  const ranked = (app: string) => all.find((row) => row.app === app)?.rank;
   for (const { app, place } of rows)
     expect(place).toBe(
-      "#" + all.find((row) => row.app === app)?.rank + " overall",
+      ranked(app) ? "#" + ranked(app) + " overall" : undefined,
     );
   fireEvent.click(address());
   expect(address().textContent).toBe("Address?ref=mail&category=creative");
@@ -849,7 +855,7 @@ it("updates the ranking without inventing scores for apps with no weighted evide
     const entry = timed.find((item) => item.app === row.app);
     expect(entry).toMatchObject(
       row.performance === null || row.features === null
-        ? { rank: "—", score: "No score" }
+        ? { rank: expect.stringMatching(/^—?$/), score: "No score" }
         : { score: letterGrade(row.performance) + display(row.performance) },
     );
   }
@@ -867,7 +873,11 @@ it("updates the ranking without inventing scores for apps with no weighted evide
     bars: ReturnType<typeof chart>,
     app: string,
   ) {
-    expect(entry).toMatchObject({ rank: "—", app, score: "No score" });
+    expect(entry).toMatchObject({
+      rank: expect.stringMatching(/^—?$/),
+      app,
+      score: "No score",
+    });
     expect(bars).not.toContain(app);
   }
   const compatibility = ranking(view);
@@ -879,15 +889,16 @@ it("updates the ranking without inventing scores for apps with no weighted evide
       expectUnranked(entry, bars, row.app);
       continue;
     }
-    expect(entry?.rank).toMatch(/^\d+$/);
+    // oracle-change: Under 80% tested, an app keeps its score but has no place.
+    expect(entry?.rank).toMatch(row.measured < rankedFrom ? /^$/ : /^\d+$/);
     expect(entry?.score).toBe(letterGrade(grade) + display(grade));
   }
   expect(value("FigCraft")).toBe(0);
   expect(find("PostHog")?.score).toBe("No score");
   const ranks = ranking(view).map(({ rank }) => rank);
-  expect(ranks.slice(ranks.indexOf("—")).every((rank) => rank === "—")).toBe(
-    true,
-  );
+  // Numbers first, then the apps without one.
+  const numbered = ranks.map((rank) => /^\d+$/.test(rank ?? ""));
+  expect(numbered).toEqual([...numbered].sort((a, b) => Number(b) - Number(a)));
 
   fireEvent.click(view.getByRole("button", { name: "Reset" }));
   expect(weights()).toEqual([40, 20, 20, 10, 10]);
@@ -992,7 +1003,9 @@ it("counts the apps the filters leave, and shows short lists whole", () => {
     );
     expect(shown(view)).toEqual(all.slice(0, 20));
     // The place among all apps stays beside the place in this list.
-    for (const { place } of all) expect(place).toMatch(/^#\d+ overall$/);
+    for (const { place, rank } of all)
+      if (rank) expect(place).toMatch(/^#\d+ overall$/);
+      else expect(place).toBeUndefined();
   }
   expect(longer).toBeGreaterThan(0);
 });
@@ -1020,9 +1033,44 @@ it("needs no button for 20 apps, and has none without apps", () => {
   }
 });
 
+it("lists apps we’re still testing after the ranked ones, with a score and no number", () => {
+  const view = show(<StoreBenchmarks rows={benchmarkRows()} />);
+  const all = ranking(view);
+  const testing = all.filter(({ rank }) => !rank);
+  expect(testing.length).toBeGreaterThan(0);
+  expect(all.slice(-testing.length)).toEqual(testing);
+  for (const { rank, score, tested } of all) {
+    expect(parseInt(tested ?? "") < rankedFrom).toBe(!rank);
+    expect(score).toMatch(/^[A-DF][\d.]+$/);
+  }
+  const heading = view.getByText("Still being tested").closest("tr");
+  // The heading waits for “Show all” with its apps, and opens right above the first one.
+  expect(heading?.hidden).toBe(true);
+  press(view, /^Show all/);
+  expect(heading?.hidden).toBe(false);
+  expect(heading?.nextElementSibling?.textContent).toContain(testing[0]?.app);
+  // No other filter changes the rule. A list with no ranked app says so.
+  cleanup();
+  const few = benchmarkRows()
+    .map(guideScore)
+    .filter(({ measured }) => measured < rankedFrom);
+  const only = show(
+    <Ranking rows={few} notes={[]}>
+      {null}
+    </Ranking>,
+  );
+  expect(chart(only)).toEqual([]);
+  expect(only.container.textContent).toContain(
+    "We’re still testing these apps, so none has a rank yet.",
+  );
+});
+
 it("turns the chart through every app with a score, apart from the table", () => {
   const view = show(<StoreBenchmarks rows={benchmarkRows()} />);
   const all = ranking(view).map(({ app }) => app);
+  const placed = ranking(view)
+    .filter(({ rank }) => rank)
+    .map(({ app }) => app);
   const next = view.getByRole("button", { name: "Next apps in the chart" });
   expect(blocked(view, "Previous apps in the chart")).toBe(true);
   next.focus();
@@ -1031,7 +1079,7 @@ it("turns the chart through every app with a score, apart from the table", () =>
     press(view, "Next apps in the chart");
     seen.push(...chart(view));
   }
-  expect(seen).toEqual(all);
+  expect(seen).toEqual(placed);
   expect(document.activeElement).toBe(next);
   // Another press at the end changes nothing.
   const last = chart(view);
@@ -1056,7 +1104,9 @@ it("lets a long name in the chart break before an inner capital", () => {
     <Ranking
       rows={benchmarkRows()
         .map(guideScore)
-        .filter(({ app }) => app === "muCommander")}
+        .filter(({ app }) => app === "muCommander")
+        // Enough tested for a place, so it has a bar.
+        .map((row) => ({ ...row, feedback: 80, performance: 80 }))}
       notes={[]}
     >
       {null}
@@ -1073,7 +1123,7 @@ it("starts the chart over after another filter or weight", () => {
   const view = show(<StoreBenchmarks rows={benchmarkRows()} />);
   const top = () =>
     ranking(view)
-      .filter(({ rank }) => rank !== "—")
+      .filter(({ rank }) => /^\d+$/.test(rank ?? ""))
       // oracle-change: Longer names were cut off with 14 bars, so there are 12.
       .slice(0, 12)
       .map(({ app }) => app);

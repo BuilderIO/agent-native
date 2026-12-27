@@ -1,12 +1,12 @@
-import { jpegTrial } from "../tinypng-jpeg";
+import { compressionTrial } from "../tinypng-compression";
 import { tinypngTrial } from "../tinypng-performance";
 import type { GuideData } from "./types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const tinypng: GuideData = {
   slug: "tinypng",
-  trial: tinypngTrial,
-  additionalTrials: [jpegTrial],
+  trial: compressionTrial,
+  additionalTrials: [tinypngTrial],
   grid: {
     apps: ["TinyPNG", "Squoosh", "MAZANOKE"],
     rows: [

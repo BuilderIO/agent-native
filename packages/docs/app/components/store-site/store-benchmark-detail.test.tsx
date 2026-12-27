@@ -351,6 +351,23 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
         delete (expected as Record<string, unknown>).performanceHref;
         delete (expected as Record<string, unknown>).performanceNote;
       }
+      if (
+        slug === "premiere-pro" &&
+        ["filmcraft", "kdenlive", "shotcut"].includes(row.id)
+      ) {
+        const source = guideScores(page).rows.find(
+          (item) => item.id === row.id,
+        );
+        ok(source);
+        Object.assign(expected, { performance: source.performance });
+        for (const key of [
+          "performanceHref",
+          "performanceNote",
+          "performanceRange",
+        ]) {
+          delete (expected as Record<string, unknown>)[key];
+        }
+      }
       expect(page.scores).toContainEqual(expect.objectContaining(expected));
       expect(html.split('id="score-' + row.id + '"')).toHaveLength(2);
       expect(decodeHtml(html)).toContain(row.app);

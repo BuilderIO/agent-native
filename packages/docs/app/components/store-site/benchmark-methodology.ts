@@ -299,7 +299,7 @@ export const methodSections: MethodSection[] = [
       {
         topic: "Places in the ranking",
         explanation:
-          "We rank eligible open source alternatives with a Features grade. The ranking page also names apps without a place. If a grade is missing, the score is a weighted average of the others and can change. The letter always follows the score.",
+          "We rank eligible open source alternatives with a Features grade once we’ve tested at least 80% of the full weight. Apps we’ve tested less show their score under “Still being tested”, without a rank. The ranking page also names apps without a score. If a grade is missing, the score is a weighted average of the others and can change. The letter always follows the score.",
         sources: [["Ranked apps", docs + "app/lib/store-report.server.ts"]],
       },
       {
