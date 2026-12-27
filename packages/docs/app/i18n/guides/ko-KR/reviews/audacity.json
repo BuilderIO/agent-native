@@ -469,8 +469,8 @@
       "t": "단어를 선택하고 Generate > Tone을 선택하세요. **비프음이 문장의 나머지를 밀지 않고 그 단어를 대신합니다.**"
     },
     "rev:audacity:story:bleep-word.b[1].img[0].alt": {
-      "h": "c85c0c86a36e",
-      "t": "Audacity 4에서 말한 문장의 파형으로, Tuesday 단어가 선택되어 있습니다"
+      "h": "72d1c16e4be1",
+      "t": "Audacity 4에서 말한 문장의 파형을 표시하며 audio라는 단어가 선택되어 있다"
     },
     "rev:audacity:story:bleep-word.b[1].img[0].detail": {
       "h": "cf21dbcf13fc",

@@ -469,8 +469,8 @@
       "t": "Sélectionnez le mot et choisissez Generate > Tone. **Le bip remplace le mot sans décaler le reste de la phrase.**"
     },
     "rev:audacity:story:bleep-word.b[1].img[0].alt": {
-      "h": "c85c0c86a36e",
-      "t": "La forme d’onde d’une phrase parlée dans Audacity 4, avec le mot Tuesday sélectionné"
+      "h": "72d1c16e4be1",
+      "t": "La forme d’onde d’une phrase prononcée dans Audacity 4, avec le mot audio sélectionné"
     },
     "rev:audacity:story:bleep-word.b[1].img[0].detail": {
       "h": "cf21dbcf13fc",
