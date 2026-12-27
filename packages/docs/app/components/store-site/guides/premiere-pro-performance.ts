@@ -45,6 +45,7 @@ export const premiereProTrial: Trial = {
   },
   originalReviewNote:
     "Premiere Pro’s speed grade comes from a separate test with FilmCraft, Kdenlive and Shotcut.",
+  originalReviewExtra: { filmcraft: "In that test, FilmCraft got an A." },
   scope:
     "Premiere Pro ran five rounds and the other three editors ran three each. The grade uses the middle time.",
   summary:

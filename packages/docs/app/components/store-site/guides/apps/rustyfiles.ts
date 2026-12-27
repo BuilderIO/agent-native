@@ -57,7 +57,7 @@ export const rustyfiles: AppGuide = {
     heading: "Using it beside Finder",
     table: {
       rowLabel: "What you bring",
-      takeaway: "**Check what arrived before deleting the originals.**",
+      takeaway: "**Your folders carry over unchanged, but its ZIPs can lose linked files.**",
       columns: ["Result", "What to expect"],
       rows: [
         {
@@ -83,14 +83,14 @@ export const rustyfiles: AppGuide = {
         },
       ],
     },
-    body: "**Keep a backup.** The Mac app is still in beta and needs macOS 26 or later.",
+    body: "**The Mac app is still in beta and needs macOS 26 or later.**",
     evidence: {
       label: "RustyFiles’ documentation",
       href: "https://github.com/gelenmedya/rustyfiles#readme",
     },
   },
   takeaway:
-    "**Add RustyFiles if you often sort photos between folders or look inside ZIP files.** Keep a backup and check what arrived before deleting the originals.\n\n**Stick with Finder if you rely on iCloud or use a Mac running anything older than macOS 26.** For apps and code projects, check that your archive preserves links and lets programs run before you hand it off.",
+    "**Add RustyFiles if you often sort photos between folders or look inside ZIP files.** Its ZIPs can leave out linked files, so apps and code projects are safer in Finder.\n\n**Stick with Finder if you rely on iCloud or use a Mac running anything older than macOS 26.**",
   original: "finder",
   studies: {},
   method: [
@@ -198,7 +198,7 @@ export const rustyfiles: AppGuide = {
         },
         {
           text: [
-            "Test an unpacked copy of your own project before you hand it off.",
+            "**An unpacked copy can be missing linked files.**",
           ],
         },
       ],
