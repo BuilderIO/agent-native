@@ -5,9 +5,9 @@
     "passed": {
       "RustyFiles": 10
     },
-    "note": "We put one published Markdown file in each of 10 folders and added tags, comments, links, a Finder alias and an app bundle. We used Finder’s copies as the reference.",
+    "note": "Checked on copies of 10 folders with tags, comments, links, a Finder alias and an app bundle.",
     "notes": {
-      "RustyFiles": "RustyFiles 1.3.0 matched Finder on all 10 folders on an Apple silicon Mac running macOS 26.6.2. File contents, names, dates, permissions, tags, comments, link and alias targets and app bundles all matched."
+      "RustyFiles": "RustyFiles copies match Finder’s. Contents, names, dates, permissions, tags, comments, links and app bundles all matched in 10 folders."
     }
   },
   "warp": {
@@ -27,7 +27,7 @@
         "passed": 20,
         "total": 20,
         "label": "Themes that kept all 18 colors",
-        "detail": "We imported 20 published themes into iTerm2 3.7.10 on macOS 26.6.2, then imported a copy of each with a new background. In all 20 pairs, iTerm2’s saved settings matched the background, text color and 16 terminal colors in both files. We didn’t test how the colors looked on screen or transfer settings from Warp."
+        "detail": "Your themes survive a background change in iTerm2. Both copies of all 20 themes kept their background, text and terminal colors in the saved settings. We didn’t test how they looked on screen or transfer from Warp."
       }
     }
   },
