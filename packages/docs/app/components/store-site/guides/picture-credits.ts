@@ -651,6 +651,11 @@ credit(
   "/store-preview/guides/powerpoint/galaxy-powerpoint.webp",
 );
 credit(works.airlines, "/store-preview/apps/dbeaver.webp?v=0d06dbc19cd9");
+credit(
+  works.dingleSurfer,
+  "/store-preview/guides/shotcut/shotcut-tracking-clip.mp4",
+  "/store-preview/guides/shotcut/shotcut-tracking-clip.webp",
+);
 
 for (const picture of Object.values(publisherScreens))
   if (picture && !pictures.has(picture.src))
@@ -808,6 +813,10 @@ note(
   "/store-preview/apps/chrome-devtools-clip.webp",
   "/store-preview/guides/clips/clips-timed-comment-clip.mp4",
   "/store-preview/guides/clips/clips-timed-comment-clip.webp",
+  "/store-preview/guides/shotcut/shotcut-tracking-clip.mp4",
+  "/store-preview/guides/shotcut/shotcut-tracking-clip.webp",
+  "/store-preview/guides/shotcut/shotcut-vertical-clip.mp4",
+  "/store-preview/guides/shotcut/shotcut-vertical-clip.webp",
 );
 note(
   "store.exampleAnswer",

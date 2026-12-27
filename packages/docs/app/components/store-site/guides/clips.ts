@@ -670,21 +670,21 @@ export const helioScale: StudyClip = {
 };
 
 export const shotcutTracking: StudyClip = {
-  src: "/store-preview/guides/shotcut/shotcut-tracking-clip.mp4?v=fac3e84cf4",
+  src: "/store-preview/guides/shotcut/shotcut-tracking-clip.mp4?v=efe295631d",
   poster:
-    "/store-preview/guides/shotcut/shotcut-tracking-clip.webp?v=5676b53345",
+    "/store-preview/guides/shotcut/shotcut-tracking-clip.webp?v=218ef5b96c",
   width: 1280,
   height: 800,
-  alt: "Shotcut tracks a moving red shape against an illustrated mountain landscape.",
+  alt: "Shotcut 26.11.15 with a green Motion Tracker box following a surfer riding a wave rightward across the preview, then stepping back to the start.",
 };
 
 export const shotcutVertical: StudyClip = {
-  src: "/store-preview/guides/shotcut/shotcut-vertical-clip.mp4?v=c61f340ae4",
+  src: "/store-preview/guides/shotcut/shotcut-vertical-clip.mp4?v=761dcd567f",
   poster:
-    "/store-preview/guides/shotcut/shotcut-vertical-clip.webp?v=dff60f8d02",
+    "/store-preview/guides/shotcut/shotcut-vertical-clip.webp?v=28dd48b5aa",
   width: 1280,
   height: 800,
-  alt: "Shotcut plays a vertical video of the northern lights with a title over the sky.",
+  alt: "A vertical 720 by 1280 Shotcut project showing NASA aurora footage with a NORTHERN LIGHTS title. Scrubbing forward moves through the green aurora swirl, then scrubbing back returns to the start.",
 };
 
 export const qcadMove: StudyClip = {

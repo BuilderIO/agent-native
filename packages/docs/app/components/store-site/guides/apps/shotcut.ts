@@ -1,3 +1,4 @@
+import { clipSlide, shotcutTracking, shotcutVertical } from "../clips";
 import type { AppGuide } from "../types";
 import { creditParts, works } from "../works";
 
@@ -34,6 +35,8 @@ export const shotcut: AppGuide = {
       width: 3200,
       height: 2000,
     },
+    clipSlide(shotcutVertical),
+    { ...clipSlide(shotcutTracking), credit: works.dingleSurfer },
   ],
   verdict: {
     intro:

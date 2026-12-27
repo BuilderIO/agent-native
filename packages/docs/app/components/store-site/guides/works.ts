@@ -74,6 +74,11 @@ export const works = {
     href: "https://commons.wikimedia.org/wiki/File:Abandoned_bus_in_San_Pedro_de_Atacama_(Unsplash).jpg",
     license: cc0,
   },
+  dingleSurfer: {
+    text: "Maoileann",
+    href: "https://commons.wikimedia.org/wiki/File:Surfing-1012624,_Dingle_Peninsula,_Co._Kerry,_Ireland.webm",
+    license: bySa40,
+  },
   earth: {
     text: "European Space Agency",
     href: "https://commons.wikimedia.org/wiki/File:Alexander_Gerst%E2%80%99s_Earth_timelapses_(2017_reissue).webm",

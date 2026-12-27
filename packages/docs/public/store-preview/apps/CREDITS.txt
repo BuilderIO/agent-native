@@ -26,6 +26,12 @@ Video and pictures from films
   https://commons.wikimedia.org/wiki/File:Alexander_Gerst%E2%80%99s_Earth_timelapses_(2017_reissue).webm
   https://creativecommons.org/licenses/by-sa/3.0/igo/
   Changes: trimmed, cropped to a vertical picture and titled. Shown inside video editors.
+  "Surfing-1012624, Dingle Peninsula, Co. Kerry, Ireland" by Maoileann, Wikimedia Commons, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Surfing-1012624,_Dingle_Peninsula,_Co._Kerry,_Ireland.webm
+  https://creativecommons.org/licenses/by-sa/4.0/
+  Changes: cropped and rescaled to 1280x720. Shown in Shotcut's Motion Tracker preview (shotcut-tracking-clip.mp4).
+  "How Can I See the Northern Lights? We Asked a NASA Expert" by NASA via Wikimedia Commons, public domain
+  Changes: 52.8-58.8s excerpt, vertical crop. Shown inside Shotcut (shotcut-vertical-clip.mp4).
   Sample videos by Intel IoT DevKit, CC BY 4.0
   https://github.com/intel-iot-devkit/sample-videos
   https://creativecommons.org/licenses/by/4.0/
