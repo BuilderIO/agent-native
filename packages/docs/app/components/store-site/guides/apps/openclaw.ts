@@ -5,11 +5,11 @@ export const openclaw: AppGuide = {
   id: "openclaw",
   name: "OpenClaw",
   path: "/apps/reviews/openclaw/",
-  title: "OpenClaw review: Should you run your own assistant in 2027?",
+  title: "OpenClaw review 2027: A free Manus alternative",
   description:
     "OpenClaw runs an AI assistant on a computer you manage, and the edition you choose determines whether it can work on a schedule.",
   edition: "Documentation reviewed December 2026",
-  choice: "A free assistant you run yourself",
+  choice: "A free Manus alternative you run yourself",
   reason:
     "OpenClaw’s own download can run jobs on a schedule and send the results to a chat app. The Agent-Native edition turns both features off.",
   verdict: {
