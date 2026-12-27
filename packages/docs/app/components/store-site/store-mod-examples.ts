@@ -258,7 +258,7 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
       "Merge shades cleans up small color differences across solid fills and outlines in one edit.",
     heading: "Keep a disabled icon faint", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "Most of your toolbar icons use #404040, but a few use #414141. Merge the two shades to make the toolbar consistent. A disabled icon at 50% opacity keeps its lighter appearance.",
+      "If eight icons use #404040 and two use #414141, all at full opacity, the whole set becomes #404040. A disabled icon with a 50% opaque fill stays in a separate group.",
   },
   "openpencil-preview-breakpoints": {
     intro:
