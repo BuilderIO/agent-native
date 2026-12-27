@@ -253,6 +253,7 @@ export function MoreQuotes({
 export function AppReview({
   text,
   slides,
+  shownAbove,
   grades,
   feedback,
   feedbackId,
@@ -260,6 +261,7 @@ export function AppReview({
 }: {
   text: AppReviewText;
   slides: Parameters<typeof InterfaceGallery>[0]["slides"];
+  shownAbove?: Parameters<typeof InterfaceGallery>[0]["shownAbove"];
   grades?: ReactNode;
   /** How the reports divide, above the quotes. */
   feedback?: ReactNode;
@@ -359,7 +361,11 @@ export function AppReview({
             ref={galleryRef}
             className={galleryFits ? "lg:sticky lg:top-[130px]" : undefined}
           >
-            <InterfaceGallery slides={gallery} largeThumbs />
+            <InterfaceGallery
+              slides={gallery}
+              shownAbove={shownAbove}
+              largeThumbs
+            />
           </div>
         </div>
       )}
