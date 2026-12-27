@@ -1,0 +1,270 @@
+diff --git a/crates/ui-egui/src/app/command_board.rs b/crates/ui-egui/src/app/command_board.rs
+index 49026db..2de740c 100644
+--- a/crates/ui-egui/src/app/command_board.rs
++++ b/crates/ui-egui/src/app/command_board.rs
+@@ -402,6 +402,9 @@ impl WordApp {
+             let id = fired.command.id.as_str();
+             let params = if fired.command.params.is_null() { json!({}) } else { fired.command.params.clone() };
+             let from_key = fired.source == FireSource::Key;
++            // A paste no focused part took carries the text of its event.
++            let pasted = fired.pasted.as_ref().and_then(|content| content.text.as_deref());
++            let params = if id == "edit.paste" && pasted.is_some() { crate::system_clipboard::paste_params(pasted) } else { params };
+             let empty_comment = id == "review.newComment" && params.get("text").and_then(Value::as_str).is_none_or(|t| t.trim().is_empty());
+ 
+             let (id, params) = if id == "edit.pasteFormat" && from_key { self.paste_format_command(ctx, fired.mods, params) } else { (id, params) };
+@@ -434,6 +437,9 @@ impl WordApp {
+             let took_comment_focus = empty_comment && result.is_ok();
+             if let Err(error) = result {
+                 log::debug!("command {id}: {error}");
++                if !from_key && crate::system_clipboard::is_paste(id) {
++                    crate::system_clipboard::explain_menu_paste(self);
++                }
+             }
+             if !from_key && !id.starts_with("ui.") && !took_comment_focus {
+                 self.canvas.focus_page(ctx);
+@@ -519,6 +525,28 @@ mod tests {
+         assert!(app.edits_gesture.is_none());
+     }
+ 
++    /// Where only a paste event carries the clipboard (the web), a menu's paste says which key to press,
++    /// and a paste event that reaches the app as a command keeps its text.
++    #[test]
++    fn a_fired_paste_explains_itself_or_keeps_its_text() {
++        let mut app = WordApp::new(Session::new(wordcraft_doc::Document::new()), Default::default());
++        app.canvas.paste_event_follows_chord = true;
++        let ctx = egui::Context::default();
++        let mut output = FrameOutput::default();
++        output.fired.push(Fired::new(CommandRef::new("edit.pasteText"), FireSource::Menu, FirePhase::Press, 0.0));
++        app.run_fired(&ctx, &output);
++        assert!(app.status_message().is_some_and(|s| s.text.contains("Cmd+V")), "the menu's paste says what to press");
++
++        let mut content = craft::ui::runtime::commands::ClipContent::default();
++        content.text = Some("pasted".into());
++        let mut fired = Fired::new(CommandRef::new("edit.paste"), FireSource::Key, FirePhase::Press, 0.0);
++        fired.pasted = Some(content);
++        let mut output = FrameOutput::default();
++        output.fired.push(fired);
++        app.run_fired(&ctx, &output);
++        assert!(app.session.doc.plain_text(wordcraft_doc::StoryRef::Body).starts_with("pasted"));
++    }
++
+     /// #7310: unimplemented Word feature catalog commands publish a disabled state so ribbon
+     /// buttons and keytips bound to them resolve disabled instead of falling back to enabled.
+     #[test]
+diff --git a/crates/ui-egui/src/canvas/context_menu.rs b/crates/ui-egui/src/canvas/context_menu.rs
+index 76fb4be..e0b037f 100644
+--- a/crates/ui-egui/src/canvas/context_menu.rs
++++ b/crates/ui-egui/src/canvas/context_menu.rs
+@@ -127,7 +127,9 @@ pub(crate) fn paste_menu_item(app: &mut WordApp, ui: &mut Ui) {
+         row = row.tooltip(craft::ui::contract::TooltipSpec::new(hint.clone()).disabled_text(hint.clone()));
+     }
+     if row.show(ui).ran {
+-        let _ = app.run("edit.paste", json!({}));
++        if app.run("edit.paste", json!({})).is_err() {
++            crate::system_clipboard::explain_menu_paste(app);
++        }
+         refocus_canvas(app, ui);
+     }
+ }
+diff --git a/crates/ui-egui/src/keys/canvas.rs b/crates/ui-egui/src/keys/canvas.rs
+index f87e7fe..05f392b 100644
+--- a/crates/ui-egui/src/keys/canvas.rs
++++ b/crates/ui-egui/src/keys/canvas.rs
+@@ -334,7 +334,10 @@ fn equation_input(app: &mut WordApp, ctx: &egui::Context, pass: &ToolPass, e: &E
+             true
+         }
+         EditorInput::Edit(EditCommand::Paste) => {
+-            if let Ok(Some(t)) = ClipboardHandle::of(ctx).read_text()
++            // The paste event's own text: a browser's clipboard can't be read again after the event.
++            let text =
++                pass.pasted.as_deref().filter(|t| !t.is_empty()).map(str::to_owned).or_else(|| ClipboardHandle::of(ctx).read_text().ok().flatten());
++            if let Some(t) = text
+                 && app.run("equation.type", json!({"text": t})).is_err()
+             {
+                 app.canvas.ime_interrupt_now = true;
+@@ -599,7 +602,7 @@ fn handle_input(app: &mut WordApp, ctx: &egui::Context, pass: &ToolPass, e: &Edi
+             }
+         }
+         EditorInput::Cancel => cancel(app, ctx),
+-        EditorInput::Edit(cmd) => edit_command(app, ctx, *cmd),
++        EditorInput::Edit(cmd) => edit_command(app, ctx, *cmd, pass.pasted.as_deref()),
+         _ => {}
+     }
+ }
+@@ -616,7 +619,9 @@ fn move_input(app: &mut WordApp, mv: NavMove, m: MoveMods) {
+     }
+ }
+ 
+-fn edit_command(app: &mut WordApp, ctx: &egui::Context, cmd: EditCommand) {
++/// `pasted` is the text of the platform's paste event (`ToolPass::pasted`). `fill` pastes it when the installed
++/// clipboard doesn't hold the same text, as in a browser, where only the event can read the clipboard.
++fn edit_command(app: &mut WordApp, ctx: &egui::Context, cmd: EditCommand, pasted: Option<&str>) {
+     match cmd {
+         // The chord runs only what the greyed button would (`command_enabled`): with nothing selected, and for Cut
+         // also where protection or Markdown Source greys the button, it does nothing, silently, rather than put
+@@ -634,7 +639,7 @@ fn edit_command(app: &mut WordApp, ctx: &egui::Context, cmd: EditCommand) {
+             }
+         }
+         EditCommand::Paste => {
+-            let _ = app.run("edit.paste", json!({}));
++            let _ = app.run("edit.paste", crate::system_clipboard::paste_params(pasted));
+         }
+         EditCommand::SelectAll => {
+             let _ = app.run("select.all", json!({}));
+@@ -828,7 +833,7 @@ mod tests {
+         assert!(app.session.sel.is_collapsed());
+         let ctx = egui::Context::default();
+         for cmd in [EditCommand::Copy, EditCommand::Cut] {
+-            edit_command(&mut app, &ctx, cmd);
++            edit_command(&mut app, &ctx, cmd, None);
+             assert!(app.status.is_none(), "{cmd:?}: nothing selected, nothing said");
+             assert_eq!(app.session.doc.plain_text(wordcraft_doc::StoryRef::Body), "Kilns fire clay", "{cmd:?}: the text is untouched");
+         }
+diff --git a/crates/ui-egui/src/keys/tests.rs b/crates/ui-egui/src/keys/tests.rs
+index ea8fb6c..f14061f 100644
+--- a/crates/ui-egui/src/keys/tests.rs
++++ b/crates/ui-egui/src/keys/tests.rs
+@@ -1545,3 +1545,57 @@ fn shift_enter_breaks_the_line_and_enter_starts_a_paragraph() {
+         assert_eq!(paragraphs(&h), start + 1, "table {in_table}: Enter starts a paragraph");
+     }
+ }
++
++/// A focused harness as in a browser: the clipboard can't be read outside the paste event, so only
++/// `Event::Paste` carries the text.
++fn browser_harness() -> H {
++    let mut h = alt_frame_app();
++    h.state_mut().canvas.paste_event_follows_chord = true;
++    h
++}
++
++/// Mod+V in a browser sends the key press and the paste event, in one frame or in two, and a browser
++/// menu's Paste only the event. Each pastes the event's text once, into a blank document too.
++#[test]
++fn a_browser_paste_inserts_the_event_text_once() {
++    for (name, key, same_frame) in [("one frame", true, true), ("two frames", true, false), ("event only", false, true)] {
++        let mut h = browser_harness();
++        let mut events = vec![egui::Event::ModifiersChanged(mod_held())];
++        if key {
++            events.push(key_event(Key::V, true, mod_held()));
++        }
++        if !same_frame {
++            batch_frame(&mut h, std::mem::take(&mut events));
++            assert_eq!(body(h.state()), "", "{name}: the key press alone pastes nothing");
++        }
++        events.push(egui::Event::Paste("first\r\nsecond".into()));
++        batch_frame(&mut h, events);
++        crate::test_harness::frame(&mut h);
++        assert_eq!(body(h.state()).replace('\r', "\n"), "first\nsecond", "{name}");
++        run(&mut h, "edit.undo", json!({}));
++        assert_eq!(body(h.state()), "", "{name}: one undo step");
++    }
++}
++
++/// The browser's clipboard wins over an older copy made in the document.
++#[test]
++fn a_browser_paste_never_inserts_an_older_copy() {
++    let mut h = browser_harness();
++    run(&mut h, "document.setText", json!({"text": "old"}));
++    run(&mut h, "select.all", json!({}));
++    run(&mut h, "edit.copy", json!({}));
++    run(&mut h, "caret.docEnd", json!({}));
++    let held = egui::Event::ModifiersChanged(mod_held());
++    batch_frame(&mut h, vec![held, key_event(Key::V, true, mod_held()), egui::Event::Paste(" new".into())]);
++    crate::test_harness::frame(&mut h);
++    assert_eq!(body(h.state()), "old new");
++}
++
++/// An open equation takes the event's text as well.
++#[test]
++fn a_browser_paste_reaches_an_open_equation() {
++    let mut h = browser_harness();
++    run(&mut h, "insert.equation", json!({"linear": "abc"}));
++    mods_frame(&mut h, mod_held(), vec![egui::Event::Paste("zzz".into())]);
++    assert_eq!(linear(&mut h), "abczzz");
++}
+diff --git a/crates/ui-egui/src/ribbon/home.rs b/crates/ui-egui/src/ribbon/home.rs
+index d09db46..36f1c85 100644
+--- a/crates/ui-egui/src/ribbon/home.rs
++++ b/crates/ui-egui/src/ribbon/home.rs
+@@ -287,7 +287,7 @@ pub(super) fn home(row: &mut RibbonRow<'_>, app: &mut WordApp) {
+     let st = wordcraft_engine::cmd::format::cached_state(&app.session);
+     let flag = |k: &str| st.get(k).and_then(Value::as_bool).unwrap_or(false);
+     row.group(ribbon_group("clipboard", "Clipboard", "paste", Some("edit.clipboardPane")), |ui| {
+-        SplitButton::<u8>::command(
++        let paste = SplitButton::<u8>::command(
+             CommandRef::new("edit.paste"),
+             SplitMenu::Body(Box::new(|ui, _| {
+                 crate::canvas::context_menu::paste_menu_item(app, ui);
+@@ -306,6 +306,9 @@ pub(super) fn home(row: &mut RibbonRow<'_>, app: &mut WordApp) {
+         .icon(IconId::new("paste"))
+         .arrangement(Arrangement::Stacked)
+         .show(ui);
++        if paste.activated {
++            crate::system_clipboard::explain_menu_paste(app);
++        }
+         Stack::new().gap(Gap::Tight).show(ui, |ui, _| {
+             for (icon, label, id) in [("cut", "Cut", "edit.cut"), ("copy", "Copy", "edit.copy")] {
+                 Button::command(CommandRef::new(id))
+diff --git a/crates/ui-egui/src/system_clipboard.rs b/crates/ui-egui/src/system_clipboard.rs
+index 578e12c..068c543 100644
+--- a/crates/ui-egui/src/system_clipboard.rs
++++ b/crates/ui-egui/src/system_clipboard.rs
+@@ -100,6 +100,23 @@ pub(crate) enum PasteFill {
+     Handled(Result<Value, String>),
+ }
+ 
++/// Internal `edit.paste` param: the text of the platform's paste event. [`fill`] removes it; it is
++/// never explicit paste content.
++const PASTE_EVENT_TEXT: &str = "pasteEventText";
++
++/// The params of an `edit.paste` whose platform event carried `pasted`.
++pub(crate) fn paste_params(pasted: Option<&str>) -> Value {
++    pasted.filter(|t| !t.is_empty()).map_or_else(|| serde_json::json!({}), |t| serde_json::json!({PASTE_EVENT_TEXT: t}))
++}
++
++/// Say how to paste where only the platform's paste event carries the clipboard (the web), after a
++/// Paste button or menu row that found nothing.
++pub(crate) fn explain_menu_paste(app: &mut WordApp) {
++    if app.canvas.paste_event_follows_chord {
++        app.status("Can't paste from a button or menu here. Press Cmd+V on a Mac, or Ctrl+V.");
++    }
++}
++
+ /// Add what the system clipboard holds to a paste command's params: its text (the ribbon and
+ /// context-menu Paste send none), its HTML and RTF, and for Paste Special its picture. Params a
+ /// caller already gave are kept. For ordinary desktop Paste, unusable rich formats may leave
+@@ -108,8 +125,33 @@ pub(crate) fn fill(app: &mut WordApp, id: &str, params: &mut Value) -> PasteFill
+     if !is_paste(id) {
+         return PasteFill::Continue;
+     }
+-    let (Some(clip), Some(o)) = (handle(app), params.as_object_mut()) else { return PasteFill::Continue };
++    let Some(o) = params.as_object_mut() else { return PasteFill::Continue };
++    // Taken out first so the internal key never reaches the engine, whatever happens below.
++    let event_text = o.remove(PASTE_EVENT_TEXT).and_then(|v| v.as_str().map(|t| t.replace("\r\n", "\n")));
++    let Some(clip) = handle(app) else {
++        // No clipboard to read: the event's text is all there is to paste.
++        if let Some(t) = event_text
++            && !o.contains_key("text")
++        {
++            o.insert("text".into(), Value::String(t));
++        }
++        return PasteFill::Continue;
++    };
+     let explicit = ["text", "html", "rtf", "picture"].iter().any(|k| o.contains_key(*k));
++    if let Some(event_text) = event_text {
++        let live_text = clip.read_text().ok().flatten().map(|t| t.replace("\r\n", "\n"));
++        if live_text.as_deref() != Some(event_text.as_str()) {
++            // The clipboard can't be read again (a browser), or changed since the event: paste the
++            // event's text and attach nothing stale (HTML, RTF, ownership, pictures).
++            if !o.contains_key("privateClipboard") {
++                o.insert("privateClipboard".into(), Value::Bool(false));
++            }
++            if !o.contains_key("text") {
++                o.insert("text".into(), Value::String(event_text));
++            }
++            return PasteFill::Continue;
++        }
++    }
+     // A caller that captured ownership already (Paste Special's dialog) keeps that value.
+     if !o.contains_key("privateClipboard") {
+         let own = app.clipboard_published && clip.holds_ours();

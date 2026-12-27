@@ -19,7 +19,7 @@ retaining upstream `LICENSE-MIT`, `LICENSE-APACHE`, `NOTICE`,
 - Pinned revision: `261c6192c03d90fe6de6ca2ccd4beae37f865159`
 - Pinned `craft-fonts` revision: `b076417b5880bd4154bd22f00695b1d28c6bea83`
 - Pinned `craft-i18n` revision: `02f5956811881daad9ea25c87501671b1e140a97`
-- Base patches: `001-web-save-and-export.patch`, `002-hidden-unsaved-document-bar.patch`, `003-desktop-save-receipt.patch`
+- Base patches: `001-web-save-and-export.patch`, `002-hidden-unsaved-document-bar.patch`, `003-desktop-save-receipt.patch`, `004-web-paste.patch`
 
 ## What `001-web-save-and-export.patch` changes
 
@@ -43,3 +43,12 @@ dialog. Cancelling, losing the reply, or receiving a reply for an older download
 cannot confirm the current save. The name is for display and does not grant
 access to the destination. Ordinary browsers and embedding pages retain their
 existing file delivery mechanisms.
+
+## What `004-web-paste.patch` changes
+
+1. In v0.21.0, pasting text into a document or equation on the web inserts nothing. The browser only shares the clipboard during its paste event, and WordCraft tried to read it again afterwards. The editor now uses the text from the event. This is adapted from the upstream changes released in WordCraft `v0.22.0`, including [`f2361a5`](https://github.com/storytold/wordcraft/commit/f2361a522ce5da2eef6a16e329f7035935a8fd62). Drop those parts when the pin moves to `v0.22.0` or later.
+2. A paste that arrives while the page does not have focus also keeps its text. This part is local.
+3. **Paste** in the ribbon and in the right-click menu cannot read the browser's clipboard. They now say to press Cmd+V or Ctrl+V. This part is local.
+4. Adds tests for blank documents, one paste per key press, older copies, equations and the menu message.
+
+Formatted text from other programs still pastes as plain text on the web.
