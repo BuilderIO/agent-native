@@ -36,14 +36,13 @@ import {
 import { appClip, openingWindow } from "./store-app-clips";
 import { AppReview } from "./store-app-review";
 import type { RankingRows } from "./store-benchmark-ranking";
-import { editorChoice } from "./store-choices";
 import {
   FeedbackBar,
   hasFeedbackQuotes,
   UserFeedback,
 } from "./store-community";
 import { feedbackFor } from "./store-community-data";
-import { modGuide, guideTitle, type comparisonPage } from "./store-comparison";
+import { modGuide, type comparisonPage } from "./store-comparison";
 import { ComparisonQuestions } from "./store-comparison-questions";
 import {
   desktopSuites,
@@ -96,6 +95,7 @@ import {
   type GradedProduct,
 } from "./store-grade-table";
 import { groupReport } from "./store-group-report-data";
+import { GuideIcon, GuideLinks, useGuideTitle } from "./store-guide-links";
 import {
   Credits,
   FileCompatibility,
@@ -135,13 +135,7 @@ import {
   type OriginalScores,
 } from "./store-scoring";
 import { useStorePath } from "./store-site-flag";
-import {
-  FeatureCard,
-  rowGrid,
-  Shelf,
-  StoreScreenshot,
-  StoreRow,
-} from "./store-tiles";
+import { FeatureCard, Shelf, StoreScreenshot } from "./store-tiles";
 import { comparisonTrial } from "./store-trial-data";
 import { StoreTrial } from "./store-trials";
 type Page = ReturnType<typeof comparisonPage> & {
@@ -186,84 +180,6 @@ const link =
   "inline-flex items-center gap-2 text-sm font-medium text-[var(--b-text-primary)] hover:underline underline-offset-4";
 const researchLinks =
   "flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium [&_a]:underline! [&_a]:underline-offset-4";
-
-function useGuideTitle() {
-  const { locale } = useLocale();
-  const t = useT();
-  return (guide: Comparison) =>
-    guideTitle(
-      guide,
-      locale,
-      guide.slug === "tldraw"
-        ? t("alternatives.diagram.title")
-        : t("alternatives.linkTitle", { product: guide.name }),
-    );
-}
-
-function GuideIcon({ guide }: { guide: Comparison }) {
-  const { locale } = useLocale();
-  const paired =
-    guide.slug === "tldraw" ||
-    (locale === "en-US" &&
-      (editorChoice(guide.slug) ||
-        [
-          "claude-code",
-          "google-chrome",
-          "google-photos",
-          "capcut",
-          "amplitude",
-          "superhuman",
-        ].includes(guide.slug)));
-  return (
-    <span
-      className="relative flex size-11 shrink-0 items-center justify-center"
-      aria-hidden
-    >
-      {paired && (
-        <span className="absolute start-0 top-0">
-          <EvenIcon src={appIcon(guide.cover)} size={31} />
-        </span>
-      )}
-      <span
-        className={
-          paired
-            ? "absolute end-0 bottom-0 rounded-[22%] shadow-sm ring-2 ring-[var(--b-bg-page)]"
-            : undefined
-        }
-      >
-        <EvenIcon src={brandIcon(guide.slug)} size={paired ? 29 : 40} />
-      </span>
-    </span>
-  );
-}
-
-export function GuideLinks({
-  list,
-  orders = {},
-}: {
-  list: Comparison[];
-  /** Left out where the scores aren’t loaded, so names keep the guide’s own order. */
-  orders?: PageOrders;
-}) {
-  const titleFor = useGuideTitle();
-  const path = useStorePath();
-  const t = useT();
-  const { locale } = useLocale();
-  return (
-    <div className={rowGrid}>
-      {list.map((guide) => (
-        <StoreRow
-          key={guide.slug}
-          to={path(guide.path)}
-          icon={<GuideIcon guide={guide} />}
-          name={titleFor(guide)}
-          summary={guideAppNames(guide, locale, orders)}
-          action={t("alternatives.compare")}
-        />
-      ))}
-    </div>
-  );
-}
 
 function GuideCards({
   list,

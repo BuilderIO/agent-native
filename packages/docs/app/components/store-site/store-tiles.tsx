@@ -314,17 +314,22 @@ export function Shelf({
   title,
   headingId,
   action,
+  className,
   children,
 }: {
   title: string;
   headingId?: string;
   action?: ReactNode;
+  className?: string | undefined;
   children: ReactNode;
 }) {
   const id = useId();
   const heading = headingId ?? id;
   return (
-    <section className="flex flex-col gap-4" aria-labelledby={heading}>
+    <section
+      className={`flex flex-col gap-4${className ? ` ${className}` : ""}`}
+      aria-labelledby={heading}
+    >
       <div className="flex items-center justify-between gap-4">
         <h2
           id={heading}
