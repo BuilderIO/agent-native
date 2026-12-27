@@ -75,7 +75,7 @@ const setups: Partial<Record<string, Setup>> = {
     checked: [
       {
         note: [
-          "The version Get installs, code-server 4.150.0 in Agent-Native 0.2.2050, opened local source files in Restricted Mode. An extension listed in Open VSX isn’t proof that it works.",
+          "The version Get installs opens local source files in Restricted Mode. An extension listed in Open VSX isn’t proof that it works.",
         ],
       },
     ],
