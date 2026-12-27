@@ -29,11 +29,13 @@ function findings(markdown: string) {
   let grades = false;
   for (const line of markdown.split("\n")) {
     const heading = /^(#+) (.*)/.exec(line);
-    if (heading) {
-      const level = heading[1].length;
+    const markers = heading?.at(1);
+    const title = heading?.at(2);
+    if (markers && title !== undefined) {
+      const level = markers.length;
       if (skipLevel && level > skipLevel) continue;
-      skipLevel = skipped.test(heading[2]) ? level : 0;
-      if (level <= 2) grades = /^(Grades|Development)$/.test(heading[2]);
+      skipLevel = skipped.test(title) ? level : 0;
+      if (level <= 2) grades = /^(Grades|Development)$/.test(title);
     }
     // The Markdown version expands the timing table into one bullet per task.
     if (skipLevel || /^>/.test(line) || /^- .* · .* · [\d,.]+ ms\b/.test(line))
