@@ -45,7 +45,7 @@ export const wordcraft: AppGuide = {
   ],
   verdict: {
     intro:
-      "WordCraft is a free word processor with familiar Word tabs. If a report has tables and pictures, **will the page numbers still match** when a colleague opens it in Word?",
+      "If a report has tables and pictures, **will the page numbers still match** when a colleague opens it in Word?",
     good: [
       "**Word’s tools are where you expect them.** Look under References for footnotes, Review for tracked changes and Insert for equations.",
       "**See who changed each passage.** Each reviewer gets a color, and you can accept or reject edits one at a time.",
@@ -301,7 +301,8 @@ export const wordcraft: AppGuide = {
     dictation:
       "Word has built-in dictation. In WordCraft, you can try your computer’s dictation tools.",
     "document-translation": "Word can translate a document. WordCraft can’t.",
-    "runs-on-linux": "WordCraft offers a Linux desktop app.",
+    "runs-on-linux":
+      "WordCraft offers a Linux desktop app. We couldn’t confirm whether Microsoft offers a current Linux version of Word.",
     citations: "WordCraft lists APA, MLA, Chicago and IEEE citation styles.",
     "tracked-changes": "Both let you accept or reject each change in a draft.",
     comments: "Both show comments beside the text.",

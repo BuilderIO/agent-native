@@ -56,6 +56,21 @@ export const opencode: AppGuide = {
   tradeoff:
     "Both makers document project instructions, permissions, skills and helper agents. **The biggest difference for overnight work is who keeps a computer running.** Anthropic hosts Claude Code’s cloud schedules.\n\nIts desktop schedules and /loop need your computer on. OpenCode’s server can run elsewhere if you give it access to the project. With OpenCode, your project instructions, permissions and the computer it runs on are yours to look after.",
   notes: {
+    "project-instructions":
+      "Claude Code reads CLAUDE.md, or AGENTS.md in a project without a CLAUDE.md. OpenCode reads both kinds, and uses AGENTS.md if a folder has both.",
+    permissions:
+      "The rules work differently. In OpenCode, the last matching rule wins.",
+    undo: "Claude Code can’t undo a file that only a shell command changed, or most edits by helper agents. OpenCode needs a Git project, and skips ignored files and new files over 2 MB.",
+    "model-choice":
+      "Claude Code can reach other models through a gateway, but Anthropic doesn’t support it. OpenCode works with more than 200 providers and with models on your own computer.",
+    skills: "OpenCode finds the skills in your .claude folder too.",
+    "helper-agents": "OpenCode can give each helper its own model.",
+    "scripts-plugins":
+      "Claude Code runs your scripts through hooks. OpenCode uses plugins.",
+    "scheduled-cloud":
+      "Cloud scheduled tasks run on Anthropic’s infrastructure while your computer is off. Desktop schedules and /loop require your machine. Anthropic calls the cloud tasks a research preview. In OpenCode, scheduled jobs can run while your computer is off if you set up and maintain a separate always-on OpenCode server.",
+    phone:
+      "Claude Code works from the Claude phone app. OpenCode has its own iPhone and Android app.",
     mcp: "Both connect to MCP servers, extra tools the agent can call.",
     "desktop-app":
       "Both have desktop apps, so you can work outside the terminal too.",

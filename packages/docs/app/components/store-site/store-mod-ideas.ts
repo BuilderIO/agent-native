@@ -1,3 +1,4 @@
+import { isPaused } from "./store-content";
 import { storeDestination } from "./store-destination";
 import { offersMods } from "./store-mods-data";
 
@@ -126,4 +127,23 @@ export function modIntro(appId: string, name: string) {
   return modTarget(appId)
     ? `In the Agent-Native desktop app, you can ask AI for changes to ${name}${idea}. To use an existing mod, open one below and get it from its page. Both need an AI account connected to the app.`
     : "Open a mod below and get it in the Agent-Native desktop app. You’ll need an AI account connected to the app.";
+}
+
+/** Note above an app’s mods on its Store listing, including apps whose mods aren’t released yet. */
+export function listingModIntro(
+  appId: string,
+  name: string,
+  pausedNote?: string,
+) {
+  const intro = modIntro(appId, name);
+  if (intro) return intro;
+  if (isPaused(appId))
+    return (
+      "Mods run in the Agent-Native desktop app with an AI account connected." +
+      (pausedNote ? " " + pausedNote : "")
+    );
+  const idea = ideas[appId] ? ", such as " + ideas[appId] : "";
+  return modTarget(appId)
+    ? `In the Agent-Native desktop app, you can ask AI for changes to ${name}${idea}, with an AI account connected. The mods below aren’t available to install yet.`
+    : "Mods run in the Agent-Native desktop app with an AI account connected.";
 }

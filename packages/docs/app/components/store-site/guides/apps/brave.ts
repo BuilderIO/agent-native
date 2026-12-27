@@ -27,6 +27,12 @@ export const brave: AppGuide = {
     "Brave says you can install extensions from the Chrome Web Store. Try the ones you rely on before you move your whole setup.",
   snag: "Brave won’t sync your passwords or tabs through your Google Account. It uses its own sync service.",
   notes: {
+    translate: "Chrome and Brave translate a whole page without an add-on.",
+    profiles:
+      "Chrome gives each profile its own bookmarks, passwords and extensions. Brave does the same.",
+    "tab-groups": "Chrome and Brave call them tab groups.",
+    "reading-list":
+      "Chrome and Brave have a separate reading list for pages saved to read later.",
     "private-windows": "Brave: with an optional Tor window.",
     "chrome-web-store-extensions":
       "Brave says you can install extensions from the Chrome Web Store.",

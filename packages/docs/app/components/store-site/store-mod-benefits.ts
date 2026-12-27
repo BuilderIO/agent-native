@@ -90,7 +90,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "Reopen a formula to change a single term without typing the whole expression again.",
     ],
     howTo:
-      "Choose More tools → Equation, type your LaTeX without dollar signs and press Enter. To revise it, right-click the result and choose Edit equation.",
+      "Choose More tools → Equation, replace the example with the sample below and press Enter. For your own LaTeX, leave out the dollar signs. To revise it, right-click the result and choose Edit equation.",
   },
   "excalidraw-paste-table": {
     intro:
@@ -921,7 +921,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   "figcraft-original-tabs": {
     intro: "**Open each design file in its own tab**.",
     points: [
-      "Files you were just working in stay open while you move between them, ready to return to.",
+      "You can move between open files without reopening any of them.",
     ],
     howTo: "Open a design file; it gets a tab of its own.",
   },
@@ -1074,7 +1074,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     points: [
       "Duplicates and tabs you have left idle stop crowding the tab bar in a single cleanup.",
       "Restoring reopens the saved addresses in new tabs rather than bringing the tabs back as they were, so save unfinished forms before Archive & Close.",
-      "Tabs you are using, pinned, playing sound, or holding unsaved work are left alone.",
+      "Tabs you are using, pinned, playing sound, or flagged for possible unsaved changes are left alone.",
     ],
     howTo:
       "Open Archive idle tabs and choose Archive & Close to close duplicates and idle tabs in one pass.",
@@ -1395,7 +1395,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "Review the results, since rumble and low voices can also trigger the detector. Your audio is never changed.",
     ],
     howTo:
-      "Choose Analyze → Nyquist → Agent Native → Detect plosives. Undo in Audacity removes the label track.",
+      "Under Analyze → Nyquist, open the mod submenu and choose Detect plosives. Undo in Audacity removes the label track.",
   },
   "audacity-tame-sibilance": {
     intro:
@@ -1405,7 +1405,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "The split sits at 5500 Hz unless you change it. Set the reduction to zero to bypass processing, and Undo in Audacity restores the original audio.",
     ],
     howTo:
-      "Choose Effect → Nyquist → Agent Native → Tame sibilance and click Apply.",
+      "Under Effect → Nyquist, open the mod submenu, choose Tame sibilance and click Apply.",
   },
   "lapce-review-changes": {
     intro:
