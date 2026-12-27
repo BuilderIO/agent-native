@@ -4551,7 +4551,7 @@ const ptBR = {
     doesNotApply: "Não se aplica",
     reference: "App de referência",
     referenceNote:
-      "App de referência (—). Esses pontos entram na nota geral, mas não no percentual testado.",
+      "O app original é a referência de compatibilidade e recebe todos os pontos dessa categoria na nota geral. Como não testamos a compatibilidade dele separadamente, essa categoria não entra no percentual testado.",
     borderline: "no limite",
     borderlineNote:
       "{{column}} ({{app}}): Esta nota está no limite. A pontuação varia de {{low}} a {{high}} com uma rodada omitida.",

@@ -932,9 +932,11 @@ it("calls the original the reference for its own file format, without a letter",
   expect(gradeNotesMarkdown(gradeCoverage(other))).not.toContain(referenceNote);
   cleanup();
   const french = render(<GradeTable products={products} />, "fr-FR");
-  expect(await french.findByText(/^Application de référence \(—\)/)).toBe(
-    document.querySelector("details p"),
-  );
+  expect(
+    await french.findByText(
+      /sert de référence pour la compatibilité.*ne compte pas dans le pourcentage testé/,
+    ),
+  ).toBe(document.querySelector("details p"));
 });
 
 // oracle-change: Since December 26, free originals and originals with shared export formats qualify too.

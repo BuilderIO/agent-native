@@ -4279,7 +4279,7 @@ const zhCN = {
     doesNotApply: "不适用",
     reference: "基准应用",
     referenceNote:
-      "基准应用（—）。这部分分数计入总体评分，但不计入已测试的百分比。",
+      "原应用是兼容性的评判基准，因此计算总体评分时，兼容性按满分计。我们没有单独测试它的兼容性，所以这一项不计入已测试的百分比。",
     borderline: "处于临界",
     borderlineNote:
       "{{column}}（{{app}}）：这项评分处于临界。省略一轮计时后，分数在 {{low}} 至 {{high}} 之间。",
