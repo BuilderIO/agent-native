@@ -133,9 +133,9 @@ it.each([
     </>,
   );
   expect(container.querySelector("table")?.textContent).toContain(label);
-  expect(container.textContent?.split(label).length).toBeGreaterThanOrEqual(3);
+  expect(container.textContent.split(label).length).toBeGreaterThanOrEqual(3);
   expect(
-    container.querySelector("table")?.textContent?.includes("small sample"),
+    container.querySelector("table")?.textContent.includes("small sample"),
   ).toBe(n >= 3 && n < 10);
 });
 it("keeps a count back until the reports pass the last check", () => {
