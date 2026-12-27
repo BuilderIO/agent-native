@@ -10,7 +10,6 @@ export const pitchAlternatives: AlternativesGuide = {
       text: "Galaxy pictures: NASA and STScI",
       href: "https://svs.gsfc.nasa.gov/14175",
     },
-    { text: "Open Slide picture: our Agent-Native version." },
   ],
   lead: "If you leave Pitch, can you still **send a client one link and see who opened the deck**?",
   overview:
@@ -53,6 +52,7 @@ export const pitchAlternatives: AlternativesGuide = {
           text: "In Pitch, from one button you could create a link to share with any external party.",
           source: "Figma Forum, 2025",
           url: "https://forum.figma.com/suggest-a-feature-11/easier-sharing-of-presentation-46596",
+          emphasis: "from one button you could create a link",
         },
       ],
       link: ["Visit Pitch", "https://pitch.com/"],
@@ -124,6 +124,13 @@ export const pitchAlternatives: AlternativesGuide = {
         quotes: [
           {
             kind: "good",
+            text: "DeckCraft made pitch decks really easy, and I use them to explain how things work. It's much better than Google Slides, and I actually prefer it.",
+            source: "How-To Geek, 2026",
+            url: "https://www.howtogeek.com/i-ran-a-free-open-source-app-stack-instead-of-microsoft-365-for-a-month/",
+            emphasis: "made pitch decks really easy",
+          },
+          {
+            kind: "good",
             text: "And it's much better at opening pptx files…",
             source:
               "Hacker News, 2026, comparing DeckCraft with LibreOffice and OnlyOffice",
@@ -169,7 +176,7 @@ export const pitchAlternatives: AlternativesGuide = {
           },
           {
             q: "Can Claude or ChatGPT build decks in DeckCraft?",
-            a: "**You can connect an external coding agent.** DeckCraft has no built-in assistant, but its makers say agents can use every button through an MCP connection.",
+            a: "**You can connect an external coding agent.** DeckCraft has no built-in assistant, but DeckCraft says agents can use every button through an MCP connection.",
             sources: [
               [
                 "DeckCraft on agents, the CLI and MCP",
@@ -214,7 +221,7 @@ export const pitchAlternatives: AlternativesGuide = {
           "**Old talks have to be rebuilt.** We found no PowerPoint importer in Open Slide, so even a Pitch deck exported as PowerPoint can’t come in.",
           "**Visit tracking is up to you.** We couldn’t confirm any. If you publish the slides on your own site, you can add your own analytics.",
           "**Team review is clumsy.** One user of the self-hosted version found it hard to tell who left each comment.",
-          "**Nothing checks the layout for you.** In the terminal version, your agent needs a browser tool to see its slides. Without one, text can run past the edge unnoticed, which Pitch’s templates make harder to do.",
+          "**Nothing checks the layout for you.** Without a browser tool, a coding agent in the terminal version can run text past the slide edge unnoticed, which Pitch’s templates make harder to do.",
         ],
         quotes: [
           {
@@ -279,7 +286,7 @@ export const pitchAlternatives: AlternativesGuide = {
     heading: "Will your Pitch decks open?",
     table: {
       takeaway:
-        "Export old Pitch decks to PowerPoint for DeckCraft, and keep the originals in Pitch until you have checked them.",
+        "Export old Pitch decks to PowerPoint for DeckCraft, and **keep the originals in Pitch until you have checked them**.",
       columns: [
         "PowerPoint file (.pptx)",
         "Pitch deck exported to PowerPoint",
@@ -291,7 +298,7 @@ export const pitchAlternatives: AlternativesGuide = {
           cells: [
             { status: "partial", text: "12 of 19 passed" },
             { status: "unknown", text: "Not tried" },
-            "Of 19 PowerPoint files, 12 looked right on the slides we checked, both in DeckCraft’s web edition and back in PowerPoint, with our edit intact. We haven’t tried a deck exported from Pitch.",
+            "Of 19 PowerPoint files, **12 looked right in DeckCraft and back in PowerPoint** with our edit intact. We haven’t tried a deck exported from Pitch.",
           ],
         },
         {

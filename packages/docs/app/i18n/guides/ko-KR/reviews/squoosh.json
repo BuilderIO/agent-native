@@ -9,8 +9,8 @@
       "t": "2026년 12월 · Squoosh 웹 앱"
     },
     "rev:squoosh:intro": {
-      "h": "2d6cdc5c3569",
-      "t": "TinyPNG처럼 Squoosh에서는 브라우저에 사진을 끌어다 놓을 수 있습니다. 저장하기 전에 압축된 파일이 어떻게 보일지 확인할 수 있다는 점이 다릅니다."
+      "h": "ed720687c3e6",
+      "t": "Squoosh는 브라우저에서 사진을 압축하고 원본을 결과물 옆에 보여줍니다. 세밀한 부분이 사라지기 전에 **사진을 얼마나 작게 만들 수 있을까요**?"
     },
     "rev:squoosh:choice": {
       "h": "f772448a6e07",
@@ -57,8 +57,8 @@
       "t": "Squoosh를 사용하면 브라우저에서 사진 용량을 줄이고 저장하기 전에 디테일이 얼마나 손실되는지 확인할 수 있습니다. TinyPNG는 무료 세션당 사진을 최대 20장까지 처리합니다."
     },
     "rev:squoosh:v.intro": {
-      "h": "3b535ef128bc",
-      "t": "Squoosh는 웹사이트 이미지를 작게 만드는 무료 브라우저 도구입니다. **사진 한 장을 자세히 살펴보고 싶을 때 사용하세요.** 사진마다 설정을 고르지 않고 카탈로그를 압축하려면 TinyPNG를 사용하세요."
+      "h": "ed720687c3e6",
+      "t": "Squoosh는 브라우저에서 사진을 압축하고 원본을 결과물 옆에 보여줍니다. 세밀한 부분이 사라지기 전에 **사진을 얼마나 작게 만들 수 있을까요**?"
     },
     "rev:squoosh:v.good[0]": {
       "h": "dbc449ba50f8",
@@ -137,8 +137,8 @@
       "t": "브라우저에 따라 다름"
     },
     "rev:squoosh:compat.table.row[0].c[1]": {
-      "h": "5a3bbfacadcc",
-      "t": "Squoosh는 HEIC 사진을 열 때 브라우저 기능을 사용합니다. Chrome에서 사진이 열리지 않으면 JPEG로 변환하기 전에 Safari에서 시도해 보세요."
+      "h": "ed3be893fd1f",
+      "t": "Squoosh는 브라우저를 통해 HEIC 사진을 엽니다. Chrome에서 사진이 열리지 않으면 JPEG로 변환하기 전에 **Safari에서 먼저 열어 보세요**."
     },
     "rev:squoosh:compat.table.row[1].c[0]": {
       "h": "7ccad76b0c81",
@@ -153,8 +153,8 @@
       "t": "OxiPNG/WebP는 투명도를 유지합니다"
     },
     "rev:squoosh:compat.table.row[2].c[1]": {
-      "h": "521d4932a230",
-      "t": "JPEG는 투명한 배경을 유지할 수 없습니다. Reduce palette가 켜져 있다면 저장하기 전에 가장자리와 색상을 확인하세요."
+      "h": "f88e31f0e954",
+      "t": "**JPEG는 투명한 배경을 유지할 수 없습니다**. Reduce palette가 켜져 있다면 저장하기 전에 가장자리와 색상을 확인하세요."
     },
     "rev:squoosh:story:quality.heading": {
       "h": "1e5ec8d296b9",
@@ -361,8 +361,8 @@
       "t": "Hacker News, 2025"
     },
     "orig:tinypng:plans": {
-      "h": "93148311a36b",
-      "t": "TinyPNG 무료 웹사이트는 한 번에 사진을 최대 20장까지 처리할 수 있고, 사진 한 장당 최대 5 MB까지 지원하며 세 가지 형식 변환 기능을 제공합니다. Web Pro는 월 $3.25, Web Ultra는 월 $12.42이며 둘 다 연간 결제입니다. 2026년 12월 확인."
+      "h": "cb1cef0f6381",
+      "t": "TinyPNG 무료 웹사이트에서는 **세션당 사진을 최대 20장, 사진당 최대 5 MB까지** 처리할 수 있으며, 형식 변환 기능 3가지를 제공합니다.\n\nWeb Pro는 월 $3.25, Web Ultra는 월 $12.42이며, 둘 다 연간 결제입니다. 2026년 12월 확인."
     },
     "orig:tinypng:guideLink": {
       "h": "3b3fe13070f7",

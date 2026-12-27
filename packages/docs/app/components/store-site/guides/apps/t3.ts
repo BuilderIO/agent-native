@@ -45,6 +45,10 @@ export const t3: AppGuide = {
   comparison: "Features: can T3 Code replace Conductor?",
   tradeoff:
     "Both apps let you run agents side by side, review their edits and merge a pull request. **What you give up is Conductor Cloud.** To close your laptop while a job runs, you’ll need to run T3 Code on a different computer or server that stays on.",
+  notes: {
+    "separate-copies":
+      "In T3 Code, you choose a separate copy for each thread or make it the default. Conductor gives each task its own copy automatically.",
+  },
   stories: [
     {
       kind: "story",

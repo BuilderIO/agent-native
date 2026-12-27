@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:pitch:lead": {
-      "h": "ac8e5f012e9e",
-      "t": "PowerPoint ファイルを編集するなら DeckCraft、新しいプレゼンを自分のサイトで公開するなら **Open Slide** を選びましょう。複数人で同時に編集する必要がある場合や、クライアントがどのスライドを読んだか把握したい場合は、Pitchを使い続けましょう。"
+      "h": "779d648501ac",
+      "t": "クライアントに見せる前に、チームで何日もかけてプレゼン資料を磨き上げることがあります。リンクを送ったあと、クライアントが**実際にどのスライドを見たのか**知りたくなるかもしれません。"
     },
     "alt:pitch:overview": {
       "h": "2715cdfa8eb9",
@@ -53,12 +53,12 @@
       "t": "Hacker News、2020年"
     },
     "alt:pitch:orig.rev.q[1].text": {
-      "h": "b633f6f4e638",
-      "t": "Pitch に入るとデフォルトで美しいスライドが用意されていて、美しくするのが簡単なため作業するのが楽しいです。"
+      "h": "9557551a2ff2",
+      "t": "Pitchでは、ボタンひとつで外部の相手と共有するリンクを作成できました。"
     },
     "alt:pitch:orig.rev.q[1].source": {
-      "h": "33361c4b5831",
-      "t": "Hacker News、2020年"
+      "h": "1eab1b91b07f",
+      "t": "Figma Forum, 2025"
     },
     "alt:pitch:orig.rev.link": {
       "h": "87fbe1620b49",
@@ -153,8 +153,8 @@
       "t": "切り替えが途切れ途切れで、遅延があり、想定より滑らかではありません。"
     },
     "alt:pitch:app:deckcraft.rev.q[1].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub、2026年（数には含まれません）"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "alt:pitch:app:deckcraft.rev.qa[0].q": {
       "h": "e5bf055aff2a",
@@ -277,16 +277,16 @@
       "t": "同じセルフホスト版 Open Slide インスタンスで複数人がデッキをレビューすると、どのコメントを誰が残したか分かりにくくなります。"
     },
     "alt:pitch:app:openslide.rev.q[0].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub、2026年（数には含まれません）"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "alt:pitch:app:openslide.rev.q[1].text": {
       "h": "7351ae623c03",
       "t": "現在のエクスポートは視覚的には問題ありませんが、.pptx 生成後に表を編集しづらくします…"
     },
     "alt:pitch:app:openslide.rev.q[1].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub、2026年（数には含まれません）"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "alt:pitch:app:openslide.rev.qa[0].q": {
       "h": "b656a6c0e930",
@@ -385,8 +385,8 @@
       "t": "インポーターが見つからなかった"
     },
     "alt:pitch:compat.table.row[1].c[2]": {
-      "h": "243b3c3796b5",
-      "t": "Open Slide には PowerPoint インポーターが見つからなかったため、それらのデッキを再び始めるつもりでいてください。"
+      "h": "2f8491919779",
+      "t": "Open Slide には**PowerPoint のインポート機能がない**ことがわかったため、そうした資料は作り直すつもりで準備しましょう。"
     },
     "alt:pitch:cred[0].text": {
       "h": "5d7631a1b57c",
@@ -396,13 +396,77 @@
       "h": "d2cff8144ba1",
       "t": "Open Slideの画像：Agent-Native版で作成しました。"
     },
+    "orig:pitch:plans": {
+      "h": "63b1b6346615",
+      "t": "Pitch は**5人まで無料**で、プレゼンテーション数は無制限です。Plus は1人あたり月額 $13、Team は $19、Business は $25 です。いずれも年払いです。詳細な閲覧状況の追跡は Team から利用できます。料金は国によって異なります。2026年12月に確認しました。"
+    },
+    "orig:pitch:guideLink": {
+      "h": "826448302e6b",
+      "t": "Pitch の代替アプリを比較"
+    },
+    "orig:pitch:win.alt": {
+      "h": "5c09954e6c08",
+      "t": "Pitch for Mac で開いた NASA の銀河スライド。左側にサムネイルが表示されています"
+    },
+    "orig:pitch:slides[0].alt": {
+      "h": "90200b6bdbc8",
+      "t": "Pitch for Mac の NASA の銀河スライド。左側にサムネイルがあり、スライドの周囲にいくつかのツールが表示されています。"
+    },
+    "orig:pitch:slides[1].alt": {
+      "h": "50f1735f64b7",
+      "t": "Pitch で銀河スライドのタイトルを選択した状態。上に小さなテキストツールバーが表示されています。"
+    },
+    "orig:pitch:ch[0].fit": {
+      "h": "0ffcd621d33d",
+      "t": "誰とでも無料でリアルタイム編集したい方に"
+    },
+    "orig:pitch:ch[1].fit": {
+      "h": "fed1d41c6886",
+      "t": "Markdown でスライドを書くのが好きな開発者に"
+    },
+    "orig:pitch:ch[2].fit": {
+      "h": "42f8dbcb7451",
+      "t": "Mac、iPhone、iPad で洗練されたプレゼンをしたい方に"
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.heading": {
+      "h": "060957a9c78b",
+      "t": "見出しは枠内に収まりますか？"
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.body": {
+      "h": "a6299492bed5",
+      "t": "**長い見出しは実際のサイズで確認しましょう。** DeckCraft for Mac はインストール済みのフォントを使いますが、アラビア語フォントで問題があったという報告があります。\n\nDeckCraft によると、ウェブエディターではアラビア文字やヘブライ文字の代わりに四角い枠が表示されることがあります。"
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.img[0].alt": {
+      "h": "225bb2a7c88c",
+      "t": "DeckCraft でサムネイル一覧として表示した NASA の資料"
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.credit[0]": {
+      "h": "ca7ded8ee3ac",
+      "t": "NASA と STScI"
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.credit[1]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.credit[2]": {
+      "h": "c7fec40cffde",
+      "t": "認識されないフォント"
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.credit[4]": {
+      "h": "f2c8e4b7f48d",
+      "t": "DeckCraft のウェブフォントと言語サポート"
+    },
     "cmp:pitch:gridIntro": {
       "h": "8e929c999fb0",
       "t": "**Pitchでは複数人が同時に資料を編集できます。** DeckCraftでは既存のPowerPointファイルを開けます。Open Slideでは新しいプレゼンを自分のサイトで公開できます。"
     },
     "cmp:pitch:takeaway": {
-      "h": "037c91c081d8",
-      "t": "**リアルタイム編集やクライアントのフォローアップが必要なら、Pitchを使い続けましょう。** DeckCraftでは訪問状況を追跡できず、Open Slideで追跡できるかも確認できませんでした。\n\nPowerPointファイルを無料で編集して送る必要があるならDeckCraftを選びましょう。コーディングエージェントで新しい資料の下書きを作り、自分のサイトで公開するならOpen Slideが向いています。\n\n料金が一番気になる場合は、まずPitchの無料プランを試してみましょう。"
+      "h": "4fefabfe0963",
+      "t": "**リアルタイム編集や、クライアントが見たスライドの確認が必要なら Pitch を使い続けましょう。** 詳細な追跡には Team 以上が必要です。\n\nDeckCraft には閲覧状況を追跡する機能がなく、Open Slide にもあるかどうか確認できませんでした。\n\nPowerPoint ファイルを無料で編集して送る必要があるなら DeckCraft を選びましょう。新しい資料をコーディングエージェントと一緒に下書きし、自分のサイトで公開したい場合は Open Slide が向いています。\n\n費用を抑えたいなら、まず Pitch の無料プランを試してみましょう。"
     },
     "cmp:pitch:method": {
       "h": "45f27e0a6ae7",
@@ -517,24 +581,24 @@
       "t": "こんにちは、この素晴らしいスライドフレームワークに感謝します。"
     },
     "cmp:pitch:fb[1].q[0].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub、2026年（数には含まれません）"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "cmp:pitch:fb[1].q[1].text": {
       "h": "7bfdbb41628c",
       "t": "open-slide の PDF エクスポーターは、これらについて本当に優れています。"
     },
     "cmp:pitch:fb[1].q[1].source": {
-      "h": "3ecb82319c77",
-      "t": "GitHub、2026年、フォントと影について（数には含まれません）"
+      "h": "33fb81a7a720",
+      "t": "GitHub, 2026, フォントと影について"
     },
     "cmp:pitch:fb[1].q[2].text": {
       "h": "e21e7cbe98aa",
       "t": "現在のエクスポートは視覚的には問題ありませんが、.pptx 生成後に表を編集しづらくします。"
     },
     "cmp:pitch:fb[1].q[2].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub、2026年（数には含まれません）"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "cmp:pitch:fb[2].love": {
       "h": "78335dcdc0c0",
@@ -557,16 +621,16 @@
       "t": "DeckCraft に、そして CLI をスクリプト化しやすくしてくれたことに感謝します。"
     },
     "cmp:pitch:fb[2].q[1].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub、2026年（数には含まれません）"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "cmp:pitch:fb[2].q[2].text": {
       "h": "e1524ecf4c3e",
       "t": "発表者モードで発表し、スライド専用画面だけを共有すると、共有画面にも発表者ノートウィンドウが表示されます…"
     },
     "cmp:pitch:fb[2].q[2].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub、2026年（数には含まれません）"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "cmp:pitch:trial.summary": {
       "h": "cbbf1a0e7df5",

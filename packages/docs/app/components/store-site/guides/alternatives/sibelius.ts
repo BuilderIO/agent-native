@@ -20,14 +20,14 @@ export const sibeliusAlternatives: AlternativesGuide = {
         src: "/store-preview/guides/sibelius-alternatives/sibelius-ultimate-main.webp",
         alt: "Sibelius Ultimate with a score for two guitars open, showing notes and tablature under the Notations tools",
         caption:
-          "The paid Ultimate edition. Sibelius is a trademark of Avid, which has no connection to this guide.",
+          "The paid Ultimate edition showing a two-guitar score with standard notation and tablature.",
         source:
           "https://resources.avid.com/SupportFiles/Sibelius/2025.10/Whats_New_in_Sibelius.pdf",
       },
     ],
     review: {
       intro:
-        "If the conductor wants a change on the morning of a concert, you can make it in the score and check the affected parts. Sibelius Ultimate gives the most control over those parts.",
+        "**Change a note in the score and every linked part updates.** Sibelius Ultimate gives you the most control over how those parts look.",
       good: [
         "**It copes with last-minute changes.** A composer took four full-length musicals to the stage with it, through constant rewrites in rehearsal.",
         "**You can plan turns around rests.** Sibelius Ultimate can place a page break where the player has time to turn and print a warning for a difficult turn.",
@@ -99,10 +99,10 @@ export const sibeliusAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "MuseScore Studio suits teachers, arrangers and community groups, because everyone can open the score without paying. You write it once, and each player gets a part linked to it.",
+          "**MuseScore Studio suits teachers, arrangers and community groups**, because everyone can open the score without paying. You write it once, and each player gets a part linked to it.",
         good: [
           "**A change in the score reaches the parts.** Each player’s part opens in its own tab, linked to the full score. With a string quartet, you can switch straight to the cello part to see what that player will get.",
-          "**You can hand out the parts in one go.** The MuseScore handbook explains how to export each part as a separate PDF without a subscription.",
+          "**You can hand out the parts in one go.** MuseScore Studio documents exporting each part as a separate PDF without a subscription.",
           "**You hear the notes as you enter them.** One musician singled out the playback and how quickly the notes appeared on the page.",
         ],
         bad: [
@@ -168,7 +168,7 @@ export const sibeliusAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "LilyPond suits people who like working in text and will revise the same piece many times. You write notes as letters and words, then LilyPond turns them into the printed page.",
+          "**LilyPond suits people who like working in text** and will revise the same piece many times. You write notes as letters and words, then LilyPond turns them into the printed page.",
         good: [
           "**One text file feeds the score and every part.** Change a note once, and it changes in the full score and in the player’s part.",
           "**The printed page is the main job.** LilyPond aims for the look of traditional classical engraving. It can also keep page turns to long rests, or to places you mark.",
@@ -212,7 +212,7 @@ export const sibeliusAlternatives: AlternativesGuide = {
     heading: "Can another app open my Sibelius score?",
     table: {
       takeaway:
-        "Export MusicXML and a PDF reference before a paid Sibelius edition ends, and test one real score first.",
+        "**Export MusicXML and a PDF reference** before a paid Sibelius edition ends, and test one real score first.",
       columns: ["MusicXML score in", "Parts from the score", "What to expect"],
       rows: [
         {
@@ -220,7 +220,7 @@ export const sibeliusAlternatives: AlternativesGuide = {
           cells: [
             { status: "verified", text: "First reads MusicXML" },
             { status: "partial", text: "Full part control in Ultimate" },
-            "First can’t export MusicXML; Artist and Ultimate can. Avid’s own pages disagree on whether the free edition can edit parts at all.",
+            "**First can’t export MusicXML**; Artist and Ultimate can. Avid’s own pages disagree on whether the free edition can edit parts at all.",
           ],
         },
         {

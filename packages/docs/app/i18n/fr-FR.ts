@@ -5,7 +5,7 @@ export { default as modBenefits } from "./guides/fr-FR/mod-benefits.json";
 const frFR = {
   alternatives: {
     intro:
-      "Trouvez les outils adaptés à votre travail, découvrez ce qui change lors de la migration et les fonctions que vous pouvez ajouter avec des mods.",
+      "Quelle application pourrait remplacer celle que vous utilisez ? Comparez les fonctions et les formats de fichiers pour voir ce qui changerait dans votre travail.",
     linkTitle: "Alternatives à {{product}}",
     hub: "Alternatives open source",
     title: "Alternatives open source à {{product}}",
@@ -175,7 +175,7 @@ const frFR = {
     modsWhat: {
       heading: "Fais fonctionner une application à ta façon",
       intro:
-        "Les mods ajoutent des fonctions à une application ou changent son apparence. Choisis-en un ci-dessous, ou dis à ton agent IA ce que tu veux.",
+        "Plus de place pour une photo ou un nouvel outil dans votre éditeur ? Choisissez un mod ci-dessous ou demandez à votre agent IA de le créer.",
       all: "Tous",
       title: "Personnalisez vos applications open source avec des mods",
       body: "Ajoute un mod créé par quelqu’un d’autre, ou décris la modification voulue et demande à ton agent de la faire. Tu peux retirer un mod quand tu veux, ou partager le tien pour que d’autres l’utilisent. Les mods fonctionnent avec de nombreuses applications gratuites et open source d’Apps et mods.",
@@ -1320,7 +1320,7 @@ const frFR = {
     reviewHeading: "Avis sur {{app}}",
     reviews: "Tests",
     intro:
-      "Parcourez des applications gratuites, open source pour la plupart, et voyez lesquelles vous pouvez modifier avec des mods.",
+      "Recherchez votre application pour trouver des alternatives gratuites. La plupart sont open source et beaucoup acceptent des mods pour ajouter des fonctions.",
     search: "Rechercher une application",
     results: "Résultats",
     more: "Autres applications",

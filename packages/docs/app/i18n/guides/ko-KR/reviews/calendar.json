@@ -5,8 +5,8 @@
       "t": "Agent-Native Calendar 리뷰 2027: Google Calendar에 추가할 만할까요?"
     },
     "rev:calendar:edition": {
-      "h": "72f2560678de",
-      "t": "2026년 12월 검토"
+      "h": "b82c9a8604dc",
+      "t": "2026년 12월 검토. 오픈 소스 버전과 별도로 제공되는 최신 웹 버전입니다."
     },
     "rev:calendar:choice": {
       "h": "707e54a567a8",
@@ -53,8 +53,8 @@
       "t": "Agent-Native Calendar는 Google Calendar와 함께 사용할 수 있는 무료 앱입니다. 누구에게 적합한지, 무엇을 볼 수 있고 보관하는지, Google Calendar만으로 충분한 경우는 언제인지 알아보세요."
     },
     "rev:calendar:v.intro": {
-      "h": "02c4c9a97d39",
-      "t": "**예약 링크만 필요하다면 Google Calendar부터 사용해 보세요.** 무료 개인 계정에도 예약 페이지가 하나 포함되어 있습니다.\n\nAgent-Native Calendar를 써 볼 이유는 Focus Blocks 같은 도구를 기존 일정에 추가할 수 있기 때문입니다. 이 무료 알파 앱은 저희가 만듭니다.\n\n오픈 소스 버전과 별개인 최신 웹 버전을 검토했습니다."
+      "h": "cbe9e0d73eac",
+      "t": "저희가 만든 Agent-Native Calendar는 이미 사용 중인 Google Calendar와 연동되며 Focus Blocks 같은 도구를 추가해 줍니다. Google은 이미 무료 예약 페이지를 제공하므로, **두 번째 캘린더 앱을 열어 볼 만한 이유가 있을까요**?"
     },
     "rev:calendar:v.good[0]": {
       "h": "8a4d12d2d804",
@@ -69,6 +69,10 @@
       "t": "**Google 앱도 계속 함께 사용할 수 있습니다.** 알림을 받으려면 휴대전화에 앱을 두고 알림을 켜 두세요."
     },
     "rev:calendar:v.bad[0]": {
+      "h": "09ff9c869025",
+      "t": "**무료 알파 버전입니다.** 잃어버려도 괜찮은 일정으로 테스트해 보세요."
+    },
+    "rev:calendar:v.bad[1]": {
       "h": "66238042b524",
       "t": "**유료 예약을 받기 전에 확인하세요.** Agent-Native Calendar에서 결제를 받거나 게스트에게 직접 만든 질문을 할 수 있는지 확인하지 못했습니다."
     },

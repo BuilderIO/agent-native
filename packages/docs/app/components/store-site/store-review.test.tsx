@@ -510,3 +510,16 @@ it("shows a review's credits outside Sources and grading, and none when it has n
   assert.isDefined(bare);
   expect(render(bare.id)).not.toContain('id="credits"');
 });
+
+it("says what the original costs once, above the review's price cards", () => {
+  const review = reviews.find((entry) => reviewOriginal(entry).plans);
+  assert.isDefined(review);
+  const markdown = buildReviewPages(
+    guideScore,
+    "https://www.agent-native.com",
+  ).find((entry) => entry.path === review.path)?.markdown;
+  assert.isDefined(markdown);
+  const { plans } = reviewOriginal(review);
+  expect(markdown.split(plans)).toHaveLength(2);
+  expect(markdown).toContain(`## What does it cost?\n\n${plans}\n\n`);
+});

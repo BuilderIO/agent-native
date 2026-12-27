@@ -10,7 +10,8 @@ export const tldrawAlternatives: AlternativesGuide = {
   compatibility: {
     heading: "Can I paste an editable board into Excalidraw?",
     table: {
-      takeaway: "Keep editing the original board in tldraw.",
+      takeaway:
+        "**Keep editing the original board in tldraw**, because neither alternative opens tldraw files.",
       columns: ["Pasted board", "What to expect"],
       rows: [
         {
@@ -24,7 +25,7 @@ export const tldrawAlternatives: AlternativesGuide = {
           app: "AFFiNE",
           cells: [
             { status: "missing", text: "Can’t open tldraw files" },
-            "AFFiNE’s Import list has Markdown, HTML, Notion, Obsidian, Bear, OneNote, Docx and Snapshot, with no tldraw entry. We fed a .tldr board file to its Markdown import in a local workspace and it failed with “No file selected”, leaving no new document.",
+            "AFFiNE’s Import menu **doesn’t list tldraw**, and trying a .tldr file through Markdown import failed without creating a document.",
           ],
         },
       ],
@@ -129,15 +130,22 @@ export const tldrawAlternatives: AlternativesGuide = {
         intro: "",
         good: [
           "**You can rearrange a flowchart without reconnecting the arrows.** When we moved the middle box in a flowchart, both arrows stayed attached.",
-          "**Its makers say they can’t read a live session.** Excalidraw says the drawing is encrypted end to end.",
-          "**You can put the editor in your own product.** Excalidraw uses the MIT license. tldraw’s licensing guide requires a key for live products, including hobby projects.",
+          "**Excalidraw says it can’t read a live session.** Live drawings are encrypted end to end.",
+          "**You can put the editor in your own product.** Excalidraw uses the MIT license, while tldraw requires a license key for live products, including hobby projects.",
         ],
         bad: [
-          "**Free Excalidraw keeps one drawing at a time.** Plus adds a saved list of boards. There are no pages. Saving files is your job.",
-          "**Labels have fewer formatting options.** tldraw documents bold text, lists and links within a label. In Excalidraw you can’t make just one word bold.",
+          "**Free Excalidraw keeps one drawing at a time with no pages.** Plus adds a saved list of boards, so otherwise saving files is your job.",
+          "**Labels have fewer formatting options.** tldraw supports bold text, lists and links within a label, while Excalidraw can’t bold a single word.",
           "**Keep editing existing boards in tldraw.** We lost the boxes and arrows when we pasted the boards into Excalidraw.",
         ],
         quotes: [
+          {
+            kind: "good",
+            emphasis: "my quick go-to option",
+            text: "I tend to switch between different digital boards, and I often find that Excalidraw is my quick go-to option.",
+            source: "TidBITS Talk, 2025",
+            url: "https://talk.tidbits.com/t/dia-browser-debuts-with-contextual-ai-chat-but-arc-users-feel-left-behind/31325/8",
+          },
           {
             kind: "good",
             emphasis: "helps me to express the idea of informality",
@@ -161,6 +169,7 @@ export const tldrawAlternatives: AlternativesGuide = {
           },
           {
             kind: "bad",
+            emphasis: "easier to do manage multiple scenes",
             text: "It would have been great if Excalidraw made it easier to do manage multiple scenes.",
             source: "Hacker News, 2026",
             url: "https://news.ycombinator.com/item?id=47576890",
@@ -221,11 +230,11 @@ export const tldrawAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "AFFiNE puts the board inside your workspace, in Edgeless whiteboard mode, with frames, arrows and notes. We only made the board in the picture; the rest comes from its makers’ docs and code.",
+          "AFFiNE puts an Edgeless whiteboard inside your workspace, with frames, arrows and notes alongside your pages.",
         good: [
           "**Notes and sketches share one doc.** Turn a page into a whiteboard and back, so the plan and the drawing stay together.",
           "**Your boards live in a workspace list.** They can stay on your computer, or up to three people can draw together live in a free cloud workspace.",
-          "**You can run it on your own server.** That’s free for up to ten people. Most of AFFiNE is open source under the MIT license, including the whiteboard. The server and some desktop parts have AFFiNE’s own license, and bigger teams need a paid one.",
+          "**You can run it on your own server**, free for up to ten people. The whiteboard editor is MIT licensed, while the server and some desktop parts use AFFiNE’s own license.",
         ],
         bad: [
           "**Guests need an account to draw.** You invite them by email. A link alone only lets people look.",
@@ -235,7 +244,7 @@ export const tldrawAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can people draw on my AFFiNE board from a link?",
-            a: "Not without joining. Invite people by email to the workspace and they accept to become members. Anyone with the link can view a shared page while logged out.",
+            a: "Not without joining the workspace via an email invite. Anyone with the link can view a shared page while logged out.",
             sources: [
               [
                 "How AFFiNE workspaces work",

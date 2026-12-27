@@ -183,6 +183,22 @@ export const loom: GuideData = {
       },
     ],
   },
+  gridIntro:
+    "**Loom keeps storage, phone recording and transcripts under one roof.** Agent-Native Clips and Cap unlock free timeline trimming, though Clips asks you to connect your own storage and Cap’s free plan is for personal use only.\n\nIf you record on a phone, stay with Loom. Neither free option has a phone screen recorder to download.",
+  links: [
+    {
+      label: "Clips trim action in code",
+      href: "https://github.com/BuilderIO/agent-native/blob/main/templates/clips/actions/trim-recording.ts",
+    },
+    {
+      label: "Clips share password handling",
+      href: "https://github.com/BuilderIO/agent-native/blob/main/templates/clips/actions/update-recording.ts",
+    },
+    {
+      label: "Clips default recording visibility",
+      href: "https://github.com/BuilderIO/agent-native/blob/main/templates/clips/shared/clips-ai-prefs.ts",
+    },
+  ],
   feedback: [
     {
       name: "Loom",
@@ -242,7 +258,7 @@ export const loom: GuideData = {
     ],
   ],
   takeaway:
-    "Try Cap if you want to record and edit on your own computer. Try Agent-Native Clips if you’ve hit Loom’s 25-video limit or don’t want to pay to trim, though it’s in beta and you connect the storage yourself.\n\n**Stay with Loom if you record on your phone or want Loom to look after the videos.**\n\nCap’s free plan is for personal use, so work recordings follow its paid desktop license or Cap Pro.",
+    "**Try Cap if you want to record and edit on your own computer.** Its free plan is for personal use, so work recordings need a paid desktop license or Cap Pro.\n\n**Try Agent-Native Clips if you’ve hit Loom’s 25-video limit or don’t want to pay to trim.** It’s still in beta, and you connect the storage yourself.\n\n**Stay with Loom if you record on your phone** or want Loom to look after your videos.",
   method:
     "We gave Loom a D for Development. Its release list, which we read on December 22, 2026, showed web or Mac updates in only three of the 12 months from December 2025 to November 2026.\n\nWe haven’t graded Loom on Customization.\n\nWhat we say about Loom’s features, plans and prices comes from ScreenOtter’s review of December 10, 2026. Its author tried Loom on a trial and took the plan details from Loom’s price list and help pages.\n\nScreenOtter makes a rival recorder. We didn’t check Loom’s price list ourselves, so look at it before you pay.\n\nFor Agent-Native Clips and Cap we used their public documentation and code, including Cap’s pricing code. Cap’s price table lists unlimited local recordings only for paid plans, although the same page says free ones have no time limit.\n\nClips’ release notes mention recordings longer than five minutes, and an Agent-Native phone app that records camera video. Cap’s code is open under AGPLv3 and MIT, and a copy you build yourself needs no paid license.\n\nWe opened 10 MP4 recordings from Microsoft’s VS Code documentation in the Clips beta file reader in Chrome 159 on Ubuntu 24.04. We tried one of them in Cap, and it opened without a sign-in.\n\nIn Clips, the picture width and height, the duration and three preview frames matched in every file. We didn’t test audio, uploads or Loom links.\n\nFor the picture, we recorded a made-up web page in Cap 0.7.1 on a Mac on December 24, 2026, without signing in. We haven’t used a Loom or Cap account.\n\nWe left sharing a video by link out of the feature table, because we couldn’t check it in Loom. We make Agent-Native Clips.",
 };

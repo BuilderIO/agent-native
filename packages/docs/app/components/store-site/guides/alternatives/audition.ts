@@ -40,10 +40,10 @@ export const auditionAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "Audition puts spectral repair and a full multitrack mixer in one app, so you can fix a bad sound and balance the episode without switching tools.",
+        "**Audition puts spectral repair and a full multitrack mixer in one app**, so you can fix a bad sound and balance the episode without switching tools.",
       good: [
         "**Surgical repair sits right beside the mix.** In the spectral view you can box a single beep under a voice without cutting the whole word, then switch straight to multitrack.",
-        "**Repetitive cleanup can run in batches.** Adobe’s batch tools apply the same edits across a whole folder of recordings, something missing in Audacity 4.0.",
+        "**Repetitive cleanup can run in batches.** Adobe’s batch tools apply the same edits across a whole folder of recordings, something missing in Audacity 4.",
       ],
       bad: [
         "**Even occasional repairs cost a subscription.** Adobe doesn’t sell a one-time license for the current version.",
@@ -96,7 +96,7 @@ export const auditionAlternatives: AlternativesGuide = {
       unique:
         "**Audacity can learn the sound of steady hiss for free.** Its manual recommends selecting a stretch of noise without speech to build a noise profile, then applying noise reduction to the recording. Loud or changing noise won’t come out as cleanly.",
       good: "In Audacity’s spectrogram you can select a beep separately from the voice, just as in Audition. **Audacity 4 lets you select several clips and move, trim or stretch them together**, which helps when you’re arranging a whole show.",
-      bad: "**Audacity’s big redesign left some things behind.** Batch macros, the mixer panel and MIDI tracks are missing in version 4.0, so a weekly folder-processing routine needs checking before an upgrade. The Agent-Native version also leaves out outside plug-ins.",
+      bad: "**Audacity’s redesign left some tools behind.** Batch macros, the mixer panel and MIDI tracks are missing in Audacity 4, so check a weekly folder-processing routine before upgrading. The Agent-Native version also leaves out outside plug-ins.",
       slides: [
         {
           src: "/store-preview/guides/audacity/main-audacity.webp",
@@ -107,14 +107,14 @@ export const auditionAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Audacity is the free choice for recording and tidying up voices. It has no mixer window, so a show with many tracks is easier in Audition or SoundCraft.",
+          "**Audacity is the free choice for recording and tidying up voices.** It has no mixer window, so a show with many tracks is easier in Audition or SoundCraft.",
         good: [
           "**Everyday voice editing is low-friction.** One REAPER user still keeps Audacity for recording voice clips with less hassle, and you can dip music under speech on a volume line.",
-          "**Steady hiss can be reduced for free.** Its manual explains how to sample a stretch of background noise and clean the rest of the recording.",
+          "**Steady hiss can be reduced for free.** Audacity documents sampling a stretch of background noise to clean the rest of the recording.",
           "**It moves cleanly between platforms.** One longtime user runs it across Mac, Windows and Linux.",
         ],
         bad: [
-          "**Version 4.0 leaves out some version 3 tools.** Batch macros, the mixer panel and MIDI tracks aren’t in 4.0, and one teacher couldn’t find the tape-style speed change, so an existing routine may need version 3 for now.",
+          "**Audacity 4 leaves out some version 3 tools.** Batch macros, the mixer panel and MIDI tracks aren’t in Audacity 4, and one teacher couldn’t find the tape-style speed change, so keep version 3 if your routine relies on them.",
           "**Multi-channel mics can hit limits.** One person with an 8-channel microphone could only choose one or two channels in version 4.",
           "**Stability is a recurring complaint.** Users report crashes and lost work, so save backups on long recordings.",
         ],
@@ -174,10 +174,10 @@ export const auditionAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "SoundCraft is a free multitrack mixer for shows and songs whose recordings are already clean. Do your recording and cleanup elsewhere, and keep the originals, because its makers still call it pre-alpha.",
+          "**SoundCraft is a free multitrack mixer** for shows and songs whose recordings are already clean. Do your recording and cleanup elsewhere, and keep the originals, because its makers still call it pre-alpha.",
         good: [
           "**Full mixes and separate stems hold up.** Its maximizer brought a speech-and-music mix up to the loudness we wanted. Separate voice and music files matched the mix as it was before that.",
-          "**Its mixer is documented for full shows.** Its documentation covers track effects chains, shared reverb sends and group faders.",
+          "**Its mixer covers full shows.** Each track takes an effects chain, and SoundCraft documents shared reverb sends and group faders.",
           "**An AI agent can drive the controls.** One audio engineer reported that its MCP link worked smoothly in real workflows.",
         ],
         bad: [
@@ -238,7 +238,7 @@ export const auditionAlternatives: AlternativesGuide = {
     heading: "Can I keep working on my Audition sessions?",
     table: {
       takeaway:
-        "Export a WAV for each track, and check the timing against a reference mix.",
+        "Export a WAV for each track, and **check the timing against a reference mix**.",
       columns: ["Edited WAV files", "Audition session", "What to expect"],
       rows: [
         {
@@ -246,7 +246,7 @@ export const auditionAlternatives: AlternativesGuide = {
           cells: [
             { status: "verified", text: "20 of 20 reopened in Audition" },
             { status: "unknown", text: "Not tried" },
-            "The edits were intact in all 20 short mono recordings. Audacity added very faint noise outside the edited part, too small to see in Audition’s normal view.",
+            "The edits were intact in all 20 short mono recordings. Audacity added **very faint noise outside the edited part**, too small to see in Audition’s normal view.",
           ],
         },
         {

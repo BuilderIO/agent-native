@@ -5,7 +5,7 @@ export { default as modBenefits } from "./guides/de-DE/mod-benefits.json";
 const deDE = {
   alternatives: {
     intro:
-      "Finde passende Werkzeuge, erfahre, was sich beim Wechsel ändert, und entdecke, welche Funktionen du mit Mods ergänzen kannst.",
+      "Welche App könnte deine bisherige ersetzen? Vergleiche Funktionen und Dateiformate und sieh nach, was sich für dich ändern würde.",
     linkTitle: "Alternativen zu {{product}}",
     hub: "Open-Source-Alternativen",
     title: "Open-Source-Alternativen zu {{product}}",
@@ -172,7 +172,7 @@ const deDE = {
     modsWhat: {
       heading: "Passe eine App an deine Arbeitsweise an",
       intro:
-        "Mods geben einer App neue Funktionen oder ändern ihr Aussehen. Hol dir unten einen Mod oder sag deinem KI-Agenten, was du möchtest.",
+        "Mehr Platz für ein Foto oder ein neues Werkzeug im Editor? Wähle unten einen Mod oder bitte deinen KI-Agenten, einen zu erstellen.",
       all: "Alle",
       title: "Open-Source-Apps mit Mods anpassen",
       body: "Füge einen Mod hinzu, den jemand anderes erstellt hat, oder beschreibe die gewünschte Änderung und lass sie von deinem Agenten umsetzen. Du kannst einen Mod jederzeit entfernen oder deinen eigenen mit anderen teilen. Mods funktionieren mit vielen der kostenlosen Open-Source-Apps in Apps & Mods.",
@@ -1315,7 +1315,7 @@ const deDE = {
     reviewHeading: "{{app}} im Test",
     reviews: "Testberichte",
     intro:
-      "Entdecke kostenlose Apps, die meisten davon Open Source, und sieh, welche du mit Mods ändern kannst.",
+      "Suche nach deiner bisherigen App, um kostenlose Alternativen zu finden. Die meisten sind Open Source, viele lassen sich mit Mods erweitern.",
     search: "Apps suchen",
     results: "Ergebnisse",
     more: "Weitere Apps",

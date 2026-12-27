@@ -313,7 +313,7 @@ export const gradeReasons: Partial<
     "T3 Code": {
       Performance: {
         sentence:
-          "We haven’t timed T3 Code and Emdash against each other yet. Our trial runs stopped because of mistakes in our test instructions, not a problem in either app.",
+          "We couldn’t get one set of steps to work the same way in T3 Code and Emdash, so we don’t have times we can compare.",
         status: "Not tested",
       },
     },
@@ -325,7 +325,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t timed T3 Code and Emdash against each other yet. Our trial runs stopped because of mistakes in our test instructions, not a problem in either app.",
+          "We couldn’t get one set of steps to work the same way in T3 Code and Emdash, so we don’t have times we can compare.",
         status: "Not tested",
       },
       "User feedback": {
@@ -1108,7 +1108,7 @@ export const gradeReasons: Partial<
     NoteCraft: {
       Performance: {
         sentence:
-          "We pasted a 90,000-word note into NoteCraft and AFFiNE on Linux, but we haven’t found three jobs we can time fairly in both.",
+          "We pasted a guide of about 176,000 words into NoteCraft on a Mac. All the text arrived, but the page stayed at the top, so our timer couldn’t see when the paste had finished.",
         status: "Can't test yet",
       },
       "User feedback": {
@@ -1155,7 +1155,7 @@ export const gradeReasons: Partial<
     "Adobe Photoshop": {
       Performance: {
         sentence:
-          "We haven’t timed Photoshop yet. In rehearsal, we couldn’t confirm that its window was in front, so the timed rounds haven’t started.",
+          "We haven’t finished timing Photoshop for this comparison yet.",
         status: "Not tested",
       },
     },
@@ -1798,7 +1798,7 @@ export const gradeReasons: Partial<
     "Adobe Photoshop": {
       Performance: {
         sentence:
-          "We haven’t timed Photoshop yet. In rehearsal, we couldn’t confirm that its window was in front, so the timed rounds haven’t started.",
+          "We haven’t finished timing Photoshop for this comparison yet.",
         status: "Not tested",
       },
     },
@@ -2368,7 +2368,7 @@ export const gradeReasons: Partial<
     NoteCraft: {
       Performance: {
         sentence:
-          "We pasted a 90,000-word note into NoteCraft and AFFiNE on Linux, but we haven’t found three jobs we can time fairly in both.",
+          "We pasted a guide of about 176,000 words into NoteCraft on a Mac. All the text arrived, but the page stayed at the top, so our timer couldn’t see when the paste had finished.",
         status: "Can't test yet",
       },
       "User feedback": {
@@ -2533,7 +2533,7 @@ export const gradeReasons: Partial<
     "Adobe Photoshop": {
       Performance: {
         sentence:
-          "We haven’t timed Photoshop yet. In rehearsal, we couldn’t confirm that its window was in front, so the timed rounds haven’t started.",
+          "We haven’t finished timing Photoshop for this comparison yet.",
         status: "Not tested",
       },
     },
@@ -2773,7 +2773,7 @@ export const gradeReasons: Partial<
     "T3 Code": {
       Performance: {
         sentence:
-          "We haven’t timed T3 Code and Emdash against each other yet. Our trial runs stopped because of mistakes in our test instructions, not a problem in either app.",
+          "We couldn’t get one set of steps to work the same way in T3 Code and Emdash, so we don’t have times we can compare.",
         status: "Not tested",
       },
     },
