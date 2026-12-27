@@ -5,8 +5,8 @@
       "t": "Compositor レビュー 2027：Photoshop の代わりになる？"
     },
     "rev:compositor:edition": {
-      "h": "9aadc6b94d87",
-      "t": "テスト実施：2026年12月 · Compositor 2.1.1、一部の確認には1.9.5を使用 · Appleシリコン、macOS 26以降"
+      "h": "eb94f945afd4",
+      "t": "2026年12月に確認 · Apple silicon、macOS 26以降"
     },
     "rev:compositor:intro": {
       "h": "bf8609b03ee3",
@@ -45,8 +45,8 @@
       "t": "機能"
     },
     "rev:compositor:tradeoff": {
-      "h": "6b2676564169",
-      "t": "Compositor には文字、レイヤー、マスク、色調整の機能があります。**元のプロジェクトを残しておきましょう。** Photoshop 形式のコピーでは文字がピクセルに変換され、Curves などの調整レイヤーも失われます。"
+      "h": "27d77016764d",
+      "t": "**修正する場合に備えて、元のプロジェクトを残しておきましょう。** Compositor では文字、レイヤー、マスク、色調補正を編集できますが、Photoshop 用にコピーすると文字はピクセル化され、「Curves」などの調整レイヤーは失われます。"
     },
     "rev:compositor:takeaway": {
       "h": "8a48fb5243e0",
@@ -153,8 +153,8 @@
       "t": "修正にはCompositorのネイティブプロジェクトを使い、完成した画像はPNGで送り、Photoshopとの間でやり取りするPSDはすべて確認してください。"
     },
     "rev:compositor:compat.table.caption": {
-      "h": "787d5987eda5",
-      "t": "テンプレートの確認（19ファイル）にはCompositor 1.9.5を使用し、小さなサンプルPSDの確認（26個中22個）には2.1.1を使用しました。小さなサンプルでは、Photoshopの個別機能が正しく表示されるかを確認しており、大きなプロジェクトの読み込み具合は調べていません。"
+      "h": "0a0bf2aa3b9c",
+      "t": "22個の小さな PSD では、それぞれ Photoshop の機能を1つずつ切り分けて確認しました。元の26個のうち、32ビットファイル3個とアートボード1個は対象外にしました。"
     },
     "rev:compositor:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -169,32 +169,32 @@
       "t": "19個中10個が合格"
     },
     "rev:compositor:compat.table.row[0].c[1]": {
-      "h": "c39c9b59f32e",
-      "t": "19 個のテンプレートのうち 10 個は、Compositor 1.9.5 で見た目が適切で、編集内容を保ったまま Photoshop で開き直せました。**7 個はテクスチャや陰影が失われ**、2 個は色が変わりました。"
+      "h": "ff3413f9a6fd",
+      "t": "19個のテンプレートのうち10個は、Compositor と Photoshop の両方で、編集内容が保たれたまま正しく表示されました。**7個ではテクスチャや陰影が失われ**、2個では色が変わりました。"
     },
     "rev:compositor:compat.table.row[1].c[0]": {
       "h": "997503d55a90",
       "t": "22個中10個が正しく表示"
     },
     "rev:compositor:compat.table.row[1].c[1]": {
-      "h": "ce4371d64f9d",
-      "t": "まず色調整を確認してください。Compositor 2.1.1では、Brightness/Contrast、Exposure、Invert、Thresholdのレイヤーが読み込まれませんでした。Curvesを使っても見た目に変化はありませんでした。32ビットファイル3個とアートボード1つは対象外にしました。"
+      "h": "734af7edea46",
+      "t": "**まず色調補正を確認しましょう。** Compositor では「Brightness/Contrast」、「Exposure」、「Invert」、「Threshold」のレイヤーが反映されず、「Curves」も見た目に変化がありませんでした。"
     },
     "rev:compositor:compat.table.row[2].c[0]": {
       "h": "d3405af2f065",
       "t": "10個中9個が正しく表示"
     },
     "rev:compositor:compat.table.row[2].c[1]": {
-      "h": "cf83db56caa8",
-      "t": "2.1.1 で空のレイヤーを追加した後、10 個中 9 個のコピーは Photoshop でも見た目が適切でした。その 9 個のうち 5 個は編集しにくくなっていました。別のポスターでは、バージョン 1.9.5 によって **文字がピクセルに変換されました**。"
+      "h": "db41207192a8",
+      "t": "空のレイヤーを追加したあとも、10個中9個のコピーは Photoshop で正しく表示されましたが、そのうち5個は編集しにくくなりました。別のポスターでは、Compositor が**文字をピクセル化**しました。"
     },
     "rev:compositor:compat.table.row[3].c[0]": {
       "h": "8cd8a2e671f9",
       "t": "編集可能な状態を維持"
     },
     "rev:compositor:compat.table.row[3].c[1]": {
-      "h": "37126210040a",
-      "t": "1.9.5では、見出しとレイヤーはプロジェクトを閉じて開き直したあとも編集できました。"
+      "h": "e137d6ce385d",
+      "t": "プロジェクトを開き直したあとも、見出しやレイヤーを編集できました。"
     },
     "rev:compositor:story:cutouts.heading": {
       "h": "fd2eff02ddbb",
@@ -381,8 +381,8 @@
       "t": "**公開前に、各行の最後の文字を確認しましょう。** フォントをインストールしていても、Compositor では画面上でも書き出し画像でも NICE が NIC に、LYON が LYO と表示されました。\n\nPhotoshop と PhotoCraft では、どちらの単語もすべて表示されました。文字の多いポスターでは、まず PhotoCraft を試してみましょう。"
     },
     "rev:compositor:st:template-test.advice": {
-      "h": "111b73c8d6d5",
-      "t": "文字が欠けていたら、テキストボックスの幅を広げてください。これで文字は戻りましたが、単語をもう一度中央揃えにする必要がありました。ポスター 1 枚ならすぐ直せますが、複数枚では時間がかかります。"
+      "h": "6e1fa292a121",
+      "t": "テキストボックスの幅を広げると欠けていた文字が戻りましたが、単語をもう一度中央に揃える必要がありました。ポスター1枚ならすぐ直せますが、複数枚だと時間がかかります。"
     },
     "rev:compositor:st:template-test.evidence": {
       "h": "e71770fb5ef9",
