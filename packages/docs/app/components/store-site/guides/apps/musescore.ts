@@ -245,7 +245,7 @@ export const musescore: AppGuide = {
     },
     {
       name: "MuseScore Studio",
-      love: "**You can hear notes as you enter them.** One musician praised the immediate playback and how quickly the notes appeared on the page.",
+      love: "**It can be enough next to paid programs.** One person tried commercial ones and went back to MuseScore.",
       miss: "**Counting beats can interrupt a sketch.** One musician found it hard to experiment while keeping every bar the right length.",
       quotes: [
         {

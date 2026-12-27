@@ -91,12 +91,12 @@ export const wordcraft: AppGuide = {
           app: "Long tables in a PDF",
           cells: [
             { status: "partial", text: "44 pages became 53" },
-            "A 44-page United Nations budget **became 53 pages** in a PDF made from the command line on Mac. Check page references in long tables.",
+            "A 44-page United Nations budget **became 53 pages** in WordCraft’s PDF. Check page references wherever a long table spans several pages.",
           ],
         },
       ],
     },
-    body: "**Check the fonts after changing a theme.** WordCraft replaced theme fonts with fixed ones, so the old typeface may stay in place.\n\nIn a separate check, files saved from the command line still contained the text, comments, footnotes, tables and tracked changes. We didn’t open those copies in Word.",
+    body: "**Check the fonts after changing a theme.** WordCraft replaced theme fonts with fixed ones, so the old typeface may stay in place.",
     evidence: {
       label: "Limits on editing and export",
       href: "https://github.com/storytold/wordcraft/blob/main/docs/gaps.md",
@@ -130,10 +130,10 @@ export const wordcraft: AppGuide = {
       "In WordCraft itself, 5 of the 12 originals looked the way they do in Word. Of those five, four also came back right. For this check we used a WordCraft command that loads the Mac’s own fonts. You have to add it to the toolbar yourself.",
     ],
     [
-      "In an earlier check, we changed and saved published Word files with WordCraft 0.21.0’s command-line tool on a Mac. We inspected the contents of the saved files but didn’t open them in Word. We tested the web edition’s Export menu separately. We also exported a short document to PDF in the Mac app, version 0.21.0.",
+      "In an earlier check, we changed and saved published Word files with WordCraft 0.21.0’s command-line tool on a Mac. We found the text, comments, footnotes, tables and tracked changes inside the saved files. We didn’t open those copies in Word. We tested the web edition’s Export menu separately. We also exported a short document to PDF in the Mac app, version 0.21.0.",
     ],
     [
-      "To check page breaks separately, we compared the command-line tool’s PDFs with PDFs the authors made in Word. Of 22 documents, 18 kept their page count. We couldn’t match the fonts for two additional files, one Arabic and one Chinese. Each gained a page. A ",
+      "To check page breaks separately, we compared PDFs made with WordCraft’s command-line tool on a Mac with PDFs the authors made in Word. Of 22 documents, 18 kept their page count. Long tables stretched a 44-page United Nations budget to 53 pages in WordCraft’s PDF. ONLYOFFICE kept it at 44. We couldn’t match the fonts for two additional files, one Arabic and one Chinese. Each gained a page. A ",
       {
         text: "separate benchmark of 1,000 Word files",
         href: "https://github.com/jandira-tech/neurotic_docx_bench",
@@ -176,7 +176,7 @@ export const wordcraft: AppGuide = {
         },
         {
           text: [
-            "Most documents we edited here looked right when reopened in Word, but only a minority looked right in both apps. In a separate PDF comparison from the command line, long tables stretched a budget from 44 to 53 pages in WordCraft while ONLYOFFICE kept it at 44.",
+            "A report can look right back in Word even if it breaks across pages differently in WordCraft. If you’re sending a PDF, check where long tables start and end.",
           ],
         },
       ],

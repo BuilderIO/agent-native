@@ -920,9 +920,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "figcraft-original-tabs": {
     intro: "**Open each design file in its own tab**.",
-    points: [
-      "You can move between open files without reopening any of them.",
-    ],
+    points: ["You can move between open files without reopening any of them."],
     howTo: "Open a design file; it gets a tab of its own.",
   },
   "figcraft-agent-mentions": {
@@ -1629,7 +1627,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "**Flag fractional edges checks whether shape edges land on whole output pixels at the saved export scale**. It outlines the shapes that do not, so you can fix them before exporting.",
     points: [
-      "Each flagged shape is outlined with its fractional edges marked and a label such as \"left, top 0.5 px\" naming which edges fall between whole output pixels.",
+      'Each flagged shape is outlined with its fractional edges marked and a label such as "left, top 0.5 px" naming which edges fall between whole output pixels.',
       "The status bar counts every flagged object and hovering it lists them all, even when the canvas marks are capped at 500 outlined and 12 labelled shapes.",
       "An edge counts as fractional only when it is more than 0.01 output pixels off a whole pixel from its artboard corner, the check covers visible objects up to 10000 (or your selection), and it uses 1x when no export scale is saved.",
       "Nothing is moved or snapped; press Escape, change the selection or edit the document to clear the marks.",

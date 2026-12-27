@@ -141,8 +141,8 @@
       "t": "Según la ficha, no probado"
     },
     "rev:mail:compat.table.row[0].c[1]": {
-      "h": "e24b46481189",
-      "t": "Nuestra ficha indica que puede usar la cuenta de Gmail que ya tiene. Puede seguir usando Gmail a la vez."
+      "h": "b48e6cc7cf40",
+      "t": "En la ficha indicamos que puede usar la cuenta de Gmail que ya tiene. **Puede seguir usando Gmail junto con esta app**."
     },
     "rev:mail:compat.table.row[1].c[0]": {
       "h": "045a99a97d29",
@@ -157,8 +157,8 @@
       "t": "No confirmado"
     },
     "rev:mail:compat.table.row[2].c[1]": {
-      "h": "e7c56b317946",
-      "t": "No hemos confirmado que permita ver varias cuentas juntas."
+      "h": "0f52c647813f",
+      "t": "**No hemos confirmado que pueda mostrar varias cuentas a la vez**."
     },
     "rev:mail:story:less-noise.heading": {
       "h": "63aa672585a3",

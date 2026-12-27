@@ -240,6 +240,34 @@
       "h": "851a3db30e64",
       "t": "Agent-Native Calendar 이미지: 저희 Focus Blocks 모드를 적용해 표시했습니다."
     },
+    "orig:google-calendar:plans": {
+      "h": "15b4aa275724",
+      "t": "Google Calendar는 Google 계정이 있으면 무료로 사용할 수 있으며, 캘린더 하나와 대조하는 예약 페이지 하나가 포함됩니다. Google Workspace Business Starter도 한도가 같고, Frontline 및 Essentials 요금제에는 예약 페이지가 없습니다. 여러 캘린더 확인, 알림 전송, 결제 접수 기능은 모두 Business Standard에 포함됩니다. 연간 결제 시 1인당 월 $14, 월간 결제 시 $16.80입니다. Google One Premium과 Google AI Pro에는 앞의 두 기능이 포함되지만 결제 기능은 포함되지 않습니다. 미국 가격이며, 2026년 12월에 확인했습니다."
+    },
+    "orig:google-calendar:guideLink": {
+      "h": "d640bd05ac45",
+      "t": "무료 Google Calendar 대안 보기"
+    },
+    "orig:google-calendar:slides[0].alt": {
+      "h": "3f11da797e05",
+      "t": "Google Calendar에서 예약 가능한 시간을 설정하는 방법을 보여 주는 Google의 그림"
+    },
+    "orig:google-calendar:slides[1].alt": {
+      "h": "a8932c400b60",
+      "t": "Google Calendar 예약 페이지를 공유하는 방법을 보여 주는 Google의 그림"
+    },
+    "orig:google-calendar:ch[0].fit": {
+      "h": "d411e8f5b507",
+      "t": "암호화된 캘린더를 원한다면"
+    },
+    "orig:google-calendar:ch[1].fit": {
+      "h": "81ab162b772b",
+      "t": "결제를 받을 수 있는 예약 페이지를 원한다면"
+    },
+    "orig:google-calendar:ch[2].fit": {
+      "h": "951e121b603f",
+      "t": "Google, Outlook, iCloud 캘린더를 함께 사용하려면"
+    },
     "cmp:google-calendar:takeaway": {
       "h": "cf761b92ade0",
       "t": "Google 일정용 무료 데스크톱 캘린더를 원하신다면 **먼저 Thunderbird를 사용해 보세요**. 모드가 마음에 들고 중요한 정보가 없는 Google 계정이 있다면 Agent-Native Calendar를 사용해 보세요. 고객이 예약을 하거나, 예약에 요금을 청구하거나, 휴대전화로 일정을 관리한다면 Google Calendar를 계속 사용하세요."

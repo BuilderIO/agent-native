@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:lucidchart:lead": {
-      "h": "dded5a4af20e",
-      "t": "Un croquis d’équipe peut devenir un diagramme qu’un client souhaite modifier dans Visio. **Jusqu’où un éditeur gratuit peut-il vous mener** sans vous obliger à tout redessiner ?"
+      "h": "3d48a82eea24",
+      "t": "Votre client veut continuer à modifier un diagramme que vous avez créé dans Lucidchart. **Pouvez-vous le transférer dans un éditeur gratuit** sans tout redessiner ?"
     },
     "alt:lucidchart:overview": {
       "h": "72f5856618fb",
@@ -21,24 +21,24 @@
       "t": "**Des icônes soignées sont prêtes à être glissées dans le diagramme.** Lucidchart répertorie des bibliothèques pour les organigrammes et les systèmes cloud, et un utilisateur apprécie ses icônes AWS intégrées. Certaines bibliothèques nécessitent une formule payante."
     },
     "alt:lucidchart:orig.rev.good[1]": {
-      "h": "d684fa7529a4",
-      "t": "**Les données peuvent créer le diagramme à votre place.** Le guide de Lucid indique que même la formule gratuite peut importer une feuille de calcul dans un organigramme ou lire la structure d’une base de données pour en créer les tables."
+      "h": "392b5e94b650",
+      "t": "**Les données peuvent créer le diagramme pour vous.** Même avec l’offre gratuite, vous pouvez transformer une feuille de calcul en organigramme ou importer la structure d’une base de données sous forme de tables."
     },
     "alt:lucidchart:orig.rev.good[2]": {
-      "h": "bcfaa9a87474",
-      "t": "**Les équipes peuvent commenter une étape précise.** Le guide de Lucid décrit la modification en direct et les commentaires épinglés sur les formes, ce qui convient aux révisions formelles."
+      "h": "b6a136ce81da",
+      "t": "**Les équipes peuvent commenter une étape précise.** Pendant que vos collègues modifient le diagramme ensemble, une personne chargée de la révision peut épingler un commentaire sur la forme à retravailler."
     },
     "alt:lucidchart:orig.rev.bad[0]": {
       "h": "22bf4c692b9c",
       "t": "**La formule gratuite est limitée à trois diagrammes modifiables**, donc un usage régulier vous incite à passer à une formule payante."
     },
     "alt:lucidchart:orig.rev.bad[1]": {
-      "h": "983ff7e0b82a",
-      "t": "**L’historique des versions coûte plus cher.** Le tableau des formules de Lucid ne le propose qu’à partir de la formule Team."
+      "h": "26d77b19b622",
+      "t": "**L’historique des versions coûte plus cher.** Il faut l’offre Team ou une offre supérieure."
     },
     "alt:lucidchart:orig.rev.bad[2]": {
-      "h": "739b93e11bab",
-      "t": "**Le travail hors ligne demande un peu d’organisation.** Lucid indique qu’il faut ouvrir un diagramme avant de se déconnecter et garder son onglet ouvert. Vous ne pouvez pas en ouvrir un autre hors ligne."
+      "h": "33c3d53fff01",
+      "t": "**Le travail hors ligne demande un peu de préparation.** Ouvrez le diagramme avant de vous déconnecter et gardez son onglet ouvert. Vous ne pourrez pas en ouvrir un autre hors ligne."
     },
     "alt:lucidchart:orig.rev.q[0].text": {
       "h": "0d2c2c42fee0",
@@ -537,8 +537,8 @@
       "t": "Vos diagrammes Lucidchart s’ouvriront-ils ?"
     },
     "alt:lucidchart:compat.body": {
-      "h": "bfa74c35412d",
-      "t": "**Prévoyez quelques retouches lors du transfert.** Avec draw.io, vous pouvez essayer de copier et coller le diagramme. Dans l’autre sens, Lucidchart peut importer les fichiers draw.io, mais leur modification nécessite un forfait payant. Le transfert dans l’autre sens avec Mermaid nécessite aussi un forfait payant, et les 11 types Mermaid répertoriés par Lucidchart ne comprennent pas les couloirs."
+      "h": "51f47e967583",
+      "t": "**Prévoyez quelques retouches lors du transfert.** Vous pouvez essayer de coller un diagramme dans draw.io, mais nous n’avons pas testé cette méthode.\n\nLucidchart peut importer des fichiers draw.io, mais il faut une offre payante pour les modifier ou réimporter des diagrammes Mermaid. Les couloirs de nage ne figurent pas parmi les 11 types Mermaid répertoriés par Lucidchart."
     },
     "alt:lucidchart:compat.evidence": {
       "h": "4ef987618562",

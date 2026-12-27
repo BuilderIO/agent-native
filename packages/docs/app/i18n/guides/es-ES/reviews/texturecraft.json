@@ -61,8 +61,8 @@
       "t": "**Puede revisar cómo queda la pintura sobre la marcha.** En Mac, un trazo en la textura plana aparece en el modelo 3D, así que puede detectar pronto si una marca está fuera de lugar."
     },
     "rev:texturecraft:v.good[1]": {
-      "h": "2422f90d79c7",
-      "t": "**Puede conseguir un acabado sin usar un pincel.** La herramienta de línea de comandos de TextureCraft combinó materiales, rellenos y máscaras para dar a una cámara una correa de cuero, una lente de cristal y bordes metálicos desgastados."
+      "h": "5aa058b3ad79",
+      "t": "**Puedes crear un acabado sin usar un pincel.** Las capas y las máscaras dieron a nuestra cámara una correa de cuero, una lente de cristal y unos bordes metálicos desgastados. Creamos ese acabado desde la línea de comandos."
     },
     "rev:texturecraft:v.good[2]": {
       "h": "692ef45ae19b",
@@ -73,8 +73,8 @@
       "t": "**Compruebe que se inicia en su PC.** Un usuario de Windows informó de cierres al inicio en versiones anteriores, antes de que los creadores desactivaran una comprobación de memoria que sospechaban que los causaba."
     },
     "rev:texturecraft:v.bad[1]": {
-      "h": "735a67947730",
-      "t": "**Conserve Painter para su biblioteca de materiales.** La guía de archivos de TextureCraft no incluye un importador para los materiales SBSAR ajustables de Adobe."
+      "h": "fe9a2c1131f3",
+      "t": "**Conserva Painter para tu biblioteca de materiales.** No encontramos ninguna forma documentada de importar los materiales SBSAR ajustables de Adobe."
     },
     "rev:texturecraft:v.bad[2]": {
       "h": "55d2a9881297",
@@ -217,16 +217,16 @@
       "t": "Sin lector de SPP"
     },
     "rev:texturecraft:compat.table.row[0].c[1]": {
-      "h": "b0f3d6c0c681",
-      "t": "La herramienta de línea de comandos de TextureCraft rechazó los 12 proyectos de Painter. Su hoja de ruta indica que no hay lector de archivos SPP."
+      "h": "db9215a095dd",
+      "t": "La herramienta de línea de comandos de TextureCraft **rechazó los 12 proyectos de Painter**. Su hoja de ruta indica que no hay ningún lector de SPP."
     },
     "rev:texturecraft:compat.table.row[1].c[0]": {
       "h": "7a312ff52de6",
       "t": "Una capa de relleno, según quienes la crean"
     },
     "rev:texturecraft:compat.table.row[1].c[1]": {
-      "h": "ccba5f67cbfa",
-      "t": "TextureCraft indica que una carpeta de mapas se convierte en una capa de relleno sin las máscaras ni las capas individuales. No lo hemos probado con una exportación de Painter."
+      "h": "6b41d2e04749",
+      "t": "TextureCraft indica que una carpeta de mapas se convierte en una sola capa de relleno **sin las máscaras ni las capas individuales**. No lo hemos probado con una exportación de Painter."
     },
     "rev:texturecraft:compat.table.row[2].c[0]": {
       "h": "a8d1bd49f3ba",
@@ -241,8 +241,8 @@
       "t": "¿Puedo dar un aspecto desgastado a los bordes pintados?"
     },
     "rev:texturecraft:story:wear-and-scratches.body": {
-      "h": "96a84942cd76",
-      "t": "**El generador de desgaste de bordes puede dejar ver el metal bajo la pintura sin que tenga que trazar cada borde.** En el modelo de la cámara, la herramienta de línea de comandos de TextureCraft dejó al descubierto el níquel a lo largo de los bordes de la lente.\n\nHaga el bake del modelo primero y vuelva a comprobarlo si el modelo cambia. La guía de TextureCraft indica que un reloj marca los mapas que necesitan actualizarse.\n\nLa herramienta Metal Edge Wear de Adobe también usa mapas horneados para localizar los bordes."
+      "h": "abb65a3aa221",
+      "t": "**El generador de desgaste de bordes puede mostrar el metal bajo la pintura sin que tengas que trazar cada borde.** En nuestra cámara, la máscara dejó ver el níquel a lo largo de los bordes de la lente.\n\nHornea primero el modelo y vuelve a comprobar el horneado si el modelo cambia. Busca un reloj junto a los mapas que deban actualizarse.\n\nLa herramienta Metal Edge Wear de Adobe también usa mapas horneados para localizar los bordes."
     },
     "rev:texturecraft:story:wear-and-scratches.img[0].alt": {
       "h": "eade9216d864",
@@ -257,8 +257,8 @@
       "t": "¿Puedo pintar a mano sobre el modelo?"
     },
     "rev:texturecraft:story:painting-by-hand.body": {
-      "h": "04056cad839c",
-      "t": "**Va bien para colocar marcas, pero pruebe su propio lápiz antes de depender de él.** Puede pintar sobre la textura plana y ver dónde queda el trazo en el modelo.\n\nEn Mac, una marca de verificación que pintamos sobre la textura plana apareció tanto en el mapa de color exportado como en el de rugosidad. La guía indica que también puede pintar directamente sobre el modelo, que los trazos cruzan las costuras y que no aparecen en la parte posterior.\n\n**La compatibilidad con lápices es más reciente que en Painter.** Las notas de lanzamiento de TextureCraft describen la compatibilidad con la presión en Mac y Linux, pero su guía la descarta en navegadores de escritorio.\n\nUna persona comenta que cuesta cambiar el tamaño del pincel con un lápiz sin cambiar también la dureza. Adobe documenta la presión para el tamaño y el flujo en Painter.\n\nNo hemos probado una tableta en ninguna de las dos aplicaciones."
+      "h": "17ddcbb93752",
+      "t": "**Es útil para colocar marcas, pero prueba tu propio lápiz antes de depender de esta función.** Puedes pintar sobre la textura plana y ver dónde queda el trazo en el modelo.\n\nEn Mac, una marca de verificación que pintamos en la textura plana apareció tanto en el mapa de color como en el de rugosidad exportados. TextureCraft también explica cómo pintar directamente sobre el modelo a través de las costuras sin dejar marcas en la parte posterior.\n\n**La compatibilidad con lápices es más reciente que en Painter.** Las notas de la versión de TextureCraft describen la compatibilidad con la presión en Mac y Linux, pero su guía la descarta en los navegadores de escritorio.\n\nUna persona comenta que es difícil cambiar el tamaño del pincel con un lápiz sin cambiar también la dureza. Adobe documenta la presión para el tamaño y el flujo en Painter.\n\nNo hemos probado una tableta en ninguna de las dos apps."
     },
     "rev:texturecraft:story:painting-by-hand.img[0].alt": {
       "h": "cf92c8009750",
@@ -325,8 +325,8 @@
       "t": "¿Puede Claude u otro agente de IA encargarse de las texturas?"
     },
     "rev:texturecraft:qa[3][1]": {
-      "h": "7a1b0a6b4ad4",
-      "t": "**Un agente puede generar mapas, añadir capas, pintar y exportar.** Usamos la herramienta de línea de comandos de TextureCraft para texturizar la cámara sin un agente. Adobe documenta el uso de scripts de Python en Painter."
+      "h": "5a4baeff5bc3",
+      "t": "**Un agente puede hornear mapas, añadir capas, pintar y exportar.** Texturizamos la cámara sin un agente, así que no hemos comprobado qué tal se le da ese trabajo. Adobe documenta el uso de scripts de Python en Painter."
     },
     "rev:texturecraft:qa[3][2]": {
       "h": "ad745ab45ae5",
@@ -381,24 +381,24 @@
       "t": "TextureCraft muestra el ajuste de OpenColorIO, pero no permite usarlo."
     },
     "rev:texturecraft:note:pen-pressure": {
-      "h": "5845091fe02b",
-      "t": "Adobe documenta el uso de la presión para ajustar el tamaño y el flujo del pincel. En TextureCraft, los navegadores de escritorio no detectan la presión del lápiz. Las apps para Mac y Linux la incorporaron en 0.7.3. No hemos probado un lápiz."
+      "h": "7da4e484ef4f",
+      "t": "Adobe documenta la presión para el tamaño y el flujo del pincel. En TextureCraft, los navegadores de escritorio no admiten la presión del lápiz. Las apps para Mac y Linux sí la admiten. No hemos probado un lápiz."
     },
     "rev:texturecraft:note:alembic-models": {
       "h": "3b125d0159bb",
       "t": "Adobe documenta la importación de mallas Alembic. Painter y TextureCraft importan un solo fotograma. TextureCraft no admite archivos HDF5 antiguos. No se sabe si Painter abre ese formato antiguo."
     },
     "rev:texturecraft:note:layer-masks": {
-      "h": "90a2129bfeeb",
-      "t": "Use una máscara para limitar una capa a una parte del modelo. En la herramienta de línea de comandos de TextureCraft, una máscara mantuvo el cuero por debajo de la parte metálica superior de la cámara."
+      "h": "f19002f3abb6",
+      "t": "Usa una máscara para limitar una capa a una parte del modelo. En nuestra cámara, una máscara mantuvo el cuero por debajo de la parte superior metálica."
     },
     "rev:texturecraft:note:smart-materials": {
-      "h": "4c904d76b510",
-      "t": "Adobe documenta un generador de desgaste de bordes metálicos. La herramienta de línea de comandos de TextureCraft usó una máscara de desgaste de bordes para dejar al descubierto el níquel alrededor de la lente."
+      "h": "e1d40e0a39e8",
+      "t": "Painter ofrece Metal Edge Wear. En TextureCraft, una máscara de desgaste de bordes dejó ver el níquel alrededor de la lente."
     },
     "rev:texturecraft:note:mesh-map-baking": {
-      "h": "25a4fc794352",
-      "t": "El horneado registra detalles como la curvatura de una superficie para que una máscara pueda seguir sus bordes. El modelo de la cámara se horneó con la herramienta de línea de comandos de TextureCraft."
+      "h": "e150e6dfa3c8",
+      "t": "El horneado registra detalles como la curvatura de una superficie para que una máscara pueda seguir sus bordes. Horneamos la cámara antes de añadir desgaste a los bordes."
     },
     "rev:texturecraft:note:export-presets": {
       "h": "849cce6a2f13",

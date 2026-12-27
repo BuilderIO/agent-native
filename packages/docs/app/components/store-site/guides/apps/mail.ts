@@ -13,7 +13,7 @@ export const mail: AppGuide = {
     "Agent-Native Mail is a free, early inbox for the Gmail account you already have, for people who find Gmail’s page too busy and want to move through conversations from the keyboard. Keep Gmail beside it: we haven’t confirmed a phone app, offline mail or several accounts in one list yet, and it is our own app.",
   verdict: {
     intro:
-      "Agent-Native Mail is an early inbox for the Gmail account you already have. We make it. **Can a quieter list handle your mail, or do you still need Gmail beside it?**",
+      "**Can a quieter list handle your mail, or do you still need Gmail beside it?** We make this early inbox for the Gmail account you already have.",
     good: [
       "**You can keep your address.** Our Mail page says you can use the Gmail account you already have.",
       "**You can work from the keyboard.** Move through conversations with j and k or the arrow keys, and see the thread as you reply.",

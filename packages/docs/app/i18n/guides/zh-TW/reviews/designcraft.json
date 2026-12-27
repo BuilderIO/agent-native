@@ -9,8 +9,8 @@
       "t": "2026 年 12 月 · 我們試用了 Get 安裝的 0.22.0 網頁版，以及 DesignCraft 的 0.23.0 命令列工具。"
     },
     "rev:designcraft:intro": {
-      "h": "4e95ed912807",
-      "t": "DesignCraft 提供熟悉的工具，讓您在多個頁面上編排文字和圖片。它能不能取代 InDesign，取決於誰需要編輯完成的版面。"
+      "h": "ec7c8b677616",
+      "t": "一篇雜誌文章剛好排滿最後一欄。另一位設計師用 InDesign 重新開啟版面時，**整篇文章還排得下嗎？**"
     },
     "rev:designcraft:choice": {
       "h": "c0d2c0586cd2",
@@ -53,8 +53,8 @@
       "t": "DesignCraft 是製作電子報、雜誌和書籍的免費 InDesign 替代方案。它很適合發佈 PDF，但要分享可編輯的版面就比較麻煩。"
     },
     "rev:designcraft:v.intro": {
-      "h": "6f9351a21972",
-      "t": "DesignCraft 能輕鬆讓整本雜誌的風格一致，從標題到文字環繞照片的方式都能統一。如果您會自行發佈 PDF，它很適合您；如果客戶需要繼續用 InDesign 編輯，選它就有風險。"
+      "h": "ec7c8b677616",
+      "t": "一篇雜誌文章剛好排滿最後一欄。另一位設計師用 InDesign 重新開啟版面時，**整篇文章還排得下嗎？**"
     },
     "rev:designcraft:v.good[0]": {
       "h": "7db000aded2b",

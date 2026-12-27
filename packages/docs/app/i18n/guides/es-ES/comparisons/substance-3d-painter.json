@@ -105,12 +105,12 @@
       "t": "**El desgaste puede seguir los bordes.** En un modelo de cámara, la herramienta de línea de comandos de TextureCraft dejó metal al descubierto alrededor de los bordes de la lente."
     },
     "alt:substance-3d-painter:app:texturecraft.rev.good[1]": {
-      "h": "025ff1ae4677",
-      "t": "**Las pinceladas no se detienen en las costuras.** La guía de TextureCraft dice que una pincelada continúa a través de los sitios donde se corta la textura plana, y no marcará el lado lejano de tu modelo."
+      "h": "19bea17948c5",
+      "t": "**Pinte a través de una costura de una sola pasada.** TextureCraft indica que el pincel sigue la superficie y cruza los cortes de la textura plana sin dejar marcas en el lado opuesto del modelo."
     },
     "alt:substance-3d-painter:app:texturecraft.rev.good[2]": {
-      "h": "5ddd2bc9c252",
-      "t": "**Un agente de IA también puede ayudar.** La guía de TextureCraft dice que un agente puede hornear mapas, añadir capas, pintar y exportar, lo que ayuda si tienes treinta cajas que terminar igual."
+      "h": "cb3a07ad6fd7",
+      "t": "**Un agente puede repetir un acabado en varios objetos.** TextureCraft incluye hornear mapas, añadir capas, pintar y exportar entre las tareas que puede realizar un agente. Terminamos la cámara sin usar uno."
     },
     "alt:substance-3d-painter:app:texturecraft.rev.bad[0]": {
       "h": "c49b1e427a11",
@@ -361,8 +361,8 @@
       "t": "Importación por capa de relleno no probada"
     },
     "alt:substance-3d-painter:compat.table.row[1].c[2]": {
-      "h": "57fbfb6e2c04",
-      "t": "Sus creadores dicen que una carpeta de mapas de textura se importa como una capa de relleno, dejando atrás las capas y máscaras originales. No hemos probado esto con una exportación de Painter."
+      "h": "7c1d32e98486",
+      "t": "Sus creadores dicen que una carpeta de mapas de textura se importa como una sola capa de relleno, **dejando atrás las capas y máscaras originales**. No lo hemos probado con una exportación de Painter."
     },
     "alt:substance-3d-painter:compat.table.row[2].c[0]": {
       "h": "4562eafefbaf",

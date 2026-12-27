@@ -129,7 +129,6 @@ export function modIntro(appId: string, name: string) {
     : "Open a mod below and get it in the Agent-Native desktop app. You’ll need an AI account connected to the app.";
 }
 
-/** Note above an app’s mods on its Store listing, including apps whose mods aren’t released yet. */
 export function listingModIntro(
   appId: string,
   name: string,
