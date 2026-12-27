@@ -149,7 +149,7 @@ export function comparisonPage(
   const shot = withoutPictures((primary ?? cover.cover).id)
     ? undefined
     : (choice?.artwork ??
-      appScreenshots(primary ?? cover.cover).at(0) ??
+      (primary && appScreenshots(primary).at(0)) ??
       cover.shot);
   return {
     title,
