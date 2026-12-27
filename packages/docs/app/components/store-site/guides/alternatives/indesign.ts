@@ -12,14 +12,6 @@ export const indesignAlternatives: AlternativesGuide = {
   original: {
     intro:
       "InDesign brings **long documents, print preparation and client reviews together** in one app.",
-    slides: [
-      {
-        src: "/store-preview/workflows/indesign-window.webp",
-        width: 2804,
-        height: 2156,
-        alt: "A page of colored circles and squares in InDesign, with one square selected and its settings on the right",
-      },
-    ],
     review: {
       intro:
         "InDesign makes it easier to keep a book consistent across chapters and collect comments without passing copies around.",
