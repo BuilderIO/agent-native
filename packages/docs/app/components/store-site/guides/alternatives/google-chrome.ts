@@ -306,12 +306,25 @@ export const googleChromeAlternatives: AlternativesGuide = {
       },
     },
     firefox: {
+      keepsWindow: true,
       intro:
         "**Firefox is a free open-source browser not built on Chrome’s engine.** It uses its own add-ons, not the Chrome Web Store.",
       slides: [
         {
           src: "/store-preview/guides/google-chrome/firefox-earth.webp",
           alt: "Firefox on macOS open on NASA's Earth page, with the Earth tab and science.nasa.gov address bar visible above a photo of Earth from space beside the words Earth, Your home. Our mission.",
+          width: 2312,
+          height: 1636,
+        },
+        {
+          src: "/store-preview/guides/google-chrome/firefox-moon-readerview.webp",
+          alt: "Firefox on macOS in Reader View on NASA's Moon page, with Earth, Mars and Earth's Moon tabs and the science.nasa.gov address bar above the article Earth's Moon by Caela Barry and its Reader View controls on the left",
+          width: 2312,
+          height: 1636,
+        },
+        {
+          src: "/store-preview/guides/google-chrome/firefox-mars.webp",
+          alt: "Firefox on macOS with Earth and Mars tabs open on NASA's Mars page, with the science.nasa.gov address bar visible above a close-up photo of Mars and text calling it the fourth planet from the Sun",
           width: 2312,
           height: 1636,
         },
