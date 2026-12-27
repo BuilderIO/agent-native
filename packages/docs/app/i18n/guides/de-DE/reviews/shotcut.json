@@ -85,12 +85,12 @@
       "t": "Ein Reisevideo in Shotcut mit einem Kontrastfilter links, einem verschneiten Fjord mit dem Titel Arctic Norway in der Vorschau sowie Titeln, Videomaterial und Musik in der Zeitleiste"
     },
     "rev:shotcut:slides[0].alt": {
-      "h": "63db6670c378",
-      "t": "Ein Reisefilm in Shotcut mit einem Kontrastfilter links, einem verschneiten Fjord mit dem Titel Arctic Norway in der Vorschau sowie Titeln, Filmmaterial und Musik auf der Zeitleiste"
+      "h": "97c5723802de",
+      "t": "Shotcut mit seinen Farbtools neben einem gefrorenen Wasserfall"
     },
     "rev:shotcut:slides[1].alt": {
-      "h": "97c5723802de",
-      "t": "Shotcut mit seinen Farbwerkzeugen neben einem gefrorenen Wasserfall"
+      "h": "63db6670c378",
+      "t": "Ein Reisevideo in Shotcut mit einem Kontrastfilter links, einem verschneiten Fjord mit dem Titel Arctic Norway in der Vorschau sowie Titeln, Videomaterial und Musik in der Zeitleiste"
     },
     "rev:shotcut:slides[2].alt": {
       "h": "e263fb3247cb",
@@ -652,18 +652,6 @@
       "h": "0d676b1c21f4",
       "t": "ein vertikales Projekt, in dem ein breiter Clip vergrößert wurde, bis er den ganzen Bildausschnitt ausfüllt"
     },
-    "rev:shotcut:slides[0].credit[0]": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
-    },
-    "rev:shotcut:slides[0].credit[1]": {
-      "h": "ccb21f20e016",
-      "t": "Kevin MacLeod"
-    },
-    "rev:shotcut:slides[1].credit.text": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
-    },
     "rev:shotcut:slides[2].clip.alt": {
       "h": "e263fb3247cb",
       "t": "Fünfzehnsekündiger Hochformat-Export von Shotcut eines fiktiven Fähren-Clips."
@@ -707,6 +695,18 @@
     "hl:shotcut[3].source": {
       "h": "7d4eb243f324",
       "t": "Linux App Store, Mai 2026"
+    },
+    "rev:shotcut:slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:shotcut:slides[1].credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:shotcut:slides[1].credit[1]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
     }
   }
 }

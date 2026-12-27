@@ -96,14 +96,6 @@
       "h": "681f53b233c3",
       "t": "ComfyUIs Schritt zum Ändern der Größe neben dem kleineren Schmetterlingsfoto"
     },
-    "rev:comfyui:slides[0].alt": {
-      "h": "681f53b233c3",
-      "t": "ComfyUIs Schritt zum Ändern der Größe neben dem kleineren Schmetterlingsfoto"
-    },
-    "rev:comfyui:slides[0].caption": {
-      "h": "d72a97fc6381",
-      "t": "Kein KI-Modell verwendet."
-    },
     "rev:comfyui:perf": {
       "h": "76e28c65c12a",
       "t": "**Planen Sie auf einem Mac wie unserem für beide Apps mindestens eine Minute pro Bild ein.** InvokeAI erstellte das erste Bild etwa 13 Sekunden schneller als ComfyUI. Die Bearbeitung eines vorhandenen Bildes dauerte in beiden Apps ungefähr gleich lang.\n\nWir haben die Bildgenerierung und Bearbeitungen gemessen, nicht die Reaktionszeit der Bedienelemente. Der Vergleich schließt Midjourney und die modifizierte ComfyUI-Kopie aus, die Get installiert."
@@ -205,8 +197,8 @@
       "t": "Können Sie einen alten Workflow erneut öffnen?"
     },
     "rev:comfyui:story:recipe-in-picture.b[0].t[0]": {
-      "h": "f25d1d2aee04",
-      "t": "**Ja, ziehst du eine ComfyUI-PNG-Datei auf die Arbeitsfläche, wird der Workflow wiederhergestellt**, sofern die Metadaten noch in der Datei enthalten sind. Ein Nutzer berichtete, ein vollständiges Layout geladen zu haben, indem er einen Screenshot aus der Dokumentation in den Editor zog."
+      "h": "58f98eee4cde",
+      "t": "**Ja, ziehst du eine ComfyUI-PNG-Datei auf die Arbeitsfläche, wird ihr Workflow wiederhergestellt**, sofern die Metadaten noch in der Datei enthalten sind. Ein Nutzer berichtete, ein vollständiges Layout einfach dadurch geladen zu haben, dass er einen Screenshot aus der Dokumentation in den Editor zog. Wir haben eine gespeicherte PNG-Datei auf eine leere Arbeitsfläche fallen lassen, und alle sechs Boxen kamen mit ihren Einstellungen zurück, die Ergebnisboxen blieben leer, bis Run ausgeführt wurde."
     },
     "rev:comfyui:story:many-pictures.heading": {
       "h": "e421f94f429c",
@@ -376,13 +368,9 @@
       "h": "9cf53fde9ae0",
       "t": "Dieses kleine Beispiel ändert nur die Größe eines Fotos und benötigt daher kein KI-Modell. Ein Bild aus Text zu erstellen, erfordert mehr Kästchen und eine mehrere Gigabyte große Modelldatei."
     },
-    "rev:comfyui:story:recipe-in-picture.b[1].t[0]": {
+    "rev:comfyui:story:recipe-in-picture.b[2].t[0]": {
       "h": "b8f4283aff36",
       "t": "Bewahre das Originalfoto, die Modelle und Erweiterungen zusammen mit der PNG-Datei auf, denn der Workflow gibt ComfyUI nur an, welche Dateien verwendet werden sollen. Entferne die Metadaten aus geteilten Kopien, wenn deine Prompts und Einstellungen privat bleiben sollen."
-    },
-    "rev:comfyui:story:recipe-in-picture.b[2].t[0]": {
-      "h": "d380f4f30f7d",
-      "t": "Wir haben das erneute Öffnen eines Workflow-PNGs nicht selbst getestet. Du kannst einen Workflow auch als JSON exportieren, um ihn zu teilen oder Änderungen nachzuverfolgen."
     },
     "rev:comfyui:story:many-pictures.b[1].t[0]": {
       "h": "0a1b1ee01fe1",
@@ -527,6 +515,14 @@
     "hl:comfyui[4].source": {
       "h": "7067f92c033f",
       "t": "Level1Techs, 2025"
+    },
+    "rev:comfyui:story:recipe-in-picture.b[1].img[0].alt": {
+      "h": "048c287a5fac",
+      "t": "ComfyUI nach dem Ablegen der gespeicherten Schmetterlings-PNG-Datei: sechs wiederhergestellte Boxen mit ihren Einstellungen und leere Ergebnisboxen bis Run"
+    },
+    "rev:comfyui:story:recipe-in-picture.b[3].t[0]": {
+      "h": "99d424e17670",
+      "t": "Du kannst einen Workflow auch als JSON exportieren, um ihn zu teilen oder Änderungen zu verfolgen."
     }
   }
 }

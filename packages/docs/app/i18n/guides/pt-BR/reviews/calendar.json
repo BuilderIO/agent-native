@@ -140,10 +140,6 @@
       "h": "1d88f3465839",
       "t": "**É mais fácil encontrar uma hora e meia livre do que mantê-la assim.** O mod opcional Focus Blocks foi criado para sugerir intervalos de 90 minutos na sua semana.\n\nNão o testamos nem confirmamos se o Agent-Native Calendar pode recusar convites por você. O horário de foco do Google pode fazer isso em contas elegíveis de trabalho e escola."
     },
-    "rev:calendar:story:focus-time.img[0].alt": {
-      "h": "f00538e19e98",
-      "t": "Uma semana de trabalho no Agent-Native Calendar, com três blocos de foco sugeridos na parte inferior"
-    },
     "rev:calendar:qa[0][0]": {
       "h": "b6466b696a7c",
       "t": "O Agent-Native Calendar é gratuito?"

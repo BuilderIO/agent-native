@@ -45,8 +45,8 @@
       "t": "**Choisissez PostHog si les ingénieurs cherchent à résoudre des problèmes dans votre parcours d’inscription.** Ils peuvent consulter les enregistrements, attribuer les erreurs et tester une correction avec un indicateur de fonctionnalité.\n\nAvant de changer d’outil, estimez le coût en fonction de la part d’événements liés à des personnes identifiées.\n\n**Gardez Amplitude si l’équipe s’appuie déjà sur ses tableaux de bord** et si l’offre gratuite répond à vos besoins. Vous pouvez enregistrer davantage de visites gratuitement et vous n’aurez pas à recréer ces graphiques."
     },
     "rev:posthog:feedback": {
-      "h": "e783d2ab1f00",
-      "t": "Nous avons consulté la documentation des éditeurs pour les fonctionnalités, les prix et les limites de migration de PostHog Cloud et d’Amplitude. Amplitude a publié les illustrations de l’entonnoir et du paiement.\n\nLes avis des utilisateurs excluent les suivis de bogues. Dernière mise à jour : décembre 2026."
+      "h": "01a5f8a71b39",
+      "t": "Nous avons utilisé la documentation des éditeurs pour les fonctionnalités, les prix et les limites de migration de PostHog Cloud et d’Amplitude. Amplitude a publié l’illustration de l’enregistrement utilisée ici ; l’image de l’entonnoir PostHog est une capture réalisée sur notre propre serveur exécutant le projet de démonstration de PostHog avec des données d’exemple.\n\nLes avis des utilisateurs excluent les suivis de bogues. Dernière mise à jour : décembre 2026."
     },
     "rev:posthog:desc": {
       "h": "4702869fd8d3",
@@ -129,12 +129,12 @@
       "t": "PostHog peut-il me montrer où les personnes abandonnent ?"
     },
     "rev:posthog:story:funnels.body": {
-      "h": "9602585cbac9",
-      "t": "**Oui, et vous pouvez passer d’un abandon à l’enregistrement de ce qui s’est passé.** PostHog relie un entonnoir, par exemple consultation du produit, ajout au panier puis paiement, aux enregistrements de session des personnes qui ont abandonné.\n\nCela évite à un ingénieur de devoir deviner quelle page examiner.\n\n**Ne vous attendez pas à ce que vos chiffres correspondent d’emblée à ceux d’Amplitude.** PostHog ignore les étapes terminées après la date de fin du graphique. Ainsi, une inscription commencée vendredi et terminée samedi n’apparaît pas dans un graphique qui se termine vendredi. Vérifiez la période avant de signaler une baisse des inscriptions."
+      "h": "98998e3d4b8a",
+      "t": "**Oui, et vous pouvez passer d’un abandon à l’enregistrement de ce qui s’est passé.** PostHog relie un entonnoir, par exemple consultation du produit, ajout au panier puis paiement, aux enregistrements de session des personnes qui ont abandonné. Dans le graphique de la page d’accueil à l’inscription de PostHog lui-même (données d’exemple), 403 personnes ont consulté la page d’accueil, 42 ont atteint la page d’inscription et 21 se sont inscrites, si bien que l’abandon le plus important est visible avant même l’ouverture d’un enregistrement.\n\nCela évite à un ingénieur de devoir deviner quelle page examiner.\n\n**Ne vous attendez pas à ce que vos chiffres correspondent d’emblée à ceux d’Amplitude.** PostHog ignore les étapes terminées après la date de fin du graphique, si bien qu’une inscription commencée le vendredi et convertie le samedi disparaît d’un graphique se terminant le vendredi. Vérifiez la période avant que quiconque ne signale une baisse des inscriptions."
     },
     "rev:posthog:story:funnels.img[0].alt": {
-      "h": "a9f5c4554728",
-      "t": "Illustration d’Amplitude montrant un entonnoir de conversion, de la page d’accueil à la mise à niveau."
+      "h": "560c111a679d",
+      "t": "Un graphique PostHog montrant combien de personnes sont passées de la page d'accueil à la page d'inscription puis se sont inscrites"
     },
     "rev:posthog:story:experiments.heading": {
       "h": "ef58d47ad43e",
@@ -181,8 +181,8 @@
       "t": "PostHog peut-il me montrer ce qui n’a pas fonctionné ?"
     },
     "rev:posthog:story:session-replay.body": {
-      "h": "ee256c0d9b32",
-      "t": "**Oui, mais vérifiez ce qui est enregistré avant de l’activer pour vos clients.** Un enregistrement s’affiche à côté d’une liste chronologique d’événements, ce qui vous permet de voir ce qu’une personne a fait juste avant une erreur.\n\nPar défaut, PostHog et Amplitude masquent ce que les personnes saisissent dans les formulaires, mais le reste du texte sur la page peut apparaître.\n\nEssayez d’abord sur une page de test avec des données fictives."
+      "h": "21db62d41b7a",
+      "t": "**Oui, mais vérifiez ce qui est enregistré avant de l’activer pour vos clients.** Un enregistrement se lit à côté d’une liste chronologique d’événements, ce qui vous permet de voir ce qu’une personne a fait juste avant une erreur.\n\nPar défaut, PostHog et Amplitude masquent ce que les personnes saisissent dans les formulaires, tandis que le reste du texte de la page peut toujours apparaître.\n\nEssayez d’abord sur une page de test avec des données fictives. L’image présentée ici est l’illustration de relecture d’Amplitude elle-même, et non un écran de PostHog ; considérez-la comme une indication de la forme de la fonctionnalité plutôt que de la marque."
     },
     "rev:posthog:story:session-replay.img[0].alt": {
       "h": "302749f4e56e",
@@ -503,6 +503,10 @@
     "hl:posthog[3].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News, 2026"
+    },
+    "rev:posthog:story:funnels.img[0].detail": {
+      "h": "dfc7cec91641",
+      "t": "Entonnoir de la page d’accueil à l’inscription (données d’exemple)"
     }
   }
 }

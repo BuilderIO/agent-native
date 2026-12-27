@@ -85,16 +85,12 @@
       "t": "LibreCAD에서 방 이름과 간이 차고가 표시된 침실 3개 주택 도면, Layer Tree에서 유리창 레이어를 강조한 모습"
     },
     "rev:librecad:slides[0].alt": {
-      "h": "96644ed64e72",
-      "t": "LibreCAD에서 방 이름과 간이 차고가 표시된 침실 3개 주택 도면, Layer Tree에서 유리창 레이어를 강조한 모습"
-    },
-    "rev:librecad:slides[0].credit.text": {
-      "h": "7b8bbbfa72ce",
-      "t": "floorplan-suite 기여자"
-    },
-    "rev:librecad:slides[1].alt": {
       "h": "bec412a1564f",
       "t": "LibreCAD에 가구가 배치된 River House 평면도가 녹색과 청록색으로 표시되고 Layer Tree가 함께 보이는 화면"
+    },
+    "rev:librecad:slides[1].alt": {
+      "h": "96644ed64e72",
+      "t": "LibreCAD에서 방 레이블과 차고가 있는 방 3개짜리 집. Layer Tree에서 유리가 강조돼 있어요."
     },
     "rev:librecad:perf": {
       "h": "cc57d1195ccc",
@@ -583,6 +579,10 @@
     "rev:librecad:slides[2].clip.alt": {
       "h": "308c89b95d4c",
       "t": "가상의 스튜디오를 그린 LibreCAD 평면도. Window Zoom으로 주방 아일랜드를 둘러싸면 2410 치수가 표시되고, 이후 Auto Zoom으로 전체 평면도로 돌아갑니다."
+    },
+    "rev:librecad:slides[1].credit.text": {
+      "h": "7b8bbbfa72ce",
+      "t": "floorplan-suite 기여자들"
     }
   }
 }

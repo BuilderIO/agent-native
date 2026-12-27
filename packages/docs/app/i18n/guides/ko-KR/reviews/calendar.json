@@ -140,10 +140,6 @@
       "h": "1d88f3465839",
       "t": "**한 시간 반의 빈 시간을 찾는 것보다 그 시간을 비워 두는 게 더 어렵습니다.** 선택 사항인 모드 Focus Blocks는 한 주 일정에서 90분의 빈 시간을 추천하도록 설계되었습니다.\n\n사용해 보거나 Agent-Native Calendar가 초대를 대신 거절할 수 있는지 확인하지 않았습니다. Google의 집중 시간 기능은 요건을 충족하는 직장 및 학교 계정에서 초대를 거절할 수 있습니다."
     },
-    "rev:calendar:story:focus-time.img[0].alt": {
-      "h": "f00538e19e98",
-      "t": "아래쪽에 추천 집중 시간 블록 세 개가 표시된 Agent-Native Calendar 주간 보기"
-    },
     "rev:calendar:qa[0][0]": {
       "h": "b6466b696a7c",
       "t": "Agent-Native Calendar는 무료인가요?"

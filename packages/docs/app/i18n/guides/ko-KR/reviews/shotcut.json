@@ -85,12 +85,12 @@
       "t": "Shotcut에서 여행 영상을 열어 둔 화면. 왼쪽에는 대비 필터가 있고, 미리보기에는 눈 덮인 피오르와 Arctic Norway라는 제목이 보이며, 타임라인에는 제목, 영상, 음악이 놓여 있습니다."
     },
     "rev:shotcut:slides[0].alt": {
-      "h": "63db6670c378",
-      "t": "Shotcut에 열린 여행 영상 프로젝트. 왼쪽에 대비 필터가 있고, 미리보기에 Arctic Norway 제목이 들어간 눈 덮인 피오르드가 보이며, 타임라인에 제목, 영상, 음악이 배치되어 있습니다."
+      "h": "97c5723802de",
+      "t": "얼어붙은 폭포 옆에 색상 도구가 있는 Shotcut 화면"
     },
     "rev:shotcut:slides[1].alt": {
-      "h": "97c5723802de",
-      "t": "얼어붙은 폭포 옆에 색상 도구가 열린 Shotcut 화면"
+      "h": "63db6670c378",
+      "t": "Shotcut에서 여행 영상을 열어 둔 화면. 왼쪽에는 대비 필터가 있고, 미리보기에는 눈 덮인 피오르와 Arctic Norway라는 제목이 보이며, 타임라인에는 제목, 영상, 음악이 놓여 있습니다."
     },
     "rev:shotcut:slides[2].alt": {
       "h": "e263fb3247cb",
@@ -652,18 +652,6 @@
       "h": "0d676b1c21f4",
       "t": "세로 프로젝트에 화면을 채우도록 확대된 가로 클립"
     },
-    "rev:shotcut:slides[0].credit[0]": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
-    },
-    "rev:shotcut:slides[0].credit[1]": {
-      "h": "ccb21f20e016",
-      "t": "Kevin MacLeod"
-    },
-    "rev:shotcut:slides[1].credit.text": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
-    },
     "rev:shotcut:slides[2].clip.alt": {
       "h": "e263fb3247cb",
       "t": "가상의 페리 클립을 15초 세로 영상으로 내보낸 Shotcut 화면."
@@ -707,6 +695,18 @@
     "hl:shotcut[3].source": {
       "h": "7d4eb243f324",
       "t": "Linux 앱 스토어, 2026년 5월"
+    },
+    "rev:shotcut:slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:shotcut:slides[1].credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:shotcut:slides[1].credit[1]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
     }
   }
 }

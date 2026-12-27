@@ -164,10 +164,6 @@
       "h": "6be08438c2e0",
       "t": "**Sí, y ambos paneles se desplazan a la vez.** Escribes Markdown a la izquierda mientras la página final se actualiza a la derecha."
     },
-    "rev:stackedit:story:preview-while-you-write.b[1].t[0]": {
-      "h": "2f527b69d946",
-      "t": "**Las imágenes guardadas junto a un archivo Markdown no se incluyen**, así que comprueba una página con imágenes antes de compartirla."
-    },
     "rev:stackedit:story:preview-in-stackedit.heading": {
       "h": "d9d47916fa32",
       "t": "¿StackEdit va bien para páginas con imágenes y diagramas?"
@@ -175,10 +171,6 @@
     "rev:stackedit:story:preview-in-stackedit.b[0].t[0]": {
       "h": "bad9ea488712",
       "t": "**No, si son importantes para la página final.** StackEdit importa un archivo Markdown cada vez, sin las imágenes guardadas junto a él."
-    },
-    "rev:stackedit:story:preview-in-stackedit.b[1].t[0]": {
-      "h": "6928161beaeb",
-      "t": "Los diagramas Mermaid pueden aparecer como código, como ocurrió con los cuatro de uno de nuestros archivos. Compruebe la vista de lectura antes de compartir una página. Si suele tener imágenes junto al texto, Typora le conviene más."
     },
     "rev:stackedit:story:math-in-stackedit.heading": {
       "h": "0aad27820f4c",
@@ -188,10 +180,6 @@
       "h": "7c4f331bdc81",
       "t": "**Sí, pero comprueba el resultado antes de compartir una página con fórmulas.** La extensión matemática de StackEdit convierte los comandos de LaTeX en fórmulas junto al texto."
     },
-    "rev:stackedit:story:math-in-stackedit.b[1].t[0]": {
-      "h": "e44fb01c4e81",
-      "t": "En uno de los archivos, apareció un mensaje de error donde debía ir una fórmula. Un usuario también informó de que un atajo definido en una ecuación no funcionaba en la siguiente."
-    },
     "rev:stackedit:story:sync-in-stackedit.heading": {
       "h": "8970c63d5362",
       "t": "¿StackEdit se sincroniza con Google Drive o Dropbox?"
@@ -199,10 +187,6 @@
     "rev:stackedit:story:sync-in-stackedit.b[0].t[0]": {
       "h": "fee31b75371c",
       "t": "**StackEdit indica que admite ambos servicios, pero comprueba la primera copia antes de confiar en la sincronización.** Su página de bienvenida dice que hay que elegir “Save on” para cada documento."
-    },
-    "rev:stackedit:story:sync-in-stackedit.b[1].t[0]": {
-      "h": "92f41cce9358",
-      "t": "El menú incluye Google Drive, Dropbox, GitHub y GitLab. Algunos usuarios informaron de que Google bloqueó el acceso a Drive, así que abra una nota breve desde el destino antes de trasladar más trabajo."
     },
     "rev:stackedit:story:keeping-notes-safe-in-stackedit.heading": {
       "h": "73d6ee88c451",
@@ -455,6 +439,62 @@
     "hl:stackedit[4].source": {
       "h": "449545b8d69d",
       "t": "Hacker News, 2017"
+    },
+    "rev:stackedit:story:preview-while-you-write.b[2].t[0]": {
+      "h": "2f527b69d946",
+      "t": "**Las imágenes guardadas junto a un archivo Markdown no se incluyen**, así que comprueba una página con imágenes antes de compartirla."
+    },
+    "rev:stackedit:story:preview-in-stackedit.b[3].t[0]": {
+      "h": "6928161beaeb",
+      "t": "Los diagramas Mermaid pueden aparecer como código, como ocurrió con los cuatro de uno de nuestros archivos. Compruebe la vista de lectura antes de compartir una página. Si suele tener imágenes junto al texto, Typora le conviene más."
+    },
+    "rev:stackedit:story:math-in-stackedit.b[3].t[0]": {
+      "h": "e44fb01c4e81",
+      "t": "En uno de los archivos, apareció un mensaje de error donde debía ir una fórmula. Un usuario también informó de que un atajo definido en una ecuación no funcionaba en la siguiente."
+    },
+    "rev:stackedit:story:sync-in-stackedit.b[2].t[0]": {
+      "h": "92f41cce9358",
+      "t": "El menú incluye Google Drive, Dropbox, GitHub y GitLab. Algunos usuarios informaron de que Google bloqueó el acceso a Drive, así que abra una nota breve desde el destino antes de trasladar más trabajo."
+    },
+    "rev:stackedit:story:preview-while-you-write.b[1].img[0].alt": {
+      "h": "b5ec70e6da8d",
+      "t": "StackEdit con nuestras notas ficticias sobre un jardín en la azotea en Markdown a la izquierda y la página con formato a la derecha, mostrando los mismos encabezados, la lista con viñetas y la tabla de plantación"
+    },
+    "rev:stackedit:story:preview-while-you-write.credit[0]": {
+      "h": "c02af16aea52",
+      "t": "Editor web alojado de StackEdit en Linux, sin sesión iniciada, 27 de diciembre de 2026. Nuestras notas ficticias sobre un jardín en la azotea; ninguna cuenta vinculada."
+    },
+    "rev:stackedit:story:preview-in-stackedit.b[1].img[0].alt": {
+      "h": "feca3792df29",
+      "t": "StackEdit mostrando nuestras notas ficticias sobre el cuidado de las plántulas, con un gráfico sencillo de Mermaid representado como un diagrama ramificado en la vista previa junto a su código fuente en Markdown"
+    },
+    "rev:stackedit:story:preview-in-stackedit.b[2].t[0]": {
+      "h": "15de4518bac5",
+      "t": "En un ejemplo sencillo que escribimos en el editor alojado, un gráfico pequeño de Mermaid apareció representado como un diagrama ramificado junto a su código fuente. Eso no demuestra que haya compatibilidad con todos los diagramas de un archivo importado anteriormente."
+    },
+    "rev:stackedit:story:preview-in-stackedit.credit[0]": {
+      "h": "37c41163c42a",
+      "t": "Editor web alojado de StackEdit en Linux, sin sesión iniciada, 27 de diciembre de 2026. Nuestras notas ficticias; ninguna cuenta vinculada."
+    },
+    "rev:stackedit:story:math-in-stackedit.b[1].img[0].alt": {
+      "h": "2b7bf7d37af9",
+      "t": "StackEdit mostrando nuestras mediciones ficticias del jardín, con fórmulas LaTeX en línea y en bloque representadas en la vista previa junto a su código fuente en Markdown"
+    },
+    "rev:stackedit:story:math-in-stackedit.b[2].t[0]": {
+      "h": "8987f8bf028d",
+      "t": "Nuestras sencillas mediciones del jardín, con las fórmulas en línea y en bloque representadas junto al código fuente."
+    },
+    "rev:stackedit:story:math-in-stackedit.credit[0]": {
+      "h": "37c41163c42a",
+      "t": "Editor web alojado de StackEdit en Linux, sin sesión iniciada, 27 de diciembre de 2026. Nuestras notas ficticias; ninguna cuenta vinculada."
+    },
+    "rev:stackedit:story:sync-in-stackedit.b[1].img[0].alt": {
+      "h": "20a6a0ef434c",
+      "t": "Panel Synchronize de StackEdit junto a nuestras notas ficticias sobre un jardín en la azotea, que ofrece añadir cuentas de Dropbox, GitHub, GitLab o Google Drive, sin ninguna cuenta añadida"
+    },
+    "rev:stackedit:story:sync-in-stackedit.credit[0]": {
+      "h": "37c41163c42a",
+      "t": "Editor web alojado de StackEdit en Linux, sin sesión iniciada, 27 de diciembre de 2026. Nuestras notas ficticias; ninguna cuenta vinculada."
     }
   }
 }

@@ -140,10 +140,6 @@
       "h": "1d88f3465839",
       "t": "**找到一个半小时的空档，比确保这段时间不被占用容易。**可选的 Focus Blocks 模组旨在为您建议每周 90 分钟的空档。\n\n我们还没有试用它，也无法确认 Agent-Native Calendar 是否能替您拒绝邀请。符合条件的工作和学校账号可以使用 Google 的专注时间功能来拒绝邀请。"
     },
-    "rev:calendar:story:focus-time.img[0].alt": {
-      "h": "f00538e19e98",
-      "t": "Agent-Native Calendar 中的一周日程，底部列有三个建议的专注时间段"
-    },
     "rev:calendar:qa[0][0]": {
       "h": "b6466b696a7c",
       "t": "Agent-Native Calendar 免费吗？"

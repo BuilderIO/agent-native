@@ -85,12 +85,12 @@
       "t": "Un vídeo de viajes abierto en Shotcut, con un filtro de contraste a la izquierda, un fiordo nevado con el título Arctic Norway en la vista previa, y títulos, imágenes y música en la línea de tiempo"
     },
     "rev:shotcut:slides[0].alt": {
-      "h": "63db6670c378",
-      "t": "Una película de viajes abierta en Shotcut, con un filtro de contraste a la izquierda, un fiordo nevado con el título Arctic Norway en la vista previa y títulos, metraje y música en la línea de tiempo"
-    },
-    "rev:shotcut:slides[1].alt": {
       "h": "97c5723802de",
       "t": "Shotcut con sus herramientas de color junto a una cascada helada"
+    },
+    "rev:shotcut:slides[1].alt": {
+      "h": "63db6670c378",
+      "t": "Un vídeo de viajes abierto en Shotcut, con un filtro de contraste a la izquierda, un fiordo nevado con el título Arctic Norway en la vista previa, y títulos, imágenes y música en la línea de tiempo"
     },
     "rev:shotcut:slides[2].alt": {
       "h": "e263fb3247cb",
@@ -652,18 +652,6 @@
       "h": "0d676b1c21f4",
       "t": "un proyecto vertical, con un clip apaisado ampliado para llenar el encuadre"
     },
-    "rev:shotcut:slides[0].credit[0]": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
-    },
-    "rev:shotcut:slides[0].credit[1]": {
-      "h": "ccb21f20e016",
-      "t": "Kevin MacLeod"
-    },
-    "rev:shotcut:slides[1].credit.text": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
-    },
     "rev:shotcut:slides[2].clip.alt": {
       "h": "e263fb3247cb",
       "t": "Exportación vertical de quince segundos en Shotcut de un clip inventado de un ferry."
@@ -707,6 +695,18 @@
     "hl:shotcut[3].source": {
       "h": "7d4eb243f324",
       "t": "Tienda de aplicaciones de Linux, mayo de 2026"
+    },
+    "rev:shotcut:slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:shotcut:slides[1].credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:shotcut:slides[1].credit[1]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
     }
   }
 }

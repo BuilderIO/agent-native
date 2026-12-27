@@ -122,13 +122,7 @@ export const mail: AppGuide = {
       id: "less-noise",
       heading: "What’s the quickest way to a quieter inbox?",
       body: "**Start with the clutter you can name.** If it’s newsletters or social updates, try Gmail’s Promotions and Social tabs or filter a particular sender.\n\nIf the problem is picking out what needs an answer first, Agent-Native Mail shows tabs such as Important and Other.\n\nThe optional Priority Inbox mod adds High, Medium and Low groups. We haven’t tested how well it sorts real mail.",
-      images: [
-        {
-          label: "Agent-Native Mail with the Priority Inbox mod",
-          src: "/store-preview/mods/mail-priority-inbox.webp?v=68e33e8f51",
-          alt: "Agent-Native Mail’s inbox with invented conversations in three groups: High, Medium and Low",
-        },
-      ],
+      images: [],
     },
     {
       kind: "images",

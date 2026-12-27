@@ -92,10 +92,6 @@
       "h": "a14abee8aca8",
       "t": "OpenClaw mit einem Chat über überfällige Rechnungen links und einem Dashboard mit Diagramm und Kundenliste rechts"
     },
-    "rev:openclaw:slides[0].alt": {
-      "h": "a14abee8aca8",
-      "t": "OpenClaw mit einem Chat über überfällige Rechnungen links und einem Dashboard mit Diagramm und Kundenliste rechts"
-    },
     "rev:openclaw:method[0][0]": {
       "h": "468ae623f73c",
       "t": "OpenClaw erhält für Zeitpläne und Chat-Apps jeweils die halbe Punktzahl, da die von uns angebotene Edition beide Funktionen deaktiviert."
@@ -213,8 +209,8 @@
       "t": "Die Vollversion kann wiederkehrende Aufgaben planen und Ergebnisse an einen Chat senden. **In der Agent-Native-Version sind Zeitpläne deaktiviert.** Manus bietet im kostenlosen Tarif zwei Zeitpläne."
     },
     "rev:openclaw:story:schedules.b[1].img[0].alt": {
-      "h": "1c81b2cfd8ba",
-      "t": "Manus-Automatisierungsbildschirm mit Optionen für einen Zeitplan, eine ausgelöste Aufgabe und eine erweiterte Automatisierung"
+      "h": "52395d45a112",
+      "t": "OpenClaw-Automatisierung für wöchentliche Teleskopnachrichten, aktiv mit einem Zeitplan montags morgens an einen Chat, noch ohne Aktivität"
     },
     "rev:openclaw:story:schedules.b[2].t[0]": {
       "h": "2badb642bff2",
@@ -260,17 +256,13 @@
       "h": "54337547e17a",
       "t": "Mit Full access kann der Assistent Dateien ändern und Befehle ausführen, ohne nachzufragen. **Wählen Sie „Read only“, um die Dateifunktionen auf das Lesen zu beschränken und Änderungen auszuschließen.**"
     },
-    "rev:openclaw:story:permissions.b[1].t[0]": {
+    "rev:openclaw:story:permissions.b[2].t[0]": {
       "h": "015a8f7e7083",
       "t": "**„Ask me“ erlaubt weiterhin einige Änderungen.** Damit können Dateien im Arbeitsordner bearbeitet und bereits erlaubte Befehle ausgeführt werden."
     },
-    "rev:openclaw:story:permissions.b[2].t[0]": {
+    "rev:openclaw:story:permissions.b[3].t[0]": {
       "h": "c3438ddd3881",
       "t": "Prüfen Sie geplante Aufgaben separat. Eine Person, die OpenClaw nutzt, berichtete, dass der Assistent innerhalb weniger Minuten ein Marketingbudget für gefälschte Follower ausgegeben hat."
-    },
-    "rev:openclaw:story:permissions.b[3].t[0]": {
-      "h": "714ea77ed8f0",
-      "t": "Wir können nicht sagen, welche Berechtigungen aktiv waren."
     },
     "rev:openclaw:story:permissions.credit[0]": {
       "h": "949b2bad4e06",
@@ -313,8 +305,8 @@
       "t": "Ein einfacher Satz von Anweisungen ist ein guter Anfang. Wenn ein Schritt ein Tool aufruft, das es nur in Manus gibt, müssen Sie ihn umschreiben."
     },
     "rev:openclaw:story:skills.b[2].img[0].alt": {
-      "h": "e620d33fb7e1",
-      "t": "Manus-Seite „Skills“ mit einem Menü mit den Optionen Build with Manus, Upload a skill, Add from official und Import from GitHub"
+      "h": "48fece188d19",
+      "t": "OpenClaw-Seite „Skills“ mit 58 installierten Skills und Kategorien für Integrationen, Automatisierung und Recherche"
     },
     "rev:openclaw:story:skills.b[3].t[0]": {
       "h": "2958d85eec79",
@@ -695,6 +687,22 @@
     "hl:openclaw[4].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News, 2026"
+    },
+    "rev:openclaw:story:schedules.b[1].img[1].alt": {
+      "h": "1c81b2cfd8ba",
+      "t": "Manus-Automatisierungsbildschirm mit Optionen für einen Zeitplan, eine ausgelöste Aufgabe und eine erweiterte Automatisierung"
+    },
+    "rev:openclaw:story:permissions.b[4].t[0]": {
+      "h": "714ea77ed8f0",
+      "t": "Wir können nicht sagen, welche Berechtigungen aktiv waren."
+    },
+    "rev:openclaw:story:skills.b[2].img[1].alt": {
+      "h": "e620d33fb7e1",
+      "t": "Manus-Skills-Seite mit einem Menü mit den Optionen Build with Manus, Upload a skill, Add from official und Import from GitHub"
+    },
+    "rev:openclaw:story:permissions.b[1].img[0].alt": {
+      "h": "e66b8c6dd726",
+      "t": "OpenClaw-Berechtigungsmenü mit den Optionen Agent default, Read only, Ask me, Auto-review und Full access"
     }
   }
 }

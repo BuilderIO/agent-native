@@ -33,15 +33,7 @@ export const openclaw: AppGuide = {
     height: 980,
     alt: "OpenClaw with a chat about overdue invoices on the left and a dashboard with a chart and customer list on the right",
   },
-  slides: [
-    {
-      src: "/store-preview/guides/manus/openclaw-chat.webp",
-      alt: "OpenClaw with a chat about overdue invoices on the left and a dashboard with a chart and customer list on the right",
-      source: "https://openclaw.ai/",
-      width: 1728,
-      height: 980,
-    },
-  ],
+  slides: [],
   hideOriginalGallery: true,
   headline: "What does the finished work look like?",
   body: "**OpenClaw can keep the result beside the conversation.** In its invoice example, you can check the customer list and chart against what you asked for.",
@@ -233,6 +225,13 @@ export const openclaw: AppGuide = {
         {
           images: [
             {
+              label: "OpenClaw",
+              src: "/store-preview/guides/manus/openclaw-schedule.webp",
+              alt: "OpenClaw automation for weekly telescope news, active on a Monday morning schedule to a chat, with no activity yet",
+              width: 2880,
+              height: 860,
+            },
+            {
               label: "Manus",
               src: "/store-preview/guides/manus/manus-schedule.webp",
               alt: "Manus automation screen with choices for a schedule, a triggered task and an advanced automation",
@@ -279,6 +278,17 @@ export const openclaw: AppGuide = {
         {
           text: [
             "With Full access, the assistant can change files and run commands without asking. **Choose “Read only” to restrict file tools to reading without edits.**",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "OpenClaw",
+              src: "/store-preview/guides/manus/openclaw-access.webp",
+              alt: "OpenClaw permissions menu with Agent default, Read only, Ask me, Auto-review and Full access choices",
+              width: 1584,
+              height: 778,
+            },
           ],
         },
         {
@@ -331,6 +341,13 @@ export const openclaw: AppGuide = {
         },
         {
           images: [
+            {
+              label: "OpenClaw",
+              src: "/store-preview/guides/manus/openclaw-skills.webp",
+              alt: "OpenClaw Skills page with 58 installed skills and categories for integrations, automation and research",
+              width: 2880,
+              height: 1800,
+            },
             {
               label: "Manus",
               src: "/store-preview/guides/manus/manus-skills.webp",

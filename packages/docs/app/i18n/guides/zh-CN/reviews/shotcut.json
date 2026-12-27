@@ -85,12 +85,12 @@
       "t": "Shotcut 中打开的一段旅行影片：左侧显示对比度滤镜，预览区是带有 Arctic Norway 标题的雪景峡湾，时间线上有标题、素材和音乐"
     },
     "rev:shotcut:slides[0].alt": {
-      "h": "63db6670c378",
-      "t": "在 Shotcut 中打开的旅行影片，左侧为对比度滤镜，预览窗口中是带有 Arctic Norway 标题的雪山峡湾，时间线上包含字幕、画面和音乐"
+      "h": "97c5723802de",
+      "t": "Shotcut 的调色工具旁边是一个结冰的瀑布"
     },
     "rev:shotcut:slides[1].alt": {
-      "h": "97c5723802de",
-      "t": "Shotcut 界面，冰冻瀑布旁显示着调色工具"
+      "h": "63db6670c378",
+      "t": "Shotcut 中打开的一段旅行影片：左侧显示对比度滤镜，预览区是带有 Arctic Norway 标题的雪景峡湾，时间线上有标题、素材和音乐"
     },
     "rev:shotcut:slides[2].alt": {
       "h": "e263fb3247cb",
@@ -652,18 +652,6 @@
       "h": "0d676b1c21f4",
       "t": "一个竖屏项目，宽画面片段放大后铺满画面"
     },
-    "rev:shotcut:slides[0].credit[0]": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
-    },
-    "rev:shotcut:slides[0].credit[1]": {
-      "h": "ccb21f20e016",
-      "t": "Kevin MacLeod"
-    },
-    "rev:shotcut:slides[1].credit.text": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
-    },
     "rev:shotcut:slides[2].clip.alt": {
       "h": "e263fb3247cb",
       "t": "Shotcut 导出的 15 秒竖屏虚构渡轮片段。"
@@ -707,6 +695,18 @@
     "hl:shotcut[3].source": {
       "h": "7d4eb243f324",
       "t": "Linux 应用商店，2026 年 5 月"
+    },
+    "rev:shotcut:slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:shotcut:slides[1].credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:shotcut:slides[1].credit[1]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
     }
   }
 }

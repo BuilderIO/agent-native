@@ -92,10 +92,6 @@
       "h": "a14abee8aca8",
       "t": "左側に未払い請求書についてのチャット、右側にグラフと顧客一覧のダッシュボードを表示した OpenClaw"
     },
-    "rev:openclaw:slides[0].alt": {
-      "h": "a14abee8aca8",
-      "t": "左側に未払い請求書についてのチャット、右側にグラフと顧客一覧のダッシュボードを表示した OpenClaw"
-    },
     "rev:openclaw:method[0][0]": {
       "h": "468ae623f73c",
       "t": "提供しているエディションではスケジュール機能とチャットアプリが無効になっているため、OpenClaw はこの2つの機能で半分の評価を得ています。"
@@ -213,8 +209,8 @@
       "t": "フルバージョンでは、定期タスクをスケジュールして結果をチャットに送れます。一方、**Agent-Native 版ではスケジュール機能が無効になっています。** Manus の無料プランには、2つのスケジュールが含まれています。"
     },
     "rev:openclaw:story:schedules.b[1].img[0].alt": {
-      "h": "1c81b2cfd8ba",
-      "t": "スケジュール、トリガー型タスク、高度な自動化を選べる Manus の自動化画面"
+      "h": "52395d45a112",
+      "t": "毎週の望遠鏡ニュースを届ける OpenClaw の自動化。月曜の午前にチャットへ送るスケジュールで有効になっていますが、まだアクティビティはありません"
     },
     "rev:openclaw:story:schedules.b[2].t[0]": {
       "h": "2badb642bff2",
@@ -260,17 +256,13 @@
       "h": "54337547e17a",
       "t": "フルアクセスでは、アシスタントは確認なしでファイルを変更したり、コマンドを実行したりできます。**「Read only」を選ぶと、ファイルツールを読み取り専用にして編集を制限できます。**"
     },
-    "rev:openclaw:story:permissions.b[1].t[0]": {
+    "rev:openclaw:story:permissions.b[2].t[0]": {
       "h": "015a8f7e7083",
       "t": "**「Ask me」でも、一部の変更は許可されます。** 作業フォルダ内のファイルを編集したり、すでに許可したコマンドを実行したりできます。"
     },
-    "rev:openclaw:story:permissions.b[2].t[0]": {
+    "rev:openclaw:story:permissions.b[3].t[0]": {
       "h": "c3438ddd3881",
       "t": "スケジュール済みジョブは個別に確認してください。あるユーザーは、アシスタントが数分でマーケティング予算を使い、偽のフォロワーを購入したと報告しています。"
-    },
-    "rev:openclaw:story:permissions.b[3].t[0]": {
-      "h": "714ea77ed8f0",
-      "t": "どの権限が有効だったかはわかりません。"
     },
     "rev:openclaw:story:permissions.credit[0]": {
       "h": "949b2bad4e06",
@@ -313,8 +305,8 @@
       "t": "まずは簡単な指示から始めるとよいでしょう。Manus にしかないツールを呼び出す手順がある場合は、書き直す必要があります。"
     },
     "rev:openclaw:story:skills.b[2].img[0].alt": {
-      "h": "e620d33fb7e1",
-      "t": "Manus の Skills ページ。Build with Manus、Upload a skill、Add from official、Import from GitHub を選べるメニュー"
+      "h": "48fece188d19",
+      "t": "インストール済みスキルが58件あり、連携、自動化、リサーチのカテゴリを表示した OpenClaw の Skills ページ"
     },
     "rev:openclaw:story:skills.b[3].t[0]": {
       "h": "2958d85eec79",
@@ -695,6 +687,22 @@
     "hl:openclaw[4].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News, 2026"
+    },
+    "rev:openclaw:story:schedules.b[1].img[1].alt": {
+      "h": "1c81b2cfd8ba",
+      "t": "スケジュール、トリガーで実行するタスク、高度な自動化の選択肢が表示されたManusの自動化画面"
+    },
+    "rev:openclaw:story:permissions.b[4].t[0]": {
+      "h": "714ea77ed8f0",
+      "t": "どの権限が有効だったかはわかりません。"
+    },
+    "rev:openclaw:story:skills.b[2].img[1].alt": {
+      "h": "e620d33fb7e1",
+      "t": "「Build with Manus」、「Upload a skill」、「Add from official」、「Import from GitHub」のメニューが表示されたManusのSkillsページ"
+    },
+    "rev:openclaw:story:permissions.b[1].img[0].alt": {
+      "h": "e66b8c6dd726",
+      "t": "Agent default、Read only、Ask me、Auto-review、Full access を選べる OpenClaw の権限メニュー"
     }
   }
 }

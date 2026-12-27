@@ -140,10 +140,6 @@
       "h": "1d88f3465839",
       "t": "**1時間半の空きを見つけるより、その時間を空けたままにするほうが難しいものです。** 任意の Mod「Focus Blocks」は、週の予定から90分の空き時間を提案するよう設計されています。\n\n試していないため、Agent-Native Calendar が招待を自動で辞退できるかも確認できていません。Google のフォーカスタイムでは、対象となる職場または学校のアカウントで招待を自動辞退できます。"
     },
-    "rev:calendar:story:focus-time.img[0].alt": {
-      "h": "f00538e19e98",
-      "t": "Agent-Native Calendar の週表示。下部におすすめのフォーカスブロックが3つ表示されています"
-    },
     "rev:calendar:qa[0][0]": {
       "h": "b6466b696a7c",
       "t": "Agent-Native Calendar は無料ですか？"

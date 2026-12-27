@@ -85,24 +85,20 @@
       "t": "在 Kdenlive 中打开的旅行影片：片段位于左上方，预览区显示雪山峡湾，时间线上有标题、视频素材和音乐"
     },
     "rev:kdenlive:slides[0].alt": {
-      "h": "e4c5037343b6",
-      "t": "在 Kdenlive 中打开的旅行影片，左上角为素材片段，预览窗口中是雪山峡湾，时间线上包含字幕、画面和音乐"
+      "h": "b1a9adefe3ee",
+      "t": "Kdenlive 已打开音频混音器"
     },
     "rev:kdenlive:slides[1].alt": {
-      "h": "f0029c11d44a",
-      "t": "Kdenlive 时间线，上面是一段虚构渡轮片段的定时字幕。"
-    },
-    "rev:kdenlive:slides[1].clip.alt": {
-      "h": "f0029c11d44a",
-      "t": "Kdenlive 时间线，上面是一段虚构渡轮片段的定时字幕。"
+      "h": "e4c5037343b6",
+      "t": "在 Kdenlive 中打开的旅行影片：片段位于左上方，预览区显示雪山峡湾，时间线上有标题、视频素材和音乐"
     },
     "rev:kdenlive:slides[2].alt": {
-      "h": "ec97d2b47e80",
-      "t": "Mac 上的 Kdenlive，两条视频轨上分别放着日落片段和灯塔片段。播放头沿时间线移动时，预览窗口中的灯塔光束旋转、停止，随后回到起始位置。"
+      "h": "f0029c11d44a",
+      "t": "Kdenlive 时间线，上面是一段虚构渡轮片段的定时字幕。"
     },
     "rev:kdenlive:slides[3].alt": {
-      "h": "b1a9adefe3ee",
-      "t": "打开音频混音器的 Kdenlive 界面"
+      "h": "ec97d2b47e80",
+      "t": "Mac 上打开的 Kdenlive，两个视频轨道上分别放着日落片段和灯塔片段。播放头沿时间线移动时，预览中的灯塔光束转动、停下，然后回到起始位置。"
     },
     "rev:kdenlive:method[0][0]": {
       "h": "f362275f2191",
@@ -608,21 +604,9 @@
       "h": "f83d298e6751",
       "t": "未评分"
     },
-    "rev:kdenlive:slides[0].credit.text": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
-    },
     "rev:kdenlive:slides[2].clip.alt": {
-      "h": "ec97d2b47e80",
-      "t": "Mac 上的 Kdenlive，两条视频轨上分别放着日落片段和灯塔片段。播放头沿时间线移动时，预览窗口中的灯塔光束旋转、停止，随后回到起始位置。"
-    },
-    "rev:kdenlive:slides[3].credit[0]": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
-    },
-    "rev:kdenlive:slides[3].credit[1]": {
-      "h": "ccb21f20e016",
-      "t": "Kevin MacLeod"
+      "h": "f0029c11d44a",
+      "t": "Kdenlive 时间线，上面是一段虚构渡轮片段的定时字幕。"
     },
     "hl:kdenlive[0].text": {
       "h": "c94c2a300795",
@@ -647,6 +631,22 @@
     "hl:kdenlive[2].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News，2026 年"
+    },
+    "rev:kdenlive:slides[0].credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:kdenlive:slides[0].credit[1]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "rev:kdenlive:slides[1].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:kdenlive:slides[3].clip.alt": {
+      "h": "ec97d2b47e80",
+      "t": "Mac 上打开的 Kdenlive，两个视频轨道上分别放着日落片段和灯塔片段。播放头沿时间线移动时，预览中的灯塔光束转动、停下，然后回到起始位置。"
     }
   }
 }

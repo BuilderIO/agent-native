@@ -200,13 +200,7 @@ export const calendar: AppGuide = {
       id: "focus-time",
       heading: "Can it protect time for my own work?",
       body: "**Finding an open hour and a half is easier than keeping it free.** The optional Focus Blocks mod is designed to suggest 90-minute gaps in your week.\n\nWe haven’t tried it or confirmed whether Agent-Native Calendar can decline invitations for you. Google’s focus time can do that on eligible work and school accounts.",
-      images: [
-        {
-          label: "Agent-Native Calendar with the Focus Blocks mod",
-          src: "/store-preview/guides/google-calendar-alternatives/calendar-focus-blocks-agent-native-calendar.webp",
-          alt: "A working week in Agent-Native Calendar with three suggested focus blocks listed along the bottom",
-        },
-      ],
+      images: [],
     },
   ],
   questions: [

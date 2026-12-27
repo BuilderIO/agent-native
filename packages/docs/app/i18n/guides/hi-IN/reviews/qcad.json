@@ -85,24 +85,12 @@
       "t": "QCAD Community में खुला Garden House का फ़्लोर प्लान, लेयर सूची में ग्लेज़िंग लेयर चुनी हुई"
     },
     "rev:qcad:slides[0].alt": {
-      "h": "f0f7287d8f08",
-      "t": "QCAD Community में खुला Garden House का फ़्लोर प्लान, लेयर सूची में ग्लेज़िंग लेयर चुनी हुई"
-    },
-    "rev:qcad:slides[0].credit.text": {
-      "h": "70bf126df001",
-      "t": "QCAD"
+      "h": "ceee1c461c78",
+      "t": "QCAD Community में एक कीबोर्ड प्लेट, जिसके स्विच खुलने के ऊपर नारंगी किनारा है"
     },
     "rev:qcad:slides[1].alt": {
-      "h": "ceee1c461c78",
-      "t": "QCAD Community में कीबोर्ड प्लेट, स्विच के छेदों के ऊपर नारंगी किनारे के साथ"
-    },
-    "rev:qcad:slides[1].credit[0]": {
-      "h": "9b8abd0b7fbf",
-      "t": "OLKB"
-    },
-    "rev:qcad:slides[1].credit[1]": {
-      "h": "70bf126df001",
-      "t": "QCAD"
+      "h": "f0f7287d8f08",
+      "t": "QCAD Community में खुला Garden House फ़्लोर प्लान, जिसमें लेयर सूची में ग्लेज़िंग लेयर चुनी गई है"
     },
     "rev:qcad:perf": {
       "h": "cc57d1195ccc",
@@ -579,6 +567,18 @@
     "rev:qcad:story:keyboard-drafting.clip.alt": {
       "h": "ffd2557f2428",
       "t": "QCAD में, @120,0 के साथ एक ब्रैकेट के 14 चुने हुए हिस्से 120 इकाइयाँ दाएँ जाते हैं। Undo उन्हें शुरुआती स्थिति में वापस लाता है।"
+    },
+    "rev:qcad:slides[0].credit[0]": {
+      "h": "9b8abd0b7fbf",
+      "t": "OLKB"
+    },
+    "rev:qcad:slides[0].credit[1]": {
+      "h": "70bf126df001",
+      "t": "QCAD"
+    },
+    "rev:qcad:slides[1].credit.text": {
+      "h": "70bf126df001",
+      "t": "QCAD"
     }
   }
 }

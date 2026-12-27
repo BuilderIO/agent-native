@@ -92,10 +92,6 @@
       "h": "a14abee8aca8",
       "t": "OpenClaw مع محادثة عن الفواتير المتأخرة على اليسار ولوحة معلومات تتضمن رسمًا بيانيًا وقائمة عملاء على اليمين"
     },
-    "rev:openclaw:slides[0].alt": {
-      "h": "a14abee8aca8",
-      "t": "OpenClaw مع محادثة عن الفواتير المتأخرة على اليسار ولوحة معلومات تتضمن رسمًا بيانيًا وقائمة عملاء على اليمين"
-    },
     "rev:openclaw:method[0][0]": {
       "h": "468ae623f73c",
       "t": "حصل OpenClaw على نصف الدرجة للجداول الزمنية وتطبيقات الدردشة لأن النسخة التي نوفرها تعطّل الميزتين."
@@ -213,8 +209,8 @@
       "t": "يمكن للنسخة الكاملة جدولة المهام المتكررة وإرسال النتائج إلى الدردشة، بينما **تعطّل نسخة Agent-Native الجداول الزمنية.** تتضمن الخطة المجانية من Manus جدولين زمنيين."
     },
     "rev:openclaw:story:schedules.b[1].img[0].alt": {
-      "h": "1c81b2cfd8ba",
-      "t": "شاشة الأتمتة في Manus مع خيارات لجدول زمني ومهمة تبدأ عند حدوث محفّز وأتمتة متقدمة"
+      "h": "52395d45a112",
+      "t": "أتمتة OpenClaw لأخبار التلسكوب الأسبوعية، مفعّلة على جدول صباح يوم الاثنين للإرسال إلى دردشة، دون أي نشاط بعد"
     },
     "rev:openclaw:story:schedules.b[2].t[0]": {
       "h": "2badb642bff2",
@@ -260,17 +256,13 @@
       "h": "54337547e17a",
       "t": "مع الوصول الكامل، يمكن للمساعد تعديل الملفات وتشغيل الأوامر دون طلب الإذن. **اختر “Read only” لقصر أدوات الملفات على القراءة دون إجراء تعديلات.**"
     },
-    "rev:openclaw:story:permissions.b[1].t[0]": {
+    "rev:openclaw:story:permissions.b[2].t[0]": {
       "h": "015a8f7e7083",
       "t": "**يتيح خيار “Ask me” إجراء بعض التغييرات أيضًا.** يمكنه تعديل الملفات في مجلد العمل وتشغيل الأوامر التي سبق أن سمحت بها."
     },
-    "rev:openclaw:story:permissions.b[2].t[0]": {
+    "rev:openclaw:story:permissions.b[3].t[0]": {
       "h": "c3438ddd3881",
       "t": "تحقّق من المهام المجدولة بشكل منفصل. ذكر أحد المالكين أن المساعد أنفق ميزانية تسويقية على متابعين وهميين خلال دقائق."
-    },
-    "rev:openclaw:story:permissions.b[3].t[0]": {
-      "h": "714ea77ed8f0",
-      "t": "لا يمكننا تحديد الأذونات التي كانت مفعّلة."
     },
     "rev:openclaw:story:permissions.credit[0]": {
       "h": "949b2bad4e06",
@@ -313,8 +305,8 @@
       "t": "مجموعة بسيطة من التعليمات نقطة بداية جيدة. إذا استدعت إحدى الخطوات أداة لا يوفّرها إلا Manus، فستحتاج إلى إعادة كتابتها."
     },
     "rev:openclaw:story:skills.b[2].img[0].alt": {
-      "h": "e620d33fb7e1",
-      "t": "صفحة Manus Skills مع قائمة تتضمن Build with Manus وUpload a skill وAdd from official وImport from GitHub"
+      "h": "48fece188d19",
+      "t": "صفحة مهارات OpenClaw مع 58 مهارة مثبتة وفئات للتكاملات والأتمتة والبحث"
     },
     "rev:openclaw:story:skills.b[3].t[0]": {
       "h": "2958d85eec79",
@@ -695,6 +687,22 @@
     "hl:openclaw[4].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News، 2026"
+    },
+    "rev:openclaw:story:schedules.b[1].img[1].alt": {
+      "h": "1c81b2cfd8ba",
+      "t": "شاشة الأتمتة في Manus مع خيارات لجدول زمني ومهمة تُشغَّل عند تحقق شرط وأتمتة متقدمة"
+    },
+    "rev:openclaw:story:permissions.b[4].t[0]": {
+      "h": "714ea77ed8f0",
+      "t": "لا يمكننا تحديد الأذونات التي كانت مفعّلة."
+    },
+    "rev:openclaw:story:skills.b[2].img[1].alt": {
+      "h": "e620d33fb7e1",
+      "t": "صفحة Skills في Manus مع قائمة تعرض Build with Manus وUpload a skill وAdd from official وImport from GitHub"
+    },
+    "rev:openclaw:story:permissions.b[1].img[0].alt": {
+      "h": "e66b8c6dd726",
+      "t": "قائمة أذونات OpenClaw مع خيارات «Agent default» و«Read only» و«Ask me» و«Auto-review» و«Full access»"
     }
   }
 }

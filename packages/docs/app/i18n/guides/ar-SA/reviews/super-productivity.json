@@ -169,12 +169,8 @@
       "t": "هل يفيدك إذا كنت تحاسب بالساعة؟"
     },
     "rev:super-productivity:story:track-time.b[0].t[0]": {
-      "h": "293e3eec09a2",
-      "t": "**نعم، هنا يتفوّق على Todoist.** المؤقّت مدمج، لذا تبقى المهمة والساعات في مكان واحد."
-    },
-    "rev:super-productivity:story:track-time.b[1].t[0]": {
-      "h": "db2d559b21cb",
-      "t": "في Todoist، ستحتاج إلى إضافة إضافة المتصفح Toggl Track وإنشاء حساب لها، وهي تعمل في تطبيق Todoist على الويب فقط."
+      "h": "f61bab4e4d68",
+      "t": "**نعم، وهنا يتفوق على Todoist.** المؤقت مدمج فيه، لذا تبقى المهمة والساعات في مكان واحد. في تطبيق الويب، أظهرت مهمة الاختبار 1m مقضاة مقابل تقدير 30m، بينما عرضت عبارة Working today أيضًا 1m."
     },
     "rev:super-productivity:story:use-on-a-phone.heading": {
       "h": "0513e6033d1a",
@@ -495,6 +491,18 @@
     "hl:super-productivity[3].source": {
       "h": "f8d8d3ab1734",
       "t": "متجر تطبيقات Linux، 2026"
+    },
+    "rev:super-productivity:story:track-time.b[2].t[0]": {
+      "h": "db2d559b21cb",
+      "t": "في Todoist، ستحتاج إلى إضافة إضافة المتصفح Toggl Track وإنشاء حساب لها، وهي تعمل في تطبيق Todoist على الويب فقط."
+    },
+    "rev:super-productivity:story:track-time.b[1].img[0].alt": {
+      "h": "1363c0a1559b",
+      "t": "شاشة Today في Super Productivity ضمن تطبيق الويب: المؤقت يعمل على مهمة Sketch the garden layout، ويعرض 1m مقضاة مقابل تقديرها 30m، وتظهر Working today بقيمة 1m في الترويسة"
+    },
+    "rev:super-productivity:story:track-time.credit[0]": {
+      "h": "702cd22f85b1",
+      "t": "تطبيق ويب Super Productivity 20.4.0WB على Linux، 27 ديسمبر 2026. قص أصلي لأعلى شاشة Today. أدى فتح Settings دون اتصال إلى خطأ NG0750 أسفل القص، لذا لا يظهر Focus mode وSchedule."
     }
   }
 }

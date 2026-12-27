@@ -85,24 +85,12 @@
       "t": "QCAD Community で開いた Garden House の平面図。レイヤー一覧ではガラスレイヤーが選択されています"
     },
     "rev:qcad:slides[0].alt": {
-      "h": "f0f7287d8f08",
-      "t": "QCAD Community で開いた Garden House の平面図。レイヤー一覧ではガラスレイヤーが選択されています"
-    },
-    "rev:qcad:slides[0].credit.text": {
-      "h": "70bf126df001",
-      "t": "QCAD"
+      "h": "ceee1c461c78",
+      "t": "QCAD Community のキーボードプレート。スイッチ開口部の上にオレンジ色の縁があります"
     },
     "rev:qcad:slides[1].alt": {
-      "h": "ceee1c461c78",
-      "t": "QCAD Community のキーボードプレート。スイッチ穴の上にオレンジ色の縁があります"
-    },
-    "rev:qcad:slides[1].credit[0]": {
-      "h": "9b8abd0b7fbf",
-      "t": "OLKB"
-    },
-    "rev:qcad:slides[1].credit[1]": {
-      "h": "70bf126df001",
-      "t": "QCAD"
+      "h": "f0f7287d8f08",
+      "t": "QCAD Community で開いた Garden House 平面図。レイヤー一覧でガラスのレイヤーが選択されています"
     },
     "rev:qcad:perf": {
       "h": "cc57d1195ccc",
@@ -579,6 +567,18 @@
     "rev:qcad:story:keyboard-drafting.clip.alt": {
       "h": "ffd2557f2428",
       "t": "QCAD では、ブラケットの選択された部分 14 件が @120,0 で右に 120 単位移動します。Undo を使うと開始位置に戻ります。"
+    },
+    "rev:qcad:slides[0].credit[0]": {
+      "h": "9b8abd0b7fbf",
+      "t": "OLKB"
+    },
+    "rev:qcad:slides[0].credit[1]": {
+      "h": "70bf126df001",
+      "t": "QCAD"
+    },
+    "rev:qcad:slides[1].credit.text": {
+      "h": "70bf126df001",
+      "t": "QCAD"
     }
   }
 }
