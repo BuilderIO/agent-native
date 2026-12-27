@@ -556,14 +556,6 @@
       "h": "b0f73bb1ab83",
       "t": "محاكاة FreeCAD والأداة مرفوعة فوق الجيب، مع شرائط ضيقة عند الزوايا"
     },
-    "gr:reviews/solidcraft:SOLIDWORKS:Development.s": {
-      "h": "a14ce57ca7fb",
-      "t": "عثرنا على تحديثات مؤرخة لـ SOLIDWORKS في خمسة من الأشهر الاثني عشر حتى نوفمبر 2026: فبراير وأبريل ويوليو وسبتمبر ونوفمبر. لم نتمكن من التحقق من الأشهر السبعة الأخرى، لذا لم نمنحه تقييمًا."
-    },
-    "gr:reviews/solidcraft:SOLIDWORKS:Development.st": {
-      "h": "5f1009f86533",
-      "t": "لا يوجد سجل عام"
-    },
     "gr:reviews/solidcraft:SOLIDWORKS:Performance.s": {
       "h": "6dbfc791ce67",
       "t": "يعمل SOLIDWORKS على Windows فقط، لذا لا يمكننا قياس أدائه على جهاز Mac نفسه الذي نشغّل عليه SolidCraft."

@@ -556,14 +556,6 @@
       "h": "b0f73bb1ab83",
       "t": "FreeCAD 的模擬畫面，刀具抬高在凹槽上方，角落留有細長條"
     },
-    "gr:reviews/solidcraft:SOLIDWORKS:Development.s": {
-      "h": "a14ce57ca7fb",
-      "t": "截至 2026 年 11 月，十二個月中有五個月找到 SOLIDWORKS 的更新日期：2 月、4 月、7 月、9 月和 11 月。其餘七個月的日期無法確認，因此不予評分。"
-    },
-    "gr:reviews/solidcraft:SOLIDWORKS:Development.st": {
-      "h": "5f1009f86533",
-      "t": "沒有公開紀錄"
-    },
     "gr:reviews/solidcraft:SOLIDWORKS:Performance.s": {
       "h": "6dbfc791ce67",
       "t": "SOLIDWORKS 只能在 Windows 上執行，因此我們無法在與 SolidCraft 相同的 Mac 上測試執行時間。"

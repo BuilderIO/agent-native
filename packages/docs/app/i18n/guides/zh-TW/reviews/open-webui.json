@@ -181,20 +181,20 @@
       "t": "Overview 地圖會顯示對話從哪裡分支。"
     },
     "rev:open-webui:story:another-try.b[2].img[0].alt": {
-      "h": "eb697c6f9058",
-      "t": "Open WebUI 的「Suggest a change」選單，列出 Try Again、Add Details 和 More Concise"
+      "h": "ce1985862b1a",
+      "t": "Open WebUI 的一個回答，開啟著「Suggest a change」選單，顯示 Try Again、Add Details 和 More Concise"
     },
     "rev:open-webui:story:another-try.b[2].img[0].detail": {
       "h": "172254a8e41e",
       "t": "「Suggest a change」選單"
     },
     "rev:open-webui:story:another-try.b[2].img[1].alt": {
-      "h": "ce3056acc2a7",
-      "t": "Open WebUI 第二個回答下方，兩個箭頭之間顯示 2/2 計數；畫面未顯示第一個回答"
+      "h": "4d40a7788c7f",
+      "t": "在 Open WebUI 中，對同一個提示重新改寫的第二個回答，下方兩個箭頭之間有一個 2/2 計數器"
     },
     "rev:open-webui:story:another-try.b[2].img[1].detail": {
-      "h": "6f5250f7c779",
-      "t": "2/2 計數"
+      "h": "83c0c1cf45c0",
+      "t": "附有 2/2 計數器的改寫回覆"
     },
     "rev:open-webui:story:another-try.b[3].t[0]": {
       "h": "ecae76fc5fae",
@@ -347,22 +347,6 @@
     "gr:reviews/open-webui:ChatGPT:Performance.st": {
       "h": "6cd49c0652e4",
       "t": "目前無法測試"
-    },
-    "gr:reviews/open-webui:Open WebUI:Performance.s": {
-      "h": "89796262c4e4",
-      "t": "ChatGPT 的回答來自 OpenAI 伺服器，而 Open WebUI 會等待您連接的模型，因此測得的時間反映的是模型，而非應用程式。"
-    },
-    "gr:reviews/open-webui:Open WebUI:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "目前無法測試"
-    },
-    "gr:reviews/open-webui:Jan:Performance.s": {
-      "h": "e5b8095568df",
-      "t": "ChatGPT 在 OpenAI 伺服器上執行，而 Jan 使用本機模型，因此測量結果主要反映模型和硬體的速度。"
-    },
-    "gr:reviews/open-webui:Jan:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "尚未測試"
     },
     "gr:reviews/open-webui:Gemini:Performance.s": {
       "h": "c8f8fea7ec23",

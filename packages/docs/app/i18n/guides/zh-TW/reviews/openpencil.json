@@ -272,42 +272,6 @@
       "h": "c46701fbec13",
       "t": "CC BY 4.0"
     },
-    "rev:openpencil:story:spacing.heading": {
-      "h": "d3aaf5cc0b3a",
-      "t": "間距控制項在哪裡？"
-    },
-    "rev:openpencil:story:spacing.b[0].t[0]": {
-      "h": "51666d4582eb",
-      "t": "**Figma 會標示項目之間的間距，以及項目周圍的內距。**OpenPencil 兩者都使用圖示，剛開始使用時可能會比較慢上手。"
-    },
-    "rev:openpencil:story:spacing.b[1].t[0]": {
-      "h": "3908ac710daf",
-      "t": "我們還沒有檢查更改間距值是否會在兩個應用程式中產生相同的版面。"
-    },
-    "rev:openpencil:story:spacing.b[2].img[0].alt": {
-      "h": "8b1c8c6a051e",
-      "t": "Figma 的自動版面配置面板標示了 Gap 和 Padding。兩者都設為零。"
-    },
-    "rev:openpencil:story:spacing.b[2].img[1].alt": {
-      "h": "2395c3f46ce4",
-      "t": "OpenPencil 的 Mac 應用程式在間距欄位旁顯示圖示，數值都設為零。"
-    },
-    "rev:openpencil:story:spacing.b[2].img[1].detail": {
-      "h": "8b3795aa2539",
-      "t": "Mac"
-    },
-    "rev:openpencil:story:spacing.credit[0]": {
-      "h": "4d0b5206c28b",
-      "t": "Designers Italia 的 IT-Wallet"
-    },
-    "rev:openpencil:story:spacing.credit[1]": {
-      "h": "d03502c43d74",
-      "t": ", "
-    },
-    "rev:openpencil:story:spacing.credit[2]": {
-      "h": "c46701fbec13",
-      "t": "CC BY 4.0"
-    },
     "rev:openpencil:story:developer-handoff.heading": {
       "h": "f1c9ff355b77",
       "t": "開發人員可以讀取哪些文字設定？"
@@ -603,6 +567,46 @@
     "rev:openpencil:story:developer-handoff.b[4].t[0]": {
       "h": "08ffd4965008",
       "t": "**OpenPencil 需要另外設定 MCP。**Figma 和 OpenPencil 都提供 MCP 伺服器，可將設計傳給 AI 程式碼助理。"
+    },
+    "rev:openpencil:story:returned-to-figma.heading": {
+      "h": "b6500210c9e4",
+      "t": "編輯過的檔案回到 Figma 後還完整無缺嗎？"
+    },
+    "rev:openpencil:story:returned-to-figma.b[0].t[0]": {
+      "h": "c89ef18ca23a",
+      "t": "**在 OpenPencil 裡看起來不一樣的檔案，回到 Figma 後往往又恢復正常。** Figma 開啟了我們儲存的全部 20 份副本，標題仍可編輯，其中 19 份除了編輯處之外都與原檔一致。"
+    },
+    "rev:openpencil:story:returned-to-figma.b[1].t[0]": {
+      "h": "7f076ae13f39",
+      "t": "OpenPencil 自己的檢視是弱點。我們能判斷的 11 份設計在開啟時外觀都不一樣，問題包括灰色方塊、少了標誌，以及把自行車騎士變成黑色剪影。"
+    },
+    "rev:openpencil:story:returned-to-figma.b[2].img[0].alt": {
+      "h": "454c605c5baa",
+      "t": "在 Figma 中開啟的原始 IT-Wallet 頁面，有藍色標頭、標題和三個按鈕"
+    },
+    "rev:openpencil:story:returned-to-figma.b[2].img[0].detail": {
+      "h": "0682c5f2076f",
+      "t": "原檔"
+    },
+    "rev:openpencil:story:returned-to-figma.b[2].img[1].alt": {
+      "h": "17a5d0497544",
+      "t": "在 Figma 中重新開啟的 OpenPencil 儲存版 IT-Wallet 副本，有相同的標頭、標題、按鈕和開發者備註"
+    },
+    "rev:openpencil:story:returned-to-figma.b[2].img[1].detail": {
+      "h": "b17e613b4ae2",
+      "t": "在 Figma 中重新開啟的副本"
+    },
+    "rev:openpencil:story:returned-to-figma.credit[0]": {
+      "h": "4d0b5206c28b",
+      "t": "Designers Italia 製作的 IT-Wallet"
+    },
+    "rev:openpencil:story:returned-to-figma.credit[1]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "rev:openpencil:story:returned-to-figma.credit[2]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
     }
   }
 }

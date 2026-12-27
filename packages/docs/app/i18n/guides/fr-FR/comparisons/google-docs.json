@@ -1052,14 +1052,6 @@
       "h": "f83d298e6751",
       "t": "Non noté"
     },
-    "gr:alternatives/google-docs:Google Docs:Development.s": {
-      "h": "de5a015624cc",
-      "t": "Nous avons confirmé des mises à jour de Google Docs sur le web dans sept mois. Les annonces de Google ne nous disent pas quand chaque déploiement s'est terminé."
-    },
-    "gr:alternatives/google-docs:Google Docs:Development.st": {
-      "h": "5f1009f86533",
-      "t": "Aucun historique public"
-    },
     "gr:alternatives/google-docs:Google Docs:Performance.s": {
       "h": "36f321eeb748",
       "t": "Nous n’avons pas trouvé de méthode équitable pour mesurer la durée de ces applications et les comparer. Google Docs fonctionne avec les serveurs de Google. Nos mesures auraient donc aussi dépendu de la connexion Internet."

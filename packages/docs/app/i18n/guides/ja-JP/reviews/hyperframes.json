@@ -368,14 +368,6 @@
       "h": "8e04af012eb0",
       "t": "After Effects でグラフエディターを下部に開いた、日照時間のチャート"
     },
-    "gr:reviews/hyperframes:Adobe After Effects:Performance.s": {
-      "h": "4f6025597c52",
-      "t": "両方のアプリで開ける共通のプロジェクトがないため、時間は計測していません。"
-    },
-    "gr:reviews/hyperframes:Adobe After Effects:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未テスト"
-    },
     "gr:reviews/hyperframes:HyperFrames:Compatibility.s": {
       "h": "812d8622d20c",
       "t": "After Effects からアニメーションを書き出して HyperFrames でテストするための、有料の Bodymovin アドオンがありませんでした。"
@@ -383,14 +375,6 @@
     "gr:reviews/hyperframes:HyperFrames:Compatibility.st": {
       "h": "6cd49c0652e4",
       "t": "まだテストできません"
-    },
-    "gr:reviews/hyperframes:HyperFrames:Performance.s": {
-      "h": "4f6025597c52",
-      "t": "両方のアプリで開ける共通のプロジェクトがないため、時間は計測していません。"
-    },
-    "gr:reviews/hyperframes:HyperFrames:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未テスト"
     },
     "rev:hyperframes:note:keyframes": {
       "h": "061fa94db4cd",

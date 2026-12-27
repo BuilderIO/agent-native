@@ -588,14 +588,6 @@
       "h": "1a721b262acd",
       "t": "Sibelius: स्लर मार्गदर्शिका"
     },
-    "gr:alternatives/sibelius:Sibelius:Development.s": {
-      "h": "6d6b93637c29",
-      "t": "Scoring Notes में हमने जाँचे गए 12 में से आठ महीनों के Sibelius अपडेट की तारीखें दी हैं। बाकी चार महीनों में कोई छोटा पैच आया था या नहीं, यह हम पक्का नहीं कर सके, इसलिए कोई ग्रेड नहीं दिया गया।"
-    },
-    "gr:alternatives/sibelius:Sibelius:Development.st": {
-      "h": "5f1009f86533",
-      "t": "कोई सार्वजनिक रिकॉर्ड नहीं"
-    },
     "gr:alternatives/sibelius:Sibelius:Performance.s": {
       "h": "b0114d0f7eee",
       "t": "हम Sibelius का समय नहीं माप सके, क्योंकि हमारे सेटअप में ट्रायल सक्रिय नहीं हुआ।"

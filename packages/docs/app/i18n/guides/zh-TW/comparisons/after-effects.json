@@ -572,14 +572,6 @@
       "h": "6cd49c0652e4",
       "t": "目前無法測試"
     },
-    "gr:alternatives/after-effects:HyperFrames:Performance.s": {
-      "h": "de69814f1c83",
-      "t": "我們尚未計時，因為沒有任何一個專案能讓所有應用程式都開啟。"
-    },
-    "gr:alternatives/after-effects:HyperFrames:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "尚未測試"
-    },
     "cmp:after-effects:gridIntro": {
       "h": "3631a5766bc2",
       "t": "**三者都能製作動態標題。** 差異出現在特效鏡頭：HyperFrames 沒有綠幕去背工具，也沒有通用的動態追蹤器。\n\nEffectCraft 列出的工具大多和 After Effects 相同，但無法載入舊專案可能用到的外掛或 .ffx 預設。"

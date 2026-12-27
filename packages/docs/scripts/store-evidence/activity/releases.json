@@ -2,7 +2,8 @@
   "Ableton Live": {
     "source": "https://www.ableton.com/en/release-notes/live-12/",
     "counted": 12,
-    "released": 10
+    "released": 10,
+    "commercialRelease": "2026-12-10"
   },
   "Adobe Acrobat": {
     "source": "https://github.com/Homebrew/homebrew-cask/commits/main/Casks/a/adobe-acrobat-pro.rb",
@@ -10,31 +11,39 @@
     "released": 12
   },
   "Adobe After Effects": {
-    "source": "https://github.com/ThioJoe/Adobe-Apps-Version-History/blob/main/data/AEFT.json",
-    "secondSource": "https://github.com/cocopuff2u/AOFA/blob/master/latest_adobe_files/adobe_version_history.json",
+    "source": "https://github.com/cocopuff2u/AOFA/blob/master/latest_adobe_files/adobe_version_history.json",
+    "secondSource": "https://github.com/ThioJoe/Adobe-Apps-Version-History/blob/main/data/AEFT.json",
     "counted": 12,
-    "released": 5
+    "released": 5,
+    "commercialRelease": "2026-12-07"
   },
   "Adobe Audition": {
-    "source": "https://github.com/ThioJoe/Adobe-Apps-Version-History/blob/main/data/AUDT.json",
-    "secondSource": "https://github.com/cocopuff2u/AOFA/blob/master/latest_adobe_files/adobe_version_history.json",
+    "source": "https://github.com/cocopuff2u/AOFA/blob/master/latest_adobe_files/adobe_version_history.json",
+    "secondSource": "https://github.com/ThioJoe/Adobe-Apps-Version-History/blob/main/data/AUDT.json",
     "counted": 12,
-    "released": 4
+    "released": 4,
+    "commercialRelease": "2026-12-07"
   },
   "Adobe Illustrator": {
-    "source": "https://helpx.adobe.com/illustrator/release-notes.html",
+    "source": "https://github.com/cocopuff2u/AOFA/blob/master/latest_adobe_files/adobe_version_history.json",
     "counted": 12,
-    "released": 9
+    "released": 9,
+    "commercialRelease": "2026-12-08",
+    "secondSource": "https://helpx.adobe.com/illustrator/release-notes.html"
   },
   "Adobe InDesign": {
-    "source": "https://helpx.adobe.com/indesign/release-notes.html",
+    "source": "https://github.com/cocopuff2u/AOFA/blob/master/latest_adobe_files/adobe_version_history.json",
     "counted": 12,
-    "released": 10
+    "released": 10,
+    "commercialRelease": "2026-12-08",
+    "secondSource": "https://helpx.adobe.com/indesign/release-notes.html"
   },
   "Adobe Lightroom": {
-    "source": "https://apps.apple.com/us/app/adobe-lightroom-photo-editor/id1451544217?mt=12",
+    "source": "https://github.com/cocopuff2u/AOFA/blob/master/latest_adobe_files/adobe_version_history.json",
     "counted": 12,
-    "released": 9
+    "released": 9,
+    "commercialRelease": "2026-12-04",
+    "secondSource": "https://apps.apple.com/us/app/adobe-lightroom-photo-editor/id1451544217?mt=12"
   },
   "AFFiNE": {
     "source": "https://github.com/toeverything/AFFiNE/releases",
@@ -70,17 +79,23 @@
     "counted": 12,
     "released": 12
   },
+  "Anarlog": {
+    "source": "https://github.com/fastrepl/anarlog/releases",
+    "counted": 12,
+    "released": 11
+  },
   "AppFlowy": {
     "source": "https://github.com/AppFlowy-IO/AppFlowy/releases",
     "counted": 12,
     "released": 12
   },
   "Apple Notes": {
-    "source": "https://github.com/CVEProject/cvelistV5/blob/main/cves/2025/43xxx/CVE-2025-43410.json",
-    "secondSource": "https://www.macrumors.com/2026/09/17/new-features-changes-macos-27/",
+    "source": "https://support.apple.com/en-us/100100",
+    "secondSource": "https://github.com/CVEProject/cvelistV5/blob/main/cves/2025/43xxx/CVE-2025-43410.json",
     "counted": 12,
     "released": 2,
-    "unknown": 5
+    "unknown": 5,
+    "commercialRelease": "2026-12-21"
   },
   "Arc": {
     "source": "https://github.com/Homebrew/homebrew-cask/commits/master/Casks/a/arc.rb",
@@ -101,9 +116,11 @@
     "released": 4
   },
   "AutoCAD": {
-    "source": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-ReleaseNotes/files/autocad_2026_updates/AUTOCAD_2026_1_1_FIXED_ISSUES.html",
+    "source": "https://help.autodesk.com/cloudhelp/2027/ENU/AutoCAD-ReleaseNotes/files/AUTOCAD_2027_RELEASE_NOTES.html",
     "counted": 12,
-    "released": 5
+    "released": 5,
+    "commercialRelease": "2026-03-25",
+    "secondSource": "https://www.autodesk.com/blogs/autocad/autocad-2027-1/"
   },
   "Brave": {
     "source": "https://github.com/brave/brave-browser/releases",
@@ -190,7 +207,8 @@
   "dbdiagram.io": {
     "source": "https://docs.dbdiagram.io/release-notes/",
     "counted": 12,
-    "released": 9
+    "released": 9,
+    "commercialRelease": "2026-12-17"
   },
   "DBeaver": {
     "source": "https://github.com/dbeaver/dbeaver/releases",
@@ -278,14 +296,16 @@
     "source": "https://apps.apple.com/us/app/final-cut-pro/id424389933",
     "secondSource": "https://apps.apple.com/us/app/id1631624924?platform=mac",
     "counted": 12,
-    "released": 5
+    "released": 5,
+    "commercialRelease": "2026-12-14"
   },
   "Finder": {
-    "source": "https://eclecticlight.co/system-updates/",
-    "secondSource": "https://github.com/blacktop/ipsw-diffs",
+    "source": "https://support.apple.com/en-us/100100",
+    "secondSource": "https://eclecticlight.co/system-updates/",
     "counted": 12,
     "released": 3,
-    "unknown": 4
+    "unknown": 4,
+    "commercialRelease": "2026-12-21"
   },
   "Firefox": {
     "source": "https://github.com/Homebrew/homebrew-cask/commits/HEAD/Casks/f/firefox.rb",
@@ -328,18 +348,20 @@
     "released": 5
   },
   "Gmail": {
-    "source": "https://knowledge.workspace.google.com/admin/releases/whats-new",
-    "secondSource": "https://workspaceupdates.googleblog.com/feeds/posts/default/-/Gmail",
+    "source": "https://workspaceupdates.googleblog.com/2026/11/expanding-gemini-in-gmail-to-more-Google-Workspace-users.html",
+    "secondSource": "https://knowledge.workspace.google.com/admin/releases/whats-new",
     "counted": 12,
     "released": 5,
-    "unknown": 7
+    "unknown": 7,
+    "commercialRelease": "2026-11-10"
   },
   "Google Calendar": {
-    "source": "https://knowledge.workspace.google.com/admin/releases/whats-new",
-    "secondSource": "https://workspaceupdates.googleblog.com/feeds/posts/default/-/Google%20Calendar",
+    "source": "https://workspaceupdates.googleblog.com/2026/09/view-up-to-three-time-zones-in-google-Calendar-on-the-web.html",
+    "secondSource": "https://knowledge.workspace.google.com/admin/releases/whats-new",
     "counted": 12,
     "released": 7,
-    "unknown": 5
+    "unknown": 5,
+    "commercialRelease": "2026-10-19"
   },
   "Google Chrome": {
     "source": "https://chromereleases.googleblog.com/",
@@ -347,11 +369,12 @@
     "released": 12
   },
   "Google Docs": {
-    "source": "https://knowledge.workspace.google.com/admin/releases/whats-new",
-    "secondSource": "https://workspaceupdates.googleblog.com/feeds/posts/default/-/Google%20Docs",
+    "source": "https://workspaceupdates.googleblog.com/2026/11/review-edits-across-microsoft-word-docx-and-Google-Docs-files.html",
+    "secondSource": "https://knowledge.workspace.google.com/admin/releases/whats-new",
     "counted": 12,
     "released": 7,
-    "unknown": 5
+    "unknown": 5,
+    "commercialRelease": "2026-11-16"
   },
   "Google Drive": {
     "source": "https://github.com/Homebrew/homebrew-cask/commits/HEAD/Casks/g/google-drive.rb",
@@ -359,24 +382,34 @@
     "released": 12
   },
   "Google Photos": {
-    "source": "https://blog.google/products-and-platforms/products/photos/",
+    "source": "https://apps.apple.com/us/app/id962194608",
     "counted": 12,
     "released": 0,
-    "unknown": 12
+    "unknown": 12,
+    "commercialRelease": "2026-12-10",
+    "secondSource": "https://blog.google/products-and-platforms/products/photos/"
   },
   "Google Sheets": {
-    "source": "https://knowledge.workspace.google.com/admin/releases/whats-new",
-    "secondSource": "https://workspaceupdates.googleblog.com/feeds/posts/default/-/Google%20Sheets",
+    "source": "https://workspaceupdates.googleblog.com/2026/10/create-box-and-whisker-charts-in-google-sheets.html",
+    "secondSource": "https://knowledge.workspace.google.com/admin/releases/whats-new",
     "counted": 12,
     "released": 9,
-    "unknown": 3
+    "unknown": 3,
+    "commercialRelease": "2026-11-06"
   },
   "Google Slides": {
-    "source": "https://knowledge.workspace.google.com/admin/releases/whats-new",
-    "secondSource": "https://workspaceupdates.googleblog.com/feeds/posts/default/-/Google%20Slides",
+    "source": "https://workspaceupdates.googleblog.com/2026/11/quickly-confirm-system-applied-classification-labels-in-Google-Drive-Docs-Sheets-and-Slides.html",
+    "secondSource": "https://knowledge.workspace.google.com/admin/releases/whats-new",
     "counted": 12,
     "released": 5,
-    "unknown": 7
+    "unknown": 7,
+    "commercialRelease": "2026-11-09"
+  },
+  "Granola": {
+    "counted": 0,
+    "released": 0,
+    "commercialRelease": "2026-12-18",
+    "source": "https://apps.apple.com/us/app/id6739429409"
   },
   "Graphviz Online": {
     "source": "https://api.github.com/repos/dreampuf/GraphvizOnline/deployments?environment=github-pages&per_page=100",
@@ -470,13 +503,16 @@
   "Loom": {
     "source": "https://loomreleases.atlassian.com/",
     "counted": 12,
-    "released": 3
+    "released": 3,
+    "commercialRelease": "2026-10-22"
   },
   "Lucidchart": {
-    "source": "https://community.lucid.co/product-updates",
+    "source": "https://apps.apple.com/us/app/id611543423",
     "counted": 12,
     "released": 0,
-    "unknown": 11
+    "unknown": 11,
+    "commercialRelease": "2026-11-09",
+    "secondSource": "https://community.lucid.co/product-updates"
   },
   "MailCraft": {
     "source": "https://github.com/UCSLabs/mailcraft/releases",
@@ -512,6 +548,11 @@
     "source": "https://github.com/civilblur/mazanoke/releases",
     "counted": 12,
     "released": 2
+  },
+  "Meetily": {
+    "source": "https://github.com/Zackriya-Solutions/meetily/releases",
+    "counted": 12,
+    "released": 6
   },
   "Memos": {
     "source": "https://github.com/usememos/memos/releases",
@@ -551,10 +592,12 @@
     "released": 12
   },
   "Midjourney": {
-    "source": "https://felloai.com/midjourney-v8-1-review/",
+    "source": "https://docs.midjourney.com/hc/en-us/articles/32199405667853-Version",
     "counted": 12,
     "released": 3,
-    "unknown": 9
+    "unknown": 9,
+    "commercialRelease": "2026-12-09",
+    "secondSource": "https://felloai.com/midjourney-v8-1-review/"
   },
   "Miro": {
     "source": "https://miro.com/whats-new/",
@@ -588,12 +631,14 @@
   "Notion": {
     "source": "https://www.notion.com/releases/rss.xml",
     "counted": 12,
-    "released": 10
+    "released": 10,
+    "commercialRelease": "2026-12-16"
   },
   "OmniGraffle": {
     "source": "https://www.omnigroup.com/releasenotes/omnigraffle",
     "counted": 12,
-    "released": 4
+    "released": 4,
+    "commercialRelease": "2026-10-14"
   },
   "ONLYOFFICE": {
     "source": "https://github.com/ONLYOFFICE/DesktopEditors/releases",
@@ -657,13 +702,15 @@
   "Pitch": {
     "source": "https://pitch.com/whats-new",
     "counted": 12,
-    "released": 9
+    "released": 9,
+    "commercialRelease": "2026-11-23"
   },
   "Pixelmator Pro": {
-    "source": "https://apps.apple.com/us/app/pixelmator-pro/id1289583905",
-    "secondSource": "https://apps.apple.com/us/app/id6746662575?platform=mac",
+    "source": "https://apps.apple.com/us/app/id6746662575",
+    "secondSource": "https://apps.apple.com/us/app/pixelmator-pro/id1289583905",
     "counted": 12,
-    "released": 5
+    "released": 5,
+    "commercialRelease": "2026-11-18"
   },
   "PostHog": {
     "source": "https://posthog.com/changelog",
@@ -671,10 +718,11 @@
     "released": 12
   },
   "Premiere Pro": {
-    "source": "https://github.com/ThioJoe/Adobe-Apps-Version-History/blob/main/data/PPRO.json",
-    "secondSource": "https://github.com/cocopuff2u/AOFA/blob/master/latest_adobe_files/adobe_version_history.json",
+    "source": "https://github.com/cocopuff2u/AOFA/blob/master/latest_adobe_files/adobe_version_history.json",
+    "secondSource": "https://github.com/ThioJoe/Adobe-Apps-Version-History/blob/main/data/PPRO.json",
     "counted": 12,
-    "released": 10
+    "released": 10,
+    "commercialRelease": "2026-12-07"
   },
   "QCAD Community": {
     "source": "https://qcad.org/en/changelog/",
@@ -704,10 +752,19 @@
     "released": 8
   },
   "Sibelius": {
-    "source": "https://www.scoringnotes.com/tag/sibelius/",
+    "source": "https://www.scoringnotes.com/news/sibelius-2026-11/",
     "counted": 12,
     "released": 8,
-    "unknown": 4
+    "unknown": 4,
+    "commercialRelease": "2026-11-19",
+    "secondSource": "https://www.scoringnotes.com/tag/sibelius/"
+  },
+  "Skydive": {
+    "counted": 0,
+    "released": 0,
+    "commercialRelease": "2026-07-09",
+    "source": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+    "secondSource": "https://openai.com/index/meet-skydive/"
   },
   "SolidCraft": {
     "source": "https://github.com/tangency-labs/solidcraft/releases",
@@ -717,10 +774,12 @@
     "released": 1
   },
   "SOLIDWORKS": {
-    "source": "https://www.solidworks.com/sw/support/CustomerBulletins.html?atime=365",
+    "source": "https://converge.design/solidworks-sp-5-4-now-available/",
     "counted": 12,
     "released": 5,
-    "unknown": 7
+    "unknown": 7,
+    "commercialRelease": "2026-12-07",
+    "secondSource": "https://www.solidworks.com/sw/support/CustomerBulletins.html?atime=365"
   },
   "SoundCraft": {
     "source": "https://github.com/storytold/soundcraft/releases",
@@ -740,9 +799,11 @@
     "released": 0
   },
   "Substance 3D Designer": {
-    "source": "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/release-notes/all-changes",
+    "source": "https://github.com/cocopuff2u/AOFA/blob/master/latest_adobe_files/adobe_version_history.json",
     "counted": 12,
-    "released": 10
+    "released": 10,
+    "commercialRelease": "2026-12-18",
+    "secondSource": "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/release-notes/all-changes"
   },
   "Substance 3D Painter": {
     "source": "https://experienceleague.adobe.com/en/docs/substance-3d-painter/using/release-notes/all-changes",
@@ -793,16 +854,20 @@
     "released": 12
   },
   "TinyPNG": {
-    "source": "https://tinypng.com/blog",
+    "source": "https://wordpress.org/plugins/tiny-compress-images/",
     "counted": 12,
     "released": 0,
-    "unknown": 12
+    "unknown": 12,
+    "commercialRelease": "2026-12-10",
+    "secondSource": "https://tinypng.com/blog"
   },
   "tldraw": {
-    "source": "https://github.com/tldraw/tldraw/actions/workflows/deploy-dotcom.yml?query=branch%3Aproduction+is%3Asuccess",
+    "source": "https://github.com/tldraw/tldraw/releases",
     "counted": 12,
     "released": 8,
-    "unknown": 4
+    "unknown": 4,
+    "commercialRelease": "2026-12-02",
+    "secondSource": "https://github.com/tldraw/tldraw/actions/workflows/deploy-dotcom.yml?query=branch%3Aproduction+is%3Asuccess"
   },
   "Todoist": {
     "source": "https://todoist.com/changelog",
@@ -812,7 +877,8 @@
   "Typora": {
     "source": "https://github.com/Homebrew/homebrew-cask/commits/HEAD/Casks/t/typora.rb",
     "counted": 12,
-    "released": 9
+    "released": 9,
+    "commercialRelease": "2026-11-27"
   },
   "Umami": {
     "source": "https://github.com/umami-software/umami/releases",
@@ -851,12 +917,24 @@
     "counted": 12,
     "released": 12
   },
+  "Wispr Flow": {
+    "counted": 0,
+    "released": 0,
+    "commercialRelease": "2026-12-22",
+    "source": "https://apps.apple.com/us/app/id6497229487"
+  },
   "WordCraft": {
     "source": "https://github.com/storytold/wordcraft/releases",
     "first": "2026-10-07",
     "updates": ["2026-10-08", "2026-12-23"],
     "counted": 1,
     "released": 1
+  },
+  "Yogurt": {
+    "source": "https://github.com/FrigadeHQ/yogurt/releases",
+    "first": "2026-11-11",
+    "counted": 0,
+    "released": 0
   },
   "Zed": {
     "source": "https://github.com/zed-industries/zed/releases",
@@ -872,21 +950,5 @@
     "source": "https://github.com/Zettlr/Zettlr/releases",
     "counted": 12,
     "released": 11
-  },
-  "Meetily": {
-    "source": "https://github.com/Zackriya-Solutions/meetily/releases",
-    "counted": 12,
-    "released": 6
-  },
-  "Anarlog": {
-    "source": "https://github.com/fastrepl/anarlog/releases",
-    "counted": 12,
-    "released": 11
-  },
-  "Yogurt": {
-    "source": "https://github.com/FrigadeHQ/yogurt/releases",
-    "first": "2026-11-11",
-    "counted": 0,
-    "released": 0
   }
 }

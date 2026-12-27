@@ -368,14 +368,6 @@
       "h": "8e04af012eb0",
       "t": "Ein Diagramm zu den Tageslichtstunden in After Effects, darunter ist der Graph Editor geöffnet"
     },
-    "gr:reviews/hyperframes:Adobe After Effects:Performance.s": {
-      "h": "4f6025597c52",
-      "t": "Wir haben das nicht zeitlich erfasst, da wir kein Projekt haben, das sich in beiden Apps öffnen lässt."
-    },
-    "gr:reviews/hyperframes:Adobe After Effects:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Nicht getestet"
-    },
     "gr:reviews/hyperframes:HyperFrames:Compatibility.s": {
       "h": "812d8622d20c",
       "t": "Wir hatten nicht das kostenpflichtige Add-on Bodymovin, um Animationen aus After Effects zu exportieren und in HyperFrames zu testen."
@@ -383,14 +375,6 @@
     "gr:reviews/hyperframes:HyperFrames:Compatibility.st": {
       "h": "6cd49c0652e4",
       "t": "Noch nicht testbar"
-    },
-    "gr:reviews/hyperframes:HyperFrames:Performance.s": {
-      "h": "4f6025597c52",
-      "t": "Wir haben das nicht zeitlich erfasst, da wir kein Projekt haben, das sich in beiden Apps öffnen lässt."
-    },
-    "gr:reviews/hyperframes:HyperFrames:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Nicht getestet"
     },
     "rev:hyperframes:note:keyframes": {
       "h": "061fa94db4cd",

@@ -788,14 +788,6 @@
       "h": "51e3a01219f2",
       "t": "Nicht getestet"
     },
-    "gr:alternatives/google-sheets:Google Sheets:Development.s": {
-      "h": "68e7db39ff1e",
-      "t": "Wir haben Google-Sheets-Updates im Web in neun Monaten bestätigt. Googles Ankündigungen sagen uns nicht, wann jede Einführung abgeschlossen war."
-    },
-    "gr:alternatives/google-sheets:Google Sheets:Development.st": {
-      "h": "5f1009f86533",
-      "t": "Keine öffentliche Übersicht"
-    },
     "gr:alternatives/google-sheets:Google Sheets:Performance.s": {
       "h": "ca2f4ed89c41",
       "t": "Wir konnten keine faire Methode finden, um diese Apps miteinander zu vergleichen. Google Sheets arbeitet mit den Servern von Google, daher würden unsere Messwerte teilweise auch die Internetverbindung widerspiegeln."
@@ -823,6 +815,18 @@
     "cmp:google-sheets:speed[GridCraft]": {
       "h": "dd7876a92631",
       "t": "Die Geschwindigkeitsnote von GridCraft stammt aus unserem Test gegen Excel. Google Sheets war in diesem Test nicht dabei. Wir haben GridCraft für Mac gemessen. Get installiert die Webedition, die wir nicht gemessen haben."
+    },
+    "alt:google-sheets:app:libreoffice.slides[1].alt": {
+      "h": "39ac72f3ca9c",
+      "t": "LibreOffice Calc-Pivottabelle: Summe von Margin nach Region für jedes Produkt in unserer Margin-Arbeitsmappe"
+    },
+    "alt:google-sheets:app:libreoffice.slides[1].caption": {
+      "h": "cf678f42ba60",
+      "t": "Eine Calc-Pivottabelle: Marge nach Region für jedes Produkt."
+    },
+    "alt:google-sheets:cred[1].text": {
+      "h": "ebe1e68e44c5",
+      "t": "Bild der Pivottabelle in LibreOffice Calc: die Pivottabelle unserer Test-Arbeitsmappe in Calc, Dezember 2026, zugeschnitten auf das Calc-Fenster aus einem größeren Screenshot."
     }
   }
 }

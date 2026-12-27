@@ -192,13 +192,6 @@ export function StoreModDetail({
             }
             alt={name}
           />
-          {"id" in detail && detail.clipNote && (
-            <p className="m-0 mt-2 text-sm text-[var(--b-text-secondary)]">
-              {t(`store.modGuides.${detail.id}.clipNote`, {
-                defaultValue: detail.clipNote,
-              })}
-            </p>
-          )}
         </div>
       )}
       {!detail ? null : "id" in detail ? (
@@ -367,6 +360,18 @@ export function StoreModDetail({
             }
           />
         </>
+      )}
+      {detail && "id" in detail && detail.clipNote && video && (
+        <details className="text-sm text-[var(--b-text-secondary)]">
+          <summary className="cursor-pointer">
+            {t("templateLanding.assets.imageCredits")}
+          </summary>
+          <p>
+            {t(`store.modGuides.${detail.id}.clipNote`, {
+              defaultValue: detail.clipNote,
+            })}
+          </p>
+        </details>
       )}
       {example && <WorkedExample key={mod.id} value={example} />}
     </article>

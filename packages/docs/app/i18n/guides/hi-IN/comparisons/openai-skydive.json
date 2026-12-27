@@ -716,6 +716,10 @@
     "alt:openai-skydive:app:deskdive.rev.qa[0].sources[1]": {
       "h": "51eabd3ee4eb",
       "t": "DeskDive स्पीच सेटिंग्स"
+    },
+    "alt:openai-skydive:app:freefall.slides[1].alt": {
+      "h": "d948898cec2e",
+      "t": "LibreOffice Calc शीट जिस पर हमारे परीक्षण में उपयोग किए गए Freefall लोकल-मॉडल कॉन्फ़िग पर एक टेक्स्ट विंडो खुली है, जो स्थानीय Ollama प्रदाता और कोई होस्टेड सेवा नहीं दिखा रही है"
     }
   }
 }

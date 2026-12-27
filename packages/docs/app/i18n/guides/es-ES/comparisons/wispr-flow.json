@@ -378,8 +378,8 @@
       "t": "Ver Wispr Flow en su sitio"
     },
     "orig:wispr-flow:ch[0].fit": {
-      "h": "a078dadd5a9e",
-      "t": "te conviene si quieres dictado sin conexión que pegue en tu cursor con las muletillas eliminadas; comprueba los nombres que escribe, incluso los que añadiste a su vocabulario"
+      "h": "b57a06d90ecb",
+      "t": "te viene bien si quieres dictado sin conexión que se pega en el cursor con las muletillas eliminadas; puede equivocarse con nombres, incluso con los que añadiste a su vocabulario"
     },
     "orig:wispr-flow:ch[0].free": {
       "h": "a18d22d76d2b",
@@ -478,8 +478,8 @@
       "t": "**Escribió mal el nombre cada vez en Linux.** Nuestra voz sintética dice Priya como pree-ya, añadir el nombre a su vocabulario no cambió nada, y un nuevo párrafo hablado permaneció como palabras."
     },
     "cmp:wispr-flow:fb[1].take": {
-      "h": "515195e5670c",
-      "t": "Elige Hex si quieres dictado local con pasos de limpieza que tú controlas y puedes comprobar los nombres en los que se equivoca. No hay app para teléfono."
+      "h": "d5cb569f5a9d",
+      "t": "Elige Hex si quieres dictado local con pasos de limpieza que controles tú. En nuestra prueba en Linux se equivocó siempre con el nombre, y no hay app para móvil."
     },
     "cmp:wispr-flow:fb[2].love": {
       "h": "17920125207d",
@@ -490,20 +490,20 @@
       "t": "**Su puntuación titubeó y los nombres salieron mal.** La misma grabación recibió puntuación distinta entre intentos, faltaban los puntos finales, \"you know\" se quedó y añadir Priya Nair a sus palabras personalizadas no cambió nada."
     },
     "cmp:wispr-flow:fb[2].take": {
-      "h": "21acbdb063af",
-      "t": "Elige Handy si quieres dictado gratuito y totalmente sin conexión y no necesitas pasos de limpieza. Comprueba su puntuación y sus nombres."
+      "h": "e67cf1d304f4",
+      "t": "Elige Handy si quieres dictado gratuito y totalmente sin conexión y no necesitas pasos de limpieza. Su puntuación variaba entre intentos en nuestra prueba en Linux, y se equivocó con el nombre."
     },
     "cmp:wispr-flow:fb[3].love": {
       "h": "0eca3c1ce00d",
       "t": "**Pegó en el cursor sin conexión, con las palabras visibles mientras hablas.** En nuestra prueba en Linux OpenWhispr entregó texto en un documento en blanco y un borrador sin enviar en su ruta en el dispositivo, y siguió funcionando igual sin conexión."
     },
     "cmp:wispr-flow:fb[3].miss": {
-      "h": "d1bf8d983543",
-      "t": "**La limpieza está desactivada de forma predeterminada y su diccionario no puede guiar el modelo predeterminado.** Las muletillas permanecieron en nuestra prueba, el nombre salió mal en cada intento y el formato hablado permaneció como palabras. Comprueba la sincronización de los subtítulos con el audio. Cuando importamos un clip de 10.7 segundos con Ribbon, OpenWhispr 1.12.8 exportó un solo subtítulo SRT que cubría solo los primeros tres segundos."
+      "h": "a5c4f77e6dbc",
+      "t": "**La limpieza está desactivada de forma predeterminada, y su diccionario no puede guiar al modelo predeterminado.** Las muletillas permanecieron en nuestra prueba, el nombre salió mal en cada intento y el formato dictado se quedó como palabras. Cuando importamos un clip de 10,7 segundos con Ribbon, OpenWhispr 1.12.8 exportó un único subtítulo SRT que cubría solo los tres primeros segundos."
     },
     "cmp:wispr-flow:fb[3].take": {
-      "h": "9a92125c838b",
-      "t": "Elige OpenWhispr si quieres limpieza, traducción y un asistente, con modelos locales o tu propia clave de proveedor. Activa la limpieza tú mismo y comprueba los nombres."
+      "h": "e3fceb6407d1",
+      "t": "Elige OpenWhispr si quieres limpieza, traducción y un asistente, con modelos locales o tu propia clave de proveedor. La limpieza está desactivada hasta que la activas, y en nuestra prueba se equivocó siempre con el nombre."
     },
     "cmp:wispr-flow:qa[0][0]": {
       "h": "335c8cae951c",
@@ -566,8 +566,8 @@
       "t": "Precios de Wispr Flow"
     },
     "alt:wispr-flow:app:openwhispr.rev.bad[3]": {
-      "h": "d9cd975794a8",
-      "t": "**Comprueba la sincronización de los subtítulos con el audio.** Cuando importamos un clip de 10.7 segundos con Ribbon, OpenWhispr 1.12.8 exportó un solo subtítulo SRT que cubría solo los primeros tres segundos."
+      "h": "00f7e70704ae",
+      "t": "**Los subtítulos exportados pueden cubrir solo una parte del audio.** Cuando importamos un clip de 10,7 segundos con Ribbon, OpenWhispr 1.12.8 exportó un único subtítulo SRT que cubría solo los tres primeros segundos."
     }
   }
 }

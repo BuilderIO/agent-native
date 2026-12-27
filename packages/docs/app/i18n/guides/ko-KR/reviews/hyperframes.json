@@ -368,14 +368,6 @@
       "h": "8e04af012eb0",
       "t": "아래에 그래프 편집기를 열어 둔 After Effects의 일조 시간 차트"
     },
-    "gr:reviews/hyperframes:Adobe After Effects:Performance.s": {
-      "h": "4f6025597c52",
-      "t": "두 앱에서 모두 열리는 프로젝트가 없어서 시간을 측정하지 않았습니다."
-    },
-    "gr:reviews/hyperframes:Adobe After Effects:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "테스트하지 않음"
-    },
     "gr:reviews/hyperframes:HyperFrames:Compatibility.s": {
       "h": "812d8622d20c",
       "t": "After Effects에서 애니메이션을 내보내 HyperFrames에서 테스트하는 데 필요한 유료 Bodymovin 추가 기능이 없었습니다."
@@ -383,14 +375,6 @@
     "gr:reviews/hyperframes:HyperFrames:Compatibility.st": {
       "h": "6cd49c0652e4",
       "t": "아직 테스트할 수 없음"
-    },
-    "gr:reviews/hyperframes:HyperFrames:Performance.s": {
-      "h": "4f6025597c52",
-      "t": "두 앱에서 모두 열리는 프로젝트가 없어서 시간을 측정하지 않았습니다."
-    },
-    "gr:reviews/hyperframes:HyperFrames:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "테스트하지 않음"
     },
     "rev:hyperframes:note:keyframes": {
       "h": "061fa94db4cd",

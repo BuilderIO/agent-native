@@ -101,14 +101,10 @@
       "t": "Zettlr durchsucht erfundene Mountain-Lakes-Notizen nach mountain. Die Ergebnisliste zeigt Treffer in allen Kapiteln, und wenn Sie einen auswählen, öffnet sich das betreffende Kapitel an der Trefferstelle."
     },
     "rev:zettlr:slides[1].alt": {
-      "h": "7aa92377f0e7",
-      "t": "Zettlr mit einer Suche nach dem Wort mountain und sechs Treffern in vier Kapiteln"
-    },
-    "rev:zettlr:slides[2].alt": {
       "h": "594e11fde203",
       "t": "Zettlr mit einem geöffneten Kapitel und einer Tabelle zu Wasserständen an fünf Orten"
     },
-    "rev:zettlr:slides[3].alt": {
+    "rev:zettlr:slides[2].alt": {
       "h": "e6ffe88f1eeb",
       "t": "Zettlr mit einer Zeichnung, einem Diagramm und einem Ring, der 46 von 50 geschriebenen Wörtern anzeigt"
     },
@@ -209,8 +205,8 @@
       "t": "**Ja, und es eignet sich für Notizen, die aufeinander verweisen.** Eine Suche deckt einen ganzen Ordner ab und zeigt die Wörter rund um jeden Treffer.\n\nTypora durchsucht einen Ordner ebenfalls. Zettlr fügt Tags, eine Liste verwandter Notizen und Links in der Form [[note name]] hinzu, dazu eine Karte, wie Notizen verbunden sind, und Sie können auch einen Obsidian-Ordner öffnen.\n\n**Der Export entfernt verknüpfte Notiznamen standardmäßig.** Ein Satz, der den Namen einer Notiz verwendet, kann eine Lücke bekommen.\n\n„Unlink internal links“ entfernt nur die Klammern. Wir haben es nicht getestet.\n\n**Schließen Sie eine Datei, bevor Sie sie woanders ändern.** Wenn Sie eine Datei in einem anderen Programm ändern, während sie in Zettlr (Linux) geöffnet ist, bleibt der alte Text auf dem Bildschirm, bis sie erneut geöffnet wird, und eine Person sagt, Zettlr stürze dann „always crashing“ ab."
     },
     "rev:zettlr:story:notes-in-zettlr.img[0].alt": {
-      "h": "7aa92377f0e7",
-      "t": "Zettlr mit einer Suche nach dem Wort mountain und sechs Treffern in vier Kapiteln"
+      "h": "82f38e67c792",
+      "t": "Zettlr durchsucht erfundene Mountain-Lakes-Notizen nach mountain. Die Ergebnisliste zeigt Treffer in allen Kapiteln, und wenn Sie einen auswählen, öffnet sich das betreffende Kapitel an der Trefferstelle."
     },
     "rev:zettlr:story:notes-in-zettlr.credit[0]": {
       "h": "600974f68c2a",

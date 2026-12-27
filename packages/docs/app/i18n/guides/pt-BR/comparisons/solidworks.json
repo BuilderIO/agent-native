@@ -764,14 +764,6 @@
       "h": "6cd49c0652e4",
       "t": "Ainda não foi possível testar"
     },
-    "gr:alternatives/solidworks:SOLIDWORKS:Development.s": {
-      "h": "a14ce57ca7fb",
-      "t": "Encontramos atualizações datadas do SOLIDWORKS em cinco dos doze meses até novembro de 2026: fevereiro, abril, julho, setembro e novembro. Não conseguimos confirmar os outros sete meses, então não há nota."
-    },
-    "gr:alternatives/solidworks:SOLIDWORKS:Development.st": {
-      "h": "5f1009f86533",
-      "t": "Não há registro público"
-    },
     "gr:alternatives/solidworks:SOLIDWORKS:Performance.s": {
       "h": "9026c8614ae5",
       "t": "O SOLIDWORKS só funciona no Windows, então não podemos cronometrá-lo no mesmo Mac que o FreeCAD e o SolidCraft."

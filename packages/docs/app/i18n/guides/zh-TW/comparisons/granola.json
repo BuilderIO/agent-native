@@ -6,8 +6,8 @@
       "t": "通話到一半，Jon 改了截止日期，Maya 把一項工作交給 Sam。**哪個免費應用程式還能把每個人的待辦清單記對？**"
     },
     "alt:granola:overview": {
-      "h": "c84353044b5e",
-      "t": "先試試 Meetily。**每次我們提供這段虛構通話時，它的第一份摘要都準確記下了每一項任務與最終截止日期**，不過它也加入了一些沒人說過的細節。\n\nYogurt 評分最高是因為它提供的功能較多。評分並未納入各款應用程式掌握會議內容的準確度，因此也請閱讀每款應用程式的專屬章節。如果你習慣在手機上記筆記，請繼續使用 Granola。"
+      "h": "974a6a8a7bdf",
+      "t": "請先試試 Meetily。**無論我們餵給它哪一次虛構的通話，它第一次產生的摘要都完整正確地列出了每項工作和最後期限**，不過它也加上了沒有人說過的細節。三個應用程式第一次聽到我們的 Jon 時，都聽成了「John」，我們沒有把這一點算作錯誤。\n\nYogurt 因為功能較多而得到最高評級。評級不計算各應用程式跟隨通話內容的好壞程度。如果你用手機做筆記，請繼續用 Granola。"
     },
     "alt:granola:orig.intro": {
       "h": "718bf460b8b1",
@@ -90,8 +90,8 @@
       "t": "Yogurt 對自編通話的逐字稿，一位說者的內容在右邊，另一位在左邊 Them 之下"
     },
     "alt:granola:app:yogurt.rev.intro": {
-      "h": "626de31c07af",
-      "t": "Yogurt 在 Linux 上的三通即時通話中都有跟上兩次計畫變動，但 **只有第一份摘要把每個名字和日期都寫對**。第二份把 Jon 稱為「Client」，還漏掉了電子郵件的截止日期。第三份則把發表日寫成了錯誤的星期。"
+      "h": "51f941a6c32e",
+      "t": "Yogurt 在 Linux 上的三場即時通話中都跟上了計畫的兩次變更，但**只有第一次摘要的「下一步」為每個人列出了正確的工作和期限**。第二次把 Jon 稱為「Client」，並遺漏了電子郵件的期限。第三次在該處只列出了 Jon 的工作。"
     },
     "alt:granola:app:yogurt.rev.good[0]": {
       "h": "8928871796a6",
@@ -106,16 +106,16 @@
       "t": "**它也會找到你自己的筆記。** 搜尋我們只打過的一個字，就帶出三場會議。"
     },
     "alt:granola:app:yogurt.rev.bad[0]": {
-      "h": "669c16e98ac0",
-      "t": "**檢查名字和日期。** Yogurt 在 Linux 上的三通即時通話中都有跟上兩次計畫變動，但只有第一份摘要把每個名字和日期都寫對。第二份把 Jon 稱為「Client」，還漏掉了電子郵件的截止日期。第三份則把發表日寫成了錯誤的星期。"
+      "h": "996875e8482d",
+      "t": "**它的三次即時摘要中有兩次搞錯了人物或日期。**第二次沒有指出 Jon 是測試者，也沒有說明電子郵件何時到期。第三次把上市日期放錯了星期。"
     },
     "alt:granola:app:yogurt.rev.bad[1]": {
-      "h": "1629933f0367",
-      "t": "**它非常新。** 這個專案在 November 2026 公開，更新頻繁，所以重要筆記請留副本。"
+      "h": "9368cc57f4f3",
+      "t": "**它非常新。** 這個專案在 2026 年 11 月公開，並經常推出更新。"
     },
     "alt:granola:app:yogurt.rev.bad[2]": {
-      "h": "6a952fe11bba",
-      "t": "**確認每項工作的負責人。** 在一次獨立測試中，我們在 Mac 上上傳了同一通通話的一份錄音，並請它產生三份摘要。逐字稿寫的是 Maya 把工作交給 Sam，每份摘要都有提到 Sam。不過在後續步驟中，仍有兩次把工作寫成屬於 Maya，還有一次寫成由兩人共同負責。"
+      "h": "b54cff95f927",
+      "t": "**它可能會把一項工作派給錯誤的人。** 我們在一台 Mac 上上傳了一份通話錄音，逐字稿卻把 Maya 的工作寫成交給 Sam。在三份摘要中，「Next steps」有兩次把工作交給 Maya，一次同時交給兩人。"
     },
     "alt:granola:app:yogurt.rev.bad[3]": {
       "h": "6e9e5f6925c9",
@@ -174,12 +174,12 @@
       "t": "Anarlog 把你自己的筆記、摘要和逐字稿並排保存。**適合想自行選擇哪家 AI 讀取會議的人。** 它以前叫 Hyprnote。"
     },
     "alt:granola:app:anarlog.slides[0].alt": {
-      "h": "9bd4085bdb16",
-      "t": "Anarlog 對自編通話的逐字稿，每行標記為 You 或 Speaker 1"
+      "h": "b99daa44f48f",
+      "t": "錄影時 Anarlog 筆記的特寫，上面輸入了「ask Priya about the old logo」這一行"
     },
     "alt:granola:app:anarlog.slides[0].caption": {
-      "h": "a1be053ff6a0",
-      "t": "這份逐字稿保留了 January 15。接下來兩份寫成 January 5。"
+      "h": "9783100da9d4",
+      "t": "我們在通話期間輸入了這句話，Anarlog 逐字保存了下來。"
     },
     "alt:granola:app:anarlog.slides[1].alt": {
       "h": "a1a842dc030d",
@@ -190,8 +190,8 @@
       "t": "用 Llama 3.2 時，Next Steps 漏掉了三項工作。"
     },
     "alt:granola:app:anarlog.slides[2].alt": {
-      "h": "42ccd699d5e9",
-      "t": "錄音中的 Anarlog 筆記，打了「ask Priya about the old logo」這條筆記，並有一個 Listening 按鈕"
+      "h": "9bd4085bdb16",
+      "t": "Anarlog 對自編通話的逐字稿，每行標記為 You 或 Speaker 1"
     },
     "alt:granola:app:anarlog.rev.intro": {
       "h": "b7d7d15449a2",
@@ -210,8 +210,8 @@
       "t": "**它保存的檔案類型最多。** 可匯出成 PDF、文字、Markdown 或 Org，內容可含你的筆記、摘要、逐字稿或三樣全有。"
     },
     "alt:granola:app:anarlog.rev.bad[0]": {
-      "h": "96d262aa8380",
-      "t": "**請核對日期。** 三份逐字稿中有兩份把 January 15 變成 January 5，摘要也重複了這個錯誤。先修正逐字稿，再要求新的摘要。"
+      "h": "4ecbc4244d49",
+      "t": "**它三份逐字稿中有兩份把截止日期弄錯了。** 它們把 1 月 15 日變成了 1 月 5 日，摘要也重複了同一個錯誤。你可以在要求新摘要之前先修正逐字稿。"
     },
     "alt:granola:app:anarlog.rev.bad[1]": {
       "h": "8080af77e97c",
@@ -262,24 +262,24 @@
       "t": "Meetily 在你自己的電腦上轉寫並摘要通話，有多種 AI 模型可選。**適合主要想要私人逐字稿和摘要的人。**"
     },
     "alt:granola:app:meetily.slides[0].alt": {
+      "h": "d1466c01bb30",
+      "t": "Meetily 行動項目的特寫。John 會在 1 月 15 日星期五之前測試預訂表單，Sam 會在 1 月 12 日星期二之前寄出照片授權，Priya 則會在 1 月 14 日星期四之前寫好上市推廣電子郵件"
+    },
+    "alt:granola:app:meetily.slides[0].caption": {
+      "h": "2a2202048c15",
+      "t": "每項工作都有正確的負責人和截止日期。"
+    },
+    "alt:granola:app:meetily.slides[1].alt": {
       "h": "77687f04fb9c",
       "t": "Meetily 對自編通話的摘要放在它的逐字稿旁邊。一張表格寫著給 John 的預訂表截止 January 15、給 Sam 的照片授權截止 January 12、給 Priya 的上線寄信截止 January 14"
     },
-    "alt:granola:app:meetily.slides[0].caption": {
+    "alt:granola:app:meetily.slides[1].caption": {
       "h": "617423caa4aa",
       "t": "表格是對的。第一句錯誤地把網站交給了 Cedar 團隊。"
     },
-    "alt:granola:app:meetily.slides[1].alt": {
-      "h": "45005ee4460a",
-      "t": "錄音中的 Meetily，逐字稿逐行填入"
-    },
-    "alt:granola:app:meetily.slides[1].caption": {
-      "h": "9b3621036814",
-      "t": "每行有時間，但沒有名字。"
-    },
     "alt:granola:app:meetily.rev.intro": {
-      "h": "f8eb08483d31",
-      "t": "Meetily **在我們自編通話的三次錄音中，每項工作和最終截止日期都記對了**，即使經過兩次修正。分享前請先讀摘要，因為每份摘要都加了沒人說過的東西。"
+      "h": "c979b29085ca",
+      "t": "Meetily 在我們編造通話的三份錄音中，**每一項工作和最終截止日期都正確**，即使經過兩次修正也是如此。每份摘要也都添加了沒有人說過的內容。"
     },
     "alt:granola:app:meetily.rev.good[0]": {
       "h": "7ed4c557bc41",
@@ -378,8 +378,8 @@
       "t": "Granola 的 CSV 檔案或直接連接"
     },
     "alt:granola:compat.table.row[0].c[2]": {
-      "h": "4142039ba1aa",
-      "t": "可預期 CSV 中包含標題、日期、筆記、摘要與發言者。若要直接匯入，請先更新 Yogurt，並在之後計算會議數量，因為 2026 年 12 月的一個已修復錯誤曾導致它漏掉較舊的會議。"
+      "h": "2d48218ded36",
+      "t": "從 CSV 可以預期會匯入標題、日期、筆記、摘要和發言者。在直接匯入之前，請先更新 Yogurt，因為一個在 2026 年 12 月修復的錯誤會導致它漏掉較早的會議。"
     },
     "alt:granola:compat.table.row[1].c[0]": {
       "h": "82a27b7d522d",
@@ -390,8 +390,8 @@
       "t": "Granola 的 CSV 檔案。只有安裝 Granola App 後才會出現這個選項。"
     },
     "alt:granola:compat.table.row[1].c[2]": {
-      "h": "285daac0d204",
-      "t": "筆記、摘要與逐字稿已匯入，但 **每場會議都以檔案名稱命名，且沒有日期**。請保留該 CSV，以便分辨它們。"
+      "h": "fd268e7f3651",
+      "t": "筆記、摘要和逐字稿都轉移過去了，但**每場會議都以檔案名稱命名，而且沒有日期**。CSV 檔案裡兩者都還在。"
     },
     "alt:granola:compat.table.row[2].c[0]": {
       "h": "66d2c65a4ede",
@@ -434,8 +434,8 @@
       "t": "**三個免費應用程式都能在你自己的電腦上寫摘要**，這是 Granola 做不到的。如果你用手機做筆記，或想讓摘要圍繞你打的內容，Granola 仍領先。"
     },
     "cmp:granola:takeaway": {
-      "h": "1fd9d49b364e",
-      "t": "**如果你主要想知道誰要在期限前做什麼，就從 Meetily 開始。** 它的第一份摘要每次都把每一項工作和截止日期寫對，而且不需要帳號，也不用再安裝第二個程式。它也會加入沒人說過的細節，所以寄出前一定要仔細讀過一遍。\n\n**如果你想知道誰說了什麼，或想上傳舊錄音、匯入你的 Granola 歷史紀錄，就選 Yogurt。** 它的評級最高，因為它提供的功能最多。評級並沒有計算每款應用程式跟上我們通話內容的程度，所以請對照逐字稿，核對名字、日期和每項工作的負責人。\n\n**如果你已經有自己在跑的 AI，並想自己修正逐字稿，就選 Anarlog。**\n\n**如果你是用手機做筆記，或需要與團隊分享筆記，就留在 Granola 吧。** 這三款都沒有同樣好安裝的手機應用程式。"
+      "h": "62c39571c716",
+      "t": "**如果你最需要知道誰要在何時之前做什麼，請從 Meetily 開始。**它每次第一次產生的摘要都完整正確地列出了每項工作和期限，而且不需要帳號或第二個程式。它也加上了沒有人說過的細節。\n\n**如果你想看到誰說了什麼，請選 Yogurt**，或是上傳舊錄音或匯入你的 Granola 歷史記錄。它因為功能較多而得到最高評級。評級不計算各應用程式跟隨通話內容的好壞程度，而且它的三次即時摘要中有兩次搞錯了人物或日期。\n\n**如果你已經在運行自己的 AI，並想自己更正逐字稿，請選 Anarlog。**\n\n**如果你用手機做筆記或與團隊分享，請繼續用 Granola。**這三個應用程式都沒有同樣容易安裝的手機應用程式。"
     },
     "cmp:granola:method": {
       "h": "77b13912c286",
@@ -462,8 +462,8 @@
       "t": "在 Anarlog 中，停止錄音並選逐字稿上方的鉛筆。我們的修正和 Jon 的名字在重新啟動後還在。我們找不到在 Yogurt 或 Meetily 中這樣做的方法，它們的使用者從 March 2026 起就要求了。Granola 的說明頁面說你可複製或刪除逐字稿的部分內容，但沒有提到修改一個字。"
     },
     "cmp:granola:row:edit-summary.note": {
-      "h": "7b3ce234f162",
-      "t": "要求新摘要之前，請先複製你手動改過的內容。三個免費應用程式中，新的摘要都取代了我們的編輯。Yogurt 會先警告你。"
+      "h": "2e070d07d584",
+      "t": "在這三款免費應用程式中，要求新摘要會取代我們編輯過的那一份。Yogurt 會先提醒你。"
     },
     "cmp:granola:row:search.note": {
       "h": "7e3cb09a054e",
@@ -684,6 +684,22 @@
     "alt:granola:app:yogurt.slides[3].alt": {
       "h": "4494dbf9daac",
       "t": "錄音中的 Yogurt 會議，我的筆記下打了「ask Priya about the old logo」這條筆記"
+    },
+    "alt:granola:app:anarlog.slides[2].caption": {
+      "h": "9b2578168f79",
+      "t": "它在這裡抓到了兩次變更，但把 Priya 聽成了「PREA」。接下來的兩份逐字稿都把 1 月 15 日寫成了 1 月 5 日。"
+    },
+    "alt:granola:app:anarlog.slides[3].alt": {
+      "h": "42ccd699d5e9",
+      "t": "錄音中的 Anarlog 筆記，打了「ask Priya about the old logo」這條筆記，並有一個 Listening 按鈕"
+    },
+    "alt:granola:app:meetily.slides[2].alt": {
+      "h": "45005ee4460a",
+      "t": "錄音中的 Meetily，逐字稿逐行填入"
+    },
+    "alt:granola:app:meetily.slides[2].caption": {
+      "h": "9b3621036814",
+      "t": "每行有時間，但沒有名字。"
     }
   }
 }

@@ -1,4 +1,4 @@
-import { clipSlide, excalidrawPlan, graphvizEdit } from "../clips";
+import { clipSlide, excalidrawMermaid, graphvizEdit } from "../clips";
 import type { AlternativesGuide } from "../types";
 import { works } from "../works";
 
@@ -115,7 +115,7 @@ export const omnigraffleAlternatives: AlternativesGuide = {
     excalidraw: {
       intro:
         "Excalidraw is a free whiteboard for sketching with colleagues. They can **join in a browser without creating an account**.",
-      slides: [clipSlide(excalidrawPlan)],
+      slides: [clipSlide(excalidrawMermaid)],
       review: {
         intro:
           "Excalidraw trades OmniGraffle’s precision and polish for instant, cross-platform collaboration with no sign-up.",

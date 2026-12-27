@@ -1,5 +1,5 @@
 import { auditionPerformance } from "../audition-performance";
-import { clipSlide, soundcraftZoom } from "../clips";
+import { clipSlide, soundcraftMixer, soundcraftZoom } from "../clips";
 import type { AppGuide } from "../types";
 import { creditParts, works } from "../works";
 
@@ -145,8 +145,7 @@ export const soundcraft: AppGuide = {
       images: [
         {
           label: "SoundCraft",
-          src: "/store-preview/guides/audition/soundcraft-mixer.webp",
-          alt: "The maximizer on SoundCraft’s master track, set to a threshold of -5.5 dB",
+          ...clipSlide(soundcraftMixer),
         },
       ],
       credit: [...creditParts([works.macleod])],

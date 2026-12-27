@@ -181,20 +181,20 @@
       "t": "Overview मैप दिखाता है कि बातचीत कहाँ-कहाँ अलग दिशाओं में बढ़ी।"
     },
     "rev:open-webui:story:another-try.b[2].img[0].alt": {
-      "h": "eb697c6f9058",
-      "t": "Open WebUI का ‘बदलाव सुझाएँ’ मेनू, जिसमें फिर से आज़माएँ, जानकारी जोड़ें और ज़्यादा संक्षिप्त करें विकल्प हैं"
+      "h": "ce1985862b1a",
+      "t": "एक Open WebUI जवाब, Suggest a change मेनू खुला हुआ, जिसमें Try Again, Add Details और More Concise दिख रहे हैं"
     },
     "rev:open-webui:story:another-try.b[2].img[0].detail": {
       "h": "172254a8e41e",
       "t": "बदलाव सुझाएँ मेनू"
     },
     "rev:open-webui:story:another-try.b[2].img[1].alt": {
-      "h": "ce3056acc2a7",
-      "t": "Open WebUI में दूसरे जवाब के नीचे दो तीरों के बीच 2/2 काउंटर; पहला जवाब दिखाई नहीं दे रहा"
+      "h": "4d40a7788c7f",
+      "t": "Open WebUI में उसी प्रॉम्प्ट का फिर से लिखा गया दूसरा जवाब, जिसके नीचे दो तीरों के बीच 2/2 काउंटर है"
     },
     "rev:open-webui:story:another-try.b[2].img[1].detail": {
-      "h": "6f5250f7c779",
-      "t": "2/2 काउंटर"
+      "h": "83c0c1cf45c0",
+      "t": "2/2 काउंटर के साथ फिर से लिखा गया जवाब"
     },
     "rev:open-webui:story:another-try.b[3].t[0]": {
       "h": "ecae76fc5fae",
@@ -347,22 +347,6 @@
     "gr:reviews/open-webui:ChatGPT:Performance.st": {
       "h": "6cd49c0652e4",
       "t": "अभी जाँच नहीं कर सकते"
-    },
-    "gr:reviews/open-webui:Open WebUI:Performance.s": {
-      "h": "89796262c4e4",
-      "t": "ChatGPT के जवाब OpenAI के सर्वर से आते हैं, जबकि Open WebUI आपके जोड़े हुए मॉडल का इंतज़ार करता है। इसलिए समय मापने पर ऐप के बजाय उस मॉडल का समय मापा जाएगा।"
-    },
-    "gr:reviews/open-webui:Open WebUI:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "अभी जाँच नहीं कर सकते"
-    },
-    "gr:reviews/open-webui:Jan:Performance.s": {
-      "h": "e5b8095568df",
-      "t": "ChatGPT OpenAI के सर्वर पर चलता है और Jan स्थानीय मॉडल इस्तेमाल करता है, इसलिए समय मापने पर मुख्य रूप से मॉडल और हार्डवेयर का समय मापा जाएगा।"
-    },
-    "gr:reviews/open-webui:Jan:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "जाँच नहीं की"
     },
     "gr:reviews/open-webui:Gemini:Performance.s": {
       "h": "c8f8fea7ec23",

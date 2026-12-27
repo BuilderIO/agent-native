@@ -416,14 +416,6 @@
       "h": "b09095de626c",
       "t": "MuseScore Studioで「sempre」と「pp」の記号が重なっている箇所"
     },
-    "gr:reviews/musescore:Sibelius:Development.s": {
-      "h": "6d6b93637c29",
-      "t": "確認した12か月のうち8か月は、Scoring NotesにSibeliusのアップデート日が掲載されていました。残り4か月に小規模なパッチがなかったとは確認できないため、評価はありません。"
-    },
-    "gr:reviews/musescore:Sibelius:Development.st": {
-      "h": "5f1009f86533",
-      "t": "公開記録なし"
-    },
     "gr:reviews/musescore:Sibelius:Performance.s": {
       "h": "b0114d0f7eee",
       "t": "試用版がこちらの環境で有効にならなかったため、Sibelius は計測できませんでした。"
@@ -452,17 +444,13 @@
       "h": "c2c9d8d327e7",
       "t": "MuseScore Studio で《大フーガ》のチェロパートを開いた画面。4人の奏者それぞれのタブが表示されています"
     },
-    "rev:musescore:story:notation-and-parts.clip.alt": {
-      "h": "4b482646aba2",
-      "t": "MuseScore Studio で「Harbor Prelude Study」というピアノ楽譜。再生に合わせて青い線が最初の小節を進み、その後再生位置が開始位置に戻ります。"
-    },
     "rev:musescore:story:notation-and-parts.heading": {
       "h": "1296fa99565c",
       "t": "MuseScore Studio は、アンサンブル向けに楽譜を作成し、再生し、パートを分割できるか？"
     },
     "rev:musescore:story:notation-and-parts.body": {
-      "h": "6db3af79c34b",
-      "t": "**うん。リンクされたパートと、どのアンサンブル規模でもライブ再生できる。** 音価は上部ツールバーに並び、その横にダイナミクスとアーティキュレーションのパレットがある。再生は下のピアノ練習曲のように小節ごとに楽譜に追従する。\n\n各演奏者にはリンクされたパートタブもあり、下のベートーヴェンの Grosse Fuge の Violoncello パートのように、有料版なしで別々の PDF、音声、MusicXML としてエクスポートできる状態になっている。"
+      "h": "62a383eb145d",
+      "t": "**はい、リンクされたパートと再生に対応しています。** 音価は上部ツールバーに沿って、強弱とアーティキュレーション用のパレットの横に配置されており、オープニングクリップでは再生が小節ごとに楽譜に追従します。\n\n各演奏者にはリンクされたパートタブも用意されています。下にある Beethoven の Grosse Fuge の Violoncello パートのように、個別の PDF、オーディオ、MusicXML として有料版なしで書き出せるようになっています。"
     }
   }
 }

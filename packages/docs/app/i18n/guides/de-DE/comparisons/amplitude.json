@@ -620,14 +620,6 @@
       "h": "51e3a01219f2",
       "t": "Nicht getestet"
     },
-    "gr:alternatives/amplitude:Amplitude:Performance.s": {
-      "h": "7f80c4798cba",
-      "t": "Amplitude funktioniert nur in einem angemeldeten Online-Konto. Deshalb haben wir die Leistung nicht mit PostHog verglichen."
-    },
-    "gr:alternatives/amplitude:Amplitude:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "Noch nicht testbar"
-    },
     "gr:alternatives/amplitude:Amplitude:User feedback.s": {
       "h": "addbaad9f29b",
       "t": "Wir konnten die 10 persönlichen Meinungen zu Amplitude, die für eine Bewertung des Nutzer-Feedbacks erforderlich sind, nicht verifizieren."
@@ -657,16 +649,16 @@
       "t": "Umami-Bilder: Beispieldaten eines erfundenen Möbelgeschäfts."
     },
     "orig:amplitude:perf.summary": {
-      "h": "df4adbd0eccf",
-      "t": "**Umami zeigte die Seitenzahlen früher, aber wir warteten etwa 91 Sekunden auf seinen Anmeldungs-Funnel.** PostHog öffnete denselben Funnel in 1.2 Sekunden erneut. Das zählt, wenn Sie regelmäßig prüfen, wo Menschen bei der Anmeldung abbrechen.\n\nPostHog nutzte ein gespeichertes Ergebnis erneut. Umami berechnete den Funnel erneut. Wir haben selbst gehostete Versionen mit 78,750 erfundenen Seitenaufrufen gestoppt. Wir konnten Amplitude nicht stoppen, weil wir keinen Zugang zu einem Account hatten."
+      "h": "9a2cd42072f0",
+      "t": "PostHog Cloud hat die Trend- und Retention-Berichte in jeweils etwa 1.8 Sekunden geöffnet. Amplitude brauchte dafür jeweils etwa 3.3 Sekunden. Der dreistufige Trichter dauerte in Amplitude etwa 1.5 Sekunden und in PostHog Cloud 1.8 Sekunden."
     },
     "orig:amplitude:perf.scope": {
-      "h": "13fb39e56416",
-      "t": "Mediane Wartezeit über drei Runden · 26. Dezember 2026"
+      "h": "d63962c323e7",
+      "t": "Median von drei Durchgängen pro Aufgabe · Mac · 27. Dezember 2026"
     },
     "orig:amplitude:perf.method": {
-      "h": "554c803572fc",
-      "t": "Wir haben PostHog-Build 91bf421c und Umami 3.5.1 auf einem offline Linux-Server mit 16 virtuellen CPU-Kernen und 61 GiB Arbeitsspeicher ausgeführt. Wir haben Chromium 156 ohne sichtbares Fenster verwendet. Diese Ergebnisse messen nicht die Cloud-Dienste.\n\nWir haben eine Tabelle der Seitenaufrufe über 90 Tage geöffnet, das Startdatum achtmal geändert und einen dreistufigen Anmeldungs-Funnel geöffnet. Umami war für die Tabelle und die acht Änderungen schneller. Wir haben die acht Wartezeiten addiert, ohne die Zeit für die Datumsauswahl. Umami rundete seine Funnel-Zahlen auf dem Bildschirm. Wir haben die genauen Summen in der Berichtsantwort geprüft.\n\nIm ersten Test dauerte eine Datumsänderung in beiden Apps weniger als eine Sekunde. Damit blieben nur zwei Aufgaben, die zählten. Wir wählten acht Änderungen für den zweiten Test und stoppten alle drei Aufgaben erneut. Ein KI-Prüfer, der die Zeiten nicht sehen konnte, bemerkte, dass unser Timer auf ein Download-Symbol wartete, nachdem Umamis Tabelle fertig war. Wir haben jede Aufzeichnung erneut geprüft und beim fertigen Bericht gestoppt.\n\nWir haben auch drei frische Berechnungen für jeden Bericht gemessen. PostHog brauchte 218 ms für die Tabelle, 2.31 Sekunden für die acht Bereiche und 296 ms für den Funnel. Umami brauchte 426 ms, 2.76 Sekunden und 90.56 Sekunden. Wir klickten Aktualisieren in einem offenen PostHog-Bericht und öffneten eine neue Seite in Umami, sodass nur die Zeiten von Umami das Laden der Seite einschließen. Diese gesonderten Prüfungen zählen nicht zu den Noten."
+      "h": "a6872b8fcbf1",
+      "t": "Wir haben dieselben 16,060 erfundenen Ereignisse für 4,200 Benutzer in beiden Diensten geladen. In einem bereits geöffneten, angemeldeten Chrome 159-Browser auf einem M4 Mac haben wir auf einen Link zu einem gespeicherten Bericht geklickt und gemessen, wie lange es gedauert hat, bis die erwarteten Ergebnisse und das Diagramm erschienen sind. Die Zeiten umfassen die Netzwerk- und Serverarbeit. Unsere Verbindung erreichte 763 Mbps Download und 810 Mbps Upload. Die Zeiten schwankten stark. Ein PostHog-Retention-Bericht dauerte 15 Sekunden. Wir haben ihn behalten und die mittlere Zeit aus drei Durchläufen verwendet. Wir haben einen früheren Satz ersetzt, weil sich währenddessen eine andere App geöffnet hat. Beide Sätze ergaben dieselben Noten. Eine lokale Dateiübertragung von etwa 576 KB könnte sich mit der ersten Runde überschnitten haben, aber der langsame Bericht war in der dritten."
     },
     "orig:amplitude:perf.limits": {
       "h": "9ea3338ecaf7",
@@ -677,18 +669,42 @@
       "t": "Wie wir es gestoppt haben, und jeder Lauf"
     },
     "cmp:amplitude:trial.scope": {
+      "h": "d63962c323e7",
+      "t": "Median von drei Durchgängen pro Aufgabe · Mac · 27. Dezember 2026"
+    },
+    "cmp:amplitude:trial.summary": {
+      "h": "9a2cd42072f0",
+      "t": "PostHog Cloud hat die Trend- und Retention-Berichte in jeweils etwa 1.8 Sekunden geöffnet. Amplitude brauchte dafür jeweils etwa 3.3 Sekunden. Der dreistufige Trichter dauerte in Amplitude etwa 1.5 Sekunden und in PostHog Cloud 1.8 Sekunden."
+    },
+    "cmp:amplitude:trial.method": {
+      "h": "d42dcc712ce8",
+      "t": "Wir haben dieselben 16,060 erfundenen Ereignisse für 4,200 Benutzer in beiden Diensten geladen. In einem bereits geöffneten, angemeldeten Chrome 159-Browser auf einem M4 Mac haben wir auf einen Link zu einem gespeicherten Bericht geklickt und gemessen, wie lange es gedauert hat, bis die erwarteten Ergebnisse und das Diagramm erschienen sind. Die Zeiten umfassen die Netzwerk- und Serverarbeit. Unsere Verbindung erreichte 763 Mbps Download und 810 Mbps Upload. Die Zeiten schwankten stark. Ein PostHog-Retention-Bericht dauerte 15 Sekunden. Wir haben ihn behalten und die mittlere Zeit aus drei Durchläufen verwendet. Wir haben einen früheren Satz ersetzt, weil sich währenddessen eine andere App geöffnet hat. Beide Sätze ergaben dieselben Noten. Eine lokale Dateiübertragung von etwa 576 KB könnte sich mit der ersten Runde überschnitten haben, aber der langsame Bericht war in der dritten. Jeder der beiden Dienste kann gespeicherte Ergebnisse wiederverwenden. Nur Amplitude und PostHog Cloud haben an diesem Test teilgenommen. Self-hosted PostHog und Umami haben wir separat auf Linux gemessen."
+    },
+    "cmp:amplitude:trial.gn[PostHog]": {
+      "h": "4aef42267541",
+      "t": "Diese Note gilt für PostHog Cloud gegenüber Amplitude. Der Self-hosted-Test verwendete andere Berichte."
+    },
+    "cmp:amplitude:trial.gn[Amplitude]": {
+      "h": "b79dafc5a539",
+      "t": "Wir haben gespeicherte Berichte im angemeldeten Zustand geöffnet. Die Zeiten umfassen Netzwerk- und Serverarbeit."
+    },
+    "cmp:amplitude:trial.gn[Umami]": {
+      "h": "273a6884dcd6",
+      "t": "Wir haben Umami gegenüber dem self-hosted PostHog auf Linux gemessen, separat vom Cloud-Test."
+    },
+    "cmp:amplitude:add[0].scope": {
       "h": "13fb39e56416",
       "t": "Mediane Wartezeit über drei Runden · 26. Dezember 2026"
     },
-    "cmp:amplitude:trial.summary": {
+    "cmp:amplitude:add[0].summary": {
       "h": "df4adbd0eccf",
       "t": "**Umami zeigte die Seitenzahlen früher, aber wir warteten etwa 91 Sekunden auf seinen Anmeldungs-Funnel.** PostHog öffnete denselben Funnel in 1.2 Sekunden erneut. Das zählt, wenn Sie regelmäßig prüfen, wo Menschen bei der Anmeldung abbrechen.\n\nPostHog nutzte ein gespeichertes Ergebnis erneut. Umami berechnete den Funnel erneut. Wir haben selbst gehostete Versionen mit 78,750 erfundenen Seitenaufrufen gestoppt. Wir konnten Amplitude nicht stoppen, weil wir keinen Zugang zu einem Account hatten."
     },
-    "cmp:amplitude:trial.method": {
+    "cmp:amplitude:add[0].method": {
       "h": "554c803572fc",
       "t": "Wir haben PostHog-Build 91bf421c und Umami 3.5.1 auf einem offline Linux-Server mit 16 virtuellen CPU-Kernen und 61 GiB Arbeitsspeicher ausgeführt. Wir haben Chromium 156 ohne sichtbares Fenster verwendet. Diese Ergebnisse messen nicht die Cloud-Dienste.\n\nWir haben eine Tabelle der Seitenaufrufe über 90 Tage geöffnet, das Startdatum achtmal geändert und einen dreistufigen Anmeldungs-Funnel geöffnet. Umami war für die Tabelle und die acht Änderungen schneller. Wir haben die acht Wartezeiten addiert, ohne die Zeit für die Datumsauswahl. Umami rundete seine Funnel-Zahlen auf dem Bildschirm. Wir haben die genauen Summen in der Berichtsantwort geprüft.\n\nIm ersten Test dauerte eine Datumsänderung in beiden Apps weniger als eine Sekunde. Damit blieben nur zwei Aufgaben, die zählten. Wir wählten acht Änderungen für den zweiten Test und stoppten alle drei Aufgaben erneut. Ein KI-Prüfer, der die Zeiten nicht sehen konnte, bemerkte, dass unser Timer auf ein Download-Symbol wartete, nachdem Umamis Tabelle fertig war. Wir haben jede Aufzeichnung erneut geprüft und beim fertigen Bericht gestoppt.\n\nWir haben auch drei frische Berechnungen für jeden Bericht gemessen. PostHog brauchte 218 ms für die Tabelle, 2.31 Sekunden für die acht Bereiche und 296 ms für den Funnel. Umami brauchte 426 ms, 2.76 Sekunden und 90.56 Sekunden. Wir klickten Aktualisieren in einem offenen PostHog-Bericht und öffneten eine neue Seite in Umami, sodass nur die Zeiten von Umami das Laden der Seite einschließen. Diese gesonderten Prüfungen zählen nicht zu den Noten."
     },
-    "cmp:amplitude:trial.gn[PostHog]": {
+    "cmp:amplitude:add[0].gn[PostHog]": {
       "h": "ddd5eb50fc5a",
       "t": "Wir haben selbst gehostetes PostHog gestoppt. Der Store verbindet sich mit PostHog Cloud."
     }

@@ -5,8 +5,8 @@
       "t": "Syncthing की समीक्षा 2027: क्या यह Dropbox की जगह ले सकता है?"
     },
     "rev:syncthing:edition": {
-      "h": "546290e07983",
-      "t": "Mac पर Syncthing 2.2.0, गति का परीक्षण Linux पर · दिसंबर 2026"
+      "h": "ff2bd041bfde",
+      "t": "Mac पर Syncthing 2.2.0 · दिसंबर 2026"
     },
     "rev:syncthing:intro": {
       "h": "3b52e28264f3",
@@ -105,8 +105,8 @@
       "t": "Earth from Above फ़ोल्डर के लिए Ignore Patterns, जिसमें /Archive और *.tmp अलग-अलग पंक्तियों पर हैं"
     },
     "rev:syncthing:perf": {
-      "h": "b371377cac72",
-      "t": "Syncthing ने Nextcloud की तुलना में 400 छोटी फ़ाइलों को दूसरे फ़ोल्डर में कहीं तेज़ी से पहुँचाया, और 1 GiB फ़ाइल आधे से कहीं कम समय में पहुँच गई। दोनों में उस फ़ाइल के छोटे हिस्से को बदलने में लगभग उतना ही समय लगा जितना पूरी फ़ाइल भेजने में, इसलिए छोटी संपादनें आपको बहुत समय नहीं बचातीं।"
+      "h": "5ffed6bd6b3f",
+      "t": "Syncthing 400 छोटी फ़ाइलों के साथ सबसे तेज़ था। Dropbox एक बड़ी फ़ाइल के साथ और उस फ़ाइल में किए गए बदलाव के साथ सबसे तेज़ था। Google Drive तीनों कामों में सबसे धीमा था। Syncthing A (100) से B (76.6) पर गया क्योंकि पहले परीक्षण में इसकी तुलना केवल Nextcloud से की गई थी, जबकि इस परीक्षण में इसकी तुलना Dropbox और Google Drive से की जाती है।"
     },
     "rev:syncthing:method[0][0]": {
       "h": "c5e06adece35",
@@ -508,14 +508,6 @@
       "h": "5f1009f86533",
       "t": "कोई सार्वजनिक रिकॉर्ड नहीं"
     },
-    "gr:reviews/syncthing:Dropbox:Performance.s": {
-      "h": "648f5c34cbce",
-      "t": "Dropbox फ़ाइलें अपने सर्वर से भेजता है, जबकि Syncthing उन्हें डिवाइसों के बीच सीधे भेज सकता है, इसलिए नेटवर्क का रास्ता नतीजे पर असर डालता है।"
-    },
-    "gr:reviews/syncthing:Dropbox:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "अभी जाँच नहीं कर सकते"
-    },
     "gr:reviews/syncthing:Syncthing:Compatibility.s": {
       "h": "5fce415a8fff",
       "t": "दोनों आपकी मौजूदा फ़ाइलें सिंक करते हैं। हमने यह नहीं जाँचा है कि शेयर किए गए लिंक, पुराने वर्शन और सेटिंग कितनी अच्छी तरह साथ आते हैं।"
@@ -523,14 +515,6 @@
     "gr:reviews/syncthing:Syncthing:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "जाँच नहीं की गई"
-    },
-    "gr:reviews/syncthing:Google Drive:Performance.s": {
-      "h": "3c227610b22c",
-      "t": "Google Drive, Google के सर्वर के ज़रिए सिंक करता है, इसलिए सिंक का समय मुख्य रूप से उन सर्वर और आपके कनेक्शन को मापेगा।"
-    },
-    "gr:reviews/syncthing:Google Drive:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "अभी जाँच नहीं कर सकते"
     },
     "rev:syncthing:note:earlier-versions-and-deleted-files": {
       "h": "152a221262d5",

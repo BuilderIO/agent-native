@@ -141,16 +141,8 @@
       "t": "**Suas extensões do Chrome ficam para trás.** O Zen usa complementos do Firefox e não tem aplicativo para celular. Segundo o Zen, vídeos protegidos, como os da Netflix, não funcionam na versão para Mac e Windows que avaliamos."
     },
     "alt:arc:app:zen.slides[0].alt": {
-      "h": "a5115b13e8f0",
-      "t": "Duas páginas lado a lado no Zen, uma com uma foto da Terra inteira e outra com a Terra vista acima da Lua, e as abas em uma barra lateral à esquerda"
-    },
-    "alt:arc:app:zen.slides[0].credit[0]": {
-      "h": "0ab9772f2aab",
-      "t": "Equipe da Apollo 17 da NASA"
-    },
-    "alt:arc:app:zen.slides[0].credit[1]": {
-      "h": "23a3bd8b5611",
-      "t": "Bill Anders/NASA"
+      "h": "15ca3e86dae9",
+      "t": "Tela Manage Spaces do Zen, mostrando um espaço Personal e um espaço Work, cada um com abas diferentes abertas"
     },
     "alt:arc:app:zen.rev.intro": {
       "h": "2c4b17eac71a",
@@ -429,8 +421,8 @@
       "t": "Arquivo Carol M. Highsmith, Biblioteca do Congresso"
     },
     "alt:arc:cred[1].text": {
-      "h": "2a3cf956b3d0",
-      "t": "O painel Shields do Brave mostra 0 itens bloqueados porque esta é nossa própria página de teste."
+      "h": "6c5b14f942db",
+      "t": "Nas nossas duas páginas de exemplo, o painel Shields do Brave mostra 5 itens bloqueados no Harbor Ferries e 0 no Larkhollow Journal."
     },
     "orig:arc:plans": {
       "h": "6e8f8ca7b2cd",

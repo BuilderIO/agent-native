@@ -101,14 +101,10 @@
       "t": "Zettlr pesquisando notas inventadas de Mountain Lakes por \"mountain\". A lista de resultados mostra correspondências em vários capítulos, e selecionar uma abre esse capítulo na correspondência."
     },
     "rev:zettlr:slides[1].alt": {
-      "h": "7aa92377f0e7",
-      "t": "Zettlr buscando a palavra montanha, com seis ocorrências em quatro capítulos"
-    },
-    "rev:zettlr:slides[2].alt": {
       "h": "594e11fde203",
       "t": "Zettlr com um capítulo aberto, mostrando uma tabela de níveis da água em cinco lugares"
     },
-    "rev:zettlr:slides[3].alt": {
+    "rev:zettlr:slides[2].alt": {
       "h": "e6ffe88f1eeb",
       "t": "Zettlr com um desenho, um diagrama e um círculo que mostra 46 de 50 palavras escritas"
     },
@@ -209,8 +205,8 @@
       "t": "**Sim, e ele é adequado para notas que se referem umas às outras.** Uma busca cobre uma pasta inteira e mostra as palavras ao redor de cada correspondência.\n\nO Typora também busca em uma pasta. O Zettlr adiciona tags, uma lista de notas relacionadas e links escritos como [[note name]], com um mapa de como as notas se conectam, e você também pode abrir uma pasta do Obsidian.\n\n**A exportação remove os nomes de notas vinculadas por padrão.** Uma frase que usa o nome de uma nota pode ficar com uma lacuna.\n\n“Unlink internal links” remove apenas os colchetes. Não testamos isso.\n\n**Feche um arquivo antes de alterá-lo em outro lugar.** Alterar um arquivo em outro programa enquanto ele está aberto no Zettlr (Linux) deixa o texto antigo na tela até ser reaberto, e uma pessoa diz que o Zettlr está “sempre travando” quando isso acontece."
     },
     "rev:zettlr:story:notes-in-zettlr.img[0].alt": {
-      "h": "7aa92377f0e7",
-      "t": "Zettlr buscando a palavra montanha, com seis ocorrências em quatro capítulos"
+      "h": "82f38e67c792",
+      "t": "Zettlr pesquisando notas inventadas de Mountain Lakes por \"mountain\". A lista de resultados mostra correspondências em vários capítulos, e selecionar uma abre esse capítulo na correspondência."
     },
     "rev:zettlr:story:notes-in-zettlr.credit[0]": {
       "h": "600974f68c2a",

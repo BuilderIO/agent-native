@@ -416,14 +416,6 @@
       "h": "b09095de626c",
       "t": "MuseScore Studio 中重疊的 sempre 和 pp 記號"
     },
-    "gr:reviews/musescore:Sibelius:Development.s": {
-      "h": "6d6b93637c29",
-      "t": "我們檢查的 12 個月份中，Scoring Notes 有 8 個月記錄了 Sibelius 更新；但無法排除其他 4 個月有小型修補程式，因此不評分。"
-    },
-    "gr:reviews/musescore:Sibelius:Development.st": {
-      "h": "5f1009f86533",
-      "t": "沒有公開紀錄"
-    },
     "gr:reviews/musescore:Sibelius:Performance.s": {
       "h": "b0114d0f7eee",
       "t": "由於試用版在我們的環境中無法啟用，因此無法測試 Sibelius。"
@@ -452,17 +444,13 @@
       "h": "c2c9d8d327e7",
       "t": "MuseScore Studio 裡的《Grosse Fuge》大提琴分譜，四位演奏者各有一個分頁"
     },
-    "rev:musescore:story:notation-and-parts.clip.alt": {
-      "h": "4b482646aba2",
-      "t": "MuseScore Studio 中一首名為 Harbor Prelude Study 的鋼琴樂譜。播放時，藍線會穿過前幾小節，然後播放回到開頭。"
-    },
     "rev:musescore:story:notation-and-parts.heading": {
       "h": "1296fa99565c",
       "t": "MuseScore Studio 能為樂團寫譜、播放和拆分分譜嗎？"
     },
     "rev:musescore:story:notation-and-parts.body": {
-      "h": "6db3af79c34b",
-      "t": "**可以，任何樂團規模都能使用連結分譜和即時播放。**音符時值沿著頂部工具列排列，旁邊是力度和演奏法面板，播放則在下方鋼琴練習曲中逐小節跟隨樂譜。\n\n每位演奏者也都有連結分譜標籤，如下方 Beethoven 的 Grosse Fuge 中 Violoncello 分譜所示，可匯出為獨立的 PDF、音訊或 MusicXML，不需要付費版。"
+      "h": "62a383eb145d",
+      "t": "**可以，並有連結的分譜和播放功能。** 音值沿著頂部工具列排列，旁邊是強弱記號和演奏法記號的面板，在開頭片段中，播放會逐小節跟隨樂譜。\n\n每位演奏者也會得到一個連結的分譜頁籤，例如下方 Beethoven 的 Grosse Fuge 中的 Violoncello 分譜，可以匯出為個別的 PDF、音訊或 MusicXML，無需付費版本。"
     }
   }
 }

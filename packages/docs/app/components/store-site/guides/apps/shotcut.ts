@@ -172,30 +172,104 @@ export const shotcut: AppGuide = {
   stories: [
     {
       kind: "story",
-      id: "sound",
-      heading: "Can Shotcut keep music from drowning out a voice?",
+      id: "timeline-and-filters",
+      heading: "How does a multi-track edit work in Shotcut?",
       blocks: [
         {
           text: [
-            "**Yes, with automatic ducking.** Put the voice on a track above the music, then switch it on for the music track.",
+            "**Titles, dissolves, color and music all fit on one timeline, but exports are slow.** A five-minute film took about four times as long to export as in Final Cut Pro on the same Mac.",
           ],
         },
         {
           text: [
-            "Shotcut turns the music down when the tracks above it get loud and brings it back afterwards. Keep noisy clips off those tracks, or they’ll lower the music too.",
+            "Hardware encoding and decoding are off until you turn them on. We haven’t edited a full film by hand, and one reviewer reported stuttering when playing a clip with text or an effect.",
           ],
         },
         {
           text: [
-            "If you’re not sure about the levels, the Audio Mixing Assistant asks what each track is for and lists the changes it suggests, so you can uncheck any you don’t like. We haven’t tried either tool.",
+            "**Quitting with a project open crashed Shotcut all 14 times.** Closing the project first avoided it in all 11 tries, and our saved work was intact.",
+          ],
+        },
+        {
+          text: [
+            "Older copies are kept only about once a day unless you change Backup to Hourly. Shotcut also offers a recovery copy after a crash, though we haven’t tested it on a long edit.",
+          ],
+        },
+        {
+          text: [
+            "**There’s no multicam switcher.** Shotcut can line up two cameras by their sound, but you cut between the angles by hand on separate tracks.",
           ],
         },
         {
           images: [
             {
               label: "Shotcut",
-              detail:
-                "a volume slider on each track, with a peak meter at the right",
+              detail: "Color workspace with video scopes",
+              src: "/store-preview/guides/capcut/color-shotcut.webp",
+              alt: "Shotcut with its color tools beside a frozen waterfall",
+              width: 3200,
+              height: 2000,
+            },
+          ],
+        },
+      ],
+      credit: [...creditParts([works.fjords, works.macleod])],
+    },
+    {
+      kind: "story",
+      id: "tracking",
+      heading: "Can Shotcut track a moving subject?",
+      blocks: [
+        {
+          text: [
+            "**Yes. Motion Tracker followed a red cabin across our clip once we drew a box around it.** ",
+            {
+              text: "Shotcut’s Motion Tracker guide",
+              href: "https://forum.shotcut.org/t/motion-tracker-video-filter/40784",
+            },
+            " shows how text, a mask or a picture can follow the same movement. We haven’t tried attaching text.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "Shotcut",
+              detail: "the green box is following the cabin",
+              src: "/store-preview/guides/shotcut/tracking-shotcut.webp",
+              alt: "Shotcut’s Motion Tracker, with a green box over a red cabin beside a snowy stream",
+              width: 3200,
+              height: 2000,
+            },
+          ],
+        },
+        {
+          text: [
+            "Loading the track again wipes any adjustments you made by hand.",
+          ],
+        },
+      ],
+      credit: [...creditParts([works.fjords, works.macleod])],
+    },
+    {
+      kind: "story",
+      id: "sound",
+      heading: "How do you balance music and dialogue in Shotcut?",
+      blocks: [
+        {
+          text: [
+            "**Each track has a volume slider, and you can set volume changes point by point.** We found no way to record fader moves during playback, which Premiere Pro can do.",
+          ],
+        },
+        {
+          text: [
+            "Automatic ducking can lower the music whenever a track above it gets loud, and an Audio Mixing Assistant suggests levels. We haven’t tried either, and for detailed repairs Shotcut’s makers send you to Audacity, a free sound editor.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "Shotcut",
+              detail: "Gain / Volume filter at -6.0 dB and peak meter",
               src: "/store-preview/guides/premiere-pro/audio-shotcut.webp",
               alt: "Shotcut with its audio layout open",
               width: 3200,
@@ -211,79 +285,27 @@ export const shotcut: AppGuide = {
             },
           ],
         },
-        {
-          text: [
-            "**Premiere Pro still gives you more control.** You can record fader moves during playback there, and we found no way to do that in Shotcut.",
-          ],
-        },
-        {
-          text: [
-            "For detailed repairs to a recording, Shotcut’s own makers send you to Audacity, a free sound editor.",
-          ],
-        },
       ],
       credit: [...creditParts([works.fjords, works.macleod])],
     },
     {
       kind: "story",
-      id: "can-you-trust-shotcut-with-a-long-project",
-      heading: "Can you trust Shotcut with a long project?",
-      blocks: [
-        {
-          text: [
-            "**We can’t vouch for one.** We haven’t edited a full film by hand in Shotcut, and one reviewer reported stuttering when playing a clip with text or an effect.",
-          ],
-        },
-        {
-          text: [
-            "**Change Backup to Hourly in the settings.** By default, Shotcut only keeps an older copy about once a day, and only when you save.",
-          ],
-        },
-        {
-          text: [
-            "It also keeps a recovery copy as you work and offers it when you reopen a project after a crash. We didn’t test whether it could recover a long edit.",
-          ],
-        },
-        {
-          text: [
-            "**Close your project before quitting**, because Shotcut crashed every time we quit with one open. Our saved work was intact.",
-          ],
-        },
-      ],
-    },
-    {
-      kind: "story",
       id: "vertical",
-      heading: "Can Shotcut turn a wide video into one for TikTok or Reels?",
+      heading: "Can Shotcut build a vertical video for TikTok or Reels?",
       blocks: [
         {
           text: [
-            "**Yes, by sliding one tall frame over the wide video.** ",
+            "**Yes. In a vertical project, you enlarge each wide shot until it fills the frame.** Shotcut won’t find the subject for you, so you place every shot yourself.",
+          ],
+        },
+        {
+          text: [
+            "To keep one wide edit and crop on export, ",
             {
-              text: "Choose Reframe when you export",
+              text: "Shotcut’s Reframe filter",
               href: "https://forum.shotcut.org/t/reframe-output-video-filter/45832",
             },
-            ", pick the 9:16 shape and place it over the part you want to keep.",
-          ],
-        },
-        {
-          text: [
-            "You can also move the frame as the film plays. We haven’t tried Reframe ourselves.",
-          ],
-        },
-        {
-          text: [
-            "**Your wide version stays as it was.** Switch Reframe off and you can export that too.",
-          ],
-        },
-        {
-          text: [
-            "**Shotcut won’t find the subject for you.** You place the frame yourself, or have it follow something you’ve tracked. The frame stays one size for the whole video.",
-          ],
-        },
-        {
-          text: [
-            "Reframe isn’t available in Linear 10-bit GPU/CPU mode. If you only need a vertical version, start with a vertical project instead.",
+            " slides a tall crop over the finished video. It stays one size throughout and isn’t available in Linear 10-bit GPU/CPU mode, and we haven’t tried it.",
           ],
         },
         {
@@ -301,68 +323,6 @@ export const shotcut: AppGuide = {
         },
       ],
       credit: [...creditParts([works.earth, works.macleod])],
-    },
-    {
-      kind: "story",
-      id: "multicam",
-      heading: "Can Shotcut edit an interview filmed with two cameras?",
-      blocks: [
-        {
-          text: [
-            "**Yes, but you do the switching by hand.** Shotcut can line up the two clips by their sound.",
-          ],
-        },
-        {
-          text: [
-            "We found no multicam switcher, so you cut between angles on separate tracks. That’s fine for a short interview.",
-          ],
-        },
-        {
-          text: [
-            "**If you film with several cameras every week, stay with Premiere Pro.** Kdenlive is a free editor that can switch angles during playback, but we haven’t tried that.",
-          ],
-        },
-      ],
-    },
-    {
-      kind: "story",
-      id: "tracking",
-      heading: "Can text follow something moving in Shotcut?",
-      blocks: [
-        {
-          text: [
-            "**Yes, once you’ve tracked the thing it should follow.** ",
-            {
-              text: "Draw a box around it",
-              href: "https://forum.shotcut.org/t/motion-tracker-video-filter/40784",
-            },
-            ", let Shotcut study the clip, then load that movement into a text filter.",
-          ],
-        },
-        {
-          text: [
-            "You only track once: the same movement can also guide a mask or a picture you’ve placed on top. We haven’t tried attaching text.",
-          ],
-        },
-        {
-          images: [
-            {
-              label: "Shotcut",
-              detail: "the green box is following the cabin",
-              src: "/store-preview/guides/shotcut/tracking-shotcut.webp",
-              alt: "Shotcut’s Motion Tracker, with a green box over a red cabin beside a snowy stream",
-              width: 3200,
-              height: 2000,
-            },
-          ],
-        },
-        {
-          text: [
-            "**Leave the small fixes for last.** If you adjust the movement by hand and then load the track again, your adjustments are lost.",
-          ],
-        },
-      ],
-      credit: [...creditParts([works.fjords, works.macleod])],
     },
   ],
   questions: [

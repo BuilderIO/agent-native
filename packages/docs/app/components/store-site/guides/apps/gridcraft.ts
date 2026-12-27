@@ -1,4 +1,4 @@
-import { clipSlide, gridcraftFill } from "../clips";
+import { clipSlide, gridcraftPivot, gridcraftFill } from "../clips";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -164,10 +164,9 @@ export const gridcraft: AppGuide = {
             {
               label: "GridCraft",
               detail: "Web layout",
-              src: "/store-preview/guides/gridcraft/pivot-gridcraft.webp?v=71e189e418",
-              alt: "A PivotTable in GridCraft’s web edition adding up sales by region and month, with the list of fields beside it",
-              width: 1440,
-              height: 900,
+              ...clipSlide(gridcraftPivot),
+              width: gridcraftPivot.width,
+              height: gridcraftPivot.height,
             },
           ],
         },

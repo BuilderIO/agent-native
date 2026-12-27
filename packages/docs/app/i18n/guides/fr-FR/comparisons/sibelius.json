@@ -588,14 +588,6 @@
       "h": "1a721b262acd",
       "t": "Sibelius : guide des liaisons"
     },
-    "gr:alternatives/sibelius:Sibelius:Development.s": {
-      "h": "6d6b93637c29",
-      "t": "Scoring Notes date des mises à jour de Sibelius dans huit des 12 mois que nous avons vérifiés, mais nous n’avons pas pu exclure un petit correctif durant les quatre autres mois. Aucune note n’est donc attribuée."
-    },
-    "gr:alternatives/sibelius:Sibelius:Development.st": {
-      "h": "5f1009f86533",
-      "t": "Aucun historique public"
-    },
     "gr:alternatives/sibelius:Sibelius:Performance.s": {
       "h": "b0114d0f7eee",
       "t": "Nous n’avons pas pu chronométrer Sibelius, car l’essai ne s’est pas activé dans notre configuration."

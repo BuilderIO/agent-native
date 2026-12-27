@@ -272,42 +272,6 @@
       "h": "c46701fbec13",
       "t": "CC BY 4.0"
     },
-    "rev:openpencil:story:spacing.heading": {
-      "h": "d3aaf5cc0b3a",
-      "t": "Onde ficam os controles de espaçamento?"
-    },
-    "rev:openpencil:story:spacing.b[0].t[0]": {
-      "h": "51666d4582eb",
-      "t": "**O Figma identifica o espaço entre os itens e o preenchimento ao redor deles.** O OpenPencil usa ícones para os dois, o que pode deixar o uso mais lento enquanto você aprende."
-    },
-    "rev:openpencil:story:spacing.b[1].t[0]": {
-      "h": "3908ac710daf",
-      "t": "Não verificamos se alterar os valores de espaçamento produz o mesmo layout nos dois apps."
-    },
-    "rev:openpencil:story:spacing.b[2].img[0].alt": {
-      "h": "8b1c8c6a051e",
-      "t": "O painel de layout automático do Figma mostra os rótulos Gap e Padding. Ambos estão definidos como zero."
-    },
-    "rev:openpencil:story:spacing.b[2].img[1].alt": {
-      "h": "2395c3f46ce4",
-      "t": "O app do OpenPencil para Mac mostra ícones ao lado dos campos de espaçamento, todos definidos como zero."
-    },
-    "rev:openpencil:story:spacing.b[2].img[1].detail": {
-      "h": "8b3795aa2539",
-      "t": "Mac"
-    },
-    "rev:openpencil:story:spacing.credit[0]": {
-      "h": "4d0b5206c28b",
-      "t": "IT-Wallet por Designers Italia"
-    },
-    "rev:openpencil:story:spacing.credit[1]": {
-      "h": "d03502c43d74",
-      "t": ", "
-    },
-    "rev:openpencil:story:spacing.credit[2]": {
-      "h": "c46701fbec13",
-      "t": "CC BY 4.0"
-    },
     "rev:openpencil:story:developer-handoff.heading": {
       "h": "f1c9ff355b77",
       "t": "Quais configurações de texto um desenvolvedor consegue ler?"
@@ -603,6 +567,46 @@
     "rev:openpencil:story:developer-handoff.b[4].t[0]": {
       "h": "08ffd4965008",
       "t": "**O OpenPencil precisa de uma configuração separada para MCP.** Tanto o Figma quanto o OpenPencil oferecem servidores MCP que podem enviar um design para um assistente de programação com IA."
+    },
+    "rev:openpencil:story:returned-to-figma.heading": {
+      "h": "b6500210c9e4",
+      "t": "Um arquivo editado volta intacto ao Figma?"
+    },
+    "rev:openpencil:story:returned-to-figma.b[0].t[0]": {
+      "h": "c89ef18ca23a",
+      "t": "**Arquivos que parecem diferentes dentro do OpenPencil muitas vezes voltam a parecer corretos no Figma.** O Figma abriu todas as 20 cópias salvas por nós com os títulos ainda editáveis, e 19 corresponderam ao original, exceto pela edição."
+    },
+    "rev:openpencil:story:returned-to-figma.b[1].t[0]": {
+      "h": "7f076ae13f39",
+      "t": "A própria visualização do OpenPencil é o ponto fraco. Todos os 11 designs que pudemos avaliar pareceram diferentes ao abrir, com problemas como caixas cinzentas, um logotipo faltando e ciclistas transformados em silhuetas pretas."
+    },
+    "rev:openpencil:story:returned-to-figma.b[2].img[0].alt": {
+      "h": "454c605c5baa",
+      "t": "A página original do IT-Wallet aberta no Figma, com o cabeçalho azul, o título e três botões"
+    },
+    "rev:openpencil:story:returned-to-figma.b[2].img[0].detail": {
+      "h": "0682c5f2076f",
+      "t": "original"
+    },
+    "rev:openpencil:story:returned-to-figma.b[2].img[1].alt": {
+      "h": "17a5d0497544",
+      "t": "A cópia salva do IT-Wallet pelo OpenPencil reaberta no Figma, com o mesmo cabeçalho, título, botões e nota do desenvolvedor"
+    },
+    "rev:openpencil:story:returned-to-figma.b[2].img[1].detail": {
+      "h": "b17e613b4ae2",
+      "t": "cópia reaberta no Figma"
+    },
+    "rev:openpencil:story:returned-to-figma.credit[0]": {
+      "h": "4d0b5206c28b",
+      "t": "IT-Wallet por Designers Italia"
+    },
+    "rev:openpencil:story:returned-to-figma.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:openpencil:story:returned-to-figma.credit[2]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
     }
   }
 }

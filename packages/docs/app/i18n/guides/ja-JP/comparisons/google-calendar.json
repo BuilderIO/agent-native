@@ -480,14 +480,6 @@
       "h": "f83d298e6751",
       "t": "評価なし"
     },
-    "gr:alternatives/google-calendar:Google Calendar:Development.s": {
-      "h": "293c25568143",
-      "t": "Google Calendar の Web 更新を 7 か月で確認しました。Google の発表では、すべての展開がいつ完了したかは分かりません。"
-    },
-    "gr:alternatives/google-calendar:Google Calendar:Development.st": {
-      "h": "5f1009f86533",
-      "t": "公開情報なし"
-    },
     "gr:alternatives/google-calendar:Google Calendar:Performance.s": {
       "h": "ae8725e99c92",
       "t": "両アプリ用に架空イベント5,000件のテストを用意しましたが、最初の作業を計測する前に Google Calendar で停止しました。そのため比較できる時間はまだありません。"

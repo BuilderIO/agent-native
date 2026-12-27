@@ -409,12 +409,12 @@
       "t": "選擇 Window → Workspace → Essentials，即可返回停駐版面。"
     },
     "mod:figcraft-original-tabs:intro": {
-      "h": "7d635b1c1324",
-      "t": "在比較設計稿時，**於獨立分頁之間切換**。"
+      "h": "4eb504528e16",
+      "t": "**在不關閉任一檔案的情況下切換設計。** 在一個分頁開啟參考檔案，同時在另一個分頁調整新版本。"
     },
     "mod:figcraft-original-tabs:points.0": {
-      "h": "e6c8aa76b8d6",
-      "t": "每個分頁都會顯示檔案名稱。你可以在編輯另一份設計時保持參考檔案開啟。"
+      "h": "d3bbfb7005ca",
+      "t": "檔案名稱會顯示在分頁上，因此即使設計看起來相似，您也能分辨版本。"
     },
     "mod:figcraft-original-tabs:howTo": {
       "h": "b36a0cb97073",
@@ -565,8 +565,8 @@
       "t": "開啟 Export image，並啟用 Include grid。"
     },
     "mod:excalidraw-highlight-words:intro": {
-      "h": "ce5d2e6462cd",
-      "t": "用黃色**標示「Friday」**，並將整句話保留在同一個文字方塊中。"
+      "h": "bb490f9bf551",
+      "t": "**強調句子的一部分**，不必將它拆成獨立的文字框。截止日期或決定事項可以醒目呈現，而整則備註仍可編輯。"
     },
     "mod:excalidraw-highlight-words:points.0": {
       "h": "4d51bdb9db17",
@@ -2217,8 +2217,8 @@
       "t": "你可以先將看起來最清晰的預覽排在前面，再還原原本順序。"
     },
     "mod:immich-rank-sharpness:points.1": {
-      "h": "02398730fea5",
-      "t": "排序依據是縮圖，因此刪除前請先檢查完整照片中的細節。"
+      "h": "cd106200cea9",
+      "t": "Immich 會比較縮圖。排名相近的兩張照片在全尺寸下仍可能在細節上不同。"
     },
     "mod:immich-rank-sharpness:howTo": {
       "h": "37f2a9d80fe8",
@@ -2313,8 +2313,8 @@
       "t": "選擇 Copy chapters，檢查時間戳記並複製清單。"
     },
     "mod:clips-loop-selection:intro": {
-      "h": "aff9289bfdaf",
-      "t": "**重播一段難懂的語音**時，不必每次都拖曳播放頭。"
+      "h": "e69f4cb93b19",
+      "t": "**重複播放一句難懂的語音**，不必每次都拖動播放頭返回。逐字稿可讓您透過選擇詞語（而非時間戳）來設定循環的起點與終點。"
     },
     "mod:clips-loop-selection:points.0": {
       "h": "47b677e8003e",
@@ -2413,8 +2413,8 @@
       "t": "從試算表複製範圍，再貼到 StackEdit 編輯器。"
     },
     "mod:stackedit-check-anchors:intro": {
-      "h": "f64218b51dcc",
-      "t": "找出重新命名標題後**失效的連結**。"
+      "h": "1cc6fc63000d",
+      "t": "**重新命名標題後尋找失效的連結。** StackEdit 會一起檢查文件中的章節連結，您不必逐一手動追蹤。"
     },
     "mod:stackedit-check-anchors:points.0": {
       "h": "7bc3cdb6f03f",
@@ -2429,8 +2429,8 @@
       "t": "在預覽中對區段連結按右鍵，並選擇 Check anchors。"
     },
     "mod:mermaid-rename-node:intro": {
-      "h": "c3d1440e6d9b",
-      "t": "**先查看所有會受影響的程式碼行**，再重新命名流程圖節點 ID。"
+      "h": "8ca83eef950d",
+      "t": "**在整張圖表中重新命名流程圖節點。** 預覽參照其 ID 的行，以便在編輯程式碼前查看哪些連線會改變。"
     },
     "mod:mermaid-rename-node:points.0": {
       "h": "fa169cd2b169",
@@ -2553,8 +2553,8 @@
       "t": "選取有純色填滿或外框的圖形，再從主選單或畫布快顯選單選擇 Select matching paint。"
     },
     "mod:graphviz-trace-branch:intro": {
-      "h": "ac7a72c49583",
-      "t": "**查看所選節點永遠無法到達哪些已繪製節點**，不必改寫 DOT 原始碼。"
+      "h": "ecfd7fab6a8a",
+      "t": "**查看分支的去向。** Graphviz 會淡化從所選節點無法到達的圖表部分，同時保持您的 DOT 原始碼不變。"
     },
     "mod:graphviz-trace-branch:points.0": {
       "h": "7556ecbfa942",
@@ -2565,12 +2565,12 @@
       "t": "在任意已算繪節點上按右鍵並選擇 Trace branch，它永遠無法到達的節點就會變暗。按 Escape 清除。"
     },
     "mod:graphviz-shortest-route:intro": {
-      "h": "8852fddc1ab6",
-      "t": "在已繪製的圖表上**醒目標示兩個節點之間邊數最少的路徑**。"
+      "h": "8ad917e58f5e",
+      "t": "**尋找兩個節點之間的最少步驟。** Graphviz 會在圖表中強調路徑，讓您能沿著它穿過交錯的連線。"
     },
     "mod:graphviz-shortest-route:points.0": {
-      "h": "15a5e044dc12",
-      "t": "橫幅會列出路徑以及所使用的邊數。"
+      "h": "ec19aabf6d49",
+      "t": "橫幅會依序列出節點，並計算它們之間的邊數。它衡量的是連線數，而不是畫面上的距離。"
     },
     "mod:graphviz-shortest-route:howTo": {
       "h": "ce0c4c0e8b8d",
@@ -3691,6 +3691,38 @@
     "mod:wordcraft-find-repeats:points.2": {
       "h": "cbaf7d335f75",
       "t": "這項檢查不會進行任何修改。修訂文件後可再次執行。"
+    },
+    "mod:brave-ask-my-tabs:intro": {
+      "h": "26086c234eb9",
+      "t": "**針對多個分頁提出一個問題。** Brave 會將相關文字與連結彙總成一則訊息，您可以在分享前編輯。"
+    },
+    "mod:brave-ask-my-tabs:points.0": {
+      "h": "bd8f40312ef3",
+      "t": "只會讀取您選取的分頁。每段摘錄都會附上頁面標題與連結。"
+    },
+    "mod:brave-ask-my-tabs:points.1": {
+      "h": "14bcab96a7e4",
+      "t": "如果頁面已變更或無法讀取，訊息會列出略過的分頁並說明原因。"
+    },
+    "mod:brave-ask-my-tabs:howTo": {
+      "h": "36e78415124c",
+      "t": "選擇 Compare selected tabs，挑選頁面並輸入您的問題。選擇 Edit message，在將文字複製到聊天室前先檢視內容。"
+    },
+    "mod:svgedit-merge-shades:intro": {
+      "h": "0e909f8b8a7e",
+      "t": "**將幾乎相同的填色合併為一種顏色。** SVG-Edit 會將相似的純色分組，讓您不必逐一選取形狀，即可簡化調色盤。"
+    },
+    "mod:svgedit-merge-shades:points.0": {
+      "h": "1bf6504b3870",
+      "t": "預覽可讓您保留刻意留下的差異，例如按鈕滑鼠停留狀態的較深色調。"
+    },
+    "mod:svgedit-merge-shades:points.1": {
+      "h": "9abf737128b1",
+      "t": "Escape 可取消預覽。合併後，一次 Undo 即可還原所有原始色調。"
+    },
+    "mod:svgedit-merge-shades:howTo": {
+      "h": "0528567dc3ca",
+      "t": "從 SVG-Edit 選單中選擇 Merge shades。取消選取您希望保持獨立的分組，然後選擇 Merge。"
     }
   }
 }

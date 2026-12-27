@@ -368,14 +368,6 @@
       "h": "8e04af012eb0",
       "t": "رسم بياني لساعات النهار في After Effects مع فتح محرر الرسوم البيانية أسفله"
     },
-    "gr:reviews/hyperframes:Adobe After Effects:Performance.s": {
-      "h": "4f6025597c52",
-      "t": "لم نقس الوقت، لأنه ليس لدينا مشروع واحد يفتحه كلا التطبيقين."
-    },
-    "gr:reviews/hyperframes:Adobe After Effects:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "لم يُختبر"
-    },
     "gr:reviews/hyperframes:HyperFrames:Compatibility.s": {
       "h": "812d8622d20c",
       "t": "لم يتوفر لدينا ملحق Bodymovin المدفوع لتصدير الرسوم المتحركة من After Effects واختبارها في HyperFrames."
@@ -383,14 +375,6 @@
     "gr:reviews/hyperframes:HyperFrames:Compatibility.st": {
       "h": "6cd49c0652e4",
       "t": "لا يمكن الاختبار بعد"
-    },
-    "gr:reviews/hyperframes:HyperFrames:Performance.s": {
-      "h": "4f6025597c52",
-      "t": "لم نقس الوقت، لأنه ليس لدينا مشروع واحد يفتحه كلا التطبيقين."
-    },
-    "gr:reviews/hyperframes:HyperFrames:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "لم يُختبر"
     },
     "rev:hyperframes:note:keyframes": {
       "h": "061fa94db4cd",

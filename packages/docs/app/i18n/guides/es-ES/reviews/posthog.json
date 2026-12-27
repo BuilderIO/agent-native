@@ -45,8 +45,8 @@
       "t": "**Elige PostHog si los ingenieros investigan problemas en el proceso de registro.** Pueden revisar grabaciones, asignar errores y probar una solución con una marca de funciones.\n\nAntes de cambiarte, calcula el coste según la proporción de eventos asociados a personas identificadas.\n\n**Quédate con Amplitude si el equipo ya depende de sus paneles** y el plan gratuito cubre tus necesidades. Puedes grabar más visitas gratis y no tendrás que volver a crear esos gráficos."
     },
     "rev:posthog:feedback": {
-      "h": "01a5f8a71b39",
-      "t": "Consultamos la documentación de los creadores para conocer las funciones, los precios y los límites de migración de PostHog Cloud y Amplitude. Amplitude publicó la ilustración de la grabación utilizada aquí; la imagen del embudo de PostHog es una captura de nuestro propio servidor, donde se ejecuta el proyecto de demostración de PostHog con datos de muestra.\n\nLas opiniones de los usuarios no incluyen los informes de errores. Última actualización: diciembre de 2026."
+      "h": "6b2495cac1ac",
+      "t": "Usamos la documentación de los creadores para las funciones, los precios y los límites de migración de PostHog Cloud y Amplitude. Las imágenes de reproducción y de embudos son capturas de nuestro propio servidor, que ejecuta el proyecto de demostración de PostHog con datos de muestra.\n\nLos comentarios de usuarios no incluyen rastreadores de errores. Última actualización: diciembre de 2026."
     },
     "rev:posthog:desc": {
       "h": "4702869fd8d3",
@@ -181,12 +181,12 @@
       "t": "¿Puede PostHog mostrarme qué ha fallado?"
     },
     "rev:posthog:story:session-replay.body": {
-      "h": "21db62d41b7a",
-      "t": "**Sí, pero comprueba qué graba antes de activarlo para los clientes.** La grabación se reproduce junto a una lista de eventos con marcas de tiempo, para que puedas ver qué hizo alguien justo antes de un error.\n\nTanto PostHog como Amplitude ocultan de forma predeterminada lo que se escribe en los formularios, aunque puede seguir apareciendo otro texto de la página.\n\nPruébalo primero en una página de prueba con datos inventados. La imagen de aquí es la ilustración de la grabación de la propia Amplitude, no la pantalla de PostHog, así que léela para entender la forma de la función en lugar de fijarte en la marca."
+      "h": "3cbf16c6728e",
+      "t": "**Sí, y PostHog reproduce la visita con los clics marcados en la línea de tiempo.** La lista de grabaciones está junto a la reproducción, y la línea de tiempo naranja muestra dónde ocurrieron los clics, para que puedas saltar a un momento en lugar de ver la visita entera.\n\nTanto PostHog como Amplitude ocultan de forma predeterminada lo que la gente escribe en los formularios, aunque otros textos de la página aún pueden aparecer.\n\nLa imagen muestra la propia pantalla de reproducción de sesión de PostHog, ejecutándose en local con datos de demostración inventados: una visita al gestor de archivos en 00:04 de 00:11, con el cursor sobre un archivo que abrió. Ilustra la pantalla, no a un cliente real."
     },
     "rev:posthog:story:session-replay.img[0].alt": {
-      "h": "302749f4e56e",
-      "t": "Ilustración de Amplitude de una compra grabada junto a una lista de eventos con su hora."
+      "h": "efe2338f7aa5",
+      "t": "Reproducción de sesión de PostHog de una visita inventada al gestor de archivos Hedgebox junto a la lista de grabaciones, en pausa en 00:04 de 00:11 con marcas de clic en la línea de tiempo (datos de muestra)"
     },
     "rev:posthog:qa[0][0]": {
       "h": "659c9e3bff82",
@@ -412,14 +412,6 @@
       "h": "51e3a01219f2",
       "t": "Sin probar"
     },
-    "gr:reviews/posthog:Amplitude:Performance.s": {
-      "h": "7f80c4798cba",
-      "t": "Amplitude solo funciona en una cuenta en línea con la sesión iniciada, así que no hemos medido su velocidad frente a PostHog."
-    },
-    "gr:reviews/posthog:Amplitude:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "Aún no se puede probar"
-    },
     "gr:reviews/posthog:Amplitude:User feedback.s": {
       "h": "addbaad9f29b",
       "t": "No pudimos verificar las 10 opiniones de primera mano sobre Amplitude necesarias para calificar las opiniones de los usuarios."
@@ -469,8 +461,8 @@
       "t": "Ambas permiten abrir la ficha de una persona y ver sus eventos. Amplitude los agrupa por sesión, empezando por la más reciente. PostHog también permite buscarlos y filtrarlos."
     },
     "rev:posthog:perf": {
-      "h": "df4adbd0eccf",
-      "t": "**Umami mostró antes los conteos de páginas, pero esperamos unos 91 segundos para su embudo de registro.** PostHog reabrió el mismo embudo en 1.2 segundos. Eso importa si compruebas regularmente dónde la gente abandona durante el registro.\n\nPostHog reutilizó un resultado guardado. Umami calculó el embudo de nuevo. Cronometramos versiones autohospedadas con 78,750 visitas a páginas inventadas. No pudimos cronometrar Amplitude porque no teníamos acceso a una cuenta."
+      "h": "9a2cd42072f0",
+      "t": "PostHog Cloud abrió los informes de tendencias y de retención en unos 1,8 segundos cada uno. Amplitude tardó unos 3,3 segundos en cada uno. El embudo de tres pasos tardó unos 1,5 segundos en Amplitude y 1,8 segundos en PostHog Cloud."
     },
     "hl:posthog[0].text": {
       "h": "aeebf4557278",

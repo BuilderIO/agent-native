@@ -578,7 +578,7 @@ excalidraw-export-grid-result-800.webp
 lightcraft-focus-peaking.mp4
 lightcraft-focus-peaking-result.webp
 lightcraft-focus-peaking-result-800.webp
-  Recorded in LightCraft 0.23.0 (MIT or Apache-2.0), Agent-Native web edition, with our Focus peaking mod. Smooth wipe between matched before and after captures.
+  Recorded in LightCraft (MIT or Apache-2.0) web edition running the Focus Peaking mod on the Heceta Head Lighthouse photo (Carol M. Highsmith Archive, Library of Congress). We captured it frame by frame and sped it up.
   Photo: Heceta Head Lighthouse, Yachats, Oregon. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division.
   https://www.loc.gov/item/2011630340/
 

@@ -141,16 +141,8 @@
       "t": "**Ihre Chrome-Erweiterungen bleiben zurück.** Zen verwendet Firefox-Add-ons und hat keine Smartphone-App. Laut Zen funktionieren geschützte Videos wie Netflix in der von uns getesteten Mac- und Windows-Version nicht."
     },
     "alt:arc:app:zen.slides[0].alt": {
-      "h": "a5115b13e8f0",
-      "t": "Zwei Seiten nebeneinander in Zen: eine mit einem Foto der ganzen Erde und eine mit der Erde über dem Mond. Links befinden sich die Tabs in einer Seitenleiste"
-    },
-    "alt:arc:app:zen.slides[0].credit[0]": {
-      "h": "0ab9772f2aab",
-      "t": "NASA/Apollo-17-Crew"
-    },
-    "alt:arc:app:zen.slides[0].credit[1]": {
-      "h": "23a3bd8b5611",
-      "t": "NASA/Bill Anders"
+      "h": "15ca3e86dae9",
+      "t": "Der Bildschirm „Manage Spaces“ von Zen mit einem Personal-Space und einem Work-Space, in denen jeweils unterschiedliche Tabs geöffnet sind"
     },
     "alt:arc:app:zen.rev.intro": {
       "h": "2c4b17eac71a",
@@ -429,8 +421,8 @@
       "t": "Carol M. Highsmith Archive, Library of Congress"
     },
     "alt:arc:cred[1].text": {
-      "h": "2a3cf956b3d0",
-      "t": "Im Shields-Bereich von Brave werden 0 blockierte Elemente angezeigt, weil es sich um unsere eigene Testseite handelt."
+      "h": "6c5b14f942db",
+      "t": "Auf unseren beiden Beispielseiten zeigt das Shields-Panel von Brave 5 blockierte Elemente auf Harbor Ferries und 0 auf Larkhollow Journal."
     },
     "orig:arc:plans": {
       "h": "6e8f8ca7b2cd",

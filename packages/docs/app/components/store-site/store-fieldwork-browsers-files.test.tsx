@@ -86,8 +86,8 @@ it("shows the measured app and its result before standalone timings", () => {
   expect(speedRatios(data.grid.apps, trial)).toEqual([null, null, null, null]);
 });
 
-// oracle-change: The new test compares two local sync apps. Dropbox and Google Drive were absent.
-it("grades only the two local sync apps and keeps both on the Syncthing review", () => {
+// oracle-change: The three two-Mac scores share a trial. Nextcloud keeps its Linux result.
+it("uses the two-Mac sync trial and keeps Nextcloud’s separate Linux grade", () => {
   const guide = alternatives.find((page) => page.slug === "dropbox");
   const review = reviewFor("syncthing");
   assert(guide && review);
@@ -95,16 +95,24 @@ it("grades only the two local sync apps and keeps both on the Syncthing review",
   const page = reviewReport(review);
   const speed = (id: string) =>
     comparison.rows.find((row) => row.id === id)?.performance;
-  expect(comparison.originalScores.performance).toBeNull();
-  expect(page.originalScores.performance).toBeNull();
-  expect(speed("google-drive")).toBeNull();
-  expect(speed("syncthing")).toBeCloseTo(100, 3);
+  expect(comparison.originalScores.performance).toBeCloseTo(73.2, 1);
+  expect(page.originalScores.performance).toBe(
+    comparison.originalScores.performance,
+  );
+  expect(speed("google-drive")).toBeCloseTo(14.8, 1);
+  expect(speed("syncthing")).toBeCloseTo(76.6, 1);
   expect(speed("nextcloud")).toBeCloseTo(34.44036, 3);
   expect(page.score.performance).toBe(speed("syncthing"));
   expect(page.trials[0]?.runs.map((run) => run.app)).toEqual([
     "Syncthing",
-    "Nextcloud",
+    "Dropbox",
+    "Google Drive",
   ]);
+  expect(
+    storeFieldwork("en-US", "dropbox")?.additionalTrials?.[0]?.runs.map(
+      (run) => run.app,
+    ),
+  ).toEqual(["Syncthing", "Nextcloud"]);
 });
 
 it("grades RustyFiles, muCommander and Finder on both pages", () => {
@@ -203,4 +211,20 @@ it("keeps all three browsers in the speed comparison on both guides and reviews"
       "Zen",
     ]);
   }
+});
+
+it("grades local video editing on the Mac and keeps Linux downloads separate", () => {
+  const guide = alternatives.find((page) => page.slug === "loom");
+  const review = reviewFor("clips");
+  assert(guide && review);
+  const comparison = guideScores(guide);
+  expect(comparison.originalScores.performance).toBeNull();
+  expect(comparison.rows.find((row) => row.app === "Cap")?.performance).toBe(
+    100,
+  );
+  expect(reviewReport(review).score.performance).toBeCloseTo(25.48958, 4);
+  const linux = storeFieldwork("en-US", "loom")?.additionalTrials?.[0];
+  expect(linux?.platform).toBe("linux");
+  expect(linux?.graded).toBeFalsy();
+  expect(linux?.method).toContain("stored original unchanged");
 });

@@ -47,17 +47,21 @@ it.each([
   ["manus", "hermes-agent"],
   ["granola", "yogurt"],
   ["claude-code", "codex-cli"],
+  // oracle-change: The opening no longer repeats the gallery's first one.
+  ["openai-skydive", "freefall"],
+  ["chatgpt", "open-webui"],
 ])(
-  "opens %s with a different picture and its own caption",
+  "opens %s with a different picture and any caption it has",
   async (slug, id) => {
     const slides = alternativesGuide(slug)?.apps[id]?.slides;
     const first = slides?.[0];
-    const next = slides?.[1];
-    assert(first && next?.caption);
+    const next = slides?.[1] ?? reviewFor(id)?.window;
+    assert(first && next);
     const { html } = await comparisonPage(slug);
     const opening = html.split("<table")[0];
     expect(opening).toContain(`href="${next.src}" aria-hidden="false"`);
-    expect(opening).toContain(next.caption);
+    if ("caption" in next && next.caption)
+      assert(opening?.includes(next.caption), next.caption);
     const section = html.split(`id="option-${id}"`)[1]?.split("</section>")[0];
     assert(section);
     expect(section.match(/<figure[^>]*>.*?<a href="([^"]+)"/s)?.[1]).toBe(
@@ -66,12 +70,7 @@ it.each([
   },
 );
 
-it.each([
-  ["openai-skydive", "freefall"],
-  // oracle-change: Open WebUI has a cleared picture, so the first app opens the guide.
-  ["chatgpt", "open-webui"],
-  ["gmail", "thunderbird"],
-])(
+it.each([["gmail", "thunderbird"]])(
   "keeps the opening for %s with one slide or a gallery clip",
   async (slug, id) => {
     const first = alternativesGuide(slug)?.apps[id]?.slides?.[0];

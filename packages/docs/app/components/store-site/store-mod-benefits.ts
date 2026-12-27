@@ -9,6 +9,26 @@ type ModBenefits = {
 };
 
 const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
+  "brave-ask-my-tabs": {
+    intro:
+      "**Ask one question about several tabs.** Brave brings the relevant text and links together in a message you can edit before sharing.",
+    howTo:
+      "Choose Compare selected tabs, pick the pages and type your question. Select Edit message to review the text before copying it into chat.",
+    points: [
+      "Only the tabs you select are read. Each excerpt comes with its page title and link.",
+      "If a page changes or can’t be read, the message lists the skipped tab and explains why.",
+    ],
+  },
+  "svgedit-merge-shades": {
+    intro:
+      "**Turn nearly identical fills into one color.** SVG-Edit groups similar solid colors so you can simplify a palette without selecting shapes one by one.",
+    howTo:
+      "Choose Merge shades from the SVG-Edit menu. Clear the groups you want to keep separate, then choose Merge.",
+    points: [
+      "The preview lets you keep deliberate differences, such as a darker shade for a button’s hover state.",
+      "Escape cancels the preview. After a merge, one Undo restores every original shade.",
+    ],
+  },
   "figcraft-classic-tools": {
     intro:
       "**Move the toolbar to the top of the window**, with Layers on the left and Design on the right, like Figma’s earlier layout.",
@@ -74,7 +94,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "excalidraw-highlight-words": {
     intro:
-      "**Highlight “Friday”** in yellow and keep the whole sentence in one text box.",
+      "**Highlight part of a sentence** without splitting it into separate text boxes. A deadline or a decision can stand out while the whole note stays editable.",
     points: [
       "The mark follows the words as you edit the sentence.",
       "Resizing the box keeps the highlight on the same words even when the line breaks move.",
@@ -423,7 +443,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "**Find a promising shot** in a group of similar photos before you decide which ones to keep.",
     points: [
       "You can put the sharpest-looking previews first, then restore the original order.",
-      "The ranking uses thumbnails, so check fine details in the full photos before deleting anything.",
+      "Immich compares thumbnails. Two photos that rank close together can still differ in fine details at full size.",
     ],
     howTo:
       "Open Group options and choose Rank sharpness. Choose Restore original order to undo the sort.",
@@ -519,7 +539,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "clips-loop-selection": {
     intro:
-      "**Replay a tricky line of speech** without dragging the playhead back each time.",
+      "**Replay a tricky line of speech** without dragging the playhead back each time. The transcript lets you set both ends of the loop by choosing words instead of timestamps.",
     points: [
       "You can mark the passage by selecting its words in the transcript.",
       "Playback returns to the first selected word each time the passage ends.",
@@ -537,7 +557,8 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "Copy the range from a spreadsheet and paste it into the StackEdit editor.",
   },
   "stackedit-check-anchors": {
-    intro: "**Find links that stopped working** after you renamed a heading.",
+    intro:
+      "**Find broken links after renaming a heading.** StackEdit checks the section links in your document together, so you don’t have to follow each one by hand.",
     points: [
       "You can jump from a broken link in the list to the spot that needs editing.",
       "The check only covers links to sections in the current preview.",
@@ -921,9 +942,9 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "figcraft-original-tabs": {
     intro:
-      "**Switch between designs in separate tabs** while you compare them.",
+      "**Switch between designs without closing either file.** Keep a reference open in one tab while you refine the new version in another.",
     points: [
-      "Each tab shows the file name. You can keep a reference file open while you work on another design.",
+      "File names appear on the tabs, so you can tell versions apart even when the designs look alike.",
     ],
     howTo:
       "Click a tab to switch files or use the + button to start a new design.",
@@ -1258,7 +1279,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "mermaid-rename-node": {
     intro:
-      "Rename a flowchart node ID **only after seeing every line that will change**.",
+      "**Rename a flowchart node across the diagram.** Preview the lines that refer to its ID so you can see which connections will change before you edit the code.",
     points: ["Nothing changes until you confirm the rename."],
     howTo:
       "Place the cursor on a flowchart node ID in Code, choose Preview rename, and review every affected line before confirming.",
@@ -1274,7 +1295,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "graphviz-trace-branch": {
     intro:
-      "**See which rendered nodes a chosen node can never reach**, without rewriting your DOT source.",
+      "**See where a branch leads.** Graphviz dims the parts of the diagram that you can’t reach from the selected node, leaving your DOT source intact.",
     points: [
       "A banner counts the nodes and edges the branch can reach while the rest dims.",
     ],
@@ -1283,8 +1304,10 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "graphviz-shortest-route": {
     intro:
-      "**See the route with the fewest edges between two nodes, highlighted on the rendered graph**.",
-    points: ["A banner lists the route and how many edges it uses."],
+      "**Find the fewest steps between two nodes.** Graphviz highlights the route on the diagram so you can follow it through a tangle of connections.",
+    points: [
+      "The banner lists the nodes in order and counts the edges between them. It measures connections, not the distance on screen.",
+    ],
     howTo:
       "Right-click a start node, choose Shortest route, then click a destination node.",
   },

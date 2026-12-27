@@ -297,8 +297,8 @@
       "t": "**Sie können den DOT-Text ausblenden und der Karte das ganze Fenster überlassen.** Im kreisförmigen Layout lassen sich die Routen von einer Stadt am Rand entlang leicht verfolgen."
     },
     "rev:graphviz:story:share.b[1].img[0].alt": {
-      "h": "b9ee7d6b174f",
-      "t": "Graphviz Online mit ausgeblendetem Text, sodass ein Kreis aus Städten und ihren Flugverbindungen das Fenster ausfüllt"
+      "h": "58300d39f7bf",
+      "t": "Graphviz Online mit ausgeblendetem Text: zu sehen sind ein Kreis aus Städten und ihre Flugverbindungen. Das Format wechselt von SVG zu PNG. Dadurch wird das Bild deutlich größer angezeigt. Anschließend wird zurückgewechselt."
     },
     "rev:graphviz:story:share.b[2].t[0]": {
       "h": "dc1678180944",

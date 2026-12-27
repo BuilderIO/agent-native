@@ -572,14 +572,6 @@
       "h": "6cd49c0652e4",
       "t": "Aún no se puede probar"
     },
-    "gr:alternatives/after-effects:HyperFrames:Performance.s": {
-      "h": "de69814f1c83",
-      "t": "No hemos medido el tiempo porque no tenemos un proyecto que puedan abrir todas las aplicaciones."
-    },
-    "gr:alternatives/after-effects:HyperFrames:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "No probado"
-    },
     "cmp:after-effects:gridIntro": {
       "h": "3631a5766bc2",
       "t": "**Los tres pueden crear un título animado.** Las diferencias aparecen en los planos con efectos, donde HyperFrames no tiene incrustación de fondo verde ni un rastreador de movimiento general.\n\nEffectCraft incluye en su lista casi las mismas herramientas que After Effects, pero no puede cargar los complementos ni los ajustes preestablecidos .ffx que quizá usen tus proyectos antiguos."

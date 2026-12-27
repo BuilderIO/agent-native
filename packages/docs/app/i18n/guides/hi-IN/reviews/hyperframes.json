@@ -368,14 +368,6 @@
       "h": "8e04af012eb0",
       "t": "After Effects में दिन के उजाले के घंटों का चार्ट, जिसके नीचे Graph Editor खुला है"
     },
-    "gr:reviews/hyperframes:Adobe After Effects:Performance.s": {
-      "h": "4f6025597c52",
-      "t": "हमने इसका समय नहीं मापा, क्योंकि हमारे पास ऐसा कोई प्रोजेक्ट नहीं है जिसे दोनों ऐप खोल सकें।"
-    },
-    "gr:reviews/hyperframes:Adobe After Effects:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "टेस्ट नहीं किया"
-    },
     "gr:reviews/hyperframes:HyperFrames:Compatibility.s": {
       "h": "812d8622d20c",
       "t": "HyperFrames में टेस्ट करने के लिए After Effects से एनिमेशन एक्सपोर्ट करने वाला Bodymovin का पेड ऐड-ऑन हमारे पास नहीं था।"
@@ -383,14 +375,6 @@
     "gr:reviews/hyperframes:HyperFrames:Compatibility.st": {
       "h": "6cd49c0652e4",
       "t": "अभी टेस्ट नहीं कर सकते"
-    },
-    "gr:reviews/hyperframes:HyperFrames:Performance.s": {
-      "h": "4f6025597c52",
-      "t": "हमने इसका समय नहीं मापा, क्योंकि हमारे पास ऐसा कोई प्रोजेक्ट नहीं है जिसे दोनों ऐप खोल सकें।"
-    },
-    "gr:reviews/hyperframes:HyperFrames:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "टेस्ट नहीं किया"
     },
     "rev:hyperframes:note:keyframes": {
       "h": "061fa94db4cd",

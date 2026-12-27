@@ -1,10 +1,12 @@
+import { cloudTrial } from "../amplitude-cloud";
 import { amplitudeTrial } from "../amplitude-performance";
 import type { GuideData } from "./types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const amplitude: GuideData = {
   slug: "amplitude",
-  trial: amplitudeTrial,
+  trial: cloudTrial,
+  additionalTrials: [{ ...amplitudeTrial, apart: true, graded: true }],
   gridIntro:
     "All three cover event charts, dashboards, conversion funnels and session replays with privacy masking. **PostHog matches Amplitude most closely**, adding built-in feature flags and a separate error tracker.\n\nUmami includes funnels, error issues and replays for free on your own server, though it leaves out feature flags and only tracks daily retention after a first visit.",
   grid: {
