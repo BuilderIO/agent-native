@@ -51,6 +51,30 @@
   - @agent-native/toolkit@0.18.0
   - @agent-native/recap-cli@0.5.21
 
+## 0.248.1
+
+### Patch Changes
+
+- ccfdaaa: Clarify how to get started with the desktop app, customize apps with mods and coding agent skills, and deploy an Agent-Native app to Netlify.
+- d4acb4d: Allow a server to preserve the current collaborative document before adopting a saved snapshot and abort adoption if preservation fails.
+- e81ffba: Say the desktop app runs on Mac, Windows and Linux, lead the Skills and CLI docs with one command, merge the clone and stack pages into "Manage apps and mods", and rename the framework "Skills" page to "App skills".
+- 9d8d55f: Refresh the desktop app pictures in the docs.
+- 97ba13b: Fix the "Remove a mod" link and a stray anchor in the docs.
+- 904493d: Put the Skills, Mods, install and publish pages first in docs search.
+- 346ada4: Add a framework comparison page, refresh the desktop app, mods and skills docs, and fold the "Mod your own app" and "Custom frontends" pages into Mods.
+- Release all public npm packages with a patch version bump.
+- e392d79: Keep a page in its own language when another tab opens in a different one. Pages that set their language and don't save a preference no longer switch their menus and `lang` to the other tab's language.
+- 8fefdc3: Stop offering the retired unprefixed Builder `deepseek-v4-pro` model, which failed every request with a gateway internal error, and move saved selections of it to the default model. The OpenRouter `deepseek/deepseek-v4-pro` model is unchanged.
+- cec2153: Start the semantic search PGlite spec's setup at module load instead of inside its beforeAll hook, so contended CI workers no longer spend the 30s hook budget on dynamic imports and the first PGlite queries.
+- 5b5d344: Give the semantic search PGlite spec's setup hook its own 120s budget: starting setup at module load (#12230) was not enough on contended CI runners, where the remaining imports and first PGlite queries still exceeded the 30s hook timeout and skipped the whole file.
+- bb9dbbb: Simplify the guides for modding your own app and using a custom frontend.
+- 1da2476: Skip querying `workspace_connection_grants` when `resolveWorkspaceConnectionForApp` or `resolveWorkspaceConnectionsForApp` finds no matching workspace connections.
+- 61c0fc4: Hold requests for the WebMCP manifest and its tools until agent chat has started. Right after a server started, the manifest could answer 401 to signed-out visitors even when the app has public tools.
+- Updated dependencies
+  - @agent-native/actions@0.1.26
+  - @agent-native/agentkit@0.248.1
+  - @agent-native/recap-cli@0.5.137
+
 ## 0.248.0
 
 ### Minor Changes
@@ -4090,23 +4114,5 @@
   - @agent-native/agentkit@0.2.9
   - @agent-native/recap-cli@0.5.39
   - @agent-native/toolkit@0.20.9
-
-## 0.186.0
-
-### Minor Changes
-
-- 6ce7517: Let users choose an installer group, then install all or a selected subset.
-
-### Patch Changes
-
-- 69ecbfb: Derive Builder design-system readiness from the indexed document count instead of the drifting `builderStatus` field. `hydrateBuilderDesignSystemReference` now reads `docCount` from `/design-systems/v1/:id?includeDocumentCount=true`, and a count that cannot be read fails loudly instead of being reported as zero. Adds `fetchBuilderDesignSystemDocumentCount` and `isBuilderDesignSystemReadyByCount`.
-- e383d8d: Fix user-controlled Labs toggles by exposing the mutation through the shared action HTTP surface and sharing registrations across development module instances.
-- 67cf8bb: Expose lazy-chunk recovery helpers and the AgentSidebar entrypoint for deferred app surfaces.
-- Release all public npm packages with a patch version bump.
-- be380fa: Allow Ollama endpoints on the local network (not just localhost), fetch real installed models instead of a static suggestion list everywhere Ollama models are shown, and silently strip a copy-pasted `/v1` suffix from Ollama addresses.
-- Updated dependencies
-  - @agent-native/agentkit@0.2.8
-  - @agent-native/recap-cli@0.5.38
-  - @agent-native/toolkit@0.20.8
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).

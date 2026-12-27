@@ -1,5 +1,26 @@
 # @agent-native/agent-browser-extension
 
+## 0.1.392
+
+### Patch Changes
+
+- Updated dependencies [ccfdaaa]
+- Updated dependencies [d4acb4d]
+- Updated dependencies [e81ffba]
+- Updated dependencies [9d8d55f]
+- Updated dependencies [97ba13b]
+- Updated dependencies [904493d]
+- Updated dependencies [346ada4]
+- Updated dependencies
+- Updated dependencies [e392d79]
+- Updated dependencies [8fefdc3]
+- Updated dependencies [cec2153]
+- Updated dependencies [5b5d344]
+- Updated dependencies [bb9dbbb]
+- Updated dependencies [1da2476]
+- Updated dependencies [61c0fc4]
+  - @agent-native/core@0.248.1
+
 ## 0.1.391
 
 ### Patch Changes
@@ -2856,29 +2877,5 @@
 - Updated dependencies
 - Updated dependencies [be380fa]
   - @agent-native/core@0.186.0
-
-## 0.1.292
-
-### Patch Changes
-
-- Updated dependencies [5ffb783]
-- Updated dependencies [d5f0a95]
-- Updated dependencies [2427195]
-- Updated dependencies [e7ccf40]
-- Updated dependencies [e7ccf40]
-- Updated dependencies [0289143]
-- Updated dependencies [c0d9e4b]
-- Updated dependencies [8f27701]
-- Updated dependencies [8f27701]
-- Updated dependencies [f6e9555]
-- Updated dependencies [3c865d5]
-- Updated dependencies
-- Updated dependencies [8c954cd]
-- Updated dependencies [3d5741f]
-- Updated dependencies [86e35d8]
-- Updated dependencies [70f20c0]
-- Updated dependencies [6806425]
-- Updated dependencies [ae65b08]
-  - @agent-native/core@0.185.0
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).
