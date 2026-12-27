@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:audition:lead": {
-      "h": "e2c059188718",
-      "t": "**Audacity と SoundCraft を組み合わせれば、Adobe Audition の機能の多くを無料で代用できます**が、どちらか一方だけで Audition の仕事をすべてこなすことはできません。Audacity で声を整え、SoundCraft で音楽を含むトラックをミックスします。Audition からプロジェクトを移すときは、トラックごとに別々の WAV ファイルを書き出す必要があります。"
+      "h": "33183bca645d",
+      "t": "Auditionなら録音の不具合を修復し、番組全体を1つのアプリでミックスできます。AudacityとSoundCraftは無料ですが、**途中で何かを失わずに、作業を2つのアプリに分けられるでしょうか？**"
     },
     "alt:audition:overview": {
       "h": "d6bd6acf4af9",
@@ -285,12 +285,12 @@
       "t": "GitHub、2026年、AIエージェントとの使用について"
     },
     "alt:audition:app:soundcraft.rev.q[1].text": {
-      "h": "0dbe5ec83937",
-      "t": "私には、直感的に使えるものがありません。"
+      "h": "b55feda43c1b",
+      "t": "Reaperに少し似ていますが、使いやすさもまとまりもSoundcraftにはまったくありません"
     },
     "alt:audition:app:soundcraft.rev.q[1].source": {
-      "h": "013c2e196c1a",
-      "t": "GitHub、2026年、Audacityユーザーの声"
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
     },
     "alt:audition:app:soundcraft.rev.q[2].text": {
       "h": "bab96c3d0f25",
@@ -377,16 +377,88 @@
       "t": "未検証"
     },
     "alt:audition:compat.table.row[1].c[2]": {
-      "h": "25e8a9d0ec5d",
-      "t": "20件すべての短いモノラル録音で、編集内容は保たれていました。SoundCraftは16-bitの録音を24-bitファイルとして保存するため、コピーの容量が大きくなります。長時間録音は長さを確認してください。サンプルレートが一致しない状態で読み込んだところ、2時間近い録音の最後の22分が欠けました。"
+      "h": "5e029720ee8a",
+      "t": "20本の短いモノラル録音では、編集内容はすべて保持されていました。SoundCraftは16-bitの録音を24-bitのファイルとして保存するため、コピーのファイルサイズが大きくなります。長い録音は長さを確認してください。サンプルレートが一致しない状態で読み込むと、約2時間の録音で**最後の22分が失われました**。"
     },
     "alt:audition:cred[0].text": {
       "h": "ccb21f20e016",
       "t": "Kevin MacLeod"
     },
+    "orig:audition:plans": {
+      "h": "9153fc28e867",
+      "t": "AuditionはAdobeのサブスクリプションに含まれており、単体でも他のAdobeアプリとのセットでも利用できます。買い切りはできません。現在の料金はAdobeのプランページで確認できます。"
+    },
+    "orig:audition:guideLink": {
+      "h": "6fdfaea49b33",
+      "t": "Auditionの代替アプリをすべて見る"
+    },
+    "orig:audition:slides[0].alt": {
+      "h": "f395cf94894f",
+      "t": "Auditionのマルチトラック画面に表示されたナレーション付きエピソード。1つのトラックに音声クリップ、ほかの3つのトラックに音楽が配置されています"
+    },
+    "orig:audition:slides[0].credit.text": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "orig:audition:slides[1].alt": {
+      "h": "a2ab6a725072",
+      "t": "Auditionの音声録音のスペクトル表示。明るいバー2本のうち1本が選択されています"
+    },
+    "orig:audition:slides[2].alt": {
+      "h": "1a4209a4241d",
+      "t": "エピソードの再生中のAuditionのミキサー。ナレーターのメーターは高く、音楽のメーターは低く表示されています"
+    },
+    "orig:audition:slides[2].credit.text": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "orig:audition:perf.summary": {
+      "h": "66a9a48f2774",
+      "t": "**長い録音を書き出すとき、AuditionとAudacityなら待ち時間を短くできます。** 30分の録音のピークを抑えて保存するのに、どちらも約7秒、SoundCraftは約49秒かかりました。書き出しをやり直すたびに、この待ち時間が発生します。\n\n長い録音を開く作業と、短いトラックを12本ミックスする作業は、どのアプリも数秒でした。これらの作業では大きな差は出ません。計測したのは以上の作業のみです。"
+    },
+    "orig:audition:perf.scope": {
+      "h": "171f83ad8584",
+      "t": "30分の録音1本と短いトラック12本を使った3つの作業の中央値、各5回 · 2026年12月25～26日"
+    },
+    "orig:audition:perf.method": {
+      "h": "5d050d6866f1",
+      "t": "同じモデルのMac mini 3台（M4、メモリ16 GB、macOS 26.6.2）で計測しました。Adobe Audition 27.0.1、Audacity 4.0.2、Chrome上のSoundCraft 0.21.0を、それぞれ別のマシンで実行しました。各アプリですべての作業を5回行い、中央の時間を採用しています。メインの数値は、3つのアプリすべてでタイマー独自の終了時点を使い、画面の変化が止まるか、ファイルの書き込みが完了した時点で計測を止めます。1つの作業につき0.1秒までは減点せず、少なくとも1つのアプリで1秒以上かかった作業だけを集計します。アプリごとの待ち時間を合計しています。開く作業は、Fileメニューを最初にクリックした時点から、波形全体が表示されて2回クリックに応答するまでを計測します。リミッター処理は、録音全体を選択し、リミッターと書き出し画面を操作して、新しいWAVファイルの書き込みが完了するまでを計測します。ミックスは、Fileメニューを最初にクリックした時点から、新しいファイルの書き込みが完了するまでを計測します。トラックの読み込みと位置合わせは計測に含めていません。文字入力やポインターの移動にかかった時間も含めていません。録音素材は30分、518 MB、48 kHz、24-bitのステレオWAVファイル1本です。ミックスには35 MBのステレオWAVファイルを12本使っています。"
+    },
+    "orig:audition:perf.limits": {
+      "h": "721341ea8c79",
+      "t": "リミッター処理ではAuditionとAudacityの差が0.03秒（6.93秒と6.95秒）以内のため、どちらが速いとは判定していません。どのマシンでも速度が5%上下した場合、Audacityのスコアは87.2（B）から95.9（A）の間で変動します。AuditionはA（92.1～100）、SoundCraftはD（39.2～47.4）のままです。3つのアプリすべてで、事前にリミッターを−6 dBに設定しました。SoundCraftでは空のセッションに録音を読み込み、AuditionとAudacityでは録音を直接開きました。SoundCraftは採点時、リミッター処理とミックスの作業時間に0.11秒が加算されます。進行状況の表示は保存画面が現れる少し前に完了しますが、タイマーはその表示を見ています。表には実測時間を示しています。SoundCraftの評価がDなのは、主にリミッター処理の作業時間が理由です。この作業を除けばスコアは75.5で、評価はBになります。"
+    },
+    "orig:audition:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "計測方法と全実行結果"
+    },
+    "orig:audition:st:soundcraft-music-under-voice.heading": {
+      "h": "af2f04872760",
+      "t": "ナレーションより音楽を小さくするには？"
+    },
+    "orig:audition:st:soundcraft-music-under-voice.body": {
+      "h": "fcaee2a2cf0f",
+      "t": "白い線は、ナレーション中に音楽の音量が下がる位置を示します。**SoundCraftで点を動かすと、フェードを調整できます。**"
+    },
+    "orig:audition:st:soundcraft-music-under-voice.img[0].alt": {
+      "h": "2cbea8efae76",
+      "t": "SoundCraftで、2つの音楽トラックの音量線がナレーターの声の下で下がっています"
+    },
+    "orig:audition:st:soundcraft-music-under-voice.credit[0]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "orig:audition:st:soundcraft-music-under-voice.credit[1]": {
+      "h": "d03502c43d74",
+      "t": "、 "
+    },
+    "orig:audition:st:soundcraft-music-under-voice.credit[2]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
     "cmp:audition:takeaway": {
-      "h": "fd647af98835",
-      "t": "**声を録音してノイズを除去するならAudacityを選びましょう**。ポッドキャスト、ナレーション、講義、インタビューなどの作業では、Auditionがなくても困らないでしょう。\n\n録音がすでにきれいに仕上がっていて、音楽としっかりミックスしたいならSoundCraftを選びましょう。\n\n難しい録音の修復を仕事にしている方、特定のプラグインに頼っている方、Adobeのアプリを使うチームとプロジェクトをやり取りする方は、Auditionを使い続けましょう。"
+      "h": "3480e89033a4",
+      "t": "ポッドキャスト、ナレーション、講義、インタビューなど、**音声を録音して整えるならAudacityを選びましょう**。こうした作業のほとんどで、Auditionがなくても困りません。\n\n録音がすでにきれいで、音楽と本格的にミックスしたいならSoundCraftを選びましょう。\n\n録音の難しい問題を仕事で修復している場合、特定のプラグインに頼っている場合、Adobeアプリを使うチームとプロジェクトをやり取りする場合は、Auditionを使い続けましょう。無料アプリはどちらも、Auditionの作業を1つだけで完結できません。\n\nAuditionからプロジェクトを移すには、トラックごとに別のWAVファイルを書き出す必要があります。"
     },
     "cmp:audition:method": {
       "h": "54f2003ca9f5",

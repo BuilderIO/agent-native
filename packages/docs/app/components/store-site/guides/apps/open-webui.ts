@@ -52,8 +52,7 @@ export const openWebui: AppGuide = {
       "ChatGPT has iPhone and Android apps. Open WebUI opens in a phone browser if the phone can reach your server.",
     "group-chats":
       "ChatGPT calls them projects. Open WebUI calls them folders.",
-    memory:
-      "Both let you review and delete what they remember across chats.",
+    memory: "Both let you review and delete what they remember across chats.",
     "run-python":
       "Open WebUI runs Python in the browser with a fixed set of packages.",
     "reusable-assistant":
@@ -67,7 +66,8 @@ export const openWebui: AppGuide = {
     {
       kind: "story",
       id: "models-and-tools",
-      heading: "Can one Open WebUI setup serve several models, tools and people?",
+      heading:
+        "Can one Open WebUI setup serve several models, tools and people?",
       blocks: [
         {
           text: [
