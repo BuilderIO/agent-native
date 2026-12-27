@@ -12,7 +12,7 @@ export const marktext: AppGuide = {
     "MarkText is a free Markdown editor that works much like Typora, for people who want **that clean-page writing without paying**. It is being updated again after a four-year gap.",
   verdict: {
     intro:
-      "MarkText is free and shows your Markdown as a finished page while you write, much like Typora. Before you open your own notes in it, **find out what it can do to a wide table**.",
+      "**Before you open your own notes in it, find out what it can do to a wide table.** MarkText shows your Markdown as a finished page while you write.",
     good: [
       "**Simple notes look finished as you write.** Headings, bold text, links and lists turn into finished text as you type. Put your cursor back on a word and its symbols return.",
       "**Code, formulas and diagrams appear in the page.** You see colored code, equations and flowcharts right in the document.",
