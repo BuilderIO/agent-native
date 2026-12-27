@@ -62,7 +62,7 @@ export const apps: App[] = [
   },
   {
     id: "meetily",
-    name: "Meetily Community",
+    name: "Meetily Community", // i18n-ignore: upstream product name
     category: "Audio",
     source: "https://github.com/Zackriya-Solutions/meetily",
     url: "",
