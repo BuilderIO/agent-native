@@ -313,7 +313,9 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
       );
       const shown = review ? reviewReport(review).score : row;
       // oracle-change: A review can show a grade from the paired CapCut test that the overview leaves out.
-      const paired = row.id === "concat";
+      const paired = ["concat", "filmcraft", "kdenlive", "shotcut"].includes(
+        row.id,
+      );
       expect(shown.performance !== null && row.performance === null).toBe(
         paired,
       );

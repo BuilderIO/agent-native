@@ -62,7 +62,7 @@ it("keeps the CapCut pair out of the benchmark overview and its timing compariso
   const rows = benchmarkRows();
   expect(rows.find(({ id }) => id === "shotcut")).toMatchObject({
     slug: "premiere-pro",
-    performance: expect.closeTo(31.95, 1),
+    performance: null,
   });
   expect(
     rows.filter((row) => row.slug === "capcut" && row.performance !== null),
