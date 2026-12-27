@@ -489,8 +489,8 @@
       "t": "大家喜歡**用平板或瀏覽器寫程式**，並讓另一台電腦負責執行實際工作。也有不少人選擇自行代管。"
     },
     "rev:code-server:rep:fb[0].miss": {
-      "h": "6cf6a5636809",
-      "t": "**VS Code 的完整擴充功能集。** 使用 iPad 的人也提到，切換分頁時會失去鍵盤快捷鍵或斷線。"
+      "h": "830c6d87f0d1",
+      "t": "**VS Code 的完整擴充功能集。** 使用手機和 iPad 的人也反映，切換分頁時會遇到鍵盤問題或連線中斷。"
     },
     "rev:code-server:rep:fb[0].q[0].text": {
       "h": "8bcdfe04abc5",
@@ -547,6 +547,10 @@
     "rev:code-server:rep:fb[1].q[2].source": {
       "h": "9fcfda51ebac",
       "t": "Hacker News，2024 年 4 月"
+    },
+    "rev:code-server:note:open-source": {
+      "h": "f559a2c9264f",
+      "t": "VS Code (OSS) 以 VS Code 的開放原始碼核心為基礎。從 Microsoft 下載的應用程式則在此核心上加入專有部分。"
     },
     "rev:code-server:note:vscode-extensions": {
       "h": "b34a0b72c039",

@@ -127,7 +127,7 @@ export const dropbox: GuideData = {
           "https://help.dropbox.com/sync/lan-sync-overview",
           "https://docs.syncthing.net/users/security.html",
           "https://docs.nextcloud.com/server/latest/user_manual/en/files/desktop_mobile_sync.html",
-          "https://support.google.com/drive/answer/7329379",
+          "https://support.google.com/drive/answer/10838124",
         ],
       },
       {

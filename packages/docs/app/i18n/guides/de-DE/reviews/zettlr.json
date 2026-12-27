@@ -205,8 +205,8 @@
       "t": "Kann ich meine Notizen in Zettlr verknüpfen und durchsuchen?"
     },
     "rev:zettlr:story:notes-in-zettlr.body": {
-      "h": "52db1479c6f3",
-      "t": "**Ja, und es eignet sich für Notizen, die aufeinander verweisen.** Eine Suche erfasst einen ganzen Ordner und zeigt die Wörter rund um jeden Treffer an.\n\nTypora kann ebenfalls einen Ordner durchsuchen. Zettlr bietet zusätzlich Tags, eine Liste verwandter Notizen und Links im Format [[note name]] sowie eine Übersicht der Verbindungen zwischen Notizen.\n\nSie können auch einen Obsidian-Ordner öffnen.\n\n**Prüfen Sie verknüpfte Namen beim Export.** Standardmäßig entfernt Zettlr sie vollständig. Dadurch kann in einem Satz, der den Namen einer Notiz verwendet, eine Lücke entstehen.\n\n„Unlink internal links“ entfernt nur die Klammern. Wir haben es nicht ausprobiert.\n\n**Schließen Sie eine Datei, bevor Sie sie an anderer Stelle ändern.** Wenn Sie eine Datei in einem anderen Programm ändern, während sie in Zettlr geöffnet ist (Linux), bleibt der alte Text auf dem Bildschirm, bis Sie die Datei erneut öffnen.\n\nEine Person sagt, Zettlr stürze in solchen Fällen „ständig ab“."
+      "h": "a51495d2f67c",
+      "t": "**Ja, und es eignet sich für Notizen, die aufeinander verweisen.** Eine Suche durchsucht einen ganzen Ordner und zeigt die Wörter rund um jeden Treffer an.\n\nTypora durchsucht ebenfalls einen Ordner. Zettlr bietet zusätzlich Tags, eine Liste verwandter Notizen und Links im Format [[note name]] sowie eine Übersicht, wie die Notizen miteinander verbunden sind. Sie können auch einen Obsidian-Ordner öffnen.\n\n**Prüfen Sie verknüpfte Namen beim Export.** Zettlr entfernt sie standardmäßig vollständig. Dadurch kann in einem Satz, der den Namen einer Notiz verwendet, eine Lücke entstehen.\n\n„Unlink internal links“ entfernt nur die Klammern. Wir haben diese Funktion nicht ausprobiert.\n\n**Schließen Sie eine Datei, bevor Sie sie an anderer Stelle ändern.** Wenn Sie eine Datei in einem anderen Programm ändern, während sie in Zettlr geöffnet ist (Linux), bleibt der alte Text auf dem Bildschirm, bis Sie die Datei erneut öffnen. Eine Person berichtet, dass Zettlr dabei „ständig abstürzt“."
     },
     "rev:zettlr:story:notes-in-zettlr.img[0].alt": {
       "h": "7aa92377f0e7",
@@ -265,8 +265,8 @@
       "t": "Was sollte ich einrichten, bevor ich mit einem langen Entwurf beginne?"
     },
     "rev:zettlr:story:learning-zettlr.body": {
-      "h": "97a6f4930c92",
-      "t": "**Aktivieren Sie zuerst das automatische Speichern.** Es ist anfangs deaktiviert. Unter Linux ging uns zweimal ein neuer Satz verloren, als wir das Beenden von Zettlr erzwangen.\n\nWährend unseres Linux-Tests stürzte die App nicht von selbst ab. Eine Person mit einem Mac berichtete von neun Abstürzen in den Versionen 4.7 und 4.8, einige davon innerhalb von 15 Minuten nach dem Öffnen der App.\n\nDie letzten beiden Abstürze im Oktober 2026 traten beim Schreiben in einem Kapitel mit etwa 300 Bildern auf. Der Bericht ist noch offen.\n\n**Probieren Sie ein Kapitel im Format aus, das Sie einreichen möchten.** Laut den Zettlr-Anleitungen brauchen Sie für eine Webseite, ein Word-Dokument oder ein einfaches PDF keine zusätzliche Software.\n\nFür ein PDF im Layout eines gedruckten Fachartikels benötigen Sie in der Regel ein kostenloses Programm namens LaTeX."
+      "h": "f5838b2125a9",
+      "t": "**Aktivieren Sie zuerst das automatische Speichern.** Es ist standardmäßig ausgeschaltet. Unter Linux ging uns zweimal ein neuer Satz verloren, als wir das Beenden von Zettlr erzwangen.\n\nWährend unseres Linux-Tests stürzte die App nie von selbst ab. Eine Person mit einem Mac berichtete von neun Abstürzen in den Versionen 4.7 und 4.8, einige davon innerhalb von 15 Minuten nach dem Öffnen der App.\n\nDie letzten beiden Abstürze im Oktober 2026 traten beim Schreiben in einem Kapitel mit etwa 300 Bildern auf. Der Bericht ist noch offen.\n\n**Probieren Sie ein Kapitel in dem Format aus, in dem Sie es einreichen werden.** Für eine Webseite, ein Word-Dokument oder ein einfaches PDF ist keine zusätzliche Software nötig.\n\nFür ein PDF im Layout einer gedruckten wissenschaftlichen Arbeit benötigen Sie in der Regel ein kostenloses Programm namens LaTeX."
     },
     "rev:zettlr:story:learning-zettlr.img[0].alt": {
       "h": "73aebc2b5b4d",
@@ -345,8 +345,8 @@
       "t": "**Eine Abschlussarbeit schreiben.** Eine Person hat ihre gesamte Masterarbeit mit Zettlr geschrieben. Eine andere ist von Typora gewechselt und fand gut, dass Zettlr kostenlos und Open Source ist."
     },
     "rev:zettlr:rep:fb[0].miss": {
-      "h": "a709e091b704",
-      "t": "**Geöffnete Dateien aktuell halten.** Eine Person berichtet von Abstürzen, wenn ein anderes Programm eine geöffnete Datei ändert. Eine langjährige Nutzerin oder ein langjähriger Nutzer ist zu Obsidian gewechselt."
+      "h": "390723bef95d",
+      "t": "**Geöffnete Dateien aktuell halten.** Eine Person berichtet von Abstürzen, wenn ein anderes Programm eine geöffnete Datei ändert. Bei einer Person, die das Linux-Flatpak verwendete, war ein zusätzliches Tool nötig, um Ordner außerhalb von Documents zu öffnen."
     },
     "rev:zettlr:rep:fb[0].q[0].text": {
       "h": "5bd30bc708b6",
@@ -373,12 +373,12 @@
       "t": "Hacker News, 2026"
     },
     "rev:zettlr:rep:fb[0].q[3].text": {
-      "h": "1107b8ad7c0e",
-      "t": "Ich habe Zettlr einige Jahre intensiv genutzt, bin dann aber zu Obsidian gewechselt und habe es nicht bereut."
+      "h": "079b6a7c29a0",
+      "t": "Mein einziger Kritikpunkt war, dass ich keine anderen Verzeichnisse als /Documents öffnen konnte. Dann habe ich herausgefunden, dass man den Zugriff mit Flatseal erlauben kann."
     },
     "rev:zettlr:rep:fb[0].q[3].source": {
-      "h": "1a76160646cb",
-      "t": "Hacker News, 2024"
+      "h": "1c9d72f0579f",
+      "t": "Flathub, 2025"
     },
     "rev:zettlr:note:citations": {
       "h": "dd263e30ba6f",

@@ -4,49 +4,85 @@
       "h": "b3dbda7cd380",
       "t": "PhotoCraft 评测 2027：它能取代 Photoshop 吗？"
     },
-    "rev:photocraft:desc": {
-      "h": "08f769c42f0a",
-      "t": "PhotoCraft 将 Photoshop 的布局、快捷键和 PSD 工作流带到一款免费的早期 Alpha 版编辑器中，但不支持 Photoshop 插件、生成式填充或干净利落的一键抠图。"
-    },
     "rev:photocraft:edition": {
-      "h": "cb4708307641",
-      "t": "测试于 2026 年 12 月 · PhotoCraft 0.24.6（网页和 Mac）· 早期 Alpha 版"
+      "h": "d32ce03a076a",
+      "t": "评测于 2026 年 12 月 · 早期 Alpha 版"
     },
     "rev:photocraft:intro": {
-      "h": "409dea1e3f80",
-      "t": "PhotoCraft 在免费编辑器中复刻了 Photoshop 的面板和快捷键，但作为早期 Alpha 版，它在插件、抠图、硬笔刷曲线和复杂 PSD 图层方面仍有不足。"
-    },
-    "rev:photocraft:v.intro": {
-      "h": "13acb7c5bf7b",
-      "t": "Photoshop 用户会认出这些面板和快捷键。**PhotoCraft 能应付日常编辑，但缺少 Photoshop 插件和生成式填充。**开发者称它仍处于早期 Alpha 阶段。点击 Get 会安装网页版本。本文中的大多数编辑示例都使用 Mac 应用。"
-    },
-    "rev:photocraft:v.good[0]": {
-      "h": "0e051d7a384b",
-      "t": "**队友仍然可以在 Photoshop 中编辑海报文字。**我们在 PhotoCraft 的 Mac 应用中修改的城市名称，在 PSD 中仍可编辑。Photoshop 也能重新打开全部 26 个小型示例文件，我们唯一做的修改是添加了一个空图层。在可以比较的 22 个文件中，有 17 个在两个应用中的显示效果都正常，并保留了该图层。请检查蒙版、图案填充、色相/饱和度图层、画板、32 位颜色，以及带混合模式的剪贴图层。PhotoCraft 对它们的显示效果可能不同。"
-    },
-    "rev:photocraft:v.good[1]": {
-      "h": "f433f6b7ffbe",
-      "t": "**完全免费，也无需注册账号。**如果承诺使用一年，Photoshop 在美国的价格为每月 $22.99；与 Lightroom 组合购买则为每月 $19.99。PhotoCraft 是开源软件，提供 Mac、Windows 和 Linux 版本。其文档也说明它可以离线使用。"
-    },
-    "rev:photocraft:v.bad[0]": {
-      "h": "6397ab0ed431",
-      "t": "**仍会发生崩溃和卡顿。**有人反馈使用时应用会关闭，其中一位 Windows 用户在 0.24.6 版本中合并图层时遇到了崩溃。请经常保存，并保留原始文件。如果感觉运行缓慢，请检查是否正在使用显卡，以及内存是否充足。"
-    },
-    "rev:photocraft:v.bad[1]": {
-      "h": "b1eda40c2869",
-      "t": "**抠图和大范围移除需要手动处理。**在 PhotoCraft 的 Mac 应用中，点击一次后猫头鹰周围仍留着大部分背景，而 Photoshop 的抠图效果很干净。移除一辆公交车后留下了粗糙的痕迹，需要用仿制图章重建。柔和背景上的一颗小星星则被干净地移除了。"
-    },
-    "rev:photocraft:v.bad[2]": {
-      "h": "41170a37e23e",
-      "t": "**用小号硬笔刷快速画线，线条可能会显得锯齿状。**在 Photoshop 中很平滑的一笔快速鼠标画线，在 PhotoCraft 的 Mac 应用中却变成了几段短直线。大号软笔刷没有问题。我们还没测试数位笔，如果您以绘画为生，请先试试自己的设备。"
+      "h": "8b5081f0210a",
+      "t": "**您可以将 PSD 文件交给客户吗**，让文字、抠图和效果都准备好，方便进行下一轮修改？"
     },
     "rev:photocraft:choice": {
       "h": "8b24839d118a",
       "t": "Photoshop 的免费开源替代品"
     },
     "rev:photocraft:reason": {
-      "h": "c3a867c4834a",
-      "t": "如果您每天都用 Photoshop，PhotoCraft 会让您觉得很熟悉。它的工具、键盘快捷键和图层控制涵盖了许多相同功能。最大的例外是 Photoshop 插件。"
+      "h": "21ce79b67493",
+      "t": "PhotoCraft 保留了大家熟悉的 Photoshop 快捷键和图层控件，但无法运行 Photoshop 插件。"
+    },
+    "rev:photocraft:headline": {
+      "h": "7cb207ee3157",
+      "t": "Photoshop 的操作习惯能沿用多少？"
+    },
+    "rev:photocraft:body": {
+      "h": "b4d2eadf1fc1",
+      "t": "**画笔和移动工具的快捷键与 Photoshop 相同，而且每个图层旁边都显示对应的蒙版。**您无需重新学习基础操作就能开始编辑。"
+    },
+    "rev:photocraft:result": {
+      "h": "b33a2072188d",
+      "t": "您可以关闭项目，之后再回来，继续在同一个蒙版上绘制。"
+    },
+    "rev:photocraft:snag": {
+      "h": "b2a5e8c5de52",
+      "t": "在 Mac 上，关闭的蒙版看起来仍处于启用状态，直到我们重新打开项目。导出的图片没有问题。"
+    },
+    "rev:photocraft:proof": {
+      "h": "e2f90bee2916",
+      "t": "正在已保存的 PhotoCraft 蒙版上绘制"
+    },
+    "rev:photocraft:comparison": {
+      "h": "5697d03daef4",
+      "t": "功能"
+    },
+    "rev:photocraft:tradeoff": {
+      "h": "46b07b247503",
+      "t": "**切换前请检查您的修图操作。**曲线、蒙版和混合模式足以应对日常调色，但 Photoshop 插件无法加载，不受支持的命令也可能导致操作中断。"
+    },
+    "rev:photocraft:takeaway": {
+      "h": "786c1d2d26c5",
+      "t": "**个人项目可以试试 PhotoCraft，也可以把它当作第二款 PSD 编辑器。**它目前还处于早期 Alpha 阶段，请勤保存、保留原始文件，并在分享前检查结果。\n\n**涉及插件、精细抠图、Generative Fill 或变形 Smart Objects 时，请继续使用 Photoshop。**我们替换变形 Smart Object 中的图片时，新图片显示成了平面图像。"
+    },
+    "rev:photocraft:activity": {
+      "h": "fe7af1f4f9a4",
+      "t": "活动图表包含自动生成的代码更改。**它不能说明发布了多少项新功能。**"
+    },
+    "rev:photocraft:desc": {
+      "h": "08f769c42f0a",
+      "t": "PhotoCraft 将 Photoshop 的布局、快捷键和 PSD 工作流带到一款免费的早期 Alpha 版编辑器中，但不支持 Photoshop 插件、生成式填充或干净利落的一键抠图。"
+    },
+    "rev:photocraft:v.intro": {
+      "h": "8b5081f0210a",
+      "t": "**您可以将 PSD 文件交给客户吗**，让文字、抠图和效果都准备好，方便进行下一轮修改？"
+    },
+    "rev:photocraft:v.good[0]": {
+      "h": "a7d9f876dda5",
+      "t": "**队友仍可在 Photoshop 中编辑简单文字。**我们把海报上的城市名称改掉后，将 PSD 发回去时，这段文字仍可编辑。"
+    },
+    "rev:photocraft:v.good[1]": {
+      "h": "6dadcd6877bc",
+      "t": "**PhotoCraft 免费且开源，无需注册账号。**您可以在 Mac、Windows 和 Linux 上离线使用。"
+    },
+    "rev:photocraft:v.bad[0]": {
+      "h": "0a15607b97bf",
+      "t": "**请勤保存并保留原始文件。**用户反馈称编辑时会发生崩溃，包括合并图层时；菜单和调整操作也会变慢。"
+    },
+    "rev:photocraft:v.bad[1]": {
+      "h": "88bfb781e9a4",
+      "t": "**抠图和大面积移除需要手动处理。**一个小星星可以干净地去掉，但移除一辆公交车后留下了粗糙的痕迹，需要用 Clone Stamp 修补。"
+    },
+    "rev:photocraft:v.bad[2]": {
+      "h": "e21eb41baf04",
+      "t": "**快速绘制的曲线可能不够平滑。**小号硬笔刷画出的线条会留下拐角，而 Photoshop 画出的线条很平滑；大号软笔刷则没有问题。"
     },
     "rev:photocraft:win.alt": {
       "h": "df83bf45bd30",
@@ -92,133 +128,105 @@
       "h": "f06e94cf71f2",
       "t": "Photoshop 中柔和波浪上方的平滑环形线条"
     },
-    "rev:photocraft:headline": {
-      "h": "7cb207ee3157",
-      "t": "Photoshop 的操作习惯能沿用多少？"
-    },
-    "rev:photocraft:body": {
-      "h": "b4d2eadf1fc1",
-      "t": "**画笔和移动工具的快捷键与 Photoshop 相同，而且每个图层旁边都显示对应的蒙版。**您无需重新学习基础操作就能开始编辑。"
-    },
-    "rev:photocraft:result": {
-      "h": "7d424380ffae",
-      "t": "在 Mac 应用中关闭 PhotoCraft 项目后，蒙版仍可继续编辑。如果今天不小心擦掉了太多头发，明天可以把它画回来，无需从头开始。"
-    },
-    "rev:photocraft:snag": {
-      "h": "0fb62d1553e0",
-      "t": "屏幕上的画面可能跟不上您的编辑。在 Mac 应用中，我们关闭了一个蒙版，但它看起来仍处于开启状态，尽管导出的图片是正确的。重新打开项目后，显示就恢复正常。"
-    },
-    "rev:photocraft:proof": {
-      "h": "e2f90bee2916",
-      "t": "正在已保存的 PhotoCraft 蒙版上绘制"
-    },
-    "rev:photocraft:comparison": {
-      "h": "5697d03daef4",
-      "t": "功能"
-    },
-    "rev:photocraft:tradeoff": {
-      "h": "2f9f63703fac",
-      "t": "曲线、蒙版和混合模式足以应付大多数日常调色。**批量修图较难迁移。**Photoshop 插件无法加载，而动作可能会在 PhotoCraft 不支持的命令处中断。"
-    },
-    "rev:photocraft:takeaway": {
-      "h": "a5c0b2b9b1cd",
-      "t": "**如果您只是为自己修图，并且能接受早期 Alpha 版，可以考虑切换。**请经常保存，因为仍有人反馈崩溃。PhotoCraft 也可以作为编辑 PSD 的备用工具。请保留原始文件，并先检查两个应用中的显示效果。\n\n**如果您依赖插件、干净的抠图、生成式填充或扭曲的智能对象，请继续使用 Photoshop。**我们在 PhotoCraft 的 Mac 应用中替换扭曲智能对象里的图片时，新图片变成了平面效果。如果这些工作都得手动重做，免费编辑器很快也会变得代价高昂。"
-    },
-    "rev:photocraft:activity": {
-      "h": "f5077761216e",
-      "t": "活动图表包含自动化代码更改，无法说明发布了多少新功能。"
+    "rev:photocraft:perf": {
+      "h": "d0aa3c5b962d",
+      "t": "**在 Mac 上，Compositor 完成这三项任务都更快**，导出全尺寸 PNG 时差距最明显（约 1.6 秒，PhotoCraft 约 3.3 秒）。打开 604 MB 的 PSD 时差距较小（约 2.6 秒，PhotoCraft 约 3.1 秒），保存分层 PSD 时差距更小（约 3.9 秒，PhotoCraft 约 4.2 秒）。\n\nPhotoCraft 得分为 74.66，略低于 B（75），所以不必过分解读评级上的差距。在 Compositor 中，计时器将图像判定为已就绪时，打开对话框的淡淡残影还在消退。因此，它的打开时间可能最多短了约 53 ms，PhotoCraft 的评级也可能达到 B。\n\n两款编辑器都完整保留了 PNG、PSD 预览图和全部三层栅格图层中的每个像素。这些都是简单的图像图层，因此这项测试无法说明文字、蒙版或效果是否仍可编辑。\n\n我们还没有完成 Photoshop 的计时，暂时无法纳入这次比较。"
     },
     "rev:photocraft:method[0][0]": {
-      "h": "1c48a9b2eb7d",
-      "t": "Photoshop 是其自有格式的参考标准，因此我们没有单独测试它。在总体评分中，它按满分计算。"
+      "h": "36e156d1f184",
+      "t": "按美国年度方案计算，Photoshop 单独订阅每月 $22.99，与 Lightroom 套餐每月 $19.99。如果 PhotoCraft 感觉运行缓慢，请检查显卡和内存设置。"
     },
     "rev:photocraft:method[1][0]": {
-      "h": "930322083d34",
-      "t": "我们使用了两个设计网站上的免费 Photoshop 模板，并通过 PhotoCraft 网页版 0.24.6 和 Compositor 1.9.5 进行测试。我们比较了每个模板在应用中和 Photoshop 中的显示效果。然后在应用中做了一处修改，保存为 PSD，再与在 Photoshop 中做出相同修改后的效果进行比较。脚本检查了每处修改是否存在。两位 AI 评审员在不知道图片由哪个应用制作的情况下进行比较。有分歧时由第三位评审员裁定。原计划使用 20 个模板，但只有 19 个符合测试条件。其中一个下载文件超过了我们通常设定的 100 MB 上限。其他模板被排除后，我们将上限提高到 250 MB，把它纳入测试。PhotoCraft 中测试失败的模板主要问题：文件打开时缺少纹理、光泽或阴影，或这些效果变得更平（3 个）。这三个文件的保存副本在 Photoshop 中显示正常。"
+      "h": "1c48a9b2eb7d",
+      "t": "Photoshop 是其自有格式的参照标准，因此我们没有单独测试它。它在总体评分中计为满分。"
     },
     "rev:photocraft:method[2][0]": {
-      "h": "a500be5de97d",
-      "t": "我们还测试了 26 个小型示例文件，但它们不计入评分。我们用脚本在 Mac 应用中打开并保存了全部 26 个文件，再用 Photoshop 重新打开副本。在可比较的 22 个文件中，有 17 个通过了测试。我们排除了三个 32 位文件，以及一个无法按相同尺寸比较的画板。要通过测试，文件必须先在 PhotoCraft 中显示正常，再从保存的副本在 Photoshop 中打开，保留我们的修改且显示正常。修改仅为添加一个空图层，因此这并不能测试蒙版、文字或滤镜的更改。"
-    },
-    "rev:photocraft:method[2][1]": {
-      "h": "71ed0d84539a",
-      "t": "查看全部 26 项结果"
+      "h": "930322083d34",
+      "t": "我们在 PhotoCraft 网页版（版本 0.24.6）和 Compositor 1.9.5 中，使用了两个设计网站提供的免费 Photoshop 模板。我们比较了每个模板在应用和 Photoshop 中的显示效果。随后，我们在应用中修改一处并保存为 PSD，再在 Photoshop 中查看，并与直接在 Photoshop 中进行相同修改的结果对比。我们用脚本检查每项修改是否存在。两位 AI 评审在不知道图片由哪个应用制作的情况下进行比较；意见不同时由第三位评审决定。我们原计划使用 20 个模板，但只有 19 个符合测试条件。有一个下载文件超过了我们通常采用的 100 MB 上限。其他模板被排除后，我们将上限提高到 250 MB，把它纳入测试。PhotoCraft 打开失败的模板中，主要问题是纹理、光泽或阴影缺失或变得平淡（3 个）。这三个文件保存后，在 Photoshop 中看起来都正常。"
     },
     "rev:photocraft:method[3][0]": {
-      "h": "be1ef7a44426",
-      "t": "点击 Get 会安装由 Agent-Native 打包的网页版。我们在网页版中打开了 Photoshop 模板，在 PhotoCraft 的 Mac 应用中打开了小型示例文件和海报。我们在网页版中处理了一张 RAW 照片，并用 Mac 应用的命令行工具处理了十张。在颜色检查中，我们分别在两个 Mac 应用中关闭分层 Hubble 照片中的一个色相/饱和度图层，并比较两张图片。功能表中链接了我们的测试和开发者文档。"
+      "h": "a500be5de97d",
+      "t": "我们还试用了 26 个小型示例文件。这些文件不计入评分。我们用脚本在 Mac 应用中打开并保存全部 26 个文件，再用 Photoshop 重新打开副本。在可以比较的 22 个文件中，有 17 个通过。我们排除了三个 32 位文件，以及一个无法按相同尺寸比较的画板。要通过测试，文件必须先在 PhotoCraft 中显示正常，再从保存的副本在 Photoshop 中打开，并保留我们的修改且看起来正常。修改内容只有一个空图层，因此这项测试不涉及修改蒙版、文字或滤镜。"
+    },
+    "rev:photocraft:method[3][1]": {
+      "h": "71ed0d84539a",
+      "t": "全部 26 项结果"
     },
     "rev:photocraft:method[4][0]": {
-      "h": "ebe6f4c9cad8",
-      "t": "笔刷笔画、抠图、对象移除和智能对象替换均使用 Mac 应用测试。抠图、对象移除和替换均采用默认设置。"
-    },
-    "rev:photocraft:method[4][1]": {
-      "h": "4aa70c3663f9",
-      "t": "测试步骤和结果"
+      "h": "be1ef7a44426",
+      "t": "选择 Get 会安装由 Agent-Native 打包的网页版。我们在网页版中打开 Photoshop 模板，在 PhotoCraft Mac 应用中打开小型示例文件和海报。我们用网页版处理了一张 RAW 照片，并用 Mac 应用的命令行工具处理了十张。检查颜色时，我们在两款 Mac 应用中分别关闭一张分层 Hubble 照片里的 Hue/Saturation 图层，并比较两张图片。功能表中的链接会指向我们的测试和开发者文档。"
     },
     "rev:photocraft:method[5][0]": {
-      "h": "f8b74d54423d",
-      "t": "抠图、对象移除、智能对象替换、笔刷笔画和生成式填充不计入功能评分。如果您依赖这些功能，请自行评估。"
+      "h": "ebe6f4c9cad8",
+      "t": "我们用 Mac 应用测试了笔刷笔触、抠图、移除对象和替换 Smart Object。抠图、移除对象和替换操作均使用默认设置。"
+    },
+    "rev:photocraft:method[5][1]": {
+      "h": "4aa70c3663f9",
+      "t": "步骤和结果"
     },
     "rev:photocraft:method[6][0]": {
-      "h": "42b2b046748a",
-      "t": "崩溃和卡顿报告发布在 GitHub 上："
+      "h": "f8b74d54423d",
+      "t": "抠图、移除对象、替换 Smart Object、笔刷笔触和 Generative Fill 不计入功能评分。如果您依赖这些功能，请自行评估。"
     },
-    "rev:photocraft:method[6][1]": {
+    "rev:photocraft:method[7][0]": {
+      "h": "42b2b046748a",
+      "t": "崩溃和运行变慢的反馈记录在 GitHub 上："
+    },
+    "rev:photocraft:method[7][1]": {
       "h": "1dc86319e0cb",
       "t": "在 Windows 上合并图层"
     },
-    "rev:photocraft:method[6][2]": {
+    "rev:photocraft:method[7][2]": {
       "h": "d03502c43d74",
       "t": "、"
     },
-    "rev:photocraft:method[6][3]": {
+    "rev:photocraft:method[7][3]": {
       "h": "df60acd8c857",
       "t": "点击两个已选中文字字段中的一个"
     },
-    "rev:photocraft:method[6][4]": {
+    "rev:photocraft:method[7][4]": {
       "h": "6201111b83a0",
-      "t": "和"
+      "t": "以及"
     },
-    "rev:photocraft:method[6][5]": {
+    "rev:photocraft:method[7][5]": {
       "h": "a596e69b571a",
-      "t": "0.24.6 版本中的菜单缓慢和色阶调整卡顿"
+      "t": "版本 0.24.6 中菜单和色阶调整变慢"
     },
-    "rev:photocraft:method[6][6]": {
+    "rev:photocraft:method[7][6]": {
       "h": "06171afe85d5",
       "t": "。我们自己尚未复现这些问题。"
     },
-    "rev:photocraft:method[7][0]": {
-      "h": "44d93ce0c6cd",
-      "t": "我们统计过去 12 个完整月份中有带日期的版本发布的月份数，从应用上线后的第一个完整月份开始计算。PhotoCraft 目前只有一个这样的月份：2026 年 11 月。少于六个月的应用还需在首次发布后进行两次公开更新，且两次更新间隔至少两周。"
-    },
-    "rev:photocraft:method[7][1]": {
-      "h": "91cba5ac5c49",
-      "t": "PhotoCraft 版本发布"
-    },
     "rev:photocraft:method[8][0]": {
-      "h": "69db6b40e753",
-      "t": "PhotoCraft 的兼容性评分基于 19 个公开模板。"
+      "h": "44d93ce0c6cd",
+      "t": "我们统计过去 12 个完整月份中有发布日期的月份，从应用正式可用后的第一个完整月份开始计算。PhotoCraft 目前只有一个这样的月份：2026 年 11 月。少于六个月的应用还需要在首次发布后有两次公开更新，且两次更新至少间隔两周。"
+    },
+    "rev:photocraft:method[8][1]": {
+      "h": "91cba5ac5c49",
+      "t": "PhotoCraft 发布记录"
     },
     "rev:photocraft:method[9][0]": {
-      "h": "14199c9f22e4",
-      "t": "图片：快速绘制的环形线条在使用硬笔刷时留下了转角；换成软笔刷后，线条看起来很平滑。点击一次后，猫头鹰周围仍留着大部分背景；画一个框有帮助，但边缘仍需清理。即使快速使用小号硬笔刷绘制，Photoshop 也能让环形线条保持平滑。"
+      "h": "69db6b40e753",
+      "t": "PhotoCraft 的兼容性评分基于 19 个已发布模板。"
     },
     "rev:photocraft:method[10][0]": {
+      "h": "14199c9f22e4",
+      "t": "图片：我们快速画圈时，硬笔刷画出的线条有拐角；换用软笔刷后线条就平滑了。单击一次后，猫头鹰周围仍留有大片背景；画一个框有所帮助，但我们还得清理边缘。即使用小号硬笔刷快速画圈，Photoshop 也能让线条保持平滑。"
+    },
+    "rev:photocraft:method[11][0]": {
       "h": "959e3228a011",
-      "t": "Photoshop 图片：这个文件中的标题是一张图片，因此要修改文字就得替换这段文字图像。"
+      "t": "Photoshop 图片：此文件中的标题是图片，因此要修改文字就得替换这部分字样。"
     },
     "rev:photocraft:cred[0].text": {
-      "h": "27fc02f7fe23",
-      "t": "色相和亮度片段展示的是 PhotoCraft 网页版。"
+      "h": "f75cd37437c4",
+      "t": "色相和亮度片段展示了此处提供的版本。"
     },
     "rev:photocraft:compat.heading": {
       "h": "5142c9bd3efd",
       "t": "以前的 PSD 文件打开后会保持原样吗？"
     },
     "rev:photocraft:compat.body": {
-      "h": "c8c46c8bca0b",
-      "t": "不一定。在小型示例文件中，文字、色阶和曲线在 PhotoCraft 的 Mac 应用中显示正常。请检查图案填充、色相/饱和度图层、蒙版、同时使用混合模式和剪贴的图层，以及 32 位文件和画板。切换之前，先试试自己的几个文件。"
+      "h": "8ffc532706db",
+      "t": "**在我们的 Mac 小型示例中，Text、Levels 和 Curves 显示正常。**切换前，请检查蒙版、图案填充、Hue/Saturation 图层、混合模式裁剪、32 位文件和画板。"
     },
     "rev:photocraft:compat.evidence": {
       "h": "c7db2f782044",
@@ -229,8 +237,8 @@
       "t": "笔刷笔画平滑吗？"
     },
     "rev:photocraft:story:brush-strokes.b[0].t[0]": {
-      "h": "556d914d9ee4",
-      "t": "大号软笔刷和 Photoshop 一样平滑。**用小号硬笔刷快速画曲线，可能会变成几段短直线**，而 Photoshop 能保持平滑。如果您手绘墨线或字样，这一点尤其重要。我们只用鼠标测试过，切换之前请先试试自己的数位笔。"
+      "h": "75717288d7a7",
+      "t": "**大号软笔刷画出的笔触很平滑，但小号硬笔刷快速画出的曲线带有棱角。**如果您会手绘描线或写字，请先试试自己的数位笔，因为我们只用了鼠标。"
     },
     "rev:photocraft:story:brush-strokes.b[1].img[0].alt": {
       "h": "a3deba6c417a",
@@ -257,40 +265,44 @@
       "t": "抠图效果有多干净？"
     },
     "rev:photocraft:story:cutouts.b[0].t[0]": {
-      "h": "15d54a67872b",
-      "t": "这是我们最舍不得失去的功能。Photoshop 只需单击一次，就能把猫头鹰从背景中分离出来，同时保留轻柔的羽毛。**PhotoCraft 的 Mac 应用仍保留了大部分背景。**在猫头鹰周围画个框会有所帮助，但会裁掉脸部的细小羽毛，而且您还得擦除头部后方和两只耳朵之间的背景。处理头发、毛发或羽毛时，预计需要手动涂抹蒙版。如果您主要需要抠图，而且用的是较新的 Mac，可以试试"
+      "h": "40949e8e2bd4",
+      "t": "**头发、毛皮和羽毛周围预计需要手动涂抹。**Photoshop 单击一次就保留了轻盈细碎的羽毛，而 PhotoCraft 则留下了大部分背景。"
     },
-    "rev:photocraft:story:cutouts.b[0].t[1]": {
+    "rev:photocraft:story:cutouts.b[1].t[0]": {
+      "h": "5619d43b1b90",
+      "t": "在猫头鹰周围画一个框有所帮助，但它裁掉了脸旁的羽毛，并在头后方和两只耳朵之间留下了背景。在较新的 Mac 上，可以试试"
+    },
+    "rev:photocraft:story:cutouts.b[1].t[1]": {
       "h": "2348fb633b0b",
       "t": "Compositor"
     },
-    "rev:photocraft:story:cutouts.b[0].t[2]": {
-      "h": "6cf9d90c6866",
-      "t": "，它也是免费的。它几乎完全去除了同一只猫头鹰背后的背景。"
+    "rev:photocraft:story:cutouts.b[1].t[2]": {
+      "h": "3d8feb6f02ef",
+      "t": "，这款免费编辑器几乎能去除同一只猫头鹰背后的全部背景。"
     },
-    "rev:photocraft:story:cutouts.b[1].img[0].alt": {
+    "rev:photocraft:story:cutouts.b[2].img[0].alt": {
       "h": "16c3c03b2ac5",
-      "t": "在 Photoshop 中抠图干净的猫头鹰，图层蒙版显示在“属性”面板中"
+      "t": "在 Photoshop 中抠图干净的猫头鹰，图层蒙版显示在 Properties 面板中"
     },
-    "rev:photocraft:story:cutouts.b[1].img[0].detail": {
+    "rev:photocraft:story:cutouts.b[2].img[0].detail": {
       "h": "26613805c34c",
       "t": "单击一次"
     },
-    "rev:photocraft:story:cutouts.b[1].img[1].alt": {
+    "rev:photocraft:story:cutouts.b[2].img[1].alt": {
       "h": "1f98bc2940c9",
       "t": "在 PhotoCraft 中单击一次后的同一只猫头鹰，大部分背景仍然保留"
     },
-    "rev:photocraft:story:cutouts.b[1].img[1].detail": {
+    "rev:photocraft:story:cutouts.b[2].img[1].detail": {
       "h": "26613805c34c",
       "t": "单击一次"
     },
-    "rev:photocraft:story:cutouts.b[1].img[2].alt": {
+    "rev:photocraft:story:cutouts.b[2].img[2].alt": {
       "h": "69afae2c877d",
-      "t": "在 PhotoCraft 中围着猫头鹰画框后的效果，头部后方和两只耳朵之间仍有背景"
+      "t": "在 PhotoCraft 中围着猫头鹰画框后的效果，头后方和两只耳朵之间仍留有背景"
     },
-    "rev:photocraft:story:cutouts.b[1].img[2].detail": {
+    "rev:photocraft:story:cutouts.b[2].img[2].detail": {
       "h": "498b3f19aa47",
-      "t": "用框选"
+      "t": "围框后"
     },
     "rev:photocraft:story:cutouts.credit[0]": {
       "h": "a27a4e22587f",
@@ -309,8 +321,8 @@
       "t": "可以从照片中移除物体吗？"
     },
     "rev:photocraft:story:removing-objects.b[0].t[0]": {
-      "h": "4f5ed579cfbb",
-      "t": "小物体可以。**处理大型物体时，预计需要手动完成修复。**Photoshop 用逼真的地面填补了空缺，而 PhotoCraft 留下了明显的轮廓和重复纹理。"
+      "h": "81108904207a",
+      "t": "**小斑点容易去掉，但较大的对象可能留下明显轮廓。**Photoshop 用自然的地面纹理填补了空缺，而 PhotoCraft 则重复了相同的纹理。"
     },
     "rev:photocraft:story:removing-objects.b[1].img[0].alt": {
       "h": "21786ee1ce0e",
@@ -341,8 +353,8 @@
       "t": "在 PhotoCraft 中移除亮星"
     },
     "rev:photocraft:story:removing-objects.b[4].t[0]": {
-      "h": "54ff74c97711",
-      "t": "PhotoCraft 没有自带生成式填充，因此您无法输入提示词来添加物体或扩展场景。关于这项功能的"
+      "h": "c69c1b3a9b02",
+      "t": "**PhotoCraft 本身没有生成式填充功能**，因此您无法通过输入提示词来添加物体或扩展场景。"
     },
     "rev:photocraft:story:removing-objects.b[4].t[1]": {
       "h": "06471c99e112",
@@ -352,29 +364,141 @@
       "h": "ebc0c9edfa30",
       "t": "在 2026 年 12 月仍未解决。"
     },
-    "rev:photocraft:story:removing-objects.b[4].t[3]": {
+    "rev:photocraft:story:removing-objects.b[5].t[0]": {
       "h": "cbccc3ad7aa2",
       "t": "OpenFill"
     },
-    "rev:photocraft:story:removing-objects.b[4].t[4]": {
+    "rev:photocraft:story:removing-objects.b[5].t[1]": {
       "h": "ea35374a3718",
-      "t": "是一款免费的测试版插件，称在较新的显卡或 Apple 芯片 Mac 上可以实现这两种功能。我们尚未试用，而且它的指南只列出了最高到 0.23 版本的 PhotoCraft。"
+      "t": " 是一款处于 Beta 阶段的免费插件，称可在较新的显卡或 Apple 芯片 Mac 上实现这两种功能。我们尚未试用，且其指南列出的 PhotoCraft 版本最高为 0.23。"
     },
     "rev:photocraft:story:removing-objects.credit[0]": {
-      "h": "94d6a11f3fd4",
-      "t": "欧洲航天局、NASA 和 J. Hester（亚利桑那州立大学）"
+      "h": "3198150cc692",
+      "t": "Pablo Garcia Saldaña"
     },
     "rev:photocraft:story:removing-objects.credit[1]": {
       "h": "d03502c43d74",
       "t": "，"
     },
     "rev:photocraft:story:removing-objects.credit[2]": {
+      "h": "5ff11ab00565",
+      "t": "CC0 1.0"
+    },
+    "rev:photocraft:story:removing-objects.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:photocraft:story:removing-objects.credit[4]": {
+      "h": "94d6a11f3fd4",
+      "t": "European Space Agency、NASA 和 J. Hester（Arizona State University）"
+    },
+    "rev:photocraft:story:removing-objects.credit[5]": {
+      "h": "d03502c43d74",
+      "t": "，"
+    },
+    "rev:photocraft:story:removing-objects.credit[6]": {
       "h": "c46701fbec13",
       "t": "CC BY 4.0"
     },
+    "rev:photocraft:qa[0][0]": {
+      "h": "9b6dd554e18a",
+      "t": "开发者可以自动导出单个图层吗？"
+    },
+    "rev:photocraft:qa[0][1]": {
+      "h": "bd36fdaa581b",
+      "t": "PhotoCraft 独立的命令行应用带有一个 MCP server，可让 AI 助手查看文档并导出图层。我们检查了代码，但没有运行这个 server。"
+    },
+    "rev:photocraft:qa[0][2]": {
+      "h": "9554575bfbf8",
+      "t": "MCP server 代码"
+    },
+    "rev:photocraft:qa[1][0]": {
+      "h": "c7027f0d1464",
+      "t": "我可以把 PhotoCraft 文件发给使用 Photoshop 的人吗？"
+    },
+    "rev:photocraft:qa[1][1]": {
+      "h": "53ac1d9740de",
+      "t": "**请发送 PSD 和一张参考图片。**PSD 会保留可编辑图层，PNG 则能帮助同事发现标题是否移位或颜色是否改变。"
+    },
+    "rev:photocraft:qa[1][2]": {
+      "h": "77223535879a",
+      "t": "查看旅行海报"
+    },
+    "rev:photocraft:qa[2][0]": {
+      "h": "572f883c0dd3",
+      "t": "我还能继续使用 Photoshop 插件吗？"
+    },
+    "rev:photocraft:qa[2][1]": {
+      "h": "d869bab0790a",
+      "t": "**PhotoCraft 无法加载 Photoshop 插件。**如果您依赖某个插件进行修图或批量导出，切换前请检查 PhotoCraft 是否有功能相当的工具。"
+    },
+    "rev:photocraft:qa[2][2]": {
+      "h": "48909e38b5f7",
+      "t": "比较各项工具"
+    },
+    "rev:photocraft:qa[3][0]": {
+      "h": "938db79a3fac",
+      "t": "重新打开项目后，我还能修改蒙版吗？"
+    },
+    "rev:photocraft:qa[3][1]": {
+      "h": "7f4341883f46",
+      "t": "**可以，我们在 Mac 上重新打开已保存的项目，并在同一个蒙版上绘画。**如果画布看起来没有更新，请重新打开项目。"
+    },
+    "rev:photocraft:qa[3][2]": {
+      "h": "617f846ce27b",
+      "t": "查看编辑器对比"
+    },
+    "rev:photocraft:qa[4][0]": {
+      "h": "40c4166c32a2",
+      "t": "PhotoCraft 可以移除背景吗？"
+    },
+    "rev:photocraft:qa[4][1]": {
+      "h": "3885535f91ff",
+      "t": "在 PhotoCraft 的 Mac 应用中，点击一次后，我们那只猫头鹰周围仍有大片背景。画个框有所帮助，但我们还是得手动清理边缘。"
+    },
+    "rev:photocraft:qa[4][2]": {
+      "h": "df6c6447ef65",
+      "t": "比较抠图效果"
+    },
+    "rev:photocraft:qa[5][0]": {
+      "h": "0d1739c18369",
+      "t": "我可以替换 Smart Object 中的图片吗？"
+    },
+    "rev:photocraft:qa[5][1]": {
+      "h": "31e08ac87a7e",
+      "t": "**可以，在 Mac 上替换一次，就更新了海报中的两个副本，同时保留了蒙版和模糊效果。**如果图片有变形效果，例如迎风飘扬的旗帜，请继续使用 Photoshop，因为 PhotoCraft 可能会在不提示的情况下将替换图片扁平化。"
+    },
+    "rev:photocraft:qa[5][2]": {
+      "h": "565c47e8d8d9",
+      "t": "查看功能对比"
+    },
+    "rev:photocraft:rep:fb[0].love": {
+      "h": "e4076cf15fc9",
+      "t": "适合专业工作的工具。几位用户给 Photoshop 的评价远高于 GIMP。一位用户喜欢用**生成式填充**处理“日常小事，比如给墙上的砖再加一排”。"
+    },
+    "rev:photocraft:rep:fb[0].miss": {
+      "h": "7bdcaeb02fb3",
+      "t": "**界面更简单**，价格也更低。一位用户形容“菜单套着菜单，菜单里还有对话框”。另一位用户说“真的受够了每月花 $90 订阅 Photoshop、Illustrator 和 Acrobat”。"
+    },
+    "rev:photocraft:rep:fb[0].q[0].text": {
+      "h": "291278d3ba50",
+      "t": "以我的经验来看，Photoshop 的 AI 功能是目前最好的，而且各种修图工作都经常用得上。"
+    },
+    "rev:photocraft:rep:fb[0].q[0].source": {
+      "h": "eaaca2e33368",
+      "t": "Hacker News，2025 年 4 月 11 日"
+    },
+    "rev:photocraft:rep:fb[0].q[1].text": {
+      "h": "39d01edee049",
+      "t": "最近又试了一下 Photoshop 的生成式 AI 功能，结果又慢、不可靠，还崩溃了好几次。"
+    },
+    "rev:photocraft:rep:fb[0].q[1].source": {
+      "h": "b7e4ca5a40d2",
+      "t": "Hacker News，2024 年 7 月 8 日"
+    },
     "rev:photocraft:st:color-adjustments.heading": {
-      "h": "a45b7d1e2535",
-      "t": "颜色调整"
+      "h": "7c3dcc86c51e",
+      "t": "在 Photoshop 中调整颜色，效果会一样吗？"
     },
     "rev:photocraft:st:color-adjustments.body": {
       "h": "4f677ffdb0cf",
@@ -421,20 +545,20 @@
       "t": "队友能在 Photoshop 中接着编辑 PSD 吗？"
     },
     "rev:photocraft:st:template-test.result": {
-      "h": "c425c380964a",
-      "t": "可以，简单的文字没问题。在 Mac 版 PhotoCraft 中修改的文字，在 Photoshop 中仍可编辑，字体、字号和字间距都保持不变。在我们检查的海报上，这段文字比在 Photoshop 中做同样修改时稍微偏左一点。"
+      "h": "5cfb0b8ab461",
+      "t": "**简单文字可以。**我们在海报上改的那个词，在 Photoshop 中仍可编辑，字体、字号和字间距都相同，不过位置稍微偏左了一点。"
     },
     "rev:photocraft:st:template-test.advice": {
-      "h": "ffbfcaa13447",
-      "t": "放在旅行海报上，您根本不会注意到；但放在名片上，可能就会留意到。在 Photoshop 中编辑文字即可让它对齐到位。用于印刷时，请在负责输出的应用中检查最终版面。"
+      "h": "3b48be5bc4d8",
+      "t": "在海报上不太明显的偏移，放到名片上可能就很显眼。在 Photoshop 中编辑文字后，位置就对齐了，所以请在准备打印的应用中检查最终版式。"
     },
     "rev:photocraft:st:template-test.evidence": {
       "h": "4c067a4c65ac",
       "t": "查看字体排版对比"
     },
     "orig:photoshop:plans": {
-      "h": "f62b7c325b25",
-      "t": "Adobe 摄影计划包含 Photoshop 和 Lightroom，美国年度计划每月收费 $19.99，按月付款。如果您为了使用 Lightroom 而保留该计划，换用其他编辑器也省不了钱。价格核实于 2026 年 12 月。"
+      "h": "203c94b75c74",
+      "t": "Adobe 的摄影计划包含 Photoshop 和 Lightroom，在美国的价格为**每月 $19.99**，按月计费，需承诺订阅一年。\n\n如果您保留该计划来使用 Lightroom，换用其他照片编辑器并不会为您省钱。价格核实于 2026 年 12 月。"
     },
     "orig:photoshop:guideLink": {
       "h": "90710b6964b9",
@@ -459,6 +583,26 @@
     "orig:photoshop:ch[1].fit": {
       "h": "71358098e51e",
       "t": "适合绘图和数字绘画"
+    },
+    "orig:photoshop:perf.summary": {
+      "h": "d0aa3c5b962d",
+      "t": "**在 Mac 上，Compositor 完成这三项任务都更快**，导出全尺寸 PNG 时差距最明显（约 1.6 秒，PhotoCraft 约 3.3 秒）。打开 604 MB 的 PSD 时差距较小（约 2.6 秒，PhotoCraft 约 3.1 秒），保存分层 PSD 时差距更小（约 3.9 秒，PhotoCraft 约 4.2 秒）。\n\nPhotoCraft 得分为 74.66，略低于 B（75），所以不必过分解读评级上的差距。在 Compositor 中，计时器将图像判定为已就绪时，打开对话框的淡淡残影还在消退。因此，它的打开时间可能最多短了约 53 ms，PhotoCraft 的评级也可能达到 B。\n\n两款编辑器都完整保留了 PNG、PSD 预览图和全部三层栅格图层中的每个像素。这些都是简单的图像图层，因此这项测试无法说明文字、蒙版或效果是否仍可编辑。\n\n我们还没有完成 Photoshop 的计时，暂时无法纳入这次比较。"
+    },
+    "orig:photoshop:perf.scope": {
+      "h": "548f7bbb1897",
+      "t": "三个任务各测三轮，每轮使用一个 604 MB、三图层 PSD，报告中位耗时 · 2026 年 12 月 26 日"
+    },
+    "orig:photoshop:perf.method": {
+      "h": "633b1551962e",
+      "t": "2026 年 12 月 26 日，我们在同一台 Mac mini（M4，10 核，16 GB 内存，macOS 26.6.2，1920 × 1080 显示屏）上，将 Compositor 1.9.5（build 91）作为 Mac 应用运行，并在 Google Chrome 159.0.8154.113 中运行网页版 PhotoCraft 0.24.6。两款应用在同一台 Mac 上分别离线运行，没有交替测试。我们尚未计时 Compositor 2.1.1，也就是本页面部分功能检查所用的版本。经过练习后，每款应用都对一个合成的未压缩 8192 × 6144 RGB PSD（604 MB）进行了三轮正式测试，该文件包含三个不透明的 8 位栅格图层；每项任务取中间值。每轮 PhotoCraft 测试前，我们都将 Folder 窗口设为相同的初始状态。打开文件的计时从在文件选择器中确认文件开始，到画布最后一次可见重绘结束，并点击中间图层确认编辑器有响应；其中也包括 PhotoCraft 的内存确认提示。在 Compositor 中，计时器将图像判定为已就绪时，打开对话框的淡淡残影还在消退。因此，它的打开时间可能最多短了约 53 ms，PhotoCraft 的评级也可能达到 B。PNG 导出和分层 PSD 保存的计时从执行命令开始，到文件最后一次更改结束，不包括输入路径和五秒稳定性检查。我们亲自检查了每张完成的图像，然后才查看计时结果，并验证了 PNG、PSD 预览图和全部三个图层中的每个像素。我们还没有完成 Photoshop 的计时，暂时无法纳入这次比较。"
+    },
+    "orig:photoshop:perf.limits": {
+      "h": "98038099b289",
+      "t": "我们在 Mac 上测试了一个三图层文件，为 PhotoCraft 测试的是网页版，为 Compositor 测试的是 Mac 应用。Photoshop 不在本次测试范围内。"
+    },
+    "orig:photoshop:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "计时方法和每轮记录"
     },
     "orig:photoshop:st:color-adjustments.heading": {
       "h": "f2a2fbd8c342",
@@ -608,35 +752,23 @@
       "h": "005e74d618b4",
       "t": "在 PhotoCraft 中用粗糙且重复的岩石纹理覆盖巴士"
     },
-    "hl:photocraft[0].text": {
-      "h": "0e6a6dd56e5a",
-      "t": "……我下载了 PhotoCraft……从此就没再回头。它免费、用起来熟悉，而且能满足我的所有需求。"
+    "orig:photoshop:st:compositor-removing-objects.credit[0]": {
+      "h": "3198150cc692",
+      "t": "Pablo Garcia Saldaña"
     },
-    "hl:photocraft[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News，2026"
+    "orig:photoshop:st:compositor-removing-objects.credit[1]": {
+      "h": "d03502c43d74",
+      "t": "，"
     },
-    "hl:photocraft[1].text": {
-      "h": "3736f65a8ee1",
-      "t": "试过用 PhotoCraft 根据颜色范围进行选择，以便移除部分内容并创建透明度 Alpha 通道。实在受够了，最后只好重新安装 Gimp。"
-    },
-    "hl:photocraft[1].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News，2026"
+    "orig:photoshop:st:compositor-removing-objects.credit[2]": {
+      "h": "5ff11ab00565",
+      "t": "CC0 1.0"
     },
     "gr:reviews/photocraft:Adobe Photoshop:Performance.s": {
-      "h": "2decb259da6c",
-      "t": "这些应用的计时测试还没完成。"
+      "h": "aed4a2a5c83d",
+      "t": "我们还没有完成 Photoshop 的计时，暂时无法纳入这次比较。"
     },
     "gr:reviews/photocraft:Adobe Photoshop:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "尚未测试"
-    },
-    "gr:reviews/photocraft:PhotoCraft:Performance.s": {
-      "h": "2decb259da6c",
-      "t": "这些应用的计时测试还没完成。"
-    },
-    "gr:reviews/photocraft:PhotoCraft:Performance.st": {
       "h": "51e3a01219f2",
       "t": "尚未测试"
     }

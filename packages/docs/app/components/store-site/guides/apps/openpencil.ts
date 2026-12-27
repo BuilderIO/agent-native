@@ -7,6 +7,12 @@ import { creditParts, works } from "../works";
 const walletCredit = creditParts([
   { ...works.wallet, text: "IT-Wallet by Designers Italia" },
 ]);
+const walletText = {
+  src: "/store-preview/guides/figma-alternatives/text-openpencil.webp",
+  width: 2880,
+  height: 1800,
+  alt: "Text selected below the heading in IT-Wallet. OpenPencil warns that five font faces are unavailable or substituted.",
+};
 const op = "https://openpencil.dev/";
 
 export const openpencil: AppGuide = {
@@ -38,7 +44,9 @@ export const openpencil: AppGuide = {
   choice: "A free, open-source Figma alternative for editing .fig files",
   reason:
     "OpenPencil is handy for editing a copy of a Figma file. Keep Figma for clickable prototypes and shared team libraries.",
+  originalLead: "/store-preview/guides/figma-alternatives/text-figma.webp",
   slides: [
+    { ...walletText, credit: works.wallet },
     clipSlide(openpencilBadge),
     {
       src: "/store-preview/guides/figma-alternatives/mountain-weather-openpencil.webp?v=695a910b36",
@@ -186,10 +194,7 @@ export const openpencil: AppGuide = {
           images: [
             {
               label: "OpenPencil",
-              src: "/store-preview/guides/figma-alternatives/text-openpencil.webp",
-              width: 2880,
-              height: 1800,
-              alt: "Text selected below the heading in IT-Wallet. OpenPencil warns that five font faces are unavailable or substituted.",
+              ...walletText,
               detail: "Mac",
             },
           ],

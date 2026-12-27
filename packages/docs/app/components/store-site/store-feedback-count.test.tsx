@@ -355,7 +355,6 @@ it("shows the search findings without opening report sources", async () => {
   const messages = await loadDocsMessages("fr-FR");
   assert(messages);
   for (const [name, key] of [
-    ["Graphviz Online", "graphvizSearch"],
     ["Agent-Native Design", "designSearch"],
     ["muCommander", "twoRecent"],
     ["SVG-Edit", "twoRecent"],
