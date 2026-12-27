@@ -54,7 +54,7 @@ export const premiereProAlternatives: AlternativesGuide = {
       ],
       bad: [
         "**You keep paying between jobs.** Adobe’s US individual plan costs $22.99 a month with a yearly commitment, billed monthly.",
-        "**Even Premiere’s own exports lose work.** Color adjustments disappeared when it reopened its own OpenTimelineIO and AAF exports, so keep the original project.",
+        "**Even Premiere’s own exports lose work.** Color adjustments can disappear from its OpenTimelineIO and AAF files, so keep the original project.",
       ],
       quotes: [
         {
@@ -181,7 +181,7 @@ export const premiereProAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can I keep my titles when I send a Kdenlive edit to FilmCraft?",
-            a: "**Plan to rebuild them.** FilmCraft kept the cuts and music from a Kdenlive OpenTimelineIO export, but the titles were missing.",
+            a: "**Plan to rebuild them.** The cuts and music can arrive without the titles, so send a finished movie too.",
             sources: [
               [
                 "Kdenlive’s OpenTimelineIO export",
@@ -242,13 +242,13 @@ export const premiereProAlternatives: AlternativesGuide = {
         intro:
           "FilmCraft **feels the most like Premiere of the three**, though its makers still call it an alpha.",
         good: [
-          "**Drag along the timeline and the picture follows.** In the Mac app, jumping to another moment took under a tenth of a second. We haven’t timed the web edition Get installs.",
+          "**Drag along the timeline and the picture follows.** In the Mac app you barely wait for the next picture. We haven’t timed the web edition Get installs.",
           "**Trim from the keyboard.** Q and W do ripple trims, and a monitor shows both sides of the cut.",
           "**Music can sit under a voice.** The mixer records fader moves during playback, so you can adjust them later. We haven’t recorded a mix.",
           "**You can burn captions into the picture.** FilmCraft’s MP4 and MOV exports kept both the words and the sound.",
         ],
         bad: [
-          "**Check the clips before taking over an edit.** FilmCraft opened the timelines we exported from Premiere, but it couldn’t find the footage for any of them.",
+          "**Taking over a Premiere edit means replacing its shots.** Exported timelines open, but every clip was missing in ours, and you have to put them back by hand.",
           "**There are no automatic captions yet.** FilmCraft can’t turn speech into text. Automatic transcription is only in later test builds.",
           "**Effects that rely on plug-ins stay behind.** FilmCraft can’t load VST3, Audio Units or OpenFX plug-ins, so keep a finished copy of any shot that depends on one.",
         ],
@@ -329,7 +329,7 @@ export const premiereProAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can I move my Premiere sequence into Shotcut?",
-            a: "**No.** Shotcut has no importer for Premiere projects, and the ones we tried didn’t open.\n\nYou can trim an exported movie, but you won’t have separate tracks.",
+            a: "**No.** Shotcut has no importer for Premiere projects.\n\nYou can trim an exported movie, but you won’t have separate tracks.",
             sources: [
               [
                 "Shotcut’s supported formats",
@@ -375,7 +375,7 @@ export const premiereProAlternatives: AlternativesGuide = {
           cells: [
             { status: "missing", text: "Not supported on Mac" },
             { status: "missing", text: "0 of 12 intact" },
-            "Nine sequences opened with **a missing title, a missing fade** or a picture at the wrong size or place. The other three came back to Premiere with smaller pictures.",
+            "Expect repairs. **A title or fade can go missing**, and shots can end up the wrong size, sometimes only once the edit is back in Premiere.",
           ],
         },
         {
@@ -383,7 +383,7 @@ export const premiereProAlternatives: AlternativesGuide = {
           cells: [
             { status: "missing", text: "Not supported" },
             { status: "missing", text: "0 of 12 intact" },
-            "FilmCraft opened the exported timelines but **couldn’t link the footage**.",
+            "The cuts arrive, but **every shot was missing** in ours. Plan to replace them by hand.",
           ],
         },
         {
@@ -395,10 +395,8 @@ export const premiereProAlternatives: AlternativesGuide = {
           ],
         },
       ],
-      caption:
-        "The 12 timelines are our own, so these results don’t count toward the Compatibility grades for FilmCraft or Kdenlive.",
     },
-    body: "**None of the free editors here can take over a Premiere edit in progress.** Kdenlive and FilmCraft get you part of the way with an exported timeline, and Shotcut starts from a finished movie.\n\nTitles are fragile in FilmCraft too. One disappeared when FilmCraft saved its own edit as XML or AAF and reopened it, and AAF also lost the speed change, zoom and color adjustments.",
+    body: "**None of the free editors here can take over a Premiere edit in progress.** Kdenlive and FilmCraft get you part of the way with an exported timeline, and Shotcut starts from a finished movie.\n\nKeep a finished movie of anything you send out of FilmCraft too. Titles can vanish from its XML and AAF files, and AAF can also drop speed changes, zooms and color.",
     evidence: {
       label: "The formats FilmCraft can open",
       href: "https://github.com/storytold/filmcraft/blob/v0.21.1/README.md?plain=1#L216",
