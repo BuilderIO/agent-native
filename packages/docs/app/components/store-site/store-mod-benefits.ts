@@ -1600,7 +1600,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "Check every suggested command first, since terminal text can mislead and one command can still damage files.",
     ],
     howTo:
-      "Type @claude or @codex with your question at an empty prompt and press Return, then press Return again only after checking the suggested command. Press Command-R to ask for a change instead.",
+      "Type @claude or @codex with your question at an empty prompt and press Return, then press Return again only after checking the suggested command.",
   },
   "ghostty-toggle-tabs": {
     intro:
@@ -1612,7 +1612,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "It watches only the Ghostty process and reads no scrollback, clipboard, or tab titles.",
     ],
     howTo:
-      "Visit two tabs in one Ghostty window, then press Command-B to switch to the previous tab and press Command-B again to switch back.",
+      "Visit two tabs in the same Ghostty window, then use Command-B to flip between them.",
   },
   "vectorcraft-compare-gaps": {
     intro:
@@ -1718,13 +1718,13 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "ghostty-natural-language-terminal": {
     intro:
-      "**Press Command-I in Ghostty**, describe the command you want in plain language, and review a one line suggestion before it reaches your prompt. Nothing is inserted until you choose Insert.",
+      "**Describe a shell command in plain language in Ghostty** and review a one-line suggestion before it reaches your prompt. Nothing is inserted until you choose Insert.",
     points: [
       "Only the words you typed are sent with the request, so scrollback, selection, clipboard, command history and working directory stay on your machine.",
       "Insert pastes the command without running it and sends no Return, and this works with Ghostty on macOS based on version 1.4.0. Review the whole line before running anything, because whichever program is active in the pane receives the pasted text.",
     ],
     howTo:
-      "Press Command-I in a Ghostty pane, describe the command and review the suggestion. Choose Insert to paste it at your prompt, or press Escape to dismiss.",
+      "Press Command-I in Ghostty, type what you want, and choose Insert to paste it at your prompt or press Escape to dismiss.",
   },
   "openslide-agent-mentions": {
     intro:
