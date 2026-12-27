@@ -14,6 +14,7 @@ type Releases = {
   source?: string;
   secondSource?: string;
   discontinued?: boolean;
+  historicalPeriod?: string;
   first?: string;
   /** Two public updates after the first release. Records under six full months need them. */
   updates?: string[];
@@ -48,7 +49,6 @@ function steady({ first, updates = [] }: Releases) {
 }
 
 function releaseStatus(record: Releases | undefined) {
-  if (record?.discontinued) return "No longer available";
   if (record?.unversioned) return "No dated releases";
   if (record && (!record.counted || (record.counted < 6 && !steady(record))))
     return "New";
@@ -167,13 +167,7 @@ export function newSince({ releases, score }: ProductDevelopment) {
 }
 
 export function partialReleaseNote(record?: Releases) {
-  if (
-    !record?.unknown ||
-    !record.released ||
-    record.discontinued ||
-    record.unversioned
-  )
-    return;
+  if (!record?.unknown || !record.released || record.unversioned) return;
   const { counted, released, unknown } = record;
   const missing =
     released + unknown === counted && unknown > 1 ? "the other " : "";
@@ -190,6 +184,7 @@ export function releaseMonths(project: ProductDevelopment | undefined) {
 }
 
 export const releaseGradeNotes: Partial<Record<string, string>> = {
+  Arc: "Arc had a release every month from December 2025 to November 2026. It shut down on December 22, 2026.",
   "SVG-Edit":
     "SVG-Edit’s release list shows nothing between December 2025 and November 2026. Version 7.5.0 followed on December 7, 2026.",
 };
@@ -207,6 +202,8 @@ export function releaseSummary(
   { name, score, releases, status }: ProductDevelopment,
   reasons?: DevelopmentReasons,
 ) {
+  const historical = releases?.discontinued && releaseGradeNotes[name];
+  if (historical && score !== null) return historical;
   const partial = partialReleaseNote(releases);
   if (partial) return partial;
   if (score === null || !releases)

@@ -472,12 +472,21 @@ function Row({
               reference={item.standard && textCopy.reference}
             />
           );
+          const period =
+            item.gone &&
+            column === "Development" &&
+            development(name)?.releases?.historicalPeriod;
+          const caption = period
+            ? `${period} · ${textCopy.discontinued}`
+            : item.fileResult?.openingOnly
+              ? sample
+              : undefined;
           const grade =
-            sample && item.fileResult?.openingOnly && !dash && value != null ? (
+            caption && !dash && value != null ? (
               <span className="flex flex-col items-start gap-1">
                 {mark}
                 <span className="max-w-24 sm:max-w-36 whitespace-normal text-xs leading-4 text-[var(--b-text-secondary)]">
-                  {sample}
+                  {caption}
                 </span>
               </span>
             ) : (

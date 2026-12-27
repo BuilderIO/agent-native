@@ -129,7 +129,8 @@ it("grades originals and alternatives by the same rule, under either name", () =
   expect(required("CapCut").score).toBe(100);
   // oracle-change: Sibelius has dates for eight months, and four unknown months rule out a grade.
   expect(required("Sibelius").status).toBe("No public record");
-  expect(required("Arc").status).toBe("No longer available");
+  // oracle-change: Arc shipped in all twelve months before it shut down.
+  expect(required("Arc").score).toBe(100);
   // oracle-change: Cursor also has dated stable versions in all twelve months.
   expect(required("Cursor").score).toBe(100);
   // oracle-change: Successful production deployments show changes to the editor in all twelve months.
