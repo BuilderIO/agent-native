@@ -5,12 +5,12 @@
       "t": "Avaliação do Compositor 2027: ele pode substituir o Photoshop?"
     },
     "rev:compositor:edition": {
-      "h": "9aadc6b94d87",
-      "t": "Testado em dezembro de 2026 · Compositor 2.1.1, com algumas verificações na versão 1.9.5 · Apple silicon, macOS 26 ou posterior"
+      "h": "eb94f945afd4",
+      "t": "Revisado em dezembro de 2026 · Apple silicon, macOS 26 ou posterior"
     },
     "rev:compositor:intro": {
-      "h": "5b02c3e6fe2c",
-      "t": "Se você conhece o Photoshop, vai reconhecer as ferramentas à esquerda e as camadas à direita. O Compositor deixa mais espaço para a imagem."
+      "h": "bf8609b03ee3",
+      "t": "O Compositor combina fotos, texto e efeitos no Mac. Um pôster pronto para imprimir hoje talvez ainda precise de **mais uma rodada de edições no Photoshop** no mês que vem."
     },
     "rev:compositor:choice": {
       "h": "8b24839d118a",
@@ -45,8 +45,8 @@
       "t": "Recursos"
     },
     "rev:compositor:tradeoff": {
-      "h": "6b2676564169",
-      "t": "O Compositor oferece recursos de texto, camadas, máscaras e ajustes de cor. **Guarde o projeto original**, porque uma cópia do Photoshop transforma o texto em pixels e descarta camadas de ajuste, como Curvas."
+      "h": "27d77016764d",
+      "t": "**Mantenha o projeto original para fazer revisões.** O Compositor permite editar texto, camadas, máscaras e ajustes de cor, mas uma cópia do Photoshop transforma o texto em pixels e remove camadas de ajuste, como Curves."
     },
     "rev:compositor:takeaway": {
       "h": "8a48fb5243e0",
@@ -57,8 +57,8 @@
       "t": "O Compositor é ideal para quem tem um Mac mais recente, quer um editor de fotos simples e costuma compartilhar imagens prontas. Continue com o Photoshop se você troca arquivos PSD com camadas."
     },
     "rev:compositor:v.intro": {
-      "h": "edb7f99ddeb2",
-      "t": "**O Compositor é uma boa opção para cartazes e capas que você continuará editando em um Mac recente.** Se precisar devolver as camadas a alguém que usa Photoshop, algumas não poderão mais ser editadas."
+      "h": "bf8609b03ee3",
+      "t": "O Compositor combina fotos, texto e efeitos no Mac. Um pôster pronto para imprimir hoje talvez ainda precise de **mais uma rodada de edições no Photoshop** no mês que vem."
     },
     "rev:compositor:v.good[0]": {
       "h": "62e667f35c5d",
@@ -153,8 +153,8 @@
       "t": "Mantenha um projeto nativo do Compositor para fazer alterações, envie PNGs dos gráficos prontos e confira cada PSD que importar ou enviar de volta ao Photoshop."
     },
     "rev:compositor:compat.table.caption": {
-      "h": "787d5987eda5",
-      "t": "A verificação dos modelos (19 arquivos) usou o Compositor 1.9.5; as verificações dos pequenos PSDs de exemplo (22 de 26) usaram a versão 2.1.1. Os pequenos exemplos mostram se recursos isolados do Photoshop ficam corretos, não como projetos grandes são abertos."
+      "h": "0a0bf2aa3b9c",
+      "t": "Cada um dos 22 arquivos PSD pequenos isola um único recurso do Photoshop. Excluímos três arquivos de 32 bits e uma prancheta dos 26 originais."
     },
     "rev:compositor:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -169,32 +169,32 @@
       "t": "10 de 19 foram aprovados"
     },
     "rev:compositor:compat.table.row[0].c[1]": {
-      "h": "041b72942535",
-      "t": "De 19 modelos, dez ficaram corretos no Compositor 1.9.5 e no Photoshop depois da nossa alteração. Sete perderam textura ou sombreamento, e dois mudaram de cor."
+      "h": "ff3413f9a6fd",
+      "t": "De 19 modelos, dez ficaram iguais no Compositor e no Photoshop depois de reabrirmos o arquivo com nossa edição intacta. **Sete perderam textura ou sombreamento** e dois mudaram de cor."
     },
     "rev:compositor:compat.table.row[1].c[0]": {
       "h": "997503d55a90",
       "t": "10 de 22 ficaram corretos"
     },
     "rev:compositor:compat.table.row[1].c[1]": {
-      "h": "ce4371d64f9d",
-      "t": "Confira primeiro os ajustes de cor. O Compositor 2.1.1 não importou as camadas Brightness/Contrast, Exposure, Invert e Threshold. Curves não causou nenhuma diferença visível. Excluímos três arquivos de 32 bits e uma prancheta."
+      "h": "734af7edea46",
+      "t": "**Confira primeiro os ajustes de cor.** O Compositor ignorou as camadas Brightness/Contrast, Exposure, Invert e Threshold, e Curves não fez nenhuma diferença visível."
     },
     "rev:compositor:compat.table.row[2].c[0]": {
       "h": "d3405af2f065",
       "t": "9 de 10 ficaram corretos"
     },
     "rev:compositor:compat.table.row[2].c[1]": {
-      "h": "f7b45dae8268",
-      "t": "Depois que adicionamos uma camada vazia na versão 2.1.1, nove de dez cópias continuaram corretas no Photoshop. Cinco dessas nove ficaram mais difíceis de editar. Em outro cartaz, a versão 1.9.5 transformou o texto em pixels."
+      "h": "db41207192a8",
+      "t": "Nove de dez cópias ainda pareciam corretas no Photoshop depois que adicionamos uma camada vazia, mas cinco dessas nove ficaram mais difíceis de editar. Em outro pôster, o Compositor **transformou o texto em pixels**."
     },
     "rev:compositor:compat.table.row[3].c[0]": {
       "h": "8cd8a2e671f9",
       "t": "Continua editável"
     },
     "rev:compositor:compat.table.row[3].c[1]": {
-      "h": "37126210040a",
-      "t": "Os títulos e as camadas continuaram editáveis depois de fechar e reabrir o projeto na versão 1.9.5."
+      "h": "e137d6ce385d",
+      "t": "Ainda foi possível editar títulos e camadas depois de reabrir o projeto."
     },
     "rev:compositor:story:cutouts.heading": {
       "h": "fd2eff02ddbb",
@@ -381,16 +381,16 @@
       "t": "**Confira a última letra de cada linha antes de publicar.** O Compositor mostrou NICE como NIC e LYON como LYO, na tela e na exportação, mesmo com a fonte instalada.\n\nO Photoshop e o PhotoCraft mostraram as duas palavras completas. Para cartazes com bastante texto, experimente primeiro o PhotoCraft."
     },
     "rev:compositor:st:template-test.advice": {
-      "h": "111b73c8d6d5",
-      "t": "Se faltar uma letra, aumente a largura da caixa de texto arrastando a borda. Isso fez a nossa letra aparecer, mas depois foi preciso centralizar a palavra de novo. É uma solução rápida para um pôster e demorada para uma coleção."
+      "h": "6e1fa292a121",
+      "t": "Ao aumentar a largura da caixa de texto, a letra que faltava voltou, mas tivemos que centralizar a palavra novamente. É uma correção rápida em um pôster e demorada em uma série."
     },
     "rev:compositor:st:template-test.evidence": {
       "h": "e71770fb5ef9",
       "t": "Compare as camadas de texto e as exportações"
     },
     "orig:photoshop:plans": {
-      "h": "f62b7c325b25",
-      "t": "O plano Photography da Adobe inclui Photoshop e Lightroom por $19.99 por mês em um plano anual dos EUA, cobrado mensalmente. Se você mantém esse plano pelo Lightroom, trocar de editor não traz nenhuma economia. Preços consultados em dezembro de 2026."
+      "h": "203c94b75c74",
+      "t": "O plano Photography da Adobe inclui Photoshop e Lightroom por **$19.99 por mês** nos EUA, com cobrança mensal e compromisso anual.\n\nSe você mantém esse plano para usar o Lightroom, trocar de editor de fotos não gera nenhuma economia. Preços verificados em dezembro de 2026."
     },
     "orig:photoshop:guideLink": {
       "h": "90710b6964b9",

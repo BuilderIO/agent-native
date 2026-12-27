@@ -8,10 +8,6 @@
       "h": "d90c24e07460",
       "t": "23 de dezembro de 2026 · Editor web gratuito do Excalidraw"
     },
-    "rev:excalidraw:intro": {
-      "h": "32f5c95f5fcb",
-      "t": "O Excalidraw transforma um fluxograma Mermaid simples em caixas e setas que sua equipe pode reorganizar. Isso é útil para planejar algo em conjunto. O Miro tem mais ferramentas para transformar o plano em um quadro de tarefas."
-    },
     "rev:excalidraw:choice": {
       "h": "98354e5b0874",
       "t": "Uma alternativa gratuita e de código aberto ao Miro, com aparência de desenho à mão"
@@ -45,8 +41,8 @@
       "t": "As bibliotecas de formas do Excalidraw dão um ponto de partida para um esboço. **O Miro vai além, com modelos, quadros de tarefas e slides**, para que a equipe possa conduzir mais etapas do projeto no mesmo quadro."
     },
     "rev:excalidraw:takeaway": {
-      "h": "a002795b5d5c",
-      "t": "**Escolha o Excalidraw para planejar algo com um grupo pequeno.** Você pode mover as etapas conforme o plano muda. O Excalidraw inclui colaboração em tempo real no plano gratuito. **Mantenha o Miro para workshops com votação e cronômetro**, ou quando a equipe precisa voltar a um quadro cheio de tarefas e documentos."
+      "h": "f7988014de0e",
+      "t": "**Escolha o Excalidraw para planejar com um grupo pequeno.** Os convidados podem participar de uma sessão gratuita pelo link, sem precisar de uma conta.\n\nVocê pode mover as etapas conforme o plano muda.\n\n**Continue usando o Miro em workshops com votações e cronômetro** ou quando a equipe precisar voltar a um quadro cheio de tarefas e documentos."
     },
     "rev:excalidraw:feedback": {
       "h": "cc2e19c7e31c",
@@ -57,8 +53,8 @@
       "t": "O Excalidraw é um quadro branco gratuito com aparência de desenho à mão que transforma um fluxograma curto em caixas que você pode mover. O Miro oferece votação e cronômetro para workshops nos planos pagos."
     },
     "rev:excalidraw:v.intro": {
-      "h": "39ed63fedec6",
-      "t": "**Escolha o Excalidraw para esboços rápidos com convidados.** Eles podem entrar pelo link sem uma conta. Se você costuma voltar a vários quadros, o Miro facilita encontrá-los."
+      "h": "d0e152876e35",
+      "t": "O Excalidraw oferece aos convidados um quadro branco compartilhado para fazer esboços. Quando a reunião terminar, **como você mantém o desenho editável** para a próxima semana?"
     },
     "rev:excalidraw:v.good[0]": {
       "h": "4b5cfbc59391",
@@ -124,6 +120,10 @@
       "h": "874b2fe02e1e",
       "t": "Um colega consegue continuar seu desenho no Excalidraw?"
     },
+    "rev:excalidraw:compat.body": {
+      "h": "5dead870ab91",
+      "t": "**Envie o arquivo do desenho se alguém da equipe precisar fazer alterações.** Não verificamos se uma imagem exportada pode ser aberta novamente para edição."
+    },
     "rev:excalidraw:compat.evidence": {
       "h": "e7f9699633a3",
       "t": "O que cada plano do Excalidraw pode exportar"
@@ -131,10 +131,6 @@
     "rev:excalidraw:compat.table.rowLabel": {
       "h": "910d55dffc5e",
       "t": "O que você deve enviar"
-    },
-    "rev:excalidraw:compat.table.takeaway": {
-      "h": "73a7c2876a90",
-      "t": "Envie o próprio arquivo do desenho, pois não verificamos se uma imagem exportada pode ser reaberta para edição."
     },
     "rev:excalidraw:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -165,8 +161,8 @@
       "t": "O texto de origem não foi atualizado"
     },
     "rev:excalidraw:compat.table.row[2].c[1]": {
-      "h": "864bd7df0ba8",
-      "t": "Mantenha o texto Mermaid atualizado separadamente. Quando editamos um rótulo depois de converter um diagrama com a biblioteca do Excalidraw, o texto de origem permaneceu igual."
+      "h": "72623eb4290e",
+      "t": "**Mantenha o texto do Mermaid atualizado separadamente**. Quando editamos um rótulo depois de converter um diagrama com a biblioteca do Excalidraw, o texto de origem continuou igual."
     },
     "rev:excalidraw:story:join-without-signing-up.heading": {
       "h": "2a1e77ec09d9",
@@ -181,8 +177,8 @@
       "t": "Não verificamos se os convidados podem voltar mais tarde para editar o mesmo desenho. O Miro oferece edição por visitantes a partir do Starter, e as ferramentas pagas para workshops poupam você de controlar o tempo e contar votos manualmente."
     },
     "rev:excalidraw:story:join-without-signing-up.b[2].t[0]": {
-      "h": "0b37c3a8a024",
-      "t": "O Excalidraw documenta a criptografia de ponta a ponta para sessões compartilhadas. Consultamos a documentação e o código sem realizar uma sessão compartilhada."
+      "h": "c18b1a3c581f",
+      "t": "O Excalidraw informa que as sessões compartilhadas são criptografadas de ponta a ponta. Não testamos uma sessão compartilhada."
     },
     "rev:excalidraw:story:join-without-signing-up.b[3].t[0]": {
       "h": "e276c44e1888",
@@ -405,12 +401,12 @@
       "t": "Hacker News, 2023"
     },
     "rev:excalidraw:rep:fb[1].q[1].text": {
-      "h": "bca7e4bb8847",
-      "t": "No excalidraw, posso me contentar com um design bom o suficiente."
+      "h": "17507e468d6e",
+      "t": "Costumo alternar entre diferentes quadros digitais e muitas vezes descubro que o Excalidraw é minha opção rápida para começar."
     },
     "rev:excalidraw:rep:fb[1].q[1].source": {
-      "h": "c129f189b2ed",
-      "t": "Hacker News, 2025"
+      "h": "cd83a769da65",
+      "t": "TidBITS Talk, 2025"
     },
     "rev:excalidraw:rep:fb[1].q[2].text": {
       "h": "0cf117bb5964",

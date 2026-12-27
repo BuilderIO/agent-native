@@ -37,8 +37,8 @@
       "t": "Recursos"
     },
     "rev:mail:tradeoff": {
-      "h": "b6b741fb02ad",
-      "t": "**O Gmail tem filtros, painel de leitura, aplicativos próprios para celular e e-mails offline no Chrome.** Algumas dessas opções precisam ser ativadas, e o Gmail também resume conversas longas gratuitamente em alguns idiomas.\n\nUm ponto de interrogação para o Agent-Native Mail significa que não confirmamos esse recurso. As informações sobre o Gmail vêm das páginas de ajuda do Google."
+      "h": "a0c25773b01f",
+      "t": "**O Gmail tem filtros, painel de leitura, aplicativos próprios para celular e acesso a e-mails off-line no Chrome.** Alguns desses recursos precisam ser ativados, e o Gmail também resume conversas longas gratuitamente em alguns idiomas.\n\nUm ponto de interrogação para o Agent-Native Mail significa que ainda não confirmamos esse recurso. As informações sobre o Gmail vêm das páginas de ajuda do Google. Ainda não confirmamos se o Agent-Native Mail tem aplicativo para celular, acesso a e-mails off-line ou uma lista que reúna várias contas."
     },
     "rev:mail:takeaway": {
       "h": "9164607ee1f8",
@@ -53,8 +53,8 @@
       "t": "O Agent-Native Mail oferece uma caixa de entrada mais tranquila para a conta do Gmail que você já tem, e você pode navegar pelas conversas usando o teclado. Veja o que ele pode e não pode fazer em comparação com o Gmail."
     },
     "rev:mail:v.intro": {
-      "h": "d4a91b5999cb",
-      "t": "**Experimente o Agent-Native Mail se você quer uma visualização mais simples de uma conta do Gmail.** Você pode continuar usando seu endereço, mas conectar outro app significa dar a ele acesso aos seus e-mails.\n\nNós desenvolvemos o Agent-Native Mail.\n\nEsta avaliação aborda o app web mais recente, separado da versão antiga de código aberto."
+      "h": "f499dac5a148",
+      "t": "O Agent-Native Mail é uma caixa de entrada inicial para a conta do Gmail que você já tem. Nós o desenvolvemos. **Uma lista mais simples dá conta dos seus e-mails ou você ainda precisa do Gmail ao lado?**"
     },
     "rev:mail:v.good[0]": {
       "h": "b9e5fbe29f28",
@@ -141,8 +141,8 @@
       "t": "Listagem consultada, não testado"
     },
     "rev:mail:compat.table.row[0].c[1]": {
-      "h": "e24b46481189",
-      "t": "Nossa listagem diz que você pode usar a conta do Gmail que já tem. Você pode continuar usando o Gmail junto com ele."
+      "h": "b48e6cc7cf40",
+      "t": "Nossa página informa que você pode usar a conta do Gmail que já tem. **Você pode continuar usando o Gmail junto com ele**."
     },
     "rev:mail:compat.table.row[1].c[0]": {
       "h": "045a99a97d29",
@@ -157,8 +157,8 @@
       "t": "Não confirmado"
     },
     "rev:mail:compat.table.row[2].c[1]": {
-      "h": "e7c56b317946",
-      "t": "Não confirmamos se ele pode mostrar mais de uma conta ao mesmo tempo."
+      "h": "0f52c647813f",
+      "t": "**Ainda não confirmamos se ele pode mostrar mais de uma conta ao mesmo tempo**."
     },
     "rev:mail:story:less-noise.heading": {
       "h": "63aa672585a3",

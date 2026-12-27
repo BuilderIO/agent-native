@@ -5,8 +5,8 @@
       "t": "Avaliação do Agent-Native Calendar em 2027: vale a pena adicionar ao Google Calendar?"
     },
     "rev:calendar:edition": {
-      "h": "72f2560678de",
-      "t": "Revisado em dezembro de 2026"
+      "h": "b82c9a8604dc",
+      "t": "Analisado em dezembro de 2026. A versão web mais recente, separada da versão de código aberto."
     },
     "rev:calendar:choice": {
       "h": "707e54a567a8",
@@ -53,24 +53,28 @@
       "t": "O Agent-Native Calendar é um app gratuito que funciona com seu Google Calendar. Veja para quem ele é indicado, a que dados pode acessar e o que pode manter, e quando o Google Calendar já resolve."
     },
     "rev:calendar:v.intro": {
-      "h": "02c4c9a97d39",
-      "t": "**Se você só precisa de um link para agendamento, comece pelo Google Calendar.** As contas pessoais gratuitas já incluem uma página de agendamento.\n\nO motivo para experimentar o Agent-Native Calendar é adicionar ferramentas como Focus Blocks à sua agenda atual. Nós criamos este aplicativo alfa gratuito.\n\nAnalisamos a versão web mais recente, separada da versão de código aberto."
+      "h": "cbe9e0d73eac",
+      "t": "O Agent-Native Calendar, que nós desenvolvemos, funciona com o Google Calendar que você já usa e adiciona recursos como Focus Blocks. O Google já oferece uma página de agendamento gratuita, então **o que faria valer a pena abrir um segundo app de calendário**?"
     },
     "rev:calendar:v.good[0]": {
       "h": "8a4d12d2d804",
       "t": "**Continue usando seu Google Calendar.** O app funciona com a agenda que você já tem, então não é preciso transferir nada. Ele foi feito para salvar suas alterações no Google, mas não verificamos isso por conta própria."
     },
     "rev:calendar:v.good[1]": {
-      "h": "8aca4189e407",
-      "t": "**Os convidados podem escolher os próprios horários na página de agendamento.** Essa informação vem da descrição do aplicativo; não testamos o recurso."
+      "h": "b01f8190cec7",
+      "t": "**Os hóspedes podem escolher os próprios horários na página de reservas.** Não testamos esse recurso."
     },
     "rev:calendar:v.good[2]": {
       "h": "d187e3bb1412",
       "t": "**O app do Google continua funcionando junto com ele.** Mantenha-o no celular, com as notificações ativadas, para receber seus avisos."
     },
     "rev:calendar:v.bad[0]": {
+      "h": "09ff9c869025",
+      "t": "**Está em versão alfa gratuita.** Teste com eventos que você não se importaria de perder."
+    },
+    "rev:calendar:v.bad[1]": {
       "h": "66238042b524",
-      "t": "**Confira antes de aceitar agendamentos pagos.** Não conseguimos confirmar se o Agent-Native Calendar permite receber pagamentos ou fazer perguntas personalizadas aos convidados."
+      "t": "**Confira antes de aceitar agendamentos pagos.** Não conseguimos confirmar se o Agent-Native Calendar permite receber pagamentos ou fazer suas próprias perguntas aos convidados."
     },
     "rev:calendar:win.alt": {
       "h": "f00538e19e98",
@@ -93,8 +97,8 @@
       "t": "Posso adicionar calendários do Outlook ou do iCloud?"
     },
     "rev:calendar:compat.body": {
-      "h": "6f98d6974a8e",
-      "t": "**Mantenha o Google Calendar no celular se você combina agendas.** Os aplicativos para celular podem mostrar agendas do Outlook e do iCloud e permitem adicionar eventos a elas.\n\nA versão web aceita apenas links públicos. Mantenha agendas privadas em sigilo.\n\nNão conseguimos confirmar o suporte a agendas fora do Google no Agent-Native Calendar.\n\nA importação de arquivos é diferente: arquivos sem eventos recorrentes foram aceitos, mas todos os arquivos com esses eventos foram rejeitados, e a importação foi direcionada ao Google Calendar."
+      "h": "afcc4b784e55",
+      "t": "**Mantenha o Google Calendar no celular se você combinar agendas.** Os apps para celular podem mostrar agendas do Outlook e do iCloud e permitem adicionar eventos a elas.\n\nNa versão web, só são aceitos links públicos. Mantenha as agendas privadas em sigilo.\n\nNão conseguimos confirmar se o Agent-Native Calendar é compatível com agendas de fora do Google.\n\nA importação de arquivos é outra coisa: arquivos sem eventos recorrentes foram aceitos, mas todos os arquivos com eventos recorrentes foram rejeitados, e a importação foi direcionada para o Google Calendar."
     },
     "rev:calendar:compat.evidence": {
       "h": "958618c766b7",

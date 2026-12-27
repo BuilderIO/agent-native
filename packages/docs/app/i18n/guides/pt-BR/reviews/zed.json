@@ -37,8 +37,8 @@
       "t": "Recursos: o Zed pode substituir o VS Code?"
     },
     "rev:zed:tradeoff": {
-      "h": "7b161fd03700",
-      "t": "**O Zed dá conta da edição do dia a dia, do Git e da depuração, mas o VS Code oferece mais para alguns projetos.** Por exemplo, o VS Code pode abrir um projeto em um contêiner, enquanto o suporte do Zed ainda está em desenvolvimento. O guia do Zed explica como executar agentes no seu computador ou em outro ao qual você se conecta."
+      "h": "d995ec0bef7a",
+      "t": "**O Zed dá conta das tarefas do dia a dia, do Git e da depuração, mas o VS Code vai além em alguns projetos.** O VS Code pode abrir um projeto em um contêiner, enquanto o suporte do Zed ainda está em desenvolvimento. O Zed diz que você pode executar agentes no seu computador ou em outro ao qual se conectar."
     },
     "rev:zed:takeaway": {
       "h": "93970d015969",
@@ -53,16 +53,16 @@
       "t": "O Zed é um editor de código gratuito e de código aberto que executa o agente de IA que você escolher, ou nenhum. Não é preciso ter uma conta para editar.\n\nO Zed tem seu próprio catálogo de extensões. Antes de trocar, confira se as ferramentas de que você depende estão disponíveis."
     },
     "rev:zed:v.intro": {
-      "h": "15b6d36ba714",
-      "t": "**Vale a pena experimentar o Zed se você costuma corrigir vários arquivos de uma vez ou quer escolher seu próprio agente de IA.** Espere ter que refazer parte da configuração do VS Code ou do Cursor. O Zed tem seu próprio catálogo de extensões. Antes de trocar, confira se as ferramentas de que você depende estão disponíveis.\n\nAs ferramentas para notebooks e conflitos de mesclagem difíceis são básicas."
+      "h": "d99425d38514",
+      "t": "O Zed é um editor gratuito e de código aberto, feito para ser rápido, com depuradores próprios e a opção de escolher seu agente de IA. **Ele pode substituir a configuração do VS Code ou do Cursor que você já conhece de cor?**"
     },
     "rev:zed:v.good[0]": {
       "h": "7cccb76488fd",
       "t": "**Você pode começar a depurar sem uma extensão.** O Zed lista depuradores integrados para oito linguagens, incluindo Python e TypeScript."
     },
     "rev:zed:v.good[1]": {
-      "h": "427e4bb0602a",
-      "t": "**Você escolhe a IA ou não usa nenhuma.** O guia do Zed lista Claude, Codex, Copilot e OpenCode como agentes externos. Uma configuração oculta as ferramentas de IA."
+      "h": "f56ba069ec30",
+      "t": "**Você escolhe a IA ou não usa nenhuma.** O Zed lista Claude, Codex, Copilot e OpenCode como agentes externos que podem ser conectados. Uma configuração oculta as ferramentas de IA."
     },
     "rev:zed:v.good[2]": {
       "h": "01af526deaf7",
@@ -73,8 +73,8 @@
       "t": "**Confira suas extensões antes de mudar.** As opções de extensão documentadas do Zed não incluem painéis personalizados, como um navegador de banco de dados."
     },
     "rev:zed:v.bad[1]": {
-      "h": "bfcda215f33c",
-      "t": "**Não há um editor completo de notebooks.** O guia do Zed mostra como executar células de código em um arquivo comum. O VS Code abre notebooks Jupyter com uma extensão gratuita."
+      "h": "b8be6abd29b5",
+      "t": "**Não há um editor completo de notebooks.** O Zed diz que pode executar células de código em um arquivo comum e mostrar os resultados. O VS Code abre notebooks Jupyter com uma extensão gratuita."
     },
     "rev:zed:v.bad[2]": {
       "h": "2566590df3db",
@@ -105,8 +105,8 @@
       "t": "Sua configuração do VS Code funciona no Zed?"
     },
     "rev:zed:compat.body": {
-      "h": "447e90db0f35",
-      "t": "A configuração padrão do Zed deixa exatamente uma quebra de linha no final ao salvar, então um arquivo ganha no máximo uma única quebra de linha ao final. Essa verificação não conta para a nota.\n\n**Pesquise no catálogo do Zed as extensões de que você depende antes de migrar.** Experimente também seu formatador e depurador em um projeto real."
+      "h": "073aeac9bcbd",
+      "t": "**Pesquise no catálogo do Zed as extensões de que você depende antes de migrar.** Teste também seu formatador e depurador em um projeto real."
     },
     "rev:zed:compat.evidence": {
       "h": "033267ecf12b",
@@ -117,8 +117,8 @@
       "t": "O que você leva"
     },
     "rev:zed:compat.table.takeaway": {
-      "h": "e728ae4e67ec",
-      "t": "Seus arquivos de projeto continuam utilizáveis no Zed. As edições feitas no Zed ficaram quase idênticas aos originais; um arquivo ganhou uma quebra de linha no final."
+      "h": "2d1f2baff257",
+      "t": "**Seus arquivos de projeto continuam funcionando no Zed.** As edições ficaram quase idênticas aos originais; um arquivo ganhou uma quebra de linha no final."
     },
     "rev:zed:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -133,8 +133,8 @@
       "t": "Importação documentada"
     },
     "rev:zed:compat.table.row[0].c[1]": {
-      "h": "5d1d230abd33",
-      "t": "O guia do Zed diz que você pode importar essas configurações e usar os atalhos padrão do VS Code. O Zed também lê configurações de depuração salvas no seu projeto."
+      "h": "4f432f970eb6",
+      "t": "**O Zed diz que você pode importar essas configurações e usar os atalhos padrão do VS Code.** O Zed também lê configurações de depuração salvas no seu projeto."
     },
     "rev:zed:compat.table.row[1].c[0]": {
       "h": "ff341aa15bb3",
@@ -157,8 +157,8 @@
       "t": "O Zed pode usar a IA pela qual você já paga?"
     },
     "rev:zed:story:agents.b[0].t[0]": {
-      "h": "75759b04644d",
-      "t": "O guia do Zed lista Claude, Codex, Copilot e OpenCode como agentes que você pode conectar sem pagar uma taxa de conexão separada ao Zed. O provedor cuida do login e da cobrança."
+      "h": "d6c31b22b1e6",
+      "t": "**Segundo o Zed, você pode conectar Claude, Codex, Copilot ou OpenCode.** O provedor cuida do login e da cobrança, e o Zed não cobra uma taxa separada pela conexão."
     },
     "rev:zed:story:agents.b[1].t[0]": {
       "h": "b953e8721acf",
@@ -421,8 +421,8 @@
       "t": "O Zed é compatível com minha linguagem de programação?"
     },
     "rev:zed:qa[3][1]": {
-      "h": "e5d71d47881d",
-      "t": "**Confira o guia da linguagem do seu projeto.** O Zed lista Python, JavaScript, Go, Rust e C++ entre as linguagens compatíveis por padrão. Outras linguagens precisam de uma extensão."
+      "h": "d8a3c9b5f330",
+      "t": "**Confira primeiro as linguagens compatíveis com o Zed.** O Zed lista Python, JavaScript, Go, Rust e C++ entre as linguagens compatíveis desde o início. Outras linguagens precisam de uma extensão."
     },
     "rev:zed:qa[3][2]": {
       "h": "d1ade182444f",
@@ -629,8 +629,8 @@
       "t": "Em qualquer um dos editores, você pode manter uma alteração feita por um agente e descartar as demais."
     },
     "rev:zed:note:agents": {
-      "h": "9b5be81a6ef1",
-      "t": "Claude Code e Codex funcionam nos dois editores."
+      "h": "2c843abd4143",
+      "t": "Os dois editores listam Claude Code e Codex."
     },
     "rev:zed:note:parallel": {
       "h": "c33376d0d134",

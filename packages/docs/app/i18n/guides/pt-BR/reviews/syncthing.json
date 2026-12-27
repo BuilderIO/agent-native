@@ -9,8 +9,8 @@
       "t": "Syncthing 2.2.0 no Mac, velocidade testada no Linux · dezembro de 2026"
     },
     "rev:syncthing:intro": {
-      "h": "c5de306def82",
-      "t": "O Syncthing é uma maneira gratuita e de código aberto de manter pastas sincronizadas entre seus próprios computadores. É indicado para quem costuma transferir arquivos entre máquinas que possui e pode deixar conectadas ao mesmo tempo. Não há link para enviar a um cliente nem arquivos esperando na nuvem quando todos os computadores estão desligados."
+      "h": "3b52e28264f3",
+      "t": "O Syncthing mantém as pastas sincronizadas entre os seus próprios computadores, diretamente entre eles. Isso não custa nada, até **você precisar de um arquivo quando todos os computadores estiverem desligados**."
     },
     "rev:syncthing:choice": {
       "h": "c7d7567103a1",
@@ -25,8 +25,8 @@
       "t": "Como compartilho uma pasta?"
     },
     "rev:syncthing:body": {
-      "h": "9765a41cdcfb",
-      "t": "**Comece com os dois computadores que você quer conectar.** O guia de configuração do Syncthing diz para adicionar o ID do dispositivo do laptop no desktop e o ID do desktop no laptop.\n\nCompartilhe uma pasta em um computador, depois aceite-a no outro e escolha onde salvá-la.\n\nO Dropbox é mais simples quando você precisa enviar um arquivo a um cliente. No Mac, você pode copiar um link pelo Finder, e o cliente pode abri-lo no navegador."
+      "h": "d82b4fb1afb4",
+      "t": "**Comece pelos dois computadores que você quer conectar.** Adicione o ID de dispositivo de cada computador no outro, compartilhe uma pasta em um deles e aceite no outro, escolhendo onde salvá-la.\n\nO Dropbox é mais simples quando um arquivo precisa chegar a um cliente. No Mac, você pode copiar um link no Finder, e o cliente pode abri-lo no navegador."
     },
     "rev:syncthing:result": {
       "h": "a1cc10315503",
@@ -41,8 +41,8 @@
       "t": "Recursos"
     },
     "rev:syncthing:tradeoff": {
-      "h": "d36bf8705323",
-      "t": "O Dropbox diz que mantém uma cópia online que você pode acessar de outro computador. **Com o Syncthing, você decide quais dispositivos armazenam cada pasta** e quais podem enviar alterações de volta."
+      "h": "ea5133fb198f",
+      "t": "**O Syncthing permite escolher quais dispositivos armazenam cada pasta** e quais podem enviar alterações de volta. Não há uma cópia online disponível quando todos os computadores estão desligados, nem um link para enviar a outras pessoas."
     },
     "rev:syncthing:takeaway": {
       "h": "fe1b3b04cb18",
@@ -57,8 +57,8 @@
       "t": "**O Syncthing é uma boa opção se você usa o Dropbox principalmente para transferir arquivos entre seus próprios computadores.** Continue com o Dropbox se os clientes precisarem abrir um link no navegador ou se você quiser acessar seus arquivos quando seus computadores estiverem desligados."
     },
     "rev:syncthing:v.good[0]": {
-      "h": "217c43ec85bf",
-      "t": "**Seus arquivos ficam no dispositivo.** O FAQ do Syncthing explica como cada dispositivo mantém sua própria cópia. Você pode editar arquivos offline e sincronizá-los depois."
+      "h": "c803e199c7c8",
+      "t": "**Seus arquivos ficam no computador.** Cada dispositivo mantém sua própria cópia. Você pode editar arquivos offline e sincronizá-los depois."
     },
     "rev:syncthing:v.good[1]": {
       "h": "177d6f42a3b1",
@@ -69,8 +69,8 @@
       "t": "**Um servidor doméstico pode manter a cópia mais recente.** Uma pessoa descreveu a sincronização por meio de um computador central que também faz backup dos arquivos."
     },
     "rev:syncthing:v.good[3]": {
-      "h": "ddb8c3f3d514",
-      "t": "**Você decide quais alterações são enviadas.** O Syncthing informa que é possível configurar uma pasta para receber alterações sem enviar nenhuma de volta."
+      "h": "d75968137976",
+      "t": "**Você decide quais edições serão enviadas.** É possível configurar uma pasta para receber alterações sem enviar nenhuma de volta."
     },
     "rev:syncthing:v.bad[0]": {
       "h": "ed917a53064d",
@@ -193,8 +193,8 @@
       "t": "O que você traz"
     },
     "rev:syncthing:compat.table.takeaway": {
-      "h": "f43bbae59362",
-      "t": "Copie uma pasta do Dropbox e experimente o Syncthing por uma semana antes de cancelar qualquer coisa."
+      "h": "f718778a9e38",
+      "t": "**Copie uma pasta para fora do Dropbox e experimente o Syncthing por uma semana** antes de cancelar qualquer serviço."
     },
     "rev:syncthing:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -225,24 +225,24 @@
       "t": "Não apareceu na outra cópia"
     },
     "rev:syncthing:compat.table.row[2].c[1]": {
-      "h": "97fbc36aea9b",
-      "t": "Uma pasta somente para recebimento pode receber alterações sem enviar de volta edições locais. Em nosso teste em um Mac, um novo rascunho ainda não aparecia na outra cópia após onze segundos."
+      "h": "5e3739c164ff",
+      "t": "Uma pasta configurada para apenas receber pode receber alterações sem enviar de volta as edições locais. **Um novo rascunho adicionado em um Mac ainda não aparecia na outra cópia onze segundos depois, no mesmo Mac.**"
     },
     "rev:syncthing:compat.table.row[3].c[0]": {
       "h": "8f39e7d7882e",
       "t": "É preciso ativar o versionamento antes"
     },
     "rev:syncthing:compat.table.row[3].c[1]": {
-      "h": "ad777f28eb21",
-      "t": "Ative o controle de versões para cada pasta no dispositivo que recebe os arquivos. Isso não preserva as exclusões feitas nele.\n\nO Syncthing listou uma cópia mais antiga do JPEG que excluímos, mas não tentamos restaurá-la."
+      "h": "7a55a8a0e794",
+      "t": "Ative o controle de versões para cada pasta no dispositivo que recebe os arquivos. Ele não salvará as próprias exclusões.\n\nO Syncthing listou uma cópia mais antiga do JPEG excluído. **Não tentamos restaurá-la.**"
     },
     "rev:syncthing:story:can-it-keep-up-when-my-laptop-is-asleep.heading": {
       "h": "4bb78a869825",
       "t": "Ele mantém os arquivos sincronizados quando meu laptop está em repouso?"
     },
     "rev:syncthing:story:can-it-keep-up-when-my-laptop-is-asleep.b[0].t[0]": {
-      "h": "261b775492d2",
-      "t": "Com dois computadores, **os dois precisam estar online ao mesmo tempo**. Se você editar uma foto no computador de mesa enquanto o laptop estiver em repouso, mantenha o computador de mesa ligado até que o laptop possa receber a foto."
+      "h": "d96663e0f3c7",
+      "t": "**Os dois computadores precisam estar online ao mesmo tempo.** Se você editar uma foto no computador de mesa enquanto o laptop estiver em suspensão, mantenha o computador ligado até que o laptop possa receber a foto."
     },
     "rev:syncthing:story:can-it-keep-up-when-my-laptop-is-asleep.b[1].img[0].alt": {
       "h": "23cef250380d",
@@ -269,20 +269,20 @@
       "t": "**O Syncthing não é uma boa opção para trabalhar em um documento em conjunto.** Vocês podem editar o mesmo arquivo, mas talvez precisem juntar as alterações manualmente."
     },
     "rev:syncthing:story:can-two-people-edit-the-same-file.b[1].t[0]": {
-      "h": "3e4e4afcb1e6",
-      "t": "As duas cópias são mantidas se forem alteradas antes da sincronização, segundo a documentação do Syncthing. **Procure “sync-conflict” em um dos nomes de arquivo** e compare com a outra cópia."
+      "h": "15c863350f72",
+      "t": "**As duas cópias são mantidas se forem alteradas antes da sincronização.** Procure “sync-conflict” em um dos nomes de arquivo e compare com a outra cópia."
     },
     "rev:syncthing:story:can-two-people-edit-the-same-file.b[2].t[0]": {
-      "h": "c3e423ac87dd",
-      "t": "Um usuário do Obsidian conta que resolveu conflitos entre notas manualmente. As páginas de ajuda do Dropbox também explicam como duas pessoas que editam offline podem acabar com uma cópia em conflito."
+      "h": "49256621b149",
+      "t": "Um usuário do Obsidian conta que resolveu notas conflitantes manualmente. O Dropbox descreve o mesmo problema quando duas pessoas editam offline: uma cópia em conflito que precisa ser resolvida."
     },
     "rev:syncthing:story:can-i-get-back-a-file-i-deleted.heading": {
       "h": "391dee7211d4",
       "t": "Posso recuperar um arquivo que excluí?"
     },
     "rev:syncthing:story:can-i-get-back-a-file-i-deleted.b[0].t[0]": {
-      "h": "9a8b6851998b",
-      "t": "**Só se você tiver ativado o controle de versões antes.** O guia de controle de versões do Syncthing diz que um dispositivo pode salvar uma cópia antiga ao receber uma alteração de outro dispositivo. Esse recurso fica desativado por padrão e precisa ser configurado separadamente para cada pasta em cada dispositivo."
+      "h": "c97792800b34",
+      "t": "**Somente se você tiver ativado o controle de versões antes.** Assim, um dispositivo pode salvar uma cópia antiga ao receber uma alteração. Esse recurso vem desativado por padrão para cada pasta em cada dispositivo."
     },
     "rev:syncthing:story:can-i-get-back-a-file-i-deleted.b[1].img[0].alt": {
       "h": "2fbe9c9337c7",
@@ -317,8 +317,8 @@
       "t": "Posso impedir que uma cópia envie alterações de volta?"
     },
     "rev:syncthing:story:can-i-stop-one-copy-from-sending-changes-back.b[0].t[0]": {
-      "h": "0d985daf26b5",
-      "t": "**Sim. Uma pasta somente para recebimento impede que suas edições locais se espalhem e ainda recebe atualizações dos outros computadores.** Em nosso teste, um rascunho adicionado no Laptop não apareceu no Studio onze segundos depois."
+      "h": "f884dd0e376e",
+      "t": "**Sim. Uma pasta configurada para apenas receber impede que suas edições locais se espalhem e ainda recebe atualizações dos outros computadores.** Um rascunho adicionado em uma cópia ainda não aparecia na outra onze segundos depois."
     },
     "rev:syncthing:story:can-i-stop-one-copy-from-sending-changes-back.b[1].img[0].alt": {
       "h": "7c3dbcdda673",
@@ -337,8 +337,8 @@
       "t": "O Syncthing é seguro?"
     },
     "rev:syncthing:qa[0][1]": {
-      "h": "436036858e24",
-      "t": "O Syncthing informa que criptografa as transferências entre dispositivos pareados. Os arquivos continuam em cada computador, então qualquer pessoa que consiga abrir a pasta nesse computador pode lê-los."
+      "h": "aaa1dc215a3c",
+      "t": "**O Syncthing diz que criptografa as transferências entre dispositivos pareados.** Os arquivos continuam em cada computador, então qualquer pessoa que consiga abrir a pasta no dispositivo pode lê-los."
     },
     "rev:syncthing:qa[0][2]": {
       "h": "9744de5953a8",
@@ -349,8 +349,8 @@
       "t": "Funciona no celular?"
     },
     "rev:syncthing:qa[1][1]": {
-      "h": "ef57bde983a2",
-      "t": "O Syncthing lista aplicativos da comunidade para Android e iPhone. Eles não foram testados aqui, então experimente sincronizar uma pasta no seu celular antes de mudar."
+      "h": "6d46e850fdad",
+      "t": "**O Syncthing lista apps da comunidade para Android e iPhone.** Eles não foram testados aqui, então experimente sincronizar uma pasta no seu celular antes de trocar."
     },
     "rev:syncthing:qa[1][2]": {
       "h": "73efabd370a7",
@@ -361,8 +361,8 @@
       "t": "Posso manter algumas pastas fora do laptop?"
     },
     "rev:syncthing:qa[2][1]": {
-      "h": "ed511445adad",
-      "t": "Sim. Não compartilhe essas pastas com ele ou adicione regras para os arquivos que devem ser ignorados."
+      "h": "86df826f4ddc",
+      "t": "**Sim. Não compartilhe essas pastas com ele.** Ou adicione regras para os arquivos que ele deve ignorar."
     },
     "rev:syncthing:qa[2][2]": {
       "h": "05d6dd4e5d1f",
@@ -373,8 +373,8 @@
       "t": "Funciona fora de casa?"
     },
     "rev:syncthing:qa[3][1]": {
-      "h": "234c10fee337",
-      "t": "O Syncthing informa que, quando seus dispositivos não conseguem se conectar diretamente, um retransmissor pode encaminhar os arquivos criptografados. Os dois dispositivos ainda precisam estar online."
+      "h": "05372d7da917",
+      "t": "**Sim, por meio de um retransmissor.** O Syncthing diz que, quando os dispositivos não conseguem se conectar diretamente, um retransmissor pode encaminhar os arquivos criptografados. Os dois dispositivos ainda precisam estar online."
     },
     "rev:syncthing:qa[3][2]": {
       "h": "41f695662a61",
@@ -385,8 +385,8 @@
       "t": "O Syncthing pode substituir meu backup?"
     },
     "rev:syncthing:qa[4][1]": {
-      "h": "0d43c8a3299b",
-      "t": "Não. A exclusão de um arquivo também pode removê-lo dos outros dispositivos. Mantenha um backup separado, mesmo que ative o controle de versões dos arquivos."
+      "h": "4ebae3ea625e",
+      "t": "**Não.** A exclusão de um arquivo também pode removê-lo dos outros dispositivos. Mantenha um backup separado mesmo que ative o controle de versões dos arquivos."
     },
     "rev:syncthing:qa[4][2]": {
       "h": "84063d79ca79",

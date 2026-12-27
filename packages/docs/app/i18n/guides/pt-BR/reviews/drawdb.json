@@ -21,8 +21,8 @@
       "t": "Como é usar o drawDB em comparação com o dbdiagram.io?"
     },
     "rev:drawdb:body": {
-      "h": "c2c67a6ba2d4",
-      "t": "Se você já escreve DBML no dbdiagram.io, pode continuar usando-o no drawDB. **Você pode trabalhar no mesmo design como texto ou como uma lista de tabelas.**"
+      "h": "52f760f344d1",
+      "t": "**Você pode alternar entre digitar e desenhar sem começar de novo.** Se você escrever DBML no dbdiagram.io, pode usar a mesma linguagem no drawDB."
     },
     "rev:drawdb:result": {
       "h": "820a02f93679",
@@ -41,8 +41,8 @@
       "t": "**Dois editores pagam menos com dbdiagram.io.** Por $8 por mês no plano anual, uma pessoa assinante do Personal Pro pode convidar até quatro editores para um diagrama sem custo.\n\nDois editores do drawDB Team Pro custam $28 por mês no plano anual. Se você mantém o design junto com o código, dbdiagram.io também oferece uma extensão para VS Code."
     },
     "rev:drawdb:takeaway": {
-      "h": "e8653ceec531",
-      "t": "**Troque para drawDB se você cria bancos de dados por conta própria** e prefere trabalhar sem uma conta. Salve um arquivo do projeto enquanto trabalha.\n\n**Continue com dbdiagram.io se você edita com colegas** ou usa a extensão para VS Code. Antes de transferir um design compartilhado, confira os links e as notas em uma cópia."
+      "h": "eca1df826209",
+      "t": "**Mude para drawDB se você cria bancos de dados por conta própria** e prefere trabalhar sem uma conta. Salve o arquivo do projeto enquanto trabalha.\n\n**Continue com dbdiagram.io se você edita com colegas** ou usa a extensão para VS Code. Uma assinatura Personal Pro inclui editores convidados, enquanto duas pessoas editando juntas no drawDB precisam de dois lugares no Team Pro.\n\nAntes de migrar um design compartilhado, confira os links e as notas em uma cópia."
     },
     "rev:drawdb:feedback": {
       "h": "8d48174410f0",
@@ -53,8 +53,8 @@
       "t": "O drawDB é um criador de bancos de dados gratuito e de código aberto que você pode usar no navegador sem criar uma conta. Os diagramas gratuitos ficam em um único navegador, e a edição ao vivo com colegas custa mais."
     },
     "rev:drawdb:v.intro": {
-      "h": "2d320a5d4d83",
-      "t": "**drawDB é um designer de bancos de dados gratuito para quem quer esboçar tabelas ou escrever DBML sem uma conta.** Para editar ao vivo com um colega, compare duas licenças drawDB Team Pro com um plano dbdiagram.io Personal Pro, que inclui editores convidados."
+      "h": "321dc1af3336",
+      "t": "No drawDB, você pode criar um banco de dados desenhando tabelas ou digitando DBML. **O que muda quando um colega precisa editar o diagrama com você?**"
     },
     "rev:drawdb:v.good[0]": {
       "h": "bd75aef4afa1",
@@ -181,16 +181,16 @@
       "t": "2 de 16 completos"
     },
     "rev:drawdb:compat.table.row[0].c[1]": {
-      "h": "42d45a55c413",
-      "t": "Apenas duas exportações estavam completas. Os problemas abaixo podem se sobrepor. 10 dos 16 designs não abriram no drawDB. Renomeamos uma coluna nos outros 6. Três dessas exportações não reabriram no drawDB nem no dbdiagram.io, e uma perdeu as definições nomeadas da chave composta. Em duas exportações, um índice ainda usava o nome antigo da coluna."
+      "h": "baafc0fbd3f5",
+      "t": "Apenas duas exportações foram concluídas. Os problemas abaixo podem se sobrepor. 10 das 16 não abriram no drawDB. Renomeamos uma coluna nas outras 6. **Três dessas exportações não abriram novamente** no drawDB nem no dbdiagram.io, e uma perdeu as definições nomeadas de chaves compostas. Em duas exportações, um índice ainda usava o nome antigo da coluna."
     },
     "rev:drawdb:compat.table.row[1].c[0]": {
       "h": "15781b751ca7",
       "t": "7 de 10 abriram com todas as tabelas"
     },
     "rev:drawdb:compat.table.row[1].c[1]": {
-      "h": "c16ca35970d9",
-      "t": "Apenas abertura, 26 de dezembro de 2026: o ChartDB abriu 4 dos mesmos 10 designs. Um design perdeu uma tabela nos dois editores (55 de 56 tabelas), e dois foram rejeitados na importação pelo drawDB. Deixamos de lado mais um arquivo publicado que não tinha tabelas e congelamos um esquema substituto antes de testar qualquer um dos editores."
+      "h": "e462298ff04d",
+      "t": "O ChartDB abriu 4 dos mesmos 10 designs com todas as tabelas intactas. Os dois editores removeram uma tabela de um design com 56 tabelas, e o drawDB não aceitou outros dois arquivos."
     },
     "rev:drawdb:compat.table.row[2].c[0]": {
       "h": "41d2998ef9bc",
@@ -205,8 +205,8 @@
       "t": "O código de exportação mantém as notas de tabelas e colunas"
     },
     "rev:drawdb:compat.table.row[3].c[1]": {
-      "h": "d2763f41f27f",
-      "t": "O código de exportação DBML do drawDB inclui notas vinculadas a tabelas e colunas, mas deixa de fora áreas e notas adesivas. Salve um arquivo de projeto do drawDB para mantê-las também."
+      "h": "35113dfc492b",
+      "t": "O código de exportação DBML do drawDB inclui notas anexadas a tabelas e colunas, mas deixa de fora áreas e notas adesivas. **Salve um arquivo de projeto do drawDB** para manter esses itens também."
     },
     "rev:drawdb:story:type-or-click.heading": {
       "h": "234429b09a68",
@@ -225,8 +225,8 @@
       "t": "O drawDB preserva a estrutura do meu banco de dados?"
     },
     "rev:drawdb:story:sql.b[0].t[0]": {
-      "h": "917f4dfd1fc4",
-      "t": "**drawDB importou as duas tabelas do nosso arquivo PostgreSQL, mas deixou de fora a view, uma consulta salva.** Um usuário de SQLite relatou o mesmo problema."
+      "h": "637ef3fdfcfe",
+      "t": "**Confira se há visualizações ausentes após a importação.** As duas tabelas foram importadas do nosso arquivo PostgreSQL, mas a visualização, uma consulta salva, estava faltando. Um usuário do SQLite relatou o mesmo problema."
     },
     "rev:drawdb:story:sql.b[1].t[0]": {
       "h": "71411677e724",
@@ -265,8 +265,8 @@
       "t": "Posso simplificar um diagrama cheio de elementos para uma apresentação?"
     },
     "rev:drawdb:story:arrange.b[0].t[0]": {
-      "h": "8cfc3ea72561",
-      "t": "**Sim. Você pode afastar as tabelas sem desconectá-las.** Neste diagrama com doze tabelas, os vínculos continuam conectados enquanto uma tabela se afasta das vizinhas."
+      "h": "d5d166cbf9bb",
+      "t": "**Afaste as tabelas sem redesenhar as conexões.** Neste diagrama de doze tabelas, você pode abrir espaço ao redor de uma tabela e manter suas conexões à vista."
     },
     "rev:drawdb:story:arrange.b[1].t[0]": {
       "h": "d8da2c17da77",
@@ -329,8 +329,8 @@
       "t": "O drawDB pode se conectar ao meu banco de dados?"
     },
     "rev:drawdb:qa[2][1]": {
-      "h": "fc45865df41a",
-      "t": "**Você executa a consulta por conta própria.** De acordo com as notas de versão do drawDB, você cola o resultado no editor. Isso funciona com PostgreSQL, MySQL, MariaDB, SQL Server, SQLite e Oracle."
+      "h": "3957f23ec6a6",
+      "t": "**Execute a consulta você mesmo e cole o resultado no drawDB.** Isso funciona com PostgreSQL, MySQL, MariaDB, SQL Server, SQLite e Oracle."
     },
     "rev:drawdb:qa[2][2]": {
       "h": "fe9289cf9000",
@@ -419,6 +419,14 @@
     "rev:drawdb:rep:fb[1].q[0].source": {
       "h": "c129f189b2ed",
       "t": "Hacker News, 2025"
+    },
+    "rev:drawdb:rep:fb[1].q[1].text": {
+      "h": "38903a779181",
+      "t": "Quando há muitas tabelas no diagrama, a lista de tabelas na barra lateral esquerda fica confusa e difícil de navegar."
+    },
+    "rev:drawdb:rep:fb[1].q[1].source": {
+      "h": "816df8a68d4a",
+      "t": "GitHub, 2025"
     },
     "orig:dbdiagram-io:plans": {
       "h": "e5d79c6c2bfc",

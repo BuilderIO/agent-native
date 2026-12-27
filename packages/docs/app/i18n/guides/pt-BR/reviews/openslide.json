@@ -5,16 +5,16 @@
       "t": "Análise do Open Slide: ele pode substituir o PowerPoint em 2027?"
     },
     "rev:openslide:edition": {
-      "h": "0f362384e0c5",
-      "t": "Dezembro de 2026 · Open Slide 2.6.0"
+      "h": "72f2560678de",
+      "t": "Revisado em dezembro de 2026"
     },
     "rev:openslide:choice": {
       "h": "7d3b35f3ae43",
       "t": "Um criador de slides gratuito, com edição manual no Agent-Native e criação de rascunhos com IA no terminal"
     },
     "rev:openslide:reason": {
-      "h": "20982bd3dd60",
-      "t": "Feito para novas apresentações widescreen: a versão Agent-Native permite editar localmente e manualmente, enquanto a versão de terminal funciona com Claude Code ou Codex."
+      "h": "cd1273e8ffd4",
+      "t": "**Comece uma apresentação widescreen do zero.** Edite manualmente no Agent-Native ou crie um rascunho de slides com Claude Code ou Codex no terminal."
     },
     "rev:openslide:headline": {
       "h": "3296141e3976",
@@ -37,12 +37,12 @@
       "t": "Ele pode substituir o PowerPoint?"
     },
     "rev:openslide:tradeoff": {
-      "h": "75755c8a356c",
-      "t": "**Escolha como vai trabalhar antes de começar.** Um desenvolvedor pode trabalhar nos arquivos-fonte do Open Slide com um agente de programação. Já quem espera revisar uma apresentação existente do PowerPoint precisa do PowerPoint ou de outro app que abra esse arquivo.\n\nO guia do Open Slide descreve transições e uma visualização do apresentador. Na versão de terminal, os comentários dão instruções ao agente, então não funcionam como as conversas de revisão do PowerPoint."
+      "h": "865c07c10760",
+      "t": "**Comece com os arquivos que sua equipe precisa editar.** Um desenvolvedor pode revisar os arquivos de origem do Open Slide com um agente de programação. Se um colega trouxer uma apresentação existente do PowerPoint, será necessário um app que consiga abri-la.\n\nO Open Slide oferece transições e modo de apresentação. Na versão de terminal, os comentários dão instruções ao agente em vez de iniciar uma conversa com os colegas."
     },
     "rev:openslide:takeaway": {
-      "h": "8212355fc38a",
-      "t": "**Escolha a versão Agent-Native** para começar com uma apresentação de exemplo e fazer as alterações por conta própria. **Escolha a versão de terminal** para pedir ao Claude Code ou ao Codex que escreva um primeiro rascunho.\n\nContinue usando o PowerPoint se a maior parte do seu trabalho começa com um arquivo PPTX."
+      "h": "c9a4f93dcbf5",
+      "t": "**Escolha a versão Agent-Native** para começar com uma apresentação de exemplo e fazer alterações você mesmo. **Escolha a versão de terminal** para que o Claude Code ou o Codex escreva um primeiro rascunho.\n\nContinue usando o PowerPoint se a maior parte do seu trabalho começa com um arquivo PPTX. O Open Slide pode exportar texto editável, mas usuários relatam animações perdidas e tabelas difíceis de editar."
     },
     "rev:openslide:feedback": {
       "h": "16c5757702c5",
@@ -53,16 +53,16 @@
       "t": "O Open Slide cria novas apresentações widescreen, manualmente no Agent-Native ou com Claude Code e Codex em um terminal, sem importar arquivos existentes do PowerPoint (.pptx)."
     },
     "rev:openslide:v.intro": {
-      "h": "e508c0917208",
-      "t": "**Open Slide é um editor de apresentações gratuito para quem está criando uma nova apresentação em formato widescreen.** Você pode criar os slides manualmente ou fazer um rascunho com um agente de programação, mas vai precisar de outro editor para apresentações existentes do PowerPoint."
+      "h": "c193c221e6c6",
+      "t": "O Open Slide é um editor de apresentações gratuito que permite criar uma apresentação manualmente ou com um agente de código. **Quanto um colega consegue editar no PowerPoint** quando você envia os slides?"
     },
     "rev:openslide:v.good[0]": {
-      "h": "6a84707135b5",
-      "t": "**Você pode revisar em lotes com o agente de programação que já usa.** A documentação do Open Slide diz que você pode fixar notas na versão de terminal e pedir ao Claude Code ou Codex que trabalhe nelas em conjunto."
+      "h": "776978049b7c",
+      "t": "**Peça ao agente várias revisões de uma só vez.** Na versão de terminal, fixe uma nota em cada parte da apresentação que você quer que o Claude Code ou o Codex altere."
     },
     "rev:openslide:v.good[1]": {
-      "h": "afc163fe6ea0",
-      "t": "**Você pode editar manualmente na versão Agent-Native.** O código inclui ferramentas para adicionar caixas de texto, formas e novos slides."
+      "h": "d259c3aa8339",
+      "t": "**Você pode criar slides manualmente no Agent-Native.** Adicione slides, caixas de texto e formas por conta própria."
     },
     "rev:openslide:v.good[2]": {
       "h": "95191bf3b1fe",
@@ -77,12 +77,12 @@
       "t": "**Na versão de terminal, seu agente adiciona novos slides, caixas de texto e formas.** Você pode duplicar e editar slides existentes manualmente."
     },
     "rev:openslide:v.bad[2]": {
-      "h": "1a22d395aa15",
-      "t": "**As exportações para PowerPoint têm limitações.** As notas da versão listam a exportação de PPTX editável, mas dois usuários relatam perda de animações e outro diz que as tabelas são difíceis de editar."
+      "h": "92bd76c12abe",
+      "t": "**Confira as animações e tabelas no PowerPoint.** Dois usuários relataram perda de animações ao exportar, e outro achou as tabelas difíceis de editar."
     },
     "rev:openslide:v.bad[3]": {
-      "h": "f3f81324cd36",
-      "t": "**A edição com agente exige que você mantenha um terminal aberto.** Para instalar e executar a versão de terminal, você precisa do Node.js e de uma sessão ativa do terminal. A versão Agent-Native permite editar localmente sem o painel de agente."
+      "h": "749208a8f112",
+      "t": "**Mantenha um terminal aberto enquanto trabalha com um agente.** Essa configuração requer Node.js. O Agent-Native permite editar localmente sem o painel do agente."
     },
     "rev:openslide:method[0][0]": {
       "h": "1f178504ca86",
@@ -109,8 +109,8 @@
       "t": "Posso reutilizar uma apresentação do PowerPoint?"
     },
     "rev:openslide:compat.body": {
-      "h": "080427497098",
-      "t": "Para compartilhar uma apresentação pronta sem o PowerPoint, o guia de exportação do Open Slide explica como **criar uma pequena página da web ou salvar um PDF** pelo Chrome (o Safari não consegue criar o PDF)."
+      "h": "530038ffb7b9",
+      "t": "**Compartilhe a apresentação pronta como página da web ou PDF** se seu público não precisar editá-la. Use o Chrome para criar o PDF, pois o Safari não consegue fazer isso."
     },
     "rev:openslide:compat.evidence": {
       "h": "a843832c4bfe",
@@ -121,8 +121,8 @@
       "t": "O que você traz"
     },
     "rev:openslide:compat.table.takeaway": {
-      "h": "dbda20773ed7",
-      "t": "Mantenha o PowerPoint para revisar apresentações existentes e confira as tabelas e animações exportadas se enviar uma nova apresentação do Open Slide como PPTX."
+      "h": "d22e27fa011c",
+      "t": "**Continue usando o PowerPoint para apresentações existentes.** Se enviar uma nova apresentação do Open Slide como arquivo PPTX, confira as tabelas e animações antes de compartilhá-la."
     },
     "rev:openslide:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -137,24 +137,24 @@
       "t": "Nenhum importador encontrado"
     },
     "rev:openslide:compat.table.row[0].c[1]": {
-      "h": "2f8f43ad37a8",
-      "t": "Conte com a necessidade de recriar os slides existentes. Arrastar um arquivo do PowerPoint para a versão Agent-Native baixou uma cópia sem adicionar slides. Não encontramos um importador no código-fonte do Open Slide 2.6.0."
+      "h": "16232c2d3092",
+      "t": "**Planeje recriar os slides existentes.** Ao arrastar um arquivo do PowerPoint para o Agent-Native, foi baixada uma cópia, mas nenhum slide foi adicionado. Não encontramos um importador no código do Open Slide."
     },
     "rev:openslide:compat.table.row[1].c[0]": {
       "h": "4bcb4c0bc1a4",
       "t": "Verificamos apenas texto"
     },
     "rev:openslide:compat.table.row[1].c[1]": {
-      "h": "6c0ecbe5e58d",
-      "t": "Abrimos uma exportação de três slides no PowerPoint para Mac. As nove caixas de texto eram editáveis. Isso nos diz pouco sobre layouts complexos, tabelas ou animações."
+      "h": "235894947aba",
+      "t": "**As nove caixas de texto continuaram editáveis** nos três slides no PowerPoint para Mac. Isso nos diz pouco sobre layouts complexos, tabelas ou animações."
     },
     "rev:openslide:story:agent.heading": {
       "h": "30bb2b0d3bce",
       "t": "Quanto do design posso deixar por conta da IA?"
     },
     "rev:openslide:story:agent.body": {
-      "h": "fd53717de786",
-      "t": "**Um agente pode criar um rascunho de slides e revisar o design a partir de um pedido em linguagem simples.** O guia do Open Slide explica como usar seu login do Claude Code ou Codex no terminal, e a imagem mostra um pedido para deixar a capa mais acolhedora.\n\nNão avaliamos os slides produzidos por um agente. Confira se o texto cabe, especialmente se o agente não puder abrir um navegador para verificar o layout."
+      "h": "15b913fee371",
+      "t": "**Um agente pode criar um rascunho de slides e revisar o design com um pedido em linguagem simples.** Com o Claude Code ou o Codex conectado pelo terminal, você pode pedir uma capa mais acolhedora, como mostrado aqui.\n\nNão testamos a geração de slides dessa forma. Confira se o texto cabe, especialmente se o agente não puder abrir um navegador para inspecionar o layout."
     },
     "rev:openslide:story:agent.img[0].alt": {
       "h": "92b2ce864315",
@@ -197,8 +197,8 @@
       "t": "Uma equipe pode revisar uma apresentação em conjunto?"
     },
     "rev:openslide:story:pin-a-comment.body": {
-      "h": "789e35b7c86b",
-      "t": "**Funciona melhor para trabalhar em turnos do que para editar em conjunto.** No Agent-Native, fixamos um comentário no título do slide, deixando o pedido junto das palavras que precisavam de ajustes.\n\nOs comentários ficam no seu computador. Por isso, escolha o Google Slides se todos precisarem trabalhar na mesma apresentação ao mesmo tempo. Na versão de terminal, comentários fixados podem dar ao agente de programação um conjunto de revisões para fazer."
+      "h": "658dd03f8ddf",
+      "t": "**O Open Slide funciona melhor para trabalhar em turnos do que para editar em conjunto.** Você pode fixar um comentário ao lado das palavras que quer alterar, mas no Agent-Native os comentários ficam no seu computador.\n\nEscolha o Google Slides se todos precisarem trabalhar na apresentação ao mesmo tempo. Na versão de terminal do Open Slide, um agente de programação pode resolver vários comentários fixados de uma só vez."
     },
     "rev:openslide:story:pin-a-comment.img[0].alt": {
       "h": "7547d97f1714",

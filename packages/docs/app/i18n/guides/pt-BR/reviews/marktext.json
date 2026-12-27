@@ -9,8 +9,8 @@
       "t": "Testado em dezembro de 2026 no Linux. Não foi aberto em um Mac"
     },
     "rev:marktext:intro": {
-      "h": "9ba4c1a8ea64",
-      "t": "MarkText é um editor de Markdown gratuito que funciona de forma parecida com o Typora, para quem quer escrever em uma página limpa sem pagar. Ele voltou a receber atualizações depois de quatro anos."
+      "h": "c802f1f3b73d",
+      "t": "O MarkText é um editor de Markdown gratuito que funciona de forma parecida com o Typora, para quem quer **escrever em uma página limpa sem pagar**. Ele voltou a receber atualizações após quatro anos."
     },
     "rev:marktext:speed": {
       "h": "ee97513ca36b",
@@ -57,8 +57,8 @@
       "t": "MarkText é um editor de Markdown gratuito e de código aberto que formata seu texto no próprio lugar, como o Typora. É adequado para anotações simples, mas confira as tabelas antes de salvar. As verificações do Mac rejeitam o download para Mac."
     },
     "rev:marktext:v.intro": {
-      "h": "69b1590acc2c",
-      "t": "**MarkText é bem parecido com o Typora para escrever anotações simples.** Se seus arquivos tiverem tabelas largas, experimente primeiro em cópias."
+      "h": "37d23c5e6805",
+      "t": "O MarkText é gratuito e mostra seu Markdown como uma página pronta enquanto você escreve, assim como o Typora. Antes de abrir suas próprias anotações nele, **descubra o que ele pode fazer com uma tabela larga**."
     },
     "rev:marktext:v.good[0]": {
       "h": "aa8cb93075af",
@@ -165,8 +165,8 @@
       "t": "Células extras perdidas ao salvar"
     },
     "rev:marktext:compat.table.row[1].c[1]": {
-      "h": "221858d7d932",
-      "t": "Ao salvar depois de alterar um título, as células extras em linhas mais largas que os títulos foram apagadas de vez. O comando Desfazer não as recuperou."
+      "h": "0d3d5b505b5c",
+      "t": "Ao salvar depois de alterar um título, **as células extras nas linhas mais largas que os cabeçalhos foram apagadas de vez**; o comando Desfazer não as recuperou."
     },
     "rev:marktext:compat.table.row[2].c[0]": {
       "h": "d4affdb95e51",
@@ -337,8 +337,8 @@
       "t": "Hacker News, 2021"
     },
     "rev:marktext:note:mac-check": {
-      "h": "a84b0ebeae12",
-      "t": "A verificação de linha de comando do próprio Mac aceitou o Typora e rejeitou o MarkText. As notas da versão do MarkText dizem que a versão para Mac não é assinada."
+      "h": "f0f32b8beb83",
+      "t": "A verificação de linha de comando do próprio Mac aceitou o Typora e rejeitou o MarkText. A versão para Mac não é assinada."
     },
     "rev:marktext:note:slides": {
       "h": "e8d25286cf6f",
@@ -381,8 +381,8 @@
       "t": "O MarkText envia um tipo, PlantUML, para um servidor na web gerar o desenho. Você pode escolher o servidor."
     },
     "rev:marktext:note:themes": {
-      "h": "2d6f9869e158",
-      "t": "O guia do MarkText lista 33 temas."
+      "h": "e77593449800",
+      "t": "O MarkText oferece 33 temas."
     },
     "rev:marktext:note:phone": {
       "h": "948c037d1eb0",
@@ -417,8 +417,8 @@
       "t": "para anotações com links, se código aberto não for importante para você"
     },
     "orig:typora:perf.summary": {
-      "h": "a08fd0fdbdb0",
-      "t": "MarkText e Zettlr foram cronometrados um em comparação com o outro no Linux. O Typora não recebeu nota neste teste."
+      "h": "a2fe9e31d281",
+      "t": "No Linux, **o Zettlr cortou o livro e salvou mais rápido, enquanto o MarkText exportou HTML e PDF mais rápido.** O Zettlr cortou e salvou em cerca de 0.3 segundos, contra cerca de 3.6 no MarkText. O MarkText exportou HTML em menos de meio segundo, contra cerca de 4.6 no Zettlr, e PDF em cerca de 1.8 segundos, contra cerca de 5.7 no Zettlr. Nas duas exportações, cada aplicativo manteve todas as letras do livro; após o corte, restou apenas a última linha do livro, como esperado."
     },
     "orig:typora:perf.scope": {
       "h": "8d71b070db9f",

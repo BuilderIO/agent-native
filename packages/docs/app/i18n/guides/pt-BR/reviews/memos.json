@@ -5,8 +5,8 @@
       "t": "Análise do Memos: um feed privado pode substituir o Apple Notes em 2027?"
     },
     "rev:memos:edition": {
-      "h": "016b677d48d2",
-      "t": "Dezembro de 2026 · Memos 26.11.3 · Qualquer navegador, em um computador ou servidor que você administra"
+      "h": "036707e39ca5",
+      "t": "Analisado em dezembro de 2026 · Funciona em um navegador em um computador ou servidor que você administra"
     },
     "rev:memos:choice": {
       "h": "5cba897d77a6",
@@ -37,12 +37,12 @@
       "t": "Recursos"
     },
     "rev:memos:tradeoff": {
-      "h": "cf22fecad911",
-      "t": "**Você pode guardar uma foto de uma página no Memos.** Não encontramos um scanner no guia.\n\nO guia explica como desenhar em um esboço separado ou sobre uma imagem, mas não testamos isso.\n\nO Apple Notes permite digitalizar papel e escrever diretamente em uma nota."
+      "h": "02f753e703dc",
+      "t": "**O Apple Notes é melhor para papel e escrita à mão.** Ele permite digitalizar uma página e escrever diretamente em uma nota. Não encontramos documentação sobre um scanner integrado ao Memos.\n\nO Memos permite anexar uma foto e desenhar nela ou fazer um esboço separado. Não testamos as ferramentas de desenho."
     },
     "rev:memos:takeaway": {
-      "h": "2df017cfd342",
-      "t": "**Troque para o Memos se você escreve muitas notas curtas, quer mantê-las na sua própria máquina e não se importa de cuidar dela.** Continue com o Apple Notes se você compartilha listas com a família, digitaliza papel, escreve à mão ou quer notas no iPhone sem precisar configurar nada."
+      "h": "6f88293b0e63",
+      "t": "**Troque para o Memos se quiser organizar notas curtas por tag em um computador que você mesmo mantém.** Continue com o Apple Notes se você compartilha listas com a família, digitaliza documentos em papel, escreve à mão ou quer notas no iPhone sem precisar configurar nada."
     },
     "rev:memos:feedback": {
       "h": "d37e2b8fa890",
@@ -53,8 +53,8 @@
       "t": "O Memos é um fluxo privado de notas curtas com listas de tarefas, tabelas e tags, em um computador ou servidor que você administra. Veja o que envolve migrar do Apple Notes."
     },
     "rev:memos:v.intro": {
-      "h": "56631a034400",
-      "t": "**O Memos é um caderno gratuito para quem salva muitas notas curtas e as encontra por tag ou busca.** Escolha-o para listas e ideias pessoais, e mantenha o Apple Notes se sua família precisa marcar itens em conjunto."
+      "h": "7579e57ca0c7",
+      "t": "O Memos reúne notas curtas e listas de tarefas em um feed pesquisável. Ao executá-lo por conta própria, você fica responsável por **manter suas notas disponíveis e fazer backup delas**."
     },
     "rev:memos:v.good[0]": {
       "h": "c133f401f7c1",
@@ -84,6 +84,10 @@
       "h": "946deb57979b",
       "t": "**Por enquanto, mantenha o Apple Notes.** Não encontramos uma forma de importar suas notas na página de importação do Memos. Experimente com notas novas antes de migrar seu arquivo."
     },
+    "rev:memos:perf": {
+      "h": "c3336ca8e274",
+      "t": "**O Apple Notes abriu uma nota com cerca de 176,000 palavras em 0.14 segundos.** O Memos levou 0.79 segundos e o AFFiNE, 18.3. O Memos foi o mais rápido para colar o texto, levando 0.40 segundos antes de Salvar, contra 1.17 segundos no Apple Notes e 4 minutos e 51 segundos no AFFiNE. Para encontrar uma palavra, o Memos levou 0.13 segundos usando a busca do Chrome, o Apple Notes levou 0.19 e o AFFiNE, 1.86. Com notas mais curtas, o desempenho pode ser bem parecido."
+    },
     "rev:memos:method[0][0]": {
       "h": "005524f72f14",
       "t": "Os resultados de busca destacados são do Agent-Native. No Linux, o Memos rejeitou todas as dez notas Markdown publicadas do Apple Notes porque o importador espera um arquivo ZIP do Memos."
@@ -93,8 +97,8 @@
       "t": "Removemos a nota de Desenvolvimento do Apple Notes porque as atualizações de segurança da Apple indicam as versões do macOS, mas não informam quando o Notes mudou."
     },
     "rev:memos:method[2][0]": {
-      "h": "8e939fdd8600",
-      "t": "Para o Memos, consultamos a documentação, o código publicado e relatos de usuários. Tentamos importar arquivos no Apple Notes e criamos uma lista de verificação de exemplo em um Mac. Também usamos "
+      "h": "4ffd84393340",
+      "t": "Para o Memos 26.11.3, usamos a documentação, o código publicado e relatos de usuários. Tentamos importar arquivos para o Apple Notes e criamos uma lista de verificação de exemplo em um Mac. Também usamos "
     },
     "rev:memos:method[2][1]": {
       "h": "6446d3df08f0",
@@ -121,8 +125,8 @@
       "t": "O que você importa"
     },
     "rev:memos:compat.table.takeaway": {
-      "h": "66a60ae4dc0a",
-      "t": "Comece com notas curtas e novas, e mantenha seu arquivo do Apple Notes onde está."
+      "h": "75633ba39c0a",
+      "t": "**Comece com notas novas.** Mantenha seu arquivo do Apple Notes onde está."
     },
     "rev:memos:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -137,16 +141,16 @@
       "t": "Não abre as notas"
     },
     "rev:memos:compat.table.row[0].c[1]": {
-      "h": "63b5134f401b",
-      "t": "A página de importação do Memos aceita apenas um arquivo ZIP exportado pelo Memos. Tentamos importar 10 notas Markdown publicadas pelo Apple Notes no Linux, mas ele recusou todas, dizendo que não eram arquivos ZIP. Você pode colar uma nota de cada vez no editor, e o texto será salvo."
+      "h": "a60323480796",
+      "t": "**Cole o texto em uma nota por vez.** O importador espera um arquivo ZIP do Memos, então rejeitou os dez arquivos Markdown do Apple Notes no Linux."
     },
     "rev:memos:compat.table.row[1].c[0]": {
       "h": "ead77453ad19",
       "t": "Markdown e anexos"
     },
     "rev:memos:compat.table.row[1].c[1]": {
-      "h": "086f3379b824",
-      "t": "O formato de exportação salva as notas como arquivos Markdown e os anexos separadamente. Ele não inclui contas nem configurações, então faça backup do banco de dados e dos anexos antes de cada atualização."
+      "h": "ef9e29657aed",
+      "t": "O formato de exportação salva as notas como arquivos Markdown e os anexos separadamente. Ele não inclui contas nem configurações, então **faça backup do banco de dados e dos anexos** antes de cada atualização."
     },
     "rev:memos:story:find-a-note.heading": {
       "h": "a85ed7dfc746",
@@ -273,8 +277,8 @@
       "t": "O Memos pode digitalizar papel ou capturar escrita à mão?"
     },
     "rev:memos:qa[4][1]": {
-      "h": "9e2fc8e239f8",
-      "t": "Você pode desenhar um esboço, marcar uma imagem ou anexar a foto de uma página. Não testamos as ferramentas de desenho e não encontramos um scanner no guia do Memos. O Apple Notes faz as duas coisas."
+      "h": "81d0f7d68cce",
+      "t": "Você pode anexar uma foto, fazer anotações nela ou desenhar um esboço separado. Não testamos o desenho no Memos. Para digitalizar e escrever à mão diretamente em uma nota, use o Apple Notes."
     },
     "rev:memos:qa[4][2]": {
       "h": "cb356457f310",
@@ -297,12 +301,12 @@
       "t": "No Memos, você desenha em um esboço separado ou sobre uma imagem, não na própria nota. Não testamos esse recurso."
     },
     "rev:memos:note:import-folder": {
-      "h": "c23212c94798",
-      "t": "O guia da Apple diz que o Notes pode importar uma pasta inteira de arquivos Markdown. O Memos explica como restaurar os próprios backups."
+      "h": "5756fdf9e208",
+      "t": "O Apple Notes pode importar uma pasta de arquivos Markdown. O importador do Memos espera o formato de backup próprio do app."
     },
     "rev:memos:note:save-all": {
-      "h": "18ca42448518",
-      "t": "O guia da Apple descreve como exportar uma nota por vez. O formato de exportação do Memos usa arquivos Markdown para as notas e arquivos separados para os anexos."
+      "h": "dbdc06133ed5",
+      "t": "A Apple explica como exportar uma nota por vez. Uma exportação do Memos salva as notas como arquivos Markdown, com os anexos em arquivos separados."
     },
     "rev:memos:note:record-audio": {
       "h": "c3970f9a0c51",
@@ -323,6 +327,26 @@
     "orig:apple-notes:slides[1].alt": {
       "h": "4e29782be202",
       "t": "Apple Notes com #coast e #packing selecionadas e duas notas correspondentes: sexta-feira à beira-mar e piquenique no sábado"
+    },
+    "orig:apple-notes:perf.summary": {
+      "h": "c3336ca8e274",
+      "t": "**O Apple Notes abriu uma nota com cerca de 176,000 palavras em 0.14 segundos.** O Memos levou 0.79 segundos e o AFFiNE, 18.3. O Memos foi o mais rápido para colar o texto, levando 0.40 segundos antes de Salvar, contra 1.17 segundos no Apple Notes e 4 minutos e 51 segundos no AFFiNE. Para encontrar uma palavra, o Memos levou 0.13 segundos usando a busca do Chrome, o Apple Notes levou 0.19 e o AFFiNE, 1.86. Com notas mais curtas, o desempenho pode ser bem parecido."
+    },
+    "orig:apple-notes:perf.scope": {
+      "h": "be5f17cabe97",
+      "t": "Tempos medianos para uma nota com cerca de 176,000 palavras, três rodadas por app · 26 de dezembro de 2026"
+    },
+    "orig:apple-notes:perf.method": {
+      "h": "8c92ac1b9f62",
+      "t": "Medimos o Apple Notes 4.13, o AFFiNE 0.27.4 e o Memos 26.11.3 em 26 de dezembro de 2026, no mesmo Mac mini (M4, 10 núcleos, 16 GB de memória, macOS 26.6.2). Cada app recebeu o mesmo guia fictício em Markdown, com cerca de 176,000 palavras. Executamos cada tarefa três vezes, alternamos qual app começava e usamos o tempo intermediário. A primeira décima de segundo atrás do app mais rápido não desconta pontos. Tiramos capturas de tela em sequência. A diferença mediana entre as capturas foi de 19 milissegundos no Apple Notes, 22 no AFFiNE e 28 no Memos."
+    },
+    "orig:apple-notes:perf.limits": {
+      "h": "74854dbcfc59",
+      "t": "Colamos o texto em uma nota em branco e esperamos a última linha aparecer. O Apple Notes manteve os símbolos Markdown como texto. O AFFiNE transformou o texto em blocos formatados. O Memos exibiu listas e caixas de seleção no editor antes de clicarmos em Salvar. O tempo para salvar ficou fora da medição. Para abrir a nota salva, clicamos nela na lista e esperamos a primeira tela de texto aparecer. Na busca, digitamos uma palavra que aparecia uma única vez, na última linha. Depois de algumas tentativas sem cronometrar, definimos que esperaríamos a linha aparecer e a correspondência ser confirmada. Paramos na primeira captura correta que permaneceu estável por 0.2 segundos, sem contar esse tempo. O Apple Notes armazenou as notas no Mac. O Memos foi executado no mesmo Mac, no Chrome 159.0.8154.113. Um administrador aumentou o limite por memo de 8 para 1,024 KiB para comportar nosso guia de 933 KiB. O Memos não tem busca dentro de uma nota, então usamos a do Chrome. O AFFiNE foi executado offline por trás de um proxy que recusava conexões. Ele travava sempre que o encerrávamos offline, depois do fim da medição. Reabrimos cada guia salvo e conferimos a primeira e a última linha. Não encontramos nenhum trabalho perdido."
+    },
+    "orig:apple-notes:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "Como medimos e cada execução"
     },
     "gr:reviews/memos:Apple Notes:Compatibility.s": {
       "h": "888cba28dacd",
@@ -355,22 +379,6 @@
     "gr:reviews/memos:Apple Notes:Overall.st": {
       "h": "6cd49c0652e4",
       "t": "Ainda não é possível testar"
-    },
-    "gr:reviews/memos:Apple Notes:Performance.s": {
-      "h": "b16bdb85c618",
-      "t": "Não avaliamos a velocidade do Apple Notes e do Memos. Em um teste preliminar com 10.000 notas, não encontramos três tarefas que demorassem o suficiente para serem cronometradas de forma justa."
-    },
-    "gr:reviews/memos:Apple Notes:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "Não avaliado"
-    },
-    "gr:reviews/memos:Memos:Performance.s": {
-      "h": "b16bdb85c618",
-      "t": "Não avaliamos a velocidade do Apple Notes e do Memos. Em um teste preliminar com 10.000 notas, não encontramos três tarefas que demorassem o suficiente para serem cronometradas de forma justa."
-    },
-    "gr:reviews/memos:Memos:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "Não avaliado"
     }
   }
 }

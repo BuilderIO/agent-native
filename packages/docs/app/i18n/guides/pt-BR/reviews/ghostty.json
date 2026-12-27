@@ -9,8 +9,8 @@
       "t": "Verificado em dezembro de 2026 · Ghostty 1.4.0 · Mac e Linux"
     },
     "rev:ghostty:intro": {
-      "h": "9b40fcd663db",
-      "t": "O Ghostty deixa abas, painéis divididos e busca ao alcance assim que você abre um terminal. O que você perde é a ajuda do Warp: sem caixas ao redor dos comandos, sem links compartilhados e com configurações que você altera editando um arquivo de texto."
+      "h": "ecb16f7c4561",
+      "t": "O Ghostty é um terminal gratuito que abre direto no shell, com abas, painéis e busca. O restante fica por sua conta. **Se isso parece simples ou limitado depende do quanto o Warp ajuda você hoje.**"
     },
     "rev:ghostty:choice": {
       "h": "3b70a85d663a",
@@ -25,8 +25,8 @@
       "t": "Como é usar o Ghostty em comparação com o Warp?"
     },
     "rev:ghostty:body": {
-      "h": "1b813ad0fe2e",
-      "t": "O Ghostty parece familiar se você usa o Terminal no Mac. **O Warp agrupa cada comando com a saída correspondente** e coloca um agente de IA ao lado da caixa onde você digita."
+      "h": "504c787bfabc",
+      "t": "**O Ghostty parece familiar para quem usa o Terminal no Mac.** O Warp agrupa cada comando com a saída e coloca um agente de IA ao lado da área onde você digita."
     },
     "rev:ghostty:result": {
       "h": "a28c2f763c1a",
@@ -41,8 +41,8 @@
       "t": "Recursos: o Ghostty pode substituir o Warp?"
     },
     "rev:ghostty:tradeoff": {
-      "h": "db1809ab45b4",
-      "t": "O Ghostty dá conta das tarefas comuns no terminal, com abas, painéis, busca e temas. **O que você perde é a ajuda com o próprio comando.** No Ghostty, você pode clicar para mover o cursor dentro de um comando, se o seu shell oferecer suporte. O restante fica por conta do shell.\n\nNo Mac, um mod pode escrever um comando a partir de uma descrição, mas você precisa compilar o Ghostty por conta própria para usá-lo."
+      "h": "61b4feed7d34",
+      "t": "**Você abre mão da ajuda com o próprio comando.** Se o seu shell permitir, você pode clicar para mover o cursor dentro do comando. O resto fica por conta do shell.\n\nNo Mac, um mod pode escrever um comando a partir de uma descrição, mas você precisa compilar o Ghostty para usá-lo. Os comandos não ficam em caixas e não há links para compartilhar."
     },
     "rev:ghostty:takeaway": {
       "h": "a0dd0d6e168b",
@@ -65,8 +65,8 @@
       "t": "**Quase não há nada para configurar.** Você não precisa criar uma conta nem pagar, e pode começar sem alterar nenhuma configuração. As abas, os painéis e os atalhos seguem os hábitos do seu sistema, então há pouco para aprender."
     },
     "rev:ghostty:v.good[1]": {
-      "h": "1b523adab6e3",
-      "t": "**Você pode encontrar um erro em um log longo.** No Mac, a busca destaca todas as ocorrências visíveis e mostra a atual em uma cor diferente. As notas de versão do Ghostty dizem que o limite padrão do histórico é de 50 MB por terminal."
+      "h": "a598eddb2b5a",
+      "t": "**Você pode encontrar um erro em um log longo.** No Mac, a busca destaca todas as ocorrências visíveis e marca a atual com outra cor. O Ghostty informa que o limite padrão do histórico é 50 MB por terminal."
     },
     "rev:ghostty:v.good[2]": {
       "h": "514b7d1257fa",
@@ -125,8 +125,8 @@
       "t": "Seu shell e seus servidores funcionam no Ghostty?"
     },
     "rev:ghostty:compat.body": {
-      "h": "60c3204cfda9",
-      "t": "**Alguns servidores não reconhecem o Ghostty.** O guia de SSH recomenda digitar ghostty +ssh -- seguido do endereço do servidor."
+      "h": "dd04c3eac32a",
+      "t": "**Alguns servidores não reconhecem o Ghostty.** Digite ghostty +ssh seguido do endereço do servidor, como o Ghostty recomenda."
     },
     "rev:ghostty:compat.evidence": {
       "h": "22ef6e295342",
@@ -137,8 +137,8 @@
       "t": "O que você precisa fazer"
     },
     "rev:ghostty:compat.table.takeaway": {
-      "h": "66b7d090f0b4",
-      "t": "Copie os comandos do Warp Drive antes de trocar e teste o SSH uma vez."
+      "h": "1805dd9ea073",
+      "t": "**Copie os comandos do Warp Drive antes de trocar,** depois teste o SSH uma vez."
     },
     "rev:ghostty:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -177,8 +177,8 @@
       "t": "O Ghostty permite acompanhar vários trabalhos ao mesmo tempo?"
     },
     "rev:ghostty:story:panes.b[0].t[0]": {
-      "h": "8b9d5ea965a5",
-      "t": "Sim. Um servidor, um log e um agente de programação podem ficar lado a lado, e o Ghostty escurece os painéis em que você não está digitando."
+      "h": "2f094eda4fab",
+      "t": "**Sim. Um servidor, um log e um agente de programação podem ficar lado a lado**, e o Ghostty escurece os painéis em que você não está digitando."
     },
     "rev:ghostty:story:panes.b[1].t[0]": {
       "h": "f14471e4a19a",
@@ -189,8 +189,8 @@
       "t": "Uma janela do Ghostty com um log do Git à esquerda, uma lista de arquivos alterados no canto superior direito e o git status abaixo"
     },
     "rev:ghostty:story:panes.b[3].t[0]": {
-      "h": "79fae0ea32b0",
-      "t": "**Para restaurá-los depois de sair, é preciso ativar uma configuração no Mac, e isso não é possível no Linux.** No Mac, defina window-save-state como always e o Ghostty restaurará suas abas e seus painéis. O guia do Warp diz que ele reabre abas, painéis e a saída recente por padrão."
+      "h": "52e89f73837a",
+      "t": "**No Mac, é preciso ativar uma configuração para restaurá-los depois de sair. No Linux, isso não é possível.** No Mac, defina window-save-state como always e o Ghostty restaurará suas abas e painéis. Por padrão, o Warp reabre abas, painéis e saídas recentes."
     },
     "rev:ghostty:story:panes.credit[0]": {
       "h": "949b2bad4e06",
@@ -273,12 +273,12 @@
       "t": "Você pode copiar ou compartilhar o resultado de um comando?"
     },
     "rev:ghostty:story:one-result.b[0].t[0]": {
-      "h": "741fa8f05030",
-      "t": "Você pode copiá-lo, mas **o Ghostty não cria um link para enviar.** Com a integração de shell, mantenha Command pressionado no Mac ou Ctrl no Linux e clique três vezes para selecionar a saída. O Bash que vem com o macOS precisa ter a integração ativada manualmente, e o guia do Ghostty explica como."
+      "h": "99291f5e2401",
+      "t": "**Você pode copiar o resultado de um comando, mas o Ghostty não cria um link para compartilhar.** Com a integração com o shell, mantenha Command pressionado no Mac ou Ctrl no Linux e clique três vezes para selecionar a saída. No macOS, é preciso ativar manualmente a integração com o Bash que vem incluído."
     },
     "rev:ghostty:story:one-result.b[1].t[0]": {
-      "h": "8035686e898d",
-      "t": "Para compartilhar com um colega, cole o resultado em um e-mail ou documento. As notas de lançamento do Ghostty dizem que as cores são mantidas."
+      "h": "4e968a77eea2",
+      "t": "Para compartilhar com um colega, cole o conteúdo em um e-mail ou documento. As cores são copiadas junto com o texto."
     },
     "rev:ghostty:story:one-result.b[2].t[0]": {
       "h": "293a079f3f7b",
@@ -333,8 +333,8 @@
       "t": "para Mac"
     },
     "rev:ghostty:story:quick-terminal.b[3].t[0]": {
-      "h": "0c3df7621f57",
-      "t": "No Linux, depende do seu ambiente de desktop. O guia do Ghostty lista alguns ambientes Wayland, incluindo KDE, mas o recurso não funciona no GNOME nem no X11."
+      "h": "34430b2ebd0d",
+      "t": "No Linux, depende do ambiente de desktop. O Ghostty lista alguns ambientes Wayland, incluindo o KDE, mas não funciona no GNOME nem no X11."
     },
     "rev:ghostty:story:quick-terminal.b[4].t[0]": {
       "h": "0b016b2996cf",
@@ -357,8 +357,8 @@
       "t": "É preciso editar um arquivo para mudar as configurações do Ghostty?"
     },
     "rev:ghostty:story:settings.b[0].t[0]": {
-      "h": "1d3808105feb",
-      "t": "Por enquanto, sim. Uma janela de configurações está planejada, mas ainda não está disponível."
+      "h": "f618ef9ee5db",
+      "t": "**Por enquanto, sim.** Há uma janela de configurações planejada, mas ela ainda não está disponível."
     },
     "rev:ghostty:story:settings.b[1].t[0]": {
       "h": "85b8476c482f",

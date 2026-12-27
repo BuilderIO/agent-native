@@ -5,12 +5,12 @@
       "t": "Avaliação do PhotoCraft 2027: ele pode substituir o Photoshop?"
     },
     "rev:photocraft:edition": {
-      "h": "cb4708307641",
-      "t": "Testado em dezembro de 2026 · PhotoCraft 0.24.6 (web e Mac) · Alfa inicial"
+      "h": "d32ce03a076a",
+      "t": "Avaliado em dezembro de 2026 · Alfa inicial"
     },
     "rev:photocraft:intro": {
-      "h": "e30d424c97e7",
-      "t": "PhotoCraft é um editor gratuito para fotos e artes em camadas. Ele atende a projetos pessoais em que você tem tempo para conferir um PSD antes de compartilhá-lo."
+      "h": "35dab5d9de52",
+      "t": "O PhotoCraft é um editor gratuito para fotos e gráficos em camadas. **Você pode devolver um PSD ao cliente** com o texto, os recortes e os efeitos prontos para outra revisão?"
     },
     "rev:photocraft:choice": {
       "h": "8b24839d118a",
@@ -29,12 +29,12 @@
       "t": "**Os atalhos de pincel e movimentação são iguais aos do Photoshop, e cada camada fica ao lado da sua máscara.** Você pode começar a editar sem reaprender o básico."
     },
     "rev:photocraft:result": {
-      "h": "12e0f4f0ae9c",
-      "t": "Get instala o app web, onde conferimos os modelos do Photoshop. Usamos o app para Mac no pôster, nos pincéis, nas máscaras e nos recortes."
+      "h": "b33a2072188d",
+      "t": "Você pode fechar um projeto, voltar a ele e continuar pintando na mesma máscara."
     },
     "rev:photocraft:snag": {
-      "h": "2833b129968a",
-      "t": "Conseguimos reabrir um projeto e pintar de novo na mesma máscara. Porém, uma máscara que desativamos ainda parecia ativa até reabrirmos o projeto, embora a exportação estivesse correta."
+      "h": "b2a5e8c5de52",
+      "t": "No Mac, uma máscara que desativamos ainda parecia ativa até reabrirmos o projeto. A imagem exportada estava correta."
     },
     "rev:photocraft:proof": {
       "h": "e2f90bee2916",
@@ -45,8 +45,8 @@
       "t": "Recursos"
     },
     "rev:photocraft:tradeoff": {
-      "h": "d63f18993049",
-      "t": "Curvas, máscaras e modos de mesclagem dão conta dos ajustes de cor do dia a dia. **É mais difícil fazer retoques em lote** porque os plug-ins do Photoshop não carregam e as ações podem parar em um comando não compatível."
+      "h": "46b07b247503",
+      "t": "**Confira suas ações de retoque antes de trocar.** Curvas, máscaras e modos de mesclagem atendem às tarefas diárias de ajuste de cor, mas os plug-ins do Photoshop não carregam e um comando incompatível pode interromper uma ação."
     },
     "rev:photocraft:takeaway": {
       "h": "786c1d2d26c5",
@@ -61,16 +61,16 @@
       "t": "O PhotoCraft traz o layout, os atalhos e o fluxo de trabalho com PSD do Photoshop para um editor gratuito em alfa inicial, sem plug-ins do Photoshop, Preenchimento Generativo ou recortes limpos com um clique."
     },
     "rev:photocraft:v.intro": {
-      "h": "2dca632caa1d",
-      "t": "PhotoCraft é um editor gratuito para retocar fotos e combinar imagens e texto em camadas. **É uma boa opção para projetos pessoais** se você consegue trabalhar sem os plug-ins do Photoshop e o Preenchimento Generativo."
+      "h": "35dab5d9de52",
+      "t": "O PhotoCraft é um editor gratuito para fotos e gráficos em camadas. **Você pode devolver um PSD ao cliente** com o texto, os recortes e os efeitos prontos para outra revisão?"
     },
     "rev:photocraft:v.good[0]": {
       "h": "a7d9f876dda5",
       "t": "**Um colega ainda pode editar textos simples no Photoshop.** O nome da cidade que alteramos em um pôster continuou editável quando enviamos o PSD de volta."
     },
     "rev:photocraft:v.good[1]": {
-      "h": "0578f57ea4c4",
-      "t": "**PhotoCraft é gratuito e de código aberto, sem exigir uma conta.** Seus criadores oferecem versões para Mac, Windows e Linux e dizem que você pode trabalhar offline."
+      "h": "6dadcd6877bc",
+      "t": "**PhotoCraft é gratuito e de código aberto, sem necessidade de conta.** Você pode trabalhar offline no Mac, Windows e Linux."
     },
     "rev:photocraft:v.bad[0]": {
       "h": "0a15607b97bf",
@@ -217,8 +217,8 @@
       "t": "Imagem do Photoshop: o título é uma imagem neste arquivo, então, para mudar o texto, é preciso substituir as letras."
     },
     "rev:photocraft:cred[0].text": {
-      "h": "27fc02f7fe23",
-      "t": "Os clipes de matiz e brilho mostram a edição web do PhotoCraft."
+      "h": "f75cd37437c4",
+      "t": "Os clipes de matiz e brilho mostram a versão disponível aqui."
     },
     "rev:photocraft:compat.heading": {
       "h": "5142c9bd3efd",
@@ -353,8 +353,8 @@
       "t": "A estrela removida no PhotoCraft"
     },
     "rev:photocraft:story:removing-objects.b[4].t[0]": {
-      "h": "54ff74c97711",
-      "t": "O PhotoCraft não tem Preenchimento Generativo próprio, então você não pode digitar um comando para adicionar um objeto ou ampliar uma cena. A "
+      "h": "c69c1b3a9b02",
+      "t": "**O PhotoCraft não tem Preenchimento Generativo próprio**, então você não pode digitar um comando para adicionar um objeto ou ampliar uma cena. O "
     },
     "rev:photocraft:story:removing-objects.b[4].t[1]": {
       "h": "06471c99e112",
@@ -364,13 +364,13 @@
       "h": "ebc0c9edfa30",
       "t": " ainda estava aberta em dezembro de 2026. "
     },
-    "rev:photocraft:story:removing-objects.b[4].t[3]": {
+    "rev:photocraft:story:removing-objects.b[5].t[0]": {
       "h": "cbccc3ad7aa2",
       "t": "OpenFill"
     },
-    "rev:photocraft:story:removing-objects.b[4].t[4]": {
+    "rev:photocraft:story:removing-objects.b[5].t[1]": {
       "h": "ea35374a3718",
-      "t": ", um complemento gratuito em versão beta, diz que consegue fazer as duas coisas em uma placa de vídeo recente ou em um Mac com Apple silicon. Não o testamos, e o guia só lista versões do PhotoCraft até a 0.23."
+      "t": ", um complemento gratuito em versão beta, diz que pode fazer as duas coisas em uma placa de vídeo recente ou em um Mac com Apple silicon. Não testamos o complemento, e o guia lista apenas versões do PhotoCraft até a 0.23."
     },
     "rev:photocraft:story:removing-objects.credit[0]": {
       "h": "94d6a11f3fd4",
@@ -541,8 +541,8 @@
       "t": "Veja a comparação de tipografia"
     },
     "orig:photoshop:plans": {
-      "h": "f62b7c325b25",
-      "t": "O plano Fotografia da Adobe inclui Photoshop e Lightroom por $19.99 por mês em um plano anual dos EUA, com cobrança mensal. Se você mantém esse plano pelo Lightroom, trocar de editor não gera economia. Preços conferidos em dezembro de 2026."
+      "h": "203c94b75c74",
+      "t": "O plano Fotografia da Adobe inclui Photoshop e Lightroom por **$19.99 por mês** nos EUA, com cobrança mensal e compromisso anual.\n\nSe você mantiver esse plano para usar o Lightroom, trocar de editor de fotos não vai gerar economia. Preços consultados em dezembro de 2026."
     },
     "orig:photoshop:guideLink": {
       "h": "90710b6964b9",

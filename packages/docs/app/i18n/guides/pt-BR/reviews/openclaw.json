@@ -41,8 +41,8 @@
       "t": "**A edição instalada pelo Get desativa os apps de agendamento e chat; o download próprio do OpenClaw inclui os dois.** A documentação do Manus mostra como editar slides e sites no aplicativo, mas não encontramos um editor parecido no guia do OpenClaw."
     },
     "rev:openclaw:takeaway": {
-      "h": "419d3e40a296",
-      "t": "**Escolha a versão completa do OpenClaw se quiser gerenciar tarefas recorrentes por conta própria.** Experimente uma rotina e confira a cobrança antes de adicionar outras.\n\n**Continue com o Manus se precisar que o trabalho continue enquanto seu laptop estiver em repouso** e não tiver outro computador ligado. O guia explica como as tarefas são executadas na nuvem."
+      "h": "bc9de631cc84",
+      "t": "**Escolha a versão completa do OpenClaw se quiser gerenciar tarefas recorrentes por conta própria.** Experimente uma rotina e confira a conta antes de adicionar outras.\n\n**Continue com o Manus se precisar que o trabalho continue enquanto seu laptop estiver em suspensão** e não tiver outro computador ligado. O Manus executa as tarefas na nuvem."
     },
     "rev:openclaw:feedback": {
       "h": "c82eea3608d0",
@@ -57,32 +57,36 @@
       "t": "O OpenClaw executa um assistente de IA em um computador que você gerencia. A versão escolhida determina se ele pode trabalhar com agendamentos."
     },
     "rev:openclaw:v.intro": {
-      "h": "02a9f51f7f72",
-      "t": "**Para tarefas recorrentes, escolha o download oficial do OpenClaw.** A versão disponível no Agent-Native vem com agendamentos e apps de chat desativados.\n\nEm qualquer uma das versões, você escolhe o modelo, paga as taxas de uso e decide a que o assistente pode acessar. O Manus cuida do computador para você."
+      "h": "c224a34279e5",
+      "t": "O OpenClaw é um assistente gratuito que funciona no seu próprio computador, com o modelo que você escolher. Se quiser encontrar um relatório pronto todas as manhãs, pense em **o que acontece enquanto seu laptop está em modo de repouso**."
     },
     "rev:openclaw:v.good[0]": {
       "h": "0b5ad8bb01c5",
       "t": "**A versão completa pode enviar atualizações para apps de chat.** A documentação do OpenClaw explica como conectá-lo ao WhatsApp, iMessage e Discord."
     },
     "rev:openclaw:v.good[1]": {
-      "h": "83442c2e0078",
-      "t": "**Você escolhe onde o modelo é executado.** O guia do OpenClaw explica como usar modelos no seu próprio computador ou hospedados por um provedor."
+      "h": "b89af00ab0f0",
+      "t": "**Você escolhe onde o modelo é executado.** Os modelos podem ser executados no seu próprio computador ou em um provedor escolhido por você."
     },
     "rev:openclaw:v.good[2]": {
       "h": "45f59c2c2ca2",
       "t": "**Você pode ler e editar a memória dele.** O OpenClaw guarda anotações em arquivos que você controla, para que possa acompanhar as alterações no controle de versão."
     },
     "rev:openclaw:v.bad[0]": {
-      "h": "ce18ab5235ce",
-      "t": "**“Ask me” ainda permite editar arquivos na pasta de trabalho.** Ele pode modificar arquivos nessa pasta, e tarefas agendadas precisam de verificações de permissão separadas."
+      "h": "2ada48748ff8",
+      "t": "**Esta versão é reduzida.** A versão do Agent-Native vem com os agendamentos e os apps de conversa desativados. Você paga pelo uso do modelo e decide a que o assistente pode acessar."
     },
     "rev:openclaw:v.bad[1]": {
-      "h": "f2c369c8f737",
-      "t": "**Você cuida do computador e das atualizações.** As tarefas agendadas precisam de um computador ligado. Uma pessoa que desistiu relatou: “a cada atualização, algo quebrava”."
+      "h": "ce18ab5235ce",
+      "t": "**“Ask me” ainda permite editar arquivos na pasta de trabalho.** O assistente pode modificá-los, e tarefas agendadas exigem verificações de permissão separadas."
     },
     "rev:openclaw:v.bad[2]": {
+      "h": "f2c369c8f737",
+      "t": "**Você cuida do computador e das atualizações.** As tarefas agendadas exigem que o computador fique ligado. Um usuário que desistiu relatou: “a cada atualização, alguma coisa quebrava”."
+    },
+    "rev:openclaw:v.bad[3]": {
       "h": "eca4f1ad92ce",
-      "t": "**Você mesmo faz os ajustes finais.** O Manus inclui editores na tela para slides e sites, mas não encontramos um editor visual equivalente na documentação do OpenClaw."
+      "t": "**Você mesmo faz os ajustes finais.** O Manus inclui editores na tela para slides e sites, enquanto não encontramos nenhum editor visual equivalente na documentação do OpenClaw."
     },
     "rev:openclaw:win.alt": {
       "h": "a14abee8aca8",
@@ -153,8 +157,8 @@
       "t": "Precisa ser configurado novamente"
     },
     "rev:openclaw:compat.table.row[2].c[1]": {
-      "h": "8de8d1964c77",
-      "t": "Conecte as contas outra vez e configure os agendamentos novamente. A versão do Agent-Native desativa os agendamentos e os apps de chat."
+      "h": "0aa5fa2dbb79",
+      "t": "**Conecte as contas novamente e configure os agendamentos de novo**; a versão do Agent-Native desativa os agendamentos e os apps de conversa."
     },
     "rev:openclaw:story:research.heading": {
       "h": "6ff2876045f4",
@@ -165,8 +169,8 @@
       "t": "**Ele pode reunir os dados, mas o Manus é melhor para apresentá-los.** Um exemplo na documentação do OpenClaw compara o custo de visitar duas cidades e depois acompanha as tarifas."
     },
     "rev:openclaw:story:research.b[1].t[0]": {
-      "h": "983f0fd1a102",
-      "t": "O guia do Manus mostra como editar slides no aplicativo, e não encontramos um editor parecido no guia do OpenClaw."
+      "h": "56a8fd8ab9f3",
+      "t": "O Manus inclui editores visuais de slides e sites; não encontramos um editor visual equivalente no OpenClaw."
     },
     "rev:openclaw:story:research.b[2].img[0].alt": {
       "h": "90cd7585fb80",
@@ -257,8 +261,8 @@
       "t": "Com acesso total, o assistente pode alterar arquivos e executar comandos sem pedir autorização. **Escolha “Read only” para limitar as ferramentas de arquivos à leitura, sem alterações.**"
     },
     "rev:openclaw:story:permissions.b[1].t[0]": {
-      "h": "ca0d99453d40",
-      "t": "**“Ask me” ainda permite algumas alterações.** O guia do OpenClaw diz que ele pode editar arquivos na pasta de trabalho e executar comandos que você já autorizou."
+      "h": "015a8f7e7083",
+      "t": "**“Ask me” ainda permite algumas alterações.** Ele pode editar arquivos na pasta de trabalho e executar comandos que você já autorizou."
     },
     "rev:openclaw:story:permissions.b[2].t[0]": {
       "h": "c3438ddd3881",

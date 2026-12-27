@@ -9,8 +9,8 @@
       "t": "Testado em dezembro de 2026 na web, sem fazer login"
     },
     "rev:stackedit:intro": {
-      "h": "4486d88c3dad",
-      "t": "O StackEdit é um editor de Markdown gratuito no navegador, ideal para textos curtos que você consegue terminar em uma única aba. Você escreve à esquerda enquanto a página pronta aparece ao lado, o que facilita encontrar erros."
+      "h": "fb34884a3b31",
+      "t": "O StackEdit é um editor Markdown gratuito no navegador, ideal para textos curtos que você pode concluir em uma única aba. Você escreve à esquerda enquanto **a página final é montada ao lado**, facilitando a identificação de erros."
     },
     "rev:stackedit:choice": {
       "h": "e1d290ea0a7f",
@@ -53,8 +53,8 @@
       "t": "O StackEdit é um editor Markdown gratuito que funciona no navegador, com o texto e a página pronta lado a lado. É nos documentos longos e nas imagens salvas junto com o texto que ele difere do Typora."
     },
     "rev:stackedit:v.intro": {
-      "h": "4fb29b574e7a",
-      "t": "**O StackEdit é ideal para um texto curto que você consegue terminar em uma aba do navegador.** Guarde o original de qualquer texto mais longo.\n\nArquivos com mais de cerca de 250,000 caracteres podem perder o final, e uma cópia salva não recupera o texto que sumiu."
+      "h": "a968fbe54391",
+      "t": "O StackEdit é um editor de Markdown gratuito que funciona no navegador, com a página pronta ao lado do texto. É prático para uma publicação rápida. Em um texto longo, **o último parágrafo é o que você deve conferir**."
     },
     "rev:stackedit:v.good[0]": {
       "h": "e3017edfc008",
@@ -69,8 +69,8 @@
       "t": "**Você pode escrever equações junto com o texto.** A extensão de matemática do StackEdit transforma comandos LaTeX em fórmulas na prévia."
     },
     "rev:stackedit:v.bad[0]": {
-      "h": "0d472d8cc425",
-      "t": "**Arquivos longos podem perder o final.** Os documentos têm limite de 250,000 caracteres, então confira o último parágrafo antes de substituir o original."
+      "h": "0092a1f5e47d",
+      "t": "**Arquivos longos podem perder o final.** Os documentos têm limite de 250.000 caracteres, então confira o último parágrafo antes de substituir o original. Uma cópia salva não recupera o texto perdido."
     },
     "rev:stackedit:v.bad[1]": {
       "h": "9bb4c85a5a28",
@@ -129,8 +129,8 @@
       "t": "Corte em 250,000 caracteres"
     },
     "rev:stackedit:compat.table.row[1].c[1]": {
-      "h": "281ce843e3de",
-      "t": "Sem fazer login, arquivos longos mantêm apenas os primeiros 250,000 caracteres. Confira o final antes de substituir o original."
+      "h": "617de684a99c",
+      "t": "Quando você não está conectado, arquivos longos mantêm apenas os primeiros 250.000 caracteres. **Confira o final antes de substituir o original**."
     },
     "rev:stackedit:compat.table.row[2].c[0]": {
       "h": "3a574e3ebd11",
@@ -145,8 +145,8 @@
       "t": "Vários problemas nos arquivos de teste"
     },
     "rev:stackedit:compat.table.row[3].c[1]": {
-      "h": "39218e195288",
-      "t": "Em um arquivo, os quatro diagramas Mermaid apareceram como código. Uma fórmula foi substituída por uma mensagem de erro, e uma caixa de nota do GitHub mostrou a marcação original. (c) virou © e dois pontos viraram três. Alguns links HTML pareciam texto puro, e um exemplo de botão estava ausente."
+      "h": "d36065d21773",
+      "t": "Em um arquivo, **os quatro diagramas Mermaid apareceram como código**. Uma fórmula foi substituída por uma mensagem de erro, e uma caixa de nota do GitHub mostrou o marcador bruto. (c) virou © e dois pontos viraram três. Alguns links HTML pareciam texto simples, e faltava um exemplo de botão."
     },
     "rev:stackedit:compat.table.row[4].c[0]": {
       "h": "c72e877439d8",
@@ -361,8 +361,8 @@
       "t": "para notas com links, se código aberto não for importante para você"
     },
     "orig:typora:perf.summary": {
-      "h": "a08fd0fdbdb0",
-      "t": "MarkText e Zettlr foram cronometrados e comparados no Linux. O Typora não recebeu uma nota neste teste."
+      "h": "a2fe9e31d281",
+      "t": "No Linux, **o Zettlr cortou o livro e salvou mais rápido, enquanto o MarkText exportou HTML e PDF mais rápido.** O Zettlr cortou e salvou em cerca de 0.3 segundos, contra cerca de 3.6 no MarkText. O MarkText exportou HTML em menos de meio segundo, contra cerca de 4.6 no Zettlr, e PDF em cerca de 1.8 segundos, contra cerca de 5.7 no Zettlr. Nas duas exportações, cada aplicativo manteve todas as letras do livro; depois da tarefa de corte, só restou a última linha do livro, como esperado."
     },
     "orig:typora:perf.scope": {
       "h": "8d71b070db9f",

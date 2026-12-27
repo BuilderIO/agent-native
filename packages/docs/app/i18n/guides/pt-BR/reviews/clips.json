@@ -25,24 +25,24 @@
       "t": "Assim como no Loom, **você grava a tela, para e envia um link.**\n\n**Cada gravação tem sua própria página**, onde as pessoas podem reagir ou comentar em um momento específico do vídeo."
     },
     "rev:clips:result": {
-      "h": "471fdf5c6d15",
-      "t": "Você pode cortar e dividir gravações na linha do tempo de graça. O armazenamento e os recursos de IA podem ter custo adicional."
+      "h": "0244c9947af8",
+      "t": "**Você pode cortar e dividir gravações na linha do tempo de graça.** O armazenamento e os recursos de IA podem ter custo extra."
     },
     "rev:clips:snag": {
-      "h": "68c930ef2121",
-      "t": "Não encontramos um app do Clips para celular que grave a tela."
+      "h": "23bc2ffa8258",
+      "t": "**Continue usando o Loom para demonstrações pelo celular.** Não encontramos um app do Clips para gravar a tela do celular."
     },
     "rev:clips:comparison": {
       "h": "5697d03daef4",
       "t": "Recursos"
     },
     "rev:clips:tradeoff": {
-      "h": "9d63088e91db",
-      "t": "O Loom armazena seus vídeos para você.\n\n**O Clips permite cortar gravações e adicionar senhas de graça.**\n\nA extensão gratuita do Clips para Chrome pode incluir registros do navegador em relatórios de bugs. O Loom cobra por esses recursos.\n\nO Loom gera transcrições em todos os planos. O Clips tenta transcrever primeiro no seu dispositivo e pode usar créditos de IA como alternativa."
+      "h": "1902245bf634",
+      "t": "O Loom armazena seus vídeos para você.\n\n**No Clips, você pode cortar gravações e adicionar senhas de graça.** A extensão gratuita do Chrome pode incluir registros do navegador nos relatórios de bugs. O Loom cobra por esses recursos.\n\nO Loom gera transcrições em todos os planos. O Clips tenta transcrever primeiro no seu dispositivo e pode usar créditos de IA como alternativa."
     },
     "rev:clips:takeaway": {
-      "h": "bcffea5511ca",
-      "t": "**Experimente o Agent-Native Clips se você atingiu o limite de 25 vídeos do Loom ou só paga para cortar gravações.** Grave um passo a passo típico e confira se consegue baixá-lo antes de transferir sua biblioteca.\n\n**Continue com o Loom se você grava no celular ou prefere que o armazenamento fique por conta do serviço.** Se sua equipe depende de transcrições, confira no Clips uma gravação da sua própria voz antes de trocar."
+      "h": "8c5bc09b5741",
+      "t": "**Experimente o Agent-Native Clips se você chegou ao limite de 25 vídeos do Loom ou só paga para cortar vídeos ou adicionar senhas.** Você mesmo conecta o armazenamento dos seus vídeos, e o app ainda está na versão beta.\n\nGrave uma demonstração típica e confira se consegue baixá-la antes de migrar sua biblioteca.\n\n**Continue com o Loom se você grava no celular ou quer deixar o armazenamento por conta do serviço.** Se sua equipe depende de transcrições, confira uma gravação da sua própria voz no Clips antes de trocar."
     },
     "rev:clips:feedback": {
       "h": "431275d8832f",
@@ -53,8 +53,8 @@
       "t": "O Agent-Native Clips permite cortar gravações de tela de graça. Veja quando vale a pena configurar seu próprio armazenamento e quando é melhor continuar com o Loom."
     },
     "rev:clips:v.intro": {
-      "h": "d537017a8d6c",
-      "t": "O Agent-Native Clips grava sua tela e cria uma página para compartilhar, com comentários e reações. **É uma boa opção se você só paga pelo Loom para cortar vídeos ou adicionar senhas**, porque aqui os dois recursos são gratuitos.\n\nVocê precisa conectar o armazenamento dos seus vídeos por conta própria, e o app ainda está em beta. Nós criamos o Agent-Native Clips."
+      "h": "18dd59661991",
+      "t": "Grave sua tela, corte o trecho atrapalhado do começo e envie um link, tudo de graça. O Agent-Native Clips, que nós desenvolvemos, não cobra para cortar vídeos nem adicionar senhas, ao contrário do Loom. **O que você precisa fazer por conta própria?**"
     },
     "rev:clips:v.good[0]": {
       "h": "010ff3e107ae",
@@ -133,8 +133,8 @@
       "t": "Antes de remover qualquer coisa do Loom, confira se o link importado copiou o arquivo MP4 para seu armazenamento ou apenas incorporou um player."
     },
     "rev:clips:compat.table.caption": {
-      "h": "ac8742d4b2c9",
-      "t": "O Clips abriu as gravações de tela MP4 comuns que testamos, mas nenhuma era do Loom. As opções do Loom mencionadas acima vêm da documentação e não as testamos."
+      "h": "78a3cd0193e2",
+      "t": "O Clips abriu as gravações de tela comuns em MP4 que testamos, mas nenhuma veio do Loom. Não testamos as opções do Loom mencionadas acima."
     },
     "rev:clips:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -145,24 +145,24 @@
       "t": "O que esperar"
     },
     "rev:clips:compat.table.row[0].c[0]": {
-      "h": "d168ccf21c47",
-      "t": "Documentado, não testado"
+      "h": "51e3a01219f2",
+      "t": "Não testado"
     },
     "rev:clips:compat.table.row[0].c[1]": {
       "h": "1033f408ca53",
       "t": "Ao colar um URL público do Loom, um arquivo MP4 para baixar é copiado para seu armazenamento conectado."
     },
     "rev:clips:compat.table.row[1].c[0]": {
-      "h": "e5899ff42cd8",
-      "t": "Apenas incorpora o vídeo (documentado)"
+      "h": "aaedd152d741",
+      "t": "Somente incorporações (não testado)"
     },
     "rev:clips:compat.table.row[1].c[1]": {
-      "h": "8f3b5195c1cb",
-      "t": "Reproduz o vídeo do Loom sem copiá-lo, então você não pode editá-lo no Clips."
+      "h": "519b29a6dd48",
+      "t": "Reproduz o vídeo do Loom em vez de copiá-lo, então **você não pode editá-lo no Clips**."
     },
     "rev:clips:compat.table.row[2].c[0]": {
-      "h": "d168ccf21c47",
-      "t": "Documentado, não testado"
+      "h": "51e3a01219f2",
+      "t": "Não testado"
     },
     "rev:clips:compat.table.row[2].c[1]": {
       "h": "8db1eac2f209",
@@ -173,24 +173,20 @@
       "t": "Posso cortar um erro do começo ou do fim?"
     },
     "rev:clips:story:fix-a-mistake.b[0].t[0]": {
-      "h": "11a3f54eef76",
-      "t": "**Sim, e cortar é grátis.** Os trechos cortados continuam na linha do tempo em cinza, para que você possa recuperá-los."
+      "h": "c5028de8927f",
+      "t": "**Sim, e, ao contrário do Loom, cortar vídeos é grátis.** Os trechos cortados ficam em cinza na linha do tempo, para que você possa recuperá-los."
     },
     "rev:clips:story:fix-a-mistake.b[1].t[0]": {
-      "h": "a1c3e9925578",
-      "t": "O Loom cobra pelo corte de vídeos."
+      "h": "657f4b32ea5c",
+      "t": "**O corte só altera o que é reproduzido.** Os trechos cortados continuam no arquivo original. Se eles mostrarem algo privado, exporte o vídeo editado, confira e compartilhe uma nova cópia enviada."
     },
     "rev:clips:story:fix-a-mistake.b[2].t[0]": {
-      "h": "657f4b32ea5c",
-      "t": "**O corte só altera o que é reproduzido.** Os trechos cortados continuam no arquivo original. Se eles mostrarem algo privado, exporte o vídeo editado, confira o resultado e compartilhe um novo upload desse vídeo."
-    },
-    "rev:clips:story:fix-a-mistake.b[3].t[0]": {
       "h": "375ad65be041",
       "t": "O editor ainda está em prévia e precisa ser ativado."
     },
-    "rev:clips:story:fix-a-mistake.b[4].img[0].alt": {
+    "rev:clips:story:fix-a-mistake.b[3].img[0].alt": {
       "h": "1bfc7d95b343",
-      "t": "O editor do Agent-Native Clips, com o início e o fim da gravação em cinza na linha do tempo"
+      "t": "O editor do Agent-Native Clips, com o começo e o fim de uma gravação em cinza na linha do tempo"
     },
     "rev:clips:story:hide-private-details.heading": {
       "h": "7300bf7f996b",
@@ -297,8 +293,8 @@
       "t": "Há um limite para a duração da gravação?"
     },
     "rev:clips:qa[4][1]": {
-      "h": "55be72d803e2",
-      "t": "**Não encontramos um limite fixo, mas seu armazenamento pode ter um.** As notas de versão do Clips mencionam gravações com mais de cinco minutos.\n\nNão testamos uma gravação longa, então faça uma gravação completa e baixe o arquivo para conferir antes de confiar no app."
+      "h": "f95d2f7fc4d6",
+      "t": "**Não encontramos um limite fixo, mas pode haver um limite de armazenamento.** O Clips pode gravar por mais tempo do que os cinco minutos permitidos no plano gratuito do Loom.\n\nNão testamos uma gravação longa, então faça uma gravação completa e baixe o vídeo antes de contar com esse recurso."
     },
     "rev:clips:qa[4][2]": {
       "h": "8b78c2dc025a",

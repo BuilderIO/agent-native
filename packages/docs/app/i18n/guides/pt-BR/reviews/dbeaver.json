@@ -8,10 +8,6 @@
       "h": "5b8f82afd649",
       "t": "Testado em dezembro de 2026"
     },
-    "rev:dbeaver:intro": {
-      "h": "9b15c151d8ba",
-      "t": "O DBeaver Community tem espaço para duas tabelas e a consulta que as combina. É uma aba a mais do que a versão gratuita do TablePlus permite. Se você está migrando do DataGrip, o que acontece quando precisa renomear uma coluna em várias consultas?"
-    },
     "rev:dbeaver:choice": {
       "h": "eb14abe23100",
       "t": "Uma alternativa gratuita e de código aberto ao DataGrip e ao TablePlus"
@@ -41,8 +37,8 @@
       "t": "Recursos"
     },
     "rev:dbeaver:tradeoff": {
-      "h": "7a0edddae977",
-      "t": "**O DBeaver Community compara esquemas de graça.** Para gerar um script que os deixe iguais ou verificar se duas tabelas têm as mesmas linhas, você precisa do Enterprise ou do Ultimate.\n\nO DataGrip inclui as duas ferramentas."
+      "h": "0c564ae4d491",
+      "t": "**O DBeaver Community mostra onde dois esquemas de banco de dados são diferentes.** Para gerar o SQL que os deixa iguais, você precisa do Enterprise ou Ultimate.\n\nEssas edições também podem verificar se duas tabelas têm as mesmas linhas. O DataGrip inclui as duas ferramentas."
     },
     "rev:dbeaver:takeaway": {
       "h": "6310a5f6dfd3",
@@ -57,8 +53,8 @@
       "t": "O DBeaver Community é um editor SQL gratuito que reúne vários bancos de dados em uma janela. Ele desenha linhas entre as tabelas e mostra as alterações em SQL antes de executá-las. Renomear uma coluna em várias consultas exige cuidado, e os gráficos dos resultados das consultas são um recurso pago."
     },
     "rev:dbeaver:v.intro": {
-      "h": "2d372174c394",
-      "t": "**O DBeaver Community é um aplicativo de banco de dados gratuito para escrever SQL, explorar tabelas e conferir edições no trabalho.** O DataGrip ajuda mais quando você renomeia colunas em várias consultas, e o TablePlus exibe gráficos ao lado dos resultados."
+      "h": "4b05f0547538",
+      "t": "O DBeaver Community permite explorar tabelas, escrever SQL e editar linhas em uma única janela. Antes de salvar, **você consegue saber exatamente quais dados serão alterados?**"
     },
     "rev:dbeaver:v.good[0]": {
       "h": "07918c6c7162",
@@ -153,8 +149,8 @@
       "t": "Listado no guia de importação do DBeaver"
     },
     "rev:dbeaver:compat.table.row[0].c[1]": {
-      "h": "6450af89c13c",
-      "t": "O guia aborda conexões. Você precisará informar as senhas e chaves SSH separadamente. Não testamos a importação."
+      "h": "f44c15460015",
+      "t": "O guia aborda conexões. Você precisará **informar senhas e chaves SSH separadamente**. Não testamos a importação."
     },
     "rev:dbeaver:compat.table.row[1].c[0]": {
       "h": "7623b3d1fa6b",
@@ -169,8 +165,8 @@
       "t": "Nenhuma lista de consultas afetadas encontrada"
     },
     "rev:dbeaver:compat.table.row[2].c[1]": {
-      "h": "1384bc6f2223",
-      "t": "Procure você mesmo o nome antigo no SQL salvo."
+      "h": "14ad532811cc",
+      "t": "**Pesquise você mesmo o nome antigo nos SQLs salvos**."
     },
     "rev:dbeaver:qa[0][0]": {
       "h": "554cbe80a9a0",
@@ -201,8 +197,8 @@
       "t": "O DBeaver é bom para arquivos SQLite e DuckDB?"
     },
     "rev:dbeaver:qa[2][1]": {
-      "h": "9533b81912b2",
-      "t": "**O DBeaver Community abre os dois.** Um usuário conta que se conectou ao DuckDB para combinar arquivos CSV e Excel com SQL. Sobre o SQLite, um usuário relata que precisou atualizar a conexão para ver as alterações."
+      "h": "76251a853cab",
+      "t": "**O DBeaver Community abre os dois.** Uma pessoa juntou arquivos CSV e Excel usando o DuckDB, enquanto outra precisou atualizar uma conexão SQLite para ver as alterações."
     },
     "rev:dbeaver:qa[2][2]": {
       "h": "c5e90b0c1539",
@@ -213,8 +209,8 @@
       "t": "Posso deixar o DBeaver menos carregado?"
     },
     "rev:dbeaver:qa[3][1]": {
-      "h": "c4ba60e48e9a",
-      "t": "**Sim. Você pode ocultar os botões da barra de ferramentas que não usa.** Escolha Customize Perspective no menu Window."
+      "h": "4c0ab9dc7e23",
+      "t": "**Oculte os botões da barra de ferramentas que você não usa.** Escolha Customize Perspective no menu Window."
     },
     "rev:dbeaver:qa[3][2]": {
       "h": "ad872c01678b",
@@ -265,12 +261,12 @@
       "t": "**Um usuário compara abrir o DataGrip a dar partida em um carro antigo.**"
     },
     "rev:dbeaver:rep:fb[0].q[0].text": {
-      "h": "737f51d6d168",
-      "t": "Troquei o DBeaver pelo DataGrip e não poderia estar mais satisfeito."
+      "h": "0040abf4995d",
+      "t": "Funciona bem no Ubuntu e é muito agradável de usar para todas as minhas necessidades com SQL."
     },
     "rev:dbeaver:rep:fb[0].q[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
+      "h": "3b4cf2f27654",
+      "t": "Avaliações da loja de aplicativos do Linux, 2026"
     },
     "rev:dbeaver:rep:fb[0].q[1].text": {
       "h": "b7618a3cdc4e",
@@ -349,8 +345,8 @@
       "t": "O DBeaver dá conta das consultas do dia a dia?"
     },
     "rev:dbeaver:st:everyday-query.body": {
-      "h": "676dedc7388d",
-      "t": "**Você pode ler os resultados sem sair do editor de SQL**. O DBeaver pode sugerir nomes de tabelas e colunas enquanto você digita.\n\n**Filtre resultados grandes antes de carregá-los.** Quando aumentamos o limite de linhas, o DBeaver pausou com PostgreSQL e SQLite antes de se recuperar sozinho."
+      "h": "6b02bd873363",
+      "t": "**Você pode ler os resultados sem sair do editor SQL.** O DBeaver pode sugerir nomes de tabelas e colunas enquanto você digita.\n\n**Filtre resultados grandes antes de carregá-los.** Quando aumentamos o limite de linhas, o DBeaver pausou tanto no PostgreSQL quanto no SQLite, mas se recuperou sozinho."
     },
     "rev:dbeaver:st:everyday-query.img[0].alt": {
       "h": "ea0e567894db",
@@ -385,8 +381,8 @@
       "t": "Posso conferir uma edição no banco de dados antes que ela entre em vigor?"
     },
     "rev:dbeaver:st:fixing-data.body": {
-      "h": "c8d5df8d8eba",
-      "t": "**Você pode ler o SQL de uma célula alterada antes de salvá-la.** O DataGrip e o TablePlus também mantêm as edições nas tabelas até você enviá-las.\n\nConfira o tipo de conexão antes de editar dados em produção. O guia do DBeaver diz que a configuração Production destaca a conexão em vermelho e pede que você confirme as alterações.\n\nUma pessoa que trabalha assim diz: “Meio que parei de cometer erros irreversíveis.”"
+      "h": "b21233577cd8",
+      "t": "**Você pode ler o SQL por trás de uma célula alterada antes de salvá-la.** O DataGrip e o TablePlus também mantêm as edições de tabelas pendentes até você enviá-las.\n\nConfira o tipo de conexão antes de editar dados ativos. O DBeaver lista duas proteções para conexões Production. Ele as marca em vermelho e pede que você confirme as alterações.\n\nUma pessoa que trabalha assim diz: “De certa forma, parei de cometer erros irrecuperáveis.”"
     },
     "rev:dbeaver:st:fixing-data.img[0].alt": {
       "h": "6221ed6a6099",
@@ -473,8 +469,8 @@
       "t": "O DBeaver pode me dizer por que uma consulta está lenta?"
     },
     "rev:dbeaver:st:slow-query.body": {
-      "h": "9450098a25cc",
-      "t": "**O DBeaver mostra quais etapas o PostgreSQL estima que serão mais caras.** Como são estimativas, o plano indica onde investigar.\n\nO DataGrip mostra uma árvore parecida, enquanto um plano de consulta visual continua sendo um pedido em aberto no TablePlus. O guia do DBeaver diz que os planos do SQL Server e do ClickHouse exigem uma edição paga."
+      "h": "af8135e51732",
+      "t": "**O DBeaver mostra quais etapas o PostgreSQL estima que terão o maior custo.** São estimativas, então o plano indica onde investigar.\n\nO DataGrip mostra uma árvore parecida, enquanto um plano de consulta visual ainda é um pedido em aberto no TablePlus. O DBeaver reserva os planos do SQL Server e do ClickHouse para as edições pagas."
     },
     "rev:dbeaver:st:slow-query.img[0].alt": {
       "h": "b16871462549",

@@ -37,8 +37,8 @@
       "t": "Recursos"
     },
     "rev:rustyfiles:tradeoff": {
-      "h": "af7f4eaca33b",
-      "t": "**RustyFiles poupa uma etapa na hora de procurar um arquivo dentro de um ZIP.** O Finder descompacta o arquivo inteiro quando você o abre. Com RustyFiles, você pode navegar pelo conteúdo primeiro.\n\nO código público do aplicativo também mostra que ele consegue abrir Pastas Inteligentes existentes."
+      "h": "6c3931900d1e",
+      "t": "**O RustyFiles economiza uma etapa na hora de procurar um arquivo em um ZIP.** O Finder descompacta todo o arquivo quando você o abre. Com o RustyFiles, você pode navegar primeiro.\n\nEle também abre Smart Folders existentes. A versão para Mac ainda está em beta, e um ZIP criado por ele pode deixar arquivos vinculados de fora. Por isso, confira o que foi incluído antes de apagar os originais."
     },
     "rev:rustyfiles:takeaway": {
       "h": "abd9fffba4cd",
@@ -49,8 +49,8 @@
       "t": "O RustyFiles mostra duas pastas lado a lado no Mac e permite explorar um ZIP antes de descompactá-lo, mas um ZIP criado por ele pode deixar arquivos vinculados de fora."
     },
     "rev:rustyfiles:v.intro": {
-      "h": "0dcc080ef759",
-      "t": "**Vale a pena manter o RustyFiles ao lado do Finder se você organiza muitas fotos.** Deixe todo o ensaio em um painel e as fotos escolhidas no outro. Usaríamos o app para ver o conteúdo de um ZIP, mas escolheríamos outra ferramenta para criar um se ele contiver arquivos vinculados."
+      "h": "3959266e1752",
+      "t": "O RustyFiles é um gerenciador de arquivos gratuito com dois painéis lado a lado. **Será que ele facilita organizar um grande ensaio fotográfico e dar uma espiada em um ZIP, sem precisar ficar alternando entre janelas do Finder?**"
     },
     "rev:rustyfiles:v.good[0]": {
       "h": "ad280335df5d",
@@ -73,8 +73,8 @@
       "t": "**Não é preciso transferir nada nem pagar.** O app mostra as mesmas pastas e etiquetas de cor do Finder, então você pode voltar a qualquer momento. É gratuito e não exige uma conta."
     },
     "rev:rustyfiles:v.bad[0]": {
-      "h": "12340fd33273",
-      "t": "**RustyFiles deixou um arquivo vinculado de fora do nosso ZIP, sem mostrar nenhuma mensagem.** Esses links apontam para outros arquivos ou pastas. Sem eles, um aplicativo ou projeto de código pode parar de funcionar.\n\nUm relato aberto lista outras ações que deixam arquivos de fora ou são interrompidas no meio. Depois de uma cópia grande, confira os arquivos no destino antes de apagar os originais."
+      "h": "d319d2557b77",
+      "t": "**Um ZIP criado no RustyFiles deixou um arquivo vinculado de fora, sem avisar.** Esses links apontam para outros arquivos ou pastas. Sem eles, um aplicativo ou projeto de código pode parar de funcionar.\n\nUm relatório em aberto lista outras ações que deixam arquivos de fora ou são interrompidas no meio. Depois de uma cópia grande, confira os arquivos no destino antes de apagar os originais."
     },
     "rev:rustyfiles:v.bad[1]": {
       "h": "bdc47343946f",
@@ -213,8 +213,8 @@
       "t": "O que você precisa"
     },
     "rev:rustyfiles:compat.table.takeaway": {
-      "h": "97d09cffd62c",
-      "t": "Confira o que foi copiado antes de apagar os originais."
+      "h": "d4d2cdc55023",
+      "t": "**Confira o que foi incluído antes de apagar os originais.**"
     },
     "rev:rustyfiles:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -285,8 +285,8 @@
       "t": "conteúdo de um ZIP sem descompactá-lo"
     },
     "rev:rustyfiles:story:can-i-look-inside-a-zip-without-unpacking-it.b[1].t[0]": {
-      "h": "a2f922dd5e03",
-      "t": "**Sim, assim você pode conferir um download grande antes de descompactá-lo.** Clique duas vezes em um ZIP e navegue pelo conteúdo como se fosse uma pasta. O código público do RustyFiles também mostra que é possível extrair um único arquivo."
+      "h": "f5c5e6115a1b",
+      "t": "**Sim, assim você pode conferir um download grande antes de descompactá-lo.** Clique duas vezes em um ZIP e navegue por ele como se fosse uma pasta. Você também pode copiar um único arquivo."
     },
     "rev:rustyfiles:story:can-i-look-inside-a-zip-without-unpacking-it.b[2].t[0]": {
       "h": "cdccebc9f35a",
@@ -333,16 +333,16 @@
       "t": "**Sim, para encontrar rapidamente uma pasta grande.** O RustyFiles representa o conteúdo de uma pasta em blocos, e o maior bloco ocupa mais espaço."
     },
     "rev:rustyfiles:story:can-it-show-whats-filling-my-disk.b[2].t[0]": {
-      "h": "769d7ed127a6",
-      "t": "**Não confie no total de imediato.** O código público do RustyFiles mostra que ele ignora as pastas que não consegue abrir, então confira a quantidade de pastas ignoradas antes de decidir o que excluir."
+      "h": "038c29714fba",
+      "t": "**Não confie no total de imediato.** Ele ignora pastas que não consegue abrir. Confira a quantidade de pastas ignoradas antes de decidir o que apagar."
     },
     "rev:rustyfiles:qa[0][0]": {
       "h": "a997689714e0",
       "t": "O RustyFiles é seguro?"
     },
     "rev:rustyfiles:qa[0][1]": {
-      "h": "c9e1a2a9a898",
-      "t": "O código-fonte é público e o aplicativo não precisa de uma conta. A versão para Mac está em beta, então mantenha um backup.\n\nBaixe-o apenas em Apps & Mods, rustyfiles.com, na página do GitHub do aplicativo ou em outra fonte listada nessa página. O criador alerta que rustyfiles.org distribui uma cópia com um minerador de criptomoedas oculto."
+      "h": "2bcc14b6de4e",
+      "t": "**O código-fonte é público e não é preciso ter uma conta.** A versão para Mac está em beta, então mantenha um backup.\n\nBaixe-o somente em Apps & Mods, rustyfiles.com, na página do GitHub ou em outra fonte indicada pela página do GitHub. O criador alerta que rustyfiles.org distribui uma cópia com um minerador de criptomoedas oculto."
     },
     "rev:rustyfiles:qa[0][2]": {
       "h": "5b3be13b29bd",
@@ -353,8 +353,8 @@
       "t": "Como faço para instalar?"
     },
     "rev:rustyfiles:qa[1][1]": {
-      "h": "c6900942ba0d",
-      "t": "Baixe-o em Apps & Mods (chamado Store nas versões anteriores) ou abra o download e arraste o aplicativo para Aplicativos, como qualquer outro app para Mac. O guia do RustyFiles diz que o download para Mac verifica se há atualizações.\n\nA versão do Agent-Native desativa essas verificações."
+      "h": "163fe2cc4838",
+      "t": "**Baixe-o em Apps & Mods (chamado de Store nas versões anteriores) ou arraste-o para Aplicativos, como qualquer outro app para Mac.** O RustyFiles informa que a versão para Mac verifica se há atualizações.\n\nA versão do Agent-Native desativa essas verificações."
     },
     "rev:rustyfiles:qa[1][2]": {
       "h": "75f061af1310",
@@ -365,8 +365,8 @@
       "t": "Posso continuar usando o Finder?"
     },
     "rev:rustyfiles:qa[2][1]": {
-      "h": "cf65a42e02e6",
-      "t": "Sim. Os dois apps mostram as mesmas pastas e etiquetas de cor. Você não precisa importar nada."
+      "h": "c87f1d329102",
+      "t": "**Sim. Os dois apps mostram as mesmas pastas e etiquetas de cor.** Você não precisa importar nada."
     },
     "rev:rustyfiles:qa[2][2]": {
       "h": "c91df2b7c053",
@@ -377,8 +377,8 @@
       "t": "Posso usar o RustyFiles em um Mac mais antigo?"
     },
     "rev:rustyfiles:qa[3][1]": {
-      "h": "3daf3069543c",
-      "t": "Você precisa do macOS 26 ou posterior. O Agent-Native oferece o RustyFiles em Macs com chip da Apple."
+      "h": "9958f2386578",
+      "t": "**Você precisa do macOS 26 ou posterior.** O Agent-Native oferece o RustyFiles em Macs com Apple silicon."
     },
     "rev:rustyfiles:qa[3][2]": {
       "h": "5ea563a13662",
@@ -389,8 +389,8 @@
       "t": "Funciona no Windows?"
     },
     "rev:rustyfiles:qa[4][1]": {
-      "h": "c6e325e4932c",
-      "t": "Sim. Também há uma versão para Windows. Esta página aborda a versão para Mac."
+      "h": "9bbab9aaec63",
+      "t": "**Sim, também há uma versão para Windows.** Esta página aborda a versão para Mac."
     },
     "rev:rustyfiles:qa[4][2]": {
       "h": "c91df2b7c053",

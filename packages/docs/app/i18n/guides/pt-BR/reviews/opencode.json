@@ -9,8 +9,8 @@
       "t": "Dezembro de 2026 · OpenCode 2.6.7 e Claude Code 2.1.355 · Terminal e desktop"
     },
     "rev:opencode:intro": {
-      "h": "31f86f8759a2",
-      "t": "O OpenCode é um agente de programação gratuito e de código aberto para quem quer escolher o modelo para cada tarefa, local ou hospedado, no terminal ou no desktop. O principal motivo para pensar bem antes de usar é a configuração que fica sob sua responsabilidade: as instruções do projeto, as permissões e qualquer computador em que ele seja executado ficam por sua conta, ao contrário das tarefas hospedadas pela Anthropic para o Claude Code."
+      "h": "f75ac8fac26b",
+      "t": "O OpenCode é um agente de programação gratuito que permite usar seu próprio provedor de IA, local ou hospedado. **O que você ganha ao escolher o modelo e de que configuração precisa cuidar?**"
     },
     "rev:opencode:choice": {
       "h": "23c8f5e61967",
@@ -41,8 +41,8 @@
       "t": "Recursos: o OpenCode pode substituir o Claude Code?"
     },
     "rev:opencode:tradeoff": {
-      "h": "2dc5cc26933f",
-      "t": "Os dois criadores documentam instruções de projeto, permissões, habilidades e agentes auxiliares. **A maior diferença para tarefas durante a noite é quem mantém um computador ligado.** A Anthropic hospeda os agendamentos na nuvem do Claude Code.\n\nOs agendamentos do desktop e o /loop precisam que seu computador esteja ligado. O servidor do OpenCode pode ser executado em outro lugar se você der acesso ao projeto."
+      "h": "d94f1c48304e",
+      "t": "Os dois fabricantes documentam instruções de projeto, permissões, habilidades e agentes auxiliares. **A maior diferença para trabalhar durante a noite é quem mantém um computador ligado.** A Anthropic hospeda os agendamentos na nuvem do Claude Code.\n\nOs agendamentos no desktop e o /loop precisam que seu computador fique ligado. O servidor do OpenCode pode rodar em outro lugar se você der acesso ao projeto. Com o OpenCode, você é responsável pelas instruções do projeto, pelas permissões e pelo computador em que ele roda."
     },
     "rev:opencode:takeaway": {
       "h": "f9e16d4f18f9",
@@ -161,8 +161,8 @@
       "t": "O que você traz"
     },
     "rev:opencode:compat.table.takeaway": {
-      "h": "74c04abcc480",
-      "t": "Normalmente, o OpenCode lê CLAUDE.md quando não há um AGENTS.md na mesma pasta. Se você entrar pelo modo Claude Agent, ele ignora completamente o CLAUDE.md."
+      "h": "ae5795b1409d",
+      "t": "**O OpenCode diz que normalmente lê CLAUDE.md** quando não há um AGENTS.md na mesma pasta. Ao entrar pelo modo Claude Agent, ele ignora completamente o CLAUDE.md."
     },
     "rev:opencode:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -177,24 +177,24 @@
       "t": "Documentado, não testado"
     },
     "rev:opencode:compat.table.row[0].c[1]": {
-      "h": "583f821d09b4",
-      "t": "O guia do OpenCode diz que ele lê CLAUDE.md (a menos que haja um AGENTS.md na mesma pasta) e pode encontrar habilidades na sua pasta .claude."
+      "h": "62c8889c6c84",
+      "t": "**O OpenCode diz que lê CLAUDE.md** a menos que haja um AGENTS.md na mesma pasta. Ele também pode encontrar skills na sua pasta .claude."
     },
     "rev:opencode:compat.table.row[1].c[0]": {
       "h": "efc368feb67f",
       "t": "Ignora a configuração do Claude Code"
     },
     "rev:opencode:compat.table.row[1].c[1]": {
-      "h": "7726091eec09",
-      "t": "O guia do OpenCode diz que o Claude Agent executa o Claude Code após o login, mas ignora as configurações, o CLAUDE.md, os hooks, as habilidades, a memória e os servidores MCP do Claude Code."
+      "h": "0cffe0fb7b8a",
+      "t": "**O OpenCode diz que o Claude Agent executa o Claude Code depois que você entra**, mas ignora suas configurações, CLAUDE.md, hooks, skills, memória e servidores MCP."
     },
     "rev:opencode:compat.table.row[2].c[0]": {
       "h": "1116ff3e6b61",
       "t": "Precisa de um computador ligado"
     },
     "rev:opencode:compat.table.row[2].c[1]": {
-      "h": "fbce9a23b626",
-      "t": "O guia do OpenCode explica como executar o servidor em um computador que fica ligado. A Anthropic executa as tarefas na nuvem do Claude Code para você."
+      "h": "0d82f8a41c5a",
+      "t": "**O OpenCode diz para executar o servidor em um computador que fique ligado** para trabalhos durante a noite. A Anthropic executa os trabalhos na nuvem do Claude Code para você."
     },
     "rev:opencode:story:models.heading": {
       "h": "5ccd3fe20124",
@@ -341,8 +341,8 @@
       "t": "Você pode revisar as alterações antes de mantê-las?"
     },
     "rev:opencode:story:review.b[0].t[0]": {
-      "h": "873a628b153c",
-      "t": "Sim, e os dois aplicativos para desktop são parecidos nesse aspecto. Os fabricantes dizem que os aplicativos mostram os arquivos alterados ao lado do chat, permitem comentar uma linha para o agente corrigi-la e incluem um navegador."
+      "h": "f97fa2e6d93a",
+      "t": "**Sim, e os dois aplicativos de desktop são parecidos nesse aspecto.** Os desenvolvedores dizem que seus aplicativos mostram os arquivos alterados ao lado do chat, permitem comentar em uma linha para o agente corrigi-la e incluem um navegador."
     },
     "rev:opencode:story:review.b[1].t[0]": {
       "h": "29c7e58ef013",
@@ -457,8 +457,8 @@
       "t": "O OpenCode funciona dentro do VS Code?"
     },
     "rev:opencode:qa[3][1]": {
-      "h": "01e443030c72",
-      "t": "A página da extensão do OpenCode descreve um painel de chat para VS Code. Ela está em beta, então confira se é compatível com seu jeito de trabalhar antes de trocar."
+      "h": "650e702f234d",
+      "t": "**O OpenCode lista um painel de chat para o VS Code, que está em beta.** Confira se ele é compatível com seu jeito de trabalhar antes de trocar."
     },
     "rev:opencode:qa[3][2]": {
       "h": "bb37199e4982",

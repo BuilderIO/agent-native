@@ -25,8 +25,8 @@
       "t": "**Vai, se você já usou o Pro Tools.** O SoundCraft tem uma organização parecida, com uma linha do tempo para montar o projeto e um mixer separado para equilibrar os níveis.\n\nSe você vem do Audacity, espere uma curva de aprendizado. A interface parece intimidadora até você perceber que cada voz e cada trecho de música têm a mesma faixa, com os mesmos poucos controles."
     },
     "rev:soundcraft:result": {
-      "h": "2ab7be503dc0",
-      "t": "O maximizador pode aumentar o volume de um episódio baixo até um nível definido, que é a última etapa para a maioria dos podcasts.\n\nO SoundCraft só mostra o volume depois da exportação. Confira o resultado e ajuste de novo se precisar."
+      "h": "984dd7efade6",
+      "t": "**O maximizador pode elevar um episódio com volume baixo até um nível definido**, o que costuma ser a última etapa na maioria dos podcasts.\n\nO SoundCraft só mostra o volume depois da exportação. Confira o resultado e ajuste novamente, se precisar."
     },
     "rev:soundcraft:snag": {
       "h": "ba1a336365e5",
@@ -37,8 +37,8 @@
       "t": "Recursos"
     },
     "rev:soundcraft:tradeoff": {
-      "h": "5df3ab981b80",
-      "t": "O SoundCraft é melhor para mixar do que para reparar o áudio.\n\n**Ele tem um de-esser e um gate de ruído, mas nada que detecte o som de um ventilador ou zumbido e o remova.** A versão do Agent-Native também não consegue gravar pelo microfone, então grave e limpe o áudio em outro lugar."
+      "h": "15195fc56c59",
+      "t": "**O SoundCraft é melhor para mixar do que para corrigir problemas.** Ele tem um de-esser e um gate de ruído, mas nenhum recurso que detecte o ruído de um ventilador ou zumbido e o remova.\n\nA versão do Agent-Native também não grava pelo microfone, então faça a gravação e a limpeza em outro lugar."
     },
     "rev:soundcraft:takeaway": {
       "h": "2934548b9793",
@@ -49,8 +49,8 @@
       "t": "O SoundCraft é um estúdio de mixagem gratuito e de código aberto para finalizar um programa com vozes e músicas limpas. É na recuperação de gravações com ruído e nas sessões compartilhadas pela equipe que o Audition se diferencia."
     },
     "rev:soundcraft:v.intro": {
-      "h": "1b09b9cd6395",
-      "t": "O SoundCraft é um estúdio de mixagem gratuito para podcasts, programas narrados e música. Escolha-o se **suas gravações já estiverem limpas** e você quiser um mixer completo sem assinatura, pois ele não consegue recuperar uma gravação com ruído."
+      "h": "54da1befb48e",
+      "t": "O SoundCraft coloca uma mesa de mixagem completa na sua tela, de graça, com um fader, EQ e compressor para cada voz. O Audition também pode corrigir gravações ruins, então deixar de pagar a assinatura depende de **quão limpas estão suas gravações antes de começar a mixar**."
     },
     "rev:soundcraft:v.good[0]": {
       "h": "f6e58e06ff98",
@@ -189,8 +189,8 @@
       "t": "Transferência não testada"
     },
     "rev:soundcraft:compat.table.row[0].c[1]": {
-      "h": "152c384f4f62",
-      "t": "Guarde a sessão do Audition para manter editáveis os cortes, fades e efeitos. Exporte cada faixa como WAV a partir do mesmo ponto inicial e confira o tempo no SoundCraft. Essa transferência não foi testada aqui."
+      "h": "062294a7a87e",
+      "t": "Mantenha a sessão do Audition para editar cortes, fades e efeitos. Exporte cada faixa como WAV a partir do mesmo ponto inicial e confira o tempo no SoundCraft. Não testamos essa transferência."
     },
     "rev:soundcraft:compat.table.row[1].c[0]": {
       "h": "61391fa3ea30",
@@ -205,16 +205,16 @@
       "t": "Não salva MP3"
     },
     "rev:soundcraft:compat.table.row[2].c[1]": {
-      "h": "90cec8b7bf4e",
-      "t": "O SoundCraft abre MP3 e salva WAV, AIFF ou FLAC. Use outro aplicativo para criar o MP3 final."
+      "h": "2c087b4857d2",
+      "t": "O SoundCraft abre arquivos MP3 e salva em WAV, AIFF ou FLAC. **Outro aplicativo gera o MP3 final.**"
     },
     "rev:soundcraft:compat.table.row[3].c[0]": {
       "h": "84f17e3f1886",
       "t": "Cerca de 22 min finais cortados no Mac"
     },
     "rev:soundcraft:compat.table.row[3].c[1]": {
-      "h": "6b12f2645409",
-      "t": "A mesma gravação de 115 minutos manteve a duração completa em uma sessão a 44.1 kHz, então ajuste a sessão à gravação."
+      "h": "7ec7953b080f",
+      "t": "A mesma gravação de 115 minutos manteve a duração completa em uma sessão de 44.1 kHz, então **ajuste a sessão à gravação**."
     },
     "rev:soundcraft:story:music-under-voice.heading": {
       "h": "607a1518a82d",
@@ -309,8 +309,8 @@
       "t": "O SoundCraft pode executar meus plug-ins?"
     },
     "rev:soundcraft:qa[2][1]": {
-      "h": "c2d2dff4e801",
-      "t": "**Segundo a documentação, o app para desktop baixado no próprio site deve aceitar VST3, CLAP e Audio Units.** Não testamos nenhum deles na versão do Agent-Native.\n\nConfira a reprodução e uma exportação curta antes de depender de um plug-in."
+      "h": "60e36dde275a",
+      "t": "**O aplicativo para desktop disponível no próprio site deve aceitar VST3, CLAP e Audio Units.** Não testamos nenhum plug-in nele nem na versão do Agent-Native.\n\nConfira a reprodução e faça uma exportação curta antes de contar com um plug-in."
     },
     "rev:soundcraft:qa[2][2]": {
       "h": "c9ba9fa8ea83",
@@ -365,8 +365,8 @@
       "t": "O SoundCraft não consegue empacotar uma sessão como arquivo OMF. Envie arquivos WAV separados que comecem no mesmo instante."
     },
     "rev:soundcraft:note:macros": {
-      "h": "8f98aa9012a1",
-      "t": "O Audition pode processar uma pasta de gravações de uma só vez. Ainda não confirmamos se o SoundCraft também consegue fazer isso."
+      "h": "92cf7820adc9",
+      "t": "O Audition pode processar uma pasta de gravações de uma só vez. O SoundCraft pode executar comandos salvos, mas não testamos isso em uma pasta."
     },
     "rev:soundcraft:note:sibilance": {
       "h": "60333f4f0a7c",

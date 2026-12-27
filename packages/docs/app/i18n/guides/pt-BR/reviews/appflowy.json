@@ -5,12 +5,12 @@
       "t": "Avaliação do AppFlowy: dá para usar o Notion sem a nuvem?"
     },
     "rev:appflowy:edition": {
-      "h": "04ec6a7399fe",
-      "t": "Testado em dezembro de 2026 · AppFlowy 0.15.3 em um Mac, sem conta (também funciona no Windows, Linux, iPhone, iPad, Android e no navegador)"
+      "h": "8334c556e206",
+      "t": "Revisado em dezembro de 2026 · Mac, sem conta (também disponível para Windows, Linux, iPhone, iPad, Android e na web)"
     },
     "rev:appflowy:intro": {
-      "h": "9ddec777a807",
-      "t": "O AppFlowy permite manter um projeto no computador e ver as mesmas tarefas em um quadro ou calendário. Quanto do espaço de trabalho do Notion você consegue levar com você?"
+      "h": "dc7fd1deb54f",
+      "t": "O AppFlowy reúne notas, quadros e calendários em um espaço de trabalho gratuito. Em um projeto que já está em andamento no Notion, **até mesmo uma mudança de um dia no prazo faz diferença**."
     },
     "rev:appflowy:choice": {
       "h": "a7a733769c64",
@@ -41,20 +41,20 @@
       "t": "Recursos"
     },
     "rev:appflowy:tradeoff": {
-      "h": "f8e80b7611b2",
-      "t": "**Decida quem precisa de acesso antes de fazer a mudança.** O plano gratuito do Notion permite convidar até dez pessoas como convidadas.\n\nO plano gratuito na nuvem do AppFlowy é para uma pessoa.\n\nO servidor gratuito separado permite até três pessoas convidadas, mas não funciona com os aplicativos para desktop ou celular."
+      "h": "7b7fc98f6417",
+      "t": "**Decida quem precisa ter acesso antes de migrar.** O plano gratuito do Notion permite dez convidados, enquanto o plano de nuvem gratuito do AppFlowy é para uma pessoa.\n\nO servidor gratuito separado do AppFlowy permite até três convidados, mas não funciona com os apps para desktop ou dispositivos móveis."
     },
     "rev:appflowy:takeaway": {
-      "h": "5476fc703176",
-      "t": "**Escolha o AppFlowy se você trabalha principalmente sozinho e quer manter suas páginas, quadros e calendários no próprio computador.** Experimente primeiro com um projeto e confira as datas e imagens.\n\nContinue com o Notion se sua equipe já compartilha bancos de dados e define permissões página por página."
+      "h": "c50b563ab81d",
+      "t": "**Escolha o AppFlowy se você trabalha principalmente por conta própria e quer manter suas páginas, quadros e calendários no seu computador.** Você pode começar offline, sem uma conta.\n\nConfira primeiro as datas e imagens em um projeto. Nossas datas em CSV foram antecipadas em um dia em um Mac configurado para o horário do Pacífico dos EUA, e as páginas perderam a formatação ao voltar para o Notion.\n\nContinue com o Notion se sua equipe já compartilha bancos de dados e define permissões página por página."
     },
     "rev:appflowy:desc": {
       "h": "22dc58eb7f39",
       "t": "O AppFlowy é uma boa opção para quem gosta de como o Notion funciona, mas quer guardar as anotações no próprio computador. Continue com o Notion se outras pessoas dependem do seu espaço de trabalho."
     },
     "rev:appflowy:v.intro": {
-      "h": "33915446c7b5",
-      "t": "**O AppFlowy é um espaço de trabalho gratuito para quem quer páginas, quadros e calendários no estilo do Notion no próprio computador.** Você pode começar offline, sem uma conta, mas a migração de um projeto existente pode alterar prazos e desconfigurar a formatação."
+      "h": "dc7fd1deb54f",
+      "t": "O AppFlowy reúne notas, quadros e calendários em um espaço de trabalho gratuito. Em um projeto que já está em andamento no Notion, **até mesmo uma mudança de um dia no prazo faz diferença**."
     },
     "rev:appflowy:v.good[0]": {
       "h": "b5c413de5de2",
@@ -65,8 +65,8 @@
       "t": "**Uma lista pode ser uma tabela, um quadro e um calendário.** Uma alteração em uma tarefa aparece nas três visualizações."
     },
     "rev:appflowy:v.good[2]": {
-      "h": "1a00e46ac5a8",
-      "t": "**O AppFlowy reconhece mais do que texto.** As importações de CSV identificam valores, caixas de seleção e links da web, e transformam palavras repetidas em etiquetas coloridas. As fórmulas, porém, chegam como resultados simples que você precisará recriar."
+      "h": "0ec9ddd2249b",
+      "t": "**Um CSV pode virar uma lista de tarefas funcional.** O AppFlowy reconhece valores, caixas de seleção e links, e transforma palavras repetidas em tags coloridas. Você precisará recriar as fórmulas, pois só os resultados são transferidos."
     },
     "rev:appflowy:v.good[3]": {
       "h": "d0b445995692",
@@ -157,8 +157,8 @@
       "t": "O que você leva"
     },
     "rev:appflowy:compat.table.takeaway": {
-      "h": "b80db96edae7",
-      "t": "Experimente primeiro um projeto pequeno. Confira os prazos e as imagens no AppFlowy e depois abra uma página exportada no Notion para ver se a formatação foi preservada."
+      "h": "72ea76943630",
+      "t": "**Experimente primeiro com um projeto pequeno.** Confira prazos e imagens no AppFlowy e depois abra uma página exportada no Notion para ver se a formatação foi mantida."
     },
     "rev:appflowy:compat.table.caption": {
       "h": "3b99a1e3d32c",
@@ -177,16 +177,16 @@
       "t": "Abre; imagens ausentes"
     },
     "rev:appflowy:compat.table.row[0].c[1]": {
-      "h": "97c9466de7ee",
-      "t": "Informe o caminho completo de cada imagem. As imagens locais ficaram em “Loading image…” até fazermos isso."
+      "h": "fd252403a4a9",
+      "t": "**Informe o caminho completo do arquivo de cada imagem**. Nossas imagens locais ficaram em “Loading image…” até fazermos isso."
     },
     "rev:appflowy:compat.table.row[1].c[0]": {
       "h": "763601539b0d",
       "t": "Importa; datas alteradas"
     },
     "rev:appflowy:compat.table.row[1].c[1]": {
-      "h": "9cb375eef2d9",
-      "t": "Confira os prazos. Em um Mac configurado para o horário do Pacífico dos EUA, 4 de março virou 3 de março. As fórmulas chegam como resultados, então você precisará recriá-las."
+      "h": "c2d94c5bed41",
+      "t": "Confira os prazos. Em um Mac configurado para o horário do Pacífico dos EUA, **4 de março virou 3 de março**. As fórmulas são importadas como resultados, então você precisará recriá-las."
     },
     "rev:appflowy:compat.table.row[2].c[0]": {
       "h": "b5a84181bc9d",
@@ -201,8 +201,8 @@
       "t": "Importação na nuvem documentada"
     },
     "rev:appflowy:compat.table.row[3].c[1]": {
-      "h": "ad9eabff11fc",
-      "t": "O guia do AppFlowy descreve uma importação separada na nuvem; não a testamos."
+      "h": "8d160d1e0668",
+      "t": "Você pode importar um espaço de trabalho inteiro pela nuvem do AppFlowy. Não testamos essa opção."
     },
     "rev:appflowy:story:moving-dates-and-pictures-to-appflowy.heading": {
       "h": "6cfe0445cb29",
@@ -241,8 +241,8 @@
       "t": "O AppFlowy é bom para planejar um projeto?"
     },
     "rev:appflowy:story:tables-boards-and-calendars-in-appflowy.body": {
-      "h": "590dcaf96e6b",
-      "t": "**Ele funciona bem para acompanhar o progresso e os prazos juntos.** O quadro agrupa as tarefas por status, enquanto o calendário mostra as datas de entrega.\n\nAs duas visualizações usam a mesma linha, então você só precisa atualizá-la uma vez.\n\nConseguimos usar as duas sem uma conta. A linha do tempo é uma visualização separada que exige o Pro na nuvem do AppFlowy."
+      "h": "962f361de44d",
+      "t": "**Você pode ver o que está atrasado e o que ainda está em andamento.** Mova uma tarefa no quadro ou altere a data no calendário: você estará editando a mesma linha.\n\nAs duas visualizações funcionam sem conta. No AppFlowy, a linha do tempo exige o plano Pro na nuvem."
     },
     "rev:appflowy:story:tables-boards-and-calendars-in-appflowy.img[0].alt": {
       "h": "32cda113d190",
@@ -305,8 +305,8 @@
       "t": "O AppFlowy tem fórmulas e tabelas vinculadas?"
     },
     "rev:appflowy:qa[4][1]": {
-      "h": "4ee18ef91983",
-      "t": "O AppFlowy lista fórmulas e tabelas vinculadas. Não testamos nenhum dos dois recursos."
+      "h": "c60a2611d1b4",
+      "t": "O AppFlowy oferece fórmulas e tabelas vinculadas. Não testamos nenhuma das duas."
     },
     "rev:appflowy:qa[4][2]": {
       "h": "cc83c343eeb3",

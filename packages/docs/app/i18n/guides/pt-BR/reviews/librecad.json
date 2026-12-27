@@ -21,12 +21,12 @@
       "t": "O LibreCAD é parecido com o AutoCAD?"
     },
     "rev:librecad:body": {
-      "h": "f42bb47457bd",
-      "t": "**Você ainda pode desenhar em camadas, ajustar aos pontos finais e inserir um ponto relativo ao anterior usando @.** Fique atento aos atalhos: “tr” inicia um círculo e “tm” apara uma linha."
+      "h": "9358543af2b6",
+      "t": "**As camadas e os encaixes são familiares, mas os atalhos mudam.** Você ainda pode inserir um ponto relativo ao anterior usando @."
     },
     "rev:librecad:result": {
-      "h": "a0cdb4a0dde9",
-      "t": "Em desenhos com muitas camadas, a Layer Tree reúne controles úteis. Você pode ocultar os móveis pelo ícone de olho ou bloquear uma seção para selecionar o que está por baixo dela."
+      "h": "c8f093dcec19",
+      "t": "Digite “tm” para aparar uma linha. O familiar “tr” agora inicia um círculo.\n\nNa Árvore de camadas, oculte os móveis para ver a planta baixa ou bloqueie uma seção para selecionar o que está embaixo dela."
     },
     "rev:librecad:snag": {
       "h": "ef09c4424baa",
@@ -41,8 +41,8 @@
       "t": "**O LibreCAD funcionou melhor quando conseguimos concluir o trabalho em uma única folha.** Editamos blocos, ajustamos as cotas aos pontos finais e preenchemos anéis sem cobrir os furos.\n\nAs cópias salvas perderam os layouts de papel, e o LibreCAD não tem uma ferramenta para posicionar várias vistas em escala em uma folha. Muitas das linhas ausentes correspondem a ferramentas do AutoCAD para trabalho em 3D, arquivos vinculados e projetos com várias folhas.\n\nPara uma planta baixa ou uma peça plana, confira primeiro as camadas, os blocos, os ajustes e o DXF."
     },
     "rev:librecad:takeaway": {
-      "h": "2b9ce087b57c",
-      "t": "**Usaríamos o LibreCAD para fazer anotações em uma planta DXF ou desenhar uma peça para uma única folha.** Você pode trabalhar com coordenadas, manter símbolos consistentes e conferir uma dimensão conhecida no PDF exportado. A nota de Recursos é baixa porque comparamos o app com as ferramentas profissionais do AutoCAD, incluindo modelagem 3D e conjuntos de folhas. Se você só precisa de desenhos simples em 2D, pode trabalhar sem muitas delas.\n\n**Manteríamos o AutoCAD se o contrato exigir DWG ou um conjunto de layouts editáveis.** Uma planta legível não mostra o que aconteceu com as folhas. Guarde os originais até o destinatário conferir a cópia."
+      "h": "64580ea712e4",
+      "t": "**Usaríamos o LibreCAD para anotar uma planta baixa em DXF ou desenhar uma peça para uma única folha.** Você pode trabalhar com coordenadas, manter os símbolos consistentes e conferir uma dimensão conhecida no PDF exportado.\n\nA nota de Recursos é baixa porque comparamos o aplicativo com as ferramentas profissionais do AutoCAD, incluindo modelagem 3D e conjuntos de folhas. Se você só precisa de desenhos 2D simples, pode dispensar muitos desses recursos.\n\n**Manteríamos o AutoCAD se o contrato exigir DWG ou um conjunto de layouts editáveis.** Folhas inteiras podem voltar vazias.\n\nTroque primeiro um exemplo e mantenha os originais até que o destinatário confira a cópia."
     },
     "rev:librecad:feedback": {
       "h": "2df6a12d2e1d",
@@ -53,8 +53,8 @@
       "t": "O LibreCAD cria plantas e peças em 2D que você troca em DXF e imprime como uma folha PDF em escala. Veja como folhas, unidades e textos se comportam ao abrir e salvar os arquivos em outros apps."
     },
     "rev:librecad:v.intro": {
-      "h": "df84ca8d698c",
-      "t": "**O LibreCAD é um aplicativo gratuito de desenho técnico 2D para criar plantas em camadas e imprimi-las em escala.** Se um cliente precisar editar layouts no AutoCAD, troque um arquivo de amostra primeiro, pois folhas inteiras podem voltar vazias."
+      "h": "a4598e0c4418",
+      "t": "O LibreCAD permite mover uma parede, atualizar suas dimensões e imprimir uma planta baixa em escala. **As folhas ainda vão ficar corretas** quando seu cliente reabrir o desenho?"
     },
     "rev:librecad:v.good[0]": {
       "h": "1d68cf3d45b4",
@@ -229,8 +229,8 @@
       "t": "0 de 5 abriram"
     },
     "rev:librecad:compat.table.row[0].c[1]": {
-      "h": "640361804af1",
-      "t": "Peça DXF até para desenhos antigos. Tentamos abrir cada um dos cinco arquivos DWG pelo menos duas vezes. Nenhum abriu, incluindo os dois arquivos R14."
+      "h": "db468e62b958",
+      "t": "Peça arquivos DXF, mesmo para desenhos antigos. Testamos cada um de cinco arquivos DWG pelo menos duas vezes. **Nenhum abriu**, incluindo os dois arquivos R14."
     },
     "rev:librecad:compat.table.row[1].c[0]": {
       "h": "734233f14d7d",
@@ -245,16 +245,16 @@
       "t": "As folhas podem se perder"
     },
     "rev:librecad:compat.table.row[2].c[1]": {
-      "h": "d9aeb1c42e03",
-      "t": "Salve um PDF de cada folha. A casa continuava lá quando reabrimos o desenho, mas um layout vazio substituiu as duas folhas nomeadas."
+      "h": "df04de6d554e",
+      "t": "Salve um PDF de cada folha. A casa ainda estava lá quando reabrimos o desenho, mas **um layout vazio substituiu as duas folhas nomeadas**."
     },
     "rev:librecad:story:repeated-symbols.heading": {
       "h": "0c0c68b21a88",
       "t": "Posso alterar todas as cópias de um símbolo de uma vez?"
     },
     "rev:librecad:story:repeated-symbols.body": {
-      "h": "b2393d91d280",
-      "t": "**Sim, desde que as cópias compartilhem um bloco.** Assim, fica fácil atualizar um símbolo em toda a planta.\n\nO manual do LibreCAD avisa que cada inserção pelo Library Browser cria um bloco independente. Para manter as cópias vinculadas, insira as seguintes pela Block List."
+      "h": "57bd3bc49b20",
+      "t": "**Altere um símbolo uma vez e todas as cópias serão atualizadas**, desde que compartilhem um bloco.\n\nCada inserção pelo Library Browser cria um bloco independente. Insira as cópias seguintes pela Block List para mantê-las vinculadas."
     },
     "rev:librecad:story:repeated-symbols.img[0].alt": {
       "h": "c798c622822f",
@@ -373,8 +373,8 @@
       "t": "E se o texto correto estiver no arquivo, mas eu vir losangos?"
     },
     "rev:librecad:qa[4][1]": {
-      "h": "6b7780d46981",
-      "t": "**Confira as fontes disponíveis na sua máquina antes de digitar os rótulos novamente.** Nosso diagrama elétrico mostrava losangos no lugar das letras cirílicas, mas um script encontrou as strings originais intactas. Não identificamos a causa."
+      "h": "fd15dfe6be57",
+      "t": "**Confira suas fontes antes de digitar os rótulos novamente.** Nosso diagrama elétrico mostrava losangos no lugar das letras cirílicas, mas o texto original estava intacto. Não conseguimos determinar a causa."
     },
     "rev:librecad:qa[4][2]": {
       "h": "35207cdba655",

@@ -5,20 +5,20 @@
       "t": "Análise do VectorCraft: ele pode substituir o Illustrator em 2027?"
     },
     "rev:vectorcraft:edition": {
-      "h": "dd942fcc3764",
-      "t": "Testado em dezembro de 2026 · VectorCraft 0.25.3, a edição para web instala"
+      "h": "28a5b0b0c715",
+      "t": "Revisado em dezembro de 2026 · Alpha"
     },
     "rev:vectorcraft:intro": {
-      "h": "2495508e6024",
-      "t": "Quem usa o Illustrator vai reconhecer as ferramentas, os painéis e os controles do Pathfinder. A parte mais difícil é enviar a alguém um desenho que ainda possa ser editado no Illustrator."
+      "h": "9f1c120b98c4",
+      "t": "O VectorCraft é um app gratuito de desenho para logotipos, ícones e lettering. **Quanto do desenho continua editável** quando um cliente abre o arquivo no Illustrator?"
     },
     "rev:vectorcraft:choice": {
       "h": "78f6cbfc41f2",
       "t": "Uma alternativa gratuita e de código aberto ao Illustrator"
     },
     "rev:vectorcraft:reason": {
-      "h": "edc406476de6",
-      "t": "O VectorCraft coloca as ferramentas, os painéis e os atalhos onde quem usa o Illustrator espera encontrá-los, e seus criadores dizem que ele abre muitos arquivos .ai."
+      "h": "8c46760ee75d",
+      "t": "O VectorCraft organiza ferramentas, painéis e atalhos do jeito que um usuário do Illustrator espera, e abre muitos arquivos .ai."
     },
     "rev:vectorcraft:headline": {
       "h": "5b7d87f5d9e4",
@@ -41,8 +41,8 @@
       "t": "Recursos"
     },
     "rev:vectorcraft:tradeoff": {
-      "h": "ff82464df246",
-      "t": "O VectorCraft atende a trabalhos com logotipos, ícones, pôsteres e mapas, com malha de gradiente, vetorização de imagens e várias pranchetas em um arquivo. Ele **não tem links de revisão para clientes** e não cria desenhos a partir de uma descrição escrita."
+      "h": "5089817520f6",
+      "t": "**Você pode criar uma série inteira de logotipos em um arquivo só** com várias pranchetas, malha de gradiente e vetorização de imagens. O VectorCraft não tem links para revisão de clientes e não cria desenhos a partir de descrições escritas."
     },
     "rev:vectorcraft:takeaway": {
       "h": "f1cde19bcfdb",
@@ -57,8 +57,8 @@
       "t": "O VectorCraft é um aplicativo de desenho gratuito e de código aberto, com layout, ferramentas e atalhos parecidos com os do Illustrator para criar logos, ícones, pôsteres e mapas. Seus criadores dizem que ele abre muitos arquivos .ai, mas as camadas e os efeitos ao vivo talvez não sejam preservados ao salvar de volta em .ai."
     },
     "rev:vectorcraft:v.intro": {
-      "h": "d499204175ba",
-      "t": "O VectorCraft é um aplicativo gratuito de desenho para quem cria logotipos, ícones, pôsteres e mapas. **Escolha-o quando puder entregar um PDF ou SVG** e continue usando o Illustrator se o cliente esperar arquivos .ai editáveis."
+      "h": "9f1c120b98c4",
+      "t": "O VectorCraft é um app gratuito de desenho para logotipos, ícones e lettering. **Quanto do desenho continua editável** quando um cliente abre o arquivo no Illustrator?"
     },
     "rev:vectorcraft:v.good[0]": {
       "h": "f6049793ac99",
@@ -153,32 +153,32 @@
       "t": "Abre muitos, segundo seus criadores"
     },
     "rev:vectorcraft:compat.table.row[0].c[1]": {
-      "h": "96ec99c4c581",
-      "t": "Os criadores do VectorCraft dizem que ele abre arquivos .ai, mas alguns pincéis e efeitos viram formas simples."
+      "h": "207f270b481d",
+      "t": "O VectorCraft abre arquivos .ai, mas alguns pincéis e efeitos se transformam em formas simples."
     },
     "rev:vectorcraft:compat.table.row[1].c[0]": {
       "h": "1a04355d2847",
       "t": "Camadas e efeitos podem mudar"
     },
     "rev:vectorcraft:compat.table.row[1].c[1]": {
-      "h": "d1d1ad133a1b",
-      "t": "Os criadores do VectorCraft alertam que as camadas e os efeitos ao vivo podem mudar ao salvar em .ai."
+      "h": "124dbb1335b6",
+      "t": "**As camadas e os efeitos dinâmicos podem mudar** quando você salva como .ai."
     },
     "rev:vectorcraft:compat.table.row[2].c[0]": {
       "h": "1a2ddaaf5ce7",
       "t": "11 de 20 aprovados em nosso teste"
     },
     "rev:vectorcraft:compat.table.row[2].c[1]": {
-      "h": "5f8b0d8c03c8",
-      "t": "Confira se há caixas rosas atrás do texto e linhas finas atravessando áreas sólidas nos mapas. Esses foram os problemas mais comuns nos oito desenhos que falharam. Não conseguimos avaliar um dos 20."
+      "h": "8f6fb113e737",
+      "t": "Confira se há **caixas rosa atrás do texto** e linhas finas atravessando áreas sólidas em mapas. Esses foram os problemas mais comuns nos oito desenhos que deram errado. Não foi possível avaliar um dos 20."
     },
     "rev:vectorcraft:story:logo.heading": {
       "h": "284ecc5414fa",
       "t": "Você consegue criar um logo usando formas simples?"
     },
     "rev:vectorcraft:story:logo.b[0].t[0]": {
-      "h": "eb059b8c8052",
-      "t": "**O VectorCraft é a melhor opção para criar um logotipo novo com formas.** As partes ficam separadas até você usar o Pathfinder para uni-las ou recortar uma da outra, algo que o SVG-Edit não faz."
+      "h": "4c72944add2e",
+      "t": "**Você pode criar um logotipo com formas simples e ainda ajustar cada parte.** As partes permanecem separadas até você usar o Pathfinder para uni-las ou recortar uma com a outra, algo que o SVG-Edit não faz."
     },
     "rev:vectorcraft:story:logo.b[1].img[0].alt": {
       "h": "5a6d68dae916",
@@ -217,8 +217,8 @@
       "t": "Um desenvolvedor pode automatizar um desenho?"
     },
     "rev:vectorcraft:qa[0][1]": {
-      "h": "1719418492f2",
-      "t": "O aplicativo de linha de comando separado do VectorCraft inclui um servidor MCP para que um assistente de IA possa desenhar e inspecionar artes. Conferimos o código sem executar o servidor."
+      "h": "3b65bf9bf555",
+      "t": "**Um assistente de IA pode criar e inspecionar ilustrações** pelo servidor MCP no aplicativo de linha de comando separado do VectorCraft. Conferimos o código sem executar o servidor."
     },
     "rev:vectorcraft:qa[0][2]": {
       "h": "9554575bfbf8",
@@ -229,8 +229,8 @@
       "t": "O VectorCraft consegue abrir meus arquivos .ai?"
     },
     "rev:vectorcraft:qa[1][1]": {
-      "h": "b35a67c201b8",
-      "t": "Os criadores do VectorCraft listam suporte a .ai. Alguns pincéis e efeitos viram formas simples, então guarde os arquivos originais."
+      "h": "c18bd8eecb07",
+      "t": "**Muitos arquivos .ai abrem, mas mantenha os originais.** Alguns pincéis e efeitos se transformam em formas simples."
     },
     "rev:vectorcraft:qa[1][2]": {
       "h": "8e7a3e1e28ab",
@@ -241,8 +241,8 @@
       "t": "Posso enviar um arquivo do VectorCraft para alguém que usa Illustrator?"
     },
     "rev:vectorcraft:qa[2][1]": {
-      "h": "9499fe401c1e",
-      "t": "Envie um PDF para visualização ou impressão, ou confira um SVG no Illustrator antes de enviá-lo para edição. O VectorCraft também salva arquivos .ai, mas camadas e efeitos podem desaparecer."
+      "h": "c225350aa71a",
+      "t": "**Envie um PDF para visualização ou impressão** ou confira um SVG no Illustrator antes de enviá-lo para edição. O VectorCraft também salva arquivos .ai, mas camadas e efeitos podem desaparecer."
     },
     "rev:vectorcraft:qa[2][2]": {
       "h": "d5c8e608b514",
@@ -253,8 +253,8 @@
       "t": "O VectorCraft está pronto para trabalhos pagos?"
     },
     "rev:vectorcraft:qa[3][1]": {
-      "h": "e5630171a58f",
-      "t": "Para trabalhos simples em que você entrega um SVG, PNG ou PDF, pode estar. Os criadores ainda o chamam de versão inicial, então faça backups e confira o arquivo final."
+      "h": "e752b62efc43",
+      "t": "**Comece com um trabalho simples que você possa entregar como SVG, PNG ou PDF.** O VectorCraft ainda está em alpha, então mantenha cópias de segurança e confira o arquivo final."
     },
     "rev:vectorcraft:qa[3][2]": {
       "h": "14eb0adda435",
@@ -265,8 +265,8 @@
       "t": "Funciona em um iPad?"
     },
     "rev:vectorcraft:qa[4][1]": {
-      "h": "d6481b03a250",
-      "t": "Diferentemente do Illustrator, o VectorCraft não tem aplicativo para iPad. Ele funciona em computadores e em navegadores de desktop."
+      "h": "ecd5f45b442c",
+      "t": "**O VectorCraft não tem aplicativo para iPad.** Ele funciona em computadores e navegadores de desktop."
     },
     "rev:vectorcraft:qa[4][2]": {
       "h": "e224b6a29cdd",
@@ -277,28 +277,28 @@
       "t": "E o Inkscape?"
     },
     "rev:vectorcraft:qa[5][1]": {
-      "h": "c73c4b226436",
-      "t": "É uma opção gratuita conhecida, com uma longa história e seu próprio jeito de funcionar. Este guia aborda aplicativos que você pode obter e modificar em Apps & Mods."
+      "h": "b0cb5e4b6ad9",
+      "t": "**O Inkscape é outra opção gratuita para desenhos em SVG.** Ele também aceita layouts com várias páginas."
     },
     "rev:vectorcraft:qa[5][2]": {
       "h": "8c27d11d5fba",
       "t": "Inkscape"
     },
     "rev:vectorcraft:note:open-ai-files": {
-      "h": "ed5f097da851",
-      "t": "Os criadores do VectorCraft dizem que ele abre muitos arquivos .ai. Alguns pincéis e efeitos viram formas simples."
+      "h": "319df4038150",
+      "t": "O VectorCraft abre muitos arquivos .ai. Alguns pincéis e efeitos viram formas simples."
     },
     "rev:vectorcraft:note:save-an-ai-file-someone-else-can-edit": {
-      "h": "d1d1ad133a1b",
-      "t": "Os criadores do VectorCraft alertam que as camadas e os efeitos ao vivo podem mudar ao salvar como .ai."
+      "h": "5d4dc2fd6f0e",
+      "t": "As camadas e os efeitos dinâmicos podem mudar quando você salva como .ai."
     },
     "rev:vectorcraft:note:combine-and-cut-shapes": {
       "h": "2a47e9916fdb",
       "t": "Use Pathfinder para unir formas ou recortar uma forma de outra."
     },
     "rev:vectorcraft:note:several-artboards-in-one-file": {
-      "h": "70f00dcb3536",
-      "t": "Os criadores do VectorCraft listam suporte a várias pranchetas em um único documento."
+      "h": "b3e36dd165eb",
+      "t": "Você pode manter várias pranchetas em um único documento."
     },
     "rev:vectorcraft:note:turn-a-picture-into-vector-shapes": {
       "h": "d3f3b060aafc",

@@ -9,8 +9,8 @@
       "t": "Dezembro de 2026 · Brave 1.101.67 para Mac · Com base na documentação e no nosso teste de velocidade da versão 1.101.68"
     },
     "rev:brave:intro": {
-      "h": "ac172128afd6",
-      "t": "O Brave é um navegador parecido com o Chrome, com bloqueio de anúncios integrado, para quem usa o Chrome e quer ver menos anúncios sem abrir mão das extensões. O porém é a sincronização: as abas e senhas são compartilhadas pelo Brave em cada dispositivo, não pela sua Conta do Google."
+      "h": "9cfa666d3326",
+      "t": "Brave é um navegador parecido com o Chrome, com bloqueio de anúncios integrado. **Ele pode mostrar menos anúncios sem você abrir mão das extensões, abas e senhas?**"
     },
     "rev:brave:choice": {
       "h": "e08cc72466cb",
@@ -41,8 +41,8 @@
       "t": "Recursos"
     },
     "rev:brave:tradeoff": {
-      "h": "91ff1df2b280",
-      "t": "**A maior diferença é o que acontece antes de você instalar um bloqueador de anúncios.** O Chrome filtra os anúncios mais invasivos. O Brave diz que o Shields bloqueia anúncios e rastreadores de terceiros por padrão."
+      "h": "845b342f8901",
+      "t": "**A maior diferença está no que acontece antes de você instalar um bloqueador de anúncios.** O Chrome filtra apenas os anúncios mais invasivos, enquanto o Brave diz que o Shields bloqueia anúncios e rastreadores de terceiros por padrão."
     },
     "rev:brave:takeaway": {
       "h": "a095106f0021",
@@ -57,8 +57,8 @@
       "t": "O Brave é uma boa opção para quem usa o Chrome e quer bloqueio de anúncios integrado e acesso à Chrome Web Store. Continue com o Chrome se você depende do Google para sincronizar seus dispositivos."
     },
     "rev:brave:v.intro": {
-      "h": "bf7441191557",
-      "t": "**Vale a pena experimentar o Brave se você quer ver menos anúncios e gosta do funcionamento do Chrome.** Antes de defini-lo como navegador padrão, abra uma página no computador e veja se consegue continuar de onde parou no celular. Só entrar na sua Conta do Google não resolve isso."
+      "h": "9a171ff0ff3b",
+      "t": "O Brave é bem parecido com o Chrome, mas já vem com o bloqueio de anúncios ativado. Antes de defini-lo como navegador padrão, **você consegue continuar no celular de onde parou no computador**?"
     },
     "rev:brave:v.good[0]": {
       "h": "1de928c44e5f",
@@ -69,8 +69,8 @@
       "t": "**Você ainda pode usar a versão completa do uBlock Origin.** O Chrome já não executa essa extensão, mas o Brave mantém uma cópia própria nas configurações de extensões, para você ter mais controle junto com a Chrome Web Store."
     },
     "rev:brave:v.good[2]": {
-      "h": "cb266c26f7c8",
-      "t": "**Você pode importar seus favoritos.** A documentação do Brave explica como importá-los do Chrome. Mantenha os dois navegadores enquanto confere os sites de que precisa."
+      "h": "c805999c46a0",
+      "t": "**Você pode trazer seus favoritos.** O Brave diz que os importa do Chrome. Mantenha os dois navegadores enquanto confere os sites dos quais você depende."
     },
     "rev:brave:v.good[3]": {
       "h": "1a8ddc064137",
@@ -153,8 +153,8 @@
       "t": "Sua Conta do Google não vai transferir suas senhas e abas para o Brave. Planeje como lidar com isso antes de trocar de navegador."
     },
     "rev:brave:compat.table.caption": {
-      "h": "fc2e13ed3652",
-      "t": "Com base na documentação do Brave e do Google Chrome; não tentamos transferir um perfil do Chrome."
+      "h": "7490d038f7ea",
+      "t": "Não tentamos transferir um perfil do Chrome."
     },
     "rev:brave:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -169,8 +169,8 @@
       "t": "Importação documentada"
     },
     "rev:brave:compat.table.row[0].c[1]": {
-      "h": "5c693c8c0f11",
-      "t": "A documentação do Brave diz que é possível importar favoritos do Chrome; não testamos a importação."
+      "h": "9dd9086ef9c6",
+      "t": "**O Brave diz que importa os favoritos do Chrome.** Não testamos a importação."
     },
     "rev:brave:compat.table.row[1].c[0]": {
       "h": "d168ccf21c47",
@@ -185,8 +185,8 @@
       "t": "Exporte pelo Chrome"
     },
     "rev:brave:compat.table.row[2].c[1]": {
-      "h": "4794c96a9eac",
-      "t": "O guia do Google explica como exportar senhas do Chrome. Qualquer pessoa que abrir o arquivo poderá lê-las, então apague-o quando terminar."
+      "h": "a38a0a81d4cf",
+      "t": "O Google explica como exportar senhas do Chrome. **Qualquer pessoa que abrir o arquivo poderá lê-las, então exclua-o quando terminar.**"
     },
     "rev:brave:compat.table.row[3].c[0]": {
       "h": "74e8477e28e0",
@@ -201,12 +201,12 @@
       "t": "Posso trazer tudo do Chrome?"
     },
     "rev:brave:story:can-i-bring-everything-from-chrome.b[0].t[0]": {
-      "h": "704f0429bf6a",
-      "t": "Não tudo. A documentação do Brave explica como importar favoritos e instalar extensões da Chrome Web Store."
+      "h": "787fbc608b80",
+      "t": "**Você pode transferir seus favoritos e extensões.** O Brave diz que importa os favoritos do Chrome e permite instalar extensões da Chrome Web Store."
     },
     "rev:brave:story:can-i-bring-everything-from-chrome.b[1].t[0]": {
-      "h": "fc07e3b73c56",
-      "t": "**Sua Conta do Google não vai manter os dois navegadores sincronizados**, porém. Para compartilhar abas e senhas com seu celular, instale o Brave nele e vincule seus dispositivos com um código de sincronização privado."
+      "h": "749371180074",
+      "t": "**Sua Conta do Google não manterá os dois navegadores sincronizados.** Para compartilhar abas e senhas com seu celular, instale o Brave nele e vincule seus dispositivos com um código de sincronização privado."
     },
     "rev:brave:story:can-i-bring-everything-from-chrome.b[2].t[0]": {
       "h": "68785a721717",
@@ -261,8 +261,8 @@
       "t": "Preciso usar os recursos de criptomoedas?"
     },
     "rev:brave:story:can-i-turn-off-the-crypto-and-the-sponsored-ads.b[0].t[0]": {
-      "h": "f4b6861fbb1d",
-      "t": "Não. O Brave diz que a carteira e o programa de recompensas ficam desativados até você ativá-los."
+      "h": "30605395428d",
+      "t": "**O Brave diz que a carteira e o programa de recompensas ficam desativados até você ativá-los.**"
     },
     "rev:brave:story:can-i-turn-off-the-crypto-and-the-sponsored-ads.b[1].t[0]": {
       "h": "cb34d10fc239",
@@ -317,8 +317,8 @@
       "t": "O Brave sincroniza pelo Google?"
     },
     "rev:brave:qa[0][1]": {
-      "h": "cfd7c3f61cde",
-      "t": "Não. O Brave usa o próprio recurso de sincronização para favoritos, senhas e abas abertas. Os dispositivos são vinculados por um código privado, sem usar uma Conta do Google."
+      "h": "208e8aed4921",
+      "t": "**Não, o Brave sincroniza do jeito dele.** Ele vincula dispositivos com um código privado para favoritos, senhas e abas abertas, em vez de usar uma Conta do Google."
     },
     "rev:brave:qa[0][2]": {
       "h": "be1c23558fab",
@@ -329,8 +329,8 @@
       "t": "Como transfiro as senhas salvas no Chrome?"
     },
     "rev:brave:qa[1][1]": {
-      "h": "06bf2ae5f64a",
-      "t": "Exporte as senhas salvas pelo Gerenciador de senhas do Chrome como um arquivo de texto simples, importe-as para o Brave e apague o arquivo em seguida, pois qualquer pessoa que o abrir poderá ler todas as senhas."
+      "h": "576b0570ad37",
+      "t": "**Exporte-as do Chrome, importe-as para o Brave e depois exclua o arquivo.** Qualquer pessoa que abrir um arquivo de senhas em texto simples poderá ler todas as senhas nele."
     },
     "rev:brave:qa[1][2]": {
       "h": "a732a82b4c33",
@@ -341,8 +341,8 @@
       "t": "Quais anúncios o Brave bloqueia?"
     },
     "rev:brave:qa[2][1]": {
-      "h": "ef7c4b4570e8",
-      "t": "O Brave diz que o Shields bloqueia anúncios e rastreadores de terceiros por padrão. Nem todos os anúncios desaparecem: um usuário deixou o Brave por causa dos anúncios na página inicial."
+      "h": "0a1caf5a5191",
+      "t": "**O Brave diz que o Shields bloqueia anúncios e rastreadores de terceiros por padrão.** Nem todos os anúncios desaparecem: um usuário deixou de usar o Brave por causa dos anúncios na página inicial."
     },
     "rev:brave:qa[2][2]": {
       "h": "a9fd1524e655",
@@ -353,8 +353,8 @@
       "t": "Minhas extensões do Chrome vão funcionar?"
     },
     "rev:brave:qa[3][1]": {
-      "h": "04c2f6bb8118",
-      "t": "**Segundo o Brave, você pode instalá-las pela Chrome Web Store.** Não testamos extensões individualmente. Confira as que você usa no trabalho, especialmente o gerenciador de senhas."
+      "h": "e19eb8d22830",
+      "t": "**Segundo o Brave, você pode instalar extensões da Chrome Web Store.** Não testamos extensões específicas. Confira as que você usa no trabalho, especialmente seu gerenciador de senhas."
     },
     "rev:brave:qa[3][2]": {
       "h": "148dd6e284c7",
@@ -365,8 +365,8 @@
       "t": "A Netflix funciona?"
     },
     "rev:brave:qa[4][1]": {
-      "h": "f13d4ea3627c",
-      "t": "O Brave pede para instalar o Widevine, complemento necessário para vídeos protegidos. Não testamos a reprodução com uma conta da Netflix."
+      "h": "eaf0ef88b43f",
+      "t": "**O Brave pede que você instale o Widevine para assistir a vídeos protegidos.** Não testamos a reprodução com uma conta da Netflix."
     },
     "rev:brave:qa[4][2]": {
       "h": "49309385a3e5",
@@ -437,8 +437,8 @@
       "t": "Hacker News, 2026"
     },
     "rev:brave:note:chrome-web-store-extensions": {
-      "h": "544ec56dffdd",
-      "t": "O Brave permite instalar extensões pela Chrome Web Store."
+      "h": "5a26d8657cfa",
+      "t": "O Brave diz que você pode instalar extensões da Chrome Web Store."
     },
     "rev:brave:note:google-account-passwords-bookmarks-and-tabs": {
       "h": "d36aeeda95f6",

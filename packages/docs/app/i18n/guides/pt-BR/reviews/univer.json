@@ -5,20 +5,20 @@
       "t": "Avaliação do Univer Sheets: uma planilha gratuita para seu próprio app"
     },
     "rev:univer:edition": {
-      "h": "532711d6fbe5",
-      "t": "Avaliado em dezembro de 2026 · Univer Sheets 1.6.3 · Comparado com Microsoft Excel"
+      "h": "338911f7078b",
+      "t": "Revisado em dezembro de 2026 · Comparado com o Microsoft Excel"
     },
     "rev:univer:intro": {
-      "h": "f4d4a9493aec",
-      "t": "O Univer Sheets coloca uma planilha dentro do seu app web. Veja o que é gratuito e **quais ferramentas do Excel usadas no dia a dia você teria que pagar**."
+      "h": "53eec498a36d",
+      "t": "O Univer Sheets permite incorporar uma planilha ao seu aplicativo. Em um formulário de orçamento, **a diferença entre o plano gratuito e o pago** pode depender do que os clientes querem baixar."
     },
     "rev:univer:choice": {
       "h": "c7f4a4910bd1",
       "t": "Uma planilha gratuita e de código aberto para desenvolvedores"
     },
     "rev:univer:reason": {
-      "h": "dbd983688f45",
-      "t": "O Univer Sheets incorpora uma planilha funcional ao seu próprio app web, gratuitamente para uso comercial. Arquivos do Excel, gráficos, Tabelas Dinâmicas e edição ao vivo são recursos comerciais."
+      "h": "607bddbad059",
+      "t": "**Inclua uma planilha no seu próprio app** de graça, mesmo que você o venda. Reserve um orçamento para um plano pago se os clientes precisarem de arquivos do Excel, gráficos, Tabelas Dinâmicas ou edição em tempo real."
     },
     "rev:univer:headline": {
       "h": "4e827d8f70cc",
@@ -41,12 +41,12 @@
       "t": "Recursos"
     },
     "rev:univer:tradeoff": {
-      "h": "27aa428cc752",
-      "t": "A versão gratuita do Univer Sheets inclui **fórmulas, classificação, filtragem, comentários e regras de cor**. Arquivos do Excel, gráficos e edição ao vivo estão na versão comercial.\n\nDesenvolvedores podem criar plugins para o Univer, mas ele não executa macros do Excel. Se você só precisa abrir arquivos do Excel de graça, experimente o LibreOffice Calc, o GenOffice Sheets ou o GridCraft."
+      "h": "fda74937bd9c",
+      "t": "**Você pode criar uma tabela de preços funcional de graça.** Ordene itens, filtre linhas, adicione comentários e use fórmulas ou regras de cores. Você pagará por gráficos, edição em tempo real e arquivos do Excel.\n\nDesenvolvedores podem criar plugins, mas o Univer não executa macros do Excel. Para abrir arquivos do Excel de graça, experimente o LibreOffice Calc, o GenOffice Sheets ou o GridCraft."
     },
     "rev:univer:takeaway": {
-      "h": "fd6f115f1df6",
-      "t": "**Escolha o Univer Sheets se você está criando um app e as pessoas precisam trabalhar com linhas e números nele.** Um formulário de orçamento, uma lista de preços ou uma planilha de pedidos são boas opções.\n\nConsidere o custo da versão comercial se esperam usar gráficos ou arquivos do Excel.\n\n**Continue com o Excel se você só precisa de uma planilha.** O Univer lista a abertura e o salvamento de arquivos do Excel como recursos pagos.\n\nSe quiser parar de pagar pelo Excel, comece pelo nosso guia de alternativas ao Excel."
+      "h": "e161c50576e1",
+      "t": "**Escolha o Univer Sheets se você estiver criando um app** com um formulário de orçamento, uma tabela de preços ou uma planilha de pedidos. Reserve um orçamento para um plano pago a partir de $99 por mês se os clientes precisarem de gráficos ou quiserem abrir e salvar arquivos do Excel.\n\n**Continue com o Excel se você só precisar de uma planilha.** Se quiser parar de pagar pelo Excel, comece pelo nosso guia de alternativas ao Excel."
     },
     "rev:univer:feedback": {
       "h": "b85965741210",
@@ -57,8 +57,8 @@
       "t": "O Univer Sheets incorpora uma planilha gratuita ao seu próprio app web, com fórmulas, classificação, filtros, comentários e regras de cores. Arquivos do Excel, gráficos e edição ao vivo são recursos pagos, a partir de $99 por mês."
     },
     "rev:univer:v.intro": {
-      "h": "15e9c5a3e928",
-      "t": "**O Univer Sheets é um editor de planilhas gratuito que desenvolvedores podem integrar a um app.** Ele serve para listas de preços, orçamentos e formulários de pedidos, mas abrir e salvar arquivos do Excel exige um plano comercial a partir de $99 por mês."
+      "h": "53eec498a36d",
+      "t": "O Univer Sheets permite incorporar uma planilha ao seu aplicativo. Em um formulário de orçamento, **a diferença entre o plano gratuito e o pago** pode depender do que os clientes querem baixar."
     },
     "rev:univer:v.good[0]": {
       "h": "0b20bb5c386a",
@@ -69,8 +69,8 @@
       "t": "**O núcleo é gratuito, mesmo em um produto que você vende.** Ele inclui fórmulas, classificação, filtros, comentários e regras de cores."
     },
     "rev:univer:v.bad[0]": {
-      "h": "0dd18f6fb111",
-      "t": "**O Univer lista a importação e a exportação do Excel como recursos pagos** em um produto finalizado. Os planos comerciais começam em $99 por mês."
+      "h": "3eb0ea1b4c2d",
+      "t": "**Você precisará de um plano pago para abrir e salvar arquivos do Excel** em um produto finalizado. Os planos começam em $99 por mês."
     },
     "rev:univer:v.bad[1]": {
       "h": "1a295d8c1980",
@@ -81,8 +81,8 @@
       "t": "**Você precisa escrever código para aproveitar ao máximo.** Um desenvolvedor que usa o produto o considera muito poderoso, mas difícil de usar, com documentação insuficiente."
     },
     "rev:univer:v.bad[3]": {
-      "h": "08aff48e8102",
-      "t": "**Salvar os dados é sua responsabilidade.** O Univer Sheets não armazena nada até que um desenvolvedor implemente isso. A versão Agent-Native salva sua planilha, mas somente nesse computador."
+      "h": "0d941f6f8d80",
+      "t": "**Decida onde salvar as alterações.** Ao incorporar o Univer, seu desenvolvedor precisa adicionar o armazenamento. No Agent-Native, sua planilha é salva apenas nesse computador."
     },
     "rev:univer:method[0][0]": {
       "h": "866cd942744b",
@@ -125,8 +125,8 @@
       "t": "O que você traz"
     },
     "rev:univer:compat.table.takeaway": {
-      "h": "36cd7a31c138",
-      "t": "Inclua no orçamento a versão comercial se as pessoas forem trazer arquivos do Excel."
+      "h": "3c4d556988c2",
+      "t": "**Reserve um orçamento para oferecer suporte ao Excel** se os clientes precisarem importar as próprias pastas de trabalho."
     },
     "rev:univer:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -141,24 +141,24 @@
       "t": "Recurso pago"
     },
     "rev:univer:compat.table.row[0].c[1]": {
-      "h": "b3e9e40a1693",
-      "t": "O Univer lista a importação e a exportação do Excel como recursos comerciais, a partir de $99 por mês. Não testamos a versão comercial."
+      "h": "796bd5bac6a3",
+      "t": "O Univer lista **importação e exportação do Excel como recursos comerciais**, a partir de $99 por mês. Não testamos a versão comercial."
     },
     "rev:univer:compat.table.row[1].c[0]": {
-      "h": "51e3a01219f2",
-      "t": "Não testado"
+      "h": "f04ed59050fb",
+      "t": "Colar células sem conferir"
     },
     "rev:univer:compat.table.row[1].c[1]": {
-      "h": "a71af021a140",
-      "t": "Você pode copiar as células, mas confira o resultado por conta própria."
+      "h": "9ac7839cbac3",
+      "t": "**Confira as células coladas comparando-as com o original.** Não testamos a transferência de uma lista dessa forma."
     },
     "rev:univer:compat.table.row[2].c[0]": {
       "h": "91bfd82ecb8b",
       "t": "Você adiciona o armazenamento"
     },
     "rev:univer:compat.table.row[2].c[1]": {
-      "h": "389b10c2ad7d",
-      "t": "O Univer Sheets não armazena nada até que um desenvolvedor implemente isso. Decida onde as alterações serão salvas antes de os clientes usarem o produto."
+      "h": "4c312dbbc32c",
+      "t": "O Univer Sheets não armazena nada até que um desenvolvedor adicione esse recurso. **Decida onde as alterações serão salvas** antes que os clientes usem o aplicativo."
     },
     "rev:univer:story:in-your-own-page.heading": {
       "h": "c0e0e8356268",

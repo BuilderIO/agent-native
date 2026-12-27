@@ -25,12 +25,12 @@
       "t": "**Se você costuma lançar clipes no Ableton Live, o openDAW vai parecer familiar.** Assim como na Session View, você inicia grupos de clipes juntos, então pode testar duas linhas de baixo com a mesma bateria antes de escolher uma para o refrão."
     },
     "rev:opendaw:result": {
-      "h": "282eb977c6bb",
-      "t": "Quando a música estiver pronta, você pode exportar a mixagem como áudio. Guarde também o projeto do openDAW, pois é nele que você ainda pode alterar as notas e o andamento."
+      "h": "953cadb54097",
+      "t": "**Quando a música estiver pronta, você pode exportar a mixagem como áudio.** Guarde também o projeto do openDAW, pois é nele que você ainda pode alterar as notas e o andamento."
     },
     "rev:opendaw:snag": {
-      "h": "632fcca34fc9",
-      "t": "Seus instrumentos VST não vão aparecer no openDAW. Ele usa plugins WebCLAP, um tipo mais recente feito para navegadores."
+      "h": "b412c6a6fe60",
+      "t": "**Seus instrumentos VST não vão aparecer no openDAW.** Ele usa plug-ins WebCLAP, um tipo mais recente feito para navegadores."
     },
     "rev:opendaw:comparison": {
       "h": "5697d03daef4",
@@ -41,16 +41,16 @@
       "t": "**A montagem de vocais é uma limitação evidente.** O Ableton Live permite criar um vocal com os melhores trechos de várias gravações, enquanto o openDAW coloca cada gravação em uma faixa própria e deixa a montagem por sua conta."
     },
     "rev:opendaw:takeaway": {
-      "h": "c6a734ceeebe",
-      "t": "**Escolha o openDAW para batidas e arranjos feitos com os instrumentos próprios do programa.** Use o site para gravar uma voz ou tocar um teclado MIDI.\n\n**Continue com o Ableton Live se você depende de plug-ins VST ou monta uma voz com trechos de várias tomadas.**"
+      "h": "8d6f05e22794",
+      "t": "**Escolha o openDAW para criar batidas e arranjos com os instrumentos dele**, especialmente se você está começando e não tem plug-ins.\n\nA maioria das pessoas deve usar o site do openDAW. A edição que você instala com Get precisa de ferramentas de desenvolvimento e não grava com microfone nem teclado MIDI.\n\n**Continue com o Ableton Live se você depende de plug-ins VST ou monta uma faixa vocal com várias tomadas.**"
     },
     "rev:opendaw:desc": {
       "h": "6dbc07571d1e",
       "t": "O openDAW é um estúdio de música gratuito no navegador, com instrumentos integrados e lançamento de clipes, mas sem suporte a plug-ins VST nem combinação de várias tomadas vocais."
     },
     "rev:opendaw:v.intro": {
-      "h": "71a14419f0c5",
-      "t": "O openDAW é um estúdio de música gratuito para criar batidas e organizá-las em músicas. **É uma boa opção se você está começando e não tem plugins**, porque inclui bateria, sintetizadores e efeitos.\n\nContinue com o Ableton Live se você depende de plugins VST ou monta vocais com trechos de várias gravações. A maioria das pessoas deve usar o site do openDAW. A edição instalada com Get precisa de ferramentas de desenvolvimento e não pode gravar com microfone nem teclado MIDI."
+      "h": "477884fcd765",
+      "t": "Abra o openDAW no navegador e você pode criar uma batida, uma linha de baixo e teclas sem comprar nenhum som. Este estúdio de música gratuito fica mais difícil de usar **quando você quer gravar um cantor ou usar um sintetizador que já tem**."
     },
     "rev:opendaw:v.good[0]": {
       "h": "93386c804ca7",
@@ -69,8 +69,8 @@
       "t": "**Seus plugins VST não vão carregar.** O openDAW usa plugins WebCLAP no navegador. Por isso, exporte essas partes do Live como áudio ou escolha novos sons."
     },
     "rev:opendaw:v.bad[1]": {
-      "h": "61ba7c16bb3c",
-      "t": "**A gravação só funciona no site.** A edição instalada com Get não consegue captar o som de um microfone ou teclado MIDI."
+      "h": "5ef4c7270874",
+      "t": "**Só é possível gravar no site.** A edição que você instala com Get não capta o som de um microfone nem de um teclado MIDI."
     },
     "rev:opendaw:v.bad[2]": {
       "h": "339d83bae346",
@@ -121,44 +121,40 @@
       "t": "Não compatível"
     },
     "rev:opendaw:compat.table.row[0].c[1]": {
-      "h": "68143847b83e",
-      "t": "O openDAW não abre Live Sets; os dispositivos originais e a grade de cenas continuam no Live."
+      "h": "c93d5b5fccee",
+      "t": "O openDAW não abre Live Sets; **os dispositivos originais e a grade de cenas continuam no Live**."
     },
     "rev:opendaw:compat.table.row[1].c[0]": {
       "h": "74e8477e28e0",
       "t": "Não compatível"
     },
     "rev:opendaw:compat.table.row[1].c[1]": {
-      "h": "5bd095587b86",
-      "t": "O manual do openDAW descreve plug-ins WebCLAP, feitos para navegadores."
+      "h": "86616b94c410",
+      "t": "Em vez disso, o openDAW usa plug-ins WebCLAP, feitos para navegadores."
     },
     "rev:opendaw:compat.table.row[2].c[0]": {
       "h": "1816cb463e84",
       "t": "Pode ser salvo"
     },
     "rev:opendaw:compat.table.row[2].c[1]": {
-      "h": "60da9e823a55",
-      "t": "Você pode salvar um projeto pelo site ou pela edição instalada com Get. Não verificamos se ele abre com os sons em outro Mac."
+      "h": "73dac3cb6a66",
+      "t": "Você pode salvar um projeto pelo site ou pela edição que instala com Get. Não verificamos se ele abre com os sons em outro Mac."
     },
     "rev:opendaw:story:beats.heading": {
       "h": "113ab4a49d16",
       "t": "Posso criar uma batida sem comprar sons?"
     },
     "rev:opendaw:story:beats.b[0].t[0]": {
-      "h": "da99a5eedf4d",
-      "t": "**Sim. O openDAW inclui bateria, sintetizadores e efeitos.**"
+      "h": "47702a097ad9",
+      "t": "**Sim. O openDAW inclui bateria, sintetizadores e efeitos.** Aqui, a bateria, o subgrave e as teclas aparecem na linha do tempo, e as notas da bateria estão abertas no editor abaixo."
     },
     "rev:opendaw:story:beats.b[1].t[0]": {
-      "h": "1d3cb307b83f",
-      "t": "Aqui, bateria, subgrave e teclas aparecem na linha do tempo, com as notas da bateria abertas no editor abaixo."
-    },
-    "rev:opendaw:story:beats.b[2].t[0]": {
       "h": "fd532d5fff3f",
       "t": "**Continue com o Ableton Live se suas batidas dependem de um sintetizador VST que você já tem.** O openDAW não consegue carregá-lo."
     },
-    "rev:opendaw:story:beats.b[3].img[0].alt": {
+    "rev:opendaw:story:beats.b[2].img[0].alt": {
       "h": "789322f20411",
-      "t": "Uma batida no openDAW com bateria, subgrave e teclas na linha do tempo, e as notas da bateria abertas abaixo com todos os chimbais alternados selecionados"
+      "t": "Uma batida no openDAW, com bateria, subgrave e teclas na linha do tempo, e as notas da bateria abertas abaixo, com todos os chimbais alternados selecionados"
     },
     "rev:opendaw:story:beats.credit[0]": {
       "h": "4ada623e3d76",
@@ -193,8 +189,8 @@
       "t": "Como levo uma música para outro computador?"
     },
     "rev:opendaw:story:saving.b[0].t[0]": {
-      "h": "c79740548a09",
-      "t": "**Salve como um pacote de projeto (.odb).** As notas continuam editáveis, e você pode fazer isso no site ou na edição instalada com Get."
+      "h": "89ffd94040e3",
+      "t": "**Salve como um pacote de projeto (.odb).** As notas continuam editáveis, e você pode fazer isso no site ou na edição que instala com Get."
     },
     "rev:opendaw:story:saving.b[1].t[0]": {
       "h": "46ae218c07f8",
@@ -233,8 +229,8 @@
       "t": "O openDAW é mesmo gratuito?"
     },
     "rev:opendaw:qa[0][1]": {
-      "h": "ad07ac23de56",
-      "t": "Sim. O openDAW é gratuito e de código aberto. O Ableton Live Intro normalmente custa $99 e permite até 16 faixas."
+      "h": "61fdd0c310ad",
+      "t": "**Sim.** O openDAW é gratuito e de código aberto. O Ableton Live Intro normalmente custa $99 e permite até 16 faixas."
     },
     "rev:opendaw:qa[0][2]": {
       "h": "616de3ffaca3",
@@ -245,8 +241,8 @@
       "t": "O openDAW pode usar meu teclado MIDI ou microfone?"
     },
     "rev:opendaw:qa[1][1]": {
-      "h": "3c0c22b0607d",
-      "t": "**Somente no site do openDAW**, que pode usar os dois. A edição instalada com Get os bloqueia."
+      "h": "5962635970e4",
+      "t": "**Só no site do openDAW**, que pode usar os dois. A edição que você instala com Get bloqueia esses recursos."
     },
     "rev:opendaw:qa[1][2]": {
       "h": "e6e02cb6eae6",
@@ -257,8 +253,8 @@
       "t": "O openDAW funciona sem internet?"
     },
     "rev:opendaw:qa[2][1]": {
-      "h": "165f86462152",
-      "t": "A edição instalada com Get roda no seu computador, com os instrumentos do openDAW e seus próprios arquivos de áudio. Ela não inclui amostras online nem serviços na nuvem.\n\nUma pessoa que testou o site sem conexão encontrou uma página em branco."
+      "h": "be772256ef87",
+      "t": "**Sim, na edição que você instala com Get.** Ela roda no seu computador, com os instrumentos do openDAW e seus próprios arquivos de áudio, mas não inclui amostras online nem serviços em nuvem.\n\nUma pessoa que experimentou o site sem conexão viu uma página em branco."
     },
     "rev:opendaw:qa[2][2]": {
       "h": "8c1086039d84",
@@ -269,8 +265,8 @@
       "t": "Duas pessoas podem trabalhar na mesma música no openDAW?"
     },
     "rev:opendaw:qa[3][1]": {
-      "h": "7a64122ad4c5",
-      "t": "Sim, no site do openDAW, em um recurso chamado sala ao vivo. A edição instalada com Get não tem esse recurso."
+      "h": "c9465026f838",
+      "t": "**Sim, no site do openDAW**, no recurso chamado sala ao vivo. A edição que você instala com Get não oferece esse recurso."
     },
     "rev:opendaw:qa[3][2]": {
       "h": "79197496a540",
@@ -289,8 +285,8 @@
       "t": "Guias do openDAW"
     },
     "rev:opendaw:rep:fb[0].love": {
-      "h": "49bca77b56cc",
-      "t": "**Um grupo mudou a forma de compor músicas.** Eles experimentam ideias na Session View e deixam a ordem da música para a etapa de mixagem."
+      "h": "0323b3d9b751",
+      "t": "**Um grupo mudou a forma de compor músicas.** Eles experimentam ideias na Session View e deixam a ordem da música para a etapa de mixagem. Outro músico gosta da simplicidade."
     },
     "rev:opendaw:rep:fb[0].miss": {
       "h": "98e3f98ff03b",
@@ -311,6 +307,14 @@
     "rev:opendaw:rep:fb[0].q[1].source": {
       "h": "c129f189b2ed",
       "t": "Hacker News, 2025"
+    },
+    "rev:opendaw:rep:fb[0].q[2].text": {
+      "h": "45ab05e0eb0a",
+      "t": "Comprei um Akai MPK Mini IV recentemente e foi assim que comecei a usar o Ableton, que me agrada muito pela simplicidade."
+    },
+    "rev:opendaw:rep:fb[0].q[2].source": {
+      "h": "6590e8673cb9",
+      "t": "HomeRecording, 2026"
     },
     "rev:opendaw:rep:fb[1].love": {
       "h": "112a6807a4cf",
@@ -377,8 +381,8 @@
       "t": "O openDAW é executado no navegador."
     },
     "rev:opendaw:note:phone": {
-      "h": "1ff08e141499",
-      "t": "Os criadores do openDAW dizem que ele precisa da tela de um computador e não funciona em um celular."
+      "h": "1c27ae278536",
+      "t": "O openDAW precisa da tela de um computador e não funciona em um celular."
     },
     "rev:opendaw:note:arpeggios": {
       "h": "412321a6a9cd",

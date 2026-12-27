@@ -41,8 +41,8 @@
       "t": "**O layout automático ajuda mais em um mapa de rotas do que em uma planta baixa.** O Graphviz Online pode agrupar cidades conectadas. Para posicionar paredes e portas com precisão, o OmniGraffle oferece réguas, camadas e várias telas em um só arquivo."
     },
     "rev:graphviz:takeaway": {
-      "h": "2adce331885b",
-      "t": "**Use o Graphviz Online quando você já tiver uma lista de conexões** em uma planilha ou um script. Mantenha o texto DOT junto com a imagem para poder atualizá-lo. **Prefira o OmniGraffle para plantas, wireframes e diagramas em que cada linha precisa ficar em um lugar específico.**"
+      "h": "006542b41739",
+      "t": "**Use o Graphviz Online quando você já tiver uma lista de conexões** em uma planilha ou em um script. Mantenha o texto DOT junto com a imagem para poder atualizá-lo.\n\nNão é possível arrastar uma linha para longe de um rótulo. **Continue usando o OmniGraffle para plantas, wireframes e diagramas em que cada linha precisa ficar em um lugar específico.**"
     },
     "rev:graphviz:feedback": {
       "h": "f2a55cc69d63",
@@ -53,24 +53,24 @@
       "t": "O Graphviz Online é uma página gratuita que organiza um mapa de conexões a partir de uma lista digitada. Plantas, wireframes e rótulos posicionados manualmente são áreas em que o OmniGraffle se diferencia."
     },
     "rev:graphviz:v.intro": {
-      "h": "10ddc40a6570",
-      "t": "**Escolha o Graphviz Online quando tiver uma lista de conexões e quiser que o app organize tudo para você.** Se uma linha passar por cima de um rótulo, não será possível arrastá-la para longe."
+      "h": "69ffd56af7f8",
+      "t": "Dê ao Graphviz Online uma lista de conexões e ele desenhará a rede para você. O desafio é **manter cada caminho legível** à medida que as linhas se multiplicam."
     },
     "rev:graphviz:v.good[0]": {
-      "h": "4edb9a14ccd3",
-      "t": "**Uma lista gera várias imagens.** Digite algumas rotas aéreas e um menu as transforma em um círculo de cidades e depois em uma rede mais solta. O círculo facilita acompanhar as rotas de cada cidade, e a rede aproxima os pontos vizinhos."
+      "h": "6be4e98da184",
+      "t": "**Experimente vários layouts sem redigitar uma rota.** Um círculo facilita acompanhar as rotas de cada cidade, enquanto uma rede agrupa cidades vizinhas."
     },
     "rev:graphviz:v.good[1]": {
       "h": "5430cc62baf7",
       "t": "**Sua lista pode vir de outro lugar.** Se os nomes já estiverem em uma planilha, basta adicionar setas, aspas e uma linha acima e abaixo da lista. Um pesquisador usa um programa de estatística para gerar o texto."
     },
     "rev:graphviz:v.good[2]": {
-      "h": "33a4c44aa68b",
-      "t": "**Um link leva uma cópia editável.** Qualquer pessoa com o endereço da página pode abrir o diagrama e alterar sua cópia sem uma conta. Mantenha esse endereço privado se o diagrama for confidencial, pois o Share envia o diagrama por dois serviços externos. Para trabalhos confidenciais, mantenha-o em um arquivo local."
+      "h": "048af177ad02",
+      "t": "**Qualquer pessoa com o link pode editar uma cópia sem ter uma conta.** Mantenha diagramas confidenciais em um arquivo local e o endereço em privado, pois o recurso Share envia o diagrama por meio de dois serviços externos."
     },
     "rev:graphviz:v.good[3]": {
-      "h": "ebe882b747a5",
-      "t": "**O layout automático é gratuito.** A empresa responsável pelo OmniGraffle diz que ele também usa o Graphviz para o layout automático. O app para Mac acrescenta ferramentas para finalizar o desenho manualmente."
+      "h": "756af74acd7c",
+      "t": "**O layout automático é gratuito.** O OmniGraffle também usa o Graphviz para organizar o layout e inclui ferramentas para finalizar um desenho manualmente."
     },
     "rev:graphviz:v.bad[0]": {
       "h": "735f4fd9c2cc",
@@ -81,8 +81,8 @@
       "t": "**Pode ser difícil acompanhar fluxogramas.** As linhas podem cruzar um título ou fazer um longo desvio, e não dá para arrastá-las para longe."
     },
     "rev:graphviz:v.bad[2]": {
-      "h": "1b76595ee53b",
-      "t": "**Salve uma imagem antes de ficar sem conexão.** O editor não recarregou sem uma conexão. Ele oferece PNG e SVG, mas não PDF. Guarde o texto DOT para fazer edições depois."
+      "h": "bf4a829bede6",
+      "t": "**Salve um PNG ou SVG antes de ficar sem internet**, pois o editor não recarregaria sem conexão. Não há opção de PDF, e você precisará do texto DOT para fazer alterações depois."
     },
     "rev:graphviz:v.bad[3]": {
       "h": "7363071f9e9d",
@@ -205,8 +205,8 @@
       "t": "PNG e SVG, sem PDF"
     },
     "rev:graphviz:compat.table.row[2].c[1]": {
-      "h": "267f1b4ecde7",
-      "t": "Envie qualquer um dos dois formatos para quem só precisa ver o mapa. Na edição para Mac do Agent-Native, ainda não é possível baixar uma imagem, então use o site para isso."
+      "h": "aaea1e402909",
+      "t": "Envie qualquer um dos dois para quem só precisa ver o mapa. Na edição para Mac do Agent-Native, **ainda não é possível baixar uma imagem**, então use o site para isso."
     },
     "rev:graphviz:story:arrange.heading": {
       "h": "60ac6021c5fa",
@@ -253,8 +253,8 @@
       "t": "O Graphviz Online consegue criar um bom fluxograma?"
     },
     "rev:graphviz:story:flowchart.b[0].t[0]": {
-      "h": "ba50806f6a18",
-      "t": "Consegue, mas **confira todos os caminhos antes de compartilhar.** As linhas podem cruzar um título ou dar uma volta longa. Se os leitores precisarem acompanhar uma decisão de uma equipe para outra, um layout desenhado à mão pode ficar mais claro."
+      "h": "a09223a552aa",
+      "t": "**Confira cada caminho antes de compartilhar um fluxograma.** As linhas podem cruzar um título ou fazer um desvio longo, então posicionar as caixas manualmente pode deixar mais clara a passagem entre equipes."
     },
     "rev:graphviz:story:flowchart.b[1].img[0].alt": {
       "h": "50cb75c3d48a",

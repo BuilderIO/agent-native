@@ -5,12 +5,12 @@
       "t": "Análise do Squoosh: ele pode substituir o TinyPNG em 2027?"
     },
     "rev:squoosh:edition": {
-      "h": "3bcc34a5467d",
-      "t": "Dezembro de 2026 · app web do Squoosh"
+      "h": "72f2560678de",
+      "t": "Revisado em dezembro de 2026"
     },
     "rev:squoosh:intro": {
-      "h": "2d6cdc5c3569",
-      "t": "Assim como o TinyPNG, o Squoosh permite arrastar uma imagem para o navegador. A diferença é que você pode ver como o arquivo menor ficará antes de salvá-lo."
+      "h": "ed720687c3e6",
+      "t": "O Squoosh comprime imagens no navegador e mostra o original ao lado do resultado. **Qual é o menor tamanho que uma foto pode ter** antes que os detalhes comecem a desaparecer?"
     },
     "rev:squoosh:choice": {
       "h": "f772448a6e07",
@@ -41,8 +41,8 @@
       "t": "Recursos"
     },
     "rev:squoosh:tradeoff": {
-      "h": "eddbf5c70fe2",
-      "t": "O Squoosh dá controle sobre a qualidade, as dimensões e o formato. **O TinyPNG também pode remover fundos e comprimir imagens conforme você as adiciona ao WordPress.**"
+      "h": "4f8e647d8d98",
+      "t": "**O Squoosh permite escolher o equilíbrio entre tamanho e detalhes.** Você pode alterar a qualidade, as dimensões e o formato enquanto compara as duas imagens.\n\nO TinyPNG também pode remover fundos e comprimir imagens ao adicioná-las ao WordPress."
     },
     "rev:squoosh:takeaway": {
       "h": "41c217d5cdf8",
@@ -57,8 +57,8 @@
       "t": "O Squoosh permite reduzir o tamanho de uma foto no navegador e ver quanto detalhe você perde antes de salvá-la. O TinyPNG processa até 20 imagens por sessão gratuita."
     },
     "rev:squoosh:v.intro": {
-      "h": "3b535ef128bc",
-      "t": "O Squoosh é uma ferramenta gratuita no navegador para reduzir imagens de sites. **Escolha-o quando quiser examinar uma foto de perto** ou use o TinyPNG para comprimir um catálogo sem escolher as configurações de cada imagem."
+      "h": "ed720687c3e6",
+      "t": "O Squoosh comprime imagens no navegador e mostra o original ao lado do resultado. **Qual é o menor tamanho que uma foto pode ter** antes que os detalhes comecem a desaparecer?"
     },
     "rev:squoosh:v.good[0]": {
       "h": "dbc449ba50f8",
@@ -137,8 +137,8 @@
       "t": "Depende do navegador"
     },
     "rev:squoosh:compat.table.row[0].c[1]": {
-      "h": "5a3bbfacadcc",
-      "t": "O Squoosh depende do navegador para abrir fotos HEIC. Se uma foto não abrir no Chrome, experimente o Safari antes de convertê-la para JPEG."
+      "h": "ed3be893fd1f",
+      "t": "O Squoosh depende do navegador para abrir fotos HEIC. Se uma foto não abrir no Chrome, **experimente o Safari antes de convertê-la para JPEG**."
     },
     "rev:squoosh:compat.table.row[1].c[0]": {
       "h": "7ccad76b0c81",
@@ -153,8 +153,8 @@
       "t": "OxiPNG/WebP mantêm a transparência"
     },
     "rev:squoosh:compat.table.row[2].c[1]": {
-      "h": "521d4932a230",
-      "t": "JPEG não mantém um fundo transparente. Se Reduce palette estiver ativado, confira as bordas e as cores antes de salvar."
+      "h": "f88e31f0e954",
+      "t": "**O JPEG não mantém o fundo transparente**. Se a opção Reduce palette estiver ativada, confira as bordas e as cores antes de salvar."
     },
     "rev:squoosh:story:quality.heading": {
       "h": "1e5ec8d296b9",
@@ -245,8 +245,8 @@
       "t": "O Squoosh é mesmo gratuito?"
     },
     "rev:squoosh:qa[0][1]": {
-      "h": "e1ecc7b16199",
-      "t": "Sim. O app web é gratuito, o código é de código aberto e você não precisa de uma conta."
+      "h": "83e813f13788",
+      "t": "**O Squoosh é gratuito e não exige uma conta.** Seu código é de código aberto."
     },
     "rev:squoosh:qa[0][2]": {
       "h": "a4556b38a168",
@@ -269,8 +269,8 @@
       "t": "Posso usar o Squoosh sem internet?"
     },
     "rev:squoosh:qa[2][1]": {
-      "h": "9f93403a0fd4",
-      "t": "Sim, depois de usá-lo online nesse navegador. Você também pode instalá-lo pelo navegador para que ele abra em uma janela própria."
+      "h": "b775f16cb0df",
+      "t": "**Abra o Squoosh online uma vez** no navegador que você usará offline. Você também pode instalá-lo pelo navegador para abri-lo em uma janela própria."
     },
     "rev:squoosh:qa[2][2]": {
       "h": "578f4c40513c",
@@ -281,8 +281,8 @@
       "t": "O Squoosh ainda recebe atualizações?"
     },
     "rev:squoosh:qa[3][1]": {
-      "h": "1f33ed495043",
-      "t": "O código principal do Squoosh foi alterado pela última vez em agosto de 2024. Se você precisa de um formato específico, confira se ele funciona no seu navegador antes de trocar."
+      "h": "d1734a86cbe3",
+      "t": "O código principal do Squoosh **teve sua última alteração em agosto de 2024**. Se você precisa de um formato específico, confira se ele funciona no seu navegador antes de trocar."
     },
     "rev:squoosh:qa[3][2]": {
       "h": "33bf9b165093",
@@ -293,8 +293,8 @@
       "t": "Devo salvar minha imagem como WebP ou AVIF?"
     },
     "rev:squoosh:qa[4][1]": {
-      "h": "2c911754f85e",
-      "t": "Compare o WebP de um lado com o AVIF do outro. Confira os detalhes finos antes de escolher o arquivo menor."
+      "h": "0057f7c923ec",
+      "t": "**Compare WebP e AVIF lado a lado.** Confira os detalhes finos antes de escolher o arquivo menor."
     },
     "rev:squoosh:qa[4][2]": {
       "h": "5e5158a9ebb4",
@@ -329,12 +329,12 @@
       "t": "Um usuário diz que **a quantidade de configurações pode parecer exagerada**."
     },
     "rev:squoosh:rep:fb[1].q[0].text": {
-      "h": "e8c69a5f97e5",
-      "t": "Adoro o squoosh! É um dos poucos PWAs que instalei e realmente uso com frequência."
+      "h": "dfd90e783304",
+      "t": "o squoosh é muito bom se você quiser reduzir o tamanho ao máximo ou comparar formatos diferentes"
     },
     "rev:squoosh:rep:fb[1].q[0].source": {
-      "h": "c129f189b2ed",
-      "t": "Hacker News, 2025"
+      "h": "851acb668940",
+      "t": "Fórum do Blocs, 2025"
     },
     "rev:squoosh:rep:fb[1].q[1].text": {
       "h": "47b94da9e95a",
@@ -361,8 +361,8 @@
       "t": "Hacker News, 2025"
     },
     "orig:tinypng:plans": {
-      "h": "93148311a36b",
-      "t": "O site gratuito do TinyPNG aceita até 20 imagens por sessão, com até 5 MB cada, e inclui três conversões de formato. O Web Pro custa $3.25 por mês e o Web Ultra, $12.42 por mês; ambos são cobrados anualmente. Verificado em dezembro de 2026."
+      "h": "cb1cef0f6381",
+      "t": "O site gratuito do TinyPNG aceita **até 20 imagens por sessão, com até 5 MB cada**, e inclui três conversões de formato.\n\nO Web Pro custa $3.25 por mês e o Web Ultra, $12.42 por mês. Ambos são cobrados anualmente. Verificado em dezembro de 2026."
     },
     "orig:tinypng:guideLink": {
       "h": "3b3fe13070f7",

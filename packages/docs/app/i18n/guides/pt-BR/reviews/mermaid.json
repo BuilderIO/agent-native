@@ -41,8 +41,8 @@
       "t": "**Escolha o Mermaid Live Editor quando a ordem das etapas for mais importante do que a posição de cada caixa.** O Lucidchart oferece colaboração em tempo real, layout manual e exportação para PDF, recursos úteis se várias pessoas precisarem preparar um diagrama para impressão."
     },
     "rev:mermaid:takeaway": {
-      "h": "ea365b51d858",
-      "t": "**Use o Mermaid Live Editor para sequências, diagramas de banco de dados e fluxogramas pequenos que mudam com frequência.** Mantenha o texto junto com o projeto para que a próxima pessoa possa atualizá-lo.\n\n**Continue com o Lucidchart se precisar organizar formas manualmente, trocar arquivos do Visio ou editar em conjunto.**"
+      "h": "b9a3edc95b14",
+      "t": "**Troque para o Mermaid Live Editor para criar sequências, diagramas de banco de dados e fluxogramas pequenos que mudam com frequência.** Edite o texto e o diagrama se reorganiza sozinho.\n\nMantenha o texto junto com o projeto e envie um novo link a cada alteração. Um link compartilhado é um retrato do diagrama naquele momento.\n\n**Continue com o Lucidchart se precisar organizar formas manualmente, trocar arquivos do Visio ou editar em conjunto.**"
     },
     "rev:mermaid:feedback": {
       "h": "681871a2794f",
@@ -53,8 +53,8 @@
       "t": "O Mermaid Live Editor transforma texto em diagramas de sequência, fluxogramas e diagramas de banco de dados que se reorganizam enquanto você digita. Veja em que situações o layout manual ainda é melhor."
     },
     "rev:mermaid:v.intro": {
-      "h": "ee70a8eb2600",
-      "t": "**Escolha o Mermaid Live Editor para diagramas que mudam com frequência.** Edite o texto e o diagrama se reorganiza sozinho, mas não é possível arrastar caixas livremente e um link compartilhado é apenas uma captura do diagrama."
+      "h": "6544ab06046a",
+      "t": "O Mermaid Live Editor transforma algumas linhas de texto em um fluxograma. Quando o plano muda, **quanto você vai ter que reorganizar?**"
     },
     "rev:mermaid:v.good[0]": {
       "h": "a5b125dc2d1c",
@@ -157,8 +157,8 @@
       "t": "Posso transferir diagramas de e para o Lucidchart?"
     },
     "rev:mermaid:compat.body": {
-      "h": "c8909ba77d93",
-      "t": "**Salve o texto Mermaid junto com a imagem**, para que a próxima pessoa possa atualizá-lo. Não há exportação para PDF; envie um PNG se um colega não conseguir abrir o SVG."
+      "h": "d8ccde314389",
+      "t": "**Salve o texto do Mermaid junto com a imagem**, para que a próxima pessoa possa atualizá-lo. Não há exportação para PDF, então envie um PNG se alguém da equipe não conseguir abrir o SVG."
     },
     "rev:mermaid:compat.evidence": {
       "h": "0526692fcc5d",
@@ -193,24 +193,24 @@
       "t": "Pelo Lucid MCP, não testado"
     },
     "rev:mermaid:compat.table.row[1].c[1]": {
-      "h": "1bc77f36e275",
-      "t": "O menu de exportação do Lucidchart não lista Mermaid. O servidor MCP do Lucid pode exportar um diagrama existente como código Mermaid para salvar como .mmd, mas não usamos esse método e não verificamos o que é preservado. A etapa inicial funciona: todos os 10 fluxogramas .mmd publicados que abrimos com Open MMD file foram renderizados neste editor."
+      "h": "90aee3934345",
+      "t": "O menu de exportação do Lucidchart não lista Mermaid. O servidor MCP do Lucid pode exportar um diagrama existente como código Mermaid para salvar como .mmd, mas não usamos esse caminho, então **não verificamos o que é preservado**. A etapa inicial funciona: todos os 10 fluxogramas .mmd publicados que abrimos com Open MMD file foram renderizados neste editor."
     },
     "rev:mermaid:compat.table.row[2].c[0]": {
       "h": "c72ec2682ba5",
       "t": "Versão estática no momento do compartilhamento"
     },
     "rev:mermaid:compat.table.row[2].c[1]": {
-      "h": "fcdf012a4d2f",
-      "t": "As notas de compartilhamento do editor dizem que o link mantém o diagrama como estava quando foi compartilhado."
+      "h": "d68512ff1642",
+      "t": "As notas de compartilhamento do editor dizem que **um link mantém o diagrama como estava quando foi compartilhado**."
     },
     "rev:mermaid:story:sequence.heading": {
       "h": "437f166c930c",
       "t": "O Mermaid pode mostrar quem faz o quê e quando?"
     },
     "rev:mermaid:story:sequence.b[0].t[0]": {
-      "h": "69cc2f54ab98",
-      "t": "**O Mermaid facilita acompanhar a passagem de tarefas entre equipes, porque os eventos aparecem na ordem em que você os escreve.** Quando um voo atrasa, o diagrama mostra quem verifica as horas da tripulação e quem avisa os passageiros."
+      "h": "a4e4836d5959",
+      "t": "**Cada etapa aparece na ordem em que você a escreve.** Quando um voo atrasa, o diagrama mostra quem verifica as horas da equipe e quem avisa os passageiros."
     },
     "rev:mermaid:story:sequence.b[1].img[0].alt": {
       "h": "adae04593c3e",
@@ -241,8 +241,8 @@
       "t": "O Mermaid consegue criar um diagrama de banco de dados?"
     },
     "rev:mermaid:story:database.b[0].t[0]": {
-      "h": "2b1a1014512f",
-      "t": "**O Mermaid funciona bem quando você consegue descrever as tabelas, chaves e relações em texto.** Se precisar que o diagrama seja criado a partir do próprio banco de dados, o Lucidchart documenta uma forma direta de fazer isso."
+      "h": "92169c17de2e",
+      "t": "**O Mermaid funciona bem quando você consegue descrever as tabelas, as chaves e as relações em texto.** O Lucidchart pode criar o diagrama diretamente do banco de dados."
     },
     "rev:mermaid:story:database.b[1].img[0].alt": {
       "h": "4f2e203e3a1a",
@@ -353,8 +353,8 @@
       "t": "Meu diagrama é privado?"
     },
     "rev:mermaid:qa[3][1]": {
-      "h": "7cd5e1f7d8fe",
-      "t": "**Ele fica no navegador e no endereço da página**, de acordo com o aviso do próprio editor. Qualquer pessoa com esse endereço pode ler o diagrama. Alguns botões de exportação e o recurso de correção com IA o enviam a outros serviços, e a página indica quais são quando você passa o cursor sobre eles."
+      "h": "d9bd8eb17591",
+      "t": "**Qualquer pessoa com o endereço da página pode ler seu diagrama.** O editor o armazena no navegador e no próprio endereço.\n\nO reparo com IA e algumas opções de exportação enviam seu diagrama a outros serviços. Passe o cursor sobre um botão para conferir antes de usá-lo."
     },
     "rev:mermaid:qa[3][2]": {
       "h": "1e2894035a6d",
