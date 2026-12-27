@@ -794,7 +794,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     points: [
       "The sidebar shows the formula, its result and intermediate calculations, and Precedents and Dependents highlight the cells feeding or using the formula.",
       "Choose any address to follow the calculation across sheets, and edit a value to watch the result update.",
-      "Auditing leaves values and formatting untouched. Highlights cover up to 64 references per group on the current sheet, with up to 24 intermediate steps; some expressions have no separate step.",
+      "On a very large formula, highlights stop at 64 references per group and 24 intermediate steps, and some expressions have no separate step. Auditing leaves your values and formatting untouched.",
     ],
     howTo:
       "Select a cell and choose Formulas → Audit formulas, or right-click the cell and choose Audit formulas. Press Esc to clear the highlights.",
@@ -830,7 +830,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "The new sheet has a frozen header row and keeps your number formats, the source sheet stays untouched, and one Undo removes the result.",
     ],
     howTo:
-      "Select the table and choose Unpivot columns from the context menu. Keep Item as the identifier, check the preview and click Create sheet.",
+      "Select the table and choose Unpivot columns from the context menu. Check the live preview and click Create sheet.",
   },
   "zed-test-screenshot": {
     intro:
@@ -838,7 +838,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     points: [
       "Drag across the picture to compare expected and actual, or show only the changed pixels so a missing button stands out.",
       "Fix the page and run the test again, and the picture goes away when it passes.",
-      "You need a Playwright project with saved reference screenshots, on an Apple silicon Mac.",
+      "You need a Playwright project with saved reference screenshots, on an Apple silicon Mac. No picture appears if the test also fails in another project or a different file.",
     ],
     howTo:
       "In a project with Playwright and saved reference screenshots, click the triangle next to a test. If the page has changed, the picture appears under the failing line.",
@@ -848,7 +848,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "**Read a code diff with the formatting noise taken out**, so the one changed calculation is what you actually look at.",
     points: [
       "You can ignore indentation, line wraps, quote style, optional semicolons, trailing commas and comment reflows.",
-      "You can let it use Difftastic if you have it installed, or its built-in structural comparison for TypeScript, JavaScript, JSON, CSS, HTML and plain text otherwise.",
+      "It works with Difftastic if you have it installed, and with a built-in comparison for common code files and plain text if you do not.",
       "Turning the mod off in the Store removes its task, shortcut and helper while keeping your own Zed settings untouched.",
     ],
     howTo:
@@ -992,7 +992,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "zed-agent-tasks": {
     intro:
-      "**Keep the exact code you want to ask about, with its file name and line number attached**, ready to hand to an assistant.",
+      "**Keep the exact code you want to ask about ready to hand to an assistant**.",
     points: [
       "The saved copy carries where it came from, so a question later still points at the right lines.",
     ],
@@ -1293,7 +1293,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "**Jump to the text boxes that still spill past their edges** after auto-fit has shrunk everything it can.",
     points: [
-      "The check uses the laid-out lines and the actual text frame after auto-fit, and selecting a result opens that text box on its slide.",
+      "Selecting a result jumps you to that text box on its slide, so you can fix it there.",
       "It makes no edits; run it again after changing text or box sizes.",
     ],
     howTo:
@@ -1304,7 +1304,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "**Add up path lengths by layer and copy the totals for a cutting estimate**, without measuring objects one at a time.",
     points: [
       "Select objects first to limit the calculation; with no selection, every layer of the active space counts, including hidden ones.",
-      "You count lines, arcs, circles and lightweight polylines in drawing units; blocks and unsupported geometry are skipped, and overlaps count separately.",
+      "Lines, arcs, circles and polylines count in drawing units, blocks and unsupported shapes are skipped, and overlapping paths count separately.",
       "The calculation makes no edits to your drawing.",
     ],
     howTo: "Choose Tools → Total paths, then copy the totals by layer.",
@@ -1313,7 +1313,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "Compare circle diameters and copy center coordinates by layer, **ready to check which circles are holes before machining**.",
     points: [
-      "Expand a diameter to see its layers, handles and centers in drawing units, and copy the full schedule for a spreadsheet.",
+      "Expand a diameter to see its layers and center coordinates in drawing units, and copy the full schedule for a spreadsheet.",
       "Only standalone circles count. With no selection, all layers of the active space are included, even hidden ones.",
     ],
     howTo:
