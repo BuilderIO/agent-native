@@ -4509,6 +4509,7 @@ const enUS = {
     gradeWeight: "{{n}}% of the grade",
     scoreWeight: "{{n}}% of the score",
     openingCount: "{{passed}} of {{total}} files, opening only",
+    otherFilesCount: "{{passed}} of {{total}} different files, opening only",
     notYetGraded: "Not yet graded",
     noLongerAvailable: "No longer available",
     doesNotApply: "Doesn’t apply",

@@ -4621,6 +4621,8 @@ const frFR = {
     gradeWeight: "{{n}} % de la note",
     scoreWeight: "{{n}} % du score",
     openingCount: "{{passed}} fichiers sur {{total}} · Ouverture uniquement",
+    otherFilesCount:
+      "{{passed}} fichiers différents sur {{total}} · Ouverture uniquement",
     fileCount: "{{passed}} fichiers sur {{total}}",
     notYetGraded: "Pas encore noté",
     noLongerAvailable: "Plus disponible",
