@@ -1074,7 +1074,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     points: [
       "Duplicates and tabs you have left idle stop crowding the tab bar in a single cleanup.",
       "Restoring reopens the saved addresses in new tabs rather than bringing the tabs back as they were, so save unfinished forms before Archive & Close.",
-      "Tabs you are using, pinned, playing sound, or holding unsaved work are left alone.",
+      "Tabs you are using, pinned, playing sound, or flagged for possible unsaved changes are left alone.",
     ],
     howTo:
       "Open Archive idle tabs and choose Archive & Close to close duplicates and idle tabs in one pass.",
