@@ -101,7 +101,7 @@ export const tinypngAlternatives: AlternativesGuide = {
         bad: [
           "**There’s no live preview as you adjust quality.** You see the new file sizes only after the batch runs, so dialing in a tricky photo takes repeat runs.",
           "**Output formats stop at JPG, PNG, WebP and ICO.** It can open AVIF and JPEG XL, but can’t save back to either format.",
-          "**Large PNG exports can take a long time.** For our large photo, WebP took under three seconds while PNG took well over a minute.",
+          "**Large PNG exports can take a long time.** Exporting a very large photo as PNG can take over a minute, while WebP finishes in seconds.",
           "**SVG logos turn into flat PNGs.** Exporting an SVG rasterizes it into pixels, so keep the original SVG whenever a logo needs to scale.",
         ],
         questions: [
@@ -277,7 +277,7 @@ export const tinypngAlternatives: AlternativesGuide = {
         },
       ],
       caption:
-        "HEIC support in Squoosh depends on your browser. At MAZANOKE’s default 80% quality, five photos shrank by 8% to 62%, while four small symbols grew by 9% to 20% as PNGs with up to 256 colors.",
+        "HEIC support in Squoosh depends on your browser. At MAZANOKE’s default settings, photos shrank while small indexed PNG icons grew, so check file sizes before replacing originals.",
     },
     body: "**Export a JPEG copy first if an iPhone photo won’t open in Squoosh.** Neither app saves an SVG logo back as a drawing.",
     evidence: {

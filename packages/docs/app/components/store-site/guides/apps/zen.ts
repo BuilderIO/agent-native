@@ -40,12 +40,12 @@ export const zen: AppGuide = {
       "Zen describes sending a site to a chosen space, much like Arc’s Air Traffic Control.",
     "change-how-a-site-looks": "Zen also calls this Boosts.",
     "netflix-and-other-protected-video":
-      "Protected video didn’t play in the release we reviewed. Zen says 1.28b fixes it; we haven’t tested that. Whether Arc played protected video isn’t stated on the pages we could read, and Arc is no longer available to try.",
+      "Protected video didn’t play in the release we reviewed. Zen says a later release fixes it; we haven’t tested that. Whether Arc played protected video isn’t stated on the pages we could read, and Arc is no longer available to try.",
     "pinned-tabs-that-stay-put": "Zen’s import includes pinned tabs.",
   },
   comparison: "Features",
   tradeoff:
-    "Zen covers spaces, folders, split view and link previews. **You’ll need Firefox add-ons in place of Chrome extensions.** The release we reviewed couldn’t play protected video, though Zen says 1.28b fixes it. We haven’t tested the fix.",
+    "Zen covers spaces, folders, split view and link previews. **You’ll need Firefox add-ons in place of Chrome extensions.** Protected video wouldn’t play in the release we reviewed, though Zen says a later release fixes it. We haven’t tested the fix.",
   compatibility: {
     heading: "Bringing your things from Arc or Chrome",
     table: {
@@ -84,7 +84,7 @@ export const zen: AppGuide = {
     },
   },
   takeaway:
-    "**Try Zen if you want your Arc sidebar back.** Start with one project and check the sites and sign-ins you need for it.\n\nIf you watch protected video, check your services in version 1.28b or later first. We reviewed 1.27.1b and haven’t tested the fix. Keep a second browser if you need a Chrome extension with no Firefox equivalent.\n\nIf you want the same browser on your phone and computer, try Brave instead.",
+    "**Try Zen if you want your Arc sidebar back.** Start with one project and check the sites and sign-ins you need for it.\n\nIf you watch protected video, check your services after updating first. We haven’t tested the fix Zen describes for it. Keep a second browser if you need a Chrome extension with no Firefox equivalent.\n\nIf you want the same browser on your phone and computer, try Brave instead.",
   feedback:
     "Zen’s feature grade compares it with Arc. The Chrome guide uses a different checklist.",
   credits: [
@@ -186,7 +186,7 @@ export const zen: AppGuide = {
       blocks: [
         {
           text: [
-            "**The release we reviewed couldn’t play Netflix on Mac or Windows.** Zen says version 1.28b fixes protected video, and we haven’t tested that fix.",
+            "**Netflix wouldn’t play on Mac or Windows in the release we reviewed.** Zen says a later release fixes protected video, and we haven’t tested that fix.",
           ],
         },
         {
@@ -222,7 +222,7 @@ export const zen: AppGuide = {
           ],
         },
         {
-          text: ["We didn’t check this in 1.27.1b."],
+          text: ["We haven’t checked this in the release we reviewed."],
         },
       ],
       credit: [
@@ -358,7 +358,7 @@ export const zen: AppGuide = {
       "**You can start with an ad blocker.** Zen offers to install the full uBlock Origin during setup. It’s preselected when available, and you can say no.",
     ],
     bad: [
-      "**Check streaming after updating.** The release we reviewed couldn’t play Netflix, Disney+, Prime Video or Spotify’s web player on Mac or Windows. Zen says 1.28b fixes protected video. We haven’t tested the fix.",
+      "**Check streaming after updating.** Netflix, Disney+, Prime Video and Spotify’s web player wouldn’t play on Mac or Windows in the release we reviewed. Zen says a later release fixes protected video. We haven’t tested the fix.",
       "**Chrome extensions don’t work.** Look for a Firefox version of each one you rely on before you move. Many have one, but not all.",
       "**There’s no Zen phone app.** Zen says Firefox on your phone can share bookmarks, passwords and history with Zen through a Mozilla account.",
       "**Memory and site glitches put some people off.** One user reports high memory use. Another went back to Arc because interactive sites looked wrong.\n\nTry Zen with a normal day’s tabs before you commit.",
