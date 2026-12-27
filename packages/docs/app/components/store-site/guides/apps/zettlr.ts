@@ -11,13 +11,13 @@ export const zettlr: AppGuide = {
   description:
     "Zettlr is a free, open-source writing app for papers, theses and books, with citations, chapters and linked notes in one place. Before you export to Word or PDF, check what it does to linked note names.",
   intro:
-    "Zettlr is a free Markdown editor for longer work, for writers whose drafts grow into chapters with sources to cite. Citations, linked notes and whole-document export come built in; short pieces need less machinery.",
+    "Zettlr is a free Markdown editor for longer work, for writers whose **drafts grow into chapters with sources to cite**. Citations, linked notes and whole-document export come built in; short pieces need less machinery.",
   verdict: {
     intro:
       "Zettlr keeps a long draft in separate chapter files, with notes and a bibliography beside the page. When those chapters become one finished document, **does everything you wrote come through**?",
     good: [
       "**Citing a source takes a few letters.** Type @ and part of a name, pick the book, and Zettlr builds the reference list from a Zotero library. Typora has no Zotero link of its own.",
-      "**Separate chapters become one document.** Its guide says you put them in a project, choose their order and save them all as one file.",
+      "**Separate chapters become one document.** Put them in a project, choose their order and save them all as one file.",
       "**Our heading edits left the rest of the text alone.** On Linux, saved files kept every word, even when they looked different on screen.",
     ],
     bad: [
@@ -84,7 +84,7 @@ export const zettlr: AppGuide = {
           app: "HTML <img> picture sizing in a file",
           cells: [
             { status: "partial", text: "Shown as code on Linux" },
-            "Zettlr’s guide says such code doesn’t work in a Word document or a PDF. **Rewrite it as an ordinary Markdown picture** and keep all pictures where they are beside your text.",
+            "Such code doesn’t work in a Word document or a PDF. **Rewrite it as an ordinary Markdown picture** and keep all pictures where they are beside your text.",
           ],
         },
         {
@@ -111,7 +111,7 @@ export const zettlr: AppGuide = {
       kind: "images",
       id: "citations-in-zettlr",
       heading: "Does Zettlr work with Zotero?",
-      body: "**Yes, and it’s a strong reason to choose Zettlr for a thesis.** Type @ and part of a name to bring up a book, then press Tab to add it.\n\nThe books you’ve cited are listed beside your page, and Zettlr’s guide says the finished list appears in your school’s or journal’s style when you export. Typora has no Zotero link of its own.\n\n**Zotero needs some setup first.** You save your library to a file, and a free Zotero add-on called Better BibTeX can keep that file up to date if you choose “Keep updated”.\n\nWe tried the suggestions with a small book file on Linux, not with Zotero itself, and citations look the same while you write, so export a page early to check the style.",
+      body: "**Yes, and it’s a strong reason to choose Zettlr for a thesis.** Type @ and part of a name to bring up a book, then press Tab to add it.\n\nThe books you’ve cited are listed beside your page, and the finished list appears in your school’s or journal’s style when you export. Typora has no Zotero link of its own.\n\n**Zotero needs some setup first.** You save your library to a file, and a free Zotero add-on called Better BibTeX can keep that file up to date if you choose “Keep updated”.\n\nWe tried the suggestions with a small book file on Linux, not with Zotero itself, and citations look the same while you write, so export a page early to check the style.",
       images: [
         {
           label: "Zettlr on Linux, two books cited in a chapter",
