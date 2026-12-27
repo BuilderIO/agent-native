@@ -53,7 +53,6 @@ export type PageOrders = Partial<Record<string, readonly string[]>>;
 export const ungradedApps = (slug: string | undefined) =>
   (alternativesGuide(slug)?.outside ?? []).filter(({ ungraded }) => ungraded);
 
-/** Every list of a page’s apps goes through here. The scores set the order, and apps we don’t grade come last. */
 export function inPageOrder<T extends { id: string }>(
   slug: string,
   apps: readonly T[],

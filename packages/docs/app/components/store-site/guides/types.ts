@@ -315,6 +315,7 @@ export type ProductSection = {
 
 /** The words on one alternatives page. */
 export type AlternativesGuide = {
+  keepAppOrder?: boolean;
   slug: string;
   lead?: string;
   overview?: string;

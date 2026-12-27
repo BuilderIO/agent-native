@@ -15,7 +15,7 @@ export const acrobatAlternatives: AlternativesGuide = {
       text: "The clips show PdfCraft’s web edition, the pictures its Mac app.",
     },
   ],
-  lead: "You need to remove a client’s name from a PDF before you send it for signature. With a free editor, **can you be sure the name is gone**?",
+  lead: "Can a free alternative to Acrobat **remove a client’s name from a PDF for good**, even from hidden picture descriptions?",
   overview:
     "**Organize pages gives you a thumbnail of each page** in Acrobat Pro and PdfCraft for Mac, so you can spot an upside-down scan or a duplicate. ONLYOFFICE opens PDFs in the same app as Word files. Agent-Native installs PdfCraft’s web edition, which runs on your computer.",
   original: {

@@ -1139,7 +1139,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t timed Outlook. Our mail test used made-up messages with no account.",
+          "We haven’t timed Outlook. Our mail test ran on Linux, and Microsoft makes its desktop Outlook app for Windows and Mac.",
         status: "Not tested",
       },
     },
@@ -2245,7 +2245,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t timed Outlook. Our mail test used made-up messages with no account.",
+          "We haven’t timed Outlook. Our mail test ran on Linux, and Microsoft makes its desktop Outlook app for Windows and Mac.",
         status: "Not tested",
       },
     },

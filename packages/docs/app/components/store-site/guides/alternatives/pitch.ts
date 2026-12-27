@@ -12,7 +12,7 @@ export const pitchAlternatives: AlternativesGuide = {
     },
     { text: "Open Slide picture: our Agent-Native version." },
   ],
-  lead: "Your team can spend days polishing a pitch deck before a client sees it. Once you send the link, you may want to know **which slides the client actually viewed**.",
+  lead: "If you leave Pitch, can you still **send a client one link and see who opened the deck**?",
   overview:
     "**DeckCraft is for people with PowerPoint decks to keep working on.** Open Slide is for people who already work with an AI coding agent and want the deck as files they keep.",
   original: {

@@ -185,6 +185,7 @@ export const tinypng: GuideData = {
       quotes: [
         {
           text: "You also have things like https://tinypng.com which do (basically) lossy PNG for you. Works pretty well.",
+          emphasis: "Works pretty well",
           source: "Hacker News, 2024",
           href: "https://news.ycombinator.com/item?id=39563382",
         },
@@ -197,21 +198,25 @@ export const tinypng: GuideData = {
       quotes: [
         {
           text: "https://squoosh.app/ has long been my go-to. UI is fantastic for letting me do the thing I most often am looking for, shrinking down large image files.",
+          emphasis: "UI is fantastic",
           source: "Hacker News, 2025",
           href: "https://news.ycombinator.com/item?id=45696722",
         },
         {
           text: "https://squoosh.app/editor is a great app to compare how well an image compresses with newer formats like AVIF and WebP, compared to JPG/PNG.",
+          emphasis: "a great app to compare",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=50048229",
         },
         {
           text: "Squoosh is great but for average user dealing with so many peremeters feels overwhelming and provides odd results.",
+          emphasis: "dealing with so many peremeters feels overwhelming",
           source: "Hacker News, 2025",
           href: "https://news.ycombinator.com/item?id=43600446",
         },
         {
           text: "Since their departure from Google, the CLI project was abandoned and it feels like the web app is as well.",
+          emphasis: "the CLI project was abandoned",
           source: "Hacker News, 2025",
           href: "https://news.ycombinator.com/item?id=46279343",
         },

@@ -563,7 +563,7 @@ pireel-import-captions-result-800.webp
 openpencil-merge-shades.mp4
 openpencil-merge-shades-result.webp
 openpencil-merge-shades-result-800.webp
-  Recorded in a local OpenPencil web build (MIT) with our Merge shades mod (the Export sets mod button is also visible in the Export panel). We made the sample swatches and added the pointer.
+  Recorded in a local OpenPencil web build (MIT) with our Merge shades mod on a made-up Harbor Ferries departures board (the Export sets mod button is also visible in the Export panel). A smooth wipe compares the six near-identical grays in Selection colors before merging against the single unified gray result with no menu navigation or pointer.
 
 openpencil-export-sets.mp4
 openpencil-export-sets-result.webp

@@ -5,7 +5,7 @@ import { works } from "../works";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const lightroomAlternatives: AlternativesGuide = {
   slug: "lightroom",
-  lead: "Your originals are only part of your photo library. Moving **years of ratings, edits and carefully matched colors** out of Lightroom is a different job.",
+  lead: "What happens to **years of ratings and edits** when you move your photos out of Lightroom?",
   overview:
     "All three let you keep photos on your computer. Stay with Lightroom if you rely on phone edits or shared online albums, and check ratings, albums and color before moving a library.",
   original: {
