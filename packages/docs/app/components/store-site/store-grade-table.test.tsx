@@ -601,6 +601,8 @@ it("shows separate file grades without changing Overall or file-only rankings", 
     ["sibelius", "MuseScore Studio", 8, 12, true],
     ["warp", "iTerm2", 20, 20, false],
     ["conductor", "T3 Code", 10, 10, false],
+    // oracle-change: Emdash saved the same ten edits without a return test.
+    ["conductor", "Emdash", 10, 10, false],
   ] as const) {
     const guide = alternatives.find((g) => g.slug === slug);
     assert(guide);
