@@ -109,7 +109,7 @@ export const graphviz: AppGuide = {
     "We used Graphviz Online in a browser. An OmniGraffle trial required an account, so our comparison of its editing tools comes from the maker’s documentation and user reports.",
   method: [
     [
-      "Graphviz Online’s user feedback isn’t graded yet. OmniGraffle’s user feedback sources are listed with its reports.",
+      "Each app’s user feedback sources are listed with its reports.",
     ],
     [
       "OmniGraffle is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",

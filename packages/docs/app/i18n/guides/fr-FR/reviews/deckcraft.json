@@ -97,8 +97,8 @@
       "t": "Le trieur de DeckCraft réordonne des diapositives de ferry inventées dans un nouvel ordre."
     },
     "rev:deckcraft:method[0][0]": {
-      "h": "25590f3466af",
-      "t": "Nos remarques sur la fenêtre du présentateur, l’impression des documents, les options PDF et le remplacement des polices concernent l’application Mac. Les avertissements liés au collage et les menus disponibles uniquement en anglais concernent DeckCraft 0.20."
+      "h": "88f44dd02390",
+      "t": "Nos notes sur la fenêtre du présentateur, l'impression des documents, les options PDF et le remplacement des polices concernent l'application Mac. Nous avons essayé chaque action de collage une fois dans DeckCraft 0.20.0 sur le web, en utilisant une page web pour remplir le presse-papiers dans Chromium headless sur un Mac. Nous n'avons pas testé le collage dans l'application Mac. Les menus en anglais uniquement concernent DeckCraft 0.20."
     },
     "rev:deckcraft:method[1][0]": {
       "h": "1f178504ca86",
@@ -273,8 +273,8 @@
       "t": "Quelle part d’une présentation existante puis-je réutiliser ?"
     },
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.body": {
-      "h": "b15edb8486be",
-      "t": "**Vous ne pouvez pas copier des diapositives ou des formes entre deux fenêtres DeckCraft.** Si une image collée n’apparaît pas, utilisez le bouton Picture. Des utilisateurs ont signalé ce problème sur plusieurs systèmes.\n\nPour du texte provenant d’une autre application, essayez le raccourci clavier. Selon des utilisateurs, le bouton Paste et l’option Paste du menu contextuel peuvent effacer le texte sélectionné sans insérer le texte de remplacement.\n\nAppuyez sur Annuler si cela se produit. Nous n’avons pas essayé de coller du contenu depuis d’autres applications."
+      "h": "cf8d2ccb9235",
+      "t": "**Utilisez Command-V pour le texte brut dans l'éditeur web.** Le bouton Coller du ruban et le Coller du clic droit ont tous deux effacé le titre sélectionné sans rien insérer. Annuler l'a rétabli.\n\nCommand-V a conservé les mots d'une page web, mais a supprimé le gras, l'italique, un lien et les puces. Sans sélection, le texte est arrivé dans une nouvelle zone par-dessus le titre.\n\nUn PNG collé n'est jamais apparu : utilisez donc le bouton Image pour les images. Vous ne pouvez pas copier de diapositives ni de formes entre deux fenêtres DeckCraft."
     },
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.img[0].alt": {
       "h": "12cb577f2986",

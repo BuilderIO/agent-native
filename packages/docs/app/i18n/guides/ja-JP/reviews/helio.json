@@ -189,12 +189,12 @@
       "t": "以前のバージョンに戻せますか？"
     },
     "rev:helio:story:saving.body": {
-      "h": "d6359b2ca846",
-      "t": "**はい。プロジェクトの中にバージョンを保存できます**。そのため、新しいアイデアを試しても古いものを失ったり、コピーが入ったフォルダを抱えたりする必要はありません。Versionsページでは、左側にプロジェクトの変更がトラックごとに一覧表示され、右側にはProject startから始まるリビジョン・ツリーが表示されます。\n\n編集したメロディは、終了して開き直しても保存されたまま保持されていました。"
+      "h": "1c0f74da0798",
+      "t": "**Helio はプロジェクト内にバージョンを保存し、どの時点からでも分岐できます。** 新しいアイデアを試しても、古いものを失ったり、コピーのフォルダーを抱えたりする必要はありません。\n\n右側の Revision ツリーでは、Base arrangement が Alternate ending と Strings variation に分かれます。編集したメロディは、終了して開き直しても保存されたまま残りました。"
     },
     "rev:helio:story:saving.img[0].alt": {
-      "h": "c291c2dbc26a",
-      "t": "Helio の Versions ページ。左側に Project changes リスト、右側に Project start を示す Revision tree が表示されています"
+      "h": "b7e2eec9ac38",
+      "t": "Helio の Versions ページで、左側には空の Project changes ペインがあり、右側には Revision ツリーがあります。その Revision ツリーでは Base arrangement が Alternate ending に分岐し、Strings variation が Project start の上にあります"
     },
     "rev:helio:qa[0][0]": {
       "h": "bab29552cb68",

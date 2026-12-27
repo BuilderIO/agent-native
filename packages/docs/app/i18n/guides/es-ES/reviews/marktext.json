@@ -117,8 +117,8 @@
       "t": "Modelos de IA evaluaron nuestras capturas de pantalla. Tras la primera ronda, acordamos cómo tratar esas imágenes, ajustes y marcas. Después pedimos a otros modelos de IA que evaluaran de nuevo el archivo afectado en MarkText y Typora, sin mostrarles los resultados anteriores. En la copia guardada con MarkText y abierta de nuevo en Typora, contamos solo lo que había cambiado."
     },
     "rev:marktext:method[5][0]": {
-      "h": "587976810b19",
-      "t": "No tenemos resultados propios para documentos de Word. En una prueba separada en Linux con MarkText 0.24.0, movimos una fila de tabla hacia arriba y la arrastramos de vuelta, y no probamos arrastrar columnas. En el caso del PDF, cronometramos la creación de un PDF a partir de nuestro libro de prueba y comprobamos que el archivo creado conservaba cada letra, pero no evaluamos el aspecto del PDF. La corrección ortográfica no marcó ninguna de nuestras dos faltas, y no pudimos averiguar por qué, así que pruébalo en tu propio ordenador antes de confiar en él."
+      "h": "3e729f4cca5b",
+      "t": "No tenemos resultados propios para documentos de Word. En una prueba separada de MarkText 0.24.0 en Linux, movimos una fila de tabla hacia arriba y la arrastramos de vuelta, y no probamos arrastrar columnas. Comprobamos el texto del PDF de Linux. Para la revisión de diseño, compilamos MarkText 0.24.0 desde el código fuente porque la descarga oficial para Mac no abrió ninguna ventana. Inspeccionamos 12 de 592 páginas. El libro no contenía imágenes, tablas ni código. La revisión ortográfica no marcó ninguno de nuestros dos errores ortográficos, y no pudimos averiguar por qué, así que pruébala en tu propio ordenador antes de confiar en ella."
     },
     "rev:marktext:method[6][0]": {
       "h": "bd7ed6060681",
@@ -213,8 +213,8 @@
       "t": "¿Puede MarkText guardar un PDF o un documento de Word?"
     },
     "rev:marktext:story:export-in-marktext.body": {
-      "h": "81e7c264f9e2",
-      "t": "**MarkText permite exportar a PDF. Para los archivos de Word hace falta un programa adicional.** Para un PDF o una página web, tienes tres estilos y opciones para el tamaño del papel, los márgenes, los encabezados y los pies de página.\n\nTanto MarkText como Typora usan un programa auxiliar gratuito llamado Pandoc para los archivos de Word, y no hemos probado ninguna de las dos exportaciones. **Elige Typora si necesitas números de página.**\n\nLa solicitud para añadir números de página a MarkText sigue abierta. Al guardar una página web en Linux, un enlace a una imagen seguía apuntando a nuestro propio ordenador, así que comprueba los enlaces antes de publicarla."
+      "h": "037a724f102b",
+      "t": "**MarkText puede exportar un libro largo como PDF, pero omite los números de página.** En Linux, el texto exportado coincidía con el libro letra por letra. En un Mac, las primeras ocho y las últimas cuatro páginas del PDF de 592 páginas tenían encabezados y párrafos limpios, sin texto cortado.\n\nElige Typora si necesitas números de página. Ambos editores necesitan una herramienta gratuita llamada Pandoc para los archivos de Word. No hemos probado la exportación a Word en ninguno de los dos."
     },
     "rev:marktext:story:export-in-marktext.credit[0]": {
       "h": "5acbbc1e691b",

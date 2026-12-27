@@ -329,8 +329,8 @@
       "t": "L’édition payante Ultimate. Sibelius est une marque commerciale d’Avid, qui n’a aucun lien avec ce guide."
     },
     "orig:sibelius:perf.summary": {
-      "h": "ad6a59f307b5",
-      "t": "**MuseScore Studio suit votre rythme pendant que vous modifiez.** Ouvrir et transposer une longue partition semble presque instantané dans les deux cas.\n\nLilyPond recalcule chaque page après chaque changement, alors attendez-vous à une pause notable chaque fois que vous vérifiez une retouche sur une longue partition. Les pièces plus courtes peuvent sembler plus rapides, même si nous n’en avons chronométré aucune, et nous n’avons pas chronométré Sibelius."
+      "h": "d5e2dc977e14",
+      "t": "MuseScore Studio a transposé 240 mesures en 0.33 seconde sous Linux, contre 13.47 secondes dans Frescobaldi. Nous avons chronométré Sibelius First séparément sur un Mac avec une partition beaucoup plus longue."
     },
     "orig:sibelius:perf.scope": {
       "h": "03bc245795bc",
@@ -465,8 +465,8 @@
       "t": "**Ils regrettent une saisie de notes plus fluide.**"
     },
     "cmp:sibelius:trial.summary": {
-      "h": "ad6a59f307b5",
-      "t": "**MuseScore Studio suit votre rythme pendant que vous modifiez.** Ouvrir et transposer une longue partition semble presque instantané dans les deux cas.\n\nLilyPond recalcule chaque page après chaque changement, alors attendez-vous à une pause notable chaque fois que vous vérifiez une retouche sur une longue partition. Les pièces plus courtes peuvent sembler plus rapides, même si nous n’en avons chronométré aucune, et nous n’avons pas chronométré Sibelius."
+      "h": "d5e2dc977e14",
+      "t": "MuseScore Studio a transposé 240 mesures en 0.33 seconde sous Linux, contre 13.47 secondes dans Frescobaldi. Nous avons chronométré Sibelius First séparément sur un Mac avec une partition beaucoup plus longue."
     },
     "cmp:sibelius:trial.method": {
       "h": "ea528d36eca6",
@@ -588,14 +588,6 @@
       "h": "1a721b262acd",
       "t": "Sibelius : guide des liaisons"
     },
-    "gr:alternatives/sibelius:Sibelius:Performance.s": {
-      "h": "b0114d0f7eee",
-      "t": "Nous n’avons pas pu chronométrer Sibelius, car l’essai ne s’est pas activé dans notre configuration."
-    },
-    "gr:alternatives/sibelius:Sibelius:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Non testé"
-    },
     "cmp:sibelius:gridIntro": {
       "h": "1a41b1d10985",
       "t": "**Les trois couvrent la notation de base, les parties liées et l’export PDF**, mais Sibelius réserve l’export PDF, audio, MIDI et MusicXML aux éditions payantes.\n\nMuseScore Studio et LilyPond n’imposent pas de limite de huit portées dans leur version gratuite. Aucun des deux ne peut ouvrir directement un fichier Sibelius natif."
@@ -635,6 +627,26 @@
     "alt:sibelius:app:musescore.rev.clip.alt": {
       "h": "f5674e63a97a",
       "t": "La partition du Quatuor à cordes en sol avec quatre portées dans MuseScore Studio. La tête de lecture bleue traverse les mesures, puis revient au début."
+    },
+    "cmp:sibelius:trial.gn[Sibelius First]": {
+      "h": "864defdae758",
+      "t": "Nous avons chronométré Sibelius First gratuit sur un Mac. MuseScore Studio conserve sa note obtenue lors du test Linux séparé."
+    },
+    "cmp:sibelius:add[0].scope": {
+      "h": "2d40577dd474",
+      "t": "27 décembre 2026 · Mac"
+    },
+    "cmp:sibelius:add[0].metric": {
+      "h": "7782b1eb3386",
+      "t": "Édition d'une partition de 1,920 mesures sur un Mac"
+    },
+    "cmp:sibelius:add[0].summary": {
+      "h": "61b748941340",
+      "t": "MuseScore Studio a ouvert la partition en 1.94 secondes, contre 10.01 pour Sibelius First. Sibelius First l'a transposée en 2.52 secondes, contre 25.92 pour MuseScore Studio. Dans ce test, Sibelius First a obtenu un C et MuseScore Studio un D."
+    },
+    "cmp:sibelius:add[0].method": {
+      "h": "21a437174394",
+      "t": "Nous avons testé Sibelius First 26.11 gratuit et MuseScore Studio 4.7.8 sur un même Mac M4, en alternant l'ordre de passage. Nous avons chronométré chaque tâche jusqu'au dernier changement visible et vérifié la partition terminée. Notre partition MusicXML à quatre portées comportait 1,920 mesures et 61,440 notes, bien plus longue que la plupart des partitions. Les écarts seront généralement plus faibles sur des pièces plus courtes. Nous n'avons pas chronométré l'édition complète de Sibelius. En pratique, MuseScore a collé les notes en 2.2 secondes. Sibelius First travaillait encore au bout de 5.5 minutes lorsque nous l'avons arrêté. Nous avons remplacé le collage par l'ajout d'un staccato à chaque note. Aucune des deux notes n'inclut le collage, ce qui avantage Sibelius First."
     }
   }
 }

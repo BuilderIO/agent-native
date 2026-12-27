@@ -189,12 +189,12 @@
       "t": "Können Sie zu einer früheren Version zurückkehren?"
     },
     "rev:helio:story:saving.body": {
-      "h": "d6359b2ca846",
-      "t": "**Ja. Du kannst Versionen innerhalb eines Projekts speichern**, sodass du mit einer neuen Idee nicht die alte verlierst oder einen Ordner voller Kopien pflegen musst. Die Seite Versions page listet die Projektänderungen links auf, Spur für Spur, mit einem Revisionsbaum rechts, der bei Project start beginnt.\n\nEine bearbeitete Melodie blieb nach dem Beenden und erneuten Öffnen gespeichert."
+      "h": "1c0f74da0798",
+      "t": "**Helio speichert Versionen innerhalb des Projekts und verzweigt von jedem früheren Punkt aus.** Eine neue Idee auszuprobieren bedeutet nicht, die alte zu verlieren oder einen Ordner voller Kopien zu behalten.\n\nIm Revisionsbaum rechts verzweigt sich Base arrangement in Alternate ending und Strings variation. Eine bearbeitete Melodie blieb nach dem Beenden und erneuten Öffnen gespeichert."
     },
     "rev:helio:story:saving.img[0].alt": {
-      "h": "c291c2dbc26a",
-      "t": "Die Seite Versions von Helio mit einer Liste Project changes links und einem Revision tree rechts, der Project start zeigt"
+      "h": "b7e2eec9ac38",
+      "t": "Helios Seite „Versions“ mit einem leeren Bereich „Project changes“ links und einem Revisionsbaum rechts, in dem sich Base arrangement in Alternate ending verzweigt und Strings variation über Project start liegt"
     },
     "rev:helio:qa[0][0]": {
       "h": "bab29552cb68",

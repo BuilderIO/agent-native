@@ -41,8 +41,8 @@
       "t": "**Les pièces SOLIDWORKS natives ne se sont pas ouvertes.** Une copie STEP vous permet de modifier la forme dans SolidCraft, mais elle laisse derrière elle les esquisses et les contraintes d'origine."
     },
     "rev:solidcraft:takeaway": {
-      "h": "24026ddb1091",
-      "t": "**SolidCraft convient aux nouvelles pièces que vous prévoyez d'imprimer.** Les esquisses restent modifiables et il exporte des dessins STL, 3MF et multi-vues, même si nous n'avons pas testé nous-mêmes les exports de maillage.\n\nPour des projets de loisirs, SOLIDWORKS propose aussi une édition Makers annuelle à $48. La version commerciale de SOLIDWORKS ne peut pas ouvrir les fichiers Makers natifs.\n\n**Gardez SOLIDWORKS si des clients doivent réviser vos esquisses ou vos assemblages.** Une copie STEP laisse derrière elle l'historique de conception.\n\nSi vous devez prévoir des coupes pour une fraiseuse, SOLIDWORKS inclut un fraisage de base avec un abonnement. FreeCAD est une option gratuite pour ce travail."
+      "h": "4b3ad7ef47aa",
+      "t": "**SolidCraft convient aux nouvelles pièces que vous prévoyez d'imprimer.** Les esquisses restent modifiables et il exporte en STL, 3MF et en dessins multivues.\n\nPour les projets de passionnés, SOLIDWORKS propose aussi une édition Makers annuelle à $48. SOLIDWORKS Commercial ne peut pas ouvrir les fichiers Makers natifs.\n\n**Gardez SOLIDWORKS si vos clients doivent réviser vos esquisses ou vos assemblages.** Une copie STEP laisse l'historique de conception derrière elle.\n\nSi vous devez planifier des découpes pour une fraiseuse, SOLIDWORKS inclut un fraisage de base avec un abonnement. FreeCAD est une option gratuite pour ce travail."
     },
     "rev:solidcraft:feedback": {
       "h": "9008acde0202",
@@ -153,12 +153,12 @@
       "t": "Vous pouvez ajouter des fonctionnalités à la forme importée, mais **les esquisses et les contraintes d’assemblage d’origine ne sont pas conservées**. Les pièces d’un assemblage sont d’abord verrouillées ensemble. Déverrouillez-les et ajoutez des articulations là où vous avez besoin de mouvement."
     },
     "rev:solidcraft:compat.table.row[2].c[0]": {
-      "h": "db663a864076",
-      "t": "Export documenté"
+      "h": "4f0ca20494c2",
+      "t": "STL vérifié, 3MF documenté"
     },
     "rev:solidcraft:compat.table.row[2].c[1]": {
-      "h": "cfb8e2b8a7b1",
-      "t": "Documenté dans le guide de fichiers de SolidCraft, même si nous n'avons pas testé les exports STL ou 3MF dans un trancheur."
+      "h": "f27cfe9ed2c3",
+      "t": "Une plaque à deux trous a conservé ses dimensions en STL. Nous n'avons ni essayé de trancheur ni imprimé la pièce."
     },
     "rev:solidcraft:compat.table.row[3].c[0]": {
       "h": "a18be42bfcd3",
@@ -253,8 +253,8 @@
       "t": ". EasyPrint envoie la pièce vers un trancheur en ligne et nécessite de se connecter à Printables."
     },
     "rev:solidcraft:story:3d-printing.b[2].t[0]": {
-      "h": "a6b75a8c4937",
-      "t": "Nous n’avons pas essayé nous-mêmes l’export au format STL ou 3MF."
+      "h": "53c08ba51e6b",
+      "t": "L'outil en ligne de commande Mac de SolidCraft (0.75.0) a exporté une plaque de 60 × 40 × 8 mm avec deux trous. Les fichiers STL standard et le plus fin étaient tous deux des maillages fermés, avec les bonnes dimensions et moins de 0.01% d'erreur de volume. Nous n'avons testé ni la fenêtre d'export de bureau, ni le 3MF."
     },
     "rev:solidcraft:story:3d-printing.b[3].img[0].alt": {
       "h": "18cc7316a736",

@@ -465,8 +465,8 @@
       "t": "Images Midjourney : réalisées avec une ancienne version."
     },
     "alt:midjourney:cred[3].text": {
-      "h": "059cc6464e5b",
-      "t": "Images ComfyUI : une vraie photo redimensionnée et une image enregistrée rouverte, aucun modèle d’IA utilisé."
+      "h": "55d0a544d4c3",
+      "t": "Images ComfyUI : une vraie photo redimensionnée et une image enregistrée rouverte sans modèle d'IA, plus un bus dans le désert repeint en local avec l'inpainting SD 1.5."
     },
     "orig:midjourney:plans": {
       "h": "668ed49c7626",

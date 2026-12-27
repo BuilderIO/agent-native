@@ -113,8 +113,8 @@
       "t": "Wir haben keinen Midjourney-Tarif gekauft und nicht getestet, wie genau die Apps einer Eingabeaufforderung oder einem Referenzbild folgen."
     },
     "rev:comfyui:cred[0].text": {
-      "h": "e4b2c0b53a94",
-      "t": "ComfyUI-Bilder: kein KI-Modell verwendet."
+      "h": "227230db2e38",
+      "t": "ComfyUI-Bilder: Die Schmetterlingsschritte ändern die Größe eines echten Fotos ohne KI-Modell, und der Wüstenbus wurde lokal mit SD 1.5 Inpainting in ComfyUI neu bemalt."
     },
     "rev:comfyui:cred[1].text": {
       "h": "40214e142360",
@@ -368,10 +368,6 @@
       "h": "5c7d183062a4",
       "t": "Einen Katalog von Produktfotos zu verkleinern ist unkompliziert. Das Zuschneiden braucht mehr Sorgfalt. Derselbe quadratische Zuschnitt, der ein Paar Schuhe gut rahmt, kann einer Handtasche die Henkel abschneiden."
     },
-    "rev:comfyui:story:one-area.b[1].t[0]": {
-      "h": "77485442d6f3",
-      "t": "Nutzer laden auch Stil-Dateien namens LoRAs, um in einem Comic einen einheitlichen Look zu erzielen, oder restaurieren alte Filmfotos, bevor sie sie in Photoshop oder Lightroom fertig bearbeiten. Inpainting und Referenzsteuerung haben wir nicht selbst getestet."
-    },
     "rev:comfyui:story:hardware.heading": {
       "h": "404f2dcdad1a",
       "t": "Welche Hardware benötigst du für Bilder oder Videos?"
@@ -515,6 +511,30 @@
     "rev:comfyui:story:recipe-in-picture.b[3].t[0]": {
       "h": "99d424e17670",
       "t": "Du kannst einen Workflow auch als JSON exportieren, um ihn zu teilen oder Änderungen zu verfolgen."
+    },
+    "rev:comfyui:story:one-area.b[1].img[0].alt": {
+      "h": "17276ae61d61",
+      "t": "Original-Wüstenfoto eines rostigen Busses vor einem Berg unter klarem Himmel, vor der Bearbeitung"
+    },
+    "rev:comfyui:story:one-area.b[1].img[0].detail": {
+      "h": "a96e259b0769",
+      "t": "ComfyUI"
+    },
+    "rev:comfyui:story:one-area.b[1].img[1].alt": {
+      "h": "e1aaf859110d",
+      "t": "Dasselbe Wüstenfoto nach ComfyUI-Inpainting, bei dem nur der maskierte Bus als intakter rostrot gefärbter Bus neu bemalt wurde, während Himmel, Berg und Wüste unverändert blieben"
+    },
+    "rev:comfyui:story:one-area.b[1].img[1].detail": {
+      "h": "a96e259b0769",
+      "t": "ComfyUI"
+    },
+    "rev:comfyui:story:one-area.b[2].img[0].alt": {
+      "h": "15e1cf823d6e",
+      "t": "Live-ComfyUI-Canvas mit allen acht verdrahteten Feldern des Workflows zum Inpainting des maskierten Busses, vom Laden des Fotos und des Checkpoints über den Sampler bis zur Vorschau des gespeicherten Ergebnisses"
+    },
+    "rev:comfyui:story:one-area.b[3].t[0]": {
+      "h": "8213fcd814eb",
+      "t": "Nutzer laden außerdem Stil-Dateien namens LoRAs, um einen konsistenten Look über einen Comic hinweg zu behalten, oder alte Filmfotos wiederherzustellen, bevor sie sie in Photoshop oder Lightroom fertigstellen. Wir haben Inpainting lokal getestet, indem wir einen Bus in einem Wüstenfoto übermalt und SD 1.5 Inpainting in ComfyUI ausgeführt haben, was den maskierten Bus als intakten rostrot gefärbten Bus neu bemalt hat, während Himmel, Berg und Wüste unverändert blieben. Referenzsteuerung haben wir selbst nicht getestet."
     }
   }
 }

@@ -85,8 +85,8 @@
       "t": "MuseScore Studio में Beethoven की स्ट्रिंग क्वार्टेट के लिए Grosse Fuge का पहला पेज खुला है"
     },
     "rev:musescore:perf": {
-      "h": "4868c23f907c",
-      "t": "**MuseScore Studio संपादन करते समय आपके साथ ताल बनाए रखता है।** लंबा स्कोर खोलना और ट्रांसपोज़ करना दोनों लगभग तुरंत महसूस होते हैं।\n\nनीचे के चार्ट में, LilyPond (एक मुफ़्त पाठ-आधारित उत्कीर्णक) हर बदलाव के बाद हर पृष्ठ की पुनर्गणना करता है, जिससे लंबे स्कोर पर ध्यान देने योग्य विराम होता है। छोटे टुकड़े तेज़ महसूस हो सकते हैं, हालांकि हमने किसी का समय नहीं लिया, और हमने Sibelius का समय नहीं लिया।"
+      "h": "371d700d91c6",
+      "t": "MuseScore Studio ने Linux पर 240 bars को 0.33 seconds में transpose किया। एक अलग Mac test में, 1,920 bars को transpose करने में 25.92 seconds लगे। तालिका MuseScore Studio के लिए Linux परिणाम का उपयोग करती है।"
     },
     "rev:musescore:method[0][0]": {
       "h": "cc9d49790e90",
@@ -381,8 +381,8 @@
       "t": "सशुल्क Ultimate संस्करण। Sibelius, Avid का ट्रेडमार्क है। Avid का इस गाइड से कोई संबंध नहीं है।"
     },
     "orig:sibelius:perf.summary": {
-      "h": "d5131903ea16",
-      "t": "**MuseScore Studio एडिट करते समय आपके साथ बना रहता है।** इसने एक लंबा स्कोर करीब एक सेकंड में खोला और पूरी रचना की कुंजी करीब एक-तिहाई सेकंड में बदल दी।\n\nLilyPond बदलाव के बाद हर पेज को फिर से तैयार करता है। उसी स्कोर में नई कुंजी दिखने में दस सेकंड से ज़्यादा लगे, इसलिए सुधार जाँचते समय हर बार थोड़ी देर रुकना पड़ सकता है।\n\nछोटी रचनाएँ शायद जल्दी खुलें, लेकिन हमने उनका समय नहीं मापा। Sibelius का भी समय नहीं मापा।"
+      "h": "d5e2dc977e14",
+      "t": "MuseScore Studio ने Linux पर 240 bars को 0.33 seconds में transpose किया, जबकि Frescobaldi में 13.47 seconds लगे। हमने Sibelius First को अलग से Mac पर, बहुत लंबे score के साथ समय मापा।"
     },
     "orig:sibelius:perf.scope": {
       "h": "03bc245795bc",
@@ -415,14 +415,6 @@
     "orig:sibelius:st:musescore-opening-an-imported-score.img[1].alt": {
       "h": "b09095de626c",
       "t": "MuseScore Studio में एक-दूसरे पर चढ़े sempre और pp के निशान"
-    },
-    "gr:reviews/musescore:Sibelius:Performance.s": {
-      "h": "b0114d0f7eee",
-      "t": "हम Sibelius का समय नहीं माप पाए, क्योंकि हमारे सेटअप में ट्रायल सक्रिय नहीं हुआ।"
-    },
-    "gr:reviews/musescore:Sibelius:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "परीक्षण नहीं किया गया"
     },
     "hl:musescore[0].text": {
       "h": "435b7f99e9d3",
