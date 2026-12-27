@@ -110,3 +110,73 @@ export const pitchTrial: Trial = {
     },
   ],
 };
+
+export const pitchLongDeckTrial: Trial = {
+  graded: true,
+  apart: true,
+  fullGroup: true,
+  platform: "mac",
+  metric: "Editing a 465-slide deck",
+  scope: "Three rounds of four jobs · Mac · December 27, 2026",
+  gradeNotes: {
+    Pitch:
+      "Pitch opened the deck fastest, and it was already imported. It took longer at the other three jobs.",
+    DeckCraft:
+      "DeckCraft’s web edition earned an A here and a D on the 93-slide deck. That test timed different jobs, including replacing pictures and exporting a PDF. The table shows the grade from that test.",
+  },
+  summary:
+    "**With 465 slides, DeckCraft was faster than Pitch at everything except opening the deck.** Duplicating all the slides took DeckCraft 0.4 seconds and Pitch 2.2. Undoing that took 0.3 seconds and 2.2.",
+  method:
+    "December 27, 2026 · We used one 465-slide PowerPoint file in both apps. It repeats our 93-slide deck five times and is 51.5 MB. Both apps ran in Chrome 159.0.8154.113 on a Mac with an M4 chip, 16 GB of memory and macOS 26.6.2.\n\nOpening wasn’t the same work. Pitch opened a deck we’d already imported online, and DeckCraft web 0.20.0 opened the file from the Mac, where DeckCraft itself also ran. Pitch’s times include its servers and our connection.\n\nWe selected all the slides before the clock started. We duplicated them with one shortcut in Pitch and with copy and paste in DeckCraft. Each time ends at the last change in the slide and the slide list. We checked the number of slides after duplicating and undoing.\n\nWe used the middle of three times for each job. We timed opening and jumping again because a wait in our script had got into Pitch’s first times. Pitch’s opening and undo times varied by more than 15%, so we ran a fourth round, but had no time for the fifth our rules ask for. Counting the fourth gives the same letters.",
+  source:
+    "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/pitch-deckcraft-465/README.md",
+  images: [],
+  runs: [
+    {
+      app: "Pitch",
+      tasks: [
+        {
+          task: "Open a 465-slide deck",
+          ms: [1495, 1235, 1454],
+          rounds: [1, 2, 3],
+        },
+        {
+          task: "Jump to slide 465",
+          ms: [1613, 1621, 1623],
+          rounds: [1, 2, 3],
+        },
+        {
+          task: "Duplicate all 465 slides",
+          ms: [2240, 2232, 2261],
+          rounds: [1, 2, 3],
+        },
+        {
+          task: "Undo duplicating 465 slides",
+          ms: [2132, 2513, 2153],
+          rounds: [1, 2, 3],
+        },
+      ],
+    },
+    {
+      app: "DeckCraft",
+      tasks: [
+        {
+          task: "Open a 465-slide deck",
+          ms: [1793, 1795, 1834],
+          rounds: [1, 2, 3],
+        },
+        { task: "Jump to slide 465", ms: [583, 659, 527], rounds: [1, 2, 3] },
+        {
+          task: "Duplicate all 465 slides",
+          ms: [403, 474, 422],
+          rounds: [1, 2, 3],
+        },
+        {
+          task: "Undo duplicating 465 slides",
+          ms: [359, 330, 336],
+          rounds: [1, 2, 3],
+        },
+      ],
+    },
+  ],
+};
