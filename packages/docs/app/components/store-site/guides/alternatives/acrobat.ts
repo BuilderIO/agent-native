@@ -250,7 +250,7 @@ export const acrobatAlternatives: AlternativesGuide = {
         bad: [
           "**Reading a scan won’t make a PDF searchable.** ONLYOFFICE’s OCR plugin runs in Document Editor only, pulling text from a picture into a document rather than adding a text layer to the PDF.",
           "**Signing is a picture, not a certificate.** You can draw, type or upload a signature, with no documented support for certificate signatures or trusted timestamps.",
-          "**Deleting a page won’t keep it secret.** Every saved copy still contained the complete original, so a deleted page could be recovered from it.",
+          "**Deleting a page won’t keep it secret.** Every saved copy we checked still contained the complete original, so a deleted page could be recovered from it.",
           "**Working on a PDF together takes setup.** Local files open without an account, while shared editing needs a cloud account or your own server.",
         ],
         questions: [

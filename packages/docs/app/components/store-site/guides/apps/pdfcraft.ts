@@ -179,7 +179,7 @@ export const pdfcraft: AppGuide = {
       kind: "images",
       id: "forms",
       heading: "Can PdfCraft fill in and sign a form?",
-      body: "**Check the saved form in the reader your recipient uses.** Answers stayed visible in another reader, but nobody checked them in Acrobat, so reopen a filled form there before sending it. PdfCraft warns that some older government forms have limited support.\n\nYou can type a signature and date, as shown here. You can’t add a trusted timestamp to prove when you signed.",
+      body: "**Check the saved form in the reader your recipient uses.** Answers stayed visible in another reader, but we haven’t checked them in Acrobat, so reopen a filled form there before sending it. PdfCraft warns that some older government forms have limited support.\n\nYou can type a signature and date, as shown here. You can’t add a trusted timestamp to prove when you signed.",
       images: [
         {
           label: "PdfCraft",
@@ -234,7 +234,7 @@ export const pdfcraft: AppGuide = {
       kind: "images",
       id: "redaction",
       heading: "Can PdfCraft black out private information?",
-      body: "**Use another tool for sensitive redactions. Blacking out one word can erase the whole photo behind the word.** Acrobat kept the photo but removed nearby words on other pages.\n\n**The word can survive outside the page.** It stayed in bookmarks, which the app warns about, and in hidden picture descriptions, even after cleanup.\n\nAcrobat’s default cleanup removed the word everywhere, but most pages lost their selectable text and became pictures.",
+      body: "**Use another tool for sensitive redactions. Blacking out one word can erase the whole photo behind the word.** Acrobat kept the photo but removed nearby words on other pages.\n\n**The word can survive outside the page.** It stayed in bookmarks, which the app warns about, and in hidden picture descriptions, even after cleanup.\n\nAcrobat’s default cleanup removed the word everywhere we checked, but most pages lost their selectable text and became pictures.",
       images: [
         {
           label: "PdfCraft",
