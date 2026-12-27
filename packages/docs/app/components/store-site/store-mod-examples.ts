@@ -270,9 +270,9 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
   "openpencil-remap-fonts": {
     intro:
       "Remap fonts lets you choose a replacement for each weight when you switch typefaces.",
-    heading: "Try a typeface on one receipt", // i18n-ignore: English exercise, gated by modExample.
+    heading: "Will the headline still fit?", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "Duplicate a receipt and change the typeface on just the copy. Keep the original beside it. Compare the total, the longest item name and the alignment of the prices. Even when the new family has all the same weights, its wider letters can push a price onto another line.",
+      "On the Mountain Weather poster, the title takes up two lines. Select just the title and try the new font there first to see whether wider letters push a word onto a third line.",
   },
   "openpencil-simulate-colorblindness": {
     intro:
