@@ -11,7 +11,7 @@ export const designcraft: AppGuide = {
   description:
     "DesignCraft is a free alternative to InDesign for newsletters, magazines and books. It shines when you publish a PDF, but sharing editable layouts is harder.",
   intro:
-    "DesignCraft lets you lay out a magazine or newsletter with linked text frames and styles. **Will the story still fit** when another designer reopens the layout in InDesign?",
+    "A magazine article fits its last column exactly. **Will the whole story still fit** when another designer reopens the layout in InDesign?",
   edition: "Reviewed December 2026 · Pre-alpha",
   choice: "A free, open-source alternative to InDesign",
   reason:
@@ -24,7 +24,7 @@ export const designcraft: AppGuide = {
   },
   verdict: {
     intro:
-      "DesignCraft lets you lay out a magazine or newsletter with linked text frames and styles. **Will the story still fit** when another designer reopens the layout in InDesign?",
+      "A magazine article fits its last column exactly. **Will the whole story still fit** when another designer reopens the layout in InDesign?",
     good: [
       "**Redesign a whole issue at once.** Change a heading style once and every heading that uses it follows.",
       "**Move pictures without rebuilding the columns.** The text wraps around the picture and flows into the next linked frame.",
