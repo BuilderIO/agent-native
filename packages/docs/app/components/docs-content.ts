@@ -350,6 +350,7 @@ async function buildSearchIndexFromDocs(
 
     for (let i = 0; i < sections.length; i++) {
       const section = sections[i];
+      if (!section) continue;
       const endLine =
         i + 1 < sections.length
           ? sections[i + 1].startLine - 1
