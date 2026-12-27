@@ -170,7 +170,13 @@ function hasTextLikeContents(absPath) {
     let controlBytes = 0;
     for (const byte of sample) {
       if (byte === 0) return false;
-      if (byte < 32 && byte !== 9 && byte !== 10 && byte !== 12 && byte !== 13) {
+      if (
+        byte < 32 &&
+        byte !== 9 &&
+        byte !== 10 &&
+        byte !== 12 &&
+        byte !== 13
+      ) {
         controlBytes += 1;
       }
     }
