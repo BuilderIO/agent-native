@@ -193,6 +193,11 @@ credit(
   "/store-preview/guides/immich/phone-backup-immich.webp",
 );
 credit(
+  { text: "LibreCAD", href: "https://librecad.org/" },
+  "/store-preview/guides/librecad/librecad-island-clip.mp4",
+  "/store-preview/guides/librecad/librecad-island-clip.webp",
+);
+credit(
   { text: "Manus", href: "https://manus.im/blog/introducing-manus-flex" },
   "/store-preview/guides/manus/manus-models.webp",
 );
