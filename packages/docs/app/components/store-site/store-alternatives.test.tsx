@@ -1473,6 +1473,15 @@ it.each([
           </MemoryRouter>
         </AgentNativeI18nProvider>,
       );
+      if (slug === "photoshop") {
+        const review = sitePathForLocale("/apps/reviews/photocraft/", locale);
+        for (const section of ["matrix", "prices"]) {
+          const content = html
+            .split('id="' + section + '"')[1]
+            ?.split("</section>")[0];
+          expect(content).toContain('href="' + review + '"');
+        }
+      }
       for (const id of ids) {
         const row = page.scores?.find((item) => item.id === id);
         assert(row, path + id);

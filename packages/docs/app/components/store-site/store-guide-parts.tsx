@@ -3,6 +3,7 @@ import { IconChevronDown } from "@tabler/icons-react";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router";
 
+import { sitePathForLocale } from "../docs-locale";
 import { benchmarkIndex, benchmarkMethodology } from "./benchmark-pages";
 import { reviews } from "./guides";
 import type { Switching } from "./guides/switching";
@@ -364,7 +365,11 @@ export function Prices({
             >
               <dt className="min-w-0 font-medium">
                 {review ? (
-                  <a className="hover:underline" href={review.path}>
+                  <a
+                    className="hover:underline"
+                    data-an-prefetch="viewport"
+                    href={sitePathForLocale(review.path, locale)}
+                  >
                     {name}
                   </a>
                 ) : (
