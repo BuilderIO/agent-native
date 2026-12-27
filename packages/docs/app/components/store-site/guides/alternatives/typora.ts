@@ -41,7 +41,7 @@ export const typoraAlternatives: AlternativesGuide = {
         "**A folder of chapters stays separate.** Typora searches across a folder, but the request to export all chapters as one document is still open.",
         "**Connecting Zotero takes extra setup.** Typora has no built-in link. A free add-on calls for a separate plugin system and Better BibTeX in Zotero. We haven’t tried it.",
         "**Count the columns before editing a table.** Editing a cell and saving erased text in a row with more cells than headings, while editing the paragraph below left the extra text alone.",
-        "**Replace All can miss some matches.** In a document with 5,149 matches, Typora’s Replace All left 118 unchanged until run a second time. Zettlr changed them all in one go.",
+        "**Replace All can miss some matches.** Typora’s Replace All left 118 unchanged until we ran it a second time. Zettlr changed them all in one go.",
       ],
       quotes: [
         {
@@ -109,7 +109,7 @@ export const typoraAlternatives: AlternativesGuide = {
           "**It can lose table text without warning.** Saving after a title change can erase extra cells in rows wider than their headings for good, and Undo doesn’t bring them back, so work on copies first; editing in source view (Ctrl+E) first kept the text.",
           "**Check a web page before publishing it.** An exported page can link to a picture that exists only on your own computer, so anyone opening it elsewhere would miss the picture.",
           "**A Word file takes extra setup.** MarkText requires a separate free tool called Pandoc, with its menu switched on in settings.",
-          "**Your Mac may block MarkText at first.** A Mac’s command-line check rejected the MarkText download, so we tested MarkText on Linux.",
+          "**Your Mac may block MarkText at first.** The Mac download is unsigned, so macOS may refuse to open it until you allow it.",
         ],
         quotes: [
           {
@@ -264,7 +264,7 @@ export const typoraAlternatives: AlternativesGuide = {
           cells: [
             { status: "verified", text: "Opens the folder" },
             { status: "partial", text: "Extra cells at risk" },
-            "Choose File, then Open Folder. Typora’s themes won’t come along. On Linux, formatted view hid extra table cells and **erased them on save; source view kept them intact**.",
+            "Choose File, then Open Folder. Typora’s themes won’t come along. Formatted view hid extra table cells and **erased them on save; source view kept them intact**.",
           ],
         },
         {

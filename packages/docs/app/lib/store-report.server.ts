@@ -313,7 +313,7 @@ function sharedSpeed(slug: string, name: string, reviewId?: string) {
   if (slug === "cursor" && (name === "Zed" || name === "VS Code (OSS)"))
     return {
       source: "vs-code",
-      note: "VS Code (OSS) and Zed got their speed letters in our test with VS Code. Cursor wasn’t in that test.",
+      note: "Speed grades for VS Code (OSS) and Zed come from our large-file test against VS Code. Cursor wasn’t timed there, so it has no speed grade here.",
     };
   if (slug === "google-docs" && name === "WordCraft")
     return {
