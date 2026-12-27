@@ -36,12 +36,12 @@ export const mailcraft: AppGuide = {
     alt: "MailCraft’s inbox with the full ribbon open, folders on the left and a message on the right",
   },
   slides: [
+    clipSlide(mailcraftInbox),
     {
       src: "/store-preview/guides/outlook-alternatives/mailcraft-calendar-week.webp",
       alt: "A week of invented meetings in MailCraft’s calendar",
       source: "https://github.com/UCSLabs/mailcraft",
     },
-    clipSlide(mailcraftInbox),
   ],
   headline: "Does MailCraft feel like Outlook?",
   body: "**MailCraft’s makers show a familiar view for anyone who used classic Outlook.** The Agent-Native version opens a sample mailbox in that layout, so you can try the arrangement.\n\nMail saved as .eml or .mbox files opens in it too.",
