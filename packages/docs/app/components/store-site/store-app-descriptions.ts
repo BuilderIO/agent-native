@@ -98,7 +98,7 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "VST plug-ins won’t load. Projects here are separate from the website, so save a project bundle to keep your own copy.",
   ],
   soundcraft: [
-    "Mix podcasts, spoken shows and music with a dedicated track and mixer strip for every voice and instrument.",
+    "Every voice and instrument gets its own track and its own strip in the mixer. If you’ve used Pro Tools, the layout will feel familiar.",
     "Bring in two clean voice recordings and a theme tune. **Balance the voices, draw the music down whenever someone speaks** and use the maximizer to make a quiet episode louder.",
     "SoundCraft is still in pre-alpha. It can’t record from a microphone here, so record in another app first.",
     "Match the session to your recording’s sample rate, or a long file can lose its ending. Clear your selection before exporting the whole show.",
@@ -477,10 +477,9 @@ export const appHighlights: Partial<Record<string, readonly string[]>> = {
     "Change the tempo partway through a song.",
   ],
   soundcraft: [
-    "Draw volume changes to fade music under a voice.",
     "Add effects such as compression, reverb and a de-esser.",
     "Arrange recordings alongside software instruments.",
-    "Export the finished mix as WAV, AIFF or FLAC.",
+    "Export the finished mix as WAV, AIFF or FLAC, but not MP3.",
   ],
   pireel: [
     "Arrange clips on a timeline.",
