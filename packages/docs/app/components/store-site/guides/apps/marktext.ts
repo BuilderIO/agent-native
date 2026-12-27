@@ -203,7 +203,7 @@ export const marktext: AppGuide = {
       "AI models judged our screenshots. We settled how to treat those pictures, settings and marks after the first round, then had other AI models judge the affected file again in MarkText and Typora, without seeing the earlier results. For the copy saved by MarkText and opened again in Typora, we counted only what had changed.",
     ],
     [
-      "We have no results of our own for PDFs or Word documents, and we didn’t drag table rows. What we say about PDFs comes from MarkText’s guide. The spelling check marked neither of our two misspellings, and we couldn’t find out why, so try it on your own computer before you rely on it.",
+      "We have no results of our own for Word documents, and we didn’t drag table rows. For PDF, we timed creating a PDF from our test book and checked the created file kept every letter, but we did not judge how the PDF looks. The spelling check marked neither of our two misspellings, and we couldn’t find out why, so try it on your own computer before you rely on it.",
     ],
     [
       "We saw the missing table text ourselves, twice. What we say about unsaved edits lost in earlier versions comes from its users and its developers. The rest comes from MarkText’s guides, its code, its public bug reports and what people wrote on Hacker News. We reopened the saved copies in Typora 1.14.18 on a Mac in December 2026. In Typora’s free trial, we tried four small files with extra cells in a table. Typing in the table and saving removed those cells. Editing a paragraph below it left them alone.",
