@@ -32,7 +32,7 @@ export const soundcraft: AppGuide = {
   headline: "Will SoundCraft feel familiar after Audition?",
   body: "**It will if you’ve used Pro Tools.** SoundCraft is laid out the same way, with a timeline for arranging and a separate mixer for balancing.\n\nComing from Audacity, expect a learning curve. It looks intimidating until you notice that every voice and every piece of music has the same strip with the same few controls.",
   result:
-    "**The maximizer can bring a quiet episode up to a set loudness**, which is the last step for most podcasts.\n\nSoundCraft only shows the loudness after export, so check it there and adjust again if you need to.",
+    "**Plan one more step if you publish an MP3.** SoundCraft saves WAV, AIFF or FLAC, so you’ll need another app for the final file.",
   snag: "**Match the session to your recording’s sample rate**, or the end of a long recording can go missing. Check the length before you start editing.",
   comparison: "Features",
   tradeoff:
@@ -150,7 +150,7 @@ export const soundcraft: AppGuide = {
       kind: "images",
       id: "long-recording",
       heading: "Can SoundCraft handle a long recording?",
-      body: "**Yes, if the session matches the recording’s sample rate.** If it doesn’t, the end can go missing without a warning.\n\nOur recording of nearly two hours lost its last 22 minutes in a session set to a different rate. With the rates matched, all of it came in.\n\nCheck the rate before you import a long interview, then check the length.",
+      body: "**Yes, if the session matches the recording’s sample rate.** If it doesn’t, the end can go missing without a warning.\n\nOur recording of nearly two hours lost its last 22 minutes in a session set to a different rate. With the rates matched, all of it came in, so check the rate before you import a long interview and the length afterwards.",
       images: [
         {
           label: "48 kHz session",

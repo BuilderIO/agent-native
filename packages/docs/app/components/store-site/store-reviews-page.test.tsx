@@ -185,7 +185,7 @@ it("heads every published review with its app name and the word review", () => {
       storeApps.find((entry) => entry.id === review.id)?.name ?? review.name;
     const heading = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? "";
     const document = new DOMParser().parseFromString(heading, "text/html");
-    expect(document.body.textContent?.trim()).toBe(
+    expect(document.body.textContent.trim()).toBe(
       shownName + " review " + review.choice,
     );
   }
