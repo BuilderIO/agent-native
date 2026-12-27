@@ -1,16 +1,16 @@
 {
   "units": {
     "alt:google-chrome:lead": {
-      "h": "c579ae445546",
-      "t": "Brave 和 Zen 都不會透過你的 Google Account 同步。在你於新瀏覽器中確認密碼和書籤無誤之前，請保留 Chrome。"
+      "h": "2bc4fb88b4db",
+      "t": "Chrome 很熟悉，而且與您的 Google 帳戶相連。**Brave 或 Zen 能接手您的日常瀏覽，又不會讓您失去重要內容嗎？**"
     },
     "alt:google-chrome:overview": {
       "h": "cd0984bc7464",
       "t": "Brave 使用和 Chrome 相同的擴充功能商店，並且一開始就會封鎖第三方廣告。**Zen 會為每個專案提供獨立空間，但需要使用 Firefox 附加元件**。"
     },
     "alt:google-chrome:orig.intro": {
-      "h": "2f297fc3b779",
-      "t": "Google 的瀏覽器在你登入時，會讓你的書籤和密碼在各裝置間隨手可用。"
+      "h": "95a404547daa",
+      "t": "**登入後，Google 的瀏覽器會讓您在不同裝置上隨手使用書籤和密碼。**"
     },
     "alt:google-chrome:orig.good": {
       "h": "76fe72907feb",
@@ -477,8 +477,8 @@
       "t": "使用 Brave 自己的同步功能"
     },
     "alt:google-chrome:compat.table.row[0].c[2]": {
-      "h": "0a3ac300260b",
-      "t": "擴充功能來自同一個 Chrome Web Store。若要在手機上看到你的分頁，手機上也需要 Brave。"
+      "h": "cb65ec869c5b",
+      "t": "擴充功能來自同一個 Chrome 線上應用程式商店。若要在手機上查看分頁，**您也需要在手機上安裝 Brave**。"
     },
     "alt:google-chrome:compat.table.row[1].c[0]": {
       "h": "f4c748768db1",
@@ -512,9 +512,53 @@
       "h": "2a3cf956b3d0",
       "t": "Brave 的 Shields 面板顯示封鎖了 0 個項目，因為這是我們自己的測試頁面。"
     },
+    "orig:google-chrome:plans": {
+      "h": "97939fb1a9be",
+      "t": "Google Chrome 可免費用於電腦和手機。部分 Gemini 功能需要付費的 Google AI 方案。資料查核於 2026 年 12 月。"
+    },
+    "orig:google-chrome:guideLink": {
+      "h": "0d57c3ca823d",
+      "t": "Google Chrome 的最佳替代方案"
+    },
+    "orig:google-chrome:slides[0].alt": {
+      "h": "e9cbf3c155aa",
+      "t": "Google Chrome 頂端有五個分頁，其中三個位於藍色的冬季旅行分頁群組，畫面顯示一篇虛構的 Larkhollow Journal 文章，配有海岸燈塔照片"
+    },
+    "orig:google-chrome:perf.summary": {
+      "h": "cbd5d6405dc1",
+      "t": "**Zen 顯示縮圖頁面的速度比 Chrome 和 Brave 快了三倍以上**。它也最先完成那份長篇手冊和大型表格。儘管評分不同，Chrome 和 Brave 在這三項測試中的表現都很接近。"
+    },
+    "orig:google-chrome:perf.scope": {
+      "h": "57778abae4c2",
+      "t": "三項工作，在同一台 Mac mini 上各測三輪。"
+    },
+    "orig:google-chrome:perf.method": {
+      "h": "1bd078dc1e7d",
+      "t": "2026 年 12 月 23 日 · 我們在配備 M4、16 GB 記憶體並執行 macOS 26.6.2 的 Mac mini 上進行這些測試。Chrome 159.0.8154.113、Brave 1.101.68 和 Zen 1.27.1b 在新的未登入個人檔案中，開啟儲存在該 Mac 上的自製測試頁面。每個瀏覽器都使用一個一般分頁。Zen 的視窗比另外兩個小，但我們測試的區域在三個瀏覽器中大小相同，而且都完整可見。每項工作開始前和結束後，我們都確認沒有任何東西遮住視窗中測量的區域。Zen 會自行為儲存在 Mac 上的頁面啟用開發者模式。我們在測試頁面上將它關閉。測試期間，macOS 通知可能有顯示在畫面上，但它位於三個瀏覽器視窗之外。有一輪測試時軟體更新程式正在執行，因此我們重跑了一輪。我們以相同方式檢查三個瀏覽器是否有更新程式正在執行。對 Chrome 和 Brave，我們也檢查了更新程式自己的記錄是否有變化；Zen 則沒有這項額外檢查。我們計時測試這些瀏覽器兩次。只採用第二次的結果，因為第一次時 Zen 以小視窗開啟頁面，而且提示訊息遮住了部分頁面。"
+    },
+    "orig:google-chrome:perf.limits": {
+      "h": "c100211f37ed",
+      "t": "這些時間不包含啟動瀏覽器、載入網站或切換分頁。一輪測試在 Chrome 測完後停止，因為當時有軟體更新程式正在執行。我們不計入那次的時間，並重跑了整輪測試。"
+    },
+    "orig:google-chrome:perf.evidence": {
+      "h": "a6ed926ec758",
+      "t": "查看所有瀏覽器測試時間"
+    },
+    "orig:google-chrome:perf.short[037c963c4bac]": {
+      "h": "057e2f9a3e04",
+      "t": "開啟手冊"
+    },
+    "orig:google-chrome:perf.short[fabe42ebd372]": {
+      "h": "b6543be924e4",
+      "t": "搜尋並排序"
+    },
+    "orig:google-chrome:perf.short[0ef479e0d8e9]": {
+      "h": "cfcfb09e5a4e",
+      "t": "繪製縮圖"
+    },
     "cmp:google-chrome:gridIntro": {
-      "h": "5222df06e1fb",
-      "t": "Brave 涵蓋了 Chrome 的大部分功能，還補上 Chrome 缺少的封鎖功能。**它無法取代的是 Google 帳戶。** Zen 是另一種風格的瀏覽器：擅長整理分頁，但沒有手機版應用程式。Firefox 提供 Mozilla 的附加元件和同步功能，介面則有所不同。"
+      "h": "6ad537f4eb1f",
+      "t": "Brave 涵蓋 Chrome 的大部分功能，還加入了 Chrome 缺少的封鎖功能。**它無法複製的是 Google 帳戶。**\n\nZen 是另一種風格的瀏覽器：擅長整理分頁，但沒有手機應用程式。Firefox 提供 Mozilla 的附加元件和同步功能，介面則有所不同。"
     },
     "cmp:google-chrome:takeaway": {
       "h": "dcce3998f39e",

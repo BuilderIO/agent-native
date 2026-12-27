@@ -140,7 +140,7 @@ export const figma: GuideData = {
         id: "save-figma",
         name: "Save Figma files",
         values: ["verified", "partial", "partial", "missing"],
-        note: "FigCraft’s Figma export leaves out comments, developer notes, measurements and pattern fills. Complex designs can change in OpenPencil, so check the copy in Figma. Agent-Native Design exports pictures Figma can edit, not Figma files.",
+        note: "FigCraft’s Figma export leaves out comments, developer notes, measurements and pattern fills. Complex designs can change in OpenPencil, so check the copy in Figma. Agent-Native Design can export editable shapes to Figma via SVG, but it can’t save a .fig file.",
         sources: [
           help + "8403626871063-Save-a-local-copy-of-files",
           figcraft + "docs/file-format-parity.md",
@@ -176,7 +176,7 @@ export const figma: GuideData = {
         id: "own-ai",
         name: "Use your own AI account",
         values: ["unknown", "partial", "verified", "verified"],
-        note: "We couldn’t confirm whether Figma works with your own AI account. FigCraft’s desktop app connects to an AI account you already pay for. The web edition has no assistant behind its Agent settings, and connecting an account is untested. OpenPencil works with your own AI account too. Agent-Native Design’s release notes say you can use your own AI key, and you can also reach it from Claude, ChatGPT or Codex.",
+        note: "Figma lists AI models and credit limits, but the pages we checked don’t say whether you can connect your own AI account. FigCraft’s desktop app connects to an AI account you already pay for. The web edition has no assistant behind its Agent settings, and connecting an account is untested. OpenPencil works with your own AI account too. Agent-Native Design’s release notes say you can use your own AI key, and you can also reach it from Claude, ChatGPT or Codex.",
         sources: [
           "",
           figcraft + "docs/harness.md",

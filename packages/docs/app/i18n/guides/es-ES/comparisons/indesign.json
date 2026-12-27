@@ -377,8 +377,8 @@
       "t": "Solo IDML. Fallaron las nueve maquetaciones con imágenes enlazadas, aunque las imágenes no siempre fueron la causa."
     },
     "alt:indesign:compat.table.row[0].c[3]": {
-      "h": "7a5603df82d9",
-      "t": "Los cuatro archivos .indd se abrieron, pero perdieron texto. Incluso con las fuentes instaladas, tres marcos cortaron texto en un folleto de 28 páginas."
+      "h": "7aa6775aec1c",
+      "t": "Los cuatro archivos .indd se abrieron, pero se perdió el texto. Aunque las fuentes estaban instaladas, **tres marcos cortaban el texto** en un folleto de 28 páginas."
     },
     "alt:indesign:compat.table.row[1].c[0]": {
       "h": "6f748bedd3b5",

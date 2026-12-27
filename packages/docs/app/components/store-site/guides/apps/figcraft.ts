@@ -20,10 +20,10 @@ export const figcraft: AppGuide = {
   description:
     "FigCraft is a free, open-source design app that runs offline. It covers drawing, prototypes and developer handoff, but a Figma copy can lose notes and pattern fills.",
   intro:
-    "FigCraft lets you design websites and build clickable prototypes offline for free. The challenge comes when a team needs **the same button to stay in sync across files**.",
+    "Your team changes the color of a button used across a dozen designs. **Will every copy update**, even in another file?",
   verdict: {
     intro:
-      "FigCraft lets you design websites and build clickable prototypes offline for free. The challenge comes when a team needs **the same button to stay in sync across files**.",
+      "Your team changes the color of a button used across a dozen designs. **Will every copy update**, even in another file?",
     good: [
       "**Try a flow before you build it.** Link your screens and click through them to spot a missing step.",
       "**Change a repeated part once.** Edit the main component and its linked copies follow.",
@@ -39,6 +39,7 @@ export const figcraft: AppGuide = {
   choice: "A free, open-source alternative to Figma",
   reason:
     "FigCraft’s guides cover drawing a screen, linking it to the next one and handing measurements and code to a developer. You can design offline.",
+  hideOriginalGallery: true,
   slides: [
     clipSlide(figcraftCards),
     clipSlide(figcraftPrototype),
@@ -79,7 +80,7 @@ export const figcraft: AppGuide = {
       "FigCraft has measurements, notes and code, but not every Dev Mode tool. Figma’s full Dev Mode needs a Dev or Full seat.",
     ai: "Figma’s AI has a credit limit. Only FigCraft’s desktop app has the Agent tab for your own AI account, which we haven’t tried.",
     "own-ai":
-      "We couldn’t confirm whether Figma works with your own AI account. Only FigCraft’s desktop app lets you connect your own, and we haven’t tried it.",
+      "Figma lists AI models and credit limits, but the pages we checked don’t say whether you can connect your own AI account. Only FigCraft’s desktop app lets you connect your own, and we haven’t tried it.",
     "own-files":
       "Figma keeps your files on its servers, and you can save copies. FigCraft keeps ordinary files on your computer.",
     "open-figma":
@@ -217,6 +218,18 @@ export const figcraft: AppGuide = {
         {
           text: [
             "**FigCraft can rearrange a grid as you resize the page.** With wrapping on, the first two trips move below the title as the layout goes from four columns to two.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "Wide and narrow",
+              detail: "FigCraft",
+              src: "/store-preview/guides/figcraft/figcraft-cards-widths.webp",
+              alt: "The Weekends outside travel page in FigCraft shown side by side at a wide four-column width and a narrow two-column wrapped width",
+              width: 1922,
+              height: 756,
+            },
           ],
         },
         {

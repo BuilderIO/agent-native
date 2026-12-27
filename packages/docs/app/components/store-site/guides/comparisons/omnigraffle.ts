@@ -222,7 +222,7 @@ export const omnigraffle: GuideData = {
     ],
   },
   gridIntro:
-    "**Keep OmniGraffle for drawings to scale.** Excalidraw lets you rearrange a sketch by hand. Graphviz Online handles the layout for you.",
+    "**Keep OmniGraffle for drawings to scale.** Excalidraw lets you rearrange a sketch by hand, while Graphviz Online handles the layout for you.",
   feedback: [
     {
       name: "OmniGraffle",
@@ -242,6 +242,7 @@ export const omnigraffle: GuideData = {
           href: "https://news.ycombinator.com/item?id=30596419",
         },
         {
+          emphasis: "won't have licenses, or won't have Macs",
           text: "Because the other people won't have licenses, or won't have Macs.",
           source: "Hacker News, 2020",
           href: "https://news.ycombinator.com/item?id=22747306",
@@ -259,6 +260,12 @@ export const omnigraffle: GuideData = {
       love: "**Speed and calm.** People open it, sketch the idea and share it without asking anyone to sign up.",
       miss: "**One person wants a more polished look for clients.** Others want an easier way to organize their drawings, bold text and better-behaved arrows.",
       quotes: [
+        {
+          emphasis: "my quick go-to option",
+          text: "I tend to switch between different digital boards, and I often find that Excalidraw is my quick go-to option.",
+          source: "TidBITS Talk, 2025",
+          href: "https://talk.tidbits.com/t/dia-browser-debuts-with-contextual-ai-chat-but-arc-users-feel-left-behind/31325/8",
+        },
         {
           emphasis: "No login required",
           text: "No login required, so I've used it a lot for remote job interviews.",
@@ -314,7 +321,7 @@ export const omnigraffle: GuideData = {
     ],
     [
       "Can I open my OmniGraffle files in a free app?",
-      "Keep the original drawing. OmniGraffle lists PDF export and, in Pro, SVG. Excalidraw can’t open OmniGraffle files, and an SVG saved from OmniGraffle arrived there as one flat picture. Graphviz Online needs a list of connections in DOT, so you’d have to recreate the drawing.",
+      "**No, keep the original drawing.** Excalidraw can’t open OmniGraffle files, and an SVG exported from OmniGraffle Pro arrived there as one flat picture.\n\nGraphviz Online takes DOT connection lists rather than OmniGraffle files, so you’d recreate the diagram.",
       "What OmniGraffle can export",
       "https://www.omnigroup.com/omnigraffle/specs/",
     ],
@@ -350,7 +357,7 @@ export const omnigraffle: GuideData = {
     ],
   ],
   takeaway:
-    "Switch to Excalidraw if you use OmniGraffle for quick flowcharts and rough wireframes, or if your colleagues aren’t all on a Mac.\n\nSwitch to Graphviz Online if you mostly map connections, such as systems, routes or family trees, and don’t mind typing.\n\n**Stay with OmniGraffle if you draw to scale** or need precise placement across layers. Nothing on this page matches it for that.",
+    "**Switch to Excalidraw for quick flowcharts and rough wireframes**, or if your colleagues aren’t all on a Mac.\n\n**Switch to Graphviz Online if you mostly map connections**, such as systems, routes or family trees, and don’t mind typing.\n\n**Stay with OmniGraffle if you draw to scale** or need precise placement across layers. Nothing on this page matches it for that.",
   method:
-    "OmniGraffle is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.\n\nIn Excalidraw, we turned Mermaid text into three boxes and two arrows. We also tried two OmniGraffle files and an SVG that other people had made in OmniGraffle and shared publicly. Excalidraw refused both files, and the SVG arrived as one flat picture. We ran Graphviz Online’s web editor (ecaf161a) locally in Chrome 159 on a Mac. Its code sends the text you enter to the DOT parser. We entered the full text of two public .graffle files. Both gave a syntax error on the first line. A DOT diagram worked before and after each try. Everything else about OmniGraffle comes from its own pages and from people who use it. We tried to open one DOT file in it without an account, and it didn’t open. Its pictures are courtesy of the Omni Group and show the maker’s own diagrams. OmniGraffle is a trademark of the Omni Group. The routes come from the Airlines demo database by Postgres Professional. Quotes link to the original posts.",
+    "OmniGraffle is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.\n\nIn Excalidraw, we turned Mermaid text into three boxes and two arrows. We also tried two OmniGraffle files and an SVG that other people had made in OmniGraffle and shared publicly. Excalidraw refused both files, and the SVG arrived as one flat picture. We ran Graphviz Online’s web editor (ecaf161a) locally in Chrome 159 on a Mac. Its code sends the text you enter to the DOT parser, and we also checked its code to confirm that Share sends diagram text through two outside link-shortening services. We entered the full text of two public .graffle files. Both gave a syntax error on the first line. A DOT diagram worked before and after each try. Excalidraw’s untested features (including shape libraries) come from its documentation and source code. Everything else about OmniGraffle comes from its own pages and from people who use it. We tried to open one DOT file in it without an account, and it didn’t open. Its pictures are courtesy of the Omni Group and show the maker’s own diagrams. OmniGraffle is a trademark of the Omni Group. The routes come from the Airlines demo database by Postgres Professional. Quotes link to the original posts.",
 };

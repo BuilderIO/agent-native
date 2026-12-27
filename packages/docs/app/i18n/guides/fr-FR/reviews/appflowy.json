@@ -5,12 +5,12 @@
       "t": "Avis sur AppFlowy : peut-on utiliser Notion sans le cloud ?"
     },
     "rev:appflowy:edition": {
-      "h": "04ec6a7399fe",
-      "t": "Testé en décembre 2026 · AppFlowy 0.15.3 sur Mac, sans compte (fonctionne aussi sur Windows, Linux, iPhone, iPad, Android et dans un navigateur)"
+      "h": "8334c556e206",
+      "t": "Évalué en décembre 2026 · Mac, sans compte (également disponible sur Windows, Linux, iPhone, iPad, Android et le Web)"
     },
     "rev:appflowy:intro": {
-      "h": "dc7fd1deb54f",
-      "t": "AppFlowy réunit notes, tableaux et calendriers dans un espace de travail gratuit. Pour un projet déjà en cours dans Notion, **un décalage d’un seul jour dans une échéance peut compter**."
+      "h": "0deda29acced",
+      "t": "Pouvez-vous déplacer un projet hors de Notion **sans décaler les échéances ni perdre les images** de vos notes ?"
     },
     "rev:appflowy:choice": {
       "h": "a7a733769c64",
@@ -41,8 +41,8 @@
       "t": "Fonctionnalités"
     },
     "rev:appflowy:tradeoff": {
-      "h": "f8e80b7611b2",
-      "t": "**Décidez qui doit avoir accès avant de migrer vos données.** L’offre gratuite de Notion vous permet d’inviter jusqu’à dix personnes en tant qu’invités.\n\nL’offre cloud gratuite d’AppFlowy est réservée à une seule personne.\n\nSon serveur gratuit distinct accepte jusqu’à trois invités, mais ne fonctionne pas avec les applications de bureau ou mobiles."
+      "h": "7b7fc98f6417",
+      "t": "**Déterminez qui doit avoir accès avant de changer d’outil.** L’offre gratuite de Notion autorise dix invités, tandis que l’offre cloud gratuite d’AppFlowy est réservée à une personne.\n\nLe serveur gratuit distinct d’AppFlowy autorise jusqu’à trois invités, mais il ne fonctionne pas avec les applications de bureau ou mobiles."
     },
     "rev:appflowy:takeaway": {
       "h": "c50b563ab81d",
@@ -53,8 +53,8 @@
       "t": "AppFlowy convient aux personnes qui aiment le fonctionnement de Notion, mais veulent garder leurs notes sur leur propre ordinateur. Gardez Notion si d’autres personnes dépendent de votre espace de travail."
     },
     "rev:appflowy:v.intro": {
-      "h": "dc7fd1deb54f",
-      "t": "AppFlowy réunit notes, tableaux et calendriers dans un espace de travail gratuit. Pour un projet déjà en cours dans Notion, **un décalage d’un seul jour dans une échéance peut compter**."
+      "h": "0deda29acced",
+      "t": "Pouvez-vous déplacer un projet hors de Notion **sans décaler les échéances ni perdre les images** de vos notes ?"
     },
     "rev:appflowy:v.good[0]": {
       "h": "b5c413de5de2",
@@ -65,8 +65,8 @@
       "t": "**Une même liste peut s’afficher sous forme de tableau, de tableau kanban ou de calendrier.** Toute modification d’une tâche apparaît dans les trois vues."
     },
     "rev:appflowy:v.good[2]": {
-      "h": "1a00e46ac5a8",
-      "t": "**AppFlowy reconnaît autre chose que du texte.** À l’importation de fichiers CSV, il repère les montants, les cases à cocher et les liens web, et transforme les mots répétés en étiquettes colorées. Les formules, elles, sont importées comme de simples résultats, que vous devrez recréer."
+      "h": "0ec9ddd2249b",
+      "t": "**Un fichier CSV peut devenir une liste de tâches opérationnelle.** AppFlowy reconnaît les montants, les cases à cocher et les liens, et transforme les mots répétés en étiquettes colorées. Vous devrez recréer les formules, car seuls les résultats sont repris."
     },
     "rev:appflowy:v.good[3]": {
       "h": "d0b445995692",
@@ -157,8 +157,8 @@
       "t": "Contenus importés"
     },
     "rev:appflowy:compat.table.takeaway": {
-      "h": "b80db96edae7",
-      "t": "Essayez d’abord un petit projet. Vérifiez les échéances et les images dans AppFlowy, puis ouvrez une page exportée dans Notion pour voir si la mise en forme est conservée."
+      "h": "72ea76943630",
+      "t": "**Commencez par un petit projet.** Vérifiez les échéances et les images dans AppFlowy, puis ouvrez une page exportée dans Notion pour voir si la mise en forme est conservée."
     },
     "rev:appflowy:compat.table.caption": {
       "h": "3b99a1e3d32c",
@@ -201,8 +201,8 @@
       "t": "Importation cloud documentée"
     },
     "rev:appflowy:compat.table.row[3].c[1]": {
-      "h": "ad9eabff11fc",
-      "t": "Le guide d’AppFlowy décrit un import cloud distinct ; nous ne l’avons pas testé."
+      "h": "8d160d1e0668",
+      "t": "Vous pouvez importer tout un espace de travail via le cloud d’AppFlowy. Nous n’avons pas essayé cette option."
     },
     "rev:appflowy:story:moving-dates-and-pictures-to-appflowy.heading": {
       "h": "6cfe0445cb29",
@@ -241,8 +241,8 @@
       "t": "AppFlowy convient-il pour planifier un projet ?"
     },
     "rev:appflowy:story:tables-boards-and-calendars-in-appflowy.body": {
-      "h": "590dcaf96e6b",
-      "t": "**C’est pratique pour suivre ensemble l’avancement et les échéances.** Le tableau kanban regroupe les tâches par statut, tandis que le calendrier indique leurs dates d’échéance.\n\nLes deux vues utilisent la même ligne, vous n’avez donc à la mettre à jour qu’une seule fois.\n\nNous avons pu utiliser les deux sans compte. La chronologie est une vue distincte qui nécessite Pro dans le cloud d’AppFlowy."
+      "h": "962f361de44d",
+      "t": "**Vous pouvez voir ce qui est en retard et ce qui est encore en cours.** Déplacez une tâche dans le tableau ou modifiez sa date dans le calendrier : vous modifiez la même ligne.\n\nLes deux vues fonctionnent sans compte. Dans le cloud d’AppFlowy, la vue chronologique nécessite Pro."
     },
     "rev:appflowy:story:tables-boards-and-calendars-in-appflowy.img[0].alt": {
       "h": "32cda113d190",
@@ -305,8 +305,8 @@
       "t": "AppFlowy propose-t-il des formules et des tableaux liés ?"
     },
     "rev:appflowy:qa[4][1]": {
-      "h": "4ee18ef91983",
-      "t": "AppFlowy répertorie les formules et les tableaux liés. Nous n’avons essayé ni les unes ni les autres."
+      "h": "c60a2611d1b4",
+      "t": "AppFlowy propose des formules et des tableaux liés. Nous n’avons essayé ni l’un ni l’autre."
     },
     "rev:appflowy:qa[4][2]": {
       "h": "cc83c343eeb3",

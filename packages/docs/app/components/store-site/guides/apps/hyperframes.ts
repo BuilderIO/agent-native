@@ -11,8 +11,7 @@ export const hyperframes: AppGuide = {
     "HyperFrames turns a web page into finished video, so the same animated template can be re-rendered with new words or numbers. Keep After Effects for compositing and .aep projects.",
   edition:
     "December 2026 · Based on HyperFrames documentation, source code and short MP4 exports",
-  choice:
-    "A free, open-source video tool for people who’d rather change a number than move a keyframe",
+  choice: "A free Adobe After Effects alternative for template-based videos",
   reason:
     "HyperFrames is for videos you’ll make again. One template can turn out a new version whenever the words or numbers change.",
   opensWithClip: true,

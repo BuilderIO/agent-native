@@ -9,8 +9,8 @@
       "t": "Super Productivity ajoute un minuteur et un planning pour chaque journée, et conserve vos tâches sur vos propres appareils. Vikunja permet de partager des projets avec d’autres personnes.\n\nLes deux proposent un outil d’importation depuis Todoist, même si nous n’avons pas transféré de compte réel. Vérifiez les dates, les répétitions et les étiquettes après l’importation."
     },
     "alt:todoist:orig.intro": {
-      "h": "64ea71131212",
-      "t": "Todoist est une liste de tâches qui transforme une phrase saisie en une tâche avec une date."
+      "h": "4f0866e2d21c",
+      "t": "Todoist transforme une simple phrase saisie en **tâche récurrente dont la date est déjà définie**."
     },
     "alt:todoist:orig.rev.intro": {
       "h": "104fa3facfb1",
@@ -581,8 +581,8 @@
       "t": "Comparaison entre Vikunja et Todoist"
     },
     "gr:alternatives/todoist:Super Productivity:Performance.s": {
-      "h": "e4929c87f898",
-      "t": "Nous n’avons pas terminé de chronométrer ces applications. Nous exécutons les mêmes tâches dans les trois avec une liste de 300 tâches, et devons encore vérifier les résultats."
+      "h": "1c18172652ba",
+      "t": "Avec 300 tâches dans la liste, les trois applications ont généralement terminé chacune de nos tâches en moins d’une seconde. C’est trop rapide pour que notre test permette une comparaison équitable, donc aucune note de vitesse n’est attribuée."
     },
     "gr:alternatives/todoist:Super Productivity:Performance.st": {
       "h": "f83d298e6751",
@@ -597,8 +597,8 @@
       "t": "Non testé"
     },
     "gr:alternatives/todoist:Todoist:Performance.s": {
-      "h": "e4929c87f898",
-      "t": "Nous n’avons pas terminé de chronométrer ces applications. Nous exécutons les mêmes tâches dans les trois avec une liste de 300 tâches, et devons encore vérifier les résultats."
+      "h": "1c18172652ba",
+      "t": "Avec 300 tâches dans la liste, les trois applications ont généralement terminé chacune de nos tâches en moins d’une seconde. C’est trop rapide pour que notre test permette une comparaison équitable, donc aucune note de vitesse n’est attribuée."
     },
     "gr:alternatives/todoist:Todoist:Performance.st": {
       "h": "f83d298e6751",
@@ -613,8 +613,8 @@
       "t": "Non testé"
     },
     "gr:alternatives/todoist:Vikunja:Performance.s": {
-      "h": "e4929c87f898",
-      "t": "Nous n’avons pas terminé de chronométrer ces applications. Nous exécutons les mêmes tâches dans les trois avec une liste de 300 tâches, et devons encore vérifier les résultats."
+      "h": "1c18172652ba",
+      "t": "Avec 300 tâches dans la liste, les trois applications ont généralement terminé chacune de nos tâches en moins d’une seconde. C’est trop rapide pour que notre test permette une comparaison équitable, donc aucune note de vitesse n’est attribuée."
     },
     "gr:alternatives/todoist:Vikunja:Performance.st": {
       "h": "f83d298e6751",

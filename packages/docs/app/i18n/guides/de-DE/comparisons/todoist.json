@@ -9,8 +9,8 @@
       "t": "Super Productivity bietet einen Timer und einen Tagesplan. Deine Aufgaben bleiben auf deinen eigenen Geräten. Mit Vikunja kannst du Projekte mit anderen teilen.\n\nBeide Apps bieten einen Todoist-Importer. Wir haben den Import jedoch nicht mit einem echten Konto getestet. Prüfe nach dem Import die Datumsangaben, Wiederholungen und Labels."
     },
     "alt:todoist:orig.intro": {
-      "h": "64ea71131212",
-      "t": "Todoist ist eine Aufgabenliste, die aus einem getippten Satz eine Aufgabe mit Datum macht."
+      "h": "4f0866e2d21c",
+      "t": "Todoist macht aus einem einfachen eingegebenen Satz **eine wiederkehrende Aufgabe mit bereits festgelegtem Datum**."
     },
     "alt:todoist:orig.rev.intro": {
       "h": "104fa3facfb1",
@@ -353,8 +353,8 @@
       "t": "Kann keine CSV-Dateien lesen"
     },
     "alt:todoist:compat.table.row[0].c[2]": {
-      "h": "d9de4bc2b8d3",
-      "t": "Die Anleitung sagt, offene Aufgaben, Labels und Fälligkeitsdaten kämen mit. Abschnitte, Erinnerungen und angehängte Dateien bleiben zurück."
+      "h": "1af57c583b50",
+      "t": "Laut Anleitung werden offene Aufgaben, Labels und Fälligkeitsdaten übernommen. **Abschnitte, Erinnerungen und angehängte Dateien bleiben zurück**."
     },
     "alt:todoist:compat.table.row[1].c[0]": {
       "h": "2159f538bbfd",
@@ -365,8 +365,8 @@
       "t": "Spalten entscheiden über das Ergebnis"
     },
     "alt:todoist:compat.table.row[1].c[2]": {
-      "h": "f52fd1353624",
-      "t": "Auf Ihrem eigenen Server ist die Todoist-Option anfangs ausgeschaltet. Mit Vikunjas eigenen CSV-Spaltenauswahlen kämen Aufgaben unbetitelt und ohne Daten an."
+      "h": "81b7699cbc76",
+      "t": "Auf Ihrem eigenen Server ist die Todoist-Option zunächst deaktiviert. Mit Vikunjas eigenen CSV-Spaltenoptionen **kämen Aufgaben ohne Titel und ohne Daten an**."
     },
     "orig:todoist:plans": {
       "h": "a02571f881b4",
@@ -581,12 +581,12 @@
       "t": "Vikunjas Vergleich mit Todoist"
     },
     "gr:alternatives/todoist:Super Productivity:Performance.s": {
-      "h": "902a9a736dfb",
-      "t": "Wir haben diese Apps zeitlich nicht gemessen."
+      "h": "1c18172652ba",
+      "t": "Bei 300 Aufgaben in der Liste erledigten alle drei Apps jede unserer Aufgaben normalerweise in weniger als einer Sekunde. Das ist zu schnell für einen fairen Vergleich in unserem Test, daher gibt es keine Geschwindigkeitsbewertung."
     },
     "gr:alternatives/todoist:Super Productivity:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Nicht getestet"
+      "h": "f83d298e6751",
+      "t": "Nicht bewertet"
     },
     "gr:alternatives/todoist:Todoist:Compatibility.s": {
       "h": "206d362d470f",
@@ -597,12 +597,12 @@
       "t": "Nicht getestet"
     },
     "gr:alternatives/todoist:Todoist:Performance.s": {
-      "h": "902a9a736dfb",
-      "t": "Wir haben diese Apps zeitlich nicht gemessen."
+      "h": "1c18172652ba",
+      "t": "Bei 300 Aufgaben in der Liste erledigten alle drei Apps jede unserer Aufgaben normalerweise in weniger als einer Sekunde. Das ist zu schnell für einen fairen Vergleich in unserem Test, daher gibt es keine Geschwindigkeitsbewertung."
     },
     "gr:alternatives/todoist:Todoist:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Nicht getestet"
+      "h": "f83d298e6751",
+      "t": "Nicht bewertet"
     },
     "gr:alternatives/todoist:Vikunja:Compatibility.s": {
       "h": "3e7c09e68f08",
@@ -613,12 +613,12 @@
       "t": "Nicht getestet"
     },
     "gr:alternatives/todoist:Vikunja:Performance.s": {
-      "h": "902a9a736dfb",
-      "t": "Wir haben diese Apps zeitlich nicht gemessen."
+      "h": "1c18172652ba",
+      "t": "Bei 300 Aufgaben in der Liste erledigten alle drei Apps jede unserer Aufgaben normalerweise in weniger als einer Sekunde. Das ist zu schnell für einen fairen Vergleich in unserem Test, daher gibt es keine Geschwindigkeitsbewertung."
     },
     "gr:alternatives/todoist:Vikunja:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Nicht getestet"
+      "h": "f83d298e6751",
+      "t": "Nicht bewertet"
     }
   }
 }

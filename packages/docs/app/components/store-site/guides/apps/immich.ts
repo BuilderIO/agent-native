@@ -7,7 +7,7 @@ export const immich: AppGuide = {
   path: "/apps/reviews/immich/",
   title: "Immich review: Can it replace Google Photos in 2027?",
   intro:
-    "Immich lets you keep your family’s photos on your own drives. When the whole family uses it, you’re also taking on **the job of keeping everyone’s backups running**.",
+    "When one computer backs up the whole family’s phones, **protecting the albums and names** matters as much as saving the photos.",
   description:
     "The full version of Immich backs up phone photos to a server you run and lets you find them by face or description.",
   edition: "Reviewed December 2026 · Self-hosted Immich",
@@ -17,7 +17,7 @@ export const immich: AppGuide = {
     "The full version puts your originals on a drive you own. You can give each family member a separate library on the same server.",
   verdict: {
     intro:
-      "Immich lets you keep your family’s photos on your own drives. When the whole family uses it, you’re also taking on **the job of keeping everyone’s backups running**.",
+      "When one computer backs up the whole family’s phones, **protecting the albums and names** matters as much as saving the photos.",
     good: [
       "**You can find a photo without remembering the date.** On your own server, name a face or search for a scene.",
       "**Add storage without a subscription.** You still pay for the computer, drives and electricity.",
@@ -146,12 +146,17 @@ export const immich: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes, but check that the latest photos have arrived before clearing your phone.** The app backs up selected albums when you open it and periodically in the background, over Wi-Fi by default.",
+            "**Automatic phone backup needs the full Immich server.** Your phone can’t connect to the copy you get here.",
           ],
         },
         {
           text: [
-            "An iPhone decides when background apps can run, and some Android phones suspend them to save power. Open Immich after a trip and check the backup count.",
+            "The phone app backs up selected albums when you open it and periodically in the background, over Wi-Fi by default. An iPhone decides when background apps can run, and some Android phones suspend them to save power.",
+          ],
+        },
+        {
+          text: [
+            "After a trip, open Immich and check that the latest photos arrived before clearing your phone.",
           ],
         },
         {

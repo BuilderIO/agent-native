@@ -4,49 +4,13 @@
       "h": "c9663aed10f9",
       "t": "ComfyUI 評測：2027 年值得從 Midjourney 換過來嗎？"
     },
-    "rev:comfyui:desc": {
-      "h": "2826c3fec3ce",
-      "t": "ComfyUI 可以儲存製作圖片的步驟，之後免費重複使用。既然在 Midjourney 只要輸入一句話就能開始，額外的設定值得嗎？"
-    },
     "rev:comfyui:edition": {
-      "h": "43de31fa6245",
-      "t": "檢查日期：2026 年 12 月 · ComfyUI 0.49.0 文件"
+      "h": "72f2560678de",
+      "t": "於 2026 年 12 月審閱"
     },
-    "rev:comfyui:v.intro": {
-      "h": "2e49671b7c74",
-      "t": "ComfyUI 適合想掌控從初步構想到完成圖片每個步驟的人。**在自己的電腦上使用免費，但步驟得自己組合。**如果您只想描述場景，看看生成結果，Midjourney 會省事得多。"
-    },
-    "rev:comfyui:v.good[0]": {
-      "h": "4b194688b196",
-      "t": "**您可以使用自己的風格。**有位使用者用自己畫作訓練的模型製作了一本漫畫。"
-    },
-    "rev:comfyui:v.good[1]": {
-      "h": "5acfdad29fc4",
-      "t": "**一套流程就能處理整批圖片。**設定商店需要的尺寸，再用相同步驟處理每張商品照。您也可以用指令碼自動排程。"
-    },
-    "rev:comfyui:v.good[2]": {
-      "h": "b9bd00e6abe5",
-      "t": "**圖片也能附上一組操作說明。**傳送內含流程的 PNG，同事就能打開並查看步驟。如果不想分享這些設定，傳送前請先從副本中移除。"
-    },
-    "rev:comfyui:v.good[3]": {
-      "h": "8d9223be2bea",
-      "t": "**您可以離線使用。**離開工作室前先下載所需的模型和其他檔案。搭火車時即使沒有網路，也能繼續編輯。"
-    },
-    "rev:comfyui:v.bad[0]": {
-      "h": "2c26b68f5eeb",
-      "t": "**一開始得學不少東西。**即使用現成範本，也可能需要您還沒有的模型。下載檔案可能有好幾 GB。"
-    },
-    "rev:comfyui:v.bad[1]": {
-      "h": "444751b020f2",
-      "t": "**效能取決於您的電腦。**有位使用者光是載入影片就用完了圖形記憶體。規劃整個專案前，先試試短片。"
-    },
-    "rev:comfyui:v.bad[2]": {
-      "h": "7ee4dc3f3868",
-      "t": "**雲端運算要另外付費。**如果您的電腦跑不動某項工作，可以付費使用 Comfy Cloud。請比較這筆費用和 Midjourney 訂閱費。"
-    },
-    "rev:comfyui:v.bad[3]": {
-      "h": "780a77471f28",
-      "t": "**更新可能會打斷工作。**一位 Windows 使用者回報 ComfyUI 更新出了問題。如果您明天有期限，更新不妨留到下週再做。"
+    "rev:comfyui:intro": {
+      "h": "ccdaec4f225b",
+      "t": "第一張產品照調整妥當後，要做多少設定才能**將相同的編輯套用到整個商品目錄**？自行提供 AI 模型後，您的硬體也能應付嗎？"
     },
     "rev:comfyui:choice": {
       "h": "e0f3c0cf64d0",
@@ -55,6 +19,78 @@
     "rev:comfyui:reason": {
       "h": "b20976d8dff9",
       "t": "如果您的商店每週都會收到一批新的商品照，值得先設定好一次編輯流程，之後就能保留並重複使用。"
+    },
+    "rev:comfyui:headline": {
+      "h": "6c20ad522ba6",
+      "t": "和 Midjourney 相比，ComfyUI 用起來如何？"
+    },
+    "rev:comfyui:body": {
+      "h": "47b5cd1c1ec2",
+      "t": "**如果您習慣在 Midjourney 輸入提示詞，可以先從範本開始。**在 ComfyUI 中，每個方框負責一部分工作，連線則顯示結果如何從一個步驟傳到下一個步驟。"
+    },
+    "rev:comfyui:result": {
+      "h": "2a67f1241d3a",
+      "t": "如果 ComfyUI 的 PNG 已經內含流程，您就能接著之前的工作繼續做。把圖片拖到畫布上，步驟就會重新出現，供您編輯。"
+    },
+    "rev:comfyui:snag": {
+      "h": "3b5ca6810b92",
+      "t": "這裡的入門範例不需要模型。若要把文字轉成圖片，您需要提供模型檔案。"
+    },
+    "rev:comfyui:comparison": {
+      "h": "5697d03daef4",
+      "t": "功能"
+    },
+    "rev:comfyui:tradeoff": {
+      "h": "39d0fff0b3db",
+      "t": "**在 ComfyUI 中，您可以依需求選擇模型**，無論是繪製漫畫、放大照片，還是製作影片。在 Midjourney 中，您只要輸入幾個字就能開始，並透過替圖片排序來調整風格。"
+    },
+    "rev:comfyui:takeaway": {
+      "h": "f2e253cd7e65",
+      "t": "**如果您需要在整個商品目錄中重複使用相同的編輯方式，或希望客戶的圖片留在自己的電腦上，請選 ComfyUI**。您可以先設定一張商品照，再把相同步驟用在另一張圖片上。\n\n**如果您比較喜歡從提示詞探索想法，不想挑選模型，就繼續使用 Midjourney。**取消每月 $10 的 Basic 方案前，請先確認您的電腦能產出所需的圖片。\n\n如果您想在本機生成圖片，使用更簡單的表單和引導式入門模型，InvokeAI 也是另一個免費選項。"
+    },
+    "rev:comfyui:feedback": {
+      "h": "cc2c8a9399ec",
+      "t": "使用者喜歡能儲存流程，並在下次使用時修改其中一步。比較難的地方是學會方框如何連接，以及找到電腦跑得動的模型。"
+    },
+    "rev:comfyui:desc": {
+      "h": "2826c3fec3ce",
+      "t": "ComfyUI 可以儲存製作圖片的步驟，之後免費重複使用。既然在 Midjourney 只要輸入一句話就能開始，額外的設定值得嗎？"
+    },
+    "rev:comfyui:v.intro": {
+      "h": "ccdaec4f225b",
+      "t": "第一張產品照調整妥當後，要做多少設定才能**將相同的編輯套用到整個商品目錄**？自行提供 AI 模型後，您的硬體也能應付嗎？"
+    },
+    "rev:comfyui:v.good[0]": {
+      "h": "4b194688b196",
+      "t": "**您可以使用自己的風格。**有位使用者用自己畫作訓練的模型製作了一本漫畫。"
+    },
+    "rev:comfyui:v.good[1]": {
+      "h": "627b0f3b093d",
+      "t": "**用同一個工作流程處理整個商品目錄。**設定一次構圖或尺寸，將工作流程匯出為 JSON，再透過 ComfyUI 的 API 自動完成其餘工作。"
+    },
+    "rev:comfyui:v.good[2]": {
+      "h": "f87462f29c2e",
+      "t": "**PNG 可以包含圖片背後的步驟。**您可以保留這些步驟給團隊成員，或從分享的副本中移除，讓設定保持私密。"
+    },
+    "rev:comfyui:v.good[3]": {
+      "h": "f3b7fc162a30",
+      "t": "**您可以離線工作。**離開工作室前，先下載模型和來源檔案。"
+    },
+    "rev:comfyui:v.bad[0]": {
+      "h": "d3b1bde01f7d",
+      "t": "**範本仍需要設定。**缺少模型時，可能得下載好幾 GB 的檔案。"
+    },
+    "rev:comfyui:v.bad[1]": {
+      "h": "df554d885aed",
+      "t": "**規劃影片專案前，先試做一段短片。**有位使用者表示，才剛載入影片就用完了圖形記憶體。"
+    },
+    "rev:comfyui:v.bad[2]": {
+      "h": "3958e9d000aa",
+      "t": "**Comfy Cloud 需要額外付費。**如果您的電腦無法處理這項工作，可以比較它的價格和 Midjourney 訂閱費用。"
+    },
+    "rev:comfyui:v.bad[3]": {
+      "h": "2c0bb1fc0a3d",
+      "t": "**期限快到時，避免更新。**一位 Windows 使用者回報，更新 ComfyUI 後遇到問題。"
     },
     "rev:comfyui:win.alt": {
       "h": "681f53b233c3",
@@ -68,41 +104,9 @@
       "h": "d72a97fc6381",
       "t": "未使用 AI 模型。"
     },
-    "rev:comfyui:headline": {
-      "h": "6c20ad522ba6",
-      "t": "和 Midjourney 相比，ComfyUI 用起來如何？"
-    },
-    "rev:comfyui:body": {
-      "h": "1e75794de829",
-      "t": "在 Midjourney，您從輸入一句話開始。ComfyUI 則像一張工作台，每項工作都放在自己的方框裡，再用連線把結果傳到下一個方框。**先從範本開始。**先修改文字，再沿著連線查看圖片的尺寸和風格是在哪裡設定的。"
-    },
-    "rev:comfyui:result": {
-      "h": "2a67f1241d3a",
-      "t": "如果 ComfyUI 的 PNG 已經內含流程，您就能接著之前的工作繼續做。把圖片拖到畫布上，步驟就會重新出現，供您編輯。"
-    },
-    "rev:comfyui:snag": {
-      "h": "5e5df5a49d59",
-      "t": "Agent-Native 版本的入門範例不需要模型。若要把文字轉成圖片，您需要自行提供模型檔案。"
-    },
-    "rev:comfyui:comparison": {
-      "h": "5697d03daef4",
-      "t": "功能"
-    },
-    "rev:comfyui:tradeoff": {
-      "h": "f0648792b525",
-      "t": "Midjourney 讓您輸入幾個字就開始生成，也能透過替圖片評分來調整風格。在 ComfyUI，您可以依照工作選擇模型，例如畫漫畫、放大照片或製作影片。"
-    },
-    "rev:comfyui:takeaway": {
-      "h": "38619bad49b0",
-      "t": "**如果您經常重複做同一件事，就選 ComfyUI。**先把一張商品照調整成您想要的樣子，再試試下一張。如果能重複使用這些步驟，花時間學習就開始有回報了。\n\n**如果您寧可花一個下午嘗試書封設計，也不想挑選模型，就繼續使用 Midjourney。**Midjourney Basic 每月 $10。取消訂閱前，先試著用自己電腦上的 ComfyUI 做出一張您喜歡的封面。"
-    },
-    "rev:comfyui:feedback": {
-      "h": "cc2c8a9399ec",
-      "t": "使用者喜歡能儲存流程，並在下次使用時修改其中一步。比較難的地方是學會方框如何連接，以及找到電腦跑得動的模型。"
-    },
     "rev:comfyui:perf": {
-      "h": "fd81fc7d1269",
-      "t": "InvokeAI 用了 95 秒做出第一張圖片，比使用相同模型的 ComfyUI 快約 13 秒。在這台 Mac 上，兩款應用程式各做一張圖片都至少要一分鐘。再做四張，InvokeAI 約用了 6½ 分鐘，ComfyUI 約用了 6¾ 分鐘。兩者修改現有圖片都約需一分鐘。評分只比較這兩款應用程式在同一台 Mac 上的表現。我們直接向各應用程式送出請求，因此沒有測量操作介面的反應速度。"
+      "h": "76e28c65c12a",
+      "t": "**在像我們這樣的 Mac 上，使用任一款應用程式，每張圖片至少要預留一分鐘。**InvokeAI 生成第一張圖片約快了 ComfyUI 13 秒，但兩者編輯現有圖片所花的時間差不多。\n\n我們測量的是圖片生成和編輯時間，不是控制項的反應速度。比較中不包含 Midjourney，也不包含 Get 安裝的修改版 ComfyUI。"
     },
     "rev:comfyui:method[0][0]": {
       "h": "664ec112f2a0",
@@ -145,8 +149,8 @@
       "t": "您可以在 ComfyUI 編輯 Midjourney 下載的成品，但需要自行組合步驟，並提供其中使用的 AI 模型。"
     },
     "rev:comfyui:compat.table.caption": {
-      "h": "2f968d44cf79",
-      "t": "根據 ComfyUI 0.49.0 文件；我們沒有購買 Midjourney 方案，也沒有測試經 Agent-Native 修改的副本。"
+      "h": "ef3fd52a1e33",
+      "t": "我們尚未在此提供的版本中測試這些檔案選項，也尚未購買 Midjourney 方案。"
     },
     "rev:comfyui:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -161,8 +165,8 @@
       "t": "只有完成的圖片"
     },
     "rev:comfyui:compat.table.row[0].c[1]": {
-      "h": "f8910fc6d5de",
-      "t": "您可以從 Midjourney 下載的圖片開始新的編輯，但圖片不含可重新開啟的 ComfyUI 工作流程。"
+      "h": "b1f76a2dfc20",
+      "t": "您可以從 Midjourney 下載的圖片開始新的編輯，但其中**沒有可重新開啟的 ComfyUI 工作流程**。"
     },
     "rev:comfyui:compat.table.row[1].c[0]": {
       "h": "d168ccf21c47",
@@ -177,16 +181,16 @@
       "t": "不含在內"
     },
     "rev:comfyui:compat.table.row[2].c[1]": {
-      "h": "398787a03716",
-      "t": "Agent-Native 入門範例不使用模型；若要將文字生成圖片，必須另外提供模型檔案。"
+      "h": "a74482c49fc1",
+      "t": "不需要模型也能執行範例。提供模型檔案後，就能根據文字生成圖片。"
     },
     "rev:comfyui:story:boxes.heading": {
-      "h": "33d5a3fb43ea",
-      "t": "這些方框各自有什麼作用？"
+      "h": "25a763e93fc6",
+      "t": "如何更改工作流程？"
     },
     "rev:comfyui:story:boxes.b[0].t[0]": {
-      "h": "33281d0c8920",
-      "t": "從左到右查看。第一個方框會開啟一張蝴蝶照片。第二個方框名為 Upscale Image，用來設定新尺寸；第三個則顯示結果。**在中間的方框修改寬度或高度，再按 Run 重新製作圖片。**"
+      "h": "66d22fe78835",
+      "t": "**知道哪個方框負責控制後，就很容易更改單一步驟。**在這個三步驟工作流程中，您可以在中間的方框調整蝴蝶照片的尺寸，同時保留相同的輸入和預覽。"
     },
     "rev:comfyui:story:boxes.b[1].img[0].alt": {
       "h": "055b97a5afbb",
@@ -197,40 +201,40 @@
       "t": "0.49.0"
     },
     "rev:comfyui:story:boxes.b[2].t[0]": {
-      "h": "8252bb1bcfca",
-      "t": "這個簡單範例只會調整照片尺寸，因此不需要 AI 模型。若要從文字製作圖片，則需要更多方框和模型檔案。"
+      "h": "3aad716c140f",
+      "t": "工作流程圖設定好後，"
     },
     "rev:comfyui:story:recipe-in-picture.heading": {
-      "h": "b9ef5dbc79eb",
-      "t": "可以接著編輯之前的圖片嗎？"
+      "h": "f349388f5150",
+      "t": "可以重新開啟舊的工作流程嗎？"
     },
     "rev:comfyui:story:recipe-in-picture.b[0].t[0]": {
-      "h": "e0c109425100",
-      "t": "可以，只要 PNG 還保留著流程。**原始檔案也請一併保留。**流程可以告訴 ComfyUI 要開啟哪張照片，但您仍需要那張照片，以及流程中用到的模型或附加元件。"
+      "h": "f25d1d2aee04",
+      "t": "**是的，只要 PNG 中仍保留中繼資料，將 ComfyUI PNG 拖到畫布上就能還原工作流程**。有位使用者表示，只要將文件中的截圖拖進編輯器，就能載入完整的版面配置。"
     },
     "rev:comfyui:story:many-pictures.heading": {
-      "h": "08ecbefa2d55",
-      "t": "可以用相同步驟處理整個資料夾的照片嗎？"
+      "h": "e421f94f429c",
+      "t": "可以一次編輯整個資料夾的照片嗎？"
     },
     "rev:comfyui:story:many-pictures.b[0].t[0]": {
-      "h": "55f6189648b4",
-      "t": "可以。您可以用指令碼將相同步驟排入佇列，逐張處理照片。**發布前請檢查結果。**方形裁切可能很適合一雙鞋，卻會把手提包的提把裁掉。"
+      "h": "ec501d1e85c1",
+      "t": "**將工作流程匯出為 JSON，再透過 ComfyUI 的 API 自動處理。**Midjourney 的條款不允許自動輸入，因此需要讓數十張圖片使用相同構圖或尺寸時，ComfyUI 更合適。"
     },
     "rev:comfyui:story:one-area.heading": {
       "h": "16053d6d4ad9",
       "t": "可以只修改圖片的一個部分嗎？"
     },
     "rev:comfyui:story:one-area.b[0].t[0]": {
-      "h": "3c6efaf68182",
-      "t": "假設您想改外套的顏色。**在遮罩編輯器中塗滿外套**，標示要修改的區域。遮罩會告訴 ComfyUI 要在哪裡處理。您還需要另外設定一個修改顏色的步驟。"
+      "h": "0b96015f95e7",
+      "t": "**可以，搭配遮罩或參考圖片以及適合的模型即可。**遮罩會告訴 ComfyUI 外套的位置，再由另一個步驟為它換色；控制模型則能依照輪廓、姿勢或 3D 遮罩進行生成。"
     },
     "rev:comfyui:qa[0][0]": {
       "h": "303b751dadc9",
       "t": "ComfyUI 真的免費嗎？"
     },
     "rev:comfyui:qa[0][1]": {
-      "h": "bc4690ecbd7c",
-      "t": "是的，在自己的電腦上使用免費。如果您想使用 Comfy Cloud 的電腦，則需另外付費。"
+      "h": "33889eb5d28e",
+      "t": "**在自己的電腦上使用是免費的。**如果您想使用 Comfy Cloud 的電腦，則需另外付費。"
     },
     "rev:comfyui:qa[0][2]": {
       "h": "ed9c9e88c8b4",
@@ -241,8 +245,8 @@
       "t": "可以在我的 Mac 上執行嗎？"
     },
     "rev:comfyui:qa[1][1]": {
-      "h": "1c884de63456",
-      "t": "是的，如果您的 Mac 配備 Apple 晶片。ComfyUI Desktop 至少需要 8 GB 記憶體。ComfyUI 建議使用 16 GB，有些模型需要更多記憶體。"
+      "h": "5ea1d3384f2a",
+      "t": "ComfyUI Desktop 需要**配備 Apple 晶片，且至少有 8 GB 記憶體**。開發者建議使用 16 GB，而較大的模型可能需要更多記憶體。"
     },
     "rev:comfyui:qa[1][2]": {
       "h": "05c577e08e31",
@@ -253,8 +257,8 @@
       "t": "一定要使用滿是方塊的畫布嗎？"
     },
     "rev:comfyui:qa[2][1]": {
-      "h": "436ae82d8128",
-      "t": "不一定要。App Mode 可以把現成的工作流程轉成表單。您可以直接修改文字，不必自己連接方塊。"
+      "h": "039c0262d35f",
+      "t": "**App Mode 可將現成的工作流程轉成表單。**您可以直接修改文字，不必自行串接方塊。"
     },
     "rev:comfyui:qa[2][2]": {
       "h": "d54081f1225f",
@@ -265,8 +269,8 @@
       "t": "我可以把客戶的圖片留在自己的電腦上，用 ComfyUI 處理嗎？"
     },
     "rev:comfyui:qa[3][1]": {
-      "h": "203b3aec151c",
-      "t": "可以。使用本機模型就能離線作業。選擇雲端模型時，工作內容會傳送到伺服器。"
+      "h": "92316e1ca01a",
+      "t": "**您可以使用本機模型離線作業。**如果選擇雲端模型，您的工作內容會傳送到伺服器。"
     },
     "rev:comfyui:qa[3][2]": {
       "h": "5c1a48900cec",
@@ -313,16 +317,16 @@
       "t": "Chikorita"
     },
     "orig:midjourney:perf.summary": {
-      "h": "fd81fc7d1269",
-      "t": "InvokeAI 花了 95 秒產生第一張圖片，比使用相同模型的 ComfyUI 快約 13 秒。在這台 Mac 上，兩款應用程式產生每張圖片都至少要一分鐘。接著產生四張圖片，InvokeAI 約花 6½ 分鐘，ComfyUI 約花 6¾ 分鐘。兩者修改現有圖片都約需一分鐘。評分只比較這兩款應用程式在同一台 Mac 上的表現。我們直接向各應用程式送出要求，因此沒有測量控制項的回應速度。"
+      "h": "76e28c65c12a",
+      "t": "**在像我們這樣的 Mac 上，使用任一款應用程式，每張圖片至少要預留一分鐘。**InvokeAI 生成第一張圖片約快了 ComfyUI 13 秒，但兩者編輯現有圖片所花的時間差不多。\n\n我們測量的是圖片生成和編輯時間，不是控制項的反應速度。比較中不包含 Midjourney，也不包含 Get 安裝的修改版 ComfyUI。"
     },
     "orig:midjourney:perf.scope": {
       "h": "694dea681fb9",
       "t": "三項工作各進行三輪的中位時間 · December 25, 2026"
     },
     "orig:midjourney:perf.method": {
-      "h": "edd2e84c3fe2",
-      "t": "我們在 Dec 25, 2026 使用同一台 Mac mini（M4、10 核心、16 GB 記憶體、macOS 26.6.2）測試 InvokeAI 7.0.1 和 ComfyUI。ComfyUI 使用其開發者於 Dec 16, 2026 公開的原始程式碼測試，該版本標示為 0.49.0，並非 Get 按鈕安裝的修改版。兩者使用相同的模型檔案（Juggernaut XL v9）和提示詞，產生每張新圖片時都設為 1024 x 1024 和 20 步。修改圖片時，兩者都使用 12 步。每款應用程式的每項工作都執行三次，輪流進行，並以中間那次的時間計算。每項工作的各輪時間差異都不超過 2%。每款應用程式每項工作至少可得 0.1 秒，不扣分。"
+      "h": "fe56da5b6f44",
+      "t": "我們在 2026 年 12 月 25 日，使用同一台 Mac mini（M4、10 核心、16 GB 記憶體、macOS 26.6.2）測量 InvokeAI 7.0.1 和 ComfyUI。我們測試的 ComfyUI 是開發者於 2026 年 12 月 16 日公開的程式碼，標示版本為 0.49.0，並非 Get 按鈕安裝的修改版。兩款應用程式都使用相同的模型檔案（Juggernaut XL v9）、提示詞、1024 x 1024 尺寸，以及每張新圖片 20 個步驟。兩者編輯圖片時都使用 12 個步驟。我們直接向每款應用程式送出要求。InvokeAI 生成第一張圖片花了 95 秒，接著生成另外四張約花了 6½ 分鐘；ComfyUI 則花了 6¾ 分鐘。兩者編輯一張圖片都約需一分鐘。每款應用程式輪流執行每項工作三次，採用中間那次的時間。每款應用程式各輪測得的時間差異都不超過 2%。每項工作每款應用程式都獲得 0.1 秒的評分，且不扣分。"
     },
     "orig:midjourney:perf.limits": {
       "h": "a6b22cd56b5d",
@@ -331,46 +335,6 @@
     "orig:midjourney:perf.evidence": {
       "h": "807d499e54d6",
       "t": "計時方式與每次測試記錄"
-    },
-    "hl:comfyui[0].text": {
-      "h": "f872d1a0c12f",
-      "t": "……我發現習慣之後，這個介面還滿好用的。如果不知道怎麼開始，可以先複製貼上一個工作流程。"
-    },
-    "hl:comfyui[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News，2026"
-    },
-    "hl:comfyui[1].text": {
-      "h": "de0458251f0c",
-      "t": "我最近在用 ComfyUI，文件說把節點設定的螢幕截圖拖進去就能載入。我當時覺得難以置信，但真的能用。"
-    },
-    "hl:comfyui[1].source": {
-      "h": "1a76160646cb",
-      "t": "Hacker News，2024"
-    },
-    "hl:comfyui[2].text": {
-      "h": "2dda1759d981",
-      "t": "我很喜歡透過 ComfyUI 在本機執行 Flux2。"
-    },
-    "hl:comfyui[2].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News，2026"
-    },
-    "hl:comfyui[3].text": {
-      "h": "e4091a16e312",
-      "t": "我在 ComfyUI 使用預設的 z-image 工作流程，產生一張圖片就花了 399 秒。期間電腦當掉，AirPods 也沒聲音了。"
-    },
-    "hl:comfyui[3].source": {
-      "h": "c129f189b2ed",
-      "t": "Hacker News，2025"
-    },
-    "hl:comfyui[4].text": {
-      "h": "947b8a139375",
-      "t": "說到讓人討厭的地方，ComfyUI 在一般大小的螢幕上搭配觸控板使用，真的非常、非常難用。"
-    },
-    "hl:comfyui[4].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News，2026"
     },
     "gr:reviews/comfyui:ComfyUI:Compatibility.s": {
       "h": "ddde4f8d3b4a",
@@ -419,6 +383,130 @@
     "gr:reviews/comfyui:Midjourney:Performance.st": {
       "h": "6cd49c0652e4",
       "t": "目前無法測試"
+    },
+    "rev:comfyui:story:boxes.b[2].t[1]": {
+      "h": "d54081f1225f",
+      "t": "App Mode"
+    },
+    "rev:comfyui:story:boxes.b[2].t[2]": {
+      "h": "9a8fae22b510",
+      "t": "可以將它轉成簡單的表單，讓您修改提示詞或尺寸，不必碰那些方塊。在 Agent-Native 中，可選用的 Trace inputs 模組會標示出所有連接到結果的上游節點；Compare workflows 則會逐步比對種子、步數、取樣器和輸入連結與已儲存 JSON 檔案之間的差異。"
+    },
+    "rev:comfyui:story:boxes.b[3].t[0]": {
+      "h": "9cf53fde9ae0",
+      "t": "這個簡單範例只會調整照片尺寸，因此不需要 AI 模型。要從文字生成圖片，則需要更多方塊和數 GB 大小的模型檔案。"
+    },
+    "rev:comfyui:story:recipe-in-picture.b[1].t[0]": {
+      "h": "b8f4283aff36",
+      "t": "請將原始照片、模型和附加元件與 PNG 放在一起，因為工作流程只會告訴 ComfyUI 要使用哪些檔案。如果想保護提示詞和設定的隱私，分享副本前請移除中繼資料。"
+    },
+    "rev:comfyui:story:recipe-in-picture.b[2].t[0]": {
+      "h": "d380f4f30f7d",
+      "t": "我們尚未親自測試重新開啟工作流程 PNG。您也可以將工作流程匯出為 JSON，以便分享或追蹤變更。"
+    },
+    "rev:comfyui:story:many-pictures.b[1].t[0]": {
+      "h": "0a1b1ee01fe1",
+      "t": "發布前請檢查結果，因為適合鞋子的正方形裁切可能會把手提包的提把裁掉。在我們的計時測試中，16 GB 的 Mac 連續生成四張圖片花了六分半以上，請依照您的硬體速度安排時間。"
+    },
+    "rev:comfyui:story:one-area.b[1].t[0]": {
+      "h": "77485442d6f3",
+      "t": "使用者也會載入稱為 LoRA 的風格檔案，讓漫畫保持一致的風格，或修復老底片照片，再用 Photoshop 或 Lightroom 完成編輯。我們尚未親自測試局部重繪或參考控制功能。"
+    },
+    "rev:comfyui:story:hardware.heading": {
+      "h": "404f2dcdad1a",
+      "t": "生成圖片或影片需要什麼硬體？"
+    },
+    "rev:comfyui:story:hardware.b[0].t[0]": {
+      "h": "df22a73def54",
+      "t": "**使用 16 GB 的 Mac，生成每張圖片至少要預留一分鐘，影片則需要更久。**ComfyUI Desktop 需要 Apple 晶片和至少 8 GB 記憶體，建議使用 16 GB；較大的模型需要更多記憶體。"
+    },
+    "rev:comfyui:story:hardware.b[1].t[0]": {
+      "h": "e6dc783d4f7c",
+      "t": "使用者回報的不同電腦效能差異很大：繁重的工作流程讓一台 24 GB 的 MacBook Pro 凍結了六分鐘以上；一段九秒的影片則在 64 GB 的 MacBook Pro 上花了一個多小時。專用 NVIDIA 顯示卡速度快得多，有位使用者將生成時間從 Mac Studio 上約六秒，縮短到 RTX 3080 Ti 上不到一秒。"
+    },
+    "rev:comfyui:story:hardware.b[2].t[0]": {
+      "h": "82c28d957ee4",
+      "t": "AMD 和 Intel 顯示卡也能使用，但有幾位使用者表示需要額外設定或變通方法。如果電腦運作停滯，Comfy Cloud 提供付費的遠端硬體；Midjourney 則會在自己的伺服器上生成圖片。"
+    },
+    "rev:comfyui:qa[4][0]": {
+      "h": "a2cc57c2ceba",
+      "t": "我可以販售用 ComfyUI 製作的圖片嗎？"
+    },
+    "rev:comfyui:qa[4][1]": {
+      "h": "cb25c0045806",
+      "t": "**ComfyUI 本身是開放原始碼，因此能否販售取決於模型的授權條款。**部分開放模型限制商業用途，請查看您下載的每個模型之使用條款。使用 Midjourney 時，販售任何作品前也請先閱讀目前的條款。"
+    },
+    "rev:comfyui:qa[4][2]": {
+      "h": "ffbc3679a780",
+      "t": "Midjourney 的條款"
+    },
+    "rev:comfyui:qa[5][0]": {
+      "h": "7a92a4a83608",
+      "t": "我可以加入工具，讓大型工作流程更容易查看嗎？"
+    },
+    "rev:comfyui:qa[5][1]": {
+      "h": "e8399c6a0b52",
+      "t": "**Trace inputs 和 Compare workflows 都能以模組形式直接使用。**Trace inputs 會標示出所有連接到結果的節點；Compare workflows 則會逐步比對與已儲存 JSON 檔案之間的差異。"
+    },
+    "rev:comfyui:qa[5][2]": {
+      "h": "545a1701f224",
+      "t": "模組介紹"
+    },
+    "rev:comfyui:note:pictures-from-a-description": {
+      "h": "1c94e5ce1bc0",
+      "t": "Midjourney 會自動套用自己的風格。在 ComfyUI 中，圖片風格取決於您選擇的模型檔案。"
+    },
+    "rev:comfyui:note:change-one-part-of-a-picture": {
+      "h": "808e14530b02",
+      "t": "在 Midjourney 的編輯器中擦除區域，或在 ComfyUI 中繪製遮罩，並將它連接到局部重繪步驟。"
+    },
+    "rev:comfyui:note:follow-a-reference-picture": {
+      "h": "24a8e82a8958",
+      "t": "Midjourney 會參考圖片來獲取靈感。搭配適合的模型，ComfyUI 也能依照參考圖片的輪廓、深度或姿勢生成。"
+    },
+    "rev:comfyui:note:make-a-picture-larger": {
+      "h": "29bd9053d922",
+      "t": "Midjourney 提供創意放大功能。ComfyUI 可以單純調整尺寸，也可以使用放大模型。"
+    },
+    "rev:comfyui:note:browse-other-people-s-pictures-for-ideas": {
+      "h": "b3c867b20f90",
+      "t": "Midjourney 的 Explore 頁面會展示其他人的圖片、影片和提示詞。ComfyUI 提供可直接使用的工作流程範本瀏覽器，而不是公開作品集。"
+    },
+    "rev:comfyui:note:works-without-setting-up-a-model": {
+      "h": "a6be972e5da2",
+      "t": "Midjourney 可立即在線上使用。ComfyUI 的範本會列出缺少的模型，也能下載這些模型，但請預留數 GB 的下載空間。"
+    },
+    "rev:comfyui:note:keep-pictures-private": {
+      "h": "f0d130812d8c",
+      "t": "Midjourney 的作品預設為公開；Stealth mode 需使用 Pro 或 Mega 方案。除非您選擇雲端模型，否則 ComfyUI 會將圖片留在您的電腦上。"
+    },
+    "rev:comfyui:note:short-videos": {
+      "h": "1a02740db4cf",
+      "t": "所有 Midjourney 方案都能將起始圖片轉成 5 秒影片，並延長影片。在 ComfyUI 中，片長取決於模型和記憶體。"
+    },
+    "rev:comfyui:note:learns-your-taste": {
+      "h": "4d2a53e2c846",
+      "t": "Midjourney 會根據您評分的圖片建立風格。在 ComfyUI 中，您可以加入稱為 LoRA 的小型風格檔案。"
+    },
+    "rev:comfyui:note:choose-your-model": {
+      "h": "ade20afc76b6",
+      "t": "Midjourney 提供自己的模型版本。ComfyUI 除了可執行多種開放模型系列，也支援選用的託管模型。"
+    },
+    "rev:comfyui:note:reopen-the-steps-behind-a-picture": {
+      "h": "f141d9bf271d",
+      "t": "將附有已儲存工作流程的 ComfyUI PNG 拖到畫布上，即可重新開啟其中的步驟。Midjourney 則讓您重複使用提示詞和種子編號。"
+    },
+    "rev:comfyui:note:run-a-job-on-many-files-by-itself": {
+      "h": "3b348a911456",
+      "t": "ComfyUI 工作流程可匯出為 JSON，並透過其 API 自動處理。Midjourney 的條款不允許自動輸入。"
+    },
+    "rev:comfyui:note:works-on-any-computer": {
+      "h": "ddb73598d2d2",
+      "t": "我們查看的 Midjourney 說明頁面沒有說明其網站支援哪些電腦或瀏覽器。ComfyUI Desktop 需要搭載 Apple 晶片的 Mac，並配備至少 8 GB 記憶體，建議使用 16 GB。"
+    },
+    "rev:comfyui:note:work-offline": {
+      "h": "1e13dad68915",
+      "t": "將模型下載到電腦後，ComfyUI 就能離線使用。Midjourney 會在自己的伺服器上生成圖片，因此需要連上網際網路。"
     }
   }
 }

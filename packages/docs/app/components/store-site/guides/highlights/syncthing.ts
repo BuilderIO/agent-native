@@ -20,10 +20,11 @@ export const syncthingHighlights: ReviewQuote[] = [
   },
   {
     kind: "good",
-    text: "As side note, Syncthing is an amazing piece of software. I sync everything for my other devices into a central PC and from there I do the backups.",
-    emphasis: "Syncthing is an amazing piece of software",
-    source: "Hacker News, 2026",
-    url: "https://news.ycombinator.com/item?id=48186974",
+    text: "I love syncthing, I have been using it for over a year to backup all my work to my server and never had issues. Except when I tried to run it on my stupid iPad",
+    emphasis:
+      "never had issues. Except when I tried to run it on my stupid iPad",
+    source: "Bluesky, 2026",
+    url: "https://bsky.app/profile/nataliethenerd.com/post/3mmttiwdgc22e",
   },
   {
     kind: "bad",
@@ -34,9 +35,9 @@ export const syncthingHighlights: ReviewQuote[] = [
   },
   {
     kind: "bad",
-    text: "it's not perfect, pretty much needs a central server you manage",
-    emphasis: "pretty much needs a central server you manage",
-    source: "Hacker News, 2022",
-    url: "https://news.ycombinator.com/item?id=32706097",
+    text: "I lost my FFVI and Symphony of the night saves ages ago due to a bad Syncthing setup and I’ve not mentally recovered from that rlly",
+    emphasis: "saves ages ago due to a bad Syncthing setup",
+    source: "Bluesky, 2026",
+    url: "https://bsky.app/profile/pfy.ch/post/3mwiqsgz4c22h",
   },
 ];

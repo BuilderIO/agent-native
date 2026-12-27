@@ -17,7 +17,7 @@ export const drawdb: AppGuide = {
     "**drawDB lets you design a database and save a picture without signing in.** For a team editing one diagram together, dbdiagram.io’s guest policy can make it cheaper.",
   verdict: {
     intro:
-      "In drawDB you can design a database by drawing tables or typing DBML. **What changes when a colleague needs to edit the diagram with you?**",
+      "You’ve sketched out a database and a colleague wants to work on it with you. **What will it cost to edit the same diagram together?**",
     good: [
       "**Start with text or a diagram.** Import DBML from dbdiagram.io or the SQL that creates your tables, then check the result against the original.",
       "**You can tidy up a busy diagram.** A layered layout arranges linked tables for you. Hide the link names before saving a picture if they get in the way.",
@@ -52,21 +52,21 @@ export const drawdb: AppGuide = {
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "Keep a copy of your original DBML until the returned design has been checked.",
+        "Keep your original DBML. The grade counts only published designs that made it back intact after a column rename.",
       columns: ["Result", "What to expect"],
       rows: [
         {
           app: "Published DBML design, round trip",
           cells: [
             { status: "partial", text: "2 of 16 complete" },
-            "Only two exports were complete. The problems below can overlap. 10 of the 16 didn’t open in drawDB. We renamed a column in the other 6. **Three of those exports wouldn’t reopen** in drawDB or dbdiagram.io, and one lost its named composite key definitions. In two exports, an index still used the old column name.",
+            "Ten designs didn’t open. Of the six we edited, **three exports wouldn’t reopen** in drawDB or dbdiagram.io. One lost its named composite key definitions and two kept the old column name in an index. Some exports had several problems.",
           ],
         },
         {
           app: "Published DBML design, opening only",
           cells: [
             { status: "partial", text: "7 of 10 opened with every table" },
-            "ChartDB opened 4 of the same 10 designs with all tables intact. Both editors dropped one table from a 56-table design, and drawDB refused two other files.",
+            "In a separate opening test, drawDB dropped one table from a 56-table design and refused two other files.",
           ],
         },
         {
@@ -307,7 +307,7 @@ export const drawdb: AppGuide = {
     "coding-agents":
       "An agent can edit your dbdiagram.io file and update the diagram for free. drawDB’s paid connection lets an agent read your diagrams, but not change them.",
     "self-host":
-      "You can run drawDB on your own server with Docker, without its paid features. Whether dbdiagram.io offers self-hosting could not be verified from its documentation.",
+      "You can run drawDB on your own server with Docker, without its paid features. We couldn’t confirm whether you can host dbdiagram.io yourself because the public code we found covers only the DBML tools.",
     "no-account":
       "One dbdiagram.io user reports needing to sign in to export. drawDB saved a PNG with no account.",
   },

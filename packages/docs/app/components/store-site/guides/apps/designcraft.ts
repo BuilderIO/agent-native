@@ -11,9 +11,9 @@ export const designcraft: AppGuide = {
   description:
     "DesignCraft is a free alternative to InDesign for newsletters, magazines and books. It shines when you publish a PDF, but sharing editable layouts is harder.",
   intro:
-    "DesignCraft lets you lay out a magazine or newsletter with linked text frames and styles. **Will the story still fit** when another designer reopens the layout in InDesign?",
+    "A magazine article fits its last column exactly. **Will the whole story still fit** when another designer reopens the layout in InDesign?",
   edition: "Reviewed December 2026 · Pre-alpha",
-  choice: "A free, open-source alternative to InDesign",
+  choice: "A free, open-source alternative to Adobe InDesign",
   reason:
     "DesignCraft lets you lay out articles, reuse styles and publish a PDF without an Adobe subscription.",
   window: {
@@ -24,7 +24,7 @@ export const designcraft: AppGuide = {
   },
   verdict: {
     intro:
-      "DesignCraft lets you lay out a magazine or newsletter with linked text frames and styles. **Will the story still fit** when another designer reopens the layout in InDesign?",
+      "A magazine article fits its last column exactly. **Will the whole story still fit** when another designer reopens the layout in InDesign?",
     good: [
       "**Redesign a whole issue at once.** Change a heading style once and every heading that uses it follows.",
       "**Move pictures without rebuilding the columns.** The text wraps around the picture and flows into the next linked frame.",
@@ -36,12 +36,13 @@ export const designcraft: AppGuide = {
       "**Check gradients before printing.** One user saw gray or brown bands in blue gradients in a PDF/X-1a file.",
     ],
   },
+  hideOriginalGallery: true,
   slides: [clipSlide(designcraftMagazine)],
   headline: "How does DesignCraft feel next to InDesign?",
-  body: "**The page feels familiar as soon as you start placing text and pictures.** As in InDesign, you draw frames to decide where an article goes and use paragraph styles to keep the type consistent.",
+  body: "If you use InDesign, **the text frames and paragraph styles will feel familiar**. Draw a frame for each column and apply a style to keep the type consistent across the spread.",
   result:
-    "A late edit is easy to fit into a spread. Link the columns, add a paragraph at the top and the last few lines move into the next column on their own.",
-  snag: "**Books take more care.** Link frames by hand if you have a fixed page count. Pages that DesignCraft adds automatically can be hard to remove.",
+    "Link the frames and a late edit can flow into the next column. You can also move a picture across the page and watch the text wrap around it.",
+  snag: "For a book with a fixed page count, link the frames by hand. Pages that DesignCraft adds automatically can be hard to remove.",
   comparison: "Features",
   tradeoff:
     "**InDesign is better for team reviews.** You can collect everyone’s comments through a shared link and build one index across several chapters.",
@@ -184,7 +185,7 @@ export const designcraft: AppGuide = {
         },
         {
           text: [
-            "**The part that takes time is checking the fit.** Make a headline bigger and you may need to move a picture or shorten the opening paragraph to keep the first page balanced.",
+            "Check the fit after changing a style. A bigger headline may leave less room for the picture or the opening paragraph.",
           ],
         },
       ],

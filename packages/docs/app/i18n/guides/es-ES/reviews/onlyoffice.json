@@ -1,20 +1,20 @@
 {
   "units": {
     "rev:onlyoffice:title": {
-      "h": "b646b6685143",
-      "t": "Análisis de ONLYOFFICE: ¿Puede sustituir gratis a Microsoft Word?"
+      "h": "dcd17bd95608",
+      "t": "Análisis de ONLYOFFICE en 2027: Una alternativa gratuita a Microsoft Word que funciona sin conexión"
     },
     "rev:onlyoffice:edition": {
       "h": "2e723ba8d418",
       "t": "Analizado en diciembre de 2026 · ONLYOFFICE Desktop Editors 10.0.0 en un Mac · Con informes, contratos y archivos de Word publicados"
     },
     "rev:onlyoffice:choice": {
-      "h": "80616a80e575",
-      "t": "Un procesador de textos gratuito y ordenado para los archivos de Word del día a día"
+      "h": "1dd86036589b",
+      "t": "Una alternativa gratuita a Microsoft Word que funciona sin conexión"
     },
     "rev:onlyoffice:reason": {
-      "h": "9cacb8682016",
-      "t": "ONLYOFFICE usa el formato propio de Word, y 18 de los 22 archivos de Word publicados que convertimos con su herramienta de línea de comandos conservaron el número de páginas. ONLYOFFICE dice que puedes editar en equipo mediante su nube, otro servicio o tu propio servidor."
+      "h": "544c9ddc0dd3",
+      "t": "ONLYOFFICE abre y guarda archivos de Word sin conexión. Para editar el mismo borrador en equipo, conéctelo a un servicio compartido o a su propio servidor."
     },
     "rev:onlyoffice:headline": {
       "h": "dbd4bf9438e4",
@@ -25,8 +25,8 @@
       "t": "**Los usuarios de Word reconocerán Inicio, Insertar y Diseño.** Cada documento se abre en su propia pestaña y los cambios controlados están en Colaboración."
     },
     "rev:onlyoffice:result": {
-      "h": "2ca0a6ce67af",
-      "t": "Tienes una aplicación gratuita que abre un archivo de Word y lo guarda como archivo de Word, sin necesidad de una cuenta. La misma descarga también incluye hojas de cálculo y presentaciones."
+      "h": "69e00083affa",
+      "t": "La misma descarga abre hojas de cálculo y presentaciones. Puede cambiar de documento sin llenar el escritorio de ventanas."
     },
     "rev:onlyoffice:snag": {
       "h": "a8140ef29417",
@@ -53,28 +53,28 @@
       "t": "ONLYOFFICE te permite editar archivos de Word sin conexión y gratis. Comprobamos qué pasó con los saltos de página, los comentarios y el control de cambios al guardar una copia para alguien que usa Word."
     },
     "rev:onlyoffice:v.intro": {
-      "h": "3d3fe077377b",
-      "t": "ONLYOFFICE es una suite ofimática gratuita que abre documentos de Word sin conexión. Cuando 2 revisores comentan un borrador, **cada comentario debe seguir asociado al pasaje correcto**."
+      "h": "c662472a7cbf",
+      "t": "Cuando dos revisores hacen comentarios en un borrador, **cada comentario debe permanecer junto al pasaje correspondiente**. ¿Qué ocurre al volver a abrir el documento en Word?"
     },
     "rev:onlyoffice:v.good[0]": {
-      "h": "f2e042499aa8",
-      "t": "**La mayoría de los documentos mantuvo el mismo número de páginas** al comparar los PDF de la herramienta de línea de comandos de ONLYOFFICE con los PDF de Word de los editores. Aun así, algunas líneas pueden pasar a otra página."
+      "h": "5178c65ea000",
+      "t": "**Puede trabajar sin conexión y sin cuenta.** Guarde el borrador como archivo de Word y envíelo de vuelta sin convertirlo."
     },
     "rev:onlyoffice:v.good[1]": {
-      "h": "37b84a6749d4",
-      "t": "**Es agradable trabajar con la aplicación.** Cada estilo se muestra como una muestra de sí mismo, y los comentarios y encabezados se abren desde una estrecha barra a la izquierda."
+      "h": "23918b467c4e",
+      "t": "**Vea un estilo antes de aplicarlo.** La barra de herramientas muestra una muestra de cada estilo, y la barra lateral izquierda mantiene los títulos y comentarios a mano."
     },
     "rev:onlyoffice:v.good[2]": {
-      "h": "8ec03a0d09bf",
-      "t": "**Puedes escribir en equipo sin Microsoft ni Google.** ONLYOFFICE documenta la coedición mediante su nube, Nextcloud o tu propio servidor."
+      "h": "0629f94c55b4",
+      "t": "**Revise los cambios uno por uno.** Cada persona que revisa tiene un color, con Aceptar y Rechazar encima de la página."
     },
     "rev:onlyoffice:v.bad[0]": {
-      "h": "b9e322371435",
-      "t": "**Para trabajar en equipo hace falta un documento compartido en línea.** La edición compartida requiere la nube de ONLYOFFICE (gratis hasta 2 GB), Nextcloud o tu propio servidor, opciones que no probamos. Word requiere OneDrive o SharePoint."
+      "h": "10a53c1241b4",
+      "t": "**La edición en directo requiere un servicio compartido.** ONLYOFFICE ofrece su propia nube con 2 GB gratis, o puede conectarse a Nextcloud o a su propio servidor. No hemos probado la coautoría."
     },
     "rev:onlyoffice:v.bad[1]": {
-      "h": "6c03780fbbe1",
-      "t": "**A la aplicación de escritorio le faltan algunas funciones de oficina.** La combinación de correspondencia solo está documentada para documentos en línea, y las macros usan JavaScript en vez de VBA de Word, así que hay que reescribir las macros existentes de Word."
+      "h": "866668be691b",
+      "t": "**Use Word para combinar correspondencia y macros VBA en local.** ONLYOFFICE indica que la combinación de correspondencia solo está disponible para documentos en línea y que sus macros usan JavaScript."
     },
     "rev:onlyoffice:v.bad[2]": {
       "h": "b3e3bd9119c0",
@@ -149,8 +149,8 @@
       "t": "¿Puedo devolver mis cambios a Word?"
     },
     "rev:onlyoffice:compat.body": {
-      "h": "c534458611ae",
-      "t": "**El texto, las tablas y las notas al pie se conservaron** en archivos de Word publicados y guardados desde la app de escritorio de ONLYOFFICE. Una persona cuenta que editó un currículum en ambas apps sin cambios de formato."
+      "h": "20e3525832ca",
+      "t": "**Busque comentarios que falten y palabras pegadas en los pies de foto.** En otro conjunto de archivos, algunos comentarios ocultos perdieron los vínculos con la página, por lo que Word podría no mostrarlos.\n\nA veces, los cambios registrados se dividen en fragmentos más pequeños. El texto principal, las tablas y las notas al pie se mantuvieron intactos en los archivos publicados que guardamos, y una persona no vio cambios de formato al editar un currículum en ambas aplicaciones."
     },
     "rev:onlyoffice:compat.evidence": {
       "h": "4c1395947948",
@@ -161,8 +161,8 @@
       "t": "Lo que debes preparar"
     },
     "rev:onlyoffice:compat.table.takeaway": {
-      "h": "9807146d3832",
-      "t": "Pide a alguien que use Word que revise tu primera copia editada, y conserva el original si son importantes los comentarios o el control de cambios."
+      "h": "a02262b83aa1",
+      "t": "Conserve el original hasta comprobar en Word los comentarios, los pies de foto y los cambios registrados."
     },
     "rev:onlyoffice:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -177,32 +177,32 @@
       "t": "9 de 12 se veían bien"
     },
     "rev:onlyoffice:compat.table.row[0].c[1]": {
-      "h": "5a1636497373",
-      "t": "Nueve de los 12 documentos se veían bien al volver a abrirlos en Word después de editarlos en la aplicación de escritorio de ONLYOFFICE. En uno que no se veía bien, las palabras aparecían divididas con guiones por todo el documento. No comprobamos la maquetación en ONLYOFFICE. En otros archivos que guardamos, algunas palabras aparecían unidas en ciertos pies de foto, los cambios registrados se dividieron en partes más pequeñas y algunos comentarios ocultos perdieron sus vínculos, por lo que Word quizá no los muestre."
+      "h": "3e5d454f4aab",
+      "t": "Uno de los documentos devueltos incorporó guiones por todo el texto. Solo comprobamos el diseño en Word."
     },
     "rev:onlyoffice:compat.table.row[1].c[0]": {
       "h": "e18c3180e3d7",
       "t": "18 de 22 conservaron el número de páginas"
     },
     "rev:onlyoffice:compat.table.row[1].c[1]": {
-      "h": "fc016036ea7e",
-      "t": "En los otros cuatro, la diferencia fue de una página. Aunque coincida el número de páginas, las líneas aún pueden cambiar de sitio dentro de una página."
+      "h": "57e57dd4e023",
+      "t": "Los otros cuatro tenían una página de diferencia cada uno. **Las líneas aún pueden cambiar de posición dentro de una página** aunque coincida el número de páginas."
     },
     "rev:onlyoffice:compat.table.row[2].c[0]": {
       "h": "731724f78369",
       "t": "No funcionará"
     },
     "rev:onlyoffice:compat.table.row[2].c[1]": {
-      "h": "3154efe5f184",
-      "t": "La ayuda de ONLYOFFICE indica que las macros usan JavaScript en vez de VBA de Word, así que hay que reescribir las macros existentes."
+      "h": "7a281f0b935b",
+      "t": "La ayuda de ONLYOFFICE indica que las macros usan JavaScript en lugar de VBA de Word, así que **hay que reescribir las macros existentes**."
     },
     "rev:onlyoffice:story:word-files.heading": {
       "h": "016531a7d3b9",
       "t": "¿Coincidirán los saltos de página de mi PDF con los de Word?"
     },
     "rev:onlyoffice:story:word-files.body": {
-      "h": "85587b8fc988",
-      "t": "**Comprueba la numeración de las páginas que entregas a los lectores.** La mayoría de los PDF mantuvo el número de páginas original, pero una diferencia de solo una página podía hacer que la mitad de las palabras apareciera en otra página.\n\nWordCraft mantuvo el número de páginas igual de a menudo y conservó más texto cerca de su posición original. Esos resultados proceden de herramientas de línea de comandos, así que no indican cómo gestiona tus archivos el editor web.\n\nEn otra comparación, la edición de servidor de ONLYOFFICE quedó en primer lugar entre estos editores. Prueba un capítulo con ilustraciones antes de embarcarte en un proyecto largo."
+      "h": "fd12728039b7",
+      "t": "**Compruebe las referencias de página aunque coincida el número total de páginas.** En tres documentos que aumentaron o redujeron su extensión en solo una página, al menos la mitad de las palabras pasó a otra página.\n\nWordCraft coincidió en el número de páginas con la misma frecuencia y mantuvo más texto cerca de su posición original. Ambos conjuntos de PDF se generaron con herramientas de línea de comandos, así que la comparación no indica cómo gestiona un editor web su archivo.\n\nLa edición de servidor de ONLYOFFICE quedó en primer lugar entre estos editores en una comparación aparte. Pruebe con un capítulo que incluya ilustraciones antes de comprometerse con un proyecto largo."
     },
     "rev:onlyoffice:story:word-files.img[0].alt": {
       "h": "ca9978ea4c16",
@@ -241,8 +241,8 @@
       "t": "¿Es fácil revisar un borrador?"
     },
     "rev:onlyoffice:story:reviewing.body": {
-      "h": "2a386a79dd68",
-      "t": "**Es fácil revisar un borrador comentario por comentario.** Una lista a la izquierda relaciona cada nota con su pasaje, de forma parecida a la lista de comentarios de Word.\n\nCada revisor tiene un color y, encima de la página, aparecen Aceptar y Rechazar.\n\nTambién puedes comparar o combinar dos borradores.\n\n**Guarda una copia antes de combinar cambios.** En algunos archivos que guardamos, los cambios controlados se dividieron en fragmentos más pequeños y los comentarios ocultos perdieron sus enlaces a la página.\n\nUna persona dijo que su equipo se marchó hace un par de años después de que los problemas con los cambios y las versiones les hicieran perder varios días de trabajo."
+      "h": "97aaf43d89d7",
+      "t": "**Guarde una copia antes de combinar los cambios.** Puede comparar o combinar borradores, pero a veces los cambios registrados se dividen en fragmentos y los comentarios ocultos pierden sus vínculos con la página.\n\nPara las revisiones del día a día, una lista a la izquierda vincula cada comentario con su fragmento, de forma parecida a Word. Cada persona que revisa tiene un color, con Aceptar y Rechazar encima de la página.\n\nUna persona comentó que su equipo se cambió a otra aplicación después de que los problemas con los cambios y las versiones les hicieran perder varios días de trabajo."
     },
     "rev:onlyoffice:story:reviewing.img[0].alt": {
       "h": "d1918b57769c",
@@ -297,8 +297,8 @@
       "t": "¿Puede con una tesis o un informe largo?"
     },
     "rev:onlyoffice:story:long-documents.body": {
-      "h": "492ecd8b31e4",
-      "t": "**Lo usaríamos para informes largos.** El reemplazo en todo un libro y la actualización del índice dieron buenos resultados, aunque parte del texto se movió dentro de las páginas de un PDF de presupuesto.\n\n**Prueba primero un capítulo con citas.** ONLYOFFICE incluye notas al pie, ecuaciones, un panel de Encabezados y plugins para Zotero y Mendeley.\n\nUna persona tuvo problemas para dar estilo a palabras concretas. LibreOffice Writer incluye una bibliografía y otra persona lo usó para una tesis doctoral."
+      "h": "d5ed1f0af751",
+      "t": "**Pruebe un capítulo con citas y los estilos que suele usar.** La sustitución en todo el libro y la actualización del índice quedaron bien, aunque parte del texto cambió de posición dentro de las páginas en un PDF económico.\n\nONLYOFFICE incluye notas al pie, ecuaciones, un panel de títulos y complementos para Zotero y Mendeley. Una persona tuvo problemas para dar formato a palabras concretas.\n\nSi prefiere una bibliografía integrada, LibreOffice Writer incluye una. Una persona escribió una tesis doctoral con ella."
     },
     "rev:onlyoffice:story:long-documents.img[0].alt": {
       "h": "94ccfba226d1",
@@ -381,8 +381,8 @@
       "t": "¿Puede ayudarme la IA a escribir en ONLYOFFICE?"
     },
     "rev:onlyoffice:qa[4][1]": {
-      "h": "7bf7ed11c326",
-      "t": "**Sí, con su propio servicio de IA o un modelo local.** La documentación explica cómo resumir, traducir y reescribir una vez conectado el servicio, aunque los proveedores en línea pueden cobrarle. No lo probamos."
+      "h": "2702de7f7cbc",
+      "t": "**Sí, si conecta un servicio de IA o un modelo local.** ONLYOFFICE incluye resúmenes, traducción y reescritura. No hemos probado estas herramientas, y los proveedores en línea podrían cobrar por usarlas."
     },
     "rev:onlyoffice:qa[4][2]": {
       "h": "97874136ff9c",
@@ -417,8 +417,8 @@
       "t": "**A la gente le gusta cómo gestiona los archivos de Word.** Una persona edita un currículum en las dos aplicaciones y no nota diferencias de formato."
     },
     "rev:onlyoffice:rep:fb[1].miss": {
-      "h": "d5c649c24b75",
-      "t": "**Es importante que el control de cambios sea fiable.** Una persona cuenta que su equipo se fue hace unos años después de perder varios días de trabajo."
+      "h": "46d084d6680a",
+      "t": "**Es importante que el seguimiento de cambios sea fiable.** Una persona cuenta que su equipo se fue hace unos años tras perder varios días de trabajo. Otra notó un retraso al escribir."
     },
     "rev:onlyoffice:rep:fb[1].q[0].text": {
       "h": "6f61e63a9cee",
@@ -435,6 +435,22 @@
     "rev:onlyoffice:rep:fb[1].q[1].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News, 2026"
+    },
+    "rev:onlyoffice:rep:fb[1].q[2].text": {
+      "h": "f153abc16674",
+      "t": "Al escribir hay cierto retraso. No es muy grande, pero, viniendo de usar MS Word, se nota mucho y me quita las ganas de usar solo OnlyOffice."
+    },
+    "rev:onlyoffice:rep:fb[1].q[2].source": {
+      "h": "82debee20cbd",
+      "t": "Foro de ONLYOFFICE, 2026"
+    },
+    "rev:onlyoffice:note:word-files": {
+      "h": "99224435edcc",
+      "t": "Ambos pueden abrir, editar y guardar archivos .docx."
+    },
+    "rev:onlyoffice:note:print": {
+      "h": "f83e328188d0",
+      "t": "En las ventanas de impresión de ambos podemos elegir un rango de páginas. No imprimimos desde ninguna de las dos aplicaciones."
     },
     "rev:onlyoffice:note:mail-merge": {
       "h": "cb7f72d7ba38",

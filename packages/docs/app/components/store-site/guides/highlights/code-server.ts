@@ -41,9 +41,9 @@ export const vsCodeOssHighlights: ReviewQuote[] = [
   },
   {
     kind: "bad",
-    text: "Using code-server in iPad Safari means Cmd+N etc. won't work and also losing very precious display real estate to Safari's UI.",
-    emphasis: "losing very precious display real estate to Safari's UI",
-    source: "Hacker News, 2021",
-    url: "https://news.ycombinator.com/item?id=29027498",
+    text: "I used code-server on my phone as an actual editor and ran into a basic problem: the on-screen keyboard pops up the instant I tap anywhere in the editor.",
+    emphasis: "the on-screen keyboard pops up the instant I tap anywhere",
+    source: "GitHub, 2026",
+    url: "https://github.com/coder/code-server/issues/8166",
   },
 ];

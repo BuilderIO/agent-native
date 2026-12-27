@@ -22,7 +22,7 @@ export const superProductivity: AppGuide = {
   slides: [clipSlide(superProductivityPriority)],
   verdict: {
     intro:
-      "Super Productivity puts a timer and a daily plan on each task, so you can compare time planned with time spent. **Is that closer look at your day worth more effort than a simple list of deadlines?**",
+      "Comparing time planned with time spent shows where your workday actually went. **Is that closer look at your day worth more effort than a simple list of deadlines?**",
     good: [
       "**You can compare your estimate with the time you spent.** A timer on each task shows where the hours went, which helps if you bill by the hour.",
       "**You can see if the work will fit.** The planner adds up your estimates for each day, and a task without an estimate adds nothing to the total, so allow for those yourself.",
@@ -146,39 +146,141 @@ export const superProductivity: AppGuide = {
         },
       ],
     },
+    {
+      kind: "story",
+      id: "integrations-and-focus",
+      heading:
+        "How well does it handle focus sessions, shortcuts and issue trackers?",
+      blocks: [
+        {
+          text: [
+            "**Super Productivity adds built-in focus sessions and issue tracker links, though quick-typing dates is pickier than Todoist.** Turn on ",
+            {
+              text: "Focus mode",
+              href: "https://super-productivity.com/docs/explanation/timers-and-focus-mode/",
+            },
+            " in settings for timed sessions with breaks, and ",
+            {
+              text: "Schedule view",
+              href: "https://super-productivity.com/docs/explanation/schedule-view/",
+            },
+            " for a built-in calendar that Todoist reserves for Pro.",
+          ],
+        },
+        {
+          text: [
+            "For typed dates, Super Productivity understands phrases such as “every friday” or “next tuesday 10am” only when you put an @ in front. It also pulls in issues from ",
+            {
+              text: "Jira, GitHub and similar trackers",
+              href: "https://super-productivity.com/docs/reference/issue-integration-comparison/",
+            },
+            ", and users report logging recorded time straight back to Jira while keeping data on their own computer.",
+          ],
+        },
+        {
+          text: [
+            "**The catch:** Syncing across devices takes manual setup through Dropbox, WebDAV or a local server, and one user lost the ability to edit tasks after syncing a file through Nextcloud. Another reported crashes when minimizing the app during focus mode.",
+          ],
+        },
+      ],
+    },
   ],
   studies: {},
   questions: [
     [
       "Is Super Productivity really free?",
-      "Yes. There’s no paid version, no ads and no account. People can donate if they like it.",
+      "**Yes, with no paid version, ads or account.** People can donate if they like it.",
       "Super Productivity pricing",
       "https://super-productivity.com/pricing/",
     ],
     [
       "Does Super Productivity work without the internet?",
-      "Yes. The desktop app keeps your tasks on your computer. You only need a connection to sync, or to pull in work from services such as GitHub.",
+      "**Yes.** The desktop app keeps your tasks on your computer, and you only need a connection to sync or pull in work from services such as GitHub.",
       "Super Productivity on the desktop and in a browser",
       "https://super-productivity.com/docs/reference/web-app-vs-desktop/",
     ],
     [
       "Does Super Productivity work with Jira and GitHub?",
-      "Yes. It can bring in issues from both, and from several similar tools.",
+      "**Yes.** It brings in issues from Jira, GitHub and several similar trackers, and users report logging recorded time back to Jira.",
       "Services Super Productivity connects to",
       "https://super-productivity.com/docs/reference/issue-integration-comparison/",
     ],
     [
       "Can Super Productivity remind me about a task?",
-      "Yes, for free, and you choose when. On iPhone, reminders set on another device arrive only after you open the app; in Todoist one setting covers every task for free, and a separate reminder per task needs Pro.",
+      "**Yes, for free, and you choose when.** On iPhone, reminders set on another device arrive only after you open the app; in Todoist one setting covers every task for free, and a separate reminder per task needs Pro.",
       "Reminders in Super Productivity",
       "https://super-productivity.com/docs/how-to/manage-scheduled-tasks/",
     ],
     [
       "What’s different about the Agent-Native version of Super Productivity?",
-      "The Agent-Native version keeps tasks on the computer you install it on and can’t connect to a sync service. Use the full version if you want your phone to match.",
+      "**It keeps tasks on one computer and can’t connect to a sync service.** Adding or removing mods keeps your local tasks intact, and you can use the full version from its maker if you want your phone to match.",
       "Super Productivity in Apps & Mods",
       "https://www.agent-native.com/apps/store/super-productivity/",
     ],
+    [
+      "Can I add a missing tool to Super Productivity?",
+      "**Quick capture, Today three and Reschedule overdue tasks are ready to use as mods.** They add one-line natural-date task entry, pinning up to three priorities while folding the rest, and bulk rescheduling of flexible missed tasks without moving hard deadlines.",
+      "What mods are",
+      "/apps/mods",
+    ],
+  ],
+  reports: [
+    {
+      name: "Todoist",
+      love: "**Todoist handles repeating tasks and long-term schedules reliably.** One person says recurring tasks have them “locked into Todoist”, and another says once set up “it works a charm, especially for repeating tasks/chores”.",
+      miss: "**Start dates and calendar sync hiccups.** One person spends hours a week working around the lack of start dates, and another saw Google Calendar sync make “old items to reappear as not done”.",
+      quotes: [
+        {
+          text: "Recurring tasks or tasks far into the future is what has me locked into Todoist.",
+          emphasis: "what has me locked into Todoist",
+          source: "Hacker News, 2025",
+          href: "https://news.ycombinator.com/item?id=44864719",
+        },
+        {
+          text: "For tasks specifically, I really like Todoist- it can be a little fussy to set up, but once you do it works a charm, especially for repeating tasks/chores.",
+          emphasis: "works a charm, especially for repeating tasks/chores",
+          source: "Bluesky, March 2024",
+          href: "https://bsky.app/profile/stegan.bsky.social/post/3knp46gadj22g",
+        },
+        {
+          text: "I spend a good few hours a week trying to work around the lack of start dates in Todoist haha.",
+          emphasis: "work around the lack of start dates",
+          source: "Hacker News, 2021",
+          href: "https://news.ycombinator.com/item?id=28035376",
+        },
+        {
+          text: "For some reason my todoist has been borked recently, I suspect it's the google calendar integration suddenly cause old items to reappear as not done, but I've had it setup and running like that fine for 11 months or so now...",
+          emphasis: "old items to reappear as not done",
+          source: "Bluesky, April 2024",
+          href: "https://bsky.app/profile/andyayres.bsky.social/post/3kpqatdqknt2q",
+        },
+      ],
+    },
+    {
+      name: "Super Productivity",
+      love: "**Super Productivity helps with planning the day and tracking time.** One user says it makes both “so much easier”, and another recommends it after two months of daily use.",
+      miss: "**A steadier focus mode.** In 2026, one person said the app crashes when they minimize it in focus mode.",
+      quotes: [
+        {
+          text: "It makes tracking my time and planning my day so much easier.",
+          emphasis: "planning my day so much easier",
+          source: "Linux app store, 2026",
+          href: "https://odrs.gnome.org/1.0/reviews/api/app/io.snapcraft.superproductivity-wZo5sef6NuUKCW6DP83fJ6zIZyd5R1sA#674171",
+        },
+        {
+          text: 'Have been using the #opensource #productivity app "Super Productivity" for the past 2 months and can really recommend it.',
+          emphasis: "can really recommend it",
+          source: "Bluesky, February 2026",
+          href: "https://bsky.app/profile/ctrlo.bsky.social/post/3mfngwpimn227",
+        },
+        {
+          text: "When on focus mode, minimizing the app causes it to crash and hide.",
+          emphasis: "minimizing the app causes it to crash",
+          source: "Linux app store, 2026",
+          href: "https://odrs.gnome.org/1.0/reviews/api/app/com.super_productivity.SuperProductivity#674539",
+        },
+      ],
+    },
   ],
   notes: {
     priorities:
@@ -204,7 +306,7 @@ export const superProductivity: AppGuide = {
   },
   method: [
     [
-      "Our description of Super Productivity comes from its guides. We haven’t moved a real Todoist account.",
+      "Our description of Super Productivity comes from its guides, the Agent-Native local build notes and user reports on the Linux app store, Bluesky, Lemmy and the Mac App Store. We haven’t moved a real Todoist account.",
     ],
   ],
 };

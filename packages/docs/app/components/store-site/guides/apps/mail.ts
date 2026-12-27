@@ -8,12 +8,12 @@ export const mail: AppGuide = {
   description:
     "Agent-Native Mail is a quieter inbox for the Gmail account you already have, and you can move through conversations with the keyboard. See what it can and cannot do beside Gmail.",
   edition: "Reviewed December 2026",
-  choice: "A free, early inbox for the Gmail account you already have",
+  choice: "A free email client for Gmail",
   reason:
     "Agent-Native Mail is a free, early inbox for the Gmail account you already have, for people who find Gmail’s page too busy and want to move through conversations from the keyboard. Keep Gmail beside it: we haven’t confirmed a phone app, offline mail or several accounts in one list yet, and it is our own app.",
   verdict: {
     intro:
-      "Agent-Native Mail is an early inbox for the Gmail account you already have. We make it. **Can a quieter list handle your mail, or do you still need Gmail beside it?**",
+      "**Can a quieter list handle your mail, or do you still need Gmail beside it?** We make this early inbox for the Gmail account you already have.",
     good: [
       "**You can keep your address.** Our Mail page says you can use the Gmail account you already have.",
       "**You can work from the keyboard.** Move through conversations with j and k or the arrow keys, and see the thread as you reply.",
@@ -37,8 +37,7 @@ export const mail: AppGuide = {
       caption: "Shown with our Unanswered questions mod.",
     },
   ],
-  originalLead:
-    "/store-preview/guides/gmail-alternatives/gmail-compose-by-google.webp",
+  hideOriginalGallery: true,
   headline: "What does Agent-Native Mail look like?",
   body: "**It will feel like a quieter Gmail: one line per conversation, in the account you already have.** The optional Priority Inbox mod is designed to group messages by importance.\n\nIf you’d prefer to read a message alongside the list, Gmail already has that option.",
   result:
@@ -135,7 +134,7 @@ export const mail: AppGuide = {
       kind: "images",
       id: "missed-questions",
       heading: "Can it catch a question I forgot to answer?",
-      body: "**The Unanswered questions mod is designed to spot gaps in a draft.** Imagine someone asks how much a job will cost, when it will be ready and who signs off.\n\nYou give a price and a date.\n\nThe missing answer is a name.\n\nOur published example shows the mod pointing out an unanswered question. We haven’t tested it on real mail, so compare an important reply with the original before you send it.",
+      body: "**The Unanswered questions mod is designed to spot gaps in a draft.** Imagine someone asks how much a job will cost, when it will be ready and who signs off.\n\nYou give a price and a date, and the missing answer is a name. Our published example shows the mod pointing out that unanswered question.\n\nWe haven’t tested it on real mail, so compare an important reply with the original before you send it.",
       images: [
         {
           label: "Agent-Native Mail with the Unanswered questions mod",
@@ -150,7 +149,7 @@ export const mail: AppGuide = {
       kind: "images",
       id: "reading-pane",
       heading: "Can I read mail beside the list?",
-      body: "**Yes, and Gmail can already do it.** Turn on the reading pane in Gmail’s Inbox settings if that’s all you need.\n\nIn our published example, the optional Split Reading Pane mod keeps Agent-Native Mail’s inbox on the left and opens a conversation on the right. The sender and subject take up two short lines in the list.\n\nWe haven’t tried the mod.",
+      body: "**Yes, and Gmail can already do it.** Turn on the reading pane in Gmail’s Inbox settings if that’s all you need.\n\nThe optional Split Reading Pane mod keeps the inbox on the left and opens a conversation on the right. The sender and subject take up two short lines in the list, and we haven’t tried the mod.",
       images: [
         {
           label: "Agent-Native Mail with the Split Reading Pane mod",

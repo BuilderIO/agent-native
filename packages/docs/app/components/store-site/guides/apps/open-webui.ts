@@ -9,10 +9,10 @@ export const openWebui: AppGuide = {
   description:
     "Open WebUI runs local or hosted AI models in a free chat interface you control, trading ChatGPT’s built-in search, image tools and hosting for model choice and offline use.",
   intro:
-    "Open WebUI is a free chat app you run yourself, for people who want to choose their own model instead of using one provider’s. **Run a model on your own computer and keep chats offline**, or connect a hosted one.",
+    "Leaving OpenAI’s hosted chat puts you in charge of **the computer it runs on, the model you pick and any bill that comes with it**. Web search, image generation and mobile access also depend on how you set it up.",
   verdict: {
     intro:
-      "Open WebUI is a free chat app where you choose the model behind your answers, instead of relying on OpenAI to run everything. That puts you in charge of **the computer it runs on, the model you pick and any bill that comes with it**.",
+      "Leaving OpenAI’s hosted chat puts you in charge of **the computer it runs on, the model you pick and any bill that comes with it**. Web search, image generation and mobile access also depend on how you set it up.",
     good: [
       "**You can switch models mid-chat.** The /model command changes which model answers next without starting a new thread.",
       "**You can chat offline.** With a local model your chats stay on your computer; a hosted model still receives what you send it.",
@@ -25,11 +25,12 @@ export const openWebui: AppGuide = {
     ],
   },
   edition: "Documentation reviewed December 2026",
-  choice: "A chat app for people who want to choose their own models",
+  choice: "A free ChatGPT alternative where you choose the model",
   reason:
     "**You choose which model answers your questions**, whether running locally on your computer or through a hosted provider.",
   slides: [],
   originalLead: "/store-preview/guides/chatgpt/chatgpt-photo.webp",
+  hideOriginalGallery: true,
   headline: "Does Open WebUI feel familiar if you use ChatGPT?",
   body: "**Yes. Its chat window will feel familiar, and its answers offer the same kind of second try.** Open an answer’s menu to try again, add detail or make it more concise, and step between versions with the arrows beside the count.",
   result:
@@ -52,8 +53,7 @@ export const openWebui: AppGuide = {
       "ChatGPT has iPhone and Android apps. Open WebUI opens in a phone browser if the phone can reach your server.",
     "group-chats":
       "ChatGPT calls them projects. Open WebUI calls them folders.",
-    memory:
-      "Both let you review and delete what they remember across chats.",
+    memory: "Both let you review and delete what they remember across chats.",
     "run-python":
       "Open WebUI runs Python in the browser with a fixed set of packages.",
     "reusable-assistant":
@@ -67,7 +67,8 @@ export const openWebui: AppGuide = {
     {
       kind: "story",
       id: "models-and-tools",
-      heading: "Can one Open WebUI setup serve several models, tools and people?",
+      heading:
+        "Can one Open WebUI setup serve several models, tools and people?",
       blocks: [
         {
           text: [

@@ -9,8 +9,8 @@
       "t": "Super Productivity añade un temporizador y un plan para cada día, y guarda tus tareas en tus propios dispositivos. Vikunja permite compartir proyectos con otras personas.\n\nAmbas ofrecen herramientas para importar desde Todoist, aunque no hemos trasladado ninguna cuenta real. Comprueba las fechas, las repeticiones y las etiquetas después de importar."
     },
     "alt:todoist:orig.intro": {
-      "h": "64ea71131212",
-      "t": "Todoist es una lista de tareas pendientes que convierte una frase escrita en una tarea con fecha."
+      "h": "4f0866e2d21c",
+      "t": "Todoist convierte una frase escrita sin formato en **una tarea recurrente con la fecha ya configurada**."
     },
     "alt:todoist:orig.rev.intro": {
       "h": "104fa3facfb1",
@@ -353,8 +353,8 @@
       "t": "No puede leer archivos CSV"
     },
     "alt:todoist:compat.table.row[0].c[2]": {
-      "h": "d9de4bc2b8d3",
-      "t": "Su guía dice que vienen las tareas abiertas, las etiquetas y las fechas de vencimiento. Las secciones, los recordatorios y los archivos adjuntos se quedan atrás."
+      "h": "1af57c583b50",
+      "t": "Su guía indica que se transfieren las tareas abiertas, las etiquetas y las fechas de vencimiento. **Las secciones, los recordatorios y los archivos adjuntos se quedan atrás**."
     },
     "alt:todoist:compat.table.row[1].c[0]": {
       "h": "2159f538bbfd",
@@ -365,8 +365,8 @@
       "t": "Las columnas deciden el resultado"
     },
     "alt:todoist:compat.table.row[1].c[2]": {
-      "h": "f52fd1353624",
-      "t": "En tu propio servidor la opción de Todoist empieza desactivada. Con las opciones de columna CSV propias de Vikunja, las tareas llegarían sin título y sin fechas."
+      "h": "81b7699cbc76",
+      "t": "En tu propio servidor, la opción de Todoist viene desactivada. Con las opciones de columnas CSV propias de Vikunja, **las tareas llegarían sin título y sin fechas**."
     },
     "orig:todoist:plans": {
       "h": "a02571f881b4",
@@ -581,12 +581,12 @@
       "t": "Comparación de Vikunja con Todoist"
     },
     "gr:alternatives/todoist:Super Productivity:Performance.s": {
-      "h": "902a9a736dfb",
-      "t": "No hemos cronometrado estas apps."
+      "h": "1c18172652ba",
+      "t": "Con 300 tareas en la lista, las tres apps suelen completar cada una de nuestras tareas en menos de un segundo. Es demasiado rápido para que nuestra prueba permita una comparación justa, así que no hay nota de velocidad."
     },
     "gr:alternatives/todoist:Super Productivity:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "No probado"
+      "h": "f83d298e6751",
+      "t": "Sin nota"
     },
     "gr:alternatives/todoist:Todoist:Compatibility.s": {
       "h": "206d362d470f",
@@ -597,12 +597,12 @@
       "t": "No probado"
     },
     "gr:alternatives/todoist:Todoist:Performance.s": {
-      "h": "902a9a736dfb",
-      "t": "No hemos cronometrado estas apps."
+      "h": "1c18172652ba",
+      "t": "Con 300 tareas en la lista, las tres apps suelen completar cada una de nuestras tareas en menos de un segundo. Es demasiado rápido para que nuestra prueba permita una comparación justa, así que no hay nota de velocidad."
     },
     "gr:alternatives/todoist:Todoist:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "No probado"
+      "h": "f83d298e6751",
+      "t": "Sin nota"
     },
     "gr:alternatives/todoist:Vikunja:Compatibility.s": {
       "h": "3e7c09e68f08",
@@ -613,12 +613,12 @@
       "t": "No probado"
     },
     "gr:alternatives/todoist:Vikunja:Performance.s": {
-      "h": "902a9a736dfb",
-      "t": "No hemos cronometrado estas apps."
+      "h": "1c18172652ba",
+      "t": "Con 300 tareas en la lista, las tres apps suelen completar cada una de nuestras tareas en menos de un segundo. Es demasiado rápido para que nuestra prueba permita una comparación justa, así que no hay nota de velocidad."
     },
     "gr:alternatives/todoist:Vikunja:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "No probado"
+      "h": "f83d298e6751",
+      "t": "Sin nota"
     }
   }
 }

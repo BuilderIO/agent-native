@@ -21,12 +21,12 @@
       "t": "Wie vertraut ist LibreCAD nach AutoCAD?"
     },
     "rev:librecad:body": {
-      "h": "f42bb47457bd",
-      "t": "**Sie können weiterhin auf Ebenen zeichnen, an Endpunkten fangen und mit @ einen Punkt relativ zum letzten Punkt eingeben.** Achten Sie auf die Tastenkürzel, denn „tr“ zeichnet einen Kreis und „tm“ kürzt eine Linie."
+      "h": "9358543af2b6",
+      "t": "**Ebenen und Fangfunktionen sind vertraut, aber die Tastenkürzel ändern sich.** Sie können weiterhin einen Punkt relativ zum letzten eingeben, indem Sie @ verwenden."
     },
     "rev:librecad:result": {
-      "h": "a0cdb4a0dde9",
-      "t": "Bei einer Zeichnung mit vielen Ebenen bündelt der Ebenenbaum nützliche Steuerelemente. Sie können die Möbel über das Augensymbol ausblenden oder einen Bereich sperren, um auszuwählen, was darunter liegt."
+      "h": "c8f093dcec19",
+      "t": "Geben Sie „tm“ ein, um eine Linie zu stutzen. Das vertraute „tr“ startet stattdessen einen Kreis.\n\nBlenden Sie im Layer Tree die Möbel aus, um den Grundriss zu sehen, oder sperren Sie einen Abschnitt, damit Sie auswählen können, was darunter liegt."
     },
     "rev:librecad:snag": {
       "h": "ef09c4424baa",
@@ -41,8 +41,8 @@
       "t": "**LibreCAD war am besten, wenn wir die Arbeit auf einem Blatt abschließen konnten.** Wir haben Blöcke bearbeitet, Bemaßungen an Endpunkten gefangen und Ringe gefüllt, ohne ihre Löcher zu verdecken.\n\nIn unseren gespeicherten Kopien fehlten Papierlayouts, und LibreCAD hat kein Werkzeug, um mehrere maßstäbliche Ansichten auf einem Blatt zu platzieren. Viele der fehlenden Funktionen sind AutoCAD-Werkzeuge für 3D-Arbeiten, verknüpfte Dateien und Projekte mit vielen Blättern.\n\nBei einem Grundriss oder einem flachen Bauteil sollten Sie sich zuerst Ebenen, Blöcke, Fangfunktionen und DXF ansehen."
     },
     "rev:librecad:takeaway": {
-      "h": "0f8853817b85",
-      "t": "**Wir würden LibreCAD verwenden, um einen DXF-Grundriss zu kommentieren oder ein Bauteil für ein einzelnes Blatt zu zeichnen.** Sie können mit Koordinaten arbeiten, Symbole einheitlich halten und ein bekanntes Maß in der exportierten PDF prüfen. Die Bewertung für Funktionen fällt niedrig aus, weil wir LibreCAD mit den professionellen Werkzeugen von AutoCAD vergleichen, darunter 3D-Modellierung und Plansätze. Wenn Sie nur einfache 2D-Zeichnungen brauchen, können Sie auf viele davon verzichten.\n\n**Wir würden AutoCAD behalten, wenn der Vertrag DWG oder mehrere bearbeitbare Layouts verlangt.** Ganze Blätter können leer zurückkommen.\n\nTauschen Sie zuerst ein Beispiel aus und behalten Sie die Originale, bis der Empfänger die Kopie geprüft hat."
+      "h": "64580ea712e4",
+      "t": "**Wir würden LibreCAD verwenden, um einen DXF-Grundriss zu kommentieren oder ein Bauteil für ein einzelnes Blatt zu zeichnen.** Sie können mit Koordinaten arbeiten, Symbole einheitlich halten und ein bekanntes Maß in der exportierten PDF-Datei überprüfen.\n\nDie Bewertung für Funktionen fällt niedrig aus, weil wir LibreCAD mit den professionellen Werkzeugen von AutoCAD vergleichen, darunter 3D-Modellierung und Plansätze. Wenn Sie nur einfache 2D-Zeichnungen benötigen, können Sie auf viele davon verzichten.\n\n**Wir würden AutoCAD behalten, wenn der Vertrag DWG oder einen Satz bearbeitbarer Layouts verlangt.** Ganze Blätter können leer zurückkommen.\n\nTauschen Sie zuerst eine Beispieldatei aus und behalten Sie die Originale, bis der Empfänger die Kopie geprüft hat."
     },
     "rev:librecad:feedback": {
       "h": "2df6a12d2e1d",
@@ -53,8 +53,8 @@
       "t": "LibreCAD erstellt 2D-Pläne und Bauteile, die Sie als DXF austauschen und als maßstabsgetreues PDF-Blatt drucken können. Erfahren Sie, wie gut Blätter, Einheiten und Texte beim Hin- und Herwechseln erhalten bleiben."
     },
     "rev:librecad:v.intro": {
-      "h": "7f9695d478c7",
-      "t": "LibreCAD ist eine kostenlose App zum maßstabsgetreuen Zeichnen von 2D-Plänen. **Erhält Ihr Kunde nach der Bearbeitung eines Grundrisses dieselben Blätter zurück**?"
+      "h": "f4bbcf337f2c",
+      "t": "Sie verschieben eine Wand im Grundriss und schicken die Zeichnung an Ihren Kunden zurück. **Sind noch alle Pläne vorhanden**, wenn er die Datei in AutoCAD öffnet?"
     },
     "rev:librecad:v.good[0]": {
       "h": "1d68cf3d45b4",
@@ -229,8 +229,8 @@
       "t": "0 von 5 geöffnet"
     },
     "rev:librecad:compat.table.row[0].c[1]": {
-      "h": "640361804af1",
-      "t": "Bitten Sie auch bei älteren Zeichnungen um DXF. Wir haben jede der fünf DWG-Dateien mindestens zweimal ausprobiert. Keine ließ sich öffnen, auch die beiden R14-Dateien nicht."
+      "h": "db468e62b958",
+      "t": "Fragen Sie auch bei älteren Zeichnungen nach DXF. Wir haben jede von fünf DWG-Dateien mindestens zweimal ausprobiert. **Keine ließ sich öffnen**, auch die beiden R14-Dateien nicht."
     },
     "rev:librecad:compat.table.row[1].c[0]": {
       "h": "734233f14d7d",
@@ -245,16 +245,16 @@
       "t": "Blätter können verloren gehen"
     },
     "rev:librecad:compat.table.row[2].c[1]": {
-      "h": "d9aeb1c42e03",
-      "t": "Speichern Sie von jedem Blatt ein PDF. Das Haus war noch da, als wir unsere Zeichnung erneut öffneten, aber ein leeres Layout hatte beide benannten Blätter ersetzt."
+      "h": "df04de6d554e",
+      "t": "Speichern Sie von jedem Blatt eine PDF-Datei. Das Haus war noch da, als wir unsere Zeichnung erneut öffneten, aber **ein leeres Layout ersetzte beide benannten Blätter**."
     },
     "rev:librecad:story:repeated-symbols.heading": {
       "h": "0c0c68b21a88",
       "t": "Kann ich alle Kopien eines Symbols auf einmal ändern?"
     },
     "rev:librecad:story:repeated-symbols.body": {
-      "h": "b2393d91d280",
-      "t": "**Ja, sofern die Kopien denselben Block verwenden.** So lässt sich ein Symbol im gesamten Plan einfach ändern.\n\nDas Handbuch von LibreCAD warnt, dass jede Einfügung aus dem Library Browser einen unabhängigen Block erstellt. Platzieren Sie weitere Kopien über die Block List, damit sie verknüpft bleiben."
+      "h": "57bd3bc49b20",
+      "t": "**Ändern Sie ein Symbol einmal, und jede Kopie wird aktualisiert**, sofern die Kopien denselben Block verwenden.\n\nJedes Einfügen über den Library Browser erstellt einen unabhängigen Block. Platzieren Sie weitere Kopien über die Block List, damit sie verknüpft bleiben."
     },
     "rev:librecad:story:repeated-symbols.img[0].alt": {
       "h": "c798c622822f",
@@ -373,8 +373,8 @@
       "t": "Was ist, wenn der richtige Text in der Datei steht, ich aber Rauten sehe?"
     },
     "rev:librecad:qa[4][1]": {
-      "h": "6b7780d46981",
-      "t": "**Prüfen Sie die auf Ihrem Gerät verfügbaren Schriftarten, bevor Sie die Beschriftungen erneut eingeben.** In unserem elektrischen Schaltplan wurden kyrillische Buchstaben durch Rauten ersetzt, aber ein Skript fand die ursprünglichen Zeichenfolgen unverändert vor. Die Ursache konnten wir nicht feststellen."
+      "h": "fd15dfe6be57",
+      "t": "**Prüfen Sie Ihre Schriftarten, bevor Sie die Beschriftungen neu eingeben.** In unserem Elektroplan wurden kyrillische Buchstaben durch Rauten ersetzt, der Originaltext war jedoch intakt. Wir konnten die Ursache nicht feststellen."
     },
     "rev:librecad:qa[4][2]": {
       "h": "35207cdba655",

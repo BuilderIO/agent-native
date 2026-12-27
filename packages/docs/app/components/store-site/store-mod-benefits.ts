@@ -90,7 +90,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "Reopen a formula to change a single term without typing the whole expression again.",
     ],
     howTo:
-      "Choose More tools → Equation, type your LaTeX without dollar signs and press Enter. To revise it, right-click the result and choose Edit equation.",
+      "Choose More tools → Equation, replace the example with the sample below and press Enter. For your own LaTeX, leave out the dollar signs. To revise it, right-click the result and choose Edit equation.",
   },
   "excalidraw-paste-table": {
     intro:
@@ -704,9 +704,9 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "**See exactly where a row or column of cards stops being even**. The gap between each pair of neighboring layers is marked in pixels right on the canvas.",
     points: [
-      "When most gaps are the same size, the odd ones out turn red, so the one wide gap in a row is obvious at a glance.",
-      "Select the frame around the layers and every gap inside it is measured, not just layers picked out one by one.",
-      "If no two gaps match, nothing turns red and every measurement stays neutral.",
+      "When most gaps match, the exceptions turn red.",
+      "Select a whole frame to check the spacing without picking each layer.",
+      "If no size accounts for more than half the gaps, all measurements stay neutral.",
     ],
     howTo:
       "Select sibling layers, or the frame around them, and choose View → Compare gaps (Alt+Shift+R). Press Escape to hide the measurements.",
@@ -731,13 +731,13 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "Opacity and blend modes are preserved, and hidden or locked layers, linked styles, color variables and gradients are skipped.",
     ],
     howTo:
-      "Select the frame you want to clean up and choose Edit → Merge shades. Review the groups, then click Merge shades. Escape cancels.",
+      "Select a frame and choose Edit → Merge shades. Check that cards will still stand out from the background before you apply the change, or press Escape to cancel.",
   },
   "figcraft-simulate-colorblindness": {
     intro:
       "Preview a page the way readers with color vision differences may see it, and **catch anything that makes sense only by color**.",
     points: [
-      "You can preview Protanopia, Deuteranopia, Tritanopia or Achromatopsia, and flip back to Normal for the original colors.",
+      "The four simulations are Protanopia, Deuteranopia, Tritanopia and Achromatopsia.",
       "If two chart lines blend together, give them different patterns or label each line directly.",
       "The simulations approximate full severity, and switching modes never adds an undo step.",
     ],
@@ -749,7 +749,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "Pull a frame’s layers apart in space **so you can select the one hidden behind the others**, without changing the document.",
     points: [
       "The picked layer and its children stay on top for a moment, and your layer order stays the same.",
-      "Inspecting layers adds nothing to Undo, and Escape or Close leaves with your selection.",
+      "Press Escape or choose Close to keep your selection. Inspecting layers adds nothing to Undo.",
       "With no selection, it uses the frame at the center of the canvas or the nearest frame.",
     ],
     howTo:
@@ -767,12 +767,11 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "Select a frame with text and choose Text → Stress test text (Alt+Shift+T). Press Escape to remove the copy.",
   },
   "figcraft-swatch-pinning": {
-    intro:
-      "**Keep your brand colors at the front of every color picker, in every file**, instead of hunting them down again.",
+    intro: "**Pin your brand colors** so you can use them across files.",
     points: [
       "Pinned swatches lead the grid with an outline, ahead of the current, page and recent colors.",
-      "Pins stay after you reload and follow you between files.",
-      "You can pin up to 24 colors, with duplicates treated as one color, and Shift+click a pin to move it to the front. Pinning a 25th color drops the last one.",
+      "Your pins survive a reload.",
+      "You can pin up to 24 colors. Duplicates count once, and a 25th color displaces the last pin.",
     ],
     howTo:
       "Right-click a swatch in the Fill color picker and choose Pin swatch. Right-click a pinned swatch to unpin it.",
@@ -919,18 +918,20 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "In the sample inbox, open the By Date menu and choose Split inbox. Switch between Direct and Lists above the messages.",
   },
   "figcraft-original-tabs": {
-    intro: "**Open each design file in its own tab**.",
+    intro:
+      "**Switch between designs in separate tabs** while you compare them.",
     points: [
-      "Files you were just working in stay open while you move between them, ready to return to.",
+      "Each tab shows the file name. You can keep a reference file open while you work on another design.",
     ],
-    howTo: "Open a design file; it gets a tab of its own.",
+    howTo:
+      "Click a tab to switch files or use the + button to start a new design.",
   },
   "figcraft-agent-mentions": {
     intro:
       "Tag Claude or Codex in a design comment and **get an answer without leaving the page**.",
     points: [
-      "Only posting the comment sends anything.",
-      "The reply lands in the same thread, where the context already is, rather than a separate chat.",
+      "The agent gets your request when you post the comment.",
+      "The answer appears in the same comment thread.",
     ],
     howTo:
       "Write @ followed by the agent’s name in a design comment, then post it.",
@@ -1037,8 +1038,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "You can open it with one click instead of switching windows back and forth.",
       "You need macOS window control for it.",
     ],
-    howTo:
-      "Choose Agent Split View; Agent-Native opens beside this page.",
+    howTo: "Choose Agent Split View; Agent-Native opens beside this page.",
   },
   "zen-ask-my-tabs": {
     intro:
@@ -1061,8 +1061,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "Open the two versions in split view with Link scrolling on, then scroll either side.",
   },
   "zen-smart-history": {
-    intro:
-      "**Find a past visit again without opening the full history list**.",
+    intro: "**Find a past visit again without opening the full history list**.",
     points: [
       "Type a site such as site:example.com, set the From and To dates, and search from the keyboard to cut a long history down to the visit you remember.",
       "Arrow keys move between matches, and choosing a result opens that page.",
@@ -1076,7 +1075,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     points: [
       "Duplicates and tabs you have left idle stop crowding the tab bar in a single cleanup.",
       "Restoring reopens the saved addresses in new tabs rather than bringing the tabs back as they were, so save unfinished forms before Archive & Close.",
-      "Tabs you are using, pinned, playing sound, or holding unsaved work are left alone.",
+      "Tabs you are using, pinned, playing sound, or flagged for possible unsaved changes are left alone.",
     ],
     howTo:
       "Open Archive idle tabs and choose Archive & Close to close duplicates and idle tabs in one pass.",
@@ -1256,9 +1255,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   "mermaid-rename-node": {
     intro:
       "Rename a flowchart node ID **only after seeing every line that will change**.",
-    points: [
-      "Nothing changes until you confirm the rename.",
-    ],
+    points: ["Nothing changes until you confirm the rename."],
     howTo:
       "Place the cursor on a flowchart node ID in Code, choose Preview rename, and review every affected line before confirming.",
   },
@@ -1283,9 +1280,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   "graphviz-shortest-route": {
     intro:
       "**See the route with the fewest edges between two nodes, highlighted on the rendered graph**.",
-    points: [
-      "A banner lists the route and how many edges it uses.",
-    ],
+    points: ["A banner lists the route and how many edges it uses."],
     howTo:
       "Right-click a start node, choose Shortest route, then click a destination node.",
   },
@@ -1401,7 +1396,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "Review the results, since rumble and low voices can also trigger the detector. Your audio is never changed.",
     ],
     howTo:
-      "Choose Analyze → Nyquist → Agent Native → Detect plosives. Undo in Audacity removes the label track.",
+      "Under Analyze → Nyquist, open the mod submenu and choose Detect plosives. Undo in Audacity removes the label track.",
   },
   "audacity-tame-sibilance": {
     intro:
@@ -1411,7 +1406,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "The split sits at 5500 Hz unless you change it. Set the reduction to zero to bypass processing, and Undo in Audacity restores the original audio.",
     ],
     howTo:
-      "Choose Effect → Nyquist → Agent Native → Tame sibilance and click Apply.",
+      "Under Effect → Nyquist, open the mod submenu, choose Tame sibilance and click Apply.",
   },
   "lapce-review-changes": {
     intro:
@@ -1485,8 +1480,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "**Compare one auto-layout frame at phone**, tablet and desktop widths side by side, before a button wraps or stacks badly.",
     points: [
-      "You see one auto-layout frame at phone (390 px), tablet (768 px) and desktop (1280 px) widths side by side, using your current text, fonts and layout rules.",
-      "You can see exactly where the layout wraps or stacks badly at each width before you ship it.",
+      "You see one auto-layout frame at phone (390 px), tablet (768 px) and desktop (1280 px) widths side by side, using your current text, fonts and layout rules, so wraps and bad stacking at each width show up before you ship.",
       "The preview leaves the file, exports and undo history unchanged, and you scroll across to see all three on a smaller screen.",
       "It needs one selected auto-layout frame; press Escape to return to editing.",
     ],
@@ -1497,7 +1491,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "**Spread your open tabs across a zoomable canvas where each card is a real editor**. Follow an import line to the file it loads and edit it there.",
     points: [
-      "Unsaved changes and undo history stay with each file when you move between the canvas and tabs.",
+      "Unsaved changes and undo history stay with each file when you move between the canvas and tabs, and the canvas stays quick with a handful of files rather than a large set.",
       "You can open a definition from Explorer or Go to Definition straight onto the canvas beside its caller.",
       "Double-click a card to zoom in, and its label to return to tabs with that editor selected.",
     ],
@@ -1521,7 +1515,8 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     points: [
       "Selected code attaches to chat without leaving the editor.",
       "Turning the look off in Settings restores the standard look and settings without a rebuild.",
-      "Before Start Over or an edit to an earlier message sends files back, you see which files would change and which also hold changes the agent did not make.",
+      "Before Start Over or an edit to an earlier message sends files back, you see which files would change and which also hold changes the agent did not make, and unsaved text in another window cannot be checked, so save it first.",
+      "The compact look applies in dark themes, and in light themes you get the standard look and shortcuts instead.",
     ],
     howTo:
       "Press Command-I to open chat and Command-L to attach selected code. Press Command-E to switch to the Agents window, and use Agents Window in the title bar to go back.",
@@ -1533,7 +1528,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "Moved runs fold into a row in both files that says where the code went and how many lines it holds, so you can jump between the two ends.",
       "Lines that were also edited stay visible in both files for you to read.",
       "Pressing the shortcut again brings every line back.",
-      "Only unchanged runs of at least ten code lines fold, comparisons over 200,000 lines or 12 million characters are too large to check, and copied, reindented or line-ending-changed code is not shown as moved.",
+      "Only long unchanged runs fold (ten lines of code, or five when a whole file moved), copied or reindented code does not, comparisons over 200,000 lines or 12 million characters are too large to check, and review comments on folded lines stay hidden until you show the lines again.",
     ],
     howTo:
       "Open changes from several files in one diff and press Option-F7, or use the arrows button in the editor title bar. Click a file name on a folded row to jump to the other end.",
@@ -1542,10 +1537,10 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "**See every file changed in a pull request as a tile**, grouped by folder, with bigger changes in bigger tiles. Click a tile to open its diff.",
     points: [
-      "Clicking a name highlights the files that use it on added lines.",
-      "You can mark files reviewed and step to the next unreviewed one without returning to the map each time.",
-      "Clicking a tile opens that file's diff, so a fix you save there edits the real file in your checkout.",
-      "An LCOV coverage report can color lines by whether a test ran them.",
+      "Clicking a name highlights the files that use it on added lines, although comments and unrelated names spelled the same way match too because the check reads text only.",
+      "You can mark files reviewed and step to the next unreviewed one without returning to the map each time, and you save a note before switching files or the draft is lost.",
+      "Clicking a tile opens that file's diff, and when the newer side is checked out with no uncommitted changes, a fix you save there edits the real file in your checkout.",
+      "An LCOV coverage report from one test on the newer commit can color lines by whether a test ran them.",
     ],
     howTo:
       "Choose Pull Request Map: Open Comparison in the Command Palette, paste a public pull request address or enter revisions such as main...HEAD, then open the comparison. With Canvas off, choose Pull Request Map: Toggle Map from the palette. Press Option-Command-R to mark a file reviewed.",
@@ -1556,7 +1551,8 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     points: [
       "A pulled-out layer still shows lines that a later pull request replaced.",
       "Point at a changed line to see which layer changed it last.",
-      "Notes and edits stay in a review copy inside the editor, tied to the same commits in the same order.",
+      "Notes and edits stay in a review copy inside the editor, tied to the same commits in the same order, and saving never changes your checkout or posts to GitHub.",
+      "If a GitHub download times out, you can reopen the last complete stack, with a notice telling you when the changes may be out of date.",
     ],
     howTo:
       "Choose Git: Peel the Stack in the Command Palette and enter a public pull request from the stack, revisions such as main..HEAD, or an ordered branch list. Press Enter for the combined diff, then pull a number right and drag up or down to move through the layers.",
@@ -1576,8 +1572,8 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "**Set a file-size ceiling** and Squoosh lowers quality until the export fits.",
     points: [
-      "Squoosh picks the highest quality that still fits your limit, for MozJPEG, lossy WebP or AVIF below quality 100.",
-      "You set the limit in whole KB from 1 KB, where 1 KB is 1,000 bytes, and each side keeps its own target.",
+      "Squoosh lowers quality until your image fits, so you get the best version that fits instead of guessing at the slider.",
+      "This works for MozJPEG, lossy WebP and AVIF below quality 100, you set the limit in whole KB from 1 KB (1 KB is 1,000 bytes), and each side keeps its own target.",
       "If even the lowest quality exceeds the limit, you keep your current settings and can resize the image and try again.",
     ],
     howTo:
@@ -1587,7 +1583,8 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "**Start from a named compression recipe** instead of setting format and quality by hand.",
     points: [
-      "Web hero, Avatar, Social JPG, Tiny PNG and Retina WebP cover the usual jobs, from a small avatar to a large retina image.",
+      "Web hero means AVIF at quality 48, Avatar means WebP at 80, Social JPG means MozJPEG at 82 and Retina WebP means WebP at 90, while Tiny PNG uses OxiPNG with palette quantization on.",
+      "When you change settings so they no longer match a recipe, the menu shows Custom.",
       "You can fine-tune Quality on one side after picking a recipe, and recipes change the encoder and palette only, so your Resize settings and the picture's dimensions stay as they are.",
     ],
     howTo:
@@ -1598,7 +1595,8 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "On an Apple silicon Mac, at an empty Ghostty Tag prompt, **tag your signed-in agent to explain a terminal error** and place one suggested command at the prompt. Nothing runs until you press Return to run it.",
     points: [
       "You can press Command-R to ask for a different command, or edit the suggestion in place before running anything.",
-      "Requests use at most the last 200 screen rows and the last four exchanges in the same shell, agents get at most one project text file up to 8 KiB, must return one command up to 1,000 bytes, and cannot open files directly.",
+      "It reads at most the last 200 screen rows and the last four exchanges in the same shell, and the agent can read at most one project text file (up to 8 KiB) but cannot open files directly, so it comes back with one command of at most 1,000 bytes.",
+      "Return is ignored for the first half second, so the confirming press cannot run the suggestion by accident.",
       "Check every suggested command first, since terminal text can mislead and one command can still damage files.",
     ],
     howTo:
@@ -1606,9 +1604,9 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "ghostty-toggle-tabs": {
     intro:
-      "With Agent-Native open, **Command-B jumps Ghostty back to your previous tab in the same window**, and again to return.",
+      "**Command-B jumps Ghostty back to your previous tab in the same window**, and again to return.",
     points: [
-      "Works while a command or log stream is running in either tab.",
+      "You can switch back and forth while a command or log stream is running in either tab.",
       "Command-9 still selects the rightmost tab, and Control-Tab still moves one tab.",
       "Needs macOS Accessibility permission on macOS with Ghostty 1.4.0 or later.",
       "It watches only the Ghostty process and reads no scrollback, clipboard, or tab titles.",
@@ -1620,7 +1618,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "**Compare gaps finds the odd space in a selected row or column**. It marks that one gap on the canvas with its size beside the typical size.",
     points: [
-      "You select three or more shapes in a row or column and see the one uneven gap marked on the canvas, with its size beside the typical gap size.",
+      "If every gap matches, the status bar says the gaps are even, so you know the row or column is clean without measuring it yourself.",
       "You can fix just that gap, knowing the status bar also counts how many gaps differ when several do.",
       "A gap counts as uneven only when it differs from the typical gap by more than 0.5 document units, and only the gap that differs most is marked.",
       "Nothing in the document or selection changes; press Escape, change the selection or edit the document to clear the mark.",
@@ -1632,7 +1630,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "**Flag fractional edges checks whether shape edges land on whole output pixels at the saved export scale**. It outlines the shapes that do not, so you can fix them before exporting.",
     points: [
-      "You run the check at your saved export scale and see outlines on every shape whose edges fall between whole output pixels, so you can fix them before exporting.",
+      'Each flagged shape is outlined with its fractional edges marked and a label such as "left, top 0.5 px" naming which edges fall between whole output pixels.',
       "The status bar counts every flagged object and hovering it lists them all, even when the canvas marks are capped at 500 outlined and 12 labelled shapes.",
       "An edge counts as fractional only when it is more than 0.01 output pixels off a whole pixel from its artboard corner, the check covers visible objects up to 10000 (or your selection), and it uses 1x when no export scale is saved.",
       "Nothing is moved or snapped; press Escape, change the selection or edit the document to clear the marks.",
@@ -1723,7 +1721,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "**Press Command-I in Ghostty**, describe the command you want in plain language, and review a one line suggestion before it reaches your prompt. Nothing is inserted until you choose Insert.",
     points: [
       "Only the words you typed are sent with the request, so scrollback, selection, clipboard, command history and working directory stay on your machine.",
-      "Insert pastes the command without running it and sends no Return, and this works with Ghostty on macOS based on version 1.4.0.",
+      "Insert pastes the command without running it and sends no Return, and this works with Ghostty on macOS based on version 1.4.0. Review the whole line before running anything, because whichever program is active in the pane receives the pasted text.",
     ],
     howTo:
       "Press Command-I in a Ghostty pane, describe the command and review the suggestion. Choose Insert to paste it at your prompt, or press Escape to dismiss.",
@@ -1734,14 +1732,13 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     points: [
       "You ask about selected text or a dragged region from right inside the slide comment, without leaving the slide.",
       "The assistant's answer stays beside your selection in the same thread, so you can act on it in context.",
-      "Nothing is sent unless you post an explicit @mention of a connected assistant, so ordinary comments stay local.",
     ],
     howTo:
       "Press C, click a slide element or drag over a region, then type @ in the comment or a reply, choose a connected assistant, and post to send your question.",
   },
   "openslide-loop-slides": {
     intro:
-      "**Play a deck on a loop** for a booth or waiting screen, starting the repeat at a slide you choose. Slides before the loop start play once when you start playback from slide 1, and the loop settings are saved on this device for each deck.",
+      "**Play a deck on a loop** for a booth or waiting screen, starting the repeat at a slide you choose, with the loop settings saved on this device for each deck.",
     points: [
       "You choose Loop from to set the first slide that repeats, and slides before it play once when you start from slide 1.",
       "You choose Advance every from 3, 5, 10, 15, 30 or 60 seconds, with 5 seconds as the default.",
@@ -1784,13 +1781,14 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "hyperframes-copy-chapters": {
     intro:
-      "Copy a chapter list with **timestamps that match your edited video**, ready to paste into the description.",
+      "**Copy chapter titles and timestamps for your video description** from the markers Studio already has, after checking the list.",
     points: [
-      "You can check the list before copying it, without calculating new times after cuts.",
-      "The list keeps the first chapter in each whole second.",
+      "Only the first chapter in each whole second survives, so chapters from fast cuts within the same second collapse into a single line.",
+      "If clipboard access is unavailable, you select and copy the lines manually instead.",
+      "You can reopen the list after moving a cut to see its new time, without calculating anything yourself.",
     ],
     howTo:
-      "Right-click the timeline ruler or the scrubber below the video and choose Copy chapters. Review the list, then choose Copy.",
+      "Right-click the timeline ruler or the scrubber below the video and choose Copy chapters. Check the list, then choose Copy and paste it into your video description.",
   },
   "hyperframes-zoom-clicks": {
     intro:
@@ -1823,8 +1821,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "Hover or focus a row for Pin or Unpin beside Settle.",
       "Project folders stay hidden, along with pull request, terminal, issue, draft and subagent badges, so the sidebar shows only your chats.",
     ],
-    howTo:
-      "Hover or focus a sidebar row and use Pin or Unpin beside Settle. Open any row to continue that chat.",
+    howTo: "Open any row to continue that chat.",
   },
   "browser-element-picker": {
     intro:
@@ -1836,6 +1833,16 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     ],
     howTo:
       "Use Select element in the browser toolbar, click the element on the page, then describe the change in the composer. Press Esc to cancel the pick.",
+  },
+  "last-project": {
+    intro:
+      "**Start a new chat in the project you were just using** with ⌘N, instead of choosing a project first.",
+    points: [
+      "In the project you are working in, ⌘N starts the chat there.",
+      "Elsewhere in T3 Code, ⌘N opens the chat in your last project.",
+      "If no project is available yet, you choose one before the chat starts.",
+    ],
+    howTo: "Press ⌘N.",
   },
   "super-productivity-freshstart": {
     intro:
@@ -1882,9 +1889,9 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "openclaw-session-brief-export": {
     intro:
-      "Copy a handoff turns your first request and the latest two turns into **an excerpt you can edit before sharing**. It replaces only secrets that match recognized patterns with [REDACTED].",
+      "Copy a handoff from a session to get your first request and the latest two turns as **an excerpt you can edit before sharing**. It replaces only secrets that match recognized patterns with [REDACTED].",
     points: [
-      "Each turn is capped at 600 characters.",
+      "You get at most 600 characters from each turn, so longer messages are cut short.",
       "If clipboard access is denied, the text stays selected for manual copying.",
     ],
     howTo:
@@ -1894,7 +1901,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "In a crowded workflow, **see which steps feed a node** without following each connection by hand.",
     points: [
-      "For example, trace a finished image back to the steps that supplied its inputs.",
+      "You get the node and every step that feeds it, all the way back to the start, selected at once so you can check the whole chain in place.",
     ],
     howTo:
       "Right-click a node to select everything that feeds it. Press Esc to clear the selection.",
@@ -1903,7 +1910,6 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "**Compare the open workflow with a saved JSON file and step through the matching differences**. Seeds, steps, samplers and input links are checked node by node.",
     points: [
-      "The mod checks seed, steps and sampler values on nodes with the same ID and type in both files.",
       "It reports changed input links with current value against file value, so you can see what the other file changed.",
       "Previous and Next select and center each changed node in turn.",
       "Other widget values are not compared, and nodes without a match are skipped.",
@@ -1963,7 +1969,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "A button in the annotations panel header shows how many conflicting pairs there are.",
       "Clicking it moves through each pair, underlining the shared words and outlining both annotation cards.",
       "Press Escape to clear the highlight.",
-      "Works only with the pinned Plannotator version this mod targets. Other releases show no control.",
+      "Works only with Plannotator 0.29.29, the version this mod targets. Other releases show no control.",
     ],
     howTo:
       "Open the annotations panel and click the Check overlaps button to move from pair to pair.",
@@ -1975,7 +1981,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "A button shows how many dead links were found.",
       "Clicking it selects the next dead link in the Markdown editor and scrolls to it.",
       "Links inside code are ignored, and heading anchors are matched in GitHub style.",
-      "Works only with the pinned Plannotator version this mod targets. Other releases show no control.",
+      "Works only with Plannotator 0.29.29, the version this mod targets. Other releases show no control.",
     ],
     howTo:
       "Click the Check anchors button to move through the dead links one by one.",
@@ -1985,7 +1991,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "**Turn a current JSON document and a pasted target version into a standard RFC 6902 JSON Patch**. The patch lists add, remove and replace operations you can reuse in other tools.",
     points: [
       "You see a live operation count and patch preview as you edit the target JSON.",
-      "Copy the patch to the clipboard or download it as patch.json.",
+      "You can copy the patch to the clipboard or download it as patch.json to reuse elsewhere.",
       "Identical documents produce an empty patch, and invalid JSON in either pane shows an error instead of a patch.",
     ],
     howTo:
@@ -2006,8 +2012,9 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "When you combine drafts, **find paragraphs that appear more than once**.",
     points: [
-      "The side panel selects the first repeated paragraph.",
-      "You can jump to the matching copy and read it in context before deciding what to remove.",
+      "The list groups paragraphs that match in the document body, including tables, and it ignores extra whitespace while skipping empty paragraphs and embedded objects.",
+      "You select a copy to highlight it and jump to the matching copies, so you can read each one in context before deciding what to remove.",
+      "No edits are made, and you run the check again after editing.",
     ],
     howTo:
       "Choose Review → Find repeats. Select Next to see the other copy, then press Escape to close the panel.",
@@ -2075,7 +2082,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "**Rank the worst wrap seams in a texture before it tiles visibly**. Opposite edges of a composed channel are compared with nearby interior gradients, read-only, with no change to your project.",
     points: [
-      "You get the worst discontinuities ranked with UV and pixel locations, jump percent, and jump-to-gradient ratio.",
+      "You see seams ranked worst first, with where each one sits and how bad its jump is compared with the nearby gradient, so you fix the worst wrap first.",
       "You click a row to highlight the matching edge pair on the 2D UV view.",
       "You see up to 8 hotspots for the active set channel, and press Esc to clear all markers.",
     ],
@@ -2138,10 +2145,10 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   inbox: {
     intro:
-      "Inbox sits above Pinned and Recents and gathers questions, approvals and plan reviews waiting across projects. Each waiting chat appears once, and answering it in its own chat returns it to its usual place.",
+      "Inbox sits above Pinned and Recents and gathers **questions, approvals and plan reviews waiting across projects**. Each waiting chat appears once, and answering it in its own chat returns it to its usual place.",
     points: [
-      "You open a row to answer or review the request in its original chat, and nothing is approved for you.",
-      "Settled chats stay out even if a request is still pending, each waiting chat appears once, and Inbox disappears when nothing is waiting.",
+      "You open a row to answer or review the request in its original chat, and nothing is approved for you, and hovering a row title shows the full request.",
+      "Settled chats stay out even if a request is still pending, and Inbox disappears when nothing is waiting.",
       "Clear from Inbox hides only that request, and Show brings cleared requests back.",
     ],
     howTo:

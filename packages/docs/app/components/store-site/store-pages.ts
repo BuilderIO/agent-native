@@ -38,6 +38,7 @@ import {
   publicHost,
   unlistedHosts,
 } from "./store-mod-hosts";
+import { listingModIntro } from "./store-mod-ideas";
 import { modsInOrder } from "./store-mod-order";
 import { modName, modSummary } from "./store-mods-copy";
 import {
@@ -366,8 +367,7 @@ export function buildStorePages(storeFlag: string | undefined) {
       " · " +
       modSummary(mod.id) +
       (withdrawnMods.has(mod.id)
-        ? " · " +
-          enUS.store.modDetail.unavailable.replace("{{name}}", name)
+        ? " · " + enUS.store.modDetail.unavailable.replace("{{name}}", name)
         : "")
     );
   }
@@ -414,6 +414,8 @@ export function buildStorePages(storeFlag: string | undefined) {
         ...(related.length
           ? [
               "## " + enUS.guides.mods,
+              "",
+              listingModIntro(app.id, app.name, enUS.store.getPaused),
               "",
               ...modsInOrder(related).map(modBullet),
               "",

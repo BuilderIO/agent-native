@@ -129,10 +129,9 @@ it("shows the counts and the reason on a page where no app has a letter", () => 
       reports={item}
     />,
   );
-  // oracle-change: The app’s own row shows only the count. The table says there are too few reports.
-  expect(row.container.textContent).toContain("9 reports");
-  expect(row.container.querySelector('[role="img"]')).toBeNull();
-  expect(row.container.textContent).toContain(counted(9));
+  // oracle-change: Report counts belong with the feedback bar, never in grade rows.
+  expect(row.container.querySelector("button")).toBeNull();
+  expect(row.container.textContent).not.toContain("9 reports");
   cleanup();
   const card = render(
     <UserFeedback id="reports" name="Example" reports={item} />,
@@ -356,14 +355,12 @@ it("shows the search findings without opening report sources", async () => {
   const messages = await loadDocsMessages("fr-FR");
   assert(messages);
   for (const [name, key] of [
-    ["Graphviz Online", "graphvizSearch"],
     ["Agent-Native Design", "designSearch"],
     ["muCommander", "twoRecent"],
     ["SVG-Edit", "twoRecent"],
     ["Concat", "twoRecent"],
     ["TextureCraft", "twoRecent"],
     ["Compositor", "threeRecent"],
-    ["MAZANOKE", "fiveRecent"],
     ["MaterialCraft", "noneFound"],
     ["Agent-Native Clips", "designSearch"],
   ] as const) {

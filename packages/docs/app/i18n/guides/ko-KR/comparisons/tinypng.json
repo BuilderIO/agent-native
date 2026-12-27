@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:tinypng:lead": {
-      "h": "13c8f211ba0a",
-      "t": "**컴퓨터에 있는 폴더를 압축하려면 MAZANOKE를 선택하세요.** 사진 한 장을 세밀하게 조정하려면 Squoosh를 사용하세요. 두 도구 모두 사진을 업로드하지 않고 사용할 수 있으며, MAZANOKE에는 TinyPNG의 5 MB 제한이 없습니다."
+      "h": "3955039c6759",
+      "t": "TinyPNG를 대체하면서도 **제품 사진을 한꺼번에 줄일 수 있을까요**, 아니면 사진마다 품질을 조정해야 할까요?"
     },
     "alt:tinypng:overview": {
       "h": "a9387df443bc",
@@ -81,16 +81,16 @@
       "t": "TinyPNG의 무료 WordPress 플러그인으로 사이트 전체를 처리할 수 있나요?"
     },
     "alt:tinypng:orig.rev.qa[2].a": {
-      "h": "387b72b5abaf",
-      "t": "TinyPNG에 따르면 매달 제공되는 무료 크레딧 500개로 사진 약 100장, 또는 변환을 포함하면 50장을 처리할 수 있습니다. WordPress에서 만드는 각 이미지 크기마다 크레딧이 사용되므로 필요하지 않은 크기는 사용 중지하세요."
+      "h": "43f66f30ba4f",
+      "t": "TinyPNG에 따르면 매달 제공되는 무료 크레딧 500개로 사진 약 100장을 처리하거나, 변환을 포함하면 약 50장을 처리할 수 있습니다. WordPress에서 만드는 이미지 크기마다 크레딧이 사용되므로 필요하지 않은 크기는 사용하지 않도록 설정하세요."
     },
     "alt:tinypng:orig.rev.qa[2].sources[0]": {
       "h": "657bb9729d35",
       "t": "TinyPNG WordPress 플러그인"
     },
     "alt:tinypng:app:mazanoke.intro": {
-      "h": "43c940e0d8fb",
-      "t": "**브라우저와 내 기기에서 사진 여러 장을 줄여 주는 무료 웹 앱**입니다. 계정이 필요 없고 업로드할 것도 없습니다."
+      "h": "722562eb5092",
+      "t": "MAZANOKE는 **사진 여러 장을 브라우저에서 한꺼번에 작게 만듭니다**. 가입할 필요도 없고 파일을 업로드하지 않아도 됩니다."
     },
     "alt:tinypng:app:mazanoke.slides[0].alt": {
       "h": "156404b54a3a",
@@ -181,8 +181,8 @@
       "t": "MAZANOKE의 SVG 기본 변환 방식"
     },
     "alt:tinypng:app:squoosh.intro": {
-      "h": "6e5985f258f6",
-      "t": "내 컴퓨터에서 사진 한 장을 줄이면서 **전후 결과를 비교할 수 있는** 무료 웹 앱입니다."
+      "h": "8813ba6e36a6",
+      "t": "Squoosh에서는 컴퓨터에서 사진을 한 번에 한 장씩 압축하면서 **전후 결과를 비교할 수 있습니다**."
     },
     "alt:tinypng:app:squoosh.slides[0].alt": {
       "h": "870a5b37ee15",
@@ -245,12 +245,12 @@
       "t": "**개발이 멈춘 듯합니다.** Squoosh의 주요 코드는 2024년 8월 이후로 변경되지 않았고, 한 사용자는 버려진 것처럼 느껴진다고 합니다."
     },
     "alt:tinypng:app:squoosh.rev.q[0].text": {
-      "h": "e8c69a5f97e5",
-      "t": "squoosh가 정말 좋아요! 제가 설치해 두고 꾸준히 실제로 사용하는 PWA는 손에 꼽을 정도예요."
+      "h": "dfd90e783304",
+      "t": "마지막 용량까지 줄이거나 여러 형식을 비교하고 싶다면 squoosh가 꽤 괜찮아요"
     },
     "alt:tinypng:app:squoosh.rev.q[0].source": {
-      "h": "c129f189b2ed",
-      "t": "Hacker News, 2025"
+      "h": "851acb668940",
+      "t": "Blocs Forum, 2025"
     },
     "alt:tinypng:app:squoosh.rev.q[1].text": {
       "h": "47b94da9e95a",
@@ -357,8 +357,8 @@
       "t": "PNG로 다시 저장"
     },
     "alt:tinypng:compat.table.row[0].c[2]": {
-      "h": "a3ff7f2e717c",
-      "t": "JPG, PNG, WebP 또는 ICO로 저장해요. SVG는 PNG 그림으로 변환되므로 무한히 확대할 수 없어요."
+      "h": "159b3f482c64",
+      "t": "JPG, PNG, WebP 또는 ICO로 저장합니다. **SVG는 PNG 그림으로 저장되므로** 무한정 확대할 수 없습니다."
     },
     "alt:tinypng:compat.table.row[1].c[0]": {
       "h": "9648b522dfb9",
@@ -376,13 +376,41 @@
       "h": "0eabe156eddc",
       "t": "Squoosh 나비 클립: 오른쪽을 일부러 8색으로 설정했어요."
     },
+    "orig:tinypng:plans": {
+      "h": "cb1cef0f6381",
+      "t": "TinyPNG 무료 웹사이트에서는 **세션당 사진 최대 20장, 사진당 최대 5 MB**를 처리할 수 있고, 형식 변환 3가지를 지원합니다.\n\nWeb Pro는 월 $3.25, Web Ultra는 월 $12.42이며 둘 다 연간 결제입니다. 2026년 12월 확인."
+    },
+    "orig:tinypng:guideLink": {
+      "h": "3b3fe13070f7",
+      "t": "무료 TinyPNG 대안 비교"
+    },
+    "orig:tinypng:perf.summary": {
+      "h": "c6c99b37130e",
+      "t": "**용량이 큰 WebP에서는 MAZANOKE가 가장 빨랐습니다.** PNG에서는 Squoosh의 Browser PNG가 약 2초 걸린 반면 MAZANOKE는 1분 45초가량 걸렸습니다.\n\nSquoosh는 모든 픽셀을 유지하지만, MAZANOKE는 색상 수를 줄여 파일 크기를 3분의 1로 저장합니다. OxiPNG가 멈춘다면 Browser PNG를 사용해 보세요. 저희도 그런 상황을 겪었습니다.\n\nPNG 내보내기가 느려 MAZANOKE의 등급이 낮아졌습니다. TinyPNG 온라인 서비스는 시간을 측정하지 않았습니다."
+    },
+    "orig:tinypng:perf.scope": {
+      "h": "694dea681fb9",
+      "t": "작업 3개의 중앙값, 각 3회 측정 · 2026년 12월 25일"
+    },
+    "orig:tinypng:perf.method": {
+      "h": "ee2479247349",
+      "t": "2026년 12월 25일, 같은 Mac mini(M4, 10코어, 메모리 16 GB, macOS 26.6.2)에서 Chrome 159로 Squoosh(squoosh.app)와 MAZANOKE 1.1.7의 시간을 측정했습니다. 두 앱에 같은 사진인 10 MB, 51메가픽셀 JPEG를 사용했고, 로드한 뒤에는 네트워크 연결 없이 작업했습니다. 두 번 시도했지만 OxiPNG에서는 3분 안에 파일이 만들어지지 않아 Browser PNG를 사용했습니다. 결과 PNG 파일은 Squoosh에서 75.1 MB, MAZANOKE에서 25.1 MB였습니다. PNG를 제외하면 MAZANOKE는 A, Squoosh는 C를 받습니다. 각 앱에서 모든 작업을 세 번씩 실행하고 가운데 시간을 기록했습니다. 각 작업 시간은 회차별로 3% 넘게 차이 나지 않았습니다. 감점 없이 각 앱에 작업당 0.1초를 더했습니다."
+    },
+    "orig:tinypng:perf.limits": {
+      "h": "def50c244f48",
+      "t": "각 작업 시간은 사진을 넘긴 순간부터 완성된 파일이 디스크에 저장될 때까지 측정했습니다. 두 가지 원본 크기 작업에서는 사진 해상도를 8,256 x 6,192픽셀로 유지했습니다. 세 번째 작업에서는 6,000 x 4,500픽셀로 줄였습니다. 두 WebP 작업에는 품질 80을 사용했습니다. 두 PNG 파일은 같은 방식으로 처리되지 않았습니다. Squoosh는 모든 픽셀을 유지하고 MAZANOKE는 색상 수를 줄입니다. WebP로 변환한다면 PNG 시간은 중요하지 않습니다. Squoosh는 사진을 새로 불러올 때마다 설정을 잊기 때문에 설정을 고르는 시간도 측정에 포함했습니다. 저희 스크립트는 사진이 표시되자마자 설정했습니다. MAZANOKE는 설정을 유지하고 바로 시작하므로 미리 설정했습니다. 스크립트 자체의 확인 작업은 Squoosh 시간에서 약 0.2초를 차지했습니다. 이 시간을 빼도 두 앱의 등급은 같습니다. PNG에는 Squoosh의 “Browser PNG”를 사용했습니다. 품질 80은 두 앱에서 같은 의미가 아닙니다. WebP 파일 크기는 거의 같았습니다. 원본 크기에서는 2.9 MB, 6,000픽셀에서는 1.6 MB였습니다. 완성된 사진의 모양도 비슷한지 확인했습니다. 저희가 찍은 사진에는 MAZANOKE 설정이 표시되지 않아 각 작업 전에 스크립트로 설정을 읽었습니다. 이전 버전에서는 대부분의 작업이 1초 안에 끝나 더 큰 파일로 작업했습니다. 시간을 재지 않고 살펴봤을 때 MAZANOKE의 PNG 처리가 오래 걸리는 것도 알고 있었습니다. 이전 테스트에서는 Squoosh가 실제 사용자가 기다리는 시간보다 더 오래 걸렸습니다. 해당 기록은 폐기하고 다시 테스트했습니다. 작업 전에 앱이 앞에 표시되어 있는지 확인했지만 화면을 계속 녹화하지는 않아 짧은 중단이 있었다면 알아채지 못했을 수 있습니다."
+    },
+    "orig:tinypng:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "측정 방법과 모든 실행 기록"
+    },
     "cmp:tinypng:gridIntro": {
-      "h": "54326d1cae57",
-      "t": "MAZANOKE는 여러 파일을 한 번에 JPG, PNG, WebP, ICO 형식으로 처리하고 HEIC, AVIF, TIFF 이미지도 열어요. Squoosh는 이미지 한 장을 JPEG, PNG, WebP, AVIF, JPEG XL 형식으로 처리하고 크기도 조정할 수 있어요. **TinyPNG는 배경 제거와 WordPress 플러그인도 제공해요.**"
+      "h": "e15070e37334",
+      "t": "**TinyPNG는 배경 제거 기능과 WordPress 플러그인을 제공합니다.** MAZANOKE는 JPG, PNG, WebP, ICO 파일을 여러 개 한꺼번에 처리하고 HEIC, AVIF, TIFF 사진도 엽니다.\n\nSquoosh는 JPEG, PNG, WebP, AVIF, JPEG XL 등 다양한 형식의 사진을 한 번에 한 장씩 크기 조정하고 압축합니다."
     },
     "cmp:tinypng:takeaway": {
-      "h": "099743a84c15",
-      "t": "**기기에서 직접 여러 파일을 줄이려면 MAZANOKE를 사용하세요.** 저장하기 전에 용량을 줄이면서 어떤 부분을 포기하는지 확인하고 싶다면 페이지 상단의 큰 사진에는 Squoosh를 사용하세요. 웹사이트에서 업로드 파일을 자동으로 줄이거나 배경을 제거하려면 TinyPNG를 사용하세요. Squoosh의 주요 코드는 2024년 8월에 마지막으로 변경됐고, MAZANOKE의 마지막 안정 버전은 2026년 9월에 출시됐어요."
+      "h": "79343f191fce",
+      "t": "**컴퓨터의 폴더에 있는 사진을 MAZANOKE로 줄여 보세요.** TinyPNG의 5 MB 제한이 없습니다. 저장하기 전에 사진 한 장의 섬세한 부분을 살펴보려면 Squoosh를 선택하세요.\n\n두 앱 모두 원본을 업로드하지 않고 사용할 수 있습니다. 웹사이트의 새 업로드를 자동으로 압축해야 하거나 배경 제거가 필요하다면 TinyPNG를 계속 사용하세요.\n\nSquoosh의 주요 코드는 2024년 8월에 마지막으로 변경되었으며, MAZANOKE의 최신 안정 버전은 2026년 9월에 출시되었습니다."
     },
     "cmp:tinypng:method": {
       "h": "e83dd6f60d5a",

@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:tinypng:lead": {
-      "h": "7e23603c9bae",
-      "t": "Ein Shop braucht Hunderte kleine Produktfotos und ein gestochen scharfes Titelbild. Die Herausforderung: **die Details zu bewahren, die das Produkt verkaufen**, ohne die Seite zu verlangsamen."
+      "h": "3955039c6759",
+      "t": "Können Sie TinyPNG ersetzen und trotzdem **einen ganzen Stapel Produktfotos verkleinern**, oder müssen Sie die Qualität jedes Bildes einzeln anpassen?"
     },
     "alt:tinypng:overview": {
       "h": "a9387df443bc",
@@ -245,12 +245,12 @@
       "t": "**Die Entwicklung wirkt ins Stocken geraten.** Der Hauptcode von Squoosh wurde seit August 2024 nicht mehr geändert, und ein Nutzer meint, es wirke aufgegeben."
     },
     "alt:tinypng:app:squoosh.rev.q[0].text": {
-      "h": "e8c69a5f97e5",
-      "t": "Ich liebe Squoosh! Es ist eine der wenigen PWAs, die ich installiert habe und regelmäßig nutze."
+      "h": "dfd90e783304",
+      "t": "squoosh ist ziemlich gut, wenn Sie das letzte bisschen herausholen oder verschiedene Formate vergleichen möchten"
     },
     "alt:tinypng:app:squoosh.rev.q[0].source": {
-      "h": "c129f189b2ed",
-      "t": "Hacker News, 2025"
+      "h": "851acb668940",
+      "t": "Blocs Forum, 2025"
     },
     "alt:tinypng:app:squoosh.rev.q[1].text": {
       "h": "47b94da9e95a",
@@ -357,8 +357,8 @@
       "t": "Wird als PNG gespeichert"
     },
     "alt:tinypng:compat.table.row[0].c[2]": {
-      "h": "a3ff7f2e717c",
-      "t": "Speichert JPG, PNG, WebP oder ICO. Ein SVG wird als PNG-Bild ausgegeben und lässt sich daher nicht beliebig vergrößern."
+      "h": "159b3f482c64",
+      "t": "Speichert als JPG, PNG, WebP oder ICO. **Ein SVG wird als PNG-Bild gespeichert** und lässt sich daher nicht unbegrenzt vergrößern."
     },
     "alt:tinypng:compat.table.row[1].c[0]": {
       "h": "9648b522dfb9",

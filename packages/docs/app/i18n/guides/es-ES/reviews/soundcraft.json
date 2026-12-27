@@ -25,8 +25,8 @@
       "t": "**Sí, si has usado Pro Tools.** SoundCraft está organizado de la misma forma, con una línea de tiempo para montar el audio y un mezclador aparte para ajustar los niveles.\n\nSi vienes de Audacity, prepárate para una curva de aprendizaje. Al principio intimida, hasta que ves que cada voz y cada pieza musical tienen la misma pista con los mismos pocos controles."
     },
     "rev:soundcraft:result": {
-      "h": "2ab7be503dc0",
-      "t": "El maximizador puede subir un episodio con poco volumen hasta alcanzar un nivel de sonoridad determinado, el último paso para la mayoría de los pódcast.\n\nSoundCraft solo muestra la sonoridad después de exportar, así que compruébala entonces y vuelve a ajustar si hace falta."
+      "h": "984dd7efade6",
+      "t": "**El maximizador puede ajustar un episodio con poco volumen a un nivel de sonoridad establecido**, que es el último paso para la mayoría de los pódcast.\n\nSoundCraft solo muestra la sonoridad después de exportar, así que revísala ahí y vuelve a ajustarla si hace falta."
     },
     "rev:soundcraft:snag": {
       "h": "ba1a336365e5",
@@ -37,8 +37,8 @@
       "t": "Funciones"
     },
     "rev:soundcraft:tradeoff": {
-      "h": "5df3ab981b80",
-      "t": "SoundCraft mezcla mejor de lo que repara.\n\n**Tiene un de-esser y una puerta de ruido, pero nada que aprenda cómo suena un ventilador o un zumbido y lo elimine.** La versión de Agent-Native tampoco puede grabar con un micrófono, así que graba y limpia el audio en otro sitio."
+      "h": "15195fc56c59",
+      "t": "**SoundCraft mezcla mejor de lo que repara.** Tiene un de-esser y una puerta de ruido, pero no una función que aprenda a reconocer el ruido de un ventilador o un zumbido y lo elimine.\n\nLa versión de Agent-Native tampoco puede grabar con un micrófono, así que graba y limpia el audio en otra aplicación."
     },
     "rev:soundcraft:takeaway": {
       "h": "2934548b9793",
@@ -49,8 +49,8 @@
       "t": "SoundCraft es un estudio de mezcla gratuito y de código abierto para terminar un programa a partir de voces y música limpias. Audition se diferencia en la recuperación de grabaciones con ruido y en las sesiones de equipo compartidas."
     },
     "rev:soundcraft:v.intro": {
-      "h": "ebb2484eca82",
-      "t": "SoundCraft es un estudio gratuito para mezclar voces y música, con un fader para cada pista. Audition también puede reparar una grabación defectuosa, así que dejar la suscripción depende de **lo limpias que estén tus grabaciones antes de empezar a mezclarlas**."
+      "h": "940de76235ec",
+      "t": "SoundCraft pone una mesa de mezclas completa en la pantalla, con un fader, ecualizador y compresor para cada voz. Audition también puede reparar una mala grabación, así que dejar la suscripción depende de **lo limpias que estén las grabaciones antes de empezar a mezclar**."
     },
     "rev:soundcraft:v.good[0]": {
       "h": "f6e58e06ff98",
@@ -189,8 +189,8 @@
       "t": "Transferencia sin probar"
     },
     "rev:soundcraft:compat.table.row[0].c[1]": {
-      "h": "152c384f4f62",
-      "t": "Conserve la sesión de Audition para mantener editables los cortes, fundidos y efectos. Exporte cada pista como WAV desde el mismo punto de inicio y compruebe la sincronización en SoundCraft. No hemos probado esa transferencia."
+      "h": "062294a7a87e",
+      "t": "Conserva la sesión de Audition para mantener los cortes, fundidos y efectos editables. Exporta cada pista como WAV desde el mismo punto de inicio y comprueba la sincronización en SoundCraft. No hemos probado esa transferencia."
     },
     "rev:soundcraft:compat.table.row[1].c[0]": {
       "h": "61391fa3ea30",
@@ -205,16 +205,16 @@
       "t": "No puede guardar en MP3"
     },
     "rev:soundcraft:compat.table.row[2].c[1]": {
-      "h": "90cec8b7bf4e",
-      "t": "SoundCraft abre MP3 y guarda en WAV, AIFF o FLAC. Necesitará otra app para crear el MP3 final."
+      "h": "2c087b4857d2",
+      "t": "SoundCraft abre archivos MP3 y guarda en formato WAV, AIFF o FLAC. **Otra aplicación crea el MP3 final.**"
     },
     "rev:soundcraft:compat.table.row[3].c[0]": {
       "h": "84f17e3f1886",
       "t": "En el Mac faltaron los últimos ~22 min"
     },
     "rev:soundcraft:compat.table.row[3].c[1]": {
-      "h": "6b12f2645409",
-      "t": "La misma grabación de 115 minutos conservó su duración completa en una sesión a 44.1 kHz, así que ajuste la sesión a la grabación."
+      "h": "7ec7953b080f",
+      "t": "La misma grabación de 115 minutos mantuvo su duración completa en una sesión de 44.1 kHz, así que **ajusta la sesión a la grabación**."
     },
     "rev:soundcraft:story:music-under-voice.heading": {
       "h": "607a1518a82d",
@@ -309,8 +309,8 @@
       "t": "¿Puede SoundCraft ejecutar mis plugins?"
     },
     "rev:soundcraft:qa[2][1]": {
-      "h": "c2d2dff4e801",
-      "t": "**Según su documentación, la aplicación de escritorio de su propio sitio debería ser compatible con VST3, CLAP y Audio Units.** No hemos probado ninguno en la versión de Agent-Native.\n\nComprueba tanto la reproducción como una exportación corta antes de contar con un complemento."
+      "h": "60e36dde275a",
+      "t": "**La aplicación de escritorio de su propio sitio debería admitir VST3, CLAP y Audio Units.** No hemos probado ningún complemento allí ni en la versión de Agent-Native.\n\nComprueba tanto la reproducción como una exportación breve antes de confiar en un complemento."
     },
     "rev:soundcraft:qa[2][2]": {
       "h": "c9ba9fa8ea83",
@@ -365,8 +365,8 @@
       "t": "SoundCraft no puede empaquetar una sesión como archivo OMF. Envíe archivos WAV independientes que empiecen en el mismo momento."
     },
     "rev:soundcraft:note:macros": {
-      "h": "8f98aa9012a1",
-      "t": "Audition puede procesar una carpeta de grabaciones de una sola vez. No se ha confirmado si SoundCraft puede hacer lo mismo."
+      "h": "92cf7820adc9",
+      "t": "Audition puede procesar una carpeta de grabaciones de una sola vez. SoundCraft puede ejecutar comandos guardados, pero no lo hemos probado con una carpeta."
     },
     "rev:soundcraft:note:sibilance": {
       "h": "60333f4f0a7c",

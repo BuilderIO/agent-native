@@ -5,12 +5,12 @@
       "t": "Compositor 리뷰 2027: Photoshop을 대체할 수 있을까요?"
     },
     "rev:compositor:edition": {
-      "h": "9aadc6b94d87",
-      "t": "2026년 12월 테스트 · Compositor 2.1.1, 일부 항목은 1.9.5로 확인 · Apple silicon, macOS 26 이상"
+      "h": "eb94f945afd4",
+      "t": "2026년 12월 검토 · Apple silicon, macOS 26 이상"
     },
     "rev:compositor:intro": {
-      "h": "5b02c3e6fe2c",
-      "t": "Photoshop을 사용해 보셨다면 왼쪽의 도구와 오른쪽의 레이어가 익숙하실 거예요. Compositor는 그림을 더 넓게 볼 수 있습니다."
+      "h": "e0c9a210c64f",
+      "t": "오늘 바로 인쇄할 수 있는 포스터라도 다음 달에는 **Photoshop에서 한 번 더 수정해야 할 수 있습니다**. 색상, 글자, 레이어가 편집 과정을 거쳐도 그대로 유지될까요?"
     },
     "rev:compositor:choice": {
       "h": "8b24839d118a",
@@ -45,20 +45,20 @@
       "t": "기능"
     },
     "rev:compositor:tradeoff": {
-      "h": "6b2676564169",
-      "t": "Compositor는 텍스트, 레이어, 마스크, 색상 조정을 지원합니다. **원본 프로젝트를 보관하세요.** Photoshop 사본에서는 텍스트가 픽셀로 바뀌고 Curves 같은 조정 레이어가 사라집니다."
+      "h": "27d77016764d",
+      "t": "**수정할 수 있도록 원본 프로젝트를 보관하세요.** Compositor에서는 텍스트, 레이어, 마스크, 색상 조정을 편집할 수 있지만, Photoshop 사본을 만들면 텍스트가 픽셀로 변환되고 Curves 같은 조정 레이어가 사라집니다."
     },
     "rev:compositor:takeaway": {
-      "h": "8a48fb5243e0",
-      "t": "**Mac에서 직접 그래픽을 만들려면 Compositor를 선택하세요.** 같은 프로젝트를 팟캐스트 표지나 투어 포스터 시리즈에 재사용하고 새 이미지를 내보낼 수 있습니다.\n\n**고객의 PSD를 돌려보내기 전에 하나씩 확인하세요.** 텍스트가 픽셀로 바뀌고 색상이나 글자가 달라질 수 있습니다."
+      "h": "1ccac4b0730f",
+      "t": "Apple silicon을 탑재하고 macOS 26 이상을 실행하는 Mac에서 **직접 그래픽을 만들려면 Compositor를 선택하세요**. 같은 .comp 프로젝트를 팟캐스트 표지나 투어 포스터마다 재사용하고 새 PNG로 내보낼 수 있습니다.\n\n**클라이언트의 PSD는 모두 확인한 후 돌려보내세요.** Compositor는 PSD를 내보낼 때 텍스트를 픽셀로 변환하고, 조정 레이어를 제외하며, Smart Objects를 병합합니다. 가져올 때 색상이나 글자가 달라질 수도 있습니다.\n\n**레이어가 있는 PSD를 주고받거나** 액션, UXP 패널, 구형 Mac에 의존한다면 Photoshop을 계속 사용하세요. Windows, Linux 또는 브라우저 편집기가 필요하다면 PhotoCraft를 사용해 보세요."
     },
     "rev:compositor:desc": {
       "h": "4d008dba801d",
       "t": "Compositor는 최신 Mac을 사용하고, 간단한 사진 편집기로 이미지를 편집해 주로 공유하는 분에게 잘 맞습니다. 레이어가 포함된 PSD 파일을 주고받는다면 Photoshop을 계속 사용하세요."
     },
     "rev:compositor:v.intro": {
-      "h": "edb7f99ddeb2",
-      "t": "**최근 Mac에서 계속 수정할 포스터와 표지를 만든다면 Compositor가 잘 맞습니다.** Photoshop 사용자에게 레이어를 넘겨야 한다면 일부 레이어는 더 이상 편집할 수 없습니다."
+      "h": "e0c9a210c64f",
+      "t": "오늘 바로 인쇄할 수 있는 포스터라도 다음 달에는 **Photoshop에서 한 번 더 수정해야 할 수 있습니다**. 색상, 글자, 레이어가 편집 과정을 거쳐도 그대로 유지될까요?"
     },
     "rev:compositor:v.good[0]": {
       "h": "62e667f35c5d",
@@ -101,16 +101,16 @@
       "t": "리비에라 해안선 뒤에서 해가 왼쪽으로 이동한 Compositor 화면"
     },
     "rev:compositor:perf": {
-      "h": "82bfc4e4e2fe",
-      "t": "**Mac에서 세 작업 모두 Compositor가 더 빨랐습니다.** 전체 크기 PNG를 내보낼 때 차이가 가장 컸습니다(PhotoCraft 약 3.3초, Compositor 약 1.6초). 604 MB PSD를 여는 시간은 차이가 더 작았고(PhotoCraft 약 3.1초, Compositor 약 2.6초), 레이어가 있는 PSD를 저장할 때는 더 줄었습니다(PhotoCraft 약 4.2초, Compositor 약 3.9초).\n\nPhotoCraft 점수는 74.66으로 B(75)에 조금 못 미쳤으니, 등급 차이에 큰 의미를 두지는 마세요. Compositor에서는 타이머가 그림이 준비됐다고 기록한 순간에도 열기 대화상자의 희미한 흔적이 사라지는 중이었습니다. 실제 열기 시간은 약 53 ms 더 짧게 측정됐을 수 있으며, 그랬다면 PhotoCraft 등급은 B였을 수도 있습니다. 두 편집기 모두 PNG, PSD 미리보기, 세 개의 래스터 레이어에서 모든 픽셀을 그대로 유지했습니다. 단순한 이미지 레이어로 진행한 테스트라 텍스트, 마스크, 효과를 편집 가능한 상태로 유지하는지는 알 수 없습니다. Photoshop은 아직 시간을 재지 않았습니다. 예행 테스트에서 Photoshop 창이 앞에 있는지 확인하지 못해, 시간 측정은 시작하지 않았습니다."
+      "h": "d0aa3c5b962d",
+      "t": "**Mac에서 세 가지 작업 모두 Compositor가 더 빨랐습니다.** 차이가 가장 뚜렷했던 작업은 전체 크기 PNG 내보내기였습니다. PhotoCraft의 약 3.3초에 비해 Compositor는 약 1.6초였습니다. 604 MB PSD 열기는 차이가 더 적었고(약 2.6초와 3.1초), 레이어가 있는 PSD 저장은 그보다도 차이가 적었습니다(약 3.9초와 4.2초).\n\nPhotoCraft는 74.66점을 받아 B(75점)에 조금 못 미쳤으므로, 등급 차이에 큰 의미를 두지 마세요. Compositor에서는 타이머가 그림을 준비된 것으로 기록했을 때 열기 대화상자의 희미한 흔적이 아직 사라지는 중이었습니다. 열기 시간은 최대 약 53 ms 짧게 측정됐을 수 있으며, 그렇다면 PhotoCraft의 등급은 B일 수도 있습니다.\n\n두 편집기 모두 PNG, PSD 미리보기, 세 raster 레이어의 픽셀을 그대로 유지했습니다. 단순한 이미지 레이어로 테스트했으므로 텍스트, 마스크, 효과를 편집 가능한 상태로 유지하는지는 확인하지 않았습니다.\n\n이 비교를 위한 Photoshop 시간 측정은 아직 끝나지 않았습니다."
     },
     "rev:compositor:method[0][0]": {
       "h": "1c48a9b2eb7d",
       "t": "Photoshop은 자체 파일 형식의 기준이므로 별도로 테스트하지 않았습니다. 종합 등급은 만점으로 계산했습니다."
     },
     "rev:compositor:method[1][0]": {
-      "h": "4f8ae66179af",
-      "t": "샘플 PSD와 저장된 사본, 배경 제거, 개체 제거, 우주 사진, 도시 이름을 Compositor 2.1.1로 확인했습니다. 테스트한 앱은 오프라인으로 실행했고 업데이트 확인과 ChatGPT 및 Claude 설정 접근을 껐습니다. 해를 옮기고 포스터를 Photoshop으로 다시 보내고 저장된 프로젝트를 다시 여는 작업에는 이런 제한이 없는 버전 1.9.5를 사용했습니다."
+      "h": "946026c6b0b6",
+      "t": "샘플 PSD와 저장한 사본, 오려낸 이미지, 개체 제거, 우주 사진, 도시 이름 작업에는 Compositor 2.1.1을 사용했습니다. 업데이트 확인과 ChatGPT 및 Claude 설정 접근을 끈 상태로 오프라인에서 실행했습니다. Apple silicon Mac에서 Compositor 2.1.1로 공개된 Pixelmator Pro (.pxd) 파일 10개를 열어 보았지만, 모두 열리지 않았습니다. 태양 이동, 포스터를 Photoshop으로 다시 보내기, 저장한 프로젝트 다시 열기에는 이런 제한이 없는 버전 1.9.5를 사용했습니다."
     },
     "rev:compositor:method[2][0]": {
       "h": "50bcea770e22",
@@ -153,8 +153,8 @@
       "t": "수정 작업에는 Compositor 프로젝트 원본을 보관하고, 완성된 그래픽은 PNG로 보내세요. 가져오거나 Photoshop으로 다시 보내는 PSD는 하나씩 확인하세요."
     },
     "rev:compositor:compat.table.caption": {
-      "h": "787d5987eda5",
-      "t": "템플릿 확인(파일 19개)은 Compositor 1.9.5로, 작은 샘플 PSD 확인(26개 중 22개)은 2.1.1로 진행했습니다. 작은 샘플은 Photoshop 기능이 각각 제대로 보이는지 확인하며, 대형 프로젝트의 열기 결과를 보여 주지는 않습니다."
+      "h": "0a0bf2aa3b9c",
+      "t": "작은 PSD 파일 22개는 각각 Photoshop 기능 하나만 따로 확인할 수 있도록 구성했습니다. 원본 26개 중 32비트 파일 3개와 아트보드 1개는 제외했습니다."
     },
     "rev:compositor:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -169,32 +169,56 @@
       "t": "19개 중 10개 통과"
     },
     "rev:compositor:compat.table.row[0].c[1]": {
-      "h": "041b72942535",
-      "t": "템플릿 19개 중 10개는 Compositor 1.9.5와 Photoshop에서 수정 사항이 유지된 상태로 제대로 보였습니다. 7개에서는 질감이나 음영이 사라졌고 2개에서는 색상이 달라졌습니다."
+      "h": "ff3413f9a6fd",
+      "t": "템플릿 19개 중 10개는 Compositor에서 본 모습과 편집 내용을 유지한 채 Photoshop에서 다시 열었을 때의 모습이 모두 괜찮았습니다. **7개는 질감이나 음영이 사라졌고**, 2개는 색상이 달라졌습니다."
     },
     "rev:compositor:compat.table.row[1].c[0]": {
       "h": "997503d55a90",
       "t": "22개 중 10개가 제대로 보임"
     },
     "rev:compositor:compat.table.row[1].c[1]": {
-      "h": "ce4371d64f9d",
-      "t": "색상 조정부터 확인하세요. Compositor 2.1.1은 Brightness/Contrast, Exposure, Invert, Threshold 레이어를 건너뛰었습니다. Curves는 눈에 띄는 차이를 만들지 않았습니다. 32비트 파일 3개와 아트보드 1개는 제외했습니다."
+      "h": "734af7edea46",
+      "t": "**먼저 색상 조정 레이어를 확인하세요.** Compositor는 Brightness/Contrast, Exposure, Invert, Threshold 레이어를 적용하지 않았고, Curves도 눈에 띄는 차이를 만들지 않았습니다."
     },
     "rev:compositor:compat.table.row[2].c[0]": {
       "h": "d3405af2f065",
       "t": "10개 중 9개가 제대로 보임"
     },
     "rev:compositor:compat.table.row[2].c[1]": {
-      "h": "f7b45dae8268",
-      "t": "2.1.1에서 빈 레이어를 추가한 뒤에도 10개 중 9개가 Photoshop에서 제대로 보였습니다. 이 중 5개는 편집하기 어려워졌습니다. 별도의 포스터에서는 버전 1.9.5가 텍스트를 픽셀로 바꿨습니다."
+      "h": "db41207192a8",
+      "t": "사본 10개 중 9개는 빈 레이어를 추가한 뒤 Photoshop에서 다시 열어도 괜찮아 보였지만, 그중 5개는 편집하기가 더 어려워졌습니다. 별도의 포스터에서는 Compositor가 **텍스트를 픽셀로 변환했습니다**."
     },
     "rev:compositor:compat.table.row[3].c[0]": {
       "h": "8cd8a2e671f9",
       "t": "편집 가능한 상태 유지"
     },
     "rev:compositor:compat.table.row[3].c[1]": {
-      "h": "37126210040a",
-      "t": "1.9.5에서 닫았다가 다시 열어도 제목과 레이어를 편집할 수 있었습니다."
+      "h": "e137d6ce385d",
+      "t": "프로젝트를 다시 열어도 제목과 레이어를 계속 편집할 수 있었습니다."
+    },
+    "rev:compositor:compat.table.row[4].c[0]": {
+      "h": "2f749ee83f42",
+      "t": "시도한 10개 파일 모두 열지 못함"
+    },
+    "rev:compositor:compat.table.row[4].c[1]": {
+      "h": "e272a76f2fd2",
+      "t": "Compositor는 지원 형식에 PXD가 없으며, 시도한 파일 10개를 하나도 읽지 못했습니다. Pixelmator Pro에서 먼저 **PNG 또는 PSD로 내보내세요**."
+    },
+    "rev:compositor:story:daily-editing.heading": {
+      "h": "28dffc89b9c5",
+      "t": "포스터 작업은 어디까지 잘 되고, 어떤 점이 아쉬울까요?"
+    },
+    "rev:compositor:story:daily-editing.b[0].t[0]": {
+      "h": "3805c4fa8f4f",
+      "t": "**Compositor는 자체 .comp 형식으로 보관하는 레이어 기반 Mac 그래픽 작업에 적합합니다.** 프로젝트를 다시 열어도 제목, 레이어, 마스크를 편집할 수 있으며, Mac 속도 측정에서는 레이어가 있는 대용량 파일을 PhotoCraft보다 빠르게 열고 내보냈습니다."
+    },
+    "rev:compositor:story:daily-editing.b[1].t[0]": {
+      "h": "06bcceb9ddcc",
+      "t": "버그 트래커에서 사용자들은 일상적인 불편을 보고했습니다. 글자 크기나 자간을 바꾸면 선택한 단어만이 아니라 텍스트 레이어 전체에 적용되고, 영어가 아닌 키보드에서는 단축키가 작동하지 않으며, 선택 영역을 해제하거나 활성 레이어를 바꾸는 데 어려움이 있었다고 합니다."
+    },
+    "rev:compositor:story:daily-editing.b[2].t[0]": {
+      "h": "875abf46660e",
+      "t": "Compositor는 Photoshop 액션을 실행하거나 UXP 플러그인을 불러올 수 없으며, 가져온 Smart Objects를 일반 픽셀로 변환합니다. Agent-Native에서는 선택 사항인 Compare edits 모드가 저장된 이미지나 .comp Quick Look 미리보기에 전후 비교 구분선을 추가합니다."
     },
     "rev:compositor:story:cutouts.heading": {
       "h": "fd2eff02ddbb",
@@ -265,8 +289,8 @@
       "t": "에 사용합니다."
     },
     "rev:compositor:story:connecting-chatgpt-or-claude.b[2].t[0]": {
-      "h": "230a09b8fed7",
-      "t": "이 리뷰의 다른 모든 작업은 둘 중 어느 쪽에도 연결하지 않고 할 수 있습니다."
+      "h": "fe2fda284dbe",
+      "t": "둘 다 연결하지 않고도 이 리뷰의 나머지 모든 작업을 할 수 있습니다. Agent-Native Store 버전은 MCP 자동화를 끄고 별도의 설정 폴더를 사용하지만, macOS가 Compositor의 다른 사본과 최근 파일을 공유할 수는 있습니다."
     },
     "rev:compositor:story:removing-objects.heading": {
       "h": "b83528ebdc88",
@@ -291,6 +315,18 @@
     "rev:compositor:story:removing-objects.b[2].img[2].alt": {
       "h": "a534ea626cee",
       "t": "Compositor에서 사막 땅으로 채워진 버스 자리. 언덕이 날카롭게 끊겼고 하늘에 옅고 번진 자국이 남았습니다"
+    },
+    "rev:compositor:story:removing-objects.credit[0]": {
+      "h": "3198150cc692",
+      "t": "Pablo Garcia Saldaña"
+    },
+    "rev:compositor:story:removing-objects.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:compositor:story:removing-objects.credit[2]": {
+      "h": "5ff11ab00565",
+      "t": "CC0 1.0"
     },
     "rev:compositor:qa[0][0]": {
       "h": "78393e6132a2",
@@ -364,6 +400,42 @@
       "h": "b7e4ca5a40d2",
       "t": "Hacker News, 2024년 7월 8일"
     },
+    "rev:compositor:note:open-psd": {
+      "h": "ab7a780f43a3",
+      "t": "Compositor는 샘플 PSD 26개 중 23개를 열었고, 32비트 파일 3개는 열지 못했습니다. 일부 색상 조정은 건너뛰었고, 나머지는 Photoshop과 다르게 표시했습니다."
+    },
+    "rev:compositor:note:masks": {
+      "h": "a0236c4642f3",
+      "t": "두 프로그램 모두 레이어 마스크를 지원합니다. Compositor는 Photoshop 레이어 마스크를 가져오며 마스크 연결 설정도 유지합니다."
+    },
+    "rev:compositor:note:curves": {
+      "h": "8dd0547367bf",
+      "t": "Compositor의 코드는 Curves 조정을 읽지만, 샘플 파일에서는 눈에 띄는 변화가 없었습니다. 내보낸 PSD에는 조정 레이어도 포함하지 않습니다."
+    },
+    "rev:compositor:note:smart-filters": {
+      "h": "9055b0177b27",
+      "t": "Photoshop에서는 Smart Objects와 필터를 편집 가능한 상태로 유지합니다. Compositor는 가져온 Smart Objects를 일반 픽셀 레이어로 변환합니다."
+    },
+    "rev:compositor:note:history": {
+      "h": "ef4a7290d06a",
+      "t": "Photoshop에서는 History 패널에서 스냅샷을 다시 확인할 수 있습니다. Compositor는 현재 세션의 실행 취소 기록을 유지합니다."
+    },
+    "rev:compositor:note:divider": {
+      "h": "303d40134bf2",
+      "t": "Photoshop에는 View > Quick Compare가 포함되어 있습니다. Agent-Native에서는 선택 사항인 Compare edits 모드가 저장된 두 이미지 또는 프로젝트 미리보기 사이에 드래그할 수 있는 구분선을 추가합니다."
+    },
+    "rev:compositor:note:psd-handoff": {
+      "h": "ddeb52ad164b",
+      "t": "Compositor는 PSD를 내보낼 때 마스크를 유지하지만, 텍스트를 픽셀로 변환하므로 Photoshop에서 문구를 다시 편집할 수 없습니다."
+    },
+    "rev:compositor:note:actions": {
+      "h": "8b2107aa06f2",
+      "t": "Photoshop은 일괄 작업에 .atn 액션 세트를 실행합니다. Compositor는 Photoshop 액션을 실행할 수 없습니다."
+    },
+    "rev:compositor:note:plugins": {
+      "h": "9239f3f2dfe8",
+      "t": "Photoshop에서는 UXP 플러그인 패널을 사용할 수 있습니다. Compositor는 Photoshop UXP 패널을 실행할 수 없습니다."
+    },
     "rev:compositor:st:color-adjustments.heading": {
       "h": "a45eb3791b87",
       "t": "Photoshop의 색상이 옮긴 뒤에도 유지되나요?"
@@ -381,16 +453,16 @@
       "t": "**게시하기 전에 각 줄의 마지막 글자를 확인하세요.** 글꼴이 설치되어 있어도 Compositor는 화면과 내보낸 파일에서 NICE를 NIC로, LYON을 LYO로 표시했습니다.\n\nPhotoshop과 PhotoCraft에서는 두 단어가 모두 온전히 표시됐습니다. 글자가 많은 포스터에는 먼저 PhotoCraft를 사용해 보세요."
     },
     "rev:compositor:st:template-test.advice": {
-      "h": "111b73c8d6d5",
-      "t": "글자가 빠졌다면 텍스트 상자를 더 넓혀 보세요. 저희는 이렇게 해서 글자를 다시 표시했지만, 단어를 다시 가운데에 맞춰야 했습니다. 포스터 한 장에서는 빠르게 해결할 수 있지만, 여러 장에 적용하면 시간이 오래 걸립니다."
+      "h": "6e1fa292a121",
+      "t": "텍스트 상자를 넓히자 빠졌던 글자가 돌아왔지만, 단어를 다시 가운데에 맞춰야 했습니다. 포스터 한 장이면 금방 고칠 수 있지만, 여러 장이면 시간이 더 걸립니다."
     },
     "rev:compositor:st:template-test.evidence": {
       "h": "e71770fb5ef9",
       "t": "텍스트 레이어와 내보낸 결과 비교"
     },
     "orig:photoshop:plans": {
-      "h": "f62b7c325b25",
-      "t": "Adobe Photography 플랜에는 Photoshop과 Lightroom이 포함됩니다. 미국에서 연간 플랜을 월별로 결제하면 월 $19.99입니다. Lightroom을 쓰려고 이 플랜을 유지한다면 편집기를 바꿔도 비용을 아낄 수 없습니다. 가격은 2026년 12월에 확인했습니다."
+      "h": "203c94b75c74",
+      "t": "Adobe Photography 플랜에는 Photoshop과 Lightroom이 포함되며, 미국에서는 연간 약정으로 매월 청구할 때 **월 $19.99**입니다.\n\nLightroom을 사용하기 위해 이 플랜을 유지한다면, 사진 편집 앱을 바꿔도 비용을 아낄 수 없습니다. 가격은 2026년 12월에 확인했습니다."
     },
     "orig:photoshop:guideLink": {
       "h": "90710b6964b9",
@@ -417,16 +489,16 @@
       "t": "그리기와 디지털 페인팅을 할 때"
     },
     "orig:photoshop:perf.summary": {
-      "h": "82bfc4e4e2fe",
-      "t": "**Mac에서 세 작업 모두 Compositor가 더 빨랐습니다.** 전체 크기 PNG를 내보낼 때 차이가 가장 컸습니다(PhotoCraft 약 3.3초, Compositor 약 1.6초). 604 MB PSD를 여는 시간은 차이가 더 작았고(PhotoCraft 약 3.1초, Compositor 약 2.6초), 레이어가 있는 PSD를 저장할 때는 더 줄었습니다(PhotoCraft 약 4.2초, Compositor 약 3.9초).\n\nPhotoCraft 점수는 74.66으로 B(75)에 조금 못 미쳤으니, 등급 차이에 큰 의미를 두지는 마세요. Compositor에서는 타이머가 그림이 준비됐다고 기록한 순간에도 열기 대화상자의 희미한 흔적이 사라지는 중이었습니다. 실제 열기 시간은 약 53 ms 더 짧게 측정됐을 수 있으며, 그랬다면 PhotoCraft 등급은 B였을 수도 있습니다. 두 편집기 모두 PNG, PSD 미리보기, 세 개의 래스터 레이어에서 모든 픽셀을 그대로 유지했습니다. 단순한 이미지 레이어로 진행한 테스트라 텍스트, 마스크, 효과를 편집 가능한 상태로 유지하는지는 알 수 없습니다. Photoshop은 아직 시간을 재지 않았습니다. 예행 테스트에서 Photoshop 창이 앞에 있는지 확인하지 못해, 시간 측정은 시작하지 않았습니다."
+      "h": "d0aa3c5b962d",
+      "t": "**Mac에서 세 가지 작업 모두 Compositor가 더 빨랐습니다.** 차이가 가장 뚜렷했던 작업은 전체 크기 PNG 내보내기였습니다. PhotoCraft의 약 3.3초에 비해 Compositor는 약 1.6초였습니다. 604 MB PSD 열기는 차이가 더 적었고(약 2.6초와 3.1초), 레이어가 있는 PSD 저장은 그보다도 차이가 적었습니다(약 3.9초와 4.2초).\n\nPhotoCraft는 74.66점을 받아 B(75점)에 조금 못 미쳤으므로, 등급 차이에 큰 의미를 두지 마세요. Compositor에서는 타이머가 그림을 준비된 것으로 기록했을 때 열기 대화상자의 희미한 흔적이 아직 사라지는 중이었습니다. 열기 시간은 최대 약 53 ms 짧게 측정됐을 수 있으며, 그렇다면 PhotoCraft의 등급은 B일 수도 있습니다.\n\n두 편집기 모두 PNG, PSD 미리보기, 세 raster 레이어의 픽셀을 그대로 유지했습니다. 단순한 이미지 레이어로 테스트했으므로 텍스트, 마스크, 효과를 편집 가능한 상태로 유지하는지는 확인하지 않았습니다.\n\n이 비교를 위한 Photoshop 시간 측정은 아직 끝나지 않았습니다."
     },
     "orig:photoshop:perf.scope": {
       "h": "548f7bbb1897",
       "t": "604 MB 3레이어 PSD 하나로 세 작업을 세 차례 진행한 중앙값 · 2026년 12월 26일"
     },
     "orig:photoshop:perf.method": {
-      "h": "2ce38c780ded",
-      "t": "2026년 12월 26일, 같은 Mac mini(M4, 10코어, 메모리 16 GB, macOS 26.6.2, 1920 × 1080 디스플레이)에서 Compositor 1.9.5 (build 91)는 Mac 앱으로, PhotoCraft 0.24.6은 Google Chrome 159.0.8154.113에서 웹 버전으로 실행했습니다. 두 앱은 같은 Mac에서 번갈아 실행하지 않고 각각 별도 세션으로 오프라인 실행했습니다. 이 페이지의 일부 기능 확인에 사용한 Compositor 2.1.1은 시간 측정을 하지 않았습니다. 예행 테스트 후 각 앱에서 압축되지 않은 합성 8192 × 6144 RGB PSD(604 MB), 불투명한 8비트 래스터 레이어 세 개를 세 차례씩 측정하고 각 작업의 중간값을 기록했습니다. PhotoCraft의 각 차례를 시작하기 전에 Folder 창을 같은 상태로 맞췄습니다. 열기 시간은 파일 선택 창에서 파일을 확인한 순간부터 캔버스가 마지막으로 다시 그려지고 가운데 레이어를 클릭해 편집기가 반응하는 것을 확인할 때까지 측정했습니다. PhotoCraft의 메모리 확인 메시지를 처리하는 시간도 포함했습니다. Compositor에서는 타이머가 그림이 준비됐다고 기록한 순간에도 열기 대화상자의 희미한 흔적이 사라지는 중이었습니다. 실제 열기 시간은 약 53 ms 더 짧게 측정됐을 수 있으며, 그랬다면 PhotoCraft 등급은 B였을 수도 있습니다. PNG 내보내기와 레이어가 있는 PSD 저장은 명령 실행부터 파일 변경이 끝날 때까지 측정했습니다. 경로 입력과 5초 안정성 확인은 포함하지 않았습니다. 시간을 확인하기 전에 완성된 이미지를 모두 직접 살펴보고 PNG, PSD 미리보기, 세 레이어의 모든 픽셀을 검증했습니다. Photoshop은 아직 시간을 재지 않았습니다. 예행 테스트에서 Photoshop 창이 앞에 있는지 확인하지 못해, 시간 측정은 시작하지 않았습니다."
+      "h": "633b1551962e",
+      "t": "2026년 12월 26일, 같은 Mac mini(M4, 10코어, 메모리 16 GB, macOS 26.6.2, 디스플레이 1920 × 1080)에서 Compositor 1.9.5 (build 91)를 Mac 앱으로, PhotoCraft 0.24.6을 Google Chrome 159.0.8154.113에서 웹 앱으로 실행했습니다. 두 앱은 같은 Mac에서 번갈아 실행하지 않고 별도 세션으로 오프라인 실행했습니다. 이 페이지의 일부 기능 확인에 사용한 Compositor 2.1.1은 측정하지 않았습니다. 사전 연습 후, 압축되지 않은 8192 × 6144 RGB PSD(604 MB, 불투명한 8비트 raster 레이어 3개)를 사용해 앱마다 세 차례 측정했고, 각 작업의 중간값을 기록했습니다. PhotoCraft를 측정할 때마다 Folder 창을 같은 시작 상태로 맞췄습니다. 파일 선택기에서 파일을 확인한 시점부터 마지막으로 캔버스가 다시 그려지고 가운데 레이어를 클릭해 편집기가 반응하는지 확인할 때까지 열기 시간을 쟀습니다. PhotoCraft의 메모리 확인 메시지도 측정에 포함했습니다. Compositor에서는 타이머가 그림을 준비된 것으로 기록했을 때 열기 대화상자의 희미한 흔적이 아직 사라지는 중이었습니다. 열기 시간은 최대 약 53 ms 짧게 측정됐을 수 있으며, 그렇다면 PhotoCraft의 등급은 B일 수도 있습니다. PNG 내보내기와 레이어가 있는 PSD 저장은 명령을 실행한 시점부터 파일 변경이 끝날 때까지 측정했습니다. 경로 입력과 5초 안정성 확인은 제외했습니다. 측정 시간을 확인하기 전에 완성된 이미지를 모두 직접 살펴봤으며, PNG, PSD 미리보기, 세 레이어의 모든 픽셀을 검증했습니다. 이 비교를 위한 Photoshop 시간 측정은 아직 끝나지 않았습니다."
     },
     "orig:photoshop:perf.limits": {
       "h": "98038099b289",
@@ -584,9 +656,21 @@
       "h": "005e74d618b4",
       "t": "PhotoCraft에서 거칠고 반복된 바위 무늬로 덮인 버스"
     },
+    "orig:photoshop:st:compositor-removing-objects.credit[0]": {
+      "h": "3198150cc692",
+      "t": "Pablo Garcia Saldaña"
+    },
+    "orig:photoshop:st:compositor-removing-objects.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:photoshop:st:compositor-removing-objects.credit[2]": {
+      "h": "5ff11ab00565",
+      "t": "CC0 1.0"
+    },
     "gr:reviews/compositor:Adobe Photoshop:Performance.s": {
-      "h": "d0cc62867682",
-      "t": "아직 Photoshop의 시간을 측정하지 않았습니다. 리허설에서 Photoshop 창이 앞에 있는지 확인하지 못해 시간 측정 라운드를 시작하지 않았습니다."
+      "h": "aed4a2a5c83d",
+      "t": "이 비교를 위한 Photoshop 시간 측정은 아직 끝나지 않았습니다."
     },
     "gr:reviews/compositor:Adobe Photoshop:Performance.st": {
       "h": "51e3a01219f2",

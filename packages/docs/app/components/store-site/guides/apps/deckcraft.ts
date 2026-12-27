@@ -12,7 +12,7 @@ export const deckcraft: AppGuide = {
     "DeckCraft is a free, open-source editor for talks you write yourself, with tabs, thumbnails and speaker notes where PowerPoint puts them. Video in a talk and complex animations need rehearsal, and the web edition can’t use fonts installed on your computer.",
   edition:
     "DeckCraft 0.20.0 for Mac, tested in December 2026. Get installs the web edition.",
-  choice: "A free, open-source PowerPoint alternative",
+  choice: "A free, open-source Microsoft PowerPoint alternative",
   reason:
     "DeckCraft puts tabs and speaker notes where PowerPoint users expect them. **Rehearse with your own slides** because fonts and animations can change.",
   window: {
@@ -22,16 +22,16 @@ export const deckcraft: AppGuide = {
     alt: "A travel slideshow in DeckCraft, with slide thumbnails on the left and the title slide open in the middle",
   },
   slides: [
-    clipSlide(deckcraftSorterClip),
     {
       src: "/store-preview/guides/powerpoint/cover-deckcraft.webp",
       alt: "The NASA cover slide in DeckCraft.",
     },
+    clipSlide(deckcraftSorterClip),
   ],
-  originalLead: "/store-preview/guides/powerpoint/galaxy-powerpoint.webp",
+  originalLead: "/store-preview/guides/powerpoint/cover-powerpoint.webp",
   verdict: {
     intro:
-      "DeckCraft puts familiar PowerPoint tools in a free slide editor. Will a company deck **keep its custom fonts and animations** on the computer you present from?",
+      "Will your PowerPoint deck **keep its custom fonts and animations** when you present it in DeckCraft?",
     good: [
       "**Everyday edits take little searching.** You can rewrite a heading on the slide and rearrange the talk in the slide sorter.",
       "**Your speaking notes are in reach.** They sit just below the slide as you write, so you can move a long explanation off the screen.",
@@ -45,9 +45,9 @@ export const deckcraft: AppGuide = {
     ],
   },
   headline: "Will PowerPoint users feel at home?",
-  body: "**The slide sorter and notes pane work much like PowerPoint’s.** Drag a slide into place, then click its heading to rewrite it.",
+  body: "**The slide sorter works much like PowerPoint’s.** Drag slides into order, then open a slide to edit its title or add speaker notes below it.",
   result:
-    "When you’re cutting a talk for time, you can hide a slide without deleting it. Keep the longer explanation in the notes below the slide.",
+    "If you have ten minutes instead of twenty, hide the slides you can skip. They’ll still be in the deck for the longer talk.",
   snag: "Check the layout on the computer you’ll present from. Some slides looked different here even though the edits made it back to PowerPoint.",
   comparison: "Features",
   tradeoff:
@@ -63,8 +63,8 @@ export const deckcraft: AppGuide = {
         {
           app: "PowerPoint file (.pptx)",
           cells: [
-            { status: "partial", text: "12 of 19 files looked right" },
-            "We checked five slides per deck. All 19 decks kept our edit in PowerPoint and 18 looked right there.",
+            { status: "partial", text: "12 of 19 looked right in both apps" },
+            "All 19 kept the edit and 18 looked right back in PowerPoint. The grade also counts how the same five slides per deck looked in DeckCraft’s web editor.",
           ],
         },
         {
@@ -72,16 +72,16 @@ export const deckcraft: AppGuide = {
           cells: [
             {
               status: "partial",
-              text: "DeckCraft’s own tests: data can be lost",
+              text: "Chart data can be lost",
             },
-            "Editing the chart can **remove the Excel workbook behind it**, so the data stops being editable.",
+            "In DeckCraft’s own tests, editing a chart could **remove the embedded Excel workbook**, leaving colleagues unable to change the numbers.",
           ],
         },
         {
           app: "Legacy PowerPoint file (.ppt)",
           cells: [
             { status: "partial", text: "Opens with losses" },
-            "**Animations and links can be lost**. Convert important ones in PowerPoint first.",
+            "**Animations and links can be lost.** Convert important .ppt files to .pptx in PowerPoint first.",
           ],
         },
       ],
@@ -93,7 +93,7 @@ export const deckcraft: AppGuide = {
     },
   },
   takeaway:
-    "**Choose DeckCraft for talks you write yourself** if you can rehearse on the presentation computer. For a company typeface, use the Mac app with the font installed.\n\n**Keep PowerPoint for video, complex animations or charts a colleague needs to update.** Rehearsing will tell you whether a video plays, but it won’t tell you whether the data behind a chart is still there.",
+    "DeckCraft suits talks you write yourself if you can rehearse on the presentation computer. For a company typeface, use the Mac app with the font installed.\n\n**Keep PowerPoint for video, complex animations or charts a colleague needs to update.** A rehearsal can reveal a broken video, but a chart can look fine after it loses its data.",
   feedback:
     "The GitHub issues quoted here describe problems people encountered. They don’t count toward the feedback grade.",
   method: [
@@ -123,7 +123,7 @@ export const deckcraft: AppGuide = {
       kind: "images",
       id: "presenting-with-deckcraft",
       heading: "Can I rely on DeckCraft for a live presentation?",
-      body: "**Rehearse with the audience screen connected.** DeckCraft opens your notes in a separate window, but one presenter saw that window appear on the shared screen too.\n\nMove your notes to your own screen and check what the audience sees. You can plan simple transitions much as you would in PowerPoint.\n\nDeckCraft lists 64 animation effects and rules out WMV video. Users reported a crash on a MacBook Pro with a Touch Bar and a video that wouldn’t start on Linux.",
+      body: "**Rehearse slide changes on the computer you’ll present from.** Both apps put effects between slides on the Transitions tab, but some effects look different in DeckCraft.\n\nDeckCraft opens speaker notes in a separate window. Keep it on your own screen and check the audience display, because one presenter saw the notes there too.\n\nDeckCraft lists 64 animation effects and doesn’t support WMV video. Users reported a crash on a MacBook Pro with a Touch Bar and a video that wouldn’t start on Linux.",
       images: [
         {
           label: "PowerPoint’s Transitions tab",
@@ -265,7 +265,7 @@ export const deckcraft: AppGuide = {
     {
       name: "DeckCraft",
       love: "One user likes how DeckCraft runs on a weak laptop. Another appreciates being able to script it.",
-      miss: "One presenter’s notes window also appeared on the shared screen. That report comes from DeckCraft’s issue tracker. This GitHub report isn’t included in the count above.",
+      miss: "One presenter reported that the audience could see their speaker notes. This GitHub issue isn’t included in the count above.",
       quotes: [
         {
           text: "I have to do powerpoint presentations all the time on a weak laptop and I can say that Deckcraft runs much better than LibreOffice",

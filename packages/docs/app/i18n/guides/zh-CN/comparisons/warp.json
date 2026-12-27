@@ -1,16 +1,16 @@
 {
   "units": {
     "alt:warp:lead": {
-      "h": "a15f1cf8115f",
-      "t": "在 **Warp** 里，你可以把一条失败的命令和它的输出用链接发给队友。**Ghostty** 在我们表格里覆盖更多，Mac 和 Linux 都能跑，**iTerm2** 适合想点选设置的 Mac 用户。Ghostty 和 iTerm2 都发不出能看的输出链接。"
+      "h": "da21c7b3edef",
+      "t": "终端日志里失败的命令很难转发给别人。Warp 会把每条命令和它的输出放在一起，所以出问题时，**没有这个功能你会怎么办？**"
     },
     "alt:warp:overview": {
       "h": "0d3b4e7634a8",
       "t": "**差别在你回头看旧命令时就显出来。** Warp 给每条结果一个独立方框，带复制或共享菜单。用 Ghostty 你得选中一条命令打印的内容。用 iTerm2 你可以点一条命令，只搜它的输出。"
     },
     "alt:warp:orig.intro": {
-      "h": "cd874de8d922",
-      "t": "Warp 是围绕块和文本编辑器重建的终端，内置了编码智能体。"
+      "h": "52253da63095",
+      "t": "Warp 是一款重新打造的终端，围绕**命令块和文本编辑器**设计，并内置编程代理。"
     },
     "alt:warp:orig.slides[0].alt": {
       "h": "d71ec782ea31",
@@ -21,8 +21,8 @@
       "t": "Warp 文本框里，面包房笔记下方，一条 find 命令折到第二行"
     },
     "alt:warp:orig.rev.intro": {
-      "h": "34b9258bff55",
-      "t": "**编辑长命令和共享结果这三件事上 Warp 做得最多，但它越来越像 AI 工作区，而不只是终端。**"
+      "h": "266997a00d1a",
+      "t": "**在编辑长命令和分享结果方面，Warp 在这三款应用中功能最全**，但它正逐渐变成一个 AI 工作空间，而不只是终端。"
     },
     "alt:warp:orig.rev.good[0]": {
       "h": "7b3c0417653c",
@@ -149,8 +149,8 @@
       "t": "一个 Ghostty 窗口，左边是 Git log，右上是改过的文件列表，下方是 git status。"
     },
     "alt:warp:app:ghostty.rev.intro": {
-      "h": "9d7dd4230024",
-      "t": "**只要你乐意用文本文件改设置，Ghostty 最合适，因为它让你在用终端时不碍事。**"
+      "h": "5c0c3578998d",
+      "t": "**如果你希望终端不打扰你，Ghostty 最合适**，前提是你愿意通过编辑文本文件来调整设置。"
     },
     "alt:warp:app:ghostty.rev.good[0]": {
       "h": "5954c6082a4c",
@@ -253,8 +253,8 @@
       "t": "iTerm2 窗口有两窗格，左边是 Git log 和一次测试运行，右边是一次提交的详情。"
     },
     "alt:warp:app:iterm2.rev.intro": {
-      "h": "05a94ea53787",
-      "t": "**纸面上 iTerm2 最接近 Warp 的块，但仅限 Mac，且要先装它的 shell 集成。**"
+      "h": "b072de766030",
+      "t": "**从功能上看，iTerm2 最接近 Warp 的区块显示**，但它只能在 Mac 上使用，而且需要先安装 shell 集成。"
     },
     "alt:warp:app:iterm2.rev.good[0]": {
       "h": "adf28a927e70",
@@ -321,8 +321,8 @@
       "t": "我还能共享输出并找回旧命令吗？"
     },
     "alt:warp:compat.body": {
-      "h": "95b8d182ca49",
-      "t": "**两款应用都能方便地查看旧输出。** Ghostty 的发行说明称，每个终端的默认历史记录上限为 50 MB；iTerm2 可以单独搜索某条命令的输出。"
+      "h": "f5d0cb5275e1",
+      "t": "**两款应用都能让你轻松找到较早的输出。** Ghostty 的发布说明称，每个终端默认最多保留 50 MB 历史记录；iTerm2 可以单独搜索某条命令的输出。两者都不会为每条命令单独显示一个框。"
     },
     "alt:warp:compat.evidence": {
       "h": "a4422632d5b4",
@@ -372,9 +372,105 @@
       "h": "c4f6f318ecd8",
       "t": "iTerm2 图片：需要 shell 集成。"
     },
+    "orig:warp:plans": {
+      "h": "3780f1b84c94",
+      "t": "Warp 终端免费。包含 AI 使用额度的 Build 套餐每月 $20，按年付费则每月 $18。信息核实于 2026 年 12 月。"
+    },
+    "orig:warp:guideLink": {
+      "h": "6cf963135322",
+      "t": "查看 Warp 的替代品"
+    },
+    "orig:warp:slides[0].alt": {
+      "h": "d71ec782ea31",
+      "t": "Warp 高亮显示命令 cat bakery-notes.txt，并在打开的区块菜单旁显示其输出"
+    },
+    "orig:warp:slides[1].alt": {
+      "h": "b90a070ba56b",
+      "t": "在 bakery-notes 下方，find 命令在 Warp 的文本框中换到了第二行"
+    },
+    "orig:warp:ch[0].fit": {
+      "h": "aedd196adac1",
+      "t": "适合常在 Mac 或 Linux 终端中工作的用户"
+    },
+    "orig:warp:ch[1].fit": {
+      "h": "c4117b38f8ed",
+      "t": "适合想在 Mac、Linux 和 Windows 上使用同一款终端的用户"
+    },
+    "orig:warp:perf.summary": {
+      "h": "828dcdaa0b0b",
+      "t": "**Ghostty 处理一份超大的服务器日志大约用了一分钟。** Warp 花了六分多钟。Ghostty 处理带颜色的输出和日文文本也更快，全程在全屏模式下运行，没有保留可回看的历史记录。"
+    },
+    "orig:warp:perf.scope": {
+      "h": "57778abae4c2",
+      "t": "三项任务，每项在同一台 Mac mini 上运行三轮。"
+    },
+    "orig:warp:perf.method": {
+      "h": "66fcfe249c60",
+      "t": "2026年12月23日 · 我们测量了每款终端处理三段超长文本流所需的时间：约 403 million 行的服务器日志（31.8 GB）、带颜色的测试输出（6.8 GB）和日文产品清单（12.9 GB）。两款应用都以全屏模式运行，此时终端不会保留之前的行供回看。Warp 通常会分块显示输出，我们没有测量这种模式。我们没有测量短输出、输入、滚动或启动时间。测试在一台搭载 M4、内存 16 GB、运行 macOS 26.6.2 的 Mac mini 上进行。Warp 0.2026.12.16.08.18.00 和 Ghostty 1.4.0 均已退出登录。共进行了三轮，轮流先测试。每次计时从向终端发送第一段文本开始，到最后一行发送后终端给出响应为止；这不代表屏幕上已经完整显示出结果。两款应用的文本区域大小相同，均为 128 列、47 行。为此，我们隐藏了 Warp 的标签侧边栏并调整了窗口大小；Warp 的窗口高出 63 pixels。有一轮因 macOS 在测试期间记录了通知中的活动而作废，两款应用都重新进行了测试。方法出现问题后，我们又重复进行了练习。"
+    },
+    "orig:warp:perf.limits": {
+      "h": "bb2f3b0a872b",
+      "t": "第三轮计入统计的测试期间，macOS 记录了更新活动。我们的记录没有显示当时运行的是哪项任务。Warp 默认打开了第二个空闲标签页。我们没有单独测量该标签页的处理器占用。此前的一组三轮测试在查看成绩前就作废了，因为两条 macOS 通知遮住了 Warp 文本区域的一角。"
+    },
+    "orig:warp:perf.evidence": {
+      "h": "951bf020461f",
+      "t": "查看全部终端计时结果"
+    },
+    "orig:warp:perf.short[d13fe89e6130]": {
+      "h": "5d6f6973ac58",
+      "t": "服务器日志"
+    },
+    "orig:warp:perf.short[5fa9be506336]": {
+      "h": "36554d621d22",
+      "t": "带颜色的测试输出"
+    },
+    "orig:warp:perf.short[332169e4a632]": {
+      "h": "a11eea1593a6",
+      "t": "日文文本"
+    },
+    "orig:warp:st:ghostty-output.heading": {
+      "h": "d3a151668403",
+      "t": "队友不运行命令也能看懂结果吗？"
+    },
+    "orig:warp:st:ghostty-output.body": {
+      "h": "ab456702eb7a",
+      "t": "**Warp 可以把一条命令及其输出放在一个页面上，任何拥有链接的人都能查看。** 请先检查输出中是否包含私人信息。在 Ghostty 中，shell 集成可以让你选中并复制命令输出，再发给自己。"
+    },
+    "orig:warp:st:ghostty-output.img[0].alt": {
+      "h": "55c06dc392eb",
+      "t": "Ghostty 中的 Git 日志输出，每个改动文件旁都有绿色和红色标记，提示符位于底部"
+    },
+    "orig:warp:st:ghostty-output.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "来源："
+    },
+    "orig:warp:st:ghostty-output.credit[1]": {
+      "h": "243c86238fe1",
+      "t": "在 Ghostty 中选择输出"
+    },
+    "orig:warp:st:ghostty-output.credit[2]": {
+      "h": "d03502c43d74",
+      "t": "，"
+    },
+    "orig:warp:st:ghostty-output.credit[3]": {
+      "h": "e97b7d3d6d64",
+      "t": "在 Ghostty 中复制带颜色的内容"
+    },
+    "orig:warp:st:ghostty-output.credit[4]": {
+      "h": "d03502c43d74",
+      "t": "，"
+    },
+    "orig:warp:st:ghostty-output.credit[5]": {
+      "h": "de18a6c007bd",
+      "t": "分享 Warp 区块"
+    },
+    "orig:warp:st:ghostty-output.credit[6]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
     "cmp:warp:gridIntro": {
-      "h": "0113090845d9",
-      "t": "**可查看自己输出的链接，是两个替代品都盖不住的缺失。** Ghostty 能把输出存文件。iTerm2 让你选一条命令的输出，或发一个邀请别人运行命令的链接。Ghostty 和 iTerm2 都没有给每条命令配上 Warp 的块和文本框。如果你主要跑短命令，你可能注意不到。如果你整天把结果传给别人，你会注意到的。"
+      "h": "401f9edbda9b",
+      "t": "**能通过链接查看输出这一点，两款替代品都做不到。** Ghostty 可以把输出保存到文件。\n\niTerm2 可以让你选中某条命令的输出，也可以发送一个链接，邀请别人运行该命令。Ghostty 和 iTerm2 都没有 Warp 那种为每条命令单独设置区块和文本框的功能。\n\n如果你主要运行简短的命令，可能不会注意到区别。如果你每天都要把结果发给别人，就会注意到了。"
     },
     "cmp:warp:takeaway": {
       "h": "160dfd15f188",

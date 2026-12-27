@@ -17,7 +17,7 @@ export const dbeaver: AppGuide = {
     "DBeaver draws the links between tables and lets you check an edit before you save it. The window is busier than TablePlus, and DataGrip offers more help with changes across queries.",
   verdict: {
     intro:
-      "DBeaver Community lets you explore tables, write SQL and edit rows in one window. Before you save, **can you tell exactly which data will change?**",
+      "You’ve changed one cell in a live database. Before you save, **can you check the SQL that DBeaver will run?**",
     good: [
       "**You can keep related tables open.** Check both sides of a join while you work on the query in a third tab. Free TablePlus stops at two tabs.",
       "**You can find your way around a new database.** DBeaver draws a line between related tables. On PostgreSQL you can also see the steps the database plans to take when it runs your query.",
@@ -46,7 +46,7 @@ export const dbeaver: AppGuide = {
     },
     clipSlide(dbeaverFerries),
   ],
-  originalLead: "/store-preview/guides/dbeaver/query-datagrip.webp",
+  originalLead: "/store-preview/guides/datagrip/diagram-datagrip.webp",
   headline: "Will DBeaver feel familiar?",
   body: "**You can keep your query and its results in view together.** DBeaver gives each its own controls, so the window feels busier than TablePlus.",
   result:
@@ -57,13 +57,20 @@ export const dbeaver: AppGuide = {
     "**DBeaver Community shows where two database schemas differ.** To generate the SQL that makes them match, you need Enterprise or Ultimate.\n\nThose editions can also check whether two tables hold the same rows. DataGrip includes both tools.",
   performance: datagripPerformance.summary,
   compatibility: {
-    heading: "Can I bring my database connections over?",
+    heading: "Can I bring my SQL files and connections over?",
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "Your data stays in the database, so DBeaver can run alongside your current app until the connections are set up.",
+        "The grade covers only opening SQL files. You can keep using your current app while you set up connections in DBeaver.",
       columns: ["Result", "What to expect"],
       rows: [
+        {
+          app: "Saved SQL files",
+          cells: [
+            { status: "verified", text: "10 of 10 opened" },
+            "DBeaver opened all ten files in editor tabs. We didn’t connect to a database or run the SQL.",
+          ],
+        },
         {
           app: "DataGrip project",
           cells: [
@@ -87,7 +94,7 @@ export const dbeaver: AppGuide = {
         },
       ],
     },
-    body: "Keep the project folder so you can **import your DataGrip project into DBeaver**.",
+    body: "**Keep your DataGrip project folder** if you want to import its connections.",
     evidence: {
       label: "How DBeaver imports connections",
       href: "https://github.com/dbeaver/dbeaver/wiki/How-to-import-Connections-from-External-Tools",
@@ -98,6 +105,9 @@ export const dbeaver: AppGuide = {
   feedback:
     "This review covers DBeaver Community for Mac. We used the makers’ documentation for project imports, comparison tools, SQL suggestions, toolbar settings and AI chat.",
   method: [
+    [
+      "We opened 10 published SQL files in DBeaver Community 26.3.1 on Linux and checked the editor tabs and the file-open log.",
+    ],
     [
       "We checked how version 26.3.1 displayed 50,000 rows after we raised the limit from 200. We measured one pause with PostgreSQL and two with SQLite.\n\nThe waits were about 20 seconds with PostgreSQL and about eight with SQLite.",
     ],

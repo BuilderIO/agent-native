@@ -344,8 +344,8 @@ function checkRounds({ runs, ownSession = [] }: Trial) {
             ? "Missing round numbers"
             : new Set(together.map(sortedRounds)).size > 1
               ? "Apps ran different rounds"
-              : !series.every(({ ms }) => ms.length >= 3 && ms.length <= 5)
-                ? "Needs three to five rounds"
+              : !series.every(({ ms }) => ms.length >= 3 && ms.length <= 6)
+                ? "Needs three to six rounds"
                 : !same(({ actions = 1 }) => actions)
                   ? "Apps repeated a task a different number of times"
                   : new Set(secondLong(series)).size > 1
@@ -602,11 +602,16 @@ export function WorkflowTrial({
 }) {
   if (!hasGuideTimings(trial))
     return (
-      <div className="lg:max-w-[75%] leading-relaxed">
-        <p>
-          <Highlights text={trial.summary} />
-        </p>
-        <p className="text-sm text-[var(--b-text-secondary)]">
+      <div className="grid max-w-[68ch] gap-3 leading-relaxed">
+        {trial.summary
+          .split("\n\n")
+          .filter(Boolean)
+          .map((paragraph, index) => (
+            <p key={index} className="m-0">
+              <Highlights text={paragraph} />
+            </p>
+          ))}
+        <p className="m-0 text-sm text-[var(--b-text-secondary)]">
           {trial.method}{" "}
           <a className="underline underline-offset-4" href={trial.source}>
             {copy.details}
@@ -681,15 +686,19 @@ export function WorkflowTrial({
       method={trial.source}
       more={
         <div className="text-sm leading-relaxed text-[var(--b-text-secondary)] lg:max-w-[75%]">
-          {!singleApp && (
-            <p>
-              {rows.length ? (
-                (trial.scope ?? copy.matched)
-              ) : (
-                <Highlights text={trial.summary} />
-              )}
-            </p>
-          )}
+          {!singleApp &&
+            (rows.length ? (
+              <p>{trial.scope ?? copy.matched}</p>
+            ) : (
+              trial.summary
+                .split("\n\n")
+                .filter(Boolean)
+                .map((paragraph, index) => (
+                  <p key={index}>
+                    <Highlights text={paragraph} />
+                  </p>
+                ))
+            ))}
           {[
             ...new Set(
               names.flatMap((name) => trial.detailNotes?.[name] ?? []),

@@ -1,16 +1,16 @@
 {
   "units": {
     "alt:claude-code:lead": {
-      "h": "9702678d71be",
-      "t": "**OpenCode** 提供免费模型，并支持选择服务商。**Codex CLI** 可以使用符合条件的 ChatGPT 套餐、API 额度或本地模型。"
+      "h": "aa2d8d427eca",
+      "t": "Claude Code 将您绑定在 Anthropic 的模型和订阅上。**免费替代品能否让您自行选择模型，并完成同样的编程任务？**"
     },
     "alt:claude-code:overview": {
       "h": "ab5eac512747",
       "t": "**这三款工具都能在对话中编辑项目、运行测试并显示更改，无需离开对话。**Claude Code 可以在 VS Code 中与你的文件并排使用，OpenCode 则可以在桌面应用中使用。Codex CLI 在终端中运行，其开发者表示，你也可以在桌面应用或 Codex Cloud 中继续使用。"
     },
     "alt:claude-code:orig.intro": {
-      "h": "7ca9666a61e1",
-      "t": "Claude Code 是 Anthropic 为 Claude 模型推出的编程代理。你可以搭配付费 Claude 套餐使用，Pro 套餐起，或者按 API 用量付费。"
+      "h": "bd837983a393",
+      "t": "**Claude Code 是 Anthropic 为 Claude 模型打造的编程代理。**你可以搭配从 Pro 开始的付费 Claude 方案使用，也可以按 API 用量付费。"
     },
     "alt:claude-code:orig.slides[0].alt": {
       "h": "ee6e11ac2cda",
@@ -357,8 +357,8 @@
       "t": "回退需要 Git 项目"
     },
     "alt:claude-code:compat.table.row[0].c[2]": {
-      "h": "bf44c4610e2a",
-      "t": "如果文件夹中同时有这两种文件，OpenCode 会使用 AGENTS.md；它的 Claude Agent 模式会跳过 Claude Code 的说明。回退时会跳过被忽略的文件和超过 2 MB 的新文件。"
+      "h": "9efc7f6faa15",
+      "t": "如果一个文件夹中同时有这两种文件，OpenCode 会使用 AGENTS.md；它的 Claude Agent 模式会跳过 Claude Code 指令。撤销时会跳过已忽略的文件和**超过 2 MB 的新文件**。"
     },
     "alt:claude-code:compat.table.row[1].c[0]": {
       "h": "0ef7eb9d4f68",
@@ -376,9 +376,117 @@
       "h": "033f7d52de60",
       "t": "Codex CLI 截图：之前的尝试都失败了，还有一次把代码弄坏了。"
     },
+    "orig:claude-code:plans": {
+      "h": "97cec41bb633",
+      "t": "Claude Code 已包含在 Claude Pro 中，价格为每月 $20 或每年 $200，也包含在 $100 和 $200 套餐中。API 账户按使用量付费。信息核实于 2026 年 12 月。"
+    },
+    "orig:claude-code:guideLink": {
+      "h": "ae756f08eeef",
+      "t": "查看 Claude Code 的替代品"
+    },
+    "orig:claude-code:slides[0].alt": {
+      "h": "ee6e11ac2cda",
+      "t": "VS Code 中间显示一个 TypeScript 文件，右侧是 Claude Code 对话窗口，其中已创建一个测试文件"
+    },
+    "orig:claude-code:slides[1].alt": {
+      "h": "0d598f781cf4",
+      "t": "终端中的 Claude Code：一个会话等待输入，一个正在运行，两个已完成"
+    },
+    "orig:claude-code:ch[0].fit": {
+      "h": "9d248eeb598a",
+      "t": "适合在终端中使用 Google 的模型"
+    },
+    "orig:claude-code:perf.summary": {
+      "h": "65570e41819f",
+      "t": "Claude Code 和 Codex CLI 的表现不相上下。读取 200 个文件时，它们都比 OpenCode 快约 19 秒；但三者的搜索速度相差不大。脚本回复不包含 AI 模型思考所需的时间。"
+    },
+    "orig:claude-code:perf.scope": {
+      "h": "5894715ae997",
+      "t": "三项脚本化终端任务中，各应用自身耗时；每项任务运行三轮。未运行 AI 模型。"
+    },
+    "orig:claude-code:perf.method": {
+      "h": "b2ccb821d580",
+      "t": "2026 年 12 月 25 日，我们在一台搭载 M4 芯片、10 核和 16 GB 内存、运行 macOS 26.6.2 的 Mac mini 上，依次在终端中运行了 Codex CLI 0.180.0、Claude Code 2.1.355 和 OpenCode 2.6.7。每款应用运行三轮，没有丢弃任何一轮。每款应用都完整读取了 VS Code 中的 40 个 TypeScript 文件，在每个文件的一行版权声明中添加“and contributors”，然后运行 git diff --stat 汇总更改。在另外两项任务中，每款应用都逐个完整读取了其他 200 个 VS Code 文件，并分五批、每批 20 个，在 Git 源代码中搜索相同的 100 个短语。我们将搜索结果与预期的 1,066 个匹配项进行了核对。这些批次的规模大于大多数单次编程请求。每轮都使用全新配置和全新项目副本。计时从按下 Return 开始，到最后一条回复结束。运行在同一台 Mac 上的服务器发送脚本化回复。我们扣除了各应用等待这些回复的时间。由于每轮都从全新配置开始，我们关闭了 Claude Code 自动下载其插件列表的功能。对于所有应用耗时都不到一秒的任务，我们不予计分；与最快应用相差不超过十分之一秒的应用均获得满分，只计算超出这段时间的额外等待。"
+    },
+    "orig:claude-code:perf.limits": {
+      "h": "ad81603d335f",
+      "t": "我们没有计入启动应用或输入提示的时间。使用真实 AI 模型时，您还需要等待模型回复。我们尚未测量在真实编程任务中能节省多少时间。这项测试无法说明模型回复的速度或质量。我们在另外两款应用之后测试了 Codex CLI，并重新计算了三者的评分。Claude Code 的分数因此从 100 降至 99。"
+    },
+    "orig:claude-code:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "计时方法和每次运行结果"
+    },
+    "orig:claude-code:st:opencode-review.heading": {
+      "h": "a0fb374d4194",
+      "t": "大型编辑中的所有更改都能撤销吗？"
+    },
+    "orig:claude-code:st:opencode-review.body": {
+      "h": "e4e044560c2c",
+      "t": "**交接大型编辑前请先提交更改。**OpenCode 表示，撤销功能需要 Git，并会跳过已忽略的文件和超过 2 MB 的新文件。Anthropic 表示，Claude Code 可能无法捕获仅通过 shell 命令进行的更改，以及辅助代理所做的大多数编辑。"
+    },
+    "orig:claude-code:st:opencode-review.img[0].alt": {
+      "h": "814fb8bcc426",
+      "t": "OpenCode 终端应用中的文件更改：删除的行标为红色，新增的行标为绿色，下方显示五项测试通过"
+    },
+    "orig:claude-code:st:opencode-review.img[1].alt": {
+      "h": "8704cfe5a79a",
+      "t": "Claude Code 桌面应用按文件列出更改：删除的行标为红色，新增的行标为绿色"
+    },
+    "orig:claude-code:st:opencode-review.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "来源："
+    },
+    "orig:claude-code:st:opencode-review.credit[1]": {
+      "h": "028a2feaf329",
+      "t": "OpenCode 桌面应用"
+    },
+    "orig:claude-code:st:opencode-review.credit[2]": {
+      "h": "d03502c43d74",
+      "t": "，"
+    },
+    "orig:claude-code:st:opencode-review.credit[3]": {
+      "h": "258c6f07722e",
+      "t": "Claude Code 桌面应用"
+    },
+    "orig:claude-code:st:opencode-review.credit[4]": {
+      "h": "d03502c43d74",
+      "t": "，"
+    },
+    "orig:claude-code:st:opencode-review.credit[5]": {
+      "h": "9b27d0109b7e",
+      "t": "OpenCode 的撤销机制"
+    },
+    "orig:claude-code:st:opencode-review.credit[6]": {
+      "h": "d03502c43d74",
+      "t": "，"
+    },
+    "orig:claude-code:st:opencode-review.credit[7]": {
+      "h": "b120bbb47af2",
+      "t": "Claude Code 的撤销机制"
+    },
+    "orig:claude-code:st:opencode-review.credit[8]": {
+      "h": "d03502c43d74",
+      "t": "，"
+    },
+    "orig:claude-code:st:opencode-review.credit[9]": {
+      "h": "bb5da23f0127",
+      "t": "OpenCode 自带的图片"
+    },
+    "orig:claude-code:st:opencode-review.credit[10]": {
+      "h": "d03502c43d74",
+      "t": "，"
+    },
+    "orig:claude-code:st:opencode-review.credit[11]": {
+      "h": "12e24fd410f1",
+      "t": "Claude Code 自带的图片"
+    },
+    "orig:claude-code:st:opencode-review.credit[12]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
     "cmp:claude-code:gridIntro": {
-      "h": "a482a60503e3",
-      "t": "**这三款应用都支持项目说明、权限、技能和辅助代理。**Claude Code 和 OpenCode 说明了各自的回退限制，而 Codex CLI 无法撤销文件修改。OpenCode 支持更多模型提供商。Anthropic 可以在电脑关机时运行 Claude Code 的定时任务；Codex CLI 则可以在 Codex Cloud 上开启会话。"
+      "h": "c5268cc69851",
+      "t": "**这三款应用都支持项目指令、权限、技能和辅助代理。**Claude Code 和 OpenCode 都说明了各自的撤销限制；Codex CLI 则无法撤销文件编辑。\n\nOpenCode 支持更多模型服务商。Anthropic 可以在您的电脑关机时运行 Claude Code 的定时任务，Codex CLI 则可以在 Codex Cloud 中开启会话。"
     },
     "cmp:claude-code:takeaway": {
       "h": "f455dffd3950",

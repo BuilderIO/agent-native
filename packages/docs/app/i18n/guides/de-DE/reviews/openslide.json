@@ -5,16 +5,16 @@
       "t": "Open-Slide-Test: Kann es PowerPoint 2027 ersetzen?"
     },
     "rev:openslide:edition": {
-      "h": "0f362384e0c5",
-      "t": "Dezember 2026 · Open Slide 2.6.0"
+      "h": "72f2560678de",
+      "t": "Stand: Dezember 2026"
     },
     "rev:openslide:choice": {
       "h": "7d3b35f3ae43",
       "t": "Ein kostenloses Präsentationstool mit manueller Bearbeitung in Agent-Native und KI-Entwürfen im Terminal"
     },
     "rev:openslide:reason": {
-      "h": "20982bd3dd60",
-      "t": "Für neue Vorträge im Breitbildformat: Die Agent-Native-Version ermöglicht die manuelle Bearbeitung auf dem Gerät, die Terminal-Version arbeitet mit Claude Code oder Codex zusammen."
+      "h": "cd1273e8ffd4",
+      "t": "**Beginnen Sie von Grund auf mit einem Vortrag im Breitbildformat.** Bearbeiten Sie ihn direkt in Agent-Native oder erstellen Sie Entwürfe für Folien mit Claude Code oder Codex im Terminal."
     },
     "rev:openslide:headline": {
       "h": "3296141e3976",
@@ -37,8 +37,8 @@
       "t": "Kann es PowerPoint ersetzen?"
     },
     "rev:openslide:tradeoff": {
-      "h": "75755c8a356c",
-      "t": "**Legen Sie vor dem Start fest, wie Sie weiterarbeiten möchten.** Entwickler können mit einem Coding-Agenten an den Quelldateien von Open Slide arbeiten. Wenn Sie eine bestehende PowerPoint-Präsentation überarbeiten möchten, brauchen Sie PowerPoint oder eine andere App, die sie öffnen kann.\n\nDer Open-Slide-Leitfaden beschreibt Übergänge und eine Referentenansicht. In der Terminal-Version geben Kommentare Ihrem Agenten Anweisungen. Sie funktionieren daher nicht wie PowerPoint-Besprechungsthreads."
+      "h": "865c07c10760",
+      "t": "**Beginnen Sie mit den Dateien, die Ihr Team bearbeiten muss.** Ein Entwickler kann die Quelldateien von Open Slide mit einem Coding-Agent überarbeiten. Wer eine vorhandene PowerPoint-Präsentation mitbringt, braucht eine App, die sie öffnen kann.\n\nOpen Slide bietet Übergänge und eine Referentenansicht. In der Terminal-Version geben Kommentare Ihrem Agent Anweisungen, statt eine Diskussion mit Kollegen anzustoßen."
     },
     "rev:openslide:takeaway": {
       "h": "c9a4f93dcbf5",
@@ -53,16 +53,16 @@
       "t": "Open Slide erstellt neue Präsentationen im Breitbildformat, entweder manuell in Agent-Native oder über Claude Code und Codex im Terminal. Bestehende PowerPoint-Dateien (.pptx) lassen sich nicht importieren."
     },
     "rev:openslide:v.intro": {
-      "h": "c193c221e6c6",
-      "t": "Open Slide ist ein kostenloser Präsentationseditor, mit dem Sie einen Vortrag von Hand oder mit einem Programmier-Agenten erstellen können. **Wie viel kann ein Kollege in PowerPoint bearbeiten**, wenn Sie ihm die Folien schicken?"
+      "h": "8f10aa00870d",
+      "t": "Sie haben Ihre Folien fertiggestellt, aber ein Kollege muss sie vor dem Vortrag noch aktualisieren. **Wie viel kann er in PowerPoint bearbeiten**?"
     },
     "rev:openslide:v.good[0]": {
-      "h": "6a84707135b5",
-      "t": "**Mit dem Coding-Agent, den Sie bereits nutzen, können Sie Folien stapelweise überarbeiten.** Laut Dokumentation von Open Slide können Sie in der Terminal-Version Notizen anheften und Claude Code oder Codex sie gemeinsam abarbeiten lassen."
+      "h": "776978049b7c",
+      "t": "**Geben Sie Ihrem Agent mehrere Überarbeitungen auf einmal.** In der Terminal-Version können Sie an jedem Teil der Präsentation, den Claude Code oder Codex ändern soll, eine Notiz anheften."
     },
     "rev:openslide:v.good[1]": {
-      "h": "afc163fe6ea0",
-      "t": "**In der Agent-Native-Version können Sie manuell bearbeiten.** Der Code enthält Werkzeuge, um Textfelder und Formen hinzuzufügen und neue Folien anzulegen."
+      "h": "d259c3aa8339",
+      "t": "**Sie können Folien in Agent-Native von Hand erstellen.** Fügen Sie selbst Folien, Textfelder und Formen hinzu."
     },
     "rev:openslide:v.good[2]": {
       "h": "95191bf3b1fe",
@@ -77,12 +77,12 @@
       "t": "**In der Terminal-Version fügt Ihr Agent neue Folien, Textfelder und Formen hinzu.** Bestehende Folien können Sie von Hand duplizieren und bearbeiten."
     },
     "rev:openslide:v.bad[2]": {
-      "h": "1a22d395aa15",
-      "t": "**Beim PowerPoint-Export gibt es Einschränkungen.** In den Versionshinweisen wird ein bearbeitbarer PPTX-Export aufgeführt. Zwei Nutzer berichten jedoch von verlorenen Animationen, ein weiterer von schwer bearbeitbaren Tabellen."
+      "h": "92bd76c12abe",
+      "t": "**Prüfen Sie Animationen und Tabellen in PowerPoint.** Zwei Nutzer berichteten, dass beim Export Animationen verloren gingen, und ein weiterer fand die Tabellen schwer zu bearbeiten."
     },
     "rev:openslide:v.bad[3]": {
-      "h": "f3f81324cd36",
-      "t": "**Für die Agent-Edition muss ein Terminal geöffnet bleiben.** Zum Installieren und Ausführen der Terminal-Version benötigen Sie Node.js und eine aktive Terminalsitzung. In der Agent-Native-Version können Sie lokal und ohne Agent-Panel bearbeiten."
+      "h": "749208a8f112",
+      "t": "**Lassen Sie ein Terminal geöffnet, während Sie mit einem Agent arbeiten.** Für diese Einrichtung benötigen Sie Node.js. Mit Agent-Native können Sie lokal ohne Agent-Bereich bearbeiten."
     },
     "rev:openslide:method[0][0]": {
       "h": "1f178504ca86",
@@ -109,8 +109,8 @@
       "t": "Kann ich eine PowerPoint-Präsentation wiederverwenden?"
     },
     "rev:openslide:compat.body": {
-      "h": "080427497098",
-      "t": "Wenn Sie eine fertige Präsentation ohne PowerPoint teilen möchten, beschreibt der Export-Leitfaden von Open Slide, wie Sie in Chrome **eine kleine Webseite erstellen oder ein PDF speichern** (Safari kann das PDF nicht erstellen)."
+      "h": "530038ffb7b9",
+      "t": "**Teilen Sie eine fertige Präsentation als Webseite oder PDF**, wenn Ihr Publikum sie nicht bearbeiten muss. Verwenden Sie für das PDF Chrome, da Safari keines erstellen kann."
     },
     "rev:openslide:compat.evidence": {
       "h": "a843832c4bfe",
@@ -121,8 +121,8 @@
       "t": "Was Sie mitbringen"
     },
     "rev:openslide:compat.table.takeaway": {
-      "h": "dbda20773ed7",
-      "t": "Bearbeiten Sie bestehende Präsentationen weiterhin in PowerPoint. Prüfen Sie exportierte Tabellen und Animationen, wenn Sie einen neuen Open-Slide-Vortrag als PPTX versenden."
+      "h": "d22e27fa011c",
+      "t": "**Behalten Sie PowerPoint für vorhandene Präsentationen.** Wenn Sie einen neuen Open Slide-Vortrag als PPTX-Datei versenden, prüfen Sie Tabellen und Animationen, bevor Sie ihn teilen."
     },
     "rev:openslide:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -137,24 +137,24 @@
       "t": "Kein Importer gefunden"
     },
     "rev:openslide:compat.table.row[0].c[1]": {
-      "h": "2f8f43ad37a8",
-      "t": "Planen Sie, bestehende Folien neu zu erstellen. Als wir eine PowerPoint-Datei in die Agent-Native-Version zogen, wurde eine Kopie heruntergeladen, ohne Folien hinzuzufügen. Im Quellcode von Open Slide 2.6.0 haben wir keinen Importer gefunden."
+      "h": "16232c2d3092",
+      "t": "**Planen Sie ein, vorhandene Folien neu aufzubauen.** Als wir eine PowerPoint-Datei in Agent-Native zogen, wurde eine Kopie heruntergeladen, ohne Folien hinzuzufügen. Im Code von Open Slide haben wir keinen Importer gefunden."
     },
     "rev:openslide:compat.table.row[1].c[0]": {
       "h": "4bcb4c0bc1a4",
       "t": "Nur Text geprüft"
     },
     "rev:openslide:compat.table.row[1].c[1]": {
-      "h": "6c0ecbe5e58d",
-      "t": "Wir haben einen Export mit drei Folien in PowerPoint für Mac geöffnet. Die neun Textfelder waren bearbeitbar. Über komplexe Layouts, Tabellen oder Animationen sagt das wenig aus."
+      "h": "235894947aba",
+      "t": "**Alle neun Textfelder blieben** auf drei Folien in PowerPoint für Mac bearbeitbar. Das sagt wenig über komplexe Layouts, Tabellen oder Animationen aus."
     },
     "rev:openslide:story:agent.heading": {
       "h": "30bb2b0d3bce",
       "t": "Wie viel vom Design kann ich der KI überlassen?"
     },
     "rev:openslide:story:agent.body": {
-      "h": "fd53717de786",
-      "t": "**Ein Agent kann Folien entwerfen und das Design anhand einer Anfrage in einfacher Sprache überarbeiten.** Der Open-Slide-Leitfaden beschreibt, wie Sie im Terminal Ihren Claude-Code- oder Codex-Login verwenden. Das Bild zeigt eine Anfrage für ein wärmeres Titelbild.\n\nWir haben die von einem Agenten erstellten Folien nicht bewertet. Prüfen Sie, ob der Text hineinpasst, besonders wenn Ihr Agent keinen Browser öffnen kann, um das Layout anzusehen."
+      "h": "15b913fee371",
+      "t": "**Ein Agent kann Folien entwerfen und das Design anhand einer Bitte in einfacher Sprache überarbeiten.** Wenn Sie über das Terminal bei Claude Code oder Codex angemeldet sind, können Sie um ein wärmeres Titelblatt bitten, wie hier gezeigt.\n\nWir haben das Erstellen von Folien auf diese Weise nicht ausprobiert. Prüfen Sie, ob der Text in die Folien passt, besonders wenn Ihr Agent keinen Browser öffnen kann, um das Layout zu prüfen."
     },
     "rev:openslide:story:agent.img[0].alt": {
       "h": "92b2ce864315",
@@ -197,8 +197,8 @@
       "t": "Kann ein Team eine Präsentation gemeinsam besprechen?"
     },
     "rev:openslide:story:pin-a-comment.body": {
-      "h": "789e35b7c86b",
-      "t": "**Es eignet sich besser für die Arbeit im Wechsel als für gemeinsames Bearbeiten.** In Agent-Native haben wir einen Kommentar an den Folientitel geheftet. So stand die Anmerkung direkt neben den zu überarbeitenden Wörtern.\n\nKommentare bleiben auf Ihrem Computer. Wählen Sie Google Slides, wenn alle gleichzeitig an derselben Präsentation arbeiten sollen. In der Terminal-Version können angeheftete Kommentare einem Coding-Agenten mehrere Überarbeitungen auf einmal vorgeben."
+      "h": "658dd03f8ddf",
+      "t": "**Open Slide eignet sich besser für abwechselndes Bearbeiten als für gemeinsames Bearbeiten.** Sie können einen Kommentar neben den Wörtern anheften, die geändert werden sollen, aber in Agent-Native bleiben die Kommentare auf Ihrem Computer.\n\nWählen Sie Google Slides, wenn alle gleichzeitig an der Präsentation arbeiten müssen. In der Terminal-Version von Open Slide kann ein Coding-Agent mehrere angeheftete Kommentare gemeinsam bearbeiten."
     },
     "rev:openslide:story:pin-a-comment.img[0].alt": {
       "h": "7547d97f1714",

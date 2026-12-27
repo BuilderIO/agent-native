@@ -346,7 +346,7 @@ export const autocad: GuideData = {
     ],
   ],
   gridIntro:
-    "Check the file formats first. **CADCraft in Agent-Native can’t open DWG or load linked drawings.** The scores for DWG, linked tables and linked drawings include the desktop app. QCAD Community gets half credit for five tools that require QCAD Professional. These cover DWG files, copies along a path, dimension styles, sheet viewports and linked drawings. These rows measure every app against AutoCAD’s professional tools. For simple 2D plans, look first at layers, blocks, snaps and DXF.",
+    "**CADCraft in Agent-Native can’t open DWG or load linked drawings.** Its scores for DWG, linked tables and linked drawings include the separate desktop app.\n\nQCAD Community gets half credit for five tools that require QCAD Professional. Those cover DWG files, copies along a path, dimension styles, sheet viewports and linked drawings.\n\nFor simple 2D plans, start with layers, blocks, snaps and DXF.",
   takeaway:
     "**Keep AutoCAD if clients expect editable DWGs**, you model in 3D or you manage sheets across drawings. All three free apps opened DXF drawings, but none returned a drawing with only our edit.\n\nTry CADCraft for personal 2D plans that don’t need to go back to AutoCAD. DXF files are the way in from a browser, and saving often matters because the web app has no autosave.\n\nTry LibreCAD for single-sheet DXF work, especially if you reuse symbols or need a scaled PDF. Keep a copy of the original layouts.\n\nTry QCAD Community for keyboard drafting if your team accepts DXF 2000. Keep the original if you receive newer drawings, and check the sheets after saving.",
   method:

@@ -1,16 +1,16 @@
 {
   "units": {
     "alt:google-chrome:lead": {
-      "h": "c579ae445546",
-      "t": "Brave도 Zen도 Google 계정으로 동기화하지 않습니다. 새 브라우저에서 비밀번호와 북마크를 확인하기 전까지 Chrome을 쓸 수 있게 두세요."
+      "h": "2bc4fb88b4db",
+      "t": "Chrome은 익숙하고 Google 계정과 연동됩니다. **중요한 데이터를 잃지 않고 Brave나 Zen으로 일상적인 웹 탐색을 할 수 있을까요?**"
     },
     "alt:google-chrome:overview": {
       "h": "cd0984bc7464",
       "t": "Brave는 Chrome과 같은 확장 프로그램 스토어를 사용하며, 처음부터 서드파티 광고를 차단합니다. **Zen은 프로젝트마다 별도의 공간을 제공하지만 Firefox 부가 기능이 필요합니다**."
     },
     "alt:google-chrome:orig.intro": {
-      "h": "2f297fc3b779",
-      "t": "Google 브라우저는 로그인하면 기기들에서 북마크와 비밀번호를 가까이 둡니다."
+      "h": "95a404547daa",
+      "t": "**Google 브라우저에 로그인하면 여러 기기에서 북마크와 비밀번호를 편리하게 사용할 수 있습니다.**"
     },
     "alt:google-chrome:orig.good": {
       "h": "76fe72907feb",
@@ -477,8 +477,8 @@
       "t": "Brave 자체 동기화로"
     },
     "alt:google-chrome:compat.table.row[0].c[2]": {
-      "h": "0a3ac300260b",
-      "t": "확장은 같은 Chrome 웹 스토어에서 옵니다. 탭을 휴대폰에서 보려면 거기에도 Brave가 필요합니다."
+      "h": "cb65ec869c5b",
+      "t": "확장 프로그램은 같은 Chrome 웹 스토어에서 설치할 수 있습니다. 휴대전화에서 탭을 보려면 **휴대전화에도 Brave가 있어야 합니다**."
     },
     "alt:google-chrome:compat.table.row[1].c[0]": {
       "h": "f4c748768db1",
@@ -512,9 +512,53 @@
       "h": "2a3cf956b3d0",
       "t": "Brave의 Shields 패널에 차단된 항목이 0으로 표시되는 것은 자체 테스트 페이지이기 때문입니다."
     },
+    "orig:google-chrome:plans": {
+      "h": "97939fb1a9be",
+      "t": "Google Chrome은 컴퓨터와 휴대전화에서 무료로 사용할 수 있습니다. Gemini 기능 중 일부는 유료 Google AI 요금제가 필요합니다. 2026년 12월 확인."
+    },
+    "orig:google-chrome:guideLink": {
+      "h": "0d57c3ca823d",
+      "t": "Google Chrome의 추천 대안"
+    },
+    "orig:google-chrome:slides[0].alt": {
+      "h": "e9cbf3c155aa",
+      "t": "상단에 탭 5개가 있는 Google Chrome 화면. 그중 3개는 파란색 '겨울 여행' 탭 그룹에 있습니다. 해안 등대 사진이 실린 가상의 Larkhollow Journal 기사가 표시되어 있습니다"
+    },
+    "orig:google-chrome:perf.summary": {
+      "h": "cbd5d6405dc1",
+      "t": "**Zen은 Chrome과 Brave보다 3배 넘게 빠르게** 썸네일 페이지를 그렸습니다. 긴 설명서와 대용량 표도 가장 먼저 처리했습니다. 등급은 달랐지만 세 가지 작업 모두 Chrome과 Brave의 속도는 비슷했습니다."
+    },
+    "orig:google-chrome:perf.scope": {
+      "h": "57778abae4c2",
+      "t": "한 대의 Mac mini에서 세 가지 작업을 각각 세 차례 진행했습니다."
+    },
+    "orig:google-chrome:perf.method": {
+      "h": "1bd078dc1e7d",
+      "t": "2026년 12월 23일 · M4, 16GB 메모리, macOS 26.6.2가 설치된 Mac mini에서 테스트했습니다. Chrome 159.0.8154.113, Brave 1.101.68, Zen 1.27.1b에서 이 Mac에 저장된 자체 테스트 페이지를 로그인하지 않은 새 프로필로 열었습니다. 각 브라우저에서 일반 탭 하나를 사용했습니다. Zen 창은 나머지 두 브라우저보다 작았지만, 테스트한 영역은 세 브라우저에서 크기가 같고 모두 완전히 보였습니다. 각 작업 직전과 직후에 측정한 창 영역을 가리는 것이 없는지 확인했습니다. Zen은 Mac에 저장된 페이지에서 개발자 모드를 자동으로 켭니다. 테스트 페이지에서는 이 기능을 껐습니다. 테스트 중에 macOS 알림이 화면에 표시되었을 가능성이 있습니다. 알림은 세 브라우저 창 바깥에 있었습니다. 소프트웨어 업데이트 프로그램이 실행 중이어서 한 차례 테스트를 다시 진행했습니다. 세 브라우저 모두 같은 방식으로 업데이트 프로그램 실행 여부를 확인했습니다. Chrome과 Brave에서는 업데이트 프로그램 자체 로그가 변경되었는지도 확인했습니다. Zen에서는 이 두 번째 확인을 하지 못했습니다. 브라우저 실행 시간을 두 차례 측정했습니다. 첫 번째 측정에서는 Zen이 페이지를 작은 창으로 열고 도움말이 페이지 일부를 가렸기 때문에 두 번째 측정 결과만 사용했습니다."
+    },
+    "orig:google-chrome:perf.limits": {
+      "h": "c100211f37ed",
+      "t": "측정 시간에는 브라우저 시작, 웹사이트 로딩, 탭 전환이 포함되지 않습니다. 소프트웨어 업데이트 프로그램이 실행 중이어서 한 차례 측정을 Chrome 이후에 중단했습니다. 해당 시간은 포함하지 않았으며 전체 측정을 다시 진행했습니다."
+    },
+    "orig:google-chrome:perf.evidence": {
+      "h": "a6ed926ec758",
+      "t": "브라우저별 측정 시간 모두 보기"
+    },
+    "orig:google-chrome:perf.short[037c963c4bac]": {
+      "h": "057e2f9a3e04",
+      "t": "설명서 열기"
+    },
+    "orig:google-chrome:perf.short[fabe42ebd372]": {
+      "h": "b6543be924e4",
+      "t": "검색 및 정렬"
+    },
+    "orig:google-chrome:perf.short[0ef479e0d8e9]": {
+      "h": "cfcfb09e5a4e",
+      "t": "썸네일 그리기"
+    },
     "cmp:google-chrome:gridIntro": {
-      "h": "5222df06e1fb",
-      "t": "Brave는 Chrome의 대부분 기능을 제공하면서 Chrome에 없는 차단 기능을 더합니다. **Google 계정은 대신할 수 없습니다.** Zen은 다른 종류의 브라우저입니다. 탭 정리에 강하지만 휴대폰 앱이 없습니다. Firefox는 Mozilla의 부가 기능과 동기화 기능을 제공하며, 인터페이스는 다릅니다."
+      "h": "6ad537f4eb1f",
+      "t": "Brave는 Chrome의 주요 기능을 대부분 제공하며, Chrome에 없는 차단 기능도 추가합니다. **Google 계정은 그대로 가져올 수 없습니다.**\n\nZen은 탭 정리에 강점을 둔 색다른 브라우저지만 휴대전화용 앱은 없습니다. Firefox는 Mozilla의 부가 기능과 동기화를 제공하며 인터페이스는 다릅니다."
     },
     "cmp:google-chrome:takeaway": {
       "h": "dcce3998f39e",

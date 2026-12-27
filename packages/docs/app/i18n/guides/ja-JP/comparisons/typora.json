@@ -9,8 +9,8 @@
       "t": "MarkText では Typora のように完成したページとして表示できます。Linux では、MarkText で見出しを変更したところ、触れていない表のテキストが失われました。\n\nZettlr ではテキストがそのまま保たれ、引用や章立てのツールも使えます。ただし、Zettlr では一部の表がコードのように表示されました。"
     },
     "alt:typora:orig.intro": {
-      "h": "7ad6c9caae52",
-      "t": "Typora は有料の Markdown エディタで、入力する様子で文章が完成形を取ります。"
+      "h": "f52418527263",
+      "t": "Typoraは有料のMarkdownエディターで、**書き進めながら文章が完成形になっていきます**。"
     },
     "alt:typora:orig.slides[0].alt": {
       "h": "4a71db8827be",
@@ -29,8 +29,8 @@
       "t": "サイドバーの一致ファイルと、開いたドキュメントでハイライトされた検索語を持つ Typora"
     },
     "alt:typora:orig.rev.intro": {
-      "h": "da0f91b6107c",
-      "t": "**Typora は依然として、$14.99 の一回払いでここで最も洗練された単一ページ Markdown エディタですが、複数章の書籍エクスポートと組み込み引用を省いています。**"
+      "h": "54a04062deba",
+      "t": "**Typoraは、この中では今でも最も洗練された単一ページ向けMarkdownエディターです。一度だけ$14.99で購入できますが、複数章の書籍書き出しと引用機能はありません。**"
     },
     "alt:typora:orig.rev.good[0]": {
       "h": "547bc4986363",
@@ -353,8 +353,8 @@
       "t": "余分なセルが危険"
     },
     "alt:typora:compat.table.row[0].c[2]": {
-      "h": "a94666a5e730",
-      "t": "［ファイル］、続いて［フォルダを開く］を選んでください。Typora のテーマはついてきません。Linux では書式付きビューが余分な表セルを隠し、保存時に消しました。ソースビューでは無傷に保ちました。"
+      "h": "37ac381aebae",
+      "t": "「File」から「Open Folder」を選びます。Typoraのテーマは引き継がれません。Linuxでは、整形表示で表の余分なセルが隠れ、**保存すると消えてしまいました。ソース表示ではそのまま残りました**。"
     },
     "alt:typora:compat.table.row[1].c[0]": {
       "h": "73891669dc3d",
@@ -365,8 +365,72 @@
       "t": "一部の表がコードのように見える"
     },
     "alt:typora:compat.table.row[1].c[2]": {
-      "h": "f86a07f3ecce",
-      "t": "Linux では見出しを変えてもファイルの残りは無傷でした。切り替える前に、写真と表付きの章を試してください。"
+      "h": "b18d7fec5123",
+      "t": "Linuxでは、見出しを変更してもファイルの他の部分はそのまま残りました。**乗り換える前に、画像や表を含む章で試してください**。"
+    },
+    "orig:typora:plans": {
+      "h": "fd15f2ce8c29",
+      "t": "Typoraは税別$14.99の買い切りで、1人が3台のデバイスで使えます。15日間無料で試せます。2026年12月確認。"
+    },
+    "orig:typora:guideLink": {
+      "h": "f38709af67de",
+      "t": "Typoraの代替アプリを見る"
+    },
+    "orig:typora:slides[0].alt": {
+      "h": "4a71db8827be",
+      "t": "「富嶽三十六景」、北斎の「神奈川沖浪裏」、チェックリストと題した展示プランを表示したTypora"
+    },
+    "orig:typora:slides[1].alt": {
+      "h": "06e5a5b4f8db",
+      "t": "北斎の版画8点のサイズ、展示室、ステータスをまとめた表を表示したTypora"
+    },
+    "orig:typora:slides[2].alt": {
+      "h": "962357b188f1",
+      "t": "壁面ラベルと番号付き展示室リストの上に北斎の「赤富士」を表示したTypora"
+    },
+    "orig:typora:slides[3].alt": {
+      "h": "b1a86566b33c",
+      "t": "サイドバーに対応するファイルが並び、開いているドキュメントで検索語がハイライトされたTypora"
+    },
+    "orig:typora:ch[0].fit": {
+      "h": "0334991a353c",
+      "t": "オープンソースであることにこだわらない場合に、リンク付きノート用として"
+    },
+    "orig:typora:perf.summary": {
+      "h": "a2fe9e31d281",
+      "t": "Linuxでは、**書籍の一括削除と保存はZettlrが最速で、HTMLとPDFの書き出しはMarkTextが最速でした。**Zettlrの削除と保存は約0.3秒で、MarkTextは約3.6秒でした。MarkTextのHTML書き出しは0.5秒未満で、Zettlrは約4.6秒でした。PDFはMarkTextが約1.8秒、Zettlrが約5.7秒でした。どちらの書き出しでも、各アプリは書籍の文字をすべて保持しました。一括削除の後は、意図どおり書籍の最後の行だけが残りました。"
+    },
+    "orig:typora:perf.scope": {
+      "h": "8d71b070db9f",
+      "t": "LinuxでMarkTextとZettlrをそれぞれ3回計測しました。Typoraはこのテストに含まれていません。"
+    },
+    "orig:typora:perf.method": {
+      "h": "d70f8a9354c1",
+      "t": "2026年12月26日、Linuxのコンピューター1台（Ubuntu 24.04、仮想CPU 8個、メモリ16 GB）でMarkText 0.24.0とZettlr 4.11.1を計測しました。どちらも公式のLinux版を使い、アカウント登録やサインインは不要でした。Zettlrは付属のPandocを使い、MarkTextは起動にシステムライブラリを1つ追加する必要がありました。両アプリで同じMarkdownの書籍を使用しました。Moby-Dickの本文に2行を追加したもので、1,828,228バイトです。各アプリで3回計測し、各回で先に起動するアプリを交互にしました。各作業の中央の計測値を採用し、減点せず、0.1秒単位で記録しました。少なくとも一方のアプリで1秒以上かかった作業のみを対象にしました。一括削除では最後のEnd行を残してすべて選択し、削除して保存します。両アプリで削除キーと保存キーの間に同じ230 msの待ち時間を設けました。この待ち時間を除けば、対象の文字列は同じです。HTML書き出しには各アプリ独自のHTML書き出し機能を使い、PDFにはZettlrのSimple PDFプロファイルとMarkTextのPDF書き出し機能を使いました。書き出しの計測は最後のクリックから開始します。その後、完成したファイルの変更が止まったことを確認するため、さらに1秒待ちます。この1秒はすべての書き出し時間から差し引きました。計測ツールはクリックの0.3秒後にファイルを最初に確認するため、それより短い書き出しでも最低0.3秒と表示されます。そのため、MarkTextのHTML書き出し時間は表示より短い可能性があります。書き出されたファイルの内容をすべて書籍と照合しました。Pandocがリスト番号として書き出す章番号も含め、文字がすべて順番どおりに残っていることを確認しました。"
+    },
+    "orig:typora:perf.limits": {
+      "h": "eec15df004dc",
+      "t": "計測したのはLinux上のMarkTextとZettlrのみです。Typoraはこのテストに含まれていないため、速度の評価はありません。"
+    },
+    "orig:typora:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "計測方法とすべての実行結果"
+    },
+    "orig:typora:st:zettlr-chapters-in-zettlr.heading": {
+      "h": "76e6ee85709f",
+      "t": "複数の章を1つのドキュメントに書き出せますか？"
+    },
+    "orig:typora:st:zettlr-chapters-in-zettlr.body": {
+      "h": "48e3a5b75606",
+      "t": "**Zettlrでは、章とその順番を選べます。**ノートは同じフォルダに置いたまま、書き出し対象から外せます。章を追加したり名前を変更したりした場合は、リストを手動で更新します。Typoraでこの機能を求める要望は、まだ未解決です。"
+    },
+    "orig:typora:st:zettlr-chapters-in-zettlr.img[0].alt": {
+      "h": "6b5b7b1870dd",
+      "t": "左側に4つの章、右側に開いている章の目次を表示したZettlrのプレビュー"
+    },
+    "orig:typora:st:zettlr-chapters-in-zettlr.credit[0]": {
+      "h": "fe8e421e0918",
+      "t": "Zettlrでプロジェクトを設定する方法"
     },
     "cmp:typora:takeaway": {
       "h": "c8fc48c5aae7",
@@ -500,17 +564,9 @@
       "h": "bbbc057c39df",
       "t": "Typora が動作する場所"
     },
-    "gr:alternatives/typora:MarkText:Performance.s": {
-      "h": "8f4e771be97e",
-      "t": "MarkText のリリースノートによると、Mac 版のダウンロードには署名がありません。Mac のコマンドラインチェックでも拒否されたため、起動時間は計測していません。"
-    },
-    "gr:alternatives/typora:MarkText:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未テスト"
-    },
     "gr:alternatives/typora:Typora:Performance.s": {
-      "h": "2ee38b374d64",
-      "t": "評価用に Typora と Zettlr の速度は計測していません。一回限りの1.8 MB の書籍でのチェックでは、各コマンドの約1.25秒後に確認しました。両方のエディタともその時点でテキストを挿入し、書籍全体で単語を置換していました。Zettlr はテキスト全体の切り取りもしていました。Typora はそのステップをまだ作業中でした。Typora は私たちの3.7 MB ファイルを開きませんでした。"
+      "h": "540d487adeea",
+      "t": "評価用にTyporaの計測は行っていません。1.8 MBの書籍を使った一度限りの確認では、各コマンドの約1.25秒後に状態を見ました。その時点で両方のエディターがテキストを挿入し、書籍全体の単語を置き換えていました。Zettlrはテキスト全体の一括削除も終えていました。Typoraはその処理中でした。Typoraでは3.7 MBのファイルを開けませんでした。"
     },
     "gr:alternatives/typora:Typora:Performance.st": {
       "h": "51e3a01219f2",
@@ -523,14 +579,6 @@
     "gr:alternatives/typora:Typora:Development.st": {
       "h": "5f1009f86533",
       "t": "公開記録なし"
-    },
-    "gr:alternatives/typora:Zettlr:Performance.s": {
-      "h": "2ee38b374d64",
-      "t": "評価用に Typora と Zettlr の速度は計測していません。一回限りの1.8 MB の書籍でのチェックでは、各コマンドの約1.25秒後に確認しました。両方のエディタともその時点でテキストを挿入し、書籍全体で単語を置換していました。Zettlr はテキスト全体の切り取りもしていました。Typora はそのステップをまだ作業中でした。Typora は私たちの3.7 MB ファイルを開きませんでした。"
-    },
-    "gr:alternatives/typora:Zettlr:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未テスト"
     }
   }
 }

@@ -9,8 +9,8 @@
       "t": "Probado en diciembre de 2026 en Linux. No se abrió en un Mac"
     },
     "rev:marktext:intro": {
-      "h": "9ba4c1a8ea64",
-      "t": "MarkText es un editor de Markdown gratuito que funciona de forma muy parecida a Typora, para quienes quieren escribir con esa página limpia sin pagar. Vuelve a recibir actualizaciones tras cuatro años de pausa."
+      "h": "c802f1f3b73d",
+      "t": "MarkText es un editor de Markdown gratuito que funciona de forma muy parecida a Typora, pensado para quienes quieren **esa escritura en una página limpia sin pagar**. Se vuelve a actualizar tras cuatro años sin cambios."
     },
     "rev:marktext:speed": {
       "h": "ee97513ca36b",
@@ -57,8 +57,8 @@
       "t": "MarkText es un editor de Markdown gratuito y de código abierto que da formato al texto en el propio documento, como Typora. Va bien para notas sencillas, pero revise las tablas antes de guardar. Las comprobaciones de Mac rechazan su descarga para Mac."
     },
     "rev:marktext:v.intro": {
-      "h": "37d23c5e6805",
-      "t": "MarkText es gratis y muestra el Markdown como una página terminada mientras escribes, de forma muy parecida a Typora. Antes de abrir tus propias notas, **comprueba qué puede hacer con una tabla ancha**."
+      "h": "b908acb0375a",
+      "t": "**Antes de abrir tus propias notas, averigua qué puede hacer con una tabla ancha.** MarkText muestra tu Markdown como una página terminada mientras escribes."
     },
     "rev:marktext:v.good[0]": {
       "h": "aa8cb93075af",
@@ -165,8 +165,8 @@
       "t": "Se pierden celdas adicionales al guardar"
     },
     "rev:marktext:compat.table.row[1].c[1]": {
-      "h": "221858d7d932",
-      "t": "Al guardar después de cambiar un título, se borraron definitivamente las celdas adicionales de las filas más anchas que sus encabezados. Deshacer no las recuperó."
+      "h": "0d3d5b505b5c",
+      "t": "Al guardar después de cambiar un título, **se borraron para siempre las celdas adicionales de las filas más anchas que sus encabezados**; Deshacer no las recuperó."
     },
     "rev:marktext:compat.table.row[2].c[0]": {
       "h": "d4affdb95e51",
@@ -185,8 +185,8 @@
       "t": "**Sí para las tablas que crea usted, menos para las que pega.** Elige el tamaño de la tabla y escribe directamente en las celdas, sin que se vean símbolos de Markdown. También puede arrastrar filas y columnas para cambiar el orden.\n\nEl texto pegado separado por tabuladores puede acabar en una sola celda, así que revise las tablas pegadas antes de confiar en ellas. Typora también permite elegir un tamaño y escribir en las celdas, así que las tablas no son motivo para cambiarse."
     },
     "rev:marktext:story:tables-in-marktext.img[0].alt": {
-      "h": "541b4f938d6c",
-      "t": "Typora con una tabla de impresiones y sin símbolos visibles"
+      "h": "4370243a0f26",
+      "t": "MarkText mostrando dos tablas en un informe de pasaje, sin símbolos de Markdown"
     },
     "rev:marktext:story:tables-in-marktext.credit[0]": {
       "h": "51cb56d0f985",
@@ -197,8 +197,8 @@
       "t": "¿Puedo tener una carpeta entera de notas en MarkText?"
     },
     "rev:marktext:story:folders-in-marktext.body": {
-      "h": "700edd34dc99",
-      "t": "**Abra una carpeta y sus archivos aparecerán junto a la página, listos para buscarlos todos a la vez.** Haga clic en un resultado para abrir el archivo.\n\nLos archivos se abren en pestañas y la versión más reciente permite añadir más de una carpeta a una ventana.\n\nAl igual que Typora, no tiene enlaces entre notas escritos como [[note name]]. Hace años que los usuarios los piden en ambas apps, así que, si necesita notas enlazadas, eche un vistazo a Zettlr."
+      "h": "0ac8b7533115",
+      "t": "**Abre una carpeta y sus archivos aparecen junto a tu página, listos para buscarlos todos a la vez.** Haz clic en un resultado para abrir su archivo.\n\nLos archivos se abren en pestañas, y la versión más reciente permite añadir más de una carpeta a una ventana. Al igual que Typora, no tiene enlaces entre notas escritos como [[nombre de la nota]]. La gente lleva años pidiéndolos en ambas aplicaciones, así que, si necesitas notas enlazadas entre sí, echa un vistazo a Zettlr."
     },
     "rev:marktext:story:folders-in-marktext.credit[0]": {
       "h": "a3e52a22bfcb",
@@ -213,8 +213,8 @@
       "t": "¿Puede MarkText guardar un PDF o un documento de Word?"
     },
     "rev:marktext:story:export-in-marktext.body": {
-      "h": "326663d8acc3",
-      "t": "**La guía de MarkText incluye la exportación a PDF. Para los archivos de Word hace falta otro programa.**\n\nPara exportar a PDF o a una página web, la guía describe tres estilos y opciones para el tamaño del papel, los márgenes, los encabezados y los pies de página. MarkText y Typora usan un programa auxiliar gratuito llamado Pandoc para los archivos de Word, y no hemos probado ninguna de las dos exportaciones.\n\n**Elija Typora si necesita números de página.** Su guía de exportación explica cómo añadirlos.\n\nLa solicitud de añadir números de página a MarkText sigue abierta. Al guardar una página web en Linux, el enlace de una imagen aún apuntaba a nuestro propio ordenador, así que revise los enlaces antes de publicar."
+      "h": "81e7c264f9e2",
+      "t": "**MarkText permite exportar a PDF. Para los archivos de Word hace falta un programa adicional.** Para un PDF o una página web, tienes tres estilos y opciones para el tamaño del papel, los márgenes, los encabezados y los pies de página.\n\nTanto MarkText como Typora usan un programa auxiliar gratuito llamado Pandoc para los archivos de Word, y no hemos probado ninguna de las dos exportaciones. **Elige Typora si necesitas números de página.**\n\nLa solicitud para añadir números de página a MarkText sigue abierta. Al guardar una página web en Linux, un enlace a una imagen seguía apuntando a nuestro propio ordenador, así que comprueba los enlaces antes de publicarla."
     },
     "rev:marktext:story:export-in-marktext.credit[0]": {
       "h": "5acbbc1e691b",
@@ -313,20 +313,20 @@
       "t": "MarkText en GitHub"
     },
     "rev:marktext:rep:fb[0].love": {
-      "h": "55b82afb0ae3",
-      "t": "**Escribir en MarkText.** Una persona que alterna entre VS Code y MarkText dice que cumple perfectamente su función."
+      "h": "12cba7792bb2",
+      "t": "**Escribir en MarkText.** Una persona lo usa a diario para tomar notas en una carpeta sincronizada con Git."
     },
     "rev:marktext:rep:fb[0].miss": {
       "h": "d9e1b4d33618",
       "t": "En 2021, una persona calificó MarkText de «bastante inestable» y dijo que había perdido sus datos. La antigua queja de que nadie lo actualizaba ya no es válida."
     },
     "rev:marktext:rep:fb[0].q[0].text": {
-      "h": "375ee4c74466",
-      "t": "Alterno entre VS Code y MarkText. Cumple perfectamente su función."
+      "h": "857efd17d06e",
+      "t": "¡MarkText 0.21.1 supone un gran avance, gracias! Lo uso a diario para tomar notas en una carpeta de archivos Markdown sincronizada con Git."
     },
     "rev:marktext:rep:fb[0].q[0].source": {
-      "h": "c129f189b2ed",
-      "t": "Hacker News, 2025"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "rev:marktext:rep:fb[0].q[1].text": {
       "h": "f4decbe04d70",
@@ -337,8 +337,8 @@
       "t": "Hacker News, 2021"
     },
     "rev:marktext:note:mac-check": {
-      "h": "a84b0ebeae12",
-      "t": "La comprobación de línea de comandos del propio Mac aceptó Typora y rechazó MarkText. En las notas de lanzamiento de MarkText se indica que la versión para Mac no está firmada."
+      "h": "f0f32b8beb83",
+      "t": "La comprobación de línea de comandos integrada en un Mac aceptó Typora y rechazó MarkText. Su versión para Mac no está firmada."
     },
     "rev:marktext:note:slides": {
       "h": "e8d25286cf6f",
@@ -381,8 +381,8 @@
       "t": "MarkText envía un tipo, PlantUML, a un servidor web para generar el dibujo. Puedes elegir el servidor."
     },
     "rev:marktext:note:themes": {
-      "h": "2d6f9869e158",
-      "t": "La guía de MarkText enumera 33 temas."
+      "h": "e77593449800",
+      "t": "MarkText incluye 33 temas."
     },
     "rev:marktext:note:phone": {
       "h": "948c037d1eb0",

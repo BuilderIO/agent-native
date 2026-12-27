@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:midjourney:lead": {
-      "h": "ed227ea342d3",
-      "t": "**프롬프트로 그림을 만들고 다듬으려면 InvokeAI를 선택하세요.** 편집 과정을 순서대로 재사용하려면 ComfyUI를 선택하세요. 두 앱 모두 모델과 충분한 컴퓨팅 성능을 갖추면 로컬에서 사용할 수 있습니다."
+      "h": "85cbabe54dd0",
+      "t": "Midjourney를 그만두고 내 컴퓨터에서 직접 그림을 만들 때 **일련의 일러스트가 일관된 느낌을 유지하게 하려면 어떻게 해야 하나요**?"
     },
     "alt:midjourney:overview": {
       "h": "477e8489253a",
@@ -177,8 +177,8 @@
       "t": "나무 테이블 위 파란 주전자와 흰 레몬 그릇, 레이어 목록의 인페인팅 마스크 2개, 레이어로 수락 버튼이 있는 InvokeAI 캔버스"
     },
     "alt:midjourney:app:invokeai.rev.intro": {
-      "h": "01216abef9ed",
-      "t": "**배선도보다 채우는 양식처럼 읽혀요**."
+      "h": "bc41d5c6e916",
+      "t": "InvokeAI에서는 단계별 다이어그램을 연결하지 않고도 **양식으로 시작할 수 있습니다**."
     },
     "alt:midjourney:app:invokeai.rev.good[0]": {
       "h": "7d3a185a43dd",
@@ -341,12 +341,12 @@
       "t": "Hacker News, 2025"
     },
     "alt:midjourney:app:comfyui.rev.q[4].text": {
-      "h": "947b8a139375",
-      "t": "싫어하는 면으로, ComfyUI는 보통 크기 화면에 트랙패드로 쓰기 정말 너무너무 어려워요."
+      "h": "a647514b3392",
+      "t": "9070( XT 아님)이 장착된 AMD 시스템을 사용하고 있습니다. 몇 주째 Comfy UI와 씨름하고 있어요…"
     },
     "alt:midjourney:app:comfyui.rev.q[4].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
+      "h": "7067f92c033f",
+      "t": "Level1Techs, 2025"
     },
     "alt:midjourney:app:comfyui.rev.qa[0].q": {
       "h": "e939cc15fe75",
@@ -437,8 +437,8 @@
       "t": "파일에 저장한 설정 (문서)"
     },
     "alt:midjourney:compat.table.row[0].c[2]": {
-      "h": "23500d6c6d29",
-      "t": "Recall all은 InvokeAI에서 만든 그림에 작동하고 Midjourney 다운로드에는 작동하지 않아요. 다른 모델은 같은 단어로 다른 느낌을 줄 수 있어요."
+      "h": "efae03beac7d",
+      "t": "Recall은 InvokeAI에서 만든 그림만 불러오며, **Midjourney에서 다운로드한 그림은 불러오지 않습니다**. 같은 문구를 입력해도 다른 모델을 사용하면 결과의 스타일이 달라질 수 있습니다."
     },
     "alt:midjourney:compat.table.row[1].c[0]": {
       "h": "fc8d83c63b9e",
@@ -468,13 +468,73 @@
       "h": "8bd5127b2432",
       "t": "ComfyUI 그림: AI 모델을 쓰지 않음."
     },
+    "orig:midjourney:plans": {
+      "h": "668ed49c7626",
+      "t": "Midjourney Basic 요금제는 월 $10이며, 1년 요금으로 결제하면 $96입니다."
+    },
+    "orig:midjourney:guideLink": {
+      "h": "5f2883569e1d",
+      "t": "무료 Midjourney 대안 비교"
+    },
+    "orig:midjourney:win.alt": {
+      "h": "af96648210ff",
+      "t": "유리 돔과 공중 정원이 있는 강변 마을을 그린 Midjourney 완성 이미지"
+    },
+    "orig:midjourney:slides[0].alt": {
+      "h": "af96648210ff",
+      "t": "유리 돔과 공중 정원이 있는 강변 마을을 그린 Midjourney 완성 이미지"
+    },
+    "orig:midjourney:slides[1].alt": {
+      "h": "451d1f1fb3a1",
+      "t": "해 질 무렵 숲이 우거진 언덕 위의 성을 그린 Midjourney 완성 이미지"
+    },
+    "orig:midjourney:slides[1].caption": {
+      "h": "537b4c6184e4",
+      "t": "이전 버전으로 만들었습니다."
+    },
+    "orig:midjourney:slides[1].credit.text": {
+      "h": "7a88fc80f62f",
+      "t": "치코리타"
+    },
+    "orig:midjourney:slides[2].alt": {
+      "h": "7beeb6c870b6",
+      "t": "눈밭에 있는 복슬복슬한 흰 새끼 곰을 그린 Midjourney 완성 이미지"
+    },
+    "orig:midjourney:slides[2].caption": {
+      "h": "537b4c6184e4",
+      "t": "이전 버전으로 만들었습니다."
+    },
+    "orig:midjourney:slides[2].credit.text": {
+      "h": "7a88fc80f62f",
+      "t": "치코리타"
+    },
+    "orig:midjourney:perf.summary": {
+      "h": "76e28c65c12a",
+      "t": "**저희와 비슷한 Mac에서는 어느 앱이든 그림 한 장당 최소 1분은 잡아 주세요.** InvokeAI는 ComfyUI보다 첫 이미지를 약 13초 빨리 만들었지만, 기존 그림을 편집하는 데는 두 앱 모두 비슷한 시간이 걸렸습니다.\n\n이미지 생성과 편집 시간을 측정했으며, 조작부의 반응 속도는 측정하지 않았습니다. 비교에는 Midjourney와 Get 버튼으로 설치되는 수정된 ComfyUI 사본이 포함되지 않습니다."
+    },
+    "orig:midjourney:perf.scope": {
+      "h": "694dea681fb9",
+      "t": "작업 3개의 중앙값, 각 작업 3회 · 2026년 12월 25일"
+    },
+    "orig:midjourney:perf.method": {
+      "h": "fe56da5b6f44",
+      "t": "2026년 12월 25일에 같은 Mac mini(M4, 10코어, 메모리 16 GB, macOS 26.6.2)에서 InvokeAI 7.0.1과 ComfyUI를 측정했습니다. ComfyUI는 제작자가 2026년 12월 16일에 공개한 코드로 실행했습니다. 이 코드는 버전을 0.49.0이라고 표시하며, Get 버튼으로 설치되는 수정된 사본이 아닙니다. 두 앱 모두 같은 모델 파일(Juggernaut XL v9), 같은 프롬프트, 1024 x 1024 크기와 새 그림마다 20단계를 사용했습니다. 그림을 바꿀 때는 두 앱 모두 12단계를 사용했습니다. 각 앱에 직접 요청을 보냈습니다. InvokeAI는 첫 그림을 95초 만에 만들었고, 이후 네 장을 만드는 데 약 6½분이 걸렸습니다. ComfyUI에서는 6¾분이 걸렸습니다. 그림을 바꾸는 데는 두 앱 모두 약 1분이 걸렸습니다. 각 앱에서 모든 작업을 차례로 세 번씩 수행하고 가운데 시간을 기준으로 삼았습니다. 각 작업의 반복 측정 시간 차이는 2%를 넘지 않았습니다. 감점 없이 앱마다 작업별로 0.1초를 부여합니다."
+    },
+    "orig:midjourney:perf.limits": {
+      "h": "a6b22cd56b5d",
+      "t": "첫 그림 시간은 요청을 보낸 시점부터 완성된 그림이 디스크에 저장될 때까지 측정하며, 모델을 불러오는 시간도 포함합니다. 앱을 여는 시간은 측정하지 않습니다. 그림 네 장 추가는 새 그림 네 장을 연달아 만들고 마지막 파일이 완성될 때까지를 뜻합니다. 그림 변경은 특정 그림의 새 버전을 하나 만들고 파일이 완성될 때까지를 뜻합니다. 두 앱에서 같은 원본 그림을 사용했습니다. 설정은 같지만 두 앱에서 나온 그림은 서로 다릅니다. 그림의 완성도는 평가하지 않았습니다. InvokeAI는 작업 중 작은 미리보기를 계속 표시하므로 ComfyUI에서도 같은 방식의 미리보기를 켰습니다. 실행할 때마다 모델 파일 전체를 한 번씩 읽어 어느 앱도 다른 앱이 파일을 먼저 사용한 덕을 보지 않도록 했습니다. 모든 그림에 새 시드를 적용해 이전 그림을 재사용할 수 없게 했습니다. 프롬프트는 동일하게 사용했고, 이전 단계를 재사용하는 각 앱의 자체 기능은 켜 두었습니다. ComfyUI 로그에는 이미 읽은 프롬프트를 재사용한 기록이 있습니다. InvokeAI 기록에는 재사용 여부가 표시되지 않습니다. 테스트 중 InvokeAI 창은 열어 두었고 ComfyUI는 창 없이 실행했습니다. 이 차이가 얼마나 영향을 주는지는 측정하지 않았습니다. 그 밖의 설정은 각 앱의 기본값을 그대로 사용했습니다. InvokeAI는 계정 없이 단일 사용자 모드로 실행했습니다."
+    },
+    "orig:midjourney:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "측정 방법과 모든 실행 기록"
+    },
     "cmp:midjourney:gridIntro": {
-      "h": "faa2ab46c2c2",
-      "t": "세 앱 모두 글로 그림을 만들고 그림의 일부를 편집합니다. **Midjourney는 로컬 설정이 필요 없습니다.** InvokeAI는 자신의 컴퓨터에서 더 쉽게 시작할 수 있고, ComfyUI는 같은 단계를 다른 그림에도 재사용할 수 있습니다."
+      "h": "04535f86e43a",
+      "t": "**Midjourney는 로컬 설정이 필요 없습니다.** 세 앱 모두 문구로 그림을 만들고 그림의 일부를 편집할 수 있습니다.\n\nInvokeAI는 내 컴퓨터에서 더 쉽게 시작할 수 있고, ComfyUI에서는 같은 단계를 다른 그림에도 다시 사용할 수 있습니다."
     },
     "cmp:midjourney:takeaway": {
-      "h": "024b98fdac9f",
-      "t": "책 표지 느낌을 시도하거나 슬라이드 일러스트가 필요하면 Midjourney를 유지하세요. 문장으로 시작하고 모델 설정은 Midjourney에 맡길 수 있어요.\n\n상자를 먼저 연결하지 않고 자기 컴퓨터에서 그림을 만들고 싶다면 InvokeAI를 고르세요. Generate 패널은 양식이고 Canvas는 한 번에 일부를 고치며 Model Manager는 시작 모델을 설치해 줘요. 수 기가바이트 다운로드와 Mac 메모리 16 GB 이상을 예상하세요.\n\n같은 처리가 필요한 제품 사진이 가득한 상점이나 그림이 컴퓨터에 남아 있어야 하는 고객이 있고, 각 단계를 바꿔 다시 실행할 레시피로 저장하고 싶다면 ComfyUI를 고르세요.\n\n**취소하기 전에, 정말 쓰는 그림 1장을 다시 만들어 보세요.** 매일 쓸 컴퓨터에서, 보관할 모델로, InvokeAI나 ComfyUI에서."
+      "h": "22ce72f50c17",
+      "t": "책 표지나 슬라이드용 일러스트처럼 빠르게 아이디어를 얻으려면 **Midjourney를 계속 사용하세요**. 문장 하나로 시작하고 모델 설정은 Midjourney에 맡길 수 있습니다.\n\n프롬프트로 그림을 만들고 한 번에 한 부분씩 다듬으려면 InvokeAI를 선택하세요. Generate 패널은 양식으로 되어 있고, Model Manager에서 시작용 모델을 설치할 수 있습니다.\n\n같은 방식으로 편집해야 하는 제품 사진 카탈로그를 만들려면 ComfyUI를 선택하세요. 단계를 저장하고, 바꾸고, 다시 실행할 수 있습니다.\n\n로컬 모델과 충분한 컴퓨팅 성능을 갖추면 두 대안 모두 고객 사진을 컴퓨터에 보관할 수 있습니다. InvokeAI를 사용하려면 수 GB의 다운로드와 Mac에서 최소 16 GB의 메모리가 필요합니다.\n\n취소하기 전에 계속 사용할 모델과 컴퓨터로 실제 사용하는 그림 하나를 다시 만들어 보세요."
     },
     "cmp:midjourney:method": {
       "h": "6b91aaf2ad9f",

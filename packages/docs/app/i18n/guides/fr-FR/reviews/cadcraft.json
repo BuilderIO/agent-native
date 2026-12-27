@@ -21,24 +21,24 @@
       "t": "Dans quelle mesure mes habitudes de dessin dans AutoCAD restent-elles valables ?"
     },
     "rev:cadcraft:body": {
-      "h": "9cf2d14336bd",
-      "t": "**Vous pouvez toujours saisir des commandes, dessiner à l’échelle réelle et organiser un plan en calques.** Le principal changement concerne l’échange de dessins : la version web nécessite un fichier DXF au lieu d’un DWG."
+      "h": "fabf858554f8",
+      "t": "**Vous pouvez toujours saisir des commandes et dessiner en taille réelle.** Vous pouvez aussi organiser un plan en calques, mais l’application proposée ici nécessite des fichiers DXF plutôt que des DWG."
     },
     "rev:cadcraft:result": {
       "h": "29d06b0780eb",
       "t": "CADCraft propose les versions DXF 2000 à 2018 comme options d’enregistrement. Vous aurez donc besoin d’un autre outil si l’atelier exige le format R12. Demandez un PDF de chaque feuille pour vérifier l’échelle et le placement des annotations."
     },
     "rev:cadcraft:snag": {
-      "h": "76a591b2e907",
-      "t": "**Vérifiez les annotations qui pointent vers plusieurs endroits.** La documentation de CADCraft indique que des flèches distinctes menant à une même annotation peuvent fusionner."
+      "h": "ca84d16e43f8",
+      "t": "**Vérifiez les notes qui renvoient à plusieurs endroits.** Les flèches distinctes menant à la même note peuvent fusionner."
     },
     "rev:cadcraft:comparison": {
       "h": "5697d03daef4",
       "t": "Fonctionnalités"
     },
     "rev:cadcraft:tradeoff": {
-      "h": "cacd721dc002",
-      "t": "**Gardez AutoCAD si vous gérez des feuilles sur plusieurs dessins.** CADCraft prend en charge les vues à l’échelle sur des feuilles individuelles, mais ne dispose ni du gestionnaire de jeux de feuilles d’AutoCAD ni d’eTransmit pour rassembler les fichiers liés.\n\nLes notes concernant DWG, les tables liées et les dessins liés incluent l’application de bureau CADCraft. L’édition web ne permet pas de joindre des dessins liés."
+      "h": "610cc8f57ce3",
+      "t": "**Gardez AutoCAD si vous gérez des feuilles réparties sur plusieurs dessins.** CADCraft prend en charge les vues à l’échelle sur des feuilles individuelles, mais ne dispose pas du Gestionnaire de jeux de feuilles d’AutoCAD ni d’eTransmit pour regrouper les fichiers liés.\n\nLes scores pour les DWG, les tableaux liés et les dessins liés incluent l’application de bureau CADCraft. L’application proposée ici ne peut pas joindre de dessins liés."
     },
     "rev:cadcraft:takeaway": {
       "h": "9ef531d704e2",
@@ -53,8 +53,8 @@
       "t": "L’application web gratuite de CADCraft convient aux plans DXF qui ne retourneront pas dans AutoCAD. Gardez AutoCAD si vos clients ont besoin de récupérer des dessins modifiables, de modèles 3D ou de jeux de feuilles liés."
     },
     "rev:cadcraft:v.intro": {
-      "h": "659d6e85bae3",
-      "t": "CADCraft est une application gratuite pour dessiner des plans 2D. Si un client vous envoie un dessin à modifier, **pouvez-vous le lui renvoyer dans un format qu’il pourra encore modifier ?**"
+      "h": "0a5434ab3885",
+      "t": "Un client vous envoie un dessin AutoCAD pour une petite modification. **Pourra-t-il encore le modifier** quand vous le lui renverrez ?"
     },
     "rev:cadcraft:v.good[0]": {
       "h": "111a755d0b57",
@@ -173,8 +173,8 @@
       "t": "Gardez le DWG d’origine et demandez à vos collègues de vérifier un DXF d’exemple, une modification et chaque onglet de mise en page dans AutoCAD avant de vous y fier."
     },
     "rev:cadcraft:compat.table.caption": {
-      "h": "b2ab9ddd2c53",
-      "t": "Le test d’aller-retour des fichiers a utilisé CADCraft web 0.21.0 sur 20 dessins publics (18 DXF, 2 DWG) ; les informations sur l’application de bureau proviennent de la documentation 0.22.1."
+      "h": "d4dfcd7e0820",
+      "t": "Nous avons vérifié 18 DXF et deux DWG dans l’application proposée ici. Nous avons utilisé la documentation de bureau pour le téléchargement séparé."
     },
     "rev:cadcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -185,8 +185,8 @@
       "t": "À quoi s’attendre"
     },
     "rev:cadcraft:compat.table.row[0].c[0]": {
-      "h": "0da0cf103706",
-      "t": "0 sur 2 dans l’édition web"
+      "h": "f3a167bda4eb",
+      "t": "Aucun des deux DWG ne s’est ouvert ici"
     },
     "rev:cadcraft:compat.table.row[0].c[1]": {
       "h": "95810682fa88",
@@ -209,12 +209,12 @@
       "t": "CADCraft ne peut pas enregistrer au format R12. Les lignes distinctes qui relient plusieurs flèches à une même note peuvent fusionner."
     },
     "rev:cadcraft:compat.table.row[3].c[0]": {
-      "h": "9382d6a72f8f",
-      "t": "Non disponible dans l’édition web"
+      "h": "d73bbbbedc87",
+      "t": "Aucun dessin lié ici"
     },
     "rev:cadcraft:compat.table.row[3].c[1]": {
-      "h": "8c471aa1d5d4",
-      "t": "Lors de notre test web, essayer de lier un DXF a ouvert un onglet séparé sans référence. CADCraft documente la liaison dans l’application de bureau, mais oublie les références que vous avez déchargées lorsque vous fermez le fichier."
+      "h": "33352d1c6b70",
+      "t": "Le DXF s’est ouvert dans un autre onglet au lieu d’apparaître dans le plan. L’application de bureau prend en charge les liens, mais oublie ceux que vous avez déchargés lorsque vous fermez le fichier."
     },
     "rev:cadcraft:story:draft-a-panel.heading": {
       "h": "1488a5368bdf",
@@ -261,16 +261,16 @@
       "t": "Petit plan d’étage d’un studio dans CADCraft, avec ses dimensions et la liste des calques à côté"
     },
     "rev:cadcraft:story:floor-plan.b[2].t[0]": {
-      "h": "8b5048fc9493",
-      "t": "Si l’architecte envoie un dessin séparé à utiliser comme arrière-plan lié, l’édition web ne peut pas l’ajouter. Demandez un seul fichier DXF incluant l’arrière-plan."
+      "h": "5a1f6c14d213",
+      "t": "Demandez à l’architecte un seul DXF avec l’arrière-plan intégré. Vous ne pouvez pas joindre ici un dessin d’arrière-plan séparé."
     },
     "rev:cadcraft:qa[0][0]": {
       "h": "323c019a25fd",
       "t": "CADCraft enregistre-t-il automatiquement mon travail ?"
     },
     "rev:cadcraft:qa[0][1]": {
-      "h": "49a11d66711c",
-      "t": "**L’édition web n’enregistre pas automatiquement.** Enregistrez le DXF au fur et à mesure et vérifiez que le fichier est sur votre ordinateur avant de fermer l’onglet. Seule l’application de bureau répertorie les enregistrements automatiques en DXF."
+      "h": "e114ced4c406",
+      "t": "**Enregistrez un DXF avant de fermer l’onglet.** Seule l’application de bureau distincte propose l’enregistrement automatique des DXF."
     },
     "rev:cadcraft:qa[0][2]": {
       "h": "656818c11195",
@@ -281,8 +281,8 @@
       "t": "CADCraft fonctionne-t-il sous Linux ?"
     },
     "rev:cadcraft:qa[1][1]": {
-      "h": "4802e42050a4",
-      "t": "**Oui.** Des versions de bureau pour Linux sont disponibles. Si vous travaillez plutôt dans un navigateur, demandez une copie DXF de chaque fichier DWG reçu."
+      "h": "c07668b808d2",
+      "t": "**Vous pouvez télécharger CADCraft pour Linux.** Si vous travaillez plutôt dans un navigateur, demandez une copie DXF de chaque DWG que vous recevez."
     },
     "rev:cadcraft:qa[1][2]": {
       "h": "723b7163f2c8",
@@ -305,8 +305,8 @@
       "t": "Que signifie pré-alpha pour CADCraft ?"
     },
     "rev:cadcraft:qa[3][1]": {
-      "h": "da8483a0d0d6",
-      "t": "**Ses créateurs estiment que l’application n’est pas encore prête pour un usage réel.** Ils tiennent à jour une liste publique des éléments à corriger en priorité. L’ouverture et l’enregistrement fiables des fichiers DWG en font partie."
+      "h": "c691b1f6646a",
+      "t": "**Ses créateurs déconseillent toujours de l’utiliser pour le travail avec des clients.** Leur liste des tâches inachevées comprend l’ouverture et l’enregistrement sécurisés des DWG."
     },
     "rev:cadcraft:qa[3][2]": {
       "h": "17bbb49ca38b",
@@ -389,8 +389,8 @@
       "t": "GitHub, 2026, à propos du dézoom"
     },
     "rev:cadcraft:note:dwg-files": {
-      "h": "8c1610b5d963",
-      "t": "L’édition Web a refusé nos DWG. CADCraft indique que la version de bureau prend en charge le DWG, mais des objets peuvent disparaître lors de l’enregistrement au format DWG."
+      "h": "89654484b4f9",
+      "t": "Aucun des deux DWG ne s’est ouvert ici. L’application de bureau prend en charge les DWG, mais l’enregistrement peut supprimer des objets."
     },
     "rev:cadcraft:note:hatches": {
       "h": "65ed9998c4a9",

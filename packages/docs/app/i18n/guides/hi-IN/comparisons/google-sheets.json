@@ -225,8 +225,8 @@
       "t": "क्या GridCraft मेरे Google Sheets मैक्रो चला सकता है?"
     },
     "alt:google-sheets:app:gridcraft.rev.qa[2].a": {
-      "h": "f09520e53663",
-      "t": "नहीं। Google Sheets मैक्रो Apps Script में लिखे जाते हैं और Google के सर्वर पर चलते हैं। GridCraft के दस्तावेज़ों के अनुसार, यह अपने मैक्रो रिकॉर्ड और फिर से चला सकता है, इसलिए आपको उन्हें दोबारा रिकॉर्ड करना होगा।"
+      "h": "342781ff02dd",
+      "t": "**आपको मैक्रो फिर से रिकॉर्ड करने होंगे।** Google Sheets में Apps Script इस्तेमाल होता है, जो Google के सर्वर पर चलता है। GridCraft अपने मैक्रो रिकॉर्ड और फिर से चला सकता है।"
     },
     "alt:google-sheets:app:gridcraft.rev.qa[2].sources[0]": {
       "h": "abd1ee685fdb",

@@ -241,49 +241,49 @@ export const googlePhotos: GuideData = {
   questions: [
     [
       "Is Immich really free?",
-      "Yes. Every feature works without paying. You supply the computer, the drives and the electricity.",
+      "**Yes, every feature works without paying.** You supply the computer, the drives and the electricity.",
       "What Immich costs",
       "https://immich.app/",
     ],
     [
       "Can I use Immich on my iPhone and my partner's Android?",
-      "Yes, with the full version on a server both phones can reach. The version Get installs accepts connections only from the same computer.",
+      "**Yes, with the full version on a server both phones can reach.** The version Get installs accepts connections only from the same computer.",
       "Immich’s phone backup code",
       "https://github.com/immich-app/immich/blob/v4.0.1/mobile/lib/providers/backup/backup.provider.dart#L259-L301",
     ],
     [
       "What happens if my Immich computer dies?",
-      "You lose anything that exists only there. Keep one copy on another drive and one away from home, and back up Immich's database along with the photos.",
+      "**You lose anything that exists only there.** Keep one copy on another drive and one away from home, and back up Immich's database along with the photos.",
       "Backing up Immich",
       "https://docs.immich.app/administration/backup-and-restore",
     ],
     [
       "Does Immich work when I'm out of the house?",
-      "Yes, once you've set up a safe way in. If your server is only available on your home network, new photos can wait until you reconnect. A private connection such as Tailscale lets you reach it while you’re away.",
+      "**Yes, once you set up remote access such as Tailscale.** If your server is only on your home network, new photos wait until you reconnect.",
       "Reaching Immich away from home",
       "https://docs.immich.app/guides/remote-access",
     ],
     [
       "Can I run Immich on my Mac?",
-      "You can try it there. Immich’s makers recommend Linux and offer limited help with Macs. Your server needs to be running when someone wants to reach it.",
+      "**You can try it, though Immich recommends Linux** and offers limited help with Macs. Your server needs to stay running when someone wants to reach it.",
       "Immich's requirements",
       "https://docs.immich.app/install/requirements",
     ],
     [
       "Do I need my own server for Ente Photos?",
-      "No. Ente Photos runs as a hosted service with 10 GB free, and bigger plans are paid. You can also run the same server on your own computer for free.",
+      "**No, Ente runs a hosted service with 10 GB free** and paid plans above that. You can also run the same server yourself for free.",
       "Ente Photos storage plans",
       "https://github.com/ente/ente/blob/b3d918e84e2dce4bfe25fff319807313a273a2d1/docs/docs/photos/faq/storage-and-plans.md",
     ],
     [
       "Will Ente Photos back up a new phone for me?",
-      "Day to day, yes, once backup is on: new photos in selected albums upload in the background in original quality. Ente says background sync is not currently consistent on iOS and some Android phones, and a large first iPhone backup may need the app kept open in Backup mode.",
+      "**Yes, though background sync can be inconsistent on iOS and some Android phones.** Ente says a large first iPhone backup may need the app kept open in Backup mode.",
       "Ente Photos on backup",
       "https://github.com/ente/ente/blob/b3d918e84e2dce4bfe25fff319807313a273a2d1/docs/docs/photos/features/backup-and-sync/index.md",
     ],
   ],
   takeaway:
-    "**Keep Google Photos for automatic family backups** if you’re happy paying for storage and want someone else to keep things running.\n\nChoose Ente Photos for encrypted backups without managing a server. Its hosted plan starts with 10 GB free, and you can move to your own server later.\n\nChoose Immich to store a large library of photos and videos on your own drives. Plan for a second copy somewhere else from day one.\n\nBoth full apps offer familiar timelines, albums and face groups. Run your pick alongside Google Photos for a few months before deciding.",
+    "**Keep Google Photos for automatic family backups** if you’re happy paying for storage and want someone else to keep things running.\n\n**Choose Ente Photos for encrypted backups without managing a server.** Its hosted plan starts with 10 GB free, and you can move to your own server later.\n\n**Choose Immich to store a large library on your own drives.** Plan for a second copy somewhere else from day one.\n\nBoth full apps offer familiar timelines, albums and face groups. Run your pick alongside Google Photos for a few months before deciding.",
   method:
     "We compared the full version of Immich and Ente Photos with Google Photos using the makers’ guides, public code and plan details. Ente Photos is not offered in Agent-Native, so its full hosted and self-hosted versions count in full where they do the job. For Immich, Get installs a smaller edition that we make. A feature that only the full version has counts as partly. Phone backup and shared albums each get half credit because the bundled server accepts connections only from the same computer. We checked the server settings without uploading photos from a phone or inviting anyone.\n\nThe Google Photos pictures are Google’s own, from its Google Photos page. We cropped the main one. We took both pictures of Ente Photos on December 24, 2026, in its web app, connected to a copy of Ente’s server that we ran ourselves. The photos in them have open licenses.\n\nFor Development, we counted months with a dated release from December 2025 through November 2026. Immich had releases in 9 of those 12 months. Ente Photos desktop releases appeared in 11 of those 12 months.\n\nFor features, a full yes counts as one, partly as half and no as nothing. Google Photos scores 13.5 of 16. Immich scores 9.5 of 16. Ente Photos scores 12.5 of 16.\n\nEach app’s user feedback sources are listed with its reports. A product only gets a grade when we have at least 10 of them in total. We don't turn public bug lists into scores, because people go there to report problems.\n\nA Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Google Photos.\n\nGoogle Photos is a trademark of Google LLC. This guide isn’t endorsed by or affiliated with Google in any way.\n\nFor the feature list on this page, we confirmed 13 of 16 features in full for Google Photos, five in full and nine in part for Immich, and nine in full and seven in part for Ente Photos.",
 };

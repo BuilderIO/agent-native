@@ -4,33 +4,73 @@
       "h": "8deb73df2e0b",
       "t": "Graphviz Online 評測：能取代 OmniGraffle 嗎？"
     },
-    "rev:graphviz:desc": {
-      "h": "8feb466d2d22",
-      "t": "Graphviz Online 是免費網頁工具，會根據你輸入的清單自動畫出連線圖。OmniGraffle 則適合繪製平面圖、線框圖和需要手動擺放標籤的圖表。"
-    },
     "rev:graphviz:edition": {
       "h": "f05fe2a68f97",
       "t": "2026 年 12 月 · 瀏覽器中的 Graphviz Online"
     },
+    "rev:graphviz:choice": {
+      "h": "cac7862e5312",
+      "t": "免費開源的網頁工具，會自動畫出連線圖"
+    },
+    "rev:graphviz:reason": {
+      "h": "120d06823b4a",
+      "t": "輸入連線清單，工具就會自動畫出圖表。要手動移動標籤或調整線條路徑時，單靠文字清單就不夠用了。"
+    },
+    "rev:graphviz:headline": {
+      "h": "9689874037a0",
+      "t": "從 OmniGraffle 換到 Graphviz Online，用起來如何？"
+    },
+    "rev:graphviz:body": {
+      "h": "752bc27d9e86",
+      "t": "**在 Graphviz Online 中，您可以用 DOT 描述連線，編輯器會自動排好圖表。** 如果您需要把每個方框放在特定位置，OmniGraffle 能提供更多控制選項。"
+    },
+    "rev:graphviz:result": {
+      "h": "f166f3b10298",
+      "t": "只要輸入一行文字，就能在 Graphviz Online 的地圖中加入城市，工具會自動安排位置。"
+    },
+    "rev:graphviz:snag": {
+      "h": "562f4e358c52",
+      "t": "在 Graphviz Online 中，你無法拖動圖形或標籤。線條穿過標題時，可以試試其他排版方式。"
+    },
+    "rev:graphviz:comparison": {
+      "h": "5697d03daef4",
+      "t": "功能"
+    },
+    "rev:graphviz:tradeoff": {
+      "h": "5e99adc9c600",
+      "t": "**自動排版用來製作路線圖，比製作平面圖更得心應手。** Graphviz Online 可以將互相連線的城市分組。若要精確擺放牆壁和門，OmniGraffle 提供尺規、圖層，以及在同一個檔案中使用多個畫布的功能。"
+    },
+    "rev:graphviz:takeaway": {
+      "h": "006542b41739",
+      "t": "**如果您已在試算表或指令碼中列出連線，請使用 Graphviz Online**。請將 DOT 文字和圖片放在一起，方便日後更新。\n\n您無法把線拖到標籤旁邊避開。**如果您要繪製平面圖、線框圖，或每條線都必須放在特定位置的圖表，請繼續使用 OmniGraffle。**"
+    },
+    "rev:graphviz:feedback": {
+      "h": "f2a55cc69d63",
+      "t": "我們在瀏覽器中使用 Graphviz Online。OmniGraffle 試用版需要帳戶，因此我們根據官方文件和使用者回報比較它的編輯工具。"
+    },
+    "rev:graphviz:desc": {
+      "h": "8feb466d2d22",
+      "t": "Graphviz Online 是免費網頁工具，會根據你輸入的清單自動畫出連線圖。OmniGraffle 則適合繪製平面圖、線框圖和需要手動擺放標籤的圖表。"
+    },
     "rev:graphviz:v.intro": {
-      "h": "8aca8668aa96",
-      "t": "在 Graphviz Online 輸入機場之間的航線，同一份清單就能畫成城市圓環圖，也能畫成航線網絡。**你完全不必手動對齊城市。**缺點是線條穿過標籤時，你沒辦法把線拖開。"
+      "h": "9a86a661e99f",
+      "t": "航空航線圖很容易變成一團線。挑戰在於 Graphviz 決定每座城市的位置後，**如何沿著地圖追蹤一條航線**。"
     },
     "rev:graphviz:v.good[0]": {
-      "h": "4edb9a14ccd3",
-      "t": "**一份清單可以畫出好幾種圖。**輸入一些航空路線，再用一個選單將它們畫成城市圓環圖，接著改成較鬆散的網絡圖。圓環圖讓每座城市的航線更容易辨認，網絡圖則會把相鄰的城市聚在一起。"
+      "h": "6be4e98da184",
+      "t": "**試試不同配置，不必重新輸入路徑。**圓形配置讓每座城市的路線更容易追蹤，網路配置則會將相鄰城市分組。"
     },
     "rev:graphviz:v.good[1]": {
       "h": "5430cc62baf7",
       "t": "**清單可以從其他地方匯入。**如果名稱已經在試算表裡，只要加上箭頭、引號，以及清單上下各一行文字即可。有位研究人員會用統計程式產生這段文字。"
     },
     "rev:graphviz:v.good[2]": {
-      "h": "33a4c44aa68b",
-      "t": "**連結會帶著可編輯的副本。**任何知道網頁網址的人都能開啟圖表，並修改自己的副本，不需要帳戶。如果圖表內容敏感，請妥善保管網址，因為 Share 會透過兩個外部服務傳送圖表。處理敏感內容時，請將圖表存成本機檔案。"
+      "h": "048af177ad02",
+      "t": "**任何拿到連結的人都能編輯副本，不必建立帳戶。**請將敏感圖表存放在本機檔案中，並保密網址，因為 Share 會透過兩個外部服務傳送圖表。"
     },
     "rev:graphviz:v.good[3]": {
-      "h": "ebe882b747a5",
-      "t": "**自動排版免費提供。**OmniGraffle 的開發商表示，該軟體也使用 Graphviz 自動排版。Mac App 另外提供手動微調圖表的工具。"
+      "h": "756af74acd7c",
+      "t": "**自動配置免費使用。**OmniGraffle 也使用 Graphviz 來配置圖表，並提供手動修整圖面的工具。"
     },
     "rev:graphviz:v.bad[0]": {
       "h": "735f4fd9c2cc",
@@ -41,20 +81,12 @@
       "t": "**流程圖可能不容易看懂。**線條可能穿過標題或繞很遠，你沒辦法把線拖開。"
     },
     "rev:graphviz:v.bad[2]": {
-      "h": "1b76595ee53b",
-      "t": "**離線前先存一張圖片。**沒有網路連線時，編輯器無法重新載入。它提供 PNG 和 SVG，沒有 PDF 選項。請保留 DOT 文字，之後才能繼續編輯。"
+      "h": "bf4a829bede6",
+      "t": "**請在離線前儲存 PNG 或 SVG**，因為沒有網路連線時，編輯器無法重新載入。它沒有 PDF 選項，日後編輯時也需要 DOT 文字。"
     },
     "rev:graphviz:v.bad[3]": {
       "h": "7363071f9e9d",
       "t": "**大型圖表先試畫一部分。**有位使用者在 2022 年回報，大型圖表無法在網頁編輯器中開啟。"
-    },
-    "rev:graphviz:choice": {
-      "h": "cac7862e5312",
-      "t": "免費開源的網頁工具，會自動畫出連線圖"
-    },
-    "rev:graphviz:reason": {
-      "h": "120d06823b4a",
-      "t": "輸入連線清單，工具就會自動畫出圖表。要手動移動標籤或調整線條路徑時，單靠文字清單就不夠用了。"
     },
     "rev:graphviz:win.alt": {
       "h": "f0205664809a",
@@ -108,53 +140,25 @@
       "h": "38b2f8e14a4d",
       "t": "Graphviz Online 將航空路線畫成城市圓環圖。"
     },
-    "rev:graphviz:headline": {
-      "h": "9689874037a0",
-      "t": "從 OmniGraffle 換到 Graphviz Online，用起來如何？"
-    },
-    "rev:graphviz:body": {
-      "h": "01dc790fa1b6",
-      "t": "**如果圖表重點在於連線關係，而非每個方框的確切位置，Graphviz 很適合。**用 DOT 描述連線後，編輯器就會自動排版。OmniGraffle 則讓你更直接掌控圖形位置。"
-    },
-    "rev:graphviz:result": {
-      "h": "f166f3b10298",
-      "t": "只要輸入一行文字，就能在 Graphviz Online 的地圖中加入城市，工具會自動安排位置。"
-    },
-    "rev:graphviz:snag": {
-      "h": "562f4e358c52",
-      "t": "在 Graphviz Online 中，你無法拖動圖形或標籤。線條穿過標題時，可以試試其他排版方式。"
-    },
-    "rev:graphviz:comparison": {
-      "h": "5697d03daef4",
-      "t": "功能"
-    },
-    "rev:graphviz:tradeoff": {
-      "h": "dc42700cf9e9",
-      "t": "**自動排版用在路線圖上，比用在平面圖上更方便。**Graphviz Online 可以將相連的城市分組。OmniGraffle 的文件也介紹了尺規、圖層和同一檔案中的多個畫布，適合需要精確安排牆壁或門位置的情況。"
-    },
-    "rev:graphviz:takeaway": {
-      "h": "2adce331885b",
-      "t": "**如果你已經有試算表或指令碼產生的連線清單，就可以使用 Graphviz Online。**保留 DOT 文字和圖表，之後方便更新。**平面圖、線框圖，以及每條線都得放在特定位置的圖表，則繼續使用 OmniGraffle。**"
-    },
-    "rev:graphviz:feedback": {
-      "h": "509a4895096e",
-      "t": "我們在瀏覽器中使用 Graphviz Online。試用 OmniGraffle 需要帳戶，因此我們根據開發商的文件和使用者回報，比較它的編輯工具。Graphviz Online 的使用者回饋尚未評分。OmniGraffle 的使用者回饋來源列在其評測報告中。"
-    },
     "rev:graphviz:method[0][0]": {
-      "h": "846af92c55e6",
-      "t": "OmniGraffle 是自家格式的參考標準，因此我們沒有另外測試。整體評分視為滿分。"
+      "h": "9817af7c031d",
+      "t": "Graphviz Online 的使用者回饋尚未評分。OmniGraffle 的使用者回饋來源列在它的使用者回報中。"
     },
     "rev:graphviz:method[1][0]": {
-      "h": "eeae5d60b356",
-      "t": "我們在租用的 Mac 上使用 Chrome 159，在本機執行 Graphviz Online 的網頁編輯器 (ecaf161a)。它的程式碼會將你輸入的文字傳給 DOT 解析器。我們輸入了兩個公開 .graffle 檔案的完整文字，兩者都在第一行出現語法錯誤。每次測試前後，DOT 圖表都能正常運作。"
+      "h": "846af92c55e6",
+      "t": "OmniGraffle 是自家格式的參考標準，因此我們沒有另外測試。它在「整體」項目獲得滿分。"
     },
     "rev:graphviz:method[2][0]": {
-      "h": "f96c156225b2",
-      "t": "圖片：Graphviz Online 可以畫流程圖，但線條會繞很遠。"
+      "h": "1d1afd6c1a81",
+      "t": "我們在 Mac 上使用 Chrome 159，於本機執行 Graphviz Online 網頁編輯器 (ecaf161a)。它的程式碼會將您輸入的文字傳送給 DOT 剖析器。我們輸入了兩個公開 .graffle 檔案的完整文字，兩者都在第一行出現語法錯誤。每次嘗試前後，DOT 圖表都能正常運作。"
+    },
+    "rev:graphviz:method[3][0]": {
+      "h": "338752ee6ef5",
+      "t": "我們使用相同的 18 個地點和 51 條路線比較了八種版面配置。Patchwork 顯示了全部 18 個地點，但沒有顯示任何路線。其他七種都顯示了所有路線。"
     },
     "rev:graphviz:compat.heading": {
-      "h": "e872888c77e1",
-      "t": "我可以在 Graphviz Online 和 OmniGraffle 之間轉移圖表嗎？"
+      "h": "bd90bcb10f29",
+      "t": "我可以將圖表移到 OmniGraffle 嗎？"
     },
     "rev:graphviz:compat.body": {
       "h": "45eed1dbe4cf",
@@ -201,16 +205,16 @@
       "t": "支援 PNG 和 SVG，沒有 PDF"
     },
     "rev:graphviz:compat.table.row[2].c[1]": {
-      "h": "267f1b4ecde7",
-      "t": "如果對方只需要查看地圖，將任一格式傳給對方即可。在 Agent-Native Mac 版中，目前還無法下載圖片，請改用網站下載。"
+      "h": "aaea1e402909",
+      "t": "將其中一種格式傳給只需要查看地圖的人即可。在 Agent-Native Mac 版中，**目前還無法下載圖片**，請改用網站下載。"
     },
     "rev:graphviz:story:arrange.heading": {
       "h": "60ac6021c5fa",
       "t": "如何讓密集的網絡圖更容易閱讀？"
     },
     "rev:graphviz:story:arrange.b[0].t[0]": {
-      "h": "6d79bbb5c0ae",
-      "t": "**你可以調整圖表的視覺重點，不必重畫整張圖。**圓形排版會讓每個節點沿著邊緣排列。網絡排版會將相關節點聚在一起，方便你看出群組。"
+      "h": "bc3a6089dfb5",
+      "t": "**您可以改變視覺焦點，不必重新製作圖表。** 圓形版面配置會將所有城市排在邊緣，網路版面配置則會將互相連線的城市分組。"
     },
     "rev:graphviz:story:arrange.b[1].img[0].alt": {
       "h": "f0205664809a",
@@ -225,12 +229,12 @@
       "t": "Graphviz Online 中的相同城市，彼此拉開距離，讓圓圈不會互相碰到"
     },
     "rev:graphviz:story:arrange.b[2].t[0]": {
-      "h": "972eb9a6cfa6",
-      "t": "**適合：你完全不必手動對齊任何內容。**"
+      "h": "a943b481d385",
+      "t": "繼續之前，不妨試試幾種版面配置。您可以切換版面配置，不必編輯清單。"
     },
     "rev:graphviz:story:arrange.b[3].t[0]": {
-      "h": "0a61b1fe8581",
-      "t": "**需要查看連線時，請改用其他排版方式。**Patchwork 顯示了全部 18 個地點，但沒有顯示 51 條路線中的任何一條。其他七種排版方式都顯示了所有路線。"
+      "h": "08d1a4661784",
+      "t": "**如果您需要查看連線，請避免使用 Patchwork。** 它顯示了城市，卻省略了所有路線。"
     },
     "rev:graphviz:story:arrange.credit[0]": {
       "h": "949b2bad4e06",
@@ -249,8 +253,8 @@
       "t": "Graphviz Online 能畫出好用的流程圖嗎？"
     },
     "rev:graphviz:story:flowchart.b[0].t[0]": {
-      "h": "ba50806f6a18",
-      "t": "可以，但**分享前請檢查每一條路徑。**線條可能會穿過標題，或繞遠路。如果讀者需要追蹤決策如何從一個團隊傳到另一個團隊，手動繪製的版面可能更清楚。"
+      "h": "a09223a552aa",
+      "t": "**分享流程圖前，請檢查每條路徑。**線條可能穿過標題或繞遠路，因此手動擺放方框，能讓團隊間的交接更清楚。"
     },
     "rev:graphviz:story:flowchart.b[1].img[0].alt": {
       "h": "50cb75c3d48a",
@@ -269,12 +273,12 @@
       "t": "如果線條穿過標題，您可以調整版面或 DOT 文字。在 OmniGraffle 中，您可以直接調整線條。"
     },
     "rev:graphviz:story:exact.heading": {
-      "h": "9e57e4636428",
-      "t": "我可以在 Graphviz Online 中把項目放在想要的位置嗎？"
+      "h": "8aba73b3bd38",
+      "t": "什麼時候 OmniGraffle 更適合精確排版？"
     },
     "rev:graphviz:story:exact.b[0].t[0]": {
-      "h": "0e7cfc5df485",
-      "t": "**您無法拖曳形狀來放置。**Graphviz 的文件說明如何在某些版面中輸入座標，固定形狀的位置。OmniGraffle 自己展示的圖片中，自動版面旁有尺規、參考線、單位和比例設定。"
+      "h": "5994d54ef318",
+      "t": "**如果您需要尺規、參考線和繪圖比例，請選擇 OmniGraffle。** Graphviz Online 不允許您拖曳圖形來定位，不過 Graphviz 文件說明了如何在某些版面配置中用座標固定位置。"
     },
     "rev:graphviz:story:exact.b[1].img[0].alt": {
       "h": "2486a80c1d9f",
@@ -293,24 +297,32 @@
       "t": "。"
     },
     "rev:graphviz:story:share.heading": {
-      "h": "587bde49c2b7",
-      "t": "我可以儲存或分享 Graphviz Online 圖表嗎？"
+      "h": "b30600885140",
+      "t": "我可以不顯示程式碼，只展示路線圖嗎？"
     },
     "rev:graphviz:story:share.b[0].t[0]": {
-      "h": "3098bad57bca",
-      "t": "**複製網頁網址，就能分享可編輯的副本。**網址會包含 DOT 文字和您選擇的版面。Share 背後的程式碼會透過兩個外部服務縮短連結。若內容敏感，請將文字存成檔案，只分享給指定讀者。"
+      "h": "a3cb25fbba15",
+      "t": "**您可以隱藏 DOT 文字，讓地圖佔滿整個視窗。** 圓形版面配置方便您從外圍城市沿著路線追蹤。"
     },
     "rev:graphviz:story:share.b[1].img[0].alt": {
       "h": "b9ee7d6b174f",
       "t": "Graphviz Online 隱藏文字後的畫面，城市圍成一圈，航空路線填滿視窗"
     },
     "rev:graphviz:story:share.b[2].t[0]": {
-      "h": "9a91e33d9aa7",
-      "t": "**表現不錯：**下載功能可匯出任何尺寸都清晰的 SVG，或適合一般螢幕、檔案較小的 PNG。在 Agent-Native Mac 版中，目前還無法下載圖片，請改用網站。"
+      "h": "dc1678180944",
+      "t": "網站可以匯出可縮放的 SVG 或 PNG；在一般螢幕上，PNG 顯示得比較小。Agent-Native Mac 版目前還無法下載圖片，請改用網站下載。"
     },
     "rev:graphviz:story:share.b[3].t[0]": {
-      "h": "19f4a069faa9",
-      "t": "**需要改進：**簡單的首頁會顯示範例。請將圖表加入書籤或儲存 DOT 文字，方便之後找回。**重新載入前請先修正所有錯誤。**我們在 Chrome 159 中離線執行的副本裡發現，錯誤顯示期間所做的變更會在重新載入時消失，而且沒有警告。我們沒有在其他瀏覽器或 Agent-Native Mac 版中測試。"
+      "h": "2df1f60240d1",
+      "t": "若要分享可編輯的版本，請傳送頁面網址，其中包含 DOT 文字和版面配置。Share code 會使用兩項外部服務縮短連結，因此敏感內容請以檔案私下傳送。"
+    },
+    "rev:graphviz:story:share.b[4].t[0]": {
+      "h": "a48c989adbee",
+      "t": "請將圖表加入書籤或儲存 DOT 文字，因為首頁開啟時會顯示範例。**重新載入前，請先修正所有錯誤。**"
+    },
+    "rev:graphviz:story:share.b[5].t[0]": {
+      "h": "28e701373e0b",
+      "t": "我們在 Chrome 159 中執行的離線副本裡，重新載入頁面會清除錯誤訊息顯示期間所做的變更，而且不會發出警告。我們沒有在其他瀏覽器或 Agent-Native Mac 版中測試這個情況。"
     },
     "rev:graphviz:story:share.credit[0]": {
       "h": "949b2bad4e06",
@@ -505,8 +517,8 @@
       "t": "Graphviz Online 採用 BSD 授權。"
     },
     "orig:omnigraffle:plans": {
-      "h": "01b7d096e90c",
-      "t": "OmniGraffle for Mac 一次購買價格為 $149.99（Standard）或 $249.99（Pro），後續版本提供折扣。iPhone 和 iPad 版是獨立產品，一次購買價格為 $59.99 或 $119.99。訂閱方案每年 $129.99，包含 Mac、iPhone 和 iPad 上的 Pro。提供免費 14 天試用。查閱日期：2026 年 12 月。"
+      "h": "ba3c0e34b721",
+      "t": "**您可以一次買斷 Mac 版 OmniGraffle**，Standard 版 $149.99，Pro 版 $249.99。升級可享折扣。\n\niPhone 和 iPad 應用程式需另外購買，一次付費 $59.99 或 $119.99。訂閱費用為每年 $129.99，包含 Mac、iPhone 和 iPad 上的 Pro 版。\n\n提供免費 14 天試用。價格確認於 December 2026。"
     },
     "orig:omnigraffle:guideLink": {
       "h": "094f20970b23",

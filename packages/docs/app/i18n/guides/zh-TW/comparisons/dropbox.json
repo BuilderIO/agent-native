@@ -1,16 +1,16 @@
 {
   "units": {
     "alt:dropbox:lead": {
-      "h": "50c00b8a944a",
-      "t": "把照片存到 Dropbox，就能在借來的電腦上開啟，也能傳連結給客戶。**Nextcloud** 也能做到，但**您得自己架設伺服器，或付費請公司代為管理**。如果您只需要在自己的筆電和桌上型電腦上同步同一個資料夾，**Syncthing** 可以免費做到，而且不需要伺服器。"
+      "h": "cd1703bacba7",
+      "t": "**免費應用程式能取代 Dropbox，同時保留分享連結和線上副本嗎？** 使用 Syncthing 時，電腦會彼此直接傳送檔案，而且兩台電腦都必須同時上線。"
     },
     "alt:dropbox:overview": {
       "h": "7cff3a0b7a54",
       "t": "**筆記型電腦關機時，你的照片在哪裡？** Dropbox 在你上傳後保留線上副本。Nextcloud 在你的伺服器上保留一份，在家裡或託管公司那裡。Syncthing 文件表示你的裝置彼此交換檔案，所以關機前另一台裝置需要有副本。"
     },
     "alt:dropbox:orig.intro": {
-      "h": "c91ae3e694de",
-      "t": "Dropbox 在線上保留一份副本，讓你在電腦都關機時也能連到檔案。"
+      "h": "d16cc973b72d",
+      "t": "**Dropbox 會在線上保留一份副本**，即使電腦關機，您也能存取檔案。"
     },
     "alt:dropbox:orig.good": {
       "h": "c72003860166",
@@ -37,8 +37,8 @@
       "t": "Dropbox 救回刪掉的檔案"
     },
     "alt:dropbox:orig.rev.intro": {
-      "h": "9490f42b7c7a",
-      "t": "**Dropbox 在三者中仍最簡單，當你想要檔案到處都在、客戶能開的連結時是如此，但照片圖庫可能超出免費 2 GB。**"
+      "h": "f373cd6a264e",
+      "t": "**如果您想隨處存取檔案，並取得客戶能開啟的連結，Dropbox 仍是三者中最簡單的選擇**，但照片庫可能會超過免費的 2 GB。"
     },
     "alt:dropbox:orig.rev.good[0]": {
       "h": "0eb037f72b8c",
@@ -233,8 +233,8 @@
       "t": "**兩台裝置要同時在線才能同步。** 若你太早關筆記型電腦，變更會等著。Syncthing 沒有下載連結能傳給客戶。"
     },
     "alt:dropbox:app:syncthing.rev.intro": {
-      "h": "a7d29a4bc58a",
-      "t": "**Syncthing 適合讓你自己的電腦保持一致，是很好的 Dropbox 替代品，但不適合和任何其他人分享檔案。**"
+      "h": "8ec669de7372",
+      "t": "**如果您想讓自己的電腦保持同步，Syncthing 是 Dropbox 的好替代方案**，但不適合用來和其他人分享檔案。"
     },
     "alt:dropbox:app:syncthing.rev.good[0]": {
       "h": "19ca86469028",
@@ -313,8 +313,8 @@
       "t": "Syncthing 能取代備份嗎？"
     },
     "alt:dropbox:app:syncthing.rev.qa[1].a": {
-      "h": "cc35157bff3a",
-      "t": "**不能，錯誤能傳播。** 刪除會傳到你其他裝置，在你為每個資料夾開啟檔案版本控制前，沒有 Dropbox 那種 30 天還原。另做一份獨立備份。"
+      "h": "c993cbbbb8d8",
+      "t": "**不能，而且操作失誤可能會同步傳開。****刪除的檔案可能會從其他裝置一併移除**；除非您為每個資料夾啟用檔案版本控制，否則就沒有類似 Dropbox 的 30 天復原功能。也請另外保留一份備份。"
     },
     "alt:dropbox:app:syncthing.rev.qa[1].sources[0]": {
       "h": "ae2fabfc9216",
@@ -492,17 +492,77 @@
       "h": "dd61197b1d1a",
       "t": "串流檔案若由您擁有，仍會計入 Google 儲存空間。刪除的檔案會在垃圾桶保留 30 天，之後就會永久刪除。請在期限內從垃圾桶還原。我們將測試資料夾下載成 ZIP 後，全部 17 個檔案的名稱、位置和內容都完整保留。"
     },
+    "orig:dropbox:plans": {
+      "h": "6330249a3be0",
+      "t": "Dropbox 的 Basic 方案提供免費 2 GB。單人使用的 Plus 方案包含 2 TB，美國一般月費為 $11.99，按年計費則為每月 $9.99。資料於 2026 年 12 月查核。"
+    },
+    "orig:dropbox:guideLink": {
+      "h": "890f04dc57b5",
+      "t": "Dropbox 最佳替代方案"
+    },
+    "orig:dropbox:slides[0].alt": {
+      "h": "45f1fd908c96",
+      "t": "網頁瀏覽器中的 Dropbox 資料夾，含有團隊資料夾、粉紅色朱槿照片和 PDF"
+    },
+    "orig:dropbox:slides[1].alt": {
+      "h": "57d991258527",
+      "t": "Mac 上的 Dropbox，將資料夾移至線上以釋出空間"
+    },
+    "orig:dropbox:slides[2].alt": {
+      "h": "37a937173a7d",
+      "t": "Dropbox，從右鍵選單分享"
+    },
+    "orig:dropbox:slides[3].alt": {
+      "h": "efb9fa6cf311",
+      "t": "Dropbox，還原已刪除的檔案"
+    },
+    "orig:dropbox:perf.summary": {
+      "h": "29ef619ed14d",
+      "t": "Syncthing 約 12 秒就將 400 個小檔案傳到第二個資料夾，Nextcloud 則花了 44 秒。新增一個 1 GiB 檔案，Syncthing 約花 16 秒，Nextcloud 約花 42 秒。\n\n只修改該檔案中間的 8 MiB，花的時間幾乎和傳送整個檔案一樣久。Syncthing 花了 16 秒，Nextcloud 花了 41 秒。"
+    },
+    "orig:dropbox:perf.scope": {
+      "h": "b2dbdd7905a0",
+      "t": "第二個資料夾取得完整副本所需的時間中位數，五輪測試 · 2026 年 12 月 26 日"
+    },
+    "orig:dropbox:perf.method": {
+      "h": "0a12eddb47e3",
+      "t": "我們測量 Syncthing 2.2.0 和 Nextcloud Desktop 35.0.7，從將檔案放進一個資料夾開始，到第二台桌面電腦取得完整副本為止的時間。每個檔案都以校驗碼檢查兩次。兩端都在同一台 Linux 電腦上執行，每端配置六個邏輯 CPU 和 24 GiB 記憶體。Nextcloud Server 35.0.4、MariaDB 12.3.4 和 Redis 8.12.2 共用接收端的資源額度。"
+    },
+    "orig:dropbox:perf.limits": {
+      "h": "e13a6acecb0d",
+      "t": "我們輪流調換哪個應用程式先執行，並調整每次測試前的等待時間。Syncthing 使用直接連線，並關閉全球探索、中繼、NAT 穿透、使用情況報告和當機報告。我們保留預設檢查間隔。Syncthing 會等待 10 秒，將本機變更合併處理。Nextcloud Desktop 預設每 30 秒檢查一次伺服器是否有變更。若變更剛好在下次檢查前發生，就可能比剛好在檢查後發生更快送達。"
+    },
+    "orig:dropbox:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "計時方式與每次測試結果"
+    },
+    "orig:dropbox:perf.note": {
+      "h": "76a68dc7e25e",
+      "t": "五輪測試中，Syncthing 傳送 400 個檔案花了 12.0 至 13.9 秒，Nextcloud 則花了 32.4 至 55.8 秒。Syncthing 傳送 1 GiB 檔案花了 15.6 至 18.4 秒，Nextcloud 則花了 30.1 至 54.1 秒。編輯後，Syncthing 花了 15.94 至 15.96 秒，Nextcloud 則花了 28.6 至 52.6 秒。"
+    },
+    "orig:dropbox:perf.short[3520c80bba8b]": {
+      "h": "715146fe9aae",
+      "t": "400 個檔案"
+    },
+    "orig:dropbox:perf.short[2701d953871b]": {
+      "h": "2f609980e4a6",
+      "t": "1 GiB 檔案"
+    },
+    "orig:dropbox:perf.short[56fe05ee2cbb]": {
+      "h": "7a0e9c553655",
+      "t": "編輯 8 MiB"
+    },
     "cmp:dropbox:gridIntro": {
-      "h": "8849ce16c017",
-      "t": "Dropbox、Syncthing 和 Nextcloud 都能在電腦間同步檔案，也能離線使用。**Nextcloud 在分享連結和線上存取副本方面最接近 Dropbox**，但您得自己架設伺服器，或付費請託管公司代為管理。Syncthing 在隱私和儲存空間方面更有優勢，而且不需要管理伺服器。Google Drive 在分享連結和線上存取副本方面與 Dropbox 相近，但受 Google 自家儲存空間限制。"
+      "h": "e11cf7b050b5",
+      "t": "Dropbox、Syncthing 和 Nextcloud 都能讓多台電腦上的檔案保持同步，並支援離線使用。**Nextcloud 在分享連結和線上副本方面最接近 Dropbox**，但您必須自行架設伺服器，或付費請託管公司代為儲存。\n\nSyncthing 在隱私和空間方面更有優勢，因為不需要架設伺服器。Google Drive 在 Google 自有的儲存空間限制內，提供與 Dropbox 相似的分享連結和線上副本功能。"
     },
     "cmp:dropbox:takeaway": {
       "h": "4b51e92e5d4d",
       "t": "如果客戶每天都會開啟您的連結、您常用借來的電腦，而且希望一切都有人代為處理，**就繼續使用 Dropbox**。\n\n如果您想要類似 Dropbox 的分享連結和線上存取副本，也能自己架設伺服器或按月付費給託管公司，請選 Nextcloud。軟體免費，但伺服器不是。它不在「應用程式與模組」中。\n\n如果主要是您和自己的電腦在使用、最重視隱私，而且家中有裝置可以保持開機，請選 Syncthing。您不需要伺服器。\n\n也可以視需求搭配使用：**用 Nextcloud 分享檔案，用 Syncthing 在自己的電腦間同步大型資料夾。**"
     },
     "cmp:dropbox:method": {
-      "h": "77b2f1a011d9",
-      "t": "最近更新於 2026 年 12 月。功能表格依據開發者的說明與文件頁面整理，資料查閱日期為 2026 年 12 月 24 日。我們沒有將共用資料夾協作和檔案搜尋列入功能表格，因為無法在 Dropbox 中確認這些功能。我們執行了兩次 Nextcloud 35.0.4 來截取畫面。Nextcloud 的功能說明來自其開發者手冊。裝置離線或兩人同時編輯同一個檔案時會發生什麼情況，則參考了使用者回報。"
+      "h": "30ad7c9a2b14",
+      "t": "最後更新於 2026 年 12 月。功能表格依據各產品製作者的說明與文件頁面整理，資料於 2026 年 12 月 24 日查閱。我們沒有將在共用資料夾中協作和搜尋檔案列入功能表格，因為無法在 Dropbox 中檢查這些項目。圖片使用 Nextcloud 35.0.4 製作，功能則依據其手冊查核。我們於 12 月 26 日在 Linux 上測量 Syncthing 和 Nextcloud 的速度。裝置離線或兩人同時編輯同一檔案時的情況，則參考了使用者回報。"
     },
     "cmp:dropbox:row:a-copy-online-even-with-your-computers-off.note": {
       "h": "a48c7505cfa2",
@@ -623,6 +683,26 @@
     "cmp:dropbox:fb[1].q[2].source": {
       "h": "6c28bd25fb65",
       "t": "Hacker News，2023"
+    },
+    "cmp:dropbox:trial.scope": {
+      "h": "b2dbdd7905a0",
+      "t": "第二個資料夾取得完整副本所需的時間中位數，五輪測試 · 2026 年 12 月 26 日"
+    },
+    "cmp:dropbox:trial.summary": {
+      "h": "29ef619ed14d",
+      "t": "Syncthing 約 12 秒就將 400 個小檔案傳到第二個資料夾，Nextcloud 則花了 44 秒。新增一個 1 GiB 檔案，Syncthing 約花 16 秒，Nextcloud 約花 42 秒。\n\n只修改該檔案中間的 8 MiB，花的時間幾乎和傳送整個檔案一樣久。Syncthing 花了 16 秒，Nextcloud 花了 41 秒。"
+    },
+    "cmp:dropbox:trial.method": {
+      "h": "f0a38ff4d01b",
+      "t": "我們測量 Syncthing 2.2.0 和 Nextcloud Desktop 35.0.7，從將檔案放進一個資料夾開始，到第二台桌面電腦取得完整副本為止的時間。每個檔案都以校驗碼檢查兩次。兩端都在同一台 Linux 電腦上執行，每端配置六個邏輯 CPU 和 24 GiB 記憶體。Nextcloud Server 35.0.4、MariaDB 12.3.4 和 Redis 8.12.2 共用接收端的資源額度。我們輪流調換哪個應用程式先執行，並調整每次測試前的等待時間。Syncthing 使用直接連線，並關閉全球探索、中繼、NAT 穿透、使用情況報告和當機報告。我們保留預設檢查間隔。Syncthing 會等待 10 秒，將本機變更合併處理。Nextcloud Desktop 預設每 30 秒檢查一次伺服器是否有變更。若變更剛好在下次檢查前發生，就可能比剛好在檢查後發生更快送達。五輪測試中，Syncthing 傳送 400 個檔案花了 12.0 至 13.9 秒，Nextcloud 則花了 32.4 至 55.8 秒。Syncthing 傳送 1 GiB 檔案花了 15.6 至 18.4 秒，Nextcloud 則花了 30.1 至 54.1 秒。編輯後，Syncthing 花了 15.94 至 15.96 秒，Nextcloud 則花了 28.6 至 52.6 秒。"
+    },
+    "cmp:dropbox:trial.gn[Syncthing]": {
+      "h": "59fdda944dd2",
+      "t": "我們在同一台 Linux 電腦上測量兩端的傳輸時間。等待時間包含各應用程式察覺變更所需的時間。我們沒有測量網路速度，也沒有測試 Dropbox 或 Google Drive。"
+    },
+    "cmp:dropbox:trial.gn[Nextcloud]": {
+      "h": "59fdda944dd2",
+      "t": "我們在同一台 Linux 電腦上測量兩端的傳輸時間。等待時間包含各應用程式察覺變更所需的時間。我們沒有測量網路速度，也沒有測試 Dropbox 或 Google Drive。"
     },
     "cmp:dropbox:qa[0][0]": {
       "h": "c7ec3efb5d32",
@@ -776,27 +856,11 @@
       "h": "51e3a01219f2",
       "t": "未測試"
     },
-    "gr:alternatives/dropbox:Syncthing:Performance.s": {
-      "h": "648f5c34cbce",
-      "t": "Dropbox 透過它的伺服器傳檔案，Syncthing 能直接在裝置之間傳，所以網路路徑影響結果。"
-    },
-    "gr:alternatives/dropbox:Syncthing:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "還無法測試"
-    },
     "gr:alternatives/dropbox:Nextcloud:Compatibility.s": {
       "h": "2f4796d1113b",
       "t": "三者都同步你的既有檔案。共用連結、舊版與設定搬過去有多好，我們沒有測試。"
     },
     "gr:alternatives/dropbox:Nextcloud:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "未測試"
-    },
-    "gr:alternatives/dropbox:Nextcloud:Performance.s": {
-      "h": "bc543bc32349",
-      "t": "Nextcloud 會將副本保存在您自行架設或付費租用的伺服器上，因此同步時間主要取決於該伺服器和您的網路連線。"
-    },
-    "gr:alternatives/dropbox:Nextcloud:Performance.st": {
       "h": "51e3a01219f2",
       "t": "未測試"
     },

@@ -22,7 +22,7 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "In Substance 3D Designer you never paint a brick wall. You connect blocks: one makes the brick pattern, another chips the edges, another adds dirt. **Change a block near the start and everything after it follows.** It’s satisfying when it works and bewildering when the web of lines gets big.",
+        "Substance 3D Designer builds materials from connected blocks instead of brush strokes, so **changing a step near the start updates everything after it**. Complex graphs take discipline to keep readable.",
       good: [
         "**Nothing you make is final.** Change the size of the pattern a week later, and the wear you added on top stays.",
         "**Your materials keep their controls in Painter.** Whoever paints with your material can still move the sliders you chose to share.",
@@ -30,6 +30,22 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
       bad: [
         "**Big materials take work.** One artist says complex materials take a lot of effort to make. Name and group your blocks from the start.",
         "**Adobe sells it only as part of a subscription.** Steam still sells a one-time version.",
+      ],
+      quotes: [
+        {
+          emphasis: "really liked the approach",
+          text: "I've done a bit of texturing with Substance Designer and really liked the approach, just not been doing this kind of 3D work lately.",
+          source: "Hacker News, July 4, 2021",
+          url: "https://news.ycombinator.com/item?id=27733108",
+          kind: "good",
+        },
+        {
+          emphasis: "A LOT of effort",
+          text: "Truthfully it takes A LOT of effort to create complex materials in SD.",
+          source: "Blender Artists, 2017",
+          url: "https://blenderartists.org/t/substance-designer-fall-update-is-out-tons-of-new-texture-making-features/697659/6",
+          kind: "bad",
+        },
       ],
       link: [
         "Visit Substance 3D Designer",
@@ -149,8 +165,8 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
         intro:
           "Keep a backup of your Designer projects. Even a file that opens can lose your edits on the return trip.",
         good: [
-          "**Your habits carry over.** Its documentation describes the same way of working: search for a block with the space bar, connect it, and adjust it in a panel on the right.",
-          "**Start with a library pattern.** Most rendered in our command-line check, but some failed when we asked for a detailed image.",
+          "**Your habits carry over.** MaterialCraft describes the same workflow: search for a block with the space bar, connect it and adjust it in the right panel.",
+          "**Start with a library pattern.** Most patterns rendered cleanly, though some failed when we asked for a more detailed image.",
           "**An AI agent can build a material for you.** Its commands are open to an agent, so describe a surface and then change the blocks yourself.",
         ],
         bad: [
@@ -212,7 +228,7 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
     heading: "Can I bring my Designer projects?",
     table: {
       takeaway:
-        "Take one copy to the new app and back before you move a library.",
+        "**Take one copy to the new app and back** before you move a library.",
       columns: ["Designer SBS in", "Back into Designer", "What to expect"],
       rows: [
         {
@@ -228,7 +244,7 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
           cells: [
             { status: "verified", text: "12 of 12 opened" },
             { status: "partial", text: "7 of 12 kept our change" },
-            "MaterialCraft’s web edition opened all 12 projects. Seven copies reopened in Designer without repair and kept our change. Both AI readers agreed that four of those seven looked right. The other five projects, all metals built from the same blocks, **lost our change** and the connections between blocks. MaterialCraft’s makers don’t promise every change will transfer.",
+            "All 12 projects opened in MaterialCraft’s web edition, and seven reopened in Designer with our change intact (four looked right in our check). The other five, all metals built from the same blocks, **lost our change and the connections between blocks**.",
           ],
         },
         {

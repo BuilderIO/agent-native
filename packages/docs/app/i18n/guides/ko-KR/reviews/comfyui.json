@@ -5,12 +5,12 @@
       "t": "ComfyUI 리뷰: 2027년에 Midjourney를 그만두고 바꿀 만할까요?"
     },
     "rev:comfyui:edition": {
-      "h": "43de31fa6245",
-      "t": "2026년 12월 확인 · ComfyUI 0.49.0 문서"
+      "h": "72f2560678de",
+      "t": "2026년 12월 검토"
     },
     "rev:comfyui:intro": {
-      "h": "084504de9be9",
-      "t": "프롬프트를 입력해도 되지만, ComfyUI에서는 Midjourney가 보통 대신 처리해 주는 단계를 직접 설정해야 합니다. 편집 작업을 반복하고 싶을 때는 이 추가 설정이 유용합니다."
+      "h": "ccdaec4f225b",
+      "t": "첫 제품 사진을 원하는 대로 편집한 뒤 카탈로그 전체에 **같은 편집을 반복하려면 설정을 얼마나 해야 할까요**? AI 모델을 직접 마련하면 컴퓨터 성능이 이를 감당할 수 있을까요?"
     },
     "rev:comfyui:choice": {
       "h": "e0f3c0cf64d0",
@@ -33,20 +33,20 @@
       "t": "레시피가 포함된 ComfyUI PNG가 있다면 작업을 이어서 할 수 있습니다. 그림을 캔버스에 끌어다 놓으면 편집할 수 있도록 단계가 다시 나타납니다."
     },
     "rev:comfyui:snag": {
-      "h": "5e5df5a49d59",
-      "t": "Agent-Native 버전의 시작 예제에는 모델이 필요하지 않습니다. 문구를 그림으로 바꾸려면 모델 파일을 직접 준비해야 합니다."
+      "h": "3b5ca6810b92",
+      "t": "여기 있는 시작 예제에는 모델이 필요하지 않습니다. 글을 그림으로 바꾸려면 모델 파일을 직접 준비해야 합니다."
     },
     "rev:comfyui:comparison": {
       "h": "5697d03daef4",
       "t": "기능"
     },
     "rev:comfyui:tradeoff": {
-      "h": "0c4faef78883",
-      "t": "Midjourney에서는 몇 단어로 시작해 그림의 순위를 매기며 스타일을 조정할 수 있습니다. **ComfyUI에서는 작업에 맞는 모델을 선택합니다.** 만화를 그리거나, 사진을 확대하거나, 동영상을 만들 때 알맞은 모델을 고르면 됩니다."
+      "h": "39d0fff0b3db",
+      "t": "**ComfyUI에서는 작업에 맞는 모델을 선택합니다.** 만화를 그리거나 사진을 확대하거나 동영상을 만들 때 모두 선택할 수 있습니다. Midjourney에서는 몇 단어로 시작한 다음, 그림의 순위를 매겨 스타일을 조정할 수 있습니다."
     },
     "rev:comfyui:takeaway": {
-      "h": "db305cf189fe",
-      "t": "**카탈로그 전체에 같은 편집 작업을 반복한다면 ComfyUI를 선택하세요.** 제품 사진 하나를 설정한 다음 다른 사진에도 같은 단계를 적용해 보세요.\n\n**모델을 고르기보다 아이디어를 시험해 보고 싶다면 Midjourney를 계속 사용하세요.** 월 $10 Basic 요금제를 해지하기 전에 사용 중인 컴퓨터로 필요한 그림을 만들 수 있는지 확인하세요."
+      "h": "f2e253cd7e65",
+      "t": "**카탈로그 전체에 같은 편집을 반복한다면 ComfyUI를 선택하세요**. 고객 사진을 컴퓨터에 보관해야 할 때도 적합합니다. 제품 사진 하나의 작업 흐름을 설정한 뒤 다른 사진에도 같은 단계를 적용해 보세요.\n\n**모델을 고르는 것보다 프롬프트로 아이디어를 탐색하고 싶다면 Midjourney를 계속 사용하세요.** 월 $10 Basic 요금제를 취소하기 전에 필요한 사진을 컴퓨터에서 만들 수 있는지 확인하세요.\n\n더 간단한 양식과 안내에 따라 시작할 수 있는 모델로 로컬에서 이미지를 생성하고 싶다면 InvokeAI도 무료로 이용할 수 있습니다."
     },
     "rev:comfyui:feedback": {
       "h": "cc2c8a9399ec",
@@ -57,16 +57,16 @@
       "t": "ComfyUI에서는 그림을 만드는 단계를 저장해 무료로 다시 사용할 수 있습니다. Midjourney에서는 문장 하나로 바로 시작할 수 있는데, 추가 설정을 할 만한 가치가 있을까요?"
     },
     "rev:comfyui:v.intro": {
-      "h": "ce7e36a014cd",
-      "t": "ComfyUI는 저장하고 다시 사용할 수 있는 단계를 통해 이미지를 만들고 편집하는 무료 도구입니다. **여러 이미지에 같은 편집 작업을 반복하는 사용자에게 적합합니다.** Midjourney는 빠르게 아이디어를 시험해 보기에 더 간편합니다."
+      "h": "ccdaec4f225b",
+      "t": "첫 제품 사진을 원하는 대로 편집한 뒤 카탈로그 전체에 **같은 편집을 반복하려면 설정을 얼마나 해야 할까요**? AI 모델을 직접 마련하면 컴퓨터 성능이 이를 감당할 수 있을까요?"
     },
     "rev:comfyui:v.good[0]": {
       "h": "4b194688b196",
       "t": "**내 스타일을 담을 수 있습니다.** 한 사용자는 자신의 그림으로 학습시킨 모델을 사용해 만화를 만들었습니다."
     },
     "rev:comfyui:v.good[1]": {
-      "h": "29397b82988a",
-      "t": "**카탈로그 전체에 하나의 워크플로를 사용하세요.** 제품 사진의 크기를 설정하고 스크립트로 나머지 작업을 대기열에 넣으세요."
+      "h": "627b0f3b093d",
+      "t": "**카탈로그 전체에 하나의 작업 흐름을 사용하세요.** 구도나 크기를 한 번 설정하고 작업 흐름을 JSON으로 내보낸 다음, ComfyUI API를 통해 나머지를 자동화하세요."
     },
     "rev:comfyui:v.good[2]": {
       "h": "f87462f29c2e",
@@ -149,8 +149,8 @@
       "t": "완성된 Midjourney 다운로드 파일을 ComfyUI에서 편집할 수 있지만, 단계를 직접 구성하고 필요한 AI 모델을 준비해야 합니다."
     },
     "rev:comfyui:compat.table.caption": {
-      "h": "1f8767f39d9a",
-      "t": "이 파일 옵션은 ComfyUI 문서를 바탕으로 했습니다. Get에서 설치되는 수정된 사본은 시험하지 않았고 Midjourney 요금제도 구매하지 않았습니다."
+      "h": "ef3fd52a1e33",
+      "t": "여기서 제공하는 버전에서는 이 파일 옵션을 시험해 보지 않았고, Midjourney 요금제도 구매하지 않았습니다."
     },
     "rev:comfyui:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -165,8 +165,8 @@
       "t": "완성된 그림만 포함"
     },
     "rev:comfyui:compat.table.row[0].c[1]": {
-      "h": "f8910fc6d5de",
-      "t": "Midjourney 다운로드 파일로 새 편집을 시작할 수 있지만, 다시 열 수 있는 ComfyUI 워크플로는 포함되어 있지 않습니다."
+      "h": "b1f76a2dfc20",
+      "t": "Midjourney에서 다운로드한 이미지로 새 편집을 시작할 수 있지만, 다시 열 수 있는 **ComfyUI 워크플로는 포함되어 있지 않습니다**."
     },
     "rev:comfyui:compat.table.row[1].c[0]": {
       "h": "d168ccf21c47",
@@ -201,40 +201,40 @@
       "t": "0.49.0"
     },
     "rev:comfyui:story:boxes.b[2].t[0]": {
-      "h": "8252bb1bcfca",
-      "t": "이 간단한 예제는 사진 크기만 조정하므로 AI 모델이 필요하지 않습니다. 문구로 그림을 만들려면 상자와 모델 파일이 더 필요합니다."
+      "h": "3aad716c140f",
+      "t": "그래프가 제대로 작동하면 "
     },
     "rev:comfyui:story:recipe-in-picture.heading": {
       "h": "f349388f5150",
       "t": "이전 워크플로를 다시 열 수 있나요?"
     },
     "rev:comfyui:story:recipe-in-picture.b[0].t[0]": {
-      "h": "8d2ba2224f93",
-      "t": "**PNG에 워크플로가 아직 포함되어 있다면 가능합니다.** 워크플로는 ComfyUI에서 사용할 파일만 지정하므로 원본 사진과 모델, 추가 기능도 보관하세요."
+      "h": "f25d1d2aee04",
+      "t": "**ComfyUI PNG를 캔버스에 끌어다 놓으면 작업 흐름을 복원할 수 있습니다.** 파일에 메타데이터가 남아 있어야 합니다. 한 사용자는 설명서의 스크린샷을 편집기로 끌어다 놓기만 해도 전체 레이아웃을 불러왔다고 했습니다."
     },
     "rev:comfyui:story:many-pictures.heading": {
       "h": "e421f94f429c",
       "t": "사진이 담긴 폴더를 한꺼번에 편집할 수 있나요?"
     },
     "rev:comfyui:story:many-pictures.b[0].t[0]": {
-      "h": "b1c9ae8d88a6",
-      "t": "**각 사진에 단계를 적용하도록 대기열에 넣는 스크립트를 사용하면 가능합니다.** 게시하기 전에 결과를 확인하세요. 신발에는 잘 맞는 정사각형 자르기가 핸드백 손잡이를 잘라낼 수도 있습니다."
+      "h": "ec501d1e85c1",
+      "t": "**작업 흐름을 JSON으로 내보내고 ComfyUI API를 통해 자동화하세요.** Midjourney 약관은 자동화된 입력을 허용하지 않으므로, 수십 장의 사진에 같은 구도나 크기를 적용해야 한다면 ComfyUI가 더 적합합니다."
     },
     "rev:comfyui:story:one-area.heading": {
       "h": "16053d6d4ad9",
       "t": "그림의 한 부분만 바꿀 수 있나요?"
     },
     "rev:comfyui:story:one-area.b[0].t[0]": {
-      "h": "4a2a05133255",
-      "t": "**가능하지만 영역을 표시하는 작업과 색을 바꾸는 작업은 별개입니다.** 예를 들어 마스크로 ComfyUI에 코트가 있는 위치를 알리고, 다른 단계에서 새 색을 적용합니다."
+      "h": "0b96015f95e7",
+      "t": "**마스크나 참조 이미지를 적절한 모델과 함께 사용하면 가능합니다.** 마스크로 ComfyUI에 코트가 있는 위치를 알려 주고 다른 단계에서 색상을 바꿀 수 있습니다. 제어 모델은 윤곽선, 자세 또는 3D 마스크를 따라갈 수 있습니다."
     },
     "rev:comfyui:qa[0][0]": {
       "h": "303b751dadc9",
       "t": "ComfyUI는 정말 무료인가요?"
     },
     "rev:comfyui:qa[0][1]": {
-      "h": "bc4690ecbd7c",
-      "t": "네, 내 컴퓨터에서 사용하면 무료입니다. Comfy Cloud의 컴퓨터를 이용하고 싶다면 별도 요금이 부과됩니다."
+      "h": "33889eb5d28e",
+      "t": "**내 컴퓨터에서 무료로 사용할 수 있습니다.** Comfy Cloud의 컴퓨터를 이용하려면 별도로 비용을 내야 합니다."
     },
     "rev:comfyui:qa[0][2]": {
       "h": "ed9c9e88c8b4",
@@ -245,8 +245,8 @@
       "t": "Mac에서 실행할 수 있나요?"
     },
     "rev:comfyui:qa[1][1]": {
-      "h": "b1a3ad67c627",
-      "t": "ComfyUI Desktop을 사용하려면 Apple 칩과 최소 8 GB 메모리가 필요합니다. 제작자는 16 GB를 권장하며, 더 큰 모델에는 메모리가 더 필요할 수 있습니다."
+      "h": "5ea1d3384f2a",
+      "t": "ComfyUI Desktop을 사용하려면 **Apple 칩과 최소 8 GB 메모리가 필요합니다**. 제작자는 16 GB를 권장하며, 더 큰 모델에는 메모리가 더 필요할 수 있습니다."
     },
     "rev:comfyui:qa[1][2]": {
       "h": "05c577e08e31",
@@ -257,8 +257,8 @@
       "t": "상자로 된 캔버스를 꼭 사용해야 하나요?"
     },
     "rev:comfyui:qa[2][1]": {
-      "h": "436ae82d8128",
-      "t": "모든 작업에서 그럴 필요는 없습니다. App Mode를 사용하면 완성된 워크플로를 양식으로 바꿀 수 있습니다. 상자를 직접 연결하지 않아도 문구를 바꿀 수 있습니다."
+      "h": "039c0262d35f",
+      "t": "**앱 모드에서는 완성된 워크플로를 양식으로 바꿀 수 있습니다.** 상자를 직접 연결하지 않아도 문구를 바꿀 수 있습니다."
     },
     "rev:comfyui:qa[2][2]": {
       "h": "d54081f1225f",
@@ -269,8 +269,8 @@
       "t": "ComfyUI에서 고객 사진을 컴퓨터에 보관할 수 있나요?"
     },
     "rev:comfyui:qa[3][1]": {
-      "h": "647cb5da46e8",
-      "t": "로컬 모델을 사용하면 오프라인으로 작업할 수 있습니다. 클라우드 모델을 선택하면 작업 내용이 서버로 전송됩니다."
+      "h": "92316e1ca01a",
+      "t": "**로컬 모델을 사용하면 오프라인으로 작업할 수 있습니다.** 클라우드 모델을 선택하면 작업 내용이 서버로 전송됩니다."
     },
     "rev:comfyui:qa[3][2]": {
       "h": "5c1a48900cec",
@@ -383,6 +383,130 @@
     "gr:reviews/comfyui:Midjourney:Performance.st": {
       "h": "6cd49c0652e4",
       "t": "아직 테스트할 수 없음"
+    },
+    "rev:comfyui:story:boxes.b[2].t[1]": {
+      "h": "d54081f1225f",
+      "t": "앱 모드"
+    },
+    "rev:comfyui:story:boxes.b[2].t[2]": {
+      "h": "9a8fae22b510",
+      "t": "를 사용해 간단한 양식으로 바꿀 수 있어요. 상자를 건드리지 않고 프롬프트나 크기를 변경할 수 있습니다. Agent-Native에서는 선택 사항인 Trace inputs 모드가 결과에 연결된 모든 상위 노드를 강조 표시하고, Compare workflows는 저장된 JSON 파일과 시드, 단계, 샘플러, 입력 링크의 차이를 하나씩 보여 줍니다."
+    },
+    "rev:comfyui:story:boxes.b[3].t[0]": {
+      "h": "9cf53fde9ae0",
+      "t": "이 간단한 예시는 사진 크기만 조정하므로 AI 모델이 필요하지 않습니다. 글로 사진을 만들려면 상자가 더 많이 필요하고 용량이 수 GB인 모델 파일도 필요합니다."
+    },
+    "rev:comfyui:story:recipe-in-picture.b[1].t[0]": {
+      "h": "b8f4283aff36",
+      "t": "작업 흐름은 ComfyUI에 사용할 파일만 알려 주므로 원본 사진, 모델, 추가 기능은 PNG와 함께 보관하세요. 프롬프트와 설정을 비공개로 유지하려면 공유본에서 메타데이터를 제거하세요."
+    },
+    "rev:comfyui:story:recipe-in-picture.b[2].t[0]": {
+      "h": "d380f4f30f7d",
+      "t": "저희가 직접 작업 흐름 PNG를 다시 열어 테스트하지는 않았습니다. 작업 흐름을 JSON으로 내보내 공유하거나 변경 사항을 추적할 수도 있습니다."
+    },
+    "rev:comfyui:story:many-pictures.b[1].t[0]": {
+      "h": "0a1b1ee01fe1",
+      "t": "게시하기 전에 결과를 확인하세요. 신발에는 잘 맞는 정사각형 자르기가 핸드백 손잡이를 잘라낼 수 있습니다. 16 GB Mac에서 이미지 4장을 연속으로 생성하는 데 시간 측정 테스트 기준 6분 30초 넘게 걸렸으니, 컴퓨터 속도에 맞춰 계획하세요."
+    },
+    "rev:comfyui:story:one-area.b[1].t[0]": {
+      "h": "77485442d6f3",
+      "t": "사용자들은 LoRA라는 스타일 파일을 불러와 만화 전체의 일관된 분위기를 유지하기도 하고, 오래된 필름 사진을 복원한 뒤 Photoshop이나 Lightroom에서 마무리하기도 합니다. 저희가 직접 인페인팅이나 참조 제어를 테스트하지는 않았습니다."
+    },
+    "rev:comfyui:story:hardware.heading": {
+      "h": "404f2dcdad1a",
+      "t": "이미지나 동영상을 만들려면 어떤 하드웨어가 필요한가요?"
+    },
+    "rev:comfyui:story:hardware.b[0].t[0]": {
+      "h": "df22a73def54",
+      "t": "**16 GB Mac에서는 이미지 한 장당 1분 이상, 동영상은 훨씬 더 오래 걸릴 수 있습니다.** ComfyUI Desktop은 Apple Silicon과 최소 8 GB 메모리가 필요하며 16 GB를 권장합니다. 큰 모델에는 메모리가 더 필요합니다."
+    },
+    "rev:comfyui:story:hardware.b[1].t[0]": {
+      "h": "e6dc783d4f7c",
+      "t": "사용자 보고를 보면 컴퓨터마다 차이가 큽니다. 무거운 작업 흐름 때문에 24 GB MacBook Pro가 6분 넘게 멈췄고, 9초짜리 동영상 하나를 64 GB MacBook Pro에서 만드는 데 1시간 넘게 걸렸습니다. 전용 NVIDIA 그래픽은 훨씬 빠릅니다. 한 사용자는 Mac Studio에서 약 6초 걸리던 생성 시간을 RTX 3080 Ti에서 1초 미만으로 줄였습니다."
+    },
+    "rev:comfyui:story:hardware.b[2].t[0]": {
+      "h": "82c28d957ee4",
+      "t": "AMD와 Intel 그래픽 카드도 작동할 수 있지만, 여러 사용자가 추가 설정이나 우회 방법이 필요했다고 보고했습니다. 컴퓨터가 멈춘다면 유료 원격 하드웨어를 제공하는 Comfy Cloud를 이용하거나, Midjourney에서 자체 서버로 생성할 수 있습니다."
+    },
+    "rev:comfyui:qa[4][0]": {
+      "h": "a2cc57c2ceba",
+      "t": "ComfyUI로 만든 사진을 판매할 수 있나요?"
+    },
+    "rev:comfyui:qa[4][1]": {
+      "h": "cb25c0045806",
+      "t": "**ComfyUI 자체는 오픈 소스이므로 모델 라이선스에 따라 달라집니다.** 일부 오픈 모델은 상업적 사용을 제한하므로 다운로드하는 각 모델의 약관을 확인하세요. Midjourney로 만든 결과물을 판매하려면 현재 약관을 확인하세요."
+    },
+    "rev:comfyui:qa[4][2]": {
+      "h": "ffbc3679a780",
+      "t": "Midjourney 약관"
+    },
+    "rev:comfyui:qa[5][0]": {
+      "h": "7a92a4a83608",
+      "t": "큰 작업 흐름을 더 쉽게 따라가도록 도와주는 도구를 추가할 수 있나요?"
+    },
+    "rev:comfyui:qa[5][1]": {
+      "h": "e8399c6a0b52",
+      "t": "**Trace inputs와 Compare workflows는 모드로 바로 사용할 수 있습니다.** Trace inputs는 결과에 연결된 모든 노드를 강조 표시하고, Compare workflows는 저장된 JSON 파일과의 차이를 하나씩 보여 줍니다."
+    },
+    "rev:comfyui:qa[5][2]": {
+      "h": "545a1701f224",
+      "t": "모드란 무엇인가요"
+    },
+    "rev:comfyui:note:pictures-from-a-description": {
+      "h": "1c94e5ce1bc0",
+      "t": "Midjourney는 자동으로 스타일을 적용합니다. ComfyUI에서는 선택한 모델 파일에 따라 분위기가 달라집니다."
+    },
+    "rev:comfyui:note:change-one-part-of-a-picture": {
+      "h": "808e14530b02",
+      "t": "Midjourney 편집기에서 영역을 지우거나, ComfyUI에서 마스크를 칠한 뒤 인페인팅 단계에 연결하세요."
+    },
+    "rev:comfyui:note:follow-a-reference-picture": {
+      "h": "24a8e82a8958",
+      "t": "Midjourney는 참조 이미지를 영감으로 활용합니다. 적절한 모델을 사용하면 ComfyUI도 참조 이미지의 윤곽선, 깊이 또는 자세를 따라갈 수 있습니다."
+    },
+    "rev:comfyui:note:make-a-picture-larger": {
+      "h": "29bd9053d922",
+      "t": "Midjourney는 창의적인 업스케일링을 제공합니다. ComfyUI에서는 단순히 크기를 조정하거나 확대 모델을 실행할 수 있습니다."
+    },
+    "rev:comfyui:note:browse-other-people-s-pictures-for-ideas": {
+      "h": "b3c867b20f90",
+      "t": "Midjourney의 Explore 페이지에는 다른 사람들의 이미지, 동영상, 프롬프트가 표시됩니다. ComfyUI는 공개 갤러리 대신 바로 사용할 수 있는 작업 흐름 템플릿을 둘러볼 수 있는 브라우저를 제공합니다."
+    },
+    "rev:comfyui:note:works-without-setting-up-a-model": {
+      "h": "a6be972e5da2",
+      "t": "Midjourney는 온라인에서 바로 사용할 수 있습니다. ComfyUI 템플릿은 없는 모델을 표시하고 가져올 수도 있지만, 수 GB의 파일을 다운로드해야 할 수 있습니다."
+    },
+    "rev:comfyui:note:keep-pictures-private": {
+      "h": "f0d130812d8c",
+      "t": "Midjourney에서 만든 결과물은 기본적으로 공개되며, 비공개로 사용하려면 Pro 또는 Mega 요금제가 필요합니다. ComfyUI는 클라우드 모델을 선택하지 않는 한 사진을 컴퓨터에 보관합니다."
+    },
+    "rev:comfyui:note:short-videos": {
+      "h": "1a02740db4cf",
+      "t": "모든 Midjourney 요금제에서 시작 이미지를 5초 동영상으로 만들고 길이를 늘릴 수 있습니다. ComfyUI에서는 동영상 길이가 모델과 메모리에 따라 달라집니다."
+    },
+    "rev:comfyui:note:learns-your-taste": {
+      "h": "4d2a53e2c846",
+      "t": "Midjourney는 사용자가 순위를 매긴 사진을 바탕으로 스타일을 만듭니다. ComfyUI에서는 LoRA라는 작은 스타일 파일을 추가할 수 있습니다."
+    },
+    "rev:comfyui:note:choose-your-model": {
+      "h": "ade20afc76b6",
+      "t": "Midjourney는 자체 모델 버전을 제공합니다. ComfyUI에서는 다양한 오픈 모델 계열과 선택형 호스팅 모델을 실행할 수 있습니다."
+    },
+    "rev:comfyui:note:reopen-the-steps-behind-a-picture": {
+      "h": "f141d9bf271d",
+      "t": "저장된 작업 흐름이 포함된 ComfyUI PNG를 캔버스에 끌어다 놓으면 단계를 다시 열 수 있습니다. Midjourney에서는 프롬프트와 시드 번호를 재사용할 수 있습니다."
+    },
+    "rev:comfyui:note:run-a-job-on-many-files-by-itself": {
+      "h": "3b348a911456",
+      "t": "ComfyUI 작업 흐름은 JSON으로 내보내 API를 통해 자동화할 수 있습니다. Midjourney 약관은 자동화된 입력을 허용하지 않습니다."
+    },
+    "rev:comfyui:note:works-on-any-computer": {
+      "h": "ddb73598d2d2",
+      "t": "확인한 Midjourney 도움말 페이지에는 웹사이트가 지원하는 컴퓨터나 브라우저가 안내되어 있지 않습니다. ComfyUI Desktop을 Mac에서 사용하려면 Apple 칩과 최소 8 GB 메모리가 필요하며 16 GB를 권장합니다."
+    },
+    "rev:comfyui:note:work-offline": {
+      "h": "1e13dad68915",
+      "t": "모델을 컴퓨터에 다운로드하면 ComfyUI를 오프라인에서 사용할 수 있습니다. Midjourney는 자체 서버에서 이미지를 생성하므로 인터넷 연결이 필요합니다."
     }
   }
 }

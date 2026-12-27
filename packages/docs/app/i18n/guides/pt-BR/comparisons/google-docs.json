@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:google-docs:lead": {
-      "h": "910c51e6fde2",
-      "t": "**Continue com o Google Docs se você precisa compartilhar um link e editar um rascunho em conjunto.** O ONLYOFFICE faz isso com um serviço conectado, enquanto o LibreOffice Writer e o WordCraft dão mais controle sobre a página impressa a quem escreve sozinho."
+      "h": "ba8a96b3d400",
+      "t": "Se sua equipe deixar de usar o Google Docs, quais editores gratuitos permitem **escrever em conjunto e controlar a aparência do relatório na impressão**?"
     },
     "alt:google-docs:overview": {
       "h": "4278d9174558",
@@ -217,20 +217,20 @@
       "t": "Hacker News, 2026"
     },
     "alt:google-docs:app:wordcraft.rev.q[2].text": {
-      "h": "50aedac4521f",
-      "t": "O Wordcraft não detectou o espaçamento depois dos parágrafos e não consegui usar \"Remover espaçamento depois do parágrafo\", enquanto no Word funcionou."
+      "h": "2664d17eb383",
+      "t": "Não consigo digitar em vietnamita usando ibus-unikey, m17n"
     },
     "alt:google-docs:app:wordcraft.rev.q[2].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
+      "h": "3b4cf2f27654",
+      "t": "Avaliações de lojas de aplicativos para Linux, 2026"
     },
     "alt:google-docs:app:wordcraft.rev.qa[0].q": {
       "h": "cafc78df6d89",
       "t": "O que acontece se o WordCraft travar enquanto escrevo?"
     },
     "alt:google-docs:app:wordcraft.rev.qa[0].a": {
-      "h": "4a726e96c492",
-      "t": "A documentação do WordCraft diz que o app para desktop salva cópias de recuperação, exceto para arquivos protegidos por senha. Não conferimos a recuperação na edição web. Guarde um backup separado de rascunhos importantes."
+      "h": "2138a13b8a34",
+      "t": "**Mantenha um backup separado dos rascunhos importantes.** O aplicativo de desktop WordCraft salva cópias de recuperação, exceto para arquivos protegidos por senha. Não verificamos a recuperação na versão web."
     },
     "alt:google-docs:app:wordcraft.rev.qa[0].sources[0]": {
       "h": "b0b246d2efc7",
@@ -601,8 +601,8 @@
       "t": "Aceite ou rejeite cada uma"
     },
     "alt:google-docs:compat.table.row[0].c[2]": {
-      "h": "398178f3c167",
-      "t": "A edição web salvou um documento curto como .docx, mas não fez nada quando tentamos exportar o mesmo documento para PDF."
+      "h": "c702ae7f19ae",
+      "t": "A versão web salvou um documento curto como .docx, mas **não fez nada quando tentamos exportar o mesmo documento para PDF**."
     },
     "alt:google-docs:compat.table.row[1].c[0]": {
       "h": "e55ce6468643",
@@ -637,20 +637,88 @@
       "t": "Pode perder edições novas"
     },
     "alt:google-docs:compat.table.row[3].c[2]": {
-      "h": "3cba3ea36612",
-      "t": "Você pode aceitar ou rejeitar alterações controladas. A ferramenta de linha de comando salvou uma nova edição como texto comum mesmo com o controle ativado."
+      "h": "2ca779749f7e",
+      "t": "Você pode aceitar ou rejeitar as alterações controladas. A ferramenta de linha de comando **salvou uma nova edição como texto comum, mesmo com o controle de alterações ativado**."
     },
     "alt:google-docs:cred[0].text": {
       "h": "86ea9fa7d2af",
       "t": "Imagem do Google Docs: só alguns planos pagos têm as videochamadas."
+    },
+    "orig:google-docs:plans": {
+      "h": "16f582beadb4",
+      "t": "**O Google Docs é gratuito com uma Conta do Google.** Alguns recursos, incluindo o Gemini, exigem um plano pago, que também cobre os outros apps de trabalho do Google. Verificado em dezembro de 2026."
+    },
+    "orig:google-docs:guideLink": {
+      "h": "5841f64642e9",
+      "t": "Compare alternativas gratuitas ao Google Docs"
+    },
+    "orig:google-docs:win.alt": {
+      "h": "3d60dfe020c5",
+      "t": "Uma página do Google Docs ao lado da opção entre Páginas e Sem páginas"
+    },
+    "orig:google-docs:slides[0].alt": {
+      "h": "3d60dfe020c5",
+      "t": "Uma página do Google Docs ao lado da opção entre Páginas e Sem páginas"
+    },
+    "orig:google-docs:slides[1].alt": {
+      "h": "cc76423e072f",
+      "t": "Dois cursores identificados pelo nome em um documento do Google Docs durante uma videochamada"
+    },
+    "orig:google-docs:slides[1].caption": {
+      "h": "58defe1e306a",
+      "t": "As videochamadas estão disponíveis apenas em alguns planos pagos."
+    },
+    "orig:google-docs:slides[2].alt": {
+      "h": "8618ccfafa38",
+      "t": "Um comentário no Google Docs atribuído a um colega de equipe"
+    },
+    "orig:google-docs:slides[3].alt": {
+      "h": "efeb18158eec",
+      "t": "Versões anteriores de um documento do Google Docs listadas por autor"
+    },
+    "orig:google-docs:slides[4].alt": {
+      "h": "02283cac0eb0",
+      "t": "A janela de compartilhamento do Google Docs com as funções de leitor, comentarista e editor"
+    },
+    "orig:google-docs:st:wordcraft-long-documents.heading": {
+      "h": "2e24c67d12dd",
+      "t": "O WordCraft dá conta de uma tese?"
+    },
+    "orig:google-docs:st:wordcraft-long-documents.body": {
+      "h": "1593308e674f",
+      "t": "**Confira primeiro seu gerenciador de referências.** O WordCraft informa que é compatível com o Zotero, mas não com o EndNote nem com o Mendeley.\n\nVocê pode criar um sumário a partir dos títulos e numerar as notas de rodapé. Teste um capítulo com as imagens já inseridas, pois um leitor relatou que não conseguiu abrir um livro com figuras demais."
+    },
+    "orig:google-docs:st:wordcraft-long-documents.img[0].alt": {
+      "h": "d981cd7d2dcb",
+      "t": "A primeira página de um relatório no WordCraft, com uma foto larga e três números importantes."
+    },
+    "orig:google-docs:st:wordcraft-long-documents.img[1].alt": {
+      "h": "d90bd13847fb",
+      "t": "Um artigo científico curto no WordCraft, com duas equações e uma tabela."
+    },
+    "orig:google-docs:st:wordcraft-long-documents.credit[0]": {
+      "h": "3d804dca5c21",
+      "t": "Arquivo Carol M. Highsmith, Biblioteca do Congresso"
+    },
+    "orig:google-docs:st:wordcraft-long-documents.credit[1]": {
+      "h": "2916797175d1",
+      "t": ". Veja o "
+    },
+    "orig:google-docs:st:wordcraft-long-documents.credit[2]": {
+      "h": "51e1e20a39d7",
+      "t": "relatório sobre o livro com figuras"
+    },
+    "orig:google-docs:st:wordcraft-long-documents.credit[3]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
     },
     "cmp:google-docs:gridIntro": {
       "h": "6407bf2f7938",
       "t": "Para um rascunho compartilhado, **o ONLYOFFICE precisa de um serviço conectado para permitir a edição em tempo real**. No WordCraft, os revisores editam cópias, um de cada vez."
     },
     "cmp:google-docs:takeaway": {
-      "h": "30e0d6344036",
-      "t": "**Continue com o Google Docs para colaborar no dia a dia.** Experimente o ONLYOFFICE se sua equipe puder conectá-lo a um serviço compartilhado.\n\nPara trabalhar sozinho, escolha o Writer para relatórios longos ou o WordCraft para páginas no estilo do Word. O GenOffice Docs inclui um assistente de IA, mas confira se os revisores conseguem ver suas edições."
+      "h": "cc7e845f6c69",
+      "t": "**Continue usando o Google Docs para colaborar no dia a dia.** Experimente o ONLYOFFICE se sua equipe puder conectá-lo a um serviço compartilhado.\n\nPara ter mais controle sobre a página impressa, experimente o LibreOffice Writer para relatórios longos ou o WordCraft para usar ferramentas conhecidas do Word. O GenOffice Docs adiciona um assistente de IA, mas confira se os revisores conseguem ver suas edições."
     },
     "cmp:google-docs:method": {
       "h": "f127fa925495",

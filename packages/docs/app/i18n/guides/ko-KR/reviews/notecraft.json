@@ -5,12 +5,12 @@
       "t": "NoteCraft 리뷰: OneNote를 대체할 수 있을까요?"
     },
     "rev:notecraft:edition": {
-      "h": "ec8d5f8dc84d",
-      "t": "2026년 12월 테스트 · Mac에서 NoteCraft 0.0.42 사용 (Windows와 Linux에서도 실행되며 Android 테스트 버전도 있음)"
+      "h": "7636bba034b8",
+      "t": "2026년 12월 검토 · Mac (Windows와 Linux에서도 사용할 수 있으며, Android 테스트 버전도 제공됩니다)"
     },
     "rev:notecraft:intro": {
-      "h": "1c44cd391e95",
-      "t": "OneNote 페이지 어디에나 글을 쓸 수 있는 점은 좋지만, 앱 밖에서도 열 수 있는 파일을 원한다면 어떤 버전의 NoteCraft를 선택해야 할까요?"
+      "h": "da72f21762ab",
+      "t": "NoteCraft에서는 노트 페이지 어디에나 텍스트, 사진, 스케치를 배치할 수 있습니다. **앱 밖에서도 읽을 수 있는 사본을 보관할 수 있나요**?"
     },
     "rev:notecraft:choice": {
       "h": "aafafb1f0acb",
@@ -33,8 +33,8 @@
       "t": "Mac에서는 색상으로 섹션을 구분합니다. 검색 결과는 열린 페이지 옆에 표시되어 여러 노트북에서 주제를 이어서 살펴볼 수 있습니다."
     },
     "rev:notecraft:snag": {
-      "h": "f1ea697d54bb",
-      "t": "Agent-Native에서 NoteCraft를 사용한다면 사본을 하나 더 보관하세요. File 메뉴가 멈췄고, 노트북 내보내기에 실패했으며, 페이지나 섹션을 삭제할 때 휴지통 오류가 발생했습니다."
+      "h": "cfc2d13a45fa",
+      "t": "Agent-Native 외부에도 백업해 두세요. 노트북을 내보낼 수 없었고, File 메뉴가 멈췄으며, 페이지나 섹션을 삭제하면 휴지통 오류가 표시됐습니다. 최신 웹 버전에서는 File 메뉴가 작동했습니다."
     },
     "rev:notecraft:comparison": {
       "h": "5697d03daef4",
@@ -45,8 +45,8 @@
       "t": "**차례로 편집한다면 공유 폴더로도 충분합니다.** NoteCraft 데스크톱 앱은 동시에 편집한 내용을 합칠 수 없습니다.\n\n**OneDrive로 노트북을 공유하거나 iPad에서 작성한다면 OneNote를 계속 사용하세요.** NoteCraft에는 iPhone이나 iPad 앱이 없습니다."
     },
     "rev:notecraft:takeaway": {
-      "h": "b5240fca5560",
-      "t": "**주로 타이핑하고 로컬 파일을 원한다면 NoteCraft 데스크톱 앱을 사용해 보세요.** OneNote 원본은 보관하세요.\n\nNoteCraft는 암호로 보호된 섹션과 페이지 날짜를 가져오지 않으며, 편집 가능한 노트북을 다시 내보내는 방법도 찾지 못했습니다.\n\n**슬라이드에 주석을 달거나 함께 편집한다면 OneNote를 계속 사용하세요.** 밑줄이 두 줄 밀리면 메모의 의미가 달라질 수 있습니다."
+      "h": "a15899dfd0e5",
+      "t": "**주로 글을 입력하고 로컬 파일을 원한다면 NoteCraft 자체 데스크톱 앱을 사용해 보세요.** Agent-Native에서 NoteCraft 노트를 내보낼 수 없었으므로 OneNote 원본을 보관하세요.\n\nNoteCraft는 암호로 보호된 섹션과 페이지 날짜를 가져오지 않으며, 편집 가능한 노트를 다시 보내는 방법도 찾지 못했습니다.\n\n**슬라이드에 주석을 달거나 함께 편집한다면 OneNote를 계속 사용하세요.** 밑줄이 두 줄 이동하면 메모의 의미가 달라질 수 있습니다."
     },
     "rev:notecraft:feedback": {
       "h": "8f336d9b5598",
@@ -57,8 +57,8 @@
       "t": "NoteCraft 데스크톱 앱은 일반 폴더에 노트를 저장합니다. OneNote 노트북 5개를 옮겨 보고 그림, 손글씨, 페이지 날짜가 어떻게 되는지 확인했습니다."
     },
     "rev:notecraft:v.intro": {
-      "h": "ee5ae26d75d7",
-      "t": "**NoteCraft는 페이지 어디에나 텍스트, 그림, 스케치를 배치하기 좋아하는 사람을 위한 무료 노트북입니다.** 백업할 수 있는 파일을 원한다면 NoteCraft 데스크톱 앱을 선택하세요. Agent-Native에서는 노트북을 내보내지 못했습니다."
+      "h": "da72f21762ab",
+      "t": "NoteCraft에서는 노트 페이지 어디에나 텍스트, 사진, 스케치를 배치할 수 있습니다. **앱 밖에서도 읽을 수 있는 사본을 보관할 수 있나요**?"
     },
     "rev:notecraft:v.good[0]": {
       "h": "113f639b5453",
@@ -153,8 +153,8 @@
       "t": "가져오는 내용"
     },
     "rev:notecraft:compat.table.takeaway": {
-      "h": "ef6a825ea637",
-      "t": "가져온 노트북을 믿고 사용하기 전에 중요한 페이지를 확인하세요. 특히 그림과 손글씨를 살펴보세요."
+      "h": "084477145b95",
+      "t": "원본을 치워 두기 전에 자주 사용하는 페이지의 **사진과 손글씨를 확인하세요**."
     },
     "rev:notecraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -169,8 +169,8 @@
       "t": "5개 중 5개 변환"
     },
     "rev:notecraft:compat.table.row[0].c[1]": {
-      "h": "64b7e2105ba7",
-      "t": "가져온 뒤 그림과 펜 자국을 확인하세요. Mac 도구는 노트북 5개 중 2개에서 그림이나 파일이 누락되었다고 표시했습니다. 노트북 2개에는 그림이 각각 1,000개 넘게 있었습니다. Mac 앱에서 노트북 하나를 열었습니다. 확인한 두 페이지 모두에서 펜 자국이 약 두 줄 위에 표시됐습니다."
+      "h": "029708ba6d49",
+      "t": "가져온 후 사진과 펜 표시를 확인하세요. Mac 도구는 노트 5개 중 2개에서 **사진 또는 파일 누락**을 표시했습니다. 노트 2개에는 각각 사진이 1,000장 넘게 있었습니다. Mac 앱에서 노트 하나를 열었습니다. 확인한 두 페이지 모두에서 펜 표시가 약 두 줄 위에 있었습니다."
     },
     "rev:notecraft:compat.table.row[1].c[0]": {
       "h": "12698ce1ea5c",
@@ -185,16 +185,16 @@
       "t": "확인된 항목 없음"
     },
     "rev:notecraft:compat.table.row[2].c[1]": {
-      "h": "ee18767a89f3",
-      "t": "편집 가능한 노트북을 OneNote로 다시 보내는 방법은 찾지 못했습니다. NoteCraft Mac 데스크톱 앱은 각 페이지를 로컬 폴더에 보관합니다."
+      "h": "d408b98b1a86",
+      "t": "**편집 가능한 노트를 OneNote로 다시 보내는 방법은 찾지 못했습니다**. NoteCraft Mac 데스크톱 앱은 각 페이지를 로컬 폴더에 저장합니다."
     },
     "rev:notecraft:story:typing-anywhere-in-notecraft.heading": {
       "h": "4bff04b83c06",
       "t": "도면에 스케치하고 이름을 붙일 수 있나요?"
     },
     "rev:notecraft:story:typing-anywhere-in-notecraft.body": {
-      "h": "2a7d1ff54299",
-      "t": "**도면이 바뀌어도 이름표와 그림을 각각 옮길 수 있습니다.** Agent-Native에서 NoteCraft를 다시 시작해도 입력한 메모는 제자리에 남았습니다."
+      "h": "0f50fe9e2f0f",
+      "t": "**사진 아래의 그림을 옮기지 않고도 라벨을 이동할 수 있습니다.** Agent-Native에서는 다시 시작한 후에도 입력한 메모가 놓아둔 위치에 그대로 있었습니다."
     },
     "rev:notecraft:story:typing-anywhere-in-notecraft.img[0].alt": {
       "h": "9659fad838c5",
@@ -229,8 +229,8 @@
       "t": "NoteCraft에서 노트를 다시 찾을 수 있나요?"
     },
     "rev:notecraft:story:searching-in-notecraft.body": {
-      "h": "948adebc5666",
-      "t": "**검색한 단어가 포함된 모든 페이지를 찾았습니다.** 결과가 열린 페이지 옆에 표시되어 처음부터 다시 검색하지 않고도 여러 항목을 확인할 수 있습니다.\n\nNoteCraft에 따르면 설정을 마치면 그림 안의 라틴 문자로 된 인쇄된 글자도 읽을 수 있습니다. 이 기능은 아직 사용해 보지 않았습니다."
+      "h": "c032821f64e9",
+      "t": "**검색 결과가 열린 페이지 옆에 표시됩니다.** 처음부터 다시 시작하지 않고 여러 페이지를 확인할 수 있습니다. 검색어가 있는 모든 페이지가 결과에 표시됐습니다.\n\n설정 후 NoteCraft에서는 사진 안의 라틴 문자 인쇄 글자도 검색할 수 있습니다. 이 기능은 사용해 보지 않았습니다."
     },
     "rev:notecraft:story:searching-in-notecraft.img[0].alt": {
       "h": "131bdfcd44c9",
@@ -353,8 +353,8 @@
       "t": "아직 테스트할 수 없음"
     },
     "gr:reviews/notecraft:NoteCraft:Performance.s": {
-      "h": "4056fd6d012b",
-      "t": "Linux에서 90,000단어 메모를 NoteCraft와 AFFiNE에 붙여 넣어 봤지만, 두 앱에서 공정하게 시간을 재며 비교할 수 있는 작업 세 가지는 아직 찾지 못했습니다."
+      "h": "d0d1e73f7f79",
+      "t": "약 176,000단어 분량의 가이드를 Mac의 NoteCraft에 붙여넣었습니다. 텍스트는 모두 들어갔지만 페이지가 맨 위에 그대로 있어서 붙여넣기가 언제 끝났는지 타이머로 확인할 수 없었습니다."
     },
     "gr:reviews/notecraft:NoteCraft:Performance.st": {
       "h": "6cd49c0652e4",

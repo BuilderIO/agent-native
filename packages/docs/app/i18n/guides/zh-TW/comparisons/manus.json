@@ -1,16 +1,16 @@
 {
   "units": {
     "alt:manus:lead": {
-      "h": "82fd755ea604",
-      "t": "Manus 表示，即使筆電闔上，仍可在雲端繼續進行研究工作。Hermes Agent 和 OpenClaw 則會在您選擇的電腦上執行，因此**由您決定要讓哪台電腦保持開機**。"
+      "h": "d4acbe92a6ed",
+      "t": "Manus 會在雲端執行研究任務，即使筆電闔上也能繼續。如果改用自行執行的開放原始碼助理，**它能依排程持續工作，又不產生 Manus 的點數費用嗎？**"
     },
     "alt:manus:overview": {
       "h": "42053d4035a4",
       "t": "Manus 是託管服務：它會在雲端瀏覽器中運作，您可以觀看或接手操作，也可以在下載投影片前先編輯。Hermes Agent 和 OpenClaw 則會在您選擇的電腦上執行，因此排程工作只有在那台電腦開機時才會進行。\n\n日常使用上的差異在於：誰負責讓電腦持續運作、誰支付模型費用，以及您要自行處理多少設定。"
     },
     "alt:manus:orig.intro": {
-      "h": "55e3d517734e",
-      "t": "Manus 是託管式助理。其指南展示了它如何規劃工作，並在雲端電腦上逐步完成。"
+      "h": "d7ffc49db094",
+      "t": "Manus 會在雲端電腦上執行研究任務，因此**闔上筆電後，任務仍會繼續**。"
     },
     "alt:manus:orig.slides[0].alt": {
       "h": "76317f1cf4f5",
@@ -25,8 +25,8 @@
       "t": "Manus 自動化畫面，提供排程、觸發式任務和進階自動化選項"
     },
     "alt:manus:orig.rev.intro": {
-      "h": "288955338cdf",
-      "t": "**三者之中，Manus 最適合用來做最後成果是投影片或網站的研究工作，但點數可能會比您預期更快用完。**"
+      "h": "8fabcf1ecb6d",
+      "t": "**如果研究成果要做成簡報或網站，Manus 是這三者中最容易上手的**，但點數可能會比您預期更快用完。"
     },
     "alt:manus:orig.rev.good[0]": {
       "h": "690c2364c484",
@@ -113,8 +113,8 @@
       "t": "例行工作範例，從未執行。"
     },
     "alt:manus:app:hermes-agent.rev.intro": {
-      "h": "05386e37d470",
-      "t": "**Hermes Agent 能處理的 Manus 工作比 OpenClaw 更多，也包含排程和聊天應用程式，但電腦和模型都得由您準備。**"
+      "h": "7f75ad87d206",
+      "t": "**Hermes Agent 能處理比 OpenClaw 更多 Manus 的工作，也支援排程和聊天應用程式**，但您需要自行提供電腦和模型。"
     },
     "alt:manus:app:hermes-agent.rev.good[0]": {
       "h": "5b6c6acd820b",
@@ -321,8 +321,8 @@
       "t": "只能在持續開機的電腦上使用"
     },
     "alt:manus:compat.table.row[0].c[2]": {
-      "h": "2bb3a991f559",
-      "t": "只有在您選擇匯入時，金鑰和機器人 token 才會一併匯入。主機進入睡眠時，排程和聊天任務會停止。"
+      "h": "3b3c9fbcc80f",
+      "t": "只有在您選擇時，金鑰和機器人權杖才會一併移轉。**主機進入睡眠時，排程和聊天工作就會停止**。"
     },
     "alt:manus:compat.table.row[1].c[0]": {
       "h": "1f3665534e93",
@@ -333,8 +333,60 @@
       "t": "只能在持續開機的電腦上使用"
     },
     "alt:manus:compat.table.row[1].c[2]": {
-      "h": "eed0b118d041",
-      "t": "完整版可連接聊天應用程式並設定排程；Agent-Native 版本不包含這些功能。"
+      "h": "686f0defd823",
+      "t": "完整版可連接聊天應用程式並使用排程；**Agent-Native 版本則不包含這些功能**。"
+    },
+    "orig:manus:plans": {
+      "h": "7c7afcb99033",
+      "t": "Manus 免費版每天提供 300 點數，每月最多 1,500 點數，供最輕量的模型使用。Pro 方案每月 $20 起，提供 4,000 點數，年繳可享 17% 折扣。資料查核於 December 2026。"
+    },
+    "orig:manus:guideLink": {
+      "h": "39ab42db4b3b",
+      "t": "查看 Manus 替代方案"
+    },
+    "orig:manus:slides[0].alt": {
+      "h": "76317f1cf4f5",
+      "t": "Manus 左側列出已完成的檔案，右側顯示兩人在花園中的影片"
+    },
+    "orig:manus:slides[1].alt": {
+      "h": "9bf5f8541b48",
+      "t": "Manus 模型選單中有四種選項，旁邊列出可連接的外部模型服務商"
+    },
+    "orig:manus:slides[2].alt": {
+      "h": "1c81b2cfd8ba",
+      "t": "Manus 自動化畫面，提供排程、觸發式任務和進階自動化選項"
+    },
+    "orig:manus:st:openclaw-skills.heading": {
+      "h": "2190ddad290e",
+      "t": "可以重複使用 Manus 技能中的指示嗎？"
+    },
+    "orig:manus:st:openclaw-skills.body": {
+      "h": "61475e42c96b",
+      "t": "兩個開發團隊都有提供 SKILL.md 格式的文件。**純文字指示可以沿用到 OpenClaw。** 請檢查是否呼叫了 Manus 專屬工具，這些部分需要重寫。"
+    },
+    "orig:manus:st:openclaw-skills.img[0].alt": {
+      "h": "e620d33fb7e1",
+      "t": "Manus 技能頁面，選單中有 Build with Manus、Upload a skill、Add from official 和 Import from GitHub"
+    },
+    "orig:manus:st:openclaw-skills.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "來源："
+    },
+    "orig:manus:st:openclaw-skills.credit[1]": {
+      "h": "5c208aef75eb",
+      "t": "OpenClaw 技能的運作方式"
+    },
+    "orig:manus:st:openclaw-skills.credit[2]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "orig:manus:st:openclaw-skills.credit[3]": {
+      "h": "3412a3eee184",
+      "t": "Manus 讓您透過描述來建立技能，也可以上傳技能"
+    },
+    "orig:manus:st:openclaw-skills.credit[4]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
     },
     "cmp:manus:gridIntro": {
       "h": "14d91b7a0155",

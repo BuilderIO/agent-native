@@ -1,20 +1,20 @@
 {
   "units": {
     "alt:amplitude:lead": {
-      "h": "660792e3217e",
-      "t": "Amplitude 的免费套餐覆盖的事件数是 **PostHog 的**两倍，自己运行 Umami 则不花钱。注册量掉下来时，哪款工具能帮你查出是不是缺陷挡了路？"
+      "h": "dce77cf374c8",
+      "t": "Amplitude 中的注册量下降时，你可以追踪用户在哪一步离开，但保存的图表和价格很快就会带来压力。**PostHog 或 Umami 能否帮你以更低成本发现流失点和背后的漏洞？**"
     },
     "alt:amplitude:overview": {
       "h": "b9ef890b0e20",
       "t": "Amplitude 和 PostHog 都能展示如何从注册图表走到一次录制访问。**Amplitude 能告诉你哪一步流失人最多，** PostHog 则把错误归类成工程师可以直接认领的问题。Umami 也有漏斗、留存图表和录制，而且全都能留在你自己的服务器上。"
     },
     "alt:amplitude:orig.intro": {
-      "h": "00317225f1c3",
-      "t": "Amplitude 是为想了解人们在注册前、留存期和离开前都做了什么的团队准备的产品分析服务。"
+      "h": "334c105cf495",
+      "t": "Amplitude 是一款产品分析服务，可**追踪用户在注册、留下或离开之前的行为**。"
     },
     "alt:amplitude:orig.rev.intro": {
-      "h": "4a17b3998433",
-      "t": "**Amplitude 适合产品经理和市场人员主导挖掘的团队，但免费套餐的图表上限可能比事件用完更早先咬住你。**"
+      "h": "8836905e2cf1",
+      "t": "**如果产品经理和营销人员主要负责分析数据，Amplitude 很合适**，但免费方案的图表数量上限可能会先于事件数量上限成为限制。"
     },
     "alt:amplitude:orig.rev.good[0]": {
       "h": "f0050e327a68",
@@ -121,8 +121,8 @@
       "t": "示例数据。"
     },
     "alt:amplitude:app:posthog.rev.intro": {
-      "h": "ab5902887d50",
-      "t": "**PostHog 对大多数离开 Amplitude 的团队来说更贴近，尤其是工程师会自己运营时，但它的菜单和计费需要多操心。**"
+      "h": "d5de2cd781f9",
+      "t": "**对大多数从 Amplitude 转过来的团队来说，PostHog 更合适，尤其是由工程师负责运行的团队**，但使用它的菜单和计费功能时需要多加留意。"
     },
     "alt:amplitude:app:posthog.rev.good[0]": {
       "h": "14feaba0c2f5",
@@ -245,8 +245,8 @@
       "t": "示例数据。"
     },
     "alt:amplitude:app:umami.rev.intro": {
-      "h": "84d0f6ac034b",
-      "t": "**Umami 适合想在自己的服务器上用漏斗和录制、又不想被事件账单缠上的站点，但它的留存和旅程报告与 Amplitude 一比很基础。**"
+      "h": "58bebc307e78",
+      "t": "**如果您的网站想在自己的服务器上使用转化漏斗和会话录制，且不想按事件付费，Umami 很合适**，但与 Amplitude 相比，它的留存和用户旅程报告比较基础。"
     },
     "alt:amplitude:app:umami.rev.good[0]": {
       "h": "58b4b6d6fe6b",
@@ -365,8 +365,8 @@
       "t": "重新做"
     },
     "alt:amplitude:compat.table.row[0].c[2]": {
-      "h": "d11076a50ac9",
-      "t": "PostHog 的指南涵盖了事件导入。运行导入需要付费 PostHog 套餐，不过导入本身免费。人群分组也要重做。"
+      "h": "1631ceee8a5b",
+      "t": "PostHog 的指南介绍了如何导入事件。不过，运行 PostHog 需要付费方案，导入本身则免费。**用户群组也需要重新创建。**"
     },
     "alt:amplitude:compat.table.row[1].c[0]": {
       "h": "1e6b7d9ee1db",
@@ -377,12 +377,44 @@
       "t": "重新创建"
     },
     "alt:amplitude:compat.table.row[1].c[2]": {
-      "h": "459da7df2838",
-      "t": "Umami 无法导入过去的 Amplitude 事件。请在 Umami 中设置跟踪，并在那里重新创建转化漏斗。之前的报告请继续使用 Amplitude。"
+      "h": "283a2053b7c3",
+      "t": "Umami **无法导入过去的 Amplitude 事件**。请在 Umami 中设置跟踪，并在那里重建转化漏斗。之前的报告可以继续用 Amplitude 查看。"
     },
     "alt:amplitude:cred[0].text": {
       "h": "0d29ce9f9480",
       "t": "PostHog 图片：自托管版，不是 PostHog Cloud。"
+    },
+    "orig:amplitude:plans": {
+      "h": "bd48281ab276",
+      "t": "Amplitude **每月最多免费处理 2 million 个事件**，包含 10,000 次会话回放、10 个已保存图表，团队成员数量不限。升级到 Plus 需要绑定银行卡，前 2 million 个事件仍免费。每月 5 million 个事件时，费用为 $281 每月，或按年付费时每月 $225。Growth 和 Enterprise 的价格需询价。价格核实于 December 2026。"
+    },
+    "orig:amplitude:guideLink": {
+      "h": "3e003fd8af8d",
+      "t": "比较 Amplitude 的替代方案"
+    },
+    "orig:amplitude:ch[0].fit": {
+      "h": "6b54e26bb213",
+      "t": "适合想要另一款围绕产品问题设计的托管工具"
+    },
+    "orig:amplitude:ch[1].fit": {
+      "h": "bd31ca516bb2",
+      "t": "适合在自己的服务器上查看网站统计数据"
+    },
+    "orig:amplitude:ch[2].fit": {
+      "h": "648138eddaba",
+      "t": "适合查看简单的网站数据且无需使用 Cookie"
+    },
+    "orig:amplitude:st:posthog-funnels.heading": {
+      "h": "ce050cf9e470",
+      "t": "为什么转化可能会从转化漏斗中消失？"
+    },
+    "orig:amplitude:st:posthog-funnels.body": {
+      "h": "f29ab7a11f59",
+      "t": "假设有人周五注册，周六升级。**如果 PostHog 转化漏斗的结束日期设为周五，就会漏掉这次升级。**请延长日期范围，将周六也包含在内，再与 Amplitude 图表中的总数进行比较。"
+    },
+    "orig:amplitude:st:posthog-funnels.img[0].alt": {
+      "h": "a9f5c4554728",
+      "t": "Amplitude 展示从欢迎页到升级的转化漏斗图示。"
     },
     "cmp:amplitude:gridIntro": {
       "h": "2176e0aaf616",

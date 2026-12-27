@@ -21,12 +21,12 @@
       "t": "LibreCAD est-il familier après AutoCAD ?"
     },
     "rev:librecad:body": {
-      "h": "f42bb47457bd",
-      "t": "**Vous pouvez toujours dessiner sur des calques, accrocher aux extrémités et saisir un point par rapport au précédent avec @.** Attention aux raccourcis : « tr » lance un cercle et « tm » ajuste une ligne."
+      "h": "9358543af2b6",
+      "t": "**Les calques et les accrochages semblent familiers, mais les raccourcis changent.** Vous pouvez toujours saisir un point par rapport au précédent avec @."
     },
     "rev:librecad:result": {
-      "h": "a0cdb4a0dde9",
-      "t": "Pour un dessin avec de nombreux calques, l’arborescence des calques regroupe les commandes utiles. Vous pouvez masquer les meubles avec l’icône en forme d’œil ou verrouiller une section pour sélectionner ce qui se trouve dessous."
+      "h": "c8f093dcec19",
+      "t": "Saisissez “tm” pour ajuster une ligne. Le raccourci familier “tr” lance plutôt un cercle.\n\nDans l’arborescence des calques, masquez le mobilier pour voir le plan ou verrouillez une section afin de sélectionner les éléments situés dessous."
     },
     "rev:librecad:snag": {
       "h": "ef09c4424baa",
@@ -41,8 +41,8 @@
       "t": "**LibreCAD était plus pratique pour nous quand nous pouvions terminer le travail sur une seule feuille.** Nous avons modifié des blocs, accroché des cotes aux extrémités et rempli des anneaux sans recouvrir leurs trous.\n\nNos copies enregistrées ont perdu les mises en page papier, et LibreCAD ne permet pas de placer plusieurs vues à l’échelle sur une feuille. Beaucoup des fonctions manquantes sont des outils d’AutoCAD pour le travail en 3D, les fichiers liés et les projets comportant plusieurs feuilles.\n\nPour un plan d’étage ou une pièce plane, examinez d’abord les calques, les blocs, les accrochages et le DXF."
     },
     "rev:librecad:takeaway": {
-      "h": "0f8853817b85",
-      "t": "**Nous utiliserions LibreCAD pour annoter un plan d’étage au format DXF ou dessiner une pièce destinée à une seule feuille.** Vous pouvez travailler par coordonnées, garder des symboles cohérents et vérifier une cote connue dans le PDF exporté. Sa note en fonctionnalités est basse, car nous la comparons aux outils professionnels d’AutoCAD, notamment la modélisation 3D et les jeux de feuilles. Si vous avez seulement besoin de dessins 2D simples, vous pouvez vous passer de beaucoup de ces outils.\n\n**Nous garderions AutoCAD si le contrat exige un fichier DWG ou un jeu de mises en page modifiables.** Des feuilles entières peuvent revenir vides.\n\nFaites d’abord un essai d’échange et conservez les originaux jusqu’à ce que le destinataire ait vérifié la copie."
+      "h": "64580ea712e4",
+      "t": "**Nous utiliserions LibreCAD pour annoter un plan d’étage au format DXF ou dessiner une pièce sur une seule feuille.** Vous pouvez travailler avec des coordonnées, garder des symboles cohérents et vérifier une dimension connue dans le PDF exporté.\n\nSa note en Fonctionnalités est faible, car nous la comparons aux outils professionnels d’AutoCAD, notamment la modélisation 3D et les jeux de feuilles. Si vous avez seulement besoin de dessins 2D simples, vous pouvez vous passer de beaucoup d’entre eux.\n\n**Nous garderions AutoCAD si le contrat exige des fichiers DWG ou un ensemble de présentations modifiables.** Des feuilles entières peuvent être vides à l’ouverture.\n\nFaites d’abord un essai avec un échantillon et gardez les originaux jusqu’à ce que le destinataire ait vérifié la copie."
     },
     "rev:librecad:feedback": {
       "h": "2df6a12d2e1d",
@@ -53,8 +53,8 @@
       "t": "LibreCAD permet de dessiner des plans et des pièces en 2D, à échanger au format DXF et à imprimer en PDF à l’échelle. Découvrez comment les feuilles, les unités et le texte résistent à un aller-retour."
     },
     "rev:librecad:v.intro": {
-      "h": "7f9695d478c7",
-      "t": "LibreCAD est une application gratuite pour dessiner des plans 2D à l’échelle. **Votre client récupérera-t-il les mêmes feuilles** après la modification d’un plan d’étage ?"
+      "h": "f4bbcf337f2c",
+      "t": "Vous déplacez un mur sur un plan et renvoyez le dessin à votre client. **Toutes les feuilles seront-elles encore là** quand il l’ouvrira dans AutoCAD ?"
     },
     "rev:librecad:v.good[0]": {
       "h": "1d68cf3d45b4",
@@ -253,8 +253,8 @@
       "t": "Puis-je modifier toutes les copies d’un symbole en même temps ?"
     },
     "rev:librecad:story:repeated-symbols.body": {
-      "h": "b2393d91d280",
-      "t": "**Oui, à condition que les copies partagent un bloc.** Vous pouvez ainsi modifier facilement un symbole dans tout le plan.\n\nLe manuel de LibreCAD précise que chaque insertion depuis Library Browser crée un bloc indépendant. Placez les copies suivantes depuis Block List pour qu’elles restent liées."
+      "h": "57bd3bc49b20",
+      "t": "**Modifiez un symbole une fois, et toutes ses copies sont mises à jour**, à condition qu’elles partagent un bloc.\n\nChaque insertion depuis le navigateur de bibliothèque crée un bloc indépendant. Placez les copies suivantes depuis la liste des blocs pour les garder liées."
     },
     "rev:librecad:story:repeated-symbols.img[0].alt": {
       "h": "c798c622822f",
@@ -373,8 +373,8 @@
       "t": "Que faire si le texte est bien dans le fichier, mais que je vois des losanges ?"
     },
     "rev:librecad:qa[4][1]": {
-      "h": "6b7780d46981",
-      "t": "**Vérifiez les polices disponibles sur votre machine avant de retaper les libellés.** Notre schéma électrique affichait des losanges à la place des lettres cyrilliques, mais un script a trouvé les chaînes d’origine intactes. Nous n’avons pas déterminé la cause."
+      "h": "fd15dfe6be57",
+      "t": "**Vérifiez vos polices avant de retaper les libellés.** Dans notre schéma électrique, des losanges remplaçaient les lettres cyrilliques, mais le texte d’origine était intact. Nous n’avons pas pu en déterminer la cause."
     },
     "rev:librecad:qa[4][2]": {
       "h": "35207cdba655",

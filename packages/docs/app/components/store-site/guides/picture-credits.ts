@@ -287,6 +287,8 @@ credit(
 );
 credit(
   libraryOfCongress("https://www.loc.gov/item/2011630340/"),
+  "/store-preview/mods/lightcraft-focus-peaking.mp4",
+  "/store-preview/mods/lightcraft-focus-peaking-result.webp",
   "/store-preview/mods/vscode-canvas.webp",
   "/store-preview/mods/excalidraw-select-branch.mp4",
   "/store-preview/mods/excalidraw-code-window.mp4",

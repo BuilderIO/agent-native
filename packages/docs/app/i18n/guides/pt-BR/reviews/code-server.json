@@ -37,12 +37,12 @@
       "t": "Recursos: o VS Code (OSS) pode substituir o VS Code?"
     },
     "rev:code-server:tradeoff": {
-      "h": "41059ce24e43",
-      "t": "**Comece pelas extensões que você usa todos os dias.** Se trabalha em um contêiner, você precisará configurá-lo por conta própria e executar o code-server dentro dele.\n\nO Open VSX não listava a extensão Dev Containers da Microsoft. Se quiser apenas editar pelo navegador de vez em quando, a Microsoft também oferece uma versão para a web."
+      "h": "c7bf21169606",
+      "t": "**Comece pelas extensões que você usa todos os dias.** Se você trabalha em um contêiner, precisará configurá-lo por conta própria e executar o code-server dentro dele.\n\nO Open VSX não listava a extensão Dev Containers da Microsoft. Se você só quer editar pelo navegador de vez em quando, o editor web gratuito da Microsoft dá conta disso. Faltam algumas extensões populares da Microsoft no Open VSX, incluindo Pylance e Live Share, então confira primeiro as que você usa."
     },
     "rev:code-server:takeaway": {
-      "h": "6637d5c39cb8",
-      "t": "**Experimente o VS Code (OSS) se quiser personalizar o editor dentro do Agent-Native.** Primeiro, confira no Open VSX suas cinco extensões mais usadas. **Continue com o VS Code se depender do Pylance ou das ferramentas C# ou C++ da Microsoft.** Para usar um projeto tanto no laptop quanto no tablet, você pode hospedar o code-server por conta própria."
+      "h": "58f7551f94c4",
+      "t": "**Experimente o VS Code (OSS) se quiser personalizar o editor dentro do Agent-Native.** Confira primeiro suas cinco extensões mais usadas no Open VSX.\n\n**Continue com o VS Code se você depende do Pylance ou das ferramentas de C# ou C++ da Microsoft.** Para usar o mesmo projeto em um laptop e um tablet, você pode hospedar o code-server por conta própria."
     },
     "rev:code-server:feedback": {
       "h": "ecf2710c495b",
@@ -53,12 +53,12 @@
       "t": "O VS Code (OSS) abre seus projetos existentes no Agent-Native, mas seu catálogo de extensões não inclui algumas das ferramentas mais populares da Microsoft."
     },
     "rev:code-server:v.intro": {
-      "h": "63644eccec01",
-      "t": "**É fácil transferir seu código. Pode ser mais difícil substituir suas ferramentas.** Os dois editores abrem as mesmas pastas e os mesmos repositórios Git.\n\nNo VS Code (OSS), você pode mudar o layout com mods, mas as extensões vêm do Open VSX, e não do Marketplace da Microsoft."
+      "h": "f600cf9e2f69",
+      "t": "O VS Code (OSS) é o editor de código aberto que está por trás do VS Code, com o mesmo editor, seus projetos e seus repositórios Git. **Suas extensões e configurações vão se encaixar bem nele?**"
     },
     "rev:code-server:v.good[0]": {
-      "h": "826225407806",
-      "t": "**A Coder explica como copiar configurações e atalhos do VS Code.** Não verificamos quais deles funcionam depois da transferência."
+      "h": "3a845283157c",
+      "t": "**A Coder diz que você pode copiar as configurações e os atalhos do VS Code.** Não verificamos quais deles funcionam depois da migração."
     },
     "rev:code-server:v.good[1]": {
       "h": "b706811ad377",
@@ -101,8 +101,8 @@
       "t": "Um arquivo TypeScript aberto no VS Code (OSS). Ao ir até a função plan na linha 6 e recolhê-la, o corpo da função na linha 7 é ocultado. Ao expandi-la, a linha 7 volta a aparecer; depois, o cursor retorna à linha 1."
     },
     "rev:code-server:perf": {
-      "h": "18995b96abce",
-      "t": "O VS Code terminou a substituição de tudo primeiro em arquivos grandes. O Zed economizou vários segundos ao ordenar mais de um milhão de linhas e também teve o melhor resultado em edições simultâneas. O VS Code (OSS) dentro do Agent-Native levou mais tempo nos três testes."
+      "h": "32cbd392755e",
+      "t": "**O VS Code terminou primeiro o Replace All em arquivos grandes.** O Zed economizou vários segundos ao ordenar mais de um milhão de linhas e também foi o mais rápido nas edições simultâneas. O VS Code (OSS) no Agent-Native levou mais tempo nas três tarefas."
     },
     "rev:code-server:method[0][0]": {
       "h": "a3742b73d0e5",
@@ -129,8 +129,8 @@
       "t": "O que você traz"
     },
     "rev:code-server:compat.table.takeaway": {
-      "h": "1e496e70300c",
-      "t": "Seus arquivos de projeto funcionam como estão, mas algumas extensões podem estar faltando."
+      "h": "f90bca52599c",
+      "t": "**Seus arquivos de projeto funcionam como estão,** mas algumas extensões podem estar faltando."
     },
     "rev:code-server:compat.table.caption": {
       "h": "97d6ebf2e1ad",
@@ -157,16 +157,16 @@
       "t": "Documentado, não testado"
     },
     "rev:code-server:compat.table.row[1].c[1]": {
-      "h": "bc1a2dec2710",
-      "t": "O guia da Coder explica como copiá-los do VS Code; abas do navegador em servidores próprios podem interceptar alguns atalhos."
+      "h": "97f79bbef548",
+      "t": "**A Coder diz que você pode copiar as configurações e os atalhos do VS Code.** As abas do navegador auto-hospedadas podem interceptar alguns atalhos."
     },
     "rev:code-server:compat.table.row[2].c[0]": {
       "h": "afa18d17d255",
       "t": "36 de 50 listadas"
     },
     "rev:code-server:compat.table.row[2].c[1]": {
-      "h": "6bdb171cbc36",
-      "t": "O Open VSX listava 36 das 50 extensões mais instaladas do VS Code que conferimos (incluindo GitLens, Prettier e ESLint); Pylance, Live Share, Remote SSH, Dev Containers e as ferramentas C#/C++ da Microsoft não estavam disponíveis."
+      "h": "569826c28793",
+      "t": "O Open VSX listava 36 das 50 extensões do VS Code mais instaladas que verificamos (incluindo GitLens, Prettier e ESLint). **Pylance, Live Share, Remote SSH, Dev Containers e as ferramentas de C#/C++ da Microsoft estavam faltando.**"
     },
     "rev:code-server:story:extensions.heading": {
       "h": "81f552705129",
@@ -189,8 +189,12 @@
       "t": "Uma extensão estar listada não garante que funcione neste editor, então experimente as que você usa todos os dias antes de migrar."
     },
     "rev:code-server:story:extensions.b[4].t[0]": {
-      "h": "923093b7b233",
-      "t": "Você pode passar o trabalho entre agentes no painel Agents e conectar servidores MCP para bancos de dados e sistemas de acompanhamento de tarefas. O VS Code (OSS) lê as configurações dos servidores MCP diretamente, e os agentes acessam esses servidores por meio de uma extensão."
+      "h": "4a5b6060e845",
+      "t": "**Agentes e servidores MCP funcionam por meio de extensões.** Você pode passar o trabalho entre agentes no painel Agents e conectar servidores MCP para bancos de dados e sistemas de chamados."
+    },
+    "rev:code-server:story:extensions.b[5].t[0]": {
+      "h": "2732835cbd5a",
+      "t": "O VS Code (OSS) lê as configurações dos servidores MCP por conta própria, e os agentes acessam esses servidores por meio de uma extensão."
     },
     "rev:code-server:story:extensions.credit[0]": {
       "h": "949b2bad4e06",
@@ -225,8 +229,8 @@
       "t": "Você pode manter seus atalhos do VS Code?"
     },
     "rev:code-server:story:feel.b[0].t[0]": {
-      "h": "d23dd762393b",
-      "t": "A Coder explica como copiar seus atalhos, mas não verificamos quais funcionam. **Se você hospedar o editor por conta própria, o navegador mantém alguns atalhos**, como o que fecha uma aba."
+      "h": "01b053bf834e",
+      "t": "**A Coder diz que você pode copiar seus atalhos do VS Code, mas confira quais funcionam.** Se você hospedar o editor por conta própria, o navegador continuará usando alguns atalhos, como o que fecha uma aba."
     },
     "rev:code-server:story:feel.b[1].img[0].alt": {
       "h": "d9f008db502a",
@@ -277,12 +281,12 @@
       "t": "**É uma boa opção se você já sabe cuidar de um servidor.** Seu código e terminal ficam nesse computador, independentemente da tela que você usar. Os criadores recomendam acessá-lo por SSH ou por um endereço web com criptografia, caso você vá usar um iPad."
     },
     "rev:code-server:story:own-server.b[1].t[0]": {
-      "h": "37c22c55f198",
-      "t": "Para uma edição rápida, a versão web da Microsoft para VS Code evita essa configuração. Para usar um terminal e um depurador por lá, você precisa de um túnel até um computador que esteja executando o VS Code."
+      "h": "7af59053f641",
+      "t": "Para uma edição rápida, o editor web gratuito da Microsoft poupa você dessa configuração. Para usar um terminal e um depurador por lá, será necessário criar um túnel até um computador que esteja executando o VS Code."
     },
     "rev:code-server:story:own-server.b[2].t[0]": {
-      "h": "f84ef31837c3",
-      "t": "Para configurar, instale o code-server em um computador que você administra e abra-o no navegador. Várias pessoas o mantêm em um servidor em casa ou alugado, e algumas o executam em um contêiner."
+      "h": "3e19d79dfda9",
+      "t": "Para executar por conta própria, instale o code-server em um computador sob seus cuidados e abra-o no navegador. Várias pessoas o mantêm em um servidor doméstico ou alugado, e algumas o executam em um contêiner."
     },
     "rev:code-server:story:own-server.b[3].t[0]": {
       "h": "1e40bb4c223d",
@@ -337,8 +341,8 @@
       "t": "Dá para programar em um iPad com o VS Code (OSS)?"
     },
     "rev:code-server:story:tablet.b[0].t[0]": {
-      "h": "f546cb222b1e",
-      "t": "Dá, mas use um laptop em sessões mais longas. **O Safari pode pausar o editor quando você muda de aplicativo**, e uma pessoa desistiu depois de meses."
+      "h": "aae89711af42",
+      "t": "**Você pode programar em um iPad, mas mantenha um laptop por perto para sessões mais longas.** O Safari pode pausar o editor quando você muda de aplicativo, e uma pessoa desistiu depois de meses."
     },
     "rev:code-server:story:tablet.b[1].t[0]": {
       "h": "0a288bf4a235",
@@ -393,16 +397,20 @@
       "t": "Dá para ver todos os arquivos abertos de uma vez?"
     },
     "rev:code-server:story:open-files.b[0].t[0]": {
-      "h": "924897297952",
-      "t": "**Vale a pena adicionar se você costuma manter muitos arquivos abertos.** Logo fica difícil ler a fileira de abas no topo, então o mod Vertical Tabs lista seus arquivos na lateral, onde há espaço para mostrar os nomes completos.\n\nCom poucos arquivos abertos, as abas comuns dão conta."
+      "h": "cf8a34ab6b51",
+      "t": "**Vale a pena adicionar se você mantém muitos arquivos abertos.** Logo, uma fileira de abas no topo fica cheia demais para ler. O mod Vertical Tabs lista seus arquivos na lateral, onde há espaço para exibir os nomes completos."
     },
     "rev:code-server:story:open-files.b[1].t[0]": {
-      "h": "6bb8b21d9b44",
-      "t": "Se você dividir a janela, a lista será agrupada por lado, para você saber onde está cada arquivo. Também dá para pesquisar nela."
+      "h": "b62fd37d931d",
+      "t": "Com apenas alguns arquivos abertos, as abas comuns funcionam bem."
     },
-    "rev:code-server:story:open-files.b[2].img[0].alt": {
+    "rev:code-server:story:open-files.b[2].t[0]": {
+      "h": "6bb8b21d9b44",
+      "t": "Se você dividir a janela, a lista fica agrupada por lado, para você saber onde está cada arquivo. Você também pode pesquisá-la."
+    },
+    "rev:code-server:story:open-files.b[3].img[0].alt": {
       "h": "6a6b22c55235",
-      "t": "VS Code (OSS) com o mod Vertical Tabs listando seis arquivos abertos em dois grupos ao lado do código"
+      "t": "VS Code (OSS) com o mod Vertical Tabs mostrando seis arquivos abertos em dois grupos ao lado do código"
     },
     "rev:code-server:qa[0][0]": {
       "h": "c45358a4da99",
@@ -481,8 +489,8 @@
       "t": "As pessoas gostam de **programar em um tablet ou navegador**, com o trabalho de verdade sendo executado em outro computador. Várias pessoas hospedam tudo por conta própria."
     },
     "rev:code-server:rep:fb[0].miss": {
-      "h": "6cf6a5636809",
-      "t": "**Todo o conjunto de extensões do VS Code.** Quem usa um iPad também relata perder atalhos de teclado ou ser desconectado ao trocar de aba."
+      "h": "830c6d87f0d1",
+      "t": "**O conjunto completo de extensões do VS Code.** Quem usa celulares e iPads também relata problemas com o teclado ou desconexões ao trocar de aba."
     },
     "rev:code-server:rep:fb[0].q[0].text": {
       "h": "8bcdfe04abc5",
@@ -539,6 +547,10 @@
     "rev:code-server:rep:fb[1].q[2].source": {
       "h": "9fcfda51ebac",
       "t": "Hacker News, abril de 2024"
+    },
+    "rev:code-server:note:open-source": {
+      "h": "f559a2c9264f",
+      "t": "O VS Code (OSS) é baseado no núcleo de código aberto do VS Code. O aplicativo baixado da Microsoft adiciona componentes proprietários a esse núcleo."
     },
     "rev:code-server:note:vscode-extensions": {
       "h": "b34a0b72c039",
@@ -689,8 +701,8 @@
       "t": "por um app para desktop feito com o mesmo núcleo de código aberto"
     },
     "orig:vs-code:perf.summary": {
-      "h": "18995b96abce",
-      "t": "O VS Code concluiu primeiro a substituição de todos os itens em arquivos grandes. O Zed economizou vários segundos ao classificar mais de um milhão de linhas e também teve o melhor resultado nas edições simultâneas. O VS Code (OSS) dentro do Agent-Native levou mais tempo nos três testes."
+      "h": "32cbd392755e",
+      "t": "**O VS Code terminou primeiro o Replace All em arquivos grandes.** O Zed economizou vários segundos ao ordenar mais de um milhão de linhas e também foi o mais rápido nas edições simultâneas. O VS Code (OSS) no Agent-Native levou mais tempo nas três tarefas."
     },
     "orig:vs-code:perf.scope": {
       "h": "fce4f140907e",
@@ -815,54 +827,6 @@
     "orig:vs-code:st:side-by-side-files.img[1].alt": {
       "h": "7472926a12a1",
       "t": "Painéis divididos no Zed."
-    },
-    "hl:code-server[0].text": {
-      "h": "74e1e14ee97f",
-      "t": "Se você deixar o computador na nuvem e não precisar fazer nada que exija muito processamento gráfico, fica muito fácil usar um tablet pouco potente no dia a dia."
-    },
-    "hl:code-server[0].source": {
-      "h": "1a76160646cb",
-      "t": "Hacker News, 2024"
-    },
-    "hl:code-server[1].text": {
-      "h": "8bcdfe04abc5",
-      "t": "Uso bastante no meu tablet Boox com um teclado Bluetooth e funciona muito bem."
-    },
-    "hl:code-server[1].source": {
-      "h": "6c28bd25fb65",
-      "t": "Hacker News, 2023"
-    },
-    "hl:code-server[2].text": {
-      "h": "5358fe361f64",
-      "t": "…é praticamente a mesma experiência, não importa de onde eu esteja me conectando."
-    },
-    "hl:code-server[2].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:code-server[3].text": {
-      "h": "e8821cd1cc16",
-      "t": "Infelizmente, tive muitos problemas com code-server, vscodium e similares por causa das extensões proprietárias. Minha máquina de desenvolvimento fica na nuvem, então dependo da extensão Remote Dev."
-    },
-    "hl:code-server[3].source": {
-      "h": "6c28bd25fb65",
-      "t": "Hacker News, 2023"
-    },
-    "hl:code-server[4].text": {
-      "h": "ad1c001b96d5",
-      "t": "Então, quando você troca o editor pela página da web, muitas vezes o editor é suspenso. Ao voltar, ele precisa atualizar, e você perde a conexão SSH, o depurador ou qualquer outra coisa que esteja em execução."
-    },
-    "hl:code-server[4].source": {
-      "h": "6c28bd25fb65",
-      "t": "Hacker News, 2023"
-    },
-    "hl:code-server[5].text": {
-      "h": "04214d8b0bad",
-      "t": "Usar code-server no Safari do iPad significa que atalhos como Cmd+N não funcionam e que você também perde uma área de tela muito valiosa com a interface do Safari."
-    },
-    "hl:code-server[5].source": {
-      "h": "e8a31ec03d5c",
-      "t": "Hacker News, 2021"
     },
     "gr:reviews/code-server:VS Code (OSS):Features.s": {
       "h": "585f6e7e2cf3",

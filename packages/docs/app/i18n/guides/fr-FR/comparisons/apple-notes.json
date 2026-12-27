@@ -65,8 +65,8 @@
       "t": "Puis-je essayer une autre application et revenir quand même ?"
     },
     "alt:apple-notes:orig.rev.qa[0].a": {
-      "h": "5309adafe7a8",
-      "t": "Oui. Laissez vos anciennes notes là où elles se trouvent pendant que vous l'essayez. Le guide d'Apple indique que Notes peut importer un dossier de fichiers Markdown et conserver ses sous-dossiers. Vérifiez que toutes vos notes sont arrivées avant de supprimer des copies."
+      "h": "bca831695fe3",
+      "t": "**Gardez les originaux pendant que vous essayez une autre application.** Apple Notes sur Mac peut importer un dossier de fichiers Markdown et conserver ses sous-dossiers. Vérifiez que toutes vos notes ont bien été importées avant de supprimer des copies."
     },
     "alt:apple-notes:orig.rev.qa[0].sources[0]": {
       "h": "416bf2a34dfe",

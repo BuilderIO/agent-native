@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:google-photos:lead": {
-      "h": "9f9aad7be804",
-      "t": "**暗号化された家族写真のバックアップにはEnte Photosを選びましょう**。サーバーの管理は不要です。オリジナル画像を自分のドライブに保存したいならImmichがおすすめです。どちらも、見慣れたタイムライン、アルバム、顔のグループ分けを備えたフルアプリです。"
+      "h": "cc8c3d87aee8",
+      "t": "家族写真を何年分も Google Photos から移すのは、最初の一歩にすぎません。**バックアップを続けるのは誰でしょうか**。家族みんながお気に入りの写真を見つけられるでしょうか？"
     },
     "alt:google-photos:overview": {
       "h": "ea445216d57e",
@@ -173,8 +173,8 @@
       "t": "Ente Photos は Google Photos の放っておける感覚に最も近づきます。**Ente はライブラリをホストして暗号化したままにできるためです。**"
     },
     "alt:google-photos:app:ente.rev.good[0]": {
-      "h": "e9116f34eea3",
-      "t": "**バックアップするアルバムを選べます。**Enteによると、オリジナル画像はバックグラウンドでアップロードされますが、iPhoneや一部のAndroidスマートフォンではアップロードが安定しないことがあります。"
+      "h": "d9b904f76735",
+      "t": "**バックアップするアルバムを選べます。** Ente はバックグラウンドでオリジナルの写真をアップロードしますが、iPhone や一部の Android スマートフォンではアップロードが安定しないことがあります。"
     },
     "alt:google-photos:app:ente.rev.good[1]": {
       "h": "9494b78185d1",
@@ -273,16 +273,16 @@
       "t": "Immich は管理するドライブ上で Google Photos の快適さを与えますが、**サーバーを動かし続ける担当者はあなたになります。**"
     },
     "alt:google-photos:app:immich.rev.good[0]": {
-      "h": "45d0f1a26158",
-      "t": "**写真の探し方は見慣れたものです。**Immichのガイドでは、顔や被写体での検索と地図の閲覧を紹介しています。一方、編集にはGoogle Photosを使い続けているユーザーもいます。"
+      "h": "42b9948fe314",
+      "t": "**自分のサーバーなら、顔や被写体で検索できます。** 写真を地図上で見ることもできます。編集には Google Photos を使い続けているユーザーもいます。"
     },
     "alt:google-photos:app:immich.rev.good[1]": {
       "h": "15bd0c845828",
       "t": "**自分のドライブを使えば、毎月のストレージ料金はかかりません。**パソコン、電気代、ライブラリの2つ目のコピーにかかる費用を見込んでください。"
     },
     "alt:google-photos:app:immich.rev.good[2]": {
-      "h": "c17ed9a3cecc",
-      "t": "**友達は参加せずに写真を加えられます。** Immich の共有ガイドによれば、アルバムリンクでゲストのアップロードをオンにできます。"
+      "h": "8fbf279a9b75",
+      "t": "**友人はアカウントを作らなくても、あなたのサーバーに写真を追加できます。** アルバムのリンクでゲストのアップロードを有効にします。"
     },
     "alt:google-photos:app:immich.rev.bad[0]": {
       "h": "ea3fd8ec3867",
@@ -313,12 +313,12 @@
       "t": "Hacker News, 2026"
     },
     "alt:google-photos:app:immich.rev.q[2].text": {
-      "h": "4ec8e24315bc",
-      "t": "Immich に初めて切り替えたときモバイルアプリはかなりもっさりしていましたが、最近改善されて今は素晴らしいです。"
+      "h": "2ecad0b52cb8",
+      "t": "Immich のネイティブアプリで、写真が問題なく同期されています。"
     },
     "alt:google-photos:app:immich.rev.q[2].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
+      "h": "7067f92c033f",
+      "t": "Level1Techs、2025年"
     },
     "alt:google-photos:app:immich.rev.q[3].text": {
       "h": "8f77a922b5d1",
@@ -421,8 +421,8 @@
       "t": "アルバムはそのデータベースにあります"
     },
     "alt:google-photos:compat.table.row[0].c[2]": {
-      "h": "8e35fa871013",
-      "t": "immich-go は写真の横にある詳細ファイルを読み取る別途のコミュニティツールです。写真と一緒にデータベースをバックアップしてください。"
+      "h": "afa6fc8f0819",
+      "t": "immich-go は、写真の横にある詳細ファイルを読み込む、別のコミュニティツールです。**写真と一緒にデータベースもバックアップしましょう**。"
     },
     "alt:google-photos:compat.table.row[1].c[0]": {
       "h": "e73e62123f59",
@@ -440,13 +440,49 @@
       "h": "351cb7e54b99",
       "t": "Immich の写真：Library of Congress"
     },
+    "orig:google-photos:plans": {
+      "h": "611a4c5f65d0",
+      "t": "Google では **15 GB を無料で利用できます**。Gmail や Drive と共有です。\n\n米国では、100 GB は月額 $1.99、5 TB は月額 $19.99 です。2026年12月に確認。"
+    },
+    "orig:google-photos:guideLink": {
+      "h": "28c8b507fe05",
+      "t": "無料の Google Photos 代替アプリを比較"
+    },
+    "orig:google-photos:win.alt": {
+      "h": "edff80f58fc6",
+      "t": "スマートフォンの Google Photos ホーム画面。最近の写真の上に思い出が表示されています"
+    },
+    "orig:google-photos:slides[0].alt": {
+      "h": "edff80f58fc6",
+      "t": "スマートフォンの Google Photos ホーム画面。最近の写真の上に思い出が表示されています"
+    },
+    "orig:google-photos:slides[1].alt": {
+      "h": "326060a33b96",
+      "t": "Google Photos のドキュメントページ。領収書、メモ、レシピのグループが表示されています"
+    },
+    "orig:google-photos:st:immich-share-an-album.heading": {
+      "h": "10c01521622e",
+      "t": "家族はアカウントなしで写真を追加できますか？"
+    },
+    "orig:google-photos:st:immich-share-an-album.body": {
+      "h": "2a656ff65d1a",
+      "t": "Immich のガイドによると、共有リンクからゲストがアップロードできるように設定できます。**ゲストのアップロードは初期状態でオフになっており、全員がサーバーに接続できる必要があります。**リンクにはパスワードと有効期限を設定できます。Agent-Native 版はほかのデバイスから接続できるように設定されていないため、家族はこの方法を使えません。"
+    },
+    "orig:google-photos:st:immich-share-an-album.img[0].alt": {
+      "h": "0f4e12f4f790",
+      "t": "Immich の共有アルバム。上部の共有ボタンを矢印で示しています"
+    },
+    "orig:google-photos:st:immich-share-an-album.credit[0]": {
+      "h": "9412e72e0be9",
+      "t": "Immich"
+    },
     "cmp:google-photos:gridIntro": {
-      "h": "2acb5cd3d2b1",
-      "t": "**顔や「red car」のような言い回しでの検索は版次第です。** 両方の機能は Immich の Agent-Native 版ではオフです。Ente Photos は認識を有効にすればスマホアプリとデスクトップアプリで両方を提供し、Google Photos はすべての地域で顔グループを提供するわけではありません。"
+      "h": "6d42e593c7bb",
+      "t": "**顔や被写体で検索できるかどうかは、インストールするアプリによって異なります。** ここで紹介する Immich のバージョンでは顔検索は無効ですが、「赤い車」のような検索ができます。\n\nEnte Photos では、認識機能を有効にすると、スマートフォン版とデスクトップ版の両方で顔や被写体を検索できます。Google Photos では、すべての地域で顔ごとのグループ分けを利用できるわけではありません。"
     },
     "cmp:google-photos:takeaway": {
-      "h": "91e34835e1e3",
-      "t": "サーバーを管理せずに自動バックアップを使いたいなら、Google Photosを使い続けましょう。家族があなたに頼っていて、夜中にトラブル対応をしたくないなら、月に数ドル払う価値があります。\n\n初日からサーバーを運用せずにスマートフォンをバックアップしたいなら、Ente Photosを選びましょう。ホスト型プランは10 GBまで無料で、後から自分のサーバーに移行できます。写真が多く、パソコンの操作に慣れているならImmichを選びましょう。大きなライブラリ、たくさんの動画、思い出を自分で管理したいという希望があるなら、こちらが向いています。初日から別の場所に2つ目のコピーを用意してください。\n\n**しばらくはどちらかとGoogle Photosを併用しましょう。**いちばんよく開くアプリを使いながら決めてください。"
+      "h": "cbf76ece46f2",
+      "t": "ストレージ料金を払ってもよく、運用を誰かに任せたい場合は、**家族写真の自動バックアップに Google Photos を使い続けましょう**。\n\nサーバーを管理せずに暗号化バックアップを使いたいなら、Ente Photos を選びましょう。ホスティングプランは 10 GB まで無料で、後から自分のサーバーに移行できます。\n\n大容量の写真や動画を自分のドライブに保存したいなら、Immich を選びましょう。最初から別の場所にもコピーを用意してください。\n\nどちらのフルアプリにも、使い慣れたタイムライン、アルバム、顔ごとのグループ分けがあります。決める前に、数か月は Google Photos と併用してみましょう。"
     },
     "cmp:google-photos:method": {
       "h": "d6f027bd6f41",
@@ -533,12 +569,12 @@
       "t": "Hacker News, 2024"
     },
     "cmp:google-photos:fb[0].q[1].text": {
-      "h": "649b447d7238",
-      "t": "Google Photos ではデジタル写真コレクションが始まった2007年まで遡ってスクロールできます。"
+      "h": "1277ecd302b4",
+      "t": "何年も前から、Apple Photos と Google Photos の両方に写真を同期しています。Google のほうが検索機能に優れていますが、それぞれに良さがあります。"
     },
     "cmp:google-photos:fb[0].q[1].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
+      "h": "d0e8975662cc",
+      "t": "Mac Power Users、2023年"
     },
     "cmp:google-photos:fb[0].q[2].text": {
       "h": "1c4974099ff5",
@@ -565,12 +601,12 @@
       "t": "Hacker News, 2026"
     },
     "cmp:google-photos:fb[1].q[1].text": {
-      "h": "4ec8e24315bc",
-      "t": "Immich に初めて切り替えたときモバイルアプリはかなりもっさりしていましたが、最近改善されて今は素晴らしいです。"
+      "h": "2ecad0b52cb8",
+      "t": "Immich のネイティブアプリで、写真が問題なく同期されています。"
     },
     "cmp:google-photos:fb[1].q[1].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
+      "h": "7067f92c033f",
+      "t": "Level1Techs、2025年"
     },
     "cmp:google-photos:fb[1].q[2].text": {
       "h": "f6584e73ecb6",
@@ -697,8 +733,8 @@
       "t": "未テスト"
     },
     "gr:alternatives/google-photos:Immich:Performance.s": {
-      "h": "32ffbabfc537",
-      "t": "試用ではImmichが520枚すべてをアップロードしましたが、Immichのサムネイル作成が終わった後に再読み込みするまで、アルバムにエラーが表示されました。セルフホストのEnteサーバーがバッチ全体を受け付けなかったため、アップロード速度は比較できませんでした。"
+      "h": "d3cc1a521557",
+      "t": "写真 300 枚を使った試用では、Immich も Ente も 1 秒未満でライブラリを再読み込みしました。速すぎて公平に比較できなかったため、速度評価に必要な 3 項目のうち、確認できたのは 2 項目だけでした。"
     },
     "gr:alternatives/google-photos:Immich:Performance.st": {
       "h": "f83d298e6751",
@@ -713,8 +749,8 @@
       "t": "未テスト"
     },
     "gr:alternatives/google-photos:Ente Photos:Performance.s": {
-      "h": "932f2fd1ce72",
-      "t": "時間を計らずに行ったテストでは、デフォルトのレート制限を設定したセルフホストのEnteサーバーは、520枚中400枚を一度に受け付けました。残りの120枚はリクエストが多すぎるとして拒否されました。ウェブアプリのコードではこれらのアップロードは失敗として扱われ、要求したときにのみ再試行されます。Immichとのアップロード速度の比較はできませんでした。"
+      "h": "2e58365efe0c",
+      "t": "セルフホスト版の Ente サーバーは、初期設定のレート制限により、520 枚をまとめて送信しても 400 枚しか受け付けませんでした。そのため、300 枚で試しました。この枚数では、Ente も Immich も 1 秒未満でライブラリを再読み込みしました。速すぎて公平に比較できなかったため、速度評価に必要な 3 項目のうち、確認できたのは 2 項目だけでした。"
     },
     "gr:alternatives/google-photos:Ente Photos:Performance.st": {
       "h": "f83d298e6751",

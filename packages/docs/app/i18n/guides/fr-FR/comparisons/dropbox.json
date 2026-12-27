@@ -1,16 +1,16 @@
 {
   "units": {
     "alt:dropbox:lead": {
-      "h": "19f568c2516f",
-      "t": "Enregistrez une photo dans Dropbox et vous pourrez l’ouvrir où que vous soyez ou envoyer un lien à un client. Les applications gratuites peuvent aussi synchroniser vos fichiers, **mais il faut que quelqu’un maintienne la copie en ligne.**"
+      "h": "cd1703bacba7",
+      "t": "**Une application gratuite peut-elle remplacer Dropbox sans perdre vos liens de partage ni votre copie en ligne ?** Avec Syncthing, vos ordinateurs s’échangent les fichiers directement et doivent être connectés en même temps."
     },
     "alt:dropbox:overview": {
       "h": "7cff3a0b7a54",
       "t": "**Où seront vos photos quand votre portable est éteint ?** Dropbox garde une copie en ligne après leur téléversement. Nextcloud garde la sienne sur votre serveur, à la maison ou chez un hébergeur. La documentation de Syncthing indique que vos appareils échangent des fichiers entre eux, un autre appareil a donc besoin d'une copie avant votre extinction."
     },
     "alt:dropbox:orig.intro": {
-      "h": "c91ae3e694de",
-      "t": "Dropbox garde une copie en ligne pour que vous puissiez atteindre vos fichiers même quand vos ordinateurs sont éteints."
+      "h": "d16cc973b72d",
+      "t": "**Dropbox conserve une copie en ligne**, pour que vous puissiez accéder à vos fichiers même lorsque vos ordinateurs sont éteints."
     },
     "alt:dropbox:orig.good": {
       "h": "c72003860166",

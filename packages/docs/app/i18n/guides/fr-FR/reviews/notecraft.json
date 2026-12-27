@@ -5,8 +5,8 @@
       "t": "Avis sur NoteCraft : peut-il remplacer OneNote ?"
     },
     "rev:notecraft:edition": {
-      "h": "ec8d5f8dc84d",
-      "t": "Testé en décembre 2026 · NoteCraft 0.0.42 sur Mac (fonctionne aussi sous Windows et Linux, avec une version de test pour Android)"
+      "h": "7636bba034b8",
+      "t": "Évalué en décembre 2026 · Mac (également disponible sur Windows et Linux, avec une version de test pour Android)"
     },
     "rev:notecraft:intro": {
       "h": "da72f21762ab",
@@ -33,8 +33,8 @@
       "t": "Sur Mac, des sections colorées séparent les pages. Les résultats de recherche restent à côté de la page ouverte, pour suivre un sujet dans plusieurs blocs-notes."
     },
     "rev:notecraft:snag": {
-      "h": "f1ea697d54bb",
-      "t": "Gardez une deuxième copie si vous utilisez NoteCraft dans Agent-Native. Le menu File s’est bloqué, l’exportation du bloc-notes a échoué et la suppression d’une page ou d’une section a affiché une erreur de corbeille."
+      "h": "cfc2d13a45fa",
+      "t": "Gardez une sauvegarde en dehors d’Agent-Native. Nous n’avons pas pu exporter un carnet, le menu File s’est figé et la suppression d’une page ou d’une section a affiché une erreur de corbeille. Le menu File fonctionnait dans la version web plus récente."
     },
     "rev:notecraft:comparison": {
       "h": "5697d03daef4",
@@ -153,8 +153,8 @@
       "t": "Éléments importés"
     },
     "rev:notecraft:compat.table.takeaway": {
-      "h": "ef6a825ea637",
-      "t": "Vérifiez les pages qui comptent pour vous, surtout les images et l’écriture manuscrite, avant de vous fier à un bloc-notes importé."
+      "h": "084477145b95",
+      "t": "**Vérifiez les images et l’écriture manuscrite** sur les pages dont vous avez besoin avant de ranger les originaux."
     },
     "rev:notecraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -193,8 +193,8 @@
       "t": "Puis-je dessiner un plan et y ajouter des légendes ?"
     },
     "rev:notecraft:story:typing-anywhere-in-notecraft.body": {
-      "h": "2a7d1ff54299",
-      "t": "**Vous pouvez déplacer les légendes et les images séparément à mesure que le plan évolue.** Les notes saisies sont restées en place après le redémarrage de NoteCraft dans Agent-Native."
+      "h": "0f50fe9e2f0f",
+      "t": "**Vous pouvez déplacer une étiquette sans déplacer l’image en dessous.** Dans Agent-Native, nos notes saisies sont restées à leur place même après un redémarrage."
     },
     "rev:notecraft:story:typing-anywhere-in-notecraft.img[0].alt": {
       "h": "9659fad838c5",
@@ -229,8 +229,8 @@
       "t": "NoteCraft peut-il retrouver mes notes ?"
     },
     "rev:notecraft:story:searching-in-notecraft.body": {
-      "h": "948adebc5666",
-      "t": "**La recherche a trouvé toutes les pages contenant le mot recherché.** Les résultats restent à côté de la page ouverte, ce qui permet de vérifier plusieurs correspondances sans recommencer.\n\nNoteCraft indique qu’après configuration, l’application peut aussi lire les mots imprimés en caractères latins dans les images. Nous n’avons pas essayé cette fonction."
+      "h": "c032821f64e9",
+      "t": "**La recherche affiche les résultats à côté de la page ouverte.** Vous pouvez consulter plusieurs pages sans recommencer. Toutes les pages contenant notre terme de recherche apparaissaient dans les résultats.\n\nAprès la configuration, NoteCraft propose aussi de rechercher les mots imprimés en lettres latines dans les images. Nous n’avons pas essayé cette fonction."
     },
     "rev:notecraft:story:searching-in-notecraft.img[0].alt": {
       "h": "131bdfcd44c9",
@@ -353,8 +353,8 @@
       "t": "Impossible à tester pour le moment"
     },
     "gr:reviews/notecraft:NoteCraft:Performance.s": {
-      "h": "4056fd6d012b",
-      "t": "Nous avons collé une note de 90,000 mots dans NoteCraft et AFFiNE sous Linux, mais nous n’avons pas trouvé trois tâches que nous puissions chronométrer équitablement dans les deux applications."
+      "h": "d0d1e73f7f79",
+      "t": "Nous avons collé dans NoteCraft, sur un Mac, un guide d’environ 176,000 mots. Tout le texte est arrivé, mais la page est restée en haut. Notre chronomètre ne pouvait donc pas indiquer la fin du collage."
     },
     "gr:reviews/notecraft:NoteCraft:Performance.st": {
       "h": "6cd49c0652e4",

@@ -17,16 +17,16 @@ export const freecad: AppGuide = {
     "FreeCAD is a good fit for designing parts you expect to resize. The harder question is whether your next revision starts from a FreeCAD sketch or a customer’s SOLIDWORKS file.",
   verdict: {
     intro:
-      "FreeCAD combines 3D design and milling tools in a free app. When a supplier asks you to move one hole, it matters **how much of the original sketch you can edit**.",
+      "A supplier asks you to move a mounting hole a few millimeters. Can you **edit the original sketch**, or do you have to rebuild the part?",
     good: [
       "**Make several sizes from one design.** A spreadsheet can control a part’s thickness while its recess and threaded holes stay in place.",
       "**Show someone how it goes together.** Save a view with the parts pulled clear, and you can bring it back after closing the assembly.",
       "**Check a toolpath before cutting.** The milling simulation can reveal stock the cutter will leave behind.",
     ],
     bad: [
-      "**Ask for STEP, then check the shape.** FreeCAD refused our SOLIDWORKS valve twice. In a separate scripted check, FreeCAD called a motor’s shape valid but gave it a negative volume when we reopened the STEP copy.",
-      "**Check the part as well as the number.** When we reopened a motor mount we’d changed, the new dimension was still there but a rounded edge had lost its reference. When we opened an older FreeCAD part, the conversion failed before we could edit it.",
-      "**Allow time to set up sheet metal tools.** When FreeCAD’s Addon Manager couldn’t load its catalog, we had to install the free SheetMetal add-on and a Python package separately.",
+      "**Ask for STEP, then check the shape.** FreeCAD couldn’t open our SOLIDWORKS valve, and a motor it called valid had a negative volume when we reopened the STEP file.",
+      "**A change can break another part of the design.** Our motor mount kept its new dimensions but lost the reference for a rounded edge. One older file failed to convert altogether.",
+      "**Sheet metal takes extra setup.** When FreeCAD’s catalog wouldn’t load, we had to install the SheetMetal add-on and a Python package by hand.",
       "**Save before resizing a large model.** FreeCAD crashed when we scaled one on a Mac, although the retry succeeded.",
     ],
   },

@@ -21,8 +21,8 @@
       "t": "¿Qué tal se compara drawDB con dbdiagram.io?"
     },
     "rev:drawdb:body": {
-      "h": "c2c67a6ba2d4",
-      "t": "Si ya escribe DBML en dbdiagram.io, puede seguir usándolo en drawDB. **Puede trabajar en el mismo diseño como texto o como lista de tablas.**"
+      "h": "52f760f344d1",
+      "t": "**Puede alternar entre escribir y dibujar sin empezar de nuevo.** Si escribe DBML en dbdiagram.io, puede usar el mismo lenguaje en drawDB."
     },
     "rev:drawdb:result": {
       "h": "820a02f93679",
@@ -53,8 +53,8 @@
       "t": "drawDB es un diseñador de bases de datos gratuito y de código abierto que puede usar en el navegador sin crear una cuenta. Los diagramas gratuitos se guardan en un solo navegador y la edición en directo con otras personas tiene un coste adicional."
     },
     "rev:drawdb:v.intro": {
-      "h": "321dc1af3336",
-      "t": "En drawDB puede diseñar una base de datos dibujando tablas o escribiendo DBML. **¿Qué cambia cuando un colega necesita editar el diagrama con usted?**"
+      "h": "6d39d4f55021",
+      "t": "Ha esbozado una base de datos y un compañero quiere trabajar en ella con usted. **¿Cuánto costará editar juntos el mismo diagrama?**"
     },
     "rev:drawdb:v.good[0]": {
       "h": "bd75aef4afa1",
@@ -181,16 +181,16 @@
       "t": "2 de 16 completos"
     },
     "rev:drawdb:compat.table.row[0].c[1]": {
-      "h": "42d45a55c413",
-      "t": "Solo dos exportaciones estaban completas. Los problemas siguientes pueden coincidir. 10 de los 16 diseños no se abrieron en drawDB. A los otros 6 les cambiamos el nombre de una columna. Tres de esas exportaciones no se pudieron volver a abrir en drawDB ni en dbdiagram.io, y una perdió las definiciones de su clave compuesta con nombre. En dos exportaciones, un índice seguía usando el nombre anterior de la columna."
+      "h": "baafc0fbd3f5",
+      "t": "Solo se completaron dos exportaciones. Los problemas de abajo pueden solaparse. 10 de las 16 no se abrieron en drawDB. Cambiamos el nombre de una columna en las otras 6. **Tres de esas exportaciones no se pudieron volver a abrir** en drawDB ni en dbdiagram.io, y una perdió las definiciones de sus claves compuestas con nombre. En dos exportaciones, un índice seguía usando el nombre antiguo de la columna."
     },
     "rev:drawdb:compat.table.row[1].c[0]": {
       "h": "15781b751ca7",
       "t": "7 de 10 se abrieron con todas las tablas"
     },
     "rev:drawdb:compat.table.row[1].c[1]": {
-      "h": "c16ca35970d9",
-      "t": "Solo apertura, 26 de diciembre de 2026: ChartDB abrió 4 de los mismos 10 diseños. En un diseño faltaba una tabla en ambos editores (55 de 56 tablas), y drawDB rechazó dos durante la importación. Apartamos otro archivo publicado que no contenía tablas y dejamos listo un esquema de reemplazo antes de probarlo en cualquiera de los dos editores."
+      "h": "e462298ff04d",
+      "t": "ChartDB abrió 4 de los mismos 10 diseños con todas las tablas intactas. Ambos editores eliminaron una tabla de un diseño de 56 tablas, y drawDB rechazó otros dos archivos."
     },
     "rev:drawdb:compat.table.row[2].c[0]": {
       "h": "41d2998ef9bc",
@@ -205,8 +205,8 @@
       "t": "El código de exportación conserva las notas de tablas y columnas"
     },
     "rev:drawdb:compat.table.row[3].c[1]": {
-      "h": "d2763f41f27f",
-      "t": "El código de exportación DBML de drawDB incluye las notas adjuntas a las tablas y columnas, pero omite las áreas y las notas adhesivas. Guarde un archivo de proyecto de drawDB para conservarlas también."
+      "h": "35113dfc492b",
+      "t": "El código de exportación DBML de drawDB incluye las notas adjuntas a tablas y columnas, pero omite las áreas y las notas adhesivas. **Guarde un archivo de proyecto de drawDB** para conservarlas también."
     },
     "rev:drawdb:story:type-or-click.heading": {
       "h": "234429b09a68",
@@ -225,8 +225,8 @@
       "t": "¿drawDB conservará la estructura de mi base de datos?"
     },
     "rev:drawdb:story:sql.b[0].t[0]": {
-      "h": "917f4dfd1fc4",
-      "t": "**drawDB importó las dos tablas de nuestro archivo PostgreSQL, pero omitió la vista, una consulta guardada.** Un usuario de SQLite informó del mismo problema."
+      "h": "637ef3fdfcfe",
+      "t": "**Compruebe si faltan vistas después de importar.** Las dos tablas se importaron desde nuestro archivo de PostgreSQL, pero faltaba la vista, una consulta guardada. Un usuario de SQLite informó del mismo problema."
     },
     "rev:drawdb:story:sql.b[1].t[0]": {
       "h": "71411677e724",
@@ -265,8 +265,8 @@
       "t": "¿Puedo simplificar un diagrama recargado para una presentación?"
     },
     "rev:drawdb:story:arrange.b[0].t[0]": {
-      "h": "8cfc3ea72561",
-      "t": "**Sí. Puede separar las tablas sin volver a conectarlas.** En este diagrama de doce tablas, los enlaces permanecen conectados mientras se aleja una tabla de las que la rodean."
+      "h": "d5d166cbf9bb",
+      "t": "**Separe las tablas sin volver a dibujar las conexiones.** En este diagrama de doce tablas, puede dejar espacio alrededor de una tabla y mantener sus conexiones a la vista."
     },
     "rev:drawdb:story:arrange.b[1].t[0]": {
       "h": "d8da2c17da77",
@@ -329,8 +329,8 @@
       "t": "¿Puede drawDB conectarse a mi base de datos?"
     },
     "rev:drawdb:qa[2][1]": {
-      "h": "fc45865df41a",
-      "t": "**Ejecutas la consulta por tu cuenta.** Según las notas de la versión de drawDB, pegas el resultado en el editor. Funciona con PostgreSQL, MySQL, MariaDB, SQL Server, SQLite y Oracle."
+      "h": "3957f23ec6a6",
+      "t": "**Ejecute la consulta y pegue el resultado en drawDB.** Esto funciona con PostgreSQL, MySQL, MariaDB, SQL Server, SQLite y Oracle."
     },
     "rev:drawdb:qa[2][2]": {
       "h": "fe9289cf9000",
@@ -419,6 +419,14 @@
     "rev:drawdb:rep:fb[1].q[0].source": {
       "h": "c129f189b2ed",
       "t": "Hacker News, 2025"
+    },
+    "rev:drawdb:rep:fb[1].q[1].text": {
+      "h": "38903a779181",
+      "t": "Cuando el diagrama tiene muchas tablas, la lista de tablas de la barra lateral izquierda queda desordenada y es difícil de navegar."
+    },
+    "rev:drawdb:rep:fb[1].q[1].source": {
+      "h": "816df8a68d4a",
+      "t": "GitHub, 2025"
     },
     "orig:dbdiagram-io:plans": {
       "h": "e5d79c6c2bfc",

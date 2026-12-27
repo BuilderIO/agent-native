@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:pitch:lead": {
-      "h": "779d648501ac",
-      "t": "Su equipo puede pasar días puliendo una presentación antes de que la vea un cliente. Una vez que envía el enlace, quizá quiera saber **qué diapositivas ha visto realmente el cliente**."
+      "h": "56b930cfa80d",
+      "t": "Si dejas Pitch, ¿puedes seguir **enviando a un cliente un enlace y ver quién ha abierto la presentación**?"
     },
     "alt:pitch:overview": {
       "h": "2715cdfa8eb9",
@@ -53,12 +53,12 @@
       "t": "Hacker News, 2020"
     },
     "alt:pitch:orig.rev.q[1].text": {
-      "h": "b633f6f4e638",
-      "t": "Por defecto, entrar en Pitch son diapositivas bonitas, en las que es divertido trabajar porque facilita hacerlas bonitas."
+      "h": "9557551a2ff2",
+      "t": "En Pitch, podías crear con un solo botón un enlace para compartirlo con cualquier persona externa."
     },
     "alt:pitch:orig.rev.q[1].source": {
-      "h": "33361c4b5831",
-      "t": "Hacker News, 2020"
+      "h": "1eab1b91b07f",
+      "t": "Figma Forum, 2025"
     },
     "alt:pitch:orig.rev.link": {
       "h": "87fbe1620b49",
@@ -153,8 +153,8 @@
       "t": "Las transiciones se ven entrecortadas, con retraso y menos fluidas de lo esperado."
     },
     "alt:pitch:app:deckcraft.rev.q[1].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (no incluido en el recuento)"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "alt:pitch:app:deckcraft.rev.qa[0].q": {
       "h": "e5bf055aff2a",
@@ -249,8 +249,8 @@
       "t": "**Tu presentación es tuya como archivos.** La versión de terminal la guarda como una carpeta, así que puedes conservar borradores anteriores y publicar el que te gusta en tu propio sitio."
     },
     "alt:pitch:app:openslide.rev.good[1]": {
-      "h": "654b6e26317c",
-      "t": "**Puedes entregar una lista de ediciones de una vez.** La documentación de Open Slide dice que en la versión de terminal fijas notas a las diapositivas y tu agente las trabaja juntas."
+      "h": "310e9975be2b",
+      "t": "**Puedes entregar una lista de cambios de una sola vez.** En la versión de terminal, fija notas en las diapositivas que quieras modificar y tu agente podrá trabajar en ellas a la vez."
     },
     "alt:pitch:app:openslide.rev.good[2]": {
       "h": "e484e4972566",
@@ -277,16 +277,16 @@
       "t": "Cuando varias personas revisan una presentación en la misma instancia autoalojada de Open Slide, es difícil saber quién dejó cada comentario."
     },
     "alt:pitch:app:openslide.rev.q[0].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (no incluido en el recuento)"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "alt:pitch:app:openslide.rev.q[1].text": {
       "h": "7351ae623c03",
       "t": "La exportación actual está bien visualmente, solo hace difíciles de editar las tablas tras generar el .pptx …"
     },
     "alt:pitch:app:openslide.rev.q[1].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (no incluido en el recuento)"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "alt:pitch:app:openslide.rev.qa[0].q": {
       "h": "b656a6c0e930",
@@ -309,8 +309,8 @@
       "t": "¿Puedo conservar el aspecto de mi marca en Open Slide?"
     },
     "alt:pitch:app:openslide.rev.qa[1].a": {
-      "h": "1ca0da03b250",
-      "t": "**Sí.** La documentación de Open Slide dice que en la versión de terminal puedes añadir tu logotipo, elegir fuentes y colores para toda la presentación, y guardar un tema para que tu agente lo siga la próxima vez."
+      "h": "96174aef94ed",
+      "t": "**Guarda un tema para tu próxima presentación.** En la versión de terminal, puedes añadir tu logotipo y elegir las fuentes y los colores de toda la presentación. Tu agente podrá reutilizar esas opciones la próxima vez."
     },
     "alt:pitch:app:openslide.rev.qa[1].sources[0]": {
       "h": "2ac7aabe8add",
@@ -385,8 +385,8 @@
       "t": "No se encontró importador"
     },
     "alt:pitch:compat.table.row[1].c[2]": {
-      "h": "243b3c3796b5",
-      "t": "No encontramos ningún importador de PowerPoint en Open Slide, así que planea empezar esas presentaciones de nuevo."
+      "h": "2f8491919779",
+      "t": "No encontramos **ningún importador de PowerPoint** en Open Slide, así que tendrás que volver a crear esas presentaciones desde cero."
     },
     "alt:pitch:cred[0].text": {
       "h": "5d7631a1b57c",
@@ -581,24 +581,24 @@
       "t": "Hola, gracias por este gran marco de diapositivas."
     },
     "cmp:pitch:fb[1].q[0].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (no incluido en el recuento)"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "cmp:pitch:fb[1].q[1].text": {
       "h": "7bfdbb41628c",
       "t": "el exportador a PDF de open-slide es de verdad bueno en esto"
     },
     "cmp:pitch:fb[1].q[1].source": {
-      "h": "3ecb82319c77",
-      "t": "GitHub, 2026, sobre fuentes y sombras (no incluido en el recuento)"
+      "h": "33fb81a7a720",
+      "t": "GitHub, 2026, sobre fuentes y sombras"
     },
     "cmp:pitch:fb[1].q[2].text": {
       "h": "e21e7cbe98aa",
       "t": "La exportación actual está bien visualmente, solo hace difíciles de editar las tablas tras generar el .pptx"
     },
     "cmp:pitch:fb[1].q[2].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (no incluido en el recuento)"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "cmp:pitch:fb[2].love": {
       "h": "78335dcdc0c0",
@@ -621,16 +621,16 @@
       "t": "Gracias por DeckCraft, y por hacer la CLI tan fácil de automatizar con scripts."
     },
     "cmp:pitch:fb[2].q[1].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (no incluido en el recuento)"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "cmp:pitch:fb[2].q[2].text": {
       "h": "e1524ecf4c3e",
       "t": "Cuando presento con el modo presentador y comparto solo la pantalla dedicada a mis diapositivas, también se muestra en la pantalla compartida la ventana de notas del presentador …"
     },
     "cmp:pitch:fb[2].q[2].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (no incluido en el recuento)"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "cmp:pitch:trial.summary": {
       "h": "cbbf1a0e7df5",

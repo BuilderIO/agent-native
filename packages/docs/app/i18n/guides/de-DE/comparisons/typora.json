@@ -9,8 +9,8 @@
       "t": "MarkText bietet dieselbe Ansicht als fertige Seite wie Typora. Unter Linux ging beim Ändern einer Überschrift in MarkText Text in einer unberührten Tabelle verloren.\n\nZettlr bewahrte den Text unverändert und bietet Werkzeuge für Zitate und Kapitel. Manche Tabellen sahen in Zettlr weiterhin wie Code aus."
     },
     "alt:typora:orig.intro": {
-      "h": "7ad6c9caae52",
-      "t": "Typora ist ein kostenpflichtiger Markdown-Editor, in dem Ihr Schreiben beim Tippen seine fertige Form annimmt."
+      "h": "f52418527263",
+      "t": "Typora ist ein kostenpflichtiger Markdown-Editor, in dem **Ihr Text schon beim Schreiben seine fertige Form annimmt**."
     },
     "alt:typora:orig.slides[0].alt": {
       "h": "4a71db8827be",
@@ -353,8 +353,8 @@
       "t": "Zusätzliche Zellen gefährdet"
     },
     "alt:typora:compat.table.row[0].c[2]": {
-      "h": "a94666a5e730",
-      "t": "Wählen Sie Datei, dann Ordner öffnen. Die Themen von Typora kommen nicht mit. Unter Linux verbarg die formatierte Ansicht zusätzliche Tabellenzellen und löschte sie beim Speichern; die Quellansicht behielt sie intakt."
+      "h": "37ac381aebae",
+      "t": "Wählen Sie „File“ und dann „Open Folder“. Die Themes von Typora werden nicht übernommen. Unter Linux blendete die formatierte Ansicht zusätzliche Tabellenzellen aus und **löschte sie beim Speichern; in der Quellansicht blieben sie erhalten**."
     },
     "alt:typora:compat.table.row[1].c[0]": {
       "h": "73891669dc3d",
@@ -365,8 +365,8 @@
       "t": "Manche Tabellen sehen wie Code aus"
     },
     "alt:typora:compat.table.row[1].c[2]": {
-      "h": "f86a07f3ecce",
-      "t": "Unter Linux ließ das Ändern einer Überschrift den Rest der Datei intakt. Versuchen Sie ein Kapitel mit Bildern und Tabellen, bevor Sie wechseln."
+      "h": "b18d7fec5123",
+      "t": "Unter Linux blieb beim Ändern einer Überschrift der Rest der Datei erhalten. **Testen Sie vor dem Wechsel ein Kapitel mit Bildern und Tabellen**."
     },
     "orig:typora:plans": {
       "h": "fd15f2ce8c29",

@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:word:lead": {
-      "h": "1091df78d980",
-      "t": "**長いレポートにはLibreOffice Writerが向いています**。WordCraftなら、使い慣れたWordのツールをすぐに使えます。共有の下書きにはONLYOFFICE、AI編集にはGenOffice Docsを試してみてください。ただし、契約書で改ページ位置やWordマクロの正確さが重要な場合は、Wordを使い続けましょう。"
+      "h": "9cb228a06d17",
+      "t": "同僚から、契約書の12ページにある条項を確認してほしいと頼まれました。Wordの無料代替アプリで開いても、**お互いに12ページが同じ内容を指していますか**？"
     },
     "alt:word:overview": {
       "h": "c34e8b659a8e",
@@ -213,20 +213,20 @@
       "t": "Hacker News、2026年"
     },
     "alt:word:app:wordcraft.rev.q[2].text": {
-      "h": "50aedac4521f",
-      "t": "Wordcraftは段落後の間隔を検出できず、「Remove spacing after paragraph」を使えませんでした。Wordでは問題なく使えました。"
+      "h": "2664d17eb383",
+      "t": "ibus-unikey、m17nでベトナム語を入力できない"
     },
     "alt:word:app:wordcraft.rev.q[2].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News、2026年"
+      "h": "3b4cf2f27654",
+      "t": "Linuxアプリストアのレビュー、2026年"
     },
     "alt:word:app:wordcraft.rev.qa[0].q": {
       "h": "cafc78df6d89",
       "t": "執筆中にWordCraftがクラッシュしたらどうなりますか？"
     },
     "alt:word:app:wordcraft.rev.qa[0].a": {
-      "h": "4a726e96c492",
-      "t": "WordCraftのドキュメントによると、デスクトップアプリはパスワードで保護されたファイルを除き、復元用コピーを保存します。Web版で復元できるかは確認していません。大切な下書きは別途バックアップを取っておきましょう。"
+      "h": "2138a13b8a34",
+      "t": "**大切な下書きは、別途バックアップを保存してください。** WordCraft のデスクトップアプリは、パスワードで保護されたファイルを除き、復元用のコピーを保存します。Web 版で復元できるかは確認していません。"
     },
     "alt:word:app:wordcraft.rev.qa[0].sources[0]": {
       "h": "b0b246d2efc7",
@@ -625,8 +625,8 @@
       "t": "22件中15件"
     },
     "alt:word:compat.table.row[1].c[2]": {
-      "h": "2fd1b761e033",
-      "t": "ほとんどの文書はWordで見た目が変わりました。1件では脚注番号が1ではなく8から始まりました。"
+      "h": "bb58e7ff8ec3",
+      "t": "ほとんどの文書はWordで開いたときと見た目が異なりました。ある文書では、**脚注が1ではなく8から始まりました**。"
     },
     "alt:word:compat.table.row[2].c[0]": {
       "h": "1b2b26bb5426",
@@ -637,8 +637,8 @@
       "t": "22件中18件"
     },
     "alt:word:compat.table.row[2].c[2]": {
-      "h": "ef533f7b084f",
-      "t": "デスクトップウィンドウから保存した別のファイルでは、非表示のコメントとページのリンクが失われたり、画像のキャプションで単語がつながったりしました。"
+      "h": "13b3bf1ad76c",
+      "t": "デスクトップ画面から保存したほかのファイルでは、**非表示のコメントとページのリンクが失われ**、画像のキャプションでは単語がつながってしまいました。"
     },
     "alt:word:compat.table.row[3].c[0]": {
       "h": "884529cd532b",
@@ -649,16 +649,160 @@
       "t": "21件中18件"
     },
     "alt:word:compat.table.row[3].c[2]": {
-      "h": "e24e55c803fb",
-      "t": "変更履歴をオンにした別の文書では、新しい編集が通常のテキストとして保存されました。複数の国連PDFでレターヘッドが失われました。"
+      "h": "091505c2096d",
+      "t": "変更履歴を有効にした別の文書では、**新しい編集内容が通常のテキストとして保存されました**。複数の国連のPDFではレターヘッドが失われました。"
+    },
+    "orig:word:plans": {
+      "h": "5a5d338cf0bc",
+      "t": "Microsoft 365 Personalにはデスクトップ版Wordが含まれ、米国では1人あたり月額$9.99、または年額$99.99です。**Word for the webはMicrosoftアカウントがあれば無料で使えます。**"
+    },
+    "orig:word:guideLink": {
+      "h": "a150695a46d6",
+      "t": "無料のMicrosoft Word代替アプリを比較"
+    },
+    "orig:word:win.alt": {
+      "h": "e34472ba8b5a",
+      "t": "コーヒーに関する記事のスペルと文法を確認するMicrosoft Word for Mac"
+    },
+    "orig:word:slides[0].alt": {
+      "h": "e34472ba8b5a",
+      "t": "コーヒーに関する記事のスペルと文法を確認するMicrosoft Word for Mac"
+    },
+    "orig:word:slides[1].alt": {
+      "h": "8543bacd7bde",
+      "t": "Microsoft Word for Macで記事の横に表示された2人分のコメント"
+    },
+    "orig:word:slides[2].alt": {
+      "h": "08a21845d242",
+      "t": "Microsoft Word for Macでコーヒー飲料の表の上に開いた表のスタイル"
+    },
+    "orig:word:perf.summary": {
+      "h": "bdb5695d0c5e",
+      "t": "**長い図解入り文書を開いて保存する速度はLibreOffice Writerが最速で、原稿全体のテキスト置換はWordCraftが最速でした。** この編集にはONLYOFFICEで5分以上かかりましたが、Wordとほかの2つのエディターでは数秒でした。"
+    },
+    "orig:word:perf.scope": {
+      "h": "e58abafd9f4f",
+      "t": "本を開くのに最も時間がかかったのはWordでしたが、4つのエディターすべてで2秒以内に保存できました。"
+    },
+    "orig:word:perf.method": {
+      "h": "c12f3cd1ca7b",
+      "t": "2026年12月25日 · 各作業を3回行い、その中央値を使いました。本には209,128語と13枚の画像があります。繰り返しで長くしたバージョンを使いました。開いた文書は836,392語、49枚の画像、約1,300ページです。Openコマンドを実行してから、ファイルを選び、最初のページが表示され、入力したReturnが画面に反映されるまでの4つの待ち時間を合計しました。置換用の文書は1,672,744語です。大文字と小文字を区別し、「mountains」のような単語も含めて、“mountain”を“icefield”に5,168回置換しました。両方の単語はあらかじめ入力してあります。「Replace All」をクリックしてから最後の変更が画面に表示されるまでを計測し、保存したファイルですべての5,168件の変更を確認しました。保存用の文書は418,216語と25枚の画像で、計測前に“glacier”を708回置換しました。新しい名前で.docxファイルとして保存しました。保存を開始する最後のクリックまたはキー操作から、ファイルが完成するまでを計測しました。名前とフォルダを選ぶ時間は含みません。WordCraftのWeb版はChromeの保存画面を使って保存します。テキスト、置換結果、画像の枚数を確認しましたが、書式は確認していません。各アプリはM4チップ、メモリ16 GB、macOS 26.6.2搭載のそれぞれ別のMac miniで3回実行しました（Word 16.118.1、Chrome 159.0.8154.113上のWordCraft、LibreOffice Writer 26.8.4.1、ONLYOFFICE 10.0.0）。LibreOfficeの3回分の保存結果は、別のログインによって最初の計測が乱れた後に、同じ一連の作業を繰り返して得たものです。"
+    },
+    "orig:word:perf.limits": {
+      "h": "f32acc7094d8",
+      "t": "このテストでは、書式がどの程度保たれるかは分かりません。LibreOfficeでは、新しい単語は約0.5秒後にページ上に表示されました。LibreOfficeがその後、単語の下に赤いスペルチェックの線を描画したため、計測時間は長くなりました。最後に見た目が変わるまでを計測しています。新しい単語が表示されるまでだけを計測した場合、LibreOfficeはA、WordCraftはCとなるため、どちらもB評価は僅差です。"
+    },
+    "orig:word:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "計測方法と全実行結果"
+    },
+    "orig:word:perf.note": {
+      "h": "8accc3bc24d7",
+      "t": "4つのアプリすべてで、同じ図解入りの本『The Range of Light』を使いました。時間を計測できるほど差が出るよう、文書が極端に長くなるまで本を繰り返し追加しました。"
+    },
+    "orig:word:perf.short[47fa83cc68d0]": {
+      "h": "262d4e22496b",
+      "t": "図解入り文書を開く\n836,000語 · 49枚の画像"
+    },
+    "orig:word:perf.short[520f4c636c06]": {
+      "h": "85cc307e7221",
+      "t": "5,168件すべてを置換\n1.7百万語"
+    },
+    "orig:word:perf.short[9ebde265ba77]": {
+      "h": "bf3e284012ab",
+      "t": "新しい.docxファイルを保存\n418,000語 · 25枚の画像"
+    },
+    "orig:word:st:word-file-layout.heading": {
+      "h": "7f54081eede7",
+      "t": "Wordのファイルは同じ見た目になりますか？"
+    },
+    "orig:word:st:word-file-layout.body": {
+      "h": "48004e70d1fd",
+      "t": "**ページの区切り位置を確認しましょう。** Wordと比較したPDFでは、WordCraftが元の位置付近に単語を保つことが最も多くありました。\n\nLibreOffice Writerでは、ある文書の先頭行が前のページに移動しました。GenOffice Docsでは、PDFによってレターヘッドが失われたため、最初のページも確認してください。\n\n**編集内容をやり取りするときは、元のファイルを残しましょう。** Writerで保存した文書では、脚注が1ではなく8から始まりました。\n\n一部のONLYOFFICEファイルでは、非表示のコメントとページのリンクが失われ、画像のキャプションで単語がつながってしまいました。"
+    },
+    "orig:word:st:word-file-layout.img[0].alt": {
+      "h": "e36c846bb8da",
+      "t": "Microsoft Wordでレイアウトした図書館の利用許諾ガイドの2ページ目"
+    },
+    "orig:word:st:word-file-layout.img[1].alt": {
+      "h": "e80ae27e230d",
+      "t": "LibreOffice Writerでの同じページ。先頭行が前のページに移動し、Wordでは次のページに表示される注がページ下部にあります"
+    },
+    "orig:word:st:word-file-layout.img[2].alt": {
+      "h": "6fccfc127a62",
+      "t": "ONLYOFFICEでの同じページ。すべての行がWordと同じ位置にあります"
+    },
+    "orig:word:st:word-file-layout.img[3].alt": {
+      "h": "aa66a2f7ff29",
+      "t": "GenOffice Docsでの同じページ。すべての行がWordと同じ位置にあります"
+    },
+    "orig:word:st:word-file-layout.credit[0]": {
+      "h": "404f2ffcaf7e",
+      "t": "アルバータ大学図書館"
+    },
+    "orig:word:st:word-file-layout.credit[1]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "orig:word:st:word-file-layout.credit[2]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "orig:word:st:word-file-layout.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "orig:word:st:word-file-layout.credit[4]": {
+      "h": "e24ad2a526ba",
+      "t": "別のベンチマーク"
+    },
+    "orig:word:st:word-file-layout.credit[5]": {
+      "h": "b74af9bbb299",
+      "t": "。その著者は競合ツールも開発しています"
+    },
+    "orig:word:st:wordcraft-pictures-and-tables.heading": {
+      "h": "b027754c7b4b",
+      "t": "WordCraftの表で確認すべきことは？"
+    },
+    "orig:word:st:wordcraft-pictures-and-tables.body": {
+      "h": "dc080beae671",
+      "t": "WordCraftでは、各ページに見出しを繰り返し表示したり、セルを結合したり、行を並べ替えたりできます。**レポートを送る前に、列幅を確認しましょう。** 列幅がずれることや、表のスタイル変更で問題が起きることが報告されています。"
+    },
+    "orig:word:st:wordcraft-pictures-and-tables.img[0].alt": {
+      "h": "d429b1d7cb0b",
+      "t": "WordCraftで旅行日程をまとめた表。上部に表ツールが開いています。"
+    },
+    "orig:word:st:wordcraft-pictures-and-tables.credit[0]": {
+      "h": "3d804dca5c21",
+      "t": "Carol M. Highsmith Archive、米国議会図書館"
+    },
+    "orig:word:st:wordcraft-pictures-and-tables.credit[1]": {
+      "h": "652c9d686fdf",
+      "t": "。表に関する未解決の報告はこちらです："
+    },
+    "orig:word:st:wordcraft-pictures-and-tables.credit[2]": {
+      "h": "4950bfec9577",
+      "t": "表のスタイル"
+    },
+    "orig:word:st:wordcraft-pictures-and-tables.credit[3]": {
+      "h": "6201111b83a0",
+      "t": "と"
+    },
+    "orig:word:st:wordcraft-pictures-and-tables.credit[4]": {
+      "h": "0e4b5f08a787",
+      "t": "列幅"
+    },
+    "orig:word:st:wordcraft-pictures-and-tables.credit[5]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
     },
     "cmp:word:gridIntro": {
       "h": "54ed2de29c15",
       "t": "**ONLYOFFICEは共有サービスを通じたリアルタイム編集に対応しています。**WordCraftでは、レビュー担当者がファイルをやり取りし、変更履歴を確認できます。"
     },
     "cmp:word:takeaway": {
-      "h": "5e551bb7de48",
-      "t": "自分の文書を編集するなら、まずLibreOffice Writerをお試しください。使い慣れたレイアウトを求めるなら、WordCraftとONLYOFFICEを並べて試してみましょう。**毎日ほかの人が文書を編集する場合**、マクロに頼っている場合、またはページ番号の位置を間違えると問題になる場合は、Wordを使い続けてください。"
+      "h": "ad84062736bc",
+      "t": "長いレポートには、まずLibreOffice Writerをお試しください。使い慣れたレイアウトなら、WordCraftまたはONLYOFFICEをお試しください。\n\nONLYOFFICEでは、接続したサービスを通じて共有中の原稿を扱えます。GenOffice Docsでは、AIアシスタントが原稿を編集できます。\n\n**ほかの人が毎日あなたの文書を編集する場合**、Wordのマクロを使う場合、または契約書でページ区切りの正確さが重要な場合は、Wordを使い続けましょう。"
     },
     "cmp:word:method": {
       "h": "d6d9cbc55aea",

@@ -10,12 +10,12 @@ export const compositor: AppGuide = {
   path: "/apps/reviews/compositor/",
   title: "Compositor review 2027: Can it replace Photoshop?",
   intro:
-    "Compositor combines photos, text and effects on a Mac. A poster that’s ready to print today might still need **another round of edits in Photoshop** next month.",
+    "A poster that’s ready to print today might still need **another round of edits in Photoshop** next month. Will your colors, lettering and layers survive the round trip?",
   description:
     "Compositor suits people with a newer Mac who want a simple photo editor and mostly share finished images. Keep Photoshop if you trade layered PSDs.",
   verdict: {
     intro:
-      "Compositor combines photos, text and effects on a Mac. A poster that’s ready to print today might still need **another round of edits in Photoshop** next month.",
+      "A poster that’s ready to print today might still need **another round of edits in Photoshop** next month. Will your colors, lettering and layers survive the round trip?",
     good: [
       "**Reuse one project for a series of posters.** Headlines and layers stay editable when you reopen it, so you can change the date and export a fresh image.",
       "**The photo gets most of the window.** Select a headline and its size and alignment appear just above the canvas.",
@@ -86,6 +86,13 @@ export const compositor: AppGuide = {
             "We could still edit headlines and layers after reopening the project.",
           ],
         },
+        {
+          app: "Pixelmator Pro file (.pxd)",
+          cells: [
+            { status: "missing", text: "Refused all 10 tried" },
+            "Compositor omits PXD from its supported formats and couldn’t read any of the 10 files we tried. **Export a PNG or PSD first** from Pixelmator Pro.",
+          ],
+        },
       ],
       caption:
         "Each of the 22 small PSDs isolates a single Photoshop feature. We excluded three 32-bit files and one artboard from the original 26.",
@@ -103,16 +110,36 @@ export const compositor: AppGuide = {
   snag: "Compositor warns you when it turns Smart Objects into ordinary image layers, so replacing a logo across mockups becomes a manual job. PhotoCraft kept Smart Objects in both small samples we tried.",
   proof: "changing-a-word-in-a-saved-compositor-project",
   comparison: "Features",
+  notes: {
+    "open-psd":
+      "Compositor opened 23 of our 26 sample PSDs and refused the three 32-bit files. It skipped some color adjustments and rendered others differently from Photoshop.",
+    masks:
+      "Both support layer masks. Compositor imports Photoshop layer masks and keeps their link settings.",
+    curves:
+      "Compositor’s code reads Curves adjustments, but in our sample file they made no visible difference. It also leaves adjustment layers out of exported PSDs.",
+    "smart-filters":
+      "Photoshop keeps Smart Objects and filters editable. Compositor turns imported Smart Objects into plain pixel layers.",
+    history:
+      "Photoshop lets you revisit snapshots in its History panel. Compositor keeps undo history for the current session.",
+    divider:
+      "Photoshop includes View > Quick Compare. In Agent-Native, the optional Compare edits mod adds a draggable divider between two saved images or project previews.",
+    "psd-handoff":
+      "Compositor keeps masks on PSD export, but turns text into pixels so Photoshop can’t re-edit the wording.",
+    actions:
+      "Photoshop plays .atn action sets for batch work. Compositor can’t run Photoshop actions.",
+    plugins:
+      "Photoshop hosts UXP plug-in panels. Compositor can’t run Photoshop UXP panels.",
+  },
   tradeoff:
     "**Keep the original project for revisions.** Compositor lets you edit type, layers, masks and color adjustments, but a Photoshop copy turns type into pixels and drops adjustment layers such as Curves.",
   takeaway:
-    "**Choose Compositor to make your own Mac graphics.** Reuse the same project for each podcast cover or tour poster and export a fresh picture.\n\n**Check every client PSD before sending it back.** Text becomes pixels, and colors or lettering can change.",
+    "**Choose Compositor to make your own Mac graphics** if you have Apple silicon and macOS 26 or later. Reuse the same .comp project for each podcast cover or tour poster and export a fresh PNG.\n\n**Check every client PSD before sending it back.** Compositor turns text into pixels on PSD export, drops adjustment layers and flattens Smart Objects, and colors or lettering can shift on import.\n\n**Keep Photoshop if you trade layered PSDs** or rely on actions, UXP panels or an older Mac. If you need Windows, Linux or a browser editor, try PhotoCraft.",
   method: [
     [
       "Photoshop is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
     ],
     [
-      "We used Compositor 2.1.1 for the sample PSDs and their saved copies, cutouts, object removal, the space photo and the city name. Our copy ran offline, with update checks and access to ChatGPT’s and Claude’s settings turned off. We used version 1.9.5 without those limits to move the sun, send the poster back to Photoshop and reopen a saved project.",
+      "We used Compositor 2.1.1 for the sample PSDs and their saved copies, cutouts, object removal, the space photo and the city name. Our copy ran offline, with update checks and access to ChatGPT’s and Claude’s settings turned off. We also tried opening 10 published Pixelmator Pro (.pxd) files in Compositor 2.1.1 on an Apple silicon Mac; none opened. We used version 1.9.5 without those limits to move the sun, send the poster back to Photoshop and reopen a saved project.",
     ],
     [
       "We used free Photoshop templates from two design sites with PhotoCraft’s web edition, version 0.24.6, and Compositor 1.9.5. We compared how each template looked in the app and in Photoshop. Then we made one edit in the app, saved a PSD and compared it in Photoshop with the same edit made there. A script checked that each edit was there. Two AI reviewers compared the pictures without knowing which app made them. When they disagreed, a third one decided. We planned to use 20 templates, but only 19 qualified for the test. One download was larger than our usual 100 MB limit. After others had dropped out, we raised the limit to 250 MB to include it. Main problems in the templates that failed in Compositor: texture, light or shading that was missing or flatter (7) and clearly different colors (2).",
@@ -134,6 +161,28 @@ export const compositor: AppGuide = {
   original: "photoshop",
   reports: [photoshopReports],
   stories: [
+    {
+      kind: "story",
+      id: "daily-editing",
+      heading: "What works well for posters, and where are the rough edges?",
+      blocks: [
+        {
+          text: [
+            "**Compositor suits layered Mac graphics you keep in its own .comp format.** Headlines, layers and masks stay editable when you reopen a project, and in our Mac timing test it opened and exported a large layered file faster than PhotoCraft.",
+          ],
+        },
+        {
+          text: [
+            "On its bug tracker, users report everyday rough edges: changing font size or tracking affected an entire text layer instead of only the selected words, shortcuts failed on non-English keyboards, and clearing a selection or switching active layers tripped people up.",
+          ],
+        },
+        {
+          text: [
+            "Compositor also can’t play Photoshop actions or load UXP plug-ins, and it turns imported Smart Objects into plain pixels. In Agent-Native, the optional Compare edits mod adds a before-and-after divider for saved images or .comp Quick Look previews.",
+          ],
+        },
+      ],
+    },
     {
       kind: "story",
       id: "cutouts",
@@ -199,7 +248,7 @@ export const compositor: AppGuide = {
         },
         {
           text: [
-            "You can do everything else in this review without connecting either one.",
+            "You can do everything else in this review without connecting either one. The Agent-Native Store copy turns MCP automation off and uses a private settings folder, though macOS can still share recent files with other copies of Compositor.",
           ],
         },
       ],
@@ -245,6 +294,7 @@ export const compositor: AppGuide = {
           ],
         },
       ],
+      credit: [...creditParts([works.desertBus])],
     },
   ],
   studies: {

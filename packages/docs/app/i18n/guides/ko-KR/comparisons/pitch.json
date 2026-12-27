@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:pitch:lead": {
-      "h": "ac8e5f012e9e",
-      "t": "PowerPoint 파일을 편집하려면 DeckCraft를 선택하고, **새 프레젠테이션을 직접 만든 사이트에 게시하려면 Open Slide를 선택하세요**. 여러 사람이 동시에 편집해야 하거나 고객이 어떤 슬라이드를 읽었는지 알아야 한다면 Pitch를 계속 사용하세요."
+      "h": "56b930cfa80d",
+      "t": "Pitch를 떠나도 **고객에게 링크 하나를 보내고 누가 프레젠테이션을 열었는지 확인할 수 있나요**?"
     },
     "alt:pitch:overview": {
       "h": "2715cdfa8eb9",
@@ -53,12 +53,12 @@
       "t": "Hacker News, 2020"
     },
     "alt:pitch:orig.rev.q[1].text": {
-      "h": "b633f6f4e638",
-      "t": "Pitch에 들어가면 기본이 아름다운 슬라이드라, 아름답게 만들기 쉽게 해줘 작업하기 즐거워요."
+      "h": "9557551a2ff2",
+      "t": "Pitch에서는 버튼 하나로 외부 사람 누구에게나 공유할 링크를 만들 수 있었습니다."
     },
     "alt:pitch:orig.rev.q[1].source": {
-      "h": "33361c4b5831",
-      "t": "Hacker News, 2020"
+      "h": "1eab1b91b07f",
+      "t": "Figma 포럼, 2025"
     },
     "alt:pitch:orig.rev.link": {
       "h": "87fbe1620b49",
@@ -153,8 +153,8 @@
       "t": "전환이 끊겨 보이고 지연되며 기대보다 덜 유동적이에요."
     },
     "alt:pitch:app:deckcraft.rev.q[1].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (수치에 미포함)"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "alt:pitch:app:deckcraft.rev.qa[0].q": {
       "h": "e5bf055aff2a",
@@ -249,8 +249,8 @@
       "t": "**덱을 파일로 자기 것으로 가져요.** 터미널 버전은 폴더로 저장해 이전 초안을 보관하고 좋아하는 것을 자기 사이트에 발행할 수 있게 해요."
     },
     "alt:pitch:app:openslide.rev.good[1]": {
-      "h": "654b6e26317c",
-      "t": "**편집 목록을 한 번에 넘길 수 있어요.** Open Slide 문서는 터미널 버전에서 슬라이드에 노트를 고정하면 에이전트가 함께 처리한다고 해요."
+      "h": "310e9975be2b",
+      "t": "**수정 사항을 한 번에 목록으로 전달할 수 있습니다.** 터미널 버전에서는 변경할 슬라이드에 메모를 고정하면 에이전트가 메모를 한꺼번에 반영할 수 있습니다."
     },
     "alt:pitch:app:openslide.rev.good[2]": {
       "h": "e484e4972566",
@@ -277,16 +277,16 @@
       "t": "같은 자체 호스팅 Open Slide 인스턴스에서 여러 사람이 덱을 검토하면 누가 어떤 댓글을 남겼는지 알기 어려워요."
     },
     "alt:pitch:app:openslide.rev.q[0].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (수치에 미포함)"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "alt:pitch:app:openslide.rev.q[1].text": {
       "h": "7351ae623c03",
       "t": "현재 내보내기는 시각적으로 괜찮지만 .pptx 생성 뒤 표를 편집하기 어렵게 만들어요…"
     },
     "alt:pitch:app:openslide.rev.q[1].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (수치에 미포함)"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "alt:pitch:app:openslide.rev.qa[0].q": {
       "h": "b656a6c0e930",
@@ -309,8 +309,8 @@
       "t": "Open Slide에서 브랜드 느낌을 유지할 수 있나요?"
     },
     "alt:pitch:app:openslide.rev.qa[1].a": {
-      "h": "1ca0da03b250",
-      "t": "**네.** Open Slide 문서는 터미널 버전에서 로고를 더하고, 덱 전체 글꼴과 색을 고르고, 다음에 에이전트가 따를 테마를 저장할 수 있다고 해요."
+      "h": "96174aef94ed",
+      "t": "**다음 프레젠테이션에 쓸 테마를 저장하세요.** 터미널 버전에서는 로고를 추가하고 프레젠테이션 전체에 사용할 글꼴과 색상을 선택할 수 있습니다. 에이전트가 다음에도 이 설정을 재사용할 수 있습니다."
     },
     "alt:pitch:app:openslide.rev.qa[1].sources[0]": {
       "h": "2ac7aabe8add",
@@ -385,8 +385,8 @@
       "t": "가져오기를 찾지 못함"
     },
     "alt:pitch:compat.table.row[1].c[2]": {
-      "h": "243b3c3796b5",
-      "t": "Open Slide에서 PowerPoint 가져오기를 찾지 못했으니 그 덱을 다시 시작할 것으로 계획하세요."
+      "h": "2f8491919779",
+      "t": "Open Slide에는 **PowerPoint 가져오기 기능이 없어서** 해당 자료는 처음부터 다시 만들어야 합니다."
     },
     "alt:pitch:cred[0].text": {
       "h": "5d7631a1b57c",
@@ -396,13 +396,77 @@
       "h": "d2cff8144ba1",
       "t": "Open Slide 사진: Agent-Native 버전."
     },
+    "orig:pitch:plans": {
+      "h": "63b1b6346615",
+      "t": "Pitch는 **최대 5명까지 무료**로 무제한 프레젠테이션을 이용할 수 있습니다. Plus는 1인당 월 $13입니다. Team은 1인당 월 $19, Business는 1인당 월 $25입니다. 모두 연간 결제입니다. 상세 조회 추적 기능은 Team부터 제공됩니다. 국가별로 가격이 다르며, 2026년 12월에 확인했습니다."
+    },
+    "orig:pitch:guideLink": {
+      "h": "826448302e6b",
+      "t": "Pitch 대안 비교"
+    },
+    "orig:pitch:win.alt": {
+      "h": "5c09954e6c08",
+      "t": "왼쪽에 썸네일이 표시된 Pitch for Mac의 NASA 은하 슬라이드"
+    },
+    "orig:pitch:slides[0].alt": {
+      "h": "90200b6bdbc8",
+      "t": "왼쪽에 썸네일이 있고 슬라이드 주변에 몇 가지 도구가 표시된 Pitch for Mac의 NASA 은하 슬라이드"
+    },
+    "orig:pitch:slides[1].alt": {
+      "h": "50f1735f64b7",
+      "t": "Pitch에서 선택한 은하 슬라이드 제목과 그 위에 표시된 작은 텍스트 도구 모음"
+    },
+    "orig:pitch:ch[0].fit": {
+      "h": "0ffcd621d33d",
+      "t": "누구와나 무료로 실시간 편집하려면"
+    },
+    "orig:pitch:ch[1].fit": {
+      "h": "fed1d41c6886",
+      "t": "Markdown으로 슬라이드 작성하기를 선호하는 개발자라면"
+    },
+    "orig:pitch:ch[2].fit": {
+      "h": "42f8dbcb7451",
+      "t": "Mac, iPhone 또는 iPad에서 완성도 높은 발표를 하려면"
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.heading": {
+      "h": "060957a9c78b",
+      "t": "제목이 화면에 잘 맞을까요?"
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.body": {
+      "h": "a6299492bed5",
+      "t": "**제목이 길 때는 실제 크기로 확인하세요.** DeckCraft for Mac은 설치된 글꼴을 사용하지만, 한 사용자가 아랍어 글꼴에서 문제가 있었다고 보고했습니다.\n\nDeckCraft는 웹 편집기에서 아랍어나 히브리어 글자가 네모 상자로 표시될 수 있다고 안내합니다."
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.img[0].alt": {
+      "h": "225bb2a7c88c",
+      "t": "DeckCraft에서 썸네일 격자로 표시된 NASA 자료"
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.credit[0]": {
+      "h": "ca7ded8ee3ac",
+      "t": "NASA 및 STScI"
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.credit[1]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.credit[2]": {
+      "h": "c7fec40cffde",
+      "t": "인식되지 않는 글꼴"
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.credit[4]": {
+      "h": "f2c8e4b7f48d",
+      "t": "DeckCraft의 웹 글꼴 및 언어 지원"
+    },
     "cmp:pitch:gridIntro": {
       "h": "8e929c999fb0",
       "t": "**Pitch에서는 여러 사람이 동시에 프레젠테이션을 편집할 수 있습니다.** DeckCraft에서는 기존 PowerPoint 파일을 열 수 있고, Open Slide에서는 새 프레젠테이션을 직접 만든 사이트에 게시할 수 있습니다."
     },
     "cmp:pitch:takeaway": {
-      "h": "037c91c081d8",
-      "t": "**실시간 편집이나 고객 반응 확인이 필요하다면 Pitch를 계속 사용하세요.** DeckCraft는 방문 기록을 추적하지 않으며, Open Slide도 추적하는지 확인하지 못했습니다.\n\nPowerPoint 파일을 무료로 편집하고 보내야 한다면 DeckCraft를 선택하세요. 코딩 에이전트로 초안을 만들고 직접 만든 사이트에 게시할 새 프레젠테이션에는 Open Slide가 적합합니다.\n\n비용이 가장 중요하다면 먼저 Pitch 무료 요금제를 사용해 보세요."
+      "h": "4fefabfe0963",
+      "t": "**실시간 편집이나 고객이 어떤 슬라이드를 봤는지 확인하려면 Pitch를 계속 사용하세요.** 상세 추적은 Team 이상에서 필요합니다.\n\nDeckCraft는 방문을 추적하지 않으며, Open Slide도 추적하는지는 확인할 수 없었습니다.\n\nPowerPoint 파일을 무료로 편집하고 보내야 한다면 DeckCraft를 선택하세요. 코딩 에이전트로 새 자료를 작성해 직접 사이트에 게시하려면 Open Slide가 적합합니다.\n\n비용이 가장 중요하다면 먼저 Pitch 무료 요금제를 사용해 보세요."
     },
     "cmp:pitch:method": {
       "h": "45f27e0a6ae7",
@@ -517,24 +581,24 @@
       "t": "안녕하세요, 이 훌륭한 슬라이드 프레임워크에 감사해요."
     },
     "cmp:pitch:fb[1].q[0].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (수치에 미포함)"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "cmp:pitch:fb[1].q[1].text": {
       "h": "7bfdbb41628c",
       "t": "open-slide PDF 내보내기는 이런 점들에 진정으로 좋아요."
     },
     "cmp:pitch:fb[1].q[1].source": {
-      "h": "3ecb82319c77",
-      "t": "GitHub, 2026, 글꼴과 그림자에 대해 (수치에 미포함)"
+      "h": "33fb81a7a720",
+      "t": "GitHub, 2026, 글꼴 및 그림자 관련"
     },
     "cmp:pitch:fb[1].q[2].text": {
       "h": "e21e7cbe98aa",
       "t": "현재 내보내기는 시각적으로 괜찮지만 .pptx 생성 뒤 표를 편집하기 어렵게 만들어요."
     },
     "cmp:pitch:fb[1].q[2].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (수치에 미포함)"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "cmp:pitch:fb[2].love": {
       "h": "78335dcdc0c0",
@@ -557,16 +621,16 @@
       "t": "DeckCraft와 CLI 스크립팅을 쉽게 만들어 준 것에 감사해요."
     },
     "cmp:pitch:fb[2].q[1].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (수치에 미포함)"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "cmp:pitch:fb[2].q[2].text": {
       "h": "e1524ecf4c3e",
       "t": "발표자 모드로 발표하며 슬라이드 전용 화면만 공유하면 공유 화면에 발표자 노트 창도 보여요…"
     },
     "cmp:pitch:fb[2].q[2].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (수치에 미포함)"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "cmp:pitch:trial.summary": {
       "h": "cbbf1a0e7df5",

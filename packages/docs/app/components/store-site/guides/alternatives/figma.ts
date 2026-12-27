@@ -290,7 +290,7 @@ export const figmaAlternatives: AlternativesGuide = {
           "**Developers can start from the page’s HTML.** They can download it or copy a prompt for their coding agent.",
         ],
         bad: [
-          "**It can’t save a Figma file.** You can export a picture format that Figma opens as editable layers, but there’s no going back and forth with a team on Figma.",
+          "**It can’t save a .fig file.** Use Download for Figma (SVG) to bring individual shapes into Figma as editable layers.",
           "**There’s no shared library of buttons and styles.** Copies follow edits to a button inside the app, but that link breaks when you connect your own code.",
           "**Imported designs become web pages.** When you import a frame by link, the report lists effects that changed and shapes that became pictures.",
         ],
@@ -331,7 +331,7 @@ export const figmaAlternatives: AlternativesGuide = {
           cells: [
             { status: "partial", text: "Export leaves out patterns" },
             { status: "partial", text: "Playable, simpler" },
-            "Its Figma export **leaves out pattern fills, comments and developer notes**. The exported web page leaves out scrolling and overlays.",
+            "The .fig file also **loses comments, measurements and developer notes**. The web prototype skips scrolling and overlays.",
           ],
         },
         {
@@ -339,15 +339,15 @@ export const figmaAlternatives: AlternativesGuide = {
           cells: [
             { status: "partial", text: "Complex designs can change" },
             { status: "missing", text: "Screens can’t be linked yet" },
-            "Save As makes a separate Figma file with no conversion. **Colors, text and parts of components can change** in complex designs.",
+            "Compare the copy with the original in Figma. Check **colors, text and parts of components** before handing it back.",
           ],
         },
         {
           app: "Agent-Native Design",
           cells: [
             { status: "missing", text: "No Figma file save" },
-            { status: "unknown", text: "Documented, untested" },
-            "It exports pictures Figma can open as editable layers, not a Figma file you can send back and forth. Effects are approximated on import.",
+            { status: "unknown", text: "Screen links, untested" },
+            "When you bring the SVG into Figma, **text can change width** because letter spacing is lost. When importing from Figma, Agent-Native Design approximates some effects.",
           ],
         },
       ],

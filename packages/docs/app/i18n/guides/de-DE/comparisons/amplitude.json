@@ -1,16 +1,16 @@
 {
   "units": {
     "alt:amplitude:lead": {
-      "h": "cc6a070dcde5",
-      "t": "Der kostenlose Tarif von Amplitude deckt doppelt so viele Events ab wie der von PostHog. Wenn Sie Umami selbst betreiben, zahlen Sie nichts. Wenn die Zahl der Anmeldungen sinkt: **Welches Tool hilft Ihnen herauszufinden, ob ein Fehler die Ursache war?**"
+      "h": "dce77cf374c8",
+      "t": "Wenn die Anmeldungen in Amplitude zurückgehen, können Sie nachvollziehen, an welcher Stelle Nutzer abspringen. Gespeicherte Diagramme und Preise können jedoch schnell teuer werden. **Können PostHog oder Umami Ihnen helfen, den Rückgang und den zugrunde liegenden Fehler günstiger zu erkennen?**"
     },
     "alt:amplitude:overview": {
       "h": "b9ef890b0e20",
       "t": "Amplitude und PostHog zeigen, wie man von einem Anmeldungsdiagramm zu einem aufgezeichneten Besuch kommt. **Amplitude kann Ihnen zeigen, welcher Schritt die meisten Menschen verloren hat,** und PostHog gruppiert Fehler zu Problemen, die Ihre Entwickler aufgreifen können. Umami hat auch Trichter, Retentionsdiagramme und Aufzeichnungen, und Sie können all dies auf Ihrem eigenen Server behalten."
     },
     "alt:amplitude:orig.intro": {
-      "h": "00317225f1c3",
-      "t": "Amplitude ist ein Produktanalyse-Dienst für Teams, die wissen möchten, was Menschen tun, bevor sie sich anmelden, bleiben oder gehen."
+      "h": "334c105cf495",
+      "t": "Amplitude ist ein Produktanalyse-Dienst, mit dem Sie **nachvollziehen können, was Nutzer vor der Anmeldung, während der Nutzung oder vor dem Absprung tun**."
     },
     "alt:amplitude:orig.rev.intro": {
       "h": "8836905e2cf1",
@@ -365,8 +365,8 @@
       "t": "Erstellen Sie sie erneut"
     },
     "alt:amplitude:compat.table.row[0].c[2]": {
-      "h": "d11076a50ac9",
-      "t": "PostHogs Anleitung deckt den Ereignisimport ab. Sie brauchen einen kostenpflichtigen PostHog-Tarif, um ihn auszuführen, auch wenn der Import selbst kostenlos ist. Kohorten müssen auch erneut erstellt werden."
+      "h": "1631ceee8a5b",
+      "t": "In der Anleitung von PostHog geht es um den Import von Ereignissen. Dafür brauchen Sie einen kostenpflichtigen PostHog-Tarif, der Import selbst ist jedoch kostenlos. **Kohorten müssen ebenfalls neu erstellt werden.**"
     },
     "alt:amplitude:compat.table.row[1].c[0]": {
       "h": "1e6b7d9ee1db",
@@ -377,8 +377,8 @@
       "t": "Erneut erstellen"
     },
     "alt:amplitude:compat.table.row[1].c[2]": {
-      "h": "459da7df2838",
-      "t": "Umami kann frühere Amplitude-Events nicht importieren. Richten Sie das Tracking in Umami ein und erstellen Sie Ihre Funnels dort neu. Nutzen Sie Amplitude weiterhin für Ihre bisherigen Berichte."
+      "h": "283a2053b7c3",
+      "t": "Umami **kann keine früheren Amplitude-Ereignisse importieren**. Richten Sie das Tracking in Umami ein und erstellen Sie Ihre Funnels dort neu. Für frühere Berichte können Sie Amplitude weiter nutzen."
     },
     "alt:amplitude:cred[0].text": {
       "h": "0d29ce9f9480",

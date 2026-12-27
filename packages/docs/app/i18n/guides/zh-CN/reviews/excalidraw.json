@@ -4,21 +4,57 @@
       "h": "85173fa2ace4",
       "t": "Excalidraw 2027 年评测：它能取代 Miro 吗？"
     },
-    "rev:excalidraw:desc": {
-      "h": "a956f520950e",
-      "t": "Excalidraw 是一款免费的白板工具，采用手绘风格，可以把简短的流程图变成可移动的方框。Miro 的付费套餐提供投票和计时器，适合举办工作坊。"
-    },
     "rev:excalidraw:edition": {
       "h": "d90c24e07460",
       "t": "2026 年 12 月 23 日 · Excalidraw 免费网页版编辑器"
     },
-    "rev:excalidraw:intro": {
-      "h": "32f5c95f5fcb",
-      "t": "Excalidraw 可以把简单的 Mermaid 流程图变成方框和箭头，方便团队调整位置，一起规划方案。Miro 则有更多工具，能把方案整理成任务看板。"
+    "rev:excalidraw:choice": {
+      "h": "98354e5b0874",
+      "t": "一款免费开源的 Miro 替代品，采用手绘风格"
+    },
+    "rev:excalidraw:reason": {
+      "h": "42ad6e98fb04",
+      "t": "**快速画草图时选 Excalidraw。** Miro 提供了更多工具来主持工作坊并跟进后续工作。"
+    },
+    "rev:excalidraw:headline": {
+      "h": "a78c6de1b911",
+      "t": "Excalidraw 用起来和 Miro 有什么不同？"
+    },
+    "rev:excalidraw:body": {
+      "h": "99a3dc0fdcce",
+      "t": "**Excalidraw 会保持画布简洁，直到您选择一个形状进行编辑。** Miro 将表格和文档列为白板工具，而用 Excalidraw 开完会后，您还得在其他地方跟进任务。"
+    },
+    "rev:excalidraw:result": {
+      "h": "4e8a669e6d99",
+      "t": "搜索功能可以帮你找到要修改的步骤，无需逐一查看整张图。"
+    },
+    "rev:excalidraw:snag": {
+      "h": "078cf795ea92",
+      "t": "有用户反映箭头会连接到错误的方框。Excalidraw 的工具提示建议按住 Ctrl 来避免这种情况。"
+    },
+    "rev:excalidraw:comparison": {
+      "h": "5697d03daef4",
+      "t": "功能"
+    },
+    "rev:excalidraw:tradeoff": {
+      "h": "2897316d78dc",
+      "t": "Excalidraw 的形状库可以作为绘图起点。**Miro 还提供模板、任务看板和幻灯片**，团队可以在同一个白板上推进更多项目工作。"
+    },
+    "rev:excalidraw:takeaway": {
+      "h": "f7988014de0e",
+      "t": "**选择 Excalidraw，和小团队一起梳理计划。** 访客无需账号，通过链接即可加入免费会话。\n\n计划有变时，您可以移动各个步骤。\n\n**如果要举办带投票和计时器的工作坊，或团队需要随时回到满是任务和文档的白板，请继续使用 Miro。**"
+    },
+    "rev:excalidraw:feedback": {
+      "h": "cc2e19c7e31c",
+      "t": "我们未登录使用了 Excalidraw 免费网页版编辑器。对于共享会话和离线使用，我们查看了 Excalidraw 的文档和代码。"
+    },
+    "rev:excalidraw:desc": {
+      "h": "a956f520950e",
+      "t": "Excalidraw 是一款免费的白板工具，采用手绘风格，可以把简短的流程图变成可移动的方框。Miro 的付费套餐提供投票和计时器，适合举办工作坊。"
     },
     "rev:excalidraw:v.intro": {
-      "h": "62e70318ca50",
-      "t": "Excalidraw 上手很快，访客无需注册账号，点击链接即可加入。更关键的是，你是否需要在会议结束后继续查看多个白板。"
+      "h": "511fe3ff1409",
+      "t": "今天的白板会议结束后，**如何保留可编辑的草图**，让团队下周可以接着上次的进度继续？"
     },
     "rev:excalidraw:v.good[0]": {
       "h": "4b5cfbc59391",
@@ -52,14 +88,6 @@
       "h": "f77129582b7c",
       "t": "**保留 Miro 原稿。** 如果还需要修改白板，就继续在 Miro 中编辑，并在 Excalidraw 中开始下一张草图。"
     },
-    "rev:excalidraw:choice": {
-      "h": "98354e5b0874",
-      "t": "一款免费开源的 Miro 替代品，采用手绘风格"
-    },
-    "rev:excalidraw:reason": {
-      "h": "42ad6e98fb04",
-      "t": "**快速画草图时选 Excalidraw。** Miro 提供了更多工具来主持工作坊并跟进后续工作。"
-    },
     "rev:excalidraw:slides[0].alt": {
       "h": "67bcebf83586",
       "t": "在 Excalidraw 中输入 Mermaid 文本后，会生成用于规划活动的流程图。方框 Book the hall 被移动并改名为 Reserve the hall，箭头仍与方框相连。"
@@ -76,45 +104,25 @@
       "h": "9eff4aec2802",
       "t": "Excalidraw 中选中了两个圆角方框。点击蓝色描边色块后，两个方框的轮廓都变成蓝色；再点击黑色，轮廓就会变回黑色。"
     },
-    "rev:excalidraw:headline": {
-      "h": "a78c6de1b911",
-      "t": "Excalidraw 用起来和 Miro 有什么不同？"
-    },
-    "rev:excalidraw:body": {
-      "h": "18ded1414056",
-      "t": "**在 Excalidraw 中，只有选中图形进行编辑时，画布上才会出现编辑工具。** Miro 将表格和文档列为白板工具。会议结束后，你需要在其他地方跟踪任务。"
-    },
-    "rev:excalidraw:result": {
-      "h": "4e8a669e6d99",
-      "t": "搜索功能可以帮你找到要修改的步骤，无需逐一查看整张图。"
-    },
-    "rev:excalidraw:snag": {
-      "h": "078cf795ea92",
-      "t": "有用户反映箭头会连接到错误的方框。Excalidraw 的工具提示建议按住 Ctrl 来避免这种情况。"
-    },
-    "rev:excalidraw:comparison": {
-      "h": "5697d03daef4",
-      "t": "功能"
-    },
-    "rev:excalidraw:tradeoff": {
-      "h": "4de1c9898436",
-      "t": "Excalidraw 的图形库可以为草图提供起点。Miro 还有模板、任务看板和幻灯片，团队可以在同一块白板上推进更多项目工作。"
-    },
-    "rev:excalidraw:takeaway": {
-      "h": "a002795b5d5c",
-      "t": "**小团队一起梳理方案时，选择 Excalidraw。** 方案有变化时，你可以移动各个步骤。Excalidraw 免费版提供实时协作。**需要投票和计时器来主持工作坊时，或者团队需要反复查看包含任务和文档的白板时，继续使用 Miro。**"
-    },
-    "rev:excalidraw:feedback": {
-      "h": "6b7f06763ea5",
-      "t": "我们使用 Excalidraw 免费网页版编辑器，未登录账号。对于共享会话和离线使用，我们查阅了 Excalidraw 的文档和代码。关于 Miro 的内容来自其官方页面和用户反馈。价格信息来自各自的套餐页面。Excalidraw 的用户反馈大多来自程序员聚集的 Hacker News。"
-    },
     "rev:excalidraw:method[0][0]": {
+      "h": "06d76198e07f",
+      "t": "我们对 Miro 的介绍来自其官方页面和用户反馈。价格根据各开发商的套餐页面整理。"
+    },
+    "rev:excalidraw:method[1][0]": {
+      "h": "3002e55bf0c8",
+      "t": "Excalidraw 的大部分用户反馈来自程序员聚集的 Hacker News。"
+    },
+    "rev:excalidraw:method[2][0]": {
       "h": "7953db50480d",
-      "t": "Miro 至少在 12 个月中的 11 个月发布了更新。Homebrew 记录的版本为 0.11.134，日期是 2026 年 3 月 1 日。我们无法核实 1 月份的情况，但评分仍为 A。"
+      "t": "Miro 在 12 个月中至少有 11 个月发布了更新。Homebrew 记录的版本为 0.11.134，发布日期是 March 1, 2026。我们无法核实 1 月的情况，但无论如何，评级都是 A。"
     },
     "rev:excalidraw:compat.heading": {
       "h": "874b2fe02e1e",
       "t": "团队成员能接着编辑你的 Excalidraw 图吗？"
+    },
+    "rev:excalidraw:compat.body": {
+      "h": "5dead870ab91",
+      "t": "**如果队友需要修改，请发送绘图文件。** 我们尚未确认导出的图片能否重新打开并编辑。"
     },
     "rev:excalidraw:compat.evidence": {
       "h": "e7f9699633a3",
@@ -123,10 +131,6 @@
     "rev:excalidraw:compat.table.rowLabel": {
       "h": "910d55dffc5e",
       "t": "你需要提供什么"
-    },
-    "rev:excalidraw:compat.table.takeaway": {
-      "h": "73a7c2876a90",
-      "t": "请发送图形文件本身，因为我们没有确认导出的图片能否重新打开编辑。"
     },
     "rev:excalidraw:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -157,24 +161,28 @@
       "t": "源文本没有更新"
     },
     "rev:excalidraw:compat.table.row[2].c[1]": {
-      "h": "864bd7df0ba8",
-      "t": "请单独维护 Mermaid 文本。我们用 Excalidraw 的库转换图表后修改了标签，源文本并未随之变化。"
+      "h": "72623eb4290e",
+      "t": "**请单独更新 Mermaid 文本**。我们用 Excalidraw 的库转换图表后修改了一个标签，源文本却没有变化。"
     },
     "rev:excalidraw:story:join-without-signing-up.heading": {
       "h": "2a1e77ec09d9",
       "t": "免费版够团队开会用吗？"
     },
     "rev:excalidraw:story:join-without-signing-up.b[0].t[0]": {
-      "h": "42868be907c0",
-      "t": "**和访客快速画草图时，Excalidraw 更方便。** 他们可以通过链接加入并作图，无需注册账号。有用户说自己会和同事实时一起画草图。我们没有确认访客之后能否回来继续编辑同一幅图。Miro 从 Starter 套餐起提供访客编辑功能，但其付费工作坊工具可以免去手动计时和统计票数的麻烦。"
+      "h": "83b9128f09bd",
+      "t": "**与访客快速绘图时，Excalidraw 更方便。** 访客无需账号，点击链接即可加入并绘图。"
     },
     "rev:excalidraw:story:join-without-signing-up.b[1].t[0]": {
-      "h": "0b37c3a8a024",
-      "t": "Excalidraw 的文档说明，共享会话采用端到端加密。我们查阅了相关文档和代码，但没有实际运行共享会话。"
+      "h": "04731179376e",
+      "t": "我们尚未核实访客之后能否返回并编辑同一张图。Miro 表示 Starter 及更高套餐支持访客编辑；付费版的工作坊工具还能帮您省去手动计时和统计投票的麻烦。"
     },
     "rev:excalidraw:story:join-without-signing-up.b[2].t[0]": {
+      "h": "c18b1a3c581f",
+      "t": "Excalidraw 表示，共享会话采用端到端加密。我们还没有亲自试用过共享会话。"
+    },
+    "rev:excalidraw:story:join-without-signing-up.b[3].t[0]": {
       "h": "e276c44e1888",
-      "t": "如果客户只需查看内容，Excalidraw 可以提供只读链接。实时只读链接需要 Plus。"
+      "t": "如果客户只需要查看，Excalidraw 可以提供只读链接。实时只读链接需要 Plus。"
     },
     "rev:excalidraw:story:typed-flowchart.heading": {
       "h": "d44bdf74fa2a",
@@ -213,12 +221,12 @@
       "t": "草图清楚到足以发给客户吗？"
     },
     "rev:excalidraw:story:customer-ready.b[0].t[0]": {
-      "h": "2e75b79e7256",
-      "t": "**设计尚未定稿时，草图可以帮助你收集有用的反馈。** 一位 Excalidraw 用户表示，这种外观“能让人看出设计还很粗略，并非最终蓝图”。要交付最终稿时，你可以拉直线条并选择普通字体。"
+      "h": "69be926c74ea",
+      "t": "**草图能让人对尚未完成的设计提出反馈。** 一位 Excalidraw 用户表示，这种风格“能让人看出设计还很粗略，并非最终蓝图”。"
     },
     "rev:excalidraw:story:customer-ready.b[1].t[0]": {
-      "h": "7ad3df5d564a",
-      "t": "你无法让标签中的某个词加粗。如果需要突出截止日期，可以单独为它建一个方框。"
+      "h": "610cc4a49669",
+      "t": "交付最终稿时，您可以拉直线条并选择普通字体。标签内无法只将某个词加粗；如果截止日期需要突出显示，可以单独放进一个框里。"
     },
     "rev:excalidraw:story:customer-ready.credit[0]": {
       "h": "949b2bad4e06",
@@ -232,13 +240,25 @@
       "h": "cdb4ee2aea69",
       "t": "。"
     },
+    "rev:excalidraw:story:arrows-stay-attached.heading": {
+      "h": "f9ed45c5650c",
+      "t": "流程图可以轻松调整位置吗？"
+    },
+    "rev:excalidraw:story:arrows-stay-attached.b[0].t[0]": {
+      "h": "aa62c1d75920",
+      "t": "**移动流程图中的步骤时，无需重新连接箭头。** 如果团队还需要在白板上跟进由此产生的任务，Miro 会更合适。"
+    },
+    "rev:excalidraw:story:arrows-stay-attached.clip.alt": {
+      "h": "31aef7811ff5",
+      "t": "Excalidraw 中的发布计划。将“构建”方框拖到右侧再拖回来，箭头始终与方框相连。"
+    },
     "rev:excalidraw:story:many-drawings.heading": {
       "h": "4dcf7f646e24",
       "t": "应该在哪里保存一组图？"
     },
     "rev:excalidraw:story:many-drawings.b[0].t[0]": {
-      "h": "24f2f8736b9b",
-      "t": "**如果你每周都会查看同一组白板，Miro 更方便。** 它的免费版支持编辑三块白板。Excalidraw 免费版会在浏览器中记住一幅图，因此开始新项目之前，请为每个项目保存一个文件。在线文件夹需要 Plus。"
+      "h": "26e6e85131f8",
+      "t": "**Miro 免费套餐允许编辑三个白板，更方便您每周回顾。** Excalidraw 免费版会在浏览器中记住一张图；您可以为每个项目保存一个文件，或使用 Plus 在线整理文件夹。"
     },
     "rev:excalidraw:story:many-drawings.credit[0]": {
       "h": "949b2bad4e06",
@@ -259,18 +279,6 @@
     "rev:excalidraw:story:many-drawings.credit[4]": {
       "h": "cdb4ee2aea69",
       "t": "。"
-    },
-    "rev:excalidraw:story:arrows-stay-attached.heading": {
-      "h": "f9ed45c5650c",
-      "t": "流程图可以轻松调整位置吗？"
-    },
-    "rev:excalidraw:story:arrows-stay-attached.b[0].t[0]": {
-      "h": "e1a77a12f101",
-      "t": "**调整流程图的位置时，无需重新连接每个方框。**在这个发布计划中，构建步骤移动时，箭头会跟着移动。如果团队还需要在白板上跟踪后续任务，Miro 会更合适。"
-    },
-    "rev:excalidraw:story:arrows-stay-attached.clip.alt": {
-      "h": "31aef7811ff5",
-      "t": "Excalidraw 中的发布计划。将“构建”方框拖到右侧再拖回来，箭头始终与方框相连。"
     },
     "rev:excalidraw:qa[0][0]": {
       "h": "c0908439652a",
@@ -393,12 +401,12 @@
       "t": "Hacker News，2023"
     },
     "rev:excalidraw:rep:fb[1].q[1].text": {
-      "h": "bca7e4bb8847",
-      "t": "用 excalidraw，我能接受设计做到够用就好。"
+      "h": "17507e468d6e",
+      "t": "我经常在不同的数字白板之间切换，而 Excalidraw 往往是我随手就用的选择。"
     },
     "rev:excalidraw:rep:fb[1].q[1].source": {
-      "h": "c129f189b2ed",
-      "t": "Hacker News，2025"
+      "h": "cd83a769da65",
+      "t": "TidBITS Talk，2025"
     },
     "rev:excalidraw:rep:fb[1].q[2].text": {
       "h": "0cf117bb5964",
@@ -415,6 +423,10 @@
     "rev:excalidraw:rep:fb[1].q[3].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News，2026"
+    },
+    "rev:excalidraw:note:from-text": {
+      "h": "c5aec573d83a",
+      "t": "Miro 和 Excalidraw 都能将 Mermaid 文本转换成包含可移动图形的图表。"
     },
     "rev:excalidraw:note:guests": {
       "h": "216894a7cf31",
@@ -461,8 +473,8 @@
       "t": "Excalidraw 使用 MIT 许可证。"
     },
     "orig:miro:plans": {
-      "h": "9ef800c17d05",
-      "t": "Miro 免费套餐可编辑三块白板。Miro 的付费 Starter 套餐提供投票和计时器。"
+      "h": "c16180f45e9a",
+      "t": "Miro 免费套餐允许您**编辑三个白板**。付费 Starter 套餐还提供投票和计时器。"
     },
     "orig:miro:guideLink": {
       "h": "f9f8298ab311",
@@ -480,46 +492,6 @@
       "h": "955d4c03e755",
       "t": "适合已经在 Figma 中协作的团队"
     },
-    "hl:excalidraw[0].text": {
-      "h": "06b62cede5f7",
-      "t": "我可以和同伴实时进行快速草图讨论……"
-    },
-    "hl:excalidraw[0].source": {
-      "h": "6c28bd25fb65",
-      "t": "Hacker News，2023"
-    },
-    "hl:excalidraw[1].text": {
-      "h": "f9f1c28a823a",
-      "t": "无需登录，所以我经常用它进行远程求职面试。"
-    },
-    "hl:excalidraw[1].source": {
-      "h": "6c28bd25fb65",
-      "t": "Hacker News，2023"
-    },
-    "hl:excalidraw[2].text": {
-      "h": "e94cda7603ba",
-      "t": "它没有 draw.io 之类的工具那么强大，但工具不多，默认颜色也很合适。对我来说，需要画个示意图时，可以专注于内容，不必太费心格式。"
-    },
-    "hl:excalidraw[2].source": {
-      "h": "1a76160646cb",
-      "t": "Hacker News，2024"
-    },
-    "hl:excalidraw[3].text": {
-      "h": "9e1a29021a2f",
-      "t": "是的，我用过一阵子 Excalidraw，但手绘风格的新鲜感过去后，它其实就是个非常基础的绘图程序。"
-    },
-    "hl:excalidraw[3].source": {
-      "h": "1a76160646cb",
-      "t": "Hacker News，2024"
-    },
-    "hl:excalidraw[4].text": {
-      "h": "9eb09db14953",
-      "t": "如果 Excalidraw 能更方便地管理多个场景就好了。"
-    },
-    "hl:excalidraw[4].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News，2026"
-    },
     "gr:reviews/excalidraw:Excalidraw:Development.s": {
       "h": "f82d7b4ce3c8",
       "t": "我们找到的带日期版本涵盖了 Excalidraw 的绘图库和付费服务，但没有找到免费网页版的带日期记录。"
@@ -529,8 +501,8 @@
       "t": "没有带日期的版本"
     },
     "gr:reviews/excalidraw:Miro:Compatibility.s": {
-      "h": "9a81b4536024",
-      "t": "我们没有测试，因为测试账号只能加入现有的 Miro 团队。"
+      "h": "2eb83ebf38e7",
+      "t": "我们尚未测试此功能。使用它需要 Miro 账号。"
     },
     "gr:reviews/excalidraw:Miro:Compatibility.st": {
       "h": "51e3a01219f2",

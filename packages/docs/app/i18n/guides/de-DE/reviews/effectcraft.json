@@ -13,20 +13,20 @@
       "t": "Eine kostenlose Open-Source-Alternative zu After Effects"
     },
     "rev:effectcraft:reason": {
-      "h": "4cac7522a472",
-      "t": "Laut Dokumentation bietet EffectCraft Ebenen, Keyframes und einen Graph-Editor ähnlich wie After Effects. Ihre Plug-ins können Sie nicht mitnehmen."
+      "h": "0e67585aca10",
+      "t": "EffectCraft bietet Ihnen Ebenen, Keyframes und einen Graph Editor, ähnlich wie After Effects. Ihre Plug-ins können Sie nicht mitnehmen."
     },
     "rev:effectcraft:headline": {
       "h": "c362a46d2d06",
       "t": "Wie viel von Ihrer After-Effects-Erfahrung können Sie weiter nutzen?"
     },
     "rev:effectcraft:body": {
-      "h": "af3a09d78ba0",
-      "t": "**Sie finden sich schnell zurecht.** Ebenen und ihre zeitliche Anordnung liegen unter dem Bild. Dort öffnet sich auch der Graph Editor, genau wie in After Effects.\n\nEffectCraft eignet sich für animierte Titel und Grafiken mit mehreren Ebenen. Die Anleitung zeigt, wie Sie jede Ebene mit Keyframes zeitlich abstimmen."
+      "h": "c7f2e710d5f8",
+      "t": "**Sie finden sich sofort zurecht.** Die Ebenen und ihre zeitliche Anordnung befinden sich unter dem Bild. Dort öffnen Sie auch den Graph Editor, wie bei After Effects.\n\nDas eignet sich für animierte Titel und Grafiken mit mehreren Ebenen. Mit Keyframes legen Sie das Timing jeder Ebene fest."
     },
     "rev:effectcraft:result": {
-      "h": "588d977bea47",
-      "t": "**Planen Sie den Export als ProRes, nicht als MP4.** In der Edition, die Get installiert, schlugen alle H.264-Exporte, die wir ausprobiert haben, fehl, ohne ein Video zu erzeugen. ProRes funktionierte."
+      "h": "6fad750cd532",
+      "t": "**Planen Sie den Export als ProRes, nicht als MP4.** Jeder H.264-Export, den wir in der Version ausprobiert haben, die Sie mit Get installieren, ist fehlgeschlagen, ohne ein Video zu erzeugen. Mit ProRes hat es funktioniert."
     },
     "rev:effectcraft:snag": {
       "h": "5fbf8daaef78",
@@ -37,8 +37,8 @@
       "t": "Funktionen"
     },
     "rev:effectcraft:tradeoff": {
-      "h": "f0035bc98cc6",
-      "t": "In der Dokumentation von EffectCraft stehen Tracking, Keying, 3D-Kameras, Expressions und Hunderte Effekte.\n\n**Ihre gesammelten Plug-ins und .ffx-Voreinstellungen kann das Programm jedoch nicht ausführen.** Wenn Ihr typischer Look von einem davon abhängt, müssen Sie ihn von Hand nachbauen."
+      "h": "10effa68878b",
+      "t": "**Die Werkzeuge für die meisten Motion Graphics sind vorhanden**, darunter Tracking, Keying, 3D-Kameras, Expressions und Hunderte Effekte.\n\n**Ihre gesammelten Plug-ins und .ffx-Vorgaben lassen sich jedoch nicht ausführen.** Wenn Ihr unverwechselbarer Look auf einem davon beruht, müssen Sie ihn von Hand nachbauen."
     },
     "rev:effectcraft:takeaway": {
       "h": "45c5a176c837",
@@ -53,24 +53,24 @@
       "t": "EffectCraft bietet Ebenen, Keyframes und einen Graph-Editor kostenlos. Erfahren Sie, wie gut Titel und Exporte mit transparentem Hintergrund funktionieren."
     },
     "rev:effectcraft:v.intro": {
-      "h": "4c9a6aba1158",
-      "t": "EffectCraft ist eine kostenlose App für animierte Titel und Motion Graphics, die ähnlich wie After Effects aufgebaut ist. Bevor Sie dafür ein Abonnement kündigen, sollten Sie sich ansehen, **was mit Ihren alten Projekten passiert und mit einem Video, das morgen fertig sein muss**."
+      "h": "1b9e7a5416a8",
+      "t": "Ein Kunde möchte ein Wort in einem Titel ändern, den Sie letztes Jahr animiert haben. Wenn Sie inzwischen zu EffectCraft gewechselt sind, **was passiert mit dem alten Projekt und mit einem Video, das morgen fertig sein muss?**"
     },
     "rev:effectcraft:v.good[0]": {
-      "h": "5692c3223b81",
-      "t": "**Sie können die Bewegung eines Titels gestalten.** Laut Dokumentation bietet EffectCraft Easy Ease und einen Graph-Editor, mit dem Sie anpassen können, wie eine Ebene beschleunigt und abgebremst wird."
+      "h": "0abf1fad152a",
+      "t": "**Sie können die Bewegung eines Titels gestalten.** Mit Easy Ease und einem Graph Editor passen Sie an, wie eine Ebene schneller und langsamer wird."
     },
     "rev:effectcraft:v.good[1]": {
       "h": "4ff52c298d89",
       "t": "**Sie können es nutzen, wenn After Effects keine Option ist.** Es läuft im Browser und unter Linux, wobei eine Person unter Linux bei jedem Ziehen warten musste. Eine andere Person griff darauf zurück, weil ihre macOS-Version zu alt für das neueste After Effects ist."
     },
     "rev:effectcraft:v.good[2]": {
-      "h": "3bf5904d59eb",
-      "t": "**Ein Titel kann seinen transparenten Hintergrund behalten.** EffectCrafts Kommandozeilenprogramm speicherte einen ProRes-4444-Titel, der über einem anderen Clip transparent blieb."
+      "h": "3cda1709c38e",
+      "t": "**Ein Titel kann seinen transparenten Hintergrund behalten.** Ein Titel in ProRes 4444, den wir über die Befehlszeile exportiert haben, blieb über einem anderen Clip durchsichtig."
     },
     "rev:effectcraft:v.bad[0]": {
-      "h": "1a8c5f2eb0cd",
-      "t": "**Der MP4-Export hat uns enttäuscht.** H.264 schlug in der Edition, die Get installiert, bei jedem Versuch fehl. Prüfen Sie Ihren Export daher, bevor Sie sich festlegen. ProRes funktionierte."
+      "h": "a1ad68b575a0",
+      "t": "**Der MP4-Export hat uns enttäuscht.** H.264 ist in der Version, die Sie mit Get installieren, bei jedem unserer Versuche fehlgeschlagen. Prüfen Sie Ihre Version, bevor Sie sich festlegen. ProRes hat funktioniert."
     },
     "rev:effectcraft:v.bad[1]": {
       "h": "82a1866f458b",
@@ -193,16 +193,16 @@
       "t": "0 von 20 intakt"
     },
     "rev:effectcraft:compat.table.row[1].c[1]": {
-      "h": "7a8c413bb470",
-      "t": "Die Videos fehlen, bis Sie jeden Clip erneut auswählen. Nachdem wir das getan und gespeichert hatten, fehlten in 8 der 20 Projekte die Videoebenen."
+      "h": "5a9a8f499c03",
+      "t": "Videos bleiben verschwunden, bis Sie jeden Clip erneut auswählen. Nachdem wir das getan und gespeichert hatten, **fehlten in 8 der 20 Projekte Videoebenen**."
     },
     "rev:effectcraft:compat.table.row[2].c[0]": {
       "h": "4313794497c3",
       "t": "In keinem der 12 Projekte war das Video zu sehen"
     },
     "rev:effectcraft:compat.table.row[2].c[1]": {
-      "h": "69ed72561b00",
-      "t": "In den 12 Projekten, deren Videoebenen erhalten geblieben waren, zeigte After Effects statt des Videos Farbbalken an."
+      "h": "aeff5fdca0ec",
+      "t": "In den 12 Projekten, deren Videoebenen erhalten blieben, zeigte After Effects **Farbbalken statt des Videos**."
     },
     "rev:effectcraft:compat.table.row[3].c[0]": {
       "h": "75ec63744b00",
@@ -229,8 +229,8 @@
       "t": "**Eine kleine Titeländerung ist sicherer.** Als wir nur einen Titel und einen Keyframe bearbeiteten und die fehlenden Clips unverändert ließen, zeigte After Effects weiterhin alle Videos."
     },
     "rev:effectcraft:story:back-to-after-effects.b[3].t[0]": {
-      "h": "b4f066bace7a",
-      "t": "EffectCraft kann auflisten, was die Kopie auslässt oder verändert. Lesen Sie diese Liste vor dem Export. Für diesen Film nennt sie zwei Effekte und 12 Textebenen."
+      "h": "2c0b9eb9252f",
+      "t": "**EffectCraft zeigt an, was beim Kopieren ausgelassen oder geändert wird.** Lesen Sie diese Angaben vor dem Export. Für diesen Film nennt das Programm zwei Effekte und 12 Textebenen."
     },
     "rev:effectcraft:story:back-to-after-effects.b[4].t[0]": {
       "h": "9f419f3f1b5a",
@@ -257,16 +257,24 @@
       "t": "Wie viel Kontrolle haben Sie über Bewegungen?"
     },
     "rev:effectcraft:story:easing.b[0].t[0]": {
-      "h": "b1f674dc1108",
-      "t": "**Vieles von dem, was Sie auch in After Effects nutzen würden.** Sie stimmen jede Ebene mit Keyframes zeitlich ab und formen anschließend ihre Geschwindigkeit im Graph Editor unter dem Bild."
+      "h": "c9340593d814",
+      "t": "**Vieles von dem, was Sie in After Effects verwenden würden, ist vorhanden.** Sie legen das Timing jeder Ebene mit Keyframes fest und passen anschließend ihre Geschwindigkeit in einem Graph Editor unter dem Bild an."
     },
     "rev:effectcraft:story:easing.b[1].t[0]": {
       "h": "b0422403cf0c",
       "t": "Die Linie zeigt, wie schnell sich etwas zu jedem Zeitpunkt bewegt. An einem Hochpunkt ist es am schnellsten. An den flachen Enden beginnt und endet die Bewegung."
     },
     "rev:effectcraft:story:easing.b[2].t[0]": {
-      "h": "f748540185cd",
-      "t": "Wenn Sie keinen Graphen bearbeiten möchten, listet die Dokumentation von EffectCraft Easy Ease auf. Damit wird der Start und das Ende automatisch weicher. Auch Motion Blur und Expressions wie wiggle, die eine Ebene ohne Keyframes bewegen, sind aufgeführt."
+      "h": "0430c4e24051",
+      "t": "**Wenn Sie keinen Graphen bearbeiten möchten, sorgt Easy Ease für weichere Starts und Enden.** Außerdem gibt es "
+    },
+    "rev:effectcraft:story:easing.b[2].t[1]": {
+      "h": "dded7da95de0",
+      "t": "Motion Blur und Expressions wie Wiggle"
+    },
+    "rev:effectcraft:story:easing.b[2].t[2]": {
+      "h": "416698cad83e",
+      "t": ", mit denen sich eine Ebene ohne Keyframes bewegen lässt."
     },
     "rev:effectcraft:story:easing.b[3].img[0].alt": {
       "h": "1399b6f9e073",
@@ -289,12 +297,12 @@
       "t": "Kann man in EffectCraft eine 3D-Szene erstellen?"
     },
     "rev:effectcraft:story:three-d.b[0].t[0]": {
-      "h": "8a4a4d61f3df",
-      "t": "Die nötigen Werkzeuge sind vorhanden."
+      "h": "351c4f01f580",
+      "t": "**Ja, es gibt auch eine Beispielszene als Ausgangspunkt.** Ein Titel steht zwischen flachen Paneelen, die durch die Beleuchtung alle Schatten werfen."
     },
     "rev:effectcraft:story:three-d.b[1].t[0]": {
-      "h": "4eab6dff833d",
-      "t": "**EffectCraft enthält eine Beispielszenen, in der ein Titel zwischen flachen Flächen steht und die Beleuchtung dafür sorgt, dass sie alle Schatten werfen.** Die Kamera, die Lichter und jede Fläche haben eine eigene Zeile in der Timeline."
+      "h": "b36ac00a1286",
+      "t": "Die Kamera, die Lichter und jedes Paneel haben eine eigene Zeile in der Timeline."
     },
     "rev:effectcraft:story:three-d.b[2].t[0]": {
       "h": "fa2930d92692",
@@ -329,12 +337,12 @@
       "t": "Ein weißer Titel über einem gezeichneten Hafen bei Sonnenuntergang in EffectCraft. In der Zeitleiste liegt die Ebene des Titels über harbor.mp4"
     },
     "rev:effectcraft:story:title-over-video.b[2].t[0]": {
-      "h": "46322817538f",
-      "t": "Möchten Sie den Titel stattdessen in einem anderen Videoschnittprogramm einfügen? Speichern Sie ihn als ProRes 4444. Dabei bleibt der Hintergrund transparent."
+      "h": "b14f790e3c67",
+      "t": "**Um den Titel in einem anderen Videoschnittprogramm einzufügen, speichern Sie ihn als ProRes 4444.** Dabei bleibt der Hintergrund durchsichtig."
     },
     "rev:effectcraft:story:title-over-video.b[3].t[0]": {
-      "h": "56f1af5dc663",
-      "t": "Mit EffectCrafts Kommandozeilenprogramm hat das funktioniert. In der Edition, die Get installiert, haben wir es nicht ausprobiert."
+      "h": "ed5c18af1608",
+      "t": "Das hat beim Export über die Befehlszeile funktioniert. In der Version, die Sie mit Get installieren, haben wir es nicht ausprobiert."
     },
     "rev:effectcraft:story:title-over-video.credit[0]": {
       "h": "c707ee4ecc24",
@@ -397,8 +405,8 @@
       "t": "Mods für EffectCraft"
     },
     "rev:effectcraft:note:open-aep": {
-      "h": "34e6a671affc",
-      "t": "Laut Import-Anleitung von EffectCraft lassen sich .aep- und .aepx-Projekte einlesen. Nicht unterstützte Funktionen werden vor dem Öffnen gekennzeichnet."
+      "h": "cf5c279164f6",
+      "t": "EffectCraft liest .aep- und .aepx-Projekte ein und weist vor dem Öffnen auf nicht unterstützte Inhalte hin."
     },
     "rev:effectcraft:note:tracking": {
       "h": "22fd05ffe4c1",
@@ -425,8 +433,8 @@
       "t": "EffectCraft enthält einen Greenscreen-Keyer."
     },
     "rev:effectcraft:note:mp4": {
-      "h": "9d2839a304e4",
-      "t": "Im Quellcode von EffectCraft ist der H.264-MP4-Export aufgeführt. In der Edition, die Get installiert, schlugen jedoch alle drei unserer Versuche fehl."
+      "h": "464d1d5eba12",
+      "t": "EffectCraft bietet den H.264-Export als MP4 an, aber alle drei unserer Versuche sind in der Version fehlgeschlagen, die Sie mit Get installieren."
     },
     "rev:effectcraft:note:mattes": {
       "h": "6509470e55db",

@@ -1,16 +1,16 @@
 {
   "units": {
     "alt:finder:lead": {
-      "h": "933dad821e71",
-      "t": "Finder で写真を整理するとき、タブを切り替えるか、2つのウィンドウを並べて別のフォルダの中身を確認できます。**RustyFiles と muCommander はどちらも1ウィンドウに2つのフォルダを置きます。** あなたの作業に合うのはどちらですか？"
+      "h": "b40ae3195ba9",
+      "t": "Finderでフォルダ間を移動するには、タブを切り替えるか、ウィンドウを2つ並べる必要があります。**FinderのMacとの連携を保ちながら、2ペインのファイルマネージャーでもっと速く作業できるでしょうか？**"
     },
     "alt:finder:overview": {
       "h": "3de42817d03a",
       "t": "Finder、RustyFiles、muCommander はすべて既存のフォルダで動作します。**RustyFiles と muCommander は、解凍せずに ZIP をフォルダのようにブラウズすることもできます。**"
     },
     "alt:finder:orig.intro": {
-      "h": "9a1466d62eea",
-      "t": "**Finder は依然として Mac 上で最も連携が良いファイルマネージャーですが、2つのフォルダ間で整理するにはウィンドウをやりくりする必要があります。**"
+      "h": "0ab7f89e321b",
+      "t": "FinderはすべてのMacに付属し、**iCloud、AirDrop、Quick Look、スマートフォルダ**と直接連携します。"
     },
     "alt:finder:orig.good": {
       "h": "cb4f175de6ed",
@@ -25,8 +25,8 @@
       "t": "Run1 フォルダ内の Sample1 と Sample1 copy をリストビューで表示する Finder。"
     },
     "alt:finder:orig.rev.intro": {
-      "h": "9a1466d62eea",
-      "t": "**Finder は依然として Mac 上で最も連携が良いファイルマネージャーですが、2つのフォルダ間で整理するにはウィンドウをやりくりする必要があります。**"
+      "h": "279da0fc6f0c",
+      "t": "**Finderは今もMacと最もよく連携するファイルマネージャーです**が、2つのフォルダ間でファイルを整理するにはウィンドウを操作する必要があります。"
     },
     "alt:finder:orig.rev.good[0]": {
       "h": "abdfa940c093",
@@ -101,8 +101,8 @@
       "t": "ZIP ファイルを開くことについての Apple の説明"
     },
     "alt:finder:app:rustyfiles.intro": {
-      "h": "aaa41af4844b",
-      "t": "**RustyFiles は大量のファイルの整理と名前変更にはより良い選択ですが、その Mac アプリはまだベータなので、コピーする内容を確認してください。**"
+      "h": "1a9e86bac3f8",
+      "t": "**大量のファイルを整理したり名前を変更したりするなら、RustyFilesがおすすめです**。ただし、Macアプリはまだベータ版なので、コピー内容を確認してください。"
     },
     "alt:finder:app:rustyfiles.good": {
       "h": "6c65d5ff935a",
@@ -141,8 +141,8 @@
       "t": "RustyFilesでNASAの写真をサムネイル表示"
     },
     "alt:finder:app:rustyfiles.rev.intro": {
-      "h": "aaa41af4844b",
-      "t": "**RustyFiles は大量のファイルの整理と名前変更にはより良い選択ですが、その Mac アプリはまだベータなので、コピーする内容を確認してください。**"
+      "h": "1a9e86bac3f8",
+      "t": "**大量のファイルを整理したり名前を変更したりするなら、RustyFilesがおすすめです**。ただし、Macアプリはまだベータ版なので、コピー内容を確認してください。"
     },
     "alt:finder:app:rustyfiles.rev.good[0]": {
       "h": "f61af9480c33",
@@ -229,8 +229,8 @@
       "t": "名前変更コード"
     },
     "alt:finder:app:mucommander.intro": {
-      "h": "9ee2833f95b9",
-      "t": "**muCommander は1日中フォルダとサーバーの間でファイルを動かす人に適しています。Finder の習慣をいくつか再学習できればの話ですが。**"
+      "h": "cd24e34157a9",
+      "t": "**フォルダやサーバー間で一日中ファイルを移動する人には、muCommanderが向いています**。Finderで慣れた操作をいくつか覚え直す必要があります。"
     },
     "alt:finder:app:mucommander.slides[0].alt": {
       "h": "ca92e5d8fdbb",
@@ -241,8 +241,8 @@
       "t": "左に写真フォルダがあり、右に Night Sky.zip 内の写真3枚がある muCommander。"
     },
     "alt:finder:app:mucommander.rev.intro": {
-      "h": "9ee2833f95b9",
-      "t": "**muCommander は1日中フォルダとサーバーの間でファイルを動かす人に適しています。Finder の習慣をいくつか再学習できればの話ですが。**"
+      "h": "cd24e34157a9",
+      "t": "**フォルダやサーバー間で一日中ファイルを移動する人には、muCommanderが向いています**。Finderで慣れた操作をいくつか覚え直す必要があります。"
     },
     "alt:finder:app:mucommander.rev.good[0]": {
       "h": "3d93135f599a",
@@ -324,9 +324,49 @@
       "h": "5c1edfd0340e",
       "t": "RustyFiles の写真：NASA。Cosmic Cliffs：NASA, ESA, CSA and STScI"
     },
+    "orig:finder:plans": {
+      "h": "f55277071a8e",
+      "t": "FinderはすべてのMacに付属しています。購入する必要はありません。"
+    },
+    "orig:finder:guideLink": {
+      "h": "996c61a205da",
+      "t": "Finderのおすすめ代替アプリ"
+    },
+    "orig:finder:win.alt": {
+      "h": "8652ff1a0d8c",
+      "t": "Run1フォルダにSample1とSample1 copyが表示された、リスト表示のFinder"
+    },
+    "orig:finder:slides[0].alt": {
+      "h": "8652ff1a0d8c",
+      "t": "Run1フォルダにSample1とSample1 copyが表示された、リスト表示のFinder"
+    },
+    "orig:finder:ch[0].fit": {
+      "h": "03ff28c4b748",
+      "t": "2ペイン対応の有料Macファイルマネージャー向け"
+    },
+    "orig:finder:perf.summary": {
+      "h": "a4a82cac0ab3",
+      "t": "一般的なファイルが入った大きなフォルダをよくZIP圧縮するなら、RustyFilesが明らかにおすすめです。FinderとmuCommanderが20秒以上かかったのに対し、約3秒でした。**リンクされたファイルやプログラムが動作する状態をZIP内に保つ必要がある場合は、別のツールを使ってください。** 展開が最速なのはFinderで、コピーもRustyFilesより数秒遅い程度です。muCommanderはフォルダのコピーに約24秒かかり、Finderの13秒と比べて時間がかかりました。展開にも約2倍の時間がかかりました。86,602個のファイルが入ったフォルダでテストしたため、この規模で差が出ます。"
+    },
+    "orig:finder:perf.scope": {
+      "h": "ea8021da0b41",
+      "t": "FinderとRustyFilesは5回、muCommanderは3回テスト · 2026年12月24日、25日"
+    },
+    "orig:finder:perf.method": {
+      "h": "6d3bfc96727d",
+      "t": "2026年12月24日、25日 · 2026年12月24日にmacOS 26.6.2のFinderとRustyFiles 1.3.0をそれぞれ5回、12月25日にmuCommander 1.6.2を3回計測しました。テストには、10コア、メモリ16 GBのM4 Mac miniを使用しました。スクリプトで操作ボタンをクリックし、マウスボタンを離してから最後のファイルが書き込まれるまでを計測しました。FinderとRustyFilesは1台のMac miniで、muCommanderは同じモデルの別のMac miniで、日を分けてテストしました。いずれもmacOS 26.6.2です。同じモデルの2台目のMacでFinderのテストを繰り返したところ、すべての作業で5〜9%速くなりました。Finderの評価は僅差です。2回目または4回目を除くとCではなくDになり、1回ずつ除いたスコアは49.1〜54.5でした。Finderの計測時間に20%の差があっても、残り2つの評価は変わりません。ZIPはMac標準のzipコマンドで展開できる形式にしました。muCommanderでは、内容は同じでタイムスタンプを変えて、もう一度圧縮しました。使用したフォルダはLinux 6.12のソースコードで、5,758個のフォルダに86,602個のファイルが入っており、容量は1.48 GBです。一度に転送するファイルとしては、小さなファイルがかなり多い構成です。コピーでは、空の2台目のディスクイメージにフォルダをドラッグし、手を離してから計測しました。圧縮では、Finderの「圧縮」、RustyFilesの「ZIPに圧縮」、またはmuCommanderのPackボタンを選んでから計測しました。展開では、Finderの「開く」、RustyFilesの「スマートに展開」、またはmuCommanderのUnpackボタンを選んでから計測しました。最後のファイルが書き込まれた時点で計測を終えました。準備、メニュー操作、完了したファイルの確認にかかった時間は含みません。3つすべてのテストでウィンドウの確認を行いましたが、その所要時間は記録していません。他のプログラムによるプロセッサ使用量が異なったため、FinderとRustyFilesの最初の展開テストをやり直しました。1、3、5回目はFinderから先にテストしました。1回目のFinderのテスト中は他のプログラムがMacのプロセッサを17.2%使用し、RustyFilesのテスト中は4.0%使用していました。RustyFilesの圧縮時間は5回で2.6〜5.9秒とばらつきました。理由はわかりません。1、2回目は、どちらのアプリも後半の回より展開に時間がかかりました。最初の展開では、両アプリとも再テストの結果を採用しました。表示している時間は、採用した各回の中央値です。"
+    },
+    "orig:finder:perf.limits": {
+      "h": "9a25af558830",
+      "t": "ファイル名、サイズ、内容、実行可能属性を確認しました。日付、その他のアクセス権、拡張属性は比較していません。Finderは起動した状態でした。RustyFilesは各回で新たに起動し、サインアウト状態、初期設定のまま、アップデートの確認をオフにして使いました。Finderの展開時間には、アーカイブユーティリティの起動時間が含まれます。RustyFilesで展開するには、メニュー操作がもう1回必要です。どちらのアプリもメニュー操作の時間は計測に含めていません。別途、muCommanderで10件のファイルコピーを試したところ、すべて途中で止まりました。原因はわからないため、評価は付けていません。"
+    },
+    "orig:finder:perf.evidence": {
+      "h": "de8f07005af5",
+      "t": "すべての計測結果を見る"
+    },
     "cmp:finder:gridIntro": {
-      "h": "fe3188815c8d",
-      "t": "3つすべてが日常の作業をカバーします。**RustyFiles は一度に大量のファイルを扱うのに優れています。muCommander は2つのフォルダ間でファイルを動かしたりサーバーに接続したりするのに優れています。Finder は iCloud や Mac の残りとの連携が優れています。**"
+      "h": "fb968685acaa",
+      "t": "3つとも日常的な作業に使えます。\n\n**一度に大量のファイルを扱うなら、RustyFilesが便利です。** muCommanderは**2つのフォルダ間でファイルを移動したり、サーバーに接続したりするのに向いています**。Finderは**iCloudやMacのほかの機能との連携に優れています**。"
     },
     "cmp:finder:takeaway": {
       "h": "5b01223a60a1",

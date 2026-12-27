@@ -204,17 +204,20 @@ export const sibelius: GuideData = {
       },
     ],
   },
+  gridIntro:
+    "**All three cover core notation, linked parts and PDF export**, though Sibelius holds back PDF, audio, MIDI and MusicXML export for paid editions.\n\nMuseScore Studio and LilyPond remove the eight-stave limit for free, while neither can open a native Sibelius file directly.",
   feedback: [
     {
       name: "Sibelius",
-      love: "**One musician found Sibelius easier to use** after years of working in Finale.",
+      love: "**Composers value how well it handles heavy rewrites.** One used it across four musicals in rehearsal, and another found it easier than Finale.",
       miss: "**Moving a score can be difficult.** One musician reported trouble exchanging MusicXML files between Sibelius and MuseScore in both directions.",
       quotes: [
         {
-          text: "I found Sibelius much easier to use",
-          emphasis: "much easier to use",
-          source: "Hacker News, 2024, after years with Finale",
-          href: "https://news.ycombinator.com/item?id=41364103",
+          text: "Sibelius was wonderful to use during those rigorous rehearsal schedules.",
+          emphasis:
+            "wonderful to use during those rigorous rehearsal schedules",
+          source: "Conrad Askland, 2021, on four musicals",
+          href: "https://conradaskland.com/why-i-use-sibelius-notation-software/",
         },
         {
           text: "Trying to read a score exported from Musescore as MusicXML in Sibelius or vice versa feels worse than switching between Microsoft Office and other ostensibly compatible formats.",
@@ -228,6 +231,20 @@ export const sibelius: GuideData = {
       name: "MuseScore Studio",
       love: "**People love that MuseScore Studio is free and good enough to replace paid notation software.**",
       miss: "**They miss smoother note entry.**",
+      quotes: [
+        {
+          text: "I tried it first and then said, well, let me try the commercial products, they MUST be better, right? But for what I need, I actually like MuseScore better and went back to it",
+          emphasis: "for what I need, I actually like MuseScore better",
+          source: "Mastodon, 2026",
+          href: "https://hachyderm.io/@constantorbit/117102052943709235",
+        },
+        {
+          text: "…muse score is incredibly stubborn about making sure that you have exactly the number of notes and durations in each bar.",
+          emphasis: "incredibly stubborn about making sure",
+          source: "Hacker News, 2022",
+          href: "https://news.ycombinator.com/item?id=33992469",
+        },
+      ],
     },
   ],
   questions: [
@@ -281,7 +298,7 @@ export const sibelius: GuideData = {
     ],
   ],
   takeaway:
-    "**Choose MuseScore Studio if you teach, arrange for a school or community group, or write for more than eight staves** and don’t want to pay for it. Starting a new piece there is the easy way in.\n\nChoose LilyPond with Frescobaldi if you are happy to type your music as text, revise one file many times, and care most about how the printed score and parts look. It is a real change from clicking notes in Sibelius, not a lookalike.\n\nIt suits new scores better than old ones, because most of the scores we moved into it needed repairs.\n\nStay with Sibelius if a publisher, copyist or ensemble expects Sibelius files, or your parts are already approved and in rehearsal. Neither free app opens Sibelius files.\n\nKeep Sibelius for a while if you have a shelf of old scores. Export each one to MusicXML while you still have a paid edition, and to PDF too if your edition can.",
+    "**Choose MuseScore Studio if you teach, arrange for a school or community group, or write for more than eight staves** without paying. Starting a new piece there is the easiest way in.\n\n**Choose LilyPond with Frescobaldi if you’re happy typing music as text** and care most about the printed page. It suits new scores better than old ones, because most scores we moved into it needed repairs.\n\n**Stay with Sibelius if a publisher, copyist or ensemble expects Sibelius files**, or your parts are already in rehearsal. Neither free app opens Sibelius files.\n\nKeep Sibelius long enough to export older scores to MusicXML while you still have a paid edition, and save PDFs too if your edition allows it.",
   method:
     "Sibelius is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.\n\nSibelius, MuseScore Studio and LilyPond were compared on what each can do, what people say about them, what they cost and how actively the two free choices are developed. LilyPond and Frescobaldi share one row, so a month counts when either of them had a release.\n\nFeature marks come from using MuseScore Studio, from its source code and from both makers’ help pages. Apart from the MusicXML test described below, the LilyPond and Frescobaldi marks were read from their manuals, guides and source.\n\nFor the pictures, we opened a Bach chorale and a Chopin prelude in Frescobaldi on Linux. We haven’t tried the other rows ourselves, so no row is marked as tested for them. We found no parallels check in Frescobaldi’s feature list or in the LilyPond and Frescobaldi manuals and code we searched.\n\nWe leave out App Store reviews of Sibelius’s iPhone and iPad app. Complaints that are only about musescore.com, a separate site, aren’t counted against MuseScore Studio.\n\nIn a command-line check, MuseScore Studio kept the transposed notes when it reopened its own short MusicXML score.\n\nWe put 20 MusicXML scores through LilyPond 2.24.4 on Linux, Debian’s package, not the newest version, and its converter, musicxml2ly. The scores are published OpenScore Lieder files (CC0 on GitHub), written in MuseScore; MuseScore Studio 4.7.8 exported them to MusicXML, not Sibelius.\n\nFrescobaldi imports MusicXML with the same musicxml2ly tool. We compared bars, parts, notes, keys, time signatures, words and dynamics with each MusicXML file by script, then looked at up to eight pages of each score that gave any.\n\nOne came out right. Fifteen had mistakes, and four gave no page because the converter stopped or wrote text LilyPond couldn’t read.\n\nIn three scores, dashed lines after words such as “cresc.” or “ritard.” were printed as trills. This tests moving a score in, not scores written in LilyPond.\n\nWe tested MuseScore Studio separately on a different set of scores. 8 of 12 medieval scores exported from Sibelius 7.5.1 as MusicXML kept their parts, measures, notes and lyrics in MuseScore Studio 4.7.8 on Linux. One score lost two lyric entries.\n\nMuseScore’s converter stopped on three other scores. When we told it to ignore score warnings, it changed some note lengths in all three and dropped 24 lyric entries in one.\n\nWe didn’t check layout, playback or sending edits back to Sibelius. Measuring Polyphony, edited and encoded by Karen Desmond, CC BY 3.0 US.\n\nWe compared the imported scores by reading them back as MusicXML. Small rounding differences counted as a match when the written rhythm stayed the same.",
   trial: sibeliusTrial,

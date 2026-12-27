@@ -28,6 +28,7 @@ export const posthog: AppGuide = {
       "**Moving your history takes more than a free account.** PostHog requires a paid plan to import Amplitude events, even though the import itself is free. You’ll need to rebuild saved charts and dashboards.",
     ],
   },
+  hideOriginalGallery: true,
   headline: "Will PostHog feel like home after Amplitude?",
   body: "**The charts will look familiar to Amplitude users.** The harder part is finding them among PostHog’s tools for recordings, errors and feature flags.",
   result:
@@ -110,7 +111,7 @@ export const posthog: AppGuide = {
         },
         {
           text: [
-            "Our picture below is PostHog’s own results screen, running locally on made-up sample data: the original checkout converted at 25.00%, a one-step variant at 32.95% and an express variant at 29.55%. The figures illustrate the screen, not real shoppers.",
+            "The picture shows PostHog’s own results screen, running locally on made-up sample data: the original checkout converted at 25.00%, a one-step variant at 32.95% and an express variant at 29.55%. The figures illustrate the screen, not real shoppers.",
           ],
         },
         {
@@ -192,6 +193,23 @@ export const posthog: AppGuide = {
     ],
   ],
   notes: {
+    "event-charts":
+      "Amplitude and PostHog chart how often an event happens over time and break it down by a property. Amplitude\u2019s free plan saves up to ten charts.",
+    dashboards:
+      "Amplitude and PostHog keep several charts together on one page you can share with teammates. In Amplitude, public links for people without an account need a Startups, Growth or Enterprise plan.",
+    "conversion-funnels":
+      "Match the step order and time window before comparing rates.",
+    "retention-windows": "Amplitude and PostHog both have retention charts.",
+    "export-data":
+      "Amplitude and PostHog export a chart\u2019s numbers as a CSV file.",
+    "user-paths":
+      "Amplitude calls this Journeys. PostHog\u2019s free plan has basic paths. Advanced path features, such as grouping similar pages, need the paid plan.",
+    "session-replay":
+      "No app here can replay a visit from before you turned recording on.",
+    "feature-flags":
+      "Amplitude and PostHog include feature flags on their free plans.",
+    "replay-masking":
+      "Check text and form fields separately before you record a form. Both PostHog and Amplitude mask what people type into forms by default, while other text on the page can still appear.",
     "behavioral-cohorts":
       "Amplitude leaves saved behavioral cohorts out of its free plan. Plus includes 20.",
     "error-tracking":

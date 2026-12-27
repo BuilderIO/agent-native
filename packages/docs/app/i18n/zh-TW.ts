@@ -3,7 +3,7 @@ export { default as modBenefits } from "./guides/zh-TW/mod-benefits.json";
 const messages = {
   alternatives: {
     intro:
-      "尋找適合工作的工具，了解轉換工具後有哪些變化，以及能透過模組新增哪些功能。",
+      "哪款應用程式能取代你目前用的工具？比較功能和支援的檔案格式，看看哪些操作需要調整。",
     linkTitle: "{{product}} 的替代方案",
     hub: "開放原始碼替代方案",
     title: "{{product}} 的開放原始碼替代方案",
@@ -131,7 +131,7 @@ const messages = {
     modsWhat: {
       heading: "讓應用程式照你的方式運作",
       intro:
-        "模組可以為應用程式新增功能或改變外觀。在下方取得一個，或告訴你的 AI 代理程式你想要什麼。",
+        "想給照片多留一點空間，或在編輯器中加入新工具？從下方挑選模組，或請 AI 代理程式幫你製作。",
       all: "全部",
       title: "用模組自訂開放原始碼應用程式",
       body: "加入別人製作的模組，或描述你想要的變更，讓代理程式來完成。你可以隨時移除模組，也可以分享自己的模組供他人使用。「應用程式與模組」中的許多免費開源應用程式都支援模組。",
@@ -1184,7 +1184,8 @@ const messages = {
     apps: "應用程式",
     reviewHeading: "{{app}} 評測",
     reviews: "評測",
-    intro: "瀏覽免費應用程式（大多數開源），看看哪些可以用模組修改。",
+    intro:
+      "搜尋你目前使用的應用程式，找出免費替代方案。大多數是開放原始碼軟體，許多還能透過模組新增功能。",
     search: "搜尋應用程式",
     results: "結果",
     more: "更多應用程式",
@@ -1403,9 +1404,6 @@ const messages = {
       "這 {{total}} 則心得中有 {{mobile}} 則來自 iPhone 和 iPad 版使用者。",
     noneFound: "我們沒有找到可供評分的親身使用心得。",
     threeRecent: "我們只找到三則近期的親身使用心得，不足以評分。",
-    fiveRecent: "我們只找到五則近期的親身使用心得，不足以評分。",
-    graphvizSearch:
-      "我們找到了關於 Graphviz 的評價，但沒有找到近期親自使用這款網頁編輯器的使用者心得。",
     designSearch:
       "我們沒有找到 Agent-Native 團隊以外的使用者近期分享的親身使用心得。",
     noReports: "此樣本中沒有計入任何使用者貼文。",

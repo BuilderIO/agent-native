@@ -1,16 +1,16 @@
 {
   "units": {
     "alt:premiere-pro:lead": {
-      "h": "3e3226a6e695",
-      "t": "**最好在项目之间换掉 Premiere Pro，别等到客户改稿改到一半。**这里的三款免费剪辑软件都无法打开我们的 Premiere 项目，所以真正要考虑的是，您愿意重做多少剪辑内容。"
+      "h": "9441d530a01b",
+      "t": "**不重做已经开始的剪辑，也能离开 Premiere Pro 吗？** Kdenlive、FilmCraft 和 Shotcut 都是免费的，但客户可能仍会要求 Premiere 项目文件，或发给您 After Effects 图形素材。"
     },
     "alt:premiere-pro:overview": {
       "h": "619baea61f35",
       "t": "**如果您要从头制作并亲自完成访谈或纪录片，Kdenlive 很合适**；如果您制作短视频，FilmCraft 用起来最像 Premiere；如果只是剪辑不同来源的素材，Shotcut 也能胜任。"
     },
     "alt:premiere-pro:orig.intro": {
-      "h": "660dfae219b4",
-      "t": "Premiere Pro 是 Adobe 面向 Mac 和 Windows 的订阅制视频编辑软件。"
+      "h": "c3d57f729583",
+      "t": "Premiere Pro 是 Adobe 面向 Mac 和 Windows 的订阅制视频编辑器。**它可以直接连接 After Effects**，而我们在这里介绍的免费编辑器中没有发现类似功能。"
     },
     "alt:premiere-pro:orig.slides[0].alt": {
       "h": "7618132e1906",
@@ -81,12 +81,12 @@
       "t": "Hacker News，2023"
     },
     "alt:premiere-pro:orig.rev.q[1].text": {
-      "h": "2cf0246ffe8e",
-      "t": "我用 Kdenlive 丢失工作的情况明显少于用 Premiere Pro 时"
+      "h": "b3f346e96c82",
+      "t": "只有在您需要与其他使用 Premiere 的人协作时，才有理由使用 Premiere。"
     },
     "alt:premiere-pro:orig.rev.q[1].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News，2026"
+      "h": "f1b9c95dd8d8",
+      "t": "DVXuser，2025"
     },
     "alt:premiere-pro:orig.rev.q[2].text": {
       "h": "4b1be11a0c64",
@@ -113,8 +113,8 @@
       "t": "没有 Premiere 的人能收到我的剪辑项目吗？"
     },
     "alt:premiere-pro:orig.rev.qa[0].a": {
-      "h": "92ce1e12d98a",
-      "t": "Adobe 列出了 Final Cut Pro XML、AAF 和 OpenTimelineIO 导出格式。请先确认对方编辑人员接受哪种格式，并一并发送媒体文件和参考影片。"
+      "h": "8c3d461caab5",
+      "t": "**可以，导出为 Final Cut Pro XML、AAF 或 OpenTimelineIO。** 先问清楚对方编辑器支持哪种格式，也一并发送媒体文件和参考视频。"
     },
     "alt:premiere-pro:orig.rev.qa[0].sources[0]": {
       "h": "b141594ec515",
@@ -125,8 +125,8 @@
       "t": "$22.99 能买一个月的 Premiere 吗？"
     },
     "alt:premiere-pro:orig.rev.qa[1].a": {
-      "h": "429376aeb678",
-      "t": "不能。这个价格对应的是按月计费的年度方案。"
+      "h": "21eb5f98e99c",
+      "t": "**不行。** 这个价格对应按月付款的年度方案。"
     },
     "alt:premiere-pro:orig.rev.qa[1].sources[0]": {
       "h": "73d3dddc1a7e",
@@ -181,8 +181,8 @@
       "t": "**手册介绍了多机位剪辑和代理文件。**手册说明了如何在播放时切换摄像机，以及如何使用大型片段的轻量副本进行剪辑。我们没有测试这两项功能。"
     },
     "alt:premiere-pro:app:kdenlive.rev.good[1]": {
-      "h": "7afd95d3d1e9",
-      "t": "**可将常用内容集中管理。**手册介绍了如何将一个序列放入另一个序列中，这样重复使用的片头只需编辑一次。"
+      "h": "89dd70fbf3a7",
+      "t": "**可重复使用的片段集中在一处。** 您可以把一个序列放进另一个序列中，这样，重复使用的片头只需编辑一次。"
     },
     "alt:premiere-pro:app:kdenlive.rev.good[2]": {
       "h": "d39270e85c35",
@@ -193,12 +193,12 @@
       "t": "**迁移 Premiere 剪辑项目后需要修复问题。**Kdenlive 无法打开我们的 Premiere 项目；导出的时间线也有标题缺失或画面大小改变的情况，因此更适合制作新项目。"
     },
     "alt:premiere-pro:app:kdenlive.rev.bad[1]": {
-      "h": "e56b5aa61b5a",
-      "t": "**语音转文字需要配置，在 Mac 上尤其如此。**Kdenlive 手册要求安装 Python 和语音模型。手册提供了 Windows 和 Linux 的 Python 安装说明，但没有 Mac 版。"
+      "h": "1fd138027b46",
+      "t": "**语音转文字需要一些设置，在 Mac 上尤其如此。** Kdenlive 需要 Python 和语音模型。Windows 和 Linux 有 Python 安装说明，但 Mac 没有。"
     },
     "alt:premiere-pro:app:kdenlive.rev.q[0].text": {
-      "h": "6eca5aee47c4",
-      "t": "我确实想用 Kdenlive，但从 Shotcut 转过来后，发现它的界面没那么好上手，尤其是时间线的操作……"
+      "h": "c94c2a300795",
+      "t": "Linux 上的 Kdenlive 基本还可以，但即使只添加最基础的效果，在预览窗口中拖动时间轴或正常播放时也会卡得像幻灯片。"
     },
     "alt:premiere-pro:app:kdenlive.rev.q[0].source": {
       "h": "dd17cd69c905",
@@ -225,8 +225,8 @@
       "t": "把 Kdenlive 项目发给 FilmCraft 时，能保留标题吗？"
     },
     "alt:premiere-pro:app:kdenlive.rev.qa[0].a": {
-      "h": "778547134320",
-      "t": "请做好重做标题的准备。FilmCraft 保留了 Kdenlive OpenTimelineIO 导出文件中的剪辑和音乐，但标题没有保留下来。"
+      "h": "f46391fdb6c7",
+      "t": "**请做好重做的准备。** FilmCraft 保留了从 Kdenlive 导出的 OpenTimelineIO 文件中的剪辑和音乐，但标题没有保留下来。"
     },
     "alt:premiere-pro:app:kdenlive.rev.qa[0].sources[0]": {
       "h": "81deb1a70197",
@@ -241,8 +241,8 @@
       "t": "我能在 Kdenlive 中单独抠出一个人吗？"
     },
     "alt:premiere-pro:app:kdenlive.rev.qa[1].a": {
-      "h": "404651ed9732",
-      "t": "Kdenlive 的手册介绍了如何使用 Object Mask 选择主体。此功能需要安装 Python 和单独的下载内容。\n\n我们还没有试过。"
+      "h": "d8cccf878af9",
+      "t": "**可以，使用 Object Mask 即可。** 选中主体后，Kdenlive 会生成蒙版。此功能需要 Python 和单独下载。\n\n我们还没有试用。"
     },
     "alt:premiere-pro:app:kdenlive.rev.qa[1].sources[0]": {
       "h": "6b02179939c2",
@@ -297,12 +297,12 @@
       "t": "在这三款软件中，FilmCraft 用起来最像 Premiere，不过开发者仍称它为 alpha 版。"
     },
     "alt:premiere-pro:app:filmcraft.rev.good[0]": {
-      "h": "8402afe8dfe3",
-      "t": "**用键盘修剪。** FilmCraft 手册列出了用于波纹修剪的 Q 和 W，并介绍了一个可同时显示剪辑两侧画面的监视器。"
+      "h": "e5604bd93f7a",
+      "t": "**用键盘修剪片段。** Q 和 W 可执行波纹修剪，监视器会显示剪辑点两侧的画面。"
     },
     "alt:premiere-pro:app:filmcraft.rev.good[1]": {
-      "h": "706dce7a2b80",
-      "t": "**可以在旁白下方播放音乐。** 开发者介绍说，混音器可以在播放时录制推子操作，之后您可以再进行调整。"
+      "h": "5040a14c1633",
+      "t": "**可以在旁白下方播放音乐。** 混音器会在播放时录下推子调节，因此您可以之后再调整。我们还没有录制混音。"
     },
     "alt:premiere-pro:app:filmcraft.rev.good[2]": {
       "h": "9dbd6af5f5aa",
@@ -313,12 +313,12 @@
       "t": "**接手剪辑前先检查素材。** FilmCraft 打开了我们从 Premiere 导出的时间线，但无法找到其中任何一个项目的素材。"
     },
     "alt:premiere-pro:app:filmcraft.rev.bad[1]": {
-      "h": "e35f19a6f322",
-      "t": "**目前还没有自动字幕功能。** FilmCraft 无法将语音转换为文字。开发者介绍说，后续测试版会加入自动转录功能。"
+      "h": "a13362c0c748",
+      "t": "**目前还没有自动字幕。** FilmCraft 无法将语音转成文字。自动转录功能只在后续测试版本中提供。"
     },
     "alt:premiere-pro:app:filmcraft.rev.bad[2]": {
-      "h": "c1acd808e0a5",
-      "t": "**依赖插件的效果无法保留。** 开发者表示，软件无法加载 VST3、Audio Units 或 OpenFX 插件，因此请为依赖这些插件的镜头保留一份完成版。"
+      "h": "04a52f875d88",
+      "t": "**依赖插件的效果无法保留。** FilmCraft 无法加载 VST3、Audio Units 或 OpenFX 插件，因此，请为任何依赖这些插件的镜头保留一份成片。"
     },
     "alt:premiere-pro:app:filmcraft.rev.q[0].text": {
       "h": "59e0fe01512f",
@@ -341,8 +341,8 @@
       "t": "FilmCraft 能只导入 Premiere 项目的一部分吗？"
     },
     "alt:premiere-pro:app:filmcraft.rev.qa[0].a": {
-      "h": "06ab291013d1",
-      "t": "**还不能。** 开发者介绍说，后续测试版会支持部分导入，但字幕和一些效果不会包含在内。\n\n我们还没有试过。"
+      "h": "6c2f9763dc0a",
+      "t": "**目前还不行。** 后续测试版本支持部分导入，但字幕和部分效果不会导入。\n\n我们还没有试用。"
     },
     "alt:premiere-pro:app:filmcraft.rev.qa[0].sources[0]": {
       "h": "4b2f302570f7",
@@ -357,8 +357,8 @@
       "t": "为什么 FilmCraft 导出的视频没有字幕？"
     },
     "alt:premiere-pro:app:filmcraft.rev.qa[1].a": {
-      "h": "2a8871762782",
-      "t": "更改格式可能会将 Captions 重置为 None，即使预览中仍能看到文字。选择格式后，请选 Burn Captions Into Video 或 Create Sidecar File。"
+      "h": "723397bf968c",
+      "t": "**更改格式可能会将 Captions 重置为 None**，即使预览中仍显示文字。选好格式后，请选择 Burn Captions Into Video 或 Create Sidecar File。"
     },
     "alt:premiere-pro:app:filmcraft.rev.qa[1].sources[0]": {
       "h": "81b4002b292b",
@@ -409,20 +409,20 @@
       "t": "Shotcut 更适合新项目，而不是旧项目，因为它无法导入我们的 Premiere 项目，也无法导入可编辑的时间线。"
     },
     "alt:premiere-pro:app:shotcut.rev.good[0]": {
-      "h": "92fa83feb999",
-      "t": "**无需导入即可处理不同素材。** Shotcut 的开发者表示，软件支持多种音频和视频格式，也可以在同一条时间线上混用不同尺寸和帧率的素材。"
+      "h": "9a73536d6e0d",
+      "t": "**无需导入步骤，就能处理不同格式的素材。** Shotcut 支持多种音频和视频格式，您还可以在同一时间线上混用不同尺寸和帧率的素材。"
     },
     "alt:premiere-pro:app:shotcut.rev.good[1]": {
-      "h": "8e2218cefdc9",
-      "t": "**添加字幕无需安装额外软件。** Shotcut 文档介绍了可在应用内下载的语音模型，比起 Kdenlive 的 Python 设置，操作更简单。"
+      "h": "2e33fd6fe3e9",
+      "t": "**字幕无需安装额外软件。** 您可以在 Shotcut 中下载语音模型，设置比 Kdenlive 的 Python 环境更简单。我们还没有试用。"
     },
     "alt:premiere-pro:app:shotcut.rev.bad[0]": {
       "h": "7b66cd93d23b",
       "t": "**简单任务也需要花些时间学习。** 文字、大小和位置都通过滤镜设置，有评测者表示，滤镜需要花些时间学习。他们建议，像模糊人脸这类任务可以快速搜索 YouTube。"
     },
     "alt:premiere-pro:app:shotcut.rev.bad[1]": {
-      "h": "b550da8d040c",
-      "t": "**剪辑列表不够完整，难以交接。** Shotcut 指南表示，它的剪辑决策列表 (EDL) 只包含一条视频轨道，通常不包含标题、效果和颜色调整。"
+      "h": "e0bdf42616f8",
+      "t": "**它的剪辑列表太简单，不适合交接。** Shotcut 的剪辑决策列表（EDL）只包含一个视频轨道，通常不包含标题、效果和调色调整。"
     },
     "alt:premiere-pro:app:shotcut.rev.q[0].text": {
       "h": "977b5d63b7e2",
@@ -461,8 +461,8 @@
       "t": "我可以把 Premiere 序列转到 Shotcut 吗？"
     },
     "alt:premiere-pro:app:shotcut.rev.qa[0].a": {
-      "h": "b3e2d20ef8e3",
-      "t": "不可以。Shotcut 没有 Premiere 项目导入器，我们试过的项目也都无法打开。\n\n您可以修剪导出的视频，但不会有独立轨道。"
+      "h": "8338b4319e76",
+      "t": "**不行。** Shotcut 没有 Premiere 项目导入器，我们试过的项目也都无法打开。\n\n您可以修剪导出的视频，但不会有独立轨道。"
     },
     "alt:premiere-pro:app:shotcut.rev.qa[0].sources[0]": {
       "h": "277a9a0369ec",
@@ -477,8 +477,8 @@
       "t": "如何在 Shotcut 中降低对话下方的音乐音量？"
     },
     "alt:premiere-pro:app:shotcut.rev.qa[1].a": {
-      "h": "1ea84f0671c3",
-      "t": "Shotcut 指南建议将人声轨道放在音乐轨道上方，然后在音乐轨道的 Properties 中启用 Automatic Audio Ducking。您也可以逐点设置音量变化。"
+      "h": "2aa269291aba",
+      "t": "**把旁白轨道放在音乐上方**，然后在音乐轨道的 Properties 中开启 Automatic Audio Ducking。您也可以逐点设置音量变化。"
     },
     "alt:premiere-pro:app:shotcut.rev.qa[1].sources[0]": {
       "h": "d7315cfa746a",
@@ -537,8 +537,8 @@
       "t": "12 条中 0 条完整保留"
     },
     "alt:premiere-pro:compat.table.row[0].c[2]": {
-      "h": "e3993d57dd8b",
-      "t": "有九个序列打开后缺少字幕、缺少淡入淡出，或画面尺寸或位置不对。另外三个返回 Premiere 后画面变小了。"
+      "h": "46924ac6c67c",
+      "t": "打开的九个序列中，**有的标题丢失，有的淡入淡出效果丢失**，还有的画面尺寸或位置不对。另外三个导回 Premiere 后，画面都变小了。"
     },
     "alt:premiere-pro:compat.table.row[1].c[0]": {
       "h": "74e8477e28e0",
@@ -549,8 +549,8 @@
       "t": "12 条中 0 条完整保留"
     },
     "alt:premiere-pro:compat.table.row[1].c[2]": {
-      "h": "4c127e06c3fb",
-      "t": "FilmCraft 打开了导出的时间线，但无法关联素材。"
+      "h": "a6715a8691a7",
+      "t": "FilmCraft 打开了导出的时间线，但**无法关联素材**。"
     },
     "alt:premiere-pro:compat.table.row[2].c[0]": {
       "h": "4beec00edd4a",
@@ -576,29 +576,105 @@
       "h": "ccb21f20e016",
       "t": "Kevin MacLeod"
     },
+    "orig:premiere-pro:plans": {
+      "h": "f4c5c7565026",
+      "t": "在美国，Premiere Pro 年付月缴方案每月 $22.99。信息核实于 2026 年 12 月。"
+    },
+    "orig:premiere-pro:guideLink": {
+      "h": "ed6a983614e9",
+      "t": "2027 年最佳免费 Premiere Pro 替代软件"
+    },
+    "orig:premiere-pro:slides[0].alt": {
+      "h": "7618132e1906",
+      "t": "Premiere Pro 中打开的北极挪威旅行影片"
+    },
+    "orig:premiere-pro:slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "orig:premiere-pro:slides[1].alt": {
+      "h": "1693b5ce7883",
+      "t": "Premiere Pro 的调色工具，旁边是一处结冰的瀑布"
+    },
+    "orig:premiere-pro:slides[1].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "orig:premiere-pro:slides[2].alt": {
+      "h": "2a7e28e7e66e",
+      "t": "Premiere Pro 中显示《钢铁之泪》片段字幕的界面"
+    },
+    "orig:premiere-pro:slides[2].credit.text": {
+      "h": "1e549c5316aa",
+      "t": "(CC) Blender Foundation"
+    },
+    "orig:premiere-pro:slides[3].alt": {
+      "h": "3326713c8e62",
+      "t": "Premiere Pro 中打开的音频混音器"
+    },
+    "orig:premiere-pro:slides[3].credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "orig:premiere-pro:slides[3].credit[1]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "orig:premiere-pro:ch[0].fit": {
+      "h": "fb2893e3e94f",
+      "t": "适合在 Linux 上使用完整的剪辑软件"
+    },
+    "orig:premiere-pro:ch[1].fit": {
+      "h": "766c3c92273a",
+      "t": "适合剪辑长录音且不损失画质"
+    },
+    "orig:premiere-pro:st:filmcraft-vertical.heading": {
+      "h": "228118e75f65",
+      "t": "标题和主体都能完整显示在手机屏幕上吗？"
+    },
+    "orig:premiere-pro:st:filmcraft-vertical.body": {
+      "h": "91355b06c92b",
+      "t": "**把宽画面填满竖屏画幅，会裁掉约三分之二的画面宽度。**在 FilmCraft 中，竖屏工作区可以显示标题是否仍能完整呈现。开发者称自动重构画面只是近似处理，因此请检查主体是否始终在画面内。"
+    },
+    "orig:premiere-pro:st:filmcraft-vertical.img[0].alt": {
+      "h": "f67b3716fdb5",
+      "t": "FilmCraft 中的竖屏极光视频，带有三行标题"
+    },
+    "orig:premiere-pro:st:filmcraft-vertical.credit[0]": {
+      "h": "8c91b740e64f",
+      "t": "欧洲航天局"
+    },
+    "orig:premiere-pro:st:filmcraft-vertical.credit[1]": {
+      "h": "d03502c43d74",
+      "t": "，"
+    },
+    "orig:premiere-pro:st:filmcraft-vertical.credit[2]": {
+      "h": "19a208e5c570",
+      "t": "CC BY-SA 3.0 IGO"
+    },
     "cmp:premiere-pro:takeaway": {
-      "h": "e7ffbc3a89cd",
-      "t": "如果客户需要你交回可编辑的 Premiere 项目，或者你还要在 After Effects 中修改图形，请继续使用 Premiere Pro。\n\n**如果要开始制作一部由你自己完成的新访谈片或纪录片，请选 Kdenlive。** 它的色轮就在示波器旁边，手册也介绍了如何使用素材的轻量副本进行剪辑。\n\n请预留时间设置语音识别。\n\n如果你熟悉 Premiere 的布局，制作的是短视频，可以试试 FilmCraft。正式赶工前，先用自己的素材检查完整导出效果。\n\n如果要剪辑来自不同素材的简单片段，请选 Shotcut。它的文档介绍了如何在同一条时间线上组合不同帧率和尺寸的素材。\n\n请计划交付成片。"
+      "h": "0822dd28cda2",
+      "t": "如果客户希望收到可编辑的 Premiere 项目，或者您仍在 After Effects 中修改图形，请继续使用 Premiere Pro。这三款免费剪辑软件都无法打开我们的 Premiere 项目，因此请在项目之间切换，不要在客户修改工作进行到一半时换软件。\n\n**如果是新的采访或纪录片，而且您会自己完成剪辑，可以选择 Kdenlive。**它的色轮和示波器并排显示，手册还介绍了如何使用素材的轻量副本进行剪辑。\n\n请预留时间设置语音识别。\n\n如果您熟悉 Premiere 的布局，并且制作的是短视频，可以试试 FilmCraft。把自己的素材完整导出检查一遍，再放心用它赶截止日期。\n\n如果要用混合素材进行简单剪辑，可以选择 Shotcut。它的文档介绍了如何在同一条时间线上组合不同帧率和尺寸的素材。\n\n计划好交付一支成片。"
     },
     "cmp:premiere-pro:method": {
-      "h": "f9fc2afb262e",
-      "t": "我们在 Mac 上用 Premiere Pro 27.0.1、Kdenlive 26.12、独立版 FilmCraft 0.21.1 Mac 应用和 Shotcut 26.11.15 打开了同一批通过脚本制作的剪辑。画面使用了电影自带的字幕，FilmCraft 的剪辑画面和图片展示的是 Mac 应用。\n\n重置为 None 的字幕设置出现在 Mac 应用中。我们只在 Linux 上尝试了用 Shotcut 打开 Premiere 项目，而 Shotcut 没有对应的导入器。\n\n我们在 Premiere 中尝试了语音转录、SRT 文件、颜色控制、关键帧和单帧蒙版；在 Kdenlive 中尝试了颜色控制；在独立版 FilmCraft Mac 应用中尝试了 SRT 编辑和导出。Get 会安装 FilmCraft 0.21.1 的网页版。\n\n我们在 Mac 上的 Chrome 中、桌面应用之外运行了它。FilmCraft 的兼容性评分针对原生 Premiere 项目。\n\n我们检查了网页版 0.21.1 的导入器，并在 macOS 26.6.2 上尝试了三个公开的 .prproj 文件。该格式不受支持，应用在任何片段出现前就拒绝了全部三个文件。\n\nKdenlive 的评分也针对原生 Premiere 项目。Kdenlive 26.12.0 在 macOS 26.6.2 上拒绝了同类文件：三个为文件转换器发布的项目，使用的是我们自己的替代素材。\n\n一个 Kdenlive 项目和一部视频都能正常打开。下面的时间线传递测试不计入兼容性评分。\n\n我们使用公开的视频片段规划了 20 条不同的时间线，并用脚本制作出来。按预先设定的顺序，我们从 Premiere Pro 导出时间线并测试了前 12 条。\n\nFilmCraft 和 Kdenlive 使用的是相同的 12 条时间线。它们不是从其他人那里下载的项目。\n\n这 12 条时间线没有一条能在 FilmCraft 网页版中正确打开：时间线可以打开，但片段仍然缺失，即使用 FilmCraft 的 Locate 命令查找素材后也是如此。你可以逐个手动替换缺失的镜头。\n\nFilmCraft 有两个相关命令。其中一个项目的第三个镜头使用 From Bin 后从片段开头开始，而不是从 16 秒处开始；使用 Match Frame 时，我们在应用中逐个设置位置后，四个镜头都正确了。对于 Kdenlive，我们在每条时间线打开后立即将其与 Premiere 中的画面进行比较。\n\n其中九条一打开就已显示错误，因此判定失败，没有再用 Premiere 打开。对于其他几条，我们在 Mac 上的 Kdenlive 窗口中移动了一个剪辑点，导出时间线，然后再次在 Premiere 中打开。\n\n如果还能看到其他任何变化，就判定失败。只有在文件内部才能发现的差异不计入。\n\nAI 模型对画面进行了比较。我们把 Kdenlive 的三个文件送回 Premiere。\n\nKdenlive 文件中的片段位置无法使用，即使在创建这些文件的 Mac 上也不行，因此我们得让 Premiere 重新定位片段。我们没有将此计为失败。\n\n这是在 Kdenlive 26.12.0 中使用我们 12 条时间线进行的 OpenTimelineIO 导入和导出测试。从 Premiere 导出的 12 条时间线，在 Kdenlive 中稍作编辑后，没有一条能正确返回。\n\nKdenlive 打开时，其中九条看起来就不对。五条缺少字幕，三条显示的画面更小且尺寸或位置不对，还有一条缺少淡入淡出。\n\n另外三条在 Kdenlive 中看起来正确，镜头、时间点和我们做的小改动都正确返回了。但回到 Premiere 后，它们的镜头比 Premiere 自己版本中的更小：其中两条时间线的所有镜头都变小了，第三条中的部分镜头变小了。\n\n我们检查了让 Premiere 重新定位片段是否导致了这个问题。并没有：从一开始就找到片段时，画面完全相同。\n\n我们给 FilmCraft 的时间线交换打了半分。在 Mac 上进行的脚本测试中，我们导入了自己制作的一个 8 秒 OpenTimelineIO 文件。\n\nFilmCraft 保留了 4 秒处的剪辑点，但无法关联两个片段，即使我们先加载了它们也是如此。这次测试没有检查回传 Premiere 的往返流程。\n\n这半分而非满分使 FilmCraft 在这里的功能评分从 B 降到了 C。FilmCraft 可以导入 SRT 字幕，并将其保存为单独的 SRT 文件。\n\n在网页版中，导出的 MP4 和 MOV 都保留了字幕和声音。其他功能是通过菜单和文档检查的。\n\n我们在 FilmCraft 和 Shotcut 中查看了示波器，并阅读了色轮相关说明。\n\nPremiere 导入了通过脚本制作的 XML 文件，也重新打开了自己导出的 AAF 和 OpenTimelineIO 文件。我们使用 FilmCraft 的命令行工具打开了一部从 Kdenlive 以 OpenTimelineIO 格式导出的短片。\n\n工具提示缺少字幕，并将三个无法识别的转场当作交叉淡化处理。Kdenlive 没有将颜色调整写入文件。\n\n另外，我们使用同一工具将一个 FilmCraft 剪辑导出为 XML 和 AAF，然后分别重新打开这两个文件。Premiere Pro 是其自有格式的参考，因此我们没有单独测试。\n\n这在总体评分中计为满分。我们没有可比较的计时数据。\n\n开发评分统计自发布以来有公开版本发布的完整月份占比，最多查看最近 12 个月。FilmCraft 目前只有一个完整月份的记录。\n\n我们无法核实 Premiere Pro 的完整发布历史。Kdenlive 没有代码变更图表，因为我们在 GitHub 上看到的公开代码库是一个镜像。"
+      "h": "7b357fdb6fbe",
+      "t": "我们在 Mac 上用 Premiere Pro 27.0.1、Kdenlive 26.12、独立版 FilmCraft 0.21.1 Mac 应用和 Shotcut 26.11.15，打开了由脚本制作的相同剪辑。图片使用影片自带的字幕，FilmCraft 的片段和图片展示的都是 Mac 应用。\n\n重置为 None 的字幕设置出现在 Mac 应用中。我们只在 Linux 上用 Shotcut 试过 Premiere 项目；Shotcut 没有可导入这些项目的功能。\n\n我们在 Premiere 中试了语音转录、SRT 文件、调色控件、关键帧和单帧遮罩；在 Kdenlive 中试了调色控件；在独立版 FilmCraft Mac 应用中试了 SRT 编辑和导出。Get 安装的是 FilmCraft 0.21.1 网页版。\n\n我们在 Mac 上的 Chrome 中、桌面应用之外运行了它。FilmCraft 的兼容性评级涵盖原生 Premiere 项目。\n\n我们检查了 0.21.1 网页版的导入器，并在 macOS 26.6.2 上试了三个公开的 .prproj 文件。该格式不受支持，应用在显示任何片段之前就拒绝了这三个文件。\n\nKdenlive 的评级也涵盖原生 Premiere 项目。Kdenlive 26.12.0 在 macOS 26.6.2 上也拒绝了同类文件：三个为文件转换器发布的项目，使用的是我们自己的替代素材。\n\n一个 Kdenlive 项目和一部影片都能正常打开。下面的时间线转移结果不计入兼容性。\n\n我们用公开的视频片段规划了 20 条不同的时间线，并通过脚本制作。按照预先设定的顺序，我们从 Premiere Pro 导出时间线并测试了前 12 条。\n\nFilmCraft 和 Kdenlive 收到的是相同的 12 条时间线。它们不是从其他人那里下载的项目。\n\n这 12 条时间线在 FilmCraft 网页版中没有一条能正确打开：时间线虽然打开了，但其中的片段仍然缺失，即使我们用 FilmCraft 的 Locate 命令查找素材也是如此。您可以手动逐个替换缺失的镜头。\n\nFilmCraft 有两个相关命令。其中一个项目的第三个镜头使用 From Bin 后，从片段开头开始播放，而不是从 16 秒处开始；设置好每个位置后，Match Frame 则正确处理了全部四个镜头。对于 Kdenlive，我们在每条时间线打开后，立即将它与 Premiere 中的画面进行比较。\n\n其中九条打开时看起来就不对，因此判定失败，我们没有再在 Premiere 中打开它们。对于其余项目，我们在 Mac 上的 Kdenlive 窗口中移动一个剪辑点，导出时间线，再次在 Premiere 中打开。\n\n如果在 Premiere 中能看到任何其他变化，就判定失败。只有在文件内部才能发现的差异不计入。\n\n我们用 AI 模型比较画面。我们把 Kdenlive 的三个文件导回了 Premiere。\n\nKdenlive 文件中的片段位置无法使用，即使是在创建这些文件的 Mac 上也不行，因此我们不得不再次指定 Premiere 中的片段位置。我们没有把这一点算作失败。\n\n这是我们用 12 条时间线在 Kdenlive 26.12.0 中进行的 OpenTimelineIO 导入和导出测试。从 Premiere 导出的 12 条时间线，在 Kdenlive 中进行小幅编辑后，没有一条能正确导回来。\n\nKdenlive 打开其中九条时，它们看起来就不对了。五条缺少标题，三条显示的画面较小且尺寸或位置不对，还有一条缺少淡入淡出效果。\n\n另外三条在 Kdenlive 中看起来正常，镜头、时间安排和我们所做的小幅编辑都正确地导回了 Premiere。不过，在 Premiere 中打开后，它们的镜头都比 Premiere 自己版本中的小：其中两条时间线的所有镜头都变小了，第三条中的部分镜头变小了。\n\n我们检查了这是否由重新指定 Premiere 片段位置造成。结果并非如此：从一开始就找到片段时，画面完全相同。\n\n我们给 FilmCraft 的时间线交换功能半分。在 Mac 上进行的脚本测试中，我们导入了一个自己制作的八秒 OpenTimelineIO 文件。\n\nFilmCraft 保留了四秒处的剪辑点，却无法关联两个片段，即使我们先加载了它们也是如此。本次测试没有检查是否能往返导入 Premiere。\n\nFilmCraft 得了半分而不是满分，因此它在这里的功能评级从 B 降到了 C。FilmCraft 可以导入 SRT 字幕，并将其另存为单独的 SRT 文件。\n\n在网页版中，导出的 MP4 和 MOV 都保留了字幕和声音。我们通过菜单和文档检查了其他功能。\n\n在 FilmCraft 和 Shotcut 中，我们查看了示波器，并阅读了色轮相关说明。\n\nPremiere 导入了脚本制作的 XML 文件，也重新打开了自己导出的 AAF 和 OpenTimelineIO 文件。我们使用 FilmCraft 的命令行工具，打开了一部从 Kdenlive 导出为 OpenTimelineIO 的短片。\n\n它报告标题缺失，并将三个无法识别的转场处理为交叉淡化。Kdenlive 没有把调色调整写入文件。\n\n另外，我们用同一工具将一条 FilmCraft 剪辑导出为 XML 和 AAF，并重新打开这两个文件。Premiere Pro 是其自身格式的参照，因此我们没有单独测试它。\n\n总体评分为满分。\n\n开发评分统计自发布以来有公开版本发布的完整月份占比，最多计算最近 12 个月。FilmCraft 目前只有一个完整月份的记录。\n\n我们无法核实 Premiere Pro 完整的版本发布历史。Kdenlive 没有代码更改图表，因为我们在 GitHub 上查看的公开版本只是一个镜像。"
     },
     "cmp:premiere-pro:row:multicam.note": {
-      "h": "8f03381872e9",
-      "t": "我们在 Shotcut 中没有找到多机位工具。开发者将其列为计划中的功能。"
+      "h": "798784fe5ecd",
+      "t": "我们没有在 Shotcut 中找到多机位工具。该功能已列入计划。"
     },
     "cmp:premiere-pro:row:captions.note": {
-      "h": "ad40082012f6",
-      "t": "Premiere 可以转录语音，但有些词需要修正。Kdenlive 的手册要求安装 Python 和语音模型，而且没有提供 Mac 版 Python 的安装说明。Shotcut 可在应用内下载模型。FilmCraft 需要你提供文字。开发者将自动字幕列为后续测试版本中的功能。"
+      "h": "c31de8c45bf2",
+      "t": "Premiere 可以转录语音，但有些词需要修正。Kdenlive 需要 Python 和语音模型，而且没有 Mac 版 Python 安装说明。Shotcut 可在应用内下载模型。FilmCraft 需要您手动输入文字，不过后续测试版本增加了自动字幕功能。"
     },
     "cmp:premiere-pro:row:cutout.note": {
-      "h": "d9a8be87661e",
-      "t": "Premiere 的 Object Mask 在一帧中勾勒出了人物轮廓。我们没有测试它能否在整个镜头中跟踪人物。Kdenlive 的手册要求安装 Python 和单独下载的组件。FilmCraft 没有此类工具。我们在 Shotcut 中没有找到自动抠像滤镜。"
+      "h": "51d59f75b12e",
+      "t": "Premiere 的 Object Mask 能在单帧中勾勒出人物。我们没有测试它能否在整个镜头中跟踪人物。Kdenlive 的 Object Mask 需要 Python 和单独下载。FilmCraft 没有这类工具。我们没有在 Shotcut 中找到自动抠像滤镜。"
     },
     "cmp:premiere-pro:row:steady.note": {
-      "h": "d83bdab4760b",
-      "t": "FilmCraft 的开发者称其防抖功能采用二维处理。依赖它之前，请先用自己的手持拍摄素材测试。"
+      "h": "9d2cf8b90f22",
+      "t": "FilmCraft 的稳定器只能进行二维校正。依赖它之前，请先用自己的手持拍摄素材测试。"
     },
     "cmp:premiere-pro:row:loudness.note": {
       "h": "59b573b2c034",
@@ -621,12 +697,12 @@
       "t": "Premiere 自己导出的 AAF 和 OpenTimelineIO 文件重新打开后都丢失了颜色信息，AAF 还丢失了字幕并改变了画面比例。从 Premiere 导出的 12 条时间线没有一条完整传回：FilmCraft 无法关联片段，Kdenlive 则丢失了字幕或淡入淡出效果，或改变了画面尺寸。Shotcut 的文档说明它可以导出包含基本剪辑列表的 EDL。"
     },
     "cmp:premiere-pro:row:prproj.note": {
-      "h": "f98399ce7ee3",
-      "t": "我们尝试的 Premiere 项目，没有一款免费编辑器能打开。FilmCraft 的开发者称后续测试版本支持部分导入，我们尚未测试该版本。"
+      "h": "59765e7ed5e4",
+      "t": "我们试过的三个免费编辑器都无法打开 Premiere 项目。后续 FilmCraft 测试版本支持部分导入，但我们还没有试用。"
     },
     "cmp:premiere-pro:fb[0].love": {
-      "h": "96dc00d692a5",
-      "t": "剪辑师看重**在 Adobe 应用之间协同工作**。一位剪辑师表示，剪辑高分辨率素材时，轻量副本必不可少。"
+      "h": "568645fcf03c",
+      "t": "编辑人员看重**在 Adobe 应用之间协作**。一位编辑表示，使用 Premiere 的唯一理由就是和其他 Premiere 用户协作。"
     },
     "cmp:premiere-pro:fb[0].miss": {
       "h": "bc04b803aeec",
@@ -649,12 +725,12 @@
       "t": "Hacker News，2026"
     },
     "cmp:premiere-pro:fb[0].q[2].text": {
-      "h": "4b1be11a0c64",
-      "t": "没有 Premiere 的代理功能，我就没法工作。"
+      "h": "b3f346e96c82",
+      "t": "使用 Premiere 的唯一理由，就是要和其他 Premiere 用户协作。"
     },
     "cmp:premiere-pro:fb[0].q[2].source": {
-      "h": "26b65dbf458d",
-      "t": "Hacker News，2019"
+      "h": "f1b9c95dd8d8",
+      "t": "DVXuser，2025"
     },
     "cmp:premiere-pro:fb[0].q[3].text": {
       "h": "36e145ddba2e",
@@ -769,8 +845,8 @@
       "t": "Kdenlive、FilmCraft 或 Shotcut 能打开 .prproj 文件吗？"
     },
     "cmp:premiere-pro:qa[0][1]": {
-      "h": "1750bd9e9e15",
-      "t": "**不能。**我们测试的这三款软件都无法打开 Premiere 项目。\n\nFilmCraft 的开发者介绍过一个较新的测试版本，它可以导入剪辑和转场，但不包含字幕。我们还没有测试过这个版本。"
+      "h": "c8e86d9c5b24",
+      "t": "**不行。** 我们试过的 Premiere 项目都无法打开。\n\n后续 FilmCraft 测试版本可以导入剪辑和转场，但不包含字幕。我们还没有试用。"
     },
     "cmp:premiere-pro:qa[0][2]": {
       "h": "d67dbde46447",
@@ -781,8 +857,8 @@
       "t": "取消 Premiere 前，我应该保存哪些内容？"
     },
     "cmp:premiere-pro:qa[1][1]": {
-      "h": "19de91af1f0a",
-      "t": "保留项目、原始媒体文件和字幕文件。导出每个你可能还要修改的序列，再渲染一份成片作为参考。趁还能切回 Premiere，先在新编辑器中打开导出的序列。"
+      "h": "af1baf4c10a8",
+      "t": "**保留项目、原始媒体和字幕文件。** 导出您可能需要修改的每个序列，再渲染一份成片作为参考。趁还能返回 Premiere 时，在新编辑器中打开导出的序列。"
     },
     "cmp:premiere-pro:qa[1][2]": {
       "h": "fc3f5d54e2ba",
@@ -793,8 +869,8 @@
       "t": "怎么确认剪辑迁移后没有出问题？"
     },
     "cmp:premiere-pro:qa[2][1]": {
-      "h": "6ceefdb09767",
-      "t": "在每个剪辑点，将新时间线与参考视频进行对比。检查标题、转场、色彩、速度变化和音乐音量。如果客户需要继续编辑，请先让他们重新打开一份副本，再进行切换。"
+      "h": "4e7e9d90673c",
+      "t": "**在每个剪辑点对照参考视频检查新时间线。** 检查标题、转场、颜色、速度变化和音乐音量。如果客户需要继续编辑，请先让他们打开一份副本，再切换编辑器。"
     },
     "cmp:premiere-pro:qa[2][2]": {
       "h": "f45c18b9eaf6",
@@ -805,8 +881,8 @@
       "t": "使用免费编辑器时，还能继续使用 After Effects 吗？"
     },
     "cmp:premiere-pro:qa[3][1]": {
-      "h": "718bf600c813",
-      "t": "我们没有在这三款编辑器中找到与 Premiere 实时连接 After Effects 相当的功能。如果图形已经定稿，请将其导出为视频。如果还需要修改，请保留 Adobe 项目及其使用的文件。"
+      "h": "1948c3e44d4d",
+      "t": "**可以，但没有实时链接。** 我们没有在这三个编辑器中找到 Premiere 与 After Effects 链接功能的对应工具。\n\n如果图形素材已经定稿，请将其导出为视频。如果还需要修改，请保留 Adobe 项目及其使用的文件。"
     },
     "cmp:premiere-pro:qa[3][2]": {
       "h": "33118e3db323",
@@ -817,20 +893,12 @@
       "t": "哪款免费编辑器可以为访谈添加字幕？"
     },
     "cmp:premiere-pro:qa[4][1]": {
-      "h": "d204ef4356d2",
-      "t": "Shotcut 提供可在应用中下载的语音模型。Kdenlive 的手册要求安装 Python 并下载模型。在 FilmCraft 中，您可以手动输入文字或导入 SRT 文件。"
+      "h": "17fbf2668b01",
+      "t": "**Shotcut 最容易设置**，可在应用内下载语音模型。Kdenlive 需要 Python 和模型下载。在 FilmCraft 中，您可以输入文字或导入 SRT 文件。"
     },
     "cmp:premiere-pro:qa[4][2]": {
       "h": "7c261a6d3ed5",
       "t": "Shotcut 的语音识别设置"
-    },
-    "gr:alternatives/premiere-pro:FilmCraft:Performance.s": {
-      "h": "782e86679fa1",
-      "t": "我们没能完成 Premiere Pro 和 FilmCraft 的公平速度测试。我们只计时了两个小步骤，而评分需要三项共同任务。"
-    },
-    "gr:alternatives/premiere-pro:FilmCraft:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "未评分"
     },
     "gr:alternatives/premiere-pro:Premiere Pro:Development.s": {
       "h": "0de17dbb2dc9",

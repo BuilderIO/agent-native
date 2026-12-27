@@ -173,12 +173,12 @@
       "t": "**Es gibt keinen Versionsverlauf, auf den Sie zurückgreifen können.** Speichern Sie vor größeren Änderungen eine Kopie, damit Sie bei Bedarf zum vorherigen Stand zurückkehren können."
     },
     "alt:google-sheets:app:gridcraft.rev.q[0].text": {
-      "h": "9b484f1bab27",
-      "t": "Ich habe GridCraft verwendet und es hat für meine Anforderungen unglaublich gut funktioniert."
+      "h": "783e323325be",
+      "t": "Sehr schnelle App, viel besser als LibreOffice"
     },
     "alt:google-sheets:app:gridcraft.rev.q[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
+      "h": "3b4cf2f27654",
+      "t": "Bewertungen im Linux App Store, 2026"
     },
     "alt:google-sheets:app:gridcraft.rev.q[1].text": {
       "h": "085a1b87fbdc",
@@ -225,8 +225,8 @@
       "t": "Kann GridCraft meine Google-Sheets-Makros ausführen?"
     },
     "alt:google-sheets:app:gridcraft.rev.qa[2].a": {
-      "h": "f09520e53663",
-      "t": "Nein. Google-Sheets-Makros sind in Apps Script geschrieben und werden auf Googles Servern ausgeführt. Laut Dokumentation kann GridCraft eigene Makros aufzeichnen und wiedergeben. Sie müssten sie also neu aufzeichnen."
+      "h": "342781ff02dd",
+      "t": "**Sie müssen die Makros erneut aufzeichnen.** Google Sheets verwendet Apps Script, das auf den Servern von Google ausgeführt wird. GridCraft kann eigene Makros aufzeichnen und wiedergeben."
     },
     "alt:google-sheets:app:gridcraft.rev.qa[2].sources[0]": {
       "h": "abd1ee685fdb",
@@ -461,8 +461,8 @@
       "t": "Keine Live-Bearbeitung"
     },
     "alt:google-sheets:compat.table.row[0].c[2]": {
-      "h": "918faa1453a9",
-      "t": "Formeln, die sich aktualisieren müssen, sollten Sie neu schreiben. QUERY, ARRAYFORMULA und SPLIT behielten nach einer Wertänderung ihre alten Ergebnisse bei. FILTER mit zwei Bedingungen lieferte ohne Warnung eine falsche Summe. SORT gab beim Sortieren von hohen zu niedrigen Werten einen Fehler aus."
+      "h": "f6b2ad3fe9ac",
+      "t": "Formeln, die sich aktualisieren müssen, sollten Sie neu schreiben. QUERY, ARRAYFORMULA und SPLIT zeigten nach einer Wertänderung weiterhin die alten Ergebnisse an. FILTER mit zwei Bedingungen **lieferte ohne Warnung eine falsche Summe**. SORT gab beim Sortieren von hoch nach niedrig einen Fehler aus."
     },
     "alt:google-sheets:compat.table.row[1].c[0]": {
       "h": "f743ef6fa94d",
@@ -485,8 +485,8 @@
       "t": "Geteilte Datei, Änderungen gespeichert"
     },
     "alt:google-sheets:compat.table.row[2].c[2]": {
-      "h": "d65294150c3f",
-      "t": "Laden Sie Ihre Tabelle in Google Sheets als Microsoft Excel-Datei herunter und öffnen Sie dann die .xlsx-Datei in Calc. Freigaben, Versionsverlauf und Apps Script bleiben beim Google-Original. Prüfen Sie deshalb die Summen und eine gespeicherte Kopie."
+      "h": "843c443beda2",
+      "t": "Laden Sie Ihre Tabelle in Google Sheets als Microsoft-Excel-Datei herunter und öffnen Sie dann die .xlsx-Datei in Calc. **Freigabe, Versionsverlauf und Apps Script bleiben beim Google-Original**, prüfen Sie daher die Summen und eine gespeicherte Kopie."
     },
     "alt:google-sheets:cred[0].text": {
       "h": "cc5f9137f98e",
@@ -633,12 +633,12 @@
       "t": "**Excel-Funktionen, die noch fehlen**, und Schriftarten, die nicht in der Liste auftauchen. Manche berichten, dass große Dateien verzögert reagieren oder das Fenster einfrieren lassen. Eine Person verlor Arbeit."
     },
     "cmp:google-sheets:fb[1].q[0].text": {
-      "h": "9b484f1bab27",
-      "t": "Ich habe GridCraft verwendet und es hat für meine Anforderungen unglaublich gut funktioniert."
+      "h": "783e323325be",
+      "t": "Sehr schnelle App, viel besser als LibreOffice"
     },
     "cmp:google-sheets:fb[1].q[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
+      "h": "3b4cf2f27654",
+      "t": "Bewertungen im Linux App Store, 2026"
     },
     "cmp:google-sheets:fb[2].love": {
       "h": "885598f6cf7b",

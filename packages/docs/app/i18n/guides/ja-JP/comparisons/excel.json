@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:excel:lead": {
-      "h": "4a423ebd9156",
-      "t": "使い慣れた表計算ソフトをお探しなら GridCraft を、Excel の機能を幅広く使いたいなら **LibreOffice Calc** をお試しください。共有ブックをリアルタイムで共同編集する場合、マクロを実行する場合、Power Query のレポートを更新する場合は Excel を使い続けてください。"
+      "h": "85d4f5088b5c",
+      "t": "毎月の売上レポートは Excel のマクロで動いています。無料の表計算ソフトに切り替えた場合、**マクロはそのまま動きますか**、それとも作り直す必要がありますか？"
     },
     "alt:excel:overview": {
       "h": "904586be472f",
@@ -249,12 +249,12 @@
       "t": "**Excel のマクロ、Power Query、リアルタイム共同編集はありません。** チームで1つのファイルを共同作業する場合は、このアプリ向きではありません。"
     },
     "alt:excel:app:gridcraft.rev.q[0].text": {
-      "h": "9b484f1bab27",
-      "t": "gridcraft を使いましたが、私のニーズに対して信じられないほどよく機能しました。"
+      "h": "783e323325be",
+      "t": "とても速いアプリです。LibreOfficeよりずっと優れています"
     },
     "alt:excel:app:gridcraft.rev.q[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News、2026年"
+      "h": "3b4cf2f27654",
+      "t": "Linuxアプリストアのレビュー、2026年"
     },
     "alt:excel:app:gridcraft.rev.q[1].text": {
       "h": "085a1b87fbdc",
@@ -265,12 +265,12 @@
       "t": "GitHub、2026年、CSV ファイルについて"
     },
     "alt:excel:app:gridcraft.rev.q[2].text": {
-      "h": "c42d0fcd565b",
-      "t": "…私のシステムには約2000のフォントがありますが、GridCraft は一覧できません。フォント選択画面ではデフォルトのフォントしか少し見えません。"
+      "h": "c603babde309",
+      "t": "Ubuntu 26.04。アプリを開くと画面が真っ黒になり、そのまま何も起きません。"
     },
     "alt:excel:app:gridcraft.rev.q[2].source": {
-      "h": "8bdfbd742036",
-      "t": "GitHub、2026年"
+      "h": "3b4cf2f27654",
+      "t": "Linuxアプリストアのレビュー、2026年"
     },
     "alt:excel:app:gridcraft.rev.q[3].text": {
       "h": "c33d8bf821f3",
@@ -317,8 +317,8 @@
       "t": "GridCraft で保存すると Excel のどの機能が失われますか？"
     },
     "alt:excel:app:gridcraft.rev.qa[2].a": {
-      "h": "cdbea468d35a",
-      "t": "ドキュメントによれば、スライサーとタイムラインに加え、カラースケール、アイコンセット、データバーの設定の一部が保存時に失われます。Power Pivot のデータは一部のファイルで保持されますが、編集や更新はできません。グラフも設定の一部を失うことがあります。そのような機能に依存するワークブックはコピーで作業してください。"
+      "h": "dc64e87bed46",
+      "t": "スライサーやタイムラインを使っている場合は、コピーで作業してください。**GridCraft で保存すると、どちらも削除されます。**一部のカラースケール、アイコンセット、データバーの設定、グラフの設定も削除されることがあります。\n\n一部のファイルでは Power Pivot のデータが保持されますが、GridCraft では編集も更新もできません。"
     },
     "alt:excel:app:gridcraft.rev.qa[2].sources[0]": {
       "h": "021f8f355112",
@@ -333,8 +333,8 @@
       "t": "GridCraft は古い XLS ファイルやパスワード付きファイルを開けますか？"
     },
     "alt:excel:app:gridcraft.rev.qa[3].a": {
-      "h": "5e2157235c0a",
-      "t": "ドキュメントによれば、どちらも制限付きで可能です。古い XLS ファイルはグラフ、写真、コメントなしで開き、XLSX として保存されます。パスワードで保護された XLSX ファイルはパスワードを入力すれば開きますが、保存したコピーにはパスワードが付きません。"
+      "h": "c4b5e36505f8",
+      "t": "**保存したコピーからはパスワードが削除されます。**パスワードで保護された XLSX ファイルは開けますが、コピーを再度保護する必要があります。\n\n古い XLS ファイルは、グラフ、画像、コメントなしで開き、XLSX として保存されます。"
     },
     "alt:excel:app:gridcraft.rev.qa[3].sources[0]": {
       "h": "fd6ca4e3ae53",
@@ -552,13 +552,129 @@
       "h": "ca0584aff9a2",
       "t": "Excel テンプレート：Microsoft"
     },
+    "orig:excel:plans": {
+      "h": "20a08142575a",
+      "t": "Microsoft 365 Personal の料金は月額 $9.99、または年額 $99.99 です。**Excel on the web は無料です。** 2026年12月に確認。"
+    },
+    "orig:excel:guideLink": {
+      "h": "66c77e2f27a5",
+      "t": "Excelの代替アプリを比較"
+    },
+    "orig:excel:win.alt": {
+      "h": "43e8eb2d0bd8",
+      "t": "Microsoft Excelで開いた、3つのグラフとデータバーがある売上ダッシュボード"
+    },
+    "orig:excel:slides[0].alt": {
+      "h": "715fb0dbb876",
+      "t": "Microsoft Excelで開いた、Microsoftの Project Planner テンプレート"
+    },
+    "orig:excel:perf.summary": {
+      "h": "bc072fa02fc1",
+      "t": "**GridCraft と LibreOffice Calc は、3秒以内にブックの並べ替えを完了しました。** Excelは10秒近くかかりました。\n\nレートを変更したときやリストをフィルターしたときも、Calcが最初に完了しました。ブックの保存とピボットテーブルの更新は、Excelが最速でした。"
+    },
+    "orig:excel:perf.scope": {
+      "h": "4f06e3783db3",
+      "t": "同じ M4 Max で Excel、LibreOffice Calc、GridCraft の処理時間を計測しました。"
+    },
+    "orig:excel:perf.method": {
+      "h": "55ea758c12af",
+      "t": "評価対象は5つの作業です。再計算、フィルター、並べ替え、ピボットテーブルの更新、保存です。各作業は3回以上実行し、中央値を最速アプリの結果と比較します。どのアプリでも1秒未満で終わる作業は除外し、最速アプリとの差が0.1秒以内なら満点とします。それを超えた分の待ち時間だけを評価します。この小さな差を考慮するルールは、今回の計測結果を見て決めました。このルールがなければ、ExcelはD、LibreOffice CalcはCになります。GridCraftは引き続きDです。5つの比率の幾何平均を取り、その値で100を割ってスコアを算出します。つまり、スコアが低いほど今回の最速アプリより遅いという意味で、使いにくいという意味ではありません。各アプリの起動とブックを開く時間も計測しましたが、アプリごとにウィンドウのサイズが異なったため、評価には含めていません。残りの5つの作業では、すべてのウィンドウを同じサイズにしました。12月23日までは、起動とブックを開く時間も評価に含めていました。除外したことで、Excelのスコアは63.9から58.4に、GridCraftは34.3から29.0に、LibreOffice Calcは75.7から77.0に変わりました。いずれも評価は変わりませんでした。各操作はスクリプトで実行しました。Excelは別のプログラムから AppleScript 経由で、LibreOffice Calc はアプリ内で動くマクロ経由で、GridCraft は専用の制御ポート経由です。それぞれの方法に固有の遅延があるため、セルを選択するだけの操作にかかった時間を計測して差し引きました。Excelは0.07秒、LibreOffice Calcは0.05秒、GridCraftは0.04秒です。保存では、操作の応答が返るまでの時間を差し引きました。Excelは0.03秒、残りの2つはほぼ0秒です。レートは手入力でも変更しました。各アプリの中央値は、スクリプトでの計測値との差が12%以内でした。他の作業はこの方法では確認していません。"
+    },
+    "orig:excel:perf.limits": {
+      "h": "a1bb2db03642",
+      "t": "起動とブックを開く時間を計測する前に、各アプリを終了しました。この作業は、最初のセル画面が表示され、アプリが最終行についての質問に答えられる状態になった時点で終了としました。ピボットテーブルは、完成した表が画面に表示された時点で終了です。どちらも保存した画像を使いました。作業完了後も Excel のスクロールバーや macOS の通知で画面が変わり続けたためです。比較では、見分けにくい差、Excelのスクロールバーが表示される帯状の部分、通知が表示される画面部分を除外しています。再計算、フィルター、並べ替えは、セルの最後の変更が完了した時点で終了としました。保存は、操作の応答が返り、ファイルの変更が止まった時点で終了です。起動とブックを開く作業は4回、ピボットテーブルは3回、いずれも夜に実施しました。他の作業は5回で、午後に4回、夜に1回です。時間には大きなばらつきが出たものもあります。Excelの再計算は、最速で0.48秒、最遅で0.85秒でした。LibreOffice Calc の評価がBになったのは約2ポイント差で、どの1回分を除外しても評価は変わりません。1台のMacで非常に大きなブックを1つ使ってテストしたため、小さなファイルでは差がほとんど出ない可能性があります。Excelは AutoSave をオフにし、Adobe の Acrobat アドインを読み込んだ状態で実行しました。このアドインが速度に影響したかは測定していません。ファイルの互換性は、より新しい LibreOffice 26.8.4 で確認しました。各手順の前後で操作対象のアプリを確認しましたが、手順の途中では確認していません。"
+    },
+    "orig:excel:perf.evidence": {
+      "h": "97e9f32ec85e",
+      "t": "テストの詳細と測定結果"
+    },
+    "orig:excel:perf.short[af5abd4a9845]": {
+      "h": "bcad85e7033f",
+      "t": "起動とブックを開く（評価対象外）"
+    },
+    "orig:excel:perf.short[d55cafa9ee32]": {
+      "h": "071b97585777",
+      "t": "再計算"
+    },
+    "orig:excel:perf.short[9c6136bf73b2]": {
+      "h": "638e249f4a15",
+      "t": "フィルター"
+    },
+    "orig:excel:perf.short[19c9fa319d6c]": {
+      "h": "bec69036aa27",
+      "t": "並べ替え"
+    },
+    "orig:excel:perf.short[a49b05cacda1]": {
+      "h": "623d606d5a83",
+      "t": "ピボットテーブル"
+    },
+    "orig:excel:perf.short[f12cc7f317d6]": {
+      "h": "1509f561f241",
+      "t": "保存"
+    },
+    "orig:excel:st:project-planner.heading": {
+      "h": "a188a7e19d18",
+      "t": "Excelのブックは同じ見た目で表示されますか？"
+    },
+    "orig:excel:st:project-planner.body": {
+      "h": "698fd15d8c7e",
+      "t": "**書式に最も依存するブックを確認しましょう。** Microsoft の Project Planner では、Calcは進捗バーを保持しましたが、縞模様のバーを塗りつぶして表示しました。\n\nGenOffice Sheets は数値を保持しましたが、バーはすべて消え、期間の選択欄は黒くなりました。コマンドラインツールで保存したコピーの多くは Excel で正しく表示されたため、書式が失われたと判断する前に、Excelでファイルを開き直してください。"
+    },
+    "orig:excel:st:project-planner.img[0].alt": {
+      "h": "bd913c8b50ae",
+      "t": "GenOffice Sheetsで開いた同じファイル。タスク番号は表示されていますがバーはなく、期間が表示されるはずの場所が黒いボックスになっています"
+    },
+    "orig:excel:st:project-planner.credit[0]": {
+      "h": "021cd4f27a23",
+      "t": "テンプレート: Microsoft"
+    },
+    "orig:excel:st:sales-dashboard.heading": {
+      "h": "c8531357a7dc",
+      "t": "グラフは正しく表示されますか？"
+    },
+    "orig:excel:st:sales-dashboard.body": {
+      "h": "1a0264b31cae",
+      "t": "**GenOffice Sheets では、ダッシュボードの棒グラフ、折れ線グラフ、円グラフが保持されました。** 合計の背景の網掛けも残りましたが、小さな傾向線は平坦になり、各地域の進捗がわからなくなりました。\n\n**あまり一般的でないグラフは、さらに確認が必要です。** パレート図は Calc と GenOffice Sheets で空白のままになり、ファネルチャートは Calc で傾いて表示されました。\n\nGridCraft では、誤差範囲を追加したり、軸の開始位置と終了位置を設定したりできないと案内されています。"
+    },
+    "orig:excel:st:sales-dashboard.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "出典: "
+    },
+    "orig:excel:st:sales-dashboard.credit[1]": {
+      "h": "b7a55aaab484",
+      "t": "GenOffice Sheets の対応機能"
+    },
+    "orig:excel:st:sales-dashboard.credit[2]": {
+      "h": "6201111b83a0",
+      "t": " および "
+    },
+    "orig:excel:st:sales-dashboard.credit[3]": {
+      "h": "c4a6000a1c30",
+      "t": "GridCraft のグラフに関するドキュメント"
+    },
+    "orig:excel:st:pivottable-totals.heading": {
+      "h": "adcac699d696",
+      "t": "ピボットテーブルも作成できますか？"
+    },
+    "orig:excel:st:pivottable-totals.body": {
+      "h": "7336d9f16cfa",
+      "t": "**Mac版 GridCraft では、地域別、月別の売上合計が Excel と一致しました。** 画像は Get からインストールできるウェブエディターです。\n\nExcelは日付を自動でグループ化しました。GridCraftでは日付を Columns に移動し、Group by Months を選びます。\n\n**共有する前にコピーを開き直してください。** Mac版のピボットテーブルでは、Excelで数値は保持されましたが、ドル記号が消えました。\n\n速度テストでは Calc でピボットテーブルを更新できました。GenOffice Sheets ではまだ試していません。Univer の無料 Quick pivot Mod を使うと、1回限りの集計を作成できます。"
+    },
+    "orig:excel:st:pivottable-totals.img[0].alt": {
+      "h": "0503b3f38118",
+      "t": "Excelのピボットテーブル。地域別、月別に売上を集計し、総計は $147,567"
+    },
+    "orig:excel:st:pivottable-totals.img[1].alt": {
+      "h": "645992b16433",
+      "t": "GridCraftのウェブ版で開いた同じピボットテーブル。総計は同じく $147,567"
+    },
     "cmp:excel:gridIntro": {
       "h": "cec3d1202305",
       "t": "日常的な作業なら、5つのうち4つで数式、フィルター、Excel ファイル、一般的なグラフといった基本機能を使えます。**マクロ、Power Query、複数人でのブック編集が必要な場合は Excel が優れています。**"
     },
     "cmp:excel:takeaway": {
-      "h": "2410e7227497",
-      "t": "自分で管理する表計算には、まず LibreOffice Calc をお試しください。使い慣れた操作画面を重視するなら GridCraft を選びましょう。\n\n**共有ブック、マクロ、Power Query には Excel を使い続けてください。** 別のエディターで正しく見えるコピーでも、同僚が Excel で開くと変わることがあります。"
+      "h": "f58394a024cc",
+      "t": "自分で管理するスプレッドシートには、今回のリストにあるExcelの機能を最も多く備えた LibreOffice Calc がおすすめです。使い慣れた操作画面を重視するなら GridCraft を選びましょう。\n\n**共有ブック、マクロ、Power Query には Excel を使い続けてください。** 別のエディターで正しく表示されるコピーでも、同僚が Excel で開くと変わることがあります。"
     },
     "cmp:excel:method": {
       "h": "232b5db9d11c",
@@ -685,12 +801,12 @@
       "t": "**まだない Excel の機能**と、一覧に表示されないフォントです。作業を失ったり、ファイルを Excel に戻したときにセルが黒くなったりした人もいます。"
     },
     "cmp:excel:fb[2].q[0].text": {
-      "h": "9b484f1bab27",
-      "t": "gridcraft を使いましたが、私のニーズに対して信じられないほどよく機能しました。"
+      "h": "783e323325be",
+      "t": "とても速いアプリです。LibreOfficeよりずっと優れています"
     },
     "cmp:excel:fb[2].q[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News、2026年"
+      "h": "3b4cf2f27654",
+      "t": "Linuxアプリストアのレビュー、2026年"
     },
     "cmp:excel:fb[3].love": {
       "h": "1df9afb86861",

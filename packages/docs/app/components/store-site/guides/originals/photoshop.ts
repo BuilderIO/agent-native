@@ -185,6 +185,7 @@ export const photoshop: OriginalGuide = {
           height: 1250,
         },
       ],
+      credit: [...creditParts([works.desertBus])],
     },
   ],
 };

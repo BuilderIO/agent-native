@@ -58,6 +58,7 @@ export const arcAlternatives: AlternativesGuide = {
         },
         {
           kind: "bad",
+          emphasis: "until they added the mandatory account requirement",
           text: "I was using Arc as my main browser until they added the mandatory account requirement.",
           source: "Hacker News, 2025",
           url: "https://news.ycombinator.com/item?id=43205014",
@@ -103,7 +104,7 @@ export const arcAlternatives: AlternativesGuide = {
   apps: {
     zen: {
       intro:
-        "An open source browser built on Firefox, with a sidebar, spaces and link previews that Arc users will recognize.",
+        "An open-source browser built on Firefox with **a sidebar, spaces and link previews** that Arc users will recognize.",
       good: "**Your projects can keep their spaces.** Zen says it imports Arc’s spaces, pinned tabs, folders and tab names. Zen says you can give each space its own sign-ins and open a link over the page you’re reading.",
       bad: "**Your Chrome extensions stay behind.** Zen uses Firefox add-ons and has no phone app. Zen says protected video such as Netflix won’t play in the Mac and Windows release we reviewed.",
       slides: [
@@ -121,7 +122,7 @@ export const arcAlternatives: AlternativesGuide = {
           "**Zen is the closest thing to Arc you can still install**, as long as you can live without your Chrome extensions.",
         good: [
           "**Your pinned tabs can come with you.** Zen’s release notes and code describe an import for spaces, pinned tabs, folders and tab names, though we couldn’t try it ourselves.",
-          "**Links still go where they belong.** Zen’s release notes describe how to send a site to a chosen space, much like Arc’s Air Traffic Control. The example is from Zen 1.28b, a later version than the 1.27.1b we reviewed.",
+          "**Links still go where they belong.** Zen’s release notes describe how to send a site to a chosen space, much like Arc’s Air Traffic Control.",
           "**You can still peek at a link.** In a pinned tab, a link to another site opens over the page. Close the panel to return to what you were reading.",
           "**You can start with an ad blocker.** The full uBlock Origin can be installed during setup, preselected when available.",
         ],
@@ -140,10 +141,10 @@ export const arcAlternatives: AlternativesGuide = {
           },
           {
             kind: "good",
-            text: "…I switched to Zen and it was almost feature complete for what I needed and haven't looked back.",
-            emphasis: "almost feature complete for what I needed",
-            source: "Hacker News, 2026",
-            url: "https://news.ycombinator.com/item?id=50755100",
+            text: "Works phenomenal on my older machine (surprisingly). At first I turned my nose up at all of the mods, but now that I've tried some I'm hooked.",
+            emphasis: "Works phenomenal on my older machine",
+            source: "Flathub, 2026",
+            url: "https://flathub.org/apps/app.zen_browser.zen",
           },
           {
             kind: "bad",
@@ -154,10 +155,10 @@ export const arcAlternatives: AlternativesGuide = {
           },
           {
             kind: "bad",
-            text: "I've been trying zen browser as an alternative but many features are missing.",
-            emphasis: "many features are missing",
-            source: "Hacker News, 2026",
-            url: "https://news.ycombinator.com/item?id=50202021",
+            text: "Zen has a really nice ui and lots of QOL features, but unfortunately there's some issues with it not using hardware decoding, and missing support for codecs on fedora (where regular firefox seems to get them fine) This causes it to lag like crazy on some websites.",
+            emphasis: "lag like crazy on some websites",
+            source: "Flathub, 2026",
+            url: "https://flathub.org/apps/app.zen_browser.zen",
           },
         ],
         questions: [
@@ -197,7 +198,7 @@ export const arcAlternatives: AlternativesGuide = {
     },
     brave: {
       intro:
-        "An open source browser on the same engine as Arc and Chrome, with ad blocking built in.",
+        "An open-source browser on the same engine as Arc and Chrome, with **ad blocking and Chrome extensions built in**.",
       good: "**You can install Chrome extensions again.** Brave also lets you put tabs down the side and open two pages side by side.",
       bad: "**You’ll need to rebuild your spaces on Mac.** Brave’s code lists what its Mac importer brings over, and Arc spaces aren’t on it. You can group your tabs by project instead.",
       slides: [
@@ -250,9 +251,10 @@ export const arcAlternatives: AlternativesGuide = {
           },
           {
             kind: "bad",
-            text: "Many websites that didn't show me those captchas and Cloudflare protection layers now have started to pop up on a regular basis.",
-            source: "Hacker News, 2025",
-            url: "https://news.ycombinator.com/item?id=44597599",
+            emphasis: "got annoyed by how slow it has become",
+            text: "I've been using Brave Browser for personal use since maybe 2019, and just this week finally got annoyed by how slow it has become and have moved to Firefox.",
+            source: "Mastodon, 2026",
+            url: "https://mstdn.party/@zed/117405235511233951",
           },
           {
             kind: "bad",
@@ -293,7 +295,7 @@ export const arcAlternatives: AlternativesGuide = {
     heading: "Can you bring your Arc tabs and setup?",
     table: {
       takeaway:
-        "Save Arc’s list of links before switching, and check sign-ins before removing Arc.",
+        "Save Arc’s list of links before switching, and **check sign-ins before removing Arc**.",
       columns: [
         "Spaces and pinned tabs",
         "Passwords and saved links",
@@ -313,7 +315,7 @@ export const arcAlternatives: AlternativesGuide = {
           cells: [
             { status: "missing", text: "Spaces aren’t imported" },
             { status: "unknown", text: "Not confirmed" },
-            "Open the pages you need from Arc’s list of links and put them into tab groups yourself. The list leaves passwords out. You can install your Chrome extensions again from the same store.",
+            "Open the pages you need from Arc’s list of links and put them into tab groups yourself. **The list leaves passwords out.** You can install your Chrome extensions again from the same store.",
           ],
         },
       ],

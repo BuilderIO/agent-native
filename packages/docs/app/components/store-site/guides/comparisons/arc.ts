@@ -15,7 +15,7 @@ export const arc: GuideData = {
     },
   },
   gridIntro:
-    "**Zen feels closer to Arc.** Brave runs Chrome extensions and has phone apps.",
+    "**Zen feels closer to Arc**, matching its spaces, tab folders, link previews and Arc import.\n\nBrave keeps Chrome extensions and phone apps working, but you rebuild your spaces as tab groups and lose automatic tab archiving.",
   grid: {
     apps: ["Arc", "Zen", "Brave"],
     rows: [
@@ -136,7 +136,7 @@ export const arc: GuideData = {
         id: "netflix-and-other-protected-video",
         name: "Netflix and other protected video",
         values: ["unknown", "verified", "verified"],
-        note: "Zen says version 1.28b plays protected video. We haven’t tested it. Brave says it asks before installing Widevine, the component Netflix uses for protected video. We couldn’t confirm this for Arc.",
+        note: "Zen says its newer preview release plays protected video, which we haven’t tested. Brave says it asks before installing Widevine, the component Netflix uses for protected video. Whether Arc played Netflix and other protected video isn’t stated on the pages we could read, and Arc is no longer available to try.",
         sources: [
           "",
           "https://github.com/zen-browser/desktop/releases/tag/1.28b",
@@ -187,6 +187,7 @@ export const arc: GuideData = {
         },
         {
           text: "I have too many long running projects",
+          emphasis: "too many long running projects",
           source: "Hacker News, 2023",
           href: "https://news.ycombinator.com/item?id=38147071",
         },
@@ -202,6 +203,12 @@ export const arc: GuideData = {
           emphasis: "near drop-in replacement for Arc",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=50201028",
+        },
+        {
+          text: "Works phenomenal on my older machine (surprisingly). At first I turned my nose up at all of the mods, but now that I've tried some I'm hooked.",
+          emphasis: "Works phenomenal on my older machine",
+          source: "Flathub, 2026",
+          href: "https://flathub.org/apps/app.zen_browser.zen",
         },
         {
           text: "I like the UX, even more than Arc in many places. But it is just too slow for me on an M1 Max",
@@ -230,10 +237,15 @@ export const arc: GuideData = {
         },
         {
           text: "happy using brave after disabling most of their own features",
-          emphasis:
-            "happy using brave after disabling most of their own features",
+          emphasis: "disabling most of their own features",
           source: "Hacker News, 2025",
           href: "https://news.ycombinator.com/item?id=45374768",
+        },
+        {
+          text: "I've been using Brave Browser for personal use since maybe 2019, and just this week finally got annoyed by how slow it has become and have moved to Firefox.",
+          emphasis: "got annoyed by how slow it has become",
+          source: "Mastodon, 2026",
+          href: "https://mstdn.party/@zed/117405235511233951",
         },
       ],
     },
@@ -253,43 +265,43 @@ export const arc: GuideData = {
     ],
     [
       "What about Dia?",
-      "Dia is the browser Arc’s maker built to replace it. The Browser Company says Dia can import passwords, history, spaces, folders, pinned tabs and extensions, on Mac and Windows. Your spaces become profiles there. It’s free without its AI features, and paid plans start at $10 a month. It isn’t open source, so it isn’t graded here.",
+      "**Dia is the browser Arc’s maker built to replace it.** The Browser Company says Dia can import passwords, history, spaces, folders, pinned tabs and extensions, turning spaces into profiles. It’s free without its AI features, with paid plans from $10 a month, and isn’t open source so it isn’t graded here.",
       "Dia’s plans",
       "https://www.diabrowser.com/pricing",
     ],
     [
       "Can I still use Arc?",
-      "No. It stopped working on Mac and Windows on December 22, 2026, and accounts are closed. Arc Search still runs on iPhone as a basic browser. The Android version has left the Play Store. If you still have it, export your open tabs from its settings.",
+      "**No.** It stopped working on Mac and Windows on December 22, 2026, and accounts are closed. Arc Search still runs on iPhone as a basic browser, while the Android version has left the Play Store (export open tabs from its settings if you still have it).",
       "The Browser Company’s notice",
       "https://arc.net/",
     ],
     [
       "Can I still get my tabs out?",
-      "Yes, if Arc is still installed. Import into Zen or Dia, then open Arc and export its list of links too.",
+      "**Yes, if Arc is still installed.** Import into Zen or Dia, then open Arc and export its list of links too.",
       "The Browser Company’s notice",
       "https://arc.net/",
     ],
     [
       "Is Zen made by the same people as Arc?",
-      "No. It’s an independent open source project built on Firefox. Dia comes from Arc’s maker.",
+      "**No.** It’s an independent open-source project built on Firefox. Dia comes from Arc’s maker.",
       "Zen’s source",
       "https://github.com/zen-browser/desktop",
     ],
     [
       "Will Zen close too?",
-      "Nobody can promise it won’t. But its source is public, so others could carry it on, which was never possible with Arc.",
+      "**Nobody can promise it won’t**, but its source is public so others could carry it on, which was never possible with Arc.",
       "Zen’s source",
       "https://github.com/zen-browser/desktop",
     ],
     [
       "What replaces Boosts?",
-      "Zen’s release notes describe its own feature called Boosts, for changing how a site looks. Expect to make yours again, because Boosts aren’t in the list of what Zen imports from Arc.",
+      "**Zen has its own feature called Boosts** for changing how a site looks. Expect to make yours again, because Boosts aren’t in the list of what Zen imports from Arc.",
       "Zen’s release notes",
       "https://zen-browser.app/release-notes/",
     ],
   ],
   takeaway:
-    "Choose Zen if spaces were the reason you used Arc. **It’s the one we’d try first.**\n\nChoose Brave if you depend on a Chrome extension or want the same browser on your phone.\n\nChoose Dia if you want to bring passwords and extensions over from Arc and prefer to stay with the same company.",
+    "**Choose Zen first** if spaces, pinned tabs and link previews were the reason you used Arc.\n\n**Choose Brave** if you depend on a Chrome extension or want the same browser on your phone.\n\n**Choose Dia** if you want to bring passwords and extensions over from Arc and prefer to stay with the same company.",
   method:
-    "Last updated December 2026. The feature table covers Arc, Zen and Brave. Its answers come from the makers’ websites, documentation, release notes and public code, and from published reports about Arc. We tested Brave 1.101.68 ourselves on December 23, 2026 for old tabs, link previews and opening links in a chosen space. We tried Zen’s Glance in Zen 1.27.1b ourselves on December 23, 2026: Shift-click opened our test link over the page. Everything about Arc’s closing comes from its maker’s site, read on the day it closed. We couldn’t use Arc or try importing into Zen, because Arc had already closed. We left bookmarks and syncing between computers out of the feature table, because we couldn’t check them in Arc. What Zen imports comes from its release notes and source code. The list reflects what some Arc users want, like bringing Arc spaces over, so these grades differ from the ones on our Chrome page. Zen’s video answer is for Mac and Windows. Brave’s no for Arc spaces comes from the Mac import code in version 1.101.67. One of the 13 features above is still unknown for Brave and counts as zero until we know.",
+    "Last updated December 2026. The feature table covers Arc, Zen and Brave. Its answers come from the makers’ websites, documentation, release notes and public code, and from published reports about Arc. We tested Brave 1.101.68 ourselves on December 23, 2026 for old tabs, link previews and opening links in a chosen space. We tried Zen’s Glance in Zen 1.27.1b ourselves on December 23, 2026: Shift-click opened our test link over the page. Zen’s space-routing rules and protected-video fix come from its 1.28b release notes, later than the 1.27.1b build we reviewed. Everything about Arc’s closing comes from its maker’s site, read on the day it closed. We couldn’t use Arc or try importing into Zen, because Arc had already closed. We left bookmarks and syncing between computers out of the feature table, because we couldn’t check them in Arc. What Zen imports comes from its release notes and source code. The list reflects what some Arc users want, like bringing Arc spaces over, so these grades differ from the ones on our Chrome page. Zen’s video answer is for Mac and Windows. Brave’s no for Arc spaces comes from the Mac import code in version 1.101.67. One of the 13 features above is still unknown for Brave and counts as zero until we know.",
 };

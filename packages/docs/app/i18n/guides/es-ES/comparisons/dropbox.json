@@ -1,16 +1,16 @@
 {
   "units": {
     "alt:dropbox:lead": {
-      "h": "19f568c2516f",
-      "t": "Guarda una foto en Dropbox y podrás abrirla desde cualquier lugar o enviar un enlace a un cliente. Las apps gratuitas también pueden sincronizar tus archivos, **pero alguien tiene que mantener activa la copia en línea.**"
+      "h": "cd1703bacba7",
+      "t": "**¿Puede una app gratuita sustituir a Dropbox sin perder los enlaces para compartir ni la copia en línea?** Con Syncthing, los ordenadores se pasan los archivos directamente y tienen que estar conectados a la vez."
     },
     "alt:dropbox:overview": {
       "h": "7cff3a0b7a54",
       "t": "**¿Dónde estarán tus fotos cuando tu portátil esté apagado?** Dropbox conserva una copia en línea tras subirlas. Nextcloud guarda una en tu servidor, en casa o con una empresa de alojamiento. La documentación de Syncthing dice que tus dispositivos intercambian archivos entre sí, así que otro dispositivo necesita una copia antes de que apagues."
     },
     "alt:dropbox:orig.intro": {
-      "h": "c91ae3e694de",
-      "t": "Dropbox conserva una copia en línea para que puedas llegar a tus archivos incluso cuando tus ordenadores están apagados."
+      "h": "d16cc973b72d",
+      "t": "**Dropbox guarda una copia en línea** para que pueda acceder a sus archivos aunque sus ordenadores estén apagados."
     },
     "alt:dropbox:orig.good": {
       "h": "c72003860166",
@@ -313,8 +313,8 @@
       "t": "¿Puede Syncthing sustituir tu copia de seguridad?"
     },
     "alt:dropbox:app:syncthing.rev.qa[1].a": {
-      "h": "cc35157bff3a",
-      "t": "**No, y un error puede viajar.** Un borrado puede extenderse a tus otros dispositivos, y no existe nada como la restauración a 30 días de Dropbox hasta que activas el control de versiones de archivos para cada carpeta. Guarda también una copia de seguridad separada."
+      "h": "c993cbbbb8d8",
+      "t": "**No, y un error puede propagarse.** **Una eliminación puede extenderse a tus otros dispositivos**, y no hay nada parecido a la restauración de 30 días de Dropbox hasta que actives el control de versiones de archivos en cada carpeta. Guarda también una copia de seguridad aparte."
     },
     "alt:dropbox:app:syncthing.rev.qa[1].sources[0]": {
       "h": "ae2fabfc9216",

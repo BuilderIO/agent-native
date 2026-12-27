@@ -9,8 +9,8 @@
       "t": "Getestet im Dezember 2026 unter Linux. Auf einem Mac nicht geöffnet"
     },
     "rev:marktext:intro": {
-      "h": "9ba4c1a8ea64",
-      "t": "MarkText ist ein kostenloser Markdown-Editor, der ähnlich wie Typora funktioniert. Er eignet sich für alle, die ohne Kosten auf einer übersichtlichen Seite schreiben möchten. Nach vier Jahren Pause wird er wieder aktualisiert."
+      "h": "c802f1f3b73d",
+      "t": "MarkText ist ein kostenloser Markdown-Editor, der ähnlich wie Typora funktioniert und sich an alle richtet, die **auf einer übersichtlichen Seite schreiben möchten, ohne dafür zu bezahlen**. Nach vier Jahren Pause wird die App wieder aktualisiert."
     },
     "rev:marktext:speed": {
       "h": "ee97513ca36b",
@@ -57,8 +57,8 @@
       "t": "MarkText ist ein kostenloser Open-Source-Markdown-Editor, der deinen Text wie Typora direkt beim Schreiben formatiert. Er eignet sich für einfache Notizen. Prüfe Tabellen vor dem Speichern, und beachte, dass die Sicherheitsprüfung auf dem Mac den Download ablehnt."
     },
     "rev:marktext:v.intro": {
-      "h": "37d23c5e6805",
-      "t": "MarkText ist kostenlos und zeigt Ihr Markdown schon beim Schreiben als fertige Seite an, ähnlich wie Typora. **Finden Sie heraus, was es mit einer breiten Tabelle macht**, bevor Sie Ihre eigenen Notizen darin öffnen."
+      "h": "b908acb0375a",
+      "t": "**Bevor Sie Ihre eigenen Notizen darin öffnen, finden Sie heraus, wie es mit einer breiten Tabelle zurechtkommt.** MarkText zeigt Ihr Markdown beim Schreiben als fertige Seite an."
     },
     "rev:marktext:v.good[0]": {
       "h": "aa8cb93075af",
@@ -165,8 +165,8 @@
       "t": "Zusätzliche Zellen gehen beim Speichern verloren"
     },
     "rev:marktext:compat.table.row[1].c[1]": {
-      "h": "221858d7d932",
-      "t": "Beim Speichern nach einer Titeländerung wurden die zusätzlichen Zellen in Zeilen, die breiter als ihre Überschriften waren, dauerhaft gelöscht. Mit Undo ließen sie sich nicht wiederherstellen."
+      "h": "0d3d5b505b5c",
+      "t": "Beim Speichern nach einer Titeländerung **wurden die zusätzlichen Zellen in Zeilen, die breiter als ihre Überschriften waren, dauerhaft gelöscht**; mit „Undo“ ließen sie sich nicht wiederherstellen."
     },
     "rev:marktext:compat.table.row[2].c[0]": {
       "h": "d4affdb95e51",
@@ -185,8 +185,8 @@
       "t": "**Ja, für selbst erstellte Tabellen, weniger für eingefügte.** Sie wählen die Größe der Tabelle und schreiben direkt in die Zellen, ohne sichtbare Markdown-Symbole. Außerdem können Sie Zeilen und Spalten per Ziehen neu anordnen.\n\nEingefügter Text mit Tabulatoren kann in einer einzigen Zelle landen. Prüfen Sie eingefügte Tabellen daher, bevor Sie sich darauf verlassen. Auch in Typora können Sie eine Größe wählen und in die Zellen schreiben. Tabellen sind also kein Grund für einen Wechsel."
     },
     "rev:marktext:story:tables-in-marktext.img[0].alt": {
-      "h": "541b4f938d6c",
-      "t": "Typora mit einer Tabelle aus Drucken, ohne sichtbare Zeichen"
+      "h": "4370243a0f26",
+      "t": "MarkText zeigt in einem Bericht zwei Tabellen ohne Markdown-Symbole"
     },
     "rev:marktext:story:tables-in-marktext.credit[0]": {
       "h": "51cb56d0f985",
@@ -197,8 +197,8 @@
       "t": "Kann ich in MarkText einen ganzen Ordner mit Notizen verwalten?"
     },
     "rev:marktext:story:folders-in-marktext.body": {
-      "h": "700edd34dc99",
-      "t": "**Öffnen Sie einen Ordner, und seine Dateien erscheinen neben Ihrer Seite. Sie können sie gemeinsam durchsuchen.** Klicken Sie auf einen Treffer, um die Datei zu öffnen.\n\nDateien werden in Tabs geöffnet. In der neuesten Version können Sie einem Fenster mehr als einen Ordner hinzufügen.\n\nWie Typora unterstützt MarkText keine Verknüpfungen zwischen Notizen im Format [[note name]]. Nutzerinnen und Nutzer wünschen sich diese Funktion in beiden Apps seit Jahren. Wenn Sie Notizen miteinander verknüpfen möchten, sehen Sie sich Zettlr an."
+      "h": "0ac8b7533115",
+      "t": "**Öffnen Sie einen Ordner, und seine Dateien liegen neben Ihrer Seite bereit, damit Sie alle auf einmal durchsuchen können.** Klicken Sie auf einen Treffer, um die Datei zu öffnen.\n\nDateien werden in Tabs geöffnet. In der neuesten Version können Sie einem Fenster mehrere Ordner hinzufügen. Wie Typora bietet MarkText keine Verknüpfungen zwischen Notizen im Format [[note name]]. Nutzer bitten seit Jahren in beiden Apps darum. Für miteinander verknüpfte Notizen sollten Sie sich Zettlr ansehen."
     },
     "rev:marktext:story:folders-in-marktext.credit[0]": {
       "h": "a3e52a22bfcb",
@@ -213,8 +213,8 @@
       "t": "Kann MarkText eine PDF- oder Word-Datei speichern?"
     },
     "rev:marktext:story:export-in-marktext.body": {
-      "h": "326663d8acc3",
-      "t": "**In der Anleitung von MarkText wird der PDF-Export aufgeführt. Für Word-Dateien ist ein zusätzliches Programm nötig.**\n\nFür ein PDF oder eine Webseite beschreibt die Anleitung drei Stile sowie Einstellungen für Papiergröße, Ränder, Kopf- und Fußzeilen. MarkText und Typora verwenden beide das kostenlose Hilfsprogramm Pandoc für Word-Dateien. Wir haben keinen der beiden Exporte getestet.\n\n**Wähle Typora, wenn du Seitenzahlen brauchst.** Die Exportanleitung erklärt, wie du sie hinzufügst.\n\nDie Anfrage nach Seitenzahlen für MarkText ist noch offen. Als wir unter Linux eine Webseite speicherten, verwies ein Bildlink weiterhin auf unseren eigenen Computer. Prüfe Links daher vor der Veröffentlichung."
+      "h": "81e7c264f9e2",
+      "t": "**MarkText bietet den PDF-Export an. Für Word-Dateien brauchen Sie ein zusätzliches Programm.** Für ein PDF oder eine Webseite stehen Ihnen drei Stile sowie Einstellungen für Papierformat, Ränder, Kopf- und Fußzeilen zur Verfügung.\n\nMarkText und Typora verwenden für Word-Dateien das kostenlose Hilfsprogramm Pandoc. Wir haben keinen der beiden Exporte getestet. **Wählen Sie Typora, wenn Sie Seitenzahlen benötigen.**\n\nDie Anfrage nach Seitenzahlen für MarkText ist noch offen. Als wir unter Linux eine Webseite speicherten, verwies ein Bildlink weiterhin auf unseren eigenen Computer. Prüfen Sie daher die Links, bevor Sie die Seite veröffentlichen."
     },
     "rev:marktext:story:export-in-marktext.credit[0]": {
       "h": "5acbbc1e691b",
@@ -313,20 +313,20 @@
       "t": "MarkText auf GitHub"
     },
     "rev:marktext:rep:fb[0].love": {
-      "h": "55b82afb0ae3",
-      "t": "**Schreiben in MarkText.** Eine Person, die zwischen VS Code und MarkText wechselt, sagt, dass es perfekt funktioniert."
+      "h": "12cba7792bb2",
+      "t": "**Schreiben mit MarkText.** Eine Person nutzt es täglich für Notizen in einem mit Git synchronisierten Ordner."
     },
     "rev:marktext:rep:fb[0].miss": {
       "h": "d9e1b4d33618",
       "t": "2021 nannte eine Person MarkText „ziemlich fehlerhaft“ und sagte, die eigenen Daten seien verloren gegangen. Die ältere Beschwerde, dass niemand die App aktualisiert, trifft nicht mehr zu."
     },
     "rev:marktext:rep:fb[0].q[0].text": {
-      "h": "375ee4c74466",
-      "t": "Ich wechsle zwischen VS Code und MarkText. Es funktioniert perfekt."
+      "h": "857efd17d06e",
+      "t": "MarkText 0.21.1 ist ein riesiger Fortschritt, vielen Dank! Ich nutze es täglich für Notizen in einem Ordner mit Markdown-Dateien, der mit Git synchronisiert wird."
     },
     "rev:marktext:rep:fb[0].q[0].source": {
-      "h": "c129f189b2ed",
-      "t": "Hacker News, 2025"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "rev:marktext:rep:fb[0].q[1].text": {
       "h": "f4decbe04d70",
@@ -337,8 +337,8 @@
       "t": "Hacker News, 2021"
     },
     "rev:marktext:note:mac-check": {
-      "h": "a84b0ebeae12",
-      "t": "Die Befehlszeilenprüfung auf einem Mac hat Typora akzeptiert und MarkText abgelehnt. Laut den Versionshinweisen von MarkText ist die Mac-Version nicht signiert."
+      "h": "f0f32b8beb83",
+      "t": "Die eigene Befehlszeilenprüfung eines Mac akzeptierte Typora und lehnte MarkText ab. Die Mac-Version ist nicht signiert."
     },
     "rev:marktext:note:slides": {
       "h": "e8d25286cf6f",
@@ -381,8 +381,8 @@
       "t": "MarkText sendet eine Art von Diagramm, PlantUML, zur Darstellung an einen Webserver. Du kannst den Server auswählen."
     },
     "rev:marktext:note:themes": {
-      "h": "2d6f9869e158",
-      "t": "Im MarkText-Leitfaden sind 33 Designs aufgeführt."
+      "h": "e77593449800",
+      "t": "MarkText bietet 33 Themes."
     },
     "rev:marktext:note:phone": {
       "h": "948c037d1eb0",

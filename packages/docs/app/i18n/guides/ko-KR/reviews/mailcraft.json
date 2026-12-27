@@ -53,32 +53,36 @@
       "t": "MailCraft는 클래식 Outlook과 비슷한 무료 메일 및 캘린더 앱입니다. 데스크톱 앱에서 .pst 파일을 가져올 수 있지만, 다시 내보낼 수는 없습니다."
     },
     "rev:mailcraft:v.intro": {
-      "h": "f8e66ed28006",
-      "t": "**MailCraft는 클래식 Outlook과 비슷한 모양과 기능을 무료로 제공합니다.** Get에서 설치하는 버전은 이 컴퓨터에 저장된 샘플 메일과 .eml 또는 .mbox 파일을 열 수 있지만, 실제 받은편지함에 연결하거나 메일을 보낼 수는 없습니다.\n\n개인 계정을 사용하려면 MailCraft 데스크톱 앱에서 Outlook 보관 파일과 Microsoft 365 회사 계정을 이용할 수 있습니다."
+      "h": "e023942baf54",
+      "t": "MailCraft는 클래식 Outlook의 폴더, 읽기 창, 리본 메뉴를 무료로 다시 제공합니다. 버전은 두 가지이며, **선택한 버전에 따라 실제 받은 편지함을 열 수 있는지가 결정됩니다**."
     },
     "rev:mailcraft:v.good[0]": {
-      "h": "a6a3aae34b46",
-      "t": "**클래식 Outlook을 사용해 봤다면 익숙한 레이아웃입니다.** MailCraft 안내에 따르면 리본을 한 줄로 줄여 메일을 볼 공간을 더 확보할 수 있습니다."
+      "h": "8e7b1da014df",
+      "t": "**클래식 Outlook을 사용해 봤다면 익숙한 레이아웃입니다.** 메일 공간을 더 확보하려면 리본을 한 줄로 줄일 수 있습니다."
     },
     "rev:mailcraft:v.good[1]": {
       "h": "59b6a0169acf",
       "t": "**데스크톱 앱으로 예전 메일을 가져올 수 있습니다.** Outlook .pst 파일에서 메일, 연락처, 캘린더 항목, 작업, 메모를 가져와 컴퓨터에 저장합니다. 다만 메모를 읽을 화면은 아직 없고, .pst 파일을 다시 내보낼 수도 없습니다."
     },
     "rev:mailcraft:v.good[2]": {
-      "h": "36f3832a18d5",
-      "t": "**데스크톱 앱으로 회의를 계획할 수 있습니다.** Microsoft 365 회사 계정을 사용하면 동료의 일정이 비어 있는지 확인하고, 초대장을 보내고, Teams 링크를 추가하고, 답변을 추적하고, 다른 시간을 제안할 수 있다고 MailCraft는 안내합니다. 다만 회의실은 예약할 수 없으니 초대장을 먼저 하나 보내 보세요."
+      "h": "74e9508a8a38",
+      "t": "**데스크톱 앱으로 회의를 계획할 수 있습니다.** Microsoft 365 회사 계정이 있으면 동료의 일정 가능 시간을 확인하고, 초대하고, Teams 링크를 추가하고, 답변을 추적하고, 다른 시간을 제안할 수 있습니다. 회의실은 예약할 수 없으니 먼저 초대장을 하나 보내 보세요."
     },
     "rev:mailcraft:v.bad[0]": {
-      "h": "1dfdcb75a09d",
-      "t": "**회사 계정에서 MailCraft 사용이 차단될 수 있습니다.** 회사에서 먼저 외부 앱 사용을 허용해야 할 수 있습니다. MailCraft 개발사는 일부 Outlook.com 계정에서 메일을 받을 수는 있어도 보낼 수는 없다고 경고합니다. 전환하기 전에 자신에게 메시지를 보내 보세요."
+      "h": "e329d9657eb8",
+      "t": "**버전은 두 가지입니다.** Get에서 설치하는 버전은 예시 메일과 이 컴퓨터에 저장된 .eml 또는 .mbox 파일을 열 수 있지만, 실제 받은 편지함에 연결하거나 메일을 보낼 수는 없습니다. 데스크톱 앱은 Outlook 보관 파일과 Microsoft 365 회사 계정을 지원합니다."
     },
     "rev:mailcraft:v.bad[1]": {
-      "h": "7cc11fada08f",
-      "t": "**대부분의 메일을 직접 정리해야 합니다.** Outlook의 Focused Inbox, Quick Steps, Snooze 기능은 없습니다. 데스크톱 앱에서 Gmail 계정은 Gmail의 메일 그룹을 유지하지만, 다른 계정의 규칙은 직접 설정해야 합니다."
+      "h": "1dfdcb75a09d",
+      "t": "**회사 계정에서 MailCraft 사용이 차단될 수 있습니다.** 외부 앱을 사용하려면 회사의 허가가 필요할 수 있습니다. MailCraft 개발자는 일부 Outlook.com 계정에서 메일을 받을 수는 있지만 보낼 수는 없다고 안내하므로, 전환하기 전에 자신에게 메일을 보내 보세요."
     },
     "rev:mailcraft:v.bad[2]": {
+      "h": "7cc11fada08f",
+      "t": "**대부분의 메일은 직접 정리해야 합니다.** Outlook의 중요 받은 편지함, 빠른 단계, 다시 알림 기능은 없습니다. 데스크톱 앱에서 Gmail 계정은 Gmail의 그룹을 그대로 사용하고, 다른 계정의 규칙은 직접 설정해야 합니다."
+    },
+    "rev:mailcraft:v.bad[3]": {
       "h": "6dcceca50508",
-      "t": "**앱을 닫으면 알림이 오지 않습니다.** MailCraft가 실행 중일 때만 미리 알림과 새 메일 알림이 표시됩니다. 설정을 바꾸면 백그라운드에서 계속 실행할 수 있습니다. 실행 중이 아니면 예약 메일이 늦게 발송됩니다. iPhone 앱은 없고, Android 앱은 Microsoft 계정만 지원합니다."
+      "t": "**앱을 닫으면 알림이 오지 않습니다.** MailCraft가 실행 중일 때만 알림과 새 메일 알림이 표시됩니다. 설정을 변경하면 백그라운드에서 계속 실행할 수 있습니다. 앱이 실행 중이지 않으면 예약 메일은 늦게 발송됩니다. iPhone 앱은 없고, Android에서는 Microsoft 계정만 사용할 수 있습니다."
     },
     "rev:mailcraft:win.alt": {
       "h": "7edbb342872e",
@@ -113,8 +117,8 @@
       "t": "MailCraft는 Gmail과 Outlook.com에서 작동하나요?"
     },
     "rev:mailcraft:compat.body": {
-      "h": "a6fa6373e3e9",
-      "t": "**Microsoft 365를 사용한다면 회의 초대에 의존하기 전에 시험해 보세요.** 다른 계정은 지금 사용하는 앱에서 회의를 계속 관리하세요.\n\nMailCraft에 따르면 iCloud, Fastmail, Nextcloud 일정은 볼 수 있지만 수정할 수는 없습니다."
+      "h": "ec818f3e68b6",
+      "t": "**Microsoft 365를 사용한다면 초대장을 믿고 쓰기 전에 먼저 테스트해 보세요.** 다른 계정을 사용한다면 지금 쓰는 앱에서 회의를 관리하세요.\n\niCloud, Fastmail, Nextcloud 캘린더는 표시할 수 있지만 수정할 수는 없습니다."
     },
     "rev:mailcraft:compat.evidence": {
       "h": "49af6c2c05ef",
@@ -141,8 +145,8 @@
       "t": "로컬 파일만 지원"
     },
     "rev:mailcraft:compat.table.row[0].c[1]": {
-      "h": "134ded472d03",
-      "t": "Agent-Native 버전은 이 컴퓨터에 저장된 .eml 및 .mbox 메일 파일을 열 수 있습니다. 실제 받은 편지함에 연결하거나 메일을 보내고 받을 수 없고, .pst 파일도 열 수 없습니다. 이런 기능은 데스크톱 앱이 필요합니다."
+      "h": "bfb84d73dc97",
+      "t": "Agent-Native 버전은 이 컴퓨터에 저장된 .eml 및 .mbox 메일 파일을 열 수 있습니다. **실제 받은 편지함에 연결하거나 메일을 보내고 받을 수 없으며**, .pst 파일도 열 수 없습니다. 이러한 기능에는 데스크톱 앱이 필요합니다."
     },
     "rev:mailcraft:compat.table.row[1].c[0]": {
       "h": "050c33dcf070",
@@ -157,8 +161,8 @@
       "t": "제작자가 설명한 기능"
     },
     "rev:mailcraft:compat.table.row[2].c[1]": {
-      "h": "91458aba38a9",
-      "t": "MailCraft에 따르면 메일, 캘린더, 초대장 기능과 함께 일정 확인, Teams 링크, 답변 추적을 사용할 수 있습니다. 회사에서 먼저 외부 앱 사용을 허용해야 할 수 있으니 동료에게 초대장을 보내 보세요."
+      "h": "a223d1edf053",
+      "t": "메일과 캘린더, 초대 기능을 사용할 수 있으며, 일정 가능 시간 확인, Teams 링크 추가, 답변 추적도 지원합니다. 회사에서 외부 앱 사용을 먼저 허용해야 할 수 있으니 동료에게 초대장을 보내 보세요."
     },
     "rev:mailcraft:compat.table.row[3].c[0]": {
       "h": "9712d240a3df",
@@ -173,8 +177,8 @@
       "t": "오래된 메일을 여러 해치 가져올 수 있나요?"
     },
     "rev:mailcraft:story:old-mail.body": {
-      "h": "c76dcd26a518",
-      "t": "**MailCraft 데스크톱 앱으로 오래된 Outlook 보관 파일을 가져올 수 있지만, 가져온 내용은 별도 사본으로 남습니다.** 먼저 오래된 메일이 어디에 저장되어 있는지 확인하세요.\n\n메일이 아직 서버에 있다면 MailCraft 데스크톱 앱에서 계정을 연결하세요. Outlook .pst 파일에만 사본이 있다면 MailCraft에 따르면 데스크톱 앱에서 가져와 가져온 내용을 확인할 수 있습니다.\n\n.ost 파일은 열 수 없습니다.\n\n**원본 보관 파일을 보관하세요.** 가져온 메일은 별도 사본입니다.\n\n변경 사항은 Outlook에 반영되지 않으며, MailCraft에서 새 .pst 파일을 저장할 수도 없습니다. 데스크톱 앱에서 가져오기는 직접 시험하지 않았습니다.\n\nAgent-Native 버전의 가져오기 명령에는 브라우저에서는 가져올 수 없다고 표시됩니다."
+      "h": "221d0da7965f",
+      "t": "**MailCraft 데스크톱 앱에서 오래된 Outlook 보관 파일을 가져올 수 있지만, 가져온 메일은 별도 사본으로 남습니다.** 먼저 오래된 메일이 어디에 있는지 확인하세요. .ost 파일은 열 수 없습니다.\n\n메일이 아직 서버에 있다면 해당 계정을 연결하세요. Outlook .pst 파일만 남아 있다면 데스크톱 앱에서 가져온 뒤 어떤 메일이 들어왔는지 확인하세요.\n\n**원본 보관 파일은 보관해 두세요.** 가져온 메일은 별도 사본이며, 변경 사항은 Outlook에 반영되지 않습니다. MailCraft에서는 새 .pst 파일을 저장할 수 없습니다. 데스크톱 앱에서 가져오기를 직접 시험해 보지는 않았으니, 결과를 확인한 뒤 사용하세요."
     },
     "rev:mailcraft:story:old-mail.img[0].alt": {
       "h": "9d55ac04bb58",
@@ -189,28 +193,28 @@
       "t": "회의를 관리하는 데 사용할 수 있나요?"
     },
     "rev:mailcraft:story:meetings.b[0].t[0]": {
-      "h": "2a4b3b6128ed",
-      "t": "**초대장을 보내는 주소에 따라 다릅니다.** Microsoft 365 회사 계정을 사용하는 경우 MailCraft 데스크톱 설명서에는 동료의 일정 확인, 초대장 보내기, Teams 링크 추가, 답변 추적 기능이 안내되어 있습니다."
+      "h": "dbd4297d0e65",
+      "t": "**초대장을 보내는 주소에 따라 다릅니다.** Microsoft 365 회사 계정이 있으면 데스크톱 앱에서 동료의 일정 가능 시간을 확인하고, 초대하고, Teams 링크를 추가하고, 답변을 추적할 수 있습니다."
     },
     "rev:mailcraft:story:meetings.b[1].t[0]": {
       "h": "b91b3d2b786c",
       "t": "앱은 업데이트나 취소 내용을 보내기 전에 확인을 요청합니다. 이 기능은 직접 사용해 보지 않았으니 동료에게 초대장을 하나 보내 먼저 확인하세요."
     },
     "rev:mailcraft:story:meetings.b[2].t[0]": {
-      "h": "ee90329a22b6",
-      "t": "개인 Outlook.com 계정이라면 Outlook을 계속 사용하세요. MailCraft 개발사는 초대장, 답변, 취소 알림이 도착하지 않을 수 있다고 경고합니다."
+      "h": "c67a989334b5",
+      "t": "개인 Outlook.com 계정을 사용한다면 Outlook을 계속 사용하세요. 초대장과 답변, 취소 알림이 도착하지 않을 수 있습니다."
     },
     "rev:mailcraft:story:meetings.b[3].t[0]": {
-      "h": "b3f1efadee81",
-      "t": "MailCraft에서는 Gmail 계정이나 컴퓨터에만 저장된 캘린더를 통해 이메일 초대장을 보낼 수 없습니다."
+      "h": "2b04bf7c8179",
+      "t": "개인 Outlook.com 계정이라면 Outlook을 계속 사용하세요. 초대, 답장, 취소 알림이 도착하지 않을 수 있습니다. MailCraft에서는 Gmail 계정이나 컴퓨터에만 저장된 캘린더를 사용해 초대를 이메일로 보낼 수 없습니다."
     },
     "rev:mailcraft:story:newsletters.heading": {
       "h": "e6c36dd11520",
       "t": "뉴스레터를 다른 사람의 메일과 분리할 수 있나요?"
     },
     "rev:mailcraft:story:newsletters.body": {
-      "h": "c1d5562f1f97",
-      "t": "**Gmail 사용자는 조금 더 편리하게 시작할 수 있습니다.** MailCraft 안내에 따르면 데스크톱 앱에서 프로모션과 소셜을 포함한 Gmail 자체 분류를 볼 수 있습니다.\n\n다른 계정에서는 릴리스 노트에 뉴스레터를 마우스 오른쪽 버튼으로 클릭해 규칙을 만드는 방법이 나와 있습니다.\n\n데스크톱 앱에서 직접 메일 규칙을 설정해야 합니다."
+      "h": "d62e2336214d",
+      "t": "**Gmail 사용자는 한결 편하게 시작할 수 있습니다.** 데스크톱 앱에서 프로모션, 소셜 등 Gmail의 기본 분류를 볼 수 있습니다. 다른 계정에서는 뉴스레터를 마우스 오른쪽 버튼으로 클릭해 규칙을 만들기 시작할 수 있습니다.\n\n그래도 MailCraft에서 내 메일에 적용할 규칙은 직접 설정해야 합니다. Split inbox 모드를 사용하면 다이렉트 메일과 리스트 메일을 별도 탭으로 볼 수 있습니다."
     },
     "rev:mailcraft:qa[0][0]": {
       "h": "29ea1fa382f6",
@@ -381,12 +385,84 @@
       "t": "아직 테스트할 수 없음"
     },
     "gr:reviews/mailcraft:Microsoft Outlook:Performance.s": {
-      "h": "ada522ea7df9",
-      "t": "Outlook은 시간을 측정하지 않았습니다. 메일 테스트에는 계정 없이 가상 메시지를 사용했습니다."
+      "h": "a2a1a628d6db",
+      "t": "Outlook의 속도는 측정하지 않았습니다. 메일 테스트는 Linux에서 진행했으며, Microsoft의 데스크톱 Outlook 앱은 Windows와 Mac용으로 제공됩니다."
     },
     "gr:reviews/mailcraft:Microsoft Outlook:Performance.st": {
       "h": "51e3a01219f2",
       "t": "테스트하지 않음"
+    },
+    "rev:mailcraft:story:meetings.b[2].img[0].alt": {
+      "h": "574a3d03d394",
+      "t": "MailCraft 캘린더에 일주일간 가짜 회의를 추가해 봤습니다"
+    },
+    "rev:mailcraft:story:newsletters.img[0].alt": {
+      "h": "fa47a3234e9d",
+      "t": "Split inbox 모드로 MailCraft 받은 편지함을 다이렉트와 리스트 탭으로 나눴습니다"
+    },
+    "rev:mailcraft:note:all-inboxes": {
+      "h": "5c43be41027f",
+      "t": "Windows용 새 Outlook에는 2026년 말 이 기능이 추가됐습니다. MailCraft에서는 '모든 받은 편지함'이라고 합니다."
+    },
+    "rev:mailcraft:note:focused": {
+      "h": "9f59046abd56",
+      "t": "Outlook에서는 이 기능을 '중요 받은 편지함'이라고 합니다. 어떤 계정에서 사용할 수 있는지는 확인하지 못했습니다. MailCraft에서는 프로모션 같은 Gmail 기본 분류를 볼 수 있지만 Gmail 계정에서만 가능합니다. 직접 설정한 필터로 메일을 정리할 수도 있습니다."
+    },
+    "rev:mailcraft:note:invites": {
+      "h": "eed17f225f8c",
+      "t": "MailCraft는 Microsoft 365 회사 계정에서 초대를 보내고 답장을 추적합니다. Exchange 서버 지원은 미리 보기 단계이며, Outlook.com 계정에서 보낸 초대는 도착하지 않을 수 있습니다. 컴퓨터에만 저장된 캘린더에서는 초대를 이메일로 보낼 수 없습니다."
+    },
+    "rev:mailcraft:note:rules": {
+      "h": "04d2916cf8bd",
+      "t": "MailCraft에서는 Microsoft 계정의 규칙을 Microsoft 서버에서 실행할 수 있는 경우 서버에 그대로 둡니다. 그 외 규칙은 컴퓨터에서 실행되므로 앱을 열어 두세요."
+    },
+    "rev:mailcraft:note:snooze": {
+      "h": "3f53939b4611",
+      "t": "Mac용 Outlook에서는 원하는 시간에 메일을 받은 편지함으로 다시 가져올 수 있습니다. MailCraft에는 아직 다시 알림 버튼이 없지만, 메시지에 알림을 설정할 수 있습니다."
+    },
+    "rev:mailcraft:note:send-later": {
+      "h": "639ca698f209",
+      "t": "Mac용 Outlook에서는 이 기능을 '보내기 예약'이라고 합니다. MailCraft는 발송 예정 시간까지 메시지를 컴퓨터에 보관합니다. 그때 앱이 닫혀 있으면 MailCraft를 다음에 열 때 메시지가 발송됩니다."
+    },
+    "rev:mailcraft:note:other-mail": {
+      "h": "30dfd5751324",
+      "t": "MailCraft는 Gmail, Yahoo 및 IMAP을 사용하는 다른 메일 서비스와 호환됩니다. IMAP은 메일 앱에서 널리 쓰이는 표준입니다. 이 앱에서 작성한 임시 보관 메일은 해당 컴퓨터에만 저장되므로 휴대폰에서는 찾을 수 없습니다."
+    },
+    "rev:mailcraft:note:google-calendar": {
+      "h": "400914913d42",
+      "t": "Mac용 Outlook은 Google 캘린더를 동기화합니다. Windows에서는 Google 동기화 도구를 사용하려면 Workspace 계정이 필요합니다. MailCraft에서는 웹 링크로 캘린더 하나를 표시할 수만 있어, 앱에서 수정할 수 없습니다."
+    },
+    "rev:mailcraft:note:shared": {
+      "h": "06961ca98ebc",
+      "t": "Mac용 Outlook에서는 권한이 있으면 공유 사서함을 열 수 있습니다. MailCraft에서 이 기능을 쓰려면 회사 또는 학교 계정이 필요합니다. Microsoft 365에서는 작동하지만 Exchange 서버는 아직 지원하지 않습니다."
+    },
+    "rev:mailcraft:note:rooms": {
+      "h": "35e7fe05fa5b",
+      "t": "Outlook의 회의실 찾기는 조직의 회의실 목록을 사용합니다. MailCraft에서는 사람들의 일정 가능 시간은 볼 수 있지만 회의실은 볼 수 없습니다."
+    },
+    "rev:mailcraft:note:encrypted": {
+      "h": "3af6c36bc956",
+      "t": "Mac용 Outlook은 인증서를 사용한 S/MIME을 지원합니다. MailCraft 데스크톱 앱에서는 메일에 서명하고 암호화할 수 있지만, 암호화된 메시지에 첨부된 파일은 아직 열거나 저장할 수 없습니다."
+    },
+    "rev:mailcraft:note:pst": {
+      "h": "fd18eb3ce22f",
+      "t": "Mac용 Outlook에는 Windows .pst 보관 파일을 가져오는 명령이 있습니다. MailCraft 데스크톱 앱에서는 파일을 가져올 수 있지만 저장할 수는 없습니다. Agent-Native 버전에서는 가져올 수 없습니다."
+    },
+    "rev:mailcraft:note:m365": {
+      "h": "2498b3e33ec8",
+      "t": "MailCraft 데스크톱 앱에서는 연결할 수 있지만, 회사의 승인이 먼저 필요할 수 있습니다. Agent-Native 버전에서는 연결할 수 없습니다."
+    },
+    "rev:mailcraft:note:outlook-com": {
+      "h": "aca136cb2fb1",
+      "t": "MailCraft에서 이 메일을 받을 수 있습니다. 많은 최신 계정에서는 Microsoft가 다른 앱을 통한 발송을 차단했기 때문에 메시지가 보낼 편지함에 대기합니다. 보낸 회의 초대와 답장도 도착하지 않을 수 있습니다."
+    },
+    "rev:mailcraft:note:phone": {
+      "h": "7854d5eb532d",
+      "t": "MailCraft에는 Microsoft 계정 전용 Android 앱이 있으며 iPhone용 앱은 없습니다. 휴대폰 알림은 다른 앱에서도 설정해 두세요."
+    },
+    "rev:mailcraft:note:linux": {
+      "h": "2d77f7847038",
+      "t": "Linux에서는 브라우저로 Outlook을 사용하세요. 비공식 Linux 앱은 웹 버전을 감싸서 제공합니다. MailCraft에는 자체 Linux 앱이 있습니다."
     }
   }
 }

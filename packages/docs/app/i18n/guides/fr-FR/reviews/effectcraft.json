@@ -13,20 +13,20 @@
       "t": "Une alternative gratuite et open source à After Effects"
     },
     "rev:effectcraft:reason": {
-      "h": "4cac7522a472",
-      "t": "La documentation d’EffectCraft décrit des calques, des images clés et un Éditeur de graphiques comparables à ceux d’After Effects. Vos plug-ins ne vous suivent pas."
+      "h": "0e67585aca10",
+      "t": "EffectCraft vous propose des calques, des images clés et un éditeur de graphiques, comme After Effects. Vos plug-ins ne vous suivent pas."
     },
     "rev:effectcraft:headline": {
       "h": "c362a46d2d06",
       "t": "Dans quelle mesure retrouverez-vous vos habitudes d’After Effects ?"
     },
     "rev:effectcraft:body": {
-      "h": "af3a09d78ba0",
-      "t": "**Vous retrouverez facilement vos repères.** Les calques et leur timing se trouvent sous l’image, tout comme l’Éditeur de graphiques, comme dans After Effects.\n\nEffectCraft convient aux titres animés et aux graphismes composés de plusieurs calques. Son guide explique comment régler le timing de chaque calque avec des images clés."
+      "h": "c7f2e710d5f8",
+      "t": "**Vous retrouverez facilement vos repères.** Les calques et leur minutage se trouvent sous l’image, et l’éditeur de graphiques s’ouvre au même endroit, comme dans After Effects.\n\nL’application convient aux titres animés et aux compositions en calques, avec des images clés pour régler le minutage de chaque calque."
     },
     "rev:effectcraft:result": {
-      "h": "588d977bea47",
-      "t": "**Prévoyez d’exporter en ProRes, pas en MP4.** Dans la version installée par Get, tous les exports H.264 que nous avons essayés ont échoué sans créer de vidéo, tandis que le ProRes a fonctionné."
+      "h": "6fad750cd532",
+      "t": "**Prévoyez un export ProRes, pas MP4.** Tous les exports H.264 que nous avons essayés dans l’édition que vous installez avec Get ont échoué sans produire de vidéo, alors que ProRes a fonctionné."
     },
     "rev:effectcraft:snag": {
       "h": "5fbf8daaef78",
@@ -37,8 +37,8 @@
       "t": "Fonctionnalités"
     },
     "rev:effectcraft:tradeoff": {
-      "h": "f0035bc98cc6",
-      "t": "La documentation d’EffectCraft répertorie le suivi, le détourage, les caméras 3D, les expressions et des centaines d’effets.\n\n**En revanche, l’application ne peut pas exécuter les plug-ins ni utiliser les préréglages .ffx que vous avez accumulés.** Si votre style repose sur l’un d’eux, vous devrez le recréer à la main."
+      "h": "10effa68878b",
+      "t": "**Vous trouverez les outils nécessaires à la plupart des animations graphiques**, avec le suivi, l’incrustation, les caméras 3D, les expressions et des centaines d’effets.\n\n**En revanche, l’application ne peut pas exécuter les plug-ins ni les préréglages .ffx que vous avez accumulés.** Si votre style caractéristique repose sur l’un d’eux, vous devrez le recréer à la main."
     },
     "rev:effectcraft:takeaway": {
       "h": "45c5a176c837",
@@ -53,24 +53,24 @@
       "t": "EffectCraft vous propose des calques, des images clés et un Éditeur de graphiques, gratuitement. Découvrez comment il gère les titres et les exports avec transparence."
     },
     "rev:effectcraft:v.intro": {
-      "h": "4c9a6aba1158",
-      "t": "EffectCraft est une application gratuite de création de titres animés et d’animations graphiques, dont l’interface ressemble beaucoup à celle d’After Effects. Avant de résilier votre abonnement pour l’utiliser, regardez **ce qu’il advient de vos anciens projets et d’une vidéo à livrer demain**."
+      "h": "1b9e7a5416a8",
+      "t": "Un client souhaite modifier un mot dans un titre que vous avez animé l’an dernier. Si vous êtes passé à EffectCraft entre-temps, **qu’adviendra-t-il de cet ancien projet et de la vidéo à livrer demain ?**"
     },
     "rev:effectcraft:v.good[0]": {
-      "h": "5692c3223b81",
-      "t": "**Vous pouvez régler le mouvement d’un titre.** La documentation d’EffectCraft mentionne Easy Ease et un Éditeur de graphiques pour ajuster l’accélération et le ralentissement d’un calque."
+      "h": "0abf1fad152a",
+      "t": "**Vous pouvez façonner le mouvement d’un titre.** Easy Ease et un éditeur de graphiques vous permettent de régler l’accélération et le ralentissement d’un calque."
     },
     "rev:effectcraft:v.good[1]": {
       "h": "4ff52c298d89",
       "t": "**Vous pouvez l’utiliser quand After Effects n’est pas une option.** Il s’ouvre dans un navigateur et fonctionne sous Linux, même si une personne sous Linux a dû attendre après chaque glissement. Une autre personne l’a choisi parce que sa version de macOS est trop ancienne pour la dernière version d’After Effects."
     },
     "rev:effectcraft:v.good[2]": {
-      "h": "3bf5904d59eb",
-      "t": "**Un titre peut conserver son arrière-plan transparent.** L’outil en ligne de commande d’EffectCraft a enregistré un titre en ProRes 4444 qui est resté transparent par-dessus un autre clip."
+      "h": "3cda1709c38e",
+      "t": "**Un titre peut conserver son arrière-plan transparent.** Un titre ProRes 4444 que nous avons exporté en ligne de commande est resté transparent par-dessus un autre clip."
     },
     "rev:effectcraft:v.bad[0]": {
-      "h": "1a8c5f2eb0cd",
-      "t": "**L’export MP4 nous a déçus.** Le H.264 a échoué à chaque essai dans la version installée par Get. Vérifiez donc le résultat avant de vous lancer. Le ProRes a fonctionné."
+      "h": "a1ad68b575a0",
+      "t": "**L’export MP4 nous a déçus.** H.264 a échoué à chaque essai dans l’édition que vous installez avec Get. Vérifiez le résultat chez vous avant de vous engager. ProRes a fonctionné."
     },
     "rev:effectcraft:v.bad[1]": {
       "h": "82a1866f458b",
@@ -229,8 +229,8 @@
       "t": "**Une petite modification de titre est plus sûre.** Quand nous avons uniquement modifié un titre et une image clé, sans toucher aux clips manquants, After Effects affichait toujours toutes les vidéos."
     },
     "rev:effectcraft:story:back-to-after-effects.b[3].t[0]": {
-      "h": "b4f066bace7a",
-      "t": "EffectCraft peut afficher ce qu’une copie laissera de côté ou modifiera. Consultez cette liste avant l’export. Pour ce film, elle mentionne deux effets et 12 calques de texte."
+      "h": "2c0b9eb9252f",
+      "t": "**EffectCraft indique ce que la copie exportée supprimera ou modifiera** : lisez ces informations avant l’export. Pour ce film, l’application signale deux effets et 12 calques de texte."
     },
     "rev:effectcraft:story:back-to-after-effects.b[4].t[0]": {
       "h": "9f419f3f1b5a",
@@ -257,16 +257,24 @@
       "t": "Quel contrôle avez-vous sur les mouvements ?"
     },
     "rev:effectcraft:story:easing.b[0].t[0]": {
-      "h": "b1f674dc1108",
-      "t": "**Vous retrouvez une grande partie des outils que vous utiliseriez dans After Effects.** Vous réglez le timing de chaque calque avec des images clés, puis façonnez sa vitesse dans un Éditeur de graphiques sous l’image."
+      "h": "c9340593d814",
+      "t": "**Vous disposez d’une grande partie des outils que vous utiliseriez dans After Effects.** Réglez le minutage de chaque calque avec des images clés, puis façonnez sa vitesse dans un éditeur de graphiques sous l’image."
     },
     "rev:effectcraft:story:easing.b[1].t[0]": {
       "h": "b0422403cf0c",
       "t": "La courbe indique la vitesse de déplacement à chaque instant. Un pic correspond à la vitesse maximale, et les extrémités plates indiquent le début et l’arrêt du mouvement."
     },
     "rev:effectcraft:story:easing.b[2].t[0]": {
-      "h": "f748540185cd",
-      "t": "Si vous préférez éviter les courbes, la documentation d’EffectCraft répertorie Easy Ease, qui adoucit le début et la fin du mouvement. Elle mentionne aussi le flou de mouvement et des expressions comme wiggle, qui déplacent un calque sans images clés."
+      "h": "0430c4e24051",
+      "t": "**Si vous préférez ne pas toucher aux graphiques, Easy Ease adoucit le début et la fin du mouvement.** Il y a aussi "
+    },
+    "rev:effectcraft:story:easing.b[2].t[1]": {
+      "h": "dded7da95de0",
+      "t": "le flou de mouvement et des expressions comme wiggle"
+    },
+    "rev:effectcraft:story:easing.b[2].t[2]": {
+      "h": "416698cad83e",
+      "t": ", qui déplacent un calque sans images clés."
     },
     "rev:effectcraft:story:easing.b[3].img[0].alt": {
       "h": "1399b6f9e073",
@@ -289,12 +297,12 @@
       "t": "Peut-on créer une scène 3D dans EffectCraft ?"
     },
     "rev:effectcraft:story:three-d.b[0].t[0]": {
-      "h": "8a4a4d61f3df",
-      "t": "Il dispose des outils nécessaires."
+      "h": "351c4f01f580",
+      "t": "**Oui, et une scène d’exemple vous permet de commencer.** Un titre se dresse parmi des panneaux plats, éclairés de façon à ce qu’ils projettent tous des ombres."
     },
     "rev:effectcraft:story:three-d.b[1].t[0]": {
-      "h": "4eab6dff833d",
-      "t": "**EffectCraft comprend une scène d’exemple où un titre se trouve parmi des panneaux plats, que les lumières font tous projeter des ombres.** La caméra, les lumières et chaque panneau ont leur propre ligne dans la timeline."
+      "h": "b36ac00a1286",
+      "t": "La caméra, les lumières et chaque panneau ont leur propre ligne dans la timeline."
     },
     "rev:effectcraft:story:three-d.b[2].t[0]": {
       "h": "fa2930d92692",
@@ -329,12 +337,12 @@
       "t": "Un titre blanc sur un port dessiné au coucher du soleil dans EffectCraft, avec le calque du titre au-dessus de harbor.mp4 dans la timeline"
     },
     "rev:effectcraft:story:title-over-video.b[2].t[0]": {
-      "h": "46322817538f",
-      "t": "Vous voulez plutôt ajouter le titre dans un autre éditeur vidéo ? Enregistrez-le en ProRes 4444 pour conserver un arrière-plan transparent."
+      "h": "b14f790e3c67",
+      "t": "**Pour ajouter le titre dans un autre éditeur vidéo, enregistrez-le en ProRes 4444**, qui conserve l’arrière-plan transparent."
     },
     "rev:effectcraft:story:title-over-video.b[3].t[0]": {
-      "h": "56f1af5dc663",
-      "t": "Cela a fonctionné avec l’outil en ligne de commande d’EffectCraft. Nous ne l’avons pas essayé dans la version installée par Get."
+      "h": "ed5c18af1608",
+      "t": "Cela a fonctionné lors de notre export en ligne de commande. Nous ne l’avons pas essayé dans l’édition que vous installez avec Get."
     },
     "rev:effectcraft:story:title-over-video.credit[0]": {
       "h": "c707ee4ecc24",
@@ -397,8 +405,8 @@
       "t": "Mods pour EffectCraft"
     },
     "rev:effectcraft:note:open-aep": {
-      "h": "34e6a671affc",
-      "t": "Le guide d’importation d’EffectCraft indique que l’application lit les projets .aep et .aepx et signale les fonctionnalités non prises en charge avant de les ouvrir."
+      "h": "cf5c279164f6",
+      "t": "EffectCraft lit les projets .aep et .aepx et signale ce qu’il ne peut pas prendre en charge avant de les ouvrir."
     },
     "rev:effectcraft:note:tracking": {
       "h": "22fd05ffe4c1",
@@ -425,8 +433,8 @@
       "t": "EffectCraft inclut un incrustateur sur fond vert."
     },
     "rev:effectcraft:note:mp4": {
-      "h": "9d2839a304e4",
-      "t": "Le code source d’EffectCraft répertorie l’export H.264 MP4, mais nos trois essais ont échoué dans la version installée par Get."
+      "h": "464d1d5eba12",
+      "t": "EffectCraft propose l’export H.264 MP4, mais nos trois essais ont échoué dans l’édition que vous installez avec Get."
     },
     "rev:effectcraft:note:mattes": {
       "h": "6509470e55db",

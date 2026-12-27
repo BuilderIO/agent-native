@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:chatgpt:lead": {
-      "h": "1969fc855654",
-      "t": "ChatGPT est prêt à répondre à votre première question grâce à un modèle intégré. Avec Jan ou Open WebUI, vous choisissez vous-même le modèle, et **votre ordinateur peut devoir faire le travail**."
+      "h": "96464d57e16a",
+      "t": "**Vous envisagez de quitter ChatGPT ? Préférez-vous exécuter un modèle sur votre ordinateur ou en utiliser un disponible dès que vous ouvrez l’application ?** Jan est une application de bureau que vous téléchargez et ouvrez, avec un modèle qui s’exécute en local. Open WebUI vous permet aussi de choisir le modèle, une fois que vous avez configuré un serveur et en avez connecté un."
     },
     "alt:chatgpt:overview": {
       "h": "e7de0c28406c",

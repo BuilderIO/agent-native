@@ -41,8 +41,8 @@
       "t": "Funktionen"
     },
     "rev:brave:tradeoff": {
-      "h": "96f89f9758e1",
-      "t": "**Der größte Unterschied liegt darin, was passiert, bevor Sie einen Werbeblocker installieren.** Chrome filtert die aufdringlichste Werbung heraus. Brave zufolge blockiert Shields standardmäßig Werbung und Tracker von Drittanbietern. Tabs und Passwörter werden über Brave auf jedem Gerät synchronisiert, nicht über Ihr Google-Konto. Installieren Sie Brave also auch auf Ihrem Smartphone, wenn Sie sie dort nutzen möchten."
+      "h": "845b342f8901",
+      "t": "**Der größte Unterschied zeigt sich, bevor Sie einen Werbeblocker installieren.** Chrome filtert nur die aufdringlichste Werbung heraus, während Brave angibt, dass Shields standardmäßig Werbung und Tracker von Drittanbietern blockiert."
     },
     "rev:brave:takeaway": {
       "h": "a095106f0021",
@@ -69,8 +69,8 @@
       "t": "**Sie können weiterhin die vollständige Version von uBlock Origin verwenden.** Chrome führt sie nicht mehr aus. Brave bietet in den Erweiterungseinstellungen eine eigene Version für genauere Kontrolle, zusätzlich zum Chrome Web Store."
     },
     "rev:brave:v.good[2]": {
-      "h": "cb266c26f7c8",
-      "t": "**Sie können Ihre Lesezeichen übernehmen.** In der Dokumentation von Brave wird beschrieben, wie Sie sie aus Chrome importieren. Behalten Sie beide Browser, bis Sie die Websites geprüft haben, auf die Sie angewiesen sind."
+      "h": "c805999c46a0",
+      "t": "**Sie können Ihre Lesezeichen übernehmen.** Brave gibt an, dass Sie sie aus Chrome importieren können. Verwenden Sie beide Browser weiter, während Sie die Websites prüfen, auf die Sie angewiesen sind."
     },
     "rev:brave:v.good[3]": {
       "h": "1a8ddc064137",
@@ -153,8 +153,8 @@
       "t": "Ihr Google-Konto überträgt Ihre Passwörter und Tabs nicht zu Brave. Planen Sie das ein, bevor Sie wechseln."
     },
     "rev:brave:compat.table.caption": {
-      "h": "fc2e13ed3652",
-      "t": "Basiert auf der Dokumentation von Brave und Google Chrome; wir haben nicht versucht, ein Chrome-Profil zu übertragen."
+      "h": "7490d038f7ea",
+      "t": "Wir haben nicht versucht, ein Chrome-Profil zu übertragen."
     },
     "rev:brave:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -169,8 +169,8 @@
       "t": "Import laut Dokumentation"
     },
     "rev:brave:compat.table.row[0].c[1]": {
-      "h": "5c693c8c0f11",
-      "t": "Laut der Dokumentation von Brave lassen sich Chrome-Lesezeichen importieren. Wir haben den Import nicht getestet."
+      "h": "9dd9086ef9c6",
+      "t": "**Brave gibt an, dass Sie Chrome-Lesezeichen importieren können.** Wir haben den Import nicht getestet."
     },
     "rev:brave:compat.table.row[1].c[0]": {
       "h": "d168ccf21c47",
@@ -185,8 +185,8 @@
       "t": "Aus Chrome exportieren"
     },
     "rev:brave:compat.table.row[2].c[1]": {
-      "h": "4794c96a9eac",
-      "t": "In Googles Anleitung wird beschrieben, wie Sie Passwörter aus Chrome exportieren. Jeder, der die Datei öffnet, kann sie lesen. Löschen Sie sie deshalb, wenn Sie fertig sind."
+      "h": "a38a0a81d4cf",
+      "t": "Google erklärt, wie Sie Passwörter aus Chrome exportieren. **Jeder, der die Datei öffnet, kann sie lesen. Löschen Sie sie daher, wenn Sie fertig sind.**"
     },
     "rev:brave:compat.table.row[3].c[0]": {
       "h": "74e8477e28e0",
@@ -201,12 +201,12 @@
       "t": "Kann ich alles aus Chrome übernehmen?"
     },
     "rev:brave:story:can-i-bring-everything-from-chrome.b[0].t[0]": {
-      "h": "704f0429bf6a",
-      "t": "Nicht alles. Die Dokumentation von Brave erklärt, wie Sie Lesezeichen importieren und Erweiterungen aus dem Chrome Web Store installieren."
+      "h": "787fbc608b80",
+      "t": "**Sie können Ihre Lesezeichen und Erweiterungen übernehmen.** Brave gibt an, dass Sie Chrome-Lesezeichen importieren und Erweiterungen aus dem Chrome Web Store installieren können."
     },
     "rev:brave:story:can-i-bring-everything-from-chrome.b[1].t[0]": {
-      "h": "fc07e3b73c56",
-      "t": "**Ihr Google-Konto hält die beiden Browser allerdings nicht synchron.** Um Tabs und Passwörter mit Ihrem Smartphone zu teilen, installieren Sie Brave dort und verknüpfen Ihre Geräte mit einem privaten Sync-Code."
+      "h": "749371180074",
+      "t": "**Ihr Google-Konto synchronisiert die beiden Browser nicht.** Um Tabs und Passwörter mit Ihrem Smartphone zu teilen, installieren Sie Brave dort und verknüpfen Sie Ihre Geräte mit einem privaten Synchronisierungscode."
     },
     "rev:brave:story:can-i-bring-everything-from-chrome.b[2].t[0]": {
       "h": "68785a721717",
@@ -261,8 +261,8 @@
       "t": "Muss ich die Krypto-Funktionen nutzen?"
     },
     "rev:brave:story:can-i-turn-off-the-crypto-and-the-sponsored-ads.b[0].t[0]": {
-      "h": "f4b6861fbb1d",
-      "t": "Nein. Laut Brave bleiben die Wallet und das Prämienprogramm deaktiviert, bis Sie sie einschalten."
+      "h": "30605395428d",
+      "t": "**Brave gibt an, dass Wallet und Prämienprogramm deaktiviert bleiben, bis Sie sie einschalten.**"
     },
     "rev:brave:story:can-i-turn-off-the-crypto-and-the-sponsored-ads.b[1].t[0]": {
       "h": "cb34d10fc239",
@@ -317,8 +317,8 @@
       "t": "Synchronisiert Brave über Google?"
     },
     "rev:brave:qa[0][1]": {
-      "h": "cfd7c3f61cde",
-      "t": "Nein. Brave synchronisiert Lesezeichen, Passwörter und offene Tabs über einen eigenen Dienst. Geräte werden mit einem privaten Code verknüpft, nicht mit einem Google-Konto."
+      "h": "208e8aed4921",
+      "t": "**Nein, Brave synchronisiert auf eigene Weise.** Statt eines Google-Kontos verknüpfen Sie Ihre Geräte mit einem privaten Code, um Lesezeichen, Passwörter und offene Tabs zu synchronisieren."
     },
     "rev:brave:qa[0][2]": {
       "h": "be1c23558fab",
@@ -329,8 +329,8 @@
       "t": "Wie übertrage ich in Chrome gespeicherte Passwörter?"
     },
     "rev:brave:qa[1][1]": {
-      "h": "06bf2ae5f64a",
-      "t": "Exportieren Sie Ihre gespeicherten Passwörter im Passwortmanager von Chrome als Textdatei und importieren Sie sie in Brave. Löschen Sie die Datei sofort danach, denn jede Person, die sie öffnet, kann alle Passwörter lesen."
+      "h": "576b0570ad37",
+      "t": "**Exportieren Sie die Passwörter aus Chrome, importieren Sie sie in Brave und löschen Sie anschließend die Datei.** Jeder, der eine Klartextdatei mit Passwörtern öffnet, kann alle darin enthaltenen Passwörter lesen."
     },
     "rev:brave:qa[1][2]": {
       "h": "a732a82b4c33",
@@ -341,8 +341,8 @@
       "t": "Welche Werbung blockiert Brave?"
     },
     "rev:brave:qa[2][1]": {
-      "h": "ef7c4b4570e8",
-      "t": "Brave zufolge blockiert Shields standardmäßig Werbung und Tracker von Drittanbietern. Nicht jede Werbung verschwindet: Ein Nutzer hat Brave wegen der Werbung auf der Startseite verlassen."
+      "h": "0a1caf5a5191",
+      "t": "**Brave gibt an, dass Shields standardmäßig Werbung und Tracker von Drittanbietern blockiert.** Nicht jede Werbung verschwindet: Ein Nutzer wechselte wegen Werbung auf der Startseite von Brave zu einem anderen Browser."
     },
     "rev:brave:qa[2][2]": {
       "h": "a9fd1524e655",
@@ -353,8 +353,8 @@
       "t": "Funktionieren meine Chrome-Erweiterungen?"
     },
     "rev:brave:qa[3][1]": {
-      "h": "04c2f6bb8118",
-      "t": "**Laut Brave können Sie sie aus dem Chrome Web Store installieren.** Wir haben einzelne Erweiterungen nicht getestet. Prüfen Sie die Erweiterungen, die Sie beruflich nutzen, insbesondere Ihren Passwortmanager."
+      "h": "e19eb8d22830",
+      "t": "**Brave gibt an, dass Sie Erweiterungen aus dem Chrome Web Store installieren können.** Wir haben einzelne Erweiterungen nicht getestet. Prüfen Sie die Erweiterungen, die Sie bei der Arbeit verwenden, insbesondere Ihren Passwortmanager."
     },
     "rev:brave:qa[3][2]": {
       "h": "148dd6e284c7",
@@ -365,8 +365,8 @@
       "t": "Funktioniert Netflix?"
     },
     "rev:brave:qa[4][1]": {
-      "h": "f13d4ea3627c",
-      "t": "Brave fordert Sie auf, Widevine zu installieren, das Add-on, das für geschützte Videos benötigt wird. Wir haben die Wiedergabe nicht mit einem Netflix-Konto getestet."
+      "h": "eaf0ef88b43f",
+      "t": "**Brave fordert Sie auf, Widevine für geschützte Videos zu installieren.** Wir haben die Wiedergabe mit einem Netflix-Konto nicht getestet."
     },
     "rev:brave:qa[4][2]": {
       "h": "49309385a3e5",
@@ -377,8 +377,8 @@
       "t": "**Wie wenig man sich darum kümmern muss.**"
     },
     "rev:brave:rep:fb[0].miss": {
-      "h": "b948cf04d165",
-      "t": "**Weniger Werbung und Unterbrechungen.** Eine Person wechselte wegen Werbung auf dem Startbildschirm weg. Eine andere bemerkte mehr Abfragen, ob sie ein Mensch ist."
+      "h": "dae81dbae291",
+      "t": "**Weniger Werbung und Unterbrechungen.** Eine Person wechselte wegen der Werbung auf dem Startbildschirm. Eine andere stieg auf Firefox um, weil Chrome langsam geworden war."
     },
     "rev:brave:rep:fb[0].q[0].text": {
       "h": "897ae0565cdf",
@@ -436,9 +436,29 @@
       "h": "dd17cd69c905",
       "t": "Hacker News, 2026"
     },
+    "rev:brave:note:translate": {
+      "h": "dba28ca62172",
+      "t": "Chrome und Brave übersetzen eine ganze Seite ohne Add-on."
+    },
+    "rev:brave:note:profiles": {
+      "h": "ee3d1aa1ffdb",
+      "t": "Chrome hat für jedes Profil eigene Lesezeichen, Passwörter und Erweiterungen. Brave macht das genauso."
+    },
+    "rev:brave:note:tab-groups": {
+      "h": "f6a48833acc5",
+      "t": "Chrome und Brave nennen sie Tab-Gruppen."
+    },
+    "rev:brave:note:reading-list": {
+      "h": "24dd67cf4e2a",
+      "t": "Chrome und Brave haben eine separate Leseliste für Seiten, die Sie später lesen möchten."
+    },
+    "rev:brave:note:private-windows": {
+      "h": "48a667389124",
+      "t": "Brave: mit einem optionalen Tor-Fenster."
+    },
     "rev:brave:note:chrome-web-store-extensions": {
-      "h": "544ec56dffdd",
-      "t": "In Brave können Sie Erweiterungen aus dem Chrome Web Store installieren."
+      "h": "5a26d8657cfa",
+      "t": "Brave gibt an, dass Sie Erweiterungen aus dem Chrome Web Store installieren können."
     },
     "rev:brave:note:google-account-passwords-bookmarks-and-tabs": {
       "h": "d36aeeda95f6",

@@ -125,16 +125,16 @@
       "t": "SolidCraft convient aux pièces que vous concevez de zéro pour l’impression 3D. Vous pouvez retrouver vos modifications précédentes dans un navigateur, mais le chat IA intégré nécessite l’application de bureau."
     },
     "alt:solidworks:app:solidcraft.rev.good[0]": {
-      "h": "5c21df16bf63",
-      "t": "**Redimensionnez une pièce à partir de son esquisse.** Le guide de SolidCraft indique que la modification d’une cote met à jour les fonctions qui en dépendent."
+      "h": "448b3a79dc33",
+      "t": "**Redimensionnez une pièce à partir de son esquisse.** SolidCraft explique comment la modification d’une dimension met à jour les fonctions qui en dépendent."
     },
     "alt:solidworks:app:solidcraft.rev.good[1]": {
-      "h": "04f114c0d7ff",
-      "t": "**Envoyez une pièce vers votre logiciel de tranchage.** SolidCraft propose l’export aux formats STL et 3MF, et plusieurs utilisateurs expliquent qu’ils conçoivent des pièces à imprimer."
+      "h": "b75cf8d30012",
+      "t": "**Utilisez votre propre logiciel de tranchage.** SolidCraft prend en charge les exports STL et 3MF, même si nous ne les avons pas testés nous-mêmes."
     },
     "alt:solidworks:app:solidcraft.rev.good[2]": {
-      "h": "784328aa2b20",
-      "t": "**Les conceptions s’enregistrent localement depuis Agent-Native.** Dans Agent-Native sur Mac, ⌘S conserve la conception dans SolidCraft, tandis que File > Download design enregistre un fichier .sc qui s’est rouvert avec le corps solide intact."
+      "h": "14738d7cc72d",
+      "t": "**Gardez une copie sur votre Mac.** Quand nous avons rouvert le design téléchargé, le corps solide était intact."
     },
     "alt:solidworks:app:solidcraft.rev.good[3]": {
       "h": "603c4bd2ce39",
@@ -253,12 +253,16 @@
       "t": "**Demandez une copie STEP avant de perdre l’accès à SOLIDWORKS.** Les deux applications gratuites ont ouvert notre fichier STEP, mais aucune n’a ouvert nos pièces natives."
     },
     "alt:solidworks:app:freecad.rev.bad[1]": {
-      "h": "cf0de65d62ea",
-      "t": "**Les modifications et les extensions peuvent encore poser problème.** Sous Linux, le redimensionnement d’un support moteur a fait disparaître une référence à une arête arrondie, un autre fichier a échoué pendant la migration, et l’extension SheetMetal gratuite a nécessité une installation manuelle."
+      "h": "dc6df0a9916e",
+      "t": "**Vérifiez les bords arrondis après le redimensionnement.** Le support moteur a conservé sa nouvelle taille, mais un bord arrondi a perdu sa référence."
     },
     "alt:solidworks:app:freecad.rev.bad[2]": {
-      "h": "a37193a42125",
-      "t": "**Certains utilisateurs préfèrent les sensations de SOLIDWORKS.** Un utilisateur signale des plantages aléatoires dans la version 1.0, et un autre préfère la finition et les sensations de SOLIDWORKS."
+      "h": "6bf8862cc3ce",
+      "t": "**Les anciens fichiers peuvent être difficiles à rouvrir.** Une pièce n’a pas pu être convertie avant que nous puissions la modifier."
+    },
+    "alt:solidworks:app:freecad.rev.bad[3]": {
+      "h": "b8c52c8afb23",
+      "t": "**Certains utilisateurs préfèrent la prise en main de SOLIDWORKS.** L’un a trouvé FreeCAD moins abouti, et un autre a signalé des plantages occasionnels."
     },
     "alt:solidworks:app:freecad.rev.q[0].text": {
       "h": "ba1512427da1",
@@ -325,8 +329,8 @@
       "t": "Un collègue peut-il encore modifier ma pièce SOLIDWORKS ?"
     },
     "alt:solidworks:compat.body": {
-      "h": "a128ecbe0fd4",
-      "t": "**Utilisez STEP pour la forme et envoyez un dessin si les couleurs comptent.** Deux pièces ont perdu leurs couleurs lorsque nous avons arrondi leurs arêtes dans FreeCAD.\n\nFreeCAD a affiché les noms des pièces d’une main robotisée. Ce fichier provenait d’Open CASCADE, alors ne comptez pas sur la conservation des noms lors d’un export SOLIDWORKS."
+      "h": "71070a4c90cb",
+      "t": "**Utilisez STEP pour la forme et envoyez un dessin si les couleurs comptent.** Deux pièces ont perdu leurs couleurs lorsque nous avons arrondi leurs bords dans FreeCAD.\n\nNous n’avons pas vérifié si les noms des pièces sont conservés lors d’un export SOLIDWORKS."
     },
     "alt:solidworks:compat.evidence": {
       "h": "75ad7daec42e",
@@ -357,8 +361,8 @@
       "t": "Arbre d’esquisses intact"
     },
     "alt:solidworks:compat.table.row[0].c[2]": {
-      "h": "e468172b29f4",
-      "t": "Aux États-Unis, l’offre Standard est affichée à $2,820 par an."
+      "h": "d4b6d22ded26",
+      "t": "Vous pouvez modifier les esquisses d’origine, changer l’assemblage des pièces et revenir en arrière dans l’historique de conception."
     },
     "alt:solidworks:compat.table.row[1].c[0]": {
       "h": "d507ff1cc00a",
@@ -369,8 +373,8 @@
       "t": "Chronologie propre, imports rigides"
     },
     "alt:solidworks:compat.table.row[1].c[2]": {
-      "h": "592e3384d0ea",
-      "t": "Son guide des formats de fichier ne répertorie aucun lecteur natif SOLIDWORKS. **Les assemblages importés sont rigides au départ** ; vous devez les déverrouiller et ajouter des articulations."
+      "h": "e58c3583f877",
+      "t": "**Les assemblages importés sont d’abord rigides.** Déverrouillez les pièces et ajoutez des liaisons là où vous avez besoin de mouvement."
     },
     "alt:solidworks:compat.table.row[2].c[0]": {
       "h": "1a93d356aa60",
@@ -381,8 +385,8 @@
       "t": "17 fichiers sur 20 validés"
     },
     "alt:solidworks:compat.table.row[2].c[2]": {
-      "h": "ff2ab8e5e6c9",
-      "t": "Après qu’un script a enregistré puis rouvert 20 fichiers dans six formats avec FreeCAD sous Linux, **17 ont passé les vérifications géométriques**. Les deux fichiers IGES se sont ouverts sous forme de surfaces ; nous n’avons donc pas pu les modifier comme des pièces solides."
+      "h": "63872686bee4",
+      "t": "**17 des 20 fichiers ont conservé leur forme** lorsque nous les avons enregistrés puis rouverts dans FreeCAD sous Linux. Les deux fichiers IGES se sont ouverts sous forme de surfaces, nous n’avons donc pas pu les modifier comme des pièces solides."
     },
     "alt:solidworks:cred[0].text": {
       "h": "774127309286",
@@ -485,12 +489,12 @@
       "t": "La simulation FreeCAD, avec l’outil soulevé au-dessus de la poche et de fines bandes dans les coins"
     },
     "cmp:solidworks:gridIntro": {
-      "h": "6f286b1123b2",
-      "t": "Les principales différences apparaissent après la création d’une pièce. Le guide des fichiers de SolidCraft indique deux formats pour l’impression 3D : STL et 3MF. **FreeCAD sous Linux permet aussi de préparer des découpes pour une fraiseuse.** Si la personne qui reprend votre travail a besoin des esquisses ou des contraintes d’assemblage d’origine de SOLIDWORKS, un export STEP ne les conservera pas. Les rendus de produits nécessitent Professional ou Premium, ils valent donc un demi-point."
+      "h": "5f8f3f24c941",
+      "t": "**SolidCraft couvre les bases de la conception d’une pièce destinée à l’impression 3D.** FreeCAD vous permet aussi de planifier des découpes pour une fraiseuse.\n\nConservez les fichiers SOLIDWORKS d’origine si vous devez modifier les esquisses ou les contraintes d’assemblage. Une copie STEP ne les conserve pas."
     },
     "cmp:solidworks:takeaway": {
-      "h": "5bc20752be5a",
-      "t": "Restez sur SOLIDWORKS si un client attend en retour un assemblage SOLIDWORKS modifiable, ou si la modification d’une esquisse doit se répercuter sur vos conceptions existantes.\n\nEssayez SolidCraft pour créer de nouvelles pièces à imprimer en 3D. Commencez par une pièce dont vous connaissez les dimensions, puis comparez le dessin aux dimensions souhaitées.\n\n**Essayez FreeCAD si vous souhaitez modéliser une pièce et préparer son usinage dans une seule application de bureau gratuite.** Testez votre configuration de tôlerie avant de promettre un développé à plat."
+      "h": "fa26dd8e6037",
+      "t": "**Restez sur SOLIDWORKS si vos clients ont besoin de récupérer un assemblage modifiable.** Vous pouvez aussi modifier une esquisse et appliquer ce changement à vos designs existants.\n\n**Essayez SolidCraft pour les nouvelles pièces que vous imprimerez en 3D.** Commencez par une pièce que vous connaissez et vérifiez ses dimensions dans votre logiciel de tranchage.\n\n**Essayez FreeCAD si vous souhaitez modéliser une pièce et planifier son usinage dans une seule application de bureau gratuite.** Testez votre configuration de tôlerie avant de promettre un développé à plat."
     },
     "cmp:solidworks:method": {
       "h": "1a9449157107",
@@ -637,8 +641,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:solidworks:fb[2].love": {
-      "h": "ba342ced969b",
-      "t": "Deux utilisateurs ont trouvé FreeCAD plus facile à utiliser ou plus fiable pour modifier des modèles après la version 1.0."
+      "h": "4367d4e3b0eb",
+      "t": "Deux utilisateurs ont trouvé FreeCAD plus facile à utiliser ou plus fiable pour la modification."
     },
     "cmp:solidworks:fb[2].miss": {
       "h": "54d4c03ffd44",

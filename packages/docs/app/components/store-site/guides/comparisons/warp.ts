@@ -212,6 +212,12 @@ export const warp: GuideData = {
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=50364061",
         },
+        {
+          text: "I really liked ghostty but had to switch back to iTerm because (to my surprise) ghostty didn’t have persistent scrollback, or tmux support, or (I think) the background daemon that keeps iTerm’s UI app independent of its shell sessions and makes restart nondisruptive.",
+          emphasis: "had to switch back to iTerm",
+          source: "Lobsters, 2026",
+          href: "https://lobste.rs/c/j5fqjx",
+        },
       ],
     },
     { name: "iTerm2" },

@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:google-docs:lead": {
-      "h": "910c51e6fde2",
-      "t": "**リンクを共有して下書きを一緒に編集するなら、Google Docsを使い続けましょう。** ONLYOFFICEでも接続したサービスを使えばできます。一方、LibreOffice WriterとWordCraftは、印刷ページを細かく調整したい一人での執筆に向いています。"
+      "h": "ba8a96b3d400",
+      "t": "Google Docs からチームで乗り換えるなら、**一緒に文章を作成し、印刷時のレポートの見た目を調整できる**無料のエディターはどれですか？"
     },
     "alt:google-docs:overview": {
       "h": "4278d9174558",
@@ -217,20 +217,20 @@
       "t": "Hacker News、2026年"
     },
     "alt:google-docs:app:wordcraft.rev.q[2].text": {
-      "h": "50aedac4521f",
-      "t": "Wordcraft は段落後の間隔を検出できず、「段落後の間隔を削除」を使えませんでしたが、Word では機能しました。"
+      "h": "2664d17eb383",
+      "t": "ibus-unikey、m17n でベトナム語を入力できません"
     },
     "alt:google-docs:app:wordcraft.rev.q[2].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News、2026年"
+      "h": "3b4cf2f27654",
+      "t": "Linux アプリストアのレビュー、2026年"
     },
     "alt:google-docs:app:wordcraft.rev.qa[0].q": {
       "h": "cafc78df6d89",
       "t": "執筆中に WordCraft がクラッシュしたらどうなりますか？"
     },
     "alt:google-docs:app:wordcraft.rev.qa[0].a": {
-      "h": "4a726e96c492",
-      "t": "WordCraft のドキュメントによれば、デスクトップアプリはパスワードで保護されたファイルを除き、復旧用コピーを保存します。ウェブ版の復旧は確認していません。重要な草案は別バックアップを保ってください。"
+      "h": "2138a13b8a34",
+      "t": "**重要な下書きは別途バックアップしてください。**WordCraft のデスクトップアプリでは、パスワードで保護されたファイルを除き、復元用のコピーが保存されます。Web 版で復元できるかは確認していません。"
     },
     "alt:google-docs:app:wordcraft.rev.qa[0].sources[0]": {
       "h": "b0b246d2efc7",
@@ -601,8 +601,8 @@
       "t": "1つずつ承認または拒否"
     },
     "alt:google-docs:compat.table.row[0].c[2]": {
-      "h": "398178f3c167",
-      "t": "ウェブ版は短いドキュメントを .docx として保存しましたが、同じドキュメントを PDF へエクスポートしようとしたときには何もしませんでした。"
+      "h": "c702ae7f19ae",
+      "t": "ウェブ版では短い文書を .docx 形式で保存できましたが、同じ文書をPDFに書き出そうとしても**何も起きませんでした**。"
     },
     "alt:google-docs:compat.table.row[1].c[0]": {
       "h": "e55ce6468643",
@@ -637,20 +637,88 @@
       "t": "新しい編集を見逃すことがある"
     },
     "alt:google-docs:compat.table.row[3].c[2]": {
-      "h": "3cba3ea36612",
-      "t": "変更履歴を承認または拒否できます。コマンドラインツールは、追跡がオンでも新しい編集を通常のテキストとして保存しました。"
+      "h": "2ca779749f7e",
+      "t": "変更履歴を承認または却下できます。コマンドラインツールでは、変更履歴を有効にしていても**新しい編集内容が通常のテキストとして保存されました**。"
     },
     "alt:google-docs:cred[0].text": {
       "h": "86ea9fa7d2af",
       "t": "Google Docs の写真：ビデオ通話は一部の有料プランでのみ利用できます。"
+    },
+    "orig:google-docs:plans": {
+      "h": "16f582beadb4",
+      "t": "**Google アカウントがあれば Google Docs を無料で利用できます。** Gemini など一部の機能には有料プランが必要です。このプランには、Google のほかの仕事用アプリも含まれます。2026年12月確認。"
+    },
+    "orig:google-docs:guideLink": {
+      "h": "5841f64642e9",
+      "t": "Google Docs の無料代替サービスを比較"
+    },
+    "orig:google-docs:win.alt": {
+      "h": "3d60dfe020c5",
+      "t": "ページ形式とページレス形式の選択肢の横に表示された Google Docs のページ"
+    },
+    "orig:google-docs:slides[0].alt": {
+      "h": "3d60dfe020c5",
+      "t": "ページ形式とページレス形式の選択肢の横に表示された Google Docs のページ"
+    },
+    "orig:google-docs:slides[1].alt": {
+      "h": "cc76423e072f",
+      "t": "ビデオ通話中の Google Docs 文書に表示された2つの名前付きカーソル"
+    },
+    "orig:google-docs:slides[1].caption": {
+      "h": "58defe1e306a",
+      "t": "ビデオ通話を利用できるのは一部の有料プランのみです。"
+    },
+    "orig:google-docs:slides[2].alt": {
+      "h": "8618ccfafa38",
+      "t": "チームメンバーに割り当てられた Google Docs のコメント"
+    },
+    "orig:google-docs:slides[3].alt": {
+      "h": "efeb18158eec",
+      "t": "作成者名とともに一覧表示された Google Docs 文書の過去のバージョン"
+    },
+    "orig:google-docs:slides[4].alt": {
+      "h": "02283cac0eb0",
+      "t": "閲覧者、コメント可、編集者の権限が表示された Google Docs の共有ウィンドウ"
+    },
+    "orig:google-docs:st:wordcraft-long-documents.heading": {
+      "h": "2e24c67d12dd",
+      "t": "WordCraft は論文に使えますか？"
+    },
+    "orig:google-docs:st:wordcraft-long-documents.body": {
+      "h": "1593308e674f",
+      "t": "**まず、お使いの参考文献管理ツールを確認してください。** WordCraft は Zotero に対応していますが、EndNote と Mendeley には対応していません。\n\n見出しから目次を作成でき、脚注に番号を付けられます。図を配置した状態で章を試してみてください。図が多すぎて開けなかった本があったという報告があります。"
+    },
+    "orig:google-docs:st:wordcraft-long-documents.img[0].alt": {
+      "h": "d981cd7d2dcb",
+      "t": "横長の写真と3つの主要な数値を配置した、WordCraft のレポートの1ページ目。"
+    },
+    "orig:google-docs:st:wordcraft-long-documents.img[1].alt": {
+      "h": "d90bd13847fb",
+      "t": "2つの数式と表がある、WordCraft で作成した短い科学論文。"
+    },
+    "orig:google-docs:st:wordcraft-long-documents.credit[0]": {
+      "h": "3d804dca5c21",
+      "t": "Carol M. Highsmith Archive, Library of Congress"
+    },
+    "orig:google-docs:st:wordcraft-long-documents.credit[1]": {
+      "h": "2916797175d1",
+      "t": "。詳しくは、"
+    },
+    "orig:google-docs:st:wordcraft-long-documents.credit[2]": {
+      "h": "51e1e20a39d7",
+      "t": "図が多い本についてのレポート"
+    },
+    "orig:google-docs:st:wordcraft-long-documents.credit[3]": {
+      "h": "cdb4ee2aea69",
+      "t": "をご覧ください。"
     },
     "cmp:google-docs:gridIntro": {
       "h": "6407bf2f7938",
       "t": "共有中の下書きを編集するには、**ONLYOFFICEではリアルタイム編集用のサービスへの接続が必要です。** WordCraftでは、レビュー担当者がコピーを順番に編集します。"
     },
     "cmp:google-docs:takeaway": {
-      "h": "30e0d6344036",
-      "t": "**日常的な共同作業にはGoogle Docsを使い続けましょう。** チームで共有サービスに接続できるなら、ONLYOFFICEを試してみてください。\n\n一人で使う場合は、長いレポートにはWriter、Word風のページにはWordCraftを選びましょう。GenOffice DocsにはAIアシスタントがありますが、レビュー担当者が編集内容を確認できるかどうか確かめてください。"
+      "h": "cc7e845f6c69",
+      "t": "**日々の共同作業には Google Docs を使い続けましょう。** チームで共有サービスに接続できるなら、ONLYOFFICE を試してみてください。\n\n印刷時のページを細かく調整したい場合は、長いレポートには LibreOffice Writer、使い慣れた Word の機能には WordCraft をお試しください。GenOffice Docs にはAIアシスタントが搭載されていますが、レビュー担当者が編集内容を確認できるかどうかを確かめてください。"
     },
     "cmp:google-docs:method": {
       "h": "f127fa925495",

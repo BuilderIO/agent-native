@@ -5,12 +5,12 @@
       "t": "Análise do DesignCraft: ele pode substituir o InDesign em 2027?"
     },
     "rev:designcraft:edition": {
-      "h": "9963bb0c69ff",
-      "t": "Dezembro de 2026 · Testamos a edição web 0.22.0 instalada pelo Get e a ferramenta de linha de comando 0.23.0 do DesignCraft."
+      "h": "418c0de89d39",
+      "t": "Revisado em dezembro de 2026 · Pré-alfa"
     },
     "rev:designcraft:intro": {
-      "h": "4e95ed912807",
-      "t": "O DesignCraft oferece ferramentas conhecidas para organizar textos e imagens em várias páginas. O quanto ele substitui o InDesign depende de quem precisa editar o layout final."
+      "h": "ec7c8b677616",
+      "t": "Um artigo de revista cabe certinho na última coluna. **A matéria inteira ainda vai caber** quando outro designer reabrir o layout no InDesign?"
     },
     "rev:designcraft:choice": {
       "h": "c0d2c0586cd2",
@@ -33,28 +33,32 @@
       "t": "É fácil encaixar uma alteração de última hora em uma página dupla. Vincule as colunas, adicione um parágrafo no início e as últimas linhas passam sozinhas para a coluna seguinte."
     },
     "rev:designcraft:snag": {
-      "h": "6c170ad33783",
-      "t": "**Livros exigem mais cuidado.** Os criadores do DesignCraft avisam que o programa pode adicionar páginas difíceis de remover. Por isso, vincule os quadros manualmente quando precisar manter um número fixo de páginas."
+      "h": "07ec953fb9d1",
+      "t": "**Livros exigem mais cuidado.** Vincule os quadros manualmente se você tiver um número fixo de páginas. Pode ser difícil remover as páginas que o DesignCraft adiciona automaticamente."
     },
     "rev:designcraft:comparison": {
       "h": "5697d03daef4",
       "t": "Recursos"
     },
     "rev:designcraft:tradeoff": {
-      "h": "93a05008c58a",
-      "t": "O InDesign pode criar um índice único para vários capítulos e reunir comentários por meio de um link compartilhado. Esses são os recursos de que você provavelmente sentirá falta quando várias pessoas editarem e revisarem um livro juntas."
+      "h": "4786679cf323",
+      "t": "**O InDesign é melhor para revisões em equipe.** Você pode reunir os comentários de todos por meio de um link compartilhado e criar um índice único para vários capítulos."
     },
     "rev:designcraft:takeaway": {
       "h": "9f6007559920",
       "t": "**Escolha o DesignCraft se você controla o layout e entrega um PDF.** Ele é especialmente útil para um boletim recorrente, em que você pode reutilizar a tipografia e revisar cada edição rapidamente.\n\n**Continue usando o InDesign para produção compartilhada.** Assim, você evita corrigir layouts depois de repassá-los, e sua equipe pode revisar o mesmo documento por um link."
+    },
+    "rev:designcraft:activity": {
+      "h": "5706bcdf48a9",
+      "t": "O DesignCraft lançou uma atualização em novembro, **o único mês completo atrás de sua versão A**. Ainda é cedo para saber se as atualizações continuarão saindo todos os meses."
     },
     "rev:designcraft:desc": {
       "h": "c748801126dc",
       "t": "O DesignCraft é uma alternativa gratuita ao InDesign para boletins, revistas e livros. Ele se destaca na publicação de PDFs, mas é mais difícil compartilhar layouts editáveis."
     },
     "rev:designcraft:v.intro": {
-      "h": "6f9351a21972",
-      "t": "Com o DesignCraft, é fácil dar um visual consistente a uma revista inteira, das manchetes à forma como o texto contorna as fotos. É uma boa opção se você mesmo publica o PDF, mas pode ser arriscado se um cliente precisar continuar editando no InDesign."
+      "h": "ec7c8b677616",
+      "t": "Um artigo de revista cabe certinho na última coluna. **A matéria inteira ainda vai caber** quando outro designer reabrir o layout no InDesign?"
     },
     "rev:designcraft:v.good[0]": {
       "h": "7db000aded2b",
@@ -93,16 +97,20 @@
       "t": "A capa de uma revista de exemplo no DesignCraft. Ao abrir o painel Pages, a visualização muda para uma matéria de duas páginas e depois volta à capa."
     },
     "rev:designcraft:perf": {
-      "h": "5961d57e2750",
-      "t": "O DesignCraft economiza mais tempo quando você envia provas. Conseguimos exportar um PDF atualizado do livro inteiro em cerca de 2.5 segundos, contra quase 15 segundos no InDesign.\n\nO DesignCraft também abriu o arquivo IDML mais rápido. A diferença foi menor em correções pequenas: os dois aplicativos levaram cerca de um segundo para substituir uma palavra no livro inteiro."
+      "h": "4d4e7318c253",
+      "t": "**O DesignCraft economiza mais tempo ao enviar provas.** Conseguimos exportar um novo PDF do livro inteiro em cerca de 2.5 segundos, em comparação com quase 15 segundos no InDesign.\n\nO DesignCraft também abriu o arquivo IDML mais rápido. A diferença foi menor em correções simples, nas quais os dois apps levaram cerca de um segundo para substituir uma palavra no livro inteiro."
     },
     "rev:designcraft:method[0][0]": {
+      "h": "54203e1ae415",
+      "t": "Usamos o DesignCraft 0.22.0 para a Web, a versão disponível aqui. Verificamos a importação de .indd e PDF/X com a ferramenta de linha de comando separada 0.23.0."
+    },
+    "rev:designcraft:method[1][0]": {
       "h": "9a54990ef9e8",
       "t": "O InDesign é a referência para o próprio formato, então não o testamos separadamente. Ele recebe a pontuação máxima em Geral."
     },
-    "rev:designcraft:method[1][0]": {
+    "rev:designcraft:method[2][0]": {
       "h": "c77a78296f3b",
-      "t": "Conseguimos comparar 16 dos 20 layouts IDML. Três não permitiam uma comparação justa e excluímos um antes do teste.\n\nAlteramos o texto uma vez no DesignCraft, salvamos o layout como IDML e o reabrimos no InDesign com um script. Comparamos cada página exportada com a cópia reaberta pelo próprio InDesign, permitindo apenas a alteração planejada.\n\nUsamos uma comparação automatizada e dois modelos de IA. Uma terceira leitura resolveu as divergências, recorrendo duas vezes a um modelo do primeiro par.\n\nCinco layouts passaram, quatro do mesmo projeto. Nenhum dos nove layouts com imagens vinculadas passou, embora as imagens nem sempre fossem a causa.\n\nTrês layouts mudaram de cor e perderam os perfis de cor, mas não conseguimos determinar a causa. Dois perderam as páginas iniciais e dois quebraram as linhas de forma diferente.\n\nOutros layouts perderam itálico ou espaçamento entre parágrafos, ou deslocaram um quadro ou uma imagem. Um deles fez o InDesign travar nas duas tentativas."
+      "t": "Comparamos 16 de 20 layouts IDML. Três não permitiam uma comparação justa e excluímos um antes do teste.\n\nAlteramos o texto uma vez no DesignCraft, salvamos o layout como IDML e o reabrimos no InDesign por script. Comparamos cada página exportada com a cópia reaberta no próprio InDesign, permitindo apenas a edição planejada.\n\nUsamos uma comparação automatizada e dois modelos de IA. Uma terceira análise resolveu as divergências, recorrendo duas vezes a um modelo do primeiro par.\n\nCinco layouts foram aprovados, quatro do mesmo projeto. Nenhum dos nove layouts com imagens vinculadas foi aprovado, embora as imagens nem sempre fossem a causa.\n\nTrês layouts mudaram de cor e perderam os perfis de cor, mas não conseguimos identificar a causa. Dois perderam as páginas iniciais e dois quebraram as linhas de forma diferente.\n\nOutros layouts perderam o itálico ou o espaçamento entre parágrafos, ou deslocaram um quadro ou uma imagem. Um travou o InDesign nas duas tentativas."
     },
     "rev:designcraft:compat.heading": {
       "h": "784d5bc876a8",
@@ -137,8 +145,8 @@
       "t": "5 de 16 aprovados"
     },
     "rev:designcraft:compat.table.row[0].c[1]": {
-      "h": "7381954a9c14",
-      "t": "As cores mudaram, o texto foi quebrado em linhas diferentes e dois layouts perderam a primeira página. Um arquivo fez o InDesign travar todas as vezes que o abrimos."
+      "h": "676290aa33c1",
+      "t": "As cores mudaram, o texto quebrou em linhas diferentes e **dois layouts perderam a primeira página**. Um arquivo fazia o InDesign travar sempre que o abríamos."
     },
     "rev:designcraft:compat.table.row[1].c[0]": {
       "h": "0855ed41239f",
@@ -173,8 +181,8 @@
       "t": "Posso reutilizar um layout antigo do InDesign?"
     },
     "rev:designcraft:story:open-indd.b[0].t[0]": {
-      "h": "cda6b25ffcff",
-      "t": "**Você pode recuperar um layout antigo, mas espere ter de corrigir o texto.** A ferramenta de linha de comando separada do DesignCraft abriu os quatro arquivos .indd que testamos, e todos perderam algum texto."
+      "h": "61832dc67b2e",
+      "t": "**Espere ter que corrigir textos ausentes.** Os quatro arquivos .indd abriram na ferramenta de importação separada do DesignCraft, mas todos perderam algum texto."
     },
     "rev:designcraft:story:open-indd.b[1].t[0]": {
       "h": "c44eb3e9ccb7",
@@ -193,8 +201,8 @@
       "t": "É fácil mudar o estilo de um layout?"
     },
     "rev:designcraft:story:styles.b[0].t[0]": {
-      "h": "4f9d6dfddbcb",
-      "t": "**É fácil mudar o visual de uma publicação inteira e ainda fazer exceções.** Em um boletim, você pode dar um novo visual a todos os títulos de seção editando o estilo de parágrafo correspondente."
+      "h": "9d5b1fd76de7",
+      "t": "Você pode **mudar o estilo de uma publicação inteira e ainda fazer exceções.** Em um boletim informativo, por exemplo, você pode dar uma nova aparência aos títulos de todas as seções editando o estilo de parágrafo."
     },
     "rev:designcraft:story:styles.b[1].img[0].alt": {
       "h": "3cacb94206b7",
@@ -253,8 +261,8 @@
       "t": "O DesignCraft é mesmo gratuito?"
     },
     "rev:designcraft:qa[1][1]": {
-      "h": "67bd36e24b5c",
-      "t": "Sim. É de código aberto, sem assinatura, servidor de licenças ou rastreamento de uso."
+      "h": "21ff264932a4",
+      "t": "**Não há assinatura nem servidor de licenças.** O DesignCraft é de código aberto e informa que não rastreia o uso."
     },
     "rev:designcraft:qa[1][2]": {
       "h": "a77f23e794ec",
@@ -277,8 +285,8 @@
       "t": "Posso abrir meus layouts antigos no DesignCraft depois de cancelar o InDesign?"
     },
     "rev:designcraft:qa[3][1]": {
-      "h": "f3d0516717d4",
-      "t": "A ferramenta de linha de comando separada consegue ler arquivos .indd sem o InDesign instalado. **Salve cópias em PDF antes de cancelar** para identificar textos ausentes ou quebras de linha diferentes."
+      "h": "4d2203cd20fd",
+      "t": "**Salve cópias em PDF antes de cancelar** para identificar textos ausentes ou quebras de linha alteradas. A ferramenta de importação separada pode ler arquivos .indd sem o InDesign instalado, mas não tentamos abri-los no aplicativo disponível aqui."
     },
     "rev:designcraft:qa[3][2]": {
       "h": "6e8cc8039d9e",
@@ -289,8 +297,8 @@
       "t": "Por que minhas fontes parecem erradas no DesignCraft?"
     },
     "rev:designcraft:qa[4][1]": {
-      "h": "22264ff1e1cf",
-      "t": "O DesignCraft substitui a fonte por outra se a sua estiver ausente. Instale as fontes originais e escolha Reload Fonts no menu Type, ou mantenha uma cópia do layout junto da pasta Document fonts."
+      "h": "bb078ffc8e8c",
+      "t": "**O DesignCraft substitui uma fonte por outra se a sua estiver ausente.** Instale as fontes originais e escolha Reload Fonts no menu Type, ou mantenha um layout empacotado junto à pasta Document fonts."
     },
     "rev:designcraft:qa[4][2]": {
       "h": "239a2504a9b7",
@@ -313,8 +321,8 @@
       "t": "O DesignCraft pode criar formulários PDF para as pessoas preencherem?"
     },
     "rev:designcraft:qa[6][1]": {
-      "h": "c1e6646b6852",
-      "t": "Sim. Exporte um PDF comum para campos preenchíveis, caixas de seleção e assinaturas, pois arquivos PDF/X não aceitam formulários interativos."
+      "h": "6e1cf96c0bfa",
+      "t": "**Exporte um PDF comum** para usar campos preenchíveis, caixas de seleção e assinaturas. Arquivos PDF/X não são compatíveis com formulários interativos."
     },
     "rev:designcraft:qa[6][2]": {
       "h": "b43547e8d22e",
@@ -381,8 +389,8 @@
       "t": "O DesignCraft pode sinalizar cores RGB em arquivos PDF/X-4. Confira os gradientes em uma prova impressa antes de encomendar a tiragem completa."
     },
     "orig:indesign:plans": {
-      "h": "09a88feac87c",
-      "t": "O InDesign custa $22.99 por mês em um plano anual nos EUA, com um período de teste grátis de 7 dias. Verificado em dezembro de 2026."
+      "h": "bc85f6774933",
+      "t": "**O InDesign custa $22.99 por mês** no plano anual nos EUA, com um período de teste grátis de 7 dias. Verificado em dezembro de 2026."
     },
     "orig:indesign:guideLink": {
       "h": "310f59afe455",
@@ -397,8 +405,8 @@
       "t": "Uma página com círculos e quadrados coloridos no InDesign, com um quadrado selecionado e suas configurações à direita"
     },
     "orig:indesign:perf.summary": {
-      "h": "5961d57e2750",
-      "t": "O DesignCraft economiza mais tempo na hora de enviar provas. Conseguimos exportar um PDF atualizado do livro inteiro em cerca de 2.5 segundos, em comparação com quase 15 segundos no InDesign.\n\nO DesignCraft também abriu o arquivo IDML mais rápido. A diferença foi menor em pequenas correções, quando os dois aplicativos levaram cerca de um segundo para substituir uma palavra no livro inteiro."
+      "h": "4d4e7318c253",
+      "t": "**O DesignCraft economiza mais tempo ao enviar provas.** Conseguimos exportar um novo PDF do livro inteiro em cerca de 2.5 segundos, em comparação com quase 15 segundos no InDesign.\n\nO DesignCraft também abriu o arquivo IDML mais rápido. A diferença foi menor em correções simples, nas quais os dois apps levaram cerca de um segundo para substituir uma palavra no livro inteiro."
     },
     "orig:indesign:perf.scope": {
       "h": "0b066cf2a6d9",

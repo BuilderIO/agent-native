@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:loom:lead": {
-      "h": "5ed0bb5f4289",
-      "t": "El plan gratuito de Loom tiene un límite de 25 vídeos, y hasta para recortar uno sencillo hace falta un plan de pago. Cap y nuestra propia aplicación, Agent-Native Clips, te permiten recortar gratis. Al cambiarte, cambia **dónde se guardan tus vídeos, quién puede abrirlos y qué puedes grabar para el trabajo sin pagar**."
+      "h": "8b897ec094b7",
+      "t": "Loom le hace pagar para recortar un vídeo. **¿Podría cambiarse a una grabadora gratuita y seguir usándola para el trabajo, con sus grabaciones antiguas en un mismo sitio?**"
     },
     "alt:loom:overview": {
       "h": "e20ccfd55e33",
@@ -45,20 +45,20 @@
       "t": "Hacker News, 2023"
     },
     "alt:loom:orig.rev.q[1].text": {
-      "h": "f373aeed4e26",
-      "t": "Con Loom, basta un clic y está listo para compartir en cuanto pulsas el botón Stop."
+      "h": "e2cacca9a439",
+      "t": "Lo mejor de Loom es que, una vez instalado, ya sea en el escritorio o en Chrome, basta con pulsar un botón: grabas un vídeo, se genera el enlace automáticamente y puedes enviarlo al instante."
     },
     "alt:loom:orig.rev.q[1].source": {
-      "h": "6c28bd25fb65",
-      "t": "Hacker News, 2023"
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
     },
     "alt:loom:orig.rev.qa[0].q": {
       "h": "d1e914e536c8",
       "t": "¿Cuánto cuesta Loom?"
     },
     "alt:loom:orig.rev.qa[0].a": {
-      "h": "3327332c19ee",
-      "t": "El plan gratuito incluye 25 vídeos de hasta cinco minutos cada uno. Business cuesta $18 por persona al mes y Business + AI cuesta $24 por persona al mes.\n\nPagar por año sale más barato. Estos precios proceden de una reseña del 10 de diciembre de 2026, así que consulte la lista de precios de Loom antes de pagar."
+      "h": "7ebc7b19c505",
+      "t": "**Nada hasta 25 vídeos de cinco minutos cada uno.** Business cuesta $18 por persona al mes y Business + AI cuesta $24 por persona al mes.\n\nPagar por año sale más barato. Estos precios se basan en una revisión del 10 de diciembre de 2026, así que consulta la lista de precios de Loom antes de pagar."
     },
     "alt:loom:orig.rev.qa[0].sources[0]": {
       "h": "ff4a24fdec0c",
@@ -69,8 +69,8 @@
       "t": "¿Qué plan de Loom tiene capítulos automáticos?"
     },
     "alt:loom:orig.rev.qa[1].a": {
-      "h": "49b56c9533f2",
-      "t": "Business + AI, por $24 por persona al mes. Ese plan también añade resúmenes y elimina las palabras de relleno."
+      "h": "b95e304c172b",
+      "t": "**Business + AI**, por $24 por persona al mes. Ese plan también añade resúmenes y elimina las palabras de relleno."
     },
     "alt:loom:orig.rev.qa[1].sources[0]": {
       "h": "ff4a24fdec0c",
@@ -117,8 +117,8 @@
       "t": "¿Puedo usar Cap para grabar vídeos del trabajo con el plan gratuito?"
     },
     "alt:loom:app:cap.rev.qa[0].a": {
-      "h": "d33ce4e7a649",
-      "t": "No con el plan gratuito. Quienes desarrollan Cap dicen que para fines comerciales hace falta una licencia de escritorio de pago o Cap Pro. Definen esos fines como aquellos que incluyen la comunicación entre miembros del equipo y la promoción del producto de tu empresa."
+      "h": "2ce15f31b768",
+      "t": "**No con el plan gratuito.** Para fines comerciales, necesitas una licencia de escritorio de pago o Cap Pro. Cap considera que esto incluye la comunicación entre miembros del equipo y la promoción del producto de tu empresa."
     },
     "alt:loom:app:cap.rev.qa[0].sources[0]": {
       "h": "d5b1bc33dc5f",
@@ -133,8 +133,8 @@
       "t": "¿Cuánto tiempo puedo grabar gratis?"
     },
     "alt:loom:app:cap.rev.qa[1].a": {
-      "h": "2fde4608a6b6",
-      "t": "Todo el tiempo que quiera en su propio ordenador, según Cap. Sin embargo, la tabla de esa misma página solo ofrece grabaciones locales ilimitadas en los planes de pago, y no hemos probado una grabación larga.\n\nLos enlaces para compartir del plan gratuito tienen un límite de cinco minutos cada uno y 25 al mes."
+      "h": "ff21300a9d75",
+      "t": "**Todo el tiempo que quieras en tu propio ordenador, según Cap.** Pero la tabla de esa misma página indica que las grabaciones locales ilimitadas solo están disponibles en los planes de pago, y no hemos probado una grabación larga.\n\nLos enlaces para compartir del plan gratuito tienen un límite de cinco minutos cada uno y 25 al mes."
     },
     "alt:loom:app:cap.rev.qa[1].sources[0]": {
       "h": "c8672e11aa3b",
@@ -145,8 +145,8 @@
       "t": "¿Puedo pasar mis vídeos de Loom a Cap?"
     },
     "alt:loom:app:cap.rev.qa[2].a": {
-      "h": "ab227fdf1b6b",
-      "t": "Sí, con Cap Pro. Cap ofrece una herramienta para importar vídeos individuales de Loom y hacer migraciones más grandes. También te recomienda mantener Loom hasta que se confirme que cada importación se ha completado."
+      "h": "8405f9fb21c7",
+      "t": "**Sí, con Cap Pro.** Cap ofrece un importador de Loom para vídeos individuales y migraciones más grandes, y te recomienda conservar Loom hasta comprobar que cada importación se ha completado."
     },
     "alt:loom:app:cap.rev.qa[2].sources[0]": {
       "h": "5d2ddf1cfc39",
@@ -193,8 +193,8 @@
       "t": "¿Cómo puedo saber si tengo una copia propia de un vídeo de Loom?"
     },
     "alt:loom:app:clips.rev.qa[0].a": {
-      "h": "c7926950f6a5",
-      "t": "Si el vídeo se reproduce desde Loom, no verá el editor de Clips. En ese caso, conserve el original en Loom.\n\nNo hemos probado la importación."
+      "h": "5648d83a2b74",
+      "t": "**Si no aparece el editor de Clips, el vídeo sigue reproduciéndose desde Loom.** En ese caso, conserva el original en Loom.\n\nNo hemos probado ninguna importación."
     },
     "alt:loom:app:clips.rev.qa[0].sources[0]": {
       "h": "e78fa5ed74e6",
@@ -209,8 +209,8 @@
       "t": "¿Puedo ejecutar Clips en mi propio servidor?"
     },
     "alt:loom:app:clips.rev.qa[1].a": {
-      "h": "43b516658683",
-      "t": "Sí. Clips es de código abierto.\n\nNecesitará un servidor para ejecutarlo y un lugar donde guardar sus grabaciones."
+      "h": "0f14d0388d8f",
+      "t": "**Sí.** Clips es de código abierto.\n\nNecesitarás un servidor para ejecutarlo y un lugar donde guardar tus grabaciones."
     },
     "alt:loom:app:clips.rev.qa[1].sources[0]": {
       "h": "ede4619d81d0",
@@ -277,8 +277,8 @@
       "t": "El almacenamiento que conectes"
     },
     "alt:loom:compat.table.row[1].c[2]": {
-      "h": "9c34a9d4a7d5",
-      "t": "Clips indica que copia un vídeo público de Loom cuando Loom ofrece el MP4. Si Loom no ofrece el archivo, el vídeo sigue reproduciéndose desde Loom y no se puede editar en Clips. El plan gratuito Starter de Loom no incluye descargas."
+      "h": "7ca3ef3538d1",
+      "t": "Clips indica que copia un vídeo público de Loom cuando Loom ofrece el archivo MP4. Si Loom no ofrece el archivo, el vídeo sigue reproduciéndose desde Loom y **no se puede editar en Clips**. El plan Starter gratuito de Loom no incluye descargas."
     },
     "orig:loom:plans": {
       "h": "4b93d7ac02b7",

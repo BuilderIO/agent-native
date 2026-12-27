@@ -1,16 +1,16 @@
 {
   "units": {
     "alt:finder:lead": {
-      "h": "933dad821e71",
-      "t": "Quando você está organizando fotos no Finder, pode alternar abas ou alinhar duas janelas para ver o que já está na outra pasta. **O RustyFiles e o muCommander colocam duas pastas em uma janela.** Qual combina com o seu trabalho?"
+      "h": "b40ae3195ba9",
+      "t": "Alternar entre pastas no Finder significa trocar de aba ou alinhar duas janelas. **Um gerenciador de arquivos com painel duplo pode agilizar isso sem abrir mão da integração do Finder com o Mac?**"
     },
     "alt:finder:overview": {
       "h": "3de42817d03a",
       "t": "O Finder, o RustyFiles e o muCommander funcionam com suas pastas existentes. **O RustyFiles e o muCommander também permitem navegar em um ZIP como uma pasta** sem descompactá-lo antes."
     },
     "alt:finder:orig.intro": {
-      "h": "9a1466d62eea",
-      "t": "**O Finder ainda é o gerenciador de arquivos mais bem conectado em um Mac, mas organizar entre duas pastas significa equilibrar janelas.**"
+      "h": "0ab7f89e321b",
+      "t": "O Finder vem em todos os Macs e se conecta diretamente ao **iCloud, AirDrop, Quick Look e Pastas Inteligentes**."
     },
     "alt:finder:orig.good": {
       "h": "cb4f175de6ed",
@@ -25,8 +25,8 @@
       "t": "Finder na visão em lista com Sample1 e cópia de Sample1 na pasta Run1"
     },
     "alt:finder:orig.rev.intro": {
-      "h": "9a1466d62eea",
-      "t": "**O Finder ainda é o gerenciador de arquivos mais bem conectado em um Mac, mas organizar entre duas pastas significa equilibrar janelas.**"
+      "h": "279da0fc6f0c",
+      "t": "**O Finder ainda é o gerenciador de arquivos mais integrado ao Mac**, mas organizar arquivos entre duas pastas exige lidar com várias janelas."
     },
     "alt:finder:orig.rev.good[0]": {
       "h": "abdfa940c093",
@@ -101,8 +101,8 @@
       "t": "Apple sobre abrir arquivos ZIP"
     },
     "alt:finder:app:rustyfiles.intro": {
-      "h": "aaa41af4844b",
-      "t": "**O RustyFiles é a melhor escolha para organizar e renomear muitos arquivos, mas seu app para Mac ainda é uma versão beta, então confira o que ele copia.**"
+      "h": "1a9e86bac3f8",
+      "t": "**RustyFiles é a melhor opção para organizar e renomear muitos arquivos**, mas o app para Mac ainda está em versão beta, então confira o que ele copia."
     },
     "alt:finder:app:rustyfiles.good": {
       "h": "6c65d5ff935a",
@@ -141,8 +141,8 @@
       "t": "RustyFiles mostrando fotos da NASA como miniaturas"
     },
     "alt:finder:app:rustyfiles.rev.intro": {
-      "h": "aaa41af4844b",
-      "t": "**O RustyFiles é a melhor escolha para organizar e renomear muitos arquivos, mas seu app para Mac ainda é uma versão beta, então confira o que ele copia.**"
+      "h": "1a9e86bac3f8",
+      "t": "**RustyFiles é a melhor opção para organizar e renomear muitos arquivos**, mas o app para Mac ainda está em versão beta, então confira o que ele copia."
     },
     "alt:finder:app:rustyfiles.rev.good[0]": {
       "h": "f61af9480c33",
@@ -229,8 +229,8 @@
       "t": "O código de renomeação"
     },
     "alt:finder:app:mucommander.intro": {
-      "h": "9ee2833f95b9",
-      "t": "**O muCommander combina com quem move arquivos entre pastas e servidores o dia todo, desde que consiga reaprender alguns hábitos do Finder.**"
+      "h": "cd24e34157a9",
+      "t": "**muCommander é uma boa opção para quem passa o dia movendo arquivos entre pastas e servidores**, desde que consiga reaprender alguns hábitos do Finder."
     },
     "alt:finder:app:mucommander.slides[0].alt": {
       "h": "ca92e5d8fdbb",
@@ -241,8 +241,8 @@
       "t": "muCommander com uma pasta de fotografias à esquerda e as três fotos dentro de Night Sky.zip à direita"
     },
     "alt:finder:app:mucommander.rev.intro": {
-      "h": "9ee2833f95b9",
-      "t": "**O muCommander combina com quem move arquivos entre pastas e servidores o dia todo, desde que consiga reaprender alguns hábitos do Finder.**"
+      "h": "cd24e34157a9",
+      "t": "**muCommander é uma boa opção para quem passa o dia movendo arquivos entre pastas e servidores**, desde que consiga reaprender alguns hábitos do Finder."
     },
     "alt:finder:app:mucommander.rev.good[0]": {
       "h": "3d93135f599a",
@@ -324,9 +324,49 @@
       "h": "5c1edfd0340e",
       "t": "Fotos do RustyFiles: NASA. Cosmic Cliffs: NASA, ESA, CSA e STScI"
     },
+    "orig:finder:plans": {
+      "h": "f55277071a8e",
+      "t": "O Finder vem em todo Mac. Você não precisa comprar nada."
+    },
+    "orig:finder:guideLink": {
+      "h": "996c61a205da",
+      "t": "Melhores alternativas ao Finder"
+    },
+    "orig:finder:win.alt": {
+      "h": "8652ff1a0d8c",
+      "t": "Finder na visualização em lista com Sample1 e Sample1 copy na pasta Run1"
+    },
+    "orig:finder:slides[0].alt": {
+      "h": "8652ff1a0d8c",
+      "t": "Finder na visualização em lista com Sample1 e Sample1 copy na pasta Run1"
+    },
+    "orig:finder:ch[0].fit": {
+      "h": "03ff28c4b748",
+      "t": "para um gerenciador de arquivos pago para Mac com dois painéis"
+    },
+    "orig:finder:perf.summary": {
+      "h": "a4a82cac0ab3",
+      "t": "Se você costuma compactar pastas grandes com arquivos comuns, RustyFiles é a escolha mais clara: levou cerca de 3 segundos, enquanto Finder e muCommander levaram mais de 20. **Use outra ferramenta se o ZIP precisar manter arquivos vinculados ou programas funcionando.** O Finder é o mais rápido para descompactar e fica apenas alguns segundos atrás do RustyFiles na cópia. O muCommander levou cerca de 24 segundos para copiar a pasta, em comparação com 13 do Finder. Levou cerca do dobro do tempo para descompactar. Testamos com uma pasta de 86,602 arquivos, então é nesse tipo de situação que você perceberia a diferença."
+    },
+    "orig:finder:perf.scope": {
+      "h": "ea8021da0b41",
+      "t": "Cinco rodadas para Finder e RustyFiles, três para muCommander · 24 e 25 de dezembro de 2026"
+    },
+    "orig:finder:perf.method": {
+      "h": "6d3bfc96727d",
+      "t": "24 e 25 de dezembro de 2026 · Cronometramos o Finder no macOS 26.6.2 e o RustyFiles 1.3.0 em 24 de dezembro, com cinco rodadas cada, e o muCommander 1.6.2 em 25 de dezembro, com três rodadas, em Mac minis M4 com 10 núcleos e 16 GB de memória. Um script clicou nos controles. Medimos o tempo desde que o mouse foi solto até a gravação do último arquivo. Testamos o Finder e o RustyFiles em um Mac mini e o muCommander em outro do mesmo modelo, em dias consecutivos, todos com macOS 26.6.2. Quando repetimos o teste do Finder em um segundo Mac do mesmo modelo, ele foi de 5 a 9% mais rápido em todas as tarefas. A nota do Finder ficou perto do limite: sem a rodada 2 ou a rodada 4, receberia D em vez de C, e as pontuações sem rodadas individuais variam de 49.1 a 54.5. As notas dos outros dois continuariam iguais mesmo com uma diferença de 20% nos tempos do Finder. Criamos o ZIP para descompactar com o próprio comando zip do Mac. Para o muCommander, compactamos a pasta novamente, com o mesmo conteúdo e horários diferentes. A pasta contém o código-fonte do Linux 6.12: 86,602 arquivos em 5,758 pastas, totalizando 1.48 GB. Essa pasta tem muito mais arquivos pequenos do que a maioria das pessoas transfere de uma só vez. Para copiar, arrastamos a pasta para uma segunda imagem de disco vazia e começamos a cronometrar ao soltá-la. Para compactar, começamos a cronometrar ao usar o comando Compress do Finder, Compress to ZIP do RustyFiles ou o botão Pack do muCommander. Para descompactar, começamos a cronometrar ao usar Open no Finder, Extract smartly no RustyFiles ou o botão Unpack do muCommander. A contagem terminou com a gravação do último arquivo. O tempo de configuração, navegação pelos menus e conferência dos arquivos prontos não está incluído. Nossos testes das janelas foram feitos nos três testes, mas não registramos quanto tempo levaram. Repetimos o primeiro teste de descompactação para Finder e RustyFiles porque outros programas usaram diferentes quantidades de tempo do processador. O Finder foi testado primeiro nas rodadas 1, 3 e 5. Na rodada 1, durante o teste do Finder, outros programas usaram 17.2% do Mac; durante o teste do RustyFiles, usaram 4.0%. Os cinco tempos do RustyFiles para compactar variaram de 2.6 a 5.9 segundos. Não sabemos o motivo. Nas rodadas 1 e 2, os dois apps também levaram mais tempo para descompactar do que nas rodadas seguintes. No primeiro teste de descompactação, usamos a repetição para os dois apps. Cada tempo exibido é o valor mediano das rodadas aceitas."
+    },
+    "orig:finder:perf.limits": {
+      "h": "9a25af558830",
+      "t": "Conferimos nomes, tamanhos, conteúdo e marcas de executável. Não comparamos datas, outras permissões nem atributos estendidos. O Finder já estava aberto. O RustyFiles foi iniciado do zero em cada rodada, com a sessão encerrada, configurações padrão e verificação de atualizações desativada. O tempo do Finder para descompactar inclui a abertura do Utilitário de Arquivo. O RustyFiles exige mais uma etapa de menu para descompactar. Os menus não entram na contagem de nenhum dos apps. Em uma verificação separada, as dez cópias de arquivos que tentamos no muCommander pararam no meio do processo. Não sabemos o motivo, então não demos nota a ele."
+    },
+    "orig:finder:perf.evidence": {
+      "h": "de8f07005af5",
+      "t": "Ver todos os tempos"
+    },
     "cmp:finder:gridIntro": {
-      "h": "fe3188815c8d",
-      "t": "Os três cobrem o trabalho do dia a dia. **O RustyFiles é melhor para lidar com muitos arquivos de uma vez. O muCommander é melhor para mover arquivos entre duas pastas e conectar a um servidor. O Finder é mais bem conectado ao iCloud e ao resto do seu Mac.**"
+      "h": "fb968685acaa",
+      "t": "Os três dão conta das tarefas do dia a dia.\n\n**RustyFiles é melhor para lidar com muitos arquivos de uma só vez.** muCommander é **melhor para mover arquivos entre duas pastas e se conectar a um servidor**. Finder é **mais integrado ao iCloud e ao restante do Mac**."
     },
     "cmp:finder:takeaway": {
       "h": "5b01223a60a1",

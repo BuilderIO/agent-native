@@ -2,7 +2,7 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const loomAlternatives: AlternativesGuide = {
   slug: "loom",
-  lead: "Loom makes you pay to trim a video. **Could you switch to a free recorder and still use it for work, with your old recordings in one place?** The two here are Cap and our own app, Agent-Native Clips.",
+  lead: "Loom makes you pay to trim a video. **Could you switch to a free recorder and still use it for work, with your old recordings in one place?**",
   overview:
     "Cap has the fuller editor, but its free plan is for personal use only, so recording for work needs a paid license. Agent-Native Clips is free for work too, though it’s in beta and you set up the storage yourself. **Neither replaces Loom on a phone.**",
   original: {
@@ -11,7 +11,7 @@ export const loomAlternatives: AlternativesGuide = {
     slides: [],
     review: {
       intro:
-        "Loom lets you talk someone through a change on your screen. They can watch when it suits them and leave a comment at the exact moment they mean.",
+        "Loom lets you talk someone through a change on your screen. **Send the link when you stop**, and people can comment at the exact moment they mean.",
       good: [
         "**Skip a meeting.** One person says they’ve lost count of the meetings they’ve saved by sending a video for comments.",
         "**The link is ready when you stop.** There’s nothing to export or attach, and Loom stores the video for you.",
@@ -75,10 +75,10 @@ export const loomAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Cap gives you a choice each time you record. Studio Mode keeps the video on your computer until you export or share it, while Instant Mode uploads as you go, so the link is ready when you stop.",
+          "**Cap gives you a choice each time you record.** Studio Mode keeps the video on your computer until you export or share it, while Instant Mode uploads as you go so the link is ready when you stop.",
         good: [
           "**Trim and tidy for free.** The free Studio editor includes trimming, splitting, blur masks and filler-word cleanup. Cap says local recordings have no time limit.",
-          "**It runs on most computers.** There are apps for Mac, Windows and Linux, and a Chrome extension that records from the browser. We found no phone app to download.",
+          "**It runs on Mac, Windows, Linux and Chrome.** We found no phone app to download.",
           "**You can bring Loom videos and your own storage.** On Cap Pro you can import Loom videos, and keep recordings in storage you rent yourself or in Google Drive. You can also run Cap on your own server.",
         ],
         bad: [
@@ -135,7 +135,7 @@ export const loomAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Clips works much like Loom, with a page for each recording where people can watch and comment. The difference is that you connect the storage, so there’s no 25-video limit in its documentation.",
+          "**Clips works much like Loom**, with a page for each recording where people can watch and comment. Because you connect your own storage, there’s no fixed 25-video cap.",
         good: [
           "**Trim and add passwords for free.** Adjust the ends of a cut on the timeline, and undo it if you change your mind. Loom charges for both.",
           "**Bring over a public Loom video.** Clips saves a copy when Loom offers a downloadable MP4, and otherwise uses Loom’s player. We haven’t tried an import.",
@@ -144,7 +144,34 @@ export const loomAlternatives: AlternativesGuide = {
           "**Storage can cost extra.** You can connect Builder.io, which has a free tier, or use your own S3-compatible storage. Check what you’ll pay as your library grows.",
           "**New recordings are public by default.** Anyone with the link can watch unless you or an admin change the setting, so check before you send it.",
         ],
+        quotes: [
+          {
+            kind: "bad",
+            text: "On clips.agent-native.com, playback fails for every clip in my workspace, which uses bring-your-own S3 storage (workspace S3_* keys).",
+            emphasis: "playback fails for every clip",
+            source: "GitHub, 2026",
+            url: "https://github.com/BuilderIO/agent-native/issues/6031",
+          },
+        ],
         questions: [
+          {
+            q: "Are trimming and passwords free in Clips, and who sees new recordings?",
+            a: "**Trimming and share passwords are built into the open-source code with no paid tier.** New recordings default to public so a copied link works right away, unless you or an admin change the default.",
+            sources: [
+              [
+                "Clips trim action",
+                "https://github.com/BuilderIO/agent-native/blob/main/templates/clips/actions/trim-recording.ts",
+              ],
+              [
+                "Clips password handling",
+                "https://github.com/BuilderIO/agent-native/blob/main/templates/clips/actions/update-recording.ts",
+              ],
+              [
+                "Clips default recording visibility",
+                "https://github.com/BuilderIO/agent-native/blob/main/templates/clips/shared/clips-ai-prefs.ts",
+              ],
+            ],
+          },
           {
             q: "How can I tell if I have my own copy of a Loom video?",
             a: "**If the Clips editor doesn’t show, the video still plays from Loom.** Keep the original in Loom in that case.\n\nWe haven’t tried an import ourselves.",
@@ -180,7 +207,7 @@ export const loomAlternatives: AlternativesGuide = {
   compatibility: {
     heading: "Will your Loom videos open in Cap or Clips?",
     table: {
-      takeaway: "Keep the original in Loom until you’ve checked the copy.",
+      takeaway: "Keep the original in Loom **until you’ve checked the copy**.",
       columns: [
         "Bring Loom videos in",
         "Where videos are kept",
@@ -192,7 +219,7 @@ export const loomAlternatives: AlternativesGuide = {
           cells: [
             { status: "unknown", text: "Not tested" },
             "Your computer or Cap Cloud",
-            "Cap lists a Loom importer on Cap Pro for single videos and larger migrations and tells you to keep Loom until each import is checked complete. The free plan is for personal use only.",
+            "Cap lists a Loom importer on Cap Pro for single videos and larger migrations and tells you to keep Loom until each import is checked complete. **The free plan is for personal use only.**",
           ],
         },
         {

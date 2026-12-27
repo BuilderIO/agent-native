@@ -8,10 +8,6 @@
       "h": "d90c24e07460",
       "t": "2026年12月23日 · 無料の Excalidraw ウェブエディター"
     },
-    "rev:excalidraw:intro": {
-      "h": "32f5c95f5fcb",
-      "t": "Excalidraw は、簡単な Mermaid フローチャートを、チームで並べ替えられるボックスと矢印に変換します。みんなで計画を考えるときに便利です。Miro には、その計画をタスクボードにするためのツールがより多くそろっています。"
-    },
     "rev:excalidraw:choice": {
       "h": "98354e5b0874",
       "t": "手描き風の無料オープンソース Miro 代替ツール"
@@ -45,8 +41,8 @@
       "t": "Excalidrawの図形ライブラリを使えば、スケッチをすぐに始められます。**Miroにはテンプレート、タスクボード、スライドもあり、**チームでより多くのプロジェクト作業を同じボード上で進められます。"
     },
     "rev:excalidraw:takeaway": {
-      "h": "a002795b5d5c",
-      "t": "**少人数で計画を考えるなら Excalidraw を選びましょう。** 計画の変更に合わせて手順を移動できます。Excalidraw の無料プランにはリアルタイム共同編集が記載されています。**投票やタイマーを使うワークショップには Miro を使い続けましょう。** タスクやドキュメントが並ぶボードをチームで繰り返し使う場合にも向いています。"
+      "h": "f7988014de0e",
+      "t": "**少人数で計画を立てるなら Excalidraw を選びましょう。** ゲストはアカウントなしで、リンクから無料のセッションに参加できます。\n\n計画に合わせて、手順を移動できます。\n\n投票やタイマーを使うワークショップや、タスクや資料がたくさんあるボードにチームでまた戻る場合は、**Miro を使い続けましょう**。"
     },
     "rev:excalidraw:feedback": {
       "h": "cc2e19c7e31c",
@@ -57,8 +53,8 @@
       "t": "Excalidraw は手描き風の無料ホワイトボードです。簡単なフローチャートを、移動できるボックスに変換できます。Miro には有料プランで使える、ワークショップ向けの投票機能やタイマーがあります。"
     },
     "rev:excalidraw:v.intro": {
-      "h": "39ed63fedec6",
-      "t": "**ゲストと手早くスケッチするなら、Excalidrawがおすすめです。** ゲストはアカウントなしでリンクから参加できます。複数のボードを定期的に見返すなら、Miroのほうが見つけやすくなります。"
+      "h": "511fe3ff1409",
+      "t": "今日のホワイトボードセッションが終わったあと、来週チームが続きから作業できるように、**スケッチを編集できる状態で保つには**どうすればよいでしょうか？"
     },
     "rev:excalidraw:v.good[0]": {
       "h": "4b5cfbc59391",
@@ -124,6 +120,10 @@
       "h": "874b2fe02e1e",
       "t": "チームメンバーは Excalidraw の描画を引き継いで使えますか？"
     },
+    "rev:excalidraw:compat.body": {
+      "h": "5dead870ab91",
+      "t": "チームメンバーが変更を加える必要がある場合は、**描画ファイルを送ってください**。書き出した画像を再び編集できるかどうかは確認していません。"
+    },
     "rev:excalidraw:compat.evidence": {
       "h": "e7f9699633a3",
       "t": "Excalidraw の各プランで書き出せる形式"
@@ -131,10 +131,6 @@
     "rev:excalidraw:compat.table.rowLabel": {
       "h": "910d55dffc5e",
       "t": "共有するもの"
-    },
-    "rev:excalidraw:compat.table.takeaway": {
-      "h": "73a7c2876a90",
-      "t": "書き出した画像を再編集用に開けるか確認していないため、描画ファイルそのものを送ってください。"
     },
     "rev:excalidraw:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -165,8 +161,8 @@
       "t": "元のテキストは更新されない"
     },
     "rev:excalidraw:compat.table.row[2].c[1]": {
-      "h": "864bd7df0ba8",
-      "t": "Mermaid テキストは別途最新の状態に保ってください。Excalidraw のライブラリで図に変換した後にラベルを編集しても、元のテキストは変わりませんでした。"
+      "h": "72623eb4290e",
+      "t": "**Mermaid のテキストは別途、最新の状態に保ちましょう**。Excalidraw のライブラリで図を変換した後にラベルを編集したところ、元のテキストは変わりませんでした。"
     },
     "rev:excalidraw:story:join-without-signing-up.heading": {
       "h": "2a1e77ec09d9",
@@ -181,8 +177,8 @@
       "t": "ゲストが後から同じ図を編集できるかどうかは確認していません。MiroではStarter以上のプランでゲストの編集が可能と案内されています。また、有料のワークショップ機能を使えば、時間の管理や手作業での投票集計が不要になります。"
     },
     "rev:excalidraw:story:join-without-signing-up.b[2].t[0]": {
-      "h": "0b37c3a8a024",
-      "t": "Excalidrawは、共有セッションでのエンドツーエンド暗号化について説明しています。共有セッションは実施せず、ドキュメントとコードを確認しました。"
+      "h": "c18b1a3c581f",
+      "t": "Excalidraw によると、共有セッションはエンドツーエンドで暗号化されています。共有セッションは実際には試していません。"
     },
     "rev:excalidraw:story:join-without-signing-up.b[3].t[0]": {
       "h": "e276c44e1888",
@@ -405,12 +401,12 @@
       "t": "Hacker News、2023年"
     },
     "rev:excalidraw:rep:fb[1].q[1].text": {
-      "h": "bca7e4bb8847",
-      "t": "excalidraw なら、十分なデザインができれば満足です。"
+      "h": "17507e468d6e",
+      "t": "私はデジタルボードをいろいろ切り替えて使うことが多く、Excalidraw は手早く使える定番の選択肢です。"
     },
     "rev:excalidraw:rep:fb[1].q[1].source": {
-      "h": "c129f189b2ed",
-      "t": "Hacker News、2025年"
+      "h": "cd83a769da65",
+      "t": "TidBITS Talk、2025"
     },
     "rev:excalidraw:rep:fb[1].q[2].text": {
       "h": "0cf117bb5964",
@@ -427,6 +423,10 @@
     "rev:excalidraw:rep:fb[1].q[3].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News、2026年"
+    },
+    "rev:excalidraw:note:from-text": {
+      "h": "c5aec573d83a",
+      "t": "Miro と Excalidraw はどちらも、Mermaid のテキストを、移動できる図形でできた図に変換します。"
     },
     "rev:excalidraw:note:guests": {
       "h": "216894a7cf31",

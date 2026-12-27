@@ -4,41 +4,13 @@
       "h": "faf3388cb38f",
       "t": "Immich 评测：2027 年它能取代 Google Photos 吗？"
     },
-    "rev:immich:desc": {
-      "h": "7791f69dd1d7",
-      "t": "Immich 完整版会将手机照片备份到您管理的服务器，并支持按人脸或描述查找照片。"
-    },
     "rev:immich:edition": {
-      "h": "64afc787af5a",
-      "t": "2026 年 12 月 · Immich 4.0.1 · 完整版，信息来自其指南"
+      "h": "7f0732c3d57c",
+      "t": "2026年12月评测 · 自托管 Immich"
     },
-    "rev:immich:v.intro": {
-      "h": "69b3469c8496",
-      "t": "**Immich 适合拥有大量照片、且有人愿意维护的家庭。**您需要提供存储空间、安装更新并保留备份。若要备份手机照片并按人脸或描述搜索，请选择完整版。Agent-Native 版本适合在一台 Linux 电脑上浏览照片。"
-    },
-    "rev:immich:v.good[0]": {
-      "h": "0047c644a081",
-      "t": "**不用记得日期，也能找到照片。**Immich 的指南介绍了如何为人脸命名，或在自己的服务器上搜索场景。"
-    },
-    "rev:immich:v.good[1]": {
-      "h": "54806af98c46",
-      "t": "**把照片存到自己的硬盘上无需订阅。**照片库变大后，您可以增加存储空间。请把电脑、硬盘和电费的成本也考虑在内。"
-    },
-    "rev:immich:v.good[2]": {
-      "h": "f7ab360ff8c1",
-      "t": "**为每个人建立一个照片库。**每位家庭成员都可以在同一台服务器上拥有自己的账户。在 Immich 中开启伴侣共享后，您会分享整个照片库。Google Photos 还允许您按日期或照片中的人物限制伴侣可见的内容。"
-    },
-    "rev:immich:v.bad[0]": {
-      "h": "014c00dbb1a2",
-      "t": "**更新需要您自己维护。**有位用户表示，只有恢复数据库备份并退回较旧的 Immich 版本后，才能再次查看照片。"
-    },
-    "rev:immich:v.bad[1]": {
-      "h": "90c39ad4581f",
-      "t": "**相册也要备份。**Immich 将相册和人物姓名保存在数据库中。除了硬盘上的文件，也要备份数据库。"
-    },
-    "rev:immich:v.bad[2]": {
-      "h": "c7f702ebac0c",
-      "t": "**编辑功能有限。**网页编辑器提供裁剪、旋转和翻转控件。Google Photos 还可以调整光线和颜色。"
+    "rev:immich:intro": {
+      "h": "3c1cd0f25379",
+      "t": "一台电脑备份全家人的手机时，**保护相册和名称**与保存照片同样重要。"
     },
     "rev:immich:choice": {
       "h": "4d72c5faaeaa",
@@ -48,25 +20,13 @@
       "h": "deff31a9b9fd",
       "t": "完整版会将原始照片存到您自己的硬盘上。您可以在同一台服务器上为每位家庭成员建立独立的照片库。"
     },
-    "rev:immich:slides[0].alt": {
-      "h": "1a77d108cf62",
-      "t": "Immich 中按日期分组的风景照片，侧边栏显示相册、收藏和归档"
-    },
-    "rev:immich:slides[1].alt": {
-      "h": "6824363fc8da",
-      "t": "Immich 中的“旅行精选”相册，灯塔和沙漠照片按日期分组"
-    },
-    "rev:immich:slides[2].alt": {
-      "h": "e9213fdc05d7",
-      "t": "Immich 照片查看器中打开的一座林木覆盖岬角上的灯塔"
-    },
     "rev:immich:headline": {
       "h": "da2971d0db0c",
       "t": "运行 Immich 需要什么？"
     },
     "rev:immich:body": {
-      "h": "9b445c4fc972",
-      "t": "**Immich 完整版运行在由您管理的服务器上。**Agent-Native 版本适合在一台 Linux 电脑上浏览图片副本。"
+      "h": "088f5ad3e5d0",
+      "t": "**时间轴和相册看起来很熟悉，但服务器需要您自己运行。** Agent-Native 版本更简单，仅限于在一台 Linux 电脑上查看照片副本。"
     },
     "rev:immich:result": {
       "h": "5ac7aac23bbb",
@@ -81,24 +41,72 @@
       "t": "功能"
     },
     "rev:immich:tradeoff": {
-      "h": "062511dfdbfa",
-      "t": "Immich 的指南涵盖手机备份、按描述搜索、人脸分组和共享相册。**Google Photos 的编辑和搜索功能更丰富。**您可以移除照片中的物体，也可以在支持 Ask Photos 的手机上向照片提问。"
+      "h": "0cfab4d24c78",
+      "t": "**Google Photos 提供更多编辑工具**，包括移除物体，还能让您在支持的手机上询问有关照片的问题。使用您自己的 Immich 服务器，您可以备份手机照片、按描述搜索、分组管理人脸和创建共享相册。"
     },
     "rev:immich:takeaway": {
-      "h": "3f03eea2d0f6",
-      "t": "**如果您有大型照片库、一台可运行 Immich 的电脑，并且有备份计划，可以选择 Immich。**如果您不想操心这些事，就继续使用 Google Photos。两者同时使用几个月，是了解哪款更适合您的稳妥方式。"
+      "h": "a91f5dbcf15d",
+      "t": "**如果您能自行托管并备份照片库，可以选择 Immich。**如需备份手机照片和搜索人脸，请运行完整服务器。\n\n这里的版本可让您在一台 Linux 电脑上浏览照片。如果您更愿意让别人负责服务器维护，可以继续使用 Google Photos；也可以两者一起用几个月，再做决定。"
     },
     "rev:immich:feedback": {
       "h": "97d0ad13ef5e",
       "t": "本评测参考了 Immich 的指南、发行说明和用户反馈。手机、人脸和共享相册图片来自 Immich。时间线、相册和灯塔图片由我们在自己的测试服务器上拍摄。"
     },
+    "rev:immich:desc": {
+      "h": "7791f69dd1d7",
+      "t": "Immich 完整版会将手机照片备份到您管理的服务器，并支持按人脸或描述查找照片。"
+    },
+    "rev:immich:v.intro": {
+      "h": "3c1cd0f25379",
+      "t": "一台电脑备份全家人的手机时，**保护相册和名称**与保存照片同样重要。"
+    },
+    "rev:immich:v.good[0]": {
+      "h": "75473c53afd9",
+      "t": "**不用记住日期也能找到照片。**在您自己的服务器上，您可以给人脸命名或搜索场景。"
+    },
+    "rev:immich:v.good[1]": {
+      "h": "d69bec1c420c",
+      "t": "**无需订阅即可增加存储空间。** 但电脑、硬盘和电费仍需您承担。"
+    },
+    "rev:immich:v.good[2]": {
+      "h": "2d315b571a3c",
+      "t": "**每位家庭成员都可以在同一台服务器上拥有独立的照片库。** 伴侣共享会共享整个照片库，而 Google Photos 允许您按日期或人物限制共享范围。"
+    },
+    "rev:immich:v.bad[0]": {
+      "h": "014c00dbb1a2",
+      "t": "**更新需要您自己维护。**有位用户表示，只有恢复数据库备份并退回较旧的 Immich 版本后，才能再次查看照片。"
+    },
+    "rev:immich:v.bad[1]": {
+      "h": "57b24b503f88",
+      "t": "**文件和数据库都要备份。** 数据库保存着您的相册和人物姓名。"
+    },
+    "rev:immich:v.bad[2]": {
+      "h": "3aae2433f39d",
+      "t": "**网页编辑器仅支持裁剪、旋转和翻转。** Google Photos 还可以调整光线和色彩。"
+    },
+    "rev:immich:slides[0].alt": {
+      "h": "1a77d108cf62",
+      "t": "Immich 中按日期分组的风景照片，侧边栏显示相册、收藏和归档"
+    },
+    "rev:immich:slides[1].alt": {
+      "h": "6824363fc8da",
+      "t": "Immich 中的“旅行精选”相册，灯塔和沙漠照片按日期分组"
+    },
+    "rev:immich:slides[2].alt": {
+      "h": "e9213fdc05d7",
+      "t": "Immich 照片查看器中打开的一座林木覆盖岬角上的灯塔"
+    },
     "rev:immich:method[0][0]": {
-      "h": "2563d97d3ad6",
-      "t": "本页面的用户评价由 Gemini 模型协助整理。其开发者 Google 也开发了 Google Photos。"
+      "h": "3331a04c6315",
+      "t": "我们根据完整版本 Immich 4.0.1 的指南进行了测试。我们没有尝试使用独立的命令行工具 immich-go 搬迁 Google Photos 图库；Immich 推荐使用这个工具。"
     },
     "rev:immich:method[1][0]": {
+      "h": "2563d97d3ad6",
+      "t": "本页的用户评价由 Gemini 模型协助整理。其开发方 Google 也开发了 Google Photos。"
+    },
+    "rev:immich:method[2][0]": {
       "h": "63cff3f95dfd",
-      "t": "Google Photos 是 Google LLC 的商标。本评测未经 Google 认可，与 Google 没有任何关联。"
+      "t": "Google Photos 是 Google LLC 的商标。本评测未获 Google 认可，也与 Google 没有任何关联。"
     },
     "rev:immich:cred[0].text": {
       "h": "351cb7e54b99",
@@ -109,8 +117,8 @@
       "t": "可以把 Google Photos 照片库迁移到 Immich 吗？"
     },
     "rev:immich:compat.body": {
-      "h": "0f83578bc332",
-      "t": "**删除任何内容前，请逐一检查下载的文件。**Takeout 可能会把大型照片库拆分成多个文件。请对照检查编辑过的照片的日期和说明，并找出几张您不愿失去的旧照片。"
+      "h": "2603f26eb509",
+      "t": "**删除任何内容前，请检查所有 Takeout 下载文件。** 大型照片库可能分散在多个文件中，因此请核对已编辑照片的日期和说明，并找出您不想丢失的旧照片。"
     },
     "rev:immich:compat.evidence": {
       "h": "b8373b0a951a",
@@ -137,52 +145,64 @@
       "t": "未测试迁移"
     },
     "rev:immich:compat.table.row[0].c[1]": {
-      "h": "143981289a65",
-      "t": "请将额外文件与照片放在一起。Google Takeout 可能会把评论放在这些文件中。Immich 推荐使用独立的命令行工具 immich-go 来读取导出文件。"
+      "h": "913198bb56a6",
+      "t": "请将额外文件保存在照片旁边，因为 Google Takeout 可能会将评论放在这些文件中。独立的导入工具 immich-go 会读取这些文件。"
     },
     "rev:immich:compat.table.row[1].c[0]": {
       "h": "51e3a01219f2",
       "t": "未测试"
     },
     "rev:immich:compat.table.row[1].c[1]": {
-      "h": "bc0f6b1f0f80",
-      "t": "我们尚未确认这些内容是否会迁移过来。您在 Immich 中创建的相册和姓名保存在其数据库中，因此请连同照片一起备份数据库。"
+      "h": "6df1d6c43449",
+      "t": "我们尚未确认这些内容是否会一并迁移。您在 Immich 中创建的相册和名称都保存在它的数据库里，因此请**连同照片一起备份数据库**。"
     },
     "rev:immich:story:find-a-photo.heading": {
-      "h": "69b95343022f",
-      "t": "Immich 能按人脸或描述查找照片吗？"
+      "h": "0fd71ae2f0e7",
+      "t": "可以按人物或场景搜索吗？"
     },
     "rev:immich:story:find-a-photo.b[0].t[0]": {
-      "h": "07a5fb89f1be",
-      "t": "**完整版可以查找人物和场景。**Immich 的指南介绍了如何为人脸命名，或搜索“海滩日出”之类的场景。Agent-Native 版本关闭了这两项功能。在支持的手机上，Google 的 Ask Photos 也可以回答“我们在里斯本吃饭的地方在哪？”这类问题。"
+      "h": "20470c195475",
+      "t": "**完整版本可以查找人物和场景。**您可以给人脸命名，也可以搜索“海滩日出”这样的场景。"
     },
-    "rev:immich:story:find-a-photo.b[1].img[0].alt": {
+    "rev:immich:story:find-a-photo.b[1].t[0]": {
+      "h": "fb683bdffe85",
+      "t": "此处提供的版本中，这两种搜索功能都已关闭。在支持的手机上，Google 的 Ask Photos 还可以回答“我们在里斯本去哪儿吃饭了？”这样的问题。"
+    },
+    "rev:immich:story:find-a-photo.b[2].img[0].alt": {
       "h": "b3dc0d448a93",
-      "t": "Immich 中的一张合照，其中一张人脸被框出，旁边列着三个人的姓名"
+      "t": "Immich 中的一张合影，其中一张脸被框出，旁边列着三个人的姓名"
     },
     "rev:immich:story:phone-backup.heading": {
-      "h": "2794c297f8f3",
-      "t": "Immich 会自动备份手机照片吗？"
+      "h": "2dbc44f68288",
+      "t": "手机备份会自动运行吗？"
     },
     "rev:immich:story:phone-backup.b[0].t[0]": {
-      "h": "e125ceaa6484",
-      "t": "**会，但不要想当然地认为昨晚拍的照片已经安全备份。**Immich 的备份指南称，打开应用时会上传新照片，应用也会不时在后台上传；除非您更改设置，否则只通过 Wi-Fi 上传。iPhone 会决定后台应用何时运行，有些 Android 手机则会为省电而停止后台运行。请隔一段时间打开 Immich，尤其是在旅行后，以及清理手机空间之前。您可以选择要备份哪些相册。"
+      "h": "0cd42807f024",
+      "t": "**可以，但清理手机前，请确认最新照片已上传。**默认情况下，您打开应用时，它会备份选定的相册，并定期通过 Wi-Fi 在后台备份。"
     },
-    "rev:immich:story:phone-backup.b[1].img[0].alt": {
+    "rev:immich:story:phone-backup.b[1].t[0]": {
+      "h": "906928c7e390",
+      "t": "iPhone 会决定后台应用何时可以运行，有些 Android 手机也会为了省电而暂停后台应用。旅行结束后打开 Immich，检查备份数量。"
+    },
+    "rev:immich:story:phone-backup.b[2].img[0].alt": {
       "h": "a05ffe85b937",
-      "t": "Immich 的三个手机界面：照片时间线、单张照片，以及显示所有照片均已备份的备份页面"
+      "t": "三张 Immich 手机界面截图：照片时间轴、单张照片，以及显示所有照片均已备份的备份页面"
     },
     "rev:immich:story:share-an-album.heading": {
-      "h": "9b2de7e3cb02",
-      "t": "可以与亲友分享 Immich 相册吗？"
+      "h": "43a8e9055d8e",
+      "t": "共享相册有多方便？"
     },
     "rev:immich:story:share-an-album.b[0].t[0]": {
-      "h": "244f76e03975",
-      "t": "**与服务器上的用户分享很方便，分享给其他人则更麻烦。**Immich 的共享指南称，有账户的用户可以将自己的照片添加到相册。分享给其他人时，您需要创建带密码和截止日期的链接，也可以允许对方通过链接上传照片。对方仍需要一种访问您服务器的方式，安全地设置这一点需要一些技术知识。如果您主要是把相册发给亲友，Google Photos 会更简单，因为无需运行服务器。"
+      "h": "c3068162edb5",
+      "t": "**与服务器上的用户共享很方便，与其他人共享则比较麻烦。**拥有账户的用户可以将自己的照片添加到相册中。"
     },
-    "rev:immich:story:share-an-album.b[1].img[0].alt": {
+    "rev:immich:story:share-an-album.b[1].t[0]": {
+      "h": "b94572d9d66c",
+      "t": "与其他人共享时，您可以创建带密码和截止日期的链接，也可以选择允许对方上传照片。访客仍需通过安全方式连接到您的服务器，因此如果您经常与亲戚分享相册，Google Photos 会更简单。"
+    },
+    "rev:immich:story:share-an-album.b[2].img[0].alt": {
       "h": "0f4e12f4f790",
-      "t": "一个共享的 Immich 相册，箭头指向顶部的“分享”按钮"
+      "t": "一个共享的 Immich 相册，箭头指向顶部的 Share 按钮"
     },
     "rev:immich:story:share-an-album.credit[0]": {
       "h": "9412e72e0be9",
@@ -193,8 +213,8 @@
       "t": "Immich 真的免费吗？"
     },
     "rev:immich:qa[0][1]": {
-      "h": "182b103a31d4",
-      "t": "是的。Immich 的开发者表示，软件免费使用，捐款完全自愿。电脑、硬盘和电费由您承担。"
+      "h": "4ff3b0904a41",
+      "t": "**该软件免费**，捐助完全自愿。电脑、硬盘和电费由您承担。"
     },
     "rev:immich:qa[0][2]": {
       "h": "d21407f28600",
@@ -205,8 +225,8 @@
       "t": "Immich 需要什么样的电脑？"
     },
     "rev:immich:qa[1][1]": {
-      "h": "432007333b5c",
-      "t": "Immich 的开发者推荐使用配备 8 GB 内存的 Linux 电脑。最低要求为 6 GB，不过关闭人脸识别等功能后，4 GB 也能运行。Mac 或 Windows PC 可以通过 Docker 运行 Immich，但其开发者不建议这样做，也很少提供相关支持。"
+      "h": "23d31e428ce2",
+      "t": "Immich 推荐使用 **配备 8 GB 内存的 Linux 系统**，并要求至少 6 GB 内存；不过，关闭人脸识别等功能后，4 GB 内存也可能够用。可以在 Mac 或 Windows 上通过 Docker 运行，但开发者不推荐这种方式，也仅提供有限帮助。"
     },
     "rev:immich:qa[1][2]": {
       "h": "ec0739761dd6",
@@ -217,8 +237,8 @@
       "t": "Immich 更新会导致问题吗？"
     },
     "rev:immich:qa[2][1]": {
-      "h": "88a316e19563",
-      "t": "有可能。有位用户表示，更新后无法查看照片。他们恢复了数据库备份，并退回较旧的 Immich 版本，才让照片库重新正常运行。**更新前请阅读发行说明，并备份照片和数据库。**"
+      "h": "9c3385ca093b",
+      "t": "一位用户需要恢复数据库备份并退回旧版本，才能再次看到照片。**更新前请阅读发行说明，并备份照片和数据库。**"
     },
     "rev:immich:qa[2][2]": {
       "h": "5edfd10c4fc6",
@@ -229,8 +249,8 @@
       "t": "电脑坏了的话，我的 Immich 照片会怎样？"
     },
     "rev:immich:qa[3][1]": {
-      "h": "e6440607797e",
-      "t": "只保存在那台电脑上的内容会丢失。请在家以外的地方保留另一份副本。**照片和数据库都要备份**，这样您也能恢复相册和人物姓名。"
+      "h": "d170eb7fcd52",
+      "t": "请在家以外的地方保留另一份副本，因为只存放在那台电脑上的内容可能会丢失。**也要备份数据库**，这样才能恢复相册和姓名。"
     },
     "rev:immich:qa[3][2]": {
       "h": "a64a4afe5334",
@@ -241,8 +261,8 @@
       "t": "离家时可以使用 Immich 吗？"
     },
     "rev:immich:qa[4][1]": {
-      "h": "18161c861b02",
-      "t": "可以，但需要先设置远程访问。Immich 的指南介绍了使用 Tailscale 等私人网络。**朋友也需要能够访问你的服务器**，才能打开共享相册。"
+      "h": "35dcf5714d67",
+      "t": "您可以通过 Tailscale 这样的专用网络设置远程访问。**朋友也需要能够访问您的服务器**，才能打开共享相册。"
     },
     "rev:immich:qa[4][2]": {
       "h": "0be77e0d3a5c",
@@ -253,8 +273,8 @@
       "t": "Agent-Native 版 Immich 是完整版本吗？"
     },
     "rev:immich:qa[5][1]": {
-      "h": "90892ac49ab7",
-      "t": "不是。Agent-Native 版需要在 Intel 或 AMD Linux 电脑上安装 Docker。按描述搜索照片、人脸分组和地图功能已关闭。它尚未配置为允许其他设备连接。**我们尚未在此版本中测试手机备份或共享相册。**"
+      "h": "f7cd23cd3256",
+      "t": "**不能。它需要在 Intel 或 AMD Linux 电脑上运行 Docker，也不接受其他设备的连接。** 按描述搜索、人脸分组和地图功能均已关闭；我们也没有在此版本中测试手机备份或共享相册。"
     },
     "rev:immich:qa[5][2]": {
       "h": "5f82c8293a8e",
@@ -277,12 +297,12 @@
       "t": "Hacker News，2024"
     },
     "rev:immich:rep:fb[0].q[1].text": {
-      "h": "649b447d7238",
-      "t": "在 google photos 上，我可以一直往前翻到 2007 年，那是我开始收集数码照片的年份"
+      "h": "1277ecd302b4",
+      "t": "多年来，我一直将照片同步到 Apple Photos 和 Google Photos。Google 的搜索功能更好，但两者各有优势。"
     },
     "rev:immich:rep:fb[0].q[1].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News，2026"
+      "h": "d0e8975662cc",
+      "t": "Mac Power Users，2023"
     },
     "rev:immich:rep:fb[0].q[2].text": {
       "h": "1c4974099ff5",
@@ -333,8 +353,8 @@
       "t": "Hacker News，2026"
     },
     "orig:google-photos:plans": {
-      "h": "7339c4a85fec",
-      "t": "Google 提供 15 GB 免费空间，与 Gmail 和 Drive 共用。在美国，100 GB 每月 $1.99，5 TB 每月 $19.99。数据核对于 2026 年 12 月。"
+      "h": "611a4c5f65d0",
+      "t": "Google 提供**15 GB 免费空间**，与 Gmail 和 Drive 共享。\n\n在美国，100 GB 每月 $1.99，5 TB 每月 $19.99。已于 2026 年 12 月核实。"
     },
     "orig:google-photos:guideLink": {
       "h": "28c8b507fe05",
@@ -367,46 +387,6 @@
     "orig:google-photos:st:immich-share-an-album.credit[0]": {
       "h": "9412e72e0be9",
       "t": "Immich"
-    },
-    "hl:immich[0].text": {
-      "h": "5032ee64c954",
-      "t": "能备份到我的 NAS，也不用再费心管理那 15GB 免费空间（或付费向 Google 购买更多空间），真让人安心。"
-    },
-    "hl:immich[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News，2026"
-    },
-    "hl:immich[1].text": {
-      "h": "4d21181f5ade",
-      "t": "我发现 Immich 最棒的一点是，可以把相册链接分享给一群朋友，他们都能在不创建账号的情况下向相册上传和下载照片。"
-    },
-    "hl:immich[1].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News，2026"
-    },
-    "hl:immich[2].text": {
-      "h": "4ec8e24315bc",
-      "t": "是的，我刚换用 Immich 时，手机应用还有点不稳定，但最近它们改进了很多，现在很好用。"
-    },
-    "hl:immich[2].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News，2026"
-    },
-    "hl:immich[3].text": {
-      "h": "bf7dbceaf35f",
-      "t": "没错，共享是 Immich 的一大难题。你要么公开整个实例，让共享链接可以被任何人访问（而且无法通过 2FA 保护用户账号），要么为想要分享照片的人创建用户账号……"
-    },
-    "hl:immich[3].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News，2026"
-    },
-    "hl:immich[4].text": {
-      "h": "90791c865f94",
-      "t": "Synology Photos 几小时就完成了首次同步，而 Immich 花了好几天。"
-    },
-    "hl:immich[4].source": {
-      "h": "c129f189b2ed",
-      "t": "Hacker News，2025"
     },
     "gr:reviews/immich:Google Photos:Compatibility.s": {
       "h": "8b14a03eeb66",
@@ -441,20 +421,84 @@
       "t": "未测试"
     },
     "gr:reviews/immich:Immich:Performance.s": {
-      "h": "0ebb75d23793",
-      "t": "我们没有在这两个应用中设置相同的照片库，因此尚未为它们计时。"
+      "h": "d3cc1a521557",
+      "t": "在一次包含 300 张照片的试用中，Immich 和 Ente 重新加载照片库都不到一秒。速度太快，我们的测试无法进行公平比较，因此评定速度等级所需的三项测试中，我们只完成了两项。"
     },
     "gr:reviews/immich:Immich:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未测试"
+      "h": "f83d298e6751",
+      "t": "未评级"
     },
     "gr:reviews/immich:Ente Photos:Performance.s": {
-      "h": "c5427337f2f6",
-      "t": "我们尚未为 Ente Photos 计时，因为两个应用中没有设置相同的照片库。"
+      "h": "2e58365efe0c",
+      "t": "自托管的 Ente 服务器使用默认速率限制时，一批 520 张照片中只接收了 400 张，因此我们用 300 张照片进行了试用。在这个规模下，Ente 和 Immich 重新加载照片库都不到一秒。速度太快，我们的测试无法进行公平比较，因此评定速度等级所需的三项测试中，我们只完成了两项。"
     },
     "gr:reviews/immich:Ente Photos:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未测试"
+      "h": "f83d298e6751",
+      "t": "未评级"
+    },
+    "rev:immich:note:automatic-phone-backup": {
+      "h": "6b1dcade3a9b",
+      "t": "两款应用都可以在 iPhone 和 Android 手机上自动备份照片，Immich 还允许您选择相册。您需要使用完整版 Immich，因为您的手机无法连接到这里提供的副本。"
+    },
+    "rev:immich:note:timeline": {
+      "h": "41dbc0415520",
+      "t": "使用 Immich 的时间轴跳转到某个月或某一年，或者在 Google Photos 中按日期搜索。扫描件显示的日期可能是扫描日期。"
+    },
+    "rev:immich:note:search-by-what-s-in-the-photo": {
+      "h": "baf90d8e7935",
+      "t": "试试在 Google Photos 中搜索“海滩”或“红色汽车”。这里无法使用此搜索功能，因此您需要完整版 Immich。"
+    },
+    "rev:immich:note:group-photos-by-face": {
+      "h": "91307800280e",
+      "t": "Google 并未在所有地区提供此功能。Agent-Native 版本的 Immich 已关闭此功能，因此您需要完整版。"
+    },
+    "rev:immich:note:albums-that-several-people-add-to": {
+      "h": "d18dd3d10ed9",
+      "t": "在完整版 Immich 中，受邀的编辑者可以添加照片，访客可以通过链接上传。这里提供的副本不接受其他设备的连接。"
+    },
+    "rev:immich:note:editing": {
+      "h": "c690b84530c4",
+      "t": "Google 提供调亮、调色和移除物体等工具。Immich 可以裁剪、旋转和翻转照片。"
+    },
+    "rev:immich:note:share-an-album-with-someone-who-has-no-account": {
+      "h": "2435ca97e03a",
+      "t": "Immich 可以用密码和到期日期保护链接，但打开链接的任何人都必须能够访问您的服务器。我们尚未在 Agent-Native 版本的 Immich 中试用此功能。"
+    },
+    "rev:immich:note:memories-from-past-years": {
+      "h": "e7c65937118e",
+      "t": "Google Photos 和 Immich 都会展示往年此时的照片。"
+    },
+    "rev:immich:note:map-of-where-photos-were-taken": {
+      "h": "942795d2f88e",
+      "t": "Google 的地图功能在手机应用中，网站上没有。Agent-Native 版本的 Immich 已关闭地图功能，因此您需要完整版。"
+    },
+    "rev:immich:note:share-automatically-with-a-partner": {
+      "h": "6c24a4ae86d4",
+      "t": "Google 允许您选择人物或开始日期，而 Immich 会分享整个图库。我们尚未在这里提供的 Immich 副本中试用伴侣共享功能。"
+    },
+    "rev:immich:note:question-in-own-words": {
+      "h": "b979163edbfe",
+      "t": "在支持此功能的地区，Google 的 Ask Photos 可以在手机上回答完整的问题。Immich 则需要简短的描述。"
+    },
+    "rev:immich:note:locked-folder": {
+      "h": "01a161591f14",
+      "t": "Google 使用手机锁屏验证或您的密码打开应用。Immich 使用 PIN 码。"
+    },
+    "rev:immich:note:photos-stay-on-your-own-drive": {
+      "h": "54292b5ad768",
+      "t": "Immich 会保留原始文件不变，但除非您启用 Storage Template，否则文件会使用随机名称。"
+    },
+    "rev:immich:note:no-monthly-storage-limit": {
+      "h": "1e9638992281",
+      "t": "使用 Immich 时，容量上限取决于您的硬盘大小。"
+    },
+    "rev:immich:note:easy-to-take-everything-with-you": {
+      "h": "858e82871a01",
+      "t": "Google 会发送 zip 文件，评论等附加内容会放在单独的文件中。Immich 的原始文件已在您的硬盘上，但相册和人物姓名仍保存在其数据库中。"
+    },
+    "rev:immich:note:works-without-looking-after-a-server": {
+      "h": "4e29c42f5e03",
+      "t": "使用 Immich 时，由您或您信任的人安装更新并创建备份。"
     }
   }
 }

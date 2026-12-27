@@ -5,7 +5,7 @@ export { default as modBenefits } from "./guides/es-ES/mod-benefits.json";
 const esES = {
   alternatives: {
     intro:
-      "Encuentra herramientas para tu trabajo, descubre qué cambia al migrar y explora las funciones que puedes añadir con mods.",
+      "¿Qué app podría sustituir a la que usas? Compara funciones y formatos de archivo y descubre qué tendrías que hacer de otra manera.",
     linkTitle: "Alternativas a {{product}}",
     hub: "Alternativas de código abierto",
     title: "Alternativas de código abierto a {{product}}",
@@ -173,7 +173,7 @@ const esES = {
     modsWhat: {
       heading: "Haz que una app funcione a tu manera",
       intro:
-        "Los mods añaden funciones a una app o cambian su aspecto. Consigue uno aquí abajo o dile a tu agente de IA lo que quieres.",
+        "¿Quieres más espacio para una foto o una herramienta nueva en tu editor? Elige un mod o pídele a tu agente de IA que lo cree.",
       all: "Todos",
       title: "Personaliza apps de código abierto con mods",
       body: "Añade un mod creado por otra persona o describe el cambio que quieres y pide a tu agente que lo haga. Puedes quitar un mod cuando quieras o compartir el tuyo para que otros lo usen. Los mods funcionan con muchas de las apps gratuitas y de código abierto de Apps y mods.",
@@ -1313,7 +1313,7 @@ const esES = {
     reviewHeading: "Análisis de {{app}}",
     reviews: "Análisis",
     intro:
-      "Explora apps gratuitas, la mayoría de código abierto, y descubre cuáles puedes cambiar con mods.",
+      "Busca la app que usas para encontrar alternativas gratuitas. La mayoría son de código abierto y muchas permiten añadir funciones con mods.",
     search: "Buscar aplicaciones",
     results: "Resultados",
     more: "Más aplicaciones",
@@ -1562,10 +1562,6 @@ const esES = {
     noneFound: "No encontramos testimonios de primera mano para dar una nota.",
     threeRecent:
       "Encontramos tres testimonios recientes de primera mano, insuficientes para dar una nota.",
-    fiveRecent:
-      "Encontramos cinco testimonios recientes de primera mano, insuficientes para dar una nota.",
-    graphvizSearch:
-      "Encontramos opiniones sobre Graphviz, pero ninguna experiencia reciente de primera mano con este editor web.",
     designSearch:
       "No encontramos testimonios recientes de primera mano de personas ajenas al equipo de Agent-Native.",
     noReports: "No se contó ninguna publicación en esta muestra.",

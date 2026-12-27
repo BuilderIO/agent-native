@@ -4,25 +4,65 @@
       "h": "f3081482104a",
       "t": "Avaliação do NoteCraft: ele pode substituir o OneNote?"
     },
+    "rev:notecraft:edition": {
+      "h": "7636bba034b8",
+      "t": "Avaliado em dezembro de 2026 · Mac (também disponível para Windows e Linux, com uma versão de teste para Android)"
+    },
+    "rev:notecraft:intro": {
+      "h": "da72f21762ab",
+      "t": "O NoteCraft permite organizar textos, imagens e esboços em qualquer lugar de uma página de caderno. Você consegue **manter uma cópia que possa ler fora do aplicativo**?"
+    },
+    "rev:notecraft:choice": {
+      "h": "aafafb1f0acb",
+      "t": "Um bloco de anotações gratuito e de código aberto, bem parecido com o OneNote"
+    },
+    "rev:notecraft:reason": {
+      "h": "97637a842a15",
+      "t": "**O aplicativo de desktop próprio do NoteCraft transforma blocos de anotações do OneNote em arquivos comuns.** Mantenha os originais, especialmente se você escreve à mão."
+    },
+    "rev:notecraft:headline": {
+      "h": "654a223719c2",
+      "t": "Como é usar o NoteCraft em comparação com o OneNote?"
+    },
+    "rev:notecraft:body": {
+      "h": "de166e84d346",
+      "t": "**Quem usa o OneNote vai reconhecer as seções, páginas e caixas de texto móveis.** Você pode legendar uma imagem, mover a legenda depois e trabalhar sem uma conta."
+    },
+    "rev:notecraft:result": {
+      "h": "34a58d177117",
+      "t": "No Mac, seções coloridas separam as páginas. Os resultados da busca ficam ao lado da página aberta para você acompanhar um assunto em vários blocos de anotações."
+    },
+    "rev:notecraft:snag": {
+      "h": "cfc2d13a45fa",
+      "t": "Mantenha um backup fora do Agent-Native. Não conseguimos exportar um caderno, o menu File travou e, ao excluir uma página ou seção, apareceu um erro da lixeira. O menu File funcionou na versão web mais recente."
+    },
+    "rev:notecraft:comparison": {
+      "h": "5697d03daef4",
+      "t": "Recursos"
+    },
+    "rev:notecraft:tradeoff": {
+      "h": "2bf670b6c2b1",
+      "t": "**Uma pasta compartilhada funciona se vocês se revezarem.** O aplicativo para desktop do NoteCraft não consegue combinar edições simultâneas.\n\n**Continue com o OneNote se você compartilha um bloco de notas pelo OneDrive ou escreve em um iPad.** O NoteCraft não tem aplicativo para iPhone ou iPad."
+    },
+    "rev:notecraft:takeaway": {
+      "h": "a15899dfd0e5",
+      "t": "**Experimente o próprio aplicativo de desktop do NoteCraft se você costuma digitar e quer arquivos locais.** Não conseguimos exportar um caderno do NoteCraft no Agent-Native, então mantenha os originais do OneNote.\n\nO NoteCraft ignora seções protegidas por senha e datas das páginas, e não encontramos uma forma de enviar de volta um caderno editável.\n\n**Continue usando o OneNote se você faz anotações em slides ou edita em conjunto.** Um sublinhado que se desloca duas linhas pode mudar o sentido de uma anotação."
+    },
+    "rev:notecraft:feedback": {
+      "h": "8f336d9b5598",
+      "t": "O NoteCraft recebe nota C em Recursos. No Agent-Native, o Send Page não conseguiu exportar nosso bloco de notas, e o aplicativo não tem gravação de áudio nem bloqueio de seção.\n\nExcluímos relatos de bugs da contagem de feedback porque as pessoas geralmente enviam um quando algo dá errado."
+    },
     "rev:notecraft:desc": {
       "h": "738a37003861",
       "t": "O aplicativo de desktop do NoteCraft salva as anotações em pastas comuns. Testamos a transferência de cinco blocos de anotações do OneNote e verificamos o que aconteceu com as imagens, a escrita à mão e as datas das páginas."
     },
-    "rev:notecraft:edition": {
-      "h": "ec8d5f8dc84d",
-      "t": "Testado em dezembro de 2026 · NoteCraft 0.0.42 em um Mac (também funciona no Windows e no Linux, com uma versão de teste para Android)"
-    },
-    "rev:notecraft:intro": {
-      "h": "1c44cd391e95",
-      "t": "Se você gosta de escrever em qualquer lugar da página no OneNote, mas quer arquivos que possa abrir fora do aplicativo, qual versão do NoteCraft deve escolher?"
-    },
     "rev:notecraft:v.intro": {
-      "h": "b8788cda8956",
-      "t": "**Escolha o aplicativo de desktop próprio do NoteCraft se você quiser uma pasta para fazer backup ou mover.** Ele salva cada página com suas imagens. A versão que testamos no Agent-Native mantinha as anotações dentro do aplicativo, e não conseguimos exportar um bloco de anotações. Se você compartilha um bloco de anotações ou escreve em um iPad, o OneNote é mais adequado."
+      "h": "da72f21762ab",
+      "t": "O NoteCraft permite organizar textos, imagens e esboços em qualquer lugar de uma página de caderno. Você consegue **manter uma cópia que possa ler fora do aplicativo**?"
     },
     "rev:notecraft:v.good[0]": {
-      "h": "80ee82fbb760",
-      "t": "**Você pode importar blocos de anotações antigos.** A ferramenta para Mac do NoteCraft converteu os cinco blocos de anotações do OneNote que testamos. Ela avisou sobre imagens ou arquivos ausentes em dois deles, então mantenha os originais e confira as páginas importantes para você."
+      "h": "113f639b5453",
+      "t": "**Você pode importar blocos de notas do OneNote.** A ferramenta de importação converteu todos os blocos de notas que testamos, mas sinalizou imagens ou arquivos ausentes em alguns deles, então mantenha os originais."
     },
     "rev:notecraft:v.good[1]": {
       "h": "8654a0469452",
@@ -37,8 +77,8 @@
       "t": "**Você pode ler suas anotações sem o NoteCraft.** O aplicativo de desktop próprio do NoteCraft salva cada página em uma pasta com seu texto e suas imagens. Para usar outro computador, mantenha o bloco de anotações em uma pasta sincronizada pelo Dropbox ou iCloud."
     },
     "rev:notecraft:v.bad[0]": {
-      "h": "e2661b18efef",
-      "t": "**Um sublinhado pode apontar para a frase errada.** No aplicativo para Mac, os sublinhados e destaques ficaram cerca de duas linhas acima das palavras marcadas nas duas páginas que conferimos em um bloco de anotações importado."
+      "h": "80121b24abb2",
+      "t": "**Um sublinhado pode apontar para a frase errada.** Nas páginas importadas que conferimos, os sublinhados e destaques ficavam cerca de duas linhas acima das palavras marcadas."
     },
     "rev:notecraft:v.bad[1]": {
       "h": "46d22e78f163",
@@ -51,14 +91,6 @@
     "rev:notecraft:v.bad[3]": {
       "h": "f09f3f42d245",
       "t": "**Devolver um bloco de anotações é um problema.** Encontramos uma forma de importar seções do OneNote, mas nenhuma maneira de devolver um bloco de anotações editável."
-    },
-    "rev:notecraft:choice": {
-      "h": "aafafb1f0acb",
-      "t": "Um bloco de anotações gratuito e de código aberto, bem parecido com o OneNote"
-    },
-    "rev:notecraft:reason": {
-      "h": "97637a842a15",
-      "t": "**O aplicativo de desktop próprio do NoteCraft transforma blocos de anotações do OneNote em arquivos comuns.** Mantenha os originais, especialmente se você escreve à mão."
     },
     "rev:notecraft:win.alt": {
       "h": "1abf500756b4",
@@ -76,69 +108,41 @@
       "h": "85041ae6079e",
       "t": "NoteCraft com uma lista de tarefas, A Grande Onda de Hokusai e uma tabela de gravuras"
     },
-    "rev:notecraft:headline": {
-      "h": "654a223719c2",
-      "t": "Como é usar o NoteCraft em comparação com o OneNote?"
-    },
-    "rev:notecraft:body": {
-      "h": "cb23c9749daf",
-      "t": "**Você pode colocar uma legenda ao lado de uma imagem e movê-la depois.** O NoteCraft organiza as páginas em seções de blocos de anotações e permite começar sem uma conta."
-    },
-    "rev:notecraft:result": {
-      "h": "34a58d177117",
-      "t": "No Mac, seções coloridas separam as páginas. Os resultados da busca ficam ao lado da página aberta para você acompanhar um assunto em vários blocos de anotações."
-    },
-    "rev:notecraft:snag": {
-      "h": "30e21685e79b",
-      "t": "Não mantenha sua única cópia na versão do Agent-Native. Nela, o NoteCraft 0.0.34 travou quando abrimos File, não conseguiu exportar um bloco de anotações e mostrou um erro na lixeira quando excluímos uma página ou seção. O menu File funcionou na versão web 0.0.42."
-    },
-    "rev:notecraft:comparison": {
-      "h": "5697d03daef4",
-      "t": "Recursos"
-    },
-    "rev:notecraft:tradeoff": {
-      "h": "9c607b0b3485",
-      "t": "**Uma pasta compartilhada funciona se vocês se revezarem.** O aplicativo de desktop do NoteCraft não consegue combinar edições simultâneas. O OneNote permite compartilhar um bloco de anotações pelo OneDrive. Não há aplicativo do NoteCraft para iPhone ou iPad."
-    },
-    "rev:notecraft:takeaway": {
-      "h": "3823a8c114bb",
-      "t": "**Experimente o aplicativo de desktop próprio do NoteCraft se você costuma digitar e quer arquivos locais.** Mantenha os originais do OneNote. O NoteCraft ignora seções protegidas por senha e datas das páginas, e não encontramos uma maneira de devolver um bloco de anotações editável.\n\n**Continue com o OneNote se você faz anotações em slides ou edita com outras pessoas.** Um sublinhado que se desloca duas linhas pode mudar o sentido de uma anotação."
-    },
-    "rev:notecraft:feedback": {
-      "h": "2322e6686da7",
-      "t": "O NoteCraft recebe nota C em Recursos. No Agent-Native Desktop, o NoteCraft 0.0.34 mostrou um erro quando tentamos exportar por Send Page, então não conseguimos obter um bloco de anotações. A versão que oferecemos também não tem gravação de áudio nem bloqueio de seções.\n\nA lista pública de relatos de bugs do NoteCraft nunca recebe nota, porque as pessoas a procuram quando algo dá errado. As citações de relatos de bugs não entram na contagem de feedback dos usuários."
-    },
     "rev:notecraft:method[0][0]": {
-      "h": "95b2a67b849d",
-      "t": "Usamos guias universitários e a documentação sobre como importar blocos de anotações do OneNote. Não conseguimos confirmar se é possível começar a usar a versão atual sem uma conta."
+      "h": "55dcd0265d3a",
+      "t": "O menu File funcionou na versão web 0.0.42. No Agent-Native Desktop 0.2.2099, o NoteCraft 0.0.34 travou quando abrimos File, e o Send Page apresentou um erro de exportação."
     },
     "rev:notecraft:method[1][0]": {
+      "h": "95b2a67b849d",
+      "t": "Usamos guias e documentação universitários para importar blocos de notas do OneNote. Não conseguimos confirmar se é possível iniciar a versão atual sem uma conta."
+    },
+    "rev:notecraft:method[2][0]": {
       "h": "167830bcaf85",
       "t": "O Homebrew lista uma nova versão do OneNote para Mac em cada um dos 12 meses que verificamos."
     },
-    "rev:notecraft:method[2][0]": {
+    "rev:notecraft:method[3][0]": {
       "h": "ae8e694cd403",
-      "t": "Para ver outros formatos de arquivo, consulte "
+      "t": "Para outros formatos de arquivo, veja "
     },
-    "rev:notecraft:method[2][1]": {
+    "rev:notecraft:method[3][1]": {
       "h": "e9ef3b8c4c4c",
       "t": "o que o NoteCraft pode exportar"
     },
-    "rev:notecraft:method[2][2]": {
+    "rev:notecraft:method[3][2]": {
       "h": "cdb4ee2aea69",
       "t": "."
     },
-    "rev:notecraft:method[3][0]": {
+    "rev:notecraft:method[4][0]": {
       "h": "348e87f7b6f5",
-      "t": "Usamos o NoteCraft 0.0.42 em um Mac em dezembro de 2026, com anotações nossas. Também executamos a ferramenta de importação em cinco blocos de anotações de cursos que estudantes haviam compartilhado publicamente e abrimos um deles no NoteCraft. Em 24 de dezembro de 2026, testamos o NoteCraft 0.0.34 no Agent-Native Desktop 0.2.2099 em um Mac. Fechamos e reabrimos o aplicativo, clicamos em File e tentamos exportar um bloco de anotações. Não entramos na conta do OneNote."
+      "t": "Usamos o NoteCraft 0.0.42 em um Mac em dezembro de 2026, com anotações próprias. Também executamos a ferramenta de importação em cinco blocos de notas de cursos compartilhados publicamente por estudantes e abrimos um deles no NoteCraft. Em 24 de dezembro de 2026, testamos o NoteCraft 0.0.34 no Agent-Native Desktop 0.2.2099 em um Mac. Fechamos e reabrimos o aplicativo, clicamos em File e tentamos exportar um bloco de notas. Não entramos na conta do OneNote."
     },
     "rev:notecraft:compat.heading": {
       "h": "71e076d9887b",
       "t": "O NoteCraft abre meus blocos de anotações do OneNote?"
     },
     "rev:notecraft:compat.body": {
-      "h": "60a70166934d",
-      "t": "Mantenha uma cópia no OneNote, especialmente se você faz anotações à mão, usa seções protegidas por senha ou precisa das datas originais das páginas."
+      "h": "aaa9f010a65f",
+      "t": "**Mantenha uma cópia no OneNote**, principalmente se você faz anotações à mão, usa seções protegidas por senha ou precisa das datas originais das páginas."
     },
     "rev:notecraft:compat.evidence": {
       "h": "9c7185926fd1",
@@ -149,8 +153,8 @@
       "t": "O que você importa"
     },
     "rev:notecraft:compat.table.takeaway": {
-      "h": "ef6a825ea637",
-      "t": "Confira as páginas importantes para você, especialmente as imagens e a escrita à mão, antes de confiar em um bloco de anotações importado."
+      "h": "084477145b95",
+      "t": "**Confira as imagens e a escrita à mão** nas páginas de que você depende antes de guardar os originais."
     },
     "rev:notecraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -165,8 +169,8 @@
       "t": "5 de 5 convertidos"
     },
     "rev:notecraft:compat.table.row[0].c[1]": {
-      "h": "64b7e2105ba7",
-      "t": "Confira as imagens e as marcas de caneta após a importação. A ferramenta para Mac sinalizou imagens ou arquivos ausentes em dois dos cinco blocos de anotações. Dois blocos tinham mais de 1.000 imagens cada. Abrimos um bloco de anotações no aplicativo para Mac. Nas duas páginas que conferimos, as marcas de caneta ficaram cerca de duas linhas acima do lugar certo."
+      "h": "029708ba6d49",
+      "t": "Confira as imagens e marcas de caneta após a importação. A ferramenta para Mac sinalizou **imagens ou arquivos ausentes** em dois de cinco cadernos. Dois cadernos tinham mais de 1,000 imagens cada. Abrimos um caderno no aplicativo para Mac. Nas duas páginas que conferimos, as marcas de caneta estavam cerca de duas linhas acima do lugar certo."
     },
     "rev:notecraft:compat.table.row[1].c[0]": {
       "h": "12698ce1ea5c",
@@ -181,16 +185,16 @@
       "t": "Nenhuma encontrada"
     },
     "rev:notecraft:compat.table.row[2].c[1]": {
-      "h": "ee18767a89f3",
-      "t": "Não encontramos uma maneira de devolver um bloco de anotações editável ao OneNote. O aplicativo de desktop do NoteCraft para Mac mantém cada página em uma pasta local."
+      "h": "d408b98b1a86",
+      "t": "Não encontramos **uma forma de enviar de volta para o OneNote um caderno editável**. O aplicativo de desktop do NoteCraft para Mac mantém cada página em uma pasta local."
     },
     "rev:notecraft:story:typing-anywhere-in-notecraft.heading": {
-      "h": "09b6953c3b80",
-      "t": "Quão flexível é o NoteCraft para anotações visuais?"
+      "h": "4bff04b83c06",
+      "t": "Posso fazer um esboço e adicionar legendas a uma planta?"
     },
     "rev:notecraft:story:typing-anywhere-in-notecraft.body": {
-      "h": "6904456ed7f8",
-      "t": "**O NoteCraft é adequado para planos e esboços que precisam de legendas ao lado das imagens.** Você pode mover as legendas e as imagens de forma independente conforme o plano muda. Na versão do Agent-Native (edição web 0.0.34), as anotações digitadas continuaram lá após reiniciar."
+      "h": "0f50fe9e2f0f",
+      "t": "**Você pode mover uma etiqueta sem mover a imagem que está por baixo.** No Agent-Native, nossas anotações digitadas continuaram no lugar mesmo depois de reiniciar."
     },
     "rev:notecraft:story:typing-anywhere-in-notecraft.img[0].alt": {
       "h": "9659fad838c5",
@@ -201,8 +205,8 @@
       "t": "O NoteCraft pode substituir um caderno de anotações manuscritas?"
     },
     "rev:notecraft:story:writing-by-hand-in-notecraft.body": {
-      "h": "7314f486c198",
-      "t": "**Use o NoteCraft para anotações rápidas e o OneNote para longos períodos de escrita à mão.** Marcas rápidas, como uma seta ou um sublinhado, continuaram na página depois que reiniciamos o aplicativo próprio do NoteCraft para Mac. O NoteCraft não detecta a pressão da caneta no Mac. Uma pessoa que usava uma versão anterior para Windows relatou que a palma da mão deixava marcas e o botão da caneta não fazia nada."
+      "h": "53ce2fa18d8f",
+      "t": "**Use o NoteCraft para anotações rápidas e o OneNote para longos períodos de escrita à mão.** As setas e os sublinhados permaneceram na página quando reabrimos o bloco de notas.\n\nO NoteCraft não detecta a pressão da caneta em um Mac. Uma pessoa que usava uma versão anterior para Windows relatou que a palma da mão deixava marcas e o botão da caneta não fazia nada."
     },
     "rev:notecraft:story:writing-by-hand-in-notecraft.img[0].alt": {
       "h": "6afc8badcf1e",
@@ -225,8 +229,8 @@
       "t": "O NoteCraft consegue encontrar minhas anotações de novo?"
     },
     "rev:notecraft:story:searching-in-notecraft.body": {
-      "h": "5677cefe5763",
-      "t": "**O NoteCraft facilita a busca em anotações digitadas.** Os resultados ficam ao lado da página enquanto você lê, para conferir várias páginas sem começar de novo. No Mac, nossa busca encontrou todas as páginas que mencionavam a palavra. Os criadores do NoteCraft dizem que ele também consegue ler palavras impressas com letras latinas dentro de imagens após a configuração. Não testamos esse recurso."
+      "h": "c032821f64e9",
+      "t": "**A pesquisa mantém os resultados ao lado da página aberta.** Você pode conferir várias páginas sem começar de novo. Todas as páginas com o termo pesquisado apareceram nos resultados.\n\nDepois da configuração, o NoteCraft também oferece pesquisa de palavras impressas com letras latinas dentro de imagens. Não testamos esse recurso."
     },
     "rev:notecraft:story:searching-in-notecraft.img[0].alt": {
       "h": "131bdfcd44c9",
@@ -281,12 +285,12 @@
       "t": "Desenhando com uma caneta digitalizadora no NoteCraft"
     },
     "rev:notecraft:qa[4][0]": {
-      "h": "bb7590321010",
-      "t": "O que muda na versão do NoteCraft para Agent-Native?"
+      "h": "1872cbb31821",
+      "t": "Onde o NoteCraft salva meu trabalho?"
     },
     "rev:notecraft:qa[4][1]": {
-      "h": "973015a1833c",
-      "t": "Nos nossos testes no Mac com o Agent-Native Desktop 0.2.2099, o NoteCraft manteve o texto e os traços da caneta entre reinicializações, dentro do aplicativo, em vez de salvá-los como pastas que você pode abrir. Se você digitar no caderno Welcome integrado, procure seu texto em Welcome notes na próxima vez que iniciar o aplicativo. Se quiser suas anotações como arquivos que possa abrir, baixe o aplicativo completo na página do NoteCraft no GitHub."
+      "h": "9e41245da90a",
+      "t": "**No Agent-Native, o texto e as marcas da caneta permaneceram depois de reiniciar, mas ficaram dentro do aplicativo.** Se você escreveu no bloco de notas Welcome integrado, procure em Welcome notes.\n\nPara usar pastas que você pode abrir e das quais pode fazer backup por conta própria, baixe o aplicativo para desktop na página do NoteCraft no GitHub."
     },
     "rev:notecraft:qa[4][2]": {
       "h": "1d5771df80e7",
@@ -297,8 +301,8 @@
       "t": "A ferramenta de importação do NoteCraft para Mac converteu os cinco cadernos, mas sinalizou imagens ou arquivos ausentes em dois deles. Nas duas páginas que verificamos no aplicativo para Mac, os traços da caneta ficaram cerca de duas linhas acima do lugar certo."
     },
     "rev:notecraft:note:take-out": {
-      "h": "a47676f31ba0",
-      "t": "A exportação pela web do OneNote só funciona com cadernos em um OneDrive pessoal. O próprio aplicativo de desktop do NoteCraft já salva cada página em uma pasta. No Agent-Native Desktop, o NoteCraft 0.0.34 exibiu um erro quando tentamos exportar usando Send Page."
+      "h": "858e34721f50",
+      "t": "A exportação web do OneNote exige um bloco de notas pessoal no OneDrive. O aplicativo para desktop do próprio NoteCraft guarda as páginas em pastas, mas o Send Page não conseguiu exportar um bloco de notas no Agent-Native."
     },
     "rev:notecraft:note:ink-to-text": {
       "h": "6eb92eccf87b",
@@ -321,8 +325,8 @@
       "t": "No Mac, o NoteCraft não detecta a força com que você pressiona a caneta."
     },
     "orig:onenote:plans": {
-      "h": "562322637080",
-      "t": "O OneNote para web é gratuito com uma conta Microsoft. Verificado em dezembro de 2026."
+      "h": "3dc97d3c9e97",
+      "t": "**O OneNote para a web é gratuito com uma conta Microsoft.** Verificado em dezembro de 2026."
     },
     "orig:onenote:guideLink": {
       "h": "43ceb6c6eaf9",
@@ -349,8 +353,8 @@
       "t": "Ainda não é possível testar"
     },
     "gr:reviews/notecraft:NoteCraft:Performance.s": {
-      "h": "d449fa7bcba4",
-      "t": "Não medimos o tempo porque não temos o mesmo caderno configurado em cada aplicativo."
+      "h": "d0d1e73f7f79",
+      "t": "Colamos um guia de cerca de 176.000 palavras no NoteCraft em um Mac. Todo o texto apareceu, mas a página continuou no topo, então o cronômetro não conseguiu mostrar quando a colagem terminou."
     },
     "gr:reviews/notecraft:NoteCraft:Performance.st": {
       "h": "6cd49c0652e4",

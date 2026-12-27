@@ -74,7 +74,7 @@ it("shows the verified minimum when missing months could change the letter", () 
     const item = required(name);
     expect(item.score).toBeNull();
     expect(releaseSummary(item)).toBe(
-      `At least ${active} of the last 12 months had updates. We couldn’t find records for the other ${missing} months.`,
+      `At least ${active} of the last 12 months had a dated release. We couldn’t find release dates for the other ${missing} months.`,
     );
   }
 });

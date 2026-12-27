@@ -128,6 +128,15 @@ export const filmcraftDesktop: StudyClip = {
   alt: "FilmCraft 0.21.1 for Mac with its built-in Demo Project. Dragging the playhead moves the preview from an ocean sunset to an aurora, then back to the sunset.",
 };
 
+export const filmcraftTrim: StudyClip = {
+  src: "/store-preview/guides/filmcraft/filmcraft-trim-clip.mp4?v=c3874f683e",
+  poster:
+    "/store-preview/guides/filmcraft/filmcraft-trim-clip.webp?v=1040c3e32e",
+  width: 1280,
+  height: 800,
+  alt: "FilmCraft with its built-in Demo Project open on a timeline. A smooth wipe shows the Neon_Loop shot selected with its properties open on the right and trimmed shorter from the right edge across video track V1 and audio track A1.",
+};
+
 export const stackeditNotes: StudyClip = {
   src: "/store-preview/apps/stackedit-clip.mp4?v=6e43c3dc7a",
   poster: "/store-preview/apps/stackedit-clip.webp?v=e5ca5be137",
@@ -692,7 +701,7 @@ export const filmcraftColorClip: StudyClip = {
     "/store-preview/guides/filmcraft/filmcraft-color-clip.webp?v=d6340004e3",
   width: 1280,
   height: 800,
-  alt: "FilmCraft color controls grading an invented ferry clip.",
+  alt: "FilmCraft’s Color Grading workspace adjusting Basic Correction Temperature (-55.2) on the Dawn.mp4 mountain landscape clip alongside live RGB Parade scopes.",
 };
 
 export const vectorcraftLogoClip: StudyClip = {
@@ -701,7 +710,7 @@ export const vectorcraftLogoClip: StudyClip = {
     "/store-preview/guides/vectorcraft/vectorcraft-logo-clip.webp?v=1d86538be2",
   width: 1280,
   height: 800,
-  alt: "VectorCraft logo drawing with its paths preserved while editing.",
+  alt: "Summit.svg in VectorCraft showing layered mountain ridges and a sun aligned to its target midpoint, with individual vector paths preserved in the Layers panel.",
 };
 
 export const notecraftChecklist: StudyClip = {
@@ -800,7 +809,7 @@ export const acrobatOrganize: StudyClip = {
     "/store-preview/guides/acrobat/organize-pdfcraft-clip.webp?v=c05ff015ea",
   width: 1280,
   height: 800,
-  alt: "Page thumbnails in PdfCraft’s Organize pages view.",
+  alt: "Four made-up FieldGuide.pdf pages in PdfCraft’s Organize pages view, with page 2 selected and rotate and delete controls ready beneath the thumbnail.",
 };
 
 export const acrobatRedaction: StudyClip = {
@@ -809,7 +818,7 @@ export const acrobatRedaction: StudyClip = {
     "/store-preview/guides/acrobat/redaction-pdfcraft-clip.webp?v=d9ec06e926",
   width: 1280,
   height: 800,
-  alt: "Redacting part of a PDF page in PdfCraft.",
+  alt: "PdfCraft’s Redact a PDF tools marking a sample code line on a made-up text-only RedactionExample.pdf page.",
 };
 
 export const pdfcraftRedact: StudyClip = {

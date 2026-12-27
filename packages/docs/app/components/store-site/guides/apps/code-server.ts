@@ -12,12 +12,11 @@ export const codeServer: AppGuide = {
     "VS Code (OSS) opens your existing projects inside Agent-Native, but its extension catalog is missing some of Microsoft’s most popular tools.",
   edition:
     "December 2026 · VS Code (OSS) in Agent-Native · code-server 4.150.0",
-  choice: "An open-source VS Code you can customize down to the layout",
+  choice: "A free, open-source build of Visual Studio Code",
   reason:
     "VS Code (OSS) is the open-source editor behind VS Code, for people who want the same editor without Microsoft’s own build. Your projects and Git repositories carry over, but extensions come from Open VSX, which lacks some of Microsoft’s most popular tools. Run it inside Agent-Native, or host code-server yourself and use it in a browser.",
   verdict: {
-    intro:
-      "VS Code (OSS) is the open-source editor behind VS Code, with the same editor, your projects and your Git repositories. **Will your extensions and setup feel at home there?**",
+    intro: "**Will your extensions and setup feel at home in VS Code (OSS)?**",
     good: [
       "**Coder says you can copy settings and shortcuts from VS Code.** We haven’t checked which ones work after the move.",
       "**You can share one setup across devices.** If you host code-server yourself, you can reach your tools from another laptop or an iPad with a keyboard.",
@@ -37,6 +36,7 @@ export const codeServer: AppGuide = {
   },
   slides: [clipSlide(codeServerEdit), clipSlide(codeServerFold)],
   originalLead: "/store-preview/guides/vs-code/d-vs-main.webp",
+  hideOriginalGallery: true,
   headline: "What is VS Code (OSS) like next to VS Code?",
   body: "**It feels like the VS Code you know, because it is built from the same open-source core.** Your projects and Git repositories open as they are.\n\nWhat changes is where the editor runs. The Agent-Native version runs code-server on your computer and opens your project inside Agent-Native, or you can host code-server yourself and connect from a browser on another device.",
   result:
@@ -356,6 +356,8 @@ export const codeServer: AppGuide = {
   original: "vs-code",
   studies: {},
   notes: {
+    "open-source":
+      "VS Code (OSS) comes from VS Code’s open-source core. The app you download from Microsoft adds proprietary parts on top of that core.",
     "vscode-extensions":
       "VS Code (OSS) uses Open VSX. We found 36 of the 50 most installed VS Code extensions listed there.",
     panels:
@@ -447,7 +449,7 @@ export const codeServer: AppGuide = {
     {
       name: "VS Code (OSS)",
       love: "People like **coding from a tablet or browser**, with the real work running on another computer. Several host it themselves.",
-      miss: "**VS Code’s full set of extensions.** People using an iPad also describe losing keyboard shortcuts or getting disconnected when they switch tabs.",
+      miss: "**VS Code’s full set of extensions.** People on phones and iPads also describe keyboard trouble or getting disconnected when they switch tabs.",
       quotes: [
         {
           text: "I use it a lot on my Boox tablet with a bluetooth keyboard and it works great.",

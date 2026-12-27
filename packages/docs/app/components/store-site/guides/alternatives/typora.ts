@@ -113,10 +113,10 @@ export const typoraAlternatives: AlternativesGuide = {
         quotes: [
           {
             kind: "good",
-            emphasis: "It does the job perfectly",
-            text: "I switch between VS Code and MarkText. It does the job perfectly.",
-            source: "Hacker News, 2025",
-            url: "https://news.ycombinator.com/item?id=44097718",
+            emphasis: "I use it daily for note-taking",
+            text: "MarkText 0.21.1 is a huge step forward, thank you! I use it daily for note-taking on a Git-synced folder of Markdown files.",
+            source: "GitHub, 2026",
+            url: "https://github.com/marktext/marktext/issues/5696",
           },
           {
             kind: "bad",
@@ -196,6 +196,14 @@ export const typoraAlternatives: AlternativesGuide = {
             text: "I really like Zettlr, but I find it is always crashing when markdown changes behind the scenes and it has the document open.",
             source: "Hacker News, 2026",
             url: "https://news.ycombinator.com/item?id=47883809",
+          },
+          {
+            kind: "bad",
+            emphasis:
+              "not being able to open other directories than /Documents",
+            text: "Only complaint I had was not being able to open other directories than /Documents. But I learned access can be given with Flatseal.",
+            source: "Flathub, 2025",
+            url: "https://flathub.org/apps/com.zettlr.Zettlr",
           },
           {
             kind: "good",
