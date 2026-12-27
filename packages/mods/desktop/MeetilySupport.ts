@@ -7,6 +7,7 @@ import { pipeline } from "node:stream/promises";
 
 import source from "../../../mods/meetily/source.json" with { type: "json" };
 import { musicManifest } from "./AudacityMixxxProfile.ts";
+import { withDownloadProgress } from "./DownloadProgress.ts";
 import { privateDirectory } from "./MuseScoreHelioProfile.ts";
 import type {
   NativeExternalManifest,
@@ -70,10 +71,68 @@ export async function meetilyModelStat(path: string) {
   }
 }
 
-// No first-run network exception. Models are separate from the publisher's application.
-export async function verifyMeetilyModels(
+const partial = /^\.download-[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/;
+
+async function clearPartials(dir: string) {
+  for (const name of await NodeFSP.readdir(dir)) {
+    if (!partial.test(name)) continue;
+    const path = NodePath.join(dir, name);
+    const info = await meetilyModelStat(path);
+    if (
+      info?.isFile() &&
+      info.nlink === 1 &&
+      info.uid === process.getuid?.() &&
+      (info.mode & 0o077) === 0
+    )
+      await NodeFSP.unlink(path);
+  }
+}
+
+async function inspectModel(
+  path: string,
+  bytes: number,
+  sha: string,
+  signal?: AbortSignal,
+) {
+  const existing = await meetilyModelStat(path);
+  if (!existing) return { valid: false, existing };
+  if (
+    !existing.isFile() ||
+    existing.nlink !== 1 ||
+    existing.uid !== process.getuid?.() ||
+    (await NodeFSP.realpath(path)) !== path
+  )
+    throw new Error("Model path changed.");
+  if (existing.size !== bytes) return { valid: false, existing };
+  const { O_RDONLY, O_NOFOLLOW, O_NONBLOCK } = NodeFS.constants;
+  const file = await NodeFSP.open(path, O_RDONLY | O_NOFOLLOW | O_NONBLOCK);
+  try {
+    const stat = await file.stat();
+    if (stat.dev !== existing.dev || stat.ino !== existing.ino)
+      throw new Error("Model path changed.");
+    const hash = NodeCrypto.createHash("sha256");
+    for await (const chunk of file.createReadStream({ autoClose: false })) {
+      signal?.throwIfAborted();
+      hash.update(chunk);
+    }
+    const after = await NodeFSP.lstat(path);
+    if (
+      after.ino !== stat.ino ||
+      after.dev !== stat.dev ||
+      after.mtimeMs !== stat.mtimeMs ||
+      after.nlink !== 1
+    )
+      throw new Error("Model path changed.");
+    return { valid: hash.digest("hex") === sha, existing };
+  } finally {
+    await file.close();
+  }
+}
+
+// Inspect every destination and budget the entire remaining transfer before the first request.
+export async function prepareMeetilyModels(
   profile: string,
-  download?: typeof fetch,
+  signal?: AbortSignal,
 ) {
   const canonical = await NodeFSP.realpath(profile);
   if (
@@ -85,61 +144,73 @@ export async function verifyMeetilyModels(
     canonical,
     "Library/Application Support/com.meetily.ai/models",
   );
+  const pending: Array<{
+    path: string;
+    relative: string;
+    bytes: number;
+    sha: string;
+    existing: NodeFS.Stats | null;
+  }> = [];
+  const cleaned = new Set<string>();
+  let requiredBytes = 0;
   for (const [relative, bytes, sha] of files) {
+    signal?.throwIfAborted();
     const path = NodePath.join(root, relative);
-    if (download) {
-      let dir = canonical;
-      for (const part of NodePath.relative(
-        canonical,
-        NodePath.dirname(path),
-      ).split(NodePath.sep)) {
-        dir = NodePath.join(dir, part);
-        await privateDirectory(dir);
-        const stat = await NodeFSP.lstat(dir);
-        if (stat.uid !== process.getuid?.() || (stat.mode & 0o022) !== 0)
-          throw new Error("The model directory is writable by another user.");
-      }
-      const existing = await meetilyModelStat(path);
-      if (!existing) await downloadModel(download, path, relative, bytes, sha);
+    let dir = canonical;
+    for (const part of NodePath.relative(
+      canonical,
+      NodePath.dirname(path),
+    ).split(NodePath.sep)) {
+      dir = NodePath.join(dir, part);
+      await privateDirectory(dir);
+      const stat = await NodeFSP.lstat(dir);
+      if (stat.uid !== process.getuid?.() || (stat.mode & 0o022) !== 0)
+        throw new Error("The model directory is writable by another user.");
     }
-    if ((await NodeFSP.realpath(path)) !== path)
-      throw new Error("Model path changed.");
-    const { O_RDONLY, O_NOFOLLOW, O_NONBLOCK } = NodeFS.constants;
-    const file = await NodeFSP.open(path, O_RDONLY | O_NOFOLLOW | O_NONBLOCK);
-    try {
-      const stat = await file.stat();
-      if (
-        !stat.isFile() ||
-        stat.nlink !== 1 ||
-        stat.size !== bytes ||
-        stat.uid !== process.getuid?.()
-      )
-        throw new Error("Expected a private model file.");
-      const hash = NodeCrypto.createHash("sha256");
-      for await (const chunk of file.createReadStream({ autoClose: false }))
-        hash.update(chunk);
-      const after = await NodeFSP.lstat(path);
-      if (
-        hash.digest("hex") !== sha ||
-        after.ino !== stat.ino ||
-        after.dev !== stat.dev ||
-        after.mtimeMs !== stat.mtimeMs ||
-        after.nlink !== 1
-      )
-        throw new Error("The local model could not be verified.");
-    } finally {
-      await file.close();
+    if (!cleaned.has(dir)) {
+      await clearPartials(dir);
+      cleaned.add(dir);
+    }
+    const { valid, existing } = await inspectModel(path, bytes, sha, signal);
+    if (!valid) {
+      requiredBytes += bytes;
+      pending.push({ path, relative, bytes, sha, existing });
     }
   }
+  return {
+    requiredBytes,
+    async provision(download: typeof fetch) {
+      const free = await NodeFSP.statfs(canonical);
+      if (free.bavail * free.bsize < requiredBytes)
+        throw new Error("Not enough space for Meetily’s local models.");
+      for (const model of pending) {
+        signal?.throwIfAborted();
+        await withDownloadProgress(signal, (transfer, progress) =>
+          downloadModel(
+            download,
+            model.path,
+            model.relative,
+            model.bytes,
+            model.sha,
+            model.existing,
+            transfer,
+            progress,
+          ),
+        );
+      }
+    },
+  };
 }
 
-// Get may fetch these pinned files only after the separate download notice.
 async function downloadModel(
   download: typeof fetch,
   path: string,
   relative: string,
   bytes: number,
   sha: string,
+  existing: NodeFS.Stats | null,
+  signal: AbortSignal,
+  progress: () => void,
 ) {
   const dir = NodePath.dirname(path);
   const free = await NodeFSP.statfs(dir);
@@ -147,13 +218,13 @@ async function downloadModel(
     throw new Error("Not enough space for Meetily’s local models.");
   const url = relative.startsWith(speech)
     ? "https://huggingface.co/buckets/zackriya/parakeet-tdt-0.6b-v3-onnx-bucket/resolve/"
-    : "https://huggingface.co/unsloth/Qwen3.5-4B-GGUF/resolve/main/";
+    : "https://huggingface.co/unsloth/Qwen3.5-4B-GGUF/resolve/e87f176479d0855a907a41277aca2f8ee7a09523/";
   const temp = NodePath.join(dir, ".download-" + NodeCrypto.randomUUID());
   const options = {
     credentials: "omit",
     referrerPolicy: "no-referrer",
     redirect: "manual",
-    signal: AbortSignal.timeout(900_000),
+    signal,
   } as const;
   let target = new URL(url + NodePath.basename(relative));
   let response = await download(target.href, options);
@@ -191,6 +262,7 @@ async function downloadModel(
       response.body,
       async function* (chunks) {
         for await (const chunk of chunks) {
+          if (chunk.byteLength) progress();
           size += chunk.byteLength;
           if (size > bytes)
             throw new Error("Meetily model exceeds its published size.");
@@ -199,6 +271,7 @@ async function downloadModel(
         }
       },
       output.createWriteStream(),
+      { signal },
     );
     if (size !== bytes || hash.digest("hex") !== sha)
       throw new Error("Meetily model verification failed.");
@@ -210,8 +283,28 @@ async function downloadModel(
       (await NodeFSP.realpath(dir)) !== dir
     )
       throw new Error("The model destination changed.");
-    // Publish without replacing any file, including one created during the transfer.
-    await NodeFSP.link(temp, path);
+    signal.throwIfAborted();
+    if (existing) {
+      // Keep the changed file under a distinct name. Never overwrite a replacement.
+      const current = await NodeFSP.lstat(path);
+      if (
+        current.dev !== existing.dev ||
+        current.ino !== existing.ino ||
+        current.ctimeMs !== existing.ctimeMs ||
+        current.nlink !== 1
+      )
+        throw new Error("The local model changed during repair.");
+      const backup = path + ".previous-" + NodeCrypto.randomUUID();
+      await NodeFSP.rename(path, backup);
+      try {
+        await NodeFSP.link(temp, path);
+      } catch (error) {
+        if (!(await meetilyModelStat(path))) await NodeFSP.rename(backup, path);
+        throw error;
+      }
+    } else {
+      await NodeFSP.link(temp, path);
+    }
   } finally {
     await output.close();
     const check = await meetilyModelStat(temp);
