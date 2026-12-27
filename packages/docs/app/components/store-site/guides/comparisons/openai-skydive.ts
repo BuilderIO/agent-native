@@ -122,14 +122,7 @@ export const openaiSkydive: GuideData = {
       miss: "**Its Linux edit was refused, and its read-back was wrong.** Background mode acts on elements only there, Friday croissants stayed 24, and it read back 18 (muffins) when asked for croissants.",
       takeaway:
         "Choose Freefall if you want many model choices with a plain consent screen, and you test its first edit on your own desktop before trusting it.",
-      quotes: [
-        {
-          text: "Speech recognition sometimes gets one word of a request wrong.",
-          emphasis: "gets one word of a request wrong",
-          source: "Freefall issue 3443",
-          href: "https://github.com/walidboulanouar/freefall/issues/3443",
-        },
-      ],
+      quotes: [],
     },
     {
       name: "Opensky",
@@ -137,14 +130,7 @@ export const openaiSkydive: GuideData = {
       miss: "**Its suggested local model failed every model step for us.** Qwen3-VL 2B replies broke the local call or came back unusable, and no spreadsheet cell changed.",
       takeaway:
         "Choose Opensky if you want built-in voice commands on Mac or Windows, or a local route you set up yourself, and you accept update downloads of about 130 to 190 MB.",
-      quotes: [
-        {
-          text: "The Open Sky tutorial panel remains at the bottom of the screen and won’t close, no matter what I click.",
-          emphasis: "won’t close, no matter what I click",
-          source: "Opensky issue 902",
-          href: "https://github.com/saadkamal/opensky/issues/902",
-        },
-      ],
+      quotes: [],
     },
     {
       name: "DeskDive",
@@ -152,14 +138,7 @@ export const openaiSkydive: GuideData = {
       miss: "**The local brain never finished a turn for us.** Every typed step stopped before acting on that machine, so no edit ever happened.",
       takeaway:
         "Choose DeskDive if you already drive a coding agent and want governed desktop hands, and you verify its first real edit yourself.",
-      quotes: [
-        {
-          text: "It doesn’t answer/click on Windows—meaning it doesn’t work.",
-          emphasis: "meaning it doesn’t work",
-          source: "DeskDive issue 365",
-          href: "https://github.com/lymvista/DeskDive/issues/365",
-        },
-      ],
+      quotes: [],
     },
     {
       name: "LocalDive",
@@ -167,14 +146,7 @@ export const openaiSkydive: GuideData = {
       miss: "**Wrong cells, reported done.** It selected unit-price cells instead of the quantity and claimed work finished with no value changed.",
       takeaway:
         "Choose LocalDive only if you want a fully local voice assistant and can check its first click yourself; both profiles we ran picked wrong cells.",
-      quotes: [
-        {
-          text: "It clicks the right spot and prints done, but the page stays the same.",
-          emphasis: "prints done, but the page stays the same",
-          source: "LocalDive issue 444",
-          href: "https://github.com/EschatiaLabs/localdive/issues/444",
-        },
-      ],
+      quotes: [],
     },
   ],
   questions: [
