@@ -352,7 +352,7 @@ export const word: GuideData = {
         id: "runs-on-linux",
         name: "Runs on Linux",
         values: ["unknown", "verified", "verified", "verified", "verified"],
-        note: "WordCraft, LibreOffice Writer, ONLYOFFICE and GenOffice Docs all have Linux versions.",
+        note: "WordCraft, LibreOffice Writer, ONLYOFFICE and GenOffice Docs all have Linux versions. The Linux guide we found covers older Office releases, so we couldn’t confirm whether Microsoft offers a current Word desktop app for Linux.",
         sources: [
           "",
           "https://github.com/storytold/wordcraft#readme",

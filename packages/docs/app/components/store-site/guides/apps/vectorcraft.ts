@@ -67,7 +67,7 @@ export const vectorcraft: AppGuide = {
     "text-styles-you-can-reuse":
       "Change a text style once to update every heading that uses it.",
     "export-artwork":
-      "VectorCraft exports SVG, PNG and PDF. Illustrator exports SVG and PDF; we haven’t confirmed PNG export in Illustrator.",
+      "Both apps can save SVG, PNG and PDF files.",
     "see-each-ink-before-printing":
       "Both preview individual inks before printing. In VectorCraft’s Separations Preview, cyan appears in shades of gray; we haven’t printed from it.",
     "pdf-x-files-for-printers":
@@ -160,11 +160,20 @@ export const vectorcraft: AppGuide = {
         {
           images: [
             {
-              label: "VectorCraft",
-              src: "/store-preview/guides/illustrator/vectorcraft-logo.webp",
-              alt: "VectorCraft 0.25.3 with a geometric mountain-and-sun logo selected and the Pathfinder panel open beside the artboard",
-              width: 1440,
-              height: 900,
+              label: "Separate shapes",
+              detail: "VectorCraft",
+              src: "/store-preview/guides/illustrator/vectorcraft-logo-before.webp?v=5d62a8b59f",
+              alt: "VectorCraft 0.25.3 zoomed to 200% on a geometric mountain logo with the yellow sun and green ridge selected as two separate objects and the Pathfinder tools shown on the right",
+              width: 1280,
+              height: 800,
+            },
+            {
+              label: "After Pathfinder",
+              detail: "VectorCraft",
+              src: "/store-preview/guides/illustrator/vectorcraft-logo-after.webp?v=69a5cdc145",
+              alt: "The same mountain logo in VectorCraft 0.25.3 after Pathfinder Minus Front cuts the sun out of the green ridge into a single notched path",
+              width: 1280,
+              height: 800,
             },
           ],
         },

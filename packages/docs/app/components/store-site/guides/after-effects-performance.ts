@@ -8,6 +8,8 @@ const limits =
   "We tested one project made of rectangles. It has no blur, text, video clips, pictures, masks, 3D or effects, so the result says nothing about those. We timed EffectCraft’s web edition in Chrome, not an app on the Mac. We didn’t compare picture quality. After Effects doesn’t show how it encodes the video, so we can’t say why the render took longer.";
 const source =
   "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/after-effects-effectcraft/README.md";
+const gradeNote =
+  "We timed After Effects against EffectCraft’s web edition in Chrome on a Mac. HyperFrames wasn’t in this test.";
 
 export const afterEffectsTrial: Trial = {
   platform: "mac",
@@ -15,12 +17,7 @@ export const afterEffectsTrial: Trial = {
   summary,
   method: method + " " + limits,
   source,
-  gradeNotes: {
-    "Adobe After Effects":
-      "We timed After Effects against EffectCraft’s web edition in Chrome on a Mac. HyperFrames wasn’t in this test.",
-    EffectCraft:
-      "We timed EffectCraft’s web edition in Chrome against After Effects on a Mac. HyperFrames wasn’t in this test.",
-  },
+  gradeNotes: { "Adobe After Effects": gradeNote, EffectCraft: gradeNote },
   images: [],
   runs: [
     {

@@ -39,6 +39,7 @@ export const figcraft: AppGuide = {
   choice: "A free, open-source alternative to Figma",
   reason:
     "FigCraft’s guides cover drawing a screen, linking it to the next one and handing measurements and code to a developer. You can design offline.",
+  hideOriginalGallery: true,
   slides: [
     clipSlide(figcraftCards),
     clipSlide(figcraftPrototype),
@@ -79,7 +80,7 @@ export const figcraft: AppGuide = {
       "FigCraft has measurements, notes and code, but not every Dev Mode tool. Figma’s full Dev Mode needs a Dev or Full seat.",
     ai: "Figma’s AI has a credit limit. Only FigCraft’s desktop app has the Agent tab for your own AI account, which we haven’t tried.",
     "own-ai":
-      "We couldn’t confirm whether Figma works with your own AI account. Only FigCraft’s desktop app lets you connect your own, and we haven’t tried it.",
+      "Figma lists AI models and credit limits, but the pages we checked don’t say whether you can connect your own AI account. Only FigCraft’s desktop app lets you connect your own, and we haven’t tried it.",
     "own-files":
       "Figma keeps your files on its servers, and you can save copies. FigCraft keeps ordinary files on your computer.",
     "open-figma":

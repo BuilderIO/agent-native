@@ -377,8 +377,8 @@
       "t": "**Lo poco que tienen que pensar en ello.**"
     },
     "rev:brave:rep:fb[0].miss": {
-      "h": "b948cf04d165",
-      "t": "**Menos anuncios e interrupciones.** Una persona se fue por los anuncios de la pantalla de bienvenida. Otra se encontró con más comprobaciones para demostrar que era humana."
+      "h": "dae81dbae291",
+      "t": "**Menos anuncios e interrupciones.** Una persona se fue por los anuncios de la pantalla de inicio. Otra se pasó a Firefox cuando empezó a ir lento."
     },
     "rev:brave:rep:fb[0].q[0].text": {
       "h": "897ae0565cdf",
@@ -435,6 +435,26 @@
     "rev:brave:rep:fb[1].q[2].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News, 2026"
+    },
+    "rev:brave:note:translate": {
+      "h": "dba28ca62172",
+      "t": "Chrome y Brave traducen páginas enteras sin necesidad de extensiones."
+    },
+    "rev:brave:note:profiles": {
+      "h": "ee3d1aa1ffdb",
+      "t": "Chrome permite que cada perfil tenga sus propios marcadores, contraseñas y extensiones. Brave ofrece lo mismo."
+    },
+    "rev:brave:note:tab-groups": {
+      "h": "f6a48833acc5",
+      "t": "Chrome y Brave los llaman grupos de pestañas."
+    },
+    "rev:brave:note:reading-list": {
+      "h": "24dd67cf4e2a",
+      "t": "Chrome y Brave tienen una lista de lectura independiente para guardar páginas y leerlas más tarde."
+    },
+    "rev:brave:note:private-windows": {
+      "h": "48a667389124",
+      "t": "Brave: con una ventana de Tor opcional."
     },
     "rev:brave:note:chrome-web-store-extensions": {
       "h": "5a26d8657cfa",

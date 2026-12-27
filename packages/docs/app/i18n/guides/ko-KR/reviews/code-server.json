@@ -489,8 +489,8 @@
       "t": "사람들은 **태블릿이나 브라우저에서 코딩하고**, 실제 작업은 다른 컴퓨터에서 실행하는 방식을 좋아해요. 직접 호스팅하는 사람도 많아요."
     },
     "rev:code-server:rep:fb[0].miss": {
-      "h": "6cf6a5636809",
-      "t": "**VS Code의 전체 확장 기능.** iPad 사용자는 키보드 단축키를 잃어버리거나 탭을 전환할 때 연결이 끊기기도 한다고 말합니다."
+      "h": "830c6d87f0d1",
+      "t": "**VS Code의 전체 확장 기능.** 휴대폰이나 iPad를 사용하는 사람들은 탭을 전환할 때 키보드가 제대로 작동하지 않거나 연결이 끊긴다고도 합니다."
     },
     "rev:code-server:rep:fb[0].q[0].text": {
       "h": "8bcdfe04abc5",
@@ -547,6 +547,10 @@
     "rev:code-server:rep:fb[1].q[2].source": {
       "h": "9fcfda51ebac",
       "t": "Hacker News, 2024년 4월"
+    },
+    "rev:code-server:note:open-source": {
+      "h": "f559a2c9264f",
+      "t": "VS Code (OSS)는 VS Code의 오픈 소스 핵심 코드로 만들어졌습니다. Microsoft에서 다운로드하는 앱에는 이 핵심 코드에 독점 구성 요소가 추가됩니다."
     },
     "rev:code-server:note:vscode-extensions": {
       "h": "b34a0b72c039",

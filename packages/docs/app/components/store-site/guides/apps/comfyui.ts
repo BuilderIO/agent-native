@@ -21,6 +21,7 @@ export const comfyui: AppGuide = {
     height: 1800,
     alt: "ComfyUI’s resize step beside the smaller butterfly photo",
   },
+  hideOriginalGallery: true,
   slides: [
     {
       src: "/store-preview/apps/comfyui-butterfly-2.webp",
@@ -62,7 +63,7 @@ export const comfyui: AppGuide = {
     "run-a-job-on-many-files-by-itself":
       "ComfyUI workflows export as JSON and can be automated through its API. Midjourney’s terms don’t allow automated input.",
     "works-on-any-computer":
-      "The Midjourney help pages we checked don’t say which computers or browsers its website supports. ComfyUI Desktop requires an Apple chip and at least 8 GB of memory on a Mac, with 16 GB recommended.",
+      "We couldn’t verify which computers can run Midjourney because the help pages we checked list no browser or system requirements. ComfyUI Desktop requires an Apple chip and at least 8 GB of memory on a Mac, with 16 GB recommended.",
     "work-offline":
       "With models downloaded to your computer, ComfyUI works offline. Midjourney renders on its own servers and requires an internet connection.",
   },

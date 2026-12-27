@@ -53,8 +53,8 @@
       "t": "Excalidraw es una pizarra gratuita con aspecto de dibujo a mano que convierte un diagrama de flujo breve en cuadros que puedes mover. Miro ofrece votaciones y un temporizador para talleres en sus planes de pago."
     },
     "rev:excalidraw:v.intro": {
-      "h": "d0e152876e35",
-      "t": "Excalidraw ofrece a sus invitados una pizarra compartida para hacer bocetos. Cuando termina la reunión, **¿cómo mantiene el dibujo editable** para la semana que viene?"
+      "h": "511fe3ff1409",
+      "t": "Cuando termine la sesión de pizarra de hoy, **¿cómo puede mantener el boceto editable** para que su equipo pueda retomarlo la semana que viene?"
     },
     "rev:excalidraw:v.good[0]": {
       "h": "4b5cfbc59391",
@@ -423,6 +423,10 @@
     "rev:excalidraw:rep:fb[1].q[3].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News, 2026"
+    },
+    "rev:excalidraw:note:from-text": {
+      "h": "c5aec573d83a",
+      "t": "Tanto Miro como Excalidraw convierten el texto Mermaid en un diagrama con formas que puede mover."
     },
     "rev:excalidraw:note:guests": {
       "h": "216894a7cf31",

@@ -37,6 +37,7 @@ export const t3: AppGuide = {
   },
   slides: [],
   originalLead: "/store-preview/guides/conductor/conductor-workspace.webp",
+  hideOriginalGallery: true,
   headline: "How does T3 Code look next to Conductor?",
   body: "**T3 Code puts the conversation first.** You can bring up changed files, a terminal or a browser as needed. Conductor gives each task a workspace with the changes and pull request beside the chat.",
   result:
@@ -50,7 +51,7 @@ export const t3: AppGuide = {
       "Conductor includes the agents. T3 Code can install Claude Code and Codex for you. You add OpenCode yourself.",
     "comment-lines": "Comments go back to the agent as instructions.",
     "agent-finished":
-      "T3 Code groups threads that are actively running in a Working section and returns them when they finish, fail, or need input. We haven\u2019t confirmed this in Conductor.",
+      "T3 Code groups threads that are actively running in a Working section and returns them when they finish, fail, or need input. Conductor\u2019s terms forbid automated data collection, so we couldn\u2019t read its documentation to check this.",
     "pull-requests":
       "Conductor adds a Checks page that shows what still blocks a merge. In T3 Code, you can comment on changed lines, send the comments back to the agent, then open and merge the pull request without leaving T3 Code.",
     "setup-scripts":

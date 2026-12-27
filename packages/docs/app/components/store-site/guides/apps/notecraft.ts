@@ -23,6 +23,10 @@ export const notecraft: AppGuide = {
     alt: "NoteCraft with two Hokusai prints, typed notes and “hang higher” written in red pen on one page",
   },
   slides: [
+    {
+      src: "/store-preview/guides/onenote/page-notecraft.webp",
+      alt: "A handwritten arrow and note beside a Hokusai print in NoteCraft.",
+    },
     clipSlide(notecraftChecklist),
     {
       src: "/store-preview/guides/onenote/checklist-notecraft.webp",

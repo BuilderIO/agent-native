@@ -279,7 +279,7 @@ export const dbdiagramIo: GuideData = {
         id: "self-host",
         name: "Run it on your own server",
         values: ["unknown", "verified", "verified"],
-        note: "You can run drawDB on your own server with Docker, without its paid features. Whether dbdiagram.io offers self-hosting could not be verified from its documentation. You can run ChartDB on your own server with Docker too.",
+        note: "You can run drawDB on your own server with Docker, without its paid features. We couldn’t confirm whether you can host dbdiagram.io yourself because the public code we found covers only the DBML tools. You can run ChartDB on your own server with Docker too.",
         sources: [
           "",
           "https://www.drawdb.app/pricing",

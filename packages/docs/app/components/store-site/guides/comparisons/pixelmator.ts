@@ -23,7 +23,7 @@ export const pixelmator: GuideData = {
         id: "crop",
         name: "Crop and straighten",
         values: ["unknown", "verified", "verified"],
-        note: "PhotoCraft can crop a photo and turn it by a small angle. In Compositor, you turn the photo with Transform, then crop it. We haven’t confirmed this in Pixelmator Pro.",
+        note: "PhotoCraft can crop a photo and turn it by a small angle. In Compositor, you turn the photo with Transform, then crop it. We had to stop the Mac session before we could check whether Pixelmator Pro can crop and straighten the same photo.",
         sources: [
           "",
           "https://github.com/robbietilton/Compositor/blob/v1.9.5/README.md?plain=1#L41-L47",
@@ -188,7 +188,7 @@ export const pixelmator: GuideData = {
         id: "make-images-from-text",
         name: "Create images from a description",
         values: ["unknown", "missing", "missing"],
-        note: "Pixelmator Pro's subscription version has a box for a description, but we didn't make an image with it. Neither free app can do this.",
+        note: "We only checked the description box in Pixelmator Pro’s subscription version, so we can’t say whether it produces an image. Neither free app can do this.",
         sources: [
           "",
           "https://github.com/robbietilton/Compositor#readme",
@@ -258,7 +258,7 @@ export const pixelmator: GuideData = {
         id: "ipad",
         name: "Edit on an iPad",
         values: ["unknown", "missing", "missing"],
-        note: "Apple has a user guide for Pixelmator Pro on the iPad. We only ran the Mac app, and we couldn’t confirm that the subscription covers the iPad.",
+        note: "We only used Pixelmator Pro on a Mac. The information we found about the iPad app didn’t say whether the subscription covers editing on an iPad.",
         sources: [
           "https://www.apple.com/pixelmator-pro/",
           "https://github.com/robbietilton/Compositor#readme",
