@@ -221,7 +221,16 @@ it("grades local video editing on the Mac and keeps Linux downloads separate", (
   const review = reviewFor("clips");
   assert(guide && review);
   const comparison = guideScores(guide);
-  expect(comparison.originalScores.performance).toBeNull();
+  // oracle-change: Loom now has its own recording trial. Cap still sets the editing grades.
+  expect(comparison.originalScores.performance).toBeCloseTo(52.02202, 4);
+  const recording = storeFieldwork("en-US", "loom")?.additionalTrials?.find(
+    (t) => t.apart,
+  );
+  assert(recording);
+  expect(speedScores(["Loom", "Agent-Native Clips"], recording)[1]?.score).toBe(
+    100,
+  );
+  expect(recording.gradeNotes?.Loom).toContain("Clips is ours");
   expect(comparison.rows.find((row) => row.app === "Cap")?.performance).toBe(
     100,
   );
