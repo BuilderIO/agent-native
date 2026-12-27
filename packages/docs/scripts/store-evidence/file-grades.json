@@ -266,7 +266,7 @@
       "PdfCraft": 10
     },
     "counts": {
-      "ONLYOFFICE Document Editor": "In our test on the same 23 PDFs, ONLYOFFICE’s saved copies all kept both page changes. The remaining pages matched the originals in two other programs. We give no letter, because we looked only at the first page and the small page previews in ONLYOFFICE and didn’t open the copies in Acrobat. PdfCraft’s copies were compared in both."
+      "ONLYOFFICE Document Editor": "23 of 23 PDFs kept the first page rotated and the second page removed. Before editing, the sample pages in 21 of 23 originals looked the same in ONLYOFFICE and Acrobat Pro. ONLYOFFICE showed a smaller State dropdown arrow on one form and two thin lines in place of one thick table divider on a slide. We haven’t verified the saved copies in Acrobat, so there’s no Compatibility grade."
     },
     "notes": {
       "PdfCraft": "10 of 23 documents passed with PdfCraft. 16 files had clear results. All 23 kept both page changes. In 10 the pages looked right, six failed, and for seven our AI readers couldn’t tell. Three were already PDFs, and we saved the other 20 as PDFs from their published presentations. All 23 were published by other people."
