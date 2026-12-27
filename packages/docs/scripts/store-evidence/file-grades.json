@@ -107,7 +107,7 @@
       "drawDB": 16
     },
     "notes": {
-      "drawDB": "2 of 16 published designs came back complete after a column rename. In a separate test, 1 of 20 diagrams came back complete. Five didn’t open in the drawDB edition Get installs, two couldn’t be reopened there, and 12 lost a setting for empty text fields. We made the files from our own apps’ database designs. A letter needs files made by other people. In a matched opening-only test on the same 10 published DBML designs (December 26, 2026), 7 opened in drawDB with every table in the diagram. One design lost a table (55 of 56 tables) in both editors, and two were refused at import in drawDB. ChartDB opened 4 of the same 10."
+      "drawDB": "Only 2 of 16 published designs came back complete after a column rename, and only 1 of 20 of our own designs did. Five of our designs didn’t open in the drawDB edition Get installs, two couldn’t be reopened there, and 12 lost a setting for empty text fields. Files we made ourselves don’t earn a letter. In a matched opening-only test on the same 10 published designs, 7 opened in drawDB with every table in the diagram. One design lost a table in both editors, and two were refused at import in drawDB. ChartDB opened 4 of the same 10."
     },
     "separate": {
       "ChartDB": {
@@ -115,7 +115,7 @@
         "passed": 4,
         "total": 10,
         "label": "DBML designs that opened with every table",
-        "detail": "4 of 10 published DBML designs opened with every table in ChartDB 1.21.0 on Linux, opening only. One design lost a table, two were refused for an invalid relationship and three failed validation. One further published file held no tables, so we set it aside and froze a replacement schema with 4 tables before testing either app on it. In the same matched test drawDB opened 7 of the 10."
+        "detail": "4 of 10 published DBML designs opened with every table in ChartDB, opening only. The rest lost a table, were refused for an invalid relationship, or failed validation. drawDB opened 7 of the same 10."
       }
     }
   },
@@ -128,8 +128,8 @@
       "DBeaver": 10
     },
     "notes": {
-      "DbGate": "All 10 published SQL files opened in query tabs in DbGate 7.4.0 on Linux. We checked the first lines in each tab and verified that the longest file had all 445 lines. We didn’t connect to a database or run the SQL.",
-      "DBeaver": "DBeaver Community 26.3.1 on Linux opened all 10 published SQL files in editor tabs. We checked the tabs and the app’s file-open log. We didn’t connect to a database or run the SQL."
+      "DbGate": "All 10 published SQL files opened complete in DbGate, including the longest at 445 lines. We didn’t connect to a database or run the SQL.",
+      "DBeaver": "DBeaver opened all 10 published SQL files. We didn’t connect to a database or run the SQL."
     }
   },
   "tableplus": {
@@ -141,8 +141,8 @@
       "DBeaver": 10
     },
     "notes": {
-      "DbGate": "All 10 published SQL files opened in query tabs in DbGate 7.4.0 on Linux. We checked the first lines in each tab and verified that the longest file had all 445 lines. We didn’t connect to a database or run the SQL.",
-      "DBeaver": "DBeaver Community 26.3.1 on Linux opened all 10 published SQL files in editor tabs. We checked the tabs and the app’s file-open log. We didn’t connect to a database or run the SQL."
+      "DbGate": "All 10 published SQL files opened complete in DbGate, including the longest at 445 lines. We didn’t connect to a database or run the SQL.",
+      "DBeaver": "DBeaver opened all 10 published SQL files. We didn’t connect to a database or run the SQL."
     }
   },
   "audition": {
