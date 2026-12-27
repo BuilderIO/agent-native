@@ -40,7 +40,7 @@ export const wisprFlow: GuideData = {
           "https://github.com/cjpais/Handy",
           "https://github.com/OpenWhispr/openwhispr",
         ],
-        note: "Wispr Flow formats with the app and textbox around your words. Hex runs output through cleanup steps you choose; in our Mac file test its default output kept filler words and turned a spoken new-paragraph instruction into comma text. OpenWhispr documents an AI cleanup pass. Handy's maker describes plain transcription. On a rented Mac on December 26, 2026, Handy 0.10.3 transcribed the first made-up recording offline with Whisper Small and returned the same words as Hex, with numbers and dates reformatted. That was a file test, not microphone dictation. Our Linux dictation test is still to come, so the rest follows maker documentation.",
+        note: "Wispr Flow formats with the app and textbox around your words. Hex runs output through cleanup steps you choose; in our Mac file test its default output kept filler words and turned a spoken new-paragraph instruction into comma text. OpenWhispr documents an AI cleanup pass. Handy's maker describes plain transcription. On a rented Mac on December 26, 2026, Handy 0.10.3 transcribed the first made-up recording offline with Whisper Small and returned the same words as Hex, with numbers and dates reformatted. That was a file test, not microphone dictation. OpenWhispr 1.12.8's Mac app passed signature and notarization checks in private Store testing on December 26, 2026, with no Gatekeeper result because assessments were already off on that Mac, and no dictation test. Our Linux dictation test is still to come, so the rest follows maker documentation.",
       },
       {
         id: "vocabulary",

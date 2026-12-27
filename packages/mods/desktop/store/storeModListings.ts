@@ -375,7 +375,7 @@ export const localWebModListings: readonly LocalWebModListing[] = [
     promoId: "graphviz-trace-branch",
     name: msg("Trace branch"),
     summary: msg(
-      "Right-click any rendered node to dim unreachable nodes without rewriting your DOT source. Press Escape to clear.",
+      "See which nodes a chosen node can never reach, without rewriting your DOT source.",
     ),
   },
   {
@@ -384,7 +384,7 @@ export const localWebModListings: readonly LocalWebModListing[] = [
     promoId: "graphviz-shortest-route",
     name: msg("Shortest route"),
     summary: msg(
-      "Right-click a start node, click a destination, and see the route with the fewest edges highlighted.",
+      "See the route with the fewest edges between two nodes.",
     ),
   },
   {

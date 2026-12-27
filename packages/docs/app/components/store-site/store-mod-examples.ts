@@ -147,14 +147,14 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
       "Blink compare alternates your Select and Candidate in one pane at the same pan and zoom, so small differences catch your eye.",
     heading: "Judge focus at 100% while the shots alternate", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "Choose View → Zoom 100% and watch one rocky edge. If it looks soft in only one of the shots, the label tells you which one. The Select here is a black-and-white copy of the same photo. Judge the edge by its detail, because the shots also differ in color.",
+      "Choose View → Zoom 100% (or double-click the photo) and watch one rocky edge. Because the Select here is a black-and-white copy of the same photo, judge the edge by its crispness rather than the color shift.",
   },
   "lightcraft-focus-peaking": {
     intro:
       "Focus peaking draws amber marks over the sharpest edges of a photo in the Loupe, so you can see where to check focus.",
     heading: "Compare two takes without counting amber", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "Compare the same tree edge in both photos at 100%. Each photo gets its own marks over up to about 8% of the frame, so more amber doesn’t mean a sharper shot. “No sharp edges found” means no edge met the threshold.",
+      "Because each photo is judged against its own sharpest edges, even a soft take can light up with amber. Use the marks to find the same tree edge in both shots, then zoom to 100% to judge which one is truly crisp.",
   },
   "opendaw-strip-silence": {
     intro:
@@ -168,7 +168,7 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
       "Smooth brush rounds out the bends in quick freehand strokes, especially with a small brush.",
     heading: "Trace the curve of the coast", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "With a small hard brush at 10% smoothing, draw a quick curve along the coast. Undo the stroke, then redo it. Compare the bends with the same stroke drawn without Smooth brush.",
+      "With a small hard brush at 10% smoothing, draw a quick curve along the coast. Undo the stroke, then redo it.",
   },
   "photocraft-check-fringes": {
     intro:
@@ -277,9 +277,9 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
   "openpencil-simulate-colorblindness": {
     intro:
       "Switch between four color vision simulations while keeping your original artwork and exports unchanged.",
-    heading: "Check a calendar without relying on color", // i18n-ignore: English exercise, gated by modExample.
+    heading: "Do the flowers still stand out?", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "In a booking calendar, make available dates blue and selected dates yellow. Try Tritanopia. Can you find the selected date at a glance? Add a ring around that date and try again in Achromatopsia to see whether the ring alone makes the selection clear.",
+      "In the BLOOM poster, the red flowers and green leaves look closer in color when the preview switches on. If the petals blend into the leaves, try a lighter outline and compare again.",
   },
   "openpencil-spacing-guides": {
     intro:
@@ -293,13 +293,13 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
       "Stress test text expands words in a temporary copy while preserving prices and line breaks.",
     heading: "Check a price next to a longer label", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "Put “Annual membership” beside “$120” in a narrow checkout row. In the copy, the words grow while the price stays $120. If the label runs into the price, reserve a column for the amount and let the label wrap. Check the row below for overlap.",
+      "In a checkout row, “Annual membership” gets longer while “$120” stays the same. If the two overlap, give the price its own column and leave room for the label to wrap.",
   },
   "ghostty-tag-agent": {
     intro: "Ask about a terminal error without leaving the prompt.",
     heading: "Read the command before running it", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "Your dev server can’t use port 3000. Ask @claude to change the port, then press Command-R and ask for 3002 instead. Check the new command before you press Return.",
+      "Your dev server can’t use port 3000. Ask @claude to change the port, then press Command-R and ask for 3002 instead.",
   },
   "ghostty-toggle-tabs": {
     intro:
@@ -318,7 +318,7 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
   "vscode-peel-stack": {
     heading: "Go through a branch one commit at a time", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "Open your project folder and enter main..HEAD. Each commit becomes a layer. Click one to see its own changes, including lines that a later commit replaced.",
+      "In your project folder, run Git: Peel the Stack on main..HEAD to turn each commit along first-parent history into a layer, then click any commit to inspect it on its own.",
   },
   "squoosh-crop-freely": {
     intro:

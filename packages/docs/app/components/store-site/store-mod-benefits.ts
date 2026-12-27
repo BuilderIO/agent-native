@@ -305,19 +305,21 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   "lightcraft-focus-peaking": {
     intro: "See **where to zoom in** to check the focus of a photo.",
     points: [
-      "Amber marks pick out sharp edges in the Loupe preview without changing the photo.",
-      "Each photo is judged against its own edges. Even a soft shot can light up, so compare the same detail at 100%.",
+      "Amber marks pick out sharp edges in the Loupe preview and follow your pan and zoom without changing the photo or exports.",
+      "If a flat or very soft shot has no strong edges, a label tells you no sharp edges were found.",
     ],
-    howTo: "In the Loupe, choose View → Loupe Overlay → Focus Peaking.",
+    howTo:
+      "In the Loupe, choose View → Loupe Overlay → Focus Peaking. Press Escape to turn the overlay off.",
   },
   "lightcraft-blink-compare": {
     intro:
       "**Spot small differences in focus or exposure** by alternating two photos in the same spot.",
     points: [
       "Both photos share the same zoom and position, so you can compare one edge without moving your eyes.",
-      "A label tells you whether you’re looking at the Select or the Candidate.",
+      "A label tells you whether you’re looking at the Select or the Candidate, and clicks won’t rate, flag or edit either photo while it runs.",
     ],
-    howTo: "In Compare, choose View → Before/After → Blink Compare.",
+    howTo:
+      "In Compare, choose View → Before/After → Blink Compare. Press Escape to return to the side-by-side view.",
   },
   "dbeaver-copy-mermaid": {
     intro:
@@ -642,23 +644,23 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "Choose Event → Strum chords in the MIDI editor. Choose Apply strum to commit the change or press Escape to cancel.",
   },
   "notecraft-show-backlinks": {
-    intro: "**See where you’ve mentioned a page** elsewhere in your notebooks.",
+    intro:
+      "See **which notes link to the current page** across your open notebooks.",
     points: [
-      "Read the referring paragraph to see why you linked to the page, then jump back to that paragraph.",
-      "The list covers local links across open notebooks and leaves out web links.",
+      "Read a preview of each paragraph in the side panel. Select one to open the source page at that paragraph.",
+      "NoteCraft lists local links only. It skips web links and plain mentions of a page title.",
     ],
     howTo:
-      "Right-click a page in the notebook tree or a paragraph on the canvas and choose Show backlinks.",
+      "Right-click a page in the notebook tree or a paragraph on the page and choose Show backlinks.",
   },
   "notecraft-find-broken-links": {
-    intro:
-      "**Find links to missing notebook pages** before you share your notes.",
+    intro: "Before sharing your notes, **find local links that won’t open**.",
     points: [
-      "You can check one page or section, a notebook or all open notebooks and jump to a link that needs repair.",
-      "The scan doesn’t create pages or check external websites.",
+      "NoteCraft flags missing targets and links that point outside your notebooks. It skips web links.",
+      "Select a result to jump to the paragraph that needs a fix. The check leaves your notes unchanged and creates no pages.",
     ],
     howTo:
-      "Open notebook search, choose the area to check and select Find broken links.",
+      "Open notebook search, choose how much to check, from one page to all open notebooks, and select Find broken links.",
   },
   "opendesign-comments": {
     intro:
@@ -888,9 +890,9 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "Send a research tab away until tomorrow morning and **have it back in its workspace when you are ready for it**.",
     points: [
-      "Choose Tomorrow 9 AM, Next week, or a custom date and time, and the tab leaves your workspace until it is due.",
+      "Choose Later today, Tomorrow 9 AM, Next week, or a custom date and time.",
       "If you need the page sooner, find it in the snoozed list and choose Wake now.",
-      "An overdue tab reopens when Zen next starts, restoring its workspace session when it can. Save form entries before snoozing, and remember only an active, unpinned web page can be snoozed, to a time in the future.",
+      "Works on an active, unpinned web page for any future time.",
     ],
     howTo:
       "Open Snooze tabs on the page you want to revisit and pick when it should come back.",
@@ -1111,7 +1113,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "**Catch a Reply All that quietly picked up a new, external or lookalike recipient** before you send it.",
     points: [
-      "Recipients added since the previous reply are highlighted alongside external domains and lookalike addresses.",
+      "Compares your To, Cc and Bcc lines against the previous message in the thread.",
       "Remove an unexpected recipient in one click from the inline strip, with Undo remove to bring it back.",
       "Close the strip or press Esc to dismiss the check and return to the normal compose bar.",
     ],
@@ -1361,12 +1363,12 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "**Compare rectangular billet and round bar stock for a solid before you cut it**, including how much material each option wastes.",
     points: [
-      "Set machining allowance per side and choose auto best-yield or a specific turning axis, X, Y or Z.",
-      "Round dimensions up to standard stock increments to see exact blank volume, chips removed and material yield percentage per solid.",
+      "Set a per-side machining allowance and let Auto pick the best-yield turning axis or lock it to X, Y or Z.",
+      "Switch between Exact dimensions and Standard stock increments to compare blank volume, material removed and yield percentage, then click Copy report if you need the numbers.",
       "Closing the window makes no changes to your design or undo history.",
     ],
     howTo:
-      "Open Inspect → Stock → Blanks on a closed solid, set the allowance and axis, and press Esc or Close to dismiss it.",
+      "Open Inspect → Stock → Blanks on a closed solid, and press Esc or Close when you’re done.",
   },
   "presenton-comments": {
     intro:
@@ -1444,34 +1446,35 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "openpencil-simulate-colorblindness": {
     intro:
-      "**Preview your design as it appears with different color vision**, so color-only distinctions become visible before you ship.",
+      "Use four color vision simulations to **spot colors that may be hard to tell apart**.",
     points: [
-      "You preview your design under Protanopia, Deuteranopia, Tritanopia or Achromatopsia, so red and green lines that merge into similar olive and brown shades stand out before you ship.",
-      "You can switch between vision types and choose Normal to bring the colors back.",
-      "The preview changes only how the canvas looks, so fills, strokes, swatches and exports stay untouched.",
+      "Choose Protanopia, Deuteranopia, Tritanopia or Achromatopsia.",
+      "The preview applies only to the current document while it’s open.",
+      "Only the canvas view changes. Fills, strokes, swatches and exports keep their original colors.",
     ],
     howTo:
-      "Choose View → Color vision and pick a vision type. Choose Normal to restore the original view.",
+      "Choose View → Color vision and pick a simulation. Choose Normal to restore the original view.",
   },
   "openpencil-spacing-guides": {
     intro:
-      "**See the exact pixel gap between neighboring shapes**, with the odd one out flagged before you nudge anything.",
+      "**Spot uneven spacing** in a row of buttons or a column of cards without moving anything.",
     points: [
-      "You select neighboring shapes and read the exact pixel gap between each pair before you move anything.",
-      "Matching gaps show gray labels, and when most gaps match, the one that differs shows in red so you can see which shape is out of place.",
-      "Press Escape or clear the selection to hide the measurements; nothing moves until you move it.",
-      "This works on freely positioned sibling layers in a row or column, or on the layers inside a frame.",
+      "Labels show the gap in pixels between each pair of neighbors.",
+      "If more than half the gaps match, the others turn red. If there’s a tie, all the labels stay gray.",
+      "Use this on layers you position by hand. It doesn’t measure gaps in auto layout.",
+      "Press Escape or clear the selection to hide the measurements.",
     ],
     howTo:
-      "Select the shapes together and choose View → Compare gaps, or press Alt+Shift+R. Press Escape to hide the measurements.",
+      "Select two or more layers with the same parent, or a frame with at least three visible layers. Choose View → Compare gaps or press Alt+Shift+R.",
   },
   "openpencil-stress-test-text": {
     intro:
-      "**See whether your layout survives longer translated labels**, using a temporary copy stretched by about 35% with accented text.",
+      "**Spot labels that might get cut off** before you send a design for translation.",
     points: [
-      "You put accented, longer text (about 35% longer) onto a temporary copy of your frame, so clipped buttons, extra wrapped lines and spacing shifts show up before real translations arrive.",
-      "Only the copy changes, so the comparison stays out of saved files, exports and undo history.",
-      "Press Escape or use the same command to dismiss it, and editing the document or switching pages clears it too.",
+      "OpenPencil places a temporary copy beside your frame. It accents and repeats letters to make the text about 35% longer.",
+      "Compare the two frames for clipped button labels, extra lines and shifts in spacing.",
+      "The copy stays out of saved files, exports and undo history.",
+      "Press Escape or run the command again to dismiss the copy. Editing the design or switching pages also clears it.",
     ],
     howTo:
       "Select one frame and choose Text → Stress test text, or press Alt+Shift+T.",
@@ -1537,11 +1540,11 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     points: [
       "Clicking a name highlights the files that use it on added lines, although comments and unrelated names spelled the same way match too because the check reads text only.",
       "You can mark files reviewed and step to the next unreviewed one without returning to the map each time, and you save a note before switching files or the draft is lost.",
-      "Clicking a tile opens that file's diff, and when the newer side is checked out with no uncommitted changes, a fix you save there edits the real file in your checkout.",
+      "When the newer side of a local comparison is checked out with no uncommitted changes, a fix you save in the diff edits the real file in your checkout.",
       "An LCOV coverage report from one test on the newer commit can color lines by whether a test ran them.",
     ],
     howTo:
-      "Choose Pull Request Map: Open Comparison in the Command Palette, paste a public pull request address or enter revisions such as main...HEAD, then open the comparison. With Canvas off, choose Pull Request Map: Toggle Map from the palette. Press Option-Command-R to mark a file reviewed.",
+      "Choose Pull Request Map: Open Comparison in the Command Palette, paste a public pull request address or enter revisions such as main...HEAD, then choose Map to view the tiles.",
   },
   "vscode-peel-stack": {
     intro:
@@ -1597,7 +1600,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "Check every suggested command first, since terminal text can mislead and one command can still damage files.",
     ],
     howTo:
-      "Type @claude or @codex with your question at an empty prompt and press Return, then press Return again only after checking the suggested command. Press Command-R to ask for a change instead.",
+      "Type @claude or @codex with your question at an empty prompt and press Return, then press Return again only after checking the suggested command.",
   },
   "ghostty-toggle-tabs": {
     intro:
@@ -1609,7 +1612,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "It watches only the Ghostty process and reads no scrollback, clipboard, or tab titles.",
     ],
     howTo:
-      "Visit two tabs in one Ghostty window, then press Command-B to switch to the previous tab and press Command-B again to switch back.",
+      "Visit two tabs in the same Ghostty window, then use Command-B to flip between them.",
   },
   "vectorcraft-compare-gaps": {
     intro:
@@ -1715,13 +1718,13 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "ghostty-natural-language-terminal": {
     intro:
-      "**Press Command-I in Ghostty**, describe the command you want in plain language, and review a one line suggestion before it reaches your prompt. Nothing is inserted until you choose Insert.",
+      "**Describe a shell command in plain language in Ghostty** and review a one-line suggestion before it reaches your prompt. Nothing is inserted until you choose Insert.",
     points: [
       "Only the words you typed are sent with the request, so scrollback, selection, clipboard, command history and working directory stay on your machine.",
       "Insert pastes the command without running it and sends no Return, and this works with Ghostty on macOS based on version 1.4.0. Review the whole line before running anything, because whichever program is active in the pane receives the pasted text.",
     ],
     howTo:
-      "Press Command-I in a Ghostty pane, describe the command and review the suggestion. Choose Insert to paste it at your prompt, or press Escape to dismiss.",
+      "Press Command-I in Ghostty, type what you want, and choose Insert to paste it at your prompt or press Escape to dismiss.",
   },
   "openslide-agent-mentions": {
     intro:
@@ -2017,16 +2020,13 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "Choose Review → Find repeats. Use Previous and Next to compare matches, then press Esc to return to your original selection.",
   },
   "wordcraft-check-acronyms": {
-    intro:
-      "List short uppercase terms whose first use has no matching spelled-out form in adjacent parentheses. Select a result to **jump to that first use and review it in context**.",
+    intro: "Spot **acronyms you use before spelling them out**.",
     points: [
-      "Recognizes definitions in either order, such as service level agreement (SLA) and SLA (service level agreement).",
-      "Only the first use of each term is listed, and all-caps lines such as headings are skipped.",
-      "Review each suggestion in context, because only a definition in adjacent parentheses counts as spelled out.",
-      "No edits are made, and Escape restores your original selection.",
+      "WordCraft flags the first API even if you explain it later. It recognizes both “application programming interface (API)” and “API (application programming interface)” at first use.",
+      "It checks short uppercase terms in the document body and skips all-caps paragraphs of two or more words. Definitions without parentheses can still trigger a warning.",
     ],
     howTo:
-      "Choose Review → Check acronyms, then select a result or use Previous and Next to highlight its first use. Press Escape to return to your original selection.",
+      "Choose Review → Check acronyms. Select a result to highlight it without changing the text, then press Esc to restore your selection.",
   },
   "filmcraft-copy-chapters": {
     intro:
@@ -2043,22 +2043,19 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "**Zoom in on each click in a screen recording**, so viewers can see what you’re pointing at.",
     points: [
-      "You see the numbered click path before you apply it. The zooms stay as Scale and Position keyframes you can edit in Motion, and one undo removes them all.",
-      "Paste CSV rows as seconds,x,y with the header optional, with x and y from 0 to 1 starting at the top left. Use up to 500 clicks at least 0.1 seconds apart.",
-      "The clip must be the only selected video clip on an unlocked track, with Motion enabled, Uniform Scale on, and no existing Scale or Position keyframes.",
-      "Choose a zoom from 110% to 250%, then select Add keyframes.",
+      "Preview the numbered click path before applying. Each zoom becomes editable Scale and Position keyframes in Motion, and one undo removes them all.",
+      "Each CSV row is seconds,x,y (with x and y from 0 to 1, starting at the top left), up to 500 clicks.",
+      "Works only on a clip with Motion enabled, Uniform Scale on, and no existing Scale or Position keyframes.",
     ],
     howTo:
-      "Select one unlocked video clip, choose Zoom clicks in the Timeline panel menu, paste the CSV and select Add keyframes, or press Escape to cancel.",
+      "Select one unlocked video clip, open Zoom clicks in the Timeline panel menu, paste your click CSV, pick a zoom level and select Add keyframes (or Escape to cancel).",
   },
   "effectcraft-find-gaps": {
     intro:
       "**Find stretches where nothing is on screen**, before you render. Select one to jump to its first frame.",
     points: [
-      "Each result in the work area shows the frame range and how many frames are empty.",
-      "The check follows layer timing plus enabled and solo switches only. It does not inspect pixels or opacity, so a fully transparent layer still counts as covering its frames.",
-      "Guide, adjustment and environment layers do not count as visual coverage.",
-      "No edits are made, and Escape restores the original playhead position.",
+      "Each result in the work area shows the frame range and how many frames are empty, without changing your composition.",
+      "Checks layer timing plus enabled and solo switches only (not pixels or opacity), and ignores guide, adjustment and environment layers.",
     ],
     howTo:
       "Right-click the work area bar in the timeline and choose Find gaps, then step through results with Previous and Next. Press Escape to return to your original playhead position.",
@@ -2067,35 +2064,33 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "**Find the crowded moments in an animation**, where several layers are on screen at once. Select one to jump straight to it.",
     points: [
-      "Each result in the work area shows where at least two layers overlap, how many there are and their names.",
-      "Spans are ranked by simultaneous layer count, with ties in time order, so the first result is the peak.",
-      "This measures layer timing only. It does not inspect pixels or opacity.",
-      "No edits are made, and Escape restores the original playhead position.",
+      "Ranks work-area spans with at least two overlapping layers from busiest first (ties in time order) and lists each layer’s name, without changing your composition.",
+      "Measures layer timing plus enabled and solo switches only (not pixels or opacity), and ignores guide, adjustment and environment layers.",
     ],
     howTo:
       "Right-click the work area bar in the timeline and choose Find busy frames, then step through results with Previous and Next. Press Escape to return to your original playhead position.",
   },
   "texturecraft-check-seams": {
     intro:
-      "**Rank the worst wrap seams in a texture before it tiles visibly**. Opposite edges of a composed channel are compared with nearby interior gradients, read-only, with no change to your project.",
+      "**Rank the worst wrap seams in a texture before it tiles visibly**, by comparing opposite channel edges against nearby interior gradients.",
     points: [
-      "You see seams ranked worst first, with where each one sits and how bad its jump is compared with the nearby gradient, so you fix the worst wrap first.",
-      "You click a row to highlight the matching edge pair on the 2D UV view.",
-      "You see up to 8 hotspots for the active set channel, and press Esc to clear all markers.",
+      "Each ranked seam shows where the jump sits and how steep it is, so you can fix the most visible break first.",
+      "Click any row to highlight the matching edge pair on the 2D UV view (up to 8 hotspots per channel).",
+      "The check is read-only and leaves your project unchanged; pressing Esc clears every marker.",
     ],
     howTo:
-      "Open a project, then choose Viewport → Check Seams and switch channels. Click a ranked row to jump to its markers, and press Esc to close.",
+      "With a project open, choose Viewport → Check Seams and switch channels to inspect each map.",
   },
   "texturecraft-budget-maps": {
     intro:
-      "**Estimate delivery graphics memory for every texture set and channel before you ship**. Compare full and half resolution under different pixel formats, with or without mip levels.",
+      "**Estimate delivery graphics memory for every texture set and channel before you ship**, comparing full and half resolution side by side.",
     points: [
-      "You see totals by set and channel, including non-square and UDIM tile sets.",
-      "You switch BC7/BC5/BC4, 8-bit, 16-bit float, or each channel's storage format, and toggle the exact mip chain to 1x1.",
-      "Compare against an optional memory budget cap. Figures are estimates and the project is unchanged.",
+      "Totals cover every texture set and channel, including non-square and UDIM tile sets.",
+      "Switch between GPU compressed (BC7/BC5/BC4), 8-bit, 16-bit float or each channel’s storage format, and include or skip the mip chain down to 1×1.",
+      "Check totals against an optional memory budget cap. Figures are estimates and leave your project unchanged.",
     ],
     howTo:
-      "Open File → Budget Maps with a project open. Switch pixel format profiles and the mip toggle, then compare full and half resolution totals. Press Esc to close.",
+      "With a project open, choose File → Budget Maps, then click Copy budget if you need the breakdown or press Esc to close.",
   },
   "pireel-import-captions": {
     intro:
