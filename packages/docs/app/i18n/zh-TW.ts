@@ -1421,6 +1421,14 @@ const messages = {
     terms: "條款",
   },
   feedback: {
+    gradeRule:
+      "至少有 3 則親身使用心得才評分。3 至 9 則屬於小樣本。少於 3 則時，使用者意見不計入總分。",
+    fileRule:
+      "我們使用他人發布的檔案。若找不到該格式的公開專案，我們會在原始應用程式中自行建立十個專案並註明。",
+    smallSample: "小樣本",
+    noPublic: "尚無公開評論",
+    onlyOne: "目前僅有 1 則公開評論",
+    onlyTwo: "目前僅有 2 則公開評論",
     label: "意見回饋",
     placeholder: "告訴我們怎樣能讓這些檔案更好。",
     title: "使用者對以下應用程式的看法： {{name}}",
@@ -1442,7 +1450,6 @@ const messages = {
     mobileReports:
       "這 {{total}} 則心得中有 {{mobile}} 則來自 iPhone 和 iPad 版使用者。",
     noneFound: "我們沒有找到可供評分的親身使用心得。",
-    threeRecent: "我們只找到三則近期的親身使用心得，不足以評分。",
     designSearch:
       "我們沒有找到 Agent-Native 團隊以外的使用者近期分享的親身使用心得。",
     noReports: "此樣本中沒有計入任何使用者貼文。",

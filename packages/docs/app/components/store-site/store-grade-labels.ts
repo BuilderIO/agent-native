@@ -49,6 +49,18 @@ export function gradeTextCopy(t: Translator): GradeTextCopy {
         : gradeStatusLabel(status),
   };
 }
+export function feedbackSample(count: number, t: Translator) {
+  if (count < 3)
+    return t(
+      count === 0
+        ? "feedback.noPublic"
+        : count === 1
+          ? "feedback.onlyOne"
+          : "feedback.onlyTwo",
+    );
+  const reports = t("feedback.reportsCount", { total: count });
+  return count < 10 ? reports + " · " + t("feedback.smallSample") : reports;
+}
 export function gradeSampleLabel(
   item: GradeValue,
   english: boolean,

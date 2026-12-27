@@ -68,6 +68,85 @@ export const chatgpt: GuideData = {
         },
       ],
     },
+    {
+      graded: true,
+      apart: true,
+      fullGroup: true,
+      platform: "mac",
+      plannedRounds: 7,
+      scope: "Draft editing · Seven rounds on one Mac · December 27, 2026",
+      summary:
+        "Gemini opened slightly sooner and cleared the draft faster. Open WebUI replaced it in 0.46 seconds against 7.05 seconds in Gemini. We timed the editors, not AI answers.",
+      method:
+        "We used signed-out Gemini over the internet and Open WebUI 0.14.3 on the same M4 Mac with its server already running. We used Chrome 159. Signed-out Gemini cut off drafts at 32,000 characters, so we used the same 28,900-character log in both apps. We sent nothing. Pasting took less than a second in both apps by the middle time, so we replaced it with clearing the draft. Gemini’s paste times varied from 0.30 to 1.41 seconds. Because the times varied, we decided before round four to run seven rounds and kept them all. Gemini’s opening times varied by 59.7%, replacement by 105.7% and clearing by 23.6%. One replacement took 0.35 seconds and the other six took 6.9 to 7.8 seconds. Google showed three layouts. We don’t know why the times differed.",
+      gradeNotes: {
+        Gemini:
+          "We tested the signed-out website against Open WebUI running on the same Mac. This measures editing a draft, not how fast answers arrive.",
+        "Open WebUI":
+          "The main table uses Open WebUI’s separate test against Jan.",
+      },
+      source:
+        "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/chatgpt-chat/gemini.md",
+      images: [],
+      runs: [
+        {
+          app: "Gemini",
+          tasks: [
+            {
+              task: "Open the editor ready to type",
+              ms: [
+                1302.584, 2088.629, 1366.605, 1855.36, 1316.818, 1304.948,
+                1305.604,
+              ],
+              rounds: [1, 2, 3, 4, 5, 6, 7],
+            },
+            {
+              task: "Replace the whole draft",
+              ms: [
+                7055.121, 7795.408, 345.616, 7072.009, 7018.237, 6902.809,
+                7046.784,
+              ],
+              rounds: [1, 2, 3, 4, 5, 6, 7],
+            },
+            {
+              task: "Clear the whole draft",
+              ms: [
+                151.447, 146.931, 130.151, 152.503, 150.889, 165.873, 158.874,
+              ],
+              rounds: [1, 2, 3, 4, 5, 6, 7],
+            },
+          ],
+        },
+        {
+          app: "Open WebUI",
+          tasks: [
+            {
+              task: "Open the editor ready to type",
+              ms: [
+                1519.282, 1487.225, 1461.686, 1535.543, 1490.6, 1506.148,
+                1454.054,
+              ],
+              rounds: [1, 2, 3, 4, 5, 6, 7],
+            },
+            {
+              task: "Replace the whole draft",
+              ms: [
+                467.633, 461.348, 460.727, 439.365, 448.34, 447.637, 455.242,
+              ],
+              rounds: [1, 2, 3, 4, 5, 6, 7],
+            },
+            {
+              task: "Clear the whole draft",
+              ms: [
+                1554.101, 1518.289, 1534.556, 1510.512, 1518.526, 1535.874,
+                1547.973,
+              ],
+              rounds: [1, 2, 3, 4, 5, 6, 7],
+            },
+          ],
+        },
+      ],
+    },
   ],
   grid: {
     apps: ["ChatGPT", "Open WebUI", "Jan", "Gemini"],

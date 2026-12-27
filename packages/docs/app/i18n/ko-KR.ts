@@ -1530,6 +1530,14 @@ const koKR = {
     terms: "약관",
   },
   feedback: {
+    gradeRule:
+      "직접 사용한 사람의 후기가 3건 이상이면 등급을 매깁니다. 3~9건은 소규모 표본입니다. 3건 미만이면 종합 점수에서 제외합니다.",
+    fileRule:
+      "다른 사람이 공개한 파일을 사용합니다. 해당 형식의 공개 프로젝트가 없으면 원래 앱에서 직접 10개를 만들고 그 사실을 밝힙니다.",
+    smallSample: "소규모 표본",
+    noPublic: "아직 공개 리뷰 없음",
+    onlyOne: "아직 공개 리뷰 1건뿐",
+    onlyTwo: "아직 공개 리뷰 2건뿐",
     label: "피드백",
     placeholder: "이 문서를 더 좋게 만들 방법을 알려주세요.",
     barPositive: "긍정적",
@@ -1552,8 +1560,6 @@ const koKR = {
     mobileReports:
       "후기 {{total}}개 중 {{mobile}}개는 iPhone 및 iPad 앱에 관한 내용입니다.",
     noneFound: "등급을 매길 수 있는 실제 사용 후기를 찾지 못했습니다.",
-    threeRecent:
-      "최근 직접 사용한 후기가 세 건뿐이라 등급을 매기기에 부족했습니다.",
     designSearch:
       "Agent-Native 팀 외부에서 직접 사용한 최근 후기는 찾지 못했습니다.",
     noReports: "이 표본에서 집계된 후기가 없습니다.",

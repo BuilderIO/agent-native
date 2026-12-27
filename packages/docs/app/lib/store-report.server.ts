@@ -23,6 +23,7 @@ import {
   pilotIds,
   communitySample,
   benchmarkFeedback,
+  isRecounted,
   currentReports,
   reportsNeeded,
 } from "../components/store-site/store-community-data";
@@ -547,7 +548,7 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
         feedback: feedback.score,
         feedbackGap: feedback.gap,
         feedbackSource: feedbackSource(row.app, feedback, sources),
-        feedbackCount: feedback.total || undefined,
+        feedbackCount: feedback.total || (isRecounted(row.app) ? 0 : undefined),
         reports: feedback.total,
         whyMissing: {
           Compatibility: noFileTest.get(id),
@@ -565,7 +566,7 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
     feedback: feedback.score,
     feedbackGap: feedback.gap,
     feedbackSource: feedbackSource(guide.name, feedback, originalSources),
-    feedbackCount: feedback.total || undefined,
+    feedbackCount: feedback.total || (isRecounted(guide.name) ? 0 : undefined),
     development: development(guide.name)?.score ?? null,
     compares: comparesFiles(guide.slug),
     compatibility: fileGrade(guide.slug, guide.name),

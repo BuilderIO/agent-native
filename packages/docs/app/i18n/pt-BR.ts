@@ -1570,6 +1570,14 @@ const ptBR = {
     terms: "Termos",
   },
   feedback: {
+    gradeRule:
+      "A nota exige 3 relatos de quem usou o app. De 3 a 9, a amostra é pequena. Com menos de 3, as opiniões não entram na nota geral.",
+    fileRule:
+      "Usamos arquivos publicados por outras pessoas. Quando não há projetos publicados em um formato, criamos dez no app original e informamos isso.",
+    smallSample: "amostra pequena",
+    noPublic: "Ainda não há avaliações públicas",
+    onlyOne: "Só há 1 avaliação pública",
+    onlyTwo: "Só há 2 avaliações públicas",
     label: "Comentários",
     placeholder: "Conte o que deixaria esta documentação melhor.",
     love: "Os usuários adoram",
@@ -1592,8 +1600,6 @@ const ptBR = {
     mobileReports:
       "Dos {{total}} relatos, {{mobile}} são sobre o aplicativo para iPhone e iPad.",
     noneFound: "Não encontramos relatos em primeira mão para dar uma nota.",
-    threeRecent:
-      "Encontramos três relatos recentes em primeira mão, insuficientes para dar uma nota.",
     designSearch:
       "Não encontramos relatos recentes em primeira mão de pessoas de fora da equipe do Agent-Native.",
     noReports: "Nenhum relato contado nesta amostra.",

@@ -258,7 +258,7 @@ it("prints the feedback score in Markdown at the same precision as the guide", a
 });
 
 // oracle-change: A source that sways the letter is named, and no longer withholds it.
-it("grades an app on 10 reports in total and names a source that sways it", async () => {
+it("grades an app on 3 reports in total and names a source that sways it", async () => {
   const { benchmarkFeedback } = await import("./store-community-data");
   type Counts = [number, number, number];
   const grade = (...counts: Counts[]) =>
@@ -269,7 +269,7 @@ it("grades an app on 10 reports in total and names a source that sways it", asyn
       })),
     );
   expect(grade([15, 4, 1], [16, 2, 2])).toEqual({ total: 40, score: 85 });
-  expect(grade([3, 1, 1], [2, 1, 1])).toMatchObject({
+  expect(grade([1, 0, 0], [0, 1, 0])).toMatchObject({
     score: null,
     gap: "few",
   });
@@ -368,17 +368,18 @@ it("names phone app reviews for what they are and grades every app by one rule",
   });
   expect(feedbackSummary(enough).counts).toEqual([20, 5, 15]);
   // oracle-change: GenOffice Docs now has YouTube reports, so this uses NoteCraft.
-  // Every report about NoteCraft is a bug report, so nothing is left to count.
+  // oracle-change: One published NoteCraft review now counts alongside the excluded bug reports.
   const none = reports("NoteCraft");
   expect(benchmarkFeedback(none.sources)).toEqual({
-    total: 0,
+    total: 1,
+    count: 1,
     score: null,
     // oracle-change: One rule for every app, so no reports means too few.
     gap: "few",
   });
   // oracle-change: Without counted reports we omit unscored totals as well.
   expect(feedbackCounts.NoteCraft.bugReports.GitHub).toBe(28);
-  expect(feedbackSummary(none).unscored).toBeUndefined();
+  expect(feedbackSummary(none).unscored).toContain("28 bug reports on GitHub");
 });
 
 it("links the feedback method once, with the grading details", async () => {
