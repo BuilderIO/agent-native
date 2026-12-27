@@ -209,8 +209,9 @@ export const gradeReasons: Partial<
         status: "Not graded",
       },
       Performance: {
-        sentence: "We didn’t time Concat in the CapCut and Shotcut test.",
-        status: "Not tested",
+        sentence:
+          "Concat opens our ten-minute test edit and jumps to all eight points we check. We haven’t finished testing its import and export, so there’s no speed grade yet.",
+        status: "Not compared",
       },
       "User feedback": {
         sentence: enUS.feedback.twoRecent,
@@ -1294,7 +1295,7 @@ export const gradeReasons: Partial<
     SOLIDWORKS: {
       Development: {
         sentence:
-          "We couldn’t open the SOLIDWORKS service pack calendar and found no other complete list of its update dates.",
+          "We found dated SOLIDWORKS updates in five of the twelve months through November 2026: February, April, July, September and November. We couldn’t confirm the other seven, so there’s no grade.",
         status: "No public record",
       },
       Performance: {
@@ -1816,8 +1817,9 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
       Performance: {
-        sentence: "We haven’t timed Concat against CapCut.",
-        status: "Not tested",
+        sentence:
+          "CapCut has a speed grade in our CapCut comparison. Concat wasn’t in that test, and we haven’t finished testing it, so we don’t compare their speed here yet.",
+        status: "Not compared",
       },
     },
     Concat: {
@@ -1827,8 +1829,9 @@ export const gradeReasons: Partial<
         status: "Not graded",
       },
       Performance: {
-        sentence: "We haven’t timed Concat against CapCut.",
-        status: "Not tested",
+        sentence:
+          "Concat opens our ten-minute test edit and jumps to all eight points we check. We haven’t finished testing its import and export, so there’s no speed grade yet.",
+        status: "Not compared",
       },
       "User feedback": {
         sentence: enUS.feedback.twoRecent,
@@ -2002,7 +2005,7 @@ export const gradeReasons: Partial<
     SOLIDWORKS: {
       Development: {
         sentence:
-          "We couldn’t open the SOLIDWORKS service pack calendar and found no other complete list of its update dates.",
+          "We found dated SOLIDWORKS updates in five of the twelve months through November 2026: February, April, July, September and November. We couldn’t confirm the other seven, so there’s no grade.",
         status: "No public record",
       },
       Performance: {
@@ -2619,7 +2622,7 @@ export const gradeReasons: Partial<
     SOLIDWORKS: {
       Development: {
         sentence:
-          "We couldn’t open the SOLIDWORKS service pack calendar and found no other complete list of its update dates.",
+          "We found dated SOLIDWORKS updates in five of the twelve months through November 2026: February, April, July, September and November. We couldn’t confirm the other seven, so there’s no grade.",
         status: "No public record",
       },
       Performance: {

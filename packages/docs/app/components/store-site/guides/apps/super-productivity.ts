@@ -55,7 +55,7 @@ export const superProductivity: AppGuide = {
           app: "Todoist projects, tasks, labels and due dates",
           cells: [
             { status: "partial", text: "Most comes across" },
-            "Its guide says sections, reminders, attached files, finished tasks and labels on subtasks stay behind, priorities come across only if you choose how, and CSV files can’t be read.",
+            "Its guide says sections, reminders, **attached files, finished tasks and labels on subtasks stay behind**, priorities come across only if you choose how, and CSV files can’t be read.",
           ],
         },
         {

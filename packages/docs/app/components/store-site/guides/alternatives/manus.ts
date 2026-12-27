@@ -48,12 +48,14 @@ export const manusAlternatives: AlternativesGuide = {
       quotes: [
         {
           kind: "good",
+          emphasis: "use asciinema to record it. It's perfect",
           text: "I ask Manus to write a script to demo my CLI tool and use asciinema to record it. It's perfect",
           source: "Hacker News, 2025",
           url: "https://news.ycombinator.com/item?id=45302092",
         },
         {
           kind: "bad",
+          emphasis: "but it ends up being expensive",
           text: "Of course Manus has a wrapper around this w some token system, but it ends up being expensive",
           source: "Hacker News, 2026",
           url: "https://news.ycombinator.com/item?id=49260781",
@@ -188,12 +190,14 @@ export const manusAlternatives: AlternativesGuide = {
           },
           {
             kind: "good",
+            emphasis: "it worked flawlessly",
             text: "I used OpenClaw for a bespoke market research task once, it worked flawlessly.",
             source: "Hacker News, 2026",
             url: "https://news.ycombinator.com/item?id=50376410",
           },
           {
             kind: "bad",
+            emphasis: "it costs me ~$500",
             text: "well, I still want to use it but the first day i tried openclaw + opus, it costs me ~$500...",
             source: "Hacker News, 2026",
             url: "https://news.ycombinator.com/item?id=47606364",
@@ -250,7 +254,7 @@ export const manusAlternatives: AlternativesGuide = {
           cells: [
             { status: "partial", text: "Imports with a preview (makers say)" },
             { status: "partial", text: "Only on a machine that stays on" },
-            "Keys and bot tokens only come over if you choose. Schedules and chat jobs stop when the host sleeps.",
+            "Keys and bot tokens only come over if you choose. **Schedules and chat jobs stop when the host sleeps**.",
           ],
         },
         {
@@ -258,7 +262,7 @@ export const manusAlternatives: AlternativesGuide = {
           cells: [
             "Its own setup",
             { status: "partial", text: "Only on a machine that stays on" },
-            "The full version connects to chat apps and schedules; the Agent-Native version leaves those out.",
+            "The full version connects to chat apps and schedules; **the Agent-Native version leaves those out**.",
           ],
         },
       ],

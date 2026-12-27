@@ -22,15 +22,33 @@ const heading = "m-0 text-base font-medium";
 const muted = "text-[var(--b-text-secondary)]";
 const body = "m-0 leading-relaxed text-pretty " + muted;
 const rule = "border-t border-[var(--b-border-subtle)]";
-const sourceLink = "underline! underline-offset-4";
+const sourceLink =
+  "text-[var(--b-text-secondary)]! underline! decoration-current/40 underline-offset-4 hover:text-[var(--b-text-primary)]! focus-visible:text-[var(--b-text-primary)]!";
+
+function QuotedWords({
+  text,
+  emphasis,
+}: Pick<ReviewQuote, "text" | "emphasis">) {
+  const start = emphasis ? text.indexOf(emphasis) : -1;
+  if (!emphasis || start < 0) return <>{text}</>;
+  return (
+    <>
+      {text.slice(0, start)}
+      <strong className="font-normal text-[var(--b-text-primary)]">
+        {emphasis}
+      </strong>
+      {text.slice(start + emphasis.length)}
+    </>
+  );
+}
 
 /** One person's exact words with a link to the post. */
-export function Quote({ quote }: { quote: ReviewQuote }) {
+export function Quote({ quote }: { quote: Omit<ReviewQuote, "kind"> }) {
   return (
     <blockquote
       className={"m-0 border-0 p-0 leading-relaxed text-pretty " + muted}
     >
-      “{quote.text}”
+      “<QuotedWords {...quote} />”
       <a href={quote.url} className={"mt-1 block w-fit text-sm " + sourceLink}>
         {quote.source}
       </a>
@@ -131,7 +149,16 @@ function Questions({ items }: { items: AppReviewText["questions"] }) {
 /** The quotes beside the text, and the ones behind "more". */
 function splitQuotes(quotes: ReviewQuote[], both = false) {
   const lead = quotes.at(0);
-  const second = both && quotes.find(({ kind }) => kind !== lead?.kind);
+  const opposite = quotes.filter(({ kind }) => kind !== lead?.kind);
+  const second =
+    both &&
+    (opposite.find(
+      (q) =>
+        q.url !== lead?.url &&
+        q.source.split(",")[0] !== lead?.source.split(",")[0],
+    ) ??
+      opposite.find((q) => q.url !== lead?.url) ??
+      opposite[0]);
   const shown = quotes.filter((quote) => quote === lead || quote === second);
   return { shown, rest: quotes.filter((quote) => !shown.includes(quote)) };
 }

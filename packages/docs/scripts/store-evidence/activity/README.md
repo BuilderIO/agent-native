@@ -14,6 +14,20 @@ We divide the months that had a public release by the full calendar months since
 
 [Release months](releases.json) lists the count and a source for each product. Regenerate it with `node scripts/import-development-grades.ts <grades.csv>` from `packages/docs`.
 
+### SOLIDWORKS
+
+The five dates come from the maker's service pack bulletins, saved by December 22, 2026. We have not reopened them. Each saved entry names both the release and its date:
+
+| Release    | Date               |
+| ---------- | ------------------ |
+| 2026 SP1.1 | February 9, 2026   |
+| 2026 SP2.1 | April 27, 2026     |
+| 2026 SP3.2 | July 13, 2026      |
+| 2026 SP4.1 | September 14, 2026 |
+| 2027 SP0   | November 20, 2026  |
+
+The other seven months stay unknown. There is no saved bulletin from December 2025, the saved ones skip from August 8 to September 14, and a reseller, GoEngineer, lists 2026 SP5.4 without a date. PLM Group, another reseller, supports version numbers only, not dates. Five of 12 months and 12 of 12 earn different letters, so there is no grade.
+
 ## Charts
 
 The small charts show changes to each project's public code. They don't affect the grade. Products without public code have no chart.

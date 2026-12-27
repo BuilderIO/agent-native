@@ -26,12 +26,14 @@ export const illustratorAlternatives: AlternativesGuide = {
         {
           kind: "good",
           text: "the shortcuts, the workflows are all burned into my brain. I truly enjoy it.",
+          emphasis: "I truly enjoy it",
           source: "Hacker News, 2026",
           url: "https://news.ycombinator.com/item?id=50011300",
         },
         {
           kind: "bad",
           text: "As a casual user, I used to be able to use their tools fairly proficiently, but now I find them virtually unusable.",
+          emphasis: "now I find them virtually unusable",
           source: "Hacker News, 2025, about Photoshop and Illustrator",
           url: "https://news.ycombinator.com/item?id=43928237",
         },
@@ -110,12 +112,14 @@ export const illustratorAlternatives: AlternativesGuide = {
           {
             kind: "good",
             text: "I spent over a decade looking for an Illustrator alternative. Muscle memory and specific workflows won out. VectorCraft is extremely close.",
+            emphasis: "VectorCraft is extremely close",
             source: "Hacker News, 2026",
             url: "https://news.ycombinator.com/item?id=50570957",
           },
           {
             kind: "good",
             text: "It's very hard to imagine using Inkscape ever again since I tried VectorCraft.",
+            emphasis: "hard to imagine using Inkscape ever again",
             source: "Hacker News, 2026",
             url: "https://news.ycombinator.com/item?id=50571295",
           },
@@ -188,24 +192,28 @@ export const illustratorAlternatives: AlternativesGuide = {
           {
             kind: "good",
             text: "It is an older project but it works quite well for me when I need to draw some SVG (not very often).",
+            emphasis: "it works quite well for me",
             source: "Hacker News, 2015",
             url: "https://news.ycombinator.com/item?id=10456913",
           },
           {
             kind: "good",
             text: "Very handy online tool for vector drawing.",
+            emphasis: "Very handy online tool",
             source: "Hacker News, 2013",
             url: "https://news.ycombinator.com/item?id=5177659",
           },
           {
             kind: "bad",
             text: "it's missing important features to subtract, add, intersect, etc. shapes",
+            emphasis: "missing important features to subtract, add, intersect",
             source: "Hacker News, 2010",
             url: "https://news.ycombinator.com/item?id=1635710",
           },
           {
             kind: "bad",
             text: "the SVG Edit interface isn’t real user friendly.",
+            emphasis: "isn’t real user friendly",
             source: "LightBurn Software Forum, 2023",
             url: "https://forum.lightburnsoftware.com/t/universal-laser-systems-support/112229/16",
           },
@@ -305,7 +313,7 @@ export const illustratorAlternatives: AlternativesGuide = {
             { status: "partial", text: "Opens .ai (makers)" },
             { status: "partial", text: "Saves .ai, but not reliably" },
             { status: "partial", text: "11 of 20 drawings passed" },
-            "Some brushes and effects turn into plain shapes. Eight SVGs failed and one result was unclear.",
+            "Some **brushes and effects turn into plain shapes**. Eight SVGs failed and one result was unclear.",
           ],
         },
         {
@@ -314,7 +322,7 @@ export const illustratorAlternatives: AlternativesGuide = {
             { status: "missing", text: "Cannot open .ai" },
             { status: "missing", text: "No .ai export" },
             { status: "partial", text: "13 of 20 drawings passed" },
-            "Needs an SVG copy first. Its PDF holds a flat picture, so edges can go soft when enlarged.",
+            "Needs an SVG copy first. **Its PDF holds a flat picture**, so edges can go soft when enlarged.",
           ],
         },
         {

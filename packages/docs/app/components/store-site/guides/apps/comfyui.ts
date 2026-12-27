@@ -51,7 +51,7 @@ export const comfyui: AppGuide = {
           app: "Midjourney image",
           cells: [
             { status: "partial", text: "Finished picture only" },
-            "You can start a new edit from a Midjourney download, but it carries no ComfyUI workflow to reopen.",
+            "You can start a new edit from a Midjourney download, but it carries **no ComfyUI workflow to reopen**.",
           ],
         },
         {

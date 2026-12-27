@@ -271,11 +271,13 @@ export const todoist: GuideData = {
       quotes: [
         {
           text: "Recurring tasks or tasks far into the future is what has me locked into Todoist.",
+          emphasis: "what has me locked into Todoist",
           source: "Hacker News, 2025",
           href: "https://news.ycombinator.com/item?id=44864719",
         },
         {
           text: "I spend a good few hours a week trying to work around the lack of start dates in Todoist haha.",
+          emphasis: "work around the lack of start dates",
           source: "Hacker News, 2021",
           href: "https://news.ycombinator.com/item?id=28035376",
         },
@@ -288,11 +290,13 @@ export const todoist: GuideData = {
       quotes: [
         {
           text: "It makes tracking my time and planning my day so much easier.",
+          emphasis: "planning my day so much easier",
           source: "Linux app store, 2026",
           href: "https://odrs.gnome.org/1.0/reviews/api/app/io.snapcraft.superproductivity-wZo5sef6NuUKCW6DP83fJ6zIZyd5R1sA#674171",
         },
         {
           text: "When on focus mode, minimizing the app causes it to crash and hide.",
+          emphasis: "minimizing the app causes it to crash",
           source: "Linux app store, 2026",
           href: "https://odrs.gnome.org/1.0/reviews/api/app/com.super_productivity.SuperProductivity#674539",
         },

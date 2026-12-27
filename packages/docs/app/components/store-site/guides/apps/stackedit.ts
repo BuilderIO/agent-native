@@ -60,7 +60,7 @@ export const stackedit: AppGuide = {
           app: "Long Markdown file in",
           cells: [
             { status: "partial", text: "Cut at 250,000 characters" },
-            "Long files keep only the first 250,000 characters when signed out. Check the end before replacing the original.",
+            "Long files keep only the first 250,000 characters when signed out. **Check the end before replacing the original**.",
           ],
         },
         {
@@ -74,7 +74,7 @@ export const stackedit: AppGuide = {
           app: "Formulas, Mermaid and special marks",
           cells: [
             { status: "partial", text: "Several faults in test files" },
-            "In one file, all four Mermaid diagrams appeared as code. One formula was replaced by an error message, and a GitHub note box showed its raw marker. (c) became © and two dots became three. Some HTML links looked like plain text, and one button example was missing.",
+            "In one file, **all four Mermaid diagrams appeared as code**. One formula was replaced by an error message, and a GitHub note box showed its raw marker. (c) became © and two dots became three. Some HTML links looked like plain text, and one button example was missing.",
           ],
         },
         {

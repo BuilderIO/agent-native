@@ -247,9 +247,10 @@ export const lightroomAlternatives: AlternativesGuide = {
         quotes: [
           {
             kind: "bad",
-            text: "I thought LightCraft was cool until I tried masking. It was really bad.",
-            source: "Hacker News, 2026",
-            url: "https://news.ycombinator.com/item?id=50802368",
+            text: "The result isn’t the same, though: same preset, same photo, and in most cases you can see the difference",
+            emphasis: "The result isn’t the same",
+            source: "manuelrossi.com, 2026",
+            url: "https://www.manuelrossi.com/en/blog/lightroom-presets-lightcraft/",
           },
         ],
         questions: [
@@ -388,7 +389,7 @@ export const lightroomAlternatives: AlternativesGuide = {
           cells: [
             { status: "partial", text: "Reads XMP sidecars" },
             { status: "verified", text: "20 of 20 opened" },
-            "All 20 exported at full size. XMP carries ratings, labels, tags, exposure and crop, but a Classic catalog won’t open. At +0.5 instead of +0.7, 19 of 20 looked darker than the preview (one much darker) and two looked cooler.",
+            "All 20 exported at full size. XMP carries ratings, labels, tags, exposure and crop, but **a Classic catalog won’t open**. At +0.5 instead of +0.7, 19 of 20 looked darker than the preview (one much darker) and two looked cooler.",
           ],
         },
         {
@@ -396,7 +397,7 @@ export const lightroomAlternatives: AlternativesGuide = {
           cells: [
             { status: "partial", text: "Desktop imports Classic catalogs" },
             { status: "partial", text: "Large files crash the web edition" },
-            "Smart Collections become ordinary albums. All five single photos up to 42 MP exported at full size. All four from 45 to 60 MP crashed the web app, as did 6 of 8 batches containing a 42 MP photo.",
+            "Smart Collections become ordinary albums. All five single photos up to 42 MP exported at full size. **All four from 45 to 60 MP crashed** the web app, as did 6 of 8 batches containing a 42 MP photo.",
           ],
         },
         {

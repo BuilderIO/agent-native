@@ -48,24 +48,28 @@ export const claudeCodeAlternatives: AlternativesGuide = {
         {
           kind: "good",
           text: "I use Claude Code for code review, and honestly it catches more than human reviewers have in my experience.",
+          emphasis: "catches more than human reviewers",
           source: "Hacker News, 2026",
           url: "https://news.ycombinator.com/item?id=50130765",
         },
         {
           kind: "good",
           text: "Claude Code's memory is how the tool adapts to my own quirks, habits, flaws, terminology, and tracks minor but important details that otherwise I would be too lazy to focus on.",
+          emphasis: "how the tool adapts to my own quirks",
           source: "Hacker News, 2026",
           url: "https://news.ycombinator.com/item?id=50787342",
         },
         {
           kind: "bad",
           text: "A bug in the Claude Code UI where it would show the wrong Fast Mode state cost me $150.",
+          emphasis: "cost me $150",
           source: "Hacker News, 2026",
           url: "https://news.ycombinator.com/item?id=50793941",
         },
         {
           kind: "bad",
           text: "I'm often doing this with /fork and /rewind in Claude Code but the usability is terrible.",
+          emphasis: "the usability is terrible",
           source: "Hacker News, 2026",
           url: "https://news.ycombinator.com/item?id=50976029",
         },
@@ -145,24 +149,28 @@ export const claudeCodeAlternatives: AlternativesGuide = {
           {
             kind: "good",
             text: "I use opencode with local Qwen 3.6 or GLM 4.7 models, running in llama.cpp, and am very happy with it for a lot of coding and code analysis work.",
+            emphasis: "am very happy with it",
             source: "Hacker News, 2026",
             url: "https://news.ycombinator.com/item?id=48223128",
           },
           {
             kind: "good",
             text: "I use only OpenCode free models and occasional 20$ sub from OpenAi or Anthropic. And get complete/working products out of them.",
+            emphasis: "get complete/working products out of them",
             source: "Hacker News, 2026",
             url: "https://news.ycombinator.com/item?id=50016853",
           },
           {
             kind: "bad",
             text: "I used to use OpenCode for my API usage, but there are too many issues which have gone unfixed and too many weird issues that I became tired of working around, so I switched to Oh my Pi.",
+            emphasis: "too many issues which have gone unfixed",
             source: "Hacker News, 2026",
             url: "https://news.ycombinator.com/item?id=50375312",
           },
           {
             kind: "bad",
             text: "Last time I tried OpenCode was on a tiny VPS which stopped responding when OpenCode tried to eat over 2GB of RAM in launch.",
+            emphasis: "tried to eat over 2GB of RAM in launch",
             source: "Hacker News, 2026",
             url: "https://news.ycombinator.com/item?id=50098853",
           },
@@ -275,7 +283,7 @@ export const claudeCodeAlternatives: AlternativesGuide = {
           cells: [
             { status: "partial", text: "Reads CLAUDE.md when no AGENTS.md" },
             { status: "partial", text: "Undo needs a Git project" },
-            "OpenCode uses AGENTS.md if a folder has both, and its Claude Agent mode skips Claude Code instructions. Undo skips ignored files and new files over 2 MB.",
+            "OpenCode uses AGENTS.md if a folder has both, and its Claude Agent mode skips Claude Code instructions. Undo skips ignored files and **new files over 2 MB**.",
           ],
         },
         {

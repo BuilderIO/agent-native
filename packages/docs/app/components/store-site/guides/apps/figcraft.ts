@@ -104,14 +104,14 @@ export const figcraft: AppGuide = {
           app: "Figma .fig file in",
           cells: [
             { status: "partial", text: "19 of 21 imported" },
-            "All six designs we could compare on opening looked different. We couldn’t judge the other 13 imports, and two more files crashed FigCraft on import.",
+            "All six designs we could compare on opening looked different. We couldn’t judge the other 13 imports, and **two more files crashed FigCraft on import**.",
           ],
         },
         {
           app: "Figma design edited in FigCraft and saved as .fig",
           cells: [
             { status: "partial", text: "5 of 19 matched apart from our edit" },
-            "Our heading stayed editable and read exactly as we wrote it in all 19 copies. FigCraft says it leaves out comments, developer notes, measurements and pattern fills.",
+            "Our heading stayed editable and read exactly as we wrote it in all 19 copies. FigCraft says it **leaves out comments, developer notes, measurements and pattern fills**.",
           ],
         },
         {

@@ -44,24 +44,28 @@ export const googleChromeAlternatives: AlternativesGuide = {
         {
           kind: "good",
           text: "Chrome is boring and reliable which is really what I want.",
+          emphasis: "boring and reliable which is really what I want",
           source: "Hacker News, 2026",
           url: "https://news.ycombinator.com/item?id=46559535",
         },
         {
           kind: "good",
           text: "I gave up on safari and switched to chrome, because I also use windows and the sync is convenient.",
+          emphasis: "the sync is convenient",
           source: "Hacker News, 2023",
           url: "https://news.ycombinator.com/item?id=37384648",
         },
         {
           kind: "bad",
           text: "I hope not, I switched from chrome to edge so I can continue using ublock origin.",
+          emphasis: "I switched from chrome to edge",
           source: "Hacker News, 2026",
           url: "https://news.ycombinator.com/item?id=48472663",
         },
         {
           kind: "bad",
           text: "Chrome would heat up my Mac a lot and slows eventually, it always shows up eating lots of power.",
+          emphasis: "heat up my Mac a lot",
           source: "Hacker News, 2022",
           url: "https://news.ycombinator.com/item?id=31541688",
         },
@@ -149,12 +153,14 @@ export const googleChromeAlternatives: AlternativesGuide = {
           {
             kind: "good",
             text: "Fast, runs light on battery, i've seen zero ads since using Brave. it's baked in you don't even think about it.",
+            emphasis: "i've seen zero ads since using Brave",
             source: "Hacker News, 2025",
             url: "https://news.ycombinator.com/item?id=43262727",
           },
           {
             kind: "good",
             text: "Brave is the only chromium-based browser that I'm aware of that continues to support Manifest V2 for UBlock Origin, which is critical for my use case.",
+            emphasis: "continues to support Manifest V2 for UBlock Origin",
             source: "Hacker News, 2026",
             url: "https://news.ycombinator.com/item?id=49884015",
           },
@@ -167,6 +173,7 @@ export const googleChromeAlternatives: AlternativesGuide = {
           {
             kind: "bad",
             text: "I stopped using Brave after they began to shove ads into the splash screen.",
+            emphasis: "began to shove ads into the splash screen",
             source: "Hacker News, 2025",
             url: "https://news.ycombinator.com/item?id=46299219",
           },
@@ -241,12 +248,14 @@ export const googleChromeAlternatives: AlternativesGuide = {
           {
             kind: "good",
             text: "Zen is my favorite browser experience by far, and I've been using the web since Netscape in 1994.",
+            emphasis: "Zen is my favorite browser experience by far",
             source: "Hacker News, 2026",
             url: "https://news.ycombinator.com/item?id=49515282",
           },
           {
             kind: "bad",
             text: "I really want to like zen but every so often it eats all my RAM.",
+            emphasis: "every so often it eats all my RAM",
             source: "Hacker News, 2026",
             url: "https://news.ycombinator.com/item?id=48558610",
           },
@@ -336,7 +345,7 @@ export const googleChromeAlternatives: AlternativesGuide = {
           cells: [
             { status: "verified", text: "Imports Chrome bookmarks" },
             { status: "verified", text: "With Brave’s own sync" },
-            "Extensions come from the same Chrome Web Store. To see your tabs on your phone, you need Brave there too.",
+            "Extensions come from the same Chrome Web Store. To see your tabs on your phone, **you need Brave there too**.",
           ],
         },
         {

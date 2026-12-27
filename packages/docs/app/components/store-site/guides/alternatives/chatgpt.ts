@@ -42,24 +42,28 @@ export const chatgptAlternatives: AlternativesGuide = {
       quotes: [
         {
           kind: "good",
+          emphasis: "one-shot whatever I would’ve spent time looking into",
           text: "I use ChatGPT cranked to Pro with “extended” thinking to one-shot whatever I would’ve spent time looking into with Google.",
           source: "Hacker News, 2026",
           url: "https://news.ycombinator.com/item?id=49251561",
         },
         {
           kind: "good",
+          emphasis: "don't often get obvious nonsense any more",
           text: "I use ChatGPT extensively and I don't often get obvious nonsense any more.",
           source: "Hacker News, 2026",
           url: "https://news.ycombinator.com/item?id=49396092",
         },
         {
           kind: "bad",
+          emphasis: "trying to find chats is tough",
           text: "The sidebar is jungle, and trying to find chats is tough…",
           source: "Hacker News, 2026",
           url: "https://news.ycombinator.com/item?id=49948888",
         },
         {
           kind: "bad",
+          emphasis: "it has become a mess",
           text: "Ever since they combined all ChatGPT into one app though it has become a mess.",
           source: "Hacker News, 2026",
           url: "https://news.ycombinator.com/item?id=49286311",
@@ -129,12 +133,14 @@ export const chatgptAlternatives: AlternativesGuide = {
         quotes: [
           {
             kind: "good",
+            emphasis: "it's a better ChatGPT interface than ChatGPT",
             text: "I've been using Open WebUI and have been blown away, it's a better ChatGPT interface than ChatGPT!",
             source: "Hacker News, 2025",
             url: "https://news.ycombinator.com/item?id=44740421",
           },
           {
             kind: "good",
+            emphasis: "good support for MCPs",
             text: "It has a great feature set, good support for MCPs, and is easy to stand up and maintain.",
             source: "Hacker News, 2025",
             url: "https://news.ycombinator.com/item?id=44741098",
@@ -147,6 +153,7 @@ export const chatgptAlternatives: AlternativesGuide = {
           },
           {
             kind: "bad",
+            emphasis: "but it's lacking in a few aspects",
             text: "I use Open WebUI a lot, but it's lacking in a few aspects (UI, huge Docker images)…",
             source: "Hacker News, 2025",
             url: "https://news.ycombinator.com/item?id=43903154",
@@ -305,7 +312,7 @@ export const chatgptAlternatives: AlternativesGuide = {
           cells: [
             { status: "partial", text: "Knowledge base in the full version" },
             { status: "verified", text: "Import conversations.json" },
-            "Unzip your ChatGPT export and import conversations.json from it. Save pictures and attachments separately. The Agent-Native version leaves document search out.",
+            "Unzip your ChatGPT export and import conversations.json from it. **Save pictures and attachments separately**. The Agent-Native version leaves document search out.",
           ],
         },
         {
@@ -321,7 +328,7 @@ export const chatgptAlternatives: AlternativesGuide = {
           cells: [
             { status: "verified", text: "Attach up to 10 files per prompt" },
             { status: "verified", text: "Import chats from other platforms" },
-            "To import ChatGPT conversations into Gemini, you need a personal Google Account and must be at least 18. Import is currently not available in the EEA, Switzerland or the United Kingdom. Attach files separately for new chats.",
+            "To import ChatGPT conversations into Gemini, you need a personal Google Account and must be at least 18. **Import is currently not available in the EEA, Switzerland or the United Kingdom**. Attach files separately for new chats.",
           ],
         },
       ],

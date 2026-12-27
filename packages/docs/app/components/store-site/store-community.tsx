@@ -3,7 +3,7 @@ import { IconChevronDown } from "@tabler/icons-react";
 import { Fragment, useId, useState, type ReactNode } from "react";
 
 import type { ReviewQuote } from "./guides/types";
-import { LeadQuote, MoreQuotes } from "./store-app-review";
+import { LeadQuote, MoreQuotes, Quote } from "./store-app-review";
 import {
   benchmarkFeedback,
   countedReports,
@@ -18,7 +18,8 @@ import { Highlights } from "./store-highlights";
 const colors = ["bg-emerald-300", "bg-amber-200", "bg-rose-300"];
 
 const note = "m-0 text-[var(--b-text-secondary)]";
-const sourceLink = "underline underline-offset-4";
+const sourceLink =
+  "text-[var(--b-text-secondary)]! underline underline-offset-4 decoration-current/40 hover:text-[var(--b-text-primary)]! focus-visible:text-[var(--b-text-primary)]!";
 
 /** How many reports there are of each kind, or that there are none. */
 export function FeedbackBar({
@@ -262,13 +263,7 @@ export function UserFeedback({
           <ul className="m-0 grid list-none gap-2.5 p-0">
             {quotes.map((quote) => (
               <li key={quote.href + quote.text} className={body}>
-                “{quote.text}”{" "}
-                <a
-                  href={quote.href}
-                  className="inline-block max-w-full text-[var(--b-text-primary)] underline underline-offset-4"
-                >
-                  {quote.source}
-                </a>
+                <Quote quote={{ ...quote, url: quote.href }} />
               </li>
             ))}
           </ul>

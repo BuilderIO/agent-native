@@ -193,11 +193,13 @@ export const googleCalendar: GuideData = {
       quotes: [
         {
           text: "Now we use a shared Google calendar, which works way better than prior solutions.",
+          emphasis: "works way better than prior solutions",
           source: "Hacker News, April 2025",
           href: "https://news.ycombinator.com/item?id=43647404",
         },
         {
           text: "I have Outlook (at work) and Google Calendar (at home) and synchronising them through HTTP is completely unreliable.",
+          emphasis: "synchronising them through HTTP is completely unreliable",
           source: "Hacker News, 2025",
           href: "https://news.ycombinator.com/item?id=43644178",
         },

@@ -224,11 +224,13 @@ export const superhuman: GuideData = {
       quotes: [
         {
           text: "The ability to do absolutely everything from the keyboard and being so responsive really makes a huge difference.",
+          emphasis: "really makes a huge difference",
           source: "Hacker News, 2020",
           href: "https://news.ycombinator.com/item?id=23868917",
         },
         {
           text: "At the end I dropped it because of the price.",
+          emphasis: "dropped it because of the price",
           source: "Hacker News, 2021",
           href: "https://news.ycombinator.com/item?id=25627119",
         },

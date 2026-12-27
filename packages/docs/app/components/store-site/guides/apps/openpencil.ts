@@ -105,14 +105,14 @@ export const openpencil: AppGuide = {
           app: "Styles & Figma team libraries",
           cells: [
             { status: "partial", text: "Styles stay, libraries don’t connect" },
-            "OpenPencil’s guide says existing styles still work, but you can’t create new text or color styles. For updates across a team, stay with Figma because OpenPencil can’t connect to Figma’s shared libraries.",
+            "OpenPencil’s guide says existing styles still work, but you can’t create new text or color styles. For updates across a team, stay with Figma because OpenPencil **can’t connect to Figma’s shared libraries**.",
           ],
         },
         {
           app: "Figma plugins",
           cells: [
             { status: "missing", text: "Not supported" },
-            "You can’t install Figma’s plugins; someone who codes can run small Figma scripts instead.",
+            "**You can’t install Figma’s plugins**; someone who codes can run small Figma scripts instead.",
           ],
         },
       ],

@@ -50,14 +50,14 @@ export const solidcraft: AppGuide = {
           app: "Native SOLIDWORKS part or assembly in",
           cells: [
             { status: "missing", text: "Refused all 10 tried, opening only" },
-            "SolidCraft opened none of our 10 parts (.sldprt). For parts and assemblies (.sldasm), save a STEP copy while you still have SOLIDWORKS.",
+            "SolidCraft opened none of our 10 parts (.sldprt). For parts and assemblies (.sldasm), **save a STEP copy** while you still have SOLIDWORKS.",
           ],
         },
         {
           app: "STEP copy in, then edit",
           cells: [
             { status: "partial", text: "Shape editable, history left behind" },
-            "You can add features to the imported shape, but the original sketches and mates don’t come across. Parts of an assembly start out locked together, so unlock them and add joints where you need movement.",
+            "You can add features to the imported shape, but **the original sketches and mates don’t come across**. Parts of an assembly start out locked together, so unlock them and add joints where you need movement.",
           ],
         },
         {
@@ -295,18 +295,21 @@ export const solidcraft: AppGuide = {
       quotes: [
         {
           text: "Then you just change a value (sketch dimension or global constant), hit rebuild, and everything regenerates fairly reliably.",
+          emphasis: "everything regenerates fairly reliably",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=46792229",
         },
         {
-          text: "I've used both FreeCad and solidworks for hobby stuff. Solidworks will take you perhaps only one quarter of the time to produce parts of similar complexity.",
-          source: "Hacker News, 2024",
-          href: "https://news.ycombinator.com/item?id=40433035",
+          text: "SolidWorks can be very handy if you need to flatten shapes for cutting with a CNC.",
+          emphasis: "flatten shapes for cutting with a CNC",
+          source: "Graphic Design Forum, March 14, 2026",
+          href: "https://www.graphicdesignforum.com/t/bim-vs-traditional-cad-which-is-better/34261/4",
         },
         {
-          text: "Solidworks crashing and losing my work or fiddling with file versioning with coworkers is super annoying.",
-          source: "Hacker News, 2024",
-          href: "https://news.ycombinator.com/item?id=40436417",
+          text: "Solidworks is an extremely difficult CAD system to learn.",
+          emphasis: "extremely difficult CAD system to learn",
+          source: "Family Woodworking, March 13, 2026",
+          href: "https://familywoodworking.org/forums/index.php?threads/f-360-paid-version.47182/post-568761",
         },
       ],
     },
@@ -317,21 +320,25 @@ export const solidcraft: AppGuide = {
       quotes: [
         {
           text: "I gave it a photo of a pencil sketch and a paragraph; a few minutes later I had a 3D model.",
+          emphasis: "a few minutes later I had a 3D model",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=50420951",
         },
         {
           text: "I've also tried out Solidcraft recently, it is impressive software but very slow and I keep running into bugs, so FreeCAD still wins for now.",
+          emphasis: "very slow and I keep running into bugs",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=50571969",
         },
         {
-          text: "SolidCraft was a godsend for my use case - mostly 3D printed solutions for problems around the house.",
-          source: "Hacker News, 2026",
-          href: "https://news.ycombinator.com/item?id=50793363",
+          text: "Editing stl files isn’t easy from most cad programs, but the convert options in solidcraft are the first that have made it somewhat easy.",
+          emphasis: "the first that have made it somewhat easy",
+          source: "Family Woodworking, November 29, 2026",
+          href: "https://familywoodworking.org/forums/index.php?threads/solidcraft.47694/post-573939",
         },
         {
           text: "I've been trying it on every release, and it's making RAPID progress towards replacing Solidworks for my CAD workflows.",
+          emphasis: "making RAPID progress",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=50499306",
         },

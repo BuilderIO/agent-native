@@ -249,11 +249,13 @@ export const typora: GuideData = {
       quotes: [
         {
           text: "Typora is the best markdown authoring experience out there, even surpassing obsidian imho. I wish I could use it every time I interact with markdown.",
+          emphasis: "best markdown authoring experience out there",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=46564048",
         },
         {
           text: "Thinking and taking notes over typing on Typora is a godsend. Best $15 I have spent. Writing todos as checkable list items in markdown and hitting them off one by one and tracking notes on the same md under different headings works like a charm.",
+          emphasis: "Best $15 I have spent",
           source: "Hacker News, 2024",
           href: "https://news.ycombinator.com/item?id=40871213",
         },
