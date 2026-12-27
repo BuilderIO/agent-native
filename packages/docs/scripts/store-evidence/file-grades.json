@@ -902,14 +902,14 @@
         "passed": 9,
         "total": 10,
         "label": "Projects that kept the edit with no other byte changes",
-        "detail": "Zed 1.33.0 on Ubuntu 24.04 kept the word “Example” we added to the description in all 10 published npm projects. Nine matched byte for byte after that edit. In agent-base, Zed’s default setting added a final newline to package.json where there was none. All 64 other files were unchanged."
+        "detail": "Your edits stay yours in Zed. Nine of 10 projects came back exactly after a one-word edit. One gained a final newline in package.json. The other 64 files were unchanged."
       },
       "VS Code (OSS)": {
         "method": "save",
         "passed": 10,
         "total": 10,
         "label": "Projects that kept the edit with no other byte changes",
-        "detail": "In code-server 4.150.0 on Ubuntu 24.04, we added the word “Example” to the description in package.json in the same 10 published npm projects as in Zed. All 10 matched byte for byte after that edit. All 64 other files were unchanged."
+        "detail": "Your edits stay yours in VS Code (OSS). All 10 projects came back exactly after a one-word edit, and the other 64 files were unchanged."
       }
     }
   }
