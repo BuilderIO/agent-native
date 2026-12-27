@@ -121,7 +121,7 @@ export const calendar: AppGuide = {
     tasks:
       "Google Calendar lets you keep tasks alongside events. We found no tasks list in Agent-Native Calendar.",
     booking:
-      "A free personal Google account gets one booking page, but Workspace Frontline and Essentials don’t include any. Our listing says guests can choose from your bookable hours in Agent-Native Calendar; we haven’t tested its booking page.",
+      "A free personal Google account gets one booking page, but Workspace Frontline and Essentials don’t include any. In a local copy of Agent-Native Calendar, the booking page left out busy times and removed a slot once a guest booked it.",
     conflicts:
       "Google Calendar includes this on some plans, such as Google One Premium and Workspace Business Standard. Agent-Native Calendar checks your connected calendars when it finds a time for a booking.",
     location:
@@ -140,20 +140,44 @@ export const calendar: AppGuide = {
   studies: {},
   stories: [
     {
-      kind: "images",
+      kind: "story",
       id: "week-planning",
       heading: "How do I find a time that works for everyone?",
-      body: "**You can see your teammates’ calendars alongside all your connected accounts.** Press W for the week and P to see who’s busy. D and M switch to day and month views, and ⌘K searches events.\n\nTo reschedule a meeting, Find a new time looks for openings across your calendars. The optional Conflict Preview mod adds the overlap panel shown here. Its suggestions of 1 PM and 2 PM are for a sample week.",
-      images: [
+      blocks: [
         {
-          label: "Agent-Native Calendar with the Conflict Preview mod",
-          src: "/store-preview/mods/calendar-conflict-preview-2.webp",
-          width: 1440,
-          height: 900,
-          alt: "A synthetic week in Agent-Native Calendar showing the sidebar with Scheduling, Meet with and My calendars, Find a new time in the event panel, and the optional Conflict Preview mod suggesting 1 PM and 2 PM for an overlapping meeting",
+          text: [
+            "**You can see your teammates’ calendars alongside all your connected accounts.** Press W for the week and P to see who’s busy. D and M switch to day and month views, and ⌘K searches events.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "Agent-Native Calendar running locally on a Mac",
+              detail: "19 events from Sunday, January 7 to Saturday, January 13",
+              src: "/store-preview/guides/calendar/studio-week.webp",
+              width: 960,
+              height: 782,
+              alt: "Seven days of studio events, from Sunday’s gallery walk to Saturday’s open studio, with the design workshop on Wednesday morning",
+            },
+          ],
+        },
+        {
+          text: [
+            "To reschedule a meeting, Find a new time looks for openings across your calendars. The optional Conflict Preview mod adds the overlap panel shown here. Its suggestions of 1 PM and 2 PM are for a sample week.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "Agent-Native Calendar with the Conflict Preview mod",
+              src: "/store-preview/mods/calendar-conflict-preview-2.webp",
+              width: 1440,
+              height: 900,
+              alt: "A synthetic week in Agent-Native Calendar showing the sidebar with Scheduling, Meet with and My calendars, Find a new time in the event panel, and the optional Conflict Preview mod suggesting 1 PM and 2 PM for an overlapping meeting",
+            },
+          ],
         },
       ],
-      credit: ["Shown with our Conflict Preview mod."],
     },
     {
       kind: "story",
@@ -198,7 +222,19 @@ export const calendar: AppGuide = {
         },
         {
           text: [
-            "We haven’t tested Agent-Native Calendar’s booking pages, reminder emails or live sync-back, and there’s no way to collect payment.",
+            "**The local booking page hid two calendar conflicts.** A guest booked 10 a.m. and the meeting appeared on the calendar. The next visitor no longer saw that slot. Two other times showed as available but came back as taken when the guest tried to book.\n\nAgent-Native Calendar doesn’t collect payments. We haven’t checked hosted bookings, reminder emails or live Google sync.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "Agent-Native Calendar’s local booking form",
+              detail: "10:30 a.m. selected, before booking",
+              src: "/store-preview/guides/calendar/studio-booking.webp",
+              width: 636,
+              height: 318,
+              alt: "The guest form asks for a name and email address before scheduling a meeting for Monday, December 28 at 10:30 a.m. Pacific time",
+            },
           ],
         },
       ],
@@ -284,7 +320,7 @@ export const calendar: AppGuide = {
   ],
   method: [
     [
-      "Our descriptions of Agent-Native Calendar come from its listing, published pictures of synthetic schedules and the open-source template code, apart from testing six calendar files (four with repeating events rejected, two without repeating events accepted) and 12 distinct ICS files through the Import reader (four from Mozilla, eight from the icalendar library; three exact duplicates counted once; 21 events kept their titles; saving to an account wasn’t tested). We haven’t tested its booking page, sync-back, external feeds or mods live.",
+      "Our descriptions of Agent-Native Calendar come from its listing, published pictures of synthetic schedules and the open-source template code, apart from testing six calendar files (four with repeating events rejected, two without repeating events accepted) and 12 distinct ICS files through the Import reader (four from Mozilla, eight from the icalendar library; three exact duplicates counted once; 21 events kept their titles; saving to an account wasn’t tested). We used a recurring booking link on a local development copy with a synthetic calendar and no outbound email. A signed-out guest saw 14 of 16 slots on a day with two conflicts. Two attempts on that day were rejected as taken. A booking on another day succeeded. We haven’t checked hosted booking pages, sync-back, external feeds or mods live.",
     ],
     [
       "Google Calendar is a trademark of Google LLC. This review isn’t endorsed by or affiliated with Google in any way.",
