@@ -203,6 +203,7 @@ export const indesign: GuideData = {
       quotes: [
         {
           text: "All the documents I created in InDesign are as good as gone. I still have the files, but they're locked behind proprietary software that I couldn't use even if I wanted to.",
+          emphasis: "locked behind proprietary software",
           source: "Hacker News, 2022",
           href: "https://news.ycombinator.com/item?id=30521882",
         },
@@ -215,6 +216,7 @@ export const indesign: GuideData = {
       quotes: [
         {
           text: "I've used it for a few things, mostly making form fillable pdfs with designcraft. Seems pretty cool.",
+          emphasis: "Seems pretty cool",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=50053116",
         },

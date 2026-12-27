@@ -117,7 +117,7 @@ export const figcraft: AppGuide = {
         {
           app: "Exported prototype (web page)",
           cells: [
-            { status: "partial", text: "Listed in FigCraft’s guide" },
+            { status: "partial", text: "Simpler than in Figma" },
             "Exported prototypes leave out scrolling and overlays. We haven’t tried it.",
           ],
         },

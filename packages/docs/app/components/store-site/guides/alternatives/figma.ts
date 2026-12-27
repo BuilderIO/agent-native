@@ -151,6 +151,13 @@ export const figmaAlternatives: AlternativesGuide = {
             source: "XDA Developers, 2026",
             url: "https://www.xda-developers.com/ditched-figma-for-free-open-source-clone/",
           },
+          {
+            kind: "bad",
+            text: "…the paste arrives as flattened vector shapes with clip paths. Text, frames, auto layout, styles and components are lost.",
+            emphasis: "styles and components are lost",
+            source: "GitHub, 2026",
+            url: "https://github.com/storytold/figcraft/issues/1917",
+          },
         ],
         questions: [
           {
