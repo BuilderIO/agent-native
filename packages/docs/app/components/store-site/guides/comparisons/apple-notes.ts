@@ -300,19 +300,19 @@ export const appleNotes: GuideData = {
   questions: [
     [
       "Will my notes still be on my phone?",
-      "With AFFiNE, yes, in its iPhone and Android apps once you sign in. Its makers say those are for capturing and reviewing notes, and the desktop app does more. Memos opens in a phone’s browser when the phone can reach the computer it runs on.",
+      "**With AFFiNE, yes**, in its iPhone and Android apps once you sign in (they focus on capturing and reviewing notes, while desktop does more). Memos opens in a phone’s browser only when the phone can reach the computer running it.",
       "AFFiNE’s apps",
       "https://affine.pro/download",
     ],
     [
       "Are these Apple Notes alternatives open source?",
-      "Memos is. AFFiNE’s editor is too, but its server and some of the desktop app’s native code have separate licenses.",
+      "**Memos is open source**, and AFFiNE’s editor is too. AFFiNE’s server and some native desktop code use separate licenses.",
       "AFFiNE’s license",
       "https://github.com/toeverything/AFFiNE/blob/v0.27.4/LICENSE",
     ],
     [
       "How can I export my Apple Notes?",
-      "On a Mac, export one note at a time as PDF or Markdown.",
+      "**One note at a time** on a Mac, as PDF or Markdown.",
       "Import and export notes on Mac",
       "https://support.apple.com/guide/notes/import-export-and-print-notes-not201900c07/mac",
     ],
@@ -330,7 +330,7 @@ export const appleNotes: GuideData = {
     ],
   ],
   takeaway:
-    "Choose Memos for short notes you organize with tags on a server you control. Choose AFFiNE if you want a whiteboard for project planning or also work on Windows or Android.\n\n**Keep Apple Notes for shared family lists, scanning, recording and handwriting.** If you’re worried about moving later, export important notes as Markdown a few times a year.",
+    "**Choose Memos for short notes organized with tags** on a server you control, or **choose AFFiNE** for a whiteboard alongside notes and Windows or Android apps.\n\n**Keep Apple Notes for shared family lists, scanning, recording and handwriting.** If you’re worried about moving later, export important notes as Markdown a few times a year.",
   method:
     "We removed the Development grade for Apple Notes because Apple’s security updates date macOS releases without saying when Notes changed.\n\nAFFiNE’s Development grade fell from C to D after we excluded previews, mobile updates and version numbers without release notes.\n\nFor Memos we used its documentation, published code and user reports. Its picture shows our own made-up note in version 26.11.3. We made the AFFiNE board and page in the pictures ourselves, in version 0.27.4 on a Mac.\n\nOn a Mac, we imported Markdown articles published by other people under open licences into Apple Notes. We exported each note as Markdown. For the 19 notes that opened in AFFiNE 0.27.4’s desktop app, we changed the first heading and tried to import the edited Markdown back into Apple Notes 4.13.\n\nNone of the 20 notes we tested passed. To pass, a note had to look right in AFFiNE, keep a small edit and look right back in Apple Notes. For one note, AFFiNE created no document at all. The other 19 didn’t look right in AFFiNE before we edited them. For example, words ran together in some notes.\n\nTwo of the 22 articles we tried didn’t show up in Apple Notes within five minutes. We replaced them with spare articles we’d picked in advance. AFFiNE hadn’t opened any article at that point. We left out articles with a settings block at the top, a line starting with ::: right under a table, or a list number above 99999, because we suspected these could stop Apple Notes from importing them.\n\nThe title appeared twice in all 19 notes in AFFiNE and in all 18 returns we could inspect. We ignored repeated titles when deciding whether a note passed. For one note, no new copy appeared in Apple Notes within five minutes. AI models ran the test and judged its pictures, two of them separately for each note. For 19 notes, one of those two came from the same model family as the model that ran the test, at a different setting.\n\nWe used Apple’s App Store description, its Mac import and export guide and reports from people who use Notes. We made the checklist, tagged notes, and made a heading, bold text and a bulleted list in Apple Notes 4.13 on a Mac.\n\nEach report is one person describing their own use. Each app’s user feedback sources are listed with its reports. Lists of bug reports are never scored, because people go there when something breaks.",
 };
