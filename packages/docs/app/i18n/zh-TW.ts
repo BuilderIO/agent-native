@@ -1420,11 +1420,12 @@ const messages = {
     barPositive: "正面",
     barMixed: "正面與負面混合",
     barNegative: "負面",
-    countedOne: "1 位使用者的貼文。評分需要 {{reportsNeeded}} 則使用者貼文。",
+    countedOne:
+      "只有 1 則親身使用心得。至少需要 {{reportsNeeded}} 則才能評分。",
     countedMany:
-      "{{count}} 則親身使用貼文。評分需要 {{reportsNeeded}} 則使用者貼文。",
-    reportsCount: "{{total}} 則使用者貼文",
-    reportsCountOne: "{{total}} 則使用者貼文",
+      "共有 {{count}} 則親身使用心得。至少需要 {{reportsNeeded}} 則才能評分。",
+    reportsCount: "{{total}} 則使用心得",
+    reportsCountOne: "{{total}} 則使用心得",
     twoRecent: "我們只找到兩則近期的親身使用心得，不足以評分。",
     mobileReports:
       "這 {{total}} 則心得中有 {{mobile}} 則來自 iPhone 和 iPad 版使用者。",
