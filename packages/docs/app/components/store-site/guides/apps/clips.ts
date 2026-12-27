@@ -14,7 +14,7 @@ export const clips: AppGuide = {
     "Agent-Native Clips suits people who’ve hit Loom’s 25-video limit or only pay Loom to trim. **You connect storage for your videos yourself.**",
   verdict: {
     intro:
-      "Loom charges for trimming and passwords. Agent-Native Clips, a screen recorder we make, gives you both for free, so **what do you have to take care of yourself instead?**",
+      "Record your screen, trim off the fumbling at the start and send a link, all for free. Agent-Native Clips, which we make, doesn’t charge for trimming or passwords as Loom does, so **what do you have to take care of yourself instead?**",
     good: [
       "**You can undo a cut.** The timeline lets you adjust either end of a cut or redo an edit.",
       "**You choose where to keep your recordings.** Connect Builder.io, which has a free tier, or use your own storage, such as Amazon S3.",
@@ -36,11 +36,11 @@ export const clips: AppGuide = {
   headline: "Does Agent-Native Clips feel like Loom?",
   body: "As in Loom, **you record your screen, stop and send a link.**\n\n**Each recording has its own page** where people can react or leave a comment at a particular moment in the video.",
   result:
-    "You can trim and split recordings on the timeline for free. Storage and AI features can cost extra.",
-  snag: "We found no Clips phone app for recording your screen.",
+    "**You can trim and split recordings on the timeline for free.** Storage and AI features can cost extra.",
+  snag: "**Keep Loom for phone demos.** We found no Clips phone app for recording your screen.",
   comparison: "Features",
   tradeoff:
-    "Loom stores your videos for you.\n\n**Clips lets you trim recordings and add passwords for free.**\n\nIts free Chrome extension can include browser logs in bug reports. Loom charges for those features.\n\nLoom writes transcripts on every plan. Clips tries to transcribe on your device first and can use AI credits as a backup.",
+    "Loom stores your videos for you.\n\n**Clips lets you trim recordings and add passwords for free.** Its free Chrome extension can include browser logs in bug reports. Loom charges for those features.\n\nLoom writes transcripts on every plan. Clips tries to transcribe on your device first and can use AI credits as a backup.",
   compatibility: {
     heading: "Can I move my Loom videos to Agent-Native Clips?",
     table: {
@@ -52,27 +52,27 @@ export const clips: AppGuide = {
         {
           app: "Public Loom video (MP4 available)",
           cells: [
-            { status: "unknown", text: "Documented, not tested" },
+            { status: "unknown", text: "Not tested" },
             "Pasting a public Loom URL copies a downloadable MP4 into your connected storage.",
           ],
         },
         {
           app: "Public Loom video (no MP4)",
           cells: [
-            { status: "partial", text: "Embeds only (documented)" },
+            { status: "partial", text: "Embeds only (not tested)" },
             "Plays the video from Loom instead of copying it, so **you can’t edit it in Clips**.",
           ],
         },
         {
           app: "Public Loom transcript",
           cells: [
-            { status: "unknown", text: "Documented, not tested" },
+            { status: "unknown", text: "Not tested" },
             "Imports a public transcript alongside the video.",
           ],
         },
       ],
       caption:
-        "Clips opened the ordinary MP4 screen recordings we tried, but none came from Loom. The Loom options above come from the documentation, and we haven’t tried them.",
+        "Clips opened the ordinary MP4 screen recordings we tried, but none came from Loom. We haven’t tried the Loom options above.",
     },
     body: "**Keep the original video in Loom** whenever Clips can only embed it rather than copy an MP4 into your storage.",
     evidence: {
@@ -136,10 +136,9 @@ export const clips: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes, and trimming is free.** The parts you cut stay on the timeline in gray, so you can bring them back.",
+            "**Yes, and unlike in Loom, trimming is free.** The parts you cut stay on the timeline in gray, so you can bring them back.",
           ],
         },
-        { text: ["Loom charges for trimming."] },
         {
           text: [
             "**A trim only changes what plays.** The cut parts are still in the original file, so if they show something private, export the edited video, check it and share a new upload of that.",
@@ -273,7 +272,7 @@ export const clips: AppGuide = {
     ],
     [
       "Is there a limit on how long I can record?",
-      "**We found no fixed limit, but your storage may have one.** Clips’ release notes mention recordings longer than five minutes.\n\nWe haven’t tried a long one, so test a full-length recording and download before you rely on it.",
+      "**We found no fixed limit, but your storage may have one.** Clips can record for longer than the five minutes on Loom’s free plan.\n\nWe haven’t tried a long one, so test a full-length recording and download before you rely on it.",
       "Setting up storage in Clips",
       "https://www.agent-native.com/docs/template-clips-developers",
     ],

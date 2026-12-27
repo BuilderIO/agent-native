@@ -18,7 +18,7 @@ export const opendaw: AppGuide = {
   slides: [],
   verdict: {
     intro:
-      "openDAW is a free music studio with its own drums, synths and effects. You can build a beat without buying a single sound. The real test comes **when you want to record a singer or use a synth you already own**.",
+      "Open openDAW in a browser and you can have drums, a bass line and keys going without buying a single sound. This free music studio gets a harder test **when you want to record a singer or use a synth you already own**.",
     good: [
       "**Built-in instruments are free.** Drums, synths and effects come included with no extra installs or licenses.",
       "**You can use it on almost any computer.** The website opens in a browser, so you and a bandmate can use the same studio on different machines.",
@@ -26,15 +26,15 @@ export const opendaw: AppGuide = {
     ],
     bad: [
       "**Your VST plug-ins won’t load.** openDAW runs browser WebCLAP plug-ins instead, so export those parts from Live as audio or choose new sounds.",
-      "**Recording works only on the website.** The edition Get installs can’t hear a microphone or a MIDI keyboard.",
+      "**Recording works only on the website.** The edition you install with Get can’t hear a microphone or a MIDI keyboard.",
       "**Big songs can be slow.** Changing or exporting a very dense song on the website took long enough to interrupt your work.",
     ],
   },
   headline: "How does openDAW work next to Ableton Live?",
   body: "**If you launch clips in Ableton Live, openDAW will feel familiar.** As in Session View, you start groups of clips together, so you can try two bass lines against the same drums before you choose one for the chorus.",
   result:
-    "When the song is done, you can export the mix as audio. Keep the openDAW project too, because that’s where you can still change the notes and tempo.",
-  snag: "Your VST instruments won’t appear in openDAW. It uses WebCLAP plug-ins, a newer kind made for browsers.",
+    "**When the song is done, you can export the mix as audio.** Keep the openDAW project too, because that’s where you can still change the notes and tempo.",
+  snag: "**Your VST instruments won’t appear in openDAW.** It uses WebCLAP plug-ins, a newer kind made for browsers.",
   comparison: "Features",
   tradeoff:
     "**Vocal comping is a clear gap.** Ableton Live lets you build one vocal from the best parts of multiple takes, while openDAW puts each take on its own track and leaves the piecing together to you.",
@@ -58,14 +58,14 @@ export const opendaw: AppGuide = {
           app: "VST plug-ins",
           cells: [
             { status: "missing", text: "Not supported" },
-            "openDAW’s manual describes WebCLAP plug-ins instead, which are made for browsers.",
+            "openDAW uses WebCLAP plug-ins instead, which are made for browsers.",
           ],
         },
         {
           app: "Project bundle (.odb)",
           cells: [
             { status: "partial", text: "Can be saved" },
-            "You can save one from the website or the edition Get installs. We haven’t checked whether it opens with its sounds on another Mac.",
+            "You can save one from the website or the edition you install with Get. We haven’t checked whether it opens with its sounds on another Mac.",
           ],
         },
       ],
@@ -77,7 +77,7 @@ export const opendaw: AppGuide = {
     },
   },
   takeaway:
-    "**Choose openDAW for beats and arrangements built around its own instruments**, especially if you’re starting out and don’t own plug-ins.\n\nMost people should use the openDAW website. The edition Get installs needs developer tools and can’t record a microphone or MIDI keyboard.\n\n**Keep Ableton Live if you rely on VST plug-ins or assemble a vocal from several takes.**",
+    "**Choose openDAW for beats and arrangements built around its own instruments**, especially if you’re starting out and don’t own plug-ins.\n\nMost people should use the openDAW website. The edition you install with Get needs developer tools and can’t record a microphone or MIDI keyboard.\n\n**Keep Ableton Live if you rely on VST plug-ins or assemble a vocal from several takes.**",
   method: [
     [
       "Ableton Live is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
@@ -95,10 +95,9 @@ export const opendaw: AppGuide = {
       id: "beats",
       heading: "Can I make a beat without buying sounds?",
       blocks: [
-        { text: ["**Yes. Drums, synths and effects come with openDAW.**"] },
         {
           text: [
-            "Here drums, sub bass and keys sit on the timeline, with the drum notes open in the editor below.",
+            "**Yes. Drums, synths and effects come with openDAW.** Here drums, sub bass and keys sit on the timeline, with the drum notes open in the editor below.",
           ],
         },
         {
@@ -161,7 +160,7 @@ export const opendaw: AppGuide = {
       blocks: [
         {
           text: [
-            "**Save it as a project bundle (.odb).** The notes stay editable, and you can do it on the website or in the edition Get installs.",
+            "**Save it as a project bundle (.odb).** The notes stay editable, and you can do it on the website or in the edition you install with Get.",
           ],
         },
         {
@@ -225,33 +224,32 @@ export const opendaw: AppGuide = {
     "mix-export": "Both can save a finished mix as audio.",
     vst: "openDAW runs WebCLAP plug-ins instead, which are made for the browser.",
     linux: "openDAW runs there in a browser.",
-    phone:
-      "openDAW’s makers say it needs a computer’s screen and doesn’t run on a phone.",
+    phone: "openDAW needs a computer’s screen and doesn’t run on a phone.",
     arpeggios: "Both have a device that plays a held chord one note at a time.",
   },
   studies: {},
   questions: [
     [
       "Is openDAW really free?",
-      "Yes. openDAW is free and open source. Ableton Live Intro normally costs $99 and allows up to 16 tracks.",
+      "**Yes.** openDAW is free and open source. Ableton Live Intro normally costs $99 and allows up to 16 tracks.",
       "Ableton’s prices",
       "https://www.ableton.com/en/shop/live/",
     ],
     [
       "Can openDAW use my MIDI keyboard or microphone?",
-      "**Only on the openDAW website**, which can use both. The edition Get installs blocks them.",
+      "**Only on the openDAW website**, which can use both. The edition you install with Get blocks them.",
       "Recording in openDAW",
       "https://opendaw.studio/manuals/recording",
     ],
     [
       "Does openDAW work without the internet?",
-      "The edition Get installs runs on your computer, with openDAW’s instruments and your own audio files. It leaves out online samples and cloud services.\n\nOne person who tried the website without a connection got a blank page.",
+      "**Yes, in the edition you install with Get.** It runs on your computer, with openDAW’s instruments and your own audio files, but leaves out online samples and cloud services.\n\nOne person who tried the website without a connection got a blank page.",
       "What the Agent-Native version changes",
       "https://github.com/BuilderIO/agent-native/blob/c1660ce0f86150cbca547f63f038046b572691e9/mods/opendaw/SOURCE.md#L7",
     ],
     [
       "Can two people work on one song in openDAW?",
-      "Yes, on the openDAW website, in what it calls a live room. The edition Get installs doesn’t have it.",
+      "**Yes, on the openDAW website**, in what it calls a live room. The edition you install with Get doesn’t have it.",
       "Live rooms in openDAW",
       "https://opendaw.studio/manuals/live-rooms",
     ],
