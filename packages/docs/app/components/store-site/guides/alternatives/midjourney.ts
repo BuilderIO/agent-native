@@ -8,7 +8,7 @@ export const midjourneyAlternatives: AlternativesGuide = {
     works.castle,
     works.icebear,
     { text: "Midjourney pictures: made with an older version." },
-    { text: "ComfyUI picture: no AI model used." },
+    { text: "ComfyUI pictures: a real photo resized and a saved picture reopened, no AI model used." },
   ],
   lead: "How do you **keep a series of illustrations looking consistent** if you leave Midjourney and generate the pictures on your own computer?",
   original: {
@@ -208,13 +208,13 @@ export const midjourneyAlternatives: AlternativesGuide = {
         "A free, open-source app that lets you **choose the model and connect the steps** that turn your words into a picture.",
       unique:
         "A PNG from ComfyUI can remember how it was made. **Drag it back onto the canvas to reopen the recipe**, ready to change.",
-      good: "**You can reuse the work.** Once you’ve settled on a size for your shop’s product photos, use the same steps for the next delivery. With a local model you can work offline, too.",
+      good: "**You can reuse the work.** Once you’ve settled on a size for your shop’s product photos, use the same steps for the next delivery. With a local model you can work offline, too. The butterfly in our ComfyUI pictures is a real photo we resized with those steps, not a generated illustration.",
       bad: "**There’s more to set up.** To make pictures from words in the Agent-Native version, you supply the model files. A single download can take several gigabytes.",
       slides: [
         {
-          src: "/store-preview/apps/comfyui-butterfly-2.webp",
-          alt: "ComfyUI’s resize step beside the smaller butterfly photo",
-          caption: "No AI model used.",
+          src: "/store-preview/apps/comfyui-reopened.webp",
+          alt: "ComfyUI canvas after dropping a saved PNG back: six restored steps with their settings beside the butterfly photo",
+          caption: "A saved picture reopened. No AI model used.",
           width: 2880,
           height: 1800,
         },
