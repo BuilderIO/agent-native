@@ -306,8 +306,8 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "You can import mail you saved as .eml or .mbox files and read it on your computer, but this version can’t connect to a live Gmail or Outlook account or send mail. For that, get MailCraft’s separate free desktop app for Windows, Mac or Linux from its maker.",
   ],
   "open-webui": [
-    "Open WebUI is a chat workspace where you choose the model behind your answers. **Run a model on your own computer**, or connect a provider you already use, and switch models mid-chat without starting a new thread.",
-    "The app is free, but you supply the models and look after the setup, and if you use a remote model your messages go to that provider. Groups of more than 50 people in any 30 days must keep Open WebUI’s name and logo unless they get written permission or a license.",
+    "Choose the model behind every answer, and **switch models mid-chat without starting a new thread**. You supply the local models or provider keys, and any remote model receives the messages you send it.",
+    "The version here starts offline with update checks off and leaves out document search. Groups of more than 50 people in any 30 days must keep Open WebUI’s name and logo unless they get written permission or a license.",
   ],
   openclaw: [
     "Chat with an AI assistant from the Control UI on your own computer. Watch tool runs as they work and **manage local sessions without sending your setup to a hosted service**.",
