@@ -292,6 +292,10 @@ export function feedbackSummary({
 
 export const feedbackLabels = { love: "Users love", miss: "Users miss" };
 
+export function quoteMarkdown(text: string, source: string, href: string) {
+  return `> “${text}” [source](${href} ${JSON.stringify(source)})`;
+}
+
 export function feedbackMarkdown({
   love,
   miss,
@@ -327,8 +331,8 @@ export function feedbackMarkdown({
       : []),
     ...(phoneNote ? [phoneNote] : []),
     ...(topics.length ? topics : takeaway ? [takeaway] : []),
-    ...quotes.map(
-      ({ text, source, href }) => `> “${text}” [${source}](${href})`,
+    ...quotes.map(({ text, source, href }) =>
+      quoteMarkdown(text, source, href),
     ),
   ].join("\n\n");
 }

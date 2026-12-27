@@ -55,7 +55,7 @@ export const appleNotesAlternatives: AlternativesGuide = {
       questions: [
         {
           q: "Can I try another app and still come back?",
-          a: "Yes. Leave your old notes where they are while you try it. Apple’s guide says Notes can import a folder of Markdown files and keep its subfolders. Check that all your notes arrived before deleting any copies.",
+          a: "**Keep the originals while you try another app.** Apple Notes on a Mac can import a folder of Markdown files and keep its subfolders. Check that all your notes arrived before deleting any copies.",
           sources: [
             [
               "Apple’s guide",

@@ -388,11 +388,14 @@ export const lightroom: GuideData = {
       quotes: [
         {
           text: "The reject/star rating workflow makes it easy to get rid of out of focus/blurry/otherwise inadequate photos and flag keepers for developing.",
+          emphasis:
+            "get rid of out of focus/blurry/otherwise inadequate photos",
           source: "Hacker News, 2023",
           href: "https://news.ycombinator.com/item?id=35550380",
         },
         {
           text: "I switched to Capture One a few years ago after the Lightroom subscription-only rug pull",
+          emphasis: "Lightroom subscription-only rug pull",
           source: "Hacker News, 2023",
           href: "https://news.ycombinator.com/item?id=37922349",
         },
@@ -405,6 +408,7 @@ export const lightroom: GuideData = {
       quotes: [
         {
           text: "LightCraft is basically a Lightroom clone, so everything feels familiar and standard. The problem is that a bunch of stuff is still missing and/or buggy.",
+          emphasis: "a bunch of stuff is still missing",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=50050879",
         },

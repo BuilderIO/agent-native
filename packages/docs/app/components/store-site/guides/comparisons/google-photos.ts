@@ -194,6 +194,7 @@ export const googlePhotos: GuideData = {
       quotes: [
         {
           text: "I have a Google Photos album (shared with a few close family members) that automatically adds photos of my daughter and syncs them with the Aura frames her grandparents have.",
+          emphasis: "automatically adds photos of my daughter",
           source: "Hacker News, 2024",
           href: "https://news.ycombinator.com/item?id=38931775",
         },
@@ -205,6 +206,7 @@ export const googlePhotos: GuideData = {
         },
         {
           text: "I've been trying to get my photos off Google Photos to backup elsewhere, but takeout misses something like 20%-30% of them.",
+          emphasis: "takeout misses something like 20%-30% of them",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=46860470",
         },
@@ -217,6 +219,7 @@ export const googlePhotos: GuideData = {
       quotes: [
         {
           text: "I still keep the Google Photos app around for it's editing features but other than that, the Immich app does everything I need.",
+          emphasis: "the Immich app does everything I need",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=50959244",
         },
@@ -228,6 +231,7 @@ export const googlePhotos: GuideData = {
         },
         {
           text: "sharing is one of the big problems with Immich.",
+          emphasis: "sharing is one of the big problems",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=49538919",
         },

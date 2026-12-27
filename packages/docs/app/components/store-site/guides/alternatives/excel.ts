@@ -16,7 +16,7 @@ export const excelAlternatives: AlternativesGuide = {
     },
     { text: "Excel template: Microsoft" },
   ],
-  lead: "Your monthly report pulls in sales figures and runs a macro before you send it to a colleague. The real cost of leaving Excel depends on **how much of that work you’d have to do by hand**.",
+  lead: "Your monthly sales report runs on an Excel macro. If you switch to a free spreadsheet, **will the macro still run** or will you have to rebuild it?",
   overview:
     "**LibreOffice Calc covers the most Excel features on our list.** GridCraft looks and works the most like Excel. GenOffice Sheets puts an AI agent beside your spreadsheet. Univer Sheets is for developers building a spreadsheet into an app.",
   original: {
@@ -250,7 +250,7 @@ export const excelAlternatives: AlternativesGuide = {
           },
           {
             q: "Which Excel features don’t survive a save in GridCraft?",
-            a: "Its documentation says slicers and timelines are dropped when it saves, along with some color scales, icon sets and data bar settings. Power Pivot data is kept in some files, but you can’t edit or refresh it. Charts can lose some settings too. If a workbook relies on any of those, work on a copy.",
+            a: "**Work on a copy if you use slicers or timelines.** GridCraft drops both when it saves. It can also drop some color scales, icon sets, data bar settings and chart settings.\n\nSome files keep their Power Pivot data, but you can’t edit or refresh it in GridCraft.",
             sources: [
               [
                 "GridCraft’s list of gaps",
@@ -264,7 +264,7 @@ export const excelAlternatives: AlternativesGuide = {
           },
           {
             q: "Can GridCraft open old XLS files and files with a password?",
-            a: "Yes to both, according to its documentation, with limits. An old XLS file opens without its charts, pictures and comments, and saves as XLSX. A password-protected XLSX file opens once you enter the password, but the saved copy won’t have one.",
+            a: "**A saved copy loses its password.** You can open a protected XLSX file with its password, but you’ll need to protect the copy again.\n\nOlder XLS files open without charts, pictures or comments and save as XLSX.",
             sources: [
               [
                 "GridCraft’s file format notes",

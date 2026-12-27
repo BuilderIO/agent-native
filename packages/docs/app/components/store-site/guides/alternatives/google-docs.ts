@@ -13,7 +13,7 @@ export const googleDocsAlternatives: AlternativesGuide = {
   credits: [
     { text: "Google Docs picture: only some paid plans have the video calls." },
   ],
-  lead: "A report can start as a shared draft and end as a carefully laid out PDF. Which free editors let you **write together and still control the printed page**?",
+  lead: "If your team moves off Google Docs, which free editors let you **write together and control how the report looks in print**?",
   overview:
     "**ONLYOFFICE offers live editing through a shared online service.** For solo work, LibreOffice Writer can organize a thesis, WordCraft has familiar Word tabs and GenOffice Docs offers an AI assistant. All four work without a Google Account.",
   original: {
@@ -179,7 +179,7 @@ export const googleDocsAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "What happens if WordCraft crashes while I’m writing?",
-            a: "WordCraft’s documentation says the desktop app saves recovery copies except for password-protected files. We haven’t checked recovery in the web edition. Keep a separate backup of important drafts.",
+            a: "**Keep a separate backup of important drafts.** WordCraft’s desktop app saves recovery copies except for password-protected files. We haven’t checked recovery in the web edition.",
             sources: [
               [
                 "WordCraft’s documentation",

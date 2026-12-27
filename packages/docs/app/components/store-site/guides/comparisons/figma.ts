@@ -208,11 +208,13 @@ export const figma: GuideData = {
       quotes: [
         {
           text: "…Figma's collaborative features have been invaluable and so we use it for everything.",
+          emphasis: "collaborative features have been invaluable",
           source: "Hacker News, 2025",
           href: "https://news.ycombinator.com/item?id=44742325",
         },
         {
           text: "Simple tasks now require navigating through multiple menus, and the learning curve for new users is steep…",
+          emphasis: "learning curve for new users is steep",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=46918579",
         },
@@ -221,11 +223,19 @@ export const figma: GuideData = {
     {
       name: "FigCraft",
       love: "**A layout they already know.** One reviewer kept finding tools where Figma keeps them.",
+      miss: "**Editable layers when pasting into Figma.** One user says that pasting a design from FigCraft into Figma turns text and components into flat shapes.",
       quotes: [
         {
           text: "Most of my time so far spent in this tool was reaching for my regular tools and finding them where Figma keeps them.",
+          emphasis: "finding them where Figma keeps them",
           source: "XDA Developers, 2026",
           href: "https://www.xda-developers.com/ditched-figma-for-free-open-source-clone/",
+        },
+        {
+          text: "…the paste arrives as flattened vector shapes with clip paths. Text, frames, auto layout, styles and components are lost.",
+          emphasis: "styles and components are lost",
+          source: "GitHub, 2026",
+          href: "https://github.com/storytold/figcraft/issues/1917",
         },
       ],
     },
@@ -236,11 +246,13 @@ export const figma: GuideData = {
       quotes: [
         {
           text: "I've been using OpenPencil as a drop-in replacement for Figma and it works fine for my needs.",
+          emphasis: "it works fine for my needs",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=49926018",
         },
         {
           text: "I tried openpencil, it feels very laggy and overall distracting for the purpose I have in mind.",
+          emphasis: "very laggy and overall distracting",
           source: "Open Source Design forum, 2026",
           href: "https://discourse.opensourcedesign.net/t/a-small-tool-for-sketching-uis-wip-concept/3916/27",
         },

@@ -18,7 +18,7 @@ export const powerpointAlternatives: AlternativesGuide = {
     },
     { text: "Open Slide picture: our Agent-Native version." },
   ],
-  lead: "Your next talk starts with last year’s PowerPoint deck. Before switching editors, you need to know **which videos and animations will still play**.",
+  lead: "What happens to **the videos and animations in your old PowerPoint slides** when you give your next talk from a different app?",
   overview:
     "DeckCraft opens and saves PowerPoint files, with the tabs, thumbnails and speaker notes where PowerPoint users expect them. Open Slide suits a new talk, especially if you already use Claude Code or Codex. **Google Slides lets a team edit together in a browser and return a PowerPoint file.**",
   original: {
@@ -226,7 +226,7 @@ export const powerpointAlternatives: AlternativesGuide = {
         intro:
           "Open Slide makes most sense if you already work with Claude Code or Codex, and its AI side needs the terminal version, not the one Get installs.",
         good: [
-          "**You can hand over a list of edits at once.** Open Slide’s documentation says that in the terminal version you pin notes to slides and your agent works through them together.",
+          "**You can hand over a list of edits at once.** In the terminal version, pin notes to the slides you want changed and your agent can work through them together.",
           "**Your notes stay in view.** The presenter window shows your speaker notes while you present.",
           "**A finished deck can be a web page.** Put it on any web host and send a link, so nobody needs PowerPoint to see it.",
         ],
