@@ -3121,8 +3121,8 @@
       "t": "打开笔记本搜索，选择要检查的范围，然后选择“查找失效链接”。"
     },
     "mod:mailcraft-split-inbox:intro": {
-      "h": "85504a9566ce",
-      "t": "在 MailCraft 示例收件箱中，你可以将私人邮件与新闻简报分开阅读。你可以导入已保存的 .eml 和 .mbox 文件，但无法在此连接实时收件箱。"
+      "h": "567b9abcb70c",
+      "t": "在浏览器版的示例收件箱中，**你可以单独阅读个人消息和新闻邮件**。在 Mac 上，添加此模组前请退出 MailCraft；添加模组会重建应用。每次重新打开 MailCraft 时，请在排序菜单中打开 Split inbox。"
     },
     "mod:mailcraft-split-inbox:points.0": {
       "h": "15eb36bb5962",
@@ -3137,8 +3137,8 @@
       "t": "按 Esc 可在不移动邮件的情况下重新一起查看所有示例邮件。"
     },
     "mod:mailcraft-split-inbox:howTo": {
-      "h": "8f7fe447b8d9",
-      "t": "在示例收件箱中打开 By Date 菜单，选择 Split inbox。在邮件上方切换 Direct 和 Lists。"
+      "h": "841b8ec010a7",
+      "t": "在示例收件箱中，打开 By Date 菜单并选择 Split inbox。在消息上方可在 Direct 和 Lists 之间切换。在 Mac 上，请先退出 MailCraft，因为添加模组会重建它；添加模组或更新后，macOS 可能再次要求获得使用已保存邮件密码的权限。"
     },
     "mod:mailcraft-check-audience:intro": {
       "h": "496ee8015078",
@@ -3157,8 +3157,8 @@
       "t": "关闭此栏或按 Esc，关闭检查并返回普通撰写栏。"
     },
     "mod:mailcraft-check-audience:howTo": {
-      "h": "9f67796a02be",
-      "t": "在“全部回复”草稿中，发送前点击撰写栏里的“检查收件人”。"
+      "h": "1b183b63daf5",
+      "t": "在 Reply All 草稿中，发送前点击撰写栏中的 Check audience。在 Mac 上，添加此模组前请退出 MailCraft；添加模组会重建应用，两个模组可以同时使用。"
     },
     "mod:vectorcraft-compare-gaps:intro": {
       "h": "258b1e05c8d4",

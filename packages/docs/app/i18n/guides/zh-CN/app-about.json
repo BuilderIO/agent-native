@@ -701,8 +701,8 @@
       "t": "直接在应用中进行演示"
     },
     "app:mailcraft:overview": {
-      "h": "cae0aead943b",
-      "t": "MailCraft 启动后会显示示例邮件、约会、联系人和任务，您也可以导入以 .eml 或 .mbox 文件保存的邮件。此版本无法连接到实时 Gmail 或 Outlook 账号。MailCraft 的独立桌面应用可以连接。"
+      "h": "d90354d17ad5",
+      "t": "在 Mac 上，Get 会在你的电脑上构建 MailCraft 的 Mac 版。在其他地方，Get 会打开浏览器版，里面有示例邮件、日历约会、联系人和任务，还有保存为 .eml 或 .mbox 文件可供导入的邮件。浏览器版无法连接真实的 Gmail 或 Outlook 账户。"
     },
     "app:mailcraft:features.0": {
       "h": "e509163a580c",

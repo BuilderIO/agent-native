@@ -38,7 +38,7 @@ const jaJP = {
       "google-docs":
         "WordCraft でコピーを開き、変更履歴を使って校正します。共同編集が必要なら、移行前にリアルタイムで編集できるか確認してください。",
       outlook:
-        "MailCraft はオフラインでサンプルの受信トレイを開きます。実際のアカウントを使わずにメールの閲覧や整理を試せます。",
+        "MailCraftはメール、予定、連絡先、タスクを1つのウィンドウにまとめます。browser editionはオフラインのサンプル受信トレイを開くので、アカウントを接続せずにレイアウトを調べられます。Macでは、GetでMac editionが構築されます。",
       figma:
         "既存の Figma ファイルを OpenPencil で開きます。共有ライブラリを移す前に、FigCraft で 2 つの画面をつないで操作できるプロトタイプを作りましょう。",
       "google-photos":
@@ -915,7 +915,7 @@ const jaJP = {
       "notecraft-find-broken-links":
         "ノートブックの検索中の範囲で、存在しないページへのリンクを見つけられます。",
       "mailcraft-split-inbox":
-        "MailCraft のサンプル受信トレイで Direct と Lists タブを試せます。保存済みの .eml および .mbox ファイルはインポートできますが、ここでライブの受信トレイを接続することはできません。",
+        "MailCraftのサンプル受信トレイでDirectタブとListsタブを試してください。Macでは、このmodを追加する前にMailCraftを終了してください。アプリが再構築されます。browser editionでは保存済みの.emlファイルと.mboxファイルをインポートできますが、ここでライブの受信トレイへの接続はできません。",
       "mailcraft-check-audience":
         "全員に返信する際、前回の返信以降に追加された宛先を外部・類似アドレス確認と合わせて強調表示します。",
       "figcraft-explode-layers":
@@ -1373,7 +1373,7 @@ const jaJP = {
       notecraft:
         "ノートを書いて、スケッチも描けます。ページはアプリ内に残ります。",
       mailcraft:
-        "サンプルメールを試すか、保存した .eml や .mbox ファイルを読み込み。",
+        "サンプルのメールを試すか、保存済みの.emlファイルと.mboxファイルをインポートしてください。Macでは、GetでMac editionが構築されます。",
       artcraft: "AIで画像と動画を生成。",
       anicraft: "2Dベクターをアニメーション化。",
       fontcraft: "フォントを比較、整理。",
@@ -4464,7 +4464,7 @@ const jaJP = {
     databaseAppsTimed:
       "drawDBとChartDBの速度のグレードは、2,000個のテーブルを持つ架空のデータベース1つを使い、この2つのアプリだけを比べたものです。どちらもMacに置いたコピーをブラウザで動かしました。dbdiagram.ioはこのテストに含まれていません。",
     mailAppsTimed:
-      "MailCraftとThunderbirdの速度評価は、Linux上で10万件の架空のメールを使い、この2つのアプリだけを比較したものです。測定したのはMailCraftのデスクトップアプリで、ここからインストールされるWeb版ではありません。Outlookはこのテストに含まれていません。",
+      "MailCraftとThunderbirdに対する速度評価は、Linuxで架空のメッセージ100,000件を用いて、その2つのアプリだけを比較したものです。MailCraftのデスクトップアプリはLinuxで測りました。Outlookはそのテストには含まれていません。",
     noteAppsTimed:
       "AppFlowyとAFFiNEの速度のグレードは、同じMacで架空の長い文書を使い、この2つのアプリだけを比べたものです。Notionはこのテストに含まれていません。",
   },

@@ -701,8 +701,8 @@
       "t": "直接在應用程式中播放簡報"
     },
     "app:mailcraft:overview": {
-      "h": "cae0aead943b",
-      "t": "MailCraft 開啟時會顯示範例郵件、約會、聯絡人和工作，您也可以匯入以 .eml 或 .mbox 檔案儲存的郵件。此版本無法連線到即時 Gmail 或 Outlook 帳戶。MailCraft 另有獨立的桌面應用程式可供連線。"
+      "h": "d90354d17ad5",
+      "t": "在 Mac 上，Get 會在你的電腦上建立 MailCraft 的 Mac 版。在其他地方，Get 會開啟包含範例郵件、行程、聯絡人和工作事項的瀏覽器版，並可匯入以 .eml 或 .mbox 檔案儲存的郵件。瀏覽器版無法連接即時的 Gmail 或 Outlook 帳號。"
     },
     "app:mailcraft:features.0": {
       "h": "e509163a580c",

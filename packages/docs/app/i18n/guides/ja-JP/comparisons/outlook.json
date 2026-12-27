@@ -145,8 +145,8 @@
       "t": "Microsoft 365 向け Thunderbird のアカウント設定"
     },
     "alt:outlook:app:mailcraft.intro": {
-      "h": "c8276d2c6df9",
-      "t": "MailCraft は無料のオープンソースのメール・カレンダーアプリです。「アプリと Mod」で、昔ながらの Outlook のレイアウトを試せます。\n\n自分のメールボックスを接続するには、MailCraft のデスクトップアプリをダウンロードしてください。"
+      "h": "d6cc6cbf9cca",
+      "t": "MailCraftは無料のオープンソースのメールとカレンダーアプリです。クラシックなOutlookレイアウトはApps & Modsで試せます。Macでは、「Get」でMac editionが構築されます。\n\n自分のメールボックスを接続するには、MailCraftからデスクトップアプリをダウンロードして自分で確認してください。Mac editionで実際のアカウントはテストしていません。"
     },
     "alt:outlook:app:mailcraft.slides[0].alt": {
       "h": "8fab026ebd3d",
@@ -289,8 +289,8 @@
       "t": "コピーを確認するまで元の .pst を保管し、**仕事用アカウントで使う前に送信をテストしてください**。"
     },
     "alt:outlook:compat.table.caption": {
-      "h": "3d56ce53e34a",
-      "t": "MailCraft のデスクトップ .pst インポートは試していません。Agent-Native 版はサンプル受信トレイを開きます。自分の .pst をインポートするにはデスクトップアプリが必要です。"
+      "h": "0522e5c60099",
+      "t": "MailCraftのデスクトップ版の.pstインポートは試していません。browser editionはサンプルの受信トレイを開きます。自分の.pstをインポートするにはデスクトップアプリが必要です。"
     },
     "alt:outlook:compat.table.col[0]": {
       "h": "8afea86dc948",
@@ -401,8 +401,8 @@
       "t": "Mac の Outlook では、指定した時刻にメッセージを受信トレイへ戻せます。MailCraft にはまだスヌーズボタンはありませんが、メッセージにリマインダーを設定できます。Thunderbird では、メッセージのスヌーズ機能は見つかりませんでした。アーカイブするか、未読のままにできます。"
     },
     "cmp:outlook:row:send-later.note": {
-      "h": "85ea2e968b11",
-      "t": "Outlook for Mac では、この機能を Schedule Send と呼びます。MailCraft は送信時刻までメッセージをパソコンに保存します。その時点でアプリが閉じていると、次に MailCraft を開いたときに送信されます。Thunderbird の Send Later は、今すぐ送信せず、後で送信するためにメッセージを保存します。標準アプリには、時刻を指定する機能は見つかりませんでした。"
+      "h": "8b78d209106a",
+      "t": "Outlook for MacではこれをSchedule Sendと呼びます。MailCraftは、期日が来るまでメッセージをあなたのコンピューターに保持します。その時点でアプリが閉じている場合、メッセージは遅れて送信され、次にMailCraftを開いたときに出ていきます。ThunderbirdのSend Laterは、今すぐ送信するのではなく、後で送信するためにメッセージを保存します。ここbrowser editionでは、時刻を指定するオプションは見つかりませんでした。"
     },
     "cmp:outlook:row:other-mail.note": {
       "h": "cdab5eab1b26",
@@ -425,12 +425,12 @@
       "t": "Outlook for Mac は証明書を使った S/MIME に対応しています。MailCraft のデスクトップアプリではメールに署名して暗号化できますが、暗号化されたメッセージに添付されたファイルは、まだ開くことも保存することもできません。Thunderbird でもメールに署名して暗号化できます。最初に自分の鍵または証明書を設定してください。"
     },
     "cmp:outlook:row:pst.note": {
-      "h": "105adee04cda",
-      "t": "Outlook for Mac には、Windows の .pst アーカイブをインポートするコマンドがあります。MailCraft のデスクトップアプリではファイルをインポートできますが、.pst として保存し直すことはできません。Agent-Native 版ではインポートできません。Thunderbird でインポートするには、同じ Windows パソコン上で Outlook 自体を使います。.pst ファイルだけではインポートできません。"
+      "h": "dfa910bc614e",
+      "t": "Outlook for MacはWindowsの.pstアーカイブ用のインポートコマンドを提供します。MailCraftのデスクトップアプリはファイルをインポートできますが、保存はできません。ここのbrowser editionではインポートできません。Thunderbirdは、同じWindowsコンピューター上でOutlook自体を通してインポートします。.pstファイル単体では不十分です。"
     },
     "cmp:outlook:row:m365.note": {
-      "h": "86cff8cd373b",
-      "t": "MailCraft のデスクトップアプリは接続できますが、会社が先に承認する必要がある場合があります。Agent-Native 版はできません。Thunderbird では Microsoft 365 アカウントを設定できます。送信が機能するか確認できていないので、仕事で頼る前に確認してください。"
+      "h": "0a52dcf350be",
+      "t": "MailCraftのデスクトップアプリは接続できますが、会社側の事前承認が必要な場合があります。ここのbrowser editionではできません。ThunderbirdではMicrosoft 365アカウントを設定できます。送信が機能するかは確認していないので、仕事で頼る前に確認してください。"
     },
     "cmp:outlook:row:outlook-com.note": {
       "h": "dbd2374a1458",
@@ -561,8 +561,8 @@
       "t": "MailCraft の Agent-Native 版は自分のメールで使えますか？"
     },
     "cmp:outlook:qa[3][1]": {
-      "h": "2825e4b222b2",
-      "t": "**サンプルメールを開けます。また、このパソコンに保存したメールを読み込めます。** ローカルの .eml または .mbox ファイルをインポートすれば、ここで読めます。実際の受信トレイへの接続、メールの送受信、.pst ファイルを開くことはできません。実際のアカウントで使うには、無料の MailCraft デスクトップアプリをダウンロードしてください。"
+      "h": "4108cf6a0478",
+      "t": "**サンプルのメールを開き、このコンピューターに保存したメールを読むことができます。** ローカルの.emlファイルや.mboxファイルをインポートして、ここで読むことができます。ライブの受信トレイへの接続、メールの送受信、.pstファイルを開くことはできません。Macでは、代わりにGetでMac editionが構築されます。Mac editionで実際のアカウントはテストしていないので、ライブアカウントについては無料のデスクトップアプリを自分で確認してください。"
     },
     "cmp:outlook:qa[3][2]": {
       "h": "b41f2610de6c",

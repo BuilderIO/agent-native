@@ -701,8 +701,8 @@
       "t": "Ihre Präsentation direkt in der App halten"
     },
     "app:mailcraft:overview": {
-      "h": "cae0aead943b",
-      "t": "MailCraft öffnet sich mit Beispiel-E-Mails, Terminen, Kontakten und Aufgaben. Sie können außerdem E-Mails aus .eml- oder .mbox-Dateien importieren. Diese Version kann keine aktive Gmail- oder Outlook-Verbindung herstellen. Die separate Desktop-App von MailCraft kann das."
+      "h": "d90354d17ad5",
+      "t": "Auf einem Mac baut \"Get\" die Mac-Edition von MailCraft auf Ihrem Computer. Anderswo öffnet \"Get\" die Browser-Edition mit Beispiel-E-Mails, Terminen, Kontakten und Aufgaben sowie als .eml- oder .mbox-Dateien gespeicherten E-Mails zum Importieren. Die Browser-Edition kann sich nicht mit einem Live-Gmail- oder Outlook-Konto verbinden."
     },
     "app:mailcraft:features.0": {
       "h": "e509163a580c",

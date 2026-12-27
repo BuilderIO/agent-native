@@ -145,8 +145,8 @@
       "t": "Configuración de cuentas de Thunderbird para Microsoft 365"
     },
     "alt:outlook:app:mailcraft.intro": {
-      "h": "c8276d2c6df9",
-      "t": "MailCraft es una aplicación gratuita y de código abierto de correo y calendario. Puede explorar su diseño clásico de Outlook en Apps & Mods.\n\nPara conectar su propio buzón, descargue la aplicación de escritorio desde MailCraft."
+      "h": "d6cc6cbf9cca",
+      "t": "MailCraft es una aplicación gratuita y de código abierto de correo y calendario. Puedes explorar su diseño clásico de Outlook en Apps & Mods. En un Mac, Get crea la edición para Mac.\n\nPara conectar tu propio buzón, descarga la aplicación de escritorio de MailCraft y compruébalo tú mismo; no hemos probado una cuenta real en la edición para Mac."
     },
     "alt:outlook:app:mailcraft.slides[0].alt": {
       "h": "8fab026ebd3d",
@@ -289,8 +289,8 @@
       "t": "Conserve el .pst original hasta comprobar la copia y **pruebe a enviar correo antes de confiar en una cuenta de trabajo**."
     },
     "alt:outlook:compat.table.caption": {
-      "h": "3d56ce53e34a",
-      "t": "No hemos probado la importación de .pst en la app de escritorio de MailCraft. La versión de Agent-Native abre una bandeja de entrada de ejemplo; para importar tu propio .pst necesitas la app de escritorio."
+      "h": "0522e5c60099",
+      "t": "No hemos probado la importación de .pst de escritorio de MailCraft. La edición para navegador abre una bandeja de entrada de ejemplo; para importar tu propio .pst necesitas la aplicación de escritorio."
     },
     "alt:outlook:compat.table.col[0]": {
       "h": "8afea86dc948",
@@ -401,8 +401,8 @@
       "t": "En un Mac, Outlook puede devolver un mensaje a la bandeja de entrada a la hora que elijas. MailCraft aún no tiene un botón para posponer mensajes, aunque puedes añadirles un recordatorio. No encontramos la opción de posponer un mensaje en Thunderbird. Puedes archivarlo o dejarlo como no leído."
     },
     "cmp:outlook:row:send-later.note": {
-      "h": "85ea2e968b11",
-      "t": "Outlook para Mac llama a esta función Schedule Send. MailCraft guarda el mensaje en tu ordenador hasta la hora prevista. Si la aplicación está cerrada entonces, el mensaje se envía más tarde, la próxima vez que abras MailCraft. La opción Send Later de Thunderbird guarda un mensaje para enviarlo más tarde, en vez de enviarlo ahora. No encontramos una opción integrada para elegir la hora."
+      "h": "8b78d209106a",
+      "t": "Outlook para Mac llama a esto Programar envío. MailCraft guarda el mensaje en tu ordenador hasta que llega el momento. Si la aplicación está cerrada en ese momento, el mensaje sale tarde, la próxima vez que abras MailCraft. Enviar más tarde de Thunderbird guarda un mensaje para enviarlo después en lugar de enviarlo ahora. Aquí no encontramos ninguna opción para elegir la hora en la edición para navegador."
     },
     "cmp:outlook:row:other-mail.note": {
       "h": "cdab5eab1b26",
@@ -425,12 +425,12 @@
       "t": "Outlook para Mac admite S/MIME con un certificado. La aplicación de escritorio de MailCraft puede firmar y cifrar correos, pero todavía no puedes abrir ni guardar los archivos adjuntos de un mensaje cifrado. Thunderbird puede firmar y cifrar correos. Primero tienes que configurar tu propia clave o certificado."
     },
     "cmp:outlook:row:pst.note": {
-      "h": "105adee04cda",
-      "t": "Outlook para Mac ofrece un comando para importar archivos .pst de Windows. La aplicación de escritorio de MailCraft importa el archivo, pero no puede guardar uno. La versión Agent-Native no puede importarlo. Thunderbird importa el correo a través del propio Outlook, en el mismo ordenador con Windows. El archivo .pst por sí solo no basta."
+      "h": "dfa910bc614e",
+      "t": "Outlook para Mac ofrece un comando de importación para archivos .pst de Windows. La aplicación de escritorio de MailCraft importa el archivo pero no puede guardar uno. La edición para navegador de aquí no puede importarlo. Thunderbird importa a través del propio Outlook, en el mismo ordenador con Windows. Un archivo .pst por sí solo no basta."
     },
     "cmp:outlook:row:m365.note": {
-      "h": "86cff8cd373b",
-      "t": "La app de escritorio de MailCraft puede conectarse a él, aunque tu empresa puede necesitar aprobarlo antes. La versión de Agent-Native no puede. Puedes configurar una cuenta de Microsoft 365 en Thunderbird. No hemos confirmado que el envío funciona, así que compruébalo antes de depender de ello para el trabajo."
+      "h": "0a52dcf350be",
+      "t": "La aplicación de escritorio de MailCraft puede conectarse a ella, aunque tu empresa puede necesitar aprobarlo primero. La edición para navegador de aquí no puede. Puedes configurar una cuenta de Microsoft 365 en Thunderbird. No hemos confirmado que el envío funcione, así que compruébalo antes de depender de ello para trabajar."
     },
     "cmp:outlook:row:outlook-com.note": {
       "h": "dbd2374a1458",
@@ -561,8 +561,8 @@
       "t": "¿La versión Agent-Native de MailCraft funciona con mi correo?"
     },
     "cmp:outlook:qa[3][1]": {
-      "h": "2825e4b222b2",
-      "t": "**Abre correos de muestra y puede leer los que hayas guardado en este ordenador.** Puedes importar archivos .eml o .mbox locales para leerlos aquí. No puede conectarse a una bandeja de entrada activa, enviar ni recibir correo, ni abrir archivos .pst. Para usar una cuenta activa, descarga la aplicación gratuita de escritorio de MailCraft."
+      "h": "4108cf6a0478",
+      "t": "**Abre correo de ejemplo y puede leer el correo que hayas guardado en este ordenador.** Puedes importar archivos .eml o .mbox locales para leerlos aquí. No puede conectarse a una bandeja de entrada activa, enviar ni recibir correo, ni abrir archivos .pst. En un Mac, Get crea en su lugar la edición para Mac; no hemos probado una cuenta real en ella, así que para una cuenta activa comprueba tú mismo la aplicación de escritorio gratuita."
     },
     "cmp:outlook:qa[3][2]": {
       "h": "b41f2610de6c",

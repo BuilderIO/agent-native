@@ -701,8 +701,8 @@
       "t": "Présentez votre diaporama depuis l’application"
     },
     "app:mailcraft:overview": {
-      "h": "cae0aead943b",
-      "t": "MailCraft s’ouvre avec des exemples de messages, de rendez-vous, de contacts et de tâches. Vous pouvez aussi importer des messages enregistrés dans des fichiers .eml ou .mbox. Cette version ne peut pas se connecter à un compte Gmail ou Outlook actif. L’application de bureau distincte de MailCraft le peut."
+      "h": "d90354d17ad5",
+      "t": "Sur un Mac, Get installe l'édition Mac de MailCraft sur votre ordinateur. Ailleurs, Get ouvre l'édition navigateur avec des courriels, rendez-vous, contacts et tâches d'exemple, ainsi que des courriels enregistrés sous forme de fichiers .eml ou .mbox à importer. L'édition navigateur ne peut pas se connecter à un compte Gmail ou Outlook réel."
     },
     "app:mailcraft:features.0": {
       "h": "e509163a580c",
