@@ -929,8 +929,8 @@ export const gradeReasons: Partial<
     OpenClaw: {
       Compatibility: {
         sentence:
-          "OpenClaw imports past sessions only from another OpenClaw setup through its running gateway, so we couldn’t test moving recipe chats into it in this round.",
-        status: "Not tested",
+          "OpenClaw 2026.12.21 read the names, descriptions and instructions in 10 of 10 local skill files in each of three runs. We wrote the files ourselves, so there’s no grade. We didn’t run the skills or transfer chats from Manus.",
+        status: "Not graded",
       },
       Performance: {
         sentence:
@@ -941,8 +941,8 @@ export const gradeReasons: Partial<
     "Hermes Agent": {
       Compatibility: {
         sentence:
-          "Hermes Agent imports past sessions only from Claude Code or Codex, so we couldn’t test moving recipe chats into it.",
-        status: "Not tested",
+          "Hermes Agent 0.23.5 read the names, descriptions and instructions in 10 of 10 local skill files in each of three runs. We wrote the files ourselves, so there’s no grade. We didn’t run the skills or transfer chats from Manus.",
+        status: "Not graded",
       },
       Performance: {
         sentence:
@@ -2296,8 +2296,8 @@ export const gradeReasons: Partial<
     OpenClaw: {
       Compatibility: {
         sentence:
-          "OpenClaw imports past sessions only from another OpenClaw setup through its running gateway, so we couldn’t test moving recipe chats into it in this round.",
-        status: "Not tested",
+          "OpenClaw 2026.12.21 read the names, descriptions and instructions in 10 of 10 local skill files in each of three runs. We wrote the files ourselves, so there’s no grade. We didn’t run the skills or transfer chats from Manus.",
+        status: "Not graded",
       },
       Performance: {
         sentence:
