@@ -66,7 +66,7 @@ export const outlook: GuideData = {
         id: "send-later",
         name: "Send later",
         values: ["verified", "partial", "partial"],
-        note: "Outlook for Mac calls this Schedule Send. MailCraft keeps the message on your computer until it’s due. If the app is closed then, the message goes out late, the next time you open MailCraft. Thunderbird’s Send Later saves a message to send later instead of sending it now. We found no pick-a-time option in the built-in app.",
+        note: "Outlook for Mac calls this Schedule Send. MailCraft keeps the message on your computer until it’s due. If the app is closed then, the message goes out late, the next time you open MailCraft. Thunderbird’s Send Later saves a message to send later instead of sending it now. We found no pick-a-time option in the browser edition here.",
         sources: [
           "#scoring",
           "https://github.com/UCSLabs/mailcraft/releases/tag/v0.14.0",
@@ -132,7 +132,7 @@ export const outlook: GuideData = {
         id: "pst",
         name: "Open old Outlook data files (.pst)",
         values: ["verified", "partial", "partial"],
-        note: "Outlook for Mac offers an import command for Windows .pst archives. MailCraft’s desktop app imports the file but can’t save one. The Agent-Native version can’t import it. Thunderbird imports through Outlook itself, on the same Windows computer. A .pst file on its own is not enough.",
+        note: "Outlook for Mac offers an import command for Windows .pst archives. MailCraft’s desktop app imports the file but can’t save one. The browser edition here can’t import it. Thunderbird imports through Outlook itself, on the same Windows computer. A .pst file on its own is not enough.",
         sources: [
           "#scoring",
           "https://github.com/UCSLabs/mailcraft/blob/v0.17.1/docs/file-format-parity.md?plain=1#L17",
@@ -143,7 +143,7 @@ export const outlook: GuideData = {
         id: "m365",
         name: "Microsoft 365 work mail",
         values: ["verified", "partial", "partial"],
-        note: "MailCraft’s desktop app can connect to it, though your company may need to approve that first. The Agent-Native version can’t. You can set up a Microsoft 365 account in Thunderbird. We haven’t confirmed that sending works, so check that before you rely on it for work.",
+        note: "MailCraft’s desktop app can connect to it, though your company may need to approve that first. The browser edition here can’t. You can set up a Microsoft 365 account in Thunderbird. We haven’t confirmed that sending works, so check that before you rely on it for work.",
         sources: [
           "#scoring",
           "https://github.com/UCSLabs/mailcraft/blob/v0.17.1/README.md?plain=1#L43-L98",
@@ -252,7 +252,7 @@ export const outlook: GuideData = {
     ],
     [
       "Does the Agent-Native version of MailCraft work with my email?",
-      "**It opens sample mail, and it can read mail you saved on this computer.** You can import local .eml or .mbox files to read them here. It can’t connect to a live inbox, send or receive mail, or open .pst files; for a live account, download the free MailCraft desktop app.",
+      "**It opens sample mail, and it can read mail you saved on this computer.** You can import local .eml or .mbox files to read them here. It can’t connect to a live inbox, send or receive mail, or open .pst files. On a Mac, Get builds the Mac edition instead; we haven’t tested a real account in it, so for a live account check the free desktop app yourself.",
       "Download MailCraft",
       "https://github.com/UCSLabs/mailcraft/releases",
     ],

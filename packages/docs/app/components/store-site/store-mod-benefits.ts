@@ -910,14 +910,14 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "mailcraft-split-inbox": {
     intro:
-      "In MailCraft’s sample inbox, **you can read personal messages separately from newsletters**. You can import saved .eml and .mbox files, but you can’t connect a live inbox here.",
+      "In the browser edition’s sample inbox, **you can read personal messages separately from newsletters**. On a Mac, quit MailCraft before adding this mod; it rebuilds the app. Turn Split inbox on in the sort menu each time you reopen MailCraft.",
     points: [
       "Use Direct for personal conversations and Lists for newsletters, mailing lists, billing notices and automated updates.",
       "You can see a live conversation count on each tab and keep the date headings in both views.",
       "Press Esc to see all the sample messages together again without moving them.",
     ],
     howTo:
-      "In the sample inbox, open the By Date menu and choose Split inbox. Switch between Direct and Lists above the messages.",
+      "In the sample inbox, open the By Date menu and choose Split inbox. Switch between Direct and Lists above the messages. On a Mac, quit MailCraft first, since adding the mod rebuilds it; macOS may ask again for permission to use saved mail passwords after a mod or update.",
   },
   "figcraft-original-tabs": {
     intro:
@@ -1118,7 +1118,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "Close the strip or press Esc to dismiss the check and return to the normal compose bar.",
     ],
     howTo:
-      "In a Reply All draft, click Check audience in the compose bar before sending.",
+      "In a Reply All draft, click Check audience in the compose bar before sending. On a Mac, quit MailCraft before adding this mod; it rebuilds the app, and both mods can work together.",
   },
   "mail-priority-inbox": {
     intro:
