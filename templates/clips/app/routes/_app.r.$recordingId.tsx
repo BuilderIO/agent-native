@@ -184,6 +184,7 @@ import enMessages from "@/i18n/en-US";
 import { transcriptRecoveryForError } from "@/lib/background-ai-error";
 import { withMediaVersion } from "@/lib/media-url";
 import { parsePlaybackSpeed } from "@/lib/playback-speed";
+import { primeRecordingPlayerDataFromBootstrap } from "@/lib/recording-player-bootstrap";
 import {
   isRecordingWaitingForStorage,
   recordingProcessingTransition,
@@ -1074,13 +1075,16 @@ export default function RecordingPage() {
     ).then(dispatchSelectionAttached, dispatchSelectionAttached);
   }, [browserTabId, focusAgentComposer, panel, pendingSelectionText]);
 
+  primeRecordingPlayerDataFromBootstrap(queryClient, recordingId);
+
   const playerDataQ = useActionQuery<any>(
     "get-recording-player-data",
     {
       recordingId: recordingId ?? "",
     },
     {
-      enabled: !!recordingId && !sessionLoading,
+      enabled: !!recordingId,
+      priority: "high",
       refetchInterval: (q) => {
         const data = q.state.data as any;
         const rec = data?.recording;
@@ -1136,7 +1140,9 @@ export default function RecordingPage() {
     ? (playerDataQ.error as { status?: number } | undefined)?.status
     : undefined;
   const accessView = recordingAccessView({
-    isPending: playerDataQ.isPending,
+    isPending:
+      playerDataQ.isPending ||
+      (playerDataAccessStatus === 401 && sessionLoading),
     accessStatus: playerDataAccessStatus,
     signedIn: Boolean(session),
   });
@@ -2678,7 +2684,7 @@ export default function RecordingPage() {
   const aiPrefsQ = useActionQuery<{ includeFullVideoInAi?: boolean }>(
     "get-clips-ai-prefs" as any,
     undefined,
-    { retry: false },
+    { retry: false, batchInitial: true },
   );
   const updateAiPrefs = useActionMutation("update-clips-ai-prefs" as any, {
     errorNotification: "shared",
