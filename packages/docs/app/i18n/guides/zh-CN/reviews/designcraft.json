@@ -9,8 +9,8 @@
       "t": "2026年12月评测 · 预发布版"
     },
     "rev:designcraft:intro": {
-      "h": "54fb79ff4f48",
-      "t": "DesignCraft 可让您使用串联文本框和样式排版杂志或通讯。其他设计师在 InDesign 中重新打开版面时，**文章还能排得下吗**？"
+      "h": "ec7c8b677616",
+      "t": "杂志文章刚好排满了最后一栏。另一位设计师在 InDesign 中重新打开版面时，**整篇文章还能完整排下吗**？"
     },
     "rev:designcraft:choice": {
       "h": "c0d2c0586cd2",
@@ -57,8 +57,8 @@
       "t": "DesignCraft 是一款免费的 InDesign 替代品，适用于通讯、杂志和书籍。它擅长发布 PDF，但共享可编辑版面比较困难。"
     },
     "rev:designcraft:v.intro": {
-      "h": "54fb79ff4f48",
-      "t": "DesignCraft 可让您使用串联文本框和样式排版杂志或通讯。其他设计师在 InDesign 中重新打开版面时，**文章还能排得下吗**？"
+      "h": "ec7c8b677616",
+      "t": "杂志文章刚好排满了最后一栏。另一位设计师在 InDesign 中重新打开版面时，**整篇文章还能完整排下吗**？"
     },
     "rev:designcraft:v.good[0]": {
       "h": "7db000aded2b",
@@ -375,6 +375,58 @@
     "rev:designcraft:rep:fb[1].q[2].source": {
       "h": "8bdfbd742036",
       "t": "GitHub，2026"
+    },
+    "rev:designcraft:note:open-indd-files": {
+      "h": "7525bfb6deb9",
+      "t": "DesignCraft 打开 InDesign 文件时会进行转换，并悄悄丢弃尾注。我们打开的四个文件都丢失了文字，其中三个还缺少字体。"
+    },
+    "rev:designcraft:note:paragraph-and-character-styles": {
+      "h": "177a87bb8e9f",
+      "t": "在 DesignCraft 中更改样式后，使用该样式的文字会随之更新。两款应用都支持设置与特定模式匹配的文字样式，例如所有价格。"
+    },
+    "rev:designcraft:note:parent-pages": {
+      "h": "b1519ff20cb7",
+      "t": "将页码和重复使用的图稿放在父页面上，即可更新所有使用该页面的页面。"
+    },
+    "rev:designcraft:note:tables": {
+      "h": "15204838629a",
+      "t": "DesignCraft 支持页眉、合并单元格和跨多页的表格。InDesign 的部分表格选项在 DesignCraft 中不可用。"
+    },
+    "rev:designcraft:note:warnings-before-you-print-and-packaging": {
+      "h": "5c7571b74a89",
+      "t": "InDesign 和 DesignCraft 都会列出缺失的字体、图片以及溢出的文字，还可以将所有内容收集到一个文件夹中。"
+    },
+    "rev:designcraft:note:spelling-and-hyphenation-in-many-languages": {
+      "h": "9597bfdcee49",
+      "t": "DesignCraft 提供英语拼写词典。其他语言需要安装相应词典，连字符断词功能支持约二十多种语言。"
+    },
+    "rev:designcraft:note:save-indd-files": {
+      "h": "e6f4e02bf599",
+      "t": "DesignCraft 无法保存为 .indd 文件。若要将版面发回 InDesign，请导出为 IDML。"
+    },
+    "rev:designcraft:note:share-a-link-for-comments": {
+      "h": "8c728da17c1f",
+      "t": "InDesign 可以通过网页链接收集评论。使用 DesignCraft 时，请发送 PDF。"
+    },
+    "rev:designcraft:note:see-each-ink-before-printing": {
+      "h": "04fca9f73b20",
+      "t": "两款应用都可以逐一预览油墨，包括专色。"
+    },
+    "rev:designcraft:note:epub-books": {
+      "h": "8c3ae2c1a4f1",
+      "t": "两款应用都支持导出 EPUB。在 DesignCraft 中，我们将标题标记为 h1、启用 Split Document，并按导出标签拆分后，两章都出现在目录中。在 DesignCraft 中，固定版面页面会变成图片，因此请另外检查阅读顺序。"
+    },
+    "rev:designcraft:note:contents-indexes-and-multi-file-books": {
+      "h": "047787fbad0d",
+      "t": "DesignCraft 可以将章节合并成一本书，并生成一个目录，但无法为整本书建立统一索引。"
+    },
+    "rev:designcraft:note:personalized-copies-from-a-spreadsheet": {
+      "h": "a2c6ce0a77f2",
+      "t": "两款应用都将此功能称为 Data Merge。这里无法选择电子表格，因此请使用 InDesign 或 DesignCraft 的独立桌面应用来制作邮件。"
+    },
+    "rev:designcraft:note:indesign-plug-ins-and-scripts": {
+      "h": "2b589968304b",
+      "t": "DesignCraft 支持自己的脚本和 AI 助手。InDesign 插件和脚本无法在其中运行。"
     },
     "rev:designcraft:note:open-and-save-idml": {
       "h": "03837a09836c",

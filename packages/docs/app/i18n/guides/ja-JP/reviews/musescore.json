@@ -49,8 +49,8 @@
       "t": "MuseScore Studio なら、連動したパート付きのフルスコアを作成でき、オーケストラ編成でも無料で印刷や書き出しができます。Sibelius のスコアを移行する方法と、印刷前に確認したい点をご紹介します。"
     },
     "rev:musescore:v.intro": {
-      "h": "8199425e703f",
-      "t": "MuseScore Studio なら、メロディを入力して再生し、奏者ごとのパートを無料で印刷できます。Sibelius から乗り換える前に、**以前の楽譜や、奏者が頼りにしているページめくりがどうなるか**を確認しましょう。"
+      "h": "7246e88e8739",
+      "t": "MuseScore Studio では、メロディーを入力して再生を確認し、演奏者ごとのパート譜を印刷できます。Sibelius から乗り換える前に、**以前の楽譜や、演奏者が頼りにしている譜めくりがどうなるか**を確認しましょう。"
     },
     "rev:musescore:v.good[0]": {
       "h": "537daeb7d7a4",
@@ -289,8 +289,8 @@
       "t": "Hacker News、2022年2月26日"
     },
     "rev:musescore:rep:fb[1].love": {
-      "h": "d11d161fd04f",
-      "t": "**入力した音をすぐに聴けます。**ある音楽家は、すぐに再生できることと、音符がページに素早く表示されることを高く評価しました。"
+      "h": "23dfe22cfbf0",
+      "t": "**有料ソフトと併用するだけでも十分な場合があります。**市販ソフトを試した後、MuseScore に戻った人もいます。"
     },
     "rev:musescore:rep:fb[1].miss": {
       "h": "e75917739d85",
@@ -303,6 +303,30 @@
     "rev:musescore:rep:fb[1].q[0].source": {
       "h": "a19bd6d1c9ee",
       "t": "Hacker News、2022年"
+    },
+    "rev:musescore:note:midi-entry": {
+      "h": "a1a7637082d4",
+      "t": "MuseScore Studio では、音を1つずつ入力する方法と、演奏しながら入力する方法があります。Sibelius では、演奏しながら入力する機能を Flexi-time と呼びます。"
+    },
+    "rev:musescore:note:chords-and-lyrics": {
+      "h": "e27795c8882d",
+      "t": "どちらも、選択した音符にコード記号や歌詞を付けられ、音符と一緒に保持されます。"
+    },
+    "rev:musescore:note:playing-marks": {
+      "h": "83af127cb28e",
+      "t": "どちらも、音符に強弱記号、スラー、アーティキュレーションを追加できます。Sibelius では、音符を選択してテキストスタイルやショートカット、キーパッドを使えます。"
+    },
+    "rev:musescore:note:breaks": {
+      "h": "8517959e7d09",
+      "t": "休符の後に改ページを入れると、難しい箇所の途中で譜めくりが起きないようにできます。"
+    },
+    "rev:musescore:note:repeats": {
+      "h": "3bbb0c5b3e6d",
+      "t": "どちらも、反復記号、1番括弧と2番括弧、リハーサルマークを追加できます。"
+    },
+    "rev:musescore:note:transpose": {
+      "h": "3f958178e677",
+      "t": "Sibelius では、選択範囲または楽譜全体を、調または音程で移調できます。MuseScore Studio では、選択範囲を移調できます。何も選択していない場合は、楽譜全体を移調できます。"
     },
     "rev:musescore:note:musicxml": {
       "h": "5f0d21f38a43",

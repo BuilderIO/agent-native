@@ -9,8 +9,8 @@
       "t": "在插件、动作和精细的发丝选区方面，Photoshop 仍有优势。切换前，可以试着替换一个您曾发给客户的 PSD 中的徽标，或编辑其中的标题。"
     },
     "alt:photoshop:heroNote": {
-      "h": "9c8c21f6ae24",
-      "t": "选择 Get 会安装 PhotoCraft 网页版。下方的大多数示例展示的是它的 Mac 应用能做什么。"
+      "h": "43ed2e771b1c",
+      "t": "海报、画笔、抠图和蒙版示例使用的是 Mac 版 PhotoCraft。这里提供的版本在浏览器中运行。"
     },
     "alt:photoshop:orig.intro": {
       "h": "e8f4bdf7e411",
@@ -125,16 +125,16 @@
       "t": "**PhotoCraft 的使用体验最接近 Photoshop**，但这个早期版本无法运行 Photoshop 插件。开发者可以通过 PhotoCraft 独立的命令行应用，使用 MCP 检查文件并导出图层。"
     },
     "alt:photoshop:app:photocraft.rev.intro": {
-      "h": "e2e9c0eef14d",
-      "t": "**Photoshop 用户会熟悉这些面板和快捷键。**我们在 Mac 上试了海报文字、画笔、抠图和蒙版。"
+      "h": "07b029a11683",
+      "t": "**Photoshop 用户会熟悉这些面板和快捷键。** PhotoCraft 可在 Mac、Windows 和 Linux 上离线使用，无需账号或订阅。"
     },
     "alt:photoshop:app:photocraft.rev.good[0]": {
       "h": "115505b9e07e",
       "t": "**团队成员可以接着在 Photoshop 中编辑。**我们修改了海报上的城市名称并保存为 PSD，随后 Photoshop 仍能编辑文字，字体、字号和间距也都保留了。"
     },
     "alt:photoshop:app:photocraft.rev.good[1]": {
-      "h": "1a3d5d3bf6d5",
-      "t": "**无需付费，也不用注册账号。**它可在 Mac、Windows 和 Linux 上运行，也支持离线使用。"
+      "h": "ec282e19a838",
+      "t": "**无需抠出任一张照片，就能将两张照片融合在一起。**“滤色”混合模式可以让灯塔和海岸透过山景照片显示出来，直到您切换回“正常”。"
     },
     "alt:photoshop:app:photocraft.rev.good[2]": {
       "h": "fa95b2fcfc25",
@@ -357,24 +357,24 @@
       "t": "Camera Raw 滤镜"
     },
     "alt:photoshop:app:gimp.intro": {
-      "h": "210fd073ec6e",
-      "t": "GIMP 是一款免费的照片编辑器，适合想要**自定义滤镜或批量处理图片**的用户。我们在 Linux 上试用了它。"
+      "h": "8af6d56ee79b",
+      "t": "GIMP 是一款免费的照片编辑器，适合想要**自定义滤镜或批量自动处理图片**的用户。"
     },
     "alt:photoshop:app:gimp.rev.intro": {
-      "h": "1c6b96414586",
-      "t": "**如果你愿意学习一套不同的工具，可以选择 GIMP。** 我们只在 Linux 上检查了 3.2.2 版本。"
+      "h": "31201d57fb07",
+      "t": "如果您习惯使用 Photoshop，**请留出时间学习 GIMP**。我们的测试结果仅适用于 Linux 上的 GIMP 3.2.2。"
     },
     "alt:photoshop:app:gimp.rev.good[0]": {
       "h": "a6ffc6975edc",
       "t": "**无需订阅。** 这个社区项目采用 GPL 许可，免费提供 Linux、Windows 和 Mac 版本。"
     },
     "alt:photoshop:app:gimp.rev.good[1]": {
-      "h": "cdee78e66402",
-      "t": "**蒙版和滤镜在 GIMP 自有格式中仍可编辑。** 在我们的测试中，保存并重新打开后，绘制的蒙版仍可继续修改；滤镜也仍可隐藏、重新排序和编辑。"
+      "h": "4ce05f46bffc",
+      "t": "**蒙版和滤镜在 GIMP 自有格式中仍可编辑。** 重新打开文件后，我们仍然可以在蒙版上绘制，也可以隐藏、重新排序或更改滤镜。"
     },
     "alt:photoshop:app:gimp.rev.good[2]": {
-      "h": "7c3ba2f605a6",
-      "t": "**你可以自动处理重复工作。** GIMP 提供插件和脚本说明，可用于转换一批文件等任务。"
+      "h": "1f8640b2f3bf",
+      "t": "**使用脚本一次转换多张图片。** GIMP 也支持插件。"
     },
     "alt:photoshop:app:gimp.rev.bad[0]": {
       "h": "139febadc106",
@@ -401,8 +401,8 @@
       "t": "我可以用脚本批量处理 GIMP 任务，而不用手动逐个处理文件吗？"
     },
     "alt:photoshop:app:gimp.rev.qa[0].a": {
-      "h": "5dccc0df64a5",
-      "t": "**可以。在 Linux 上，一段简短的 Python 脚本一次运行就把三张大型 PNG 转成了较小的 JPEG。** 我们没有找到内置的批量转换菜单项，因此需要编写或寻找脚本。"
+      "h": "9f70db577e9b",
+      "t": "**可以，使用脚本即可。** 在 Linux 上，一个简短的 Python 脚本一次运行就将三张大型 PNG 转换成了较小的 JPEG。我们没有找到内置的批量转换菜单项，因此您可能需要编写或寻找脚本。"
     },
     "alt:photoshop:app:gimp.rev.qa[0].sources[0]": {
       "h": "6b43dccbb671",
@@ -457,16 +457,16 @@
       "t": "适合绘画和数字绘画"
     },
     "orig:photoshop:perf.summary": {
-      "h": "82bfc4e4e2fe",
-      "t": "**在 Mac 上，Compositor 完成三项任务都更快**，导出全尺寸 PNG 时差距最明显（约 1.6 秒，PhotoCraft 为 3.3 秒）。打开 604 MB 的 PSD 用时较接近（约 2.6 秒，PhotoCraft 为 3.1 秒），保存分层 PSD 的用时更接近（约 3.9 秒，PhotoCraft 为 4.2 秒）。\n\nPhotoCraft 得分为 74.66，略低于 B（75），所以别太在意这个字母等级的差距。Compositor 中，计时器判定图片已准备就绪时，打开对话框的淡淡残影还在消退。它的打开时间可能少算了约 53 ms，因此 PhotoCraft 的等级也可能达到 B。两款编辑器都完整保留了 PNG、PSD 预览图和全部三个栅格图层中的每个像素。这些都是简单的图像图层，因此本测试无法说明文字、蒙版或效果是否仍可编辑。我们还没计时测试 Photoshop；彩排时，我们无法确认它的窗口是否在最前面，因此正式计时尚未开始。"
+      "h": "d0aa3c5b962d",
+      "t": "**在 Mac 上，Compositor 处理这三项任务的速度都更快**，导出全尺寸 PNG 时差距最明显（约 1.6 秒，而 PhotoCraft 约为 3.3 秒）。打开 604 MB PSD 的耗时差距较小（约 2.6 秒，而 PhotoCraft 约为 3.1 秒），保存分层 PSD 的耗时差距更小（约 3.9 秒，而 PhotoCraft 约为 4.2 秒）。\n\nPhotoCraft 得分为 74.66，略低于 B（75），所以不必太在意这点分数差距。在 Compositor 中，计时器判定图片已就绪时，打开对话框的淡淡痕迹仍在消退。它的打开耗时可能少算了约 53 ms，PhotoCraft 的评级也可能因此达到 B。\n\n两款编辑器都完整保留了 PNG、PSD 预览图和全部三个栅格图层中的每个像素。这些都是简单的图像图层，因此这项测试无法说明文字、蒙版或效果是否仍可编辑。\n\n我们还没有完成 Photoshop 在这项对比中的计时。"
     },
     "orig:photoshop:perf.scope": {
       "h": "548f7bbb1897",
       "t": "使用一个 604 MB 的三层 PSD 完成三项任务的中位时间，每项测试三轮 · 2026 年 12 月 26 日"
     },
     "orig:photoshop:perf.method": {
-      "h": "2ce38c780ded",
-      "t": "2026 年 12 月 26 日，我们在同一台 Mac mini（M4，10 核，16 GB 内存，macOS 26.6.2，1920 × 1080 显示屏）上运行 Compositor 1.9.5（build 91）Mac 应用和 Google Chrome 159.0.8154.113 中的 PhotoCraft 0.24.6 网页版。两款应用在同一台 Mac 上分别离线运行，没有交替测试。我们还没计时测试本页面部分功能检查所用的 Compositor 2.1.1。练习后，每款应用都对一个合成的未压缩 8192 × 6144 RGB PSD（604 MB）进行了三轮正式计时，该文件包含三个不透明的 8 位栅格图层，每项任务取中间值。每轮 PhotoCraft 测试前，我们都将 Folder 窗口恢复到相同的初始状态。打开文件的计时从在文件选择器中确认文件开始，到画布最后一次可见重绘并点击中间图层确认编辑器有响应为止，其中包括 PhotoCraft 的内存确认提示。在 Compositor 中，计时器判定图片已准备就绪时，打开对话框的淡淡残影还在消退。它的打开时间可能少算了约 53 ms，因此 PhotoCraft 的等级也可能达到 B。导出 PNG 和保存分层 PSD 的计时从执行命令开始，到文件最后一次变化为止，不包括输入路径和五秒稳定性检查。我们在查看计时结果前亲自检查了每张成品图，并核对了 PNG、PSD 预览图和全部三个图层中的每个像素。我们还没计时测试 Photoshop。彩排时，我们无法确认它的窗口是否在最前面，因此正式计时尚未开始。"
+      "h": "633b1551962e",
+      "t": "2026 年 12 月 26 日，我们在同一台 Mac mini（M4，10 核，16 GB 内存，macOS 26.6.2，1920 × 1080 显示屏）上测试了作为 Mac 应用运行的 Compositor 1.9.5（build 91），以及在 Google Chrome 159.0.8154.113 中运行的网页版 PhotoCraft 0.24.6。两款应用都在同一台 Mac 上离线运行，分别进行测试，并非交替测试。我们还没有测试 Compositor 2.1.1，也就是本页部分功能检查所用的版本。练习之后，每款应用都对一个合成的未压缩 8192 × 6144 RGB PSD（604 MB，包含三个不透明的 8-bit 栅格图层）进行了三轮计时，并取每项任务的中间值。每轮 PhotoCraft 测试前，我们都将 Folder 窗口设为相同的初始状态。打开文件的计时从在文件选择器中确认文件开始，到画布最后一次可见重绘完成并点击中间图层确认编辑器有响应为止，其中包括 PhotoCraft 的内存确认提示。在 Compositor 中，计时器判定图片已就绪时，打开对话框的淡淡痕迹仍在消退。它的打开耗时可能少算了约 53 ms，PhotoCraft 的评级也可能因此达到 B。PNG 导出和分层 PSD 保存的计时从执行命令开始，到文件最后一次更改为止，不包括输入路径和五秒稳定性检查。我们在查看计时结果前亲自检查了每张完成的图片，并核对了 PNG、PSD 预览图和全部三个图层中的每个像素。我们还没有完成 Photoshop 在这项对比中的计时。"
     },
     "orig:photoshop:perf.limits": {
       "h": "98038099b289",
@@ -624,9 +624,21 @@
       "h": "005e74d618b4",
       "t": "PhotoCraft 中，巴士被粗糙且重复的岩石纹理覆盖"
     },
+    "orig:photoshop:st:compositor-removing-objects.credit[0]": {
+      "h": "3198150cc692",
+      "t": "Pablo Garcia Saldaña"
+    },
+    "orig:photoshop:st:compositor-removing-objects.credit[1]": {
+      "h": "d03502c43d74",
+      "t": "，"
+    },
+    "orig:photoshop:st:compositor-removing-objects.credit[2]": {
+      "h": "5ff11ab00565",
+      "t": "CC0 1.0"
+    },
     "gr:alternatives/photoshop:Adobe Photoshop:Performance.s": {
-      "h": "d0cc62867682",
-      "t": "我们还没计时测试 Photoshop。彩排时，我们无法确认它的窗口是否在最前面，因此正式计时尚未开始。"
+      "h": "aed4a2a5c83d",
+      "t": "我们还没有完成 Photoshop 在这项对比中的计时。"
     },
     "gr:alternatives/photoshop:Adobe Photoshop:Performance.st": {
       "h": "51e3a01219f2",

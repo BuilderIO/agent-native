@@ -53,8 +53,8 @@
       "t": "Excalidraw は手描き風の無料ホワイトボードです。簡単なフローチャートを、移動できるボックスに変換できます。Miro には有料プランで使える、ワークショップ向けの投票機能やタイマーがあります。"
     },
     "rev:excalidraw:v.intro": {
-      "h": "d0e152876e35",
-      "t": "Excalidraw では、ゲストと共有のホワイトボードにスケッチできます。会議が終わったあと、**来週も編集できるようにするにはどうすればよいでしょうか**？"
+      "h": "511fe3ff1409",
+      "t": "今日のホワイトボードセッションが終わったあと、来週チームが続きから作業できるように、**スケッチを編集できる状態で保つには**どうすればよいでしょうか？"
     },
     "rev:excalidraw:v.good[0]": {
       "h": "4b5cfbc59391",
@@ -423,6 +423,10 @@
     "rev:excalidraw:rep:fb[1].q[3].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News、2026年"
+    },
+    "rev:excalidraw:note:from-text": {
+      "h": "c5aec573d83a",
+      "t": "Miro と Excalidraw はどちらも、Mermaid のテキストを、移動できる図形でできた図に変換します。"
     },
     "rev:excalidraw:note:guests": {
       "h": "216894a7cf31",

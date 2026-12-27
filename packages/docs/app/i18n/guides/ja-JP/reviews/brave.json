@@ -377,8 +377,8 @@
       "t": "**あれこれ気にしなくていいところ。**"
     },
     "rev:brave:rep:fb[0].miss": {
-      "h": "b948cf04d165",
-      "t": "**広告や中断が少ないこと。**スプラッシュ画面の広告が理由でやめた人がいます。別の人は、自分が人間かどうかを確かめるチェックが増えたと感じました。"
+      "h": "dae81dbae291",
+      "t": "**広告や割り込みが少ないです。** スプラッシュ画面の広告を理由に使わなくなった人もいます。別の人は、動作が遅くなったため Firefox に乗り換えました。"
     },
     "rev:brave:rep:fb[0].q[0].text": {
       "h": "897ae0565cdf",
@@ -435,6 +435,26 @@
     "rev:brave:rep:fb[1].q[2].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News、2026年"
+    },
+    "rev:brave:note:translate": {
+      "h": "dba28ca62172",
+      "t": "Chrome と Brave では、拡張機能を追加しなくてもページ全体を翻訳できます。"
+    },
+    "rev:brave:note:profiles": {
+      "h": "ee3d1aa1ffdb",
+      "t": "Chrome では、プロフィールごとにブックマーク、パスワード、拡張機能を分けられます。Brave も同じです。"
+    },
+    "rev:brave:note:tab-groups": {
+      "h": "f6a48833acc5",
+      "t": "Chrome と Brave では「タブグループ」と呼びます。"
+    },
+    "rev:brave:note:reading-list": {
+      "h": "24dd67cf4e2a",
+      "t": "Chrome と Brave には、あとで読むために保存したページをまとめる専用のリーディングリストがあります。"
+    },
+    "rev:brave:note:private-windows": {
+      "h": "48a667389124",
+      "t": "Brave: オプションで Tor ウィンドウを利用できます。"
     },
     "rev:brave:note:chrome-web-store-extensions": {
       "h": "5a26d8657cfa",

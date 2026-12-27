@@ -53,8 +53,8 @@
       "t": "QCAD Community es una aplicación gratuita de dibujo técnico en 2D para planos DXF y PDF a escala. Siga usando AutoCAD si sus clientes necesitan archivos DWG o diseños de hojas editables."
     },
     "rev:qcad:v.intro": {
-      "h": "f30699e7b9fd",
-      "t": "QCAD le permite dibujar planos 2D precisos e imprimirlos a escala. **¿Qué herramientas puede seguir usando gratis** cuando termine la prueba de Professional?"
+      "h": "5ec6a65c1e88",
+      "t": "La prueba de QCAD Professional ha terminado, pero el dibujo está a medio hacer. **¿Qué herramientas puede seguir usando gratis?**"
     },
     "rev:qcad:v.good[0]": {
       "h": "a5fb853fda42",
@@ -193,8 +193,8 @@
       "t": "Community no las incluye. La nota no evalúa lo bien que QCAD Community maneja un dibujo 2D sencillo."
     },
     "rev:qcad:method[13][0]": {
-      "h": "af16ae99cc80",
-      "t": "Las dos personas citadas sobre QCAD no indicaron qué edición usaban. Última actualización: diciembre de 2026."
+      "h": "87882379c172",
+      "t": "Las personas citadas sobre QCAD no dijeron qué edición usaban. Última actualización: diciembre de 2026."
     },
     "rev:qcad:compat.heading": {
       "h": "badbf9f61a15",
@@ -417,8 +417,8 @@
       "t": "A un usuario de QCAD le gusta **todo lo que se puede hacer escribiendo**. A otra persona le pareció sencillo. Ninguno especificó la edición."
     },
     "rev:qcad:rep:fb[1].miss": {
-      "h": "8101270f7255",
-      "t": "El mismo usuario al que le gustó el precio echó en falta el **modelado 3D**."
+      "h": "9bfedababb00",
+      "t": "El mismo usuario al que le gustó el precio echó en falta el **modelado 3D**. A un arquitecto que venía de otros programas CAD **le resultó poco familiar el flujo de trabajo**."
     },
     "rev:qcad:rep:fb[1].q[0].text": {
       "h": "eb76f137959c",
@@ -435,6 +435,14 @@
     "rev:qcad:rep:fb[1].q[1].source": {
       "h": "c4779eb3fce1",
       "t": "Hacker News, 2026, edición no especificada"
+    },
+    "rev:qcad:rep:fb[1].q[2].text": {
+      "h": "27045a0c6440",
+      "t": "Sin embargo, me di cuenta de que su flujo de trabajo tiene muchas diferencias con respecto al de los programas comerciales habituales de dibujo CAD, como AutoCAD. Por ejemplo, tengo que hacer clic en la línea de comandos para poder escribir"
+    },
+    "rev:qcad:rep:fb[1].q[2].source": {
+      "h": "7ad2e3cdadd9",
+      "t": "Foro de QCAD, 2026, edición sin especificar"
     },
     "rev:qcad:note:dwg-files": {
       "h": "df6c81e4c093",

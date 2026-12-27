@@ -53,8 +53,8 @@
       "t": "QCAD Community 是一款免費的 2D 製圖應用程式，可用於 DXF 圖面和按比例縮放的 PDF。如果客戶需要 DWG 檔案或可編輯的圖紙配置，請繼續使用 AutoCAD。"
     },
     "rev:qcad:v.intro": {
-      "h": "f30699e7b9fd",
-      "t": "QCAD 可讓您繪製精確的 2D 平面圖，並按比例列印。Professional 試用期結束後，**哪些工具還能免費使用**？"
+      "h": "5ec6a65c1e88",
+      "t": "QCAD Professional 試用期已結束，但您的圖還只完成一半。**哪些工具還能免費使用？**"
     },
     "rev:qcad:v.good[0]": {
       "h": "a5fb853fda42",
@@ -193,8 +193,8 @@
       "t": "Community 版不包含這些功能。此評分不代表 QCAD Community 處理簡單 2D 圖面的能力。"
     },
     "rev:qcad:method[13][0]": {
-      "h": "af16ae99cc80",
-      "t": "兩位受訪者談到 QCAD 時，沒有說明使用的是哪個版本。最後更新於 2026 年 12 月。"
+      "h": "87882379c172",
+      "t": "引用中提到 QCAD 的使用者沒有說明自己使用哪個版本。最後更新於 2026 年 12 月。"
     },
     "rev:qcad:compat.heading": {
       "h": "badbf9f61a15",
@@ -417,8 +417,8 @@
       "t": "一位 QCAD 使用者喜歡**只要輸入文字就能完成許多操作**。另一位則覺得它容易上手。兩人都沒有說明使用的版本。"
     },
     "rev:qcad:rep:fb[1].miss": {
-      "h": "8101270f7255",
-      "t": "同一位喜歡價格的使用者，也覺得缺少**3D 建模**。"
+      "h": "9bfedababb00",
+      "t": "同一位喜歡價格的使用者也覺得缺少 **3D 建模**。一位從其他 CAD 軟體轉來的建築師覺得 **操作流程不熟悉**。"
     },
     "rev:qcad:rep:fb[1].q[0].text": {
       "h": "eb76f137959c",
@@ -435,6 +435,14 @@
     "rev:qcad:rep:fb[1].q[1].source": {
       "h": "c4779eb3fce1",
       "t": "Hacker News，2026，未註明版本"
+    },
+    "rev:qcad:rep:fb[1].q[2].text": {
+      "h": "27045a0c6440",
+      "t": "不過，我發現它的操作流程和 AutoCAD 等常見商用 CAD 製圖軟體有不少差異。例如，我得先點選命令列才能輸入文字"
+    },
+    "rev:qcad:rep:fb[1].q[2].source": {
+      "h": "7ad2e3cdadd9",
+      "t": "QCAD 論壇，2026 年，版本未註明"
     },
     "rev:qcad:note:dwg-files": {
       "h": "df6c81e4c093",

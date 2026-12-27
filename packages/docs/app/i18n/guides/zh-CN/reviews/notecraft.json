@@ -353,8 +353,8 @@
       "t": "暂时无法测试"
     },
     "gr:reviews/notecraft:NoteCraft:Performance.s": {
-      "h": "4056fd6d012b",
-      "t": "我们在 Linux 上分别向 NoteCraft 和 AFFiNE 粘贴了一篇 90,000 字的笔记，但还没找到三项可以在两款应用中公平计时的任务。"
+      "h": "d0d1e73f7f79",
+      "t": "我们把一篇约 176,000 字的指南粘贴到 Mac 上的 NoteCraft 中。所有文字都粘贴进去了，但页面一直停留在顶部，因此我们的计时器无法判断粘贴何时完成。"
     },
     "gr:reviews/notecraft:NoteCraft:Performance.st": {
       "h": "6cd49c0652e4",

@@ -377,8 +377,8 @@
       "t": "**幾乎不必費心。**"
     },
     "rev:brave:rep:fb[0].miss": {
-      "h": "b948cf04d165",
-      "t": "**廣告和干擾更少。**有人因為啟動畫面上的廣告而離開。另一位使用者則遇到更多驗證自己是人的檢查。"
+      "h": "dae81dbae291",
+      "t": "**減少廣告和干擾。** 有人不滿啟動畫面上的廣告。也有人因為速度變慢而改用 Firefox。"
     },
     "rev:brave:rep:fb[0].q[0].text": {
       "h": "897ae0565cdf",
@@ -435,6 +435,26 @@
     "rev:brave:rep:fb[1].q[2].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News，2026"
+    },
+    "rev:brave:note:translate": {
+      "h": "dba28ca62172",
+      "t": "Chrome 和 Brave 不用安裝擴充功能，就能翻譯整個網頁。"
+    },
+    "rev:brave:note:profiles": {
+      "h": "ee3d1aa1ffdb",
+      "t": "Chrome 會為每個個人資料分別儲存書籤、密碼和擴充功能。Brave 也有相同功能。"
+    },
+    "rev:brave:note:tab-groups": {
+      "h": "f6a48833acc5",
+      "t": "Chrome 和 Brave 稱這項功能為分頁群組。"
+    },
+    "rev:brave:note:reading-list": {
+      "h": "24dd67cf4e2a",
+      "t": "Chrome 和 Brave 都有獨立的閱讀清單，可以儲存稍後閱讀的網頁。"
+    },
+    "rev:brave:note:private-windows": {
+      "h": "48a667389124",
+      "t": "Brave：可選用 Tor 視窗。"
     },
     "rev:brave:note:chrome-web-store-extensions": {
       "h": "5a26d8657cfa",

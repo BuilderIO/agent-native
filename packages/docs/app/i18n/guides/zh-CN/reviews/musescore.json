@@ -49,8 +49,8 @@
       "t": "MuseScore Studio 可免费编写完整乐谱，并提供关联分谱，可供打印和导出，适合整支管弦乐队。了解如何迁移 Sibelius 乐谱，以及打印前需要检查什么。"
     },
     "rev:musescore:v.intro": {
-      "h": "8199425e703f",
-      "t": "使用 MuseScore Studio，您可以输入一段旋律、试听效果，还能免费为每位演奏者打印分谱。在从 Sibelius 转过来之前，请先了解**旧乐谱和演奏者依赖的翻页安排会受到什么影响**。"
+      "h": "7246e88e8739",
+      "t": "使用 MuseScore Studio，您可以输入旋律、试听效果，并为每位演奏者打印分谱。在从 Sibelius 转用它之前，请先了解**旧乐谱和演奏者依赖的翻页位置会如何处理**。"
     },
     "rev:musescore:v.good[0]": {
       "h": "537daeb7d7a4",
@@ -289,8 +289,8 @@
       "t": "Hacker News，2022 年 2 月 26 日"
     },
     "rev:musescore:rep:fb[1].love": {
-      "h": "d11d161fd04f",
-      "t": "**输入音符时可以立即听到效果。**一位音乐人称赞了即时播放功能，以及音符显示在乐谱上的速度。"
+      "h": "23dfe22cfbf0",
+      "t": "**它完全可以满足您对付费软件的需求。**有人试用过商业软件后，又回到了 MuseScore。"
     },
     "rev:musescore:rep:fb[1].miss": {
       "h": "e75917739d85",
@@ -303,6 +303,30 @@
     "rev:musescore:rep:fb[1].q[0].source": {
       "h": "a19bd6d1c9ee",
       "t": "Hacker News，2022"
+    },
+    "rev:musescore:note:midi-entry": {
+      "h": "a1a7637082d4",
+      "t": "MuseScore Studio 可以逐个输入音高，也可以边演奏边录入。Sibelius 将边演奏边录入称为 Flexi-time。"
+    },
+    "rev:musescore:note:chords-and-lyrics": {
+      "h": "e27795c8882d",
+      "t": "两款软件都可以将和弦符号和歌词附加到您选中的音符上，并让它们随音符保留。"
+    },
+    "rev:musescore:note:playing-marks": {
+      "h": "83af127cb28e",
+      "t": "两款软件都可以为音符添加力度记号、连线和奏法记号。在 Sibelius 中，您可以选中音符，然后使用文本样式、快捷键或数字键盘。"
+    },
+    "rev:musescore:note:breaks": {
+      "h": "8517959e7d09",
+      "t": "在休止符后添加分页符，避免在难演奏的乐段中途翻页。"
+    },
+    "rev:musescore:note:repeats": {
+      "h": "3bbb0c5b3e6d",
+      "t": "两款软件都可以添加反复小节线、第一和第二结尾，以及排练记号。"
+    },
+    "rev:musescore:note:transpose": {
+      "h": "3f958178e677",
+      "t": "Sibelius 可以按调号或音程移调选中部分或整份乐谱。MuseScore Studio 可以移调选中部分；如果没有选中内容，则移调整份乐谱。"
     },
     "rev:musescore:note:musicxml": {
       "h": "5f0d21f38a43",

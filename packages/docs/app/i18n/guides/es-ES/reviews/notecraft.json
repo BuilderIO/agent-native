@@ -353,8 +353,8 @@
       "t": "Aún no se puede probar"
     },
     "gr:reviews/notecraft:NoteCraft:Performance.s": {
-      "h": "4056fd6d012b",
-      "t": "Pegamos una nota de 90,000 palabras en NoteCraft y AFFiNE en Linux, pero no hemos encontrado tres tareas que podamos cronometrar de forma justa en ambas."
+      "h": "d0d1e73f7f79",
+      "t": "Pegamos una guía de unas 176,000 palabras en NoteCraft en un Mac. Llegó todo el texto, pero la página se quedó arriba, así que nuestro temporizador no pudo detectar cuándo terminó de pegarse."
     },
     "gr:reviews/notecraft:NoteCraft:Performance.st": {
       "h": "6cd49c0652e4",

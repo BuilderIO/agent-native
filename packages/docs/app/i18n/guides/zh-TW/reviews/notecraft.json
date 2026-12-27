@@ -353,8 +353,8 @@
       "t": "目前無法測試"
     },
     "gr:reviews/notecraft:NoteCraft:Performance.s": {
-      "h": "4056fd6d012b",
-      "t": "我們在 Linux 上將一份 90,000 字的筆記貼到 NoteCraft 和 AFFiNE，但目前還找不到三項能在兩者中公平計時的工作。"
+      "h": "d0d1e73f7f79",
+      "t": "我們在 Mac 上將一份約 176,000 字的指南貼到 NoteCraft。文字全都貼上了，但頁面停留在頂端，所以計時器無法判斷貼上作業何時完成。"
     },
     "gr:reviews/notecraft:NoteCraft:Performance.st": {
       "h": "6cd49c0652e4",

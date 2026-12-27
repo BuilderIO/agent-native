@@ -49,8 +49,8 @@
       "t": "Mit MuseScore Studio können Sie kostenlos Partituren in Orchestergröße mit verknüpften Einzelstimmen schreiben, drucken und exportieren. Erfahren Sie, wie Sie eine Sibelius-Partitur übertragen und was Sie vor dem Drucken prüfen sollten."
     },
     "rev:musescore:v.intro": {
-      "h": "8199425e703f",
-      "t": "Mit MuseScore Studio können Sie kostenlos eine Melodie eingeben, anhören und für jeden Spieler eine Stimme drucken. Bevor Sie Sibelius dafür verlassen, finden Sie heraus, **was mit Ihren alten Partituren und den Umblätterstellen passiert, auf die sich Ihre Spieler verlassen**."
+      "h": "7246e88e8739",
+      "t": "Mit MuseScore Studio können Sie eine Melodie eingeben, anhören und für jeden Musiker eine Stimme ausdrucken. Bevor Sie Sibelius dafür aufgeben, sollten Sie herausfinden, **was mit Ihren alten Partituren und den Seitenwechseln passiert, auf die sich Ihre Musiker verlassen**."
     },
     "rev:musescore:v.good[0]": {
       "h": "537daeb7d7a4",
@@ -289,8 +289,8 @@
       "t": "Hacker News, 26. Februar 2022"
     },
     "rev:musescore:rep:fb[1].love": {
-      "h": "d11d161fd04f",
-      "t": "**Sie können die Noten beim Eingeben hören.** Ein Musiker lobte die sofortige Wiedergabe und wie schnell die Noten auf der Seite erschienen."
+      "h": "23dfe22cfbf0",
+      "t": "**Als Ergänzung zu kostenpflichtigen Programmen kann es ausreichen.** Eine Person hat kommerzielle Programme ausprobiert und ist zu MuseScore zurückgekehrt."
     },
     "rev:musescore:rep:fb[1].miss": {
       "h": "e75917739d85",
@@ -303,6 +303,30 @@
     "rev:musescore:rep:fb[1].q[0].source": {
       "h": "a19bd6d1c9ee",
       "t": "Hacker News, 2022"
+    },
+    "rev:musescore:note:midi-entry": {
+      "h": "a1a7637082d4",
+      "t": "MuseScore Studio gibt Töne einzeln oder während des Spielens ein. In Sibelius heißt das Mitspielen Flexi-time."
+    },
+    "rev:musescore:note:chords-and-lyrics": {
+      "h": "e27795c8882d",
+      "t": "Beide Programme fügen Akkordsymbole und Liedtexte zu den ausgewählten Noten hinzu, und sie bleiben mit diesen Noten verknüpft."
+    },
+    "rev:musescore:note:playing-marks": {
+      "h": "83af127cb28e",
+      "t": "Beide Programme fügen Noten Dynamikangaben, Bögen und Artikulationen hinzu. In Sibelius können Sie eine Note auswählen und Textstile, Tastenkürzel oder das Zahlenfeld verwenden."
+    },
+    "rev:musescore:note:breaks": {
+      "h": "8517959e7d09",
+      "t": "Fügen Sie nach einer Pause einen Umbruch ein, damit ein Seitenwechsel nicht mitten in einer schwierigen Passage liegt."
+    },
+    "rev:musescore:note:repeats": {
+      "h": "3bbb0c5b3e6d",
+      "t": "Beide Programme fügen Wiederholungszeichen, erste und zweite Schlüsse sowie Probenzeichen hinzu."
+    },
+    "rev:musescore:note:transpose": {
+      "h": "3f958178e677",
+      "t": "Sibelius transponiert eine Auswahl oder die gesamte Partitur nach Tonart oder Intervall. MuseScore Studio transponiert eine Auswahl oder die gesamte Partitur, wenn nichts ausgewählt ist."
     },
     "rev:musescore:note:musicxml": {
       "h": "5f0d21f38a43",

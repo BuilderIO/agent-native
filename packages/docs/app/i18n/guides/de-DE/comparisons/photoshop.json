@@ -9,8 +9,8 @@
       "t": "Photoshop hat bei Plug-ins, Aktionen und der präzisen Auswahl feiner Haare weiterhin die Nase vorn. Testen Sie vor dem Wechsel, ob Sie ein Logo ersetzen oder eine Überschrift in einer PSD-Datei bearbeiten können, die Sie bereits zurückgeschickt haben."
     },
     "alt:photoshop:heroNote": {
-      "h": "9c8c21f6ae24",
-      "t": "Mit „Get“ wird die Webversion von PhotoCraft installiert. Die meisten Beispiele unten zeigen, was Sie in der Mac-App tun können."
+      "h": "43ed2e771b1c",
+      "t": "Für die Poster-, Pinsel-, Freistellungs- und Maskenbeispiele kommt PhotoCraft für Mac zum Einsatz. Die hier verfügbare Version läuft im Browser."
     },
     "alt:photoshop:orig.intro": {
       "h": "e8f4bdf7e411",
@@ -125,16 +125,16 @@
       "t": "**PhotoCraft kommt Photoshop am nächsten**, aber diese frühe Version unterstützt keine Photoshop-Plug-ins. Entwickler können Dateien untersuchen und Ebenen über MCP mit PhotoCrafts separater Kommandozeilen-App exportieren."
     },
     "alt:photoshop:app:photocraft.rev.intro": {
-      "h": "e2e9c0eef14d",
-      "t": "**Photoshop-Nutzer erkennen die Bedienfelder und Tastenkürzel wieder.** Wir haben Postertext, Pinsel, Freisteller und Masken auf dem Mac ausprobiert."
+      "h": "07b029a11683",
+      "t": "**Photoshop-Nutzer erkennen die Bedienfelder und Tastenkürzel wieder.** PhotoCraft läuft offline auf Mac, Windows und Linux, ganz ohne Konto oder Abo."
     },
     "alt:photoshop:app:photocraft.rev.good[0]": {
       "h": "115505b9e07e",
       "t": "**Ein Teammitglied kann in Photoshop weiterarbeiten.** Wir haben den Stadtnamen auf einem Poster geändert und eine PSD-Datei gespeichert. Photoshop konnte den Text weiterhin bearbeiten, Schriftart, Größe und Abstände blieben erhalten."
     },
     "alt:photoshop:app:photocraft.rev.good[1]": {
-      "h": "1a3d5d3bf6d5",
-      "t": "**Es gibt keine Rechnung und kein Konto.** Die App läuft auf Mac, Windows und Linux und funktioniert offline."
+      "h": "ec282e19a838",
+      "t": "**Überblenden Sie zwei Fotos, ohne eines davon freizustellen.** Im Modus „Screen“ scheint der Leuchtturm mit der Küste durch das Bergfoto, bis Sie wieder zu „Normal“ wechseln."
     },
     "alt:photoshop:app:photocraft.rev.good[2]": {
       "h": "fa95b2fcfc25",
@@ -357,24 +357,24 @@
       "t": "Der Camera-Raw-Filter"
     },
     "alt:photoshop:app:gimp.intro": {
-      "h": "210fd073ec6e",
-      "t": "GIMP ist ein kostenloser Fotoeditor für alle, die **Filter anpassen oder eine Bildserie automatisieren möchten**. Wir haben es unter Linux ausprobiert."
+      "h": "8af6d56ee79b",
+      "t": "GIMP ist ein kostenloses Bildbearbeitungsprogramm für alle, die **Filter anpassen oder eine Bilderserie automatisiert bearbeiten möchten**."
     },
     "alt:photoshop:app:gimp.rev.intro": {
-      "h": "1c6b96414586",
-      "t": "**Wählen Sie GIMP, wenn Sie sich in ein anderes Werkzeugsystem einarbeiten können.** Wir haben nur Version 3.2.2 unter Linux geprüft."
+      "h": "31201d57fb07",
+      "t": "**Planen Sie Zeit ein, um GIMP kennenzulernen**, wenn Sie Photoshop gewohnt sind. Unsere Ergebnisse beziehen sich ausschließlich auf GIMP 3.2.2 unter Linux."
     },
     "alt:photoshop:app:gimp.rev.good[0]": {
       "h": "a6ffc6975edc",
       "t": "**Ein Abo ist nicht erforderlich.** Dieses Community-Projekt ist unter der GPL kostenlos und bietet Versionen für Linux, Windows und Mac."
     },
     "alt:photoshop:app:gimp.rev.good[1]": {
-      "h": "cdee78e66402",
-      "t": "**Masken und Filter bleiben im eigenen Format von GIMP bearbeitbar.** In unserem Test konnten wir eine gemalte Maske nach dem Speichern und erneuten Öffnen weiter bearbeiten. Filter ließen sich weiterhin ausblenden, neu anordnen und bearbeiten."
+      "h": "4ce05f46bffc",
+      "t": "**Masken und Filter bleiben im eigenen Format von GIMP bearbeitbar.** Auch nach erneutem Öffnen der Datei konnten wir weiter auf der Maske malen und die Filter ausblenden, neu anordnen oder ändern."
     },
     "alt:photoshop:app:gimp.rev.good[2]": {
-      "h": "7c3ba2f605a6",
-      "t": "**Sie können wiederkehrende Aufgaben automatisieren.** GIMP dokumentiert Plug-ins und Skripte für Aufgaben wie das Konvertieren mehrerer Dateien."
+      "h": "1f8640b2f3bf",
+      "t": "**Wandeln Sie mehrere Bilder auf einmal mit einem Skript um.** GIMP unterstützt außerdem Plug-ins."
     },
     "alt:photoshop:app:gimp.rev.bad[0]": {
       "h": "139febadc106",
@@ -401,8 +401,8 @@
       "t": "Kann ich GIMP für Stapelverarbeitung skripten, statt jede Datei einzeln zu bearbeiten?"
     },
     "alt:photoshop:app:gimp.rev.qa[0].a": {
-      "h": "5dccc0df64a5",
-      "t": "**Ja, ein kurzes Python-Skript wandelte unter Linux drei große PNG-Dateien in einem Durchlauf in kleinere JPEG-Dateien um.** Wir fanden keinen integrierten Menüpunkt für die Stapelkonvertierung. Rechnen Sie also damit, ein Skript zu schreiben oder zu finden."
+      "h": "9f70db577e9b",
+      "t": "**Ja, mit einem Skript.** Unter Linux wandelte ein kurzes Python-Skript drei große PNGs in einem Durchlauf in kleinere JPEGs um. Wir haben keinen integrierten Menüpunkt für die Stapelkonvertierung gefunden. Sie müssen also damit rechnen, ein Skript zu schreiben oder zu finden."
     },
     "alt:photoshop:app:gimp.rev.qa[0].sources[0]": {
       "h": "6b43dccbb671",
@@ -457,16 +457,16 @@
       "t": "zum Zeichnen und digitalen Malen"
     },
     "orig:photoshop:perf.summary": {
-      "h": "82bfc4e4e2fe",
-      "t": "**Compositor war bei allen drei Aufgaben auf einem Mac schneller**, mit dem deutlichsten Unterschied beim Export einer PNG-Datei in voller Größe (etwa 1.6 Sekunden gegenüber 3.3 in PhotoCraft). Beim Öffnen der 604 MB großen PSD-Datei lag der Unterschied näher beieinander (etwa 2.6 Sekunden gegenüber 3.1), beim Speichern der PSD mit Ebenen noch näher (etwa 3.9 Sekunden gegenüber 4.2).\n\nPhotoCraft erreichte 74.66 Punkte und lag damit knapp unter einer B (75). Nehmen Sie den Buchstabenunterschied also nicht zu wichtig. In Compositor war noch eine schwache Spur des geöffneten Dialogfensters zu sehen, als unser Timer das Bild als bereit erfasste. Die gemessene Öffnungszeit könnte daher um bis zu etwa 53 ms zu kurz sein, und PhotoCraft könnte dann eine B bekommen. Beide Editoren ließen jedes Pixel in der PNG-Datei, der PSD-Vorschau und allen drei Rasterebenen unverändert. Es waren einfache Bildebenen, daher sagt der Test nichts darüber aus, ob Text, Masken oder Effekte bearbeitbar bleiben. Photoshop haben wir noch nicht gemessen. Bei den Probeläufen konnten wir nicht bestätigen, dass sein Fenster im Vordergrund war, deshalb haben die Zeitmessungen noch nicht begonnen."
+      "h": "d0aa3c5b962d",
+      "t": "**Compositor war bei allen drei Aufgaben auf einem Mac schneller**, mit dem deutlichsten Abstand beim Export eines PNG in voller Größe (etwa 1.6 Sekunden gegenüber 3.3 in PhotoCraft). Beim Öffnen der 604 MB großen PSD war der Unterschied geringer (etwa 2.6 Sekunden gegenüber 3.1), beim Speichern der Ebenen-PSD noch geringer (etwa 3.9 Sekunden gegenüber 4.2).\n\nPhotoCraft erreichte 74.66 Punkte und lag damit knapp unter einer B (75). Nehmen Sie den Abstand bei der Note also nicht zu ernst. In Compositor war ein schwacher Nachhall des geöffneten Dialogs noch am Ausblenden, als unser Timer das Bild als bereit zählte. Die Öffnungszeit könnte dadurch um bis zu etwa 53 ms zu kurz sein. PhotoCraft könnte dann eine B erhalten.\n\nBeide Editoren ließen jedes Pixel im PNG, in der PSD-Vorschau und in allen drei Rasterebenen unverändert. Es handelte sich um einfache Bildebenen. Der Test sagt daher nichts darüber aus, ob Text, Masken oder Effekte bearbeitbar bleiben.\n\nWir haben die Zeitmessung von Photoshop für diesen Vergleich noch nicht abgeschlossen."
     },
     "orig:photoshop:perf.scope": {
       "h": "548f7bbb1897",
       "t": "Medianzeiten für drei Aufgaben mit einer 604 MB großen PSD-Datei mit drei Ebenen, jeweils drei Durchläufe · 26. Dezember 2026"
     },
     "orig:photoshop:perf.method": {
-      "h": "2ce38c780ded",
-      "t": "Am 26. Dezember 2026 haben wir Compositor 1.9.5 (build 91) als Mac-App und PhotoCraft 0.24.6 im Web in Google Chrome 159.0.8154.113 auf demselben Mac mini getestet (M4, 10 Kerne, 16 GB Arbeitsspeicher, macOS 26.6.2, Display mit 1920 × 1080). Beide Apps liefen offline in getrennten Sitzungen auf demselben Mac, nicht abwechselnd. Compositor 2.1.1, die Version, die wir für einige Funktionsprüfungen auf dieser Seite verwendet haben, haben wir nicht gemessen. Nach den Probeläufen führte jede App drei gewertete Durchläufe mit einer synthetischen, unkomprimierten RGB-PSD-Datei mit 8192 × 6144 Pixeln (604 MB) und drei deckenden 8-Bit-Rasterebenen aus. Für jede Aufgabe zählt die mittlere Zeit. Vor jedem PhotoCraft-Durchlauf setzten wir das Fenster „Folder“ auf denselben Ausgangszustand zurück. Die Messung des Öffnens begann mit der Bestätigung der Datei im Dateiauswahldialog und endete nach dem letzten sichtbaren Neuzeichnen der Arbeitsfläche und einem Klick auf die mittlere Ebene, um die Reaktion des Editors zu prüfen. Dazu gehörte auch PhotoCrafts Speicherbestätigungsdialog. In Compositor war noch eine schwache Spur des geöffneten Dialogfensters zu sehen, als unser Timer das Bild als bereit erfasste. Die gemessene Öffnungszeit könnte daher um bis zu etwa 53 ms zu kurz sein, und PhotoCraft könnte dann eine B bekommen. Beim PNG-Export und beim Speichern der PSD mit Ebenen lief die Zeitmessung vom Befehl bis zur letzten Dateiänderung. Die Eingabe des Speicherorts und die fünfsekündige Stabilitätsprüfung waren ausgeschlossen. Wir haben jedes fertige Bild selbst geprüft, bevor wir die Zeiten angesehen haben, und jedes Pixel in der PNG-Datei, der PSD-Vorschau und allen drei Ebenen verifiziert. Photoshop haben wir noch nicht gemessen. Bei den Probeläufen konnten wir nicht bestätigen, dass sein Fenster im Vordergrund war, deshalb haben die Zeitmessungen noch nicht begonnen."
+      "h": "633b1551962e",
+      "t": "Am December 26, 2026 führten wir Compositor 1.9.5 (build 91) als Mac-App und PhotoCraft 0.24.6 als Webversion in Google Chrome 159.0.8154.113 auf demselben Mac mini aus (M4, 10 Kerne, 16 GB Arbeitsspeicher, macOS 26.6.2, Display mit 1920 × 1080). Beide Apps liefen offline in getrennten Sitzungen auf demselben Mac, nicht abwechselnd. Compositor 2.1.1, die Version, die wir für einige Funktionsprüfungen auf dieser Seite verwendet haben, haben wir nicht gemessen. Nach einer Übungsphase führte jede App drei gewertete Durchläufe mit einer synthetischen, unkomprimierten PSD mit 8192 × 6144 RGB-Pixeln (604 MB) und drei deckenden 8-Bit-Rasterebenen aus. Für jede Aufgabe zählt die mittlere Zeit. Vor jeder PhotoCraft-Runde versetzten wir das Ordnerfenster in denselben Ausgangszustand. Beim Öffnen lief die Messung ab der Bestätigung der Datei im Dateiauswahldialog bis zur letzten sichtbaren Neuzeichnung der Arbeitsfläche und einem Klick auf die mittlere Ebene, mit dem wir die Reaktion des Editors bestätigten. Die Speicherabfrage von PhotoCraft war eingeschlossen. In Compositor war ein schwacher Nachhall des geöffneten Dialogs noch am Ausblenden, als unser Timer das Bild als bereit zählte. Die Öffnungszeit könnte dadurch um bis zu etwa 53 ms zu kurz sein. PhotoCraft könnte dann eine B erhalten. PNG-Export und Speichern der Ebenen-PSD wurden ab dem Befehl bis zur letzten Dateiänderung gemessen. Die Eingabe des Pfads und die fünf Sekunden lange Stabilitätsprüfung waren ausgeschlossen. Wir prüften jedes fertige Bild selbst, bevor wir die Zeiten aufriefen, und verifizierten jedes Pixel im PNG, in der PSD-Vorschau und in allen drei Ebenen. Wir haben die Zeitmessung von Photoshop für diesen Vergleich noch nicht abgeschlossen."
     },
     "orig:photoshop:perf.limits": {
       "h": "98038099b289",
@@ -624,9 +624,21 @@
       "h": "005e74d618b4",
       "t": "Der Bus in PhotoCraft mit grob wiederholten Felsstrukturen überdeckt"
     },
+    "orig:photoshop:st:compositor-removing-objects.credit[0]": {
+      "h": "3198150cc692",
+      "t": "Pablo Garcia Saldaña"
+    },
+    "orig:photoshop:st:compositor-removing-objects.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:photoshop:st:compositor-removing-objects.credit[2]": {
+      "h": "5ff11ab00565",
+      "t": "CC0 1.0"
+    },
     "gr:alternatives/photoshop:Adobe Photoshop:Performance.s": {
-      "h": "d0cc62867682",
-      "t": "Photoshop haben wir noch nicht gemessen. Bei den Probeläufen konnten wir nicht bestätigen, dass sein Fenster im Vordergrund war, deshalb haben die Zeitmessungen noch nicht begonnen."
+      "h": "aed4a2a5c83d",
+      "t": "Wir haben die Zeitmessung von Photoshop für diesen Vergleich noch nicht abgeschlossen."
     },
     "gr:alternatives/photoshop:Adobe Photoshop:Performance.st": {
       "h": "51e3a01219f2",

@@ -377,8 +377,8 @@
       "t": "**À quel point ils n’ont pas besoin d’y penser.**"
     },
     "rev:brave:rep:fb[0].miss": {
-      "h": "b948cf04d165",
-      "t": "**Moins de publicités et d’interruptions.** Une personne est partie à cause des publicités sur l’écran de démarrage. Une autre a vu apparaître davantage de vérifications pour confirmer qu’elle était humaine."
+      "h": "dae81dbae291",
+      "t": "**Moins de publicités et d’interruptions.** Une personne est partie à cause des publicités sur l’écran de démarrage. Une autre est passée à Firefox quand le navigateur a ralenti."
     },
     "rev:brave:rep:fb[0].q[0].text": {
       "h": "897ae0565cdf",
@@ -435,6 +435,26 @@
     "rev:brave:rep:fb[1].q[2].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News, 2026"
+    },
+    "rev:brave:note:translate": {
+      "h": "dba28ca62172",
+      "t": "Chrome et Brave traduisent une page entière sans extension."
+    },
+    "rev:brave:note:profiles": {
+      "h": "ee3d1aa1ffdb",
+      "t": "Chrome attribue à chaque profil ses propres favoris, mots de passe et extensions. Brave fait de même."
+    },
+    "rev:brave:note:tab-groups": {
+      "h": "f6a48833acc5",
+      "t": "Chrome et Brave appellent cela des groupes d’onglets."
+    },
+    "rev:brave:note:reading-list": {
+      "h": "24dd67cf4e2a",
+      "t": "Chrome et Brave proposent une liste de lecture distincte pour les pages enregistrées à lire plus tard."
+    },
+    "rev:brave:note:private-windows": {
+      "h": "48a667389124",
+      "t": "Brave : avec une fenêtre Tor en option."
     },
     "rev:brave:note:chrome-web-store-extensions": {
       "h": "5a26d8657cfa",

@@ -9,8 +9,8 @@
       "t": "评测于 2026 年 12 月 · 早期 Alpha 版"
     },
     "rev:photocraft:intro": {
-      "h": "35dab5d9de52",
-      "t": "PhotoCraft 是一款免费的分层照片和图形编辑器。**您能把 PSD 文件交还给客户吗**，并确保文字、抠图和特效都准备好，可以继续修改？"
+      "h": "8b5081f0210a",
+      "t": "**您可以将 PSD 文件交给客户吗**，让文字、抠图和效果都准备好，方便进行下一轮修改？"
     },
     "rev:photocraft:choice": {
       "h": "8b24839d118a",
@@ -61,8 +61,8 @@
       "t": "PhotoCraft 将 Photoshop 的布局、快捷键和 PSD 工作流带到一款免费的早期 Alpha 版编辑器中，但不支持 Photoshop 插件、生成式填充或干净利落的一键抠图。"
     },
     "rev:photocraft:v.intro": {
-      "h": "35dab5d9de52",
-      "t": "PhotoCraft 是一款免费的分层照片和图形编辑器。**您能把 PSD 文件交还给客户吗**，并确保文字、抠图和特效都准备好，可以继续修改？"
+      "h": "8b5081f0210a",
+      "t": "**您可以将 PSD 文件交给客户吗**，让文字、抠图和效果都准备好，方便进行下一轮修改？"
     },
     "rev:photocraft:v.good[0]": {
       "h": "a7d9f876dda5",
@@ -129,8 +129,8 @@
       "t": "Photoshop 中柔和波浪上方的平滑环形线条"
     },
     "rev:photocraft:perf": {
-      "h": "82bfc4e4e2fe",
-      "t": "**在 Mac 上，Compositor 的三项任务都更快**，导出全尺寸 PNG 时差距最明显（PhotoCraft 约 3.3 秒，Compositor 约 1.6 秒）。打开 604 MB PSD 时差距较小（约 3.1 秒对 2.6 秒），保存分层 PSD 时更小（约 4.2 秒对 3.9 秒）。\n\nPhotoCraft 得分为 74.66，略低于 B（75），所以不必太在意这点分数差距。在 Compositor 中，我们计时并判定图片已就绪时，打开对话框的淡淡痕迹还在消退。它的打开时间可能少算了约 53 ms，因此 PhotoCraft 的等级也可能达到 B。两款编辑器都完整保留了 PNG、PSD 预览图和全部三个栅格图层中的每个像素。这些都是简单的图像图层，因此测试无法说明文字、蒙版或效果是否仍可编辑。我们还没有计时测试 Photoshop；预演时无法确认它的窗口位于最前面，因此正式计时尚未开始。"
+      "h": "d0aa3c5b962d",
+      "t": "**在 Mac 上，Compositor 完成这三项任务都更快**，导出全尺寸 PNG 时差距最明显（约 1.6 秒，PhotoCraft 约 3.3 秒）。打开 604 MB 的 PSD 时差距较小（约 2.6 秒，PhotoCraft 约 3.1 秒），保存分层 PSD 时差距更小（约 3.9 秒，PhotoCraft 约 4.2 秒）。\n\nPhotoCraft 得分为 74.66，略低于 B（75），所以不必过分解读评级上的差距。在 Compositor 中，计时器将图像判定为已就绪时，打开对话框的淡淡残影还在消退。因此，它的打开时间可能最多短了约 53 ms，PhotoCraft 的评级也可能达到 B。\n\n两款编辑器都完整保留了 PNG、PSD 预览图和全部三层栅格图层中的每个像素。这些都是简单的图像图层，因此这项测试无法说明文字、蒙版或效果是否仍可编辑。\n\n我们还没有完成 Photoshop 的计时，暂时无法纳入这次比较。"
     },
     "rev:photocraft:method[0][0]": {
       "h": "36e156d1f184",
@@ -373,14 +373,30 @@
       "t": " 是一款处于 Beta 阶段的免费插件，称可在较新的显卡或 Apple 芯片 Mac 上实现这两种功能。我们尚未试用，且其指南列出的 PhotoCraft 版本最高为 0.23。"
     },
     "rev:photocraft:story:removing-objects.credit[0]": {
-      "h": "94d6a11f3fd4",
-      "t": "欧洲航天局、NASA 和 J. Hester（亚利桑那州立大学）"
+      "h": "3198150cc692",
+      "t": "Pablo Garcia Saldaña"
     },
     "rev:photocraft:story:removing-objects.credit[1]": {
       "h": "d03502c43d74",
       "t": "，"
     },
     "rev:photocraft:story:removing-objects.credit[2]": {
+      "h": "5ff11ab00565",
+      "t": "CC0 1.0"
+    },
+    "rev:photocraft:story:removing-objects.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:photocraft:story:removing-objects.credit[4]": {
+      "h": "94d6a11f3fd4",
+      "t": "European Space Agency、NASA 和 J. Hester（Arizona State University）"
+    },
+    "rev:photocraft:story:removing-objects.credit[5]": {
+      "h": "d03502c43d74",
+      "t": "，"
+    },
+    "rev:photocraft:story:removing-objects.credit[6]": {
       "h": "c46701fbec13",
       "t": "CC BY 4.0"
     },
@@ -569,16 +585,16 @@
       "t": "适合绘图和数字绘画"
     },
     "orig:photoshop:perf.summary": {
-      "h": "82bfc4e4e2fe",
-      "t": "**在 Mac 上，Compositor 完成这三项任务都更快**，导出全尺寸 PNG 时差距最明显（约 1.6 秒，PhotoCraft 为 3.3 秒）。打开 604 MB 的 PSD 时差距较小（约 2.6 秒，PhotoCraft 为 3.1 秒），保存分层 PSD 时差距更小（约 3.9 秒，PhotoCraft 为 4.2 秒）。\n\nPhotoCraft 得分为 74.66，略低于 B（75），所以别太在意字母评级之间的差距。在 Compositor 中，计时器将图片判定为已就绪时，打开对话框的淡淡残影仍在消退。它的打开时间可能少算了约 53 ms，因此 PhotoCraft 的评级也可能是 B。两个编辑器都完整保留了 PNG、PSD 预览图和全部三层栅格图层中的每个像素。这些都是简单的图像图层，因此测试无法说明文字、蒙版或效果能否继续编辑。我们还没有测试 Photoshop 的速度；排练时，我们无法确认它的窗口是否位于最前面，因此尚未开始正式计时。"
+      "h": "d0aa3c5b962d",
+      "t": "**在 Mac 上，Compositor 完成这三项任务都更快**，导出全尺寸 PNG 时差距最明显（约 1.6 秒，PhotoCraft 约 3.3 秒）。打开 604 MB 的 PSD 时差距较小（约 2.6 秒，PhotoCraft 约 3.1 秒），保存分层 PSD 时差距更小（约 3.9 秒，PhotoCraft 约 4.2 秒）。\n\nPhotoCraft 得分为 74.66，略低于 B（75），所以不必过分解读评级上的差距。在 Compositor 中，计时器将图像判定为已就绪时，打开对话框的淡淡残影还在消退。因此，它的打开时间可能最多短了约 53 ms，PhotoCraft 的评级也可能达到 B。\n\n两款编辑器都完整保留了 PNG、PSD 预览图和全部三层栅格图层中的每个像素。这些都是简单的图像图层，因此这项测试无法说明文字、蒙版或效果是否仍可编辑。\n\n我们还没有完成 Photoshop 的计时，暂时无法纳入这次比较。"
     },
     "orig:photoshop:perf.scope": {
       "h": "548f7bbb1897",
       "t": "三个任务各测三轮，每轮使用一个 604 MB、三图层 PSD，报告中位耗时 · 2026 年 12 月 26 日"
     },
     "orig:photoshop:perf.method": {
-      "h": "2ce38c780ded",
-      "t": "2026年12月26日，我们在同一台 Mac mini（M4，10 核，16 GB 内存，macOS 26.6.2，1920 × 1080 显示器）上，将 Compositor 1.9.5（build 91）作为 Mac 应用运行，并在 Google Chrome 159.0.8154.113 中运行网页版 PhotoCraft 0.24.6。两款应用在同一台 Mac 上分别离线运行，使用独立会话，并非交替运行。我们尚未计时 Compositor 2.1.1；本页部分功能检查使用的是该版本。练习后，每款应用都对一个合成的未压缩 8192 × 6144 RGB PSD（604 MB）进行了三轮计时。文件包含三个不透明的 8-bit 栅格图层，每项任务取中间用时。每轮 PhotoCraft 测试前，我们都将 Folder 窗口设为相同的初始状态。打开文件的计时从在文件选择器中确认文件开始，到画布最后一次可见重绘结束，并点击中间图层以确认编辑器有响应；其中也包括 PhotoCraft 的内存确认提示。在 Compositor 中，计时器将图片记为就绪时，打开对话框的淡淡残影仍在消退。因此，其打开用时可能最多短约 53 ms，PhotoCraft 的评级届时可能会是 B。PNG 导出和分层 PSD 保存的计时从执行命令开始，到文件最后一次更改结束，不包括输入路径和 5 秒稳定性检查。查看计时结果前，我们亲自检查了每张完成的图片，并逐像素核对 PNG、PSD 预览图和全部三个图层。我们还没有为 Photoshop 计时。彩排时，我们无法确认其窗口是否位于最前，因此尚未开始正式计时。"
+      "h": "633b1551962e",
+      "t": "2026 年 12 月 26 日，我们在同一台 Mac mini（M4，10 核，16 GB 内存，macOS 26.6.2，1920 × 1080 显示屏）上，将 Compositor 1.9.5（build 91）作为 Mac 应用运行，并在 Google Chrome 159.0.8154.113 中运行网页版 PhotoCraft 0.24.6。两款应用在同一台 Mac 上分别离线运行，没有交替测试。我们尚未计时 Compositor 2.1.1，也就是本页面部分功能检查所用的版本。经过练习后，每款应用都对一个合成的未压缩 8192 × 6144 RGB PSD（604 MB）进行了三轮正式测试，该文件包含三个不透明的 8 位栅格图层；每项任务取中间值。每轮 PhotoCraft 测试前，我们都将 Folder 窗口设为相同的初始状态。打开文件的计时从在文件选择器中确认文件开始，到画布最后一次可见重绘结束，并点击中间图层确认编辑器有响应；其中也包括 PhotoCraft 的内存确认提示。在 Compositor 中，计时器将图像判定为已就绪时，打开对话框的淡淡残影还在消退。因此，它的打开时间可能最多短了约 53 ms，PhotoCraft 的评级也可能达到 B。PNG 导出和分层 PSD 保存的计时从执行命令开始，到文件最后一次更改结束，不包括输入路径和五秒稳定性检查。我们亲自检查了每张完成的图像，然后才查看计时结果，并验证了 PNG、PSD 预览图和全部三个图层中的每个像素。我们还没有完成 Photoshop 的计时，暂时无法纳入这次比较。"
     },
     "orig:photoshop:perf.limits": {
       "h": "98038099b289",
@@ -736,9 +752,21 @@
       "h": "005e74d618b4",
       "t": "在 PhotoCraft 中用粗糙且重复的岩石纹理覆盖巴士"
     },
+    "orig:photoshop:st:compositor-removing-objects.credit[0]": {
+      "h": "3198150cc692",
+      "t": "Pablo Garcia Saldaña"
+    },
+    "orig:photoshop:st:compositor-removing-objects.credit[1]": {
+      "h": "d03502c43d74",
+      "t": "，"
+    },
+    "orig:photoshop:st:compositor-removing-objects.credit[2]": {
+      "h": "5ff11ab00565",
+      "t": "CC0 1.0"
+    },
     "gr:reviews/photocraft:Adobe Photoshop:Performance.s": {
-      "h": "d0cc62867682",
-      "t": "我们还没有测试 Photoshop 的速度。排练时，我们无法确认它的窗口是否位于最前面，因此尚未开始正式计时。"
+      "h": "aed4a2a5c83d",
+      "t": "我们还没有完成 Photoshop 的计时，暂时无法纳入这次比较。"
     },
     "gr:reviews/photocraft:Adobe Photoshop:Performance.st": {
       "h": "51e3a01219f2",
