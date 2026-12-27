@@ -33,7 +33,7 @@ export const claudeCode: OriginalGuide = {
   guideLink: "See Claude Code alternatives",
   performance: {
     summary:
-      "Claude Code and Codex CLI were neck and neck. Both saved about 19 seconds over OpenCode when reading 200 files, but searches were close across all three. Scripted replies leave out the time an AI model spends thinking.",
+      "Claude Code and Codex CLI felt even on reading whole projects, and both were faster than OpenCode there. Searches were close across all three. Scripted replies leave out a real model’s thinking time.",
     scope:
       "The apps’ own time on three scripted terminal jobs, three rounds each. No AI model ran.",
     method:

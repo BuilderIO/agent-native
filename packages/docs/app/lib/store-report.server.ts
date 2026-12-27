@@ -395,7 +395,7 @@ function sharedSpeed(slug: string, name: string, reviewId?: string) {
   if (slug === "tableplus" && name === "DbGate")
     return {
       source: "datagrip",
-      note: "DbGate got its speed letter in our test with DataGrip. TablePlus wasn’t in that test.",
+      note: "DbGate’s speed letter comes from its test against DataGrip, not TablePlus.",
     };
 }
 
