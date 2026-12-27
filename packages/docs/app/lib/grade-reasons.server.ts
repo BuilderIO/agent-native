@@ -6,13 +6,6 @@ export const gradeReasons: Partial<
   Record<string, Record<string, GradeReasons>>
 > = {
   "alternatives/ableton-live": {
-    "Ableton Live": {
-      Performance: {
-        sentence:
-          "We didn’t time Ableton Live because we don’t have a signed-in copy.",
-        status: "Can't test yet",
-      },
-    },
     openDAW: {},
   },
   "alternatives/acrobat": {
@@ -172,20 +165,6 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
     },
-    "T3 Code": {
-      Performance: {
-        sentence:
-          "We couldn’t get one set of steps to work the same way in T3 Code and Emdash, so we don’t have times we can compare.",
-        status: "Not tested",
-      },
-    },
-    Emdash: {
-      Performance: {
-        sentence:
-          "We couldn’t get one set of steps to work the same way in T3 Code and Emdash, so we don’t have times we can compare.",
-        status: "Not tested",
-      },
-    },
   },
   "alternatives/cursor": {
     Cursor: {
@@ -200,8 +179,9 @@ export const gradeReasons: Partial<
         status: "No public record",
       },
       Performance: {
-        sentence: "We haven’t timed Cursor since it became Grok Build.",
-        status: "Not tested",
+        sentence:
+          "Cursor and VS Code took about the same time on three large-file jobs. There’s no letter yet because Zed hasn’t finished the same test.",
+        status: "Not graded",
       },
     },
     "VS Code (OSS)": {
@@ -711,13 +691,7 @@ export const gradeReasons: Partial<
     Thunderbird: {},
   },
   "alternatives/photoshop": {
-    "Adobe Photoshop": {
-      Performance: {
-        sentence:
-          "We don’t have usable Photoshop times yet for opening a large PSD, exporting a PNG and saving a layered PSD. Its Save windows didn’t tell our timer where the file would go, so we changed the timer and are still testing it.",
-        status: "Not tested",
-      },
-    },
+    "Adobe Photoshop": {},
     Compositor: {},
   },
   "alternatives/pitch": {
@@ -750,22 +724,11 @@ export const gradeReasons: Partial<
     "Google Slides": {
       Compatibility: {
         sentence:
-          "We didn’t open the PowerPoint files in Google Slides, which needs a Google account.",
-        status: "Can't test yet",
-      },
-      Performance: {
-        sentence:
-          "We couldn’t find a fair way to time Google Slides against the other apps here. It works with Google’s servers, so our times would partly measure the internet connection.",
-        status: "Can't test yet",
+          "We timed one presentation. We haven’t checked how well a set of PowerPoint files survives editing and saving in Google Slides.",
+        status: "Not tested",
       },
     },
-    "Microsoft PowerPoint": {
-      Performance: {
-        sentence:
-          "We haven’t graded PowerPoint for speed. In a trial run, two of the three jobs were too quick to time reliably.",
-        status: "Not graded",
-      },
-    },
+    "Microsoft PowerPoint": {},
     "Open Slide": {},
   },
   "alternatives/premiere-pro": {},
@@ -955,8 +918,9 @@ export const gradeReasons: Partial<
         status: "No public record",
       },
       Performance: {
-        sentence: "We haven’t timed Cursor since it became Grok Build.",
-        status: "Not tested",
+        sentence:
+          "Cursor and VS Code took about the same time on three large-file jobs. There’s no letter yet because Zed hasn’t finished the same test.",
+        status: "Not graded",
       },
     },
     "VS Code (OSS)": {
@@ -1121,8 +1085,9 @@ export const gradeReasons: Partial<
     },
     Cursor: {
       Performance: {
-        sentence: "We haven’t timed Cursor since it became Grok Build.",
-        status: "Not tested",
+        sentence:
+          "Cursor and VS Code took about the same time on three large-file jobs. There’s no letter yet because Zed hasn’t finished the same test.",
+        status: "Not graded",
       },
     },
   },
@@ -1148,13 +1113,7 @@ export const gradeReasons: Partial<
     },
   },
   "reviews/compositor": {
-    "Adobe Photoshop": {
-      Performance: {
-        sentence:
-          "We don’t have usable Photoshop times yet for opening a large PSD, exporting a PNG and saving a layered PSD. Its Save windows didn’t tell our timer where the file would go, so we changed the timer and are still testing it.",
-        status: "Not tested",
-      },
-    },
+    "Adobe Photoshop": {},
     Compositor: {},
   },
   "reviews/concat": {
@@ -1196,13 +1155,7 @@ export const gradeReasons: Partial<
         status: "Not graded",
       },
     },
-    "Microsoft PowerPoint": {
-      Performance: {
-        sentence:
-          "We haven’t graded PowerPoint for speed. In a trial run, two of the three jobs were too quick to time reliably.",
-        status: "Not graded",
-      },
-    },
+    "Microsoft PowerPoint": {},
   },
   "reviews/designcraft": {
     DesignCraft: {
@@ -1292,15 +1245,7 @@ export const gradeReasons: Partial<
       },
     },
   },
-  "reviews/helio": {
-    "Ableton Live": {
-      Performance: {
-        sentence:
-          "We didn’t time Ableton Live because we don’t have a signed-in copy.",
-        status: "Can't test yet",
-      },
-    },
-  },
+  "reviews/helio": {},
   "reviews/hyperframes": {
     "Adobe After Effects": {},
     HyperFrames: {
@@ -1545,13 +1490,6 @@ export const gradeReasons: Partial<
     },
   },
   "reviews/opendaw": {
-    "Ableton Live": {
-      Performance: {
-        sentence:
-          "We didn’t time Ableton Live because we don’t have a signed-in copy.",
-        status: "Can't test yet",
-      },
-    },
     openDAW: {},
   },
   "reviews/openpencil": {},
@@ -1570,13 +1508,7 @@ export const gradeReasons: Partial<
     PdfCraft: {},
   },
   "reviews/photocraft": {
-    "Adobe Photoshop": {
-      Performance: {
-        sentence:
-          "We don’t have usable Photoshop times yet for opening a large PSD, exporting a PNG and saving a layered PSD. Its Save windows didn’t tell our timer where the file would go, so we changed the timer and are still testing it.",
-        status: "Not tested",
-      },
-    },
+    "Adobe Photoshop": {},
   },
   "reviews/posthog": {
     Amplitude: {
@@ -1705,13 +1637,6 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
     },
-    "T3 Code": {
-      Performance: {
-        sentence:
-          "We couldn’t get one set of steps to work the same way in T3 Code and Emdash, so we don’t have times we can compare.",
-        status: "Not tested",
-      },
-    },
   },
   "reviews/texturecraft": {
     "Substance 3D Painter": {
@@ -1768,8 +1693,9 @@ export const gradeReasons: Partial<
     },
     Cursor: {
       Performance: {
-        sentence: "We haven’t timed Cursor since it became Grok Build.",
-        status: "Not tested",
+        sentence:
+          "Cursor and VS Code took about the same time on three large-file jobs. There’s no letter yet because Zed hasn’t finished the same test.",
+        status: "Not graded",
       },
     },
   },

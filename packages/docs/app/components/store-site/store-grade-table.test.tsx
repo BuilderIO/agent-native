@@ -1764,7 +1764,7 @@ it.each([
     "vs-code",
     "B",
     // oracle-change: VS Code (OSS) was timed in the same test now, so one note covers both.
-    "Speed grades for VS Code (OSS) and Zed come from our large-file test against VS Code. Cursor wasn’t timed there.",
+    "Speed grades for VS Code (OSS) and Zed come from our December 24 test against VS Code. Cursor wasn’t in that test.",
   ],
   [
     "google-sheets",
@@ -1949,6 +1949,8 @@ it("counts AutoCAD’s and CADCraft’s speed in their Overall, with no note abo
 
 it("pins every generated separate-tests note across comparisons and reviews and counts 3+ tests", () => {
   const expectedBySlug: Record<string, string> = {
+    "ableton-live":
+      "We timed Ableton Live against openDAW on a Mac with 16 audio tracks. openDAW keeps its grade from the MIDI test against Helio on Linux.",
     // oracle-change: drawDB keeps its ChartDB grade and has a separate test with dbdiagram.io.
     "dbdiagram-io":
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. drawDB appears in both tests; its grade comes from the one with ChartDB.",
@@ -1987,13 +1989,17 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     autocad:
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. LibreCAD and QCAD Community were tested on Linux, AutoCAD and CADCraft on a Mac. CADCraft ran in both, and its grade comes from the Mac.",
     // oracle-change: Lucidchart has no note. Graphviz Online and Mermaid Live Editor show their grades only under Performance.
+    // oracle-change: PowerPoint and Google Slides are now graded in separate tests.
+    powerpoint:
+      "PowerPoint’s grade comes from timing it against DeckCraft’s Mac app. We graded Google Slides separately, against DeckCraft’s web edition on a 465-slide deck. The two grades can’t be compared directly.",
     warp: "Speed grades here come from two separate tests, so they can’t all be compared with each other. Warp appears in both tests; its grade comes from the one with Ghostty.",
     "google-chrome":
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. Firefox was tested on Linux, Google Chrome, Brave and Zen on a Mac. Brave and Zen ran in both, and their grades come from the Mac.",
     datagrip:
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. DataGrip appears in both tests; its grade comes from the one with DBeaver.",
+    // oracle-change: Photoshop now has a speed grade from its own Mac test with GIMP and PhotoCraft.
     photoshop:
-      "Speed grades here come from two separate tests, so they can’t all be compared with each other. GIMP was tested on Linux, Compositor and PhotoCraft on a Mac. PhotoCraft ran in both, and its grade comes from the Mac.",
+      "Photoshop’s speed grade comes from a separate Mac test, where GIMP and PhotoCraft each got a C. GIMP’s grade here comes from a Linux test, and PhotoCraft’s from the Mac test against Compositor.",
   };
   const actualBySlug: Record<string, string> = {};
   for (const guide of alternatives) {

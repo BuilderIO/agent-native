@@ -1060,8 +1060,8 @@ const guideShots: Partial<Record<string, readonly Screenshot[]>> = {
   compositor: [
     {
       src: "/store-preview/samples/riviera-compositor.webp",
-      width: 1300,
-      height: 816,
+      width: 1440,
+      height: 960,
     },
     {
       src: "/store-preview/samples/lake-compositor.webp",

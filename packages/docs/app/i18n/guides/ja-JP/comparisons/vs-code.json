@@ -1001,12 +1001,12 @@
       "t": "公開記録なし"
     },
     "gr:alternatives/vs-code:Cursor:Performance.s": {
-      "h": "4693b95c5b1d",
-      "t": "Cursor が Grok Build になってからは、計測していません。"
+      "h": "2e9bdaaf987f",
+      "t": "Cursor と VS Code は、3 つの大きなファイルの処理でほぼ同じ時間でした。Zed が同じテストをまだ終えていないため、グレードはまだありません。"
     },
     "gr:alternatives/vs-code:Cursor:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未テスト"
+      "h": "f83d298e6751",
+      "t": "評価なし"
     },
     "gr:alternatives/vs-code:VS Code (OSS):Features.s": {
       "h": "585f6e7e2cf3",

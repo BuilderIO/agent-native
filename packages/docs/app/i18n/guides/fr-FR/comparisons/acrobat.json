@@ -529,8 +529,8 @@
       "t": "PdfCraft et ONLYOFFICE permettent aux relecteurs d’annoter un brouillon. Une note et un surlignage ajoutés avec l’outil en ligne de commande de PdfCraft s’affichaient dans un autre lecteur PDF. ONLYOFFICE permet de commenter un passage de texte et de répondre dans des fils de discussion ; le passage reste surligné."
     },
     "cmp:acrobat:row:organize-pages.note": {
-      "h": "3c35765ad536",
-      "t": "Dans PdfCraft, rien ne change dans votre fichier tant que vous ne l’enregistrez pas. ONLYOFFICE permet d’insérer, de faire pivoter et de supprimer des pages, ainsi que de modifier leur ordre en faisant glisser les miniatures."
+      "h": "aba614401bf7",
+      "t": "Dans PdfCraft, rien ne change dans votre fichier avant l'enregistrement. Lors de deux tests distincts sous Chrome avec PdfCraft web 0.23.2, l'enregistrement des pages 100 à 300 d'un PDF de 600 pages n'a produit ni fichier ni message d'erreur dans les 90 et 300 secondes, respectivement. Un test antérieur a enregistré 56 pages sur 600 dans un nouveau PDF. ONLYOFFICE vous permet d'insérer, de faire pivoter et de supprimer des pages, et de changer leur ordre en faisant glisser les vignettes."
     },
     "cmp:acrobat:row:combine-pdfs.note": {
       "h": "b2b1d4ee351a",

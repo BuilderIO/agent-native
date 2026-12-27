@@ -254,11 +254,18 @@ it("uses the same hosted inbox for Gmail and Mail and keeps Thunderbird’s sepa
   const review = reviewFor("mail");
   assert(guide && review);
   const comparison = guideScores(guide);
-  expect(comparison.originalScores.performance).toBeCloseTo(87.7591, 4);
+  // oracle-change: The December 27 hosted retest includes five rounds after the inbox fix.
+  expect(comparison.originalScores.performance).toBeCloseTo(99.2502, 4);
+  const [, mail] = speedScores(
+    ["Gmail", "Agent-Native Mail"],
+    comparison.fieldwork?.trial,
+  );
+  expect(mail?.range?.[0]).toBeCloseTo(86.9865, 4);
+  expect(mail?.range?.[1]).toBeCloseTo(90.7661, 4);
   expect(
     comparison.rows.find((row) => row.app === "Thunderbird")?.performance,
   ).toBeCloseTo(12.86843, 4);
-  expect(reviewReport(review).score.performance).toBeCloseTo(40.4141, 4);
+  expect(reviewReport(review).score.performance).toBeCloseTo(90.8428, 4);
 });
 
 it("shows each separate spreadsheet pair with its own scores", () => {

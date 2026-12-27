@@ -472,14 +472,6 @@
       "h": "f83d298e6751",
       "t": "評価なし"
     },
-    "gr:reviews/deckcraft:Microsoft PowerPoint:Performance.s": {
-      "h": "1f2aaa9cc3aa",
-      "t": "PowerPoint の速度は採点していません。試用では 3 つの作業のうち 2 つが速すぎて、正確に時間を測れませんでした。"
-    },
-    "gr:reviews/deckcraft:Microsoft PowerPoint:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "評価なし"
-    },
     "rev:deckcraft:note:pictures-and-charts": {
       "h": "0cacb717c7c9",
       "t": "どちらも画像やグラフを追加できます。PowerPoint for Macでは数値を変更するとグラフが更新されました。DeckCraftでは元データの編集に一部対応しています。"

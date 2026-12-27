@@ -644,22 +644,6 @@
       "h": "51e3a01219f2",
       "t": "No probado"
     },
-    "gr:alternatives/conductor:T3 Code:Performance.s": {
-      "h": "26e3de8e843b",
-      "t": "No conseguimos que un mismo conjunto de pasos funcionara igual en T3 Code y Emdash, así que no tenemos tiempos comparables."
-    },
-    "gr:alternatives/conductor:T3 Code:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "No probado"
-    },
-    "gr:alternatives/conductor:Emdash:Performance.s": {
-      "h": "26e3de8e843b",
-      "t": "No conseguimos que un mismo conjunto de pasos funcionara igual en T3 Code y Emdash, así que no tenemos tiempos comparables."
-    },
-    "gr:alternatives/conductor:Emdash:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "No probado"
-    },
     "cmp:conductor:fb[1].q[4].text": {
       "h": "fcbe264e277e",
       "t": "Lo instalé en mi portátil, configuré el túnel de t3 connect desde mi teléfono y puedo ejecutar varios agentes/hilos en mi portátil desde cualquier lugar."
@@ -671,6 +655,46 @@
     "cmp:conductor:link[0]": {
       "h": "5ce0faed26bc",
       "t": "Flujo de trabajo de Conductor"
+    },
+    "orig:conductor:perf.summary": {
+      "h": "a616ff16229d",
+      "t": "T3 Code imprimió cuatro millones de líneas en 1.20 segundos y Emdash tardó 2.29 segundos. T3 Code también reabrió el proyecto antes."
+    },
+    "orig:conductor:perf.scope": {
+      "h": "d2a466439f03",
+      "t": "Cinco rondas por tarea · Mac · 27 de diciembre de 2026"
+    },
+    "orig:conductor:perf.method": {
+      "h": "f71dbc963d25",
+      "t": "Usamos T3 Code Beta 0.1.17 y Emdash 1.2.24 con un proyecto Git local de muestra en un Mac M4 con 16 GB de memoria y macOS 26.6.2. Dejamos la red activada, pero no hicimos llamadas a modelos ni pushes. Sumamos 12 ciclos desde el clic para abrir un terminal hasta que el nuevo indicador de comandos tenía el foco y desde el cierre hasta que el indicador de comandos original recuperaba el foco, incluida la confirmación de T3 Code. Cronometramos la impresión de un archivo de 88 MB desde que se pulsaba Enter hasta la última línea y un indicador de comandos nuevo. Después de cerrar la aplicación, cronometramos cada inicio hasta que aparecía el nombre del proyecto y el control del terminal se podía usar. Emdash restaura el terminal automáticamente. En T3 Code haces clic para abrirlo. Comprobamos el indicador de comandos después de cronometrar. T3 Code fue primero en las rondas impares. Añadimos la cuarta y la quinta ronda porque un terminal tardó 1.05 segundos en abrirse en la segunda ronda, lo que llevó el total de esa ronda a 2.15 segundos. Conservamos las cinco rondas, incluida la variación del 91.7% en esa tarea."
+    },
+    "orig:conductor:perf.limits": {
+      "h": "25154db89870",
+      "t": "Probamos el trabajo local en el terminal frente a Emdash. Conductor no estaba en la prueba y no cronometramos las respuestas de la IA."
+    },
+    "orig:conductor:perf.evidence": {
+      "h": "b766b5aaa688",
+      "t": "Cómo cronometramos los terminales y cada ejecución"
+    },
+    "cmp:conductor:trial.scope": {
+      "h": "d2a466439f03",
+      "t": "Cinco rondas por tarea · Mac · 27 de diciembre de 2026"
+    },
+    "cmp:conductor:trial.summary": {
+      "h": "a616ff16229d",
+      "t": "T3 Code imprimió cuatro millones de líneas en 1.20 segundos y Emdash tardó 2.29 segundos. T3 Code también reabrió el proyecto antes."
+    },
+    "cmp:conductor:trial.method": {
+      "h": "f71dbc963d25",
+      "t": "Usamos T3 Code Beta 0.1.17 y Emdash 1.2.24 con un proyecto Git local de muestra en un Mac M4 con 16 GB de memoria y macOS 26.6.2. Dejamos la red activada, pero no hicimos llamadas a modelos ni pushes. Sumamos 12 ciclos desde el clic para abrir un terminal hasta que el nuevo indicador de comandos tenía el foco y desde el cierre hasta que el indicador de comandos original recuperaba el foco, incluida la confirmación de T3 Code. Cronometramos la impresión de un archivo de 88 MB desde que se pulsaba Enter hasta la última línea y un indicador de comandos nuevo. Después de cerrar la aplicación, cronometramos cada inicio hasta que aparecía el nombre del proyecto y el control del terminal se podía usar. Emdash restaura el terminal automáticamente. En T3 Code haces clic para abrirlo. Comprobamos el indicador de comandos después de cronometrar. T3 Code fue primero en las rondas impares. Añadimos la cuarta y la quinta ronda porque un terminal tardó 1.05 segundos en abrirse en la segunda ronda, lo que llevó el total de esa ronda a 2.15 segundos. Conservamos las cinco rondas, incluida la variación del 91.7% en esa tarea."
+    },
+    "cmp:conductor:trial.gn[T3 Code]": {
+      "h": "3d7daa783cf5",
+      "t": "Comparamos T3 Code y Emdash en un solo Mac M4 usando comandos locales en el terminal y un reinicio del proyecto. Conductor quedó fuera de esta prueba."
+    },
+    "cmp:conductor:trial.gn[Emdash]": {
+      "h": "3d7daa783cf5",
+      "t": "Comparamos T3 Code y Emdash en un solo Mac M4 usando comandos locales en el terminal y un reinicio del proyecto. Conductor quedó fuera de esta prueba."
     }
   }
 }

@@ -765,36 +765,60 @@
       "t": "채점하지 않음"
     },
     "gr:alternatives/powerpoint:Google Slides:Compatibility.s": {
-      "h": "4f4bec59348b",
-      "t": "Google 계정이 필요한 Google Slides에서는 PowerPoint 파일을 열어 보지 않았습니다."
+      "h": "59e9078f4689",
+      "t": "프레젠테이션 하나를 측정했습니다. PowerPoint 파일 세트를 Google Slides에서 편집하고 저장했을 때 얼마나 잘 유지되는지는 아직 확인하지 않았습니다."
     },
     "gr:alternatives/powerpoint:Google Slides:Compatibility.st": {
-      "h": "6cd49c0652e4",
-      "t": "아직 테스트할 수 없음"
-    },
-    "gr:alternatives/powerpoint:Google Slides:Performance.s": {
-      "h": "7c40b94ad1b9",
-      "t": "Google Slides를 이 앱들과 공정하게 비교할 수 있는 속도 측정 방법을 찾지 못했습니다. Google 서버를 사용하므로 측정 시간에는 인터넷 연결 속도도 일부 반영됩니다."
-    },
-    "gr:alternatives/powerpoint:Google Slides:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "아직 테스트할 수 없음"
-    },
-    "gr:alternatives/powerpoint:Microsoft PowerPoint:Performance.s": {
-      "h": "1f2aaa9cc3aa",
-      "t": "PowerPoint의 속도 등급은 산정하지 않았습니다. 시험 실행에서 작업 세 가지 중 두 가지는 안정적으로 시간을 측정하기에 너무 빨랐습니다."
-    },
-    "gr:alternatives/powerpoint:Microsoft PowerPoint:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "채점하지 않음"
+      "h": "51e3a01219f2",
+      "t": "테스트하지 않음"
     },
     "cmp:powerpoint:speed[DeckCraft]": {
-      "h": "284ae50d4fd7",
-      "t": "이 속도 등급은 DeckCraft 웹 에디션을 Pitch와 Open Slide와 비교합니다(PowerPoint가 아니고 Mac용 DeckCraft도 아닙니다). DeckCraft의 D는 C에 가깝습니다. 저희 타이머가 Open Slide의 처음과 모든 사진 변경에서 57 ms 너무 일찍 멈췄지만 DeckCraft에서는 그렇지 않았다면 DeckCraft는 C를 받았을 것입니다."
+      "h": "1b265848939d",
+      "t": "이 속도 등급은 Agent-Native가 설치하는 DeckCraft 웹 에디션을 Pitch와 Open Slide와 비교한 것입니다. PowerPoint를 상대로 한 별도 테스트에서 DeckCraft Mac 앱은 B를 받았습니다. DeckCraft의 D는 C에 가깝습니다. 만약 저희 타이머가 DeckCraft에서는 아니지만 열기 때와 Open Slide의 모든 그림 전환 때 57 ms 너무 일찍 멈췄다면 DeckCraft는 C를 받았을 것입니다."
     },
     "cmp:powerpoint:speed[Open Slide]": {
       "h": "ee0be74a2a30",
       "t": "이 속도 등급은 Open Slide를 Pitch와 DeckCraft와 시간을 재어 나옵니다(PowerPoint가 아닙니다). 더 엄격하게 세면 C에 가깝습니다."
+    },
+    "cmp:powerpoint:trial.scope": {
+      "h": "e19b1e3b3fb1",
+      "t": "저장 3라운드, 열기와 복제 5라운드 · Mac · 2026년 12월 27일"
+    },
+    "cmp:powerpoint:trial.summary": {
+      "h": "2c152ec6a536",
+      "t": "**DeckCraft는 슬라이드 31개를 0.57초에 복제했지만 PowerPoint는 1.74초가 걸렸습니다.** PowerPoint는 파일을 0.65초에 저장했고 DeckCraft는 1.31초가 걸렸습니다. 열기는 두 앱 모두 약 3초가 걸렸습니다."
+    },
+    "cmp:powerpoint:trial.method": {
+      "h": "f38f6bb75cf7",
+      "t": "2026년 12월 27일 · 저희는 M4 Max Mac 한 대에서 Mac용 PowerPoint 16.118과 DeckCraft Mac 앱 0.20.0을 사용했습니다. 두 앱 모두 슬라이드 31개짜리 같은 66 MB 프레젠테이션의 새 복사본을 열었고, 저희는 앱 순서를 번갈아 바꿨습니다. 각 작업에서는 중간 시간을 사용했습니다.\n\n열기는 첫 슬라이드와 슬라이드 목록이 완전히 그려졌을 때 끝난 것으로 했습니다. DeckCraft 업데이트 알림과 PowerPoint 환영 팁이 나중에 화면을 바꾸는 경우가 있어, 저희는 저장된 화면 녹화에서 이를 확인했습니다. 11라운드에서는 알림이 완성된 슬라이드와 함께 도착했으므로 DeckCraft 시간에는 알림이 포함되어 있습니다. 복제는 PowerPoint의 Command-D와 DeckCraft의 Duplicate Selected Slides 클릭으로 시작했고, 슬라이드 목록이 더 이상 바뀌지 않을 때 끝났습니다. 저장을 위해서는 덱 전체에서 단어 하나를 바꾼 뒤 Command-S를 눌러 완성된 파일을 기다렸습니다.\n\n이 Mac에서는 다른 작업도 실행 중이었습니다. 저희는 각 작업 전에 프로세서가 최소 절반 이상 유휴 상태일 때만 해당 라운드를 세는 방식으로 진행할 계획이었습니다. 그 이유로 8라운드와 9라운드를 제외했고, 6라운드는 불완전했습니다. 열기와 복제는 시간이 15%보다 크게 달라서 5라운드를 실행했습니다. DeckCraft 차례 전에 Mac이 저희 한계보다 더 바빴음에도 복제에서는 13라운드를 유지했습니다. 이 라운드가 없어도 두 등급은 그대로입니다. 저희는 덱 전체에서 단어를 바꾸는 방법도 시도했지만, 두 앱 모두 0.4초 미만에 끝나서 등급을 매기기에는 너무 빨랐습니다."
+    },
+    "cmp:powerpoint:trial.gn[Google Slides]": {
+      "h": "2ba6c04f4a8d",
+      "t": "한 Mac에서 DeckCraft를 상대로 465장짜리 덱을 열고 내보내는 시간을 측정했습니다. Google Slides는 온라인으로 실행했고 DeckCraft는 로컬에서 실행했습니다. PowerPoint는 이 테스트에 포함되지 않았습니다."
+    },
+    "cmp:powerpoint:trial.gn[Microsoft PowerPoint]": {
+      "h": "4718d879e4be",
+      "t": "저희는 슬라이드 31개 프레젠테이션을 열고, 복제하고, 저장하는 과정에서 Mac용 PowerPoint와 Mac용 DeckCraft의 시간을 측정했습니다."
+    },
+    "cmp:powerpoint:trial.gn[DeckCraft]": {
+      "h": "ec81eab1dd48",
+      "t": "저희는 Mac용 PowerPoint와 대조하여 DeckCraft Mac 앱의 시간을 측정했습니다. Agent-Native는 웹 에디션을 설치합니다."
+    },
+    "cmp:powerpoint:add[0].metric": {
+      "h": "db9cc2ae2182",
+      "t": "슬라이드 465개짜리 프레젠테이션 열기와 내보내기"
+    },
+    "cmp:powerpoint:add[0].scope": {
+      "h": "f3a525350424",
+      "t": "열기는 세 번의 라운드, 내보내기는 각각 다섯 번의 라운드 · Mac · 2026년 12월 27일"
+    },
+    "cmp:powerpoint:add[0].summary": {
+      "h": "9e1c262ba2cb",
+      "t": "Google Slides는 PDF를 만드는 데 19초가 걸렸습니다. DeckCraft는 3분이 넘게 걸렸지만 PowerPoint 파일은 0.18초 만에 저장했고 Google은 6.11초가 걸렸습니다."
+    },
+    "cmp:powerpoint:add[0].method": {
+      "h": "f4e7b6fa4283",
+      "t": "한 Mac에서 Chrome 159로 같은 465장짜리 PowerPoint 프레젠테이션의 새 사본을 열었습니다. Google Slides는 온라인으로 실행했고 DeckCraft web 0.20.0은 로컬에서 실행했습니다. Google은 측정 전에 파일을 변환하면서 슬라이드 번호 310개를 잃었습니다. DeckCraft는 글꼴을 대체했습니다. 마지막 슬라이드와 그 로고가 나타나고 해당 썸네일이 선택되었을 때 측정을 멈췄습니다. 내보내기에서는 다운로드가 완료될 때까지 측정했습니다. 첫 번째 라운드에서 Google의 자리 표시자 PDF를 다시 시도했습니다. 완료된 내보내기 20개 모두 465페이지나 슬라이드를 포함했고 각 앱이 가져온 텍스트와 일치했습니다. Google부터 시작해 먼저 실행할 앱을 번갈아 정했습니다. 세 번의 라운드를 실행했고 시간이 15%를 초과해 변동했기 때문에 두 내보내기 모두에 두 번의 라운드를 추가했습니다. Google의 PowerPoint 다운로드는 네트워크 대기 시간을 포함해 5.1초에서 9.1초 사이였습니다. 범위를 중앙값으로 나눈 값은 해당 다운로드가 65.4%, Google PDF가 23.3%, DeckCraft PowerPoint 파일이 15.2%였습니다."
     }
   }
 }

@@ -218,7 +218,7 @@ export function LibraryLayout({ children }: LibraryLayoutProps) {
 
   const { shouldShowSidebarLink } = useDesktopPromo();
   const chromeExtensionEnabled = useClipsChromeExtensionEnabled();
-  usePrefetchVideoStorageStatus();
+  usePrefetchVideoStorageStatus(!isRecordingRoute);
 
   const { org, canManageOrg } = useOrgRole();
   const hasActiveOrg = Boolean(org?.orgId);

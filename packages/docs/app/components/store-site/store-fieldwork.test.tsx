@@ -600,12 +600,18 @@ it("grades Univer Sheets on Linux against GridCraft and keeps GridCraft's Excel 
   ).toBeCloseTo(51.682795149078416, 8);
 });
 
-// oracle-change: Helio and openDAW completed the December 26 MIDI and WAV test on Linux. Ableton Live wasn’t timed.
-it("grades Helio and openDAW on one 24,000-note MIDI song and leaves Ableton Live ungraded", () => {
+// oracle-change: The December 27 Mac audio test grades Live separately from the December 26 Linux MIDI test.
+it("keeps Helio and openDAW MIDI grades separate from Live audio grades", () => {
   const guide = alternatives.find((page) => page.slug === "ableton-live");
   assert(guide);
   const { originalScores, rows, fieldwork } = guideScores(guide);
-  expect(originalScores.performance).toBeNull();
+  expect(originalScores.performance).toBe(100);
+  const audio = fieldwork?.additionalTrials?.[0];
+  assert(audio?.apart);
+  expect(speedScores(["Ableton Live", "openDAW"], audio)[1]?.score).toBeCloseTo(
+    37.9187,
+    4,
+  );
   const speed = (app: string) =>
     rows.find((row) => row.app === app)?.performance;
   expect(speed("Helio")).toBeCloseTo(100, 2);
@@ -1125,14 +1131,56 @@ it("keeps the cloud results separate from the self-hosted Umami comparison", () 
   expect(report.originalScores.performance).toBeCloseTo(67.99, 2);
 });
 
-it("publishes no timing or speed grade for PowerPoint", () => {
-  const data = storeFieldwork("en-US", "powerpoint");
-  assert.isDefined(data?.grid);
-  expect(data.trial).toBeUndefined();
-  expect(data.additionalTrials).toBeUndefined();
-  expect(speedRatios(data.grid.apps, data.trial)).toEqual(
-    data.grid.apps.map(() => null),
+// oracle-change: PowerPoint and DeckCraft for Mac completed the 31-slide test. Google Slides keeps its separate 465-slide grade.
+it("grades PowerPoint and Google Slides in separate tests", () => {
+  const guide = alternatives.find((page) => page.slug === "powerpoint");
+  assert(guide);
+  const { rows, originalScores, fieldwork } = guideScores(guide);
+  const main = speedScores(
+    ["Microsoft PowerPoint", "DeckCraft"],
+    fieldwork?.trial,
   );
+  expect(main[0]?.score).toBeCloseTo(71, 2);
+  expect(main[1]?.score).toBeCloseTo(83.09, 2);
+  expect(originalScores.performance).toBe(main[0]?.score);
+  const scores = speedScores(
+    ["Google Slides", "DeckCraft"],
+    fieldwork?.additionalTrials?.[0],
+  );
+  expect(scores[0]?.score).toBeCloseTo(35.843, 3);
+  expect(scores[1]?.score).toBeCloseTo(45.503, 3);
+  expect(rows.find((row) => row.app === "Google Slides")?.performance).toBe(
+    scores[0]?.score,
+  );
+  expect(
+    rows.find((row) => row.app === "DeckCraft")?.performanceNote,
+  ).toContain("Pitch");
+});
+
+it("grades local terminal jobs in the guide and T3 Code review", () => {
+  const guide = alternatives.find((page) => page.slug === "conductor");
+  const review = reviews.find((r) => r.name === "T3 Code");
+  assert(guide && review);
+  const { rows, originalScores } = guideScores(guide);
+  expect(originalScores.performance).toBeNull();
+  expect(rows.find((row) => row.app === "T3 Code")?.performance).toBe(100);
+  expect(rows.find((row) => row.app === "Emdash")?.performance).toBeCloseTo(
+    69.73,
+    2,
+  );
+  expect(reviewReport(review).score.performance).toBe(100);
+});
+
+it("shows five rounds of Cursor and Microsoft VS Code without grades", () => {
+  const trial = storeFieldwork("en-US", "cursor")?.trial;
+  assert(trial);
+  expect(
+    trial.runs.map((run) => run.tasks.map((task) => task.ms.length)),
+  ).toEqual([
+    [5, 5, 5],
+    [5, 5, 5],
+  ]);
+  expect(speedScores(["VS Code", "Cursor"], trial)).toEqual([null, null]);
 });
 
 // oracle-change: InDesign and DesignCraft completed the December 25 Mac test; Scribus was graded against DesignCraft in a separate December 26 Linux test.
@@ -1535,6 +1583,30 @@ it("grades Compositor and PhotoCraft on the Photoshop page using three Mac jobs"
   );
 });
 
+it("grades Photoshop in its own Mac test and keeps the GIMP and PhotoCraft grades", () => {
+  const guide = alternatives.find((page) => page.slug === "photoshop");
+  assert(guide);
+  const { originalScores, rows, fieldwork } = guideScores(guide);
+  const trial = fieldwork?.additionalTrials?.find((t) => t.apart);
+  assert(trial);
+  const apps = ["Photoshop", "GIMP", "PhotoCraft"];
+  expect(trial.runs.map(({ app }) => app)).toEqual(apps);
+  const scores = speedRatios(apps, trial).map((ratio) => ratio && 100 / ratio);
+  expect(scores[0]).toBe(100);
+  expect(scores[1]).toBeCloseTo(55.22, 2);
+  expect(scores[2]).toBeCloseTo(54.88, 2);
+  expect(originalScores.performance).toBe(100);
+  for (const id of ["compositor", "photocraft"]) {
+    const review = reviews.find((item) => item.id === id);
+    assert(review);
+    expect(reviewReport(review).originalScores.performance).toBe(100);
+  }
+  const speed = (app: string) =>
+    rows.find((row) => row.app === app)?.performance;
+  expect(speed("GIMP")).toBeCloseTo(100, 2);
+  expect(speed("PhotoCraft")).toBeCloseTo(74.66, 2);
+});
+
 it("keeps launch and the excluded saves separate from the three-editor study", () => {
   // oracle-change: Saving is too quick for the page, so this reads the recorded runs.
   const extra = recordedFieldwork("photoshop")?.additionalTrials ?? [];
@@ -1640,7 +1712,8 @@ it("links the Linux flowchart grades to their own test across guides, reviews an
 
 it.each([
   ["typora", "MarkText", 48.42, "Zettlr"],
-  ["superhuman", "Agent-Native Mail", 40.41, "Gmail"],
+  // oracle-change: Superhuman shares the five-round Gmail retest after the fix.
+  ["superhuman", "Agent-Native Mail", 90.84, "Gmail"],
   ["google-docs", "GenOffice Docs", 8.91, "LibreOffice Writer"],
   ["pixelmator", "PhotoCraft", 74.66, "Compositor"],
 ] as const)(
@@ -1655,3 +1728,21 @@ it.each([
     expect(row.performanceHref).toContain("#performance");
   },
 );
+
+it("grades only the three apps that completed the dictation test", () => {
+  const trial = storeFieldwork("en-US", "wispr-flow")?.trial;
+  assert(trial?.apart);
+  expect(trial.runs.map((run) => run.app)).toEqual([
+    "Handy",
+    "Hex",
+    "OpenWhispr",
+  ]);
+  const scores = speedScores(
+    ["Handy", "Hex", "OpenWhispr", "Wispr Flow"],
+    trial,
+  );
+  expect(scores[0]?.score).toBe(100);
+  expect(scores[1]?.score).toBeCloseTo(46.64, 2);
+  expect(scores[2]?.score).toBeCloseTo(24.56, 2);
+  expect(scores[3]).toBeNull();
+});

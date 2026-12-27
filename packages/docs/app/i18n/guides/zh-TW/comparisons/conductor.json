@@ -644,22 +644,6 @@
       "h": "51e3a01219f2",
       "t": "未測試"
     },
-    "gr:alternatives/conductor:T3 Code:Performance.s": {
-      "h": "26e3de8e843b",
-      "t": "我們無法讓 T3 Code 和 Emdash 使用相同的一套步驟，因此沒有可供比較的時間。"
-    },
-    "gr:alternatives/conductor:T3 Code:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未測試"
-    },
-    "gr:alternatives/conductor:Emdash:Performance.s": {
-      "h": "26e3de8e843b",
-      "t": "我們無法讓 T3 Code 和 Emdash 使用相同的一套步驟，因此沒有可供比較的時間。"
-    },
-    "gr:alternatives/conductor:Emdash:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未測試"
-    },
     "cmp:conductor:fb[1].q[4].text": {
       "h": "fcbe264e277e",
       "t": "我把它裝在我的筆電上，從手機設定了 t3 connect 通道，現在我可以從任何地方在筆電上執行多個代理和執行緒。"
@@ -671,6 +655,46 @@
     "cmp:conductor:link[0]": {
       "h": "5ce0faed26bc",
       "t": "Conductor 工作流程"
+    },
+    "orig:conductor:perf.summary": {
+      "h": "a616ff16229d",
+      "t": "T3 Code 在 1.20 秒內印出了四百萬行，Emdash 則花了 2.29 秒。T3 Code 也更早重新開啟了該專案。"
+    },
+    "orig:conductor:perf.scope": {
+      "h": "d2a466439f03",
+      "t": "每項作業五輪 · Mac · 2026 年 12 月 27 日"
+    },
+    "orig:conductor:perf.method": {
+      "h": "f71dbc963d25",
+      "t": "我們在配備 16 GB 記憶體、執行 macOS 26.6.2 的 M4 Mac 上，使用一個範例本機 Git 專案測試了 T3 Code Beta 0.1.17 和 Emdash 1.2.24。我們保持網路開啟，但沒有呼叫模型，也沒有推送。我們將 12 個週期加總起來：從點擊開啟終端機，直到新的提示字元取得焦點；以及從關閉終端機，直到原本的提示字元重新取得焦點，其中包括 T3 Code 的確認。我們計時印出一個 88 MB 檔案，從按下 Enter 到印完最後一行並出現新的提示字元為止。結束程式後，我們計時每次啟動，直到專案名稱出現且終端機控制項可以使用為止。Emdash 會自動還原終端機；在 T3 Code 中，您需要點擊才能開啟它。我們在計時後確認了提示字元。在奇數輪中，T3 Code 先跑。我們增加了第四輪和第五輪，因為第二輪有一個終端機花了 1.05 秒才開啟，使該輪總計達到 2.15 秒。我們保留了全部五輪，包括該項作業 91.7% 的變化幅度。"
+    },
+    "orig:conductor:perf.limits": {
+      "h": "25154db89870",
+      "t": "我們針對 Emdash 測試了本機終端機作業。Conductor 不在這次測試中，我們也沒有計時 AI 回應。"
+    },
+    "orig:conductor:perf.evidence": {
+      "h": "b766b5aaa688",
+      "t": "我們如何為每個終端機和每一輪計時"
+    },
+    "cmp:conductor:trial.scope": {
+      "h": "d2a466439f03",
+      "t": "每項作業五輪 · Mac · 2026 年 12 月 27 日"
+    },
+    "cmp:conductor:trial.summary": {
+      "h": "a616ff16229d",
+      "t": "T3 Code 在 1.20 秒內印出了四百萬行，Emdash 則花了 2.29 秒。T3 Code 也更早重新開啟了該專案。"
+    },
+    "cmp:conductor:trial.method": {
+      "h": "f71dbc963d25",
+      "t": "我們在配備 16 GB 記憶體、執行 macOS 26.6.2 的 M4 Mac 上，使用一個範例本機 Git 專案測試了 T3 Code Beta 0.1.17 和 Emdash 1.2.24。我們保持網路開啟，但沒有呼叫模型，也沒有推送。我們將 12 個週期加總起來：從點擊開啟終端機，直到新的提示字元取得焦點；以及從關閉終端機，直到原本的提示字元重新取得焦點，其中包括 T3 Code 的確認。我們計時印出一個 88 MB 檔案，從按下 Enter 到印完最後一行並出現新的提示字元為止。結束程式後，我們計時每次啟動，直到專案名稱出現且終端機控制項可以使用為止。Emdash 會自動還原終端機；在 T3 Code 中，您需要點擊才能開啟它。我們在計時後確認了提示字元。在奇數輪中，T3 Code 先跑。我們增加了第四輪和第五輪，因為第二輪有一個終端機花了 1.05 秒才開啟，使該輪總計達到 2.15 秒。我們保留了全部五輪，包括該項作業 91.7% 的變化幅度。"
+    },
+    "cmp:conductor:trial.gn[T3 Code]": {
+      "h": "3d7daa783cf5",
+      "t": "我們在一台 M4 Mac 上，使用本機終端機指令和重新啟動專案的方式，比較了 T3 Code 和 Emdash。Conductor 不在此次測試範圍內。"
+    },
+    "cmp:conductor:trial.gn[Emdash]": {
+      "h": "3d7daa783cf5",
+      "t": "我們在一台 M4 Mac 上，使用本機終端機指令和重新啟動專案的方式，比較了 T3 Code 和 Emdash。Conductor 不在此次測試範圍內。"
     }
   }
 }

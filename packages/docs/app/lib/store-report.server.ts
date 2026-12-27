@@ -364,7 +364,7 @@ function sharedSpeed(slug: string, name: string, reviewId?: string) {
   if (slug === "cursor" && (name === "Zed" || name === "VS Code (OSS)"))
     return {
       source: "vs-code",
-      note: "Speed grades for VS Code (OSS) and Zed come from our large-file test against VS Code. Cursor wasn’t timed there.",
+      note: "Speed grades for VS Code (OSS) and Zed come from our December 24 test against VS Code. Cursor wasn’t in that test.",
     };
   if (slug === "google-docs" && name === "WordCraft")
     return {
@@ -424,7 +424,7 @@ function sharedSpeed(slug: string, name: string, reviewId?: string) {
   if (slug === "powerpoint" && name === "DeckCraft")
     return {
       source: "pitch",
-      note: "This speed letter covers DeckCraft’s web edition against Pitch and Open Slide (not PowerPoint, and not DeckCraft for Mac).",
+      note: "This speed letter covers DeckCraft’s web edition, the one Agent-Native installs, against Pitch and Open Slide. In our separate test against PowerPoint, DeckCraft’s Mac app earned a B.",
     };
   if ((slug === "gmail" || slug === "superhuman") && name === "Thunderbird")
     return {

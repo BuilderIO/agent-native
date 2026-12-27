@@ -50,7 +50,7 @@ The two editors’ own saved PSD previews with the monkey hidden differed at 281
 
 ## Riviera travel poster
 
-[Download the original print design](../../../../public/store-preview/samples/riviera.psd). On an M2 Pro running native Compositor 1.9.5 (91), File → Import preserved all five raster layers. The sun moved 328 pixels to the left without changing the coastline, title, background or sky. This tests independent layer movement. The original title is a picture layer. [Imported poster](../../../../public/store-preview/samples/riviera-compositor.webp) · [Revised poster](../../../../public/store-preview/samples/riviera-compositor-sun.webp)
+[Download the original print design](../../../../public/store-preview/samples/riviera.psd). On an M2 Pro running native Compositor 1.9.5 (91), File → Import preserved all five raster layers. The sun moved 328 pixels to the left without changing the coastline, title, background or sky. This tests independent layer movement. The original title is a picture layer. We took the pictures below later in the same version, with the sun 294 pixels left of its original position and 5 pixels higher. [Imported poster](../../../../public/store-preview/samples/riviera-compositor.webp) · [Revised poster](../../../../public/store-preview/samples/riviera-compositor-sun.webp)
 
 ## Type on the Riviera poster
 

@@ -765,36 +765,60 @@
       "t": "غير مُقيّم"
     },
     "gr:alternatives/powerpoint:Google Slides:Compatibility.s": {
-      "h": "4f4bec59348b",
-      "t": "لم نفتح ملفات PowerPoint في Google Slides، الذي يتطلب حساب Google."
+      "h": "59e9078f4689",
+      "t": "قسنا عرضًا تقديميًا واحدًا. ولم نتحقق بعد من مدى سلامة مجموعة من ملفات PowerPoint عند تحريرها وحفظها في Google Slides."
     },
     "gr:alternatives/powerpoint:Google Slides:Compatibility.st": {
-      "h": "6cd49c0652e4",
-      "t": "يتعذر الاختبار حاليًا"
-    },
-    "gr:alternatives/powerpoint:Google Slides:Performance.s": {
-      "h": "7c40b94ad1b9",
-      "t": "لم نجد طريقة عادلة لقياس سرعة Google Slides ومقارنتها بالتطبيقات الأخرى هنا. فهو يعمل عبر خوادم Google، لذا ستعكس نتائجنا جزئيًا سرعة الاتصال بالإنترنت."
-    },
-    "gr:alternatives/powerpoint:Google Slides:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "يتعذر الاختبار حاليًا"
-    },
-    "gr:alternatives/powerpoint:Microsoft PowerPoint:Performance.s": {
-      "h": "1f2aaa9cc3aa",
-      "t": "لم نقيّم سرعة PowerPoint. في تجربة أولية، كان إنجاز مهمتين من أصل ثلاث سريعًا جدًا بحيث تعذّر قياس الوقت بدقة."
-    },
-    "gr:alternatives/powerpoint:Microsoft PowerPoint:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "غير مُقيّم"
+      "h": "51e3a01219f2",
+      "t": "لم يُختبر"
     },
     "cmp:powerpoint:speed[DeckCraft]": {
-      "h": "284ae50d4fd7",
-      "t": "تغطي درجة السرعة هذه نسخة الويب من DeckCraft مقابل Pitch وOpen Slide (لا PowerPoint، ولا DeckCraft for Mac). ودرجة D في DeckCraft قريبة من C. وإذا كان مؤقتنا قد توقف قبل 57 ms من الموعد عند الفتح وعند كل تغيير صورة في Open Slide، لكن ليس في DeckCraft، لحصل DeckCraft على C."
+      "h": "1b265848939d",
+      "t": "تتناول درجة السرعة هذه نسخة الويب من DeckCraft، وهي التي يثبّتها Agent-Native، مقابل Pitch وOpen Slide. وفي اختبارنا المنفصل مقابل PowerPoint، حصل تطبيق Mac لدى DeckCraft على B. ودرجة D لدى DeckCraft قريبة من C. ولو توقف مؤقتنا مبكرًا جدًا بمقدار 57 ms عند الفتح وعند كل تغيير للصورة في Open Slide، لكن ليس في DeckCraft، لحصل DeckCraft على C."
     },
     "cmp:powerpoint:speed[Open Slide]": {
       "h": "ee0be74a2a30",
       "t": "تأتي درجة السرعة هذه من توقيت Open Slide مقابل Pitch وDeckCraft، لا PowerPoint. وهي قريبة من C بحساب أشد صرامة."
+    },
+    "cmp:powerpoint:trial.scope": {
+      "h": "e19b1e3b3fb1",
+      "t": "ثلاث جولات للحفظ وخمس جولات للفتح والتكرار · Mac · 27 ديسمبر 2026"
+    },
+    "cmp:powerpoint:trial.summary": {
+      "h": "2c152ec6a536",
+      "t": "**كرّر DeckCraft 31 شريحة في 0.57 ثانية واستغرق PowerPoint 1.74.** حفظ PowerPoint الملف في 0.65 ثانية، مقابل 1.31 ثانية في DeckCraft. واستغرق الفتح نحو ثلاث ثوان في كلا التطبيقين."
+    },
+    "cmp:powerpoint:trial.method": {
+      "h": "f38f6bb75cf7",
+      "t": "27 ديسمبر 2026 · استخدمنا PowerPoint for Mac 16.118 وتطبيق DeckCraft لـ Mac بإصدار 0.20.0 على جهاز Mac واحد مزود بشريحة M4 Max. فتح كلا التطبيقين نسخًا جديدة من العرض التقديمي نفسه بحجم 66 MB ويحتوي على 31 شريحة، وتناوبنا في تحديد أي التطبيقين يبدأ أولًا. واستخدمنا الوقت الأوسط لكل مهمة.\n\nانتهى الفتح عندما اكتمل رسم الشريحة الأولى وقائمة الشرائح. قرأنا ذلك من تسجيلات الشاشة المحفوظة، لأن إشعار تحديث DeckCraft ونصيحة الترحيب في PowerPoint غيّرت الشاشة أحيانًا بعد ذلك. وفي الجولة 11 ظهر الإشعار مع الشريحة المنتهية، لذا يشمل وقت DeckCraft ذلك. بدأ التكرار باستخدام Command-D في PowerPoint والنقر على Duplicate Selected Slides في DeckCraft، وانتهى عندما توقفت قائمة الشرائح عن التغير. أما الحفظ، فقد غيّرنا كلمة واحدة في العرض كله، وضغطنا Command-S وانتظرنا حتى يكتمل الملف.\n\nكانت أعمال أخرى قيد التشغيل على جهاز Mac هذا. وخططنا لاحتساب الجولة فقط إذا كان المعالج خاملًا بنسبة النصف على الأقل قبل كل مهمة. وأسقطنا الجولتين 8 و9 لهذا السبب، وكانت الجولة 6 غير مكتملة. وأجرينا خمس جولات للفتح والتكرار لأن زمنيهما تباين بأكثر من 15%. واحتفظنا بالجولة 13 للتكرار رغم أن جهاز Mac كان أكثر انشغالًا من حدنا قبل دور DeckCraft. وبدونها، تبقى الدرجتان كما هما. وجرّبنا أيضًا استبدال كلمة في العرض كله، لكن كلا التطبيقين أنهى في أقل من 0.4 ثانية، وهو وقت أسرع من أن يُمنح درجة."
+    },
+    "cmp:powerpoint:trial.gn[Google Slides]": {
+      "h": "2ba6c04f4a8d",
+      "t": "قسنا فتح عرض مكون من 465 شريحة وتصديره مقابل DeckCraft على جهاز Mac واحد. عمل Google Slides عبر الإنترنت وعمل DeckCraft محليًا. كان PowerPoint خارج هذا الاختبار."
+    },
+    "cmp:powerpoint:trial.gn[Microsoft PowerPoint]": {
+      "h": "4718d879e4be",
+      "t": "قارنا زمن PowerPoint for Mac بزمن DeckCraft for Mac في فتح عرض من 31 شريحة وتكراره وحفظه."
+    },
+    "cmp:powerpoint:trial.gn[DeckCraft]": {
+      "h": "ec81eab1dd48",
+      "t": "قارنا زمن تطبيق Mac لدى DeckCraft بزمن PowerPoint for Mac. يثبّت Agent-Native نسخة الويب."
+    },
+    "cmp:powerpoint:add[0].metric": {
+      "h": "db9cc2ae2182",
+      "t": "فتح عرض من 465 شريحة وتصديره"
+    },
+    "cmp:powerpoint:add[0].scope": {
+      "h": "f3a525350424",
+      "t": "ثلاث جولات للفتح وخمس لكل تصدير · Mac · 27 ديسمبر 2026"
+    },
+    "cmp:powerpoint:add[0].summary": {
+      "h": "9e1c262ba2cb",
+      "t": "أنشأ Google Slides ملف PDF في 19 ثانية. واستغرق DeckCraft أكثر من ثلاث دقائق، لكنه حفظ ملف PowerPoint في 0.18 ثانية مقابل 6.11 ثانية في Google."
+    },
+    "cmp:powerpoint:add[0].method": {
+      "h": "f4e7b6fa4283",
+      "t": "فتحنا نسخًا جديدة من عرض PowerPoint نفسه المكون من 465 شريحة في Chrome 159 على جهاز Mac واحد. عمل Google Slides عبر الإنترنت، بينما عمل DeckCraft web 0.20.0 محليًا. حوّل Google الملف قبل التوقيت وفقد 310 أرقام شرائح. استبدل DeckCraft الخطوط بأخرى. توقفنا عندما ظهرت الشريحة الأخيرة وشعارها مع تحديد صورتها المصغّرة. وفي عمليات التصدير، قسنا حتى اكتمال التنزيل. أعدنا محاولة ملف PDF نائب من Google في الجولة الأولى. احتوى كل تصدير من التصديرات العشرين المكتملة على 465 صفحة أو شريحة وتطابق مع النص الذي استورده كل تطبيق. تناوبنا على من يبدأ أولًا، بدءًا بـ Google. أجرينا ثلاث جولات وأضفنا جولتين لكلا التصديرين لأن الأوقات تباينت بأكثر من 15%. شمل تنزيل PowerPoint من Google الانتظار على الشبكة وتراوح من 5.1 إلى 9.1 ثانية. كان النطاق مقسومًا على الوسيط 65.4% لذلك التنزيل، و23.3% لملف PDF من Google و15.2% لملف PowerPoint من DeckCraft."
     }
   }
 }

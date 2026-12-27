@@ -448,14 +448,6 @@
       "h": "51e3a01219f2",
       "t": "未测试"
     },
-    "gr:reviews/t3:T3 Code:Performance.s": {
-      "h": "26e3de8e843b",
-      "t": "我们没能在 T3 Code 和 Emdash 中用同一套步骤完成操作，因此没有可供比较的耗时数据。"
-    },
-    "gr:reviews/t3:T3 Code:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未测试"
-    },
     "rev:t3:note:several-agents": {
       "h": "cd5186cb4278",
       "t": "Conductor 内置了这些智能体。T3 Code 可以帮您安装 Claude Code 和 Codex。OpenCode 需要您自行添加。"
@@ -531,6 +523,30 @@
     "hl:t3[3].source": {
       "h": "642d35380ece",
       "t": "Bluesky，2026"
+    },
+    "rev:t3:perf": {
+      "h": "a616ff16229d",
+      "t": "T3 Code 用 1.20 秒打印了四百万行，Emdash 用了 2.29 秒。T3 Code 也更早重新打开了项目。"
+    },
+    "rev:t3:perfText.summary": {
+      "h": "a616ff16229d",
+      "t": "T3 Code 用 1.20 秒打印了四百万行，Emdash 用了 2.29 秒。T3 Code 也更早重新打开了项目。"
+    },
+    "rev:t3:perfText.scope": {
+      "h": "d2a466439f03",
+      "t": "每项工作五轮 · Mac · 2026年12月27日"
+    },
+    "rev:t3:perfText.method": {
+      "h": "f71dbc963d25",
+      "t": "我们使用 T3 Code Beta 0.1.17 和 Emdash 1.2.24，在一台配有 16 GB 内存并运行 macOS 26.6.2 的 M4 Mac 上测试了一个示例本地 Git 项目。我们保持网络开启，但没有调用模型，也没有推送。我们把 12 个周期相加：从点击打开终端到新提示符获得焦点，以及从关闭终端到原提示符重新获得焦点，其中包括 T3 Code 的确认。我们对打印一个 88 MB 文件进行计时，从按下 Enter 开始，到最后一行和一个新的提示符出现为止。退出后，我们对每次启动计时，直到项目名称出现且终端控件可用为止。Emdash 会自动恢复终端。在 T3 Code 中，您需要点击才能打开它。我们在计时后核实了提示符。在奇数轮中，T3 Code 先运行。我们增加了第四轮和第五轮，因为第二轮中有一个终端用了 1.05 秒打开，使该轮总计达到 2.15 秒。我们保留了全部五轮，包括该项工作 91.7% 的波动幅度。"
+    },
+    "rev:t3:perfText.limits": {
+      "h": "25154db89870",
+      "t": "我们将本地终端工作与 Emdash 进行了对比测试。Conductor 不在此次测试中，我们也没有对 AI 响应计时。"
+    },
+    "rev:t3:perfText.evidence": {
+      "h": "b766b5aaa688",
+      "t": "我们如何对终端和每次运行计时"
     }
   }
 }

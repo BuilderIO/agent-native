@@ -43,6 +43,47 @@ async function comparisonPage(slug: string, locale?: string) {
   return { page, html };
 }
 
+it("uses the translated gallery description for a clip-only opening", async () => {
+  const { html, page } = await comparisonPage("todoist", "de-de");
+  const alt = page.stage2?.words?.apps["super-productivity"]?.slides?.[1]?.alt;
+  assert(alt);
+  expect(alt).toContain("Die heutige Liste");
+  expect(html.split("<table")[0]).toContain(alt);
+});
+
+it("shows the Lumen cover first in the German Figma guide", async () => {
+  const { html } = await comparisonPage("figma", "de-de");
+  const section = html
+    .split('id="option-openpencil"')[1]
+    ?.split("</section>")[0];
+  assert(section);
+  expect(
+    section.match(/\ssrc="(\/store-preview\/apps\/[^"]+)"/)?.[1],
+  ).toContain("/store-preview/apps/openpencil.webp");
+});
+
+it.each([
+  ["loom", "cap"],
+  ["todoist", "vikunja"],
+])("shows the translated %s window controls and gallery", async (slug, id) => {
+  const { html, page } = await comparisonPage(slug, "de-de");
+  const slides = page.stage2?.words?.apps[id]?.slides;
+  const first = slides?.at(0);
+  const second = slides?.at(1);
+  assert(first && second);
+  expect(html.split("<table")[0]).toContain('aria-pressed="false"');
+  const section = html
+    .split('id="option-' + id + '"')[1]
+    ?.split("</section>")[0];
+  assert(section);
+  expect(section).toContain(second.src);
+  expect(section).toContain('aria-pressed="false"');
+  expect(first.alt).not.toBe(
+    alternativesGuide(slug)?.apps[id]?.slides?.[0]?.alt,
+  );
+  expect(section).toContain(first.alt);
+});
+
 it.each([
   ["manus", "hermes-agent"],
   ["granola", "yogurt"],
@@ -338,4 +379,13 @@ it("shows no releases or grades for an app we don’t grade, even when we have i
   };
   expect(compatibility()).toBe("—Not graded");
   expect(compatibility("Lapce defines this format.")).toBe("Not graded");
+});
+
+it("shows the dictation comparison separately from Wispr Flow", async () => {
+  const { html } = await comparisonPage("wispr-flow", "en-us");
+  expect(html).toContain("Time from stopping dictation to seeing the text");
+  expect(html).toContain("overlooking theoking the water");
+  expect(html).toContain("46.6");
+  expect(html).toContain("24.6");
+  expect(html).not.toContain('id="score-wispr-flow"');
 });

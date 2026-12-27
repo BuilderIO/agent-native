@@ -853,12 +853,12 @@
       "t": "Não avaliado"
     },
     "gr:reviews/code-server:Cursor:Performance.s": {
-      "h": "4693b95c5b1d",
-      "t": "Não cronometramos o Cursor desde que ele se tornou o Grok Build."
+      "h": "2e9bdaaf987f",
+      "t": "O Cursor e o VS Code levaram cerca do mesmo tempo em três tarefas com arquivos grandes. Ainda não há nenhuma letra porque o Zed ainda não terminou o mesmo teste."
     },
     "gr:reviews/code-server:Cursor:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Não testado"
+      "h": "f83d298e6751",
+      "t": "Não avaliado"
     },
     "hl:code-server[0].text": {
       "h": "74e1e14ee97f",

@@ -197,20 +197,18 @@ export default defineAction({
       );
     }
 
-    const transcriptRows = await db
-      .select()
-      .from(schema.recordingTranscripts)
-      .where(eq(schema.recordingTranscripts.recordingId, args.recordingId))
-      .limit(1);
-    // A recording can have no transcript row, which indexing alone wouldn't type.
-    const transcript =
-      transcriptRows.length > 0 ? transcriptRows[0] : undefined;
     const canEditRecording =
       access.role === "owner" ||
       access.role === "admin" ||
       access.role === "editor";
     const canCommentRecording = true;
+    const canInspectSensitiveContext =
+      access.role === "owner" ||
+      access.role === "admin" ||
+      access.role === "editor";
+
     const [
+      transcriptRows,
       cleanupStateRaw,
       builderCreditsRaw,
       verificationPending,
@@ -218,10 +216,25 @@ export default defineAction({
       viewCount,
       agentViewCount,
       transcriptVersions,
+      hydratedComments,
+      captureMarkerRows,
+      reactions,
+      ctas,
+      tagRows,
+      browserDiagnosticsRows,
+      bugReportRows,
+      meeting,
+      copy,
     ] = await Promise.all([
+      db
+        .select()
+        .from(schema.recordingTranscripts)
+        .where(eq(schema.recordingTranscripts.recordingId, args.recordingId))
+        .limit(1),
+      // coercion-ok: missing/unreadable cleanup state falls back to null display state
       readAppState(`transcript-cleanup-${args.recordingId}`).catch(() => null),
       canEditRecording
-        ? readAppState(CLIPS_BUILDER_CREDITS_STATE_KEY).catch(() => null)
+        ? readAppState(CLIPS_BUILDER_CREDITS_STATE_KEY).catch(() => null) // coercion-ok: missing/unreadable credits state falls back to null banner
         : Promise.resolve(null),
       isMediaVerificationPending({
         ownerEmail: rec.ownerEmail,
@@ -234,35 +247,24 @@ export default defineAction({
         recordingStatus: rec.status,
         videoUrl: rec.videoUrl,
       }),
+      // coercion-ok: view counter lookup failure should not block video playback
       countRecordingViews(args.recordingId).catch(() => 0),
+      // coercion-ok: agent view counter lookup failure should not block video playback
       countRecordingAgentViews(args.recordingId).catch(() => 0),
       // Replaced transcripts follow the edit permission: a viewer sees neither
       // them nor that they exist.
       canEditRecording
         ? listTranscriptVersions(db, args.recordingId)
         : Promise.resolve(null),
-    ]);
-    const cleanupState =
-      cleanupStateRaw && typeof cleanupStateRaw === "object"
-        ? (cleanupStateRaw as Record<string, unknown>)
-        : null;
-    const builderCredits = canEditRecording
-      ? normalizeBuilderCreditsStatus(builderCreditsRaw)
-      : null;
-
-    const comments =
       rec.enableComments || access.role === "owner"
-        ? await listRecordingComments(args.recordingId, {
+        ? listRecordingComments(args.recordingId, {
             role: access.role,
             visibility: rec.visibility,
             userEmail: ctx?.userEmail ?? getRequestUserEmail() ?? null,
-          })
-        : [];
-    const hydratedComments = await hydrateCommentAuthorNames(comments);
-
-    const captureMarkerRows =
+          }).then((comments) => hydrateCommentAuthorNames(comments))
+        : hydrateCommentAuthorNames([]),
       access.role === "owner"
-        ? await db
+        ? db
             .select({
               id: schema.captureMarkers.id,
               label: schema.captureMarkers.label,
@@ -287,73 +289,81 @@ export default defineAction({
               asc(schema.captureMarkers.id),
             )
             .limit(200)
-        : [];
+        : Promise.resolve([]),
+      db
+        .select()
+        .from(schema.recordingReactions)
+        .where(eq(schema.recordingReactions.recordingId, args.recordingId))
+        .orderBy(asc(schema.recordingReactions.createdAt)),
+      db
+        .select()
+        .from(schema.recordingCtas)
+        .where(eq(schema.recordingCtas.recordingId, args.recordingId))
+        .orderBy(asc(schema.recordingCtas.createdAt)),
+      db
+        .selectDistinct({ tag: schema.recordingTags.tag })
+        .from(schema.recordingTags)
+        .where(eq(schema.recordingTags.recordingId, args.recordingId))
+        .orderBy(asc(schema.recordingTags.tag)),
+      db
+        .select()
+        .from(schema.recordingBrowserDiagnostics)
+        .where(
+          eq(schema.recordingBrowserDiagnostics.recordingId, args.recordingId),
+        )
+        .limit(1),
+      db
+        .select()
+        .from(schema.recordingBugReports)
+        .where(eq(schema.recordingBugReports.recordingId, args.recordingId))
+        .limit(1),
+      (async (): Promise<{ id: string; title: string } | null> => {
+        try {
+          const linkedMeetingRows = await db
+            .select({
+              id: schema.meetings.id,
+              title: schema.meetings.title,
+            })
+            .from(schema.meetings)
+            .where(eq(schema.meetings.recordingId, args.recordingId))
+            .limit(1);
+          for (const linkedMeeting of linkedMeetingRows) {
+            return { id: linkedMeeting.id, title: linkedMeeting.title };
+          }
+          return null;
+        } catch (err) {
+          console.warn(
+            "[get-recording-player-data] meeting lookup failed:",
+            err instanceof Error ? err.message : String(err),
+          );
+          // coercion-ok: optional linked meeting badge must not fail recording playback
+          return null;
+        }
+      })(),
+      playerCopy(
+        args.recordingId,
+        rec.editsJson,
+        canEditRecording,
+        rec.ownerEmail,
+      ),
+    ]);
 
-    const reactions = await db
-      .select()
-      .from(schema.recordingReactions)
-      .where(eq(schema.recordingReactions.recordingId, args.recordingId))
-      .orderBy(asc(schema.recordingReactions.createdAt));
-
-    const ctas = await db
-      .select()
-      .from(schema.recordingCtas)
-      .where(eq(schema.recordingCtas.recordingId, args.recordingId))
-      .orderBy(asc(schema.recordingCtas.createdAt));
-
-    const tagRows = await db
-      .selectDistinct({ tag: schema.recordingTags.tag })
-      .from(schema.recordingTags)
-      .where(eq(schema.recordingTags.recordingId, args.recordingId))
-      .orderBy(asc(schema.recordingTags.tag));
+    // A recording can have no transcript row, which indexing alone wouldn't type.
+    const transcript =
+      transcriptRows.length > 0 ? transcriptRows[0] : undefined;
+    const cleanupState =
+      cleanupStateRaw && typeof cleanupStateRaw === "object"
+        ? (cleanupStateRaw as Record<string, unknown>)
+        : null;
+    const builderCredits = canEditRecording
+      ? normalizeBuilderCreditsStatus(builderCreditsRaw)
+      : null;
     const tags = tagRows.map((row) => row.tag);
-
-    const [browserDiagnosticsRow] = await db
-      .select()
-      .from(schema.recordingBrowserDiagnostics)
-      .where(
-        eq(schema.recordingBrowserDiagnostics.recordingId, args.recordingId),
-      )
-      .limit(1);
+    const [browserDiagnosticsRow] = browserDiagnosticsRows;
     const browserDiagnostics = parseBrowserDiagnosticsRow(
       browserDiagnosticsRow,
     );
-    const canInspectSensitiveContext =
-      access.role === "owner" ||
-      access.role === "admin" ||
-      access.role === "editor";
-    const [bugReportRow] = await db
-      .select()
-      .from(schema.recordingBugReports)
-      .where(eq(schema.recordingBugReports.recordingId, args.recordingId))
-      .limit(1);
-
-    let meeting: { id: string; title: string } | null = null;
-    try {
-      const [linkedMeeting] = await db
-        .select({
-          id: schema.meetings.id,
-          title: schema.meetings.title,
-        })
-        .from(schema.meetings)
-        .where(eq(schema.meetings.recordingId, args.recordingId))
-        .limit(1);
-      if (linkedMeeting) {
-        meeting = { id: linkedMeeting.id, title: linkedMeeting.title };
-      }
-    } catch (err) {
-      console.warn(
-        "[get-recording-player-data] meeting lookup failed:",
-        (err as Error)?.message ?? err,
-      );
-    }
-
-    const copy = await playerCopy(
-      args.recordingId,
-      rec.editsJson,
-      canEditRecording,
-      rec.ownerEmail,
-    );
+    const [bugReportRow] = bugReportRows;
     const playback = playbackTranscript(
       copy.blocked ? null : transcript,
       rec.durationMs,

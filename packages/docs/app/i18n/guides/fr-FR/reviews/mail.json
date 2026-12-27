@@ -409,8 +409,8 @@
       "t": "Agent-Native Mail avec une liste de conversations synthétiques et un bouton Add Split à gauche et un fil ouvert à droite, avec le mod optionnel Split Reading Pane"
     },
     "rev:mail:perf": {
-      "h": "f5b6b65e62cc",
-      "t": "Gmail a affiché les dix premières lignes de la boîte de réception en 1,08 seconde. Agent-Native Mail a pris 17,92 secondes. Mail a été plus rapide pour afficher un résultat de recherche et ouvrir une conversation de 44 messages."
+      "h": "bbb771f17ecd",
+      "t": "Après que nous avons corrigé Agent-Native Mail et que nous l'avons retesté le 27 décembre, les dix premières lignes de la boîte de réception sont apparues en 1,52 seconde, contre 17,92 secondes auparavant. Gmail a pris 1,04 seconde. Mail a ouvert la conversation de 44 messages en 2,00 secondes et Gmail en 2,15."
     },
     "rev:mail:slides[1].alt": {
       "h": "dc801212e924",

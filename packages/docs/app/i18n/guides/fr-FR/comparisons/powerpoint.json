@@ -765,36 +765,60 @@
       "t": "Non noté"
     },
     "gr:alternatives/powerpoint:Google Slides:Compatibility.s": {
-      "h": "4f4bec59348b",
-      "t": "Nous n’avons pas ouvert les fichiers PowerPoint dans Google Slides, qui nécessite un compte Google."
+      "h": "59e9078f4689",
+      "t": "Nous avons chronométré une seule présentation. Nous n’avons pas vérifié dans quelle mesure un ensemble de fichiers PowerPoint survit à l’édition et à l’enregistrement dans Google Slides."
     },
     "gr:alternatives/powerpoint:Google Slides:Compatibility.st": {
-      "h": "6cd49c0652e4",
-      "t": "Impossible à tester pour le moment"
-    },
-    "gr:alternatives/powerpoint:Google Slides:Performance.s": {
-      "h": "7c40b94ad1b9",
-      "t": "Nous n’avons pas trouvé de méthode équitable pour chronométrer Google Slides par rapport aux autres applications présentées ici. Comme l’application fonctionne avec les serveurs de Google, nos temps de mesure dépendraient en partie de la connexion Internet."
-    },
-    "gr:alternatives/powerpoint:Google Slides:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "Impossible à tester pour le moment"
-    },
-    "gr:alternatives/powerpoint:Microsoft PowerPoint:Performance.s": {
-      "h": "1f2aaa9cc3aa",
-      "t": "Nous n’avons pas évalué la vitesse de PowerPoint. Lors d’un essai préliminaire, deux des trois tâches étaient trop rapides pour être chronométrées de façon fiable."
-    },
-    "gr:alternatives/powerpoint:Microsoft PowerPoint:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "Non noté"
+      "h": "51e3a01219f2",
+      "t": "Non testé"
     },
     "cmp:powerpoint:speed[DeckCraft]": {
-      "h": "284ae50d4fd7",
-      "t": "Cette lettre de vitesse couvre l'édition web de DeckCraft face à Pitch et Open Slide (pas PowerPoint, et pas DeckCraft pour Mac). Le D de DeckCraft est proche d'un C. Si notre chronomètre s'était arrêté 57 ms trop tôt à l'ouverture et à chaque changement d'image dans Open Slide, mais pas dans DeckCraft, DeckCraft aurait obtenu un C."
+      "h": "1b265848939d",
+      "t": "Cette note de vitesse concerne l’édition web de DeckCraft, celle qu’Agent-Native installe, face à Pitch et Open Slide. Dans notre test séparé contre PowerPoint, l’application Mac de DeckCraft a obtenu un B. Le D de DeckCraft est proche d’un C. Si notre chronomètre s’était arrêté 57 ms trop tôt à l’ouverture et à chaque changement d’image dans Open Slide, mais pas dans DeckCraft, DeckCraft obtiendrait un C."
     },
     "cmp:powerpoint:speed[Open Slide]": {
       "h": "ee0be74a2a30",
       "t": "Cette lettre de vitesse vient du chronométrage d'Open Slide face à Pitch et DeckCraft, pas PowerPoint. Proche d'un C sur un comptage plus strict."
+    },
+    "cmp:powerpoint:trial.scope": {
+      "h": "e19b1e3b3fb1",
+      "t": "Trois manches pour l’enregistrement et cinq pour l’ouverture et la duplication · Mac · 27 décembre 2026"
+    },
+    "cmp:powerpoint:trial.summary": {
+      "h": "2c152ec6a536",
+      "t": "**DeckCraft a dupliqué 31 diapositives en 0.57 seconde et PowerPoint a pris 1.74.** PowerPoint a enregistré le fichier en 0.65 seconde, contre 1.31 pour DeckCraft. L’ouverture a pris environ trois secondes dans les deux cas."
+    },
+    "cmp:powerpoint:trial.method": {
+      "h": "f38f6bb75cf7",
+      "t": "Le 27 décembre 2026 · Nous avons utilisé PowerPoint pour Mac 16.118 et l’application Mac de DeckCraft 0.20.0 sur un seul Mac avec un M4 Max. Les deux ont ouvert des copies neuves de la même présentation de 66 MB avec 31 diapositives, et nous avons alterné l’application qui passait en premier. Nous avons pris le temps médian pour chaque tâche.\n\nL’ouverture s’est terminée lorsque la première diapositive et la liste des diapositives étaient entièrement dessinées. Nous l’avons relevé dans les enregistrements d’écran sauvegardés, car l’avis de mise à jour de DeckCraft et un conseil de bienvenue de PowerPoint changeaient parfois l’écran ensuite. À la manche 11, l’avis est arrivé avec la diapositive terminée, donc le temps de DeckCraft le comprend. La duplication démarrait avec Command-D dans PowerPoint et un clic sur Duplicate Selected Slides dans DeckCraft, et se terminait lorsque la liste des diapositives cessait de changer. Pour l’enregistrement, nous avons changé un mot dans toute la présentation, appuyé sur Command-S et attendu le fichier terminé.\n\nD’autres tâches étaient en cours sur ce Mac. Nous avions prévu de ne compter une manche que si le processeur était au moins à moitié inactif avant chaque tâche. Nous avons écarté les manches 8 et 9 pour cette raison, et la manche 6 était incomplète. Nous avons fait cinq manches pour l’ouverture et la duplication parce que leurs temps variaient de plus de 15%. Nous avons gardé la manche 13 pour la duplication même si le Mac était plus occupé que notre limite avant le tour de DeckCraft. Sans elle, les deux notes restent les mêmes. Nous avons aussi essayé de remplacer un mot dans toute la présentation, mais les deux applications ont terminé en moins de 0.4 seconde, trop vite pour noter."
+    },
+    "cmp:powerpoint:trial.gn[Google Slides]": {
+      "h": "2ba6c04f4a8d",
+      "t": "Nous avons chronométré l’ouverture et l’export d’un deck de 465 diapositives face à DeckCraft sur un seul Mac. Google Slides fonctionnait en ligne et DeckCraft fonctionnait en local. PowerPoint ne faisait pas partie de ce test."
+    },
+    "cmp:powerpoint:trial.gn[Microsoft PowerPoint]": {
+      "h": "4718d879e4be",
+      "t": "Nous avons chronométré PowerPoint pour Mac face à DeckCraft pour Mac pour l’ouverture, la duplication et l’enregistrement d’une présentation de 31 diapositives."
+    },
+    "cmp:powerpoint:trial.gn[DeckCraft]": {
+      "h": "ec81eab1dd48",
+      "t": "Nous avons chronométré l’application Mac de DeckCraft face à PowerPoint pour Mac. Agent-Native installe l’édition web."
+    },
+    "cmp:powerpoint:add[0].metric": {
+      "h": "db9cc2ae2182",
+      "t": "Ouverture et exportation d’une présentation de 465 diapositives"
+    },
+    "cmp:powerpoint:add[0].scope": {
+      "h": "f3a525350424",
+      "t": "Trois manches pour l’ouverture et cinq pour chaque export · Mac · 27 décembre 2026"
+    },
+    "cmp:powerpoint:add[0].summary": {
+      "h": "9e1c262ba2cb",
+      "t": "Google Slides a créé le PDF en 19 secondes. DeckCraft a pris plus de trois minutes, mais a enregistré un fichier PowerPoint en 0.18 secondes, contre 6.11 secondes pour Google."
+    },
+    "cmp:powerpoint:add[0].method": {
+      "h": "f4e7b6fa4283",
+      "t": "Nous avons ouvert des copies neuves de la même présentation PowerPoint de 465 diapositives dans Chrome 159 sur un seul Mac. Google Slides fonctionnait en ligne et DeckCraft web 0.20.0 fonctionnait en local. Google a converti le fichier avant le chronométrage et a perdu 310 numéros de diapositive. DeckCraft a remplacé les polices. Nous nous sommes arrêtés lorsque la dernière diapositive et son logo sont apparus, sa miniature sélectionnée. Pour les exports, nous avons chronométré jusqu’au téléchargement terminé. Nous avons réessayé un PDF factice de Google lors de la première manche. Les 20 exports terminés comptaient tous 465 pages ou diapositives et correspondaient au texte importé par chaque application. Nous avons alterné quelle application passait en premier, en commençant par Google. Nous avons lancé trois manches et en avons ajouté deux pour les deux exports, car les durées ont varié de plus de 15 %. Le téléchargement PowerPoint de Google incluait l’attente réseau et allait de 5.1 à 9.1 secondes. L’étendue divisée par la médiane était de 65.4 % pour ce téléchargement, de 23.3 % pour le PDF de Google et de 15.2 % pour le fichier PowerPoint de DeckCraft."
     }
   }
 }

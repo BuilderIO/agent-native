@@ -529,8 +529,8 @@
       "t": "PdfCraft 和 ONLYOFFICE 都能讓審閱者在草稿上加註。用 PdfCraft 命令列工具新增的註解和醒目標示，可以在另一款 PDF 閱讀器中看到。ONLYOFFICE 可讓您針對一段文字留言並在討論串中回覆，該段文字會保持醒目標示。"
     },
     "cmp:acrobat:row:organize-pages.note": {
-      "h": "3c35765ad536",
-      "t": "在 PdfCraft 中，儲存之前，檔案內容不會改變。ONLYOFFICE 可讓您插入、旋轉和刪除頁面，也能透過拖曳縮圖變更頁面順序。"
+      "h": "aba614401bf7",
+      "t": "在 PdfCraft 中，在你儲存之前，檔案不會有任何變更。在使用 PdfCraft web 0.23.2 的兩次獨立 Chrome 測試中，儲存一份 600 頁 PDF 的第 100-300 頁，分別在 90 秒和 300 秒內都沒有產生任何檔案，也沒有出現錯誤訊息。較早的一次測試則將 600 頁中的 56 頁另存為新的 PDF。ONLYOFFICE 可以插入、旋轉和刪除頁面，也可以拖曳縮圖來變更頁面順序。"
     },
     "cmp:acrobat:row:combine-pdfs.note": {
       "h": "b2b1d4ee351a",
