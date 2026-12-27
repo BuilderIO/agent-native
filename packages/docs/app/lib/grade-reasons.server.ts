@@ -34,8 +34,8 @@ export const gradeReasons: Partial<
     "ONLYOFFICE Document Editor": {
       Performance: {
         sentence:
-          "All three of our Acrobat jobs worked in ONLYOFFICE 10.0.0 when we tried them on Linux. Saving some pages as a new file meant deleting all the others from a copy, and adding a PDF meant copying its pages across. We haven’t timed ONLYOFFICE on the Mac we used for Acrobat, so it has no speed grade.",
-        status: "Not tested",
+          "We tried our three Acrobat jobs in ONLYOFFICE 10.0.0 on Linux, and only rearranging pages worked the same way. To add a PDF, we copied its pages across. To save some pages as a new file, we deleted all the others from a copy. We need at least three matching jobs for a speed grade.",
+        status: "Not graded",
       },
     },
   },
