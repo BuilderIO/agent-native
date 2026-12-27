@@ -669,8 +669,8 @@
       "t": "CC0 1.0"
     },
     "gr:reviews/compositor:Adobe Photoshop:Performance.s": {
-      "h": "aed4a2a5c83d",
-      "t": "इस तुलना के लिए Photoshop का समय लेना अभी पूरा नहीं हुआ है।"
+      "h": "f071ee1fb335",
+      "t": "हमारे पास अभी तक बड़ी PSD खोलने, PNG एक्सपोर्ट करने और लेयर्ड PSD सेव करने के लिए Photoshop का उपयोग करने योग्य समय नहीं है। इसकी सेव विंडो ने हमारे टाइमर को नहीं बताया कि फ़ाइल कहां जाएगी, इसलिए हमने टाइमर बदल दिया है और अभी भी इसका परीक्षण कर रहे हैं।"
     },
     "gr:reviews/compositor:Adobe Photoshop:Performance.st": {
       "h": "51e3a01219f2",

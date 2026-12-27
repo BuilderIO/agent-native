@@ -765,8 +765,8 @@
       "t": "CC0 1.0"
     },
     "gr:reviews/photocraft:Adobe Photoshop:Performance.s": {
-      "h": "aed4a2a5c83d",
-      "t": "Aún no hemos terminado de medir Photoshop para esta comparación."
+      "h": "f071ee1fb335",
+      "t": "Todavía no tenemos tiempos utilizables de Photoshop para abrir un PSD grande, exportar un PNG y guardar un PSD con capas. Sus ventanas de Guardar no indicaron a nuestro temporizador dónde iría el archivo, así que cambiamos el temporizador y seguimos probándolo."
     },
     "gr:reviews/photocraft:Adobe Photoshop:Performance.st": {
       "h": "51e3a01219f2",

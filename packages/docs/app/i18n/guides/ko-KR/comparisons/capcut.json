@@ -1009,12 +1009,12 @@
       "t": "등급 없음"
     },
     "gr:alternatives/capcut:Concat:Performance.s": {
-      "h": "54867acb4295",
-      "t": "Concat은 10분 테스트 편집본을 열고 확인 대상인 여덟 지점으로 이동합니다. 가져오기와 내보내기 테스트를 아직 마치지 않아 속도 등급은 없습니다."
+      "h": "01720f4893db",
+      "t": "처음 세 번의 라운드에서 프로젝트를 열고 클립을 가져오는 Concat의 시간 편차가 너무 컸습니다. 속도 등급을 매기기 전에 두 번의 라운드를 추가로 진행하고 있습니다."
     },
     "gr:alternatives/capcut:Concat:Performance.st": {
-      "h": "18e7c18acb71",
-      "t": "비교하지 않음"
+      "h": "f83d298e6751",
+      "t": "등급 없음"
     },
     "gr:alternatives/capcut:Concat:User feedback.s": {
       "h": "efd76d68fb17",

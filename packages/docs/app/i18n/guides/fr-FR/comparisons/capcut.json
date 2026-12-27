@@ -1009,12 +1009,12 @@
       "t": "Non noté"
     },
     "gr:alternatives/capcut:Concat:Performance.s": {
-      "h": "54867acb4295",
-      "t": "Concat ouvre notre montage test de dix minutes et passe aux huit points que nous vérifions. Nous n’avons pas terminé les tests d’import et d’export : il n’y a donc pas encore de note de vitesse."
+      "h": "01720f4893db",
+      "t": "Lors de nos trois premiers cycles, les temps de Concat pour ouvrir un projet et importer des clips ont trop varié. Nous effectuons deux cycles supplémentaires avant d'évaluer sa vitesse."
     },
     "gr:alternatives/capcut:Concat:Performance.st": {
-      "h": "18e7c18acb71",
-      "t": "Non comparé"
+      "h": "f83d298e6751",
+      "t": "Non évalué"
     },
     "gr:alternatives/capcut:Concat:User feedback.s": {
       "h": "efd76d68fb17",

@@ -1009,12 +1009,12 @@
       "t": "Nicht benotet"
     },
     "gr:alternatives/capcut:Concat:Performance.s": {
-      "h": "54867acb4295",
-      "t": "Concat öffnet unseren zehnminütigen Testschnitt und springt zu allen acht Prüfstellen. Wir haben den Import und Export noch nicht vollständig getestet, daher gibt es noch keine Geschwindigkeitsbewertung."
+      "h": "01720f4893db",
+      "t": "In unseren ersten drei Durchläufen schwankten die Zeiten von Concat beim Öffnen eines Projekts und Importieren von Clips zu stark. Wir führen zwei weitere Durchläufe durch, bevor wir die Geschwindigkeit bewerten."
     },
     "gr:alternatives/capcut:Concat:Performance.st": {
-      "h": "18e7c18acb71",
-      "t": "Nicht verglichen"
+      "h": "f83d298e6751",
+      "t": "Nicht bewertet"
     },
     "gr:alternatives/capcut:Concat:User feedback.s": {
       "h": "efd76d68fb17",

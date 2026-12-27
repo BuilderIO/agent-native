@@ -593,8 +593,8 @@
       "t": "未測試"
     },
     "gr:reviews/concat:CapCut:Performance.s": {
-      "h": "d9452e31d950",
-      "t": "在我們的 CapCut 比較中，CapCut 有速度評級。Concat 未納入該測試，而且我們還沒完成測試，因此目前還不比較兩者的速度。"
+      "h": "5f0597073f3f",
+      "t": "CapCut 在我們的 CapCut 比較中已有速度評級。由於 Concat 在前三輪中的耗時波動過大，我們將在對 Concat 進行另外兩輪測試後在此比較這兩款軟體。"
     },
     "gr:reviews/concat:CapCut:Performance.st": {
       "h": "18e7c18acb71",
@@ -609,12 +609,12 @@
       "t": "未評分"
     },
     "gr:reviews/concat:Concat:Performance.s": {
-      "h": "54867acb4295",
-      "t": "Concat 能開啟我們十分鐘的測試剪輯，並跳到檢查的八個位置。我們還沒完成匯入和匯出的測試，因此目前沒有速度評級。"
+      "h": "01720f4893db",
+      "t": "在我們的前三輪測試中，Concat 開啟專案與匯入片段的耗時波動過大。在為其速度評級之前，我們正進行另外兩輪測試。"
     },
     "gr:reviews/concat:Concat:Performance.st": {
-      "h": "18e7c18acb71",
-      "t": "未比較"
+      "h": "f83d298e6751",
+      "t": "未評級"
     },
     "gr:reviews/concat:Concat:User feedback.s": {
       "h": "efd76d68fb17",
