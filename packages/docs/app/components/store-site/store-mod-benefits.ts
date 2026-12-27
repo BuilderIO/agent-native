@@ -1821,8 +1821,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "Hover or focus a row for Pin or Unpin beside Settle.",
       "Project folders stay hidden, along with pull request, terminal, issue, draft and subagent badges, so the sidebar shows only your chats.",
     ],
-    howTo:
-      "Open any row to continue that chat.",
+    howTo: "Open any row to continue that chat.",
   },
   "browser-element-picker": {
     intro:
