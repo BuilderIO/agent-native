@@ -1562,9 +1562,9 @@ it("keeps the opening-only label with the sample in the table and text edition",
   expect(gradesMarkdown(product, Array(6).fill(true))).toContain(
     "- Compatibility · B · 80/100 · " + sample,
   );
-  expect(
-    render(<GradeTable products={[product]} />).getByText(sample),
-  ).toBeTruthy();
+  const label = render(<GradeTable products={[product]} />).getByText(sample);
+  expect(label.closest(".sr-only, [hidden]")).toBeNull();
+  expect(label.closest("td")?.textContent).toContain("80");
 });
 
 it("says once which files a letter comes from", () => {

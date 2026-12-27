@@ -719,11 +719,6 @@ export const gradeReasons: Partial<
       },
     },
     Immich: {
-      Compatibility: {
-        sentence:
-          "We couldn’t set up an isolated Immich library for the Google Photos import test.",
-        status: "Not tested",
-      },
       Performance: {
         sentence:
           "In a practice run with 300 photos, Immich and Ente both reloaded the library in under a second. That’s too quick for our test to compare fairly, so we had only two of the three jobs we need for a speed grade.",
@@ -731,11 +726,6 @@ export const gradeReasons: Partial<
       },
     },
     "Ente Photos": {
-      Compatibility: {
-        sentence:
-          "We saw thumbnails in Ente Photos, but the test library was removed before we could check each full-size picture.",
-        status: "Not tested",
-      },
       Performance: {
         sentence:
           "A self-hosted Ente server with the default rate limit accepted only 400 of 520 photos in one batch, so we practiced with 300. At that size Ente and Immich both reloaded the library in under a second. That’s too quick for our test to compare fairly, so we had only two of the three jobs we need for a speed grade.",
@@ -1213,8 +1203,8 @@ export const gradeReasons: Partial<
     PhotoCraft: {
       Performance: {
         sentence:
-          "On December 24, PhotoCraft’s web edition couldn’t open the PSD we used to time Pixelmator Pro, so we couldn’t time the same jobs. It reported “PSD import needs an estimated 2835595296 bytes of pixel memory; limit is 2147483648 bytes”.",
-        status: "Not tested",
+          "PhotoCraft’s web edition couldn’t open the large PSD in this comparison. We couldn’t time Pixelmator Pro with a smaller 604 MB PSD because it asked for a paid plan on our test Mac. In a [separate test with that file](/apps/reviews/photocraft/#performance), PhotoCraft earned a C and Compositor an A.",
+        status: "Not graded",
       },
     },
   },
@@ -2075,11 +2065,6 @@ export const gradeReasons: Partial<
       },
     },
     Immich: {
-      Compatibility: {
-        sentence:
-          "We couldn’t set up an isolated Immich library for the Google Photos import test.",
-        status: "Not tested",
-      },
       Performance: {
         sentence:
           "In a practice run with 300 photos, Immich and Ente both reloaded the library in under a second. That’s too quick for our test to compare fairly, so we had only two of the three jobs we need for a speed grade.",
