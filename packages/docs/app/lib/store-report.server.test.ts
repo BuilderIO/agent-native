@@ -246,10 +246,7 @@ it("counts missing recording and backup features against each alternative", () =
 // oracle-change: Site-wide totals changed with every page. These checks catch a missing page, product, picture or Markdown edition instead.
 it("keeps every guide complete, with its products, pictures and Markdown edition", () => {
   expect(alternatives.map(({ slug }) => slug).sort()).toEqual(
-    // oracle-change: Switching advice for unpublished drafts must not register routes.
-    Object.keys(en.alternatives.trials)
-      .filter((slug) => slug !== "granola")
-      .sort(),
+    Object.keys(en.alternatives.trials).sort(),
   );
   const pages = buildAlternativesPages(undefined);
   for (const guide of alternatives) {
