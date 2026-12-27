@@ -778,9 +778,8 @@ const zhCN = {
       "svgedit-merge-shades":
         "预览相近的填充色，选择要合并的色调，所有更改都可以一次撤销。",
       "graphviz-trace-branch":
-        "右键点击任意已渲染节点即可调暗不可达节点，无需改写 DOT 源码。按 Escape 键清除。",
-      "graphviz-shortest-route":
-        "右键点击起始节点，再点击目标节点，即可高亮显示边数最少的路线。",
+        "无需改写 DOT 源码，即可查看从所选节点无法到达的节点。",
+      "graphviz-shortest-route": "查看两个节点之间经过的边数最少的路径。",
       "jsoncrack-create-patch":
         "比较 JSON 的两个版本，并将更改复制或下载为补丁。",
       "jsoncrack-find-outliers":
@@ -950,7 +949,7 @@ const zhCN = {
       "openpencil-merge-shades":
         "将图标集中相似的填充和描边统一为每组中最常见的色调。",
       "openpencil-simulate-colorblindness":
-        "查看图表中哪些红线和绿线会变得无法区分，无需更改任何填充。",
+        "预览色觉不同的人可能看到的设计效果。",
       "openslide-print-handouts":
         "在每个 PDF 页面上放置三张幻灯片，旁边留出带横线的笔记区。",
       "pdfcraft-find-duplicates":

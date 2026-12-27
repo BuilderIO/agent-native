@@ -841,9 +841,9 @@ const ptBR = {
       "svgedit-merge-shades":
         "Confira as cores de preenchimento parecidas, escolha quais tons combinar e desfaça tudo de uma só vez.",
       "graphviz-trace-branch":
-        "Clique com o botão direito em qualquer nó renderizado para esmaecer nós inalcançáveis sem reescrever o código DOT. Pressione Escape para limpar.",
+        "Veja quais nós são inacessíveis a partir do nó escolhido sem alterar o código DOT.",
       "graphviz-shortest-route":
-        "Clique com o botão direito em um nó inicial, clique em um destino e veja destacada a rota com menos arestas.",
+        "Veja o caminho com menos arestas entre dois nós.",
       "jsoncrack-create-patch":
         "Compare duas versões do seu JSON e copie ou baixe as mudanças como um patch.",
       "jsoncrack-find-outliers":
@@ -1046,7 +1046,7 @@ const ptBR = {
       "openpencil-merge-shades":
         "Iguale preenchimentos e traços semelhantes em um conjunto de ícones usando o tom mais comum de cada grupo.",
       "openpencil-simulate-colorblindness":
-        "Veja quais linhas vermelhas e verdes de um gráfico ficam indistinguíveis sem mudar nenhum preenchimento.",
+        "Veja como pessoas que percebem as cores de formas diferentes podem enxergar seu design.",
       "openslide-print-handouts":
         "Coloque três slides ao lado de um espaço pautado para anotações em cada página do PDF.",
       "pdfcraft-find-duplicates":

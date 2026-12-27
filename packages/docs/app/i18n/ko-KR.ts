@@ -829,9 +829,9 @@ const koKR = {
       "svgedit-merge-shades":
         "비슷한 채우기 색상을 미리 보고 합칠 색상을 선택하세요. 모든 변경 사항을 한 번에 되돌릴 수 있습니다.",
       "graphviz-trace-branch":
-        "렌더링된 노드를 마우스 오른쪽 버튼으로 클릭해 DOT 소스를 수정하지 않고 도달할 수 없는 노드를 흐리게 표시합니다. Escape 키로 해제합니다.",
+        "DOT 소스를 수정하지 않고 선택한 노드에서 도달할 수 없는 노드를 확인하세요.",
       "graphviz-shortest-route":
-        "시작 노드를 마우스 오른쪽 버튼으로 클릭하고 목적지를 클릭하면 간선이 가장 적은 경로가 강조됩니다.",
+        "두 노드 사이에서 간선 수가 가장 적은 경로를 확인하세요.",
       "jsoncrack-create-patch":
         "JSON의 두 버전을 비교하고 변경 사항을 패치로 복사하거나 다운로드하세요.",
       "jsoncrack-find-outliers":
@@ -1031,7 +1031,7 @@ const koKR = {
       "openpencil-merge-shades":
         "아이콘 세트에서 비슷한 채우기와 선을 각 그룹에서 가장 많이 쓰인 색조로 맞추세요.",
       "openpencil-simulate-colorblindness":
-        "채우기를 하나도 바꾸지 않고 차트의 어떤 빨간색 선과 녹색 선이 구분되지 않는지 확인하세요.",
+        "색을 다르게 인식하는 사람에게 디자인이 어떻게 보일지 미리 확인하세요.",
       "openslide-print-handouts":
         "PDF 페이지마다 슬라이드 세 장을 줄이 그어진 메모 공간과 나란히 배치하세요.",
       "pdfcraft-find-duplicates":
