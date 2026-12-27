@@ -353,11 +353,17 @@ function explain(
           : item;
       if (
         grade === "Development" &&
-        cell.value != null &&
+        (cell.value != null || cell.gone) &&
         product.name &&
         releaseGradeNotes[product.name]
       )
-        return { ...cell, sourceNote: releaseGradeNotes[product.name] };
+        return {
+          ...cell,
+          sourceNote: releaseGradeNotes[product.name],
+          ...(cell.value == null && {
+            reason: missingReason(grade, cell, product, reasons),
+          }),
+        };
       if (
         grade === "Features" &&
         cell.value != null &&
@@ -434,7 +440,8 @@ export function originalValues(
           count: scores?.feedbackCount,
           sourceNote: scores?.feedbackSource,
         },
-        { value: values[3], gone },
+        // A shut-down app keeps its release history, but no letter for it.
+        { value: gone ? null : values[3], gone },
       ],
     },
     scores?.reasons,

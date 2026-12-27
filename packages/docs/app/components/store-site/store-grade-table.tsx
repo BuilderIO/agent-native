@@ -485,9 +485,7 @@ function Row({
           const caption =
             column === "User feedback" && item.count != null
               ? feedbackSample(item.count, t)
-              : period
-                ? `${period} · ${textCopy.discontinued}`
-                : undefined;
+              : period || undefined;
           const grade =
             caption && !dash ? (
               <span className="flex flex-col items-start gap-1">

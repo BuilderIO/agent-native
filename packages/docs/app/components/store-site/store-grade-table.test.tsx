@@ -1403,7 +1403,7 @@ it("shows Compatibility when only the original has a grade in it", () => {
   expect(tested.note ?? "").not.toContain("Only Figma");
 });
 
-it("dates Arc’s historical A without giving it an Overall grade or a rank", () => {
+it("dates Arc’s release history without a letter, an Overall grade or a rank", () => {
   const guide = alternatives.find((item) => item.slug === "arc");
   assert.isDefined(guide);
   const arc = originalGrades(
@@ -1414,13 +1414,13 @@ it("dates Arc’s historical A without giving it an Overall grade or a rank", ()
     "reports",
   );
   const view = render(<GradeTable products={[arc]} />);
-  const cell = view
-    .getByText("12/2025–11/2026 · No longer available")
-    .closest("td");
-  expect(cell?.textContent).toContain("A");
+  // oracle-change: a shut-down app keeps its release months, without a letter.
+  const cell = view.getByText("12/2025–11/2026").closest("td");
+  expect(cell?.textContent).toContain("No longer available");
   expect(gradesMarkdown(arc, [true, true, true, true, true, true])).toContain(
-    "- Development · A · 100/100. Arc had a release every month from December 2025 to November 2026. It shut down on December 22, 2026.",
+    "- Development · No longer available. Arc had a release every month from December 2025 to November 2026. It shut down on December 22, 2026.",
   );
+  expect(arc.cells[4]?.value ?? null).toBeNull();
   expect(arc.overall).toBeNull();
   expect(overallLine(arc)).toBe("- Overall · No longer available");
   expect(
@@ -1436,11 +1436,14 @@ it("doesn’t wait for grades of a product that’s no longer available", () => 
     features: null,
     performance: null,
     feedback: null,
-    development: null,
+    development: 100,
     compares: false,
     discontinued: true,
   });
   expect(arc.pending).toBeUndefined();
+  // oracle-change: a shut-down app shows no Development letter.
+  expect(arc.cells[4]?.value ?? null).toBeNull();
+  expect(arc.cells[4]?.reason?.status).toBe("No longer available");
   expect(arc.cells[3]?.reason?.status).not.toBe("No longer available");
   expect(overallLine(arc)).toBe("- Overall · No longer available");
   const zen = graded({ slug: "arc" });
