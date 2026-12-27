@@ -734,6 +734,7 @@ export function benchmarkRows() {
   return [...rows.values()].flatMap((row) => {
     const listed = storeApps.find((app) => app.id === row.id);
     if (listed && !listed.source) return [];
+    if (ranking.closedSource.includes(row.id)) return [];
     if (ranking.notRanked.some(({ id }) => id === row.id)) return [];
     if (row.slug === "tldraw" && row.id === "excalidraw")
       return [{ ...withoutSpeed(row), ...seatingChartSpeed() }];
