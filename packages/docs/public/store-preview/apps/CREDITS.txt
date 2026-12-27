@@ -3121,6 +3121,9 @@ finder/rustyfiles-zip-clip.mp4
 finder/rustyfiles-zip-clip.webp
   Recorded in RustyFiles 1.3.3 (MIT) on macOS browsing inside an invented FieldKit.zip archive without extracting it. We captured it frame by frame and sped it up. The poster is the clip's first frame.
 
+/store-preview/guides/illustrator/lake-poster-illustrator.webp
+  Adobe Illustrator 31.0.1 on macOS, Dec 27, 2026. We made the lake poster for this screenshot. The 40 × 30 px profile image in the toolbar was obscured for privacy. Converted to lossless WebP at the original 1540 × 950 px.
+
 /store-preview/guides/finder/finder-gallery.webp
   Finder in gallery view captured on our own Mac in a test folder (Print selections) with invented pictures, Dec 27, 2026. No personal files shown.
 
