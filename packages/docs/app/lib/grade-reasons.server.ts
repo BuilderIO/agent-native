@@ -1411,11 +1411,6 @@ export const gradeReasons: Partial<
   },
   "alternatives/vs-code": {
     Cursor: {
-      Compatibility: {
-        sentence:
-          "When we opened Cursor without an account, we saw only the sign-in screen. We couldn’t check whether it saved our edit in the 10 projects.",
-        status: "Not tested",
-      },
       Development: {
         sentence:
           "We verified desktop releases in seven months, including January’s update with subagents, but couldn’t confirm the other five months.",

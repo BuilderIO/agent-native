@@ -922,6 +922,13 @@
     "total": 10,
     "passed": {},
     "separate": {
+      "Cursor": {
+        "method": "save",
+        "passed": 10,
+        "total": 10,
+        "label": "Projects that kept the edit with no other byte changes",
+        "detail": "We opened each of the 10 npm project folders directly in Cursor (Grok Build 3.36.4) on a Mac without signing in. We added “Example” at the start of each package.json description and saved. All 10 edits matched exactly, and the other 64 files were unchanged."
+      },
       "Zed": {
         "method": "save",
         "passed": 9,
