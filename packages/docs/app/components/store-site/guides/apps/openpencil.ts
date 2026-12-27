@@ -204,6 +204,44 @@ export const openpencil: AppGuide = {
     },
     {
       kind: "story",
+      id: "returned-to-figma",
+      heading: "Does an edited file come back intact in Figma?",
+      blocks: [
+        {
+          text: [
+            "**Files that look different inside OpenPencil often look right again back in Figma.** Figma opened all 20 of our saved copies with their headings still editable, and 19 matched the original apart from the edit.",
+          ],
+        },
+        {
+          text: [
+            "OpenPencil’s own view is the weak spot. All 11 designs we could judge looked different on opening, with problems such as gray boxes, a missing logo and cyclists turned into black silhouettes.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "Figma",
+              detail: "original",
+              src: "/store-preview/guides/figma-alternatives/it-wallet-figma.webp",
+              width: 2880,
+              height: 1800,
+              alt: "The original IT-Wallet page open in Figma, with the blue header, heading and three buttons",
+            },
+            {
+              label: "OpenPencil",
+              detail: "copy reopened in Figma",
+              src: "/store-preview/guides/figma-alternatives/returned-copy-openpencil.webp",
+              width: 2880,
+              height: 1800,
+              alt: "OpenPencil’s saved copy of IT-Wallet reopened in Figma, with the same header, heading, buttons and developer note",
+            },
+          ],
+        },
+      ],
+      credit: walletCredit,
+    },
+    {
+      kind: "story",
       id: "design-system",
       heading: "Can you run a design system in OpenPencil?",
       blocks: [
@@ -225,43 +263,6 @@ export const openpencil: AppGuide = {
               width: 2880,
               height: 1800,
               alt: "The IT-Wallet header selected in OpenPencil with Color, Navigation and User Status options and a warning about five missing or substituted fonts.",
-              detail: "Mac",
-            },
-          ],
-        },
-      ],
-      credit: walletCredit,
-    },
-    {
-      kind: "story",
-      id: "spacing",
-      heading: "Where are the spacing controls?",
-      blocks: [
-        {
-          text: [
-            "**Figma labels the space between items and the padding around them.** OpenPencil uses icons for both, which can slow you down while you’re learning.",
-          ],
-        },
-        {
-          text: [
-            "We haven’t checked whether changing spacing values produces the same layout in both apps.",
-          ],
-        },
-        {
-          images: [
-            {
-              label: "Figma",
-              src: "/store-preview/guides/figma-alternatives/closeup-auto-layout-figma.webp",
-              width: 480,
-              height: 604,
-              alt: "Figma’s auto layout panel labels Gap and Padding. Both are set to zero.",
-            },
-            {
-              label: "OpenPencil",
-              src: "/store-preview/guides/figma-alternatives/closeup-auto-layout-openpencil.webp",
-              width: 574,
-              height: 724,
-              alt: "OpenPencil’s Mac app shows icons beside the spacing fields, all set to zero.",
               detail: "Mac",
             },
           ],
