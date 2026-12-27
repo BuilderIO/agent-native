@@ -8,12 +8,12 @@ export const onlyoffice: AppGuide = {
   id: "onlyoffice",
   name: "ONLYOFFICE Document Editor",
   path: "/apps/reviews/onlyoffice/",
-  title: "ONLYOFFICE review: Can it replace Microsoft Word for free?",
+  title: "ONLYOFFICE review 2027: A free offline Microsoft Word alternative",
   description:
     "ONLYOFFICE lets you edit Word files offline for free. We checked what happened to page breaks, comments and tracked changes when we saved a copy for someone using Word.",
   edition:
     "Reviewed December 2026 · ONLYOFFICE Desktop Editors 10.0.0 on a Mac · With reports, contracts and published Word files",
-  choice: "A free, tidy word processor for everyday Word files",
+  choice: "A free offline Microsoft Word alternative",
   reason:
     "ONLYOFFICE opens and saves Word files offline. To edit the same draft together, connect it to a shared service or your own server.",
   verdict: {
