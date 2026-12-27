@@ -863,6 +863,14 @@
     "alt:google-chrome:app:firefox.slides[2].alt": {
       "h": "0110f1751c41",
       "t": "macOS 上の Firefox で NASA の Apollo 11 ページを開いている様子。上部には Apollo 11 タブと nasa.gov のアドレスバーがあり、下にはミッションの情報と、展開された U.S. flag に向き合う月の上の Buzz Aldrin の写真が表示されている"
+    },
+    "alt:google-chrome:app:zen.slides[1].alt": {
+      "h": "b1180a643652",
+      "t": "Zen が街路樹に関する記事を温度グラフまで下にスクロールし、その後上部に戻ります。"
+    },
+    "alt:google-chrome:app:zen.slides[1].clip.alt": {
+      "h": "b1180a643652",
+      "t": "Zen が街路樹に関する記事を温度グラフまで下にスクロールし、その後上部に戻ります。"
     }
   }
 }

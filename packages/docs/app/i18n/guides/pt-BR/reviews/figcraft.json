@@ -540,14 +540,6 @@
       "h": "807d499e54d6",
       "t": "Como cronometramos e cada execução"
     },
-    "gr:reviews/figcraft:Figma:Performance.s": {
-      "h": "75492a9ac3b9",
-      "t": "Cronometramos o FigCraft, o OpenPencil e o Agent-Native Design sem conexão com a internet. O Figma salva seus arquivos online, então seu tempo incluiria seus servidores e sua conexão."
-    },
-    "gr:reviews/figcraft:Figma:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Não testado"
-    },
     "rev:figcraft:story:trip-card-layout.b[1].img[0].alt": {
       "h": "e7bd1411c2fd",
       "t": "A página de viagens Weekends outside no FigCraft exibida lado a lado em uma largura ampla de quatro colunas e em uma largura estreita de duas colunas com quebra de linha"

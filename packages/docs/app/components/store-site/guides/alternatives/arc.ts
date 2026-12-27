@@ -1,3 +1,4 @@
+import { clipSlide, zenScroll } from "../clips";
 import type { AlternativesGuide } from "../types";
 import { libraryOfCongress } from "../works";
 
@@ -106,6 +107,7 @@ export const arcAlternatives: AlternativesGuide = {
           width: 1440,
           height: 900,
         },
+        clipSlide(zenScroll),
       ],
       review: {
         intro:

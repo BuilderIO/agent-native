@@ -4419,7 +4419,7 @@ const hiIN = {
     lightroomClassicGrade:
       "darktable को C मिला, जबकि Lightroom Classic, RawTherapee और LightCraft को D मिला। फ़ोटो को ब्राइट करने में darktable सबसे तेज़ रहा और उन्हें एक्सपोर्ट करने में Lightroom Classic। नया फ़ोल्डर दिखाने में सबसे ज़्यादा समय Lightroom Classic को लगा, फ़ोटो को ब्राइट करने में RawTherapee को, और उन्हें एक्सपोर्ट करने में LightCraft को सबसे कहीं ज़्यादा समय लगा।",
     designAppsTimed:
-      "हमने 9,704 लेयर वाले एक डिज़ाइन पर FigCraft, OpenPencil और अपने ऐप Agent-Native Design में लगने वाला समय मापा। छोटी फ़ाइलों में अंतर कम हो सकता है। दोनों वेब ऐप हमने स्थानीय तौर पर चलाए और ऐप लोड होने का समय नहीं गिना। हमने Figma का समय नहीं मापा।",
+      "हमने 9,704 लेयर वाले एक डिज़ाइन पर FigCraft, OpenPencil और अपने ऐप Agent-Native Design में लगने वाला समय मापा। छोटी फ़ाइलों में अंतर कम हो सकता है। दोनों वेब ऐप हमने स्थानीय तौर पर चलाए और ऐप लोड होने का समय नहीं गिना।",
     taskAppsTimed:
       "हमने एक ही Mac पर Chrome में 3,000 टास्क के साथ Super Productivity और Vikunja का समय मापा। Todoist में हर प्रोजेक्ट में ज़्यादा से ज़्यादा 300 अधूरे टास्क हो सकते हैं।",
     whiteboardAppsTimed:

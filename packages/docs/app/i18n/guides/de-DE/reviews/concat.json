@@ -237,8 +237,8 @@
       "t": "Kann ich ein CapCut-Projekt in Concat weiterbearbeiten?"
     },
     "rev:concat:compat.body": {
-      "h": "f8f78335444b",
-      "t": "**Nur der grobe Schnitt wird übernommen.** Effekte, Filter, Übergänge, Sticker, Keyframes und Masken bleiben zurück, und wir fanden keinen Weg, eine bearbeitbare Timeline an CapCut zurückzusenden.\n\n**Wähle den einzelnen Projektordner aus.** Die Wahl seines übergeordneten Ordners führt zu einem Fehler."
+      "h": "e9a0baac79b5",
+      "t": "**Prüfen Sie die importierte Zeitleiste.** Effekte, Filter, Übergänge, Sticker, Keyframes und Masken bleiben zurück, und wir fanden keinen Weg, eine bearbeitbare Zeitleiste an CapCut zurückzusenden.\n\n**Wählen Sie den einzelnen Projektordner aus.** Die Auswahl des übergeordneten Ordners führt zu einem Fehler."
     },
     "rev:concat:compat.evidence": {
       "h": "c2e260c1f9ba",
@@ -253,8 +253,8 @@
       "t": "Ein fertiges Video lässt sich zwischen den beiden Apps übertragen. Wir haben aber keine Möglichkeit gefunden, eine bearbeitbare Zeitleiste zurück an CapCut zu senden."
     },
     "rev:concat:compat.table.caption": {
-      "h": "325199fd8787",
-      "t": "Wir konnten keine 10 veröffentlichten CapCut-Projekte mit ihren Originalmedien finden. Unsere vier Projekte sind zu wenige für eine Bewertung. Concat öffnete unsere 18-Sekunden-Bearbeitung und alle drei Sechs-Sekunden-Projekte mit beiden Schnitten an Ort und Stelle. Für jedes stumme Projekt zeigte es eine Audio-Warnung. Die Clips hatten keine Audiospuren. Verschlüsselte oder komplexe Projekte, vertikale Handy-Aufnahmen, 4K-Kamera-Aufnahmen oder HDR haben wir nicht ausprobiert."
+      "h": "e5cecd7ddea4",
+      "t": "Wir konnten keine 10 veröffentlichten CapCut-Projekte mit ihren Originalmedien und der Erlaubnis zur Wiederverwendung finden. Wir haben 10 in CapCut 10.0.0 mit eigenem synthetischem Material, Ton und Musik erstellt. Wir haben die Dateien und Prüfungen festgelegt, bevor wir sie in Concat 0.2.14 geöffnet haben. Alle 10 ließen sich öffnen und behielten unsere Bearbeitung bei, nachdem wir den mittleren Clip gelöscht, gespeichert und erneut geöffnet hatten. Sieben bestanden jede Prüfung. Zwei bearbeitbare Titel wurden kleiner und fetter, und ein harter Schnitt ersetzte den Übergang Right Flick. Wir haben nicht getestet, Projekte an CapCut zurückzusenden."
     },
     "rev:concat:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -269,8 +269,8 @@
       "t": "Einseitiger Import"
     },
     "rev:concat:compat.table.row[0].c[1]": {
-      "h": "d19c9e057089",
-      "t": "Ein einfacher CapCut-Schnitt kann mit seinen Clips in Reihenfolge öffnen, obwohl das Löschen eines mittleren Clips in unserer Timeline eine Lücke hinterließ. Wir haben komplexe oder verschlüsselte CapCut-Projekte nicht getestet."
+      "h": "077e8a7d5cf7",
+      "t": "Schnitte, Geschwindigkeitsänderungen, Musik und Bild-in-Bild blieben erhalten. Prüfen Sie Titel und Übergänge, bevor Sie exportieren."
     },
     "rev:concat:compat.table.row[1].c[0]": {
       "h": "01aa68a7f543",
@@ -579,14 +579,6 @@
     "gr:reviews/concat:CapCut:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "Nicht getestet"
-    },
-    "gr:reviews/concat:Concat:Compatibility.s": {
-      "h": "a1e58a13cb01",
-      "t": "Concat öffnete alle vier einfachen Projekte, die wir in CapCut erstellt hatten. Wir konnten keine zehn veröffentlichten Projekte mit ihren Medien finden. Vier Projekte sind zu wenige für eine Bewertung."
-    },
-    "gr:reviews/concat:Concat:Compatibility.st": {
-      "h": "f83d298e6751",
-      "t": "Nicht bewertet"
     },
     "gr:reviews/concat:Concat:Performance.s": {
       "h": "50630e63673a",

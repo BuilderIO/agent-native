@@ -799,6 +799,14 @@
     "cmp:arc:fb[2].q[2].source": {
       "h": "da41a55ad764",
       "t": "Mastodon, 2026"
+    },
+    "alt:arc:app:zen.slides[1].alt": {
+      "h": "b1180a643652",
+      "t": "Zen se desplaza hacia abajo en un artículo sobre árboles urbanos hasta un gráfico de temperaturas y luego vuelve hacia la parte superior."
+    },
+    "alt:arc:app:zen.slides[1].clip.alt": {
+      "h": "b1180a643652",
+      "t": "Zen se desplaza hacia abajo en un artículo sobre árboles urbanos hasta un gráfico de temperaturas y luego vuelve hacia la parte superior."
     }
   }
 }

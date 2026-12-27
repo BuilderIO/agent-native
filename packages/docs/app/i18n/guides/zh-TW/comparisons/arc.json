@@ -799,6 +799,14 @@
     "cmp:arc:fb[2].q[2].source": {
       "h": "da41a55ad764",
       "t": "Mastodon，2026"
+    },
+    "alt:arc:app:zen.slides[1].alt": {
+      "h": "b1180a643652",
+      "t": "Zen 向下捲動一篇關於行道樹的文章，來到溫度圖表，然後再向上捲回頂端。"
+    },
+    "alt:arc:app:zen.slides[1].clip.alt": {
+      "h": "b1180a643652",
+      "t": "Zen 向下捲動一篇關於行道樹的文章，來到溫度圖表，然後再向上捲回頂端。"
     }
   }
 }

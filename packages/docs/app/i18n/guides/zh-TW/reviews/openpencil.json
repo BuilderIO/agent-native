@@ -516,14 +516,6 @@
       "h": "807d499e54d6",
       "t": "計時方式和每次測試結果"
     },
-    "gr:reviews/openpencil:Figma:Performance.s": {
-      "h": "75492a9ac3b9",
-      "t": "我們在沒有網際網路連線的情況下計時測量了 FigCraft、OpenPencil 和 Agent-Native Design。Figma 將檔案儲存在線上，因此其時間會包含其伺服器和你的連線時間。"
-    },
-    "gr:reviews/openpencil:Figma:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未測試"
-    },
     "rev:openpencil:slides[0].credit.text": {
       "h": "4d0b5206c28b",
       "t": "IT-Wallet，作者 Designers Italia"

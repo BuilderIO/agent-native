@@ -516,14 +516,6 @@
       "h": "807d499e54d6",
       "t": "Cómo lo medimos y cada ronda"
     },
-    "gr:reviews/openpencil:Figma:Performance.s": {
-      "h": "75492a9ac3b9",
-      "t": "Cronometramos FigCraft, OpenPencil y Agent-Native Design sin conexión a internet. Figma guarda sus archivos en línea, así que su tiempo incluiría sus servidores y tu conexión."
-    },
-    "gr:reviews/openpencil:Figma:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "No probado"
-    },
     "rev:openpencil:slides[0].credit.text": {
       "h": "4d0b5206c28b",
       "t": "IT-Wallet de Designers Italia"

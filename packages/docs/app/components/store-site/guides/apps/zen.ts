@@ -1,4 +1,5 @@
 import { browserPerformance } from "../browser-performance";
+import { clipSlide, zenScroll } from "../clips";
 import type { AppGuide } from "../types";
 import { creditParts, works } from "../works";
 
@@ -32,6 +33,7 @@ export const zen: AppGuide = {
       height: 1360,
       credit: [works.blueMarble, works.earthrise],
     },
+    clipSlide(zenScroll),
   ],
   hideOriginalGallery: true,
   headline: "Can I organize tabs the way I did in Arc?",

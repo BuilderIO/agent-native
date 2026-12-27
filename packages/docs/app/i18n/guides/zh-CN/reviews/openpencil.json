@@ -516,14 +516,6 @@
       "h": "807d499e54d6",
       "t": "计时方法和每次运行结果"
     },
-    "gr:reviews/openpencil:Figma:Performance.s": {
-      "h": "75492a9ac3b9",
-      "t": "我们在无网络连接的情况下为 FigCraft、OpenPencil 和 Agent-Native Design 计时。Figma 在线保存文件，所以它的耗时会包含其服务器和你的连接时间。"
-    },
-    "gr:reviews/openpencil:Figma:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未测试"
-    },
     "rev:openpencil:slides[0].credit.text": {
       "h": "4d0b5206c28b",
       "t": "IT-Wallet，作者 Designers Italia"

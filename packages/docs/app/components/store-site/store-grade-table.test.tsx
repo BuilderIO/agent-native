@@ -1956,6 +1956,9 @@ it("pins every generated separate-tests note across comparisons and reviews and 
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. Nextcloud was tested on Linux, Syncthing, Dropbox and Google Drive on a Mac. Syncthing ran in both, and its grade comes from the Mac.",
 
     // oracle-change: Open WebUI keeps the Jan result across both separate composer tests.
+    // oracle-change: The Figma viewing result is distinct from the three editing grades.
+    figma:
+      "Figma’s speed grade covers viewing in its signed-out online preview, including the network wait. FigCraft ran locally and keeps its grade from the separate editing test with OpenPencil and Agent-Native Design.",
     chatgpt:
       "Speed grades here come from three separate tests, so they can’t all be compared with each other. Open WebUI appears in more than one test; its grade comes from the one with Jan.",
     // oracle-change: The two new Mac tests keep the Linux photo and Cap editing grades separate.
@@ -2163,4 +2166,17 @@ it("never says a graded app has no speed grade on any comparison or review panel
     expect(panel?.text).toContain("separate test");
     expect(panel?.href).toBe("/apps/alternatives/autocad/#performance");
   }
+});
+
+it("counts the ten native CapCut projects for Concat alone", () => {
+  const guide = alternatives.find((g) => g.slug === "capcut");
+  assert(guide);
+  const row = guideScores(guide).rows.find((r) => r.app === "Concat");
+  assert(row);
+  const scored = guideScore(row);
+  expect(scored.compatibility).toMatchObject({ passed: 7, total: 10 });
+  expect(appValues(scored).cells[1]?.value).toBe(70);
+  expect(letterGrade(70)).toBe("C");
+  expect(scored.counted).toContain("Compatibility");
+  expect(fileGrade("capcut", "Shotcut")?.total).toBe(2);
 });

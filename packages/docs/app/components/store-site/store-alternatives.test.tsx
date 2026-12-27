@@ -23,6 +23,8 @@ import {
   alternativeNames,
   alternatives,
   alternativesForApp,
+  guideAppNames,
+  guideApps,
 } from "./store-alternatives-data";
 import { appClip } from "./store-app-clips";
 import { feedbackMarkdown } from "./store-community-data";
@@ -37,6 +39,18 @@ import { appValues, originalValues } from "./store-scoring";
 import { decodeHtml } from "./store-test-pages";
 
 const siteUrl = "https://www.agent-native.com";
+
+it("keeps the same two outside editors on the English and German Typora pages", () => {
+  const guide = alternatives.find(({ slug }) => slug === "typora");
+  assert(guide);
+  for (const locale of ["en-US", "de-DE"]) {
+    expect(guideApps(guide, locale)).toEqual([]);
+    expect(guideAppNames(guide, locale, {}).split(", ").sort()).toEqual([
+      "MarkText",
+      "Zettlr",
+    ]);
+  }
+});
 
 it("groups public listings by product and keeps their canonical paths", () => {
   for (const app of storeApps) {

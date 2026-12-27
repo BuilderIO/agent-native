@@ -474,13 +474,13 @@ export const capcutAlternatives: AlternativesGuide = {
     heading: "Can you bring your CapCut projects with you?",
     table: {
       takeaway:
-        "Only Concat opens CapCut projects at all, and only as a one-way basic cut without effects or transitions.",
+        "Only Concat opened our CapCut projects. Seven of ten kept everything we checked.",
       columns: ["CapCut project", "Caption file (SRT)", "What to expect"],
       rows: [
         {
           app: "Concat",
           cells: [
-            { status: "partial", text: "Opened all four of our projects" },
+            { status: "partial", text: "7 of 10 passed" },
             { status: "verified", text: "Imports and retimes" },
             "Choose Open project and select the project folder itself. A simple cut can open with its clips in order. **Effects, filters, transitions, stickers, keyframes and masks are left out**, and we found no way to send the editable timeline back to CapCut.",
           ],
@@ -511,7 +511,7 @@ export const capcutAlternatives: AlternativesGuide = {
         },
       ],
       caption:
-        "Concat kept both cuts in each of our four simple CapCut projects. It warned about missing audio in the three we made without audio tracks. We couldn’t find 10 published projects with their original media. Four projects are too few for a grade. We didn’t test encrypted projects.",
+        "We couldn’t find 10 published CapCut projects with their original media and permission to reuse them. We made 10 in CapCut 10.0.0 with our own synthetic footage, sound and music. We fixed the files and checks before opening them in Concat 0.2.14. All 10 opened and kept our edit after we deleted the middle clip, saved and reopened. Seven passed every check. Two editable titles became smaller and heavier, and a hard cut replaced the Right Flick transition. We didn’t test sending projects back to CapCut.",
     },
     body: "**CapCut’s desktop SRT export can leave out text overlays and some imported captions.** Choose SRT at export where it’s offered for automatic captions.\n\n**CapCut’s music license restricts reuse outside CapCut and TikTok.** Standard Sounds are limited to personal, noncommercial use, and Commercial Sounds need separate permission for other platforms, including YouTube.",
     evidence: {

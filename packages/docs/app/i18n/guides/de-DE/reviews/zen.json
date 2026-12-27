@@ -623,6 +623,14 @@
     "rev:zen:slides[0].credit[1]": {
       "h": "23a3bd8b5611",
       "t": "NASA/Bill Anders"
+    },
+    "rev:zen:slides[1].alt": {
+      "h": "b1180a643652",
+      "t": "Zen scrollt in einem Artikel über Straßenbäume nach unten zu einem Temperaturdiagramm und dann zurück nach oben."
+    },
+    "rev:zen:slides[1].clip.alt": {
+      "h": "b1180a643652",
+      "t": "Zen scrollt in einem Artikel über Straßenbäume nach unten zu einem Temperaturdiagramm und dann zurück nach oben."
     }
   }
 }

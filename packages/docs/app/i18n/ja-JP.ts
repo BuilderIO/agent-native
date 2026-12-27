@@ -4495,7 +4495,7 @@ const jaJP = {
     lightroomClassicGrade:
       "darktableはC、Lightroom Classic、RawTherapee、LightCraftはDでした。写真を明るくする処理はdarktableが、書き出しはLightroom Classicが最も速く終わりました。新しいフォルダーの表示はLightroom Classicが、写真を明るくする処理はRawTherapeeが最も長くかかり、書き出しはLightCraftがずば抜けて長くかかりました。",
     designAppsTimed:
-      "9,704 レイヤーのデザインを使い、FigCraft、OpenPencil、自社製の Agent-Native Design で所要時間を測りました。小さなファイルでは差が縮まることがあります。両方のウェブアプリをローカルで実行し、アプリ自体の読み込み時間は除きました。Figma は計測していません。",
+      "9,704 レイヤーのデザインを使い、FigCraft、OpenPencil、自社製の Agent-Native Design で所要時間を測りました。小さなファイルでは差が縮まることがあります。両方のウェブアプリをローカルで実行し、アプリ自体の読み込み時間は除きました。",
     taskAppsTimed:
       "同じMacのChromeで、3,000件のタスクを使ってSuper ProductivityとVikunjaの処理時間を測定しました。Todoistではプロジェクトごとに未完了のタスクは300件までです。",
     whiteboardAppsTimed:

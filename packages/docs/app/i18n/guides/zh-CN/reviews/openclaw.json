@@ -445,28 +445,12 @@
       "t": "尚未测试"
     },
     "gr:reviews/openclaw:Manus:Performance.s": {
-      "h": "0c259b1045f5",
-      "t": "Manus 在云端运行，而 OpenClaw 则在您选择的电脑上运行，并使用您提供的模型。因此，测得的耗时反映的是电脑和模型的表现，而不是应用本身。"
+      "h": "d278293de18f",
+      "t": "Manus 需要登录，因此我们无法将其纳入本地命令测试。"
     },
     "gr:reviews/openclaw:Manus:Performance.st": {
       "h": "6cd49c0652e4",
       "t": "目前无法测试"
-    },
-    "gr:reviews/openclaw:OpenClaw:Performance.s": {
-      "h": "0c259b1045f5",
-      "t": "Manus 在云端运行，而 OpenClaw 运行在您选择的电脑上，并使用您提供的模型，因此测试耗时反映的是电脑和模型的表现，而非应用本身。"
-    },
-    "gr:reviews/openclaw:OpenClaw:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "暂时无法测试"
-    },
-    "gr:reviews/openclaw:Hermes Agent:Performance.s": {
-      "h": "b99d0ea80cb5",
-      "t": "Manus 和 Hermes Agent 每次处理任务时采取的步骤可能不同，所需时间也取决于使用的 AI 模型。"
-    },
-    "gr:reviews/openclaw:Hermes Agent:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未测试"
     },
     "rev:openclaw:story:browser-and-models.heading": {
       "h": "f4b023e651ba",
@@ -695,6 +679,10 @@
     "rev:openclaw:story:permissions.b[1].img[0].alt": {
       "h": "e66b8c6dd726",
       "t": "OpenClaw 权限菜单，其中有 Agent default、Read only、Ask me、Auto-review 和 Full access 选项"
+    },
+    "rev:openclaw:perf": {
+      "h": "9183e173fa67",
+      "t": "Hermes Agent 列出技能和打开帮助的速度更快。OpenClaw 返回长对话中最后一条消息的速度更快。我们测量的是本地命令，没有要求 AI 模型生成答案。"
     }
   }
 }

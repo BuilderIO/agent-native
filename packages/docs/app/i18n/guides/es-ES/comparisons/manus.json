@@ -605,28 +605,12 @@
       "t": "No probado"
     },
     "gr:alternatives/manus:Manus:Performance.s": {
-      "h": "0c259b1045f5",
-      "t": "Manus funciona en la nube, mientras que OpenClaw se ejecuta en el ordenador que usted elija con un modelo que usted proporcione. Por eso, el tiempo mediría el ordenador y el modelo, no la aplicación."
+      "h": "d278293de18f",
+      "t": "Manus exigía iniciar sesión, así que no pudimos incluirlo en la prueba de comandos locales."
     },
     "gr:alternatives/manus:Manus:Performance.st": {
       "h": "6cd49c0652e4",
       "t": "Aún no se puede probar"
-    },
-    "gr:alternatives/manus:OpenClaw:Performance.s": {
-      "h": "0c259b1045f5",
-      "t": "Manus funciona en la nube, mientras que OpenClaw se ejecuta en el ordenador que usted elija con un modelo que usted proporcione. Por eso, el tiempo mediría el ordenador y el modelo, no la aplicación."
-    },
-    "gr:alternatives/manus:OpenClaw:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "Aún no se puede probar"
-    },
-    "gr:alternatives/manus:Hermes Agent:Performance.s": {
-      "h": "b99d0ea80cb5",
-      "t": "Manus y Hermes Agent pueden seguir pasos distintos cada vez que realizan una tarea, y el tiempo que tardan también depende del modelo de IA utilizado."
-    },
-    "gr:alternatives/manus:Hermes Agent:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "No probado"
     },
     "alt:manus:app:openclaw.rev.q[3].text": {
       "h": "8acc02fc683e",
@@ -655,6 +639,42 @@
     "alt:manus:app:openclaw.slides[2].alt": {
       "h": "90cd7585fb80",
       "t": "Chat de OpenClaw con una tabla que compara el coste de Victoria y Vancouver y una alerta posterior de que las tarifas han bajado"
+    },
+    "orig:manus:perf.summary": {
+      "h": "9183e173fa67",
+      "t": "Hermes Agent mostró la lista de skills y abrió la ayuda más rápido. OpenClaw volvió al último mensaje en una conversación larga más rápido. Medimos comandos locales sin pedir una respuesta a un modelo de IA."
+    },
+    "orig:manus:perf.scope": {
+      "h": "433120d6f232",
+      "t": "Mediana de tres rondas por tarea en un Mac · 27 de diciembre de 2026"
+    },
+    "orig:manus:perf.method": {
+      "h": "6592355cf3ef",
+      "t": "Cronometramos OpenClaw 2026.12.22 y Hermes Agent 0.23.5. Ambos mostraron la lista de una skill de prueba local, mostraron el resultado de /help después del inicio y volvieron a abrir una conversación guardada de 4,800 mensajes. OpenClaw utilizó una pasarela local. Hermes apuntaba a una dirección local sin ningún modelo en ejecución. Empezamos cada cronómetro cuando lanzábamos el comando. Lo detuvimos cuando la lista terminaba, aparecía la ayuda o el último mensaje era visible. Para la lista de skills, OpenClaw fue primero en la primera ronda y Hermes en la segunda y la tercera. OpenClaw fue primero en todas las rondas de inicio y de reanudación. Hermes tardó más del doble en la primera ronda que en cualquiera de las dos siguientes en ambas tareas. El rango dividido por la mediana fue del 132% al iniciar Hermes y mostrar la ayuda, del 151% al volver a abrir una conversación en Hermes y del 32% al volver a abrirla en OpenClaw. La lista de skills en Hermes varió un 18%."
+    },
+    "orig:manus:perf.limits": {
+      "h": "d705b95089c7",
+      "t": "Medimos comandos locales. Ningún modelo de IA generó una respuesta y Manus exigía iniciar sesión."
+    },
+    "orig:manus:perf.evidence": {
+      "h": "6e0238b889c7",
+      "t": "Cómo cronometramos los comandos y las nueve ejecuciones por app"
+    },
+    "cmp:manus:trial.scope": {
+      "h": "433120d6f232",
+      "t": "Mediana de tres rondas por tarea en un Mac · 27 de diciembre de 2026"
+    },
+    "cmp:manus:trial.summary": {
+      "h": "9183e173fa67",
+      "t": "Hermes Agent mostró la lista de skills y abrió la ayuda más rápido. OpenClaw volvió al último mensaje en una conversación larga más rápido. Medimos comandos locales sin pedir una respuesta a un modelo de IA."
+    },
+    "cmp:manus:trial.method": {
+      "h": "6592355cf3ef",
+      "t": "Cronometramos OpenClaw 2026.12.22 y Hermes Agent 0.23.5. Ambos mostraron la lista de una skill de prueba local, mostraron el resultado de /help después del inicio y volvieron a abrir una conversación guardada de 4,800 mensajes. OpenClaw utilizó una pasarela local. Hermes apuntaba a una dirección local sin ningún modelo en ejecución. Empezamos cada cronómetro cuando lanzábamos el comando. Lo detuvimos cuando la lista terminaba, aparecía la ayuda o el último mensaje era visible. Para la lista de skills, OpenClaw fue primero en la primera ronda y Hermes en la segunda y la tercera. OpenClaw fue primero en todas las rondas de inicio y de reanudación. Hermes tardó más del doble en la primera ronda que en cualquiera de las dos siguientes en ambas tareas. El rango dividido por la mediana fue del 132% al iniciar Hermes y mostrar la ayuda, del 151% al volver a abrir una conversación en Hermes y del 32% al volver a abrirla en OpenClaw. La lista de skills en Hermes varió un 18%."
+    },
+    "cmp:manus:trial.gn[Manus]": {
+      "h": "4ff5deb98fb8",
+      "t": "Manus exigía iniciar sesión. Solo cronometramos los comandos locales en OpenClaw y Hermes Agent."
     }
   }
 }

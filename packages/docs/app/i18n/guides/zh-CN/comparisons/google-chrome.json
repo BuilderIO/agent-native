@@ -863,6 +863,14 @@
     "alt:google-chrome:app:firefox.slides[2].alt": {
       "h": "0110f1751c41",
       "t": "macOS 上的 Firefox 打开了 NASA 的 Apollo 11 页面，上方有 Apollo 11 标签页和 nasa.gov 地址栏，下方是任务信息，以及一张 Buzz Aldrin 在月球上正对着已展开的美国国旗的照片"
+    },
+    "alt:google-chrome:app:zen.slides[1].alt": {
+      "h": "b1180a643652",
+      "t": "Zen 将一篇关于行道树的文章向下滚动到温度图表，然后再向上回到顶部附近。"
+    },
+    "alt:google-chrome:app:zen.slides[1].clip.alt": {
+      "h": "b1180a643652",
+      "t": "Zen 将一篇关于行道树的文章向下滚动到温度图表，然后再向上回到顶部附近。"
     }
   }
 }

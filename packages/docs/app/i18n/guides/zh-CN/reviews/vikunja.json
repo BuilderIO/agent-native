@@ -85,16 +85,12 @@
       "t": "**重复日期有限制，CSV 导入时还可能消失。** Vikunja 无法按“每月第一个周二”这类规则重复，我们的 CSV 导入把“every Friday”丢了，没有日期、没有重复、也没有警告。"
     },
     "rev:vikunja:win.alt": {
-      "h": "79d03d9025f0",
-      "t": "Vikunja 看板上的十项展览任务，列名为 To-Do、Doing 和 Done"
+      "h": "afd151bd0c89",
+      "t": "Vikunja 表格中的展览任务，包含标签、人员和截止日期列。没有任务分配给任何人"
     },
     "rev:vikunja:slides[0].alt": {
       "h": "182a178ea164",
       "t": "Vikunja 列表中的展览任务，每项任务都带有彩色标签和截止日期"
-    },
-    "rev:vikunja:slides[1].alt": {
-      "h": "afd151bd0c89",
-      "t": "Vikunja 表格中的展览任务，包含标签、人员和截止日期列。没有任务分配给任何人"
     },
     "rev:vikunja:compat.heading": {
       "h": "9109ddbdaa80",

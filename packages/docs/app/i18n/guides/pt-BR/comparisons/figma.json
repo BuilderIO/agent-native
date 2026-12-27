@@ -541,8 +541,8 @@
       "t": "Em 26 de dezembro de 2026, rodamos o FigCraft 0.20.0 e o Agent-Native Design (a1d352b14d74) localmente no Chrome 159 e o OpenPencil 0.18.0 como um app para Mac. Os três rodaram offline no mesmo Mac mini (M4, 10 núcleos, 16 GB de memória, macOS 26.6.2). Adicionamos separadamente o componente de navegador que o Design precisa para exportação PNG. Os tempos não incluem o carregamento do app web.\n\nEra um único design com 9.704 camadas e 36 imagens. Arquivos pequenos podem parecer bem mais próximos. Usamos o tempo do meio de três para cada tarefa e concedemos um décimo de segundo por tarefa. O Figma não estava neste teste.\n\nA abertura foi do envio do arquivo até que todos os 70 objetos visíveis pudessem ser vistos. Incluímos a espera pelo Fit no Design, o fechamento do relatório de importação no FigCraft e a ocultação dos painéis no OpenPencil. Imagens do FigCraft surgiram com até 0,84 segundo de intervalo durante a abertura. Contar o término mais cedo possível deixou as três notas inalteradas.\n\nPara copiar, removemos primeiro cinco objetos ocultos e desbloqueamos o resto. Cronometramos o Cmd+D até as cópias serem desenhadas e utilizáveis, depois conferimos os arquivos salvos. O Design moveu a visualização, deixando algumas cópias fora da tela. Quando reabrimos o quadro com zoom de 2%, alguns objetos pareceram em branco até selecionarmos todos os 140. Em dois testes locais anteriores, a versão 7b3da0bac267 do Design salvou apenas 58 e 57 das 70 cópias. A nova versão salvou todas as 70 todas as vezes. O Design já tinha salvado todas as 70 cópias quando terminou de desenhá-las; salvar à mão depois levou mais 7,5 segundos no FigCraft e 14,2 no OpenPencil, incluindo nossas escolhas na janela de salvar.\n\nPara exportar, adicionamos a espera pela janela de exportação e a espera pelo PNG pronto. O OpenPencil relatou cinco faces de fonte faltando ou substituídas. O FigCraft aproximou alguns estilos de linha e filtros e não desenhou dois brilhos pequenos fora do quadro exportado."
     },
     "orig:figma:perf.limits": {
-      "h": "eef2ac39e4b0",
-      "t": "Testamos um design em um Mac. O FigCraft e o Agent-Native Design rodaram localmente no Chrome, e o OpenPencil rodou como um app para Mac. Não cronometramos o Figma."
+      "h": "15537813d92d",
+      "t": "Testamos um design em um Mac. O FigCraft e o Agent-Native Design rodaram localmente no Chrome, e o OpenPencil rodou como um app para Mac. O teste separado do Figma cobre apenas a visualização."
     },
     "orig:figma:perf.evidence": {
       "h": "807d499e54d6",
@@ -784,14 +784,6 @@
       "h": "a1854e1350e4",
       "t": "Relatos insuficientes"
     },
-    "gr:alternatives/figma:Figma:Performance.s": {
-      "h": "75492a9ac3b9",
-      "t": "Cronometramos o FigCraft, o OpenPencil e o Agent-Native Design sem conexão com a internet. O Figma salva seus arquivos online, então seu tempo incluiria seus servidores e sua conexão."
-    },
-    "gr:alternatives/figma:Figma:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Não testado"
-    },
     "alt:figma:app:openpencil.slides[3].alt": {
       "h": "541823f5d23f",
       "t": "Texto selecionado abaixo do título no design IT-Wallet no OpenPencil, que avisa que cinco fontes estão indisponíveis ou foram substituídas"
@@ -827,6 +819,26 @@
     "alt:figma:app:openpencil.slides[4].credit.text": {
       "h": "261c3ed0efc9",
       "t": "Designers Italia"
+    },
+    "cmp:figma:add[0].scope": {
+      "h": "df4e1ff1bc75",
+      "t": "Apenas visualização · Três rodadas em um Mac · 27 de dezembro de 2026"
+    },
+    "cmp:figma:add[0].summary": {
+      "h": "108ae2d22962",
+      "t": "O FigCraft abriu o mesmo design de 59 páginas em 1,92 segundos contra 4,80 segundos do Figma. O Figma rodou sem login na prévia online da Community, então a abertura incluiu a espera pela rede. O FigCraft rodou no próprio Mac de teste. Medimos apenas a visualização."
+    },
+    "cmp:figma:add[0].method": {
+      "h": "e0b79434f549",
+      "t": "Usamos o Chrome 159 em um Mac M4 com 16 GB de memória. Abrimos o USWDS Design Kit Beta com o cache do navegador desligado. No FigCraft 0.20.0, soltamos o arquivo local e dispensamos o relatório de importação. Alternamos entre quatro páginas correspondentes 20 vezes e ampliamos e reduzimos o zoom cinco vezes nas mesmas amostras de cor. Contamos cada espera até a tela atualizar. Os apps ajustaram as páginas de formas diferentes. A alternância de páginas do FigCraft variou 36% entre as rodadas. Mantivemos as três."
+    },
+    "cmp:figma:add[0].gn[Figma]": {
+      "h": "c3d079113b73",
+      "t": "Cronometramos a visualização do mesmo arquivo de 59 páginas na prévia online sem login do Figma e no FigCraft no Mac de teste. O tempo de abertura do Figma inclui a rede. Não cronometramos a edição no Figma."
+    },
+    "cmp:figma:add[0].gn[FigCraft]": {
+      "h": "9d04688ddc8a",
+      "t": "O FigCraft mantém sua nota do teste de edição separado."
     }
   }
 }

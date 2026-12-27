@@ -85,16 +85,12 @@
       "t": "**Datas que se repetem têm limites e podem sumir na importação de CSV.** O Vikunja não consegue repetir em uma regra como a primeira terça-feira do mês, e nossa importação de CSV descartou “toda sexta-feira” sem data, sem repetição e sem aviso."
     },
     "rev:vikunja:win.alt": {
-      "h": "79d03d9025f0",
-      "t": "Vikunja com dez tarefas de exposição em um quadro, nas colunas To-Do, Doing e Done"
+      "h": "afd151bd0c89",
+      "t": "Vikunja com as tarefas de exposição em uma tabela, com colunas para etiquetas, pessoas e datas de vencimento. Nenhuma tarefa foi atribuída a alguém"
     },
     "rev:vikunja:slides[0].alt": {
       "h": "182a178ea164",
       "t": "Vikunja com tarefas de exposição em uma lista, cada uma com uma etiqueta colorida e uma data de vencimento"
-    },
-    "rev:vikunja:slides[1].alt": {
-      "h": "afd151bd0c89",
-      "t": "Vikunja com as tarefas de exposição em uma tabela, com colunas para etiquetas, pessoas e datas de vencimento. Nenhuma tarefa foi atribuída a alguém"
     },
     "rev:vikunja:compat.heading": {
       "h": "9109ddbdaa80",

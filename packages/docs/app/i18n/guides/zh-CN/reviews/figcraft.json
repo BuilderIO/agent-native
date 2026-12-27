@@ -540,14 +540,6 @@
       "h": "807d499e54d6",
       "t": "计时方法和每次测试结果"
     },
-    "gr:reviews/figcraft:Figma:Performance.s": {
-      "h": "75492a9ac3b9",
-      "t": "我们在无网络连接的情况下为 FigCraft、OpenPencil 和 Agent-Native Design 计时。Figma 在线保存文件，所以它的耗时会包含其服务器和你的连接时间。"
-    },
-    "gr:reviews/figcraft:Figma:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未测试"
-    },
     "rev:figcraft:story:trip-card-layout.b[1].img[0].alt": {
       "h": "e7bd1411c2fd",
       "t": "在 FigCraft 中并排展示的 Weekends outside 旅行页面，左侧为较宽的四栏布局，右侧为较窄的两栏换行布局"
