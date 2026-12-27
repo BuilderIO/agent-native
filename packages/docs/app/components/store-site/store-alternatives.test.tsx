@@ -1014,6 +1014,18 @@ it("gives every English comparison a table and sourced questions that start clos
     expect(html).not.toMatch(/id="workflows"|>Workflows</);
     const markdown = pages.find((entry) => entry.path === path)?.markdown;
     expect(markdown).not.toContain("## What’s it like to use?");
+    if (slug === "granola") {
+      for (const source of [
+        "/issues/448",
+        "/issues/444",
+        "/discussions/1720",
+        "/issues/377",
+      ]) {
+        assert.include(html, source);
+        assert.include(markdown ?? "", source);
+      }
+      assert.notInclude(html, "/apps/store/");
+    }
     const { placed } = studyPictures(slug, [
       ...(group?.apps ?? []),
       ...(alternativesGuide(slug)?.outside ?? []),
