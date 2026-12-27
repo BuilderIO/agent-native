@@ -634,8 +634,8 @@
       "SolidCraft": 0
     },
     "notes": {
-      "FreeCAD": "FreeCAD 26.3.0 opened 0 of 10 parts in the rerun. We didn’t use the add-on importer that requires the paid CAD Exchanger app.",
-      "SolidCraft": "SolidCraft 0.73.0 opened 0 of 10 parts in the rerun. We didn’t use the Dutchman workshop plugin, which partly converted one part in a separate Mac test."
+      "FreeCAD": "Tested with built-in importers only, without the add-on that requires the paid CAD Exchanger app.",
+      "SolidCraft": "Tested with built-in importers only, without the Dutchman workshop plugin."
     }
   },
   "dropbox": {
@@ -658,12 +658,12 @@
     "label": "MusicXML scores that opened correctly, opening only",
     "total": 20,
     "openingOnly": true,
-    "note": "Graded on 20 MusicXML scores published by other people (OpenScore Lieder on GitHub, CC0; the scores were written in MuseScore and MuseScore Studio 4.7.8 exported them to MusicXML). Opening only: LilyPond had to open each MusicXML file and produce the same score. Sending an edited score back to Sibelius was not tested, because the Sibelius trial did not activate in our setup.",
+    "note": "Graded on 20 published MusicXML scores (OpenScore Lieder, CC0, exported from MuseScore). Opening only: LilyPond had to open each file and produce the same score. Sending an edited score back to Sibelius wasn’t tested.",
     "passed": {
       "LilyPond and Frescobaldi": 1
     },
     "notes": {
-      "LilyPond and Frescobaldi": "1 of 20 files, opening only. LilyPond 2.24.4 on Debian 13 Linux (aarch64) read each MusicXML file with its musicxml2ly converter; Frescobaldi imports MusicXML with the same LilyPond tool. One score came out right, 15 opened with mistakes (missing ties and hairpins, words under wrong notes), and 4 gave no page because the converter stopped or wrote LilyPond text it could not read. No audio was used or checked."
+      "LilyPond and Frescobaldi": "1 of 20 files, opening only (Frescobaldi uses the same LilyPond importer). One score came out right, 15 opened with mistakes (missing ties and hairpins, words under wrong notes), and 4 gave no page. No audio was checked."
     },
     "separate": {
       "MuseScore Studio": {
@@ -672,7 +672,7 @@
         "passed": 8,
         "total": 12,
         "label": "Sibelius MusicXML scores with matching parts, measures, notes and lyrics",
-        "detail": "8 of 12 medieval scores exported from Sibelius 7.5.1 as MusicXML kept their parts, measures, notes and lyrics in MuseScore Studio 4.7.8 on Linux. One score lost two lyric entries. MuseScore’s converter stopped on three other scores. When we told it to ignore score warnings, it changed some note lengths in all three and dropped 24 lyric entries in one. We didn’t check layout, playback or sending edits back to Sibelius. Measuring Polyphony, edited and encoded by Karen Desmond, CC BY 3.0 US."
+        "detail": "8 of 12 medieval scores exported from Sibelius as MusicXML kept their parts, measures, notes and lyrics. One lost two lyrics, and three opened only after ignoring warnings, with some note lengths changed and 24 lyrics dropped in one. We didn’t check layout, playback or sending edits back to Sibelius. Measuring Polyphony, edited and encoded by Karen Desmond, CC BY 3.0 US."
       }
     }
   },
