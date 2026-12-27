@@ -360,7 +360,7 @@ export const appHighlights: Partial<Record<string, readonly string[]>> = {
   openclaw: [
     "Review the tools your assistant uses",
     "Save reusable instructions as skills",
-    "Choose which files the assistant can access",
+    "Read and edit the notes your assistant remembers",
   ],
   opencode: [
     "Choose a free model or connect your own provider",
