@@ -458,6 +458,18 @@
       "Univer Sheets": "The free edition can’t open or save Excel files. Its maker sells that as part of the paid version, and we found no way to do it in the app’s menus"
     }
   },
+  "google-photos": {
+    "label": "Full-size JPEGs, opening only",
+    "total": 13,
+    "openingOnly": true,
+    "passed": {
+      "Ente Photos": 13
+    },
+    "note": "We imported 13 different public JPEGs from Wikimedia Commons and PIXLS.US, all released under CC0. We downloaded the originals and checked every byte, the dimensions and every pixel at full size. We didn’t test Google Takeout, album transfers or sending edits back to Google Photos.",
+    "notes": {
+      "Ente Photos": "We ran Ente Photos on our own server, reloaded the web app and downloaded the album. All 13 files matched byte for byte, and every pixel matched. An earlier check of 18 thumbnails didn’t count toward the grade."
+    }
+  },
   "google-sheets": {
     "label": "Excel files opened (opening only)",
     "total": 1,

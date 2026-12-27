@@ -731,11 +731,6 @@ export const gradeReasons: Partial<
       },
     },
     "Ente Photos": {
-      Compatibility: {
-        sentence:
-          "We saw thumbnails in Ente Photos, but the test library was removed before we could check each full-size picture.",
-        status: "Not tested",
-      },
       Performance: {
         sentence:
           "A self-hosted Ente server with the default rate limit accepted only 400 of 520 photos in one batch, so we practiced with 300. At that size Ente and Immich both reloaded the library in under a second. That’s too quick for our test to compare fairly, so we had only two of the three jobs we need for a speed grade.",
