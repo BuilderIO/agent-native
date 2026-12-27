@@ -18,9 +18,9 @@ export const mailcraft: AppGuide = {
     intro:
       "MailCraft brings back the folders, reading pane and ribbon of classic Outlook for free. There are two versions, and **the one you pick decides whether you can open your real inbox**.",
     good: [
-      "**The layout is familiar if you use classic Outlook.** MailCraft’s guide says you can shrink the ribbon to one row to leave more room for your mail.",
+      "**The layout is familiar if you use classic Outlook.** You can shrink the ribbon to one row to leave more room for your mail.",
       "**The desktop app can bring your old mail with you.** It imports mail, contacts, calendar entries, tasks and notes from an Outlook .pst file and keeps them on your computer, though notes have no screen to read yet and it can’t save a .pst back out.",
-      "**The desktop app helps you plan meetings.** With a Microsoft 365 work account, MailCraft says you can check colleagues’ free times, invite them, add a Teams link, track replies and suggest another time, but you can’t book a room, so test one invitation first.",
+      "**The desktop app helps you plan meetings.** With a Microsoft 365 work account, you can check colleagues’ free times, invite them, add a Teams link, track replies and suggest another time, but you can’t book a room, so test one invitation first.",
     ],
     bad: [
       "**There are two versions.** The version Get installs opens sample mail and .eml or .mbox files saved on this computer, but can’t connect to a live inbox or send mail. The desktop app covers Outlook archives and Microsoft 365 work accounts.",
@@ -79,7 +79,7 @@ export const mailcraft: AppGuide = {
           app: "Microsoft 365 work account (desktop app)",
           cells: [
             { status: "unknown", text: "Described by its makers" },
-            "MailCraft says you get mail, a calendar and invitations, with free/busy checks, Teams links and reply tracking. Your employer may need to allow outside apps first, so try an invitation with a colleague.",
+            "You get mail, a calendar and invitations, with free/busy checks, Teams links and reply tracking. Your employer may need to allow outside apps first, so try an invitation with a colleague.",
           ],
         },
         {
@@ -91,7 +91,7 @@ export const mailcraft: AppGuide = {
         },
       ],
     },
-    body: "**With Microsoft 365, test an invitation before you rely on it.** With anything else, keep your meetings in the app you use now.\n\nMailCraft says iCloud, Fastmail and Nextcloud calendars can be shown but not changed.",
+    body: "**With Microsoft 365, test an invitation before you rely on it.** With anything else, keep your meetings in the app you use now.\n\niCloud, Fastmail and Nextcloud calendars can be shown but not changed.",
     evidence: {
       label: "MailCraft’s own list of what’s missing",
       href: "https://github.com/UCSLabs/mailcraft/blob/main/docs/gaps.md",
@@ -148,16 +148,19 @@ export const mailcraft: AppGuide = {
       quotes: [
         {
           text: "I have hooked up a test account to it and it actually seems to work, in a similar manner to Thunderbird's recent MSGraph based implementation, but with full calendar and shared calendar support in Exchange online",
+          emphasis: "it actually seems to work",
           source: "Mastodon, November 2026",
           href: "https://fosstodon.org/@gnuplusmatt/117675577371493018",
         },
         {
           text: "My organisation's Microsoft 365 tenant does not allow custom (third-party) applications, so I cannot sign in to MailCraft with my work account.",
+          emphasis: "does not allow custom (third-party) applications",
           source: "GitHub, December 2026",
           href: "https://github.com/UCSLabs/mailcraft/issues/2902",
         },
         {
           text: "I wanted to configure all my pop3 accounts ( I only have pop3 ) in mailcraft, but it seems to be impossible.",
+          emphasis: "it seems to be impossible",
           source: "GitHub, December 2026",
           href: "https://github.com/UCSLabs/mailcraft/issues/2874",
         },
@@ -170,7 +173,7 @@ export const mailcraft: AppGuide = {
       kind: "images",
       id: "old-mail",
       heading: "Can I bring years of old mail?",
-      body: "**MailCraft’s desktop app can bring an old Outlook archive in, but the result stays a separate copy.** First check where the old mail lives.\n\nIf it’s still on the server, connect the account in MailCraft’s desktop app. If the only copy is an Outlook .pst file, MailCraft says the desktop app can import it and show what came across.\n\nIt can’t open an .ost file.\n\n**Keep the original archive.** The imported mail is a separate copy.\n\nChanges won’t carry back to Outlook, and MailCraft can’t save a new .pst file. We haven’t tried the desktop import.\n\nThe Agent-Native version’s import command says the browser can’t do it.",
+      body: "**MailCraft’s desktop app can bring an old Outlook archive in, but the result stays a separate copy.** First check where the old mail lives.\n\nIf it’s still on the server, connect the account in MailCraft’s desktop app. If the only copy is an Outlook .pst file, the desktop app can import it and show what came across.\n\nIt can’t open an .ost file.\n\n**Keep the original archive.** The imported mail is a separate copy.\n\nChanges won’t carry back to Outlook, and MailCraft can’t save a new .pst file. We haven’t tried the desktop import.\n\nThe Agent-Native version’s import command says the browser can’t do it.",
       images: [
         {
           label: "MailCraft",
@@ -187,7 +190,7 @@ export const mailcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "**It depends on the address you send invitations from.** With a Microsoft 365 work account, MailCraft’s desktop guide describes checking when colleagues are free, inviting them, adding a Teams link and tracking replies.",
+            "**It depends on the address you send invitations from.** With a Microsoft 365 work account, the desktop app checks when colleagues are free, invites them, adds a Teams link and tracks replies.",
           ],
         },
         {
@@ -197,7 +200,7 @@ export const mailcraft: AppGuide = {
         },
         {
           text: [
-            "For a personal Outlook.com account, keep using Outlook. MailCraft’s makers warn that invitations, replies and cancellations may never arrive.",
+            "For a personal Outlook.com account, keep using Outlook. Invitations, replies and cancellations may never arrive.",
           ],
         },
         {
@@ -211,7 +214,7 @@ export const mailcraft: AppGuide = {
       kind: "images",
       id: "newsletters",
       heading: "Can it keep newsletters away from real people?",
-      body: "**Gmail users have a head start.** MailCraft’s guide says the desktop app shows Gmail’s own groups, including Promotions and Social.\n\nFor other accounts, the release notes describe starting a rule by right-clicking a newsletter.\n\nYou’ll still need to set up rules for your own mail in the desktop app.",
+      body: "**Gmail users have a head start.** The desktop app shows Gmail’s own groups, including Promotions and Social.\n\nFor other accounts, you start a rule by right-clicking a newsletter.\n\nYou’ll still need to set up rules for your own mail in the desktop app.",
       images: [],
     },
   ],
