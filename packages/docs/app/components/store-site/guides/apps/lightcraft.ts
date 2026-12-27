@@ -35,7 +35,7 @@ export const lightcraft: AppGuide = {
     bad: [
       "We’ve paused Get because **large RAW exports crashed the app** without warning. Our edits survived, and smaller batches worked.",
       "**Check RAW colors against Lightroom.** LightCraft estimates color for many cameras from an embedded JPEG, so matching the sliders may give you a different picture.",
-      "**Check what automatic masks select.** Sky included part of a mountain and Subject picked a soft patch in the middle of the photo.",
+      "**Check automatic masks before keeping them.** Sky and Subject follow simple rules without an AI model, so they can spill into the background or miss the subject (ours pulled mountains into a sky mask).",
       "**Plan your own backup.** With no cloud library or shared web albums, you can’t start an edit on your phone and finish it on your laptop.",
     ],
   },
@@ -71,8 +71,8 @@ export const lightcraft: AppGuide = {
   headline: "How does LightCraft feel next to Lightroom?",
   body: "In both apps, **the filmstrip sits below the photo and the sliders sit on the right**. The Mac app is still in alpha, so keep a second copy of anything you can’t reshoot.",
   result:
-    "On the Mac, our star ratings survived a restart and stayed in the exported JPEG.",
-  snag: "We couldn’t find the Pick flag in that JPEG, so use stars if you’re sending a shortlist.",
+    "Star ratings can stay in the exported JPEG after a restart (ours did).",
+  snag: "The Pick flag may not carry into an exported JPEG (ours didn’t), so use stars if you’re sending a shortlist.",
   comparison: "Features",
   tradeoff:
     "**Choose Lightroom for phone editing, cloud sync or shared web albums.** LightCraft keeps a shoot on one computer, so you’ll need your own way to share it.",
@@ -88,7 +88,7 @@ export const lightcraft: AppGuide = {
           app: "One RAW photo at a time",
           cells: [
             { status: "partial", text: "Full size up to 42 MP" },
-            "All five photos up to 42 megapixels exported individually at full size. **All four from 45 to 60 megapixels crashed** the app without warning. They came from a Nikon D850, Canon EOS R5, Fujifilm GFX 50R and Sony a7R IV.",
+            "Single RAW photos up to 42 megapixels exported at full size. **Photos from 45 to 60 megapixels crashed the app without warning**, leaving no exported file.",
           ],
         },
         {
@@ -96,9 +96,9 @@ export const lightcraft: AppGuide = {
           cells: [
             {
               status: "partial",
-              text: "6 of 8 batches with a 42 MP photo crashed",
+              text: "Large RAW batches crashed",
             },
-            "Batches of 12 and 20 worked when no photo exceeded 30 megapixels. A batch of 14 smaller photos worked twice, but a separate batch of 20 large RAW photos **produced no files in five attempts**.",
+            "Smaller RAW batches (up to 30 megapixels) exported cleanly. **Batches containing a 42-megapixel or larger photo crashed repeatedly and produced no files**, so test a small batch first.",
           ],
         },
         {
@@ -108,7 +108,7 @@ export const lightcraft: AppGuide = {
               status: "unknown",
               text: "Desktop support documented, untested",
             },
-            "The desktop app supports both formats, but we couldn’t select a preset file in the version here. Check the colors if your preset needs a separate profile.",
+            "Preset import is documented for the desktop app (we haven’t tested it there), while the preset picker did not open in the version offered here. Check the colors if a preset needs a separate Adobe profile.",
           ],
         },
       ],
@@ -131,7 +131,7 @@ export const lightcraft: AppGuide = {
       "For LightCraft 0.23.0, its makers verified files from 557 of the 1,446 camera models on Adobe’s list.",
     ],
     [
-      "We checked catalog import and RAW exports in the 0.23.0 web edition. Of five attempts with the separate batch of 20 large photos, one ran in a visible window on an M4 Mac mini with macOS 27.2 and four ran hidden.",
+      "We checked catalog import and RAW exports in the 0.23.0 web edition. All five individual RAW photos up to 42 megapixels exported at full size, while all four from 45 to 60 megapixels (from a Nikon D850, Canon EOS R5, Fujifilm GFX 50R and Sony a7R IV) crashed without a message. Batches of 12 and 20 photos up to 30 megapixels exported, and a batch of 14 smaller photos worked both times. Batches with a 42-megapixel photo crashed in 6 of 8 tries. In a separate batch test of 20 large RAW photos, five attempts produced no files (one ran in a visible window on an M4 Mac mini with macOS 27.2 and four ran hidden).",
     ],
     [
       "In LightCraft 0.23.0 for Mac, our Canon RAW photos opened. We compared photos and darkened a sky in Lightroom 10.1 and LightCraft 0.23.0 for Mac. We placed the gradient separately in each app, so the two pictures cover slightly different areas. We checked ratings and flags in Lightroom and LightCraft 0.22.0 for Mac. We tried Sky and Subject in LightCraft’s web edition. There we drew a gradient over the sky on a lake photo and set Exposure to +2.34. On a JPEG of the northern lights, we set Noise Reduction to 58.",
@@ -165,7 +165,7 @@ export const lightcraft: AppGuide = {
         },
         {
           text: [
-            "Use stars if you want the rating to travel with a JPEG. Our stars survived export, but the Pick flag didn’t.",
+            "Use stars if you want a rating to travel with a JPEG. A Pick flag can be dropped on export (ours was, while stars stayed).",
           ],
         },
         {
@@ -206,7 +206,7 @@ export const lightcraft: AppGuide = {
       kind: "images",
       id: "darken-the-sky",
       heading: "Can you fix one part of a photo in LightCraft?",
-      body: "**You can darken the sky without darkening the ground.** The red overlay shows where the gradient fades.\n\nCheck automatic masks before applying them. LightCraft’s web app included part of the mountains when we selected the sky over a lake.\n\nLightroom can select one person’s hair or skin. In LightCraft you’d brush over those areas by hand, which takes time across a whole shoot.",
+      body: "**You can darken the sky without darkening the ground.** The red overlay shows where the gradient fades.\n\nCheck automatic masks before applying them. Sky and Subject follow simple rules without an AI model, so a sky mask can spill into nearby hills or buildings (ours took in part of the mountains).\n\nLightroom can select one person’s hair or skin. In LightCraft you’d brush over those areas by hand, which takes time across a whole shoot.",
       images: [
         {
           label: "LightCraft for Mac",
@@ -228,21 +228,21 @@ export const lightcraft: AppGuide = {
   ],
   notes: {
     "open-raw-photos":
-      "LightCraft supports most Canon, Nikon, Sony, Fujifilm and Panasonic files. LightCraft 0.23.0 for Mac opened our Canon RAW photos. For compressed Olympus and OM System files, Nikon High Efficiency files and some uncompressed Nikon files, LightCraft opens only the JPEG preview. Check your camera before moving a shoot. In the 0.23.0 web version, all five individual photos up to 42 megapixels exported at full size, but 6 of 8 batches with a 42-megapixel photo and all four single exports from 45 to 60 megapixels crashed. Our edits survived reopening.",
+      "LightCraft supports most Canon, Nikon, Sony, Fujifilm and Panasonic files. For compressed Olympus and OM System files, Nikon High Efficiency files and some uncompressed Nikon files, LightCraft opens only the JPEG preview, so check your camera before moving a shoot. In the web app, single RAW exports up to 42 megapixels worked, while 45+ megapixel single files and batches with a 42-megapixel photo crashed repeatedly (edits survived reopening).",
     "import-photos":
       "Both apps can import a shoot from a folder or card. LightCraft can also catalog files in place, which we haven’t checked in the version available here.",
     "light-and-color":
-      "Both apps let you adjust exposure, contrast, highlights, shadows and saturation. We adjusted exposure, highlights, shadows and vibrance on the Mac and raised exposure on nine RAW photos individually in LightCraft 0.23.0 for the web.",
+      "Both apps let you adjust exposure, contrast, highlights, shadows and saturation for the whole photo.",
     "white-balance":
-      "In Lightroom and LightCraft, you can change the temperature and tint, or pick a neutral point with the eyedropper. The Temp slider was tried in the 0.22.0 web edition, not 0.23.0.",
+      "In Lightroom and LightCraft, you can change the temperature and tint, or pick a neutral point with the eyedropper.",
     "hand-drawn-masks":
-      "Adobe Lightroom and LightCraft both have a brush, a straight gradient for skies and a round one for faces or light. A straight gradient was tried in both Mac apps and LightCraft's web edition.",
+      "Adobe Lightroom and LightCraft both have a brush, a straight gradient for skies and a round one for faces or light.",
     straighten:
       "Adobe Lightroom and LightCraft both have cropping and sliders for tilted walls. LightCraft’s automatic straightening can miss on real buildings, so you may need the sliders.",
     "bring-lightroom-presets":
       "LightCraft’s desktop app imports them, but can't read Adobe's own color profile files. Check a few before you rely on them.",
     "export-photo":
-      "Both apps can resize JPEGs and adjust their quality. LightCraft 0.23.0 for the web exported all five individual RAW photos up to 42 megapixels at full size. Batches with a 42-megapixel photo crashed in 6 of 8 tries, as did all four individual exports from 45 to 60 megapixels.",
+      "Both apps can resize JPEGs and adjust their quality. LightCraft’s web app exported single RAW photos up to 42 megapixels at full size, but crashed on 45+ megapixel single exports and repeatedly on batches with a 42-megapixel photo.",
     "ratings-and-flags":
       "Both apps let you rate favorites and reject unwanted shots. Some keyboard shortcuts differ on the Mac.",
     "compare-two-photos":
@@ -257,7 +257,7 @@ export const lightcraft: AppGuide = {
     "remove-objects":
       "LightCraft fills the spot from nearby parts of the photo, which suits dust and small marks. Lightroom can also create new detail to fill a bigger gap.",
     "select-sky-or-subject":
-      "For most photos, LightCraft's Sky and Subject buttons follow simple rules instead of using an AI model. On a lake photo in the web edition, its sky selection took in the mountains too. Its desktop app can also select what you click or describe, but you have to get and set up a large AI model yourself first.",
+      "For most photos, LightCraft's Sky and Subject buttons follow simple rules instead of using an AI model, so a sky mask can spill into nearby hills or buildings (ours took in part of the mountains). Its desktop app can also select what you click or describe, but you have to get and set up a large AI model yourself first.",
     "select-parts-of-a-person":
       "Lightroom finds each person and lets you pick what to adjust. In LightCraft, you'd brush over that part by hand.",
     "merge-photos":
