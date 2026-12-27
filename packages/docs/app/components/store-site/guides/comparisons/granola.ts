@@ -197,12 +197,12 @@ export const granola: GuideData = {
       {
         id: "phone",
         name: "Phone app",
-        values: ["verified", "missing", "unknown", "partial"],
-        note: "Granola has iPhone and Android apps. Yogurt’s iPhone app isn’t in the App Store, so you install it from a Mac with Xcode. Anarlog’s code includes a phone app, but its download guide covers only computers.",
+        values: ["verified", "missing", "partial", "partial"],
+        note: "Granola has iPhone and Android apps. Yogurt’s iPhone app isn’t in the App Store, so you install it from a Mac with Xcode. Anarlog has code for a phone app, but we found no public download for it.",
         sources: [
           "https://www.granola.ai/pricing",
           meetily,
-          `${anarlog}/desktop-installation`,
+          "https://github.com/fastrepl/anarlog/blob/a755e7843bd832b7ce4077913ec47b82e5eb45bb/apps/mobile/src/app/index.tsx#L366",
           "https://github.com/FrigadeHQ/yogurt/blob/v0.3.126/ios/README.md",
         ],
       },

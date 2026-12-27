@@ -373,9 +373,9 @@
   },
   "Graphviz Online": {
     "source": "https://api.github.com/repos/dreampuf/GraphvizOnline/deployments?environment=github-pages&per_page=100",
+    "secondSource": "https://api.github.com/repos/dreampuf/GraphvizOnline/pages/builds?per_page=100",
     "counted": 12,
-    "released": 1,
-    "unknown": 11
+    "released": 2
   },
   "GridCraft": {
     "source": "https://github.com/storytold/gridcraft/releases",
@@ -515,7 +515,7 @@
     "source": "https://github.com/mermaid-js/mermaid-live-editor/actions/workflows/deploy.yml?query=branch%3Amaster+is%3Asuccess",
     "counted": 12,
     "released": 7,
-    "unknown": 5
+    "unknown": 3
   },
   "Microsoft Excel": {
     "source": "https://github.com/Homebrew/homebrew-cask/commits/main/Casks/m/microsoft-excel.rb",
@@ -615,11 +615,11 @@
     "released": 12
   },
   "openDAW": {
-    "source": "https://github.com/andremichelle/openDAW/blob/main/releases/1.1.md",
+    "source": "https://buttondown.com/opendaw/archive/",
     "secondSource": "https://github.com/andremichelle/openDAW/actions/workflows/deploy.yml?query=branch%3Amain+is%3Asuccess",
     "counted": 12,
-    "released": 7,
-    "unknown": 5
+    "released": 9,
+    "unknown": 3
   },
   "OpenPencil": {
     "source": "https://github.com/open-pencil/open-pencil/releases",

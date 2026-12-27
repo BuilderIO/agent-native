@@ -23,7 +23,7 @@ export const gradeReasons: Partial<
     openDAW: {
       Development: {
         sentence:
-          "We confirmed openDAW updates in seven months. We couldn’t verify public updates in the other five.",
+          "We confirmed openDAW updates in nine months. We couldn’t tell whether the December, January and February changes reached users.",
         status: "No public record",
       },
     },
@@ -896,7 +896,7 @@ export const gradeReasons: Partial<
     "Mermaid Live Editor": {
       Development: {
         sentence:
-          "We confirmed changes to Mermaid Live Editor in seven months. We couldn’t verify updates to the editor itself in the other five.",
+          "We confirmed updates to Mermaid Live Editor in seven months. We couldn’t tell whether the changes from January through March reached users.",
         status: "No public record",
       },
       Performance: {
@@ -988,7 +988,7 @@ export const gradeReasons: Partial<
     "Mermaid Live Editor": {
       Development: {
         sentence:
-          "We confirmed changes to Mermaid Live Editor in seven months. We couldn’t verify updates to the editor itself in the other five.",
+          "We confirmed updates to Mermaid Live Editor in seven months. We couldn’t tell whether the changes from January through March reached users.",
         status: "No public record",
       },
       Performance: {
@@ -1027,11 +1027,6 @@ export const gradeReasons: Partial<
   },
   "alternatives/omnigraffle": {
     "Graphviz Online": {
-      Development: {
-        sentence:
-          "We confirmed a March update to Graphviz Online. We couldn’t verify updates to the web editor in the other eleven months.",
-        status: "No public record",
-      },
       Performance: {
         sentence:
           "Graphviz Online lays out diagrams from text while visual editors place shapes, so changing a label involves different work.",
@@ -1920,11 +1915,6 @@ export const gradeReasons: Partial<
   },
   "reviews/graphviz": {
     "Graphviz Online": {
-      Development: {
-        sentence:
-          "We confirmed a March update to Graphviz Online. We couldn’t verify updates to the web editor in the other eleven months.",
-        status: "No public record",
-      },
       Performance: {
         sentence:
           "Graphviz Online lays out diagrams from text while visual editors place shapes, so changing a label involves different work.",
@@ -2197,7 +2187,7 @@ export const gradeReasons: Partial<
     "Mermaid Live Editor": {
       Development: {
         sentence:
-          "We confirmed changes to Mermaid Live Editor in seven months. We couldn’t verify updates to the editor itself in the other five.",
+          "We confirmed updates to Mermaid Live Editor in seven months. We couldn’t tell whether the changes from January through March reached users.",
         status: "No public record",
       },
       Performance: {
@@ -2340,7 +2330,7 @@ export const gradeReasons: Partial<
     openDAW: {
       Development: {
         sentence:
-          "We confirmed openDAW updates in seven months. We couldn’t verify public updates in the other five.",
+          "We confirmed openDAW updates in nine months. We couldn’t tell whether the December, January and February changes reached users.",
         status: "No public record",
       },
     },
