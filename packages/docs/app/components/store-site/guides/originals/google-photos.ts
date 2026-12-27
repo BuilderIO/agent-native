@@ -1,3 +1,4 @@
+import { googlePhotosPerformance } from "../google-photos-performance";
 import type { OriginalGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -31,6 +32,7 @@ export const googlePhotos: OriginalGuide = {
     "Google gives you **15 GB free**, shared with Gmail and Drive.\n\nIn the US, 100 GB costs $1.99 a month and 5 TB costs $19.99. Checked December 2026.",
   choices: [],
   guideLink: "Compare the free Google Photos alternative",
+  performance: googlePhotosPerformance,
   studies: [
     {
       kind: "images",
