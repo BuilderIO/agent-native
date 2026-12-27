@@ -161,8 +161,8 @@
       "t": "ChatGPT Business 和 Enterprise 账户**无法导出自己的聊天记录**。"
     },
     "rev:open-webui:compat.table.row[2].c[0]": {
-      "h": "b7d31ce7540c",
-      "t": "没有文档说明的导入方式"
+      "h": "127a99958175",
+      "t": "未列出导入 ChatGPT 的方法"
     },
     "rev:open-webui:compat.table.row[2].c[1]": {
       "h": "3e9a552b4ecd",

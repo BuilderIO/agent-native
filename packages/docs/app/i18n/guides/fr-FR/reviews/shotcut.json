@@ -205,8 +205,8 @@
       "t": "Aucun des nôtres ne s’est ouvert comme un montage lorsque nous avons essayé l’un de chaque. L’import EDL et OpenTimelineIO est prévu, si bien que pour l’instant **seules les images et les vidéos finies sont transférées**."
     },
     "rev:shotcut:compat.table.row[2].c[0]": {
-      "h": "9f47a18ae11e",
-      "t": "Limites signalées par les créateurs"
+      "h": "afc2e6af09e6",
+      "t": "Coupes d’une seule piste vidéo"
     },
     "rev:shotcut:compat.table.row[2].c[1]": {
       "h": "dc7132f6f40c",

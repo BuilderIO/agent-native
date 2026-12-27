@@ -98,7 +98,12 @@ export const kdenlive: AppGuide = {
         {
           app: "Final Cut Pro library",
           cells: [
-            { status: "unknown", text: "No documented import" },
+            {
+              status: "missing",
+              text: "No library import listed",
+              source:
+                "https://docs.kdenlive.org/en/user_interface/menu/file_menu.html",
+            },
             "We found no documented way to open a Final Cut Pro library directly in Kdenlive.",
           ],
         },

@@ -161,8 +161,8 @@
       "t": "ChatGPT Business と Enterprise のアカウントでは、**自分のチャットをエクスポートできません**。"
     },
     "rev:open-webui:compat.table.row[2].c[0]": {
-      "h": "b7d31ce7540c",
-      "t": "インポート方法の記載なし"
+      "h": "127a99958175",
+      "t": "ChatGPT への読み込みは記載なし"
     },
     "rev:open-webui:compat.table.row[2].c[1]": {
       "h": "3e9a552b4ecd",

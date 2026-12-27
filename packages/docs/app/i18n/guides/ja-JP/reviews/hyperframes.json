@@ -133,8 +133,8 @@
       "t": "HyperFrames では動画、画像、音声、フォントを使えます。After Effects で使いたい部分をレンダリングして素材として HyperFrames に配置するか、アニメーションをページとして作り直しましょう。"
     },
     "rev:hyperframes:compat.table.row[1].c[0]": {
-      "h": "51e3a01219f2",
-      "t": "未テスト"
+      "h": "1ad5a99adb92",
+      "t": "HeyGen によると Lottie に対応"
     },
     "rev:hyperframes:compat.table.row[1].c[1]": {
       "h": "a790dcdc51c6",

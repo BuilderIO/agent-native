@@ -133,8 +133,8 @@
       "t": "HyperFrames는 비디오, 이미지, 오디오, 글꼴을 가져옵니다. After Effects에서 사용할 장면을 렌더링해 HyperFrames에 영상으로 넣거나, 애니메이션을 페이지로 다시 만드세요."
     },
     "rev:hyperframes:compat.table.row[1].c[0]": {
-      "h": "51e3a01219f2",
-      "t": "테스트하지 않음"
+      "h": "1ad5a99adb92",
+      "t": "HeyGen 설명상 Lottie 지원"
     },
     "rev:hyperframes:compat.table.row[1].c[1]": {
       "h": "a790dcdc51c6",

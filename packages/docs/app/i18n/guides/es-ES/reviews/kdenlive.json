@@ -225,8 +225,8 @@
       "t": "El nuestro no se abrió. Mover una edición requiere una línea de tiempo exportada, y ninguna de nuestras 12 volvió intacta."
     },
     "rev:kdenlive:compat.table.row[1].c[0]": {
-      "h": "b7d31ce7540c",
-      "t": "No hay importación documentada"
+      "h": "d6dfb15a5464",
+      "t": "No se indica importación de bibliotecas"
     },
     "rev:kdenlive:compat.table.row[1].c[1]": {
       "h": "c2c10c467367",
