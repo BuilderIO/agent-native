@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+// oracle-change: the page gained an apps scroller, and the mods link moved to the Mods page
 // oracle-change(packages/docs/app/components/store-site/store-framework.test.tsx): the page it tested was replaced; its sections, links and copy command are covered here
 // oracle-change(packages/docs/app/components/store-site/framework-samples.test.ts): the code samples it colored were removed with the old Framework page
 
@@ -39,7 +40,8 @@ describe("FrameworkHome", () => {
   it("shows the sections in order, with no stack names in the headings", () => {
     renderPage();
 
-    const { hero, mods, actions, builtIn, stack, bottomCta } = enUS.homepage;
+    const { hero, apps, mods, actions, builtIn, stack, bottomCta } =
+      enUS.homepage;
     expect(
       screen.getByRole("heading", { level: 1, name: hero.title }),
     ).toBeTruthy();
@@ -48,14 +50,16 @@ describe("FrameworkHome", () => {
         .getAllByRole("heading", { level: 2 })
         .map((heading) => heading.textContent),
     ).toEqual(
-      [mods, actions, builtIn, stack, bottomCta].map(({ title }) => title),
+      [apps, mods, actions, builtIn, stack, bottomCta].map(
+        ({ title }) => title,
+      ),
     );
     for (const heading of screen.getAllByRole("heading")) {
       expect(heading.textContent).not.toMatch(/React|Next\.js|homepage\./);
     }
     expect(
       screen.getByRole("link", { name: mods.link }).getAttribute("href"),
-    ).toBe("/docs/mod-your-app/");
+    ).toBe("/docs/mods/#your-own-app");
     expect(
       screen
         .getByRole("link", { name: stack.integrations })

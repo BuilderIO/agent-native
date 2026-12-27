@@ -1,30 +1,50 @@
 ---
 title: "Personalize um aplicativo com mods"
-description: "Encontre um mod para mudar a aparência ou o funcionamento de um aplicativo, remova-o depois ou descreva a alteração que você quer a um agente de IA."
+description: "Encontre um mod que mude a aparência ou o funcionamento de um aplicativo, remova-o depois ou descreva sua própria alteração a um agente de IA."
 ---
 
 # Personalize um aplicativo com mods {#customize-an-app-with-mods}
 
-Um mod muda a aparência ou o funcionamento de um aplicativo. Você pode [explorar os mods existentes](/apps/mods/) ou pedir a um agente de IA que crie um para você.
+Um mod muda a aparência ou o funcionamento de um aplicativo. [Explore os mods](/apps/mods/) ou peça a um agente de IA que crie um.
 
 ## Instale um mod {#install-a-mod}
 
 1. [Baixe o aplicativo](/docs/desktop#local-apps-from-the-store).
 2. Abra **Apps e mods → Mods** e pesquise o seu aplicativo.
-3. Clique em **Get** em um mod e conecte uma conta de IA se solicitado.
+3. Clique em **Get** em um mod e conecte uma conta de IA se for solicitado.
 
-![Interface clássica do FigCraft na aba Mods com o botão Get.](/screenshots/mods-classic-ui.webp)
+![A aba Mods com mods para o Excalidraw, cada um com um botão Get.](/screenshots/desktop-mods.webp)
 
-Quando **Get** mudar para **Manage**, abra o aplicativo em **My Apps**. Por exemplo, o **Classic UI** move as ferramentas de desenho do FigCraft da parte inferior da janela para o topo.
+Quando **Get** mudar para **Manage**, abra o aplicativo em **My Apps**. Por exemplo, o **Code window** desenha código destacado em uma tela do Excalidraw.
 
-![FigCraft com as ferramentas de desenho no topo após instalar o Classic UI.](/store-preview/mods/figcraft-classic-tools.webp)
+![Uma janela de código em um quadro do Excalidraw, ao lado de uma lista de bagagem e uma foto.](/store-preview/mods/excalidraw-code-window-result.webp)
 
-## Gerencie seus mods {#manage-your-mods}
-
-Abra **Apps e mods → Mods → Gerenciar mods instalados**. Escolha **Manage** ao lado de um mod e depois **Pausar** se estiver disponível ou **Uninstall mod**. **Retomar** reativa um mod pausado.
+Para pausar ou remover um mod, escolha **Gerenciar mods instalados** e depois **Manage** ao lado dele.
 
 ## Crie seu próprio mod {#make-your-own-mod}
 
-Escolha **Apps e mods → Mods → Make a mod**, selecione seu aplicativo e descreva a alteração desejada. Por exemplo, “Adicione um botão ao lado do nível de zoom que volte a tela de desenho a 100%.”
+Escolha **Make a mod**, selecione um aplicativo e descreva a alteração. Por exemplo, “Adicione um botão ao lado do nível de zoom que volte a tela de desenho a 100%.”
 
-Teste no seu aplicativo. Para ajustar, peça outra alteração. Para voltar, escolha **App options → History → Restore** em uma versão anterior. Isso também desfaz as alterações posteriores.
+![O menu Make a mod, com uma lista de aplicativos para escolher.](/screenshots/desktop-make-mod.webp)
+
+Para voltar, escolha **App options → History → Restore** em uma versão anterior. Isso também desfaz as alterações posteriores.
+
+## Salve uma alteração do seu próprio app {#your-own-app}
+
+Funciona com apps que você cria, mesmo que não estejam em Apps e mods. Você precisa do código no Git, conectado ao GitHub, de um agente de programação e das [skills de mods](/docs/skills#skills). Peça uma alteração ao agente, teste e depois diga:
+
+```text
+Use an-mod to save that change as a mod called count-words.
+```
+
+Depois você pode pedir que ele adicione o mod a outra cópia ou o remova. Os comandos estão em [Criar e publicar mods](/docs/mod-cli-publish/) e [Encontrar e combinar mods](/docs/mod-cli-stack/).
+
+As extensões estão obsoletas. As que você já tem continuam funcionando e podem ser compartilhadas dentro da sua organização, mas não publicamente. Faça novas alterações como mods.
+
+## Use um frontend personalizado {#custom-frontend}
+
+Você pode carregar sua própria versão das telas do aplicativo para desktop. Suas conexões, configurações e agentes em execução continuam. O código do frontend integrado não é público, então isso é principalmente para quem recebeu uma versão.
+
+Escolha **View → Use Custom Frontend…** (no Windows e no Linux, pressione **Alt** para ver o menu) e selecione uma pasta ou o endereço de um servidor. Para voltar, escolha **View → Restore Bundled Frontend**.
+
+Confie apenas em código que você conhece. Um frontend personalizado pode ler suas conversas, acessar seus computadores conectados e executar comandos, assim como qualquer alteração posterior nele.

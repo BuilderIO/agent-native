@@ -1,30 +1,50 @@
 ---
 title: "用模组自定义应用"
-description: "查找一个模组来改变应用的外观或工作方式，之后将其移除，或者向 AI 智能体描述你自己的更改。"
+description: "查找改变应用外观或功能的模组，之后可以移除，也可以向 AI 智能体描述你想要的改动。"
 ---
 
 # 用模组自定义应用 {#customize-an-app-with-mods}
 
-模组会改变应用的外观或工作方式。你可以[浏览现有模组](/apps/mods/)，也可以请 AI 智能体为你制作一个。
+模组会改变应用的外观或功能。[浏览模组](/apps/mods/)，或让 AI 智能体为你制作一个。
 
 ## 安装模组 {#install-a-mod}
 
-1. [获取该应用](/docs/desktop#local-apps-from-the-store)。
+1. [获取应用](/docs/desktop#local-apps-from-the-store)。
 2. 打开 **应用和模组 → 模组**，搜索你的应用。
-3. 点击模组旁的 **Get**，如果系统提示，请连接 AI 账号。
+3. 点击模组上的 **Get**，如有提示，请连接 AI 账户。
 
-![模组标签页中的 FigCraft Classic UI 模组，旁边有 Get 按钮。](/screenshots/mods-classic-ui.webp)
+![模组标签页列出了 Excalidraw 模组，每个都有 Get 按钮。](/screenshots/desktop-mods.webp)
 
-当 **Get** 变为 **Manage** 时，从 **My Apps** 打开该应用。例如，**Classic UI** 会将 FigCraft 的绘图工具从窗口底部移到顶部。
+当 **Get** 变为 **Manage** 时，从 **My Apps** 打开该应用。例如，**Code window** 会在 Excalidraw 画布上绘制高亮代码。
 
-![安装 Classic UI 后，FigCraft 的绘图工具位于顶部。](/store-preview/mods/figcraft-classic-tools.webp)
+![Excalidraw 画板上的代码窗口，旁边是行李清单和一张照片。](/store-preview/mods/excalidraw-code-window-result.webp)
 
-## 管理模组 {#manage-your-mods}
-
-打开 **应用和模组 → 模组 → 管理已安装的模组**。在某个模组旁选择 **Manage**，然后在有 **暂停** 时选择它，或者选择 **Uninstall mod**。选择 **继续** 可重新启用已暂停的模组。
+要暂停或移除模组，请选择 **管理已安装的模组**，再选择该模组旁的 **Manage**。
 
 ## 制作自己的模组 {#make-your-own-mod}
 
-选择 **应用和模组 → 模组 → Make a mod**，选择你的应用，并描述你想要的更改。例如，“在缩放比例旁添加一个按钮，点击后将画布重置为 100%。”
+选择 **Make a mod**，选一个应用并描述改动。例如，“在缩放比例旁添加一个按钮，点击后将画布重置为 100%。”
 
-在你的应用中试用它。要调整它，请提出另一项更改。要返回，请在较早版本上选择 **App options → History → Restore**。这也会撤销之后的所有更改。
+![Make a mod 菜单中列出了可选择的应用。](/screenshots/desktop-make-mod.webp)
+
+要返回，请在较早版本上选择 **App options → History → Restore**。这也会撤销之后的所有更改。
+
+## 保存自己应用中的改动 {#your-own-app}
+
+这适用于你自己开发的应用，即使它不在应用和模组中。你需要用 Git 管理并连接到 GitHub 的应用代码、一个编程智能体和[模组技能](/docs/skills#skills)。让智能体做一处改动，试用后说：
+
+```text
+Use an-mod to save that change as a mod called count-words.
+```
+
+之后可以让它把模组添加到另一个副本，或将其移除。命令见[创建和发布模组](/docs/mod-cli-publish/)和[查找和叠加模组](/docs/mod-cli-stack/)。
+
+扩展已弃用。你已有的扩展仍可使用，可以在组织内分享，但不能公开分享。新的改动请做成模组。
+
+## 使用自定义前端 {#custom-frontend}
+
+你可以加载自己构建的桌面应用界面。连接、设置和正在运行的智能体都会保留。内置前端的代码未公开，因此这主要面向拿到构建版本的人。
+
+选择 **View → Use Custom Frontend…**（在 Windows 和 Linux 上按 **Alt** 显示菜单），然后选择文件夹或服务器地址。要切换回来，请选择 **View → Restore Bundled Frontend**。
+
+只使用你信任的代码。自定义前端可以读取你的对话、访问你已连接的电脑并运行命令，它之后的任何改动也一样。

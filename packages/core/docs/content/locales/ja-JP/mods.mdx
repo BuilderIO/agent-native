@@ -1,11 +1,11 @@
 ---
 title: "Mod でアプリをカスタマイズする"
-description: "アプリの見た目や動作を変える Mod を探し、あとで削除したり、自分の変更を AI エージェントに説明したりできます。"
+description: "アプリの見た目や動きを変える Mod を見つけたり、後で削除したり、変更内容を AI エージェントに伝えたりできます。"
 ---
 
 # Mod でアプリをカスタマイズする {#customize-an-app-with-mods}
 
-Mod はアプリの見た目や動作を変えます。[既存の Mod を見る](/apps/mods/)ことも、AI エージェントに作ってもらうこともできます。
+Mod はアプリの見た目や動きを変えます。[Mod を探す](/apps/mods/)か、AI エージェントに作ってもらいましょう。
 
 ## Mod をインストールする {#install-a-mod}
 
@@ -13,18 +13,38 @@ Mod はアプリの見た目や動作を変えます。[既存の Mod を見る]
 2. **アプリと Mod → Mods** を開き、アプリを検索します。
 3. Mod の **Get** をクリックし、求められたら AI アカウントを接続します。
 
-![Mods タブの FigCraft 用 Classic UI と Get ボタン。](/screenshots/mods-classic-ui.webp)
+![Get ボタンのある Excalidraw 用 Mod が並ぶ Mods タブ。](/screenshots/desktop-mods.webp)
 
-**Get** が **Manage** に変わったら、**My Apps** からアプリを開きます。たとえば、**Classic UI** は FigCraft の描画ツールをウィンドウの下部から上部に移動します。
+**Get** が **Manage** に変わったら、**My Apps** からアプリを開きます。たとえば **Code window** は、色分けされたコードを Excalidraw のキャンバスに描きます。
 
-![Classic UI をインストールした後、描画ツールが上部に表示された FigCraft。](/store-preview/mods/figcraft-classic-tools.webp)
+![持ち物リストと写真の横にコードウィンドウがある Excalidraw のボード。](/store-preview/mods/excalidraw-code-window-result.webp)
 
-## Mod を管理する {#manage-your-mods}
-
-**アプリと Mod → Mods → Manage installed mods** を開きます。Mod の横にある **Manage** を選び、**Pause** があればそれを、なければ **Uninstall mod** を選びます。**再開** で一時停止中の Mod を再びオンにします。
+Mod を一時停止または削除するには、**Manage installed mods** を選び、その Mod の横の **Manage** を選びます。
 
 ## 自分の Mod を作る {#make-your-own-mod}
 
-**アプリと Mod → Mods → Make a mod** を選び、アプリを選んで、変更したい内容を説明します。たとえば「ズーム倍率の横に、キャンバスの倍率を 100% に戻すボタンを追加して」と伝えます。
+**Make a mod** を選び、アプリを選んで、変更内容を説明します。たとえば「ズーム倍率の横に、キャンバスの倍率を 100% に戻すボタンを追加して」と伝えます。
 
-変更をアプリで試します。調整するには、別の変更を依頼します。元に戻すには、以前のバージョンで **App options → History → Restore** を選びます。これにより、それ以降の変更も取り消されます。
+![選べるアプリの一覧が開いた Make a mod メニュー。](/screenshots/desktop-make-mod.webp)
+
+元に戻すには、以前のバージョンで **App options → History → Restore** を選びます。それ以降の変更も取り消されます。
+
+## 自分のアプリの変更を保存する {#your-own-app}
+
+アプリと Mod にない、自分で作ったアプリでも使えます。GitHub に接続した Git 管理のコード、コーディングエージェント、[Mod スキル](/docs/skills#skills)が必要です。エージェントに変更を 1 つ頼んで試したら、次のように伝えます。
+
+```text
+Use an-mod to save that change as a mod called count-words.
+```
+
+その後、別のコピーへの追加や削除も頼めます。コマンドは [Mod の作成と公開](/docs/mod-cli-publish/) と [Mod の検索と組み合わせ](/docs/mod-cli-stack/) を参照してください。
+
+拡張機能は非推奨です。既存のものは引き続き動作し、組織内では共有できますが、公開はできません。新しい変更は Mod として作ってください。
+
+## カスタムフロントエンドを使う {#custom-frontend}
+
+デスクトップアプリの画面を、自分のビルドに差し替えて読み込めます。接続、設定、実行中のエージェントはそのまま残ります。組み込みフロントエンドのコードは公開されていないため、主にビルドを受け取った人向けです。
+
+**View → Use Custom Frontend…** を選び（Windows と Linux では **Alt** を押すとメニューが表示されます）、フォルダーまたはサーバーのアドレスを指定します。元に戻すには **View → Restore Bundled Frontend** を選びます。
+
+信頼できるコードだけを使ってください。カスタムフロントエンドは会話を読み、接続したコンピューターにアクセスし、コマンドを実行できます。後から加えた変更も同じです。

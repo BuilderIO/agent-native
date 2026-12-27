@@ -1824,6 +1824,10 @@ const zhCN = {
     viewAllApps: "查看所有应用",
   },
   homepage: {
+    apps: {
+      title: "用 Agent-Native 构建的应用",
+      compare: "与 Next.js、Remix 和 Astro 对比",
+    },
     hero: {
       title: "让应用适应每一位用户的框架",
       bodyLine1: "大家可以用模组，把你应用的任何部分改成自己喜欢的样子。",
@@ -3904,7 +3908,6 @@ const zhCN = {
   nav: {
     mods: "模组",
     cli: "CLI",
-    customFrontend: "自定义界面",
     legacyApps: "旧版应用",
     headlessApps: "无界面应用",
     modStart: "快速入门",
@@ -4061,7 +4064,7 @@ const zhCN = {
     workspaceGovernance: "工作区治理",
     recurringJobs: "定期任务",
     automations: "自动化",
-    modYourApp: "为自己的应用制作模组",
+    compareFrameworks: "框架对比",
     dataPrograms: "数据程序",
     multiAppWorkspaces: "多应用工作区",
     onboardingApiKeys: "入门与 API 密钥",

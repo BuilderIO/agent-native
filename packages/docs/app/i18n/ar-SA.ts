@@ -1945,6 +1945,10 @@ const arSA = {
     viewAllApps: "عرض جميع التطبيقات",
   },
   homepage: {
+    apps: {
+      title: "تطبيقات مبنية باستخدام Agent-Native",
+      compare: "قارن مع Next.js وRemix وAstro",
+    },
     hero: {
       title: "إطار العمل للتطبيقات التي تتكيّف مع كل مستخدم",
       bodyLine1: "يمكن لأي شخص تخصيص أي جزء من تطبيقك بالتعديلات.",
@@ -4079,7 +4083,6 @@ const arSA = {
   nav: {
     mods: "التعديلات",
     cli: "CLI",
-    customFrontend: "واجهة مخصصة",
     legacyApps: "التطبيقات القديمة",
     headlessApps: "تطبيقات بلا واجهة",
     modStart: "البدء السريع",
@@ -4236,7 +4239,7 @@ const arSA = {
     workspaceGovernance: "حوكمة مساحة العمل",
     recurringJobs: "وظائف متكررة",
     automations: "الأتمتة",
-    modYourApp: "تعديل تطبيقك الخاص",
+    compareFrameworks: "مقارنة أطر العمل",
     dataPrograms: "برامج البيانات",
     multiAppWorkspaces: "مساحات عمل متعددة التطبيقات",
     onboardingApiKeys: "Onboarding ومفاتيح API",

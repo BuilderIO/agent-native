@@ -5,7 +5,7 @@ description: "Find a mod to change how an app looks or works, remove it later or
 
 # Customize an app with mods
 
-A mod changes how an app looks or works. You can [browse existing mods](/apps/mods/) or ask an AI agent to make one for you.
+A mod changes how an app looks or works. [Browse mods](/apps/mods/) or ask an AI agent to make one.
 
 ## Install a mod
 
@@ -13,18 +13,38 @@ A mod changes how an app looks or works. You can [browse existing mods](/apps/mo
 2. Open **Apps & Mods → Mods** and search for your app.
 3. Click **Get** on a mod and connect an AI account if asked.
 
-![Classic UI for FigCraft in the Mods tab with the Get button.](/screenshots/mods-classic-ui.webp)
+![The Mods tab listing Excalidraw mods, each with a Get button.](/screenshots/desktop-mods.webp)
 
-When **Get** changes to **Manage**, open the app from **My Apps**. For example, **Classic UI** moves FigCraft’s drawing tools from the bottom of the window to the top.
+When **Get** changes to **Manage**, open the app from **My Apps**. For example, **Code window** draws highlighted code on an Excalidraw canvas.
 
-![FigCraft with the drawing tools at the top after installing Classic UI.](/store-preview/mods/figcraft-classic-tools.webp)
+![A code window drawn on an Excalidraw board beside a packing list and a photo.](/store-preview/mods/excalidraw-code-window-result.webp)
 
-## Manage your mods
-
-Open **Apps & Mods → Mods → Manage installed mods**. Choose **Manage** beside a mod, then **Pause** if available or **Uninstall mod**. **Resume** turns a paused mod back on.
+To pause or remove a mod, choose **Manage installed mods**, then **Manage** beside it.
 
 ## Make your own mod
 
-Choose **Apps & Mods → Mods → Make a mod**, select your app and describe the change you want. For example, “Add a button next to the zoom level that resets the canvas to 100%.”
+Choose **Make a mod**, pick an app and describe the change. For example, “Add a button next to the zoom level that resets the canvas to 100%.”
 
-Try it in your app. To adjust it, ask for another change. To go back, choose **App options → History → Restore** on an earlier version. This also undoes later changes.
+![The Make a mod menu, with a list of apps to choose from.](/screenshots/desktop-make-mod.webp)
+
+To go back, choose **App options → History → Restore** on an earlier version. This also undoes later changes.
+
+## Save a change to your own app {#your-own-app}
+
+This works for apps you build yourself, even if they aren't in Apps & Mods. You need the app's code in Git, connected to GitHub, a coding agent and [the mod skills](/docs/skills#skills). Ask your agent to make one change, try it, then say:
+
+```text
+Use an-mod to save that change as a mod called count-words.
+```
+
+You can then ask it to add the mod to another copy or remove it. For the commands, see [Create and publish mods](/docs/mod-cli-publish/) and [Find and stack mods](/docs/mod-cli-stack/).
+
+Extensions are deprecated. The ones you have keep working, and you can share them within your organization but not publicly. Make new changes as mods.
+
+## Use a custom frontend {#custom-frontend}
+
+You can load your own build of the desktop app's screens. Your connections, settings and running agents stay. The built-in frontend's code isn't public, so this is mostly for people who were given a build.
+
+Choose **View → Use Custom Frontend…** (on Windows and Linux, press **Alt** to see the menu), then pick a folder or a server address. To switch back, choose **View → Restore Bundled Frontend**.
+
+Only trust code you know. A custom frontend can read your conversations, reach your connected computers and run commands, and so can any later change to it.

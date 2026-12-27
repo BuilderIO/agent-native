@@ -1920,6 +1920,10 @@ const hiIN = {
     viewAllApps: "सभी ऐप्स देखें",
   },
   homepage: {
+    apps: {
+      title: "Agent-Native से बने ऐप",
+      compare: "Next.js, Remix और Astro से तुलना करें",
+    },
     hero: {
       title: "हर उपयोगकर्ता के हिसाब से ढलने वाले ऐप्स का फ्रेमवर्क",
       bodyLine1: "लोग मॉड से आपके ऐप के किसी भी हिस्से को अपने हिसाब से ढाल सकते हैं।",
@@ -4056,7 +4060,6 @@ const hiIN = {
   nav: {
     mods: "मॉड",
     cli: "CLI",
-    customFrontend: "कस्टम इंटरफ़ेस",
     legacyApps: "पुराने ऐप",
     headlessApps: "बिना इंटरफ़ेस वाले ऐप",
     modStart: "त्वरित शुरुआत",
@@ -4213,7 +4216,7 @@ const hiIN = {
     workspaceGovernance: "Workspace governance",
     recurringJobs: "आवर्ती नौकरियाँ",
     automations: "स्वचालन",
-    modYourApp: "अपने ऐप के लिए मॉड बनाएँ",
+    compareFrameworks: "फ़्रेमवर्क की तुलना",
     dataPrograms: "डेटा प्रोग्राम",
     multiAppWorkspaces: "Multi-app workspaces",
     onboardingApiKeys: "Onboarding और API Keys",

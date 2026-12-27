@@ -1,80 +1,69 @@
 ---
-title: "تخصيص التطبيقات مفتوحة المصدر باستخدام وكيل البرمجة الخاص بك"
-description: "ثبّت مهارات Agent-Native للبحث عن التعديلات وإضافتها وإزالتها في نسختك الخاصة من أحد التطبيقات مفتوحة المصدر."
+title: "تعديل تطبيقات مفتوحة المصدر بوكيل البرمجة"
+description: "ثبّت مهارات Agent-Native للبحث عن التعديلات وإضافتها وإزالتها في نسختك من تطبيق مفتوح المصدر."
 ---
 
-# تخصيص التطبيقات مفتوحة المصدر باستخدام وكيل البرمجة الخاص بك {#skills-for-your-coding-agent}
+# تعديل تطبيقات مفتوحة المصدر بوكيل البرمجة {#skills-for-your-coding-agent}
 
-تعلّم مهارات Agent-Native وكيلَ البرمجة الخاص بك كيفية البحث عن [تعديلات](/apps/mods/) وتطبيقها على نسختك الخاصة من أحد التطبيقات وفتحها لك. على سبيل المثال، يتيح لك **Paste table** لصق خلايا جدول بيانات في Excalidraw وتحريرها على لوحة الرسم.
+تعلّم مهارات Agent-Native وكيل البرمجة كيف يجد [التعديلات](/apps/mods/) ويضيفها إلى نسختك من التطبيق ويفتحه.
 
 ## تثبيت المهارات {#skills}
 
-تحتاج إلى [Node.js](https://nodejs.org/) بالإصدار 22.18 أو أحدث و[Git](https://git-scm.com/) مع ضبط اسمك وبريدك الإلكتروني فيه. في المجلد الذي تستخدم فيه وكيلك، نفّذ:
+مع [Node.js](https://nodejs.org/) بالإصدار 22.18 أو أحدث و[Git](https://git-scm.com/) مضبوطًا باسمك وبريدك، شغّل هذا في المجلد الذي تستخدم فيه وكيلك:
 
 ```bash
 npx an-mod@latest skills install
 ```
 
-حدّد وكيلك باستخدام **Space** وأكّد باستخدام **Enter**. يدعم المثبّت OpenCode وAntigravity وClaude Code وCodex و[وكلاء آخرين](https://github.com/vercel-labs/skills#supported-agents). اختر **Project** لتثبيت المهارات الخمس في هذا المجلد. يمكنك تخطي **find-skills**.
+حدّد [وكيلك](https://github.com/vercel-labs/skills#supported-agents) بمفتاح **Space** وأكّد بـ **Enter** ثم اختر **Project** لتثبيت المهارات الخمس في هذا المجلد. يمكنك تخطي **find-skills**.
 
 ## تجربة Paste table {#try-paste-table}
 
-ابدأ محادثة جديدة في المجلد نفسه واطلب من وكيلك:
+في محادثة جديدة داخل المجلد نفسه، اطلب:
 
 ```text
 Use the an-mod skill to run Excalidraw with excalidraw-paste-table.
 Tell me where my copy is and how to stop it.
 ```
 
-إذا سألك وكيلك أين يشغّل Excalidraw، فاختر نسخة جديدة. ثم يضيف التعديل ويفتح نسختك.
-
-انسخ السطرين التاليين والصقهما على لوحة الرسم واختر **Table**. انقر نقرًا مزدوجًا على خلية ثم اضغط على **Enter** لتحريرها.
+إذا سألك أين يشغّله، فاختر نسخة جديدة. ثم انسخ هذه الأسطر والصقها على لوحة الرسم واختر **Table**:
 
 ```text
 Name,Team
 Lee,Blue
 ```
 
-لتجربة شيء آخر، اطلب من وكيلك البحث عن تعديلات لتطبيق تذكره. حدّد لوكيلك التعديل الذي تريد إضافته.
+![جدول ملصق على لوحة Excalidraw عن رحلة إلى ساحل أوريغون.](/store-preview/mods/excalidraw-paste-table-result.webp)
 
-## إعادة فتح نسختك {#open-your-copy-again}
+## فتح نسختك مجددًا أو التراجع {#open-or-undo-your-copy}
 
-عند الانتهاء، اطلب من وكيلك إيقاف Excalidraw. لاستخدامه لاحقًا، ابدأ محادثة في المجلد نفسه وأرسل هذا الطلب.
+لفتحها لاحقًا، اطلب:
 
 ```text
 Open my copy of Excalidraw with npx an-mod@latest open excalidraw.
-Tell me the address if my browser doesn't open.
 ```
 
-على جهاز Mac، يمكنك أيضًا طلب [أيقونة في Dock](/docs/mod-cli-install/#dock).
-
-## التراجع عن التغيير {#undo-the-change}
-
-تتيح مهارة `an-mod-add` إزالة التعديلات وإضافتها. يبقى التطبيق لديك.
+لإزالة التعديل مع الإبقاء على التطبيق، اطلب:
 
 ```text
 Stop my copy of Excalidraw. Use an-mod-add to remove only
 excalidraw-paste-table from it. Reopen it and check it's gone.
 ```
 
-### إزالة كل شيء {#remove-everything}
+لإزالة كل شيء، اطلب من وكيلك حذف نسختك، بما فيها تغييراتك على الكود. ثم احذف المجلدات `an-mod` و`an-install` و`an-mod-search` و`an-mod-add` و`an-mod-publish` من مجلد مهارات المشروع، مثل `.claude/skills/`.
 
-1. اطلب من وكيلك إيقاف Excalidraw وحذف نسختك. سيؤدي ذلك أيضًا إلى حذف التغييرات التي أجريتها على شيفرتها.
-2. احذف المجلدات `an-mod` و`an-install` و`an-mod-search` و`an-mod-add` و`an-mod-publish` من مجلد مهارات المشروع (على سبيل المثال، `.agents/skills/` أو `.claude/skills/`).
+على Mac، يمكنك أيضًا طلب [أيقونة في Dock](/docs/mod-cli-install/#dock).
 
 ## مهارات أخرى {#other-skills}
 
-اطلب من وكيلك استخدام هذه المهارات بذكر أسمائها.
-
-- [`an-install`](/docs/mod-cli-install/) تجهّز نسخة قابلة للتحرير من التطبيق.
+- [`an-install`](/docs/mod-cli-install/) تجهّز نسخة قابلة للتعديل من تطبيق.
 - [`an-mod-search`](/docs/mod-cli-stack/#target) تبحث عن تعديلات لتطبيقك.
-- [`an-mod-add`](/docs/mod-cli-stack/#stack) تضيف تعديلات إلى نسخة موجودة أو تزيلها منها.
-- [`an-mod-publish`](/docs/mod-cli-publish/) تجمع تغييراتك في حزمة تعديل. توجّه المهارة وكيلك إلى طلب إذنك قبل رفع أي شيء.
+- [`an-mod-add`](/docs/mod-cli-stack/#stack) تضيف التعديلات أو تزيلها.
+- [`an-mod-publish`](/docs/mod-cli-publish/) تحزم تغييراتك في تعديل وتسأل قبل الرفع.
 
-## عند حدوث مشكلة {#if-something-goes-wrong}
+## إذا واجهت مشكلة {#if-something-goes-wrong}
 
-- `command not found: npx` ثبّت [Node.js](https://nodejs.org/) الذي يتضمن npx، ثم أعد فتح الطرفية.
-- `Multiple installs of excalidraw` اطلب من وكيلك سرد النسخ وعرض مجلداتها. حدّد له النسخة التي تريد استخدامها.
-- إذا لم يتعرّف وكيلك على المهارة، فابدأ محادثة جديدة في المجلد الذي ثبّتّها فيه.
-- إذا بدأ التطبيق ولم يظهر، فاطلب من وكيلك عنوانه المحلي وافتحه في المتصفح.
-- إذا تعذرت إضافة التعديل، فاسأل وكيلك عمّا فشل وما إذا كانت نسختك قد تغيّرت. يمكنك أيضًا [تنفيذ الأوامر بنفسك](/docs/mod-cli/).
+- `command not found: npx`: ثبّت [Node.js](https://nodejs.org/) ثم أعد فتح الطرفية.
+- `Multiple installs of excalidraw`: اطلب قائمة النسخ ثم اختر واحدة.
+- لم يتعرف على المهارة: ابدأ محادثة جديدة في المجلد الذي ثبّتها فيه.
+- تعذرت إضافة التعديل: اسأل عما فشل وهل تغيرت نسختك، أو [شغّل الأوامر بنفسك](/docs/mod-cli/).

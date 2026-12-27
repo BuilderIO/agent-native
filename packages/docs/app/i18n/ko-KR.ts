@@ -1955,6 +1955,10 @@ const koKR = {
     viewAllApps: "모든 앱 보기",
   },
   homepage: {
+    apps: {
+      title: "Agent-Native로 만든 앱",
+      compare: "Next.js, Remix, Astro와 비교",
+    },
     hero: {
       title: "모든 사용자에게 맞춰지는 앱을 위한 프레임워크",
       bodyLine1:
@@ -4093,7 +4097,6 @@ const koKR = {
   nav: {
     mods: "모드",
     cli: "CLI",
-    customFrontend: "사용자 지정 화면",
     legacyApps: "이전 앱",
     headlessApps: "화면 없는 앱",
     modStart: "빠른 시작",
@@ -4250,7 +4253,7 @@ const koKR = {
     workspaceGovernance: "Workspace 거버넌스",
     recurringJobs: "반복 작업",
     automations: "자동화",
-    modYourApp: "내 앱에 모드 만들기",
+    compareFrameworks: "프레임워크 비교",
     dataPrograms: "데이터 프로그램",
     multiAppWorkspaces: "멀티 앱 Workspaces",
     onboardingApiKeys: "온보딩 및 API 키",
