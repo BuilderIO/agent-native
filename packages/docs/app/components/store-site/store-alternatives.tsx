@@ -30,6 +30,7 @@ import {
   alternativesPath,
   guideAppNames,
   orderedApps,
+  storeEdition,
   type Comparison,
 } from "./store-alternatives-data";
 import { appClip, openingWindow } from "./store-app-clips";
@@ -1138,7 +1139,12 @@ function AppSections({
           throw new Error("Missing comparison item for " + app.id);
         const found = english ? reviewFor(id) : undefined;
         const review = found?.original === guide.slug ? found : undefined;
-        const about = review?.path ?? (item && path(item.path));
+        const edition = app ?? (outside && storeEdition(outside));
+        const about =
+          review?.path ??
+          (item
+            ? path(item.path)
+            : edition && path("/apps/store/" + edition.id + "/"));
         const { reports } = product;
         const option = app && page.reading?.options[app.id];
         const graded = grades.find((entry) => entry.id === id);
@@ -1186,9 +1192,10 @@ function AppSections({
           english && id === "original"
             ? pageOriginal(page, guide.slug)?.interfaceLink
             : undefined;
-        const get = app && !(english && englishTextExplainsPause(app.id)) && (
-          <StoreActions type="app" id={app.id} link />
-        );
+        const get = edition &&
+          !(english && englishTextExplainsPause(edition.id)) && (
+            <StoreActions type="app" id={edition.id} link />
+          );
         const actions = (
           <>
             <div className={actionLinks}>

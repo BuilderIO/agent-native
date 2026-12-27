@@ -695,6 +695,15 @@ const enUS = {
       },
     },
     listing: {
+      hex: {
+        overview:
+          "Dictate a message or a draft on an Apple silicon Mac running macOS 15 or later. Hex automatically downloads speech models on first launch, then transcribes offline.\n\nThe demo shows Hex on Linux.",
+        features: {
+          "0": "Paste dictated text at the cursor",
+          "1": "Remove filler words",
+          "2": "Add names to your vocabulary",
+        },
+      },
       opendesign: {
         overview:
           "Review a prototype in a local build of OpenDesign and leave questions on individual elements.",
@@ -1325,6 +1334,7 @@ const enUS = {
     scrollMod: "Make scrollbars easier to grab.",
     craftTagline: "Open source {{product}} alternative",
     summaries: {
+      hex: "Turn speech into text offline with Hex.",
       opendesign: "Pin feedback to individual parts of a prototype.",
       pireel: "Trim clips, add captions and export an MP4.",
       presenton: "Draft slides by hand or with an AI model you choose.",
