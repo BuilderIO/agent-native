@@ -1133,12 +1133,28 @@
       "t": "Ce que Word inclut"
     },
     "gr:alternatives/word:GenOffice Docs:Performance.s": {
-      "h": "543232642982",
-      "t": "Nous avons exclu GenOffice Docs du test de vitesse, car nous n’avons pas pu chronométrer les trois tâches de manière fiable en pratique."
+      "h": "a1726b606be0",
+      "t": "Notre outil de mesure du temps ne prenait pas en charge GenOffice Docs pour les trois tâches du test Word illustré. Dans un [test distinct sur un document de 2,400 pages](https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/genoffice-writer/README.md), GenOffice Docs a obtenu un D et LibreOffice Writer un A."
     },
     "gr:alternatives/word:GenOffice Docs:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Non testé"
+      "h": "f83d298e6751",
+      "t": "Non noté"
+    },
+    "cmp:word:add[0].scope": {
+      "h": "f15cb4c5073c",
+      "t": "Trois séries sur un même Mac, les 26 et 27 décembre 2026"
+    },
+    "cmp:word:add[0].metric": {
+      "h": "bc6add2ecb65",
+      "t": "Modification d'un document Word de 2,400 pages"
+    },
+    "cmp:word:add[0].summary": {
+      "h": "b8f59e0e0c40",
+      "t": "**LibreOffice Writer a pris 2.74 secondes pour ouvrir le document et modifier la dernière ligne. GenOffice Docs a pris 34.92 secondes.** Le texte apparaissait plus tôt dans GenOffice, mais nous avions besoin de la dernière page. Environ 33 secondes ont été consacrées à l'attente du chargement des 2,400 pages. Les documents plus courts peuvent donner une impression différente.\n\nLes trois temps d'ouverture de GenOffice allaient de 32.26 à 46.86 secondes, soit un écart de 42% de la médiane. Nous nous sommes arrêtés après trois séries parce que la variation ne pouvait modifier aucune des deux notes. Même si nous soustrayons le temps de chargement de chaque essai dans les deux applications, GenOffice obtient toujours un D (20.6 points).\n\nGenOffice Docs a obtenu un D et LibreOffice Writer un A. Nous avons utilisé des fichiers et des tâches différents dans le test Word illustré, les notes ne sont donc pas comparables entre les tests."
+    },
+    "cmp:word:add[0].method": {
+      "h": "2dc4e3c5370b",
+      "t": "Nous avons redémarré chaque application à chaque série sur le même Mac et utilisé la valeur médiane de trois temps. Nous avons d'abord ouvert un petit fichier, puis chronométré l'ouverture d'un document de 837,604 mots via le sélecteur de fichiers, le passage à la fin et la suppression du dernier chiffre. Nous avons aussi chronométré la suppression de ce chiffre et l'enregistrement d'une copie neuve à la même place, ainsi que le remplacement de “sluice” par “floodgate” 2,743 fois.\n\nDans les exports PDF des deux applications de notre fichier test de trois pages, GenOffice a réparti une ligne entre le bas de la page 2 et le haut de la page 3, coupant les lettres en deux. Writer l'a exportée correctement. Nous avons choisi Remplacer tout plutôt que l'export PDF avant le chronométrage. Après la première série, avant que quiconque ait lu les temps, nous sommes passés de Enregistrer sous à Enregistrer dans les deux applications, car notre chronomètre rejetait systématiquement la fenêtre d'enregistrement. Après l'échec d'un essai, nous avons porté l'intervalle maximal autorisé entre les vérifications du fichier de 10 à 50 millisecondes.\n\nLes deux applications étaient déconnectées mais avaient accès au réseau. GenOffice a établi des connexions automatiques au démarrage et entre les tâches. Nous avons testé GenOffice 0.15.259 et LibreOffice 26.8.4.1. GenOffice proposait la version 0.15.893 et nous l'avons laissée non installée."
     }
   }
 }

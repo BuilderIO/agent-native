@@ -653,8 +653,8 @@ export const gradeReasons: Partial<
     "GenOffice Docs": {
       Performance: {
         sentence:
-          "We left GenOffice Docs out of the speed test because we couldn’t reliably time any of the three jobs in practice.",
-        status: "Not tested",
+          "Our timing tool didn’t support GenOffice Docs for the three jobs in the illustrated Word test. In a [separate test on a 2,400-page document](https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/genoffice-writer/README.md), GenOffice Docs earned a D and LibreOffice Writer an A.",
+        status: "Not graded",
       },
     },
     "Google Docs": {
@@ -694,20 +694,6 @@ export const gradeReasons: Partial<
         sentence:
           "Google Photos keeps your library on Google’s servers, so our times would partly measure those servers and your connection. We also had no matching photo library in it.",
         status: "Not tested",
-      },
-    },
-    Immich: {
-      Performance: {
-        sentence:
-          "In a practice run with 300 photos, Immich and Ente both reloaded the library in under a second. That’s too quick for our test to compare fairly, so we had only two of the three jobs we need for a speed grade.",
-        status: "Not graded",
-      },
-    },
-    "Ente Photos": {
-      Performance: {
-        sentence:
-          "A self-hosted Ente server with the default rate limit accepted only 400 of 520 photos in one batch, so we practiced with 300. At that size Ente and Immich both reloaded the library in under a second. That’s too quick for our test to compare fairly, so we had only two of the three jobs we need for a speed grade.",
-        status: "Not graded",
       },
     },
   },
@@ -1537,8 +1523,8 @@ export const gradeReasons: Partial<
     "GenOffice Docs": {
       Performance: {
         sentence:
-          "We left GenOffice Docs out of the speed test because we couldn’t reliably time any of the three jobs in practice.",
-        status: "Not tested",
+          "Our timing tool didn’t support GenOffice Docs for the three jobs in the illustrated Word test. In a [separate test on a 2,400-page document](https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/genoffice-writer/README.md), GenOffice Docs earned a D and LibreOffice Writer an A.",
+        status: "Not graded",
       },
     },
     "LibreOffice Writer": {},
@@ -2016,20 +2002,6 @@ export const gradeReasons: Partial<
         sentence:
           "Google Photos keeps your library on Google’s servers, so our times would partly measure those servers and your connection. We also had no matching photo library in it.",
         status: "Not tested",
-      },
-    },
-    Immich: {
-      Performance: {
-        sentence:
-          "In a practice run with 300 photos, Immich and Ente both reloaded the library in under a second. That’s too quick for our test to compare fairly, so we had only two of the three jobs we need for a speed grade.",
-        status: "Not graded",
-      },
-    },
-    "Ente Photos": {
-      Performance: {
-        sentence:
-          "A self-hosted Ente server with the default rate limit accepted only 400 of 520 photos in one batch, so we practiced with 300. At that size Ente and Immich both reloaded the library in under a second. That’s too quick for our test to compare fairly, so we had only two of the three jobs we need for a speed grade.",
-        status: "Not graded",
       },
     },
   },

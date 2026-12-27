@@ -408,22 +408,6 @@
       "h": "51e3a01219f2",
       "t": "테스트하지 않음"
     },
-    "gr:reviews/immich:Immich:Performance.s": {
-      "h": "d3cc1a521557",
-      "t": "사진 300장으로 시험했을 때 Immich와 Ente는 모두 1초 이내에 라이브러리를 다시 불러왔어요. 테스트로 공정하게 비교하기에는 너무 빨라서, 속도 등급을 매기는 데 필요한 세 가지 작업 중 두 가지만 평가할 수 있었어요."
-    },
-    "gr:reviews/immich:Immich:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "등급 없음"
-    },
-    "gr:reviews/immich:Ente Photos:Performance.s": {
-      "h": "2e58365efe0c",
-      "t": "자체 호스팅 Ente 서버는 기본 속도 제한 설정에서 한 번에 사진 520장 중 400장만 처리했어요. 그래서 300장으로 시험했어요. 이 규모에서는 Ente와 Immich 모두 1초 이내에 라이브러리를 다시 불러왔어요. 테스트로 공정하게 비교하기에는 너무 빨라서, 속도 등급을 매기는 데 필요한 세 가지 작업 중 두 가지만 평가할 수 있었어요."
-    },
-    "gr:reviews/immich:Ente Photos:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "등급 없음"
-    },
     "rev:immich:note:automatic-phone-backup": {
       "h": "6b1dcade3a9b",
       "t": "두 앱 모두 iPhone과 Android에서 사진을 자동으로 백업할 수 있고, Immich에서는 앨범을 선택할 수 있습니다. 휴대폰은 여기서 제공하는 Immich 사본에 연결할 수 없으므로 정식 버전이 필요합니다."
@@ -535,6 +519,10 @@
     "hl:immich[4].source": {
       "h": "c129f189b2ed",
       "t": "Hacker News, 2025"
+    },
+    "rev:immich:perf": {
+      "h": "0cbd18b2c1ab",
+      "t": "보관함에 이미 사진 3,900장이 있는 상태에서, **Immich는 300장을 더 추가하고 모든 미리 보기를 표시하는 데 25초가 걸렸습니다**. Ente Photos는 1분 53초가 걸렸습니다. 같은 앨범을 다운로드하는 데는 Immich에서 0.95초, Ente에서 13.75초가 걸렸습니다.\n\n새 브라우저에서의 첫 로그인은 Immich에서 0.55초, Ente에서 5.73초가 걸렸습니다. 두 앱 모두 실제로는 열린 보관함을 1초 이내에 다시 불러왔으므로, 일상적인 작업 대신 첫 로그인으로 측정했습니다."
     }
   }
 }

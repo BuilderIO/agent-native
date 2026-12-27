@@ -408,22 +408,6 @@
       "h": "51e3a01219f2",
       "t": "未测试"
     },
-    "gr:reviews/immich:Immich:Performance.s": {
-      "h": "d3cc1a521557",
-      "t": "在一次包含 300 张照片的试用中，Immich 和 Ente 重新加载照片库都不到一秒。速度太快，我们的测试无法进行公平比较，因此评定速度等级所需的三项测试中，我们只完成了两项。"
-    },
-    "gr:reviews/immich:Immich:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "未评级"
-    },
-    "gr:reviews/immich:Ente Photos:Performance.s": {
-      "h": "2e58365efe0c",
-      "t": "自托管的 Ente 服务器使用默认速率限制时，一批 520 张照片中只接收了 400 张，因此我们用 300 张照片进行了试用。在这个规模下，Ente 和 Immich 重新加载照片库都不到一秒。速度太快，我们的测试无法进行公平比较，因此评定速度等级所需的三项测试中，我们只完成了两项。"
-    },
-    "gr:reviews/immich:Ente Photos:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "未评级"
-    },
     "rev:immich:note:automatic-phone-backup": {
       "h": "6b1dcade3a9b",
       "t": "两款应用都可以在 iPhone 和 Android 手机上自动备份照片，Immich 还允许您选择相册。您需要使用完整版 Immich，因为您的手机无法连接到这里提供的副本。"
@@ -535,6 +519,10 @@
     "hl:immich[4].source": {
       "h": "c129f189b2ed",
       "t": "Hacker News，2025"
+    },
+    "rev:immich:perf": {
+      "h": "0cbd18b2c1ab",
+      "t": "图库中已有 3,900 张照片的情况下，**Immich 新增 300 张并显示全部预览用了 25 秒**。Ente Photos 用了 1 分 53 秒。下载同一相册时，Immich 用了 0.95 秒，Ente 用了 13.75 秒。\n\n在新浏览器中首次登录时，Immich 用了 0.55 秒，Ente 用了 5.73 秒。实际操作中，两款应用重新加载已打开的图库都不到一秒，因此我们用首次登录替代了这项日常任务。"
     }
   }
 }

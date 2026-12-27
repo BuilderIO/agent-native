@@ -1133,12 +1133,28 @@
       "t": "Was Word bietet"
     },
     "gr:alternatives/word:GenOffice Docs:Performance.s": {
-      "h": "543232642982",
-      "t": "Wir haben GenOffice Docs aus dem Geschwindigkeitstest ausgeschlossen, weil wir keine der drei Aufgaben in der Praxis zuverlässig messen konnten."
+      "h": "a1726b606be0",
+      "t": "Unser Zeitmesswerkzeug unterstützte GenOffice Docs nicht für die drei Aufgaben im veranschaulichten Word-Test. In einem [separaten Test mit einem 2,400-seitigen Dokument](https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/genoffice-writer/README.md) erhielt GenOffice Docs ein D und LibreOffice Writer ein A."
     },
     "gr:alternatives/word:GenOffice Docs:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Nicht getestet"
+      "h": "f83d298e6751",
+      "t": "Nicht bewertet"
+    },
+    "cmp:word:add[0].scope": {
+      "h": "f15cb4c5073c",
+      "t": "Drei Durchgänge auf einem Mac, 26. und 27. Dezember 2026"
+    },
+    "cmp:word:add[0].metric": {
+      "h": "bc6add2ecb65",
+      "t": "Bearbeiten eines 2,400-seitigen Word-Dokuments"
+    },
+    "cmp:word:add[0].summary": {
+      "h": "b8f59e0e0c40",
+      "t": "**LibreOffice Writer brauchte 2.74 Sekunden, um das Dokument zu öffnen und die letzte Zeile zu bearbeiten. GenOffice Docs brauchte 34.92 Sekunden.** In GenOffice erschien der Text früher, aber wir brauchten die letzte Seite. Etwa 33 Sekunden entfielen auf das Warten, bis alle 2,400 Seiten geladen waren. Kürzere Dokumente können sich anders anfühlen.\n\nDie drei Öffnungszeiten von GenOffice lagen zwischen 32.26 und 46.86 Sekunden, eine Spanne von 42% des Medians. Wir haben nach drei Durchgängen aufgehört, weil die Schwankung keiner der beiden Noten etwas ändern konnte. Selbst wenn wir die Ladewartezeit von jedem Durchlauf in beiden Apps abziehen, erhält GenOffice weiterhin ein D (20.6 Punkte).\n\nGenOffice Docs erhielt ein D und LibreOffice Writer ein A. Im dargestellten Word-Test haben wir unterschiedliche Dateien und Aufgaben verwendet, daher sind die Noten nicht zwischen den Tests vergleichbar."
+    },
+    "cmp:word:add[0].method": {
+      "h": "2dc4e3c5370b",
+      "t": "Wir haben jede App für jeden Durchgang auf demselben Mac neu gestartet und den mittleren Wert aus drei Zeiten verwendet. Zuerst haben wir eine kurze Datei geöffnet und dann die Zeit gemessen, ein Dokument mit 837,604 Wörtern über die Dateiauswahl zu öffnen, ans Ende zu springen und die letzte Ziffer zu löschen. Außerdem haben wir die Zeit gemessen, diese Ziffer zu löschen und eine frische Kopie direkt dort zu speichern sowie „sluice“ 2,743-mal durch „floodgate“ zu ersetzen.\n\nIn beiden PDF-Exporten unserer dreiseitigen Testdatei teilte GenOffice eine Zeile zwischen dem unteren Teil von Seite 2 und dem oberen Teil von Seite 3 auf und schnitt dabei durch die Buchstaben. Writer exportierte sie korrekt. Vor der Zeitmessung haben wir uns für „Alle ersetzen“ statt für den PDF-Export entschieden. Nach Durchgang eins, bevor jemand die Zeiten gelesen hatte, sind wir in beiden Apps von „Speichern unter“ zu „Speichern“ gewechselt, weil unser Timer das Speicherfenster immer wieder abgelehnt hat. Nachdem ein Probedurchlauf fehlgeschlagen war, haben wir die längste erlaubte Lücke zwischen Dateikontrollen von 10 auf 50 Millisekunden erhöht.\n\nBeide Apps liefen abgemeldet mit Netzwerkzugriff. GenOffice stellte beim Start und zwischen den Aufgaben automatisch Verbindungen her. Wir haben GenOffice 0.15.259 und LibreOffice 26.8.4.1 getestet. GenOffice bot 0.15.893 an und wir haben es nicht installiert."
     }
   }
 }

@@ -224,9 +224,9 @@ it("counts missing recording and backup features against each alternative", () =
   // oracle-change: The covered and compromise totals described no page, so only the per-app counts remain.
   // oracle-change: Features Get’s Immich turns off count as partly, and two we haven’t tried there are unknown. The added date row is a yes.
   expect(countsFor("google-photos")).toMatchObject([
-    // oracle-change: The app with the better Overall comes first. The counts are the same.
-    { app: "Ente Photos", supported: 9, missing: 0 },
+    // oracle-change: The shared photo speed test puts Immich ahead on Overall. Feature counts stay unchanged.
     { app: "Immich", supported: 5, missing: 2 },
+    { app: "Ente Photos", supported: 9, missing: 0 },
   ]);
   // oracle-change: The checked guide counts what the openDAW website records and says the Store version can’t.
   const live = storeFieldwork("en-US", "ableton-live")?.grid;
@@ -386,8 +386,8 @@ it("reviews an app from its guide's own feature list when the original has no co
 
 // oracle-change: Compositor has timings, so the review without any gets its own check.
 it("shows no timings on a review without performance text", () => {
-  // oracle-change: Squoosh was timed on December 25, so Immich stands in for it.
-  const review = reviews.find(({ id }) => id === "immich");
+  // oracle-change: Immich now has measured times. Calendar still has no performance test.
+  const review = reviews.find(({ id }) => id === "calendar");
   assert.isDefined(review);
   expect(review.performance).toBeUndefined();
   expect(reviewReport(review).trials).toEqual([]);

@@ -408,22 +408,6 @@
       "h": "51e3a01219f2",
       "t": "Não testado"
     },
-    "gr:reviews/immich:Immich:Performance.s": {
-      "h": "d3cc1a521557",
-      "t": "Em um teste com 300 fotos, o Immich e o Ente recarregaram a biblioteca em menos de um segundo. Foi rápido demais para nosso teste comparar os dois de forma justa, então só tínhamos dois dos três resultados necessários para dar uma nota de velocidade."
-    },
-    "gr:reviews/immich:Immich:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "Sem nota"
-    },
-    "gr:reviews/immich:Ente Photos:Performance.s": {
-      "h": "2e58365efe0c",
-      "t": "Um servidor Ente auto-hospedado com o limite padrão de requisições aceitou apenas 400 das 520 fotos em um único lote, então fizemos o teste com 300. Com essa quantidade, o Ente e o Immich recarregaram a biblioteca em menos de um segundo. Foi rápido demais para nosso teste comparar os dois de forma justa, então só tínhamos dois dos três resultados necessários para dar uma nota de velocidade."
-    },
-    "gr:reviews/immich:Ente Photos:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "Sem nota"
-    },
     "rev:immich:note:automatic-phone-backup": {
       "h": "6b1dcade3a9b",
       "t": "Os dois apps podem fazer backup automático das fotos no iPhone e no Android, e o Immich permite escolher álbuns. Você precisa da versão completa do Immich porque seu celular não pode se conectar à cópia disponível aqui."
@@ -535,6 +519,10 @@
     "hl:immich[4].source": {
       "h": "c129f189b2ed",
       "t": "Hacker News, 2025"
+    },
+    "rev:immich:perf": {
+      "h": "0cbd18b2c1ab",
+      "t": "Com 3,900 fotos já na biblioteca, **o Immich levou 25 segundos para adicionar mais 300 e mostrar todas as prévias**. O Ente Photos levou 1 minuto e 53 segundos. Baixar o mesmo álbum levou 0.95 segundos no Immich e 13.75 segundos no Ente.\n\nO primeiro login em um navegador novo levou 0.55 segundos no Immich e 5.73 segundos no Ente. Na prática, os dois apps recarregavam uma biblioteca aberta em menos de um segundo, então substituímos essa tarefa do dia a dia pelo primeiro login."
     }
   }
 }

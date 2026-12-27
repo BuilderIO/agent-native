@@ -698,7 +698,7 @@ const deDE = {
     listing: {
       hex: {
         overview:
-          "Diktiere eine Nachricht oder einen Entwurf auf einem Mac mit Apple silicon unter macOS 15 oder neuer.\n\nWenn du Hex zum ersten Mal öffnest, werden automatisch mehr als 730 MB an Modellen zur Sprach- und Textbereinigung heruntergeladen. Die 49.8 MB große App ist separat. Sobald die Modelle bereit sind, kannst du offline diktieren.\n\nDie Demo zeigt Hex auf Linux.",
+          "Diktiere eine Nachricht oder einen Entwurf auf einem Apple silicon Mac mit macOS 15 oder neuer.\n\nAuf unserem Mac hat Hex beim ersten Öffnen automatisch etwa 733 MB Sprachmodelldateien heruntergeladen. Die 49.8 MB große App ist separat. Sobald die Modelle bereit sind, kannst du offline diktieren.\n\nDie Demo zeigt Hex unter Linux.",
         features: {
           "0": "Diktierten Text an der Cursorposition einfügen",
           "1": "Füllwörter entfernen",

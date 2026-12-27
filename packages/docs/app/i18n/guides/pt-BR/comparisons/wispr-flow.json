@@ -138,8 +138,8 @@
       "t": "**Um novo parágrafo falado continua como palavras.** “New paragraph” foi digitado em vez de começar um novo parágrafo."
     },
     "alt:wispr-flow:app:hex.rev.bad[2]": {
-      "h": "96a3c6d60ea0",
-      "t": "**Na primeira vez que você abre o Hex, mais de 730 MB de modelos de limpeza de fala e texto são baixados automaticamente.**"
+      "h": "a7c8e4f0db64",
+      "t": "**No nosso Mac, o Hex baixou automaticamente cerca de 733 MB de arquivos de modelo de fala na primeira vez que o abrimos.**"
     },
     "alt:wispr-flow:app:hex.rev.bad[3]": {
       "h": "d9cbac461c9b",
@@ -382,8 +382,8 @@
       "t": "combina com você se você quer ditado offline que cola no seu cursor com palavras de preenchimento removidas; verifique os nomes que ele escreve, mesmo os que você adicionou ao vocabulário dele"
     },
     "orig:wispr-flow:ch[0].free": {
-      "h": "2c3d57d5721c",
-      "t": "Gratuito e de código aberto (MIT). O Hex baixa automaticamente modelos de limpeza de fala e texto na primeira abertura."
+      "h": "a18d22d76d2b",
+      "t": "Gratuito e de código aberto (MIT). O Hex baixa os modelos de fala automaticamente na primeira abertura."
     },
     "orig:wispr-flow:ch[0].src": {
       "h": "426df2a93f3e",

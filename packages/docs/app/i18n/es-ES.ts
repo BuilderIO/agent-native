@@ -699,7 +699,7 @@ const esES = {
     listing: {
       hex: {
         overview:
-          "Dicta un mensaje o un borrador en un Mac con Apple silicon con macOS 15 o posterior.\n\nLa primera vez que abres Hex, se descargan automáticamente más de 730 MB de modelos de limpieza de voz y texto. La aplicación de 49.8 MB es independiente. Una vez que los modelos estén listos, puedes dictar sin conexión.\n\nLa demo muestra Hex en Linux.",
+          "Dicta un mensaje o un borrador en un Mac con Apple silicon que ejecute macOS 15 o posterior.\n\nEn nuestro Mac, Hex descargó automáticamente unos 733 MB de archivos de modelos de voz la primera vez que lo abrimos. La aplicación de 49.8 MB es aparte. Cuando los modelos están listos, puedes dictar sin conexión.\n\nLa demostración muestra Hex en Linux.",
         features: {
           "0": "Pega el texto dictado en el cursor",
           "1": "Elimina las palabras de relleno",
