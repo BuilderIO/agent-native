@@ -653,8 +653,8 @@ export const gradeReasons: Partial<
     "GenOffice Docs": {
       Performance: {
         sentence:
-          "We left GenOffice Docs out of the speed test because we couldn’t reliably time any of the three jobs in practice.",
-        status: "Not tested",
+          "We couldn’t reliably time GenOffice Docs on the three illustrated Word jobs in practice. In a [separate test on a 2,400-page document](https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/genoffice-writer/README.md), GenOffice Docs earned a D and LibreOffice Writer an A.",
+        status: "Not graded",
       },
     },
     "Google Docs": {
@@ -1537,8 +1537,8 @@ export const gradeReasons: Partial<
     "GenOffice Docs": {
       Performance: {
         sentence:
-          "We left GenOffice Docs out of the speed test because we couldn’t reliably time any of the three jobs in practice.",
-        status: "Not tested",
+          "We couldn’t reliably time GenOffice Docs on the three illustrated Word jobs in practice. In a [separate test on a 2,400-page document](https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/genoffice-writer/README.md), GenOffice Docs earned a D and LibreOffice Writer an A.",
+        status: "Not graded",
       },
     },
     "LibreOffice Writer": {},

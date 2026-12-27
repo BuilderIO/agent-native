@@ -268,6 +268,12 @@ describe("docs agent web generation", () => {
         "- Open an 836,000-word document · " + app + " · ",
       );
     expect(word).not.toContain("can’t be compared across apps");
+    // oracle-change: The long document is a separate comparison alongside the illustrated test.
+    expect(word).toContain(
+      "GenOffice Docs earned a D and LibreOffice Writer an A",
+    );
+    for (const app of ["GenOffice Docs", "LibreOffice Writer"])
+      expect(word).toContain("- Replace 2,743 matches · " + app + " · ");
     const excel = pages.find(
       ({ path }) => path === "/apps/alternatives/excel/",
     )?.markdown;

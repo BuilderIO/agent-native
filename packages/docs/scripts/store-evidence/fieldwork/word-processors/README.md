@@ -24,4 +24,4 @@ Scores: WordCraft B (82.63), LibreOffice Writer B (80.67), Microsoft Word D (30.
 
 The test says nothing about how well formatting survives. In LibreOffice the new word was on the page after about half a second. Our timer waited longer because LibreOffice then drew its red spell-check line under it, and we count until the last visible change. Counted to the new word alone, LibreOffice would get an A and WordCraft a C, so both B grades are close calls.
 
-We left GenOffice Docs out because we couldn’t reliably time any of the three jobs in practice.
+We couldn’t reliably time GenOffice Docs on these three jobs in practice. In a [separate test on a 2,400-page document](../genoffice-writer/README.md), GenOffice Docs earned a D and LibreOffice Writer an A. The grades here still come from the illustrated documents.

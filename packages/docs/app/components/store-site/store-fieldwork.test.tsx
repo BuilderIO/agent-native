@@ -490,8 +490,8 @@ it("publishes no WordCraft timings on the Google Docs guide", () => {
   expect(data.additionalTrials).toBeUndefined();
 });
 
-// oracle-change: Four word processors completed the December 25 test. GenOffice Docs couldn’t be timed.
-it("grades the four timed word processors on Word and leaves GenOffice Docs ungraded", () => {
+// oracle-change: The long document has separate grades and leaves all four illustrated Word scores intact.
+it("grades GenOffice Docs and Writer separately from the illustrated Word test", () => {
   const guide = alternatives.find((page) => page.slug === "word");
   assert(guide);
   const { originalScores, rows } = guideScores(guide);
@@ -502,6 +502,15 @@ it("grades the four timed word processors on Word and leaves GenOffice Docs ungr
   expect(speed("LibreOffice Writer")).toBeCloseTo(80.67, 2);
   expect(speed("ONLYOFFICE Document Editor")).toBeCloseTo(6.89, 2);
   expect(speed("GenOffice Docs")).toBeNull();
+  const separate = guideScores(guide).fieldwork?.additionalTrials?.at(0);
+  assert(separate?.apart);
+  const [docs, writer] = speedRatios(
+    ["GenOffice Docs", "LibreOffice Writer"],
+    separate,
+  );
+  assert(docs && writer);
+  expect(100 / docs).toBeCloseTo(8.912773, 5);
+  expect(100 / writer).toBe(100);
 });
 
 // oracle-change: CADCraft, LibreCAD and QCAD Community completed their own Linux test on December 26.

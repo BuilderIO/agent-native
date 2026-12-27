@@ -14,7 +14,11 @@ import {
   solidworksPerformance,
   solidworksTrial,
 } from "./guides/solidworks-performance";
-import { wordPerformance, wordTrial } from "./guides/word-performance";
+import {
+  genOfficeDocsTrial,
+  wordPerformance,
+  wordTrial,
+} from "./guides/word-performance";
 import { EditorPerformance } from "./store-editor-performance";
 import { guideScore } from "./store-file-results";
 
@@ -24,7 +28,7 @@ it("shows Word document sizes as secondary text and keeps setup in expanded timi
       <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
         <EditorPerformance
           trial={wordTrial}
-          extras={[]}
+          extras={[genOfficeDocsTrial]}
           slug="word"
           text={wordPerformance}
           summary={wordPerformance.summary}
@@ -42,6 +46,13 @@ it("shows Word document sizes as secondary text and keeps setup in expanded timi
     "418,000 words · 25 images",
   ])
     expect(chart).toContain(`text-[var(--b-text-secondary)]">${size}</span>`);
+  // oracle-change: The separate long-document grades appear beside the summary, with their own evidence below.
+  expect(chart).toContain(
+    "GenOffice Docs earned a D and LibreOffice Writer an A",
+  );
+  expect(expanded).toContain("Replace 2,743 matches");
+  expect(expanded).toContain(genOfficeDocsTrial.source);
+  expect(expanded).toContain("GenOffice split one line");
   expect(chart).not.toContain(wordPerformance.note);
   expect(expanded).toContain(wordPerformance.note);
   expect(below).not.toContain(wordPerformance.note);
