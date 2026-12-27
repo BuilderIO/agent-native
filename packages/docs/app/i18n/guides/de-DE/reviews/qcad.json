@@ -177,8 +177,8 @@
       "t": "QCAD Community fügte zu 14 der 18 Kopien, die es speicherte, einen leeren Seiten-Tab hinzu und zu 17 ungenutzte Linientypen. Alle 12 Zeichnungen, die in beiden Apps richtig aussahen, hatten beide Änderungen."
     },
     "rev:qcad:method[12][0]": {
-      "h": "2897d3d2e509",
-      "t": "AutoCAD ist der Maßstab für das eigene Format, daher haben wir es nicht separat getestet. Bei „Gesamt“ erhält es die volle Punktzahl."
+      "h": "d9e977e6fe57",
+      "t": "AutoCAD ist die Referenz für das eigene Format, daher steht bei der Kompatibilität „Natives Format“. In die Gesamtnote fließt sie nicht ein."
     },
     "rev:qcad:method[13][0]": {
       "h": "d39937f04d71",

@@ -101,8 +101,8 @@
       "t": "Unsere Hinweise zum Präsentationsfenster, zum Ausdruck von Handouts, zu PDF-Optionen und zum Ersetzen von Schriften beziehen sich auf die Mac-App. Jede Einfügeaktion haben wir einmal in DeckCraft 0.20.0 im Web ausprobiert, wobei eine Webseite die Zwischenablage in headless Chromium auf einem Mac gefüllt hat. Das Einfügen in der Mac-App haben wir nicht getestet. Die nur englischsprachigen Menüs beziehen sich auf DeckCraft 0.20."
     },
     "rev:deckcraft:method[1][0]": {
-      "h": "1f178504ca86",
-      "t": "PowerPoint ist der Maßstab für das eigene Format, deshalb haben wir es nicht separat getestet. Bei Gesamt erhält es die volle Punktzahl."
+      "h": "8abc2355bd0b",
+      "t": "PowerPoint ist die Referenz für das eigene Format, daher steht bei der Kompatibilität „Natives Format“. In die Gesamtnote fließt sie nicht ein."
     },
     "rev:deckcraft:method[2][0]": {
       "h": "89b8ea548bc2",

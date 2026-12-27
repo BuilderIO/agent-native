@@ -136,7 +136,7 @@ export const compositor: AppGuide = {
     "**Choose Compositor to make your own Mac graphics** if you have Apple silicon and macOS 26 or later. Reuse the same .comp project for each podcast cover or tour poster and export a fresh PNG.\n\n**Clients can lose editable layers.** Compositor turns text into pixels on PSD export, drops adjustment layers and flattens Smart Objects, and colors or lettering can shift on import.\n\n**Keep Photoshop if you trade layered PSDs** or rely on actions, UXP panels or an older Mac. If you need Windows, Linux or a browser editor, try PhotoCraft.",
   method: [
     [
-      "Photoshop is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
+      "Photoshop is the reference for its own format, so its Compatibility says Native. Overall leaves it out.",
     ],
     ["PhotoCraft kept Smart Objects in both small samples we tried."],
     [

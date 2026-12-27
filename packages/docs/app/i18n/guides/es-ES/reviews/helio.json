@@ -89,8 +89,8 @@
       "t": "**Helio sigue siendo rápido incluso con una canción muy densa.** Abrir las notas, trasladarlas todas a una nueva tonalidad y guardar el audio terminado llevó menos de un segundo en cada caso.\n\nopenDAW nos hizo esperar con la misma canción. Trasladar todas las notas llevó varios segundos y guardar el audio casi medio minuto, así que espera pausas en un arreglo grande. Las canciones más pequeñas pueden parecer más rápidas, pero no cronometramos ninguna.\n\nCronometramos el sitio web de openDAW, no la edición que instala Get. Probamos Ableton Live por separado en un Mac con 16 pistas de audio."
     },
     "rev:helio:method[0][0]": {
-      "h": "8e84ecfc1894",
-      "t": "Ableton Live es la referencia para su propio formato, así que no lo probamos por separado. En General cuenta como la nota máxima."
+      "h": "ffc54f2df904",
+      "t": "Ableton Live es la referencia de su propio formato, así que en Compatibilidad aparece «Formato nativo». La nota general no la tiene en cuenta."
     },
     "rev:helio:method[1][0]": {
       "h": "0b23ec5b15ad",

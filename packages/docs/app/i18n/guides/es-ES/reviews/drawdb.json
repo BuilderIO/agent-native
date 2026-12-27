@@ -129,8 +129,8 @@
       "t": "No pudimos verificar si dbdiagram.io puede ejecutarse en su propio servidor, así que no le dimos ningún punto por ello. En cualquier caso, su nota de Funciones es C."
     },
     "rev:drawdb:method[4][0]": {
-      "h": "d2b94b2babcd",
-      "t": "dbdiagram.io es la referencia de su propio formato, así que no lo probamos por separado. En General cuenta como la nota máxima."
+      "h": "26db9a1188f3",
+      "t": "dbdiagram.io es la referencia de su propio formato, así que en Compatibilidad aparece «Formato nativo». La nota general no la tiene en cuenta."
     },
     "rev:drawdb:method[5][0]": {
       "h": "a6fef926528c",

@@ -4507,9 +4507,8 @@ const enUS = {
     notYetGraded: "Not yet graded",
     noLongerAvailable: "No longer available",
     doesNotApply: "Doesn’t apply",
-    reference: "Reference app",
-    referenceNote:
-      "The original app sets the standard for compatibility, so it gets full credit in Overall. We didn’t test it separately, so it doesn’t count toward the percentage tested.",
+    native: "Native",
+    nativeNote: "This is {{app}}’s own format, so there’s nothing to grade.",
     borderline: "borderline",
     borderlineNote:
       "{{column}} ({{app}}): This grade is borderline. The score runs from {{low}} to {{high}} with one round left out.",

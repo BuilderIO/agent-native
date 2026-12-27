@@ -157,8 +157,8 @@
       "t": "Zuletzt aktualisiert im Dezember 2026."
     },
     "rev:freecad:method[8][0]": {
-      "h": "5924e05ed5cb",
-      "t": "SOLIDWORKS ist der Maßstab für sein eigenes Format, daher haben wir es nicht separat getestet. Bei Gesamt zählt es als volle Punktzahl."
+      "h": "96f512dcc7ca",
+      "t": "SOLIDWORKS ist die Referenz für das eigene Format, daher steht bei der Kompatibilität „Natives Format“. In die Gesamtnote fließt sie nicht ein."
     },
     "rev:freecad:cred[0].text": {
       "h": "a25a28ec6ca2",

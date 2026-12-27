@@ -359,16 +359,16 @@ it("shows no releases or grades for an app we don’t grade, even when we have i
   expect(preview(active)).toContain("Development");
   expect(preview(mailcraft)).toContain("OverallNot graded");
   expect(preview(mailcraft)).not.toMatch(/Development|release|six full months/);
-  // The reference app has a dash under Compatibility, so there this one says it in words.
-  const compatibility = (standard?: string) => {
-    const files = (product: GradedProduct, standard?: string) => ({
+  // oracle-change: Steve decided on December 27, 2026 that the original says Native. Beside it, this one says it in words.
+  const compatibility = (native?: string) => {
+    const files = (product: GradedProduct, native?: string) => ({
       ...product,
       cells: product.cells.map((cell, i) =>
-        i === 1 ? { ...cell, value: 100, standard } : cell,
+        i === 1 ? { ...cell, value: native ? null : 100, native } : cell,
       ),
     });
     const products = [
-      files(graded("lapce", "Lapce"), standard),
+      files(graded("lapce", "Lapce"), native),
       files(zed),
       mailcraft,
     ];

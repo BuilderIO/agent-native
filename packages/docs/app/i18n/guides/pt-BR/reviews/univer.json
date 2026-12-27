@@ -93,8 +93,8 @@
       "t": "XLOOKUP e FILTER funcionaram, e alterar uma quantidade atualizou o total. O orçamento mostra um sinal de 30% e o exemplo de vendas mostra 22,574 no total e 9,698 no Sul."
     },
     "rev:univer:method[2][0]": {
-      "h": "aa002ef2757e",
-      "t": "O Excel é a referência para o próprio formato, então não o testamos separadamente. Ele recebe pontuação máxima em Geral."
+      "h": "00cc0b0646ca",
+      "t": "O Excel é a referência para o próprio formato, por isso a compatibilidade aparece como “Formato nativo”. A nota geral não a considera."
     },
     "rev:univer:method[3][0]": {
       "h": "9e68834c0bef",

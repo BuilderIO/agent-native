@@ -213,7 +213,7 @@ export const librecad: AppGuide = {
       "Our first view of two others showed only a corner, so we couldn’t judge how they looked.",
     ],
     [
-      "AutoCAD is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
+      "AutoCAD is the reference for its own format, so its Compatibility says Native. Overall leaves it out.",
     ],
     [
       "The drawing used millimeters. At 1:50, a script measured a 13.5 m span at 270.065 mm in the A3 PDF, against 270 mm expected.",

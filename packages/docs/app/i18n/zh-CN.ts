@@ -4294,9 +4294,8 @@ const zhCN = {
     notYetGraded: "尚未评分",
     noLongerAvailable: "不再提供",
     doesNotApply: "不适用",
-    reference: "基准应用",
-    referenceNote:
-      "原应用是兼容性的评判基准，因此计算总体评分时，兼容性按满分计。我们没有单独测试它的兼容性，所以这一项不计入已测试的百分比。",
+    native: "原生格式",
+    nativeNote: "这是 {{app}} 自己的格式，因此无需评分。",
     borderline: "处于临界",
     borderlineNote:
       "{{column}}（{{app}}）：这项评分处于临界。省略一轮计时后，分数在 {{low}} 至 {{high}} 之间。",

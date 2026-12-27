@@ -117,8 +117,8 @@
       "t": "Die Größenberichte beschreiben eine 74 MB große Datei, die abgelehnt wurde, weil ein Tabellenblatt entpackt 512 MB überschritt, eine 100 MB große Datei, die sich öffnen ließ, und ein Tabellenblatt mit 8.4 Millionen ausgefüllten Zellen, das sich öffnen ließ. Das PivotTable-Bild sowie die Berichte zu Datumsfeldern und gefilterten Zeilen beziehen sich auf GridCraft 0.20.0. Das Bild zeigt den Web-Editor. Wir haben die Summen in der Mac-App geprüft."
     },
     "rev:gridcraft:method[3][0]": {
-      "h": "aa002ef2757e",
-      "t": "Excel dient als Referenz für das eigene Format, deshalb haben wir es nicht separat getestet. Bei Gesamt erhält es die volle Punktzahl."
+      "h": "00cc0b0646ca",
+      "t": "Excel ist die Referenz für das eigene Format, daher steht bei der Kompatibilität „Natives Format“. In die Gesamtnote fließt sie nicht ein."
     },
     "rev:gridcraft:method[4][0]": {
       "h": "9e68834c0bef",

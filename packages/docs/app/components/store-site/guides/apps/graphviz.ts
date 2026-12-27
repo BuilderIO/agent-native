@@ -110,7 +110,7 @@ export const graphviz: AppGuide = {
   method: [
     ["Each app’s user feedback sources are listed with its reports."],
     [
-      "OmniGraffle is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
+      "OmniGraffle is the reference for its own format, so its Compatibility says Native. Overall leaves it out.",
     ],
     [
       "We ran Graphviz Online’s web editor (ecaf161a) locally in Chrome 159 on a Mac. Its code sends the text you enter to the DOT parser. We entered the full text of two public .graffle files. Both gave a syntax error on the first line. A DOT diagram worked before and after each try. In that same offline browser copy, reloading while a syntax error was showing erased unsaved edits with no warning; we didn’t test other browsers or the Agent-Native Mac edition.",

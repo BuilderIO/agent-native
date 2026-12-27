@@ -89,8 +89,8 @@
       "t": "**Helio bleibt auch bei einem sehr dichten Song schnell.** Die Noten zu öffnen, sie alle in eine neue Tonart zu verschieben und das fertige Audio zu speichern, dauerte jeweils weniger als eine Sekunde.\n\nBei openDAW mussten wir bei demselben Song warten. Alle Noten zu verschieben dauerte mehrere Sekunden, und das Audio zu speichern fast eine halbe Minute. Bei einem großen Arrangement sollten Sie also mit Pausen rechnen. Kleinere Songs könnten schneller wirken, aber wir haben keinen solchen gemessen.\n\nWir haben die Website von openDAW gemessen, nicht die Edition, die Get installiert. Ableton Live haben wir separat auf einem Mac mit 16 Audiospuren getestet."
     },
     "rev:helio:method[0][0]": {
-      "h": "8e84ecfc1894",
-      "t": "Ableton Live ist die Referenz für sein eigenes Format, deshalb haben wir es nicht separat getestet. Bei Gesamt erhält es die volle Punktzahl."
+      "h": "ffc54f2df904",
+      "t": "Ableton Live ist die Referenz für das eigene Format, daher steht bei der Kompatibilität „Natives Format“. In die Gesamtnote fließt sie nicht ein."
     },
     "rev:helio:method[1][0]": {
       "h": "0b23ec5b15ad",

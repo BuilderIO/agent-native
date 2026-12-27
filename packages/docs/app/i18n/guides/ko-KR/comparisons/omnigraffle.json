@@ -461,8 +461,8 @@
       "t": "**간단한 순서도나 대략적인 와이어프레임을 만들거나 동료가 모두 Mac을 쓰지 않는다면 Excalidraw로 전환하세요.**\n\n**시스템, 경로, 가계도처럼 주로 연결 관계를 그리며 직접 입력해도 괜찮다면 Graphviz Online으로 전환하세요.**\n\n**축척에 맞춰 그리거나 여러 레이어에 걸쳐 정확하게 배치해야 한다면 OmniGraffle을 계속 사용하세요. 이 페이지의 다른 앱은 그런 작업에서 OmniGraffle에 미치지 못합니다.**"
     },
     "cmp:omnigraffle:method": {
-      "h": "781421ab9662",
-      "t": "OmniGraffle은 자체 형식의 기준이므로 별도로 시험하지 않았습니다. 종합 등급에서는 만점을 받았습니다.\n\nExcalidraw에서는 Mermaid 텍스트를 상자 세 개와 화살표 두 개로 변환했습니다. 다른 사람들이 OmniGraffle에서 만들고 공개적으로 공유한 OmniGraffle 파일 두 개와 SVG 하나도 시험했습니다. Excalidraw는 파일 두 개를 모두 열지 못했고, SVG는 하나의 평면 이미지로 표시됐습니다. Mac의 Chrome 159에서 Graphviz Online 웹 편집기(ecaf161a)를 로컬로 실행했습니다. 코드에서 입력한 텍스트를 DOT 파서로 보내는 것을 확인했고, Share가 다이어그램 텍스트를 외부 링크 단축 서비스 두 곳으로 전송하는지도 코드를 확인했습니다. 공개된 .graffle 파일 두 개의 전체 텍스트를 입력했으며, 두 파일 모두 첫 줄에서 구문 오류가 발생했습니다. DOT 다이어그램은 각 시도 전후에 정상적으로 작동했습니다. 도형 라이브러리를 포함한 Excalidraw의 미시험 기능은 설명서와 소스 코드를 참고했습니다. OmniGraffle에 대한 나머지 내용은 자체 페이지와 사용자들의 의견을 참고했습니다. 계정 없이 OmniGraffle에서 DOT 파일 하나를 열어 보려 했지만 열리지 않았습니다. 그림은 Omni Group에서 제공했으며 제작자가 직접 만든 다이어그램을 보여 줍니다. OmniGraffle은 Omni Group의 상표입니다. 경로 데이터는 Postgres Professional의 Airlines 데모 데이터베이스에서 가져왔습니다. 인용문에는 원문 게시물 링크가 있습니다."
+      "h": "a898deed3a7b",
+      "t": "OmniGraffle은(는) 자체 형식의 기준이므로 호환성에 ‘네이티브 형식’이라고 표시합니다. 종합 등급에는 반영하지 않습니다.\n\nExcalidraw에서는 Mermaid 텍스트를 상자 세 개와 화살표 두 개로 변환했습니다. 다른 사람들이 OmniGraffle에서 만들고 공개적으로 공유한 OmniGraffle 파일 두 개와 SVG 하나도 시험했습니다. Excalidraw는 파일 두 개를 모두 열지 못했고, SVG는 하나의 평면 이미지로 표시됐습니다. Mac의 Chrome 159에서 Graphviz Online 웹 편집기(ecaf161a)를 로컬로 실행했습니다. 코드에서 입력한 텍스트를 DOT 파서로 보내는 것을 확인했고, Share가 다이어그램 텍스트를 외부 링크 단축 서비스 두 곳으로 전송하는지도 코드를 확인했습니다. 공개된 .graffle 파일 두 개의 전체 텍스트를 입력했으며, 두 파일 모두 첫 줄에서 구문 오류가 발생했습니다. DOT 다이어그램은 각 시도 전후에 정상적으로 작동했습니다. 도형 라이브러리를 포함한 Excalidraw의 미시험 기능은 설명서와 소스 코드를 참고했습니다. OmniGraffle에 대한 나머지 내용은 자체 페이지와 사용자들의 의견을 참고했습니다. 계정 없이 OmniGraffle에서 DOT 파일 하나를 열어 보려 했지만 열리지 않았습니다. 그림은 Omni Group에서 제공했으며 제작자가 직접 만든 다이어그램을 보여 줍니다. OmniGraffle은 Omni Group의 상표입니다. 경로 데이터는 Postgres Professional의 Airlines 데모 데이터베이스에서 가져왔습니다. 인용문에는 원문 게시물 링크가 있습니다."
     },
     "cmp:omnigraffle:row:place-shapes.note": {
       "h": "8c6e177d6f0c",

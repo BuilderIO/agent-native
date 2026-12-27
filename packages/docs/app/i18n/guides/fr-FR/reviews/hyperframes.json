@@ -81,8 +81,8 @@
       "t": "**Le découpage manuel peut être fastidieux.** Une personne qui a monté une vidéo entière a trouvé la timeline très lente sur un ordinateur Linux puissant."
     },
     "rev:hyperframes:method[0][0]": {
-      "h": "b9f27fe36549",
-      "t": "After Effects est la référence pour son propre format, nous ne l’avons donc pas testé séparément. Il obtient la note maximale dans Global."
+      "h": "9312a55f2b27",
+      "t": "After Effects sert de référence pour son propre format : sa compatibilité indique donc « Format natif ». La note globale n’en tient pas compte."
     },
     "rev:hyperframes:method[1][0]": {
       "h": "6b3274f4ce67",

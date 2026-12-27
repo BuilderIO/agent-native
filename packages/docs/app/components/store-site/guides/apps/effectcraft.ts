@@ -89,7 +89,7 @@ export const effectcraft: AppGuide = {
     "One person uses EffectCraft on a Mac too old for newer versions of After Effects. Another said each frame used more video memory when rendering on a graphics card.",
   method: [
     [
-      "After Effects is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
+      "After Effects is the reference for its own format, so its Compatibility says Native. Overall leaves it out.",
     ],
     [
       "We graded opening only, using 16 small projects from Fortiche’s py-aep collection. We compared 40 compositions with their published data.",

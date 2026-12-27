@@ -15,7 +15,7 @@ import { development } from "./store-development";
 import { appIcon, EvenIcon } from "./store-even-icon";
 import type { Fieldwork } from "./store-fieldwork";
 import { guideScore } from "./store-file-results";
-import { display, Grade, gradeColors } from "./store-grade";
+import { display, Grade, gradeColors, Native } from "./store-grade";
 import {
   columnTextKeys,
   gradeTextCopy,
@@ -201,7 +201,7 @@ export function GradeTable({
   const { locale } = useOptionalLocale() ?? { locale: "en-US" as const };
   const english = locale === "en-US";
   const textCopy = gradeTextCopy(t);
-  const { shown, files, details, note, reasons, reference } =
+  const { shown, files, details, note, reasons, native } =
     gradeCoverage(products);
   const lines = (notes: typeof reasons) =>
     notes.map(({ label, sentence }) => (
@@ -235,7 +235,14 @@ export function GradeTable({
         ),
       );
   const everyNote = [
-    ...(reference ? [t("grades.referenceNote")] : []),
+    // In English, the notes by grade already say it.
+    ...(english
+      ? []
+      : products.flatMap(({ name, cells }) =>
+          shown[2] && cells[1]?.native
+            ? [t("grades.nativeNote", { app: name })]
+            : [],
+        )),
     ...(notice ? [notice] : []),
     ...products.flatMap(({ name, cells }) =>
       cells.flatMap((item, i) => {
@@ -306,7 +313,7 @@ export function GradeTable({
                 columnLabels={columnLabels}
                 unverified={t("features.unverified")}
                 matrixLive={matrixLive}
-                reference={reference}
+                native={native}
               />
             ))}
           </tbody>
@@ -372,7 +379,7 @@ function Row({
   columnLabels,
   unverified,
   matrixLive,
-  reference,
+  native,
 }: {
   product: GradedProduct;
   shown: boolean[];
@@ -384,7 +391,7 @@ function Row({
   columnLabels: string[];
   unverified: string;
   matrixLive?: boolean;
-  reference: boolean;
+  native: boolean;
 }) {
   const t = useT();
   const { id, name, listed, icon, href, pending, cells } = product;
@@ -430,10 +437,14 @@ function Row({
         (item, i) => {
           if (!shown[i]) return [];
           const { value, href, soFar } = item;
-          const reason = english
-            ? (item.standard ??
-              (soFar && pending ? pendingText(pending, name) : undefined))
-            : undefined;
+          const nativeNote =
+            item.native &&
+            (english ? item.native : t("grades.nativeNote", { app: name }));
+          const reason =
+            nativeNote ??
+            (english && soFar && pending
+              ? pendingText(pending, name)
+              : undefined);
           // A borderline score’s range is under the table.
           const text = gradeText(
             { ...item, range: undefined },
@@ -444,7 +455,7 @@ function Row({
           const panel =
             panels?.find((entry) => entry.label === column) ??
             (reason && {
-              label: column,
+              label: columnLabels[i] ?? column,
               href: "#" + href,
               go: methodLabel,
               panel: (
@@ -456,13 +467,15 @@ function Row({
           const dash =
             product.ungraded &&
             i > 0 &&
-            !(reference && column === "Compatibility");
+            !(native && column === "Compatibility");
           const sample = gradeSampleLabel(item, english, t);
           const mark = dash ? (
             <span className={plain}>
               <span aria-hidden>—</span>
               <span className="sr-only">{text}</span>
             </span>
+          ) : nativeNote ? (
+            <Native label={textCopy.native} note={nativeNote} />
           ) : value == null ? (
             <span
               className={
@@ -472,11 +485,7 @@ function Row({
               {text}
             </span>
           ) : (
-            <Grade
-              value={value}
-              field={column}
-              reference={item.standard && textCopy.reference}
-            />
+            <Grade value={value} field={column} />
           );
           const period =
             item.gone &&
@@ -516,7 +525,7 @@ function Row({
                 >
                   {grade}
                 </GradeLink>
-              ) : value == null ||
+              ) : (value == null && !nativeNote) ||
                 (!english &&
                   !item.performanceHref &&
                   deadOnTranslatedPages.has(href) &&

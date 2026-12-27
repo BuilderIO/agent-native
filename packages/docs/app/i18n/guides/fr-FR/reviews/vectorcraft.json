@@ -105,8 +105,8 @@
       "t": "**Illustrator et VectorCraft ont ouvert une carte détaillée à peu près au même rythme**, avec SVG-Edit en retard d’environ une seconde. Sur un simple logo, vous remarquerez peut-être moins de différence.\n\n**L’enregistrement en SVG semblait rapide dans les trois applications**, avec VectorCraft légèrement en tête."
     },
     "rev:vectorcraft:method[0][0]": {
-      "h": "4b9fcecc5b6f",
-      "t": "Illustrator est la référence pour son propre format : nous ne l’avons donc pas testé séparément. Il obtient la note maximale dans Global."
+      "h": "7f3993414f0b",
+      "t": "Illustrator sert de référence pour son propre format : sa compatibilité indique donc « Format natif ». La note globale n’en tient pas compte."
     },
     "rev:vectorcraft:method[1][0]": {
       "h": "662ae0ae1f37",

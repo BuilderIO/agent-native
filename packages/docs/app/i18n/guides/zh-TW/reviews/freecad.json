@@ -157,8 +157,8 @@
       "t": "最後更新日期：2026 年 12 月。"
     },
     "rev:freecad:method[8][0]": {
-      "h": "5924e05ed5cb",
-      "t": "SOLIDWORKS 是自家格式的參照標準，因此我們沒有另外測試。整體評分中，SOLIDWORKS 以滿分計。"
+      "h": "96f512dcc7ca",
+      "t": "SOLIDWORKS 是自身格式的基準，因此相容性顯示為「原生格式」。整體評分不計入這一項。"
     },
     "rev:freecad:cred[0].text": {
       "h": "a25a28ec6ca2",

@@ -45,7 +45,24 @@ export function display(value: number | null) {
 }
 
 // i18n-ignore: English comparison guides.
-export const referenceApp = "Reference app";
+export const nativeGrade = "Native";
+
+/** An original’s own file format. It isn’t a grade, so it has no letter or color. */
+export function Native({
+  label = nativeGrade,
+  note,
+}: {
+  label?: string | undefined;
+  /** Read out after the label, so it says why there’s no grade. */
+  note: string;
+}) {
+  return (
+    <span className="text-sm font-normal text-[var(--b-text-secondary)]">
+      {label}
+      <span className="sr-only">. {note}</span>
+    </span>
+  );
+}
 
 export const borderline = "borderline"; // i18n-ignore: English comparison guides.
 export const roundOmitted = "with one round left out"; // i18n-ignore: English comparison guides.
@@ -55,24 +72,14 @@ export const rangeText = (range: ScoreRange, joiner = "to") =>
 export function Grade({
   value,
   field,
-  reference,
   large = false,
 }: {
   value: number | null;
   /** The English column name. */
   field?: string | undefined;
-  /** Read out in place of a letter, when the others are only compared with this app. */
-  reference?: string | undefined;
   large?: boolean;
 }) {
   if (value === null) return null;
-  if (reference)
-    return (
-      <span className={gradeColors.A}>
-        <strong>A</strong>
-        <span className="sr-only">{reference}</span>
-      </span>
-    );
   const letter = letterGrade(value, field);
   const tone = gradeColors[letter] ?? gradeColors.D;
   return (

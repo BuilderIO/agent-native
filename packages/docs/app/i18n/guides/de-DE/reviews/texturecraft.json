@@ -133,8 +133,8 @@
       "t": "Wir werten unbekannte Angaben als fehlend und berechnen den Wert zusätzlich noch einmal, wobei wir diese Zeilen auslassen. Den niedrigeren Wert zeigen wir nur, wenn die Note gleich bleibt und höchstens jede fünfte Zeile unbekannt ist."
     },
     "rev:texturecraft:method[6][0]": {
-      "h": "e72f22d66856",
-      "t": "Painter dient als Referenz für SPP-Dateien. Wir haben mit dem Befehlszeilenwerkzeug von TextureCraft 0.7.3 unter Linux getestet, ob sich 12 veröffentlichte Projekte öffnen lassen."
+      "h": "c0806870e001",
+      "t": "SPP ist das eigene Format von Painter, daher steht bei der Kompatibilität „Natives Format“. In die Gesamtnote fließt sie nicht ein. Wir haben mit dem Befehlszeilenwerkzeug von TextureCraft 0.7.3 unter Linux getestet, ob sich 12 veröffentlichte Projekte öffnen lassen."
     },
     "rev:texturecraft:method[7][0]": {
       "h": "a8350b2e33b7",

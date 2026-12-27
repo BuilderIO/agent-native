@@ -177,8 +177,8 @@
       "t": "O QCAD Community adicionou uma aba de página vazia a 14 das 18 cópias que salvou e tipos de linha não usados a 17. Todos os 12 desenhos que ficaram corretos nos dois apps tiveram as duas mudanças."
     },
     "rev:qcad:method[12][0]": {
-      "h": "2897d3d2e509",
-      "t": "O AutoCAD é a referência para seu próprio formato, então não o testamos separadamente. Ele recebe nota máxima em Geral."
+      "h": "d9e977e6fe57",
+      "t": "O AutoCAD é a referência para o próprio formato, por isso a compatibilidade aparece como “Formato nativo”. A nota geral não a considera."
     },
     "rev:qcad:method[13][0]": {
       "h": "d39937f04d71",

@@ -81,8 +81,8 @@
       "t": "**Manuelles Kürzen kann mühsam sein.** Eine Person, die ein ganzes Video bearbeitet hatte, fand die Timeline auf einem leistungsstarken Linux-Computer quälend langsam."
     },
     "rev:hyperframes:method[0][0]": {
-      "h": "b9f27fe36549",
-      "t": "After Effects ist der Maßstab für sein eigenes Format und wurde deshalb nicht separat getestet. Bei Gesamt erhält es die volle Punktzahl."
+      "h": "9312a55f2b27",
+      "t": "After Effects ist die Referenz für das eigene Format, daher steht bei der Kompatibilität „Natives Format“. In die Gesamtnote fließt sie nicht ein."
     },
     "rev:hyperframes:method[1][0]": {
       "h": "6b3274f4ce67",

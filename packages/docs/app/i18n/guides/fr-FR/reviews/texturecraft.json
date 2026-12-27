@@ -133,8 +133,8 @@
       "t": "Nous comptons les éléments inconnus comme absents, puis recalculons le score en les omettant. Nous affichons le score le plus bas uniquement si la lettre reste la même et si les éléments inconnus ne représentent pas plus d’un cinquième du total."
     },
     "rev:texturecraft:method[6][0]": {
-      "h": "e72f22d66856",
-      "t": "Painter sert de référence pour les fichiers SPP. Nous avons testé l’ouverture de 12 projets publiés avec l’outil en ligne de commande de TextureCraft 0.7.3 sur Linux."
+      "h": "c0806870e001",
+      "t": "SPP est le format propre à Painter : sa compatibilité indique donc « Format natif ». La note globale n’en tient pas compte. Nous avons testé l’ouverture de 12 projets publiés avec l’outil en ligne de commande de TextureCraft 0.7.3 sur Linux."
     },
     "rev:texturecraft:method[7][0]": {
       "h": "a8350b2e33b7",

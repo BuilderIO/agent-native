@@ -367,7 +367,7 @@ export function buildAlternativesPages(
       ];
       const coverage = gradeCoverage(products);
       const slug = locale === "en-US" ? guide?.slug : undefined;
-      const method = guideData(slug)?.method ?? report?.originalScores.standard;
+      const method = guideData(slug)?.method ?? products[0]?.cells[1]?.native;
       const original = originalGuide(slug);
       const words = slug ? alternativesGuide(slug) : undefined;
       const trial = slug ? comparisonTrial(slug) : undefined;

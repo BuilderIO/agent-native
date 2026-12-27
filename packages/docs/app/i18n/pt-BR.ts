@@ -4565,9 +4565,8 @@ const ptBR = {
     notYetGraded: "Ainda sem nota",
     noLongerAvailable: "Não está mais disponível",
     doesNotApply: "Não se aplica",
-    reference: "App de referência",
-    referenceNote:
-      "O app original é a referência de compatibilidade e recebe todos os pontos dessa categoria na nota geral. Como não testamos a compatibilidade dele separadamente, essa categoria não entra no percentual testado.",
+    native: "Formato nativo",
+    nativeNote: "É o formato do próprio {{app}}, então não há o que avaliar.",
     borderline: "no limite",
     borderlineNote:
       "{{column}} ({{app}}): Esta nota está no limite. A pontuação varia de {{low}} a {{high}} com uma rodada omitida.",
