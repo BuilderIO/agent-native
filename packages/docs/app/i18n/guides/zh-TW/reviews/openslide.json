@@ -93,8 +93,8 @@
       "t": "2026 年 12 月 23 日，我們在 PowerPoint for Mac 16.118 中試用了巨集、變更字型和列印講義。12 月 24 日，我們在其中加入圖片和圖表。Google 與 PowerPoint 的比較資料確認，使用者可以在 SharePoint 或 OneDrive 上共同編輯簡報。我們沒有親自嘗試。"
     },
     "rev:openslide:method[2][0]": {
-      "h": "8baa1ddd35dc",
-      "t": "我們找不到將 PowerPoint 檔案匯入 Open Slide 的方法，因此相容性給了零分，整體評價為 D。反方向，我們在 Chrome 中從 Agent-Native 版的 Open Slide 2.6.0 匯出三張文字投影片，並在 PowerPoint for Mac 16.118 中檢查文字順序與換行。我們沒有測試僅含圖片的匯出。另外，一份包含六張投影片的簡報，來自 Open Slide core 2.6.0 與 CLI 2.0.1，在 PowerPoint for Mac 16.118 中開啟時沒有出現修復提示。我們沒有檢查 Windows、動畫或影片。"
+      "h": "1bb809cb436c",
+      "t": "我們找不到將 PowerPoint 檔案匯入 Open Slide 的方法，因此相容性給了零分，整體評價為 C。反方向，我們在 Chrome 中從 Agent-Native 版的 Open Slide 2.6.0 匯出三張文字投影片，並在 PowerPoint for Mac 16.118 中檢查文字順序與換行。我們沒有測試僅含圖片的匯出。另外，一份包含六張投影片的簡報，來自 Open Slide core 2.6.0 與 CLI 2.0.1，在 PowerPoint for Mac 16.118 中開啟時沒有出現修復提示。我們沒有檢查 Windows、動畫或影片。"
     },
     "rev:openslide:method[3][0]": {
       "h": "d122444353f7",

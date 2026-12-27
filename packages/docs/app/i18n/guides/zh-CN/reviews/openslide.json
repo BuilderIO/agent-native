@@ -93,8 +93,8 @@
       "t": "2026 年 12 月 23 日，我们在 PowerPoint for Mac 16.118 中尝试了宏、更改字体和打印讲义。12 月 24 日，我们又在其中添加了图片和图表。Google 关于与 PowerPoint 对比的说明确认，用户可以在 SharePoint 或 OneDrive 上共同编辑演示文稿。我们没有亲自尝试这一点。"
     },
     "rev:openslide:method[2][0]": {
-      "h": "8baa1ddd35dc",
-      "t": "我们没有找到将 PowerPoint 文件导入 Open Slide 的方法，因此兼容性一项得分为零，总体评级为 D。反向测试中，我们在 Chrome 中用 Open Slide 2.6.0 的 Agent-Native 版本导出了三张文字幻灯片，并在 PowerPoint for Mac 16.118 中核查了文字顺序和换行情况。我们没有测试纯图片的导出。另外，一份由 Open Slide 核心版 2.6.0 和 CLI 2.0.1 生成的六页演示文稿，在 PowerPoint for Mac 16.118 中打开时没有出现修复提示。我们没有检查 Windows、动画或视频。"
+      "h": "1bb809cb436c",
+      "t": "我们没有找到将 PowerPoint 文件导入 Open Slide 的方法，因此兼容性一项得分为零，总体评级为 C。反向测试中，我们在 Chrome 中用 Open Slide 2.6.0 的 Agent-Native 版本导出了三张文字幻灯片，并在 PowerPoint for Mac 16.118 中核查了文字顺序和换行情况。我们没有测试纯图片的导出。另外，一份由 Open Slide 核心版 2.6.0 和 CLI 2.0.1 生成的六页演示文稿，在 PowerPoint for Mac 16.118 中打开时没有出现修复提示。我们没有检查 Windows、动画或视频。"
     },
     "rev:openslide:method[3][0]": {
       "h": "d122444353f7",

@@ -93,8 +93,8 @@
       "t": "Le 23 décembre 2026, nous avons testé les macros, le changement de police et l’impression de documents à distribuer dans PowerPoint pour Mac 16.118. Le 24 décembre, nous y avons ajouté une image et un graphique. La comparaison de Google avec PowerPoint confirme qu’il est possible de modifier une présentation à plusieurs sur SharePoint ou OneDrive. Nous ne l’avons pas testé nous-mêmes."
     },
     "rev:openslide:method[2][0]": {
-      "h": "8baa1ddd35dc",
-      "t": "Nous n'avons trouvé aucun moyen d'importer des fichiers PowerPoint dans Open Slide, nous lui avons donc attribué un zéro pour la compatibilité et un D au classement général. Dans l'autre sens, nous avons exporté trois diapositives de texte depuis la version Agent-Native d'Open Slide 2.6.0 dans Chrome et vérifié l'ordre du texte et les sauts de ligne dans PowerPoint pour Mac 16.118. Nous n'avons pas testé l'exportation d'images uniquement. Séparément, une présentation de six diapositives provenant d'Open Slide core 2.6.0 et de la CLI 2.0.1 s'est ouverte dans PowerPoint pour Mac 16.118 sans invite de réparation. Nous n'avons pas vérifié Windows, les animations ni la vidéo."
+      "h": "1bb809cb436c",
+      "t": "Nous n'avons trouvé aucun moyen d'importer des fichiers PowerPoint dans Open Slide, nous lui avons donc attribué un zéro pour la compatibilité et un C au classement général. Dans l'autre sens, nous avons exporté trois diapositives de texte depuis la version Agent-Native d'Open Slide 2.6.0 dans Chrome et vérifié l'ordre du texte et les sauts de ligne dans PowerPoint pour Mac 16.118. Nous n'avons pas testé l'exportation d'images uniquement. Séparément, une présentation de six diapositives provenant d'Open Slide core 2.6.0 et de la CLI 2.0.1 s'est ouverte dans PowerPoint pour Mac 16.118 sans invite de réparation. Nous n'avons pas vérifié Windows, les animations ni la vidéo."
     },
     "rev:openslide:method[3][0]": {
       "h": "d122444353f7",
