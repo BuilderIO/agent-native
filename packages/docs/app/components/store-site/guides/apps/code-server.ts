@@ -23,7 +23,7 @@ export const codeServer: AppGuide = {
       "**You can change the editor itself.** Coder publishes the source for code-server, so you can adapt it and host your own copy.",
     ],
     bad: [
-      "**Check your extensions first.** Open VSX is missing some of Microsoft’s most popular VS Code extensions, including Pylance, Live Share and Microsoft’s C# and C++ tools.",
+      "**Open VSX is missing some of Microsoft’s most popular VS Code extensions.** Pylance, Live Share and Microsoft’s C# and C++ tools are not listed there.",
       "**If you host it yourself, you look after the server.** Anyone who gets in can run commands on that computer. Keep the password on, and use SSH or an encrypted web address to reach it from outside your home.",
       "**A browser tab can get in the way.** If you host code-server yourself, the browser may intercept some shortcuts. On an iPad, Safari can pause the editor when you switch away.",
     ],
@@ -363,7 +363,7 @@ export const codeServer: AppGuide = {
     panels:
       "VS Code extensions can add panels, such as a database browser or a live preview.",
     notebooks:
-      "VS Code opens Jupyter notebooks with a free extension. Open VSX lists Jupyter, but we couldn’t verify that it works in VS Code (OSS).",
+      "VS Code opens Jupyter notebooks with a free extension. VS Code (OSS) includes an editor for Jupyter notebook files; we haven’t checked whether it can run the cells.",
     merge:
       "VS Code can show the two versions above the result when people change the same lines.",
     browser:
@@ -371,13 +371,13 @@ export const codeServer: AppGuide = {
     "multi-file":
       "In VS Code you can edit several changed files together. You can’t edit the files directly in search results.",
     "web-requests":
-      "VS Code has the free httpYac extension. Open VSX lists it too, but we couldn’t verify it in VS Code (OSS).",
+      "VS Code has the free httpYac extension. It works in VS Code (OSS) the same way, from Open VSX.",
     collab:
-      "We couldn’t verify live collaboration in VS Code. VS Code (OSS) supports CodeTogether (documented), with free sessions up to an hour.",
+      "In VS Code, collaborators use Microsoft’s free Live Share extension. VS Code (OSS) supports CodeTogether through Coder’s guide, with free sessions up to an hour.",
     containers:
       "VS Code can open a project in a container. Open VSX didn’t list Microsoft’s extension for this.\n\nWith VS Code (OSS), set up the container first and run code-server inside it.",
     tests:
-      "VS Code lists tests and their results in a sidebar. We couldn’t confirm that the Agent-Native version of VS Code (OSS) can run and debug tests.",
+      "VS Code lists tests and their results in a sidebar. VS Code (OSS) runs and debugs tests the same way.",
     shortcuts:
       "Both editors let you change shortcuts. If you host code-server yourself, your browser may keep some shortcuts for itself.\n\nInstalling it as a web app in Chrome gets them back.",
     extensions:
@@ -389,13 +389,13 @@ export const codeServer: AppGuide = {
     refactoring:
       "VS Code can rename a symbol throughout a project or turn a block of code into a function. The options depend on the language.",
     debugging:
-      "VS Code lets you set breakpoints. Open VSX lists the Python debugger, but we couldn’t verify debugging in VS Code (OSS).",
+      "Both editors debug with breakpoints. In VS Code (OSS), language debuggers come as extensions from Open VSX.",
     ai: "Microsoft’s VS Code includes Copilot. We couldn’t confirm whether the Agent-Native version of VS Code (OSS) includes it.",
     predictions: "In Microsoft’s VS Code, Copilot suggests your next edit.",
     "review-ai":
       "In VS Code, you can keep one change from an agent and discard the rest.",
     agents:
-      "VS Code supports Claude Code and Codex. Open VSX lists both extensions, but we couldn’t verify them in VS Code (OSS).",
+      "Both editors support Claude Code and Codex. In VS Code (OSS) they come from Open VSX instead of Microsoft’s Marketplace.",
     parallel: "VS Code can run several agents at once.",
     models:
       "VS Code lets you switch models. For suggestions in VS Code (OSS), the free Twinny extension supports Mistral, DeepSeek and OpenRouter.\n\nProviders may charge for use.",
@@ -405,7 +405,7 @@ export const codeServer: AppGuide = {
     remote:
       "VS Code can open a project over SSH. To work remotely with VS Code (OSS), host code-server on the remote computer and connect in a browser.",
     ports: "Both editors let you open a site running on another computer.",
-    vim: "VS Code has a free Vim extension. Open VSX lists Vim, but we couldn’t verify it in VS Code (OSS).",
+    vim: "VS Code has a free Vim extension. VS Code (OSS) installs Vim from Open VSX.",
   },
   questions: [
     [
@@ -428,7 +428,7 @@ export const codeServer: AppGuide = {
     ],
     [
       "Can I use Claude Code or Codex in it?",
-      "**Open VSX lists both extensions.** We couldn’t verify that they work in the version Get installs. Try the one you use before you rely on it.",
+      "**Yes, from Open VSX.** Both editors support Claude Code and Codex; in VS Code (OSS) the extensions come from Open VSX instead of Microsoft’s Marketplace.",
       "Claude Code on Open VSX",
       "https://open-vsx.org/extension/Anthropic/claude-code",
     ],

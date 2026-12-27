@@ -119,7 +119,7 @@ export const finderAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**Its ZIPs leave out linked files, and we saw no message.** These links point to other files or folders. Without them, an app or a code project can stop working.",
-          "**Check the destination after a move.** Dragging worked in our tests. You can also copy files to the other pane from the menu.",
+          "**Dragging between panes worked in our tests.** You can also copy files to the other pane from the menu.",
           "**Return does something different.** RustyFiles’ Mac keyboard shortcuts list Return for opening a file. In Finder it starts a rename.",
         ],
         quotes: [

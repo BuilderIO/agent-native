@@ -112,7 +112,7 @@ export const cursorAlternatives: AlternativesGuide = {
         intro:
           "**VS Code (OSS) is the easiest move for your hands and your extensions**, but plan to add your own AI tools rather than expect Cursor’s.",
         good: [
-          "**The extension catalog is familiar.** Cursor and code-server both use Open VSX, so look for your extensions there first. Check that they work in VS Code (OSS) before you switch.",
+          "**The extension catalog is familiar.** Cursor and code-server both use Open VSX, and an extension listed there may still not work in VS Code (OSS).",
           "**You can bring your own AI account for suggestions** through the free Twinny extension.",
           "**You can work from a tablet if you host code-server yourself.** One developer used an iPad and keyboard on a long bus commute.",
         ],
@@ -274,7 +274,7 @@ export const cursorAlternatives: AlternativesGuide = {
     heading: "Can you bring your setup and extensions with you?",
     table: {
       takeaway:
-        "**Check extensions in Open VSX first,** and keep the old editor until your tools match.",
+        "**Open VSX does not list every Microsoft extension.** Pylance, Live Share and Microsoft’s C# and C++ tools are missing there.",
       columns: ["Settings and shortcuts", "Extensions", "What to expect"],
       rows: [
         {
