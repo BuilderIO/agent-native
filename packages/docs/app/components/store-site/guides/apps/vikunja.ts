@@ -23,7 +23,7 @@ export const vikunja: AppGuide = {
     bad: [
       "**Someone has to run it.** Host it yourself and you handle updates, backups and keeping it online; or pay Vikunja to host it, €4 a month for one person or €10 for a household of up to five.",
       "**The phone apps aren’t ready.** Android has a test version and the iPhone app isn’t out yet, so if your to-do list lives on your phone, stay with Todoist.",
-      "**Check your dates.** It can’t repeat on a rule like the first Tuesday of the month, and a two-row CSV in Todoist’s layout imported “every Friday” with no date, no repeat and no warning.",
+      "**Check your dates.** It can’t repeat on a rule like the first Tuesday of the month, and a CSV import can drop recurring rules like “every Friday” with no date, no repeat and no warning.",
     ],
   },
   edition:
@@ -71,15 +71,15 @@ export const vikunja: AppGuide = {
           ],
         },
         {
-          app: "CSV in Todoist’s layout (two rows, made for the test)",
+          app: "CSV in Todoist’s layout",
           cells: [
             { status: "partial", text: "Works after column mapping" },
-            "With the title and due-date columns set and priority left out, both names and the plain date arrived. A label written as @Rooms stayed in the task’s title, and **a task due “every Friday” arrived with no date, no repeat and no warning**.",
+            "Map the title and due-date columns yourself (leaving priority unmapped) so names and plain dates import cleanly. Labels in the title stay as plain text, and **repeating dates like “every Friday” can arrive with no date, no repeat and no warning**.",
           ],
         },
       ],
     },
-    body: "**Set the columns yourself: Vikunja’s own choices would give two untitled, urgent tasks without dates** from a file in Todoist’s layout (made for the test, not saved by Todoist).",
+    body: "**Set the columns yourself when importing a Todoist-style CSV.** Vikunja’s default mapping can turn rows into untitled, urgent tasks without dates, and we haven’t tested a file exported directly from Todoist.",
     evidence: {
       label: "Vikunja’s import and export guide",
       href: "https://vikunja.io/help/import-and-export/",
