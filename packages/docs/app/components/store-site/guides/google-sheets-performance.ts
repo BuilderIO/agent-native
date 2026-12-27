@@ -95,6 +95,9 @@ export const univerCalcLinuxTrial: Trial = {
   ],
 };
 
+const sheetsSummary =
+  "**GridCraft recalculated 120,000 rows in 2.1 seconds, and Google Sheets took 6.2.** Google Sheets was faster at the other two jobs. It pasted 60,000 rows in 2.1 seconds against 3, and sorted the workbook in 2.3 seconds against 5.5.";
+
 export const googleSheetsTrial: Trial = {
   fullGroup: true,
   platform: "mac",
@@ -114,8 +117,7 @@ export const googleSheetsTrial: Trial = {
     GridCraft:
       "GridCraft’s web edition earned a C in this test against Google Sheets. The table shows its Mac app’s grade from our Excel test.",
   },
-  summary:
-    "**GridCraft recalculated 120,000 rows in 2.1 seconds, and Google Sheets took 6.2.** Google Sheets was faster at the other two jobs. It pasted 60,000 rows in 2.1 seconds against 3, and sorted the workbook in 2.3 seconds against 5.5.",
+  summary: sheetsSummary,
   method:
     "December 27, 2026 · We used the same Excel workbook in both apps, with 120,000 rows, 12 columns and formulas in five of them. Google Sheets opened it as an Excel file, without converting it to its own format. We didn’t test a sheet in Google’s format. Both apps ran in Chrome 159.0.8154.113 on one Mac with an M4 chip, 16 GB of memory and macOS 26.6.2. Google Sheets worked online. GridCraft web 0.20.0 ran from a copy on that Mac.\n\nFor recalculating, we changed one exchange rate. We pasted 60,000 rows into a new sheet and sorted all 120,000 by three columns. We used clicks and keys in Google Sheets, but a script gave GridCraft its commands directly, so GridCraft’s times leave out menus. We stopped at the last large change in the cells and checked every result.\n\nWe used the middle time for each job. Google Sheets went first in rounds 1, 3 and 4, and GridCraft in rounds 2 and 5. We added two rounds for recalculating because Google’s first three times ranged from 5.6 to 12.4 seconds. We don’t know why one took 12.4. Google’s times include its servers and our connection, which measured about 800 Mbps after round 3.\n\nGoogle Sheets once sorted by the wrong columns because our setup had failed, so we left that time out and repeated the sort. We planned to time a filter too, but it failed twice in practice and we timed pasting instead. With a 30,000-row workbook, GridCraft finished in under a second, so we chose the larger one.",
   source:
