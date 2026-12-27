@@ -1,13 +1,12 @@
 import type { Trial } from "../store-fieldwork";
 
 const summary =
-  "**Super Productivity opened the project in 1.2 seconds, compared with 2.8 for Vikunja.** Reloading took about 2 seconds in Super Productivity and 2.8 in Vikunja. Once the project was open, the eight searches took about 1.8 seconds in total in either app. Todoist limits each project to 300 open tasks, so we couldn’t include it.";
+  "**Super Productivity opens and reloads a large project noticeably faster than Vikunja.** Once the project is open, searching feels equally quick in both; Todoist caps projects at 300 open tasks, so it isn’t in these timings.";
 const note =
-  "We opened and reloaded a project with 3,000 made-up tasks and searched for eight of them in headless Chrome on the same Mac, with Vikunja’s server running on that Mac.";
+  "Timed on a 3,000-task project (opening, reloading and searching), with Vikunja’s server running locally.";
 const scope = "Median of three rounds · December 26, 2026";
 const method =
-  note +
-  " We used Super Productivity 20.3.2 and Vikunja 2.9.1. We ran three rounds, switching which app went first. We timed each search from the last keystroke until the right task appeared and the page responded. We added the eight waits, allowing a tenth of a second per search before deducting points.";
+  "We opened and reloaded a project with 3,000 made-up tasks and searched for eight of them in headless Chrome on the same Mac, with Vikunja’s server running on that Mac. We used Super Productivity 20.3.2 and Vikunja 2.9.1. We ran three rounds, switching which app went first. We timed each search from the last keystroke until the right task appeared and the page responded. We added the eight waits, allowing a tenth of a second per search before deducting points.";
 const limits =
   "Vikunja displayed 50 tasks at a time. Super Productivity drew all 3,000 rows. We used the first picture that stayed unchanged. Counting from when the titles were readable gave Vikunja 59 points instead of 70, still a C. These times exclude starting the apps and don’t tell you how long a remote server would take to respond.";
 
