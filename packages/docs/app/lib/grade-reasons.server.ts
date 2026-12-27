@@ -43,7 +43,7 @@ export const gradeReasons: Partial<
     "Adobe After Effects": {
       Development: {
         sentence:
-          "Adobe’s public feature list dates After Effects updates in January, April, June and September 2026 but was last changed in September, so we can’t count the full year.",
+          "We confirmed After Effects updates in five months: January, April, June, September and November 2026. We couldn’t find release dates for the other seven.",
         status: "No public record",
       },
     },
@@ -199,7 +199,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "In our first three rounds, Concat’s times for opening a project and importing clips varied too much. We’re running two more rounds before we grade its speed.",
+          "Concat’s times for opening a project and importing clips varied too much in our first three rounds, so we ran two more. All five are done, and we’re checking the results before we grade its speed.",
         status: "Not graded",
       },
       "User feedback": {
@@ -499,7 +499,7 @@ export const gradeReasons: Partial<
       },
       Development: {
         sentence:
-          "Apple’s security updates give dates for macOS, but they don’t tell us when Finder changed.",
+          "We confirmed Finder updates in three months and none in four others. We couldn’t tell whether Finder changed in the remaining five.",
         status: "No public record",
       },
     },
@@ -1266,7 +1266,7 @@ export const gradeReasons: Partial<
     "Premiere Pro": {
       Development: {
         sentence:
-          "Adobe’s public developer notes list new Premiere versions without release dates, so we can’t count its monthly updates.",
+          "We confirmed Premiere Pro updates in five months: January, April, June, September and November 2026. We couldn’t find release dates for the other seven.",
         status: "No public record",
       },
       Performance: {
@@ -1793,7 +1793,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "CapCut has a speed grade in our CapCut comparison. We’ll compare the two here after two more rounds with Concat, because its times varied too much in the first three.",
+          "CapCut has a speed grade in our CapCut comparison. We’ll compare the two here once we’ve checked the results of all five Concat rounds.",
         status: "Not compared",
       },
     },
@@ -1805,7 +1805,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "In our first three rounds, Concat’s times for opening a project and importing clips varied too much. We’re running two more rounds before we grade its speed.",
+          "Concat’s times for opening a project and importing clips varied too much in our first three rounds, so we ran two more. All five are done, and we’re checking the results before we grade its speed.",
         status: "Not graded",
       },
       "User feedback": {
@@ -1888,7 +1888,7 @@ export const gradeReasons: Partial<
     "Adobe After Effects": {
       Development: {
         sentence:
-          "Adobe’s public feature list dates After Effects updates in January, April, June and September 2026 but was last changed in September, so we can’t count the full year.",
+          "We confirmed After Effects updates in five months: January, April, June, September and November 2026. We couldn’t find release dates for the other seven.",
         status: "No public record",
       },
     },
@@ -1941,7 +1941,7 @@ export const gradeReasons: Partial<
     "Premiere Pro": {
       Development: {
         sentence:
-          "Adobe’s public developer notes list new Premiere versions without release dates, so we can’t count its monthly updates.",
+          "We confirmed Premiere Pro updates in five months: January, April, June, September and November 2026. We couldn’t find release dates for the other seven.",
         status: "No public record",
       },
       Performance: {
@@ -2034,7 +2034,7 @@ export const gradeReasons: Partial<
     "Adobe After Effects": {
       Development: {
         sentence:
-          "Adobe’s public feature list dates After Effects updates in January, April, June and September 2026 but was last changed in September, so we can’t count the full year.",
+          "We confirmed After Effects updates in five months: January, April, June, September and November 2026. We couldn’t find release dates for the other seven.",
         status: "No public record",
       },
       Performance: {
@@ -2098,7 +2098,7 @@ export const gradeReasons: Partial<
     "Premiere Pro": {
       Development: {
         sentence:
-          "Adobe’s public developer notes list new Premiere versions without release dates, so we can’t count its monthly updates.",
+          "We confirmed Premiere Pro updates in five months: January, April, June, September and November 2026. We couldn’t find release dates for the other seven.",
         status: "No public record",
       },
       Performance: {
@@ -2526,7 +2526,7 @@ export const gradeReasons: Partial<
       },
       Development: {
         sentence:
-          "Apple’s security updates give dates for macOS, but they don’t tell us when Finder changed.",
+          "We confirmed Finder updates in three months and none in four others. We couldn’t tell whether Finder changed in the remaining five.",
         status: "No public record",
       },
     },
@@ -2547,7 +2547,7 @@ export const gradeReasons: Partial<
     "Premiere Pro": {
       Development: {
         sentence:
-          "Adobe’s public developer notes list new Premiere versions without release dates, so we can’t count its monthly updates.",
+          "We confirmed Premiere Pro updates in five months: January, April, June, September and November 2026. We couldn’t find release dates for the other seven.",
         status: "No public record",
       },
       Performance: {
