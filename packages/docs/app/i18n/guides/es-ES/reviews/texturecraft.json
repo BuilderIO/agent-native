@@ -257,12 +257,8 @@
       "t": "¿Puedo pintar a mano sobre el modelo?"
     },
     "rev:texturecraft:story:painting-by-hand.body": {
-      "h": "5ae344f504d9",
-      "t": "**Bueno para colocar marcas en la textura plana, aunque no hemos probado una tableta gráfica.** Puedes pintar sobre la textura plana y ver dónde cae el trazo en el modelo.\n\nUna marca que pintamos sobre la textura plana llegó hasta los mapas de color y rugosidad exportados. TextureCraft también describe pintar a través de costuras directamente sobre el modelo sin marcar el reverso.\n\n**El soporte de lápiz es más nuevo que el de Painter.** Las notas de versión de TextureCraft describen soporte de presión en Mac y Linux, pero su guía lo descarta en navegadores de escritorio.\n\nUna persona dice que es difícil cambiar el tamaño del pincel con un lápiz sin cambiar también la dureza. Adobe documenta la presión para tamaño y flujo en Painter.\n\nNo hemos probado una tableta en ninguna de las dos apps."
-    },
-    "rev:texturecraft:story:painting-by-hand.img[0].alt": {
-      "h": "cf92c8009750",
-      "t": "Una flor roja y verde dibujada con ceras en un lateral de un televisor, en TextureCraft"
+      "h": "8d4f7e8152d0",
+      "t": "**Bueno para colocar marcas en la textura plana, aunque no hemos probado una tableta gráfica.** Puedes pintar sobre la textura plana y ver dónde cae el trazo en el modelo. También funciona al revés. Este trazo sobre una esfera aparece en su textura plana.\n\nUna marca que pintamos sobre la textura plana llegó hasta los mapas de color y rugosidad exportados. TextureCraft también describe pintar a través de costuras directamente sobre el modelo sin marcar el reverso.\n\n**El soporte de lápiz es más nuevo que el de Painter.** Las notas de versión de TextureCraft describen soporte de presión en Mac y Linux, pero su guía lo descarta en navegadores de escritorio.\n\nUna persona dice que es difícil cambiar el tamaño del pincel con un lápiz sin cambiar también la dureza. Adobe documenta la presión para tamaño y flujo en Painter.\n\nNo hemos probado una tableta en ninguna de las dos apps."
     },
     "rev:texturecraft:story:game-textures.heading": {
       "h": "41bedfd6f5cf",
@@ -495,6 +491,10 @@
     "gr:reviews/texturecraft:TextureCraft:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "Muy pocos informes"
+    },
+    "rev:texturecraft:story:painting-by-hand.clip.alt": {
+      "h": "2089e8acb3db",
+      "t": "TextureCraft con una esfera blanca lisa a la izquierda y su textura plana en blanco a la derecha. El puntero pinta un trazo ancho rojo oscuro sobre la esfera, que también aparece en la textura plana, y luego se deshace el trazo."
     }
   }
 }
