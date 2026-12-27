@@ -79,23 +79,11 @@ export const gradeReasons: Partial<
         status: "Too few reports",
       },
     },
-    PostHog: {
-      Performance: {
-        sentence:
-          "We timed PostHog and Umami on Linux. Only two tasks took long enough to count. We need three for a speed grade.",
-        status: "Not graded",
-      },
-    },
     Umami: {
       Compatibility: {
         sentence:
           "We haven’t tested how well past events, charts and settings move between these tools.",
         status: "Not tested",
-      },
-      Performance: {
-        sentence:
-          "We timed PostHog and Umami on Linux. Only two tasks took long enough to count. We need three for a speed grade.",
-        status: "Not graded",
       },
       "User feedback": {
         sentence:
@@ -2465,20 +2453,6 @@ export const gradeReasons: Partial<
         sentence:
           "We couldn’t verify the 10 firsthand opinions about Amplitude needed for a user feedback grade.",
         status: "Too few reports",
-      },
-    },
-    PostHog: {
-      Performance: {
-        sentence:
-          "We timed PostHog and Umami on Linux. Only two tasks took long enough to count. We need three for a speed grade.",
-        status: "Not graded",
-      },
-    },
-    Umami: {
-      Performance: {
-        sentence:
-          "We timed PostHog and Umami on Linux. Only two tasks took long enough to count. We need three for a speed grade.",
-        status: "Not graded",
       },
     },
   },
