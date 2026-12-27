@@ -24,7 +24,7 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
       "Filter an account down to payments and deposits that may have been entered twice.",
     heading: "Decide which entry to keep", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "In the clip, Harbor Market shows up twice for 42.50 on the same day. That could be a repeat or two real visits, so check your receipts or bank statement before you delete one. The mod never merges or deletes anything. Remove the filter to see the whole account again.",
+      "In the clip, Harbor Market shows up twice for 42.50 on the same day. The filter is a snapshot, so run the check again after an edit. Nothing is merged or deleted.",
   },
   "code-server-modern-workbench": {
     intro:
