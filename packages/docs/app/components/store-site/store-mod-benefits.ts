@@ -731,7 +731,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "Opacity and blend modes are preserved, and hidden or locked layers, linked styles, color variables and gradients are skipped.",
     ],
     howTo:
-      "Select the frame you want to clean up and choose Edit → Merge shades. Review the groups, then click Merge shades. Escape cancels.",
+      "Select the frame you want to clean up and choose Edit → Merge shades. Review the groups before clicking Merge shades: a pale background can turn the same color as the cards on top of it, erasing their edges. Leave a group unchecked to keep it as it is, and Escape cancels.",
   },
   "figcraft-simulate-colorblindness": {
     intro:
