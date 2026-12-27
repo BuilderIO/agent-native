@@ -9,8 +9,8 @@
       "t": "2026 年 12 月審閱 · 早期 alpha"
     },
     "rev:photocraft:intro": {
-      "h": "35dab5d9de52",
-      "t": "PhotoCraft 是免費的圖層照片與圖形編輯器。**您能把 PSD 交還給客戶嗎**，並保留文字、去背圖層和效果，方便對方繼續修改？"
+      "h": "8b5081f0210a",
+      "t": "**您能將 PSD 交還給客戶**，讓文字、去背圖和效果都準備好，方便進行下一次修改嗎？"
     },
     "rev:photocraft:choice": {
       "h": "8b24839d118a",
@@ -61,8 +61,8 @@
       "t": "PhotoCraft 將 Photoshop 的版面、快捷鍵和 PSD 工作流程帶進免費的早期 alpha 編輯器，但沒有 Photoshop 外掛程式、Generative Fill 或乾淨俐落的一鍵去背功能。"
     },
     "rev:photocraft:v.intro": {
-      "h": "35dab5d9de52",
-      "t": "PhotoCraft 是免費的圖層照片與圖形編輯器。**您能把 PSD 交還給客戶嗎**，並保留文字、去背圖層和效果，方便對方繼續修改？"
+      "h": "8b5081f0210a",
+      "t": "**您能將 PSD 交還給客戶**，讓文字、去背圖和效果都準備好，方便進行下一次修改嗎？"
     },
     "rev:photocraft:v.good[0]": {
       "h": "a7d9f876dda5",
@@ -129,8 +129,8 @@
       "t": "Photoshop 中柔和波浪上方平滑的迴圈"
     },
     "rev:photocraft:perf": {
-      "h": "82bfc4e4e2fe",
-      "t": "**在 Mac 上，Compositor 三項工作都比較快**，匯出完整尺寸 PNG 時差距最明顯（約 1.6 秒，PhotoCraft 則是 3.3 秒）。開啟 604 MB PSD 的速度差距較小（約 2.6 秒，PhotoCraft 則是 3.1 秒），儲存含圖層 PSD 的速度更接近（約 3.9 秒，PhotoCraft 則是 4.2 秒）。\n\nPhotoCraft 得分 74.66，略低於 B（75），因此不必太在意這一點點分數差距。在 Compositor 中，我們的計時器判定圖片已就緒時，開啟對話框的淡淡殘影還在消退。它的開啟時間可能少算了約 53 ms，因此 PhotoCraft 的評等也可能是 B。兩款編輯器都完整保留了 PNG、PSD 預覽和三個點陣圖層中的每個像素。這些都是簡單的圖片圖層，因此測試無法說明文字、遮色片或效果是否仍可編輯。我們還沒計時 Photoshop；預演時無法確認它的視窗是否在最前面，因此正式計時尚未開始。"
+      "h": "d0aa3c5b962d",
+      "t": "**在 Mac 上，Compositor 三項工作都比較快**，匯出完整尺寸 PNG 時差距最明顯（約 1.6 秒，PhotoCraft 約 3.3 秒）。開啟 604 MB PSD 的速度差距較小（約 2.6 秒，PhotoCraft 約 3.1 秒），儲存含圖層的 PSD 差距更小（約 3.9 秒，PhotoCraft 約 4.2 秒）。\n\nPhotoCraft 得分為 74.66，略低於 B（75），所以不必太在意字母評等的差距。在 Compositor 中，計時器判定圖片已就緒時，開啟對話框的淡淡殘影仍在消退。它的開啟時間可能最多短了約 53 ms，這樣一來，PhotoCraft 的評等可能會是 B。\n\n兩款編輯器都完整保留了 PNG、PSD 預覽圖和全部三個點陣圖圖層中的每個像素。這些都是簡單的影像圖層，因此這項測試無法說明文字、遮色片或效果是否仍可編輯。\n\n我們還沒完成 Photoshop 在這項比較中的計時。"
     },
     "rev:photocraft:method[0][0]": {
       "h": "36e156d1f184",
@@ -373,14 +373,30 @@
       "t": "是一款免費的 beta 版外掛，表示只要使用近期的顯示卡或 Apple 晶片 Mac，就能做到這兩件事。我們尚未試用；它的指南列出的 PhotoCraft 版本最高只有 0.23。"
     },
     "rev:photocraft:story:removing-objects.credit[0]": {
-      "h": "94d6a11f3fd4",
-      "t": "European Space Agency、NASA 和 J. Hester（Arizona State University）"
+      "h": "3198150cc692",
+      "t": "Pablo Garcia Saldaña"
     },
     "rev:photocraft:story:removing-objects.credit[1]": {
       "h": "d03502c43d74",
       "t": "，"
     },
     "rev:photocraft:story:removing-objects.credit[2]": {
+      "h": "5ff11ab00565",
+      "t": "CC0 1.0"
+    },
+    "rev:photocraft:story:removing-objects.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:photocraft:story:removing-objects.credit[4]": {
+      "h": "94d6a11f3fd4",
+      "t": "European Space Agency, NASA, and J. Hester (Arizona State University)"
+    },
+    "rev:photocraft:story:removing-objects.credit[5]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:photocraft:story:removing-objects.credit[6]": {
       "h": "c46701fbec13",
       "t": "CC BY 4.0"
     },
@@ -569,16 +585,16 @@
       "t": "適合繪圖和數位繪畫"
     },
     "orig:photoshop:perf.summary": {
-      "h": "82bfc4e4e2fe",
-      "t": "**在 Mac 上，Compositor 的三項工作都比較快**，差距最明顯的是匯出全尺寸 PNG（約 1.6 秒，PhotoCraft 則為 3.3 秒）。開啟 604 MB PSD 的速度差距較小（約 2.6 秒，PhotoCraft 為 3.1 秒），儲存分層 PSD 的差距更小（約 3.9 秒，PhotoCraft 為 4.2 秒）。\n\nPhotoCraft 得分為 74.66，略低於 B（75），所以別太在意字母評級的差距。在 Compositor 中，計時器判定圖片已就緒時，開啟對話方塊的淡淡殘影還在消退。它的開啟時間可能短估了約 53 ms，而 PhotoCraft 的評級也可能因此達到 B。兩款編輯器都完整保留了 PNG、PSD 預覽和全部三個點陣圖層中的每個像素。這些都是簡單的圖片圖層，因此這項測試無法說明文字、遮色片或效果是否仍可編輯。我們還沒測 Photoshop 的時間；演練時無法確認它的視窗是否在最前面，因此計時測試尚未開始。"
+      "h": "d0aa3c5b962d",
+      "t": "**在 Mac 上，Compositor 三項工作都比較快**，匯出完整尺寸 PNG 時差距最明顯（約 1.6 秒，PhotoCraft 約 3.3 秒）。開啟 604 MB PSD 的速度差距較小（約 2.6 秒，PhotoCraft 約 3.1 秒），儲存含圖層的 PSD 差距更小（約 3.9 秒，PhotoCraft 約 4.2 秒）。\n\nPhotoCraft 得分為 74.66，略低於 B（75），所以不必太在意字母評等的差距。在 Compositor 中，計時器判定圖片已就緒時，開啟對話框的淡淡殘影仍在消退。它的開啟時間可能最多短了約 53 ms，這樣一來，PhotoCraft 的評等可能會是 B。\n\n兩款編輯器都完整保留了 PNG、PSD 預覽圖和全部三個點陣圖圖層中的每個像素。這些都是簡單的影像圖層，因此這項測試無法說明文字、遮色片或效果是否仍可編輯。\n\n我們還沒完成 Photoshop 在這項比較中的計時。"
     },
     "orig:photoshop:perf.scope": {
       "h": "548f7bbb1897",
       "t": "一個 604 MB、三層 PSD 檔案的三項工作，中位時間，每項各測三輪 · 2026 年 12 月 26 日"
     },
     "orig:photoshop:perf.method": {
-      "h": "2ce38c780ded",
-      "t": "2026 年 12 月 26 日，我們在同一台 Mac mini（M4、10 核心、16 GB 記憶體、macOS 26.6.2、1920 × 1080 顯示器）上，將 Compositor 1.9.5 (build 91) 作為 Mac App 執行，並在 Google Chrome 159.0.8154.113 中執行網頁版 PhotoCraft 0.24.6。兩個 App 在同一台 Mac 上分別執行於獨立工作階段，並非交替測試。我們尚未測量 Compositor 2.1.1 的時間；本頁部分功能檢查使用的是這個版本。練習後，每個 App 都以未壓縮的合成 8192 × 6144 RGB PSD（604 MB）進行 3 輪計時測試，檔案包含 3 個不透明的 8 位元點陣圖層；每項工作的時間取中間值。每輪 PhotoCraft 測試前，我們都將 Folder 視窗設為相同的起始狀態。開啟檔案的計時從在選擇器中確認檔案開始，到畫布最後一次可見重繪完成，並點選中間圖層確認編輯器有回應為止，其中也包含 PhotoCraft 的記憶體確認提示。在 Compositor 中，計時器將圖片計為就緒時，開啟對話框的淡淡影像還在消退。它的開啟時間可能最多短了約 53 ms，而 PhotoCraft 的評級屆時可能會是 B。PNG 匯出和含圖層 PSD 儲存的計時從執行指令開始，到檔案最後一次變更為止，不包含輸入路徑和 5 秒穩定性檢查。我們親自檢查了每張完成的圖片，之後才查看測試時間，並驗證 PNG 的每個像素、PSD 預覽及全部 3 個圖層。我們尚未測量 Photoshop。在預演時，我們無法確認 Photoshop 視窗是否位於最前方，因此尚未開始計時測試。"
+      "h": "633b1551962e",
+      "t": "2026 年 12 月 26 日，我們在同一台 Mac mini（M4、10 核心、16 GB 記憶體、macOS 26.6.2、1920 × 1080 顯示器）上，以 Mac 應用程式執行 Compositor 1.9.5 (build 91)，並在 Google Chrome 159.0.8154.113 中使用網頁版 PhotoCraft 0.24.6。兩款應用程式都在同一台 Mac 上離線執行，各自使用獨立工作階段，並非交替執行。我們尚未測試 Compositor 2.1.1 的速度；本頁部分功能檢查使用的是這個版本。練習後，每款應用程式各測試三輪，使用一個合成且未壓縮的 8192 × 6144 RGB PSD（604 MB），內含三個不透明的 8 位元點陣圖圖層；各項工作的中間時間作為結果。每輪 PhotoCraft 測試前，我們都將 Folder 視窗設為相同的起始狀態。開啟檔案的計時從在檔案選擇器中確認檔案開始，到畫布最後一次可見重繪完成，並點選中間圖層確認編輯器有回應為止；也包含 PhotoCraft 的記憶體確認提示。在 Compositor 中，計時器判定圖片已就緒時，開啟對話框的淡淡殘影仍在消退。它的開啟時間可能最多短了約 53 ms，這樣一來，PhotoCraft 的評等可能會是 B。PNG 匯出和含圖層 PSD 儲存的計時，從執行指令開始到檔案最後一次變更為止，不包含輸入路徑和五秒穩定性檢查。我們親自檢查了每張完成的圖片，才查看計時結果，並確認 PNG、PSD 預覽圖和全部三個圖層中的每個像素都正確無誤。我們還沒完成 Photoshop 在這項比較中的計時。"
     },
     "orig:photoshop:perf.limits": {
       "h": "98038099b289",
@@ -736,9 +752,21 @@
       "h": "005e74d618b4",
       "t": "在 PhotoCraft 中以粗糙、重複的岩石圖樣覆蓋巴士"
     },
+    "orig:photoshop:st:compositor-removing-objects.credit[0]": {
+      "h": "3198150cc692",
+      "t": "Pablo Garcia Saldaña"
+    },
+    "orig:photoshop:st:compositor-removing-objects.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:photoshop:st:compositor-removing-objects.credit[2]": {
+      "h": "5ff11ab00565",
+      "t": "CC0 1.0"
+    },
     "gr:reviews/photocraft:Adobe Photoshop:Performance.s": {
-      "h": "d0cc62867682",
-      "t": "我們還沒測 Photoshop 的時間。演練時無法確認它的視窗是否在最前面，因此計時測試尚未開始。"
+      "h": "aed4a2a5c83d",
+      "t": "我們還沒完成 Photoshop 在這項比較中的計時。"
     },
     "gr:reviews/photocraft:Adobe Photoshop:Performance.st": {
       "h": "51e3a01219f2",
