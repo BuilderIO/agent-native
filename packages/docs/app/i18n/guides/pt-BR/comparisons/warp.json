@@ -133,8 +133,8 @@
       "t": "Ghostty com uma caixa de pesquisa para reftable, uma de quatro correspondências destacada em laranja e o resto em amarelo"
     },
     "alt:warp:app:ghostty.slides[1].alt": {
-      "h": "6bc431f42149",
-      "t": "Ghostty com uma lista de arquivos de porto e três checagens aprovadas. A janela se divide em duas, com um prompt novo à direita. Então o lado direito fecha."
+      "h": "9d542298efef",
+      "t": "Ghostty com uma lista de arquivos do projeto e três verificações aprovadas. A janela se divide em duas, o git status é executado na direita, o divisor alarga e volta, e então o painel direito fecha."
     },
     "alt:warp:app:ghostty.slides[2].alt": {
       "h": "655e7d347a56",
@@ -721,8 +721,8 @@
       "t": "Lobsters, 2026"
     },
     "alt:warp:app:ghostty.slides[1].clip.alt": {
-      "h": "6bc431f42149",
-      "t": "Ghostty com uma lista de arquivos de porto e três checagens aprovadas. A janela se divide em duas, com um prompt novo à direita. Então o lado direito fecha."
+      "h": "9d542298efef",
+      "t": "Ghostty com uma lista de arquivos do projeto e três verificações aprovadas. A janela se divide em duas, o git status é executado na direita, o divisor alarga e volta, e então o painel direito fecha."
     }
   }
 }

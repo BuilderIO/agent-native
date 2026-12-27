@@ -673,12 +673,12 @@
       "t": "ein vertikales Projekt, mit einem breiten Clip, der vergrößert wurde, um es auszufüllen"
     },
     "rev:shotcut:story:timeline-and-filters.b[5].img[1].alt": {
-      "h": "d09c46d31616",
-      "t": "Shotcut 26.11.15 unter macOS zeigt eine mit Farbkorrektur versehene Titelkarte mit Küstenlinie auf der Timeline und einen abgeschlossenen Export, geprüft im Jobs-Panel"
+      "h": "74c42656f29b",
+      "t": "Shotcut 26.11.15 auf macOS mit einer Titelkarte einer Küstenlinie auf der Timeline und einem abgeschlossenen, im Jobs-Panel abgehakten Export"
     },
     "rev:shotcut:story:timeline-and-filters.b[5].img[1].detail": {
-      "h": "62ea870beeee",
-      "t": "abgeschlossener Export im Jobs-Panel"
+      "h": "e4e678b07706",
+      "t": "Separates Exportbeispiel"
     },
     "rev:shotcut:slides[2].alt": {
       "h": "a9a5ccad8bec",
@@ -699,6 +699,22 @@
     "rev:shotcut:slides[3].clip.alt": {
       "h": "f6c47879bae9",
       "t": "Shotcut 26.11.15 mit einem grünen Motion Tracker-Rahmen, der einem Surfer folgt, der in der Vorschau nach rechts auf einer Welle reitet, dann zum Anfang zurückspringt."
+    },
+    "rev:shotcut:story:timeline-and-filters.credit[8]": {
+      "h": "d60ddb743af1",
+      "t": "Joe Mabel"
+    },
+    "rev:shotcut:story:timeline-and-filters.credit[10]": {
+      "h": "47f00cd36f1a",
+      "t": "CC BY-SA 4.0"
+    },
+    "rev:shotcut:story:timeline-and-filters.credit[7]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:shotcut:story:timeline-and-filters.credit[9]": {
+      "h": "d03502c43d74",
+      "t": ", "
     }
   }
 }

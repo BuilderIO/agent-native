@@ -673,12 +673,12 @@
       "t": "مشروع عمودي، مع مقطع عريض مكبّر ليملأه"
     },
     "rev:shotcut:story:timeline-and-filters.b[5].img[1].alt": {
-      "h": "d09c46d31616",
-      "t": "Shotcut 26.11.15 على macOS يعرض بطاقة عنوان ساحلية مصححة الألوان على الخط الزمني وتصديرا مكتملا تم التحقق منه في لوحة Jobs"
+      "h": "74c42656f29b",
+      "t": "Shotcut 26.11.15 على نظام macOS يعرض بطاقة عنوان لخط ساحلي على الخط الزمني وتصديرا مكتملا تم التحقق منه في لوحة Jobs"
     },
     "rev:shotcut:story:timeline-and-filters.b[5].img[1].detail": {
-      "h": "62ea870beeee",
-      "t": "تصدير مكتمل في لوحة Jobs"
+      "h": "e4e678b07706",
+      "t": "مثال تصدير منفصل"
     },
     "rev:shotcut:slides[2].alt": {
       "h": "a9a5ccad8bec",
@@ -699,6 +699,22 @@
     "rev:shotcut:slides[3].clip.alt": {
       "h": "f6c47879bae9",
       "t": "Shotcut 26.11.15 مع مربع Motion Tracker الأخضر وهو يتتبع راكب أمواج يركب موجة متجهًا إلى اليمين عبر المعاينة، ثم يعود خطوة إلى البداية."
+    },
+    "rev:shotcut:story:timeline-and-filters.credit[8]": {
+      "h": "d60ddb743af1",
+      "t": "Joe Mabel"
+    },
+    "rev:shotcut:story:timeline-and-filters.credit[10]": {
+      "h": "47f00cd36f1a",
+      "t": "CC BY-SA 4.0"
+    },
+    "rev:shotcut:story:timeline-and-filters.credit[7]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:shotcut:story:timeline-and-filters.credit[9]": {
+      "h": "d03502c43d74",
+      "t": ", "
     }
   }
 }

@@ -673,12 +673,12 @@
       "t": "um projeto vertical, com um clipe horizontal ampliado para preenchê-lo"
     },
     "rev:shotcut:story:timeline-and-filters.b[5].img[1].alt": {
-      "h": "d09c46d31616",
-      "t": "Shotcut 26.11.15 no macOS mostrando um cartão de título com graduação de cor da costa na linha do tempo e uma exportação concluída verificada no painel Jobs"
+      "h": "74c42656f29b",
+      "t": "Shotcut 26.11.15 no macOS mostrando um cartão de título com o litoral na linha do tempo e uma exportação concluída marcada no painel Jobs"
     },
     "rev:shotcut:story:timeline-and-filters.b[5].img[1].detail": {
-      "h": "62ea870beeee",
-      "t": "exportação concluída no painel Jobs"
+      "h": "e4e678b07706",
+      "t": "Exemplo de exportação separado"
     },
     "rev:shotcut:slides[2].alt": {
       "h": "a9a5ccad8bec",
@@ -699,6 +699,22 @@
     "rev:shotcut:slides[3].clip.alt": {
       "h": "f6c47879bae9",
       "t": "Shotcut 26.11.15 com uma caixa verde do Motion Tracker acompanhando um surfista surfando uma onda para a direita na pré-visualização e depois retornando ao início."
+    },
+    "rev:shotcut:story:timeline-and-filters.credit[8]": {
+      "h": "d60ddb743af1",
+      "t": "Joe Mabel"
+    },
+    "rev:shotcut:story:timeline-and-filters.credit[10]": {
+      "h": "47f00cd36f1a",
+      "t": "CC BY-SA 4.0"
+    },
+    "rev:shotcut:story:timeline-and-filters.credit[7]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:shotcut:story:timeline-and-filters.credit[9]": {
+      "h": "d03502c43d74",
+      "t": ", "
     }
   }
 }

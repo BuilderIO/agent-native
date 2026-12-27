@@ -673,12 +673,12 @@
       "t": "一個直式專案，裡面有片段被放大填滿畫面"
     },
     "rev:shotcut:story:timeline-and-filters.b[5].img[1].alt": {
-      "h": "d09c46d31616",
-      "t": "macOS 版 Shotcut 26.11.15，時間軸上顯示已調色的海岸標題卡，並在 Jobs 面板中檢查已完成的匯出"
+      "h": "74c42656f29b",
+      "t": "在 macOS 上執行的 Shotcut 26.11.15，時間軸上顯示海岸線標題卡，Jobs 面板中已勾選完成的匯出項目"
     },
     "rev:shotcut:story:timeline-and-filters.b[5].img[1].detail": {
-      "h": "62ea870beeee",
-      "t": "Jobs 面板中已完成的匯出"
+      "h": "e4e678b07706",
+      "t": "個別匯出範例"
     },
     "rev:shotcut:slides[2].alt": {
       "h": "a9a5ccad8bec",
@@ -699,6 +699,22 @@
     "rev:shotcut:slides[3].clip.alt": {
       "h": "f6c47879bae9",
       "t": "Shotcut 26.11.15，綠色的 Motion Tracker 方框跟隨一名衝浪者在預覽畫面中向右乘浪滑行，然後退回起點。"
+    },
+    "rev:shotcut:story:timeline-and-filters.credit[8]": {
+      "h": "d60ddb743af1",
+      "t": "Joe Mabel"
+    },
+    "rev:shotcut:story:timeline-and-filters.credit[10]": {
+      "h": "47f00cd36f1a",
+      "t": "CC BY-SA 4.0"
+    },
+    "rev:shotcut:story:timeline-and-filters.credit[7]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:shotcut:story:timeline-and-filters.credit[9]": {
+      "h": "d03502c43d74",
+      "t": ", "
     }
   }
 }
