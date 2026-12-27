@@ -90,6 +90,8 @@ export const todoistAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/super-productivity/super-productivity-timer.png",
           alt: "Super Productivity's Today screen in the web app: the timer is running on Sketch the garden layout, showing 1m spent against its 30m estimate, and Working today reads 1m in the header",
+          caption:
+            "Sketch the garden layout has taken 1 minute so far, against a 30-minute estimate.",
           width: 1280,
           height: 320,
         },
