@@ -157,7 +157,7 @@ export const auditionAlternatives: AlternativesGuide = {
       unique:
         "**SoundCraft has a real mixing desk.** Send three voices to one shared reverb, group them on a single fader, and ride the level by hand while the app remembers every move.",
       good: "Each SoundCraft track takes a chain of effects, with a compressor, limiter, de-esser and reverb included. After each export it tells you how loud the show came out, and **software instruments can play along beside the narration**.",
-      bad: "**Record elsewhere first.** The edition Get installs can’t use a microphone, and SoundCraft has nothing that learns the sound of steady hiss and removes it. Its mix export also turned our mono recordings into quieter stereo ones.",
+      bad: "**Record elsewhere first.** The edition you install with Get can’t use a microphone, and SoundCraft has nothing that learns the sound of steady hiss and removes it. Its mix export also turned our mono recordings into quieter stereo ones.",
       slides: [
         clipSlide(soundcraftZoom),
         {
@@ -181,7 +181,7 @@ export const auditionAlternatives: AlternativesGuide = {
           "**An AI agent can drive the controls.** One audio engineer reported that its MCP link worked smoothly in real workflows.",
         ],
         bad: [
-          "**Record elsewhere first.** The edition Get installs can’t use a microphone. The desktop version from SoundCraft’s own site can.",
+          "**Record elsewhere first.** The edition you install with Get can’t use a microphone. The desktop version from SoundCraft’s own site can.",
           "**Long recordings can lose their ending silently.** It happened to us when the recording and the session used different sample rates. Match them and check the length after import.",
           "**Clear your selection before exporting.** With one clip still selected, SoundCraft exported only that clip instead of the whole show. It also shows the loudness only after export.",
           "**It feels early and unfamiliar.** One Audacity user found nothing intuitive in its menus, and a DAW user said it isn’t close to Reaper in usability yet.",
