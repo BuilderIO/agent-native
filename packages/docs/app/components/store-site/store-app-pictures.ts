@@ -219,6 +219,15 @@ const pictures: Record<string, AppPicture[]> = {
       alt: "NoteCraft with a checklist, Hokusai’s Great Wave and a table of prints",
     },
   ],
+  opencode: [
+    {
+      lead: true,
+      src: "/store-preview/guides/claude-code/opencode-desktop.webp",
+      width: 1540,
+      height: 950,
+      alt: "OpenCode shows 12 passing tests beside the code that adds a dark mode switch to a settings page",
+    },
+  ],
   zen: [
     {
       lead: true,

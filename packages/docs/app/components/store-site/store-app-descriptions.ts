@@ -36,10 +36,10 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "Check dates after a CSV import because they can shift a day early on a Mac set to US Pacific time. Forms and timelines need an account, and timelines in AppFlowy’s cloud also need Pro.",
   ],
   opencode: [
-    "OpenCode is a coding agent that lets you bring your own AI provider. Point it at a folder and follow the work in resumable sessions, where **different helpers can run local, free or hosted models**.",
-    "Check your project instructions before starting a job. If a folder has both CLAUDE.md and AGENTS.md, OpenCode uses AGENTS.md first.",
-    "When permission rules overlap, the last match wins. Set separate rules for file edits and shell commands if you want to approve both.",
-    "Start with a small change, especially if you use a local model. Some developers say those can stall halfway through a job.",
+    "OpenCode lets you **assign different models to different jobs**. For example, one agent can add a dark mode switch and another can review the change.",
+    "Open the project folder and check which instructions apply. If it contains both CLAUDE.md and AGENTS.md, OpenCode uses AGENTS.md.",
+    "Set separate permission rules if you want to approve both file edits and shell commands. When rules overlap, the last match wins.",
+    "Try a small change first with a local model. One developer reported that theirs stalled halfway through a job.",
   ],
   drawdb: [
     "You can **turn an existing SQL schema into a diagram** or start with an empty canvas. A line between two tables shows how their records relate.",
@@ -352,6 +352,11 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
 };
 
 export const appHighlights: Partial<Record<string, readonly string[]>> = {
+  opencode: [
+    "Choose a free model or connect your own provider",
+    "Resume an earlier coding session",
+    "Review changed files beside test results",
+  ],
   ghostty: [
     "Give each project its own tab",
     "Drag panes into a new arrangement",
