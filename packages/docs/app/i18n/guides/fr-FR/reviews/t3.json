@@ -153,8 +153,8 @@
       "t": "**T3 Code indique qu’il peut les importer depuis votre ordinateur.**"
     },
     "rev:t3:compat.table.row[2].c[0]": {
-      "h": "d16948e73a68",
-      "t": "Non vérifié"
+      "h": "b717b8284ec0",
+      "t": "Test impossible sans compte Conductor"
     },
     "rev:t3:compat.table.row[2].c[1]": {
       "h": "235bf1e7ee13",

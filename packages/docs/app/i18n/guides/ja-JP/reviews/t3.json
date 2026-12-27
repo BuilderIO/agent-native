@@ -153,8 +153,8 @@
       "t": "**T3 Code によると、パソコンからインポートできます。**"
     },
     "rev:t3:compat.table.row[2].c[0]": {
-      "h": "d16948e73a68",
-      "t": "未確認"
+      "h": "b717b8284ec0",
+      "t": "検証には Conductor のサインインが必要"
     },
     "rev:t3:compat.table.row[2].c[1]": {
       "h": "235bf1e7ee13",

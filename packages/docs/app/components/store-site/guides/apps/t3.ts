@@ -302,7 +302,7 @@ export const t3: AppGuide = {
         {
           app: "Unfinished Conductor chats",
           cells: [
-            { status: "unknown", text: "Not checked" },
+            { status: "unknown", text: "Needs a Conductor sign-in to test" },
             "We couldn’t confirm whether T3 Code can find a conversation you started in Conductor.",
           ],
         },
