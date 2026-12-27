@@ -285,6 +285,7 @@ function useRecordingsCountQuery<T>(
       select,
       retry: false,
       throwOnError: false,
+      batchInitial: true,
       enabled: options.enabled ?? true,
     },
   );

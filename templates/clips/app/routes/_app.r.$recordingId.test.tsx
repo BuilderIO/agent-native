@@ -250,6 +250,13 @@ describe("recordingAccessView", () => {
         signedIn: false,
       }),
     ).toBe("pending");
+    expect(
+      recordingAccessView({
+        isPending: true,
+        accessStatus: 401,
+        signedIn: false,
+      }),
+    ).toBe("pending");
   });
 });
 

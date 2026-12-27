@@ -1766,6 +1766,7 @@ const NativeVideoPlayer = forwardRef<VideoPlayerHandle, VideoPlayerProps>(
             ref={setVideoNode}
             src={domVideoSrc}
             poster={resolveLocalUrl(thumbnailUrl)}
+            preload="auto"
             className={cn(
               "w-full h-full",
               cover ? "object-cover" : "object-contain",
