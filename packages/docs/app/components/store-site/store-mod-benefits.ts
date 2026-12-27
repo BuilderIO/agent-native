@@ -2009,12 +2009,12 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "When you combine drafts, **find paragraphs that appear more than once**.",
     points: [
-      "The list groups paragraphs that match in the document body, including tables, and it ignores extra whitespace while skipping empty paragraphs and embedded objects.",
-      "You select a copy to highlight it and jump to the matching copies, so you can read each one in context before deciding what to remove.",
-      "No edits are made, and you run the check again after editing.",
+      "WordCraft checks the document body, including tables. It ignores extra spacing and skips empty paragraphs and embedded objects.",
+      "Select a match to highlight it in context. You decide which copies to keep.",
+      "The check makes no edits. Run it again after revising the document.",
     ],
     howTo:
-      "Choose Review → Find repeats. Select Next to see the other copy, then press Escape to close the panel.",
+      "Choose Review → Find repeats. Use Previous and Next to compare matches, then press Esc to return to your original selection.",
   },
   "wordcraft-check-acronyms": {
     intro:
