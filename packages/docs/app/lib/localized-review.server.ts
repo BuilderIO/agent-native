@@ -1,6 +1,7 @@
 import {
   DEFAULT_DOCS_LOCALE,
   docsLocaleFromSegment,
+  sitePathForLocale,
 } from "../components/docs-locale";
 import { reviewFor, reviewOriginal } from "../components/store-site/guides";
 import { questionsFor } from "../components/store-site/store-comparison-questions";
@@ -82,10 +83,30 @@ export async function loadLocalizedReview(
       summary: translated.summary,
     };
   }
+  const score = visible(base.score);
+  const originalScores = visible(base.originalScores);
+  const reason = applied.gr?.[review.name]?.Performance?.sentence;
+  const originalOnly =
+    score.performance === null && originalScores.performance !== null;
   return {
     ...base,
-    score: visible(base.score),
-    originalScores: visible(base.originalScores),
+    score,
+    originalScores,
+    originalSpeedHref:
+      base.originalSpeedHref &&
+      sitePathForLocale("/apps/alternatives/" + slug + "/", locale) +
+        "#performance",
+    translatedSpeedNotes:
+      originalOnly &&
+      reason &&
+      reason !== base.score.reasons?.Performance?.sentence
+        ? [
+            review.name + ": " + reason,
+            ...(originalScores.performanceNote
+              ? [originalScores.performanceNote]
+              : []),
+          ]
+        : [],
     trials: base.trials.map(translateTrial),
     panelTrials: base.panelTrials.map(translateTrial),
     review: applied.rev,

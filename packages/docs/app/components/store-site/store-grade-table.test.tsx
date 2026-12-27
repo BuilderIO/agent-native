@@ -718,8 +718,8 @@ it("counts a category that doesn’t apply as complete, not as missing", () => {
     });
 });
 
-// oracle-change: An empty column is left out until the first alternative has a grade in it. The original’s own grade is enough only for Overall and User feedback.
-it("shows a column once one of the alternatives has a grade in it", () => {
+// oracle-change: The original’s speed contributes to Overall even when no alternative was timed.
+it("shows the original’s speed beside an untimed alternative", () => {
   const headers = (view: ReturnType<typeof render>) =>
     view
       .getAllByRole("columnheader")
@@ -765,36 +765,19 @@ it("shows a column once one of the alternatives has a grade in it", () => {
   // oracle-change: Overall is there as soon as one app has a score, “so far” or not.
   // oracle-change: Photoshop’s user feedback grade is enough to show that column.
   // oracle-change: Compatibility shows with only the original’s grade in it.
-  expect(headers(empty)).toEqual([
-    "Overall",
-    "Features",
-    "Compatibility",
-    "User feedback",
-    "Development",
-  ]);
-  // oracle-change: The User feedback column is on show, so PhotoCraft says it has no grade there.
-  expect(cells(empty, "PhotoCraft").slice(2, 4)).toEqual([
+  expect(headers(empty)).toEqual([...gradeColumns]);
+  expect(cells(empty, "PhotoCraft").slice(2, 5)).toEqual([
+    "Not tested",
     "Not tested",
     "Not tested",
   ]);
-  expect(
-    empty.getByText(
-      // oracle-change: Some of these tests aren’t planned, so the line no longer says “yet”.
-      // oracle-change: PhotoCraft has a score “so far”, so Overall isn’t in this list.
-      // oracle-change: Compatibility and User feedback have columns now, so only the hidden Performance grade is named.
-      // oracle-change: User feedback counts now, so nothing is left to say about it.
-      "Only Adobe Photoshop has a performance grade.",
-    ),
-  ).toBeTruthy();
+  expect(cells(empty, "Adobe Photoshop")[3]).toContain("90");
+  expect(empty.container.textContent).not.toContain(
+    "Only Adobe Photoshop has a performance grade.",
+  );
   cleanup();
-  // Each column comes back with its first grade.
   expect(headers(table({ performance: null, feedback: null }))).toEqual([
-    "Overall",
-    "Features",
-    "Compatibility",
-    // oracle-change: Photoshop’s user feedback grade is enough to show that column.
-    "User feedback",
-    "Development",
+    ...gradeColumns,
   ]);
   cleanup();
   const all = table({});
