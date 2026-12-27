@@ -127,7 +127,7 @@ export const audition: GuideData = {
         id: "spectral-selection",
         name: "Selecting a sound by pitch",
         values: ["verified", "verified", "missing"],
-        note: "We selected a beep by time and frequency in both Audition and Audacity. We didn’t test removing it. SoundCraft selects a stretch of time across tracks.",
+        note: "Both Audition and Audacity let you select a beep by time and frequency, though we haven’t tried removing it. SoundCraft selects a stretch of time across tracks.",
         sources: [
           "https://helpx.adobe.com/audition/desktop/editing-audio-files/selecting-audio.html",
           "https://www.audacityteam.org/manual/effects/spectral-tools/spectral-delete",

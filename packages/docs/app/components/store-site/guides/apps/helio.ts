@@ -44,7 +44,7 @@ export const helio: AppGuide = {
   headline: "How different is Helio from Ableton Live?",
   body: "**Expect a different way of working.** Every part shares one large note grid, each in its own color, so you can see how a melody moves against the bass.\n\nUse another app to record audio, mix tracks or launch clips on stage.",
   result:
-    "**You can write the tune here and finish it in another app.** A short melody we exported as MIDI kept its pitches and timing, though the notes came out very slightly softer.\n\nWe haven’t opened the file in another app.",
+    "**You can write the tune here and finish it in another app.** Exported MIDI notes can keep their pitches and timing, though ours came out slightly softer.\n\nWe haven’t opened a Helio MIDI file in another app yet.",
   snag: "**The same note can have different names in two editors.** Helio calls MIDI note 72 C5, so compare MIDI numbers before you transpose anything.",
   comparison: "Features",
   tradeoff:
@@ -76,7 +76,7 @@ export const helio: AppGuide = {
           app: "Edited melody out as MIDI",
           cells: [
             { status: "partial", text: "Pitches carry; velocity shifts" },
-            "In a short melody, pitches and timing survived the export. Each note came out very slightly softer.",
+            "Pitches and timing carried through in a short MIDI export, though each note came out slightly softer.",
           ],
         },
       ],
@@ -149,7 +149,7 @@ export const helio: AppGuide = {
       kind: "images",
       id: "saving",
       heading: "Can you go back to an earlier version?",
-      body: "**Yes. You can save versions inside a project**, so trying a new idea doesn’t mean losing the old one or keeping a folder full of copies. The Versions page lists the project changes on the left, track by track, with a revision tree on the right that begins at Project start.\n\nYour current work is kept too. When we changed a melody and quit Helio, the edit was still there when we came back.\n\nKeep a backup of the project somewhere else too.",
+      body: "**Yes. You can save versions inside a project**, so trying a new idea doesn’t mean losing the old one or keeping a folder full of copies. The Versions page lists the project changes on the left, track by track, with a revision tree on the right that begins at Project start.\n\nYour current work stayed saved when we quit and reopened Helio, though you should still keep a separate backup of the project.",
       images: [
         {
           label: "Helio Versions page",

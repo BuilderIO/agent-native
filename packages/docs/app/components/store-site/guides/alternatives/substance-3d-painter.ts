@@ -92,12 +92,12 @@ export const substance3dPainterAlternatives: AlternativesGuide = {
       review: {
         intro: "",
         good: [
-          "**Wear can follow the edges.** On a camera model, TextureCraft’s edge-wear generator exposed metal around the lens rims.",
+          "**Wear can follow the edges.** Bake the model and let the edge-wear generator expose metal along sharp rims instead of painting each scratch by hand.",
           "**Paint across a seam in one stroke.** TextureCraft says the brush follows the surface across cuts in the flat texture without marking the far side of the model.",
           "**An agent can repeat a finish across several props.** TextureCraft lists baking maps, adding layers, painting and exporting as jobs for an agent. We finished the camera without one.",
         ],
         bad: [
-          "**Try File > New Project if your model won’t open.** That worked for an OBJ file that failed to open directly in TextureCraft on a Mac.",
+          "**Try File > New Project if an OBJ file won’t open directly.** That worked when opening a model directly failed.",
           "**Leave room for large files.** One user reported that a TextureCraft project with four large texture tiles and a couple of layers took more than 1 GB.",
         ],
         quotes: [
@@ -164,7 +164,7 @@ export const substance3dPainterAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**Texture tiles share one resolution.** You can’t give a face more detail than the rest of a character by raising the resolution for just that tile.",
-          "**Edge wear takes an extra step.** To brighten the edges of a shoe in ArmorPaint, we baked a surface map and used it as a mask.",
+          "**Edge wear takes an extra step.** Bake a surface map and use it as a mask instead of picking a built-in wear generator.",
         ],
         quotes: [
           {
