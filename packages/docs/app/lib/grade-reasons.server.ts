@@ -231,8 +231,8 @@ export const gradeReasons: Partial<
     Jan: {
       Compatibility: {
         sentence:
-          "Jan’s makers offer no way to import past chats, so we couldn’t test moving recipe chats into Jan.",
-        status: "Not tested",
+          "Jan 0.8.8 indexed the text of all 10 files in each of three new projects on a Mac. We wrote the files ourselves, so there’s no grade. We didn’t test answers about the files or import past chats from ChatGPT.",
+        status: "Not graded",
       },
       Performance: {
         sentence:
