@@ -879,9 +879,18 @@ describe("runDuplicateScreen", () => {
     const args = duplicateArgs();
     const [source] = args.files;
     args.files = [];
+    args.fileMetadata = [
+      source,
+      { id: "other", filename: "index-copy.html" },
+    ];
     args.loadSource = vi.fn().mockResolvedValue(source);
 
-    await runDuplicateScreen(args, "source", { mode: "cmd-d" });
+    const copy = runDuplicateScreen(args, "source", { mode: "cmd-d" });
+    // oracle-change: reserve against unloaded names before the read settles.
+    expect(
+      args.pendingDuplicateGeometriesRef.current.has("index-copy-2.html"),
+    ).toBe(true);
+    await copy;
 
     // oracle-change: a selected frame still loading must produce a real copy.
     expect(args.createFileAsync).toHaveBeenCalledWith(
@@ -890,6 +899,54 @@ describe("runDuplicateScreen", () => {
         content: "<main></main>",
       }),
     );
+  });
+
+  it("releases reservations quietly when the design closes", async () => {
+    const args = duplicateArgs();
+    const controller = new AbortController();
+    args.fileMetadata = args.files;
+    args.files = [];
+    args.sourceSignal = controller.signal;
+    args.loadSource = vi.fn().mockRejectedValue(new Error("Loader closed"));
+
+    const copy = runDuplicateScreen(args, "source");
+    controller.abort();
+    await copy;
+
+    // oracle-change: a retired editor must not notify the next design.
+    expect(toast.error).not.toHaveBeenCalled();
+    expect(args.pendingDuplicateGeometriesRef.current.size).toBe(0);
+    expect(args.pendingDuplicateFilenamesRef.current.size).toBe(0);
+    expect(args.duplicateInFlightRef.current.size).toBe(0);
+  });
+
+  it("keeps a placed copy if the editor fails to display it", async () => {
+    const args = duplicateArgsWithOccupiedFrame({
+      x: 700,
+      y: 0,
+      width: 640,
+      height: 480,
+    });
+    const request = {
+      historyBatchId: "display",
+      duplicateStackSourceIds: ["source", "occupied"],
+    };
+    vi.mocked(args.focusCreatedScreen).mockImplementationOnce(() => {
+      throw new Error("Display failed");
+    });
+    args.createFileAsync = vi
+      .fn()
+      .mockResolvedValueOnce({ id: "first" })
+      .mockResolvedValueOnce({ id: "second" });
+
+    const copy = await runDuplicateScreen(args, "source", request);
+    await runDuplicateScreen(args, "occupied", request);
+
+    // oracle-change: a saved copy survives and a sibling cannot mask the error.
+    expect(copy).toBe("first");
+    expect(toast.success).not.toHaveBeenCalled();
+    expect(args.deleteFileAsync).not.toHaveBeenCalled();
+    expect(args.queryClient.invalidateQueries).toHaveBeenCalled();
   });
 
   it("groups only confirmed missing copies in the batch notification", async () => {
