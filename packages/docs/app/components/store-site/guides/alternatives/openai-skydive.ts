@@ -90,6 +90,12 @@ export const openaiSkydiveAlternatives: AlternativesGuide = {
           width: 1600,
           height: 1000,
         },
+        {
+          src: "/store-preview/guides/openai-skydive/freefall-config.webp",
+          alt: "LibreOffice Calc sheet with a text window open on the Freefall local-model config used in our test, showing the local Ollama provider and no hosted services",
+          width: 1600,
+          height: 1000,
+        },
       ],
       intro:
         "Freefall is a free, open-source screen agent for Mac, Windows and Linux, with voice control that the maker describes for Mac. Our Linux build had no voice input. You bring the model: OpenAI, Anthropic, Gemini, OpenRouter, a local model, or your ChatGPT plan through the Codex app you already signed in with.",
