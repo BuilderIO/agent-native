@@ -7,11 +7,12 @@ export const mermaid: AppGuide = {
   id: "mermaid",
   name: "Mermaid Live Editor",
   path: "/apps/reviews/mermaid/",
-  title: "Mermaid Live Editor review: Can it replace Lucidchart?",
+  title:
+    "Mermaid Live Editor review 2027: A free Lucidchart alternative for diagrams you type",
   description:
     "Mermaid Live Editor turns text into sequence diagrams, flowcharts and database diagrams that rearrange themselves as you type. See where manual layout still wins.",
   edition: "December 2026 · Mermaid Live Editor in a browser",
-  choice: "A free, open-source page that turns text into diagrams",
+  choice: "A free Lucidchart alternative for diagrams you type",
   reason:
     "For diagrams that keep changing, **edit a line of text and the whole picture rearranges itself.** Save the text with your documentation so the next person can update it.",
   verdict: {
