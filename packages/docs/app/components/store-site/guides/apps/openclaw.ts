@@ -108,15 +108,24 @@ export const openclaw: AppGuide = {
   notes: {
     "research-many": "Both apps can divide a large job among helpers.",
     mcp: "Both apps can connect to outside tools through MCP, a shared standard for doing so.",
-    "local-files": "Manus needs its desktop app for this. OpenClaw works with files on your computer.",
-    "signed-in-sites": "Manus uses a browser extension and asks you to approve each session. OpenClaw can use your own Chrome in two ways, and only one of them asks first.",
-    "slides-websites": "OpenClaw can write the files, but it has no visual editor for them.",
-    schedules: "The free Manus plan allows two schedules. OpenClaw from its own site can run scheduled tasks. The Agent-Native version has schedules turned off.",
-    "chat-apps": "Manus takes requests from Telegram, Slack and email. OpenClaw from its own site can take requests from chat apps. The Agent-Native version of OpenClaw has chat apps turned off.",
-    "laptop-closed": "OpenClaw needs a machine that stays on. Run it on a server or another computer.",
-    "separate-browser": "Manus browses on its cloud computer. OpenClaw uses its own browser profile.",
-    skills: "Manus and OpenClaw save skills in the same open format. A skill that relies on a Manus tool needs editing.",
-    "other-models": "In Manus, you add your own developer key, which is in beta. In OpenClaw, you choose the model yourself.",
+    "local-files":
+      "Manus needs its desktop app for this. OpenClaw works with files on your computer.",
+    "signed-in-sites":
+      "Manus uses a browser extension and asks you to approve each session. OpenClaw can use your own Chrome in two ways, and only one of them asks first.",
+    "slides-websites":
+      "OpenClaw can write the files, but it has no visual editor for them.",
+    schedules:
+      "The free Manus plan allows two schedules. OpenClaw from its own site can run scheduled tasks. The Agent-Native version has schedules turned off.",
+    "chat-apps":
+      "Manus takes requests from Telegram, Slack and email. OpenClaw from its own site can take requests from chat apps. The Agent-Native version of OpenClaw has chat apps turned off.",
+    "laptop-closed":
+      "OpenClaw needs a machine that stays on. Run it on a server or another computer.",
+    "separate-browser":
+      "Manus browses on its cloud computer. OpenClaw uses its own browser profile.",
+    skills:
+      "Manus and OpenClaw save skills in the same open format. A skill that relies on a Manus tool needs editing.",
+    "other-models":
+      "In Manus, you add your own developer key, which is in beta. In OpenClaw, you choose the model yourself.",
   },
   stories: [
     {
