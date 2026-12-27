@@ -217,7 +217,7 @@ export const figmaAlternatives: AlternativesGuide = {
         bad: [
           "**Clients can’t click through a flow.** OpenPencil doesn’t link screens into prototypes yet.",
           "**Check complex designs before handing them back.** Colors, text and parts of components can change.",
-          "**Check every picture after import.** In one design we opened, OpenPencil showed gray boxes in place of two pictures and left out the Figma logo.",
+          "**Check every picture after import.** Imported images can show up as gray boxes, and embedded logos can disappear.",
           "**You can’t create text or color styles or use find and replace.** You can reuse existing styles and create variables for colors and sizes.",
         ],
         quotes: [
