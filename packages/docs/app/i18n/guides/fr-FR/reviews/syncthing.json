@@ -432,6 +432,30 @@
       "h": "6c28bd25fb65",
       "t": "Hacker News, 2023"
     },
+    "rev:syncthing:note:earlier-versions-and-deleted-files": {
+      "h": "152a221262d5",
+      "t": "Dropbox : 30 jours avec Basic. Syncthing : vous devez l’activer, et il n’enregistre que les modifications provenant d’autres appareils."
+    },
+    "rev:syncthing:note:share-without-letting-others-make-changes": {
+      "h": "749095de3b43",
+      "t": "Dropbox : un lien vers un dossier peut être en lecture seule, pour consulter et télécharger les fichiers. Syncthing : réglez votre dossier sur Send Only pour que les modifications provenant des appareils associés ne soient pas répercutées dans votre copie."
+    },
+    "rev:syncthing:note:choose-what-each-computer-keeps": {
+      "h": "ab2bbb07a970",
+      "t": "Syncthing : avec une liste de règles."
+    },
+    "rev:syncthing:note:iphone-and-ipad-app": {
+      "h": "4b1ea773c765",
+      "t": "Syncthing : créé par d’autres développeurs."
+    },
+    "rev:syncthing:note:android-app": {
+      "h": "4b1ea773c765",
+      "t": "Syncthing : créé par d’autres développeurs."
+    },
+    "rev:syncthing:note:straight-across-your-home-or-office-network": {
+      "h": "9e2ed45cedcc",
+      "t": "Dropbox : pas dans la version Mac recommandée par Dropbox. Syncthing : les ordinateurs se synchronisent directement entre eux."
+    },
     "orig:dropbox:plans": {
       "h": "6330249a3be0",
       "t": "Dropbox propose 2 GB gratuits avec Basic. Pour une personne, Plus comprend 2 TB au tarif habituel aux États-Unis de $11.99 par mois, ou $9.99 par mois avec une facturation annuelle. Vérifié en décembre 2026."

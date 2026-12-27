@@ -472,6 +472,58 @@
       "h": "8bdfbd742036",
       "t": "GitHub, 2026"
     },
+    "rev:pdfcraft:note:fill-forms": {
+      "h": "cefc18710e6f",
+      "t": "L’outil en ligne de commande PdfCraft a conservé les réponses sous trois formes courantes. Il ne prend que partiellement en charge un ancien type de formulaire utilisé par certains gouvernements. Dans Acrobat Pro, le texte, la case à cocher et la sélection dans la liste d’un formulaire sont restés modifiables après l’enregistrement et la réouverture."
+    },
+    "rev:pdfcraft:note:edit-text": {
+      "h": "820f24996fe9",
+      "t": "L’outil en ligne de commande PdfCraft a remplacé un mot, mais les puces et les retraits se sont décalés sur une page. Il a refusé de modifier un fichier signé. Ses créateurs indiquent que les possibilités de modification du texte sont limitées. Dans Acrobat Pro, après réouverture, une modification d’un mot a conservé les mêmes retours à la ligne. Nous n’avons pas essayé les colonnes, les tableaux ni les documents numérisés."
+    },
+    "rev:pdfcraft:note:review-comments": {
+      "h": "f47430769771",
+      "t": "Une note et un surlignage ajoutés avec l’outil en ligne de commande PdfCraft sont apparus dans un autre lecteur PDF."
+    },
+    "rev:pdfcraft:note:organize-pages": {
+      "h": "8ad6486fb29b",
+      "t": "PdfCraft applique les modifications de page lors de l’enregistrement. L’éditeur Web télécharge une copie. L’outil en ligne de commande remplace le fichier d’origine, sauf si vous indiquez un nouveau nom de fichier."
+    },
+    "rev:pdfcraft:note:combine-pdfs": {
+      "h": "97c840dbaa9b",
+      "t": "L’outil en ligne de commande PdfCraft a créé un signet pour chaque fichier et conservé les signets d’origine en dessous."
+    },
+    "rev:pdfcraft:note:searchable-scans": {
+      "h": "c0e24fc720f8",
+      "t": "PdfCraft peut lire un seul PDF ou plusieurs PDF sélectionnés sur votre ordinateur."
+    },
+    "rev:pdfcraft:note:word-export": {
+      "h": "36e3bcd04b5a",
+      "t": "Prévoyez de corriger la mise en page dans Word après un export depuis PdfCraft. Lors d’un export simple de deux pages depuis Acrobat Pro, le texte est resté modifiable et les retours à la ligne ainsi que la liste numérotée ont été conservés. Le titre en gras a été déplacé dans l’en-tête de page avec la numérotation automatique. Le document ne comportait ni colonnes, ni tableaux, ni images, ni pages numérisées."
+    },
+    "rev:pdfcraft:note:direct-scanning": {
+      "h": "f1eb4e54e686",
+      "t": "Numérisez d’abord le document dans une application distincte, puis ouvrez le PDF dans PdfCraft."
+    },
+    "rev:pdfcraft:note:ocr-corrections": {
+      "h": "a3ed9990147e",
+      "t": "Acrobat signale les mots dont il n’est pas sûr. PdfCraft les met en évidence uniquement si vous installez Tesseract, un lecteur de texte gratuit."
+    },
+    "rev:pdfcraft:note:compare-versions": {
+      "h": "d1f6fc1f0d19",
+      "t": "PdfCraft affiche les deux versions côte à côte, mais regroupe les modifications des images, des commentaires et de la mise en forme."
+    },
+    "rev:pdfcraft:note:accented-text-recognition": {
+      "h": "4faefec9e133",
+      "t": "Le lecteur intégré de PdfCraft ne reconnaît pas les accents. Vérifiez donc les noms comme José. L’installation de Tesseract, un lecteur de texte gratuit, ajoute d’autres langues."
+    },
+    "rev:pdfcraft:note:permanent-redaction": {
+      "h": "b3387ae161b3",
+      "t": "Évitez PdfCraft pour les documents numérisés, les photos et les informations sensibles. Le mot visible a disparu, mais l’application Mac a aussi supprimé la photo située derrière. L’outil en ligne de commande a laissé le mot dans les descriptions cachées des images. Acrobat a conservé la photo. Avec le nettoyage activé, il a supprimé le mot caché, mais transformé la plupart des pages en images sans texte sélectionnable. Avec le nettoyage désactivé, le mot caché est resté."
+    },
+    "rev:pdfcraft:note:trusted-timestamps": {
+      "h": "a7d10919ffe7",
+      "t": "PdfCraft ne peut pas demander à un serveur d’horodatage de vérifier la date de votre signature."
+    },
     "rev:pdfcraft:note:sign-documents": {
       "h": "3ab84350d519",
       "t": "PdfCraft prend en charge les signatures saisies et par certificat en ligne de commande sur Mac. Ses créateurs indiquent également qu’il est possible de dessiner sa signature."

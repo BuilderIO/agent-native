@@ -340,6 +340,10 @@
       "h": "c129f189b2ed",
       "t": "Hacker News, 2025"
     },
+    "rev:opendaw:note:cut-clips": {
+      "h": "e45244cdc445",
+      "t": "Les deux permettent de découper, raccourcir et déplacer l’audio sur la timeline."
+    },
     "rev:opendaw:note:loops": {
       "h": "6f39d6aa29ab",
       "t": "Les deux permettent de lancer et d’arrêter des groupes de clips pendant la lecture du morceau."

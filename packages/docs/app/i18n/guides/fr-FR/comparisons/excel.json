@@ -225,20 +225,20 @@
       "t": "**Les utilisateurs d’Excel reconnaîtront le ruban, la barre de formule et les onglets de feuille.** La version installée avec Get s’exécute localement et télécharge une copie quand vous enregistrez."
     },
     "alt:excel:app:gridcraft.rev.good[0]": {
-      "h": "30c6d39e3bc5",
-      "t": "**Il va bien au-delà des bases.** Notre PivotTable dans l’application Mac de GridCraft correspondait aux totaux d’Excel. La documentation de GridCraft mentionne aussi Flash Fill et Forecast Sheet."
+      "h": "3e145777bacd",
+      "t": "**Vous pouvez résumer les ventes par région ou par mois.** Notre tableau croisé dynamique dans GridCraft pour Mac affichait les mêmes totaux qu’Excel. GridCraft propose aussi Remplissage instantané et Feuille de prévision."
     },
     "alt:excel:app:gridcraft.rev.good[1]": {
       "h": "191954397f3d",
       "t": "**Vous pouvez ajouter ce qui manque.** Choisissez un mod prêt à l’emploi, ou décrivez un changement et demandez à un agent de le construire."
     },
     "alt:excel:app:gridcraft.rev.bad[0]": {
-      "h": "251757a471d8",
-      "t": "**Vérifiez les images et les champs de tableau croisé dynamique dans Excel.** La plupart des fichiers n’ont pas passé notre test aller-retour, et une personne a vu une demande de réparation pour un classeur contenant des images."
+      "h": "7fa84a2923b4",
+      "t": "**Vérifiez les images et les champs des tableaux croisés dynamiques dans Excel.** Les 20 classeurs ont conservé nos modifications, mais seuls six s’affichaient correctement dans les deux applications. Un utilisateur a vu une demande de réparation pour un classeur contenant des images."
     },
     "alt:excel:app:gridcraft.rev.bad[1]": {
-      "h": "5389fd269812",
-      "t": "**Certains bogues signalés peuvent vous faire perdre du travail.** Supprimer des lignes alors qu’un filtre est actif supprime aussi les lignes masquées, alors effacez d’abord le filtre. Une personne a perdu du travail lorsque GridCraft s’est fermé sans demander d’enregistrer."
+      "h": "616b88f02b0c",
+      "t": "**Effacez le filtre avant de supprimer des lignes.** Sinon, vous risquez aussi de perdre les lignes masquées. Un utilisateur a également perdu son travail lorsque GridCraft s’est fermé sans demander d’enregistrement."
     },
     "alt:excel:app:gridcraft.rev.bad[2]": {
       "h": "e25b3c24c21d",
@@ -405,8 +405,8 @@
       "t": "À quel point les graphiques de GenOffice Sheets se rapprochent-ils de ceux d’Excel ?"
     },
     "alt:excel:app:genoffice.rev.qa[1].a": {
-      "h": "7b00661a306e",
-      "t": "Les graphiques courants sont enregistrés comme de vrais graphiques Excel. Sa documentation indique qu’ils ne correspondront pas exactement à Excel, et que les seconds axes, les courbes de tendance et les effets 3D peuvent manquer à l’écran. Un graphique Pareto est resté vierge lors de notre test."
+      "h": "178db0b342b3",
+      "t": "**Vous pouvez modifier des graphiques classiques dans Excel.** Leur apparence peut changer dans GenOffice Sheets, où un axe secondaire, une courbe de tendance ou un effet 3D peut manquer. Notre diagramme de Pareto était vide."
     },
     "alt:excel:app:genoffice.rev.qa[1].sources[0]": {
       "h": "6f03617dcb22",

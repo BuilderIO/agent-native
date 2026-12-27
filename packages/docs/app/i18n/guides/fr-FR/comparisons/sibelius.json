@@ -17,12 +17,12 @@
       "t": "Sibelius Ultimate avec une partition pour deux guitares ouverte, montrant des notes et une tablature sous les outils Notations"
     },
     "alt:sibelius:orig.slides[0].caption": {
-      "h": "7d42e899bc6f",
-      "t": "L'édition payante Ultimate. Sibelius est une marque d'Avid, qui n'a aucun lien avec ce guide."
+      "h": "3a0dd86b3da5",
+      "t": "L’édition payante Ultimate affichant une partition pour deux guitares en notation standard et en tablature."
     },
     "alt:sibelius:orig.rev.intro": {
-      "h": "eb94e297bcf9",
-      "t": "Si le chef d'orchestre veut un changement le matin d'un concert, vous pouvez le faire dans la partition et contrôler les parties concernées. Sibelius Ultimate donne le plus de contrôle sur ces parties."
+      "h": "3c3908fe3260",
+      "t": "**Modifiez une note dans la partition et chaque partie associée se met à jour.** Sibelius Ultimate vous donne le plus de contrôle sur l’apparence de ces parties."
     },
     "alt:sibelius:orig.rev.good[0]": {
       "h": "30e85dfebe65",
@@ -101,16 +101,16 @@
       "t": "La partie de violoncelle de la Grosse Fuge dans MuseScore Studio, avec un onglet pour chacun des quatre instrumentistes"
     },
     "alt:sibelius:app:musescore.rev.intro": {
-      "h": "390057f5b54a",
-      "t": "MuseScore Studio convient aux professeurs, aux arrangeurs et aux groupes amateurs, car chacun peut ouvrir la partition sans payer. Vous l’écrivez une fois, et chaque musicien dispose d’une partie liée à celle-ci."
+      "h": "dd5fd3f30c9e",
+      "t": "**MuseScore Studio convient aux enseignants, aux arrangeurs et aux groupes locaux**, car tout le monde peut ouvrir la partition gratuitement. Vous l’écrivez une fois, et chaque musicien reçoit une partie qui lui est liée."
     },
     "alt:sibelius:app:musescore.rev.good[0]": {
       "h": "6c8198835648",
       "t": "**Une modification de la partition se répercute sur les parties.** La partie de chaque musicien s’ouvre dans son propre onglet, liée à la partition complète. Pour un quatuor à cordes, vous pouvez passer directement à la partie de violoncelle pour voir ce que recevra ce musicien."
     },
     "alt:sibelius:app:musescore.rev.good[1]": {
-      "h": "a82f60b7ffb4",
-      "t": "**Vous pouvez distribuer les parties d'un coup.** Le manuel de MuseScore explique comment exporter chaque partie en PDF séparé sans abonnement."
+      "h": "8bcb18d9850c",
+      "t": "**Vous pouvez distribuer toutes les parties en une seule fois.** La documentation de MuseScore Studio indique que chaque partie peut être exportée dans un PDF distinct sans abonnement."
     },
     "alt:sibelius:app:musescore.rev.good[2]": {
       "h": "d80dfbc5b62c",
@@ -181,8 +181,8 @@
       "t": "Le Prélude en ut mineur de Chopin sous forme de texte LilyPond à gauche dans Frescobaldi, avec la partition de piano finie d'une page à droite"
     },
     "alt:sibelius:app:lilypond.rev.intro": {
-      "h": "13d7e9e125bd",
-      "t": "LilyPond convient aux personnes qui aiment travailler avec du texte et qui vont réviser la même pièce de nombreuses fois. Vous saisissez les notes sous forme de lettres et de mots, puis LilyPond les transforme en page imprimée."
+      "h": "08becc960840",
+      "t": "**LilyPond convient aux personnes qui aiment travailler dans du texte** et réviseront la même pièce de nombreuses fois. Vous écrivez les notes sous forme de lettres et de mots, puis LilyPond les transforme en partition imprimée."
     },
     "alt:sibelius:app:lilypond.rev.good[0]": {
       "h": "3db2b2645f14",
@@ -253,8 +253,8 @@
       "t": "Le guide MusicXML de MuseScore Studio"
     },
     "alt:sibelius:compat.table.takeaway": {
-      "h": "cdb946a8e75c",
-      "t": "Exportez MusicXML et une référence PDF avant la fin d'une édition payante de Sibelius, et testez d'abord une vraie partition."
+      "h": "92ee93fa58a1",
+      "t": "**Exportez MusicXML et un PDF de référence** avant la fin de votre édition Sibelius payante, et testez d’abord une vraie partition."
     },
     "alt:sibelius:compat.table.col[0]": {
       "h": "304cf500a52e",
@@ -277,8 +277,8 @@
       "t": "Contrôle complet des parties dans Ultimate"
     },
     "alt:sibelius:compat.table.row[0].c[2]": {
-      "h": "763b526cf7c1",
-      "t": "First ne peut pas exporter MusicXML ; Artist et Ultimate le peuvent. Les propres pages d'Avid sont en désaccord sur le fait de savoir si l'édition gratuite peut modifier les parties."
+      "h": "da601b1f4784",
+      "t": "**First ne peut pas exporter MusicXML** ; Artist et Ultimate le peuvent. Les pages d’Avid se contredisent sur la possibilité de modifier des parties avec l’édition gratuite."
     },
     "alt:sibelius:compat.table.row[1].c[0]": {
       "h": "5868a93f841a",
@@ -364,9 +364,13 @@
       "h": "b09095de626c",
       "t": "Indications sempre et pp qui se chevauchent dans MuseScore Studio"
     },
+    "cmp:sibelius:gridIntro": {
+      "h": "1a41b1d10985",
+      "t": "**Les trois couvrent la notation de base, les parties liées et l’export PDF**, mais Sibelius réserve l’export PDF, audio, MIDI et MusicXML aux éditions payantes.\n\nMuseScore Studio et LilyPond n’imposent pas de limite de huit portées dans leur version gratuite. Aucun des deux ne peut ouvrir directement un fichier Sibelius natif."
+    },
     "cmp:sibelius:takeaway": {
-      "h": "12f9aa221094",
-      "t": "**Choisissez MuseScore Studio si vous enseignez, faites des arrangements pour une école ou un groupe communautaire, ou écrivez pour plus de huit portées** et ne voulez pas payer. Le plus simple est d’y commencer une nouvelle pièce.\n\nChoisissez LilyPond avec Frescobaldi si vous êtes à l’aise pour saisir votre musique sous forme de texte, modifier plusieurs fois un même fichier et privilégier l’apparence de la partition imprimée et des parties. C’est un vrai changement par rapport à la saisie des notes par clics dans Sibelius, et non une copie de son interface.\n\nIl convient mieux aux nouvelles partitions qu’aux anciennes, car la plupart de celles que nous y avons transférées nécessitaient des corrections.\n\nRestez sur Sibelius si un éditeur, un copiste ou un ensemble attend des fichiers Sibelius, ou si vos parties sont déjà approuvées et en répétition. Aucune des deux applications gratuites n’ouvre les fichiers Sibelius.\n\nGardez Sibelius quelque temps si vous avez une étagère remplie d’anciennes partitions. Exportez chacune au format MusicXML tant que vous disposez encore d’une édition payante, et aussi en PDF si votre édition le permet."
+      "h": "172d21387b20",
+      "t": "**Choisissez MuseScore Studio si vous enseignez, arrangez pour une école ou un groupe associatif, ou écrivez pour plus de huit portées** sans payer. Le plus simple est de commencer une nouvelle pièce dans cette application.\n\n**Choisissez LilyPond avec Frescobaldi si vous aimez saisir la musique sous forme de texte** et accordez beaucoup d’importance au rendu imprimé. Il convient mieux aux nouvelles partitions qu’aux anciennes, car la plupart de celles que nous y avons transférées ont dû être réparées.\n\n**Gardez Sibelius si un éditeur, un copiste ou un ensemble attend des fichiers Sibelius**, ou si vos parties sont déjà en répétition. Aucune des deux applications gratuites n’ouvre les fichiers Sibelius.\n\nGardez Sibelius assez longtemps pour exporter vos anciennes partitions en MusicXML pendant que vous disposez encore d’une édition payante. Enregistrez aussi des PDF si votre édition le permet."
     },
     "cmp:sibelius:method": {
       "h": "df1eb76655ae",
@@ -433,20 +437,20 @@
       "t": "Sibelius First permet de modifier des partitions de huit portées maximum. MuseScore Studio et LilyPond n’ont pas cette limite."
     },
     "cmp:sibelius:fb[0].love": {
-      "h": "f037aed5b27d",
-      "t": "**Un musicien a trouvé Sibelius plus facile à utiliser** après des années de travail dans Finale."
+      "h": "ac21dc75a8df",
+      "t": "**Les compositeurs apprécient sa capacité à gérer les réécritures importantes.** L’un l’a utilisé pendant les répétitions de quatre comédies musicales, et un autre l’a trouvé plus facile que Finale."
     },
     "cmp:sibelius:fb[0].miss": {
       "h": "e0fcea4e6131",
       "t": "**Déplacer une partition peut être difficile.** Un musicien a signalé des problèmes pour échanger des fichiers MusicXML entre Sibelius et MuseScore dans les deux sens."
     },
     "cmp:sibelius:fb[0].q[0].text": {
-      "h": "c9cdbcfa8b2c",
-      "t": "J'ai trouvé Sibelius beaucoup plus facile à utiliser."
+      "h": "3a1c2e3948c8",
+      "t": "Sibelius était très agréable à utiliser pendant ces répétitions intensives."
     },
     "cmp:sibelius:fb[0].q[0].source": {
-      "h": "1cb2662a0b17",
-      "t": "Hacker News, 2024, après des années avec Finale"
+      "h": "dc94b2db56bc",
+      "t": "Conrad Askland, 2021, à propos de quatre comédies musicales"
     },
     "cmp:sibelius:fb[0].q[1].text": {
       "h": "cd3bb0203a23",

@@ -404,6 +404,10 @@
       "h": "d5c038e7fce2",
       "t": "Mods pour EffectCraft"
     },
+    "rev:effectcraft:note:keyframes": {
+      "h": "061fa94db4cd",
+      "t": "Les deux permettent de créer des images clés pour la position, l’échelle, la rotation et l’opacité."
+    },
     "rev:effectcraft:note:open-aep": {
       "h": "cf5c279164f6",
       "t": "EffectCraft lit les projets .aep et .aepx et signale ce qu’il ne peut pas prendre en charge avant de les ouvrir."

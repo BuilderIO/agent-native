@@ -328,6 +328,22 @@
       "h": "059b5760536b",
       "t": "GitHub, 2026, à propos des transitions et des animations"
     },
+    "rev:openslide:note:pictures-and-charts": {
+      "h": "01968992bd0f",
+      "t": "Dans PowerPoint pour Mac, nous avons ajouté une image et un graphique qui se mettait à jour lorsque ses valeurs changeaient. La version terminal d’Open Slide peut ajouter des images, mais l’insertion d’images est désactivée dans la version Agent-Native. Les graphiques nécessitent du code."
+    },
+    "rev:openslide:note:themes": {
+      "h": "3adbf43a992f",
+      "t": "Les thèmes et les masques des diapositives PowerPoint définissent les couleurs, les polices et les mises en page. Dans la version terminal d’Open Slide, un agent peut appliquer les polices et les couleurs d’un thème nommé à l’ensemble de la présentation."
+    },
+    "rev:openslide:note:shapes": {
+      "h": "3d23ccaa31f6",
+      "t": "PowerPoint permet de saisir du texte dans les formes et de contrôler leur alignement et leur ordre. Open Slide peut aligner et empiler des rectangles, des rectangles arrondis, des ellipses et des lignes. Nous n’avons pas pu confirmer s’il est possible d’y saisir du texte."
+    },
+    "rev:openslide:note:tables": {
+      "h": "612bb79aef77",
+      "t": "PowerPoint insère un tableau modifiable. Open Slide n’a pas de bouton pour en ajouter un, mais vous ou un agent de programmation pouvez écrire un tableau dans le code de la diapositive."
+    },
     "rev:openslide:note:editable-pptx-files": {
       "h": "6b558a6914f2",
       "t": "Nous n’avons trouvé aucun outil d’importation PowerPoint dans le code d’Open Slide, même si ses notes de version décrivent l’exportation de fichiers PowerPoint modifiables."

@@ -356,6 +356,42 @@
       "h": "6c28bd25fb65",
       "t": "Hacker News, 2023"
     },
+    "rev:posthog:note:event-charts": {
+      "h": "367b8654bfad",
+      "t": "Amplitude et PostHog montrent dans des graphiques la fréquence d’un événement au fil du temps et permettent de la ventiler selon une propriété. L’offre gratuite d’Amplitude permet d’enregistrer jusqu’à dix graphiques."
+    },
+    "rev:posthog:note:dashboards": {
+      "h": "2fb1bca3bbfa",
+      "t": "Amplitude et PostHog permettent de regrouper plusieurs graphiques sur une même page à partager avec vos collègues. Dans Amplitude, les liens publics pour les personnes sans compte nécessitent une offre Startups, Growth ou Enterprise."
+    },
+    "rev:posthog:note:conversion-funnels": {
+      "h": "381f1548a3c7",
+      "t": "Vérifiez que l’ordre des étapes et la période sont identiques avant de comparer les taux."
+    },
+    "rev:posthog:note:retention-windows": {
+      "h": "a282f23f707f",
+      "t": "Amplitude et PostHog proposent tous deux des graphiques de rétention."
+    },
+    "rev:posthog:note:export-data": {
+      "h": "9ccff5256072",
+      "t": "Amplitude et PostHog permettent d’exporter les données d’un graphique dans un fichier CSV."
+    },
+    "rev:posthog:note:user-paths": {
+      "h": "b648f4f336ae",
+      "t": "Amplitude appelle cette fonctionnalité Journeys. L’offre gratuite de PostHog propose des parcours de base. Les fonctionnalités avancées, comme le regroupement de pages similaires, nécessitent l’offre payante."
+    },
+    "rev:posthog:note:session-replay": {
+      "h": "896ce8b91572",
+      "t": "Aucune application ne peut rejouer une visite enregistrée avant l’activation de l’enregistrement."
+    },
+    "rev:posthog:note:feature-flags": {
+      "h": "e748f6df5688",
+      "t": "Amplitude et PostHog incluent des indicateurs de fonctionnalité dans leurs offres gratuites."
+    },
+    "rev:posthog:note:replay-masking": {
+      "h": "7f5511f36779",
+      "t": "Vérifiez séparément le texte et les champs de formulaire avant d’enregistrer un formulaire. PostHog et Amplitude masquent par défaut ce que les personnes saisissent dans les formulaires, mais le reste du texte de la page peut toujours apparaître."
+    },
     "rev:posthog:note:behavioral-cohorts": {
       "h": "6037a0223dde",
       "t": "Amplitude n’inclut pas les cohortes comportementales enregistrées dans son forfait gratuit. Le forfait Plus en inclut 20."
@@ -363,6 +399,10 @@
     "rev:posthog:note:error-tracking": {
       "h": "7345e9c30be6",
       "t": "Amplitude affiche les erreurs dans un enregistrement et permet de les représenter dans un graphique. PostHog les regroupe aussi dans des problèmes que vous pouvez attribuer et résoudre."
+    },
+    "rev:posthog:note:user-activity": {
+      "h": "065220b7dd90",
+      "t": "Les deux permettent d’ouvrir le profil d’une personne et d’afficher ses événements. Amplitude les regroupe par session, du plus récent au plus ancien. PostHog permet aussi de les rechercher et de les filtrer."
     },
     "rev:posthog:note:source-code": {
       "h": "47cc073dbfe0",

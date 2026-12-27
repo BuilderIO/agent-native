@@ -316,6 +316,10 @@
       "h": "1eda23bbf34b",
       "t": "Mods pour HyperFrames"
     },
+    "rev:hyperframes:note:keyframes": {
+      "h": "061fa94db4cd",
+      "t": "Les deux peuvent animer par images clés la position, l’échelle, la rotation et l’opacité."
+    },
     "rev:hyperframes:note:open-aep": {
       "h": "75cdd775f811",
       "t": "HyperFrames ne peut pas ouvrir un .aep. Faites d’abord le rendu des plans dont vous avez besoin dans After Effects, ou recréez l’animation sous forme de page web."

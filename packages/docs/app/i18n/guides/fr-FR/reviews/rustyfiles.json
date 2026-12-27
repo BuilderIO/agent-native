@@ -460,6 +460,46 @@
       "h": "c129f189b2ed",
       "t": "Hacker News, 2025"
     },
+    "rev:rustyfiles:note:search-files": {
+      "h": "3ca69d7ce25d",
+      "t": "Finder recherche des fichiers par nom et par mots contenus dans les fichiers. RustyFiles recherche les noms de fichiers, mais pas les mots qu’ils contiennent."
+    },
+    "rev:rustyfiles:note:make-and-open-zip-files": {
+      "h": "bf3c3d204584",
+      "t": "Finder : il crée et ouvre les fichiers ZIP. RustyFiles : les fichiers liés ne sont pas inclus dans les ZIP qu’il crée."
+    },
+    "rev:rustyfiles:note:color-tags": {
+      "h": "5531c1b3c674",
+      "t": "RustyFiles : il utilise les mêmes."
+    },
+    "rev:rustyfiles:note:rename-many-files-at-once": {
+      "h": "097ea37cf835",
+      "t": "RustyFiles : il vous avertit en cas de conflit."
+    },
+    "rev:rustyfiles:note:airdrop": {
+      "h": "c628820c8ab4",
+      "t": "RustyFiles : la version Agent-Native a le partage à proximité désactivé. Le téléchargement Mac du fabricant inclut AirDrop."
+    },
+    "rev:rustyfiles:note:smart-folders": {
+      "h": "adf41c6cab11",
+      "t": "RustyFiles : il ouvre les dossiers intelligents que vous créez dans Finder."
+    },
+    "rev:rustyfiles:note:run-the-desktop-and-its-icons": {
+      "h": "b2dbe0bc5eb5",
+      "t": "RustyFiles : seule sa version Windows le permet."
+    },
+    "rev:rustyfiles:note:see-whats-filling-your-disk": {
+      "h": "a17e4acbdd13",
+      "t": "Finder : il peut afficher la taille des dossiers et trier selon celle-ci une fois l’option Calculate all sizes activée. RustyFiles calcule l’espace occupé par chaque fichier et dossier."
+    },
+    "rev:rustyfiles:note:compare-two-folders": {
+      "h": "120dc34b52b3",
+      "t": "RustyFiles nécessite le mod Compare folders pour cela."
+    },
+    "rev:rustyfiles:note:copy-move-delete": {
+      "h": "cb2234eda360",
+      "t": "Les deux permettent de copier, déplacer, renommer et supprimer des fichiers. Les fichiers supprimés vont dans la Corbeille. Dans RustyFiles, ces opérations se font entre ses deux panneaux."
+    },
     "orig:finder:plans": {
       "h": "f55277071a8e",
       "t": "Finder est fourni avec chaque Mac. Il n’y a rien à acheter."

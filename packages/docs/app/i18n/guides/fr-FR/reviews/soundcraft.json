@@ -340,6 +340,22 @@
       "h": "375e5c73ef13",
       "t": "Mods pour SoundCraft"
     },
+    "rev:soundcraft:note:cut-clips": {
+      "h": "578a71944aa8",
+      "t": "Les deux permettent de couper, raccourcir et déplacer des parties d’un enregistrement."
+    },
+    "rev:soundcraft:note:fades": {
+      "h": "0327f07d2270",
+      "t": "Les deux permettent de faire apparaître et disparaître progressivement un clip et de faire un fondu enchaîné entre deux clips à leur jonction. SoundCraft dessine les fondus depuis les coins du clip, selon cinq formes."
+    },
+    "rev:soundcraft:note:loudness": {
+      "h": "2c96cf0996d6",
+      "t": "Audition égalise le niveau sonore de plusieurs clips à la fois. Dans SoundCraft, une seule utilisation de Normalize a amené deux clips au même niveau de crête visible."
+    },
+    "rev:soundcraft:note:recording": {
+      "h": "7d6b6cfc5304",
+      "t": "La version de SoundCraft que vous installez avec Get ne peut pas utiliser de microphone. La version de bureau téléchargée depuis son propre site peut enregistrer."
+    },
     "rev:soundcraft:note:noise-reduction": {
       "h": "6fee373af16a",
       "t": "Le noise gate de SoundCraft peut atténuer les silences entre les mots. Il ne peut pas repérer le bourdonnement d’un ventilateur et le supprimer de la voix."
