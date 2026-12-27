@@ -53,8 +53,8 @@
       "t": "Agent-Native Calendar تطبيق مجاني يعمل مع Google Calendar. تعرّف على الأشخاص الذين يناسبهم، وما الذي يمكنه الاطلاع عليه والاحتفاظ به، ومتى يكون Google Calendar كافيًا بالفعل."
     },
     "rev:calendar:v.intro": {
-      "h": "cbe9e0d73eac",
-      "t": "يتكامل Agent-Native Calendar، الذي نطوّره، مع Google Calendar الذي تستخدمه بالفعل، ويضيف أدوات مثل Focus Blocks. يوفّر لك Google صفحة حجز مجانية، لذا **ما الذي يجعل فتح تطبيق تقويم ثانٍ أمرًا يستحق العناء**؟"
+      "h": "ecf142ba6cda",
+      "t": "توفّر لك Google بالفعل صفحة حجز مجانية وتطبيقًا للهاتف، فما **الذي يجعل فتح تقويم ثانٍ يستحق العناء**؟ نقدّم Agent-Native Calendar كإصدار alpha مجاني، مع إضافات للحجز وتعديلات اختيارية مثل Focus Blocks."
     },
     "rev:calendar:v.good[0]": {
       "h": "8a4d12d2d804",
