@@ -18,7 +18,7 @@ export const cadcraft: AppGuide = {
     intro:
       "A client sends you an AutoCAD drawing for one small change. **Will they still be able to edit it** when you send it back?",
     good: [
-      "**Keep cutouts clear when you hatch a panel.** Our hatch stayed editable when we reopened the DXF and printed in black without filling the holes.",
+      "**Keep cutouts clear when you hatch a panel.** The pattern on our panel printed in black and stayed editable in the saved DXF.",
       "**Walls can line up precisely.** Snap to endpoints, midpoints and line intersections.",
       "**You can lay out a drawing at scale.** Scale the view on the sheet while keeping the model at full size.",
     ],
@@ -64,7 +64,7 @@ export const cadcraft: AppGuide = {
           app: "AutoCAD round trip (18 DXFs, 2 DWGs)",
           cells: [
             { status: "missing", text: "0 of 20 passed" },
-            "CADCraft opened all 18 DXFs and neither DWG. Fourteen drawings looked right in both apps. Even so, 17 copies gained an empty layer. Two lines under the drill notes were cut short in one drawing. **AutoCAD couldn’t open one saved copy**.",
+            "**AutoCAD couldn’t open one saved copy.** Check the lines around drill notes too, since two came back short in one drawing.",
           ],
         },
         {
@@ -78,7 +78,7 @@ export const cadcraft: AppGuide = {
           app: "Linked drawings (Xrefs)",
           cells: [
             { status: "missing", text: "No linked drawing here" },
-            "The DXF opened in another tab instead of appearing in the plan. The desktop app supports links but forgets which ones you unloaded when you close the file.",
+            "Ask for a self-contained plan because the linked DXF opened in a separate tab. The desktop app supports links but forgets which ones you unloaded when you close the file.",
           ],
         },
       ],
@@ -112,10 +112,10 @@ export const cadcraft: AppGuide = {
     [
       "CADCraft added an empty layer to 17 copies. In another, two lines under the drill notes were cut short.",
     ],
+    ["CADCraft opened all 18 DXFs and neither DWG. None of the 20 passed."],
     [
-      "It couldn’t open the two DWGs, and none of the 20 passed. AutoCAD couldn’t open one of the copies CADCraft saved.",
+      "In 14, the drawing itself looked right in both apps. AutoCAD couldn’t open one of the copies CADCraft saved.",
     ],
-    ["In 14, the drawing itself looked right in both apps."],
     [
       "The 20 drawings are public files showing machine parts, panels and building components, published by seven companies and open hardware projects.",
     ],
@@ -160,12 +160,12 @@ export const cadcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "**Select the circle to read its diameter.** On this plate, the properties panel gave us both the radius and the diameter of the left opening.",
+            "**Select the circle to read its diameter.** Properties shows both the radius and the diameter.",
           ],
         },
         {
           text: [
-            "The hole is 98 drawing units across. Before ordering a part with a 98 mm hole, check that the drawing uses millimeters.",
+            "The left hole measures 98 drawing units. That means 98 mm only if the drawing uses millimeters.",
           ],
         },
         {
