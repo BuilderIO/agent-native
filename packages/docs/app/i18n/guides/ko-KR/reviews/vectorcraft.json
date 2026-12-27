@@ -9,8 +9,8 @@
       "t": "2026년 12월 테스트 · VectorCraft 0.25.3, 웹 버전 Get 설치"
     },
     "rev:vectorcraft:intro": {
-      "h": "2495508e6024",
-      "t": "Illustrator 사용자라면 도구와 패널, Pathfinder 컨트롤이 익숙하실 거예요. 더 어려운 점은 Illustrator에서 계속 편집할 수 있는 그림을 다른 사람에게 보내는 것입니다."
+      "h": "9f1c120b98c4",
+      "t": "VectorCraft는 로고, 아이콘, 레터링을 그릴 수 있는 무료 앱입니다. 클라이언트가 Illustrator에서 열었을 때 **그림을 얼마나 편집할 수 있나요**?"
     },
     "rev:vectorcraft:choice": {
       "h": "78f6cbfc41f2",
@@ -57,8 +57,8 @@
       "t": "VectorCraft는 로고, 아이콘, 포스터, 지도를 만들 수 있는 무료 오픈 소스 드로잉 앱으로, Illustrator와 비슷한 레이아웃과 도구, 단축키를 제공합니다. 제작자들은 여러 .ai 파일을 열 수 있다고 하지만, .ai로 다시 저장하면 레이어와 실시간 효과가 유지되지 않을 수 있습니다."
     },
     "rev:vectorcraft:v.intro": {
-      "h": "d499204175ba",
-      "t": "VectorCraft는 로고, 아이콘, 포스터, 지도를 만드는 사람을 위한 무료 드로잉 앱입니다. **PDF나 SVG로 결과물을 전달할 수 있을 때 선택하세요.** 고객이 편집 가능한 .ai 파일을 기대한다면 Illustrator를 계속 사용하세요."
+      "h": "9f1c120b98c4",
+      "t": "VectorCraft는 로고, 아이콘, 레터링을 그릴 수 있는 무료 앱입니다. 클라이언트가 Illustrator에서 열었을 때 **그림을 얼마나 편집할 수 있나요**?"
     },
     "rev:vectorcraft:v.good[0]": {
       "h": "f6049793ac99",
@@ -161,16 +161,16 @@
       "t": "레이어와 효과가 바뀔 수 있음"
     },
     "rev:vectorcraft:compat.table.row[1].c[1]": {
-      "h": "d1d1ad133a1b",
-      "t": "VectorCraft 제작자들은 .ai로 저장할 때 레이어와 실시간 효과가 바뀔 수 있다고 안내합니다."
+      "h": "c8ecbabbd259",
+      "t": "VectorCraft 제작자는 .ai로 저장하면 **레이어와 라이브 효과가 바뀔 수 있다**고 안내합니다."
     },
     "rev:vectorcraft:compat.table.row[2].c[0]": {
       "h": "1a2ddaaf5ce7",
       "t": "테스트에서 20개 중 11개 통과"
     },
     "rev:vectorcraft:compat.table.row[2].c[1]": {
-      "h": "5f8b0d8c03c8",
-      "t": "텍스트 뒤에 분홍색 상자가 나타나는지, 지도에서 단색 영역을 가로지르는 가는 선이 생기는지 확인하세요. 실패한 그림 8개에서 가장 흔히 발견된 문제입니다. 20개 중 하나는 판단할 수 없었습니다."
+      "h": "8f6fb113e737",
+      "t": "텍스트 뒤에 **분홍색 상자가 생기는지**, 지도에서 단색 영역을 가로지르는 가는 선이 나타나는지 확인하세요. 테스트에 실패한 그림 8개에서 가장 흔하게 나타난 문제였습니다. 20개 중 하나는 평가할 수 없었습니다."
     },
     "rev:vectorcraft:story:logo.heading": {
       "h": "284ecc5414fa",

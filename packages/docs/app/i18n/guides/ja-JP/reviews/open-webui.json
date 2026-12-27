@@ -57,8 +57,8 @@
       "t": "Open WebUI は、自分で管理できる無料のチャット画面で、ローカルまたはホスト型の AI モデルを利用できます。ChatGPT に標準搭載された検索、画像ツール、ホスティングを手放す代わりに、モデルを選べてオフラインでも使えます。"
     },
     "rev:open-webui:v.intro": {
-      "h": "6cd35f7be30b",
-      "t": "Open WebUIでは、チャットに使うモデルを自分で選べます。**アプリは無料ですが、モデルを用意して設定を管理する必要があります**。すべての運用をOpenAIに任せる形ではありません。"
+      "h": "4eaa6123e8ff",
+      "t": "Open WebUI は、すべての処理を OpenAI に任せるのではなく、回答に使うモデルを自分で選べる無料のチャットアプリです。**実行するコンピューター、選ぶモデル、それに伴う料金を自分で管理できます**。"
     },
     "rev:open-webui:v.good[0]": {
       "h": "103eeb2ef811",
@@ -157,8 +157,8 @@
       "t": "エクスポート不可"
     },
     "rev:open-webui:compat.table.row[1].c[1]": {
-      "h": "da7271c27ced",
-      "t": "ChatGPT Business と Enterprise のアカウントでは、自分のチャットをエクスポートできません。"
+      "h": "7ed0d7aa906d",
+      "t": "ChatGPT Business と Enterprise のアカウントでは、**自分のチャットをエクスポートできません**。"
     },
     "rev:open-webui:compat.table.row[2].c[0]": {
       "h": "b7d31ce7540c",

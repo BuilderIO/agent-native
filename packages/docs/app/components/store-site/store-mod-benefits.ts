@@ -1037,8 +1037,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "You can open it with one click instead of switching windows back and forth.",
       "You need macOS window control for it.",
     ],
-    howTo:
-      "Choose Agent Split View; Agent-Native opens beside this page.",
+    howTo: "Choose Agent Split View; Agent-Native opens beside this page.",
   },
   "zen-ask-my-tabs": {
     intro:
@@ -1061,8 +1060,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "Open the two versions in split view with Link scrolling on, then scroll either side.",
   },
   "zen-smart-history": {
-    intro:
-      "**Find a past visit again without opening the full history list**.",
+    intro: "**Find a past visit again without opening the full history list**.",
     points: [
       "Type a site such as site:example.com, set the From and To dates, and search from the keyboard to cut a long history down to the visit you remember.",
       "Arrow keys move between matches, and choosing a result opens that page.",
@@ -1256,9 +1254,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   "mermaid-rename-node": {
     intro:
       "Rename a flowchart node ID **only after seeing every line that will change**.",
-    points: [
-      "Nothing changes until you confirm the rename.",
-    ],
+    points: ["Nothing changes until you confirm the rename."],
     howTo:
       "Place the cursor on a flowchart node ID in Code, choose Preview rename, and review every affected line before confirming.",
   },
@@ -1283,9 +1279,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   "graphviz-shortest-route": {
     intro:
       "**See the route with the fewest edges between two nodes, highlighted on the rendered graph**.",
-    points: [
-      "A banner lists the route and how many edges it uses.",
-    ],
+    points: ["A banner lists the route and how many edges it uses."],
     howTo:
       "Right-click a start node, choose Shortest route, then click a destination node.",
   },
