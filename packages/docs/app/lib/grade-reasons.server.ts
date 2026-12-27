@@ -1196,7 +1196,8 @@ export const gradeReasons: Partial<
     },
     PhotoCraft: {
       Performance: {
-        sentence: "PhotoCraft wasn’t part of our Pixelmator Pro speed test.",
+        sentence:
+          "We timed PhotoCraft’s web edition against Compositor on one Mac. The Pixelmator Pro test used two separate Macs and didn’t include PhotoCraft, so we can’t compare those times directly.",
         status: "Not tested",
       },
     },
