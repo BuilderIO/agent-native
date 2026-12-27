@@ -204,7 +204,12 @@ it.each(products.filter((name) => totalFor(name) > 0))(
     );
     const total = totalFor(name);
     expect(
-      within(card).getByText(total + (total === 1 ? " report" : " reports")),
+      // oracle-change: The count flags samples of three to nine reports.
+      within(card).getByText(
+        total +
+          (total === 1 ? " report" : " reports") +
+          (total >= 3 && total < 10 ? " · small sample" : ""),
+      ),
     ).toBeTruthy();
     for (const { label } of feedbackFor(undefined, name)?.sources ?? [])
       expect(card.textContent).toContain(label);
