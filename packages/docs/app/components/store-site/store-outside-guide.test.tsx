@@ -105,20 +105,23 @@ it("shows a guide whose alternatives are all outside the Store without Store par
   expect(anchors.filter((id) => !html.includes('id="' + id + '"'))).toEqual([]);
 });
 
-it("keeps the listed app on other languages", async () => {
+// oracle-change: translated Typora guides use the same two outside editors as English.
+it("keeps the Typora roster and listing links consistent in French", async () => {
   const { html } = await comparisonPage("typora", "fr-fr");
-  expect(html).toContain("StackEdit");
+  expect(html).not.toContain("StackEdit");
+  expect(html).toContain('id="option-marktext"');
+  expect(html).toContain('id="option-zettlr"');
   const names = (locale: string) =>
     alternativesForApp("stackedit", locale).map(({ name }) => name);
   expect(names("en-US")).toEqual([]);
-  expect(names("fr-FR")).toContain("Typora");
+  expect(names("fr-FR")).toEqual([]);
   expect(listingGuides("stackedit", "en-US").readingPath).toBe(
     "/apps/reviews/stackedit/",
   );
   const guide = alternatives.find(({ slug }) => slug === "typora");
   assert.isDefined(guide);
   expect(guideAppNames(guide, "en-US", {})).toBe("MarkText, Zettlr");
-  expect(guideAppNames(guide, "fr-FR", {})).toBe("StackEdit");
+  expect(guideAppNames(guide, "fr-FR", {})).toBe("MarkText, Zettlr");
 });
 
 it("names every app a guide covers, in page order", () => {
