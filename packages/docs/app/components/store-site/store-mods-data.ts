@@ -437,13 +437,13 @@ const siteClips: Record<string, ModClip> = {
     },
   },
   "lightcraft-focus-peaking": {
-    src: "/store-preview/mods/lightcraft-focus-peaking.mp4?v=9ff8b21391",
+    src: "/store-preview/mods/lightcraft-focus-peaking.mp4?v=31be20db76",
     width: 1280,
     height: 800,
     alone: {
       poster:
-        "/store-preview/mods/lightcraft-focus-peaking-result.webp?v=2854ca91ca",
-      alt: "A Heceta Head Lighthouse coastal cliffs photo open in LightCraft’s Loupe view. A smooth wipe reveals Focus Peaking marking sharp cliff, tree, and water edges in amber while keeping the smooth sky clean.",
+        "/store-preview/mods/lightcraft-focus-peaking-result.webp?v=151e468b44",
+      alt: "A Heceta Head Lighthouse coastal cliffs photo zoomed to 100% in LightCraft’s Loupe view. Turning on Focus Peaking highlights sharp lighthouse, cliff, and treeline edges in amber while Exposure shifts up and resets back to 0.00.",
     },
   },
   "graphviz-shortest-route": {
