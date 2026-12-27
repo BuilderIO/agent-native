@@ -119,7 +119,7 @@ export const wisprFlowAlternatives: AlternativesGuide = {
         },
         {
           src: "/store-preview/guides/wispr-flow/hex-while-talking.webp",
-          alt: "The Hex app window during our Linux dictation test.",
+          alt: "A blank document with Hex's floating black waveform pill at the top, recorded while dictating on Linux.",
           source: "https://github.com/anomalyco/hex",
           width: 2560,
           height: 1600,
@@ -127,8 +127,8 @@ export const wisprFlowAlternatives: AlternativesGuide = {
       ],
       review: {
         clip: {
-          src: "/store-preview/guides/wispr-flow/hex-dictation.mp4",
-          poster: "/store-preview/guides/wispr-flow/hex-document.webp",
+          src: "/store-preview/guides/wispr-flow/hex-dictation-clip.mp4?v=3d05269104",
+          poster: "/store-preview/guides/wispr-flow/hex-dictation-clip.webp?v=cde852495f",
           width: 1280,
           height: 800,
           alt: "Hex dictating the test passage into a blank document on Linux.",
@@ -203,13 +203,6 @@ export const wisprFlowAlternatives: AlternativesGuide = {
         },
       ],
       review: {
-        clip: {
-          src: "/store-preview/guides/wispr-flow/handy-dictation.mp4",
-          poster: "/store-preview/guides/wispr-flow/handy-document.webp",
-          width: 1280,
-          height: 800,
-          alt: "Handy dictating the test passage into a blank document on Linux.",
-        },
         intro:
           "**Handy is the plain, offline pick.** Press a shortcut, speak, and Handy pastes the transcription into your text field. Its maker says nothing is sent to the cloud.",
         quotes: [
@@ -292,7 +285,7 @@ export const wisprFlowAlternatives: AlternativesGuide = {
         },
         {
           src: "/store-preview/guides/wispr-flow/openwhispr-while-talking.webp",
-          alt: "The OpenWhispr app window during our Linux dictation test.",
+          alt: "A blank document with OpenWhispr's live-transcription box at the bottom right showing High Prior, during dictation on Linux.",
           source: "https://github.com/OpenWhispr/openwhispr",
           width: 2560,
           height: 1600,
@@ -300,8 +293,8 @@ export const wisprFlowAlternatives: AlternativesGuide = {
       ],
       review: {
         clip: {
-          src: "/store-preview/guides/wispr-flow/openwhispr-dictation.mp4",
-          poster: "/store-preview/guides/wispr-flow/openwhispr-document.webp",
+          src: "/store-preview/guides/wispr-flow/openwhispr-dictation-clip.mp4?v=633209d8c5",
+          poster: "/store-preview/guides/wispr-flow/openwhispr-dictation-clip.webp?v=5db42d3536",
           width: 1280,
           height: 800,
           alt: "OpenWhispr dictating the test passage into a blank document on Linux.",
