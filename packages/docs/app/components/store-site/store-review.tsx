@@ -368,6 +368,12 @@ export function StoreReview({
                 <p className={text}>
                   <Highlights text={modCopy.summary(featured.id)} />
                 </p>
+                <p className="m-0 select-text leading-relaxed">
+                  {t("store.modDetail.modRequest", {
+                    mod: modCopy.name(featured.id),
+                    app: review.name,
+                  })}
+                </p>
                 <Link className={link} to={modHref(path, featured)}>
                   {t("features.mod")} · {modCopy.name(featured.id)}
                 </Link>

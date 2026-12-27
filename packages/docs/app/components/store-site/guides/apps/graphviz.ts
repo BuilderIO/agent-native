@@ -271,10 +271,9 @@ export const graphviz: AppGuide = {
           images: [
             {
               label: "Graphviz Online",
-              src: "/store-preview/guides/graphviz-review/picture-graphviz.webp",
-              alt: "Graphviz Online with its text hidden, so a circle of cities and their airline routes fills the window",
-              width: 2880,
-              height: 1800,
+              ...clipSlide(graphvizFormat),
+              width: graphvizFormat.width,
+              height: graphvizFormat.height,
             },
           ],
         },
