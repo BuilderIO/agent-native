@@ -1688,7 +1688,8 @@ it("links the Linux flowchart grades to their own test across guides, reviews an
 
 it.each([
   ["typora", "MarkText", 48.42, "Zettlr"],
-  ["superhuman", "Agent-Native Mail", 40.41, "Gmail"],
+  // oracle-change: Superhuman shares the five-round Gmail retest after the fix.
+  ["superhuman", "Agent-Native Mail", 90.84, "Gmail"],
   ["google-docs", "GenOffice Docs", 8.91, "LibreOffice Writer"],
   ["pixelmator", "PhotoCraft", 74.66, "Compositor"],
 ] as const)(

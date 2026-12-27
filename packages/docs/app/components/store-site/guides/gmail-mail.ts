@@ -1,14 +1,14 @@
 import type { Trial } from "../store-fieldwork";
 
 const summary =
-  "Gmail showed the first ten inbox rows in 1.08 seconds. Agent-Native Mail took 17.92 seconds. Mail was quicker to show a search result and open a 44-message conversation.";
+  "After we fixed Agent-Native Mail and retested it on December 27, the first ten inbox rows appeared in 1.52 seconds, down from 17.92 seconds. Gmail took 1.04 seconds. Mail opened the 44-message conversation in 2.00 seconds and Gmail in 2.15.";
 export const mailPerformance = {
   summary,
-  scope: "Median of three rounds per job · Mac · December 27, 2026",
+  scope: "Median of five rounds per job · Mac · December 27, 2026",
   method:
-    "On December 27, 2026, we opened the same signed-in test mailbox with about 200 conversations on an M4 Mac in Chrome 159. Each job began with a click in a fresh tab. We waited for ten readable inbox rows, a matching thread visible after a subject search, or the latest message in a 44-message thread. Agent-Native Mail search times include selecting a matching suggestion to close the overlay when it appeared and waiting for an unobscured result. Gmail times include expanding the message when needed. Each result had to stay visible for two frames. We alternated which app went first and took the middle time of three rounds.",
+    "On December 27, 2026, we used the same signed-in test mailbox in both hosted apps on an M4 Mac in Chrome 159. We clicked a link in a fresh tab and waited for ten readable inbox rows, an unobscured subject search result or the latest message in a 44-message conversation. Each result had to stay visible for two frames. We counted selecting a matching suggestion in Mail and expanding trimmed content in Gmail when needed. We alternated which app went first. At least one app varied by more than 15% on each job, so we added two rounds and used the middle of all five.",
   limits:
-    "Both apps used the network. Times include the servers and may reflect cached results. The connection measured 782 Mbps down and 798 Mbps up. Search times varied by 32.4% in Gmail and 19.5% in Mail. In an earlier set a search menu hid the result in Mail. One attempt took 36.746 seconds and another timed out. We repeated the entire search test, selecting the matching suggestion to see the thread.",
+    "Times include the network and servers. The browser may have reused cached data. Gmail search ranged from 2.33 to 5.97 seconds and Mail’s inbox from 1.46 to 2.30 seconds. Twice, a shortcut in Mail failed to show the message within 24 seconds. For all five timed runs we used the link Mail created when we opened the conversation. Mail scored 90.84 (A). Leaving out one round at a time gave 86.99 to 90.77, with a B in four of the five cases.",
   evidence: "How we timed it, and every run",
 };
 
@@ -21,26 +21,29 @@ export const mailTrial = {
   source:
     "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/gmail-mail/README.md",
   gradeNotes: {
-    Gmail:
-      "Gmail showed the inbox first. Its subject search times varied by 32.4%.",
+    Gmail: "Gmail opened the inbox first. Its search times varied by 80.3%.",
     "Agent-Native Mail":
-      "Mail took nearly 18 seconds to show the inbox. Search times varied by 19.5%. We reran the search test after the menu hid the result.",
+      "After the fix, Mail opened the inbox in 1.52 seconds. Its times for that job varied by 55.5%. Leaving out one round at a time gave grades from B to A.",
   },
   images: [],
   runs: [
     {
       app: "Gmail",
       tasks: [
-        { task: "Open the inbox", ms: [1143, 1083, 1064], rounds: [1, 2, 3] },
+        {
+          task: "Open the inbox",
+          ms: [1254, 1041, 1025, 1060, 1027],
+          rounds: [1, 2, 3, 4, 5],
+        },
         {
           task: "Search by subject",
-          ms: [3319, 2718, 2438],
-          rounds: [1, 2, 3],
+          ms: [3782, 5968, 4851, 4529, 2333],
+          rounds: [1, 2, 3, 4, 5],
         },
         {
           task: "Open a 44-message thread",
-          ms: [2428, 2355, 2422],
-          rounds: [1, 2, 3],
+          ms: [2316, 2150, 2072, 2074, 2924],
+          rounds: [1, 2, 3, 4, 5],
         },
       ],
     },
@@ -49,18 +52,18 @@ export const mailTrial = {
       tasks: [
         {
           task: "Open the inbox",
-          ms: [18399, 17913, 17922],
-          rounds: [1, 2, 3],
+          ms: [2299, 1455, 1511, 1663, 1522],
+          rounds: [1, 2, 3, 4, 5],
         },
         {
           task: "Search by subject",
-          ms: [1985, 2206, 1818],
-          rounds: [1, 2, 3],
+          ms: [4712, 4410, 4686, 4470, 4599],
+          rounds: [1, 2, 3, 4, 5],
         },
         {
           task: "Open a 44-message thread",
-          ms: [2034, 1978, 2096],
-          rounds: [1, 2, 3],
+          ms: [1972, 2002, 2306, 1922, 2235],
+          rounds: [1, 2, 3, 4, 5],
         },
       ],
     },
