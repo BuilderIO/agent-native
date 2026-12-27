@@ -41,12 +41,12 @@
       "t": "Funktionen"
     },
     "rev:zen:tradeoff": {
-      "h": "4ef886819f78",
-      "t": "Zen deckt Spaces, Ordner, geteilte Ansicht und Linkvorschauen ab. **Sie brauchen Firefox-Add-ons anstelle von Chrome-Erweiterungen.** Geschütztes Video spielte in der von uns geprüften Version nicht, obwohl Zen sagt, eine spätere Version behebe das. Wir haben die Korrektur nicht getestet."
+      "h": "eec65e588259",
+      "t": "Zen bietet Bereiche, Ordner, geteilte Ansicht und Linkvorschauen. **Sie benötigen Firefox-Add-ons anstelle von Chrome-Erweiterungen.** Zwei öffentliche Widevine-Testvideos wurden in Zen 1.28b auf einem Mac abgespielt. Wir haben Netflix nicht ausprobiert."
     },
     "rev:zen:takeaway": {
-      "h": "354aeb0e47d1",
-      "t": "**Probier Zen aus, wenn du deine Arc-Seitenleiste zurückhaben willst.**\n\nGeschützte Videos ließen sich in der von uns getesteten Version weder auf dem Mac noch unter Windows abspielen; Zen gibt an, dass eine spätere Version das behebt, wir haben den Fix aber nicht getestet. Behalte einen zweiten Browser, wenn du eine Chrome-Erweiterung brauchst, für die es kein Firefox-Pendant gibt.\n\nWenn du denselben Browser auf Telefon und Computer willst, nimm stattdessen Brave."
+      "h": "413395308031",
+      "t": "**Probieren Sie Zen aus, wenn Sie Ihre Arc-Seitenleiste zurückhaben möchten.**\n\nZwei öffentliche Widevine-Testvideos wurden in Zen 1.28b auf einem Mac abgespielt. Wir haben Netflix nicht ausprobiert. Behalten Sie einen zweiten Browser, wenn Sie eine Chrome-Erweiterung ohne Firefox-Entsprechung benötigen.\n\nWenn Sie denselben Browser auf Handy und Computer möchten, probieren Sie stattdessen Brave aus."
     },
     "rev:zen:feedback": {
       "h": "a34696b769fd",
@@ -77,8 +77,8 @@
       "t": "**Sie können direkt mit einem Werbeblocker starten.** Zen bietet während der Einrichtung an, die vollständige Version von uBlock Origin zu installieren. Wenn verfügbar, ist sie vorausgewählt. Sie können das Angebot ablehnen."
     },
     "rev:zen:v.bad[0]": {
-      "h": "c499812f97bc",
-      "t": "**Geschützte Videos ließen sich in der von uns getesteten Version nicht abspielen.** Netflix, Disney+, Prime Video und der Webplayer von Spotify funktionierten auf Mac und Windows nicht. Zen gibt an, dass eine spätere Version geschützte Videos behebt, wir haben den Fix aber nicht getestet."
+      "h": "63c1955feac2",
+      "t": "**Geschützte Videos wurden in der von uns getesteten Version nicht abgespielt.** Netflix, Disney+, Prime Video und der Webplayer von Spotify schlugen unter Mac und Windows fehl. Zwei öffentliche Widevine-Videos wurden in 1.28b auf einem Mac abgespielt. Wir haben diese Dienste in dieser Version noch nicht ausprobiert."
     },
     "rev:zen:v.bad[1]": {
       "h": "5be408a9d911",
@@ -125,8 +125,8 @@
       "t": "Zuletzt aktualisiert im Dezember 2026. Dieser Test behandelt Zen 1.27.1b für Mac."
     },
     "rev:zen:method[2][0]": {
-      "h": "749694d2db7e",
-      "t": "Für Informationen zu Anmeldungen und Streaming haben wir die Dokumentation und Versionshinweise von Zen verwendet. Wir haben den Code gelesen, um zu prüfen, was beim Import aus Arc übernommen wird und wie Zen während der Einrichtung uBlock Origin anbietet."
+      "h": "51b512f47b70",
+      "t": "Wir haben die Dokumentation von Zen für Anmeldungen und Streaming in 1.27.1b verwendet. Am 27. Dezember haben wir öffentliche Widevine-Videos von Shaka Player und Bitmovin in Zen 1.28b auf einem Mac abgespielt. Wir haben uns bei keinem Streamingdienst angemeldet. Wir haben seinen Code gelesen, um zu prüfen, was er aus Arc importiert und wie er uBlock Origin während der Einrichtung anbietet."
     },
     "rev:zen:cred[0].text": {
       "h": "c04a274cf294",
@@ -253,12 +253,12 @@
       "t": "Kann ich damit Netflix abspielen?"
     },
     "rev:zen:story:can-it-play-netflix.b[0].t[0]": {
-      "h": "f0df19cfb462",
-      "t": "**Netflix ließ sich auf Mac oder Windows in der von uns getesteten Version nicht abspielen.**"
+      "h": "5a3ace4cf4dd",
+      "t": "**Netflix ist in Zen 1.28b weiterhin unbestätigt.** Zen berichtete, dass geschützte Videos unter Mac oder Windows in 1.27.1b nicht funktionierten, der von uns getesteten Version."
     },
     "rev:zen:story:can-it-play-netflix.b[1].t[0]": {
-      "h": "f7b2de51033c",
-      "t": "Zen sagt, dass eine spätere Version geschütztes Video repariert. Wir haben diese Reparatur nicht getestet."
+      "h": "44026247257c",
+      "t": "Zwei öffentliche Videos mit Widevine, dem Kopierschutz, den Netflix verwendet, wurden in 1.28b auf einem Mac abgespielt. In einem konnten wir fünf Minuten vorspulen, und das andere wurde in 1080p abgespielt."
     },
     "rev:zen:story:links-in-the-right-space.heading": {
       "h": "73d308c17a03",
@@ -473,8 +473,8 @@
       "t": "Zen nennt diese Funktion ebenfalls Boosts."
     },
     "rev:zen:note:netflix-and-other-protected-video": {
-      "h": "4a80ad81206f",
-      "t": "Geschütztes Video spielte in der von uns geprüften Version nicht. Zen sagt, eine spätere Version behebe das; wir haben das nicht getestet. Ob Arc geschütztes Video abspielte, geht aus den Seiten, die wir lesen konnten, nicht hervor, und Arc ist nicht mehr zum Ausprobieren verfügbar."
+      "h": "46cb7d7bccc5",
+      "t": "Geschützte Videos wurden in der von uns getesteten Version nicht abgespielt. Zwei öffentliche Widevine-Testvideos wurden in Zen 1.28b auf einem Mac abgespielt. Wir haben Netflix nicht ausprobiert. Ob Arc geschützte Videos abgespielt hat, steht nicht auf den Seiten, die wir lesen konnten, und Arc steht nicht mehr zum Ausprobieren zur Verfügung."
     },
     "rev:zen:note:pinned-tabs-that-stay-put": {
       "h": "9cb493f10909",
