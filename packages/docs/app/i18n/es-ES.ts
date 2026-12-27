@@ -27,6 +27,8 @@ const esES = {
       download: "Descargar {{file}}",
     },
     trials: {
+      "wispr-flow":
+        "Prueba primero Hex si quieres que se eliminen las muletillas y enseñarle tus nombres; en nuestra prueba en Linux pegó en el cursor y funcionó sin conexión. Nuestras pruebas de dictado en Linux de Handy y OpenWhispr aún están pendientes, así que di la misma frase en cada app antes de cambiar.",
       "openai-skydive":
         "Freefall, Opensky, DeskDive y LocalDive funcionan localmente con los modelos que elijas. En nuestras pruebas en Linux, ninguno cambió nuestra celda de prueba, así que ejecuta primero una tarea pequeña por tu cuenta antes de confiar en ellos.",
       tldraw:

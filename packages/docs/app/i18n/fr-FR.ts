@@ -27,6 +27,8 @@ const frFR = {
       download: "Télécharger {{file}}",
     },
     trials: {
+      "wispr-flow":
+        "Essaie d’abord Hex si tu veux supprimer les mots de remplissage et lui apprendre tes noms ; dans notre test Linux, il a collé au curseur et fonctionné hors ligne. Nos tests de dictée Linux pour Handy et OpenWhispr sont encore à venir, alors dis la même phrase dans chaque app avant de changer.",
       "openai-skydive":
         "Freefall, Opensky, DeskDive et LocalDive fonctionnent en local avec les modèles de votre choix. Lors de nos tests sous Linux, aucun n’a modifié notre cellule de test : lancez donc une petite tâche vous-même avant de vous y fier.",
       tldraw:

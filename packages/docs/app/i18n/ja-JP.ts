@@ -27,6 +27,8 @@ const jaJP = {
       download: "{{file}} をダウンロード",
     },
     trials: {
+      "wispr-flow":
+        "不要なフィラー言葉を取り除き、名前を教えたい場合はまずHexをお試しください。Linuxテストではカーソル位置に貼り付けられ、オフラインでも動作しました。HandyとOpenWhisprのLinux音声入力テストはまだ実施中ですので、切り替える前に各アプリで同じ文を話してみてください。",
       "openai-skydive":
         "Freefall、Opensky、DeskDive、LocalDive はすべて、選択したモデルを使ってローカルで動作します。Linux でのテストでは、どれもテストセルを変更しませんでした。依存する前に、まず小さなタスクを自分で実行してください。",
       tldraw:

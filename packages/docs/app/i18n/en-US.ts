@@ -24,6 +24,8 @@ const enUS = {
       download: "Download {{file}}",
     },
     trials: {
+      "wispr-flow":
+        "Try Hex first if you want filler words removed and names you teach it; in our Linux test it pasted at the cursor and worked offline. Our Linux dictation tests for Handy and OpenWhispr are still to come, so speak the same sentence in each before you switch.",
       "openai-skydive":
         "Freefall, Opensky, DeskDive and LocalDive run locally with models you choose. In our Linux tests none changed our test cell, so run one small task yourself before relying on it.",
       tldraw:

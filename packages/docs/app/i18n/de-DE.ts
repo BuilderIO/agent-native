@@ -27,6 +27,8 @@ const deDE = {
       download: "{{file}} herunterladen",
     },
     trials: {
+      "wispr-flow":
+        "Probiere zuerst Hex, wenn du Füllwörter entfernt und Namen selbst beibringen willst; in unserem Linux-Test fügte es Text an der Cursorposition ein und lief offline. Unsere Linux-Diktiertests für Handy und OpenWhispr stehen noch aus, sprich also denselben Satz in jeder App, bevor du wechselst.",
       "openai-skydive":
         "Freefall, Opensky, DeskDive und LocalDive laufen lokal mit den Modellen deiner Wahl. In unseren Linux-Tests hat keines unsere Testzelle verändert, führe daher selbst eine kleine Aufgabe aus, bevor du dich darauf verlässt.",
       tldraw:

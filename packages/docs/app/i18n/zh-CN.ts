@@ -27,6 +27,8 @@ const zhCN = {
       download: "下载 {{file}}",
     },
     trials: {
+      "wispr-flow":
+        "如果您想去掉填充词并教会它您的名字，请先试用 Hex；在我们的 Linux 测试中，它在光标处粘贴且可离线工作。Handy 和 OpenWhispr 的 Linux 听写测试尚未完成，因此在切换前请在每个应用中说同一句话试试。",
       "openai-skydive":
         "Freefall、Opensky、DeskDive 和 LocalDive 都使用你选择的模型在本地运行。在我们的 Linux 测试中，它们都没有更改测试单元格，因此请先亲自运行一个小任务再依赖它们。",
       tldraw:
