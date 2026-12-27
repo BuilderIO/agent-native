@@ -429,8 +429,6 @@ function Row({
         (item, i) => {
           if (!shown[i]) return [];
           const { value, href, soFar } = item;
-          // The reference app has no letter, and an unfinished score can change,
-          // so both always come with their reason.
           const reason = english
             ? (item.standard ??
               (soFar && pending ? pendingText(pending, name) : undefined))
@@ -454,7 +452,6 @@ function Row({
                 </p>
               ),
             });
-          // Where the reference app has a dash too, this one says “Not graded” in words.
           const dash =
             product.ungraded &&
             i > 0 &&

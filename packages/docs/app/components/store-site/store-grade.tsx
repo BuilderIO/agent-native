@@ -25,10 +25,9 @@ export type ScoreRange = readonly [low: number, high: number];
 
 /**
  * The letter comes from the exact score, before it’s rounded for the page.
- * Only Compatibility has an F, for a score of exactly zero.
  */
-export function letterGrade(value: number, field?: string) {
-  if (field === "Compatibility" && value === 0) return "F";
+export function letterGrade(value: number, _field?: string) {
+  if (value === 0) return "F";
   const n = value + tiny;
   const [a, b, c] = letterCutoffs;
   return n >= a ? "A" : n >= b ? "B" : n >= c ? "C" : "D";
@@ -69,8 +68,8 @@ export function Grade({
   if (value === null) return null;
   if (reference)
     return (
-      <span className="text-lg text-[var(--b-text-secondary)]">
-        <span aria-hidden>—</span>
+      <span className={gradeColors.A}>
+        <strong>A</strong>
         <span className="sr-only">{reference}</span>
       </span>
     );
