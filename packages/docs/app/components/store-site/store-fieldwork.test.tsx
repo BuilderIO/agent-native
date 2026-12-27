@@ -818,7 +818,7 @@ it("grades Squoosh and MAZANOKE with their reason, and not TinyPNG", () => {
   // oracle-change: Each note now gives only its own app’s grade without the PNG job.
   expect(app("squoosh")?.performanceNote).toContain(reason);
   expect(app("mazanoke")?.performanceNote).toBe(
-    "The PNG job decides this grade. Without it, MAZANOKE would get an A, and its Overall would be a C instead of a D.",
+    "The PNG job decides this grade. Without it, MAZANOKE would get an A.",
   );
   expect(fieldwork?.trial?.summary).toContain(
     "Squoosh keeps every pixel, while MAZANOKE reduces the colors and saves a file a third the size.",

@@ -303,7 +303,7 @@ it("opens the reason for MAZANOKE’s speed grade from its letter", () => {
     })
     .closest("tr");
   const reason =
-    "The PNG job decides this grade. Without it, MAZANOKE would get an A, and its Overall would be a C instead of a D.";
+    "The PNG job decides this grade. Without it, MAZANOKE would get an A.";
   expect(row?.textContent).toContain(reason);
   expect(row?.nextElementSibling?.textContent).toContain(reason);
 });
