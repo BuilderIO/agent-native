@@ -677,6 +677,14 @@ export const qcadMove: StudyClip = {
   alt: "In QCAD, 14 selected parts of a bracket move 120 units to the right with @120,0. Undo returns them to the starting position.",
 };
 
+export const marktextHandle: StudyClip = {
+  src: "/store-preview/guides/marktext/marktext-handle-clip.mp4?v=1f93cfe560",
+  poster: "/store-preview/guides/marktext/marktext-handle-clip.webp?v=1870c0101d",
+  width: 1280,
+  height: 800,
+  alt: "In MarkText, the right-edge handle moves Menu cards above Poster run and back, with Bluefin Cafe and 120 prints following the row.",
+};
+
 export const zettlrSearchClip: StudyClip = {
   src: "/store-preview/guides/zettlr/zettlr-search-clip.mp4?v=a7e208a069",
   poster: "/store-preview/guides/zettlr/zettlr-search-clip.webp?v=bbfc76bd88",
