@@ -192,6 +192,23 @@ export const posthog: AppGuide = {
     ],
   ],
   notes: {
+    "event-charts":
+      "Amplitude and PostHog chart how often an event happens over time and break it down by a property. Amplitude\u2019s free plan saves up to ten charts.",
+    dashboards:
+      "Amplitude and PostHog keep several charts together on one page you can share with teammates. In Amplitude, public links for people without an account need a Startups, Growth or Enterprise plan.",
+    "conversion-funnels":
+      "Match the step order and time window before comparing rates.",
+    "retention-windows": "Amplitude and PostHog both have retention charts.",
+    "export-data":
+      "Amplitude and PostHog export a chart\u2019s numbers as a CSV file.",
+    "user-paths":
+      "Amplitude calls this Journeys. PostHog\u2019s free plan has basic paths. Advanced path features, such as grouping similar pages, need the paid plan.",
+    "session-replay":
+      "No app here can replay a visit from before you turned recording on.",
+    "feature-flags":
+      "Amplitude and PostHog include feature flags on their free plans.",
+    "replay-masking":
+      "Check text and form fields separately before you record a form. Both PostHog and Amplitude mask what people type into forms by default, while other text on the page can still appear.",
     "behavioral-cohorts":
       "Amplitude leaves saved behavioral cohorts out of its free plan. Plus includes 20.",
     "error-tracking":
