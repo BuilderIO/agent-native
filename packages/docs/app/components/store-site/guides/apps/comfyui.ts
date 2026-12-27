@@ -176,7 +176,18 @@ export const comfyui: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes, dragging a ComfyUI PNG onto the canvas restores its workflow**, as long as the metadata is still in the file. One user reported loading a full layout simply by dragging a screenshot from the documentation into the editor.",
+            "**Yes, dragging a ComfyUI PNG onto the canvas restores its workflow**, as long as the metadata is still in the file. One user reported loading a full layout simply by dragging a screenshot from the documentation into the editor. We dropped a saved PNG onto a blank canvas and all six boxes came back with their settings, the result boxes empty until Run.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "ComfyUI, restored workflow",
+              src: "/store-preview/apps/comfyui-reopened.webp",
+              width: 2880,
+              height: 1800,
+              alt: "ComfyUI after dropping the saved butterfly PNG: six restored boxes with their settings, and empty result boxes until Run",
+            },
           ],
         },
         {
@@ -186,7 +197,7 @@ export const comfyui: AppGuide = {
         },
         {
           text: [
-            "We haven’t tested reopening a workflow PNG ourselves. You can also export a workflow as JSON to share or track changes.",
+            "You can also export a workflow as JSON to share or track changes.",
           ],
         },
       ],
