@@ -207,7 +207,7 @@ export const pitchAlternatives: AlternativesGuide = {
           "**Open Slide suits new talks and custom designs.** Edit by hand in Agent-Native or use the terminal edition to draft slides with Claude Code or Codex.",
         good: [
           "**Your deck is yours as files.** The terminal version saves it as a folder, so you can keep earlier drafts and publish the one you like on your own site.",
-          "**You can hand over a list of edits at once.** Open Slide’s documentation says that in the terminal version you pin notes to slides and your agent works through them together.",
+          "**You can hand over a list of edits at once.** In the terminal version, pin notes to the slides you want changed and your agent can work through them together.",
           "**Nothing is behind a paywall.** Google Fonts, video, PDFs without a watermark and PowerPoint export are all included, though two users report that PowerPoint exports lose animations and another says tables are hard to edit.",
         ],
         bad: [
@@ -249,7 +249,7 @@ export const pitchAlternatives: AlternativesGuide = {
           },
           {
             q: "Can I keep my brand’s look in Open Slide?",
-            a: "**Yes.** Open Slide’s documentation says that in the terminal version you can add your logo, pick fonts and colors for the whole deck, and save a theme for your agent to follow next time.",
+            a: "**Save a theme for your next deck.** In the terminal version, you can add your logo and choose fonts and colors for the whole presentation. Your agent can reuse those choices next time.",
             sources: [
               [
                 "Open Slide’s documentation",

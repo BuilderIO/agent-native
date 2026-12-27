@@ -179,7 +179,7 @@ export const googleDocsAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "What happens if WordCraft crashes while I’m writing?",
-            a: "WordCraft’s documentation says the desktop app saves recovery copies except for password-protected files. We haven’t checked recovery in the web edition. Keep a separate backup of important drafts.",
+            a: "**Keep a separate backup of important drafts.** WordCraft’s desktop app saves recovery copies except for password-protected files. We haven’t checked recovery in the web edition.",
             sources: [
               [
                 "WordCraft’s documentation",

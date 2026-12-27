@@ -425,16 +425,19 @@ export const cursor: GuideData = {
       quotes: [
         {
           text: "Cursor’s tab completion is just next level",
+          emphasis: "tab completion is just next level",
           source: "Hacker News, 2025",
           href: "https://news.ycombinator.com/item?id=45114365",
         },
         {
           text: "Cursor gives you ability to see the changes, edit changes all using powerful GUI",
+          emphasis: "edit changes all using powerful GUI",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=46469185",
         },
         {
           text: "it quickly gets expensive if you’re using the smarter models",
+          emphasis: "it quickly gets expensive",
           source: "Hacker News, 2025",
           href: "https://news.ycombinator.com/item?id=43721733",
         },
@@ -447,16 +450,19 @@ export const cursor: GuideData = {
       quotes: [
         {
           text: "it makes daily driving an underpowered tablet very easy.",
+          emphasis: "makes daily driving an underpowered tablet very easy",
           source: "Hacker News, 2024",
           href: "https://news.ycombinator.com/item?id=41366672",
         },
         {
           text: "gives me a whole proper IDE in the browser.",
+          emphasis: "a whole proper IDE in the browser",
           source: "Hacker News, 2023",
           href: "https://news.ycombinator.com/item?id=37278264",
         },
         {
           text: "iOS Safari aggressively suspends tabs in the background.",
+          emphasis: "iOS Safari aggressively suspends tabs",
           source: "Hacker News, 2023",
           href: "https://news.ycombinator.com/item?id=36533442",
         },
@@ -469,16 +475,19 @@ export const cursor: GuideData = {
       quotes: [
         {
           text: "It just works, it doesn’t lag, and it doesn’t eat all my RAM.",
+          emphasis: "It just works, it doesn’t lag",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=47952818",
         },
         {
           text: "It is super fast, intuitive to use and open source.",
+          emphasis: "super fast, intuitive to use and open source",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=50381494",
         },
         {
           text: "the way the agent and editor are integrated still feels a bit lacking, and tab completion is the big one for me.",
+          emphasis: "still feels a bit lacking",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=48190863",
         },

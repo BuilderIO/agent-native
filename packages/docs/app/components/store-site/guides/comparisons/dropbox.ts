@@ -164,21 +164,26 @@ export const dropbox: GuideData = {
       quotes: [
         {
           text: "super low latency sync and I’ve never lost data",
+          emphasis: "super low latency sync and I’ve never lost data",
           source: "Hacker News, 2025",
           href: "https://news.ycombinator.com/item?id=44867767",
         },
         {
           text: "sharing outside my org is way easier and more reliable with Dropbox",
+          emphasis: "way easier and more reliable with Dropbox",
           source: "Hacker News, 2021",
           href: "https://news.ycombinator.com/item?id=26438217",
         },
         {
           text: "constantly blaring about new features and corporate sharing tools",
+          emphasis:
+            "constantly blaring about new features and corporate sharing tools",
           source: "Hacker News, 2022",
           href: "https://news.ycombinator.com/item?id=31681866",
         },
         {
           text: "lots of small files slow down sync to a crawl",
+          emphasis: "slow down sync to a crawl",
           source: "Hacker News, 2021",
           href: "https://news.ycombinator.com/item?id=28158738",
         },
@@ -191,16 +196,19 @@ export const dropbox: GuideData = {
       quotes: [
         {
           text: "about 10 years and it has worked great",
+          emphasis: "it has worked great",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=50960388",
         },
         {
           text: "pretty much needs a central server you manage",
+          emphasis: "pretty much needs a central server you manage",
           source: "Hacker News, 2022",
           href: "https://news.ycombinator.com/item?id=32706097",
         },
         {
           text: "i have regular conflicts which i just deal with manually",
+          emphasis: "regular conflicts which i just deal with manually",
           source: "Hacker News, 2023",
           href: "https://news.ycombinator.com/item?id=37253055",
         },

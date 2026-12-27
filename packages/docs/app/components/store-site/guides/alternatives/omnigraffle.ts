@@ -5,7 +5,7 @@ import { works } from "../works";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const omnigraffleAlternatives: AlternativesGuide = {
   slug: "omnigraffle",
-  lead: "A network map and a floor plan both start with lines and shapes. What you need from an OmniGraffle alternative depends on **who decides where each line goes**.",
+  lead: "Which free alternatives to OmniGraffle let you **place every line by hand**, and which can lay out a network for you?",
   overview:
     "Excalidraw lets guests draw without an account but can’t open OmniGraffle files. Graphviz Online takes DOT text, and we found no DOT export in OmniGraffle.",
   original: {

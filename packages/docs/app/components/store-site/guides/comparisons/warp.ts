@@ -165,16 +165,19 @@ export const warp: GuideData = {
       quotes: [
         {
           text: "the only terminal where I can actually edit a long command in place",
+          emphasis: "actually edit a long command in place",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=47937170",
         },
         {
           text: "feel like a wizard",
+          emphasis: "feel like a wizard",
           source: "Hacker News, 2025",
           href: "https://news.ycombinator.com/item?id=44956032",
         },
         {
           text: "when i open a new tab in warp now it defaults to their agent and not my actual terminal",
+          emphasis: "defaults to their agent and not my actual terminal",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=49173536",
         },
@@ -187,21 +190,25 @@ export const warp: GuideData = {
       quotes: [
         {
           text: "Ghostty just feels fast, clean, and out of the way",
+          emphasis: "feels fast, clean, and out of the way",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=47210436",
         },
         {
           text: "3 lines long",
+          emphasis: "3 lines long",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=48631816",
         },
         {
           text: "switched mostly back to konsole for only one reason: memory usage",
+          emphasis: "switched mostly back to konsole",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=50265882",
         },
         {
           text: "horrendous startup time on linux",
+          emphasis: "horrendous startup time on linux",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=50364061",
         },

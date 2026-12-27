@@ -206,21 +206,25 @@ export const finder: GuideData = {
       quotes: [
         {
           text: "Finder does have Miller columns, which to me is the best way to manage and explore files.",
+          emphasis: "the best way to manage and explore files",
           source: "Hacker News, 2025",
           href: "https://news.ycombinator.com/item?id=46040004",
         },
         {
           text: "it's consistent, and works the way macOS works",
+          emphasis: "it's consistent, and works the way macOS works",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=49657058",
         },
         {
           text: "Search in Finder sucks",
+          emphasis: "Search in Finder sucks",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=48382281",
         },
         {
           text: "Until the day when I can right-click on a folder and create a folder inside that folder, I'll consider the Finder inferior to the Windows 98 explorer.",
+          emphasis: "consider the Finder inferior to the Windows 98 explorer",
           source: "Hacker News, 2025",
           href: "https://news.ycombinator.com/item?id=45260959",
         },
@@ -235,11 +239,13 @@ export const finder: GuideData = {
       quotes: [
         {
           text: "I opened one of my photo folders, and the thumbnails appeared almost instantly as I scrolled through the large collection.",
+          emphasis: "the thumbnails appeared almost instantly as I scrolled",
           source: "How-To Geek, 2026, on Windows",
           href: "https://www.howtogeek.com/windows-file-explorer-boring-switching-to-free-open-source-file-manager/",
         },
         {
           text: "Initiating a drag operation on files or folders intermittently fails.",
+          emphasis: "a drag operation on files or folders intermittently fails",
           source: "GitHub, 2026, on Windows 11",
           href: "https://github.com/gelenmedya/rustyfiles/issues/1067",
         },
