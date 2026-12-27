@@ -253,7 +253,7 @@ export const openaiSkydiveAlternatives: AlternativesGuide = {
         bad: [
           "**There is no voice app here.** DeskDive is the hands layer: you still need a connected agent app for conversation, and any voice would come through that agent, not DeskDive itself.",
           "**It is a developer tool.** Setup means registering DeskDive with an agent CLI or wiring MCP by config, not opening an app and talking.",
-          "**On our local Linux test, no edit ever happened.** With DeskDive’s local Ollama brain on Dec 26, 2026, no model turn completed on that machine in that first round, so every typed step stopped before acting and the sheet never changed. On a graphics card the model calls completed, but still produced no answer and no edit, the screen stayed on Running, and Escape did not stop the run. Voice was not tested: the binary’s voice path needs a cloud key, which this test does not use. Cloud providers and signed-in coding agents were not tested either.",
+          "**On our local Linux test, no edit ever happened.** With DeskDive’s local Ollama brain on Dec 26, 2026, no model turn completed on that machine in that first round, so every typed step stopped before acting and the sheet never changed. On a graphics card the model calls completed, taking about 20 to 29 seconds each, but still produced no answer and no edit, the screen stayed on Running, and Escape did not stop the run. Voice was not tested: the binary’s voice path needs a cloud key, which this test does not use. Cloud providers and signed-in coding agents were not tested either.",
         ],
         questions: [
           {
