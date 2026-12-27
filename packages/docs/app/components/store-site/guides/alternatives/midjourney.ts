@@ -261,10 +261,10 @@ export const midjourneyAlternatives: AlternativesGuide = {
           },
           {
             kind: "bad",
-            text: "On the hate side, ComfyUI is just so, so difficult to use on a normal size screen with a trackpad.",
-            emphasis: "so difficult to use",
-            source: "Hacker News, 2026",
-            url: "https://news.ycombinator.com/item?id=48246474",
+            text: "I am on an all AMD system with a 9070 (not XT ) I have been fighting Comfy UI for weeks…",
+            emphasis: "fighting Comfy UI for weeks",
+            source: "Level1Techs, 2025",
+            url: "https://forum.level1techs.com/t/ai-shenanigans-on-9070xt-in-arch-linux-cachyos/230978/23",
           },
         ],
         questions: [
