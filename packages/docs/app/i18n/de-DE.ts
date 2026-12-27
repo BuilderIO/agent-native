@@ -1692,6 +1692,7 @@ const deDE = {
       "Beide negativen Berichte stammen von Leuten, deren Mac die App nicht öffnen konnte (macOS Sequoia).",
     alternativeToSince2023:
       "Die Berichte von AlternativeTo stammen aus der Zeit ab 2023.",
+    ownVideo: "Gezählt aus Kommentaren unter unserem eigenen Video.",
     noneFound:
       "Wir fanden keine Erfahrungsberichte aus erster Hand für eine Bewertung.",
     designSearch:

@@ -1707,6 +1707,7 @@ const frFR = {
       "Les deux avis négatifs viennent de personnes dont le Mac n’a pas pu l’ouvrir (macOS Sequoia).",
     alternativeToSince2023:
       "Ses avis sur AlternativeTo datent de 2023 ou après.",
+    ownVideo: "Compté à partir de commentaires sous notre propre vidéo.",
     noneFound:
       "Nous n’avons trouvé aucun avis de première main pour attribuer une note.",
     designSearch:

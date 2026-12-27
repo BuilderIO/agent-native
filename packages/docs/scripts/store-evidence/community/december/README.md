@@ -14,6 +14,8 @@ The short highlights describe recurring experiences. They are editorial summarie
 
 [Reports added December 27, with where the three readers differed](user-reports-dec27.md)
 
+[YouTube reports added December 27, with a link to each](youtube-dec27.md)
+
 ## Additional searches in December 2026
 
 For Mermaid and Excalidraw we searched Hacker News comments from 2024 through the collection date by product name. We checked the original comment IDs through Firebase, compared authors in memory against each existing product sample and retained one additional report per previously unseen author. This added 12 Mermaid and nine Excalidraw reports. The earlier independent regrade covers the original sample only. Only one of the two OpenPencil comments gave a verdict. Compositor feedback comes exclusively from its issue tracker.
