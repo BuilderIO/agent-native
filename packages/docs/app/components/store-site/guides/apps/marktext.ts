@@ -1,3 +1,4 @@
+import { marktextHandle } from "../clips";
 import { marktextPerformance } from "../marktext-zettlr-performance";
 import type { AppGuide } from "../types";
 
@@ -117,7 +118,9 @@ export const marktext: AppGuide = {
           text: "MarkText’s editing guide",
           href: "https://marktext.me/docs/editing",
         },
+        "Original screen recording of MarkText 0.24.0 on Linux with a fictional print shop table.",
       ],
+      clip: marktextHandle,
     },
     {
       kind: "images",
