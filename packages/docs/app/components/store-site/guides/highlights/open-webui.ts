@@ -20,9 +20,10 @@ export const openWebuiHighlights: ReviewQuote[] = [
   },
   {
     kind: "good",
-    text: "My teen isn't super interested in AI, but whenever they do feel curious they have their own account they can use on our home network.",
-    source: "Hacker News, 2026",
-    url: "https://news.ycombinator.com/item?id=48650822",
+    text: "Ollama + Open WebUI gives you a ChatGPT-like experience completely offline, running on consumer hardware. For privacy-sensitive work or just tinkering without API costs, it is hard to beat.",
+    emphasis: "ChatGPT-like experience completely offline",
+    source: "Bluesky, March 2026",
+    url: "https://bsky.app/profile/clientstacklab.bsky.social/post/3mgxhmcotcp2j",
   },
   {
     kind: "bad",
