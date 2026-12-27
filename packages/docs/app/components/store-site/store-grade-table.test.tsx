@@ -1998,8 +1998,9 @@ it("pins every generated separate-tests note across comparisons and reviews and 
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. Firefox was tested on Linux, Google Chrome, Brave and Zen on a Mac. Brave and Zen ran in both, and their grades come from the Mac.",
     datagrip:
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. DataGrip appears in both tests; its grade comes from the one with DBeaver.",
+    // oracle-change: Photoshop now has a speed grade from its own Mac test with GIMP and PhotoCraft.
     photoshop:
-      "Speed grades here come from two separate tests, so they can’t all be compared with each other. GIMP was tested on Linux, Compositor and PhotoCraft on a Mac. PhotoCraft ran in both, and its grade comes from the Mac.",
+      "Photoshop’s speed grade comes from a separate Mac test, where GIMP and PhotoCraft each got a C. GIMP’s grade here comes from a Linux test, and PhotoCraft’s from the Mac test against Compositor.",
   };
   const actualBySlug: Record<string, string> = {};
   for (const guide of alternatives) {

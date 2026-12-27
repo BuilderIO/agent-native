@@ -7,6 +7,7 @@ import type { GuideFeedback } from "../components/store-site/guides/comparisons/
 import { gimpTrial } from "../components/store-site/guides/gimp-performance";
 import { marktextZettlrTrial } from "../components/store-site/guides/marktext-zettlr-performance";
 import { photocraftCompositorTrial } from "../components/store-site/guides/photocraft-compositor-performance";
+import { photoshopMacTrial } from "../components/store-site/guides/photoshop-performance";
 import { stackeditZettlrTrial } from "../components/store-site/guides/stackedit-zettlr-performance";
 import {
   typoraFollowUp,
@@ -8152,7 +8153,7 @@ function allFieldwork(locale: string, slug?: string): Fieldwork | undefined {
   if (locale === "en-US" && slug === "photoshop") {
     return {
       trial: photocraftCompositorTrial,
-      additionalTrials: [gimpTrial],
+      additionalTrials: [gimpTrial, photoshopMacTrial],
     };
   }
   if (locale === "en-US" && slug === "typora") {
