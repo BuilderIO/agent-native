@@ -5,7 +5,7 @@ export const photoshopAlternatives: AlternativesGuide = {
   slug: "photoshop",
   credits: [{ text: "PhotoCraft picture: the web edition." }],
   heroNote:
-    "Most examples show PhotoCraft for Mac. The version available here runs in a browser.",
+    "The poster, brush, cutout and mask examples use PhotoCraft for Mac. The version available here runs in a browser.",
   lead: "Your client wants one word changed on a poster. **Will the type, effects and layers still be editable** when you send the PSD back to Photoshop?",
   overview:
     "Photoshop still has an edge for plug-ins, actions and fine hair selections. Before switching, try replacing a logo or editing a headline in a PSD you’ve sent back.",
@@ -102,10 +102,10 @@ export const photoshopAlternatives: AlternativesGuide = {
         "**PhotoCraft feels closest to Photoshop**, but this early release doesn’t run Photoshop plug-ins. Developers can inspect files and export layers over MCP using PhotoCraft’s separate command-line app.",
       review: {
         intro:
-          "**Photoshop users will recognize the panels and shortcuts.** We tried poster text, brushes, cutouts and masks on the Mac.",
+          "**Photoshop users will recognize the panels and shortcuts.** PhotoCraft works offline on Mac, Windows and Linux without an account or subscription.",
         good: [
           "**A teammate can carry on in Photoshop.** We changed the city name on a poster and saved a PSD, and Photoshop could still edit the text with its font, size and spacing intact.",
-          "**There’s no bill and no account.** It runs on Mac, Windows and Linux, and works offline.",
+          "**Blend two photos without cutting either one out.** The Screen blend mode lets the lighthouse and coast show through the mountain photo until you switch back to Normal.",
           "**You can refine a cutout later.** We could paint on the same mask again after reopening the project.",
         ],
         bad: [
