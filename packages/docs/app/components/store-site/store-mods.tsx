@@ -72,7 +72,7 @@ function ModAppFilter({
     <Popover open={open} onOpenChange={changeOpen}>
       <PopoverTrigger
         aria-label={label + " · " + search}
-        className="inline-flex min-w-0 max-w-full cursor-pointer items-center gap-2 rounded-full border border-solid border-[var(--b-border-default)] bg-[var(--b-bg-raised)] px-3.5 py-1.5 text-sm font-medium text-[var(--b-text-primary)] max-sm:min-h-11"
+        className="inline-flex min-w-0 max-w-full cursor-pointer items-center gap-2 rounded-[var(--b-radius)] border border-solid border-[var(--b-border-default)] bg-[var(--b-bg-raised)] px-3.5 py-1.5 text-sm font-medium text-[var(--b-text-primary)] max-sm:min-h-11"
       >
         <span className="truncate">{label}</span>
         <IconChevronDown

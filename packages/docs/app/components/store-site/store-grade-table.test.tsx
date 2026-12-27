@@ -583,7 +583,9 @@ it("counts ONLYOFFICE PDFs against Pro originals with Reader returns", () => {
   expect(fileGrade("acrobat", "ONLYOFFICE Document Editor")).toMatchObject({
     passed: 21,
     total: 23,
-    detail: expect.stringContaining("reopened the saved copies in Reader only"),
+    detail: expect.stringContaining(
+      "checked in Acrobat Reader rather than Pro",
+    ),
   });
 });
 
@@ -1924,6 +1926,8 @@ it("pins every generated separate-tests note across comparisons and reviews and 
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. Scribus was tested on Linux, Adobe InDesign and DesignCraft on a Mac. DesignCraft ran in both, and its grade comes from the Mac.",
     autocad:
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. LibreCAD and QCAD Community were tested on Linux, AutoCAD and CADCraft on a Mac. CADCraft ran in both, and its grade comes from the Mac.",
+    lucidchart:
+      "Speed grades here come from two separate tests, so they can’t all be compared with each other. Graphviz Online and Mermaid Live Editor were timed separately from draw.io.",
     warp: "Speed grades here come from two separate tests, so they can’t all be compared with each other. Warp appears in both tests; its grade comes from the one with Ghostty.",
     "google-chrome":
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. Firefox was tested on Linux, Google Chrome, Brave and Zen on a Mac. Brave and Zen ran in both, and their grades come from the Mac.",

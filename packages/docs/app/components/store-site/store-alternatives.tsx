@@ -1806,7 +1806,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
                     type="button"
                     aria-pressed={app === activeHost}
                     onClick={() => setModHost(app.id)}
-                    className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[var(--b-border-default)] px-3 py-2 text-sm text-[var(--b-text-secondary)] aria-pressed:border-[var(--b-text-primary)] aria-pressed:text-[var(--b-text-primary)]"
+                    className="inline-flex cursor-pointer items-center gap-2 rounded-[var(--b-radius)] border border-[var(--b-border-default)] px-3 py-2 text-sm text-[var(--b-text-secondary)] aria-pressed:border-[var(--b-text-primary)] aria-pressed:text-[var(--b-text-primary)]"
                   >
                     <EvenIcon src={appIcon(app)} size={22} />
                     {app.name}
