@@ -126,7 +126,7 @@ export const omnigraffleAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**There’s no drawing scale or formal polish.** You get no rulers or real-world units for floor plans, and one user warns its sketchy look feels unprofessional for customer-facing diagrams.",
-          "**Existing OmniGraffle drawings don’t come over.** Excalidraw can’t open OmniGraffle files, and an SVG exported from OmniGraffle arrived as one flat, uneditable picture.",
+          "**Existing OmniGraffle drawings don’t come over.** Excalidraw can’t open OmniGraffle files, and an exported SVG arrives as one flat, uneditable picture.",
           "**Managing multiple drawings is clumsy.** The free editor keeps one drawing in browser storage, which clearing browser data can erase.",
         ],
         quotes: [
@@ -228,7 +228,7 @@ export const omnigraffleAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**You can’t nudge a single box or label.** Unlike OmniGraffle, every tweak has to be typed in DOT text or solved by switching layout algorithms.",
-          "**You can’t drag a line out of the way.** Some lines in our flowchart took long detours. You control the styling through text and can try a different layout.",
+          "**You can’t drag a line out of the way.** Flowcharts can end up with long detours, and your only controls are DOT styling or switching layouts.",
           "**Very large networks can fail in the browser.** One user reported a large diagram failing in the web editor, so test a slice first.",
         ],
         quotes: [
@@ -294,7 +294,7 @@ export const omnigraffleAlternatives: AlternativesGuide = {
           app: "Excalidraw",
           cells: [
             { status: "missing", text: "Cannot open OmniGraffle files" },
-            { status: "missing", text: "Our SVG opened as a single picture" },
+            { status: "missing", text: "SVG opens as one flat picture" },
             "You’ll need to **redraw any shapes you want to edit separately**.",
           ],
         },
@@ -308,7 +308,7 @@ export const omnigraffleAlternatives: AlternativesGuide = {
         },
       ],
       caption:
-        "Graphviz Online rejected both OmniGraffle drawings we tried. OmniGraffle lists DOT as an import format only.",
+        "Graphviz Online can’t open OmniGraffle (.graffle) files directly, and OmniGraffle lists DOT as an import format only.",
     },
     body: "**Treat a move off OmniGraffle as a redraw, and export a finished PDF or picture for readers** whenever the original still needs to stay editable.",
     evidence: {
