@@ -2,7 +2,8 @@
   "Ableton Live": {
     "source": "https://www.ableton.com/en/release-notes/live-12/",
     "counted": 12,
-    "released": 10
+    "released": 10,
+    "commercialRelease": "2026-12-10"
   },
   "Adobe Acrobat": {
     "source": "https://github.com/Homebrew/homebrew-cask/commits/main/Casks/a/adobe-acrobat-pro.rb",
@@ -198,7 +199,8 @@
   "dbdiagram.io": {
     "source": "https://docs.dbdiagram.io/release-notes/",
     "counted": 12,
-    "released": 9
+    "released": 9,
+    "commercialRelease": "2026-12-17"
   },
   "DBeaver": {
     "source": "https://github.com/dbeaver/dbeaver/releases",
@@ -286,7 +288,8 @@
     "source": "https://apps.apple.com/us/app/final-cut-pro/id424389933",
     "secondSource": "https://apps.apple.com/us/app/id1631624924?platform=mac",
     "counted": 12,
-    "released": 5
+    "released": 5,
+    "commercialRelease": "2026-12-14"
   },
   "Finder": {
     "source": "https://eclecticlight.co/system-updates/",
@@ -483,7 +486,8 @@
   "Loom": {
     "source": "https://loomreleases.atlassian.com/",
     "counted": 12,
-    "released": 3
+    "released": 3,
+    "commercialRelease": "2026-10-22"
   },
   "Lucidchart": {
     "source": "https://community.lucid.co/product-updates",
@@ -601,12 +605,14 @@
   "Notion": {
     "source": "https://www.notion.com/releases/rss.xml",
     "counted": 12,
-    "released": 10
+    "released": 10,
+    "commercialRelease": "2026-12-16"
   },
   "OmniGraffle": {
     "source": "https://www.omnigroup.com/releasenotes/omnigraffle",
     "counted": 12,
-    "released": 4
+    "released": 4,
+    "commercialRelease": "2026-10-14"
   },
   "ONLYOFFICE": {
     "source": "https://github.com/ONLYOFFICE/DesktopEditors/releases",
@@ -670,7 +676,8 @@
   "Pitch": {
     "source": "https://pitch.com/whats-new",
     "counted": 12,
-    "released": 9
+    "released": 9,
+    "commercialRelease": "2026-11-23"
   },
   "Pixelmator Pro": {
     "source": "https://apps.apple.com/us/app/pixelmator-pro/id1289583905",
@@ -832,7 +839,8 @@
   "Typora": {
     "source": "https://github.com/Homebrew/homebrew-cask/commits/HEAD/Casks/t/typora.rb",
     "counted": 12,
-    "released": 9
+    "released": 9,
+    "commercialRelease": "2026-11-27"
   },
   "Umami": {
     "source": "https://github.com/umami-software/umami/releases",

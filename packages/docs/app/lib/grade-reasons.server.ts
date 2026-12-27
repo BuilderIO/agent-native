@@ -1302,13 +1302,6 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
     },
-    Typora: {
-      Development: {
-        sentence:
-          "Typora published version 1.13 in April 2026 and 1.14 in July, but its list leaves some updates undated.",
-        status: "No public record",
-      },
-    },
   },
   "alternatives/vs-code": {
     Cursor: {
@@ -1879,11 +1872,6 @@ export const gradeReasons: Partial<
           "Typora wasn’t in this test. We timed MarkText and Zettlr on Linux, three rounds each, and MarkText exported HTML and PDF much faster.",
         status: "Not tested",
       },
-      Development: {
-        sentence:
-          "Typora published version 1.13 in April 2026 and 1.14 in July, but its list leaves some updates undated.",
-        status: "No public record",
-      },
     },
   },
   "reviews/materialcraft": {
@@ -2203,15 +2191,7 @@ export const gradeReasons: Partial<
       },
     },
   },
-  "reviews/stackedit": {
-    Typora: {
-      Development: {
-        sentence:
-          "Typora published version 1.13 in April 2026 and 1.14 in July, but its list leaves some updates undated.",
-        status: "No public record",
-      },
-    },
-  },
+  "reviews/stackedit": {},
   "reviews/super-productivity": {
     Todoist: {
       Compatibility: {
@@ -2379,13 +2359,5 @@ export const gradeReasons: Partial<
       },
     },
   },
-  "reviews/zettlr": {
-    Typora: {
-      Development: {
-        sentence:
-          "Typora published version 1.13 in April 2026 and 1.14 in July, but its list leaves some updates undated.",
-        status: "No public record",
-      },
-    },
-  },
+  "reviews/zettlr": {},
 };
