@@ -12424,7 +12424,9 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
     );
   }, [canvasFrames]);
   const editorProtectedScreenIds = useMemo(() => {
-    const protectedIds = new Set(selectedIdSet);
+    // Selecting frames as a group only needs their canvas handles. Keep their
+    // previews mounted without booting a separate editor for each tiny frame.
+    const protectedIds = new Set(selectedIdSet.size === 1 ? selectedIdSet : []);
     if (activeId) protectedIds.add(activeId);
     if (hoverPromotedScreenId) protectedIds.add(hoverPromotedScreenId);
     if (interactScreenId) protectedIds.add(interactScreenId);
@@ -12446,7 +12448,10 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
     selectedLayerSelectorGroupsByScreen,
   ]);
   const protectedLiveScreenIds = useMemo(() => {
-    const protectedIds = new Set(editorProtectedScreenIds);
+    const protectedIds = new Set([
+      ...editorProtectedScreenIds,
+      ...selectedIdSet,
+    ]);
     if (fileDragOverFrameId) protectedIds.add(fileDragOverFrameId);
     if (isDragging) {
       const activeDrag = dragState.current;
@@ -12468,6 +12473,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
     editorProtectedScreenIds,
     fileDragOverFrameId,
     isDragging,
+    selectedIdSet,
   ]);
 
   const layoutGridBoardSizeById = useMemo(() => {

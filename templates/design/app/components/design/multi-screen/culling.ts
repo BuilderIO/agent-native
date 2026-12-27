@@ -135,7 +135,7 @@ export function selectStaticPreviewScreenIds({
   viewport,
   visibleViewport = null,
   retainedIds,
-  budget = OVERVIEW_STATIC_PREVIEW_BUDGET,
+  budget,
 }: {
   candidates: readonly { id: string; geometry: FrameGeometry }[];
   viewport: OverscannedViewportBounds | null;
@@ -154,6 +154,14 @@ export function selectStaticPreviewScreenIds({
         isFrameWithinOverscannedViewport(geometry, visibleViewport),
       )
     : [];
+  // Borrow a second pool only for frames actually on screen. Keep offscreen
+  // retention bounded even when a fit-all view contains thousands of frames.
+  const limit =
+    budget ??
+    Math.min(
+      OVERVIEW_STATIC_PREVIEW_BUDGET * 2,
+      Math.max(OVERVIEW_STATIC_PREVIEW_BUDGET, onScreen.length),
+    );
   const nearbyIds = new Set(nearby.map(({ id }) => id));
   const onScreenIds = new Set(onScreen.map(({ id }) => id));
   const retained = candidates.filter(
@@ -167,7 +175,7 @@ export function selectStaticPreviewScreenIds({
         viewport,
       ),
       ...orderByViewportDistance(retained, viewport),
-    ].slice(0, Math.max(0, Math.floor(budget))),
+    ].slice(0, Math.max(0, Math.floor(limit))),
   );
 }
 
