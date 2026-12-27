@@ -232,6 +232,37 @@ export interface FileCreationHistoryEntry {
   recoveryKnownFileIds?: string[];
 }
 
+// Keep the latest action intact, even if it alone exceeds the budget. Older
+// actions must fit as whole batches. Count source strings as UTF-16 and also
+// bound the number of retained geometry and metadata records.
+const FILE_HISTORY_SOURCE_BYTES = 16 * 1024 * 1024;
+const FILE_HISTORY_ENTRIES = 200;
+
+export function limitFileCreationHistory(stack: FileCreationHistoryEntry[]) {
+  let actions = 0;
+  let sourceBytes = 0;
+  let nextBatch: string | undefined;
+  let batchEnd = stack.length;
+  for (const [offset, entry] of stack.slice().reverse().entries()) {
+    const batch = entry.historyBatchId;
+    if (!batch || batch !== nextBatch) {
+      actions++;
+      batchEnd = stack.length - offset;
+    }
+    sourceBytes += entry.content.length * 2;
+    if (
+      actions > 1 &&
+      (actions > MAX_DESIGN_UNDO_STACK ||
+        offset >= FILE_HISTORY_ENTRIES ||
+        sourceBytes > FILE_HISTORY_SOURCE_BYTES)
+    ) {
+      return stack.slice(batchEnd);
+    }
+    nextBatch = batch;
+  }
+  return stack;
+}
+
 export function insertFileCreationHistoryEntry(
   stack: readonly FileCreationHistoryEntry[],
   entry: FileCreationHistoryEntry,
@@ -242,7 +273,7 @@ export function insertFileCreationHistoryEntry(
     : -1;
   if (batchStart < 0) {
     return {
-      stack: [...stack, entry].slice(-MAX_DESIGN_UNDO_STACK),
+      stack: limitFileCreationHistory([...stack, entry]),
       continuesBatch: false,
     };
   }
@@ -254,7 +285,7 @@ export function insertFileCreationHistoryEntry(
     .filter((item) => item.historyBatchId !== batchId).length;
   unrelated.splice(insertionIndex, 0, ...batch, entry);
   return {
-    stack: unrelated.slice(-MAX_DESIGN_UNDO_STACK),
+    stack: limitFileCreationHistory(unrelated),
     continuesBatch: true,
   };
 }
