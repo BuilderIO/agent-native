@@ -59,9 +59,10 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "Agent-Native opens DBeaver in a separate workspace, so your existing connections stay untouched. Charts of query results require a paid edition.",
   ],
   audacity: [
-    "Audacity focuses on **cleaning up and cutting speech**. It suits podcasts, voice-overs and interviews with one or two voices.",
+    "Audacity is **at its best with one or two voices**. Each track has its own volume and effects, but there’s no mixer window for a show with twenty tracks.",
     "Say an interview has a fan humming behind it: sample a few seconds of the fan for noise reduction, then cut the rambling answers and dip the music under the introduction. When it sounds right, export an MP3.",
-    "This edition requires an Apple silicon Mac, keeps outside plug-ins and cloud sharing off, and hasn’t been confirmed for microphone recording (use the download from Audacity’s site if you record live). Keep a backup of older projects, since Audacity 3 can’t open them once converted.",
+    "This edition requires an Apple silicon Mac and keeps outside plug-ins and cloud sharing off. We haven’t confirmed that it can record from a microphone, so use the download from Audacity’s site if you record live.",
+    "Keep a backup of older projects, since Audacity 3 can’t open them once converted.",
   ],
   clips: [
     "Record walkthroughs, demos and feedback without booking a meeting. Capture your screen, send a link, and **teammates can watch when it suits them**.",
@@ -431,10 +432,9 @@ export const appHighlights: Partial<Record<string, readonly string[]>> = {
     "Share measurements and code with developers.",
   ],
   audacity: [
-    "Reduce steady background noise such as a fan or tape hiss.",
     "Trim and move several clips together.",
-    "Dip music under a voice by drawing its volume on the clip.",
-    "Export a finished MP3 or WAV.",
+    "Spot a stray beep in the spectrogram and select it.",
+    "Export a WAV you can open in Audition.",
   ],
   clips: [
     "Trim and split recordings on a timeline.",
