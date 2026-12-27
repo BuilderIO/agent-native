@@ -925,53 +925,54 @@ it("gives every English comparison a table and sourced questions that start clos
       html.split('aria-label="Grades for each app"')[1]?.split("</table>")[0] ??
       "";
     // oracle-change: Skydive presents its evidence in the feature grid without a grades table.
-    expect(slug === "openai-skydive" && table !== "").toBe(false);
-    if (slug !== "openai-skydive") {
-      expect(table.match(/scope="row"/g)).toHaveLength(
-        1 + page.items.length + (alternativesGuide(slug)?.outside?.length ?? 0),
-      );
-      // oracle-change: A column is left out until one of the alternatives has a grade in it. Features and Development always stay.
-      const grades = (page.scores ?? []).map((row) =>
-        appValues(guideScore(row)),
-      );
-      const graded = [
-        // oracle-change: One app with a score is enough for Overall, the original included.
-        [
-          "Overall",
-          [originalValues(page.originalScores), ...grades].some(
-            ({ overall }) => overall !== null,
-          ),
-        ],
-        ["Features", true],
-        // oracle-change: Compatibility stays without a grade too, wherever the apps open files or projects.
-        [
-          "Compatibility",
-          [originalValues(page.originalScores), ...grades].some(
-            ({ cells }) => cells[1]?.applies !== false,
-          ),
-        ],
-        ["Performance", grades.some(({ cells }) => cells[2]?.value != null)],
-        // oracle-change: User feedback shows only with a grade, the original’s included. The counts are further down.
-        [
-          "User feedback",
-          [originalValues(page.originalScores), ...grades].some(
-            ({ cells }) => cells[3]?.value != null,
-          ),
-        ],
-        ["Development", true],
-      ] as const;
-      expect(
-        graded.map(([column]) => [
-          column,
-          table.includes(">" + column + "</th>"),
-        ]),
-      ).toEqual(graded);
-      const columns = graded.flatMap(([column, shown]) =>
-        shown ? [] : [column],
-      );
-      for (const column of columns)
-        expect(html).not.toMatch(new RegExp(" · " + column + " · [A-D] · "));
-    }
+    const hasGrades = slug !== "openai-skydive";
+    expect(Boolean(table)).toBe(hasGrades);
+    expect(table.match(/scope="row"/g) ?? []).toHaveLength(
+      !hasGrades
+        ? 0
+        : 1 +
+            page.items.length +
+            (alternativesGuide(slug)?.outside?.length ?? 0),
+    );
+    // oracle-change: A column is left out until one of the alternatives has a grade in it. Features and Development always stay.
+    const grades = (page.scores ?? []).map((row) => appValues(guideScore(row)));
+    const graded = [
+      // oracle-change: One app with a score is enough for Overall, the original included.
+      [
+        "Overall",
+        [originalValues(page.originalScores), ...grades].some(
+          ({ overall }) => overall !== null,
+        ),
+      ],
+      ["Features", true],
+      // oracle-change: Compatibility stays without a grade too, wherever the apps open files or projects.
+      [
+        "Compatibility",
+        [originalValues(page.originalScores), ...grades].some(
+          ({ cells }) => cells[1]?.applies !== false,
+        ),
+      ],
+      ["Performance", grades.some(({ cells }) => cells[2]?.value != null)],
+      // oracle-change: User feedback shows only with a grade, the original’s included. The counts are further down.
+      [
+        "User feedback",
+        [originalValues(page.originalScores), ...grades].some(
+          ({ cells }) => cells[3]?.value != null,
+        ),
+      ],
+      ["Development", true],
+    ] as const;
+    expect(
+      graded.map(([column]) => [
+        column,
+        table.includes(">" + column + "</th>"),
+      ]),
+    ).toEqual(graded.map(([name, show]) => [name, hasGrades && show]));
+    const columns = graded.flatMap(([column, shown]) =>
+      hasGrades && shown ? [] : [column],
+    );
+    for (const column of columns)
+      expect(html).not.toMatch(new RegExp(" · " + column + " · [A-D] · "));
     // Each Store app's own section can get it, even when the page has only one.
     const group = alternatives.find((guide) => guide.slug === slug);
     for (const { id, name } of group?.apps ?? []) {
@@ -1027,8 +1028,7 @@ it("gives every English comparison a table and sourced questions that start clos
         ? ["file-compatibility"]
         : []),
       // oracle-change: Every guide has public activity again, since Thunderbird joined the mail and calendar pages.
-      "development",
-      "customization",
+      ...(hasGrades ? ["development", "customization"] : []),
       ...(html.includes('id="editor-mods"') ? ["editor-mods"] : []),
       "recommendation",
       "questions",
@@ -1039,7 +1039,7 @@ it("gives every English comparison a table and sourced questions that start clos
       hasGuideTimings(page.fieldwork?.trial) ||
       // oracle-change: The checked VS Code guide leaves out the old timings, like any other guide without a trial.
       page.fieldwork?.additionalTrials?.some(hasGuideTimings) === true;
-    expect(page.scores?.length).toBeGreaterThan(0);
+    expect(Boolean(page.scores?.length)).toBe(hasGrades);
     for (const row of page.scores ?? []) {
       expect(html.split('id="score-' + row.id + '"')).toHaveLength(2);
     }
