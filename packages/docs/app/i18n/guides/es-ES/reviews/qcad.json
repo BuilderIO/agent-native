@@ -253,8 +253,8 @@
       "t": "¿Puedo dibujar con precisión usando el teclado?"
     },
     "rev:qcad:story:keyboard-drafting.body": {
-      "h": "88aedc3a0f69",
-      "t": "**Escriba coordenadas, longitudes y ángulos para situar cada esquina.** Espere a que aparezca el marcador de intersección antes de añadir una cota; de lo contrario, podría medir los puntos equivocados."
+      "h": "ef76b42c110d",
+      "t": "**Escribe coordenadas, longitudes y ángulos para colocar cada esquina.** Espera a que aparezca el marcador de intersección antes de añadir una cota, o medirás los puntos equivocados. Mueve 14 elementos seleccionados escribiendo @120,0, 120 unidades a la derecha y cero hacia arriba o hacia abajo, confirma el desplazamiento y luego Undo desde la barra de herramientas los devuelve."
     },
     "rev:qcad:story:keyboard-drafting.img[0].alt": {
       "h": "037f87deb4d7",
@@ -575,6 +575,10 @@
     "orig:autocad:st:librecad-stretch-dimensions.img[1].alt": {
       "h": "bdcb1f29f260",
       "t": "La sección en LibreCAD ahora indica 47, con los lados inclinados donde antes el escalón era recto"
+    },
+    "rev:qcad:story:keyboard-drafting.clip.alt": {
+      "h": "ffd2557f2428",
+      "t": "En QCAD, 14 piezas seleccionadas de un soporte se desplazan 120 unidades a la derecha con @120,0. Undo las devuelve a la posición inicial."
     }
   }
 }

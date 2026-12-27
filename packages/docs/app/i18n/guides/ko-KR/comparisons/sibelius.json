@@ -89,8 +89,8 @@
       "t": "Sibelius 선택을 후회한 사용자 글"
     },
     "alt:sibelius:app:musescore.intro": {
-      "h": "56c2e191a333",
-      "t": "MuseScore Studio는 악보를 작성하는 무료 오픈 소스 앱입니다. **오선보가 여덟 단으로 제한되지 않으므로**, 학교 밴드와 교향악단 모두 같은 도구를 사용할 수 있습니다."
+      "h": "15072442b5a6",
+      "t": "MuseScore Studio는 악보를 작성하는 무료 오픈소스 앱입니다. **단수는 여덟 개로 제한되지 않으므로** 학교 밴드와 교향악단 모두 같은 도구를 사용할 수 있습니다. 클립에서는 파란 선이 피아노 연습곡의 처음 몇 마디를 따라 이동한 뒤 시작으로 돌아옵니다."
     },
     "alt:sibelius:app:musescore.slides[0].alt": {
       "h": "c6f892327bd5",
@@ -639,6 +639,10 @@
     "cmp:sibelius:fb[1].q[1].source": {
       "h": "a19bd6d1c9ee",
       "t": "Hacker News, 2022"
+    },
+    "alt:sibelius:app:musescore.rev.clip.alt": {
+      "h": "4b482646aba2",
+      "t": "MuseScore Studio에서 Harbor Prelude Study라는 피아노 악보. 파란 선이 처음 마디들을 따라 이동한 뒤 시작으로 돌아갑니다."
     }
   }
 }

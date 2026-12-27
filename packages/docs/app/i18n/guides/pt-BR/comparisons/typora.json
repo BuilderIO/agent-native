@@ -201,8 +201,8 @@
       "t": "Guia do MarkText"
     },
     "alt:typora:app:zettlr.intro": {
-      "h": "eae52b75405a",
-      "t": "O Zettlr é um editor de Markdown gratuito para **escrever com fontes, notas de rodapé e prazos**."
+      "h": "acc3d761485a",
+      "t": "O Zettlr é um editor Markdown gratuito para **escrever com fontes, notas de rodapé e prazos**. A busca em todos os arquivos lista cada correspondência nos seus capítulos, e selecionar um resultado abre esse capítulo na correspondência."
     },
     "alt:typora:app:zettlr.slides[0].alt": {
       "h": "e180f52445a1",
@@ -671,6 +671,10 @@
     "cmp:typora:speed[marktext:MarkText]": {
       "h": "e614adea2cf2",
       "t": "Cronometramos o MarkText contra o Zettlr no Linux, três rodadas cada um. O Typora não estava neste teste."
+    },
+    "alt:typora:app:zettlr.rev.clip.alt": {
+      "h": "82f38e67c792",
+      "t": "Zettlr pesquisando notas inventadas de Mountain Lakes por \"mountain\". A lista de resultados mostra correspondências em vários capítulos, e selecionar uma abre esse capítulo na correspondência."
     }
   }
 }

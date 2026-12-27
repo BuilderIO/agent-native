@@ -253,8 +253,8 @@
       "t": "Kann ich präzise über die Tastatur zeichnen?"
     },
     "rev:qcad:story:keyboard-drafting.body": {
-      "h": "88aedc3a0f69",
-      "t": "**Geben Sie Koordinaten, Längen und Winkel ein, um jede Ecke zu positionieren.** Warten Sie auf die Markierung des Schnittpunkts, bevor Sie eine Bemaßung hinzufügen, sonst messen Sie möglicherweise die falschen Punkte."
+      "h": "ef76b42c110d",
+      "t": "**Geben Sie Koordinaten, Längen und Winkel ein, um jede Ecke zu positionieren.** Warten Sie auf die Schnittpunktmarkierung, bevor Sie eine Bemaßung hinzufügen, sonst messen Sie möglicherweise die falschen Punkte. Verschieben Sie 14 ausgewählte Elemente, indem Sie @120,0 eingeben, 120 Einheiten nach rechts und null nach oben oder unten, bestätigen Sie die Verschiebung, dann bringt Undo aus der Symbolleiste sie zurück."
     },
     "rev:qcad:story:keyboard-drafting.img[0].alt": {
       "h": "037f87deb4d7",
@@ -575,6 +575,10 @@
     "orig:autocad:st:librecad-stretch-dimensions.img[1].alt": {
       "h": "bdcb1f29f260",
       "t": "Der Abschnitt in LibreCAD zeigt jetzt 47; die Schultern sind schräg, wo der Absatz zuvor rechtwinklig war"
+    },
+    "rev:qcad:story:keyboard-drafting.clip.alt": {
+      "h": "ffd2557f2428",
+      "t": "In QCAD verschieben sich 14 ausgewählte Teile einer Halterung mit @120,0 um 120 Einheiten nach rechts. Undo bringt sie an die Ausgangsposition zurück."
     }
   }
 }

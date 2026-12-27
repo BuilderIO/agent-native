@@ -129,8 +129,8 @@
       "t": "Limites d’utilisation de Claude"
     },
     "alt:claude-code:app:opencode.intro": {
-      "h": "0b19bd39515a",
-      "t": "**OpenCode vous permet de changer de modèle sans quitter le projet.**"
+      "h": "97900d6f6889",
+      "t": "**OpenCode vous permet de changer de modèle sans quitter le projet.** Pour ajouter les fichiers du projet qui comptent, tapez @ dans la zone de message et choisissez dans la liste qui s’ouvre. En tapant @src, vous affichez le dossier src et ses fichiers TypeScript, pour faire entrer le bon code dans la demande au lieu de le décrire."
     },
     "alt:claude-code:app:opencode.slides[0].alt": {
       "h": "2b768e9867c7",
@@ -751,6 +751,10 @@
     "gr:alternatives/claude-code:Codex CLI:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "Pas assez d’avis"
+    },
+    "alt:claude-code:app:opencode.rev.clip.alt": {
+      "h": "472092ce1934",
+      "t": "Application bureau OpenCode avec un projet de ferry fictif ouvert. En tapant @src dans la zone de message, un sélecteur s’ouvre et affiche le dossier src et deux fichiers TypeScript fictifs."
     }
   }
 }

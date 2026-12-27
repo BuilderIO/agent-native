@@ -129,8 +129,8 @@
       "t": "Claude 的使用限额"
     },
     "alt:claude-code:app:opencode.intro": {
-      "h": "0b19bd39515a",
-      "t": "**OpenCode 允许你在项目中直接切换模型。**"
+      "h": "97900d6f6889",
+      "t": "**OpenCode 让你无需离开项目就能切换模型。** 要添加重要的项目文件，请在消息框中输入 @，然后从打开的列表中选择。输入 @src 会列出 src 文件夹及其 TypeScript 文件，这样你可以把正确的代码加入请求，而不必描述它。"
     },
     "alt:claude-code:app:opencode.slides[0].alt": {
       "h": "2b768e9867c7",
@@ -751,6 +751,10 @@
     "gr:alternatives/claude-code:Codex CLI:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "评价数量太少"
+    },
+    "alt:claude-code:app:opencode.rev.clip.alt": {
+      "h": "472092ce1934",
+      "t": "OpenCode 桌面应用中打开了一个虚构的渡轮项目。在消息框中输入 @src 会打开一个选择器，列出 src 文件夹和两个虚构的 TypeScript 文件。"
     }
   }
 }
