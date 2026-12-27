@@ -121,8 +121,8 @@
       "t": "**Lightroom Classic est le plus rapide pour exporter une séance terminée, darktable juste derrière.** RawTherapee prend nettement plus longtemps, et LightCraft peut prendre plusieurs minutes même avec un correctif de plantage que la version propre de ses éditeurs n'a pas.\n\nPour ouvrir un nouveau dossier, darktable et RawTherapee semblent presque instantanés, et darktable éclaircit un lot le plus vite."
     },
     "rev:lightcraft:method[0][0]": {
-      "h": "7efc2aa46403",
-      "t": "Nous avons utilisé les applications web et Mac, versions 0.22.0 et 0.23.0. La note Fonctionnalités porte sur l’application de bureau, car nous n’avons vérifié que certaines fonctionnalités sur le web. La prise en charge des catalogues et des préréglages sur ordinateur est indiquée dans la documentation. La limite concernant le profil des préréglages s’applique à la version 0.23.0."
+      "h": "3e71bd4ec966",
+      "t": "Nous avons utilisé les applications web et Mac, versions 0.22.0 et 0.23.0. La note Fonctionnalités porte sur l’application de bureau, car nous n’avons vérifié que certaines fonctionnalités sur le web. La prise en charge des catalogues sur ordinateur vient de la documentation ; nous avons importé un préréglage XMP dans l’application Mac, version 0.23.0. La limite concernant le profil des préréglages s’applique à la version 0.23.0."
     },
     "rev:lightcraft:method[1][0]": {
       "h": "0e307fce8693",
@@ -193,12 +193,12 @@
       "t": "Les petits lots RAW (jusqu’à 30 mégapixels) s’exportaient sans problème. **Les lots contenant une photo de 42 mégapixels ou plus plantaient à répétition et ne produisaient aucun fichier.**"
     },
     "rev:lightcraft:compat.table.row[2].c[0]": {
-      "h": "fbd040238f7d",
-      "t": "Lit les préréglages XMP, selon sa doc"
+      "h": "46b78f2e7532",
+      "t": "A importé notre préréglage XMP"
     },
     "rev:lightcraft:compat.table.row[2].c[1]": {
-      "h": "bb4f930c9cd7",
-      "t": "L’importation de préréglages est documentée pour l’application de bureau (nous ne l’avons pas testée là-bas), tandis que le sélecteur de préréglages ne s’ouvrait pas dans la version proposée ici. LightCraft ne peut pas lire les fichiers de profil de couleur séparés d’Adobe, si bien que les préréglages qui en dépendent peuvent sembler différents ou n’avoir aucun effet visible."
+      "h": "b90cbc421409",
+      "t": "L’application Mac a importé notre préréglage XMP fictif et appliqué son exposition, son contraste et sa balance des blancs, tandis que le sélecteur de préréglages ne s’est pas ouvert dans la version proposée ici. LightCraft ne lit pas les profils colorimétriques séparés d’Adobe ; les préréglages qui en dépendent peuvent donc paraître différents ou n’avoir aucun effet visible."
     },
     "rev:lightcraft:story:compare-shots.heading": {
       "h": "70a720a71b30",

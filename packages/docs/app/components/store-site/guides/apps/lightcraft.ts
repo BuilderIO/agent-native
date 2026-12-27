@@ -104,13 +104,8 @@ export const lightcraft: AppGuide = {
         {
           app: "Lightroom presets (.xmp / .lrtemplate)",
           cells: [
-            {
-              status: "partial",
-              text: "Reads XMP presets, per its docs",
-              source:
-                "https://github.com/storytold/lightcraft/blob/main/docs/xmp-interop.md",
-            },
-            "Preset import is documented for the desktop app (we haven’t tested it there), while the preset picker did not open in the version offered here. LightCraft can’t read Adobe’s separate color profile files, so presets that depend on one can look different or have no visible effect.",
+            { status: "partial", text: "Imported our XMP preset" },
+            "The Mac app imported our made-up XMP preset and applied its exposure, contrast and white balance, while the preset picker did not open in the version offered here. LightCraft can’t read Adobe’s separate color profile files, so presets that depend on one can look different or have no visible effect.",
           ],
         },
       ],
@@ -127,7 +122,7 @@ export const lightcraft: AppGuide = {
     "One person found LightCraft’s layout very close to Lightroom’s. Another couldn’t get their photos to look good, and a third was let down by the masking.",
   method: [
     [
-      "We used the web and Mac apps, versions 0.22.0 and 0.23.0. The Features grade covers the desktop app because we checked only some features on the web. Desktop catalog and preset support come from the documentation. The preset profile limitation applies to 0.23.0.",
+      "We used the web and Mac apps, versions 0.22.0 and 0.23.0. The Features grade covers the desktop app because we checked only some features on the web. Desktop catalog support comes from the documentation; we imported one XMP preset into the Mac app, version 0.23.0. The preset profile limitation applies to 0.23.0.",
     ],
     [
       "For LightCraft 0.23.0, its makers verified files from 557 of the 1,446 camera models on Adobe’s list.",

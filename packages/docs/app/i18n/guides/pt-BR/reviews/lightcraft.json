@@ -121,8 +121,8 @@
       "t": "**O Lightroom Classic é o mais rápido para exportar uma sessão pronta, com o darktable logo atrás.** O RawTherapee leva visivelmente mais tempo, e o LightCraft pode levar vários minutos mesmo com uma correção de travamento que o próprio lançamento dos fabricantes não tem.\n\nPara abrir uma pasta nova, darktable e RawTherapee parecem quase instantâneos, e o darktable clareia um lote mais rápido."
     },
     "rev:lightcraft:method[0][0]": {
-      "h": "7efc2aa46403",
-      "t": "Usamos os aplicativos para web e Mac, nas versões 0.22.0 e 0.23.0. A nota de Recursos se refere ao aplicativo para desktop, pois verificamos apenas alguns recursos na versão para web. O suporte a catálogos e predefinições no desktop foi confirmado na documentação. A limitação de perfil das predefinições se aplica à versão 0.23.0."
+      "h": "3e71bd4ec966",
+      "t": "Usamos os aplicativos para web e Mac, nas versões 0.22.0 e 0.23.0. A nota de Recursos se refere ao aplicativo para desktop, pois verificamos apenas alguns recursos na versão para web. O suporte a catálogos no desktop vem da documentação; importamos uma predefinição XMP no app para Mac, versão 0.23.0. A limitação de perfil das predefinições se aplica à versão 0.23.0."
     },
     "rev:lightcraft:method[1][0]": {
       "h": "0e307fce8693",
@@ -193,12 +193,12 @@
       "t": "Lotes RAW menores (até 30 megapixels) exportaram sem problemas. **Lotes com uma foto de 42 megapixels ou maior travaram repetidamente e não produziram arquivos.**"
     },
     "rev:lightcraft:compat.table.row[2].c[0]": {
-      "h": "fbd040238f7d",
-      "t": "Lê predefinições XMP, segundo a documentação"
+      "h": "46b78f2e7532",
+      "t": "Importou nossa predefinição XMP"
     },
     "rev:lightcraft:compat.table.row[2].c[1]": {
-      "h": "bb4f930c9cd7",
-      "t": "A importação de predefinições está documentada para o app desktop (não testamos lá), enquanto o seletor de predefinições não abriu na versão oferecida aqui. O LightCraft não consegue ler os arquivos de perfil de cor separados da Adobe, então predefinições que dependem de um deles podem parecer diferentes ou não ter efeito visível."
+      "h": "b90cbc421409",
+      "t": "O app para Mac importou nossa predefinição XMP fictícia e aplicou exposição, contraste e balanço de branco, enquanto o seletor de predefinições não abriu na versão oferecida aqui. O LightCraft não lê os arquivos de perfil de cor separados da Adobe, então predefinições que dependem deles podem ficar diferentes ou não ter efeito visível."
     },
     "rev:lightcraft:story:compare-shots.heading": {
       "h": "70a720a71b30",
