@@ -220,6 +220,19 @@ export const figcraft: AppGuide = {
           ],
         },
         {
+          wide: true,
+          images: [
+            {
+              label: "Wide and narrow",
+              detail: "FigCraft",
+              src: "/store-preview/guides/figcraft/figcraft-cards-widths.webp",
+              alt: "The Weekends outside travel page in FigCraft shown side by side at a wide four-column width and a narrow two-column wrapped width",
+              width: 1922,
+              height: 756,
+            },
+          ],
+        },
+        {
           text: [
             "We tried this on a page built in FigCraft. If you’re bringing a layout over from Figma, check it at each width you plan to use.",
           ],
