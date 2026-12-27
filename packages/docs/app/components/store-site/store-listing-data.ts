@@ -278,8 +278,8 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
     overview:
       "Brave Browser is a free, open-source alternative to Google Chrome that blocks ads and trackers by default. Pages load without the clutter, and you can adjust protection for any individual site.",
     features: [
-      "Block ads and trackers by default",
-      "Adjust Shields for an individual site",
+      "Import bookmarks from Chrome",
+      "Choose which sites can use third-party cookies",
       "Ask Leo to summarize a long article",
       "Browse the web with a Chromium-based engine",
     ],
@@ -521,9 +521,9 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
     overview:
       "PostHog is a free alternative to Amplitude for seeing how people use your product through dashboards and funnels. It connects to your own PostHog Cloud project, so you need a PostHog account. Most of PostHog is open source. The enterprise features in Cloud aren’t.",
     features: [
-      "Review product usage on dashboards",
-      "Analyze funnels step by step",
-      "Explore session insights",
+      "Track active users over time",
+      "Compare trial signups by device",
+      "See which signup step loses the most people",
       "Connect to your own PostHog Cloud project",
       "Customize this window without changing your PostHog project",
     ],
@@ -729,9 +729,9 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
     overview:
       "CADCraft is a free, open-source alternative to AutoCAD for drafting precise 2D drawings such as floor plans and technical details. Geometry is defined by dimensions and coordinates, so a drawing shows exactly how something should be built.",
     features: [
-      "Draft floor plans, technical details and measured layouts",
-      "Define geometry with exact dimensions and coordinates",
-      "Create precise 2D drawings for architecture and engineering",
+      "Place walls and holes by their coordinates",
+      "Snap lines to endpoints and intersections",
+      "Keep furniture on a separate layer",
       "Communicate how something should be built",
     ],
   },

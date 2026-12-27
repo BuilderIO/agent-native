@@ -219,6 +219,16 @@ const pictures: Record<string, AppPicture[]> = {
       alt: "NoteCraft with a checklist, Hokusai’s Great Wave and a table of prints",
     },
   ],
+  brave: [
+    {
+      lead: true,
+      src: "/store-preview/guides/google-chrome/brave-shields-options.webp",
+      width: 1440,
+      height: 900,
+      credit: libraryOfCongress("https://www.loc.gov/item/2011630340/"),
+      alt: "Brave’s Shields panel showing the controls for ads, trackers and third-party cookies on one site",
+    },
+  ],
   cadcraft: [
     {
       src: "/store-preview/guides/cadcraft/twin-vent.png",
