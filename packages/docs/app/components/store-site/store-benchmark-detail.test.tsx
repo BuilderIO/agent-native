@@ -142,9 +142,8 @@ it("keeps comparison sections and columns in the guide’s editorial or score or
         return overall === null ? null : Number(display(overall));
       });
     // oracle-change: Figma follows the editorial order without changing benchmark scores.
-    if (alternativesGuide(slug)?.keepAppOrder) expect(order).toEqual(own);
     const ranked = scoreOrder(slug, rows);
-    if (!alternativesGuide(slug)?.keepAppOrder) expect(order).toEqual(ranked);
+    expect(order).toEqual(alternativesGuide(slug)?.keepAppOrder ? own : ranked);
     const graded = shown(ranked).filter((score) => score !== null);
     expect({ slug, graded }).toEqual({
       slug,
