@@ -224,7 +224,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "photocraft-layer-names": {
     intro:
-      "**Change Spring to Summer in five layer names at once**, keeping the rest of each name and the words on the canvas intact.",
+      "**Find and replace a word across many layer names at once**, keeping the rest of each name and the words on the canvas intact.",
     points: [
       "Only selected layers and groups change. The search is case-sensitive and replaces every exact match.",
       "Check the match count and an example before you apply the change. One Undo restores all the names.",
