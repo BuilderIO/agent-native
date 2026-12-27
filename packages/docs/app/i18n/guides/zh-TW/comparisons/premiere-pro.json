@@ -938,7 +938,7 @@
     },
     "cmp:premiere-pro:trial.gn[FilmCraft]": {
       "h": "ad9a71298879",
-      "t": "FilmCraft 的速度等級適用於 Mac 應用程式。「取得」安裝的是網頁版，所以感受可能不同。"
+      "t": "FilmCraft 的速度等級適用於 Mac 應用程式。「Get」安裝的是網頁版，所以感受可能不同。"
     },
     "orig:premiere-pro:perf.summary": {
       "h": "af5cc4a454eb",
@@ -978,7 +978,7 @@
     },
     "cmp:premiere-pro:speed[FilmCraft]": {
       "h": "2c7bfd805ca5",
-      "t": "FilmCraft 在我們與 CapCut 的測試中得到了速度字母等級。Premiere Pro 並未參加那次測試。FilmCraft 的速度等級適用於 Mac 應用程式。「取得」安裝的是網頁版，所以感受可能不同。CapCut 從主畫面開始，必須建構其編輯器。FilmCraft、Shotcut 和 Kdenlive 則以已經開啟的空白編輯器開始。"
+      "t": "FilmCraft 在我們與 CapCut 的測試中得到了速度字母等級。Premiere Pro 並未參加那次測試。FilmCraft 的速度等級適用於 Mac 應用程式。「Get」安裝的是網頁版，所以感受可能不同。CapCut 從主畫面開始，必須建構其編輯器。FilmCraft、Shotcut 和 Kdenlive 則以已經開啟的空白編輯器開始。"
     }
   }
 }
