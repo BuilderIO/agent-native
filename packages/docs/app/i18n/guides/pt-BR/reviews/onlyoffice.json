@@ -133,8 +133,8 @@
       "t": "Usamos 20 documentos do Word publicados no GOV.UK, o site do governo do Reino Unido. Um agente de IA escolheu sozinho as páginas da web de 18 deles, e uma regra fixa escolheu os outros dois. Dos 12 que contam, o agente escolheu 11. As duas listas de páginas foram definidas antes de qualquer aplicativo salvar uma cópia. Depois, substituímos três documentos que continham endereços de e-mail por outros das mesmas listas de páginas que passaram nas nossas verificações. Alguns aplicativos já tinham salvo cópias desses três documentos, mas ainda não os tínhamos aberto no Word. Um script fez uma pequena edição em cada documento e o salvou. Usamos a própria janela do ONLYOFFICE 10.0.0. Abrimos as cópias salvas no Microsoft Word e comparamos as páginas com os originais. Apenas 12 documentos contam, porque os outros oito usam fontes que não estavam nos dois Macs de teste."
     },
     "rev:onlyoffice:method[5][0]": {
-      "h": "5a8445774f4d",
-      "t": "Para o WordCraft, o GenOffice Docs e o LibreOffice Writer, o documento precisava ter a aparência correta no editor e continuar correto ao ser aberto no Word. Para o ONLYOFFICE, mostramos apenas quantos continuaram corretos. Modelos de IA compararam as páginas sem saber qual aplicativo as havia salvado. Depois da primeira contagem, adicionamos uma verificação. Em oito desses 12 documentos, a própria edição poderia ter movido algum elemento, então fizemos a mesma edição no Word e comparamos novamente. Uma mudança que também ocorre no Word não conta contra o aplicativo. Definimos essa regra antes de ver os novos resultados. Um modelo de IA, Claude Opus 5.6, fez essa segunda comparação. Ele acrescentou um documento à contagem do ONLYOFFICE. Ainda não verificamos a aparência dos originais no próprio ONLYOFFICE."
+      "h": "1dee423842e8",
+      "t": "Nos quatro aplicativos, o original tinha que parecer correto no editor e a cópia editada tinha que parecer correta ao retornar ao Word. Modelos de IA compararam as páginas retornadas sem saber qual aplicativo as havia salvo. Depois da nossa primeira contagem, adicionamos uma verificação. Em oito daqueles 12 documentos, a própria edição poderia ter deslocado algo, então fizemos a mesma edição no Word e comparamos de novo. Uma alteração que o Word também faz não conta contra um aplicativo. Definimos essa regra antes de vermos os novos resultados. Um modelo de IA, Claude Opus 5.6, fez essa segunda comparação. Ele adicionou um documento à contagem do ONLYOFFICE. Verificamos cada página no ONLYOFFICE 10.0.0 build 564 em um Mac com todas as cinco fontes instaladas. Quatro originais correspondiam ao layout do Word. Em um dos outros oito, uma tabela ultrapassou a margem direita da página."
     },
     "rev:onlyoffice:method[6][0]": {
       "h": "3a4b3f76cbc0",
@@ -177,8 +177,8 @@
       "t": "9 de 12 ficaram com a aparência correta"
     },
     "rev:onlyoffice:compat.table.row[0].c[1]": {
-      "h": "3e5d454f4aab",
-      "t": "Um documento devolvido ficou com hifens em todo o texto. Conferimos o layout apenas no Word."
+      "h": "cd596b34ce4a",
+      "t": "Apenas 4 de 12 pareceram corretos tanto ao serem abertos no ONLYOFFICE quanto ao serem reabertos no Word. Um dos documentos retornados ganhou hífens em todo o texto."
     },
     "rev:onlyoffice:compat.table.row[1].c[0]": {
       "h": "e18c3180e3d7",

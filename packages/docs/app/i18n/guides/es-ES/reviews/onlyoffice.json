@@ -133,8 +133,8 @@
       "t": "Usamos 20 documentos de Word publicados en GOV.UK, el sitio web del Gobierno británico. Un agente de IA eligió por sí mismo las páginas web de 18 de ellos y una regla fija eligió las otras dos. De los 12 que cuentan, el agente eligió 11. Ambas listas de páginas se fijaron antes de que ninguna app guardara una copia. Más tarde sustituimos tres documentos que contenían direcciones de correo electrónico por otros de las mismas listas que superaron nuestras comprobaciones. Para entonces, algunas apps ya habían guardado copias de esos tres, pero no los habíamos abierto en Word. Un script hizo un pequeño cambio en cada documento y lo guardó. Usamos la ventana propia de ONLYOFFICE 10.0.0. Abrimos las copias guardadas en Microsoft Word y comparamos sus páginas con los originales. Solo cuentan 12 documentos, porque los otros ocho usan fuentes que no estaban instaladas en los dos Mac de prueba."
     },
     "rev:onlyoffice:method[5][0]": {
-      "h": "5a8445774f4d",
-      "t": "En WordCraft, GenOffice Docs y LibreOffice Writer, el documento tenía que verse bien en el editor y conservar su aspecto al abrirlo en Word. En ONLYOFFICE solo mostramos cuántos conservaron su aspecto al abrirlos en Word. Los modelos de IA compararon las páginas sin saber qué app las había guardado. Después del primer recuento, añadimos una comprobación. En ocho de esos 12 documentos, la propia edición podía haber movido algún elemento, así que hicimos el mismo cambio en Word y volvimos a comparar. Un cambio que también hace Word no cuenta en contra de una app. Fijamos esa regla antes de ver los nuevos resultados. Un modelo de IA, Claude Opus 5.6, hizo esta segunda comparación. Añadió un documento al recuento de ONLYOFFICE. No hemos comprobado cómo se ven los originales en ONLYOFFICE."
+      "h": "1dee423842e8",
+      "t": "En las cuatro aplicaciones, el original tenía que verse correcto en el editor y la copia editada tenía que verse correcta de vuelta en Word. Los modelos de IA compararon las páginas devueltas sin saber qué aplicación las había guardado. Después del primer recuento, añadimos una comprobación. En ocho de esos 12 documentos, la propia edición podría haber desplazado algo, así que hicimos la misma edición en Word y comparamos de nuevo. Un cambio que también produce Word no cuenta en contra de una aplicación. Establecimos esa regla antes de ver los nuevos resultados. Un modelo de IA, Claude Opus 5.6, hizo esta segunda comparación. Añadió un documento al recuento de ONLYOFFICE. Comprobamos cada página en ONLYOFFICE 10.0.0 build 564 en un Mac con las cinco fuentes instaladas. Cuatro originales coincidían con el diseño de Word. En uno de los otros ocho, una tabla se salía por el borde derecho de la página."
     },
     "rev:onlyoffice:method[6][0]": {
       "h": "3a4b3f76cbc0",
@@ -177,8 +177,8 @@
       "t": "9 de 12 se veían bien"
     },
     "rev:onlyoffice:compat.table.row[0].c[1]": {
-      "h": "3e5d454f4aab",
-      "t": "Uno de los documentos devueltos incorporó guiones por todo el texto. Solo comprobamos el diseño en Word."
+      "h": "cd596b34ce4a",
+      "t": "Solo 4 de los 12 documentos se veían correctos tanto al abrirlos en ONLYOFFICE como al volver a abrirlos en Word. Un documento devuelto adquirió guiones por todas partes."
     },
     "rev:onlyoffice:compat.table.row[1].c[0]": {
       "h": "e18c3180e3d7",

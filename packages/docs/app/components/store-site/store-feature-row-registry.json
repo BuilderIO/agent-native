@@ -5048,37 +5048,136 @@
         "name": "Control deslizante de antes y después"
       }
     },
-    "Voice input (speech to text)": "Entrada de voz (voz a texto)",
-    "Starts the first step while you still talk": "Inicia el primer paso mientras sigues hablando",
-    "Changed the cell in our Linux test": "Cambió la celda en nuestra prueba de Linux",
-    "Stop or correct it mid-task": "Detenlo o corrígelo a mitad de tarea",
-    "Works fully on your own computer": "Funciona por completo en tu propio ordenador",
-    "Runs on Linux": "Funciona en Linux",
-    "Free to try without a paid plan": "Prueba gratis sin plan de pago",
-    "Dictates into any app": "Dicta en cualquier aplicación",
-    "Works offline": "Funciona sin conexión",
-    "Removes filler words and fixes punctuation": "Elimina muletillas y corrige la puntuación",
-    "Learns your names": "Aprende tus nombres",
-    "Dictate in one language, paste in another": "Dicta en un idioma y pega en otro",
-    "Pastes your last dictation again": "Vuelve a pegar tu último dictado",
-    "Runs on iPhone or Android": "Funciona en iPhone o Android",
-    "Open source": "Código abierto",
-    "Hears both sides without a bot": "Escucha a ambas partes sin bot",
-    "Uses the notes you type": "Usa las notas que escribes",
-    "Shows who said what": "Muestra quién dijo qué",
-    "Writes the summary on your computer": "Escribe el resumen en tu ordenador",
-    "Fix a wrong word in the transcript": "Corrige una palabra errónea en la transcripción",
-    "Edit the summary or write it again": "Edita el resumen o escríbelo de nuevo",
-    "Search old meetings": "Busca reuniones antiguas",
-    "Save a meeting as a file": "Guarda una reunión como archivo",
-    "Listen to the meeting again": "Vuelve a escuchar la reunión",
-    "Turn an old recording into notes": "Convierte una grabación antigua en notas",
-    "Bring your Granola notes": "Trae tus notas de Granola",
-    "Works without the internet": "Funciona sin internet",
-    "Shows meetings from your calendar": "Muestra reuniones de tu calendario",
-    "Share notes with a link": "Comparte notas con un enlace",
-    "Phone app": "App móvil",
-    "Linux app": "App para Linux"
+    "openai-skydive": {
+      "voice-and-text-control": {
+        "english": "Voice input (speech to text)",
+        "name": "Entrada de voz (voz a texto)"
+      },
+      "starts-while-talking": {
+        "english": "Starts the first step while you still talk",
+        "name": "Inicia el primer paso mientras sigues hablando"
+      },
+      "spreadsheet-edit": {
+        "english": "Changed the cell in our Linux test",
+        "name": "Cambió la celda en nuestra prueba de Linux"
+      },
+      "stop-and-correct": {
+        "english": "Stop or correct it mid-task",
+        "name": "Detenlo o corrígelo a mitad de tarea"
+      },
+      "offline-local": {
+        "english": "Works fully on your own computer",
+        "name": "Funciona por completo en tu propio ordenador"
+      },
+      "linux": {
+        "english": "Runs on Linux",
+        "name": "Funciona en Linux"
+      },
+      "free-to-try": {
+        "english": "Free to try without a paid plan",
+        "name": "Prueba gratis sin plan de pago"
+      }
+    },
+    "wispr-flow": {
+      "dictation-anywhere": {
+        "english": "Dictates into any app",
+        "name": "Dicta en cualquier aplicación"
+      },
+      "offline": {
+        "english": "Works offline",
+        "name": "Funciona sin conexión"
+      },
+      "cleanup": {
+        "english": "Removes filler words and fixes punctuation",
+        "name": "Elimina muletillas y corrige la puntuación"
+      },
+      "vocabulary": {
+        "english": "Learns your names",
+        "name": "Aprende tus nombres"
+      },
+      "translate": {
+        "english": "Dictate in one language, paste in another",
+        "name": "Dicta en un idioma y pega en otro"
+      },
+      "repaste": {
+        "english": "Pastes your last dictation again",
+        "name": "Vuelve a pegar tu último dictado"
+      },
+      "phones": {
+        "english": "Runs on iPhone or Android",
+        "name": "Funciona en iPhone o Android"
+      },
+      "open-source": {
+        "english": "Open source",
+        "name": "Código abierto"
+      }
+    },
+    "granola": {
+      "no-bot": {
+        "english": "Hears both sides without a bot",
+        "name": "Escucha a ambas partes sin bot"
+      },
+      "typed-notes": {
+        "english": "Uses the notes you type",
+        "name": "Usa las notas que escribes"
+      },
+      "speakers": {
+        "english": "Shows who said what",
+        "name": "Muestra quién dijo qué"
+      },
+      "local-summary": {
+        "english": "Writes the summary on your computer",
+        "name": "Escribe el resumen en tu ordenador"
+      },
+      "fix-transcript": {
+        "english": "Fix a wrong word in the transcript",
+        "name": "Corrige una palabra errónea en la transcripción"
+      },
+      "edit-summary": {
+        "english": "Edit the summary or write it again",
+        "name": "Edita el resumen o escríbelo de nuevo"
+      },
+      "search": {
+        "english": "Search old meetings",
+        "name": "Busca reuniones antiguas"
+      },
+      "export": {
+        "english": "Save a meeting as a file",
+        "name": "Guarda una reunión como archivo"
+      },
+      "keep-audio": {
+        "english": "Listen to the meeting again",
+        "name": "Vuelve a escuchar la reunión"
+      },
+      "import-audio": {
+        "english": "Turn an old recording into notes",
+        "name": "Convierte una grabación antigua en notas"
+      },
+      "import-granola": {
+        "english": "Bring your Granola notes",
+        "name": "Trae tus notas de Granola"
+      },
+      "offline": {
+        "english": "Works without the internet",
+        "name": "Funciona sin internet"
+      },
+      "calendar": {
+        "english": "Shows meetings from your calendar",
+        "name": "Muestra reuniones de tu calendario"
+      },
+      "share": {
+        "english": "Share notes with a link",
+        "name": "Comparte notas con un enlace"
+      },
+      "phone": {
+        "english": "Phone app",
+        "name": "App móvil"
+      },
+      "linux": {
+        "english": "Linux app",
+        "name": "App para Linux"
+      }
+    }
   },
   "fr-FR": {
     "ableton-live": {
@@ -10189,37 +10288,136 @@
         "name": "Espace de travail de remplissage intelligent"
       }
     },
-    "Voice input (speech to text)": "Saisie vocale (voix vers texte)",
-    "Starts the first step while you still talk": "Lance la première étape pendant que vous parlez",
-    "Changed the cell in our Linux test": "A modifié la cellule lors de notre test Linux",
-    "Stop or correct it mid-task": "Arrêtez ou corrigez en cours de tâche",
-    "Works fully on your own computer": "Fonctionne entièrement sur votre ordinateur",
-    "Runs on Linux": "Fonctionne sous Linux",
-    "Free to try without a paid plan": "Essai gratuit sans abonnement payant",
-    "Dictates into any app": "Dicte dans n'importe quelle application",
-    "Works offline": "Fonctionne hors ligne",
-    "Removes filler words and fixes punctuation": "Supprime les mots de remplissage et corrige la ponctuation",
-    "Learns your names": "Apprend vos noms",
-    "Dictate in one language, paste in another": "Dictez dans une langue, collez dans une autre",
-    "Pastes your last dictation again": "Colle à nouveau votre dernière dictée",
-    "Runs on iPhone or Android": "Fonctionne sur iPhone ou Android",
-    "Open source": "Open source",
-    "Hears both sides without a bot": "Entend les deux côtés sans bot",
-    "Uses the notes you type": "Utilise les notes que vous saisissez",
-    "Shows who said what": "Indique qui a dit quoi",
-    "Writes the summary on your computer": "Rédige le résumé sur votre ordinateur",
-    "Fix a wrong word in the transcript": "Corrigez un mot erroné dans la transcription",
-    "Edit the summary or write it again": "Modifiez le résumé ou réécrivez-le",
-    "Search old meetings": "Rechercher d'anciennes réunions",
-    "Save a meeting as a file": "Enregistrer une réunion en fichier",
-    "Listen to the meeting again": "Réécouter la réunion",
-    "Turn an old recording into notes": "Transformer un ancien enregistrement en notes",
-    "Bring your Granola notes": "Importer vos notes Granola",
-    "Works without the internet": "Fonctionne sans Internet",
-    "Shows meetings from your calendar": "Affiche les réunions de votre calendrier",
-    "Share notes with a link": "Partager les notes par lien",
-    "Phone app": "Application mobile",
-    "Linux app": "Application Linux"
+    "openai-skydive": {
+      "voice-and-text-control": {
+        "english": "Voice input (speech to text)",
+        "name": "Saisie vocale (voix vers texte)"
+      },
+      "starts-while-talking": {
+        "english": "Starts the first step while you still talk",
+        "name": "Lance la première étape pendant que vous parlez"
+      },
+      "spreadsheet-edit": {
+        "english": "Changed the cell in our Linux test",
+        "name": "A modifié la cellule lors de notre test Linux"
+      },
+      "stop-and-correct": {
+        "english": "Stop or correct it mid-task",
+        "name": "Arrêtez ou corrigez en cours de tâche"
+      },
+      "offline-local": {
+        "english": "Works fully on your own computer",
+        "name": "Fonctionne entièrement sur votre ordinateur"
+      },
+      "linux": {
+        "english": "Runs on Linux",
+        "name": "Fonctionne sous Linux"
+      },
+      "free-to-try": {
+        "english": "Free to try without a paid plan",
+        "name": "Essai gratuit sans abonnement payant"
+      }
+    },
+    "wispr-flow": {
+      "dictation-anywhere": {
+        "english": "Dictates into any app",
+        "name": "Dicte dans n'importe quelle application"
+      },
+      "offline": {
+        "english": "Works offline",
+        "name": "Fonctionne hors ligne"
+      },
+      "cleanup": {
+        "english": "Removes filler words and fixes punctuation",
+        "name": "Supprime les mots de remplissage et corrige la ponctuation"
+      },
+      "vocabulary": {
+        "english": "Learns your names",
+        "name": "Apprend vos noms"
+      },
+      "translate": {
+        "english": "Dictate in one language, paste in another",
+        "name": "Dictez dans une langue, collez dans une autre"
+      },
+      "repaste": {
+        "english": "Pastes your last dictation again",
+        "name": "Colle à nouveau votre dernière dictée"
+      },
+      "phones": {
+        "english": "Runs on iPhone or Android",
+        "name": "Fonctionne sur iPhone ou Android"
+      },
+      "open-source": {
+        "english": "Open source",
+        "name": "Open source"
+      }
+    },
+    "granola": {
+      "no-bot": {
+        "english": "Hears both sides without a bot",
+        "name": "Entend les deux côtés sans bot"
+      },
+      "typed-notes": {
+        "english": "Uses the notes you type",
+        "name": "Utilise les notes que vous saisissez"
+      },
+      "speakers": {
+        "english": "Shows who said what",
+        "name": "Indique qui a dit quoi"
+      },
+      "local-summary": {
+        "english": "Writes the summary on your computer",
+        "name": "Rédige le résumé sur votre ordinateur"
+      },
+      "fix-transcript": {
+        "english": "Fix a wrong word in the transcript",
+        "name": "Corrigez un mot erroné dans la transcription"
+      },
+      "edit-summary": {
+        "english": "Edit the summary or write it again",
+        "name": "Modifiez le résumé ou réécrivez-le"
+      },
+      "search": {
+        "english": "Search old meetings",
+        "name": "Rechercher d'anciennes réunions"
+      },
+      "export": {
+        "english": "Save a meeting as a file",
+        "name": "Enregistrer une réunion en fichier"
+      },
+      "keep-audio": {
+        "english": "Listen to the meeting again",
+        "name": "Réécouter la réunion"
+      },
+      "import-audio": {
+        "english": "Turn an old recording into notes",
+        "name": "Transformer un ancien enregistrement en notes"
+      },
+      "import-granola": {
+        "english": "Bring your Granola notes",
+        "name": "Importer vos notes Granola"
+      },
+      "offline": {
+        "english": "Works without the internet",
+        "name": "Fonctionne sans Internet"
+      },
+      "calendar": {
+        "english": "Shows meetings from your calendar",
+        "name": "Affiche les réunions de votre calendrier"
+      },
+      "share": {
+        "english": "Share notes with a link",
+        "name": "Partager les notes par lien"
+      },
+      "phone": {
+        "english": "Phone app",
+        "name": "Application mobile"
+      },
+      "linux": {
+        "english": "Linux app",
+        "name": "Application Linux"
+      }
+    }
   },
   "de-DE": {
     "ableton-live": {
@@ -15326,37 +15524,136 @@
         "name": "Vorher-Nachher-Slider"
       }
     },
-    "Voice input (speech to text)": "Spracheingabe (Sprache zu Text)",
-    "Starts the first step while you still talk": "Startet den ersten Schritt, während du noch sprichst",
-    "Changed the cell in our Linux test": "Hat die Zelle in unserem Linux-Test geändert",
-    "Stop or correct it mid-task": "Mitten in der Aufgabe stoppen oder korrigieren",
-    "Works fully on your own computer": "Läuft vollständig auf deinem eigenen Computer",
-    "Runs on Linux": "Läuft auf Linux",
-    "Free to try without a paid plan": "Kostenlos testen ohne kostenpflichtigen Tarif",
-    "Dictates into any app": "Diktiert in jede App",
-    "Works offline": "Funktioniert offline",
-    "Removes filler words and fixes punctuation": "Entfernt Füllwörter und korrigiert Zeichensetzung",
-    "Learns your names": "Lernt deine Namen",
-    "Dictate in one language, paste in another": "In einer Sprache diktieren, in einer anderen einfügen",
-    "Pastes your last dictation again": "Fügt dein letztes Diktat erneut ein",
-    "Runs on iPhone or Android": "Läuft auf iPhone oder Android",
-    "Open source": "Open Source",
-    "Hears both sides without a bot": "Hört beide Seiten ohne Bot",
-    "Uses the notes you type": "Nutzt deine getippten Notizen",
-    "Shows who said what": "Zeigt, wer was gesagt hat",
-    "Writes the summary on your computer": "Erstellt die Zusammenfassung auf deinem Computer",
-    "Fix a wrong word in the transcript": "Falsches Wort im Transkript korrigieren",
-    "Edit the summary or write it again": "Zusammenfassung bearbeiten oder neu schreiben",
-    "Search old meetings": "Alte Meetings durchsuchen",
-    "Save a meeting as a file": "Meeting als Datei speichern",
-    "Listen to the meeting again": "Meeting erneut anhören",
-    "Turn an old recording into notes": "Alte Aufnahme in Notizen umwandeln",
-    "Bring your Granola notes": "Granola-Notizen mitbringen",
-    "Works without the internet": "Funktioniert ohne Internet",
-    "Shows meetings from your calendar": "Zeigt Meetings aus deinem Kalender",
-    "Share notes with a link": "Notizen per Link teilen",
-    "Phone app": "Smartphone-App",
-    "Linux app": "Linux-App"
+    "openai-skydive": {
+      "voice-and-text-control": {
+        "english": "Voice input (speech to text)",
+        "name": "Spracheingabe (Sprache zu Text)"
+      },
+      "starts-while-talking": {
+        "english": "Starts the first step while you still talk",
+        "name": "Startet den ersten Schritt, während du noch sprichst"
+      },
+      "spreadsheet-edit": {
+        "english": "Changed the cell in our Linux test",
+        "name": "Hat die Zelle in unserem Linux-Test geändert"
+      },
+      "stop-and-correct": {
+        "english": "Stop or correct it mid-task",
+        "name": "Mitten in der Aufgabe stoppen oder korrigieren"
+      },
+      "offline-local": {
+        "english": "Works fully on your own computer",
+        "name": "Läuft vollständig auf deinem eigenen Computer"
+      },
+      "linux": {
+        "english": "Runs on Linux",
+        "name": "Läuft auf Linux"
+      },
+      "free-to-try": {
+        "english": "Free to try without a paid plan",
+        "name": "Kostenlos testen ohne kostenpflichtigen Tarif"
+      }
+    },
+    "wispr-flow": {
+      "dictation-anywhere": {
+        "english": "Dictates into any app",
+        "name": "Diktiert in jede App"
+      },
+      "offline": {
+        "english": "Works offline",
+        "name": "Funktioniert offline"
+      },
+      "cleanup": {
+        "english": "Removes filler words and fixes punctuation",
+        "name": "Entfernt Füllwörter und korrigiert Zeichensetzung"
+      },
+      "vocabulary": {
+        "english": "Learns your names",
+        "name": "Lernt deine Namen"
+      },
+      "translate": {
+        "english": "Dictate in one language, paste in another",
+        "name": "In einer Sprache diktieren, in einer anderen einfügen"
+      },
+      "repaste": {
+        "english": "Pastes your last dictation again",
+        "name": "Fügt dein letztes Diktat erneut ein"
+      },
+      "phones": {
+        "english": "Runs on iPhone or Android",
+        "name": "Läuft auf iPhone oder Android"
+      },
+      "open-source": {
+        "english": "Open source",
+        "name": "Open Source"
+      }
+    },
+    "granola": {
+      "no-bot": {
+        "english": "Hears both sides without a bot",
+        "name": "Hört beide Seiten ohne Bot"
+      },
+      "typed-notes": {
+        "english": "Uses the notes you type",
+        "name": "Nutzt deine getippten Notizen"
+      },
+      "speakers": {
+        "english": "Shows who said what",
+        "name": "Zeigt, wer was gesagt hat"
+      },
+      "local-summary": {
+        "english": "Writes the summary on your computer",
+        "name": "Erstellt die Zusammenfassung auf deinem Computer"
+      },
+      "fix-transcript": {
+        "english": "Fix a wrong word in the transcript",
+        "name": "Falsches Wort im Transkript korrigieren"
+      },
+      "edit-summary": {
+        "english": "Edit the summary or write it again",
+        "name": "Zusammenfassung bearbeiten oder neu schreiben"
+      },
+      "search": {
+        "english": "Search old meetings",
+        "name": "Alte Meetings durchsuchen"
+      },
+      "export": {
+        "english": "Save a meeting as a file",
+        "name": "Meeting als Datei speichern"
+      },
+      "keep-audio": {
+        "english": "Listen to the meeting again",
+        "name": "Meeting erneut anhören"
+      },
+      "import-audio": {
+        "english": "Turn an old recording into notes",
+        "name": "Alte Aufnahme in Notizen umwandeln"
+      },
+      "import-granola": {
+        "english": "Bring your Granola notes",
+        "name": "Granola-Notizen mitbringen"
+      },
+      "offline": {
+        "english": "Works without the internet",
+        "name": "Funktioniert ohne Internet"
+      },
+      "calendar": {
+        "english": "Shows meetings from your calendar",
+        "name": "Zeigt Meetings aus deinem Kalender"
+      },
+      "share": {
+        "english": "Share notes with a link",
+        "name": "Notizen per Link teilen"
+      },
+      "phone": {
+        "english": "Phone app",
+        "name": "Smartphone-App"
+      },
+      "linux": {
+        "english": "Linux app",
+        "name": "Linux-App"
+      }
+    }
   },
   "pt-BR": {
     "ableton-live": {
@@ -20403,37 +20700,136 @@
         "name": "Slider de antes e depois"
       }
     },
-    "Voice input (speech to text)": "Entrada de voz (fala para texto)",
-    "Starts the first step while you still talk": "Inicia o primeiro passo enquanto você ainda fala",
-    "Changed the cell in our Linux test": "Alterou a célula no nosso teste do Linux",
-    "Stop or correct it mid-task": "Pare ou corrija no meio da tarefa",
-    "Works fully on your own computer": "Funciona totalmente no seu computador",
-    "Runs on Linux": "Roda no Linux",
-    "Free to try without a paid plan": "Teste grátis sem plano pago",
-    "Dictates into any app": "Dita em qualquer aplicativo",
-    "Works offline": "Funciona offline",
-    "Removes filler words and fixes punctuation": "Remove vícios de linguagem e corrige a pontuação",
-    "Learns your names": "Aprende seus nomes",
-    "Dictate in one language, paste in another": "Dite em um idioma e cole em outro",
-    "Pastes your last dictation again": "Cola seu último ditado novamente",
-    "Runs on iPhone or Android": "Roda no iPhone ou Android",
-    "Open source": "Código aberto",
-    "Hears both sides without a bot": "Ouve os dois lados sem bot",
-    "Uses the notes you type": "Usa as notas que você digita",
-    "Shows who said what": "Mostra quem disse o quê",
-    "Writes the summary on your computer": "Escreve o resumo no seu computador",
-    "Fix a wrong word in the transcript": "Corrija uma palavra errada na transcrição",
-    "Edit the summary or write it again": "Edite o resumo ou escreva novamente",
-    "Search old meetings": "Pesquisar reuniões antigas",
-    "Save a meeting as a file": "Salvar reunião como arquivo",
-    "Listen to the meeting again": "Ouvir a reunião novamente",
-    "Turn an old recording into notes": "Transformar uma gravação antiga em notas",
-    "Bring your Granola notes": "Trazer suas notas do Granola",
-    "Works without the internet": "Funciona sem internet",
-    "Shows meetings from your calendar": "Mostra reuniões do seu calendário",
-    "Share notes with a link": "Compartilhar notas com um link",
-    "Phone app": "App para celular",
-    "Linux app": "App para Linux"
+    "openai-skydive": {
+      "voice-and-text-control": {
+        "english": "Voice input (speech to text)",
+        "name": "Entrada de voz (fala para texto)"
+      },
+      "starts-while-talking": {
+        "english": "Starts the first step while you still talk",
+        "name": "Inicia o primeiro passo enquanto você ainda fala"
+      },
+      "spreadsheet-edit": {
+        "english": "Changed the cell in our Linux test",
+        "name": "Alterou a célula no nosso teste do Linux"
+      },
+      "stop-and-correct": {
+        "english": "Stop or correct it mid-task",
+        "name": "Pare ou corrija no meio da tarefa"
+      },
+      "offline-local": {
+        "english": "Works fully on your own computer",
+        "name": "Funciona totalmente no seu computador"
+      },
+      "linux": {
+        "english": "Runs on Linux",
+        "name": "Roda no Linux"
+      },
+      "free-to-try": {
+        "english": "Free to try without a paid plan",
+        "name": "Teste grátis sem plano pago"
+      }
+    },
+    "wispr-flow": {
+      "dictation-anywhere": {
+        "english": "Dictates into any app",
+        "name": "Dita em qualquer aplicativo"
+      },
+      "offline": {
+        "english": "Works offline",
+        "name": "Funciona offline"
+      },
+      "cleanup": {
+        "english": "Removes filler words and fixes punctuation",
+        "name": "Remove vícios de linguagem e corrige a pontuação"
+      },
+      "vocabulary": {
+        "english": "Learns your names",
+        "name": "Aprende seus nomes"
+      },
+      "translate": {
+        "english": "Dictate in one language, paste in another",
+        "name": "Dite em um idioma e cole em outro"
+      },
+      "repaste": {
+        "english": "Pastes your last dictation again",
+        "name": "Cola seu último ditado novamente"
+      },
+      "phones": {
+        "english": "Runs on iPhone or Android",
+        "name": "Roda no iPhone ou Android"
+      },
+      "open-source": {
+        "english": "Open source",
+        "name": "Código aberto"
+      }
+    },
+    "granola": {
+      "no-bot": {
+        "english": "Hears both sides without a bot",
+        "name": "Ouve os dois lados sem bot"
+      },
+      "typed-notes": {
+        "english": "Uses the notes you type",
+        "name": "Usa as notas que você digita"
+      },
+      "speakers": {
+        "english": "Shows who said what",
+        "name": "Mostra quem disse o quê"
+      },
+      "local-summary": {
+        "english": "Writes the summary on your computer",
+        "name": "Escreve o resumo no seu computador"
+      },
+      "fix-transcript": {
+        "english": "Fix a wrong word in the transcript",
+        "name": "Corrija uma palavra errada na transcrição"
+      },
+      "edit-summary": {
+        "english": "Edit the summary or write it again",
+        "name": "Edite o resumo ou escreva novamente"
+      },
+      "search": {
+        "english": "Search old meetings",
+        "name": "Pesquisar reuniões antigas"
+      },
+      "export": {
+        "english": "Save a meeting as a file",
+        "name": "Salvar reunião como arquivo"
+      },
+      "keep-audio": {
+        "english": "Listen to the meeting again",
+        "name": "Ouvir a reunião novamente"
+      },
+      "import-audio": {
+        "english": "Turn an old recording into notes",
+        "name": "Transformar uma gravação antiga em notas"
+      },
+      "import-granola": {
+        "english": "Bring your Granola notes",
+        "name": "Trazer suas notas do Granola"
+      },
+      "offline": {
+        "english": "Works without the internet",
+        "name": "Funciona sem internet"
+      },
+      "calendar": {
+        "english": "Shows meetings from your calendar",
+        "name": "Mostra reuniões do seu calendário"
+      },
+      "share": {
+        "english": "Share notes with a link",
+        "name": "Compartilhar notas com um link"
+      },
+      "phone": {
+        "english": "Phone app",
+        "name": "App para celular"
+      },
+      "linux": {
+        "english": "Linux app",
+        "name": "App para Linux"
+      }
+    }
   },
   "zh-CN": {
     "ableton-live": {
@@ -25540,37 +25936,136 @@
         "name": "内容感知填充工作区"
       }
     },
-    "Voice input (speech to text)": "语音输入（语音转文字）",
-    "Starts the first step while you still talk": "说话同时即开始第一步",
-    "Changed the cell in our Linux test": "在我们的 Linux 测试中修改了单元格",
-    "Stop or correct it mid-task": "任务中途停止或纠正",
-    "Works fully on your own computer": "完全在本地电脑运行",
-    "Runs on Linux": "支持 Linux 运行",
-    "Free to try without a paid plan": "无需付费方案即可免费试用",
-    "Dictates into any app": "可听写到任意应用",
-    "Works offline": "支持离线使用",
-    "Removes filler words and fixes punctuation": "去除语气词并修正标点",
-    "Learns your names": "学习您的专有名词",
-    "Dictate in one language, paste in another": "一种语言听写，另一种语言粘贴",
-    "Pastes your last dictation again": "再次粘贴上次听写内容",
-    "Runs on iPhone or Android": "支持 iPhone 或 Android",
-    "Open source": "开源",
-    "Hears both sides without a bot": "无需机器人即可收听双方声音",
-    "Uses the notes you type": "结合您输入的笔记",
-    "Shows who said what": "显示发言人区分",
-    "Writes the summary on your computer": "在本地电脑生成摘要",
-    "Fix a wrong word in the transcript": "修正转录中的错别字",
-    "Edit the summary or write it again": "编辑或重新生成摘要",
-    "Search old meetings": "搜索历史会议",
-    "Save a meeting as a file": "将会议保存为文件",
-    "Listen to the meeting again": "重新收听会议录音",
-    "Turn an old recording into notes": "将旧录音转为笔记",
-    "Bring your Granola notes": "导入您的 Granola 笔记",
-    "Works without the internet": "无网络也能使用",
-    "Shows meetings from your calendar": "显示日历中的会议",
-    "Share notes with a link": "通过链接分享笔记",
-    "Phone app": "手机应用",
-    "Linux app": "Linux 应用"
+    "openai-skydive": {
+      "voice-and-text-control": {
+        "english": "Voice input (speech to text)",
+        "name": "语音输入（语音转文字）"
+      },
+      "starts-while-talking": {
+        "english": "Starts the first step while you still talk",
+        "name": "说话同时即开始第一步"
+      },
+      "spreadsheet-edit": {
+        "english": "Changed the cell in our Linux test",
+        "name": "在我们的 Linux 测试中修改了单元格"
+      },
+      "stop-and-correct": {
+        "english": "Stop or correct it mid-task",
+        "name": "任务中途停止或纠正"
+      },
+      "offline-local": {
+        "english": "Works fully on your own computer",
+        "name": "完全在本地电脑运行"
+      },
+      "linux": {
+        "english": "Runs on Linux",
+        "name": "支持 Linux 运行"
+      },
+      "free-to-try": {
+        "english": "Free to try without a paid plan",
+        "name": "无需付费方案即可免费试用"
+      }
+    },
+    "wispr-flow": {
+      "dictation-anywhere": {
+        "english": "Dictates into any app",
+        "name": "可听写到任意应用"
+      },
+      "offline": {
+        "english": "Works offline",
+        "name": "支持离线使用"
+      },
+      "cleanup": {
+        "english": "Removes filler words and fixes punctuation",
+        "name": "去除语气词并修正标点"
+      },
+      "vocabulary": {
+        "english": "Learns your names",
+        "name": "学习您的专有名词"
+      },
+      "translate": {
+        "english": "Dictate in one language, paste in another",
+        "name": "一种语言听写，另一种语言粘贴"
+      },
+      "repaste": {
+        "english": "Pastes your last dictation again",
+        "name": "再次粘贴上次听写内容"
+      },
+      "phones": {
+        "english": "Runs on iPhone or Android",
+        "name": "支持 iPhone 或 Android"
+      },
+      "open-source": {
+        "english": "Open source",
+        "name": "开源"
+      }
+    },
+    "granola": {
+      "no-bot": {
+        "english": "Hears both sides without a bot",
+        "name": "无需机器人即可收听双方声音"
+      },
+      "typed-notes": {
+        "english": "Uses the notes you type",
+        "name": "结合您输入的笔记"
+      },
+      "speakers": {
+        "english": "Shows who said what",
+        "name": "显示发言人区分"
+      },
+      "local-summary": {
+        "english": "Writes the summary on your computer",
+        "name": "在本地电脑生成摘要"
+      },
+      "fix-transcript": {
+        "english": "Fix a wrong word in the transcript",
+        "name": "修正转录中的错别字"
+      },
+      "edit-summary": {
+        "english": "Edit the summary or write it again",
+        "name": "编辑或重新生成摘要"
+      },
+      "search": {
+        "english": "Search old meetings",
+        "name": "搜索历史会议"
+      },
+      "export": {
+        "english": "Save a meeting as a file",
+        "name": "将会议保存为文件"
+      },
+      "keep-audio": {
+        "english": "Listen to the meeting again",
+        "name": "重新收听会议录音"
+      },
+      "import-audio": {
+        "english": "Turn an old recording into notes",
+        "name": "将旧录音转为笔记"
+      },
+      "import-granola": {
+        "english": "Bring your Granola notes",
+        "name": "导入您的 Granola 笔记"
+      },
+      "offline": {
+        "english": "Works without the internet",
+        "name": "无网络也能使用"
+      },
+      "calendar": {
+        "english": "Shows meetings from your calendar",
+        "name": "显示日历中的会议"
+      },
+      "share": {
+        "english": "Share notes with a link",
+        "name": "通过链接分享笔记"
+      },
+      "phone": {
+        "english": "Phone app",
+        "name": "手机应用"
+      },
+      "linux": {
+        "english": "Linux app",
+        "name": "Linux 应用"
+      }
+    }
   },
   "zh-TW": {
     "ableton-live": {
@@ -30597,37 +31092,136 @@
         "name": "Content-Aware Fill workspace"
       }
     },
-    "Voice input (speech to text)": "語音輸入（語音轉文字）",
-    "Starts the first step while you still talk": "說話同時即開始第一步",
-    "Changed the cell in our Linux test": "在我們的 Linux 測試中修改了儲存格",
-    "Stop or correct it mid-task": "任務中途停止或修正",
-    "Works fully on your own computer": "完全在本機電腦執行",
-    "Runs on Linux": "支援 Linux 執行",
-    "Free to try without a paid plan": "無需付費方案即可免費試用",
-    "Dictates into any app": "可聽寫至任何應用程式",
-    "Works offline": "支援離線使用",
-    "Removes filler words and fixes punctuation": "移除贅字並修正標點符號",
-    "Learns your names": "學習您的專有名詞",
-    "Dictate in one language, paste in another": "一種語言聽寫，另一種語言貼上",
-    "Pastes your last dictation again": "再次貼上上次聽寫內容",
-    "Runs on iPhone or Android": "支援 iPhone 或 Android",
-    "Open source": "開源",
-    "Hears both sides without a bot": "無需機器人即可收聽雙方聲音",
-    "Uses the notes you type": "結合您輸入的筆記",
-    "Shows who said what": "顯示發言人區分",
-    "Writes the summary on your computer": "在本機電腦產生摘要",
-    "Fix a wrong word in the transcript": "修正逐字稿中的錯字",
-    "Edit the summary or write it again": "編輯或重新產生摘要",
-    "Search old meetings": "搜尋歷史會議",
-    "Save a meeting as a file": "將會議儲存為檔案",
-    "Listen to the meeting again": "重新收聽會議錄音",
-    "Turn an old recording into notes": "將舊錄音轉為筆記",
-    "Bring your Granola notes": "匯入您的 Granola 筆記",
-    "Works without the internet": "無網路也能使用",
-    "Shows meetings from your calendar": "顯示行事曆中的會議",
-    "Share notes with a link": "透過連結分享筆記",
-    "Phone app": "手機應用程式",
-    "Linux app": "Linux 應用程式"
+    "openai-skydive": {
+      "voice-and-text-control": {
+        "english": "Voice input (speech to text)",
+        "name": "語音輸入（語音轉文字）"
+      },
+      "starts-while-talking": {
+        "english": "Starts the first step while you still talk",
+        "name": "說話同時即開始第一步"
+      },
+      "spreadsheet-edit": {
+        "english": "Changed the cell in our Linux test",
+        "name": "在我們的 Linux 測試中修改了儲存格"
+      },
+      "stop-and-correct": {
+        "english": "Stop or correct it mid-task",
+        "name": "任務中途停止或修正"
+      },
+      "offline-local": {
+        "english": "Works fully on your own computer",
+        "name": "完全在本機電腦執行"
+      },
+      "linux": {
+        "english": "Runs on Linux",
+        "name": "支援 Linux 執行"
+      },
+      "free-to-try": {
+        "english": "Free to try without a paid plan",
+        "name": "無需付費方案即可免費試用"
+      }
+    },
+    "wispr-flow": {
+      "dictation-anywhere": {
+        "english": "Dictates into any app",
+        "name": "可聽寫至任何應用程式"
+      },
+      "offline": {
+        "english": "Works offline",
+        "name": "支援離線使用"
+      },
+      "cleanup": {
+        "english": "Removes filler words and fixes punctuation",
+        "name": "移除贅字並修正標點符號"
+      },
+      "vocabulary": {
+        "english": "Learns your names",
+        "name": "學習您的專有名詞"
+      },
+      "translate": {
+        "english": "Dictate in one language, paste in another",
+        "name": "一種語言聽寫，另一種語言貼上"
+      },
+      "repaste": {
+        "english": "Pastes your last dictation again",
+        "name": "再次貼上上次聽寫內容"
+      },
+      "phones": {
+        "english": "Runs on iPhone or Android",
+        "name": "支援 iPhone 或 Android"
+      },
+      "open-source": {
+        "english": "Open source",
+        "name": "開源"
+      }
+    },
+    "granola": {
+      "no-bot": {
+        "english": "Hears both sides without a bot",
+        "name": "無需機器人即可收聽雙方聲音"
+      },
+      "typed-notes": {
+        "english": "Uses the notes you type",
+        "name": "結合您輸入的筆記"
+      },
+      "speakers": {
+        "english": "Shows who said what",
+        "name": "顯示發言人區分"
+      },
+      "local-summary": {
+        "english": "Writes the summary on your computer",
+        "name": "在本機電腦產生摘要"
+      },
+      "fix-transcript": {
+        "english": "Fix a wrong word in the transcript",
+        "name": "修正逐字稿中的錯字"
+      },
+      "edit-summary": {
+        "english": "Edit the summary or write it again",
+        "name": "編輯或重新產生摘要"
+      },
+      "search": {
+        "english": "Search old meetings",
+        "name": "搜尋歷史會議"
+      },
+      "export": {
+        "english": "Save a meeting as a file",
+        "name": "將會議儲存為檔案"
+      },
+      "keep-audio": {
+        "english": "Listen to the meeting again",
+        "name": "重新收聽會議錄音"
+      },
+      "import-audio": {
+        "english": "Turn an old recording into notes",
+        "name": "將舊錄音轉為筆記"
+      },
+      "import-granola": {
+        "english": "Bring your Granola notes",
+        "name": "匯入您的 Granola 筆記"
+      },
+      "offline": {
+        "english": "Works without the internet",
+        "name": "無網路也能使用"
+      },
+      "calendar": {
+        "english": "Shows meetings from your calendar",
+        "name": "顯示行事曆中的會議"
+      },
+      "share": {
+        "english": "Share notes with a link",
+        "name": "透過連結分享筆記"
+      },
+      "phone": {
+        "english": "Phone app",
+        "name": "手機應用程式"
+      },
+      "linux": {
+        "english": "Linux app",
+        "name": "Linux 應用程式"
+      }
+    }
   },
   "ja-JP": {
     "ableton-live": {
@@ -35674,37 +36268,136 @@
         "name": "Content-Aware Fillワークスペース"
       }
     },
-    "Voice input (speech to text)": "音声入力（音声テキスト変換）",
-    "Starts the first step while you still talk": "話している間に最初のステップを開始",
-    "Changed the cell in our Linux test": "Linuxテストでセルを変更",
-    "Stop or correct it mid-task": "作業途中で停止・修正",
-    "Works fully on your own computer": "自分のコンピュータ上で完全に動作",
-    "Runs on Linux": "Linuxで動作",
-    "Free to try without a paid plan": "有料プランなしで無料お試し",
-    "Dictates into any app": "あらゆるアプリに音声入力",
-    "Works offline": "オフラインで動作",
-    "Removes filler words and fixes punctuation": "フィラー語を除去し句読点を修正",
-    "Learns your names": "固有名詞を学習",
-    "Dictate in one language, paste in another": "ある言語で話し、別の言語で貼り付け",
-    "Pastes your last dictation again": "直前の音声入力を再貼り付け",
-    "Runs on iPhone or Android": "iPhone・Androidで動作",
-    "Open source": "オープンソース",
-    "Hears both sides without a bot": "ボットなしで双方の音声を取得",
-    "Uses the notes you type": "入力したメモを活用",
-    "Shows who said what": "誰が何を発言したかを表示",
-    "Writes the summary on your computer": "自分のコンピュータ上で要約を作成",
-    "Fix a wrong word in the transcript": "文字起こしの誤字を修正",
-    "Edit the summary or write it again": "要約を編集または再生成",
-    "Search old meetings": "過去の会議を検索",
-    "Save a meeting as a file": "会議をファイルとして保存",
-    "Listen to the meeting again": "会議をもう一度聴く",
-    "Turn an old recording into notes": "過去の録音をノートに変換",
-    "Bring your Granola notes": "Granolaのノートを取り込む",
-    "Works without the internet": "インターネットなしで動作",
-    "Shows meetings from your calendar": "カレンダーの会議を表示",
-    "Share notes with a link": "リンクでノートを共有",
-    "Phone app": "スマホアプリ",
-    "Linux app": "Linuxアプリ"
+    "openai-skydive": {
+      "voice-and-text-control": {
+        "english": "Voice input (speech to text)",
+        "name": "音声入力（音声テキスト変換）"
+      },
+      "starts-while-talking": {
+        "english": "Starts the first step while you still talk",
+        "name": "話している間に最初のステップを開始"
+      },
+      "spreadsheet-edit": {
+        "english": "Changed the cell in our Linux test",
+        "name": "Linuxテストでセルを変更"
+      },
+      "stop-and-correct": {
+        "english": "Stop or correct it mid-task",
+        "name": "作業途中で停止・修正"
+      },
+      "offline-local": {
+        "english": "Works fully on your own computer",
+        "name": "自分のコンピュータ上で完全に動作"
+      },
+      "linux": {
+        "english": "Runs on Linux",
+        "name": "Linuxで動作"
+      },
+      "free-to-try": {
+        "english": "Free to try without a paid plan",
+        "name": "有料プランなしで無料お試し"
+      }
+    },
+    "wispr-flow": {
+      "dictation-anywhere": {
+        "english": "Dictates into any app",
+        "name": "あらゆるアプリに音声入力"
+      },
+      "offline": {
+        "english": "Works offline",
+        "name": "オフラインで動作"
+      },
+      "cleanup": {
+        "english": "Removes filler words and fixes punctuation",
+        "name": "フィラー語を除去し句読点を修正"
+      },
+      "vocabulary": {
+        "english": "Learns your names",
+        "name": "固有名詞を学習"
+      },
+      "translate": {
+        "english": "Dictate in one language, paste in another",
+        "name": "ある言語で話し、別の言語で貼り付け"
+      },
+      "repaste": {
+        "english": "Pastes your last dictation again",
+        "name": "直前の音声入力を再貼り付け"
+      },
+      "phones": {
+        "english": "Runs on iPhone or Android",
+        "name": "iPhone・Androidで動作"
+      },
+      "open-source": {
+        "english": "Open source",
+        "name": "オープンソース"
+      }
+    },
+    "granola": {
+      "no-bot": {
+        "english": "Hears both sides without a bot",
+        "name": "ボットなしで双方の音声を取得"
+      },
+      "typed-notes": {
+        "english": "Uses the notes you type",
+        "name": "入力したメモを活用"
+      },
+      "speakers": {
+        "english": "Shows who said what",
+        "name": "誰が何を発言したかを表示"
+      },
+      "local-summary": {
+        "english": "Writes the summary on your computer",
+        "name": "自分のコンピュータ上で要約を作成"
+      },
+      "fix-transcript": {
+        "english": "Fix a wrong word in the transcript",
+        "name": "文字起こしの誤字を修正"
+      },
+      "edit-summary": {
+        "english": "Edit the summary or write it again",
+        "name": "要約を編集または再生成"
+      },
+      "search": {
+        "english": "Search old meetings",
+        "name": "過去の会議を検索"
+      },
+      "export": {
+        "english": "Save a meeting as a file",
+        "name": "会議をファイルとして保存"
+      },
+      "keep-audio": {
+        "english": "Listen to the meeting again",
+        "name": "会議をもう一度聴く"
+      },
+      "import-audio": {
+        "english": "Turn an old recording into notes",
+        "name": "過去の録音をノートに変換"
+      },
+      "import-granola": {
+        "english": "Bring your Granola notes",
+        "name": "Granolaのノートを取り込む"
+      },
+      "offline": {
+        "english": "Works without the internet",
+        "name": "インターネットなしで動作"
+      },
+      "calendar": {
+        "english": "Shows meetings from your calendar",
+        "name": "カレンダーの会議を表示"
+      },
+      "share": {
+        "english": "Share notes with a link",
+        "name": "リンクでノートを共有"
+      },
+      "phone": {
+        "english": "Phone app",
+        "name": "スマホアプリ"
+      },
+      "linux": {
+        "english": "Linux app",
+        "name": "Linuxアプリ"
+      }
+    }
   },
   "ko-KR": {
     "ableton-live": {
@@ -40755,37 +41448,136 @@
         "name": "전후 비교 슬라이더"
       }
     },
-    "Voice input (speech to text)": "음성 입력(음성 텍스트 변환)",
-    "Starts the first step while you still talk": "말하는 동안 첫 번째 단계를 시작",
-    "Changed the cell in our Linux test": "Linux 테스트에서 셀을 변경함",
-    "Stop or correct it mid-task": "작업 도중 중단하거나 수정",
-    "Works fully on your own computer": "내 컴퓨터에서 완전히 작동",
-    "Runs on Linux": "Linux에서 실행",
-    "Free to try without a paid plan": "유료 플랜 없이 무료 체험",
-    "Dictates into any app": "모든 앱에 받아쓰기",
-    "Works offline": "오프라인에서 작동",
-    "Removes filler words and fixes punctuation": "군말을 제거하고 문장부호 교정",
-    "Learns your names": "사용자 지정 이름 학습",
-    "Dictate in one language, paste in another": "한 언어로 말하고 다른 언어로 붙여넣기",
-    "Pastes your last dictation again": "마지막 받아쓰기 다시 붙여넣기",
-    "Runs on iPhone or Android": "iPhone 또는 Android에서 실행",
-    "Open source": "오픈 소스",
-    "Hears both sides without a bot": "봇 없이 양측 음성을 청취",
-    "Uses the notes you type": "직접 입력한 메모 활용",
-    "Shows who said what": "누가 무엇을 말했는지 표시",
-    "Writes the summary on your computer": "내 컴퓨터에서 요약 작성",
-    "Fix a wrong word in the transcript": "녹취록의 잘못된 단어 수정",
-    "Edit the summary or write it again": "요약 편집 또는 다시 작성",
-    "Search old meetings": "이전 회의 검색",
-    "Save a meeting as a file": "회의를 파일로 저장",
-    "Listen to the meeting again": "회의 다시 듣기",
-    "Turn an old recording into notes": "이전 녹음을 노트로 변환",
-    "Bring your Granola notes": "Granola 노트 가져오기",
-    "Works without the internet": "인터넷 없이 작동",
-    "Shows meetings from your calendar": "캘린더의 회의 표시",
-    "Share notes with a link": "링크로 노트 공유",
-    "Phone app": "모바일 앱",
-    "Linux app": "Linux 앱"
+    "openai-skydive": {
+      "voice-and-text-control": {
+        "english": "Voice input (speech to text)",
+        "name": "음성 입력(음성 텍스트 변환)"
+      },
+      "starts-while-talking": {
+        "english": "Starts the first step while you still talk",
+        "name": "말하는 동안 첫 번째 단계를 시작"
+      },
+      "spreadsheet-edit": {
+        "english": "Changed the cell in our Linux test",
+        "name": "Linux 테스트에서 셀을 변경함"
+      },
+      "stop-and-correct": {
+        "english": "Stop or correct it mid-task",
+        "name": "작업 도중 중단하거나 수정"
+      },
+      "offline-local": {
+        "english": "Works fully on your own computer",
+        "name": "내 컴퓨터에서 완전히 작동"
+      },
+      "linux": {
+        "english": "Runs on Linux",
+        "name": "Linux에서 실행"
+      },
+      "free-to-try": {
+        "english": "Free to try without a paid plan",
+        "name": "유료 플랜 없이 무료 체험"
+      }
+    },
+    "wispr-flow": {
+      "dictation-anywhere": {
+        "english": "Dictates into any app",
+        "name": "모든 앱에 받아쓰기"
+      },
+      "offline": {
+        "english": "Works offline",
+        "name": "오프라인에서 작동"
+      },
+      "cleanup": {
+        "english": "Removes filler words and fixes punctuation",
+        "name": "군말을 제거하고 문장부호 교정"
+      },
+      "vocabulary": {
+        "english": "Learns your names",
+        "name": "사용자 지정 이름 학습"
+      },
+      "translate": {
+        "english": "Dictate in one language, paste in another",
+        "name": "한 언어로 말하고 다른 언어로 붙여넣기"
+      },
+      "repaste": {
+        "english": "Pastes your last dictation again",
+        "name": "마지막 받아쓰기 다시 붙여넣기"
+      },
+      "phones": {
+        "english": "Runs on iPhone or Android",
+        "name": "iPhone 또는 Android에서 실행"
+      },
+      "open-source": {
+        "english": "Open source",
+        "name": "오픈 소스"
+      }
+    },
+    "granola": {
+      "no-bot": {
+        "english": "Hears both sides without a bot",
+        "name": "봇 없이 양측 음성을 청취"
+      },
+      "typed-notes": {
+        "english": "Uses the notes you type",
+        "name": "직접 입력한 메모 활용"
+      },
+      "speakers": {
+        "english": "Shows who said what",
+        "name": "누가 무엇을 말했는지 표시"
+      },
+      "local-summary": {
+        "english": "Writes the summary on your computer",
+        "name": "내 컴퓨터에서 요약 작성"
+      },
+      "fix-transcript": {
+        "english": "Fix a wrong word in the transcript",
+        "name": "녹취록의 잘못된 단어 수정"
+      },
+      "edit-summary": {
+        "english": "Edit the summary or write it again",
+        "name": "요약 편집 또는 다시 작성"
+      },
+      "search": {
+        "english": "Search old meetings",
+        "name": "이전 회의 검색"
+      },
+      "export": {
+        "english": "Save a meeting as a file",
+        "name": "회의를 파일로 저장"
+      },
+      "keep-audio": {
+        "english": "Listen to the meeting again",
+        "name": "회의 다시 듣기"
+      },
+      "import-audio": {
+        "english": "Turn an old recording into notes",
+        "name": "이전 녹음을 노트로 변환"
+      },
+      "import-granola": {
+        "english": "Bring your Granola notes",
+        "name": "Granola 노트 가져오기"
+      },
+      "offline": {
+        "english": "Works without the internet",
+        "name": "인터넷 없이 작동"
+      },
+      "calendar": {
+        "english": "Shows meetings from your calendar",
+        "name": "캘린더의 회의 표시"
+      },
+      "share": {
+        "english": "Share notes with a link",
+        "name": "링크로 노트 공유"
+      },
+      "phone": {
+        "english": "Phone app",
+        "name": "모바일 앱"
+      },
+      "linux": {
+        "english": "Linux app",
+        "name": "Linux 앱"
+      }
+    }
   },
   "hi-IN": {
     "ableton-live": {
@@ -45896,37 +46688,136 @@
         "name": "पहले और बाद का स्लाइडर"
       }
     },
-    "Voice input (speech to text)": "वॉइस इनपुट (स्पीच टू टेक्स्ट)",
-    "Starts the first step while you still talk": "आपके बोलते समय ही पहला चरण शुरू करता है",
-    "Changed the cell in our Linux test": "हमारे Linux परीक्षण में सेल बदला",
-    "Stop or correct it mid-task": "कार्य के बीच में रोकें या सुधारें",
-    "Works fully on your own computer": "पूरी तरह आपके अपने कंप्यूटर पर काम करता है",
-    "Runs on Linux": "Linux पर चलता है",
-    "Free to try without a paid plan": "बिना पेड प्लान के मुफ़्त आज़माएं",
-    "Dictates into any app": "किसी भी ऐप में डिक्टेट करता है",
-    "Works offline": "ऑफ़लाइन काम करता है",
-    "Removes filler words and fixes punctuation": "फ़िलर शब्द हटाता है और विराम चिह्न ठीक करता है",
-    "Learns your names": "आपके नाम सीखता है",
-    "Dictate in one language, paste in another": "एक भाषा में बोलें, दूसरी में पेस्ट करें",
-    "Pastes your last dictation again": "आपका पिछला डिक्टेशन फिर से पेस्ट करता है",
-    "Runs on iPhone or Android": "iPhone या Android पर चलता है",
-    "Open source": "ओपन सोर्स",
-    "Hears both sides without a bot": "बिना बॉट के दोनों पक्षों को सुनता है",
-    "Uses the notes you type": "आपके टाइप किए नोट्स का उपयोग करता है",
-    "Shows who said what": "दिखाता है किसने क्या कहा",
-    "Writes the summary on your computer": "आपके कंप्यूटर पर सारांश लिखता है",
-    "Fix a wrong word in the transcript": "ट्रांसक्रिप्ट में गलत शब्द ठीक करें",
-    "Edit the summary or write it again": "सारांश संपादित करें या फिर से लिखें",
-    "Search old meetings": "पुरानी मीटिंग्स खोजें",
-    "Save a meeting as a file": "मीटिंग को फ़ाइल के रूप में सहेजें",
-    "Listen to the meeting again": "मीटिंग फिर से सुनें",
-    "Turn an old recording into notes": "पुरानी रिकॉर्डिंग को नोट्स में बदलें",
-    "Bring your Granola notes": "अपने Granola नोट्स लाएं",
-    "Works without the internet": "बिना इंटरनेट के काम करता है",
-    "Shows meetings from your calendar": "आपके कैलेंडर से मीटिंग्स दिखाता है",
-    "Share notes with a link": "लिंक से नोट्स साझा करें",
-    "Phone app": "फ़ोन ऐप",
-    "Linux app": "Linux ऐप"
+    "openai-skydive": {
+      "voice-and-text-control": {
+        "english": "Voice input (speech to text)",
+        "name": "वॉइस इनपुट (स्पीच टू टेक्स्ट)"
+      },
+      "starts-while-talking": {
+        "english": "Starts the first step while you still talk",
+        "name": "आपके बोलते समय ही पहला चरण शुरू करता है"
+      },
+      "spreadsheet-edit": {
+        "english": "Changed the cell in our Linux test",
+        "name": "हमारे Linux परीक्षण में सेल बदला"
+      },
+      "stop-and-correct": {
+        "english": "Stop or correct it mid-task",
+        "name": "कार्य के बीच में रोकें या सुधारें"
+      },
+      "offline-local": {
+        "english": "Works fully on your own computer",
+        "name": "पूरी तरह आपके अपने कंप्यूटर पर काम करता है"
+      },
+      "linux": {
+        "english": "Runs on Linux",
+        "name": "Linux पर चलता है"
+      },
+      "free-to-try": {
+        "english": "Free to try without a paid plan",
+        "name": "बिना पेड प्लान के मुफ़्त आज़माएं"
+      }
+    },
+    "wispr-flow": {
+      "dictation-anywhere": {
+        "english": "Dictates into any app",
+        "name": "किसी भी ऐप में डिक्टेट करता है"
+      },
+      "offline": {
+        "english": "Works offline",
+        "name": "ऑफ़लाइन काम करता है"
+      },
+      "cleanup": {
+        "english": "Removes filler words and fixes punctuation",
+        "name": "फ़िलर शब्द हटाता है और विराम चिह्न ठीक करता है"
+      },
+      "vocabulary": {
+        "english": "Learns your names",
+        "name": "आपके नाम सीखता है"
+      },
+      "translate": {
+        "english": "Dictate in one language, paste in another",
+        "name": "एक भाषा में बोलें, दूसरी में पेस्ट करें"
+      },
+      "repaste": {
+        "english": "Pastes your last dictation again",
+        "name": "आपका पिछला डिक्टेशन फिर से पेस्ट करता है"
+      },
+      "phones": {
+        "english": "Runs on iPhone or Android",
+        "name": "iPhone या Android पर चलता है"
+      },
+      "open-source": {
+        "english": "Open source",
+        "name": "ओपन सोर्स"
+      }
+    },
+    "granola": {
+      "no-bot": {
+        "english": "Hears both sides without a bot",
+        "name": "बिना बॉट के दोनों पक्षों को सुनता है"
+      },
+      "typed-notes": {
+        "english": "Uses the notes you type",
+        "name": "आपके टाइप किए नोट्स का उपयोग करता है"
+      },
+      "speakers": {
+        "english": "Shows who said what",
+        "name": "दिखाता है किसने क्या कहा"
+      },
+      "local-summary": {
+        "english": "Writes the summary on your computer",
+        "name": "आपके कंप्यूटर पर सारांश लिखता है"
+      },
+      "fix-transcript": {
+        "english": "Fix a wrong word in the transcript",
+        "name": "ट्रांसक्रिप्ट में गलत शब्द ठीक करें"
+      },
+      "edit-summary": {
+        "english": "Edit the summary or write it again",
+        "name": "सारांश संपादित करें या फिर से लिखें"
+      },
+      "search": {
+        "english": "Search old meetings",
+        "name": "पुरानी मीटिंग्स खोजें"
+      },
+      "export": {
+        "english": "Save a meeting as a file",
+        "name": "मीटिंग को फ़ाइल के रूप में सहेजें"
+      },
+      "keep-audio": {
+        "english": "Listen to the meeting again",
+        "name": "मीटिंग फिर से सुनें"
+      },
+      "import-audio": {
+        "english": "Turn an old recording into notes",
+        "name": "पुरानी रिकॉर्डिंग को नोट्स में बदलें"
+      },
+      "import-granola": {
+        "english": "Bring your Granola notes",
+        "name": "अपने Granola नोट्स लाएं"
+      },
+      "offline": {
+        "english": "Works without the internet",
+        "name": "बिना इंटरनेट के काम करता है"
+      },
+      "calendar": {
+        "english": "Shows meetings from your calendar",
+        "name": "आपके कैलेंडर से मीटिंग्स दिखाता है"
+      },
+      "share": {
+        "english": "Share notes with a link",
+        "name": "लिंक से नोट्स साझा करें"
+      },
+      "phone": {
+        "english": "Phone app",
+        "name": "फ़ोन ऐप"
+      },
+      "linux": {
+        "english": "Linux app",
+        "name": "Linux ऐप"
+      }
+    }
   },
   "ar-SA": {
     "ableton-live": {
@@ -51033,36 +51924,135 @@
         "name": "مساحة عمل Content-Aware Fill"
       }
     },
-    "Voice input (speech to text)": "الإدخال الصوتي (تحويل الكلام إلى نص)",
-    "Starts the first step while you still talk": "يبدأ الخطوة الأولى أثناء حديثك",
-    "Changed the cell in our Linux test": "عدّل الخلية في اختبار Linux",
-    "Stop or correct it mid-task": "أوقفه أو صحّحه في منتصف المهمة",
-    "Works fully on your own computer": "يعمل بالكامل على جهازك",
-    "Runs on Linux": "يعمل على Linux",
-    "Free to try without a paid plan": "تجربة مجانية دون اشتراك مدفوع",
-    "Dictates into any app": "يملي في أي تطبيق",
-    "Works offline": "يعمل دون اتصال",
-    "Removes filler words and fixes punctuation": "يزيل كلمات الحشو ويصلح علامات الترقيم",
-    "Learns your names": "يتعلّم أسماءك",
-    "Dictate in one language, paste in another": "أملِ بلغة والصق بلغة أخرى",
-    "Pastes your last dictation again": "يلصق آخر إملاء لك مجددًا",
-    "Runs on iPhone or Android": "يعمل على iPhone أو Android",
-    "Open source": "مفتوح المصدر",
-    "Hears both sides without a bot": "يسمع الطرفين دون بوت",
-    "Uses the notes you type": "يستخدم الملاحظات التي تكتبها",
-    "Shows who said what": "يعرض من قال ماذا",
-    "Writes the summary on your computer": "يكتب الملخص على جهازك",
-    "Fix a wrong word in the transcript": "صحّح كلمة خاطئة في النص",
-    "Edit the summary or write it again": "عدّل الملخص أو أعد كتابته",
-    "Search old meetings": "ابحث في الاجتماعات القديمة",
-    "Save a meeting as a file": "احفظ الاجتماع كملف",
-    "Listen to the meeting again": "استمع إلى الاجتماع مجددًا",
-    "Turn an old recording into notes": "حوّل تسجيلاً قديماً إلى ملاحظات",
-    "Bring your Granola notes": "استورد ملاحظات Granola",
-    "Works without the internet": "يعمل دون إنترنت",
-    "Shows meetings from your calendar": "يعرض الاجتماعات من تقويمك",
-    "Share notes with a link": "شارك الملاحظات برابط",
-    "Phone app": "تطبيق الهاتف",
-    "Linux app": "تطبيق Linux"
+    "openai-skydive": {
+      "voice-and-text-control": {
+        "english": "Voice input (speech to text)",
+        "name": "الإدخال الصوتي (تحويل الكلام إلى نص)"
+      },
+      "starts-while-talking": {
+        "english": "Starts the first step while you still talk",
+        "name": "يبدأ الخطوة الأولى أثناء حديثك"
+      },
+      "spreadsheet-edit": {
+        "english": "Changed the cell in our Linux test",
+        "name": "عدّل الخلية في اختبار Linux"
+      },
+      "stop-and-correct": {
+        "english": "Stop or correct it mid-task",
+        "name": "أوقفه أو صحّحه في منتصف المهمة"
+      },
+      "offline-local": {
+        "english": "Works fully on your own computer",
+        "name": "يعمل بالكامل على جهازك"
+      },
+      "linux": {
+        "english": "Runs on Linux",
+        "name": "يعمل على Linux"
+      },
+      "free-to-try": {
+        "english": "Free to try without a paid plan",
+        "name": "تجربة مجانية دون اشتراك مدفوع"
+      }
+    },
+    "wispr-flow": {
+      "dictation-anywhere": {
+        "english": "Dictates into any app",
+        "name": "يملي في أي تطبيق"
+      },
+      "offline": {
+        "english": "Works offline",
+        "name": "يعمل دون اتصال"
+      },
+      "cleanup": {
+        "english": "Removes filler words and fixes punctuation",
+        "name": "يزيل كلمات الحشو ويصلح علامات الترقيم"
+      },
+      "vocabulary": {
+        "english": "Learns your names",
+        "name": "يتعلّم أسماءك"
+      },
+      "translate": {
+        "english": "Dictate in one language, paste in another",
+        "name": "أملِ بلغة والصق بلغة أخرى"
+      },
+      "repaste": {
+        "english": "Pastes your last dictation again",
+        "name": "يلصق آخر إملاء لك مجددًا"
+      },
+      "phones": {
+        "english": "Runs on iPhone or Android",
+        "name": "يعمل على iPhone أو Android"
+      },
+      "open-source": {
+        "english": "Open source",
+        "name": "مفتوح المصدر"
+      }
+    },
+    "granola": {
+      "no-bot": {
+        "english": "Hears both sides without a bot",
+        "name": "يسمع الطرفين دون بوت"
+      },
+      "typed-notes": {
+        "english": "Uses the notes you type",
+        "name": "يستخدم الملاحظات التي تكتبها"
+      },
+      "speakers": {
+        "english": "Shows who said what",
+        "name": "يعرض من قال ماذا"
+      },
+      "local-summary": {
+        "english": "Writes the summary on your computer",
+        "name": "يكتب الملخص على جهازك"
+      },
+      "fix-transcript": {
+        "english": "Fix a wrong word in the transcript",
+        "name": "صحّح كلمة خاطئة في النص"
+      },
+      "edit-summary": {
+        "english": "Edit the summary or write it again",
+        "name": "عدّل الملخص أو أعد كتابته"
+      },
+      "search": {
+        "english": "Search old meetings",
+        "name": "ابحث في الاجتماعات القديمة"
+      },
+      "export": {
+        "english": "Save a meeting as a file",
+        "name": "احفظ الاجتماع كملف"
+      },
+      "keep-audio": {
+        "english": "Listen to the meeting again",
+        "name": "استمع إلى الاجتماع مجددًا"
+      },
+      "import-audio": {
+        "english": "Turn an old recording into notes",
+        "name": "حوّل تسجيلاً قديماً إلى ملاحظات"
+      },
+      "import-granola": {
+        "english": "Bring your Granola notes",
+        "name": "استورد ملاحظات Granola"
+      },
+      "offline": {
+        "english": "Works without the internet",
+        "name": "يعمل دون إنترنت"
+      },
+      "calendar": {
+        "english": "Shows meetings from your calendar",
+        "name": "يعرض الاجتماعات من تقويمك"
+      },
+      "share": {
+        "english": "Share notes with a link",
+        "name": "شارك الملاحظات برابط"
+      },
+      "phone": {
+        "english": "Phone app",
+        "name": "تطبيق الهاتف"
+      },
+      "linux": {
+        "english": "Linux app",
+        "name": "تطبيق Linux"
+      }
+    }
   }
 }
