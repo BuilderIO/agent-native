@@ -285,6 +285,9 @@ export const wordcraft: AppGuide = {
     ],
   ],
   notes: {
+    "word-files": "Both can open, edit and save .docx files.",
+    print:
+      "In Chrome, WordCraft printed pages 2 and 3 to a PDF. In Agent-Native Desktop, pressing Print did nothing. Word offered a page range, but we didn’t print from it.",
     "live-coauthoring":
       "In Word, several people can type in one shared document. In WordCraft, you take turns editing copies.",
     "existing-word-macros":

@@ -261,11 +261,11 @@ export const illustratorAlternatives: AlternativesGuide = {
         "Inkscape is a free drawing app that **saves SVG files directly**. Use it for logos, diagrams or a set of related illustrations.",
       review: {
         intro:
-          "**Choose Inkscape for logos, diagrams and multi-page drawings.** It also runs on Mac and Windows, which we haven’t tried.",
+          "**Keep several logo variations in one file** while you refine the shapes and colors. We used Inkscape on Linux and haven’t tried it on Mac or Windows.",
         good: [
-          "**Shapes can be combined and cut.** In our test, union and difference each gave one editable path, and dragging a curve point reshaped both sides of the curve.",
-          "**Several pages live in one file.** Inkscape calls them pages, and both test pages survived saving and reopening, with one page exported on its own.",
-          "**A picture can be traced into shapes.** In our test, tracing a flat picture gave separate shapes that could be recolored one at a time.",
+          "**Join shapes or cut one out of another.** Both gave us a single editable path, and dragging one point reshaped the curve on both sides.",
+          "**Export a single page.** Both pages stayed in our saved file when we reopened it, and we could export the second on its own.",
+          "**Recolor part of a picture.** Tracing a flat image gave us separate shapes we could recolor one at a time.",
         ],
         bad: [
           "**Keep the original .ai file.** Inkscape can open some Illustrator files but can’t save in that format, so exchange SVG or PDF copies.",
@@ -332,9 +332,9 @@ export const illustratorAlternatives: AlternativesGuide = {
             { status: "missing", text: "No .ai in Save As list" },
             {
               status: "partial",
-              text: "SVG reopened edited; Illustrator return not tested",
+              text: "The SVG kept our edit in Inkscape",
             },
-            "Inkscape opened all 11 files containing a PDF copy but rejected an older PostScript file. We haven’t repeated this in the newer version.",
+            "Inkscape opened all 11 files containing a PDF copy but rejected an older PostScript file. We haven’t repeated this in the newer version or checked the edited SVG back in Illustrator.",
           ],
         },
       ],
