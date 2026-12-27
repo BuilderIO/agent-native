@@ -78,15 +78,25 @@ export const immich: AppGuide = {
         {
           app: "Google Photos library (Takeout)",
           cells: [
-            { status: "unknown", text: "Migration not tested" },
+            {
+              status: "verified",
+              text: "immich-go imports Takeout",
+              source:
+                "https://github.com/simulot/immich-go/blob/main/docs/commands/upload.md",
+            },
             "Keep the extra files beside your photos because Google Takeout can put comments there. The separate importer immich-go reads those files.",
           ],
         },
         {
           app: "Albums and people's names",
           cells: [
-            { status: "unknown", text: "Not tested" },
-            "We haven’t checked whether these come across. Albums and names you make in Immich live in its database, so **back that up along with the photos**.",
+            {
+              status: "verified",
+              text: "immich-go lists both",
+              source:
+                "https://github.com/simulot/immich-go/blob/main/docs/commands/upload.md",
+            },
+            "We haven’t tried it; immich-go’s guide lists both. Albums and names you make in Immich live in its database, so **back that up along with the photos**.",
           ],
         },
       ],

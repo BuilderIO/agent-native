@@ -169,8 +169,8 @@
       "t": "匯入時不會帶入受密碼保護的章節，也不會保留原始頁面日期。"
     },
     "rev:notecraft:compat.table.row[2].c[0]": {
-      "h": "66d2c65a4ede",
-      "t": "沒有找到"
+      "h": "3397774f9fef",
+      "t": "找不到匯回方法"
     },
     "rev:notecraft:compat.table.row[2].c[1]": {
       "h": "d408b98b1a86",

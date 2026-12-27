@@ -145,16 +145,16 @@
       "t": "Les utilisateurs actuels du navigateur conservent leur boîte aux lettres navigateur et ses mods tels quels. Après avoir enregistré les brouillons ouverts et quitté l'édition Mac, **Bring my mail** copie votre boîte aux lettres navigateur enregistrée (y compris les brouillons enregistrés) dans l'édition Mac, jusqu'à 32 Mo par boîte aux lettres ; les copies natives précédentes restent commutables."
     },
     "rev:mailcraft:compat.table.row[2].c[0]": {
-      "h": "050c33dcf070",
-      "t": "Importation décrite par ses créateurs"
+      "h": "7b6532014ad5",
+      "t": "Selon ses créateurs"
     },
     "rev:mailcraft:compat.table.row[2].c[1]": {
       "h": "199a7e5a01cf",
       "t": "MailCraft indique que l’application de bureau importe les e-mails, les contacts, les entrées de calendrier et les tâches d’un fichier .pst Outlook, puis les conserve sur votre ordinateur. Les notes et les entrées du journal sont conservées, mais il n’existe pas encore d’écran pour les consulter. MailCraft ne peut pas réexporter de fichier .pst."
     },
     "rev:mailcraft:compat.table.row[3].c[0]": {
-      "h": "4a90aa5a8831",
-      "t": "Décrit par ses créateurs"
+      "h": "7b6532014ad5",
+      "t": "Selon ses créateurs"
     },
     "rev:mailcraft:compat.table.row[3].c[1]": {
       "h": "7b0306e2f263",

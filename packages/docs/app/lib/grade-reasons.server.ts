@@ -126,13 +126,7 @@ export const gradeReasons: Partial<
       },
     },
     "Open WebUI": {},
-    Gemini: {
-      Compatibility: {
-        sentence:
-          "We didn’t check whether past chats carry over. Gemini needs a Google account.",
-        status: "Not tested",
-      },
-    },
+    Gemini: {},
     Jan: {},
   },
   "alternatives/claude-code": {
@@ -526,7 +520,7 @@ export const gradeReasons: Partial<
   "alternatives/lucidchart": {
     Lucidchart: {
       Compatibility: {
-        sentence: "We haven’t tested this. It needs a Lucidchart account.",
+        sentence: "We haven’t tested this.",
         status: "Not tested",
       },
     },
@@ -1319,7 +1313,7 @@ export const gradeReasons: Partial<
   "reviews/mermaid": {
     Lucidchart: {
       Compatibility: {
-        sentence: "We haven’t tested this. It needs a Lucidchart account.",
+        sentence: "We haven’t tested this.",
         status: "Not tested",
       },
     },

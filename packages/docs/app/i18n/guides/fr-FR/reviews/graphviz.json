@@ -189,12 +189,12 @@
       "t": "Saisissez ou collez la liste, puis choisissez une mise en page dans le menu."
     },
     "rev:graphviz:compat.table.row[1].c[0]": {
-      "h": "6d1404a06ac6",
-      "t": "Notre fichier ne s’est pas ouvert"
+      "h": "a1e073465097",
+      "t": "Notre fichier DOT a été importé"
     },
     "rev:graphviz:compat.table.row[1].c[1]": {
-      "h": "6919558da9d8",
-      "t": "OmniGraffle indique une prise en charge d’une partie seulement du langage DOT. Le seul fichier DOT que nous avons essayé sans compte Omni ne s’ouvrait pas, et nous n’avons pas pu savoir pourquoi."
+      "h": "8c44db4a2b06",
+      "t": "OmniGraffle n’annonce qu’une prise en charge partielle du langage DOT. OmniGraffle 7.26.1 a importé notre fichier DOT avec ses libellés ; lors d’un essai précédent sans compte Omni, un fichier ne s’ouvrait pas."
     },
     "rev:graphviz:compat.table.row[2].c[0]": {
       "h": "4285c3b25dc4",

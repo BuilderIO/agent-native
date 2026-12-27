@@ -145,16 +145,16 @@
       "t": "現有的瀏覽器版使用者會保留他們的瀏覽器信箱和模組原樣不動。儲存開啟中的草稿並結束 Mac 版之後，**Bring my mail** 會把你已儲存的瀏覽器信箱（包括已儲存的草稿）複製到 Mac 版，每個信箱上限 32 MB；先前的原生副本仍可切換。"
     },
     "rev:mailcraft:compat.table.row[2].c[0]": {
-      "h": "050c33dcf070",
-      "t": "開發者表示支援匯入"
+      "h": "7b6532014ad5",
+      "t": "據開發者表示"
     },
     "rev:mailcraft:compat.table.row[2].c[1]": {
       "h": "199a7e5a01cf",
       "t": "MailCraft 表示，桌面應用程式可以從 Outlook .pst 檔案匯入郵件、聯絡人、行事曆項目和工作，並將資料保存在您的電腦上。附註和日誌項目會保留，但目前還沒有畫面可供查看；MailCraft 也無法再匯出 .pst 檔案。"
     },
     "rev:mailcraft:compat.table.row[3].c[0]": {
-      "h": "4a90aa5a8831",
-      "t": "開發者表示支援"
+      "h": "7b6532014ad5",
+      "t": "據開發者表示"
     },
     "rev:mailcraft:compat.table.row[3].c[1]": {
       "h": "7b0306e2f263",

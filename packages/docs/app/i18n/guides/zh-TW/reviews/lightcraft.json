@@ -193,8 +193,8 @@
       "t": "較小的 RAW 批次（最高 30 百萬像素）匯出正常。**含有 42 百萬像素或更大照片的批次會反覆當機，而且不會產生任何檔案。**"
     },
     "rev:lightcraft:compat.table.row[2].c[0]": {
-      "h": "a66e6bcca978",
-      "t": "桌面版支援資訊有記載，但尚未測試"
+      "h": "fbd040238f7d",
+      "t": "依文件可讀取 XMP 預設集"
     },
     "rev:lightcraft:compat.table.row[2].c[1]": {
       "h": "bb4f930c9cd7",

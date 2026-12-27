@@ -165,24 +165,24 @@
       "t": "À quoi s’attendre"
     },
     "rev:brave:compat.table.row[0].c[0]": {
-      "h": "8c53bee43430",
-      "t": "Importation indiquée dans la documentation"
+      "h": "d32779564a3f",
+      "t": "Le code de Brave les importe"
     },
     "rev:brave:compat.table.row[0].c[1]": {
       "h": "9dd9086ef9c6",
       "t": "**Brave indique pouvoir importer les favoris de Chrome.** Nous n’avons pas testé l’importation."
     },
     "rev:brave:compat.table.row[1].c[0]": {
-      "h": "d168ccf21c47",
-      "t": "Indiqué dans la documentation, non testé"
+      "h": "4e27a1114fe0",
+      "t": "Uniquement les extensions du Web Store"
     },
     "rev:brave:compat.table.row[1].c[1]": {
       "h": "360acbc2d208",
       "t": "Brave indique que vous pouvez installer des extensions depuis le Chrome Web Store. Le navigateur propose aussi sa propre copie d’uBlock Origin."
     },
     "rev:brave:compat.table.row[2].c[0]": {
-      "h": "ff52fa105c22",
-      "t": "Exporter depuis Chrome"
+      "h": "ce2731d5b486",
+      "t": "Par fichier, pas d’import direct"
     },
     "rev:brave:compat.table.row[2].c[1]": {
       "h": "a38a0a81d4cf",

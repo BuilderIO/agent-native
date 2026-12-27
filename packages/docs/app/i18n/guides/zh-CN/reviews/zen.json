@@ -161,8 +161,8 @@
       "t": "预期情况"
     },
     "rev:zen:compat.table.row[0].c[0]": {
-      "h": "6b2779a9c75a",
-      "t": "有文档说明，未在此处试用"
+      "h": "ccb81b2fd66c",
+      "t": "Zen 代码支持导入"
     },
     "rev:zen:compat.table.row[0].c[1]": {
       "h": "15ebbdf7650c",
@@ -177,8 +177,8 @@
       "t": "也请从 Arc 的已退出登录页面保存链接列表，并确认您能登录所需的网站。"
     },
     "rev:zen:compat.table.row[2].c[0]": {
-      "h": "6b2779a9c75a",
-      "t": "有文档说明，未在此处试用"
+      "h": "47645f0e523f",
+      "t": "Zen 列出了此导入功能"
     },
     "rev:zen:compat.table.row[2].c[1]": {
       "h": "26b8889c4913",

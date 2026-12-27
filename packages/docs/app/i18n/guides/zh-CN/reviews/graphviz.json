@@ -189,12 +189,12 @@
       "t": "输入或粘贴列表，然后从菜单中选择一种布局。"
     },
     "rev:graphviz:compat.table.row[1].c[0]": {
-      "h": "6d1404a06ac6",
-      "t": "我们的文件无法打开"
+      "h": "a1e073465097",
+      "t": "我们的 DOT 文件导入成功"
     },
     "rev:graphviz:compat.table.row[1].c[1]": {
-      "h": "6919558da9d8",
-      "t": "OmniGraffle 只支持 DOT 语言的一部分。我们试过的一个没有 Omni 账户的 DOT 文件打不开，而且我们说不清原因。"
+      "h": "8c44db4a2b06",
+      "t": "OmniGraffle 称仅支持 DOT 语言的一部分。OmniGraffle 7.26.1 导入了我们的 DOT 文件及其标签；此前在没有 Omni 账户的情况下尝试时，有一个文件无法打开。"
     },
     "rev:graphviz:compat.table.row[2].c[0]": {
       "h": "4285c3b25dc4",

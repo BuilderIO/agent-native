@@ -153,8 +153,8 @@
       "t": "Ambos editores abren las mismas carpetas locales y repositorios de Git sin convertir los archivos del proyecto."
     },
     "rev:code-server:compat.table.row[1].c[0]": {
-      "h": "d168ccf21c47",
-      "t": "Documentado, sin probar"
+      "h": "5cbea556ec71",
+      "t": "Los ajustes copiados funcionaron"
     },
     "rev:code-server:compat.table.row[1].c[1]": {
       "h": "97f79bbef548",

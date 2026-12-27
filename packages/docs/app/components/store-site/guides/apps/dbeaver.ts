@@ -81,7 +81,12 @@ export const dbeaver: AppGuide = {
         {
           app: "TablePlus connections",
           cells: [
-            { status: "unknown", text: "Not on the import list" },
+            {
+              status: "missing",
+              text: "Not on the import list",
+              source:
+                "https://github.com/dbeaver/dbeaver/wiki/How-to-import-Connections-from-External-Tools",
+            },
             "Plan to set up those connections again in DBeaver.",
           ],
         },

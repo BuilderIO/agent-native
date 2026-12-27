@@ -145,8 +145,8 @@
       "t": "예상되는 동작"
     },
     "rev:clips:compat.table.row[0].c[0]": {
-      "h": "51e3a01219f2",
-      "t": "테스트하지 않음"
+      "h": "725227d5a45d",
+      "t": "공개 MP4를 복사"
     },
     "rev:clips:compat.table.row[0].c[1]": {
       "h": "1033f408ca53",
@@ -161,8 +161,8 @@
       "t": "동영상을 복사하지 않고 Loom에서 재생하므로 **Clips에서 편집할 수 없습니다**."
     },
     "rev:clips:compat.table.row[2].c[0]": {
-      "h": "51e3a01219f2",
-      "t": "테스트하지 않음"
+      "h": "d185bfd77c91",
+      "t": "공개 대본을 가져옴"
     },
     "rev:clips:compat.table.row[2].c[1]": {
       "h": "8db1eac2f209",

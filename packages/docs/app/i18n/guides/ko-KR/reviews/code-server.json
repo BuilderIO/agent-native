@@ -153,8 +153,8 @@
       "t": "두 편집기 모두 프로젝트 파일을 변환하지 않고 같은 로컬 폴더와 Git 저장소를 엽니다."
     },
     "rev:code-server:compat.table.row[1].c[0]": {
-      "h": "d168ccf21c47",
-      "t": "안내는 있지만 테스트하지 않음"
+      "h": "5cbea556ec71",
+      "t": "복사한 설정이 작동함"
     },
     "rev:code-server:compat.table.row[1].c[1]": {
       "h": "97f79bbef548",

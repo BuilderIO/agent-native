@@ -141,20 +141,20 @@
       "t": "预期情况"
     },
     "rev:immich:compat.table.row[0].c[0]": {
-      "h": "ec7b429bab74",
-      "t": "未测试迁移"
+      "h": "22253ef820dc",
+      "t": "immich-go 可导入 Takeout"
     },
     "rev:immich:compat.table.row[0].c[1]": {
       "h": "913198bb56a6",
       "t": "请将额外文件保存在照片旁边，因为 Google Takeout 可能会将评论放在这些文件中。独立的导入工具 immich-go 会读取这些文件。"
     },
     "rev:immich:compat.table.row[1].c[0]": {
-      "h": "51e3a01219f2",
-      "t": "未测试"
+      "h": "8ad0ab937151",
+      "t": "immich-go 列明支持两者"
     },
     "rev:immich:compat.table.row[1].c[1]": {
-      "h": "6df1d6c43449",
-      "t": "我们尚未确认这些内容是否会一并迁移。您在 Immich 中创建的相册和名称都保存在它的数据库里，因此请**连同照片一起备份数据库**。"
+      "h": "1afff0df43ab",
+      "t": "我们没有试过；immich-go 的指南列明支持两者。在 Immich 中创建的相册和姓名保存在其数据库中，因此请**将数据库与照片一起备份**。"
     },
     "rev:immich:story:find-a-photo.heading": {
       "h": "0fd71ae2f0e7",

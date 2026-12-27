@@ -165,24 +165,24 @@
       "t": "使用前須知"
     },
     "rev:brave:compat.table.row[0].c[0]": {
-      "h": "8c53bee43430",
-      "t": "文件有說明匯入方式"
+      "h": "d32779564a3f",
+      "t": "Brave 程式碼支援匯入"
     },
     "rev:brave:compat.table.row[0].c[1]": {
       "h": "9dd9086ef9c6",
       "t": "**Brave 表示可以匯入 Chrome 書籤。**我們沒有測試匯入功能。"
     },
     "rev:brave:compat.table.row[1].c[0]": {
-      "h": "d168ccf21c47",
-      "t": "文件有說明，未經測試"
+      "h": "4e27a1114fe0",
+      "t": "僅限線上應用程式商店擴充功能"
     },
     "rev:brave:compat.table.row[1].c[1]": {
       "h": "360acbc2d208",
       "t": "Brave 表示，您可以從 Chrome 線上應用程式商店安裝擴充功能，也提供自己的 uBlock Origin 版本。"
     },
     "rev:brave:compat.table.row[2].c[0]": {
-      "h": "ff52fa105c22",
-      "t": "從 Chrome 匯出"
+      "h": "ce2731d5b486",
+      "t": "透過檔案，不能直接匯入"
     },
     "rev:brave:compat.table.row[2].c[1]": {
       "h": "a38a0a81d4cf",

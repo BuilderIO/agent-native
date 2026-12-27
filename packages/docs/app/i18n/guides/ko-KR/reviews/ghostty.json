@@ -149,16 +149,16 @@
       "t": "예상되는 점"
     },
     "rev:ghostty:compat.table.row[0].c[0]": {
-      "h": "71992f5dca5d",
-      "t": "별도 테스트 없음"
+      "h": "ce807032eba2",
+      "t": "zsh 설정이 작동함"
     },
     "rev:ghostty:compat.table.row[0].c[1]": {
       "h": "67643b4d08f4",
       "t": "같은 셸을 계속 사용하면 익숙한 별칭, 스크립트, 프롬프트도 그대로 익숙하게 느껴질 것입니다."
     },
     "rev:ghostty:compat.table.row[1].c[0]": {
-      "h": "277263803927",
-      "t": "전송 여부 미검증"
+      "h": "abf5a7b26a02",
+      "t": "직접 스크립트로 옮겨야 함"
     },
     "rev:ghostty:compat.table.row[1].c[1]": {
       "h": "05df82f7d09d",

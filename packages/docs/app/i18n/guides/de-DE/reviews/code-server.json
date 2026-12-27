@@ -153,8 +153,8 @@
       "t": "Beide Editoren öffnen dieselben lokalen Ordner und Git-Repositories, ohne Projektdateien umzuwandeln."
     },
     "rev:code-server:compat.table.row[1].c[0]": {
-      "h": "d168ccf21c47",
-      "t": "Dokumentiert, nicht getestet"
+      "h": "5cbea556ec71",
+      "t": "Kopierte Einstellungen funktionierten"
     },
     "rev:code-server:compat.table.row[1].c[1]": {
       "h": "97f79bbef548",

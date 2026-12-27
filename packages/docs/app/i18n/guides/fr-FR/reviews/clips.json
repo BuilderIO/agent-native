@@ -145,8 +145,8 @@
       "t": "À quoi s’attendre"
     },
     "rev:clips:compat.table.row[0].c[0]": {
-      "h": "51e3a01219f2",
-      "t": "Non testé"
+      "h": "725227d5a45d",
+      "t": "Copie le MP4 public"
     },
     "rev:clips:compat.table.row[0].c[1]": {
       "h": "1033f408ca53",
@@ -161,8 +161,8 @@
       "t": "Lit la vidéo depuis Loom au lieu de la copier, donc **vous ne pouvez pas la modifier dans Clips**."
     },
     "rev:clips:compat.table.row[2].c[0]": {
-      "h": "51e3a01219f2",
-      "t": "Non testé"
+      "h": "d185bfd77c91",
+      "t": "Importe les transcriptions publiques"
     },
     "rev:clips:compat.table.row[2].c[1]": {
       "h": "8db1eac2f209",

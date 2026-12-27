@@ -145,8 +145,8 @@
       "t": "Univer führt **Excel-Import und -Export als kommerzielle Funktionen auf**, ab $99 pro Monat. Wir haben die kommerzielle Version nicht ausprobiert."
     },
     "rev:univer:compat.table.row[1].c[0]": {
-      "h": "f04ed59050fb",
-      "t": "Zellen einfügen, ohne sie zu prüfen"
+      "h": "deba899946cd",
+      "t": "Einfügen ist eingebaut, laut Code"
     },
     "rev:univer:compat.table.row[1].c[1]": {
       "h": "c089192987fa",

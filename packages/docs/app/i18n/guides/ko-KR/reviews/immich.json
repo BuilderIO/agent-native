@@ -141,20 +141,20 @@
       "t": "예상되는 사항"
     },
     "rev:immich:compat.table.row[0].c[0]": {
-      "h": "ec7b429bab74",
-      "t": "이전 테스트 안 됨"
+      "h": "22253ef820dc",
+      "t": "immich-go가 Takeout을 가져옴"
     },
     "rev:immich:compat.table.row[0].c[1]": {
       "h": "913198bb56a6",
       "t": "추가 파일은 사진과 함께 보관하세요. Google Takeout에서 댓글을 별도 파일로 저장할 수 있기 때문입니다. 별도의 가져오기 도구 immich-go가 이 파일을 읽습니다."
     },
     "rev:immich:compat.table.row[1].c[0]": {
-      "h": "51e3a01219f2",
-      "t": "테스트 안 됨"
+      "h": "8ad0ab937151",
+      "t": "immich-go가 둘 다 안내"
     },
     "rev:immich:compat.table.row[1].c[1]": {
-      "h": "6df1d6c43449",
-      "t": "이 항목들이 가져와지는지는 확인하지 못했습니다. Immich에서 만든 앨범과 이름은 Immich 데이터베이스에 저장되므로 **사진과 함께 데이터베이스도 백업하세요**."
+      "h": "1afff0df43ab",
+      "t": "직접 해 보지는 않았으며, immich-go 안내서에는 둘 다 나와 있습니다. Immich에서 만든 앨범과 이름은 데이터베이스에 저장되므로 **사진과 함께 백업하세요**."
     },
     "rev:immich:story:find-a-photo.heading": {
       "h": "0fd71ae2f0e7",

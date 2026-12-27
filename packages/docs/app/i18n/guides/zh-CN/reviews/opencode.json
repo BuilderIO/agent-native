@@ -173,8 +173,8 @@
       "t": "预期情况"
     },
     "rev:opencode:compat.table.row[0].c[0]": {
-      "h": "3f083d0a0463",
-      "t": "有文档说明，未经测试"
+      "h": "39187566135a",
+      "t": "没有 AGENTS.md 时读取"
     },
     "rev:opencode:compat.table.row[0].c[1]": {
       "h": "62c8889c6c84",

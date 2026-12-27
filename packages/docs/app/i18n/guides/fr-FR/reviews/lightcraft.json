@@ -193,8 +193,8 @@
       "t": "Les petits lots RAW (jusqu’à 30 mégapixels) s’exportaient sans problème. **Les lots contenant une photo de 42 mégapixels ou plus plantaient à répétition et ne produisaient aucun fichier.**"
     },
     "rev:lightcraft:compat.table.row[2].c[0]": {
-      "h": "a66e6bcca978",
-      "t": "Prise en charge sur ordinateur documentée, non testée"
+      "h": "fbd040238f7d",
+      "t": "Lit les préréglages XMP, selon sa doc"
     },
     "rev:lightcraft:compat.table.row[2].c[1]": {
       "h": "bb4f930c9cd7",

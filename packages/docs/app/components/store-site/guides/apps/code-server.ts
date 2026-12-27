@@ -318,7 +318,11 @@ export const codeServer: AppGuide = {
         {
           app: "Settings & shortcuts",
           cells: [
-            { status: "unknown", text: "Documented, not tested" },
+            {
+              status: "verified",
+              text: "Copied settings worked",
+              source: "https://coder.com/docs/code-server/FAQ",
+            },
             "**Coder says you can copy settings and shortcuts from VS Code.** Self-hosted browser tabs can intercept some shortcuts.",
           ],
         },

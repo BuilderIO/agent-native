@@ -165,24 +165,24 @@
       "t": "क्या उम्मीद रखें"
     },
     "rev:brave:compat.table.row[0].c[0]": {
-      "h": "8c53bee43430",
-      "t": "इंपोर्ट करने का तरीका दस्तावेज़ों में दिया गया है"
+      "h": "d32779564a3f",
+      "t": "Brave का कोड इन्हें इम्पोर्ट करता है"
     },
     "rev:brave:compat.table.row[0].c[1]": {
       "h": "9dd9086ef9c6",
       "t": "**Brave का कहना है कि यह Chrome के बुकमार्क इंपोर्ट करता है।** हमने उन्हें इंपोर्ट करने की जाँच नहीं की।"
     },
     "rev:brave:compat.table.row[1].c[0]": {
-      "h": "d168ccf21c47",
-      "t": "दस्तावेज़ों में बताया गया है, जाँचा नहीं"
+      "h": "4e27a1114fe0",
+      "t": "केवल Web Store एक्सटेंशन"
     },
     "rev:brave:compat.table.row[1].c[1]": {
       "h": "360acbc2d208",
       "t": "Brave के मुताबिक, आप Chrome Web Store से एक्सटेंशन इंस्टॉल कर सकते हैं। यह uBlock Origin की अपनी कॉपी भी देता है।"
     },
     "rev:brave:compat.table.row[2].c[0]": {
-      "h": "ff52fa105c22",
-      "t": "Chrome से एक्सपोर्ट करें"
+      "h": "ce2731d5b486",
+      "t": "फ़ाइल से, सीधे इम्पोर्ट नहीं"
     },
     "rev:brave:compat.table.row[2].c[1]": {
       "h": "a38a0a81d4cf",
