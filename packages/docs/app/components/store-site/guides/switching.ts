@@ -117,7 +117,7 @@ const setups: Partial<Record<string, Setup>> = {
       {
         bring: "32-bit PSDs",
         results: {
-          photocraft: cell("unknown", "Couldn’t compare"),
+          photocraft: cell("partial", "Opened our small test file"),
           compositor: cell("missing", "Didn’t open"),
         },
       },

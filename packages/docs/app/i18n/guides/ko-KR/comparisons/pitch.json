@@ -369,12 +369,12 @@
       "t": "19개 중 12개 통과"
     },
     "alt:pitch:compat.table.row[0].c[1]": {
-      "h": "3376bd93b5d9",
-      "t": "시도하지 않음"
+      "h": "938e12a6eafa",
+      "t": "Pitch 유료 요금제 필요"
     },
     "alt:pitch:compat.table.row[0].c[2]": {
-      "h": "f935cc9fcaf5",
-      "t": "PowerPoint 파일 19개 중 **12개가 DeckCraft와 PowerPoint로 돌아오는 과정에서 저희 편집을 유지한 채 제대로 보였습니다**. Pitch에서 내보낸 덱은 시도하지 않았습니다."
+      "h": "360a38d759d6",
+      "t": "PowerPoint 파일 19개 중 **12개가 DeckCraft와 다시 연 PowerPoint에서 제대로 보였고** 수정 내용도 유지됐습니다. Pitch의 PowerPoint 내보내기는 유료 요금제에서만 가능하며(무료는 Pitch 로고가 있는 PDF), 직접 시험하지는 않았습니다."
     },
     "alt:pitch:compat.table.row[1].c[0]": {
       "h": "38f12553b332",

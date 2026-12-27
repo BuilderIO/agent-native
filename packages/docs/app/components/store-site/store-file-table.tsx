@@ -1,3 +1,5 @@
+import { useT } from "@agent-native/core/client/i18n";
+
 import type { FileCell, FileResults } from "./guides/types";
 import { EditorLabel } from "./store-editor-label";
 import { Highlights } from "./store-highlights";
@@ -21,6 +23,7 @@ export function FileTable({
   rows,
   caption,
 }: Omit<FileResults, "takeaway">) {
+  const t = useT();
   const results = columns.map((_, i) =>
     rows.some(({ cells = [] }) => hasStatus(cells[i])),
   );
@@ -128,6 +131,17 @@ export function FileTable({
                             <Mark status={cell.status} />
                             <span>
                               <Highlights text={cell.text} />
+                              {cell.source && (
+                                <a
+                                  className={
+                                    "block text-xs font-normal underline " +
+                                    muted
+                                  }
+                                  href={cell.source}
+                                >
+                                  {t("features.source")}
+                                </a>
+                              )}
                             </span>
                           </span>
                         ) : typeof cell === "string" ? (

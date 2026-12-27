@@ -369,12 +369,12 @@
       "t": "19 個中有 12 個通過"
     },
     "alt:pitch:compat.table.row[0].c[1]": {
-      "h": "3376bd93b5d9",
-      "t": "未試"
+      "h": "938e12a6eafa",
+      "t": "需要 Pitch 付費方案"
     },
     "alt:pitch:compat.table.row[0].c[2]": {
-      "h": "f935cc9fcaf5",
-      "t": "19 個 PowerPoint 檔案中，**12 個在 DeckCraft 和回到 PowerPoint 時外觀正確**且編輯保留。我們尚未試過 Pitch 匯出的簡報。"
+      "h": "360a38d759d6",
+      "t": "19 個 PowerPoint 檔案中，**有 12 個在 DeckCraft 中以及回到 PowerPoint 後顯示正常**，我們的修改也保留了。Pitch 僅在付費方案中支援匯出 PowerPoint（免費方案匯出帶 Pitch 標誌的 PDF），我們沒有試過其匯出檔。"
     },
     "alt:pitch:compat.table.row[1].c[0]": {
       "h": "38f12553b332",
