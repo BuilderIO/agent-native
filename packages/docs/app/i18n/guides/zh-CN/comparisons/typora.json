@@ -643,6 +643,26 @@
     "gr:alternatives/typora:MarkText:Performance.st": {
       "h": "51e3a01219f2",
       "t": "未测试"
+    },
+    "cmp:typora:trial.summary": {
+      "h": "cec9c8690a37",
+      "t": "在 Mac 上，**Zettlr 在剪切一整本书的大部分内容和保存为 PDF 时更快，Typora 保存为网页时更快。** 剪切在 Typora 中用了约 1.86 秒，在 Zettlr 中用了 0.24 秒。PDF 在 Typora 中用了约 6.2 秒，在 Zettlr 中用了 3.7 秒，网页 (HTML) 在 Typora 中用了约 1.9 秒，在 Zettlr 中用了 2.8 秒。两款应用在两种导出中都保留了书的每一个字母。"
+    },
+    "cmp:typora:trial.method": {
+      "h": "15c2a61813ae",
+      "t": "2026 年 12 月 26 日，我们在一台配备 Apple M4 芯片和 16 GB 内存、运行 macOS 26.6.2 的 Mac mini 上，对 Typora 1.14.18 和 Zettlr 4.11.1 进行了计时。两款应用使用同一本 Markdown 书，即 Moby-Dick 的文本加了两行，1,828,228 字节，并以最后一行 End 作为剪切任务的结尾，每款六轮，各有三轮先行。每项任务以中间时间计，每项有 0.1 秒宽限不扣分，一项任务只有在至少一款应用需要一秒或以上时才计入，任意留掉一轮也一样。剪切会选中除最后一行 End 以外的全部内容，然后剪切并保存，两款应用在剪切和保存键之间都有固定的 230 ms 暂停；这一暂停计入两款的剪切时间，去掉它 Typora 会得 34.7 分，仍然是 D 级。HTML 导出使用每款应用自己的 HTML 导出，PDF 使用 Typora 的 PDF 导出和 Zettlr 的 Simple PDF 配置。每次导出计时从最后一次点击开始，在完成的成品文件正确完整时停止。我们把每个导出文件的内容与原书进行了核对：顺序正确的每个字母，包括 Zettlr 的 HTML 写成列表编号的章节数字。在前三轮中，macOS 的通知服务在后台活跃；我们没有看到通知遮住应用，但在每项任务前后都查看了任务期间没有查看。我们还反复计时了同一组小任务，看这台 Mac 有多稳定。第一次检查时间变化了 5.1%，略超过我们的 5% 限制，第二次变化了 4.5%。一款应用的时间变化 5.1% 可能会让 Zettlr 变成 B 级。如果两款应用的时间朝相反方向变化那么多，Typora 可能会得到 C 级。"
+    },
+    "cmp:typora:trial.metric": {
+      "h": "f788a0471c3a",
+      "t": "Mac 上 Typora 与 Zettlr"
+    },
+    "cmp:typora:trial.gn[Typora]": {
+      "h": "db212d36fb42",
+      "t": "我们在 Mac 上对 Typora 和 Zettlr 进行了计时测试，每款应用各六轮。这台 Mac 上的时间最多波动 5.1%。如果两款应用的时间都变化这么大且方向相反，Typora 可能会得到 C。"
+    },
+    "cmp:typora:trial.gn[Zettlr]": {
+      "h": "8d41433fa5ed",
+      "t": "结果非常接近：这台 Mac 上的时间最多波动 5.1%，如此大的变化可能让 Zettlr 得到 B。我们在 Mac 上将它与 Typora 进行了计时测试，每款应用各六轮。"
     }
   }
 }

@@ -695,6 +695,10 @@
     "gr:alternatives/miro:Miro:Performance.st": {
       "h": "51e3a01219f2",
       "t": "未測試"
+    },
+    "cmp:miro:speed[Excalidraw]": {
+      "h": "d6b324697c9f",
+      "t": "Excalidraw 的速度評級來自我們與 tldraw 進行的座位圖測試。兩款編輯器都是在我們自製的測試頁面中離線運行，每張圖表有 3,240 個座位。Miro 未包含在該測試中。"
     }
   }
 }

@@ -1067,6 +1067,18 @@
     "gr:alternatives/google-docs:Google Docs:Performance.st": {
       "h": "6cd49c0652e4",
       "t": "아직 테스트할 수 없음"
+    },
+    "cmp:google-docs:speed[LibreOffice Writer]": {
+      "h": "47d9630aac39",
+      "t": "LibreOffice Writer는 Microsoft Word와의 테스트에서 속도 등급을 받았습니다. 그 테스트에는 Google Docs가 포함되지 않았습니다."
+    },
+    "cmp:google-docs:speed[WordCraft]": {
+      "h": "7961b418f9b0",
+      "t": "WordCraft는 Microsoft Word와의 테스트에서 속도 등급을 받았습니다. 그 테스트에는 Google Docs가 포함되지 않았습니다."
+    },
+    "cmp:google-docs:speed[ONLYOFFICE Document Editor]": {
+      "h": "44e6e0bb622e",
+      "t": "ONLYOFFICE Document Editor는 Microsoft Word와의 테스트에서 속도 등급을 받았습니다. 그 테스트에는 Google Docs가 포함되지 않았습니다."
     }
   }
 }

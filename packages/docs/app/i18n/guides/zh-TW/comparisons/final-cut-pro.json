@@ -975,6 +975,14 @@
     "alt:final-cut-pro:app:filmcraft.rev.good[2]": {
       "h": "0a462e9669c3",
       "t": "**播放時錄下混音調整。**混音器可以在播放時錄下推桿的移動，之後也能在時間軸上調整。我們沒有錄製混音。"
+    },
+    "cmp:final-cut-pro:speed[FilmCraft]": {
+      "h": "2d4f13a445b5",
+      "t": "FilmCraft 的速度評級來自我們與 CapCut 的測試。Final Cut Pro 未包含在該測試中。我們計時的是 FilmCraft 的 Mac 應用程式，而不是 Get 所安裝的網頁版。那個網頁版在我們準備另一項測試時，處理 4K 檔案曾經停止運作兩次。CapCut 從主畫面啟動，必須先建立其編輯器。FilmCraft、Shotcut 與 Kdenlive 則直接以已開啟的空編輯器啟動。"
+    },
+    "cmp:final-cut-pro:speed[Shotcut]": {
+      "h": "513c992f88fc",
+      "t": "Shotcut 的速度評級來自我們與 CapCut 的測試。Final Cut Pro 未包含在該測試中。此評級涵蓋多項工作，而本頁的匯出時間是另一項獨立測量。Shotcut 的開啟時間包含其 “Opening” 訊息，該訊息在專案出現後還會停留數秒。若沒有那個訊息，Shotcut 的分數會是 45.1，而不是 23.9，仍然是 D。"
     }
   }
 }

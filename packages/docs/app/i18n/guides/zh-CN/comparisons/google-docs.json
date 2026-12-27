@@ -1067,6 +1067,18 @@
     "gr:alternatives/google-docs:Google Docs:Performance.st": {
       "h": "6cd49c0652e4",
       "t": "暂时无法测试"
+    },
+    "cmp:google-docs:speed[LibreOffice Writer]": {
+      "h": "47d9630aac39",
+      "t": "LibreOffice Writer 的速度评级来自我们与 Microsoft Word 的测试。Google Docs 没有参与该测试。"
+    },
+    "cmp:google-docs:speed[WordCraft]": {
+      "h": "7961b418f9b0",
+      "t": "WordCraft 的速度评级来自我们与 Microsoft Word 的测试。Google Docs 没有参与该测试。"
+    },
+    "cmp:google-docs:speed[ONLYOFFICE Document Editor]": {
+      "h": "44e6e0bb622e",
+      "t": "ONLYOFFICE Document Editor 的速度评级来自我们与 Microsoft Word 的测试。Google Docs 没有参与该测试。"
     }
   }
 }

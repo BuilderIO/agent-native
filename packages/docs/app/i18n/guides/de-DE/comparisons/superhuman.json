@@ -559,6 +559,10 @@
     "cmp:superhuman:qa[5][2]": {
       "h": "d2c7840ab219",
       "t": "Superhuman-Community-Thread"
+    },
+    "cmp:superhuman:speed[Thunderbird]": {
+      "h": "a5953d12c308",
+      "t": "Thunderbird erhielt seine Geschwindigkeitsnote in unserem Test mit MailCraft. Superhuman war in diesem Test nicht dabei. Wir haben MailCraft und Thunderbird unter Linux gemessen, nur gegeneinander, mit 100.000 fiktiven Nachrichten in einem lokalen Ordner. Wir haben die Desktop-App von MailCraft gemessen, nicht die Webedition, die Get installiert. Die Suche von Thunderbird war sein Quick Filter. Wenn nur bis zum ersten Erscheinen der Ergebnisse gezählt würde, würde Thunderbird weiterhin ein D erhalten."
     }
   }
 }

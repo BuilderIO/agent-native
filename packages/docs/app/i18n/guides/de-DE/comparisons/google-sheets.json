@@ -815,6 +815,14 @@
     "cmp:google-sheets:link[3]": {
       "h": "618c6229acd1",
       "t": "Univer Sheets: Befehl „Auswahl einfrieren“"
+    },
+    "cmp:google-sheets:speed[LibreOffice Calc]": {
+      "h": "e29dee6f9cab",
+      "t": "Die Geschwindigkeitsnote von LibreOffice Calc stammt aus unserem Test gegen Excel. Google Sheets war in diesem Test nicht dabei."
+    },
+    "cmp:google-sheets:speed[GridCraft]": {
+      "h": "dd7876a92631",
+      "t": "Die Geschwindigkeitsnote von GridCraft stammt aus unserem Test gegen Excel. Google Sheets war in diesem Test nicht dabei. Wir haben GridCraft für Mac gemessen. Get installiert die Webedition, die wir nicht gemessen haben."
     }
   }
 }

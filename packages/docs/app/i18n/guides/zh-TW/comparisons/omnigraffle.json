@@ -767,6 +767,10 @@
     "cmp:omnigraffle:fb[1].q[4].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News，2026"
+    },
+    "cmp:omnigraffle:speed[Excalidraw]": {
+      "h": "9b19e8f36645",
+      "t": "Excalidraw 的速度評級來自我們與 tldraw 進行的座位圖測試。兩款編輯器都是在我們自製的測試頁面中離線運行，每張圖表有 3,240 個座位。OmniGraffle 未包含在該測試中。"
     }
   }
 }

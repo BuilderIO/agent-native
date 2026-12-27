@@ -935,6 +935,18 @@
     "cmp:premiere-pro:fb[2].miss": {
       "h": "90018ef24921",
       "t": "另一位則繼續使用 DaVinci Resolve Studio，因為 FilmCraft 的完成度**還不如**其姊妹應用程式 PhotoCraft。"
+    },
+    "cmp:premiere-pro:speed[FilmCraft]": {
+      "h": "80bf16a84ca5",
+      "t": "FilmCraft 的速度評級來自我們與 CapCut 的測試。Premiere Pro 未包含在該測試中。我們計時的是 FilmCraft 的 Mac 應用程式，而不是 Get 所安裝的網頁版。CapCut 從主畫面啟動，必須先建立其編輯器。FilmCraft、Shotcut 與 Kdenlive 則直接以已開啟的空編輯器啟動。"
+    },
+    "cmp:premiere-pro:speed[Kdenlive]": {
+      "h": "1749257d0029",
+      "t": "Kdenlive 的速度評級來自我們與 CapCut 的測試。Premiere Pro 未包含在該測試中。"
+    },
+    "cmp:premiere-pro:speed[Shotcut]": {
+      "h": "50b9061410ab",
+      "t": "Shotcut 的速度評級來自我們與 CapCut 的測試。Premiere Pro 未包含在該測試中。Shotcut 的開啟時間包含其 “Opening” 訊息，該訊息在專案出現後還會停留數秒。若沒有那個訊息，Shotcut 的分數會是 45.1，而不是 23.9，仍然是 D。"
     }
   }
 }

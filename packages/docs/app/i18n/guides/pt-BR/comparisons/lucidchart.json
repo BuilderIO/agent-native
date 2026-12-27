@@ -1023,6 +1023,14 @@
     "gr:alternatives/lucidchart:drawDB:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "Poucos relatos"
+    },
+    "cmp:lucidchart:speed[Excalidraw]": {
+      "h": "ab4a110e76b5",
+      "t": "A nota de velocidade do Excalidraw vem do nosso teste de gráfico de assentos com o tldraw. Ambos os editores foram executados offline em nossas próprias páginas de teste, com 3,240 assentos por gráfico. O Lucidchart não participou desse teste."
+    },
+    "cmp:lucidchart:speed[drawDB]": {
+      "h": "89f102a4bbb4",
+      "t": "O drawDB recebeu sua nota de velocidade em nosso teste com o ChartDB. O Lucidchart não participou desse teste. Ambas as notas de velocidade são casos limítrofes, e mudamos uma regra depois do teste. No início, parávamos o cronômetro quando o diagrama aparecia e a página respondia pela primeira vez. Depois vimos que a página do drawDB para de responder novamente após uma importação, por cerca de 22 segundos. Verificamos que isso também acontece sem nossa gravação. Agora o cronômetro para apenas quando não há um congelamento longo dentro de dois segundos, para ambos os aplicativos e para todas as três tarefas. Um modelo de IA que não conhecia nem os aplicativos nem os tempos recomendou essa regra. Pela primeira regra, o drawDB receberia um A e o ChartDB um D. Se esperássemos apenas um segundo por outro congelamento, o drawDB receberia um A e o ChartDB um C."
     }
   }
 }

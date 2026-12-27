@@ -935,6 +935,18 @@
     "cmp:premiere-pro:fb[2].miss": {
       "h": "90018ef24921",
       "t": "एक अन्य व्यक्ति DaVinci Resolve Studio के साथ ही बना हुआ है क्योंकि FilmCraft अपने सिस्टर ऐप PhotoCraft **जितना आगे नहीं बढ़ा है**।"
+    },
+    "cmp:premiere-pro:speed[FilmCraft]": {
+      "h": "80bf16a84ca5",
+      "t": "FilmCraft को CapCut के साथ हमारे परीक्षण में उसका गति अक्षर मिला। Premiere Pro उस परीक्षण में शामिल नहीं था। हमने FilmCraft के Mac ऐप का समय मापा, उस वेब संस्करण का नहीं जिसे Get इंस्टॉल करता है। CapCut अपनी होम स्क्रीन से शुरू होता है और उसे अपना संपादक बनाना पड़ता है। FilmCraft, Shotcut और Kdenlive पहले से खुले ख़ाली संपादक के साथ शुरू होते हैं।"
+    },
+    "cmp:premiere-pro:speed[Kdenlive]": {
+      "h": "1749257d0029",
+      "t": "Kdenlive को CapCut के साथ हमारे परीक्षण में उसका गति अक्षर मिला। Premiere Pro उस परीक्षण में शामिल नहीं था।"
+    },
+    "cmp:premiere-pro:speed[Shotcut]": {
+      "h": "50b9061410ab",
+      "t": "Shotcut को CapCut के साथ हमारे परीक्षण में उसका गति अक्षर मिला। Premiere Pro उस परीक्षण में शामिल नहीं था। Shotcut के खुलने के समय में उसका “Opening” संदेश शामिल है, जो प्रोजेक्ट आने के बाद कई सेकंड तक बना रहता है। उस संदेश के बिना, Shotcut को 23.9 के बजाय 45.1 अंक मिलते, और तब भी D ही मिलता।"
     }
   }
 }

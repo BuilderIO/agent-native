@@ -643,6 +643,26 @@
     "gr:alternatives/typora:MarkText:Performance.st": {
       "h": "51e3a01219f2",
       "t": "未測試"
+    },
+    "cmp:typora:trial.summary": {
+      "h": "cec9c8690a37",
+      "t": "在 Mac 上，**Zettlr 在切割幾乎整本書和存成 PDF 方面較快，Typora 在存成網頁方面較快。** 切割在 Typora 中花了大約 1.86 秒，在 Zettlr 中花了 0.24 秒。PDF 在 Typora 中花了大約 6.2 秒，在 Zettlr 中花了 3.7 秒，網頁（HTML）在 Typora 中花了大約 1.9 秒，在 Zettlr 中花了 2.8 秒。兩個應用程式在兩種匯出中都保留了書的每個字母。"
+    },
+    "cmp:typora:trial.method": {
+      "h": "15c2a61813ae",
+      "t": "2026 年 12 月 26 日，我們在一台配備 Apple M4 晶片和 16 GB 記憶體、執行 macOS 26.6.2 的 Mac mini 上，計時 Typora 1.14.18 和 Zettlr 4.11.1。我們在兩個應用程式中使用同一本 Markdown 書，是《Moby-Dick》的文字加上兩行，1,828,228 位元組，最後有一行 End 供切割工作用，各六輪，每個應用程式在其中三輪先跑。每項工作的中間時間算數，每項工作有 0.1 秒不用扣分，而且一項工作只有在至少一個應用程式需要一秒以上、或有任意單輪被排除時才算數。切割是選取除最後一行 End 之外的一切，然後切割並儲存，兩個應用程式中切割鍵和儲存鍵之間都有同樣的固定 230 ms 暫停；那個暫停算在兩者的切割時間裡，沒有它 Typora 會得 34.7 分，仍然是 D。HTML 匯出使用每個應用程式自己的 HTML 匯出，PDF 使用 Typora 的 PDF 匯出和 Zettlr 的 Simple PDF 設定。每次匯出的時鐘從最後一次點選開始，到完成的檔案完整且正確時停止。我們把每個匯出檔案的內容與原書作了檢查：每個字母按順序，包括 Zettlr 的 HTML 把章節數字寫成清單編號的那個。前三輪中，macOS 的通知服務在背景作用；我們沒有看到通知蓋在應用程式上，但我們在每項工作前後看了項目，不是工作中。我們也反覆計時同樣的小工作，看看這台 Mac 有多穩定。第一次檢查時間變動了 5.1%，剛超過我們的 5% 限制，第二次則是 4.5%。一個應用程式的時間變動 5.1% 可能讓 Zettlr 得到 B。若兩個應用程式的時間朝相反方向變動那麼多，Typora 可能得到 C。"
+    },
+    "cmp:typora:trial.metric": {
+      "h": "f788a0471c3a",
+      "t": "Mac 上的 Typora 與 Zettlr"
+    },
+    "cmp:typora:trial.gn[Typora]": {
+      "h": "db212d36fb42",
+      "t": "我們在 Mac 上對 Typora 與 Zettlr 進行了計時測試，每款各 6 輪。這台 Mac 上的時間變動最多達 5.1%。若兩款應用程式的時間以相反方向各變動這麼多，Typora 可能會得到 C。"
+    },
+    "cmp:typora:trial.gn[Zettlr]": {
+      "h": "8d41433fa5ed",
+      "t": "結果很接近：這台 Mac 上的時間變動最多達 5.1%，這麼大的變動可能讓 Zettlr 得到 B。我們在 Mac 上對它與 Typora 進行了計時測試，每款各 6 輪。"
     }
   }
 }

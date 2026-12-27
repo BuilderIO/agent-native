@@ -859,6 +859,14 @@
     "gr:alternatives/cursor:VS Code (OSS):Overall.st": {
       "h": "6cd49c0652e4",
       "t": "아직 시험할 수 없음"
+    },
+    "cmp:cursor:speed[Zed]": {
+      "h": "9b7b145d06a4",
+      "t": "VS Code (OSS)와 Zed는 VS Code와의 테스트에서 속도 등급을 받았습니다. 그 테스트에는 Cursor가 포함되지 않았습니다."
+    },
+    "cmp:cursor:speed[VS Code (OSS)]": {
+      "h": "9b7b145d06a4",
+      "t": "VS Code (OSS)와 Zed는 VS Code와의 테스트에서 속도 등급을 받았습니다. 그 테스트에는 Cursor가 포함되지 않았습니다."
     }
   }
 }

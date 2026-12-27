@@ -767,6 +767,10 @@
     "cmp:omnigraffle:fb[1].q[4].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News, 2026"
+    },
+    "cmp:omnigraffle:speed[Excalidraw]": {
+      "h": "9b19e8f36645",
+      "t": "Excalidraw의 속도 등급은 tldraw와의 좌석 배치도 테스트에서 나왔습니다. 두 편집기 모두 차트당 좌석 수 3,240석인 자체 테스트 페이지에서 오프라인으로 실행했습니다. 그 테스트에는 OmniGraffle가 포함되지 않았습니다."
     }
   }
 }

@@ -859,6 +859,14 @@
     "gr:alternatives/cursor:VS Code (OSS):Overall.st": {
       "h": "6cd49c0652e4",
       "t": "まだテストできません"
+    },
+    "cmp:cursor:speed[Zed]": {
+      "h": "9b7b145d06a4",
+      "t": "VS Code (OSS) と Zed の速度評価は、VS Code との比較テストで得たものです。Cursor はそのテストには含まれていません。"
+    },
+    "cmp:cursor:speed[VS Code (OSS)]": {
+      "h": "9b7b145d06a4",
+      "t": "VS Code (OSS) と Zed の速度評価は、VS Code との比較テストで得たものです。Cursor はそのテストには含まれていません。"
     }
   }
 }

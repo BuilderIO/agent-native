@@ -811,6 +811,14 @@
     "gr:alternatives/powerpoint:Open Slide:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "보고서 부족"
+    },
+    "cmp:powerpoint:speed[DeckCraft]": {
+      "h": "c46adb987371",
+      "t": "DeckCraft 웹 에디션은 Pitch 및 Open Slide와의 테스트에서 이 속도 등급을 받았습니다. 그 테스트에는 PowerPoint가 포함되지 않았고, 이 등급은 Mac용 DeckCraft를 포함하지 않습니다. DeckCraft의 D 등급은 C 등급에 가깝습니다. 타이머가 Open Slide의 열기와 모든 사진 변경 시점에서 57ms 너무 일찍 멈췄지만 DeckCraft에서는 그렇지 않았다면 DeckCraft는 C 등급을 받았을 것입니다."
+    },
+    "cmp:powerpoint:speed[Open Slide]": {
+      "h": "0cb16adf0536",
+      "t": "Open Slide는 Pitch 및 DeckCraft와의 테스트에서 속도 등급을 받았습니다. 그 테스트에는 PowerPoint가 포함되지 않았습니다. 사전에 계획한 검사가 있었다면 Open Slide는 C 등급을 받았을 것입니다. 그 검사는 일부 대기 시간보다 더 많은 시간을 빼앗기 때문에 제외했습니다."
     }
   }
 }

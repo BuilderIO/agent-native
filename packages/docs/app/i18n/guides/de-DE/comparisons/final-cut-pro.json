@@ -975,6 +975,14 @@
     "alt:final-cut-pro:app:filmcraft.rev.good[2]": {
       "h": "0a462e9669c3",
       "t": "**Nehmen Sie eine Mischung während der Wiedergabe auf.** Der Mixer kann Ihre Faderbewegungen während der Wiedergabe aufnehmen. Anschließend können Sie sie auf der Zeitleiste anpassen. Wir haben keine Mischung aufgenommen."
+    },
+    "cmp:final-cut-pro:speed[FilmCraft]": {
+      "h": "2d4f13a445b5",
+      "t": "FilmCraft erhielt seine Geschwindigkeitsnote in unserem Test mit CapCut. Final Cut Pro war in diesem Test nicht dabei. Wir haben die Mac-App von FilmCraft gemessen, nicht die Webedition, die Get installiert. Diese Webedition stürzte bei der Vorbereitung eines anderen Tests zweimal mit 4K-Dateien ab. CapCut startet auf seinem Startbildschirm und muss seinen Editor erst aufbauen. FilmCraft, Shotcut und Kdenlive starten mit einem bereits geöffneten leeren Editor."
+    },
+    "cmp:final-cut-pro:speed[Shotcut]": {
+      "h": "513c992f88fc",
+      "t": "Shotcut erhielt seine Geschwindigkeitsnote in unserem Test mit CapCut. Final Cut Pro war in diesem Test nicht dabei. Die Note umfasst mehrere Aufgaben, und die Exportzeiten auf dieser Seite sind eine gesonderte Messung. Die Öffnungszeit von Shotcut umfasst seine Meldung „Opening“, die mehrere Sekunden lang stehen bleibt, nachdem das Projekt erscheint. Ohne diese Meldung würde Shotcut 45,1 statt 23,9 erreichen, weiterhin ein D."
     }
   }
 }

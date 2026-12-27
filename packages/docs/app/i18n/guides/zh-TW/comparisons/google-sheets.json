@@ -815,6 +815,14 @@
     "cmp:google-sheets:link[3]": {
       "h": "618c6229acd1",
       "t": "Univer Sheets：凍結選取範圍指令"
+    },
+    "cmp:google-sheets:speed[LibreOffice Calc]": {
+      "h": "e29dee6f9cab",
+      "t": "LibreOffice Calc 的速度評級來自我們與 Excel 的測試。Google Sheets 未包含在該測試中。"
+    },
+    "cmp:google-sheets:speed[GridCraft]": {
+      "h": "dd7876a92631",
+      "t": "GridCraft 的速度評級來自我們與 Excel 的測試。Google Sheets 未包含在該測試中。我們測試的是 Mac 版 GridCraft。Get 安裝的是網頁版，我們尚未對其計時。"
     }
   }
 }

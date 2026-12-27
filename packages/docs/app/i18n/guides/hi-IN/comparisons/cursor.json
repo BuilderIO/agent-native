@@ -859,6 +859,14 @@
     "gr:alternatives/cursor:VS Code (OSS):Overall.st": {
       "h": "6cd49c0652e4",
       "t": "अभी परीक्षण नहीं हो सकता"
+    },
+    "cmp:cursor:speed[Zed]": {
+      "h": "9b7b145d06a4",
+      "t": "VS Code (OSS) और Zed को VS Code के साथ हमारे परीक्षण में उनके गति अक्षर मिले। Cursor उस परीक्षण में शामिल नहीं था।"
+    },
+    "cmp:cursor:speed[VS Code (OSS)]": {
+      "h": "9b7b145d06a4",
+      "t": "VS Code (OSS) और Zed को VS Code के साथ हमारे परीक्षण में उनके गति अक्षर मिले। Cursor उस परीक्षण में शामिल नहीं था।"
     }
   }
 }
