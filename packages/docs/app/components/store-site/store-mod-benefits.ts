@@ -1033,12 +1033,12 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "zen-agent-split-view": {
     intro:
-      "**Keep Zen beside your full Agent-Native chat in one window**, so a page and the conversation about it stay on screen together.",
+      "**Keep Zen beside your full Agent-Native chat**, so a page and the conversation about it stay on screen together.",
     points: [
-      "You can open it with one click instead of switching windows back and forth.",
-      "You need macOS window control for it.",
+      "Opens in one click instead of switching back and forth between windows.",
+      "Requires macOS window control.",
     ],
-    howTo: "Choose Agent Split View; Agent-Native opens beside this page.",
+    howTo: "Choose Agent Split View to open them side by side.",
   },
   "zen-ask-my-tabs": {
     intro:
@@ -1073,12 +1073,12 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "Close duplicate and idle tabs in one pass, and **bring them back later when you actually need them**.",
     points: [
-      "Duplicates and tabs you have left idle stop crowding the tab bar in a single cleanup.",
-      "Restoring reopens the saved addresses in new tabs rather than bringing the tabs back as they were, so save unfinished forms before Archive & Close.",
-      "Tabs you are using, pinned, playing sound, or flagged for possible unsaved changes are left alone.",
+      "Filter by All, Duplicates or Idle, and set the idle cutoff to 1h, 24h, 7d or 30d.",
+      "Tabs you are using, pinned, playing sound or flagged for possible unsaved changes stay open.",
+      "Restoring opens the saved addresses in new tabs, so finish any unsaved forms before archiving.",
     ],
     howTo:
-      "Open Archive idle tabs and choose Archive & Close to close duplicates and idle tabs in one pass.",
+      "Open Archive idle tabs, review the checked tabs and choose Archive & Close.",
   },
   "zen-website-redesign": {
     intro:
@@ -1499,7 +1499,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "Double-click a card to zoom in, and its label to return to tabs with that editor selected.",
     ],
     howTo:
-      "Choose View → Appearance → Toggle Canvas. Choose it again to return to tabs.",
+      "Press Control-Command-M on Mac (Ctrl+Alt+Space elsewhere) or choose View → Appearance → Toggle Canvas; repeat to return to tabs.",
   },
   "vscode-live-component": {
     intro:

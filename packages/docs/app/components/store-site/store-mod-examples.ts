@@ -313,7 +313,7 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
       "Canvas spreads your open tabs across a zoomable workspace. Each card is an editor.",
     heading: "Change a shared style", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "Open a component and the stylesheet it imports. Follow the line to the stylesheet and edit a rule. Return to tabs with the same unsaved edits and undo history.",
+      "Open a component and the stylesheet it imports, then toggle Canvas. Drag the stylesheet card beside the component, change a rule, and save when both files match.",
   },
   "vscode-peel-stack": {
     heading: "Go through a branch one commit at a time", // i18n-ignore: English exercise, gated by modExample.
