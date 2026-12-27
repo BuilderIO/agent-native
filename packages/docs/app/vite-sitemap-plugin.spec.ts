@@ -178,12 +178,11 @@ describe("docs agent web generation", () => {
         const scores = section?.split("### ")[0];
         assert.isDefined(scores, path + id);
         const { score, measured } = guideScore(onPage);
-        expect(/- Overall · [A-D] · /.test(scores), id).toBe(score !== null);
+        expect(/- Overall · [A-D] · /.test(scores)).toBe(score !== null);
         expect(
           /- Overall · [A-D] · [\d.]+\/100 · \d+% tested/.test(scores),
-          id,
         ).toBe(score !== null && measured < 100);
-        expect(/- Performance · [A-D] · /.test(scores), id).toBe(
+        expect(/- Performance · [A-D] · /.test(scores)).toBe(
           onPage.performance !== null,
         );
       }
