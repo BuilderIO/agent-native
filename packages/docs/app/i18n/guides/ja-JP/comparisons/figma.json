@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:figma:lead": {
-      "h": "650ef04882bd",
-      "t": "オフラインでプロトタイプを作るなら **FigCraft**、ローカルの Figma ファイルを編集するなら OpenPencil を選びましょう。チームで共同編集したり、コンポーネントライブラリを共有したりする場合は、Figma を使い続けましょう。"
+      "h": "8f04c37cc49b",
+      "t": "チームのボタンもレイアウトもプロトタイプもすべて Figma にあります。無料のデザインツールに乗り換えたとき、**その作業のどこまでをそのまま持ち運べるでしょうか？**"
     },
     "alt:figma:overview": {
-      "h": "55fcfd64efb0",
-      "t": "動作するウェブページが必要なら、ドキュメントによると Agent-Native Design で説明文から作成できます。このガイドではテストしていません。"
+      "h": "3b33c0812f29",
+      "t": "FigCraft と OpenPencil は Figma ファイルから始められます。Agent-Native Design は、作りたいページの説明から始めます。"
     },
     "alt:figma:orig.intro": {
       "h": "7e776e904cc3",

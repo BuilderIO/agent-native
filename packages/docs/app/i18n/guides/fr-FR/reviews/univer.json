@@ -9,8 +9,8 @@
       "t": "Avis rédigé en décembre 2026 · Univer Sheets 1.6.3 · Comparé à Microsoft Excel"
     },
     "rev:univer:intro": {
-      "h": "f4d4a9493aec",
-      "t": "Univer Sheets intègre un tableur à votre application web. Voici ce qui est gratuit et **les outils Excel du quotidien pour lesquels vous devrez payer**."
+      "h": "53eec498a36d",
+      "t": "Univer Sheets vous permet d’intégrer un tableur à votre application. Pour un formulaire de devis, **la différence entre la version gratuite et la version payante** peut dépendre de ce que vos clients souhaitent télécharger."
     },
     "rev:univer:choice": {
       "h": "c7f4a4910bd1",
@@ -45,8 +45,8 @@
       "t": "La version gratuite d’Univer Sheets comprend **les formules, le tri, le filtrage, les commentaires et les règles de couleur**. Les fichiers Excel, les graphiques et la modification en temps réel sont réservés à la version commerciale.\n\nLes développeurs peuvent créer des plugins pour Univer, mais il ne peut pas exécuter les macros Excel. Si vous voulez simplement ouvrir gratuitement des fichiers Excel, essayez LibreOffice Calc, GenOffice Sheets ou GridCraft."
     },
     "rev:univer:takeaway": {
-      "h": "fd6f115f1df6",
-      "t": "**Choisissez Univer Sheets si vous développez une application dans laquelle les utilisateurs doivent travailler avec des lignes et des nombres.** Un formulaire de devis, une liste de prix ou un bon de commande sont de bons exemples.\n\nPrévoyez le budget pour la version commerciale si les utilisateurs ont besoin de graphiques ou de fichiers Excel.\n\n**Gardez Excel si vous avez simplement besoin d’un tableur.** Univer indique que l’ouverture et l’enregistrement de fichiers Excel sont des fonctionnalités payantes.\n\nSi vous voulez arrêter de payer pour Excel, commencez par notre guide des alternatives à Excel."
+      "h": "f8a09f7fbbf0",
+      "t": "**Choisissez Univer Sheets si vous créez une application dans laquelle les utilisateurs doivent travailler avec des lignes et des chiffres.** Un formulaire de devis, une liste de prix ou un bon de commande conviennent bien.\n\nPrévoyez un forfait payant s’ils ont besoin de graphiques ou souhaitent ouvrir et enregistrer des fichiers Excel. Les forfaits payants commencent à $99 par mois.\n\n**Restez sur Excel si vous avez simplement besoin d’un tableur.**\n\nSi vous souhaitez arrêter de payer pour Excel, commencez par consulter notre guide des alternatives à Excel."
     },
     "rev:univer:feedback": {
       "h": "b85965741210",
@@ -57,8 +57,8 @@
       "t": "Univer Sheets intègre gratuitement un tableur à votre application web, avec des formules, le tri, des filtres, des commentaires et des règles de couleur. Les fichiers Excel, les graphiques et la modification en direct sont des fonctionnalités payantes, à partir de $99 par mois."
     },
     "rev:univer:v.intro": {
-      "h": "15e9c5a3e928",
-      "t": "**Univer Sheets est un tableur gratuit que les développeurs peuvent intégrer à une application.** Il convient aux listes de prix, aux devis et aux bons de commande, mais l’ouverture et l’enregistrement de fichiers Excel nécessitent une formule commerciale à partir de $99 par mois."
+      "h": "53eec498a36d",
+      "t": "Univer Sheets vous permet d’intégrer un tableur à votre application. Pour un formulaire de devis, **la différence entre la version gratuite et la version payante** peut dépendre de ce que vos clients souhaitent télécharger."
     },
     "rev:univer:v.good[0]": {
       "h": "0b20bb5c386a",
@@ -141,8 +141,8 @@
       "t": "Fonctionnalité payante"
     },
     "rev:univer:compat.table.row[0].c[1]": {
-      "h": "b3e9e40a1693",
-      "t": "Univer propose l’importation et l’exportation de fichiers Excel parmi ses fonctionnalités commerciales, à partir de $99 par mois. Nous n’avons pas essayé la version commerciale."
+      "h": "796bd5bac6a3",
+      "t": "Univer présente **l’import et l’export Excel comme des fonctionnalités commerciales**, à partir de $99 par mois. Nous n’avons pas essayé la version commerciale."
     },
     "rev:univer:compat.table.row[1].c[0]": {
       "h": "51e3a01219f2",
@@ -157,8 +157,8 @@
       "t": "Vous devez ajouter le stockage"
     },
     "rev:univer:compat.table.row[2].c[1]": {
-      "h": "389b10c2ad7d",
-      "t": "Univer Sheets ne stocke rien tant qu’un développeur n’a pas ajouté cette fonctionnalité. Déterminez où les modifications seront enregistrées avant que vos clients utilisent l’application."
+      "h": "4c312dbbc32c",
+      "t": "Univer Sheets n’enregistre rien tant qu’un développeur n’a pas ajouté cette fonctionnalité. **Décidez où les modifications sont enregistrées** avant que les clients l’utilisent."
     },
     "rev:univer:story:in-your-own-page.heading": {
       "h": "c0e0e8356268",

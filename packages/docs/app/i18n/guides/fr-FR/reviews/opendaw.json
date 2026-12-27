@@ -41,16 +41,16 @@
       "t": "**La composition vocale est une lacune évidente.** Ableton Live vous permet de créer une piste vocale à partir des meilleurs passages de plusieurs prises. Dans openDAW, chaque prise reste sur sa propre piste, et c’est à vous de les assembler."
     },
     "rev:opendaw:takeaway": {
-      "h": "c6a734ceeebe",
-      "t": "**Choisissez openDAW pour créer des rythmes et des arrangements avec ses propres instruments.** Utilisez le site web pour enregistrer une voix ou jouer sur un clavier MIDI.\n\n**Gardez Ableton Live si vous utilisez des plug-ins VST ou assemblez une voix à partir de plusieurs prises.**"
+      "h": "1012f8745089",
+      "t": "**Choisissez openDAW pour créer des rythmes et des arrangements avec ses propres instruments**, surtout si vous débutez et que vous ne possédez pas de plug-ins.\n\nLa plupart des gens devraient utiliser le site web d’openDAW. L’édition Get nécessite des outils de développement à l’installation et ne peut pas enregistrer avec un micro ou un clavier MIDI.\n\n**Gardez Ableton Live si vous utilisez des plug-ins VST ou si vous assemblez une piste vocale à partir de plusieurs prises.**"
     },
     "rev:opendaw:desc": {
       "h": "6dbc07571d1e",
       "t": "openDAW est un studio de musique gratuit dans le navigateur, avec des instruments intégrés et le lancement de clips, mais sans prise en charge des plug-ins VST ni assemblage de prises vocales multiples."
     },
     "rev:opendaw:v.intro": {
-      "h": "71a14419f0c5",
-      "t": "openDAW est un studio de musique gratuit pour créer des rythmes et les arranger en morceaux. **Il convient bien si vous débutez et ne possédez pas de plug-ins**, car les batteries, synthés et effets sont inclus.\n\nRestez sur Ableton Live si vous utilisez des plug-ins VST ou assemblez des voix à partir de plusieurs prises. La plupart des utilisateurs devraient utiliser le site web d’openDAW. L’édition installée avec Get nécessite des outils de développement et ne peut pas enregistrer avec un microphone ou un clavier MIDI."
+      "h": "87898bd26e45",
+      "t": "openDAW est un studio de musique gratuit avec ses propres batteries, synthés et effets. Vous pouvez créer un rythme sans acheter le moindre son. Le vrai test arrive **quand vous voulez enregistrer un chanteur ou utiliser un synthé que vous possédez déjà**."
     },
     "rev:opendaw:v.good[0]": {
       "h": "93386c804ca7",
@@ -121,8 +121,8 @@
       "t": "Non pris en charge"
     },
     "rev:opendaw:compat.table.row[0].c[1]": {
-      "h": "68143847b83e",
-      "t": "openDAW ne peut pas ouvrir les Sets Live ; les appareils d’origine et la grille de scènes restent dans Live."
+      "h": "c93d5b5fccee",
+      "t": "openDAW ne peut pas ouvrir les Live Sets ; **les appareils d’origine et la grille de scènes restent dans Live**."
     },
     "rev:opendaw:compat.table.row[1].c[0]": {
       "h": "74e8477e28e0",
@@ -431,22 +431,6 @@
     "orig:ableton-live:st:helio-arpeggios.img[0].alt": {
       "h": "976852e40adb",
       "t": "Cinq motifs d’arpège dans un menu Helio, d’Alberti à Up and down, à côté des notes créées par l’un d’eux"
-    },
-    "hl:opendaw[0].text": {
-      "h": "5b6b7e5efed2",
-      "t": "L’interface est excellente et je suis particulièrement impressionné par les instruments, notamment par la synthèse par modélisation physique."
-    },
-    "hl:opendaw[0].source": {
-      "h": "8bdfbd742036",
-      "t": "GitHub, 2026"
-    },
-    "hl:opendaw[1].text": {
-      "h": "81ee2e0b4231",
-      "t": "C’est une idée intéressante, même si je ne vois rien qui indique que VST est pris en charge, et je ne sais pas si c’est seulement possible dans une application web. J’en aurais besoin pour que l’application me soit utile."
-    },
-    "hl:opendaw[1].source": {
-      "h": "c129f189b2ed",
-      "t": "Hacker News, 2025"
     },
     "gr:reviews/opendaw:Ableton Live:Performance.s": {
       "h": "b89f13cf6a1a",

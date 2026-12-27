@@ -9,8 +9,8 @@
       "t": "Décembre 2026 · Brave 1.101.67 pour Mac · D’après la documentation et notre test de vitesse de la version 1.101.68"
     },
     "rev:brave:intro": {
-      "h": "ac172128afd6",
-      "t": "Brave est un navigateur proche de Chrome avec un bloqueur de publicités intégré. Il s’adresse aux utilisateurs de Chrome qui veulent voir moins de publicités sans renoncer à leurs extensions. Le point délicat, c’est la synchronisation : les onglets et les mots de passe sont partagés via Brave sur chaque appareil, et non via votre compte Google."
+      "h": "9cfa666d3326",
+      "t": "Brave est un navigateur proche de Chrome avec un bloqueur de publicités intégré. **Peut-il vous éviter davantage de publicités sans vous faire renoncer à vos extensions, à vos onglets et à vos mots de passe ?**"
     },
     "rev:brave:choice": {
       "h": "e08cc72466cb",
@@ -41,8 +41,8 @@
       "t": "Fonctionnalités"
     },
     "rev:brave:tradeoff": {
-      "h": "91ff1df2b280",
-      "t": "**La plus grande différence, c’est ce qui se passe avant même d’installer un bloqueur de publicités.** Chrome filtre les publicités les plus intrusives. Brave indique que Shields bloque par défaut les publicités et les traqueurs tiers."
+      "h": "96f89f9758e1",
+      "t": "**La principale différence, c’est ce qui se passe avant même que vous installiez un bloqueur de publicités.** Chrome filtre les publicités les plus intrusives. Brave indique que Shields bloque par défaut les publicités et les traqueurs tiers. Vos onglets et vos mots de passe se synchronisent avec Brave sur chaque appareil, et non avec votre compte Google. Installez donc aussi Brave sur votre téléphone si vous souhaitez les retrouver dessus."
     },
     "rev:brave:takeaway": {
       "h": "a095106f0021",
@@ -57,8 +57,8 @@
       "t": "Brave convient aux utilisateurs de Chrome qui veulent un bloqueur de publicités intégré et accéder au Chrome Web Store. Gardez Chrome si vous comptez sur Google pour synchroniser vos appareils."
     },
     "rev:brave:v.intro": {
-      "h": "bf7441191557",
-      "t": "**Brave vaut la peine d’être essayé si vous voulez voir moins de publicités et que vous aimez le fonctionnement de Chrome.** Avant d’en faire votre navigateur par défaut, ouvrez une page sur votre ordinateur et vérifiez que vous pouvez reprendre là où vous en étiez sur votre téléphone. Une simple connexion à Google ne suffit pas."
+      "h": "9a171ff0ff3b",
+      "t": "Brave ressemble beaucoup à Chrome, avec le blocage des publicités déjà activé. Avant d’en faire votre navigateur par défaut, **pouvez-vous reprendre sur votre téléphone là où vous en étiez sur votre ordinateur** ?"
     },
     "rev:brave:v.good[0]": {
       "h": "1de928c44e5f",
@@ -515,38 +515,6 @@
     "orig:google-chrome:perf.short[0ef479e0d8e9]": {
       "h": "cfcfb09e5a4e",
       "t": "Dessiner des vignettes"
-    },
-    "hl:brave[0].text": {
-      "h": "b24d82db8f8d",
-      "t": "Rapide, peu gourmand en batterie, je n’ai vu aucune publicité depuis que j’utilise Brave."
-    },
-    "hl:brave[0].source": {
-      "h": "c129f189b2ed",
-      "t": "Hacker News, 2025"
-    },
-    "hl:brave[1].text": {
-      "h": "638b5c4d80ca",
-      "t": "Brave est le seul navigateur basé sur Chromium que je connaisse qui continue de prendre en charge Manifest V2 pour UBlock Origin, ce qui est essentiel dans mon cas."
-    },
-    "hl:brave[1].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:brave[2].text": {
-      "h": "899461998427",
-      "t": "Beaucoup de sites qui ne m’affichaient pas ces captchas ni ces couches de protection Cloudflare ont commencé à apparaître régulièrement."
-    },
-    "hl:brave[2].source": {
-      "h": "c129f189b2ed",
-      "t": "Hacker News, 2025"
-    },
-    "hl:brave[3].text": {
-      "h": "a6ac9c4c3623",
-      "t": "J’ai arrêté d’utiliser Brave après qu’ils ont commencé à afficher des publicités sur l’écran de démarrage."
-    },
-    "hl:brave[3].source": {
-      "h": "c129f189b2ed",
-      "t": "Hacker News, 2025"
     },
     "gr:reviews/brave:Brave:Compatibility.s": {
       "h": "c5973820b517",

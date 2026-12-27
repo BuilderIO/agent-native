@@ -41,8 +41,8 @@
       "t": "La documentation d’EffectCraft répertorie le suivi, le détourage, les caméras 3D, les expressions et des centaines d’effets.\n\n**En revanche, l’application ne peut pas exécuter les plug-ins ni utiliser les préréglages .ffx que vous avez accumulés.** Si votre style repose sur l’un d’eux, vous devrez le recréer à la main."
     },
     "rev:effectcraft:takeaway": {
-      "h": "8029402fc4dd",
-      "t": "**Choisissez EffectCraft si vous créez des graphismes pour votre chaîne ou votre entreprise et que l’abonnement vous pose problème.** Gardez After Effects si vos clients vous envoient des projets, si un plug-in payant fait partie de votre style ou si un retard de livraison risque de vous faire perdre un client.\n\nLes créateurs d’EffectCraft le qualifient eux-mêmes de version alpha et ne le recommandent pas encore pour les projets clients."
+      "h": "45c5a176c837",
+      "t": "**Choisissez EffectCraft si vous créez des visuels pour votre propre chaîne ou votre entreprise et que l’abonnement vous gêne.** Restez sur After Effects si vos clients vous envoient des projets, si un plug-in payant fait partie de votre style ou si un retard de livraison risque de vous faire perdre un client.\n\nLes projets ne peuvent pas être transférés vers After Effects sans risque. Les créateurs d’EffectCraft le qualifient eux-mêmes d’alpha et ne le recommandent pas encore pour les projets clients."
     },
     "rev:effectcraft:feedback": {
       "h": "1ea277c3805d",
@@ -53,8 +53,8 @@
       "t": "EffectCraft vous propose des calques, des images clés et un Éditeur de graphiques, gratuitement. Découvrez comment il gère les titres et les exports avec transparence."
     },
     "rev:effectcraft:v.intro": {
-      "h": "95617b53eadc",
-      "t": "EffectCraft est une application gratuite pour créer des **titres animés et des animations graphiques**, avec une interface proche d’After Effects. Choisissez-la pour vos propres vidéos, mais gardez After Effects pour les projets clients, car EffectCraft est encore en version alpha et les projets ne sont pas transférables sans risque."
+      "h": "4c9a6aba1158",
+      "t": "EffectCraft est une application gratuite de création de titres animés et d’animations graphiques, dont l’interface ressemble beaucoup à celle d’After Effects. Avant de résilier votre abonnement pour l’utiliser, regardez **ce qu’il advient de vos anciens projets et d’une vidéo à livrer demain**."
     },
     "rev:effectcraft:v.good[0]": {
       "h": "5692c3223b81",
@@ -193,16 +193,16 @@
       "t": "0 sur 20 intacts"
     },
     "rev:effectcraft:compat.table.row[1].c[1]": {
-      "h": "7a8c413bb470",
-      "t": "Les vidéos restent introuvables jusqu’à ce que vous sélectionniez à nouveau chaque clip. Après l’avoir fait et enregistré, 8 des 20 projets avaient perdu leurs calques vidéo."
+      "h": "5a9a8f499c03",
+      "t": "Les vidéos restent introuvables tant que vous ne sélectionnez pas à nouveau chaque clip. Après l’avoir fait et enregistré, **8 des 20 projets avaient perdu leurs calques vidéo**."
     },
     "rev:effectcraft:compat.table.row[2].c[0]": {
       "h": "4313794497c3",
       "t": "Aucune vidéo visible sur 12"
     },
     "rev:effectcraft:compat.table.row[2].c[1]": {
-      "h": "69ed72561b00",
-      "t": "Dans les 12 projets qui avaient conservé leurs calques vidéo, After Effects affichait des barres de couleur à la place de la vidéo."
+      "h": "aeff5fdca0ec",
+      "t": "Dans les 12 projets qui avaient conservé leurs calques vidéo, After Effects affichait **des barres de couleur à la place de la vidéo**."
     },
     "rev:effectcraft:compat.table.row[3].c[0]": {
       "h": "75ec63744b00",
@@ -468,22 +468,6 @@
       "h": "8e04af012eb0",
       "t": "Un graphique des heures de lumière du jour dans After Effects, avec l’Éditeur de graphiques ouvert en dessous"
     },
-    "hl:effectcraft[0].text": {
-      "h": "c4a16d672246",
-      "t": "EffectCraft a tout changé pour ceux d’entre nous qui travaillent sur d’anciennes versions de macOS, incapables d’exécuter les versions récentes d’After Effects."
-    },
-    "hl:effectcraft[0].source": {
-      "h": "8bdfbd742036",
-      "t": "GitHub, 2026"
-    },
-    "hl:effectcraft[1].text": {
-      "h": "f97aabf4c088",
-      "t": "Lors du rendu avec le GPU, l’utilisation de la VRAM augmente à chaque image rendue et la mémoire n’est pas libérée."
-    },
-    "hl:effectcraft[1].source": {
-      "h": "8bdfbd742036",
-      "t": "GitHub, 2026"
-    },
     "gr:reviews/effectcraft:Adobe After Effects:Development.s": {
       "h": "6fd4aec0e81c",
       "t": "La liste publique des fonctionnalités d’Adobe date les mises à jour d’After Effects de janvier, avril, juin et septembre 2026, mais elle a été modifiée pour la dernière fois en septembre. Nous ne pouvons donc pas comptabiliser l’année entière."
@@ -493,16 +477,16 @@
       "t": "Aucune donnée publique"
     },
     "gr:reviews/effectcraft:Adobe After Effects:Performance.s": {
-      "h": "ab12a37f5b37",
-      "t": "After Effects et EffectCraft ont rendu différemment le même projet de 209 calques sur les huit images vérifiées. Il ne serait donc pas juste de comparer leur vitesse."
+      "h": "2653c63cc1bc",
+      "t": "After Effects et EffectCraft ont affiché notre projet de test de 69 calques de la même façon dans les huit images que nous avons vérifiées. Nous n’avons pas terminé les mesures de durée, donc nous n’avons pas encore de note de vitesse."
     },
     "gr:reviews/effectcraft:Adobe After Effects:Performance.st": {
       "h": "18e7c18acb71",
       "t": "Non comparés"
     },
     "gr:reviews/effectcraft:EffectCraft:Performance.s": {
-      "h": "ab12a37f5b37",
-      "t": "After Effects et EffectCraft ont rendu différemment le même projet de 209 calques sur les huit images vérifiées. Il ne serait donc pas juste de comparer leur vitesse."
+      "h": "2653c63cc1bc",
+      "t": "After Effects et EffectCraft ont affiché notre projet de test de 69 calques de la même façon dans les huit images que nous avons vérifiées. Nous n’avons pas terminé les mesures de durée, donc nous n’avons pas encore de note de vitesse."
     },
     "gr:reviews/effectcraft:EffectCraft:Performance.st": {
       "h": "18e7c18acb71",

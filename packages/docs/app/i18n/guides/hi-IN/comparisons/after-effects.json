@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:after-effects:lead": {
-      "h": "8b3084162872",
-      "t": "**अगर क्लाइंट आपको प्रोजेक्ट फ़ाइलें भेजते हैं या आपका लुक प्लग-इन पर निर्भर है, तो After Effects ही आपके लिए सही ऐप है।** अपने लिए टाइटल और ग्राफ़िक्स बनाने के लिए EffectCraft में मुफ़्त और जाना-पहचाना टाइमलाइन इंटरफ़ेस है। HyperFrames वेब पेजों से वीडियो बनाता है, जिन्हें AI एजेंट लिख सकता है।"
+      "h": "fe81662a6e6b",
+      "t": "After Effects आपसे प्रोजेक्ट्स के बीच भी पैसे लेता रहता है। EffectCraft और HyperFrames मुफ़्त हैं और बिल्कुल अलग तरीकों से काम करते हैं। **आपके पुराने प्रोजेक्ट, प्लग-इन और सालों की आदतें** शायद आपके साथ न आ पाएँ।"
     },
     "alt:after-effects:overview": {
       "h": "780c082899bc",
@@ -169,32 +169,32 @@
       "t": "मुझे EffectCraft बहुत पसंद आ रहा है! यह मेरे लिए बढ़िया काम करता है।"
     },
     "alt:after-effects:app:effectcraft.rev.q[0].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (गिनती में शामिल नहीं)"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "alt:after-effects:app:effectcraft.rev.q[1].text": {
       "h": "c4a16d672246",
       "t": "पुराने macOS वर्शन पर काम करने वाले हम लोगों के लिए EffectCraft बहुत काम का साबित हुआ है, क्योंकि हम After Effects के नए वर्शन नहीं चला सकते।"
     },
     "alt:after-effects:app:effectcraft.rev.q[1].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (गिनती में शामिल नहीं)"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "alt:after-effects:app:effectcraft.rev.q[2].text": {
       "h": "f97aabf4c088",
       "t": "GPU से रेंडर करते समय, रेंडर किए गए हर फ़्रेम के साथ VRAM का इस्तेमाल बढ़ता जाता है और मेमोरी खाली नहीं होती।"
     },
     "alt:after-effects:app:effectcraft.rev.q[2].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (गिनती में शामिल नहीं)"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "alt:after-effects:app:effectcraft.rev.q[3].text": {
       "h": "db80d89b60fb",
       "t": "Windows में यह AE जितना या उससे भी बेहतर चलता है। तेज़ और चुस्त है, लेकिन Linux में अरे, खींचते समय हमेशा देरी होती है…"
     },
     "alt:after-effects:app:effectcraft.rev.q[3].source": {
-      "h": "f53241f0adad",
-      "t": "GitHub, 2026, Windows पर इसे तेज़ और चुस्त मानने वाले एक व्यक्ति की टिप्पणी (गिनती में शामिल नहीं)"
+      "h": "cc2d865c3f9d",
+      "t": "GitHub, 2026, किसी ऐसे व्यक्ति की राय में जिसे Windows पर यह तेज़ लगता है"
     },
     "alt:after-effects:app:effectcraft.rev.qa[0].q": {
       "h": "921e073a8253",
@@ -281,8 +281,8 @@
       "t": "…टाइमलाइन में एडिटिंग बहुत धीमी है, और फिर भी छोटे बदलावों के लिए उपयोगी है, जैसा कि आप जानते हैं।"
     },
     "alt:after-effects:app:hyperframes.rev.q[1].source": {
-      "h": "f2e71b1d0615",
-      "t": "GitHub, 2026, Linux पर (गिनती में शामिल नहीं)"
+      "h": "c96148755742",
+      "t": "GitHub, 2026, Linux पर"
     },
     "alt:after-effects:app:hyperframes.rev.qa[0].q": {
       "h": "e50d79c6e75a",
@@ -345,8 +345,8 @@
       "t": "खोलने पर 16 में से 13 मेल खाते थे"
     },
     "alt:after-effects:compat.table.row[0].c[1]": {
-      "h": "da7ca6dc7b7b",
-      "t": "Projects खुल जाते हैं, लेकिन कुछ मूल project से अलग हो सकते हैं। जिन projects में वीडियो था, उनमें हमें गायब clips फिर से चुनने पड़े। सेव करने के बाद कुछ projects में video layers गायब हो गईं और बाकी में After Effects पर color bars दिखीं। ऐसा हो तो clips को project वाले ही folder में रखने की कोशिश करें।"
+      "h": "a691c7de3339",
+      "t": "प्रोजेक्ट खुल जाते हैं, लेकिन कुछ मूल से अलग दिखते हैं। जिन प्रोजेक्ट्स में वीडियो था, उनमें हमें गायब क्लिप फिर से चुननी पड़ीं। सेव करने के बाद, **कुछ में वीडियो लेयर गायब हो गई थीं** और बाकी में After Effects में रंगीन पट्टियाँ दिखीं। ऐसा हो, तो क्लिप्स को प्रोजेक्ट वाले फ़ोल्डर में रखने की कोशिश करें।"
     },
     "alt:after-effects:compat.table.row[1].c[0]": {
       "h": "d6b2879e9da5",
@@ -356,9 +356,29 @@
       "h": "138701221b80",
       "t": "HyperFrames में वीडियो, images, audio और fonts इस्तेमाल किए जा सकते हैं। तैयार shots को पहले After Effects में render करें या animation फिर से बनाएँ। हमने Bodymovin से export की गई animation नहीं आज़माई है।"
     },
+    "orig:after-effects:plans": {
+      "h": "ec0baf99de51",
+      "t": "After Effects, Adobe के सब्सक्रिप्शन के साथ मिलता है, अकेले या Adobe के बाकी ऐप्स के साथ। आप इसे एकमुश्त खरीद नहीं सकते। मौजूदा मूल्य जानने के लिए Adobe का अपना प्लान पेज देखें।"
+    },
+    "orig:after-effects:guideLink": {
+      "h": "53728662e3b4",
+      "t": "After Effects के सभी विकल्प देखें"
+    },
+    "orig:after-effects:slides[0].alt": {
+      "h": "b400c4a775a5",
+      "t": "After Effects में खुली आर्कटिक नॉर्वे पर बनी फ़िल्म, बाईं ओर इफ़ेक्ट कंट्रोल, बर्फ़ीली नदी पर शीर्षक और नीचे लेयरें"
+    },
+    "orig:after-effects:slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "orig:after-effects:slides[1].alt": {
+      "h": "8e04af012eb0",
+      "t": "After Effects में दिन के उजाले के घंटों का चार्ट, नीचे Graph Editor खुला हुआ"
+    },
     "cmp:after-effects:takeaway": {
-      "h": "9672002e3dc2",
-      "t": "अगर आप अपने channel या कंपनी के लिए titles, lower thirds और layered graphics बनाते हैं और हर महीने पैसे देते देते थक गए हैं, तो EffectCraft चुनें। किसी नए काम से शुरुआत करें और deadline वाला project वहीं रहने दें जहाँ वह है।\n\nअगर आप नए शब्दों या नंबरों के साथ एक ही वीडियो बार-बार बनाते हैं, या पहले से coding agent के साथ काम करते हैं, तो HyperFrames चुनें।\n\n**अगर ग्राहक आपको .aep फ़ाइलें भेजते हैं, आपका लुक paid plug-ins पर निर्भर है**, या देर से delivery करने पर subscription से ज़्यादा नुकसान होता है, तो After Effects ही इस्तेमाल करते रहें।"
+      "h": "d3324abb628c",
+      "t": "EffectCraft चुनें, अगर आप अपने चैनल या कंपनी के लिए शीर्षक, लोअर थर्ड और लेयर वाले ग्राफ़िक्स बनाते हैं और हर महीने पैसे देते-देते थक चुके हैं। किसी नए काम से शुरुआत करें और समय-सीमा वाले प्रोजेक्ट को वहीं रहने दें।\n\nHyperFrames चुनें, अगर आप नए शब्दों या अंकों के साथ एक ही वीडियो बार-बार बनाते हैं, या पहले से कोडिंग एजेंट के साथ काम करते हैं।\n\n**After Effects के साथ बने रहें, अगर क्लाइंट आपको .aep फ़ाइलें भेजते हैं, आपका लुक पेड प्लग-इन पर निर्भर है**, या देर से डिलीवरी की लागत सब्सक्रिप्शन से ज़्यादा है। कोई भी मुफ़्त ऐप After Effects के प्लग-इन नहीं चलाता और क्लाइंट का प्रोजेक्ट पूरा करने के लिए उस पर भरोसा नहीं किया जा सकता।"
     },
     "cmp:after-effects:method": {
       "h": "deb5dfa95cbe",
@@ -557,16 +577,16 @@
       "t": "कोई सार्वजनिक रिकॉर्ड नहीं"
     },
     "gr:alternatives/after-effects:Adobe After Effects:Performance.s": {
-      "h": "ab12a37f5b37",
-      "t": "After Effects और EffectCraft ने एक ही 209-लेयर प्रोजेक्ट को जाँचे गए सभी आठ फ़्रेमों में अलग-अलग रेंडर किया, इसलिए उनकी गति की तुलना करना सही नहीं होगा।"
+      "h": "2653c63cc1bc",
+      "t": "After Effects और EffectCraft ने हमारे 69-लेयर वाले टेस्ट प्रोजेक्ट को जाँचे गए सभी आठ फ़्रेमों में एक जैसा बनाया। हमने अभी इनकी गति का समय मापना पूरा नहीं किया है, इसलिए अभी गति का कोई ग्रेड नहीं है।"
     },
     "gr:alternatives/after-effects:Adobe After Effects:Performance.st": {
       "h": "18e7c18acb71",
       "t": "तुलना नहीं की"
     },
     "gr:alternatives/after-effects:EffectCraft:Performance.s": {
-      "h": "ab12a37f5b37",
-      "t": "After Effects और EffectCraft ने एक ही 209-लेयर प्रोजेक्ट को जाँचे गए सभी आठ फ़्रेमों में अलग-अलग रेंडर किया, इसलिए उनकी गति की तुलना करना सही नहीं होगा।"
+      "h": "2653c63cc1bc",
+      "t": "After Effects और EffectCraft ने हमारे 69-लेयर वाले टेस्ट प्रोजेक्ट को जाँचे गए सभी आठ फ़्रेमों में एक जैसा बनाया। हमने अभी इनकी गति का समय मापना पूरा नहीं किया है, इसलिए अभी गति का कोई ग्रेड नहीं है।"
     },
     "gr:alternatives/after-effects:EffectCraft:Performance.st": {
       "h": "18e7c18acb71",

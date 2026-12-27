@@ -41,16 +41,16 @@
       "t": "**Vous pouvez écrire pour un orchestre complet et exporter gratuitement les parties des musiciens.** La version gratuite de Sibelius est limitée à huit portées.\n\nL’avantage de Sibelius Ultimate se voit au moment d’imprimer. Il peut placer les sauts de page sur les silences.\n\nDans MuseScore Studio, le mod Check page turns vous indique où regarder, et vous déplacez les sauts vous-même."
     },
     "rev:musescore:takeaway": {
-      "h": "18a5de9c5364",
-      "t": "**Choisissez MuseScore Studio si vous enseignez, faites des arrangements pour une école, une église ou un groupe communautaire, ou démarrez un nouveau projet.** Vous aurez tout ce qu’il vous faut pour distribuer les parties.\n\n**Gardez Sibelius si un éditeur ou un copiste attend des fichiers Sibelius**, si vous comptez sur sa mise en page automatique ou si un concert approche et que les parties sont déjà sur les pupitres. Si vous avez une pile d’anciennes partitions, gardez les deux quelque temps et transférez chaque morceau lorsque vous en aurez besoin."
+      "h": "d3c7aa3022ff",
+      "t": "**Choisissez MuseScore Studio si vous enseignez, faites des arrangements pour une école, une église ou un groupe associatif, ou si vous démarrez un nouveau projet.** Les parties liées et l’impression sont gratuites, quelle que soit la taille du projet.\n\nPour importer une partition Sibelius, vous aurez besoin d’un export MusicXML depuis une version payante de Sibelius.\n\n**Restez sur Sibelius si un éditeur ou un copiste attend des fichiers Sibelius**, si vous comptez sur sa mise en page automatique ou si un concert approche et que les parties sont déjà sur les pupitres. Si vous avez toute une étagère de vieilles partitions, gardez les deux outils quelque temps et transférez chaque pièce la prochaine fois que vous en aurez besoin."
     },
     "rev:musescore:desc": {
       "h": "32b526e76d3f",
       "t": "MuseScore Studio permet d’écrire des partitions complètes avec des parties liées, de les imprimer et de les exporter gratuitement, même pour un orchestre. Découvrez comment importer une partition Sibelius et quoi vérifier avant l’impression."
     },
     "rev:musescore:v.intro": {
-      "h": "1cbc403b71aa",
-      "t": "MuseScore Studio est une application gratuite pour écrire des partitions, d’une chanson à une partition orchestrale complète. **C’est un bon choix si vous enseignez, faites des arrangements ou écrivez pour un groupe**, car les parties liées et l’impression sont gratuites, quelle que soit la taille de l’ensemble.\n\nGardez Sibelius si un éditeur attend ses fichiers ou si vous avez besoin que les tournants de page soient placés automatiquement. Pour importer une partition Sibelius, il vous faudra un export MusicXML depuis une édition payante."
+      "h": "0aa5b2cf345e",
+      "t": "MuseScore Studio est une application gratuite pour écrire des partitions, d’une chanson seule à une partition orchestrale complète. Avant de quitter Sibelius, découvrez **ce qu’il adviendra de vos anciennes partitions et des tournes de page sur lesquelles comptent vos musiciens**."
     },
     "rev:musescore:v.good[0]": {
       "h": "537daeb7d7a4",
@@ -157,8 +157,8 @@
       "t": "8 partitions sur 12 correspondaient"
     },
     "rev:musescore:compat.table.row[1].c[1]": {
-      "h": "82741943c6a0",
-      "t": "Une partition a perdu quelques mots, et trois ne se sont ouvertes qu’après avoir ignoré les avertissements, avec des durées de notes modifiées. Comparez les notes et les paroles à l’original avant la répétition."
+      "h": "6b54b925368a",
+      "t": "L’un d’eux a perdu quelques mots, et **trois ne se sont ouverts qu’après que nous avons ignoré les avertissements**, avec quelques durées de notes modifiées. Comparez les notes et les paroles avec l’original avant la répétition."
     },
     "rev:musescore:compat.table.row[2].c[0]": {
       "h": "5367d621b6d4",
@@ -391,22 +391,6 @@
     "orig:sibelius:st:musescore-opening-an-imported-score.img[1].alt": {
       "h": "b09095de626c",
       "t": "Indications sempre et pp qui se chevauchent dans MuseScore Studio"
-    },
-    "hl:musescore[0].text": {
-      "h": "0b88937225ce",
-      "t": "J’ai envisagé d’utiliser Lilypond, mais j’aime beaucoup la lecture automatique de Musescore, ainsi que l’absence de délai entre le placement des notes et l’affichage du résultat."
-    },
-    "hl:musescore[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:musescore[1].text": {
-      "h": "daa4698185e5",
-      "t": "…muse score est incroyablement strict sur le fait d’avoir exactement le bon nombre de notes et les bonnes durées dans chaque mesure."
-    },
-    "hl:musescore[1].source": {
-      "h": "a19bd6d1c9ee",
-      "t": "Hacker News, 2022"
     },
     "gr:reviews/musescore:Sibelius:Development.s": {
       "h": "6d6b93637c29",

@@ -1,16 +1,16 @@
 {
   "units": {
     "alt:omnigraffle:lead": {
-      "h": "e0bc194462e5",
-      "t": "**Gardez OmniGraffle pour les dessins à l’échelle qui exigent un placement précis et des calques.** Excalidraw convient aux croquis collaboratifs, tandis que Graphviz Online organise un réseau à partir d’une liste textuelle de connexions."
+      "h": "d589a9fd45c7",
+      "t": "Une carte réseau et un plan d’étage commencent tous deux par des lignes et des formes. L’alternative à OmniGraffle qui vous convient dépend de **qui décide de l’emplacement de chaque ligne**."
     },
     "alt:omnigraffle:overview": {
       "h": "a7bff0543d2a",
       "t": "Excalidraw permet aux invités de dessiner sans compte, mais ne peut pas ouvrir les fichiers OmniGraffle. Graphviz Online accepte du texte DOT, et nous n’avons trouvé aucune option d’export DOT dans OmniGraffle."
     },
     "alt:omnigraffle:orig.intro": {
-      "h": "873d4e65b098",
-      "t": "OmniGraffle est une application de dessin précise pour créer des diagrammes, des maquettes filaires et des plans sur Mac, iPhone et iPad."
+      "h": "c8408187efcf",
+      "t": "OmniGraffle convient aux **diagrammes et aux plans qui nécessitent un placement précis**. Il fonctionne uniquement sur les appareils Apple."
     },
     "alt:omnigraffle:orig.slides[0].alt": {
       "h": "0e1eff41ca3c",
@@ -25,8 +25,8 @@
       "t": "Le panneau latéral d’OmniGraffle avec les réglages des unités, de l’échelle, de la grille et de la disposition automatique, à côté d’un logo"
     },
     "alt:omnigraffle:orig.rev.intro": {
-      "h": "c74c00d05186",
-      "t": "OmniGraffle est le choix des utilisateurs Mac qui accordent de l’importance à la précision, à l’échelle et aux finitions, même si les informations sur ses fonctionnalités proviennent des pages d’Omni et d’avis d’utilisateurs, à l’exception de notre vérification de l’import DOT."
+      "h": "6eeacff3c37f",
+      "t": "OmniGraffle est le choix des utilisateurs de Mac qui privilégient **la précision, l’échelle et les finitions soignées**, même si les informations sur ses fonctionnalités proviennent ici des pages d’Omni et des utilisateurs, à l’exception de notre vérification de l’importation DOT."
     },
     "alt:omnigraffle:orig.rev.good[0]": {
       "h": "b79fe07790ec",
@@ -133,8 +133,8 @@
       "t": "La politique de remboursement d’Omni"
     },
     "alt:omnigraffle:app:excalidraw.intro": {
-      "h": "24ce551b48f8",
-      "t": "Excalidraw est un tableau blanc gratuit pour faire des croquis avec vos collègues. Ils peuvent participer depuis un navigateur sans créer de compte."
+      "h": "d24b6ffe02d2",
+      "t": "Excalidraw est un tableau blanc gratuit pour dessiner avec vos collègues. Ils peuvent **participer dans un navigateur sans créer de compte**."
     },
     "alt:omnigraffle:app:excalidraw.slides[0].alt": {
       "h": "31aef7811ff5",
@@ -181,12 +181,12 @@
       "t": "Hacker News, 2024"
     },
     "alt:omnigraffle:app:excalidraw.rev.q[1].text": {
-      "h": "ff4f76df0892",
-      "t": "Pour moi, on frôle vraiment la perfection."
+      "h": "17507e468d6e",
+      "t": "J’alterne entre différents tableaux numériques, et Excalidraw est souvent mon option rapide par défaut."
     },
     "alt:omnigraffle:app:excalidraw.rev.q[1].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
+      "h": "cd83a769da65",
+      "t": "TidBITS Talk, 2025"
     },
     "alt:omnigraffle:app:excalidraw.rev.q[2].text": {
       "h": "9e1a29021a2f",
@@ -249,8 +249,8 @@
       "t": "Les offres d’Excalidraw"
     },
     "alt:omnigraffle:app:graphviz.intro": {
-      "h": "4f5e425064a2",
-      "t": "Graphviz Online organise gratuitement un réseau à partir d’une liste de liens. Il convient aux diagrammes que vous pouvez décrire avec du texte, surtout si vous avez déjà un tableur."
+      "h": "9496652514fc",
+      "t": "Graphviz Online **organise gratuitement un réseau à partir d’une liste de connexions**. Il convient aux diagrammes que vous pouvez décrire en texte, surtout si vous avez déjà une feuille de calcul."
     },
     "alt:omnigraffle:app:graphviz.slides[0].alt": {
       "h": "a8b942d410af",
@@ -401,8 +401,8 @@
       "t": "Notre SVG s’est ouvert comme une seule image"
     },
     "alt:omnigraffle:compat.table.row[0].c[2]": {
-      "h": "3443119ecade",
-      "t": "Vous devrez redessiner les formes que vous voulez modifier séparément."
+      "h": "3eebd3a6af4f",
+      "t": "Vous devrez **redessiner toutes les formes que vous souhaitez modifier séparément**."
     },
     "alt:omnigraffle:compat.table.row[1].c[0]": {
       "h": "d9b725c7982c",
@@ -416,13 +416,49 @@
       "h": "6de4e544c153",
       "t": "Vous ne pouvez pas faire glisser les boîtes dans Graphviz Online. Modifiez le texte DOT ou essayez une autre mise en page. OmniGraffle indique une prise en charge partielle de DOT, mais le seul fichier que nous avons essayé sans compte ne s’est pas ouvert."
     },
+    "orig:omnigraffle:plans": {
+      "h": "ba3c0e34b721",
+      "t": "**Vous pouvez acheter OmniGraffle pour Mac en achat unique** à $149.99 pour Standard ou $249.99 pour Pro. Les mises à niveau bénéficient d’une réduction.\n\nL’application pour iPhone et iPad est distincte et coûte $59.99 ou $119.99 en achat unique. L’abonnement coûte $129.99 par an et inclut Pro sur Mac, iPhone et iPad.\n\nUn essai gratuit de 14 jours est proposé. Vérifié en décembre 2026."
+    },
+    "orig:omnigraffle:guideLink": {
+      "h": "094f20970b23",
+      "t": "Voir les alternatives à OmniGraffle"
+    },
+    "orig:omnigraffle:win.alt": {
+      "h": "1c7a8f8c8453",
+      "t": "Présentation d’OmniGraffle par son éditeur, avec un grand diagramme de processus en couleurs"
+    },
+    "orig:omnigraffle:slides[0].alt": {
+      "h": "0e1eff41ca3c",
+      "t": "Grand diagramme de processus en couleurs dans OmniGraffle, avec des règles sur les bords"
+    },
+    "orig:omnigraffle:slides[1].alt": {
+      "h": "38f74afdc9c7",
+      "t": "Trois écrans de téléphone dessinés dans OmniGraffle, avec une liste de canevas et de calques à gauche"
+    },
+    "orig:omnigraffle:slides[2].alt": {
+      "h": "45d744b69ca9",
+      "t": "Panneau latéral d’OmniGraffle avec les paramètres d’unités, d’échelle, de grille et de disposition automatique, à côté d’un logo"
+    },
+    "orig:omnigraffle:ch[0].fit": {
+      "h": "22cdd368ddb1",
+      "t": "pour une application gratuite avec des formes normalisées, qui fonctionne sur tous les ordinateurs"
+    },
+    "orig:omnigraffle:ch[1].fit": {
+      "h": "e9268445620c",
+      "t": "pour des diagrammes normalisés modifiables par toute une équipe"
+    },
+    "orig:omnigraffle:ch[2].fit": {
+      "h": "6f24b2e49e8a",
+      "t": "pour les maquettes filaires et les conceptions d’applications"
+    },
     "cmp:omnigraffle:gridIntro": {
       "h": "4c1aca148f1b",
       "t": "**Gardez OmniGraffle pour les dessins à l’échelle.** Excalidraw vous permet de réorganiser un croquis à la main. Graphviz Online organise la mise en page pour vous."
     },
     "cmp:omnigraffle:takeaway": {
-      "h": "a6ef466e60ae",
-      "t": "Passez à Excalidraw si vous utilisez OmniGraffle pour créer rapidement des organigrammes et des maquettes filaires approximatives, ou si tous vos collègues n’utilisent pas un Mac.\n\nPassez à Graphviz Online si vous cartographiez surtout des liens, par exemple entre des systèmes, des itinéraires ou des membres d’une famille, et que taper du texte ne vous dérange pas.\n\n**Gardez OmniGraffle si vous dessinez à l’échelle** ou si vous tenez à la façon dont chaque ligne rejoint les autres. Rien sur cette page ne lui arrive à la cheville pour cela."
+      "h": "530efaaf6cf2",
+      "t": "Passez à Excalidraw si vous utilisez OmniGraffle pour créer rapidement des organigrammes et des maquettes filaires approximatives, ou si vos collègues n’utilisent pas tous un Mac.\n\nPassez à Graphviz Online si vous cartographiez surtout des connexions, comme des systèmes, des itinéraires ou des arbres généalogiques, et que cela ne vous dérange pas de saisir du texte.\n\n**Gardez OmniGraffle si vous dessinez à l’échelle** ou si vous avez besoin d’un placement précis sur plusieurs calques. Aucune option présentée ici ne lui arrive à la cheville pour cela."
     },
     "cmp:omnigraffle:method": {
       "h": "d7df39fd7b30",

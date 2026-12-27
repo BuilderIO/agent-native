@@ -9,8 +9,8 @@
       "t": "Testé en décembre 2026 · NoteCraft 0.0.42 sur Mac (fonctionne aussi sous Windows et Linux, avec une version de test pour Android)"
     },
     "rev:notecraft:intro": {
-      "h": "1c44cd391e95",
-      "t": "Si vous aimez écrire n’importe où sur une page OneNote, mais que vous voulez pouvoir ouvrir vos fichiers en dehors de l’application, quelle version de NoteCraft choisir ?"
+      "h": "da72f21762ab",
+      "t": "NoteCraft vous permet de placer du texte, des images et des croquis n’importe où sur une page de carnet. Pouvez-vous **garder une copie lisible en dehors de l’application** ?"
     },
     "rev:notecraft:choice": {
       "h": "aafafb1f0acb",
@@ -45,8 +45,8 @@
       "t": "**Un dossier partagé convient si vous travaillez à tour de rôle.** L’application de bureau de NoteCraft ne peut pas combiner des modifications simultanées.\n\n**Gardez OneNote si vous partagez un bloc-notes via OneDrive ou écrivez sur un iPad.** NoteCraft n’a pas d’application pour iPhone ou iPad."
     },
     "rev:notecraft:takeaway": {
-      "h": "b5240fca5560",
-      "t": "**Essayez l’application de bureau de NoteCraft si vous tapez surtout du texte et souhaitez des fichiers locaux.** Gardez les originaux OneNote.\n\nNoteCraft ignore les sections protégées par mot de passe et les dates des pages, et nous n’avons trouvé aucun moyen de renvoyer un bloc-notes modifiable.\n\n**Gardez OneNote si vous annotez des diapositives ou travaillez à plusieurs.** Un soulignement décalé de deux lignes peut changer le sens d’une note."
+      "h": "a15899dfd0e5",
+      "t": "**Essayez l’application de bureau NoteCraft si vous tapez surtout du texte et souhaitez conserver des fichiers en local.** Nous n’avons pas pu exporter de carnet depuis NoteCraft dans Agent-Native, alors gardez les originaux OneNote.\n\nNoteCraft ignore les sections protégées par mot de passe et les dates des pages. Nous n’avons trouvé aucun moyen de renvoyer un carnet modifiable.\n\n**Restez sur OneNote si vous annotez des diapositives ou travaillez à plusieurs.** Un soulignement décalé de deux lignes peut changer le sens d’une note."
     },
     "rev:notecraft:feedback": {
       "h": "8f336d9b5598",
@@ -57,8 +57,8 @@
       "t": "L’application de bureau NoteCraft enregistre les notes dans des dossiers ordinaires. Nous avons essayé d’importer cinq blocs-notes OneNote et vérifié ce qu’il advenait des images, de l’écriture manuscrite et des dates des pages."
     },
     "rev:notecraft:v.intro": {
-      "h": "ee5ae26d75d7",
-      "t": "**NoteCraft est un bloc-notes gratuit pour les personnes qui aiment disposer du texte, des images et des croquis n’importe où sur une page.** Choisissez l’application de bureau de NoteCraft pour pouvoir sauvegarder vos fichiers, car nous n’avons pas pu exporter de bloc-notes depuis Agent-Native."
+      "h": "da72f21762ab",
+      "t": "NoteCraft vous permet de placer du texte, des images et des croquis n’importe où sur une page de carnet. Pouvez-vous **garder une copie lisible en dehors de l’application** ?"
     },
     "rev:notecraft:v.good[0]": {
       "h": "113f639b5453",
@@ -169,8 +169,8 @@
       "t": "5 sur 5 convertis"
     },
     "rev:notecraft:compat.table.row[0].c[1]": {
-      "h": "64b7e2105ba7",
-      "t": "Vérifiez les images et les marques de stylo après l’importation. L’outil Mac a signalé des images ou fichiers manquants dans deux des cinq blocs-notes. Deux blocs-notes contenaient chacun plus de 1,000 images. Nous avons ouvert l’un d’eux dans l’application Mac. Sur les deux pages vérifiées, les marques de stylo étaient environ deux lignes trop haut."
+      "h": "029708ba6d49",
+      "t": "Vérifiez les images et les traits de stylet après l’importation. L’outil Mac a signalé des **images ou fichiers manquants** dans deux des cinq carnets. Deux carnets contenaient chacun plus de 1 000 images. Nous avons ouvert un carnet dans l’application Mac. Sur les deux pages vérifiées, les traits de stylet étaient environ deux lignes trop hauts."
     },
     "rev:notecraft:compat.table.row[1].c[0]": {
       "h": "12698ce1ea5c",
@@ -185,8 +185,8 @@
       "t": "Aucun moyen trouvé"
     },
     "rev:notecraft:compat.table.row[2].c[1]": {
-      "h": "ee18767a89f3",
-      "t": "Nous n’avons trouvé aucun moyen de renvoyer un bloc-notes modifiable vers OneNote. L’application de bureau Mac de NoteCraft conserve chaque page dans un dossier local."
+      "h": "d408b98b1a86",
+      "t": "Nous n’avons trouvé **aucun moyen de renvoyer un carnet modifiable dans OneNote**. L’application de bureau Mac de NoteCraft conserve chaque page dans un dossier local."
     },
     "rev:notecraft:story:typing-anywhere-in-notecraft.heading": {
       "h": "4bff04b83c06",

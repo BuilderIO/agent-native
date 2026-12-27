@@ -41,8 +41,8 @@
       "t": "Loom stocke vos vidéos pour vous.\n\n**Clips vous permet de couper des enregistrements et d’ajouter des mots de passe gratuitement.**\n\nSon extension Chrome gratuite peut inclure les journaux du navigateur dans les rapports de bogues. Loom facture ces fonctionnalités.\n\nLoom crée des transcriptions avec toutes ses formules. Clips essaie d’abord de transcrire sur votre appareil et peut utiliser des crédits d’IA en solution de secours."
     },
     "rev:clips:takeaway": {
-      "h": "bcffea5511ca",
-      "t": "**Essayez Agent-Native Clips si vous avez atteint la limite de 25 vidéos de Loom ou si vous payez uniquement pour raccourcir vos enregistrements.** Enregistrez une visite guidée typique et vérifiez que vous pouvez la télécharger avant de déplacer votre bibliothèque.\n\n**Gardez Loom si vous enregistrez sur votre téléphone ou si vous souhaitez que le stockage soit pris en charge.** Si votre équipe s’appuie sur les transcriptions, vérifiez avec un enregistrement de votre propre voix dans Clips avant de changer d’outil."
+      "h": "8c5bc09b5741",
+      "t": "**Essayez Agent-Native Clips si vous avez atteint la limite de 25 vidéos de Loom ou si vous ne payez que pour couper vos vidéos ou y ajouter des mots de passe.** Vous devez configurer vous-même le stockage de vos vidéos, et l’application est encore en bêta.\n\nEnregistrez une démonstration type et vérifiez que vous pouvez la télécharger avant de transférer votre bibliothèque.\n\n**Gardez Loom si vous enregistrez avec votre téléphone ou souhaitez que le stockage soit pris en charge.** Si votre équipe s’appuie sur les transcriptions, testez un enregistrement de votre propre voix dans Clips avant de changer d’outil."
     },
     "rev:clips:feedback": {
       "h": "431275d8832f",
@@ -53,8 +53,8 @@
       "t": "Agent-Native Clips vous permet de raccourcir gratuitement des enregistrements d’écran. Découvrez quand configurer votre propre stockage et quand garder Loom."
     },
     "rev:clips:v.intro": {
-      "h": "d537017a8d6c",
-      "t": "Agent-Native Clips enregistre votre écran et crée une page à partager, avec des commentaires et des réactions. **C’est une bonne option si vous ne payez Loom que pour couper des vidéos ou ajouter des mots de passe**, car ces deux fonctions sont gratuites ici.\n\nVous devez connecter vous-même un espace de stockage pour vos vidéos, et l’application est encore en bêta. Nous créons Agent-Native Clips."
+      "h": "41f65d0fc057",
+      "t": "Loom facture la coupe des vidéos et l’ajout de mots de passe. Agent-Native Clips, notre enregistreur d’écran, vous propose les deux gratuitement. **Que devez-vous prendre en charge vous-même à la place ?**"
     },
     "rev:clips:v.good[0]": {
       "h": "010ff3e107ae",
@@ -157,8 +157,8 @@
       "t": "Intégration uniquement (documentée)"
     },
     "rev:clips:compat.table.row[1].c[1]": {
-      "h": "8f3b5195c1cb",
-      "t": "Lit la vidéo depuis Loom au lieu de la copier, vous ne pouvez donc pas la modifier dans Clips."
+      "h": "519b29a6dd48",
+      "t": "Lit la vidéo depuis Loom au lieu de la copier, donc **vous ne pouvez pas la modifier dans Clips**."
     },
     "rev:clips:compat.table.row[2].c[0]": {
       "h": "d168ccf21c47",

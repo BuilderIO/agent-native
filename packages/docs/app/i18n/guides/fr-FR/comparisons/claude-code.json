@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:claude-code:lead": {
-      "h": "9702678d71be",
-      "t": "**OpenCode** propose des modèles gratuits et un choix de fournisseurs. **Codex CLI** peut utiliser une formule ChatGPT compatible, du crédit API ou un modèle local."
+      "h": "aa2d8d427eca",
+      "t": "Claude Code vous lie aux modèles et à l’abonnement d’Anthropic. **Une alternative gratuite, qui vous laisse choisir votre modèle, peut-elle accomplir les mêmes tâches de codage ?**"
     },
     "alt:claude-code:overview": {
       "h": "ab5eac512747",
@@ -357,8 +357,8 @@
       "t": "Le retour en arrière nécessite un projet Git"
     },
     "alt:claude-code:compat.table.row[0].c[2]": {
-      "h": "bf44c4610e2a",
-      "t": "OpenCode utilise AGENTS.md si un dossier contient les deux fichiers, et son mode Claude Agent ignore les instructions de Claude Code. Le retour en arrière ignore les fichiers exclus et les nouveaux fichiers de plus de 2 MB."
+      "h": "9efc7f6faa15",
+      "t": "OpenCode utilise AGENTS.md si un dossier contient les deux fichiers, et son mode Claude Agent ignore les instructions de Claude Code. La fonction d’annulation ignore les fichiers exclus et **les nouveaux fichiers de plus de 2 MB**."
     },
     "alt:claude-code:compat.table.row[1].c[0]": {
       "h": "0ef7eb9d4f68",
@@ -376,9 +376,117 @@
       "h": "033f7d52de60",
       "t": "Images de Codex CLI : les premières tentatives ont échoué, et l’une d’elles a cassé le code."
     },
+    "orig:claude-code:plans": {
+      "h": "97cec41bb633",
+      "t": "Claude Code est inclus avec Claude Pro à $20 par mois ou $200 par an, ainsi qu’avec les forfaits à $100 et $200. Les comptes API paient selon leur utilisation. Vérifié en décembre 2026."
+    },
+    "orig:claude-code:guideLink": {
+      "h": "ae756f08eeef",
+      "t": "Voir les alternatives à Claude Code"
+    },
+    "orig:claude-code:slides[0].alt": {
+      "h": "ee6e11ac2cda",
+      "t": "VS Code avec un fichier TypeScript au centre et une conversation Claude Code à droite, qui a créé un fichier de test"
+    },
+    "orig:claude-code:slides[1].alt": {
+      "h": "0d598f781cf4",
+      "t": "Claude Code dans un terminal avec une session en attente de saisie, une en cours et deux terminées"
+    },
+    "orig:claude-code:ch[0].fit": {
+      "h": "9d248eeb598a",
+      "t": "pour travailler dans le terminal avec les modèles de Google"
+    },
+    "orig:claude-code:perf.summary": {
+      "h": "65570e41819f",
+      "t": "Claude Code et Codex CLI étaient au coude à coude. Tous deux ont gagné environ 19 secondes sur OpenCode pour lire 200 fichiers, mais les recherches étaient proches avec les trois outils. Les réponses scriptées ne tiennent pas compte du temps que met un modèle d’IA à réfléchir."
+    },
+    "orig:claude-code:perf.scope": {
+      "h": "5894715ae997",
+      "t": "Temps passé par les applications sur trois tâches scriptées dans le terminal, trois essais chacune. Aucun modèle d’IA n’a été exécuté."
+    },
+    "orig:claude-code:perf.method": {
+      "h": "b2ccb821d580",
+      "t": "Le 25 décembre 2026, nous avons exécuté Codex CLI 0.180.0, Claude Code 2.1.355 et OpenCode 2.6.7 dans un terminal, l’un après l’autre, sur le même Mac mini avec puce M4, 10 cœurs et 16 GB, sous macOS 26.6.2. Chaque application a effectué trois essais, sans en écarter aucun. Chaque application a lu intégralement 40 fichiers TypeScript de VS Code, ajouté « and contributors » à une ligne de copyright dans chacun, puis exécuté git diff --stat pour résumer les modifications. Pour deux autres tâches, chaque application a lu intégralement 200 autres fichiers de VS Code, un par un, et recherché les mêmes 100 expressions dans le code source de Git, en cinq lots de 20. Nous avons comparé les résultats des recherches à 1,066 occurrences attendues. Ces lots sont plus volumineux que la plupart des demandes de codage individuelles. Chaque essai utilisait un profil neuf et une copie neuve du projet. Le chronomètre démarrait quand nous appuyions sur Retour et s’arrêtait à la fin de la dernière réponse. Un serveur sur ce même Mac envoyait des réponses scriptées. Nous avons soustrait le temps passé par chaque application à attendre ces réponses. Nous avons désactivé le téléchargement automatique de la liste de plugins de Claude Code, car chaque essai commençait avec un profil neuf. Nous écartons les tâches qui prennent moins d’une seconde à toutes les applications et accordons tous les points à toute application dont le temps est à moins d’un dixième de seconde du plus rapide, en ne comptant que l’attente supplémentaire au-delà de ce seuil."
+    },
+    "orig:claude-code:perf.limits": {
+      "h": "ad81603d335f",
+      "t": "Nous n’avons pas chronométré le lancement des applications ni la saisie de la demande. Avec un vrai modèle d’IA, il faut aussi attendre ses réponses. Nous n’avons pas mesuré le temps que vous pourriez gagner sur une vraie tâche de codage. Ce test ne dit rien sur la rapidité ou la qualité des réponses d’un modèle. Nous avons chronométré Codex CLI après les deux autres et recalculé les notes des trois applications. Claude Code est ainsi passé de 100 à 99."
+    },
+    "orig:claude-code:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "Notre méthode de chronométrage et chaque essai"
+    },
+    "orig:claude-code:st:opencode-review.heading": {
+      "h": "a0fb374d4194",
+      "t": "Peut-on annuler toutes les modifications d’une grande tâche d’édition ?"
+    },
+    "orig:claude-code:st:opencode-review.body": {
+      "h": "e4e044560c2c",
+      "t": "**Faites un commit avant de confier une grande tâche d’édition.** OpenCode précise que sa fonction d’annulation nécessite Git et ignore les fichiers exclus ainsi que les nouveaux fichiers de plus de 2 MB. Anthropic indique que Claude Code peut ne pas détecter les modifications faites uniquement par des commandes shell et la plupart des modifications apportées par des agents auxiliaires."
+    },
+    "orig:claude-code:st:opencode-review.img[0].alt": {
+      "h": "814fb8bcc426",
+      "t": "Modifications apportées à un fichier dans l’application terminal d’OpenCode, avec les lignes supprimées en rouge, les lignes ajoutées en vert et cinq tests réussis en dessous"
+    },
+    "orig:claude-code:st:opencode-review.img[1].alt": {
+      "h": "8704cfe5a79a",
+      "t": "L’application de bureau Claude Code affiche les modifications fichier par fichier, avec les lignes supprimées en rouge et les lignes ajoutées en vert"
+    },
+    "orig:claude-code:st:opencode-review.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "Sources : "
+    },
+    "orig:claude-code:st:opencode-review.credit[1]": {
+      "h": "028a2feaf329",
+      "t": "L’application de bureau d’OpenCode"
+    },
+    "orig:claude-code:st:opencode-review.credit[2]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:claude-code:st:opencode-review.credit[3]": {
+      "h": "258c6f07722e",
+      "t": "L’application de bureau de Claude Code"
+    },
+    "orig:claude-code:st:opencode-review.credit[4]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:claude-code:st:opencode-review.credit[5]": {
+      "h": "9b27d0109b7e",
+      "t": "Fonctionnement de l’annulation dans OpenCode"
+    },
+    "orig:claude-code:st:opencode-review.credit[6]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:claude-code:st:opencode-review.credit[7]": {
+      "h": "b120bbb47af2",
+      "t": "Fonctionnement de l’annulation dans Claude Code"
+    },
+    "orig:claude-code:st:opencode-review.credit[8]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:claude-code:st:opencode-review.credit[9]": {
+      "h": "bb5da23f0127",
+      "t": "Image d’OpenCode"
+    },
+    "orig:claude-code:st:opencode-review.credit[10]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:claude-code:st:opencode-review.credit[11]": {
+      "h": "12e24fd410f1",
+      "t": "Image de Claude Code"
+    },
+    "orig:claude-code:st:opencode-review.credit[12]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
     "cmp:claude-code:gridIntro": {
-      "h": "a482a60503e3",
-      "t": "**Les trois applications prennent en charge les instructions de projet, les autorisations, les skills et les agents auxiliaires.** Claude Code et OpenCode précisent les limites de leurs commandes de retour en arrière. Codex CLI ne permet pas d’annuler les modifications de fichiers. OpenCode prend en charge davantage de fournisseurs de modèles. Anthropic peut exécuter les tâches planifiées de Claude Code lorsque votre ordinateur est éteint, et Codex CLI peut ouvrir une session sur Codex Cloud."
+      "h": "c5268cc69851",
+      "t": "**Les trois applications prennent en charge les instructions de projet, les autorisations, les compétences et les agents auxiliaires.** Claude Code et OpenCode décrivent les limites de leurs fonctions d’annulation, et Codex CLI ne permet pas d’annuler les modifications de fichiers.\n\nOpenCode prend en charge davantage de fournisseurs de modèles. Anthropic peut exécuter les tâches planifiées de Claude Code lorsque votre ordinateur est éteint, et Codex CLI peut ouvrir une session sur Codex Cloud."
     },
     "cmp:claude-code:takeaway": {
       "h": "f455dffd3950",
