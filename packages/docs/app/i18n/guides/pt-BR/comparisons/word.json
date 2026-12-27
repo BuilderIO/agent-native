@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:word:lead": {
-      "h": "1091df78d980",
-      "t": "**O LibreOffice Writer é indicado para relatórios longos**, enquanto o WordCraft deixa as ferramentas conhecidas do Word ao seu alcance. Experimente o ONLYOFFICE para rascunhos compartilhados ou o GenOffice Docs para editar com IA, mas continue usando o Word se um contrato depender de quebras de página exatas ou macros do Word."
+      "h": "9cb228a06d17",
+      "t": "Um colega pede que você confira uma cláusula na página 12 de um contrato. Se você abrir o arquivo em uma alternativa gratuita ao Word, **a página 12 ainda vai significar a mesma coisa para vocês dois**?"
     },
     "alt:word:overview": {
       "h": "c34e8b659a8e",
@@ -213,20 +213,20 @@
       "t": "Hacker News, 2026"
     },
     "alt:word:app:wordcraft.rev.q[2].text": {
-      "h": "50aedac4521f",
-      "t": "O Wordcraft não detectou o espaçamento depois dos parágrafos e não consegui usar \"Remove spacing after paragraph\", embora isso funcionasse no Word."
+      "h": "2664d17eb383",
+      "t": "Não consigo digitar em vietnamita com ibus-unikey, m17n"
     },
     "alt:word:app:wordcraft.rev.q[2].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
+      "h": "3b4cf2f27654",
+      "t": "Avaliações de lojas de aplicativos Linux, 2026"
     },
     "alt:word:app:wordcraft.rev.qa[0].q": {
       "h": "cafc78df6d89",
       "t": "O que acontece se o WordCraft travar enquanto estou escrevendo?"
     },
     "alt:word:app:wordcraft.rev.qa[0].a": {
-      "h": "4a726e96c492",
-      "t": "A documentação do WordCraft diz que o aplicativo para desktop salva cópias de recuperação, exceto para arquivos protegidos por senha. Não verificamos a recuperação na versão para Web. Mantenha um backup separado dos rascunhos importantes."
+      "h": "2138a13b8a34",
+      "t": "**Mantenha um backup separado dos rascunhos importantes.** O app de desktop do WordCraft salva cópias de recuperação, exceto para arquivos protegidos por senha. Não verificamos a recuperação na versão web."
     },
     "alt:word:app:wordcraft.rev.qa[0].sources[0]": {
       "h": "b0b246d2efc7",
@@ -625,8 +625,8 @@
       "t": "15 de 22"
     },
     "alt:word:compat.table.row[1].c[2]": {
-      "h": "2fd1b761e033",
-      "t": "A maioria dos documentos ficou diferente no Word. Em um deles, as notas de rodapé começaram em 8 em vez de 1."
+      "h": "bb58e7ff8ec3",
+      "t": "A maioria dos documentos ficou diferente no Word. Em um deles, **as notas de rodapé começaram no 8 em vez de no 1**."
     },
     "alt:word:compat.table.row[2].c[0]": {
       "h": "1b2b26bb5426",
@@ -637,8 +637,8 @@
       "t": "18 de 22"
     },
     "alt:word:compat.table.row[2].c[2]": {
-      "h": "ef533f7b084f",
-      "t": "Em alguns outros arquivos salvos pela janela do aplicativo para desktop, os comentários ocultos perderam os links para a página e as palavras ficaram grudadas nas legendas das imagens."
+      "h": "13b3bf1ad76c",
+      "t": "Em alguns outros arquivos salvos na janela do aplicativo para desktop, **os comentários ocultos perderam os links para a página** e as palavras ficaram grudadas nas legendas das imagens."
     },
     "alt:word:compat.table.row[3].c[0]": {
       "h": "884529cd532b",
@@ -649,16 +649,160 @@
       "t": "18 de 21"
     },
     "alt:word:compat.table.row[3].c[2]": {
-      "h": "e24e55c803fb",
-      "t": "Em um documento separado com o controle de alterações ativado, uma nova edição foi salva como texto comum. Vários PDFs das Nações Unidas perderam o papel timbrado."
+      "h": "091505c2096d",
+      "t": "Em outro documento com o controle de alterações ativado, **uma nova edição foi salva como texto comum**. Vários PDFs das Nações Unidas perderam o papel timbrado."
+    },
+    "orig:word:plans": {
+      "h": "5a5d338cf0bc",
+      "t": "O Microsoft 365 Personal inclui o Word para desktop e custa US$ 9.99 por mês ou US$ 99.99 por ano para uma pessoa nos EUA. **O Word para a Web é gratuito com uma conta Microsoft.**"
+    },
+    "orig:word:guideLink": {
+      "h": "a150695a46d6",
+      "t": "Compare alternativas gratuitas ao Microsoft Word"
+    },
+    "orig:word:win.alt": {
+      "h": "e34472ba8b5a",
+      "t": "Microsoft Word para Mac verificando a ortografia e a gramática em um artigo sobre café"
+    },
+    "orig:word:slides[0].alt": {
+      "h": "e34472ba8b5a",
+      "t": "Microsoft Word para Mac verificando a ortografia e a gramática em um artigo sobre café"
+    },
+    "orig:word:slides[1].alt": {
+      "h": "8543bacd7bde",
+      "t": "Comentários de duas pessoas ao lado de um artigo no Microsoft Word para Mac"
+    },
+    "orig:word:slides[2].alt": {
+      "h": "08a21845d242",
+      "t": "Estilos de tabela abertos acima de uma tabela de bebidas de café no Microsoft Word para Mac"
+    },
+    "orig:word:perf.summary": {
+      "h": "bdb5695d0c5e",
+      "t": "**O LibreOffice Writer abriu e salvou documentos longos com ilustrações mais rápido, enquanto o WordCraft foi o mais rápido para substituir texto em todo o rascunho.** Essa edição levou mais de cinco minutos no ONLYOFFICE e apenas alguns segundos no Word e nos outros dois editores."
+    },
+    "orig:word:perf.scope": {
+      "h": "e58abafd9f4f",
+      "t": "O Word demorou mais para abrir o livro, mas os quatro editores o salvaram em menos de dois segundos."
+    },
+    "orig:word:perf.method": {
+      "h": "c12f3cd1ca7b",
+      "t": "25 de dezembro de 2026 · Usamos a mediana de três rodadas por tarefa. O livro tem 209,128 palavras e 13 imagens. Usamos versões mais longas, criadas pela repetição do livro. O arquivo que abrimos tem 836,392 palavras, 49 imagens e cerca de 1,300 páginas. Somamos quatro tempos de espera: pelo comando Open, pela escolha do arquivo, até a primeira página ficar completa e até um Return digitado aparecer nela. O arquivo usado para substituir tem 1,672,744 palavras. Substituímos “mountain” por “icefield” 5,168 vezes, diferenciando maiúsculas e minúsculas e incluindo palavras como “mountains”. As duas palavras já estavam preenchidas. Medimos o tempo desde o clique em Replace All até a última alteração aparecer na tela e depois conferimos se o arquivo salvo continha as 5,168 alterações. O arquivo usado para salvar tem 418,216 palavras e 25 imagens; antes, fizemos nele 708 substituições de “glacier” sem cronometrar. Salvamos com um novo nome como arquivo .docx. Medimos o tempo desde o último clique ou tecla que inicia o salvamento até o arquivo ficar pronto. A escolha do nome e da pasta não entra no tempo. A edição web do WordCraft salva pela janela de salvamento do Chrome. Conferimos o texto, as substituições e o número de imagens, mas não a formatação. Cada aplicativo foi executado três vezes em seu próprio Mac mini com chip M4, 16 GB de memória e macOS 26.6.2 (Word 16.118.1, WordCraft no Chrome 159.0.8154.113, LibreOffice Writer 26.8.4.1, ONLYOFFICE 10.0.0). Os três salvamentos do LibreOffice vêm de uma série repetida, depois que outro login interrompeu a primeira."
+    },
+    "orig:word:perf.limits": {
+      "h": "f32acc7094d8",
+      "t": "O teste não diz nada sobre como a formatação é preservada. No LibreOffice, a palavra nova apareceu na página após cerca de meio segundo. Nosso cronômetro continuou porque o LibreOffice desenhou depois a linha vermelha de verificação ortográfica embaixo dela, e contamos até a última mudança visível. Se contássemos só até a palavra nova, o LibreOffice receberia A e o WordCraft, C; por isso, as notas B dos dois são por pouco."
+    },
+    "orig:word:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "Como cronometramos e cada execução"
+    },
+    "orig:word:perf.note": {
+      "h": "8accc3bc24d7",
+      "t": "Os quatro aplicativos usaram o mesmo livro ilustrado, The Range of Light. Nós o repetimos para criar documentos excepcionalmente longos, assim as diferenças ficam grandes o suficiente para cronometrar."
+    },
+    "orig:word:perf.short[47fa83cc68d0]": {
+      "h": "262d4e22496b",
+      "t": "Abrir um documento ilustrado\n836,000 palavras · 49 imagens"
+    },
+    "orig:word:perf.short[520f4c636c06]": {
+      "h": "85cc307e7221",
+      "t": "Substituir todas as 5,168 ocorrências\n1.7 milhão de palavras"
+    },
+    "orig:word:perf.short[9ebde265ba77]": {
+      "h": "bf3e284012ab",
+      "t": "Salvar um novo arquivo .docx\n418,000 palavras · 25 imagens"
+    },
+    "orig:word:st:word-file-layout.heading": {
+      "h": "7f54081eede7",
+      "t": "Seus arquivos do Word vão ficar iguais?"
+    },
+    "orig:word:st:word-file-layout.body": {
+      "h": "48004e70d1fd",
+      "t": "**Confira onde as páginas terminam.** O WordCraft foi o que mais manteve as palavras perto das posições originais nos PDFs que comparamos com o Word.\n\nO LibreOffice Writer moveu a primeira linha para a página anterior em um documento. Alguns PDFs do GenOffice Docs perderam o papel timbrado, então confira também a primeira página.\n\n**Mantenha o original ao trocar edições.** Em um documento salvo pelo Writer, as notas de rodapé começaram no 8 em vez de no 1.\n\nEm alguns arquivos do ONLYOFFICE, os comentários ocultos perderam os links para a página e as palavras ficaram grudadas nas legendas das imagens."
+    },
+    "orig:word:st:word-file-layout.img[0].alt": {
+      "h": "e36c846bb8da",
+      "t": "Página 2 do guia de licenciamento de uma biblioteca, como o Microsoft Word a organiza"
+    },
+    "orig:word:st:word-file-layout.img[1].alt": {
+      "h": "e80ae27e230d",
+      "t": "A mesma página no LibreOffice Writer, com a primeira linha na página anterior e uma nota no rodapé que o Word coloca na página seguinte"
+    },
+    "orig:word:st:word-file-layout.img[2].alt": {
+      "h": "6fccfc127a62",
+      "t": "A mesma página no ONLYOFFICE, com todas as linhas nos mesmos lugares que no Word"
+    },
+    "orig:word:st:word-file-layout.img[3].alt": {
+      "h": "aa66a2f7ff29",
+      "t": "A mesma página no GenOffice Docs, com todas as linhas nos mesmos lugares que no Word"
+    },
+    "orig:word:st:word-file-layout.credit[0]": {
+      "h": "404f2ffcaf7e",
+      "t": "Biblioteca da Universidade de Alberta"
+    },
+    "orig:word:st:word-file-layout.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:word:st:word-file-layout.credit[2]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "orig:word:st:word-file-layout.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "orig:word:st:word-file-layout.credit[4]": {
+      "h": "e24ad2a526ba",
+      "t": "Benchmark separado"
+    },
+    "orig:word:st:word-file-layout.credit[5]": {
+      "h": "b74af9bbb299",
+      "t": ", cujo autor também cria uma ferramenta concorrente"
+    },
+    "orig:word:st:wordcraft-pictures-and-tables.heading": {
+      "h": "b027754c7b4b",
+      "t": "O que você deve conferir em uma tabela do WordCraft?"
+    },
+    "orig:word:st:wordcraft-pictures-and-tables.body": {
+      "h": "dc080beae671",
+      "t": "O WordCraft pode repetir um cabeçalho em cada página, mesclar células e ordenar linhas. **Confira a largura das colunas antes de enviar um relatório.** Usuários relataram mudanças nas larguras e dificuldade para alterar os estilos de tabela."
+    },
+    "orig:word:st:wordcraft-pictures-and-tables.img[0].alt": {
+      "h": "d429b1d7cb0b",
+      "t": "Uma tabela de datas de viagem no WordCraft, com as ferramentas de tabela abertas acima dela."
+    },
+    "orig:word:st:wordcraft-pictures-and-tables.credit[0]": {
+      "h": "3d804dca5c21",
+      "t": "Arquivo Carol M. Highsmith, Biblioteca do Congresso"
+    },
+    "orig:word:st:wordcraft-pictures-and-tables.credit[1]": {
+      "h": "652c9d686fdf",
+      "t": ". Os problemas com tabelas são relatos em aberto: "
+    },
+    "orig:word:st:wordcraft-pictures-and-tables.credit[2]": {
+      "h": "4950bfec9577",
+      "t": "estilos de tabela"
+    },
+    "orig:word:st:wordcraft-pictures-and-tables.credit[3]": {
+      "h": "6201111b83a0",
+      "t": " e "
+    },
+    "orig:word:st:wordcraft-pictures-and-tables.credit[4]": {
+      "h": "0e4b5f08a787",
+      "t": "largura das colunas"
+    },
+    "orig:word:st:wordcraft-pictures-and-tables.credit[5]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
     },
     "cmp:word:gridIntro": {
       "h": "54ed2de29c15",
       "t": "**O ONLYOFFICE permite edição ao vivo por meio de um serviço compartilhado.** No WordCraft, os revisores podem trocar arquivos e acompanhar alterações."
     },
     "cmp:word:takeaway": {
-      "h": "5e551bb7de48",
-      "t": "Para documentos seus, comece pelo LibreOffice Writer. Para usar um layout familiar, experimente o WordCraft e o ONLYOFFICE lado a lado. **Continue com o Word se outras pessoas editam seus documentos todos os dias**, se você depende de macros ou se um número de página no lugar errado pode ter consequências."
+      "h": "ad84062736bc",
+      "t": "Para relatórios longos, comece pelo LibreOffice Writer. Experimente o WordCraft ou o ONLYOFFICE para ter um layout familiar.\n\nO ONLYOFFICE pode lidar com rascunhos compartilhados por meio de um serviço conectado. O GenOffice Docs permite que um assistente de IA edite seu rascunho.\n\n**Continue usando o Word se outras pessoas editam seus documentos todos os dias**, se você usa macros do Word ou se um contrato depende de quebras de página exatas."
     },
     "cmp:word:method": {
       "h": "d6d9cbc55aea",

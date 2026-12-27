@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:sibelius:lead": {
-      "h": "7ba73b941a7f",
-      "t": "Sibelius est gratuit tant que votre partition ne dépasse pas huit portées. MuseScore Studio et LilyPond n’ont pas cette limite, mais **vos anciennes partitions, les parties de vos musiciens et les tournes de page sont en jeu si vous changez d’outil**."
+      "h": "497d629c3612",
+      "t": "Sibelius est gratuit jusqu’à ce que votre partition nécessite plus de huit portées. Si vous passez à MuseScore Studio ou LilyPond, **vos anciennes partitions s’ouvriront-elles et vos musiciens auront-ils toujours des tournes de page faciles à gérer ?**"
     },
     "alt:sibelius:overview": {
       "h": "a9d667f9ec6d",

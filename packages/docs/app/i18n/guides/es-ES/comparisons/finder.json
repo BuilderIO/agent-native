@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:finder:lead": {
-      "h": "803675cba590",
-      "t": "Al organizar fotos en Finder, cambia de pestaña o coloca dos ventanas una junto a otra para ver qué hay en la otra carpeta. RustyFiles y muCommander muestran dos carpetas en una ventana. **¿Cuál facilita más organizar archivos entre carpetas sin tener que manejar más ventanas?**"
+      "h": "c25f705af3c9",
+      "t": "**¿Cuál facilita ordenar archivos entre carpetas sin tener que manejar más ventanas?** En Finder, cambia de pestaña o coloca dos ventanas una junto a otra para ver la otra carpeta, mientras que RustyFiles y muCommander muestran dos carpetas en una sola ventana."
     },
     "alt:finder:overview": {
       "h": "3de42817d03a",

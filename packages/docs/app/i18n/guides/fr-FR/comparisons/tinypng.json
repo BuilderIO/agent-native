@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:tinypng:lead": {
-      "h": "7e23603c9bae",
-      "t": "Une boutique a besoin de centaines de petites photos de produits et d’une image de couverture nette. Le défi consiste à **préserver les détails qui font vendre le produit** sans ralentir la page."
+      "h": "3f3412caf021",
+      "t": "Peut-on remplacer TinyPNG et **réduire la taille de tout un lot de photos de produits** ? Ou faut-il régler la qualité image par image ?"
     },
     "alt:tinypng:overview": {
       "h": "a9387df443bc",
@@ -245,12 +245,12 @@
       "t": "**Le développement semble à l’arrêt.** Le code principal de Squoosh n’a pas changé depuis août 2024, et un utilisateur trouve que l’application semble abandonnée."
     },
     "alt:tinypng:app:squoosh.rev.q[0].text": {
-      "h": "e8c69a5f97e5",
-      "t": "J’adore Squoosh ! C’est l’une des rares PWA que j’ai installées et que j’utilise régulièrement."
+      "h": "dfd90e783304",
+      "t": "squoosh est assez pratique pour gagner encore un peu de place ou comparer différents formats"
     },
     "alt:tinypng:app:squoosh.rev.q[0].source": {
-      "h": "c129f189b2ed",
-      "t": "Hacker News, 2025"
+      "h": "851acb668940",
+      "t": "Forum Blocs, 2025"
     },
     "alt:tinypng:app:squoosh.rev.q[1].text": {
       "h": "47b94da9e95a",

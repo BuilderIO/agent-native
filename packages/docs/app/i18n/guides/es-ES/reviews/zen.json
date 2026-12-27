@@ -29,8 +29,8 @@
       "t": "**Cada proyecto puede tener su propio espacio.** Zen coloca las pestañas en un lateral e incluye carpetas para las páginas que fije. Puede mantener separado un proyecto de trabajo de sus planes para el fin de semana sin abrir otra ventana."
     },
     "rev:zen:result": {
-      "h": "523f6968f279",
-      "t": "Según las notas de la versión, la importación de Zen conserva las pestañas fijadas. Para el resto, guarde la lista de enlaces desde la pantalla de Arc con la sesión cerrada."
+      "h": "69c4e974e11a",
+      "t": "**La importación de Zen conserva las pestañas fijadas.** Hemos leído su código y las notas de la versión, pero no la hemos probado, así que guarda también tus enlaces no fijados desde la pantalla de Arc sin iniciar sesión."
     },
     "rev:zen:snag": {
       "h": "2a52955c2dfe",
@@ -41,12 +41,12 @@
       "t": "Funciones"
     },
     "rev:zen:tradeoff": {
-      "h": "492619095e7d",
-      "t": "Zen incluye espacios, carpetas, vista dividida y vistas previas de enlaces. **Tendrás que usar complementos de Firefox en lugar de extensiones de Chrome**, y Zen indica que los vídeos protegidos no se reproducen en la versión para Mac y Windows que hemos probado. Para cambiarte, hace falta un paso más para trasladar las pestañas no ancladas y las contraseñas."
+      "h": "cd639edcdc7d",
+      "t": "Zen incluye espacios, carpetas, vista dividida y vistas previas de enlaces. **Necesitarás complementos de Firefox en lugar de extensiones de Chrome.** La versión que analizamos no podía reproducir vídeos protegidos, aunque Zen afirma que la versión 1.28b lo soluciona. No hemos probado la corrección."
     },
     "rev:zen:takeaway": {
-      "h": "a60bfe6e17f6",
-      "t": "**Prueba Zen si quieres recuperar la barra lateral de Arc.** Empieza con un proyecto y comprueba los sitios y las sesiones que necesitas para él.\n\nConserva un segundo navegador si ves vídeos protegidos en Mac o Windows, o necesitas una extensión de Chrome sin equivalente para Firefox.\n\nSi quieres usar el mismo navegador en el móvil y el ordenador, prueba Brave."
+      "h": "9a23bc683cdb",
+      "t": "**Prueba Zen si quieres recuperar la barra lateral de Arc.** Empieza con un proyecto y comprueba los sitios y las cuentas que necesitas para él.\n\nSi ves vídeos protegidos, comprueba primero tus servicios en la versión 1.28b o posterior. Analizamos la versión 1.27.1b y no hemos probado la corrección. Mantén un segundo navegador si necesitas una extensión de Chrome sin equivalente en Firefox.\n\nSi quieres usar el mismo navegador en el teléfono y el ordenador, prueba Brave."
     },
     "rev:zen:feedback": {
       "h": "a34696b769fd",
@@ -69,16 +69,16 @@
       "t": "**Puedes echar un vistazo a un enlace sin perder el punto donde estabas.** Glance lo abre en un panel sobre lo que estás leyendo. En una pestaña normal, mantén pulsada la tecla Shift y haz clic.\n\nEn una pestaña fijada, los enlaces a otros sitios lo hacen sin el atajo."
     },
     "rev:zen:v.good[2]": {
-      "h": "454696fa27ad",
-      "t": "**Puede comparar páginas en una misma ventana.** La vista dividida de Zen permite ver hasta cuatro páginas. Para leer dos borradores en paralelo, empiece con dos."
+      "h": "ffad7e0ab2d4",
+      "t": "**Puedes comparar páginas en una sola ventana.** La vista dividida permite mostrar hasta cuatro páginas. Para leer dos borradores uno al lado del otro, empieza con dos."
     },
     "rev:zen:v.good[3]": {
       "h": "4f2f14f5dd87",
       "t": "**Puede empezar con un bloqueador de anuncios.** Zen ofrece instalar uBlock Origin completo durante la configuración. Viene preseleccionado cuando está disponible, pero puede rechazarlo."
     },
     "rev:zen:v.bad[0]": {
-      "h": "8edfd7784a2f",
-      "t": "**Cuente con usar otro navegador para ver contenido en streaming.** Zen indica que Netflix, Disney+, Prime Video y el reproductor web de Spotify no funcionan en la versión para Mac y Windows que analizamos."
+      "h": "0a528aaf67d1",
+      "t": "**Comprueba la reproducción en streaming después de actualizar.** La versión que analizamos no podía reproducir Netflix, Disney+, Prime Video ni el reproductor web de Spotify en Mac o Windows. Zen afirma que la versión 1.28b soluciona el problema de los vídeos protegidos. No hemos probado la corrección."
     },
     "rev:zen:v.bad[1]": {
       "h": "5be408a9d911",
@@ -153,8 +153,8 @@
       "t": "Qué se importa"
     },
     "rev:zen:compat.table.takeaway": {
-      "h": "a394949b7dcb",
-      "t": "La importación de Zen incluye las pestañas fijadas, así que guarde por separado los enlaces de las pestañas sin fijar."
+      "h": "7e8763a66536",
+      "t": "**Guarda aparte tus enlaces no fijados.** La importación de Zen incluye las pestañas fijadas."
     },
     "rev:zen:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -169,8 +169,8 @@
       "t": "Documentado, no probado aquí"
     },
     "rev:zen:compat.table.row[0].c[1]": {
-      "h": "232091208673",
-      "t": "Las notas de versión y el código de Zen describen esta importación. Elige “All profiles” si usabas más de uno.\n\nNo pudimos probar la importación."
+      "h": "15ebbdf7650c",
+      "t": "El código y las notas de la versión de Zen describen esta importación. **Elige “All profiles” si usabas más de un perfil.**\n\nNo pudimos probar la importación."
     },
     "rev:zen:compat.table.row[1].c[0]": {
       "h": "015492db8f77",
@@ -193,8 +193,8 @@
       "t": "¿Puede mantener separados el trabajo y la vida personal?"
     },
     "rev:zen:story:can-it-keep-work-and-home-apart.b[0].t[0]": {
-      "h": "282ef3d0104f",
-      "t": "**Zen dice que puedes iniciar sesión dos veces en el mismo sitio desde una sola ventana.** Según Zen, cada espacio puede tener su propio contenedor, así que puedes abrir el correo del trabajo en un espacio y el personal en otro."
+      "h": "409cde3e4dd2",
+      "t": "**Zen afirma que puedes iniciar sesión dos veces en el mismo sitio dentro de una ventana, con un contenedor independiente para cada espacio.** Después, abre tu bandeja de entrada del trabajo en un espacio y la personal en el otro."
     },
     "rev:zen:story:can-it-keep-work-and-home-apart.b[1].t[0]": {
       "h": "d868314d0e16",
@@ -225,8 +225,8 @@
       "t": "1.27b"
     },
     "rev:zen:story:can-i-see-two-pages-at-once.b[2].t[0]": {
-      "h": "62a6dc6a8656",
-      "t": "La guía de Zen indica que puede mostrar hasta cuatro páginas en una ventana. En un portátil, queda poco espacio para cada una."
+      "h": "bb9424a16944",
+      "t": "Puedes tener hasta cuatro páginas en una ventana. En un portátil, queda poco espacio para cada una."
     },
     "rev:zen:story:can-i-see-two-pages-at-once.credit[0]": {
       "h": "0ab9772f2aab",
@@ -257,20 +257,20 @@
       "t": "¿Puede reproducir Netflix?"
     },
     "rev:zen:story:can-it-play-netflix.b[0].t[0]": {
-      "h": "d86e815c6a65",
-      "t": "**Use otro navegador para ver Netflix en Mac o Windows.** Las preguntas frecuentes de Zen indican que la versión que probamos no puede reproducir vídeos protegidos de Netflix ni de Prime Video. Las notas de la versión describen una solución en la versión preliminar."
+      "h": "9977bcf29c75",
+      "t": "**La versión que analizamos no podía reproducir Netflix en Mac ni en Windows.** Zen afirma que la versión 1.28b soluciona el problema de los vídeos protegidos, pero no hemos probado la corrección."
     },
     "rev:zen:story:can-it-play-netflix.b[1].t[0]": {
-      "h": "8886424618c6",
-      "t": "No lo probamos."
+      "h": "ba213f0a83e2",
+      "t": "Comprueba tus sitios de streaming después de actualizar."
     },
     "rev:zen:story:links-in-the-right-space.heading": {
       "h": "73d308c17a03",
       "t": "¿Pueden abrirse los enlaces en el espacio adecuado?"
     },
     "rev:zen:story:links-in-the-right-space.b[0].t[0]": {
-      "h": "5973355a69fa",
-      "t": "**Las notas de la versión de Zen describen una forma de mantener los enlaces del trabajo junto a las pestañas de trabajo.** Si usaba Air Traffic Control en Arc, la idea es muy parecida."
+      "h": "84365b04bab5",
+      "t": "**Los enlaces de trabajo pueden abrirse con tus pestañas del trabajo.** Zen explica que puedes enviar una dirección web concreta a un espacio concreto, de forma parecida a Air Traffic Control de Arc."
     },
     "rev:zen:story:links-in-the-right-space.b[1].img[0].alt": {
       "h": "e69f20ec70fe",
@@ -325,8 +325,8 @@
       "t": "¿Cómo recupero las pestañas que no fijé en Arc?"
     },
     "rev:zen:qa[0][1]": {
-      "h": "e33c6d59a792",
-      "t": "Abre Arc y exporta la lista de enlaces desde la pantalla con la sesión cerrada. Conserva la lista mientras revisas tus nuevos espacios.\n\nNo incluye las contraseñas, así que comprueba también que puedes iniciar sesión en los sitios que necesitas."
+      "h": "4df55a0af800",
+      "t": "**Abre Arc y exporta la lista de enlaces desde la pantalla sin iniciar sesión.** Conserva la lista mientras compruebas tus nuevos espacios.\n\nNo incluye las contraseñas, así que comprueba también que puedes iniciar sesión en los sitios que necesitas."
     },
     "rev:zen:qa[0][2]": {
       "h": "cd8666522215",
@@ -337,8 +337,8 @@
       "t": "¿Vienes de Chrome?"
     },
     "rev:zen:qa[1][1]": {
-      "h": "855969095668",
-      "t": "Las notas de la versión de Zen indican que importa los marcadores y el historial de Chrome. Si dependes de Google para sincronizar las pestañas abiertas, comprueba cómo las compartirás con el móvil antes de cambiarte."
+      "h": "fc91c257eb4f",
+      "t": "**Zen afirma que importa los marcadores y el historial de Chrome.** Si dependes de Google para sincronizar las pestañas abiertas, comprueba cómo las compartirás con el teléfono antes de cambiarte."
     },
     "rev:zen:qa[1][2]": {
       "h": "0d57c3ca823d",
@@ -349,8 +349,8 @@
       "t": "¿Zen recibe las actualizaciones de seguridad de Firefox?"
     },
     "rev:zen:qa[2][1]": {
-      "h": "a36c4fbb25da",
-      "t": "Sí. Las notas de la versión de Zen enumeran las correcciones de seguridad que incorpora de Firefox. Mantén Zen actualizado para recibirlas."
+      "h": "1770c8648354",
+      "t": "**Sí, Zen recibe las actualizaciones de seguridad de Firefox.** Mantén Zen actualizado para recibirlas."
     },
     "rev:zen:qa[2][2]": {
       "h": "61f1cb5a313e",
@@ -361,8 +361,8 @@
       "t": "¿Puedo usar mis extensiones de Chrome?"
     },
     "rev:zen:qa[3][1]": {
-      "h": "31e07df02e0c",
-      "t": "No. Zen usa complementos de Firefox. Antes de cambiarte, comprueba tu gestor de contraseñas y cualquier extensión que necesites para trabajar."
+      "h": "c2d450f4531e",
+      "t": "**No, Zen usa complementos de Firefox.** Antes de cambiarte, comprueba tu gestor de contraseñas y las extensiones que necesitas para trabajar."
     },
     "rev:zen:qa[3][2]": {
       "h": "f93ac185fd14",
@@ -373,8 +373,8 @@
       "t": "¿Se sincroniza?"
     },
     "rev:zen:qa[4][1]": {
-      "h": "d89d4aa21b31",
-      "t": "Las preguntas frecuentes de Zen indican que puedes usar una cuenta de Mozilla para compartir marcadores, contraseñas e historial con Firefox en el móvil. Las notas de la versión de Zen también describen una opción para sincronizar espacios y carpetas entre ordenadores."
+      "h": "3c58753204d5",
+      "t": "**Sí, mediante una cuenta de Mozilla.** Puedes compartir marcadores, contraseñas e historial con Firefox en el teléfono, y Zen explica que sincroniza espacios y carpetas entre ordenadores."
     },
     "rev:zen:qa[4][2]": {
       "h": "f93ac185fd14",
@@ -445,8 +445,8 @@
       "t": "Hacker News, 2023"
     },
     "rev:zen:note:your-arc-spaces-imported": {
-      "h": "1f61529c8f11",
-      "t": "Zen documenta la importación. Arc no estaba instalado aquí para probarla."
+      "h": "58dbb925b9b4",
+      "t": "Zen documenta la importación. No la probamos."
     },
     "rev:zen:note:a-space-for-each-project": {
       "h": "58ad0f324c31",
@@ -469,16 +469,16 @@
       "t": "Zen llama a esto Glance."
     },
     "rev:zen:note:links-that-open-in-the-right-space": {
-      "h": "b07c037ed836",
-      "t": "Las notas de la versión de Zen explican cómo enviar un sitio a un espacio elegido, de forma parecida a Air Traffic Control de Arc."
+      "h": "07a998cef636",
+      "t": "Zen explica que puedes enviar un sitio a un espacio concreto, de forma parecida a Air Traffic Control de Arc."
     },
     "rev:zen:note:change-how-a-site-looks": {
       "h": "858a8781abd2",
       "t": "Zen también llama a esto Boosts."
     },
     "rev:zen:note:netflix-and-other-protected-video": {
-      "h": "1c5aa8e49e6d",
-      "t": "Zen indica que los vídeos protegidos no se reproducen en Mac ni en Windows en la versión que analizamos. No está confirmado para Arc."
+      "h": "57e2160928bf",
+      "t": "Los vídeos protegidos no se reproducían en la versión que analizamos. Zen afirma que la versión 1.28b lo soluciona, pero no lo hemos probado. Esto no está confirmado para Arc."
     },
     "rev:zen:note:pinned-tabs-that-stay-put": {
       "h": "9cb493f10909",

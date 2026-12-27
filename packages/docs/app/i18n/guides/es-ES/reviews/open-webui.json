@@ -9,8 +9,8 @@
       "t": "Documentación revisada en diciembre de 2026"
     },
     "rev:open-webui:intro": {
-      "h": "fb4ab2ec9f86",
-      "t": "Open WebUI es una aplicación de chat gratuita que ejecutas tú, pensada para quienes quieren elegir su propio modelo en lugar de usar el de un solo proveedor. Ejecuta un modelo en tu propio ordenador y mantén los chats sin conexión, o conecta uno alojado."
+      "h": "1d3723450c65",
+      "t": "Open WebUI es una app de chat gratuita que ejecutas por tu cuenta, pensada para quienes quieren elegir su propio modelo en vez de usar el de un proveedor. **Ejecuta un modelo en tu propio ordenador y mantén los chats sin conexión**, o conecta uno alojado."
     },
     "rev:open-webui:choice": {
       "h": "2b86dea2d16d",
@@ -157,8 +157,8 @@
       "t": "No se puede exportar"
     },
     "rev:open-webui:compat.table.row[1].c[1]": {
-      "h": "da7271c27ced",
-      "t": "Las cuentas de ChatGPT Business y Enterprise no pueden exportar sus propios chats."
+      "h": "7ed0d7aa906d",
+      "t": "Las cuentas de ChatGPT Business y Enterprise **no pueden exportar sus propios chats**."
     },
     "rev:open-webui:compat.table.row[2].c[0]": {
       "h": "b7d31ce7540c",

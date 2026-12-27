@@ -1,16 +1,16 @@
 {
   "units": {
     "alt:substance-3d-designer:lead": {
-      "h": "09a3f2815317",
-      "t": "O MaterialCraft e o Material Maker permitem criar superfícies com blocos conectados. **Mantenha o Designer para exportar SBSAR** se alguém da equipe precisar ajustar a superfície no Painter."
+      "h": "08de06e3a946",
+      "t": "Se você substituir o Substance 3D Designer, **um colega ainda poderá ajustar seu material no Painter** usando os controles deslizantes que você criou?"
     },
     "alt:substance-3d-designer:overview": {
       "h": "a5666d730b5e",
       "t": "O Material Maker tem versões publicadas desde 2018. O MaterialCraft se parece mais com o Designer, mas foi lançado em novembro de 2026, e alguns materiais detalhados terminam com um erro."
     },
     "alt:substance-3d-designer:orig.intro": {
-      "h": "3f54e85912a9",
-      "t": "O app da Adobe para construir materiais que você pode continuar ajustando, de pedras de calçamento a tecido."
+      "h": "46a684c1e51b",
+      "t": "O aplicativo da Adobe para **criar materiais que você pode continuar ajustando**, de paralelepípedos a tecidos."
     },
     "alt:substance-3d-designer:orig.good": {
       "h": "c051409a66a4",
@@ -25,8 +25,8 @@
       "t": "Um material de pedra no Substance 3D Designer, mostrado como blocos conectados, em um cilindro e como imagem plana"
     },
     "alt:substance-3d-designer:orig.rev.intro": {
-      "h": "ba5d3f7dd956",
-      "t": "No Substance 3D Designer você nunca pinta uma parede de tijolos. Você conecta blocos: um faz o padrão dos tijolos, outro desgasta as bordas, outro adiciona sujeira. Mude um bloco perto do início e tudo depois dele acompanha. É satisfatório quando funciona e confuso quando a teia de linhas cresce."
+      "h": "38f168d1059c",
+      "t": "No Substance 3D Designer, você nunca pinta uma parede de tijolos. Você conecta blocos: um cria o padrão dos tijolos, outro lasca as bordas, outro adiciona sujeira. **Mude um bloco perto do início e tudo o que vem depois acompanha a mudança.** É gratificante quando funciona e confuso quando a rede de linhas fica grande."
     },
     "alt:substance-3d-designer:orig.rev.good[0]": {
       "h": "3eeadb1421af",
@@ -77,8 +77,8 @@
       "t": "Designer no Steam"
     },
     "alt:substance-3d-designer:app:material-maker.intro": {
-      "h": "cd8822db5597",
-      "t": "Um app gratuito em que você conecta blocos para criar um material e o vê em um modelo enquanto trabalha."
+      "h": "978ce023317e",
+      "t": "Um aplicativo gratuito em que você conecta blocos para criar um material e **vê como ele fica em um modelo enquanto trabalha**."
     },
     "alt:substance-3d-designer:app:material-maker.good": {
       "h": "e84691fd8151",
@@ -153,8 +153,8 @@
       "t": "Material Maker sobre exportação"
     },
     "alt:substance-3d-designer:app:materialcraft.intro": {
-      "h": "42a4e2173e58",
-      "t": "O MaterialCraft é indicado para quem usa o Designer e quer controles familiares e uma biblioteca de padrões para adaptar."
+      "h": "83ca0bc67a7a",
+      "t": "O MaterialCraft é uma boa opção para quem usa o Designer e quer **controles familiares e uma biblioteca de padrões para adaptar**."
     },
     "alt:substance-3d-designer:app:materialcraft.good": {
       "h": "4771daa8c692",
@@ -233,8 +233,8 @@
       "t": "Posso compartilhar os controles deslizantes sem o MaterialCraft?"
     },
     "alt:substance-3d-designer:app:materialcraft.rev.qa[1].a": {
-      "h": "c3192dc24aea",
-      "t": "**Não.** O guia do TextureCraft diz que você pode ajustar um material vinculado em seu app para desktop, mas só se o MaterialCraft também estiver instalado. O Painter não lê o arquivo, então envie imagens prontas para quem não tiver os dois apps."
+      "h": "139543427961",
+      "t": "**Seu colega precisa ter os dois apps de desktop** para ajustar um material vinculado no TextureCraft. O MaterialCraft precisa estar instalado no mesmo computador. O Painter não consegue ler o arquivo, então envie as imagens prontas para quem não tiver os dois apps."
     },
     "alt:substance-3d-designer:app:materialcraft.rev.qa[1].sources[0]": {
       "h": "6128f93f5904",
@@ -285,8 +285,8 @@
       "t": "Nada para converter"
     },
     "alt:substance-3d-designer:compat.table.row[0].c[2]": {
-      "h": "9627774c54d7",
-      "t": "Arquivos SBSAR carregam controles para outros apps, não as etapas de construção. Peça o projeto SBS quando a construção em si precisar mudar."
+      "h": "34b00d7a975e",
+      "t": "Os arquivos SBSAR levam os controles deslizantes para outros aplicativos, mas não as etapas de criação. **Peça o projeto SBS** quando for necessário mudar a própria construção."
     },
     "alt:substance-3d-designer:compat.table.row[1].c[0]": {
       "h": "286245e9e117",
@@ -297,8 +297,8 @@
       "t": "7 de 12 mantiveram nossa alteração"
     },
     "alt:substance-3d-designer:compat.table.row[1].c[2]": {
-      "h": "2e18d0d30d6e",
-      "t": "A edição web do MaterialCraft abriu todos os 12 projetos. Sete cópias reabriram no Designer sem reparo e mantiveram nossa alteração. Ambos os leitores de IA concordaram que quatro dessas sete pareciam certas. Os outros cinco projetos, todos metais construídos dos mesmos blocos, perderam nossa alteração e as conexões entre blocos. Os fabricantes do MaterialCraft não prometem que toda alteração vai se transferir."
+      "h": "74272f81b8c1",
+      "t": "A edição web do MaterialCraft abriu os 12 projetos. Sete cópias foram reabertas no Designer sem reparos e mantiveram nossa alteração. Os dois leitores de IA concordaram que quatro dessas sete pareciam corretas. Os outros cinco projetos, todos metais criados com os mesmos blocos, **perderam nossa alteração** e as conexões entre os blocos. Os criadores do MaterialCraft não garantem que todas as alterações serão transferidas."
     },
     "alt:substance-3d-designer:compat.table.row[2].c[0]": {
       "h": "6a3d19ed8004",
@@ -312,13 +312,45 @@
       "h": "9f0a4cdbec86",
       "t": "Seu código carrega só seus dois tipos de projeto. Reconstrua materiais lá; exportações para Unity, Unreal e Godot estão listadas em seu manual."
     },
+    "orig:substance-3d-designer:plans": {
+      "h": "00dea5c5e94c",
+      "t": "A Adobe vende o Designer na Substance 3D Collection por $59.99 por mês.\n\nNa Steam, o plano Indie, com Designer e Painter, custa $24.99 por mês. Você também pode **comprar a versão 2026 por $199.99**, com atualizações até março de 2027. Verificado em dezembro de 2026."
+    },
+    "orig:substance-3d-designer:guideLink": {
+      "h": "2a1c9e1c98de",
+      "t": "Conheça todas as alternativas ao Substance 3D Designer"
+    },
+    "orig:substance-3d-designer:slides[0].alt": {
+      "h": "60277c905aa5",
+      "t": "Um material de pedra no Substance 3D Designer, mostrado como blocos conectados, em um cilindro e como imagem plana"
+    },
+    "orig:substance-3d-designer:perf.summary": {
+      "h": "7fcaee5a7976",
+      "t": "**O Material Maker facilita o ajuste fino de uma textura** uma alteração de cada vez. Um ajuste de Levels levou uma fração de segundo no Material Maker e quase nove segundos no MaterialCraft.\n\nO Material Maker também abriu o projeto e exportou as texturas mais rápido. Medimos um material e não pudemos incluir o Designer porque ele exigiu um login da Adobe."
+    },
+    "orig:substance-3d-designer:perf.scope": {
+      "h": "f30e6dc7a6d3",
+      "t": "Tempos medianos para três trabalhos de material de 4096 pixels no Linux (NVIDIA L4), cinco rodadas cada · 26 de dezembro de 2026"
+    },
+    "orig:substance-3d-designer:perf.method": {
+      "h": "743ebf1d62cc",
+      "t": "Em 26 de dezembro de 2026, medimos o Material Maker 1.8 (versão nativa para Linux usando Vulkan na NVIDIA L4) e o MaterialCraft web 0.5.0 (no Chrome for Testing 159.0.8154.112, com OpenGL por hardware via --use-angle=gl na mesma NVIDIA L4), na mesma máquina Linux com Ubuntu 24.04 (16 CPUs virtuais, 64 GB de memória, GPU NVIDIA L4). Os dois aplicativos usaram o mesmo grafo, criado por nós, com dois bitmaps PNG de 4096x4096 e 8 bits, processados por Levels/Tones e uma mesclagem Multiply para gerar mapas BaseColour, Height e Roughness. O MaterialCraft calcula internamente com 16 bits por canal em uma única thread da CPU, em WebAssembly, e exporta PNGs Raw de 8 bits em um único arquivo ZIP sem compressão; por padrão, o Material Maker renderiza grafos de nós na GPU com ponto flutuante de 16 bits por canal (rgba16f) e exporta três arquivos PNG separados de 8 bits. Cada aplicativo executou os três trabalhos cinco vezes, em ordem alternada, com apenas um aplicativo aberto por vez em um processo novo. Consideramos o tempo intermediário. Cada aplicativo recebe um décimo de segundo por trabalho sem desconto, e um trabalho só conta se pelo menos um aplicativo levou um segundo ou mais. Para medir a abertura, contamos o tempo desde a confirmação do arquivo do projeto até a conclusão do desenho da prévia de 512 pixels e sua estabilização por dois segundos. Para medir a alteração, mudamos um limite de Levels: o máximo da saída Red da entrada de cor passou de 0.90 para 0.00, na prévia de 2048 pixels, até a prévia estabilizar com o resultado recolorido por dois segundos. Para medir a exportação, contamos o tempo desde o clique em Export/Open até os arquivos de saída pararem de mudar por dois segundos, em uma sessão nova, sem exportações anteriores."
+    },
+    "orig:substance-3d-designer:perf.limits": {
+      "h": "5a687b45c0fb",
+      "t": "Testamos no Linux com uma placa de vídeo NVIDIA L4, não no macOS ou no Windows. O Substance 3D Designer exige login da Adobe, então não entrou neste teste de Linux. O teste cobre um grafo com Levels e Multiply baseado em bitmap; ruídos procedurais, FX-Maps e projetos maiores com vários grafos podem apresentar resultados diferentes."
+    },
+    "orig:substance-3d-designer:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "Como medimos e todas as rodadas"
+    },
     "cmp:substance-3d-designer:gridIntro": {
       "h": "e80f6daaaa05",
       "t": "O MaterialCraft tem a maioria das ferramentas do dia a dia e uma biblioteca grande. **Os arquivos SBSAR do Designer levam seus controles deslizantes para outros apps.** O Material Maker também tem a maioria das ferramentas de criação, mas SBS não está entre os tipos de projeto listados."
     },
     "cmp:substance-3d-designer:takeaway": {
-      "h": "9b1a37dc4600",
-      "t": "Continue usando o Substance 3D Designer se outras pessoas ajustam seus materiais ou se você depende da biblioteca dele.\n\nConsidere o Material Maker se você cria materiais para jogos ou para seus próprios trabalhos em 3D e não precisa importar projetos do Designer. Ele exporta para Unity, Unreal e Godot. Comece com um projeto pequeno. No Linux, o Material Maker travou uma vez antes de funcionar na segunda tentativa. As imagens exportadas pelo Blender abriram.\n\nExperimente o MaterialCraft se quiser **criar materiais do zero em um layout parecido com o do Designer** e precisar apenas das imagens finais."
+      "h": "2b8af604ba3b",
+      "t": "Continue com o Substance 3D Designer se outras pessoas ajustam seus materiais ou se você depende da biblioteca dele. Exporte um arquivo SBSAR para que uma pessoa da equipe possa ajustar o material no Painter.\n\nConsidere o Material Maker se você cria materiais para jogos ou para seus próprios projetos 3D e não precisa trazer projetos do Designer. Ele exporta para Unity, Unreal e Godot. Primeiro, experimente com um projeto pequeno. No Linux, o Material Maker travou uma vez, mas funcionou na tentativa seguinte. As imagens da exportação para Blender abriram.\n\nExperimente o MaterialCraft se quiser **criar materiais do zero em um layout parecido com o do Designer** e precisar apenas das imagens finais."
     },
     "cmp:substance-3d-designer:method": {
       "h": "07f0f9681e6f",
@@ -433,12 +465,12 @@
       "t": "Não medimos o tempo do Substance 3D Designer. Ele exige login da Adobe, então não foi incluído no nosso teste no Linux."
     },
     "cmp:substance-3d-designer:trial.gn[MaterialCraft]": {
-      "h": "823d82707388",
-      "t": "Medimos o MaterialCraft web 0.5.0 no Linux com uma NVIDIA L4, no Chrome for Testing 159.0.8154.112 (--use-angle=gl). Ele calcula materiais com 16 bits por canal em uma única thread de CPU e exporta um arquivo ZIP."
+      "h": "7e1cc76330b6",
+      "t": "Medimos o aplicativo web do MaterialCraft no Linux com uma NVIDIA L4. Ele calcula materiais com 16 bits por canal em uma única thread da CPU e exporta um arquivo ZIP."
     },
     "cmp:substance-3d-designer:trial.gn[Material Maker]": {
-      "h": "c62bb44a73c7",
-      "t": "Medimos o Material Maker 1.8 na versão nativa para Linux, usando Vulkan na NVIDIA L4. Por padrão, ele renderiza gráficos na GPU com ponto flutuante de 16 bits (rgba16f) e exporta três arquivos PNG separados."
+      "h": "69ded5c75ecc",
+      "t": "Medimos o Material Maker no Linux, usando Vulkan na NVIDIA L4. Por padrão, ele renderiza grafos na GPU em ponto flutuante de 16 bits (rgba16f) e exporta três arquivos PNG separados."
     },
     "cmp:substance-3d-designer:qa[0][0]": {
       "h": "b15c561718ba",

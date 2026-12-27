@@ -161,8 +161,8 @@
       "t": "Lo que aportas"
     },
     "rev:opencode:compat.table.takeaway": {
-      "h": "74c04abcc480",
-      "t": "Normalmente, OpenCode lee CLAUDE.md cuando no hay un AGENTS.md en la misma carpeta. Si inicias sesión con el modo Claude Agent, se salta CLAUDE.md por completo."
+      "h": "ae5795b1409d",
+      "t": "**OpenCode dice que normalmente lee CLAUDE.md** cuando no hay ningún AGENTS.md en la misma carpeta. Inicia sesión con el modo Claude Agent y se salta CLAUDE.md por completo."
     },
     "rev:opencode:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -177,24 +177,24 @@
       "t": "Documentado, sin probar"
     },
     "rev:opencode:compat.table.row[0].c[1]": {
-      "h": "583f821d09b4",
-      "t": "La guía de OpenCode indica que lee CLAUDE.md (salvo que haya un AGENTS.md en la misma carpeta) y que puede encontrar habilidades en tu carpeta .claude."
+      "h": "62c8889c6c84",
+      "t": "**OpenCode dice que lee CLAUDE.md** salvo que haya un AGENTS.md en la misma carpeta, y que puede encontrar habilidades en tu carpeta .claude."
     },
     "rev:opencode:compat.table.row[1].c[0]": {
       "h": "efc368feb67f",
       "t": "Omite la configuración de Claude Code"
     },
     "rev:opencode:compat.table.row[1].c[1]": {
-      "h": "7726091eec09",
-      "t": "La guía de OpenCode indica que Claude Agent ejecuta Claude Code después de iniciar sesión, pero omite tus ajustes de Claude Code, CLAUDE.md, hooks, habilidades, memoria y servidores MCP."
+      "h": "0cffe0fb7b8a",
+      "t": "**OpenCode dice que Claude Agent ejecuta Claude Code después de iniciar sesión**, pero se salta tus ajustes, CLAUDE.md, hooks, habilidades, memoria y servidores MCP."
     },
     "rev:opencode:compat.table.row[2].c[0]": {
       "h": "1116ff3e6b61",
       "t": "Necesita que el ordenador esté encendido"
     },
     "rev:opencode:compat.table.row[2].c[1]": {
-      "h": "fbce9a23b626",
-      "t": "La guía de OpenCode explica cómo ejecutar su servidor en un ordenador que se mantenga encendido. Anthropic ejecuta por ti las tareas en la nube de Claude Code."
+      "h": "0d82f8a41c5a",
+      "t": "**OpenCode dice que ejecutes su servidor en un ordenador que esté siempre encendido** para las tareas nocturnas. Anthropic ejecuta por ti las tareas en la nube de Claude Code."
     },
     "rev:opencode:story:models.heading": {
       "h": "5ccd3fe20124",
@@ -341,8 +341,8 @@
       "t": "¿Puedes revisar los cambios antes de conservarlos?"
     },
     "rev:opencode:story:review.b[0].t[0]": {
-      "h": "873a628b153c",
-      "t": "Sí, y las dos aplicaciones de escritorio se parecen en este aspecto. Ambas empresas dicen que sus aplicaciones muestran los archivos modificados junto al chat, permiten comentar una línea para que el agente la corrija e incluyen un navegador."
+      "h": "f97fa2e6d93a",
+      "t": "**Sí, y las dos aplicaciones de escritorio son parecidas en este aspecto.** Ambos fabricantes dicen que sus aplicaciones muestran los archivos modificados junto al chat, te permiten comentar una línea para que el agente la corrija e incluyen un navegador."
     },
     "rev:opencode:story:review.b[1].t[0]": {
       "h": "29c7e58ef013",
@@ -457,8 +457,8 @@
       "t": "¿Funciona OpenCode dentro de VS Code?"
     },
     "rev:opencode:qa[3][1]": {
-      "h": "01e443030c72",
-      "t": "La ficha de la extensión de OpenCode describe un panel de chat para VS Code. Está en fase beta, así que comprueba que se adapta a tu forma de trabajar antes de cambiarte."
+      "h": "650e702f234d",
+      "t": "**OpenCode incluye un panel de chat para VS Code, y está en fase beta.** Comprueba que se adapta a tu forma de trabajar antes de cambiarte."
     },
     "rev:opencode:qa[3][2]": {
       "h": "bb37199e4982",

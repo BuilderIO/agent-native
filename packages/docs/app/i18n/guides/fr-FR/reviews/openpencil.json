@@ -5,8 +5,8 @@
       "t": "Test d’OpenPencil 2027 : peut-il remplacer Figma ?"
     },
     "rev:openpencil:edition": {
-      "h": "c4815e2d0f82",
-      "t": "Décembre 2026 · Vérifications de fichiers dans l’application de bureau OpenPencil 0.18.0. Get installe une version web dans Agent-Native."
+      "h": "72f2560678de",
+      "t": "Évalué en décembre 2026"
     },
     "rev:openpencil:intro": {
       "h": "8ff9cbc625f0",
@@ -29,8 +29,8 @@
       "t": "**Les calques à gauche et les réglages de sélection à droite vous sembleront familiers.** Vous pouvez réutiliser les styles existants et définir des variables pour les couleurs et les tailles, mais vous ne pouvez pas créer de nouveaux styles de texte ou de couleur."
     },
     "rev:openpencil:result": {
-      "h": "bbba2aaca188",
-      "t": "La documentation d’OpenPencil mentionne l’export de code pour HTML, React et Vue."
+      "h": "2051408745b5",
+      "t": "Sélectionnez un titre pour voir sa taille, la hauteur de ligne et la couleur. OpenPencil affiche du Design JSX là où Figma affiche du CSS."
     },
     "rev:openpencil:snag": {
       "h": "399fa9787c01",
@@ -41,8 +41,8 @@
       "t": "Fonctionnalités"
     },
     "rev:openpencil:tradeoff": {
-      "h": "7b5d17a09034",
-      "t": "La mise en page automatique, les composants et les variables sont documentés, **mais les liens de prototype entre écrans ne sont pas encore pris en charge.** La version Agent-Native ne propose pas non plus de salons en direct ni de bibliothèques hébergées."
+      "h": "526c019af43f",
+      "t": "**Vous ne pouvez pas relier des écrans pour créer un prototype.** Vous pouvez utiliser la mise en page automatique, les composants et les variables ici, mais les espaces de travail en direct et les bibliothèques hébergées ne sont pas disponibles."
     },
     "rev:openpencil:takeaway": {
       "h": "30ec72cf568c",
@@ -69,8 +69,8 @@
       "t": "**Vous pouvez travailler hors ligne.** Vous pouvez modifier des maquettes locales sans vous connecter."
     },
     "rev:openpencil:v.good[2]": {
-      "h": "f02c1a7063d4",
-      "t": "**L’IA est facultative.** OpenPencil propose des clés pour des services payants et une connexion de bureau à ChatGPT, que nous n’avons testés ni l’une ni l’autre."
+      "h": "851757b04a4d",
+      "t": "**L’IA est facultative.** Vous pouvez utiliser une clé d’accès à un service payant ou connecter l’application de bureau à ChatGPT. Nous n’avons essayé ni l’une ni l’autre de ces options."
     },
     "rev:openpencil:v.bad[0]": {
       "h": "de9dfadb5c0e",
@@ -109,8 +109,8 @@
       "t": "Figma sert de référence pour son propre format, nous ne l’avons donc pas testé séparément. Il obtient la note maximale dans Global."
     },
     "rev:openpencil:method[1][0]": {
-      "h": "b57c335eb446",
-      "t": "Nous avons essayé 21 designs dans l’application de bureau OpenPencil 0.18.0 et enregistré 20 copies sur Mac. Un design a expiré sous Linux et nous n’avons pas compté son nouvel essai."
+      "h": "dbf546845db8",
+      "t": "Get installe l’application web. Nous avons essayé 21 créations dans l’application de bureau OpenPencil 0.18.0 et enregistré 20 copies sur le Mac. Une création a expiré sous Linux, et nous n’avons pas compté son nouvel essai."
     },
     "rev:openpencil:method[2][0]": {
       "h": "66a07647c154",
@@ -165,8 +165,8 @@
       "t": "Un collègue peut-il ouvrir le fichier dans Figma ?"
     },
     "rev:openpencil:compat.body": {
-      "h": "931185351562",
-      "t": "Le guide d’OpenPencil prévient que **les couleurs, le texte et certaines parties des composants peuvent changer** dans les designs complexes, même si vous ne les avez pas modifiés."
+      "h": "38701674b697",
+      "t": "**Les couleurs, le texte et certains éléments des composants peuvent changer** dans les créations complexes, même si vous ne les avez pas modifiés."
     },
     "rev:openpencil:compat.evidence": {
       "h": "e818ccb1977c",
@@ -193,24 +193,24 @@
       "t": "19 sur 20 correspondaient dans Figma"
     },
     "rev:openpencil:compat.table.row[0].c[1]": {
-      "h": "c68932f9666b",
-      "t": "Figma a ouvert les 20 copies d’OpenPencil 0.18.0 sur Mac, et 19 correspondaient à l’original à l’exception de notre modification. Les 11 designs que nous avons pu évaluer à l’ouverture avaient un aspect différent dans OpenPencil, et un autre design a expiré dans l’application Linux."
+      "h": "71d1cfb7c6e9",
+      "t": "Figma a ouvert les 20 copies d’OpenPencil sur le Mac, et 19 correspondaient à l’original, à l’exception de notre modification. Les 11 créations que nous avons pu évaluer à l’ouverture semblaient différentes dans OpenPencil, et une autre a expiré dans l’application Linux."
     },
     "rev:openpencil:compat.table.row[1].c[0]": {
       "h": "5af8de185be2",
       "t": "Les styles restent, les bibliothèques ne se connectent pas"
     },
     "rev:openpencil:compat.table.row[1].c[1]": {
-      "h": "855051e2baf1",
-      "t": "Le guide d’OpenPencil indique que les styles existants fonctionnent toujours, mais que vous ne pouvez pas créer de nouveaux styles de texte ou de couleur. Pour mettre à jour les éléments pour toute une équipe, restez sur Figma, car OpenPencil **ne peut pas se connecter aux bibliothèques partagées de Figma**."
+      "h": "9e309525727e",
+      "t": "Les styles existants fonctionnent toujours, mais vous ne pouvez pas créer de nouveaux styles de texte ou de couleur. Pour partager des mises à jour avec une équipe, restez sur Figma, car OpenPencil **ne peut pas se connecter aux bibliothèques partagées de Figma**."
     },
     "rev:openpencil:compat.table.row[2].c[0]": {
       "h": "74e8477e28e0",
       "t": "Non pris en charge"
     },
     "rev:openpencil:compat.table.row[2].c[1]": {
-      "h": "d2189e03d7f0",
-      "t": "**Vous ne pouvez pas installer les plugins de Figma** ; une personne sachant coder peut exécuter de petits scripts Figma à la place."
+      "h": "dc6d0870f7fd",
+      "t": "**Vous ne pouvez pas installer les plugins de Figma.** Une personne qui sait coder peut exécuter de petits scripts Figma à la place."
     },
     "rev:openpencil:story:edit-a-figma-file.heading": {
       "h": "e4ba303ef0d7",
@@ -253,8 +253,8 @@
       "t": "**Réutiliser un composant est plus simple que gérer une bibliothèque d’équipe.** L’en-tête IT-Wallet propose des options pour Color, Navigation et User Status, mais les mêmes cinq avertissements de police s’appliquent."
     },
     "rev:openpencil:story:design-system.b[1].t[0]": {
-      "h": "8549fe492fd1",
-      "t": "OpenPencil indique que vous pouvez réutiliser les styles, mais pas créer de nouveaux styles de texte ou de couleur. Gardez Figma pour publier une modification dans plusieurs fichiers, car OpenPencil ne peut pas se connecter aux bibliothèques partagées de Figma."
+      "h": "7574a905c754",
+      "t": "Vous pouvez réutiliser les styles, mais pas créer de nouveaux styles de texte ou de couleur. Restez sur Figma pour publier une modification dans plusieurs fichiers, car OpenPencil ne peut pas se connecter aux bibliothèques partagées de Figma."
     },
     "rev:openpencil:story:design-system.b[2].img[0].alt": {
       "h": "24131582a67f",
@@ -325,8 +325,8 @@
       "t": "Figma affiche le CSS, dont la dernière ligne est coupée ici. OpenPencil affiche Design JSX."
     },
     "rev:openpencil:story:developer-handoff.b[2].t[0]": {
-      "h": "46c4c16e81c9",
-      "t": "Pour mesurer les éléments d’une mise en page, Figma propose une vue d’inspection plus complète, et le Dev Mode complet nécessite une licence Dev ou Full. OpenPencil documente l’export HTML, React et Vue, mais nous n’avons pas essayé de réutiliser ce code."
+      "h": "953be25eb75b",
+      "t": "Pour mesurer les éléments d’une mise en page, Figma propose une vue d’inspection plus complète, et le Mode Dev complet nécessite une licence Dev ou Full. OpenPencil propose l’export HTML, React et Vue, mais nous n’avons pas essayé de réutiliser ce code."
     },
     "rev:openpencil:story:developer-handoff.b[3].t[0]": {
       "h": "08ffd4965008",
@@ -409,8 +409,8 @@
       "t": "Quels formats puis-je exporter depuis OpenPencil ?"
     },
     "rev:openpencil:qa[4][1]": {
-      "h": "e632d4f0d160",
-      "t": "**PNG, JPG, WebP, SVG, PDF et PowerPoint**, d’après sa documentation."
+      "h": "659ac0497004",
+      "t": "Vous pouvez exporter en **PNG, JPG, WebP, SVG, PDF et PowerPoint**."
     },
     "rev:openpencil:qa[4][2]": {
       "h": "b40423d89f28",
@@ -445,8 +445,8 @@
       "t": "Quelqu’un peut-il modifier un fichier avec moi ?"
     },
     "rev:openpencil:qa[7][1]": {
-      "h": "d4502527390b",
-      "t": "**La version Agent-Native ne propose pas les espaces de travail en direct.** Dans l’application d’origine, OpenPencil indique que toute personne ayant le lien peut modifier le fichier sans compte, tant qu’une personne qui possède le fichier reste connectée."
+      "h": "39678d98e559",
+      "t": "**Les espaces de travail en direct ne sont pas disponibles ici.** Dans l’application OpenPencil elle-même, toute personne disposant du lien peut modifier sans compte, à condition qu’une personne ayant le fichier reste en ligne."
     },
     "rev:openpencil:qa[7][2]": {
       "h": "6e731bd2749a",
@@ -493,8 +493,8 @@
       "t": "OpenPencil fonctionne directement avec les fichiers Figma locaux. Utilisez Enregistrer sous pour conserver l’original."
     },
     "rev:openpencil:note:save-figma": {
-      "h": "5ac60adaa5e4",
-      "t": "Le guide d’OpenPencil recommande de vérifier les designs complexes dans Figma avant de les renvoyer."
+      "h": "8addeb8e626b",
+      "t": "Vérifiez les créations complexes dans Figma avant de les renvoyer."
     },
     "rev:openpencil:note:components": {
       "h": "7ed32cc3e590",

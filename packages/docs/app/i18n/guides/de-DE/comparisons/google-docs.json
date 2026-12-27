@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:google-docs:lead": {
-      "h": "8e7336e4a8bd",
-      "t": "Ein Bericht kann als gemeinsamer Entwurf beginnen und als sorgfältig gestaltetes PDF enden. Mit welchen kostenlosen Editoren können Sie **gemeinsam schreiben und trotzdem die gedruckte Seite im Griff behalten**?"
+      "h": "ba8a96b3d400",
+      "t": "Wenn Ihr Team Google Docs nicht mehr nutzt, mit welchen kostenlosen Editoren können Sie **gemeinsam schreiben und das Druckbild des Berichts steuern**?"
     },
     "alt:google-docs:overview": {
       "h": "4278d9174558",
@@ -217,20 +217,20 @@
       "t": "Hacker News, 2026"
     },
     "alt:google-docs:app:wordcraft.rev.q[2].text": {
-      "h": "50aedac4521f",
-      "t": "WordCraft konnte den Abstand nach Absätzen nicht erkennen, und ich konnte „Abstand nach Absatz entfernen“ nicht verwenden, während es in Word funktionierte."
+      "h": "2664d17eb383",
+      "t": "Ich kann mit ibus-unikey, m17n kein Vietnamesisch eingeben"
     },
     "alt:google-docs:app:wordcraft.rev.q[2].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
+      "h": "3b4cf2f27654",
+      "t": "Bewertungen zu Linux-App-Stores, 2026"
     },
     "alt:google-docs:app:wordcraft.rev.qa[0].q": {
       "h": "cafc78df6d89",
       "t": "Was passiert, wenn WordCraft abstürzt, während ich schreibe?"
     },
     "alt:google-docs:app:wordcraft.rev.qa[0].a": {
-      "h": "4a726e96c492",
-      "t": "Die Dokumentation von WordCraft sagt, die Desktop-App speichere Wiederherstellungskopien, außer bei passwortgeschützten Dateien. Wir haben die Wiederherstellung in der Web-Edition nicht geprüft. Behalten Sie ein separates Backup wichtiger Entwürfe."
+      "h": "2138a13b8a34",
+      "t": "**Bewahren Sie wichtige Entwürfe separat als Sicherungskopie auf.** Die Desktop-App von WordCraft speichert Wiederherstellungskopien, außer bei passwortgeschützten Dateien. Wir haben die Wiederherstellung in der Webversion nicht geprüft."
     },
     "alt:google-docs:app:wordcraft.rev.qa[0].sources[0]": {
       "h": "b0b246d2efc7",
@@ -601,8 +601,8 @@
       "t": "Jede annehmen oder ablehnen"
     },
     "alt:google-docs:compat.table.row[0].c[2]": {
-      "h": "398178f3c167",
-      "t": "Die Web-Edition speicherte ein kurzes Dokument als .docx, tat aber nichts, als wir versuchten, dasselbe Dokument als PDF zu exportieren."
+      "h": "c702ae7f19ae",
+      "t": "Die Webversion speicherte ein kurzes Dokument als .docx, aber **beim Versuch, dasselbe Dokument als PDF zu exportieren, passierte nichts**."
     },
     "alt:google-docs:compat.table.row[1].c[0]": {
       "h": "e55ce6468643",
@@ -637,8 +637,8 @@
       "t": "Kann neue Bearbeitungen übersehen"
     },
     "alt:google-docs:compat.table.row[3].c[2]": {
-      "h": "3cba3ea36612",
-      "t": "Sie können nachverfolgte Änderungen annehmen oder ablehnen. Das Befehlszeilen-Tool speicherte eine neue Änderung als gewöhnlichen Text, selbst bei eingeschaltetem Nachverfolgen."
+      "h": "2ca779749f7e",
+      "t": "Sie können nachverfolgte Änderungen annehmen oder ablehnen. Das Befehlszeilentool **speicherte eine neue Bearbeitung trotz aktivierter Änderungsverfolgung als gewöhnlichen Text**."
     },
     "alt:google-docs:cred[0].text": {
       "h": "86ea9fa7d2af",
