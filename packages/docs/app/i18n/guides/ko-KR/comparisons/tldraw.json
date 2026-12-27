@@ -29,8 +29,8 @@
       "t": "**오프라인 옵션이 있습니다.** tldraw는 무료 데스크톱 앱이 계정 없이 컴퓨터 파일로 동작한다고 말합니다."
     },
     "alt:tldraw:orig.rev.bad[0]": {
-      "h": "7542278f803d",
-      "t": "**가입하기 전에 그림을 저장하세요.** 사용자 한 사람은 tldraw 클라우드 서비스에 가입했을 때 브라우저 저장소 파일들을 잃었다고 보고했습니다."
+      "h": "3b79214ff58e",
+      "t": "**브라우저에 저장한 그림은 가입할 때 사라질 수 있습니다.** 한 사용자는 tldraw 클라우드 서비스에 가입할 때 브라우저 저장소의 파일을 잃었다고 보고했습니다."
     },
     "alt:tldraw:orig.rev.bad[1]": {
       "h": "e1fdcdef8923",
@@ -221,8 +221,8 @@
       "t": "Excalidraw에서 보낸 PNG를 계속 편집할 수 있나요?"
     },
     "alt:tldraw:app:excalidraw.rev.qa[1].a": {
-      "h": "b5ce5e600892",
-      "t": "PNG 메뉴는 “Include drawing data”를 제공합니다. PNG가 편집용으로 다시 열리는지는 확인하지 않았습니다. 그림 파일도 보관하세요."
+      "h": "655fda9cebb8",
+      "t": "PNG 메뉴는 “Include drawing data”를 제공합니다. 내보낸 PNG가 편집을 위해 다시 열리는지는 확인하지 않았습니다."
     },
     "alt:tldraw:app:excalidraw.rev.qa[1].sources[0]": {
       "h": "9303c16b6f7a",
@@ -357,8 +357,8 @@
       "t": "tldraw 파일을 열 수 없음"
     },
     "alt:tldraw:compat.table.row[1].c[1]": {
-      "h": "fa896e54f4c8",
-      "t": "AFFiNE의 가져오기 메뉴에는 **tldraw가 없습니다**. .tldr 파일을 가져와도 문서가 만들어지지 않습니다."
+      "h": "a90d9dc71baf",
+      "t": "AFFiNE의 Import 메뉴는 **tldraw를 명시하지 않으며**, .tldr 파일을 Markdown 가져오기에 넣어도 문서가 생기지 않았습니다."
     },
     "orig:tldraw:plans": {
       "h": "50dac0b4cb0e",

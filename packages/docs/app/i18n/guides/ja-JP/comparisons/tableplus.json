@@ -57,8 +57,8 @@
       "t": "**クエリプランは読むのに手間がかかります。** TablePlus では視覚的プランは依然としてリクエストです。PostgreSQL では自分で EXPLAIN を実行し、返ってくるテキストを読めます。"
     },
     "alt:tableplus:orig.rev.bad[2]": {
-      "h": "3e368d571c9d",
-      "t": "**まずデータベースを確認してください。** TablePlus は対応データベースの中に Firebird や Teradata を挙げていません。DBeaver Community は両方を挙げています。"
+      "h": "d07b644a05f8",
+      "t": "**TablePlusにはFirebirdとTeradataがありません。** DBeaver Communityにはどちらもあります。"
     },
     "alt:tableplus:orig.rev.q[0].text": {
       "h": "b1c36d994d3c",

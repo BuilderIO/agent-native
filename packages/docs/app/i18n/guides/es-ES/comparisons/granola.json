@@ -7,7 +7,7 @@
     },
     "alt:granola:overview": {
       "h": "c84353044b5e",
-      "t": "Prueba Meetily primero. **Su primer resumen acertó cada trabajo y cada fecha límite final cada vez que se lo dimos con nuestra llamada inventada**, aunque también añadió detalles que nadie dijo.\n\nYogurt tiene la nota más alta porque ofrece más funciones. Las notas no cuentan lo bien que siguió cada app nuestra llamada, así que lee también la sección de cada app. Quédate con Granola si tomas notas en tu teléfono."
+      "t": "Prueba Meetily primero. **Su primer resumen acertó cada tarea y cada fecha límite final todas las veces que le pasamos nuestra llamada ficticia**, aunque también añadió detalles que nadie dijo.\n\nYogurt tiene la nota más alta porque ofrece más funciones. Las notas no tienen en cuenta la precisión con la que cada app captó la reunión, así que lee también la sección de cada app. Quédate con Granola si tomas notas en el móvil."
     },
     "alt:granola:orig.intro": {
       "h": "718bf460b8b1",
@@ -78,16 +78,16 @@
       "t": "De la primera de tres llamadas en directo en Linux. Todos sus próximos pasos son correctos."
     },
     "alt:granola:app:yogurt.slides[1].alt": {
-      "h": "a84d7c760ce6",
-      "t": "La transcripción de Yogurt de la llamada inventada, con las líneas de un orador a la derecha y las del otro a la izquierda bajo Them"
+      "h": "f0f3a25f1ea7",
+      "t": "Primer plano del resumen de Yogurt. Próximos pasos: John prueba el formulario de reserva antes del viernes, 15 de enero, Sam envía las licencias de las fotos antes del martes, 12 de enero y Priya escribe el correo de lanzamiento antes del jueves, 14 de enero"
     },
     "alt:granola:app:yogurt.slides[1].caption": {
-      "h": "fa51e181af47",
-      "t": "Tus propias líneas están a la derecha. La otra persona es Them."
+      "h": "a94b817e4ef8",
+      "t": "Yogurt asignó un responsable y una fecha a cada tarea después de nuestra primera llamada en Linux. Sus dos siguientes resúmenes tenían errores."
     },
     "alt:granola:app:yogurt.slides[2].alt": {
-      "h": "4494dbf9daac",
-      "t": "Una reunión de Yogurt durante la grabación, con la nota escrita “ask Priya about the old logo” bajo My notes"
+      "h": "a84d7c760ce6",
+      "t": "La transcripción de Yogurt de la llamada inventada, con las líneas de un orador a la derecha y las del otro a la izquierda bajo Them"
     },
     "alt:granola:app:yogurt.rev.intro": {
       "h": "626de31c07af",
@@ -127,7 +127,7 @@
     },
     "alt:granola:app:yogurt.rev.bad[5]": {
       "h": "b07568be962e",
-      "t": "**El primer lanzamiento es una descarga grande.** En nuestro Mac con 16 GB de memoria, Yogurt 0.3.126 descargó 6.8 GB de modelos antes de que respondiéramos a la primera pregunta de configuración. Para un Mac con Apple silicon de 48 GB y los ajustes predeterminados de inglés, estimamos unos 21 GB a partir de su código de configuración, incluida una actualización de modelo. En nuestro ordenador Linux con 60 GB de memoria, los modelos ocupaban 19 GB de almacenamiento al principio, y luego 14 GB."
+      "t": "**El primer inicio supone una gran descarga.** En nuestro Mac con 16 GB de memoria, Yogurt 0.3.126 descargó 6,8 GB de modelos antes de que respondiéramos a la primera pregunta de configuración. Para un Mac con Apple silicon de 48 GB y la configuración predeterminada en inglés, estimamos unos 21 GB a partir de su código de configuración, incluida una actualización de modelo. En nuestro ordenador Linux con 60 GB de memoria, los modelos ocuparon 19 GB de espacio en disco al principio y luego 14 GB."
     },
     "alt:granola:app:yogurt.rev.q[0].text": {
       "h": "f06763b9ea18",
@@ -676,6 +676,14 @@
     "gr:alternatives/granola:Yogurt:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "Demasiados pocos informes"
+    },
+    "alt:granola:app:yogurt.slides[2].caption": {
+      "h": "fa51e181af47",
+      "t": "Tus propias líneas están a la derecha. La otra persona es Them."
+    },
+    "alt:granola:app:yogurt.slides[3].alt": {
+      "h": "4494dbf9daac",
+      "t": "Una reunión de Yogurt durante la grabación, con la nota escrita “ask Priya about the old logo” bajo My notes"
     }
   }
 }

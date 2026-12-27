@@ -41,8 +41,8 @@
       "t": "**毎日使う拡張機能から確認しましょう。** コンテナで作業する場合は、自分で設定して、その中で code-server を実行する必要があります。\n\nOpen VSX には Microsoft の Dev Containers 拡張機能がありませんでした。たまにブラウザーで編集したいだけなら、Microsoft の無料ウェブエディターを使えます。Open VSX には Pylance や Live Share など、人気の Microsoft 製拡張機能がいくつかありません。まず必要なものがあるか確認しましょう。"
     },
     "rev:code-server:takeaway": {
-      "h": "58f7551f94c4",
-      "t": "**Agent-Native 内でエディターをカスタマイズしたい場合は、VS Code (OSS) を試してみましょう。** まず、よく使う拡張機能を5つ選び、Open VSX にあるか確認してください。\n\n**Pylance や Microsoft の C# または C++ ツールを使っている場合は、VS Code を使い続けましょう。** ノートパソコンとタブレットで同じプロジェクトを使うには、自分で code-server をホストできます。"
+      "h": "abbc278da70d",
+      "t": "**Agent-Native の中でエディターをカスタマイズしたい場合は、VS Code (OSS) をお試しください。**\n\n**Pylance や Microsoft の C# または C++ ツールに頼る場合は、VS Code をお使いください。** 1つのプロジェクトをノートパソコンとタブレットの両方から使うには、code-server を自分でホストできます。"
     },
     "rev:code-server:feedback": {
       "h": "ecf2710c495b",
@@ -165,8 +165,8 @@
       "t": "50 個中 36 個が掲載"
     },
     "rev:code-server:compat.table.row[2].c[1]": {
-      "h": "a8aaef35b207",
-      "t": "**最もインストールされている VS Code 拡張機能 50 件中、Open VSX に掲載されているのは 36 件のみです。** Pylance、Live Share、Remote SSH、Dev Containers、Microsoft C#/C++ が不足しています。そのため切り替える前に、ご自身の拡張機能がそこにあるか確認してください。"
+      "h": "3c743a9b032a",
+      "t": "Open VSX には、私たちが調べた最も多くインストールされた VS Code 拡張機能50件中36件が掲載されていました (GitLens、Prettier、ESLint など)。**Pylance、Live Share、Remote SSH、Dev Containers、Microsoft C#/C++ は欠けていました。**"
     },
     "rev:code-server:story:extensions.heading": {
       "h": "81f552705129",

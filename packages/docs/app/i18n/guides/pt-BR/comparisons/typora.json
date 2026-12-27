@@ -57,8 +57,8 @@
       "t": "**Confira quantas colunas há antes de editar uma tabela.** Editar uma célula e salvar apagou o texto de uma linha com mais células do que cabeçalhos, enquanto editar o parágrafo abaixo preservou o texto extra."
     },
     "alt:typora:orig.rev.bad[3]": {
-      "h": "59f0584b7e06",
-      "t": "**O Substituir Tudo pode deixar passar algumas ocorrências.** O Substituir Tudo do Typora deixou 118 inalteradas até rodarmos uma segunda vez. O Zettlr mudou todas de uma vez."
+      "h": "8c2b3bb58935",
+      "t": "**Replace All pode perder algumas correspondências.** O Replace All do Typora deixou 118 de 5,149 correspondências inalteradas até ser executado uma segunda vez, enquanto o Zettlr mudou todas de uma vez."
     },
     "alt:typora:orig.rev.q[0].text": {
       "h": "b601af63e4af",
@@ -125,8 +125,8 @@
       "t": "**O MarkText é o que mais se aproxima da página formatada em tempo real do Typora, de graça**, mas um bug ao salvar tabelas no Linux e um possível bloqueio na abertura do app no Mac significam que você deve trabalhar primeiro com cópias."
     },
     "alt:typora:app:marktext.rev.good[0]": {
-      "h": "9f454be4e15b",
-      "t": "**Você pode mudar para o código-fonte em Markdown.** A maioria dos sinais de formatação desaparece enquanto você digita. Para uma tabela larga, faça primeiro a edição na visualização do código-fonte (Ctrl+E) e trabalhe em uma cópia."
+      "h": "dacedfc96ec1",
+      "t": "**Você pode mudar para o fonte Markdown.** A maioria das marcas de formatação desaparece enquanto você digita. Em tabelas largas, editar na visualização de fonte (Ctrl+E) primeiro impediu que células extras fossem apagadas ao salvar."
     },
     "alt:typora:app:marktext.rev.good[1]": {
       "h": "03c863f2cb89",
@@ -137,8 +137,8 @@
       "t": "**É gratuito, sem nada para desbloquear.** Não há teste nem licença para transferir entre computadores, e qualquer pessoa pode ler ou alterar seu código."
     },
     "alt:typora:app:marktext.rev.bad[0]": {
-      "h": "d4072a2f4c0e",
-      "t": "**Ele pode apagar texto de tabelas sem avisar.** Ao salvar depois de alterar um título, células extras em linhas mais largas que seus cabeçalhos podem ser apagadas de vez, e o recurso Desfazer não as recupera. Por isso, trabalhe primeiro com cópias. Editar primeiro na visualização de código-fonte (Ctrl+E) manteve o texto."
+      "h": "2a52277ecb77",
+      "t": "**Ele pode perder texto de tabela sem aviso.** Salvar depois de mudar um título pode apagar células extras em linhas mais largas que seus títulos para sempre, e Undo não as traz de volta; editar primeiro na visualização de fonte (Ctrl+E) manteve o texto."
     },
     "alt:typora:app:marktext.rev.bad[1]": {
       "h": "0039b8d44777",

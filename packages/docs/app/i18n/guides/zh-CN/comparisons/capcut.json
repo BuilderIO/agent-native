@@ -73,8 +73,8 @@
       "t": "免费导出的 4K 视频会带水印吗？"
     },
     "alt:capcut:orig.rev.qa[0].a": {
-      "h": "6d9e26630164",
-      "t": "**在网页端可能可以。** CapCut 表示，码率也可能较低。其桌面版说明没有说清楚需要哪个套餐才能导出 4K。\n\n试着用您计划采用的设置导出一小段。"
+      "h": "bd37155c6cf1",
+      "t": "**网页版或许可以。** CapCut 表示，免费的 4K 网页导出可能带水印或较低码率，其桌面说明没有讲清哪个套餐涵盖 4K。"
     },
     "alt:capcut:orig.rev.qa[0].sources[0]": {
       "h": "bea54fec8697",
@@ -101,8 +101,8 @@
       "t": "CapCut Pro 多少钱？"
     },
     "alt:capcut:orig.rev.qa[2].a": {
-      "h": "c0138ddc0e6c",
-      "t": "**价格会有变化。** 我们分几次查看时，CapCut 显示的价格各不相同；最终价格取决于您的账户，因此请登录查看月付或年付总额。"
+      "h": "1f3ca1e146b7",
+      "t": "**因情况而异。** 2026年12月22日多次访问时，CapCut 标示的 Pro 价格为每月 $17.99 或 $19.99（每年 $149.99 或 $179.99）。"
     },
     "alt:capcut:orig.rev.qa[2].sources[0]": {
       "h": "d42554296249",
@@ -161,16 +161,16 @@
       "t": "**让整个镜头都保持在竖屏画面内。** 您可以模糊宽幅片段后方的空白区域。如果主体在中间，也可以填满画面并裁掉边缘。"
     },
     "alt:capcut:app:concat.rev.bad[0]": {
-      "h": "28dfb5ca73b3",
-      "t": "**导出前检查最后一行。** 比影片还长的字幕可能会在最后一个镜头之后继续停留在黑屏上播放。"
+      "h": "479582df1ff3",
+      "t": "**字幕可能超出最后一个镜头。** 如果导入的字幕文件比你的剪辑更长，导出时画面会继续切到黑屏播放。"
     },
     "alt:capcut:app:concat.rev.bad[1]": {
-      "h": "66cc0ad00185",
-      "t": "**请做好自己从头搭建第一个版式的准备。**Concat 的模板库一开始是空的。您可以将自己的项目保存为模板，但我们还没有测试模板复用。"
+      "h": "a3a2c89f0fbd",
+      "t": "**没有现成的模板。** Concat 的模板库一开始是空的，你可以将项目保存为模板，但我们尚未试用其复用功能。"
     },
     "alt:capcut:app:concat.rev.bad[2]": {
-      "h": "1a5169c4072a",
-      "t": "**请先检查您的设备。** Concat 可在 Android 手机上运行，但目前没有 iPhone 版本。"
+      "h": "42871e80d523",
+      "t": "**目前没有 iPhone 版本。** Concat 可在 Windows、Mac、Linux 和 Android 上运行，但 iPhone 版本停在了 0.2.12 之后。"
     },
     "alt:capcut:app:concat.rev.q[0].text": {
       "h": "eca8f1422328",
@@ -273,8 +273,8 @@
       "t": "**让字幕与画面分开。** 字幕在时间线上有自己的轨道，因此你可以对照音频检查每行字幕的起止位置。"
     },
     "alt:capcut:app:kdenlive.rev.bad[0]": {
-      "h": "8d54735a5f6c",
-      "t": "**看个教程能帮你上手。** 一些 Linux 应用商店评论者觉得 Kdenlive 刚开始很难学。一位评论者说看了几个教程之后就上手了。"
+      "h": "ca079046c38c",
+      "t": "**界面需要花时间学习。** 一些 Linux 应用商店评论者起初觉得 Kdenlive 难以上手，不过一位评论者说看几个教程就容易了。"
     },
     "alt:capcut:app:kdenlive.rev.bad[1]": {
       "h": "b58b9956e906",
@@ -317,8 +317,8 @@
       "t": "我可以把粗剪交给使用 FilmCraft 的人吗？"
     },
     "alt:capcut:app:kdenlive.rev.qa[1].a": {
-      "h": "964902c1d10c",
-      "t": "**能拿到粗剪，但拿不到标题和颜色。** 我们试的那个短小的 Kdenlive 时间线里，剪辑和媒体链接都传了过来。\n\n转场可能会变成交叉淡化，标题和调色则会丢失，因此请同时发送一份参考视频。"
+      "h": "7cb6d5cc5378",
+      "t": "**可以迁移粗剪版，但标题和颜色不行。** 在我们试用的短 Kdenlive 时间线中，切点和媒体链接都迁移过来了。\n\n转场变成了交叉淡化，标题变为空，颜色调整丢失了。"
     },
     "alt:capcut:app:kdenlive.rev.qa[1].sources[0]": {
       "h": "43644d7c9469",
@@ -381,8 +381,8 @@
       "t": "**文字、大小和位置都藏在滤镜里。** 一位 Linux 应用商店评论者说，滤镜需要一些学习成本。"
     },
     "alt:capcut:app:shotcut.rev.bad[1]": {
-      "h": "5e7125e5a763",
-      "t": "**加特效时留心播放。** 一位评论者加了文字后看到了卡顿。其他人报告了冻结或崩溃，所以请经常保存。"
+      "h": "a81fad1ff94a",
+      "t": "**播放可能卡顿，部分用户遇到崩溃。** 一位评论者添加文本后看到卡顿，其他人报告了冻结或崩溃。"
     },
     "alt:capcut:app:shotcut.rev.q[0].text": {
       "h": "b8489dee69fb",
@@ -405,8 +405,8 @@
       "t": "我能在旧笔记本上剪 4K 片段吗？"
     },
     "alt:capcut:app:shotcut.rev.qa[0].a": {
-      "h": "e0f8a3560b8e",
-      "t": "**试试代理文件，也就是可供编辑的小尺寸片段副本。** Shotcut 支持代理文件。一位编辑者说，他们使用代理文件是因为编辑 4K 片段很慢。\n\n在投入长时间剪辑前，先试试自己的一个片段。"
+      "h": "54a18a74ea3a",
+      "t": "**可以，使用代理（片段的较小副本）。** Shotcut 支持代理编辑，一位剪辑师因直接编辑 4K 素材太慢而使用了这一功能。"
     },
     "alt:capcut:app:shotcut.rev.qa[0].sources[0]": {
       "h": "559875dfc3dc",
@@ -469,24 +469,24 @@
       "t": "European Space Agency"
     },
     "alt:capcut:app:filmcraft.rev.intro": {
-      "h": "f3b575d55384",
-      "t": "FilmCraft 适合**可以自己完成的短视频**。开发者称它目前是 alpha 版本，依赖它之前请先检查完整导出效果。"
+      "h": "a74e6c379e1c",
+      "t": "FilmCraft 适合**由你自己完成的短视频**。开发方仍称其为 alpha 版本，其他编辑器的时间线无法干净迁移。"
     },
     "alt:capcut:app:filmcraft.rev.good[0]": {
       "h": "0ce75d6ae710",
       "t": "**沿时间线拖动，画面跟随。** 在我们计时的五款编辑器中，按我们的时钟，FilmCraft 的 Mac 应用导入素材最快，打开项目仅次于 Concat。我们还没有给 Get 安装的网页版计时。"
     },
     "alt:capcut:app:filmcraft.rev.bad[0]": {
-      "h": "f35933308875",
-      "t": "**检查导入的粗剪。**FilmCraft 找不到我们从 Premiere 导出的任何时间线中的素材。它确实打开了一条 Kdenlive 时间线，片段也都在原位，但继续编辑前请检查标题和转场。"
+      "h": "0fc07982f6e3",
+      "t": "**其他编辑器的时间线会丢失片段或细节。** FilmCraft 在我们从 Premiere 导出的 12 条时间线中找不到任何素材，而一条 Kdenlive 时间线打开后标题为空、颜色调整丢失、转场变成了交叉淡化。"
     },
     "alt:capcut:app:filmcraft.rev.bad[1]": {
       "h": "ae004949f293",
       "t": "**导入字幕文件或输入文字。** FilmCraft 中的自动转录功能已关闭。"
     },
     "alt:capcut:app:filmcraft.rev.bad[2]": {
-      "h": "25b4fdcc26e3",
-      "t": "**请保留标题的副本。** 将编辑从 FilmCraft 以 XML 或 AAF 导出后重新打开时，我们的标题丢失了。"
+      "h": "34ca77209eed",
+      "t": "**XML 和 AAF 导出可能丢弃标题。** 当我们以任一格式保存 FilmCraft 的剪辑并在那里重新打开时，标题消失了。"
     },
     "alt:capcut:app:filmcraft.rev.q[0].text": {
       "h": "59e0fe01512f",
@@ -529,8 +529,8 @@
       "t": "我可以直接打开 Premiere Pro 项目吗？"
     },
     "alt:capcut:app:filmcraft.rev.qa[1].a": {
-      "h": "a96fd96065ea",
-      "t": "**不行。** 请导出 XML，并提供参考视频。\n\n我们只检查过 FilmCraft 自己生成的 XML。"
+      "h": "efd5a8daf776",
+      "t": "**不能。** FilmCraft 列出的导入格式为 XML、AAF 和 OpenTimelineIO，不过我们只测试过 FilmCraft 自己导出的 XML（重新打开时标题会丢失）。"
     },
     "alt:capcut:app:filmcraft.rev.qa[1].sources[0]": {
       "h": "c3fca236fe17",
@@ -557,16 +557,16 @@
       "t": "你能把 CapCut 项目一起带走吗？"
     },
     "alt:capcut:compat.body": {
-      "h": "440b2972c418",
-      "t": "请单独保存字幕。如果电脑版 CapCut 导出时提供 SRT 选项，请为自动字幕选择 SRT。\n\n也请保留导入过的文件。**文字叠加和部分导入的字幕可能不会包含在导出中。**\n\n重新使用 CapCut 中的音乐前，请先查看许可条款。保留原始片段，并导出一份参考视频，方便你对照重建后的剪辑。"
+      "h": "447197bfceb8",
+      "t": "**CapCut 桌面版导出 SRT 时可能漏掉文字叠加层和部分导入的标题。** 在提供自动字幕的地方，导出时请选择 SRT。\n\n**CapCut 的音乐许可限制在 CapCut 和 TikTok 之外复用。** Standard Sounds 仅限个人非商业用途，Commercial Sounds 用于其他平台（包括 YouTube）需要单独许可。"
     },
     "alt:capcut:compat.evidence": {
       "h": "7f18f1a104d0",
       "t": "如何从 CapCut 保存字幕"
     },
     "alt:capcut:compat.table.takeaway": {
-      "h": "65623c923d1b",
-      "t": "在别处重建剪辑前，请保留 CapCut 项目、它的片段和一份 SRT 导出。"
+      "h": "5d5aab46dfc0",
+      "t": "只有 Concat 能打开 CapCut 项目，而且只能单向打开为不带效果和转场的基础粗剪。"
     },
     "alt:capcut:compat.table.caption": {
       "h": "81294a39da46",
@@ -605,8 +605,8 @@
       "t": "有文档记载的 SRT 导入"
     },
     "alt:capcut:compat.table.row[1].c[2]": {
-      "h": "dfee524fac6d",
-      "t": "Kdenlive 不能把 CapCut 项目导入为时间线，因此请计划从源片段重新搭建。"
+      "h": "e0d8b8ac3ba7",
+      "t": "Kdenlive 无法将 CapCut 项目作为时间线导入；未完成的剪辑必须用源片段重新搭建。"
     },
     "alt:capcut:compat.table.row[2].c[0]": {
       "h": "b7d31ce7540c",
@@ -617,8 +617,8 @@
       "t": "支持 SRT"
     },
     "alt:capcut:compat.table.row[2].c[2]": {
-      "h": "44abc5d13c03",
-      "t": "没有文档记载能直接打开 CapCut 项目的方法。计划从源素材重建未完成的剪辑。"
+      "h": "9e2e03badabf",
+      "t": "没有公开的直接打开 CapCut 项目的方法；未完成的剪辑必须用源素材重新搭建。"
     },
     "alt:capcut:compat.table.row[3].c[0]": {
       "h": "4d2ada936312",
@@ -649,8 +649,8 @@
       "t": "Kevin MacLeod"
     },
     "orig:capcut:plans": {
-      "h": "2d800af68b59",
-      "t": "CapCut 有免费套餐，Pro 的价格因账号而异（2026年12月22日为每月17.99至19.99美元，或每年149.99至179.99美元）。登录查看你的价格。"
+      "h": "cdde73486e94",
+      "t": "CapCut 有免费套餐，Pro 价格可能变化（2026年12月22日多次访问时为每月 $17.99 或 $19.99，或每年 $149.99 或 $179.99）。"
     },
     "orig:capcut:guideLink": {
       "h": "672d3b79a336",
@@ -705,8 +705,8 @@
       "t": "**Concat 可以在设备上将语音转成字幕，并允许您校正。**FilmCraft 需要您自行提供文字，例如 SRT 文件。如果您从模板开始制作，CapCut 的完整模板库在手机上。"
     },
     "cmp:capcut:takeaway": {
-      "h": "d39098178f7a",
-      "t": "**如果你在 iPhone 上剪辑，或用 CapCut 的手机模板制作视频，就继续使用 CapCut。** 完成剪辑前，请检查是否用了 Pro 素材。\n\n**制作带字幕的短视频，可以换用 Concat。** 它能在你的设备上把语音转成样式化标题。由于应用仍处于测试阶段，建议先试导出一段短视频。\n\n**采访视频需要让不同镜头的色彩保持一致时，可以选 Kdenlive。** 预留时间熟悉各个面板；如果想自动生成字幕，还需要配置 Python。\n\n**旧笔记本上做基础剪辑，可以选 Shotcut。** 正式开始完整项目之前，先用一段素材试试你打算使用的效果。\n\n**如果你熟悉 Premiere Pro 的布局并制作短视频，可以选 FilmCraft。** 目前别指望它能处理其他剪辑软件的时间线，因为片段和标题可能会丢失。"
+      "h": "b8b6b30459e0",
+      "t": "**如果你在 iPhone 上剪辑，或围绕其手机模板制作视频，请继续使用 CapCut。** 付费 Pro 工具可以在剪辑时添加，但会阻止导出，直到将其移除或升级。\n\n**制作带字幕的短视频可以换用 Concat。** 它在你的设备上把语音变成带样式的标题，不过它仍是测试版，发布历史较短。\n\n**采访类视频、需要镜头间颜色一致时，可以选择 Kdenlive。** 评论者提到它起初有学习门槛，自动字幕需要 Python 和语音模型。\n\n**在较旧的笔记本上做基础剪辑，可以选择 Shotcut。** 一些评论者报告添加文本后卡顿，偶有冻结或崩溃。\n\n**如果你熟悉 Premiere Pro 布局并制作短视频，可以选择 FilmCraft。** 目前不要指望它处理其他编辑器的时间线，因为片段和标题可能丢失。"
     },
     "cmp:capcut:method": {
       "h": "db367acee5e8",
@@ -753,8 +753,8 @@
       "t": "Concat 会对缩放和水平位置做动画，让播放时照片裁剪发生变化。"
     },
     "cmp:capcut:row:ramps.note": {
-      "h": "9bafea1593f0",
-      "t": "Concat 的 Hero 速度曲线会缩短旁白，并让字幕随之移动。Montage 曲线会缩短片段，可能在下一个片段前留下空档，因此变速后需要检查下一个剪辑点。在 FilmCraft 中设置片段逐渐减速时，片段仍以正常速度播放。"
+      "h": "e8b5d4b673a2",
+      "t": "Concat 的 Hero 变速曲线会缩短旁白并让字幕随之移动，而 Montage 曲线会缩短片段，并可能在下一个片段前留下空隙。当我们在 FilmCraft 中把一个片段设为逐渐减速时，它仍以正常速度播放。"
     },
     "cmp:capcut:row:color.note": {
       "h": "8dfaf41fe184",
@@ -773,8 +773,8 @@
       "t": "Kdenlive 可以将语音转换为文字，但我们在其手册或源代码中没有找到反向转换的工具。"
     },
     "cmp:capcut:row:srt.note": {
-      "h": "6852d2633294",
-      "t": "CapCut 仅在桌面版和网页端支持导入 SRT 文件。Concat 可以导入字幕、调整字幕时间并导出修正后的字幕；导出前需要删掉未使用的行。如果字幕文件比视频长，结尾黑屏上仍会显示字幕。FilmCraft 可以导入字幕，并将其保存为新的 SRT 文件。"
+      "h": "b6dcfb8a3ce6",
+      "t": "CapCut 只在桌面版和网页版导入 SRT 文件，FilmCraft 则导入字幕并另存为新的 SRT 文件。Concat 可以导入、重新定时和导出 SRT 文件，不过超出最后一个镜头的行在导出时会切到黑屏播放。"
     },
     "cmp:capcut:row:exchange.note": {
       "h": "31daabadf69d",
@@ -961,8 +961,8 @@
       "t": "我可以在其他编辑器中打开 CapCut 项目吗？"
     },
     "cmp:capcut:qa[2][1]": {
-      "h": "4e66dc9365b4",
-      "t": "**只有 Concat 可以，而且只能导入基本剪辑。**选择 Open project，然后选中项目文件夹本身。\n\n特效、滤镜、转场、贴纸、关键帧和蒙版都不会导入，我们也没有找到将可编辑时间线传回去的方法。请保留原始项目。"
+      "h": "460e1b75455c",
+      "t": "**只有 Concat 可以，而且只能导入基础粗剪。** 选择“打开项目”，然后选中项目文件夹本身。\n\n效果、滤镜、转场、贴纸、关键帧和蒙版都会被省略，我们也没有找到传回可编辑时间线的方法。"
     },
     "cmp:capcut:qa[2][2]": {
       "h": "ca3f34db12d3",
@@ -985,8 +985,8 @@
       "t": "我可以在其他平台的视频中使用 CapCut 的音乐吗？"
     },
     "cmp:capcut:qa[4][1]": {
-      "h": "9d358da01b32",
-      "t": "**转移音乐前请先查看许可条款。** CapCut 的美国条款规定，标准 Sounds 仅限个人非商业用途。\n\n商业视频可使用 Commercial Sounds 许可，该许可适用于 CapCut、TikTok 和 TikTok for Business。用于 YouTube 等其他平台时，您需要另行获得许可。"
+      "h": "a1718799df4f",
+      "t": "**TikTok 之外的商业视频不能自由使用。** CapCut 的美国条款把 Standard Sounds 限定为个人非商业用途。\n\nCommercial Sounds 许可涵盖 CapCut、TikTok 和 TikTok for Business；其他平台（包括 YouTube）需要单独许可。"
     },
     "cmp:capcut:qa[4][2]": {
       "h": "cd45bdd17c1f",

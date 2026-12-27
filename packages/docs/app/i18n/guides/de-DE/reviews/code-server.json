@@ -41,8 +41,8 @@
       "t": "**Beginnen Sie mit den Erweiterungen, die Sie täglich verwenden.** Wenn Sie in einem Container arbeiten, müssen Sie ihn selbst einrichten und code-server darin ausführen.\n\nOpen VSX führte Microsofts Dev Containers-Erweiterung nicht auf. Wenn Sie nur ab und zu im Browser bearbeiten möchten, bietet Microsofts kostenloser Web-Editor diese Möglichkeit. Bei Open VSX fehlen einige beliebte Microsoft-Erweiterungen, darunter Pylance und Live Share. Prüfen Sie daher zuerst, ob Ihre dabei sind."
     },
     "rev:code-server:takeaway": {
-      "h": "58f7551f94c4",
-      "t": "**Probieren Sie VS Code (OSS) aus, wenn Sie den Editor in Agent-Native anpassen möchten.** Prüfen Sie zuerst, ob Ihre fünf meistgenutzten Erweiterungen in Open VSX verfügbar sind.\n\n**Behalten Sie VS Code, wenn Sie auf Pylance oder Microsofts C#- oder C++-Tools angewiesen sind.** Wenn Sie dasselbe Projekt auf einem Laptop und einem Tablet nutzen möchten, können Sie code-server selbst hosten."
+      "h": "abbc278da70d",
+      "t": "**Probiere VS Code (OSS), wenn du den Editor innerhalb von Agent-Native anpassen willst.**\n\n**Behalte VS Code, wenn du dich auf Pylance oder Microsofts C#- oder C++-Werkzeuge verlässt.** Um ein Projekt von einem Laptop und einem Tablet zu nutzen, kannst du code-server selbst hosten."
     },
     "rev:code-server:feedback": {
       "h": "ecf2710c495b",
@@ -165,8 +165,8 @@
       "t": "36 von 50 aufgeführt"
     },
     "rev:code-server:compat.table.row[2].c[1]": {
-      "h": "a8aaef35b207",
-      "t": "**Nur 36 der 50 am häufigsten installierten VS-Code-Erweiterungen sind in Open VSX aufgeführt.** Pylance, Live Share, Remote SSH, Dev Containers und Microsoft C#/C++ fehlen, prüfen Sie also Ihre eigenen Erweiterungen dort, bevor Sie wechseln."
+      "h": "3c743a9b032a",
+      "t": "Open VSX führte 36 der 50 häufigsten VS Code-Erweiterungen, die wir prüften (einschließlich GitLens, Prettier und ESLint); **Pylance, Live Share, Remote SSH, Dev Containers und Microsoft C#/C++ fehlten.**"
     },
     "rev:code-server:story:extensions.heading": {
       "h": "81f552705129",

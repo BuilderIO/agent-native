@@ -73,8 +73,8 @@
       "t": "Hat ein kostenloser 4K-Export ein Wasserzeichen?"
     },
     "alt:capcut:orig.rev.qa[0].a": {
-      "h": "6d9e26630164",
-      "t": "**Im Web möglicherweise.** CapCut sagt, dass auch eine niedrigere Bitrate möglich ist. In den Desktop-Anleitungen steht nicht, welchen Tarif Sie für 4K brauchen.\n\nTesten Sie einen kurzen Export mit den geplanten Einstellungen."
+      "h": "bd37155c6cf1",
+      "t": "**Es kann sein, im Web.** CapCut sagt, ein kostenloser 4K-Web-Export könne ein Wasserzeichen oder eine niedrigere Bitrate tragen, und seine Desktop-Anleitungen sagen nicht, welcher Tarif 4K abdeckt."
     },
     "alt:capcut:orig.rev.qa[0].sources[0]": {
       "h": "bea54fec8697",
@@ -101,8 +101,8 @@
       "t": "Wie viel kostet CapCut Pro?"
     },
     "alt:capcut:orig.rev.qa[2].a": {
-      "h": "c0138ddc0e6c",
-      "t": "**Das ist unterschiedlich.** CapCut zeigte uns bei getrennten Besuchen unterschiedliche Preise. Der endgültige Preis hängt von Ihrem Konto ab. Melden Sie sich an, um Ihren monatlichen oder jährlichen Gesamtpreis zu prüfen."
+      "h": "1f3ca1e146b7",
+      "t": "**Es variiert.** Über Besuche am 22. Dezember 2026 hinweg führte CapCut Pro für $17.99 oder $19.99 pro Monat ($149.99 oder $179.99 pro Jahr)."
     },
     "alt:capcut:orig.rev.qa[2].sources[0]": {
       "h": "d42554296249",
@@ -161,16 +161,16 @@
       "t": "**Lassen Sie die gesamte Aufnahme im Hochformat.** Sie können den leeren Bereich hinter einem breiten Clip unscharf machen. Befindet sich das Motiv in der Mitte, können Sie den Bildausschnitt stattdessen füllen und die Ränder abschneiden."
     },
     "alt:capcut:app:concat.rev.bad[0]": {
-      "h": "28dfb5ca73b3",
-      "t": "**Prüfen Sie die letzte Zeile vor dem Export.** Längere Untertitel als der Film können nach der letzten Aufnahme über einem schwarzen Bildschirm weiterlaufen."
+      "h": "479582df1ff3",
+      "t": "**Untertitel können über die letzte Aufnahme hinauslaufen.** Wenn eine importierte Untertiteldatei länger ist als deine Bearbeitung, kann der Export über einen schwarzen Bildschirm weiterlaufen."
     },
     "alt:capcut:app:concat.rev.bad[1]": {
-      "h": "66cc0ad00185",
-      "t": "**Planen Sie ein, Ihr erstes Layout selbst zu erstellen.** Die Vorlagengalerie von Concat ist anfangs leer. Sie können Ihr eigenes Projekt als Vorlage speichern, aber wir haben nicht ausprobiert, sie erneut zu verwenden."
+      "h": "a3a2c89f0fbd",
+      "t": "**Es gibt keine fertigen Vorlagen.** Die Vorlagengalerie von Concat startet leer, und auch wenn du ein Projekt als Vorlage speichern kannst, haben wir das Wiederverwenden noch nicht ausprobiert."
     },
     "alt:capcut:app:concat.rev.bad[2]": {
-      "h": "1a5169c4072a",
-      "t": "**Prüfen Sie zuerst Ihr Gerät.** Concat läuft auf Android-Smartphones, aber es gibt derzeit keine iPhone-Version."
+      "h": "42871e80d523",
+      "t": "**Es gibt keinen aktuellen iPhone-Build.** Concat läuft unter Windows, Mac, Linux und Android, aber iPhone-Builds endeten nach 0.2.12."
     },
     "alt:capcut:app:concat.rev.q[0].text": {
       "h": "eca8f1422328",
@@ -273,8 +273,8 @@
       "t": "**Halten Sie Untertitel getrennt vom Bild.** Untertitel haben eine eigene Spur in der Timeline. So können Sie anhand des Tons prüfen, wo jede Zeile beginnt und endet."
     },
     "alt:capcut:app:kdenlive.rev.bad[0]": {
-      "h": "8d54735a5f6c",
-      "t": "**Ein Tutorial kann Ihnen den Einstieg erleichtern.** Einige Rezensenten eines Linux-App-Stores fanden Kdenlive anfangs schwer zu erlernen. Einer sagte, nach ein paar Tutorials sei der Editor leicht zu bedienen gewesen."
+      "h": "ca079046c38c",
+      "t": "**Die Oberfläche braucht etwas Lernzeit.** Manche Rezensenten in Linux-App-Stores fanden Kdenlive zunächst schwer zu erlernen, auch wenn einer sagte, es sei nach ein paar Tutorials leicht geworden."
     },
     "alt:capcut:app:kdenlive.rev.bad[1]": {
       "h": "b58b9956e906",
@@ -317,8 +317,8 @@
       "t": "Kann ich einen Rohschnitt an jemanden geben, der FilmCraft verwendet?"
     },
     "alt:capcut:app:kdenlive.rev.qa[1].a": {
-      "h": "964902c1d10c",
-      "t": "**Ja, ein grober Schnitt, aber nicht seine Titel oder Farben.** Schnitte und Medienverknüpfungen kamen in der kurzen Kdenlive-Timeline, die wir versuchten, an.\n\nÜbergänge können zu Crossfades werden, während Titel und Farbkorrekturen fehlen, schicken Sie also auch ein Referenzvideo mit."
+      "h": "7cb6d5cc5378",
+      "t": "**Ja, ein grober Schnitt, aber nicht seine Titel oder Farben.** Schnitte und Medienverknüpfungen kamen in der kurzen von uns ausprobierten Kdenlive-Zeitleiste an.\n\nÜbergänge wurden zu Überblendungen, Titel kamen leer an und Farbanpassungen gingen verloren."
     },
     "alt:capcut:app:kdenlive.rev.qa[1].sources[0]": {
       "h": "43644d7c9469",
@@ -381,8 +381,8 @@
       "t": "**Text, Größe und Position befinden sich unter Filters.** Ein Rezensent eines Linux-App-Stores sagt, die Filter erfordern etwas Einarbeitung."
     },
     "alt:capcut:app:shotcut.rev.bad[1]": {
-      "h": "5e7125e5a763",
-      "t": "**Prüfen Sie die Wiedergabe, während Sie Effekte hinzufügen.** Ein Rezensent sah nach dem Hinzufügen von Text Ruckler. Andere berichteten von Einfrierungen oder Abstürzen, speichern Sie Ihre Arbeit also häufig."
+      "h": "a81fad1ff94a",
+      "t": "**Die Wiedergabe kann stottern, und manche Nutzer erleben Abstürze.** Ein Rezensent sah Stottern nach dem Hinzufügen von Text, und andere meldeten Einfrierungen oder Abstürze."
     },
     "alt:capcut:app:shotcut.rev.q[0].text": {
       "h": "b8489dee69fb",
@@ -405,8 +405,8 @@
       "t": "Kann ich 4K-Clips auf einem älteren Laptop bearbeiten?"
     },
     "alt:capcut:app:shotcut.rev.qa[0].a": {
-      "h": "e0f8a3560b8e",
-      "t": "**Probieren Sie Proxys aus, kleinere Kopien Ihrer Clips, die Sie bearbeiten können.** Shotcut unterstützt sie. Ein Editor sagte, dass er Proxys verwendete, weil die Bearbeitung von 4K-Material langsam war.\n\nTesten Sie einen eigenen Clip, bevor Sie mit einem langen Schnitt beginnen."
+      "h": "54a18a74ea3a",
+      "t": "**Ja, mit Proxies (kleineren Kopien deiner Clips).** Shotcut unterstützt Proxy-Bearbeitung, die ein Editor nutzte, weil das direkte Bearbeiten von 4K-Material langsam war."
     },
     "alt:capcut:app:shotcut.rev.qa[0].sources[0]": {
       "h": "559875dfc3dc",
@@ -469,24 +469,24 @@
       "t": "European Space Agency"
     },
     "alt:capcut:app:filmcraft.rev.intro": {
-      "h": "f3b575d55384",
-      "t": "FilmCraft eignet sich für **kurze Videos, die Sie selbst fertigstellen**. Die Entwickler bezeichnen es als Alpha-Version. Prüfen Sie daher einen vollständigen Export, bevor Sie sich darauf verlassen."
+      "h": "a74e6c379e1c",
+      "t": "FilmCraft eignet sich für **kurze Videos, die du selbst fertigstellst**. Seine Hersteller nennen es immer noch eine Alpha, und Zeitleisten aus anderen Editoren haben sich nicht sauber übertragen."
     },
     "alt:capcut:app:filmcraft.rev.good[0]": {
       "h": "0ce75d6ae710",
       "t": "**Ziehen Sie entlang der Timeline und das Bild folgt.** Von den fünf Editoren, die wir gestoppt haben, war die Mac-App von FilmCraft nach unserer Uhr am schnellsten beim Importieren von Material und nur hinter Concat beim Öffnen eines Projekts. Die Web-Edition, die Get installiert, haben wir nicht gestoppt."
     },
     "alt:capcut:app:filmcraft.rev.bad[0]": {
-      "h": "f35933308875",
-      "t": "**Prüfen Sie jeden groben Schnitt, den Sie importieren.** FilmCraft konnte das Filmmaterial in keiner der Zeitleisten finden, die wir aus Premiere exportiert hatten. Eine Kdenlive-Zeitleiste ließ sich mit den Clips an Ort und Stelle öffnen, aber prüfen Sie Titel und Übergänge, bevor Sie weitermachen."
+      "h": "0fc07982f6e3",
+      "t": "**Zeitleisten aus anderen Editoren verlieren Clips oder Details.** FilmCraft konnte das Filmmaterial in keiner der 12 Zeitleisten finden, die wir aus Premiere exportiert haben, und eine Kdenlive-Zeitleiste öffnete sich mit leeren Titeln, fehlenden Farbanpassungen und Übergängen, die zu Überblendungen wurden."
     },
     "alt:capcut:app:filmcraft.rev.bad[1]": {
       "h": "ae004949f293",
       "t": "**Importieren Sie eine Untertiteldatei oder geben Sie den Text ein.** Die automatische Transkription ist in FilmCraft deaktiviert."
     },
     "alt:capcut:app:filmcraft.rev.bad[2]": {
-      "h": "25b4fdcc26e3",
-      "t": "**Behalten Sie eine Kopie Ihrer Titel.** Das Exportieren einer Bearbeitung aus FilmCraft als XML oder AAF ließ unseren Titel beim erneuten Öffnen fallen."
+      "h": "34ca77209eed",
+      "t": "**XML- und AAF-Exporte können Titel verwerfen.** Als wir eine Bearbeitung aus FilmCraft in einem der beiden Formate speicherten und dort erneut öffneten, war unser Titel verschwunden."
     },
     "alt:capcut:app:filmcraft.rev.q[0].text": {
       "h": "59e0fe01512f",
@@ -529,8 +529,8 @@
       "t": "Kann ich ein Premiere Pro-Projekt direkt öffnen?"
     },
     "alt:capcut:app:filmcraft.rev.qa[1].a": {
-      "h": "a96fd96065ea",
-      "t": "**Nein.** Bitten Sie um einen XML-Export und ein Referenzvideo.\n\nWir haben nur XML-Dateien geprüft, die FilmCraft selbst erstellt hatte."
+      "h": "efd5a8daf776",
+      "t": "**Nein.** FilmCraft führt stattdessen den Import von XML, AAF und OpenTimelineIO auf, auch wenn wir nur XML getestet haben, das FilmCraft selbst exportiert hat (das unseren Titel beim erneuten Öffnen verworfen hat)."
     },
     "alt:capcut:app:filmcraft.rev.qa[1].sources[0]": {
       "h": "c3fca236fe17",
@@ -557,16 +557,16 @@
       "t": "Können Sie Ihre CapCut-Projekte mitnehmen?"
     },
     "alt:capcut:compat.body": {
-      "h": "440b2972c418",
-      "t": "Speichern Sie Ihre Untertitel separat. Wählen Sie in CapCut auf einem Computer beim Export SRT aus, wenn diese Option für Ihre automatischen Untertitel angeboten wird.\n\nBehalten Sie auch alle importierten Dateien. **Texteinblendungen und einige importierte Untertitel können fehlen.**\n\nPrüfen Sie die Lizenz, bevor Sie Musik aus CapCut wiederverwenden. Bewahren Sie Ihre Originalclips auf und exportieren Sie ein Referenzvideo, damit Sie den neu erstellten Schnitt vergleichen können."
+      "h": "447197bfceb8",
+      "t": "**Der Desktop-SRT-Export von CapCut kann Textüberlagerungen und manche importierten Untertitel auslassen.** Wähle SRT beim Export, wo es für automatische Untertitel angeboten wird.\n\n**Die Musiklizenz von CapCut schränkt die Wiederverwendung außerhalb von CapCut und TikTok ein.** Standard Sounds sind auf persönlichen, nichtkommerziellen Gebrauch beschränkt, und Commercial Sounds brauchen für andere Plattformen, darunter YouTube, eine gesonderte Erlaubnis."
     },
     "alt:capcut:compat.evidence": {
       "h": "7f18f1a104d0",
       "t": "So speichern Sie Untertitel aus CapCut"
     },
     "alt:capcut:compat.table.takeaway": {
-      "h": "65623c923d1b",
-      "t": "Behalten Sie das CapCut-Projekt, seine Clips und einen SRT-Export, bevor Sie eine Bearbeitung anderswo neu aufbauen."
+      "h": "5d5aab46dfc0",
+      "t": "Nur Concat öffnet CapCut-Projekte überhaupt, und nur als einseitiger einfacher Schnitt ohne Effekte oder Übergänge."
     },
     "alt:capcut:compat.table.caption": {
       "h": "81294a39da46",
@@ -605,8 +605,8 @@
       "t": "SRT-Import dokumentiert"
     },
     "alt:capcut:compat.table.row[1].c[2]": {
-      "h": "dfee524fac6d",
-      "t": "Kdenlive kann CapCut-Projekte nicht als Timelines importieren, planen Sie also, aus Ihren Quellclips neu aufzubauen."
+      "h": "e0d8b8ac3ba7",
+      "t": "Kdenlive kann CapCut-Projekte nicht als Zeitleisten importieren; eine unfertige Bearbeitung muss aus Quellclips neu aufgebaut werden."
     },
     "alt:capcut:compat.table.row[2].c[0]": {
       "h": "b7d31ce7540c",
@@ -617,8 +617,8 @@
       "t": "SRT unterstützt"
     },
     "alt:capcut:compat.table.row[2].c[2]": {
-      "h": "44abc5d13c03",
-      "t": "Keine dokumentierte Möglichkeit, CapCut-Projekte direkt zu öffnen. Planen Sie ein, eine unfertige Bearbeitung aus dem Ausgangsmaterial neu aufzubauen."
+      "h": "9e2e03badabf",
+      "t": "Kein dokumentierter Weg, CapCut-Projekte direkt zu öffnen; eine unfertige Bearbeitung muss aus Quellmaterial neu aufgebaut werden."
     },
     "alt:capcut:compat.table.row[3].c[0]": {
       "h": "4d2ada936312",
@@ -649,8 +649,8 @@
       "t": "Kevin MacLeod"
     },
     "orig:capcut:plans": {
-      "h": "2d800af68b59",
-      "t": "CapCut hat einen kostenlosen Plan, und die Pro-Preise variieren je nach Konto ($17.99 bis $19.99 pro Monat oder $149.99 bis $179.99 pro Jahr am 22. Dezember 2026). Melden Sie sich an, um Ihren Preis zu prüfen."
+      "h": "cdde73486e94",
+      "t": "CapCut hat einen kostenlosen Tarif, und die Pro-Preise können variieren ($17.99 oder $19.99 pro Monat oder $149.99 oder $179.99 pro Jahr, über Besuche am 22. Dezember 2026 hinweg)."
     },
     "orig:capcut:guideLink": {
       "h": "672d3b79a336",
@@ -705,8 +705,8 @@
       "t": "**Concat kann Sprache in Untertitel umwandeln, die Sie auf Ihrem Gerät korrigieren können.** Bei FilmCraft müssen Sie die Wörter selbst bereitstellen, zum Beispiel in einer SRT-Datei. Wenn Sie mit Vorlagen starten, finden Sie die vollständige Galerie von CapCut auf Smartphones."
     },
     "cmp:capcut:takeaway": {
-      "h": "d39098178f7a",
-      "t": "**Bleiben Sie bei CapCut, wenn Sie auf einem iPhone bearbeiten oder Videos mit den Smartphone-Vorlagen erstellen.** Prüfen Sie vor dem Fertigstellen des Schnitts, ob Pro-Elemente enthalten sind.\n\n**Wechseln Sie zu Concat für untertitelte Kurzvideos.** Die App wandelt Sprache auf Ihrem Gerät in gestaltete Titel um. Testen Sie zunächst einen kurzen Export, solange sich die App noch in der Beta-Phase befindet.\n\n**Wählen Sie Kdenlive für Interviews**, bei denen die Farben zwischen den Aufnahmen übereinstimmen müssen. Planen Sie Zeit ein, um die Bedienfelder kennenzulernen und Python einzurichten, wenn Sie automatische Untertitel verwenden möchten.\n\n**Wählen Sie Shotcut für einfache Bearbeitungen auf einem älteren Laptop.** Testen Sie einen Clip mit den Effekten, die Sie verwenden möchten, bevor Sie sich an ein ganzes Projekt machen.\n\n**Wählen Sie FilmCraft, wenn Sie das Layout von Premiere Pro kennen und kurze Videos erstellen.** Verlassen Sie sich vorerst nicht auf FilmCraft für Timelines aus anderen Editoren, da Clips und Titel fehlen können."
+      "h": "b8b6b30459e0",
+      "t": "**Bleibe bei CapCut, wenn du auf einem iPhone bearbeitest oder Videos rund um seine Handy-Vorlagen baust.** Bezahlte Pro-Werkzeuge können während der Bearbeitung hinzugefügt werden und blockieren den Export, bis sie entfernt oder aufgewertet werden.\n\n**Wechsle zu Concat für untertitelte Kurzvideos.** Es verwandelt Sprache auf deinem eigenen Gerät in gestaltete Titel, auch wenn es noch eine Beta mit kurzer Veröffentlichungs-Historie ist.\n\n**Wähle Kdenlive für Interviews**, bei denen die Farbe zwischen Aufnahmen übereinstimmen muss. Rezensenten vermerken zunächst eine Lernkurve, und automatische Untertitel brauchen Python plus ein Sprachmodell.\n\n**Wähle Shotcut für einfache Bearbeitungen auf einem älteren Laptop.** Manche Rezensenten melden Stottern nach dem Hinzufügen von Text und gelegentliche Einfrierungen oder Abstürze.\n\n**Wähle FilmCraft, wenn du das Layout von Premiere Pro kennst und kurze Videos machst.** Verlasse dich noch nicht auf Zeitleisten aus anderen Editoren, weil Clips und Titel verlorengehen können."
     },
     "cmp:capcut:method": {
       "h": "db367acee5e8",
@@ -753,8 +753,8 @@
       "t": "Concat animiert Skalierung und horizontale Position, um einen Fotozuschnitt zu verändern, während die Aufnahme läuft."
     },
     "cmp:capcut:row:ramps.note": {
-      "h": "9bafea1593f0",
-      "t": "Die Geschwindigkeitskurve Hero von Concat verkürzt die Sprachaufnahme und verschiebt die Untertitel mit. Die Kurve Montage verkürzt einen Clip und kann vor dem nächsten eine Lücke lassen. Prüfen Sie daher nach einer Geschwindigkeitsänderung den nächsten Schnitt. Als wir in FilmCraft einen Clip so einstellten, dass er allmählich langsamer wird, lief er mit normaler Geschwindigkeit."
+      "h": "e8b5d4b673a2",
+      "t": "Die Hero-Geschwindigkeitskurve von Concat verkürzt Erzählung und verschiebt Untertitel mit ihr, während die Montage-Kurve einen Clip verkürzt und vor dem nächsten eine Lücke hinterlassen kann. Als wir einen Clip in FilmCraft auf allmähliches Verlangsamen einstellten, spielte er in normaler Geschwindigkeit ab."
     },
     "cmp:capcut:row:color.note": {
       "h": "8dfaf41fe184",
@@ -773,8 +773,8 @@
       "t": "Kdenlive wandelt Sprache in Text um, aber wir fanden weder im Handbuch noch im Quellcode ein Werkzeug für die umgekehrte Umwandlung."
     },
     "cmp:capcut:row:srt.note": {
-      "h": "6852d2633294",
-      "t": "CapCut importiert SRT-Dateien nur auf dem Desktop und im Web. Concat importiert und retimt Untertitel und exportiert korrigierte Untertitel. Nicht verwendete Zeilen müssen vor dem Export entfernt werden. Ist eine Untertiteldatei länger als das Video, erscheinen am Ende Untertitel auf schwarzem Hintergrund. FilmCraft importiert Untertitel und speichert sie in einer neuen SRT-Datei."
+      "h": "b6dcfb8a3ce6",
+      "t": "CapCut importiert SRT-Dateien nur auf Desktop und Web, während FilmCraft Untertitel importiert und sie in einer neuen SRT-Datei speichert. Concat importiert, passt den Zeitpunkt an und exportiert SRT-Dateien, auch wenn Zeilen hinter der letzten Aufnahme im Export über einen schwarzen Bildschirm spielen."
     },
     "cmp:capcut:row:exchange.note": {
       "h": "31daabadf69d",
@@ -961,8 +961,8 @@
       "t": "Kann ich meine CapCut-Projekte in einem anderen Editor öffnen?"
     },
     "cmp:capcut:qa[2][1]": {
-      "h": "4e66dc9365b4",
-      "t": "**Nur in Concat und nur für den einfachen Schnitt.** Wählen Sie „Open project“ und dann den Projektordner selbst aus.\n\nEffekte, Filter, Übergänge, Sticker, Keyframes und Masken fehlen, und wir haben keine Möglichkeit gefunden, eine bearbeitbare Zeitleiste zurückzusenden. Bewahren Sie das Original auf."
+      "h": "460e1b75455c",
+      "t": "**Nur in Concat, und nur der einfache Schnitt.** Wähle „Open project“ und wähle den Projektordner selbst aus.\n\nEffekte, Filter, Übergänge, Sticker, Keyframes und Masken werden weggelassen, und wir fanden keinen Weg, eine bearbeitbare Zeitleiste zurückzusenden."
     },
     "cmp:capcut:qa[2][2]": {
       "h": "ca3f34db12d3",
@@ -985,8 +985,8 @@
       "t": "Kann ich CapCuts Musik anderswo in meinen Videos verwenden?"
     },
     "cmp:capcut:qa[4][1]": {
-      "h": "9d358da01b32",
-      "t": "**Prüfen Sie die Lizenz, bevor Sie die Musik übernehmen.** Die US-Nutzungsbedingungen von CapCut beschränken die Nutzung standardmäßiger Sounds auf private, nicht kommerzielle Zwecke.\n\nFür kommerzielle Videos gilt die Lizenz für „Commercial Sounds“ auf CapCut, TikTok und TikTok for Business. Für andere Plattformen, einschließlich YouTube, benötigen Sie eine separate Genehmigung."
+      "h": "a1718799df4f",
+      "t": "**Nicht frei für kommerzielle Videos außerhalb von TikTok.** Die US-Bedingungen von CapCut beschränken Standard Sounds auf persönlichen, nichtkommerziellen Gebrauch.\n\nDie Lizenz für Commercial Sounds deckt CapCut, TikTok und TikTok for Business ab; andere Plattformen, darunter YouTube, brauchen eine gesonderte Erlaubnis."
     },
     "cmp:capcut:qa[4][2]": {
       "h": "cd45bdd17c1f",

@@ -161,8 +161,8 @@
       "t": "**تنتقل عادات Designer الخاصة بك إليه.** يصف دليل MaterialCraft كيفية البحث عن كتلة ووصلها وضبطها في لوحة على اليمين."
     },
     "alt:substance-3d-designer:app:materialcraft.bad": {
-      "h": "70c15fa08204",
-      "t": "**جرّب النمط بالحجم الكامل قبل استخدامه كأساس لعملك.** قد لا تنجح كتلة تبدو جيدة في المعاينة عندما تحتاج إلى نسيج أكثر تفصيلًا."
+      "h": "3b1718346e8b",
+      "t": "**تفشل بعض الكتل عند دقات أعلى.** يمكن لنمط يعاين جيدا عند حجم صغير أن يتوقف بخطأ عندما ترفع الدقة."
     },
     "alt:substance-3d-designer:app:materialcraft.slides[0].alt": {
       "h": "58ef3c1b6bab",
@@ -181,8 +181,8 @@
       "t": "مادة بلاطة خضراء مزججة على كرة معاينة، مُصيّرة في MaterialCraft"
     },
     "alt:substance-3d-designer:app:materialcraft.rev.intro": {
-      "h": "a2527d92882b",
-      "t": "احتفظ بنسخة احتياطية من مشاريع Designer. فقد يفقد الملف تعديلاتك عند إعادته، حتى لو أمكن فتحه."
+      "h": "4e18f5cb339a",
+      "t": "حتى مشروع Designer يفتح في MaterialCraft يمكن أن يفقد تعديلاتك ويحظر الاتصالات في طريق العودة."
     },
     "alt:substance-3d-designer:app:materialcraft.rev.good[0]": {
       "h": "5ee48c1623d9",
@@ -201,8 +201,8 @@
       "t": "**بعض الضوضاء الجاهزة تتعطل عند أحجام أكبر.** قد يفشل نمط يبدو صحيحًا في معاينة صغيرة عندما تزيد الدقة."
     },
     "alt:substance-3d-designer:app:materialcraft.rev.bad[1]": {
-      "h": "783da9306930",
-      "t": "**تُظهر صفحة المشروع مكتبة أقدم.** تحقق من القائمة الحالية قبل الاعتماد على مادة معينة."
+      "h": "c46582aafe22",
+      "t": "**تعرض صفحة المشروع مكتبة أقدم.** لم يواكب سردها المجموعة الحالية من المواد."
     },
     "alt:substance-3d-designer:app:materialcraft.rev.q[0].text": {
       "h": "081c4f63b2c1",
@@ -253,16 +253,16 @@
       "t": "هل يمكنني إحضار مشاريع Designer الخاصة بي؟"
     },
     "alt:substance-3d-designer:compat.body": {
-      "h": "786ef481f616",
-      "t": "**اعمل على نسخة واحتفظ بملف SBS الأصلي مع مجلد موارده.** تحقق من دقة نسيج الصورة عند إعادة فتح مشروع في Designer، إذ يستطيع MaterialCraft حفظ حجم افتراضي أعلى من الأصل."
+      "h": "7bd6f33e0d15",
+      "t": "**يمكن لـ MaterialCraft أن يرفع دقة النسيج المحفوظة.** عادت نسختان من نسخنا إلى Designer بتفاصيل أدق لأن MaterialCraft حفظ 1024 بكسل حيث لم تضبط الأصول حجما (يستخدم Designer افتراضيا 256 بكسل)."
     },
     "alt:substance-3d-designer:compat.evidence": {
       "h": "681317bd2c7b",
       "t": "Adobe حول ملفات SBSAR"
     },
     "alt:substance-3d-designer:compat.table.takeaway": {
-      "h": "130a4d9cedab",
-      "t": "**جرّب نسخة واحدة في التطبيق الجديد ثم أعدها** قبل نقل مكتبة كاملة."
+      "h": "26ab3c2b2e6f",
+      "t": "**4 فقط من 12 مشروع Designer عادت من MaterialCraft بمظهر صحيح.** فقد خمسة تعديلات واتصالات كتل، ولا يفتح Material Maker ملفات SBS."
     },
     "alt:substance-3d-designer:compat.table.col[0]": {
       "h": "d10f2545fa08",
@@ -349,8 +349,8 @@
       "t": "يضم MaterialCraft معظم الأدوات اليومية ومكتبة كبيرة. **تنقل ملفات SBSAR من Designer أشرطة التمرير إلى تطبيقات أخرى.** ويضم Material Maker معظم أدوات الإنشاء أيضًا، لكن SBS ليس ضمن أنواع الملفات التي يذكرها للمشاريع."
     },
     "cmp:substance-3d-designer:takeaway": {
-      "h": "12b67fef1e2c",
-      "t": "**ابقَ مع Substance 3D Designer إذا كان أشخاص آخرون يعدلون موادك** في Painter عبر ملفات SBSAR، أو إذا كنت تعتمد على مكتبته.\n\n**انظر إلى Material Maker إذا كنت تصنع مواد للألعاب** ‏(Unity أو Unreal أو Godot) وليس لديك مشاريع Designer تنقلها معك. احفظ كثيرًا في البداية: تعطل مرة واحدة أثناء عملنا، رغم أن إعادة فتح المشروع نجحت.\n\n**جرب MaterialCraft إذا أردت بناء مواد في تخطيط يشبه Designer** وتحتاج الصور المنتهية فقط."
+      "h": "58fb405db16d",
+      "t": "**ابق مع Substance 3D Designer إذا كان أشخاص آخرون يعدلون موادك** في Painter عبر ملفات SBSAR، أو إذا اعتمدت على مكتبته.\n\n**انظر إلى Material Maker إذا كنت تصنع مواد للألعاب** (Unity أو Unreal أو Godot) وليس لديك مشاريع Designer تنقلها. تعطل مرة واحدة قبل أن يعمل عند إعادة المحاولة.\n\n**جرب MaterialCraft إذا أردت بناء مواد في تخطيط مثل Designer** وتحتاج فقط الصور المنتهية."
     },
     "cmp:substance-3d-designer:method": {
       "h": "55ccc6622471",
@@ -365,8 +365,8 @@
       "t": "تعرض التطبيقات الثلاثة كلها المادة على نموذج أثناء العمل. أعادت إعادة فتح مشروع Material Maker واحد على Linux لون النموذج ورديًا بينما بقيت الصورة المسطحة صحيحة. لا نعرف لماذا."
     },
     "cmp:substance-3d-designer:row:sbs-projects.note": {
-      "h": "5c04a88dd4c3",
-      "t": "اعمل على نسخة واحتفظ بالأصل. فُتحت مشاريع Designer الـ12 كلها في MaterialCraft، وعادت 7 إلى Designer مع بقاء تعديلاتها سليمة، وطابقت 4 المظهر الأصلي. لا يعد صانعو MaterialCraft بأن كل تغيير يمكن أن يعود. SBS ليس واحدًا من أنواع المشاريع التي يسردها Material Maker."
+      "h": "0fb8a6b9cf73",
+      "t": "فتحت مشاريع Designer الـ 12 كلها في MaterialCraft، وعادت 7 إلى Designer مع بقاء التعديلات سليمة، وطابق 4 الشكل الأصلي (فقد خمسة تعديلات واتصالات كتل). لا يعد صانعو MaterialCraft بأن كل تغيير يمكن أن يعود. SBS ليست من أنواع المشاريع التي يسردها Material Maker."
     },
     "cmp:substance-3d-designer:row:ready-made-blocks.note": {
       "h": "eea2da0ace02",

@@ -141,8 +141,8 @@ export const loomAlternatives: AlternativesGuide = {
           "**Bring over a public Loom video.** Clips saves a copy when Loom offers a downloadable MP4, and otherwise uses Loom’s player. We haven’t tried an import.",
         ],
         bad: [
-          "**Storage can cost extra.** You can connect Builder.io, which has a free tier, or use your own S3-compatible storage. Check what you’ll pay as your library grows.",
-          "**New recordings are public by default.** Anyone with the link can watch unless you or an admin change the setting, so check before you send it.",
+          "**Storage can cost extra as your library grows.** You can connect Builder.io, which has a free tier, or use your own S3-compatible storage.",
+          "**New recordings are public by default.** Anyone with the link can watch unless you or an admin change the setting.",
         ],
         quotes: [
           {
@@ -174,7 +174,7 @@ export const loomAlternatives: AlternativesGuide = {
           },
           {
             q: "How can I tell if I have my own copy of a Loom video?",
-            a: "**If the Clips editor doesn’t show, the video still plays from Loom.** Keep the original in Loom in that case.\n\nWe haven’t tried an import ourselves.",
+            a: "**If the Clips editor doesn’t show, the video still plays from Loom.** We haven’t tried an import ourselves.",
             sources: [
               [
                 "How Clips imports from Loom",
@@ -207,7 +207,7 @@ export const loomAlternatives: AlternativesGuide = {
   compatibility: {
     heading: "Will your Loom videos open in Cap or Clips?",
     table: {
-      takeaway: "Keep the original in Loom **until you’ve checked the copy**.",
+      takeaway: "**Clips can only embed a Loom video when Loom offers no MP4.**",
       columns: [
         "Bring Loom videos in",
         "Where videos are kept",
@@ -234,7 +234,7 @@ export const loomAlternatives: AlternativesGuide = {
       caption:
         "Clips and Cap both opened ordinary MP4 recordings from Microsoft’s VS Code documentation. We didn’t test either app’s Loom importer.",
     },
-    body: "**Check the copy before you cancel Loom.** Play the moved video and try a trim.\n\nIf it still plays from Loom, you don’t have your own copy yet. Cap’s Loom importer needs Cap Pro.\n\nClips needs a server with storage you connect.",
+    body: "**A video that still plays from Loom is not your own copy yet.** Cap’s Loom importer needs Cap Pro.\n\nClips needs a server with storage you connect.",
     evidence: {
       label: "Cap’s guide to moving from Loom",
       href: "https://cap.so/docs/migrating-to-cap",

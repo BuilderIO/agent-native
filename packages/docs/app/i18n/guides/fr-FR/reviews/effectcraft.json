@@ -29,8 +29,8 @@
       "t": "**Il convient aux titres animés et aux graphismes en calques**, avec des images clés pour caler chaque calque."
     },
     "rev:effectcraft:snag": {
-      "h": "5fbf8daaef78",
-      "t": "**Prévoyez beaucoup de mémoire pour les rendus longs.** Sans carte graphique, un film d’une minute a utilisé jusqu’à environ 8 GB, ce qui laisse peu de place aux autres applications sur un ordinateur portable de 8 GB."
+      "h": "282c7fa5e1cd",
+      "t": "**Les longs rendus demandent beaucoup de mémoire.** Sans carte graphique, un film d'une minute a utilisé environ 8 GB au maximum, ce qui laisse peu de place pour d'autres applications sur un ordinateur portable de 8 GB."
     },
     "rev:effectcraft:comparison": {
       "h": "5697d03daef4",
@@ -69,8 +69,8 @@
       "t": "**Un titre peut conserver son fond transparent.** Les exports ProRes 4444 depuis la ligne de commande peuvent rester transparents par-dessus un autre clip, même si nous ne l'avons pas essayé dans l'édition que Get installe."
     },
     "rev:effectcraft:v.bad[0]": {
-      "h": "099b87de96bd",
-      "t": "**L'export MP4 a échoué.** L'export H.264 a échoué à chaque essai dans l'édition que Get installe ; ProRes a fonctionné, prévoyez donc en conséquence."
+      "h": "fc09fcd6b6dc",
+      "t": "**L'export MP4 a échoué.** L'export H.264 a échoué à chaque essai dans l'édition que Get installe ; ProRes a fonctionné, même s'il crée des fichiers beaucoup plus gros."
     },
     "rev:effectcraft:v.bad[1]": {
       "h": "a0649cde7dc2",
@@ -153,8 +153,8 @@
       "t": "EffectCraft permet-il d’échanger des projets avec After Effects ?"
     },
     "rev:effectcraft:compat.body": {
-      "h": "82739a9fa65f",
-      "t": "**Si After Effects affiche des barres de couleur, essayez de placer les clips dans le même dossier que le projet.** Cela a rétabli la vidéo dans le seul projet où nous avons essayé cette solution.\n\nLes titres Arial peuvent sembler légèrement plus larges dans EffectCraft que dans After Effects, mais les fichiers enregistrés ont conservé Arial."
+      "h": "6a8df2a0d3f7",
+      "t": "**Si After Effects affiche des barres de couleur, placer les clips dans le même dossier que le projet peut aider.** Cela a ramené la vidéo dans le seul projet que nous avons essayé.\n\nLes titres Arial peuvent sembler légèrement plus larges dans EffectCraft que dans After Effects, mais les fichiers enregistrés ont conservé Arial."
     },
     "rev:effectcraft:compat.evidence": {
       "h": "115f27adba93",
@@ -165,8 +165,8 @@
       "t": "Ce que vous apportez"
     },
     "rev:effectcraft:compat.table.takeaway": {
-      "h": "be7056e78d0f",
-      "t": "Laissez les clips manquants tels quels pour modifier uniquement un titre, puis vérifiez d’abord la copie enregistrée dans After Effects."
+      "h": "672ba400674e",
+      "t": "Relier à nouveau les clips manquants et enregistrer a cassé la vidéo dans nos 20 projets ; laisser les clips manquants tranquilles pour une modification limitée aux titres a conservé la vidéo intacte."
     },
     "rev:effectcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -221,8 +221,8 @@
       "t": "**Une petite modification de titre est plus sûre.** Lorsque nous n'avons modifié qu'un titre et une image clé en laissant les clips manquants tranquilles, After Effects a continué d'afficher toutes les vidéos."
     },
     "rev:effectcraft:story:back-to-after-effects.b[2].t[0]": {
-      "h": "2c0b9eb9252f",
-      "t": "**EffectCraft liste ce que la copie va omettre ou modifier**, lisez donc cette liste avant d'exporter. Pour ce film, il cite deux effets et 12 calques de texte."
+      "h": "e957ecb57ac7",
+      "t": "**EffectCraft indique ce que la copie omettra ou modifiera avant l'export.** Pour ce film, il a nommé deux effets et 12 calques de texte."
     },
     "rev:effectcraft:story:back-to-after-effects.b[3].t[0]": {
       "h": "9f419f3f1b5a",
@@ -289,8 +289,8 @@
       "t": "**Oui, et il existe une scène d'exemple pour démarrer.** Un titre se tient parmi des panneaux plats, et les lumières leur font toutes projeter des ombres. La caméra, les lumières et chaque panneau ont leur propre ligne dans la timeline."
     },
     "rev:effectcraft:story:three-d.b[1].t[0]": {
-      "h": "fa2930d92692",
-      "t": "Ouvrez l'exemple et déplacez la caméra avant de planifier votre propre scène. Nous n'en avons pas construit une de zéro."
+      "h": "7beaadba0fb6",
+      "t": "Nous n'avons exploré que la scène d'exemple et n'avons pas construit de scène 3D à partir de zéro."
     },
     "rev:effectcraft:story:three-d.credit[0]": {
       "h": "c707ee4ecc24",
@@ -345,8 +345,8 @@
       "t": "EffectCraft est-il vraiment gratuit ?"
     },
     "rev:effectcraft:qa[0][1]": {
-      "h": "796fecd67bb1",
-      "t": "**Oui.** EffectCraft est open source.\n\nSes créateurs le qualifient de version alpha. Essayez-le sur un projet personnel avant de lui confier un travail avec une échéance."
+      "h": "a93a2694ef80",
+      "t": "**Oui.** EffectCraft est open source.\n\nSes créateurs la décrivent comme une version alpha et ne la recommandent pas encore pour du travail client ou des délais serrés."
     },
     "rev:effectcraft:qa[0][2]": {
       "h": "c908845869b0",
@@ -357,8 +357,8 @@
       "t": "EffectCraft fonctionne-t-il dans un navigateur ?"
     },
     "rev:effectcraft:qa[1][1]": {
-      "h": "d4fa376dd798",
-      "t": "**Oui. La version installée par Get est celle qui fonctionne dans le navigateur.** Vérifiez les formats dont vous avez besoin avant de commencer un projet plus long."
+      "h": "7123e8b8105d",
+      "t": "**Oui. L'édition navigateur est celle que Get installe.** L'export MP4 H.264 a échoué à chaque essai, tandis que ProRes a fonctionné."
     },
     "rev:effectcraft:qa[1][2]": {
       "h": "0b40b9281ccb",
@@ -369,8 +369,8 @@
       "t": "Mes expressions After Effects fonctionneront-elles toujours ?"
     },
     "rev:effectcraft:qa[2][1]": {
-      "h": "d39abd21ec4a",
-      "t": "**Beaucoup devraient fonctionner, mais vérifiez-les une par une.** EffectCraft exécute des expressions JavaScript comme wiggle et loopOut.\n\nLa première expression wiggle d’un utilisateur a quand même cassé un calque. EffectCraft l’a signalé, et l’utilisateur a dû la réécrire."
+      "h": "0ef1af72ed22",
+      "t": "**Beaucoup devraient fonctionner, même si certains peuvent casser un calque.** EffectCraft exécute des expressions JavaScript telles que wiggle et loopOut.\n\nLe premier wiggle d'un évaluateur a cassé un calque ; EffectCraft l'a signalé, et il a dû le réécrire."
     },
     "rev:effectcraft:qa[2][2]": {
       "h": "ba94591c8442",
@@ -405,8 +405,8 @@
       "t": "EffectCraft propose Easy Ease et un Graph Editor pour façonner la vitesse d’un mouvement."
     },
     "rev:effectcraft:note:expressions": {
-      "h": "1bf4bef5af69",
-      "t": "EffectCraft prend en charge les expressions JavaScript comme wiggle et loopOut. Vérifiez le résultat sur chaque calque."
+      "h": "16aa64fab317",
+      "t": "EffectCraft prend en charge des expressions JavaScript telles que wiggle et loopOut, même si le premier wiggle d'un évaluateur a cassé un calque et a dû être réécrit."
     },
     "rev:effectcraft:note:cameras": {
       "h": "8bc8aa9156c8",
@@ -459,14 +459,6 @@
     "orig:after-effects:slides[1].alt": {
       "h": "8e04af012eb0",
       "t": "Un graphique des heures de lumière du jour dans After Effects, avec l’Éditeur de graphiques ouvert en dessous"
-    },
-    "gr:reviews/effectcraft:Adobe After Effects:Development.s": {
-      "h": "18116431e81a",
-      "t": "Nous avons confirmé des mises à jour d’After Effects dans cinq mois : janvier, avril, juin, septembre et novembre 2026. Nous n’avons pas trouvé de dates de sortie pour les sept autres."
-    },
-    "gr:reviews/effectcraft:Adobe After Effects:Development.st": {
-      "h": "5f1009f86533",
-      "t": "Aucune donnée publique"
     },
     "rev:effectcraft:note:keyframes": {
       "h": "061fa94db4cd",

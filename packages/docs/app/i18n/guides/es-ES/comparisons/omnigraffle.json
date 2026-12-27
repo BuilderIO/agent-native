@@ -165,8 +165,8 @@
       "t": "**No hay escala de dibujo ni acabados formales.** No tienes reglas ni unidades reales para los planos, y un usuario advierte que su aspecto de boceto parece poco profesional en diagramas para clientes."
     },
     "alt:omnigraffle:app:excalidraw.rev.bad[1]": {
-      "h": "1dfc25dec9ca",
-      "t": "**Los dibujos existentes de OmniGraffle no se transfieren.** Excalidraw no puede abrir archivos de OmniGraffle, y un SVG exportado llega como una única imagen plana no editable."
+      "h": "d55917223d36",
+      "t": "**Los dibujos existentes de OmniGraffle no se trasladan.** Excalidraw no puede abrir archivos de OmniGraffle, y un SVG exportado puede llegar como una sola imagen plana no editable (el nuestro llegó así)."
     },
     "alt:omnigraffle:app:excalidraw.rev.bad[2]": {
       "h": "201f01b76c3d",
@@ -305,8 +305,8 @@
       "t": "**No puedes arrastrar una línea para apartarla.** Los diagramas de flujo pueden acabar con rodeos largos, y tus únicos controles son el estilo DOT o cambiar los diseños."
     },
     "alt:omnigraffle:app:graphviz.rev.bad[2]": {
-      "h": "42f8c0ba161e",
-      "t": "**Las redes muy grandes pueden fallar en el navegador.** Un usuario contó que un diagrama grande falló en el editor web, así que pruebe primero con una parte."
+      "h": "0aeb1cf416fb",
+      "t": "**Las redes muy grandes pueden fallar en el navegador.** Un usuario reportó que un diagrama grande fallaba en el editor web."
     },
     "alt:omnigraffle:app:graphviz.rev.q[0].text": {
       "h": "c3f1a2e4d8e7",
@@ -397,8 +397,8 @@
       "t": "No puede abrir archivos de OmniGraffle"
     },
     "alt:omnigraffle:compat.table.row[0].c[1]": {
-      "h": "26dc4727d649",
-      "t": "El SVG se abre como una única imagen plana"
+      "h": "2055b6e8c2d9",
+      "t": "El SVG puede abrirse como una sola imagen plana"
     },
     "alt:omnigraffle:compat.table.row[0].c[2]": {
       "h": "3eebd3a6af4f",

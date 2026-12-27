@@ -7,7 +7,7 @@
     },
     "alt:granola:overview": {
       "h": "c84353044b5e",
-      "t": "Probieren Sie zuerst Meetily aus. **Seine erste Zusammenfassung hatte bei jedem unserer Durchläufe mit dem erfundenen Anruf jede Arbeit und jede endgültige Deadline richtig**, auch wenn sie auch Details hinzufügte, die niemand gesagt hatte.\n\nYogurt hat die höchste Note, weil es mehr Funktionen bietet. Die Noten zählen nicht, wie gut jede App unserem Anruf gefolgt ist, lesen Sie also auch den Abschnitt zu jeder App. Bleiben Sie bei Granola, wenn Sie Notizen auf Ihrem Telefon machen."
+      "t": "Probieren Sie zuerst Meetily aus. **Die erste Zusammenfassung hat bei jedem Durchlauf mit unserem erfundenen Anruf jede Aufgabe und jede endgültige Frist richtig erfasst**, auch wenn sie Details hinzufügte, die niemand gesagt hatte.\n\nYogurt hat die beste Note, weil es mehr Funktionen bietet. Wie genau jede App das Gespräch erfasst hat, fließt nicht in die Noten ein; lesen Sie also auch den Abschnitt zu jeder App. Bleiben Sie bei Granola, wenn Sie Notizen auf Ihrem Smartphone machen."
     },
     "alt:granola:orig.intro": {
       "h": "718bf460b8b1",
@@ -78,16 +78,16 @@
       "t": "Aus dem ersten von drei Live-Anrufen unter Linux. Alle nächsten Schritte sind korrekt."
     },
     "alt:granola:app:yogurt.slides[1].alt": {
-      "h": "a84d7c760ce6",
-      "t": "Yogurts Transkript des erfundenen Anrufs, mit den Zeilen eines Sprechers rechts und denen des anderen links unter Them"
+      "h": "f0f3a25f1ea7",
+      "t": "Nahaufnahme von Yogurts Zusammenfassung. Nächste Schritte: John testet das Buchungsformular bis Freitag, 15. Januar, Sam sendet die Fotolizenzen bis Dienstag, 12. Januar, und Priya schreibt die Einführungs-E-Mail bis Donnerstag, 14. Januar"
     },
     "alt:granola:app:yogurt.slides[1].caption": {
-      "h": "fa51e181af47",
-      "t": "Ihre eigenen Zeilen sitzen rechts. Die andere Person ist Them."
+      "h": "a94b817e4ef8",
+      "t": "Yogurt wies jeder Aufgabe nach unserem ersten Anruf unter Linux eine verantwortliche Person und ein Datum zu. Die beiden nächsten Zusammenfassungen enthielten Fehler."
     },
     "alt:granola:app:yogurt.slides[2].alt": {
-      "h": "4494dbf9daac",
-      "t": "Eine Yogurt-Besprechung während der Aufnahme, mit der eingetippten Notiz „ask Priya about the old logo“ unter My notes"
+      "h": "a84d7c760ce6",
+      "t": "Yogurts Transkript des erfundenen Anrufs, mit den Zeilen eines Sprechers rechts und denen des anderen links unter Them"
     },
     "alt:granola:app:yogurt.rev.intro": {
       "h": "626de31c07af",
@@ -127,7 +127,7 @@
     },
     "alt:granola:app:yogurt.rev.bad[5]": {
       "h": "b07568be962e",
-      "t": "**Der erste Start ist ein großer Download.** Auf unserem Mac mit 16 GB Arbeitsspeicher lud Yogurt 0.3.126 vor unserer Antwort auf die erste Einrichtungsfrage 6.8 GB Modelle herunter. Für einen Apple-Silicon-Mac mit 48 GB und standardmäßigen englischen Einstellungen schätzen wir aus seinem Einrichtungscode etwa 21 GB, einschließlich eines Modell-Upgrades. Auf unserem Linux-Computer mit 60 GB Arbeitsspeicher belegten die Modelle anfangs 19 GB Speicher, dann 14 GB."
+      "t": "**Der erste Start erfordert einen großen Download.** Auf unserem Mac mit 16 GB Arbeitsspeicher lud Yogurt 0.3.126 6,8 GB an Modellen herunter, bevor wir die erste Einrichtungsfrage beantworteten. Für einen Mac mit Apple Silicon, 48 GB Arbeitsspeicher und standardmäßigen englischen Einstellungen schätzen wir anhand des Einrichtungscodes etwa 21 GB, einschließlich eines Modell-Upgrades. Auf unserem Linux-Computer mit 60 GB Arbeitsspeicher belegten die Modelle auf dem Datenträger zunächst 19 GB Speicherplatz und danach 14 GB."
     },
     "alt:granola:app:yogurt.rev.q[0].text": {
       "h": "f06763b9ea18",
@@ -676,6 +676,14 @@
     "gr:alternatives/granola:Yogurt:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "Zu wenige Berichte"
+    },
+    "alt:granola:app:yogurt.slides[2].caption": {
+      "h": "fa51e181af47",
+      "t": "Ihre eigenen Zeilen sitzen rechts. Die andere Person ist Them."
+    },
+    "alt:granola:app:yogurt.slides[3].alt": {
+      "h": "4494dbf9daac",
+      "t": "Eine Yogurt-Besprechung während der Aufnahme, mit der eingetippten Notiz „ask Priya about the old logo“ unter My notes"
     }
   }
 }

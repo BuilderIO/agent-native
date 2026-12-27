@@ -49,16 +49,16 @@
       "t": "**GridCraft 支持公式、筛选器、图表和数据透视表，适合由您自行管理的工作簿。**如果您每周用 Power Query 刷新数据、与同事实时协作编辑，或运行 Excel 宏，请继续使用 Excel。"
     },
     "rev:gridcraft:takeaway": {
-      "h": "7e37ce624e12",
-      "t": "**如果您自己管理电子表格，可以选择 GridCraft。**试着复制您最大的工作簿，并在 Excel 中检查数据和布局是否保持不变。\n\n**如果要共享报告，请继续使用 Excel**，尤其是同事会用 Power Query 刷新数据、运行宏或共同编辑同一文件时。LibreOffice Calc 支持部分 Excel 宏，但 GridCraft 的布局与 Excel 更接近。"
+      "h": "f181357f310e",
+      "t": "**如果你自己管理电子表格，可以选择 GridCraft。** 大文件可能无法打开，布局在 Excel 里也可能变化。\n\n**如果是多人共享的报表，请继续使用 Excel**，尤其是同事需要用 Power Query 刷新数据、运行宏或共同编辑同一文件时。LibreOffice Calc 支持部分 Excel 宏，但 GridCraft 的布局更接近 Excel。"
     },
     "rev:gridcraft:feedback": {
       "h": "cf585d6ccc5b",
       "t": "GridCraft 的用户反馈来源列在其用户报告中。我们不计入漏洞报告和开发者自己的 Reddit 社区，因为这两类来源各自都有倾向性。"
     },
     "rev:gridcraft:activity": {
-      "h": "6e9d2131b70f",
-      "t": "GridCraft 于 2026 年 10 月首次发布。**在重要工作期间更新前，请查看发行说明**。"
+      "h": "763dd3c5f477",
+      "t": "GridCraft 于 2026 年 10 月首次发布。"
     },
     "rev:gridcraft:desc": {
       "h": "c3a6bae4d909",
@@ -89,8 +89,8 @@
       "t": "**删除筛选后的行可能会丢失数据。** GridCraft 的开发者表示，隐藏的行也会一起删除。筛选开启时请不要删除行。"
     },
     "rev:gridcraft:v.bad[1]": {
-      "h": "0e238dd917e7",
-      "t": "**请在 Excel 中检查保存的副本。** 大多数工作簿外观改变了，尽管编辑保留了下来。一位用户甚至无法用 Save As 保存 CSV 文件。"
+      "h": "523105374ee9",
+      "t": "**大多数工作簿的外观都变了**，尽管编辑内容保存了下来。一位用户表示，即使使用 Save As，也无法保存 CSV 文件。"
     },
     "rev:gridcraft:v.bad[2]": {
       "h": "0e12f21870e3",
@@ -145,8 +145,8 @@
       "t": "GridCraft 和 Excel 能共用相同的文件吗？"
     },
     "rev:gridcraft:compat.body": {
-      "h": "3eb79ce9e8e3",
-      "t": "**发送文件前请在 Excel 中检查图片和筛选器。** 一人看到带图片的工作簿弹出修复提示。GridCraft 表示保存会丢弃切片器和时间线。"
+      "h": "b1dca35aa61e",
+      "t": "**保存会丢失切片器和时间线**，据 GridCraft 说明。一位用户打开带图片的工作簿时，在 Excel 里看到了修复提示。"
     },
     "rev:gridcraft:compat.evidence": {
       "h": "dab962d7769c",
@@ -157,8 +157,8 @@
       "t": "你带来的内容"
     },
     "rev:gridcraft:compat.table.takeaway": {
-      "h": "866b68619f1e",
-      "t": "请保留 Excel 原文件，并在发送前用 Excel 检查保存后的副本。"
+      "h": "b86d18b78575",
+      "t": "工作簿可能保留了你的编辑，但在 Excel 里看起来仍不一样。"
     },
     "rev:gridcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -181,8 +181,8 @@
       "t": "取决于文件格式"
     },
     "rev:gridcraft:compat.table.row[1].c[1]": {
-      "h": "22bb658a1958",
-      "t": "**请保留原始的 .xlsm 文件。**即使只改了一个单元格，保存为 .xlsx 也可能剥离其中的宏。"
+      "h": "1f101aae9012",
+      "t": "**保存为 .xlsx 会去掉所有宏**，即使你只改了一个单元格。"
     },
     "rev:gridcraft:compat.table.row[2].c[0]": {
       "h": "578e75647774",
@@ -237,8 +237,8 @@
       "t": "GridCraft 还列出了可补全一列内容的 Flash Fill，以及可根据结果反向求解的 Goal Seek。大多数缺失功能与外部数据有关，例如 STOCKHISTORY 和 WEBSERVICE。Excel 中的 Python 也无法运行。"
     },
     "rev:gridcraft:story:formulas.b[4].t[0]": {
-      "h": "2cf819de7ae9",
-      "t": "**确认日期和小数逗号设置无误后，再相信总计。**有用户报告称，GridCraft "
+      "h": "f59a0189a8f5",
+      "t": "**日期和小数逗号可能被误读。** 一位用户反映 GridCraft "
     },
     "rev:gridcraft:story:formulas.b[4].t[1]": {
       "h": "5219da002398",
@@ -269,8 +269,8 @@
       "t": "。"
     },
     "rev:gridcraft:story:macros.b[1].t[0]": {
-      "h": "22a3e6435026",
-      "t": "请保留原始的 .xlsm 文件。将我们的计算器保存为 "
+      "h": "1be6ac1d8e65",
+      "t": "把我们的计算器保存为 "
     },
     "rev:gridcraft:story:macros.b[1].t[1]": {
       "h": "5103585525ce",
@@ -281,16 +281,16 @@
       "t": " 后，其宏就会被剥离。"
     },
     "rev:gridcraft:story:macros.b[2].t[0]": {
-      "h": "204ecb577b2a",
-      "t": "如果你用宏自动编辑 .xlsm 文件，请检查宏在 Excel 中是否仍能运行。我们尚未验证它们在保存后是否运行，也未验证桌面应用是否保留它们。"
+      "h": "8a2afc08bc19",
+      "t": "GridCraft 的命令行工具在 6 个可编辑的 .xlsm 文件中保留了宏代码。我们还没有验证这些宏在 Excel 里是否还能运行，也没有验证桌面应用是否会保留它们。"
     },
     "rev:gridcraft:story:pivottables.heading": {
       "h": "759894ffa10d",
       "t": "GridCraft 能创建 PivotTable 吗？"
     },
     "rev:gridcraft:story:pivottables.b[0].t[0]": {
-      "h": "62e36c6c0280",
-      "t": "**可以，但请检查 GridCraft 如何对日期进行分组。**它可能会把日期当作金额相加，而不是按月对销售分组。"
+      "h": "0d7ba3841548",
+      "t": "**可以，但日期可能会被算进总计。** GridCraft 最初把我们的日期当作金额相加，而不是按月汇总销售额。"
     },
     "rev:gridcraft:story:pivottables.b[1].t[0]": {
       "h": "6275b74c7a81",
@@ -341,8 +341,8 @@
       "t": "。您无法向 PivotTable 添加切片器或计算项，也无法按值筛选。"
     },
     "rev:gridcraft:story:pivottables.b[6].t[0]": {
-      "h": "9c6a487b89a1",
-      "t": "**请在 Excel 中回看货币格式。**我们的数据透视表保留了总计，但美元符号丢失了。"
+      "h": "25ea3ece6556",
+      "t": "**美元符号消失了**，这是我们在 Excel 里重新打开 PivotTable 时遇到的。总计数字保持不变。"
     },
     "rev:gridcraft:story:pivottables.b[7].t[0]": {
       "h": "c5388903b2b6",
@@ -393,8 +393,8 @@
       "t": "GridCraft 能处理大型工作簿吗？"
     },
     "rev:gridcraft:story:big-files.b[0].t[0]": {
-      "h": "700a5e54d2fb",
-      "t": "**切换前，请先试用您最大的工作簿。**GridCraft 提醒，公式很多或工作表很大的文件可能会"
+      "h": "fe1427f03d38",
+      "t": "**大型工作簿可能卡住。** GridCraft 提醒，包含大量公式或大型工作表的文件可能会 "
     },
     "rev:gridcraft:story:big-files.b[0].t[1]": {
       "h": "335088a11863",
@@ -429,8 +429,8 @@
       "t": "筛选列表时，删除行安全吗？"
     },
     "rev:gridcraft:qa[0][1]": {
-      "h": "430e8ee88e3e",
-      "t": "**请先清除筛选条件。**GridCraft 的开发者称，删除选中的行时，也会删除这些行之间隐藏的行。Excel 会保留隐藏行。如果您从 GridCraft 的筛选器菜单排序，请事后检查顺序；排序有时不会生效。"
+      "h": "ae8dfb9b6b66",
+      "t": "**先清除筛选。** GridCraft 的开发方表示，它还会删除你所选行之间隐藏的行。Excel 则不会动这些行。\n\n从 GridCraft 的筛选菜单排序时，有时顺序不会改变。"
     },
     "rev:gridcraft:qa[0][2]": {
       "h": "4e0612daa54e",
@@ -477,8 +477,8 @@
       "t": "GridCraft 崩溃后会丢失工作吗？"
     },
     "rev:gridcraft:qa[4][1]": {
-      "h": "9c168171cf44",
-      "t": "**请另存一份 XLSX 副本，并检查 Downloads。**10 月，有一人因 GridCraft 未经询问就关闭而丢失了工作内容。我们没有检查崩溃后它能恢复哪些内容。"
+      "h": "ce06f8c0a58f",
+      "t": "**GridCraft 关闭时没有提示保存，导致一位用户丢失了工作成果。** 我们还没有检查它在崩溃后能恢复什么。"
     },
     "rev:gridcraft:qa[4][2]": {
       "h": "209012f27ef1",
@@ -597,16 +597,16 @@
       "t": "Excel 会实时显示每个人的更改。在 GridCraft 中，同一时间只能有一个人处理文件。"
     },
     "rev:gridcraft:note:pivottables": {
-      "h": "24880f3e1f8b",
-      "t": "两款应用都可以按月分组销售数据。在 GridCraft 中，使用总计前请确认日期已正确分组。"
+      "h": "e17c7f74209f",
+      "t": "两个应用都可以按月汇总销售额。Excel 自动对我们的日期进行了分组，而 GridCraft 需要手动分组。"
     },
     "rev:gridcraft:note:charts-that-follow-your-data": {
       "h": "0a2432b049d0",
       "t": "两者都能绘制常规图表。GridCraft 未列出添加误差线或设置坐标轴端点的选项。"
     },
     "rev:gridcraft:note:opens-and-saves-excel-files": {
-      "h": "a342bfb474f2",
-      "t": "GridCraft 可以打开和保存 XLSX 文件。发送报告前请在 Excel 中检查货币格式。我们的 PivotTable 丢失了美元符号，尽管总计保持不变。"
+      "h": "485ee6c9d486",
+      "t": "GridCraft 可以打开和保存 XLSX 文件。我们的 PivotTable 在 Excel 里丢失了美元符号，尽管总计数字保持不变。"
     },
     "rev:gridcraft:note:sorting-and-filtering": {
       "h": "49cc29b87d09",
@@ -737,8 +737,8 @@
       "t": "Excel 可让你选择区域、方向和缩放。在 Chrome 中，GridCraft 可让你打印选区、使用横向方向，并将工作表适配为一页。GridCraft 可能截断溢出到空相邻列的文字。请先加宽包含文字的列。在 Agent-Native 中，Print 会打开 PDF。请从 PDF 查看器打印。"
     },
     "rev:gridcraft:note:csv": {
-      "h": "19677e747083",
-      "t": "两者都可以将 CSV 文件按可编辑的列打开。GridCraft 会自动识别分隔符和文本编码，因此请检查列和字符是否显示正确。"
+      "h": "b93e27430cc7",
+      "t": "两者都能以可编辑的列打开 CSV 文件。GridCraft 会自动猜测分隔符和文本编码。"
     },
     "rev:gridcraft:note:tables": {
       "h": "2d2f7b40f16c",

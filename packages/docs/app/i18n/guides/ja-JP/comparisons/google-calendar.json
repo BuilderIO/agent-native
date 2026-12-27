@@ -481,8 +481,8 @@
       "t": "評価なし"
     },
     "gr:alternatives/google-calendar:Google Calendar:Development.s": {
-      "h": "61e760518cfc",
-      "t": "Google の発表だけでは、確認した各月にウェブ版 Calendar へどの更新が反映されたか分かりません。"
+      "h": "293c25568143",
+      "t": "Google Calendar の Web 更新を 7 か月で確認しました。Google の発表では、すべての展開がいつ完了したかは分かりません。"
     },
     "gr:alternatives/google-calendar:Google Calendar:Development.st": {
       "h": "5f1009f86533",
@@ -515,6 +515,14 @@
     "alt:google-calendar:heroNote": {
       "h": "a5817ea35b99",
       "t": "Agent-Native Calendar の画像は、任意の Focus Blocks Mod を使用して表示されています。組み込み機能ではありません。"
+    },
+    "alt:google-calendar:app:calendar.slides[0].alt": {
+      "h": "b1905f1a3ccb",
+      "t": "Conflict Preview Mod は、予算会議と重なる Design Critique の移動先として、最初の候補に 1 PM を表示しています。2つ目の候補は 2 PM です。"
+    },
+    "alt:google-calendar:app:calendar.slides[0].caption": {
+      "h": "83af58472a77",
+      "t": "Conflict Preview Mod を使用した画面です。"
     }
   }
 }

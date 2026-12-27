@@ -65,8 +65,8 @@
       "t": "Photoshop을 일찍 해지하면 수수료가 있나요?"
     },
     "alt:photoshop:orig.rev.qa[0].a": {
-      "h": "202c02b4793f",
-      "t": "미국 연간 요금제를 월별로 결제하는 경우, Adobe에 따르면 14일이 지난 뒤 해지하면 남은 금액의 절반을 내야 할 수 있습니다. $22.99 요금제로 3개월이 남았다면 약 $34입니다.\n\n캘리포니아와 미국 외 지역에서는 약관이 다르므로 해지를 확정하기 전에 수수료를 확인하세요."
+      "h": "19f1596c839d",
+      "t": "미국 연 요금제를 월별 결제하는 경우, Adobe는 14일이 지난 뒤에 취소하면 남은 금액의 절반을 부담할 수 있다고 말합니다. $22.99로 세 달이 남아 있으면 약 $34입니다.\n\n조건은 캘리포니아와 미국 외 지역에서는 다릅니다."
     },
     "alt:photoshop:orig.rev.qa[0].sources[0]": {
       "h": "ad19cc3e52b1",
@@ -141,12 +141,12 @@
       "t": "**누끼를 나중에 다듬을 수 있습니다.** 저장한 프로젝트의 마스크는 다시 열어도 여전히 편집할 수 있었습니다."
     },
     "alt:photoshop:app:photocraft.rev.bad[0]": {
-      "h": "cb445aa97342",
-      "t": "**자주 저장하고 원본을 보관하세요.** 사용 중 앱이 갑자기 종료된다는 보고가 있으며, 메뉴가 열릴 때까지 몇 초 기다렸다는 사용자도 있습니다."
+      "h": "564d5af29c83",
+      "t": "**사용자는 종료와 느린 메뉴를 보고합니다.** 한 사람은 메뉴가 열릴 때까지 몇 초를 기다렸습니다."
     },
     "alt:photoshop:app:photocraft.rev.bad[1]": {
-      "h": "60c0b077238f",
-      "t": "**전환하기 전에 사용하는 브러시를 시험해 보세요.** 작고 단단한 브러시로 빠르게 그었더니 선이 짧고 곧은 조각으로 끊겼습니다."
+      "h": "797221f1aee2",
+      "t": "**빠른 브러시 획이 각지게 보일 수 있습니다.** 작은 단단한 브러시로 빠르게 그린 마우스 획이 짧은 직선들로 끊겼습니다."
     },
     "alt:photoshop:app:photocraft.rev.bad[2]": {
       "h": "a2f1520a5e0c",
@@ -193,8 +193,8 @@
       "t": "Photoshop 브러시를 PhotoCraft로 가져올 수 있나요?"
     },
     "alt:photoshop:app:photocraft.rev.qa[0].a": {
-      "h": "0941e0bed831",
-      "t": "브러시 패널에서 Import Brushes를 사용하면 ABR 파일을 불러올 수 있습니다. 획을 비교해 보지는 않았으니 즐겨 쓰는 브러시부터 시험해 보세요."
+      "h": "f14be4041b57",
+      "t": "Brushes 패널의 Import Brushes로 ABR 파일을 불러올 수 있습니다. Photoshop과의 획은 비교하지 않았습니다."
     },
     "alt:photoshop:app:photocraft.rev.qa[0].sources[0]": {
       "h": "5d1da77c6790",
@@ -209,8 +209,8 @@
       "t": "PhotoCraft는 드로잉 태블릿을 지원하나요?"
     },
     "alt:photoshop:app:photocraft.rev.qa[1].a": {
-      "h": "88bd1c452a20",
-      "t": "태블릿으로 시험해 보지는 않았지만, PhotoCraft는 Mac, Windows, Linux에서 필압을 지원한다고 안내합니다. Windows에서는 호환되는 태블릿과 WinTab 활성화가 필요합니다.\n\n한 Windows 사용자는 필압이 갑자기 튄다고 보고했고, 다른 보고에서는 0.24.6에서 태블릿 버튼이 작동하지 않는다고 했습니다. 먼저 사용 중인 태블릿으로 시험해 보세요."
+      "h": "a84325712bf8",
+      "t": "태블릿은 시도하지 않았지만, PhotoCraft는 Mac, Windows와 Linux에서 압력 지원을 명시합니다. Windows에서는 기울임에 호환 태블릿과 WinTab을 활성화해야 합니다.\n\n한 Windows 사용자는 압력이 갑자기 뛰었다고 보고했고, 다른 보고서에서는 0.24.6에서 태블릿 버튼이 작동하지 않는다고 설명합니다."
     },
     "alt:photoshop:app:photocraft.rev.qa[1].sources[0]": {
       "h": "73501bcb3d0f",
@@ -273,12 +273,12 @@
       "t": "**요청한 기능이 실제로 추가됩니다.** GitHub에서 자르기와 레이어 PSD 내보내기 기능을 모두 요청했고, 지금은 둘 다 앱에 포함되어 있습니다."
     },
     "alt:photoshop:app:compositor.rev.bad[0]": {
-      "h": "cb68bf3afeba",
-      "t": "**인쇄 전에 색상과 글자를 확인하세요.** 허블 사진에서는 녹색 그림자가 노란색으로 바뀌었고, 도시 이름에서는 마지막 글자가 사라졌습니다."
+      "h": "3cae72f0a8bf",
+      "t": "**색상이 바뀌고 글자가 사라질 수 있습니다.** 저희 Hubble 사진에서는 녹색 그림자가 노란색으로 바뀌었고, 도시 이름은 화면과 내보낸 사진 모두에서 마지막 글자를 잃었습니다."
     },
     "alt:photoshop:app:compositor.rev.bad[1]": {
-      "h": "6e75c6260eec",
-      "t": "**수정을 위해 원본 프로젝트를 보관하세요.** 내보낸 PSD는 조정값을 잃고 도형이나 텍스트를 픽셀로 바꿀 수 있어, 제목을 다시 입력해야 할 수도 있습니다."
+      "h": "afaa7de36f15",
+      "t": "**PSD 내보내기는 제목을 다시 입력하게 만들 수 있습니다.** Compositor는 조정을 삭제하고 도형이나 텍스트를 픽셀로 바꿀 수 있습니다."
     },
     "alt:photoshop:app:compositor.rev.bad[2]": {
       "h": "7f47506fb417",
@@ -381,12 +381,12 @@
       "t": "**익숙한 편집 작업도 다시 배워야 할 수 있습니다.** Photoshop을 수년간 사용한 한 사용자는 GIMP에서 기본 작업을 하는 것도 여전히 어렵다고 했습니다."
     },
     "alt:photoshop:app:gimp.rev.bad[1]": {
-      "h": "17fea27961b9",
-      "t": "**Photoshop 자동화 기능이 있는지 먼저 확인하세요.** GIMP에서 Photoshop 액션이나 패널을 테스트하지 못했습니다."
+      "h": "cb77a23a6ae9",
+      "t": "**Photoshop 자동화는 미지수입니다.** GIMP에서 Photoshop 액션이나 패널을 테스트할 수 없었습니다."
     },
     "alt:photoshop:app:gimp.rev.bad[2]": {
-      "h": "26edf95486a7",
-      "t": "**원본 PSD를 보관하세요.** 레이어와 마스크는 유지됐지만 Curves 레이어는 비어 있었고, 가져오기와 내보내기 모두 텍스트가 픽셀이 됐습니다."
+      "h": "7aa63cc83a22",
+      "t": "**저희 PSD는 편집 가능한 텍스트와 Curves 조정을 잃었습니다.** 레이어와 마스크는 남아 있었지만, Curves 레이어는 비어 있었고 텍스트는 가져올 때와 내보낼 때 모두 픽셀이 됐습니다."
     },
     "alt:photoshop:app:gimp.rev.q[0].text": {
       "h": "17c19626ff0b",
@@ -413,8 +413,8 @@
       "t": "GIMP는 계속 업데이트되나요, 아니면 오래된 소프트웨어인가요?"
     },
     "alt:photoshop:app:gimp.rev.qa[1].a": {
-      "h": "97add5fc4414",
-      "t": "**GIMP는 계속 업데이트되고 있습니다.** 2026년 3.2 시리즈에는 Mac과 Windows용 수정 사항이 포함되어 있으니 사용 중인 시스템에 맞는 다운로드를 프로젝트 페이지에서 확인하세요."
+      "h": "274b02455f97",
+      "t": "**GIMP는 여전히 업데이트를 받습니다.** 2026년의 3.2 계열에는 Mac과 Windows 수정 사항이 포함됐습니다."
     },
     "alt:photoshop:app:gimp.rev.qa[1].sources[0]": {
       "h": "cf313684d75f",
@@ -457,8 +457,8 @@
       "t": "그리기와 디지털 페인팅을 하려는 경우"
     },
     "orig:photoshop:perf.summary": {
-      "h": "0e1ad4bacdb3",
-      "t": "**Compositor는 같은 Mac에서 PhotoCraft가 걸린 시간의 절반 정도에 전체 크기 PNG를 내보냈습니다.** 레이어가 있는 PSD를 열고 저장하는 시간은 양쪽 모두 차이가 반초 미만이었습니다."
+      "h": "562314cf48bf",
+      "t": "**Compositor는 같은 Mac에서 PhotoCraft가 걸린 시간의 약 절반 만에 전체 크기 PNG를 내보냈습니다.** Compositor는 레이어 PSD를 여는 것도 저장하는 것도 더 빨랐고, 작업당 절반 초 미만이었습니다."
     },
     "orig:photoshop:perf.scope": {
       "h": "548f7bbb1897",
@@ -653,8 +653,8 @@
       "t": "보고가 너무 적음"
     },
     "cmp:photoshop:trial.summary": {
-      "h": "0e1ad4bacdb3",
-      "t": "**Compositor는 같은 Mac에서 PhotoCraft가 걸린 시간의 절반 정도에 전체 크기 PNG를 내보냈습니다.** 레이어가 있는 PSD를 열고 저장하는 시간은 양쪽 모두 차이가 반초 미만이었습니다."
+      "h": "562314cf48bf",
+      "t": "**Compositor는 같은 Mac에서 PhotoCraft가 걸린 시간의 약 절반 만에 전체 크기 PNG를 내보냈습니다.** Compositor는 레이어 PSD를 여는 것도 저장하는 것도 더 빨랐고, 작업당 절반 초 미만이었습니다."
     },
     "cmp:photoshop:trial.method": {
       "h": "6d8f76062226",

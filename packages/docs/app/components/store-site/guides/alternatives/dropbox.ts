@@ -247,7 +247,7 @@ export const dropboxAlternatives: AlternativesGuide = {
           },
           {
             q: "Can Syncthing replace your backup?",
-            a: "**No, and a mistake can travel: a deletion can spread to your other devices.** Nothing like Dropbox’s 30-day restore exists until you turn on file versioning for each folder. Keep a separate backup as well.",
+            a: "**No, a deletion can spread to your other devices.** Syncthing only saves earlier copies if you turn on versioning for that folder on the receiving device.",
             sources: [
               [
                 "Syncthing’s FAQ on backups",
@@ -327,7 +327,7 @@ export const dropboxAlternatives: AlternativesGuide = {
     heading: "Can I move my files to Nextcloud, Syncthing or Google Drive?",
     table: {
       takeaway:
-        "**None of them replaces a separate backup,** so set one up on the same day you move.",
+        "**Syncing a folder doesn’t give you a separate backup.** Deletions can spread to other devices.",
       columns: [
         "Online copy and links",
         "Deleted and earlier versions",
@@ -368,7 +368,7 @@ export const dropboxAlternatives: AlternativesGuide = {
         },
       ],
     },
-    body: "**Try one folder for a week before you cancel anything.** If you share by link from Nextcloud, set a password and an end date.",
+    body: "**Nextcloud lets you limit access to a shared link** with a password and an expiration date.",
     evidence: {
       label: "Nextcloud on public link shares",
       href: "https://docs.nextcloud.com/server/latest/user_manual/en/files/sharing.html",

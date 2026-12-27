@@ -57,8 +57,8 @@
       "t": "**严格的版式要求会把你挤走。** 一人曾在 Docs 里写了学位论文的大部分，后来为了系里的格式要求改用 Word。那是 2015 年。2020 年，另一人说他们经常导出到桌面套件里排版文档。"
     },
     "alt:google-docs:orig.rev.bad[1]": {
-      "h": "b3ebee93863f",
-      "t": "**你的草稿住在 Google Drive 里。** 创建文档需要 Google Account。换到别的编辑器前先下载一份副本。"
+      "h": "0380060db8b1",
+      "t": "**你的草稿存放在 Google Drive 中。** 创建文档需要 Google Account。"
     },
     "alt:google-docs:orig.rev.bad[2]": {
       "h": "ca27f5f20712",
@@ -117,8 +117,8 @@
       "t": "如果我下载文档，它们会从 Google 消失吗？"
     },
     "alt:google-docs:orig.rev.qa[2].a": {
-      "h": "c0e4443eff65",
-      "t": "不会。下载会生成副本，原件还在原处。删任何东西之前，先确认副本能在你的新应用里打开。"
+      "h": "3a161cd82c70",
+      "t": "不会。下载会生成副本，原件仍留在原处。"
     },
     "alt:google-docs:orig.rev.qa[2].sources[0]": {
       "h": "8eef8af50958",
@@ -189,16 +189,16 @@
       "t": "**您可以根据 Zotero 文献库生成参考文献。**WordCraft 提供 APA 和 MLA 等引用格式。"
     },
     "alt:google-docs:app:wordcraft.rev.bad[0]": {
-      "h": "ea06453819b3",
-      "t": "**这是早期版本。** WordCraft 的制作者称它为 alpha。大改之前先存一份副本，尤其是在赶截止日期时。"
+      "h": "5e4b581c8777",
+      "t": "**据其开发者称，WordCraft 仍处于 alpha 阶段**。"
     },
     "alt:google-docs:app:wordcraft.rev.bad[1]": {
-      "h": "ebd7bed4b066",
-      "t": "**打印前检查分页。** 长表格让联合国预算文件在 WordCraft 的 PDF 中多了九页。"
+      "h": "56b51786fda9",
+      "t": "**长表格可能会改变分页。** 在 WordCraft 的 PDF 中，一份联合预算多出了九页。"
     },
     "alt:google-docs:app:wordcraft.rev.bad[2]": {
-      "h": "c92c4202afb8",
-      "t": "**你会失去 Docs 的两个安全网。** 两人不能在一个文档里同时输入，也没有版本历史可以回去。保存带日期的副本。"
+      "h": "3274c107b3a7",
+      "t": "**你会失去 Docs 的两个安全网。** 两人无法在同一份文档中输入，也没有版本历史可以回退。"
     },
     "alt:google-docs:app:wordcraft.rev.q[0].text": {
       "h": "3c068a6a74db",
@@ -229,8 +229,8 @@
       "t": "我写作时 WordCraft 崩溃了会怎样？"
     },
     "alt:google-docs:app:wordcraft.rev.qa[0].a": {
-      "h": "2138a13b8a34",
-      "t": "**请单独备份重要草稿。** WordCraft 桌面应用会保存恢复副本，密码保护的文件除外。我们尚未检查网页版的恢复功能。"
+      "h": "866d0f38671b",
+      "t": "WordCraft 表示其桌面应用**会保存恢复副本，但受密码保护的文件除外**。我们还没有检查网页版的恢复功能。"
     },
     "alt:google-docs:app:wordcraft.rev.qa[0].sources[0]": {
       "h": "b0b246d2efc7",
@@ -281,8 +281,8 @@
       "t": "**它能扛住几百页。** 一人整篇学位论文就是在它里面写的，另一人说在里面写小说是一种享受。改一个标题样式，每章都跟着变。"
     },
     "alt:google-docs:app:libreoffice-writer.rev.good[1]": {
-      "h": "e30d35d202a4",
-      "t": "**Writer 可以个性化批量信件。**它根据我们的名单填入了姓名和地址，但打印前请检查地址顺序。"
+      "h": "7290f55ea3d3",
+      "t": "**Writer 可以批量个性化信函。** 它按我们的名单填入了姓名和地址。"
     },
     "alt:google-docs:app:libreoffice-writer.rev.good[2]": {
       "h": "03db54a40c49",
@@ -297,8 +297,8 @@
       "t": "**在用过 Docs 之后它看起来有点挤。** 按钮小而且多。一开始要花时间找。"
     },
     "alt:google-docs:app:libreoffice-writer.rev.bad[2]": {
-      "h": "242ad22938c1",
-      "t": "**请检查校对设置。**Writer 能发现拼写错误，但漏掉了语法错误；它的帮助文档说明了如何启用 LanguageTool 进行语法检查。"
+      "h": "c3f01c4532b3",
+      "t": "Writer 检出了拼写错误，但**漏掉了语法错误**。其帮助说明了如何开启 LanguageTool 进行语法检查。"
     },
     "alt:google-docs:app:libreoffice-writer.rev.q[0].text": {
       "h": "1a4af8dce540",
@@ -405,12 +405,12 @@
       "t": "**共享不再是一键的事了。** 每个人都需要能访问同一个云服务，或者有人得照看一台服务器。在 Docs 里，你发个链接就行。"
     },
     "alt:google-docs:app:onlyoffice.rev.bad[1]": {
-      "h": "6ed51443b03d",
-      "t": "**保存后请检查图注和批注。** 图注里的词可能会黏在一起，隐藏的批注可能会失去与原文段落的关联。"
+      "h": "b03d6cf130e1",
+      "t": "**保存的文件可能会丢失图片标题中的空格。** 有些文件中，隐藏批注也失去了与正文的关联。"
     },
     "alt:google-docs:app:onlyoffice.rev.bad[2]": {
-      "h": "9d813d3c008a",
-      "t": "**有个团队丢了好几天的工作。** 他们在发现它处理某文件修订跟踪有缺陷后搬走了。合并几份草稿前先备份。"
+      "h": "6307b3710cc1",
+      "t": "**一个团队丢失了数天的工作。** 在修订模式和文件版本出问题后，他们更换了编辑器。"
     },
     "alt:google-docs:app:onlyoffice.rev.q[0].text": {
       "h": "5951a45a634f",
@@ -505,8 +505,8 @@
       "t": "**你可以离线工作。** GenOffice 说，你可以关闭助手，无需账户就能在电脑上编辑文件；只有联网助手会把文本发出去。"
     },
     "alt:google-docs:app:genoffice-docs.rev.bad[0]": {
-      "h": "55803461004b",
-      "t": "**发送 PDF 前请检查第一页。** 自动导出可能会丢掉信头或自定义的第一页。"
+      "h": "7648343f5203",
+      "t": "**自动导出 PDF 可能会丢失首页版式。** 几份联合国文档丢失了页眉或自定义首页。"
     },
     "alt:google-docs:app:genoffice-docs.rev.bad[1]": {
       "h": "fa9d508984c6",
@@ -573,8 +573,8 @@
       "t": "Google 关于下载文档的说明"
     },
     "alt:google-docs:compat.table.takeaway": {
-      "h": "c60e78dfe0e5",
-      "t": "**把文档下载为 Word 文件**，并检查副本后再删除 Google 原件。"
+      "h": "e58ffccbb179",
+      "t": "**下载 Word 文件后，原件仍留在 Google Drive 中。**"
     },
     "alt:google-docs:compat.table.caption": {
       "h": "8d6a6970f6f2",
@@ -601,8 +601,8 @@
       "t": "逐条接受或拒绝"
     },
     "alt:google-docs:compat.table.row[0].c[2]": {
-      "h": "a376be2a8f25",
-      "t": "**请保留一份 Word 副本。** 网页编辑器把我们的草稿保存为 .docx，但没有生成 PDF。"
+      "h": "0bf448d16e73",
+      "t": "**PDF 导出没有生成文件**，这是在网页编辑器中发生的。同一份草稿保存为 .docx 则成功了。"
     },
     "alt:google-docs:compat.table.row[1].c[0]": {
       "h": "e55ce6468643",
@@ -685,8 +685,8 @@
       "t": "WordCraft 能处理论文吗？"
     },
     "orig:google-docs:st:wordcraft-long-documents.body": {
-      "h": "1593308e674f",
-      "t": "**请先检查您的文献管理工具。**WordCraft 列出了对 Zotero 的支持，但不支持 EndNote 和 Mendeley。\n\n您可以根据标题生成目录，并为脚注编号。建议先试试插入图片后的章节，因为有读者反馈，一本插图太多的书无法打开。"
+      "h": "a5b2080018de",
+      "t": "WordCraft 声称**支持 Zotero**，但不支持 EndNote 和 Mendeley。\n\n你可以从标题生成目录，并给脚注编号。一位读者无法打开一本满是插图的书。"
     },
     "orig:google-docs:st:wordcraft-long-documents.img[0].alt": {
       "h": "d981cd7d2dcb",
@@ -813,8 +813,8 @@
       "t": "Google Docs、WordCraft 和 LibreOffice Writer 内置引用工具。ONLYOFFICE 靠 Zotero 或 Mendeley 的插件。GenOffice Docs 能配合 Zotero。"
     },
     "cmp:google-docs:row:equations.note": {
-      "h": "5752555f00b2",
-      "t": "五款都有公式编辑器。GenOffice Docs 能打开 Word 的公式，但要检查符号。在我们的研究论文里，一个 y 上方的横线位置不对。"
+      "h": "7ac54eeb0a5e",
+      "t": "五款应用都有公式编辑器。GenOffice Docs 可以打开 Word 的公式。\n\n在我们的研究论文中，一个 y 上方的横线位置不对。"
     },
     "cmp:google-docs:row:ai-writing-help.note": {
       "h": "1d92e9c684fb",
@@ -1053,8 +1053,8 @@
       "t": "未评分"
     },
     "gr:alternatives/google-docs:Google Docs:Development.s": {
-      "h": "8cdf31fc3d95",
-      "t": "我们没法从 Google 的公告核实 Google Docs 网页版更新的每个月份。"
+      "h": "de5a015624cc",
+      "t": "我们确认 Google Docs 在七个月的网页版里有更新。Google 的公告没有告诉我们每次推送何时全部完成。"
     },
     "gr:alternatives/google-docs:Google Docs:Development.st": {
       "h": "5f1009f86533",

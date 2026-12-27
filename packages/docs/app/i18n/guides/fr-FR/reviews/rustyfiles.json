@@ -161,8 +161,8 @@
       "t": "Avant le premier test, plusieurs tentatives d’entraînement se sont arrêtées avant le chronométrage de la moindre série, notamment une fois où macOS était occupé par une activité de mise à jour Apple, ce que notre vérification de stabilité considère comme un motif d’arrêt. Ces tentatives n’ont produit aucune durée."
     },
     "rev:rustyfiles:method[7][0]": {
-      "h": "5e2f34e528fe",
-      "t": "Nous avons laissé la note Development de Finder vide. Nous avons confirmé des mises à jour de Finder dans trois des 12 mois (février, septembre et octobre 2026) et aucune dans quatre autres (janvier, avril, juin et novembre). Nous n’avons pas pu dire si Finder a changé dans les cinq restants."
+      "h": "9d96a6b39597",
+      "t": "Nous avons laissé la colonne Développement de Finder vide. Nous avons confirmé des mises à jour de Finder dans trois des 12 mois (février, septembre et octobre 2026) et aucune dans cinq autres (janvier, avril, juin, août et novembre). Nous n'avons pas pu déterminer si Finder a changé dans les quatre mois restants."
     },
     "rev:rustyfiles:method[8][0]": {
       "h": "a4c6b7062419",
@@ -237,8 +237,8 @@
       "t": "Fichiers liés omis"
     },
     "rev:rustyfiles:compat.table.row[1].c[1]": {
-      "h": "b9177fb0f2b4",
-      "t": "RustyFiles a omis un fichier lié sans avertissement, et un programme dans le même ZIP ne fonctionnait plus après décompression.\n\nLa version qu'Agent-Native installe fait de même."
+      "h": "5f67b03c18ce",
+      "t": "RustyFiles a omis un fichier lié sans avertissement, et un programme contenu dans le même fichier ZIP ne fonctionnait plus après décompression.\n\nLa version qu'Agent-Native installe contient le même code pour ignorer les liens."
     },
     "rev:rustyfiles:compat.table.row[2].c[0]": {
       "h": "5c62db0012fb",
@@ -289,8 +289,8 @@
       "t": "**Oui, pour vérifier le contenu d’un téléchargement volumineux avant de le décompresser.** Double-cliquez sur un ZIP et parcourez son contenu comme s’il s’agissait d’un dossier. Vous pouvez aussi en extraire un seul fichier."
     },
     "rev:rustyfiles:story:can-i-look-inside-a-zip-without-unpacking-it.b[2].t[0]": {
-      "h": "ff6bf156581a",
-      "t": "**Utilisez un autre outil pour empaqueter une application ou un projet de code.** Un ZIP créé dans RustyFiles peut omettre un fichier lié, sans avertissement. Un programme dans l'archive ne fonctionnait plus après décompression."
+      "h": "b05862846325",
+      "t": "**Utilisez un autre outil pour compresser une application ou un projet de code.** Un fichier ZIP créé dans RustyFiles peut omettre un fichier lié sans avertissement, et un programme joint peut ne pas fonctionner après décompression (le nôtre ne fonctionnait pas)."
     },
     "rev:rustyfiles:story:can-i-look-inside-a-zip-without-unpacking-it.b[3].t[0]": {
       "h": "04ed03f7103f",
@@ -509,8 +509,8 @@
       "t": "Non testé"
     },
     "gr:reviews/rustyfiles:Finder:Development.s": {
-      "h": "8fc0fbb827a3",
-      "t": "Nous avons confirmé des mises à jour de Finder dans trois mois et aucune dans quatre autres. Nous n’avons pas pu dire si Finder a changé dans les cinq restants."
+      "h": "b9368a989ba8",
+      "t": "Nous avons confirmé des mises à jour de Finder dans trois mois et aucune dans cinq autres. Nous n'avons pas pu déterminer si Finder a changé dans les quatre mois restants."
     },
     "gr:reviews/rustyfiles:Finder:Development.st": {
       "h": "5f1009f86533",

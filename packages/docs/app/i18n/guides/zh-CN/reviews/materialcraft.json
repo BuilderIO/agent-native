@@ -29,8 +29,8 @@
       "t": "对于简单的墙面或涂漆表面，MaterialCraft 可以完成整套工作。您可以制作图案、在模型上查看效果、用滑块调整，并保存游戏或 3D 应用所需的图像。"
     },
     "rev:materialcraft:snag": {
-      "h": "fe17f93aa054",
-      "t": "先以所需尺寸试试精细图案，再继续制作材质的其余部分。有些库模块渲染失败。"
+      "h": "fbbce48c1f08",
+      "t": "**某些素材库图块在更高分辨率下会渲染失败。** 180 个素材库项目中有 17 个在 1024 像素下渲染失败。"
     },
     "rev:materialcraft:comparison": {
       "h": "5697d03daef4",
@@ -41,8 +41,8 @@
       "t": "**如果您需要在其他应用中调整材质，请选择 Designer。**它的 SBSAR 文件会一并保存您的滑块设置。\n\nMaterialCraft 通过大量现成组件满足基本需求。Designer 在字体方面提供了更多自由度。"
     },
     "rev:materialcraft:takeaway": {
-      "h": "65e2ce228af0",
-      "t": "**如果您的游戏或场景需要成品图像，请选择 MaterialCraft。**如果您已经在使用 Designer，建议先尝试打开并另存最重要项目的副本。\n\n**如果客户需要可调整的 SBSAR 文件，请继续使用 Designer。**如果工期紧张，继续使用 Designer 也更稳妥，因为简化图案或缩小尺寸并不总能解决渲染失败的问题。"
+      "h": "481a4ffc9244",
+      "t": "**如果你的游戏或场景需要现成的成品图像，可以选择 MaterialCraft。** 12 个 Designer 项目里只有 4 个回来后外观正确，所以它不是编辑现有 SBS 素材库的安全往返工具。\n\n**如果客户需要可调整的 SBSAR 文件，请继续使用 Designer。** 赶工期时它也更稳妥，因为简化图案或缩小尺寸并不总能修复渲染失败。"
     },
     "rev:materialcraft:feedback": {
       "h": "5a622464285f",
@@ -73,8 +73,8 @@
       "t": "**复杂材质可能会报错停止。** 有些模块遇到过于精细的图案时会失败；一位查看过代码的用户也没找到能提高限制的设置。"
     },
     "rev:materialcraft:v.bad[1]": {
-      "h": "718440b45aa4",
-      "t": "**请保留 Designer 原始文件。**有些项目导回后丢失了我们的更改，另一些即使保留了更改，效果也有所不同。"
+      "h": "9888d12aba72",
+      "t": "**和 Designer 的往返并不稳定。** 12 个项目里有 5 个回来后丢失了编辑和图块连接，另外 3 个即使编辑保留了，外观也不一样。"
     },
     "rev:materialcraft:win.alt": {
       "h": "2217bb9b3095",
@@ -153,8 +153,8 @@
       "t": "它能打开我的 Designer 项目吗？"
     },
     "rev:materialcraft:compat.body": {
-      "h": "c7336cc582ce",
-      "t": "**请在 Designer 中将编辑后的副本与原件对比。**MaterialCraft 的开发者没有保证所有更改都能导回，有些副本显示的细节也比原件更精细。"
+      "h": "e4f9006f668b",
+      "t": "**MaterialCraft 保存时可能改变项目的分辨率。** 它的开发方不保证每次编辑都能传回去，我们的两个副本回来时细节更丰富，因为原项目没有设定分辨率，而 MaterialCraft 保存成了 1024 像素。"
     },
     "rev:materialcraft:compat.evidence": {
       "h": "f34447b469e4",
@@ -165,8 +165,8 @@
       "t": "您导入的内容"
     },
     "rev:materialcraft:compat.table.takeaway": {
-      "h": "6c93ad5d4228",
-      "t": "请将原始 .sbs 项目和资源文件夹放在一起，并在 Designer 中检查导出的副本。"
+      "h": "e0741c9ec256",
+      "t": "**12 个 Designer 项目全部打开了，但只有 4 个回来后外观正确。** 其中 5 个丢失了编辑和图块连接，而且 .sbs 文件仍需要它独立的 resources 文件夹。"
     },
     "rev:materialcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -197,8 +197,8 @@
       "t": "我需要手动绘制每块瓷砖吗？"
     },
     "rev:materialcraft:story:ready-made-parts.body": {
-      "h": "4281623192c5",
-      "t": "**制作一块瓷砖，让图案重复铺开。**在这个釉面图案中，一个模块会改变每块瓷砖的颜色，另一个会柔化边缘。\n\n想更快上手，可以试试库中的图案。确定使用前，先按计划使用的尺寸渲染看看。"
+      "h": "861e940c7a4a",
+      "t": "**做一块瓷砖，让图案自动重复。** 在这个釉面图案里，一个图块改变每块瓷砖的颜色，另一个让边缘变柔和。\n\n你也可以从现成的素材库图案开始，不过 180 个中有 17 个在 1024 像素下渲染失败。"
     },
     "rev:materialcraft:story:ready-made-parts.img[0].alt": {
       "h": "f46c83da3c61",
@@ -217,8 +217,8 @@
       "t": "**3D 预览让您可以轻松判断边缘的光泽。**看着方块旋转时光线掠过边角，再将表面效果与平面视图进行比较。"
     },
     "rev:materialcraft:story:check-the-finish.b[1].t[0]": {
-      "h": "8fe7c1f1d65e",
-      "t": "平面视图更适合检查图案。要做最终判断，请在自己的模型和场景灯光下测试表面效果。"
+      "h": "c22e2bbeeb19",
+      "t": "平面视图更便于发现平铺重复，而 3D 预览使用的是它自己的灯光，不是你最终场景的灯光。"
     },
     "rev:materialcraft:story:check-the-finish.clip.alt": {
       "h": "73148ce02f05",
@@ -333,16 +333,16 @@
       "t": "MaterialCraft 使用随项目保存的字体，但没有添加字体的命令。如果找不到字体，通常会自动替换为 Liberation Mono，且不发出提示。"
     },
     "rev:materialcraft:note:sbs-projects": {
-      "h": "4f118f5c28d6",
-      "t": "请在副本上工作。全部 12 个项目都能打开，7 个带着完好的修改返回 Designer，4 个与原貌一致。"
+      "h": "9877ebca1a56",
+      "t": "12 个项目全部打开，7 个带着完整编辑回到 Designer，4 个与原貌一致（其中 5 个丢失了编辑和图块连接）。"
     },
     "rev:materialcraft:note:adjust-in-painter": {
       "h": "673d0ac308d7",
       "t": "Designer 的滑块可在 Substance 3D Painter 中使用。如果两款应用都已安装，MaterialCraft 的滑块可在 TextureCraft 桌面应用中使用。网页版只能显示这些滑块。"
     },
     "rev:materialcraft:note:ready-made-blocks": {
-      "h": "d3f33da80b84",
-      "t": "在 1024 像素下，Mac 上的 180 个库项目中有 163 个成功渲染。围绕这些项目构建材质前，请先确认您需要的项目。"
+      "h": "bd5d1a5ede35",
+      "t": "180 个素材库项目中有 163 个在 1024 像素下干净渲染，17 个失败。"
     },
     "rev:materialcraft:note:svg-artwork": {
       "h": "c3f4e52400d8",

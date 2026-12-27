@@ -37,8 +37,8 @@
       "t": "**L’application est conçue pour être utilisée en ligne.** La modification hors connexion fonctionne uniquement dans Chrome ou Microsoft Edge après quelques réglages, et pas dans une fenêtre de navigation privée."
     },
     "alt:google-sheets:orig.rev.bad[2]": {
-      "h": "faca2367dc2b",
-      "t": "**Certaines fonctionnalités d’IA sont payantes.** Google réserve certains outils Gemini aux forfaits payants. Vérifiez les réponses avant de les utiliser."
+      "h": "7031a30daed6",
+      "t": "**Certaines fonctionnalités IA sont payantes en plus.** Google réserve certains outils Gemini aux formules payantes."
     },
     "alt:google-sheets:orig.rev.q[0].text": {
       "h": "622cc9b97037",
@@ -81,8 +81,8 @@
       "t": "Pourquoi mon Google Sheet est-il si lent ?"
     },
     "alt:google-sheets:orig.rev.qa[0].a": {
-      "h": "c167a278896d",
-      "t": "Les grands tableurs peuvent ralentir, surtout lorsque des formules comme IMPORTRANGE récupèrent des données d’autres fichiers. Essayez de déplacer les anciennes lignes dans un autre fichier et de coller les résultats terminés en tant que valeurs simples pour éviter qu’ils soient recalculés."
+      "h": "c3394c7a33f7",
+      "t": "Les grandes feuilles peuvent ralentir, surtout lorsque des formules comme IMPORTRANGE récupèrent des données depuis d’autres fichiers."
     },
     "alt:google-sheets:orig.rev.qa[0].sources[0]": {
       "h": "fd60df0b216e",
@@ -145,8 +145,8 @@
       "t": "Un tableau croisé dynamique dans l’édition web de GridCraft, avec des ventes fictives pour quatre régions. Déplacer Month de Rows vers Columns transforme la longue liste en un petit tableau avec une colonne par mois, puis Month est replacé dans Rows."
     },
     "alt:google-sheets:app:gridcraft.rev.intro": {
-      "h": "88102f3d5d4e",
-      "t": "**Vérifiez les totaux qui dépendent des formules de Google.** Ces résultats concernent des modifications automatisées d’un classeur d’exemple calqué sur un téléchargement Sheets."
+      "h": "f570d5da2478",
+      "t": "**GridCraft peut donner un total incorrect sans avertissement.** Nous l’avons constaté après une modification automatisée d’un classeur calqué sur un téléchargement Sheets."
     },
     "alt:google-sheets:app:gridcraft.rev.good[0]": {
       "h": "fda31650e140",
@@ -157,8 +157,8 @@
       "t": "**Les totaux simples peuvent toujours se mettre à jour.** SUM et un FILTER à une condition ont donné les bonnes réponses."
     },
     "alt:google-sheets:app:gridcraft.rev.good[2]": {
-      "h": "35b3f5bfc4aa",
-      "t": "**Regroupez les ventes par région ou par mois** avec un PivotTable. Sur Mac, les totaux correspondaient à ceux d’Excel."
+      "h": "625e433366c9",
+      "t": "**Regroupez les ventes par région ou par mois** avec un PivotTable. Dans l’application Mac séparée de GridCraft, les totaux correspondaient à ceux d’Excel."
     },
     "alt:google-sheets:app:gridcraft.rev.bad[0]": {
       "h": "282de1a276af",
@@ -169,8 +169,8 @@
       "t": "**L’application est conçue pour une personne à la fois.** Save télécharge une copie. Les personnes qui utilisent le lien Google Sheets d’origine ne verront donc pas vos modifications, et il faudra combiner manuellement les copies de deux personnes."
     },
     "alt:google-sheets:app:gridcraft.rev.bad[2]": {
-      "h": "4c440ff73ef6",
-      "t": "**Vous ne pouvez pas revenir à une version antérieure.** Enregistrez une copie avant d’apporter des changements importants pour pouvoir revenir en arrière."
+      "h": "aaca862dc3ed",
+      "t": "**Il n’y a pas d’historique des versions** pour restaurer un brouillon antérieur."
     },
     "alt:google-sheets:app:gridcraft.rev.q[0].text": {
       "h": "783e323325be",
@@ -193,8 +193,8 @@
       "t": "Les formules Google continueront-elles à se mettre à jour ?"
     },
     "alt:google-sheets:app:gridcraft.rev.qa[0].a": {
-      "h": "94de29a0f2e5",
-      "t": "**Réécrivez les formules qui doivent rester à jour.** QUERY a conservé l'ancien résultat après la modification d'une valeur, et GridCraft avertit que IMPORTRANGE peut faire de même.\n\nVérifiez aussi FILTER et SORT : le filtrage sur deux conditions a donné un total erroné, et le tri du plus grand au plus petit a renvoyé une erreur."
+      "h": "c7500170d9b3",
+      "t": "**Certaines formules peuvent afficher d’anciens résultats.** QUERY a conservé son ancienne réponse après le changement d’une valeur, et GridCraft avertit qu’IMPORTRANGE peut faire de même.\n\nUn FILTER à deux conditions a donné un total incorrect sans avertissement. SORT a renvoyé une erreur lors d’un tri décroissant."
     },
     "alt:google-sheets:app:gridcraft.rev.qa[0].sources[0]": {
       "h": "db25513e64c1",
@@ -209,8 +209,8 @@
       "t": "Comment transférer un Google Sheet vers GridCraft ?"
     },
     "alt:google-sheets:app:gridcraft.rev.qa[1].a": {
-      "h": "d3cad1a01502",
-      "t": "Dans Google Sheets, choisissez File, puis Download, puis Microsoft Excel, et ouvrez ce fichier dans GridCraft. Une personne sous Windows a signalé la disparition de formules. Vérifiez donc les totaux et gardez l’original."
+      "h": "ad9489a24219",
+      "t": "Dans Google Sheets, choisissez File, puis Download, puis Microsoft Excel, et ouvrez ce fichier dans GridCraft. Un utilisateur Windows a signalé des formules manquantes."
     },
     "alt:google-sheets:app:gridcraft.rev.qa[1].sources[0]": {
       "h": "6f15281d3e63",
@@ -321,8 +321,8 @@
       "t": "Les prix d’Univer"
     },
     "alt:google-sheets:app:libreoffice.intro": {
-      "h": "4d7f1047a7ab",
-      "t": "LibreOffice Calc est une application de tableur gratuite qui ouvre les fichiers Excel sur votre ordinateur. Les notes de Calc pour les fichiers et la vitesse sont issues de nos tests Excel. Nous n’avons pas essayé d’ouvrir dans Calc un téléchargement de Google Sheets, alors **vérifiez vos totaux avant de changer d’outil**."
+      "h": "81978b3ad30a",
+      "t": "LibreOffice Calc est une application de tableur gratuite qui ouvre les fichiers Excel sur votre ordinateur.\n\n**Les notes de fichier et de vitesse de Calc proviennent de classeurs Excel.** Nous n’avons pas essayé de téléchargement Google Sheets dans Calc."
     },
     "alt:google-sheets:app:libreoffice.slides[0].alt": {
       "h": "2f79dc43ed50",
@@ -349,8 +349,8 @@
       "t": "**Il n’y a pas de lien partagé comme dans Google Sheets.** Plusieurs personnes peuvent modifier un fichier partagé, mais les modifications ne sont réunies qu’à l’enregistrement par chacun, et les personnes qui utilisent le lien Google ne voient jamais votre copie."
     },
     "alt:google-sheets:app:libreoffice.rev.bad[1]": {
-      "h": "86c3564e685d",
-      "t": "**Vérifiez les codes qui commencent par zéro.** Calc a transformé 00123 en 123."
+      "h": "03ef07728328",
+      "t": "**Les zéros de tête peuvent disparaître.** Lorsque nous avons saisi 00123, Calc l’a transformé en 123."
     },
     "alt:google-sheets:app:libreoffice.rev.bad[2]": {
       "h": "fd7ea7d033de",
@@ -377,8 +377,8 @@
       "t": "Comment transférer une feuille Google Sheets dans LibreOffice Calc ?"
     },
     "alt:google-sheets:app:libreoffice.rev.qa[0].a": {
-      "h": "979d215342b5",
-      "t": "Dans Google Sheets, choisissez File, puis Download, puis Microsoft Excel, et ouvrez le fichier dans Calc. Gardez l’original Google jusqu’à ce que vous ayez vérifié les totaux, car le partage, l’historique des versions et Apps Script restent associés à celui-ci."
+      "h": "5819adf6c85b",
+      "t": "Dans Google Sheets, choisissez File, puis Download, puis Microsoft Excel, et ouvrez ce fichier dans Calc. Le partage, l’historique des versions et Apps Script restent avec l’original Google."
     },
     "alt:google-sheets:app:libreoffice.rev.qa[0].sources[0]": {
       "h": "6f15281d3e63",
@@ -425,16 +425,16 @@
       "t": "Que conserve-t-on après un téléchargement ?"
     },
     "alt:google-sheets:compat.body": {
-      "h": "705a791ce4e5",
-      "t": "**Déplacez une feuille personnelle seulement après avoir vérifié les totaux.** Un téléchargement Excel laisse le partage, l’historique de versions et les macros Apps Script chez Google.\n\nLes notes de fichiers ne disent pas si vos formules Google Sheets continueront à se mettre à jour."
+      "h": "7f1d2fbf3820",
+      "t": "Un téléchargement Excel laisse le **partage, l’historique des versions et les macros Apps Script** chez Google. Les notes de fichier proviennent de classeurs Excel et ne vous indiquent pas si les formules Google Sheets continueront à se mettre à jour."
     },
     "alt:google-sheets:compat.evidence": {
       "h": "6f15281d3e63",
       "t": "Google sur le téléchargement d’une feuille"
     },
     "alt:google-sheets:compat.table.takeaway": {
-      "h": "d13d7a5bb22a",
-      "t": "**Vérifiez les totaux de la copie** avant de supprimer l'original Google."
+      "h": "a639e637aa41",
+      "t": "**Un téléchargement peut afficher d’anciens totaux** même après le changement des nombres."
     },
     "alt:google-sheets:compat.table.caption": {
       "h": "9b20742fdf80",
@@ -461,8 +461,8 @@
       "t": "Pas de modification en direct"
     },
     "alt:google-sheets:compat.table.row[0].c[2]": {
-      "h": "c2c50c3a95b0",
-      "t": "**Vérifiez les totaux après une modification automatisée.** QUERY, ARRAYFORMULA et SPLIT peuvent afficher d'anciens résultats.\n\nUn FILTER à deux conditions a donné un total erroné sans aucun avertissement. Un tri du plus élevé au plus bas avec SORT a renvoyé une erreur."
+      "h": "19a5387d07f9",
+      "t": "**Certaines formules Google Sheets ont donné des réponses incorrectes ou obsolètes.** QUERY, ARRAYFORMULA et SPLIT ont conservé d’anciens résultats après le changement d’une valeur.\n\nUn FILTER à deux conditions a donné un total incorrect sans avertissement. SORT a renvoyé une erreur lors d’un tri décroissant."
     },
     "alt:google-sheets:compat.table.row[1].c[0]": {
       "h": "f743ef6fa94d",
@@ -505,8 +505,8 @@
       "t": "Puis-je me fier à une recherche de prix ?"
     },
     "orig:google-sheets:st:gridcraft-formulas.body": {
-      "h": "2bd1d5bb057b",
-      "t": "**GridCraft et Excel ont renvoyé le même prix avec XLOOKUP sur une petite liste.** Nous avons comparé les applications Mac. Vérifiez donc quelques prix dans votre propre téléchargement avant de l’utiliser pour vos commandes."
+      "h": "198a73b98834",
+      "t": "**GridCraft et Excel ont renvoyé le même prix avec XLOOKUP** sur une petite liste dans leurs applications Mac."
     },
     "orig:google-sheets:st:gridcraft-formulas.img[0].alt": {
       "h": "c5526e476491",
@@ -537,8 +537,8 @@
       "t": "**Essayez GridCraft ou LibreOffice Calc pour un tableur personnel** sur votre propre ordinateur. **Restez sur Google Sheets pour les liens partagés, les autorisations et l'historique des versions.**\n\nGardez un budget partagé dans Sheets s'il repose sur IMPORTRANGE pour mettre à jour des prix ou des totaux depuis un autre fichier."
     },
     "cmp:google-sheets:method": {
-      "h": "1b6bf10402f2",
-      "t": "L'image d'Univer Sheets montre notre page de test ; la version dans Apps & Mods est légèrement différente. Les notes de version de Google n'indiquent pas toujours quand une mise à jour a atteint tout le monde, nous n'avons donc pas pu confirmer une année complète de dates de sortie pour Google Sheets.\n\nPour l'impression dans Google Sheets, nous avons lu l'aide de Google et le guide de Spreadsheet Point du 27 février 2021. Nous avons consulté les deux sources le 26 décembre 2026. Nous avons créé un PivotTable dans l'application Mac de GridCraft. Nous avons vérifié les formules avec l'outil en ligne de commande de GridCraft. Nous avons vérifié les formules, le tri et le filtrage dans Univer Sheets 1.6.3 avec un script dans un navigateur. Le 24 décembre 2026, nous avons mis en forme les dates, les devises, les couleurs et les bordures dans l'édition installée par Get. Dans Chrome, GridCraft pouvait imprimer une sélection, utiliser l'orientation paysage et tenir une feuille sur une page. Dans Agent-Native, le PDF s'est ouvert dans Preview, mais le texte qui s'étendait dans une colonne vide pouvait être tronqué. Les autres fonctionnalités proviennent de la documentation. Univer présente l'import et l'export Excel comme des fonctionnalités payantes. Le score correspond à la part de la liste couverte par une application, avec une prise en charge partielle, ou via un mod, comptant pour la moitié. A vaut 90 ou plus, B vaut 75 ou plus, C vaut 50 ou plus. La note des fonctionnalités d'Univer Sheets est passée d'un D à un C, car nous attribuons désormais un demi-point aux fonctionnalités que son éditeur vend dans la version commerciale payante. La version gratuite n'a pas changé.\n\nGridCraft est sorti pour la première fois en octobre 2026. Sa note Développement couvre un mois complet.\n\nNous avons assemblé Univer Sheets 1.6.3 à partir des packages gratuits de son éditeur et ouvert chaque menu. Rien n'y permet d'ouvrir ni d'enregistrer un fichier Excel, y compris un fichier téléchargé depuis Google Sheets. Nous avons vérifié en deux passages, car le premier avait manqué quatre petites flèches. Nous n'avons pas essayé les raccourcis clavier, les panneaux latéraux ni le glisser-déposer d'un fichier sur la feuille. La version installée via Get comporte quatre éléments gratuits supplémentaires. Nous n'y avons pas essayé les fichiers Excel, mais nous avons recherché dans le code publié par l'éditeur pour la même version et n'y avons trouvé aucun moyen d'ouvrir ni d'enregistrer des fichiers Excel.\n\nLes notes de compatibilité et de vitesse de LibreOffice Calc proviennent de notre comparaison Excel. Un script a modifié et enregistré 20 classeurs Excel publiés dans Calc. Sept semblaient corrects dans Calc, puis à nouveau dans Excel avec notre modification intacte. Nous avons chronométré Calc face à Excel et GridCraft sur un classeur de 120,000 lignes. Nous n'avons pas chronométré Google Sheets ni testé un téléchargement Google Sheets dans Calc.\n\nPour la note d'ouverture de GridCraft, nous avons choisi 10 classeurs Excel publiés par d'autres personnes avant les tests. Huit se sont ouverts avec les bons noms de feuilles et le bon contenu des cellules.\n\nNous avons utilisé l'outil en ligne de commande de GridCraft 0.20.0 sous Linux sans nous connecter. Il partage le moteur et le lecteur de fichiers de l'édition web installée par Get.\n\nNous avons comparé les valeurs affichées, en tenant compte des formats devise, pourcentage, date et comptable, et recalculé les formules avec le contrôle propre de l'outil. Nous avons ignoré les formules fondées sur la date du jour ou des nombres aléatoires, car leurs résultats peuvent changer à chaque fois.\n\nPersonal Scorecard différait dans des centaines de cellules. Interactive Dashboard affichait #REF! dans sept cellules de formule.\n\nNous n'avons pas comparé les graphiques, les images, les couleurs ni la mise en page. Nous n'avons pas testé l'enregistrement vers Google Sheets, car cela nécessite un compte Google.\n\nPour le contrôle des formules, nous avons créé un petit classeur avec des formules stockées comme Google Sheets les stocke dans un téléchargement Excel. Nous avons utilisé l'outil en ligne de commande de GridCraft pour ouvrir le classeur, changer un nombre et l'enregistrer. SUM et un FILTER à une condition ont donné la nouvelle réponse. QUERY et ARRAYFORMULA auraient dû changer aussi, mais ont conservé l'ancienne. Dans un deuxième fichier, SPLIT a conservé son ancienne réponse, un FILTER à deux conditions a donné un total erroné, et SORT du plus élevé au plus bas a affiché une erreur. GridCraft n'a donné aucun avertissement sur les formules figées ni sur le total erroné. Nous n'avons pas testé un IMPORTRANGE en direct. La documentation de GridCraft indique que ces formules conservent leur valeur enregistrée. Un rapport sur l'avertissement manquant a été fermé le 17 décembre 2026, après la sortie de la version 0.20.0, une version ultérieure peut donc vous avertir.\n\nNous comptons la part des mois complets avec une sortie d'application datée, jusqu'aux 12 derniers mois. Nous avons besoin d'un historique complet. Une application de moins de six mois complets a aussi besoin de deux mises à jour publiques après sa première sortie, à au moins deux semaines d'intervalle. Univer Sheets est compté via le projet auquel il appartient. Les graphiques montrent les changements du code et n'affectent pas le score.\n\nLes sources de retours des utilisateurs de chaque application sont listées avec ses rapports. La note correspond à la part positive, les rapports mitigés comptant pour moitié. Nous ne comptons pas les avis sur l'application Google Sheets pour iPhone et iPad. Les utilisateurs signalent les problèmes sur GitHub ; ce qu'ils y disent peut apparaître parmi les citations, mais ne compte jamais dans une note.\n\nUn modèle Gemini a aidé à trier les avis utilisateurs sur cette page. Son éditeur, Google, fabrique aussi Google Sheets.\n\nGoogle Sheets est une marque de Google LLC. Ce guide n'est ni approuvé ni affilié à Google d'aucune façon."
+      "h": "3d553790d59d",
+      "t": "La photo d’Univer Sheets montre notre page de test ; la version dans Apps & Mods semble légèrement différente. Les notes de version de Google n’indiquent pas toujours quand une mise à jour a touché tout le monde, donc nous n’avons pas pu confirmer une année complète de dates de sortie pour Google Sheets.\n\nPour l’impression Google Sheets, nous avons lu l’aide de Google et le guide du 27 février 2021 de Spreadsheet Point. Nous avons vérifié les deux sources le 26 décembre 2026. Nous avons créé un PivotTable dans l’application Mac de GridCraft. Nous avons vérifié les formules avec l’outil en ligne de commande de GridCraft. Nous avons vérifié les formules, le tri et le filtrage dans Univer Sheets 1.6.3 avec un script dans un navigateur. Le 24 décembre 2026, nous avons formaté les dates, la monnaie, les couleurs et les bordures dans l’édition que Get installe. Dans Chrome, GridCraft pouvait imprimer une sélection, utiliser l’orientation paysage et tenir une feuille sur une page. Dans Agent-Native, le PDF s’est ouvert dans Preview, mais du texte qui s’étendait dans une colonne vide pouvait être coupé. Les autres fonctionnalités proviennent de la documentation. Univer présente l’import et l’export Excel comme des fonctionnalités payantes. Le score est la part de la liste couverte par une application, avec un soutien partiel, ou via un mod, comptant pour moitié. A vaut 90 ou plus, B vaut 75 ou plus, C vaut 50 ou plus. La note de fonctionnalités d’Univer Sheets est passée de D à C, car nous attribuons désormais un demi-point aux fonctionnalités que son éditeur vend dans la version commerciale payante. La version gratuite n’a pas changé.\n\nGridCraft est sorti pour la première fois en octobre 2026. Sa note Développement couvre un mois complet.\n\nNous avons assemblé Univer Sheets 1.6.3 à partir des packages gratuits de son éditeur et ouvert tous les menus. Rien n’y ouvre ni n’enregistre de fichier Excel, y compris un fichier téléchargé depuis Google Sheets. Nous avons vérifié en deux passages, car le premier avait manqué quatre petites flèches. Nous n’avons pas essayé les raccourcis clavier, les panneaux latéraux ni le dépôt d’un fichier sur la feuille. La version installée via Get comporte quatre parties gratuites supplémentaires. Nous n’y avons pas essayé de fichiers Excel, mais nous avons recherché dans le code publié par son éditeur pour la même version et n’avons trouvé aucun moyen d’y ouvrir ou d’y enregistrer de fichier Excel.\n\nLes notes de compatibilité et de vitesse de LibreOffice Calc proviennent de notre comparaison Excel. Un script a modifié et enregistré 20 classeurs Excel publiés dans Calc. Sept semblaient corrects dans Calc puis à nouveau dans Excel avec notre modification intacte. Nous avons chronométré Calc contre Excel et GridCraft sur un classeur de 120,000 lignes. Nous n’avons pas chronométré Google Sheets ni testé un téléchargement Google Sheets dans Calc.\n\nPour la note d’ouverture de GridCraft, nous avons choisi avant les tests 10 classeurs Excel publiés par d’autres personnes. Huit se sont ouverts avec les bons noms de feuilles et contenus de cellules.\n\nNous avons utilisé l’outil en ligne de commande de GridCraft 0.20.0 sous Linux sans nous connecter. Il partage le moteur et le lecteur de fichiers de l’édition web que Get installe.\n\nNous avons comparé les valeurs affichées, en tenant compte des formats monnaie, pourcentage, date et comptable, et recalculé les formules avec la propre vérification de l’outil. Nous avons ignoré les formules fondées sur la date du jour ou des nombres aléatoires, car leurs résultats peuvent changer à chaque fois.\n\nPersonal Scorecard différait dans des centaines de cellules. Interactive Dashboard affichait #REF! dans sept cellules de formule.\n\nNous n’avons pas comparé les graphiques, les images, les couleurs ni la mise en page. Nous n’avons pas testé l’enregistrement de retour vers Google Sheets, car cela requiert un compte Google.\n\nPour la vérification des formules, nous avons créé un petit classeur avec des formules stockées comme Google Sheets les stocke dans un téléchargement Excel. Nous avons utilisé l’outil en ligne de commande de GridCraft pour ouvrir le classeur, changer un nombre et l’enregistrer. SUM et un FILTER à une condition ont donné la nouvelle réponse. QUERY et ARRAYFORMULA auraient aussi dû changer, mais ils ont conservé l’ancienne. Dans un second fichier, SPLIT a conservé son ancienne réponse, un FILTER à deux conditions a donné un total incorrect, et SORT en tri décroissant a affiché une erreur. GridCraft n’a donné aucun avertissement sur les formules figées ni sur le total incorrect. Nous n’avons pas testé un IMPORTRANGE en direct. La documentation de GridCraft indique que ces formules conservent leur valeur enregistrée. Un rapport sur l’avertissement manquant a été clos le 17 décembre 2026, après la sortie de la version 0.20.0, donc une version ultérieure peut vous avertir.\n\nNous comptons la part des mois complets avec une sortie datée de l’application, jusqu’aux 12 derniers mois. Si les mois manquants pouvaient changer la lettre, nous laissons la note vide. Une application avec moins de six mois complets a aussi besoin de deux mises à jour publiques après sa première version, à au moins deux semaines d’intervalle. Univer Sheets est compté via le projet auquel il appartient. Les graphiques montrent les changements du code et n’affectent pas le score.\n\nLes sources de retours utilisateurs de chaque application sont listées avec ses rapports. La note est la part des rapports positifs, avec les rapports mitigés comptant pour moitié. Nous ne comptons pas les évaluations de l’application Google Sheets pour iPhone et iPad. Les gens utilisent GitHub pour signaler des problèmes, donc ce qu’ils y disent peut apparaître parmi les citations, mais ne compte jamais pour une note.\n\nUn modèle Gemini a aidé à trier les avis utilisateurs sur cette page. Son éditeur, Google, fabrique aussi Google Sheets.\n\nGoogle Sheets est une marque déposée de Google LLC. Ce guide n’est en aucun cas approuvé par Google ni affilié à Google."
     },
     "cmp:google-sheets:row:cell-formulas.note": {
       "h": "df76749627bd",
@@ -701,8 +701,8 @@
       "t": "Quelle est la meilleure alternative gratuite à Google Sheets ?"
     },
     "cmp:google-sheets:qa[0][1]": {
-      "h": "3a7df5ba22a8",
-      "t": "**GridCraft, si vous travaillez seul.** Vérifiez chaque feuille de calcul que vous transférez, car GridCraft peut en modifier l’apparence. Pour une équipe, Google Sheets est déjà gratuit et difficile à remplacer. Les développeurs qui créent leur propre outil devraient regarder Univer Sheets."
+      "h": "2f178ca04764",
+      "t": "**GridCraft convient au travail en solo**, même si l’apparence des feuilles peut changer. Google Sheets est déjà gratuit pour les équipes.\n\nUniver Sheets permet aux développeurs d’intégrer un tableur dans leur propre application."
     },
     "cmp:google-sheets:qa[0][2]": {
       "h": "bebed331b4f3",
@@ -789,8 +789,8 @@
       "t": "Non testé"
     },
     "gr:alternatives/google-sheets:Google Sheets:Development.s": {
-      "h": "6604a4deca69",
-      "t": "Nous n’avons pas pu consulter sur le Web un historique complet et daté des mises à jour de Google Sheets."
+      "h": "68e7db39ff1e",
+      "t": "Nous avons confirmé des mises à jour de Google Sheets sur le web dans neuf mois. Les annonces de Google n’indiquent pas quand chaque déploiement s’est terminé."
     },
     "gr:alternatives/google-sheets:Google Sheets:Development.st": {
       "h": "5f1009f86533",

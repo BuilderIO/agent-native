@@ -69,8 +69,8 @@
       "t": "TinyPNG va-t-il dégrader mes images ?"
     },
     "alt:tinypng:orig.rev.qa[1].a": {
-      "h": "95bdbe5395d5",
-      "t": "**Gardez l’original et vérifiez les contours nets et les forts contrastes.** TinyPNG décrit le changement comme presque invisible, mais les détails perdus ne reviennent pas."
+      "h": "b70415a58dc1",
+      "t": "**La compression est avec perte, donc les détails perdus ne reviennent pas.** TinyPNG présente le changement comme presque invisible, mais les contours nets et les contrastes forts peuvent s'adoucir."
     },
     "alt:tinypng:orig.rev.qa[1].sources[0]": {
       "h": "fa012ca06731",
@@ -117,8 +117,8 @@
       "t": "**Les photos ne quittent jamais votre appareil.** Tout se passe localement dans le navigateur, sans compte. L’outil fonctionne hors ligne une fois chargé et ouvre directement les fichiers HEIC de l’iPhone."
     },
     "alt:tinypng:app:mazanoke.rev.good[2]": {
-      "h": "9f505f3965e4",
-      "t": "**Les photos ont rétréci, mais certaines icônes ont grossi.** Comparez les tailles dans la liste avant le téléchargement."
+      "h": "b5d439735b13",
+      "t": "**Les photos sont devenues plus petites, mais les petites icônes PNG indexées ont grossi.** MAZANOKE affiche l'ancienne et la nouvelle taille à côté de chaque fichier dans la liste."
     },
     "alt:tinypng:app:mazanoke.rev.bad[0]": {
       "h": "606c401c0844",
@@ -141,8 +141,8 @@
       "t": "De combien MAZANOKE réduit-il la taille des images ?"
     },
     "alt:tinypng:app:mazanoke.rev.qa[0].a": {
-      "h": "a4b6bca7a63c",
-      "t": "**Les photos ont été réduites à une qualité de 80 %, tandis que les petites icônes PNG ont grossi.** Vérifiez chaque icône avant de remplacer les originaux."
+      "h": "f82ef2294c0b",
+      "t": "**Nos photos ont rétréci avec une qualité de 80 %, tandis que les petites icônes PNG indexées sont ressorties plus grandes que les originaux.** MAZANOKE affiche la nouvelle taille de chaque fichier et le pourcentage de variation à côté de son bouton de téléchargement."
     },
     "alt:tinypng:app:mazanoke.rev.qa[0].sources[0]": {
       "h": "d91bb6d2b3f5",
@@ -329,12 +329,12 @@
       "t": "Pourquoi l’ouverture des fichiers HEIC dépend de votre navigateur"
     },
     "alt:tinypng:compat.table.takeaway": {
-      "h": "8030106c3da8",
-      "t": "**Gardez l’original SVG** de vos logos dans tous les cas."
+      "h": "671976e17cc9",
+      "t": "**Aucune des deux applications n'enregistre un SVG en vectoriel redimensionnable.** Toutes deux transforment les logos SVG en images pixels."
     },
     "alt:tinypng:compat.table.caption": {
-      "h": "692e27c6129e",
-      "t": "La prise en charge de HEIC dans Squoosh dépend de votre navigateur. Aux réglages par défaut de MAZANOKE, les photos ont rétréci tandis que les petites icônes PNG indexées ont grossi, alors vérifiez la taille des fichiers avant de remplacer les originaux."
+      "h": "6dfe6947a26d",
+      "t": "La prise en charge HEIC dans Squoosh dépend de votre navigateur. Avec les réglages par défaut de MAZANOKE, nos photos ont rétréci tandis que les petites icônes PNG indexées sont ressorties plus grandes que les originaux."
     },
     "alt:tinypng:compat.table.col[0]": {
       "h": "bb9738102ce4",
@@ -421,8 +421,8 @@
       "t": "TinyPNG et Squoosh font cela sans aucun réglage. MAZANOKE réduit aussi la taille des JPG et peut convertir d’autres images en JPG."
     },
     "cmp:tinypng:row:shrink-pngs-and-keep-the-transparent-background.note": {
-      "h": "33e188978a72",
-      "t": "TinyPNG réduit automatiquement le nombre de couleurs. Dans Squoosh, activez Reduce palette pour faire de même, ou laissez cette option désactivée pour conserver toutes les couleurs. L’option PNG de MAZANOKE conserve la transparence, mais réduit le nombre de couleurs. Vérifiez les bords adoucis à taille réelle."
+      "h": "0e61a431d134",
+      "t": "TinyPNG réduit le nombre de couleurs pour vous. Dans Squoosh, activez Reduce palette pour faire de même, ou laissez l'option désactivée pour conserver toutes les couleurs. Le choix PNG de MAZANOKE conserve la transparence tout en réduisant le nombre de couleurs, ce qui peut affecter les contours doux."
     },
     "cmp:tinypng:row:choose-the-quality-and-watch-it-change.note": {
       "h": "b093cf1f81ec",

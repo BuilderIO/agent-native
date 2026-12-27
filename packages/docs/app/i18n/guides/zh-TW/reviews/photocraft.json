@@ -45,12 +45,12 @@
       "t": "功能"
     },
     "rev:photocraft:tradeoff": {
-      "h": "46b07b247503",
-      "t": "**切換前請檢查修圖動作。**曲線、遮色片和混合模式足以應付日常調色，但 Photoshop 外掛無法載入，不支援的指令也可能讓動作停止。"
+      "h": "52752550e80d",
+      "t": "**不支援的指令可能會讓 Photoshop 動作停止。** PhotoCraft 以 Curves、遮罩和混合模式涵蓋日常色彩工作，但 Photoshop 外掛無法載入。"
     },
     "rev:photocraft:takeaway": {
-      "h": "1a6b71f8d763",
-      "t": "**個人專案或作為第二套 PSD 編輯器，請試試 PhotoCraft。** 它仍在早期 alpha 階段，因此請頻繁儲存，保留你的原檔，並在分享前查核結果。\n\n**外掛、乾淨的去背、生成式填入或變形智慧型物件，請保留 Photoshop。** 我們的替代圖遺失了變形，變得很平坦。"
+      "h": "e226c31f420f",
+      "t": "**PhotoCraft 很適合當個人專案的第二款 PSD 編輯器。** 它處於早期 alpha 階段，且使用者回報編輯時發生當機。\n\n**外掛、乾淨的去背、Generative Fill 或扭曲的 Smart Objects 請保留使用 Photoshop。** 我們的替代圖片遺失了扭曲效果，結果變得扁平。"
     },
     "rev:photocraft:activity": {
       "h": "fe7af1f4f9a4",
@@ -73,8 +73,8 @@
       "t": "**PhotoCraft 免費且為開放原始碼，不需要帳戶。**您可以在 Mac、Windows 和 Linux 上離線使用。"
     },
     "rev:photocraft:v.bad[0]": {
-      "h": "0a15607b97bf",
-      "t": "**請勤加儲存並保留原始檔。**使用者回報編輯時會當機，包括合併圖層時；選單和調整功能也可能變慢。"
+      "h": "ccb9eae94774",
+      "t": "**使用者回報編輯時發生當機**，包括合併圖層時。部分使用者也回報選單和調整緩慢。"
     },
     "rev:photocraft:v.bad[1]": {
       "h": "88bfb781e9a4",
@@ -129,12 +129,12 @@
       "t": "Photoshop 中柔和波浪上方平滑的迴圈"
     },
     "rev:photocraft:perf": {
-      "h": "0e1ad4bacdb3",
-      "t": "**Compositor 匯出一張全尺寸 PNG 的時間約為 PhotoCraft 在同一台 Mac 上的一半。** 開啟和儲存圖層 PSD 時，兩者差距每邊都不到半秒。"
+      "h": "562314cf48bf",
+      "t": "**Compositor 在同一台 Mac 上匯出全尺寸 PNG 的時間約為 PhotoCraft 的一半。** Compositor 開啟和儲存圖層式 PSD 的速度也較快，差距不到半秒。"
     },
     "rev:photocraft:method[0][0]": {
-      "h": "36e156d1f184",
-      "t": "美國年度方案中，Photoshop 單獨使用每月 $22.99，搭配 Lightroom 則每月 $19.99。如果 PhotoCraft 感覺很慢，請檢查它的顯示卡和記憶體設定。"
+      "h": "8eb67fccb978",
+      "t": "在年費美國方案下，Photoshop 單獨購買為每月 $22.99，與 Lightroom 一起購買為每月 $19.99。"
     },
     "rev:photocraft:method[1][0]": {
       "h": "1c48a9b2eb7d",
@@ -225,8 +225,8 @@
       "t": "舊 PSD 開啟後會看起來一樣嗎？"
     },
     "rev:photocraft:compat.body": {
-      "h": "8ffc532706db",
-      "t": "**我們的小型 Mac 範例中，文字、Levels 和 Curves 看起來都正確。**切換前請先檢查遮色片、圖樣填滿、Hue/Saturation 圖層、混合模式剪裁、32 位元檔案和工作區域。"
+      "h": "515b848a9d2e",
+      "t": "**Text、Levels 和 Curves 在我們的小型 Mac 樣本中看起來正確。** 遮罩、圖案、Hue/Saturation，以及與混合模式並用的剪裁效果出現了差異。\n\n色彩比對不包括 32 位元檔案和畫板。"
     },
     "rev:photocraft:compat.evidence": {
       "h": "c7db2f782044",
@@ -237,8 +237,8 @@
       "t": "筆刷筆畫平滑嗎？"
     },
     "rev:photocraft:story:brush-strokes.b[0].t[0]": {
-      "h": "75717288d7a7",
-      "t": "**大尺寸軟筆刷畫出的筆觸平滑，但用小尺寸硬筆刷快速繪製的曲線會有稜角。**如果您會手繪線稿或字樣，請先試試自己的筆；我們只用滑鼠測試。"
+      "h": "9f86671ec5e0",
+      "t": "**大幅柔邊筆刷畫出的筆觸流暢順滑，但用小號硬筆刷快速畫曲線時卻顯得稜角分明。** 我們只用滑鼠操作。"
     },
     "rev:photocraft:story:brush-strokes.b[1].img[0].alt": {
       "h": "a3deba6c417a",
@@ -501,8 +501,8 @@
       "t": "在 Photoshop 中看起來，色彩調整會一樣嗎？"
     },
     "rev:photocraft:st:color-adjustments.body": {
-      "h": "4f677ffdb0cf",
-      "t": "**交回 PSD 前，請檢查調整圖層。**在 Mac app 中，有一個「色相／飽和度」調整看起來幾乎一模一樣，但另一個檔案則出現明顯的色彩差異。"
+      "h": "0f8bc585bfda",
+      "t": "**調整圖層在匯入時可能改變顏色。** 在 Mac 應用程式中，一個 Hue/Saturation 調整看起來幾乎一模一樣，但另一個檔案卻出現明顯的色彩差異。"
     },
     "rev:photocraft:st:color-adjustments.img[0].alt": {
       "h": "d849865cbf24",

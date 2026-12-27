@@ -49,16 +49,16 @@
       "t": "**O GridCraft oferece fórmulas, filtros, gráficos e Tabelas Dinâmicas para você gerenciar sua própria pasta de trabalho.** Continue com o Excel se você usa o Power Query para atualizar dados toda semana, edita arquivos ao vivo com colegas ou usa macros do Excel."
     },
     "rev:gridcraft:takeaway": {
-      "h": "7e37ce624e12",
-      "t": "**Escolha o GridCraft para uma planilha que você gerencia por conta própria.** Experimente uma cópia da sua maior pasta de trabalho e confira os valores e o layout no Excel.\n\n**Continue usando o Excel para relatórios compartilhados** se seus colegas atualizam dados com o Power Query, executam macros ou editam o mesmo arquivo juntos. O LibreOffice Calc é compatível com algumas macros do Excel, mas o layout do GridCraft é mais parecido com o do Excel."
+      "h": "f181357f310e",
+      "t": "**Escolha o GridCraft para uma planilha que você mesmo gerencia.** Arquivos grandes podem não abrir, e o layout pode mudar no Excel.\n\n**Mantenha o Excel para relatórios compartilhados** se colegas atualizam dados com o Power Query, executam macros ou editam o mesmo arquivo juntos. O LibreOffice Calc oferece suporte a algumas macros do Excel, mas o layout do GridCraft é mais próximo do layout do Excel."
     },
     "rev:gridcraft:feedback": {
       "h": "cf585d6ccc5b",
       "t": "As fontes do feedback dos usuários do GridCraft estão listadas junto com os relatórios. Relatos de bugs e a comunidade própria dos criadores no Reddit não entram na avaliação, pois cada um tende a favorecer um lado."
     },
     "rev:gridcraft:activity": {
-      "h": "6e9d2131b70f",
-      "t": "O GridCraft foi lançado em outubro de 2026. **Confira as notas da versão antes de atualizar** durante um trabalho importante."
+      "h": "763dd3c5f477",
+      "t": "O GridCraft foi lançado pela primeira vez em outubro de 2026."
     },
     "rev:gridcraft:desc": {
       "h": "c3a6bae4d909",
@@ -89,8 +89,8 @@
       "t": "**Excluir linhas filtradas pode apagar dados.** Segundo os criadores do GridCraft, as linhas ocultas também são excluídas. Não exclua linhas com um filtro ativo."
     },
     "rev:gridcraft:v.bad[1]": {
-      "h": "0e238dd917e7",
-      "t": "**Confira a cópia salva no Excel.** A maioria das pastas de trabalho mudou de aparência mesmo com a edição preservada. Um usuário também não conseguia salvar um arquivo CSV, nem com Salvar como."
+      "h": "523105374ee9",
+      "t": "**A maioria das pastas de trabalho mudou de aparência** mesmo com a edição preservada. Um usuário também não conseguiu salvar um arquivo CSV, nem mesmo com Salvar como."
     },
     "rev:gridcraft:v.bad[2]": {
       "h": "0e12f21870e3",
@@ -145,8 +145,8 @@
       "t": "O GridCraft e o Excel podem usar os mesmos arquivos?"
     },
     "rev:gridcraft:compat.body": {
-      "h": "3eb79ce9e8e3",
-      "t": "**Confira imagens e filtros no Excel antes de enviar o arquivo.** Uma pessoa viu um prompt de reparo para uma pasta de trabalho com imagens. O GridCraft diz que salvar descarta slicers e timelines."
+      "h": "b1dca35aa61e",
+      "t": "**Salvar remove segmentações de dados e linhas do tempo**, segundo o GridCraft. Uma pessoa viu um aviso de reparo no Excel para uma pasta de trabalho com imagens."
     },
     "rev:gridcraft:compat.evidence": {
       "h": "dab962d7769c",
@@ -157,8 +157,8 @@
       "t": "O que você traz"
     },
     "rev:gridcraft:compat.table.takeaway": {
-      "h": "866b68619f1e",
-      "t": "Guarde o arquivo original do Excel e confira uma cópia salva no Excel antes de enviá-la."
+      "h": "b86d18b78575",
+      "t": "Uma pasta de trabalho pode manter sua edição e ainda assim parecer diferente no Excel."
     },
     "rev:gridcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -181,8 +181,8 @@
       "t": "Depende do formato do arquivo"
     },
     "rev:gridcraft:compat.table.row[1].c[1]": {
-      "h": "22bb658a1958",
-      "t": "**Mantenha o arquivo .xlsm original.** Salvar como .xlsx pode remover suas macros mesmo se você alterar apenas uma célula."
+      "h": "1f101aae9012",
+      "t": "**Salvar como .xlsx remove as macros**, mesmo que você altere apenas uma célula."
     },
     "rev:gridcraft:compat.table.row[2].c[0]": {
       "h": "578e75647774",
@@ -237,8 +237,8 @@
       "t": "O GridCraft também lista o Preenchimento Relâmpago para completar uma coluna e Atingir Meta para calcular de trás para frente a partir de um resultado. A maioria das lacunas envolve dados externos, como STOCKHISTORY e WEBSERVICE. O Python no Excel também não funciona."
     },
     "rev:gridcraft:story:formulas.b[4].t[0]": {
-      "h": "2cf819de7ae9",
-      "t": "**Confira as datas e as vírgulas decimais antes de confiar em um total.** Uma pessoa relatou que o GridCraft "
+      "h": "f59a0189a8f5",
+      "t": "**Datas e vírgulas decimais podem ser interpretadas incorretamente.** Um usuário relatou que o GridCraft "
     },
     "rev:gridcraft:story:formulas.b[4].t[1]": {
       "h": "5219da002398",
@@ -269,8 +269,8 @@
       "t": " próprias."
     },
     "rev:gridcraft:story:macros.b[1].t[0]": {
-      "h": "22a3e6435026",
-      "t": "Mantenha o arquivo .xlsm original. Salvar nossa calculadora como "
+      "h": "1be6ac1d8e65",
+      "t": "Salvar nossa calculadora como um "
     },
     "rev:gridcraft:story:macros.b[1].t[1]": {
       "h": "5103585525ce",
@@ -281,16 +281,16 @@
       "t": " removeu suas macros."
     },
     "rev:gridcraft:story:macros.b[2].t[0]": {
-      "h": "204ecb577b2a",
-      "t": "Se você automatiza edições em arquivos .xlsm, confira se suas macros ainda rodam no Excel. Não verificamos se elas rodam após salvar nem se o app desktop as preserva."
+      "h": "8a2afc08bc19",
+      "t": "A ferramenta de linha de comando do GridCraft manteve o código da macro em seis arquivos .xlsm editáveis. Não verificamos se as macros ainda executam no Excel ou se o app de desktop as preserva."
     },
     "rev:gridcraft:story:pivottables.heading": {
       "h": "759894ffa10d",
       "t": "O GridCraft consegue criar Tabelas Dinâmicas?"
     },
     "rev:gridcraft:story:pivottables.b[0].t[0]": {
-      "h": "62e36c6c0280",
-      "t": "**Sim, mas confira como o GridCraft agrupa datas.** Ele pode somá-las como valores em vez de agrupar as vendas por mês."
+      "h": "0d7ba3841548",
+      "t": "**Sim, mas as datas podem acabar nos totais.** O GridCraft somou inicialmente nossas datas como valores em vez de agrupar as vendas por mês."
     },
     "rev:gridcraft:story:pivottables.b[1].t[0]": {
       "h": "6275b74c7a81",
@@ -341,8 +341,8 @@
       "t": ". Não é possível adicionar segmentações de dados nem itens calculados a uma Tabela Dinâmica, ou filtrá-la por valor."
     },
     "rev:gridcraft:story:pivottables.b[6].t[0]": {
-      "h": "9c6a487b89a1",
-      "t": "**Confira a formatação de moeda de volta no Excel.** Nossa Tabela Dinâmica manteve os totais, mas perdeu os sinais de dólar."
+      "h": "25ea3ece6556",
+      "t": "**Os sinais de dólar desapareceram** ao reabrirmos a Tabela Dinâmica no Excel. Os totais permaneceram os mesmos."
     },
     "rev:gridcraft:story:pivottables.b[7].t[0]": {
       "h": "c5388903b2b6",
@@ -393,8 +393,8 @@
       "t": "O GridCraft consegue lidar com pastas de trabalho grandes?"
     },
     "rev:gridcraft:story:big-files.b[0].t[0]": {
-      "h": "700a5e54d2fb",
-      "t": "**Experimente sua maior pasta de trabalho antes de trocar.** O GridCraft avisa que arquivos com muitas fórmulas ou planilhas grandes podem "
+      "h": "fe1427f03d38",
+      "t": "**Pastas de trabalho grandes podem travar.** O GridCraft avisa que arquivos com muitas fórmulas ou planilhas grandes podem "
     },
     "rev:gridcraft:story:big-files.b[0].t[1]": {
       "h": "335088a11863",
@@ -429,8 +429,8 @@
       "t": "É seguro excluir linhas de uma lista filtrada?"
     },
     "rev:gridcraft:qa[0][1]": {
-      "h": "430e8ee88e3e",
-      "t": "**Limpe o filtro primeiro.** Os criadores do GridCraft dizem que ele também exclui as linhas ocultas entre as que você seleciona. O Excel as mantém. Se você classificar pelo menu de filtro do GridCraft, confira a ordem depois. Às vezes, ela não muda."
+      "h": "ae8dfb9b6b66",
+      "t": "**Limpe o filtro primeiro.** Os desenvolvedores do GridCraft dizem que isso também exclui linhas ocultas entre as selecionadas. O Excel as mantém intactas.\n\nOrdenar pelo menu de filtro do GridCraft às vezes deixa a ordem inalterada."
     },
     "rev:gridcraft:qa[0][2]": {
       "h": "4e0612daa54e",
@@ -477,8 +477,8 @@
       "t": "Vou perder meu trabalho se o GridCraft travar?"
     },
     "rev:gridcraft:qa[4][1]": {
-      "h": "9c168171cf44",
-      "t": "**Salve uma cópia XLSX separada e confira Downloads.** Em outubro, uma pessoa perdeu o trabalho quando o GridCraft fechou sem avisar. Não verificamos o que ele recupera após uma falha."
+      "h": "ce06f8c0a58f",
+      "t": "**Uma pessoa perdeu trabalho quando o GridCraft fechou sem perguntar se queria salvar.** Não verificamos o que ele recupera após uma falha."
     },
     "rev:gridcraft:qa[4][2]": {
       "h": "209012f27ef1",
@@ -597,16 +597,16 @@
       "t": "O Excel mostra as alterações de todos enquanto são feitas. No GridCraft, uma pessoa trabalha no arquivo por vez."
     },
     "rev:gridcraft:note:pivottables": {
-      "h": "24880f3e1f8b",
-      "t": "Você pode agrupar vendas por mês nos dois apps. No GridCraft, confira se as datas estão agrupadas antes de usar os totais."
+      "h": "e17c7f74209f",
+      "t": "Você pode agrupar as vendas por mês nos dois apps. O Excel agrupou nossas datas automaticamente, enquanto o GridCraft exigiu agrupamento manual."
     },
     "rev:gridcraft:note:charts-that-follow-your-data": {
       "h": "0a2432b049d0",
       "t": "Ambos criam gráficos comuns. O GridCraft não oferece a opção de adicionar barras de erro nem de definir os limites de um eixo."
     },
     "rev:gridcraft:note:opens-and-saves-excel-files": {
-      "h": "a342bfb474f2",
-      "t": "O GridCraft abre e salva arquivos XLSX. Confira a formatação de moeda no Excel antes de enviar um relatório. Nossa PivotTable perdeu seus sinais de dólar mesmo com os totais inalterados."
+      "h": "485ee6c9d486",
+      "t": "O GridCraft abre e salva arquivos XLSX. Nossa Tabela Dinâmica perdeu os sinais de dólar no Excel, mesmo com os totais inalterados."
     },
     "rev:gridcraft:note:sorting-and-filtering": {
       "h": "49cc29b87d09",
@@ -737,8 +737,8 @@
       "t": "O Excel permite escolher a área, a orientação e a escala. No Chrome, o GridCraft permite imprimir uma seleção, usar orientação paisagem e ajustar uma planilha a uma página. O GridCraft pode cortar texto que transborda para uma coluna vizinha vazia. Alargue primeiro a coluna que contém o texto. No Agent-Native, Print abre um PDF. Imprima a partir do seu visualizador de PDF."
     },
     "rev:gridcraft:note:csv": {
-      "h": "19677e747083",
-      "t": "Os dois abrem arquivos CSV em colunas editáveis. O GridCraft tenta identificar o separador e a codificação do texto, então confira se as colunas e os caracteres estão corretos."
+      "h": "b93e27430cc7",
+      "t": "Ambos abrem arquivos CSV em colunas editáveis. O GridCraft adivinha o separador e a codificação de texto."
     },
     "rev:gridcraft:note:tables": {
       "h": "2d2f7b40f16c",

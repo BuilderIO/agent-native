@@ -29,8 +29,8 @@
       "t": "20분이 아니라 10분밖에 없다면 건너뛸 수 있는 슬라이드를 숨기세요. 더 긴 발표를 위해 덱에는 여전히 남아 있을 것입니다."
     },
     "rev:deckcraft:snag": {
-      "h": "994278ce693d",
-      "t": "발표할 컴퓨터에서 레이아웃을 확인하세요. 여기서 편집한 내용은 PowerPoint에 반영됐지만, 일부 슬라이드는 다르게 보였습니다."
+      "h": "89cf60aa50c8",
+      "t": "**일부 슬라이드는 편집 내용이 PowerPoint로 돌아갔는데도 발표용 컴퓨터에서 다르게 보였습니다.**"
     },
     "rev:deckcraft:comparison": {
       "h": "5697d03daef4",
@@ -41,8 +41,8 @@
       "t": "**단계별로 차례로 나타나는 슬라이드는 리허설해 보세요.** DeckCraft는 PowerPoint 애니메이션 중 일부만 지원합니다.\n\nDeckCraft에는 코딩 에이전트가 슬라이드를 편집할 수 있는 MCP 서버가 안내되어 있습니다. PowerPoint 매크로를 사용하려면 PowerPoint가 필요합니다. DeckCraft는 .pptm 파일을 열 수 없습니다."
     },
     "rev:deckcraft:takeaway": {
-      "h": "36beaf61a365",
-      "t": "발표용 컴퓨터에서 리허설할 수 있다면 직접 쓰는 발표에 DeckCraft가 어울립니다. 회사 서체라면 해당 서체가 설치된 Mac 앱을 사용하세요.\n\n**비디오, 복잡한 애니메이션, 동료가 업데이트해야 하는 차트에는 PowerPoint를 유지하세요.** 리허설로 깨진 비디오를 발견할 수는 있지만, 차트는 데이터를 잃은 뒤에도 멀쩡해 보일 수 있습니다."
+      "h": "ecb440232039",
+      "t": "DeckCraft는 직접 작성하는 발표에 맞습니다. 회사 서체가 필요하다면 폰트를 설치한 Mac 앱을 사용하세요.\n\n**비디오, 복잡한 애니메이션, 동료가 업데이트해야 하는 차트에는 PowerPoint를 유지하세요.** 차트는 데이터를 잃은 뒤에도 멀쩡해 보일 수 있습니다."
     },
     "rev:deckcraft:feedback": {
       "h": "615e661943df",
@@ -153,8 +153,8 @@
       "t": "두 앱 모두 19개 중 12개가 제대로 보였습니다"
     },
     "rev:deckcraft:compat.table.row[0].c[1]": {
-      "h": "21dafe30a82f",
-      "t": "모든 파일이 편집 내용을 그대로 유지했고, 19개 중 18개는 PowerPoint로 돌아가서도 제대로 보였습니다. 일부 슬라이드는 DeckCraft 자체에서는 다르게 보일 수 있으니, 보내기 전에 두 곳 모두에서 확인하세요."
+      "h": "8f0ffaa2ecb7",
+      "t": "덱 19개 모두 저희 편집 내용을 유지했고, 18개는 PowerPoint에서 제대로 보였습니다. 19개 중 7개는 DeckCraft 웹 편집기 자체에서 다르게 보였습니다."
     },
     "rev:deckcraft:compat.table.row[1].c[0]": {
       "h": "c0a3d0212a5c",
@@ -177,8 +177,8 @@
       "t": "실제 발표에 DeckCraft를 믿고 사용해도 될까요?"
     },
     "rev:deckcraft:story:presenting-with-deckcraft.body": {
-      "h": "1cbb2267113c",
-      "t": "**발표할 컴퓨터에서 슬라이드 변경을 리허설하세요.** 두 앱 모두 슬라이드 사이의 효과를 Transitions 탭에 두지만, DeckCraft에서는 효과가 다르게 보일 수 있는 것도 있습니다.\n\nDeckCraft는 발표자 노트를 별도 창에서 엽니다. 발표자 한 명이 노트도 그곳에서 봤다고 해서, 자신의 화면에 노트를 두고 청중 화면을 확인하세요.\n\nDeckCraft는 애니메이션 효과 64개를 나열하고 WMV 비디오를 지원하지 않습니다. 사용자들은 Touch Bar가 있는 MacBook Pro에서 충돌이 발생했고 Linux에서는 비디오가 재생되지 않았다고 보고했습니다."
+      "h": "a956153d9d23",
+      "t": "**효과는 DeckCraft에서 다르게 보일 수 있고, 발표자 노트는 청중 화면에 닿을 수 있습니다.** 두 앱 모두 슬라이드 간 효과를 Transitions 탭에 넣지만, 일부 효과는 DeckCraft에서 다르게 보입니다.\n\nDeckCraft는 발표자 노트를 별도 창에서 엽니다. 본인 화면에 두세요. 발표자 한 명은 노트가 청중 화면에도 나타나는 것을 봤습니다.\n\nDeckCraft는 애니메이션 효과 64개를 안내하고 WMV 비디오를 지원하지 않습니다. 사용자는 Touch Bar가 있는 MacBook Pro에서 충돌이 났고 Linux에서 비디오가 시작되지 않았다고 보고했습니다."
     },
     "rev:deckcraft:story:presenting-with-deckcraft.img[0].alt": {
       "h": "3b351f54d371",
@@ -417,12 +417,12 @@
       "t": "DeckCraft의 슬라이드에 댓글을 남기세요."
     },
     "rev:deckcraft:note:slide-transitions": {
-      "h": "e0c18ba317c2",
-      "t": "일부 효과는 DeckCraft에서 다르게 보입니다. 중요한 효과는 미리 연습하세요."
+      "h": "44859928df1a",
+      "t": "**일부 효과는 DeckCraft에서 다르게 보입니다.**"
     },
     "rev:deckcraft:note:font-replacement": {
-      "h": "27370831538c",
-      "t": "DeckCraft는 한 번에 서체 하나만 바꿉니다. 변경할 때마다 작은 레이블을 확인하세요."
+      "h": "f419f559bfe9",
+      "t": "DeckCraft는 서체를 한 번에 하나씩 바꾸므로, 작은 레이블은 따로 변경해야 합니다."
     },
     "orig:powerpoint:plans": {
       "h": "5a9830b3be3d",

@@ -57,8 +57,8 @@
       "t": "**Ein Abfrageplan ist schwerer zu lesen.** Ein grafischer Plan ist in TablePlus noch eine Anfrage. Bei PostgreSQL können Sie EXPLAIN selbst ausführen und den zurückgegebenen Text lesen."
     },
     "alt:tableplus:orig.rev.bad[2]": {
-      "h": "3e368d571c9d",
-      "t": "**Prüfen Sie zuerst Ihre Datenbank.** TablePlus führt Firebird und Teradata nicht unter den unterstützten Datenbanken. DBeaver Community führt beide."
+      "h": "d07b644a05f8",
+      "t": "**TablePlus führt weder Firebird noch Teradata auf.** DBeaver Community führt beide auf."
     },
     "alt:tableplus:orig.rev.q[0].text": {
       "h": "b1c36d994d3c",

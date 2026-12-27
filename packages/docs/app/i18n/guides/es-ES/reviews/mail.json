@@ -13,8 +13,8 @@
       "t": "Un cliente de correo gratuito para Gmail"
     },
     "rev:mail:reason": {
-      "h": "a6de646c2b64",
-      "t": "Agent-Native Mail es una bandeja de entrada gratuita y aún en fase inicial para la cuenta de Gmail que ya tienes. Está pensada para quienes encuentran demasiado recargada la página de Gmail y quieren moverse por las conversaciones con el teclado. Mantén Gmail abierto a su lado: aún no hemos confirmado que haya una app para el móvil, correo sin conexión o varias cuentas en una misma lista, y es una app nuestra."
+      "h": "c1e2446faa55",
+      "t": "Creamos Agent-Native Mail, una bandeja de entrada gratuita que reúne varias cuentas de Gmail. Puedes moverte entre conversaciones con el teclado, pero necesitas una conexión a internet."
     },
     "rev:mail:headline": {
       "h": "aaec1702d1d7",
@@ -37,16 +37,16 @@
       "t": "Funciones"
     },
     "rev:mail:tradeoff": {
-      "h": "a0c25773b01f",
-      "t": "**Gmail tiene filtros, un panel de lectura, sus propias apps para móviles y correo sin conexión en Chrome.** Algunas de estas funciones deben activarse. Además, Gmail resume gratis las conversaciones largas en algunos idiomas.\n\nEl signo de interrogación de Agent-Native Mail indica que no hemos confirmado esa función. Las respuestas sobre Gmail proceden de las páginas de ayuda de Google. Aún no hemos confirmado que Agent-Native Mail tenga una app para móviles, correo sin conexión o la opción de ver varias cuentas en una sola lista."
+      "h": "49e41d051cf2",
+      "t": "**Agent-Native Mail reúne varias cuentas de Gmail en una sola bandeja de entrada en tu ordenador.** Busca una sola vez en todas ellas. En Gmail en el ordenador, cambias de cuenta. Su app de teléfono tiene una vista con todas las bandejas de entrada."
     },
     "rev:mail:takeaway": {
-      "h": "9164607ee1f8",
-      "t": "**Prueba Agent-Native Mail si tienes una cuenta de Gmail, encuentras demasiado recargada su página y te gusta probar herramientas nuevas.** Empieza con una cuenta de Gmail secundaria si tienes una y mantén Gmail abierto a su lado mientras decides.\n\n**Sigue con Gmail si necesitas tener varias cuentas juntas en el móvil, usar el correo sin conexión o contar con una app para el móvil.** No hemos confirmado ninguna de esas opciones aquí. También te conviene seguir con Gmail si tienes correos a los que no querrías que otra empresa tuviera acceso.\n\nSi lo que te molesta es la IA en Gmail, prueba a desactivarla en la configuración de Gmail antes de cambiar nada."
+      "h": "70c8d1ed38d4",
+      "t": "**Prueba Agent-Native Mail si quieres buscar en varias cuentas de Gmail a la vez** y responder sin salir de la lista de conversaciones.\n\n**Quédate con Gmail si necesitas su app de teléfono o acceso sin conexión en Chrome.** Si solo quieres una bandeja de entrada más tranquila, prueba primero a desactivar las pestañas extra de Gmail."
     },
     "rev:mail:feedback": {
-      "h": "708754e8693e",
-      "t": "Builder.io desarrolla Agent-Native Mail y administra este sitio. Aún se desconocen demasiadas funciones de la tabla, así que todavía no las puntuamos.\n\nLas imágenes muestran cómo los mods Split Reading Pane y Priority Inbox cambian la bandeja de entrada. No hemos probado esos mods. Evaluamos nuestras apps con los mismos criterios que las demás. Las descripciones de las funciones de Gmail proceden de las páginas de ayuda de Google. El primer plano del mod Unanswered questions está recortado de una imagen nuestra y muestra correos inventados."
+      "h": "8c1d7f61a975",
+      "t": "Builder.io crea Agent-Native Mail y gestiona este sitio.\n\nLas imágenes muestran cómo los mods Split Reading Pane y Priority Inbox cambian la bandeja de entrada. No hemos probado esos mods. Calificamos nuestras propias apps con las mismas reglas que las demás. Las descripciones de funciones de Gmail proceden de las páginas de ayuda de Google. El primer plano del mod Unanswered questions está recortado de una imagen nuestra y muestra correos inventados."
     },
     "rev:mail:desc": {
       "h": "e387b69b7230",
@@ -65,8 +65,8 @@
       "t": "**Puedes trabajar desde el teclado.** Muévete por las conversaciones con j y k o con las teclas de flecha, y ve el hilo mientras respondes."
     },
     "rev:mail:v.bad[0]": {
-      "h": "9ef6f9cfcc00",
-      "t": "**Puede que no sustituya la app de Gmail en su teléfono.** No hemos confirmado que haya una app para el teléfono, correo sin conexión ni varias cuentas en una sola lista."
+      "h": "c7ae89c45b55",
+      "t": "**Necesitas una conexión.** Agent-Native Mail no tiene modo sin conexión ni una app de teléfono propia."
     },
     "rev:mail:v.bad[1]": {
       "h": "3002039e8972",
@@ -89,8 +89,8 @@
       "t": "Se muestra con nuestro mod Unanswered questions."
     },
     "rev:mail:method[0][0]": {
-      "h": "758d614867c4",
-      "t": "Hemos quitado la nota de Desarrollo de Gmail porque las entradas del blog, las actualizaciones para móviles y una implementación limitada no ofrecen un historial completo de lanzamientos web."
+      "h": "312d8727c8da",
+      "t": "Confirmamos actualizaciones de Gmail en la web en cinco meses. Los anuncios de Google no nos indican cuándo terminó cada despliegue."
     },
     "rev:mail:method[1][0]": {
       "h": "eb8d6e4784bf",
@@ -125,8 +125,8 @@
       "t": "Qué necesita"
     },
     "rev:mail:compat.table.takeaway": {
-      "h": "bf915d2384a4",
-      "t": "Mantenga Gmail abierto a su lado mientras decide, sobre todo para el correo en el teléfono, sin conexión y con varias cuentas."
+      "h": "48008e33da97",
+      "t": "Usa Agent-Native Mail para las cuentas de Gmail. Para una bandeja de entrada que también incluya Outlook o Yahoo, prueba Thunderbird."
     },
     "rev:mail:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -153,12 +153,12 @@
       "t": "Solo se conecta a Gmail, no a Outlook, iCloud ni Yahoo."
     },
     "rev:mail:compat.table.row[2].c[0]": {
-      "h": "bc1c29a467ae",
-      "t": "No confirmado"
+      "h": "f6751cc436bd",
+      "t": "Documentado"
     },
     "rev:mail:compat.table.row[2].c[1]": {
-      "h": "0f52c647813f",
-      "t": "**No hemos confirmado que pueda mostrar varias cuentas a la vez**."
+      "h": "39e268f4ab7b",
+      "t": "**Ve mensajes de varias cuentas de Gmail a la vez.** El proyecto Mail documenta esta función. No la hemos probado con cuentas reales."
     },
     "rev:mail:story:less-noise.heading": {
       "h": "63aa672585a3",
@@ -357,8 +357,8 @@
       "t": "No probado"
     },
     "gr:reviews/mail:Gmail:Development.s": {
-      "h": "2cb908aa5fc8",
-      "t": "Las actualizaciones para móviles y los anuncios sobre despliegues graduales no nos dan un registro completo de las versiones de Gmail en la web."
+      "h": "312d8727c8da",
+      "t": "Confirmamos actualizaciones de Gmail en la web en cinco meses. Los anuncios de Google no nos indican cuándo terminó cada despliegue."
     },
     "gr:reviews/mail:Gmail:Development.st": {
       "h": "5f1009f86533",

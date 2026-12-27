@@ -45,8 +45,8 @@
       "t": "**Puede dibujar una colección completa de logotipos en un solo archivo** con varias mesas de trabajo, malla de degradado y vectorización de imágenes. VectorCraft no tiene enlaces para que los clientes revisen el trabajo y no puede dibujar a partir de una descripción escrita."
     },
     "rev:vectorcraft:takeaway": {
-      "h": "7dc56ad27839",
-      "t": "**Elija VectorCraft para crear sus propios logotipos, iconos y carteles si puede entregar un PDF o SVG.** Sus herramientas y atajos son similares a los de Illustrator, y alcanzó la misma velocidad de apertura que Illustrator con un mapa grande, además de guardar los SVG más rápido.\n\n**Siga usando Illustrator para trabajar con archivos .ai editables, controles de fuentes variables o el uso diario de una tableta.** VectorCraft aún está en fase alfa, así que guarde copias de seguridad y revise cada PDF o SVG exportado antes de entregarlo.\n\nSi busca un editor SVG gratuito y consolidado que admita varias páginas, Inkscape es otra opción."
+      "h": "8ab22fa40e68",
+      "t": "**Elige VectorCraft para tus propios logotipos, iconos y carteles si puedes entregarlos en PDF o SVG.** Sus herramientas y atajos se sienten cercanos a Illustrator, e igualó la velocidad de apertura de Illustrator en un mapa grande mientras guardaba SVG más rápido.\n\n**Quédate con Illustrator para archivos .ai editables, controles de fuentes variables o trabajo diario con tableta.** VectorCraft aún está en alfa, con bloqueos notificados, trazos PDF irregulares y errores de fuentes en SVG.\n\nSi quieres un editor SVG gratuito y maduro con soporte multipágina, Inkscape es otra opción."
     },
     "rev:vectorcraft:feedback": {
       "h": "95a54daa3f74",
@@ -61,8 +61,8 @@
       "t": "Después de crear aquí un logotipo o un cartel, **¿cuánto del dibujo seguirá siendo editable** cuando el cliente lo abra en Illustrator? ¿Y será una versión alfa lo bastante estable para un trabajo remunerado?"
     },
     "rev:vectorcraft:v.good[0]": {
-      "h": "f6049793ac99",
-      "t": "**Prueba primero con una copia de tu archivo .ai.** VectorCraft indica que abre muchos archivos de Illustrator, aunque no lo hemos comprobado."
+      "h": "09d09dacb4b1",
+      "t": "**La importación nativa de .ai está integrada.** VectorCraft afirma que abre muchos archivos de Illustrator, aunque no lo hemos probado."
     },
     "rev:vectorcraft:v.good[1]": {
       "h": "e15b7c78f04a",
@@ -73,12 +73,12 @@
       "t": "**Puedes apartar de la vista un dibujo recargado.** Desactiva una capa para ocultar toda una escena, o un grupo para ocultar un solo objeto."
     },
     "rev:vectorcraft:v.bad[0]": {
-      "h": "372a65c455bf",
-      "t": "**Conserva el archivo original de Illustrator.** Quienes la crean advierten que, al importar, los pinceles y efectos pueden convertirse en formas simples, y que al guardar como .ai se pueden perder capas y efectos."
+      "h": "3a40fbe5219f",
+      "t": "**Los pinceles, las capas y los efectos pueden aplanarse o perderse.** Los creadores advierten de que los pinceles y los efectos pueden convertirse en formas simples al importar, y de que guardar de nuevo en .ai puede perder capas y efectos."
     },
     "rev:vectorcraft:v.bad[1]": {
-      "h": "12e23b8a62e5",
-      "t": "**Haz una copia de seguridad de tu trabajo y prueba primero la tableta.** Hay usuarios que mencionan cierres inesperados, clics que no se registran y trazos que no responden a la presión del lápiz."
+      "h": "87814d0cc911",
+      "t": "**Se han notificado bloqueos y errores con tabletas.** Los usuarios informan de bloqueos, clics perdidos y trazos que ignoran la presión de la pluma."
     },
     "rev:vectorcraft:win.alt": {
       "h": "67b4a64c74ed",
@@ -101,8 +101,8 @@
       "t": "Colaboradores de VectorCraft"
     },
     "rev:vectorcraft:perf": {
-      "h": "d16caa7e82ba",
-      "t": "**Illustrator y VectorCraft abrieron un mapa detallado aproximadamente al mismo ritmo**, con SVG-Edit un segundo por detrás aproximadamente. En un logotipo sencillo apenas notarás la diferencia.\n\n**Guardar como SVG se sintió rápido en los tres**, con VectorCraft un poco por delante."
+      "h": "79c1b093e979",
+      "t": "**Illustrator y VectorCraft abrieron un mapa detallado aproximadamente al mismo ritmo**, con SVG-Edit un segundo por detrás aproximadamente. En un logotipo sencillo quizá notes menos diferencia.\n\n**Guardar como SVG se sintió rápido en los tres**, con VectorCraft un poco por delante."
     },
     "rev:vectorcraft:method[0][0]": {
       "h": "4b9fcecc5b6f",
@@ -125,8 +125,8 @@
       "t": "¿Se abrirán tus archivos de Illustrator en VectorCraft?"
     },
     "rev:vectorcraft:compat.body": {
-      "h": "6573bb407bdf",
-      "t": "**Comprueba el archivo guardado en Illustrator antes de prometérselo a alguien.**"
+      "h": "27e0beba83f9",
+      "t": "**Las capas y los efectos en vivo pueden cambiar al guardar de nuevo como .ai**, y 8 de 20 SVG exportados fallaron al volver a Illustrator (uno no estaba claro)."
     },
     "rev:vectorcraft:compat.evidence": {
       "h": "5475403f046b",
@@ -137,8 +137,8 @@
       "t": "Lo que aportas"
     },
     "rev:vectorcraft:compat.table.takeaway": {
-      "h": "333df97e63a6",
-      "t": "Conserva el original si más adelante necesitas ajustar pinceles o efectos."
+      "h": "3c0a4ef2a5d8",
+      "t": "**Los pinceles y los efectos pueden aplanarse en formas simples**, y solo 11 de 20 SVG exportados volvieron intactos en Illustrator."
     },
     "rev:vectorcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -169,8 +169,8 @@
       "t": "11 de 20 aprobados"
     },
     "rev:vectorcraft:compat.table.row[2].c[1]": {
-      "h": "c323d4dc3797",
-      "t": "Comprueba si hay **cuadros rosas detrás del texto** y líneas finas sobre zonas sólidas en mapas, los dos problemas más comunes."
+      "h": "978d0d672b61",
+      "t": "**Los cuadros rosas detrás del texto** y las líneas finas sobre zonas sólidas en los mapas fueron los dos problemas más frecuentes en los ocho dibujos que fallaron."
     },
     "rev:vectorcraft:story:logo.heading": {
       "h": "284ecc5414fa",
@@ -193,12 +193,12 @@
       "t": "¿Funcionará tu tableta gráfica?"
     },
     "rev:vectorcraft:story:pen-tablet.b[0].t[0]": {
-      "h": "d470c1e07b02",
-      "t": "**Prueba la tableta antes de trasladar un trabajo de rotulación o ilustración.** En el registro de errores de VectorCraft, hay usuarios que mencionan clics que no se registran y líneas que no responden a la presión, aunque un usuario de Linux dice que una actualización lo solucionó."
+      "h": "69ec2f3b77bc",
+      "t": "**Las tabletas de dibujo tienen informes de errores abiertos.** En el registro de errores de VectorCraft se informan de clics perdidos y líneas que ignoran la presión, aunque un usuario de Linux dice que una actualización lo solucionó en su caso."
     },
     "rev:vectorcraft:story:pen-tablet.b[1].t[0]": {
-      "h": "f1192d094d41",
-      "t": "No hemos probado una tableta. Los usuarios también comentan que han tenido que reasignar los atajos para apilar capas en Mac y que los puntos de control se bloquean después de una distorsión de envolvente, así que pruebe primero sus atajos habituales con un dibujo sencillo."
+      "h": "61b67bb4bca0",
+      "t": "Nosotros no hemos probado una tableta. Los usuarios también informan de que hay que reasignar los atajos de apilamiento de capas en Mac y de que los puntos de control se bloquean tras la distorsión de envolvente."
     },
     "rev:vectorcraft:story:trace-a-photo.heading": {
       "h": "3012de4c1e01",
@@ -229,8 +229,8 @@
       "t": "¿Puede VectorCraft abrir mis archivos .ai?"
     },
     "rev:vectorcraft:qa[1][1]": {
-      "h": "c18bd8eecb07",
-      "t": "**Se abren muchos archivos .ai, pero conserve los originales.** Algunos pinceles y efectos se convierten en formas simples."
+      "h": "18ff91e99fdf",
+      "t": "**Se abren muchos archivos .ai, afirman sus creadores**, aunque algunos pinceles y efectos se convierten en formas simples."
     },
     "rev:vectorcraft:qa[1][2]": {
       "h": "8e7a3e1e28ab",
@@ -241,8 +241,8 @@
       "t": "¿Puedo enviar un archivo de VectorCraft a alguien que use Illustrator?"
     },
     "rev:vectorcraft:qa[2][1]": {
-      "h": "c225350aa71a",
-      "t": "**Envíe un PDF para verlo o imprimirlo**, o compruebe un SVG en Illustrator antes de enviarlo para que lo editen. VectorCraft también guarda archivos .ai, pero pueden perderse capas y efectos."
+      "h": "b2b3787d1aa5",
+      "t": "**El PDF funciona para ver o imprimir**, mientras que 11 de 20 SVG exportados volvieron intactos en Illustrator. VectorCraft también guarda archivos .ai, aunque las capas y los efectos pueden perderse."
     },
     "rev:vectorcraft:qa[2][2]": {
       "h": "d5c8e608b514",
@@ -253,8 +253,8 @@
       "t": "¿Está listo VectorCraft para trabajos remunerados?"
     },
     "rev:vectorcraft:qa[3][1]": {
-      "h": "e752b62efc43",
-      "t": "**Empiece con una tarea sencilla que pueda entregar como SVG, PNG o PDF.** VectorCraft aún está en fase alpha, así que guarde copias de seguridad y compruebe el archivo final."
+      "h": "e2a50d9df213",
+      "t": "**Sirve para trabajos sencillos en SVG, PNG o PDF**, aunque aún está en alfa, con bloqueos notificados y trazos PDF irregulares."
     },
     "rev:vectorcraft:qa[3][2]": {
       "h": "14eb0adda435",
@@ -377,8 +377,8 @@
       "t": "VectorCraft 0.25.3 con la mariposa calcada y una zona marrón en la parte superior del ala"
     },
     "rev:vectorcraft:v.bad[2]": {
-      "h": "60c6c45a7dea",
-      "t": "**Tenga en cuenta que la fase alfa puede presentar problemas con el texto y las exportaciones.** Los usuarios comentan que faltan los controles deslizantes de fuentes variables, que el texto de Illustrator pegado se divide en líneas, que los trazos quedan irregulares en los PDF y que aparecen recuadros rosas detrás de las fuentes que faltan en los SVG."
+      "h": "b6d828fb678d",
+      "t": "**El texto y las exportaciones aún muestran errores de la versión alfa.** Los usuarios informan de controles deslizantes de fuentes variables que faltan, texto pegado desde Illustrator que se divide en líneas, trazos irregulares en PDF y cuadros rosas detrás de las fuentes que faltan en SVG."
     },
     "rev:vectorcraft:story:logo.b[3].t[0]": {
       "h": "89c5d3a22e64",
@@ -389,8 +389,8 @@
       "t": "¿Cómo funciona con la tipografía, los archivos de impresión y la automatización?"
     },
     "rev:vectorcraft:story:print-and-type.b[0].t[0]": {
-      "h": "a83ec4f5efc1",
-      "t": "**VectorCraft incluye las funciones básicas de impresión en papel, pero pruebe la tipografía y los PDF antes de comprometerse con un trabajo.** Admite la exportación PDF/X, estilos de texto reutilizables y Separations Preview, donde vimos la tinta cian por separado sin imprimir."
+      "h": "1e75e3e6c465",
+      "t": "**VectorCraft incluye lo esencial para imprimir, aunque persisten errores de texto y PDF.** Admite la exportación PDF/X, estilos de texto reutilizables y Separations Preview, donde vimos la tinta cian por separado sin imprimir."
     },
     "rev:vectorcraft:story:print-and-type.b[1].t[0]": {
       "h": "a7c02290009b",

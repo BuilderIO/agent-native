@@ -45,8 +45,8 @@
       "t": "**Legen Sie vor dem Wechsel fest, wer Zugriff braucht.** Im kostenlosen Tarif von Notion sind zehn Gäste erlaubt, während der kostenlose Cloud-Tarif von AppFlowy für eine Person gedacht ist.\n\nDer separate kostenlose Server von AppFlowy erlaubt bis zu drei Gäste, funktioniert aber nicht mit den Desktop- oder Mobil-Apps."
     },
     "rev:appflowy:takeaway": {
-      "h": "7d5a07ddfcd9",
-      "t": "**Wählen Sie AppFlowy, wenn Sie meist allein arbeiten und Ihre Seiten, Boards und Kalender auf Ihrem eigenen Computer behalten möchten.** Sie können offline ohne Konto beginnen.\n\nPrüfen Sie zuerst in einem Projekt Daten und Bilder und öffnen Sie eine exportierte Seite in Notion, bevor Sie sich festlegen.\n\nBleiben Sie bei Notion, wenn Ihr Team bereits Datenbanken teilt und Berechtigungen Seite für Seite setzt."
+      "h": "8851923c4c61",
+      "t": "**Wähle AppFlowy, wenn du meist allein arbeitest und deine Seiten, Boards und Kalender auf deinem eigenen Computer behalten willst.** Du kannst offline ohne Konto starten.\n\nImportierte CSV-Daten verschoben sich auf US Pacific Time um einen Tag nach vorn, lokale Bilder brauchten vollständige Dateipfade, und keine unserer 12 Seiten behielt ihre Formatierung auf dem Weg zurück zu Notion.\n\nBleibe bei Notion, wenn dein Team bereits Datenbanken teilt und Berechtigungen Seite für Seite festlegt."
     },
     "rev:appflowy:desc": {
       "h": "22dc58eb7f39",
@@ -73,12 +73,12 @@
       "t": "**Sie können Seiten als PDF, HTML oder Markdown und Tabellen als CSV speichern.** Der Mod Export Markdown speichert mehrere Seiten auf einmal in einem Ordner. Bewahren Sie Anhänge, Chats und Datenbanken separat auf."
     },
     "rev:appflowy:v.bad[0]": {
-      "h": "82cd004e15c6",
-      "t": "**Probieren Sie ein kleines Projekt, bevor Sie wechseln.** Importierte CSV-Daten können einen Tag zu früh landen. Bilder, die neben Markdown-Seiten gespeichert sind, laden nicht, bis Sie jedem Dateipfad vollständig angeben."
+      "h": "32681585e366",
+      "t": "**Importierte CSV-Daten können sich um einen Tag nach vorn verschieben.** Bilder, die neben Markdown-Seiten gespeichert sind, werden möglicherweise nicht geladen, es sei denn, du gibst den vollständigen Pfad jeder Datei an (unsere luden nicht ohne vollständige Pfade)."
     },
     "rev:appflowy:v.bad[1]": {
-      "h": "046892cdde00",
-      "t": "**Prüfen Sie die Formatierung, wenn Sie zurück nach Notion wechseln.** Ihre Bearbeitungen überleben, aber Überschriften, Zitate und Tabellen werden zu Klartext mit sichtbaren Formatierungszeichen."
+      "h": "5f270d62c014",
+      "t": "**Seiten verloren ihre Formatierung auf dem Weg zurück zu Notion.** Alle 12 unserer Seiten behielten ihre Bearbeitungen, aber Überschriften, Zitate und Tabellen wurden zu bloßem Text mit sichtbaren Formatierungszeichen."
     },
     "rev:appflowy:v.bad[2]": {
       "h": "2aafd90388e2",
@@ -89,8 +89,8 @@
       "t": "**Sie brauchen eine zweite Kopie wichtiger Arbeit.** Im Juni 2026 berichtete ein Linux-Nutzer, AppFlowy sei nach einem Update „komplett kaputt“ gewesen. Auch eine Neuinstallation half nicht. Exportieren Sie Seiten, die Sie nicht ersetzen könnten."
     },
     "rev:appflowy:v.bad[4]": {
-      "h": "c8ad8810a97a",
-      "t": "**Lange Seiten werden möglicherweise überhaupt nicht importiert.** AppFlowy kann eine lange Markdown-Seite ablehnen: Ein 1.4 MB-Leitfaden erhielt „This request isn’t valid.“. Teilen Sie ihn in kleinere Dateien, und er wird importiert."
+      "h": "552a245f81ca",
+      "t": "**Lange Seiten werden möglicherweise gar nicht importiert.** AppFlowy kann eine lange Markdown-Seite ablehnen: Ein Leitfaden mit 1.4 MB erhielt „This request isn't valid.“ Das Aufteilen dieses Leitfadens in drei kleinere Dateien ließ ihn sich importieren."
     },
     "rev:appflowy:win.alt": {
       "h": "6d5ed1a7534c",
@@ -141,8 +141,8 @@
       "t": "Können Sie Ihre Notion-Seiten in AppFlowy übernehmen?"
     },
     "rev:appflowy:compat.body": {
-      "h": "85c71db23894",
-      "t": "**Für eine lokale Kopie exportieren Sie Markdown und CSV aus Notion**, entpacken Sie den Download und importieren Sie die Seiten und Tabellen separat. Das erneute Exportieren der Tabelle behebt verschobene Daten nicht, prüfen Sie also Fristen, bevor Sie einen laufenden Zeitplan verschieben."
+      "h": "960924884ebf",
+      "t": "**Für eine lokale Kopie exportiere Markdown und CSV aus Notion**, entpacke den Download und importiere die Seiten und Tabellen separat. Daten, die sich um einen Tag nach vorn verschoben hatten, blieben auch nach erneutem Export der Tabelle verschoben."
     },
     "rev:appflowy:compat.evidence": {
       "h": "f4d8162b1f86",
@@ -153,8 +153,8 @@
       "t": "Was Sie mitnehmen"
     },
     "rev:appflowy:compat.table.takeaway": {
-      "h": "72ea76943630",
-      "t": "**Testen Sie zuerst ein kleines Projekt.** Prüfen Sie Fristen und Bilder in AppFlowy und öffnen Sie dann eine exportierte Seite in Notion, um zu sehen, ob die Formatierung erhalten bleibt."
+      "h": "47d1def19a25",
+      "t": "**Daten, Bilder und Formatierung sind die Stellen, an denen der Umzug dich erwischt.** Daten können sich um einen Tag nach vorn verschieben, Bilder brauchen vollständige Pfade, und exportierte Seiten verlieren in Notion ihre Formatierung."
     },
     "rev:appflowy:compat.table.caption": {
       "h": "3b99a1e3d32c",
@@ -173,24 +173,24 @@
       "t": "Wird geöffnet; Bilder fehlen"
     },
     "rev:appflowy:compat.table.row[0].c[1]": {
-      "h": "3e6586006212",
-      "t": "**Geben Sie jedem Bild seinen vollständigen Dateipfad**. Lokale Bilder bleiben bei „Loading image…“, bis Sie das tun."
+      "h": "f674c56b5bdf",
+      "t": "**Gib jedem Bild seinen vollständigen Dateipfad.** Lokale Bilder können auf „Loading image…“ stehen bleiben, bis du das tust (unsere taten es)."
     },
     "rev:appflowy:compat.table.row[1].c[0]": {
       "h": "763601539b0d",
       "t": "Wird importiert; Datumsangaben verschoben"
     },
     "rev:appflowy:compat.table.row[1].c[1]": {
-      "h": "a8403c7e08e9",
-      "t": "Prüfen Sie Fristen. Importierte Daten können in der US-Pazifikzeit einen Tag zu früh landen: **Der 4. März wird zum 3. März**. Formeln kommen als Ergebnisse an, Sie müssen sie also neu aufbauen."
+      "h": "b9bdb08ccd58",
+      "t": "Importierte Daten können auf US Pacific Time einen Tag zu früh landen: **Der 4. März wurde zum 3. März** in unseren Dateien. Formeln kommen als Ergebnisse an, sodass du sie neu aufbauen musst."
     },
     "rev:appflowy:compat.table.row[2].c[0]": {
       "h": "b5a84181bc9d",
       "t": "0 von 12 sahen richtig aus"
     },
     "rev:appflowy:compat.table.row[2].c[1]": {
-      "h": "0af92a40316a",
-      "t": "Alle 12 Seiten behielten ihre Bearbeitungen, aber Notion zeigt ##, > und | anstelle von Unterüberschriften, Zitaten und Tabellen."
+      "h": "ac7ae4c7c0e7",
+      "t": "Alle 12 Seiten behielten unsere Bearbeitungen, aber Notion zeigte ##, > und | anstelle von Zwischenüberschriften, Zitaten und Tabellen."
     },
     "rev:appflowy:compat.table.row[3].c[0]": {
       "h": "53e01425f846",
@@ -205,8 +205,8 @@
       "t": "Bleiben meine Termine und Bilder erhalten?"
     },
     "rev:appflowy:story:moving-dates-and-pictures-to-appflowy.body": {
-      "h": "dce56b38e50f",
-      "t": "**Prüfen Sie Fristen gegen den ursprünglichen Kalender.** Importierte CSV-Daten können sich einen Tag nach vorn verschieben, und ein erneuter Export behebt sie nicht.\n\n**Behalten Sie die ursprünglichen Bilder.** AppFlowy kann Dateien nicht finden, die neben Markdown-Seiten gespeichert sind, bis Sie ihre vollständigen Pfade angeben."
+      "h": "cd3a540cd388",
+      "t": "**Importierte CSV-Daten verschoben sich auf US Pacific Time um einen Tag nach vorn**, und der erneute Export der Tabelle behob das nicht.\n\n**Bilder, die neben Markdown-Seiten gespeichert waren, luden ohne vollständige Dateipfade nicht** in unseren Dateien."
     },
     "rev:appflowy:story:moving-dates-and-pictures-to-appflowy.img[0].alt": {
       "h": "4bddff653c4e",
@@ -221,8 +221,8 @@
       "t": "Können Sie Ihre Arbeit wieder aus AppFlowy exportieren?"
     },
     "rev:appflowy:story:getting-work-out-of-appflowy.body": {
-      "h": "9113ddc5edb6",
-      "t": "**Ja, aber rechnen Sie damit, Seiten in Notion neu zu formatieren.** Alle Änderungen waren in unseren Markdown-ZIP-Dateien enthalten, aber Notion zeigte Zeichen wie ## statt Zwischenüberschriften an.\n\nWir haben nicht versucht, die entpackten Dateien einzeln zu importieren. Für eine gut lesbare Kopie speichern Sie eine Seite als PDF oder HTML und eine Tabelle als PDF oder CSV.\n\nMarkdown-Exporte legen Bilder in einem zusätzlichen Ordner ab. Der Mod Export Markdown speichert einen Arbeitsbereich in verschachtelten Ordnern, lässt aber Anhänge, Chats und Datenbanken aus."
+      "h": "d0a91cf0ad8f",
+      "t": "**Ja, aber erwarte, Seiten in Notion neu zu formatieren.** Bearbeitungen können in exportierten Markdown-ZIP-Dateien zurückkommen (alle 12 unserer taten es), aber Notion kann Rohzeichen wie ## anstelle von Zwischenüberschriften zeigen.\n\nWir haben nicht versucht, die entpackten Dateien separat zu importieren. Für eine Kopie zum Lesen speichere eine Seite als PDF oder HTML und eine Tabelle als PDF oder CSV.\n\nMarkdown-Exporte legen Bilder in einen Begleitordner. Die Export Markdown-Mod speichert einen Arbeitsbereich als verschachtelte Ordner, überspringt aber Anhänge, Chats und Datenbanken."
     },
     "rev:appflowy:story:getting-work-out-of-appflowy.img[0].alt": {
       "h": "6cdcc6f19fa2",
