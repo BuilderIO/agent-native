@@ -30,7 +30,12 @@ export const wordcraft: AppGuide = {
     height: 800,
     alt: "A report about Yosemite in WordCraft, with the Design tab open and a valley photo above the heading",
   },
+  originalLead: "/store-preview/guides/word/comments-microsoft-word.webp",
   slides: [
+    {
+      src: "/store-preview/guides/wordcraft/contract-wordcraft.webp",
+      alt: "Two reviewers’ comments beside a photography contract in WordCraft.",
+    },
     clipSlide(wordcraftItalic),
     clipSlide(wordcraftAlign),
     clipSlide(wordcraftList),
@@ -58,7 +63,7 @@ export const wordcraft: AppGuide = {
     ],
   },
   headline: "Does WordCraft feel like Microsoft Word?",
-  body: "**The heading list and margin comments will feel familiar after Word.** Coming from Google Docs, expect more buttons and a separate file for each draft.",
+  body: "**Both apps put comments beside the draft.** The comments here are on a contract in WordCraft and an article in Word.\n\nWordCraft’s heading list also works much like Word’s. Coming from Google Docs, expect more buttons and a separate file for each draft.",
   result:
     "You can open Word documents directly. WordCraft’s makers say the desktop app works offline and keeps files on your computer.",
   snag: "Switching is harder if your team shares a single draft. In WordCraft, you’ll have to combine everyone’s edits yourself.",

@@ -25,6 +25,10 @@ export const appflowy: AppGuide = {
   },
   slides: [
     {
+      src: "/store-preview/guides/notion/calendar-appflowy.webp",
+      alt: "Exhibition tasks by date on AppFlowy’s calendar.",
+    },
+    {
       src: "/store-preview/guides/notion/plan-appflowy.webp",
       alt: "AppFlowy with part of Hokusai’s Great Wave, a checklist and a table of prints on one page",
     },
@@ -53,7 +57,7 @@ export const appflowy: AppGuide = {
     ],
   },
   headline: "How does AppFlowy feel next to Notion?",
-  body: "**A project can start as a page of notes.** Nest a page for each part of the work and put a checklist beside a picture, just as you would in Notion.",
+  body: "**You can plan a project on a calendar in either app.** Here AppFlowy shows exhibition dates and Notion shows a marketing campaign.\n\nFor the details, nest a page for each part of the work and put a checklist beside a picture, just as you would in Notion.",
   result:
     "When the checklist needs deadlines, a table gives you a calendar view as well as a place to record each task.",
   snag: "If you need a timeline or forms, plan on signing in. We couldn’t use either without an account, and in AppFlowy’s cloud a timeline also requires Pro.",

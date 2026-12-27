@@ -30,6 +30,7 @@ export const univer: AppGuide = {
     ],
   },
   opensWithClip: true,
+  hideOriginalGallery: true,
   slides: [],
   headline: "Will Univer Sheets feel familiar after Excel?",
   body: "**Excel users will recognize the formula bar, filters and cell formatting.** You can also sort a list, add comments and use color rules to highlight cells.",
