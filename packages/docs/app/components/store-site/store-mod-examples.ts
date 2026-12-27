@@ -332,7 +332,7 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
       "A menu beside Compress sets the format, quality and palette for a common job, so you don’t have to know which encoder suits a banner.",
     heading: "Why is the avatar still so large?", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "Recipes leave the picture’s dimensions alone, so a wide photo stays just as wide with Avatar. Turn on Resize and enter a width of 400, then choose Avatar. Your resize settings stay in place when you switch recipes. For a flat logo, try Tiny PNG, which reduces the image to 256 colors.",
+      "A wide photo stays just as wide after you pick Avatar. Turn on Resize and enter a width of 400 first, then switch between recipes without losing that width. For a flat logo, try Tiny PNG to shrink the color palette.",
   },
   "openslide-print-handouts": {
     intro:
