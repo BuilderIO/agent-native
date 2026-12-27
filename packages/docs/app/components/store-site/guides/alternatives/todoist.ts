@@ -10,7 +10,7 @@ export const todoistAlternatives: AlternativesGuide = {
   slug: "todoist",
   lead: "Type “call the framer every other Tuesday” and Todoist turns it into a repeating task. Can Super Productivity help you **fit that call into a busy day**, or would you rather share the project with someone in Vikunja?",
   overview:
-    "Super Productivity adds a timer and a plan for each day, and keeps your tasks on your own devices. Vikunja supports shared projects with other people.\n\nBoth offer Todoist importers, though we haven’t moved a real account. Check dates, repeats and labels after the import.",
+    "Super Productivity adds a timer and a plan for each day, and keeps your tasks on your own devices. Vikunja supports shared projects with other people.\n\nBoth offer Todoist importers, though we haven’t moved a real account, and our small Vikunja CSV check dropped a repeating date without warning.",
   original: {
     intro:
       "Todoist turns a plain typed sentence into **a repeating task with the date already set**.",
@@ -264,7 +264,7 @@ export const todoistAlternatives: AlternativesGuide = {
     heading: "Can I bring my Todoist projects and tasks?",
     table: {
       takeaway:
-        "Import, then **check dates, repeats and labels before you rely on the list**.",
+        "**Neither importer was tested with a real Todoist account**, and a Vikunja CSV import can drop repeating dates without warning.",
       columns: ["Todoist import", "CSV import", "What to expect"],
       rows: [
         {
@@ -285,7 +285,7 @@ export const todoistAlternatives: AlternativesGuide = {
         },
       ],
     },
-    body: "**Move one project first and compare it with the original.** Neither app was tested with a real Todoist account.\n\nA CSV import in Vikunja can drop both the date and repeat from a task due “every Friday” without warning.",
+    body: "**Neither app was tested with a real Todoist account.**\n\nIn our two-row CSV check, Vikunja dropped both the date and repeat from a task due “every Friday” without warning.",
     evidence: {
       label: "Vikunja’s guide to import and export",
       href: "https://vikunja.io/help/import-and-export/",

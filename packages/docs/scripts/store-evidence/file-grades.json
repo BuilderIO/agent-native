@@ -335,7 +335,7 @@
     },
     "instead": {
       "Excalidraw": "Can’t open OmniGraffle files",
-      "Graphviz Online": "Can’t open OmniGraffle files. Both drawings we tried gave a syntax error because the editor expects DOT text"
+      "Graphviz Online": "Can’t open OmniGraffle files (the editor expects DOT text; both .graffle files we tried gave a syntax error)"
     }
   },
   "miro": {

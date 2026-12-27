@@ -25,7 +25,7 @@ export const tldrawAlternatives: AlternativesGuide = {
           app: "AFFiNE",
           cells: [
             { status: "missing", text: "Can’t open tldraw files" },
-            "AFFiNE’s Import menu **doesn’t list tldraw**, and importing a .tldr file creates no document.",
+            "AFFiNE’s Import menu **doesn’t list tldraw**, and feeding a .tldr file to its Markdown importer created no document.",
           ],
         },
       ],
@@ -55,7 +55,7 @@ export const tldrawAlternatives: AlternativesGuide = {
         "**There’s an offline option.** tldraw says its free desktop app works with files on your computer without an account.",
       ],
       bad: [
-        "**Save your drawing before you sign up.** One user reported losing the files in browser storage when they joined tldraw’s cloud service.",
+        "**Browser-saved drawings can vanish on sign-up.** One user reported losing the files in browser storage when they joined tldraw’s cloud service.",
         "**Bookmark boards you want to revisit.** One user had to search their browser history for a project they forgot to bookmark.",
         "**You choose from a set palette.** If a diagram needs your company’s exact colors, Excalidraw lets you enter a color code.",
       ],
@@ -203,7 +203,7 @@ export const tldrawAlternatives: AlternativesGuide = {
           },
           {
             q: "Can I keep editing a PNG I send from Excalidraw?",
-            a: "The PNG menu offers “Include drawing data”. We didn’t check whether the PNG would reopen for editing. Keep your drawing file, too.",
+            a: "The PNG menu offers “Include drawing data”. We didn’t check whether the exported PNG reopens for editing.",
             sources: [
               [
                 "How an Excalidraw user keeps a PNG editable",
