@@ -71,10 +71,10 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "On Linux, Clips can’t capture the computer’s own sound.",
   ],
   effectcraft: [
-    "Animate titles, explainers and layered visual effects. Stack video, artwork and type, then **use keyframes to decide when each one moves**.",
+    "Stack video, artwork and type, then **use keyframes to decide when each one moves**. If you know After Effects, you’ll find the layers and the Graph Editor in the same place, below the picture.",
     "Try an opening title for your channel. Slide the name in, let the logo follow half a second later and use the Graph Editor to ease both to a gentle stop.",
     "EffectCraft is in alpha and isn’t recommended for client work yet. After Effects plug-ins and .ffx presets won’t run.",
-    "H.264 export can fail. Choose ProRes if that happens.",
+    "Export your video as ProRes. H.264 MP4 export failed all three times we tried it in this edition.",
   ],
   filmcraft: [
     "Keep your source clip, your cut and a multitrack timeline in view at once. **Trim footage with ripple, roll, slip and slide tools** alongside audio and captions.",
@@ -442,9 +442,9 @@ export const appHighlights: Partial<Record<string, readonly string[]>> = {
     "Search the transcript to find a moment.",
   ],
   effectcraft: [
-    "Time each layer separately with keyframes.",
-    "Shape the speed of a move in the Graph Editor.",
-    "Combine video, artwork and type in one composition.",
+    "Use one layer’s shape to reveal another.",
+    "Track movement in a shot.",
+    "Remove a green-screen background.",
     "Set how each layer blends with the ones below.",
   ],
   filmcraft: [
