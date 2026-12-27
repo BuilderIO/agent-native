@@ -53,8 +53,8 @@
       "t": "Memos es un flujo privado de notas breves con listas de tareas, tablas y etiquetas, en un ordenador o servidor que gestionas tú. Descubre qué implica pasar tus notas de Apple Notes."
     },
     "rev:memos:v.intro": {
-      "h": "7579e57ca0c7",
-      "t": "Memos reúne notas breves y listas de tareas en un feed con búsqueda. Si lo ejecuta usted mismo, se encarga de **mantener sus notas disponibles y con copias de seguridad**."
+      "h": "329b036d5b8e",
+      "t": "Si gestiona su propio sistema de notas, tendrá que **mantener todas las notas disponibles y hacer copias de seguridad**. Además, el archivo de Apple Notes no se importará automáticamente y las listas compartidas funcionan de otra manera."
     },
     "rev:memos:v.good[0]": {
       "h": "c133f401f7c1",

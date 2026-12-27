@@ -9,8 +9,8 @@
       "t": "Reseñado en diciembre de 2026 · Immich autohospedado"
     },
     "rev:immich:intro": {
-      "h": "cff2bc48af16",
-      "t": "Immich te permite guardar las fotos de tu familia en tus propios discos. Si toda la familia lo usa, también asumes **la tarea de mantener las copias de seguridad de todos al día**."
+      "h": "3c1cd0f25379",
+      "t": "Cuando un ordenador hace una copia de seguridad de los teléfonos de toda la familia, **proteger los álbumes y los nombres** importa tanto como guardar las fotos."
     },
     "rev:immich:choice": {
       "h": "4d72c5faaeaa",
@@ -57,8 +57,8 @@
       "t": "La versión completa de Immich guarda copias de seguridad de las fotos de tu móvil en un servidor que gestionas tú y te permite encontrarlas por cara o descripción."
     },
     "rev:immich:v.intro": {
-      "h": "cff2bc48af16",
-      "t": "Immich te permite guardar las fotos de tu familia en tus propios discos. Si toda la familia lo usa, también asumes **la tarea de mantener las copias de seguridad de todos al día**."
+      "h": "3c1cd0f25379",
+      "t": "Cuando un ordenador hace una copia de seguridad de los teléfonos de toda la familia, **proteger los álbumes y los nombres** importa tanto como guardar las fotos."
     },
     "rev:immich:v.good[0]": {
       "h": "75473c53afd9",

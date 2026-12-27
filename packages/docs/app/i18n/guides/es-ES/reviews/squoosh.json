@@ -9,8 +9,8 @@
       "t": "Revisado en diciembre de 2026"
     },
     "rev:squoosh:intro": {
-      "h": "ed720687c3e6",
-      "t": "Squoosh comprime imágenes en el navegador y muestra el original junto al resultado. **¿Cuánto puedes reducir una foto** antes de que empiecen a desaparecer los detalles más finos?"
+      "h": "b2c40a3dc687",
+      "t": "**¿Cuánto puede reducir una foto** antes de que se pierdan los detalles, sin subirla al servidor de otra persona? ¿Y merece la pena ajustar cada imagen a mano si eso implica renunciar a la cola por lotes de TinyPNG?"
     },
     "rev:squoosh:choice": {
       "h": "f772448a6e07",
@@ -57,8 +57,8 @@
       "t": "Squoosh le permite reducir el tamaño de una foto en el navegador y ver cuánto detalle pierde antes de guardarla. TinyPNG admite hasta 20 imágenes por sesión gratuita."
     },
     "rev:squoosh:v.intro": {
-      "h": "ed720687c3e6",
-      "t": "Squoosh comprime imágenes en el navegador y muestra el original junto al resultado. **¿Cuánto puedes reducir una foto** antes de que empiecen a desaparecer los detalles más finos?"
+      "h": "b2c40a3dc687",
+      "t": "**¿Cuánto puede reducir una foto** antes de que se pierdan los detalles, sin subirla al servidor de otra persona? ¿Y merece la pena ajustar cada imagen a mano si eso implica renunciar a la cola por lotes de TinyPNG?"
     },
     "rev:squoosh:v.good[0]": {
       "h": "dbc449ba50f8",

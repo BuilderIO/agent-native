@@ -9,8 +9,8 @@
       "t": "Revisado en diciembre de 2026"
     },
     "rev:comfyui:intro": {
-      "h": "2bfdda45401f",
-      "t": "ComfyUI te permite conectar los pasos que convierten una indicación en una imagen. Cuando la primera foto de producto queda bien, ¿cuánto trabajo cuesta **repetir la edición en todo un catálogo**?"
+      "h": "ccdaec4f225b",
+      "t": "Cuando la primera foto de producto queda bien, ¿cuánto hay que configurar para **repetir la misma edición en todo un catálogo**? ¿Y podrá su equipo con ello si usted aporta los modelos de IA?"
     },
     "rev:comfyui:choice": {
       "h": "e0f3c0cf64d0",
@@ -57,8 +57,8 @@
       "t": "ComfyUI te permite guardar los pasos que hay detrás de una imagen y reutilizarlos gratis. ¿Compensa la configuración extra si en Midjourney puedes empezar con una frase?"
     },
     "rev:comfyui:v.intro": {
-      "h": "2bfdda45401f",
-      "t": "ComfyUI te permite conectar los pasos que convierten una indicación en una imagen. Cuando la primera foto de producto queda bien, ¿cuánto trabajo cuesta **repetir la edición en todo un catálogo**?"
+      "h": "ccdaec4f225b",
+      "t": "Cuando la primera foto de producto queda bien, ¿cuánto hay que configurar para **repetir la misma edición en todo un catálogo**? ¿Y podrá su equipo con ello si usted aporta los modelos de IA?"
     },
     "rev:comfyui:v.good[0]": {
       "h": "4b194688b196",

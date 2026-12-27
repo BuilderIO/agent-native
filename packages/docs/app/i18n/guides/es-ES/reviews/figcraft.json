@@ -9,8 +9,8 @@
       "t": "Revisado en diciembre de 2026 · Alpha"
     },
     "rev:figcraft:intro": {
-      "h": "0057b32632cc",
-      "t": "FigCraft te permite diseñar sitios web y crear prototipos interactivos sin conexión y gratis. El reto surge cuando un equipo necesita **que el mismo botón se mantenga sincronizado en todos los archivos**."
+      "h": "139f8388c29a",
+      "t": "Su equipo cambia el color de un botón que se usa en una docena de diseños. **¿Se actualizarán todas las copias**, incluso en otro archivo?"
     },
     "rev:figcraft:choice": {
       "h": "49a6d049000b",
@@ -57,8 +57,8 @@
       "t": "FigCraft es una aplicación de diseño gratuita y de código abierto que funciona sin conexión. Incluye herramientas de dibujo, prototipos y entrega a desarrolladores, pero al importar un archivo de Figma se pueden perder notas y rellenos de patrón."
     },
     "rev:figcraft:v.intro": {
-      "h": "0057b32632cc",
-      "t": "FigCraft te permite diseñar sitios web y crear prototipos interactivos sin conexión y gratis. El reto surge cuando un equipo necesita **que el mismo botón se mantenga sincronizado en todos los archivos**."
+      "h": "139f8388c29a",
+      "t": "Su equipo cambia el color de un botón que se usa en una docena de diseños. **¿Se actualizarán todas las copias**, incluso en otro archivo?"
     },
     "rev:figcraft:v.good[0]": {
       "h": "1ca5f18d4161",
