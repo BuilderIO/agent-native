@@ -99,7 +99,7 @@ export const arcAlternatives: AlternativesGuide = {
       intro:
         "An open-source browser built on Firefox with **a sidebar, spaces and link previews** that Arc users will recognize.",
       good: "**Your projects can keep their spaces.** Zen says it imports Arc’s spaces, pinned tabs, folders and tab names. Zen says you can give each space its own sign-ins and open a link over the page you’re reading.",
-      bad: "**Your Chrome extensions stay behind.** Zen uses Firefox add-ons and has no phone app. Zen says protected video such as Netflix won’t play in the Mac and Windows release we reviewed.",
+      bad: "**Your Chrome extensions stay behind.** Zen uses Firefox add-ons and has no phone app. Two public Widevine test videos played in Zen 1.28b on a Mac. We didn’t try Netflix.",
       slides: [
         {
           src: "/store-preview/guides/arc/zen-spaces.webp",
@@ -120,7 +120,7 @@ export const arcAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**Your Chrome extensions stay behind.** Many have a Firefox version, but not all. One person who moved and stayed says the extensions are sometimes worse.",
-          "**Netflix needs another browser.** Netflix, Disney+, Prime Video and Spotify’s web player don’t work in the Mac and Windows release we reviewed, and Zen’s notes put the fix in the preview version.",
+          "**Netflix, Disney+, Prime Video and Spotify’s web player were unavailable on Mac and Windows in Zen 1.27.1b.** Two public Widevine videos played on a Mac in 1.28b, but we haven’t tried those services in that version.",
           "**Interactive sites looked wrong in Zen for one person who went back to Arc, and Zen sometimes uses up memory for another.**",
         ],
         quotes: [
