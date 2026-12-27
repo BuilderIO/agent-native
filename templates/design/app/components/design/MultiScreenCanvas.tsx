@@ -2867,10 +2867,15 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
       return;
     }
     lastSuppressLineupRecenterNonceRef.current = suppressLineupRecenter.nonce;
+    // The canvas already armed the whole batch before any copy finished.
+    const armed = lineupRecenterSuppressRef.current;
     lineupRecenterSuppressRef.current = {
       atMs: Date.now(),
       fromCount: suppressLineupRecenter.fromCount,
-      addedCount: suppressLineupRecenter.addedCount,
+      addedCount:
+        armed?.fromCount === suppressLineupRecenter.fromCount
+          ? Math.max(armed.addedCount, suppressLineupRecenter.addedCount)
+          : suppressLineupRecenter.addedCount,
     };
   }, [suppressLineupRecenter]);
 
@@ -12448,10 +12453,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
     selectedLayerSelectorGroupsByScreen,
   ]);
   const protectedLiveScreenIds = useMemo(() => {
-    const protectedIds = new Set([
-      ...editorProtectedScreenIds,
-      ...selectedIdSet,
-    ]);
+    const protectedIds = new Set(editorProtectedScreenIds);
     if (fileDragOverFrameId) protectedIds.add(fileDragOverFrameId);
     if (isDragging) {
       const activeDrag = dragState.current;
@@ -12473,7 +12475,6 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
     editorProtectedScreenIds,
     fileDragOverFrameId,
     isDragging,
-    selectedIdSet,
   ]);
 
   const layoutGridBoardSizeById = useMemo(() => {

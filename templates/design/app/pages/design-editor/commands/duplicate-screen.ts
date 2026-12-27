@@ -1046,8 +1046,8 @@ export async function runDuplicateScreen(
         !duplicateBatch?.succeededSourceIds.size
       ) {
         focusCreatedScreen(nextId, createdGeometry, {
-          preserveCamera: request?.preserveCamera,
-          suppressLineupRecenter: request?.preserveCamera,
+          preserveCamera: Boolean(request?.preserveCamera),
+          suppressLineupRecenter: Boolean(request?.preserveCamera),
         });
       }
       recordFileCreationHistoryEntry({

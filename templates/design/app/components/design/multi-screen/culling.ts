@@ -1,4 +1,9 @@
 import { getRotatedFrameAABB } from "@shared/canvas-math";
+import {
+  OVERVIEW_LIVE_SCREEN_BUDGET,
+  OVERVIEW_STATIC_PREVIEW_BUDGET,
+  OVERVIEW_VISIBLE_PREVIEW_LIMIT,
+} from "@shared/overview-budgets";
 
 import { SURFACE_PADDING } from "./overview-layout";
 import type { FrameGeometry, Point } from "./types";
@@ -7,7 +12,7 @@ export const OVERVIEW_CULLING_ENABLED = true;
 
 export const OVERVIEW_CULLING_OVERSCAN_FACTOR = 2;
 
-export const OVERVIEW_LIVE_SCREEN_BUDGET = 32;
+export { OVERVIEW_LIVE_SCREEN_BUDGET, OVERVIEW_STATIC_PREVIEW_BUDGET };
 
 export const OVERVIEW_LIVE_BOARD_TOTAL_CONTENT_BYTES = 1_000_000;
 
@@ -63,8 +68,6 @@ export const OVERVIEW_LIVE_EDITOR_MIN_SCREEN_PX = 240;
 export const OVERVIEW_LEGIBLE_SCREEN_PX = 64;
 
 const LIVE_EDITOR_DEMOTE_RATIO = 0.75;
-
-export const OVERVIEW_STATIC_PREVIEW_BUDGET = 64;
 
 export const OVERVIEW_STATIC_PREVIEW_OVERSCAN_FACTOR = 0.5;
 export const OVERVIEW_PAINT_OVERSCAN_FACTOR = 0.25;
@@ -159,7 +162,7 @@ export function selectStaticPreviewScreenIds({
   const limit =
     budget ??
     Math.min(
-      OVERVIEW_STATIC_PREVIEW_BUDGET * 2,
+      OVERVIEW_VISIBLE_PREVIEW_LIMIT,
       Math.max(OVERVIEW_STATIC_PREVIEW_BUDGET, onScreen.length),
     );
   const nearbyIds = new Set(nearby.map(({ id }) => id));
