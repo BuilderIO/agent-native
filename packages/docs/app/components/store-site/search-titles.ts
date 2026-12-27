@@ -82,8 +82,6 @@ export const searchTitles: Partial<Record<string, string>> = {
   "/apps/reviews/mermaid/":
     "Mermaid Live Editor review: Can it replace Lucidchart in 2027?",
   "/apps/reviews/notecraft/": "NoteCraft review 2027: Can it replace OneNote?",
-  "/apps/reviews/onlyoffice/":
-    "ONLYOFFICE review 2027: Can it replace Microsoft Word for free?",
   "/apps/reviews/posthog/": "PostHog review: Can it replace Amplitude in 2027?",
   "/apps/reviews/qcad/": "QCAD Community review 2027: Can it replace AutoCAD?",
   "/apps/reviews/solidcraft/":
@@ -94,6 +92,4 @@ export const searchTitles: Partial<Record<string, string>> = {
     "TextureCraft review: A free Substance 3D Painter alternative in 2027",
   "/apps/reviews/univer/":
     "Univer Sheets review 2027: A free spreadsheet for your own app",
-  "/apps/reviews/wordcraft/":
-    "WordCraft review 2027: Can it replace Word or Google Docs?",
 };
