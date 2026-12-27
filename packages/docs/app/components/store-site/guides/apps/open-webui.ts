@@ -25,7 +25,7 @@ export const openWebui: AppGuide = {
     ],
   },
   edition: "Documentation reviewed December 2026",
-  choice: "A chat app for people who want to choose their own models",
+  choice: "A free ChatGPT alternative where you choose the model",
   reason:
     "**You choose which model answers your questions**, whether running locally on your computer or through a hosted provider.",
   slides: [],
