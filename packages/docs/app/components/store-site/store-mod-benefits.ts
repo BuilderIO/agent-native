@@ -574,13 +574,13 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "gridcraft-unpivot-columns": {
     intro:
-      "**Turn a wide table into a list you can filter.** For example, turn January and February sales columns into rows with a month and an amount.",
+      "**Turn a wide table into a list you can filter.** With three months of figures for two regions, you get six rows, one for each region and month.",
     points: [
-      "You can keep a product name beside every amount and name the two new columns Month and Sales.",
-      "The list opens on a new sheet. One undo removes it and leaves the original intact.",
+      "You can rename the new columns from Attribute and Value to Month and Sales.",
+      "The original sheet stays intact. One Undo removes the new sheet.",
     ],
     howTo:
-      "Select the columns and choose Data → Unpivot Columns. Check which columns to keep as identifiers before you continue.",
+      "Select the April through June columns and choose Data → Unpivot Columns. Leave Region checked to keep it beside each amount.",
   },
   "jspaint-mirror-brush": {
     intro: "Draw **both wings of a butterfly** with one brush stroke.",
@@ -1191,13 +1191,13 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "helio-custom-scale": {
     intro:
-      "**Add a scale of your own to Helio’s scale picker**, starting from an editable blues scale.",
+      "**Add a scale of your own to Helio’s scale picker**, starting from Studio Blues.",
     points: [
-      "You can tune the starting blues scale into the scale you actually need.",
+      "Give it your own name and step pattern to match the music you write.",
       "If you already have custom scales in Helio, turn this mod off to keep using them.",
     ],
     howTo:
-      "Turn on Custom scale to add an editable blues scale to the scale picker, then adjust it.",
+      "Turn on Custom scale, then customize the scale and reopen Helio from the Store to see your changes in the picker.",
   },
   "syncthing-sync-help": {
     intro:
@@ -1482,11 +1482,11 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "openpencil-preview-breakpoints": {
     intro:
-      "**Compare one auto-layout frame at phone**, tablet and desktop widths side by side, before a button wraps or stacks badly.",
+      "Compare phone, tablet and desktop layouts side by side to **spot awkward line breaks and clipped buttons**.",
     points: [
-      "You see one auto-layout frame at phone (390 px), tablet (768 px) and desktop (1280 px) widths side by side, using your current text, fonts and layout rules, so wraps and bad stacking at each width show up before you ship.",
-      "The preview leaves the file, exports and undo history unchanged, and you scroll across to see all three on a smaller screen.",
-      "It needs one selected auto-layout frame; press Escape to return to editing.",
+      "Each preview uses your current text, fonts and layout rules at 390, 768 or 1,280 pixels wide.",
+      "On a small screen, scroll sideways to see all three previews.",
+      "Previewing leaves your file, exports and undo history unchanged.",
     ],
     howTo:
       "Select one auto-layout frame and choose View → Preview breakpoints. Press Escape to return to editing.",
@@ -1667,14 +1667,14 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "openpencil-agent-mentions": {
     intro:
-      "**Tag Claude or ChatGPT in a comment pinned to a layer and get a suggested fix in the same thread**. Nothing changes until you choose Apply, and Undo reverses it.",
+      "Ask Claude or ChatGPT about a layer and **get a reply in the same comment thread**. You can undo any edit you apply.",
     points: [
-      "A suggestion makes one change to the pinned layer: replace its text, move it, or adjust auto layout spacing. Locked or non-editable layers get no suggestion.",
-      "Only posting sends anything. The comment, recent replies in the thread, and details of the pinned layer go to the assistant you named.",
-      "@Agent uses a named agent or the first connected assistant available, and @ChatGPT uses your connected Codex provider.",
+      "A suggestion can replace text, move the layer or adjust auto layout spacing. Locked layers and other layers you can’t edit won’t get suggestions.",
+      "Only posting a mention sends your comment, recent replies and details of the pinned layer to the assistant.",
+      "@ChatGPT uses your Codex connection. @Agent uses a named agent or the first available connected assistant.",
     ],
     howTo:
-      "Pin a comment to a layer, type @ and choose Claude, ChatGPT or Agent, describe the change and post. Choose Apply under the reply to make the change.",
+      "Pin a comment to a layer, type @ to choose an assistant and post your request. If the reply includes an edit, the layer stays unchanged until you choose Apply.",
   },
   "openpencil-export-sets": {
     intro:

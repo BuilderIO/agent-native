@@ -265,7 +265,7 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
       "See one auto-layout frame at phone, tablet and desktop widths side by side, without making a copy for each size.",
     heading: "What if the phone cuts off a row?", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "Four cards that are each 300 pixels wide need at least 1,200 pixels, so a row that can’t wrap won’t fit in 390. Press Escape, turn on wrapping in that row’s auto layout settings and preview again. If Preview breakpoints is grayed out, check that you’ve selected a single frame and that it uses auto layout.",
+      "Four 300-pixel cards need at least 1,200 pixels in a single row. Turn on wrapping in the row’s auto layout settings, then check that the cards stack in the 390-pixel preview.",
   },
   "openpencil-remap-fonts": {
     intro:
