@@ -13,8 +13,8 @@
       "t": "Lucidchart는 브라우저에서 팀이 **정식 도형을 사용하고 실시간으로 편집**할 수 있게 해 줍니다. Visio로 내보내려면 유료 요금제가 필요합니다."
     },
     "alt:lucidchart:orig.rev.intro": {
-      "h": "208d8f497f95",
-      "t": "Lucidchart는 **정식 아이콘 팩과 팀 실시간 편집** 기능을 갖춘 세련된 종합 도구입니다. 다만 여기서 언급하는 내용은 모두 Lucid의 자체 페이지와 사용자 의견을 바탕으로 합니다."
+      "h": "b24c23e9ead5",
+      "t": "Lucidchart는 여기서 다듬어진 올라운더로, **공식 아이콘 팩과 실시간 팀 편집** 기능을 갖추고 있지만, 기능에 대해 언급하는 내용은 모두 Lucid 자체 페이지와 사용자들의 설명에서 가져왔습니다."
     },
     "alt:lucidchart:orig.rev.good[0]": {
       "h": "40a8d8e1bcbf",
@@ -549,8 +549,8 @@
       "t": "draw.io 개발팀은 키보드 단축키로 다이어그램을 복사해 붙여 넣기를 권장한다."
     },
     "alt:lucidchart:compat.table.caption": {
-      "h": "4de16aa5f4dc",
-      "t": "Lucidchart에 관한 내용은 Lucid의 문서를 바탕으로 작성했습니다. 첫 번째 등급은 Excalidraw와 Mermaid Live Editor에서 공개된 Mermaid 파일을, drawDB에서 샘플 SQL 파일을 열어 평가했습니다. Lucidchart 파일은 사용하지 않았습니다. draw.io는 공개된 Lucidchart VSDX 내보내기 파일 10개로 평가했습니다. 더 오래된 VDX 파일은 해당 등급에 반영하지 않았습니다. Lucid의 MCP 변환은 사용하지 않았습니다."
+      "h": "d6a0a991d1d4",
+      "t": "Lucidchart 기능에 관한 설명은 Lucid의 문서를 근거로 합니다. 첫 평가 등급은 Excalidraw와 Mermaid Live Editor용으로 공개된 Mermaid 파일과 drawDB용 샘플 SQL 파일을 사용했습니다. 어느 것도 Lucidchart에서 가져온 것이 아닙니다. draw.io는 공개된 Lucidchart VSDX 내보내기 파일 10개를 기준으로 평가했습니다. 더 오래된 VDX 파일은 그 등급에 포함되지 않았습니다. Lucid의 MCP 변환은 사용하지 않았습니다."
     },
     "alt:lucidchart:compat.table.col[0]": {
       "h": "826fe93f12fe",
@@ -629,20 +629,20 @@
       "t": "Mac에서 정밀한 그림을 그릴 때"
     },
     "orig:lucidchart:perf.summary": {
-      "h": "d4f91266d8ec",
-      "t": "세 가지 작업 모두 Excalidraw가 더 빨랐습니다. 큰 좌석 배치도를 다시 정리할 때는 **실행 취소가 가장 큰 차이를 만들었습니다**. Excalidraw에서는 차트당 약 0.17초, draw.io에서는 0.37초가 걸렸습니다."
+      "h": "501a415f7550",
+      "t": "Lucidchart가 PDF를 더 빨리 내보냈습니다. draw.io가 다이어그램을 더 빨리 열고 가져왔습니다. 이 테스트에서 Lucidchart는 D, draw.io는 C를 받았습니다. 12월 26일 좌석표 테스트에서는 다른 작업을 사용했습니다."
     },
     "orig:lucidchart:perf.scope": {
-      "h": "289b1890d2c8",
-      "t": "세 차례 진행한 좌석 배치도 8개의 중앙값 · 2026년 12월 26일"
+      "h": "2d40577dd474",
+      "t": "2026년 12월 27일 · Mac"
     },
     "orig:lucidchart:perf.method": {
-      "h": "0614264b7f17",
-      "t": "2026년 12월 26일, 테스트 페이지에서 draw.io 웹 편집기 전체 버전 33.0.9와 Excalidraw 0.18.1의 로컬 사본을 오프라인으로 실행했습니다. CPU 코어 10개, 메모리 16 GB, macOS 26.6.2를 갖춘 M4 Mac mini 한 대에서 헤드리스 Chrome 159.0.8154.113을 사용했습니다. 각 편집기를 먼저 실행하는 순서는 번갈아 바꿨습니다. 표시된 시간은 세 차례 측정한 총 시간의 중간값이며, 매 차례 좌석 배치도 8개를 포함합니다. 차트당 최대 100 ms 차이는 같은 것으로 계산해, 실행 취소 시간에서만 draw.io가 점수를 잃었습니다."
+      "h": "22ec5c9d1e93",
+      "t": "한 대의 M4 Mac에서 Chrome으로 도형 80개와 연결선 79개가 있는 같은 가상의 다이어그램을 사용했습니다. 두 앱 모두 온라인으로 실행했고, 측정 시간에는 연결 시간도 포함됩니다. 이 테스트 중 다른 프로그램들로 인해 Mac이 얼마나 바빴는지는 기록하지 않았습니다. .drawio 파일을 가져오는 작업은 앱 자체 형식이기 때문에 draw.io에 유리합니다. 브라우저의 최신 선택기를 비활성화하고 draw.io의 표준 파일 입력을 사용했습니다. Lucidchart에서는 Open document를 클릭한 시점부터 다이어그램이 나타날 때까지의 대기 시간에 가져오기 대기 시간을 더했고, 그 클릭 이전의 간격은 제외했습니다. 무료 요금제에서는 문서가 3개를 넘으면 원래 다이어그램이 보기 전용이 되었습니다."
     },
     "orig:lucidchart:perf.limits": {
-      "h": "3671d4a8d5a1",
-      "t": "좌석 3,240개가 있는 차트에서 Excalidraw는 차트를 약 31 ms 더 빨리 열었고 좌석 전체를 약 49 ms 더 빨리 옮겼습니다. 첫 번째 차례에서 Excalidraw의 실행 취소 두 번은 각각 약 0.4초가 걸렸습니다. 두 측정값 모두 그대로 포함했습니다. 각 작업은 완성된 차트가 표시되고 페이지가 다시 반응할 때까지 시간을 쟀습니다. 드래그 시간을 재기 전에 좌석을 선택했습니다. 차트를 열 때는 편집한 draw.io 차트를 나갈지 묻는 Chrome의 확인 창이 포함됩니다. 별도 확인에서 자동으로 응답하는 데 창마다 약 11 ms가 걸렸고 등급에는 영향을 주지 않았습니다. Lucidchart는 이 테스트에 포함하지 않았습니다. 이 결과는 호스팅 서비스, draw.io 데스크톱 앱, 텍스트와 연결선이 있는 다이어그램에는 적용되지 않습니다."
+      "h": "a3a040f81e0d",
+      "t": "draw.io 가져오기는 원래 측정에서 그림이 안정되기 전에 시계가 멈춘 뒤 다시 시간을 측정했습니다. PDF 메뉴 클릭을 한 번 누락한 경우 다시 실행했습니다. 무료 요금제의 제한으로 Lucidchart PDF 실행을 두 번 더 하지 못해 총 다섯 번만 측정했습니다. draw.io PDF 라운드는 일곱 번 모두 유지했는데, 각각 3초에서 4초가 걸리거나 9초에서 11초가 걸렸습니다. 이유는 알 수 없었습니다. 74.86점으로 draw.io는 B보다 0.14점 아래였습니다. 라운드를 한 번에 하나씩 제외하면 draw.io는 71.9점에서 83.3점, Lucidchart는 20.0점에서 22.6점이 되었고, Lucidchart는 항상 D였습니다."
     },
     "orig:lucidchart:perf.evidence": {
       "h": "807d499e54d6",
@@ -977,8 +977,8 @@
       "t": "draw.io 33.0.9의 Visio 파일 처리"
     },
     "gr:alternatives/lucidchart:Lucidchart:Compatibility.s": {
-      "h": "715958059c56",
-      "t": "테스트하지 않았습니다. Lucidchart 계정이 필요합니다."
+      "h": "ea659ef067bd",
+      "t": "이는 테스트하지 않았습니다."
     },
     "gr:alternatives/lucidchart:Lucidchart:Compatibility.st": {
       "h": "51e3a01219f2",
@@ -1029,8 +1029,8 @@
       "t": "오프라인 좌석표 8개"
     },
     "cmp:lucidchart:add[1].gn[Lucidchart]": {
-      "h": "d4a40ec82380",
-      "t": "Chrome에서 Lucidchart와 draw.io를 비교해 시간을 측정했습니다. 표의 draw.io 등급은 Excalidraw와 별도로 진행한 테스트에서 나왔습니다."
+      "h": "5f819e6ba7d8",
+      "t": "Lucidchart는 이 테스트에 포함되지 않았습니다. 표에 표시된 Lucidchart와 draw.io의 등급은 12월 27일 테스트에서 가져왔습니다."
     },
     "cmp:lucidchart:add[1].scope": {
       "h": "289b1890d2c8",
