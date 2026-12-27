@@ -100,7 +100,6 @@ export const manus: GuideData = {
         values: ["verified", "verified", "verified"],
         note: "Manus and OpenClaw save skills in the same open format, and Hermes Agent follows the same open skills standard. A skill that relies on a Manus tool needs editing.",
         sources: [
-          "https://github.com/anthropics/skills/tree/719bc4d770751e89b8937629f83a2f87bcdef070/skills",
           "https://manus.im/docs/features/skills",
           "https://docs.openclaw.ai/tools/skills",
           "https://github.com/NousResearch/hermes-agent/blob/ce69b19d5a112c46094d329e214268646cb4cf3d/apps/docs/content/en/user-guide/features/skills.md",
