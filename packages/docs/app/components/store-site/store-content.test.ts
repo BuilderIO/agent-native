@@ -70,6 +70,7 @@ describe("Store categories", () => {
       "opendaw",
       "musescore",
       "hex",
+      "meetily",
       "helio",
       "audacity",
       "filmcraft",
