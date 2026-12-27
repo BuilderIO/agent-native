@@ -679,6 +679,10 @@
     "cmp:typora:speed[MarkText]": {
       "h": "2bd4d96556e3",
       "t": "Linux では、1.8 MB の書籍を切り取って保存することと、HTML および PDF を書き出すことを、Zettlr と比較して計測しました。Typora はこのテストには含まれていませんでした。"
+    },
+    "cmp:typora:speed[marktext:Typora]": {
+      "h": "134aa1b69d3d",
+      "t": "2026年12月26日 · Zettlr との別テストによる結果です。MarkText はそのテストに含まれていないため、2つの評価は比較しないでください。"
     }
   }
 }
