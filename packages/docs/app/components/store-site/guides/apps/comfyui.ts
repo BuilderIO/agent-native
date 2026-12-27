@@ -126,7 +126,7 @@ export const comfyui: AppGuide = {
     {
       kind: "story",
       id: "boxes",
-      heading: "How do you change a workflow?",
+      heading: "Can you change one step without rebuilding the workflow?",
       blocks: [
         {
           text: [
@@ -197,16 +197,16 @@ export const comfyui: AppGuide = {
     {
       kind: "story",
       id: "many-pictures",
-      heading: "Can you edit a folder of photos at once?",
+      heading: "Can you apply the same edit to a folder of photos?",
       blocks: [
         {
           text: [
-            "**Export the workflow as JSON and automate it through ComfyUI’s API.** Midjourney’s terms don’t allow automated input, so ComfyUI fits better when dozens of shots need the same framing or resize.",
+            "**Batch edits take some programming.** Export the workflow as JSON, then use ComfyUI’s API to run it on each photo. Midjourney’s terms rule out automated input.",
           ],
         },
         {
           text: [
-            "A square crop that suits shoes can cut the handles off a handbag. On a 16 GB Mac, generating four images in a row can take over six minutes.",
+            "Resizing a catalog of product photos is straightforward. Cropping needs more care. The same square crop that frames a pair of shoes can cut the handles off a handbag.",
           ],
         },
       ],
@@ -235,7 +235,7 @@ export const comfyui: AppGuide = {
       blocks: [
         {
           text: [
-            "**Plan on a minute or more per image on a 16 GB Mac, and much longer for video.** ComfyUI Desktop needs Apple silicon and at least 8 GB of memory, with 16 GB recommended, and larger models need more.",
+            "**Generating four images in a row can take over six minutes on a 16 GB Mac.** ComfyUI Desktop needs Apple silicon and at least 8 GB of memory, with 16 GB recommended, and larger models need more.",
           ],
         },
         {

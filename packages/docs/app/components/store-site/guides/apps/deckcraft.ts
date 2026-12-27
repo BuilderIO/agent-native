@@ -122,7 +122,7 @@ export const deckcraft: AppGuide = {
       kind: "images",
       id: "presenting-with-deckcraft",
       heading: "Can I rely on DeckCraft for a live presentation?",
-      body: "**Effects can look different in DeckCraft, and speaker notes can reach the audience display.** Both apps put effects between slides on the Transitions tab, but some effects look different in DeckCraft.\n\nDeckCraft opens speaker notes in a separate window. Keep it on your own screen, because one presenter saw the notes on the audience display too.\n\nDeckCraft lists 64 animation effects and doesn’t support WMV video. Users reported a crash on a MacBook Pro with a Touch Bar and a video that wouldn’t start on Linux.",
+      body: "**One presenter saw their speaker notes on the audience display.** DeckCraft opens notes in a separate window, so its placement matters when you share a screen.\n\nYou’ll find slide transitions on the same tab as in PowerPoint, but some look different in DeckCraft.\n\nDeckCraft lists 64 animation effects and doesn’t support WMV video. Users reported a crash on a MacBook Pro with a Touch Bar and a video that wouldn’t start on Linux.",
       images: [
         {
           label: "PowerPoint’s Transitions tab",
@@ -167,7 +167,7 @@ export const deckcraft: AppGuide = {
     {
       kind: "images",
       id: "fonts-in-deckcraft",
-      heading: "Will my PowerPoint slides look the same in DeckCraft?",
+      heading: "Will my PowerPoint headings still fit?",
       body: "**A different font can push a heading onto a second line.** The slide sorter helps you spot crowded headings, but zoom in to check small labels.\n\nDeckCraft warns that Arabic or Hebrew letters can appear as boxes. On Mac, the separate desktop app uses installed fonts, though one user still had trouble with an Arabic typeface.",
       images: [
         {

@@ -141,12 +141,12 @@ export const squoosh: AppGuide = {
     {
       kind: "story",
       id: "quality",
-      heading: "How much detail can you keep?",
+      heading: "How small can a JPEG get before it looks blocky?",
       clip: squooshQuality,
       blocks: [
         {
           text: [
-            "**Stop when fine edges start to break up.** On the lighthouse photo, lowering JPEG quality from 75 to 11 cut the file from 374 kB to 48.8 kB, but the image turned blocky.",
+            "**At quality 11, the lighthouse photo fell below 50 kB and the edges broke up.** Moving the JPEG slider down from 75 to 11 cut the file from 374 kB to 48.8 kB.",
           ],
         },
         {

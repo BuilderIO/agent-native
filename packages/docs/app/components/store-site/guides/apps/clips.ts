@@ -155,12 +155,12 @@ export const clips: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes, and unlike in Loom, trimming is free.** The parts you cut stay on the timeline in gray, so you can bring them back.",
+            "Trimming is free in Clips, unlike in Loom. The parts you cut stay on the timeline in gray, so you can bring them back.",
           ],
         },
         {
           text: [
-            "**A trim only changes what plays.** The cut parts are still in the original file, so if they show something private, export the edited video, check it and share a new upload of that.",
+            "**Trimming leaves the original footage in the file.** If you cut something private, export the edited video, check it and share only the new upload.",
           ],
         },
         {
@@ -235,11 +235,11 @@ export const clips: AppGuide = {
     {
       kind: "story",
       id: "comments",
-      heading: "Can people comment on one moment in your video?",
+      heading: "Can a reviewer point to a moment in the recording?",
       blocks: [
         {
           text: [
-            "**Yes. Each comment keeps its place in the recording**, so nobody has to describe which moment they mean.",
+            "**Each comment is tied to a point on the timeline.** A reviewer can flag a mistake without writing down the time.",
           ],
         },
         {

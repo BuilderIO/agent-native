@@ -113,11 +113,11 @@ export const solidcraft: AppGuide = {
     {
       kind: "story",
       id: "inspect-a-section",
-      heading: "Can I see inside a part before I print it?",
+      heading: "How can I tell whether a hole goes all the way through?",
       blocks: [
         {
           text: [
-            "**Yes, a section view lets you inspect a slice through the part.** The stripes on this bearing plate show where the cut passes through solid material.",
+            "**A section view slices through the part.** On this bearing plate, the stripes mark solid material. A hole that stops short leaves a strip of material at the bottom.",
           ],
         },
         {
@@ -133,7 +133,7 @@ export const solidcraft: AppGuide = {
         },
         {
           text: [
-            "Use the cut to check how far a hole extends. To tell whether a bolt will fit, check the diameter too.",
+            "Depth is only half the question for a bolt. Its diameter has to fit the hole, too.",
           ],
         },
       ],
