@@ -57,7 +57,7 @@ export const syncthing: AppGuide = {
           ],
         },
         {
-          app: "Folder shared by two copies of Syncthing on one Mac",
+          app: "Folder shared between two copies of Syncthing",
           cells: [
             { status: "verified", text: "Edits and a deletion came across" },
             "Edits to a caption and a deleted JPEG reached the other copy. Separate computers weren’t tested.",
