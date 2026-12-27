@@ -50,6 +50,6 @@ it("keeps translated mod instructions in the same slots as the English page", as
         unit.t.trim() && unit.h,
       ]),
     );
-    expect(actual, file).toEqual(expected);
+    expect({ [file]: actual }).toEqual({ [file]: expected });
   }
 });
