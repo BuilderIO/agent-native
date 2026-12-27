@@ -1667,14 +1667,14 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "openpencil-agent-mentions": {
     intro:
-      "**Tag Claude or ChatGPT in a comment pinned to a layer and get a suggested fix in the same thread**. Nothing changes until you choose Apply, and Undo reverses it.",
+      "Ask Claude or ChatGPT about a layer and **get a reply in the same comment thread**. You can undo any edit you apply.",
     points: [
-      "A suggestion makes one change to the pinned layer: replace its text, move it, or adjust auto layout spacing. Locked or non-editable layers get no suggestion.",
-      "Only posting sends anything. The comment, recent replies in the thread, and details of the pinned layer go to the assistant you named.",
-      "@Agent uses a named agent or the first connected assistant available, and @ChatGPT uses your connected Codex provider.",
+      "A suggestion can replace text, move the layer or adjust auto layout spacing. Locked layers and other layers you can’t edit won’t get suggestions.",
+      "Only posting a mention sends your comment, recent replies and details of the pinned layer to the assistant.",
+      "@ChatGPT uses your Codex connection. @Agent uses a named agent or the first available connected assistant.",
     ],
     howTo:
-      "Pin a comment to a layer, type @ and choose Claude, ChatGPT or Agent, describe the change and post. Choose Apply under the reply to make the change.",
+      "Pin a comment to a layer, type @ to choose an assistant and post your request. If the reply includes an edit, the layer stays unchanged until you choose Apply.",
   },
   "openpencil-export-sets": {
     intro:
