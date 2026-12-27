@@ -12,9 +12,16 @@ const scope =
   "Median total for eight seating charts over three rounds · December 26, 2026";
 
 export const lucidchartTrial: Trial = {
+  graded: true,
+  apart: true,
+  metric: "Eight seating charts offline",
   fullGroup: true,
   timesOnly: ["Excalidraw", "Mermaid Live Editor"],
-  gradeNotes: { "draw.io": note },
+  gradeNotes: {
+    "draw.io": note,
+    Lucidchart:
+      "Lucidchart wasn’t in this test. Its grade and draw.io’s in the table come from our December 27 test.",
+  },
   translatedNotes: ["speed.drawioTimed"],
   scope,
   summary,
@@ -72,15 +79,71 @@ export const lucidchartTrial: Trial = {
   ],
 };
 
+const macSummary =
+  "Lucidchart exported a PDF faster. draw.io opened and imported the diagram faster. In this test Lucidchart earned a D and draw.io a C. The December 26 seating chart test used different jobs.";
+const macMethod =
+  "We used the same made-up diagram with 80 shapes and 79 connectors in Chrome on one M4 Mac. Both apps ran online and the times include the connection. We didn’t record how busy the Mac was with other programs during this test. Importing a .drawio file favors draw.io because it’s the app’s own format. We used its standard file input with the browser’s newer picker disabled. For Lucidchart we added the wait for import to the wait from clicking Open document until the diagram appeared, excluding the gap before that click. The free plan made our original diagram view-only after we had more than three documents.";
+const macLimits =
+  "We timed draw.io imports again after the original clock stopped before the drawing settled. We repeated one missed PDF menu click. The free plan’s limit prevented two more Lucidchart PDF runs, so it has five. We kept all seven draw.io PDF rounds, which took either 3 to 4 seconds or 9 to 11 seconds. We couldn’t establish why. At 74.86, draw.io was 0.14 points below a B. Leaving out one round at a time gave 71.9 to 83.3 for draw.io and 20.0 to 22.6 for Lucidchart, always a D.";
+const macScope = "December 27, 2026 · Mac";
 export const lucidchartPerformance = {
-  summary,
-  method,
-  limits,
-  scope,
-  shortLabels: {
-    "Open eight seating charts with 3,240 seats each": "Open charts",
-    "Move all 3,240 seats on each chart": "Move seats",
-    "Undo the move on each chart": "Undo moves",
-  },
+  summary: macSummary,
+  method: macMethod,
+  limits: macLimits,
+  scope: macScope,
   evidence: "How we timed it, and every run",
+};
+export const lucidchartMacTrial: Trial = {
+  summary: macSummary,
+  extendedTasks: ["Export a PDF"],
+  gradeNotes: {
+    Lucidchart:
+      "Lucidchart took 7.4 seconds to import an 80-shape diagram and draw.io 0.3. Lucidchart exported a PDF faster, in 3.6 seconds against 8.9.",
+    "draw.io":
+      "Close call. At 74.86, draw.io was just below a B. It opened and imported the diagram in under half a second, but its PDF exports varied from 3.3 to 11.1 seconds.",
+  },
+  graded: true,
+  apart: true,
+  fullGroup: true,
+  platform: "mac",
+  metric: "Opening, importing and exporting a diagram on a Mac",
+  scope: macScope,
+  method: macMethod + " " + macLimits,
+  source:
+    "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/lucidchart-mac/README.md",
+  images: [],
+  runs: [
+    {
+      app: "Lucidchart",
+      tasks: [
+        { task: "Open the diagram", ms: [2259, 2196, 2190], rounds: [1, 2, 3] },
+        {
+          task: "Import a .drawio file",
+          ms: [7806, 6904, 7406],
+          rounds: [1, 2, 3],
+        },
+        {
+          task: "Export a PDF",
+          ms: [3391, 2600, 3630, 3701, 4426],
+          rounds: [1, 2, 3, 4, 5],
+        },
+      ],
+    },
+    {
+      app: "draw.io",
+      tasks: [
+        { task: "Open the diagram", ms: [349, 355, 354], rounds: [1, 2, 3] },
+        {
+          task: "Import a .drawio file",
+          ms: [313, 328, 86],
+          rounds: [1, 2, 3],
+        },
+        {
+          task: "Export a PDF",
+          ms: [10560, 8891, 11130, 3332, 3325, 4142, 10769],
+          rounds: [1, 2, 3, 4, 5, 6, 7],
+        },
+      ],
+    },
+  ],
 };

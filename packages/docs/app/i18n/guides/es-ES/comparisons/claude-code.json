@@ -277,8 +277,8 @@
       "t": "**Algunos controles le resultarán familiares.** Lee las instrucciones del proyecto en AGENTS.md, permite elegir los ajustes de aprobación y entorno aislado, y muestra las habilidades, los agentes auxiliares, las herramientas conectadas, los hooks y los plugins en la terminal."
     },
     "alt:claude-code:app:codex-cli.rev.bad[0]": {
-      "h": "e5154504d3b6",
-      "t": "**No hay forma de deshacer las ediciones de archivos.** Al pulsar Esc dos veces retrocedes en el chat, pero no se restauran los archivos. En nuestra prueba con un modelo local pequeño, los primeros intentos fallaron y uno estropeó el código antes de que pasaran las pruebas, así que guarda tu trabajo en Git y revisa cada cambio antes de aceptarlo."
+      "h": "4d4aae12f39d",
+      "t": "**No hay forma de deshacer las ediciones de archivos.** Pulsar Esc dos veces retrocede en el chat, pero no restaura los archivos. Guarda tu trabajo en Git y revisa cada cambio. Un modelo local pequeño rompió el código en un intento antes de que una edición posterior superara las pruebas."
     },
     "alt:claude-code:app:codex-cli.rev.bad[1]": {
       "h": "5f1e0ee0001c",

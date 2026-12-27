@@ -256,14 +256,6 @@
       "h": "f83d298e6751",
       "t": "Sin puntuación"
     },
-    "gr:reviews/calendar:Google Calendar:Performance.s": {
-      "h": "e88512fa32cb",
-      "t": "Cronometramos Agent-Native Calendar y Thunderbird localmente. Todavía no hemos terminado una prueba independiente con Google Calendar."
-    },
-    "gr:reviews/calendar:Google Calendar:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "No probado"
-    },
     "rev:calendar:compat.table.rowLabel": {
       "h": "910d55dffc5e",
       "t": "Lo que necesitas"

@@ -45,8 +45,8 @@
       "t": "**Elija Excalidraw para preparar un plan con un grupo pequeño.** Los invitados pueden unirse a una sesión gratuita mediante un enlace, sin necesidad de tener una cuenta.\n\nPuede mover los pasos a medida que cambie el plan.\n\n**Siga usando Miro para talleres con votaciones y temporizador**, o cuando el equipo necesite volver a un tablero lleno de tareas y documentos."
     },
     "rev:excalidraw:feedback": {
-      "h": "cc2e19c7e31c",
-      "t": "Usamos el editor web gratuito de Excalidraw sin iniciar sesión. Para las sesiones compartidas y el trabajo sin conexión, consultamos la documentación y el código de Excalidraw."
+      "h": "af0fe023cd7c",
+      "t": "Nos unimos al mismo dibujo gratuito en dos perfiles de Chrome sin sesión iniciada en un mismo Mac. El invitado volvió a abrir el enlace en cuestión de segundos mientras el anfitrión permanecía conectado. Para el trabajo sin conexión, consultamos la documentación y el código de Excalidraw."
     },
     "rev:excalidraw:desc": {
       "h": "a956f520950e",
@@ -141,8 +141,8 @@
       "t": "Qué puedes esperar"
     },
     "rev:excalidraw:compat.table.row[0].c[0]": {
-      "h": "d390f6c54e7c",
-      "t": "No comprobamos si se puede volver a abrir"
+      "h": "1902f99b875f",
+      "t": "Se reabre si la escena va incrustada"
     },
     "rev:excalidraw:compat.table.row[0].c[1]": {
       "h": "fe5307bff7de",
@@ -173,12 +173,12 @@
       "t": "**Los invitados pueden unirse mediante un enlace y dibujar sin una cuenta.** Excalidraw afirma que cifra las sesiones compartidas de extremo a extremo."
     },
     "rev:excalidraw:story:join-without-signing-up.b[1].t[0]": {
-      "h": "f626bba9dd3f",
-      "t": "Miro ofrece edición para visitantes desde el plan Starter. Sus herramientas de taller de pago te permiten poner un temporizador y recoger votos."
+      "h": "bbe46c4e0600",
+      "t": "Una forma que dibujó el invitado apareció en el lienzo del anfitrión. Cuando el invitado cerró la pestaña y volvió a abrir el enlace, la forma seguía allí. El anfitrión permaneció conectado, así que no podemos decir qué ocurre después de que todo el mundo se vaya."
     },
     "rev:excalidraw:story:join-without-signing-up.b[2].t[0]": {
-      "h": "a281768e64d7",
-      "t": "No hemos probado una sesión en directo ni comprobado si los invitados pueden volver más tarde para seguir editando."
+      "h": "f626bba9dd3f",
+      "t": "Miro ofrece edición para visitantes desde el plan Starter. Sus herramientas de taller de pago te permiten poner un temporizador y recoger votos."
     },
     "rev:excalidraw:story:join-without-signing-up.b[3].t[0]": {
       "h": "e276c44e1888",

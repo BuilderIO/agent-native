@@ -80,7 +80,12 @@ export const mermaid: AppGuide = {
         {
           app: "Mermaid text into Lucidchart",
           cells: [
-            { status: "unknown", text: "Documented, not tested here" },
+            {
+              status: "partial",
+              text: "Paid plans, per Lucid",
+              source:
+                "https://help.lucid.co/hc/en-us/articles/29549366940948-Diagram-as-code-with-Mermaid-in-Lucidchart",
+            },
             "Lucid says paid Lucidchart users can paste supported Mermaid text and edit it as code. “Disconnect from code” turns the diagram into shapes they can move. Swimlanes aren’t on Lucid’s supported list. We haven’t tested this.",
           ],
         },

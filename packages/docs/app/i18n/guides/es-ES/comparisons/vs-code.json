@@ -349,8 +349,8 @@
       "t": "Zed sobre iniciar sesión"
     },
     "alt:vs-code:app:cursor.intro": {
-      "h": "9823a0df7153",
-      "t": "**Cursor te permite alternar entre escribir código y gestionar agentes.** Su editor nació de VS Code, así que el diseño te resultará familiar. No hemos probado Cursor con la sesión iniciada."
+      "h": "e965ce4471db",
+      "t": "**Cursor te permite cambiar entre escribir código y gestionar agentes.** Su editor surgió de VS Code, así que la disposición te resultará familiar. Esta comparación cubre solo el uso sin sesión iniciada."
     },
     "alt:vs-code:app:cursor.slides[0].alt": {
       "h": "22c6bc7eccec",

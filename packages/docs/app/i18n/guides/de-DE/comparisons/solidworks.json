@@ -125,8 +125,8 @@
       "t": "**Ändern Sie ein Teil anhand seiner Skizze.** SolidCraft erklärt, wie eine Änderung der Maße die davon abhängigen Funktionen aktualisiert."
     },
     "alt:solidworks:app:solidcraft.rev.good[1]": {
-      "h": "b75cf8d30012",
-      "t": "**Verwenden Sie Ihren eigenen Slicer.** SolidCraft unterstützt STL- und 3MF-Exporte. Wir haben diese Exporte jedoch nicht selbst getestet."
+      "h": "eeba4f555365",
+      "t": "**Nutzen Sie Ihren eigenen Slicer.** Das Mac-Befehlszeilentool von SolidCraft exportierte eine Platte mit zwei Löchern als STL mit den richtigen Maßen. SolidCraft führt auch den 3MF-Export auf. 3MF haben wir nicht ausprobiert und das Teil nicht gedruckt."
     },
     "alt:solidworks:app:solidcraft.rev.good[2]": {
       "h": "e959a73bed36",

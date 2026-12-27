@@ -145,12 +145,12 @@
       "t": "Univer 将 **Excel 导入和导出列为商业版功能**，价格每月 $99 起。我们尚未试用商业版。"
     },
     "rev:univer:compat.table.row[1].c[0]": {
-      "h": "f04ed59050fb",
-      "t": "未检查粘贴的单元格"
+      "h": "688a964d1bf3",
+      "t": "已粘贴到独立单元格"
     },
     "rev:univer:compat.table.row[1].c[1]": {
-      "h": "c089192987fa",
-      "t": "我们还没有试过用这种方式迁移列表。"
+      "h": "e5652ab291dc",
+      "t": "我们粘贴了一个虚构的小列表，每个值都进入了单独的单元格。"
     },
     "rev:univer:compat.table.row[2].c[0]": {
       "h": "91bfd82ecb8b",

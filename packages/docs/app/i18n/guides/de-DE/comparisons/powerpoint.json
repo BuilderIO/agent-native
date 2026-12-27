@@ -277,8 +277,8 @@
       "t": "**Deine alten Foliensätze bleiben außen vor.** Wir haben in Open Slide keinen PowerPoint-Importer gefunden. Eine bestehende Präsentation muss daher neu erstellt oder in PowerPoint behalten werden."
     },
     "alt:powerpoint:app:openslide.rev.bad[1]": {
-      "h": "be19959fbe34",
-      "t": "**PowerPoint-Kopien brauchen Aufräumen.** Zwei Nutzer berichten von verlorenen Animationen in seinen Exporten, und ein weiterer sagt, Tabellen seien schwer zu bearbeiten."
+      "h": "3d2820c14f43",
+      "t": "**In PowerPoint verlierst du einige Bearbeitungswerkzeuge.** Text und Formen blieben auf einem Mac bearbeitbar, aber die Tabelle zerfiel in einzelne Kästen und das Diagramm wurde zu einem Bild. Zwei Nutzer berichteten außerdem, dass Animationen verloren gingen."
     },
     "alt:powerpoint:app:openslide.rev.bad[2]": {
       "h": "e6a5f7398813",

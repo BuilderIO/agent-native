@@ -349,8 +349,8 @@
       "t": "Zed sobre fazer login"
     },
     "alt:vs-code:app:cursor.intro": {
-      "h": "9823a0df7153",
-      "t": "**O Cursor permite alternar entre escrever código e gerenciar agentes.** O editor foi desenvolvido a partir do VS Code, então o layout será familiar. Não testamos o Cursor com login."
+      "h": "e965ce4471db",
+      "t": "**O Cursor permite alternar entre escrever código e gerenciar agentes.** Seu editor nasceu do VS Code, então o layout parecerá familiar. Esta comparação cobre apenas o uso sem login."
     },
     "alt:vs-code:app:cursor.slides[0].alt": {
       "h": "22c6bc7eccec",

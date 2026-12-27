@@ -133,8 +133,8 @@
       "t": "À quoi vous attendre"
     },
     "rev:helio:compat.table.row[0].c[0]": {
-      "h": "2bc8e8952d2f",
-      "t": "Pas testé avec un fichier provenant de Live"
+      "h": "ffeb54aa6d7e",
+      "t": "Importe le MIDI, selon son code"
     },
     "rev:helio:compat.table.row[0].c[1]": {
       "h": "56afd6cf1d66",

@@ -472,14 +472,6 @@
       "h": "f83d298e6751",
       "t": "未评级"
     },
-    "gr:alternatives/google-calendar:Google Calendar:Performance.s": {
-      "h": "e88512fa32cb",
-      "t": "我们本地对 Agent-Native Calendar 和 Thunderbird 进行了计时。我们还没有完成与 Google Calendar 的单独测试。"
-    },
-    "gr:alternatives/google-calendar:Google Calendar:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未测试"
-    },
     "alt:google-calendar:heroNote": {
       "h": "a5817ea35b99",
       "t": "画面中的 Agent-Native Calendar 配有我们的可选 Focus Blocks 模组，并非内置功能。"
@@ -535,6 +527,26 @@
     "cmp:google-calendar:trial.gn[Thunderbird]": {
       "h": "36b8afe0db88",
       "t": "我们将 Thunderbird 的日历与 Agent-Native Calendar 进行了计时比较。它的邮件结果来自另一项测试。"
+    },
+    "cmp:google-calendar:add[0].metric": {
+      "h": "0a44c4a07b7e",
+      "t": "打开月份、切换月份并查找事件"
+    },
+    "cmp:google-calendar:add[0].summary": {
+      "h": "5e865247e2cc",
+      "t": "**在 Agent-Native Calendar 中，五次搜索耗时 2.5 秒，在 Google Calendar 中则耗时 7.7 秒。** Agent-Native Calendar 在本地运行。Google Calendar 的耗时包含网络连接的时间。"
+    },
+    "cmp:google-calendar:add[0].method": {
+      "h": "fcf1764b3148",
+      "t": "我们在一台 Mac 上轮流先使用其中一款应用，两款应用中都已预先加载了相同的 5,000 条虚构事件。我们打开一个全新页面，并等待整个月份显示出来。我们分别统计了从 2027 年 6 月到 10 月五次月份切换的等待时间，以及五次已知事件搜索的等待时间。我们不计操作之间的间隔时间。我们测试的是 Agent-Native Calendar 的本地版本，因此这些结果不能说明其托管版本的运行速度。\n\n我们没有对导入时间计时。Google Calendar 在两次尝试中，都未能从单个包含 5,000 条事件的文件中导入任何事件。而包含 1,000 条事件的文件则可以导入。我们将完整的数据集拆分为 20 个文件，每个文件包含 250 条事件，然后进行加载。"
+    },
+    "cmp:google-calendar:add[0].gn[Google Calendar]": {
+      "h": "8a6920d5e61c",
+      "t": "Google Calendar 在线运行。我们在同一台 Mac 上，将它与 Agent-Native Calendar 的本地副本进行了对比。"
+    },
+    "cmp:google-calendar:add[0].scope": {
+      "h": "77bb340d2881",
+      "t": "每项任务三轮 · 2026年12月27日"
     }
   }
 }

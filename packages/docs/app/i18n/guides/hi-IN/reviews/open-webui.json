@@ -685,8 +685,8 @@
       "t": "ChatGPT निर्यात को अनज़िप करें और Settings → Data Controls → Import Chats के तहत conversations.json चुनें। हमने अटैचमेंट या ZIP को सीधे इंपोर्ट करना नहीं आज़माया।"
     },
     "rev:open-webui:story:bring-chats.b[2].img[0].alt": {
-      "h": "7619bb439e0f",
-      "t": "Open WebUI की Data Controls स्क्रीन पुष्टि करती है कि तीन चैट इंपोर्ट हो गईं"
+      "h": "9d065c737d4d",
+      "t": "Open WebUI, Import बटन के ऊपर “Successfully imported 3 chats.” दिखाता है"
     },
     "rev:open-webui:story:bring-chats.b[2].img[0].detail": {
       "h": "9c390b68ea2c",

@@ -61,8 +61,8 @@
       "t": "**Sie können Ihre Untertitel mitnehmen.** Korrigieren Sie Fehler in der Untertitelliste neben dem Video und exportieren Sie den korrigierten Text samt Zeitangaben als SRT-Datei, die Sie auch außerhalb von Concat verwenden können."
     },
     "rev:concat:v.good[1]": {
-      "h": "048476014545",
-      "t": "**Sie können ein Video fertigstellen, ohne zu bezahlen.** Sie brauchen kein Konto, und unser Standard-Export hatte kein Wasserzeichen (4K haben wir nicht geprüft), während einige Untertitel-Optionen von CapCut beim Export eine Pro-Aufforderung auslösen können."
+      "h": "0a9ce631161e",
+      "t": "**Du kannst ein Video fertigstellen, ohne zu zahlen.** Du brauchst kein Konto. Unser Standardexport und ein sechs Sekunden langer 4K-Clip kamen beide ohne sichtbares Wasserzeichen heraus. Einige Optionen für Untertitel in CapCut können beim Export eine Pro-Abfrage auslösen."
     },
     "rev:concat:v.good[2]": {
       "h": "4c3ef6532c0e",
@@ -77,8 +77,8 @@
       "t": "**Automatische Untertitel verstehen Wörter falsch.** Selbst mit einer klaren Computerstimme hat Concat zwei Wörter falsch verstanden („university“ statt „universe“ und „weights“ statt „waits“)."
     },
     "rev:concat:v.bad[2]": {
-      "h": "01821626291c",
-      "t": "**Es gibt keine fertigen Vorlagen und keine aktuelle iPhone-App.** Die Vorlagengalerie von Concat startet leer (du kannst deine eigenen Projekte als Vorlagen speichern, wobei wir das Wiederverwenden nicht getestet haben), und seine Handy-Versionen decken nur Android ab."
+      "h": "e08728fc2f47",
+      "t": "**Es gibt keine fertigen Vorlagen und keine aktuelle iPhone-App.** Du erstellst deine eigenen Vorlagen aus bestehenden Projekten. Auf Smartphones ist Concat nur für Android verfügbar."
     },
     "rev:concat:win.alt": {
       "h": "29ac68a539f3",
@@ -181,8 +181,8 @@
       "t": "Die Untertitel wurden separat bereitgestellt. Diese Übertragung sagt daher nichts über einen Untertitel-Export aus Concat aus. Bearbeitbare Projekte wurden in keine Richtung übertragen."
     },
     "rev:concat:method[12][0]": {
-      "h": "c4b20b740247",
-      "t": "Die Mac-App zeigte „No templates yet“ an und bot an, ein Projekt als Vorlage zu speichern. Wir haben die Standardeinstellungen für den Export verwendet und Anfang, Mitte und Ende auf ein Wasserzeichen geprüft."
+      "h": "75cc688f0f02",
+      "t": "Wir haben Anfang, Mitte und Ende des Standard-Exports auf dem Mac auf ein Wasserzeichen geprüft.\n\nIn Concat 0.2.14 beta auf einem Mac haben wir für zwei Prüfungen die Skripting-Schnittstelle der App verwendet. Nachdem wir das Originalprojekt verschoben hatten, haben wir einen Vorlagenplatz mit einem anderen Clip gefüllt. Die Änderungen am neuen Projekt blieben nach einem Neustart erhalten und ließen Vorlage und Original unberührt. Wir haben die Vorlage nicht zwischen Computern geteilt.\n\nDer 4K-Export war ein sechs Sekunden langer, stiller H.264-Clip ohne Titel oder Effekte. Alle 150 Frames wurden mit 3840 × 2160 decodiert. Wir haben Anfang, Mitte und Ende auf ein Wasserzeichen geprüft."
     },
     "rev:concat:method[13][0]": {
       "h": "8afd789c49ef",
@@ -457,8 +457,8 @@
       "t": "Bei den automatischen Untertiteln von Concat mussten wir zwei Wörter einer synthetischen Stimme korrigieren. CapCut weist darauf hin, dass einige Untertiteloptionen Pro erfordern. Wir haben die automatischen Untertitel von CapCut mit dem kostenlosen Tarif nicht überprüft."
     },
     "rev:concat:note:templates": {
-      "h": "625bc0997088",
-      "t": "CapCut bietet auf Smartphones die vollständige Galerie und auf dem Desktop offizielle Vorlagen. Die Galerie von Concat ist anfangs leer. Sie können ein Projekt als Vorlage speichern, aber wir haben nicht getestet, ob sich diese wiederverwenden lässt."
+      "h": "5f0847f9187b",
+      "t": "CapCut liefert fertige Designs. In Concat kannst du dein eigenes Intro speichern und mit neuem Filmmaterial wiederverwenden. Wähle den Ersatz-Clip, wenn du das Projekt erstellst. Titel und Überblendung blieben bearbeitbar, und der feste Clip kam mit, selbst nachdem wir das Originalprojekt verschoben hatten."
     },
     "rev:concat:note:ramps": {
       "h": "760ba8c557cf",
@@ -497,8 +497,8 @@
       "t": "CapCut gibt es für iPhone und Android. Concat hat eine Android-Version, aber die Entwicklung der iPhone-Versionen wurde eingestellt."
     },
     "rev:concat:note:watermark": {
-      "h": "6945f63675cd",
-      "t": "CapCut sagt, ein kostenloser 4K-Webexport kann ein Wasserzeichen tragen. Unser Standard-Export von Concat hatte kein Wasserzeichen, obwohl wir 4K nicht geprüft haben."
+      "h": "a6aba39f6250",
+      "t": "CapCut sagt, ein kostenloser 4K-Web-Export kann ein Wasserzeichen tragen. Weder der Standard-Export von Concat noch ein sechs Sekunden langer 4K-Clip zeigte ein Wasserzeichen an Anfang, Mitte oder Ende."
     },
     "rev:concat:note:exchange": {
       "h": "29df4b4af11e",

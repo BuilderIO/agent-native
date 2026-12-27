@@ -332,14 +332,6 @@
       "h": "51e3a01219f2",
       "t": "尚未測試"
     },
-    "gr:reviews/notecraft:Microsoft OneNote:Performance.s": {
-      "h": "0521e4c9d91f",
-      "t": "我們沒有登入 OneNote，因此沒有可計時的筆記本。"
-    },
-    "gr:reviews/notecraft:Microsoft OneNote:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未測試"
-    },
     "gr:reviews/notecraft:NoteCraft:User feedback.s": {
       "h": "7cca063dcf92",
       "t": "目前僅有 1 則公開評論。"
@@ -365,8 +357,8 @@
       "t": "Homebrew 顯示，在我們檢查的 12 個月中，每個月都有 OneNote for Mac 的新版本。"
     },
     "rev:notecraft:perf": {
-      "h": "a165076dc42c",
-      "t": "**NoteCraft 在約四分之一秒內開啟了該筆記。AFFiNE 花了 17.5 秒。** 一篇約 176,000 字的虛構筆記；較短的筆記感覺可能接近得多。NoteCraft 儲存了整篇筆記，但它的純文字副本略過了表格中的全部 1,332 個字，因此我們改為計時 HTML 匯出。"
+      "h": "1036277edd65",
+      "t": "**OneNote 貼上約 176,000 字的筆記花了 3.2 秒，NoteCraft 只花了 0.2 秒。** 剪下整篇筆記分別花了 1.6 秒和 0.1 秒，復原則分別花了 1.5 秒和 0.2 秒。\n\n**NoteCraft 開啟這篇筆記只用了約四分之一秒，AFFiNE 則用了 17.5 秒。** 這是一篇約 176,000 字的虛構筆記，較短的筆記差距可能會小得多。NoteCraft 能夠儲存整篇筆記，但純文字副本漏掉了表格中的全部 1,332 字，因此我們改為計時匯出 HTML 的時間。"
     },
     "rev:notecraft:method[7][0]": {
       "h": "ae8e694cd403",

@@ -145,12 +145,12 @@
       "t": "O Univer lista **importação e exportação do Excel como recursos comerciais**, a partir de $99 por mês. Não testamos a versão comercial."
     },
     "rev:univer:compat.table.row[1].c[0]": {
-      "h": "f04ed59050fb",
-      "t": "Colar células sem conferir"
+      "h": "688a964d1bf3",
+      "t": "Colado em células separadas"
     },
     "rev:univer:compat.table.row[1].c[1]": {
-      "h": "c089192987fa",
-      "t": "Não tentamos mover uma lista dessa forma."
+      "h": "e5652ab291dc",
+      "t": "Colamos uma pequena lista fictícia, e cada valor ficou em sua própria célula."
     },
     "rev:univer:compat.table.row[2].c[0]": {
       "h": "91bfd82ecb8b",

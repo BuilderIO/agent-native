@@ -121,16 +121,16 @@
       "t": "EffectCraft muestra la animación Signal Sweep con el gráfico de velocidad y los controles de velocidad abiertos debajo de la línea de tiempo"
     },
     "alt:after-effects:app:effectcraft.slides[1].alt": {
+      "h": "03702415ce75",
+      "t": "Una película sobre la Noruega ártica abierta en EffectCraft. Las palabras Arctic Norway aparecen letra a letra sobre un río nevado, una línea más pequeña se desvanece en la parte inferior y luego el cabezal de reproducción vuelve al inicio."
+    },
+    "alt:after-effects:app:effectcraft.slides[2].alt": {
       "h": "1a49896fd5d2",
       "t": "EffectCraft con su propio título de introducción. Al arrastrar el cabezal de reproducción hacia delante aparecen las letras, los círculos y el eslogan; al arrastrarlo hacia atrás, se ve que siguen apareciendo."
     },
-    "alt:after-effects:app:effectcraft.slides[2].alt": {
-      "h": "95daf58e058b",
-      "t": "Vista de gráficos de EffectCraft debajo de la línea de tiempo, con controles de velocidad sobre una curva."
-    },
     "alt:after-effects:app:effectcraft.slides[2].clip.alt": {
-      "h": "95daf58e058b",
-      "t": "Vista de gráficos de EffectCraft debajo de la línea de tiempo, con controles de velocidad sobre una curva."
+      "h": "1a49896fd5d2",
+      "t": "EffectCraft con su propio título de introducción. Al arrastrar el cabezal de reproducción hacia delante aparecen las letras, los círculos y el eslogan; al arrastrarlo hacia atrás, se ve que siguen apareciendo."
     },
     "alt:after-effects:app:effectcraft.rev.intro": {
       "h": "eef72816d01b",
@@ -633,8 +633,8 @@
       "t": "Esta calificación de velocidad compara solo After Effects y EffectCraft. HyperFrames no estaba en esta prueba."
     },
     "alt:after-effects:app:effectcraft.slides[1].clip.alt": {
-      "h": "1a49896fd5d2",
-      "t": "EffectCraft con su propio título de introducción. Al arrastrar el cabezal de reproducción hacia delante aparecen las letras, los círculos y el eslogan; al arrastrarlo hacia atrás, se ve que siguen apareciendo."
+      "h": "03702415ce75",
+      "t": "Una película sobre la Noruega ártica abierta en EffectCraft. Las palabras Arctic Norway aparecen letra a letra sobre un río nevado, una línea más pequeña se desvanece en la parte inferior y luego el cabezal de reproducción vuelve al inicio."
     },
     "alt:after-effects:app:effectcraft.slides[0].caption": {
       "h": "af17052bd769",
@@ -663,6 +663,14 @@
     "cmp:after-effects:add[0].gn[EffectCraft]": {
       "h": "8f130b80446b",
       "t": "Esta calificación de renderizado es independiente de la prueba en Mac frente a After Effects."
+    },
+    "alt:after-effects:app:effectcraft.slides[3].alt": {
+      "h": "95daf58e058b",
+      "t": "Vista de gráficos de EffectCraft debajo de la línea de tiempo, con controles de velocidad sobre una curva."
+    },
+    "alt:after-effects:app:effectcraft.slides[3].clip.alt": {
+      "h": "95daf58e058b",
+      "t": "Vista de gráficos de EffectCraft debajo de la línea de tiempo, con controles de velocidad sobre una curva."
     }
   }
 }

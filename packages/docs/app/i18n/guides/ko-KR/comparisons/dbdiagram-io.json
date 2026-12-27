@@ -529,8 +529,8 @@
       "t": "에이전트는 무료로 dbdiagram.io 파일을 편집해 도표를 업데이트할 수 있습니다. drawDB의 유료 연결에서는 에이전트가 도표를 읽을 수 있지만 바꿀 수는 없습니다. ChartDB 오픈 소스 코드에는 코딩 에이전트용 연결이 없습니다."
     },
     "cmp:dbdiagram-io:row:self-host.note": {
-      "h": "edbef0aef911",
-      "t": "유료 기능 없이 Docker로 drawDB를 자체 서버에서 실행할 수 있습니다. 찾은 공개 코드가 DBML 도구만 다루므로 dbdiagram.io를 직접 호스팅할 수 있는지는 확인할 수 없었습니다. ChartDB도 Docker로 자체 서버에서 실행할 수 있습니다."
+      "h": "83f9caa75498",
+      "t": "drawDB는 Docker로 직접 서버에서 실행할 수 있지만 유료 기능은 제외됩니다. dbdiagram.io 요금 페이지는 문서 도구인 dbdocs에 대해서는 요청 시 자체 호스팅을 안내하지만 dbdiagram.io에는 안내가 없습니다. ChartDB도 Docker로 직접 서버에서 실행할 수 있습니다."
     },
     "cmp:dbdiagram-io:row:no-account.note": {
       "h": "141d43d09b0a",

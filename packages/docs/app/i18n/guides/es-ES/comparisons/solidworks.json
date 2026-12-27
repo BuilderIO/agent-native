@@ -125,8 +125,8 @@
       "t": "**Redimensione una pieza desde su croquis.** SolidCraft explica cómo al cambiar una dimensión se actualizan las funciones que dependen de ella."
     },
     "alt:solidworks:app:solidcraft.rev.good[1]": {
-      "h": "b75cf8d30012",
-      "t": "**Use su propio laminador.** SolidCraft permite exportar a STL y 3MF, aunque no hemos probado esas exportaciones."
+      "h": "eeba4f555365",
+      "t": "**Usa tu propio laminador.** La herramienta de línea de comandos para Mac de SolidCraft exportó una placa con dos orificios como STL con las dimensiones correctas. SolidCraft también incluye exportación a 3MF. No probamos 3MF ni imprimimos la pieza."
     },
     "alt:solidworks:app:solidcraft.rev.good[2]": {
       "h": "e959a73bed36",

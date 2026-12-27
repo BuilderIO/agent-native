@@ -20,7 +20,7 @@ export const lucidchartAlternatives: AlternativesGuide = {
     slides: [],
     review: {
       intro:
-        "Lucidchart is the polished all-rounder here, with **formal icon packs and live team editing**, though everything we note about it comes from Lucid’s own pages and users.",
+        "Lucidchart is the polished all-rounder here, with **formal icon packs and live team editing**, though everything we note about its features comes from Lucid’s own pages and users.",
       good: [
         "**Polished icons are ready to drag in.** Lucidchart lists libraries for flowcharts and cloud systems, and one user praises its built-in AWS icons. Some libraries need a paid plan.",
         "**Data can draw the diagram for you.** Even on the free plan, you can turn a spreadsheet into an org chart or import a database structure as tables.",
@@ -472,7 +472,7 @@ export const lucidchartAlternatives: AlternativesGuide = {
         },
       ],
       caption:
-        "What we say about Lucidchart comes from Lucid’s documentation. The opening grades use published Mermaid files for Excalidraw and Mermaid Live Editor, and sample SQL files for drawDB. None came from Lucidchart. We graded draw.io on 10 published Lucidchart VSDX exports. The older VDX files didn’t count toward that grade. We didn’t use Lucid’s MCP conversion.",
+        "What we say about Lucidchart’s features comes from Lucid’s documentation. The opening grades use published Mermaid files for Excalidraw and Mermaid Live Editor, and sample SQL files for drawDB. None came from Lucidchart. We graded draw.io on 10 published Lucidchart VSDX exports. The older VDX files didn’t count toward that grade. We didn’t use Lucid’s MCP conversion.",
     },
     body: "**Expect some rework when you move.** You can try pasting a diagram into draw.io, though we haven’t tested that route.\n\nLucidchart can import draw.io files, but you need a paid plan to edit them or to bring Mermaid diagrams back. Swimlanes are missing from the 11 Mermaid types Lucidchart lists.",
     evidence: {

@@ -193,8 +193,8 @@
       "t": "较小的 RAW 批次（最高 30 兆像素）导出正常。**包含 42 兆像素或更大照片的批次会反复崩溃，一个文件都生不出来。**"
     },
     "rev:lightcraft:compat.table.row[2].c[0]": {
-      "h": "a66e6bcca978",
-      "t": "桌面版支持情况有文档说明，尚未测试"
+      "h": "fbd040238f7d",
+      "t": "按文档可读取 XMP 预设"
     },
     "rev:lightcraft:compat.table.row[2].c[1]": {
       "h": "bb4f930c9cd7",

@@ -137,8 +137,8 @@
       "t": "Nous avons vérifié les fonctionnalités d’EffectCraft à l’aide de sa documentation et de son code source. Nous avons essayé les exports H.264 dans la version web (0.26.0) sur des Mac mini M4, une fois manuellement sur macOS 26.6.2 et deux fois avec un script sur 27.0.1."
     },
     "rev:effectcraft:method[13][0]": {
-      "h": "ddc3a51fcbd8",
-      "t": "Avec l’outil en ligne de commande pour Mac version 0.27.0, nous avons exporté un titre transparent en ProRes 4444, puis vérifié son rendu par-dessus un autre clip avec FFmpeg. Le rendu d’un film 1080p d’une minute sur le processeur avec cet outil a utilisé jusqu’à environ 8 GB de mémoire. Nous n’avons pas mesuré le rendu par GPU dans l’application de bureau."
+      "h": "0ba78dbd829a",
+      "t": "Nous avons exporté un titre ProRes 4444 de trois secondes avec l'outil en ligne de commande Mac 0.27.0. Nous avons vérifié une image par-dessus une vidéo dans FFmpeg. L'arrière-plan transparaissait à travers la barre semi-transparente et restait inchangé dans les zones claires. Le rendu d'un film 1080p d'une minute sur le CPU avec cet outil a utilisé environ 8 GB de mémoire au plus fort. Nous n'avons pas mesuré le rendu GPU dans l'application de bureau."
     },
     "rev:effectcraft:method[14][0]": {
       "h": "8ae849f7b3ac",
@@ -315,18 +315,6 @@
     "rev:effectcraft:story:title-over-video.b[0].t[0]": {
       "h": "9b55abe55f38",
       "t": "**Un titre sur un calque au-dessus de votre clip apparaît sur la vidéo.**"
-    },
-    "rev:effectcraft:story:title-over-video.b[1].img[0].alt": {
-      "h": "9c31b50df739",
-      "t": "Un titre blanc sur un port dessiné au coucher du soleil dans EffectCraft, avec le calque du titre au-dessus de harbor.mp4 dans la timeline"
-    },
-    "rev:effectcraft:story:title-over-video.b[2].t[0]": {
-      "h": "b14f790e3c67",
-      "t": "**Pour ajouter le titre dans un autre éditeur vidéo, enregistrez-le en ProRes 4444**, qui conserve l’arrière-plan transparent."
-    },
-    "rev:effectcraft:story:title-over-video.b[3].t[0]": {
-      "h": "ed5c18af1608",
-      "t": "Cela a fonctionné lors de notre export en ligne de commande. Nous ne l’avons pas essayé dans l’édition que vous installez avec Get."
     },
     "rev:effectcraft:story:title-over-video.credit[0]": {
       "h": "c707ee4ecc24",
@@ -519,6 +507,18 @@
     "hl:effectcraft[1].source": {
       "h": "8bdfbd742036",
       "t": "GitHub, 2026"
+    },
+    "rev:effectcraft:story:title-over-video.b[1].t[0]": {
+      "h": "b14f790e3c67",
+      "t": "**Pour ajouter le titre dans un autre éditeur vidéo, enregistrez-le en ProRes 4444**, qui conserve l’arrière-plan transparent."
+    },
+    "rev:effectcraft:story:title-over-video.b[2].t[0]": {
+      "h": "ab5ba9efe2f5",
+      "t": "La vidéo en dessous transparaissait à travers une barre translucide dans notre titre. Nous avons exporté depuis la ligne de commande et combiné les clips dans FFmpeg. Nous n'avons pas essayé cela dans l'édition que vous installez avec Get."
+    },
+    "rev:effectcraft:story:title-over-video.clip.alt": {
+      "h": "03702415ce75",
+      "t": "Un film sur la Norvège arctique ouvert dans EffectCraft. Les mots Norvège arctique apparaissent lettre par lettre au-dessus d'une rivière enneigée, une ligne plus petite apparaît en fondu en dessous, puis la tête de lecture revient au début."
     }
   }
 }

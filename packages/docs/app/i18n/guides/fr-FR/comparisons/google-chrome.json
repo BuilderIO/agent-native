@@ -269,8 +269,8 @@
       "t": "**Chaque projet possède son propre ensemble d'onglets.** Vous pouvez afficher jusqu'à quatre pages dans une seule fenêtre ou consulter un lien sans perdre votre place."
     },
     "alt:google-chrome:app:zen.bad": {
-      "h": "4f6b46a15eab",
-      "t": "**Zen requiert des modules Firefox plutôt que des extensions Chrome, et n’a pas d’application mobile.** La diffusion en continu rencontrait des problèmes dans la version que nous avons examinée. Zen indique qu’une version ultérieure corrige la vidéo protégée."
+      "h": "06ad211c9a72",
+      "t": "**Zen a besoin des modules complémentaires Firefox au lieu des extensions Chrome, et n'a pas d'application pour téléphone.** La lecture en continu a rencontré des problèmes dans la version que nous avons examinée. Deux vidéos de test publiques Widevine ont fonctionné dans Zen 1.28b sur un Mac. Nous n'avons pas essayé Netflix."
     },
     "alt:google-chrome:app:zen.slides[0].alt": {
       "h": "a5115b13e8f0",
@@ -301,8 +301,8 @@
       "t": "**Vous pouvez consulter un lien sans perdre votre place.** Un coup d'œil l'ouvre sur la page sur laquelle vous vous trouvez. Fermez-le ou conservez-le sous forme d'onglet. Jusqu'à quatre pages peuvent également être placées côte à côte."
     },
     "alt:google-chrome:app:zen.rev.bad[0]": {
-      "h": "ffc2afcea0cc",
-      "t": "**La vidéo et la musique protégées ne se lisaient pas dans la version que nous avons examinée.** Zen indique qu’une version ultérieure corrige le problème, même si nous n’avons pas testé le correctif."
+      "h": "6ff201f0a3ca",
+      "t": "**La vidéo et la musique protégées ne fonctionnaient pas dans la version que nous avons examinée.** Deux vidéos de test publiques Widevine ont fonctionné dans Zen 1.28b sur un Mac. Nous n'avons pas essayé Netflix."
     },
     "alt:google-chrome:app:zen.rev.bad[1]": {
       "h": "21f735352c6d",
@@ -549,8 +549,8 @@
       "t": "Brave reprend la plupart des fonctions de Chrome et ajoute le blocage que Chrome ne propose pas. **Ce qu’il ne peut pas reprendre, c’est le compte Google.**\n\nZen est un navigateur d’un autre genre : il excelle dans l’organisation des onglets, mais n’a pas d’application mobile. Firefox propose les modules complémentaires et la synchronisation de Mozilla, avec une interface différente."
     },
     "cmp:google-chrome:takeaway": {
-      "h": "71d55a84afb1",
-      "t": "**Restez avec Chrome** si vos mots de passe, votre téléphone et votre travail passent tous par un compte Google, ou si un employeur gère votre navigateur.\n\nPassez à Brave si vous voulez surtout supprimer les publicités. **Il installe des extensions depuis le Chrome Web Store**, et vous pouvez garder Chrome installé pendant que vous vérifiez les sites dont vous dépendez.\n\nPassez à Zen si votre vrai problème est le trop grand nombre d’onglets et si vous travaillez principalement sur un ordinateur. La vidéo et la musique protégées ne se lisaient pas dans la version que nous avons examinée, même si Zen indique qu’une version ultérieure corrige le problème."
+      "h": "b29f9b0d9abb",
+      "t": "**Restez avec Chrome** si vos mots de passe, votre téléphone et votre travail passent tous par un compte Google, ou si un employeur gère votre navigateur.\n\nPassez à Brave si vous voulez surtout supprimer les publicités. **Il installe des extensions depuis le Chrome Web Store**, et vous pouvez garder Chrome installé pendant que vous vérifiez les sites dont vous dépendez.\n\nPassez à Zen si votre vrai problème est le trop grand nombre d'onglets et que vous travaillez principalement sur un ordinateur. Deux vidéos publiques avec protection contre la copie ont fonctionné sur un Mac dans Zen 1.28b. Nous n'avons pas essayé les services par abonnement dans cette version."
     },
     "cmp:google-chrome:method": {
       "h": "bbb7fa4a7171",
@@ -589,8 +589,8 @@
       "t": "Google Chrome : uniquement les annonces très intrusives. Firefox : les traqueurs connus sont bloqués automatiquement, mais il faut une extension pour bloquer les annonces elles-mêmes. Zen propose uBlock Origin, une extension gratuite, pendant la configuration lorsqu’elle est disponible. Vous pouvez refuser."
     },
     "cmp:google-chrome:row:netflix-and-other-protected-video.note": {
-      "h": "1557569a8dd0",
-      "t": "Google indique que Chrome prend en charge Widevine, le composant utilisé par Netflix pour les vidéos protégées. Brave indique qu’il demande votre accord avant d’installer Widevine. Zen indique que la version 1.28b lit les vidéos protégées. Google indique que Firefox Browser prend en charge Widevine. Nous n’avons testé la lecture sur aucun de ces navigateurs."
+      "h": "7cd9abbbedb6",
+      "t": "Google indique que Chrome prend en charge Widevine, le composant que Netflix utilise pour la vidéo protégée. Brave indique qu'il demande avant d'installer Widevine. Google indique que Firefox Browser prend en charge Widevine. Deux vidéos de test publiques Widevine ont fonctionné dans Zen 1.28b sur un Mac. Nous n'avons pas essayé Netflix ni vérifié la lecture dans les autres navigateurs."
     },
     "cmp:google-chrome:row:private-windows.note": {
       "h": "dd23d59fb0de",

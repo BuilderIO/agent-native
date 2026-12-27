@@ -5,8 +5,8 @@
       "t": "Alle auf ein Whiteboard zu bringen, ist nur der Anfang eines Workshops. **Bringt dich eine kostenlose Miro-Alternative von der ersten Skizze bis zu einer Abstimmung mit Zeitlimit?**"
     },
     "alt:miro:overview": {
-      "h": "0641bbb4b7d9",
-      "t": "Excalidraw führt die Live-Zusammenarbeit im kostenlosen Editor auf. Über einen Mermaid Live Editor-Link erhält jede Person eine eigene Kopie, die sie bearbeiten kann."
+      "h": "30c07e14be13",
+      "t": "Im kostenlosen Editor von Excalidraw zeichnen alle auf derselben Zeichenfläche. Ein Link zum Mermaid Live Editor gibt jeder Person eine separate Kopie zum Ändern."
     },
     "alt:miro:orig.intro": {
       "h": "2ab115a8549b",
@@ -153,8 +153,8 @@
       "t": "Excalidraw lässt den größten Teil des Fensters der Zeichnung. **Bewegen Sie einen Schritt, und seine Pfeile bewegen sich mit**, sodass ein Plan im Meeting neu geordnet werden kann, ohne die Verbindungen neu zu zeichnen."
     },
     "alt:miro:app:excalidraw.rev.good[0]": {
-      "h": "f6469503fb04",
-      "t": "**Sie können gemeinsam skizzieren.** Excalidraw führt Live-Zusammenarbeit kostenlos auf. Ein Nutzer beschreibt, in Echtzeit mit Kollegen zu skizzieren."
+      "h": "cc8e57c47cac",
+      "t": "**Gäste können einer Besprechung mit demselben Link erneut beitreten.** Ein Gast hat eine Form hinzugefügt, ist gegangen und sofort zu der aktualisierten Zeichnung zurückgekehrt, während der Host noch dort war."
     },
     "alt:miro:app:excalidraw.rev.good[1]": {
       "h": "40883f4bd7f4",

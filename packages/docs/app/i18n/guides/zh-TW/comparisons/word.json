@@ -169,16 +169,16 @@
       "t": "在 WordCraft 中將一份虛構的季節性模型文件的紙張大小從 Letter 改成 A4，再改回 Letter。"
     },
     "alt:word:app:wordcraft.rev.intro": {
-      "h": "17eb115937c2",
-      "t": "WordCraft 編修草稿時用起來很熟悉，從頁邊留言到 References 索引標籤都是如此。如果您需要匯出 PDF，桌面應用程式在我們測試時運作正常，但透過 Get 安裝的版本則不行。"
+      "h": "37d5cae0674c",
+      "t": "WordCraft 用於修訂草稿時讓人感到熟悉，從邊距批註到 References 分頁都能上手。PDF 匯出在桌面應用程式中可行，但在 Get 安裝的版本中失敗。"
     },
     "alt:word:app:wordcraft.rev.good[0]": {
       "h": "fed8a97c1921",
       "t": "**版面通常能維持接近原樣。**在四款編輯器中，WordCraft 匯出的 PDF 最常能讓文字保持在原本位置附近。"
     },
     "alt:word:app:wordcraft.rev.good[1]": {
-      "h": "9207aee91b3e",
-      "t": "**每位審查者的變更都有自己的顏色。** 留言顯示在文字旁邊，儲存的檔案保留了既有的追蹤變更（不過我們沒有在 Word 中開啟那些副本）。"
+      "h": "129ba0fc0dfb",
+      "t": "**每位審閱者的變更都有自己的顏色。** 批註位於文字旁邊。已儲存的副本保留了既有的追蹤變更，但它們在 Word 中如何重新開啟仍未經查證。"
     },
     "alt:word:app:wordcraft.rev.good[2]": {
       "h": "23a3c0a801d8",
@@ -189,8 +189,8 @@
       "t": "依開發者表示，**WordCraft 仍是 alpha 版**。"
     },
     "alt:word:app:wordcraft.rev.bad[1]": {
-      "h": "56b51786fda9",
-      "t": "**長表格會改變換頁。** 它們讓聯合國預算文件在 WordCraft 的 PDF 中多了九頁。"
+      "h": "c92974e49980",
+      "t": "**冗長的表格可能改變分頁位置。** 一份聯合國預算文件在 WordCraft 的 PDF 中多了九頁。"
     },
     "alt:word:app:wordcraft.rev.bad[2]": {
       "h": "b1f5d80b9940",

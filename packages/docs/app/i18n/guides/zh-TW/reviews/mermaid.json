@@ -189,8 +189,8 @@
       "t": "十張已發佈的流程圖全部都在 Mermaid Live Editor 中渲染完成。沒有一張來自 Lucidchart。"
     },
     "rev:mermaid:compat.table.row[1].c[0]": {
-      "h": "31eb0c2ec6ce",
-      "t": "有文件記載，未在此處測試"
+      "h": "4ed3122b9e3a",
+      "t": "據 Lucid 表示需付費方案"
     },
     "rev:mermaid:compat.table.row[1].c[1]": {
       "h": "ea9c1d37d93e",
@@ -541,12 +541,12 @@
       "t": "三輪中八張座位圖表的總時間中位數 · December 26, 2026"
     },
     "orig:lucidchart:perf.method": {
-      "h": "0614264b7f17",
-      "t": "December 26, 2026，我們在測試頁面中執行自行部署的 draw.io 33.0.9 完整網頁編輯器和 Excalidraw 0.18.1 離線版。我們在一台配備 10 個 CPU 核心、16 GB 記憶體並執行 macOS 26.6.2 的 M4 Mac mini 上使用 headless Chrome 159.0.8154.113。我們輪流讓不同編輯器先測。每項顯示的時間都是三輪總時間的中間值，每輪包含八張圖表。每張圖表相差不超過 100 ms 都視為相同，因此只有復原速度讓 draw.io 扣分。"
+      "h": "22ec5c9d1e93",
+      "t": "我們在同一台 M4 Mac 上的 Chrome 中，使用同一張含有 80 個形狀和 79 條連接線的自製圖表進行測試。兩款應用程式都以線上模式執行，計時也包含連線時間。我們沒有記錄測試期間該 Mac 上其他程式的忙碌程度。匯入 .drawio 檔案對 draw.io 有利，因為這是該應用程式自身的格式。我們使用其標準檔案輸入方式，並停用了瀏覽器較新的選擇器。對於 Lucidchart，我們將匯入等待時間，加上從點選「開啟文件」到圖表出現為止的等待時間，但不包含點選前的間隔。免費方案規定，當我們擁有超過三份文件後，原本的圖表就會變成唯讀。"
     },
     "orig:lucidchart:perf.limits": {
-      "h": "3671d4a8d5a1",
-      "t": "在有 3,240 個座位的圖表中，Excalidraw 開啟圖表快了約 31 毫秒，移動所有座位快了約 49 毫秒。第一輪中，Excalidraw 有兩次復原操作，各約需 0.4 秒。我們都保留在計時結果中。我們計算每項操作所需時間，直到圖表完成顯示且頁面再次有回應為止。拖曳計時前，我們先選取座位。開啟圖表的計時包含 Chrome 詢問是否離開已編輯的 draw.io 圖表。我們自動確認；另一次檢查中，每次提示約花 11 毫秒，不影響評分。本次測試未包含 Lucidchart。這些結果不適用於託管服務、draw.io 桌面應用程式，或含有文字和連接線的圖表。"
+      "h": "a3a040f81e0d",
+      "t": "原本的計時在繪圖穩定下來之前就停止了，所以我們重新計時了 draw.io 的匯入。我們補做了一次錯過的 PDF 選單點選。免費方案的限制使 Lucidchart 的兩次 PDF 執行無法進行，因此它只有五次。我們保留了全部七輪 draw.io PDF 測試，每輪耗時不是 3 到 4 秒，就是 9 到 11 秒。我們無法確定原因。draw.io 得分為 74.86，距離 B 還差 0.14 分。每次排除一輪重新計算，draw.io 的得分落在 71.9 到 83.3 之間，而 Lucidchart 則為 20.0 到 22.6，始終為 D。"
     },
     "orig:lucidchart:perf.evidence": {
       "h": "807d499e54d6",
@@ -565,20 +565,12 @@
       "t": "復原移動"
     },
     "gr:reviews/mermaid:Lucidchart:Compatibility.s": {
-      "h": "715958059c56",
-      "t": "我們尚未測試這項功能。使用時需要 Lucidchart 帳戶。"
+      "h": "ea659ef067bd",
+      "t": "我們尚未測試這一點。"
     },
     "gr:reviews/mermaid:Lucidchart:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "未測試"
-    },
-    "gr:reviews/mermaid:Lucidchart:Performance.s": {
-      "h": "9922ce507d89",
-      "t": "新增表格可能是編輯文字，也可能是繪製圖形，因此兩款 app 做的工作不會相同。"
-    },
-    "gr:reviews/mermaid:Lucidchart:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "目前無法測試"
     },
     "rev:mermaid:compat.table.row[3].c[0]": {
       "h": "c72ec2682ba5",

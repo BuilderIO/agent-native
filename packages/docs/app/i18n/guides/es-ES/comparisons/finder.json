@@ -29,8 +29,8 @@
       "t": "**Puedes echar un vistazo sin abrir el archivo.** Selecciona cualquier archivo y pulsa Espacio para previsualizarlo con Quick Look."
     },
     "alt:finder:orig.rev.good[1]": {
-      "h": "21db38a7cc16",
-      "t": "**Puedes conservar tus etiquetas de color.** Las etiquetas de Finder aparecieron también en RustyFiles, así que puedes usar ambas apps en el mismo proyecto."
+      "h": "43f7d24bcef6",
+      "t": "**RustyFiles muestra tus etiquetas de color de Finder.** Puedes cambiar entre las dos aplicaciones sin etiquetar los mismos archivos dos veces."
     },
     "alt:finder:orig.rev.bad[0]": {
       "h": "ecc32808f455",
@@ -105,8 +105,8 @@
       "t": "**Los trabajos que llevan dos ventanas de Finder llevan una aquí.** Ambas carpetas están lado a lado, y puedes navegar un ZIP sin descomprimirlo. Renombrar un lote muestra cada nombre nuevo antes de que nada cambie. Recoge las etiquetas de color que ya usas en Finder."
     },
     "alt:finder:app:rustyfiles.bad": {
-      "h": "c5934e8cb18c",
-      "t": "**Sus ZIP omiten archivos enlazados, y no vimos ningún mensaje.** Un informe de errores abierto dice que descomprimir hace lo mismo, y enumera otras acciones que se saltan un archivo en silencio."
+      "h": "5fdf7b8e9101",
+      "t": "**RustyFiles puede dejar archivos vinculados fuera de un ZIP sin avisar.** Un informe de error abierto dice que la descompresión hace lo mismo y enumera otras acciones que omiten un archivo en silencio."
     },
     "alt:finder:app:rustyfiles.slides[0].alt": {
       "h": "0f3067becb57",
@@ -153,12 +153,12 @@
       "t": "**Muestra dónde fue tu espacio.** Las carpetas más grandes van primero, y puedes seguir abriéndolas hasta encontrar al culpable."
     },
     "alt:finder:app:rustyfiles.rev.bad[0]": {
-      "h": "ec451f5d70aa",
-      "t": "**Sus ZIP omiten archivos enlazados, y no vimos ningún mensaje.** Estos enlaces apuntan a otros archivos o carpetas. Sin ellos, una app o un proyecto de código puede dejar de funcionar."
+      "h": "fa93b92a09cd",
+      "t": "**RustyFiles puede dejar archivos vinculados fuera de un ZIP sin avisar.** Estos enlaces apuntan a otros archivos o carpetas. Sin ellos, una aplicación o un proyecto de código puede dejar de funcionar."
     },
     "alt:finder:app:rustyfiles.rev.bad[1]": {
-      "h": "2931572afaa1",
-      "t": "**Arrastrar entre paneles funcionó en nuestras pruebas.** También puedes copiar archivos al otro panel desde el menú."
+      "h": "acf98888178c",
+      "t": "**Un usuario de Windows 11 informó de que los arrastres a veces no llegan a empezar.** Para nosotros, arrastrar entre paneles funcionó. El menú también te permite copiar archivos al otro panel."
     },
     "alt:finder:app:rustyfiles.rev.bad[2]": {
       "h": "6af4e50ac137",
@@ -253,16 +253,16 @@
       "t": "**Puedes navegar un ZIP antes de descomprimirlo.** muCommander abre un ZIP como una carpeta, y también puede hacer un ZIP desde los archivos que marques."
     },
     "alt:finder:app:mucommander.rev.bad[0]": {
-      "h": "f87410e33c16",
-      "t": "**Los permisos de los archivos cambiaron en las 10 carpetas.** muCommander terminó todas las copias desde la imagen de disco de solo lectura y mantuvo intacto el contenido de los archivos."
+      "h": "84d03aed08be",
+      "t": "**Copiar desde una imagen de disco de solo lectura cambió los permisos en las 10 carpetas.** El contenido de los archivos permaneció intacto."
     },
     "alt:finder:app:mucommander.rev.bad[1]": {
       "h": "0bd4999c4c25",
       "t": "**La barra espaciadora marca el archivo en lugar de mostrar una vista previa.** La lista de atajos de muCommander asigna la barra espaciadora a marcar un archivo y F3 a su visor."
     },
     "alt:finder:app:mucommander.rev.bad[2]": {
-      "h": "90b65b2c7d6c",
-      "t": "**Las etiquetas y los comentarios pueden desaparecer.** muCommander perdió ambos en las 10 copias desde la imagen de disco de solo lectura. Mantuvo ambos cuando copiamos las mismas carpetas desde un almacenamiento grabable."
+      "h": "56a5b8b5ca79",
+      "t": "**El origen de la copia importa.** Las 10 carpetas perdieron sus etiquetas y comentarios al copiarlas desde la imagen de disco de solo lectura. Las mismas carpetas conservaron ambos al copiarlas desde un almacenamiento grabable."
     },
     "alt:finder:app:mucommander.rev.bad[3]": {
       "h": "cc8712ab5b14",

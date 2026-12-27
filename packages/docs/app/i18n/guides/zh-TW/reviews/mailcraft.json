@@ -13,8 +13,8 @@
       "t": "免費的 Microsoft Outlook 替代方案，適合電子郵件與日曆"
     },
     "rev:mailcraft:reason": {
-      "h": "801154d6b329",
-      "t": "MailCraft 把經典 Outlook 的三窗格版面、快速本機搜尋、收件匣規則、行事曆檢視和 .pst 封存匯入結合在一起。**你的工作帳號才是待解的問題**，因為我們尚未在真實帳號上測試登入、寄信或會議邀請。"
+      "h": "61b90d41c38e",
+      "t": "MailCraft 將傳統 Outlook 的三窗格版面，與快速的本機搜尋、收件匣規則、日曆檢視和 .pst 封存匯入結合在一起。**你的雇主可能會封鎖登入。** 在實際工作帳戶上，登入、寄送和會議邀請仍未經查證。"
     },
     "rev:mailcraft:headline": {
       "h": "509f56ca98fc",
@@ -69,8 +69,8 @@
       "t": "**適用於 Microsoft 365 工作帳號的會議排程。** 它的桌面應用程式會檢查同事的空閒時間、寄出附 Teams 連結的邀請、追蹤回覆，並建議另一個時間，不過你無法預訂會議室。"
     },
     "rev:mailcraft:v.bad[0]": {
-      "h": "a325be77fdb3",
-      "t": "**在我們的 Mac 版中尚未測試正式帳號，其他系統用的則是瀏覽器版。** 在 Mac 上，Get 會從原始碼建置原生版，同時保留任何現有的瀏覽器信箱不動；在其他地方，Get 會開啟瀏覽器版，它能讀取範例郵件和本機 .eml 或 .mbox 檔案，但不會連接到正式收件匣。"
+      "h": "b3d378f3e0de",
+      "t": "**在 Mac 之外，Get 會開啟一個無法連接到即時郵件的瀏覽器收件匣。** 它會讀取範例訊息和本機的 .eml 或 .mbox 檔案。在 Mac 上，Get 會從原始碼建置原生應用程式，並保留你的瀏覽器信箱不動。該版本中的即時帳戶仍未經查證。"
     },
     "rev:mailcraft:v.bad[1]": {
       "h": "169567419b96",
@@ -105,8 +105,8 @@
       "t": "MailCraft 能與 Gmail、Outlook.com 和本機信箱一起運作嗎？"
     },
     "rev:mailcraft:compat.body": {
-      "h": "1f8cfaf99d39",
-      "t": "**只有 Microsoft 365 帳號能獲得完整的會議排程，而且我們尚未測試它。** iCloud、Fastmail 和 Nextcloud 行事曆可以顯示，但不能變更。\n\n在 Mac 上解除安裝 MailCraft 會刪除 Mac 版存放在本機的郵件（包括匯入的副本），而你的瀏覽器信箱、伺服器郵件和已儲存的 Keychain 密碼會保留。"
+      "h": "3cdf5ae49cc4",
+      "t": "**MailCraft 僅針對 Microsoft 365 工作帳戶列出完整的會議排程功能。** 即時排程仍未經查證。iCloud、Fastmail 和 Nextcloud 日曆可以顯示，但不能變更。\n\n在 Mac 上解除安裝 MailCraft，會刪除 Mac 版本在本機儲存的郵件，包括匯入的副本，而你的瀏覽器信箱、伺服器郵件和已儲存的鑰匙圈密碼則會保留下來。"
     },
     "rev:mailcraft:compat.evidence": {
       "h": "49af6c2c05ef",

@@ -472,14 +472,6 @@
       "h": "f83d298e6751",
       "t": "未評分"
     },
-    "gr:alternatives/google-calendar:Google Calendar:Performance.s": {
-      "h": "e88512fa32cb",
-      "t": "我們在本機對 Agent-Native Calendar 和 Thunderbird 進行計時。我們尚未完成與 Google Calendar 的獨立測試。"
-    },
-    "gr:alternatives/google-calendar:Google Calendar:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未測試"
-    },
     "alt:google-calendar:heroNote": {
       "h": "a5817ea35b99",
       "t": "畫面中的 Agent-Native Calendar 搭配我們選配的 Focus Blocks 模組顯示，並非內建功能。"
@@ -535,6 +527,26 @@
     "cmp:google-calendar:trial.gn[Thunderbird]": {
       "h": "36b8afe0db88",
       "t": "我們將 Thunderbird 行事曆與 Agent-Native Calendar 進行計時比較。其郵件結果來自另一項測試。"
+    },
+    "cmp:google-calendar:add[0].metric": {
+      "h": "0a44c4a07b7e",
+      "t": "開啟月份、瀏覽不同月份並搜尋活動"
+    },
+    "cmp:google-calendar:add[0].summary": {
+      "h": "5e865247e2cc",
+      "t": "**五次搜尋在 Agent-Native Calendar 中耗時 2.5 秒，在 Google Calendar 中則耗時 7.7 秒。** Agent-Native Calendar 是在本機執行。Google Calendar 的時間包含網路連線時間。"
+    },
+    "cmp:google-calendar:add[0].method": {
+      "h": "fcf1764b3148",
+      "t": "我們在一台已載入相同 5,000 筆虛構活動的 Mac 上輪流擔任第一個測試的應用程式。我們開啟一個全新頁面，並等候整個月份顯示出來。我們加總了從 2027 年 6 月到 10 月共五次月份移動的等待時間，並另外計算五次搜尋已知活動的時間。我們排除了操作之間的間隔時間。我們測試的是 Agent-Native Calendar 的本機版本，因此這些結果無法說明其託管版本的執行速度。\n\n我們沒有測量匯入時間。Google Calendar 在兩次嘗試中都無法從一個包含 5,000 筆活動的單一檔案匯入任何活動。包含 1,000 筆活動的檔案則可以匯入。我們以 20 個檔案載入完整資料，每個檔案包含 250 筆活動。"
+    },
+    "cmp:google-calendar:add[0].gn[Google Calendar]": {
+      "h": "8a6920d5e61c",
+      "t": "Google Calendar 是線上執行。我們在同一台 Mac 上，將它與 Agent-Native Calendar 的本機副本進行比較。"
+    },
+    "cmp:google-calendar:add[0].scope": {
+      "h": "77bb340d2881",
+      "t": "每項工作三輪 · 2026 年 12 月 27 日"
     }
   }
 }

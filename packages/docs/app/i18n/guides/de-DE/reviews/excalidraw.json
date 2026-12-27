@@ -45,8 +45,8 @@
       "t": "**Wählen Sie Excalidraw, um mit einer kleinen Gruppe einen Plan auszuarbeiten.** Gäste können über einen Link ohne Konto an einer kostenlosen Sitzung teilnehmen.\n\nSie können die Schritte verschieben, wenn sich der Plan ändert.\n\n**Nutzen Sie Miro weiterhin für Workshops mit Abstimmungen und Timer** oder wenn das Team zu einem Board voller Aufgaben und Dokumente zurückkehren muss."
     },
     "rev:excalidraw:feedback": {
-      "h": "cc2e19c7e31c",
-      "t": "Wir haben den kostenlosen Web-Editor von Excalidraw ohne Anmeldung verwendet. Für gemeinsame Sitzungen und die Offline-Nutzung haben wir die Dokumentation und den Code von Excalidraw geprüft."
+      "h": "af0fe023cd7c",
+      "t": "Wir haben uns derselben kostenlosen Zeichnung in zwei nicht angemeldeten Chrome-Profilen auf einem Mac verbunden. Der Gast hat den Link innerhalb von Sekunden erneut geöffnet, während der Host verbunden blieb. Für die Offline-Arbeit haben wir die Dokumentation und den Code von Excalidraw geprüft."
     },
     "rev:excalidraw:desc": {
       "h": "a956f520950e",
@@ -141,8 +141,8 @@
       "t": "Was Sie erwartet"
     },
     "rev:excalidraw:compat.table.row[0].c[0]": {
-      "h": "d390f6c54e7c",
-      "t": "Erneutes Öffnen nicht geprüft"
+      "h": "1902f99b875f",
+      "t": "Lässt sich mit eingebetteter Szene öffnen"
     },
     "rev:excalidraw:compat.table.row[0].c[1]": {
       "h": "fe5307bff7de",
@@ -173,12 +173,12 @@
       "t": "**Gäste können per Link teilnehmen und ohne Konto zeichnen.** Excalidraw gibt an, gemeinsam genutzte Sitzungen Ende-zu-Ende zu verschlüsseln."
     },
     "rev:excalidraw:story:join-without-signing-up.b[1].t[0]": {
-      "h": "f626bba9dd3f",
-      "t": "Miro bietet Gastbearbeitung ab Starter. Mit den kostenpflichtigen Workshop-Tools können Sie einen Timer laufen lassen und Stimmen sammeln."
+      "h": "bbe46c4e0600",
+      "t": "Eine vom Gast gezeichnete Form erschien auf der Zeichenfläche des Hosts. Als der Gast den Tab schloss und den Link erneut öffnete, war die Form noch da. Der Host blieb verbunden, daher können wir nichts darüber sagen, was passiert, nachdem alle gegangen sind."
     },
     "rev:excalidraw:story:join-without-signing-up.b[2].t[0]": {
-      "h": "a281768e64d7",
-      "t": "Wir haben noch keine Live-Sitzung ausprobiert und nicht geprüft, ob Gäste später zurückkehren können, um weiter zu bearbeiten."
+      "h": "f626bba9dd3f",
+      "t": "Miro bietet Gastbearbeitung ab Starter. Mit den kostenpflichtigen Workshop-Tools können Sie einen Timer laufen lassen und Stimmen sammeln."
     },
     "rev:excalidraw:story:join-without-signing-up.b[3].t[0]": {
       "h": "e276c44e1888",

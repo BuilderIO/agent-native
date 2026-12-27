@@ -60,7 +60,12 @@ export const helio: AppGuide = {
         {
           app: "Live melody exported as MIDI, into Helio",
           cells: [
-            { status: "unknown", text: "Not tried with a file from Live" },
+            {
+              status: "verified",
+              text: "Imports MIDI, per its code",
+              source:
+                "https://github.com/helio-fm/helio-sequencer/blob/develop/Source/Core/Workspace/Workspace.cpp",
+            },
             "Helio opens MIDI files, so export the clip from Live as MIDI.",
           ],
         },

@@ -133,8 +133,8 @@
       "t": "使用時的預期情況"
     },
     "rev:mail:compat.table.row[0].c[0]": {
-      "h": "4e6c104d9eb4",
-      "t": "有上架資訊，尚未測試"
+      "h": "0f283902011f",
+      "t": "使用 Google 登入"
     },
     "rev:mail:compat.table.row[0].c[1]": {
       "h": "b48e6cc7cf40",
@@ -401,12 +401,12 @@
       "t": "我該如何把新進信件分到不同分頁？"
     },
     "rev:mail:story:splits-and-rules.body": {
-      "h": "0bf6eee7f6c0",
-      "t": "**選擇 Add Split，即可為特定對象或主題建立專屬的收件匣分頁。** 您也可以用白話描述規則，讓收進來的郵件自動加上標籤、封存、加星號或移到垃圾桶。\n\n右側的閱讀窗格是獨立的，來自選用的 Split Reading Pane 模組。Gmail 的收件匣設定本身就包含閱讀窗格。"
+      "h": "ff8b08c7f5bf",
+      "t": "**選擇「Add Split」，為某位聯絡人或主題建立專屬的收件匣分頁。** 你也可以用簡單的話描述規則，自動為傳入的郵件加上標籤、封存、加星號或移到垃圾桶。\n\n在收件匣旁邊閱讀郵件是另一項獨立功能。可選的 Split Reading Pane mod 可為 Mail 加入這項功能。Gmail 的收件匣設定中本身就包含閱讀窗格功能。"
     },
     "rev:mail:story:splits-and-rules.img[0].alt": {
-      "h": "2e090d63323f",
-      "t": "Agent-Native Mail 左側有合成對話清單和 Add Split 按鈕，右側開啟了一段對話，使用的是選用的 Split Reading Pane mod"
+      "h": "c5ab48c4299e",
+      "t": "Agent-Native Mail 中的 New Split Inbox 表單，分頁名稱為 Studio reviews，主旨篩選條件為 “Studio review”"
     },
     "rev:mail:perf": {
       "h": "bbb771f17ecd",

@@ -145,12 +145,12 @@
       "t": "Univer führt **Excel-Import und -Export als kommerzielle Funktionen auf**, ab $99 pro Monat. Wir haben die kommerzielle Version nicht ausprobiert."
     },
     "rev:univer:compat.table.row[1].c[0]": {
-      "h": "f04ed59050fb",
-      "t": "Zellen einfügen, ohne sie zu prüfen"
+      "h": "688a964d1bf3",
+      "t": "In getrennte Zellen eingefügt"
     },
     "rev:univer:compat.table.row[1].c[1]": {
-      "h": "c089192987fa",
-      "t": "Wir haben das Verschieben einer Liste auf diesem Weg nicht ausprobiert."
+      "h": "e5652ab291dc",
+      "t": "Wir haben eine kleine erfundene Liste eingefügt, und jeder Wert landete in einer eigenen Zelle."
     },
     "rev:univer:compat.table.row[2].c[0]": {
       "h": "91bfd82ecb8b",

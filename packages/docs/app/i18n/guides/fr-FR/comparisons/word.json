@@ -169,16 +169,16 @@
       "t": "Modification du format de papier, de Letter à A4 puis retour à Letter, dans un document fictif de modèle saisonnier dans WordCraft."
     },
     "alt:word:app:wordcraft.rev.intro": {
-      "h": "17eb115937c2",
-      "t": "WordCraft est familier pour réviser un brouillon, des commentaires dans la marge à l’onglet References. Si vous avez besoin d’exporter en PDF, l’application de bureau a fonctionné chez nous, contrairement à la version installée par Get."
+      "h": "37d5cae0674c",
+      "t": "WordCraft semble familier pour réviser un brouillon, des commentaires en marge à l’onglet Références. L’exportation PDF a fonctionné dans l’application de bureau, mais a échoué dans la version installée par Get."
     },
     "alt:word:app:wordcraft.rev.good[0]": {
       "h": "fed8a97c1921",
       "t": "**La mise en page reste souvent proche de l’original.** Parmi les quatre éditeurs, WordCraft a le plus souvent conservé la position des mots dans les PDF exportés."
     },
     "alt:word:app:wordcraft.rev.good[1]": {
-      "h": "9207aee91b3e",
-      "t": "**Les modifications de chaque réviseur ont leur propre couleur.** Les commentaires sont à côté du texte, et les fichiers enregistrés ont conservé les changements suivis existants (même si nous n’avons pas ouvert ces copies dans Word)."
+      "h": "129ba0fc0dfb",
+      "t": "**Les modifications de chaque relecteur ont leur propre couleur.** Les commentaires se trouvent à côté du texte. Les copies enregistrées ont conservé les modifications suivies existantes, mais leur réouverture dans Word reste invérifiée."
     },
     "alt:word:app:wordcraft.rev.good[2]": {
       "h": "23a3c0a801d8",
@@ -189,8 +189,8 @@
       "t": "**WordCraft est encore en alpha**, selon ses créateurs."
     },
     "alt:word:app:wordcraft.rev.bad[1]": {
-      "h": "56b51786fda9",
-      "t": "**Les longs tableaux peuvent modifier les coupures de page.** Ils ont ajouté neuf pages à un budget des Nations Unies dans le PDF de WordCraft."
+      "h": "c92974e49980",
+      "t": "**Les tableaux longs peuvent modifier les sauts de page.** Un budget des Nations Unies a fait neuf pages de plus dans le PDF de WordCraft."
     },
     "alt:word:app:wordcraft.rev.bad[2]": {
       "h": "b1f5d80b9940",

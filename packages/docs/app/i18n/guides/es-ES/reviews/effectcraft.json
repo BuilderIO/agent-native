@@ -137,8 +137,8 @@
       "t": "Comprobamos las funciones de EffectCraft con su documentación y código fuente. Probamos las exportaciones H.264 en la edición web (0.26.0) en Mac mini M4: una vez a mano en macOS 26.6.2 y dos veces mediante un script en 27.0.1."
     },
     "rev:effectcraft:method[13][0]": {
-      "h": "ddc3a51fcbd8",
-      "t": "Exportamos un título ProRes 4444 transparente con la herramienta de línea de comandos para Mac, versión 0.27.0, y lo comprobamos sobre otro clip con FFmpeg. Al renderizar con esa herramienta una película de 1080p de un minuto usando la CPU, se utilizaron unos 8 GB de memoria en el pico. No hemos medido la renderización con GPU en la app de escritorio."
+      "h": "0ba78dbd829a",
+      "t": "Exportamos un título ProRes 4444 de tres segundos con la herramienta de línea de comandos para Mac 0.27.0. Comprobamos un fotograma sobre un vídeo en FFmpeg. El fondo se veía a través de la barra semitransparente y permanecía sin cambios en las zonas despejadas. Renderizar una película de un minuto en 1080p en la CPU con esa herramienta usó unos 8 GB de memoria en su punto máximo. No hemos medido el renderizado con GPU en la aplicación de escritorio."
     },
     "rev:effectcraft:method[14][0]": {
       "h": "8ae849f7b3ac",
@@ -315,18 +315,6 @@
     "rev:effectcraft:story:title-over-video.b[0].t[0]": {
       "h": "9b55abe55f38",
       "t": "**Un título en una capa por encima de tu clip aparece sobre el video.**"
-    },
-    "rev:effectcraft:story:title-over-video.b[1].img[0].alt": {
-      "h": "9c31b50df739",
-      "t": "Un título blanco sobre un puerto dibujado al atardecer en EffectCraft, con la capa del título encima de harbor.mp4 en la línea de tiempo"
-    },
-    "rev:effectcraft:story:title-over-video.b[2].t[0]": {
-      "h": "b14f790e3c67",
-      "t": "**Para añadir el título en otro editor de vídeo, guárdalo como ProRes 4444**, que mantiene transparente el fondo."
-    },
-    "rev:effectcraft:story:title-over-video.b[3].t[0]": {
-      "h": "ed5c18af1608",
-      "t": "Funcionó al exportar desde la línea de comandos. No lo hemos probado en la edición que instalas con Get."
     },
     "rev:effectcraft:story:title-over-video.credit[0]": {
       "h": "c707ee4ecc24",
@@ -519,6 +507,18 @@
     "hl:effectcraft[1].source": {
       "h": "8bdfbd742036",
       "t": "GitHub, 2026"
+    },
+    "rev:effectcraft:story:title-over-video.b[1].t[0]": {
+      "h": "b14f790e3c67",
+      "t": "**Para añadir el título en otro editor de vídeo, guárdalo como ProRes 4444**, que mantiene transparente el fondo."
+    },
+    "rev:effectcraft:story:title-over-video.b[2].t[0]": {
+      "h": "ab5ba9efe2f5",
+      "t": "El vídeo debajo se veía a través de una barra translúcida en nuestro título. Exportamos desde la línea de comandos y combinamos los clips en FFmpeg. No lo hemos probado en la edición que instalas con Obtener."
+    },
+    "rev:effectcraft:story:title-over-video.clip.alt": {
+      "h": "03702415ce75",
+      "t": "Una película sobre la Noruega ártica abierta en EffectCraft. Las palabras Arctic Norway aparecen letra a letra sobre un río nevado, una línea más pequeña se desvanece en la parte inferior y luego el cabezal de reproducción vuelve al inicio."
     }
   }
 }

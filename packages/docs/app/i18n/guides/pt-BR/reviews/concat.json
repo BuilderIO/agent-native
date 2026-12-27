@@ -61,8 +61,8 @@
       "t": "**Você pode levar suas legendas com você.** Corrija erros na lista de legendas ao lado do vídeo e exporte o texto corrigido com os tempos em um arquivo SRT que pode ser usado fora do Concat."
     },
     "rev:concat:v.good[1]": {
-      "h": "048476014545",
-      "t": "**Você pode terminar um vídeo sem pagar.** Você não precisa de uma conta e nossa exportação padrão não tinha marca d'água (não verificamos 4K), enquanto algumas opções de legenda do CapCut podem disparar um aviso Pro na exportação."
+      "h": "0a9ce631161e",
+      "t": "**Você pode terminar um vídeo sem pagar.** Não precisa de uma conta. Nossa exportação padrão e um clipe 4K de seis segundos saíram sem marca d'água visível. Algumas opções de legenda do CapCut podem acionar um prompt do Pro na exportação."
     },
     "rev:concat:v.good[2]": {
       "h": "4c3ef6532c0e",
@@ -77,8 +77,8 @@
       "t": "**As legendas automáticas entendem palavras errado.** Mesmo com uma voz de computador clara, o Concat errou duas palavras (“university” por “universe” e “weights” por “waits”)."
     },
     "rev:concat:v.bad[2]": {
-      "h": "01821626291c",
-      "t": "**Não há modelos prontos nem app atual para iPhone.** A galeria de modelos do Concat começa vazia (você pode salvar seus próprios projetos como modelos, embora não tenhamos testado reutilizar um), e suas versões para celular cobrem apenas Android."
+      "h": "e08728fc2f47",
+      "t": "**Não há templates prontos nem aplicativo atual para iPhone.** Você cria seus próprios templates a partir de projetos existentes. Nos celulares, o Concat está disponível apenas para Android."
     },
     "rev:concat:win.alt": {
       "h": "29ac68a539f3",
@@ -181,8 +181,8 @@
       "t": "As legendas foram fornecidas separadamente, então essa viagem não mostra nada sobre a exportação de legendas do Concat, e nenhum projeto editável foi enviado de um aplicativo para o outro."
     },
     "rev:concat:method[12][0]": {
-      "h": "c4b20b740247",
-      "t": "O aplicativo para Mac mostrou “No templates yet” e ofereceu a opção de salvar um projeto como modelo. Usamos as configurações padrão de exportação e verificamos o início, o meio e o fim para procurar uma marca d’água."
+      "h": "75cc688f0f02",
+      "t": "Conferimos o início, o meio e o fim da exportação padrão para Mac à procura de uma marca d'água.\n\nNo Concat 0.2.14 beta em um Mac, usamos apenas a interface de scripting do aplicativo para duas verificações. Depois de mover o projeto original, preenchemos um espaço de template com um clipe diferente. As alterações no novo projeto sobreviveram a uma reinicialização e não afetaram o template nem o original. Não compartilhamos o template entre computadores.\n\nA exportação em 4K foi um clipe H.264 silencioso de seis segundos, sem títulos nem efeitos. Todos os 150 quadros foram decodificados em 3840 × 2160. Conferimos o início, o meio e o fim à procura de uma marca d'água."
     },
     "rev:concat:method[13][0]": {
       "h": "8afd789c49ef",
@@ -457,8 +457,8 @@
       "t": "As legendas automáticas do Concat precisaram de duas correções de palavras em uma voz sintética. O CapCut informa que algumas opções de legenda exigem o Pro; não verificamos as legendas automáticas do CapCut no plano gratuito."
     },
     "rev:concat:note:templates": {
-      "h": "625bc0997088",
-      "t": "O CapCut oferece a galeria completa no celular e modelos oficiais no desktop. A galeria do Concat começa vazia; você pode salvar um projeto como modelo, embora não tenhamos testado reutilizá-lo."
+      "h": "5f0847f9187b",
+      "t": "O CapCut fornece designs prontos. No Concat, você pode salvar sua própria abertura e reutilizá-la com imagens novas. Escolha o clipe de substituição ao criar o projeto. Os títulos e a dissolução permaneceram editáveis, e o clipe fixo veio junto mesmo depois de movermos o projeto original."
     },
     "rev:concat:note:ramps": {
       "h": "760ba8c557cf",
@@ -497,8 +497,8 @@
       "t": "O CapCut oferece versões para iPhone e Android. O Concat tem uma versão para Android, mas deixou de ter versões para iPhone."
     },
     "rev:concat:note:watermark": {
-      "h": "6945f63675cd",
-      "t": "O CapCut diz que uma exportação gratuita da web em 4K pode carregar uma marca d'água. Nossa exportação padrão do Concat não tinha marca d'água, embora não tenhamos verificado 4K."
+      "h": "a6aba39f6250",
+      "t": "O CapCut diz que uma exportação web gratuita em 4K pode ter uma marca d'água. Nem a exportação padrão do Concat nem um clipe 4K de seis segundos mostraram marca d'água no início, no meio nem no fim."
     },
     "rev:concat:note:exchange": {
       "h": "29df4b4af11e",

@@ -162,7 +162,7 @@ export const capcutAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**Subtitles can run past the last shot.** If an imported subtitle file is longer than your edit, the export can keep playing over a black screen.",
-          "**There are no ready-made templates.** Concat’s template gallery starts empty, and while you can save a project as a template, we haven’t tried reusing one.",
+          "**There are no ready-made templates.** You can build your own in Concat. Swapping in new footage kept the titles, dissolve and fixed clip from the original edit.",
           "**There’s no current iPhone build.** Concat runs on Windows, Mac, Linux and Android, but iPhone builds stopped after 0.2.12.",
         ],
         quotes: [

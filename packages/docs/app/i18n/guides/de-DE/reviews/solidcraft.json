@@ -41,8 +41,8 @@
       "t": "**Native SOLIDWORKS-Teile ließen sich nicht öffnen.** Mit einer STEP-Kopie kannst du die Form in SolidCraft bearbeiten, aber die ursprünglichen Skizzen und Verknüpfungen bleiben zurück."
     },
     "rev:solidcraft:takeaway": {
-      "h": "24026ddb1091",
-      "t": "**SolidCraft passt zu neuen Teilen, die du zu drucken planst.** Skizzen bleiben bearbeitbar und es exportiert STL, 3MF und Mehransichtenzeichnungen, wobei wir Mesh-Exporte selbst nicht getestet haben.\n\nFür Hobbyprojekte bietet SOLIDWORKS auch eine jährliche Makers Edition für $48. Kommerzielles SOLIDWORKS kann native Makers-Dateien nicht öffnen.\n\n**Behalte SOLIDWORKS, wenn Kunden deine Skizzen oder Baugruppen überarbeiten müssen.** Eine STEP-Kopie lässt die Designhistorie zurück.\n\nWenn du Schnitte für eine Fräse planen musst, enthält SOLIDWORKS mit einem Abo eine grundlegende Fräsfunktion. FreeCAD ist eine kostenlose Option für diese Aufgabe."
+      "h": "4b3ad7ef47aa",
+      "t": "**SolidCraft eignet sich für neue Teile, die Sie zu drucken planen.** Skizzen bleiben bearbeitbar und es exportiert STL, 3MF und Zeichnungen mit mehreren Ansichten.\n\nFür Hobbyprojekte bietet SOLIDWORKS auch eine Makers-Edition für $48 pro Jahr. Kommerzielles SOLIDWORKS kann native Makers-Dateien nicht öffnen.\n\n**Behalten Sie SOLIDWORKS, wenn Kunden Ihre Skizzen oder Baugruppen überarbeiten müssen.** Eine STEP-Kopie lässt die Entwurfshistorie zurück.\n\nWenn Sie Schnitte für eine Fräse planen müssen, enthält SOLIDWORKS ein einfaches Fräsen im Abonnement. FreeCAD ist eine kostenlose Option für diese Aufgabe."
     },
     "rev:solidcraft:feedback": {
       "h": "9008acde0202",
@@ -153,12 +153,12 @@
       "t": "Sie können der importierten Form Funktionen hinzufügen, aber **die ursprünglichen Skizzen und Verknüpfungen werden nicht übernommen**. Die Teile einer Baugruppe sind zunächst fest miteinander verbunden. Lösen Sie sie und fügen Sie an den Stellen, an denen Bewegung möglich sein soll, Gelenke hinzu."
     },
     "rev:solidcraft:compat.table.row[2].c[0]": {
-      "h": "db663a864076",
-      "t": "Dokumentierter Export"
+      "h": "4f0ca20494c2",
+      "t": "STL geprüft, 3MF dokumentiert"
     },
     "rev:solidcraft:compat.table.row[2].c[1]": {
-      "h": "cfb8e2b8a7b1",
-      "t": "In der Dateianleitung von SolidCraft dokumentiert, wobei wir STL- oder 3MF-Exporte in einem Slicer nicht getestet haben."
+      "h": "f27cfe9ed2c3",
+      "t": "Eine Platte mit zwei Löchern behielt ihre Maße als STL. Einen Slicer haben wir nicht ausprobiert und das Teil nicht gedruckt."
     },
     "rev:solidcraft:compat.table.row[3].c[0]": {
       "h": "a18be42bfcd3",
@@ -253,8 +253,8 @@
       "t": ". EasyPrint lädt das Bauteil in einen Online-Slicer hoch und erfordert eine Anmeldung bei Printables."
     },
     "rev:solidcraft:story:3d-printing.b[2].t[0]": {
-      "h": "a6b75a8c4937",
-      "t": "Den Export von STL- oder 3MF-Dateien haben wir selbst nicht ausprobiert."
+      "h": "53c08ba51e6b",
+      "t": "Das Mac-Befehlszeilentool von SolidCraft (0.75.0) exportierte eine Platte mit den Maßen 60 × 40 × 8 mm und zwei Löchern. Sowohl die Standard-STL-Datei als auch die feinste STL-Datei waren geschlossene Meshes mit den richtigen Maßen und weniger als 0.01% Fehler im Volumen. Das Desktop-Exportfenster und 3MF haben wir nicht getestet."
     },
     "rev:solidcraft:story:3d-printing.b[3].img[0].alt": {
       "h": "18cc7316a736",

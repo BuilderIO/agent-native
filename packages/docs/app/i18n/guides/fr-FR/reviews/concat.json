@@ -61,8 +61,8 @@
       "t": "**Vous pouvez emporter vos sous-titres avec vous.** Corrigez les erreurs dans la liste des sous-titres à côté de la vidéo, puis exportez le texte et les minutages corrigés dans un fichier SRT réutilisable en dehors de Concat."
     },
     "rev:concat:v.good[1]": {
-      "h": "048476014545",
-      "t": "**Vous pouvez terminer une vidéo sans payer.** Vous n'avez pas besoin de compte et notre export standard n'avait aucun filigrane (nous n'avons pas vérifié la 4K), tandis que certaines options de légendes CapCut peuvent déclencher une invite Pro à l'export."
+      "h": "0a9ce631161e",
+      "t": "**Vous pouvez terminer une vidéo sans payer.** Vous n'avez pas besoin de compte. Notre export standard et un clip 4K de six secondes sont tous deux sortis sans filigrane visible. Certaines options de légendes de CapCut peuvent déclencher une invitation à passer à Pro lors de l'export."
     },
     "rev:concat:v.good[2]": {
       "h": "4c3ef6532c0e",
@@ -77,8 +77,8 @@
       "t": "**Les sous-titres automatiques comprennent mal des mots.** Même avec une voix informatique claire, Concat s'est trompé sur deux mots (« university » au lieu de « universe » et « weights » au lieu de « waits »)."
     },
     "rev:concat:v.bad[2]": {
-      "h": "01821626291c",
-      "t": "**Il n'y a aucun modèle prêt à l'emploi ni d'application iPhone actuelle.** La galerie de modèles de Concat démarre vide (vous pouvez enregistrer vos propres projets comme modèles, même si nous n'avons pas testé la réutilisation de l'un d'eux), et ses versions pour téléphone ne couvrent qu'Android."
+      "h": "e08728fc2f47",
+      "t": "**Il n'y a pas de modèles prêts à l'emploi ni d'application iPhone actuelle.** Vous créez vos propres modèles à partir de projets existants. Sur téléphone, Concat n'est disponible que pour Android."
     },
     "rev:concat:win.alt": {
       "h": "29ac68a539f3",
@@ -181,8 +181,8 @@
       "t": "Les sous-titres ont été fournis séparément. Cet échange ne montre donc rien sur l’exportation de sous-titres depuis Concat, et aucun projet modifiable n’a été transféré dans un sens ou dans l’autre."
     },
     "rev:concat:method[12][0]": {
-      "h": "c4b20b740247",
-      "t": "L’application Mac affichait « No templates yet » et proposait d’enregistrer un projet comme modèle. Nous avons utilisé les réglages d’exportation par défaut et vérifié le début, le milieu et la fin pour repérer un éventuel filigrane."
+      "h": "75cc688f0f02",
+      "t": "Nous avons vérifié le début, le milieu et la fin de l'export Mac par défaut pour relever un filigrane.\n\nDans Concat 0.2.14 beta sur un Mac, nous avons utilisé uniquement l'interface de script de l'application pour deux tests. Après avoir déplacé le projet d'origine, nous avons rempli un emplacement de modèle avec un plan différent. Les modifications du nouveau projet ont survécu à un redémarrage et n'ont pas touché le modèle ni l'original. Nous n'avons pas partagé le modèle entre ordinateurs.\n\nL'export 4K était un clip H.264 silencieux de six secondes, sans titres ni effets. Les 150 images se sont toutes décodées en 3840 × 2160. Nous avons vérifié le début, le milieu et la fin pour relever un filigrane."
     },
     "rev:concat:method[13][0]": {
       "h": "8afd789c49ef",
@@ -457,8 +457,8 @@
       "t": "Les sous-titres automatiques de Concat nécessitaient deux corrections de mots avec une voix synthétique. CapCut indique que certaines options de sous-titrage nécessitent Pro ; nous n’avons pas vérifié le sous-titrage automatique de CapCut avec une offre gratuite."
     },
     "rev:concat:note:templates": {
-      "h": "625bc0997088",
-      "t": "CapCut propose sa galerie complète sur téléphone et des modèles officiels sur ordinateur. La galerie de Concat est vide au départ ; vous pouvez enregistrer un projet comme modèle, mais nous n’avons pas testé sa réutilisation."
+      "h": "5f0847f9187b",
+      "t": "CapCut fournit des designs prêts à l'emploi. Dans Concat, vous pouvez enregistrer votre propre intro et la réutiliser avec de nouvelles séquences. Choisissez le plan de remplacement lorsque vous créez le projet. Les titres et le fondu enchaîné sont restés modifiables, et le plan fixe a suivi même après que nous avons déplacé le projet d'origine."
     },
     "rev:concat:note:ramps": {
       "h": "760ba8c557cf",
@@ -497,8 +497,8 @@
       "t": "CapCut existe pour iPhone et Android. Concat a une version Android, mais la prise en charge de l’iPhone a été abandonnée."
     },
     "rev:concat:note:watermark": {
-      "h": "6945f63675cd",
-      "t": "CapCut indique qu'un export web 4K gratuit peut porter un filigrane. Notre export Concat standard n'avait aucun filigrane, même si nous n'avons pas vérifié la 4K."
+      "h": "a6aba39f6250",
+      "t": "CapCut indique qu'un export web gratuit en 4K peut porter un filigrane. Ni l'export standard de Concat ni un clip 4K de six secondes n'ont montré de filigrane au début, au milieu ou à la fin."
     },
     "rev:concat:note:exchange": {
       "h": "29df4b4af11e",

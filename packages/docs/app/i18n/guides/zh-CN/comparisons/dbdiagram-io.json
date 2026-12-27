@@ -529,8 +529,8 @@
       "t": "代理可以免费编辑你的 dbdiagram.io 文件并更新图。drawDB 的付费连接让代理能读你的图，但不能改。ChartDB 的开源代码里没有与编程代理的连接。"
     },
     "cmp:dbdiagram-io:row:self-host.note": {
-      "h": "edbef0aef911",
-      "t": "你可以用 Docker 在自己的服务器上运行 drawDB，不需要它的付费功能。我们无法确认你是否可以自己托管 dbdiagram.io，因为我们找到的公开代码只涵盖 DBML 工具。你也可以用 Docker 在自己的服务器上运行 ChartDB。"
+      "h": "83f9caa75498",
+      "t": "你可以用 Docker 在自己的服务器上运行 drawDB，但不含其付费功能。dbdiagram.io 的价格页面为其文档工具 dbdocs 提供按需申请的自托管，但没有列出 dbdiagram.io 的自托管。ChartDB 也可以用 Docker 在自己的服务器上运行。"
     },
     "cmp:dbdiagram-io:row:no-account.note": {
       "h": "141d43d09b0a",

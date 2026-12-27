@@ -189,8 +189,8 @@
       "t": "Los diez diagramas de flujo publicados se renderizaron en Mermaid Live Editor. Ninguno procedía de Lucidchart."
     },
     "rev:mermaid:compat.table.row[1].c[0]": {
-      "h": "31eb0c2ec6ce",
-      "t": "Documentado, no probado aquí"
+      "h": "4ed3122b9e3a",
+      "t": "Planes de pago, según Lucid"
     },
     "rev:mermaid:compat.table.row[1].c[1]": {
       "h": "ea9c1d37d93e",
@@ -541,12 +541,12 @@
       "t": "Mediana del total de ocho planos de asientos en tres rondas · 26 de diciembre de 2026"
     },
     "orig:lucidchart:perf.method": {
-      "h": "0614264b7f17",
-      "t": "El 26 de diciembre de 2026, ejecutamos copias locales del editor web completo draw.io 33.0.9 y de Excalidraw 0.18.1 sin conexión dentro de nuestras páginas de prueba. Usamos Chrome 159.0.8154.113 en modo headless en un Mac mini M4 con 10 núcleos de CPU, 16 GB de memoria y macOS 26.6.2. Alternamos qué editor se ejecutaba primero. Cada tiempo indicado es la mediana de los totales de tres rondas, cada una con ocho planos. Consideramos iguales las diferencias de hasta 100 ms por plano, por lo que solo Deshacer restó puntos a draw.io."
+      "h": "22ec5c9d1e93",
+      "t": "Usamos el mismo diagrama inventado con 80 formas y 79 conectores en Chrome en un Mac M4. Ambas aplicaciones se ejecutaron en línea y los tiempos incluyen la conexión. No registramos lo ocupado que estaba el Mac con otros programas durante esta prueba. Importar un archivo .drawio favorece a draw.io porque es el formato propio de la aplicación. Usamos su campo de entrada de archivos estándar con el selector más reciente del navegador desactivado. Para Lucidchart, sumamos la espera de la importación a la espera desde que hicimos clic en Abrir documento hasta que apareció el diagrama, excluyendo el intervalo anterior a ese clic. El plan gratuito hizo que nuestro diagrama original fuera de solo lectura después de que tuviéramos más de tres documentos."
     },
     "orig:lucidchart:perf.limits": {
-      "h": "3671d4a8d5a1",
-      "t": "En un plano con 3,240 asientos, Excalidraw lo abrió unos 31 ms antes y movió todos los asientos unos 49 ms antes. Dos acciones de deshacer de Excalidraw en la primera ronda tardaron unos 0.4 segundos cada una. Conservamos ambas. Cronometramos cada acción hasta que apareció el plano terminado y la página volvió a responder. Seleccionamos los asientos antes de cronometrar el arrastre. La apertura incluye la pregunta de Chrome sobre si se quiere salir de un plano editado en draw.io. Confirmamos automáticamente; eso tardó unos 11 ms por aviso en una comprobación aparte y no cambió la nota. Lucidchart no formó parte de esta prueba. Estos resultados no abarcan los servicios alojados, la aplicación de escritorio de draw.io ni los diagramas con texto y conectores."
+      "h": "a3a040f81e0d",
+      "t": "Cronometramos de nuevo las importaciones de draw.io después de que el cronómetro original se detuviera antes de que el dibujo se estabilizara. Repetimos un clic fallido en el menú de PDF. El límite del plan gratuito impidió dos ejecuciones más de PDF en Lucidchart, por lo que tiene cinco. Mantuvimos las siete rondas de PDF de draw.io, que duraron entre 3 y 4 segundos o entre 9 y 11 segundos. No pudimos determinar por qué. Con 74.86, draw.io quedó 0.14 puntos por debajo de una B. Excluir una ronda cada vez dio entre 71.9 y 83.3 para draw.io y entre 20.0 y 22.6 para Lucidchart, siempre una D."
     },
     "orig:lucidchart:perf.evidence": {
       "h": "807d499e54d6",
@@ -565,20 +565,12 @@
       "t": "Deshacer movimientos"
     },
     "gr:reviews/mermaid:Lucidchart:Compatibility.s": {
-      "h": "715958059c56",
-      "t": "No lo hemos probado. Requiere una cuenta de Lucidchart."
+      "h": "ea659ef067bd",
+      "t": "No hemos probado esto."
     },
     "gr:reviews/mermaid:Lucidchart:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "Sin probar"
-    },
-    "gr:reviews/mermaid:Lucidchart:Performance.s": {
-      "h": "9922ce507d89",
-      "t": "Añadir una tabla puede consistir en editar texto o dibujar formas, así que las apps no estarían haciendo el mismo trabajo."
-    },
-    "gr:reviews/mermaid:Lucidchart:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "Aún no se puede probar"
     },
     "rev:mermaid:compat.table.row[3].c[0]": {
       "h": "c72ec2682ba5",

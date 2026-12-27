@@ -213,8 +213,8 @@ export const univer: AppGuide = {
         {
           app: "Small list, cells copied by hand",
           cells: [
-            { status: "unknown", text: "Pasting cells unchecked" },
-            "We haven’t tried moving a list this way.",
+            { status: "verified", text: "Pasted into separate cells" },
+            "We pasted a small made-up list, and each value landed in its own cell.",
           ],
         },
         {

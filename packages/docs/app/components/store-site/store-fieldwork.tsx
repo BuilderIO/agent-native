@@ -59,6 +59,8 @@ export type Trial = {
   /** Apps timed in a session of their own, so their rounds have their own numbers. */
   ownSession?: readonly string[];
   plannedRounds?: 7;
+  /** Jobs with additional consecutive rounds for only some apps. */
+  extendedTasks?: readonly string[];
   runs: {
     app: string;
     tasks: {
@@ -71,7 +73,7 @@ export type Trial = {
        */
       rounds?: number[];
       /** How many repeated actions each time adds up. One unless the job repeats. */
-      actions?: 1 | 4 | 7 | 8 | 20;
+      actions?: 1 | 4 | 5 | 7 | 8 | 10 | 20 | 24;
       /** A wait our timer misses in every round. It counts in the grade, and the page shows the measured times. */
       addedMs?: number;
     }[];
@@ -328,7 +330,12 @@ const sortedRounds = (entry: Measurement) =>
  * say which round it’s from. This looks at every recorded task before we choose
  * the ones that count, so a mistake can’t make a task disappear. We never guess.
  */
-function checkRounds({ runs, ownSession = [], plannedRounds }: Trial) {
+function checkRounds({
+  runs,
+  ownSession = [],
+  plannedRounds,
+  extendedTasks = [],
+}: Trial) {
   if (new Set(runs.map(({ app }) => app)).size !== runs.length)
     throw new Error("An app is listed twice");
   const tasks = new Set(
@@ -344,6 +351,7 @@ function checkRounds({ runs, ownSession = [], plannedRounds }: Trial) {
     );
     const same = (of: (entry: Measurement) => unknown) =>
       new Set(series.map(of)).size === 1;
+    const extended = !plannedRounds && extendedTasks.includes(task);
     const problem =
       !task || entries.some(({ length }) => length > 1)
         ? "Unclear task name"
@@ -351,16 +359,26 @@ function checkRounds({ runs, ownSession = [], plannedRounds }: Trial) {
           ? "Invalid times"
           : !series.every(numbered)
             ? "Missing round numbers"
-            : new Set(together.map(sortedRounds)).size > 1
+            : (
+                  extended
+                    ? !series.every(
+                        (entry) =>
+                          sortedRounds(entry) ===
+                          entry.ms.map((_, i) => i + 1).join(),
+                      )
+                    : new Set(together.map(sortedRounds)).size > 1
+                )
               ? "Apps ran different rounds"
               : !series.every(({ ms }) =>
                     plannedRounds
                       ? ms.length === plannedRounds
-                      : ms.length >= 3 && ms.length <= 6,
+                      : ms.length >= 3 && ms.length <= (extended ? 7 : 6),
                   )
                 ? plannedRounds
                   ? "Needs all seven planned rounds"
-                  : "Needs three to six rounds"
+                  : extended
+                    ? "Needs three to seven rounds"
+                    : "Needs three to six rounds"
                 : !same(({ actions = 1 }) => actions)
                   ? "Apps repeated a task a different number of times"
                   : new Set(secondLong(series)).size > 1

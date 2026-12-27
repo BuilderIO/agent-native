@@ -472,14 +472,6 @@
       "h": "f83d298e6751",
       "t": "評価なし"
     },
-    "gr:alternatives/google-calendar:Google Calendar:Performance.s": {
-      "h": "e88512fa32cb",
-      "t": "Agent-Native Calendar と Thunderbird をローカルで計測しました。Google Calendar については、まだ別のテストを終えていません。"
-    },
-    "gr:alternatives/google-calendar:Google Calendar:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未テスト"
-    },
     "alt:google-calendar:heroNote": {
       "h": "a5817ea35b99",
       "t": "Agent-Native Calendar の画像は、任意の Focus Blocks Mod を使用して表示されています。組み込み機能ではありません。"
@@ -535,6 +527,26 @@
     "cmp:google-calendar:trial.gn[Thunderbird]": {
       "h": "36b8afe0db88",
       "t": "Thunderbird のカレンダーを Agent-Native Calendar と比較して計測しました。メールの結果は別のテストによるものです。"
+    },
+    "cmp:google-calendar:add[0].metric": {
+      "h": "0a44c4a07b7e",
+      "t": "月を開く、月を移動する、イベントを検索する"
+    },
+    "cmp:google-calendar:add[0].summary": {
+      "h": "5e865247e2cc",
+      "t": "**5 回の検索にかかった時間は、Agent-Native Calendar では 2.5 秒、Google Calendar では 7.7 秒でした。** Agent-Native Calendar はローカルで動作しました。Google Calendar の計測時間にはインターネット接続にかかる時間も含まれています。"
+    },
+    "cmp:google-calendar:add[0].method": {
+      "h": "fcf1764b3148",
+      "t": "同じ 5,000 件の架空のイベントがすでに読み込まれた 1 台の Mac で、順番を入れ替えて計測しました。新しいページを開き、1 か月分がすべて表示されるまで待ちました。2027 年 6 月から 10 月までの 5 回の移動にかかった時間と、既知のイベントを対象とした 5 回の検索にかかった時間をそれぞれ合計しました。操作間の待ち時間は除外しています。Agent-Native Calendar のローカル版でテストしたため、この結果はホスト版の速度を示すものではありません。\n\nインポートは計測していません。Google Calendar では、5,000 件のイベントが入った 1 つのファイルからのインポートに 2 回試みて成功しませんでした。1,000 件のファイルではできました。そのため、250 件ずつ 20 ファイルに分けて全件を読み込みました。"
+    },
+    "cmp:google-calendar:add[0].gn[Google Calendar]": {
+      "h": "8a6920d5e61c",
+      "t": "Google Calendar はオンラインで動作しました。同じ Mac 上でローカル版の Agent-Native Calendar と比較しました。"
+    },
+    "cmp:google-calendar:add[0].scope": {
+      "h": "77bb340d2881",
+      "t": "1つの作業につき3ラウンド · 2026年12月27日"
     }
   }
 }

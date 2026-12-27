@@ -125,8 +125,8 @@
       "t": "**從草圖調整零件尺寸。** SolidCraft 說明了變更一個尺寸時，依賴它的功能會如何更新。"
     },
     "alt:solidworks:app:solidcraft.rev.good[1]": {
-      "h": "b75cf8d30012",
-      "t": "**使用您自己的切片軟體。** SolidCraft 支援匯出 STL 和 3MF，但我們沒有親自測試這些匯出檔。"
+      "h": "eeba4f555365",
+      "t": "**使用你自己的切片軟體。**SolidCraft 的 Mac 命令行工具匯出了帶兩個孔的平板，格式為 STL，尺寸正確。SolidCraft 也列有 3MF 匯出。我們沒有嘗試 3MF，也沒有列印這項零件。"
     },
     "alt:solidworks:app:solidcraft.rev.good[2]": {
       "h": "e959a73bed36",

@@ -277,8 +277,8 @@
       "t": "**您無法沿用舊簡報。**我們在 Open Slide 中找不到 PowerPoint 匯入工具，因此現有簡報必須重做，或留在 PowerPoint 中使用。"
     },
     "alt:powerpoint:app:openslide.rev.bad[1]": {
-      "h": "be19959fbe34",
-      "t": "**PowerPoint 副本需要整理。**兩位使用者回報其匯出遺失動畫，另一位說表格很難編輯。"
+      "h": "3d2820c14f43",
+      "t": "**你在 PowerPoint 中會失去部分編輯工具。** 在 Mac 上，文字和形狀仍可編輯，但表格被拆成方框，圖表則變成圖片。還有兩位使用者回報動畫遺失。"
     },
     "alt:powerpoint:app:openslide.rev.bad[2]": {
       "h": "e6a5f7398813",

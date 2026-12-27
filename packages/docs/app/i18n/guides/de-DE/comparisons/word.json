@@ -169,16 +169,16 @@
       "t": "Das Papierformat in einem ausgedachten saisonalen Modelldokument in WordCraft von Letter auf A4 und wieder zurück ändern."
     },
     "alt:word:app:wordcraft.rev.intro": {
-      "h": "17eb115937c2",
-      "t": "Beim Überarbeiten eines Entwurfs fühlt sich WordCraft vertraut an, von Randkommentaren bis zur Registerkarte „Referenzen“. Wenn Sie einen PDF-Export brauchen: In der Desktop-App hat er bei uns funktioniert, in der Version, die Get installiert, dagegen nicht."
+      "h": "37d5cae0674c",
+      "t": "WordCraft fühlt sich beim Überarbeiten eines Entwurfs vertraut an, von Randkommentaren bis zur Registerkarte Verweise. Der PDF-Export funktionierte in der Desktop-App, schlug aber in der Version fehl, die Get installiert."
     },
     "alt:word:app:wordcraft.rev.good[0]": {
       "h": "fed8a97c1921",
       "t": "**Das Layout bleibt oft ähnlich.** Von den vier Editoren behielt WordCraft beim PDF-Export am häufigsten die ursprüngliche Wortposition bei."
     },
     "alt:word:app:wordcraft.rev.good[1]": {
-      "h": "9207aee91b3e",
-      "t": "**Die Änderungen jedes Prüfers haben ihre eigene Farbe.** Kommentare sitzen neben dem Text, und gespeicherte Dateien behielten bestehende nachverfolgte Änderungen (obwohl wir diese Kopien nicht in Word geöffnet haben)."
+      "h": "129ba0fc0dfb",
+      "t": "**Die Änderungen jedes Prüfers haben eine eigene Farbe.** Kommentare sitzen neben dem Text. Gespeicherte Kopien behielten vorhandene nachverfolgte Änderungen, aber wie sie in Word erneut geöffnet werden, ist nicht verifiziert."
     },
     "alt:word:app:wordcraft.rev.good[2]": {
       "h": "23a3c0a801d8",
@@ -189,8 +189,8 @@
       "t": "**WordCraft ist noch in der Alpha-Phase**, laut seinen Entwicklern."
     },
     "alt:word:app:wordcraft.rev.bad[1]": {
-      "h": "56b51786fda9",
-      "t": "**Lange Tabellen können Seitenumbrüche verändern.** Sie fügten einem Haushaltsplan der Vereinten Nationen in WordCrafts PDF neun Seiten hinzu."
+      "h": "c92974e49980",
+      "t": "**Lange Tabellen können Seitenumbrüche verändern.** Ein Haushalt der Vereinten Nationen wurde in der PDF von WordCraft neun Seiten länger."
     },
     "alt:word:app:wordcraft.rev.bad[2]": {
       "h": "b1f5d80b9940",

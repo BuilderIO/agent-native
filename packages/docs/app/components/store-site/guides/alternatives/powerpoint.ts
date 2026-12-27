@@ -231,7 +231,7 @@ export const powerpointAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**Your old decks stay behind.** We found no PowerPoint importer in Open Slide, so an existing talk has to be rebuilt or kept in PowerPoint.",
-          "**PowerPoint copies need tidying.** Two users report lost animations in its exports, and another says tables are hard to edit.",
+          "**You lose some editing tools in PowerPoint.** Text and shapes stayed editable on a Mac, but the table split into boxes and the chart became a picture. Two users also reported losing animations.",
           "**Nothing checks the layout for you.** In the terminal version, your agent needs a browser tool to see its slides. Without one, text can run past the edge and nobody notices until you present.",
         ],
         quotes: [
