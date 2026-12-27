@@ -1575,7 +1575,6 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "**Start from a named compression recipe** instead of setting format and quality by hand.",
     points: [
-      "You start from a named recipe instead of setting format and quality by hand.",
       "Web hero means AVIF at quality 48, Avatar means WebP at 80, Social JPG means MozJPEG at 82 and Retina WebP means WebP at 90, while Tiny PNG uses OxiPNG with palette quantization on.",
       "When you change settings so they no longer match a recipe, the menu shows Custom.",
       "You can fine-tune Quality on one side after picking a recipe, and recipes change the encoder and palette only, so your Resize settings and the picture's dimensions stay as they are.",
@@ -1714,7 +1713,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "**Press Command-I in Ghostty**, describe the command you want in plain language, and review a one line suggestion before it reaches your prompt. Nothing is inserted until you choose Insert.",
     points: [
       "Only the words you typed are sent with the request, so scrollback, selection, clipboard, command history and working directory stay on your machine.",
-      "Insert pastes the command without running it and sends no Return, and this works with Ghostty on macOS based on version 1.4.0.",
+      "Insert pastes the command without running it and sends no Return, and this works with Ghostty on macOS based on version 1.4.0. Review the whole line before running anything, because whichever program is active in the pane receives the pasted text.",
     ],
     howTo:
       "Press Command-I in a Ghostty pane, describe the command and review the suggestion. Choose Insert to paste it at your prompt, or press Escape to dismiss.",
@@ -1725,14 +1724,13 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     points: [
       "You ask about selected text or a dragged region from right inside the slide comment, without leaving the slide.",
       "The assistant's answer stays beside your selection in the same thread, so you can act on it in context.",
-      "Nothing is sent unless you post an explicit @mention of a connected assistant, so ordinary comments stay local.",
     ],
     howTo:
       "Press C, click a slide element or drag over a region, then type @ in the comment or a reply, choose a connected assistant, and post to send your question.",
   },
   "openslide-loop-slides": {
     intro:
-      "**Play a deck on a loop** for a booth or waiting screen, starting the repeat at a slide you choose. Slides before the loop start play once when you start playback from slide 1, and the loop settings are saved on this device for each deck.",
+      "**Play a deck on a loop** for a booth or waiting screen, starting the repeat at a slide you choose, with the loop settings saved on this device for each deck.",
     points: [
       "You choose Loop from to set the first slide that repeats, and slides before it play once when you start from slide 1.",
       "You choose Advance every from 3, 5, 10, 15, 30 or 60 seconds, with 5 seconds as the default.",
@@ -1874,9 +1872,9 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "openclaw-session-brief-export": {
     intro:
-      "Copy a handoff turns your first request and the latest two turns into **an excerpt you can edit before sharing**. It replaces only secrets that match recognized patterns with [REDACTED].",
+      "Copy a handoff from a session to get your first request and the latest two turns as **an excerpt you can edit before sharing**. It replaces only secrets that match recognized patterns with [REDACTED].",
     points: [
-      "Each turn is capped at 600 characters.",
+      "You get at most 600 characters from each turn, so longer messages are cut short.",
       "If clipboard access is denied, the text stays selected for manual copying.",
     ],
     howTo:
@@ -1886,7 +1884,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "In a crowded workflow, **see which steps feed a node** without following each connection by hand.",
     points: [
-      "For example, trace a finished image back to the steps that supplied its inputs.",
+      "You get the node and every step that feeds it, all the way back to the start, selected at once so you can check the whole chain in place.",
     ],
     howTo:
       "Right-click a node to select everything that feeds it. Press Esc to clear the selection.",
@@ -1895,7 +1893,6 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "**Compare the open workflow with a saved JSON file and step through the matching differences**. Seeds, steps, samplers and input links are checked node by node.",
     points: [
-      "The mod checks seed, steps and sampler values on nodes with the same ID and type in both files.",
       "It reports changed input links with current value against file value, so you can see what the other file changed.",
       "Previous and Next select and center each changed node in turn.",
       "Other widget values are not compared, and nodes without a match are skipped.",
@@ -1955,7 +1952,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "A button in the annotations panel header shows how many conflicting pairs there are.",
       "Clicking it moves through each pair, underlining the shared words and outlining both annotation cards.",
       "Press Escape to clear the highlight.",
-      "Works only with the pinned Plannotator version this mod targets. Other releases show no control.",
+      "Works only with Plannotator 0.29.29, the version this mod targets. Other releases show no control.",
     ],
     howTo:
       "Open the annotations panel and click the Check overlaps button to move from pair to pair.",
@@ -1967,7 +1964,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "A button shows how many dead links were found.",
       "Clicking it selects the next dead link in the Markdown editor and scrolls to it.",
       "Links inside code are ignored, and heading anchors are matched in GitHub style.",
-      "Works only with the pinned Plannotator version this mod targets. Other releases show no control.",
+      "Works only with Plannotator 0.29.29, the version this mod targets. Other releases show no control.",
     ],
     howTo:
       "Click the Check anchors button to move through the dead links one by one.",
@@ -1977,7 +1974,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "**Turn a current JSON document and a pasted target version into a standard RFC 6902 JSON Patch**. The patch lists add, remove and replace operations you can reuse in other tools.",
     points: [
       "You see a live operation count and patch preview as you edit the target JSON.",
-      "Copy the patch to the clipboard or download it as patch.json.",
+      "You can copy the patch to the clipboard or download it as patch.json to reuse elsewhere.",
       "Identical documents produce an empty patch, and invalid JSON in either pane shows an error instead of a patch.",
     ],
     howTo:
@@ -2068,7 +2065,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "**Rank the worst wrap seams in a texture before it tiles visibly**. Opposite edges of a composed channel are compared with nearby interior gradients, read-only, with no change to your project.",
     points: [
-      "You get the worst discontinuities ranked with UV and pixel locations, jump percent, and jump-to-gradient ratio.",
+      "You see seams ranked worst first, with where each one sits and how bad its jump is compared with the nearby gradient, so you fix the worst wrap first.",
       "You click a row to highlight the matching edge pair on the 2D UV view.",
       "You see up to 8 hotspots for the active set channel, and press Esc to clear all markers.",
     ],
