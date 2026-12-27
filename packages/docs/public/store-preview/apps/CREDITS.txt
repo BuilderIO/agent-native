@@ -3108,6 +3108,11 @@ Clip of PdfCraft, recorded by us on Dec 26, 2026. The poster is the clip's first
   Recorded in PdfCraft 0.23.2 (MIT or Apache-2.0) web edition running OCR compare on an invented image-only page, where Run OCR reads "Harbor ferry at nine" and boxes its four words. We captured it frame by frame, sped it up and added the pointer.
   https://github.com/storytold/pdfcraft
 
+Clip of MaterialCraft, recorded by us on Dec 27, 2026. The poster is the clip's first frame.
+  /store-preview/guides/materialcraft/materialcraft-textured-3d.mp4, materialcraft-textured-3d.webp
+  Recorded in MaterialCraft 0.5.0 web edition on the Atomic sample graph, changing the rounded cube to metallic copper and tilting the 3D preview before returning to the white finish. We captured it frame by frame and sped it up.
+  https://github.com/storytold/materialcraft
+
 outlook-alternatives/mailcraft-inbox-clip.mp4
 outlook-alternatives/mailcraft-inbox-clip.webp
   Recorded in MailCraft 0.17.1 (MIT or Apache-2.0) web edition scrolling the built-in demo inbox. We captured it frame by frame, sped it up and added the pointer. The poster is the clip's first frame.
