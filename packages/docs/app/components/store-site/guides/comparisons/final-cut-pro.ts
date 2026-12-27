@@ -304,7 +304,7 @@ export const finalCutPro: GuideData = {
   questions: [
     [
       "Is there a free editor with a magnetic timeline?",
-      "Concat has an optional magnetic timeline, which we haven’t tried. We found no equivalent to Final Cut Pro’s combination of automatic gap closing and connected clips in Kdenlive, FilmCraft or Shotcut.",
+      "**Concat has an optional one**, which we haven’t tried. We found no equivalent to Final Cut Pro’s combination of automatic gap closing and connected clips in Kdenlive, FilmCraft or Shotcut.",
       "Concat",
       "https://github.com/jub0t/Concat/blob/v0.2.14/README.md",
     ],
@@ -322,25 +322,25 @@ export const finalCutPro: GuideData = {
     ],
     [
       "Can I open a Final Cut Pro library on Windows?",
-      "We found no documented way to open the library directly in the Windows versions of these three editors. While you still have the Mac, back up the library and original footage, then export a finished movie, captions and XML.",
+      "**Not directly.** We found no documented way to do it in the Windows versions of these three editors.\n\nWhile you still have the Mac, back up the library and original footage, then export a finished movie, captions and XML.",
       "Exporting XML from Final Cut Pro",
       "https://support.apple.com/guide/final-cut-pro/verdbd66ae/mac",
     ],
     [
       "Is Final Cut Pro a subscription now?",
-      "Apple still sells the Mac app for $299.99 in the U.S. It’s also included in Apple Creator Studio at $12.99 a month or $129 a year. Apple lists MotionVFX among the subscriber-only extras.",
+      "**Not unless you want it to be.** Apple still sells the Mac app for $299.99 in the U.S. It’s also included in Apple Creator Studio at $12.99 a month or $129 a year. Apple lists MotionVFX among the subscriber-only extras.",
       "Final Cut Pro prices",
       "https://www.apple.com/final-cut-pro/",
     ],
     [
       "Which editor should I use for a YouTube interview?",
-      "Kdenlive can switch between camera angles during playback, and Shotcut can download speech recognition from inside the app. We haven’t tried either, so test your own interview on a short clip before you commit to one.",
+      "**Kdenlive for several cameras, Shotcut for quick captions.** Kdenlive can switch angles during playback, and Shotcut can download speech recognition from inside the app.\n\nWe haven’t tried either, so test your own interview on a short clip before you commit to one.",
       "Kdenlive’s multicam tool",
       "https://docs.kdenlive.org/en/cutting_and_assembling/editing.html",
     ],
     [
       "Can I send an editable cut back to a Final Cut Pro editor?",
-      "Try a short scene together first. FilmCraft documents FCPXML export, but we haven’t opened its files in Final Cut Pro. Ask the other editor to change a cut and check the titles, sound and timing against your finished movie before you commit to the full project.",
+      "**Try a short scene together first.** FilmCraft can export FCPXML, but we haven’t opened its files in Final Cut Pro. Ask the other editor to change a cut and check the titles, sound and timing against your finished movie before you commit to the full project.",
       "FilmCraft’s exchange formats",
       "https://github.com/storytold/filmcraft/blob/v0.21.1/README.md#interchange",
     ],

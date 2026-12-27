@@ -181,7 +181,7 @@ export const finalCutProAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "How do I line up two cameras in Kdenlive?",
-            a: "Kdenlive’s manual suggests matching the cameras by their recorded audio or placing clips by timecode. Put each angle on its own track before switching cameras.",
+            a: "**Match them by their recorded sound, or place the clips by timecode.** Put each angle on its own track before switching cameras.",
             sources: [
               [
                 "Kdenlive’s multicam tool",
@@ -280,7 +280,7 @@ export const finalCutProAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Will FilmCraft preserve a title I made in Final Cut Pro?",
-            a: "Plan to recreate it. FilmCraft’s FCPXML importer skips titles.\n\nThe title was gone when FilmCraft exported an edit as FCPXML and reopened it. Keep a finished movie for reference.",
+            a: "**Plan to recreate it.** FilmCraft’s FCPXML importer skips titles.\n\nThe title was gone when FilmCraft exported an edit as FCPXML and reopened it. Keep a finished movie for reference.",
             sources: [
               [
                 "FilmCraft’s XML importer",
@@ -290,7 +290,7 @@ export const finalCutProAlternatives: AlternativesGuide = {
           },
           {
             q: "Can I use my camera originals in FilmCraft?",
-            a: "Check the recording format first. FilmCraft lists ProRes support but puts ProRes RAW, BRAW and other camera RAW formats on its missing list.\n\nKeep the originals and try converting a short clip before moving a shoot.",
+            a: "**Check the recording format first.** FilmCraft supports ProRes, but not ProRes RAW, BRAW or other camera RAW formats.\n\nKeep the originals and try converting a short clip before moving a shoot.",
             sources: [
               [
                 "FilmCraft’s camera formats",
@@ -304,7 +304,7 @@ export const finalCutProAlternatives: AlternativesGuide = {
           },
           {
             q: "Can I use my Audio Units in FilmCraft?",
-            a: "FilmCraft lists Audio Units and VST3 as unsupported. Save a mix with those effects applied if you need the same sound.",
+            a: "**No, and not VST3 either.** Save a mix with those effects applied if you need the same sound.",
             sources: [
               [
                 "FilmCraft’s plug-in limits",
@@ -378,14 +378,14 @@ export const finalCutProAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can I open an old Shotcut project inside a new one?",
-            a: "Shotcut lists loading a saved project as a clip. That’s a way to reuse an opening sequence.\n\nWe found no way to turn a selection into a single clip in place.",
+            a: "**Yes, as a clip.** That’s a way to reuse an opening sequence. We haven’t tried it.\n\nWe found no way to turn a selection into a single clip in place.",
             sources: [
               ["Shotcut’s editing tools", "https://www.shotcut.org/features/"],
             ],
           },
           {
             q: "Can Shotcut crop a wide interview for a vertical short?",
-            a: "Shotcut says its Reframe filter crops the entire output. You can move the crop with keyframes or tracking, but its size stays fixed.\n\nCheck the framing after each cut. Reframe is unavailable in Linear 10-bit GPU/CPU processing mode.",
+            a: "**Yes, with the Reframe filter**, which crops the entire output. You can move the crop with keyframes or tracking, but its size stays fixed.\n\nCheck the framing after each cut. Reframe is unavailable in Linear 10-bit GPU/CPU processing mode.",
             sources: [
               [
                 "Shotcut’s Reframe filter",
@@ -395,7 +395,7 @@ export const finalCutProAlternatives: AlternativesGuide = {
           },
           {
             q: "Will Shotcut run on my older Mac?",
-            a: "Shotcut lists macOS 12 or later for the current download and offers older releases for earlier systems. Check your macOS version before choosing a download.",
+            a: "**Yes, if it has macOS 12 or later.** There are older releases for earlier systems, so check your macOS version before choosing a download.",
             sources: [
               ["Shotcut’s Mac downloads", "https://www.shotcut.org/download/"],
             ],

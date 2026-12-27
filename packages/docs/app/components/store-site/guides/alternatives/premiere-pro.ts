@@ -89,7 +89,7 @@ export const premiereProAlternatives: AlternativesGuide = {
       questions: [
         {
           q: "Can I send an edit to someone without Premiere?",
-          a: "Premiere can export Final Cut Pro XML, AAF and OpenTimelineIO. Ask which format the other editor accepts and send the media and a reference movie too.",
+          a: "**Yes, as Final Cut Pro XML, AAF or OpenTimelineIO.** Ask which format the other editor accepts and send the media and a reference movie too.",
           sources: [
             [
               "Adobe’s export formats",
@@ -99,7 +99,7 @@ export const premiereProAlternatives: AlternativesGuide = {
         },
         {
           q: "Does $22.99 buy just one month of Premiere?",
-          a: "No. That price is for a yearly plan billed monthly.",
+          a: "**No.** That price is for a yearly plan billed monthly.",
           sources: [
             [
               "Adobe’s plans",
@@ -180,7 +180,7 @@ export const premiereProAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can I keep my titles when I send a Kdenlive edit to FilmCraft?",
-            a: "Plan to rebuild them. FilmCraft kept the cuts and music from a Kdenlive OpenTimelineIO export, but the titles were missing.",
+            a: "**Plan to rebuild them.** FilmCraft kept the cuts and music from a Kdenlive OpenTimelineIO export, but the titles were missing.",
             sources: [
               [
                 "Kdenlive’s OpenTimelineIO export",
@@ -268,7 +268,7 @@ export const premiereProAlternatives: AlternativesGuide = {
           },
           {
             q: "Why did FilmCraft export a video without my captions?",
-            a: "Changing formats can reset Captions to None, even though the preview still shows the text. Choose Burn Captions Into Video or Create Sidecar File after you pick the format.",
+            a: "**Changing formats can reset Captions to None**, even though the preview still shows the text. Choose Burn Captions Into Video or Create Sidecar File after you pick the format.",
             sources: [
               [
                 "Mac export results",
@@ -327,7 +327,7 @@ export const premiereProAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can I move my Premiere sequence into Shotcut?",
-            a: "No. Shotcut has no importer for Premiere projects, and the ones we tried didn’t open.\n\nYou can trim an exported movie, but you won’t have separate tracks.",
+            a: "**No.** Shotcut has no importer for Premiere projects, and the ones we tried didn’t open.\n\nYou can trim an exported movie, but you won’t have separate tracks.",
             sources: [
               [
                 "Shotcut’s supported formats",
@@ -341,7 +341,7 @@ export const premiereProAlternatives: AlternativesGuide = {
           },
           {
             q: "How do I lower the music under dialogue in Shotcut?",
-            a: "Put the voice track above the music, then turn on Automatic Audio Ducking in the music track’s Properties. You can also set volume changes point by point.",
+            a: "**Put the voice track above the music**, then turn on Automatic Audio Ducking in the music track’s Properties. You can also set volume changes point by point.",
             sources: [
               [
                 "Shotcut’s guide to automatic ducking",

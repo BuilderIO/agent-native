@@ -352,13 +352,13 @@ export const capcut: GuideData = {
   questions: [
     [
       "Is CapCut really free?",
-      "CapCut offers a free plan. You can try Pro effects while editing, then have to remove them or upgrade when you export. Free 4K exports on the web may carry a watermark.",
+      "**There’s a free plan, with limits.** You can try Pro effects while editing, then have to remove them or upgrade when you export. Free 4K exports on the web may carry a watermark.",
       "CapCut on Pro prompts",
       "https://www.capcut.com/help/capcut-pro-prompt-standard-user",
     ],
     [
       "Which alternative makes captions automatically?",
-      "Concat and Shotcut can transcribe speech after you download a model. We’ve only tried it in Concat. Kdenlive also needs Python.\n\nConcat lets you pick a caption style before it places the words on the timeline. FilmCraft needs a subtitle file or typed captions.",
+      "**Concat and Shotcut can**, after you download a speech model. We’ve only tried it in Concat. Kdenlive also needs Python.\n\nConcat lets you pick a caption style before it places the words on the timeline. FilmCraft needs a subtitle file or typed captions.",
       "Concat’s guide to automatic captions",
       "https://concatapp.com/guides/auto-captions",
     ],
@@ -370,13 +370,13 @@ export const capcut: GuideData = {
     ],
     [
       "Is there an open source CapCut for iPhone?",
-      "We found no current iPhone download for these four alternatives. Concat still offers Android.\n\nOpenReel lists an iPhone app, but we couldn’t confirm that the phone app’s code is public. We haven’t tried it.",
+      "**Not among these four.** We found no current iPhone download for any of them, though Concat still offers Android.\n\nOpenReel lists an iPhone app, but we couldn’t confirm that the phone app’s code is public. We haven’t tried it.",
       "OpenReel for iPhone",
       "https://apps.apple.com/app/openreel-video/id6770714857",
     ],
     [
       "Can I use CapCut’s music in my videos elsewhere?",
-      "Check the license before moving the music. CapCut’s US terms limit standard Sounds to personal, noncommercial use.\n\nFor commercial videos, the Commercial Sounds license covers CapCut, TikTok and TikTok for Business. You need separate permission for other platforms, including YouTube.",
+      "**Check the license before moving the music.** CapCut’s US terms limit standard Sounds to personal, noncommercial use.\n\nFor commercial videos, the Commercial Sounds license covers CapCut, TikTok and TikTok for Business. You need separate permission for other platforms, including YouTube.",
       "CapCut’s license for music and other material",
       "https://www.capcut.com/clause/material-license-agreement",
     ],

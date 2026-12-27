@@ -66,7 +66,7 @@ export const capcutAlternatives: AlternativesGuide = {
       questions: [
         {
           q: "Will a free 4K export have a watermark?",
-          a: "CapCut says a free 4K export on the web may have a watermark or a lower bit rate. Its desktop instructions don’t say which plan you need for 4K.\n\nTry a short export with the settings you plan to use.",
+          a: "**It may, on the web.** CapCut says it could also have a lower bit rate. Its desktop instructions don’t say which plan you need for 4K.\n\nTry a short export with the settings you plan to use.",
           sources: [
             [
               "CapCut on web exports",
@@ -80,7 +80,7 @@ export const capcutAlternatives: AlternativesGuide = {
         },
         {
           q: "How do I save just my captions?",
-          a: "On desktop, open Export and look for Captions or Caption export. Choose SRT if it’s available.\n\nCapCut says the options depend on your version and the kind of caption track you have.",
+          a: "**On desktop, open Export and look for Captions or Caption export.** Choose SRT if it’s available.\n\nThe options depend on your version and the kind of caption track you have.",
           sources: [
             [
               "CapCut’s subtitle guide",
@@ -90,7 +90,7 @@ export const capcutAlternatives: AlternativesGuide = {
         },
         {
           q: "How much does CapCut Pro cost?",
-          a: "CapCut showed us different prices on separate visits. Its pricing page says the final price depends on your account, so sign in to check your monthly or annual total.",
+          a: "**It varies.** CapCut showed us different prices on separate visits, and the final price depends on your account, so sign in to check your monthly or annual total.",
           sources: [
             ["CapCut pricing", "https://www.capcut.com/pricing"],
             [
@@ -200,7 +200,7 @@ export const capcutAlternatives: AlternativesGuide = {
           },
           {
             q: "Can a label follow someone across the frame?",
-            a: "We found no automatic way in Concat. Set the label’s position at several points in the clip using keyframes.\n\nThe Tracking setting only spreads the letters of a title apart.",
+            a: "**Not by itself in Concat.** Set the label’s position at several points in the clip using keyframes.\n\nThe Tracking setting only spreads the letters of a title apart.",
             sources: [
               [
                 "Concat’s keyframe guide",
@@ -284,7 +284,7 @@ export const capcutAlternatives: AlternativesGuide = {
           },
           {
             q: "Can I hand a rough cut to someone using FilmCraft?",
-            a: "Kdenlive can export a timeline in OpenTimelineIO format. FilmCraft opened one short film with its cuts and media links intact.\n\nThree transitions became crossfades, the titles were empty and the color adjustments were missing, so send a reference video too.",
+            a: "**Yes, a rough cut, but not its titles or color.** FilmCraft opened one short film from Kdenlive with its cuts and media links intact.\n\nThree transitions became crossfades, the titles were empty and the color adjustments were missing, so send a reference video too.",
             sources: [
               [
                 "Kdenlive’s timeline formats",
@@ -354,7 +354,7 @@ export const capcutAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can I edit 4K clips on an older laptop?",
-            a: "Shotcut lists support for proxies, smaller copies of your clips you can edit with. One editor said they used proxies because editing 4K footage was slow.\n\nTry one of your own clips before committing to a long edit.",
+            a: "**Try proxies, smaller copies of your clips you can edit with.** Shotcut supports them. One editor said they used proxies because editing 4K footage was slow.\n\nTry one of your own clips before committing to a long edit.",
             sources: [
               [
                 "Shotcut’s proxy editing tools",
@@ -368,7 +368,7 @@ export const capcutAlternatives: AlternativesGuide = {
           },
           {
             q: "Which subtitle files can I bring over?",
-            a: "Shotcut lists SRT, VTT, ASS and SSA. If CapCut offers SRT export for your captions, that’s the format to keep.",
+            a: "**SRT, VTT, ASS and SSA.** If CapCut offers SRT export for your captions, that’s the format to keep.",
             sources: [
               [
                 "Shotcut’s subtitle formats",
@@ -442,7 +442,7 @@ export const capcutAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can I burn subtitles into a video?",
-            a: "Yes. We saw the corrected caption in our MP4 and MOV exports.\n\nChoose the format first. Switching formats can reset Captions to None, even though the preview still shows the words.",
+            a: "**Yes.** We saw the corrected caption in our MP4 and MOV exports.\n\nChoose the format first. Switching formats can reset Captions to None, even though the preview still shows the words.",
             sources: [
               [
                 "FilmCraft caption export results",
@@ -452,7 +452,7 @@ export const capcutAlternatives: AlternativesGuide = {
           },
           {
             q: "Can I open a Premiere Pro project directly?",
-            a: "FilmCraft lists direct Premiere project import as a gap. Ask for an XML export and a reference video.\n\nWe’ve only checked XML that FilmCraft itself had made.",
+            a: "**No.** Ask for an XML export and a reference video.\n\nWe’ve only checked XML that FilmCraft itself had made.",
             sources: [
               [
                 "FilmCraft 0.21.1 project support",
