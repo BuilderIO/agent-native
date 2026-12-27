@@ -45,8 +45,8 @@
       "t": "**SVG-Edit 适合做小修小补**，可以调整形状、曲线、文本、图层和渐变。如果需要从一个形状中裁出另一个形状、描摹图片或使用多个画板，请使用 VectorCraft 或 Illustrator。"
     },
     "rev:svgedit:takeaway": {
-      "h": "f0ac2d8e4bef",
-      "t": "**偶尔修图时可以用 SVG-Edit。**维护者正在寻找接手的人，因此不建议长期依赖它。\n\n新作品请选择 VectorCraft；处理客户文件和印刷文件请选择 Illustrator。"
+      "h": "c26d7530d7be",
+      "t": "**偶尔修补网页 SVG 时使用 SVG-Edit**，比如想给形状换色、修正标签，或直接在浏览器中编辑标记。\n\n**制作新徽标和多页作品时选择 VectorCraft 或 Inkscape**，因为 SVG-Edit 无法从其他形状中裁剪形状、描摹照片或导出矢量 PDF。处理原生 .ai 客户文件和印刷工作时，继续使用 Illustrator。\n\nSVG-Edit 的维护者在 2026 年 12 月宣布正在寻找接任者，因此请避免围绕它搭建长期工作流程。"
     },
     "rev:svgedit:feedback": {
       "h": "b95ce3711e5c",
@@ -67,6 +67,10 @@
     "rev:svgedit:v.good[1]": {
       "h": "5fc3af7a96ef",
       "t": "**您可以编辑代码。** 将开发者提供的准确品牌色粘贴到 SVG 中并应用更改，即可查看效果。"
+    },
+    "rev:svgedit:v.good[2]": {
+      "h": "41fa67891580",
+      "t": "**无需安装，保存也很快。** 即使处理一张包含 19,533 个形状的复杂地图，SVG-Edit 也能在几秒内给形状换色并保存 SVG。"
     },
     "rev:svgedit:v.bad[0]": {
       "h": "02bde6cd1e30",
@@ -173,12 +177,28 @@
       "t": "SVG-Edit 能给图标换色吗？"
     },
     "rev:svgedit:story:recolor-icon.body": {
-      "h": "9cb9b05df034",
-      "t": "**可以，而且很适合快速更改一次颜色。** 请直接打开 SVG，而不是导入它，然后选中形状并从色条中选择颜色。"
+      "h": "6b2f9121d7ba",
+      "t": "**可以，而且很适合快速改一次颜色。** 直接打开 SVG，而不要导入，这样每个部分都能单独选中。然后点击一个形状，从色条中选择颜色。\n\n如果您需要在 Agent-Native 中为整个图标更新相同的纯色，可选的 Select matching paint 模组会选中所有未锁定且使用完全相同填充色或描边色的形状。"
     },
     "rev:svgedit:story:recolor-icon.img[0].alt": {
       "h": "1d9b62f3b503",
       "t": "SVG-Edit 7.5.0 中选中的绿色前帐篷，底部显示调色板"
+    },
+    "rev:svgedit:story:ungroup-and-curves.heading": {
+      "h": "1273d3f2b3a4",
+      "t": "可以取消组合导入的图稿并调整曲线吗？"
+    },
+    "rev:svgedit:story:ungroup-and-curves.b[0].t[0]": {
+      "h": "c9e968c5ba38",
+      "t": "**可以，您可以取消形状组合来编辑标签或曲线，但请在之后检查文件。** 在 SVG-Edit 中，钢笔称为 Path 工具；右键点击组合即可取消组合元素，然后编辑其中一个部分。"
+    },
+    "rev:svgedit:story:ungroup-and-curves.b[1].t[0]": {
+      "h": "9ee4cf418788",
+      "t": "在我们的回存测试中，20 个 Illustrator SVG 里有 13 个在编辑并于 Illustrator 中重新打开后显示正常，不过有两个文件中的文本被拆分成了额外部分。大多数问题与颜色或阴影有关。"
+    },
+    "rev:svgedit:story:ungroup-and-curves.b[2].t[0]": {
+      "h": "9f7058598614",
+      "t": "在 SVG-Edit 的错误跟踪页面上，用户也报告导入的图稿会损坏，或在取消组合后控制点发生偏移；在 Linux 上缩放时，曲线控制柄也可能移动。取消组合复杂图稿前，请备份原始 SVG。"
     },
     "rev:svgedit:story:edit-code.heading": {
       "h": "c9f1f5ade255",
@@ -191,6 +211,18 @@
     "rev:svgedit:story:edit-code.img[0].alt": {
       "h": "e6e525c0309b",
       "t": "SVG-Edit 7.5.0 显示帐篷的填充颜色；代码窗口下方有 Apply Changes 和 Cancel"
+    },
+    "rev:svgedit:story:limits-and-print.heading": {
+      "h": "881b3d3da2dd",
+      "t": "SVG-Edit 在徽标和印刷工作方面有哪些局限？"
+    },
+    "rev:svgedit:story:limits-and-print.b[0].t[0]": {
+      "h": "9568412624c1",
+      "t": "**网页单画布修补可以用 SVG-Edit，不适合完整的品牌或印刷项目。** 它无法合并形状或从其他形状中裁剪形状、将照片描摹为矢量、重复使用文本样式，也无法在一个文件中容纳多个画板。"
+    },
+    "rev:svgedit:story:limits-and-print.b[1].t[0]": {
+      "h": "b79bdb85acca",
+      "t": "它导出的 PDF 会嵌入扁平像素图像，而不是可编辑矢量；也没有面向印刷的 PDF/X 或油墨分色预览。在 Linux 上，我们测试所用的浏览器还阻止了 SVG-Edit 的“另存为”窗口。"
     },
     "rev:svgedit:qa[0][0]": {
       "h": "ba47ed310432",
@@ -240,6 +272,18 @@
       "h": "fe58869ef74f",
       "t": "SVG-Edit 的工具列表"
     },
+    "rev:svgedit:qa[4][0]": {
+      "h": "5b0066994991",
+      "t": "可以一次给所有相同颜色的形状换色吗？"
+    },
+    "rev:svgedit:qa[4][1]": {
+      "h": "96c5095ee3bf",
+      "t": "**可以，在 Agent-Native 中使用可选的 Select matching paint 模组即可。** 选中一个形状，即可选中所有其他可见、未锁定且使用完全相同纯色填充或描边的形状。"
+    },
+    "rev:svgedit:qa[4][2]": {
+      "h": "459c04be92fe",
+      "t": "Select matching paint 模组"
+    },
     "rev:svgedit:note:open-ai-files": {
       "h": "697177e88664",
       "t": "SVG-Edit 需要 .ai 绘图的 SVG 副本。"
@@ -264,9 +308,17 @@
       "h": "21673ab4c485",
       "t": "在 SVG-Edit 中，您需要分别设置每段文字的格式。"
     },
+    "rev:svgedit:note:several-artboards-in-one-file": {
+      "h": "b57d2510bcac",
+      "t": "Illustrator 支持在一个文件中使用多个画板。SVG-Edit 一次只能处理一个画布。"
+    },
+    "rev:svgedit:note:export-artwork": {
+      "h": "f7a692a65bf5",
+      "t": "SVG-Edit 可保存 SVG，并导出 PNG 或扁平 PDF。Illustrator 可导出 SVG 和 PDF；我们尚未确认 Illustrator 是否支持导出 PNG。"
+    },
     "rev:svgedit:note:see-each-ink-before-printing": {
-      "h": "ea21723e3f19",
-      "t": "适用于预先混合的油墨（称为专色），也能检查出用错油墨印刷的文字。"
+      "h": "b971a8e2320c",
+      "t": "Illustrator 可预览印刷用的单独油墨，例如专色。SVG-Edit 没有油墨分色预览。"
     },
     "rev:svgedit:note:pdf-x-files-for-printers": {
       "h": "60ca3a3aed61",

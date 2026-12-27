@@ -177,8 +177,8 @@
       "t": "我可以帶入多年的舊郵件嗎？"
     },
     "rev:mailcraft:story:old-mail.body": {
-      "h": "1d214748c7c6",
-      "t": "**MailCraft 桌面應用程式可以匯入舊的 Outlook 封存檔，但匯入後會是另一份獨立副本。**請先確認舊郵件存放的位置。\n\n如果郵件仍在伺服器上，請在 MailCraft 桌面應用程式中連線帳戶。如果只剩 Outlook .pst 檔，桌面應用程式可以匯入檔案並顯示匯入結果。\n\n它無法開啟 .ost 檔。\n\n**請保留原始封存檔。**匯入的郵件是另一份獨立副本。\n\n所做的變更不會同步回 Outlook，而且 MailCraft 無法儲存新的 .pst 檔。我們尚未測試桌面版匯入功能。\n\nAgent-Native 版本的匯入指令會提示您，瀏覽器無法執行此操作。"
+      "h": "221d0da7965f",
+      "t": "**MailCraft 的桌面版可以匯入舊的 Outlook 封存郵件，但匯入後會是獨立的副本。**請先確認舊郵件存放在哪裡，並留意它無法開啟 .ost 檔案。\n\n如果郵件還在伺服器上，請直接連結該帳戶。如果只剩 Outlook .pst 檔案，請在桌面版匯入，並確認匯入了哪些內容。\n\n**請保留原始封存檔。**匯入的郵件是獨立副本，所做的變更不會同步回 Outlook，而且 MailCraft 無法儲存新的 .pst 檔案。我們尚未測試桌面版匯入功能，請先確認結果再依賴它。"
     },
     "rev:mailcraft:story:old-mail.img[0].alt": {
       "h": "9d55ac04bb58",
@@ -200,21 +200,25 @@
       "h": "b91b3d2b786c",
       "t": "應用程式會在寄送更新或取消通知前先詢問您。我們尚未測試這項功能，因此請先和同事測試一封邀請。"
     },
-    "rev:mailcraft:story:meetings.b[2].t[0]": {
-      "h": "c67a989334b5",
-      "t": "如果您使用個人 Outlook.com 帳戶，請繼續使用 Outlook。邀請、回覆和取消通知可能完全收不到。"
+    "rev:mailcraft:story:meetings.b[2].img[0].alt": {
+      "h": "574a3d03d394",
+      "t": "在 MailCraft 行事曆中編造一週的會議"
     },
     "rev:mailcraft:story:meetings.b[3].t[0]": {
-      "h": "b3f1efadee81",
-      "t": "MailCraft 無法透過 Gmail 帳戶或僅儲存在您電腦上的行事曆寄送電子郵件邀請。"
+      "h": "2b04bf7c8179",
+      "t": "如果您使用個人 Outlook.com 帳戶，請繼續使用 Outlook。邀請、回覆和取消通知可能永遠不會送達，而且 MailCraft 無法從 Gmail 帳戶或僅儲存在電腦上的行事曆寄送邀請。"
     },
     "rev:mailcraft:story:newsletters.heading": {
       "h": "e6c36dd11520",
       "t": "它能把電子報和真人郵件分開嗎？"
     },
     "rev:mailcraft:story:newsletters.body": {
-      "h": "491a31f74c83",
-      "t": "**Gmail 使用者可以直接使用現成分類。**桌面應用程式會顯示 Gmail 自有的分類，包括 Promotions 和 Social。\n\n使用其他帳戶時，您可以在電子報上按右鍵來建立規則。\n\n您還是得在桌面應用程式中為自己的郵件設定規則。"
+      "h": "d62e2336214d",
+      "t": "**Gmail 使用者一開始就有優勢。**桌面版會顯示 Gmail 自帶的分類，包括促銷內容和社群通知；使用其他帳戶時，您可以在電子報上按右鍵來建立規則。\n\n您仍需要在 MailCraft 中為自己的郵件設定規則。我們的 Split inbox 模組會在不同分頁中顯示直接郵件和郵件清單。\n\n"
+    },
+    "rev:mailcraft:story:newsletters.img[0].alt": {
+      "h": "fa47a3234e9d",
+      "t": "透過我們的 Split inbox 模組，將 MailCraft 收件匣分成直接郵件和郵件清單分頁"
     },
     "rev:mailcraft:qa[0][0]": {
       "h": "29ea1fa382f6",
@@ -319,6 +323,70 @@
     "rev:mailcraft:rep:fb[0].q[2].source": {
       "h": "ffeace8ab3c9",
       "t": "GitHub，2026 年 12 月"
+    },
+    "rev:mailcraft:note:all-inboxes": {
+      "h": "5c43be41027f",
+      "t": "Windows 版新版 Outlook 在 2026 年底新增了這項功能。在 MailCraft 中，它稱為 All Inboxes。"
+    },
+    "rev:mailcraft:note:focused": {
+      "h": "9f59046abd56",
+      "t": "Outlook 將這項功能稱為 Focused Inbox。我們無法確認哪些帳戶可以使用。MailCraft 可以顯示 Gmail 自帶的分類，例如促銷內容，但僅限 Gmail 帳戶。您也可以透過自行設定的篩選條件整理郵件。"
+    },
+    "rev:mailcraft:note:invites": {
+      "h": "eed17f225f8c",
+      "t": "MailCraft 可搭配 Microsoft 365 公司帳戶寄送邀請並追蹤回覆。Exchange 伺服器支援仍屬預覽功能，Outlook.com 帳戶寄來的邀請可能無法送達，而且 MailCraft 無法從僅儲存在電腦上的行事曆寄送邀請。"
+    },
+    "rev:mailcraft:note:rules": {
+      "h": "04d2916cf8bd",
+      "t": "在 MailCraft 中，Microsoft 帳戶的規則會留在 Microsoft 伺服器上執行。其他規則則會在您的電腦上執行，因此請讓應用程式保持開啟。"
+    },
+    "rev:mailcraft:note:snooze": {
+      "h": "3f53939b4611",
+      "t": "在 Mac 上，Outlook 可以在您選定的時間將郵件移回收件匣。MailCraft 目前還沒有稍後提醒按鈕，但您可以為郵件設定提醒。"
+    },
+    "rev:mailcraft:note:send-later": {
+      "h": "639ca698f209",
+      "t": "Outlook for Mac 將這項功能稱為 Schedule Send。MailCraft 會將郵件保留在您的電腦上，直到預定寄送時間。如果屆時應用程式已關閉，郵件會等到您下次開啟 MailCraft 時才寄出。"
+    },
+    "rev:mailcraft:note:other-mail": {
+      "h": "30dfd5751324",
+      "t": "MailCraft 可搭配 Gmail、Yahoo 和其他使用 IMAP 的郵件服務；IMAP 是郵件應用程式常用的標準。您在那裡撰寫的草稿會留在該台電腦上，因此無法在手機上找到。"
+    },
+    "rev:mailcraft:note:google-calendar": {
+      "h": "400914913d42",
+      "t": "Outlook for Mac 可同步 Google 行事曆。在 Windows 上，Google 的同步工具需要 Workspace 帳戶。MailCraft 只能透過網頁連結顯示行事曆，因此您無法在 MailCraft 中修改。"
+    },
+    "rev:mailcraft:note:shared": {
+      "h": "06961ca98ebc",
+      "t": "只要有權限，Outlook for Mac 就能讓您開啟共用信箱。在 MailCraft 中，您需要使用公司或學校帳戶才能使用這項功能。目前支援 Microsoft 365，尚未支援 Exchange 伺服器。"
+    },
+    "rev:mailcraft:note:rooms": {
+      "h": "35e7fe05fa5b",
+      "t": "Outlook 的 Room Finder 會使用組織的會議室清單。MailCraft 可以顯示人員的空閒時間，但無法顯示會議室。"
+    },
+    "rev:mailcraft:note:encrypted": {
+      "h": "3af6c36bc956",
+      "t": "Outlook for Mac 可透過憑證支援 S/MIME。MailCraft 桌面版可以簽署和加密郵件，但目前還無法開啟或儲存加密郵件中的附件。"
+    },
+    "rev:mailcraft:note:pst": {
+      "h": "fd18eb3ce22f",
+      "t": "Outlook for Mac 提供匯入 Windows .pst 封存檔的指令。MailCraft 桌面版可以匯入檔案，但無法儲存 .pst 檔案。Agent-Native 版本無法匯入。"
+    },
+    "rev:mailcraft:note:m365": {
+      "h": "2498b3e33ec8",
+      "t": "MailCraft 桌面版可以連線到該服務，但您的公司可能需要先核准。Agent-Native 版本無法連線。"
+    },
+    "rev:mailcraft:note:outlook-com": {
+      "h": "aca136cb2fb1",
+      "t": "MailCraft 可以接收這類郵件。對許多較新的帳戶來說，Microsoft 已停用透過其他應用程式寄信的功能，因此郵件會停留在寄件匣。您寄出的會議邀請和回覆可能無法送達。"
+    },
+    "rev:mailcraft:note:phone": {
+      "h": "7854d5eb532d",
+      "t": "MailCraft 有適用於 Microsoft 帳戶的 Android 應用程式，但沒有 iPhone 版。也請在其他應用程式中設定手機通知。"
+    },
+    "rev:mailcraft:note:linux": {
+      "h": "2d77f7847038",
+      "t": "在 Linux 上，請透過瀏覽器使用 Outlook。非官方的 Linux 應用程式只是包裝網頁版。MailCraft 則有自己的 Linux 應用程式。"
     },
     "orig:outlook:plans": {
       "h": "82727664e8c6",

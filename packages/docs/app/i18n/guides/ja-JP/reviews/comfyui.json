@@ -45,8 +45,8 @@
       "t": "**ComfyUIでは、作業に使うモデルを選べます**。漫画を描く場合も、写真を拡大する場合も、動画を作る場合も同じです。Midjourneyでは、短い言葉から始めて、画像を評価しながらスタイルを調整できます。"
     },
     "rev:comfyui:takeaway": {
-      "h": "db305cf189fe",
-      "t": "**カタログ全体で同じ編集を繰り返すなら、ComfyUI を選びましょう。** 商品写真を1枚設定し、その手順を別の商品にも使ってみてください。\n\n**モデルを選ぶよりアイデアを試したいなら、Midjourney を使い続けましょう。** 月額 $10 の Basic プランを解約する前に、お使いのパソコンで必要な画像を作れるか確認してください。"
+      "h": "f2e253cd7e65",
+      "t": "**カタログ内の複数の商品に同じ編集を繰り返す場合**や、クライアントの写真をパソコン内に保管したい場合は、ComfyUI を選びましょう。商品写真を1枚設定し、その手順を別の商品にも使ってみてください。\n\n**モデルを選ぶより、プロンプトからアイデアを探りたいなら、Midjourney を続けましょう。** 月額 $10 の Basic プランを解約する前に、必要な画像をパソコンで生成できるか確認してください。\n\nローカルで生成しつつ、もっとシンプルな入力フォームとガイド付きのスターターモデルを使いたい場合は、無料の InvokeAI も選択肢です。"
     },
     "rev:comfyui:feedback": {
       "h": "cc2c8a9399ec",
@@ -65,8 +65,8 @@
       "t": "**自分のスタイルを取り入れられます。**あるユーザーは、自分の絵で学習させたモデルを使って漫画を作りました。"
     },
     "rev:comfyui:v.good[1]": {
-      "h": "29397b82988a",
-      "t": "**カタログ全体に同じワークフローを使えます。** 商品写真のサイズを設定し、スクリプトで残りの処理を順番に実行します。"
+      "h": "627b0f3b093d",
+      "t": "**カタログ全体で同じワークフローを使えます。** フレーミングやサイズ変更を一度設定し、ワークフローを JSON として書き出せば、残りは ComfyUI の API で自動化できます。"
     },
     "rev:comfyui:v.good[2]": {
       "h": "f87462f29c2e",
@@ -196,37 +196,77 @@
       "h": "055b97a5afbb",
       "t": "ComfyUIで蝶の写真を開き、サイズを変更して結果を表示する、3つの接続されたボックス"
     },
-    "rev:comfyui:story:boxes.b[1].img[0].detail": {
-      "h": "4c80b519de97",
-      "t": "0.49.0"
-    },
     "rev:comfyui:story:boxes.b[2].t[0]": {
-      "h": "8252bb1bcfca",
-      "t": "この簡単な例は写真のサイズを変えるだけなので、AIモデルは必要ありません。文章から画像を作るには、ボックスとモデルファイルがさらに必要です。"
+      "h": "3aad716c140f",
+      "t": "グラフが動作したら、"
+    },
+    "rev:comfyui:story:boxes.b[2].t[1]": {
+      "h": "d54081f1225f",
+      "t": "App Mode"
+    },
+    "rev:comfyui:story:boxes.b[2].t[2]": {
+      "h": "9a8fae22b510",
+      "t": "を使ってシンプルなフォームにできます。ボックスに触れずにプロンプトやサイズを変更できます。Agent-Native では、任意の Trace inputs mod を使うと、結果につながる上流のノードがすべて強調表示されます。また、Compare workflows では、保存済みの JSON ファイルと比較して、seed、step、sampler、入力リンクの違いを順に確認できます。"
+    },
+    "rev:comfyui:story:boxes.b[3].t[0]": {
+      "h": "9cf53fde9ae0",
+      "t": "この小さな例では写真のサイズを変えるだけなので、AI モデルは必要ありません。言葉から画像を作るには、さらに多くのボックスと数 GB のモデルファイルが必要です。"
     },
     "rev:comfyui:story:recipe-in-picture.heading": {
       "h": "f349388f5150",
       "t": "以前のワークフローを開き直せますか？"
     },
     "rev:comfyui:story:recipe-in-picture.b[0].t[0]": {
-      "h": "8d2ba2224f93",
-      "t": "**PNG にワークフローが含まれていれば、開き直せます。** ワークフローは ComfyUI に使用するファイルを指定するだけなので、元の写真、モデル、アドオンも保管してください。"
+      "h": "f25d1d2aee04",
+      "t": "**ComfyUI の PNG をキャンバスにドラッグすると、ワークフローを復元できます。** ただし、ファイルにメタデータが残っている必要があります。あるユーザーは、ドキュメントにあるスクリーンショットをエディターにドラッグするだけで、レイアウト全体を読み込めたと報告しています。"
+    },
+    "rev:comfyui:story:recipe-in-picture.b[1].t[0]": {
+      "h": "b8f4283aff36",
+      "t": "ワークフローが ComfyUI に使用するファイルを指定するだけなので、元の写真、モデル、アドオンも PNG と一緒に保管してください。プロンプトや設定を非公開にしたい場合は、共有用のコピーからメタデータを削除しましょう。"
+    },
+    "rev:comfyui:story:recipe-in-picture.b[2].t[0]": {
+      "h": "d380f4f30f7d",
+      "t": "ワークフローを埋め込んだ PNG を再度開くテストは行っていません。ワークフローを JSON として書き出して共有したり、変更を追跡したりすることもできます。"
     },
     "rev:comfyui:story:many-pictures.heading": {
       "h": "e421f94f429c",
       "t": "フォルダ内の写真をまとめて編集できますか？"
     },
     "rev:comfyui:story:many-pictures.b[0].t[0]": {
-      "h": "e9bfe7e28a9b",
-      "t": "**同じ編集を各写真に適用するには、キューに追加するスクリプトが必要です**。投稿する前に結果を確認しましょう。靴に合う正方形のトリミングでは、ハンドバッグの持ち手が切れてしまうことがあります。"
+      "h": "ec501d1e85c1",
+      "t": "**ワークフローを JSON として書き出し、ComfyUI の API で自動化できます。** Midjourney の規約では自動入力が認められていないため、数十枚の写真で同じフレーミングやサイズ変更を行うなら ComfyUI が適しています。"
+    },
+    "rev:comfyui:story:many-pictures.b[1].t[0]": {
+      "h": "0a1b1ee01fe1",
+      "t": "投稿前に仕上がりを確認しましょう。靴には合う正方形のトリミングでも、ハンドバッグの持ち手が切れてしまうことがあります。16 GB の Mac で画像を4枚続けて生成したところ、計測では6分半以上かかりました。お使いのハードウェアの速度を考慮して計画してください。"
     },
     "rev:comfyui:story:one-area.heading": {
       "h": "16053d6d4ad9",
       "t": "画像の一部分だけ変更できますか？"
     },
     "rev:comfyui:story:one-area.b[0].t[0]": {
-      "h": "4a2a05133255",
-      "t": "**できますが、範囲の指定と変更は別々の作業です。** たとえば、マスクでコートの場所を指定し、別の手順で色を変更します。"
+      "h": "0b96015f95e7",
+      "t": "**マスクや参照画像を適切なモデルと組み合わせればできます。** マスクで ComfyUI にコートの位置を伝え、別の工程で色を変えられます。また、制御モデルを使えば、輪郭、ポーズ、3D マスクに沿って生成できます。"
+    },
+    "rev:comfyui:story:one-area.b[1].t[0]": {
+      "h": "77485442d6f3",
+      "t": "コミック全体で一貫した見た目にするため、LoRA と呼ばれるスタイルファイルを読み込むユーザーもいます。また、古いフィルム写真を修復してから Photoshop や Lightroom で仕上げる使い方もあります。インペインティングや参照制御のテストは行っていません。"
+    },
+    "rev:comfyui:story:hardware.heading": {
+      "h": "404f2dcdad1a",
+      "t": "画像や動画の生成には、どのくらいのハードウェアが必要ですか？"
+    },
+    "rev:comfyui:story:hardware.b[0].t[0]": {
+      "h": "df22a73def54",
+      "t": "**16 GB の Mac では画像1枚あたり1分以上、動画はさらに長い時間を見込んでください。** ComfyUI Desktop には Apple シリコンと 8 GB 以上のメモリが必要で、16 GB が推奨されています。大きなモデルには、より多くのメモリが必要です。"
+    },
+    "rev:comfyui:story:hardware.b[1].t[0]": {
+      "h": "e6dc783d4f7c",
+      "t": "ユーザーの報告では、マシンによって大きな差があります。負荷の高いワークフローで 24 GB の MacBook Pro が6分以上フリーズした例や、64 GB の MacBook Pro で9秒の動画に1時間以上かかった例があります。専用の NVIDIA グラフィックスは大幅に高速で、あるユーザーは Mac Studio で約6秒かかっていた生成を RTX 3080 Ti で1秒未満に短縮できたと報告しています。"
+    },
+    "rev:comfyui:story:hardware.b[2].t[0]": {
+      "h": "82c28d957ee4",
+      "t": "AMD と Intel のグラフィックスカードも使えますが、設定の追加や回避策が必要だったという報告が複数あります。パソコンの動作が止まる場合は、有料のリモートハードウェアを使える Comfy Cloud を利用するか、Midjourney のサーバーで生成できます。"
     },
     "rev:comfyui:qa[0][0]": {
       "h": "303b751dadc9",
@@ -275,6 +315,86 @@
     "rev:comfyui:qa[3][2]": {
       "h": "5c1a48900cec",
       "t": "ComfyUIをオフラインで使う方法"
+    },
+    "rev:comfyui:qa[4][0]": {
+      "h": "a2cc57c2ceba",
+      "t": "ComfyUI で作った画像を販売できますか？"
+    },
+    "rev:comfyui:qa[4][1]": {
+      "h": "cb25c0045806",
+      "t": "**ComfyUI 自体はオープンソースなので、利用条件はモデルのライセンスで決まります。** オープンモデルの中には商用利用を制限するものもあるため、ダウンロードする各モデルの利用規約を確認してください。Midjourney で販売する場合も、事前に最新の利用規約を確認しましょう。"
+    },
+    "rev:comfyui:qa[4][2]": {
+      "h": "ffbc3679a780",
+      "t": "Midjourney の利用規約"
+    },
+    "rev:comfyui:qa[5][0]": {
+      "h": "7a92a4a83608",
+      "t": "大きなワークフローを見やすくするツールを追加できますか？"
+    },
+    "rev:comfyui:qa[5][1]": {
+      "h": "e8399c6a0b52",
+      "t": "**Trace inputs と Compare workflows は、すぐに使える mod です。** Trace inputs は結果につながるノードをすべて強調表示し、Compare workflows は保存済みの JSON ファイルとの差分を順に確認できます。"
+    },
+    "rev:comfyui:qa[5][2]": {
+      "h": "545a1701f224",
+      "t": "Mod とは"
+    },
+    "rev:comfyui:note:pictures-from-a-description": {
+      "h": "1c94e5ce1bc0",
+      "t": "Midjourney は自動で独自のスタイルを加えます。ComfyUI の見た目は、選んだモデルファイルによって変わります。"
+    },
+    "rev:comfyui:note:change-one-part-of-a-picture": {
+      "h": "808e14530b02",
+      "t": "Midjourney のエディターで範囲を消すか、ComfyUI でマスクを描いてインペインティングの工程につなぎます。"
+    },
+    "rev:comfyui:note:follow-a-reference-picture": {
+      "h": "24a8e82a8958",
+      "t": "Midjourney は参照画像を着想のもととして使います。ComfyUI でも、適切なモデルを使えば輪郭、奥行き、ポーズに沿って生成できます。"
+    },
+    "rev:comfyui:note:make-a-picture-larger": {
+      "h": "29bd9053d922",
+      "t": "Midjourney ではクリエイティブなアップスケールができます。ComfyUI では通常のサイズ変更や、拡大モデルの実行ができます。"
+    },
+    "rev:comfyui:note:browse-other-people-s-pictures-for-ideas": {
+      "h": "b3c867b20f90",
+      "t": "Midjourney の Explore ページでは、ほかのユーザーの画像、動画、プロンプトを見られます。ComfyUI には公開ギャラリーの代わりに、すぐ使えるワークフローテンプレートの一覧があります。"
+    },
+    "rev:comfyui:note:works-without-setting-up-a-model": {
+      "h": "a6be972e5da2",
+      "t": "Midjourney はオンラインですぐ使えます。ComfyUI のテンプレートでは不足しているモデルが表示され、取得もできますが、数 GB のダウンロードが必要になる場合があります。"
+    },
+    "rev:comfyui:note:keep-pictures-private": {
+      "h": "f0d130812d8c",
+      "t": "Midjourney で作成した画像は初期設定で公開されます。非公開にするには Pro または Mega プランが必要です。ComfyUI では、クラウドモデルを選ばない限り画像はパソコン内に保管されます。"
+    },
+    "rev:comfyui:note:short-videos": {
+      "h": "1a02740db4cf",
+      "t": "Midjourney では、どのプランでも元の画像から5秒の動画を作成し、延長できます。ComfyUI では、動画の長さはモデルとメモリによって変わります。"
+    },
+    "rev:comfyui:note:learns-your-taste": {
+      "h": "4d2a53e2c846",
+      "t": "Midjourney は、ユーザーが評価した画像からスタイルを作ります。ComfyUI では、LoRA と呼ばれる小さなスタイルファイルを追加できます。"
+    },
+    "rev:comfyui:note:choose-your-model": {
+      "h": "ade20afc76b6",
+      "t": "Midjourney では独自のモデルバージョンを使えます。ComfyUI では、多くのオープンモデルファミリーに加え、任意のホスト型モデルも実行できます。"
+    },
+    "rev:comfyui:note:reopen-the-steps-behind-a-picture": {
+      "h": "f141d9bf271d",
+      "t": "ワークフローを保存した ComfyUI の PNG をキャンバスにドロップすると、手順を再度開けます。Midjourney では、プロンプトと seed の番号を再利用できます。"
+    },
+    "rev:comfyui:note:run-a-job-on-many-files-by-itself": {
+      "h": "3b348a911456",
+      "t": "ComfyUI のワークフローは JSON として書き出し、API で自動化できます。Midjourney の規約では自動入力が認められていません。"
+    },
+    "rev:comfyui:note:works-on-any-computer": {
+      "h": "ddb73598d2d2",
+      "t": "確認した Midjourney のヘルプページには、ウェブサイトが対応するパソコンやブラウザーについての記載がありません。ComfyUI Desktop は Mac の Apple チップと 8 GB 以上のメモリが必要で、16 GB が推奨されています。"
+    },
+    "rev:comfyui:note:work-offline": {
+      "h": "1e13dad68915",
+      "t": "モデルをパソコンにダウンロードすれば、ComfyUI はオフラインで使えます。Midjourney は独自のサーバーで画像を生成するため、インターネット接続が必要です。"
     },
     "orig:midjourney:plans": {
       "h": "668ed49c7626",

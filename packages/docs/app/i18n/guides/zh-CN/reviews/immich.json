@@ -352,6 +352,70 @@
       "h": "dd17cd69c905",
       "t": "Hacker News，2026"
     },
+    "rev:immich:note:automatic-phone-backup": {
+      "h": "6b1dcade3a9b",
+      "t": "两款应用都可以在 iPhone 和 Android 手机上自动备份照片，Immich 还允许您选择相册。您需要使用完整版 Immich，因为您的手机无法连接到这里提供的副本。"
+    },
+    "rev:immich:note:timeline": {
+      "h": "41dbc0415520",
+      "t": "使用 Immich 的时间轴跳转到某个月或某一年，或者在 Google Photos 中按日期搜索。扫描件显示的日期可能是扫描日期。"
+    },
+    "rev:immich:note:search-by-what-s-in-the-photo": {
+      "h": "baf90d8e7935",
+      "t": "试试在 Google Photos 中搜索“海滩”或“红色汽车”。这里无法使用此搜索功能，因此您需要完整版 Immich。"
+    },
+    "rev:immich:note:group-photos-by-face": {
+      "h": "91307800280e",
+      "t": "Google 并未在所有地区提供此功能。Agent-Native 版本的 Immich 已关闭此功能，因此您需要完整版。"
+    },
+    "rev:immich:note:albums-that-several-people-add-to": {
+      "h": "d18dd3d10ed9",
+      "t": "在完整版 Immich 中，受邀的编辑者可以添加照片，访客可以通过链接上传。这里提供的副本不接受其他设备的连接。"
+    },
+    "rev:immich:note:editing": {
+      "h": "c690b84530c4",
+      "t": "Google 提供调亮、调色和移除物体等工具。Immich 可以裁剪、旋转和翻转照片。"
+    },
+    "rev:immich:note:share-an-album-with-someone-who-has-no-account": {
+      "h": "2435ca97e03a",
+      "t": "Immich 可以用密码和到期日期保护链接，但打开链接的任何人都必须能够访问您的服务器。我们尚未在 Agent-Native 版本的 Immich 中试用此功能。"
+    },
+    "rev:immich:note:memories-from-past-years": {
+      "h": "e7c65937118e",
+      "t": "Google Photos 和 Immich 都会展示往年此时的照片。"
+    },
+    "rev:immich:note:map-of-where-photos-were-taken": {
+      "h": "942795d2f88e",
+      "t": "Google 的地图功能在手机应用中，网站上没有。Agent-Native 版本的 Immich 已关闭地图功能，因此您需要完整版。"
+    },
+    "rev:immich:note:share-automatically-with-a-partner": {
+      "h": "6c24a4ae86d4",
+      "t": "Google 允许您选择人物或开始日期，而 Immich 会分享整个图库。我们尚未在这里提供的 Immich 副本中试用伴侣共享功能。"
+    },
+    "rev:immich:note:question-in-own-words": {
+      "h": "b979163edbfe",
+      "t": "在支持此功能的地区，Google 的 Ask Photos 可以在手机上回答完整的问题。Immich 则需要简短的描述。"
+    },
+    "rev:immich:note:locked-folder": {
+      "h": "01a161591f14",
+      "t": "Google 使用手机锁屏验证或您的密码打开应用。Immich 使用 PIN 码。"
+    },
+    "rev:immich:note:photos-stay-on-your-own-drive": {
+      "h": "54292b5ad768",
+      "t": "Immich 会保留原始文件不变，但除非您启用 Storage Template，否则文件会使用随机名称。"
+    },
+    "rev:immich:note:no-monthly-storage-limit": {
+      "h": "1e9638992281",
+      "t": "使用 Immich 时，容量上限取决于您的硬盘大小。"
+    },
+    "rev:immich:note:easy-to-take-everything-with-you": {
+      "h": "858e82871a01",
+      "t": "Google 会发送 zip 文件，评论等附加内容会放在单独的文件中。Immich 的原始文件已在您的硬盘上，但相册和人物姓名仍保存在其数据库中。"
+    },
+    "rev:immich:note:works-without-looking-after-a-server": {
+      "h": "4e29c42f5e03",
+      "t": "使用 Immich 时，由您或您信任的人安装更新并创建备份。"
+    },
     "orig:google-photos:plans": {
       "h": "611a4c5f65d0",
       "t": "Google 提供**15 GB 免费空间**，与 Gmail 和 Drive 共享。\n\n在美国，100 GB 每月 $1.99，5 TB 每月 $19.99。已于 2026 年 12 月核实。"

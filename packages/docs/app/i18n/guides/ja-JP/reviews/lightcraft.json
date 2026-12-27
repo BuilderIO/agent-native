@@ -448,6 +448,126 @@
       "h": "66ed94fbf1cf",
       "t": "Cameraderie、2026"
     },
+    "rev:lightcraft:note:open-raw-photos": {
+      "h": "631937bede50",
+      "t": "LightCraft は、Canon、Nikon、Sony、Fujifilm、Panasonic のほとんどのファイルに対応しています。Mac 版 LightCraft 0.23.0 では、Canon の RAW 写真を開けました。圧縮形式の Olympus と OM System のファイル、Nikon High Efficiency ファイル、一部の非圧縮 Nikon ファイルは、JPEG プレビューのみ開きます。撮影を移す前に、お使いのカメラで確認してください。Web 版 0.23.0 では、最大 42 メガピクセルの写真を1枚ずつ5枚書き出し、すべてフルサイズで保存できました。一方、42 メガピクセルの写真を含むバッチは8回中6回、45～60メガピクセルの写真を1枚ずつ書き出す操作は4回すべてクラッシュしました。編集内容は、開き直しても残っていました。"
+    },
+    "rev:lightcraft:note:import-photos": {
+      "h": "6ea6b512e215",
+      "t": "どちらのアプリも、フォルダやカードから写真を読み込めます。LightCraft ではファイルを移動せずにカタログ化することもできますが、ここで利用できるバージョンでは確認していません。"
+    },
+    "rev:lightcraft:note:light-and-color": {
+      "h": "22d4f7645af2",
+      "t": "どちらのアプリでも、露出、コントラスト、ハイライト、シャドウ、彩度を調整できます。Mac では露出、ハイライト、シャドウ、自然な彩度を調整しました。Web 版 LightCraft 0.23.0 では、9枚の RAW 写真それぞれの露出を上げました。"
+    },
+    "rev:lightcraft:note:white-balance": {
+      "h": "24928d0346f7",
+      "t": "Lightroom と LightCraft では、色温度と色かぶりを調整したり、スポイトでニュートラルな色を選んだりできます。「Temp」スライダーは Web 版 0.22.0 で試しており、0.23.0 では確認していません。"
+    },
+    "rev:lightcraft:note:hand-drawn-masks": {
+      "h": "2278d6ec0f5d",
+      "t": "Adobe Lightroom と LightCraft には、ブラシ、空向けの直線グラデーション、顔や光向けの円形グラデーションがあります。直線グラデーションは両方の Mac アプリと LightCraft の Web 版で試しました。"
+    },
+    "rev:lightcraft:note:straighten": {
+      "h": "57ee3a1355ad",
+      "t": "Adobe Lightroom と LightCraft には、切り抜き機能と傾いた壁を補正するスライダーがあります。LightCraft の自動水平補正は、実際の建物ではうまく補正できないことがあるため、スライダーでの調整が必要な場合があります。"
+    },
+    "rev:lightcraft:note:bring-lightroom-presets": {
+      "h": "d4d261fadb9f",
+      "t": "LightCraft のデスクトップアプリでは読み込めますが、Adobe 独自のカラープロファイルファイルは読み取れません。使う前にいくつか確認してください。"
+    },
+    "rev:lightcraft:note:export-photo": {
+      "h": "d6d2ae043a86",
+      "t": "どちらのアプリでも、JPEG のサイズと画質を調整できます。Web 版 LightCraft 0.23.0 では、最大 42 メガピクセルの RAW 写真を1枚ずつ5枚書き出し、すべてフルサイズで保存できました。42 メガピクセルの写真を含むバッチは8回中6回クラッシュし、45～60メガピクセルの写真を1枚ずつ書き出す操作も4回すべてクラッシュしました。"
+    },
+    "rev:lightcraft:note:ratings-and-flags": {
+      "h": "79a58c93c374",
+      "t": "どちらのアプリでも、お気に入りに評価を付けたり、不要な写真を除外したりできます。Mac では、一部のキーボードショートカットが異なります。"
+    },
+    "rev:lightcraft:note:compare-two-photos": {
+      "h": "4b7eba78a390",
+      "t": "Lightroom と Mac 版 LightCraft では、2枚の写真を連動して拡大し、ピントを比較できます。"
+    },
+    "rev:lightcraft:note:copy-edits": {
+      "h": "2da5529b7c31",
+      "t": "写真を1枚調整してから、その設定をほかの写真に貼り付けられます。"
+    },
+    "rev:lightcraft:note:albums": {
+      "h": "061598ee7f4e",
+      "t": "Adobe Lightroom と LightCraft では、評価やカメラなどの条件を使って、アルバムに写真を自動で追加できます。"
+    },
+    "rev:lightcraft:note:find-by-date-or-keyword": {
+      "h": "4cfee1bc1658",
+      "t": "Lightroom では、日付、キーワード、カメラの機種で絞り込めます。LightCraft のデスクトップ版には「Keywords」と「By Date」の表示がありますが、Web アプリでは確認していません。"
+    },
+    "rev:lightcraft:note:clean-up-noise": {
+      "h": "fd2f3701f826",
+      "t": "LightCraft のデスクトップアプリには、ほとんどのカメラの RAW ファイルをワンクリックでノイズ除去する機能があります。ただし、Fujifilm X-Trans ファイルと JPEG には対応していません。モデルを追加しない限り、AI モデルは使いません。Lightroom と LightCraft には、自分で調整するノイズ除去スライダーもあります。"
+    },
+    "rev:lightcraft:note:remove-objects": {
+      "h": "f2ad300692c8",
+      "t": "LightCraft は写真の近くの部分を使って傷を埋めるため、ほこりや小さな汚れの補正に向いています。Lightroom では、より大きな隙間を埋めるために、新しいディテールを生成することもできます。"
+    },
+    "rev:lightcraft:note:select-sky-or-subject": {
+      "h": "eed717a9a3b2",
+      "t": "ほとんどの写真では、LightCraft の「Sky」と「Subject」ボタンは AI モデルを使わず、シンプルなルールで選択します。Web 版で湖の写真を試したところ、空の選択範囲に山も含まれました。デスクトップアプリでは、クリックした対象や説明した内容に基づく選択もできますが、先に大きな AI モデルを自分で入手して設定する必要があります。"
+    },
+    "rev:lightcraft:note:select-parts-of-a-person": {
+      "h": "294d1931c6ab",
+      "t": "Lightroom は人物を検出し、調整する人を選べます。LightCraft では、その部分を手動でブラシ選択します。"
+    },
+    "rev:lightcraft:note:merge-photos": {
+      "h": "638e41221ecf",
+      "t": "LightCraft ではパノラマの作成と HDR 用の露出合成ができますが、合成した写真にはワンクリックのノイズ除去を使えません。ノイズ除去スライダーを使ってください。JPEG に露出時間の情報がない場合、合成後もカメラによる明るさの変更が残ります。"
+    },
+    "rev:lightcraft:note:help-picking-the-best": {
+      "h": "27725dfbe3b7",
+      "t": "Adobe Lightroom と LightCraft は、似た写真をまとめたり、ピンぼけを見つけたりできます。LightCraft は、目を閉じている人を判別できません。"
+    },
+    "rev:lightcraft:note:find-people": {
+      "h": "a2a542aac1ec",
+      "t": "LightCraft のデスクトップアプリで顔を検出して名前を提案するには、追加のダウンロードが必要です。"
+    },
+    "rev:lightcraft:note:move-a-classic-catalog": {
+      "h": "affd8b942756",
+      "t": "Lightroom では、スマートコレクション、フォルダ構成、編集履歴が引き継がれます。LightCraft のデスクトップアプリでは、スマートコレクションは通常のアルバムに変換され、編集済み写真の見た目が変わることがあります。ここで利用できるバージョンでは、Lightroom のカタログを読み込めません。"
+    },
+    "rev:lightcraft:note:print-photos": {
+      "h": "6e04841ecbec",
+      "t": "Adobe から購入すると付属する Lightroom Classic では、直接印刷できます。LightCraft のデスクトップアプリではページをレイアウトして PDF に保存し、印刷できます。"
+    },
+    "rev:lightcraft:note:enlarge-with-ai": {
+      "h": "499cb6d39184",
+      "t": "Lightroom の「Super Resolution」は、写真の幅と高さをそれぞれ2倍にします。LightCraft に同等の機能はありません。"
+    },
+    "rev:lightcraft:note:shoot-while-connected": {
+      "h": "b89e008311e9",
+      "t": "Lightroom では、撮影した写真をそのままパソコンに保存できます。LightCraft では、後からカードを読み込みます。"
+    },
+    "rev:lightcraft:note:edit-video": {
+      "h": "1849e0c34124",
+      "t": "LightCraft では動画クリップを一覧表示できますが、再生や編集はできません。"
+    },
+    "rev:lightcraft:note:use-without-an-account": {
+      "h": "547c215bb2a6",
+      "t": "Lightroom は無料期間の終了後に Adobe のプランが必要です。LightCraft ではサインインを求められません。"
+    },
+    "rev:lightcraft:note:linux": {
+      "h": "3b65c0f137cf",
+      "t": "Adobe Lightroom と LightCraft は、どちらも Mac と Windows で動作します。LightCraft には Linux 版もあります。"
+    },
+    "rev:lightcraft:note:share-web-galleries": {
+      "h": "a84fe5fa8c22",
+      "t": "Lightroom では、アルバムへのリンクを友人やクライアントに共有できます。LightCraft では写真を書き出して、別の方法で共有します。"
+    },
+    "rev:lightcraft:note:cloud-sync": {
+      "h": "55f61caed9f2",
+      "t": "Lightroom はオリジナルをオンラインに保存し、どのデバイスからでも表示できます。LightCraft のライブラリは1台のパソコンに保存されるため、ご自身でバックアップが必要です。"
+    },
+    "rev:lightcraft:note:edit-on-a-phone": {
+      "h": "1d0009be8ba5",
+      "t": "Lightroom には iPhone、iPad、Android 向けのアプリがあります。LightCraft はパソコン向けです。"
+    },
     "orig:lightroom:plans": {
       "h": "d91560664240",
       "t": "Adobe の米国年間プランは**月額 $11.99**で、Lightroom、Lightroom Classic、オンラインストレージ 1 TB が含まれます。\n\nスマートフォンアプリは無料でダウンロードでき、有料アップグレードもあります。料金は2026年12月に確認しました。"

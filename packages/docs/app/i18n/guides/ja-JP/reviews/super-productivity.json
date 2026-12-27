@@ -89,8 +89,8 @@
       "t": "Super Productivity の今日の画面に表示した、架空のタスク3件。「Draft field report」の詳細パネルを開き、優先度を「High」に設定してから「None」に戻し、パネルを閉じます。"
     },
     "rev:super-productivity:method[0][0]": {
-      "h": "8f73792b6b9c",
-      "t": "Super Productivity の説明は、同アプリのガイドに基づいています。実際の Todoist アカウントを移行したわけではありません。"
+      "h": "cc08fee1bdc2",
+      "t": "Super Productivity の説明は、ガイド、Agent-Native のローカルビルドに関するメモ、Linux アプリストア、Bluesky、Mac App Store のユーザー報告に基づいています。実際の Todoist アカウントは移行していません。"
     },
     "rev:super-productivity:compat.heading": {
       "h": "c679699442dc",
@@ -192,13 +192,53 @@
       "h": "a51021b084cc",
       "t": "Agent-Native 版ではタスクは1台のパソコンに保存され、同期サービスには接続できません。スマートフォンにも同じ内容を表示したい場合は、開発元からフルバージョンを入手してください。"
     },
+    "rev:super-productivity:story:integrations-and-focus.heading": {
+      "h": "ca8b469df39f",
+      "t": "集中セッション、ショートカット、課題管理ツールとの連携にはどのくらい対応していますか？"
+    },
+    "rev:super-productivity:story:integrations-and-focus.b[0].t[0]": {
+      "h": "3c09b361a61e",
+      "t": "**Super Productivity には集中セッションと課題管理ツールとの連携機能が標準搭載されていますが、日付の簡単入力は Todoist より少し手間がかかります。** 設定で"
+    },
+    "rev:super-productivity:story:integrations-and-focus.b[0].t[1]": {
+      "h": "047cfdebdd83",
+      "t": "集中モード"
+    },
+    "rev:super-productivity:story:integrations-and-focus.b[0].t[2]": {
+      "h": "ab899ea7b227",
+      "t": "をオンにすると、休憩を挟む時間制限付きセッションを使えます。また、"
+    },
+    "rev:super-productivity:story:integrations-and-focus.b[0].t[3]": {
+      "h": "29d175711059",
+      "t": "スケジュールビュー"
+    },
+    "rev:super-productivity:story:integrations-and-focus.b[0].t[4]": {
+      "h": "86d087ed1594",
+      "t": "では、Todoist なら Pro 限定のカレンダーを標準機能として使えます。"
+    },
+    "rev:super-productivity:story:integrations-and-focus.b[1].t[0]": {
+      "h": "d833039be85e",
+      "t": "日付を入力する場合、Super Productivity は「every friday」や「next tuesday 10am」のような表現を理解しますが、先頭に @ を付ける必要があります。また、"
+    },
+    "rev:super-productivity:story:integrations-and-focus.b[1].t[1]": {
+      "h": "1d85814fcc90",
+      "t": "Jira、GitHub などの課題管理ツール"
+    },
+    "rev:super-productivity:story:integrations-and-focus.b[1].t[2]": {
+      "h": "b714fd8cb051",
+      "t": "から課題を取り込めます。記録した時間をそのまま Jira に戻し、データは自分のパソコンに保存しているというユーザーの声もあります。"
+    },
+    "rev:super-productivity:story:integrations-and-focus.b[2].t[0]": {
+      "h": "e9d25a96bf54",
+      "t": "**注意点：** デバイス間の同期には、Dropbox、WebDAV、ローカルサーバーを使った手動設定が必要です。Nextcloud 経由でファイルを同期した後、タスクを編集できなくなったというユーザーもいます。また、集中モード中にアプリを最小化するとクラッシュするという報告もあります。"
+    },
     "rev:super-productivity:qa[0][0]": {
       "h": "26793fb8b3f2",
       "t": "Super Productivity は本当に無料ですか？"
     },
     "rev:super-productivity:qa[0][1]": {
-      "h": "dccc122ad556",
-      "t": "はい。有料版も広告もアカウントもありません。気に入った人は寄付できます。"
+      "h": "37fb37d718a4",
+      "t": "**はい。有料版、広告、アカウント登録は不要です。** 希望する場合は寄付できます。"
     },
     "rev:super-productivity:qa[0][2]": {
       "h": "5a6b4c6a1ee7",
@@ -209,8 +249,8 @@
       "t": "Super Productivity はインターネットに接続せずに使えますか？"
     },
     "rev:super-productivity:qa[1][1]": {
-      "h": "61a5aeb2f369",
-      "t": "はい。デスクトップアプリでは、タスクがコンピューターに保存されます。同期や GitHub などのサービスから作業を取り込む場合のみ、インターネット接続が必要です。"
+      "h": "738ba5787531",
+      "t": "**はい。** デスクトップアプリではタスクがパソコンに保存されます。同期や GitHub などのサービスから作業を取り込むときだけ、インターネット接続が必要です。"
     },
     "rev:super-productivity:qa[1][2]": {
       "h": "ec018a238ea7",
@@ -221,8 +261,8 @@
       "t": "Super Productivity は Jira と GitHub に対応していますか？"
     },
     "rev:super-productivity:qa[2][1]": {
-      "h": "f86392dca43b",
-      "t": "はい。どちらからも課題を取り込めます。同様のツールにもいくつか対応しています。"
+      "h": "076647e4f9be",
+      "t": "**はい。** Jira、GitHub、その他いくつかの課題管理ツールから課題を取り込めます。記録した時間を Jira に戻せるというユーザーの声もあります。"
     },
     "rev:super-productivity:qa[2][2]": {
       "h": "0b231b93ddc4",
@@ -233,8 +273,8 @@
       "t": "Super Productivity でタスクのリマインダーを設定できますか？"
     },
     "rev:super-productivity:qa[3][1]": {
-      "h": "96efa1858664",
-      "t": "はい、無料で使え、通知時刻も選べます。iPhone では、別のデバイスで設定したリマインダーはアプリを開いてから届きます。Todoist の無料プランではすべてのタスクに同じリマインダー設定が適用され、タスクごとに設定するには Pro が必要です。"
+      "h": "cae8c5b5a5bb",
+      "t": "**はい。無料で、通知するタイミングも選べます。** iPhone では、別のデバイスで設定したリマインダーはアプリを開いて初めて届きます。Todoist では、すべてのタスクに使える設定が無料で用意されており、タスクごとにリマインダーを設定するには Pro が必要です。"
     },
     "rev:super-productivity:qa[3][2]": {
       "h": "224bb1be9799",
@@ -245,12 +285,100 @@
       "t": "Super Productivity の Agent-Native 版は何が違いますか？"
     },
     "rev:super-productivity:qa[4][1]": {
-      "h": "039052a7ad8d",
-      "t": "Agent-Native 版では、タスクがインストール先のコンピューターに保存され、同期サービスに接続できません。スマホにも同じ内容を表示したい場合は、通常版を使ってください。"
+      "h": "b939c4ca7993",
+      "t": "**タスクは1台のパソコンに保存され、同期サービスには接続できません。** Mod を追加または削除してもローカルのタスクはそのまま残ります。スマートフォンにも同じタスクを表示したい場合は、開発元のフルバージョンを利用できます。"
     },
     "rev:super-productivity:qa[4][2]": {
       "h": "471f3512531c",
       "t": "アプリと Mod の Super Productivity"
+    },
+    "rev:super-productivity:qa[5][0]": {
+      "h": "75ae0d1d16cf",
+      "t": "Super Productivity に足りないツールを追加できますか？"
+    },
+    "rev:super-productivity:qa[5][1]": {
+      "h": "1e1b1492e0d0",
+      "t": "**クイック入力、Today three、期限超過タスクの再設定は、すぐ使える Mod として用意されています。** それぞれ、自然な日付表現を使った1行でのタスク入力、優先項目を最大3件まで固定して残りを折りたたむ機能、期限を厳密に決めていない未完了タスクをまとめて再設定する機能を追加します。厳密な期限は変更されません。"
+    },
+    "rev:super-productivity:qa[5][2]": {
+      "h": "545a1701f224",
+      "t": "Mod について"
+    },
+    "rev:super-productivity:rep:fb[0].love": {
+      "h": "7b9a268d30fb",
+      "t": "**Todoist は、繰り返しタスクや長期的な予定を安定して管理できます。** 定期タスクがあるため「Todoist を使い続けています」という人もいれば、設定すれば「特に繰り返しタスクや家事がとても快適に使える」という人もいます。"
+    },
+    "rev:super-productivity:rep:fb[0].miss": {
+      "h": "fc7c8961bc64",
+      "t": "**開始日の設定とカレンダー同期の不具合。** 開始日が設定できないため、毎週何時間も回避策に費やす人がいます。また、Google カレンダーとの同期で「古い項目が未完了として再表示される」ことがあったという人もいます。"
+    },
+    "rev:super-productivity:rep:fb[0].q[0].text": {
+      "h": "c1ec9cd117d4",
+      "t": "繰り返しタスクや、ずっと先のタスクがあるので Todoist を使い続けています。"
+    },
+    "rev:super-productivity:rep:fb[0].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News、2025年"
+    },
+    "rev:super-productivity:rep:fb[0].q[1].text": {
+      "h": "bdf2984794dd",
+      "t": "タスク管理には Todoist がとても気に入っています。設定に少し手間がかかることもありますが、いったん設定すれば快適に使えます。特に繰り返しタスクや家事の管理に便利です。"
+    },
+    "rev:super-productivity:rep:fb[0].q[1].source": {
+      "h": "8da06752f9a2",
+      "t": "Bluesky、2024年3月"
+    },
+    "rev:super-productivity:rep:fb[0].q[2].text": {
+      "h": "2de32f3ee17d",
+      "t": "Todoist に開始日を設定できないので、回避策を考えるのに毎週かなり時間を使っています（笑）。"
+    },
+    "rev:super-productivity:rep:fb[0].q[2].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News、2021年"
+    },
+    "rev:super-productivity:rep:fb[0].q[3].text": {
+      "h": "acebef64f198",
+      "t": "どういうわけか最近 Todoist の調子が悪く、Google カレンダーとの連携で古い項目が未完了として再表示されるようになったのではと思います。でも、11か月ほどは問題なく設定して使えていました……"
+    },
+    "rev:super-productivity:rep:fb[0].q[3].source": {
+      "h": "b56190a7aca7",
+      "t": "Bluesky、2024年4月"
+    },
+    "rev:super-productivity:rep:fb[1].love": {
+      "h": "37d67b7e6bb9",
+      "t": "**Super Productivity は、1日の計画と時間の記録に役立ちます。** どちらも「ずっと簡単になった」というユーザーがいるほか、2か月間毎日使った人からもおすすめされています。"
+    },
+    "rev:super-productivity:rep:fb[1].miss": {
+      "h": "83377aab0699",
+      "t": "**集中モードの安定性。** 2026年に、集中モード中にアプリを最小化するとクラッシュするという報告がありました。"
+    },
+    "rev:super-productivity:rep:fb[1].q[0].text": {
+      "h": "c16c57cdf797",
+      "t": "時間の記録も1日の計画も、ずっと簡単になりました。"
+    },
+    "rev:super-productivity:rep:fb[1].q[0].source": {
+      "h": "f8d8d3ab1734",
+      "t": "Linux アプリストア、2026年"
+    },
+    "rev:super-productivity:rep:fb[1].q[1].text": {
+      "h": "9b44e62bc7b5",
+      "t": "オープンソースの生産性アプリ「Super Productivity」を2か月使っています。とてもおすすめです。"
+    },
+    "rev:super-productivity:rep:fb[1].q[1].source": {
+      "h": "728c73559467",
+      "t": "Bluesky、2026年2月"
+    },
+    "rev:super-productivity:rep:fb[1].q[2].text": {
+      "h": "5334d4ef9eea",
+      "t": "集中モード中にアプリを最小化すると、クラッシュして表示されなくなります。"
+    },
+    "rev:super-productivity:rep:fb[1].q[2].source": {
+      "h": "f8d8d3ab1734",
+      "t": "Linux アプリストア、2026年"
+    },
+    "rev:super-productivity:note:priorities": {
+      "h": "d0fab25dc1b0",
+      "t": "どちらのアプリでも、タスクに優先度を設定できます。Todoist は4段階、Super Productivity は「High」「Medium」「Low」の3段階です。"
     },
     "rev:super-productivity:note:time-tracking": {
       "h": "e7a26a72dca3",

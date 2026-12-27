@@ -45,8 +45,8 @@
       "t": "SVG-Edit는 도형, 곡선, 텍스트, 레이어, 그라데이션을 **간단히 수정할 때 유용합니다**. 도형 하나를 다른 도형에서 잘라내거나, 그림을 따라 그리거나, 여러 아트보드에서 작업해야 한다면 VectorCraft 또는 Illustrator를 사용하세요."
     },
     "rev:svgedit:takeaway": {
-      "h": "f0ac2d8e4bef",
-      "t": "**가끔 수정할 때는 SVG-Edit를 사용하세요.** 후임자를 찾고 있으므로 장기적으로 의존하지 않는 편이 좋습니다.\n\n새 그림을 만들 때는 VectorCraft를, 고객 파일과 인쇄 작업에는 Illustrator를 선택하세요."
+      "h": "c26d7530d7be",
+      "t": "**가끔 웹 SVG를 수정할 때는 SVG-Edit을 사용하세요**. 브라우저에서 도형 색을 바꾸거나, 레이블을 고치거나, 마크업을 직접 편집할 수 있습니다.\n\n**새 로고나 여러 페이지로 구성된 작업물에는 VectorCraft나 Inkscape를 선택하세요**. SVG-Edit은 도형끼리 빼기, 사진 벡터화, 벡터 PDF 내보내기를 지원하지 않습니다. 기본 .ai 클라이언트 파일과 인쇄 작업은 Illustrator를 계속 사용하세요.\n\nSVG-Edit의 관리자는 2026년 12월 후임 관리자를 찾고 있다고 밝혔습니다. 장기적인 작업 흐름을 SVG-Edit에 맞춰 구축하지 않는 편이 좋습니다."
     },
     "rev:svgedit:feedback": {
       "h": "b95ce3711e5c",
@@ -67,6 +67,10 @@
     "rev:svgedit:v.good[1]": {
       "h": "5fc3af7a96ef",
       "t": "**코드를 편집할 수 있습니다.** 개발자가 지정한 정확한 브랜드 색상을 SVG에 붙여 넣고 변경 사항을 적용해 결과를 확인하세요."
+    },
+    "rev:svgedit:v.good[2]": {
+      "h": "41fa67891580",
+      "t": "**설치할 필요가 없고 빠르게 저장할 수 있습니다.** 19,533개 도형으로 이루어진 세밀한 지도에서도 SVG-Edit은 몇 초 만에 도형 색을 바꾸고 SVG를 저장했습니다."
     },
     "rev:svgedit:v.bad[0]": {
       "h": "02bde6cd1e30",
@@ -173,12 +177,28 @@
       "t": "SVG-Edit에서 아이콘의 색을 바꿀 수 있나요?"
     },
     "rev:svgedit:story:recolor-icon.body": {
-      "h": "9cb9b05df034",
-      "t": "**네, 색상을 한 번 빠르게 바꾸기에 좋은 선택입니다.** SVG를 가져오는 대신 바로 연 다음, 도형을 선택하고 색상 띠에서 색을 고르세요."
+      "h": "6b2f9121d7ba",
+      "t": "**네, 색을 한 번 빠르게 바꾸려면 좋은 선택입니다.** SVG를 가져오지 말고 바로 여세요. 그래야 개별 요소를 계속 선택할 수 있습니다. 그런 다음 도형을 클릭하고 색상 띠에서 색을 고르세요.\n\nAgent-Native에서 아이콘 전체에 같은 단색을 적용해야 한다면, 선택 사항인 Select matching paint 모드가 같은 채우기 또는 획 색상을 사용하는 잠금 해제된 도형을 모두 선택합니다."
     },
     "rev:svgedit:story:recolor-icon.img[0].alt": {
       "h": "1d9b62f3b503",
       "t": "SVG-Edit 7.5.0에서 초록색 앞쪽 텐트를 선택한 화면과 아래쪽 색상 팔레트"
+    },
+    "rev:svgedit:story:ungroup-and-curves.heading": {
+      "h": "1273d3f2b3a4",
+      "t": "가져온 그림의 그룹을 해제하고 곡선을 조정할 수 있나요?"
+    },
+    "rev:svgedit:story:ungroup-and-curves.b[0].t[0]": {
+      "h": "c9e968c5ba38",
+      "t": "**네, 그룹을 해제해 레이블이나 곡선을 편집할 수 있지만, 작업 후 파일을 확인하세요.** SVG-Edit에서는 펜 도구를 Path 도구라고 부릅니다. 그룹을 마우스 오른쪽 버튼으로 클릭하면 요소의 그룹을 해제해 개별 부분을 편집할 수 있습니다."
+    },
+    "rev:svgedit:story:ungroup-and-curves.b[1].t[0]": {
+      "h": "9ee4cf418788",
+      "t": "다시 열어 확인한 테스트에서는 Illustrator SVG 20개 중 13개가 편집 후 Illustrator에서 제대로 보였습니다. 다만 그중 2개는 텍스트가 여러 조각으로 나뉘어 있었습니다. 대부분의 오류는 색상이나 음영과 관련이 있었습니다."
+    },
+    "rev:svgedit:story:ungroup-and-curves.b[2].t[0]": {
+      "h": "9f7058598614",
+      "t": "SVG-Edit의 버그 트래커에서도 사용자는 가져온 그림이 손상되거나 그룹 해제 후 조절점이 이동하는 문제, Linux에서 확대/축소 중 곡선 핸들이 움직이는 문제를 보고하고 있습니다. 복잡한 그림의 그룹을 해제하기 전에 원본 SVG를 백업해 두세요."
     },
     "rev:svgedit:story:edit-code.heading": {
       "h": "c9f1f5ade255",
@@ -191,6 +211,18 @@
     "rev:svgedit:story:edit-code.img[0].alt": {
       "h": "e6e525c0309b",
       "t": "SVG-Edit 7.5.0에서 Apply Changes와 Cancel 아래 코드 창에 텐트의 채우기 색상이 표시된 화면"
+    },
+    "rev:svgedit:story:limits-and-print.heading": {
+      "h": "881b3d3da2dd",
+      "t": "로고와 인쇄 작업에서는 SVG-Edit을 어디까지 사용할 수 있나요?"
+    },
+    "rev:svgedit:story:limits-and-print.b[0].t[0]": {
+      "h": "9568412624c1",
+      "t": "**SVG-Edit은 단일 캔버스의 웹 수정에 사용하고, 전체 브랜드 작업이나 인쇄 작업에는 사용하지 마세요.** 도형을 합치거나 서로 잘라내기, 사진을 벡터로 변환하기, 텍스트 스타일 재사용하기, 한 파일에서 여러 아트보드 유지하기를 지원하지 않습니다."
+    },
+    "rev:svgedit:story:limits-and-print.b[1].t[0]": {
+      "h": "b79bdb85acca",
+      "t": "PDF로 내보내면 편집 가능한 벡터가 아니라 평면 픽셀 이미지가 들어가며, 인쇄용 PDF/X나 잉크 분판 미리보기도 지원하지 않습니다. Linux에서는 테스트에 사용한 브라우저가 SVG-Edit의 다른 이름으로 저장 창을 차단했습니다."
     },
     "rev:svgedit:qa[0][0]": {
       "h": "ba47ed310432",
@@ -240,6 +272,18 @@
       "h": "fe58869ef74f",
       "t": "SVG-Edit의 도구 목록"
     },
+    "rev:svgedit:qa[4][0]": {
+      "h": "5b0066994991",
+      "t": "같은 색을 쓰는 도형을 한꺼번에 모두 다시 칠할 수 있나요?"
+    },
+    "rev:svgedit:qa[4][1]": {
+      "h": "96c5095ee3bf",
+      "t": "**네, Agent-Native에서 선택 사항인 Select matching paint 모드를 사용하면 됩니다.** 도형 하나를 선택하면 같은 단색 채우기 또는 획 색상을 사용하는 다른 모든 표시된 잠금 해제 도형이 선택됩니다."
+    },
+    "rev:svgedit:qa[4][2]": {
+      "h": "459c04be92fe",
+      "t": "Select matching paint 모드"
+    },
     "rev:svgedit:note:open-ai-files": {
       "h": "697177e88664",
       "t": "SVG-Edit에서 .ai 그림을 편집하려면 SVG 사본이 필요합니다."
@@ -264,9 +308,17 @@
       "h": "21673ab4c485",
       "t": "SVG-Edit에서는 텍스트의 각 부분을 따로 서식 지정해야 합니다."
     },
+    "rev:svgedit:note:several-artboards-in-one-file": {
+      "h": "b57d2510bcac",
+      "t": "Illustrator에서는 한 파일에 여러 아트보드를 사용할 수 있습니다. SVG-Edit은 한 번에 하나의 캔버스에서 작업합니다."
+    },
+    "rev:svgedit:note:export-artwork": {
+      "h": "f7a692a65bf5",
+      "t": "SVG-Edit은 SVG를 저장하고 PNG나 평면 PDF로 내보냅니다. Illustrator는 SVG와 PDF로 내보낼 수 있습니다. Illustrator에서 PNG 내보내기는 확인하지 못했습니다."
+    },
     "rev:svgedit:note:see-each-ink-before-printing": {
-      "h": "ea21723e3f19",
-      "t": "별색이라고 하는 미리 혼합된 잉크를 사용할 때 유용하며, 잘못된 잉크로 인쇄될 텍스트를 찾아내는 데도 도움이 됩니다."
+      "h": "b971a8e2320c",
+      "t": "Illustrator에서는 별색 같은 개별 인쇄 잉크를 미리 볼 수 있습니다. SVG-Edit에는 잉크 분판 미리보기가 없습니다."
     },
     "rev:svgedit:note:pdf-x-files-for-printers": {
       "h": "60ca3a3aed61",
