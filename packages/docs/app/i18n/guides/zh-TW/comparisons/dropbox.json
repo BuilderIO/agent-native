@@ -5,8 +5,8 @@
       "t": "**免費應用程式能取代 Dropbox，同時保留分享連結和線上副本嗎？** 使用 Syncthing 時，電腦會彼此直接傳送檔案，而且兩台電腦都必須同時上線。"
     },
     "alt:dropbox:overview": {
-      "h": "7cff3a0b7a54",
-      "t": "**筆記型電腦關機時，你的照片在哪裡？** Dropbox 在你上傳後保留線上副本。Nextcloud 在你的伺服器上保留一份，在家裡或託管公司那裡。Syncthing 文件表示你的裝置彼此交換檔案，所以關機前另一台裝置需要有副本。"
+      "h": "b6464aff823a",
+      "t": "**筆電關機時，你的照片會放在哪裡？**上傳後，Dropbox 會保留一份線上副本。Nextcloud 會在你自己的伺服器上保留一份，可以放在家裡或託管公司的伺服器上。Syncthing 會直接在你的裝置間傳送變更，因此關機前需要先讓另一台裝置取得副本。"
     },
     "alt:dropbox:orig.intro": {
       "h": "d16cc973b72d",
@@ -129,8 +129,8 @@
       "t": "Dropbox 談離線存取"
     },
     "alt:dropbox:app:nextcloud.intro": {
-      "h": "c83c12a68efd",
-      "t": "Nextcloud 是免費開源軟體，給你自己的線上儲存，有電腦和手機應用程式。伺服器你自己跑，或付公司跑。"
+      "h": "db64442c1841",
+      "t": "**Nextcloud 是免費的開源軟體，讓你自行管理線上儲存空間**，並提供電腦和手機應用程式。你可以自己架設伺服器，或付費請公司代管。"
     },
     "alt:dropbox:app:nextcloud.slides[0].alt": {
       "h": "983c2886ef18",
@@ -173,8 +173,8 @@
       "t": "**設定它比 Dropbox 多工。** 有人得裝伺服器、保持更新並備份。那個人是你，或你付費的託管公司。"
     },
     "alt:dropbox:app:nextcloud.rev.bad[2]": {
-      "h": "150db88b261b",
-      "t": "**Android 雙向同步還沒完成。** Nextcloud 手冊表示它的 Android 應用程式還無法完整雙向保持資料夾一致。"
+      "h": "6e0edc5a69f0",
+      "t": "**Android 的雙向同步功能尚未完成。**Nextcloud 表示，其 Android 應用程式目前還無法完整維持資料夾雙向同步。"
     },
     "alt:dropbox:app:nextcloud.rev.qa[0].q": {
       "h": "ad4d36dabdea",
@@ -221,8 +221,8 @@
       "t": "Nextcloud 談版本控制"
     },
     "alt:dropbox:app:syncthing.intro": {
-      "h": "dae8eb741103",
-      "t": "Syncthing 是免費開源應用程式，能在你選的裝置上保持資料夾同步。"
+      "h": "3ea4d840e082",
+      "t": "**Syncthing 是免費的開源應用程式**，能讓你選擇的裝置同步資料夾。"
     },
     "alt:dropbox:app:syncthing.good": {
       "h": "701734c360af",
@@ -313,8 +313,8 @@
       "t": "Syncthing 能取代備份嗎？"
     },
     "alt:dropbox:app:syncthing.rev.qa[1].a": {
-      "h": "c993cbbbb8d8",
-      "t": "**不能，而且操作失誤可能會同步傳開。****刪除的檔案可能會從其他裝置一併移除**；除非您為每個資料夾啟用檔案版本控制，否則就沒有類似 Dropbox 的 30 天復原功能。也請另外保留一份備份。"
+      "h": "f8223b73e2cc",
+      "t": "**不行，而且錯誤可能會同步到其他裝置：刪除的檔案可能也會從其他裝置移除。**除非你為每個資料夾啟用檔案版本管理，否則沒有類似 Dropbox「30 天內還原」的功能。也請另外保留備份。"
     },
     "alt:dropbox:app:syncthing.rev.qa[1].sources[0]": {
       "h": "ae2fabfc9216",
@@ -329,8 +329,8 @@
       "t": "同步到哪裡有多少控制？"
     },
     "alt:dropbox:app:syncthing.rev.qa[2].a": {
-      "h": "4e66da232e95",
-      "t": "**功能不少，可逐個資料夾設定。**您可以選擇每個資料夾要同步到哪些裝置，並使用 .stignore 檔案略過資料夾內的特定檔案。設為僅接收的資料夾會接收更新，但不會把您的編輯內容傳回去。在同一台 Mac 上執行兩份 Syncthing，我們的新草稿在 11 秒後仍未出現在另一份 Syncthing 中。它無法像 Dropbox 的僅限線上檔案那樣，讓您先在 Finder 看到檔案，等開啟時才下載。"
+      "h": "b5245539afd0",
+      "t": "**資料夾可以有很多種設定。**你可以選擇每個資料夾要同步到哪些裝置，也可以用 .stignore 檔案略過資料夾內的檔案。唯讀接收資料夾會接收更新，但不會把你的編輯內容傳回去。**在一台 Mac 上新增的草稿，11 秒後在同一台 Mac 上的另一份副本中仍然找不到。**你無法像 Dropbox 的僅限線上檔案那樣，在 Finder 中看到檔案，並等到開啟時才下載。"
     },
     "alt:dropbox:app:syncthing.rev.qa[2].sources[0]": {
       "h": "66b21927ef59",
@@ -341,8 +341,8 @@
       "t": "Dropbox 談僅線上檔案"
     },
     "alt:dropbox:app:google-drive.intro": {
-      "h": "e93560b27cba",
-      "t": "Google Drive 是 Google 的線上檔案儲存空間，與 Gmail 和 Google 相簿共用同一個 Google 帳戶。我們上傳的檔案下載回來後都沒有變動，包括子資料夾中的檔案。"
+      "h": "b9e64a19a359",
+      "t": "**Google Drive 是 Google 的線上檔案儲存空間**，與 Gmail 和 Google Photos 使用同一個 Google 帳戶。上傳的檔案下載回來後都沒有變動，包括子資料夾中的檔案。"
     },
     "alt:dropbox:app:google-drive.rev.intro": {
       "h": "872f73a49671",
@@ -429,8 +429,8 @@
       "t": "Nextcloud 談公開連結分享"
     },
     "alt:dropbox:compat.table.takeaway": {
-      "h": "6efee05e9e40",
-      "t": "它們都取代不了獨立備份，搬家同一天就設一份。"
+      "h": "65db4efde8b5",
+      "t": "**這些服務都不能取代獨立備份，**所以搬移檔案的當天就把備份設定好。"
     },
     "alt:dropbox:compat.table.col[0]": {
       "h": "58854684dff0",
@@ -477,8 +477,8 @@
       "t": "垃圾桶與版本"
     },
     "alt:dropbox:compat.table.row[2].c[2]": {
-      "h": "2f153c2a7a04",
-      "t": "你在家跑伺服器或付託管公司。公開連結不用帳戶。Nextcloud 手冊表示 Android 雙向同步還無法完整保持資料夾一致。"
+      "h": "4142dc5a1e69",
+      "t": "你可以在家自行架設伺服器，或付費請託管公司代管。公開連結不需要帳戶。Nextcloud 表示，Android 的雙向同步目前還無法完整維持資料夾同步。"
     },
     "alt:dropbox:compat.table.row[3].c[0]": {
       "h": "2afc7a33b385",
@@ -489,8 +489,8 @@
       "t": "垃圾桶 30 天"
     },
     "alt:dropbox:compat.table.row[3].c[2]": {
-      "h": "dd61197b1d1a",
-      "t": "串流檔案若由您擁有，仍會計入 Google 儲存空間。刪除的檔案會在垃圾桶保留 30 天，之後就會永久刪除。請在期限內從垃圾桶還原。我們將測試資料夾下載成 ZIP 後，全部 17 個檔案的名稱、位置和內容都完整保留。"
+      "h": "cd15cb4549de",
+      "t": "如果檔案由你擁有，串流檔案仍會佔用你的 Google 儲存空間。刪除的檔案會在垃圾桶保留 30 天，之後就會永久刪除。請在期限內從垃圾桶還原。**下載的 ZIP 中，全部 17 個檔案都保留了原本的名稱、位置和內容。**"
     },
     "orig:dropbox:plans": {
       "h": "6330249a3be0",

@@ -225,20 +225,20 @@
       "t": "**A los usuarios de Excel les resultarán familiares la cinta, la barra de fórmulas y las pestañas de las hojas.** La versión que instala Get se ejecuta localmente y descarga una copia al guardar."
     },
     "alt:excel:app:gridcraft.rev.good[0]": {
-      "h": "30c6d39e3bc5",
-      "t": "**Va mucho más allá de lo básico.** Nuestra PivotTable en la app para Mac de GridCraft coincidió con los totales de Excel. La documentación de GridCraft también enumera Flash Fill y Forecast Sheet."
+      "h": "3e145777bacd",
+      "t": "**Puedes resumir las ventas por región o por mes.** Nuestra tabla dinámica en GridCraft para Mac coincidió con los totales de Excel. GridCraft también incluye Relleno rápido y Hoja de previsión."
     },
     "alt:excel:app:gridcraft.rev.good[1]": {
       "h": "191954397f3d",
       "t": "**Puedes añadir lo que falte.** Elige un mod ya hecho o describe un cambio y haz que un agente lo cree."
     },
     "alt:excel:app:gridcraft.rev.bad[0]": {
-      "h": "251757a471d8",
-      "t": "**Comprueba las imágenes y los campos de tabla dinámica en Excel.** La mayoría de los archivos no superó nuestro proceso de ida y vuelta, y una persona vio un aviso de reparación en un libro con imágenes."
+      "h": "7fa84a2923b4",
+      "t": "**Comprueba las imágenes y los campos de las tablas dinámicas en Excel.** Los 20 libros conservaron nuestra edición, pero solo seis se veían bien en ambas apps. Un usuario vio un aviso de reparación en un libro con imágenes."
     },
     "alt:excel:app:gridcraft.rev.bad[1]": {
-      "h": "5389fd269812",
-      "t": "**Algunos errores notificados pueden hacerte perder trabajo.** Eliminar filas con un filtro activo también elimina las ocultas, así que quita el filtro primero. Una persona perdió trabajo cuando GridCraft se cerró sin pedir guardar."
+      "h": "616b88f02b0c",
+      "t": "**Quita el filtro antes de eliminar filas.** De lo contrario, también puedes perder las filas ocultas. Un usuario también perdió trabajo cuando GridCraft se cerró sin preguntar si quería guardar."
     },
     "alt:excel:app:gridcraft.rev.bad[2]": {
       "h": "e25b3c24c21d",
@@ -405,8 +405,8 @@
       "t": "¿Qué tan parecidos son los gráficos de GenOffice Sheets a los de Excel?"
     },
     "alt:excel:app:genoffice.rev.qa[1].a": {
-      "h": "7b00661a306e",
-      "t": "Los gráficos cotidianos se guardan como gráficos de Excel reales. Su documentación dice que no coincidirán exactamente con Excel y que en pantalla pueden faltar ejes secundarios, líneas de tendencia y efectos 3D. Un gráfico de Pareto se quedó en blanco en nuestra prueba."
+      "h": "178db0b342b3",
+      "t": "**Puedes editar gráficos normales en Excel.** Su aspecto puede cambiar en GenOffice Sheets, donde quizá falte un segundo eje, una línea de tendencia o un efecto 3D. Nuestro gráfico de Pareto apareció en blanco."
     },
     "alt:excel:app:genoffice.rev.qa[1].sources[0]": {
       "h": "6f03617dcb22",

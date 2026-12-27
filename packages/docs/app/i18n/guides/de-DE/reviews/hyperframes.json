@@ -399,6 +399,10 @@
     "gr:reviews/hyperframes:HyperFrames:Performance.st": {
       "h": "51e3a01219f2",
       "t": "Nicht getestet"
+    },
+    "rev:hyperframes:note:keyframes": {
+      "h": "061fa94db4cd",
+      "t": "Beide können Position, Skalierung, Drehung und Deckkraft mit Keyframes versehen."
     }
   }
 }

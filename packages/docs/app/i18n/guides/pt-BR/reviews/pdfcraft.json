@@ -9,8 +9,8 @@
       "t": "Testado em dezembro de 2026 · PdfCraft 0.23.2 para Mac, sua ferramenta de linha de comando e sua edição web"
     },
     "rev:pdfcraft:choice": {
-      "h": "01b692a07a81",
-      "t": "Um editor de PDF gratuito que lembra o Acrobat"
+      "h": "f98efc0e80dd",
+      "t": "Uma alternativa gratuita ao Adobe Acrobat para editar PDFs"
     },
     "rev:pdfcraft:reason": {
       "h": "7013e9bf3a5f",
@@ -69,8 +69,8 @@
       "t": "**Trabalhe offline sem uma conta.** O aplicativo para desktop funciona no Mac, Windows e Linux, e seus criadores dizem que ele não coleta dados de uso."
     },
     "rev:pdfcraft:v.good[3]": {
-      "h": "51b489c92cee",
-      "t": "**Ao salvar, o original fica intacto aqui.** Procure a cópia editada em Downloads."
+      "h": "9f49f7f06f43",
+      "t": "**O editor web salva uma cópia.** Procure o PDF editado em Downloads. O original permanece onde você o deixou."
     },
     "rev:pdfcraft:v.bad[0]": {
       "h": "d469ddca5b66",
@@ -97,40 +97,40 @@
       "t": "Páginas de um guia de viagem no PdfCraft, com ferramentas à esquerda e uma página selecionada entre miniaturas no centro"
     },
     "rev:pdfcraft:slides[0].alt": {
-      "h": "021490284b6d",
-      "t": "Visualização Organize pages do PdfCraft com um PDF fictício de três páginas. Clicar no botão de girar abaixo da página dois a gira no sentido horário em quatro quartos de volta, até retornar à posição vertical."
+      "h": "9998b5e8c7fc",
+      "t": "Earth at Night da NASA aberto no PdfCraft, com uma lista de ferramentas à esquerda, páginas duplas no meio e marcadores à direita"
     },
     "rev:pdfcraft:slides[0].clip.alt": {
       "h": "021490284b6d",
       "t": "Visualização Organize pages do PdfCraft com um PDF fictício de três páginas. Clicar no botão de girar abaixo da página dois a gira no sentido horário em quatro quartos de volta, até retornar à posição vertical."
     },
     "rev:pdfcraft:slides[1].alt": {
-      "h": "6454c9a4c2ff",
-      "t": "Visualização Organize pages do PdfCraft com um PDF fictício de duas páginas. Clicar na miniatura da página 2 a seleciona e altera Pages selected de 1 para 2; depois, clicar na página 1 seleciona essa página novamente."
+      "h": "021490284b6d",
+      "t": "Visualização Organize pages do PdfCraft com um PDF fictício de três páginas. Clicar no botão de girar abaixo da página dois a gira no sentido horário por quatro quartos de volta até voltar à posição vertical."
     },
     "rev:pdfcraft:slides[1].clip.alt": {
-      "h": "6454c9a4c2ff",
-      "t": "Visualização Organize pages do PdfCraft com um PDF fictício de duas páginas. Clicar na miniatura da página 2 a seleciona e altera Pages selected de 1 para 2; depois, clicar na página 1 seleciona essa página novamente."
+      "h": "021490284b6d",
+      "t": "Visualização Organize pages do PdfCraft com um PDF fictício de três páginas. Clicar no botão de girar abaixo da página dois a gira no sentido horário por quatro quartos de volta até voltar à posição vertical."
     },
     "rev:pdfcraft:slides[2].alt": {
-      "h": "4636059a8485",
-      "t": "Visualização de correção de texto do PdfCraft com uma página fictícia que é apenas uma imagem. Ao executar o OCR, a linha Harbor ferry at nine é reconhecida, e uma caixa é desenhada ao redor de cada uma das quatro palavras."
+      "h": "6454c9a4c2ff",
+      "t": "Visualização Organize pages do PdfCraft com um PDF fictício de duas páginas. Clicar na miniatura da página 2 a seleciona e altera Pages selected de 1 para 2; depois, clicar na página 1 seleciona essa página novamente."
     },
     "rev:pdfcraft:slides[2].caption": {
       "h": "0f07397b7d54",
       "t": "A página é fictícia."
     },
     "rev:pdfcraft:slides[2].clip.alt": {
-      "h": "4636059a8485",
-      "t": "Visualização de correção de texto do PdfCraft com uma página fictícia que é apenas uma imagem. Ao executar o OCR, a linha Harbor ferry at nine é reconhecida, e uma caixa é desenhada ao redor de cada uma das quatro palavras."
+      "h": "6454c9a4c2ff",
+      "t": "Visualização Organize pages do PdfCraft com um PDF fictício de duas páginas. Clicar na miniatura da página 2 a seleciona e altera Pages selected de 1 para 2; depois, clicar na página 1 seleciona essa página novamente."
     },
     "rev:pdfcraft:slides[2].clip.caption": {
       "h": "0f07397b7d54",
       "t": "A página é fictícia."
     },
     "rev:pdfcraft:slides[3].alt": {
-      "h": "9998b5e8c7fc",
-      "t": "Earth at Night, da NASA, aberto no PdfCraft, com uma lista de ferramentas à esquerda, páginas duplas no centro e marcadores à direita"
+      "h": "4636059a8485",
+      "t": "Visualização de correção de texto do PdfCraft com uma página fictícia que é apenas uma imagem. Executar o OCR lê a linha Harbor ferry at nine e desenha uma caixa ao redor de cada uma das quatro palavras."
     },
     "rev:pdfcraft:slides[3].credit.text": {
       "h": "06552eff6885",
@@ -225,8 +225,8 @@
       "t": "10 de 23 pareciam corretos"
     },
     "rev:pdfcraft:compat.table.row[0].c[1]": {
-      "h": "c3f1e4510036",
-      "t": "Os 23 PDFs mantiveram a primeira página girada e a segunda removida. Em 91 de 886 páginas, 10 arquivos pareciam corretos, seis apresentaram diferenças e sete tiveram resultados inconclusivos."
+      "h": "5b43e510ab1e",
+      "t": "Todos os 23 PDFs mantiveram a primeira página girada e a segunda página removida. Verificamos 91 de 886 páginas. Seis arquivos mostraram diferenças e sete ficaram perto demais para decidir."
     },
     "rev:pdfcraft:compat.table.row[1].c[0]": {
       "h": "d9c19d970804",
@@ -249,8 +249,8 @@
       "t": "O PdfCraft consegue combinar, dividir e reorganizar páginas?"
     },
     "rev:pdfcraft:story:pages.body": {
-      "h": "83e172ecdf02",
-      "t": "**Você pode identificar as páginas que precisam ser movidas na visualização de miniaturas.** Todas as cópias salvas aqui mantiveram a rotação e a exclusão, mas algumas ficaram diferentes e, em outros casos, não deu para saber ao certo.\n\nO avaliador do XDA chama Organize pages de “provavelmente uma das ferramentas que mais uso”.\n\nPara trabalhar com vários arquivos pela linha de comando, a combinação de arquivos cria um marcador para cada documento, com os marcadores originais abaixo dele. Depois de dividir um livro, as páginas pareciam iguais, mas um título desapareceu do texto pesquisável e um hífen mudou.\n\nExperimente pesquisar um título e copiar um trecho antes de distribuir os capítulos."
+      "h": "1d65ccb02601",
+      "t": "**A visualização em miniaturas facilita identificar uma página fora de ordem.** Todas as cópias da web mantiveram a rotação e a exclusão de páginas, embora algumas páginas tenham ficado diferentes.\n\nQuando você combina arquivos pela linha de comando, cada um recebe um marcador com seus marcadores originais abaixo dele. Quando dividimos um livro, as páginas pareciam iguais, mas um título desapareceu do texto pesquisável e um hífen mudou.\n\nPesquise um título e copie um trecho antes de distribuir os capítulos."
     },
     "rev:pdfcraft:story:pages.img[0].alt": {
       "h": "7b65abc66796",
@@ -261,16 +261,16 @@
       "t": "A tela Organizar páginas do Acrobat Pro, com miniaturas do mesmo livro e uma página selecionada"
     },
     "rev:pdfcraft:story:pages.credit[0]": {
-      "h": "5ec7049ca8a3",
-      "t": "Análise do PdfCraft pela XDA"
+      "h": "b245d9910006",
+      "t": "PdfCraft ao organizar páginas"
     },
     "rev:pdfcraft:story:pages.credit[1]": {
       "h": "a137f17a19a0",
       "t": " · "
     },
     "rev:pdfcraft:story:pages.credit[2]": {
-      "h": "b245d9910006",
-      "t": "PdfCraft sobre organização de páginas"
+      "h": "06552eff6885",
+      "t": "NASA"
     },
     "rev:pdfcraft:story:pages.credit[3]": {
       "h": "a137f17a19a0",
@@ -285,8 +285,8 @@
       "t": "O PdfCraft pode preencher e assinar um formulário?"
     },
     "rev:pdfcraft:story:forms.body": {
-      "h": "814a8809187d",
-      "t": "**Os formulários comuns funcionaram, mas confira a cópia no leitor do destinatário.** O MuPDF exibiu as respostas nos três formulários preenchidos pela linha de comando. Não os conferimos no Acrobat.\n\nO PdfCraft avisa que há suporte limitado para alguns formulários governamentais mais antigos. Você pode digitar uma assinatura e uma data, mas não pode adicionar um registro de data e hora confiável para confirmar quando assinou."
+      "h": "f6c3603b2521",
+      "t": "**Verifique o formulário salvo no leitor que o destinatário usa.** Nossas respostas ficaram visíveis no MuPDF, mas não as verificamos no Acrobat. O PdfCraft alerta que alguns formulários governamentais mais antigos têm suporte limitado.\n\nVocê pode digitar uma assinatura e data, como mostrado aqui. Não é possível adicionar um carimbo de data/hora confiável para provar quando você assinou."
     },
     "rev:pdfcraft:story:forms.img[0].alt": {
       "h": "5724f9b03b61",
@@ -305,8 +305,8 @@
       "t": "O PdfCraft pode editar o texto de um PDF?"
     },
     "rev:pdfcraft:story:edit-text.body": {
-      "h": "097f28868146",
-      "t": "**Se você tiver o documento original, edite-o nele e crie um novo PDF.** Uma alteração de uma palavra pela linha de comando deslocou os marcadores e recuos em uma página, embora a fonte tenha permanecido igual.\n\nNo Mac, caixas indicam o texto que você pode editar. O PdfCraft usa apenas fontes com licenças abertas instaladas no computador, então o texto substituído pode ter uma aparência diferente."
+      "h": "f1282021b785",
+      "t": "**Se você tiver o documento original, edite-o lá e gere um novo PDF.** Alterar uma única palavra deslocou marcadores e recuos em uma página, mesmo com a fonte permanecendo a mesma.\n\nNo Mac, caixas marcam o texto que você pode editar. O PdfCraft usa apenas fontes de licença aberta instaladas no seu computador, portanto a substituição pode parecer diferente."
     },
     "rev:pdfcraft:story:edit-text.img[0].alt": {
       "h": "ca8eb72e99b9",
@@ -473,8 +473,8 @@
       "t": "GitHub, 2026"
     },
     "rev:pdfcraft:note:sign-documents": {
-      "h": "3ab84350d519",
-      "t": "O PdfCraft oferece suporte a assinaturas digitadas e com certificado pela linha de comando no Mac. Seus criadores também mencionam assinaturas desenhadas."
+      "h": "b2dcbf885f94",
+      "t": "O PdfCraft oferece suporte a assinaturas digitadas e por certificado pela linha de comando no Mac. Seus criadores também listam assinaturas desenhadas. Não conseguimos assinar o PDF no Acrobat Pro porque criar uma ID digital exigia uma senha, que não inserimos."
     },
     "orig:acrobat:plans": {
       "h": "f099735d2c81",
@@ -563,6 +563,74 @@
     "orig:acrobat:st:redacting-a-page-with-a-photo.credit[2]": {
       "h": "f624ec9eb981",
       "t": "A issue aberta do PdfCraft sobre imagens"
+    },
+    "rev:pdfcraft:note:fill-forms": {
+      "h": "cefc18710e6f",
+      "t": "A ferramenta de linha de comando do PdfCraft manteve as respostas em três formulários comuns. Ela oferece suporte apenas parcial a um tipo de formulário mais antigo usado por alguns governos. No Acrobat Pro, o texto, a caixa de seleção e a seleção de lista em um formulário permaneceram editáveis após salvar e reabrir."
+    },
+    "rev:pdfcraft:note:edit-text": {
+      "h": "820f24996fe9",
+      "t": "A ferramenta de linha de comando do PdfCraft substituiu uma palavra, mas marcadores e recuos se deslocaram em uma página. Ela se recusou a editar um arquivo assinado. Seus criadores alertam que a edição de texto é limitada. No Acrobat Pro, uma alteração de uma palavra manteve as mesmas quebras de linha após reabrir. Não testamos colunas, tabelas ou digitalizações."
+    },
+    "rev:pdfcraft:note:review-comments": {
+      "h": "f47430769771",
+      "t": "Uma anotação e um destaque adicionados com a ferramenta de linha de comando do PdfCraft apareceram em outro leitor de PDF."
+    },
+    "rev:pdfcraft:note:organize-pages": {
+      "h": "8ad6486fb29b",
+      "t": "O PdfCraft aplica as alterações de página quando você salva. O editor web baixa uma cópia. A ferramenta de linha de comando sobrescreve o original, a menos que você informe um novo nome de arquivo."
+    },
+    "rev:pdfcraft:note:combine-pdfs": {
+      "h": "97c840dbaa9b",
+      "t": "A ferramenta de linha de comando do PdfCraft deu a cada arquivo seu próprio marcador e manteve os marcadores originais abaixo dele."
+    },
+    "rev:pdfcraft:note:searchable-scans": {
+      "h": "c0e24fc720f8",
+      "t": "O PdfCraft consegue ler um PDF ou vários PDFs selecionados no seu computador."
+    },
+    "rev:pdfcraft:note:word-export": {
+      "h": "36e3bcd04b5a",
+      "t": "Espere precisar reparar o layout no Word após exportar do PdfCraft. Em uma exportação simples de duas páginas do Acrobat Pro, o texto permaneceu editável e as quebras de linha e a lista numerada sobreviveram. O título em negrito foi para o cabeçalho da página com numeração automática. O documento não tinha colunas, tabelas, imagens ou digitalizações."
+    },
+    "rev:pdfcraft:note:direct-scanning": {
+      "h": "f1eb4e54e686",
+      "t": "Digitalize primeiro em um aplicativo separado e depois abra o PDF no PdfCraft."
+    },
+    "rev:pdfcraft:note:ocr-corrections": {
+      "h": "a3ed9990147e",
+      "t": "O Acrobat sinaliza palavras sobre as quais tem dúvida. O PdfCraft as destaca apenas se você instalar o Tesseract, um leitor de texto gratuito."
+    },
+    "rev:pdfcraft:note:compare-versions": {
+      "h": "d1f6fc1f0d19",
+      "t": "O PdfCraft mostra ambas as versões lado a lado, mas agrupa alterações em imagens, comentários e formatação."
+    },
+    "rev:pdfcraft:note:accented-text-recognition": {
+      "h": "4faefec9e133",
+      "t": "O leitor integrado do PdfCraft perde acentos, então confira nomes como José. Instalar o Tesseract, um leitor de texto gratuito, adiciona mais idiomas."
+    },
+    "rev:pdfcraft:note:permanent-redaction": {
+      "h": "b3387ae161b3",
+      "t": "Evite o PdfCraft para digitalizações, fotos e detalhes sensíveis. A palavra visível desapareceu, mas o aplicativo para Mac também excluiu a foto atrás dela. A ferramenta de linha de comando deixou a palavra em descrições ocultas da imagem. O Acrobat manteve a foto. Com a limpeza ativada, ele removeu a palavra oculta, mas transformou a maioria das páginas em imagens sem texto selecionável. Com a limpeza desativada, a palavra oculta permaneceu."
+    },
+    "rev:pdfcraft:note:trusted-timestamps": {
+      "h": "a7d10919ffe7",
+      "t": "O PdfCraft não consegue consultar um servidor de carimbo de data/hora para verificar quando você assinou."
+    },
+    "rev:pdfcraft:slides[0].credit.text": {
+      "h": "06552eff6885",
+      "t": "NASA"
+    },
+    "rev:pdfcraft:slides[3].caption": {
+      "h": "0f07397b7d54",
+      "t": "A página é fictícia."
+    },
+    "rev:pdfcraft:slides[3].clip.alt": {
+      "h": "4636059a8485",
+      "t": "Visualização de correção de texto do PdfCraft com uma página fictícia que é apenas uma imagem. Executar o OCR lê a linha Harbor ferry at nine e desenha uma caixa ao redor de cada uma das quatro palavras."
+    },
+    "rev:pdfcraft:slides[3].clip.caption": {
+      "h": "0f07397b7d54",
+      "t": "A página é fictícia."
     }
   }
 }

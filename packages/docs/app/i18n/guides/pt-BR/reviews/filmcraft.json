@@ -21,12 +21,12 @@
       "t": "O que vai parecer familiar no Premiere Pro?"
     },
     "rev:filmcraft:body": {
-      "h": "b678ac2e781e",
-      "t": "**Seus hábitos básicos de edição continuam valendo.** O clipe original e sua edição ficam lado a lado, acima da linha do tempo, como no Premiere, e as teclas usadas para aparar, como Q e W, são as mesmas."
+      "h": "6b7903f64d6c",
+      "t": "**Seus hábitos básicos de edição continuam valendo.** O clipe de origem e a edição ficam lado a lado acima da linha do tempo, como no Premiere, e as teclas usadas para cortar, como Q e W, são as mesmas. As configurações de efeito de um clipe abrem em uma aba ao lado da origem, como mostrado aqui.\n\n**Você encontra uma cena rapidinho.** No app para Mac, pular para outro momento em uma edição HD levou menos de um décimo de segundo. Ainda não medimos o tempo de instalação da versão web Get."
     },
     "rev:filmcraft:result": {
-      "h": "777f5e57e55e",
-      "t": "**Reserve time to retry a 4K export.** FilmCraft parou duas vezes enquanto trabalhávamos com clipes em 4K: uma ao avançarmos pela linha do tempo e outra no fim de uma exportação, que não gerou arquivo.\n\nAs duas deram certo na segunda tentativa, mas não comece sua única exportação pouco antes do prazo."
+      "h": "81ee074ff09e",
+      "t": "**Reserve tempo para tentar exportar em 4K de novo.** O FilmCraft parou duas vezes enquanto trabalhávamos com clipes em 4K: uma ao avançar pela linha do tempo e outra no fim de uma exportação, que não gerou arquivo. Funcionou na tentativa seguinte nos dois casos, mas não deixe sua única exportação para pouco antes do prazo."
     },
     "rev:filmcraft:snag": {
       "h": "b08cdd5f8b4e",
@@ -81,28 +81,28 @@
       "t": "Área de edição do FilmCraft com o filme de viagem pela Noruega Ártica na linha do tempo"
     },
     "rev:filmcraft:slides[0].alt": {
-      "h": "07e19a6aa281",
-      "t": "Controles de cor do FilmCraft ajustando a cor de um clipe fictício de balsa."
+      "h": "5177af3cbfb4",
+      "t": "FilmCraft com as configurações de movimento de um clipe ao lado do filme de viagem pela região ártica da Noruega, acima das imagens e da linha do tempo"
     },
     "rev:filmcraft:slides[0].clip.alt": {
       "h": "07e19a6aa281",
       "t": "Controles de cor do FilmCraft ajustando a cor de um clipe fictício de balsa."
     },
     "rev:filmcraft:slides[1].alt": {
-      "h": "3e57a138fa6b",
-      "t": "FilmCraft com as ferramentas de cor ao lado de uma cachoeira congelada"
+      "h": "fcaa9982435d",
+      "t": "Área de trabalho Color Grading do FilmCraft ajustando Basic Correction Temperature (-55.2) no clipe de paisagem montanhosa Dawn.mp4, ao lado dos medidores RGB Parade em tempo real."
     },
     "rev:filmcraft:slides[1].credit.text": {
       "h": "4af16dbcf78f",
       "t": "anotherview"
     },
     "rev:filmcraft:slides[2].alt": {
-      "h": "85349a30a4f4",
-      "t": "FilmCraft com legendas em uma cena de Tears of Steel"
+      "h": "3e57a138fa6b",
+      "t": "FilmCraft com as ferramentas de cor ao lado de uma cachoeira congelada"
     },
     "rev:filmcraft:slides[2].credit.text": {
-      "h": "1e549c5316aa",
-      "t": "(CC) Blender Foundation"
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
     },
     "rev:filmcraft:method[0][0]": {
       "h": "9fa0c8e11e5c",
@@ -181,8 +181,8 @@
       "t": "Posso levar meus projetos do Premiere Pro comigo?"
     },
     "rev:filmcraft:compat.body": {
-      "h": "b31e474d7b62",
-      "t": "**Confira onde cada plano substituto começa.** O comando From Bin do FilmCraft pode iniciar um clipe do começo, em vez do ponto do corte. O Match Frame acerta quando você define a posição.\n\n**Salve um vídeo de referência junto com os arquivos originais.** Um título desapareceu quando o FilmCraft salvou uma edição como XML do Final Cut Pro 7 ou AAF e a abriu novamente.\n\nO XML manteve os cortes, as dissoluções, a alteração de velocidade, o zoom, o nível da música e os ajustes básicos de cor. O AAF também perdeu a alteração de velocidade, o zoom e os ajustes de cor.\n\n**Confira títulos, transições e cores se estiver migrando do Kdenlive.** No único filme que testamos, o vídeo e a música foram importados, mas os títulos sumiram e três transições viraram dissoluções.\n\nO Kdenlive já havia deixado de fora os ajustes de cor."
+      "h": "7cf3ca97cf05",
+      "t": "**Confira onde começa cada clipe substituto.** O comando From Bin do FilmCraft pode iniciar um clipe no começo, em vez de no ponto do corte. O Match Frame acerta a posição depois que você a define.\n\n**Salve um vídeo de referência junto com as imagens originais.** Um título desapareceu quando o FilmCraft salvou uma edição como Final Cut Pro 7 XML ou AAF e a abriu novamente. O XML manteve os cortes, as dissoluções, a mudança de velocidade, o zoom, o volume da música e os ajustes básicos de cor. O AAF também perdeu a mudança de velocidade, o zoom e os ajustes de cor.\n\n**Confira os títulos, as transições e as cores se estiver migrando do Kdenlive.** No único filme que testamos, as imagens e a música foram mantidas, mas os títulos sumiram e três transições viraram fusões. O Kdenlive já tinha deixado de fora os ajustes de cor."
     },
     "rev:filmcraft:compat.evidence": {
       "h": "f45c18b9eaf6",
@@ -281,8 +281,8 @@
       "t": "O FilmCraft consegue legendar uma entrevista?"
     },
     "rev:filmcraft:story:captions.body": {
-      "h": "5224c3f5b3a8",
-      "t": "**Sim, mas você precisa fornecer o texto.** Digite-o ou importe um arquivo SRT.\n\nO Premiere Pro pode transcrever a entrevista, o que evita bastante digitação em um vídeo longo. Ainda precisamos corrigir algumas palavras.\n\nSuas correções e a sincronização delas são mantidas em um arquivo SRT separado.\n\n**Confira a configuração das legendas depois de mudar de formato.** Ela pode voltar para None enquanto a prévia ainda mostra o texto."
+      "h": "2fe205651f49",
+      "t": "**Sim, mas você precisa fornecer o texto.** Digite-o ou importe um arquivo SRT. Depois, você pode salvar as correções e a sincronização em um novo arquivo.\n\nO Premiere Pro pode transcrever a entrevista, o que economiza bastante digitação em uma entrevista longa. Ainda precisamos corrigir algumas palavras.\n\n**Confira a configuração das legendas depois de mudar de formato.** Ela pode voltar para None enquanto a prévia ainda mostra o texto."
     },
     "rev:filmcraft:story:captions.img[0].alt": {
       "h": "c206ff8cb947",
@@ -607,6 +607,22 @@
     "gr:reviews/filmcraft:Premiere Pro:Performance.st": {
       "h": "51e3a01219f2",
       "t": "Não testado"
+    },
+    "rev:filmcraft:slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:filmcraft:slides[1].clip.alt": {
+      "h": "fcaa9982435d",
+      "t": "Área de trabalho Color Grading do FilmCraft ajustando Basic Correction Temperature (-55.2) no clipe de paisagem montanhosa Dawn.mp4, ao lado dos medidores RGB Parade em tempo real."
+    },
+    "rev:filmcraft:slides[3].alt": {
+      "h": "85349a30a4f4",
+      "t": "FilmCraft com legendas em uma cena de Tears of Steel"
+    },
+    "rev:filmcraft:slides[3].credit.text": {
+      "h": "1e549c5316aa",
+      "t": "(CC) Blender Foundation"
     }
   }
 }

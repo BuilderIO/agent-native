@@ -399,6 +399,50 @@
     "gr:reviews/clips:Cap:Performance.st": {
       "h": "6cd49c0652e4",
       "t": "まだテストできません"
+    },
+    "rev:clips:note:trim": {
+      "h": "6503883fbe13",
+      "t": "LoomではBusinessプランが必要です。Clipsではタイムライン上で無料でトリミングできます。"
+    },
+    "rev:clips:note:transcripts": {
+      "h": "4718234c6e5f",
+      "t": "Loomはすべてのプランで文字起こしを作成します。Clipsはまずデバイス上で文字起こしを試します。うまくいかない場合は、AIクレジットを使えます。"
+    },
+    "rev:clips:note:ai": {
+      "h": "f049e4e53768",
+      "t": "Loomの要約とチャプターにはBusiness + AIプランが必要です。ClipsではAIクレジットを使い、Builder.ioでは一部を無料で利用できます。"
+    },
+    "rev:clips:note:download": {
+      "h": "f9f0f085d651",
+      "t": "Loomの無料Starterプランにはダウンロード機能がありません。ClipsはブラウザでMP4を作成しますが、編集した動画が10分を超えるとメモリ不足になる場合があります。"
+    },
+    "rev:clips:note:join": {
+      "h": "b07162ed82c6",
+      "t": "LoomではBusinessプランが必要です。Clipsでは録画をつなげて最大2 GBの動画を作成できますが、長い動画では試していません。"
+    },
+    "rev:clips:note:cleanup": {
+      "h": "c7adcd54b4c7",
+      "t": "LoomではBusiness + AIプランが必要です。ClipsではAIアシスタントが処理するため、AIアカウントが必要です。"
+    },
+    "rev:clips:note:hide": {
+      "h": "cd39e9577639",
+      "t": "Loomでは有料プランとChrome拡張機能を使うと、録画前にウェブページの一部をぼかせます。Clipsでは録画後に枠を描いて隠す部分を指定しますが、「Burn in」を選ぶまでは何も隠れません。選ぶと元の動画は完全に削除されます。共有する前に動画全体を確認してください。"
+    },
+    "rev:clips:note:password": {
+      "h": "c52a2b06e9a0",
+      "t": "Loomでは有料プランが必要です。Clipsでは共有時に追加します。"
+    },
+    "rev:clips:note:storage": {
+      "h": "186e88017023",
+      "t": "Loomでは動画を保存してくれます。Clipsでは無料プランのあるBuilder.ioか、ご自身のストレージを接続します。"
+    },
+    "rev:clips:note:logs": {
+      "h": "d331ac432c73",
+      "t": "LoomではBusiness + AIまたはEnterpriseプランとChrome拡張機能が必要です。Clipsでは無料のChrome拡張機能が必要です。"
+    },
+    "rev:clips:note:phone": {
+      "h": "817cc209eef2",
+      "t": "LoomにはiPhoneとAndroid向けのアプリがあります。Clipsはインストールできるスマートフォンアプリが見つかりませんでした。"
     }
   }
 }

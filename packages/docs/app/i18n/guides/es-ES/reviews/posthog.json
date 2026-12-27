@@ -443,6 +443,46 @@
     "gr:reviews/posthog:Umami:Performance.st": {
       "h": "f83d298e6751",
       "t": "Sin calificación"
+    },
+    "rev:posthog:note:event-charts": {
+      "h": "367b8654bfad",
+      "t": "Amplitude y PostHog muestran en gráficos la frecuencia de un evento a lo largo del tiempo y permiten desglosarla por una propiedad. El plan gratuito de Amplitude permite guardar hasta diez gráficos."
+    },
+    "rev:posthog:note:dashboards": {
+      "h": "2fb1bca3bbfa",
+      "t": "Amplitude y PostHog permiten reunir varios gráficos en una página que puede compartir con sus compañeros. En Amplitude, los enlaces públicos para personas sin cuenta requieren el plan Startups, Growth o Enterprise."
+    },
+    "rev:posthog:note:conversion-funnels": {
+      "h": "381f1548a3c7",
+      "t": "Asegúrese de que el orden de los pasos y el intervalo de tiempo coincidan antes de comparar las tasas."
+    },
+    "rev:posthog:note:retention-windows": {
+      "h": "a282f23f707f",
+      "t": "Amplitude y PostHog tienen gráficos de retención."
+    },
+    "rev:posthog:note:export-data": {
+      "h": "9ccff5256072",
+      "t": "Amplitude y PostHog permiten exportar los datos de un gráfico como archivo CSV."
+    },
+    "rev:posthog:note:user-paths": {
+      "h": "b648f4f336ae",
+      "t": "Amplitude llama a esta función Journeys. El plan gratuito de PostHog incluye rutas básicas. Las funciones avanzadas de rutas, como agrupar páginas similares, requieren el plan de pago."
+    },
+    "rev:posthog:note:session-replay": {
+      "h": "896ce8b91572",
+      "t": "Ninguna app puede reproducir una visita anterior a la activación de la grabación."
+    },
+    "rev:posthog:note:feature-flags": {
+      "h": "e748f6df5688",
+      "t": "Amplitude y PostHog incluyen indicadores de funciones en sus planes gratuitos."
+    },
+    "rev:posthog:note:replay-masking": {
+      "h": "7f5511f36779",
+      "t": "Compruebe por separado el texto y los campos de formulario antes de grabar un formulario. PostHog y Amplitude ocultan por defecto lo que la gente escribe en los formularios, aunque el resto del texto de la página puede aparecer."
+    },
+    "rev:posthog:note:user-activity": {
+      "h": "065220b7dd90",
+      "t": "Ambas permiten abrir la ficha de una persona y ver sus eventos. Amplitude los agrupa por sesión, empezando por la más reciente. PostHog también permite buscarlos y filtrarlos."
     }
   }
 }

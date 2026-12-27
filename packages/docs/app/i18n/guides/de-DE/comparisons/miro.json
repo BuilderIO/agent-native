@@ -173,8 +173,8 @@
       "t": "**Speichern Sie eine Datei für jedes Board.** Kostenloses Excalidraw behält eine Zeichnung im Browser, und das Löschen seiner Daten kann sie auslöschen. Excalidraw führt Online-Ordner unter Plus auf."
     },
     "alt:miro:app:excalidraw.rev.bad[2]": {
-      "h": "9658df54ea8a",
-      "t": "**Tabellen brauchen einen Mod.** Excalidraw selbst führt sie auf seiner Roadmap. In der Agent-Native-Version verwandelt der Mod Tabelle einfügen kopierte Tabellenzellen in eine bearbeitbare Tabelle. Ohne ihn behalten Sie Ihre Liste von Eigentümern und Fristen anderswo."
+      "h": "abc72bf47e67",
+      "t": "**Mit dem Paste table-Mod können Sie Tabellenzellen aus einer Tabellenkalkulation in eine bearbeitbare Tabelle in Agent-Native umwandeln.** Excalidraw führt Tabellen weiterhin auf seiner Roadmap. Ohne den Mod benötigen Sie also einen anderen Ort, um Zuständige und Fristen festzuhalten."
     },
     "alt:miro:app:excalidraw.rev.q[0].text": {
       "h": "f9f1c28a823a",

@@ -149,8 +149,8 @@
       "t": "**La presentación en sí es el punto débil.** La gente ha informado de vídeo que no arranca, una barra espaciadora que deja de avanzar las diapositivas y notas privadas visibles en una pantalla compartida. Ensaya en el ordenador desde el que presentarás."
     },
     "alt:powerpoint:app:deckcraft.rev.bad[1]": {
-      "h": "1b61a6ff4c4e",
-      "t": "**Espera tener que corregir algunas diapositivas.** Cuando las presentaciones publicadas fallaron en la edición web, los fallos habituales fueron texto que saltaba a una línea extra y símbolos mostrados como cajas vacías."
+      "h": "f6df8749bc15",
+      "t": "**Comprueba los títulos y los símbolos antes de presentar.** En el editor web de DeckCraft, parte del texto saltó a una línea adicional y algunos símbolos aparecieron como cuadros vacíos."
     },
     "alt:powerpoint:app:deckcraft.rev.q[0].text": {
       "h": "c7f7d2c68726",
@@ -453,8 +453,8 @@
       "t": "Se abre, con pérdidas"
     },
     "alt:powerpoint:compat.table.row[0].c[2]": {
-      "h": "1599a3a40123",
-      "t": "En la edición web 0.20.0 de DeckCraft, 12 de 19 presentaciones se veían bien en las diapositivas que comprobamos. Al volver a PowerPoint, las 19 conservaron nuestros cambios y 18 se veían bien. Los archivos .ppt antiguos **pierden las animaciones, el sonido y el vídeo** en DeckCraft."
+      "h": "aa595b4ffd0f",
+      "t": "En el editor web de DeckCraft, 12 de 19 presentaciones se veían bien en las diapositivas que comprobamos. Al volver a PowerPoint, las 19 conservaron nuestra edición y 18 se veían bien. Los archivos .ppt antiguos **pierden las animaciones, el sonido y el vídeo** en DeckCraft."
     },
     "alt:powerpoint:compat.table.row[1].c[0]": {
       "h": "38f12553b332",

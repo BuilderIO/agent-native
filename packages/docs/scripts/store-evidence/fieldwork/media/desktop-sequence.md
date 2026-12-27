@@ -16,3 +16,13 @@ These results apply only to the signed Mac releases. Both apps used the same inp
 | FilmCraft    | Return to the first frame at full sharpness | 44.029, 39.557, 43.285, 40.571, 53.652           |
 
 Premiere Pro showed a softer first frame before it finished drawing. In three pairs where we could verify that earlier image, the correct frame was visible in about 47 ms in Premiere Pro and 43 ms in FilmCraft. The full second in the table measures the wait for final sharpness.
+
+## A later attempt on December 26, 2026
+
+This was Premiere Pro 27.0.1. Times are in PT.
+
+- 18:22:00 Documents, 18:23:30 Desktop, 18:23:35 Downloads: each refused with “Don’t Allow”.
+- 18:28:05: Premiere showed its own notice, answered with “Deny”: “Premiere Pro requires access to the following folder(s): Documents Desktop Downloads. Grant access to this application in Security & Privacy preferences, located in System Preferences”.
+- Right after it: “Premiere Pro cannot run without required permissions”.
+
+Premiere never got past its start picture, and nothing was timed in this attempt. We refused all three together, so we don’t know which single folder it needs.

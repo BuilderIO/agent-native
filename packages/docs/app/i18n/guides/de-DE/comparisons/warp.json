@@ -25,8 +25,8 @@
       "t": "**Warp bietet von den drei Apps die meisten Möglichkeiten, lange Befehle zu bearbeiten und Ergebnisse zu teilen**, entwickelt sich aber zunehmend zu einem KI-Arbeitsbereich und ist immer weniger nur ein Terminal."
     },
     "alt:warp:orig.rev.good[0]": {
-      "h": "7b3c0417653c",
-      "t": "**Sie können einen Tippfehler mit der Maus beheben.** Warps Anleitung sagt, Sie könnten in die Mitte eines langen Befehls klicken und ihn wie einen Satz bearbeiten, selbst über SSH."
+      "h": "a86db59830a2",
+      "t": "**Sie können einen Tippfehler mit der Maus korrigieren.** Laut Warp können Sie mitten in einen langen Befehl klicken und ihn wie einen Satz bearbeiten, auch über SSH."
     },
     "alt:warp:orig.rev.good[1]": {
       "h": "279ceeef9110",
@@ -125,8 +125,8 @@
       "t": "Warp über SSH"
     },
     "alt:warp:app:ghostty.intro": {
-      "h": "75b6a96457d4",
-      "t": "Ghostty ist ein kostenloses Open-Source-Terminal für Mac und Linux, das direkt zu Ihrer Shell öffnet."
+      "h": "b8b74190ed00",
+      "t": "Ghostty ist ein kostenloses Open-Source-Terminal, das **direkt in Ihrer Shell startet, ohne Konto und ohne KI-Elemente**."
     },
     "alt:warp:app:ghostty.slides[0].alt": {
       "h": "6bc431f42149",
@@ -161,8 +161,8 @@
       "t": "**Ihre eigene Eingabeaufforderung kommt zurück.** Ghostty ersetzt Ihre Eingabeaufforderung nicht, sodass sie aussieht, wie Sie sie eingerichtet haben, und die Aliase Ihrer Shell funktionieren wie zuvor."
     },
     "alt:warp:app:ghostty.rev.good[2]": {
-      "h": "9d05d0c3f403",
-      "t": "**Es gibt mehr Platz für alte Ausgabe.** Ghosttys Veröffentlichungshinweise sagen, Version 1.4 habe die Standard-Verlaufsgrenze von 10 MB auf 50 MB pro Terminal erhöht."
+      "h": "3f303a1ceafa",
+      "t": "**Ältere Ausgaben bleiben länger verfügbar.** Ghostty speichert standardmäßig 50 MB Scrollback-Verlauf pro Terminal, statt der 10 MB in früheren Versionen."
     },
     "alt:warp:app:ghostty.rev.bad[0]": {
       "h": "bfeb3b714a6f",
@@ -237,8 +237,8 @@
       "t": "Ghostty mit Ihrer Shell"
     },
     "alt:warp:app:iterm2.intro": {
-      "h": "50bb312ecd31",
-      "t": "iTerm2 ist ein kostenloses Open-Source-Terminal nur für Mac, mit anklickbaren Einstellungen und einem durchsuchbaren Befehlsverlauf."
+      "h": "6abe693d488c",
+      "t": "iTerm2 ist ein kostenloses Open-Source-Terminal für Mac mit **anklickbaren Einstellungen und durchsuchbarem Befehlsverlauf**."
     },
     "alt:warp:app:iterm2.slides[0].alt": {
       "h": "c0a1f73301ab",
@@ -261,20 +261,20 @@
       "t": "**Einstellungen, die Sie anklicken können.** Profile, Tasten, Farben und Alarme sitzen in Einstellungsfenstern, die Sie mit der Maus öffnen, anders als bei Ghostty, wo eine Änderung das Bearbeiten einer Textdatei bedeutet."
     },
     "alt:warp:app:iterm2.rev.good[1]": {
-      "h": "737a499823d0",
-      "t": "**Verlauf, der vorschlägt, und ein Befehl allein ausgewählt.** Mit Shell-Integration zeichnet iTerm2 Ihren Befehlsverlauf auf und kann Vorschläge zeigen, während Sie tippen. Klicken Sie einen Befehl an, zieht es eine Linie um Befehl und Ausgabe und beschränkt Finden, Filtern und Alles auswählen auf diesen Bereich. Ghostty kann die Ausgabe eines Befehls auswählen, hat aber keinen solchen anklickbaren Beschränkungsbereich."
+      "h": "85c8f0e796ab",
+      "t": "**Verlaufsvorschläge und Suche nach einzelnen Befehlen.** Mit Shell-Integration schlägt iTerm2 beim Tippen Befehle aus Ihrem Verlauf vor. Wenn Sie einen Befehl anklicken, werden er und seine Ausgabe markiert. Find und Filter beschränken sich dann auf diesen Abschnitt."
     },
     "alt:warp:app:iterm2.rev.good[2]": {
-      "h": "218f6d6a9b52",
-      "t": "**Optionale KI, aus, bis Sie es sagen.** iTerm2 hat einen KI-Chat, und sein Composer kann eine einfache-Englisch-Anfrage in einen vorgeschlagenen Befehl verwandeln. Beide brauchen Ihren eigenen KI-Schlüssel und Ihre Zustimmung, und der Composer-Vorschlag ist standardmäßig deaktiviert. Ghostty hat keine integrierte KI."
+      "h": "368b250f62b3",
+      "t": "**Optionale KI, standardmäßig deaktiviert.** iTerm2 bietet einen KI-Chat und einen Composer, der aus einfachem Englisch vorgeschlagene Befehle erstellt. Für beides benötigen Sie Ihren eigenen KI-Schlüssel und müssen zustimmen."
     },
     "alt:warp:app:iterm2.rev.bad[0]": {
       "h": "689466e7bbaf",
       "t": "**Nur Mac.** iTerm2 funktioniert auf Macs, sodass es keine Linux- oder Windows-Version gibt. Ghostty läuft auf Mac und Linux, und Warp läuft auch auf Windows und Linux."
     },
     "alt:warp:app:iterm2.rev.bad[1]": {
-      "h": "93ead6a8e45a",
-      "t": "**Ein geteilter Link bietet an, den Befehl auszuführen, ohne Ihre Ausgabe zu zeigen.** Die Teilen-Schaltfläche bei einem ausgewählten Befehl macht einen Link wie iterm2:/command?c=date. Das iTerm2 der anderen Person bietet an, diesen Befehl auszuführen. Um ihr Ihren Fehler zu zeigen, kopieren Sie stattdessen die Ausgabe."
+      "h": "df73775d2fe1",
+      "t": "**Ein geteilter Link bietet an, den Befehl auszuführen, ohne Ihre Ausgabe zu zeigen.** Über die Schaltfläche Share wird eine Befehls-URL erstellt, etwa iterm2:/command?c=date. Auf dem Mac der anderen Person wird angeboten, den Befehl auszuführen. Um einen Fehler zu teilen, kopieren Sie daher stattdessen die Ausgabe."
     },
     "alt:warp:app:iterm2.rev.bad[2]": {
       "h": "d06307d0ead4",
@@ -321,16 +321,16 @@
       "t": "Kann ich Ausgabe weiter teilen und alte Befehle finden?"
     },
     "alt:warp:compat.body": {
-      "h": "f5d0cb5275e1",
-      "t": "**Ältere Ausgaben bleiben bei beiden leicht zugänglich.** Laut den Versionshinweisen von Ghostty beträgt das standardmäßige Verlaufslimit 50 MB pro Terminal. iTerm2 kann die Ausgabe eines einzelnen Befehls gezielt durchsuchen. Keine der beiden Apps zeigt jeden Befehl in einem eigenen Kasten an."
+      "h": "87f6e6df8b3a",
+      "t": "**Ältere Ausgaben sind in beiden weiterhin erreichbar.** Ghostty speichert standardmäßig 50 MB Scrollback pro Terminal. iTerm2 kann die Ausgabe eines einzelnen Befehls separat durchsuchen. Keines der beiden Programme zeigt jeden Befehl in einem eigenen Feld an."
     },
     "alt:warp:compat.evidence": {
-      "h": "a4422632d5b4",
-      "t": "Ghostty 1.4s Scrollback-Grenze"
+      "h": "e3074cd876ff",
+      "t": "Das Scrollback-Limit von Ghostty"
     },
     "alt:warp:compat.table.takeaway": {
-      "h": "f910b5c3b567",
-      "t": "Keine der beiden Apps sendet einen Link zu Ihrer Ausgabe, kopieren Sie also die Ausgabe selbst, um einen Fehler zu teilen."
+      "h": "6b4626ba26f1",
+      "t": "Keines der beiden Programme sendet einen Link zu Ihrer Ausgabe. **Kopieren Sie die Ausgabe selbst, um einen Fehler zu teilen**."
     },
     "alt:warp:compat.table.col[0]": {
       "h": "fe183f82232a",
@@ -353,8 +353,8 @@
       "t": "50 MB Ausgabe pro Terminal standardmäßig"
     },
     "alt:warp:compat.table.row[0].c[2]": {
-      "h": "ecdcb9e1e9c2",
-      "t": "Sie wählen aus, was ein Befehl druckte."
+      "h": "b3558cbad36b",
+      "t": "Sie **markieren die Ausgabe eines einzelnen Befehls** und kopieren sie selbst."
     },
     "alt:warp:compat.table.row[1].c[0]": {
       "h": "4eca7b3cba55",
@@ -365,8 +365,8 @@
       "t": "Befehlsverlauf, mit Shell-Integration"
     },
     "alt:warp:compat.table.row[1].c[2]": {
-      "h": "98120c69b790",
-      "t": "Seine Teilen-Schaltfläche macht einen Link wie iterm2:/command?c=date. Das iTerm2 der anderen Person bietet an, diesen Befehl auszuführen; Ihre Ausgabe ist nicht darin."
+      "h": "5137b9afcb0a",
+      "t": "Über die Schaltfläche Share wird ein Link wie iterm2:/command?c=date erstellt. iTerm2 auf dem Mac der anderen Person bietet an, den Befehl auszuführen. **Ihre Ausgabe ist darin nicht enthalten**."
     },
     "alt:warp:cred[0].text": {
       "h": "c4f6f318ecd8",
@@ -493,8 +493,8 @@
       "t": "Ghostty kann die Ausgabe eines Befehls auswählen. Es hat keine Blöcke zum Filtern oder Teilen. Mit installierter Shell-Integration kann iTerm2 einen Befehl und seine Ausgabe auswählen und Finden und Filtern auf diesen Bereich beschränken. Es ist eine Auswahl, kein Warp-Block."
     },
     "cmp:warp:row:search-output.note": {
-      "h": "d258f8fa9e95",
-      "t": "Warp kann auch innerhalb eines Blocks suchen. Ghostty hat Suche seit Version 1.3. iTerm2 findet Text in früherer Ausgabe mit Cmd+F."
+      "h": "03d5364837de",
+      "t": "Warp kann auch innerhalb eines einzelnen Blocks suchen. Ghostty hat eine integrierte Ausgabensuche. In iTerm2 finden Sie ältere Ausgaben mit Cmd+F."
     },
     "cmp:warp:row:split-panes.note": {
       "h": "de101764a2b5",
@@ -533,12 +533,12 @@
       "t": "Warp und Ghostty haben Mac- und Linux-Versionen. iTerm2 hat nur eine Mac-Version. Wir haben keine Linux-Version gefunden."
     },
     "cmp:warp:fb[0].love": {
-      "h": "471a2fa551fe",
-      "t": "Eine Person nennt es „das einzige Terminal, in dem ich einen langen Befehl tatsächlich an Ort und Stelle bearbeiten kann“. Eine andere sagt, die Verbindung zum Heimserver über SSH lasse sie sich „wie einen Zauberer“ fühlen."
+      "h": "43775fa7c194",
+      "t": "**Lange Befehle direkt bearbeiten.** Eine Person nennt es „das einzige Terminal, in dem ich einen langen Befehl wirklich direkt bearbeiten kann“. Eine andere sagt, die Verbindung zum Heimserver über SSH lasse sie „sich wie ein Zauberer fühlen“."
     },
     "cmp:warp:fb[0].miss": {
-      "h": "02de4b99cab9",
-      "t": "Ein einfacher Start. Eine Person schreibt, „wenn ich jetzt einen neuen Tab in Warp öffne, geht er standardmäßig zu ihrem Agenten und nicht zu meinem eigentlichen Terminal“. Andere gingen wegen Speichernutzung oder einer alten Anmeldepflicht, die Warp seither aufgegeben hat."
+      "h": "5c9a626c5a17",
+      "t": "**Ein schlichter Start.** Eine Person schreibt: „wenn ich jetzt in warp einen neuen Tab öffne, wird standardmäßig ihr Agent statt meines eigentlichen Terminals gestartet“. Andere sind wegen des Speicherverbrauchs oder einer früheren Anmeldepflicht gewechselt. Warp hat die Anmeldepflicht inzwischen abgeschafft."
     },
     "cmp:warp:fb[0].q[0].text": {
       "h": "103758a1391f",
@@ -565,12 +565,12 @@
       "t": "Hacker News, 2026"
     },
     "cmp:warp:fb[1].love": {
-      "h": "bb3a6e62ea7d",
-      "t": "„Ghostty fühlt sich einfach schnell, sauber und im Hintergrund an“, sagt eine Person, die es als ihr Hauptterminal bei der Arbeit nutzt. Eine andere mag, dass ihre Konfigurationsdatei „3 Zeilen lang“ ist."
+      "h": "e981f3dc394c",
+      "t": "**Schnell und unkompliziert.** „Ghostty fühlt sich einfach schnell, übersichtlich und unaufdringlich an“, sagt eine Person, die es bei der Arbeit als Hauptterminal nutzt. Einer anderen gefällt, dass die Konfigurationsdatei „3 Zeilen lang“ ist."
     },
     "cmp:warp:fb[1].miss": {
-      "h": "a260b6180841",
-      "t": "Geringere Speichernutzung und schnellere Starts auf Linux. Eine Person „wechselte größtenteils zurück zu konsole aus nur einem Grund: Speichernutzung“, und eine andere ging wegen „grauenhafter Startzeit auf Linux“. Die erste Person sagte, sie würde es nach dem Lesen über Version 1.4 erneut erwägen."
+      "h": "4417fee648ca",
+      "t": "**Weniger Speicherverbrauch und schnellerer Start unter Linux.** Eine Person ist „hauptsächlich aus einem einzigen Grund wieder zu konsole gewechselt: Speicherverbrauch“. Eine andere wechselte wegen der „grauenhaften Startzeit unter Linux“. Die erste Person sagte, sie würde es sich nach dem Lesen über aktuelle Updates noch einmal überlegen."
     },
     "cmp:warp:fb[1].q[0].text": {
       "h": "ea74feafe183",
@@ -625,8 +625,8 @@
       "t": "Ist Warp noch geschlossenes Quellformat?"
     },
     "cmp:warp:qa[0][1]": {
-      "h": "3ce4d75b748a",
-      "t": "Nein. Seine App ist Open Source, meist unter der AGPL. Seine Cloud-Dienste sind es nicht."
+      "h": "d2cc56f603ad",
+      "t": "**Nein.** Die App ist Open Source, größtenteils unter der AGPL. Die Cloud-Dienste sind es nicht."
     },
     "cmp:warp:qa[0][2]": {
       "h": "54a7c41545d2",
@@ -637,8 +637,8 @@
       "t": "Brauche ich ein Warp-Konto?"
     },
     "cmp:warp:qa[1][1]": {
-      "h": "850a0a02b270",
-      "t": "Nein. Sie können die Anmeldung überspringen und es als Terminal nutzen."
+      "h": "ca8724a24ef5",
+      "t": "**Nein.** Sie können die Anmeldung überspringen und das Programm als Terminal verwenden."
     },
     "cmp:warp:qa[1][2]": {
       "h": "25fd8323c862",
@@ -649,8 +649,8 @@
       "t": "Kann ich KI in den Alternativen bekommen?"
     },
     "cmp:warp:qa[2][1]": {
-      "h": "3283dc07a486",
-      "t": "Ja, auf drei Arten. Betreiben Sie beliebige Coding-Agenten in Ghostty, oder fügen Sie auf einem Mac einen Mod hinzu, der Befehle vorschlägt. iTerm2 hat seinen eigenen KI-Chat und kann mit Ihrem eigenen KI-Schlüssel und Ihrer Zustimmung eine einfache-Englisch-Anfrage in seinem Composer in einen vorgeschlagenen Befehl verwandeln. Dieser Vorschlag ist standardmäßig aus."
+      "h": "a53f96f09fd7",
+      "t": "**Ja, auf drei Arten.** Führen Sie einen beliebigen Coding-Agenten in Ghostty aus oder installieren Sie auf einem Mac einen Mod, der Befehle vorschlägt. iTerm2 bietet außerdem optionalen KI-Chat und Composer-Vorschläge mit Ihrem eigenen KI-Schlüssel. Beides ist standardmäßig deaktiviert."
     },
     "cmp:warp:qa[2][2]": {
       "h": "9d1aad645598",
@@ -661,8 +661,8 @@
       "t": "Funktionieren meine Shell und Dotfiles?"
     },
     "cmp:warp:qa[3][1]": {
-      "h": "859e70025e02",
-      "t": "Gewöhnlich. Ghostty führt jede Shell aus, und iTerm2 startet Ihre Login-Shell oder einen von Ihnen gewählten Shell-Pfad. Warp führt bash, zsh, fish und PowerShell aus und wechselt zu einer davon, wenn Sie etwas anderes wie Nushell nutzen."
+      "h": "2ac433f97082",
+      "t": "**Meistens.** Ghostty führt jede Shell aus. iTerm2 startet Ihre Login-Shell oder eine Shell, deren Pfad Sie festlegen. Warp führt bash, zsh, fish und PowerShell aus. Wenn Sie etwas anderes verwenden, etwa Nushell, wechselt Warp zu einer dieser Shells."
     },
     "cmp:warp:qa[3][2]": {
       "h": "9f7d0237e8b7",
@@ -673,8 +673,8 @@
       "t": "Können die Alternativen alte Ausgabe durchsuchen?"
     },
     "cmp:warp:qa[4][1]": {
-      "h": "5bc7d3a4bb74",
-      "t": "Ja. Ghostty bekam Suche in Version 1.3. iTerm2 hatte Cmd+F-Suche, und mit Shell-Integration kann sein Finden auf die Ausgabe eines ausgewählten Befehls beschränkt werden. Ältere Beschwerden über fehlende Suche gelten nicht mehr."
+      "h": "6cf136e80bfe",
+      "t": "**Ja.** Ghostty und iTerm2 können ältere Ausgaben durchsuchen. Mit Shell-Integration kann iTerm2 die Suche in Find auf die Ausgabe eines ausgewählten Befehls beschränken. Ältere Beschwerden über die fehlende Suche in Ghostty sind nicht mehr aktuell."
     },
     "cmp:warp:qa[4][2]": {
       "h": "dc7254632cb2",
@@ -685,8 +685,8 @@
       "t": "Was passiert, wenn ich einen iTerm2-Befehlslink sende?"
     },
     "cmp:warp:qa[5][1]": {
-      "h": "b4c6250d73ca",
-      "t": "iTerm2 erklärt, was der Befehl tun wird, und fragt die andere Person, ob sie ihn ausführt. Es zeigt ihr nicht die von Ihnen gesehene Ausgabe."
+      "h": "4a1b2b10dfe5",
+      "t": "**Das Programm bietet an, den Befehl auszuführen, zeigt aber Ihre Ausgabe nicht an.** iTerm2 erklärt, was der Befehl bewirkt, und fragt die andere Person, ob sie ihn ausführen möchte."
     },
     "cmp:warp:qa[5][2]": {
       "h": "1e2e37fcab4c",

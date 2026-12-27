@@ -439,6 +439,10 @@
     "gr:reviews/appflowy:Notion:Performance.st": {
       "h": "51e3a01219f2",
       "t": "لم يُختبر"
+    },
+    "rev:appflowy:note:format-pages": {
+      "h": "9972eb490b37",
+      "t": "يدعم كلاهما العناوين والقوائم ومربعات الاختيار والصور. تضمنت صفحات Notion التي استخدمناها العناصر الأربعة."
     }
   }
 }

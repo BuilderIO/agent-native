@@ -1391,7 +1391,8 @@ const enUS = {
       brave: "Block ads and trackers for faster, more private browsing.",
       univer: "Sort lists and calculate totals on your Mac.",
       mailspring: "Read mail from several accounts in one fast inbox.",
-      "code-server": "Open-source VS Code that runs in your browser.",
+      "code-server":
+        "Edit local projects in the open-source version of VS Code.",
       zed: "A high-performance, open-source code editor.",
       ghostty: "A fast, GPU-accelerated terminal with a native interface.",
       openclaw: "An open-source AI assistant on your own computer.",
@@ -4412,7 +4413,7 @@ const enUS = {
   },
   speed: {
     imageShrinkersTimed:
-      "We timed Squoosh and MAZANOKE with a 51-megapixel photo, and the PNG job decides both speed grades. Squoosh took about 2 seconds and MAZANOKE about 1 minute 45 seconds, but Squoosh keeps every pixel, while MAZANOKE reduces the colors. Without that job, Squoosh would get a C and MAZANOKE an A, and MAZANOKE’s Overall would be a C instead of a D. We timed squoosh.app, not the slightly changed copy that Get installs. TinyPNG wasn’t in that test.",
+      "We timed Squoosh and MAZANOKE with a 51-megapixel photo, and the PNG job decides both speed grades. Squoosh took about 2 seconds and MAZANOKE about 1 minute 45 seconds, but Squoosh keeps every pixel, while MAZANOKE reduces the colors. Without that job, Squoosh would get a C and MAZANOKE an A. We timed squoosh.app, not the slightly changed copy that Get installs. TinyPNG wasn’t in that test.",
     pictureAppsTimed:
       "Our speed grades for InvokeAI and ComfyUI compare those two apps only, with the same model on the same Mac. Each picture still took at least a minute in both. We timed ComfyUI’s own public code from Dec 16, 2026, not the modified copy that Get installs. Midjourney wasn’t in that test.",
     separateTests:

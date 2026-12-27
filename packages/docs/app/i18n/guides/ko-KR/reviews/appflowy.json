@@ -439,6 +439,10 @@
     "gr:reviews/appflowy:Notion:Performance.st": {
       "h": "51e3a01219f2",
       "t": "테스트하지 않음"
+    },
+    "rev:appflowy:note:format-pages": {
+      "h": "9972eb490b37",
+      "t": "두 앱 모두 제목, 목록, 체크박스, 이미지를 지원합니다. 사용한 Notion 페이지에는 네 가지가 모두 포함되어 있었습니다."
     }
   }
 }

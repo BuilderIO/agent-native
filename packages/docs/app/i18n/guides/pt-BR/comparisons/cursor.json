@@ -33,8 +33,8 @@
       "t": "**O Tab adivinha para onde você está indo.** Um usuário descreve ele preenchendo nomes em vários arquivos e adicionando imports de Python com um toque no Tab. Algumas pessoas que tentaram sair sentiram falta dele."
     },
     "alt:cursor:orig.rev.good[1]": {
-      "h": "522c9fdaad1f",
-      "t": "**Você pode desfazer uma edição ruim da IA.** A documentação do Cursor diz que ele salva um ponto antes de cada grande alteração, para você voltar a ele e pedir de novo."
+      "h": "b1221594b1a7",
+      "t": "**Você pode desfazer uma edição ruim da IA.** Segundo a Cursor, o app salva um ponto antes de cada alteração grande, para você voltar a ele e pedir outra tentativa."
     },
     "alt:cursor:orig.rev.good[2]": {
       "h": "21729826cdef",
@@ -85,8 +85,8 @@
       "t": "O que mudou quando o Cursor virou Grok Build?"
     },
     "alt:cursor:orig.rev.qa[0].a": {
-      "h": "526b4c1fd583",
-      "t": "**Não muito, segundo os próprios criadores.** O aplicativo principal funciona como antes da mudança de nome. Vamos chamá-lo de Cursor aqui porque esse é o nome que a maioria das pessoas conhece."
+      "h": "c177f2277113",
+      "t": "**Não muito, segundo os desenvolvedores da Cursor.** O app principal continua funcionando como antes da mudança de nome. Chamamos o app de Cursor aqui porque esse é o nome mais conhecido."
     },
     "alt:cursor:orig.rev.qa[0].sources[0]": {
       "h": "9b74160c4e98",
@@ -113,8 +113,8 @@
       "t": "Quão bem o editor e os agentes se encaixam?"
     },
     "alt:cursor:orig.rev.qa[2].a": {
-      "h": "047246a0cafb",
-      "t": "**Bem, se você aceita duas janelas.** O guia do Cursor descreve uma janela de agentes separada, e um desenvolvedor a mantém aberta ao lado do editor no mesmo projeto, alternando entre as duas. Se você escreve a maior parte do código, o editor ainda se parece muito com o VS Code."
+      "h": "03654dffb992",
+      "t": "**Sim, se você não se importar em usar duas janelas.** A Cursor tem uma janela separada para agentes, e um desenvolvedor a mantém aberta ao lado do editor no mesmo projeto, alternando entre as duas. Se você costuma escrever o código por conta própria, o editor ainda se parece bastante com o VS Code."
     },
     "alt:cursor:orig.rev.qa[2].sources[0]": {
       "h": "615477fbd00c",
@@ -205,8 +205,8 @@
       "t": "Compensa hospedar você mesmo?"
     },
     "alt:cursor:app:code-server.rev.qa[1].a": {
-      "h": "11f9f706bf7a",
-      "t": "**Compensa se você quer programar de um tablet ou de qualquer navegador enquanto o trabalho roda em outra máquina.** O problema é segurança, porque qualquer pessoa que entra pode executar comandos no host. O guia de configuração recomenda manter o servidor privado e conectar por SSH, ou usar HTTPS com senha."
+      "h": "e8f1862693f8",
+      "t": "**Sim, se você quer programar em um tablet ou navegador enquanto o trabalho roda em outra máquina.** O ponto de atenção é a segurança: quem fizer login pode executar comandos no computador que hospeda o serviço. Mantenha o servidor privado e conecte-se por SSH, ou use HTTPS com uma senha."
     },
     "alt:cursor:app:code-server.rev.qa[1].sources[0]": {
       "h": "0ddaa0a6a17b",
@@ -261,8 +261,8 @@
       "t": "**As pessoas elogiam a rapidez.** Uma pessoa que mudou diz que ele não trava nem consome toda a memória."
     },
     "alt:cursor:app:zed.rev.good[1]": {
-      "h": "7bdd163891ca",
-      "t": "**Seu agente favorito pode se mudar para lá.** A documentação do Zed diz que Claude Code, Codex e até o agente do próprio Cursor rodam em seu painel, e você entra em cada um com sua própria conta."
+      "h": "747d51ff749e",
+      "t": "**Seu agente favorito pode entrar também.** A Zed diz que Claude Code, Codex e até o próprio agente da Cursor funcionam no painel dela, e você faz login em cada um com sua conta."
     },
     "alt:cursor:app:zed.rev.good[2]": {
       "h": "fca1c8bab4ec",
@@ -273,8 +273,8 @@
       "t": "**O Cursor Tab fica no Cursor.** O Zed também sugere edições, mas um desenvolvedor voltou ao Cursor pelo jeito que o Tab percebe uma alteração em vários arquivos."
     },
     "alt:cursor:app:zed.rev.bad[1]": {
-      "h": "c775e80fc459",
-      "t": "**O Zed não fornece uma máquina na nuvem.** Seu guia descreve rodar agentes no seu computador ou em um ao qual você se conecta. Os agentes na nuvem do Cursor continuam trabalhando depois que você fecha o laptop. Nos novos planos individuais, eles começam em $30 por mês com o Premium."
+      "h": "008ae53b4041",
+      "t": "**A Zed não fornece uma máquina na nuvem.** A Zed diz que você pode executar agentes no seu computador ou em outro ao qual se conecte. Os agentes na nuvem da Cursor continuam trabalhando depois que você fecha o laptop. Nos novos planos individuais, eles começam em $30 por mês com o Premium."
     },
     "alt:cursor:app:zed.rev.bad[2]": {
       "h": "4bd221659856",
@@ -361,8 +361,8 @@
       "t": "Zed sobre atalhos"
     },
     "alt:cursor:compat.table.takeaway": {
-      "h": "08623f01f6b4",
-      "t": "Confira as extensões no Open VSX primeiro e mantenha o editor antigo até suas ferramentas coincidirem."
+      "h": "ce5818d753c3",
+      "t": "**Confira primeiro as extensões no Open VSX** e mantenha o editor antigo até encontrar as ferramentas de que precisa."
     },
     "alt:cursor:compat.table.caption": {
       "h": "ae921d6f28a4",
@@ -633,8 +633,8 @@
       "t": "O Zed já vem com o modo Vim. O Cursor tem uma extensão gratuita. O Open VSX lista o Vim, e o VS Code (OSS) o instala pelo Open VSX."
     },
     "cmp:cursor:row:own-keys.note": {
-      "h": "07f176df3177",
-      "t": "Para sugestões no Cursor e no VS Code (OSS), a extensão gratuita Twinny (4.3.28) aceita chaves Mistral, DeepSeek ou OpenRouter. Nos novos planos individuais, usar sua chave no chat próprio do Cursor exige o Premium. O Zed também aceita chaves para sugestões. O fornecedor pode cobrar pelo uso."
+      "h": "908e82486f95",
+      "t": "Para sugestões no Cursor e no VS Code (OSS), a extensão gratuita Twinny aceita chaves da Mistral, DeepSeek ou OpenRouter. Nos novos planos individuais, usar sua chave no chat da própria Cursor exige o Premium. A Zed também aceita chaves para sugestões. O provedor pode cobrar pelo uso."
     },
     "cmp:cursor:row:local-models.note": {
       "h": "5a6eeba64200",

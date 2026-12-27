@@ -427,6 +427,22 @@
     "gr:reviews/openslide:Open Slide:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "報告が少なすぎます"
+    },
+    "rev:openslide:note:pictures-and-charts": {
+      "h": "01968992bd0f",
+      "t": "Mac 版 PowerPoint では、画像と、数値を変更すると更新されるグラフを追加しました。Open Slide のターミナル版では画像を追加できますが、Agent-Native 版では画像の挿入が無効になっています。グラフの作成にはコードが必要です。"
+    },
+    "rev:openslide:note:themes": {
+      "h": "3adbf43a992f",
+      "t": "PowerPoint のテーマとスライドマスターでは、色、フォント、レイアウトを設定できます。Open Slide のターミナル版では、エージェントが名前付きテーマのフォントと色をプレゼンテーション全体に適用できます。"
+    },
+    "rev:openslide:note:shapes": {
+      "h": "3d23ccaa31f6",
+      "t": "PowerPoint では、図形の中に文字を入力し、配置や順序を調整できます。Open Slide では、長方形、角丸長方形、楕円、線を整列したり重ねたりできます。図形の中に文字を入力できるかは確認できませんでした。"
+    },
+    "rev:openslide:note:tables": {
+      "h": "612bb79aef77",
+      "t": "PowerPoint では編集可能な表を挿入できます。Open Slide には表を追加するボタンはありませんが、自分またはコーディングエージェントがスライドのコードに表を記述できます。"
     }
   }
 }

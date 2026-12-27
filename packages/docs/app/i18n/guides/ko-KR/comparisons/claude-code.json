@@ -21,8 +21,8 @@
       "t": "입력이 필요한 세션 하나, 작업 중인 세션 하나, 완료된 세션 두 개가 표시된 터미널의 Claude Code"
     },
     "alt:claude-code:orig.rev.intro": {
-      "h": "430172c5aa50",
-      "t": "여러 작업이 동시에 실행 중이면 답변이 필요한 작업을 놓치기 쉽습니다. Claude Code의 터미널 화면에서는 질문을 한곳에 모아 볼 수 있습니다."
+      "h": "43efdb793d9c",
+      "t": "**여러 작업을 진행할 때 답변이 필요한 질문을 한곳에 모아 볼 수 있습니다.** Claude Code의 터미널 화면은 질문을 한곳에 표시합니다."
     },
     "alt:claude-code:orig.rev.good[0]": {
       "h": "3e391bab178c",
@@ -93,8 +93,8 @@
       "t": "Claude Code가 파일을 수정하기 전에 물어보게 할 수 있나요?"
     },
     "alt:claude-code:orig.rev.qa[0].a": {
-      "h": "87f03381b3b6",
-      "t": "네. Anthropic 안내에 따르면 Shift+Tab을 눌러 Manual이 표시될 때까지 전환하면 됩니다. Claude Code는 대부분의 수정, 명령어, 웹 요청 전에 확인을 요청합니다."
+      "h": "2196d2660811",
+      "t": "**네.** Anthropic 안내에 따르면 Manual이 표시될 때까지 Shift+Tab을 누르세요. 그러면 Claude Code가 대부분의 편집, 명령, 웹 요청 전에 확인을 요청합니다."
     },
     "alt:claude-code:orig.rev.qa[0].sources[0]": {
       "h": "fa5d5ecc4af1",
@@ -105,8 +105,8 @@
       "t": "이미 요금제를 결제했는데 왜 요금이 청구되나요?"
     },
     "alt:claude-code:orig.rev.qa[1].a": {
-      "h": "c3c753de0a63",
-      "t": "로그인 방식에 따라 요금이 달라집니다. Anthropic에 따르면 저장된 API 키가 있으면 사용량이 별도 청구될 수 있고, 유료 사용 크레딧을 추가하면 요금제 한도를 넘어 작업할 수 있습니다."
+      "h": "7cdb5d28be8e",
+      "t": "**로그인 방식에 따라 요금이 달라집니다.** Anthropic 안내에 따르면 저장된 API 키를 사용하면 별도 요금이 청구될 수 있고, 유료 사용 크레딧을 추가하면 요금제 한도를 넘어 작업할 수 있습니다."
     },
     "alt:claude-code:orig.rev.qa[1].sources[0]": {
       "h": "214f80dd4e9b",
@@ -121,16 +121,16 @@
       "t": "한도에 도달하면 작업을 멈춰야 하나요?"
     },
     "alt:claude-code:orig.rev.qa[2].a": {
-      "h": "23dba806d6ab",
-      "t": "사용량이 초기화될 때까지 기다릴 수 있습니다. Anthropic에서 추가 사용량을 구매하거나 더 높은 요금제로 변경할 수도 있습니다."
+      "h": "f100631fc494",
+      "t": "**사용 한도가 초기화될 때까지 기다릴 수 있습니다.** Anthropic에서는 추가 사용량을 구매하거나 더 큰 요금제로 변경할 수도 있습니다."
     },
     "alt:claude-code:orig.rev.qa[2].sources[0]": {
       "h": "8fa7812aa025",
       "t": "Claude 사용량 한도"
     },
     "alt:claude-code:app:opencode.intro": {
-      "h": "831784a04475",
-      "t": "OpenCode에서는 프로젝트를 나가지 않고 모델을 전환할 수 있습니다."
+      "h": "0b19bd39515a",
+      "t": "**OpenCode에서는 프로젝트를 나가지 않고 모델을 바꿀 수 있습니다.**"
     },
     "alt:claude-code:app:opencode.slides[0].alt": {
       "h": "2b768e9867c7",
@@ -141,8 +141,8 @@
       "t": "왼쪽에는 완료된 다크 모드 요청이, 오른쪽에는 새 코드가 표시된 OpenCode 데스크톱 앱"
     },
     "alt:claude-code:app:opencode.rev.intro": {
-      "h": "e5f855c969e4",
-      "t": "모델을 바꿔도 같은 프로젝트에서 계속 작업할 수 있습니다. 한 개발자는 작업과 각 요금제의 한도에 따라 모델을 바꿔 사용합니다."
+      "h": "549d370f0882",
+      "t": "**모델을 바꿔도 같은 프로젝트에서 계속 작업할 수 있습니다.** 한 개발자는 작업과 각 요금제의 한도에 따라 모델을 바꿔 사용합니다."
     },
     "alt:claude-code:app:opencode.rev.good[0]": {
       "h": "4475acb5b29c",
@@ -153,7 +153,7 @@
       "t": "**내 컴퓨터에서 모델을 실행할 수 있습니다.** 한 개발자는 OpenCode를 Ollama와 함께 사용한다고 합니다. 새 모델에 큰 작업을 맡기기 전에 익숙한 작업으로 시험해 보세요."
     },
     "alt:claude-code:app:opencode.rev.good[2]": {
-      "h": "07c94d57881d",
+      "h": "9346041ed610",
       "t": "**프로젝트 지침을 유지할 수 있습니다.** OpenCode 안내에 따르면 폴더에 AGENTS.md가 없으면 보통 CLAUDE.md를 읽습니다. Claude Agent 모드에서는 Claude Code 지침을 건너뜁니다."
     },
     "alt:claude-code:app:opencode.rev.bad[0]": {
@@ -165,8 +165,8 @@
       "t": "**무료 모델마다 이용 약관이 다릅니다.** OpenCode는 각 제공업체가 전송된 내용을 어떻게 사용할 수 있는지 안내합니다. 고객 프로젝트를 열기 전에 확인하세요."
     },
     "alt:claude-code:app:opencode.rev.bad[2]": {
-      "h": "fb4be3aeda9e",
-      "t": "**밤새 작업하려면 컴퓨터를 켜 두어야 합니다.** OpenCode 문서와 코드에는 다른 컴퓨터에서 서버를 실행하는 방법이 나와 있습니다. 해당 컴퓨터는 직접 관리해야 합니다."
+      "h": "cc9ebac0e135",
+      "t": "**밤새 작업하려면 컴퓨터를 켜 둬야 합니다.** OpenCode는 다른 컴퓨터에서 서버를 실행하는 방법을 안내합니다. 해당 컴퓨터는 직접 관리해야 합니다."
     },
     "alt:claude-code:app:opencode.rev.q[0].text": {
       "h": "7e4c9a4bf4d4",
@@ -205,8 +205,8 @@
       "t": "OpenCode에서 ChatGPT 요금제를 사용할 수 있나요?"
     },
     "alt:claude-code:app:opencode.rev.qa[0].a": {
-      "h": "27a60d5602c0",
-      "t": "OpenCode는 ChatGPT Plus와 Pro를 로그인 옵션으로 안내합니다. 별도로 API 결제를 설정하지 않아도 요금제에 포함된 모델을 사용할 수 있습니다."
+      "h": "6de04b9bf614",
+      "t": "**OpenCode는 로그인 옵션으로 ChatGPT Plus와 Pro를 표시합니다.** 별도 API 요금 청구를 설정하지 않고 요금제에 포함된 모델을 사용할 수 있습니다."
     },
     "alt:claude-code:app:opencode.rev.qa[0].sources[0]": {
       "h": "adb7ba9de145",
@@ -217,8 +217,8 @@
       "t": "OpenCode가 파일을 수정하기 전에 확인을 요청하게 할 수 있나요?"
     },
     "alt:claude-code:app:opencode.rev.qa[1].a": {
-      "h": "10acfba509c3",
-      "t": "네. OpenCode 안내에 따르면 수정과 명령어에 대해 각각 승인을 요구할 수 있습니다. 마지막으로 일치하는 규칙이 적용되므로 규칙의 순서를 확인하세요."
+      "h": "6630c04f808a",
+      "t": "**네.** OpenCode 안내에 따르면 편집과 명령의 승인을 각각 요구할 수 있습니다. 마지막으로 일치하는 규칙이 적용되므로 규칙 순서를 확인하세요."
     },
     "alt:claude-code:app:opencode.rev.qa[1].sources[0]": {
       "h": "4cd239e79765",
@@ -229,8 +229,8 @@
       "t": "노트북을 닫아도 OpenCode가 예약된 작업을 실행할 수 있나요?"
     },
     "alt:claude-code:app:opencode.rev.qa[2].a": {
-      "h": "4a51f558850e",
-      "t": "네. OpenCode 문서와 코드에는 프로젝트에 접근할 수 있는 다른 컴퓨터에서 서버를 실행하는 방법이 나와 있습니다. 그곳의 에이전트에 작업을 예약하도록 요청하고 /automation으로 관리하세요."
+      "h": "e4f113c2c5f9",
+      "t": "**네.** OpenCode는 프로젝트에 접근할 수 있는 다른 컴퓨터에서 서버를 실행하는 방법을 안내합니다. 그곳의 에이전트에 작업 예약을 요청하고 /automation으로 관리하세요."
     },
     "alt:claude-code:app:opencode.rev.qa[2].sources[0]": {
       "h": "058c7e8ff5dd",
@@ -249,8 +249,8 @@
       "t": "통화 함수를 테스트해 달라는 요청, 테스트 8개 통과, 짧은 답변이 표시된 터미널의 Codex CLI"
     },
     "alt:claude-code:app:codex-cli.slides[0].caption": {
-      "h": "eeccffb2c86f",
-      "t": "앞선 시도는 실패했고, 한 번은 코드가 망가졌습니다."
+      "h": "66261a8c2ebe",
+      "t": "Codex CLI는 통화 함수 테스트 8개를 모두 통과했습니다."
     },
     "alt:claude-code:app:codex-cli.slides[1].alt": {
       "h": "2a4b9877dd11",
@@ -261,8 +261,8 @@
       "t": "아직 변경 사항이 적용되지 않았습니다."
     },
     "alt:claude-code:app:codex-cli.rev.intro": {
-      "h": "4907582c5ecf",
-      "t": "개발사에 따르면 Codex CLI는 컴퓨터에서 로컬로 실행됩니다. ChatGPT 또는 API 키로 OpenAI 모델에 로그인하거나, 컴퓨터에 있는 모델 서버를 지정할 수 있습니다."
+      "h": "27ab4c136eed",
+      "t": "**제작진은 Codex CLI가 컴퓨터에서 로컬로 실행된다고 안내합니다.** ChatGPT 또는 API 키로 로그인해 OpenAI 모델을 사용하거나, 컴퓨터에 있는 모델 서버를 지정할 수 있습니다."
     },
     "alt:claude-code:app:codex-cli.rev.good[0]": {
       "h": "83240088b5f9",
@@ -277,8 +277,8 @@
       "t": "**익숙한 제어 기능을 일부 사용할 수 있습니다.** AGENTS.md 프로젝트 지침을 읽고, 승인 및 샌드박스 설정을 선택할 수 있습니다. 터미널에서 스킬, 보조 에이전트, 연결된 도구, 훅과 플러그인을 확인할 수 있습니다."
     },
     "alt:claude-code:app:codex-cli.rev.bad[0]": {
-      "h": "b159d31c68d5",
-      "t": "**파일 편집을 되돌리는 기능은 없습니다.** Esc를 두 번 누르면 채팅에서 이전 단계로 돌아가지만 파일은 복구되지 않습니다. 파일 편집을 되돌리려면 Git을 사용해야 합니다."
+      "h": "e5154504d3b6",
+      "t": "**파일 편집에는 실행 취소 기능이 없습니다.** Esc를 두 번 누르면 채팅에서 이전 단계로 돌아가지만 파일은 복원되지 않습니다. 시험에서 소형 로컬 모델은 앞선 시도가 실패했고 한 번은 테스트가 통과하기 전에 코드를 망가뜨렸습니다. 작업은 Git에 보관하고 각 변경 사항을 수락하기 전에 확인하세요."
     },
     "alt:claude-code:app:codex-cli.rev.bad[1]": {
       "h": "5f1e0ee0001c",
@@ -305,8 +305,8 @@
       "t": "컴퓨터가 꺼져 있어도 Codex CLI에서 작업을 실행할 수 있나요?"
     },
     "alt:claude-code:app:codex-cli.rev.qa[1].a": {
-      "h": "3717dce24aec",
-      "t": "클라우드 세션은 가능합니다. 개발사에 따르면 클라우드 옵션은 Codex Cloud에서 세션을 엽니다. 컴퓨터에서 여는 세션은 컴퓨터를 켜 둬야 합니다."
+      "h": "32664a6142e6",
+      "t": "**클라우드 세션은 가능합니다.** 제작진 안내에 따르면 클라우드 옵션을 선택하면 Codex Cloud에서 세션이 열립니다. 자신의 컴퓨터에서 세션을 실행하려면 컴퓨터를 켜 둬야 합니다."
     },
     "alt:claude-code:app:codex-cli.rev.qa[1].sources[0]": {
       "h": "ae4d29907e1d",
@@ -329,8 +329,8 @@
       "t": "Claude Code의 권한 모드"
     },
     "alt:claude-code:compat.table.takeaway": {
-      "h": "63a3c0f56cee",
-      "t": "가능하면 지침은 AGENTS.md로 가져오고, 되돌리기는 Git으로 하세요."
+      "h": "fc575e696510",
+      "t": "**가능하면 지침을 AGENTS.md로 옮기고,** Git으로 되돌리세요."
     },
     "alt:claude-code:compat.table.caption": {
       "h": "9fd529a051f7",
@@ -625,8 +625,8 @@
       "t": "OpenCode는 정말 무료인가요?"
     },
     "cmp:claude-code:qa[0][1]": {
-      "h": "e8da38943578",
-      "t": "앱은 무료입니다. 선택한 모델에만 비용을 내며, 그중 일부는 무료입니다."
+      "h": "34101754548a",
+      "t": "**네, 앱은 무료입니다.** 선택한 모델에 대해서만 요금을 내며, 일부 모델은 무료입니다."
     },
     "cmp:claude-code:qa[0][2]": {
       "h": "8b75519c5f1e",
@@ -637,8 +637,8 @@
       "t": "OpenCode에서 Claude 요금제를 사용할 수 있나요?"
     },
     "cmp:claude-code:qa[1][1]": {
-      "h": "ede81bc6a971",
-      "t": "네. OpenCode 안내에 따르면 먼저 Claude Code를 설치하고 로그인해야 합니다. OpenCode의 Claude Agent 모드는 컴퓨터에서 Claude Code를 실행하지만, Claude Code 설정, CLAUDE.md, 훅, 스킬, MCP 서버, 메모리는 사용하지 않습니다."
+      "h": "defd24281f83",
+      "t": "**네.** OpenCode 안내에 따르면 먼저 Claude Code를 설치하고 로그인해야 합니다. Claude Agent 모드는 컴퓨터에서 Claude Code를 실행하지만 Claude Code 설정, CLAUDE.md, hooks, skills, MCP 서버, 메모리는 건너뜁니다."
     },
     "cmp:claude-code:qa[1][2]": {
       "h": "18bdf2bf097a",
@@ -649,8 +649,8 @@
       "t": "CLAUDE.md를 다시 작성해야 하나요?"
     },
     "cmp:claude-code:qa[2][1]": {
-      "h": "9cde8879df45",
-      "t": "보통은 그대로 사용하시면 됩니다. OpenCode 안내에 따르면 같은 폴더에 두 파일이 모두 있으면 AGENTS.md가 우선합니다. Claude Agent를 사용하면 Claude Code 지침은 적용되지 않습니다."
+      "h": "35c71303cb0a",
+      "t": "**대체로 그대로 사용할 수 있습니다.** OpenCode 안내에 따르면 같은 폴더에 두 파일이 있으면 AGENTS.md가 우선합니다. Claude Agent를 사용하면 Claude Code 지침을 건너뜁니다."
     },
     "cmp:claude-code:qa[2][2]": {
       "h": "4297a56f5ed5",
@@ -661,8 +661,8 @@
       "t": "코드가 내 컴퓨터에 저장되나요?"
     },
     "cmp:claude-code:qa[3][1]": {
-      "h": "fc49d5ec6cba",
-      "t": "OpenCode에서는 모델을 로컬에서 실행할 수 있습니다. 호스팅 모델을 사용하면 해당 제공업체가 전송한 코드를 받습니다. 비공개 코드를 사용하기 전에 연결된 도구도 각각 확인하세요."
+      "h": "fd3991e0a03c",
+      "t": "**OpenCode에서는 모델을 로컬에서 실행할 수 있습니다.** 호스팅 모델을 사용하면 제공업체에 전송한 코드가 전달됩니다. 비공개 코드를 사용하기 전에 연결된 도구도 각각 확인하세요."
     },
     "cmp:claude-code:qa[3][2]": {
       "h": "adb7ba9de145",
@@ -673,8 +673,8 @@
       "t": "Windows에서도 작동하나요?"
     },
     "cmp:claude-code:qa[4][1]": {
-      "h": "ae3ad3dcf6fa",
-      "t": "세 앱 모두 터미널과 데스크톱 앱에서 사용할 수 있습니다."
+      "h": "2292344a8a3b",
+      "t": "**세 가지 모두 지원합니다.** 터미널과 데스크톱 앱에서 사용할 수 있습니다."
     },
     "cmp:claude-code:qa[4][2]": {
       "h": "41bfff3aa2ce",
@@ -685,8 +685,8 @@
       "t": "OpenAI 계정 없이 Codex CLI를 사용할 수 있나요?"
     },
     "cmp:claude-code:qa[5][1]": {
-      "h": "d5bf9212821b",
-      "t": "네, 컴퓨터에서 실행하는 모델을 사용하면 됩니다. Codex CLI 개발사에 따르면 --oss는 직접 실행하는 로컬 Ollama 또는 LM Studio 서버를 사용합니다. OpenAI 모델을 사용하려면 ChatGPT 로그인이나 API 키가 필요합니다."
+      "h": "84f93dcaafd2",
+      "t": "**자신의 컴퓨터에 있는 모델을 사용하면 가능합니다.** Codex CLI 제작진 안내에 따르면 --oss는 직접 실행하는 로컬 Ollama 또는 LM Studio 서버를 사용합니다. OpenAI 모델을 사용하려면 ChatGPT 로그인 또는 API 키가 필요합니다."
     },
     "cmp:claude-code:qa[5][2]": {
       "h": "4f874d72b9c7",
@@ -697,8 +697,8 @@
       "t": "Codex CLI가 CLAUDE.md를 읽나요?"
     },
     "cmp:claude-code:qa[6][1]": {
-      "h": "d3785b786c27",
-      "t": "기본적으로는 읽지 않습니다. 프로젝트 지침은 AGENTS.md에서 읽습니다. AGENTS.md가 없을 때 CLAUDE.md를 읽게 하려면 대체 파일 이름 설정에 CLAUDE.md를 추가하세요."
+      "h": "7cd90fa95e5b",
+      "t": "**기본 설정으로는 읽지 않습니다.** AGENTS.md 프로젝트 지침을 읽습니다. AGENTS.md가 없을 때 읽도록 하려면 대체 파일 이름 설정에 CLAUDE.md를 추가하세요."
     },
     "cmp:claude-code:qa[6][2]": {
       "h": "74898c4e6b75",
@@ -709,8 +709,8 @@
       "t": "프로젝트 설정을 그대로 사용할 수 있나요?"
     },
     "cmp:claude-code:qa[7][1]": {
-      "h": "0212fc6db6da",
-      "t": "OpenCode는 보통 .claude 폴더에서 스킬을 찾습니다. **권한은 따로 확인하세요.** OpenCode 안내에 따르면 마지막으로 일치하는 규칙이 적용됩니다. Claude Agent로 연결하면 해당 모드에서 사용하지 않는 설정과 스킬도 고려해야 합니다."
+      "h": "bf77f399d6f0",
+      "t": "**OpenCode는 보통 .claude 폴더에서 스킬을 찾습니다.** **권한은 따로 확인하세요.** OpenCode 안내에 따르면 마지막으로 일치하는 규칙이 적용됩니다. Claude Agent로 연결하는 경우 해당 모드가 건너뛰는 설정과 스킬도 고려해야 합니다."
     },
     "cmp:claude-code:qa[7][2]": {
       "h": "4cd239e79765",

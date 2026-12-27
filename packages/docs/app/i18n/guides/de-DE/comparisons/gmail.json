@@ -185,8 +185,8 @@
       "t": "**Ihre Gmail-Filter sollten weiterhin laufen.** Google wendet sie auf eingehende E-Mails an. Wir haben sie mit Agent-Native Mail noch nicht getestet, prüfen Sie Ihre also nach dem Verbinden."
     },
     "alt:gmail:app:mail.rev.good[2]": {
-      "h": "70738c709809",
-      "t": "**Sie können mit der Tastatur arbeiten.** Unser Eintrag sagt, dass Sie mit der Tastatur durch Unterhaltungen bewegen und den Thread sehen können, während Sie antworten."
+      "h": "0d2fbfad038b",
+      "t": "**Sie können mit der Tastatur arbeiten.** Wechseln Sie mit j und k oder den Pfeiltasten zwischen Unterhaltungen und sehen Sie den Thread beim Antworten."
     },
     "alt:gmail:app:mail.rev.bad[0]": {
       "h": "bd494a12f4db",
@@ -317,8 +317,8 @@
       "t": "Gmail fasst lange Unterhaltungen kostenlos in unterstützten Sprachen zusammen, wenn die intelligenten Funktionen aktiviert sind. Agent-Native Mail fasst eine Unterhaltung auf Anfrage zusammen. In Thunderbird haben wir keine integrierten schriftlichen Zusammenfassungen gefunden. Die Ansicht „Message Summary“ listet nur die von Ihnen ausgewählten Nachrichten auf."
     },
     "cmp:gmail:row:shortcuts.note": {
-      "h": "09a707bb526c",
-      "t": "Viele Gmail-Tastaturkürzel sind aus, bis Sie sie in den Einstellungen einschalten. Unser Eintrag sagt, dass Sie Ihr Postfach von der Tastatur aus durchsehen können. Thunderbird listet Tastaturkürzel in seinem App-Menü."
+      "h": "c9784d4671d8",
+      "t": "Viele Gmail-Tastenkürzel sind zunächst deaktiviert. Aktivieren Sie sie in den Einstellungen. In Agent-Native Mail wechseln Sie mit j und k oder den Pfeiltasten zwischen Unterhaltungen. Thunderbird führt Tastenkombinationen im App-Menü auf."
     },
     "cmp:gmail:row:share.note": {
       "h": "388363c948d7",
@@ -487,6 +487,10 @@
     "gr:alternatives/gmail:Thunderbird:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "Zu wenige Berichte"
+    },
+    "alt:gmail:app:mail.rev.bad[1]": {
+      "h": "9ef6f9cfcc00",
+      "t": "**Möglicherweise ersetzt die App nicht Gmail auf Ihrem Smartphone.** Wir konnten eine Smartphone-App, E-Mails ohne Internetverbindung oder mehrere Konten in einer Liste nicht bestätigen."
     }
   }
 }

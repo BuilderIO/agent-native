@@ -37,8 +37,8 @@
       "t": "After Effectsで日照時間を示すグラフを表示し、その下にグラフエディターを開いた画面"
     },
     "alt:after-effects:orig.rev.intro": {
-      "h": "d3bedb08cfb7",
-      "t": "After Effectsはクライアントやテンプレートで標準として使われているため、後からタイミングの変更が必要になっても、完成した動画と一緒にレイヤーやキーフレームを引き継げます。"
+      "h": "0b8ddc7a83e0",
+      "t": "After Effects は**クライアントやテンプレートが前提としている標準ツール**です。完成した動画の後からタイミングを変える必要が出ても、レイヤーやキーフレームを引き継げます。"
     },
     "alt:after-effects:orig.rev.good[0]": {
       "h": "970cfa7363fa",
@@ -109,8 +109,8 @@
       "t": "**2つの無料アプリのうち、After Effectsのプロジェクトを開けるのはEffectCraftだけです。** 古いプロジェクトの中身を確認する用途に使い、仕上げには使わないでください。不足しているクリップを再リンクして保存したところ、映像素材が消えました。完成ショットは先にAfter Effectsでレンダリングしましょう。"
     },
     "alt:after-effects:app:effectcraft.good": {
-      "h": "11e9d8c5aad7",
-      "t": "EffectCraftはタイトルだけでなく、トラックマット、モーションブラー、トラッキング、キーイング、3Dカメラにも対応しており、これらはすべてドキュメントで説明されています。**コマンドラインツールで背景が透明なタイトルを書き出せる**ので、動画編集アプリで映像に重ねられます。"
+      "h": "2c7670166edd",
+      "t": "EffectCraft はタイトル作成にとどまらず、トラックマット、モーションブラー、トラッキング、キーイング、3D カメラにも対応しています。**コマンドラインツールで背景を透明にしたタイトルを書き出せる**ので、動画編集ソフトで映像に重ねられます。"
     },
     "alt:after-effects:app:effectcraft.bad": {
       "h": "ff8edd0c9548",
@@ -137,16 +137,16 @@
       "t": "タイムラインの下に表示されたEffectCraftのグラフ画面。曲線上に速度ハンドルが表示されています。"
     },
     "alt:after-effects:app:effectcraft.rev.intro": {
-      "h": "0b21c3b3a05a",
-      "t": "EffectCraftはAfter Effectsの操作感に最も近い無料アプリです。クライアント案件の仕上げではなく、新しいプロジェクトを始めるのに向いています。"
+      "h": "eef72816d01b",
+      "t": "EffectCraft は After Effects に近い使い方ができる無料アプリで、**クライアント案件を仕上げる場所ではなく、新しいプロジェクトを始める場所です**。"
     },
     "alt:after-effects:app:effectcraft.rev.good[0]": {
       "h": "3ef99677c431",
       "t": "**タイトルを別の映像に重ねられます。** EffectCraftのコマンドラインツールで背景が透明なタイトルを書き出し、完成したクリップに重ねられました。"
     },
     "alt:after-effects:app:effectcraft.rev.good[1]": {
-      "h": "1bb4056a22e0",
-      "t": "**タイトル以外の制作にも使えます。** ドキュメントではトラックマット、モーションブラー、トラッキング、キーイング、3Dカメラを扱っているため、ショット全体を計画できます。"
+      "h": "e3bcfffbead3",
+      "t": "**トラッキングした動きをレイヤーに反映できます。** 動く被写体にタイトルを固定したり、背景のグリーンスクリーンをキーアウトしたりできます。どちらも試していません。"
     },
     "alt:after-effects:app:effectcraft.rev.good[2]": {
       "h": "d800dab872f0",
@@ -181,12 +181,12 @@
       "t": "GitHub、2026年"
     },
     "alt:after-effects:app:effectcraft.rev.q[2].text": {
-      "h": "f97aabf4c088",
-      "t": "GPUでレンダリングすると、レンダリングしたフレームごとにVRAM使用量が増え、解放されません。"
+      "h": "753e499bff06",
+      "t": "最初の wiggle エクスプレッションで太陽光線のレイヤーが壊れました。EffectCraft はすぐに警告しましたが、単純な数式で書き直す必要がありました。"
     },
     "alt:after-effects:app:effectcraft.rev.q[2].source": {
-      "h": "8bdfbd742036",
-      "t": "GitHub、2026年"
+      "h": "153caa894202",
+      "t": "Hashnode、2026年"
     },
     "alt:after-effects:app:effectcraft.rev.q[3].text": {
       "h": "db80d89b60fb",
@@ -245,8 +245,8 @@
       "t": "HyperFramesで作った、ノルウェー北極圏の映像です。再生ヘッドをドラッグすると、雪の川を背景にしたタイトルからトロムソの日照時間のグラフへ移り、タイトルに戻ります。"
     },
     "alt:after-effects:app:hyperframes.rev.intro": {
-      "h": "e5ad5a66160e",
-      "t": "HyperFramesはAfter Effectsの代替というより、何度も作る動画を自動化するためのツールです。"
+      "h": "70436ad869cb",
+      "t": "HyperFrames は After Effects の代替というより、**繰り返し作る動画を自動化するためのツールです**。"
     },
     "alt:after-effects:app:hyperframes.rev.good[0]": {
       "h": "dc3225ed7029",
@@ -377,8 +377,8 @@
       "t": "After Effects でグラフエディターを下に開いた、日照時間のグラフ"
     },
     "cmp:after-effects:takeaway": {
-      "h": "d3324abb628c",
-      "t": "自分のチャンネルや会社向けにタイトル、ローワーサード、レイヤーを重ねたグラフィックを作っていて、毎月の料金にうんざりしているなら、EffectCraft を選びましょう。新しいものから始め、納期が迫ったプロジェクトはそのままにしておきましょう。\n\n新しい言葉や数字に差し替えて同じ動画を何度も作る方や、すでにコーディングエージェントを使っている方には、HyperFrames がおすすめです。\n\nクライアントから .aep ファイルが届く方、有料プラグインで作品の見た目を作り込んでいる方、**納品が遅れるとサブスクリプション料金以上の損失が出る方は、After Effects を使い続けましょう**。どちらの無料アプリも After Effects のプラグインには対応しておらず、クライアントのプロジェクトを最後まで仕上げられる保証もありません。"
+      "h": "329c967ecda0",
+      "t": "月額料金を抑えたい人が自分のチャンネル向けにタイトル、ローワーサード、レイヤー付きのグラフィックを作るなら、**EffectCraft を選びましょう**。新しい制作から始め、納期のある案件はそのまま使い続けてください。\n\n新しい文字や数字に変えて同じ動画を何度も作る人や、コーディングエージェントをすでに使っている人には、**HyperFrames がおすすめです**。\n\nクライアントから .aep ファイルが届く人、有料プラグインに作品の見た目を頼っている人、納期遅れの損失がサブスクリプション料金を上回る人は、**After Effects を使い続けましょう**。どちらの無料アプリも After Effects のプラグインは動作せず、クライアント案件を仕上げる用途には頼れません。"
     },
     "cmp:after-effects:method": {
       "h": "deb5dfa95cbe",
@@ -477,12 +477,12 @@
       "t": "**あるレビュアーのwiggleエクスプレッションでレイヤーが壊れました。** EffectCraftがそれを知らせたため、シンプルな数式で書き直しました。"
     },
     "cmp:after-effects:fb[1].q[0].text": {
-      "h": "753e499bff06",
-      "t": "最初のwiggleエクスプレッションで太陽光線のレイヤーが壊れました。EffectCraftがすぐに警告してくれましたが、シンプルな数式で書き直す必要がありました。"
+      "h": "c4a16d672246",
+      "t": "新しいバージョンの After Effects が動かない古い macOS を使っている私たちにとって、EffectCraft は画期的なアプリです。"
     },
     "cmp:after-effects:fb[1].q[0].source": {
-      "h": "153caa894202",
-      "t": "Hashnode、2026年"
+      "h": "8bdfbd742036",
+      "t": "GitHub、2026年"
     },
     "cmp:after-effects:fb[2].love": {
       "h": "d5cb372f0d3b",
@@ -607,6 +607,22 @@
     "gr:alternatives/after-effects:HyperFrames:Performance.st": {
       "h": "51e3a01219f2",
       "t": "未テスト"
+    },
+    "cmp:after-effects:gridIntro": {
+      "h": "3631a5766bc2",
+      "t": "**3つともアニメーションタイトルを作れます。** 差が出るのはエフェクトショットです。HyperFrames にはグリーンスクリーンのキーイング機能も、汎用のモーショントラッカーもありません。\n\nEffectCraft には After Effects とほぼ同じツールが揃っていますが、以前のプロジェクトで使っていたプラグインや .ffx プリセットは読み込めません。"
+    },
+    "cmp:after-effects:fb[1].love": {
+      "h": "1e812181e71b",
+      "t": "**古い Mac で再び制作できるようになります。** あるユーザーの macOS では新しい After Effects が動作せず、EffectCraft を画期的だと評しています。"
+    },
+    "cmp:after-effects:fb[1].q[1].text": {
+      "h": "753e499bff06",
+      "t": "最初の wiggle エクスプレッションで太陽光線のレイヤーが壊れました。EffectCraft はすぐに警告しましたが、単純な数式で書き直す必要がありました。"
+    },
+    "cmp:after-effects:fb[1].q[1].source": {
+      "h": "153caa894202",
+      "t": "Hashnode, 2026"
     }
   }
 }

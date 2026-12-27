@@ -57,8 +57,8 @@
       "t": "OpenCode를 사용하면 터미널이나 데스크톱 앱에서 로컬 AI 모델과 호스팅 AI 모델을 바꿔가며 쓸 수 있습니다. Claude Code를 떠나기 전에 OpenCode가 어떤 프로젝트 지침을 읽는지 확인하세요."
     },
     "rev:opencode:v.intro": {
-      "h": "35e814571c86",
-      "t": "**OpenCode로 전환하는 가장 큰 이유는 모델을 선택할 수 있다는 점입니다.** 작업을 맡기기 전에 프로젝트 지침을 확인하세요. 한 폴더에 CLAUDE.md와 AGENTS.md가 모두 있으면 Claude Code는 CLAUDE.md를 우선합니다.\n\nOpenCode는 AGENTS.md를 우선합니다."
+      "h": "0f18fa721b4f",
+      "t": "**OpenCode가 Claude Code 프로젝트와 지침까지 그대로 이어받아 작업할 수 있을까요?** 작업을 맡기기 전에 프로젝트 지침부터 확인하세요. 폴더에 CLAUDE.md와 AGENTS.md가 모두 있으면 Claude Code는 CLAUDE.md를 우선합니다.\n\n반면 OpenCode는 AGENTS.md를 우선합니다."
     },
     "rev:opencode:v.good[0]": {
       "h": "6b2956f61b22",
@@ -599,6 +599,50 @@
     "gr:reviews/opencode:OpenCode:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "테스트하지 않음"
+    },
+    "rev:opencode:note:project-instructions": {
+      "h": "8c425f26d863",
+      "t": "Claude Code는 CLAUDE.md를 읽습니다. 프로젝트에 CLAUDE.md가 없으면 AGENTS.md를 읽습니다. OpenCode는 두 파일을 모두 읽으며, 폴더에 둘 다 있으면 AGENTS.md를 사용합니다."
+    },
+    "rev:opencode:note:permissions": {
+      "h": "2f7da3397026",
+      "t": "규칙이 적용되는 방식은 서로 다릅니다. OpenCode에서는 마지막으로 일치하는 규칙이 우선 적용됩니다."
+    },
+    "rev:opencode:note:undo": {
+      "h": "5f8aea7b6fce",
+      "t": "Claude Code는 셸 명령으로만 변경된 파일이나 대부분의 도우미 에이전트가 수정한 내용을 되돌릴 수 없습니다. OpenCode는 Git 프로젝트가 필요하며, 무시된 파일과 2 MB가 넘는 새 파일은 건너뜁니다."
+    },
+    "rev:opencode:note:model-choice": {
+      "h": "7746b746b247",
+      "t": "Claude Code는 게이트웨이를 통해 다른 모델에 연결할 수 있지만 Anthropic은 이를 지원하지 않습니다. OpenCode는 200개가 넘는 제공업체와 사용자 컴퓨터에 설치된 모델을 지원합니다."
+    },
+    "rev:opencode:note:skills": {
+      "h": "e637acdc4dac",
+      "t": "OpenCode는 .claude 폴더 안의 스킬도 찾습니다."
+    },
+    "rev:opencode:note:helper-agents": {
+      "h": "85051ed77b21",
+      "t": "OpenCode에서는 각 도우미에 서로 다른 모델을 지정할 수 있습니다."
+    },
+    "rev:opencode:note:scripts-plugins": {
+      "h": "10a313d5b5af",
+      "t": "Claude Code는 훅을 통해 스크립트를 실행합니다. OpenCode는 플러그인을 사용합니다."
+    },
+    "rev:opencode:note:scheduled-cloud": {
+      "h": "20dfbd405c75",
+      "t": "클라우드 예약 작업은 컴퓨터가 꺼져 있어도 Anthropic 인프라에서 실행됩니다. Desktop 예약 작업과 /loop를 사용하려면 컴퓨터가 필요합니다. Anthropic은 클라우드 작업을 연구 프리뷰라고 부릅니다. OpenCode에서는 별도의 상시 실행 OpenCode 서버를 설정하고 관리하면 컴퓨터가 꺼져 있어도 예약 작업을 실행할 수 있습니다."
+    },
+    "rev:opencode:note:phone": {
+      "h": "9a00f7dbbb26",
+      "t": "Claude Code는 Claude 모바일 앱에서 사용할 수 있습니다. OpenCode에는 자체 iPhone 및 Android 앱이 있습니다."
+    },
+    "rev:opencode:note:mcp": {
+      "h": "df041dece89a",
+      "t": "두 앱 모두 에이전트가 호출할 수 있는 추가 도구인 MCP 서버에 연결됩니다."
+    },
+    "rev:opencode:note:desktop-app": {
+      "h": "f75e4c2bf7f0",
+      "t": "두 앱 모두 데스크톱 앱이 있어 터미널 밖에서도 작업할 수 있습니다."
     }
   }
 }

@@ -37,8 +37,8 @@
       "t": "Un graphique des heures de clarté dans After Effects, avec l’Éditeur de graphiques ouvert en dessous"
     },
     "alt:after-effects:orig.rev.intro": {
-      "h": "d3bedb08cfb7",
-      "t": "After Effects est la référence sur laquelle s’appuient les clients et les modèles. Ses calques et ses images clés peuvent donc accompagner le film terminé si quelqu’un doit en modifier le rythme plus tard."
+      "h": "0b8ddc7a83e0",
+      "t": "After Effects est **la référence sur laquelle les clients et les modèles comptent**. Ses calques et ses images clés peuvent être repris avec le film final quand quelqu’un doit en modifier le timing plus tard."
     },
     "alt:after-effects:orig.rev.good[0]": {
       "h": "970cfa7363fa",
@@ -109,8 +109,8 @@
       "t": "**EffectCraft est la seule des deux applications gratuites à ouvrir les projets After Effects.** Servez-vous-en pour examiner un ancien projet, pas pour le terminer. Quand nous avons rétabli les liens vers des clips manquants puis enregistré le projet, des séquences ont disparu. Commencez donc par exporter les plans terminés dans After Effects."
     },
     "alt:after-effects:app:effectcraft.good": {
-      "h": "11e9d8c5aad7",
-      "t": "EffectCraft permet de faire bien plus que des titres : sa documentation couvre les caches de piste, le flou de mouvement, le suivi, l’incrustation et les caméras 3D. **Son outil en ligne de commande peut exporter un titre sur fond transparent**, prêt à être superposé à une séquence dans votre éditeur vidéo."
+      "h": "2c7670166edd",
+      "t": "EffectCraft va bien au-delà des titres, avec des caches de piste, le flou de mouvement, le suivi, l’incrustation et des caméras 3D. **Son outil en ligne de commande peut exporter un titre sur fond transparent**, prêt à être superposé à des séquences dans votre logiciel de montage vidéo."
     },
     "alt:after-effects:app:effectcraft.bad": {
       "h": "ff8edd0c9548",
@@ -137,16 +137,16 @@
       "t": "La vue graphique d’EffectCraft sous la timeline, avec les poignées de vélocité sur une courbe."
     },
     "alt:after-effects:app:effectcraft.rev.intro": {
-      "h": "0b21c3b3a05a",
-      "t": "EffectCraft est l’alternative gratuite la plus proche de la méthode de travail d’After Effects. C’est un bon point de départ pour un nouveau projet, mais pas pour terminer celui d’un client."
+      "h": "eef72816d01b",
+      "t": "EffectCraft est l’alternative gratuite la plus proche du fonctionnement d’After Effects et **l’outil à privilégier pour commencer un nouveau projet, plutôt que pour terminer celui d’un client**."
     },
     "alt:after-effects:app:effectcraft.rev.good[0]": {
       "h": "3ef99677c431",
       "t": "**Les titres peuvent se superposer à d’autres séquences.** L’outil en ligne de commande d’EffectCraft a exporté un titre transparent que nous avons pu superposer à un clip terminé."
     },
     "alt:after-effects:app:effectcraft.rev.good[1]": {
-      "h": "1bb4056a22e0",
-      "t": "**L’application va au-delà des titres.** La documentation couvre les caches de piste, le flou de mouvement, le suivi, l’incrustation et les caméras 3D : vous pouvez donc y préparer un plan entier."
+      "h": "e3bcfffbead3",
+      "t": "**Le mouvement suivi peut animer un calque.** Vous pouvez fixer un titre à un élément en mouvement ou supprimer un fond vert derrière lui. Nous n’avons essayé ni l’un ni l’autre."
     },
     "alt:after-effects:app:effectcraft.rev.good[2]": {
       "h": "d800dab872f0",
@@ -181,12 +181,12 @@
       "t": "GitHub, 2026"
     },
     "alt:after-effects:app:effectcraft.rev.q[2].text": {
-      "h": "f97aabf4c088",
-      "t": "Lors du rendu avec le GPU, l’utilisation de la VRAM augmente à chaque image rendue et la mémoire n’est pas libérée."
+      "h": "753e499bff06",
+      "t": "Ma première expression wiggle a cassé le calque des rayons du soleil. EffectCraft l’a signalé tout de suite, mais j’ai dû la réécrire avec des calculs simples."
     },
     "alt:after-effects:app:effectcraft.rev.q[2].source": {
-      "h": "8bdfbd742036",
-      "t": "GitHub, 2026"
+      "h": "153caa894202",
+      "t": "Hashnode, 2026"
     },
     "alt:after-effects:app:effectcraft.rev.q[3].text": {
       "h": "db80d89b60fb",
@@ -245,8 +245,8 @@
       "t": "Un film sur la Norvège arctique réalisé avec HyperFrames. En faisant glisser la tête de lecture, on passe du titre à une rivière enneigée, puis à un graphique des heures de clarté à Tromsø, avant de revenir au titre."
     },
     "alt:after-effects:app:hyperframes.rev.intro": {
-      "h": "e5ad5a66160e",
-      "t": "HyperFrames remplace moins After Effects qu’il ne permet d’automatiser les vidéos que vous créez encore et encore."
+      "h": "70436ad869cb",
+      "t": "HyperFrames remplace moins After Effects qu’il ne propose **un moyen d’automatiser les vidéos que vous refaites encore et encore**."
     },
     "alt:after-effects:app:hyperframes.rev.good[0]": {
       "h": "dc3225ed7029",
@@ -377,8 +377,8 @@
       "t": "Un graphique des heures de clarté dans After Effects, avec l’Éditeur de graphiques ouvert en dessous"
     },
     "cmp:after-effects:takeaway": {
-      "h": "d3324abb628c",
-      "t": "Choisissez EffectCraft si vous créez des titres, des bandeaux et des compositions graphiques en calques pour votre chaîne ou votre entreprise, et que vous en avez assez de payer chaque mois. Commencez un nouveau projet et laissez de côté celui dont l’échéance approche.\n\nChoisissez HyperFrames si vous refaites souvent la même vidéo avec de nouveaux mots ou chiffres, ou si vous travaillez déjà avec un agent de codage.\n\n**Gardez After Effects si vos clients vous envoient des fichiers .aep, si votre style dépend de plug-ins payants**, ou si un retard de livraison coûte plus cher que l’abonnement. Aucune des deux applications gratuites ne prend en charge les plug-ins After Effects ni ne peut être utilisée en toute confiance pour terminer le projet d’un client."
+      "h": "329c967ecda0",
+      "t": "**Choisissez EffectCraft pour créer des titres, des bandeaux et des compositions graphiques en calques** pour votre propre chaîne, si vous en avez assez de payer chaque mois. Commencez par un nouveau projet et gardez votre projet avec une échéance dans son application actuelle.\n\n**Choisissez HyperFrames si vous refaites sans cesse la même vidéo** avec de nouveaux mots ou chiffres, ou si vous travaillez déjà avec un agent de programmation.\n\n**Restez sur After Effects si vos clients vous envoient des fichiers .aep, si votre style dépend de plug-ins payants**, ou si un retard de livraison vous coûterait plus cher que l’abonnement. Aucune des deux applications gratuites n’exécute les plug-ins After Effects ni ne peut terminer en toute fiabilité un projet client."
     },
     "cmp:after-effects:method": {
       "h": "deb5dfa95cbe",
@@ -477,12 +477,12 @@
       "t": "**L’expression wiggle d’une personne a cassé un calque.** EffectCraft l’a signalé, et la personne l’a réécrite avec des calculs simples."
     },
     "cmp:after-effects:fb[1].q[0].text": {
-      "h": "753e499bff06",
-      "t": "ma première expression wiggle a cassé le calque des rayons du soleil. EffectCraft l’a signalé tout de suite, mais j’ai dû la réécrire avec des calculs simples."
+      "h": "c4a16d672246",
+      "t": "EffectCraft a tout changé pour les personnes qui, comme nous, utilisent d’anciennes versions de macOS incapables d’exécuter les versions récentes d’After Effects."
     },
     "cmp:after-effects:fb[1].q[0].source": {
-      "h": "153caa894202",
-      "t": "Hashnode, 2026"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "cmp:after-effects:fb[2].love": {
       "h": "d5cb372f0d3b",
@@ -607,6 +607,22 @@
     "gr:alternatives/after-effects:HyperFrames:Performance.st": {
       "h": "51e3a01219f2",
       "t": "Non testé"
+    },
+    "cmp:after-effects:gridIntro": {
+      "h": "3631a5766bc2",
+      "t": "**Les trois applications peuvent créer un titre animé.** Les différences apparaissent sur les plans avec effets : HyperFrames n’a ni outil d’incrustation sur fond vert ni outil général de suivi de mouvement.\n\nEffectCraft répertorie la plupart des mêmes outils qu’After Effects, mais ne peut pas charger les plug-ins ni les préréglages .ffx que vos anciens projets peuvent utiliser."
+    },
+    "cmp:after-effects:fb[1].love": {
+      "h": "1e812181e71b",
+      "t": "**Une solution pour utiliser un ancien Mac.** Le macOS d’une personne ne peut pas exécuter les versions récentes d’After Effects, et elle qualifie EffectCraft de solution qui a tout changé."
+    },
+    "cmp:after-effects:fb[1].q[1].text": {
+      "h": "753e499bff06",
+      "t": "Ma première expression wiggle a cassé le calque des rayons du soleil. EffectCraft l’a signalé tout de suite, mais j’ai dû la réécrire avec des calculs simples."
+    },
+    "cmp:after-effects:fb[1].q[1].source": {
+      "h": "153caa894202",
+      "t": "Hashnode, 2026"
     }
   }
 }

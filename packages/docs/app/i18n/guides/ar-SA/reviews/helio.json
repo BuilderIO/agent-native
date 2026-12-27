@@ -427,6 +427,10 @@
     "gr:reviews/helio:Helio:Compatibility.st": {
       "h": "6cd49c0652e4",
       "t": "يتعذر الاختبار حاليًا"
+    },
+    "rev:helio:note:cut-clips": {
+      "h": "17d64408c1fe",
+      "t": "يتيح لك Ableton Live تقسيم الصوت وتشذيبه ونقله على المخطط الزمني. أما Helio فيتعامل مع النغمات لا التسجيلات."
     }
   }
 }

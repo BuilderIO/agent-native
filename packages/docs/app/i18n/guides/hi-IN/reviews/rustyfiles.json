@@ -49,8 +49,8 @@
       "t": "RustyFiles Mac पर दो फ़ोल्डर साथ-साथ दिखाता है और ZIP को खोले बिना उसमें फ़ाइलें देखने देता है, लेकिन इससे बनाया गया ZIP लिंक वाली फ़ाइलें छोड़ सकता है।"
     },
     "rev:rustyfiles:v.intro": {
-      "h": "3959266e1752",
-      "t": "RustyFiles एक मुफ़्त फ़ाइल मैनेजर है, जिसमें दो पैन साथ-साथ दिखते हैं। **क्या इससे बड़े फ़ोटो शूट को व्यवस्थित करना और ZIP के अंदर झाँकना, Finder की कई विंडो संभालने से आसान हो सकता है?**"
+      "h": "a4bc04be2513",
+      "t": "**क्या RustyFiles किसी बड़े फोटो शूट को छांटने और ZIP के अंदर झांकने को Finder विंडो संभालने से आसान बना सकता है?**"
     },
     "rev:rustyfiles:v.good[0]": {
       "h": "ad280335df5d",
@@ -531,6 +531,46 @@
     "gr:reviews/rustyfiles:RustyFiles:Development.st": {
       "h": "18fdd549b2ed",
       "t": "नया"
+    },
+    "rev:rustyfiles:note:search-files": {
+      "h": "3ca69d7ce25d",
+      "t": "Finder फ़ाइलों को नाम से और उनके अंदर के शब्दों से खोजता है। RustyFiles फ़ाइलों के नाम खोजता है, फ़ाइलों के अंदर के शब्द नहीं।"
+    },
+    "rev:rustyfiles:note:make-and-open-zip-files": {
+      "h": "bf3c3d204584",
+      "t": "Finder: ZIP फ़ाइलें बनाता और खोलता है। RustyFiles: बनाई गई ZIP फ़ाइलों में लिंक की गई फ़ाइलें शामिल नहीं करता।"
+    },
+    "rev:rustyfiles:note:color-tags": {
+      "h": "5531c1b3c674",
+      "t": "RustyFiles: वही इस्तेमाल करता है।"
+    },
+    "rev:rustyfiles:note:rename-many-files-at-once": {
+      "h": "097ea37cf835",
+      "t": "RustyFiles: टकराव होने पर आपको चेतावनी देता है।"
+    },
+    "rev:rustyfiles:note:airdrop": {
+      "h": "c628820c8ab4",
+      "t": "RustyFiles: Agent-Native वर्शन में आसपास के डिवाइस के साथ शेयरिंग बंद है। इसे बनाने वाले की अपनी Mac डाउनलोड में AirDrop है।"
+    },
+    "rev:rustyfiles:note:smart-folders": {
+      "h": "adf41c6cab11",
+      "t": "RustyFiles: Finder में बनाए गए Smart Folders खोलता है।"
+    },
+    "rev:rustyfiles:note:run-the-desktop-and-its-icons": {
+      "h": "b2dbe0bc5eb5",
+      "t": "RustyFiles: यह सुविधा सिर्फ़ इसके Windows वर्शन में है।"
+    },
+    "rev:rustyfiles:note:see-whats-filling-your-disk": {
+      "h": "a17e4acbdd13",
+      "t": "Finder: Calculate all sizes चालू करने पर फ़ोल्डर का आकार दिखा सकता है और उसी के आधार पर क्रम लगा सकता है। RustyFiles हर फ़ाइल और फ़ोल्डर की जगह जोड़कर कुल आकार बताता है।"
+    },
+    "rev:rustyfiles:note:compare-two-folders": {
+      "h": "120dc34b52b3",
+      "t": "इसके लिए RustyFiles में Compare folders मॉड चाहिए।"
+    },
+    "rev:rustyfiles:note:copy-move-delete": {
+      "h": "cb2234eda360",
+      "t": "दोनों फ़ाइलें कॉपी, मूव, रीनेम और डिलीट करते हैं, और डिलीट की गई फ़ाइलें Trash में जाती हैं। RustyFiles में ये काम इसके दो पैनल के बीच होते हैं।"
     }
   }
 }

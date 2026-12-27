@@ -451,6 +451,10 @@
     "gr:reviews/opendaw:openDAW:Development.st": {
       "h": "5f1009f86533",
       "t": "कोई सार्वजनिक रिकॉर्ड नहीं"
+    },
+    "rev:opendaw:note:cut-clips": {
+      "h": "e45244cdc445",
+      "t": "दोनों में टाइमलाइन पर ऑडियो को बाँट, छोटा और खिसका सकते हैं।"
     }
   }
 }

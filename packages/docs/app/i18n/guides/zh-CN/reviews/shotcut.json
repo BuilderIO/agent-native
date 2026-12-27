@@ -37,12 +37,12 @@
       "t": "功能"
     },
     "rev:shotcut:tradeoff": {
-      "h": "3e2c77f838b4",
-      "t": "**从功能列表来看，Shotcut 能满足大多数简单剪辑的需求：**字幕、色轮、抖动画面稳定、动画缩放和响度计。\n\n**项目规模变大时，它的不足就会显现。**它不支持多机位剪辑，也无法在没有绿幕的情况下抠出人物。\n\n每条轨道都有音量滑块，但我们没找到录制滑块操作的方法。调色方面有色轮和示波器，但暂时没有曲线工具。"
+      "h": "3e37bb81e3d0",
+      "t": "**从功能上看，Shotcut 能满足大多数简单剪辑需求：**字幕、色轮、稳定抖动画面、动画缩放和响度表。\n\n**处理更大的项目时，它的不足就显现出来了。**它不支持多机位剪辑，无法在没有绿幕的情况下抠出人物，目前也没有色彩曲线。"
     },
     "rev:shotcut:takeaway": {
-      "h": "3a16bc425cf1",
-      "t": "**如果您从头到尾制作自己的视频，可以选择 Shotcut。**它适合教程、对镜讲话、学校项目和家庭影片。\n\n先用它制作一段短视频，完整看完导出结果，再决定是否取消任何订阅。\n\n**如果别人会发项目给您，请继续使用 Premiere Pro**；如果您用多台摄像机拍摄，或标题和图形来自 After Effects，也建议继续使用。Shotcut 无法打开 Premiere 项目。\n\n**如果您依赖 Final Cut Pro 的磁性时间线、多机位功能或素材搜索，请继续使用 Final Cut Pro。**如果您想找一款免费的多机位编辑器，可以看看 Kdenlive，不过我们还没试过在里面切换摄像机画面。"
+      "h": "6f628593acd4",
+      "t": "**如果您想从头到尾制作自己的视频，可以选择 Shotcut。**它适合制作教程、对镜讲话视频、学校项目和家庭影片。\n\n先用它制作一段短视频并完整观看导出结果，然后再取消其他服务。\n\n**如果别人会把项目发给您，请继续使用 Premiere Pro**；如果您用多台摄像机拍摄，或者标题和图形来自 After Effects，也建议继续使用 Premiere Pro。\n\n**如果您依赖 Final Cut Pro 的磁性时间线、多机位功能或素材搜索，请继续使用 Final Cut Pro。**"
     },
     "rev:shotcut:feedback": {
       "h": "ea11937c59c3",
@@ -65,8 +65,8 @@
       "t": "**内置字幕功能。**下载语音文件后，Shotcut 可以在您的电脑上聆听视频并生成字幕。我们还没试过这项功能。"
     },
     "rev:shotcut:v.good[2]": {
-      "h": "e92f4a790ee7",
-      "t": "**它能帮您平衡声音。**一个工具会在上方轨道声音变大时降低音乐音量，另一个工具会为每条轨道推荐音量。我们都还没试过。"
+      "h": "4b09ac536225",
+      "t": "**它可以在有人声时降低音乐音量。**另一个工具会为每条音轨建议音量。我们都没有试过。"
     },
     "rev:shotcut:v.bad[0]": {
       "h": "c10ac176a6be",
@@ -241,8 +241,8 @@
       "t": "上方轨道声音变大时，Shotcut 会降低音乐音量，之后再调回来。请勿把嘈杂片段放在这些轨道上，否则它们也会让音乐音量降低。"
     },
     "rev:shotcut:story:sound.b[2].t[0]": {
-      "h": "932ff6cc4848",
-      "t": "如果您不确定音量该怎么设，Audio Mixing Assistant 会询问每条轨道的用途，并列出建议的调整。我们还没有试用这两种工具中的任何一种。"
+      "h": "095242c3fdaa",
+      "t": "如果您不确定音量设置，Audio Mixing Assistant 会询问每条音轨的用途，并列出建议的调整，您可以取消勾选不喜欢的调整。我们没有试过这两个工具。"
     },
     "rev:shotcut:story:sound.b[3].img[0].alt": {
       "h": "9f6597e076d9",
@@ -261,12 +261,12 @@
       "t": "轨道混音器，右侧为闪避控制"
     },
     "rev:shotcut:story:sound.b[4].t[0]": {
-      "h": "f6580e5f153e",
-      "t": "**混音由您掌控。**Shotcut 会先列出它要做的更改，您可以取消勾选不喜欢的项目。"
+      "h": "60ec424a6af4",
+      "t": "**Premiere Pro 仍然提供更多控制。**您可以在播放时录制推子操作；我们没有在 Shotcut 中找到实现这一点的方法。"
     },
     "rev:shotcut:story:sound.b[5].t[0]": {
-      "h": "60ec424a6af4",
-      "t": "**Premiere Pro 仍然能提供更多控制。**您可以在播放时录制推子操作，而我们没找到在 Shotcut 中录制的方法。"
+      "h": "6afa7496c136",
+      "t": "如果要细致修复录音，Shotcut 的开发者建议使用 Audacity，这是一款免费的音频编辑器。"
     },
     "rev:shotcut:story:sound.b[6].t[0]": {
       "h": "6afa7496c136",
@@ -305,20 +305,20 @@
       "t": "您可以放心用 Shotcut 剪长项目吗？"
     },
     "rev:shotcut:story:can-you-trust-shotcut-with-a-long-project.b[0].t[0]": {
-      "h": "19284a21da7f",
-      "t": "**先试试短项目。** 我们还没有在 Shotcut 中手动剪完一部长片。"
+      "h": "eefa69b45b37",
+      "t": "**先试着制作一个短项目。**我们没有在 Shotcut 中手动剪辑过完整影片；有位评测者反馈，播放带文字或效果的片段时会卡顿。"
     },
     "rev:shotcut:story:can-you-trust-shotcut-with-a-long-project.b[1].t[0]": {
-      "h": "4d859c873854",
-      "t": "一位评测者反映，播放带文字或效果的片段时会卡顿。"
+      "h": "d3b959f279da",
+      "t": "**请经常保存，并在设置中将 Backup 改为 Hourly。**Shotcut 大约每天才保留一次旧版本，而且只有在您保存时才会保留。"
     },
     "rev:shotcut:story:can-you-trust-shotcut-with-a-long-project.b[2].t[0]": {
-      "h": "d3b959f279da",
-      "t": "**请经常保存，并在设置中将 Backup 改为 Hourly。**Shotcut 大约每天才保存一次旧版本，而且只有在您保存时才会进行。"
+      "h": "8d5bfe49bc94",
+      "t": "它还会在您工作时保存一份恢复副本。项目崩溃后重新打开时，它会提供这份副本。我们没有测试它能否恢复较长的剪辑项目。"
     },
     "rev:shotcut:story:can-you-trust-shotcut-with-a-long-project.b[3].t[0]": {
-      "h": "8d5bfe49bc94",
-      "t": "它还会在您工作时保存一份恢复副本，并在项目崩溃后重新打开时提供该副本。我们没有测试它能否恢复较长的剪辑项目。"
+      "h": "986ec0077916",
+      "t": "**退出前请先关闭项目**，因为我们每次在项目仍打开时退出，Shotcut 都会崩溃。已保存的工作没有受影响，但也请另外备份项目和素材。"
     },
     "rev:shotcut:story:can-you-trust-shotcut-with-a-long-project.b[4].t[0]": {
       "h": "7d46fcdde177",
@@ -357,12 +357,12 @@
       "t": "**您的横屏版本会保持原样。**关闭 Reframe 后，您也可以导出横屏版本。"
     },
     "rev:shotcut:story:vertical.b[3].t[0]": {
-      "h": "ccb7fa4d21f5",
-      "t": "**Shotcut 不会替您寻找主体。**您需要逐个检查镜头，或让画框跟随已追踪的对象。"
+      "h": "dbe196bdf771",
+      "t": "**Shotcut 不会替您寻找主体。**您需要自行检查每个镜头，或让画面跟随已跟踪的对象。整个视频中的画面尺寸保持不变。"
     },
     "rev:shotcut:story:vertical.b[4].t[0]": {
-      "h": "5c52c05cb931",
-      "t": "画框在整段视频中保持相同大小。Linear 10-bit GPU/CPU mode 下无法使用 Reframe。"
+      "h": "6a4d987dd21e",
+      "t": "Linear 10-bit GPU/CPU 模式下无法使用 Reframe。如果您只需要竖屏版本，可以直接创建竖屏项目。"
     },
     "rev:shotcut:story:vertical.b[5].t[0]": {
       "h": "17cd50281a4e",
@@ -437,8 +437,8 @@
       "t": "，让 Shotcut 分析片段，然后将该运动加载到文字滤镜中。"
     },
     "rev:shotcut:story:tracking.b[1].t[0]": {
-      "h": "d66004a37977",
-      "t": "同一段运动也可以引导蒙版或您叠加的图片。我们跟踪过一个片段，但还没试过将文字附加到跟踪对象上。"
+      "h": "792f26dd7f7c",
+      "t": "您只需跟踪一次：同一段运动也可以用来引导遮罩或叠加的图片。我们跟踪过一个片段，但没有试过关联文字。"
     },
     "rev:shotcut:story:tracking.b[2].img[0].alt": {
       "h": "cd38245cf916",
@@ -449,8 +449,8 @@
       "t": "绿色框正在跟随小屋"
     },
     "rev:shotcut:story:tracking.b[3].t[0]": {
-      "h": "016d2d3f9404",
-      "t": "**只需跟踪一次。** 多个元素可以使用同一段运动，因此名称和箭头可以同时跟随同一个人。"
+      "h": "77b045b025d9",
+      "t": "**把小调整留到最后。**如果您手动调整运动后又重新加载跟踪数据，之前的调整就会丢失。"
     },
     "rev:shotcut:story:tracking.b[4].t[0]": {
       "h": "77b045b025d9",
@@ -687,6 +687,14 @@
     "gr:reviews/shotcut:Shotcut:Performance.st": {
       "h": "f83d298e6751",
       "t": "未评分"
+    },
+    "rev:shotcut:story:vertical.b[5].img[0].alt": {
+      "h": "adc9f8c7b5fb",
+      "t": "Shotcut 中一段竖屏极光视频，配有文字 This is what aurora looks like from above"
+    },
+    "rev:shotcut:story:vertical.b[5].img[0].detail": {
+      "h": "0d676b1c21f4",
+      "t": "一个竖屏项目，宽画面片段放大后铺满画面"
     }
   }
 }

@@ -45,16 +45,16 @@
       "t": "Kevin MacLeod"
     },
     "alt:audition:orig.rev.intro": {
-      "h": "f30c091c16a3",
-      "t": "Audition 将频谱修复和完整的多轨混音器放在同一个应用中，因此您可以修好有问题的声音，并调整节目音量平衡，无需切换工具。"
+      "h": "798a617c0cd3",
+      "t": "**Audition 在一款应用中提供频谱修复和完整的多轨混音器**，因此你可以修复糟糕的声音，并调好整集音频，而无需切换工具。"
     },
     "alt:audition:orig.rev.good[0]": {
       "h": "d3d08cbb1ba1",
       "t": "**精细修复就在混音功能旁边。**在频谱视图中，您可以框选人声下方的一声哔音，而不用剪掉整个词，然后直接切换到多轨视图。"
     },
     "alt:audition:orig.rev.good[1]": {
-      "h": "df08fd9132db",
-      "t": "**重复的清理工作可以批量处理。**Adobe 的批处理工具可以将相同的编辑应用到整个文件夹的录音上，Audacity 4.0 没有这项功能。"
+      "h": "9a387f052894",
+      "t": "**重复性清理工作可以批量处理。** Adobe 的批量工具可以对整个录音文件夹应用相同编辑，这是 Audacity 4 所缺少的功能。"
     },
     "alt:audition:orig.rev.bad[0]": {
       "h": "a306df71cc7f",
@@ -113,8 +113,8 @@
       "t": "在 Audacity 的频谱图中，您可以像在 Audition 中一样，把一声哔音从人声中单独选出来。**Audacity 4 支持同时选中多个片段，并一起移动、剪辑或拉伸**，编排整档节目时会更方便。"
     },
     "alt:audition:app:audacity.bad": {
-      "h": "fcd881f674ab",
-      "t": "**Audacity 的重大改版也舍弃了一些功能。**4.0 版本没有批处理宏、混音器面板和 MIDI 音轨，因此升级前需要检查每周处理整个文件夹的工作流程。Agent-Native 版本也不支持外部插件。"
+      "h": "9de3abb367e4",
+      "t": "**Audacity 改版后有些工具不见了。** Audacity 4 缺少批量宏、混音器面板和 MIDI 音轨，升级前请先检查每周处理整个文件夹的工作流程。Agent-Native 版本也不支持外部插件。"
     },
     "alt:audition:app:audacity.slides[0].alt": {
       "h": "8b090cb3aba5",
@@ -133,24 +133,24 @@
       "t": "Audacity 中的一条短音调音轨。播放头沿放大的波形移动，电平表随之升高；随后播放停止，播放头回到开头。"
     },
     "alt:audition:app:audacity.rev.intro": {
-      "h": "4ea81fad4282",
-      "t": "录制和整理人声，Audacity 是免费的选择。它没有混音器窗口，因此在 Audition 或 SoundCraft 中处理多音轨节目会更方便。"
+      "h": "ddba946d58f5",
+      "t": "**Audacity 是免费录音和整理人声的选择。** 它没有混音器窗口，因此多轨节目用 Audition 或 SoundCraft 会更方便。"
     },
     "alt:audition:app:audacity.rev.good[0]": {
       "h": "42aa696d5756",
       "t": "**日常的人声编辑很省事。**一位 REAPER 用户仍会用 Audacity 录制人声片段，因为这样更轻松；您还可以沿音量线调低音乐，让人声更突出。"
     },
     "alt:audition:app:audacity.rev.good[1]": {
-      "h": "67ac6e2f8c08",
-      "t": "**可以免费降低持续的嘶声。**手册介绍了如何采集一段背景噪音，再清理录音的其余部分。"
+      "h": "0bca5ed9f887",
+      "t": "**可以免费降低持续的嘶嘶声。** Audacity 的文档介绍了如何截取一段背景噪音进行采样，再用它清理录音的其余部分。"
     },
     "alt:audition:app:audacity.rev.good[2]": {
       "h": "0567e1b32143",
       "t": "**它能在不同平台间顺畅使用。**一位资深用户在 Mac、Windows 和 Linux 上都使用它。"
     },
     "alt:audition:app:audacity.rev.bad[0]": {
-      "h": "08a60aa69bf8",
-      "t": "**4.0 版本没有包含 3 版的一些工具。**4.0 没有批处理宏、混音器面板和 MIDI 音轨；一位教师也找不到磁带式变速功能，因此现有工作流程暂时可能还需要使用 3 版。"
+      "h": "80dbacaa2c26",
+      "t": "**Audacity 4 缺少版本 3 的部分工具。** Audacity 4 没有批量宏、混音器面板和 MIDI 音轨；还有一位教师找不到磁带式变速功能。如果你的日常流程依赖这些工具，请保留版本 3。"
     },
     "alt:audition:app:audacity.rev.bad[1]": {
       "h": "79aa2c8b8823",
@@ -245,16 +245,16 @@
       "t": "放大显示一段完整的、虚构的 6 秒录音，这段录音是在 SoundCraft 中制作的。"
     },
     "alt:audition:app:soundcraft.rev.intro": {
-      "h": "760f6862b40f",
-      "t": "SoundCraft 是一款免费的多轨混音器，适合处理录音已经很干净的节目和歌曲。请先在其他地方录音并清理，再用它混音，同时保留原始文件，因为开发者仍将它称为预 alpha 版。"
+      "h": "a9694af72133",
+      "t": "**SoundCraft 是一款免费的多轨混音器**，适合录音已经干净的节目和歌曲。请在其他地方录音和清理，并保留原始文件，因为开发者仍将其称为 alpha 前期版本。"
     },
     "alt:audition:app:soundcraft.rev.good[0]": {
       "h": "e55d4b4678cf",
       "t": "**完整混音和分轨都能正常使用。**它的最大化器把语音和音乐混音提高到了我们想要的响度。单独导出的语音和音乐文件，也与混音前的版本一致。"
     },
     "alt:audition:app:soundcraft.rev.good[1]": {
-      "h": "f3bd155a0601",
-      "t": "**它的混音器文档涵盖完整节目制作。**文档介绍了音轨效果链、共享混响发送和分组推子。"
+      "h": "60980d2ef8de",
+      "t": "**它的混音器适用于完整节目。** 每条音轨都可以添加效果链，SoundCraft 也提供共享混响发送和分组推子。"
     },
     "alt:audition:app:soundcraft.rev.good[2]": {
       "h": "67d194b6693a",
@@ -337,8 +337,8 @@
       "t": "从 Audition 导出"
     },
     "alt:audition:compat.table.takeaway": {
-      "h": "45d906db0c51",
-      "t": "为每条音轨导出一个 WAV，并对照参考混音检查时间位置。"
+      "h": "2d3ca1c11cec",
+      "t": "每条音轨分别导出为 WAV，**并对照参考混音检查时间是否对齐**。"
     },
     "alt:audition:compat.table.caption": {
       "h": "64be95f2af6b",
@@ -365,8 +365,8 @@
       "t": "未测试"
     },
     "alt:audition:compat.table.row[0].c[2]": {
-      "h": "4203294a6b46",
-      "t": "所有 20 段短单声道录音的编辑都完整保留。Audacity 还在编辑部分以外增加了极轻微的噪声，在 Audition 的常规视图中小到看不出来。"
+      "h": "9eb68e4a61e5",
+      "t": "全部 20 段简短单声道录音中的编辑都完整保留了。Audacity 还在编辑部分之外加入了 **非常轻微的噪音**，在 Audition 的常规视图中几乎看不出来。"
     },
     "alt:audition:compat.table.row[1].c[0]": {
       "h": "fc951583f382",
@@ -457,8 +457,8 @@
       "t": "CC BY 4.0"
     },
     "cmp:audition:takeaway": {
-      "h": "3480e89033a4",
-      "t": "**如果您录制并清理人声，请选择 Audacity**：播客、旁白、讲座、访谈。对于其中大多数工作，您不会想念 Audition。\n\n如果录音已经干净，而且您想将其与音乐妥善混音，请选择 SoundCraft。\n\n如果您以修复难处理的录音为生、依赖特定插件，或需要与使用 Adobe 应用的团队交换项目，请继续使用 Audition。两个免费应用都无法单独完成它所承担的两类工作。\n\n要将项目从 Audition 中迁出，请计划为每条音轨分别导出一个 WAV 文件。"
+      "h": "3f858606c675",
+      "t": "**如果你要录制和清理人声**，例如播客、旁白、讲座和访谈，就选择 Audacity。大多数这类工作都不需要 Audition。\n\n**如果录音已经干净，**而你想配上音乐认真混音，就选择 SoundCraft。\n\n**如果你靠修复难处理的录音谋生、依赖特定插件，或需要与使用 Adobe 应用的团队交换项目，就继续使用 Audition。** 这两款免费应用都无法单独完成 Audition 的全部两类工作。\n\n要从 Audition 转移项目，请计划为每条音轨分别导出 WAV 文件。"
     },
     "cmp:audition:method": {
       "h": "54f2003ca9f5",
@@ -593,8 +593,8 @@
       "t": "Audacity 能去除风扇噪声，又不损伤人声吗？"
     },
     "cmp:audition:qa[1][1]": {
-      "h": "0ea4cc01247d",
-      "t": "**稳定的风扇噪声最容易处理。**Audacity 指南建议从只有风扇声的一段音频中提取噪声配置文件。\n\n先试听滤镜将要去除的内容。如果听到了人声，就调低强度。"
+      "h": "0540990fa44c",
+      "t": "**持续的风扇噪音最容易处理。** Audacity 的文档介绍了如何从只有风扇声的一段录音中提取噪音特征。\n\n仔细听听滤镜会消除哪些声音。如果听到人声，请降低强度。"
     },
     "cmp:audition:qa[1][2]": {
       "h": "4b6629ba6249",
@@ -643,6 +643,10 @@
     "gr:alternatives/audition:Adobe Audition:Development.st": {
       "h": "5f1009f86533",
       "t": "没有公开记录"
+    },
+    "cmp:audition:gridIntro": {
+      "h": "e1ece926be71",
+      "t": "**这两款免费编辑器都无法单独取代 Audition 的全部两类功能。** Audacity 支持录音、频谱选择和持续噪音消除；SoundCraft 则提供更完整的混音台，包括发送、总线和内置齿音消除器。\n\n如果你依赖整文件夹批量宏，或需要通过 OMF 与其他工作室交接项目，这里只有 Audition 同时具备这两项功能。"
     }
   }
 }

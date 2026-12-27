@@ -13,8 +13,8 @@
       "t": "Loom enregistre votre écran et votre caméra, **stocke la vidéo et vous donne un lien à envoyer**."
     },
     "alt:loom:orig.rev.intro": {
-      "h": "431e5deacf97",
-      "t": "Loom vous permet d’expliquer une modification à l’écran. La personne peut regarder la vidéo quand elle le souhaite et laisser un commentaire au moment précis dont elle parle."
+      "h": "b56c02939a35",
+      "t": "Loom vous permet de guider quelqu’un à travers une modification sur votre écran. **Envoyez le lien quand vous arrêtez l’enregistrement**, et les personnes peuvent commenter au moment précis dont elles parlent."
     },
     "alt:loom:orig.rev.good[0]": {
       "h": "4a708fb22bf9",
@@ -85,16 +85,16 @@
       "t": "Éditeur de Cap affichant l’enregistrement d’une page web de marché, des outils à gauche, des réglages de style à droite et une timeline en bas"
     },
     "alt:loom:app:cap.rev.intro": {
-      "h": "634275d9b14d",
-      "t": "Cap vous laisse choisir à chaque enregistrement. Le Studio Mode garde la vidéo sur votre ordinateur jusqu’à ce que vous l’exportiez ou la partagiez. L’Instant Mode la téléverse pendant l’enregistrement, pour que le lien soit prêt quand vous avez terminé."
+      "h": "f375e5824223",
+      "t": "**Cap vous laisse choisir à chaque enregistrement.** Le mode Studio garde la vidéo sur votre ordinateur jusqu’à ce que vous l’exportiez ou la partagiez, tandis que le mode Instant la téléverse au fur et à mesure pour que le lien soit prêt quand vous arrêtez."
     },
     "alt:loom:app:cap.rev.good[0]": {
       "h": "e3effcfd2595",
       "t": "**Découpez et peaufinez gratuitement.** L’éditeur Studio gratuit comprend le découpage, la séparation, les masques de flou et la suppression des mots de remplissage. Selon Cap, les enregistrements locaux n’ont aucune limite de durée."
     },
     "alt:loom:app:cap.rev.good[1]": {
-      "h": "07e7e0ef6c07",
-      "t": "**Il fonctionne sur la plupart des ordinateurs.** Il existe des applications pour Mac, Windows et Linux, ainsi qu’une extension Chrome pour enregistrer depuis le navigateur. Nous n’avons trouvé aucune application à télécharger pour téléphone."
+      "h": "332674822363",
+      "t": "**L’application fonctionne sur Mac, Windows, Linux et Chrome.** Nous n’avons trouvé aucune application à télécharger sur téléphone."
     },
     "alt:loom:app:cap.rev.good[2]": {
       "h": "c5b2dd05111a",
@@ -169,8 +169,8 @@
       "t": "Éditeur d’Agent-Native Clips, avec les première et dernière parties de l’enregistrement grisées sur la timeline"
     },
     "alt:loom:app:clips.rev.intro": {
-      "h": "c37770e99dd7",
-      "t": "Clips fonctionne comme Loom, avec une page pour chaque enregistrement où les gens peuvent regarder la vidéo et laisser des commentaires. La différence, c’est que vous connectez vous-même le stockage. Sa documentation ne mentionne donc aucune limite de 25 vidéos."
+      "h": "3b8214dea57b",
+      "t": "**Clips fonctionne à peu près comme Loom**, avec une page pour chaque enregistrement où les personnes peuvent regarder et commenter. Comme vous connectez votre propre stockage, il n’y a pas de limite fixe de 25 vidéos."
     },
     "alt:loom:app:clips.rev.good[0]": {
       "h": "61734300559b",
@@ -189,32 +189,32 @@
       "t": "**Les nouveaux enregistrements sont publics par défaut.** Toute personne qui a le lien peut les regarder, sauf si vous ou un administrateur modifiez le réglage. Vérifiez-le avant d’envoyer le lien."
     },
     "alt:loom:app:clips.rev.qa[0].q": {
+      "h": "67fee0f73d21",
+      "t": "Le découpage et les mots de passe sont-ils gratuits dans Clips, et qui peut voir les nouveaux enregistrements ?"
+    },
+    "alt:loom:app:clips.rev.qa[0].a": {
+      "h": "699b994f165f",
+      "t": "**Le découpage et les mots de passe de partage sont inclus dans le code open source, sans formule payante.** Les nouveaux enregistrements sont publics par défaut pour que le lien copié fonctionne tout de suite, sauf si vous ou un administrateur modifiez ce réglage."
+    },
+    "alt:loom:app:clips.rev.qa[0].sources[0]": {
+      "h": "be754e07453d",
+      "t": "Action de découpage dans Clips"
+    },
+    "alt:loom:app:clips.rev.qa[0].sources[1]": {
+      "h": "ad5a81bebe42",
+      "t": "Gestion des mots de passe dans Clips"
+    },
+    "alt:loom:app:clips.rev.qa[1].q": {
       "h": "3db9fc98c1c3",
       "t": "Comment savoir si j’ai ma propre copie d’une vidéo Loom ?"
     },
-    "alt:loom:app:clips.rev.qa[0].a": {
-      "h": "5648d83a2b74",
-      "t": "**Si l’éditeur Clips ne s’affiche pas, la vidéo reste lisible depuis Loom.** Dans ce cas, conservez l’original dans Loom.\n\nNous n’avons pas testé d’importation nous-mêmes."
-    },
-    "alt:loom:app:clips.rev.qa[0].sources[0]": {
-      "h": "e78fa5ed74e6",
-      "t": "Comment Clips importe des vidéos depuis Loom"
-    },
-    "alt:loom:app:clips.rev.qa[0].sources[1]": {
-      "h": "fdd9502d1e3b",
-      "t": "Documentation de Clips"
-    },
-    "alt:loom:app:clips.rev.qa[1].q": {
-      "h": "7669e292fa9a",
-      "t": "Puis-je faire fonctionner Clips sur mon propre serveur ?"
-    },
     "alt:loom:app:clips.rev.qa[1].a": {
-      "h": "0f14d0388d8f",
-      "t": "**Oui.** Clips est open source.\n\nVous aurez besoin d’un serveur pour l’exécuter et d’un emplacement pour stocker vos enregistrements."
+      "h": "5648d83a2b74",
+      "t": "**Si l’éditeur Clips ne s’affiche pas, la vidéo est toujours lue depuis Loom.** Dans ce cas, gardez l’original dans Loom.\n\nNous n’avons pas essayé d’importer une vidéo nous-mêmes."
     },
     "alt:loom:app:clips.rev.qa[1].sources[0]": {
-      "h": "ede4619d81d0",
-      "t": "Licence d’Agent-Native"
+      "h": "e78fa5ed74e6",
+      "t": "Comment Clips importe les vidéos depuis Loom"
     },
     "alt:loom:app:clips.rev.qa[1].sources[1]": {
       "h": "fdd9502d1e3b",
@@ -237,8 +237,8 @@
       "t": "Guide de Cap pour passer de Loom"
     },
     "alt:loom:compat.table.takeaway": {
-      "h": "d28d208bb376",
-      "t": "Gardez l’original dans Loom jusqu’à ce que vous ayez vérifié la copie."
+      "h": "768d47253ae0",
+      "t": "Gardez l’original dans Loom **jusqu’à ce que vous ayez vérifié la copie**."
     },
     "alt:loom:compat.table.caption": {
       "h": "428a621674e1",
@@ -265,8 +265,8 @@
       "t": "Votre ordinateur ou Cap Cloud"
     },
     "alt:loom:compat.table.row[0].c[2]": {
-      "h": "3958dfab8972",
-      "t": "Cap propose un importateur Loom dans Cap Pro pour les vidéos individuelles et les migrations plus importantes. Cap vous conseille de garder Loom jusqu’à ce que chaque importation soit marquée comme terminée. L’offre gratuite est réservée à un usage personnel."
+      "h": "6a5a7091b28a",
+      "t": "Cap propose un outil d’importation depuis Loom dans Cap Pro pour les vidéos individuelles et les migrations plus importantes, et recommande de garder Loom jusqu’à ce que chaque importation soit vérifiée. **La formule gratuite est réservée à un usage personnel.**"
     },
     "alt:loom:compat.table.row[1].c[0]": {
       "h": "51e3a01219f2",
@@ -301,8 +301,8 @@
       "t": "pour créer des leçons et des tutoriels"
     },
     "cmp:loom:takeaway": {
-      "h": "d0ccbb5c6060",
-      "t": "Essayez Cap si vous souhaitez enregistrer et modifier des vidéos sur votre propre ordinateur. Essayez Agent-Native Clips si vous avez atteint la limite de 25 vidéos de Loom ou ne souhaitez pas payer pour les découper, même si l’application est en version bêta et que vous devez connecter vous-même le stockage.\n\n**Gardez Loom si vous enregistrez sur votre téléphone ou souhaitez que Loom gère vos vidéos.**\n\nL’offre gratuite de Cap est réservée à un usage personnel. Les enregistrements professionnels nécessitent donc sa licence de bureau payante ou Cap Pro."
+      "h": "b458d1b696ca",
+      "t": "**Essayez Cap si vous voulez enregistrer et monter sur votre propre ordinateur.** Sa formule gratuite est réservée à un usage personnel. Pour les enregistrements professionnels, il faut une licence de bureau payante ou Cap Pro.\n\n**Essayez Agent-Native Clips si vous avez atteint la limite de 25 vidéos de Loom ou ne voulez pas payer pour le découpage.** L’application est encore en version bêta, et vous devez connecter vous-même le stockage.\n\n**Gardez Loom si vous enregistrez sur votre téléphone** ou si vous voulez que Loom s’occupe de vos vidéos."
     },
     "cmp:loom:method": {
       "h": "0907d0ff20fa",
@@ -503,6 +503,50 @@
     "gr:alternatives/loom:Cap:Performance.st": {
       "h": "6cd49c0652e4",
       "t": "Impossible à tester pour le moment"
+    },
+    "alt:loom:app:clips.rev.q[0].text": {
+      "h": "758b2e9efca5",
+      "t": "Sur clips.agent-native.com, la lecture échoue pour chaque clip de mon espace de travail, qui utilise le stockage S3 que je fournis (clés workspace S3_*)."
+    },
+    "alt:loom:app:clips.rev.q[0].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "alt:loom:app:clips.rev.qa[0].sources[2]": {
+      "h": "8d1c7f370388",
+      "t": "Visibilité par défaut des enregistrements dans Clips"
+    },
+    "alt:loom:app:clips.rev.qa[2].q": {
+      "h": "7669e292fa9a",
+      "t": "Puis-je faire fonctionner Clips sur mon propre serveur ?"
+    },
+    "alt:loom:app:clips.rev.qa[2].a": {
+      "h": "0f14d0388d8f",
+      "t": "**Oui.** Clips est open source.\n\nVous aurez besoin d’un serveur pour le faire fonctionner et d’un emplacement pour stocker vos enregistrements."
+    },
+    "alt:loom:app:clips.rev.qa[2].sources[0]": {
+      "h": "ede4619d81d0",
+      "t": "Licence d’Agent-Native"
+    },
+    "alt:loom:app:clips.rev.qa[2].sources[1]": {
+      "h": "fdd9502d1e3b",
+      "t": "Documentation de Clips"
+    },
+    "cmp:loom:gridIntro": {
+      "h": "547584a3fe39",
+      "t": "**Loom regroupe le stockage, l’enregistrement sur téléphone et les transcriptions.** Agent-Native Clips et Cap proposent le découpage gratuit sur la timeline, mais Clips vous demande de connecter votre propre stockage et la formule gratuite de Cap est réservée à un usage personnel.\n\nSi vous enregistrez sur un téléphone, gardez Loom. Aucune des deux options gratuites ne propose d’enregistreur d’écran pour téléphone à télécharger."
+    },
+    "cmp:loom:link[0]": {
+      "h": "5bc89c00fc65",
+      "t": "Action de découpage de Clips dans le code"
+    },
+    "cmp:loom:link[1]": {
+      "h": "82987e692502",
+      "t": "Gestion des mots de passe de partage de Clips"
+    },
+    "cmp:loom:link[2]": {
+      "h": "8d1c7f370388",
+      "t": "Visibilité par défaut des enregistrements dans Clips"
     }
   }
 }
