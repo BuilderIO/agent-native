@@ -281,6 +281,12 @@ function feedbackSource(
 
 // Recompute from the complete source test, including its other participants.
 function sharedSpeed(slug: string, name: string, reviewId?: string) {
+  if (name === "StackEdit" && reviewId === "stackedit")
+    return {
+      source: "stackedit",
+      href: "/apps/reviews/stackedit/#performance",
+      note: "We timed StackEdit against Zettlr on a Mac. Typora wasn’t in this test.",
+    };
   if (slug === "typora" && reviewId === "marktext") {
     if (name === "MarkText")
       return {
