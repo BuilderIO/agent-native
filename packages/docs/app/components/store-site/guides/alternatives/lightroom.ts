@@ -113,6 +113,11 @@ export const lightroomAlternatives: AlternativesGuide = {
         "darktable is a free, open-source organizer and RAW editor for photographers who want **detailed control over a whole shoot**. Allow time to learn it.",
       slides: [
         {
+          src: "/store-preview/guides/lightroom/mask-darktable.webp",
+          alt: "The heath photo in darktable with a yellow overlay across the sky and a mask panel on the right",
+          credit: [works.owl, works.omegaNebula, works.bugNebula],
+        },
+        {
           ...clipSlide({
             src: "/store-preview/guides/lightroom/darktable-compare-clip.mp4?v=728fed7dbe",
             poster:
@@ -121,11 +126,6 @@ export const lightroomAlternatives: AlternativesGuide = {
             height: 800,
             alt: "A misty heath at sunrise in darktable. A dividing line glides across the photo and back, with a darker version on its left and a brighter one on its right.",
           }),
-        },
-        {
-          src: "/store-preview/guides/lightroom/mask-darktable.webp",
-          alt: "The heath photo in darktable with a yellow overlay across the sky and a mask panel on the right",
-          credit: [works.owl, works.omegaNebula, works.bugNebula],
         },
         {
           src: "/store-preview/guides/lightroom/grid-darktable.webp",
