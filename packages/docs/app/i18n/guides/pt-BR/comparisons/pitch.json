@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:pitch:lead": {
-      "h": "ac8e5f012e9e",
-      "t": "Escolha DeckCraft para editar arquivos do PowerPoint ou **Open Slide para publicar uma nova apresentação no seu próprio site**. Continue com Pitch se várias pessoas precisarem editar ao mesmo tempo ou se você precisar saber quais slides um cliente leu."
+      "h": "56b930cfa80d",
+      "t": "Se você sair do Pitch, ainda poderá **enviar um link para um cliente e ver quem abriu a apresentação**?"
     },
     "alt:pitch:overview": {
       "h": "2715cdfa8eb9",
@@ -53,12 +53,12 @@
       "t": "Hacker News, 2020"
     },
     "alt:pitch:orig.rev.q[1].text": {
-      "h": "b633f6f4e638",
-      "t": "O padrão ao entrar no Pitch são slides bonitos, que são divertidos de usar porque facilitam deixá-los bonitos."
+      "h": "9557551a2ff2",
+      "t": "No Pitch, você podia criar um link com um único botão e compartilhá-lo com qualquer pessoa de fora da equipe."
     },
     "alt:pitch:orig.rev.q[1].source": {
-      "h": "33361c4b5831",
-      "t": "Hacker News, 2020"
+      "h": "1eab1b91b07f",
+      "t": "Figma Forum, 2025"
     },
     "alt:pitch:orig.rev.link": {
       "h": "87fbe1620b49",
@@ -153,8 +153,8 @@
       "t": "As transições parecem com engasgos, atrasos, e menos fluidez que o esperado."
     },
     "alt:pitch:app:deckcraft.rev.q[1].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (não incluído na contagem)"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "alt:pitch:app:deckcraft.rev.qa[0].q": {
       "h": "e5bf055aff2a",
@@ -249,8 +249,8 @@
       "t": "**Sua apresentação é sua como arquivos.** A versão de terminal a salva como uma pasta, então você pode guardar rascunhos anteriores e publicar o que gostar no seu próprio site."
     },
     "alt:pitch:app:openslide.rev.good[1]": {
-      "h": "654b6e26317c",
-      "t": "**Você pode entregar uma lista de edições de uma vez.** A documentação do Open Slide diz que na versão de terminal você fixa notas nos slides e seu agente as trabalha juntas."
+      "h": "310e9975be2b",
+      "t": "**Você pode passar uma lista de edições de uma só vez.** Na versão para terminal, fixe notas nos slides que quer alterar e seu agente pode fazer todas as mudanças em conjunto."
     },
     "alt:pitch:app:openslide.rev.good[2]": {
       "h": "e484e4972566",
@@ -277,16 +277,16 @@
       "t": "Quando várias pessoas revisam uma apresentação na mesma instância auto-hospedada do Open Slide, é difícil saber quem deixou cada comentário."
     },
     "alt:pitch:app:openslide.rev.q[0].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (não incluído na contagem)"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "alt:pitch:app:openslide.rev.q[1].text": {
       "h": "7351ae623c03",
       "t": "A exportação atual está fina visualmente, só torna as tabelas difíceis de editar depois da geração .pptx..."
     },
     "alt:pitch:app:openslide.rev.q[1].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (não incluído na contagem)"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "alt:pitch:app:openslide.rev.qa[0].q": {
       "h": "b656a6c0e930",
@@ -309,8 +309,8 @@
       "t": "Posso manter o visual da minha marca no Open Slide?"
     },
     "alt:pitch:app:openslide.rev.qa[1].a": {
-      "h": "1ca0da03b250",
-      "t": "**Sim.** A documentação do Open Slide diz que na versão de terminal você pode adicionar seu logo, escolher fontes e cores para a apresentação inteira, e salvar um tema para seu agente seguir na próxima vez."
+      "h": "96174aef94ed",
+      "t": "**Salve um tema para sua próxima apresentação.** Na versão para terminal, você pode adicionar seu logotipo e escolher fontes e cores para a apresentação inteira. Seu agente pode reutilizar essas escolhas na próxima vez."
     },
     "alt:pitch:app:openslide.rev.qa[1].sources[0]": {
       "h": "2ac7aabe8add",
@@ -385,8 +385,8 @@
       "t": "Nenhum importador encontrado"
     },
     "alt:pitch:compat.table.row[1].c[2]": {
-      "h": "243b3c3796b5",
-      "t": "Não encontramos importador de PowerPoint no Open Slide, então planeje começar essas apresentações de novo."
+      "h": "2f8491919779",
+      "t": "Não encontramos **um importador de PowerPoint** no Open Slide, então planeje começar essas apresentações do zero."
     },
     "alt:pitch:cred[0].text": {
       "h": "5d7631a1b57c",
@@ -396,13 +396,77 @@
       "h": "d2cff8144ba1",
       "t": "Imagem do Open Slide: nossa versão no Agent-Native."
     },
+    "orig:pitch:plans": {
+      "h": "63b1b6346615",
+      "t": "O Pitch é **gratuito para até cinco pessoas**, com apresentações ilimitadas. O Plus custa $13 por mês para uma pessoa. O Team custa $19 e o Business, $25 por mês por pessoa. Todos são cobrados anualmente. O rastreamento detalhado de visualizações começa no Team. Os preços variam por país e foram verificados em dezembro de 2026."
+    },
+    "orig:pitch:guideLink": {
+      "h": "826448302e6b",
+      "t": "Compare alternativas ao Pitch"
+    },
+    "orig:pitch:win.alt": {
+      "h": "5c09954e6c08",
+      "t": "Um slide de galáxia da NASA aberto no Pitch para Mac, com miniaturas à esquerda"
+    },
+    "orig:pitch:slides[0].alt": {
+      "h": "90200b6bdbc8",
+      "t": "Um slide de galáxia da NASA no Pitch para Mac, com miniaturas à esquerda e algumas ferramentas ao redor do slide."
+    },
+    "orig:pitch:slides[1].alt": {
+      "h": "50f1735f64b7",
+      "t": "O título do slide de galáxia selecionado no Pitch, com uma pequena barra de ferramentas de texto acima dele."
+    },
+    "orig:pitch:ch[0].fit": {
+      "h": "0ffcd621d33d",
+      "t": "para edição ao vivo gratuita com qualquer pessoa"
+    },
+    "orig:pitch:ch[1].fit": {
+      "h": "fed1d41c6886",
+      "t": "para desenvolvedores que preferem escrever slides em Markdown"
+    },
+    "orig:pitch:ch[2].fit": {
+      "h": "42f8dbcb7451",
+      "t": "para apresentações bem elaboradas no Mac, iPhone ou iPad"
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.heading": {
+      "h": "060957a9c78b",
+      "t": "Meus títulos ainda vão caber?"
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.body": {
+      "h": "a6299492bed5",
+      "t": "**Confira os títulos mais apertados em tamanho real.** O DeckCraft para Mac usa fontes instaladas, embora uma pessoa tenha relatado problemas com uma fonte árabe.\n\nO DeckCraft avisa que o editor da web pode exibir caixas no lugar de letras árabes ou hebraicas."
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.img[0].alt": {
+      "h": "225bb2a7c88c",
+      "t": "A apresentação da NASA como uma grade de miniaturas no DeckCraft"
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.credit[0]": {
+      "h": "ca7ded8ee3ac",
+      "t": "NASA e STScI"
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.credit[1]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.credit[2]": {
+      "h": "c7fec40cffde",
+      "t": "Uma fonte não reconhecida"
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.credit[4]": {
+      "h": "f2c8e4b7f48d",
+      "t": "Fontes da web e suporte a idiomas do DeckCraft"
+    },
     "cmp:pitch:gridIntro": {
       "h": "8e929c999fb0",
       "t": "**Pitch permite que várias pessoas editem uma apresentação ao mesmo tempo.** DeckCraft pode abrir um arquivo existente do PowerPoint, enquanto Open Slide permite publicar uma nova apresentação no seu próprio site."
     },
     "cmp:pitch:takeaway": {
-      "h": "037c91c081d8",
-      "t": "**Continue com Pitch para edição ao vivo ou acompanhamento de clientes.** DeckCraft não acompanha visitas, e não conseguimos confirmar se Open Slide faz isso.\n\nEscolha DeckCraft se precisar editar e enviar arquivos do PowerPoint gratuitamente. Open Slide funciona bem para novas apresentações que você quer criar com um agente de programação e publicar no seu próprio site.\n\nSe o custo for sua principal preocupação, experimente primeiro o plano gratuito do Pitch."
+      "h": "4fefabfe0963",
+      "t": "**Continue com o Pitch para editar ao vivo ou ver quais slides um cliente visualizou.** O rastreamento detalhado exige o plano Team ou superior.\n\nO DeckCraft não rastreia visitas, e não conseguimos confirmar se o Open Slide faz isso.\n\nEscolha o DeckCraft se você precisa editar e enviar arquivos do PowerPoint gratuitamente. O Open Slide é ideal para novas apresentações que você quer criar com um agente de programação e publicar no seu próprio site.\n\nSe o custo é sua principal preocupação, experimente primeiro o plano gratuito do Pitch."
     },
     "cmp:pitch:method": {
       "h": "45f27e0a6ae7",
@@ -517,24 +581,24 @@
       "t": "Olá, obrigado por este ótimo framework de slides."
     },
     "cmp:pitch:fb[1].q[0].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (não incluído na contagem)"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "cmp:pitch:fb[1].q[1].text": {
       "h": "7bfdbb41628c",
       "t": "o exportador de PDF do open-slide é realmente bom nisso"
     },
     "cmp:pitch:fb[1].q[1].source": {
-      "h": "3ecb82319c77",
-      "t": "GitHub, 2026, sobre fontes e sombras (não incluído na contagem)"
+      "h": "33fb81a7a720",
+      "t": "GitHub, 2026, sobre fontes e sombras"
     },
     "cmp:pitch:fb[1].q[2].text": {
       "h": "e21e7cbe98aa",
       "t": "A exportação atual está fina visualmente, só torna as tabelas difíceis de editar depois da geração .pptx"
     },
     "cmp:pitch:fb[1].q[2].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (não incluído na contagem)"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "cmp:pitch:fb[2].love": {
       "h": "78335dcdc0c0",
@@ -557,16 +621,16 @@
       "t": "Obrigado pelo DeckCraft e por tornar a CLI tão fácil de automatizar."
     },
     "cmp:pitch:fb[2].q[1].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (não incluído na contagem)"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "cmp:pitch:fb[2].q[2].text": {
       "h": "e1524ecf4c3e",
       "t": "Quando estou apresentando com o modo apresentador e compartilho só a tela dedicada aos meus slides, ele também mostra na tela compartilhada a janela de notas do apresentador..."
     },
     "cmp:pitch:fb[2].q[2].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (não incluído na contagem)"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "cmp:pitch:trial.summary": {
       "h": "cbbf1a0e7df5",

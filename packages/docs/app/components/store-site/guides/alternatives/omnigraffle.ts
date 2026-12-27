@@ -30,9 +30,9 @@ export const omnigraffleAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "OmniGraffle is the choice for Mac users who care about **precision, scale and polish**, though its features here come from Omni’s pages and users apart from our DOT import check.",
+        "OmniGraffle is the choice for Mac users who care about **precision, scale and polish**.",
       good: [
-        "**Scale drawing and layers are built in.** Omni’s documentation shows setting real-world drawing scale and putting labels on separate layers on a canvas.",
+        "**Scale drawing and layers are built in.** Omni says you can set real-world drawing scale and put labels on separate layers on a canvas.",
         "**Automatic layouts stay editable by hand.** Omni says the Graphviz engine can arrange a tangle of nodes first, and then you drag individual boxes to tidy crowded junctions.",
         "**Owners praise its polish.** One owner calls it their favorite ever for hand-laid diagrams, and another still misses it years after leaving macOS.",
       ],
@@ -85,7 +85,7 @@ export const omnigraffleAlternatives: AlternativesGuide = {
         },
         {
           q: "Will OmniGraffle run on my older Mac?",
-          a: "It depends on your version of macOS. You need macOS 14 or newer. On an iPhone or iPad, you need version 16 or newer. Try the free 14-day trial before you pay.",
+          a: "You need macOS 14 or newer on a Mac, or version 16 or newer on an iPhone or iPad. Try the free 14-day trial before you pay.",
           sources: [
             [
               "OmniGraffle’s prices",
@@ -153,6 +153,7 @@ export const omnigraffleAlternatives: AlternativesGuide = {
           },
           {
             kind: "bad",
+            emphasis: "easier to do manage multiple scenes",
             text: "It would have been great if Excalidraw made it easier to do manage multiple scenes.",
             source: "Hacker News, 2026",
             url: "https://news.ycombinator.com/item?id=47576890",
@@ -161,7 +162,7 @@ export const omnigraffleAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can I save my own shapes to use again in Excalidraw?",
-            a: "Yes. Excalidraw’s documentation describes saving a group of shapes to your library and reusing it in another drawing. The free editor keeps the library in your browser.",
+            a: "Yes. Excalidraw says you can save a group of shapes to your library and reuse it in another drawing, stored in your browser on the free plan.",
             sources: [
               ["Excalidraw’s plans", "https://plus.excalidraw.com/pricing"],
               [
@@ -259,14 +260,14 @@ export const omnigraffleAlternatives: AlternativesGuide = {
           },
           {
             q: "Can I use Graphviz Online for a flowchart?",
-            a: "Yes, but it isn’t the best choice. Ours was readable, with a few lines that took long detours. Excalidraw is better when people have to follow the steps.",
+            a: "Yes, though ours had a few lines that took long detours. Excalidraw is better when people have to follow the steps.",
             sources: [
               ["Graphviz Online", "https://dreampuf.github.io/GraphvizOnline/"],
             ],
           },
           {
             q: "What does Graphviz Online share?",
-            a: "The page address can contain the whole diagram. Graphviz Online’s code shows that Share sends the text through two outside services to shorten the link. For a private map, keep the address and the DOT file within your team.",
+            a: "The page address can contain the whole diagram, and Share sends the text through two outside services to shorten the link. For a private map, keep the address and DOT file within your team.",
             sources: [
               [
                 "Graphviz Online’s code",
@@ -282,7 +283,7 @@ export const omnigraffleAlternatives: AlternativesGuide = {
     heading: "Can I keep editing my OmniGraffle drawings?",
     table: {
       takeaway:
-        "Keep the OmniGraffle file if the drawing still needs to change; treat the move as a redraw.",
+        "**Keep the OmniGraffle file if the drawing still needs to change**; treat the move as a redraw.",
       columns: [
         "OmniGraffle file",
         "Exported drawing / DOT list",
@@ -302,7 +303,7 @@ export const omnigraffleAlternatives: AlternativesGuide = {
           cells: [
             { status: "missing", text: "Cannot open OmniGraffle files" },
             { status: "partial", text: "Takes DOT text only" },
-            "You can’t drag boxes in Graphviz Online. Change the DOT text or try another layout. OmniGraffle lists partial support for DOT, but the one file we tried without an account didn’t open.",
+            "You can’t drag boxes in Graphviz Online, so edit the DOT text or switch layouts. OmniGraffle lists partial DOT import, **but the file we tried didn’t open**.",
           ],
         },
       ],

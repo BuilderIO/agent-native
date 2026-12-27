@@ -421,8 +421,8 @@
       "t": "Según el código de importación, sin probarlo"
     },
     "alt:arc:compat.table.row[0].c[2]": {
-      "h": "6aa11924c0fd",
-      "t": "Las notas de publicación y el código de Zen describen cómo se importan los espacios, las pestañas fijadas, las carpetas y los nombres de las pestañas. Se omiten las pestañas sin fijar; puede encontrarlas en la lista de enlaces de Arc."
+      "h": "f7f7cf79cc65",
+      "t": "Las notas de la versión y el código de Zen describen la importación de espacios, pestañas fijadas, carpetas y nombres de pestañas. **Las pestañas no fijadas se omiten**, y la lista de enlaces de Arc las incluye."
     },
     "alt:arc:compat.table.row[1].c[0]": {
       "h": "a945af4a0097",

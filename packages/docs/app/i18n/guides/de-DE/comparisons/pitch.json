@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:pitch:lead": {
-      "h": "779d648501ac",
-      "t": "Ihr Team kann Tage damit verbringen, eine Präsentation zu verfeinern, bevor ein Kunde sie zu Gesicht bekommt. Sobald Sie den Link versenden, möchten Sie vielleicht wissen, **welche Folien sich der Kunde tatsächlich angesehen hat**."
+      "h": "56b930cfa80d",
+      "t": "Wenn Sie Pitch verlassen, können Sie **einem Kunden weiterhin einen Link schicken und sehen, wer die Präsentation geöffnet hat**?"
     },
     "alt:pitch:overview": {
       "h": "2715cdfa8eb9",
@@ -53,12 +53,12 @@
       "t": "Hacker News, 2020"
     },
     "alt:pitch:orig.rev.q[1].text": {
-      "h": "b633f6f4e638",
-      "t": "Standardmäßig in Pitch sind schöne Folien, an denen es Spaß macht zu arbeiten, weil es leicht macht, sie schön zu machen."
+      "h": "9557551a2ff2",
+      "t": "In Pitch konnten Sie mit einem Klick einen Link erstellen, den Sie mit beliebigen externen Personen teilen konnten."
     },
     "alt:pitch:orig.rev.q[1].source": {
-      "h": "33361c4b5831",
-      "t": "Hacker News, 2020"
+      "h": "1eab1b91b07f",
+      "t": "Figma Forum, 2025"
     },
     "alt:pitch:orig.rev.link": {
       "h": "87fbe1620b49",
@@ -153,8 +153,8 @@
       "t": "Übergänge wirken stotternd, träge und weniger flüssig als erwartet."
     },
     "alt:pitch:app:deckcraft.rev.q[1].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (nicht in der Zählung enthalten)"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "alt:pitch:app:deckcraft.rev.qa[0].q": {
       "h": "e5bf055aff2a",
@@ -249,8 +249,8 @@
       "t": "**Ihr Deck gehört Ihnen als Dateien.** Die Terminal-Version speichert es als Ordner, sodass Sie frühere Entwürfe behalten und den, der Ihnen gefällt, auf Ihrer eigenen Webseite veröffentlichen können."
     },
     "alt:pitch:app:openslide.rev.good[1]": {
-      "h": "654b6e26317c",
-      "t": "**Sie können eine Liste von Bearbeitungen auf einmal übergeben.** Die Dokumentation von Open Slide sagt, dass in der Terminal-Version Sie Notizen an Folien pinnen und Ihr Agent sie gemeinsam abarbeitet."
+      "h": "310e9975be2b",
+      "t": "**Sie können mehrere Bearbeitungsaufträge auf einmal übergeben.** In der Terminal-Version können Sie Notizen an den Folien anheften, die geändert werden sollen. Ihr Agent kann sie dann gemeinsam abarbeiten."
     },
     "alt:pitch:app:openslide.rev.good[2]": {
       "h": "e484e4972566",
@@ -277,16 +277,16 @@
       "t": "Wenn mehrere Personen ein Deck in derselben selbst gehosteten Open-Slide-Instanz prüfen, ist schwer zu erkennen, wer jeden Kommentar hinterließ."
     },
     "alt:pitch:app:openslide.rev.q[0].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (nicht in der Zählung enthalten)"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "alt:pitch:app:openslide.rev.q[1].text": {
       "h": "7351ae623c03",
       "t": "Der aktuelle Export ist visuell in Ordnung, er macht Tabellen nach der .pptx-Erstellung nur schwer zu bearbeiten …"
     },
     "alt:pitch:app:openslide.rev.q[1].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (nicht in der Zählung enthalten)"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "alt:pitch:app:openslide.rev.qa[0].q": {
       "h": "b656a6c0e930",
@@ -309,8 +309,8 @@
       "t": "Kann ich das Aussehen meiner Marke in Open Slide behalten?"
     },
     "alt:pitch:app:openslide.rev.qa[1].a": {
-      "h": "1ca0da03b250",
-      "t": "**Ja.** Die Dokumentation von Open Slide sagt, in der Terminal-Version können Sie Ihr Logo hinzufügen, Schriftarten und Farben für das ganze Deck wählen und ein Thema speichern, dem Ihr Agent beim nächsten Mal folgt."
+      "h": "96174aef94ed",
+      "t": "**Speichern Sie ein Design für Ihre nächste Präsentation.** In der Terminal-Version können Sie Ihr Logo hinzufügen und Schriftarten und Farben für die gesamte Präsentation auswählen. Ihr Agent kann diese Einstellungen beim nächsten Mal wiederverwenden."
     },
     "alt:pitch:app:openslide.rev.qa[1].sources[0]": {
       "h": "2ac7aabe8add",
@@ -385,8 +385,8 @@
       "t": "Kein Importer gefunden"
     },
     "alt:pitch:compat.table.row[1].c[2]": {
-      "h": "243b3c3796b5",
-      "t": "Wir fanden keinen PowerPoint-Importer in Open Slide, planen Sie also, diese Decks neu zu beginnen."
+      "h": "2f8491919779",
+      "t": "Wir haben in Open Slide **keinen PowerPoint-Import** gefunden. Planen Sie daher, diese Präsentationen neu zu erstellen."
     },
     "alt:pitch:cred[0].text": {
       "h": "5d7631a1b57c",
@@ -581,24 +581,24 @@
       "t": "Hallo, danke für dieses großartige Folien-Framework."
     },
     "cmp:pitch:fb[1].q[0].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (nicht in der Zählung enthalten)"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "cmp:pitch:fb[1].q[1].text": {
       "h": "7bfdbb41628c",
       "t": "der PDF-Exporter von Open Slide ist darin wirklich gut"
     },
     "cmp:pitch:fb[1].q[1].source": {
-      "h": "3ecb82319c77",
-      "t": "GitHub, 2026, zu Schriftarten und Schatten (nicht in der Zählung enthalten)"
+      "h": "33fb81a7a720",
+      "t": "GitHub, 2026, zu Schriftarten und Schatten"
     },
     "cmp:pitch:fb[1].q[2].text": {
       "h": "e21e7cbe98aa",
       "t": "Der aktuelle Export ist visuell in Ordnung, er macht Tabellen nach der .pptx-Erstellung nur schwer zu bearbeiten"
     },
     "cmp:pitch:fb[1].q[2].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (nicht in der Zählung enthalten)"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "cmp:pitch:fb[2].love": {
       "h": "78335dcdc0c0",
@@ -621,16 +621,16 @@
       "t": "Danke für DeckCraft und dafür, die CLI so leicht skriptbar zu machen."
     },
     "cmp:pitch:fb[2].q[1].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (nicht in der Zählung enthalten)"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "cmp:pitch:fb[2].q[2].text": {
       "h": "e1524ecf4c3e",
       "t": "Wenn ich mit dem Referentenmodus präsentiere und nur den Bildschirm teile, der für meine Folien vorgesehen ist, zeigt er auch das Referentennotizen-Fenster auf dem geteilten Bildschirm an …"
     },
     "cmp:pitch:fb[2].q[2].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (nicht in der Zählung enthalten)"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "cmp:pitch:trial.summary": {
       "h": "cbbf1a0e7df5",

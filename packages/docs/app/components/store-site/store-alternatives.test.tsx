@@ -11,7 +11,7 @@ import {
   sitePathForLocale,
   type DocsLocale,
 } from "../docs-locale";
-import { alternativesGuide, withoutPictures } from "./guides";
+import { alternativesGuide, originalGuide, withoutPictures } from "./guides";
 import { excalidrawPlan, excalidrawStroke } from "./guides/clips";
 import { guideData } from "./guides/comparisons";
 import { studyPictures } from "./guides/study-pictures";
@@ -1392,3 +1392,14 @@ it.each([
     }
   },
 );
+
+it("says what the original costs once, above the comparison's price cards", () => {
+  const plans = originalGuide("figma")?.plans;
+  assert(plans);
+  const markdown = buildAlternativesPages(undefined).find(
+    (entry) => entry.path === "/apps/alternatives/figma/",
+  )?.markdown;
+  assert.isDefined(markdown);
+  expect(markdown.split(plans)).toHaveLength(2);
+  expect(markdown).toContain(`## Price\n\n${plans}\n\n- [`);
+});

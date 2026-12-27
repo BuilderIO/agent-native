@@ -45,6 +45,28 @@ export const t3: AppGuide = {
   comparison: "Features: can T3 Code replace Conductor?",
   tradeoff:
     "Both apps let you run agents side by side, review their edits and merge a pull request. **What you give up is Conductor Cloud.** To close your laptop while a job runs, you’ll need to run T3 Code on a different computer or server that stays on.",
+  notes: {
+    "several-agents":
+      "Conductor includes the agents. T3 Code can install Claude Code and Codex for you. You add OpenCode yourself.",
+    "comment-lines": "Comments go back to the agent as instructions.",
+    "agent-finished":
+      "T3 Code groups threads that are actively running in a Working section and returns them when they finish, fail, or need input. We haven\u2019t confirmed this in Conductor.",
+    "pull-requests":
+      "Conductor adds a Checks page that shows what still blocks a merge. In T3 Code, you can comment on changed lines, send the comments back to the agent, then open and merge the pull request without leaving T3 Code.",
+    "setup-scripts":
+      "Each one can run a setup script when a new copy is made. T3 Code skips it when an agent makes the copy, unless that agent has Full access.",
+    "several-repositories":
+      "Conductor turned this on for everyone in December 2026, for work on your Mac. T3 Code covers several repositories in one task.",
+    "shared-chat":
+      "Conductor lets Pro users share a workspace. Working together live needs a Team plan, which is invite-only. In T3 Code, a guest can suggest messages and you approve them.",
+    "laptop-closed":
+      "Conductor Cloud requires a paid Pro, Team or Enterprise plan. T3 Code needs another machine that stays on.",
+    "windows-linux":
+      "Conductor is a Mac app. T3 Code runs on Mac, Windows and Linux.",
+    phone: "Conductor has an iPhone app. T3 Code has iPhone and Android apps.",
+    "separate-copies":
+      "In T3 Code, you choose a separate copy for each thread or make it the default. Conductor gives each task its own copy automatically.",
+  },
   stories: [
     {
       kind: "story",

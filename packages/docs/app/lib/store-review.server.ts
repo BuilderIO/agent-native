@@ -342,6 +342,7 @@ export function buildReviewPages(
       ...(trials.length ? [dataDate("performance")] : []),
       ...studiesMarkdown(reviewSections(review)),
       "## " + reviewCopy.cost,
+      original.plans || undefined,
       ...grid.apps.map((name) => {
         return priceMarkdown(name, editorPrice(name), canonical.origin);
       }),

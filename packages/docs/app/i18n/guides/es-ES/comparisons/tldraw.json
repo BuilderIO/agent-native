@@ -349,8 +349,8 @@
       "t": "Formas perdidas"
     },
     "alt:tldraw:compat.table.row[0].c[1]": {
-      "h": "e4096ea31480",
-      "t": "Los 20 tableros que pegamos desde tldraw llegaron solo como texto plano. Tendrás que redibujar los cuadros y las flechas en Excalidraw."
+      "h": "6cd521271077",
+      "t": "Los 20 tableros que pegamos desde tldraw **llegaron solo como texto sin formato**. Tendrá que volver a dibujar los cuadros y las flechas en Excalidraw."
     },
     "alt:tldraw:compat.table.row[1].c[0]": {
       "h": "44c23fb4e5a7",

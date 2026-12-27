@@ -203,10 +203,10 @@ export const tinypng: GuideData = {
           href: "https://news.ycombinator.com/item?id=45696722",
         },
         {
-          text: "https://squoosh.app/editor is a great app to compare how well an image compresses with newer formats like AVIF and WebP, compared to JPG/PNG.",
-          emphasis: "a great app to compare",
-          source: "Hacker News, 2026",
-          href: "https://news.ycombinator.com/item?id=50048229",
+          text: "squoosh is quite good if you want to squeeze out the last bit or compare different formats",
+          emphasis: "squoosh is quite good",
+          source: "Blocs Forum, 2025",
+          href: "https://forum.blocsapp.com/t/reducing-file-size-for-pictures/25695/2",
         },
         {
           text: "Squoosh is great but for average user dealing with so many peremeters feels overwhelming and provides odd results.",
@@ -226,49 +226,49 @@ export const tinypng: GuideData = {
   questions: [
     [
       "Is Squoosh really free?",
-      "Yes. There are no paid plans or accounts, and the code is open source.",
+      "**Yes, with no paid plans or accounts**, and the code is open source.",
       "Squoosh's license",
       "https://github.com/GoogleChromeLabs/squoosh/blob/dev/LICENSE",
     ],
     [
       "Can Squoosh shrink many pictures at once?",
-      "Not by itself. The free Compress multiple images mod in Apps & Mods adds it, but only to the copy of Squoosh you run in Agent-Native. It saves JPEGs, so it isn't for logos with a see-through background.",
+      "**Not by itself.** The free Compress multiple images mod adds batch runs in Agent-Native, though it saves JPEGs only, so it isn't for transparent logos.",
       "Compress multiple images",
       "https://www.agent-native.com/apps/mods/squoosh-batch-compression/",
     ],
     [
       "Is it safe to upload pictures to TinyPNG?",
-      "TinyPNG says it deletes them within 48 hours. **For anything confidential, use a tool that keeps the picture on your computer**, such as Squoosh or MAZANOKE.",
+      "TinyPNG says it deletes them within 48 hours. **For anything confidential, use a local tool** such as Squoosh or MAZANOKE.",
       "TinyPNG's privacy policy",
       "https://tinypng.com/privacy",
     ],
     [
       "Can MAZANOKE shrink a whole batch for free?",
-      "Yes. Open the makers’ hosted page at mazanoke.com, add several pictures at once, and download them one by one or all together in one zip file. No account is needed.",
+      "**Yes, with no account or 5 MB cap.** Add several pictures on mazanoke.com and download them one by one or in a single zip file.",
       "MAZANOKE’s download all as zip",
       "https://github.com/civilblur/mazanoke/blob/v1.1.7/assets/js/download.js",
     ],
     [
       "Do I need to install MAZANOKE or set up a server?",
-      "No. Use the hosted page in your browser, or install it on your device from that page so it works offline. Running your own copy on a server is optional and not needed for ordinary use.",
+      "**No, use the hosted page in your browser**, or install it on your device for offline use. Running your own server is optional.",
       "MAZANOKE’s install options",
       "https://github.com/civilblur/mazanoke/blob/v1.1.7/README.md",
     ],
     [
       "Should I use WebP or AVIF?",
-      "WebP is the easy choice because every major browser opens it. AVIF is often smaller, so try it on your largest photos.",
+      "**WebP is the easy choice** because every major browser opens it. AVIF is often smaller, so try it on your largest photos.",
       "TinyPNG's notes on formats",
       "https://tinypng.com/",
     ],
     [
       "Will smaller pictures help me on Google?",
-      "They help a page load sooner, and Google says it looks to reward pages that give a good experience. It weighs many things, so don't count on smaller pictures alone to move you up.",
+      "**They help a page load sooner**, and Google weighs page experience alongside many other signals. Don't count on image size alone to change rankings.",
       "Google's guide to page experience",
       "https://developers.google.com/search/docs/appearance/page-experience",
     ],
   ],
   takeaway:
-    "**Use MAZANOKE to shrink a folder on your computer** without TinyPNG’s 5 MB limit. Choose Squoosh to inspect fine detail in a single photo before saving.\n\nBoth work without uploading the originals. Keep TinyPNG if your website should compress new uploads automatically or you need background removal.\n\nSquoosh’s main code last changed in August 2024, and MAZANOKE’s last stable release is from September 2026.",
+    "**Use MAZANOKE to shrink a folder on your computer** without TinyPNG’s 5 MB limit. **Choose Squoosh to inspect fine detail** in a single photo before saving.\n\n**Keep TinyPNG if your website compresses new uploads automatically** or you need background removal. Both free tools work locally without uploading originals.\n\nSquoosh’s main code last changed in August 2024, and MAZANOKE’s last stable release is from September 2026.",
   method:
     "We compared TinyPNG’s free website, the standard Squoosh web app and the MAZANOKE web app using the makers’ documentation and public code. The batch option in Squoosh requires the Compress multiple images mod in Agent-Native. MAZANOKE shrinks files in your browser on your device, at its hosted page or in a copy you run yourself. We ran our own copy of version 1.1.7 in Chrome on a Mac and left its settings alone, with the quality at 80%. We tried five photos and four small PNG symbols. The savings for the photos are the ones the app showed. For the symbols, we compared the file sizes ourselves.\n\nFor Development, we count months with a dated release of the app. Changes to the code don’t count as releases.\n\nA Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Squoosh.\n\nGoogle is a trademark of Google LLC. This guide isn’t endorsed by or affiliated with Google in any way.",
 };

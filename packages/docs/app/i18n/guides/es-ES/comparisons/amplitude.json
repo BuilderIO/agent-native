@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:amplitude:lead": {
-      "h": "cc6a070dcde5",
-      "t": "El plan gratuito de Amplitude incluye el doble de eventos que el de PostHog, y Umami no cobra nada si lo ejecuta usted mismo. Si bajan los registros, **¿cuál le ayuda a averiguar si un error se interpuso?**"
+      "h": "802b02c7ca9b",
+      "t": "**Cuando disminuyen los registros, ¿cuál le ayuda a averiguar si un error ha supuesto un obstáculo?** PostHog y Umami cuentan las visitas y cobran por ellas de formas distintas."
     },
     "alt:amplitude:overview": {
       "h": "b9ef890b0e20",
@@ -365,8 +365,8 @@
       "t": "Vuelve a crearlos"
     },
     "alt:amplitude:compat.table.row[0].c[2]": {
-      "h": "d11076a50ac9",
-      "t": "La guía de PostHog cubre la importación de eventos. Necesitas un plan de pago de PostHog para ejecutarla, aunque la importación en sí es gratuita. Las cohortes también hay que crearlas de nuevo."
+      "h": "1631ceee8a5b",
+      "t": "La guía de PostHog explica cómo importar eventos. Para hacerlo, necesita un plan de pago de PostHog, aunque la importación en sí es gratuita. **También hay que volver a crear las cohortes.**"
     },
     "alt:amplitude:compat.table.row[1].c[0]": {
       "h": "1e6b7d9ee1db",
@@ -377,8 +377,8 @@
       "t": "Vuelve a crearlos"
     },
     "alt:amplitude:compat.table.row[1].c[2]": {
-      "h": "459da7df2838",
-      "t": "Umami no puede importar eventos anteriores de Amplitude. Configura el seguimiento en Umami y vuelve a crear allí tus embudos. Conserva Amplitude para consultar tus informes anteriores."
+      "h": "283a2053b7c3",
+      "t": "Umami **no puede importar eventos anteriores de Amplitude**. Configure el seguimiento en Umami y vuelva a crear allí sus embudos. Mantenga Amplitude para consultar sus informes anteriores."
     },
     "alt:amplitude:cred[0].text": {
       "h": "0d29ce9f9480",

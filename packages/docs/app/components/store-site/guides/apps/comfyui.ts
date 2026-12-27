@@ -8,7 +8,7 @@ export const comfyui: AppGuide = {
   path: "/apps/reviews/comfyui/",
   title: "ComfyUI review: Is it worth leaving Midjourney for in 2027?",
   intro:
-    "ComfyUI lets you connect the steps that turn a prompt into a picture. Once the first product shot looks right, how much work goes into **repeating the edit across a catalog**?",
+    "Once the first product shot looks right, how much setup goes into **repeating the same edit across a catalog**? And can your hardware keep up once you supply the AI models yourself?",
   description:
     "ComfyUI lets you save the steps behind a picture and reuse them for free. Is that worth the extra setup when you can start with a sentence in Midjourney?",
   edition: "Reviewed December 2026",
@@ -285,7 +285,7 @@ export const comfyui: AppGuide = {
   ],
   verdict: {
     intro:
-      "ComfyUI lets you connect the steps that turn a prompt into a picture. Once the first product shot looks right, how much work goes into **repeating the edit across a catalog**?",
+      "Once the first product shot looks right, how much setup goes into **repeating the same edit across a catalog**? And can your hardware keep up once you supply the AI models yourself?",
     good: [
       "**You can bring your own style.** One user made a comic with a model trained on their own drawings.",
       "**Use one workflow for a whole catalog.** Set the framing or resize once, export the workflow as JSON and automate the rest through ComfyUI’s API.",

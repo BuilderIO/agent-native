@@ -38,6 +38,7 @@ import {
   publicHost,
   unlistedHosts,
 } from "./store-mod-hosts";
+import { listingModIntro } from "./store-mod-ideas";
 import { modsInOrder } from "./store-mod-order";
 import { modName, modSummary } from "./store-mods-copy";
 import {
@@ -413,6 +414,8 @@ export function buildStorePages(storeFlag: string | undefined) {
         ...(related.length
           ? [
               "## " + enUS.guides.mods,
+              "",
+              listingModIntro(app.id, app.name, enUS.store.getPaused),
               "",
               ...modsInOrder(related).map(modBullet),
               "",
