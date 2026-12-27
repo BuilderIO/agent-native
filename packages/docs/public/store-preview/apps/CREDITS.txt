@@ -2601,7 +2601,7 @@ The pireel.svg tile icon is original artwork made for this project under the lic
 repository. It is not affiliated with or endorsed by Pireel or its authors.
 The pireel.webp, pireel-2.webp and pireel-3.webp screenshots show the product interface running locally. App names and
 marks belong to their respective owners.
-The demo clip uses James Wheeler’s photograph of Moraine Lake.
+The video shown in the Pireel screenshots uses James Wheeler’s photograph of Moraine Lake.
 https://www.pexels.com/photo/lake-and-mountain-417074/ (Pexels License)
 
 Guide and review screenshots

@@ -331,6 +331,8 @@ credit(
   "/store-preview/mods/excalidraw-highlight-words.mp4",
   "/store-preview/mods/excalidraw-paste-table.mp4",
   "/store-preview/mods/photocraft-check-fringes.mp4",
+  "/store-preview/mods/photocraft-history-wipe.mp4",
+  "/store-preview/mods/photocraft-history-wipe.webp",
   "/store-preview/apps/compositor-clip.mp4",
   "/store-preview/apps/immich-3.webp",
   "/store-preview/guides/squoosh/squoosh-quality-clip.mp4",
