@@ -49,7 +49,7 @@ export const googleDocs: OriginalGuide = {
       kind: "images",
       id: "wordcraft-long-documents",
       heading: "Can WordCraft handle a thesis?",
-      body: "**Check your reference manager first.** WordCraft lists support for Zotero but rules out EndNote and Mendeley.\n\nYou can build a contents list from headings and number footnotes. Try a chapter with the pictures in place, because one reader reported a book with too many figures to open.",
+      body: "WordCraft lists **support for Zotero** but rules out EndNote and Mendeley.\n\nYou can build a contents list from headings and number footnotes. One reader couldn’t open a book full of illustrations.",
       images: [
         {
           label: "A report",

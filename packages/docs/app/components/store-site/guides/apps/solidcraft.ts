@@ -36,7 +36,7 @@ export const solidcraft: AppGuide = {
   snag: "SolidCraft uses joints where SOLIDWORKS uses mates. A STEP copy leaves the original mates behind, so you’ll need to set up the movement again.",
   comparison: "Features",
   tradeoff:
-    "**Ask for a STEP copy before you switch.** SolidCraft couldn’t open native SOLIDWORKS part files. With STEP you can edit the shape, but you lose the original sketches and mates.",
+    "**Native SOLIDWORKS parts didn’t open.** A STEP copy lets you edit the shape in SolidCraft, but it leaves the original sketches and mates behind.",
   performance: solidworksPerformance.summary,
   compatibility: {
     heading: "Can I bring my SOLIDWORKS parts with me?",
@@ -50,7 +50,7 @@ export const solidcraft: AppGuide = {
           app: "Native SOLIDWORKS part or assembly in",
           cells: [
             { status: "missing", text: "0 of 10 parts opened" },
-            "Native parts (.sldprt) didn’t open (0 of 10), and native assemblies (.sldasm) aren’t supported. **Save a STEP copy** while you still have SOLIDWORKS.",
+            "Native parts (.sldprt) didn’t open (0 of 10), and SolidCraft has no documented support for native assemblies (.sldasm). **You need a STEP copy** from SOLIDWORKS instead.",
           ],
         },
         {
@@ -64,19 +64,19 @@ export const solidcraft: AppGuide = {
           app: "Part out for printing (STL/3MF)",
           cells: [
             { status: "verified", text: "Documented export" },
-            "Check the size in your slicer before printing. We haven’t tested either export.",
+            "Documented in SolidCraft’s file guide, though we haven’t tested STL or 3MF exports in a slicer.",
           ],
         },
         {
           app: ".sc file from the browser",
           cells: [
             { status: "verified", text: "Reopens as solid body" },
-            "In Agent-Native, ⌘S saves inside SolidCraft, so use Download design to keep a local .sc copy. Reopening a downloaded .sc file kept the solid body intact.",
+            "In Agent-Native, ⌘S saves inside SolidCraft, so use Download design to keep a local .sc copy. Reopening ours kept the solid body intact.",
           ],
         },
       ],
     },
-    body: "**Check imported parts for open surfaces.** SolidCraft says its interference checks skip them.",
+    body: "**Interference checks skip open surfaces.** SolidCraft’s STEP guide says only closed solids are checked for overlaps.",
     evidence: {
       label: "See which files SolidCraft can import and export",
       href: "https://github.com/tangency-labs/solidcraft/blob/v0.69.1/docs/book/src/guide/files.md",
@@ -105,7 +105,7 @@ export const solidcraft: AppGuide = {
         },
         {
           text: [
-            "**With an assembly, check how the parts move together.** A STEP copy gives you the shapes without the sketches or mates, so unlock the parts and add joints wherever they should slide or turn.",
+            "**Imported STEP assemblies start locked together.** They arrive without sketches or mates, so use Unlock Contents and add joints wherever parts should slide or turn.",
           ],
         },
       ],
@@ -160,7 +160,7 @@ export const solidcraft: AppGuide = {
         },
         {
           text: [
-            "We haven’t tried the assistant ourselves. Check the dimensions before you make the part.",
+            "We haven’t tried the assistant ourselves, so we haven’t verified the accuracy of its dimensions.",
           ],
         },
       ],
@@ -172,7 +172,7 @@ export const solidcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "**Before exporting, check that every piece you want to print is selected.** Save an STL or 3MF file and check the dimensions in your slicer.",
+            "**Export includes only selected bodies.** SolidCraft saves STL or 3MF files for your slicer.",
           ],
         },
         {
@@ -206,7 +206,7 @@ export const solidcraft: AppGuide = {
     },
   ],
   takeaway:
-    "**Try SolidCraft for new parts you plan to print.** Start with an enclosure or bracket, change a dimension and check the drawing before sending it out.\n\nFor hobby projects, SOLIDWORKS also offers a $48 yearly Makers edition. Commercial SOLIDWORKS can’t open native Makers files.\n\n**Keep SOLIDWORKS if customers need to revise your sketches or assemblies.** A STEP copy leaves the design history behind.\n\nIf you need to plan cuts for a mill, SOLIDWORKS includes basic milling with a subscription. FreeCAD is a free option for that job.",
+    "**SolidCraft fits new parts you plan to print.** Sketches stay editable and it exports STL, 3MF and multi-view drawings, though we haven’t tested mesh exports ourselves.\n\nFor hobby projects, SOLIDWORKS also offers a $48 yearly Makers edition. Commercial SOLIDWORKS can’t open native Makers files.\n\n**Keep SOLIDWORKS if customers need to revise your sketches or assemblies.** A STEP copy leaves the design history behind.\n\nIf you need to plan cuts for a mill, SOLIDWORKS includes basic milling with a subscription. FreeCAD is a free option for that job.",
   feedback:
     "We compared SolidCraft 0.69.1 with SOLIDWORKS Design Standard. For shortcuts, drawing sheets, desktop chat and mesh export, we relied on SolidCraft’s documentation.",
   method: [
@@ -236,7 +236,7 @@ export const solidcraft: AppGuide = {
     "product-renders":
       "SOLIDWORKS includes Visualize with Professional and Premium, not with the Standard plan. SolidCraft describes a built-in Render workspace.",
     interference:
-      "SolidCraft’s STEP guide says interference checks skip open surfaces. Check imported parts for gaps first.",
+      "SolidCraft’s STEP guide says interference checks skip open surfaces, so only closed solids are checked.",
     "glb-export":
       "SolidCraft exports color, metal and roughness. See-through parts and image textures can stop the export.",
     "flat-pattern": "Both fold sheet metal and save the flat shape as DXF.",
@@ -253,7 +253,8 @@ export const solidcraft: AppGuide = {
     "exploded-views": "Pull an assembly apart to show how it fits together.",
     "iges-files": "An older exchange format some suppliers still ask for.",
     "mesh-import": "Both bring in mesh models as a starting point.",
-    "3mf-printing": "Check the arrangement in your slicer before printing.",
+    "3mf-printing":
+      "Documented export for 3D printing; we haven’t tested it in a slicer.",
   },
   questions: [
     [

@@ -572,7 +572,7 @@
     "note": "A document counts only if it looks right in both apps and keeps the edit in Word.",
     "notes": {
       "WordCraft": "Nine copies looked right back in Word, but only five originals looked right in WordCraft. Four looked right in both.",
-      "GenOffice Docs": "Check edits in text boxes after an automated save. Of the seven documents that looked right in GenOffice Docs, six came back right in Word and one lost a text box edit.",
+      "GenOffice Docs": "Of the seven documents that looked right in GenOffice Docs, six came back right in Word and one lost a text box edit after an automated save.",
       "LibreOffice Writer": "Of the three copies that came back right in Word, only two also looked right in Writer. In the third, two checklist items moved up a page.",
       "ONLYOFFICE Document Editor": "Nine copies looked right back in Word. Only four originals kept their layout in ONLYOFFICE, and all four kept the edit in Word."
     }
@@ -592,7 +592,7 @@
       "GenOffice Docs": "One document showed the same link text twice. Another showed question marks instead of checkboxes.",
       "LibreOffice Writer": "Substitute fonts can shift line and page breaks. The grade covers PDF layout, not the exact shapes of letters.",
       "WordCraft": "The layout grade covers WordCraft with the Mac’s fonts loaded from the toolbar.",
-      "ONLYOFFICE Document Editor": "Check wide tables before printing. Part of a volunteer schedule ran off the right edge of the page."
+      "ONLYOFFICE Document Editor": "In ONLYOFFICE, part of the table on a volunteer form ran off the right edge of the page."
     }
   },
   "indesign": {
@@ -637,7 +637,7 @@
     },
     "notes": {
       "FreeCAD": "Tested with built-in importers only, without the add-on that requires the paid CAD Exchanger app.",
-      "SolidCraft": "Tested with built-in importers only, without the Dutchman workshop plugin."
+      "SolidCraft": "Tested with built-in importers only, without the Dutchman workshop plugin (which partly converted one part in a separate check)."
     }
   },
   "dropbox": {

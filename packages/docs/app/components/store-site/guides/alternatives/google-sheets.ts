@@ -32,7 +32,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
       bad: [
         "**Big, linked sheets can get slow.** One person noticed delays when formulas pulled in data from dozens of other sheets.",
         "**It’s built for being online.** Offline editing works only in Chrome or Microsoft Edge after some setup, and not in a private window.",
-        "**Some AI features cost extra.** Google reserves some Gemini tools for paid plans. Check the answers before you use them.",
+        "**Some AI features cost extra.** Google reserves some Gemini tools for paid plans.",
       ],
       quotes: [
         {
@@ -71,7 +71,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
       questions: [
         {
           q: "Why is my Google Sheet so slow?",
-          a: "Large sheets can slow down, especially when formulas such as IMPORTRANGE pull in data from other files. Try moving old rows to another file, and pasting finished results as plain values so they stop recalculating.",
+          a: "Large sheets can slow down, especially when formulas such as IMPORTRANGE pull in data from other files.",
           sources: [
             [
               "How IMPORTRANGE works",
@@ -119,16 +119,16 @@ export const googleSheetsAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "**Check totals that depend on Google’s formulas.** These results cover automated edits to a sample workbook modeled on a Sheets download.",
+          "**GridCraft can give a wrong total without warning.** We saw this after an automated edit to a workbook modeled on a Sheets download.",
         good: [
           "**Your files stay with you.** They’re ordinary Excel files on your own computer, so you can copy them, back them up or open them in Excel, with no account in the way.",
           "**Simple totals can still update.** SUM and a single-condition FILTER gave the right answers.",
-          "**Group sales by region or month** with a PivotTable. On Mac, the totals matched Excel’s.",
+          "**Group sales by region or month** with a PivotTable. In GridCraft’s separate Mac app, the totals matched Excel’s.",
         ],
         bad: [
           "**Formula errors can go unnoticed.** QUERY can show an old result, and a two-condition FILTER gave a wrong total without warning.",
           "**It’s for one person at a time.** Save downloads a copy, so anyone using the original Google Sheets link won’t see your changes, and two people’s copies have to be combined by hand.",
-          "**There’s no version history to fall back on.** Save a copy before making big changes so you have a way back.",
+          "**There’s no version history** to restore an earlier draft.",
         ],
         quotes: [
           {
@@ -149,7 +149,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Will Google formulas still update?",
-            a: "**Rewrite formulas that need to stay current.** QUERY kept the old result after a value changed, and GridCraft warns that IMPORTRANGE can do the same.\n\nCheck FILTER and SORT too: filtering on two conditions gave a wrong total, and sorting from high to low returned an error.",
+            a: "**Some formulas can show old results.** QUERY kept its old answer after a value changed, and GridCraft warns that IMPORTRANGE can do the same.\n\nA FILTER with two conditions gave a wrong total without warning. SORT returned an error when sorting from high to low.",
             sources: [
               [
                 "GridCraft on files from Google Sheets",
@@ -163,7 +163,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
           },
           {
             q: "How do you move a Google Sheet to GridCraft?",
-            a: "In Google Sheets, choose File, then Download, then Microsoft Excel, and open that file in GridCraft. One Windows user reported missing formulas, so check the totals and keep the original.",
+            a: "In Google Sheets, choose File, then Download, then Microsoft Excel, and open that file in GridCraft. One Windows user reported missing formulas.",
             sources: [
               [
                 "Google on downloading a sheet",
@@ -252,7 +252,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
     },
     libreoffice: {
       intro:
-        "LibreOffice Calc is a free spreadsheet app that opens Excel files on your computer. Calc’s file and speed grades come from our Excel tests. We haven’t tried a Google Sheets download in Calc, so **check your totals before you switch**.",
+        "LibreOffice Calc is a free spreadsheet app that opens Excel files on your computer.\n\n**Calc’s file and speed grades come from Excel workbooks.** We haven’t tried a Google Sheets download in Calc.",
       slides: [
         {
           src: "/store-preview/guides/excel/dash-libreoffice.webp",
@@ -269,7 +269,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**There is no shared link like Google Sheets.** Several people can edit a shared file, but changes combine only when each person saves, and anyone on the Google link never sees your copy.",
-          "**Check codes that start with zero.** Calc turned 00123 into 123.",
+          "**Leading zeros can disappear.** When we typed 00123, Calc turned it into 123.",
           "**Your phone gets a viewer, not a full editor.** LibreOffice’s own Android app is mainly a viewer, though Collabora Office, based on LibreOffice, can edit on iPhone and Android.",
         ],
         quotes: [
@@ -291,7 +291,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "How do you move a Google Sheet into LibreOffice Calc?",
-            a: "In Google Sheets, choose File, then Download, then Microsoft Excel, and open that file in Calc. Keep the Google original until you have checked the totals, because sharing, version history and Apps Script stay with it.",
+            a: "In Google Sheets, choose File, then Download, then Microsoft Excel, and open that file in Calc. Sharing, version history and Apps Script stay with the Google original.",
             sources: [
               [
                 "Google on downloading a sheet",
@@ -339,7 +339,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
     heading: "What survives a download?",
     table: {
       takeaway:
-        "**Check the copy’s totals** before deleting the Google original.",
+        "**A download can show old totals** even after the numbers change.",
       columns: ["Excel download", "Live sharing", "What to expect"],
       rows: [
         {
@@ -347,7 +347,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
           cells: [
             { status: "partial", text: "Opens, some formulas frozen" },
             { status: "missing", text: "No live editing" },
-            "**Check totals after an automated edit.** QUERY, ARRAYFORMULA and SPLIT can show old results.\n\nA two-condition FILTER gave a wrong total without warning. Sorting from high to low with SORT returned an error.",
+            "**Some Google Sheets formulas gave wrong or outdated answers.** QUERY, ARRAYFORMULA and SPLIT kept old results after a value changed.\n\nA FILTER with two conditions gave a wrong total without warning. SORT returned an error when sorting from high to low.",
           ],
         },
         {
@@ -370,7 +370,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
       caption:
         "Neither file grade measures a Google Sheets download: GridCraft’s grade covers opening 10 published Excel workbooks (8 passed), and Calc’s covers 20 Excel workbooks (7 passed).",
     },
-    body: "**Move a personal sheet only after you’ve checked the totals.** An Excel download leaves sharing, version history and Apps Script macros with Google.\n\nThe file grades don’t tell you whether your Google Sheets formulas will still update.",
+    body: "An Excel download leaves **sharing, version history and Apps Script macros** with Google. The file grades come from Excel workbooks and don’t tell you whether Google Sheets formulas will still update.",
     evidence: {
       label: "Google on downloading a sheet",
       href: "https://support.google.com/docs/answer/9331167?hl=en",

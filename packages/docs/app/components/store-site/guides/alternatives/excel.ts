@@ -34,7 +34,7 @@ export const excelAlternatives: AlternativesGuide = {
       bad: [
         "**Excel can change your codes.** Excel for Mac can turn product codes into dates or drop leading zeros. In our sheet, MAR1 became March 1 and 00123 became 123.",
         "**The desktop app costs money.** Microsoft 365 Personal is $9.99 a month. You can use Excel on the web for free.",
-        "**Check Windows macros on a Mac.** One Excel user says a workbook that ran on Windows opened on the Mac without running its macros or showing an error.",
+        "**Macros can fail silently on a Mac.** One Excel user says a workbook that ran on Windows opened on the Mac without running its macros or showing an error.",
       ],
       quotes: [
         {
@@ -89,7 +89,7 @@ export const excelAlternatives: AlternativesGuide = {
           "**It’s less eager to make dates.** In our test, the part number 1-2 stayed as text in Calc. Excel for Mac and GenOffice Sheets treated it as a date.",
         ],
         bad: [
-          "**Keep the original and check your copy in Excel.** Most workbooks didn’t keep both the edit and the layout across both apps.",
+          "**Only seven of 20 workbooks** kept our edit and looked right in both Calc and Excel.",
           "**Large sheets can slow it down.** One person found Calc slow with many rows and prone to crashes.",
           "**Some newer charts don’t work.** A Pareto chart stayed blank in our test, and a funnel chart came out slanted.",
         ],
@@ -122,7 +122,7 @@ export const excelAlternatives: AlternativesGuide = {
           },
           {
             q: "Do Excel macros really run in LibreOffice Calc?",
-            a: "**Some do.** LibreOffice says it supports part of Excel’s macro language, and your security settings determine what can run.\n\nIn the one workbook a script changed and saved in LibreOffice, the macros were still there, but LibreOffice had rewritten that part of the file. Keep the original because we haven’t checked that they still run in Excel.",
+            a: "**Some do.** LibreOffice says it supports part of Excel’s macro language, and your security settings determine what can run.\n\nIn the one workbook a script changed and saved in LibreOffice, the macros were still there, but LibreOffice had rewritten that part of the file. We haven’t checked that they still run in Excel.",
             sources: [
               [
                 "LibreOffice on Microsoft Office files",
@@ -180,7 +180,7 @@ export const excelAlternatives: AlternativesGuide = {
           "**You can add what’s missing.** Pick a ready-made mod, or describe a change and have an agent build it.",
         ],
         bad: [
-          "**Check pictures and PivotTable fields in Excel.** All 20 workbooks kept our edit, but only six looked right in both apps. One user saw a repair prompt for a workbook with pictures.",
+          "All 20 workbooks kept our edit, but **only six looked right in both apps**. One user saw a repair prompt for a workbook with pictures.",
           "**Clear the filter before deleting rows.** Otherwise you can lose the hidden rows too. One user also lost work when GridCraft closed without asking to save.",
           "**Saving can be awkward.** In GridCraft’s own Mac app, Save As can leave out XLSX or close the app.",
           "**There are no Excel macros, Power Query or live co-editing.** If your team works in one file together, this isn’t the app for it.",
@@ -218,7 +218,7 @@ export const excelAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Will my own fonts show up in GridCraft?",
-            a: "Maybe not yet. People on Windows and Linux say the font list shows only a short set of common fonts, however many they’ve installed. If your workbook uses a company font, try a copy first.",
+            a: "Maybe not yet. People on Windows and Linux say the font list shows only a short set of common fonts, however many they’ve installed.",
             sources: [
               [
                 "The Windows report",
@@ -236,7 +236,7 @@ export const excelAlternatives: AlternativesGuide = {
           },
           {
             q: "Will GridCraft keep the macros in my file?",
-            a: "**Keep the original workbook.** The web editor saved our calculator as an .xlsx file without its macros.\n\nThe command-line tool kept macros in the files we could edit but refused a protected sheet. We didn’t check the desktop window or run the saved macros in Excel.",
+            a: "The web editor saved our calculator as an .xlsx file **without its macros**.\n\nThe command-line tool kept macros in the files we could edit but refused a protected sheet. We didn’t check the desktop window or run the saved macros in Excel.",
             sources: [
               [
                 "GridCraft’s file format notes",
@@ -246,7 +246,7 @@ export const excelAlternatives: AlternativesGuide = {
           },
           {
             q: "Which Excel features don’t survive a save in GridCraft?",
-            a: "**Work on a copy if you use slicers or timelines.** GridCraft drops both when it saves. It can also drop some color scales, icon sets, data bar settings and chart settings.\n\nSome files keep their Power Pivot data, but you can’t edit or refresh it in GridCraft.",
+            a: "**GridCraft drops slicers and timelines** when it saves. It can also drop some color scales, icon sets, data bar settings and chart settings.\n\nSome files keep their Power Pivot data, but you can’t edit or refresh it in GridCraft.",
             sources: [
               [
                 "GridCraft’s list of gaps",
@@ -282,13 +282,13 @@ export const excelAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "GenOffice Sheets pairs a familiar Excel layout with an AI assistant. It’s only months old, so keep a backup.",
+          "GenOffice Sheets pairs a familiar Excel layout with an AI assistant. It’s only months old.",
         good: [
           "**Macros stay intact when saved**, though GenOffice Sheets can’t run them.",
           "**It’s careful with codes in a CSV file.** 1-2 stayed as it was, and 00123 kept its zeros. Typing them is different: 1-2 becomes a date and 00123 loses its zeros.",
         ],
         bad: [
-          "**Check the copy in Excel.** Most saved copies looked right back in Excel, though fewer than half looked right in GenOffice Sheets itself.",
+          "Most saved copies looked right back in Excel, but **fewer than half looked right in GenOffice Sheets** itself.",
           "**A designed workbook can be hard to read on screen.** In some templates, black areas hid the text in GenOffice Sheets, though the colors stayed in the saved copies.",
           "**It can’t run macros, refresh Power Query or let several people edit at once.** In December 2026 its team said live editing together wasn’t on the roadmap.",
         ],
@@ -397,7 +397,7 @@ export const excelAlternatives: AlternativesGuide = {
     heading: "Do Excel files survive the round trip?",
     table: {
       takeaway:
-        "**Check the saved copy in Excel before sending it**, because even a one-cell edit resaves the whole workbook.",
+        "**Even a one-cell edit resaves the whole workbook.** The layout can change elsewhere.",
       columns: [
         "Opens in Excel, edit kept",
         "Copy looks right in Excel",
