@@ -1147,6 +1147,7 @@ const messages = {
     photocraftIntro:
       "使用圖層和遮色片編輯相片。透過 Agent-Native 為 PhotoCraft 加入可拖曳的分隔線，拖曳分隔線就能比對編輯後的相片和先前的版本。",
     modDetail: {
+      modRequest: "可以對代理程式說：「幫我在 {{app}} 加入 {{mod}} 模組。」",
       customizeQuestion: "我可以自訂這個應用程式嗎？",
       about: "關於 {{app}}",
       more: "更多 {{app}} 模組",
