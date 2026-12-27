@@ -160,7 +160,10 @@ it("opens the Hex dictation listing and keeps the publisher and guide links", ()
       "/apps/alternatives/wispr-flow/",
     ]),
   );
-  expect(container.textContent).toContain("automatically downloads");
+  // oracle-change: The Mac first-open check measured the speech model files.
+  expect(container.textContent).toContain(
+    "On our Mac, Hex automatically downloaded about 733 MB of speech model files the first time we opened it.",
+  );
 });
 
 it.each([
