@@ -25,6 +25,7 @@ import { guideData, sharedEntry } from "./guides/comparisons";
 import { needsCredit, pictureCredit } from "./guides/picture-credits";
 import { studyPictures, withStudyPictures } from "./guides/study-pictures";
 import { switchingFor } from "./guides/switching";
+import type { GuideWindow } from "./guides/types";
 import {
   alternatives,
   alternativesPath,
@@ -679,20 +680,28 @@ function heroWindows({
   const graded = words?.outside?.some(({ ungraded }) => !ungraded);
   if (words && (graded || guideData(slug))) {
     const tour = [];
+    let pairedOriginal: GuideWindow | undefined;
     for (const app of inPageOrder(
       slug,
       [...apps, ...(words.outside ?? [])],
       page.orders,
     )) {
       const review = reviewFor(app.id);
-      const opening = review && openingWindow(review);
+      const appLoop = loop(app);
+      // Keep both sides of a matched example together only for its original app.
+      const pair =
+        review?.original === slug && !pairedOriginal && !appLoop
+          ? review?.pairs?.windows
+          : undefined;
+      if (pair) pairedOriginal = pair[1];
+      const opening = pair?.[0] ?? (review && openingWindow(review));
       const copy = Object.hasOwn(words.apps, app.id)
         ? words.apps[app.id]
         : undefined;
       const slides = opening ? undefined : copy?.slides;
       const first = slides?.[0];
       if (!opening && !first) continue;
-      const clip = loop(app) ?? first?.clip;
+      const clip = appLoop ?? first?.clip;
       const alternate: typeof first =
         tour.length === 0 &&
         first &&
@@ -717,7 +726,9 @@ function heroWindows({
       });
     }
     const originalSlide =
-      pageOriginal(page, slug)?.window ?? words.original.slides?.[0];
+      pairedOriginal ??
+      pageOriginal(page, slug)?.window ??
+      words.original.slides?.[0];
     tour.push({
       name: originalName,
       icon: brandIcon(slug),

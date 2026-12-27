@@ -1,3 +1,4 @@
+import { posterWindows } from "./guides/photocraft-poster";
 import { creativeChoices } from "./store-creative-choices";
 import { documentChoices } from "./store-document-choices";
 
@@ -18,11 +19,7 @@ const choices: Partial<Record<string, EditorChoice>> = {
   ...creativeChoices,
   ...documentChoices,
   photoshop: {
-    artwork: {
-      src: "/store-preview/guides/photocraft/photocraft-color-off.webp",
-      width: 2000,
-      height: 1250,
-    },
+    artwork: posterWindows[0],
     title: photoshopTitle, // i18n-ignore: English editorial edition only.
     lead: "What would you miss if you gave up Photoshop? We compared two free, open-source editors, **PhotoCraft** and **Compositor**, with **Adobe Photoshop** to see how they handle the work behind a finished image, from the first color correction to a last-minute client revision.",
     prompt:

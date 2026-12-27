@@ -144,6 +144,8 @@ export type GuideWindow = {
 
 /** A close-up. `source` links to the publisher’s own image. Use `credit` for anyone else’s. */
 export type GuideSlide = {
+  /** Show this first slide before videos unless it repeats the opening. */
+  lead?: boolean;
   src: string;
   alt: string;
   /** A few words, only when the picture would mislead without them. */

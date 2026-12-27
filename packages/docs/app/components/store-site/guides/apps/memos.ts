@@ -206,6 +206,17 @@ export const memos: AppGuide = {
           ],
         },
         {
+          images: [
+            {
+              label: "Memos",
+              src: "/store-preview/guides/memos/memos-share.webp",
+              alt: "Memos showing a Share this memo dialog over a fictional Weekend camping pack list checklist, with expiry choices Never, 1 day, 7 days and 30 days and a Create new link button",
+              width: 1280,
+              height: 800,
+            },
+          ],
+        },
+        {
           text: [
             "One Memos user said the people they shared a checklist with couldn’t tick off items. A link works better when your family only needs to read the list. You can set it to expire after a day, a week or a month.",
           ],
