@@ -60,7 +60,7 @@ import {
 } from "./runtime.ts";
 import { toolEnvironment } from "./toolchain.ts";
 import { project } from "./transaction.ts";
-import { launchCopy } from "./unused-copies.ts";
+import { launchCopy, prepareLaunchCopy } from "./unused-copies.ts";
 
 export function liveComponentCommand(cwd: string) {
   return "node " + shellQuote(join(cwd, "scripts/live-component.mjs"));
@@ -121,8 +121,7 @@ export function ensureActiveSource(app: Installed, commit: string) {
   if (!existsSync(source)) {
     progress("Preparing editable source in " + source + "...");
     try {
-      mkdirSync(dirname(source), { recursive: true });
-      git(app.root, ["worktree", "add", "--detach", source, commit]);
+      prepareLaunchCopy(app.root, source, commit);
     } catch (error) {
       progress(
         "Could not prepare " +
@@ -667,13 +666,16 @@ function preparePackages(app: Installed, cwd: string, env: NodeJS.ProcessEnv) {
       ].map((name) => ":(glob)**/" + name),
     ]),
   );
-  if (
-    existsSync(marker) &&
-    existsSync(join(cwd, "node_modules")) &&
-    json(marker).inputs === inputs
-  )
-    return;
-  rmSync(marker, { force: true });
+  if (existsSync(join(cwd, "node_modules"))) {
+    // Older installs predate these records. Adopt their dependencies without
+    // requiring network access on the first launch after an upgrade.
+    if (!existsSync(marker)) {
+      save(marker, { inputs });
+      return;
+    }
+    if (json(marker).inputs === inputs) return;
+  }
+  save(marker, { started: true });
   command(cwd, program, args, { env });
   save(marker, { inputs });
 }
@@ -786,6 +788,7 @@ export async function openApp(
   const runtime = customPlan ? undefined : appEnvironment(app, cwd);
   const env: NodeJS.ProcessEnv = runtime ?? { ...process.env };
   delete env.ELECTRON_RUN_AS_NODE;
+  delete env.AN_MOD_SUPERVISED;
   const t3Home =
     !customPlan && app.id === "t3"
       ? join(rootOf(app.root).common, "agent-native", "t3-home")

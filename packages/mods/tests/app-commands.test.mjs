@@ -761,3 +761,22 @@ test("cancelling a background launch during startup stops the app", async (t) =>
     assert.throws(() => process.kill(pid, 0), { code: "ESRCH" }),
   );
 });
+
+test("Desktop supervision stays private to the CLI during setup and launch", (t) => {
+  const { home, env, base, call } = setupFixture(t, {
+    "agent-native.json": JSON.stringify({
+      commands: { setup: ["node", "check.mjs"], launch: ["node", "check.mjs"] },
+    }),
+    "check.mjs": 'if ("AN_MOD_SUPERVISED" in process.env) process.exit(42);',
+  });
+  env.AN_MOD_SUPERVISED = "1";
+  const result = call([
+    "app",
+    "example/native-tool@" + base,
+    "--dir",
+    join(home, "apps"),
+    "--yes",
+    "--foreground",
+  ]);
+  assert.equal(result.state, "closed");
+});
