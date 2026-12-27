@@ -307,8 +307,11 @@ export const solidworksAlternatives: AlternativesGuide = {
               status: "partial",
               text: "STEP in; SLDPRT 0 of 10, opening only",
             },
-            { status: "partial", text: "17 of 20 files passed" },
-            "**17 of 20 files kept their shape** when we saved and reopened them in FreeCAD on Linux. Both IGES files opened as surfaces, so we couldn’t edit them as solid parts.",
+            {
+              status: "partial",
+              text: "STEP shape, no sketches",
+            },
+            "In a separate check across six formats, **17 of 20 files kept their shape** after a script saved and reopened them in FreeCAD on Linux. Both IGES files opened as surfaces, so we couldn’t edit them as solid parts.",
           ],
         },
       ],

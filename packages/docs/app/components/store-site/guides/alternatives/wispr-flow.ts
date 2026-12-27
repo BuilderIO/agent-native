@@ -1,0 +1,134 @@
+import type { AlternativesGuide } from "../types";
+
+// i18n-raw-literal-disable-file: Guide copy is published in English only.
+export const wisprFlowAlternatives: AlternativesGuide = {
+  slug: "wispr-flow",
+  lead: "Thinking of leaving Wispr Flow: would you rather keep cloud dictation and pay monthly, or **run dictation on your own computer for free**? Hex, Handy and OpenWhispr take that trade three different ways.",
+  overview:
+    "Wispr Flow transcribes in the cloud and formats your words with the app around them. Its free plan has a weekly allowance, and model training is on by default there.\n\nHex, Handy and OpenWhispr are free and open source, and each transcribes on your own computer. Hex adds cleanup steps and a vocabulary list you choose. Handy keeps it plain and fully offline. OpenWhispr adds AI cleanup and an assistant, with local models or a cloud provider you connect yourself.",
+  original: {
+    intro:
+      "Wispr Flow is a hosted dictation app that **puts cleaned-up text wherever your cursor is**.",
+    slides: [],
+    review: {
+      intro:
+        "**Wispr Flow is still the polished, everywhere option, if you accept the cloud.** It formats with the app around your text, on Mac, Windows, iPhone and Android. Its makers say transcription always happens in the cloud, and model training is on by default on Free and Pro.",
+      good: [
+        "**It dictates in any app.** Wispr Flow lists dictation in any app on its pricing page, with formatting that takes the app name and the surrounding textbox into account.",
+        "**It runs on your phone too.** Wispr Flow offers Mac, Windows, iPhone and Android apps, which none of the three free apps here has.",
+      ],
+      bad: [
+        "**Transcription always happens in the cloud.** Wispr's own data controls page says so, so there is no offline dictation in Wispr Flow.",
+        "**Model training is on by default on Free and Pro.** Wispr's help center says the choice is on unless you switch it off in Settings > Data and Privacy, or choose Don't use my data for training while signing up.",
+        "**The free plan runs out.** Free includes a weekly dictation allowance. Pro costs $15 a month, or $12 a month billed yearly.",
+      ],
+      questions: [
+        {
+          q: "Is Wispr Flow free?",
+          a: "**Partly.** Free includes a weekly dictation allowance. Pro costs $15 a month, or $12 a month billed yearly, for unlimited dictation.",
+          sources: [["Wispr Flow pricing", "https://wisprflow.ai/pricing"]],
+        },
+        {
+          q: "Does Wispr Flow work offline?",
+          a: "**No.** Wispr says transcription always occurs in the cloud, whether or not you allow your data to improve its models.",
+          sources: [["Wispr Flow data controls", "https://wisprflow.ai/data-controls"]],
+        },
+        {
+          q: "Is Wispr Flow open source?",
+          a: "**No.** It is a hosted product from Wispr. Hex, Handy and OpenWhispr below are MIT-licensed on GitHub.",
+          sources: [["Wispr Flow pricing", "https://wisprflow.ai/pricing"]],
+        },
+      ],
+    },
+  },
+  apps: {
+    hex: {
+      intro:
+        "Hex is free, open-source dictation that **transcribes on your device and pastes where you are**.",
+      slides: [],
+      review: {
+        intro:
+          "**Hex is the cleanup-and-vocabulary pick for local dictation.** Its maker says the first run downloads one speech model, and after that nothing leaves your machine. Output can run through steps you choose, such as word replacements, built-in cleanups or your own scripts.",
+        good: [
+          "**Your voice stays on your computer.** Hex transcribes on your device and pastes into whatever app you are in, for Mac, Windows and Linux.",
+          "**You teach it your names.** A vocabulary list of names is read by its speech models, and output steps can differ by app or website.",
+          "**You can paste the last dictation again.** Hex lists a shortcut for pasting the last dictation a second time.",
+        ],
+        bad: [
+          "**The first run downloads a model.** Hex downloads one speech model the first time it runs. On an English system its maker names Parakeet Unified English.",
+          "**There is no phone app.** Hex is for Mac, Windows and Linux.",
+        ],
+        questions: [
+          {
+            q: "Is Hex free?",
+            a: "**Yes.** Hex 3.9.1 (December 19, 2026) is MIT-licensed on GitHub, with about 12,000 stars when we checked on December 26, 2026.",
+            sources: [["Hex on GitHub", "https://github.com/anomalyco/hex"]],
+          },
+          {
+            q: "Does Hex work offline?",
+            a: "**Yes, after the first run.** Its maker says it downloads a speech model on first run and transcribes on your machine from then on. Separately, on a rented Mac on December 26, 2026, Hex 3.9.1's command-line tool transcribed a made-up recording offline and kept Tuesday at 10, Maya's Friday budget, April 15 and the $500 total, with numbers and dates reformatted. We haven't tested its window or live dictation.",
+            sources: [["Hex on GitHub", "https://github.com/anomalyco/hex"]],
+          },
+        ],
+      },
+    },
+    handy: {
+      intro:
+        "Handy is a free, open-source speech-to-text app that **works completely offline**.",
+      slides: [],
+      review: {
+        intro:
+          "**Handy is the plain, offline pick.** Press a shortcut, speak, and Handy pastes the transcription into your text field. Its maker says nothing is sent to the cloud.",
+        good: [
+          "**It works completely offline.** Handy's maker describes simple, privacy-focused transcription on your own computer, on Windows, Mac and Linux.",
+          "**You can pick the speech model.** Handy offers Whisper models and Parakeet V3, with GPU acceleration when available.",
+        ],
+        bad: [
+          "**It is plain transcription.** Handy's maker describes words appearing in your text field. Cleanup steps like Hex offers are not promised on the pages we read.",
+          "**There is no phone app.** Handy is a desktop app for Windows, Mac and Linux.",
+        ],
+        questions: [
+          {
+            q: "Is Handy free?",
+            a: "**Yes.** Handy 0.10.3 (December 7, 2026) is MIT-licensed on GitHub, with about 44,000 stars when we checked on December 26, 2026.",
+            sources: [["Handy on GitHub", "https://github.com/cjpais/Handy"]],
+          },
+          {
+            q: "Does Handy work offline?",
+            a: "**Yes.** Its maker says Handy works completely offline, without sending information to the cloud.",
+            sources: [["Handy on GitHub", "https://github.com/cjpais/Handy"]],
+          },
+        ],
+      },
+    },
+    openwhispr: {
+      intro:
+        "OpenWhispr is free, open-source dictation with **local models, or a cloud provider you connect**.",
+      slides: [],
+      review: {
+        intro:
+          "**OpenWhispr is the feature-rich pick.** Its maker lists local speech models whose audio never leaves your device, optional cloud processing with your own API key, AI cleanup, and a voice assistant that edits highlighted text in place.",
+        good: [
+          "**You choose where transcription runs.** Local models such as Parakeet and Whisper keep audio on your device. Cloud processing is optional, through a provider you connect.",
+          "**It cleans up and translates.** OpenWhispr documents a cleanup pass, a custom dictionary, and a hotkey that dictates in one language and pastes in another.",
+        ],
+        bad: [
+          "**Cloud mode sends your audio to a provider.** That only happens with a cloud provider you connect. The local mode stays on your machine.",
+          "**There is no phone app.** OpenWhispr is for Mac, Windows and Linux.",
+        ],
+        questions: [
+          {
+            q: "Is OpenWhispr free?",
+            a: "**Yes for the open-source app.** OpenWhispr 1.12.8 (December 24, 2026) is MIT-licensed on GitHub, with about 14,000 stars when we checked on December 26, 2026. Cloud providers charge for their own minutes.",
+            sources: [["OpenWhispr on GitHub", "https://github.com/OpenWhispr/openwhispr"]],
+          },
+          {
+            q: "Does OpenWhispr work offline?",
+            a: "**Yes, with local models.** Its maker says local transcription means your audio never leaves your device. Cloud processing is a separate, optional choice.",
+            sources: [["OpenWhispr on GitHub", "https://github.com/OpenWhispr/openwhispr"]],
+          },
+        ],
+      },
+    },
+  },
+};

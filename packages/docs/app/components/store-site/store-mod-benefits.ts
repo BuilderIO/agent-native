@@ -38,7 +38,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "Put a **readable code sample** next to the part of a diagram it explains.",
     points: [
       "Choose a language to color the syntax.",
-      "Change the window’s title or switch between light and dark code themes.",
+      "Change the window’s title or switch between light and dark code themes. Drag the window wider if a long line wraps.",
     ],
     howTo:
       "Choose Code window and paste your code. Double-click the window to edit it again.",
@@ -74,7 +74,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "excalidraw-highlight-words": {
     intro:
-      "**Highlight “Friday at noon”** in yellow and keep the whole sentence in one text box.",
+      "**Highlight “Friday”** in yellow and keep the whole sentence in one text box.",
     points: [
       "The mark follows the words as you edit the sentence.",
       "Resizing the box keeps the highlight on the same words even when the line breaks move.",
@@ -204,13 +204,13 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "pdfcraft-compare-ocr": {
     intro:
-      "**Fix searchable text** that doesn’t match a scanned page without changing the picture of the page.",
+      "**Correct the searchable text** in a scanned PDF while keeping the page image intact.",
     points: [
-      "Compare the PDF’s text with a fresh local OCR reading. A packing slip might show B104 where the text says BI04.",
+      "PdfCraft reads the scan again on your computer and flags differences. For example, the scan might say “soon” where the searchable text says “now”.",
       "Zoom in on a mismatch and choose which corrections to apply. You can undo the batch in one step.",
     ],
     howTo:
-      "Open OCR Verify, review the differences and select only the replacements you want.",
+      "In Scan & OCR, choose Correct recognized text. Turn on Compare embedded text and click Run OCR.",
   },
   "pdfcraft-find-duplicates": {
     intro:
@@ -220,7 +220,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "PdfCraft skips pages with links, comments or form fields, as well as pages it can’t display.",
     ],
     howTo:
-      "Choose Edit → Pages → Find duplicate pages. Check each match before deleting and deselect any repeats you want to keep.",
+      "Choose Edit → Pages → Find duplicate pages. Done leaves the copies selected, so before deleting, Command-click any you want to keep (Ctrl-click on Windows).",
   },
   "photocraft-layer-names": {
     intro:
@@ -244,10 +244,10 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "pdfcraft-find-blanks": {
     intro:
-      "**Find blank backs** in a double-sided scan without deleting anything automatically.",
+      "**Spot blank pages** in a double-sided scan before you share the PDF.",
     points: [
-      "PdfCraft checks the pages locally and selects likely blanks for review.",
-      "Check the thumbnails for faint initials or pencil marks before deleting pages.",
+      "PdfCraft checks pages on your computer and selects likely blanks. It deletes nothing until you confirm.",
+      "Look for faint initials or pencil marks before deleting. Undo restores the whole group.",
     ],
     howTo:
       "Choose Edit → Pages → Find blank pages. Command-click a thumbnail on Mac or Ctrl-click it on Windows to keep that page.",
@@ -256,11 +256,11 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "Ask a question beside the clause it concerns and **keep the answer in the comment thread**.",
     points: [
-      "Highlight a renewal clause and ask when the notice period starts.",
-      "Posting a tagged comment sends its text, a short page excerpt and, for a reply, the parent comment to the assistant.",
+      "Highlight a renewal clause and ask when the notice period starts. Anyone you share the saved PDF with can read the conversation.",
+      "Posting or saving a tagged comment sends it to the assistant with a short page excerpt if available. Replies also include the parent comment.",
     ],
     howTo:
-      "Type @ in the Comments panel and choose a connected assistant. Check the text before posting.",
+      "Type @ in the Comments panel and choose a connected assistant. If the page has no readable text, quote the relevant passage in your comment.",
   },
   "pdfcraft-interleave-scans": {
     intro:
@@ -1132,24 +1132,26 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "**Keep your inbox list on the left and read the selected conversation on the right**, without opening each message in turn.",
     points: [
-      "The list stays put while you read, so the next message is one click away.",
-      "You need a window at least 1024 px wide.",
+      "Drag the divider between the list and the message to resize them, or double-click it to reset.",
+      "Needs a window at least 1024 px wide.",
     ],
     howTo:
-      "Turn on the reading pane; the conversation opens beside your inbox list.",
+      "Turn on Reading pane, then click a message or press J to step through conversations.",
   },
   "mail-compose-dock": {
     intro:
       "Write a draft while **keeping your inbox in view**, instead of a compose window covering the mail you are answering.",
-    points: ["You can check the original message while you write your reply."],
+    points: [
+      "Minimize the draft to a bottom bar or expand it when you want more room.",
+      "Open drafts appear as tabs in the composer’s title bar.",
+    ],
     howTo:
-      "Start a new message with the compose dock on; your inbox stays in view behind the draft.",
+      "Start a new message or reply with Docked Compose on to write from the bottom corner.",
   },
   "mail-unanswered-questions": {
     intro:
       "**Spot the question in someone’s message that your draft hasn’t answered**, before you send the reply.",
     points: [
-      "It points out gaps between what was asked and what your draft covers.",
       "We haven’t tested it on real mail, so compare an important reply with the original before sending.",
     ],
     howTo:
@@ -1310,17 +1312,18 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "**Add up path lengths by layer and copy the totals for a cutting estimate**, without measuring objects one at a time.",
     points: [
       "Select objects first to limit the calculation; with no selection, every layer of the active space counts, including hidden ones.",
-      "Lines, arcs, circles and polylines count in drawing units, blocks and unsupported shapes are skipped, and overlapping paths count separately.",
+      "Lines, arcs, circles and lightweight polylines count in drawing units, blocks and unsupported shapes are skipped, and overlapping paths count separately.",
       "The calculation makes no edits to your drawing.",
     ],
-    howTo: "Choose Tools → Total paths, then copy the totals by layer.",
+    howTo: "Choose Tools → Total paths, then click Copy layer totals.",
   },
   "cadcraft-group-circles": {
     intro:
       "Compare circle diameters and copy center coordinates by layer, **ready to check which circles are holes before machining**.",
     points: [
       "Expand a diameter to see its layers and center coordinates in drawing units, and copy the full schedule for a spreadsheet.",
-      "Only standalone circles count. With no selection, all layers of the active space are included, even hidden ones.",
+      "Only standalone circles count (blocks are excluded). With no selection, all layers of the active space are included, even hidden ones.",
+      "The calculation makes no edits to your drawing.",
     ],
     howTo:
       "Choose Tools → Group circles. Select objects first to limit the scope.",
@@ -1392,21 +1395,21 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "Label the pops and thumps in a voice recording **so you can fix each one where it happens**.",
     points: [
-      "Each likely pop gets its own label on a new label track, so you can jump to it and fix it there.",
-      "Review the results, since rumble and low voices can also trigger the detector. Your audio is never changed.",
+      "Marks go onto a separate label track, leaving your audio untouched. Set how strong a thump has to be before it’s marked, and how close together nearby pops merge.",
+      "Review the results, since rumble and low voices can also trigger the detector.",
     ],
     howTo:
-      "Under Analyze → Nyquist, open the mod submenu and choose Detect plosives. Undo in Audacity removes the label track.",
+      "Select the speech, then under Analyze → Nyquist, open the mod submenu and choose Detect plosives. Undo in Audacity removes the label track.",
   },
   "audacity-tame-sibilance": {
     intro:
       "Soften harsh S and SH sounds in a voice recording **without turning the whole voice down**.",
     points: [
-      "Only the harsh top-end sound is turned down, so the voice itself keeps its level.",
-      "The split sits at 5500 Hz unless you change it. Set the reduction to zero to bypass processing, and Undo in Audacity restores the original audio.",
+      "Choose where the high-end reduction starts, how loud harsh sounds have to get before it steps in, and how much to soften them.",
+      "Set the reduction to zero to bypass processing, and Undo in Audacity restores the original audio.",
     ],
     howTo:
-      "Under Effect → Nyquist, open the mod submenu, choose Tame sibilance and click Apply.",
+      "Select the speech, then under Effect → Nyquist, open the mod submenu, choose Tame sibilance and click Apply.",
   },
   "lapce-review-changes": {
     intro:
@@ -1943,7 +1946,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "**Get the shortest SQL join between two tables in the diagram**, including through intermediate tables when needed. You copy the result to use in your own query.",
     points: [
-      "The mod builds the FROM and JOIN clauses along the shortest foreign key path between your two tables.",
+      "You get the FROM and JOIN clauses for the shortest foreign key path between your two tables.",
       "If several shortest paths tie, choose the foreign key to follow. Parallel keys are listed separately.",
       "Identifier quoting follows the database set in your diagram.",
       "If no foreign key path connects the tables, the dialog says so and offers nothing to copy.",

@@ -147,7 +147,7 @@ export const pdfcraft: AppGuide = {
       kind: "images",
       id: "pages",
       heading: "Can PdfCraft combine, split and rearrange pages?",
-      body: "**The thumbnail view makes it easy to spot a page that’s out of order.** Every web copy kept the page rotation and deletion, though some pages looked different.\n\nXDA’s reviewer calls Organize pages “probably one of the tools I rely on most”.\n\nWhen you combine files from the command line, each gets a bookmark with its original bookmarks underneath. When we split a book, the pages looked the same but a title disappeared from the searchable text and a hyphen changed.\n\nSearch for a heading and copy a passage before you distribute the chapters.",
+      body: "**The thumbnail view makes it easy to spot a page that’s out of order.** Every web copy kept the page rotation and deletion, though some pages looked different.\n\nWhen you combine files from the command line, each gets a bookmark with its original bookmarks underneath. When we split a book, the pages looked the same but a title disappeared from the searchable text and a hyphen changed.\n\nSearch for a heading and copy a passage before you distribute the chapters.",
       images: [
         {
           label: "PdfCraft",
@@ -161,11 +161,6 @@ export const pdfcraft: AppGuide = {
         },
       ],
       credit: [
-        {
-          text: "XDA’s review of PdfCraft",
-          href: "https://www.xda-developers.com/tried-dozens-free-adobe-acrobat-alternatives-only-one-does-everything-i-paid-for",
-        },
-        " · ",
         {
           text: "PdfCraft on organizing pages",
           href: "https://github.com/storytold/pdfcraft/blob/v0.23.2/README.md",

@@ -24,7 +24,7 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
       "Filter an account down to payments and deposits that may have been entered twice.",
     heading: "Decide which entry to keep", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "In the clip, Harbor Market shows up twice for 42.50 on the same day. That could be a repeat or two real visits, so check your receipts or bank statement before you delete one. The mod never merges or deletes anything. Remove the filter to see the whole account again.",
+      "In the clip, Harbor Market shows up twice for 42.50 on the same day. The filter is a snapshot, so run the check again after an edit. Nothing is merged or deleted.",
   },
   "code-server-modern-workbench": {
     intro:
@@ -46,26 +46,19 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
     example:
       "Try an orders table whose customer_id references customers.id. With only orders selected, customers appears by name so readers can still see the relationship. Include both tables when a teammate also needs to see which columns hold the customer’s name and email.",
   },
-  "excalidraw-code-window": {
-    intro:
-      "Put a short piece of code in its own window on the board. It gets syntax colors and stays editable, right next to your boxes and arrows.",
-    heading: "Match the window to a Python script", // i18n-ignore: English exercise, gated by modExample.
-    example:
-      "Select the window and find Code Window in the panel on the left. Change TypeScript to Python, and a title that still says app.ts becomes main.py. Switch Code theme from Dark to Light for a handout that will be printed. If a long line wraps, drag the window wider. The language list also has JavaScript, Rust, JSON, Bash and CSS.",
-  },
   "excalidraw-dark": {
     intro:
       "Fixed Dark Mode follows Desktop’s theme with a true black canvas, keeps photos true to color and shows matching color codes in the picker.",
     heading: "Check a color before you share the board", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "Open the menu, find Canvas background and click the current color. In dark mode, the Hex code field shows the color as it looks in the dark, so a white canvas should read 000000. You can also type a short code such as f00 or a name such as red. Very bright colors come out a little deeper in the dark, and the field shows that once you leave it. Then switch Desktop to light and check the board there too.",
+      "You can also type a short code such as f00 or a name such as red. Very bright colors come out a little deeper in the dark, and the field shows that once you leave it. Then switch Desktop to light and check the board there too.",
   },
   "excalidraw-insert-equation": {
     intro:
       "Insert equation turns LaTeX you type into a sharp equation on your board, one you can reopen and edit later.",
     heading: "Turn it into the variance formula", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "Right-click the formula and choose Edit equation. Replace the text with \\sigma^2 = \\frac{1}{N}\\sum_{i=1}^{N}(x_i - \\mu)^2 and click Apply. If you see “Check the LaTeX and try again.”, look for a missing brace or a stray dollar sign. Undo brings back the previous formula.",
+      "Replace the text with \\sigma^2 = \\frac{1}{N}\\sum_{i=1}^{N}(x_i - \\mu)^2 and click Apply. If you see “Check the LaTeX and try again.”, look for a missing brace or a stray dollar sign. Undo brings back the previous formula.",
     language: "latex",
     sample: "\\sigma = \\sqrt{\\frac{1}{N}\\sum_{i=1}^{N}(x_i - \\mu)^2}",
     sampleInSteps: true,
@@ -75,7 +68,7 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
       "The grid is made of editable shapes and labels. You can move it as a group, ungroup it to rearrange cells, or keep editing it after removing the mod.",
     heading: "Try it with a release plan", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "Paste the table beside your roadmap. If Mobile search slips to May 12, edit the date directly on the canvas. If you don’t see Table when you paste, use a rectangular range with at most 1,000 cells.",
+      "Paste the table beside your roadmap. If you don’t see Table when you paste, use a rectangular range with at most 1,000 cells.",
     sample:
       "Workstream\tOwner\tMilestone\tStatus\nOnboarding\tMina\tMay 06\tIn review\nMobile search\tLeon\tMay 09\tIn progress\nReporting\tAri\tMay 14\tReady\nHelp center\tNoor\tMay 21\tPlanned",
   },
@@ -84,7 +77,7 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
       "Run diagram sends a pulse along your arrows, so you can see which steps a request reaches and where its path splits.",
     heading: "Follow a retry loop", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "Draw a decision with one arrow to the next step and another back to an earlier one. Select the first shape and press play. The pulse takes both arrows, but each shape passes it on only once, so the run ends instead of circling. An arrow whose tip isn’t attached to a shape ends in a spark.",
+      "Draw a decision with one arrow to the next step and another back to an earlier one. Select the first shape and press play. An arrow whose tip isn’t attached to a shape ends in a spark.",
   },
   "excalidraw-select-branch": {
     intro:
@@ -98,7 +91,7 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
       "Turn the frames on your board into slides and step through them one at a time, with the toolbars out of the way.",
     heading: "Why does the last stop come up first?", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "Until you sort them, slides follow the order you drew the frames, so a final stop drawn first opens the show. Open Slides in the sidebar and choose Sort left to right. The frames stay where they are on the board. A frame you add later goes to the end, so sort again if it belongs earlier.",
+      "Until you sort them, slides follow the order you drew the frames, so a final stop drawn first opens the show. A frame you add later goes to the end, so sort again if it belongs earlier.",
   },
   "figcraft-compare-gaps": {
     intro:
@@ -340,13 +333,6 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
     heading: "Why is the avatar still so large?", // i18n-ignore: English exercise, gated by modExample.
     example:
       "Recipes leave the picture’s dimensions alone, so a wide photo stays just as wide with Avatar. Turn on Resize and enter a width of 400, then choose Avatar. Your resize settings stay in place when you switch recipes. For a flat logo, try Tiny PNG, which reduces the image to 256 colors.",
-  },
-  "hyperframes-linked-narration": {
-    intro:
-      "Replace a spoken line and its caption together, with one Undo for both.",
-    heading: "Fit a correction between two cues", // i18n-ignore: English exercise, gated by modExample.
-    example:
-      "Suppose a line starts at 00:12 and the next one starts at 00:15. A four-second take would overlap the next cue by a second. Trim the lead-in or record a shorter line, then listen across the transition to catch a clipped final word.",
   },
   "openslide-print-handouts": {
     intro:
