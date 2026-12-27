@@ -5,8 +5,8 @@
       "t": "Reseña de Vikunja: ¿es una buena alternativa a Todoist en 2027?"
     },
     "rev:vikunja:edition": {
-      "h": "26f0f3043e2c",
-      "t": "Probado en diciembre de 2026 en un navegador en un Mac"
+      "h": "795bee6bb713",
+      "t": "Probado en diciembre de 2026 en un navegador en un Mac. El panel para compartir se examinó en una instancia autoalojada de Vikunja 2.9.1 en Linux con cuentas locales inventadas; no se compartió ningún proyecto."
     },
     "rev:vikunja:intro": {
       "h": "5c7458b4abde",
@@ -145,20 +145,20 @@
       "t": "¿Puedo compartir un proyecto en Vikunja?"
     },
     "rev:vikunja:story:sharing-in-vikunja.body": {
-      "h": "0e7e35a10708",
-      "t": "**Sí, pero es posible que las opciones gratuitas para compartir de Todoist ya sean suficientes.** Todoist permite que hasta cinco personas accedan a cada uno de cinco proyectos personales, además de cinco proyectos de equipo.\n\nVikunja tiene sentido cuando eso se te queda corto o si quieres tener las tareas en tu propio servidor, donde compartir es gratis y no hay límite de personas. No hemos compartido ningún proyecto personalmente.\n\nPuedes compartir con una persona, con un equipo o mediante un enlace que funciona sin cuenta. Tú decides si cada persona solo puede ver el proyecto o también puede añadir tareas. Además, puedes proteger un enlace con contraseña o eliminarlo para revocar el acceso.\n\n**Comprueba el plan si vas a usar su alojamiento de pago.** El plan de €4 solo permite compartir mediante enlace.\n\nCompartir entre cuentas cuesta desde €10 al mes para un máximo de cinco personas."
+      "h": "06d3cfeaffa7",
+      "t": "**Sí, pero es posible que las opciones gratuitas para compartir de Todoist ya sean suficientes.** Todoist permite que hasta cinco personas accedan a cada uno de cinco proyectos personales, además de cinco proyectos de equipo.\n\nVikunja tiene sentido cuando eso se te queda corto o si quieres tener las tareas en tu propio servidor, donde compartir es gratis y no hay límite de personas. No hemos compartido ningún proyecto personalmente.\n\nPuedes compartir con una persona, con un equipo o mediante un enlace que funciona sin cuenta. Tú decides si cada persona solo puede ver el proyecto o también puede añadir tareas. Además, puedes proteger un enlace con contraseña o eliminarlo para revocar el acceso. En nuestra instancia autoalojada en Linux, el panel mostraba vacías las listas de usuarios y de equipos y un botón para compartir por enlace; no creamos ningún enlace ni compartimos nada.\n\n**Comprueba el plan si vas a usar su alojamiento de pago.** El plan de €4 solo permite compartir mediante enlace.\n\nCompartir entre cuentas cuesta desde €10 al mes para un máximo de cinco personas."
     },
     "rev:vikunja:story:sharing-in-vikunja.credit[0]": {
+      "h": "a2d53a534aab",
+      "t": "Vikunja 2.9.1 autoalojado en Linux, solo el panel. Nuestro proyecto ficticio Seed swap; no se compartió ningún proyecto."
+    },
+    "rev:vikunja:story:sharing-in-vikunja.credit[1]": {
       "h": "90f93832aaad",
       "t": "Cómo funciona el uso compartido"
     },
-    "rev:vikunja:story:sharing-in-vikunja.credit[1]": {
+    "rev:vikunja:story:sharing-in-vikunja.credit[2]": {
       "h": "9e5ff86cd85c",
       "t": "Los límites de Todoist"
-    },
-    "rev:vikunja:story:sharing-in-vikunja.credit[2]": {
-      "h": "30564db99b42",
-      "t": "Precios de Vikunja"
     },
     "rev:vikunja:story:timeline-in-vikunja.heading": {
       "h": "19774c0b6c25",
@@ -427,6 +427,18 @@
     "orig:todoist:perf.evidence": {
       "h": "dcae86c9ea2b",
       "t": "Cómo cronometramos las tareas y cada ejecución"
+    },
+    "rev:vikunja:story:sharing-in-vikunja.credit[3]": {
+      "h": "30564db99b42",
+      "t": "Precios de Vikunja"
+    },
+    "rev:vikunja:story:sharing-in-vikunja.img[0].alt": {
+      "h": "85b25bb9b9ea",
+      "t": "El panel Share this project de Vikunja para nuestro proyecto ficticio Seed swap, con las listas de usuarios y equipos vacías y un botón Create a link share"
+    },
+    "rev:vikunja:story:sharing-in-vikunja.img[1].alt": {
+      "h": "eb537961d095",
+      "t": "El formulario para compartir por enlace de Vikunja, con el menú Permission abierto en Read only, con Read & write y Admin también disponibles, y un campo de contraseña opcional vacío"
     }
   }
 }
