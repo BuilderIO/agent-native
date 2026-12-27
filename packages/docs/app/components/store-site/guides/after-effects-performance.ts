@@ -1,6 +1,5 @@
 import type { Trial } from "../store-fieldwork";
 
-// i18n-raw-literal-disable-file: Guide copy is published in English only.
 const summary =
   "**After Effects was faster at all three jobs, and the render was the biggest gap.** Rendering 12 seconds of 1080p video took 8.49 seconds in After Effects and 91.19 in EffectCraft, about 11 times as long. Preparing all 300 frames for smooth playback took 9.36 seconds against 12.83, and showing eight frames at full resolution took 1.15 seconds against 3.15. After Effects scored 100 (A) and EffectCraft 35.03 (D).\n\nWe timed EffectCraft’s web edition in Chrome, not an app on the Mac. After Effects doesn’t show how it encodes the video, so we can’t say why the render took so much longer.";
 const method =
