@@ -3,7 +3,7 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const manusAlternatives: AlternativesGuide = {
   slug: "manus",
-  lead: "Manus says it can keep working on a research job in the cloud while your laptop is closed. Hermes Agent and OpenClaw run on a computer you choose, so **you decide which machine stays on**.",
+  lead: "**Thinking of leaving Manus: do you want it to keep working after you close your laptop, or would you rather choose the computer it runs on?** Manus keeps working on a research job in the cloud while your laptop is closed. Hermes Agent and OpenClaw run on a computer you choose, so that machine has to stay on.",
   overview:
     "Manus is the hosted option: it works in a cloud browser, you can watch or take over, and you can edit its slides before you download them. Hermes Agent and OpenClaw run on a computer you choose, so anything they do on a schedule only happens while that machine is on.\n\nWhat differs day to day is who keeps the machine running, who pays for the model, and how much setup you take on yourself.",
   original: {
