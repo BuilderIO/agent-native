@@ -88,7 +88,7 @@ export const posthog: AppGuide = {
       kind: "images",
       id: "funnels",
       heading: "Can PostHog show me where people give up?",
-      body: "**Yes, and you can go from the drop-off to a recording of what happened.** PostHog links a funnel, such as product view to cart to checkout, to session recordings of the people who left. In PostHog's own homepage-to-signup chart (sample data), 403 people viewed the homepage, 42 reached the signup page and 21 signed up, so the biggest drop is visible before anyone opens a recording.\n\nThat saves an engineer from guessing which page to look at.\n\n**Don’t expect your numbers to match Amplitude’s at first.** PostHog ignores steps completed after the chart’s end date, so a Friday signup that converts on Saturday drops out of a chart ending Friday. Check the date range before anyone reports a fall in signups.",
+      body: "**Yes, and you can go from the drop-off to a recording of what happened.** PostHog links a funnel, such as product view to cart to checkout, to session recordings of the people who left. In PostHog's own homepage-to-signup chart (sample data), 403 people viewed the homepage, 42 reached the signup page and 21 signed up, so the biggest drop is visible before anyone opens a recording.\n\nThat saves an engineer from guessing which page to look at.\n\n**Don’t expect your numbers to match Amplitude’s at first.** PostHog ignores steps completed after the chart’s end date, so a Friday signup that converts on Saturday drops out of a chart ending Friday.",
       images: [
         {
           label: "PostHog",
@@ -119,7 +119,7 @@ export const posthog: AppGuide = {
           text: [
             "Amplitude lists one active experiment at a time on Free and Plus. Its ",
             { text: "pricing page", href: "https://amplitude.com/pricing" },
-            " offers the results chart only on Growth and Enterprise. Check which results you’ll see before you move a test.",
+            " offers the results chart only on Growth and Enterprise.",
           ],
         },
         {
@@ -164,7 +164,7 @@ export const posthog: AppGuide = {
     ],
     [
       "Will PostHog cost less than Amplitude?",
-      "**Check how many events are tied to a person.** At 5 million events a month, PostHog’s published rates work out to about $153 if all are anonymous or $560 if all are identified. Server events count as identified by default.\n\nAmplitude lists $281 per month for the same volume, or $225 a month billed yearly.",
+      "**Identified events cost more than anonymous ones.** At 5 million events a month, PostHog’s published rates work out to about $153 if all are anonymous or $560 if all are identified. Server events count as identified by default.\n\nAmplitude lists $281 per month for the same volume, or $225 a month billed yearly.",
       "PostHog’s event rates",
       "https://posthog.com/product-analytics/pricing",
     ],
@@ -222,7 +222,7 @@ export const posthog: AppGuide = {
     "feature-flags":
       "Amplitude and PostHog include feature flags on their free plans.",
     "replay-masking":
-      "Check text and form fields separately before you record a form. Both PostHog and Amplitude mask what people type into forms by default, while other text on the page can still appear.",
+      "**Form fields are masked by default; other page text can show.** Both PostHog and Amplitude mask what people type into forms by default, while other text on the page can still appear.",
     "behavioral-cohorts":
       "Amplitude leaves saved behavioral cohorts out of its free plan. Plus includes 20.",
     "error-tracking":
