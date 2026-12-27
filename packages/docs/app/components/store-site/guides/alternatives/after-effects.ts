@@ -1,5 +1,6 @@
 import {
   clipSlide,
+  effectcraftArctic,
   effectcraftGraph,
   effectcraftIntro,
   hyperframesFilm,
@@ -102,6 +103,7 @@ export const afterEffectsAlternatives: AlternativesGuide = {
           alt: "EffectCraft showing the Signal Sweep animation with the Speed graph and velocity handles open below the timeline",
           caption: "The Speed graph open below the timeline.",
         },
+        clipSlide(effectcraftArctic),
         clipSlide(effectcraftIntro),
         clipSlide(effectcraftGraph),
       ],
