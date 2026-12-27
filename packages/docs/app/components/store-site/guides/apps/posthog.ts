@@ -229,7 +229,7 @@ export const posthog: AppGuide = {
     "feature-flags":
       "Amplitude and PostHog include feature flags on their free plans.",
     "replay-masking":
-      "**Form fields are masked by default; other page text can show.** Both PostHog and Amplitude mask what people type into forms by default, while other text on the page can still appear.",
+      "Both PostHog and Amplitude mask what people type into forms by default, while other text on the page can still appear.",
     "behavioral-cohorts":
       "Amplitude leaves saved behavioral cohorts out of its free plan. Plus includes 20.",
     "error-tracking":
