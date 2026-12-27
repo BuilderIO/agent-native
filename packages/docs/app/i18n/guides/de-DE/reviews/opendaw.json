@@ -77,8 +77,8 @@
       "t": "**Bei großen Songs kann es langsam werden.** Das Bearbeiten oder Exportieren eines sehr dichten Songs auf der Website dauerte so lange, dass es Ihre Arbeit unterbrechen kann."
     },
     "rev:opendaw:perf": {
-      "h": "29a9d368a242",
-      "t": "**Rechnen Sie mit Pausen, sobald ein Song groß wird.** In einem sehr dichten Song auf der Website von openDAW dauerte das Verschieben jeder Note in eine neue Tonart mehrere Sekunden und das Speichern des Audios fast eine halbe Minute.\n\nDas Diagramm zeigt ihn neben Helio, einem kostenlosen Noten-Editor, der jede dieser Aufgaben in unter einer Sekunde erledigte. Kleinere Songs können schneller wirken, aber wir haben keinen getimt.\n\nWir haben weder Ableton Live noch die Edition getimt, die Sie mit Get installieren."
+      "h": "347ff8350ff0",
+      "t": "**Rechnen Sie mit Pausen, sobald ein Song groß wird.** In einem sehr dichten Song auf der Website von openDAW dauerte es mehrere Sekunden, jede Note in eine neue Tonart zu verschieben, und das Speichern des Audios dauerte fast eine halbe Minute.\n\nDas Diagramm zeigt ihn neben Helio, einem kostenlosen Noten-Editor, der jede dieser Aufgaben in unter einer Sekunde erledigte. Kleinere Songs könnten schneller wirken, aber wir haben keinen solchen gemessen.\n\nWir haben die Website gemessen und Ableton Live separat auf einem Mac mit 16 Audiospuren getestet. Die Bewertung hier stammt aus dem Linux-Test gegen Helio."
     },
     "rev:opendaw:method[0][0]": {
       "h": "8e84ecfc1894",
@@ -435,14 +435,6 @@
     "orig:ableton-live:st:helio-arpeggios.img[0].alt": {
       "h": "976852e40adb",
       "t": "Fünf Arpeggio-Patterns in einem Helio-Menü, von Alberti bis Auf und ab, daneben die Noten, die eines davon erzeugt hat"
-    },
-    "gr:reviews/opendaw:Ableton Live:Performance.s": {
-      "h": "b89f13cf6a1a",
-      "t": "Wir haben Ableton Live nicht gemessen, weil wir keine angemeldete Kopie haben."
-    },
-    "gr:reviews/opendaw:Ableton Live:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "Noch nicht testbar"
     },
     "rev:opendaw:note:cut-clips": {
       "h": "e45244cdc445",

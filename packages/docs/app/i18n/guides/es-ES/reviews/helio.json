@@ -85,8 +85,8 @@
       "t": "Cuatro partes de distintos colores en el editor de notas de Helio, con A Dorian y A Ionian indicadas en la parte superior"
     },
     "rev:helio:perf": {
-      "h": "3a2456c3c3cc",
-      "t": "**Helio sigue respondiendo rápido incluso con una canción muy densa.** Abrir las notas, transportarlas todas a otra tonalidad y guardar el audio terminado llevó menos de un segundo en cada caso.\n\nopenDAW nos hizo esperar con la misma canción. Transportar todas las notas llevó varios segundos y guardar el audio, casi medio minuto, así que espere pausas en arreglos grandes. Las canciones más pequeñas pueden ir más rápido, pero no cronometramos ninguna.\n\nCronometramos el sitio web de openDAW, no la edición que instala Get. No cronometramos Ableton Live."
+      "h": "46054e8734b3",
+      "t": "**Helio sigue siendo rápido incluso con una canción muy densa.** Abrir las notas, trasladarlas todas a una nueva tonalidad y guardar el audio terminado llevó menos de un segundo en cada caso.\n\nopenDAW nos hizo esperar con la misma canción. Trasladar todas las notas llevó varios segundos y guardar el audio casi medio minuto, así que espera pausas en un arreglo grande. Las canciones más pequeñas pueden parecer más rápidas, pero no cronometramos ninguna.\n\nCronometramos el sitio web de openDAW, no la edición que instala Get. Probamos Ableton Live por separado en un Mac con 16 pistas de audio."
     },
     "rev:helio:method[0][0]": {
       "h": "8e84ecfc1894",
@@ -411,14 +411,6 @@
     "orig:ableton-live:st:helio-arpeggios.img[0].alt": {
       "h": "976852e40adb",
       "t": "Cinco patrones de arpegio en un menú de Helio, desde Alberti hasta Up and down, junto a las notas que creó uno de ellos"
-    },
-    "gr:reviews/helio:Ableton Live:Performance.s": {
-      "h": "b89f13cf6a1a",
-      "t": "No cronometramos Ableton Live porque no tenemos una copia con la sesión iniciada."
-    },
-    "gr:reviews/helio:Ableton Live:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "Aún no se puede probar"
     },
     "rev:helio:note:cut-clips": {
       "h": "17d64408c1fe",

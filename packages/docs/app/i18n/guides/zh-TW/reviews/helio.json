@@ -85,8 +85,8 @@
       "t": "Helio 音符編輯器中的四個不同顏色聲部，上方標示 A Dorian 和 A Ionian"
     },
     "rev:helio:perf": {
-      "h": "3a2456c3c3cc",
-      "t": "**即使歌曲非常密集，Helio 仍然反應迅速。** 開啟音符、將所有音符移到新調，以及儲存完成的音訊，每項都在一秒內完成。\n\n在同一首歌曲上，openDAW 需要等待。移動所有音符花了幾秒，儲存音訊將近半分鐘，因此大型編曲可能會遇到停頓。較小的歌曲可能會更快，但我們沒有計時。\n\n我們測量的是 openDAW 網站的速度，不是 Get 安裝的版本。我們沒有測量 Ableton Live。"
+      "h": "46054e8734b3",
+      "t": "**即使歌曲非常密集，Helio 依然反應迅速。**開啟音符、將所有音符移到新調，以及儲存完成的音訊，每項都在一秒內完成。\n\nopenDAW 處理同一首歌曲時需要等待。移動所有音符花了好幾秒，儲存音訊則將近半分鐘，因此大型編曲會遇到停頓。較小的歌曲可能會感覺更快，但我們沒有計時。\n\n我們計時的是 openDAW 網站版，不是透過 Get 安裝的版本。我們另外在配備 16 條音軌的 Mac 上測試了 Ableton Live。"
     },
     "rev:helio:method[0][0]": {
       "h": "8e84ecfc1894",
@@ -411,14 +411,6 @@
     "orig:ableton-live:st:helio-arpeggios.img[0].alt": {
       "h": "976852e40adb",
       "t": "Helio 選單中的五種琶音模式，從 Alberti 到 Up and down，旁邊顯示其中一種模式產生的音符"
-    },
-    "gr:reviews/helio:Ableton Live:Performance.s": {
-      "h": "b89f13cf6a1a",
-      "t": "我們沒有為 Ableton Live 計時，因為我們沒有已登入的版本。"
-    },
-    "gr:reviews/helio:Ableton Live:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "目前無法測試"
     },
     "rev:helio:note:cut-clips": {
       "h": "17d64408c1fe",
