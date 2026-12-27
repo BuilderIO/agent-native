@@ -444,14 +444,6 @@
       "h": "51e3a01219f2",
       "t": "Não testado"
     },
-    "gr:reviews/openclaw:Manus:Performance.s": {
-      "h": "d278293de18f",
-      "t": "O Manus exigiu login, então não pudemos incluí-lo no teste de comandos locais."
-    },
-    "gr:reviews/openclaw:Manus:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "Ainda não é possível testar"
-    },
     "rev:openclaw:story:browser-and-models.heading": {
       "h": "f4b023e651ba",
       "t": "O OpenClaw pode usar os logins do seu navegador ou um modelo local?"
@@ -681,8 +673,8 @@
       "t": "Menu de permissões do OpenClaw com as opções Agent default, Read only, Ask me, Auto-review e Full access"
     },
     "rev:openclaw:perf": {
-      "h": "9183e173fa67",
-      "t": "O Hermes Agent listou skills e abriu a ajuda mais rápido. O OpenClaw voltou à última mensagem em uma conversa longa mais rápido. Medimos comandos locais sem pedir uma resposta a um modelo de IA."
+      "h": "3c9b53a9dfff",
+      "t": "O Manus foi mais rápido na digitação, e o OpenClaw trocou de tela mais rápido. Testamos a caixa de mensagem e os menus nos dois apps para desktop. Não medimos a rapidez com que cada assistente responde."
     }
   }
 }
