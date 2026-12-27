@@ -67,11 +67,11 @@ export const graphviz: AppGuide = {
   tradeoff:
     "**Automatic layout gets you further with a route map than with a floor plan.** Graphviz Online can group connected cities. For precise placement of walls and doors, OmniGraffle offers rulers, layers and several canvases in one file.",
   compatibility: {
-    heading: "Can I move a diagram into OmniGraffle?",
+    heading: "Can I move diagrams between Graphviz Online and OmniGraffle?",
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "Keep the DOT file, and try a small diagram in OmniGraffle before moving the whole map.",
+        "Graphviz Online couldn’t open either OmniGraffle drawing we tried. Both gave a syntax error because the editor expects DOT text.",
       columns: ["Result", "What to expect"],
       rows: [
         {
@@ -97,7 +97,7 @@ export const graphviz: AppGuide = {
         },
       ],
     },
-    body: "**Graphviz Online can’t open OmniGraffle drawings.** Both files we tried gave a syntax error. OmniGraffle doesn’t list DOT as an export format.",
+    body: "OmniGraffle doesn’t list DOT as an export format. Going the other way, **try a small DOT file in OmniGraffle** before moving the whole map.",
     evidence: {
       label: "Which parts of DOT OmniGraffle understands",
       href: "https://support.omnigroup.com/documentation/omnigraffle/mac/7.19/en/opening-and-importing-files-in-omnigraffle/",

@@ -344,8 +344,8 @@ function checkRounds({ runs, ownSession = [] }: Trial) {
             ? "Missing round numbers"
             : new Set(together.map(sortedRounds)).size > 1
               ? "Apps ran different rounds"
-              : !series.every(({ ms }) => ms.length >= 3 && ms.length <= 5)
-                ? "Needs three to five rounds"
+              : !series.every(({ ms }) => ms.length >= 3 && ms.length <= 6)
+                ? "Needs three to six rounds"
                 : !same(({ actions = 1 }) => actions)
                   ? "Apps repeated a task a different number of times"
                   : new Set(secondLong(series)).size > 1

@@ -67,9 +67,16 @@ export const mermaid: AppGuide = {
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "Keep the Mermaid text with your project, and send a new link after every change.",
+        "The grade covers only opening Mermaid files. We haven’t verified what survives a move from Lucidchart.",
       columns: ["Result", "What to expect"],
       rows: [
+        {
+          app: "Mermaid flowcharts (.mmd)",
+          cells: [
+            { status: "verified", text: "10 of 10 displayed" },
+            "All ten published flowcharts rendered in Mermaid Live Editor. None came from Lucidchart.",
+          ],
+        },
         {
           app: "Mermaid text into Lucidchart",
           cells: [
@@ -81,7 +88,7 @@ export const mermaid: AppGuide = {
           app: "Lucidchart diagrams back to Mermaid",
           cells: [
             { status: "partial", text: "Via Lucid MCP, not tested" },
-            "Lucidchart’s export menu doesn’t list Mermaid. Lucid’s MCP server can export an existing diagram as Mermaid code to save as .mmd, but we didn’t use that route, so **we haven’t verified what survives**. The opening step itself works: all 10 published .mmd flowcharts we opened with Open MMD file rendered in this editor.",
+            "Lucidchart’s export menu doesn’t list Mermaid. Lucid’s MCP server can export a diagram as Mermaid code to save as .mmd, but we didn’t try that route.",
           ],
         },
         {
