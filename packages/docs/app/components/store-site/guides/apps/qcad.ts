@@ -24,9 +24,9 @@ export const qcad: AppGuide = {
       "**Share a plan at a fixed scale.** You can set the scale for a single PDF sheet rather than shrinking the drawing to fit.",
     ],
     bad: [
-      "**Ask for a DXF before accepting a job.** DWG support belongs to Professional and disappears when the trial ends.",
-      "**Check the values attached to symbols before making a parts list.** Our DXF kept the values but lost their connection to the block.",
-      "**Keep the original sheets.** Both sheets in our saved DXF lost their plan images.",
+      "**DWG import disappears when the Professional trial ends.** It isn’t included in Community.",
+      "**Symbol values can lose their connection to the block.** All five values survived in our DXF, but none stayed linked.",
+      "**Both sheets lost their plan images** when we saved and reopened our DXF.",
     ],
   },
   window: {
@@ -52,10 +52,10 @@ export const qcad: AppGuide = {
   body: "**The layers will feel familiar, but some AutoCAD shortcuts do different jobs.** You can hide layers to clear the view or lock them to protect finished work.",
   result:
     "TR starts a rectangular selection instead of trimming a line. Use the Trim tool for the cut, C2 for a circle and LP for a parallel line.",
-  snag: "Click back on the drawing before pressing Ctrl+Z. With the cursor in the command box, the shortcut didn’t undo our last drawing change.",
+  snag: "With the cursor in the command box, Ctrl+Z didn’t undo our last drawing change.",
   comparison: "Features",
   tradeoff:
-    "**QCAD Community works best for a self-contained drawing.** You can trim edges, hatch a ring and rotate copies around a center.\n\nYou need Professional to link other drawings, save named dimension styles or add viewports to a sheet. If your plan depends on linked files, ask for a self-contained copy.\n\nMany of the missing rows are AutoCAD’s tools for 3D work, linked tables and projects with many sheets. For a floor plan or a flat part, look at layers, blocks, snaps and DXF first.",
+    "**QCAD Community works best for a self-contained drawing.** You can trim edges, hatch a ring and rotate copies around a center.\n\nYou need Professional to link other drawings, save named dimension styles or add viewports to a sheet.\n\nMany of the missing rows are AutoCAD’s tools for 3D work, linked tables and projects with many sheets.",
   performance: linuxCadPerformance.summary,
   performanceText: linuxCadPerformance,
   compatibility: {
@@ -63,33 +63,33 @@ export const qcad: AppGuide = {
     table: {
       rowLabel: "AutoCAD round trip (18 DXFs, 2 DWGs)",
       takeaway:
-        "Agree on DXF 2000 with the recipient before sending drawings back.",
+        "**DXF 2000 was the only format we could save**, even for newer drawings.",
       columns: ["Result", "What to expect"],
       rows: [
         {
           app: "DWG drawing from a client",
           cells: [
             { status: "missing", text: "No importer in the free edition" },
-            "Ask for DXF even for older drawings. Our R14 files wouldn’t open in Community, and QCAD lists DWG support under Professional.",
+            "**None of our three R14 DWGs opened in Community.** QCAD reserves DWG support for Professional.",
           ],
         },
         {
           app: "Newer DXF, including DXF 2018",
           cells: [
             { status: "partial", text: "Some open" },
-            "Our free build opened some drawings saved as DXF 2018. **Save As offered only DXF 2000 (R15)**, so check the recipient can accept that version back.",
+            "Our free build opened some drawings saved as DXF 2018. **Save As offered only DXF 2000 (R15)**.",
           ],
         },
         {
           app: "Edited DXF back to AutoCAD",
           cells: [
             { status: "partial", text: "0 of 20 exact copies" },
-            "**Check that the recipient can open the file.** AutoCAD couldn’t open one copy, and even drawings that looked right gained empty page tabs and unused line types.",
+            "**AutoCAD couldn’t open one copy.** All 12 drawings that looked right in both apps gained an empty page tab and unused line types.",
           ],
         },
       ],
     },
-    body: "**Send the edited DXF with a PDF of each sheet.** Before committing to a full project, ask the recipient to check the layouts, inspect the attributes on a block and edit an object in AutoCAD.",
+    body: "**The drawing can survive while sheet layouts change.** Both sheets in our saved DXF lost their plan images.",
     evidence: {
       label: "Compare the file formats in QCAD’s two editions",
       href: "https://qcad.org/en/features/",
@@ -100,7 +100,7 @@ export const qcad: AppGuide = {
       kind: "images",
       id: "keyboard-drafting",
       heading: "Can I draw precisely from the keyboard?",
-      body: "**Type coordinates, lengths and angles to position each corner.** Wait for the intersection marker before adding a dimension or you can measure the wrong points. Move 14 selected elements by typing @120,0, 120 units right and zero up or down, confirm the move, then Undo from the toolbar returns them.",
+      body: "**You can position corners by typing coordinates, lengths and angles.** A dimension can pick up the wrong points if you click before the intersection marker appears.",
       images: [
         {
           label: "QCAD, coordinate entry",
@@ -134,7 +134,7 @@ export const qcad: AppGuide = {
       kind: "images",
       id: "scaled-sheets",
       heading: "Can you rely on a PDF for a scale drawing?",
-      body: "**QCAD kept the scale accurate on a single-sheet PDF**, but a fixed scale can push the drawing beyond the printable margins. Check the frame before sending it to print.",
+      body: "**QCAD kept the scale accurate on a single-sheet PDF**, but a fixed scale can push the drawing beyond the printable margins.",
       images: [
         {
           label: "QCAD, A3 print preview",
@@ -151,7 +151,7 @@ export const qcad: AppGuide = {
     },
   ],
   takeaway:
-    "**Use QCAD Community for self-contained DXF drawings and single-sheet PDFs.** You can type coordinates, repeat details and set the scale yourself.\n\nDWG support and links to other drawings go away when the Professional trial ends.\n\nIts Features grade reflects the comparison with AutoCAD, including 3D modeling and sheet sets. You can do without those for a simple 2D plan.\n\n**Keep AutoCAD for jobs that have to come back as DWG.** If symbols carry part numbers or the drawing has several layouts, check both in the receiving app before committing to a switch.",
+    "**Use QCAD Community for self-contained DXF drawings and single-sheet PDFs.** You can type coordinates, repeat details and set the scale yourself.\n\nDWG support and links to other drawings go away when the Professional trial ends.\n\nIts Features grade reflects the comparison with AutoCAD, including 3D modeling and sheet sets. You can do without those for a simple 2D plan.\n\n**Keep AutoCAD for jobs that have to come back as DWG.** Our saved DXFs lost links between symbols and their values, and sheets lost their plan images.",
   feedback:
     "We built QCAD Community 27.1.0.0 from source on Linux (Debian 13.7) and made small changes for our Qt setup. We used a script to prepare our own starting drawings, then made the edits in QCAD’s window.",
   method: [
@@ -165,7 +165,7 @@ export const qcad: AppGuide = {
       "All five attributes on our build plate stayed in the saved DXF but lost their connection to the block.",
     ],
     [
-      "In our floor plan picture, we made the glazing cyan so it stands out from the walls. We tried layers, blocks, snaps, hatches, circular copies, paper space and file exchange.",
+      "In our floor plan picture, we made the glazing cyan so it stands out from the walls. We tried layers, blocks, snaps, hatches, circular copies, paper space and file exchange.\n\nTyping @120,0 moved 14 selected elements 120 units to the right. Undo on the toolbar returned them to their starting positions.",
     ],
     [
       "In one A3 PDF at 1:50, a 13.6 m span measured 272.1 mm against an expected 272 mm. We didn’t print it on paper.",
@@ -205,19 +205,19 @@ export const qcad: AppGuide = {
   questions: [
     [
       "Does QCAD Community have a time limit?",
-      "**Community has no time limit.** The usual download includes a timed Professional trial, so check which tools you’ll keep before you commit to a project.",
+      "**Community has no time limit.** The usual download includes a timed Professional trial, so features such as DWG import disappear when it ends.",
       "QCAD downloads and trial terms",
       "https://www.qcad.org/en/download",
     ],
     [
       "Which DXF version should I ask a client for?",
-      "**Ask for DXF 2000, also called R15.** We could read some newer DXFs, but R15 was the only format we could save. Check that the client can accept it back.",
+      "**DXF 2000 (R15) works both ways.** We could read some newer DXFs, but R15 was the only format we could save.",
       "QCAD’s format list",
       "https://qcad.org/en/features/",
     ],
     [
       "Will dimensions follow a stretched part?",
-      "**Include the dimension points when you stretch a part.** Both measurements on our part updated that way, but we didn’t check whether they would follow the edit on their own.",
+      "**Both measurements updated when we stretched the part with the dimension points selected.** We didn’t check whether they would follow the edit on their own.",
       "QCAD’s drawing tools",
       "https://qcad.org/en/features/",
     ],
@@ -236,7 +236,7 @@ export const qcad: AppGuide = {
   ],
   notes: {
     "dwg-files":
-      "Ask for DXF even for older drawings. Our R14 files wouldn’t open in Community, and QCAD lists DWG support under Professional.",
+      "None of our three R14 DWGs opened in Community. QCAD reserves DWG support for Professional.",
     hatches:
       "Select both circles to hatch a ring without filling the hole. Automatic fills for complex boundaries require Professional.",
     "formatted-notes":

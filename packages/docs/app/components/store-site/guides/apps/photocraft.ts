@@ -22,7 +22,7 @@ export const photocraft: AppGuide = {
       "**PhotoCraft is free and open source, with no account required.** You can work offline on Mac, Windows and Linux.",
     ],
     bad: [
-      "**Save often and keep the original.** People report crashes while editing, including when merging layers, and slowdowns in menus and adjustments.",
+      "**Users report crashes while editing**, including when merging layers. Some also report slow menus and adjustments.",
       "**Cutouts and big removals take handwork.** A small star disappeared cleanly, but removing a bus left a rough patch to repair with the Clone Stamp.",
       "**Quick curves can look jagged.** A small hard brush left corners where Photoshop drew a smooth line, though big soft brushes were fine.",
     ],
@@ -82,7 +82,7 @@ export const photocraft: AppGuide = {
   },
   compatibility: {
     heading: "Will your old PSDs look the same?",
-    body: "**Text, Levels and Curves looked right in our small Mac samples.** Check masks, pattern fills, Hue/Saturation layers, clipping with blend modes, 32-bit files and artboards before switching.",
+    body: "**Text, Levels and Curves looked right in our small Mac samples.** Masks, patterns, Hue/Saturation and clipping with blend modes showed differences.\n\nThe color comparison excludes 32-bit files and artboards.",
     evidence: {
       label: "See all 26 results",
       href: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/psd-import/mac-apps/README.md",
@@ -97,12 +97,12 @@ export const photocraft: AppGuide = {
   proof: "painting-on-a-saved-photocraft-mask",
   comparison: "Features",
   tradeoff:
-    "**Check your retouching actions before switching.** Curves, masks and blend modes cover everyday color work, but Photoshop plug-ins won’t load and an unsupported command can stop an action.",
+    "**An unsupported command can stop a Photoshop action.** PhotoCraft covers everyday color work with Curves, masks and blend modes, but Photoshop plug-ins won’t load.",
   takeaway:
-    "**Try PhotoCraft for personal projects or as a second PSD editor.** It’s in early alpha, so save often, keep your originals and check the results before sharing.\n\n**Keep Photoshop for plug-ins, clean cutouts, Generative Fill or warped Smart Objects.** Our replacement picture lost the warp and came out flat.",
+    "**PhotoCraft works well as a second PSD editor for personal projects.** It’s in early alpha, and users report crashes while editing.\n\n**Keep Photoshop for plug-ins, clean cutouts, Generative Fill or warped Smart Objects.** Our replacement picture lost the warp and came out flat.",
   method: [
     [
-      "On a yearly US plan, Photoshop costs $22.99 a month on its own or $19.99 a month with Lightroom. If PhotoCraft feels slow, check its graphics card and memory settings.",
+      "On a yearly US plan, Photoshop costs $22.99 a month on its own or $19.99 a month with Lightroom.",
     ],
     [
       "Photoshop is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
@@ -178,7 +178,7 @@ export const photocraft: AppGuide = {
       blocks: [
         {
           text: [
-            "**Big soft brushes gave us smooth strokes, but quick curves with a small hard brush came out angular.** If you ink or letter by hand, try your pen first because we only used a mouse.",
+            "**Big soft brushes gave us smooth strokes, but quick curves with a small hard brush came out angular.** We used a mouse only.",
           ],
         },
         {
@@ -355,7 +355,7 @@ export const photocraft: AppGuide = {
   studies: {
     "color-adjustments": {
       heading: "Will a color adjustment look the same in Photoshop?",
-      body: "**Check adjustment layers before handing a PSD back.** In the Mac apps, one Hue/Saturation adjustment looked nearly identical, but another file showed a visible color difference.",
+      body: "**Adjustment layers can change color on import.** In the Mac apps, one Hue/Saturation adjustment looked nearly identical, but another file showed a visible color difference.",
       images: [
         {
           label: "Original",
