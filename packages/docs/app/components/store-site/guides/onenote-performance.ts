@@ -11,6 +11,8 @@ export const onenoteTrial: Trial = {
   fullGroup: true,
   platform: "mac",
   gradeNotes: {
+    "Microsoft OneNote":
+      "We timed OneNote against NoteCraft on one very long note of about 176,000 words. Shorter notes may feel much closer. We didn’t time syncing, handwriting or searching.",
     NoteCraft: note,
     AFFiNE: note,
   },
@@ -64,12 +66,59 @@ export const onenoteTrial: Trial = {
   ],
 };
 
+const onenoteTimes =
+  "**OneNote took 3.2 seconds to paste a 176,000-word note, and NoteCraft took 0.2.** Cutting the whole note took 1.6 seconds and 0.1. Undoing that took 1.5 seconds and 0.2.";
+
+export const onenoteNotecraftTrial: Trial = {
+  graded: true,
+  fullGroup: true,
+  platform: "mac",
+  metric: "Pasting and cutting a 176,000-word note",
+  scope: "Three rounds of three jobs · Mac · December 27, 2026",
+  summary: onenoteTimes,
+  method:
+    "December 27, 2026 · We used the Mac apps, OneNote 16.118 and NoteCraft 0.0.42, on a Mac with an M4 Max chip, 48 GB of memory and macOS 27.2. OneNote’s notebook was on OneDrive and NoteCraft’s was on the Mac. The note was the one from our AFFiNE test, with 176,271 words and 32 tables.\n\nEach time runs from the key press until the last large change on the page. A blinking cursor and spelling marks didn’t count. OneNote got formatted text and NoteCraft got Markdown, so both could build the tables. We selected the whole note before we timed cutting it.\n\nWe used the middle of three times for each job and switched which app went first. OneNote’s times for cutting varied by 15.5%, but no extra round could have changed either letter.\n\nWe also timed opening the saved note, but left it out of the grade. OneNote kept redrawing the page for over two seconds after we could read it. We dropped finding a word because both apps took under a second. We also dropped exporting, which OneNote for Mac couldn’t match, and bold, which our timer didn’t pick up in NoteCraft.",
+  source:
+    "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/onenote-notecraft/README.md",
+  images: [],
+  runs: [
+    {
+      app: "Microsoft OneNote",
+      tasks: [
+        {
+          task: "Paste a 176,000-word note",
+          ms: [2929, 3177, 3357],
+          rounds: [1, 2, 3],
+        },
+        {
+          task: "Cut the whole note",
+          ms: [1559, 1361, 1603],
+          rounds: [1, 2, 3],
+        },
+        { task: "Undo the cut", ms: [1538, 1467, 1466], rounds: [1, 2, 3] },
+      ],
+    },
+    {
+      app: "NoteCraft",
+      tasks: [
+        {
+          task: "Paste a 176,000-word note",
+          ms: [231, 213, 204],
+          rounds: [1, 2, 3],
+        },
+        { task: "Cut the whole note", ms: [78, 72, 72], rounds: [1, 2, 3] },
+        { task: "Undo the cut", ms: [196, 195, 208], rounds: [1, 2, 3] },
+      ],
+    },
+  ],
+};
+
 export const onenotePerformance = {
-  summary: onenoteTrial.summary,
+  summary: onenoteTimes + "\n\n" + onenoteTrial.summary,
   method: onenoteTrial.method,
   limits:
-    "We didn’t sign in to OneNote, so we couldn’t time it. We timed NoteCraft’s standalone Mac app. The version in Agent-Native Desktop was 0.0.34.",
+    "We timed OneNote only against NoteCraft, not AFFiNE. We timed NoteCraft’s standalone Mac app. The version in Agent-Native Desktop was 0.0.34.",
   scope:
-    "Median times for one note of about 176,000 words, three rounds per app · December 26, 2026",
+    "Median times for one note of about 176,000 words, three rounds per app in each test · December 26 and 27, 2026",
   evidence: "How we timed it, and every run",
 };
