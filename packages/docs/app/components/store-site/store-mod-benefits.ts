@@ -1186,7 +1186,8 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "You can pick Up, Down, Up and down, Alberti or Sparkle, all built from the chord’s lowest three tones.",
       "If you already have custom arpeggiators in Helio, turn this mod off to keep using them.",
     ],
-    howTo: "Select a chord, then apply one of the five arpeggio patterns.",
+    howTo:
+      "Select three or more notes in the piano roll, open Arpeggiate and pick a pattern (or press A to preview). Undo restores the original notes.",
   },
   "helio-custom-scale": {
     intro:
