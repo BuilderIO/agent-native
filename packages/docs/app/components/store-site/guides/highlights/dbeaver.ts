@@ -13,6 +13,7 @@ export const dbeaverHighlights: ReviewQuote[] = [
   },
   {
     kind: "good",
+    emphasis: "a relationship diagram between tables",
     text: "DBeaver can show a relationship diagram between tables. It's the main reason I've used it at all.",
     source: "Hacker News, 2026",
     url: "https://news.ycombinator.com/item?id=47781039",
