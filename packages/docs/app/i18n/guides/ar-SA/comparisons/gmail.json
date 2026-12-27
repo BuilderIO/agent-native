@@ -228,6 +228,42 @@
       "h": "25c23df5bcad",
       "t": "صور Agent-Native Mail: معروضة مع تعديلي Priority Inbox وUnanswered questions الخاصين بنا."
     },
+    "orig:gmail:plans": {
+      "h": "d1ad841e7c71",
+      "t": "Gmail مجاني ويتضمن مساحة تخزين قدرها 15 GB، مشتركة مع Google Drive وGoogle Photos. تبلغ تكلفة 100 GB مبلغ $1.99 شهريًا. للعمل، تبدأ أسعار Google Workspace من $7 للشخص شهريًا، مع الفوترة سنويًا. الأسعار في الولايات المتحدة، وتم التحقق منها في December 2026."
+    },
+    "orig:gmail:guideLink": {
+      "h": "88db2fcfc664",
+      "t": "اطّلع على بدائل Gmail المجانية"
+    },
+    "orig:gmail:slides[0].alt": {
+      "h": "948dadb090a2",
+      "t": "رسم توضيحي من Google لنافذة إنشاء رسالة في Gmail أثناء كتابة رسالة"
+    },
+    "orig:gmail:ch[0].fit": {
+      "h": "edc5b7b278c2",
+      "t": "لإنشاء صندوق بريد جديد بعنوان جديد"
+    },
+    "orig:gmail:ch[0].cmp": {
+      "h": "5fb15128907e",
+      "t": "إذا كنت تريد الاستمرار في استخدام عنوان Gmail، فإن Thunderbird وAgent-Native Mail يفتحان صندوق بريدك الحالي."
+    },
+    "orig:gmail:ch[0].free": {
+      "h": "16bea21c0e71",
+      "t": "تتضمن الخطة المجانية عنوانًا واحدًا وتتيح إرسال 150 رسالة يوميًا. تبدأ مساحة التخزين من 500 MB ويمكن أن تصل إلى 1 GB عند إكمال خطوات إعداد Mail."
+    },
+    "orig:gmail:ch[0].chk": {
+      "h": "7c05274264fb",
+      "t": "December 2026"
+    },
+    "orig:gmail:ch[0].src": {
+      "h": "37961931c4a7",
+      "t": "تفاصيل خطط Proton"
+    },
+    "orig:gmail:ch[1].fit": {
+      "h": "66d8e1089bea",
+      "t": "للبريد المدفوع دون إعلانات"
+    },
     "cmp:gmail:takeaway": {
       "h": "929eba3e34fa",
       "t": "**جرّب Thunderbird أولًا إذا كنت تريد تطبيقًا مجانيًا لسطح المكتب لحساب Gmail.** يعمل دون اتصال بالإنترنت ويجمع حساباتك في مكان واحد.\n\n**جرّب Agent-Native Mail إذا كنت تريد عرضًا مختلفًا على الويب لصندوق البريد نفسه.** ابقَ على Gmail إذا كنت تعتمد على تطبيقاته للهاتف."
@@ -441,14 +477,6 @@
       "t": "لم نقِس توقيت هذين، لأن ليس لدينا صندوق بريد اختباري به بريد كافٍ لمقارنة عادلة."
     },
     "gr:alternatives/gmail:Gmail:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "لم يُختبر"
-    },
-    "gr:alternatives/gmail:Thunderbird:Performance.s": {
-      "h": "5e22f8c4f504",
-      "t": "لم نقِس توقيت Thunderbird، لأن ليس لدينا صندوق بريد اختباري بالبريد نفسه في كل التطبيقات."
-    },
-    "gr:alternatives/gmail:Thunderbird:Performance.st": {
       "h": "51e3a01219f2",
       "t": "لم يُختبر"
     },
