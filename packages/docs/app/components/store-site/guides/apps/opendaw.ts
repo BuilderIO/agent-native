@@ -124,16 +124,16 @@ export const opendaw: AppGuide = {
     {
       kind: "story",
       id: "edit-a-melody",
-      heading: "How easy is it to edit a melody?",
+      heading: "Can I fix a wrong note without recording another take?",
       blocks: [
         {
           text: [
-            "**You can fix a wrong note without playing the whole part again.** Each note’s pitch, timing and loudness can change on its own.",
+            "**In the note editor, you can change one note’s pitch, timing or loudness.** The rest of the melody stays in place.",
           ],
         },
         {
           text: [
-            "That only works for parts made of notes. A recorded voice or guitar is audio, so you can trim or move it but not change its notes.",
+            "A recorded vocal or guitar part is a single piece of audio. You can trim it or move it, but you can’t edit individual notes this way.",
           ],
         },
         {

@@ -102,16 +102,16 @@ export const hyperframes: AppGuide = {
     {
       kind: "story",
       id: "new-numbers",
-      heading: "Can you make the same video again with new numbers?",
+      heading: "Can I update an animated chart without rebuilding it?",
       blocks: [
         {
           text: [
-            "**Yes, if you build the chart as a template that takes its numbers from data.** Put in next year’s figures and the numbers, bars and year change.",
+            "**A chart template can redraw the bars from new data.** In the ferry report, replacing the 2025 figures with the 2026 figures changes the year, labels and bar heights.",
           ],
         },
         {
           text: [
-            "The layout stays put, so you don’t have to build the chart again. An ordinary video won’t update this way.",
+            "The layout stays put. You need the original template to do this, since an exported video can’t read the new figures.",
           ],
         },
         {
@@ -134,7 +134,7 @@ export const hyperframes: AppGuide = {
         },
         {
           text: [
-            "**That suits a weekly sales report**, or an intro you make for each person on a list. If you only need the video once, building a template is extra work.",
+            "A template saves time on a weekly sales report or a personalized intro for each person on a list. If you only need the video once, building a template is extra work.",
           ],
         },
       ],

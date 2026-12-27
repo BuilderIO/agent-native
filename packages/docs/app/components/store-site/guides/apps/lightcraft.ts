@@ -155,7 +155,7 @@ export const lightcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "**Matching Lightroom’s sliders on the same RAW photo can still give you a different look.** With identical Exposure, Highlights, Shadows and Vibrance settings on a Canon RAW shot of the heath, LightCraft for Mac produced a cooler, flatter sunrise than Lightroom.",
+            "We matched Exposure, Highlights, Shadows and Vibrance on the same Canon RAW photo. **LightCraft for Mac produced a cooler, flatter sunrise than Lightroom.**",
           ],
         },
         {
@@ -189,11 +189,11 @@ export const lightcraft: AppGuide = {
     {
       kind: "story",
       id: "compare-shots",
-      heading: "Is LightCraft good for picking the best shots?",
+      heading: "Can I compare focus across similar shots?",
       blocks: [
         {
           text: [
-            "**Yes, especially for comparing focus.** In LightCraft for Mac, two photos zoom together just as they do in Lightroom, making a soft shot easier to spot.",
+            "**Two photos zoom together in LightCraft for Mac**, just as they do in Lightroom. You can compare the same detail side by side to see which frame is sharper.",
           ],
         },
         {
@@ -234,7 +234,7 @@ export const lightcraft: AppGuide = {
       kind: "images",
       id: "darken-the-sky",
       heading: "Can you fix one part of a photo in LightCraft?",
-      body: "**You can darken the sky without darkening the ground.** The red overlay shows where the gradient fades, and the clip below shows a linear gradient darkening a coastal sky.\n\nSky and Subject follow simple rules without an AI model, so a sky mask can spill into nearby hills or buildings (ours took in part of the mountains).\n\nLightroom can select one person’s hair or skin. In LightCraft you’d brush over those areas by hand, which takes time across a whole shoot.",
+      body: "**You can darken the sky without darkening the ground.** The red overlay shows where the gradient fades, and the clip shows a linear gradient darkening a coastal sky.\n\nSky and Subject follow simple rules without an AI model, so a sky mask can spill into nearby hills or buildings (ours took in part of the mountains).\n\nLightroom can select one person’s hair or skin. In LightCraft you’d brush over those areas by hand, which takes time across a whole shoot.",
       images: [
         {
           label: "LightCraft for Mac",

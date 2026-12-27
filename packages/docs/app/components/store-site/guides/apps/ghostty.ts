@@ -132,21 +132,21 @@ export const ghostty: AppGuide = {
     {
       kind: "story",
       id: "search",
-      heading: "Can you find something in old output?",
+      heading: "Can I find an error that scrolled off the screen?",
       blocks: [
         {
           text: [
-            "**Yes, and it’s enough to find an error you scrolled past.** Press Command-F on a Mac or Ctrl-Shift-F on Linux to search everything in the pane. Older reviews that call it missing are out of date.",
+            "**Search covers the whole pane.** Press Command-F on a Mac or Ctrl-Shift-F on Linux to find an error in the scrollback.",
           ],
         },
         {
           images: [
             {
               label: "Ghostty",
-              src: "/store-preview/guides/warp/ghostty-search.webp",
-              alt: "Ghostty with a search box for reftable, one of four matches picked out in orange and the rest in yellow",
-              width: 2236,
-              height: 1584,
+              ...clipSlide(ghosttySearchClip),
+              alt: "Ghostty jumps between matching lines in the terminal and highlights the current match in orange",
+              width: ghosttySearchClip.width,
+              height: ghosttySearchClip.height,
             },
           ],
         },
@@ -283,7 +283,9 @@ export const ghostty: AppGuide = {
           ],
         },
         {
-          text: ["Ghostty can print its own explanation of each one."],
+          text: [
+            "Ghostty can print a description of each setting. Here it explains which edge of the screen the quick terminal can slide in from.",
+          ],
         },
         {
           images: [
@@ -299,7 +301,7 @@ export const ghostty: AppGuide = {
         },
         {
           text: [
-            "You may not need to change anything. Ghostty is meant to work with no settings at all, so use it for a few days before you start adjusting it.",
+            "If the defaults suit you, you can run Ghostty without a settings file.",
           ],
         },
       ],

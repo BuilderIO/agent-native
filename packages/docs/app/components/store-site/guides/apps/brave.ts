@@ -23,8 +23,7 @@ export const brave: AppGuide = {
   hideOriginalGallery: true,
   headline: "What can I keep from Chrome?",
   body: "**Your tab groups can look much the same in Brave.** As in Chrome, you can name a group, move your tabs to a sidebar or put two pages side by side.",
-  result:
-    "Brave says you can install extensions from the Chrome Web Store.",
+  result: "Brave says you can install extensions from the Chrome Web Store.",
   snag: "Brave won’t sync your passwords or tabs through your Google Account. It uses its own sync service.",
   notes: {
     translate: "Chrome and Brave translate a whole page without an add-on.",
@@ -131,11 +130,11 @@ export const brave: AppGuide = {
     {
       kind: "story",
       id: "can-i-bring-everything-from-chrome",
-      heading: "Can I bring everything from Chrome?",
+      heading: "What carries over from Chrome?",
       blocks: [
         {
           text: [
-            "**You can move your bookmarks and extensions.** Brave says it imports Chrome bookmarks and lets you install extensions from the Chrome Web Store.",
+            "**Brave says it can import your Chrome bookmarks.** You can install extensions from the Chrome Web Store.",
           ],
         },
         {
@@ -145,7 +144,7 @@ export const brave: AppGuide = {
         },
         {
           text: [
-            "You can keep Chrome while you try it. Start with a few sites you use every day, and check that you can sign in and that your password manager works.",
+            "You can keep Chrome installed alongside Brave while you switch.",
           ],
         },
       ],
@@ -157,7 +156,7 @@ export const brave: AppGuide = {
       blocks: [
         {
           text: [
-            "**There’s nothing extra to install.** Brave says Shields blocks third-party ads and trackers by default. Click the lion in the address bar to see what it blocked on the page you’re reading.",
+            "**There’s nothing extra to install.** Brave says Shields blocks third-party ads and trackers by default. On our two sample pages, the lion in the address bar reported five items blocked on Harbor Ferries and none on Larkhollow Journal.",
           ],
         },
         {

@@ -141,11 +141,11 @@ export const opencode: AppGuide = {
     {
       kind: "story",
       id: "several",
-      heading: "Can OpenCode work on several jobs at once?",
+      heading: "How do I keep track of several coding jobs at once?",
       blocks: [
         {
           text: [
-            "**Yes, but Claude Code can do it too, so it isn’t a reason to switch.** OpenCode’s desktop app lists jobs down the side or gives each one a tab. Claude Code’s terminal view groups them by which ones need an answer, which helps when several finish at once.",
+            "**OpenCode’s desktop app gives each job a sidebar entry or its own tab.** Claude Code’s terminal view groups them by which ones need an answer, which helps when several finish at once.",
           ],
         },
         {
@@ -210,7 +210,7 @@ export const opencode: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes, and the two desktop apps are alike here.** Both makers say their apps show changed files beside the chat, let you comment on a line for the agent to fix, and include a browser.",
+            "**You can comment on the exact line you want the agent to fix.** Both makers say their desktop apps show changed files beside the chat and include a browser.",
           ],
         },
         {

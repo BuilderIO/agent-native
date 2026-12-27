@@ -35,8 +35,13 @@ export const shotcut: AppGuide = {
       width: 3200,
       height: 2000,
     },
-    clipSlide(shotcutVertical),
-    clipSlide(shotcutTracking),
+    {
+      src: "/store-preview/guides/shotcut/tracking-shotcut.webp",
+      alt: "Shotcut’s Motion Tracker, with a green box over a red cabin beside a snowy stream",
+      width: 3200,
+      height: 2000,
+      credit: [works.fjords, works.macleod],
+    },
   ],
   verdict: {
     intro:
@@ -173,11 +178,11 @@ export const shotcut: AppGuide = {
     {
       kind: "story",
       id: "timeline-and-filters",
-      heading: "How does a multi-track edit work in Shotcut?",
+      heading: "Can Shotcut handle a multitrack film from edit to export?",
       blocks: [
         {
           text: [
-            "**Titles, dissolves, color and music all fit on one timeline, but exports are slow.** A five-minute film took about four times as long to export as in Final Cut Pro on the same Mac.",
+            "Titles, dissolves, color and music all fit on one timeline. **Our five-minute film took about four times as long to export as in Final Cut Pro** on the same Mac.",
           ],
         },
         {
@@ -230,7 +235,7 @@ export const shotcut: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes. Motion Tracker followed a red cabin across our clip once we drew a box around it.** ",
+            "We drew a box around a red cabin. **Motion Tracker followed the cabin across the clip.** ",
             {
               text: "Shotcut’s Motion Tracker guide",
               href: "https://forum.shotcut.org/t/motion-tracker-video-filter/40784",
@@ -242,11 +247,11 @@ export const shotcut: AppGuide = {
           images: [
             {
               label: "Shotcut",
-              detail: "the green box is following the cabin",
-              src: "/store-preview/guides/shotcut/tracking-shotcut.webp",
-              alt: "Shotcut’s Motion Tracker, with a green box over a red cabin beside a snowy stream",
-              width: 3200,
-              height: 2000,
+              detail: "tracking a moving shape in a second clip",
+              ...clipSlide(shotcutTracking),
+              alt: "A green tracking box follows a red shape across an illustrated mountain landscape in Shotcut",
+              width: shotcutTracking.width,
+              height: shotcutTracking.height,
             },
           ],
         },
@@ -303,7 +308,7 @@ export const shotcut: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes. In a vertical project, you enlarge each wide shot until it fills the frame.** Shotcut won’t find the subject for you, so you place every shot yourself.",
+            "In a vertical project, you enlarge each wide shot until it fills the frame. **Shotcut won’t find the subject for you**, so you place every shot yourself.",
           ],
         },
         {
@@ -320,12 +325,11 @@ export const shotcut: AppGuide = {
           images: [
             {
               label: "Shotcut",
-              detail:
-                "a vertical project, with a wide clip enlarged to fill it",
-              src: "/store-preview/guides/shotcut/vertical-shotcut.webp",
-              alt: "A tall video of an aurora in Shotcut, with the words This is what aurora looks like from above",
-              width: 3200,
-              height: 2000,
+              detail: "a vertical project with a title over the footage",
+              ...clipSlide(shotcutVertical),
+              alt: "Shotcut plays a vertical video of the northern lights with a title over the sky",
+              width: shotcutVertical.width,
+              height: shotcutVertical.height,
             },
           ],
         },

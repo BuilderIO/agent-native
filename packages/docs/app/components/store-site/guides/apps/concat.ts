@@ -75,7 +75,7 @@ export const concat: AppGuide = {
       kind: "images",
       id: "correct-captions",
       heading: "How much work is it to fix automatic captions?",
-      body: "**Not much if Concat gets the same word wrong throughout.** Replace all fixes every one at once.\n\nYou can also make them larger or put a dark strip behind them. Style them in the Text panel, because a new style in the caption-generation panel doesn’t change captions you already have.",
+      body: "**Replace all corrects a repeated mistake in one pass.** If Concat misspells a name throughout the video, you only need to fix it once.\n\nYou can also make them larger or put a dark strip behind them. Style them in the Text panel, because a new style in the caption-generation panel doesn’t change captions you already have.",
       images: [
         {
           label: "Concat, corrected words",
@@ -94,7 +94,7 @@ export const concat: AppGuide = {
       kind: "images",
       id: "speed-curves",
       heading: "What happens to your edit when you change a clip’s speed?",
-      body: "**Captions can keep up with speed changes, though we haven’t checked the timing by ear.** Changing a voiceover’s speed shifted its captions along with the audio in our edit.\n\n**Expect to close gaps yourself.** Shortening a clip can leave an empty gap before the next one, so you may have to drag it into place.",
+      body: "When we changed the speed of a voiceover, its captions moved with the audio on the timeline. We haven’t checked the timing by ear.\n\n**Speeding up a clip can leave a gap before the next one.** You may have to drag the next clip back into place.",
       images: [
         {
           label: "Concat, voiceover",

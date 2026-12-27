@@ -153,11 +153,11 @@ export const photocraft: AppGuide = {
     {
       kind: "story",
       id: "brush-strokes",
-      heading: "Are the brush strokes smooth?",
+      heading: "How smooth are curves drawn with a mouse?",
       blocks: [
         {
           text: [
-            "**Big soft brushes gave us smooth strokes, but quick curves with a small hard brush came out angular.** We used a mouse only.",
+            "Big soft brushes gave us smooth strokes. **Quick curves with a small hard brush came out angular.** We used a mouse only.",
           ],
         },
       ],
@@ -187,7 +187,7 @@ export const photocraft: AppGuide = {
         },
         {
           text: [
-            "In PhotoCraft’s web edition, dragging Object Selection around the same owl kept the eye and beak but missed both ear tufts and the body; adding a layer mask hides the rest.",
+            "In PhotoCraft’s web edition, Object Selection kept the owl’s eye and beak but missed both ear tufts and the body. Applying a layer mask hides everything outside that selection.",
           ],
         },
         {
@@ -216,7 +216,8 @@ export const photocraft: AppGuide = {
     {
       kind: "story",
       id: "removing-objects",
-      heading: "Can it remove an object from a photo?",
+      heading:
+        "How well does PhotoCraft fill the gap after removing an object?",
       blocks: [
         {
           text: [

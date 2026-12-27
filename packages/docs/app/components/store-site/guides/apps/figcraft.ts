@@ -247,12 +247,12 @@ export const figcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "**Change one button and its linked copies update throughout the file.** Switching the main button below from white to orange updates all four product cards at once.",
+            "We changed the main button from white to orange. **All four product cards picked up the change at once.**",
           ],
         },
         {
           text: [
-            "**For a button shared across files, choose Figma’s team libraries.** Here, linked copies update inside one design, but you can’t publish the change to other files.",
+            "FigCraft keeps those copies in sync only within one file. Figma’s team libraries let you publish the change to other files.",
           ],
         },
         {
