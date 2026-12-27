@@ -181,8 +181,8 @@
       "t": "**يمكنك تصميم شعار من أشكال بسيطة مع إبقاء أجزائه قابلة للتعديل.** تظل الأجزاء منفصلة إلى أن تستخدم Pathfinder لضمّها أو قصّ أحدها من الآخر، وهي خطوة لا يستطيع SVG-Edit تنفيذها."
     },
     "rev:vectorcraft:story:logo.b[1].img[0].alt": {
-      "h": "5a6d68dae916",
-      "t": "VectorCraft 0.25.3 مع تحديد شعار هندسي لجبل وشمس، وفتح لوحة Pathfinder بجوار لوحة الرسم"
+      "h": "d964d337df39",
+      "t": "برنامج VectorCraft 0.25.3 مكبّر إلى 200% على شعار جبل هندسي مع تحديد الشمس الصفراء والسلسلة الخضراء ككائنين منفصلين وظهور أدوات Pathfinder على اليمين"
     },
     "rev:vectorcraft:story:logo.b[2].t[0]": {
       "h": "d41b98caee40",
@@ -409,8 +409,8 @@
       "t": " للرسم وفحص الأعمال الفنية. تحقّقنا من ذلك في الشيفرة من دون تشغيل الخادم."
     },
     "rev:vectorcraft:note:export-artwork": {
-      "h": "0d95c0d7cc68",
-      "t": "يصدّر VectorCraft ملفات SVG وPNG وPDF. ويصدّر Illustrator ملفات SVG وPDF؛ ولم نتأكد من إمكانية التصدير بصيغة PNG في Illustrator."
+      "h": "b36c0211a3fc",
+      "t": "يمكن لكلا التطبيقين حفظ ملفات SVG وPNG وPDF."
     },
     "rev:vectorcraft:note:see-each-ink-before-printing": {
       "h": "d5fe24ae63a8",
@@ -419,6 +419,42 @@
     "rev:vectorcraft:note:gradient-mesh": {
       "h": "2085c4a12dd5",
       "t": "يدعم كلاهما شبكات التدرج لمزج الألوان الناعمة على سطح ما. لم نختبر شبكة التدرج في VectorCraft بأنفسنا."
+    },
+    "rev:vectorcraft:story:logo.b[1].img[0].detail": {
+      "h": "6dfbd9bfc6aa",
+      "t": "VectorCraft"
+    },
+    "rev:vectorcraft:story:logo.b[1].img[1].alt": {
+      "h": "63416fac8e05",
+      "t": "نفس شعار الجبل في VectorCraft 0.25.3 بعد أن قامت أداة Pathfinder Minus Front بقص الشمس من السلسلة الخضراء إلى مسار واحد مثلوم"
+    },
+    "rev:vectorcraft:story:logo.b[1].img[1].detail": {
+      "h": "6dfbd9bfc6aa",
+      "t": "VectorCraft"
+    },
+    "hl:vectorcraft[0].text": {
+      "h": "bae440e98ad3",
+      "t": "قضيت أكثر من عقد من الزمن أبحث عن بديل لبرنامج Illustrator. انتصرت الذاكرة العضلية وسير العمل المحدد. VectorCraft قريب جدًا."
+    },
+    "hl:vectorcraft[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News، 2026"
+    },
+    "hl:vectorcraft[1].text": {
+      "h": "50597c75d37c",
+      "t": "من الصعب جدًا تخيل استخدام Inkscape مرة أخرى منذ أن جربت VectorCraft."
+    },
+    "hl:vectorcraft[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News، 2026"
+    },
+    "hl:vectorcraft[2].text": {
+      "h": "6d5ec5c868f2",
+      "t": "التعامل مع الخطوط المتغيرة سيئ للغاية. لا توجد حاليًا عناصر تحكم شريطية."
+    },
+    "hl:vectorcraft[2].source": {
+      "h": "0e606e5ba20f",
+      "t": "Signs101، 2026"
     }
   }
 }

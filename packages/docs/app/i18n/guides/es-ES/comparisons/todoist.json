@@ -161,12 +161,12 @@
       "t": "Linux app store, 2026"
     },
     "alt:todoist:app:super-productivity.rev.q[1].text": {
-      "h": "5334d4ef9eea",
-      "t": "Cuando está en modo de concentración, minimizar la app hace que se cierre y desaparezca."
+      "h": "9b44e62bc7b5",
+      "t": "Llevo usando la aplicación de #productividad #opensource \"Super Productivity\" los últimos 2 meses y puedo recomendarla de verdad."
     },
     "alt:todoist:app:super-productivity.rev.q[1].source": {
-      "h": "f8d8d3ab1734",
-      "t": "Linux app store, 2026"
+      "h": "728c73559467",
+      "t": "Bluesky, febrero de 2026"
     },
     "alt:todoist:app:super-productivity.rev.qa[0].q": {
       "h": "22b0fdfdfe0e",
@@ -265,12 +265,12 @@
       "t": "Hacker News, 2026"
     },
     "alt:todoist:app:vikunja.rev.q[1].text": {
-      "h": "6ee2a50ca77c",
-      "t": "También he estado usando Vikunja en local para mí, pero la experiencia de uso realmente no es la mejor y no se maneja con el teclado, lo cual es una lástima."
+      "h": "0d4a57e05219",
+      "t": "Sin embargo, la interfaz web a menudo requiere muchos clics para cosas básicas. Los atajos de teclado típicos (ESC para cerrar, CTRL+ENTER para guardar, ...) no funcionan en todas partes."
     },
     "alt:todoist:app:vikunja.rev.q[1].source": {
-      "h": "c129f189b2ed",
-      "t": "Hacker News, 2025"
+      "h": "da41a55ad764",
+      "t": "Mastodon, 2026"
     },
     "alt:todoist:app:vikunja.rev.qa[0].q": {
       "h": "9421405cb25c",
@@ -597,12 +597,12 @@
       "t": "No probado"
     },
     "gr:alternatives/todoist:Todoist:Performance.s": {
-      "h": "1c18172652ba",
-      "t": "Con 300 tareas en la lista, las tres apps suelen completar cada una de nuestras tareas en menos de un segundo. Es demasiado rápido para que nuestra prueba permita una comparación justa, así que no hay nota de velocidad."
+      "h": "d2d50403fdc6",
+      "t": "Todoist limita cada proyecto a 300 tareas abiertas, así que no pudimos probarlo con las mismas 3.000 tareas."
     },
     "gr:alternatives/todoist:Todoist:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "Sin nota"
+      "h": "51e3a01219f2",
+      "t": "No probado"
     },
     "gr:alternatives/todoist:Vikunja:Compatibility.s": {
       "h": "3e7c09e68f08",
@@ -641,12 +641,68 @@
       "t": "Hacker News, 2026"
     },
     "cmp:todoist:fb[2].q[1].text": {
-      "h": "6ee2a50ca77c",
-      "t": "También he estado usando Vikunja localmente para mí, pero la experiencia de uso no es la mejor y no está pensado para usarlo con el teclado, lo cual es una pena."
+      "h": "0d4a57e05219",
+      "t": "Sin embargo, la interfaz web a menudo requiere muchos clics para cosas básicas. Los atajos de teclado típicos (ESC para cerrar, CTRL+ENTER para guardar, ...) no funcionan en todas partes."
     },
     "cmp:todoist:fb[2].q[1].source": {
-      "h": "c129f189b2ed",
-      "t": "Hacker News, 2025"
+      "h": "da41a55ad764",
+      "t": "Mastodon, 2026"
+    },
+    "alt:todoist:app:super-productivity.rev.q[2].text": {
+      "h": "5334d4ef9eea",
+      "t": "En el modo de concentración, minimizar la aplicación hace que se cierre de golpe y se oculte."
+    },
+    "alt:todoist:app:super-productivity.rev.q[2].source": {
+      "h": "f8d8d3ab1734",
+      "t": "Tienda de aplicaciones de Linux, 2026"
+    },
+    "orig:todoist:perf.summary": {
+      "h": "d2a9df8ac372",
+      "t": "**Super Productivity abrió el proyecto en 1,2 segundos, frente a los 2,8 de Vikunja.** Volver a cargarlo llevó unos 2 segundos en Super Productivity y 2,8 en Vikunja. Una vez abierto el proyecto, las ocho búsquedas tardaron unos 1,8 segundos en total en cualquiera de las dos aplicaciones. Todoist limita cada proyecto a 300 tareas abiertas, así que no pudimos incluirlo."
+    },
+    "orig:todoist:perf.scope": {
+      "h": "d647cce2abdc",
+      "t": "Mediana de tres rondas · 26 de diciembre de 2026"
+    },
+    "orig:todoist:perf.method": {
+      "h": "c7e990d49189",
+      "t": "Abrimos y volvimos a cargar un proyecto con 3.000 tareas ficticias y buscamos ocho de ellas en Chrome headless en el mismo Mac, con el servidor de Vikunja ejecutándose en ese Mac. Usamos Super Productivity 20.3.2 y Vikunja 2.9.1. Hicimos tres rondas, alternando qué aplicación iba primero. Cronometramos cada búsqueda desde la última pulsación de tecla hasta que apareció la tarea correcta y la página respondió. Sumamos las ocho esperas, permitiendo una décima de segundo por búsqueda antes de restar puntos."
+    },
+    "orig:todoist:perf.limits": {
+      "h": "e18983bcc16b",
+      "t": "Vikunja mostraba 50 tareas a la vez. Super Productivity dibujó las 3.000 filas. Usamos la primera imagen que permaneció sin cambios. Contar desde que los títulos eran legibles dio a Vikunja 59 puntos en lugar de 70, aún una C. Estos tiempos excluyen el arranque de las aplicaciones y no indican cuánto tardaría en responder un servidor remoto."
+    },
+    "orig:todoist:perf.evidence": {
+      "h": "dcae86c9ea2b",
+      "t": "Cómo cronometramos las tareas y cada ejecución"
+    },
+    "cmp:todoist:fb[1].q[2].text": {
+      "h": "9b44e62bc7b5",
+      "t": "Llevo usando la aplicación de #productividad #opensource \"Super Productivity\" los últimos 2 meses y puedo recomendarla de verdad."
+    },
+    "cmp:todoist:fb[1].q[2].source": {
+      "h": "728c73559467",
+      "t": "Bluesky, febrero de 2026"
+    },
+    "cmp:todoist:trial.scope": {
+      "h": "d647cce2abdc",
+      "t": "Mediana de tres rondas · 26 de diciembre de 2026"
+    },
+    "cmp:todoist:trial.summary": {
+      "h": "d2a9df8ac372",
+      "t": "**Super Productivity abrió el proyecto en 1,2 segundos, frente a los 2,8 de Vikunja.** Volver a cargarlo llevó unos 2 segundos en Super Productivity y 2,8 en Vikunja. Una vez abierto el proyecto, las ocho búsquedas tardaron unos 1,8 segundos en total en cualquiera de las dos aplicaciones. Todoist limita cada proyecto a 300 tareas abiertas, así que no pudimos incluirlo."
+    },
+    "cmp:todoist:trial.method": {
+      "h": "3b5113428ef2",
+      "t": "Abrimos y volvimos a cargar un proyecto con 3.000 tareas ficticias y buscamos ocho de ellas en Chrome headless en el mismo Mac, con el servidor de Vikunja ejecutándose en ese Mac. Usamos Super Productivity 20.3.2 y Vikunja 2.9.1. Hicimos tres rondas, alternando qué aplicación iba primero. Cronometramos cada búsqueda desde la última pulsación de tecla hasta que apareció la tarea correcta y la página respondió. Sumamos las ocho esperas, permitiendo una décima de segundo por búsqueda antes de restar puntos. Vikunja mostraba 50 tareas a la vez. Super Productivity dibujó las 3.000 filas. Usamos la primera imagen que permaneció sin cambios. Contar desde que los títulos eran legibles dio a Vikunja 59 puntos en lugar de 70, aún una C. Estos tiempos excluyen el arranque de las aplicaciones y no indican cuánto tardaría en responder un servidor remoto."
+    },
+    "cmp:todoist:trial.gn[Super Productivity]": {
+      "h": "9dfa0ed4353e",
+      "t": "Abrimos y volvimos a cargar un proyecto con 3.000 tareas ficticias y buscamos ocho de ellas en Chrome headless en el mismo Mac, con el servidor de Vikunja ejecutándose en ese Mac."
+    },
+    "cmp:todoist:trial.gn[Vikunja]": {
+      "h": "9dfa0ed4353e",
+      "t": "Abrimos y volvimos a cargar un proyecto con 3.000 tareas ficticias y buscamos ocho de ellas en Chrome headless en el mismo Mac, con el servidor de Vikunja ejecutándose en ese Mac."
     }
   }
 }

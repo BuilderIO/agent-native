@@ -181,8 +181,8 @@
       "t": "**Vous pouvez créer un logo à partir de formes simples tout en gardant la possibilité de modifier chaque élément.** Les éléments restent séparés jusqu’à ce que vous utilisiez Pathfinder pour les fusionner ou découper l’un avec l’autre, ce que SVG-Edit ne permet pas."
     },
     "rev:vectorcraft:story:logo.b[1].img[0].alt": {
-      "h": "5a6d68dae916",
-      "t": "VectorCraft 0.25.3 avec un logo géométrique représentant une montagne et le soleil sélectionné, et le panneau Pathfinder ouvert à côté du plan de travail"
+      "h": "d964d337df39",
+      "t": "VectorCraft 0.25.3 zoomé à 200 % sur un logo géométrique de montagne avec le soleil jaune et la crête verte sélectionnés comme deux objets distincts, et les outils Pathfinder affichés à droite"
     },
     "rev:vectorcraft:story:logo.b[2].t[0]": {
       "h": "d41b98caee40",
@@ -409,8 +409,8 @@
       "t": " pour dessiner et inspecter des illustrations. Nous avons vérifié ce code sans lancer le serveur."
     },
     "rev:vectorcraft:note:export-artwork": {
-      "h": "0d95c0d7cc68",
-      "t": "VectorCraft exporte aux formats SVG, PNG et PDF. Illustrator exporte aux formats SVG et PDF ; nous n’avons pas confirmé l’export PNG dans Illustrator."
+      "h": "b36c0211a3fc",
+      "t": "Les deux applications peuvent enregistrer des fichiers SVG, PNG et PDF."
     },
     "rev:vectorcraft:note:see-each-ink-before-printing": {
       "h": "d5fe24ae63a8",
@@ -419,6 +419,42 @@
     "rev:vectorcraft:note:gradient-mesh": {
       "h": "2085c4a12dd5",
       "t": "Les deux prennent en charge les maillages de dégradé pour fondre les couleurs en douceur sur une surface. Nous n’avons pas testé nous-mêmes les maillages de dégradé dans VectorCraft."
+    },
+    "rev:vectorcraft:story:logo.b[1].img[0].detail": {
+      "h": "6dfbd9bfc6aa",
+      "t": "VectorCraft"
+    },
+    "rev:vectorcraft:story:logo.b[1].img[1].alt": {
+      "h": "63416fac8e05",
+      "t": "Le même logo de montagne dans VectorCraft 0.25.3 après que Pathfinder Minus Front a découpé le soleil dans la crête verte en un seul tracé entaillé"
+    },
+    "rev:vectorcraft:story:logo.b[1].img[1].detail": {
+      "h": "6dfbd9bfc6aa",
+      "t": "VectorCraft"
+    },
+    "hl:vectorcraft[0].text": {
+      "h": "bae440e98ad3",
+      "t": "J’ai passé plus de dix ans à chercher une alternative à Illustrator. La mémoire musculaire et des flux de travail spécifiques l’emportaient toujours. VectorCraft en est extrêmement proche."
+    },
+    "hl:vectorcraft[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:vectorcraft[1].text": {
+      "h": "50597c75d37c",
+      "t": "Il est très difficile d’imaginer réutiliser Inkscape un jour depuis que j’ai essayé VectorCraft."
+    },
+    "hl:vectorcraft[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:vectorcraft[2].text": {
+      "h": "6d5ec5c868f2",
+      "t": "La gestion des polices variables est vraiment mauvaise. Il n’y a actuellement aucun curseur de réglage."
+    },
+    "hl:vectorcraft[2].source": {
+      "h": "0e606e5ba20f",
+      "t": "Signs101, 2026"
     }
   }
 }

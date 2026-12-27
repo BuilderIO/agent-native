@@ -181,8 +181,8 @@
       "t": "**您可以用簡單形狀製作標誌，之後仍能調整各個部分。**這些部分會保持分開，直到您使用 Pathfinder 將它們合併，或從一個形狀中剪去另一個形狀；SVG-Edit 無法做到這一步。"
     },
     "rev:vectorcraft:story:logo.b[1].img[0].alt": {
-      "h": "5a6d68dae916",
-      "t": "VectorCraft 0.25.3，選取幾何風格的山岳與太陽標誌，畫板旁開啟 Pathfinder 面板"
+      "h": "d964d337df39",
+      "t": "VectorCraft 0.25.3 放大至 200% 檢視幾何山脈標誌，黃色太陽與綠色山脊分別選取為兩個獨立物件，右側顯示路徑管理員（Pathfinder）工具"
     },
     "rev:vectorcraft:story:logo.b[2].t[0]": {
       "h": "d41b98caee40",
@@ -409,8 +409,8 @@
       "t": "，可用來繪製和檢視圖稿。我們檢查了該程式碼，但沒有執行伺服器。"
     },
     "rev:vectorcraft:note:export-artwork": {
-      "h": "0d95c0d7cc68",
-      "t": "VectorCraft 可匯出 SVG、PNG 和 PDF。Illustrator 可匯出 SVG 和 PDF；我們尚未確認 Illustrator 是否支援匯出 PNG。"
+      "h": "b36c0211a3fc",
+      "t": "兩款應用程式都可以儲存為 SVG、PNG 與 PDF 檔案。"
     },
     "rev:vectorcraft:note:see-each-ink-before-printing": {
       "h": "d5fe24ae63a8",
@@ -419,6 +419,42 @@
     "rev:vectorcraft:note:gradient-mesh": {
       "h": "2085c4a12dd5",
       "t": "兩者都支援漸層網格，可在表面上柔和地混合色彩。我們尚未親自測試 VectorCraft 的漸層網格。"
+    },
+    "rev:vectorcraft:story:logo.b[1].img[0].detail": {
+      "h": "6dfbd9bfc6aa",
+      "t": "VectorCraft"
+    },
+    "rev:vectorcraft:story:logo.b[1].img[1].alt": {
+      "h": "63416fac8e05",
+      "t": "VectorCraft 0.25.3 中的同一個山脈標誌，使用路徑管理員（Pathfinder）的「減去上層」（Minus Front）功能將太陽從綠色山脊中切除，形成單一帶有缺口的路徑"
+    },
+    "rev:vectorcraft:story:logo.b[1].img[1].detail": {
+      "h": "6dfbd9bfc6aa",
+      "t": "VectorCraft"
+    },
+    "hl:vectorcraft[0].text": {
+      "h": "bae440e98ad3",
+      "t": "我花了十多年尋找 Illustrator 的替代品。肌肉記憶與特定的工作流程總是佔了上風。而 VectorCraft 已經非常接近了。"
+    },
+    "hl:vectorcraft[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:vectorcraft[1].text": {
+      "h": "50597c75d37c",
+      "t": "試過 VectorCraft 之後，很難想像自己還會再回去用 Inkscape。"
+    },
+    "hl:vectorcraft[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:vectorcraft[2].text": {
+      "h": "6d5ec5c868f2",
+      "t": "可變字體（variable fonts）的處理實在很糟，目前甚至沒有滑桿控制項。"
+    },
+    "hl:vectorcraft[2].source": {
+      "h": "0e606e5ba20f",
+      "t": "Signs101, 2026"
     }
   }
 }

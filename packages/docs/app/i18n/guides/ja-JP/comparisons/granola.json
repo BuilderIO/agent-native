@@ -1,0 +1,681 @@
+{
+  "locale": "ja-JP",
+  "units": {
+    "alt:granola:lead": {
+      "h": "0b02f96b8926",
+      "t": "コールの途中、Jon が期限をずらし、Maya が Sam に作業を渡します。**どの無料アプリなら、全員のやることリストを正しく保てるでしょうか？**"
+    },
+    "alt:granola:overview": {
+      "h": "c84353044b5e",
+      "t": "まず Meetily を試してください。**作ったコールを与えた毎回、最初の要約ではすべての作業と最終期限が正しかった**のですが、誰も言っていない詳細も追加していました。\n\nYogurt は機能が多いため最高の評価を得ています。評価は各アプリが私たちのコールにどれだけ従えたかを数えていないため、各アプリのセクションも読んでください。スマートフォンでメモを取るなら Granola を使い続けてください。"
+    },
+    "alt:granola:orig.intro": {
+      "h": "718bf460b8b1",
+      "t": "Granola はコールと自分のラフなメモを、**ボットが会議に参加することなく**、きれいな要約に変換します。"
+    },
+    "alt:granola:orig.rev.intro": {
+      "h": "7d3e0589c80f",
+      "t": "コール中に数語タイプすると、Granola が終了時に残りを埋めます。**自分のメモから来た部分は黒で目立ち**、AI が追加した部分と区別できます。"
+    },
+    "alt:granola:orig.rev.good[0]": {
+      "h": "efeea1c5f897",
+      "t": "**行の出どころを確認できます。** 要約でその行を指すと、トランスクリプトの一致する言葉が表示されます。"
+    },
+    "alt:granola:orig.rev.good[1]": {
+      "h": "e65bcc22b3b9",
+      "t": "**声に名前を付けられます。** 話者名は Mac と Windows の Google Meet、Zoom、Microsoft Teams で機能します。"
+    },
+    "alt:granola:orig.rev.good[2]": {
+      "h": "8e7fc8a7927f",
+      "t": "**あなたが行く場所に付いてきます。** Mac、Windows、iPhone、Android 向けアプリがあります。"
+    },
+    "alt:granola:orig.rev.bad[0]": {
+      "h": "c6508273fe9e",
+      "t": "**無料プランは古いメモを隠します。** 30 日を過ぎると、料金を支払わない限りアプリで会議を開けません。ただしエクスポートはできます。"
+    },
+    "alt:granola:orig.rev.bad[1]": {
+      "h": "e606957e2b5c",
+      "t": "**聞き直すことはできません。** Granola は音声を保存しないため、トランスクリプトが数字を間違えても確認する録音がありません。"
+    },
+    "alt:granola:orig.rev.bad[2]": {
+      "h": "6d2820bfeced",
+      "t": "**会議はオンラインに送られます。** Granola はオンラインで文字起こしを行い、メモを US に保存します。"
+    },
+    "alt:granola:orig.rev.qa[0].q": {
+      "h": "cfe9e6994b81",
+      "t": "Granola の料金はいくらですか？"
+    },
+    "alt:granola:orig.rev.qa[0].a": {
+      "h": "0ef7d694e6ec",
+      "t": "**直近 30 日分だけが必要なら無料です。** Business はユーザー1人あたり月 $14 で、履歴全体を開いたままにできます。Enterprise は $35 からです。"
+    },
+    "alt:granola:orig.rev.qa[0].sources[0]": {
+      "h": "ea5ff343449a",
+      "t": "Granola の料金"
+    },
+    "alt:granola:orig.rev.qa[1].q": {
+      "h": "2c3e39dcd955",
+      "t": "古い録音を Granola でメモに変換できますか？"
+    },
+    "alt:granola:orig.rev.qa[1].a": {
+      "h": "a944a95e583a",
+      "t": "**いいえ、ライブ会議でのみ機能します。** Granola は録音のアップロードをサポートしていないと述べています。"
+    },
+    "alt:granola:orig.rev.qa[1].sources[0]": {
+      "h": "a969ff349d20",
+      "t": "Granola が会議を文字起こしする方法"
+    },
+    "alt:granola:app:yogurt.intro": {
+      "h": "f8083f6dcdbb",
+      "t": "Yogurt はコールを録音し、トランスクリプトを作成して、自分のコンピューターで要約します。**無料であり、アカウントは不要です。**"
+    },
+    "alt:granola:app:yogurt.slides[0].alt": {
+      "h": "f2a21c91453f",
+      "t": "作ったコールに対する Yogurt の要約です。Next steps では、John に January 15 までに予約フォームを、Sam に January 12 までに写真ライセンスを、Priya に January 14 までにローンチメールを割り当てています"
+    },
+    "alt:granola:app:yogurt.slides[0].caption": {
+      "h": "a4559fa47700",
+      "t": "3つの要約のうち最初のものです。すべての next steps が正しいです。"
+    },
+    "alt:granola:app:yogurt.slides[1].alt": {
+      "h": "a84d7c760ce6",
+      "t": "作ったコールに対する Yogurt のトランスクリプトで、1人の話者の行は右に、もう1人の行は左の Them の下にあります"
+    },
+    "alt:granola:app:yogurt.slides[1].caption": {
+      "h": "fa51e181af47",
+      "t": "自分の行は右にあります。もう1人は Them です。"
+    },
+    "alt:granola:app:yogurt.slides[2].alt": {
+      "h": "4494dbf9daac",
+      "t": "My notes の下に「ask Priya about the old logo」とタイプしたメモがあり、録音中の Yogurt 会議です"
+    },
+    "alt:granola:app:yogurt.rev.intro": {
+      "h": "8b59ef16ac8c",
+      "t": "Yogurt は3回のライブコールすべてで計画の両方の変更に従いましたが、**すべての名前と日付が正しかったのは最初の要約だけでした**。2回目は Jon を「Client」と呼び、メールの期限を失いました。3回目はローンチを誤った曜日に置きました。"
+    },
+    "alt:granola:app:yogurt.rev.good[0]": {
+      "h": "5deb1d660d08",
+      "t": "**Granola の履歴を持ち込めます。** Yogurt は Granola プランを問わず、Granola がメールするファイルを取り込みます。私たちは試していません。"
+    },
+    "alt:granola:app:yogurt.rev.good[1]": {
+      "h": "5b3cbcf51171",
+      "t": "**古い録音をアップロードできます。** マイクをオンにせずに Mac で 80秒の音声ファイルを渡したところ、すべての行に正しい話者を付けました。"
+    },
+    "alt:granola:app:yogurt.rev.good[2]": {
+      "h": "37a57fe9963e",
+      "t": "**自分のメモも見つけます。** タイプしただけの単語で検索すると、3つの会議すべてが表示されました。"
+    },
+    "alt:granola:app:yogurt.rev.bad[0]": {
+      "h": "9355c3cb659d",
+      "t": "**名前と日付を確認してください。** Yogurt は3回のライブコールすべてで計画の両方の変更に従いましたが、すべての名前と日付が正しかったのは最初の要約だけでした。2回目は Jon を「Client」と呼び、メールの期限を失いました。3回目はローンチを誤った曜日に置きました。"
+    },
+    "alt:granola:app:yogurt.rev.bad[1]": {
+      "h": "1629933f0367",
+      "t": "**非常に新しいものです。** プロジェクトは November 2026 に公開され、頻繁なアップデートを受けているため、重要なメモのコピーを保管してください。"
+    },
+    "alt:granola:app:yogurt.rev.bad[2]": {
+      "h": "360e3771ec66",
+      "t": "**小さなコンピューターでは結果が悪くなります。** 16 GB メモリの Mac で Yogurt がより小さなモデルを選んだ場合、1つの録音に対する3つの要約すべてで Sam の作業が Maya に割り当てられました。3つ目は Sam も挙げていました。"
+    },
+    "alt:granola:app:yogurt.rev.bad[3]": {
+      "h": "6e9e5f6925c9",
+      "t": "**自分のメモは別々のままになることがあります。** タイプしたリマインダーは毎回保存されましたが、最初の要約はどれもそれに言及しませんでした。新しい要約を求めたときに現れました。"
+    },
+    "alt:granola:app:yogurt.rev.bad[4]": {
+      "h": "83a2eff5406d",
+      "t": "**トランスクリプトを修正する方法は見つかりませんでした。** 聞き間違えた単語を直したり、Them に名前を付けたりできません。ゲストリストに Jon を追加すると、次の要約に名前が入りました。"
+    },
+    "alt:granola:app:yogurt.rev.bad[5]": {
+      "h": "5b84307b5683",
+      "t": "**容量が必要です。** Yogurt はコンピューターに合わせてモデルを選びます。16 GB メモリの Mac では 6.8 GB を占めました。60 GB の Linux コンピューターでは、最初は 19 GB、次に 14 GB が必要でした。"
+    },
+    "alt:granola:app:yogurt.rev.q[0].text": {
+      "h": "f06763b9ea18",
+      "t": "Yogurt が好きです。ローカル優先のプライバシーが、クラウド型ノートテイカーより選んだ主な理由です"
+    },
+    "alt:granola:app:yogurt.rev.q[0].source": {
+      "h": "ffeace8ab3c9",
+      "t": "GitHub、December 2026"
+    },
+    "alt:granola:app:yogurt.rev.q[1].text": {
+      "h": "d31ae0d7a952",
+      "t": "Yogurt が「you vs them」と分類するため、コンテキストの多くが失われます"
+    },
+    "alt:granola:app:yogurt.rev.q[1].source": {
+      "h": "ffeace8ab3c9",
+      "t": "GitHub、December 2026"
+    },
+    "alt:granola:app:yogurt.rev.qa[0].q": {
+      "h": "f7498b4bf34b",
+      "t": "何かコンピューターから出ていきますか？"
+    },
+    "alt:granola:app:yogurt.rev.qa[0].a": {
+      "h": "a45e9f456830",
+      "t": "**通常の会議からは出ていきません。** Yogurt はモデルをダウンロードし、アップデートを確認するためにオンラインになります。\n\nリンクを共有したり、オンラインカレンダーを接続したり、メモに別の AI を選んだりすると、一部の情報は出ていきます。Yogurt は共有メモをアップロード前に暗号化します。"
+    },
+    "alt:granola:app:yogurt.rev.qa[0].sources[0]": {
+      "h": "cf6118d17dc3",
+      "t": "Yogurt のヘルプページ"
+    },
+    "alt:granola:app:yogurt.rev.qa[1].q": {
+      "h": "bc6e6c6f1215",
+      "t": "どのようなコンピューターが必要ですか？"
+    },
+    "alt:granola:app:yogurt.rev.qa[1].a": {
+      "h": "c60f6606c35d",
+      "t": "**少なくとも 8 GB のメモリ**が必要であり、要約の品質を上げるには 16 GB 以上が必要です。Apple silicon Mac、Windows 10 以降、Ubuntu 22.04 以降で動作します。"
+    },
+    "alt:granola:app:yogurt.rev.qa[1].sources[0]": {
+      "h": "cc1fbc1f1c4c",
+      "t": "Yogurt の要件"
+    },
+    "alt:granola:app:anarlog.intro": {
+      "h": "cbfddc13187e",
+      "t": "Anarlog は自分のメモ、要約、トランスクリプトを並べて保持します。**会議を読む AI を自分で選びたい人に適しています。** 以前は Hyprnote と呼ばれていました。"
+    },
+    "alt:granola:app:anarlog.slides[0].alt": {
+      "h": "9bd4085bdb16",
+      "t": "作ったコールに対する Anarlog のトランスクリプトで、各行に You または Speaker 1 と印が付けられています"
+    },
+    "alt:granola:app:anarlog.slides[0].caption": {
+      "h": "a1be053ff6a0",
+      "t": "このトランスクリプトは January 15 を保持しました。次の2つは January 5 と書きました。"
+    },
+    "alt:granola:app:anarlog.slides[1].alt": {
+      "h": "a1a842dc030d",
+      "t": "トランスクリプトが貼り付けられ、担当者も期限も言及されなかったと述べる Next Steps 行がある Anarlog 要約の終わりです"
+    },
+    "alt:granola:app:anarlog.slides[1].caption": {
+      "h": "fb3571c653a2",
+      "t": "Llama 3.2 を使うと、Next Steps は3つの作業すべてを取りこぼしました。"
+    },
+    "alt:granola:app:anarlog.slides[2].alt": {
+      "h": "42ccd699d5e9",
+      "t": "「ask Priya about the old logo」とタイプしたメモと Listening ボタンがあり、録音中の Anarlog メモです"
+    },
+    "alt:granola:app:anarlog.rev.intro": {
+      "h": "b7d7d15449a2",
+      "t": "Anarlog は AI が読むものについて最も大きな制御を与えますが、**要約のできは設定したモデル次第です**。自社のガイドが推奨するモデルを使った私たちの3つの要約はどれも送信準備ができていませんでした。設定を変更したところ、別のモデルがすべての作業を正しい人に割り当てました。"
+    },
+    "alt:granola:app:anarlog.rev.good[0]": {
+      "h": "832328653d14",
+      "t": "**トランスクリプトを修正できます。** 聞き間違えた単語を直し、Speaker 1 を一括で Jon に変更しました。どちらも再起動後も残っていました。"
+    },
+    "alt:granola:app:anarlog.rev.good[1]": {
+      "h": "4da29c782fee",
+      "t": "**メモをコールとともに保持します。** タイプした内容は単語ごとに保存され、トランスクリプトは話している人を示していました。"
+    },
+    "alt:granola:app:anarlog.rev.good[2]": {
+      "h": "9ccf6ea81322",
+      "t": "**最も多くのファイル形式を保存できます。** メモ、要約、トランスクリプト、またはその3つすべてを含めて、PDF、テキスト、Markdown、Org にエクスポートできます。"
+    },
+    "alt:granola:app:anarlog.rev.bad[0]": {
+      "h": "96d262aa8380",
+      "t": "**日付を確認してください。** 3つのトランスクリプトのうち2つが January 15 を January 5 に変え、要約もその誤りを繰り返しました。まずトランスクリプトを直し、その後に新しい要約を求めてください。"
+    },
+    "alt:granola:app:anarlog.rev.bad[1]": {
+      "h": "8080af77e97c",
+      "t": "**要約は設定したモデルに左右されます。** ガイドが推奨する Llama 3.2 では、私たちの3つの要約はどれも送信準備ができていませんでした。"
+    },
+    "alt:granola:app:anarlog.rev.bad[2]": {
+      "h": "f7ddda37873c",
+      "t": "**無料の環境は空で戻ってくることがあります。** Ollama の Qwen 3.5 4B は3回の試行で要約を返しませんでした。テキストが Ollama の標準の長さ制限で切り取られたためです。OLLAMA_CONTEXT_LENGTH 設定を 16384 に上げたところ、3回すべてで要約が得られました。それぞれすべての作業について正しい担当者と、作った詳細が少し含まれていました。"
+    },
+    "alt:granola:app:anarlog.rev.bad[3]": {
+      "h": "3b918293a1ea",
+      "t": "**無料のプライベート要約には少々のセットアップが必要です。** Ollama などの2つ目のプログラムをインストールするか、自分の AI アカウントを使います。ホステッド AI には月 $14 の Pro が必要です。"
+    },
+    "alt:granola:app:anarlog.rev.bad[4]": {
+      "h": "2c1c696e3e96",
+      "t": "**検索は私たちのメモとトランスクリプトの単語を取りこぼしました。** タイトルでは会議を見つけましたが、「gift card」や「logo」では何も見つかりませんでした。"
+    },
+    "alt:granola:app:anarlog.rev.bad[5]": {
+      "h": "0cd82d4d7200",
+      "t": "**Windows と Linux はまだベータです。** 自分のコンピューターでのライブ文字起こしには Apple silicon Mac が必要です。"
+    },
+    "alt:granola:app:anarlog.rev.q[0].text": {
+      "h": "f5627efa6bbb",
+      "t": "手動メモと AI トランスクリプトの両方を使って1つの要約を生成する使い方が好きです"
+    },
+    "alt:granola:app:anarlog.rev.q[0].source": {
+      "h": "38e6a83fc544",
+      "t": "GitHub、November 2025、以前のバージョンについて"
+    },
+    "alt:granola:app:anarlog.rev.qa[0].q": {
+      "h": "40a89bd75016",
+      "t": "Anarlog で無料なのは何ですか？"
+    },
+    "alt:granola:app:anarlog.rev.qa[0].a": {
+      "h": "3ebd69b7d2e0",
+      "t": "**録音、メモ、そして自分で設定する AI です。** Pro は月 $14 または年 $140 で、ホステッド AI、同期、共有、Google と Outlook のカレンダーが追加されます。"
+    },
+    "alt:granola:app:anarlog.rev.qa[0].sources[0]": {
+      "h": "01a3462948db",
+      "t": "Anarlog のヘルプページ"
+    },
+    "alt:granola:app:anarlog.rev.qa[0].sources[1]": {
+      "h": "f954a62419a0",
+      "t": "Anarlog のカレンダーガイド"
+    },
+    "alt:granola:app:meetily.intro": {
+      "h": "cfe35780629e",
+      "t": "Meetily は自分のコンピューターでコールを文字起こしして要約し、AI モデルを選べます。**主にプライベートなトランスクリプトと要約が欲しい人に適しています。**"
+    },
+    "alt:granola:app:meetily.slides[0].alt": {
+      "h": "77687f04fb9c",
+      "t": "トランスクリプトの横にある作ったコールに対する Meetily の要約です。表では John に January 15 までに予約フォームを、Sam に January 12 までに写真ライセンスを、Priya に January 14 までにローンチメールを割り当てています"
+    },
+    "alt:granola:app:meetily.slides[0].caption": {
+      "h": "617423caa4aa",
+      "t": "表は正しいです。最初の文はウェブサイトを誤って Cedar チームに渡しています。"
+    },
+    "alt:granola:app:meetily.slides[1].alt": {
+      "h": "45005ee4460a",
+      "t": "行ごとに埋められていくトランスクリプトとともに、録音中の Meetily です"
+    },
+    "alt:granola:app:meetily.slides[1].caption": {
+      "h": "9b3621036814",
+      "t": "各行には時刻がありますが、名前はありません。"
+    },
+    "alt:granola:app:meetily.rev.intro": {
+      "h": "f8eb08483d31",
+      "t": "Meetily は、2回の訂正の後でも、作ったコールの3つの録音すべてで**すべての作業と最終期限を正しく得ました**。共有する前に要約を読んでください。各要約とも誰も言っていないことを追加していたためです。"
+    },
+    "alt:granola:app:meetily.rev.good[0]": {
+      "h": "7ed4c557bc41",
+      "t": "**アカウントも2つ目のプログラムも不要です。** Meetily には要約モデルを実行する独自の方法があり、Ollama、Claude なども使えます。"
+    },
+    "alt:granola:app:meetily.rev.good[1]": {
+      "h": "10bf5b7633f9",
+      "t": "**計画が変わっても追従しました。** 最初の要約は、作ったコールを与えた4回すべてで、すべての作業と最終期限が正しかったです。その横に挙げられるコールの時刻は、より古い日付を指すことがあります。"
+    },
+    "alt:granola:app:meetily.rev.bad[0]": {
+      "h": "01fec6bafec2",
+      "t": "**誰が話したかは分かりません**し、聞き間違えた単語を直す方法も見つかりませんでした。話者名は Meetily Pro の一部であり、年払いでユーザー1人あたり月 $10 です。"
+    },
+    "alt:granola:app:meetily.rev.bad[1]": {
+      "h": "f725c1b08d3a",
+      "t": "**コール用のメモ帳はありません。** 要約を作る前にコンテキストを追加できますが、録音中にタイプできる場所はありませんでした。後で追加したメモは3つの要約のどれにも入りませんでしたし、再起動後はボックスが空でした。"
+    },
+    "alt:granola:app:meetily.rev.bad[2]": {
+      "h": "86e21384bdad",
+      "t": "**2つ目の要約は1つ目より悪くなります。** 求めたものは私たちの編集を置き換え、Priya の期限を Thursday から Tuesday にずらしました。"
+    },
+    "alt:granola:app:meetily.rev.bad[3]": {
+      "h": "48ba39988ede",
+      "t": "**誰も言っていないことを追加します。** その4つの要約はそれぞれそうしました。2つはウェブサイトが別のチームに渡されると述べていましたが、チームを移動していたのは Maya でした。"
+    },
+    "alt:granola:app:meetily.rev.q[0].text": {
+      "h": "f129442552ad",
+      "t": "ここで直接編集できないことが障害になっています"
+    },
+    "alt:granola:app:meetily.rev.q[0].source": {
+      "h": "900754ef3dcd",
+      "t": "GitHub での機能リクエスト、March 2026"
+    },
+    "alt:granola:app:meetily.rev.qa[0].q": {
+      "h": "c3f7f14b6330",
+      "t": "Meetily Pro は同じオープンソースアプリですか？"
+    },
+    "alt:granola:app:meetily.rev.qa[0].a": {
+      "h": "143b234b984a",
+      "t": "**いいえ、別の有料製品です。** 無料の Community Edition は MIT ライセンスのオープンソースです。Pro は話者名、ファイルエクスポート、自動会議検出を追加します。"
+    },
+    "alt:granola:app:meetily.rev.qa[0].sources[0]": {
+      "h": "8b87b1f51f97",
+      "t": "Meetily のプラン"
+    },
+    "alt:granola:out:meetily.action": {
+      "h": "cb76bd793757",
+      "t": "Meetily を訪問"
+    },
+    "alt:granola:out:yogurt.action": {
+      "h": "4af263c87cba",
+      "t": "Yogurt を訪問"
+    },
+    "alt:granola:out:anarlog.action": {
+      "h": "fbf6888e9cec",
+      "t": "Anarlog を訪問"
+    },
+    "alt:granola:compat.heading": {
+      "h": "934e485d7226",
+      "t": "Granola のメモを持ち込めますか？"
+    },
+    "alt:granola:compat.body": {
+      "h": "64325b003309",
+      "t": "**Granola のエクスポートには 30 日より古いメモも含まれます**。無料プランでも同様です。削除済みのメモと、要約がない会議は除外されます。"
+    },
+    "alt:granola:compat.evidence": {
+      "h": "b649dff9140b",
+      "t": "Granola からエクスポートする方法"
+    },
+    "alt:granola:compat.table.takeaway": {
+      "h": "86c2d1958ad5",
+      "t": "**アカウントを削除する前に** Granola にエクスポートを求めてください。"
+    },
+    "alt:granola:compat.table.caption": {
+      "h": "c361c65bc07f",
+      "t": "Granola ライブラリの移行は試していません。実際の会議を含む Granola アカウントが必要なためです。"
+    },
+    "alt:granola:compat.table.col[0]": {
+      "h": "2f1880d34b1c",
+      "t": "Granola メモの持ち込み"
+    },
+    "alt:granola:compat.table.col[1]": {
+      "h": "7470bd3bc2ab",
+      "t": "方法"
+    },
+    "alt:granola:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "期待できること"
+    },
+    "alt:granola:compat.table.row[0].c[0]": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    },
+    "alt:granola:compat.table.row[0].c[1]": {
+      "h": "68762f66f10c",
+      "t": "Granola の CSV ファイルまたは直接接続"
+    },
+    "alt:granola:compat.table.row[0].c[2]": {
+      "h": "f800bfb81e36",
+      "t": "CSV はどの Granola プランでも動作します。Yogurt は December 2026 に、直接インポートで古い会議を取りこぼすバグを修正しました。まずアップデートし、その後に会議数を数えてください。"
+    },
+    "alt:granola:compat.table.row[1].c[0]": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    },
+    "alt:granola:compat.table.row[1].c[1]": {
+      "h": "c40db27337b2",
+      "t": "Granola のエクスポートファイル"
+    },
+    "alt:granola:compat.table.row[1].c[2]": {
+      "h": "cb43ee24877a",
+      "t": "Anarlog によれば、ファイルに含まれていればタイトル、日付、メモ、要約、トランスクリプト、話者を保持します。"
+    },
+    "alt:granola:compat.table.row[2].c[0]": {
+      "h": "66d2c65a4ede",
+      "t": "見つかりませんでした"
+    },
+    "alt:granola:compat.table.row[2].c[1]": {
+      "h": "c65b8d89a515",
+      "t": "古いメモのインポートなし"
+    },
+    "alt:granola:compat.table.row[2].c[2]": {
+      "h": "e21edec422f4",
+      "t": "音声ファイルはインポートできますが、Granola は音声を保存しません。"
+    },
+    "alt:granola:cred[0].text": {
+      "h": "0d837910441a",
+      "t": "Meetily の画像。Dec 2026 の、作ったコールを使った私たちの Linux テストです。"
+    },
+    "alt:granola:cred[1].text": {
+      "h": "5f9ce41f0b34",
+      "t": "Yogurt の画像。Dec 2026 の、作ったコールを使った私たちの Linux テストです。"
+    },
+    "alt:granola:cred[2].text": {
+      "h": "c2670b9be23f",
+      "t": "Anarlog の画像。Dec 2026 の、作ったコールを使った私たちの Linux テストです。"
+    },
+    "orig:granola:plans": {
+      "h": "2403a6e84eb4",
+      "t": "Granola Basic は無料で、直近 30 日の会議を表示します。Business はユーザー1人あたり月 $14 で、履歴全体とより多くの連携を追加します。Enterprise は $35 からです。US 価格、December 26, 2026 確認。"
+    },
+    "orig:granola:guideLink": {
+      "h": "faaa76b42746",
+      "t": "無料の Granola 代替品を見る"
+    },
+    "orig:granola:ifLink": {
+      "h": "54c0011f53ad",
+      "t": "Granola をそのサイトで見る"
+    },
+    "cmp:granola:gridIntro": {
+      "h": "94b2b08cbe9b",
+      "t": "**無料アプリ3つすべてが、自分のコンピューターで要約を作成できます**。Granola にはできません。スマートフォンでメモを取る場合や、タイプした内容を中心に要約を作りたい場合は、Granola が依然として優れています。"
+    },
+    "cmp:granola:takeaway": {
+      "h": "3028352af060",
+      "t": "**主に誰がいつまでに何をするかを知りたいなら、Meetily から始めてください。** 最初の要約では毎回、すべての作業と期限が正しく、アカウントも2つ目のプログラムも不要です。誰も言っていない詳細も追加していたため、送信前に最後まで読んでください。\n\n**誰が何を言ったかを見たいなら Yogurt を選んでください**。古い録音をアップロードしたり、Granola の履歴を持ち込んだりできます。機能が多いため最高の評価を得ています。評価は各アプリが私たちのコールにどれだけ従えたかを数えていないため、名前と日付をトランスクリプトと照合してください。\n\n**すでに自分の AI を動かしていて、トランスクリプトを自分で修正したいなら Anarlog を選んでください。**\n\n**スマートフォンでメモを取ったり、チームと共有したりするなら Granola を使い続けてください。** この3つには、インストールが同じほど簡単なスマートフォンアプリはありません。"
+    },
+    "cmp:granola:method": {
+      "h": "a914b3722dff",
+      "t": "Maya と Jon という2人の短いプロジェクトコールをでっち上げ、コンピューター音声で再生しました。Jon が期限をずらし、Maya が Sam に作業を渡すため、アプリは2つの変更に従う必要があります。\n\nLinux では、Meetily 0.5.1、Anarlog 2.0.22、Yogurt 0.3.126 がそれぞれ、インターネットを切断してコールを3回ライブ録音しました。私たちは Yogurt の開発者公式 Linux AppImage を実行しました。Meetily は要約を Qwen 3.5 4B で作成し、Yogurt は GPT-OSS 20B で作成しました。Anarlog ではトランスクリプトに Whisper Small を使い、要約には Ollama で2つのモデル、Llama 3.2 と Qwen 3.5 4B を試しました。Qwen にはより長いテキスト制限が必要であり、その試行前に3つのトランスクリプトのうち1つを修正していました。\n\nMac では、Meetily と Yogurt がそれぞれ異なる声で、同じコールのアップロード録音をメモに変換しました。Yogurt はファイルを Gemma 4 E4B で3回要約しました。これは1つのファイルであり、ライブコールではありません。その結果をランキングとして読まないでください。\n\nMeetily の Linux パッケージは私たちのマシンの別のプログラムと衝突したため、手作業で展開しました。\n\nDecember 26, 2026 に、開発者のドキュメント、公開コード、価格を読みました。私たちは Granola アカウントを使ったり、このコールを Granola に再生したりしていないため、Granola に関するすべては自社のページに基づきます。\n\n引用は GitHub のサポートリクエストから来ており、人々は主に問題について書いています。これらをレビューとして数えていません。"
+    },
+    "cmp:granola:row:no-bot.note": {
+      "h": "a270646782dc",
+      "t": "4つすべてがあなたのマイクとコンピューターの音声を聞くため、コールに追加の人は現れません。録音する前に相手に伝えてください。"
+    },
+    "cmp:granola:row:typed-notes.note": {
+      "h": "b7fe8dd76bc9",
+      "t": "Granola は、メモを中心に要約を作成すると述べています。Anarlog と Yogurt はタイプできる場所を提供し、どちらも私たちのリマインダーを単語ごとに保持しました。Linux における Yogurt の3つの最初の要約はどれもそれに言及せず、Anarlog は2つのモデルのそれぞれで3回に1回言及しました。Meetily はコール後に追加のコンテキストを受け取りますが、3回すべてでそれを除外しました。"
+    },
+    "cmp:granola:row:speakers.note": {
+      "h": "a6bedbb3c8f8",
+      "t": "Granola と Yogurt は Zoom、Teams、Google Meet から名前を取り込めます。それ以外の場合、Granola は Me と Them を表示し、Yogurt は相手側を Them と印します。Linux では Anarlog が2人の話者を You と Speaker 1 と印し、名前を付けることができます。Meetily ではこれは有料の Pro の一部です。"
+    },
+    "cmp:granola:row:local-summary.note": {
+      "h": "f577ae2990f3",
+      "t": "Meetily と Yogurt は、代わりに書くモデルをダウンロードします。Anarlog では Ollama や LM Studio などの別プログラムを設定するか、対応する Mac で Apple Intelligence を使います。Granola の要約はオンラインで作成されます。"
+    },
+    "cmp:granola:row:fix-transcript.note": {
+      "h": "f5d630d2e94f",
+      "t": "Anarlog では、録音を停止してトランスクリプトの上の鉛筆アイコンを選んでください。私たちの修正と Jon の名前は再起動後も残っていました。Yogurt や Meetily でこれを行う方法は見つかりませんでした。ユーザーたちは March 2026 からそれを求めています。Granola のヘルプページにはトランスクリプトの一部をコピーまたは削除できると書かれていますが、単語を変更することについては言及していません。"
+    },
+    "cmp:granola:row:edit-summary.note": {
+      "h": "7b3ce234f162",
+      "t": "新しい要約を求める前に、手作業で変更したものをコピーしてください。無料アプリの3つすべてで、新しい要約は私たちの編集を置き換えました。Yogurt は先に警告します。"
+    },
+    "cmp:granola:row:search.note": {
+      "h": "7e3cb09a054e",
+      "t": "Granola の無料プランは直近 30 日のみを表示します。Meetily と Yogurt はどちらも、コールのフレーズで3つの会議すべてを見つけ、Yogurt はタイプしたメモも見つけました。Linux では Anarlog はタイトルで会議を見つけましたが、それらの単語では見つかりませんでした。"
+    },
+    "cmp:granola:row:export.note": {
+      "h": "a4857824e8fb",
+      "t": "Anarlog は PDF、テキスト、Markdown、Org ファイルを保存します。Yogurt は Markdown を保存します。私たちはそれぞれから、メモ、要約、トランスクリプトを含む Markdown ファイルを1つ保存しました。Granola は履歴全体を含む CSV を1つメールします。無料の Meetily ではテキストをコピーします。ファイルエクスポートは Pro の一部です。"
+    },
+    "cmp:granola:row:keep-audio.note": {
+      "h": "3f84244a8901",
+      "t": "Granola は音声を保存しません。無料アプリ3つすべてが、最初は音声をコンピューターに保持します。Yogurt ではそれをオフにでき、Anarlog では保持期間を選べます。"
+    },
+    "cmp:granola:row:import-audio.note": {
+      "h": "5ca6b236f9ad",
+      "t": "Yogurt は MP3、M4A、WAV ファイルを取り込みます。Anarlog は他にもいくつかと、できあがったトランスクリプトも取り込みます。Meetily のインポートはベータです。Mac では、Meetily と Yogurt がそれぞれ短い WAV をマイクアクセスなしでトランスクリプトに変換しました。Anarlog のインポートはテストできていません。"
+    },
+    "cmp:granola:row:import-granola.note": {
+      "h": "7bca75866415",
+      "t": "Yogurt はどのプランでも Granola がメールする CSV を読みます。Anarlog はインポート元アプリの中に Granola を挙げています。Meetily に Granola インポートは見つからず、他の2つは試していません。"
+    },
+    "cmp:granola:row:offline.note": {
+      "h": "56b6971630ee",
+      "t": "まずモデルをダウンロードしてください。Anarlog ではトランスクリプトと要約の両方について自分のコンピューター上のモデルを選んでください。一方だけを設定しても、もう一方はオンラインに送られるためです。"
+    },
+    "cmp:granola:row:calendar.note": {
+      "h": "4c764e0c5230",
+      "t": "Yogurt は Mac のカレンダーを読むか、Windows と Linux ではプライベートなカレンダーリンクを読みます。Anarlog は Mac で Apple Calendar を無料で読みます。Google と Outlook には Pro が必要です。Meetily はこれを Pro に近日提供と挙げています。"
+    },
+    "cmp:granola:row:share.note": {
+      "h": "1607980c7d14",
+      "t": "Yogurt はメモをアップロード前に暗号化し、リンクは最長 30 日間有効です。リンクを持つ人は誰でも読めます。Anarlog には Pro が必要です。無料の Meetily に共有リンクは見つかりませんでした。"
+    },
+    "cmp:granola:row:phone.note": {
+      "h": "30d23c39f617",
+      "t": "Granola には iPhone と Android アプリがあります。Yogurt の iPhone アプリは App Store にないため、Xcode を使って Mac からインストールします。Anarlog のコードにはスマートフォンアプリが含まれていますが、そのダウンロードガイドはコンピューターのみを対象としています。"
+    },
+    "cmp:granola:row:linux.note": {
+      "h": "f6a5a3c27d0b",
+      "t": "Granola のデスクトップアプリは Mac と Windows 向けです。Anarlog の Linux 版と Windows 版はベータです。"
+    },
+    "cmp:granola:fb[0].miss": {
+      "h": "f4bb7bbf05dd",
+      "t": "**アプリ内でトランスクリプトを修正すること。** 聞き間違えた名前が要約に入らないように、1人が求めました。"
+    },
+    "cmp:granola:fb[1].love": {
+      "h": "13029ff55be5",
+      "t": "**クラウドサービスに行かないプライベートなメモ。** 1人がその理由で選びましたが、はるかに優れた Mandarin も求めていました。"
+    },
+    "cmp:granola:fb[1].miss": {
+      "h": "69b6e7fe6371",
+      "t": "**グループコールでの名前。** 相手側に複数の人がいる場合、1人のユーザーはトランスクリプトがコンテキストを失うと述べました。"
+    },
+    "cmp:granola:fb[2].love": {
+      "h": "6392a6ef109c",
+      "t": "**自分のメモが要約を形作ります。** 重要なものを見逃す AI 要約に対して役立つと、1人が述べました。その人は Hyprnote と呼ばれていた以前のバージョンを使っていました。"
+    },
+    "cmp:granola:qa[0][0]": {
+      "h": "54838218be95",
+      "t": "Granola の支払いを止めたらメモを失いますか？"
+    },
+    "cmp:granola:qa[0][1]": {
+      "h": "5f8b246bd3e7",
+      "t": "**いいえ。ただし古いメモはアプリでは見られません。** 無料プランは直近 30 日を表示し、残りは見えないようにします。\n\nすべてエクスポートできます。Granola は履歴全体を含む CSV をメールし、通常は数時間以内です。"
+    },
+    "cmp:granola:qa[0][2]": {
+      "h": "b60111ea6066",
+      "t": "Granola からメモをエクスポートする"
+    },
+    "cmp:granola:qa[1][0]": {
+      "h": "4aa0a966eb81",
+      "t": "Granola は私の会議で AI をトレーニングしますか？"
+    },
+    "cmp:granola:qa[1][1]": {
+      "h": "df6bbf6f37ed",
+      "t": "**無料プランと Business プランでは、Settings でオプトアウトしない限り、匿名化されたデータを使って自社サービスを改善することがあります**。他社のモデルがあなたのデータでトレーニングされることは決してないと Granola は述べています。"
+    },
+    "cmp:granola:qa[1][2]": {
+      "h": "6c425acd595e",
+      "t": "Granola におけるモデルとトレーニング"
+    },
+    "cmp:granola:qa[2][0]": {
+      "h": "fc1e72cddcc8",
+      "t": "これらのアプリは Zoom、Teams、Google Meet で動作しますか？"
+    },
+    "cmp:granola:qa[2][1]": {
+      "h": "ff918e403720",
+      "t": "**動作するはずです。コンピューターの音声を録音し、コールには参加しないためです。** Yogurt は3つすべてで話者に名前も付けられると述べています。\n\n私たちはコールをコンピューターで再生しました。ライブの Zoom、Teams、Meet コールは試していません。"
+    },
+    "cmp:granola:qa[2][2]": {
+      "h": "000298e942d6",
+      "t": "Yogurt がコールを録音する方法"
+    },
+    "cmp:granola:qa[3][0]": {
+      "h": "8a8287d31374",
+      "t": "無料アプリは私の会議をコンピューターに留めますか？"
+    },
+    "cmp:granola:qa[3][1]": {
+      "h": "c20790405876",
+      "t": "**はい、コンピューター上の AI が要約も作成する場合です。** Meetily と Yogurt はそれを設定してくれます。Anarlog では、トランスクリプトと要約の両方についてコンピューター上のモデルを選んでください。\n\nMeetily でオンライン AI を選ぶと、音声ではなくトランスクリプトのテキストが送られます。"
+    },
+    "cmp:granola:qa[3][2]": {
+      "h": "4d1f187e1cca",
+      "t": "Meetily がコンピューターに保持するもの"
+    },
+    "cmp:granola:qa[4][0]": {
+      "h": "38f4068a6605",
+      "t": "録音していることを相手に伝えなければなりませんか？"
+    },
+    "cmp:granola:qa[4][1]": {
+      "h": "7e79b29667d5",
+      "t": "**毎回伝えてください。** これらのアプリはどれもコールに現れないため、言わなければ誰にも分かりません。地域によっては、すべての人の同意を法律で求めます。"
+    },
+    "cmp:granola:qa[4][2]": {
+      "h": "a3f628fee1dc",
+      "t": "録音に関する Yogurt のアドバイス"
+    },
+    "gr:alternatives/granola:Granola:Performance.s": {
+      "h": "6764d8c51f2c",
+      "t": "テストコールを Granola に再生しなかったため、それを要約するのにどれくらい時間がかかるかは言えません。"
+    },
+    "gr:alternatives/granola:Granola:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "まだテストできません"
+    },
+    "gr:alternatives/granola:Granola:User feedback.s": {
+      "h": "e5a7f3cc8c1d",
+      "t": "Granola に関する一人称の意見はまだ数えていません。"
+    },
+    "gr:alternatives/granola:Granola:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "報告が少なすぎます"
+    },
+    "gr:alternatives/granola:Granola:Development.s": {
+      "h": "84f61169a09a",
+      "t": "Granola のアップデートページはアプリのすべてのリリースではなく新しい機能を発表するため、その月数は数えられません。"
+    },
+    "gr:alternatives/granola:Granola:Development.st": {
+      "h": "987258b91c64",
+      "t": "日付付きリリースなし"
+    },
+    "gr:alternatives/granola:Meetily:Compatibility.s": {
+      "h": "8fec73b50ce1",
+      "t": "Meetily には、見つけられた範囲では古い Granola メモを持ち込む方法がありません。"
+    },
+    "gr:alternatives/granola:Meetily:Compatibility.st": {
+      "h": "6cd49c0652e4",
+      "t": "まだテストできません"
+    },
+    "gr:alternatives/granola:Meetily:Performance.s": {
+      "h": "98fdef283e61",
+      "t": "私たちは各アプリが書いたものだけを確認しました。アプリは異なる AI モデルを使っていたため、その時間ではアプリ自体を比較できません。"
+    },
+    "gr:alternatives/granola:Meetily:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    },
+    "gr:alternatives/granola:Meetily:User feedback.s": {
+      "h": "e2360dd79991",
+      "t": "Meetily に関する一人称の意見は 10 件未満しか見つからず、評価するには少なすぎます。"
+    },
+    "gr:alternatives/granola:Meetily:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "報告が少なすぎます"
+    },
+    "gr:alternatives/granola:Anarlog:Compatibility.s": {
+      "h": "c361c65bc07f",
+      "t": "Granola ライブラリの移行は試していません。実際の会議を含む Granola アカウントが必要なためです。"
+    },
+    "gr:alternatives/granola:Anarlog:Compatibility.st": {
+      "h": "6cd49c0652e4",
+      "t": "まだテストできません"
+    },
+    "gr:alternatives/granola:Anarlog:Performance.s": {
+      "h": "98fdef283e61",
+      "t": "私たちは各アプリが書いたものだけを確認しました。アプリは異なる AI モデルを使っていたため、その時間ではアプリ自体を比較できません。"
+    },
+    "gr:alternatives/granola:Anarlog:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    },
+    "gr:alternatives/granola:Anarlog:User feedback.s": {
+      "h": "c7fa4b23f037",
+      "t": "Anarlog に関する一人称の意見は 10 件未満しか見つからず、評価するには少なすぎます。"
+    },
+    "gr:alternatives/granola:Anarlog:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "報告が少なすぎます"
+    },
+    "gr:alternatives/granola:Yogurt:Compatibility.s": {
+      "h": "c361c65bc07f",
+      "t": "Granola ライブラリの移行は試していません。実際の会議を含む Granola アカウントが必要なためです。"
+    },
+    "gr:alternatives/granola:Yogurt:Compatibility.st": {
+      "h": "6cd49c0652e4",
+      "t": "まだテストできません"
+    },
+    "gr:alternatives/granola:Yogurt:Performance.s": {
+      "h": "98fdef283e61",
+      "t": "私たちは各アプリが書いたものだけを確認しました。アプリは異なる AI モデルを使っていたため、その時間ではアプリ自体を比較できません。"
+    },
+    "gr:alternatives/granola:Yogurt:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    },
+    "gr:alternatives/granola:Yogurt:User feedback.s": {
+      "h": "b736417d12c8",
+      "t": "Yogurt に関する一人称の意見は 10 件未満しか見つからず、評価するには少なすぎます。"
+    },
+    "gr:alternatives/granola:Yogurt:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "報告が少なすぎます"
+    }
+  }
+}

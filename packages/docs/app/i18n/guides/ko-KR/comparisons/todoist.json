@@ -161,12 +161,12 @@
       "t": "Linux app store, 2026"
     },
     "alt:todoist:app:super-productivity.rev.q[1].text": {
-      "h": "5334d4ef9eea",
-      "t": "집중 모드에서 앱을 최소화하면 충돌하고 숨겨집니다."
+      "h": "9b44e62bc7b5",
+      "t": "지난 2개월 동안 #opensource #productivity 앱 \"Super Productivity\"를 사용해 왔는데 정말 추천할 만합니다."
     },
     "alt:todoist:app:super-productivity.rev.q[1].source": {
-      "h": "f8d8d3ab1734",
-      "t": "Linux app store, 2026"
+      "h": "728c73559467",
+      "t": "Bluesky, 2026년 2월"
     },
     "alt:todoist:app:super-productivity.rev.qa[0].q": {
       "h": "22b0fdfdfe0e",
@@ -265,12 +265,12 @@
       "t": "Hacker News, 2026"
     },
     "alt:todoist:app:vikunja.rev.q[1].text": {
-      "h": "6ee2a50ca77c",
-      "t": "저도 로컬로 Vikunja를 쓰고 있지만 UX가 정말 최선이 아니고 키보드로 움직이지 않아 조금 아쉽습니다."
+      "h": "0d4a57e05219",
+      "t": "하지만 웹 인터페이스는 기본적인 작업을 하는 데도 클릭을 여러 번 해야 하는 경우가 많습니다. 일반적인 키보드 단축키(닫기 ESC, 저장 CTRL+ENTER 등)가 모든 곳에서 작동하지 않습니다."
     },
     "alt:todoist:app:vikunja.rev.q[1].source": {
-      "h": "c129f189b2ed",
-      "t": "Hacker News, 2025"
+      "h": "da41a55ad764",
+      "t": "Mastodon, 2026"
     },
     "alt:todoist:app:vikunja.rev.qa[0].q": {
       "h": "9421405cb25c",
@@ -597,12 +597,12 @@
       "t": "시험하지 않음"
     },
     "gr:alternatives/todoist:Todoist:Performance.s": {
-      "h": "1c18172652ba",
-      "t": "목록에 작업 300개가 있을 때, 세 앱 모두 보통 각 작업을 1초도 안 돼서 끝냈습니다. 테스트에서 공정하게 비교하기에는 너무 빨라서 속도 등급은 없습니다."
+      "h": "d2d50403fdc6",
+      "t": "Todoist는 프로젝트당 미완료 작업을 300개로 제한하므로 동일한 3,000개 작업으로 테스트할 수 없었습니다."
     },
     "gr:alternatives/todoist:Todoist:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "등급 미정"
+      "h": "51e3a01219f2",
+      "t": "테스트되지 않음"
     },
     "gr:alternatives/todoist:Vikunja:Compatibility.s": {
       "h": "3e7c09e68f08",
@@ -641,12 +641,68 @@
       "t": "Hacker News, 2026"
     },
     "cmp:todoist:fb[2].q[1].text": {
-      "h": "6ee2a50ca77c",
-      "t": "저도 Vikunja를 로컬에서 개인적으로 쓰고 있는데, 사용 경험이 그리 좋지 않고 키보드 중심으로 조작할 수 없어서 조금 아쉽습니다."
+      "h": "0d4a57e05219",
+      "t": "하지만 웹 인터페이스는 기본적인 작업을 하는 데도 클릭을 여러 번 해야 하는 경우가 많습니다. 일반적인 키보드 단축키(닫기 ESC, 저장 CTRL+ENTER 등)가 모든 곳에서 작동하지 않습니다."
     },
     "cmp:todoist:fb[2].q[1].source": {
-      "h": "c129f189b2ed",
-      "t": "Hacker News, 2025"
+      "h": "da41a55ad764",
+      "t": "Mastodon, 2026"
+    },
+    "alt:todoist:app:super-productivity.rev.q[2].text": {
+      "h": "5334d4ef9eea",
+      "t": "집중 모드일 때 앱을 최소화하면 충돌하면서 숨겨집니다."
+    },
+    "alt:todoist:app:super-productivity.rev.q[2].source": {
+      "h": "f8d8d3ab1734",
+      "t": "Linux app store, 2026"
+    },
+    "orig:todoist:perf.summary": {
+      "h": "d2a9df8ac372",
+      "t": "**Super Productivity는 프로젝트를 1.2초 만에 열었고, Vikunja는 2.8초가 걸렸습니다.** 다시 불러오기는 Super Productivity에서 약 2초, Vikunja에서 2.8초가 걸렸습니다. 프로젝트가 열린 뒤 여덟 번의 검색은 두 앱 모두 총 약 1.8초가 걸렸습니다. Todoist는 프로젝트당 미완료 작업을 300개로 제한하므로 포함할 수 없었습니다."
+    },
+    "orig:todoist:perf.scope": {
+      "h": "d647cce2abdc",
+      "t": "3회 라운드 중앙값 · 2026년 12월 26일"
+    },
+    "orig:todoist:perf.method": {
+      "h": "c7e990d49189",
+      "t": "같은 Mac에서 Vikunja 서버를 실행한 상태로 헤드리스 Chrome에서 가상 작업 3,000개가 들어 있는 프로젝트를 열고 다시 불러온 뒤 그중 여덟 개를 검색했습니다. Super Productivity 20.3.2와 Vikunja 2.9.1을 사용했습니다. 먼저 실행하는 앱을 번갈아 바꾸며 3회 라운드를 진행했습니다. 각 검색은 마지막 키 입력부터 해당 작업이 나타나고 페이지가 응답할 때까지 시간을 측정했습니다. 여덟 번의 대기 시간을 모두 더했으며, 점수를 차감하기 전에 검색당 0.1초를 허용했습니다."
+    },
+    "orig:todoist:perf.limits": {
+      "h": "e18983bcc16b",
+      "t": "Vikunja는 한 번에 50개의 작업을 표시했습니다. Super Productivity는 3,000개 행을 모두 그렸습니다. 변경되지 않고 유지된 첫 번째 화면을 기준으로 삼았습니다. 제목을 읽을 수 있게 된 시점부터 계산하면 Vikunja는 70점 대신 59점을 받지만 여전히 C 등급입니다. 이 시간에는 앱 시작 시간이 제외되어 있으며, 원격 서버가 응답하는 데 얼마나 걸릴지는 반영하지 않습니다."
+    },
+    "orig:todoist:perf.evidence": {
+      "h": "dcae86c9ea2b",
+      "t": "작업 시간 측정 방식 및 모든 실행 기록"
+    },
+    "cmp:todoist:fb[1].q[2].text": {
+      "h": "9b44e62bc7b5",
+      "t": "지난 2개월 동안 #opensource #productivity 앱 \"Super Productivity\"를 사용해 왔는데 정말 추천할 만합니다."
+    },
+    "cmp:todoist:fb[1].q[2].source": {
+      "h": "728c73559467",
+      "t": "Bluesky, 2026년 2월"
+    },
+    "cmp:todoist:trial.scope": {
+      "h": "d647cce2abdc",
+      "t": "3회 라운드 중앙값 · 2026년 12월 26일"
+    },
+    "cmp:todoist:trial.summary": {
+      "h": "d2a9df8ac372",
+      "t": "**Super Productivity는 프로젝트를 1.2초 만에 열었고, Vikunja는 2.8초가 걸렸습니다.** 다시 불러오기는 Super Productivity에서 약 2초, Vikunja에서 2.8초가 걸렸습니다. 프로젝트가 열린 뒤 여덟 번의 검색은 두 앱 모두 총 약 1.8초가 걸렸습니다. Todoist는 프로젝트당 미완료 작업을 300개로 제한하므로 포함할 수 없었습니다."
+    },
+    "cmp:todoist:trial.method": {
+      "h": "3b5113428ef2",
+      "t": "같은 Mac에서 Vikunja 서버를 실행한 상태로 헤드리스 Chrome에서 가상 작업 3,000개가 들어 있는 프로젝트를 열고 다시 불러온 뒤 그중 여덟 개를 검색했습니다. Super Productivity 20.3.2와 Vikunja 2.9.1을 사용했습니다. 먼저 실행하는 앱을 번갈아 바꾸며 3회 라운드를 진행했습니다. 각 검색은 마지막 키 입력부터 해당 작업이 나타나고 페이지가 응답할 때까지 시간을 측정했습니다. 여덟 번의 대기 시간을 모두 더했으며, 점수를 차감하기 전에 검색당 0.1초를 허용했습니다. Vikunja는 한 번에 50개의 작업을 표시했습니다. Super Productivity는 3,000개 행을 모두 그렸습니다. 변경되지 않고 유지된 첫 번째 화면을 기준으로 삼았습니다. 제목을 읽을 수 있게 된 시점부터 계산하면 Vikunja는 70점 대신 59점을 받지만 여전히 C 등급입니다. 이 시간에는 앱 시작 시간이 제외되어 있으며, 원격 서버가 응답하는 데 얼마나 걸릴지는 반영하지 않습니다."
+    },
+    "cmp:todoist:trial.gn[Super Productivity]": {
+      "h": "9dfa0ed4353e",
+      "t": "같은 Mac에서 Vikunja 서버를 실행한 상태로 헤드리스 Chrome에서 가상 작업 3,000개가 들어 있는 프로젝트를 열고 다시 불러온 뒤 그중 여덟 개를 검색했습니다."
+    },
+    "cmp:todoist:trial.gn[Vikunja]": {
+      "h": "9dfa0ed4353e",
+      "t": "같은 Mac에서 Vikunja 서버를 실행한 상태로 헤드리스 Chrome에서 가상 작업 3,000개가 들어 있는 프로젝트를 열고 다시 불러온 뒤 그중 여덟 개를 검색했습니다."
     }
   }
 }
