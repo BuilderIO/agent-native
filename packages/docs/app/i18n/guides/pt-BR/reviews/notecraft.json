@@ -353,8 +353,8 @@
       "t": "Ainda não é possível testar"
     },
     "gr:reviews/notecraft:NoteCraft:Performance.s": {
-      "h": "4056fd6d012b",
-      "t": "Colamos uma anotação de 90.000 palavras no NoteCraft e no AFFiNE no Linux, mas ainda não encontramos três tarefas que possamos cronometrar de forma justa nos dois."
+      "h": "d0d1e73f7f79",
+      "t": "Colamos um guia de cerca de 176.000 palavras no NoteCraft em um Mac. Todo o texto apareceu, mas a página continuou no topo, então o cronômetro não conseguiu mostrar quando a colagem terminou."
     },
     "gr:reviews/notecraft:NoteCraft:Performance.st": {
       "h": "6cd49c0652e4",
