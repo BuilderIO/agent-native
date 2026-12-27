@@ -574,13 +574,13 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "gridcraft-unpivot-columns": {
     intro:
-      "**Turn a wide table into a list you can filter.** For example, turn January and February sales columns into rows with a month and an amount.",
+      "**Turn a wide table into a list you can filter.** With three months of figures for two regions, you get six rows, one for each region and month.",
     points: [
-      "You can keep a product name beside every amount and name the two new columns Month and Sales.",
-      "The list opens on a new sheet. One undo removes it and leaves the original intact.",
+      "You can rename the new columns from Attribute and Value to Month and Sales.",
+      "The original sheet stays intact. One Undo removes the new sheet.",
     ],
     howTo:
-      "Select the columns and choose Data → Unpivot Columns. Check which columns to keep as identifiers before you continue.",
+      "Select the April through June columns and choose Data → Unpivot Columns. Leave Region checked to keep it beside each amount.",
   },
   "jspaint-mirror-brush": {
     intro: "Draw **both wings of a butterfly** with one brush stroke.",
