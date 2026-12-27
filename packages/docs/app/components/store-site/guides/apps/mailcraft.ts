@@ -43,6 +43,7 @@ export const mailcraft: AppGuide = {
       source: "https://github.com/UCSLabs/mailcraft",
     },
   ],
+  hideOriginalGallery: true,
   headline: "Does MailCraft feel like Outlook?",
   body: "**MailCraft’s makers show a familiar view for anyone who used classic Outlook.** The Agent-Native version opens a sample mailbox in that layout, so you can try the arrangement.\n\nMail saved as .eml or .mbox files opens in it too.",
   result:
