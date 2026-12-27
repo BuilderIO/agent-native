@@ -12,8 +12,7 @@ export const soundcraft: AppGuide = {
   description:
     "SoundCraft is a free, open-source mixing studio for finishing a show from clean voices and music. Rescuing noisy recordings and shared team sessions are where Audition differs.",
   edition: "December 2026 · SoundCraft 0.21.0 · Get installs the web edition",
-  choice:
-    "A free, open-source mixing studio for people whose recordings are already clean",
+  choice: "A free Adobe Audition alternative for mixing voices and music",
   reason:
     "SoundCraft is for finishing a show: balancing voices, fading music under them and getting the whole thing to the right loudness.",
   window: {
