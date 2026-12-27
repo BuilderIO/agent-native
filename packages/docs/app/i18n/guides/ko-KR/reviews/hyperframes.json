@@ -399,6 +399,10 @@
     "gr:reviews/hyperframes:HyperFrames:Performance.st": {
       "h": "51e3a01219f2",
       "t": "테스트하지 않음"
+    },
+    "rev:hyperframes:note:keyframes": {
+      "h": "061fa94db4cd",
+      "t": "두 앱 모두 위치, 크기, 회전, 불투명도를 키프레임으로 설정할 수 있습니다."
     }
   }
 }

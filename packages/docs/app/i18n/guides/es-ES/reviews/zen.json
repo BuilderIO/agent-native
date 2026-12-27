@@ -57,8 +57,8 @@
       "t": "Zen agrupa las pestañas en espacios, como Arc. Zen indica que su importador omite las pestañas sin fijar y que los vídeos protegidos no se reproducen en la versión para Mac y Windows que analizamos."
     },
     "rev:zen:v.intro": {
-      "h": "99da0a8e877d",
-      "t": "**Zen es una buena opción si organizabas tu día en torno a los espacios de Arc.** Sus notas de versión y su código explican cómo importar carpetas y pestañas fijadas. No pudimos probar la importación.\n\nGuarda aparte los enlaces de las pestañas no fijadas y busca versiones para Firefox de tus extensiones de Chrome."
+      "h": "1f69c413e961",
+      "t": "**¿Puede Zen devolver la forma en que trabajabas en los espacios de Arc?** Sus notas de lanzamiento y su código describen cómo traer carpetas y pestañas fijadas. Nosotros no pudimos probar la importación.\n\nGuarda tus enlaces sin fijar por separado y busca versiones para Firefox de tus extensiones de Chrome."
     },
     "rev:zen:v.good[0]": {
       "h": "fc849e9abf32",

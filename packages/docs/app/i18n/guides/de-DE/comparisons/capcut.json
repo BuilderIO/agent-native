@@ -29,16 +29,16 @@
       "t": "**Beginnen Sie auf dem Smartphone mit einer Vorlage.** Ersetzen Sie die Fotos und Clips in einem vorhandenen Design durch Ihre eigenen."
     },
     "alt:capcut:orig.rev.good[1]": {
-      "h": "b2984304537a",
-      "t": "**Fügen Sie auf allen drei Plattformen Untertitel hinzu.** CapCut dokumentiert automatische Untertitel auf Handys, Computern und im Web. Desktop- und Web-Nutzer können auch eine Untertiteldatei importieren."
+      "h": "4f4b42cf2ac9",
+      "t": "**Fügen Sie Untertitel überall dort hinzu, wo Sie bearbeiten.** CapCut bietet automatische Untertitel auf Smartphones, Computern und im Web. Auf dem Desktop und im Web können Sie auch eine Untertiteldatei importieren."
     },
     "alt:capcut:orig.rev.bad[0]": {
-      "h": "b0e79e5be345",
-      "t": "**Ein einzelner Pro-Effekt kann den Export blockieren.** CapCut zufolge können Sie kostenpflichtige Tools beim Bearbeiten ausprobieren, müssen sie aber vor dem Export entfernen oder ersetzen oder ein Upgrade durchführen. Für manche automatischen Untertiteloptionen ist ebenfalls Pro erforderlich."
+      "h": "156b391e12ae",
+      "t": "**Schon ein einzelner Pro-Effekt kann den Export aufhalten.** Sie können kostenpflichtige Werkzeuge beim Bearbeiten ausprobieren, müssen sie aber vor dem Export entfernen oder ersetzen oder ein Upgrade durchführen. Einige Optionen für automatische Untertitel erfordern ebenfalls Pro."
     },
     "alt:capcut:orig.rev.bad[1]": {
-      "h": "a59915c47625",
-      "t": "**Die Desktop-Galerie ist kleiner.** CapCut führt dort offizielle Vorlagen auf, während Community-Vorlagen in der Handy-App bleiben."
+      "h": "bbd3152b63a8",
+      "t": "**Die Desktop-Galerie ist kleiner.** Sie enthält die offiziellen Vorlagen von CapCut. Community-Vorlagen gibt es nur in der Smartphone-App."
     },
     "alt:capcut:orig.rev.q[0].text": {
       "h": "f0a39a9f37c4",
@@ -149,8 +149,8 @@
       "t": "European Space Agency"
     },
     "alt:capcut:app:concat.rev.intro": {
-      "h": "4822126054ae",
-      "t": "Concat eignet sich für kurze Videos mit Untertiteln, die Sie am Computer erstellen. Sie können die Wörter neben dem Bild korrigieren und als separate Untertiteldatei speichern."
+      "h": "4b25c169941e",
+      "t": "Concat eignet sich für **untertitelte Kurzvideos, die Sie am Computer erstellen**. Sie können die Wörter neben dem Bild korrigieren und als separate Untertiteldatei speichern."
     },
     "alt:capcut:app:concat.rev.good[0]": {
       "h": "0a60baf05064",
@@ -261,16 +261,16 @@
       "t": "European Space Agency"
     },
     "alt:capcut:app:kdenlive.rev.intro": {
-      "h": "f6a1c6ae3f63",
-      "t": "Kdenlive eignet sich für Interviews, bei denen sowohl die Farbe jeder Aufnahme als auch das Timing der Untertitel im selben Projekt geprüft werden kann. Ein Rezensent eines Linux-App-Stores hat darin sieben Jahre lang Dokumentarfilme erstellt."
+      "h": "cebaf860c058",
+      "t": "Kdenlive eignet sich für **Interviews, bei denen die Aufnahmen zusammenpassen und die Untertitel sorgfältig bearbeitet werden müssen**. Ein Rezensent in einem Linux-App-Store erstellt seit sieben Jahren Dokumentarfilme damit."
     },
     "alt:capcut:app:kdenlive.rev.good[0]": {
-      "h": "010879ea5e5e",
-      "t": "**Stimmen Sie die Farbe über Aufnahmen hinweg ab.** Farbräder sitzen neben den Scopes, sodass Helligkeit und Farbe zweier Aufnahmen verglichen werden können."
+      "h": "b3a8c24ecca2",
+      "t": "**Gleichen Sie die Farben zwischen Aufnahmen ab.** Farbräder befinden sich neben den Scopes. So können Sie Helligkeit und Farbe zweier Aufnahmen vergleichen."
     },
     "alt:capcut:app:kdenlive.rev.good[1]": {
-      "h": "53593af9e20d",
-      "t": "**Halten Sie Untertitel getrennt vom Bild.** Jeder Untertitel hat seinen eigenen Platz auf der Timeline, getrennt vom Bild, sodass Anfang und Ende einer Zeile gegen das Audio geprüft werden können."
+      "h": "fe3d612ad76c",
+      "t": "**Halten Sie Untertitel getrennt vom Bild.** Untertitel haben eine eigene Spur in der Timeline. So können Sie anhand des Tons prüfen, wo jede Zeile beginnt und endet."
     },
     "alt:capcut:app:kdenlive.rev.bad[0]": {
       "h": "8d54735a5f6c",
@@ -365,16 +365,16 @@
       "t": "European Space Agency"
     },
     "alt:capcut:app:shotcut.rev.intro": {
-      "h": "e71cc174ec63",
-      "t": "Shotcut deckt grundlegende Bearbeitungen auf älteren Computern ab. Ein Editor berichtete von guten Ergebnissen auf einem MacBook Pro von 2014."
+      "h": "13dc8854c551",
+      "t": "Shotcut eignet sich für **einfache Bearbeitungen auf älteren Computern**. Ein Editor berichtete von guten Ergebnissen auf einem MacBook Pro von 2014."
     },
     "alt:capcut:app:shotcut.rev.good[0]": {
       "h": "1b3b69037967",
       "t": "**Erstellen Sie Untertitel aus einer Aufnahme.** Sie laden ein Sprachmodell im Fenster „Speech to Text“ herunter. Wir haben es nicht ausprobiert."
     },
     "alt:capcut:app:shotcut.rev.good[1]": {
-      "h": "c9851616c829",
-      "t": "**Verwenden Sie die Einstellungen, die Ihnen gefallen, erneut.** Shotcut führt gespeicherte Layouts und Filter-Presets auf. Das Elements-Panel umfasst animierten Text, Übergänge und Grafiken."
+      "h": "5d697b05cb9d",
+      "t": "**Verwenden Sie Ihre bevorzugten Einstellungen wieder.** Sie können Layouts und Filtervoreinstellungen speichern. Das Elements-Bedienfeld enthält animierten Text, Übergänge und Grafiken."
     },
     "alt:capcut:app:shotcut.rev.bad[0]": {
       "h": "f755877b031f",
@@ -469,12 +469,12 @@
       "t": "European Space Agency"
     },
     "alt:capcut:app:filmcraft.rev.intro": {
-      "h": "642e851f5ca2",
-      "t": "Wenn Ihnen jemand einen Rohschnitt schickt, führt FilmCraft mehrere Möglichkeiten auf, ihn einzubringen. Die Entwickler bezeichnen es als Alpha, prüfen Sie also Clips, Titel und Übergänge, bevor Sie eine Bearbeitung übernehmen."
+      "h": "f3b575d55384",
+      "t": "FilmCraft eignet sich für **kurze Videos, die Sie selbst fertigstellen**. Die Entwickler bezeichnen es als Alpha-Version. Prüfen Sie daher einen vollständigen Export, bevor Sie sich darauf verlassen."
     },
     "alt:capcut:app:filmcraft.rev.good[0]": {
-      "h": "28c1451b9a06",
-      "t": "**Halten Sie Untertitel bearbeitbar.** Wir korrigierten einen importierten Untertitel und konnten ihn nach dem erneuten Öffnen des Projekts weiterhin bearbeiten. Sie können die Wörter ins Video einbrennen oder als separate Untertiteldatei speichern."
+      "h": "418425cbb7d7",
+      "t": "**Ziehen Sie entlang der Timeline, und das Bild folgt.** Von den vier Editoren, die wir gemessen haben, öffnete auch die Mac-App von FilmCraft ein Projekt am schnellsten und fügte Videomaterial am schnellsten hinzu. Wir haben die Webversion nicht gemessen. Get installiert"
     },
     "alt:capcut:app:filmcraft.rev.bad[0]": {
       "h": "f35933308875",
@@ -557,8 +557,8 @@
       "t": "Können Sie Ihre CapCut-Projekte mitnehmen?"
     },
     "alt:capcut:compat.body": {
-      "h": "ab36d1825aee",
-      "t": "Speichern Sie Ihre Untertitel separat. Wählen Sie beim Export in CapCut auf einem Computer SRT aus, falls es für Ihre automatisch erstellten Untertitel angeboten wird.\n\nBehalten Sie auch alle importierten Dateien. **Texteinblendungen und einige importierte Untertitel können fehlen.**\n\nPrüfen Sie die Lizenz, bevor Sie Musik aus CapCut wiederverwenden. Behalten Sie Ihre Originalclips und exportieren Sie ein Referenzvideo, damit Sie den neu erstellten Schnitt vergleichen können.\n\nWechsel von Kdenlive zu FilmCraft? FilmCraft öffnete eine Kdenlive-Timeline, bei der Schnitte und Medienverknüpfungen erhalten blieben.\n\nDie Titel waren leer, die Farbanpassungen fehlten und drei Übergänge wurden zu Überblendungen."
+      "h": "440b2972c418",
+      "t": "Speichern Sie Ihre Untertitel separat. Wählen Sie in CapCut auf einem Computer beim Export SRT aus, wenn diese Option für Ihre automatischen Untertitel angeboten wird.\n\nBehalten Sie auch alle importierten Dateien. **Texteinblendungen und einige importierte Untertitel können fehlen.**\n\nPrüfen Sie die Lizenz, bevor Sie Musik aus CapCut wiederverwenden. Bewahren Sie Ihre Originalclips auf und exportieren Sie ein Referenzvideo, damit Sie den neu erstellten Schnitt vergleichen können."
     },
     "alt:capcut:compat.evidence": {
       "h": "7f18f1a104d0",
@@ -569,8 +569,8 @@
       "t": "Behalten Sie das CapCut-Projekt, seine Clips und einen SRT-Export, bevor Sie eine Bearbeitung anderswo neu aufbauen."
     },
     "alt:capcut:compat.table.caption": {
-      "h": "35b70e8c696a",
-      "t": "Unser 18-sekündiger Schnitt war das einzige von uns getestete Projekt, das aus CapCut stammte. Das Linux-Beispiel wurde mit einem Skript erstellt und nie in CapCut geöffnet. Wir konnten keine 10 veröffentlichten Projekte mit ihren Originalmedien finden und haben diesen Import daher nicht bewertet. Verschlüsselte Projekte haben wir nicht getestet. Wir haben eine MP4-Datei mit separater Untertiteldatei ausprobiert."
+      "h": "8e6dea1ad3b7",
+      "t": "Nur eines der Projekte, die wir ausprobiert haben, stammte aus CapCut: ein 18-sekündiger Schnitt. Wir konnten keine 10 veröffentlichten Projekte mit ihrem ursprünglichen Medienmaterial finden, daher wurde dieser Import nicht bewertet. Verschlüsselte Projekte haben wir nicht getestet."
     },
     "alt:capcut:compat.table.col[0]": {
       "h": "51c727f293eb",
@@ -705,12 +705,12 @@
       "t": "**Concat kann Sprache in Untertitel umwandeln, die Sie auf Ihrem Gerät korrigieren können.** Bei FilmCraft müssen Sie die Wörter selbst bereitstellen, zum Beispiel in einer SRT-Datei. Wenn Sie mit Vorlagen starten, finden Sie die vollständige Galerie von CapCut auf Smartphones."
     },
     "cmp:capcut:takeaway": {
-      "h": "dee39d53b8d9",
-      "t": "Bleiben Sie bei CapCut, wenn Sie Schnitte auf einem iPhone beginnen oder Videos mit den Smartphone-Vorlagen erstellen. Keiner der vier kostenlosen Editoren bietet beides auf dem iPhone.\n\nPrüfen Sie vor dem Abschluss des Schnitts, ob Pro-Inhalte enthalten sind.\n\n**Wechseln Sie für kurze Videos mit Untertiteln zu Concat.** Die App wandelt Sprache auf Ihrem eigenen Gerät in gestaltete Titel um.\n\nTesten Sie zuerst einen kurzen Export, solange sich die App in der Beta befindet.\n\nWählen Sie Kdenlive für Interviews, bei denen Sie die Farben zwischen Aufnahmen angleichen und jeden Untertitel passend zum Audio timen möchten. Planen Sie Zeit ein, um sich mit den Bedienfeldern vertraut zu machen.\n\nFür automatische Untertitel wird außerdem Python benötigt.\n\nWählen Sie Shotcut für einfache Schnitte auf einem älteren Laptop. Einige Rezensenten berichten von guten Ergebnissen auf älterer Hardware.\n\nTesten Sie einen Clip mit den geplanten Effekten, bevor Sie sich auf ein ganzes Projekt festlegen.\n\nWählen Sie FilmCraft, wenn Sie das Layout von Premiere Pro kennen und kurze Videos erstellen. Verlassen Sie sich vorerst nicht auf die Übernahme von Timelines aus anderen Editoren.\n\nBei den aus Premiere exportierten Timelines fehlten die Clips. Titel verschwanden, wenn FilmCraft einen Schnitt als XML oder AAF speicherte."
+      "h": "d39098178f7a",
+      "t": "**Bleiben Sie bei CapCut, wenn Sie auf einem iPhone bearbeiten oder Videos mit den Smartphone-Vorlagen erstellen.** Prüfen Sie vor dem Fertigstellen des Schnitts, ob Pro-Elemente enthalten sind.\n\n**Wechseln Sie zu Concat für untertitelte Kurzvideos.** Die App wandelt Sprache auf Ihrem Gerät in gestaltete Titel um. Testen Sie zunächst einen kurzen Export, solange sich die App noch in der Beta-Phase befindet.\n\n**Wählen Sie Kdenlive für Interviews**, bei denen die Farben zwischen den Aufnahmen übereinstimmen müssen. Planen Sie Zeit ein, um die Bedienfelder kennenzulernen und Python einzurichten, wenn Sie automatische Untertitel verwenden möchten.\n\n**Wählen Sie Shotcut für einfache Bearbeitungen auf einem älteren Laptop.** Testen Sie einen Clip mit den Effekten, die Sie verwenden möchten, bevor Sie sich an ein ganzes Projekt machen.\n\n**Wählen Sie FilmCraft, wenn Sie das Layout von Premiere Pro kennen und kurze Videos erstellen.** Verlassen Sie sich vorerst nicht auf FilmCraft für Timelines aus anderen Editoren, da Clips und Titel fehlen können."
     },
     "cmp:capcut:method": {
-      "h": "1ad55e565523",
-      "t": "Für diesen Vergleich haben wir die Dokumentation und Nutzerberichte zu CapCut herangezogen. Die CapCut-Bilder stammen von CapCut selbst, von der Mac-App-Store-Seite.\n\nWir haben die Überschriften herausgeschnitten und nicht mit der aktuellen Version abgeglichen. Auf einem Mac haben wir dieselben drei Projekte in Concat 0.2.14, Kdenlive 26.12, Shotcut 26.11.15 und der eigenständigen Mac-App FilmCraft 0.21.1 geöffnet.\n\nSkripte haben sie erstellt, mit Concat-Verbindung zum Assistenten und dem Kommandozeilenwerkzeug von FilmCraft. Wir haben den Bildausschnitt im Hochformat und Überblendungen in den Fenstern geprüft.\n\nDie in Concat, Kdenlive, Shotcut und FilmCraft gezeigten Untertitel stammen aus Tears of Steel. Die Genauigkeit der Spracherkennung haben wir nicht verglichen.\n\nAuf dem Mac zeigte Concat in der Galerie „No templates yet“ an und bot an, ein Projekt als Vorlage zu speichern. Im Bereich „Adjust“ von Concat fanden wir Farbräder und Kurven, aber keine Scopes.\n\nIn Kdenlive fanden wir sowohl Farbräder als auch Scopes sowie Werkzeuge zur Rauschunterdrückung und Stabilisierung. Außerdem haben wir die Vorlagen von FilmCraft geprüft und in der Mac-App eine SRT-Untertiteldatei bearbeitet.\n\nBei einem separaten Test unter Linux (Debian 13.7) haben wir im Fenster von Concat 0.2.14 synthetische Kommentare transkribiert, Untertitel importiert und exportiert, einen Bildausschnitt animiert, eine Überblendung hinzugefügt und ein Video im Hochformat exportiert. Auf den Kommentar haben wir die Geschwindigkeitskurve „Hero“ und auf das Video „Montage“ angewendet.\n\nWir haben den Chroma-Key auf blauem Himmel ausprobiert und die Rauschunterdrückung eingeschaltet, konnten den Ton aber nicht anhören. Concat bestätigte unter Linux das Speichern einer Vorlage.\n\nWir haben nicht ausprobiert, sie wiederzuverwenden.\n\nUnter Linux haben wir einen Ring über eine sich bewegende Paprika gelegt. Der Ring blieb stehen, während sich die Paprika bewegte.\n\nWir haben die Steuerelemente für Titel, Sticker und Masken sowie den veröffentlichten Quellcode geprüft. Durch das Tracking veränderte sich der Zeichenabstand.\n\nWir fanden manuelle Positions-Keyframes, aber kein automatisches Tracking von Motiven.\n\nEin Skript mit pycapcut erzeugte ein unverschlüsseltes Projekt im CapCut-Format. Wir haben es nie in CapCut geöffnet.\n\nIn Concat unter Linux haben wir den Projektordner geöffnet, die Titelgröße geändert, die Bearbeitung gespeichert und erneut geöffnet. Wir fanden keine Möglichkeit, die bearbeitbare Zeitleiste zurück nach CapCut zu exportieren.\n\nWir haben keine verschlüsselten Projekte ausprobiert und das Ergebnis nicht mit dem Original in CapCut verglichen.\n\nAuf einem Mac haben wir einen CapCut-10.0.0-Projektordner in Concat 0.2.14 geöffnet. Alle drei Clips erschienen in der richtigen Reihenfolge, mit Schnitten bei 6 und 12 Sekunden.\n\nWir haben den mittleren Clip gelöscht und gespeichert. Dadurch entstand eine sechs Sekunden lange Lücke in der 18 Sekunden langen Zeitleiste.\n\nNach der Bearbeitung haben wir das Projekt nicht erneut geöffnet und nicht getestet, ob es sich zurück an CapCut senden lässt.\n\nAuf demselben M4-Mac mit macOS 26.6.2 haben wir das Projekt mit drei Clips in Kdenlive 26.12.0 und der Webversion von FilmCraft 0.21.1 ausprobiert. Wir haben die Importfunktionen beider Apps geprüft und keine Unterstützung für CapCut-Projekte gefunden.\n\nWeder der Ordner noch die Projektdateien oder eine ZIP-Kopie ließen sich als Zeitleiste öffnen. Beide Apps konnten den Videoclip einzeln öffnen.\n\nAuf einem Mac haben wir zwei CapCut-Projekte in Shotcut 26.11.15 ausprobiert, eines auf einem Mac und eines unter Windows gespeichert. Keines ließ sich über das Fenster „Open File“ oder durch Ziehen auf die Zeitleiste öffnen.\n\nÜber „Get“ wird die Webversion von FilmCraft 0.21.1 installiert. Wir haben sie außerhalb der Desktop-App in Chrome 159.0.8154.113 unter macOS 26.6.2 ausgeführt.\n\nAußerdem haben wir mit einem Skript 20 Premiere-Zeitleisten erstellt, die ersten 12 aus Premiere Pro exportiert und sie in der Webversion von FilmCraft und in Kdenlive getestet. In FilmCraft wurde keine korrekt geöffnet: Die Zeitleisten öffneten sich, aber die Clips fehlten weiterhin, selbst nachdem wir sie mit FilmCrafts Befehl „Locate“ gesucht hatten.\n\nFür Kdenlive haben wir jede Zeitleiste direkt nach dem Öffnen mit der Ansicht in Premiere verglichen. Neun sahen bereits falsch aus und fielen durch. Wir haben sie deshalb nicht erneut in Premiere geöffnet.\n\nBei den übrigen haben wir einen Schnitt im Kdenlive-Fenster auf einem Mac verschoben, die Zeitleiste exportiert und wieder in Premiere geöffnet. Jede dort sichtbare weitere Änderung bedeutete ein Nichtbestehen.\n\nEin Unterschied, den wir nur in der Datei finden konnten, zählte nicht. Die Bilder wurden von KI-Modellen verglichen.\n\nDrei Kdenlive-Dateien haben wir zurück nach Premiere gebracht. Die Clip-Pfade in den Kdenlive-Dateien funktionierten nicht, auch nicht auf dem Mac, auf dem sie erstellt worden waren. Deshalb mussten wir Premiere erneut auf die Clips verweisen.\n\nDas haben wir nicht als Fehler gewertet. Getestet wurden Import und Export mit OpenTimelineIO in Kdenlive 26.12.0 anhand unserer 12 Zeitleisten.\n\nKeine der 12 aus Premiere exportierten Zeitleisten kam nach einer kleinen Bearbeitung in Kdenlive korrekt zurück. Neun sahen bereits beim Öffnen in Kdenlive falsch aus. Die übrigen drei fielen erst zurück in Premiere durch, weil die Aufnahmen dort kleiner waren.\n\nFür den Austausch von Zeitleisten gaben wir FilmCraft einen halben Punkt. Bei unserem skriptgesteuerten Test auf einem Mac importierten wir eine selbst erstellte acht Sekunden lange OpenTimelineIO-Datei.\n\nFilmCraft behielt den Schnitt bei vier Sekunden bei, konnte aber die beiden Clips nicht verknüpfen, selbst nachdem wir sie zuerst geladen hatten. In diesem Test haben wir keinen Rundlauf mit Premiere geprüft.\n\nFilmCraft kann SRT-Untertitel importieren und als separate SRT-Datei speichern. In der Webversion behielten die exportierten MP4- und MOV-Dateien sowohl Untertitel als auch Ton.\n\nIn Concat, Kdenlive und Shotcut haben wir den Anfang, die Mitte und das Ende des 34,8 Sekunden langen Reisefilms auf Wasserzeichen geprüft. Außerdem haben wir mit dem Kommandozeilenwerkzeug von FilmCraft eine OpenTimelineIO-Datei aus Kdenlive geöffnet und unsere Bearbeitung als XML und AAF gespeichert und erneut geöffnet. Die Kdenlive-Datei öffnete sich mit leeren Titeln und ohne ihre Farbanpassungen. Die umgekehrte Richtung haben wir nicht ausprobiert.\n\nDer FilmCraft-Clip und die Bilder zeigen die Mac-App, in der wir außerdem einen Untertitel in stumme MP4- und MOV-Exporte eingebrannt haben. Die Prüfungen zu Rauschen, Greenscreen, Geschwindigkeitsänderung, Untertiteldatei und kostenlosem 720p-Export erfolgten mit der Webversion 0.21.1. Dort lief ein Clip, der über acht Sekunden von 100% auf 25% verlangsamt werden sollte, in der Vorschau und im exportierten MOV mit normaler Geschwindigkeit.\n\nCapCut, Shotcut, Kdenlive und FilmCraft haben wir unabhängig von diesen Funktionsprüfungen zeitlich gemessen. Weitere Aussagen zu Funktionen stammen aus der verlinkten Dokumentation, sofern die Zeile keinen separaten Test beschreibt.\n\nFür Entwicklung haben wir die Monate mit einer datierten öffentlichen Veröffentlichung von Dezember 2025 bis November 2026 gezählt. Für Concat sind drei volle Monate dokumentiert, für FilmCraft einer.\n\nDie Veröffentlichungsdaten der Desktop-Version von CapCut konnten wir nicht überprüfen. Für Kdenlive gibt es keine Übersicht der Codeänderungen, weil die öffentliche Kopie, die wir auf GitHub gelesen haben, ein Spiegel ist."
+      "h": "8ea544ad6782",
+      "t": "Für diesen Vergleich haben wir die Dokumentation und Nutzerberichte zu CapCut verwendet. Die CapCut-Bilder stammen von CapCut selbst, von der Mac App Store-Seite.\n\nWir haben die Überschriften herausgeschnitten und nicht mit der aktuellen Version abgeglichen. Auf einem Mac haben wir dieselben drei Projekte in Concat 0.2.14, Kdenlive 26.12, Shotcut 26.11.15 und der eigenständigen Mac-App FilmCraft 0.21.1 geöffnet.\n\nSkripte haben die Projekte erstellt, über die Assistentenverbindung von Concat und das Kommandozeilenwerkzeug von FilmCraft. Wir haben den vertikalen Bildausschnitt und Überblendungen in den Fenstern geprüft.\n\nDie in Concat, Kdenlive, Shotcut und FilmCraft gezeigten Untertitel stammten aus Tears of Steel. Die Genauigkeit der Spracherkennung haben wir nicht verglichen.\n\nAuf dem Mac zeigte Concat in der Galerie „No templates yet“ an und bot an, ein Projekt als Vorlage zu speichern. Im Adjust-Bedienfeld von Concat fanden wir Farbräder und Kurven, aber keine Scopes.\n\nIn Kdenlive sahen wir sowohl Farbräder als auch Scopes sowie Werkzeuge zur Rauschreduzierung und Stabilisierung. Außerdem prüften wir die Vorlagen von FilmCraft und bearbeiteten einen SRT-Untertitel in der Mac-App.\n\nBei einer separaten Prüfung unter Linux (Debian 13.7) haben wir im Fenster von Concat 0.2.14 synthetische Sprachausgabe transkribiert, Untertitel importiert und exportiert, einen Bildausschnitt animiert, eine Überblendung hinzugefügt und ein vertikales Video exportiert. Auf die Sprachausgabe wendeten wir die Hero-Geschwindigkeitskurve an, auf das Video Montage.\n\nWir probierten den Color Key am blauen Himmel aus und schalteten die Rauschreduzierung ein, konnten den Ton aber nicht anhören. Concat bestätigte unter Linux das Speichern einer Vorlage.\n\nWir haben nicht ausprobiert, sie wiederzuverwenden.\n\nUnter Linux haben wir einen Ring über eine sich bewegende Paprika gelegt. Der Ring blieb stehen, während sich die Paprika bewegte.\n\nWir prüften die Steuerelemente für Titel, Sticker und Masken sowie den veröffentlichten Quellcode. Beim Tracking veränderte sich der Zeichenabstand.\n\nWir fanden manuelle Positions-Keyframes, aber kein automatisches Tracking von Motiven.\n\nEin Skript mit pycapcut erzeugte ein unverschlüsseltes Projekt im CapCut-Format. Wir haben es nie in CapCut geöffnet.\n\nIn Concat unter Linux öffneten wir den Projektordner, änderten die Titelgröße, speicherten und öffneten den Schnitt erneut. Wir fanden keine Möglichkeit, die bearbeitbare Timeline zurück nach CapCut zu exportieren.\n\nWir probierten eine MP4-Datei mit einer separaten Untertiteldatei aus. Verschlüsselte Projekte haben wir nicht getestet und das Ergebnis nicht mit dem Original in CapCut verglichen.\n\nAuf einem Mac öffneten wir einen CapCut-Projektordner aus Version 10.0.0 in Concat 0.2.14. Alle drei Clips erschienen in der richtigen Reihenfolge, mit Schnitten bei 6 und 12 Sekunden.\n\nWir löschten den mittleren Clip und speicherten. Dadurch entstand in der 18-sekündigen Timeline eine Lücke von sechs Sekunden.\n\nNach der Bearbeitung haben wir das Projekt nicht erneut geöffnet und auch nicht getestet, ob es sich zurück an CapCut senden lässt.\n\nAuf demselben M4 Mac mit macOS 26.6.2 probierten wir dieses Projekt mit drei Clips in Kdenlive 26.12.0 und der Webversion 0.21.1 von FilmCraft aus. Wir prüften die Importfunktionen beider Apps und fanden keine Unterstützung für CapCut-Projekte.\n\nWeder der Ordner noch die Projektdateien oder eine ZIP-Kopie ließen sich als Timeline öffnen. Beide Apps konnten den Videoclip einzeln öffnen.\n\nAuf einem Mac probierten wir zwei CapCut-Projekte in Shotcut 26.11.15 aus: eines, das auf einem Mac gespeichert wurde, und eines, das auf Windows gespeichert wurde. Keines ließ sich über das Fenster Open File oder durch Ziehen auf die Timeline öffnen.\n\nGet installiert die Webversion 0.21.1 von FilmCraft. Wir führten sie außerhalb der Desktop-App in Chrome 159.0.8154.113 auf macOS 26.6.2 aus.\n\nAußerdem erstellten wir mit einem Skript 20 Premiere-Timelines, exportierten die ersten 12 aus Premiere Pro und testeten sie in der Webversion von FilmCraft und in Kdenlive. In FilmCraft ließ sich keine korrekt öffnen: Die Timelines wurden geöffnet, aber ihre Clips fehlten weiterhin, selbst nachdem wir sie mit dem Befehl Locate von FilmCraft gesucht hatten.\n\nFür Kdenlive verglichen wir jede Timeline direkt nach dem Öffnen mit dem Bild in Premiere. Neun sahen bereits falsch aus, daher fielen sie durch. Wir öffneten sie nicht noch einmal in Premiere.\n\nBei den übrigen verschoben wir einen Schnitt im Fenster von Kdenlive auf einem Mac, exportierten die Timeline und öffneten sie erneut in Premiere. Jede dort sichtbare weitere Änderung führte zum Durchfallen.\n\nEin Unterschied, den wir nur in der Datei finden konnten, zählte nicht. Die Bilder wurden von KI-Modellen verglichen.\n\nDrei Dateien aus Kdenlive öffneten wir erneut in Premiere. Die Clip-Pfade in den Kdenlive-Dateien funktionierten nicht, nicht einmal auf dem Mac, auf dem sie erstellt wurden. Daher mussten wir Premiere erneut auf die Clips verweisen.\n\nDas werteten wir nicht als Fehlschlag. Dabei ging es um den Import und Export von OpenTimelineIO in Kdenlive 26.12.0 mit unseren 12 Timelines.\n\nKeine der 12 aus Premiere exportierten Timelines kam nach einer kleinen Bearbeitung in Kdenlive korrekt zurück. Neun sahen bereits beim Öffnen in Kdenlive falsch aus. Bei den anderen drei trat der Fehler erst zurück in Premiere auf, wo die Aufnahmen kleiner waren.\n\nFilmCraft erhielt einen halben Punkt für den Timeline-Austausch. Bei unserer skriptgesteuerten Prüfung auf einem Mac importierten wir eine selbst erstellte OpenTimelineIO-Datei von acht Sekunden.\n\nFilmCraft behielt den Schnitt bei vier Sekunden bei, konnte die beiden Clips aber nicht verknüpfen, auch nicht, nachdem wir sie zuerst geladen hatten. In dieser Prüfung testeten wir keinen Rundlauf nach Premiere.\n\nFilmCraft kann SRT-Untertitel importieren und als separate SRT-Datei speichern. In der Webversion behielten die exportierten MP4- und MOV-Dateien sowohl die Untertitel als auch den Ton.\n\nIn Concat, Kdenlive und Shotcut prüften wir Anfang, Mitte und Ende des 34.8-sekündigen Reisefilms auf Wasserzeichen. Außerdem verwendeten wir das Kommandozeilenwerkzeug von FilmCraft, um eine OpenTimelineIO-Datei aus Kdenlive zu öffnen und unseren Schnitt als XML und AAF zu speichern und erneut zu öffnen. Die Kdenlive-Datei wurde mit leeren Titeln und ohne ihre Farbkorrekturen geöffnet. Den umgekehrten Weg haben wir nicht ausprobiert.\n\nDer FilmCraft-Clip und die Bilder zeigen die Mac-App. Dort brannten wir außerdem einen Untertitel in stumme MP4- und MOV-Exporte ein. Die Prüfungen zu Rauschen, Greenscreen, Geschwindigkeitsänderung, Untertiteldatei und kostenlosem 720p-Export fanden in der Webversion 0.21.1 statt. Dort wurde ein Clip, dessen Geschwindigkeit über acht Sekunden von 100% auf 25% verlangsamt werden sollte, sowohl in der Vorschau als auch im exportierten MOV mit normaler Geschwindigkeit abgespielt.\n\nCapCut, Shotcut, Kdenlive und FilmCraft haben wir unabhängig von diesen Funktionsprüfungen zeitlich gemessen. Andere Aussagen zu Funktionen stammen aus der verlinkten Dokumentation, sofern in der Zeile keine separate Prüfung beschrieben wird.\n\nFür Entwicklung zählten wir von Dezember 2025 bis November 2026 die Monate mit einer datierten öffentlichen Veröffentlichung. Concat hat drei volle Monate dokumentierte Veröffentlichungen, FilmCraft einen.\n\nDie Veröffentlichungsdaten der Desktop-Version von CapCut konnten wir nicht überprüfen. Kdenlive hat keine Übersicht zu Codeänderungen, da die öffentliche Kopie, die wir auf GitHub gelesen haben, ein Mirror ist."
     },
     "cmp:capcut:row:captions.note": {
       "h": "d6629a92457a",
@@ -741,8 +741,8 @@
       "t": "Laut CapCut kann ein kostenloser 4K-Webexport ein Wasserzeichen enthalten. In unseren Desktop-Exporten aus Concat, Kdenlive und Shotcut sowie in einem kostenlosen 720p-Export aus FilmCraft sahen wir keines."
     },
     "cmp:capcut:row:templates.note": {
-      "h": "352088a718c5",
-      "t": "CapCut bietet seine vollständige Galerie auf Handys und offizielle Vorlagen auf dem Desktop an. Concats Mac-Galerie war leer, und das Speichern eines Projekts als Vorlage ist unter Linux bestätigt; die Wiederverwendung wurde nicht ausprobiert. Kdenlive bietet wiederverwendbare Titel, Shotcut hat animierten Text und Übergänge, und FilmCraft hat Grafikvorlagen."
+      "h": "2586e55c2af7",
+      "t": "CapCut bietet die vollständige Galerie auf Smartphones und offizielle Vorlagen auf dem Desktop. Die Galerie von Concat ist anfangs leer. Dort können Sie ein Projekt als Vorlage speichern, aber wir haben nicht ausprobiert, eine Vorlage wiederzuverwenden. Kdenlive bietet wiederverwendbare Titel, Shotcut hat animierten Text und Übergänge, und FilmCraft bietet Grafikvorlagen."
     },
     "cmp:capcut:row:phone.note": {
       "h": "57bd40ce9a31",
@@ -1023,6 +1023,18 @@
     "gr:alternatives/capcut:Concat:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "Zu wenige Berichte"
+    },
+    "alt:capcut:orig.rev.good[2]": {
+      "h": "2e35eabafc44",
+      "t": "**Exporte sind schnell fertig.** Ein einminütiges Video war auf einem Mac in 4.8 Sekunden exportiert, schneller als bei den drei anderen Editoren, die wir gemessen haben."
+    },
+    "alt:capcut:app:filmcraft.rev.good[1]": {
+      "h": "28c1451b9a06",
+      "t": "**Halten Sie Untertitel bearbeitbar.** Wir haben einen importierten Untertitel korrigiert und konnten ihn auch nach erneutem Öffnen des Projekts noch bearbeiten. Sie können den Text ins Video einbrennen oder als separate Untertiteldatei speichern."
+    },
+    "cmp:capcut:fb[4].miss": {
+      "h": "a05ef1eaf7cc",
+      "t": "Ein Rezensent von ProVideo Coalition **konnte fehlendes Videomaterial nicht wieder verknüpfen**."
     }
   }
 }

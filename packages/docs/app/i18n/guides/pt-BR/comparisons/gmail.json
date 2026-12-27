@@ -185,8 +185,8 @@
       "t": "**Seus filtros do Gmail devem continuar funcionando.** O Google os aplica aos e-mails que chegam. Não os testamos com o Agent-Native Mail, então confira os seus depois de conectar."
     },
     "alt:gmail:app:mail.rev.good[2]": {
-      "h": "70738c709809",
-      "t": "**Você pode trabalhar pelo teclado.** Nossa descrição diz que você pode navegar pelas conversas com o teclado e ver o tópico enquanto responde."
+      "h": "0d2fbfad038b",
+      "t": "**Você pode trabalhar pelo teclado.** Navegue pelas conversas com j e k ou pelas teclas de seta e veja a conversa enquanto responde."
     },
     "alt:gmail:app:mail.rev.bad[0]": {
       "h": "bd494a12f4db",
@@ -317,8 +317,8 @@
       "t": "O Gmail resume conversas longas gratuitamente nos idiomas compatíveis, com os recursos inteligentes ativados. O Agent-Native Mail resume uma conversa quando você pede. Não encontramos resumos escritos integrados no Thunderbird. O painel Message Summary apenas lista as mensagens selecionadas."
     },
     "cmp:gmail:row:shortcuts.note": {
-      "h": "09a707bb526c",
-      "t": "Muitos atalhos do Gmail ficam desligados até você ativá-los em Configurações. Nossa descrição diz que você pode percorrer sua caixa de entrada pelo teclado. O Thunderbird lista Atalhos de teclado em seu menu do app."
+      "h": "c9784d4671d8",
+      "t": "Muitos atalhos do Gmail ficam desativados até você ativá-los em Configurações. No Agent-Native Mail, j e k ou as teclas de seta permitem navegar pelas conversas. O Thunderbird lista Atalhos de teclado no menu do app."
     },
     "cmp:gmail:row:share.note": {
       "h": "388363c948d7",
@@ -487,6 +487,10 @@
     "gr:alternatives/gmail:Thunderbird:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "Relatos insuficientes"
+    },
+    "alt:gmail:app:mail.rev.bad[1]": {
+      "h": "9ef6f9cfcc00",
+      "t": "**Talvez ele não substitua o app do Gmail no seu celular.** Não confirmamos a existência de um app para celular, de email offline ou de várias contas em uma só lista."
     }
   }
 }

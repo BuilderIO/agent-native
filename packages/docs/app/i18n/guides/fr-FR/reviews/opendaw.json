@@ -451,6 +451,10 @@
     "gr:reviews/opendaw:openDAW:Development.st": {
       "h": "5f1009f86533",
       "t": "Aucune trace publique"
+    },
+    "rev:opendaw:note:cut-clips": {
+      "h": "e45244cdc445",
+      "t": "Les deux permettent de découper, raccourcir et déplacer l’audio sur la timeline."
     }
   }
 }

@@ -25,8 +25,8 @@
       "t": "StackEdit 和 Typora 用起来有什么区别？"
     },
     "rev:stackedit:body": {
-      "h": "637e0323bc72",
-      "t": "Typora 的指南展示了如何在单页中输入时用格式替代 Markdown 符号。**StackEdit 则提供两个窗格。**\n\n**StackEdit 更容易发现错误，因为您输入的内容会显示在排版后的页面旁边。** 两边会同步滚动。\n\n如果符号会让您分心，Typora 用起来更清爽。"
+      "h": "7b8474c22613",
+      "t": "Typora 会在您输入时将 Markdown 符号替换为格式化内容，全部显示在一个页面中。**StackEdit 则提供两个窗格。**\n\n**StackEdit 更容易发现错误，因为您输入的内容会显示在最终页面旁边。**两个窗格会同步滚动。\n\n如果符号会分散您的注意力，Typora 用起来更清爽。"
     },
     "rev:stackedit:result": {
       "h": "7c8b963a05e9",
@@ -41,8 +41,8 @@
       "t": "功能"
     },
     "rev:stackedit:tradeoff": {
-      "h": "823d0751c268",
-      "t": "**如果您经常编辑表格，Typora 更方便。** 它的指南展示了如何直接编辑单元格。\n\nStackEdit 可以插入空表格，但您需要在竖线之间输入内容来填充表格。"
+      "h": "0e4a560b871e",
+      "t": "**如果您经常编辑表格，Typora 会更方便。**您可以直接在 Typora 中编辑单元格。\n\nStackEdit 可以插入空表格，但需要您在竖线之间输入内容来填充。"
     },
     "rev:stackedit:takeaway": {
       "h": "e3b920b06e9e",
@@ -53,8 +53,8 @@
       "t": "StackEdit 是一款免费的浏览器 Markdown 编辑器，输入内容和最终页面并排显示。处理长文档以及与文稿放在一起的图片时，它和 Typora 的区别就显现出来了。"
     },
     "rev:stackedit:v.intro": {
-      "h": "a968fbe54391",
-      "t": "StackEdit 是一款免费的 Markdown 编辑器，可在浏览器中运行，完成后的页面会显示在文本旁边。用来快速写篇帖子很方便。不过文章较长时，**请检查最后一段**。"
+      "h": "a6c048cc66d8",
+      "t": "**遇到长文章时，记得重点检查最后一段。** StackEdit 是一款运行在浏览器里的 Markdown 编辑器，正文旁边就是实时渲染的成稿页面。用来快速写篇短文很顺手。"
     },
     "rev:stackedit:v.good[0]": {
       "h": "e3017edfc008",
@@ -181,8 +181,8 @@
       "t": "**如果图片对最终页面很重要，就不行。** StackEdit 一次只导入一个 Markdown 文件，也不会导入与文件放在一起的图片。"
     },
     "rev:stackedit:story:preview-in-stackedit.b[1].t[0]": {
-      "h": "c22901bdf550",
-      "t": "Mermaid 图表可能会显示为代码，我们的一个文件中四个图表都是如此。分享页面前请检查阅读视图。"
+      "h": "6928161beaeb",
+      "t": "Mermaid 图表可能会显示为代码；我们有一个文件中的四个图表都是如此。分享页面前请检查阅读视图。如果您会把图片和文字放在一起，Typora 会更适合您。"
     },
     "rev:stackedit:story:preview-in-stackedit.b[2].t[0]": {
       "h": "9d1bf655ef67",
@@ -209,8 +209,8 @@
       "t": "**StackEdit 列出了这两种方式，但依赖同步前请先检查第一个副本。** 欢迎页面提示您为每篇文档选择“Save on”。"
     },
     "rev:stackedit:story:sync-in-stackedit.b[1].t[0]": {
-      "h": "61763e565067",
-      "t": "菜单中列有 Google Drive、Dropbox、GitHub 和 GitLab。有些用户报告 Google 阻止了对 Drive 的访问。"
+      "h": "92f41cce9358",
+      "t": "菜单中列出了 Google Drive、Dropbox、GitHub 和 GitLab。有些用户反馈 Google 阻止了对 Drive 的访问，因此在迁移更多内容前，请先从目标位置打开一则简短笔记。"
     },
     "rev:stackedit:story:sync-in-stackedit.b[2].t[0]": {
       "h": "52506e6a9380",
@@ -221,12 +221,12 @@
       "t": "我的笔记保存在 StackEdit 里安全吗？"
     },
     "rev:stackedit:story:keeping-notes-safe-in-stackedit.b[0].t[0]": {
-      "h": "e5aea2d5f32a",
-      "t": "**只有备份包含完整文档时才有用。** StackEdit 的公开代码设置了 250,000 个字符的上限。"
+      "h": "6810bdf2f94e",
+      "t": "**只有包含完整文档的备份才有用。**StackEdit 的公开代码设有 250,000 个字符的上限，因此替换原文前，请对照检查最后一段。"
     },
     "rev:stackedit:story:keeping-notes-safe-in-stackedit.b[1].t[0]": {
-      "h": "ba70b65a82f2",
-      "t": "替换原件前，请将最后一段与原件核对。"
+      "h": "e66f7b94a461",
+      "t": "StackEdit 会将笔记保存在您写作时使用的浏览器中。清除浏览器数据或更换电脑前，请先在别处保存一份 Markdown 副本。"
     },
     "rev:stackedit:story:keeping-notes-safe-in-stackedit.b[2].t[0]": {
       "h": "e66f7b94a461",

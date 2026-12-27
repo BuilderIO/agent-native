@@ -439,6 +439,10 @@
     "gr:reviews/appflowy:Notion:Performance.st": {
       "h": "51e3a01219f2",
       "t": "未测试"
+    },
+    "rev:appflowy:note:format-pages": {
+      "h": "9972eb490b37",
+      "t": "两者都支持标题、列表、复选框和图片。我们测试的 Notion 页面包含这四种内容。"
     }
   }
 }

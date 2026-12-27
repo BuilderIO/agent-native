@@ -399,6 +399,50 @@
     "gr:reviews/clips:Cap:Performance.st": {
       "h": "6cd49c0652e4",
       "t": "暂时无法测试"
+    },
+    "rev:clips:note:trim": {
+      "h": "6503883fbe13",
+      "t": "Loom 需要 Business 套餐。Clips 可以免费在时间轴上修剪视频。"
+    },
+    "rev:clips:note:transcripts": {
+      "h": "4718234c6e5f",
+      "t": "Loom 在所有套餐中都会生成转录文本。Clips 会先尝试在你的设备上转录；如果失败，可以使用 AI 积分。"
+    },
+    "rev:clips:note:ai": {
+      "h": "f049e4e53768",
+      "t": "Loom 的摘要和章节功能需要 Business + AI 套餐。在 Clips 中，这些功能会使用 AI 积分；Builder.io 会免费提供一些积分。"
+    },
+    "rev:clips:note:download": {
+      "h": "f9f0f085d651",
+      "t": "Loom 的免费 Starter 套餐不包含下载功能。Clips 会在浏览器中生成 MP4；如果编辑后的视频超过十分钟，浏览器可能会耗尽内存。"
+    },
+    "rev:clips:note:join": {
+      "h": "b07162ed82c6",
+      "t": "Loom 需要 Business 套餐。Clips 可以将多段录制内容合并成一个最大 2 GB 的视频，不过我们还没有用较长的视频测试过。"
+    },
+    "rev:clips:note:cleanup": {
+      "h": "c7adcd54b4c7",
+      "t": "Loom 需要 Business + AI 套餐。Clips 通过 AI 助手完成这项操作，因此你需要一个 AI 账户。"
+    },
+    "rev:clips:note:hide": {
+      "h": "cd39e9577639",
+      "t": "Loom 可以在录制前模糊网页的部分区域，但需要付费套餐，而且只能通过它的 Chrome 扩展程序使用。在 Clips 中，你可以在录制后画一个框，但只有选择 Burn in 后才会隐藏内容；这会永久删除原始视频。分享前请完整观看视频。"
+    },
+    "rev:clips:note:password": {
+      "h": "c52a2b06e9a0",
+      "t": "Loom 需要付费套餐。Clips 可以在分享时添加水印。"
+    },
+    "rev:clips:note:storage": {
+      "h": "186e88017023",
+      "t": "Loom 会为你保存视频。在 Clips 中，你需要连接 Builder.io（提供免费套餐）或自己的存储空间。"
+    },
+    "rev:clips:note:logs": {
+      "h": "d331ac432c73",
+      "t": "Loom 需要 Business + AI 或 Enterprise 套餐以及它的 Chrome 扩展程序。Clips 需要它的免费 Chrome 扩展程序。"
+    },
+    "rev:clips:note:phone": {
+      "h": "817cc209eef2",
+      "t": "Loom 有 iPhone 和 Android 应用。我们没找到可安装的 Clips 手机应用。"
     }
   }
 }

@@ -57,8 +57,8 @@
       "t": "Zen gruppiert Tabs in Spaces, ähnlich wie Arc. Laut Zen überspringt der Import nicht angeheftete Tabs. Geschützte Videos lassen sich in der von uns getesteten Mac- und Windows-Version nicht abspielen."
     },
     "rev:zen:v.intro": {
-      "h": "99da0a8e877d",
-      "t": "**Zen ist eine gute Wahl, wenn Sie Ihren Tag mit den Spaces von Arc organisiert haben.** In den Versionshinweisen und im Code wird beschrieben, wie Sie Ordner und angeheftete Tabs übernehmen können. Wir konnten den Import nicht selbst ausprobieren.\n\nSpeichern Sie Ihre nicht angehefteten Links separat und suchen Sie nach Firefox-Versionen Ihrer Chrome-Erweiterungen."
+      "h": "1f69c413e961",
+      "t": "**Kann Zen die Art zurückbringen, wie du in Arcs Spaces gearbeitet hast?** Die Release Notes und der Code beschreiben, wie sich Ordner und angeheftete Tabs übernehmen lassen. Wir konnten den Import nicht selbst ausprobieren.\n\nSpeichere deine nicht angehefteten Links separat und suche nach Firefox-Versionen deiner Chrome-Erweiterungen."
     },
     "rev:zen:v.good[0]": {
       "h": "fc849e9abf32",

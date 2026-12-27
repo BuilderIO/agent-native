@@ -443,6 +443,46 @@
     "gr:reviews/posthog:Umami:Performance.st": {
       "h": "f83d298e6751",
       "t": "Nicht bewertet"
+    },
+    "rev:posthog:note:event-charts": {
+      "h": "367b8654bfad",
+      "t": "Amplitude und PostHog zeigen, wie oft ein Ereignis im Zeitverlauf auftritt, und schlüsseln es nach einer Eigenschaft auf. Im kostenlosen Tarif von Amplitude können Sie bis zu zehn Diagramme speichern."
+    },
+    "rev:posthog:note:dashboards": {
+      "h": "2fb1bca3bbfa",
+      "t": "Amplitude und PostHog fassen mehrere Diagramme auf einer Seite zusammen, die Sie mit Teammitgliedern teilen können. In Amplitude brauchen Sie für öffentliche Links für Personen ohne Konto den Tarif Startups, Growth oder Enterprise."
+    },
+    "rev:posthog:note:conversion-funnels": {
+      "h": "381f1548a3c7",
+      "t": "Achten Sie darauf, dass die Reihenfolge der Schritte und der Zeitraum übereinstimmen, bevor Sie Raten vergleichen."
+    },
+    "rev:posthog:note:retention-windows": {
+      "h": "a282f23f707f",
+      "t": "Amplitude und PostHog bieten beide Retentionsdiagramme."
+    },
+    "rev:posthog:note:export-data": {
+      "h": "9ccff5256072",
+      "t": "Amplitude und PostHog exportieren die Zahlen eines Diagramms als CSV-Datei."
+    },
+    "rev:posthog:note:user-paths": {
+      "h": "b648f4f336ae",
+      "t": "Amplitude nennt diese Funktion Journeys. Im kostenlosen Tarif von PostHog gibt es einfache Pfade. Erweiterte Pfadfunktionen, etwa das Gruppieren ähnlicher Seiten, sind nur im kostenpflichtigen Tarif verfügbar."
+    },
+    "rev:posthog:note:session-replay": {
+      "h": "896ce8b91572",
+      "t": "Keine der Apps kann einen Besuch wiedergeben, der stattfand, bevor Sie die Aufzeichnung aktiviert haben."
+    },
+    "rev:posthog:note:feature-flags": {
+      "h": "e748f6df5688",
+      "t": "Amplitude und PostHog bieten Feature-Flags auch in ihren kostenlosen Tarifen."
+    },
+    "rev:posthog:note:replay-masking": {
+      "h": "7f5511f36779",
+      "t": "Prüfen Sie Text und Formularfelder getrennt, bevor Sie ein Formular aufzeichnen. PostHog und Amplitude maskieren standardmäßig, was Personen in Formulare eingeben. Anderer Text auf der Seite kann weiterhin sichtbar sein."
+    },
+    "rev:posthog:note:user-activity": {
+      "h": "065220b7dd90",
+      "t": "Beide öffnen eine Person und listen ihre Ereignisse auf. Amplitude gruppiert sie nach Sitzung, beginnend mit der neuesten. In PostHog können Sie außerdem suchen und filtern."
     }
   }
 }

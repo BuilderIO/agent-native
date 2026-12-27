@@ -451,6 +451,10 @@
     "gr:reviews/opendaw:openDAW:Development.st": {
       "h": "5f1009f86533",
       "t": "공개 기록 없음"
+    },
+    "rev:opendaw:note:cut-clips": {
+      "h": "e45244cdc445",
+      "t": "두 앱 모두 타임라인에서 오디오를 나누고, 자르고, 옮길 수 있습니다."
     }
   }
 }

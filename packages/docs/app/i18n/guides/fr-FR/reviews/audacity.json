@@ -471,6 +471,18 @@
     "gr:reviews/audacity:Adobe Audition:Development.st": {
       "h": "5f1009f86533",
       "t": "Aucune information publique"
+    },
+    "rev:audacity:note:cut-clips": {
+      "h": "578a71944aa8",
+      "t": "Dans les deux, vous pouvez couper, raccourcir et déplacer des passages d’un enregistrement."
+    },
+    "rev:audacity:note:fades": {
+      "h": "c51bcfdc5946",
+      "t": "Les deux permettent de faire apparaître et disparaître progressivement un clip, et de faire un fondu enchaîné entre deux clips à leur jonction."
+    },
+    "rev:audacity:note:loudness": {
+      "h": "4ead3e5f8da2",
+      "t": "Audition harmonise le volume de plusieurs clips à la fois. Audacity règle l’audio sélectionné sur un niveau cible, ce qui vous oblige à harmoniser les clips un par un."
     }
   }
 }

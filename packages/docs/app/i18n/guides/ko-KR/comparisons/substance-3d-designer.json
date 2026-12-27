@@ -25,8 +25,8 @@
       "t": "연결 블록, 실린더 위, 평면 이미지로 보이는 Substance 3D Designer의 돌 재료"
     },
     "alt:substance-3d-designer:orig.rev.intro": {
-      "h": "38f168d1059c",
-      "t": "Substance 3D Designer에서는 벽돌 벽을 직접 칠하지 않습니다. 블록을 연결합니다. 하나는 벽돌 패턴을 만들고, 다른 하나는 가장자리를 깎고, 또 다른 하나는 먼지를 더합니다. **초반에 있는 블록을 바꾸면 뒤에 있는 모든 요소에도 변경 사항이 반영됩니다.** 잘될 때는 만족스럽지만, 선이 복잡하게 얽히면 이해하기 어려워집니다."
+      "h": "292d039ecfa6",
+      "t": "Substance 3D Designer는 붓질 대신 연결된 블록으로 재질을 만듭니다. 그래서 **초반 단계 하나를 바꾸면 그 뒤의 모든 단계가 업데이트됩니다.** 복잡한 그래프를 알아보기 쉽게 유지하려면 꾸준히 정리해야 합니다."
     },
     "alt:substance-3d-designer:orig.rev.good[0]": {
       "h": "3eeadb1421af",
@@ -185,12 +185,12 @@
       "t": "Designer 프로젝트의 백업을 보관하세요. 파일이 열리더라도 다시 가져오는 과정에서 수정 내용이 사라질 수 있습니다."
     },
     "alt:substance-3d-designer:app:materialcraft.rev.good[0]": {
-      "h": "b96a7da7e5c5",
-      "t": "**습관이 넘어와요.** 문서는 같은 작업 방식을 설명해요. 스페이스바로 블록을 검색하고 연결해 오른쪽 패널에서 조정하세요."
+      "h": "5ee48c1623d9",
+      "t": "**기존에 하던 방식 그대로 사용할 수 있습니다.** MaterialCraft도 같은 작업 흐름을 안내합니다. 스페이스 바를 눌러 블록을 검색하고, 연결한 다음 오른쪽 패널에서 조정하세요."
     },
     "alt:substance-3d-designer:app:materialcraft.rev.good[1]": {
-      "h": "dcff7a95d87a",
-      "t": "**라이브러리 패턴으로 시작해 보세요.** 명령줄 테스트에서 대부분 렌더링됐지만, 세부 이미지를 요청했을 때 일부는 실패했습니다."
+      "h": "583646539698",
+      "t": "**라이브러리 패턴으로 시작하세요.** 대부분의 패턴은 깔끔하게 렌더링됐지만, 더 세밀한 이미지를 요청했을 때 일부는 실패했습니다."
     },
     "alt:substance-3d-designer:app:materialcraft.rev.good[2]": {
       "h": "1eead798c37a",
@@ -261,8 +261,8 @@
       "t": "SBSAR 파일에 관한 Adobe 문서"
     },
     "alt:substance-3d-designer:compat.table.takeaway": {
-      "h": "5b26ec09dbab",
-      "t": "라이브러리를 옮기기 전에 사본 1개를 새 앱으로 가져갔다 돌아오세요."
+      "h": "130a4d9cedab",
+      "t": "**라이브러리를 옮기기 전에 복사본 하나를 새 앱으로 가져왔다가 다시 되돌려 보세요.**"
     },
     "alt:substance-3d-designer:compat.table.col[0]": {
       "h": "d10f2545fa08",
@@ -297,8 +297,8 @@
       "t": "12개 중 7개 저희 변경 유지"
     },
     "alt:substance-3d-designer:compat.table.row[1].c[2]": {
-      "h": "74272f81b8c1",
-      "t": "MaterialCraft 웹 버전에서 프로젝트 12개를 모두 열었습니다. 복사본 7개는 Designer에서 별도 수정 없이 다시 열렸고, 변경 사항도 유지했습니다. 두 AI 판독기가 이 7개 중 4개의 결과가 올바르다고 판단했습니다. 나머지 5개는 모두 같은 블록으로 만든 금속 프로젝트였는데, **변경 사항과 블록 간 연결이 사라졌습니다**. MaterialCraft 개발사는 모든 변경 사항이 제대로 전송된다고 보장하지 않습니다."
+      "h": "a61e2f7c586b",
+      "t": "Designer 프로젝트 12개 모두 MaterialCraft 웹 에디션에서 열렸고, 그중 7개는 변경 사항이 유지된 채 Designer에서 다시 열렸습니다. (확인 과정에서 4개는 제대로 보였습니다.) 나머지 5개는 모두 같은 블록으로 만든 금속 재질이었으며 **변경 사항과 블록 간 연결이 사라졌습니다.**"
     },
     "alt:substance-3d-designer:compat.table.row[2].c[0]": {
       "h": "6a3d19ed8004",
@@ -349,12 +349,12 @@
       "t": "MaterialCraft에는 일상적으로 쓰는 도구 대부분과 방대한 라이브러리가 있습니다. **Designer의 SBSAR 파일을 사용하면 슬라이더를 다른 앱으로 가져갈 수 있습니다.** Material Maker에도 제작 도구가 대부분 있지만, 지원하는 프로젝트 유형에 SBS는 없습니다."
     },
     "cmp:substance-3d-designer:takeaway": {
-      "h": "2b8af604ba3b",
-      "t": "다른 사람이 머티리얼을 조정하거나 라이브러리에 의존한다면 Substance 3D Designer를 계속 사용하세요. 팀원이 Painter에서 머티리얼을 조정할 수 있도록 SBSAR 파일을 내보내세요.\n\n게임이나 개인 3D 작업용 머티리얼을 만들고, 가져올 Designer 프로젝트가 없다면 Material Maker를 살펴보세요. Unity, Unreal, Godot용으로 내보낼 수 있습니다. 먼저 작은 프로젝트로 시험해 보세요. Linux에서는 Material Maker가 한 번 충돌했지만 다시 실행하자 제대로 작동했습니다. Blender 내보내기 이미지는 열렸습니다.\n\n**Designer와 비슷한 작업 화면에서 머티리얼을 처음부터 만들고** 완성된 이미지만 필요하다면 MaterialCraft를 사용해 보세요."
+      "h": "ec4f7eb0a757",
+      "t": "**다른 사람들이 SBSAR 파일을 통해 Painter에서 재질을 조정하거나 라이브러리를 사용한다면 Substance 3D Designer를 계속 사용하세요.**\n\n**게임(Unity, Unreal 또는 Godot)용 재질을 만들고 가져올 Designer 프로젝트가 없다면 Material Maker를 살펴보세요.** Linux에서 한 번 충돌한 뒤 다시 시도했을 때는 작동했으니 작은 프로젝트부터 시험해 보세요.\n\n**Designer와 비슷한 구성으로 재질을 만들고 완성된 이미지만 필요하다면 MaterialCraft를 사용해 보세요.**"
     },
     "cmp:substance-3d-designer:method": {
-      "h": "07f0f9681e6f",
-      "t": "Substance 3D Designer의 기능은 Adobe 문서를 참고했습니다. SBS는 Designer 자체 형식이므로 호환성 점수는 100으로 계산했습니다. 호환성은 별도로 테스트하지 않았습니다.\n\nGet을 설치하면 MaterialCraft 웹 버전이 설치됩니다. 타일과 이미지 내보내기에는 Mac 앱과 명령줄 도구를 사용했습니다. 제작자의 문서와 소스 코드도 확인했습니다.\n\nMac에서 MaterialCraft 웹 버전(0.5.0)과 Designer 16.1.2로 Designer 프로젝트 12개를 테스트했습니다. 다른 사용자가 만들어 공개한 프로젝트 12개를 모두 사용했습니다. 그중 5개는 같은 블록 6개로 만들고 값만 다르게 설정한 금속 프로젝트입니다.\n\n각 프로젝트를 MaterialCraft에서 15분 안에 열고 값 1개를 바꾼 뒤 SBS로 저장했습니다. 그런 다음 복사본을 Designer에서 원본 옆에 열어 같은 값이 바뀌었는지 확인했습니다. 테스트 도중 변경 후 재계산에 30분 제한을 두었습니다.\n\n처음에는 결과 없이 끝난 프로젝트 2개를 다시 시도했고, 두 번째 결과만 집계했습니다. 12개 모두 MaterialCraft에서 열렸습니다. 그중 12개 중 7개 복사본은 변경 내용이 적용된 상태로 Designer에서 복구 과정 없이 열렸고, 이 7개 중 4개는 두 AI 판독기가 모두 보기 좋다고 판단했습니다. 7개 가운데 돌과 녹 프로젝트 2개는 원본보다 세밀한 디테일을 보여 줬습니다. MaterialCraft는 복사본에 이미지 크기 1024px를 저장합니다. 원본에는 크기가 지정되어 있지 않아 Designer에서 256px로 표시됩니다. 나머지 1개인 나무 판자 세트에 대해서는 판독기들의 의견이 엇갈렸습니다. 나머지 복사본 5개는 금속 프로젝트입니다. Designer에서 블록 간 연결이 끊긴 상태로 열렸고, 변경 내용도 적용되지 않았습니다. MaterialCraft에서는 금속 프로젝트의 스페큘러와 광택 이미지가 검게 표시됐지만, 원본은 Designer에서 색이 보입니다. MaterialCraft 안에서 나머지 7개가 어떻게 보이는지는 점수에 반영하지 않았습니다. 두 앱의 이미지 크기와 3D 조명을 같게 맞추지 않았기 때문입니다. 이는 저희의 실수였고, 판독기들의 답을 확인한 뒤 해당 비교를 제외하기로 했습니다.\n\nMac에서 MaterialCraft 명령줄 도구로 패턴, 노이즈, 재질 180개를 1024픽셀로 렌더링했습니다. 163개가 성공했고, Dirt 4를 포함한 나머지 17개는 실패했습니다.\n\nLinux와 Mac에서 Material Maker 1.8을 확인했습니다. Blender 내보내기로 만든 이미지 6개는 모두 열렸습니다. Linux에서는 연결된 블록, 라이브러리, 3D 미리보기, SVG 아트워크, 내보내기, SBSAR 게시, 조정 가능한 재질을 확인했습니다.\n\nMac에서는 그래프 북마크를 찾아봤습니다. MaterialCraft로 직접 만든 SBS 파일 1개도 열어 봤지만, 아무것도 열리지 않았습니다. Material Maker 코드는 자체 프로젝트 파일 형식 2개만 불러오므로 호환성 점수는 0입니다. 각 항목에는 테스트한 내용이 적혀 있고, 나머지는 문서와 소스 코드를 바탕으로 작성했습니다.\n\n기능 점수는 미확인 항목을 제외한 경우와 미확인 항목을 누락으로 계산한 경우, 2가지 방식으로 계산합니다. 두 경우의 등급이 같으면 더 낮은 점수를 사용합니다. 등급이 서로 다르거나 기능 5개 중 1개보다 많은 항목이 미확인인 경우에는 등급을 매기지 않습니다.\n\nLinux에서 NVIDIA L4 GPU를 사용해 같은 4096픽셀 재질 그래프에서 MaterialCraft와 Material Maker의 시간을 측정했습니다. Substance 3D Designer는 Adobe 로그인이 필요하므로 이 Linux 테스트에는 포함하지 않았습니다."
+      "h": "329cbb6756b7",
+      "t": "Adobe 문서에서 Substance 3D Designer의 기능 정보를 확인했습니다. SBS는 Designer 고유 형식이므로 호환성은 100으로 계산합니다. 호환성은 별도로 테스트하지 않았습니다.\n\nGet을 설치하면 MaterialCraft 웹 버전이 설치됩니다. 타일, 이미지 내보내기, FX-Map 확인에는 Mac 앱과 명령줄 도구를 사용했습니다. 제작자의 문서와 소스 코드도 확인했습니다.\n\nMaterialCraft 웹 버전(0.5.0)과 Designer 16.1.2를 모두 Mac에서 사용해 Designer 프로젝트 12개를 시험했습니다. 12개 모두 다른 사람들이 만들고 공개한 프로젝트입니다. 그중 5개는 같은 6개 블록으로 만들고 값만 다르게 설정한 금속 프로젝트입니다.\n\n각 프로젝트를 MaterialCraft에서 열고 15분 안에 값 하나를 바꾼 다음 SBS로 저장했습니다. 저장한 사본을 Designer에서 원본 옆에 열어 같은 변경 사항이 적용됐는지 확인했습니다. 테스트 도중 변경 후 재계산에 30분 제한을 두었습니다.\n\n첫 번째 시도에서 결과가 나오지 않은 프로젝트 2개는 다시 시도했고, 두 번째 결과만 반영했습니다. 12개 모두 MaterialCraft에서 열렸습니다. 저장한 사본 12개 중 7개는 변경 사항이 적용된 채 복구 과정 없이 Designer에서 열렸고, 그중 4개는 두 AI 판독 모델 모두 제대로 보인다고 판단했습니다. 사람 대신 두 AI 모델이 저장된 사본을 평가했습니다. 7개 중 돌과 녹 프로젝트 2개는 원본보다 세부 묘사가 더 섬세했습니다. MaterialCraft는 이미지 크기 1024 px를 사본에 저장합니다. 원본에는 크기가 지정되어 있지 않아 Designer에서 256 px로 표시됩니다. 나무판 세트인 마지막 프로젝트는 판독 모델의 의견이 엇갈렸습니다. 나머지 사본 5개는 금속 프로젝트입니다. 이 사본들은 블록 사이의 연결이 없는 상태로 Designer에서 열렸고, 변경 사항도 적용되지 않았습니다. MaterialCraft에서는 원본이 Designer에서 색상으로 표시되는데도 스페큘러와 글로스 이미지가 검은색으로 나왔습니다. MaterialCraft에서 보인 나머지 7개 프로젝트는 평가하지 않았습니다. 두 앱의 이미지 크기와 3D 조명을 동일하게 설정하지 않았기 때문입니다. 이는 저희의 실수였으며, 판독 모델의 답변을 확인한 뒤 해당 비교를 제외하기로 했습니다.\n\nMac에서 MaterialCraft 명령줄 도구로 패턴, 노이즈, 재질 180개를 1024픽셀로 렌더링했습니다. 그중 163개는 렌더링됐고, Dirt 4를 포함한 나머지 17개는 실패했습니다.\n\nLinux와 Mac에서 Material Maker 1.8을 확인했습니다. Blender 내보내기에서 나온 이미지 6개는 모두 열렸습니다. Linux에서는 연결된 블록, 라이브러리, 3D 미리 보기, SVG 아트워크, 내보내기, SBSAR 게시, 조정 가능한 재질을 확인했습니다.\n\nMac에서는 그래프 북마크를 찾아봤습니다. MaterialCraft로 직접 만든 SBS 파일 하나도 열어 보려 했지만 아무것도 열리지 않았습니다. Material Maker의 코드는 자체 프로젝트 파일 형식 2가지만 불러오므로 호환성 점수는 0입니다. 각 행에는 시도한 항목이 표시되어 있으며, 나머지 정보는 문서와 소스 코드에서 가져왔습니다.\n\n기능 점수는 알 수 없는 항목을 제외한 경우와 미충족으로 계산한 경우, 두 가지로 산출합니다. 두 경우의 등급이 같으면 더 낮은 점수를 사용합니다. 등급이 다르거나 기능의 5분의 1을 넘게 알 수 없으면 등급을 매기지 않습니다.\n\nLinux에서 NVIDIA L4 GPU를 사용해 같은 4096픽셀 재질 그래프의 MaterialCraft와 Material Maker 실행 시간을 측정했습니다. Substance 3D Designer는 Adobe 로그인이 필요하므로 이 Linux 테스트에는 포함하지 않았습니다."
     },
     "cmp:substance-3d-designer:row:connected-blocks.note": {
       "h": "e60dfcbba702",
@@ -365,12 +365,12 @@
       "t": "셋 다 작업하며 모델에 재료를 보여 줘요. Linux에서 Material Maker 프로젝트 1개를 다시 열면 평면 이미지는 올바르게 남는데 모델이 분홍이 됐어요. 이유는 몰라요."
     },
     "cmp:substance-3d-designer:row:sbs-projects.note": {
-      "h": "55da65490828",
-      "t": "MaterialCraft 웹 에디션에서 시도한 Designer 프로젝트 12개 모두 거기서 열렸어요. 저장 사본 중 7개는 변경이 있는 채 복구 없이 Designer에서 다시 열렸고 그 7개 중 4개는 판단에 쓴 두 AI 판독자 모두에게 올바르게 보였어요. MaterialCraft 제작자는 모든 변경이 돌아갈 수 있다고 약속하지 않으니 원본을 보관하고 사본에서 작업하세요. Material Maker가 꼽는 프로젝트 유형 중 SBS는 하나가 아니에요."
+      "h": "3a424f117192",
+      "t": "MaterialCraft 웹 에디션에서 시험한 Designer 프로젝트 12개는 모두 열렸습니다. 저장한 복사본 중 7개는 변경 사항이 적용된 채 별도 수리 없이 Designer에서 다시 열렸고, 확인 과정에서 4개는 제대로 보였습니다. MaterialCraft 제작자는 모든 변경 사항을 다시 가져올 수 있다고 보장하지 않으므로 원본을 보관하고 복사본으로 작업하세요. SBS는 Material Maker가 지원한다고 밝힌 프로젝트 형식에 포함되지 않습니다."
     },
     "cmp:substance-3d-designer:row:ready-made-blocks.note": {
-      "h": "54d175ba12c2",
-      "t": "MaterialCraft에는 큰 라이브러리가 있어요. 완성 패턴, 노이즈, 재료 180개 중 163개가 Mac 명령줄 도구로 1024 픽셀에서 작동했어요. 나머지 17개는 안 됐어요. Linux Material Maker에서 벽돌 패턴을 바꿨어요."
+      "h": "eea2da0ace02",
+      "t": "MaterialCraft에는 큰 라이브러리가 있습니다. 패턴, 노이즈, 완성된 재질 180개 중 163개는 Mac에서 1024픽셀로 깔끔하게 렌더링됐고 17개는 실패했습니다. Linux의 Material Maker에서 벽돌 패턴을 바꿨습니다."
     },
     "cmp:substance-3d-designer:row:image-export.note": {
       "h": "d4fa60aa6745",
@@ -417,8 +417,8 @@
       "t": "마스크 여럿을 이미지 1개에 담으세요."
     },
     "cmp:substance-3d-designer:row:fx-maps.note": {
-      "h": "5313970beeef",
-      "t": "규칙으로 도형을 흩뿌리고 반복하세요. MaterialCraft 명령줄 도구로 FX-Map 2개를 썼어요. Material Maker는 이미지로 각 사본 자리, 크기, 각도를 다르게 할 수 있지만 사본마다 따로 실행되는 규칙은 확인하지 못했어요."
+      "h": "a0eef525b686",
+      "t": "규칙에 따라 도형을 흩뿌리고 반복하세요. MaterialCraft에서 FX-Map 두 개를 실행했습니다. Material Maker는 이미지로 각 복사본의 위치, 크기, 각도를 다르게 할 수 있지만, 복사본마다 따로 실행되는 규칙은 확인하지 못했습니다."
     },
     "cmp:substance-3d-designer:row:pixel-functions.note": {
       "h": "7b791a4c96d1",
@@ -429,20 +429,20 @@
       "t": "값 1개를 계산해 어디든 쓰세요. Material Maker 십진수 필드 대부분은 수식을 받아요. 계산 결과를 프로젝트 전체에 공유하는 방법은 확인하지 못했어요."
     },
     "cmp:substance-3d-designer:fb[0].miss": {
-      "h": "3797274f2eb0",
-      "t": "한 아티스트는 복잡한 재료 만드는 데 노력이 많이 든다고 해요."
+      "h": "933b86c9e325",
+      "t": "한 아티스트는 **복잡한 재질을 만들려면 많은 노력이 든다**고 말합니다."
     },
     "cmp:substance-3d-designer:fb[0].q[0].text": {
-      "h": "9ac24506dd10",
-      "t": "솔직히 SD에서 복잡한 재료를 만드는 데 노력이 정말 많이 들어요."
+      "h": "ee8558797768",
+      "t": "Substance Designer로 텍스처 작업을 조금 해봤는데 접근 방식이 정말 마음에 들었습니다. 다만 요즘은 이런 3D 작업을 하지 않고 있습니다."
     },
     "cmp:substance-3d-designer:fb[0].q[0].source": {
-      "h": "d558ec2c8ab0",
-      "t": "Blender Artists, 2017"
+      "h": "8c16cb60d904",
+      "t": "Hacker News, 2021년 7월 4일"
     },
     "cmp:substance-3d-designer:fb[1].miss": {
-      "h": "383304c40a91",
-      "t": "한 분은 일부 라이브러리 노이즈가 더 높은 크기에서 실패한다고 보고했어요."
+      "h": "b767c567f307",
+      "t": "한 사용자는 **일부 라이브러리 노이즈가 배율을 높이면 실패한다**고 전했습니다."
     },
     "cmp:substance-3d-designer:fb[1].q[0].text": {
       "h": "b2b0894225b4",
@@ -477,8 +477,8 @@
       "t": "다른 사람이 제가 만든 재료를 조정할 수 있나요?"
     },
     "cmp:substance-3d-designer:qa[0][1]": {
-      "h": "9db6fb5307d2",
-      "t": "**팀이 SBSAR 파일로 작업한다면 Designer에 머무세요.** 고른 컨트롤만 담은 파일을 발행해요. Material Maker는 완성 이미지를 내보내요. 재료 유형 1개는 Godot, Unity, Unreal용 살아 있는 셰이더도 내보내지만 자기 슬라이더는 Godot와 Unity판에서 고정값이 돼요. MaterialCraft에는 자체 형식이 있고 제작자는 두 앱 모두 설치되면 슬라이더가 TextureCraft 데스크톱 앱에서 작동한다고 해요."
+      "h": "9d1dd9eece2d",
+      "t": "**팀에서 SBSAR 파일을 사용한다면 Designer를 계속 사용하세요.** 선택한 조정 항목만 포함된 파일을 게시할 수 있습니다.\n\nMaterial Maker는 완성된 이미지를 내보냅니다. 실시간 셰이더도 내보낼 수 있지만, Godot과 Unity에서는 셰이더의 슬라이더 값이 고정됩니다. MaterialCraft 형식은 TextureCraft와 MaterialCraft 데스크톱 앱이 모두 설치된 경우에만 슬라이더를 계속 조정할 수 있습니다."
     },
     "cmp:substance-3d-designer:qa[0][2]": {
       "h": "2606bd6df946",
@@ -489,8 +489,8 @@
       "t": "무료 앱 중 Designer에 가장 가까운 건 무엇인가요?"
     },
     "cmp:substance-3d-designer:qa[1][1]": {
-      "h": "8771aa7fcbb4",
-      "t": "MaterialCraft가 가장 가까워 보이고 SBS 가져오기를 꼽아요. Material Maker는 같은 아이디어로 작동하고 더 오래됐어요."
+      "h": "81e62bd23477",
+      "t": "**MaterialCraft가 가장 비슷해 보이고 SBS 가져오기를 지원한다고 안내합니다.** Material Maker도 같은 노드 방식을 사용하며 더 오랜 사용 이력이 있습니다."
     },
     "cmp:substance-3d-designer:qa[1][2]": {
       "h": "180621b9b135",
@@ -501,8 +501,8 @@
       "t": "무료 앱에서 SBSAR를 편집할 수 있나요?"
     },
     "cmp:substance-3d-designer:qa[2][1]": {
-      "h": "dca08ee3758c",
-      "t": "SBSAR는 작성자가 고른 컨트롤만 담아요. 패턴 자체를 바꾸려면 원본 SBS 프로젝트를 요청하세요."
+      "h": "7e57600596b9",
+      "t": "**아니요.** 패턴 자체를 바꿔야 한다면 원본 SBS 프로젝트를 요청하세요. SBSAR에는 제작자가 선택한 조정 항목만 포함됩니다."
     },
     "cmp:substance-3d-designer:qa[2][2]": {
       "h": "681317bd2c7b",
@@ -513,8 +513,8 @@
       "t": "이 재료를 Blender에서 쓸 수 있나요?"
     },
     "cmp:substance-3d-designer:qa[3][1]": {
-      "h": "7f9e8c86fbc4",
-      "t": "네. 이미지를 내보내 Blender 셰이더 에디터에서 연결하세요."
+      "h": "de42f9bbfd16",
+      "t": "**네.** 완성된 이미지를 내보낸 다음 Blender 셰이더 편집기에서 연결하세요."
     },
     "cmp:substance-3d-designer:qa[3][2]": {
       "h": "ec8ac4da4ba2",
@@ -525,8 +525,8 @@
       "t": "Designer뿐 아니라 Painter도 필요한가요?"
     },
     "cmp:substance-3d-designer:qa[4][1]": {
-      "h": "064d1a836ee2",
-      "t": "모델에 직접 칠하고 싶을 때만 필요해요. Adobe $59.99 Substance 3D Collection에는 둘 다 포함되고 Steam $24.99 Indie 요금제에도 그래요."
+      "h": "7c59958fca4c",
+      "t": "**모델에 직접 손으로 칠하고 싶을 때만 선택하세요.** Adobe의 $59.99 Substance 3D Collection과 Steam의 $24.99 Indie 플랜에 두 앱이 모두 포함됩니다."
     },
     "cmp:substance-3d-designer:qa[4][2]": {
       "h": "114020d3688e",
@@ -537,8 +537,8 @@
       "t": "제 MaterialCraft 프로젝트가 다른 컴퓨터에서 이미지를 왜 잃었나요?"
     },
     "cmp:substance-3d-designer:qa[5][1]": {
-      "h": "0fd535463bf8",
-      "t": "SBS 프로젝트는 이미지를 옆 별도 “resources” 폴더에 보관해요. SBS 파일과 그 폴더를 함께 보내거나 모든 것을 파일 1개에 담는 MCRAFT 프로젝트로 저장하세요."
+      "h": "e4c5c1c3c98a",
+      "t": "**SBS 파일과 “resources” 폴더를 함께 보내세요.** 또는 모든 내용이 한 파일에 담기는 MCRAFT 프로젝트로 저장하세요."
     },
     "cmp:substance-3d-designer:qa[5][2]": {
       "h": "180621b9b135",
@@ -567,6 +567,34 @@
     "gr:alternatives/substance-3d-designer:Substance 3D Designer:Performance.st": {
       "h": "51e3a01219f2",
       "t": "테스트하지 않음"
+    },
+    "alt:substance-3d-designer:orig.rev.q[0].text": {
+      "h": "ee8558797768",
+      "t": "Substance Designer로 텍스처 작업을 조금 해봤는데 접근 방식이 정말 마음에 들었습니다. 다만 요즘은 이런 3D 작업을 하지 않고 있습니다."
+    },
+    "alt:substance-3d-designer:orig.rev.q[0].source": {
+      "h": "8c16cb60d904",
+      "t": "Hacker News, 2021년 7월 4일"
+    },
+    "alt:substance-3d-designer:orig.rev.q[1].text": {
+      "h": "9ac24506dd10",
+      "t": "솔직히 SD에서 복잡한 재질을 만들려면 노력이 정말 많이 듭니다."
+    },
+    "alt:substance-3d-designer:orig.rev.q[1].source": {
+      "h": "d558ec2c8ab0",
+      "t": "Blender Artists, 2017년"
+    },
+    "cmp:substance-3d-designer:fb[0].love": {
+      "h": "6987dcf7bf44",
+      "t": "Designer를 사용하는 아티스트들은 **노드 기반으로 재질을 만드는 방식**을 좋아합니다."
+    },
+    "cmp:substance-3d-designer:fb[0].q[1].text": {
+      "h": "9ac24506dd10",
+      "t": "솔직히 SD에서 복잡한 재질을 만들려면 노력이 정말 많이 듭니다."
+    },
+    "cmp:substance-3d-designer:fb[0].q[1].source": {
+      "h": "d558ec2c8ab0",
+      "t": "Blender Artists, 2017년"
     }
   }
 }

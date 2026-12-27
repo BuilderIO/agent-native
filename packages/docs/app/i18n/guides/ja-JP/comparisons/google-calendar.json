@@ -189,16 +189,16 @@
       "t": "私たちは Agent-Native Calendar を作っています。このレビューでは、**オープンソース版とは別の新しいウェブアプリ**を取り上げます。"
     },
     "alt:google-calendar:app:calendar.rev.good[0]": {
-      "h": "cbdc0218d61c",
-      "t": "**Google Calendar をそのまま使えます。** 私たちの紹介ページによると、変更内容は Google Calendar と同期されます。"
+      "h": "d7388aa5a584",
+      "t": "**Google Calendar を使い続けられます。** 変更内容は Google Calendar と同期されます。"
     },
     "alt:google-calendar:app:calendar.rev.good[1]": {
       "h": "05d13991af91",
       "t": "**家族は何も変える必要がありません。** 共有設定は Google Calendar にあるため、共有カレンダーはそのまま共有されます。"
     },
     "alt:google-calendar:app:calendar.rev.good[2]": {
-      "h": "0c2eca2c132c",
-      "t": "**ゲストが時間を選べます。** 私たちの紹介ページによると、ゲストは予約可能な時間から選べます。"
+      "h": "dea0cbdf3472",
+      "t": "**ゲストは日時を選べます。** Agent-Native Calendar の予約可能時間から選びます。"
     },
     "alt:google-calendar:app:calendar.rev.bad[0]": {
       "h": "66238042b524",
@@ -289,8 +289,8 @@
       "t": "Google Calendar のスマートフォンアプリでは、これらのカレンダーを表示したり、予定を追加したりできます。パソコンでは、公開されているカレンダーに限り、リンクから追加できます。Agent-Native Calendar では、iCloud や Outlook のリンクを含め、共有リンクから他のカレンダーを追加できます。Thunderbird では、一般的なカレンダー規格の CalDAV を使うカレンダーや、リンクで共有されたカレンダーを追加できます。"
     },
     "cmp:google-calendar:row:google-events.note": {
-      "h": "8ead3f91a5c6",
-      "t": "当社の掲載情報によると、Agent-Native Calendar は Google Calendar と変更内容を同期できます。Thunderbird では、アドオンなしで Google の予定を表示、変更できます。予定は Google Calendar に保存されます。"
+      "h": "95560c98fed7",
+      "t": "Agent-Native Calendar は Google Calendar と変更内容を同期できます。Thunderbird ではアドオンなしで Google の予定を表示、変更できます。予定は Google Calendar に保存されます。"
     },
     "cmp:google-calendar:row:find-time.note": {
       "h": "b436b3594674",
@@ -309,8 +309,8 @@
       "t": "Google Calendar では、予定と一緒にタスクを管理できます。Thunderbird では、カレンダーの横にタスクリストが表示されます。タスクは、対応するカレンダーに保存できます。Agent-Native Calendar には、タスクリストが見当たりませんでした。"
     },
     "cmp:google-calendar:row:booking.note": {
-      "h": "645507984144",
-      "t": "無料の個人用 Google アカウントでは、予約ページを1つ利用できますが、Workspace Frontline と Essentials には予約ページが含まれていません。当社の掲載情報によると、Agent-Native Calendar では、予約可能な時間からゲストが選べます。Thunderbird のデスクトップカレンダーには予約ページがありません。開発元の別サービスである Appointment では予約ページを作成でき、Thunderbird アカウントでのサインインが必要です。"
+      "h": "bf07180f4581",
+      "t": "無料の個人用 Google アカウントでは予約ページを1つ作れますが、Workspace Frontline と Essentials には予約ページが含まれていません。ゲストは Agent-Native Calendar の予約可能時間から選べます。Thunderbird のデスクトップカレンダーには予約ページがありません。別サービスの Appointment で予約ページを作成できますが、Thunderbird アカウントへのログインが必要です。"
     },
     "cmp:google-calendar:row:conflicts.note": {
       "h": "2c3dcc5a04a4",
@@ -381,8 +381,8 @@
       "t": "Google Calendar の予定は移せますか？"
     },
     "cmp:google-calendar:qa[1][1]": {
-      "h": "347f806312ba",
-      "t": "Google Calendar はそのままお使いいただけます。当社の掲載情報によると、Agent-Native Calendar は Google Calendar と変更内容を同期します。"
+      "h": "20fc6d6a2370",
+      "t": "Google Calendar はそのまま使えます。Agent-Native Calendar は Google Calendar と変更内容を同期します。"
     },
     "cmp:google-calendar:qa[1][2]": {
       "h": "97649dff5065",
@@ -393,8 +393,8 @@
       "t": "Agent-Native Calendar は無料の Calendly 代替サービスですか？"
     },
     "cmp:google-calendar:qa[2][1]": {
-      "h": "774483c9317b",
-      "t": "当社の掲載情報によると、ゲストは予約可能な時間から選べます。無料の個人用 Google アカウントには予約ページが1つ含まれているので、まずはそちらをお試しください。"
+      "h": "63bf21e893f3",
+      "t": "ゲストは予約可能時間から選べます。無料の個人用 Google アカウントには予約ページが1つ含まれているので、まずはそちらを使ってみましょう。"
     },
     "cmp:google-calendar:qa[2][2]": {
       "h": "903a4e0d600e",

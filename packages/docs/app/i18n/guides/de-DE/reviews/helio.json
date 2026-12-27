@@ -427,6 +427,10 @@
     "gr:reviews/helio:Helio:Compatibility.st": {
       "h": "6cd49c0652e4",
       "t": "Noch nicht testbar"
+    },
+    "rev:helio:note:cut-clips": {
+      "h": "17d64408c1fe",
+      "t": "Mit Ableton Live können Sie Audio in der Zeitleiste teilen, kürzen und verschieben. Helio arbeitet mit Noten, nicht mit Aufnahmen."
     }
   }
 }

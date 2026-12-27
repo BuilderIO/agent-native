@@ -509,8 +509,8 @@
       "t": "**先搬移一場已完成的拍攝**，並保留 Lightroom 照片庫，直到確認副本符合預期。"
     },
     "alt:lightroom:compat.table.caption": {
-      "h": "2a1d37db23f6",
-      "t": "圖錄與 XMP 讀取來自開發者的文件，未經測試。RAW 結果是實測。某些 Nikon、Olympus 與 OM System 檔案在 LightCraft 只會以預覽開啟。"
+      "h": "12287c6962b9",
+      "t": "我們開啟了 RAW 檔案，但沒有測試型錄或 XMP 匯入。LightCraft 只能以預覽方式開啟部分 Nikon、Olympus 和 OM System 檔案。"
     },
     "alt:lightroom:compat.table.col[0]": {
       "h": "40e61e1c37af",
@@ -541,24 +541,24 @@
       "t": "桌面版匯入 Classic 圖錄"
     },
     "alt:lightroom:compat.table.row[1].c[1]": {
-      "h": "03503d5da6ad",
-      "t": "大型檔案讓網頁版當機"
+      "h": "ff2a53a068aa",
+      "t": "大型 RAW 匯出作業會讓網頁應用程式當機"
     },
     "alt:lightroom:compat.table.row[1].c[2]": {
       "h": "2231e90d98dc",
       "t": "智慧型集合會變成一般相簿。五張單張照片（最高 42 MP）全都以原始尺寸匯出。**四張 45 到 60 MP 的照片全都讓網頁版當掉**，含有 42 MP 照片的 8 組批次中也有 6 組當掉。"
     },
     "alt:lightroom:compat.table.row[2].c[0]": {
-      "h": "e5326f9e8e28",
-      "t": "圖錄轉移不明"
+      "h": "fadeeb627d97",
+      "t": "沒有確認的目錄匯入功能"
     },
     "alt:lightroom:compat.table.row[2].c[1]": {
       "h": "b7cb3c9f789d",
       "t": "20 張開啟了 20 張"
     },
     "alt:lightroom:compat.table.row[2].c[2]": {
-      "h": "29f9de769d99",
-      "t": "RawTherapee 開啟資料夾中的 20 張 RAW 照片，套用曝光調整，並將 20 張全部匯出為原始尺寸的 JPEG。目錄和編輯內容的轉移尚未測試。"
+      "h": "540614a1f0cd",
+      "t": "RawTherapee 從資料夾開啟了 20 張 RAW 照片，調整曝光後，**將 20 張照片全數匯出為原尺寸 JPEG**。我們尚未測試移轉目錄或編輯內容。"
     },
     "alt:lightroom:cred[0].text": {
       "h": "a27a4e22587f",

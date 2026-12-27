@@ -5,8 +5,8 @@
       "t": "Final Cut Pro 會讓鏡頭、標題和音樂在你重新編排影片時保持在一起。Kdenlive、FilmCraft 和 Shotcut 都是免費的，但**如果你離開，這樣建立的專案會怎麼處理？**"
     },
     "alt:final-cut-pro:overview": {
-      "h": "6f74fb370da8",
-      "t": "Kdenlive 適合在各種電腦上處理較長的專案，使用手冊也介紹了多機剪輯。Shotcut 適合簡單的單機剪輯；FilmCraft 則適合喜歡 Premiere Pro 版面配置的人。這三款軟體都使用獨立軌道，因此**在決定使用前，請確認場景移動時音樂和標題也會一起移動**。"
+      "h": "dfed82d3d9bc",
+      "t": "Kdenlive 適合較長的專案，並提供多機剪輯工具。Shotcut 適合簡單的單機位剪輯；FilmCraft 則適合喜歡 Premiere Pro 版面配置的人。這三款應用程式都使用獨立軌道，因此**確認音樂和標題會跟著場景一起移動，再決定是否採用**。"
     },
     "alt:final-cut-pro:orig.intro": {
       "h": "91840665ea41",
@@ -173,12 +173,12 @@
       "t": "**重複使用場景，不必複製。**變更巢狀序列後，所有使用到它的位置都會更新。"
     },
     "alt:final-cut-pro:app:kdenlive.rev.good[1]": {
-      "h": "accbd4d571d7",
-      "t": "**同時檢查色彩和亮度。**在我們的專案中，Kdenlive 的色輪和示波器並排顯示，您可以檢查色階，不必切換面板。"
+      "h": "3c7aa88c2d5b",
+      "t": "**請一併檢查色彩和亮度。**色輪就在示波器旁邊，你可以不必切換面板就檢查亮度數值。"
     },
     "alt:final-cut-pro:app:kdenlive.rev.bad[0]": {
-      "h": "77ace3bef2af",
-      "t": "**移動場景前先群組片段。**Kdenlive 的使用手冊說明，將鏡頭與標題和音樂群組在一起，移動時就能讓它們保持對齊。"
+      "h": "087d2ec679fc",
+      "t": "**移動場景之前，請先將片段分組。**把鏡頭和它的標題、音樂放在同一組，移動時就會保持對齊。若忘了分組，它們就會留在原地。"
     },
     "alt:final-cut-pro:app:kdenlive.rev.bad[1]": {
       "h": "5de220e935b1",
@@ -289,20 +289,20 @@
       "t": "European Space Agency"
     },
     "alt:final-cut-pro:app:filmcraft.rev.intro": {
-      "h": "004d1725bb19",
-      "t": "這 3 款軟體中，只有 FilmCraft 說明了**讀取和寫入 Final Cut Pro XML (FCPXML)**。它列出的版本比 Apple 提供匯出的版本舊。"
+      "h": "aa24dce05c2d",
+      "t": "這三款應用程式中，只有 FilmCraft 列出**交換 Final Cut Pro XML (FCPXML) 的方式**。它列出的版本比 Apple 提供匯出的版本舊。"
     },
     "alt:final-cut-pro:app:filmcraft.rev.good[0]": {
-      "h": "5bad2f8ad8de",
-      "t": "**在同一場景中切換不同角度。**FilmCraft 說明了多機剪輯功能。您可以用巢狀序列將整個場景作為單一片段重複使用。"
+      "h": "6e56ea59436b",
+      "t": "**沿著時間軸拖曳，畫面就會跟著移動。**在 Mac 應用程式中，跳到其他時間點不到十分之一秒。我們沒有測量網頁版 Get 的安裝時間。"
     },
     "alt:final-cut-pro:app:filmcraft.rev.good[1]": {
-      "h": "0a462e9669c3",
-      "t": "**邊看邊錄製混音。**播放時，混音器可以錄下推桿移動，之後也能在時間軸上調整。我們還沒錄製過混音。"
+      "h": "93e3a0f72e73",
+      "t": "**在場景中切換拍攝角度。**FilmCraft 提供多機位控制項；巢狀序列則能讓你把整個場景當成一個片段重複使用。我們沒有在其中測試鏡頭切換。"
     },
     "alt:final-cut-pro:app:filmcraft.rev.bad[0]": {
-      "h": "a210fd4aa89f",
-      "t": "**預留時間重做部分剪輯。**FilmCraft 的匯入程式會略過 FCPXML 中的標題、獨立音訊片段、多機片段和同步片段。"
+      "h": "1049bb84c8e4",
+      "t": "**請預留時間重做部分剪輯。**FilmCraft 讀取 FCPXML 時會略過標題、獨立音訊片段、多機位片段和同步片段。"
     },
     "alt:final-cut-pro:app:filmcraft.rev.bad[1]": {
       "h": "993aa9369e42",
@@ -421,20 +421,20 @@
       "t": "**將語音轉成字幕。**你可以直接在 Speech to Text 視窗下載語音模型。我們還沒試過。"
     },
     "alt:final-cut-pro:app:shotcut.rev.good[1]": {
-      "h": "0be70dad7040",
-      "t": "**使用較小的副本剪輯。**Shotcut 列出稱為代理檔的低解析度副本，原始影片播放不順時可以使用。"
+      "h": "b1b00b43d1a2",
+      "t": "**使用較小的副本來剪輯。**如果原始素材播放不順，Shotcut 可以改用稱為代理檔的低解析度副本。我們沒有試用這項功能。"
     },
     "alt:final-cut-pro:app:shotcut.rev.bad[0]": {
-      "h": "e84f58ec98d2",
-      "t": "**為標題和效果預留時間。**Shotcut 在「Filters」下列出文字和尺寸調整控制項。一位曾使用 Final Cut Pro 的使用者表示，他想念現成的效果。"
+      "h": "2e2b5bbc21a0",
+      "t": "**請預留時間處理標題和效果。**文字和尺寸控制項位於 Filters 中。一位曾使用 Final Cut Pro 的使用者表示，他很懷念現成的效果。"
     },
     "alt:final-cut-pro:app:shotcut.rev.bad[1]": {
       "h": "af5f102efcd5",
       "t": "**為匯出預留時間。**Shotcut 匯出我們的 5 分鐘影片花了 186 秒，時間將近是 Kdenlive 的 2 倍。"
     },
     "alt:final-cut-pro:app:shotcut.rev.bad[2]": {
-      "h": "9cc331590752",
-      "t": "**手動安排相機切換。**Shotcut 列出音訊對齊功能，但我們在應用程式和功能列表中都找不到多機切換器。"
+      "h": "23c079159660",
+      "t": "**請手動規劃鏡頭切換。**Shotcut 可以依聲音對齊片段，但我們在應用程式和功能清單中都沒有找到多機位切換器。"
     },
     "alt:final-cut-pro:app:shotcut.rev.q[0].text": {
       "h": "934da52ea031",
@@ -669,8 +669,8 @@
       "t": "Apple 的 Magnetic Timeline 預設會讓連結片段跟著鏡頭移動。在這三款以軌道為基礎的剪輯軟體中，**重新安排場景前，請確認哪些內容會跟著鏡頭移動**。四款軟體都有記載支援 SRT 字幕，因此即使更換剪輯方式，您仍可匯入字幕檔。"
     },
     "cmp:final-cut-pro:takeaway": {
-      "h": "5dfd93993d22",
-      "t": "**如果你需要修改現有的資料庫**，或依賴連接片段隨場景移動的方式，請繼續使用 Final Cut Pro。沒有任何一款免費剪輯軟體能完整開啟 Final Cut Pro 剪輯。\n\n請先保留 Mac 的使用權，直到你在新剪輯軟體中檢查完整個專案。\n\n如果你在 Windows 或 Linux 上使用多部攝影機拍攝，請親自試用 Kdenlive 的多機位工具。它可以在播放時切換角度，但我們還沒試過。\n\n如果你想試試 XML，請先用短片段的副本測試 FilmCraft。開發者稱它仍是 alpha 版，而我們尚未確認它能否交接給 Final Cut Pro。\n\n單機位剪輯並需要字幕時，請選 Shotcut。如果你已有字幕，Shotcut 可以匯入 SRT 檔案。\n\n若要自動產生字幕，你可以在應用程式中下載語音模型。我們還沒試過。"
+      "h": "6fc5c09868be",
+      "t": "**如果你需要修改現有資料庫，或仰賴連結片段隨場景一起移動的方式，請繼續使用 Final Cut Pro。**沒有任何一款免費剪輯軟體能完整開啟 Final Cut Pro 專案，因此在新剪輯軟體中檢查完整專案之前，請先確保還能使用 Mac。\n\n**如果你在 Windows 或 Linux 上使用多台攝影機拍攝，可以看看 Kdenlive。**它能在播放時切換角度，但我們沒有試用過。\n\n**單機位剪輯並需要字幕時，可以選擇 Shotcut。**你可以匯入 SRT 檔，或在應用程式中下載語音模型；我們沒有試用過這項功能。\n\n**如果你熟悉 Premiere Pro 的版面配置，可以用短片剪輯的副本試試 FilmCraft。**開發者稱它仍處於 alpha 階段，我們沒有在 Final Cut Pro 中開啟它的檔案。"
     },
     "cmp:final-cut-pro:method": {
       "h": "75add6519a11",
@@ -789,8 +789,8 @@
       "t": "一位從 Premiere 轉來的剪輯者喜歡**熟悉的控制項**。另一位則使用 FilmCraft 的命令列，將手機錄影製作成產品影片。"
     },
     "cmp:final-cut-pro:fb[2].miss": {
-      "h": "9fa5c439c20c",
-      "t": "一位 ProVideo Coalition 評測者無法重新連結遺失的媒體。"
+      "h": "c75410aff5b7",
+      "t": "ProVideo Coalition 的評論者**無法重新連結遺失的媒體檔案**。"
     },
     "cmp:final-cut-pro:fb[2].q[0].text": {
       "h": "21b0c0b6b232",
@@ -971,6 +971,10 @@
     "cmp:final-cut-pro:qa[6][2]": {
       "h": "acde47d10de8",
       "t": "FilmCraft 的交換格式"
+    },
+    "alt:final-cut-pro:app:filmcraft.rev.good[2]": {
+      "h": "0a462e9669c3",
+      "t": "**播放時錄下混音調整。**混音器可以在播放時錄下推桿的移動，之後也能在時間軸上調整。我們沒有錄製混音。"
     }
   }
 }

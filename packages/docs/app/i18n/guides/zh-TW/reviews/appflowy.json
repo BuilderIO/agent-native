@@ -439,6 +439,10 @@
     "gr:reviews/appflowy:Notion:Performance.st": {
       "h": "51e3a01219f2",
       "t": "未測試"
+    },
+    "rev:appflowy:note:format-pages": {
+      "h": "9972eb490b37",
+      "t": "兩者都支援標題、清單、核取方塊和圖片。我們使用的 Notion 頁面包含這四種內容。"
     }
   }
 }

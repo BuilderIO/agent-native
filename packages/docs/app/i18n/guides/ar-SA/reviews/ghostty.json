@@ -57,8 +57,8 @@
       "t": "Ghostty طرفية مجانية تضم علامات تبويب وأجزاء منقسمة وبحثًا. تعرّف على مقارنتها بـ Warp في الأوامر اليومية وسير العمل الجماعي."
     },
     "rev:ghostty:v.intro": {
-      "h": "1c9d5f94148f",
-      "t": "يناسب Ghostty **الأشخاص الذين يعرفون صدفتهم بالفعل** ويريدون طرفية جاهزة للاستخدام فورًا. يقدّم Warp مساعدة أكبر في كتابة الأوامر ومشاركة النتائج مع الزملاء."
+      "h": "082c5656ceaf",
+      "t": "**عندما يفشل أمر في سجل طويل، كيف تعثر عليه وتمرره للآخرين؟** يقدم Warp مساعدة أكبر في كتابة الأوامر ومشاركة النتائج مع أعضاء الفريق."
     },
     "rev:ghostty:v.good[0]": {
       "h": "83a7d15fd1de",
@@ -547,6 +547,58 @@
     "gr:reviews/ghostty:Warp:Compatibility.st": {
       "h": "f83d298e6751",
       "t": "لم يُقيّم"
+    },
+    "rev:ghostty:note:edit-commands": {
+      "h": "8e0e6dd5da67",
+      "t": "في Ghostty، تنقل النقرة العادية المؤشر وحده في Fish 4.1 أو أحدث وNushell 0.111 أو أحدث. أما في الصدَفات الأخرى، فيعتمد ذلك على تكامل الصدفة في Ghostty."
+    },
+    "rev:ghostty:note:suggestions": {
+      "h": "ec60338f9841",
+      "t": "يقترح Warp الأوامر ويكملها أثناء الكتابة. أما Ghostty فلا يفعل ذلك بنفسه، لكن صدفة مثل Fish يمكنها اقتراح الأوامر في أي من الطرفيتين."
+    },
+    "rev:ghostty:note:command-blocks": {
+      "h": "d0d8cc767242",
+      "t": "يتعامل Warp مع كل أمر ومخرجاته ككتلة واحدة يمكنك تصفيتها أو مشاركتها. أما Ghostty فيتيح تحديد مخرجات أمر واحد، لكنه لا يوفّر كتلًا لتصفيتها أو مشاركتها."
+    },
+    "rev:ghostty:note:search-output": {
+      "h": "78ab4ae0d6b5",
+      "t": "يمكن لـ Warp أيضًا البحث داخل كتلة واحدة. ويحتوي Ghostty على بحث مدمج في المخرجات."
+    },
+    "rev:ghostty:note:split-panes": {
+      "h": "b7dbcffcf069",
+      "t": "يتيح Warp وGhostty تقسيم النافذة رأسيًا أو أفقيًا."
+    },
+    "rev:ghostty:note:plain-english": {
+      "h": "fea5cce6cad1",
+      "t": "يمكن لوكيل Warp تحويل طلب مكتوب بلغة بسيطة إلى أمر. ويوفّر Ghostty ذلك من خلال التعديل Suggest commands على Mac فقط."
+    },
+    "rev:ghostty:note:command-palette": {
+      "h": "3ad1b03ddf23",
+      "t": "يحتوي Warp وGhostty على لوحة أوامر."
+    },
+    "rev:ghostty:note:finish-alerts": {
+      "h": "5eeb23e31e62",
+      "t": "في Ghostty، يمكنك تفعيل هذا الخيار في ملف الإعدادات."
+    },
+    "rev:ghostty:note:any-shell": {
+      "h": "7f573da14509",
+      "t": "يشغّل Warp bash وzsh وfish وPowerShell، وينتقل إلى أحدها إذا استخدمت صدفة أخرى. أما Ghostty فيفتح مباشرة على الصدفة التي تستخدمها."
+    },
+    "rev:ghostty:note:share-output": {
+      "h": "02c3b4d7b5c5",
+      "t": "يمكن لـ Ghostty حفظ المخرجات في ملف بدلًا من ذلك."
+    },
+    "rev:ghostty:note:hotkey-window": {
+      "h": "408b6d3888cc",
+      "t": "يسمّي Ghostty هذه الميزة quick terminal. يمكنك اختيار الاختصار، لكنها لا تعمل على Linux مع GNOME أو X11. أما ميزة Warp فلها قيود على بعض أجهزة سطح المكتب في Linux."
+    },
+    "rev:ghostty:note:windows": {
+      "h": "7ba61c4b8c8a",
+      "t": "تخلّى مطوّرو Ghostty عن خططهم لإصدار نسخة لنظام Windows."
+    },
+    "rev:ghostty:note:mac-linux": {
+      "h": "55a7ede4e62e",
+      "t": "يتوفر Warp وGhostty بنسختين لنظامي Mac وLinux."
     }
   }
 }

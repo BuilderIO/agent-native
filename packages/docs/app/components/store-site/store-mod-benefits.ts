@@ -1111,7 +1111,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "**Catch a Reply All that quietly picked up a new, external or lookalike recipient** before you send it.",
     points: [
-      "Recipients added since the previous reply are highlighted alongside external domains and lookalike addresses.",
+      "Compares your To, Cc and Bcc lines against the previous message in the thread.",
       "Remove an unexpected recipient in one click from the inline strip, with Undo remove to bring it back.",
       "Close the strip or press Esc to dismiss the check and return to the normal compose bar.",
     ],
@@ -1537,11 +1537,11 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     points: [
       "Clicking a name highlights the files that use it on added lines, although comments and unrelated names spelled the same way match too because the check reads text only.",
       "You can mark files reviewed and step to the next unreviewed one without returning to the map each time, and you save a note before switching files or the draft is lost.",
-      "Clicking a tile opens that file's diff, and when the newer side is checked out with no uncommitted changes, a fix you save there edits the real file in your checkout.",
+      "When the newer side of a local comparison is checked out with no uncommitted changes, a fix you save in the diff edits the real file in your checkout.",
       "An LCOV coverage report from one test on the newer commit can color lines by whether a test ran them.",
     ],
     howTo:
-      "Choose Pull Request Map: Open Comparison in the Command Palette, paste a public pull request address or enter revisions such as main...HEAD, then open the comparison. With Canvas off, choose Pull Request Map: Toggle Map from the palette. Press Option-Command-R to mark a file reviewed.",
+      "Choose Pull Request Map: Open Comparison in the Command Palette, paste a public pull request address or enter revisions such as main...HEAD, then choose Map to view the tiles.",
   },
   "vscode-peel-stack": {
     intro:

@@ -25,10 +25,10 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "Plan to export from the command line (which needs FFmpeg and a browser), because the editor here can fail to export MP4 files. HyperFrames can’t open After Effects projects.",
   ],
   t3: [
-    "T3 Code keeps your coding agent’s conversation beside the project files and Git changes. You can follow a change as the agent works and check how the result compares with your request.",
-    "Describe a bug and trace it through the project files beside the agent’s explanation. Review its fix before you commit, or **answer an agent from your phone**.",
-    "T3 Code is still in beta. The desktop app is free, while agent subscriptions are separate.",
-    "There’s no hosted version, so agents stop when your computer does. Two agents can edit the same files by default, so give each job its own copy of the project.",
+    "T3 Code keeps your coding agents’ conversations in one inbox. When an agent fixes a bug, you can **review the changed lines beside your request** before you commit.",
+    "Two agents can edit the same files by default. Choose New worktree to give a second job its own copy of the project.",
+    "You can answer an agent from your phone, but the computer running the job has to stay on. T3 Code has no hosted version.",
+    "The desktop app is free and still in beta. Agent subscriptions cost extra.",
   ],
   appflowy: [
     "AppFlowy gives you **project pages, boards and calendars on your own computer**. You can start offline without an account or a server.",
@@ -313,9 +313,9 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "The version here starts offline with update checks off and leaves out document search. Groups of more than 50 people in any 30 days must keep Open WebUI’s name and logo unless they get written permission or a license.",
   ],
   openclaw: [
-    "Chat with an AI assistant from the Control UI on your own computer. Watch tool runs as they work and **manage local sessions without sending your setup to a hosted service**.",
-    "The version here turns messaging channels and scheduled jobs off, so recurring work waits for OpenClaw’s own download.",
-    "You choose the model and pay any usage charges yourself. If you use a hosted model, your messages go to that provider.",
+    "Keep a separate conversation for each project. For a trail guide, you could ask OpenClaw what’s left to do, then use the same chat to choose a cover photo.",
+    "You can **run the model on your computer or use a hosted provider**. A hosted provider receives your messages, and you pay any usage charges.",
+    "The version you get here turns off scheduled jobs and chat apps. For a daily update in WhatsApp, use OpenClaw’s own download and leave the computer running.",
   ],
   stackedit: [
     "Write a post, README or set of notes in Markdown on the left **while the finished page builds beside it and scrolls along as you type**. Nothing needs to be installed.",
@@ -352,6 +352,16 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
 };
 
 export const appHighlights: Partial<Record<string, readonly string[]>> = {
+  t3: [
+    "Send comments on changed lines back to the agent",
+    "Run checks in the built-in terminal",
+    "Switch agents in the middle of a task",
+  ],
+  openclaw: [
+    "Review the tools your assistant uses",
+    "Save reusable instructions as skills",
+    "Read and edit the notes your assistant remembers",
+  ],
   opencode: [
     "Choose a free model or connect your own provider",
     "Resume an earlier coding session",

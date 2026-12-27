@@ -429,8 +429,8 @@
       "t": "Lassen sich Dateien aus der QCAD-Testversion in Community öffnen?"
     },
     "alt:autocad:app:qcad.rev.qa[0].a": {
-      "h": "b973a35cd444",
-      "t": "**Nein.** Die Testversion enthält den DWG-Import von Professional. Community öffnete einige DXF 2018-Dateien, konnte aber nur als DXF 2000 (R15) speichern. Bewahren Sie das Original auf, wenn Sie ein neueres Format benötigen."
+      "h": "ede60b2cbebe",
+      "t": "**Die Testversion enthält den DWG-Importer von Professional.** In QCAD Community fehlt er. Community konnte einige DXF-2018-Dateien öffnen, aber nur als DXF 2000 (R15) speichern. Behalten Sie das Original, wenn Sie ein neueres Format brauchen."
     },
     "alt:autocad:app:qcad.rev.qa[0].sources[0]": {
       "h": "5d671adf56c4",
@@ -481,8 +481,8 @@
       "t": "Kann ich die Zeichnung an jemanden zurücksenden, der AutoCAD verwendet?"
     },
     "alt:autocad:compat.body": {
-      "h": "a12492aa45c0",
-      "t": "**Behalten Sie das ursprüngliche DWG.** Wenn DXF akzeptabel ist, senden Sie eine Kopie mit einer Änderung und bitten Sie den Empfänger, sie in AutoCAD zu öffnen, zu versuchen, Ihre Änderung zu ändern, Layouts zu wechseln und verknüpfte Zeichnungen zu prüfen. Die Agent-Native-Version von CADCraft braucht DXF, und seine Hersteller warnen, die separate Desktop-App könne beim Speichern von DWG Objekte verlieren. Ein Nutzer berichtete, ein von CADCraft gespeichertes DWG habe sich in AutoCAD geöffnet, aber sie konnten Layouts nur einmal wechseln."
+      "h": "0a61915b7c73",
+      "t": "**Behalten Sie die originale DWG-Datei.** Wenn Ihr Kunde DXF akzeptiert, senden Sie eine Kopie mit einer Änderung. Bitten Sie ihn, sie in AutoCAD zu bearbeiten, Layouts zu wechseln und verknüpfte Zeichnungen zu prüfen.\n\nDie CADCraft-App, die Sie hier erhalten, benötigt DXF. Die Entwickler warnen, dass die separate Desktop-App beim Speichern als DWG Objekte verlieren kann. Ein Nutzer berichtete, dass sich eine mit CADCraft gespeicherte DWG-Datei in AutoCAD öffnen ließ, er aber nur einmal zwischen Layouts wechseln konnte."
     },
     "alt:autocad:compat.evidence": {
       "h": "5c86c40bcca3",

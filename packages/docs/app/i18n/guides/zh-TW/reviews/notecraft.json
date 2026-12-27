@@ -13,8 +13,8 @@
       "t": "NoteCraft 讓您在筆記頁面的任何位置安排文字、圖片和草圖。您能**保留一份可在應用程式外閱讀的副本**嗎？"
     },
     "rev:notecraft:choice": {
-      "h": "aafafb1f0acb",
-      "t": "免費開源的筆記本，風格與 OneNote 相似"
+      "h": "3116c5574e6c",
+      "t": "一款免費、開源的 Microsoft OneNote 替代方案"
     },
     "rev:notecraft:reason": {
       "h": "97637a842a15",
@@ -97,32 +97,32 @@
       "t": "NoteCraft 中有兩幅 Hokusai 版畫、打字筆記，以及用紅筆寫在同一頁上的「掛高一點」"
     },
     "rev:notecraft:slides[0].alt": {
-      "h": "cb40366ef979",
-      "t": "NoteCraft 清單，內容為虛構的渡輪啟航待辦事項。"
+      "h": "102422f4a771",
+      "t": "NoteCraft 中在葛飾北齋版畫旁的手寫箭頭與筆記。"
     },
     "rev:notecraft:slides[0].clip.alt": {
       "h": "cb40366ef979",
       "t": "NoteCraft 清單，內容為虛構的渡輪啟航待辦事項。"
     },
     "rev:notecraft:slides[1].alt": {
-      "h": "85041ae6079e",
-      "t": "NoteCraft 中有一份清單、Hokusai 的《神奈川沖浪裏》，以及版畫表格"
+      "h": "cb40366ef979",
+      "t": "包含虛構渡輪啟航任務的 NoteCraft 待辦清單。"
     },
     "rev:notecraft:method[0][0]": {
-      "h": "55dcd0265d3a",
-      "t": "在網頁版 0.0.42 中，「File」選單可以正常使用。在 Agent-Native Desktop 0.2.2099 中，開啟「File」時 NoteCraft 0.0.34 會卡住，而「Send Page」則出現匯出錯誤。"
+      "h": "8be1b7dfed6b",
+      "t": "在檔案評等部分，我們在 Linux 上檢查了 NoteCraft 0.0.44 命令列匯入工具從公開測試集中擷取的 9 個 .one 節區與 1 個 .onepkg 筆記本封裝檔的文字內容，10 個檔案全數通過。我們並未將複本匯回 OneNote。"
     },
     "rev:notecraft:method[1][0]": {
-      "h": "95b2a67b849d",
-      "t": "我們參考了大學指南和說明文件來匯入 OneNote 筆記本。我們無法確認目前版本是否能在不登入帳戶的情況下啟動。"
+      "h": "7b83a35117ec",
+      "t": "在另一項 Mac 檢查中，5 本課程筆記本中有 2 本各包含超過 1,000 張圖片。我們在其中 1 本筆記本的兩頁中檢查了畫筆落點。"
     },
     "rev:notecraft:method[2][0]": {
-      "h": "167830bcaf85",
-      "t": "在我們檢查的 12 個月份中，Homebrew 每個月都列出 OneNote for Mac 的新版本。"
+      "h": "55dcd0265d3a",
+      "t": "File 選單在網頁版 0.0.42 中運作正常。在 Agent-Native Desktop 0.2.2099 中，NoteCraft 0.0.34 在我們開啟 File 選單時當機，且 Send Page 出現匯出錯誤。"
     },
     "rev:notecraft:method[3][0]": {
-      "h": "ae8e694cd403",
-      "t": "其他檔案格式請參閱"
+      "h": "95b2a67b849d",
+      "t": "我們參考了匯入 OneNote 筆記本的大學指南與官方文件。我們無法確認目前版本是否能在沒有帳號的情況下啟動。"
     },
     "rev:notecraft:method[3][1]": {
       "h": "e9ef3b8c4c4c",
@@ -133,8 +133,8 @@
       "t": "。"
     },
     "rev:notecraft:method[4][0]": {
-      "h": "348e87f7b6f5",
-      "t": "2026 年 12 月，我們在 Mac 上使用 NoteCraft 0.0.42 和自己的筆記進行測試。我們也用匯入工具處理了五本學生公開分享的課程筆記本，並在 NoteCraft 中開啟其中一本。2026 年 12 月 24 日，我們在 Mac 上以 Agent-Native Desktop 0.2.2099 試用 NoteCraft 0.0.34。我們結束並重新開啟應用程式，點選「File」，再試著匯出筆記本。我們沒有登入 OneNote。"
+      "h": "167830bcaf85",
+      "t": "在我們檢查的 12 個月期間內，Homebrew 每個月都有列出新版 OneNote for Mac。"
     },
     "rev:notecraft:compat.heading": {
       "h": "71e076d9887b",
@@ -153,8 +153,8 @@
       "t": "您要匯入的內容"
     },
     "rev:notecraft:compat.table.takeaway": {
-      "h": "084477145b95",
-      "t": "將原始檔收起來前，請先**檢查圖片和手寫內容**，確認常用的頁面都正常。"
+      "h": "295e3cc969c0",
+      "t": "**A 級評等僅涵蓋匯入的文字內容。**在 Linux 上 10 個檔案全數通過該項檢查。在您把原始檔案收起來之前，請先另外確認圖片與手寫筆跡。"
     },
     "rev:notecraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -169,8 +169,8 @@
       "t": "5 本中有 5 本成功轉換"
     },
     "rev:notecraft:compat.table.row[0].c[1]": {
-      "h": "029708ba6d49",
-      "t": "匯入後請檢查圖片和筆跡。Mac 工具在五本筆記本中的兩本標示出**圖片或檔案遺失**。其中兩本各有超過 1,000 張圖片。我們在 Mac 應用程式中開啟一本筆記本；檢查的兩個頁面裡，筆跡都偏高約兩行。"
+      "h": "c6b01fd8ac3c",
+      "t": "在另一項檢查中，Mac 匯入工具在 5 本筆記本中有 2 本標記了**遺失圖片或檔案**。在我們檢視其中 1 本筆記本的兩頁中，畫筆標記的位置都偏高了約兩行。"
     },
     "rev:notecraft:compat.table.row[1].c[0]": {
       "h": "12698ce1ea5c",
@@ -189,12 +189,12 @@
       "t": "我們找不到**將可編輯筆記本傳回 OneNote 的方法**。NoteCraft 的 Mac 桌面應用程式會將每個頁面儲存在本機資料夾中。"
     },
     "rev:notecraft:story:typing-anywhere-in-notecraft.heading": {
-      "h": "4bff04b83c06",
-      "t": "我可以畫草圖並標註規劃圖嗎？"
+      "h": "4d7d8d0fbc16",
+      "t": "我可以在圖片旁邊加上筆記嗎？"
     },
     "rev:notecraft:story:typing-anywhere-in-notecraft.body": {
-      "h": "0f50fe9e2f0f",
-      "t": "**您可以移動標籤，而不移動底下的圖片。**在 Agent-Native 中，即使重新啟動後，我們輸入的筆記仍留在原處。"
+      "h": "b720e56801ca",
+      "t": "**您可以移動標籤而不必移動圖片。**這樣就能在某張版畫下方留出圖說空間，並在另一張旁邊加上註解。\n\n在 Agent-Native 中，即使重新啟動程式，我們輸入的筆記依然留在原本放置的位置。"
     },
     "rev:notecraft:story:typing-anywhere-in-notecraft.img[0].alt": {
       "h": "9659fad838c5",
@@ -229,8 +229,8 @@
       "t": "NoteCraft 能再次找到我的筆記嗎？"
     },
     "rev:notecraft:story:searching-in-notecraft.body": {
-      "h": "c032821f64e9",
-      "t": "**搜尋結果會顯示在開啟的頁面旁。**您可以檢查多個頁面，不必重新開始。搜尋結果包含所有有出現搜尋詞的頁面。\n\n設定完成後，NoteCraft 也提供圖片內拉丁字母印刷文字的搜尋功能。我們尚未試用。"
+      "h": "ea046034c364",
+      "t": "**搜尋功能會將符合的結果保留在開啟頁面的旁邊。**您可以在結果之間切換而不必重新搜尋。每個包含我們搜尋字詞的頁面都有出現在清單中。\n\nNoteCraft 的開發者表示，透過額外設定，您還可以搜尋圖片內的拉丁字母印刷文字。我們尚未測試該功能。"
     },
     "rev:notecraft:story:searching-in-notecraft.img[0].alt": {
       "h": "131bdfcd44c9",
@@ -345,28 +345,52 @@
       "t": "尚未測試"
     },
     "gr:reviews/notecraft:Microsoft OneNote:Performance.s": {
-      "h": "d449fa7bcba4",
-      "t": "我們沒有計時，因為各應用程式中沒有設定相同的筆記本。"
+      "h": "0521e4c9d91f",
+      "t": "我們沒有登入 OneNote，因此沒有可計時的筆記本。"
     },
     "gr:reviews/notecraft:Microsoft OneNote:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "目前無法測試"
+      "h": "51e3a01219f2",
+      "t": "未測試"
     },
     "gr:reviews/notecraft:NoteCraft:Performance.s": {
       "h": "d0d1e73f7f79",
       "t": "我們在 Mac 上將一份約 176,000 字的指南貼到 NoteCraft。文字全都貼上了，但頁面停留在頂端，所以計時器無法判斷貼上作業何時完成。"
     },
     "gr:reviews/notecraft:NoteCraft:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "目前無法測試"
+      "h": "f83d298e6751",
+      "t": "未評等"
     },
     "gr:reviews/notecraft:NoteCraft:User feedback.s": {
-      "h": "566b62c448fb",
-      "t": "我們尚未查證 NoteCraft 使用者回饋評分所需的 10 則第一手意見。"
+      "h": "1e63d9eb63dd",
+      "t": "我們找不到關於 NoteCraft 的近期第一手使用回報。評等需要至少 10 則回報。"
     },
     "gr:reviews/notecraft:NoteCraft:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "回報數量不足"
+    },
+    "rev:notecraft:slides[1].clip.alt": {
+      "h": "cb40366ef979",
+      "t": "包含虛構渡輪啟航任務的 NoteCraft 待辦清單。"
+    },
+    "rev:notecraft:slides[2].alt": {
+      "h": "85041ae6079e",
+      "t": "顯示待辦清單、葛飾北齋《神奈川沖浪裏》與版畫表格的 NoteCraft 畫面"
+    },
+    "rev:notecraft:method[5][0]": {
+      "h": "ae8e694cd403",
+      "t": "關於其他檔案格式，請參閱 "
+    },
+    "rev:notecraft:method[5][1]": {
+      "h": "e9ef3b8c4c4c",
+      "t": "NoteCraft 支援匯出的格式"
+    },
+    "rev:notecraft:method[5][2]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "rev:notecraft:method[6][0]": {
+      "h": "348e87f7b6f5",
+      "t": "我們於 2026 年 12 月在 Mac 上使用 NoteCraft 0.0.42 測試了我們自己的筆記，也對學生公開分享的 5 本課程筆記本執行了匯入工具，並在 NoteCraft 中開啟其中 1 本。2026 年 12 月 24 日，我們在 Mac 上的 Agent-Native Desktop 0.2.2099 中試用了 NoteCraft 0.0.34，我們結束並重新開啟程式、點擊 File 並嘗試匯出筆記本。我們並未登入 OneNote。"
     }
   }
 }

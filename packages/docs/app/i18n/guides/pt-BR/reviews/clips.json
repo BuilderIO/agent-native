@@ -399,6 +399,50 @@
     "gr:reviews/clips:Cap:Performance.st": {
       "h": "6cd49c0652e4",
       "t": "Ainda não foi possível testar"
+    },
+    "rev:clips:note:trim": {
+      "h": "6503883fbe13",
+      "t": "O Loom exige o plano Business. O Clips permite aparar na linha do tempo gratuitamente."
+    },
+    "rev:clips:note:transcripts": {
+      "h": "4718234c6e5f",
+      "t": "O Loom cria transcrições em todos os planos. O Clips tenta transcrever primeiro no seu dispositivo. Se não conseguir, pode usar créditos de IA."
+    },
+    "rev:clips:note:ai": {
+      "h": "f049e4e53768",
+      "t": "Os resumos e capítulos do Loom exigem o plano Business + AI. No Clips, eles usam créditos de IA, e o Builder.io inclui alguns gratuitamente."
+    },
+    "rev:clips:note:download": {
+      "h": "f9f0f085d651",
+      "t": "O plano gratuito Starter do Loom não inclui downloads. O Clips cria o MP4 no navegador, que pode ficar sem memória se o vídeo editado tiver mais de dez minutos."
+    },
+    "rev:clips:note:join": {
+      "h": "b07162ed82c6",
+      "t": "O Loom exige o plano Business. O Clips junta gravações em um vídeo de até 2 GB, embora não tenhamos testado com gravações longas."
+    },
+    "rev:clips:note:cleanup": {
+      "h": "c7adcd54b4c7",
+      "t": "O Loom exige o plano Business + AI. No Clips, um assistente de IA faz isso, então você precisa de uma conta de IA."
+    },
+    "rev:clips:note:hide": {
+      "h": "cd39e9577639",
+      "t": "No plano pago, o Loom pode desfocar partes de uma página da web antes da gravação, mas só com a extensão para Chrome. No Clips, você desenha uma caixa depois de gravar, mas nada fica oculto até você escolher Burn in, que apaga o original permanentemente. Assista ao vídeo inteiro antes de compartilhá-lo."
+    },
+    "rev:clips:note:password": {
+      "h": "c52a2b06e9a0",
+      "t": "O Loom exige um plano pago. No Clips, você adiciona um ao compartilhar."
+    },
+    "rev:clips:note:storage": {
+      "h": "186e88017023",
+      "t": "O Loom armazena seus vídeos para você. No Clips, você conecta o Builder.io, que tem um plano gratuito, ou usa seu próprio armazenamento."
+    },
+    "rev:clips:note:logs": {
+      "h": "d331ac432c73",
+      "t": "O Loom exige o plano Business + AI ou Enterprise e a extensão para Chrome. O Clips exige a extensão gratuita para Chrome."
+    },
+    "rev:clips:note:phone": {
+      "h": "817cc209eef2",
+      "t": "O Loom tem aplicativos para iPhone e Android. Não encontramos um aplicativo do Clips para instalar no celular."
     }
   }
 }
