@@ -374,7 +374,7 @@ export const zen: AppGuide = {
       "**Protected video wouldn’t play in the release we reviewed.** Netflix, Disney+, Prime Video and Spotify’s web player failed on Mac and Windows. Zen says a later release fixes protected video, though we haven’t tested the fix.",
       "**Chrome extensions don’t work.** Look for a Firefox version of each one you rely on before you move. Many have one, but not all.",
       "**There’s no Zen phone app.** Zen says Firefox on your phone can share bookmarks, passwords and history with Zen through a Mozilla account.",
-      "**Memory and site glitches put some people off.** One user reports high memory use. Another went back to Arc because interactive sites looked wrong.\n\nTry Zen with a normal day’s tabs before you commit.",
+      "**Memory and site glitches put some people off.** One user reports high memory use. Another went back to Arc because interactive sites looked wrong.",
     ],
   },
 };
