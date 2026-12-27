@@ -21,7 +21,7 @@ export const marktext: AppGuide = {
       "**It costs nothing, and it is being updated again.** After more than four years without a release, new versions have been coming since May 2026; Typora costs $14.99 once, before tax.",
     ],
     bad: [
-      "**Save a copy before editing tables.** Saving after a title change can cut off text in rows wider than their headings, so switch to source view (Ctrl+E) before you save.",
+      "**Save a copy before editing tables.** Saving after a title change can cut off text in rows wider than their headings, so make your edit in source view (Ctrl+E) and keep a copy first.",
       "**Your Mac may block it at first.** The Mac download is unsigned, so macOS may refuse to open it until you allow it.",
       "**Check what you paste and export.** Tab-separated text pasted into a table can collapse rows into a single cell, and an exported web page can link to a picture that exists only on your own computer.",
     ],
@@ -172,7 +172,7 @@ export const marktext: AppGuide = {
       kind: "images",
       id: "files-in-marktext",
       heading: "Will my files be safe in MarkText?",
-      body: "**Save everything before you update from 0.23.** Versions up to 0.23 could close without asking you to save, so unsaved text from the old version will not come back by itself in the new one.\n\nPeople have reported losing whole edits that way, one person twice, even though the text usually came back the next time MarkText opened. The developers say version 0.24 now asks before closing.\n\nAn unsaved heading can come back after a forced quit, but auto save is off until you turn it on, and text from the old version may still sit in a file it left on your computer.\n\nChanging one line can alter blank lines and spacing elsewhere. That is a nuisance if you share files through Git, where every change is recorded, so keep copies.\n\n**Tables carry a bigger risk.** A file with a | inside a cell can lose the ends of its rows on save: one lost about 8,000 words across 212 rows, another lost two rows.\n\nThe text was already gone when the file opened, and saving removed it for good. Editing in source view (Ctrl+E) first kept the text.",
+      body: "**Save everything before you update from 0.23.** Versions up to 0.23 could close without asking you to save, so unsaved text from the old version will not come back by itself in the new one.\n\nPeople have reported losing whole edits that way, one person twice, even though the text usually came back the next time MarkText opened. The developers say version 0.24 now asks before closing.\n\nOur unsaved heading came back once after a forced quit, but auto save is off until you turn it on, and text from the old version may still sit in a file it left on your computer.\n\nChanging one line can alter blank lines and spacing elsewhere. That is a nuisance if you share files through Git, where every change is recorded, so keep copies.\n\n**Tables carry a bigger risk.** A file with a | inside a cell can lose the ends of its rows on save: one lost about 8,000 words across 212 rows, another lost two rows.\n\nThe text was already gone when the file opened, and saving removed it for good. Editing in source view (Ctrl+E) first kept the text.",
       images: [
         {
           label:
