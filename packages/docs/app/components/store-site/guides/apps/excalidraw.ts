@@ -170,7 +170,7 @@ export const excalidraw: AppGuide = {
             {
               label: "Excalidraw",
               detail: "who answers a support ticket during an outage",
-              src: "/store-preview/samples/ticket-excalidraw.webp",
+              src: "/store-preview/samples/ticket-excalidraw.webp?v=0b9e372a2a",
               alt: "A support ticket goes to the on-call engineer during an outage and to the support queue otherwise. Both paths end with a reply to the customer.",
               width: 1100,
               height: 1100,
