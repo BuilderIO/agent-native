@@ -1,4 +1,5 @@
 import { abletonLivePerformance } from "../ableton-live-performance";
+import { helioScale } from "../clips";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -106,6 +107,9 @@ export const helio: AppGuide = {
     {
       text: "Ableton and Live are trademarks of Ableton AG, which has no connection to this guide.",
     },
+    {
+      text: "Original screen recording of Helio 3.18 on Ubuntu 24.04 with an invented three-track MIDI project, Morning Tune.",
+    },
   ],
   original: "ableton-live",
   stories: [
@@ -113,7 +117,8 @@ export const helio: AppGuide = {
       kind: "images",
       id: "scales",
       heading: "Can Helio help me write in a scale I don’t know?",
-      body: "**Yes. Helio lights up the rows that belong to your scale**, so it’s easier to spot a note that doesn’t fit.\n\nA tune can change scale partway through, and the lighter rows change with it. The Custom scale mod adds Studio Blues, a scale you can edit yourself.\n\nListen through the passage again after changing its scale, because some notes can move.",
+      clip: helioScale,
+      body: "**Yes. Helio lights up the rows that belong to your scale**, so it’s easier to spot a note that doesn’t fit.\n\nA tune can change scale partway through, and the lighter rows change with it. The Custom scale mod adds Studio Blues, a scale you can edit yourself. In the clip, Morning Tune goes from C Ionian to C Phrygian when C Phrygian is chosen and Apply is pressed, so a different set of rows lights up. Undo then brings C Ionian back. That built-in change is separate from the Studio Blues still beside it.\n\nListen through the passage again after changing its scale, because some notes can move.",
       images: [
         {
           label: "Helio, its example tune",

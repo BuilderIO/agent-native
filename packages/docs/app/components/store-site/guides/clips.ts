@@ -651,6 +651,14 @@ export const thunderbirdOrders: StudyClip = {
   alt: "Thunderbird with an invented Orders folder. Order is already in the Quick Filter and 24 messages are selected. Tag 1 Important turns the selected rows red, then Remove All Tags clears every tag on the selection and restores the blue rows.",
 };
 
+export const helioScale: StudyClip = {
+  src: "/store-preview/guides/helio/helio-scale-clip.mp4?v=59dd660e50",
+  poster: "/store-preview/guides/helio/helio-scale-clip.webp?v=6abd81f879",
+  width: 1280,
+  height: 800,
+  alt: "In Morning Tune, choosing C Phrygian changes the highlighted rows on Helio's piano roll. Apply closes the dialog and Undo restores C Ionian.",
+};
+
 export const shotcutTracking: StudyClip = {
   src: "/store-preview/guides/shotcut/shotcut-tracking-clip.mp4?v=fac3e84cf4",
   poster:
