@@ -531,6 +531,10 @@
     "rev:immich:slides[3].clip.alt": {
       "h": "eff54c48bc1d",
       "t": "L’album Landscapes d’Immich avec 13 photos en grille. La première photo, des maisons blanches au-dessus d’une côte verte, s’ouvre en plein écran, puis passe à une vallée au crépuscule et à une lande brumeuse avant de revenir à la grille."
+    },
+    "rev:immich:win.alt": {
+      "h": "6824363fc8da",
+      "t": "Un album Travel highlights dans Immich avec des photos de phare et de désert regroupées par jour"
     }
   }
 }

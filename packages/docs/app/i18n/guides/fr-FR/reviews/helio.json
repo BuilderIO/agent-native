@@ -189,12 +189,12 @@
       "t": "Peut-on revenir à une version précédente ?"
     },
     "rev:helio:story:saving.body": {
-      "h": "868998ba471f",
-      "t": "**Oui. Vous pouvez enregistrer plusieurs versions dans un projet**, pour essayer une nouvelle idée sans perdre l’ancienne ni accumuler les copies dans un dossier.\n\nVotre travail en cours est également conservé. Après avoir modifié une mélodie puis quitté Helio, nous avons retrouvé la modification à notre retour.\n\nGardez aussi une sauvegarde du projet ailleurs."
+      "h": "36948f3968ab",
+      "t": "**Oui. Vous pouvez enregistrer des versions dans un projet**, donc essayer une nouvelle idée ne signifie pas perdre l’ancienne ni devoir conserver un dossier plein de copies. La page Versions répertorie les Project changes à gauche, piste par piste, avec un Revision tree à droite qui commence à Project start.\n\nVotre travail actuel est aussi conservé. Lorsque nous avons modifié une mélodie puis quitté Helio, la modification était toujours là à notre retour.\n\nConservez aussi une sauvegarde du projet ailleurs."
     },
     "rev:helio:story:saving.img[0].alt": {
-      "h": "787e7380f3fc",
-      "t": "Une mélodie de seize notes dans Helio, avec la note la plus aiguë relevée et sélectionnée"
+      "h": "c291c2dbc26a",
+      "t": "La page Versions de Helio avec une liste Project changes à gauche et un Revision tree à droite affichant Project start"
     },
     "rev:helio:qa[0][0]": {
       "h": "bab29552cb68",

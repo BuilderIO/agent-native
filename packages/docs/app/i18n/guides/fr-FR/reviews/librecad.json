@@ -85,16 +85,12 @@
       "t": "Une maison de trois chambres avec des pièces étiquetées et un abri pour voiture dans LibreCAD, avec le vitrage mis en évidence dans l’arborescence des calques"
     },
     "rev:librecad:slides[0].alt": {
-      "h": "96644ed64e72",
-      "t": "Une maison de trois chambres avec des pièces étiquetées et un abri pour voiture dans LibreCAD, avec le vitrage mis en évidence dans l’arborescence des calques"
-    },
-    "rev:librecad:slides[0].credit.text": {
-      "h": "7b8bbbfa72ce",
-      "t": "contributeurs de floorplan-suite"
-    },
-    "rev:librecad:slides[1].alt": {
       "h": "bec412a1564f",
       "t": "LibreCAD affiche le plan meublé de River House en vert et cyan, à côté de l’arborescence des calques"
+    },
+    "rev:librecad:slides[1].alt": {
+      "h": "96644ed64e72",
+      "t": "Une maison à trois chambres avec des pièces étiquetées et un abri pour voiture dans LibreCAD, avec le vitrage mis en évidence dans l’Arborescence des calques"
     },
     "rev:librecad:perf": {
       "h": "cc57d1195ccc",
@@ -583,6 +579,10 @@
     "rev:librecad:slides[2].clip.alt": {
       "h": "308c89b95d4c",
       "t": "Plan d’étage LibreCAD d’un studio fictif. Window Zoom encadre l’îlot de cuisine et affiche sa cote 2410, puis Auto Zoom ramène au plan complet."
+    },
+    "rev:librecad:slides[1].credit.text": {
+      "h": "7b8bbbfa72ce",
+      "t": "contributeurs floorplan-suite"
     }
   }
 }

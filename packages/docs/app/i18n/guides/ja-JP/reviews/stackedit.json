@@ -164,10 +164,6 @@
       "h": "6be08438c2e0",
       "t": "**はい。左右のペインは連動してスクロールします。** 左側で Markdown を入力すると、右側の完成形が更新されます。"
     },
-    "rev:stackedit:story:preview-while-you-write.b[1].t[0]": {
-      "h": "2f527b69d946",
-      "t": "**Markdown ファイルの隣に保存した画像は引き継がれない**ため、共有する前に画像入りのページを確認してください。"
-    },
     "rev:stackedit:story:preview-in-stackedit.heading": {
       "h": "d9d47916fa32",
       "t": "StackEdit は画像や図のあるページに向いていますか？"
@@ -175,10 +171,6 @@
     "rev:stackedit:story:preview-in-stackedit.b[0].t[0]": {
       "h": "bad9ea488712",
       "t": "**完成したページに画像が必要なら、向いていません。** StackEdit は Markdown ファイルを1つずつ読み込みますが、隣に保存した画像は読み込みません。"
-    },
-    "rev:stackedit:story:preview-in-stackedit.b[1].t[0]": {
-      "h": "6928161beaeb",
-      "t": "Mermaid の図はコードのまま表示されることがあります。実際に使ったファイルの1つでは、4つすべてがコードとして表示されました。ページを共有する前に閲覧表示を確認してください。文章の横に画像を置いて使うなら、Typora のほうが向いています。"
     },
     "rev:stackedit:story:math-in-stackedit.heading": {
       "h": "0aad27820f4c",
@@ -188,10 +180,6 @@
       "h": "7c4f331bdc81",
       "t": "**はい。ただし、数式があるページを共有する前に結果を確認してください。** StackEdit の数式拡張機能は、LaTeX コマンドを文章の隣に数式として表示します。"
     },
-    "rev:stackedit:story:math-in-stackedit.b[1].t[0]": {
-      "h": "e44fb01c4e81",
-      "t": "あるファイルでは、数式が表示されるはずの場所にエラーメッセージが表示されました。また、あるユーザーからは、1つの数式で定義したショートカットが次の数式では機能しなかったという報告もありました。"
-    },
     "rev:stackedit:story:sync-in-stackedit.heading": {
       "h": "8970c63d5362",
       "t": "StackEdit は Google Drive や Dropbox と同期できますか？"
@@ -199,10 +187,6 @@
     "rev:stackedit:story:sync-in-stackedit.b[0].t[0]": {
       "h": "fee31b75371c",
       "t": "**どちらも利用できますが、同期を頼りにする前に最初のコピーを確認してください。** StackEdit のウェルカムページには、文書ごとに「Save on」を選ぶよう記載されています。"
-    },
-    "rev:stackedit:story:sync-in-stackedit.b[1].t[0]": {
-      "h": "92f41cce9358",
-      "t": "メニューには Google Drive、Dropbox、GitHub、GitLab が表示されます。Google が Drive へのアクセスをブロックしたという報告があるため、多くの作業を移す前に、移行先から短いメモを開けるか確認してください。"
     },
     "rev:stackedit:story:keeping-notes-safe-in-stackedit.heading": {
       "h": "73d6ee88c451",
@@ -455,6 +439,62 @@
     "hl:stackedit[4].source": {
       "h": "449545b8d69d",
       "t": "Hacker News, 2017"
+    },
+    "rev:stackedit:story:preview-while-you-write.b[2].t[0]": {
+      "h": "2f527b69d946",
+      "t": "**Markdown ファイルの隣に保存した画像は引き継がれない**ため、共有する前に画像入りのページを確認してください。"
+    },
+    "rev:stackedit:story:preview-in-stackedit.b[3].t[0]": {
+      "h": "6928161beaeb",
+      "t": "Mermaid の図はコードのまま表示されることがあります。実際に使ったファイルの1つでは、4つすべてがコードとして表示されました。ページを共有する前に閲覧表示を確認してください。文章の横に画像を置いて使うなら、Typora のほうが向いています。"
+    },
+    "rev:stackedit:story:math-in-stackedit.b[3].t[0]": {
+      "h": "e44fb01c4e81",
+      "t": "あるファイルでは、数式が表示されるはずの場所にエラーメッセージが表示されました。また、あるユーザーからは、1つの数式で定義したショートカットが次の数式では機能しなかったという報告もありました。"
+    },
+    "rev:stackedit:story:sync-in-stackedit.b[2].t[0]": {
+      "h": "92f41cce9358",
+      "t": "メニューには Google Drive、Dropbox、GitHub、GitLab が表示されます。Google が Drive へのアクセスをブロックしたという報告があるため、多くの作業を移す前に、移行先から短いメモを開けるか確認してください。"
+    },
+    "rev:stackedit:story:preview-while-you-write.b[1].img[0].alt": {
+      "h": "b5ec70e6da8d",
+      "t": "左側に Markdown 形式の架空の屋上菜園メモ、右側に完成したページを表示した StackEdit。同じ見出しと箇条書き、植え付け表が表示されています"
+    },
+    "rev:stackedit:story:preview-while-you-write.credit[0]": {
+      "h": "c02af16aea52",
+      "t": "Linux 上の StackEdit ホスト型ウェブエディター、ログアウトした状態、2026年12月27日。架空の屋上菜園メモです。アカウントは連携されていません。"
+    },
+    "rev:stackedit:story:preview-in-stackedit.b[1].img[0].alt": {
+      "h": "feca3792df29",
+      "t": "架空の苗の手入れに関するメモを表示した StackEdit。Markdown ソースの横にあるプレビューでは、シンプルな Mermaid グラフが分岐図として表示されています"
+    },
+    "rev:stackedit:story:preview-in-stackedit.b[2].t[0]": {
+      "h": "15de4518bac5",
+      "t": "ホスト型ウェブエディターに入力したシンプルな例では、小さな Mermaid グラフがソースの横に分岐図として表示されました。しかし、それだけで、以前にインポートしたファイル内のすべての図に対応しているとは言えません。"
+    },
+    "rev:stackedit:story:preview-in-stackedit.credit[0]": {
+      "h": "37c41163c42a",
+      "t": "Linux 上の StackEdit ホスト型ウェブエディター、ログアウトした状態、2026年12月27日。架空のメモです。アカウントは連携されていません。"
+    },
+    "rev:stackedit:story:math-in-stackedit.b[1].img[0].alt": {
+      "h": "2b7bf7d37af9",
+      "t": "架空の菜園の測定結果を表示した StackEdit。Markdown ソースの横にあるプレビューでは、インライン数式とディスプレイ数式の LaTeX 数式が表示されています"
+    },
+    "rev:stackedit:story:math-in-stackedit.b[2].t[0]": {
+      "h": "8987f8bf028d",
+      "t": "ソースの横にインライン数式とディスプレイ数式で表示された、シンプルな菜園の測定結果です。"
+    },
+    "rev:stackedit:story:math-in-stackedit.credit[0]": {
+      "h": "37c41163c42a",
+      "t": "Linux 上の StackEdit ホスト型ウェブエディター、ログアウトした状態、2026年12月27日。架空のメモです。アカウントは連携されていません。"
+    },
+    "rev:stackedit:story:sync-in-stackedit.b[1].img[0].alt": {
+      "h": "20a6a0ef434c",
+      "t": "架空の屋上菜園メモの横にある StackEdit の Synchronize パネル。Dropbox、GitHub、GitLab、Google Drive のアカウントを追加でき、まだアカウントは追加されていません"
+    },
+    "rev:stackedit:story:sync-in-stackedit.credit[0]": {
+      "h": "37c41163c42a",
+      "t": "Linux 上の StackEdit ホスト型ウェブエディター、ログアウトした状態、2026年12月27日。架空のメモです。アカウントは連携されていません。"
     }
   }
 }

@@ -85,24 +85,20 @@
       "t": "Kdenliveで開いた旅行動画。左上にクリップ、プレビューには雪のフィヨルド、タイムラインにはタイトル、映像、音楽が表示されている"
     },
     "rev:kdenlive:slides[0].alt": {
-      "h": "e4c5037343b6",
-      "t": "Kdenliveで開いた旅行映像。左上にクリップ、プレビューに雪のフィヨルド、タイムラインにタイトル・映像・音楽が配置されています"
+      "h": "b1a9adefe3ee",
+      "t": "オーディオミキサーを開いた Kdenlive"
     },
     "rev:kdenlive:slides[1].alt": {
-      "h": "f0029c11d44a",
-      "t": "架空のフェリークリップにタイミングを合わせた字幕を配置したKdenliveのタイムライン。"
-    },
-    "rev:kdenlive:slides[1].clip.alt": {
-      "h": "f0029c11d44a",
-      "t": "架空のフェリークリップにタイミングを合わせた字幕を配置したKdenliveのタイムライン。"
+      "h": "e4c5037343b6",
+      "t": "Kdenliveで開いた旅行動画。左上にクリップ、プレビューには雪のフィヨルド、タイムラインにはタイトル、映像、音楽が表示されている"
     },
     "rev:kdenlive:slides[2].alt": {
-      "h": "ec97d2b47e80",
-      "t": "2つのビデオトラックに夕日のクリップと灯台のクリップを載せたMac上のKdenlive。プレビューで灯台の光が回転する間、再生ヘッドがタイムラインを進み、停止してから開始位置に戻ります。"
+      "h": "f0029c11d44a",
+      "t": "架空のフェリークリップにタイミングを合わせた字幕を配置したKdenliveのタイムライン。"
     },
     "rev:kdenlive:slides[3].alt": {
-      "h": "b1a9adefe3ee",
-      "t": "オーディオミキサーを開いた状態のKdenlive"
+      "h": "ec97d2b47e80",
+      "t": "Mac 版 Kdenlive で、夕焼けのクリップと灯台のクリップを2つのビデオトラックに配置。再生ヘッドがタイムライン上を進むと、プレビュー内で灯台の光が回転して止まり、最初の位置に戻ります。"
     },
     "rev:kdenlive:method[0][0]": {
       "h": "f362275f2191",
@@ -608,21 +604,9 @@
       "h": "f83d298e6751",
       "t": "未評価"
     },
-    "rev:kdenlive:slides[0].credit.text": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
-    },
     "rev:kdenlive:slides[2].clip.alt": {
-      "h": "ec97d2b47e80",
-      "t": "2つのビデオトラックに夕日のクリップと灯台のクリップを載せたMac上のKdenlive。プレビューで灯台の光が回転する間、再生ヘッドがタイムラインを進み、停止してから開始位置に戻ります。"
-    },
-    "rev:kdenlive:slides[3].credit[0]": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
-    },
-    "rev:kdenlive:slides[3].credit[1]": {
-      "h": "ccb21f20e016",
-      "t": "Kevin MacLeod"
+      "h": "f0029c11d44a",
+      "t": "架空のフェリークリップにタイミングを合わせた字幕を配置したKdenliveのタイムライン。"
     },
     "hl:kdenlive[0].text": {
       "h": "c94c2a300795",
@@ -647,6 +631,22 @@
     "hl:kdenlive[2].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News, 2026"
+    },
+    "rev:kdenlive:slides[0].credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:kdenlive:slides[0].credit[1]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "rev:kdenlive:slides[1].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:kdenlive:slides[3].clip.alt": {
+      "h": "ec97d2b47e80",
+      "t": "Mac 版 Kdenlive で、夕焼けのクリップと灯台のクリップを2つのビデオトラックに配置。再生ヘッドがタイムライン上を進むと、プレビュー内で灯台の光が回転して止まり、最初の位置に戻ります。"
     }
   }
 }

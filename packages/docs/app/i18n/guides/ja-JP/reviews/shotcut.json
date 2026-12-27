@@ -85,12 +85,12 @@
       "t": "Shotcut で旅行動画を開いた画面。左側にコントラストフィルターがあり、プレビューには「Arctic Norway」というタイトル付きの雪に覆われたフィヨルドが表示され、タイムラインにはタイトル、映像、音楽が並んでいます"
     },
     "rev:shotcut:slides[0].alt": {
-      "h": "63db6670c378",
-      "t": "Shotcutで開いた旅行映像。左にコントラストフィルタ、プレビューに「Arctic Norway」のタイトルが入った雪のフィヨルド、タイムラインにタイトル・映像・音楽が並んでいます"
+      "h": "97c5723802de",
+      "t": "凍った滝のそばでカラーツールがある Shotcut"
     },
     "rev:shotcut:slides[1].alt": {
-      "h": "97c5723802de",
-      "t": "凍結した滝の横にカラーツールを表示したShotcut"
+      "h": "63db6670c378",
+      "t": "Shotcut で旅行動画を開いた画面。左側にコントラストフィルターがあり、プレビューには「Arctic Norway」というタイトル付きの雪に覆われたフィヨルドが表示され、タイムラインにはタイトル、映像、音楽が並んでいます"
     },
     "rev:shotcut:slides[2].alt": {
       "h": "e263fb3247cb",
@@ -652,18 +652,6 @@
       "h": "0d676b1c21f4",
       "t": "縦向きのプロジェクトに、拡大して画面いっぱいに表示した横長クリップ"
     },
-    "rev:shotcut:slides[0].credit[0]": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
-    },
-    "rev:shotcut:slides[0].credit[1]": {
-      "h": "ccb21f20e016",
-      "t": "Kevin MacLeod"
-    },
-    "rev:shotcut:slides[1].credit.text": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
-    },
     "rev:shotcut:slides[2].clip.alt": {
       "h": "e263fb3247cb",
       "t": "架空のフェリークリップをShotcutで15秒の縦型動画として書き出した映像。"
@@ -707,6 +695,18 @@
     "hl:shotcut[3].source": {
       "h": "7d4eb243f324",
       "t": "Linux app store, May 2026"
+    },
+    "rev:shotcut:slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:shotcut:slides[1].credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:shotcut:slides[1].credit[1]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
     }
   }
 }

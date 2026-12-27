@@ -85,24 +85,12 @@
       "t": "Plano de la casa Garden House abierto en QCAD Community, con la capa de acristalamiento seleccionada en la lista de capas"
     },
     "rev:qcad:slides[0].alt": {
-      "h": "f0f7287d8f08",
-      "t": "Plano de la casa Garden House abierto en QCAD Community, con la capa de acristalamiento seleccionada en la lista de capas"
-    },
-    "rev:qcad:slides[0].credit.text": {
-      "h": "70bf126df001",
-      "t": "QCAD"
+      "h": "ceee1c461c78",
+      "t": "Una placa de teclado en QCAD Community con un borde naranja sobre las aberturas de los interruptores"
     },
     "rev:qcad:slides[1].alt": {
-      "h": "ceee1c461c78",
-      "t": "Placa de teclado en QCAD Community con un borde naranja sobre las aberturas de los interruptores"
-    },
-    "rev:qcad:slides[1].credit[0]": {
-      "h": "9b8abd0b7fbf",
-      "t": "OLKB"
-    },
-    "rev:qcad:slides[1].credit[1]": {
-      "h": "70bf126df001",
-      "t": "QCAD"
+      "h": "f0f7287d8f08",
+      "t": "Plano de Garden House abierto en QCAD Community con la capa de acristalamiento seleccionada en la lista de capas"
     },
     "rev:qcad:perf": {
       "h": "cc57d1195ccc",
@@ -579,6 +567,18 @@
     "rev:qcad:story:keyboard-drafting.clip.alt": {
       "h": "ffd2557f2428",
       "t": "En QCAD, 14 piezas seleccionadas de un soporte se desplazan 120 unidades a la derecha con @120,0. Undo las devuelve a la posición inicial."
+    },
+    "rev:qcad:slides[0].credit[0]": {
+      "h": "9b8abd0b7fbf",
+      "t": "OLKB"
+    },
+    "rev:qcad:slides[0].credit[1]": {
+      "h": "70bf126df001",
+      "t": "QCAD"
+    },
+    "rev:qcad:slides[1].credit.text": {
+      "h": "70bf126df001",
+      "t": "QCAD"
     }
   }
 }

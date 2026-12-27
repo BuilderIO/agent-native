@@ -85,24 +85,20 @@
       "t": "Kdenlive에서 열린 여행 영상. 왼쪽 위에는 클립이 있고 미리보기에는 눈 덮인 피오르드가 보이며, 타임라인에는 제목, 영상, 음악이 있습니다"
     },
     "rev:kdenlive:slides[0].alt": {
-      "h": "e4c5037343b6",
-      "t": "Kdenlive에 열린 여행 영상 프로젝트. 왼쪽 상단에 클립이 있고, 미리보기에 눈 덮인 피오르드가 보이며, 타임라인에 제목, 영상, 음악이 배치되어 있습니다."
+      "h": "b1a9adefe3ee",
+      "t": "오디오 믹서가 열린 Kdenlive"
     },
     "rev:kdenlive:slides[1].alt": {
-      "h": "f0029c11d44a",
-      "t": "가상의 페리 클립에 시간 맞춤 자막이 들어간 Kdenlive 타임라인."
-    },
-    "rev:kdenlive:slides[1].clip.alt": {
-      "h": "f0029c11d44a",
-      "t": "가상의 페리 클립에 시간 맞춤 자막이 들어간 Kdenlive 타임라인."
+      "h": "e4c5037343b6",
+      "t": "Kdenlive에서 열린 여행 영상. 왼쪽 위에는 클립이 있고 미리보기에는 눈 덮인 피오르드가 보이며, 타임라인에는 제목, 영상, 음악이 있습니다"
     },
     "rev:kdenlive:slides[2].alt": {
-      "h": "ec97d2b47e80",
-      "t": "Mac용 Kdenlive에서 두 개의 비디오 트랙에 일몰 클립과 등대 클립이 올라간 화면. 재생 헤드가 타임라인을 따라 움직이는 동안 미리보기에서 등대 불빛이 회전하다가 멈춘 뒤 처음 위치로 돌아갑니다."
+      "h": "f0029c11d44a",
+      "t": "가상의 페리 클립에 시간 맞춤 자막이 들어간 Kdenlive 타임라인."
     },
     "rev:kdenlive:slides[3].alt": {
-      "h": "b1a9adefe3ee",
-      "t": "오디오 믹서가 열린 Kdenlive 화면"
+      "h": "ec97d2b47e80",
+      "t": "Mac에서 Kdenlive로 작업하는 화면입니다. 두 비디오 트랙에 노을 클립과 등대 클립이 있습니다. 재생 헤드가 타임라인을 따라 움직이는 동안 미리보기에서 등대 불빛이 회전했다가 멈추고 시작 위치로 돌아갑니다."
     },
     "rev:kdenlive:method[0][0]": {
       "h": "f362275f2191",
@@ -608,21 +604,9 @@
       "h": "f83d298e6751",
       "t": "등급 산정 안 함"
     },
-    "rev:kdenlive:slides[0].credit.text": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
-    },
     "rev:kdenlive:slides[2].clip.alt": {
-      "h": "ec97d2b47e80",
-      "t": "Mac용 Kdenlive에서 두 개의 비디오 트랙에 일몰 클립과 등대 클립이 올라간 화면. 재생 헤드가 타임라인을 따라 움직이는 동안 미리보기에서 등대 불빛이 회전하다가 멈춘 뒤 처음 위치로 돌아갑니다."
-    },
-    "rev:kdenlive:slides[3].credit[0]": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
-    },
-    "rev:kdenlive:slides[3].credit[1]": {
-      "h": "ccb21f20e016",
-      "t": "Kevin MacLeod"
+      "h": "f0029c11d44a",
+      "t": "가상의 페리 클립에 시간 맞춤 자막이 들어간 Kdenlive 타임라인."
     },
     "hl:kdenlive[0].text": {
       "h": "c94c2a300795",
@@ -647,6 +631,22 @@
     "hl:kdenlive[2].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News, 2026"
+    },
+    "rev:kdenlive:slides[0].credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:kdenlive:slides[0].credit[1]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "rev:kdenlive:slides[1].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:kdenlive:slides[3].clip.alt": {
+      "h": "ec97d2b47e80",
+      "t": "Mac에서 Kdenlive로 작업하는 화면입니다. 두 비디오 트랙에 노을 클립과 등대 클립이 있습니다. 재생 헤드가 타임라인을 따라 움직이는 동안 미리보기에서 등대 불빛이 회전했다가 멈추고 시작 위치로 돌아갑니다."
     }
   }
 }

@@ -85,12 +85,12 @@
       "t": "Un film de voyage ouvert dans Shotcut, avec un filtre de contraste à gauche, un fjord enneigé intitulé Arctic Norway dans l’aperçu, et des titres, des séquences et de la musique sur la timeline"
     },
     "rev:shotcut:slides[0].alt": {
-      "h": "63db6670c378",
-      "t": "Un film de voyage ouvert dans Shotcut, avec un filtre de contraste à gauche, un fjord enneigé avec le titre Arctic Norway dans l'aperçu, et les titres, séquences et musique sur la timeline"
-    },
-    "rev:shotcut:slides[1].alt": {
       "h": "97c5723802de",
       "t": "Shotcut avec ses outils de couleur à côté d'une cascade gelée"
+    },
+    "rev:shotcut:slides[1].alt": {
+      "h": "63db6670c378",
+      "t": "Un film de voyage ouvert dans Shotcut, avec un filtre de contraste à gauche, un fjord enneigé intitulé Arctic Norway dans l’aperçu, et des titres, des séquences et de la musique sur la timeline"
     },
     "rev:shotcut:slides[2].alt": {
       "h": "e263fb3247cb",
@@ -652,18 +652,6 @@
       "h": "0d676b1c21f4",
       "t": "un projet vertical, avec un plan large agrandi pour le remplir"
     },
-    "rev:shotcut:slides[0].credit[0]": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
-    },
-    "rev:shotcut:slides[0].credit[1]": {
-      "h": "ccb21f20e016",
-      "t": "Kevin MacLeod"
-    },
-    "rev:shotcut:slides[1].credit.text": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
-    },
     "rev:shotcut:slides[2].clip.alt": {
       "h": "e263fb3247cb",
       "t": "Export vertical de quinze secondes dans Shotcut d'un clip fictif de ferry."
@@ -707,6 +695,18 @@
     "hl:shotcut[3].source": {
       "h": "7d4eb243f324",
       "t": "Boutique d'applications Linux, mai 2026"
+    },
+    "rev:shotcut:slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:shotcut:slides[1].credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:shotcut:slides[1].credit[1]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
     }
   }
 }

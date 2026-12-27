@@ -85,16 +85,12 @@
       "t": "Ein dreizimmeriges Haus mit beschrifteten Räumen und Carport in LibreCAD, mit hervorgehobener Verglasung im Ebenenbaum"
     },
     "rev:librecad:slides[0].alt": {
-      "h": "96644ed64e72",
-      "t": "Ein dreizimmeriges Haus mit beschrifteten Räumen und Carport in LibreCAD, mit hervorgehobener Verglasung im Ebenenbaum"
-    },
-    "rev:librecad:slides[0].credit.text": {
-      "h": "7b8bbbfa72ce",
-      "t": "Mitwirkende an floorplan-suite"
-    },
-    "rev:librecad:slides[1].alt": {
       "h": "bec412a1564f",
       "t": "LibreCAD zeigt den möblierten Grundriss des River House in Grün und Cyan neben dem Ebenenbaum"
+    },
+    "rev:librecad:slides[1].alt": {
+      "h": "96644ed64e72",
+      "t": "Ein Drei-Zimmer-Haus mit beschrifteten Räumen und einem Carport in LibreCAD, mit im Layer-Baum hervorgehobener Verglasung"
     },
     "rev:librecad:perf": {
       "h": "cc57d1195ccc",
@@ -583,6 +579,10 @@
     "rev:librecad:slides[2].clip.alt": {
       "h": "308c89b95d4c",
       "t": "LibreCAD-Grundriss eines erfundenen Studios. Window Zoom rahmt die Kücheninsel ein und zeigt ihre 2410-Bemaßung, dann kehrt Auto Zoom zum vollständigen Plan zurück."
+    },
+    "rev:librecad:slides[1].credit.text": {
+      "h": "7b8bbbfa72ce",
+      "t": "floorplan-suite Mitwirkende"
     }
   }
 }

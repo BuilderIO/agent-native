@@ -189,12 +189,12 @@
       "t": "Können Sie zu einer früheren Version zurückkehren?"
     },
     "rev:helio:story:saving.body": {
-      "h": "868998ba471f",
-      "t": "**Ja. Sie können Versionen in einem Projekt speichern**, sodass Sie beim Ausprobieren einer neuen Idee weder die alte verlieren noch einen Ordner voller Kopien behalten müssen.\n\nAuch Ihre aktuelle Arbeit bleibt erhalten. Als wir eine Melodie änderten und Helio beendeten, war die Bearbeitung noch da, als wir zurückkamen.\n\nBewahren Sie zusätzlich eine Sicherungskopie des Projekts an einem anderen Ort auf."
+      "h": "36948f3968ab",
+      "t": "**Ja. Sie können Versionen innerhalb eines Projekts speichern**, sodass Sie mit einer neuen Idee nicht die alte verlieren oder einen Ordner voller Kopien behalten müssen. Die Seite Versions listet die Project changes links, Spur für Spur, mit einem Revision tree rechts, der bei Project start beginnt.\n\nIhre aktuelle Arbeit bleibt auch erhalten. Als wir eine Melodie geändert und Helio beendet haben, war die Bearbeitung noch da, als wir zurückkamen.\n\nBewahren Sie auch irgendwo anders eine Sicherung des Projekts auf."
     },
     "rev:helio:story:saving.img[0].alt": {
-      "h": "787e7380f3fc",
-      "t": "Eine Melodie mit sechzehn Noten in Helio, bei der die höchste Note angehoben und ausgewählt ist"
+      "h": "c291c2dbc26a",
+      "t": "Die Seite Versions von Helio mit einer Liste Project changes links und einem Revision tree rechts, der Project start zeigt"
     },
     "rev:helio:qa[0][0]": {
       "h": "bab29552cb68",

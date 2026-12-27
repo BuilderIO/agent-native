@@ -85,24 +85,12 @@
       "t": "Planta da Garden House aberta no QCAD Community, com a camada de vidraças selecionada na lista de camadas"
     },
     "rev:qcad:slides[0].alt": {
-      "h": "f0f7287d8f08",
-      "t": "Planta da Garden House aberta no QCAD Community, com a camada de vidraças selecionada na lista de camadas"
-    },
-    "rev:qcad:slides[0].credit.text": {
-      "h": "70bf126df001",
-      "t": "QCAD"
+      "h": "ceee1c461c78",
+      "t": "Uma placa de teclado no QCAD Community com uma borda laranja acima das aberturas dos interruptores"
     },
     "rev:qcad:slides[1].alt": {
-      "h": "ceee1c461c78",
-      "t": "Uma placa de teclado no QCAD Community com uma borda laranja acima das aberturas dos switches"
-    },
-    "rev:qcad:slides[1].credit[0]": {
-      "h": "9b8abd0b7fbf",
-      "t": "OLKB"
-    },
-    "rev:qcad:slides[1].credit[1]": {
-      "h": "70bf126df001",
-      "t": "QCAD"
+      "h": "f0f7287d8f08",
+      "t": "Planta Garden House aberta no QCAD Community com a camada de envidraçamento selecionada na lista de camadas"
     },
     "rev:qcad:perf": {
       "h": "cc57d1195ccc",
@@ -579,6 +567,18 @@
     "rev:qcad:story:keyboard-drafting.clip.alt": {
       "h": "ffd2557f2428",
       "t": "No QCAD, 14 partes selecionadas de um suporte se movem 120 unidades para a direita com @120,0. Undo os retorna à posição inicial."
+    },
+    "rev:qcad:slides[0].credit[0]": {
+      "h": "9b8abd0b7fbf",
+      "t": "OLKB"
+    },
+    "rev:qcad:slides[0].credit[1]": {
+      "h": "70bf126df001",
+      "t": "QCAD"
+    },
+    "rev:qcad:slides[1].credit.text": {
+      "h": "70bf126df001",
+      "t": "QCAD"
     }
   }
 }

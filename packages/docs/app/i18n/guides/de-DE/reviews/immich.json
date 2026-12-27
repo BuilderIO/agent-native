@@ -531,6 +531,10 @@
     "rev:immich:slides[3].clip.alt": {
       "h": "eff54c48bc1d",
       "t": "Das Landscapes-Album von Immich mit 13 Fotos in einem Raster. Das erste Foto, weiße Häuser über einer grünen Küste, öffnet sich im Vollbildmodus und geht dann zu einem düsteren Tal und einer nebligen Heide weiter, bevor es zum Raster zurückkehrt."
+    },
+    "rev:immich:win.alt": {
+      "h": "6824363fc8da",
+      "t": "Ein Album mit Reise-Highlights in Immich mit Leuchtturm- und Wüstenfotos, gruppiert nach Tag"
     }
   }
 }

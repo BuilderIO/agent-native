@@ -169,12 +169,8 @@
       "t": "按小时计费的话，它有用吗？"
     },
     "rev:super-productivity:story:track-time.b[0].t[0]": {
-      "h": "293e3eec09a2",
-      "t": "**是的，这正是它胜过 Todoist 的地方。** 内置计时器让任务和工时都集中在一处。"
-    },
-    "rev:super-productivity:story:track-time.b[1].t[0]": {
-      "h": "db2d559b21cb",
-      "t": "在 Todoist 中，你需要添加 Toggl Track 浏览器扩展并注册账号，而且它只能在 Todoist 网页版中使用。"
+      "h": "f61bab4e4d68",
+      "t": "**是的，这正是它胜过 Todoist 的地方。**计时器是内置的，所以任务和工时都集中在一处。在网页应用中，我们的测试任务显示已花费 1m，预估为 30m，而 Working today 也显示 1m。"
     },
     "rev:super-productivity:story:use-on-a-phone.heading": {
       "h": "0513e6033d1a",
@@ -495,6 +491,18 @@
     "hl:super-productivity[3].source": {
       "h": "f8d8d3ab1734",
       "t": "Linux 应用商店，2026"
+    },
+    "rev:super-productivity:story:track-time.b[2].t[0]": {
+      "h": "db2d559b21cb",
+      "t": "在 Todoist 中，你需要添加 Toggl Track 浏览器扩展并注册账号，而且它只能在 Todoist 网页版中使用。"
+    },
+    "rev:super-productivity:story:track-time.b[1].img[0].alt": {
+      "h": "1363c0a1559b",
+      "t": "网页应用中 Super Productivity 的 Today 界面：计时器正在为 Sketch the garden layout 计时，显示已花费 1m，预估为 30m，标题栏中的 Working today 显示为 1m"
+    },
+    "rev:super-productivity:story:track-time.credit[0]": {
+      "h": "702cd22f85b1",
+      "t": "Super Productivity 20.4.0WB 网页应用，运行于 Linux，2026 年 12 月 27 日。Today 界面顶部的原始裁图。在离线状态下打开 Settings 时，裁图下方出现了 NG0750 错误，因此未显示 Focus mode 和 Schedule。"
     }
   }
 }

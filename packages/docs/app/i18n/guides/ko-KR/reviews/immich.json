@@ -531,6 +531,10 @@
     "rev:immich:slides[3].clip.alt": {
       "h": "eff54c48bc1d",
       "t": "사진 13장이 그리드로 표시된 Immich의 Landscapes 앨범. 첫 번째 사진인 녹색 해안 위의 흰 집들을 전체 화면으로 열고, 어스름한 계곡과 안개 낀 황야로 넘어간 뒤 그리드로 돌아옵니다."
+    },
+    "rev:immich:win.alt": {
+      "h": "6824363fc8da",
+      "t": "날짜별로 묶인 등대와 사막 사진이 있는 Immich의 Travel highlights 앨범"
     }
   }
 }

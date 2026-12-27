@@ -531,6 +531,10 @@
     "rev:immich:slides[3].clip.alt": {
       "h": "eff54c48bc1d",
       "t": "Álbum Landscapes do Immich com 13 fotos em uma grade. A primeira foto, casas brancas acima de uma costa verde, abre em tela cheia e depois avança para um vale ao entardecer e uma charneca enevoada antes de voltar à grade."
+    },
+    "rev:immich:win.alt": {
+      "h": "6824363fc8da",
+      "t": "Um álbum de destaques de viagem no Immich com fotos de farol e deserto agrupadas por dia"
     }
   }
 }

@@ -92,10 +92,6 @@
       "h": "a14abee8aca8",
       "t": "왼쪽에는 연체된 청구서에 관한 대화가, 오른쪽에는 차트와 고객 목록이 있는 대시보드가 표시된 OpenClaw"
     },
-    "rev:openclaw:slides[0].alt": {
-      "h": "a14abee8aca8",
-      "t": "왼쪽에는 연체된 청구서에 관한 대화가, 오른쪽에는 차트와 고객 목록이 있는 대시보드가 표시된 OpenClaw"
-    },
     "rev:openclaw:method[0][0]": {
       "h": "468ae623f73c",
       "t": "제공하는 버전에서는 일정 예약과 채팅 앱 기능이 모두 꺼져 있어 OpenClaw는 두 기능에서 절반 점수를 받습니다."
@@ -213,8 +209,8 @@
       "t": "정식 버전은 반복 작업을 예약하고 결과를 채팅으로 보낼 수 있지만, **Agent-Native 버전에서는 일정 예약 기능이 꺼져 있습니다.** Manus 무료 플랜에는 일정 예약 두 개가 포함됩니다."
     },
     "rev:openclaw:story:schedules.b[1].img[0].alt": {
-      "h": "1c81b2cfd8ba",
-      "t": "일정 예약, 조건 충족 시 실행되는 작업, 고급 자동화 중에서 선택할 수 있는 Manus 자동화 화면"
+      "h": "52395d45a112",
+      "t": "월요일 아침 일정에 따라 채팅으로 전송하도록 활성화되어 있지만 아직 활동이 없는 주간 망원경 뉴스용 OpenClaw 자동화"
     },
     "rev:openclaw:story:schedules.b[2].t[0]": {
       "h": "2badb642bff2",
@@ -260,17 +256,13 @@
       "h": "54337547e17a",
       "t": "전체 권한을 사용하면 어시스턴트가 허락을 구하지 않고 파일을 변경하거나 명령어를 실행할 수 있습니다. **파일 도구를 읽기 전용으로 제한하고 수정은 허용하지 않으려면 “Read only”를 선택하세요.**"
     },
-    "rev:openclaw:story:permissions.b[1].t[0]": {
+    "rev:openclaw:story:permissions.b[2].t[0]": {
       "h": "015a8f7e7083",
       "t": "**“Ask me”를 선택해도 일부 변경은 허용됩니다.** 작업 폴더의 파일을 편집하고 이미 허용한 명령을 실행할 수 있습니다."
     },
-    "rev:openclaw:story:permissions.b[2].t[0]": {
+    "rev:openclaw:story:permissions.b[3].t[0]": {
       "h": "c3438ddd3881",
       "t": "예약 작업은 별도로 확인하세요. 한 사용자는 어시스턴트가 몇 분 만에 마케팅 예산을 가짜 팔로워에 써 버렸다고 전했습니다."
-    },
-    "rev:openclaw:story:permissions.b[3].t[0]": {
-      "h": "714ea77ed8f0",
-      "t": "어떤 권한이 적용되고 있었는지는 알 수 없습니다."
     },
     "rev:openclaw:story:permissions.credit[0]": {
       "h": "949b2bad4e06",
@@ -313,8 +305,8 @@
       "t": "간단한 지시 사항부터 시작해 보세요. 단계에서 Manus에만 있는 도구를 호출한다면 내용을 다시 작성해야 합니다."
     },
     "rev:openclaw:story:skills.b[2].img[0].alt": {
-      "h": "e620d33fb7e1",
-      "t": "Build with Manus, Upload a skill, Add from official, Import from GitHub 메뉴가 표시된 Manus Skills 페이지"
+      "h": "48fece188d19",
+      "t": "설치된 스킬 58개와 통합, 자동화, 연구 카테고리가 있는 OpenClaw Skills 페이지"
     },
     "rev:openclaw:story:skills.b[3].t[0]": {
       "h": "2958d85eec79",
@@ -695,6 +687,22 @@
     "hl:openclaw[4].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News, 2026"
+    },
+    "rev:openclaw:story:schedules.b[1].img[1].alt": {
+      "h": "1c81b2cfd8ba",
+      "t": "예약 작업, 트리거 작업, 고급 자동화 중에서 선택할 수 있는 Manus 자동화 화면"
+    },
+    "rev:openclaw:story:permissions.b[4].t[0]": {
+      "h": "714ea77ed8f0",
+      "t": "어떤 권한이 적용되고 있었는지는 알 수 없습니다."
+    },
+    "rev:openclaw:story:skills.b[2].img[1].alt": {
+      "h": "e620d33fb7e1",
+      "t": "Build with Manus, Upload a skill, Add from official, Import from GitHub 메뉴가 있는 Manus 스킬 페이지"
+    },
+    "rev:openclaw:story:permissions.b[1].img[0].alt": {
+      "h": "e66b8c6dd726",
+      "t": "Agent default, Read only, Ask me, Auto-review, Full access 선택지가 있는 OpenClaw 권한 메뉴"
     }
   }
 }

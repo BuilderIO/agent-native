@@ -85,16 +85,12 @@
       "t": "LibreCAD में तीन बेडरूम वाले घर का नक्शा, जिसमें कमरों और कारपोर्ट के नाम हैं और Layer Tree में ग्लेज़िंग हाइलाइट की गई है"
     },
     "rev:librecad:slides[0].alt": {
-      "h": "96644ed64e72",
-      "t": "LibreCAD में तीन बेडरूम वाले घर का नक्शा, जिसमें कमरों और कारपोर्ट के नाम हैं और Layer Tree में ग्लेज़िंग हाइलाइट की गई है"
-    },
-    "rev:librecad:slides[0].credit.text": {
-      "h": "7b8bbbfa72ce",
-      "t": "floorplan-suite के योगदानकर्ता"
-    },
-    "rev:librecad:slides[1].alt": {
       "h": "bec412a1564f",
       "t": "LibreCAD में River House का फ़र्नीचर वाला फ़्लोर प्लान हरे और सियान रंग में Layer Tree के साथ दिख रहा है"
+    },
+    "rev:librecad:slides[1].alt": {
+      "h": "96644ed64e72",
+      "t": "LibreCAD में लेबल किए कमरों और कारपोर्ट के साथ एक तीन-बेडरूम घर, जिसमें Layer Tree में ग्लेज़िंग हाइलाइट है"
     },
     "rev:librecad:perf": {
       "h": "cc57d1195ccc",
@@ -583,6 +579,10 @@
     "rev:librecad:slides[2].clip.alt": {
       "h": "308c89b95d4c",
       "t": "एक बनावटी स्टूडियो का LibreCAD फ्लोर प्लान। Window Zoom रसोई द्वीप के चारों ओर बॉक्स बनाता है, उसका 2410 आयाम दिखाता है, फिर Auto Zoom पूरे प्लान पर लौटता है।"
+    },
+    "rev:librecad:slides[1].credit.text": {
+      "h": "7b8bbbfa72ce",
+      "t": "floorplan-suite contributors"
     }
   }
 }
