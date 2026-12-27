@@ -42,7 +42,15 @@ export const googlePhotosAlternatives: AlternativesGuide = {
       quotes: [
         {
           kind: "good",
+          text: "I’ve been syncing my photos to both Apple Photos and Google Photos for years. Google has better search but each has its strengths.",
+          emphasis: "Google has better search",
+          source: "Mac Power Users, 2023",
+          url: "https://talk.macpowerusers.com/t/macos-photo-library-software/34963/2",
+        },
+        {
+          kind: "good",
           text: "…on google photos I can scroll back all the way to 2007 when my digital photo collection started (I uploaded everything I had manually), and it's as if all those photos are local on my device.",
+          emphasis: "as if all those photos are local on my device",
           source: "Hacker News, 2026",
           url: "https://news.ycombinator.com/item?id=47224765",
         },
@@ -72,7 +80,7 @@ export const googlePhotosAlternatives: AlternativesGuide = {
       questions: [
         {
           q: "If I delete a photo from my phone, is it still in Google Photos?",
-          a: "To clear space on your phone and keep the pictures in your account, Google recommends “Free up space on this device”. Check that backup has finished first. Deleting a picture in the Google Photos app can remove it from both places.",
+          a: "**Use “Free up space on this device” after checking backup finished.** Deleting a picture inside Google Photos can remove it from both your phone and your account.",
           sources: [
             [
               "Google on deleting photos",
@@ -86,7 +94,7 @@ export const googlePhotosAlternatives: AlternativesGuide = {
         },
         {
           q: "Will Google delete my photos if I stop paying for storage?",
-          a: "If you go over the free 15 GB, new photos stop backing up. After two years over the limit, Google may remove existing files and says it will give at least three months’ warning.",
+          a: "**New photos stop backing up once you pass 15 GB.** After two years over the limit, Google may remove existing files and says it will give at least three months’ warning.",
           sources: [
             [
               "Google on storage",
@@ -96,7 +104,7 @@ export const googlePhotosAlternatives: AlternativesGuide = {
         },
         {
           q: "Can I download everything from Google Photos at once?",
-          a: "Select Google Photos in Google Takeout to request the whole library. One person got everything back, but another reported missing pictures.",
+          a: "**Use Google Takeout and check the totals afterward.** One person got everything back, while another reported missing pictures.",
           sources: [
             [
               "Google on downloading your data",
@@ -151,7 +159,7 @@ export const googlePhotosAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can I share a photo with someone who has no Ente account?",
-            a: "Yes, anyone with a link can open it in a browser without installing an app or signing in. You can protect the link with a password and set an expiration date.",
+            a: "**Yes, anyone with a link can view it in a browser without signing in.** You can add a password and an expiration date.",
             sources: [
               [
                 "Ente Photos on public links",
@@ -161,7 +169,7 @@ export const googlePhotosAlternatives: AlternativesGuide = {
           },
           {
             q: "Can I search Ente by description in a web browser?",
-            a: "No. Magic search by description and face groups run in the phone and desktop apps, not in the hosted web app. Both are off until you turn them on in the app’s settings and let them finish going through your photos on the device.",
+            a: "**No.** Magic search and face groups run in the phone and desktop apps, not on the hosted web app, once you enable them in settings and let indexing finish.",
             sources: [
               [
                 "Ente Photos on Magic search",
@@ -175,7 +183,7 @@ export const googlePhotosAlternatives: AlternativesGuide = {
           },
           {
             q: "Who sees what I search for, or my face groups?",
-            a: "Magic search and face recognition run locally once you enable them on your phone or computer and the app finishes processing your photos. Ente says your photos and search terms never leave the device unencrypted.",
+            a: "**Magic search and face recognition run locally on your device.** Ente says your photos and search terms never leave the device unencrypted.",
             sources: [
               [
                 "Ente Photos on Magic search",
@@ -189,7 +197,7 @@ export const googlePhotosAlternatives: AlternativesGuide = {
           },
           {
             q: "Can I move my Google Photos library into Ente Photos?",
-            a: "Use Ente’s desktop app or website because the phone apps can’t import Takeout. Unzip all parts into one folder, keeping the subfolders intact so each photo stays beside its detail file.",
+            a: "**Use Ente’s desktop app or website**, because the phone apps can’t import Takeout. Unzip all parts into one folder with subfolders intact so each photo stays beside its detail file.",
             sources: [
               [
                 "Ente Photos on Google Takeout metadata",
@@ -276,12 +284,12 @@ export const googlePhotosAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can I move my Google Photos library into Immich?",
-            a: "Immich recommends a separate tool called immich-go for Google Takeout downloads. It runs from the command line and can read the extra files Google puts beside the photos.",
+            a: "**Use immich-go for Google Takeout downloads.** It runs from the command line and reads the extra detail files Google puts beside the photos.",
             sources: [["immich-go", "https://github.com/simulot/immich-go"]],
           },
           {
             q: "Do I need an expensive computer for Immich?",
-            a: "The makers recommend 8 GB and ask for at least 6 GB, though 4 GB can work if you disable features like face recognition. Allow room for a backup too.",
+            a: "**Immich recommends 8 GB of memory and asks for at least 6 GB**, though 4 GB can work if you turn off features like face recognition. Allow room for a backup too.",
             sources: [
               [
                 "Immich’s requirements",
@@ -291,7 +299,7 @@ export const googlePhotosAlternatives: AlternativesGuide = {
           },
           {
             q: "Does the Agent-Native version of Immich back up my phone?",
-            a: "We haven’t tried phone backup or shared albums in the Agent-Native version. It runs on one computer and isn’t set up to accept connections from your phone.",
+            a: "**No, it runs on one computer and isn’t set up for phone connections.** We haven’t tried phone backup or shared albums in the Agent-Native version.",
             sources: [
               [
                 "Network settings for the bundled server",
@@ -340,14 +348,14 @@ export const googlePhotosAlternatives: AlternativesGuide = {
           cells: [
             { status: "verified", text: "Desktop or website import" },
             "Desktop exports albums as folders",
-            "Each photo needs the detail file Google made for it beside it. The web app can’t export albums.",
+            "Each photo needs the detail file Google made for it beside it. **The web app can’t export albums.**",
           ],
         },
       ],
       caption:
         "Outcomes follow each maker's import guidance. We did not run a full Takeout import in either app for this guide.",
     },
-    body: "Ente is the easier move, since its desktop app or website imports a Takeout download itself. Immich needs a separate command-line tool, which suits people already comfortable running a server.",
+    body: "**Ente is the easier move**, since its desktop app or website imports a Takeout download itself. Immich needs a separate command-line tool, which suits people already comfortable running a server.",
     evidence: {
       label: "Immich on importing with immich-go",
       href: "https://docs.immich.app/features/command-line-interface",

@@ -175,20 +175,22 @@ export const abletonLive: GuideData = {
       },
     ],
   },
+  gridIntro:
+    "**Ableton Live is the only one here that pairs audio recording, take comping and VST plug-ins in one studio.** All three let you edit notes, draw automation and export a finished mix.\n\nopenDAW brings loop launching and audio warping to a browser, though recording only works on its website and it doesn’t load VSTs. Helio runs on a phone and hosts VSTs on a computer, but works with MIDI notes rather than audio recordings.",
   feedback: [
     {
       name: "Ableton Live",
-      love: "**It keeps things simple.** One person says having so little to fiddle with is what makes it work for them.",
+      love: "**It keeps things simple.** People praise its straightforward workflow and lack of unnecessary tinkering.",
       miss: "**Fewer crashes.** One person who loves it says it crashes “almost every session”.",
       quotes: [
         {
-          text: "what makes Ableton Live so valuable to me, is that there is no tinker. It's the fact that it is so bare-bones in a lot of ways, that makes it work for me",
-          emphasis: "there is no tinker",
-          source: "Hacker News, 2024",
-          href: "https://news.ycombinator.com/item?id=38894859",
+          text: "I recently bought an Akai MPK Mini IV and that's how I got into Ableton, which I really enjoy for its simplicity.",
+          emphasis: "really enjoy for its simplicity",
+          source: "HomeRecording, 2026",
+          href: "https://homerecording.com/bbs/threads/studio-instruments-collection-and-ableton.431439/#post-4988249",
         },
         {
-          text: "I love Ableton and use it a ton, but man does it crash almost every session for me",
+          text: "I love Ableton and use it a ton, but man does it crash almost every session for me.",
           emphasis: "man does it crash almost every session",
           source: "Hacker News, 2023",
           href: "https://news.ycombinator.com/item?id=35538063",
@@ -216,20 +218,20 @@ export const abletonLive: GuideData = {
     },
     {
       name: "Helio",
-      love: "**People like its smooth, uncluttered look**, and the chord tool that suggests what fits.",
-      miss: "**They miss clearer controls.** Even people who like the look say it takes some learning.",
+      love: "**People like its smooth, uncluttered look**, and sketching ideas away from their desk.",
+      miss: "**VST stability and clearer controls.** One user hit crashes with a VST synth, and even fans say it takes some learning.",
       quotes: [
         {
-          text: "I really liked the UI of this app. It feels very smooth and looks amazing",
+          text: "I really liked the UI of this app. It feels very smooth and looks amazing.",
           emphasis: "feels very smooth and looks amazing",
           source: "Hacker News, 2021",
           href: "https://news.ycombinator.com/item?id=28384515",
         },
         {
-          text: "The UI isn't 100% self explainatory, but incredibly sleek and probably worth learning if you compose/edit midi a lot",
-          emphasis: "incredibly sleek and probably worth learning",
-          source: "Hacker News, 2023",
-          href: "https://news.ycombinator.com/item?id=38580140",
+          text: "I'm trying to get Vital to work with Helio, but this seems to crash the application when I try to run the VST version of the plugin from the app",
+          emphasis: "this seems to crash the application",
+          source: "GitHub, 2025",
+          href: "https://github.com/helio-fm/helio-sequencer/issues/352",
         },
       ],
     },
@@ -267,7 +269,7 @@ export const abletonLive: GuideData = {
     ],
   ],
   takeaway:
-    "**Choose openDAW if you make beats and arrangements with built-in sounds**, teach music, or want something you can open in a browser on any computer.\n\nChoose Helio if you write melodies first and worry about production later.\n\nStay with Ableton Live if you build a performance from the best parts of several takes or rely on VST instruments on stage. Neither free app opens a Live Set.",
+    "**Choose openDAW if you make beats and arrangements with built-in sounds**, teach music, or want a studio you can open in a browser.\n\n**Choose Helio if you write melodies first** and worry about production later.\n\n**Stay with Ableton Live if you comp vocal takes** or rely on VST instruments on stage. Neither free app opens a Live Set.",
   method:
     "Ableton Live is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.\n\nHelio has no Development grade, because we couldn’t verify release dates for the versions on its change list.\n\nWe read Helio 3.18’s code, which opens .helio and MIDI files, and found no reader for Live Sets. We built the app on a Mac but didn’t have a verified empty Live Set to try. openDAW refuses a Live Set.\n\nAbleton Live, openDAW and Helio were compared on what each can do, what people say about them, what they cost and how actively they’re developed. We checked features against source code and the makers’ help pages.\n\nA feedback score needs 10 firsthand reports. Bug trackers attract people with problems, so they’re quoted and never scored.",
 };

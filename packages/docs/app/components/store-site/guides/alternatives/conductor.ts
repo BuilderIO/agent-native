@@ -5,15 +5,15 @@ export const conductorAlternatives: AlternativesGuide = {
   slug: "conductor",
   credits: [
     {
-      text: "Emdash task list: we made the changes by hand, without an AI agent.",
+      text: "Emdash pictures: staged example with a made-up shop.",
     },
   ],
-  lead: "Several coding agents at once means several copies of your project to keep track of. **Can a free app give each task its own copy, or is the smooth Mac setup worth paying for?**",
+  lead: "Conductor gives each coding agent its own copy of your project on a Mac. If you switch to a free open-source alternative, **can you keep that per-task workflow without giving up the polish?**",
   overview:
     "**T3 Code lists conversations, while Conductor and Emdash list tasks as workspaces.** Conductor puts the pull request beside the chat so you can see what’s left before you merge. T3 Code brings a conversation back to the top when an agent needs an answer. Emdash gives each task its own copy of the project, with the changes and pull request in the same window.",
   original: {
     intro:
-      "Conductor is a Mac app for running a team of coding agents, from first request to merged pull request.",
+      "Conductor is a Mac app for running a team of coding agents, **from first request to merged pull request**.",
     slides: [
       {
         src: "/store-preview/guides/conductor/conductor-workspace.webp",
@@ -34,7 +34,7 @@ export const conductorAlternatives: AlternativesGuide = {
       intro:
         "**Conductor is the smoothest Mac setup for juggling agent worktrees through to a merged pull request**, though cloud runs cost extra and users have reported crashes and restarts.",
       good: [
-        "**You can run two versions of your app at once.** Conductor’s docs say each local workspace gets its own copy of the project and its own set of ports for running servers.",
+        "**You can run two versions of your app at once.** Conductor says each local workspace gets its own copy of the project and its own set of ports for running servers.",
         "**It tells you what’s left before you merge.** Failing tests, unanswered comments and your own to-dos are collected in one Checks tab.",
         "**You can close things without losing them.** Archive a finished workspace, and it can come back later with its chats.",
       ],
@@ -67,6 +67,7 @@ export const conductorAlternatives: AlternativesGuide = {
         },
         {
           kind: "bad",
+          emphasis: "switching panes between conductor or codex and zed",
           text: "I find myself switching panes between conductor or codex and zed because of code navigation.",
           source: "Hacker News, 2026",
           url: "https://news.ycombinator.com/item?id=47627210",
@@ -107,7 +108,7 @@ export const conductorAlternatives: AlternativesGuide = {
   apps: {
     t3: {
       intro:
-        "T3 Code is an open-source app that puts the coding agents on your computer into one window, and lets you carry on from your phone.",
+        "T3 Code is an open-source app that puts your coding agents in one window and **lets you carry on from your phone**.",
       slides: [
         {
           src: "/store-preview/guides/conductor/t3-thread.webp",
@@ -134,8 +135,8 @@ export const conductorAlternatives: AlternativesGuide = {
         intro:
           "**T3 Code suits developers who want one free inbox across desktop and phone**, though it’s still a beta and needs a computer left awake.",
         good: [
-          "**You can put a task aside without stopping it.** T3 Code’s guide says a snoozed conversation keeps running and comes back early if the agent needs an answer.",
-          "**You can change agents mid-chat.** T3 Code’s docs say long conversations get shortened and attachments stay behind, so resend any files the next agent needs.",
+          "**You can put a task aside without stopping it.** T3 Code says a snoozed conversation keeps running and comes back early if the agent needs an answer.",
+          "**You can change agents mid-chat.** T3 Code says long conversations get shortened and attachments stay behind, so resend any files the next agent needs.",
           "**You can answer from an Android phone.** T3 Code lists apps for both iPhone and Android. Conductor’s phone app is for iPhone.",
         ],
         bad: [
@@ -209,7 +210,7 @@ export const conductorAlternatives: AlternativesGuide = {
     },
     emdash: {
       intro:
-        "Emdash is a free, open-source desktop app that runs coding agents side by side, each in its own copy of your project, on Mac, Windows and Linux.",
+        "Emdash is a free, open-source desktop app that **runs each coding agent in its own copy of your project**.",
       slides: [
         {
           src: "/store-preview/guides/conductor/emdash-main.webp",
@@ -220,14 +221,13 @@ export const conductorAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/conductor/emdash-tasks.webp",
           alt: "Emdash’s task list with six tasks for a made-up shop and the number of lines added and removed in each",
-          caption: "We made the changes by hand, without an AI agent.",
           width: 1920,
           height: 1013,
         },
       ],
       review: {
         intro:
-          "**Emdash is the closest free equivalent to Conductor’s per-task workspaces on Mac, Windows and Linux**, as long as you work on one repository at a time and don’t need a phone app.",
+          "**Emdash is the closest free equivalent to Conductor’s per-task workspaces**, as long as you work on one repository at a time and don’t need a phone app.",
         good: [
           "**Each task starts in its own copy.** Agents working in separate copies can edit the same file without overwriting each other’s changes. Conductor does this too. In T3 Code, you choose it for each conversation or make it the default.",
           "**It is free, and you can start without an Emdash account.** The first screen offers to connect GitHub for pull requests, and you can choose Skip for now.",
@@ -277,7 +277,7 @@ export const conductorAlternatives: AlternativesGuide = {
     heading: "Can you bring your projects to T3 Code or Emdash?",
     table: {
       takeaway:
-        "Commit or push each workspace, then open the same project in the new app.",
+        "Commit or push each workspace, then **open the same Git project in the new app**.",
       columns: [
         "Git project",
         "Work with your laptop closed",
@@ -289,7 +289,7 @@ export const conductorAlternatives: AlternativesGuide = {
           cells: [
             { status: "verified", text: "Same Git repository" },
             { status: "partial", text: "Needs a computer that stays on" },
-            "Setup scripts are skipped when an agent makes the copy, unless that agent has Full access. Recent Claude Code and Codex conversations can be imported, though we haven’t tried that with chats started in Conductor.",
+            "**Setup scripts are skipped when an agent makes the copy**, unless that agent has Full access. Recent Claude Code and Codex conversations can be imported, though we haven’t tried that with chats started in Conductor.",
           ],
         },
         {
