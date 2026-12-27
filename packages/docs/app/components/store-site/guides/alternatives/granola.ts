@@ -55,7 +55,7 @@ export const granolaAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/granola/yogurt-summary.webp",
           alt: "Yogurt’s summary of the made-up call. Next steps give John the booking form by January 15, Sam the photo licenses by January 12 and Priya the launch email by January 14",
           caption:
-            "The first of three summaries. All its next steps are right.",
+            "From the first of three live calls on Linux. All its next steps are right.",
           width: 2000,
           height: 1250,
         },
@@ -75,7 +75,7 @@ export const granolaAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Yogurt followed both changes of plan in all three live calls, but **only the first summary had every name and date right**. The second called Jon “Client” and lost the email’s deadline. The third put the launch on the wrong day of the week.",
+          "Yogurt followed both changes of plan in all three live calls on Linux, but **only the first summary had every name and date right**. The second called Jon “Client” and lost the email’s deadline. The third put the launch on the wrong day of the week.",
         quotes: [
           {
             kind: "good",
@@ -98,9 +98,9 @@ export const granolaAlternatives: AlternativesGuide = {
           "**It finds your own notes too.** Searching for a word we had only typed brought up all three meetings.",
         ],
         bad: [
-          "**Check names and dates.** Yogurt followed both changes of plan in all three live calls, but only the first summary had every name and date right. The second called Jon “Client” and lost the email’s deadline. The third put the launch on the wrong day of the week.",
+          "**Check names and dates.** Yogurt followed both changes of plan in all three live calls on Linux, but only the first summary had every name and date right. The second called Jon “Client” and lost the email’s deadline. The third put the launch on the wrong day of the week.",
           "**It’s very new.** The project went public in November 2026 and gets frequent updates, so keep copies of important notes.",
-          "**A smaller computer may do worse.** On a Mac with 16 GB of memory, where Yogurt picked a smaller model, all three summaries of one recording gave Sam’s job to Maya. The third listed Sam as well.",
+          "**Check who owns each job.** In a separate test, we uploaded one recording of the call on a Mac and asked for three summaries. The transcript had Maya’s job going to Sam, and every summary mentioned Sam. Next steps still gave the job to Maya twice, and to both of them once.",
           "**Your own notes may stay separate.** The reminder we typed was saved every time, but no first summary mentioned it. It appeared once we asked for a new one.",
           "**We found no way to correct the transcript.** You can’t fix a misheard word or put a name on Them. Adding Jon to the guest list did put his name in the next summary.",
           "**It needs room.** Yogurt picks models to suit your computer. They took up 6.8 GB on a Mac with 16 GB of memory. On a Linux computer with 60 GB they needed 19 GB at first, then 14 GB.",
@@ -118,7 +118,7 @@ export const granolaAlternatives: AlternativesGuide = {
           },
           {
             q: "What computer do I need?",
-            a: "**At least 8 GB of memory**, and 16 GB or more for better summaries. It runs on Apple silicon Macs, Windows 10 or newer and Ubuntu 22.04 or newer.",
+            a: "**At least 8 GB of memory.** Yogurt says 16 GB or more usually lets it run a larger model that writes better notes.\n\nIt runs on Apple silicon Macs, Windows 10 or newer and Ubuntu 22.04 or newer.",
             sources: [["Yogurt’s requirements", yogurt]],
           },
         ],
@@ -221,13 +221,13 @@ export const granolaAlternatives: AlternativesGuide = {
         ],
         good: [
           "**No account or second program needed.** Meetily comes with its own way to run a summary model, and it can also use Ollama, Claude and others.",
-          "**It kept up when plans changed.** Its first summary had every job and final deadline right all four times we gave it our made-up call. The call times it lists beside them can point to the older date.",
+          "**It kept up when plans changed.** Its first summary had every job and final deadline right in three live calls on Linux and one recording uploaded on a Mac. The call times it lists beside them can point to the older date.",
         ],
         bad: [
           "**It doesn’t tell you who spoke**, and we found no way to fix a misheard word. Speaker names are part of Meetily Pro, which costs $10 per user a month, billed yearly.",
           "**There’s no notepad for the call.** You can add context before making a summary, but there was nowhere to type while recording. The note we added afterward didn’t make it into any of the three summaries, and the box was empty after a restart.",
           "**A second summary can be worse than the first.** The one we asked for replaced our edit and moved Priya’s deadline from Thursday to Tuesday.",
-          "**It adds things nobody said.** Each of those four summaries did. Two said the website was being handed to another team, when it was Maya who was changing teams.",
+          "**It adds things nobody said.** Each of those four summaries did. On the Mac, the table correctly gave Sam the photo licenses, but the decisions said Sam took over from Jon. It was Maya. That summary and one from Linux also handed the website to another team, when only Maya was moving.",
         ],
         questions: [
           {
