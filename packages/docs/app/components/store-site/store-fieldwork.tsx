@@ -406,6 +406,8 @@ export function speedScores(
   names: readonly string[],
   trial?: Trial,
   extras: readonly Trial[] = [],
+  /** The product the page is about, by the name its tests use. */
+  original?: string,
 ): (SpeedScore | null)[] {
   if (!trial || trial.unranked) return names.map(() => null);
   gradedTrials(trial, extras).forEach(checkRounds);
@@ -444,11 +446,16 @@ export function speedScores(
   );
   // The main test scores with its pooled extras. A separate test scores its own
   // apps, and an app takes the first test that grades it, so a test against
-  // another app never changes the first test's scores.
+  // another app never changes the first test's scores. Tests with the page's
+  // own product come first: its grade answers the question the page asks.
+  const hasOriginal = (test: Trial) =>
+    test.runs.some(({ app }) => app === original);
   const perTrial: (SpeedScore | null)[][] = [
-    gradedTasks(names, trial, pooled),
-    ...separate.map((item) => gradedTasks(names, item)),
-  ].map((rows) => scored(rows));
+    { test: trial, rows: gradedTasks(names, trial, pooled) },
+    ...separate.map((test) => ({ test, rows: gradedTasks(names, test) })),
+  ]
+    .sort((a, b) => Number(hasOriginal(b.test)) - Number(hasOriginal(a.test)))
+    .map(({ rows }) => scored(rows));
   return names.map((name, i) =>
     trial.timesOnly?.includes(name)
       ? null
@@ -509,7 +516,12 @@ const platformPhrase: Record<
   linux: ["on Linux", "Linux"],
 };
 
-export function separateTests(trial: Trial, extras: Trial[]) {
+export function separateTests(
+  trial: Trial,
+  extras: Trial[],
+  /** As in speedScores. */
+  original?: string,
+) {
   const separate = separateTestExtras(trial, extras);
   if (!separate.length) return null;
   if (trial.separateGradeSources) {
@@ -546,11 +558,21 @@ export function separateTests(trial: Trial, extras: Trial[]) {
   ];
   const first = mainApps.at(0);
   if (!first || !extraApps.length) return null;
+  // The separate test with the page's product, when the main one lacks it.
+  // speedScores takes the shared apps' grades from there.
+  const direct =
+    original && !mainSet.has(original)
+      ? graded.find((t) => t.runs.some((r) => r.app === original))
+      : undefined;
   const sharedApps = mainApps.filter((name) =>
-    graded.some((t) => t.runs.some((r) => r.app === name)),
+    (direct ? [direct] : graded).some((t) =>
+      t.runs.some((r) => r.app === name),
+    ),
   );
   const shared = sharedApps.at(0);
-  const other = mainApps.find((name) => !sharedApps.includes(name));
+  const other = direct
+    ? original
+    : mainApps.find((name) => !sharedApps.includes(name));
   const count = 1 + graded.length;
   const countWord = count === 2 ? "two" : count === 3 ? "three" : String(count);
   const mainPlatform = trial.platform;
@@ -559,13 +581,15 @@ export function separateTests(trial: Trial, extras: Trial[]) {
   ];
   const extraPlatform =
     extraPlatforms.length === 1 ? extraPlatforms[0] : undefined;
+  const gradedOn = direct ? direct.platform : mainPlatform;
   const verb = extraApps.length === 1 ? "was" : "were";
   let detail: string;
   if (mainPlatform && extraPlatform && mainPlatform !== extraPlatform) {
-    const [mainOn, mainFrom] = platformPhrase[mainPlatform];
+    const [mainOn] = platformPhrase[mainPlatform];
     const [extraOn] = platformPhrase[extraPlatform];
-    const bridge = sharedApps.length
-      ? ` ${joinNames(sharedApps)} ran in ${count === 2 ? "both" : "more than one test"}, and ${sharedApps.length === 1 ? "its grade comes" : "their grades come"} from ${mainFrom}.`
+    const bridge =
+      sharedApps.length && gradedOn
+        ? ` ${joinNames(sharedApps)} ran in ${count === 2 ? "both" : "more than one test"}, and ${sharedApps.length === 1 ? "its grade comes" : "their grades come"} from ${platformPhrase[gradedOn][1]}.`
       : "";
     detail = `${joinNames(extraApps)} ${verb} tested ${extraOn}, ${joinNames(mainApps)} ${mainOn}.${bridge}`;
   } else if (shared && other) {

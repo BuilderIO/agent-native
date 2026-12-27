@@ -14,7 +14,7 @@ export const sibeliusTrial: Trial = {
   timedAs: { Sibelius: "Sibelius First" },
   gradeNotes: {
     "Sibelius First":
-      "We timed the free Sibelius First on a Mac. MuseScore Studio keeps its grade from the separate Linux test.",
+      "We timed the free Sibelius First against MuseScore Studio on a Mac. LilyPond’s grade comes from a separate Linux test against MuseScore Studio.",
   },
   platform: "linux",
   summary,

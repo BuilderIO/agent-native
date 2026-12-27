@@ -33,6 +33,7 @@ import {
   type Feedback,
   type Fieldwork,
   speedScores,
+  type Trial,
   trialNames,
 } from "../components/store-site/store-fieldwork";
 import {
@@ -361,11 +362,6 @@ function sharedSpeed(slug: string, name: string, reviewId?: string) {
       source: "vs-code",
       note: "VS Code (OSS) has its speed grade from our December 24 test. It wasn’t in the test with Cursor.",
     };
-  if (slug === "google-docs" && name === "WordCraft")
-    return {
-      source: "word",
-      note: "This speed letter comes from our test with Microsoft Word, alongside LibreOffice Writer and ONLYOFFICE. In our separate test against Google Docs, WordCraft earned an A.",
-    };
   if (slug === "google-docs" && name === "LibreOffice Writer")
     return {
       source: "word",
@@ -431,17 +427,11 @@ function sharedSpeed(slug: string, name: string, reviewId?: string) {
       source: "pitch",
       note: "This speed letter comes from timing Open Slide against Pitch and DeckCraft, not PowerPoint.",
     };
-  if (
-    slug === "google-sheets" &&
-    (name === "GridCraft" || name === "LibreOffice Calc")
-  )
+  if (slug === "google-sheets" && name === "LibreOffice Calc")
     return {
       source: "excel",
-      note: `${name}’s speed grade comes from our test against Excel. ${name === "GridCraft" ? "In our separate test against Google Sheets, its web edition earned a C." : "Google Sheets wasn’t in that test."}`,
+      note: "LibreOffice Calc’s speed grade comes from our test against Excel. Google Sheets wasn’t in that test.",
     };
-  // MySQL grades TablePlus only. Keep its local times and note beside DBeaver.
-  if (slug === "tableplus" && name === "DBeaver" && speedGraded.has(slug))
-    return { source: "datagrip" };
   if (slug === "tableplus" && name === "DbGate")
     return {
       source: "datagrip",
@@ -506,22 +496,41 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
   const participants = trial?.fullGroup
     ? speedParticipants(fieldwork)
     : grid.apps;
+  const originalTimed =
+    trial?.timedAs?.[grid.apps[original] ?? ""] ?? grid.apps[original];
   const speeds =
     speedGraded.has(guide.slug) && !(review && trial?.pairedGradeNotice)
-      ? speedScores(participants, trial, fieldwork?.additionalTrials)
+      ? speedScores(
+          participants,
+          trial,
+          fieldwork?.additionalTrials,
+          originalTimed,
+        )
       : [];
+  const hasRun = (test: Trial | undefined, app: string | undefined) =>
+    Boolean(test?.runs.some((run) => run.app === app));
+  // When the main test lacks the page's product, a separate test with both
+  // grades the app, so the note beside the grade comes from that test too.
+  const directTest = (app: string) =>
+    app === originalTimed || hasRun(trial, originalTimed)
+      ? undefined
+      : fieldwork?.additionalTrials?.find(
+          (test) =>
+            test.graded && hasRun(test, originalTimed) && hasRun(test, app),
+        );
   const speed = (index: number) => {
     const name = grid.apps[index] ?? "";
     const timed = trial?.timedAs?.[name] ?? name;
     if (
       name === "Excalidraw" &&
-      ["miro", "lucidchart", "omnigraffle"].includes(guide.slug)
+      ["miro", "lucidchart"].includes(guide.slug)
     )
       return seatingChartSpeed(guide.name);
     const shared = sharedSpeed(guide.slug, name, review?.id);
     const from = shared && sourceSpeed(shared.source, name);
     const result = shared ? from?.result : speeds[participants.indexOf(timed)];
     const sourceNote = shared?.replacesSourceNote ? undefined : from?.note;
+    const notes = (directTest(timed) ?? trial)?.gradeNotes;
     const note =
       result &&
       (shared?.note
@@ -536,7 +545,7 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
               ]
                 .filter(Boolean)
                 .join(" ")
-            : trial?.gradeNotes?.[timed]);
+            : notes?.[timed]);
     return {
       ...(result &&
         shared?.note && {

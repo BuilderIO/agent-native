@@ -1,7 +1,7 @@
 import type { Trial } from "../store-fieldwork";
 
 const recordingNote =
-  "Clips is ours. We compared the two online services. Loom’s start time includes its countdown. Clips scored 76.0 for recording, close to the B/C cutoff. Its main grade comes from editing against Cap.";
+  "Clips is ours. We compared the two online services. Loom’s start time includes its countdown. Clips scored 76.0 for recording, close to the B/C cutoff. Cap’s grade comes from a separate editing test with Clips.";
 
 const localRecordingNote =
   "Clips is ours. Its server ran on the test Mac, so it had no internet wait. Loom used its online service, and its start time includes the countdown.";
@@ -92,8 +92,7 @@ export const recordingTrial: Trial = {
     "We used both online services in Chrome 159 on a 16 GB M4 Mac running macOS 27.3 with 650 Mbps upload. We recorded the same tab without audio or camera. Loom gave us an automatic trial and we used only free-plan features. We timed Share through the countdown to recording, Stop through upload and processing to the first moving frame, and reopening in a new tab until playback. We alternated which app went first. After three rounds Loom scored 97.5 (A) and Clips 72.1 (C). We added two rounds because times varied. Loom’s stop times varied by 22.7%. For Clips the spread was 33.5% for starting, 17.0% for stopping and 72.0% for reopening (3.1 to 5.6 seconds). Leaving out one round at a time gives Clips 73.6 to 77.1, crossing the boundary between C and B. We used the middle time from all five rounds for each job.",
   gradeNotes: {
     Loom: recordingNote,
-    "Agent-Native Clips":
-      "The main table uses the separate video editing test against Cap.",
+    "Agent-Native Clips": recordingNote,
   },
   source:
     "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/loom-video/recording.md#both-services-online-december-27-2026",
@@ -158,7 +157,7 @@ export const localRecordingTrial: Trial = {
   gradeNotes: {
     Loom: localRecordingNote,
     "Agent-Native Clips":
-      "The main table uses the separate video editing test against Cap.",
+      "The main table uses the online recording test against Loom.",
   },
   source:
     "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/loom-video/recording.md#local-clips-and-online-loom-december-27-2026",

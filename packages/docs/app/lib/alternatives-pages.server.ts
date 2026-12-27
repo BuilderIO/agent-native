@@ -529,6 +529,8 @@ export function buildAlternativesPages(
                     ? separateTests(
                         fieldwork.trial,
                         fieldwork.additionalTrials ?? [],
+                        guide &&
+                          (fieldwork.trial.timedAs?.[guide.name] ?? guide.name),
                       )
                     : null;
                   return found ? [found.sentence, ""] : [];

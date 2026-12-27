@@ -19,7 +19,7 @@ export const univerGridcraftLinuxTrial: Trial = {
     "Univer Sheets":
       "This grade is a close call. Our timer can stop up to about 0.35 seconds late. Depending on which times that affected, Univer Sheets could get a D, or recalculating could be too quick to count, which would leave no speed grade.",
     GridCraft:
-      "GridCraft keeps the speed grade it earned against Excel on this page. In this Linux test it was faster at all three jobs. Its own times for pasting and filling down varied by more than 20%.",
+      "GridCraft’s grade on this page comes from its Mac test with Google Sheets. In this Linux test it was faster at all three jobs. Its own times for pasting and filling down varied by more than 20%.",
   },
   summary,
   method,
@@ -106,7 +106,7 @@ export const googleSheetsTrial: Trial = {
     other: "Excel",
     extra: "Univer Sheets",
     sentence:
-      "Speed grades here come from three separate tests, so they can’t all be compared with each other. We timed Google Sheets against GridCraft’s web edition on a Mac, and Univer Sheets against GridCraft on Linux. GridCraft and LibreOffice Calc keep their grades from the Excel test on a Mac.",
+      "Speed grades here come from three separate tests, so they can’t all be compared with each other. We timed Google Sheets against GridCraft’s web edition on a Mac, and Univer Sheets against GridCraft on Linux. LibreOffice Calc keeps its grade from the Excel test on a Mac.",
   },
   metric: "Recalculating, pasting and sorting a 120,000-row workbook",
   scope:
@@ -114,8 +114,6 @@ export const googleSheetsTrial: Trial = {
   gradeNotes: {
     "Google Sheets":
       "We timed Google Sheets against GridCraft’s web edition in Chrome on recalculating, pasting and sorting a 120,000-row Excel workbook. Google Sheets worked online and GridCraft ran on the Mac.",
-    GridCraft:
-      "GridCraft’s web edition earned a C in this test against Google Sheets. The table shows its Mac app’s grade from our Excel test.",
   },
   summary: sheetsSummary,
   method:

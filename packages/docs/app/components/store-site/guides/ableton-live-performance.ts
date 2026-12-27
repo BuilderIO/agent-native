@@ -14,7 +14,7 @@ export const abletonLiveTrial: Trial = {
     other: "Helio",
     extra: "Ableton Live",
     sentence:
-      "We timed Ableton Live against openDAW on a Mac with 16 audio tracks. openDAW keeps its grade from the MIDI test against Helio on Linux.",
+      "Ableton Live’s and openDAW’s speed grades come from a Mac test with 16 audio tracks. Helio’s comes from a separate MIDI test against openDAW on Linux.",
   },
   summary,
   method: method + " " + limits,
@@ -22,7 +22,7 @@ export const abletonLiveTrial: Trial = {
     "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/helio-opendaw/README.md",
   gradeNotes: {
     "Ableton Live":
-      "We timed Ableton Live against openDAW on a Mac with 16 audio tracks. openDAW keeps its grade from the MIDI test against Helio on Linux.",
+      "We timed Ableton Live against openDAW on a Mac with 16 audio tracks. Helio’s grade comes from a separate MIDI test against openDAW on Linux.",
     openDAW: "Opening the note editor counts in openDAW’s first job.",
   },
   detailNotes: {

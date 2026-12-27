@@ -217,6 +217,8 @@ export async function loader({
       ? separateTests(
           report.fieldwork.trial,
           report.fieldwork.additionalTrials ?? [],
+          guide &&
+            (report.fieldwork.trial.timedAs?.[guide.name] ?? guide.name),
         )
       : null,
     timedVersions: report?.fieldwork?.trial?.timedVersions ?? [],
