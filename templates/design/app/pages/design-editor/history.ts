@@ -243,19 +243,17 @@ export function limitFileCreationHistory(stack: FileCreationHistoryEntry[]) {
   let sourceBytes = 0;
   let nextBatch: string | undefined;
   let batchEnd = stack.length;
-  for (let index = stack.length - 1; index >= 0; index--) {
-    const entry = stack.at(index);
-    if (!entry) continue;
+  for (const [offset, entry] of stack.slice().reverse().entries()) {
     const batch = entry.historyBatchId;
     if (!batch || batch !== nextBatch) {
       actions++;
-      batchEnd = index + 1;
+      batchEnd = stack.length - offset;
     }
     sourceBytes += entry.content.length * 2;
     if (
       actions > 1 &&
       (actions > MAX_DESIGN_UNDO_STACK ||
-        stack.length - index > FILE_HISTORY_ENTRIES ||
+        offset >= FILE_HISTORY_ENTRIES ||
         sourceBytes > FILE_HISTORY_SOURCE_BYTES)
     ) {
       return stack.slice(batchEnd);
