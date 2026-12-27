@@ -145,8 +145,8 @@
       "t": "Puis-je partager un projet dans Vikunja ?"
     },
     "rev:vikunja:story:sharing-in-vikunja.body": {
-      "h": "630962a499ed",
-      "t": "**Oui, mais le partage gratuit de Todoist peut déjà suffire.** Todoist permet à cinq personnes au maximum d’accéder à chacun des cinq projets personnels, auxquels s’ajoutent cinq projets d’équipe.\n\nVikunja est intéressant quand vous dépassez ces limites ou que vous voulez conserver les tâches sur votre propre serveur, où le partage est gratuit quel que soit le nombre de personnes.\n\nVous pouvez partager avec une personne, une équipe ou via un lien utilisable sans compte. Vous choisissez si chaque personne peut seulement consulter ou aussi ajouter des tâches. Vous pouvez protéger un lien par un mot de passe ou le supprimer pour mettre fin à l’accès.\n\nNous n’avons pas partagé de projet nous-mêmes.\n\n**Vérifiez l’offre si vous comptez utiliser l’hébergement payant.** L’offre à €4 permet le partage uniquement par lien.\n\nLe partage entre comptes est proposé à partir de €10 par mois pour cinq personnes au maximum."
+      "h": "0e7e35a10708",
+      "t": "**Oui, mais le partage gratuit de Todoist peut déjà suffire.** Todoist permet à cinq personnes au maximum d’accéder à chacun de cinq projets personnels, auxquels s’ajoutent cinq projets d’équipe.\n\nVikunja est intéressant lorsque vous dépassez ces limites ou que vous souhaitez héberger les tâches sur votre propre serveur, où le partage est gratuit quel que soit le nombre de personnes. Nous n’avons pas partagé de projet nous-mêmes.\n\nVous pouvez partager avec une personne, une équipe ou via un lien accessible sans compte. Vous choisissez si chacun peut uniquement consulter le projet ou aussi ajouter des tâches. Vous pouvez protéger un lien par un mot de passe ou le supprimer pour mettre fin à l’accès.\n\n**Vérifiez l’offre si vous comptez utiliser son hébergement payant.** L’offre à €4 permet uniquement le partage par lien.\n\nLe partage entre comptes commence à €10 par mois pour cinq personnes au maximum."
     },
     "rev:vikunja:story:sharing-in-vikunja.credit[0]": {
       "h": "90f93832aaad",
@@ -293,8 +293,8 @@
       "t": "**Partager une liste de courses.** Une personne qui utilise Vikunja chez elle dit que son foyer ne manque plus de lait à cause d’un manque de communication."
     },
     "rev:vikunja:rep:fb[0].miss": {
-      "h": "0d901006154d",
-      "t": "**Commandes au clavier.** Une personne qui utilise Vikunja en local aurait aimé pouvoir faire davantage avec le clavier."
+      "h": "c87bb08bfa49",
+      "t": "**Commandes au clavier.** Une personne qui a essayé Vikunja a constaté que les raccourcis clavier courants ne fonctionnent pas partout."
     },
     "rev:vikunja:rep:fb[0].q[0].text": {
       "h": "e5e6ebb96437",
@@ -313,12 +313,16 @@
       "t": "Hacker News, 2025"
     },
     "rev:vikunja:rep:fb[0].q[2].text": {
-      "h": "6ee2a50ca77c",
-      "t": "J’utilise aussi Vikunja en local pour moi, mais l’expérience utilisateur n’est vraiment pas la meilleure et l’application ne se pilote pas au clavier, ce qui est un peu dommage."
+      "h": "0d4a57e05219",
+      "t": "Cependant, l’interface web nécessite souvent de nombreux clics pour les actions de base. Les raccourcis clavier courants (ESC pour fermer, CTRL+ENTER pour enregistrer, ...) ne fonctionnent pas partout."
     },
     "rev:vikunja:rep:fb[0].q[2].source": {
-      "h": "c129f189b2ed",
-      "t": "Hacker News, 2025"
+      "h": "da41a55ad764",
+      "t": "Mastodon, 2026"
+    },
+    "rev:vikunja:note:priorities": {
+      "h": "39e6a26dfc4f",
+      "t": "Chaque application attribue un niveau de priorité aux tâches. Todoist en propose quatre, tandis que Vikunja va de « Non définie » à « À faire maintenant »."
     },
     "rev:vikunja:note:plan-day": {
       "h": "291e348a216a",

@@ -353,8 +353,8 @@
       "t": "まだテストできません"
     },
     "gr:reviews/notecraft:NoteCraft:Performance.s": {
-      "h": "4056fd6d012b",
-      "t": "Linux で NoteCraft と AFFiNE に90,000語のメモを貼り付けましたが、両方で公平に時間を測れる作業を3つ見つけられていません。"
+      "h": "d0d1e73f7f79",
+      "t": "Mac の NoteCraft に約176,000語のガイドを貼り付けました。テキストはすべて入力されましたが、ページが一番上にとどまったため、貼り付けが終わったタイミングをタイマーで確認できませんでした。"
     },
     "gr:reviews/notecraft:NoteCraft:Performance.st": {
       "h": "6cd49c0652e4",

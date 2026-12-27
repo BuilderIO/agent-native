@@ -353,8 +353,8 @@
       "t": "아직 테스트할 수 없음"
     },
     "gr:reviews/notecraft:NoteCraft:Performance.s": {
-      "h": "4056fd6d012b",
-      "t": "Linux에서 90,000단어 메모를 NoteCraft와 AFFiNE에 붙여 넣어 봤지만, 두 앱에서 공정하게 시간을 재며 비교할 수 있는 작업 세 가지는 아직 찾지 못했습니다."
+      "h": "d0d1e73f7f79",
+      "t": "약 176,000단어 분량의 가이드를 Mac의 NoteCraft에 붙여넣었습니다. 텍스트는 모두 들어갔지만 페이지가 맨 위에 그대로 있어서 붙여넣기가 언제 끝났는지 타이머로 확인할 수 없었습니다."
     },
     "gr:reviews/notecraft:NoteCraft:Performance.st": {
       "h": "6cd49c0652e4",

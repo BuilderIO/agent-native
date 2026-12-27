@@ -57,8 +57,8 @@
       "t": "MarkText est un éditeur Markdown gratuit et open source qui met en forme votre texte directement, comme Typora. Il convient aux notes simples, mais vérifiez vos tableaux avant d’enregistrer. Les contrôles Mac rejettent son téléchargement."
     },
     "rev:marktext:v.intro": {
-      "h": "37d23c5e6805",
-      "t": "MarkText est gratuit et affiche votre Markdown sous forme de page mise en forme pendant que vous écrivez, un peu comme Typora. Avant d’y ouvrir vos propres notes, **vérifiez ce qu’il peut faire avec un tableau large**."
+      "h": "b908acb0375a",
+      "t": "**Avant d’y ouvrir vos propres notes, voyez comment il gère un grand tableau.** MarkText affiche votre Markdown sous forme de page prête à lire pendant que vous écrivez."
     },
     "rev:marktext:v.good[0]": {
       "h": "aa8cb93075af",
@@ -185,8 +185,8 @@
       "t": "**Oui pour les tableaux que vous créez vous-même, moins pour ceux que vous collez.** Vous choisissez la taille du tableau et saisissez directement le texte dans les cellules, sans afficher de symboles Markdown. Vous pouvez aussi réorganiser les lignes et les colonnes par glisser-déposer.\n\nLe texte collé avec des tabulations peut se retrouver dans une seule cellule. Vérifiez donc tout tableau collé avant de vous y fier. Typora permet aussi de choisir une taille et de saisir le texte dans les cellules. Les tableaux ne sont donc pas une raison de changer d’application."
     },
     "rev:marktext:story:tables-in-marktext.img[0].alt": {
-      "h": "541b4f938d6c",
-      "t": "Typora avec un tableau d’impressions sans symboles visibles"
+      "h": "4370243a0f26",
+      "t": "MarkText affichant deux tableaux dans un rapport de passage, sans symboles Markdown"
     },
     "rev:marktext:story:tables-in-marktext.credit[0]": {
       "h": "51cb56d0f985",
@@ -197,8 +197,8 @@
       "t": "Puis-je gérer tout un dossier de notes dans MarkText ?"
     },
     "rev:marktext:story:folders-in-marktext.body": {
-      "h": "700edd34dc99",
-      "t": "**Ouvrez un dossier pour afficher ses fichiers à côté de votre page et les rechercher tous en même temps.** Cliquez sur un résultat pour ouvrir le fichier correspondant.\n\nLes fichiers s’ouvrent dans des onglets, et la version la plus récente permet d’ajouter plusieurs dossiers à une fenêtre.\n\nComme Typora, l’application ne permet pas de créer des liens entre les notes sous la forme [[note name]]. Les utilisateurs le demandent dans les deux applications depuis des années. Pour des notes liées entre elles, regardez Zettlr."
+      "h": "0ac8b7533115",
+      "t": "**Ouvrez un dossier : ses fichiers s’affichent à côté de votre page, prêts à être recherchés en une fois.** Cliquez sur un résultat pour ouvrir le fichier.\n\nLes fichiers s’ouvrent dans des onglets, et la version la plus récente permet d’ajouter plusieurs dossiers à une fenêtre. Comme Typora, l’application ne permet pas de relier les notes avec une syntaxe comme [[note name]]. Les utilisateurs le demandent dans les deux applications depuis des années. Pour des notes reliées entre elles, essayez Zettlr."
     },
     "rev:marktext:story:folders-in-marktext.credit[0]": {
       "h": "a3e52a22bfcb",
@@ -213,8 +213,8 @@
       "t": "MarkText peut-il enregistrer un PDF ou un document Word ?"
     },
     "rev:marktext:story:export-in-marktext.body": {
-      "h": "326663d8acc3",
-      "t": "**Le guide de MarkText indique que l’export PDF est disponible. Pour les fichiers Word, il faut un programme supplémentaire.**\n\nPour un PDF ou une page web, le guide décrit trois styles et des réglages pour le format du papier, les marges, les en-têtes et les pieds de page. MarkText et Typora utilisent tous deux un outil gratuit appelé Pandoc pour les fichiers Word. Nous n’avons testé aucun des deux exports.\n\n**Choisissez Typora si vous avez besoin de numéros de page.** Son guide d’export explique comment les ajouter.\n\nLa demande d’ajout des numéros de page à MarkText est toujours ouverte. Lorsque nous avons enregistré une page web sous Linux, le lien d’une image pointait encore vers notre propre ordinateur. Vérifiez donc les liens avant de publier."
+      "h": "81e7c264f9e2",
+      "t": "**MarkText propose l’export PDF. Pour les fichiers Word, il faut un programme supplémentaire.** Pour un PDF ou une page web, vous avez le choix entre trois styles et pouvez régler le format du papier, les marges, les en-têtes et les pieds de page.\n\nMarkText et Typora utilisent tous deux un outil gratuit appelé Pandoc pour les fichiers Word, et nous n’avons testé aucun de ces exports. **Choisissez Typora si vous avez besoin de numéros de page.**\n\nLa demande d’ajout des numéros de page à MarkText est toujours en attente. Quand nous avons enregistré une page web sous Linux, le lien d’une image pointait encore vers notre ordinateur. Vérifiez donc les liens avant de publier."
     },
     "rev:marktext:story:export-in-marktext.credit[0]": {
       "h": "5acbbc1e691b",
@@ -313,20 +313,20 @@
       "t": "MarkText sur GitHub"
     },
     "rev:marktext:rep:fb[0].love": {
-      "h": "55b82afb0ae3",
-      "t": "**Écrire dans MarkText.** Une personne qui passe de VS Code à MarkText dit que l’application fait parfaitement l’affaire."
+      "h": "12cba7792bb2",
+      "t": "**Écrire dans MarkText.** Une personne l’utilise tous les jours pour prendre des notes dans un dossier synchronisé avec Git."
     },
     "rev:marktext:rep:fb[0].miss": {
       "h": "d9e1b4d33618",
       "t": "En 2021, une personne a qualifié MarkText de « plutôt bogué » et a dit qu’elle avait perdu ses données. L’ancienne critique selon laquelle personne ne le mettait à jour n’est plus valable."
     },
     "rev:marktext:rep:fb[0].q[0].text": {
-      "h": "375ee4c74466",
-      "t": "Je passe de VS Code à MarkText. L’application fait parfaitement l’affaire."
+      "h": "857efd17d06e",
+      "t": "MarkText 0.21.1 représente un énorme progrès, merci ! Je l’utilise tous les jours pour prendre des notes dans un dossier de fichiers Markdown synchronisé avec Git."
     },
     "rev:marktext:rep:fb[0].q[0].source": {
-      "h": "c129f189b2ed",
-      "t": "Hacker News, 2025"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "rev:marktext:rep:fb[0].q[1].text": {
       "h": "f4decbe04d70",
