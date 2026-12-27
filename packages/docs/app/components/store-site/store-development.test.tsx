@@ -377,3 +377,15 @@ it("puts the grades and the charts in Markdown", () => {
     /\[GridCraft\]\(https:\/\/github\.com\S+\): Oct [\d,]+, Nov/,
   );
 });
+
+it("shows no letter for a shut-down app’s releases", () => {
+  const view = render(<Development names={["Arc"]} />);
+  expect(view.container.textContent).toContain(
+    "It shut down on December 22, 2026.",
+  );
+  expect(view.container.textContent).not.toMatch(/A\s*100/);
+  expect(developmentMarkdown(["Arc"]).join("\n")).toContain(
+    "No longer available",
+  );
+  expect(developmentMarkdown(["Arc"]).join("\n")).not.toContain("A (100)");
+});
