@@ -519,6 +519,10 @@
     "gr:alternatives/google-calendar:Thunderbird:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "보고서가 너무 적음"
+    },
+    "alt:google-calendar:heroNote": {
+      "h": "a5817ea35b99",
+      "t": "Agent-Native Calendar 화면은 저희의 선택적 Focus Blocks 모드와 함께 표시되며, 기본 내장 기능은 아닙니다."
     }
   }
 }
