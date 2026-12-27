@@ -95,7 +95,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
         },
         {
           q: "Can Pixelmator Pro open a layered Photoshop file?",
-          a: "**Yes, the subscription app let us select the title, mask and Curves adjustment separately.** We didn’t edit or return the poster to Photoshop.",
+          a: "**Yes, the layers stayed separate in our seven-layer poster.** In the subscription app we could select the title, mask and Curves adjustment individually.\n\nWe didn’t edit the poster or send it back to Photoshop.",
           sources: [
             [
               "Our poster in Pixelmator Pro",
@@ -113,7 +113,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
       unique:
         "Compositor is **the closest of the two to a simple Mac app**. The options above the canvas change with the tool, so there are few panels to hunt through.",
       good: "Compositor projects keep text and images editable alongside masks and color adjustments. You also get background removal, Warp and RAW controls.",
-      bad: "**You need an Apple silicon Mac with macOS 26 or later.** There are no templates or pen tool for logos, and PSD export turns text into pixels and drops adjustment layers.\n\nCheck imported colors and line endings, too. A nebula turned yellow and a word lost its last letter until we widened its text box.",
+      bad: "**You need an Apple silicon Mac with macOS 26 or later.** There are no templates or pen tool for logos, and PSD export turns text into pixels and drops adjustment layers.\n\nCheck imported colors and lettering. Our nebula turned yellow and a word lost its last letter until we widened the text box.",
       slides: [
         {
           src: "/store-preview/samples/lake-compositor.webp",
@@ -134,7 +134,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**It needs a recent Mac.** Compositor runs only on Apple silicon with macOS 26 or later.",
-          "**Check colors and line endings in Photoshop files.** A nebula turned yellow, and we had to widen a text box to see the last letter of a word.",
+          "**Check imported colors and lettering.** Our nebula turned yellow, and a word lost its last letter until we widened the text box.",
           "**Logo work is limited.** Compositor offers rectangles, ellipses and lines, but we couldn’t confirm a pen tool for custom shapes.",
         ],
         quotes: [
@@ -166,7 +166,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
           },
           {
             q: "Can Compositor remove a background?",
-            a: "**Yes, Remove Background in the Filter menu removed nearly everything behind our owl.** It left a small patch between the feathers of one ear and trimmed the finest ones.\n\nPixelmator Pro’s subscription app kept more fine feathers on that photo. It also left some see-through background in the same spot and faded the pale tip of the other ear.",
+            a: "**Yes, but fine feathers can disappear with the background.** Compositor left a small patch behind one ear of our owl and trimmed the finest feathers.\n\nPixelmator Pro’s subscription app kept more fine feathers on that photo. It also left some see-through background in the same spot and faded the pale tip of the other ear.",
             sources: [
               [
                 "Compositor’s documentation",
@@ -221,7 +221,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**It's early software.** Its makers call it early alpha, so save often and keep a copy of anything important.",
-          "**Cutouts need cleanup.** One click left much of the background around our owl, and even drawing a box left patches behind its head and between the ear tufts.",
+          "**Allow time to clean up cutouts.** PhotoCraft left much of the background around our owl, and even a tighter selection left patches behind its head and between the ear tufts.",
           "**It can feel crowded.** If you never learned Photoshop, all those panels are a lot to take in.",
         ],
         clip: {
@@ -271,7 +271,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
           },
           {
             q: "Can PhotoCraft open RAW photos from my camera?",
-            a: "**Try a file from your camera first.** We brightened one Canon CR2 and saved it as a PSD in the app Get installs, but the RAW preview stayed blank, so we could see the change only in the editor.\n\nThe separate Mac command-line tool developed all ten RAW files we tried, including a Canon CR3. It lacked a color profile for one camera.",
+            a: "**Try a file from your camera first.** The version you get here showed a blank RAW preview for our one Canon CR2, but the brighter picture appeared in the editor and saved as a PSD.\n\nThe separate Mac command-line tool handled all ten RAW files, including a Canon CR3, but lacked a color profile for one camera.",
             sources: [
               [
                 "Our RAW test in the web edition",
@@ -299,15 +299,15 @@ export const pixelmatorAlternatives: AlternativesGuide = {
           cells: [
             { status: "missing", text: "0 of 10 opened" },
             { status: "partial", text: "10 of 19 passed in 1.9.5" },
-            "**Compositor couldn’t open any of the 10 PXD files.** Export a PSD copy from Pixelmator Pro instead, though all ten PSDs that passed in 1.9.5 came back less editable (untested in 2.1.1).",
+            "**Keep your original for revisions.** All ten PSDs that passed in Compositor 1.9.5 came back less editable, and we haven’t repeated the full comparison in 2.1.1.",
           ],
         },
         {
           app: "PhotoCraft",
           cells: [
             { status: "missing", text: "0 of 10 opened" },
-            { status: "partial", text: "16 of 19 passed (web edition)" },
-            "**PhotoCraft couldn’t open any of the 10 PXD files.** Move work through a PSD copy, and check layered templates before relying on them.",
+            { status: "partial", text: "16 of 19 passed" },
+            "**Export a PSD copy from Pixelmator Pro.** Check that layered templates still look right before you start editing.",
           ],
         },
       ],

@@ -22,7 +22,7 @@ export const compositor: AppGuide = {
       "**It removed more background than PhotoCraft did.** Photoshop still kept more of the owl’s wispy feathers.",
     ],
     bad: [
-      "**Check colors and lettering after import.** We saw green shadows turn yellow and a city name lose its last letter on screen and in the exported picture.",
+      "**Check the exported picture as well as the canvas.** Green shadows turned yellow and a city name lost its last letter in both places.",
       "**Keep your project for revisions.** Sending our poster back as a PSD turned text into pixels, and a repeated logo in a Smart Object needs replacing by hand.",
       "**You need Apple silicon and macOS 26 or later.** There’s no official Windows or Linux version, but you can use PhotoCraft for free in a browser.",
     ],
@@ -62,7 +62,7 @@ export const compositor: AppGuide = {
           app: "Photoshop templates (19 checked)",
           cells: [
             { status: "partial", text: "10 of 19 passed" },
-            "Ten of 19 templates looked right both in Compositor and back in Photoshop with our edit intact. **Seven lost texture or shading** and two changed color.",
+            "**Check texture and shading** before sending a design back to Photoshop. Seven templates lost texture or shading and two changed color.",
           ],
         },
         {
@@ -76,7 +76,7 @@ export const compositor: AppGuide = {
           app: "Sample PSDs sent back to Photoshop",
           cells: [
             { status: "partial", text: "9 of 10 looked right" },
-            "Nine of ten copies still looked right in Photoshop after we added an empty layer, but five of those nine were harder to edit. On a separate poster, Compositor **turned type into pixels**.",
+            "Five of the nine copies that looked right in Photoshop were harder to edit, even though we’d only added an empty layer. On a separate poster, Compositor **turned type into pixels**.",
           ],
         },
         {
@@ -90,7 +90,7 @@ export const compositor: AppGuide = {
           app: "Pixelmator Pro file (.pxd)",
           cells: [
             { status: "missing", text: "Refused all 10 tried" },
-            "Compositor omits PXD from its supported formats and couldn’t read any of the 10 files we tried. **Export a PNG or PSD first** from Pixelmator Pro.",
+            "**Export a PNG or PSD first** from Pixelmator Pro. Compositor doesn’t support PXD files.",
           ],
         },
       ],
@@ -107,7 +107,7 @@ export const compositor: AppGuide = {
   body: "**Photoshop’s tool strip and layer stack are easy to find here.** Select a headline and its size and alignment appear above the canvas.",
   result:
     "Moving artwork around a poster feels much like Photoshop, and layers are easy to pick out in the panel. Use Import rather than Open Project to open a PSD file.",
-  snag: "Compositor warns you when it turns Smart Objects into ordinary image layers, so replacing a logo across mockups becomes a manual job. PhotoCraft kept Smart Objects in both small samples we tried.",
+  snag: "Compositor warns you when it turns Smart Objects into ordinary image layers, so replacing a logo across mockups becomes a manual job.",
   proof: "changing-a-word-in-a-saved-compositor-project",
   comparison: "Features",
   notes: {
@@ -138,8 +138,12 @@ export const compositor: AppGuide = {
     [
       "Photoshop is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
     ],
+    ["PhotoCraft kept Smart Objects in both small samples we tried."],
     [
-      "We used Compositor 2.1.1 for the sample PSDs and their saved copies, cutouts, object removal, the space photo and the city name. Our copy ran offline, with update checks and access to ChatGPT’s and Claude’s settings turned off. We also tried opening 10 published Pixelmator Pro (.pxd) files in Compositor 2.1.1 on an Apple silicon Mac; none opened. We used version 1.9.5 without those limits to move the sun, send the poster back to Photoshop and reopen a saved project.",
+      "We used Compositor 2.1.1 for the sample PSDs and their saved copies, cutouts, object removal, the space photo and the city name. Our copy ran offline, with update checks and access to ChatGPT’s and Claude’s settings turned off.",
+    ],
+    [
+      "We also tried opening 10 published Pixelmator Pro (.pxd) files in Compositor 2.1.1 on an Apple silicon Mac; none opened. We used version 1.9.5 without those limits to move the sun, send the poster back to Photoshop and reopen a saved project.",
     ],
     [
       "We used free Photoshop templates from two design sites with PhotoCraft’s web edition, version 0.24.6, and Compositor 1.9.5. We compared how each template looked in the app and in Photoshop. Then we made one edit in the app, saved a PSD and compared it in Photoshop with the same edit made there. A script checked that each edit was there. Two AI reviewers compared the pictures without knowing which app made them. When they disagreed, a third one decided. We planned to use 20 templates, but only 19 qualified for the test. One download was larger than our usual 100 MB limit. After others had dropped out, we raised the limit to 250 MB to include it. Main problems in the templates that failed in Compositor: texture, light or shading that was missing or flatter (7) and clearly different colors (2).",
@@ -228,7 +232,7 @@ export const compositor: AppGuide = {
       blocks: [
         {
           text: [
-            "**You only need the connection if you want an assistant to edit the open project.** We checked Compositor’s MCP server code for layer inspection and editing without connecting ChatGPT or Claude.",
+            "**Connect an assistant only if you want it to work on the open project.** Compositor’s code supports inspecting and editing layers, but we haven’t tried either with ChatGPT or Claude.",
           ],
         },
         {
@@ -260,7 +264,7 @@ export const compositor: AppGuide = {
       blocks: [
         {
           text: [
-            "**Small distractions are easy to remove.** Two bright stars disappeared cleanly against a soft nebula.",
+            "**Small objects on a soft background are easier to remove.** Both bright stars disappeared cleanly from our nebula photo.",
           ],
         },
         {
@@ -307,7 +311,7 @@ export const compositor: AppGuide = {
       result:
         "**Check the last letter of every line before publishing.** Compositor showed NICE as NIC and LYON as LYO on screen and in the export, even with the font installed.\n\nPhotoshop and PhotoCraft showed both words in full. Try PhotoCraft first for posters with lots of type.",
       advice:
-        "Widening the text box brought the missing letter back, but we had to center the word again. That’s a quick fix on one poster and a slow one across a set.",
+        "Leave extra room for lettering. Widening our text box restored the last letter, but we had to center the word again.",
       evidence: {
         label: "Compare the type layers and exports",
         href: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/visual/template-edits.md#type-on-the-riviera-poster",

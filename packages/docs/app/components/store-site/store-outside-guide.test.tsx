@@ -60,6 +60,7 @@ it.each([
     expect(opening).toContain(`href="${next.src}" aria-hidden="false"`);
     expect(opening).toContain(next.caption);
     const section = html.split(`id="option-${id}"`)[1]?.split("</section>")[0];
+    assert(section);
     expect(section.match(/<figure[^>]*>.*?<a href="([^"]+)"/s)?.[1]).toBe(
       first.src,
     );
