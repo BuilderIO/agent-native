@@ -85,10 +85,12 @@ export const photoshopMacTrial: Trial = {
   ],
 };
 
+const overview =
+  "**Photoshop was fastest on all three jobs** in a Mac test against GIMP and PhotoCraft. In a separate test with a larger file, Compositor exported a PNG in about half the time PhotoCraft took.";
+
 export const photoshopPerformance = {
   ...photocraftCompositorPerformance,
-  summary:
-    "**Photoshop was fastest on all three jobs** in a Mac test against GIMP and PhotoCraft. In a separate test with a larger file, Compositor exported a PNG in about half the time PhotoCraft took.",
+  summary: overview,
   scope:
     "Two Mac tests and one Linux test, with three jobs each · December 26 and 27, 2026",
   limits:
