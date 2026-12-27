@@ -307,11 +307,6 @@ export const gradeReasons: Partial<
       },
     },
     Emdash: {
-      Compatibility: {
-        sentence:
-          "We couldn’t select the project folders in Emdash because the Mac’s file picker required an extra permission to control it.",
-        status: "Not tested",
-      },
       Performance: {
         sentence:
           "We couldn’t get one set of steps to work the same way in T3 Code and Emdash, so we don’t have times we can compare.",
