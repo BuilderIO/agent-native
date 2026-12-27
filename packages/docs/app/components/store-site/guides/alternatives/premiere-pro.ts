@@ -318,11 +318,11 @@ export const premiereProAlternatives: AlternativesGuide = {
         intro:
           "Shotcut is **for new projects rather than old ones**, since it couldn’t bring in our Premiere projects or an editable timeline.",
         good: [
-          "**It takes mixed footage with no import step.** Shotcut takes a wide range of audio and video formats, and you can mix sizes and frame rates on one timeline.",
+          "**Start cutting with no import step.** Shotcut takes a wide range of audio and video formats, and you can mix sizes and frame rates on one timeline.",
           "**Captions need no extra software.** You download a speech model inside Shotcut, which is simpler than Kdenlive’s Python setup. We haven’t tried it.",
         ],
         bad: [
-          "**Simple jobs take some learning.** Text, size and position are all filters, and one reviewer says the filters take some learning. They suggest a quick YouTube search for tasks like blurring a face.",
+          "**Text, size and position are all filters.** One reviewer says those take some learning and suggests a quick YouTube search for tasks like blurring a face.",
           "**Its edit list is too thin to hand off.** Shotcut’s edit decision list (EDL) holds a single video track and generally omits titles, effects and color adjustments.",
         ],
         quotes: shotcutHighlights,
