@@ -679,6 +679,26 @@
     "rev:shotcut:story:timeline-and-filters.b[5].img[1].detail": {
       "h": "62ea870beeee",
       "t": "Jobs 패널에 표시된 완료된 내보내기"
+    },
+    "rev:shotcut:slides[2].alt": {
+      "h": "a9a5ccad8bec",
+      "t": "세로 720 x 1280 Shotcut 프로젝트에서 NASA 오로라 영상을 NORTHERN LIGHTS 제목과 함께 보여줍니다. 앞으로 스크러빙하면 녹색 오로라 소용돌이를 지나 이동하고, 뒤로 스크러빙하면 시작으로 돌아갑니다."
+    },
+    "rev:shotcut:slides[2].clip.alt": {
+      "h": "a9a5ccad8bec",
+      "t": "세로 720 x 1280 Shotcut 프로젝트에서 NASA 오로라 영상을 NORTHERN LIGHTS 제목과 함께 보여줍니다. 앞으로 스크러빙하면 녹색 오로라 소용돌이를 지나 이동하고, 뒤로 스크러빙하면 시작으로 돌아갑니다."
+    },
+    "rev:shotcut:slides[3].alt": {
+      "h": "f6c47879bae9",
+      "t": "Shotcut 26.11.15에서 녹색 Motion Tracker 상자가 미리보기에서 오른쪽으로 파도를 타는 서퍼를 따라 이동한 뒤, 시작점으로 되돌아갑니다."
+    },
+    "rev:shotcut:slides[3].credit.text": {
+      "h": "25bea06a106f",
+      "t": "Maoileann"
+    },
+    "rev:shotcut:slides[3].clip.alt": {
+      "h": "f6c47879bae9",
+      "t": "Shotcut 26.11.15에서 녹색 Motion Tracker 상자가 미리보기에서 오른쪽으로 파도를 타는 서퍼를 따라 이동한 뒤, 시작점으로 되돌아갑니다."
     }
   }
 }

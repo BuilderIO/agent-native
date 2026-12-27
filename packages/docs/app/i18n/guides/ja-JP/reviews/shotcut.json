@@ -679,6 +679,26 @@
     "rev:shotcut:story:timeline-and-filters.b[5].img[1].detail": {
       "h": "62ea870beeee",
       "t": "Jobs パネルにある完了したエクスポート"
+    },
+    "rev:shotcut:slides[2].alt": {
+      "h": "a9a5ccad8bec",
+      "t": "縦型の720x1280 Shotcutプロジェクトで、NASAのオーロラ映像にNORTHERN LIGHTSというタイトルが表示されています。前方にスクラブすると緑色のオーロラの渦の中を進み、戻すと開始位置に戻ります。"
+    },
+    "rev:shotcut:slides[2].clip.alt": {
+      "h": "a9a5ccad8bec",
+      "t": "縦型の720x1280 Shotcutプロジェクトで、NASAのオーロラ映像にNORTHERN LIGHTSというタイトルが表示されています。前方にスクラブすると緑色のオーロラの渦の中を進み、戻すと開始位置に戻ります。"
+    },
+    "rev:shotcut:slides[3].alt": {
+      "h": "f6c47879bae9",
+      "t": "Shotcut 26.11.15で、プレビュー画面を右方向に波を乗り進むサーファーを追跡する緑色のMotion Trackerボックスがあり、開始位置まで戻ります。"
+    },
+    "rev:shotcut:slides[3].credit.text": {
+      "h": "25bea06a106f",
+      "t": "Maoileann"
+    },
+    "rev:shotcut:slides[3].clip.alt": {
+      "h": "f6c47879bae9",
+      "t": "Shotcut 26.11.15で、プレビュー画面を右方向に波を乗り進むサーファーを追跡する緑色のMotion Trackerボックスがあり、開始位置まで戻ります。"
     }
   }
 }
