@@ -179,13 +179,13 @@ const siteClips: Record<string, ModClip> = {
     },
   },
   "photocraft-check-fringes": {
-    src: "/store-preview/mods/photocraft-check-fringes.mp4?v=782f651f60",
+    src: "/store-preview/mods/photocraft-check-fringes.mp4?v=4e1614613b",
     width: 1280,
     height: 800,
     alone: {
       poster:
-        "/store-preview/mods/photocraft-check-fringes-result.webp?v=b53b3109f8",
-      alt: "In PhotoCraft’s Select and Mask, Check fringes shows the light edge along the Heceta Head coastline on a dark background, then on a light one. Then it is turned off.",
+        "/store-preview/mods/photocraft-check-fringes-result.webp?v=d39d0ab6a3",
+      alt: "At 800% zoom, Check fringes marks a dark halo on the treeline. Increasing Feather to 139 px softens the mask and clears the warning. The clip then plays backward.",
     },
   },
   "vectorcraft-compare-gaps": {
