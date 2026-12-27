@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:dropbox:lead": {
-      "h": "50c00b8a944a",
-      "t": "Dropbox에 사진을 저장하면 다른 사람의 컴퓨터에서 열거나 고객에게 링크를 보낼 수 있습니다. **Nextcloud**도 같은 일을 하지만, **직접 서버를 운영하거나 서버 운영을 업체에 맡겨야 합니다**. 내 노트북과 데스크톱에서 같은 폴더만 쓰면 된다면, **Syncthing**을 사용하면 서버 없이 무료로 동기화할 수 있습니다."
+      "h": "19f568c2516f",
+      "t": "사진을 Dropbox에 저장하면 어디서나 열어 볼 수 있고 고객에게 링크를 보낼 수도 있습니다. 무료 앱으로도 파일을 동기화할 수 있지만, **온라인 사본을 계속 유지하려면 누군가 관리해야 합니다.**"
     },
     "alt:dropbox:overview": {
       "h": "7cff3a0b7a54",
@@ -37,8 +37,8 @@
       "t": "지운 파일을 되돌리는 Dropbox"
     },
     "alt:dropbox:orig.rev.intro": {
-      "h": "9490f42b7c7a",
-      "t": "**파일을 어디서나 쓰고 고객이 열 링크를 원할 때는 Dropbox가 세 가지 중 여전히 가장 쉽지만, 사진 라이브러리는 무료 2 GB를 초과할 수 있습니다.**"
+      "h": "f373cd6a264e",
+      "t": "**파일을 어디서나 사용하고 고객이 열어 볼 수 있는 링크를 원한다면 Dropbox가 여전히 세 가지 중 가장 간편합니다.** 다만 사진 보관함이 무료 2 GB를 초과할 수 있습니다."
     },
     "alt:dropbox:orig.rev.good[0]": {
       "h": "0eb037f72b8c",
@@ -233,8 +233,8 @@
       "t": "**기기 두 대가 함께 온라인이어야 동기화됩니다.** 노트북을 너무 빨리 닫으면 변경이 기다립니다. Syncthing에는 고객에게 보낼 다운로드 링크가 없습니다."
     },
     "alt:dropbox:app:syncthing.rev.intro": {
-      "h": "a7d29a4bc58a",
-      "t": "**Syncthing은 자기 컴퓨터를 맞추는 데는 좋은 Dropbox 대체제지만 다른 사람과 파일을 공유하는 데는 아닙니다.**"
+      "h": "8ec669de7372",
+      "t": "**Syncthing은 내 컴퓨터끼리 파일을 동기화할 때 Dropbox를 대체하기 좋지만**, 다른 사람과 파일을 공유하기에는 적합하지 않습니다."
     },
     "alt:dropbox:app:syncthing.rev.good[0]": {
       "h": "19ca86469028",
@@ -313,8 +313,8 @@
       "t": "Syncthing이 백업을 대신할 수 있나요?"
     },
     "alt:dropbox:app:syncthing.rev.qa[1].a": {
-      "h": "cc35157bff3a",
-      "t": "**아니요, 실수는 퍼질 수 있습니다.** 삭제가 다른 기기로 전파될 수 있고 각 폴더에 파일 버전 관리를 켜기 전까지는 Dropbox 30일 복원 같은 것이 없습니다. 별도 백업도 두세요."
+      "h": "c993cbbbb8d8",
+      "t": "**아니요. 실수도 다른 기기로 퍼질 수 있습니다.** **파일을 삭제하면 다른 기기에도 삭제가 적용될 수 있고**, 폴더마다 파일 버전 관리를 켜기 전까지는 Dropbox의 30일 복원과 같은 기능이 없습니다. 별도의 백업도 보관하세요."
     },
     "alt:dropbox:app:syncthing.rev.qa[1].sources[0]": {
       "h": "ae2fabfc9216",
@@ -492,17 +492,77 @@
       "h": "dd61197b1d1a",
       "t": "스트리밍 파일도 소유자가 본인이라면 Google 저장용량을 차지합니다. 삭제한 파일은 휴지통에 30일 동안 보관된 후 영구 삭제됩니다. 그 전에 휴지통에서 복원할 수 있습니다. 테스트 폴더를 ZIP으로 다운로드했을 때 17개 파일 모두 이름, 위치, 내용이 그대로 유지되었습니다."
     },
+    "orig:dropbox:plans": {
+      "h": "6330249a3be0",
+      "t": "Dropbox Basic은 무료 2 GB를 제공합니다. 1인용 Plus에는 정가 기준 월 $11.99 또는 연간 결제 시 월 $9.99에 2 TB가 포함됩니다. 2026년 12월 확인."
+    },
+    "orig:dropbox:guideLink": {
+      "h": "890f04dc57b5",
+      "t": "Dropbox 대안 추천"
+    },
+    "orig:dropbox:slides[0].alt": {
+      "h": "45f1fd908c96",
+      "t": "팀 폴더, 분홍 히비스커스 사진, PDF가 보이는 웹 브라우저의 Dropbox 폴더"
+    },
+    "orig:dropbox:slides[1].alt": {
+      "h": "57d991258527",
+      "t": "Mac에서 공간을 확보하기 위해 폴더를 온라인으로 옮기는 Dropbox"
+    },
+    "orig:dropbox:slides[2].alt": {
+      "h": "37a937173a7d",
+      "t": "마우스 오른쪽 버튼을 눌러 공유하는 Dropbox"
+    },
+    "orig:dropbox:slides[3].alt": {
+      "h": "efb9fa6cf311",
+      "t": "삭제한 파일을 복원하는 Dropbox"
+    },
+    "orig:dropbox:perf.summary": {
+      "h": "29ef619ed14d",
+      "t": "Syncthing은 작은 파일 400개를 약 12초 만에 두 번째 폴더로 보냈고, Nextcloud는 44초가 걸렸습니다. 1 GiB 파일을 추가하는 데 Syncthing은 약 16초, Nextcloud는 42초가 걸렸습니다.\n\n파일 중간의 8 MiB만 변경해도 전체 파일을 보내는 것과 거의 같은 시간이 걸렸습니다. Syncthing은 16초, Nextcloud는 41초가 걸렸습니다."
+    },
+    "orig:dropbox:perf.scope": {
+      "h": "b2dbdd7905a0",
+      "t": "두 번째 폴더에 완전한 사본이 생길 때까지의 중앙값, 5회 측정 · 2026년 12월 26일"
+    },
+    "orig:dropbox:perf.method": {
+      "h": "0a12eddb47e3",
+      "t": "파일을 한 폴더에 넣은 순간부터 두 번째 데스크톱에 완전한 사본이 생길 때까지 Syncthing 2.2.0과 Nextcloud Desktop 35.0.7의 시간을 측정했습니다. 각 파일은 체크섬으로 두 번 확인했습니다. 양쪽 모두 논리 CPU 6개와 메모리 24 GiB를 할당한 Linux 컴퓨터 한 대에서 실행했습니다. Nextcloud Server 35.0.4, MariaDB 12.3.4, Redis 8.12.2도 수신 측 할당량을 함께 사용했습니다."
+    },
+    "orig:dropbox:perf.limits": {
+      "h": "e13a6acecb0d",
+      "t": "각 작업에서 먼저 실행하는 앱을 번갈아 바꾸고 작업 전 대기 시간도 달리했습니다. Syncthing은 직접 연결을 사용했고, 전역 검색, 릴레이, NAT 통과, 사용량 보고, 충돌 보고는 껐습니다. 확인 간격은 기본 설정 그대로 두었습니다. Syncthing은 로컬 변경 사항을 모으기 위해 10초 기다립니다. Nextcloud Desktop은 기본적으로 30초마다 서버의 변경 사항을 확인합니다. 다음 확인 직전에 변경하면 직후에 변경한 경우보다 훨씬 빨리 반영될 수 있습니다."
+    },
+    "orig:dropbox:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "측정 방법과 전체 측정 결과"
+    },
+    "orig:dropbox:perf.note": {
+      "h": "76a68dc7e25e",
+      "t": "5회 측정에서 파일 400개를 보내는 데 Syncthing은 12.0~13.9초, Nextcloud는 32.4~55.8초가 걸렸습니다. 1 GiB 파일은 Syncthing에서 15.6~18.4초, Nextcloud에서 30.1~54.1초가 걸렸습니다. 파일을 수정한 뒤에는 Syncthing이 15.94~15.96초, Nextcloud가 28.6~52.6초 걸렸습니다."
+    },
+    "orig:dropbox:perf.short[3520c80bba8b]": {
+      "h": "715146fe9aae",
+      "t": "파일 400개"
+    },
+    "orig:dropbox:perf.short[2701d953871b]": {
+      "h": "2f609980e4a6",
+      "t": "1 GiB 파일"
+    },
+    "orig:dropbox:perf.short[56fe05ee2cbb]": {
+      "h": "7a0e9c553655",
+      "t": "8 MiB 수정"
+    },
     "cmp:dropbox:gridIntro": {
-      "h": "8849ce16c017",
-      "t": "Dropbox, Syncthing, Nextcloud는 모두 컴퓨터 간에 파일을 동기화하고 오프라인에서도 작동합니다. **Nextcloud는 링크와 온라인 파일 복사본 면에서 Dropbox와 가장 비슷하지만**, 서버를 직접 운영하거나 호스팅 업체에 비용을 내야 합니다. Syncthing은 서버를 운영할 필요가 없어 개인정보 보호와 저장 공간 면에서 앞섭니다. Google Drive는 Google의 저장용량 제한 안에서 링크와 온라인 파일 복사본 기능을 제공해 Dropbox와 비슷합니다."
+      "h": "e11cf7b050b5",
+      "t": "Dropbox, Syncthing, Nextcloud는 모두 컴퓨터 간에 파일을 동기화하고 오프라인에서도 사용할 수 있습니다. **링크와 온라인 사본을 제공한다는 점에서 Dropbox와 가장 비슷한 것은 Nextcloud입니다.** 다만 서버를 직접 운영하거나 호스팅 업체에 비용을 내야 합니다.\n\nSyncthing은 서버를 운영할 필요가 없어 개인정보 보호와 저장 공간 면에서 유리합니다. Google Drive는 Google 자체 저장 공간 한도 안에서 Dropbox처럼 링크와 온라인 사본을 제공합니다."
     },
     "cmp:dropbox:takeaway": {
       "h": "4b51e92e5d4d",
       "t": "고객이 매일 링크를 열고, 다른 사람의 컴퓨터에서도 작업하며, 모든 것을 알아서 처리해 주길 원한다면 **Dropbox를 계속 사용하세요**.\n\nDropbox처럼 링크와 온라인 파일 복사본을 사용하고 싶고, 직접 서버를 운영하거나 호스팅 업체에 매달 비용을 낼 수 있다면 Nextcloud를 선택하세요. 소프트웨어는 무료지만 서버는 무료가 아닙니다. 앱 및 모드에는 없습니다.\n\n주로 내 컴퓨터끼리 파일을 주고받고, 개인정보 보호가 가장 중요하며, 집에 기기를 켜둘 수 있다면 Syncthing을 선택하세요. 서버는 필요하지 않습니다.\n\n필요에 따라 둘 이상을 함께 사용해도 좋습니다. **공유할 파일은 Nextcloud에, 내 컴퓨터 간 대용량 폴더는 Syncthing에 두세요.**"
     },
     "cmp:dropbox:method": {
-      "h": "77b2f1a011d9",
-      "t": "마지막 업데이트: 2026년 12월. 기능 표는 제작사의 도움말 및 문서 페이지를 바탕으로 작성했으며, 해당 페이지는 2026년 12월 24일에 확인했습니다. Dropbox에서는 공유 폴더 작업과 파일 검색을 확인할 수 없어 기능 표에서 제외했습니다. Nextcloud 35.0.4를 두 번 실행해 스크린샷을 찍었습니다. Nextcloud에 관한 답변은 제작사의 설명서를 참고했습니다. 기기가 오프라인일 때나 두 사람이 같은 파일을 편집할 때의 동작은 사용자 의견을 참고했습니다."
+      "h": "30ad7c9a2b14",
+      "t": "2026년 12월 최종 업데이트. 기능 표는 제작사의 도움말과 문서 페이지를 바탕으로 작성했으며, 2026년 12월 24일에 확인했습니다. Dropbox에서는 공유 폴더 작업과 파일 검색을 확인할 수 없어 기능 표에서 제외했습니다. 이미지 확인에는 Nextcloud 35.0.4를 사용하고, 기능은 설명서를 참고했습니다. Linux에서 Syncthing과 Nextcloud의 시간을 12월 26일에 측정했습니다. 기기가 오프라인이거나 두 사람이 같은 파일을 수정할 때의 동작은 사용자 보고를 참고했습니다."
     },
     "cmp:dropbox:row:a-copy-online-even-with-your-computers-off.note": {
       "h": "a48c7505cfa2",
@@ -623,6 +683,26 @@
     "cmp:dropbox:fb[1].q[2].source": {
       "h": "6c28bd25fb65",
       "t": "Hacker News, 2023"
+    },
+    "cmp:dropbox:trial.scope": {
+      "h": "b2dbdd7905a0",
+      "t": "두 번째 폴더에 완전한 사본이 생길 때까지의 중앙값, 5회 측정 · 2026년 12월 26일"
+    },
+    "cmp:dropbox:trial.summary": {
+      "h": "29ef619ed14d",
+      "t": "Syncthing은 작은 파일 400개를 약 12초 만에 두 번째 폴더로 보냈고, Nextcloud는 44초가 걸렸습니다. 1 GiB 파일을 추가하는 데 Syncthing은 약 16초, Nextcloud는 42초가 걸렸습니다.\n\n파일 중간의 8 MiB만 변경해도 전체 파일을 보내는 것과 거의 같은 시간이 걸렸습니다. Syncthing은 16초, Nextcloud는 41초가 걸렸습니다."
+    },
+    "cmp:dropbox:trial.method": {
+      "h": "f0a38ff4d01b",
+      "t": "파일을 한 폴더에 넣은 순간부터 두 번째 데스크톱에 완전한 사본이 생길 때까지 Syncthing 2.2.0과 Nextcloud Desktop 35.0.7의 시간을 측정했습니다. 각 파일은 체크섬으로 두 번 확인했습니다. 양쪽 모두 논리 CPU 6개와 메모리 24 GiB를 할당한 Linux 컴퓨터 한 대에서 실행했습니다. Nextcloud Server 35.0.4, MariaDB 12.3.4, Redis 8.12.2도 수신 측 할당량을 함께 사용했습니다. 각 작업에서 먼저 실행하는 앱을 번갈아 바꾸고 작업 전 대기 시간도 달리했습니다. Syncthing은 직접 연결을 사용했고, 전역 검색, 릴레이, NAT 통과, 사용량 보고, 충돌 보고는 껐습니다. 확인 간격은 기본 설정 그대로 두었습니다. Syncthing은 로컬 변경 사항을 모으기 위해 10초 기다립니다. Nextcloud Desktop은 기본적으로 30초마다 서버의 변경 사항을 확인합니다. 다음 확인 직전에 변경하면 직후에 변경한 경우보다 훨씬 빨리 반영될 수 있습니다. 5회 측정에서 파일 400개를 보내는 데 Syncthing은 12.0~13.9초, Nextcloud는 32.4~55.8초가 걸렸습니다. 1 GiB 파일은 Syncthing에서 15.6~18.4초, Nextcloud에서 30.1~54.1초가 걸렸습니다. 파일을 수정한 뒤에는 Syncthing이 15.94~15.96초, Nextcloud가 28.6~52.6초 걸렸습니다."
+    },
+    "cmp:dropbox:trial.gn[Syncthing]": {
+      "h": "59fdda944dd2",
+      "t": "Linux 컴퓨터 한 대에서 양쪽의 시간을 측정했습니다. 대기 시간에는 각 앱이 변경 사항을 알아차리는 데 걸린 시간도 포함됩니다. 네트워크 속도는 측정하지 않았고 Dropbox나 Google Drive는 테스트하지 않았습니다."
+    },
+    "cmp:dropbox:trial.gn[Nextcloud]": {
+      "h": "59fdda944dd2",
+      "t": "Linux 컴퓨터 한 대에서 양쪽의 시간을 측정했습니다. 대기 시간에는 각 앱이 변경 사항을 알아차리는 데 걸린 시간도 포함됩니다. 네트워크 속도는 측정하지 않았고 Dropbox나 Google Drive는 테스트하지 않았습니다."
     },
     "cmp:dropbox:qa[0][0]": {
       "h": "c7ec3efb5d32",
@@ -776,27 +856,11 @@
       "h": "51e3a01219f2",
       "t": "테스트하지 않음"
     },
-    "gr:alternatives/dropbox:Syncthing:Performance.s": {
-      "h": "648f5c34cbce",
-      "t": "Dropbox는 서버를 거쳐 파일을 보내고 Syncthing은 기기 사이 직접 보낼 수 있어 네트워크 경로가 결과에 영향을 줍니다."
-    },
-    "gr:alternatives/dropbox:Syncthing:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "아직 테스트 불가"
-    },
     "gr:alternatives/dropbox:Nextcloud:Compatibility.s": {
       "h": "2f4796d1113b",
       "t": "세 앱 모두 기존 파일을 동기화합니다. 공유 링크, 이전 버전, 설정이 얼마나 잘 넘어오는지는 테스트하지 않았습니다."
     },
     "gr:alternatives/dropbox:Nextcloud:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "테스트하지 않음"
-    },
-    "gr:alternatives/dropbox:Nextcloud:Performance.s": {
-      "h": "bc543bc32349",
-      "t": "Nextcloud는 직접 운영하거나 비용을 내는 서버에 복사본을 보관하므로, 동기화 시간은 대부분 해당 서버와 인터넷 연결 속도를 반영합니다."
-    },
-    "gr:alternatives/dropbox:Nextcloud:Performance.st": {
       "h": "51e3a01219f2",
       "t": "테스트하지 않음"
     },

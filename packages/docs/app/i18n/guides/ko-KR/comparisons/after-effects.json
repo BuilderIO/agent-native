@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:after-effects:lead": {
-      "h": "8b3084162872",
-      "t": "**고객이 프로젝트 파일을 보내거나 플러그인에 따라 작업 스타일이 달라진다면 After Effects를 계속 사용하세요.** 직접 만들 타이틀과 그래픽에는 EffectCraft가 익숙한 타임라인을 무료로 제공하고, HyperFrames는 AI 에이전트가 작성할 수 있는 웹 페이지로 영상을 만듭니다."
+      "h": "fe81662a6e6b",
+      "t": "After Effects는 작업이 없는 기간에도 요금이 계속 청구됩니다. EffectCraft와 HyperFrames는 무료이며 작동 방식이 완전히 다릅니다. **기존 프로젝트, 플러그인, 오랜 작업 습관**을 모두 그대로 가져올 수 있는 것은 아닙니다."
     },
     "alt:after-effects:overview": {
       "h": "780c082899bc",
@@ -169,32 +169,32 @@
       "t": "EffectCraft 정말 마음에 들어요! 저한테는 아주 잘 작동해요."
     },
     "alt:after-effects:app:effectcraft.rev.q[0].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (집계에 포함되지 않음)"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "alt:after-effects:app:effectcraft.rev.q[1].text": {
       "h": "c4a16d672246",
       "t": "최신 버전의 After Effects를 실행할 수 없는 구형 macOS 사용자들에게 EffectCraft는 판도를 바꿔 놓았습니다."
     },
     "alt:after-effects:app:effectcraft.rev.q[1].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (집계에 포함되지 않음)"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "alt:after-effects:app:effectcraft.rev.q[2].text": {
       "h": "f97aabf4c088",
       "t": "GPU로 렌더링하면 프레임을 렌더링할 때마다 VRAM 사용량이 늘어나고 해제되지 않습니다."
     },
     "alt:after-effects:app:effectcraft.rev.q[2].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (집계에 포함되지 않음)"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "alt:after-effects:app:effectcraft.rev.q[3].text": {
       "h": "db80d89b60fb",
       "t": "Windows에서는 AE처럼, 아니면 그보다 더 빠르고 부드럽게 작동해요. 하지만 Linux에서는 정말 답답해요. 드래그할 때마다 항상 지연이 있어요…"
     },
     "alt:after-effects:app:effectcraft.rev.q[3].source": {
-      "h": "f53241f0adad",
-      "t": "GitHub, 2026, Windows에서 빠르고 부드럽다고 느낀 사용자 (집계에 포함되지 않음)"
+      "h": "cc2d865c3f9d",
+      "t": "GitHub, 2026, Windows에서 빠릿하게 작동한다고 느낀 사용자 의견"
     },
     "alt:after-effects:app:effectcraft.rev.qa[0].q": {
       "h": "921e073a8253",
@@ -281,8 +281,8 @@
       "t": "…타임라인에서 편집하는 건 정말 느립니다. 그래도 아시다시피 간단한 편집에는 여전히 쓸 만합니다."
     },
     "alt:after-effects:app:hyperframes.rev.q[1].source": {
-      "h": "f2e71b1d0615",
-      "t": "GitHub, 2026, Linux 관련 의견 (집계에는 포함하지 않음)"
+      "h": "c96148755742",
+      "t": "GitHub, 2026, Linux에서"
     },
     "alt:after-effects:app:hyperframes.rev.qa[0].q": {
       "h": "e50d79c6e75a",
@@ -345,8 +345,8 @@
       "t": "열어 본 16개 중 13개가 일치"
     },
     "alt:after-effects:compat.table.row[0].c[1]": {
-      "h": "da7ca6dc7b7b",
-      "t": "프로젝트는 열리지만 원본과 다른 부분이 있을 수 있습니다. 영상이 포함된 프로젝트는 누락된 클립을 다시 지정해야 했습니다. 저장한 뒤 일부 프로젝트에서는 영상 레이어가 사라졌고, 나머지는 After Effects에서 컬러 바가 표시됐습니다. 이런 경우 클립을 프로젝트와 같은 폴더에 넣어 보세요."
+      "h": "a691c7de3339",
+      "t": "프로젝트는 열리지만 원본과 다른 부분이 있습니다. 동영상이 포함된 프로젝트에서는 누락된 클립을 다시 선택해야 했습니다. 저장한 뒤 **일부 프로젝트에서 동영상 레이어가 사라졌고**, 나머지는 After Effects에서 컬러 바가 표시됐습니다. 이런 문제가 생기면 클립을 프로젝트와 같은 폴더에 넣어 보세요."
     },
     "alt:after-effects:compat.table.row[1].c[0]": {
       "h": "d6b2879e9da5",
@@ -356,9 +356,29 @@
       "h": "138701221b80",
       "t": "HyperFrames는 영상, 이미지, 오디오, 글꼴을 가져옵니다. 완성된 장면은 먼저 After Effects에서 렌더링하거나 애니메이션을 다시 만드세요. Bodymovin으로 내보낸 애니메이션은 시험하지 않았습니다."
     },
+    "orig:after-effects:plans": {
+      "h": "ec0baf99de51",
+      "t": "After Effects는 Adobe 구독에 포함되어 있으며, 단독으로 또는 다른 Adobe 앱과 함께 이용할 수 있습니다. 영구 라이선스로 구매할 수는 없습니다. 최신 가격은 Adobe의 요금제 페이지에서 확인하세요."
+    },
+    "orig:after-effects:guideLink": {
+      "h": "53728662e3b4",
+      "t": "After Effects 대체 앱 모두 보기"
+    },
+    "orig:after-effects:slides[0].alt": {
+      "h": "b400c4a775a5",
+      "t": "After Effects에서 열린 북극 노르웨이 영화. 왼쪽에는 효과 컨트롤이 있고, 눈 덮인 강 위로 제목이 표시되며, 아래쪽에는 레이어가 나열되어 있음"
+    },
+    "orig:after-effects:slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "orig:after-effects:slides[1].alt": {
+      "h": "8e04af012eb0",
+      "t": "아래에 그래프 편집기가 열린 상태로 After Effects에 표시된 일조 시간 차트"
+    },
     "cmp:after-effects:takeaway": {
-      "h": "9672002e3dc2",
-      "t": "자신의 채널이나 회사에서 제목, 하단 자막, 레이어 그래픽을 만들고 매달 비용을 내는 데 지쳤다면 EffectCraft를 선택하세요. 새 작업으로 시작하고 마감이 있는 프로젝트는 그대로 두세요.\n\n새 문구나 숫자를 넣어 같은 영상을 반복해서 만들거나 이미 코딩 에이전트를 사용한다면 HyperFrames를 선택하세요.\n\n**고객이 .aep 파일을 보내거나, 유료 플러그인이 작업 스타일에 꼭 필요하거나**, 납품이 늦어질 때 구독료보다 더 큰 비용이 든다면 After Effects를 계속 사용하세요."
+      "h": "d3324abb628c",
+      "t": "자신의 채널이나 회사에서 제목, 하단 자막, 레이어 그래픽을 만들고 매달 비용을 내는 게 지겹다면 EffectCraft를 선택하세요. 새 작업으로 시작하고 마감이 임박한 프로젝트는 기존 앱에 그대로 두세요.\n\n새로운 문구나 숫자를 넣어 같은 영상을 반복해서 만들거나, 이미 코딩 에이전트를 사용하고 있다면 HyperFrames를 선택하세요.\n\n**고객이 .aep 파일을 보내거나, 유료 플러그인이 작업 스타일에 중요하거나**, 납품이 늦어져 구독료보다 큰 손실이 생긴다면 After Effects를 계속 사용하세요. 두 무료 앱 모두 After Effects 플러그인을 실행할 수 없으며, 고객 프로젝트를 끝까지 완성한다고 믿고 맡기기 어렵습니다."
     },
     "cmp:after-effects:method": {
       "h": "deb5dfa95cbe",
@@ -557,16 +577,16 @@
       "t": "공개 기록 없음"
     },
     "gr:alternatives/after-effects:Adobe After Effects:Performance.s": {
-      "h": "ab12a37f5b37",
-      "t": "After Effects와 EffectCraft는 209개 레이어로 구성된 같은 프로젝트를 렌더링했지만, 확인한 8개 프레임이 모두 다르게 나왔습니다. 따라서 속도를 비교하는 것은 공정하지 않습니다."
+      "h": "2653c63cc1bc",
+      "t": "After Effects와 EffectCraft는 확인한 8개 프레임 모두에서 69개 레이어로 만든 테스트 프로젝트를 똑같이 그렸습니다. 실행 시간을 재는 작업은 아직 끝나지 않아 속도 등급은 없습니다."
     },
     "gr:alternatives/after-effects:Adobe After Effects:Performance.st": {
       "h": "18e7c18acb71",
       "t": "비교하지 않음"
     },
     "gr:alternatives/after-effects:EffectCraft:Performance.s": {
-      "h": "ab12a37f5b37",
-      "t": "After Effects와 EffectCraft는 209개 레이어로 구성된 같은 프로젝트를 렌더링했지만, 확인한 8개 프레임이 모두 다르게 나왔습니다. 따라서 속도를 비교하는 것은 공정하지 않습니다."
+      "h": "2653c63cc1bc",
+      "t": "After Effects와 EffectCraft는 확인한 8개 프레임 모두에서 69개 레이어로 만든 테스트 프로젝트를 똑같이 그렸습니다. 실행 시간을 재는 작업은 아직 끝나지 않아 속도 등급은 없습니다."
     },
     "gr:alternatives/after-effects:EffectCraft:Performance.st": {
       "h": "18e7c18acb71",
