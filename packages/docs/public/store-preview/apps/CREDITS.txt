@@ -2921,6 +2921,9 @@ musescore-clip-960.webp
 /store-preview/guides/amplitude/dashboard-posthog.webp
   Captured on our own server running PostHog's demo project with sample data. The Store version connects to PostHog Cloud.
 
+/store-preview/guides/amplitude/funnel-posthog.webp
+  Captured on our own server running PostHog's demo project with sample data. The Store version connects to PostHog Cloud.
+
 zed-clip.mp4
 zed-clip.webp
 zed-clip-640.webp
