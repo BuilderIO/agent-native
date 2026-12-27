@@ -116,7 +116,7 @@ export const autocadAlternatives: AlternativesGuide = {
           "Agent-Native installs CADCraft’s web edition, which works from DXF. The desktop app is the edition documented for DWG files and linked drawings.",
         good: [
           "**Show a plan at scale.** CADCraft’s guide describes how to set the scale of a view on a sheet. You can keep the drawing itself at full size.",
-          "**Fill a panel without covering the holes.** Our hatch stayed editable when we reopened the DXF and printed in black with the holes clear.",
+          "**Fill a panel without covering the holes.** The pattern on our panel printed in black and stayed editable in the saved DXF.",
         ],
         bad: [
           "**The Agent-Native version can’t open DWG.** Ask for a DXF instead. The web app has no autosave, so save often.",
@@ -194,8 +194,8 @@ export const autocadAlternatives: AlternativesGuide = {
     librecad: {
       intro:
         "LibreCAD is a free 2D drafting app for **plans you can exchange as DXF**.",
-      good: "**Start with a DXF if you need the layers.** LibreCAD listed the layers in a three-bedroom house plan, including the glazing.",
-      bad: "**Ask for DXF before you start.** LibreCAD describes its DWG support as basic, and none of our DWGs opened.",
+      good: "**Use DXF to work with individual layers.** Our house plan kept its separate glazing layer.",
+      bad: "**Ask for a DXF before you start.** LibreCAD’s basic DWG importer couldn’t open any of our five files.",
       slides: [
         {
           src: "/store-preview/guides/librecad-review/house.webp",
@@ -214,12 +214,12 @@ export const autocadAlternatives: AlternativesGuide = {
       review: {
         intro: "",
         good: [
-          "**Start with a DXF if you need the layers.** LibreCAD listed the layers in a three-bedroom house plan, including the glazing.",
-          "**Edit a symbol once to update every copy.** In LibreCAD, a ring added to one plant symbol appeared in all three copies, even after we reopened the drawing.",
+          "**Use DXF to work with individual layers.** Our house plan kept its separate glazing layer.",
+          "**Edit a symbol once to update every copy.** All three copies of our plant symbol kept the new ring in the saved drawing.",
         ],
         bad: [
-          "**Ask for DXF before you start.** LibreCAD describes its DWG support as basic, and none of our DWGs opened.",
-          "**Keep a PDF of each sheet.** After saving and reopening a drawing in LibreCAD, we found one empty layout in place of the two named sheets.",
+          "**Ask for a DXF before you start.** LibreCAD’s basic DWG importer couldn’t open any of our five files.",
+          "**Keep a PDF of each sheet.** Saving in LibreCAD replaced both named sheets in our drawing with one empty layout.",
         ],
         quotes: [
           {
@@ -290,7 +290,7 @@ export const autocadAlternatives: AlternativesGuide = {
       intro:
         "QCAD Community suits **keyboard-driven 2D drafting** if you can deliver a DXF 2000 file.",
       good: "**Protect a layer while you draw.** Lock the glass layer and you can’t select it by mistake. You can also hide it and bring it back.",
-      bad: "**Ask for a DXF before your trial ends.** QCAD Community couldn’t open our DWGs. If a DWG opens in the Professional trial, save a DXF copy while you can.",
+      bad: "**Save a DXF copy before your trial ends.** DWG support ends with the Professional trial.",
       slides: [
         {
           src: "/store-preview/guides/qcad-review/01-plan.webp",
@@ -313,11 +313,11 @@ export const autocadAlternatives: AlternativesGuide = {
           "QCAD Community is for 2D drawings you share as DXF. On Linux, it opened newer DXF drawings, but Save As offered only DXF 2000 (R15).",
         good: [
           "**Protect a layer while you draw.** Lock the glass layer and you can’t select it by mistake. You can also hide it and bring it back.",
-          "**Start tools with two letters.** QCAD lists two-letter shortcuts for Community. In our drawing, TR selected a rectangle, so use the Trim tool to shorten a line.",
+          "**Start tools with two letters.** Use Trim to shorten a line because TR starts a rectangular selection in QCAD.",
         ],
         bad: [
-          "**Ask for a DXF before your trial ends.** QCAD Community couldn’t open our DWGs. If a DWG opens in the Professional trial, save a DXF copy while you can.",
-          "**Check the sheets before you send the file.** Both sheets we put a plan on reopened empty in QCAD Community. Sheet viewports and linked drawings require QCAD Professional.",
+          "**Save a DXF copy before your trial ends.** DWG support ends with the Professional trial.",
+          "**Keep a PDF of each sheet.** Both sheets in our saved DXF lost their plan images. Sheet viewports and linked drawings require QCAD Professional.",
         ],
         quotes: [
           {
@@ -395,7 +395,7 @@ export const autocadAlternatives: AlternativesGuide = {
               text: "Desktop app documented; web edition needs DXF",
             },
             { status: "partial", text: "Opened 18 of 20 drawings" },
-            "Fourteen drawings looked right in both apps, but none came back with only our edit. CADCraft added an empty layer to 17 copies. **Two lines under the drill notes were cut short** in one drawing. AutoCAD couldn’t open one saved copy.",
+            "**Check the lines around drill notes.** Two came back short in one drawing, and AutoCAD couldn’t open one saved copy.",
           ],
         },
         {
@@ -403,7 +403,7 @@ export const autocadAlternatives: AlternativesGuide = {
           cells: [
             { status: "missing", text: "None of our DWGs opened on Linux" },
             { status: "partial", text: "Opened 18 of 20 drawings" },
-            "None came back with only our edit. Of the 12 drawings that looked right in both apps, **three changed units**. Every saved copy gained unused line types, four lost page tabs and AutoCAD couldn’t open one.",
+            "**Check the units and page tabs.** Three drawings that looked right changed units, four lost page tabs and AutoCAD couldn’t open one copy.",
           ],
         },
         {
@@ -411,7 +411,7 @@ export const autocadAlternatives: AlternativesGuide = {
           cells: [
             { status: "missing", text: "None of our DWGs opened on Linux" },
             { status: "partial", text: "Opened 18 of 20 drawings" },
-            "Twelve drawings looked right in both apps, but none came back with only our edit. Of the 18 copies QCAD saved, 14 gained an empty page tab and 17 gained unused line types. AutoCAD couldn’t open one copy.",
+            "**Check the page tabs and line types.** QCAD added empty tabs and unused line types, and AutoCAD couldn’t open one saved copy.",
           ],
         },
       ],

@@ -17,21 +17,21 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
       "See which accounts in a YNAB export don’t add up before you bring them into Actual Budget.",
     heading: "Find the account that’s off", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "In the clip, Savings Jar reports 50.00, but its transactions add up to 48.00. The gap is 2.00, so look for a missing or extra entry of that amount in YNAB before you import the file.",
+      "When a reported balance doesn’t match the total of its transactions, look in YNAB for a missing or extra entry equal to the gap before you import the file.",
   },
   "actual-budget-find-repeats": {
     intro:
       "Filter an account down to payments and deposits that may have been entered twice.",
     heading: "Decide which entry to keep", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "In the clip, Harbor Market shows up twice for 42.50 on the same day. The filter is a snapshot, so run the check again after an edit. Nothing is merged or deleted.",
+      "Two matching entries on the same day could be a repeat or two real visits, so check your receipts or bank statement before deleting one. The filter is a snapshot, so run the check again after an edit. Nothing is merged or deleted.",
   },
   "code-server-modern-workbench": {
     intro:
       "Select some code and press Cmd+K, or Ctrl+K on Windows and Linux, to ask an agent about it without leaving the editor.",
     heading: "Use another Cmd+K shortcut on selected code", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "Say you want to comment out lines 24–27 with Cmd+K, then Cmd+C. The first shortcut opens the question box. Leave it empty and press Cmd+C: the box closes and your shortcut runs. Use Ctrl in place of Cmd on Windows and Linux. With nothing selected, the question box never opens.",
+      "Editor shortcuts that start with Cmd+K still work. The first press opens the question box. Leave it empty and press the second key, such as Cmd+C to comment out the selected lines, and the box closes while your shortcut runs. Use Ctrl in place of Cmd on Windows and Linux. With nothing selected, the question box never opens.",
   },
   "code-server-vertical-tabs": {
     intro: "A searchable sidebar lists open files by editor group.",
@@ -68,7 +68,7 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
       "The grid is made of editable shapes and labels. You can move it as a group, ungroup it to rearrange cells, or keep editing it after removing the mod.",
     heading: "Try it with a release plan", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "Paste the table beside your roadmap. If you don’t see Table when you paste, use a rectangular range with at most 1,000 cells.",
+      "Turn a release plan with owners and dates into a table beside your roadmap, without drawing each cell. If you don’t see Table when you paste, use a rectangular range with at most 1,000 cells.",
     sample:
       "Workstream\tOwner\tMilestone\tStatus\nOnboarding\tMina\tMay 06\tIn review\nMobile search\tLeon\tMay 09\tIn progress\nReporting\tAri\tMay 14\tReady\nHelp center\tNoor\tMay 21\tPlanned",
   },
@@ -77,14 +77,14 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
       "Run diagram sends a pulse along your arrows, so you can see which steps a request reaches and where its path splits.",
     heading: "Follow a retry loop", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "Draw a decision with one arrow to the next step and another back to an earlier one. Select the first shape and press play. An arrow whose tip isn’t attached to a shape ends in a spark.",
+      "Run from the first step of a retry loop to see every route out of each decision, including the one that goes back. An arrow whose tip isn’t attached to a shape ends in a spark, which shows you where to reconnect it.",
   },
   "excalidraw-select-branch": {
     intro:
       "Select branch picks up a box together with the boxes its attached arrows lead to, so you can recolor or move that part of a flowchart at once.",
     heading: "When Select branch is missing from the menu", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "Right-click Sunset walk and the option isn’t there, because no arrow starts at that box. Try Cannon Beach, one step up. If it still doesn’t appear, check that only one box is selected and that both ends of its arrow are attached. The arrow and the next box must be unlocked, with no second arrow pointing to that box.",
+      "If Select branch is missing from the menu, check that only one box is selected and that an arrow starts at that box with both ends attached. The arrow and the next box must be unlocked, with no second arrow pointing to that box.",
   },
   "excalidraw-slides": {
     intro:
@@ -105,21 +105,21 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
       "Add 1x, 2x and 3x PNG export settings together from one Presets menu, which also offers SVG and WebP 2x.",
     heading: "Keep a renamed export beside the set", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "Say your 1x row has the suffix _print. Choosing PNG 1x, 2x, 3x leaves it alone and adds plain 1x, 2x and 3x rows, four in total. Choose the set again and only _print remains. If you meant _print to be your 1x file, remove the extra plain row with its minus button.",
+      "A 1x row you’ve renamed with a suffix such as _print stays as it is. PNG 1x, 2x, 3x adds plain 1x, 2x and 3x rows beside it, and choosing the set again removes only those. If your renamed row was meant to be the 1x file, remove the extra plain row with its minus button.",
   },
   "figcraft-merge-shades": {
     intro:
       "Merge shades lets you choose which color to keep in each group of similar swatches.",
     heading: "Keep an intentional color difference", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "Suppose your dashboard has two almost identical grays for dividers and two subtly different greens for map regions. Uncheck the green group and merge the grays. The dividers now share a color, and the map keeps both greens. One Undo restores the old divider colors.",
+      "Uncheck any group whose difference is intentional, such as two greens that mark different map regions. Only the checked groups merge, and one Undo restores the old colors.",
   },
   "figcraft-explode-layers": {
     intro:
       "Spread out the layers of the current frame in 3D without changing the document.",
     heading: "Look behind a label", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "If a label covers an icon, tilt the frame until you can see the gap between them. Select the icon in the separated view.",
+      "When one layer covers another, such as a label over an icon, tilt the frame until they separate, then select the hidden layer right there.",
   },
   "figcraft-simulate-colorblindness": {
     intro:
@@ -133,7 +133,7 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
       "Stress test text makes a temporary version of a frame with longer labels so you can spot layout problems early.",
     heading: "Leave room for a second button", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "Longer translations of “Continue to payment” can crowd the Back button. Press Escape to dismiss the temporary copy, then try stacking the buttons in the original layout.",
+      "Check rows where two buttons sit side by side, since a longer translation can crowd one of them. Press Escape to dismiss the temporary copy, then fix the original, for example by stacking the buttons.",
   },
   "figcraft-swatch-pinning": {
     intro:
@@ -147,28 +147,28 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
       "Blink compare alternates your Select and Candidate in one pane at the same pan and zoom, so small differences catch your eye.",
     heading: "Judge focus at 100% while the shots alternate", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "Choose View → Zoom 100% (or double-click the photo) and watch one rocky edge. Because the Select here is a black-and-white copy of the same photo, judge the edge by its crispness rather than the color shift.",
+      "Choose View → Zoom 100% (or double-click the photo) and watch one fine edge. If the two versions differ in color, such as a black-and-white copy, judge the edge by its crispness rather than the color shift.",
   },
   "lightcraft-focus-peaking": {
     intro:
       "Focus peaking draws amber marks over the sharpest edges of a photo in the Loupe, so you can see where to check focus.",
     heading: "Compare two takes without counting amber", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "Because each photo is judged against its own sharpest edges, even a soft take can light up with amber. Use the marks to find the same tree edge in both shots, then zoom to 100% to judge which one is truly crisp.",
+      "Because each photo is judged against its own sharpest edges, even a soft take can light up with amber. Use the marks to find the same edge in both shots, then zoom to 100% to judge which one is truly crisp.",
   },
   "opendaw-strip-silence": {
     intro:
       "Cut quiet gaps out of a recording while keeping each remaining clip at its original position on the timeline.",
     heading: "Keep the start of a vocal phrase", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "Play the cleaned vocal against your drums right after applying. If a soft consonant got clipped or an edit clicks, Undo restores the original region in one step so you can retry with a gentler cut without re-recording.",
+      "Play the result with the rest of your mix right after applying. If a soft consonant got clipped or an edit clicks, Undo restores the original region in one step so you can retry with a gentler cut without re-recording.",
   },
   "photocraft-smooth-brush": {
     intro:
       "Smooth brush rounds out the bends in quick freehand strokes, especially with a small brush.",
     heading: "Trace the curve of the coast", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "With a small hard brush at 10% smoothing, draw a quick curve along the coast. Undo the stroke, then redo it.",
+      "Smoothing shows most on quick curves drawn with a small hard brush. Try 10% smoothing, and Undo the stroke if it strays from the shape you’re tracing.",
   },
   "photocraft-check-fringes": {
     intro:
@@ -189,7 +189,7 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
       "A comparison sheet shows which values changed even when the rows moved.",
     heading: "Check a revised stock count", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "Paste the table into two sheets. In the second, put P12 first and change its count from 8 to 0. Compare by SKU to see that P12 sold out, even though it moved to another row.",
+      "Match rows by a code such as the SKU below, so a count that drops to zero still shows up against the right product, even if its row has moved.",
     sample: "SKU\tCount\nP10\t15\nP11\t6\nP12\t8",
   },
   "univer-formula-auditor": {
@@ -197,7 +197,7 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
       "A sidebar breaks a formula into smaller calculations and shows how the cells connect.",
     heading: "Find the missing delivery fee", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "Paste the order into A1. Three lamps at $20 each plus $8 for delivery cost $68, but D2 shows $60. Trace D2 to see that the formula skips the delivery fee in C2. Change it to =A2*B2+C2 to include delivery.",
+      "A total can look plausible and still leave something out. In the sample order below, tracing D2 shows that the formula never reads the delivery fee in C2. Use =A2*B2+C2 to include it.",
     sample: "Quantity\tUnit price\tDelivery\tTotal\n3\t20\t8\t=A2*B2",
   },
   "univer-match-names": {
@@ -205,7 +205,7 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
       "Name matching pairs likely spelling variants and flags close calls for review.",
     heading: "Which branch sent the invoice?", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "Compare Billing with Directory. Acme, Inc. matches ACME Incorporated, but Apex Logistics could refer to either branch. Use the shipping address on the invoice to decide between East and West.",
+      "Check close calls against something besides the name. In this sample, Apex Logistics could be the East or West branch, so the shipping address on an invoice would settle it.",
     sample:
       "Billing\tDirectory\nAcme, Inc.\tACME Incorporated\nNorthstar Health, LLC\tNorthstar Healthcare\nApex Logistics\tApex Logistics East\nZephyr Quantum Labs\tApex Logistics West\n\tBlue Ridge Timber",
   },
@@ -214,7 +214,7 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
       "Each item in a list gets its own row with the surrounding details copied over.",
     heading: "Make a packing list for two classrooms", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "Split Supplies at each comma. Oak gets three rows and Elm gets two, each labeled with the room name. The extra comma after pencils leaves no empty row on your packing list.",
+      "Each item gets its own row, labeled with its room, and stray extra commas don’t leave empty rows on your packing list.",
     sample: "Room\tSupplies\nOak\tpencils, , paper, glue\nElm\tmarkers, tape",
   },
   "univer-unpivot-columns": {
@@ -222,7 +222,7 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
       "Unpivot turns column headings into labels beside the values they describe.",
     heading: "Count attendees by workshop", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "Keep Studio as the identifier and name the new columns Workshop and Attendance. Filter the five rows by Drawing to see the 12 attendees from North and 7 from South. South’s blank Pottery entry drops out.",
+      "With Studio as the identifier, the workshop headings in this sample become one column you can filter or total. South’s blank Pottery cell adds no row.",
     sample:
       "Studio\tDrawing\tPottery\tPrinting\nNorth\t12\t8\t6\nSouth\t7\t\t9",
   },
@@ -231,7 +231,7 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
       "Syntax comparison highlights code changes inside a file that’s been reformatted.",
     heading: "Spot a change to free shipping", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "Save and commit the sample, then change >= to > and reformat the file. Syntax comparison highlights the operator change. An order of exactly $50 no longer qualifies for free shipping.",
+      "A change from >= to > is easy to miss once a file has been reformatted. In the function below, it would stop an order of exactly $50 from shipping free, and syntax comparison highlights that operator.",
     language: "typescript",
     sample:
       "export function shipsFree(subtotal: number) {\n  return subtotal >= 50\n}",
@@ -258,62 +258,62 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
       "Merge shades cleans up small color differences across solid fills and outlines in one edit.",
     heading: "Keep a disabled icon faint", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "If eight icons use #404040 and two use #414141, all at full opacity, the whole set becomes #404040. A disabled icon with a 50% opaque fill stays in a separate group.",
+      "The most common shade wins, and shades are grouped by opacity, so a disabled icon with a half-opaque fill isn’t merged with your solid icons and stays faint.",
   },
   "openpencil-preview-breakpoints": {
     intro:
       "See one auto-layout frame at phone, tablet and desktop widths side by side, without making a copy for each size.",
     heading: "What if the phone cuts off a row?", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "Four 300-pixel cards need at least 1,200 pixels in a single row. Turn on wrapping in the row’s auto layout settings, then check that the cards stack in the 390-pixel preview.",
+      "A row that’s wider than the phone preview gets cut off. Turn on wrapping in its auto layout settings, then check that the items stack at 390 pixels.",
   },
   "openpencil-remap-fonts": {
     intro:
       "Remap fonts lets you choose a replacement for each weight when you switch typefaces.",
     heading: "Will the headline still fit?", // i18n-copy-ignore: i18n-ignore English exercise gated by modExample.
     example:
-      "On the Mountain Weather poster, the title takes up two lines. Select just the title and try the new font there first to see whether wider letters push a word onto a third line.",
+      "Wider letters can push a headline onto an extra line. Select just the title and try the new font there before you change the whole page.",
   },
   "openpencil-simulate-colorblindness": {
     intro:
       "Switch between four color vision simulations while keeping your original artwork and exports unchanged.",
-    heading: "Do the flowers still stand out?", // i18n-copy-ignore: i18n-ignore English exercise gated by modExample.
+    heading: "Do your key colors still stand out?", // i18n-copy-ignore: i18n-ignore English exercise gated by modExample.
     example:
-      "In the BLOOM poster, the red flowers and green leaves look closer in color when the preview switches on. If the petals blend into the leaves, try a lighter outline and compare again.",
+      "Colors that carry meaning, such as red and green, can look much closer in a simulation. If two shapes blend together, make one lighter or add an outline, and compare again.",
   },
   "openpencil-spacing-guides": {
     intro:
       "Compare gaps measures the empty space between layers in a row or column, even when you placed them by hand.",
     heading: "Fix two gaps with one move", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "If the gaps on either side of a card measure 12 and 28 pixels, move the card 8 pixels toward the wider gap. Both gaps now measure 20 pixels, and the outer cards stay put.",
+      "To even out the gaps on both sides of a layer, move it toward the wider gap by half the difference. The layers on either side stay put.",
   },
   "openpencil-stress-test-text": {
     intro:
       "Stress test text expands words in a temporary copy while preserving prices and line breaks.",
     heading: "Check a price next to a longer label", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "In a checkout row, “Annual membership” gets longer while “$120” stays the same. If the two overlap, give the price its own column and leave room for the label to wrap.",
+      "Longer labels grow while prices stay the same, so check rows where the two share a line. If they overlap, give the price its own column and leave room for the label to wrap.",
   },
   "ghostty-tag-agent": {
     intro: "Ask about a terminal error without leaving the prompt.",
     heading: "Read the command before running it", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "Your dev server can’t use port 3000. Ask @claude to change the port, then press Command-R and ask for 3002 instead.",
+      "Nothing runs until you press Return, so read the suggestion first. If it isn’t what you want, press Command-R and say what to change, such as using a different port.",
   },
   "ghostty-toggle-tabs": {
     intro:
       "A keyboard shortcut switches between the two tabs you used most recently in a window.",
     heading: "Switch between tests and server logs", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "With your server logs open, switch to the terminal where you run tests. Use the shortcut to look back at the logs after a failed test, then press it again to return to the test runner.",
+      "Use it when you go back and forth between two tabs, such as server logs and a test runner. One press takes you to the other, and the next brings you back.",
   },
   "vscode-canvas": {
     intro:
       "Canvas spreads your open tabs across a zoomable workspace. Each card is an editor.",
     heading: "Change a shared style", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "Open a component and the stylesheet it imports, then toggle Canvas. Drag the stylesheet card beside the component, change a rule, and save when both files match.",
+      "Keep a component beside the stylesheet it imports, so you can change a shared style and read the markup it affects without switching tabs. Save each file as usual.",
   },
   "vscode-peel-stack": {
     heading: "Go through a branch one commit at a time", // i18n-ignore: English exercise, gated by modExample.
@@ -332,14 +332,14 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
       "A menu beside Compress sets the format, quality and palette for a common job, so you don’t have to know which encoder suits a banner.",
     heading: "Why is the avatar still so large?", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "A wide photo stays just as wide after you pick Avatar. Turn on Resize and enter a width of 400 first, then switch between recipes without losing that width. For a flat logo, try Tiny PNG to shrink the color palette.",
+      "A preset doesn’t change the picture’s dimensions, so a wide photo stays wide after you pick Avatar. Turn on Resize and set the width you need. It stays the same when you switch recipes. For a flat logo, try Tiny PNG to shrink the color palette.",
   },
   "openslide-print-handouts": {
     intro:
       "Turn a slide deck into A4 handouts with lined space for notes beside each slide.",
     heading: "Plan the print run for a workshop", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "A ten-slide deck produces four handout pages. For twelve attendees, plan on 48 single-sided sheets or 24 if you print on both sides.",
+      "Each page holds three slides, so divide your slide count by three, round up and multiply by the number of copies to get your page count. Printing on both sides uses about half the paper.",
   },
 };
 
