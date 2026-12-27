@@ -129,16 +129,12 @@
       "t": "Ghostty ist ein kostenloses Open-Source-Terminal, das **direkt in Ihrer Shell startet, ohne Konto und ohne KI-Elemente**."
     },
     "alt:warp:app:ghostty.slides[0].alt": {
-      "h": "6bc431f42149",
-      "t": "Ghostty mit einer Liste von Harbor-Dateien und drei bestandenen Prüfungen. Das Fenster teilt sich in zwei, mit einer frischen Eingabeaufforderung rechts. Dann schließt sich die rechte Seite."
-    },
-    "alt:warp:app:ghostty.slides[0].clip.alt": {
-      "h": "6bc431f42149",
-      "t": "Ghostty mit einer Liste von Harbor-Dateien und drei bestandenen Prüfungen. Das Fenster teilt sich in zwei, mit einer frischen Eingabeaufforderung rechts. Dann schließt sich die rechte Seite."
-    },
-    "alt:warp:app:ghostty.slides[1].alt": {
       "h": "3bcf96409152",
       "t": "Ghostty mit einem Suchfeld für reftable, einem von vier Treffern in Orange hervorgehoben und der Rest in Gelb"
+    },
+    "alt:warp:app:ghostty.slides[1].alt": {
+      "h": "6bc431f42149",
+      "t": "Ghostty mit einer Liste von Harbor-Dateien und drei bestandenen Prüfungen. Das Fenster teilt sich in zwei, mit einer frischen Eingabeaufforderung rechts. Dann schließt sich die rechte Seite."
     },
     "alt:warp:app:ghostty.slides[2].alt": {
       "h": "655e7d347a56",
@@ -731,6 +727,10 @@
     "cmp:warp:fb[1].q[4].source": {
       "h": "3de26845a16d",
       "t": "Lobsters, 2026"
+    },
+    "alt:warp:app:ghostty.slides[1].clip.alt": {
+      "h": "6bc431f42149",
+      "t": "Ghostty mit einer Liste von Harbor-Dateien und drei bestandenen Prüfungen. Das Fenster teilt sich in zwei, mit einer frischen Eingabeaufforderung rechts. Dann schließt sich die rechte Seite."
     }
   }
 }

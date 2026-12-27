@@ -129,16 +129,12 @@
       "t": "Ghostty는 무료 오픈 소스 터미널로, **계정이나 AI 기능 없이 바로 셸을 엽니다**."
     },
     "alt:warp:app:ghostty.slides[0].alt": {
-      "h": "6bc431f42149",
-      "t": "harbor 파일 목록과 통과한 검사 세 개가 있는 Ghostty. 창이 둘로 나뉘고 오른쪽에 새 프롬프트가 있습니다. 그런 뒤 오른쪽이 닫힙니다."
-    },
-    "alt:warp:app:ghostty.slides[0].clip.alt": {
-      "h": "6bc431f42149",
-      "t": "harbor 파일 목록과 통과한 검사 세 개가 있는 Ghostty. 창이 둘로 나뉘고 오른쪽에 새 프롬프트가 있습니다. 그런 뒤 오른쪽이 닫힙니다."
-    },
-    "alt:warp:app:ghostty.slides[1].alt": {
       "h": "3bcf96409152",
       "t": "매치 네 개를 골라낸 reftable 검색 상자가 있고 하나는 주황색 나머지는 노란색인 Ghostty"
+    },
+    "alt:warp:app:ghostty.slides[1].alt": {
+      "h": "6bc431f42149",
+      "t": "harbor 파일 목록과 통과한 검사 세 개가 있는 Ghostty. 창이 둘로 나뉘고 오른쪽에 새 프롬프트가 있습니다. 그런 뒤 오른쪽이 닫힙니다."
     },
     "alt:warp:app:ghostty.slides[2].alt": {
       "h": "655e7d347a56",
@@ -731,6 +727,10 @@
     "cmp:warp:fb[1].q[4].source": {
       "h": "3de26845a16d",
       "t": "Lobsters, 2026"
+    },
+    "alt:warp:app:ghostty.slides[1].clip.alt": {
+      "h": "6bc431f42149",
+      "t": "harbor 파일 목록과 통과한 검사 세 개가 있는 Ghostty. 창이 둘로 나뉘고 오른쪽에 새 프롬프트가 있습니다. 그런 뒤 오른쪽이 닫힙니다."
     }
   }
 }
