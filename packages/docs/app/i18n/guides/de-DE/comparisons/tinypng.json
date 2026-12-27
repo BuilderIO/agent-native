@@ -683,6 +683,10 @@
     "alt:tinypng:cred[1].text": {
       "h": "50cbe44f38f1",
       "t": "Bilder zur nativen Transparenz in Squoosh: Standard-Squoosh unter Linux, 27. Dezember 2026, mit unserem erfundenen transparenten Logo. Wir dekodierten die exportierten OxiPNG- und WebP-Dateien und fanden an jedem Pixel dieselbe Transparenz wie im Original."
+    },
+    "orig:tinypng:win.alt": {
+      "h": "ab1e8f57c7d6",
+      "t": "TinyPNG zeigt bei einem Bergfoto eine Reduzierung um 77%, von 2 MB auf 519 kB"
     }
   }
 }

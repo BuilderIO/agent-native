@@ -45,8 +45,8 @@
       "t": "**Wählen Sie PostHog, wenn Entwickler Probleme im Registrierungsablauf untersuchen.** Sie können Aufzeichnungen prüfen, Fehler zuweisen und eine Lösung mit einem Feature-Flag ausprobieren.\n\nSchätzen Sie vor dem Wechsel die Kosten anhand des Anteils der Ereignisse, die identifizierten Personen zugeordnet sind.\n\n**Bleiben Sie bei Amplitude, wenn das Team bereits auf dessen Dashboards angewiesen ist** und der kostenlose Tarif Ihren Bedarf deckt. Sie können mehr Besuche kostenlos aufzeichnen und müssen diese Diagramme nicht neu erstellen."
     },
     "rev:posthog:feedback": {
-      "h": "01a5f8a71b39",
-      "t": "Wir haben die Dokumentation der Anbieter zu Funktionen, Preisen und Migrationsbeschränkungen von PostHog Cloud und Amplitude herangezogen. Amplitude hat die hier verwendete Abbildung zur Sitzungsaufzeichnung veröffentlicht; das PostHog-Trichterbild ist eine Aufnahme von unserem eigenen Server, auf dem das Demo-Projekt von PostHog mit Beispieldaten läuft.\n\nDas Nutzer-Feedback schließt Fehlerverfolgungssysteme aus. Zuletzt aktualisiert im Dezember 2026."
+      "h": "6b2495cac1ac",
+      "t": "Wir haben die Dokumentation der Hersteller für Funktionen, Preise und Migrationslimits von PostHog Cloud und Amplitude verwendet. Die Bilder zu Replay und Funnel sind Aufnahmen von unserem eigenen Server, auf dem das Demo-Projekt von PostHog mit Beispieldaten läuft.\n\nNutzerfeedback schließt Bug-Tracker aus. Zuletzt aktualisiert im Dezember 2026."
     },
     "rev:posthog:desc": {
       "h": "4702869fd8d3",
@@ -181,12 +181,12 @@
       "t": "Kann PostHog zeigen, was schiefgelaufen ist?"
     },
     "rev:posthog:story:session-replay.body": {
-      "h": "21db62d41b7a",
-      "t": "**Ja, aber prüfen Sie vor der Aktivierung für Kunden, was aufgezeichnet wird.** Eine Aufzeichnung wird neben einer zeitlich geordneten Ereignisliste abgespielt, sodass Sie sehen können, was jemand unmittelbar vor einem Fehler getan hat.\n\nSowohl PostHog als auch Amplitude maskieren standardmäßig, was Personen in Formulare eingeben, während anderer Text auf der Seite weiterhin erscheinen kann.\n\nTesten Sie die Funktion zuerst auf einer Testseite mit erfundenen Daten. Das Bild hier ist die eigene Abbildung von Amplitude zur Sitzungsaufzeichnung, nicht der Bildschirm von PostHog, lesen Sie daran also die Form der Funktion ab und nicht die Markenführung."
+      "h": "3cbf16c6728e",
+      "t": "**Ja, und PostHog spielt den Besuch mit seinen auf der Zeitachse markierten Klicks wieder ab.** Die Aufnahmenliste sitzt neben der Wiedergabe, und die orange Zeitachse zeigt, wo Klicks passiert sind, sodass du zu einem Moment springen kannst, statt den ganzen Besuch anzusehen.\n\nSowohl PostHog als auch Amplitude maskieren standardmäßig, was Menschen in Formulare tippen, während anderer Text auf der Seite weiterhin erscheinen kann.\n\nDas Bild zeigt PostHogs eigenen Session-Replay-Bildschirm, der lokal mit ausgedachten Demo-Daten läuft: ein Dateimanager-Besuch bei 00:04 von 00:11, mit dem Cursor auf einer geöffneten Datei. Es illustriert den Bildschirm, nicht einen echten Kunden."
     },
     "rev:posthog:story:session-replay.img[0].alt": {
-      "h": "302749f4e56e",
-      "t": "Amplitude-Abbildung einer aufgezeichneten Kaufabwicklung neben einer zeitlich geordneten Ereignisliste."
+      "h": "efe2338f7aa5",
+      "t": "PostHog-Session-Replay eines ausgedachten Hedgebox-Dateimanager-Besuchs neben der Aufnahmenliste, pausiert bei 00:04 von 00:11 mit Klickmarkierungen auf der Zeitachse (Beispieldaten)"
     },
     "rev:posthog:qa[0][0]": {
       "h": "659c9e3bff82",
@@ -461,8 +461,8 @@
       "t": "Amplitude und PostHog bieten Feature-Flags auch in ihren kostenlosen Tarifen."
     },
     "rev:posthog:note:replay-masking": {
-      "h": "c2eb4e240fc5",
-      "t": "**Formularfelder werden standardmäßig maskiert; anderer Seitentext kann sichtbar sein.** Sowohl PostHog als auch Amplitude maskieren standardmäßig, was Personen in Formulare eingeben, während anderer Text auf der Seite weiterhin erscheinen kann."
+      "h": "751eb493f03a",
+      "t": "Sowohl PostHog als auch Amplitude maskieren standardmäßig, was Menschen in Formulare tippen, während anderer Text auf der Seite weiterhin erscheinen kann."
     },
     "rev:posthog:note:user-activity": {
       "h": "065220b7dd90",

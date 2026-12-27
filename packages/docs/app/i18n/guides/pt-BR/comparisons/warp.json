@@ -33,16 +33,16 @@
       "t": "**Os resultados ficam com o comando que os produziu.** Copie ou pesquise a saída de um comando sem selecioná-la em uma parede de texto."
     },
     "alt:warp:orig.rev.good[2]": {
-      "h": "7efde4f95808",
-      "t": "**Você pode compartilhar só o erro.** O Warp permite escolher quais partes de um resultado colocar em um link. Confira o texto antes de compartilhá-lo, já que qualquer pessoa com o link pode lê-lo."
+      "h": "31ba6fac6a08",
+      "t": "**Qualquer pessoa com o link pode ler o que você compartilha.** O Warp permite escolher quais partes de um resultado colocar em um link."
     },
     "alt:warp:orig.rev.bad[0]": {
       "h": "c3834934cd6f",
       "t": "**Ele quer ser mais que um terminal.** Agentes, trabalhos na nuvem e notas compartilhadas cercam o prompt. A IA começa ligada, embora uma configuração desligue tudo isso."
     },
     "alt:warp:orig.rev.bad[1]": {
-      "h": "283e078bfcb6",
-      "t": "**Confira o que você está compartilhando.** O Warp diz que “Help improve Warp” pode coletar chats com IA e conteúdo do terminal junto com dados de uso. Relatórios de falha têm uma chave separada."
+      "h": "7f19fc68fe0a",
+      "t": "**O Warp diz que “Help improve Warp” pode coletar chats de IA e conteúdo do terminal junto com dados de uso.** Os relatórios de travamento têm uma opção separada."
     },
     "alt:warp:orig.rev.bad[2]": {
       "h": "246fce923770",
@@ -429,8 +429,8 @@
       "t": "Um colega consegue ler o resultado sem executar o comando?"
     },
     "orig:warp:st:ghostty-output.body": {
-      "h": "ab456702eb7a",
-      "t": "**O Warp pode colocar um comando e sua saída em uma página que qualquer pessoa com o link consegue ler.** Confira antes se a saída contém dados privados. No Ghostty, a integração com o shell permite selecionar e copiar a saída de um comando para enviá-la a você mesmo."
+      "h": "9b5bb8109358",
+      "t": "**O Warp pode colocar um comando e sua saída em uma página que qualquer pessoa com o link pode ler, incluindo detalhes privados.** No Ghostty, a integração com o shell permite selecionar e copiar a saída de um comando para enviar você mesmo."
     },
     "orig:warp:st:ghostty-output.img[0].alt": {
       "h": "55c06dc392eb",

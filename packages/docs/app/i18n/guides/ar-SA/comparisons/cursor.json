@@ -137,8 +137,8 @@
       "t": "**الانتقال إلى VS Code (OSS) هو الأسهل على يديك وعلى إضافاتك**، لكن خطّط لإضافة أدوات الذكاء الاصطناعي الخاصة بك بدلًا من توقّع توفر أدوات Cursor."
     },
     "alt:cursor:app:code-server.rev.good[0]": {
-      "h": "05a5d296bcb5",
-      "t": "**كتالوج الإضافات مألوف.** يستخدم Cursor وcode-server كلاهما Open VSX، لذا ابحث عن إضافاتك هناك أولًا. تحقق من أنها تعمل في VS Code (OSS) قبل التبديل."
+      "h": "e9a9214d28cb",
+      "t": "**كتالوج الإضافات مألوف.** يستخدم Cursor وcode-server كليهما Open VSX، وقد لا تعمل إضافة مدرجة هناك في VS Code (OSS) رغم ذلك."
     },
     "alt:cursor:app:code-server.rev.good[1]": {
       "h": "f2fe1228b532",
@@ -361,8 +361,8 @@
       "t": "Zed بشأن الاختصارات"
     },
     "alt:cursor:compat.table.takeaway": {
-      "h": "ce5818d753c3",
-      "t": "**تحقق أولًا من الإضافات في Open VSX،** وأبقِ المحرر القديم حتى تتأكد من توافق أدواتك."
+      "h": "62260cb19a67",
+      "t": "**لا يسرد Open VSX كل إضافات Microsoft.** وإضافات Pylance وLive Share وأدوات C# وC++ من Microsoft مفقودة هناك."
     },
     "alt:cursor:compat.table.caption": {
       "h": "ae921d6f28a4",
@@ -837,8 +837,8 @@
       "t": "لا يوجد سجل عام"
     },
     "gr:alternatives/cursor:Cursor:Performance.s": {
-      "h": "99703a5e9b19",
-      "t": "أصبح Cursor هو Grok Build، الذي يطلب منك تسجيل الدخول قبل استخدامه، لذا لم نتمكن من قياس زمنه."
+      "h": "4693b95c5b1d",
+      "t": "لم نقم بقياس زمن Cursor منذ أن أصبح Grok Build."
     },
     "gr:alternatives/cursor:Cursor:Performance.st": {
       "h": "51e3a01219f2",

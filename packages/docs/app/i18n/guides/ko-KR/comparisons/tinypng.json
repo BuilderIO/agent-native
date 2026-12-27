@@ -683,6 +683,10 @@
     "alt:tinypng:cred[1].text": {
       "h": "50cbe44f38f1",
       "t": "Squoosh 기본 투명도 사진: 2026년 12월 27일 Linux의 순정 Squoosh, 직접 만든 투명 로고 사용. 내보낸 OxiPNG와 WebP 파일을 디코딩한 결과 모든 픽셀에서 원본과 동일한 투명도를 확인했습니다."
+    },
+    "orig:tinypng:win.alt": {
+      "h": "ab1e8f57c7d6",
+      "t": "TinyPNG는 산 사진에서 77% 축소를 보여 주며, 2 MB에서 519 kB가 됩니다"
     }
   }
 }

@@ -711,6 +711,10 @@
     "gr:alternatives/dbdiagram-io:ChartDB:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "बहुत कम रिपोर्टें"
+    },
+    "orig:dbdiagram-io:win.alt": {
+      "h": "1f6d9d62d313",
+      "t": "dbdiagram.io किसी डेटाबेस स्कीमा को कोड के रूप में दिखाता है, उसके साथ जुड़ी हुई उन टेबल्स के बगल में जिनका वह वर्णन करता है"
     }
   }
 }

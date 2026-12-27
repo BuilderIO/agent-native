@@ -89,8 +89,8 @@
       "t": "**Zen n’a pas d’application mobile.** Zen indique que Firefox sur votre téléphone peut partager les favoris, les mots de passe et l’historique avec Zen par le biais d’un compte Mozilla."
     },
     "rev:zen:v.bad[3]": {
-      "h": "ca6f67f662ec",
-      "t": "**La mémoire utilisée et les problèmes d’affichage de certains sites en rebutent certains.** Un utilisateur signale une consommation élevée de mémoire. Un autre est retourné sur Arc parce que des sites interactifs s’affichaient mal.\n\nEssayez Zen avec les onglets d’une journée normale avant de vous décider."
+      "h": "88bfa3b3f0c8",
+      "t": "**La mémoire et les anomalies de sites en dissuadent certains.** Un utilisateur signale une consommation de mémoire élevée. Un autre est revenu à Arc parce que les sites interactifs semblaient incorrects."
     },
     "rev:zen:slides[0].alt": {
       "h": "a5115b13e8f0",

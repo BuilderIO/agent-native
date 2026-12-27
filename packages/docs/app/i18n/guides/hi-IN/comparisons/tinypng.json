@@ -683,6 +683,10 @@
     "alt:tinypng:cred[1].text": {
       "h": "50cbe44f38f1",
       "t": "Squoosh native transparency तस्वीरें: Linux पर stock Squoosh, 27 दिसंबर, 2026, हमारे बनाए पारदर्शी logo के साथ। हमने एक्सपोर्ट की गई OxiPNG और WebP file decode कीं और हर pixel पर मूल के समान पारदर्शिता पाई।"
+    },
+    "orig:tinypng:win.alt": {
+      "h": "ab1e8f57c7d6",
+      "t": "TinyPNG एक पहाड़ी फ़ोटो के लिए 77% की कमी दिखाता है, 2 MB से 519 kB तक"
     }
   }
 }

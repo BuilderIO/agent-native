@@ -711,6 +711,10 @@
     "gr:alternatives/dbdiagram-io:ChartDB:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "تقارير قليلة جدًا"
+    },
+    "orig:dbdiagram-io:win.alt": {
+      "h": "1f6d9d62d313",
+      "t": "يُظهر dbdiagram.io مخطط قاعدة بيانات على هيئة تعليمات برمجية بجانب الجداول المرتبطة التي يصفها"
     }
   }
 }

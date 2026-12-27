@@ -145,8 +145,8 @@
       "t": "**远程访问需要进行设置。**如果你自行托管 code-server，就需要让那台电脑保持开机，并管理哪些人可以连接。"
     },
     "alt:vs-code:app:code-server.rev.bad[1]": {
-      "h": "e3833415a4be",
-      "t": "**先检查你的扩展。**我们在 Open VSX 中找到了 Python 和 Jupyter，但没有找到 Pylance、Live Share 以及 Microsoft 的 C# 和 C++ 工具。"
+      "h": "4b691a356557",
+      "t": "**Open VSX 缺少了一些微软最受欢迎的扩展。** Pylance、Live Share 以及微软的 C# 和 C++ 工具未在那里列出。Python 和 Jupyter 则在列。"
     },
     "alt:vs-code:app:code-server.rev.bad[2]": {
       "h": "24cdcf774c58",
@@ -277,8 +277,8 @@
       "t": "**您的 VS Code 扩展无法迁移过来。**Zed 自带的扩展无法添加自定义面板，因此有些扩展根本无法为它重做。"
     },
     "alt:vs-code:app:zed.rev.bad[1]": {
-      "h": "621d48399c34",
-      "t": "**切换前先试试自己的项目。**一位 Python 开发者后来又回到了 PyCharm。另一位发现 VS Code 处理大型 TypeScript 项目更好。"
+      "h": "37a144aaed54",
+      "t": "**从 PyCharm 转过来的人常常又会回去。** 一位 Python 开发者不断回到 PyCharm。另一位发现 VS Code 处理大型 TypeScript 项目更出色。"
     },
     "alt:vs-code:app:zed.rev.bad[2]": {
       "h": "661f39694cfc",
@@ -325,8 +325,8 @@
       "t": "Zed 适合用来写 Python 吗？"
     },
     "alt:vs-code:app:zed.rev.qa[1].a": {
-      "h": "ea854557a46a",
-      "t": "**Zed 支持 Python 错误检查、格式化和调试。** 切换前，请用项目的虚拟环境试用，并运行测试。"
+      "h": "638d9d34d878",
+      "t": "**Zed 涵盖了 Python 的错误检查、格式化和调试。**"
     },
     "alt:vs-code:app:zed.rev.qa[1].sources[0]": {
       "h": "37e25a587ac7",
@@ -473,8 +473,8 @@
       "t": "可以迁移我的 VS Code 配置吗？"
     },
     "alt:vs-code:compat.body": {
-      "h": "7af93199bf9e",
-      "t": "**切换前先确认必需的扩展是否可用。**少了几个关键工具，影响可能比布局不熟悉更大。"
+      "h": "d2348d920b08",
+      "t": "**缺少的几个工具比熟悉的布局更重要。**"
     },
     "alt:vs-code:compat.evidence": {
       "h": "10edbe83cfcf",
@@ -1001,8 +1001,8 @@
       "t": "没有公开记录"
     },
     "gr:alternatives/vs-code:Cursor:Performance.s": {
-      "h": "99703a5e9b19",
-      "t": "Cursor 现在叫 Grok Build，使用前需要登录，因此我们无法为它计时。"
+      "h": "4693b95c5b1d",
+      "t": "自从 Cursor 成为 Grok Build 以来，我们还没有对它进行计时。"
     },
     "gr:alternatives/vs-code:Cursor:Performance.st": {
       "h": "51e3a01219f2",

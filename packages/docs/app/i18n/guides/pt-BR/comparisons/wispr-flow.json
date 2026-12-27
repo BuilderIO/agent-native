@@ -378,8 +378,8 @@
       "t": "Ver o Wispr Flow no site dele"
     },
     "orig:wispr-flow:ch[0].fit": {
-      "h": "a078dadd5a9e",
-      "t": "combina com você se você quer ditado offline que cola no seu cursor com palavras de preenchimento removidas; verifique os nomes que ele escreve, mesmo os que você adicionou ao vocabulário dele"
+      "h": "b57a06d90ecb",
+      "t": "combina com você se você quer ditado offline que cola no seu cursor com as palavras de preenchimento removidas; ele pode errar nomes, até os que você adicionou ao vocabulário dele"
     },
     "orig:wispr-flow:ch[0].free": {
       "h": "a18d22d76d2b",
@@ -478,8 +478,8 @@
       "t": "**Ele errou o nome todas as vezes no Linux.** Nossa voz sintética diz Priya como pree-ya, adicionar o nome ao seu vocabulário não mudou nada, e um novo parágrafo falado permaneceu como palavras."
     },
     "cmp:wispr-flow:fb[1].take": {
-      "h": "515195e5670c",
-      "t": "Escolha o Hex se você quer ditado local com passos de limpeza que você controla, e pode verificar os nomes que ele erra. Não há app de celular."
+      "h": "d5cb569f5a9d",
+      "t": "Escolha o Hex se você quer ditado local com etapas de limpeza que você controla. Ele errou o nome no nosso teste no Linux todas as vezes, e não há app para celular."
     },
     "cmp:wispr-flow:fb[2].love": {
       "h": "17920125207d",
@@ -490,20 +490,20 @@
       "t": "**A pontuação dele oscilou e os nomes saíram errados.** A mesma gravação ganhou pontuação diferente entre tentativas, pontos finais faltaram, “you know” ficou, e adicionar Priya Nair às palavras personalizadas dele não mudou nada."
     },
     "cmp:wispr-flow:fb[2].take": {
-      "h": "21acbdb063af",
-      "t": "Escolha o Handy se você quer ditado grátis e totalmente offline e não precisa de passos de limpeza. Verifique a pontuação e os nomes dele."
+      "h": "e67cf1d304f4",
+      "t": "Escolha o Handy se você quer ditado gratuito e totalmente offline e não precisa de etapas de limpeza. A pontuação dele variou entre as tentativas no nosso teste no Linux, e ele errou o nome."
     },
     "cmp:wispr-flow:fb[3].love": {
       "h": "0eca3c1ce00d",
       "t": "**Ele colou no cursor offline, com as palavras aparecendo enquanto você fala.** No nosso teste no Linux, o OpenWhispr entregou texto em um documento em branco e em um rascunho não enviado na rota no dispositivo dele, e continuou funcionando igual offline."
     },
     "cmp:wispr-flow:fb[3].miss": {
-      "h": "d1bf8d983543",
-      "t": "**A limpeza está desativada por padrão e seu dicionário não pode orientar o modelo padrão.** As palavras de preenchimento permaneceram no nosso teste, o nome saiu errado em todas as tentativas e a formatação falada permaneceu como palavras. Verifique a sincronização das legendas em relação ao áudio. Quando importamos um clipe de 10.7 segundos com o Ribbon, o OpenWhispr 1.12.8 exportou uma única legenda SRT cobrindo apenas os primeiros três segundos."
+      "h": "a5c4f77e6dbc",
+      "t": "**A limpeza fica desligada por padrão, e o dicionário dele não pode orientar o modelo padrão.** As palavras de preenchimento ficaram no nosso teste, o nome saiu errado em todas as tentativas, e a formatação falada permaneceu como palavras. Quando importamos um clipe de 10.7 segundos com o Ribbon, o OpenWhispr 1.12.8 exportou uma única legenda SRT cobrindo apenas os três primeiros segundos."
     },
     "cmp:wispr-flow:fb[3].take": {
-      "h": "9a92125c838b",
-      "t": "Escolha o OpenWhispr se você quer limpeza, tradução e um assistente, com modelos locais ou a sua própria chave de provedor. Ligue a limpeza você mesmo e verifique os nomes."
+      "h": "e3fceb6407d1",
+      "t": "Escolha o OpenWhispr se você quer limpeza, tradução e um assistente, com modelos locais ou sua própria chave de provedor. A limpeza fica desligada até você ligá-la, e ele errou o nome no nosso teste todas as vezes."
     },
     "cmp:wispr-flow:qa[0][0]": {
       "h": "335c8cae951c",
@@ -566,8 +566,8 @@
       "t": "Preços do Wispr Flow"
     },
     "alt:wispr-flow:app:openwhispr.rev.bad[3]": {
-      "h": "d9cd975794a8",
-      "t": "**Verifique a sincronização das legendas em relação ao áudio.** Quando importamos um clipe de 10.7 segundos com o Ribbon, o OpenWhispr 1.12.8 exportou uma única legenda SRT cobrindo apenas os primeiros três segundos."
+      "h": "00f7e70704ae",
+      "t": "**As legendas exportadas podem cobrir apenas parte do áudio.** Quando importamos um clipe de 10.7 segundos com o Ribbon, o OpenWhispr 1.12.8 exportou uma única legenda SRT cobrindo apenas os três primeiros segundos."
     }
   }
 }

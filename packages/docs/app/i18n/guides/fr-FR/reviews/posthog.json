@@ -45,8 +45,8 @@
       "t": "**Choisissez PostHog si les ingénieurs cherchent à résoudre des problèmes dans votre parcours d’inscription.** Ils peuvent consulter les enregistrements, attribuer les erreurs et tester une correction avec un indicateur de fonctionnalité.\n\nAvant de changer d’outil, estimez le coût en fonction de la part d’événements liés à des personnes identifiées.\n\n**Gardez Amplitude si l’équipe s’appuie déjà sur ses tableaux de bord** et si l’offre gratuite répond à vos besoins. Vous pouvez enregistrer davantage de visites gratuitement et vous n’aurez pas à recréer ces graphiques."
     },
     "rev:posthog:feedback": {
-      "h": "01a5f8a71b39",
-      "t": "Nous avons utilisé la documentation des éditeurs pour les fonctionnalités, les prix et les limites de migration de PostHog Cloud et d’Amplitude. Amplitude a publié l’illustration de l’enregistrement utilisée ici ; l’image de l’entonnoir PostHog est une capture réalisée sur notre propre serveur exécutant le projet de démonstration de PostHog avec des données d’exemple.\n\nLes avis des utilisateurs excluent les suivis de bogues. Dernière mise à jour : décembre 2026."
+      "h": "6b2495cac1ac",
+      "t": "Nous avons utilisé la documentation des créateurs pour les fonctionnalités, les prix et les limites de migration de PostHog Cloud et d’Amplitude. Les images de replay et de funnel sont des captures provenant de notre propre serveur exécutant le projet de démonstration de PostHog avec des données d’exemple.\n\nLes retours d’utilisateurs excluent les traqueurs de bogues. Dernière mise à jour : décembre 2026."
     },
     "rev:posthog:desc": {
       "h": "4702869fd8d3",
@@ -181,12 +181,12 @@
       "t": "PostHog peut-il me montrer ce qui n’a pas fonctionné ?"
     },
     "rev:posthog:story:session-replay.body": {
-      "h": "21db62d41b7a",
-      "t": "**Oui, mais vérifiez ce qui est enregistré avant de l’activer pour vos clients.** Un enregistrement se lit à côté d’une liste chronologique d’événements, ce qui vous permet de voir ce qu’une personne a fait juste avant une erreur.\n\nPar défaut, PostHog et Amplitude masquent ce que les personnes saisissent dans les formulaires, tandis que le reste du texte de la page peut toujours apparaître.\n\nEssayez d’abord sur une page de test avec des données fictives. L’image présentée ici est l’illustration de relecture d’Amplitude elle-même, et non un écran de PostHog ; considérez-la comme une indication de la forme de la fonctionnalité plutôt que de la marque."
+      "h": "3cbf16c6728e",
+      "t": "**Oui, et PostHog rejoue la visite avec ses clics marqués sur la chronologie.** La liste des enregistrements se trouve à côté de la lecture, et la chronologie orange indique où les clics ont eu lieu, pour que vous puissiez sauter à un moment au lieu de regarder toute la visite.\n\nPostHog et Amplitude masquent tous deux par défaut ce que les personnes saisissent dans les formulaires, tandis que d’autres textes de la page peuvent toujours apparaître.\n\nL’image montre l’écran de relecture de session de PostHog lui-même, exécuté en local avec des données de démonstration inventées : une visite d’un gestionnaire de fichiers à 00:04 sur 00:11, avec le curseur sur un fichier qu’il a ouvert. Elle illustre l’écran, pas un vrai client."
     },
     "rev:posthog:story:session-replay.img[0].alt": {
-      "h": "302749f4e56e",
-      "t": "Illustration d’Amplitude montrant un paiement enregistré à côté d’une liste d’événements horodatés."
+      "h": "efe2338f7aa5",
+      "t": "Relecture de session PostHog d’une visite inventée du gestionnaire de fichiers Hedgebox, à côté de la liste des enregistrements, en pause à 00:04 sur 00:11 avec des marques de clic sur la chronologie (données d’exemple)"
     },
     "rev:posthog:qa[0][0]": {
       "h": "659c9e3bff82",
@@ -461,8 +461,8 @@
       "t": "Amplitude et PostHog incluent des indicateurs de fonctionnalité dans leurs offres gratuites."
     },
     "rev:posthog:note:replay-masking": {
-      "h": "c2eb4e240fc5",
-      "t": "**Les champs de formulaire sont masqués par défaut ; d’autres textes de la page peuvent s’afficher.** PostHog et Amplitude masquent tous deux par défaut ce que les gens saisissent dans les formulaires, tandis que d’autres textes de la page peuvent toujours apparaître."
+      "h": "751eb493f03a",
+      "t": "PostHog et Amplitude masquent tous deux par défaut ce que les personnes saisissent dans les formulaires, tandis que d’autres textes de la page peuvent toujours apparaître."
     },
     "rev:posthog:note:user-activity": {
       "h": "065220b7dd90",

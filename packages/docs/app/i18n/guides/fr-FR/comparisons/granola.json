@@ -6,8 +6,8 @@
       "t": "Au milieu d'un appel, Jon déplace son échéance et Maya confie une tâche à Sam. **Quelle application gratuite obtient encore la liste des tâches de chacun correctement ?**"
     },
     "alt:granola:overview": {
-      "h": "c84353044b5e",
-      "t": "Essayez d’abord Meetily. **Son premier résumé a restitué correctement chaque tâche et chaque échéance finale chaque fois que nous lui avons soumis notre appel fictif**, même s’il a aussi ajouté des détails que personne n’avait mentionnés.\n\nYogurt obtient la meilleure note parce qu’il offre davantage de fonctionnalités. Les notes ne tiennent pas compte de la précision avec laquelle chaque application a capté notre réunion ; lisez donc aussi la section de chaque application. Restez sur Granola si vous prenez des notes sur votre téléphone."
+      "h": "1d95bfaf2084",
+      "t": "Essayez d’abord Meetily. **Son premier résumé indiquait correctement chaque tâche et chaque échéance finale, à chaque fois que nous lui avons soumis notre appel inventé**, même s’il a aussi ajouté des détails que personne n’avait dits.\n\nYogurt obtient la meilleure note parce qu’il propose davantage de fonctionnalités. Les notes ne tiennent pas compte de la qualité avec laquelle chaque application a suivi notre appel. Restez avec Granola si vous prenez vos notes sur votre téléphone."
     },
     "alt:granola:orig.intro": {
       "h": "718bf460b8b1",
@@ -106,16 +106,16 @@
       "t": "**Il retrouve aussi vos propres notes.** Une recherche sur un mot que nous avions seulement tapé a fait ressortir les trois réunions."
     },
     "alt:granola:app:yogurt.rev.bad[0]": {
-      "h": "669c16e98ac0",
-      "t": "**Vérifiez les noms et les dates.** Yogurt a suivi les deux changements de plan dans les trois appels en direct sous Linux, mais seul le premier résumé avait tous les noms et toutes les dates corrects. Dans le deuxième, Jon était désigné comme « Client » et l’échéance de l’e-mail était perdue. Dans le troisième, le lancement était fixé au mauvais jour de la semaine."
+      "h": "14ce3b4bbae4",
+      "t": "**Deux de ses trois résumés en direct ont attribué un mauvais nom ou une mauvaise date.** Yogurt a suivi les deux changements de plan dans chaque appel en direct sous Linux. Mais le deuxième résumé a appelé Jon « Client » et a perdu l’échéance de l’e-mail, et le troisième a placé le lancement au mauvais jour de la semaine."
     },
     "alt:granola:app:yogurt.rev.bad[1]": {
-      "h": "1629933f0367",
-      "t": "**Il est très récent.** Le projet est devenu public en November 2026 et reçoit des mises à jour fréquentes, donc gardez des copies des notes importantes."
+      "h": "9368cc57f4f3",
+      "t": "**Il est très récent.** Le projet est devenu public en novembre 2026 et reçoit des mises à jour fréquentes."
     },
     "alt:granola:app:yogurt.rev.bad[2]": {
-      "h": "6a952fe11bba",
-      "t": "**Vérifiez à qui revient chaque tâche.** Dans un test distinct, nous avons importé un seul enregistrement de l’appel sur un Mac et demandé trois résumés. Dans la transcription, la tâche de Maya revenait à Sam, et chaque résumé mentionnait Sam. Les prochaines étapes attribuaient pourtant la tâche à Maya deux fois, et aux deux à la fois une fois."
+      "h": "b54cff95f927",
+      "t": "**Il peut attribuer une tâche à la mauvaise personne.** Nous avons téléversé un enregistrement de l’appel sur un Mac, et la transcription attribuait la tâche de Maya à Sam. Dans trois résumés, Next steps l’a donnée à Maya deux fois et aux deux personnes une fois."
     },
     "alt:granola:app:yogurt.rev.bad[3]": {
       "h": "6e9e5f6925c9",
@@ -210,8 +210,8 @@
       "t": "**Il enregistre le plus de types de fichiers.** Exportez en PDF, texte, Markdown ou Org, avec vos notes, le résumé, la transcription ou les trois."
     },
     "alt:granola:app:anarlog.rev.bad[0]": {
-      "h": "96d262aa8380",
-      "t": "**Vérifiez les dates.** Deux transcriptions sur trois ont transformé January 15 en January 5, et les résumés ont répété l'erreur. Corrigez d'abord la transcription, puis demandez un nouveau résumé."
+      "h": "4ecbc4244d49",
+      "t": "**Deux de ses trois transcriptions indiquaient une mauvaise échéance.** Elles ont transformé January 15 en January 5, et les résumés ont répété l’erreur. Vous pouvez corriger la transcription avant de demander un nouveau résumé."
     },
     "alt:granola:app:anarlog.rev.bad[1]": {
       "h": "8080af77e97c",
@@ -278,8 +278,8 @@
       "t": "Chaque ligne a une heure, mais pas de nom."
     },
     "alt:granola:app:meetily.rev.intro": {
-      "h": "f8eb08483d31",
-      "t": "Meetily **a eu chaque tâche et chaque échéance finale justes dans les trois enregistrements** de notre appel inventé, même après deux corrections. Lisez le résumé avant de le partager, car chacun a aussi ajouté quelque chose que personne n'a dit."
+      "h": "c979b29085ca",
+      "t": "Meetily **a indiqué correctement chaque tâche et chaque échéance finale dans les trois enregistrements** de notre appel inventé, même après deux corrections. Chaque résumé a aussi ajouté quelque chose que personne n’avait dit."
     },
     "alt:granola:app:meetily.rev.good[0]": {
       "h": "7ed4c557bc41",
@@ -378,8 +378,8 @@
       "t": "Le fichier CSV de Granola ou une connexion directe"
     },
     "alt:granola:compat.table.row[0].c[2]": {
-      "h": "4142039ba1aa",
-      "t": "Attendez-vous à retrouver les titres, dates, notes, résumés et intervenants du CSV. Pour un import direct, mettez d'abord Yogurt à jour et comptez vos réunions ensuite, car un bug corrigé en décembre 2026 lui faisait manquer les plus anciennes."
+      "h": "2d48218ded36",
+      "t": "Attendez-vous à recevoir du CSV les titres, les dates, les notes, les résumés et les intervenants. Mettez Yogurt à jour avant un import direct, car un bogue corrigé en décembre 2026 lui faisait manquer des réunions plus anciennes."
     },
     "alt:granola:compat.table.row[1].c[0]": {
       "h": "82a27b7d522d",
@@ -390,8 +390,8 @@
       "t": "Le fichier CSV de Granola. L'option n'apparaissait qu'une fois l'app Granola installée."
     },
     "alt:granola:compat.table.row[1].c[2]": {
-      "h": "285daac0d204",
-      "t": "Les notes, résumés et transcriptions ont bien été importés, mais **chaque réunion portait le nom du fichier et n'avait pas de date**. Conservez le CSV pour pouvoir les distinguer."
+      "h": "fd268e7f3651",
+      "t": "Les notes, les résumés et les transcriptions ont été importés, mais **chaque réunion portait le nom du fichier et n’avait aucune date**. Le CSV conserve les deux."
     },
     "alt:granola:compat.table.row[2].c[0]": {
       "h": "66d2c65a4ede",
@@ -434,8 +434,8 @@
       "t": "**Les trois applications gratuites peuvent toutes écrire le résumé sur votre propre ordinateur**, ce que Granola ne peut pas faire. Granola reste devant si vous prenez des notes sur un téléphone ou voulez le résumé construit autour de ce que vous avez tapé."
     },
     "cmp:granola:takeaway": {
-      "h": "1fd9d49b364e",
-      "t": "**Commencez par Meetily si vous avez surtout besoin de savoir qui fait quoi et pour quand.** Son premier résumé avait toutes les tâches et toutes les échéances corrects à chaque fois, et il ne nécessite ni compte ni second programme. Il a aussi ajouté des détails que personne n’avait dits, alors relisez-le avant de l’envoyer.\n\n**Choisissez Yogurt si vous voulez voir qui a dit quoi**, importer d’anciens enregistrements ou apporter votre historique Granola. Il obtient la meilleure note parce qu’il offre plus de fonctionnalités. Les notes ne tiennent pas compte de la façon dont chaque application a suivi notre appel, alors vérifiez les noms, les dates et à qui revient chaque tâche en les comparant à la transcription.\n\n**Choisissez Anarlog si vous exécutez déjà votre propre IA** et voulez corriger la transcription vous-même.\n\n**Restez avec Granola si vous prenez des notes sur votre téléphone** ou si vous les partagez avec une équipe. Aucune de ces trois applications n’a une application mobile aussi facile à installer."
+      "h": "797ef186a228",
+      "t": "**Commencez par Meetily si vous avez surtout besoin de savoir qui fait quoi avant quand.** Son premier résumé indiquait correctement chaque tâche et chaque échéance, à chaque fois, et il ne nécessite ni compte ni second programme. Il a aussi ajouté des détails que personne n’avait dits.\n\n**Choisissez Yogurt si vous voulez voir qui a dit quoi**, téléverser d’anciens enregistrements ou importer votre historique Granola. Il obtient la meilleure note parce qu’il propose davantage de fonctionnalités. Les notes ne tiennent pas compte de la qualité avec laquelle chaque application a suivi notre appel, et deux de ses trois résumés en direct ont attribué un mauvais nom ou une mauvaise date.\n\n**Choisissez Anarlog si vous exécutez déjà votre propre IA** et voulez corriger vous-même la transcription.\n\n**Restez avec Granola si vous prenez vos notes sur votre téléphone** ou si vous les partagez avec une équipe. Aucune de ces trois applications n’a une application téléphone aussi simple à installer."
     },
     "cmp:granola:method": {
       "h": "77b13912c286",
@@ -462,8 +462,8 @@
       "t": "Dans Anarlog, arrêtez l'enregistrement et choisissez le crayon au-dessus de la transcription. Notre correction et le nom de Jon étaient encore là après un redémarrage. Nous n'avons trouvé aucun moyen de faire ceci dans Yogurt ou Meetily, dont les utilisateurs le demandent depuis March 2026. La page d'aide de Granola indique que vous pouvez copier ou supprimer des parties d'une transcription, mais ne mentionne pas la modification d'un mot."
     },
     "cmp:granola:row:edit-summary.note": {
-      "h": "7b3ce234f162",
-      "t": "Copiez tout ce que vous avez changé à la main avant de demander un nouveau résumé. Dans les trois applications gratuites, le nouveau a remplacé notre modification. Yogurt vous avertit d'abord."
+      "h": "2e070d07d584",
+      "t": "Dans les trois applications gratuites, demander un nouveau résumé remplaçait celui que nous avions modifié. Yogurt vous avertit d’abord."
     },
     "cmp:granola:row:search.note": {
       "h": "7e3cb09a054e",

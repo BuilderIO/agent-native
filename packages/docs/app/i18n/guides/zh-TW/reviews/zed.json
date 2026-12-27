@@ -69,16 +69,16 @@
       "t": "**使用者表示它很輕巧。**有些從 VS Code 轉用的人稱讚 Zed 的速度。"
     },
     "rev:zed:v.bad[0]": {
-      "h": "d2984f97ef75",
-      "t": "**轉用前先確認你需要的擴充功能。**Zed 文件列出的擴充功能選項不包含自訂面板，例如資料庫瀏覽器。"
+      "h": "2c5c6adab42f",
+      "t": "**Zed 擴充功能無法加入自訂面板，例如資料庫瀏覽器。**"
     },
     "rev:zed:v.bad[1]": {
       "h": "b8be6abd29b5",
       "t": "**沒有完整的筆記本編輯器。** Zed 表示，您可以在一般檔案中執行程式碼儲存格並查看結果。VS Code 則可透過免費擴充功能開啟 Jupyter 筆記本。"
     },
     "rev:zed:v.bad[2]": {
-      "h": "2566590df3db",
-      "t": "**先試試你的專案需要的語言工具。**一位 Python 開發者表示自己常常回去用 PyCharm。另一位則發現 VS Code 更能應付大型 TypeScript 專案。"
+      "h": "4d696b655c73",
+      "t": "**從 PyCharm 過來的人常常又回去。** 一位 Python 開發者一直回到 PyCharm。另一位開發者發現，VS Code 處理大型 TypeScript 專案比較好。"
     },
     "rev:zed:win.alt": {
       "h": "62042fd90867",
@@ -105,8 +105,8 @@
       "t": "你的 VS Code 設定能在 Zed 使用嗎？"
     },
     "rev:zed:compat.body": {
-      "h": "073aeac9bcbd",
-      "t": "**移轉前，先在 Zed 的目錄中搜尋您會用到的擴充功能。** 也請在實際專案中試用格式化工具和偵錯工具。"
+      "h": "03d2ad41a967",
+      "t": "**Zed 有自己的擴充功能目錄，而且無法執行 VS Code 擴充功能。**"
     },
     "rev:zed:compat.evidence": {
       "h": "033267ecf12b",
@@ -161,8 +161,8 @@
       "t": "**Zed 表示，您可以連線 Claude、Codex、Copilot 或 OpenCode。** 登入和帳單由服務供應商處理，Zed 不會另外收取連線費用。"
     },
     "rev:zed:story:agents.b[1].t[0]": {
-      "h": "b953e8721acf",
-      "t": "**請確認你的方案涵蓋想用的代理程式。**"
+      "h": "cdffbeedc09d",
+      "t": "**你可以使用哪個代理，取決於你的服務提供者方案。**"
     },
     "rev:zed:story:agents.b[2].img[0].alt": {
       "h": "7723e22d9236",
@@ -365,8 +365,8 @@
       "t": "Zed 在指令碼第 16 行暫停，下方依序顯示偵錯工具的堆疊框架、主控台和終端機"
     },
     "rev:zed:story:debugging.b[3].t[0]": {
-      "h": "ab366366823a",
-      "t": "使用的程式語言比版面配置更重要。請確認 Zed 有支援你所用語言的偵錯工具，再用自己的專案試試。"
+      "h": "d30fe5a355a4",
+      "t": "**你的語言比版面更重要。** Zed 開箱即支援 Python、JavaScript、Go、Rust 和 C++，其他語言則需要擴充功能。"
     },
     "rev:zed:story:debugging.credit[0]": {
       "h": "c707ee4ecc24",
@@ -421,8 +421,8 @@
       "t": "Zed 支援我使用的程式語言嗎？"
     },
     "rev:zed:qa[3][1]": {
-      "h": "d8a3c9b5f330",
-      "t": "**請先查看 Zed 支援的語言。** Zed 列出 Python、JavaScript、Go、Rust 和 C++ 等內建支援語言。其他語言需要安裝擴充功能。"
+      "h": "2bbac4819c93",
+      "t": "**Zed 開箱即支援 Python、JavaScript、Go、Rust 和 C++。** 其他語言需要擴充功能。"
     },
     "rev:zed:qa[3][2]": {
       "h": "d1ade182444f",
@@ -573,12 +573,12 @@
       "t": "Zed 讓您直接在搜尋結果中編輯檔案。VS Code 可以同時顯示多個變更檔案供您編輯，但它的搜尋結果沒有這種功能。"
     },
     "rev:zed:note:web-requests": {
-      "h": "cdc9df0294ac",
-      "t": "VS Code 有名為 httpYac 的免費擴充功能可供使用。Zed 的 Kulala HTTP 擴充功能也需要額外工具，以及您自行設定的指令。"
+      "h": "9185a238bd4d",
+      "t": "VS Code 有免費的 httpYac 擴充功能。Zed 的 Kulala HTTP 擴充功能需要另一個工具。"
     },
     "rev:zed:note:collab": {
-      "h": "30cd71eb8892",
-      "t": "Zed 內建即時協作功能。VS Code 中的這項功能尚未驗證。"
+      "h": "ab5b112cc5f7",
+      "t": "Zed 內建即時協作功能。在 VS Code 中，協作者使用 Microsoft 免費的 Live Share 擴充功能。"
     },
     "rev:zed:note:containers": {
       "h": "6e2698e26603",
@@ -613,8 +613,8 @@
       "t": "兩個編輯器都能在整個專案中重新命名符號，或將一段程式碼轉成函式。可用選項取決於程式語言。"
     },
     "rev:zed:note:debugging": {
-      "h": "e3b110bbf382",
-      "t": "Zed 隨附除錯工具。"
+      "h": "b3d135a497ec",
+      "t": "Zed 和 VS Code 都有除錯器。"
     },
     "rev:zed:note:ai": {
       "h": "02505c0830f1",
@@ -629,8 +629,8 @@
       "t": "在任一編輯器中，您都可以保留代理程式的一項變更，並捨棄其餘變更。"
     },
     "rev:zed:note:agents": {
-      "h": "2c843abd4143",
-      "t": "兩款編輯器都列出 Claude Code 和 Codex。"
+      "h": "8a8d0c97cbbb",
+      "t": "兩款編輯器都支援 Claude Code 和 Codex。"
     },
     "rev:zed:note:parallel": {
       "h": "c33376d0d134",
@@ -657,8 +657,8 @@
       "t": "兩個編輯器都能讓您開啟在另一台電腦上執行的網站。在 Zed 中，請先在設定中列出通訊埠，再連線。"
     },
     "rev:zed:note:vim": {
-      "h": "278b02743e81",
-      "t": "Zed 內建 Vim 模式。VS Code 則使用擴充功能。"
+      "h": "06d8ea519bc2",
+      "t": "Zed 內建 Vim 模式。VS Code 有免費的 Vim 擴充功能。"
     },
     "orig:vs-code:plans": {
       "h": "d45c80cb7e3c",
@@ -833,8 +833,8 @@
       "t": "未評分"
     },
     "gr:reviews/zed:Cursor:Performance.s": {
-      "h": "99703a5e9b19",
-      "t": "Cursor 現在是 Grok Build，使用前必須先登入，因此我們無法計時。"
+      "h": "4693b95c5b1d",
+      "t": "自從 Cursor 變成 Grok Build 之後，我們就沒有再為它計時了。"
     },
     "gr:reviews/zed:Cursor:Performance.st": {
       "h": "51e3a01219f2",
