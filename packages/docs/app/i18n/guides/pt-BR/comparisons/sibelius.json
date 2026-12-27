@@ -629,8 +629,8 @@
       "t": "A partitura para quarteto de cordas com quatro pautas String Quartet in G no MuseScore Studio. A cabeça de reprodução azul varre os compassos e depois retorna ao início."
     },
     "cmp:sibelius:trial.gn[Sibelius First]": {
-      "h": "94b16910a7d7",
-      "t": "Esta nota compara o Sibelius First gratuito com o MuseScore Studio em um Mac. A nota do LilyPond o compara com o MuseScore Studio no Linux."
+      "h": "864defdae758",
+      "t": "Medimos o Sibelius First gratuito em um Mac. O MuseScore Studio mantém sua nota do teste separado no Linux."
     },
     "cmp:sibelius:add[0].scope": {
       "h": "2d40577dd474",

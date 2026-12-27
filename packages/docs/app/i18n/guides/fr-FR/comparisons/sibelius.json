@@ -629,8 +629,8 @@
       "t": "La partition du Quatuor à cordes en sol avec quatre portées dans MuseScore Studio. La tête de lecture bleue traverse les mesures, puis revient au début."
     },
     "cmp:sibelius:trial.gn[Sibelius First]": {
-      "h": "94b16910a7d7",
-      "t": "Cette note compare Sibelius First, la version gratuite, à MuseScore Studio sur un Mac. La note de LilyPond le compare à MuseScore Studio sous Linux."
+      "h": "864defdae758",
+      "t": "Nous avons chronométré Sibelius First gratuit sur un Mac. MuseScore Studio conserve sa note obtenue lors du test Linux séparé."
     },
     "cmp:sibelius:add[0].scope": {
       "h": "2d40577dd474",

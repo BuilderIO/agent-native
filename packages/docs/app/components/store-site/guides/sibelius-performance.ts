@@ -14,7 +14,7 @@ export const sibeliusTrial: Trial = {
   timedAs: { Sibelius: "Sibelius First" },
   gradeNotes: {
     "Sibelius First":
-      "This grade compares the free Sibelius First with MuseScore Studio on a Mac. LilyPond’s grade compares it with MuseScore Studio on Linux.",
+      "We timed the free Sibelius First on a Mac. MuseScore Studio keeps its grade from the separate Linux test.",
   },
   platform: "linux",
   summary,
@@ -85,6 +85,8 @@ export const sibeliusMacTrial: Trial = {
   apart: true,
   fullGroup: true,
   platform: "mac",
+  // Sibelius First never finished pasting, so that job was swapped out.
+  awaitingJob: true,
   metric: "Editing a 1,920-bar score on a Mac",
   scope: "December 27, 2026 · Mac",
   method:

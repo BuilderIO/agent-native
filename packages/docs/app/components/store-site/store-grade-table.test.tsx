@@ -1982,7 +1982,7 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     // oracle-change: Google Sheets has its own test against GridCraft’s web edition, so the note names all three tests.
     // oracle-change: Sibelius First now has a separate Mac test.
     sibelius:
-      "Speed grades here come from two separate tests, so they can’t all be compared with each other. Sibelius First was tested on a Mac, MuseScore Studio and LilyPond and Frescobaldi on Linux. MuseScore Studio ran in both, and its grade comes from the Mac.",
+      "Speed grades here come from two separate tests, so they can’t all be compared with each other. Sibelius First was tested on a Mac, MuseScore Studio and LilyPond and Frescobaldi on Linux. MuseScore Studio ran in both, and its grade comes from Linux.",
     // oracle-change: Google Calendar was timed against Agent-Native Calendar, apart from the Thunderbird test.
     "google-calendar":
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. Agent-Native Calendar appears in both tests; its grade comes from the one with Google Calendar.",

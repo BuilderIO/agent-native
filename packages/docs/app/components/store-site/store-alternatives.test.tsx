@@ -1486,7 +1486,7 @@ it.each([
         // oracle-change: GIMP and PhotoCraft are now graded in the test with Photoshop itself, so no mismatch is left to explain beside them.
         const direct =
           page.fieldwork?.trial?.runs.some((run) => run.app === "PhotoCraft") &&
-          (id === "gimp" || id === "photocraft");
+          ["gimp", "photocraft"].includes(id);
         expect(
           row.performance === null ||
             direct ||

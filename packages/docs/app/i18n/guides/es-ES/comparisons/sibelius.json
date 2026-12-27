@@ -629,8 +629,8 @@
       "t": "La partitura del Cuarteto de cuerda en sol mayor para cuatro pentagramas en MuseScore Studio. El cursor de reproducción azul recorre los compases y luego vuelve al principio."
     },
     "cmp:sibelius:trial.gn[Sibelius First]": {
-      "h": "94b16910a7d7",
-      "t": "Esta nota compara el Sibelius First gratuito con MuseScore Studio en un Mac. La nota de LilyPond lo compara con MuseScore Studio en Linux."
+      "h": "864defdae758",
+      "t": "Cronometramos la versión gratuita Sibelius First en un Mac. MuseScore Studio conserva su nota de la prueba separada en Linux."
     },
     "cmp:sibelius:add[0].scope": {
       "h": "2d40577dd474",

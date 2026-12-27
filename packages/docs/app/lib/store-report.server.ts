@@ -525,7 +525,10 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
       ? undefined
       : fieldwork?.additionalTrials?.find(
           (test) =>
-            test.graded && hasRun(test, originalTimed) && hasRun(test, app),
+            test.graded &&
+            !test.awaitingJob &&
+            hasRun(test, originalTimed) &&
+            hasRun(test, app),
         );
   const speed = (index: number) => {
     const name = grid.apps[index] ?? "";

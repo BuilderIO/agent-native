@@ -629,8 +629,8 @@
       "t": "MuseScore Studio 中的 G 大调四乐章弦乐四重奏谱面。蓝色播放头扫过小节，然后回到开头。"
     },
     "cmp:sibelius:trial.gn[Sibelius First]": {
-      "h": "94b16910a7d7",
-      "t": "该评分在 Mac 上比较免费的 Sibelius First 和 MuseScore Studio。LilyPond 的评分则是在 Linux 上与 MuseScore Studio 比较得出的。"
+      "h": "864defdae758",
+      "t": "我们在 Mac 上测试了免费的 Sibelius First。MuseScore Studio 保留它在单独的 Linux 测试中的评级。"
     },
     "cmp:sibelius:add[0].scope": {
       "h": "2d40577dd474",

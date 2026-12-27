@@ -629,8 +629,8 @@
       "t": "MuseScore Studio में G में चार-स्टाफ़ String Quartet स्कोर। नीला प्लेहेड बारों पर आगे बढ़ता है, फिर शुरुआत पर लौट आता है।"
     },
     "cmp:sibelius:trial.gn[Sibelius First]": {
-      "h": "94b16910a7d7",
-      "t": "यह ग्रेड Mac पर मुफ़्त Sibelius First और MuseScore Studio की तुलना करता है। LilyPond का ग्रेड Linux पर MuseScore Studio से तुलना पर आधारित है।"
+      "h": "864defdae758",
+      "t": "हमने Mac पर मुफ़्त Sibelius First का समय मापा। MuseScore Studio को अलग Linux test से मिला उसका grade ही बरकरार है।"
     },
     "cmp:sibelius:add[0].scope": {
       "h": "2d40577dd474",

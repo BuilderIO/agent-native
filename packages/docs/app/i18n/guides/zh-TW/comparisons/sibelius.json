@@ -629,8 +629,8 @@
       "t": "MuseScore Studio 中的四譜表絃樂四重奏《G 大調》總譜。藍色播放頭掃過各小節，然後回到開頭。"
     },
     "cmp:sibelius:trial.gn[Sibelius First]": {
-      "h": "94b16910a7d7",
-      "t": "此評分在 Mac 上比較免費的 Sibelius First 與 MuseScore Studio。LilyPond 的評分則是在 Linux 上與 MuseScore Studio 比較得出。"
+      "h": "864defdae758",
+      "t": "我們在 Mac 上測試了免費的 Sibelius First。MuseScore Studio 保留它在另外一項 Linux 測試中得到的等級。"
     },
     "cmp:sibelius:add[0].scope": {
       "h": "2d40577dd474",
