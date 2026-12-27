@@ -340,12 +340,18 @@ it("scores Firefox on Linux and keeps the original Mac browser grades", () => {
   ]);
 });
 
-// oracle-change: The December 26 three-app fieldwork replaces the December 25 pair. Figma remains untested.
-it("grades FigCraft, OpenPencil and Agent-Native Design on the same design and leaves Figma untimed", () => {
+// oracle-change: Figma now has a separate viewing test, while the three editing scores stay unchanged.
+it("keeps Figma viewing separate from the three editing grades", () => {
   const guide = alternatives.find((page) => page.slug === "figma");
   assert(guide);
   const { originalScores, rows, fieldwork } = guideScores(guide);
-  expect(originalScores.performance).toBeNull();
+  expect(originalScores.performance).toBeCloseTo(57.52854, 4);
+  const viewing = fieldwork?.additionalTrials?.at(0);
+  assert(viewing?.apart);
+  const [figma, figcraft] = speedRatios(["Figma", "FigCraft"], viewing);
+  assert(figma && figcraft);
+  expect(100 / figma).toBeCloseTo(57.52854, 4);
+  expect(100 / figcraft).toBeCloseTo(94.25794, 4);
   const speed = (id: string) => rows.find((row) => row.id === id)?.performance;
   expect(speed("figcraft")).toBe(100);
   expect(speed("openpencil")).toBeCloseTo(24.139, 3);

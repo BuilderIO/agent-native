@@ -4528,7 +4528,7 @@ const ptBR = {
     lightroomClassicGrade:
       "O darktable recebeu um C, e o Lightroom Classic, o RawTherapee e o LightCraft receberam um D. O darktable foi o mais rápido para clarear as fotos, e o Lightroom Classic, para exportá-las. O Lightroom Classic foi o que mais demorou para mostrar uma pasta nova, o RawTherapee o que mais demorou para clarear as fotos, e o LightCraft, de longe, o que mais demorou para exportá-las.",
     designAppsTimed:
-      "Medimos o tempo no FigCraft, no OpenPencil e no nosso aplicativo Agent-Native Design com um projeto de 9.704 camadas. Em arquivos menores, a diferença pode ser menor. Os dois aplicativos web rodaram localmente, sem contar o tempo de carregamento. Não medimos o Figma.",
+      "Medimos o tempo no FigCraft, no OpenPencil e no nosso aplicativo Agent-Native Design com um projeto de 9.704 camadas. Em arquivos menores, a diferença pode ser menor. Os dois aplicativos web rodaram localmente, sem contar o tempo de carregamento.",
     taskAppsTimed:
       "Medimos os tempos do Super Productivity e do Vikunja no Chrome, no mesmo Mac, com 3.000 tarefas. O Todoist limita cada projeto a 300 tarefas em aberto.",
     whiteboardAppsTimed:

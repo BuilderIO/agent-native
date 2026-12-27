@@ -296,13 +296,6 @@ export const gradeReasons: Partial<
         status: "Too few reports",
       },
     },
-    Figma: {
-      Performance: {
-        sentence:
-          "We timed FigCraft, OpenPencil and Agent-Native Design without an internet connection. Figma saves its files online, so its time would include its servers and your connection.",
-        status: "Not tested",
-      },
-    },
   },
   "alternatives/finder": {
     Finder: {
@@ -1293,15 +1286,7 @@ export const gradeReasons: Partial<
     },
     "Mermaid Live Editor": {},
   },
-  "reviews/figcraft": {
-    Figma: {
-      Performance: {
-        sentence:
-          "We timed FigCraft, OpenPencil and Agent-Native Design without an internet connection. Figma saves its files online, so its time would include its servers and your connection.",
-        status: "Not tested",
-      },
-    },
-  },
+  "reviews/figcraft": {},
   "reviews/filmcraft": {
     FilmCraft: {
       Performance: {
@@ -1615,15 +1600,7 @@ export const gradeReasons: Partial<
     },
     openDAW: {},
   },
-  "reviews/openpencil": {
-    Figma: {
-      Performance: {
-        sentence:
-          "We timed FigCraft, OpenPencil and Agent-Native Design without an internet connection. Figma saves its files online, so its time would include its servers and your connection.",
-        status: "Not tested",
-      },
-    },
-  },
+  "reviews/openpencil": {},
   "reviews/openslide": {
     "Microsoft PowerPoint": {
       Performance: {
