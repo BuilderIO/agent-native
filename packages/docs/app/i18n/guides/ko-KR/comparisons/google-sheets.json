@@ -661,20 +661,20 @@
       "t": "일부 사용자는 **Excel 기능**이 부족하다고 합니다. 한 사용자는 큰 시트에서 속도가 느려지고 앱이 충돌한다고 보고했습니다."
     },
     "cmp:google-sheets:trial.scope": {
-      "h": "9117e50be8a9",
-      "t": "Google Sheets는 **13.65 ms** 만에 A28로 이동했고, 로컬 Agent-Native 버전인 Univer Sheets는 **23.8 ms**가 걸렸습니다. 이름 30개를 선택하는 데는 Google Sheets에서 약 25 ms, Univer에서 22 ms가 걸렸습니다. 이 작은 차이는 선택 작업에만 해당합니다."
+      "h": "beb1853941bc",
+      "t": "재계산 5회, 붙여넣기와 정렬 3회 · Mac · 2026년 12월 27일"
     },
     "cmp:google-sheets:trial.metric": {
-      "h": "30227949a625",
-      "t": "Google Sheets와 Univer Sheets에서 셀 선택"
+      "h": "ab11486f7217",
+      "t": "120,000행 통합 문서의 재계산, 붙여넣기 및 정렬"
     },
     "cmp:google-sheets:trial.summary": {
-      "h": "be71dcc57bcb",
-      "t": "**셀 블록 선택은 두 에디터 모두에서 비슷한 시간이 걸렸습니다.** 이 사실만으로는 수식이 얼마나 빨리 업데이트되는지 거의 알 수 없습니다."
+      "h": "779c21f99263",
+      "t": "**GridCraft는 120,000행을 2.1초에 재계산했고, Google Sheets는 6.2초가 걸렸습니다.** 나머지 두 작업에서는 Google Sheets가 더 빨랐습니다. 60,000행을 붙여넣는 데 2.1초가 걸려 GridCraft의 3초보다 빨랐고, 통합 문서를 정렬하는 데는 2.3초가 걸려 GridCraft의 5.5초보다 빨랐습니다."
     },
     "cmp:google-sheets:trial.method": {
-      "h": "889bbb65247c",
-      "t": "2026년 12월 21일 · M4 Max · Chrome 159.0.8154.113. Google의 공개 수업 목록을 보기 전용 모드로 열고, Chrome에서 Agent-Native 버전의 Univer Sheets 1.6.3에 같은 셀 186개를 불러왔습니다. 예열 후 작업마다 여섯 쌍을 번갈아 측정했습니다. A1에서는 이름 상자에 A28을 입력한 뒤 Enter를 누르는 시간을 측정했습니다. A2에서는 Command-Shift-Down을 측정했습니다. 예상 주소와 그리드 포커스가 두 프레임 동안 나타난 뒤에 멈추고, 강조된 행과 복사된 텍스트를 확인했습니다. 검사 24개가 모두 통과했습니다. 두 에디터 모두 이름 30개를 같은 순서로 선택했습니다. Google Sheets와 Univer Sheets Core는 별도의 수식 검사에서도 합계 여덟 개를 똑같이 냈습니다. 2026년 12월 19일 · M4의 Chrome에서 Google Sheets, M5 Pro에서 Univer Sheets Core 1.6.3. 두 테스트 모두 붙여넣기로 시작했습니다. Sheets는 검증을 위해 셀 54개를 복사했고, Univer는 합계를 직접 읽었습니다. 서로 다른 머신, 스크립트 지연, 백그라운드 부하 때문에 이 수식 시간들을 비교할 수는 없습니다. 통합 문서 가져오기나 내보내기는 테스트하지 않았습니다. 12월 20일에는 M2 Pro에서 Univer Sheets 1.6.3으로 스크립트 붙여넣기와 수식 업데이트를 캔버스가 예상 값을 받을 때까지 여섯 쌍 더 측정했습니다. 합계는 12개 시트 모두에서 80씩 올랐습니다. 공유 M5 Pro에서의 별도 테스트에서는 Univer를 오디오 에디터와 함께 실행했습니다. 붙여넣은 셀, 수식 결과, 실행 취소를 두 표 크기 모두에서 검증했습니다."
+      "h": "d618e60d8468",
+      "t": "2026년 12월 27일 · 두 앱 모두 행 120,000개, 열 12개, 그중 다섯 개에 수식이 있는 동일한 Excel 통합 문서를 사용했습니다. Google Sheets는 이를 자체 형식으로 변환하지 않고 Excel 파일로 열었습니다. Google 형식의 시트는 테스트하지 않았습니다. 두 앱 모두 M4 칩, 메모리 16 GB, macOS 26.6.2가 탑재된 Mac 한 대에서 Chrome 159.0.8154.113으로 실행했습니다. Google Sheets는 온라인으로 작업했고, GridCraft 웹 0.20.0은 해당 Mac의 사본에서 실행했습니다.\n\n재계산에서는 환율 하나를 바꿨습니다. 새 시트에 60,000행을 붙여넣고 열 세 개 기준으로 120,000행 전체를 정렬했습니다. Google Sheets에서는 클릭과 키를 사용했지만, GridCraft에는 스크립트가 명령을 직접 전달했으므로 GridCraft의 시간에는 메뉴 조작이 포함되지 않습니다. 셀에서 마지막으로 크게 변경된 지점에서 멈추고 모든 결과를 확인했습니다.\n\n각 작업마다 중간 시간을 사용했습니다. Google Sheets가 1, 3, 4라운드에서 먼저 실행됐고, GridCraft가 2, 5라운드에서 먼저 실행됐습니다. Google의 처음 세 차례 시간이 5.6초에서 12.4초까지 범위를 보여 재계산 라운드를 두 차례 추가했습니다. 한 차례에 12.4초가 걸린 이유는 알 수 없습니다. Google의 시간에는 서버와 저희 연결 상태가 포함되며, 연결 속도는 라운드 3 이후 약 800 Mbps로 측정됐습니다.\n\n설정이 실패해 Google Sheets가 한 번 잘못된 열 기준으로 정렬했으므로 해당 시간은 제외하고 정렬을 다시 실행했습니다. 필터도 측정하려 했지만 실제로 두 번 실패해 대신 붙여넣기 측정을 했습니다. 30,000행 통합 문서는 GridCraft가 1초 미만에 끝냈으므로 더 큰 통합 문서를 선택했습니다."
     },
     "cmp:google-sheets:add[0].scope": {
       "h": "309a8d33f8ff",
@@ -725,8 +725,8 @@
       "t": "느린 Google Sheet가 GridCraft에서 더 빨라질까요?"
     },
     "cmp:google-sheets:qa[2][1]": {
-      "h": "95ceb8011fd6",
-      "t": "**Google Sheets의 속도를 측정하지 않았으므로 속도만 보고 바꾸지는 마세요.** 여기의 속도 등급은 Excel 통합 문서를 기준으로 하며, 일부 사용자는 큰 파일에서 GridCraft가 느려지거나 멈춘다고 합니다.\n\nExcel 사본을 다운로드한 다음 대기 시간뿐 아니라 합계도 확인하세요."
+      "h": "90a6b0ecb23b",
+      "t": "**작업에 따라 다릅니다.** 120,000행 Excel 통합 문서에서는 GridCraft의 재계산 속도가 거의 세 배 빨랐지만, 붙여넣기와 정렬에서는 Google Sheets가 더 빨랐습니다. 일부 사용자는 GridCraft에서 대용량 파일 처리 중 지연이나 멈춤을 보고합니다.\n\nExcel 사본을 다운로드해 대기 시간뿐 아니라 합계도 확인하세요."
     },
     "cmp:google-sheets:qa[2][2]": {
       "h": "bebed331b4f3",
@@ -788,14 +788,6 @@
       "h": "51e3a01219f2",
       "t": "테스트하지 않음"
     },
-    "gr:alternatives/google-sheets:Google Sheets:Performance.s": {
-      "h": "ca2f4ed89c41",
-      "t": "이 앱들을 공정하게 비교할 방법을 찾지 못했습니다. Google Sheets는 Google 서버를 사용하므로 측정 시간에는 인터넷 연결 속도도 일부 반영됩니다."
-    },
-    "gr:alternatives/google-sheets:Google Sheets:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "아직 테스트할 수 없음"
-    },
     "cmp:google-sheets:link[3]": {
       "h": "618c6229acd1",
       "t": "Univer Sheets: 선택 영역 고정 명령"
@@ -805,8 +797,8 @@
       "t": "LibreOffice Calc의 속도 등급은 Excel과의 테스트에서 나왔습니다. 그 테스트에는 Google Sheets가 포함되지 않았습니다."
     },
     "cmp:google-sheets:speed[GridCraft]": {
-      "h": "dd7876a92631",
-      "t": "GridCraft의 속도 등급은 Excel과의 테스트에서 나왔습니다. 그 테스트에는 Google Sheets가 포함되지 않았습니다. 저희는 Mac용 GridCraft의 시간을 측정했습니다. Get은 저희가 시간을 측정하지 않은 웹 에디션을 설치합니다."
+      "h": "2a1d831e6282",
+      "t": "GridCraft의 속도 등급은 Excel과의 비교 테스트에서 가져왔습니다. Google Sheets와 별도로 진행한 테스트에서는 웹 에디션이 C 등급을 받았습니다. Mac용 GridCraft를 측정했습니다. Get으로 설치되는 버전은 웹 에디션이며, Google Sheets와 비교한 측정은 별도로 진행했습니다."
     },
     "alt:google-sheets:app:libreoffice.slides[1].alt": {
       "h": "39ac72f3ca9c",
@@ -839,6 +831,14 @@
     "cmp:google-sheets:add[1].gn[LibreOffice Calc]": {
       "h": "d63d3652a64d",
       "t": "이 Linux 테스트에서도 LibreOffice Calc는 이 페이지의 Mac 테스트에서 받은 속도 등급을 유지합니다. 이 Linux 테스트에서는 모든 작업을 가장 먼저 마쳤습니다."
+    },
+    "cmp:google-sheets:trial.gn[Google Sheets]": {
+      "h": "008596290559",
+      "t": "Chrome에서 120,000행 Excel 통합 문서의 재계산, 붙여넣기, 정렬을 대상으로 Google Sheets와 GridCraft 웹 에디션을 비교해 측정했습니다. Google Sheets는 온라인으로 작업했고 GridCraft는 Mac에서 실행됐습니다."
+    },
+    "cmp:google-sheets:trial.gn[GridCraft]": {
+      "h": "fa0fed175886",
+      "t": "GridCraft 웹 에디션은 Google Sheets와 비교한 이 테스트에서 C 등급을 받았습니다. 표에는 Excel 테스트에서 얻은 Mac 앱의 등급이 표시됩니다."
     }
   }
 }
