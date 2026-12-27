@@ -22,10 +22,12 @@ import { listingGuides } from "./store-pages";
 
 const path = "/apps/alternatives/typora/";
 
-async function typoraPage(locale?: string) {
+async function comparisonPage(slug: string, locale?: string) {
   const page = await loader({
-    params: { slug: "typora", locale },
-    request: new Request("https://www.agent-native.com" + path),
+    params: { slug, locale },
+    request: new Request(
+      `https://www.agent-native.com/apps/alternatives/${slug}/`,
+    ),
   });
   if (!("title" in page)) throw new Error("Expected a comparison");
   const html = renderToStaticMarkup(
@@ -41,6 +43,44 @@ async function typoraPage(locale?: string) {
   return { page, html };
 }
 
+it.each([
+  ["manus", "hermes-agent"],
+  ["chatgpt", "jan"],
+  ["granola", "yogurt"],
+  ["claude-code", "codex-cli"],
+])(
+  "opens %s with a different picture and its own caption",
+  async (slug, id) => {
+    const slides = alternativesGuide(slug)?.apps[id]?.slides;
+    const first = slides?.[0];
+    const next = slides?.[1];
+    assert(first && next?.caption);
+    const { html } = await comparisonPage(slug);
+    const opening = html.split("<table")[0]!;
+    expect(opening).toContain(`href="${next.src}" aria-hidden="false"`);
+    expect(opening).toContain(next.caption);
+    const section = html.split(`id="option-${id}"`)[1]?.split("</section>")[0];
+    expect(section?.match(/<figure[^>]*>.*?<a href="([^"]+)"/s)?.[1]).toBe(
+      first.src,
+    );
+  },
+);
+
+it.each([
+  ["tldraw", "affine"],
+  ["gmail", "thunderbird"],
+])(
+  "keeps the opening for %s with one slide or a gallery clip",
+  async (slug, id) => {
+    const first = alternativesGuide(slug)?.apps[id]?.slides?.[0];
+    assert(first);
+    const { html } = await comparisonPage(slug);
+    expect(html.split("<table")[0]).toContain(
+      `href="${first.src}" aria-hidden="false"`,
+    );
+  },
+);
+
 afterEach(() => {
   vi.doUnmock("./guides");
   vi.doUnmock("./guides/alternatives/vs-code");
@@ -48,7 +88,7 @@ afterEach(() => {
 });
 
 it("shows a guide whose alternatives are all outside the Store without Store parts", async () => {
-  const { page, html } = await typoraPage();
+  const { page, html } = await comparisonPage("typora");
   expect(page.title).toBe("Best free Typora alternatives in 2027");
   expect(page.items).toEqual([]);
   expect(page.tasks).toEqual([]);
@@ -64,7 +104,7 @@ it("shows a guide whose alternatives are all outside the Store without Store par
 });
 
 it("keeps the listed app on other languages", async () => {
-  const { html } = await typoraPage("fr-fr");
+  const { html } = await comparisonPage("typora", "fr-fr");
   expect(html).toContain("StackEdit");
   const names = (locale: string) =>
     alternativesForApp("stackedit", locale).map(({ name }) => name);
