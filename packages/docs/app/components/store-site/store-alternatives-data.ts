@@ -71,7 +71,6 @@ function buildComparisons() {
         .replace(/^(Adobe|Microsoft) /, "")
         .toLowerCase()
         .replace(/[^a-z0-9]+/g, "-");
-    // Keep the standalone edition in the guide even if Desktop now offers it.
     if (comparesStoreEdition(slug, app.id)) return;
     const guide = byProduct.get(slug);
     if (!guide) {
@@ -187,7 +186,6 @@ export function guideAppNames(
     .join(", ");
 }
 
-// Some guides compare standalone editions even after Desktop adds an app.
 export function storeEdition(outside: OutsideApp) {
   return storeApps.find(
     (app) => app.id === outside.id && app.source === outside.href,
