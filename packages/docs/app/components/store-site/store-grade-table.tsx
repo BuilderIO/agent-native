@@ -472,12 +472,20 @@ function Row({
               reference={item.standard && textCopy.reference}
             />
           );
-          const grade = (
-            <>
-              {mark}
-              {sample && <span className="sr-only"> {sample}</span>}
-            </>
-          );
+          const grade =
+            sample && item.fileResult?.openingOnly && !dash && value != null ? (
+              <span className="flex flex-col items-start gap-1">
+                {mark}
+                <span className="max-w-36 whitespace-normal text-xs leading-4 text-[var(--b-text-secondary)]">
+                  {sample}
+                </span>
+              </span>
+            ) : (
+              <>
+                {mark}
+                {sample && <span className="sr-only"> {sample}</span>}
+              </>
+            );
           return (
             <td
               key={columnKeys[i]}
