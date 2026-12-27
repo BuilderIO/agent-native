@@ -32,19 +32,15 @@ export const vikunja: AppGuide = {
   reason:
     "Vikunja keeps shared projects on a server you run yourself, or on paid hosting, without Todoist’s project limits. **Sharing is free on your own server for any number of people.**",
   window: {
-    src: "/store-preview/guides/todoist/board-vikunja.webp",
+    src: "/store-preview/guides/todoist/table-vikunja.webp",
     width: 1920,
     height: 1200,
-    alt: "Vikunja with ten exhibition tasks on a board, in columns named To-Do, Doing and Done",
+    alt: "Vikunja with the exhibition tasks in a table, with columns for labels, people and due dates. No one has been given a task",
   },
   slides: [
     {
       src: "/store-preview/guides/todoist/list-vikunja.webp",
       alt: "Vikunja with exhibition tasks in a list, each with a colored label and a due date",
-    },
-    {
-      src: "/store-preview/guides/todoist/table-vikunja.webp",
-      alt: "Vikunja with the exhibition tasks in a table, with columns for labels, people and due dates. No one has been given a task",
     },
   ],
   headline: "How does Vikunja compare with Todoist?",

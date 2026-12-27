@@ -445,28 +445,12 @@
       "t": "जाँच नहीं की गई"
     },
     "gr:reviews/openclaw:Manus:Performance.s": {
-      "h": "0c259b1045f5",
-      "t": "Manus क्लाउड में चलता है, जबकि OpenClaw आपके चुने हुए कंप्यूटर पर आपके दिए मॉडल के साथ चलता है। इसलिए समय का माप ऐप का नहीं, कंप्यूटर और मॉडल का होगा।"
+      "h": "d278293de18f",
+      "t": "Manus के लिए साइन-इन ज़रूरी था, इसलिए हम उसे स्थानीय कमांड परीक्षण में शामिल नहीं कर सके।"
     },
     "gr:reviews/openclaw:Manus:Performance.st": {
       "h": "6cd49c0652e4",
       "t": "अभी जाँच नहीं कर सकते"
-    },
-    "gr:reviews/openclaw:OpenClaw:Performance.s": {
-      "h": "0c259b1045f5",
-      "t": "Manus क्लाउड में चलता है, जबकि OpenClaw आपके चुने हुए कंप्यूटर पर आपके दिए गए मॉडल के साथ चलता है, इसलिए समय ऐप के बजाय कंप्यूटर और मॉडल को मापेगा।"
-    },
-    "gr:reviews/openclaw:OpenClaw:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "अभी जाँच नहीं कर सकते"
-    },
-    "gr:reviews/openclaw:Hermes Agent:Performance.s": {
-      "h": "b99d0ea80cb5",
-      "t": "Manus और Hermes Agent किसी काम को करते समय हर बार अलग-अलग चरण उठा सकते हैं, और उन्हें लगने वाला समय इस्तेमाल किए गए AI मॉडल पर भी निर्भर करता है।"
-    },
-    "gr:reviews/openclaw:Hermes Agent:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "जाँच नहीं की गई"
     },
     "rev:openclaw:story:browser-and-models.heading": {
       "h": "f4b023e651ba",
@@ -695,6 +679,10 @@
     "rev:openclaw:story:permissions.b[1].img[0].alt": {
       "h": "e66b8c6dd726",
       "t": "OpenClaw अनुमति मेनू, जिसमें Agent default, Read only, Ask me, Auto-review और Full access विकल्प हैं"
+    },
+    "rev:openclaw:perf": {
+      "h": "9183e173fa67",
+      "t": "Hermes Agent ने स्किल्स की सूची ज़्यादा तेज़ी से बनाई और help ज़्यादा तेज़ी से खोला। OpenClaw लंबी बातचीत के आख़िरी संदेश पर ज़्यादा तेज़ी से लौटा। हमने स्थानीय कमांड मापे, AI मॉडल से जवाब नहीं माँगा।"
     }
   }
 }

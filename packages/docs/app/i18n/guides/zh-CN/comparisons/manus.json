@@ -605,28 +605,12 @@
       "t": "尚未测试"
     },
     "gr:alternatives/manus:Manus:Performance.s": {
-      "h": "0c259b1045f5",
-      "t": "Manus 在云端运行，而 OpenClaw 则在您选择的电脑上运行，并使用您提供的模型。因此，耗时反映的是电脑和模型的表现，而不是应用本身。"
+      "h": "d278293de18f",
+      "t": "Manus 需要登录，因此我们无法将其纳入本地命令测试。"
     },
     "gr:alternatives/manus:Manus:Performance.st": {
       "h": "6cd49c0652e4",
       "t": "目前无法测试"
-    },
-    "gr:alternatives/manus:OpenClaw:Performance.s": {
-      "h": "0c259b1045f5",
-      "t": "Manus 在云端运行，而 OpenClaw 则在您选择的电脑上运行，并使用您提供的模型。因此，耗时反映的是电脑和模型的表现，而不是应用本身。"
-    },
-    "gr:alternatives/manus:OpenClaw:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "目前无法测试"
-    },
-    "gr:alternatives/manus:Hermes Agent:Performance.s": {
-      "h": "b99d0ea80cb5",
-      "t": "Manus 和 Hermes Agent 每次处理任务时可能采取不同的步骤，所需时间也取决于使用的 AI 模型。"
-    },
-    "gr:alternatives/manus:Hermes Agent:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "尚未测试"
     },
     "alt:manus:app:openclaw.rev.q[3].text": {
       "h": "8acc02fc683e",
@@ -655,6 +639,42 @@
     "alt:manus:app:openclaw.slides[2].alt": {
       "h": "90cd7585fb80",
       "t": "OpenClaw 聊天中有一张比较 Victoria 和 Vancouver 费用的表格，随后发出一条票价下降的提醒"
+    },
+    "orig:manus:perf.summary": {
+      "h": "9183e173fa67",
+      "t": "Hermes Agent 列出技能和打开帮助的速度更快。OpenClaw 返回长对话中最后一条消息的速度更快。我们测量的是本地命令，没有要求 AI 模型生成答案。"
+    },
+    "orig:manus:perf.scope": {
+      "h": "433120d6f232",
+      "t": "在一台 Mac 上，每项任务 3 轮的中位数 · 2026 年 12 月 27 日"
+    },
+    "orig:manus:perf.method": {
+      "h": "6faef32f3a28",
+      "t": "我们对 OpenClaw 2026.12.22 和 Hermes Agent 0.23.5 进行了计时。两者都列出了一个本地测试技能，显示了启动后 /help 的结果，并重新打开了一段包含 4,800 条消息的已保存对话。OpenClaw 使用了本地网关。Hermes 指向一个本地地址，当时没有模型在运行。我们在启动命令时开始计时，在列表完成、帮助出现或最后一条消息可见时停止计时。第一次列出列表时 OpenClaw 先运行，后两次是 Hermes 先运行。其他任务则交替进行。我们保留了每一轮的结果。范围除以中位数的比值，在 Hermes 打开帮助时为 134%，重新打开其对话时为 140%；OpenClaw 重新打开对话时为 44%。Hermes 的技能列表变化为 18%。"
+    },
+    "orig:manus:perf.limits": {
+      "h": "d705b95089c7",
+      "t": "我们测量的是本地命令。没有 AI 模型生成答案，而 Manus 需要登录。"
+    },
+    "orig:manus:perf.evidence": {
+      "h": "6e0238b889c7",
+      "t": "我们如何对这些命令计时，以及每个应用全部 9 次运行"
+    },
+    "cmp:manus:trial.scope": {
+      "h": "433120d6f232",
+      "t": "在一台 Mac 上，每项任务 3 轮的中位数 · 2026 年 12 月 27 日"
+    },
+    "cmp:manus:trial.summary": {
+      "h": "9183e173fa67",
+      "t": "Hermes Agent 列出技能和打开帮助的速度更快。OpenClaw 返回长对话中最后一条消息的速度更快。我们测量的是本地命令，没有要求 AI 模型生成答案。"
+    },
+    "cmp:manus:trial.method": {
+      "h": "6faef32f3a28",
+      "t": "我们对 OpenClaw 2026.12.22 和 Hermes Agent 0.23.5 进行了计时。两者都列出了一个本地测试技能，显示了启动后 /help 的结果，并重新打开了一段包含 4,800 条消息的已保存对话。OpenClaw 使用了本地网关。Hermes 指向一个本地地址，当时没有模型在运行。我们在启动命令时开始计时，在列表完成、帮助出现或最后一条消息可见时停止计时。第一次列出列表时 OpenClaw 先运行，后两次是 Hermes 先运行。其他任务则交替进行。我们保留了每一轮的结果。范围除以中位数的比值，在 Hermes 打开帮助时为 134%，重新打开其对话时为 140%；OpenClaw 重新打开对话时为 44%。Hermes 的技能列表变化为 18%。"
+    },
+    "cmp:manus:trial.gn[Manus]": {
+      "h": "4ff5deb98fb8",
+      "t": "Manus 需要登录。我们只对 OpenClaw 和 Hermes Agent 中的本地命令进行了计时。"
     }
   }
 }
