@@ -33,7 +33,7 @@ export const shotcut: AppGuide = {
   ],
   verdict: {
     intro:
-      "In Shotcut you open a clip and start cutting, with no import step and nothing to pay. It leaves out some of what Premiere Pro does, so **would you miss any of it** on a long project or a two-camera interview?",
+      "In Shotcut you open a clip and start cutting, with no import step. It leaves out some of what Premiere Pro does, so **would you miss any of it** on a long project or a two-camera interview?",
     good: [
       "**You can open a clip and start cutting.** There’s no import step, and you can mix sizes and frame rates on one timeline.",
       "**Captions are included.** Shotcut can listen to your video and write them on your own computer, once you’ve downloaded a speech file. We haven’t tried that part.",
