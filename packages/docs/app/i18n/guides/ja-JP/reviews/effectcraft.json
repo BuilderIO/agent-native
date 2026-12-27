@@ -404,6 +404,10 @@
       "h": "d5c038e7fce2",
       "t": "EffectCraft 用の Mod"
     },
+    "rev:effectcraft:note:keyframes": {
+      "h": "061fa94db4cd",
+      "t": "どちらも位置、拡大縮小、回転、不透明度にキーフレームを設定できます。"
+    },
     "rev:effectcraft:note:open-aep": {
       "h": "cf5c279164f6",
       "t": "EffectCraftは.aepと.aepxのプロジェクトを読み込み、開く前に対応できない内容を表示します。"

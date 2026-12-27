@@ -460,6 +460,46 @@
       "h": "c129f189b2ed",
       "t": "Hacker News、2025年"
     },
+    "rev:rustyfiles:note:search-files": {
+      "h": "3ca69d7ce25d",
+      "t": "Finder はファイル名とファイル内の単語で検索できます。RustyFiles はファイル名を検索しますが、ファイル内の単語は検索しません。"
+    },
+    "rev:rustyfiles:note:make-and-open-zip-files": {
+      "h": "bf3c3d204584",
+      "t": "Finder：ZIP ファイルを作成して開けます。RustyFiles：作成した ZIP にリンク先のファイルは含まれません。"
+    },
+    "rev:rustyfiles:note:color-tags": {
+      "h": "5531c1b3c674",
+      "t": "RustyFiles：同じショートカットを使います。"
+    },
+    "rev:rustyfiles:note:rename-many-files-at-once": {
+      "h": "097ea37cf835",
+      "t": "RustyFiles：競合があると警告します。"
+    },
+    "rev:rustyfiles:note:airdrop": {
+      "h": "c628820c8ab4",
+      "t": "RustyFiles：Agent-Native 版では近くのデバイスとの共有がオフになっています。開発元の Mac 用ダウンロード版には AirDrop があります。"
+    },
+    "rev:rustyfiles:note:smart-folders": {
+      "h": "adf41c6cab11",
+      "t": "RustyFiles：Finder で作成したスマートフォルダを開けます。"
+    },
+    "rev:rustyfiles:note:run-the-desktop-and-its-icons": {
+      "h": "b2dbe0bc5eb5",
+      "t": "RustyFiles：Windows 版でのみ使えます。"
+    },
+    "rev:rustyfiles:note:see-whats-filling-your-disk": {
+      "h": "a17e4acbdd13",
+      "t": "Finder：「すべてのサイズを計算」をオンにすると、フォルダのサイズを表示し、サイズ順に並べ替えられます。RustyFiles は、すべてのファイルとフォルダの使用容量を合計します。"
+    },
+    "rev:rustyfiles:note:compare-two-folders": {
+      "h": "120dc34b52b3",
+      "t": "RustyFiles でこれを行うには、Compare folders Mod が必要です。"
+    },
+    "rev:rustyfiles:note:copy-move-delete": {
+      "h": "cb2234eda360",
+      "t": "どちらもファイルのコピー、移動、名前変更、削除ができ、削除したファイルはゴミ箱に入ります。RustyFiles では2つのパネル間で操作します。"
+    },
     "orig:finder:plans": {
       "h": "f55277071a8e",
       "t": "FinderはすべてのMacに付属しています。購入する必要はありません。"

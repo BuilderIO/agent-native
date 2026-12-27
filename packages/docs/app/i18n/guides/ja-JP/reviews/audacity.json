@@ -360,6 +360,18 @@
       "h": "2838749a0961",
       "t": "Hacker News、2024 年 11 月 27 日"
     },
+    "rev:audacity:note:cut-clips": {
+      "h": "578a71944aa8",
+      "t": "どちらも録画の一部をカット、トリミングして移動できます。"
+    },
+    "rev:audacity:note:fades": {
+      "h": "c51bcfdc5946",
+      "t": "どちらもクリップの開始と終了にフェードをかけ、つなぎ目で2つのクリップをクロスフェードできます。"
+    },
+    "rev:audacity:note:loudness": {
+      "h": "4ead3e5f8da2",
+      "t": "Auditionでは複数のクリップの音量を一度にそろえられます。Audacityでは選択した音声を1つの目標音量に設定するため、クリップを1つずつ調整します。"
+    },
     "rev:audacity:note:noise-reduction": {
       "h": "df9015402b71",
       "t": "どちらも静かな部分のノイズを学習し、残りの部分から取り除きます。"

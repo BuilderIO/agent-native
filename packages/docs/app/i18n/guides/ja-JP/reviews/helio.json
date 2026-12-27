@@ -312,6 +312,10 @@
       "h": "816df8a68d4a",
       "t": "GitHub、2025年"
     },
+    "rev:helio:note:cut-clips": {
+      "h": "17d64408c1fe",
+      "t": "Ableton Live では、タイムライン上で音声を分割、トリミング、移動できます。Helio で扱うのは録音ではなく音符です。"
+    },
     "rev:helio:note:loops": {
       "h": "39098eb5be96",
       "t": "Helio では、作業中に曲の一部分を繰り返し再生できます。"

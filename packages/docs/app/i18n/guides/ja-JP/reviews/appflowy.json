@@ -336,6 +336,10 @@
       "h": "c129f189b2ed",
       "t": "Hacker News、2025年"
     },
+    "rev:appflowy:note:format-pages": {
+      "h": "9972eb490b37",
+      "t": "どちらも見出し、リスト、チェックボックス、画像に対応しています。使用したNotionページには4つすべてが含まれていました。"
+    },
     "rev:appflowy:note:page-access": {
       "h": "69718f994458",
       "t": "AppFlowyのクラウドでページを他の人と共有するにはProが必要です。無料サーバーでは最大3人のゲストと共有できます。"

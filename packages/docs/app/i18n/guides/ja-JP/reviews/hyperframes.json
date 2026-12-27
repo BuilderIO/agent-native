@@ -316,6 +316,10 @@
       "h": "1eda23bbf34b",
       "t": "HyperFrames 用の Mod"
     },
+    "rev:hyperframes:note:keyframes": {
+      "h": "061fa94db4cd",
+      "t": "どちらも、位置、拡大縮小、回転、不透明度にキーフレームを設定できます。"
+    },
     "rev:hyperframes:note:open-aep": {
       "h": "75cdd775f811",
       "t": "HyperFrames では .aep を開けません。After Effects で必要なショットを書き出すか、アニメーションを Web ページとして作り直してください。"

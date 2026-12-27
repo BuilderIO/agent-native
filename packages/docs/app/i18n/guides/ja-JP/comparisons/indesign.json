@@ -233,8 +233,8 @@
       "t": "ページの横に Paragraph Styles パネルを開いた2段組みの野外記録レイアウトを表示する DesignCraft 0.22.0。"
     },
     "alt:indesign:app:designcraft.rev.intro": {
-      "h": "b13bb5510caf",
-      "t": "InDesignを使ったことがあれば、テキストフレームや段落スタイルはすぐにわかるでしょう。Getでウェブアプリをインストールできます。IDMLは試しましたが、.inddファイルはまだテストしていません。"
+      "h": "7fb1b2c82f2d",
+      "t": "InDesign を使い慣れている方なら、テキストフレームや段落スタイルに見覚えがあるでしょう。こちらで利用できるバージョンでは IDML を試しましたが、.indd ファイルは開いていません。"
     },
     "alt:indesign:app:designcraft.rev.good[0]": {
       "h": "2402d472be1e",
@@ -273,16 +273,16 @@
       "t": "画像とテキストを入れ始めるとアプリがフリーズし始め、ボックスを動かすことが文字通り不可能です。"
     },
     "alt:indesign:app:designcraft.rev.q[1].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (カウントには含まれません)"
+      "h": "8bdfbd742036",
+      "t": "GitHub、2026年"
     },
     "alt:indesign:app:designcraft.rev.q[2].text": {
       "h": "193eb2a031c2",
       "t": "私のノートパソコンでは Debian 13 を使い、フォントマネージャーとして FontBase を使っていますが、Craft Design ではインストール済みフォントが何も見えず、Vector と Photo では見えます。"
     },
     "alt:indesign:app:designcraft.rev.q[2].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (カウントには含まれません)"
+      "h": "8bdfbd742036",
+      "t": "GitHub、2026年"
     },
     "alt:indesign:app:designcraft.rev.qa[0].q": {
       "h": "e08619b02065",
@@ -393,8 +393,8 @@
       "t": "独自の .sla 形式のみ"
     },
     "alt:indesign:compat.table.row[1].c[3]": {
-      "h": "7cbf25292700",
-      "t": "IDMLレイアウト20件のうち、15件はフォントをインストールしていても別のフォントで表示され、4件では図形が赤くなり、1件は空白で開きました。合計19件で修正が必要か、空白になりました。"
+      "h": "c076e9cc18f1",
+      "t": "20個の IDML レイアウトのうち、**19個は修正が必要か、空の状態で開きました**。15個はフォントをインストール済みでも違うフォントが使われ、4個は図形が赤くなり、1個は空の状態で開きました。"
     },
     "alt:indesign:cred[0].text": {
       "h": "43bb5e77333d",

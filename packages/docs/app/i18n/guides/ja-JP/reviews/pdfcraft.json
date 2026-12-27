@@ -472,6 +472,58 @@
       "h": "8bdfbd742036",
       "t": "GitHub、2026年"
     },
+    "rev:pdfcraft:note:fill-forms": {
+      "h": "cefc18710e6f",
+      "t": "PdfCraft のコマンドラインツールでは、一般的な3種類のフォームの回答を保持できました。一部の政府機関で使われる古い形式には、部分的にしか対応していません。Acrobat Pro では、フォーム内のテキスト、チェックボックス、リスト選択が、保存して開き直した後も編集可能でした。"
+    },
+    "rev:pdfcraft:note:edit-text": {
+      "h": "820f24996fe9",
+      "t": "PdfCraft のコマンドラインツールで単語を置き換えると、あるページで箇条書きとインデントがずれました。署名済みファイルの編集は拒否されました。開発元は、テキスト編集には制限があると注意しています。Acrobat Pro では、単語を1つ変更して開き直しても、改行位置は変わりませんでした。段組み、表、スキャン文書は試していません。"
+    },
+    "rev:pdfcraft:note:review-comments": {
+      "h": "f47430769771",
+      "t": "PdfCraft のコマンドラインツールで追加した注釈とハイライトは、別の PDF リーダーでも表示されました。"
+    },
+    "rev:pdfcraft:note:organize-pages": {
+      "h": "8ad6486fb29b",
+      "t": "PdfCraft では、保存するとページの変更が適用されます。Web エディターではコピーをダウンロードします。コマンドラインツールでは、新しいファイル名を指定しない限り元のファイルを上書きします。"
+    },
+    "rev:pdfcraft:note:combine-pdfs": {
+      "h": "97c840dbaa9b",
+      "t": "PdfCraft のコマンドラインツールでは、各ファイルに個別のブックマークが追加され、元のブックマークもその下に保持されました。"
+    },
+    "rev:pdfcraft:note:searchable-scans": {
+      "h": "c0e24fc720f8",
+      "t": "PdfCraft では、パソコン上の PDF を1つ、または複数選んで読み込めます。"
+    },
+    "rev:pdfcraft:note:word-export": {
+      "h": "36e3bcd04b5a",
+      "t": "PdfCraft から書き出した後は、Word でレイアウトを修正する必要があると考えてください。Acrobat Pro からの簡単な2ページの書き出しでは、テキストを編集でき、改行位置と番号付きリストも保持されました。太字のタイトルは自動ページ番号とともにページヘッダーへ移動しました。文書に段組み、表、画像、スキャンはありませんでした。"
+    },
+    "rev:pdfcraft:note:direct-scanning": {
+      "h": "f1eb4e54e686",
+      "t": "まず別のアプリでスキャンしてから、PDF を PdfCraft で開いてください。"
+    },
+    "rev:pdfcraft:note:ocr-corrections": {
+      "h": "a3ed9990147e",
+      "t": "Acrobat は確信のない単語に印を付けます。PdfCraft は、無料の文字認識ソフト Tesseract をインストールした場合にのみ、単語をハイライト表示します。"
+    },
+    "rev:pdfcraft:note:compare-versions": {
+      "h": "d1f6fc1f0d19",
+      "t": "PdfCraft は2つのバージョンを並べて表示しますが、画像、コメント、書式の変更をまとめて表示します。"
+    },
+    "rev:pdfcraft:note:accented-text-recognition": {
+      "h": "4faefec9e133",
+      "t": "PdfCraft の内蔵リーダーはアクセント記号を見落とすため、José のような名前は確認してください。無料の文字認識ソフト Tesseract をインストールすると、より多くの言語に対応します。"
+    },
+    "rev:pdfcraft:note:permanent-redaction": {
+      "h": "b3387ae161b3",
+      "t": "スキャン文書、写真、機密情報には PdfCraft を使わないでください。画面上では単語が消えても、Mac アプリはその背後の写真も削除しました。コマンドラインツールでは、単語が非表示の画像説明に残りました。Acrobat では写真が残りました。クリーンアップをオンにすると、非表示の単語は削除されましたが、ほとんどのページが選択可能なテキストのない画像になりました。クリーンアップをオフにすると、非表示の単語は残りました。"
+    },
+    "rev:pdfcraft:note:trusted-timestamps": {
+      "h": "a7d10919ffe7",
+      "t": "PdfCraft では、タイムスタンプサーバーに署名時刻の確認を依頼できません。"
+    },
     "rev:pdfcraft:note:sign-documents": {
       "h": "3ab84350d519",
       "t": "PdfCraftはMacのコマンドラインで、入力式署名と証明書署名に対応しています。開発元は手書き署名にも対応すると案内しています。"

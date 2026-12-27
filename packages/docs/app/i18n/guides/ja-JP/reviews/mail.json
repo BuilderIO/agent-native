@@ -61,8 +61,8 @@
       "t": "**今のメールアドレスをそのまま使えます。** Mail ページによると、現在お使いの Gmail アカウントを利用できます。"
     },
     "rev:mail:v.good[1]": {
-      "h": "70738c709809",
-      "t": "**キーボードで操作できます。** 掲載情報によると、キーボードで会話を移動でき、返信しながらスレッドを確認できます。"
+      "h": "0d2fbfad038b",
+      "t": "**キーボードで操作できます。** j と k、または矢印キーで会話を移動し、返信しながらスレッドを確認できます。"
     },
     "rev:mail:v.bad[0]": {
       "h": "9ef6f9cfcc00",
@@ -177,8 +177,8 @@
       "t": "返信し忘れた質問を見つけられますか？"
     },
     "rev:mail:story:missed-questions.body": {
-      "h": "e8e74f89ad62",
-      "t": "**Unanswered questions mod は、下書きに回答漏れがないか確認するための機能です。** 仕事の料金、完成予定日、承認者について質問されたとします。\n\n料金と日付は返信しました。\n\n足りないのは承認者の名前です。\n\n公開済みの使用例では、この mod が未回答の質問を指摘しています。実際のメールではテストしていないため、重要な返信を送る前に元のメールと照らし合わせてください。"
+      "h": "00194a38c1e4",
+      "t": "**Unanswered questions Mod は、下書きに抜けている内容を見つけるためのものです。** たとえば、仕事の料金、完成時期、承認者について質問されたとします。\n\n料金と日付を入力すると、抜けている回答は担当者の名前です。公開されている例では、この Mod が未回答の質問を指摘しています。\n\n実際のメールでは試していないため、大切な返信を送る前に原文と照らし合わせてください。"
     },
     "rev:mail:story:missed-questions.img[0].alt": {
       "h": "c81159ba8829",
@@ -189,8 +189,8 @@
       "t": "リストの横でメールを読めますか？"
     },
     "rev:mail:story:reading-pane.body": {
-      "h": "b4a4c3eda658",
-      "t": "**はい。Gmail でもすでに利用できます。** それだけが必要なら、Gmail の受信トレイ設定で閲覧ウィンドウをオンにしてください。\n\n公開されている使用例では、任意の Split Reading Pane Mod を使うと、Agent-Native Mail の受信トレイが左側に表示され、右側にメールの内容が開きます。リストでは差出人と件名が短い2行で表示されます。\n\nこの Mod は試していません。"
+      "h": "8c5436908ee9",
+      "t": "**はい。Gmail でも同じことができます。** それだけが必要なら、Gmail の受信トレイ設定で閲覧ウィンドウをオンにしてください。\n\n任意の Split Reading Pane Mod では、左側に受信トレイ、右側に会話が表示されます。リストでは差出人と件名が短い2行で表示されます。この Mod は試していません。"
     },
     "rev:mail:story:reading-pane.img[0].alt": {
       "h": "9d304311e419",
@@ -267,6 +267,66 @@
     "rev:mail:qa[5][2]": {
       "h": "31cdd64dcf8c",
       "t": "Agent-Native Mail"
+    },
+    "rev:mail:note:accounts": {
+      "h": "ad54038895af",
+      "t": "Gmail のスマートフォンアプリには「すべての受信トレイ」ビューがあります。パソコンではアカウントを切り替えます。Agent-Native Mail では、複数の Gmail アカウントを1つの受信トレイにまとめられます。"
+    },
+    "rev:mail:note:search-mail": {
+      "h": "677e2af11289",
+      "t": "Gmail では、差出人、件名、メッセージ本文の語句で検索できます。Agent-Native Mail では、接続したすべての受信トレイを1回の検索で調べられます。"
+    },
+    "rev:mail:note:attach-files": {
+      "h": "2bc6ccb827be",
+      "t": "Gmail では、メールの作成中にファイルを添付でき、受信した添付ファイルをダウンロードできます。Agent-Native Mail でも、作成中にファイルを添付でき、受信したファイルをダウンロードできます。"
+    },
+    "rev:mail:note:reading-pane": {
+      "h": "cc1ff97677bf",
+      "t": "Gmail では、受信トレイの設定で閲覧ウィンドウをオンにします。Agent-Native Mail には Split Reading Pane Mod があります。公開画像で表示を確認できますが、実際には試していません。"
+    },
+    "rev:mail:note:labels": {
+      "h": "03feababa831",
+      "t": "Agent-Native Mail は Gmail のラベルを引き継ぎ、独自のラベルも追加します。それぞれのラベルに専用のタブがあります。"
+    },
+    "rev:mail:note:tabs": {
+      "h": "62cacb019630",
+      "t": "Gmail には「プロモーション」や「ソーシャル」など、あらかじめ用意されたタブがあります。Agent-Native Mail には、自分でタブを作成するための Add Split ボタンがあります。"
+    },
+    "rev:mail:note:rules": {
+      "h": "230751cb3f23",
+      "t": "Gmail ではフィルタを使います。Agent-Native Mail では、ラベル付けやアーカイブを含むルールを普通の言葉で指定して、メールを振り分けます。"
+    },
+    "rev:mail:note:snooze": {
+      "h": "7417d234352a",
+      "t": "Agent-Native Mail では、指定した時刻までメッセージをスヌーズできます。"
+    },
+    "rev:mail:note:send-later": {
+      "h": "650cd0bac26f",
+      "t": "Agent-Native Mail では、指定した時刻にメールを送信できます。"
+    },
+    "rev:mail:note:offline": {
+      "h": "98d101b7bd26",
+      "t": "Gmail は、Chrome で設定をオンにするとオフラインで使えます。Agent-Native Mail には接続が必要です。オフラインモードは見つかりませんでした。"
+    },
+    "rev:mail:note:summaries": {
+      "h": "09e19c9fac61",
+      "t": "Gmail では、スマート機能をオンにすると、対応言語で長い会話を無料で要約できます。Agent-Native Mail では、頼むと会話を要約します。"
+    },
+    "rev:mail:note:shortcuts": {
+      "h": "8fffca16a122",
+      "t": "Gmail の多くのショートカットは、設定でオンにするまで使えません。Agent-Native Mail では、j と k、または矢印キーで会話を移動できます。"
+    },
+    "rev:mail:note:share": {
+      "h": "a87fbf608af3",
+      "t": "Agent-Native Mail では、会話へのリンクをコピーできます。"
+    },
+    "rev:mail:note:phone": {
+      "h": "bd929d5aea4f",
+      "t": "Gmail には Android と iPhone 用のアプリがあります。Agent-Native Mail には専用のスマートフォンアプリがありません。"
+    },
+    "rev:mail:note:address": {
+      "h": "a75adc9fb25f",
+      "t": "Mail のページには、Gmail アカウントを引き続き使えると記載されています。"
     },
     "orig:gmail:plans": {
       "h": "d1ad841e7c71",

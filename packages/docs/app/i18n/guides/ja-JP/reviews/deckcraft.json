@@ -384,6 +384,22 @@
       "h": "8bdfbd742036",
       "t": "GitHub、2026 年"
     },
+    "rev:deckcraft:note:pictures-and-charts": {
+      "h": "0cacb717c7c9",
+      "t": "どちらも画像やグラフを追加できます。PowerPoint for Macでは数値を変更するとグラフが更新されました。DeckCraftでは元データの編集に一部対応しています。"
+    },
+    "rev:deckcraft:note:themes": {
+      "h": "9a98cd4c6b9c",
+      "t": "どちらもテーマやスライドマスターを使って、デッキ全体の色、フォント、レイアウトを設定できます。"
+    },
+    "rev:deckcraft:note:shapes": {
+      "h": "41fab018db41",
+      "t": "どちらも図形内に文字を入力し、配置をそろえ、前後関係を選べます。"
+    },
+    "rev:deckcraft:note:tables": {
+      "h": "20f5fdd98d9f",
+      "t": "どちらもスライドに表を挿入し、セルをその場で編集できます。"
+    },
     "rev:deckcraft:note:editable-pptx-files": {
       "h": "fde81b151fe7",
       "t": "DeckCraft では PPTX ファイルを開いて保存できます。変更を送り返す必要がある場合は、コピーを使って作業してください。"

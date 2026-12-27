@@ -340,6 +340,118 @@
       "h": "c129f189b2ed",
       "t": "Hacker News、2025年"
     },
+    "rev:dbeaver:note:browse-tables": {
+      "h": "acb0ac66ab29",
+      "t": "どちらもSQLを書かずに並べ替えや絞り込みができます。DataGripでは、ヘッダーの矢印で並べ替え、セルの「Filter by」メニューでテーブル全体を検索します。ヘッダーのフィルターで検索できるのは読み込み済みの行だけです。今回の例では500行でした。"
+    },
+    "rev:dbeaver:note:completion": {
+      "h": "b6bcf05c51b3",
+      "t": "DataGripとDBeaverは、どちらもテーブル、カラム、キーワードを候補として表示します。"
+    },
+    "rev:dbeaver:note:pending-edits": {
+      "h": "3034fb9a1b63",
+      "t": "どちらも、保存前にセル編集の背後にあるSQLを確認できます。"
+    },
+    "rev:dbeaver:note:manual-commit": {
+      "h": "1d9a70f2fed9",
+      "t": "DataGripとDBeaverには、変更を確定またはロールバックするまで保留にする手動モードがあります。"
+    },
+    "rev:dbeaver:note:protect-production": {
+      "h": "d915b7d6a4b0",
+      "t": "DataGripとDBeaverは、どちらも接続を読み取り専用にできます。DBeaverでは変更のたびに確認を求める設定もできます。"
+    },
+    "rev:dbeaver:note:common-databases": {
+      "h": "7ac50790ea04",
+      "t": "DataGripとDBeaverは、どちらも6種類すべてに接続できます。DBeaverなら無料で使えます。"
+    },
+    "rev:dbeaver:note:import-csv": {
+      "h": "b9284d0704af",
+      "t": "DataGripとDBeaverは、どちらもCSVをテーブルに読み込めます。"
+    },
+    "rev:dbeaver:note:export-text": {
+      "h": "f3aae4c231c7",
+      "t": "DataGripとDBeaverは、どちらもテーブルやクエリ結果を書き出せます。"
+    },
+    "rev:dbeaver:note:safe-rename": {
+      "h": "0112bbf8dd3f",
+      "t": "DataGripでは、古い名前が使われている場所を確認してから参照先を更新できます。保存済みスクリプト内のエイリアスをまとめて名前変更する機能は、DBeaverではまだ要望段階です。"
+    },
+    "rev:dbeaver:note:join-completion": {
+      "h": "16b4e3c89a18",
+      "t": "DataGripとDBeaverは、どちらもテーブル間の関連をもとに、結合したテーブルの対応するカラムを指定できます。"
+    },
+    "rev:dbeaver:note:diagrams": {
+      "h": "5ee8dcf3cb57",
+      "t": "DataGripとDBeaverは、どちらもテーブルとその関連を図にして、画像として書き出せます。"
+    },
+    "rev:dbeaver:note:query-plans": {
+      "h": "134904a32522",
+      "t": "DataGripとDBeaverは、どちらもコスト付きのツリーを表示でき、DataGripでは図も作成できます。無料版のDBeaverでは、SQL ServerやClickHouseを含む一部のデータベースの実行計画を確認できません。"
+    },
+    "rev:dbeaver:note:compare-data": {
+      "h": "067e928f3f83",
+      "t": "テーブル全体の比較にはDBeaver EnterpriseまたはUltimateが必要です。無料版のDBeaverではCompare results Modを使って、開いている2つの結果を比較できますが、読み込み済みの行だけが対象です。"
+    },
+    "rev:dbeaver:note:compare-structure": {
+      "h": "56ac37be3cf0",
+      "t": "DataGripとDBeaverは、どちらも差分を一覧表示します。DataGripは差分を一致させるスクリプトも作成できます。この機能はDBeaverではEnterpriseとUltimateに限られます。"
+    },
+    "rev:dbeaver:note:result-charts": {
+      "h": "1afddbe398d7",
+      "t": "DBeaverでクエリ結果をグラフにするには、有料のLiteエディションが必要です。"
+    },
+    "rev:dbeaver:note:export-excel": {
+      "h": "8152e9a7f4c5",
+      "t": "DataGripとDBeaverは、どちらもテーブルやクエリ結果をExcelファイルとして保存できます。DBeaverなら無料で使えます。"
+    },
+    "rev:dbeaver:note:copy-tables": {
+      "h": "be9c0a007971",
+      "t": "DataGripとDBeaverは、どちらも2つの接続間でデータをコピーできます。"
+    },
+    "rev:dbeaver:note:ssh": {
+      "h": "aba12f702bac",
+      "t": "DataGripとDBeaverは、どちらもSSHトンネル経由でプライベートデータベースに接続できます。"
+    },
+    "rev:dbeaver:note:backups": {
+      "h": "e925c1ab6306",
+      "t": "DataGripはPostgreSQLとMySQLに対応し、それぞれのバックアップツールを使います。DBeaverには、対応データベースの独自リストがあります。"
+    },
+    "rev:dbeaver:note:git": {
+      "h": "330777a82173",
+      "t": "無料版のDBeaverでGitを使うには拡張機能が必要です。DataGripには標準で組み込まれています。"
+    },
+    "rev:dbeaver:note:visual-query-builder": {
+      "h": "34042c3a50fb",
+      "t": "DataGripでは以前から要望が寄せられています。DBeaverではLite以上のエディションに搭載されています。"
+    },
+    "rev:dbeaver:note:plugins": {
+      "h": "82db2d35b362",
+      "t": "DataGripとDBeaverは、どちらもプラグインに対応しています。DBeaverのプラグインはEclipseのエコシステムから提供されています。"
+    },
+    "rev:dbeaver:note:scheduled-tasks": {
+      "h": "0ff8dc24d53e",
+      "t": "DataGripにはクエリのスケジュール実行機能が組み込まれていません。DBeaverではEnterpriseとUltimateに搭載されています。"
+    },
+    "rev:dbeaver:note:ai-chat": {
+      "h": "5d08a73a81fa",
+      "t": "DataGripのアシスタントはプラグインです。利用にはJetBrains AIプラン、ご自身のAIキー、またはパソコン上のモデルが必要です。無料版のDBeaverのチャットは、OpenAI、GitHub Copilot、またはOllama経由でパソコン上のモデルと連携します。"
+    },
+    "rev:dbeaver:note:coding-agents": {
+      "h": "05ca72cd1b46",
+      "t": "DataGripでは、Claude Codeなどのエージェントを使えます。無料版のDBeaverでは、サインインが必要なオンラインサービスDataDamを通じて利用できます。ご自身のパソコン上で実行するには有料機能が必要です。"
+    },
+    "rev:dbeaver:note:mongodb": {
+      "h": "ca6ff08934a6",
+      "t": "DBeaverはLite以上のエディションでMongoDBに接続できます。"
+    },
+    "rev:dbeaver:note:less-common-databases": {
+      "h": "8b01b3d8e6cc",
+      "t": "DataGripは基本的な機能で両方に接続できます。無料版のDBeaverでも両方に対応しています。"
+    },
+    "rev:dbeaver:note:postgres-debugger": {
+      "h": "f50c2e0a200c",
+      "t": "DataGripにはPostgreSQLデバッガーがありません。無料版のDBeaverでは拡張機能が必要で、サーバー側にも拡張機能が必要です。"
+    },
     "rev:dbeaver:st:everyday-query.heading": {
       "h": "12aaa773da4a",
       "t": "DBeaver で日常的なクエリを処理できますか？"

@@ -432,6 +432,30 @@
       "h": "6c28bd25fb65",
       "t": "Hacker News、2023年"
     },
+    "rev:syncthing:note:earlier-versions-and-deleted-files": {
+      "h": "152a221262d5",
+      "t": "Dropbox：Basic では30日間です。Syncthing：有効にすると、ほかのデバイスからの変更のみが保存されます。"
+    },
+    "rev:syncthing:note:share-without-letting-others-make-changes": {
+      "h": "749095de3b43",
+      "t": "Dropbox：フォルダのリンクは閲覧とダウンロードのみ可能にできます。Syncthing：フォルダを Send Only に設定すると、ペアリング済みデバイスからの変更が自分のコピーに反映されません。"
+    },
+    "rev:syncthing:note:choose-what-each-computer-keeps": {
+      "h": "ab2bbb07a970",
+      "t": "Syncthing：ルールのリストで設定します。"
+    },
+    "rev:syncthing:note:iphone-and-ipad-app": {
+      "h": "4b1ea773c765",
+      "t": "Syncthing：ほかの開発者が作成したものです。"
+    },
+    "rev:syncthing:note:android-app": {
+      "h": "4b1ea773c765",
+      "t": "Syncthing：ほかの開発者が作成したものです。"
+    },
+    "rev:syncthing:note:straight-across-your-home-or-office-network": {
+      "h": "9e2ed45cedcc",
+      "t": "Dropbox：Dropbox が推奨する Mac 版にはありません。Syncthing：パソコン同士が直接同期します。"
+    },
     "orig:dropbox:plans": {
       "h": "6330249a3be0",
       "t": "Dropbox の Basic プランでは2 GBを無料で利用できます。1人向けの Plus には2 TBが含まれ、米国の通常料金は月額 $11.99、年払いでは月額 $9.99です。2026年12月確認。"

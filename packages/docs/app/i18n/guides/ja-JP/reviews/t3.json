@@ -408,6 +408,50 @@
       "h": "bce916778ee6",
       "t": "T3 Code の権限モード"
     },
+    "rev:t3:note:several-agents": {
+      "h": "cd5186cb4278",
+      "t": "Conductor にはエージェントが含まれています。T3 Code では Claude Code と Codex をインストールできます。OpenCode は自分で追加します。"
+    },
+    "rev:t3:note:comment-lines": {
+      "h": "631d91d4caa9",
+      "t": "コメントは指示としてエージェントに送られます。"
+    },
+    "rev:t3:note:agent-finished": {
+      "h": "3ab5a1e130ab",
+      "t": "T3 Code では、現在実行中のスレッドは Working セクションにまとめられ、完了、失敗、または入力待ちになると戻ります。Conductor で同じ動作をするかは確認していません。"
+    },
+    "rev:t3:note:pull-requests": {
+      "h": "c238091bfb46",
+      "t": "Conductor には、マージを妨げている項目を確認できる「Checks」ページがあります。T3 Code では、変更した行にコメントを付けてエージェントに送り返し、T3 Code を離れずにプルリクエストを開いてマージできます。"
+    },
+    "rev:t3:note:setup-scripts": {
+      "h": "425230d405b4",
+      "t": "新しいコピーを作成するときに、セットアップスクリプトを実行できます。エージェントがコピーを作成した場合、Full access がない限り、T3 Code ではスクリプトは実行されません。"
+    },
+    "rev:t3:note:several-repositories": {
+      "h": "d298e8e23c21",
+      "t": "Conductor は 2026年12月、Mac での作業向けにこの機能を全員に開放しました。T3 Code では、1つのタスクで複数のリポジトリを扱えます。"
+    },
+    "rev:t3:note:shared-chat": {
+      "h": "b7b383e374b0",
+      "t": "Conductor では Pro ユーザーがワークスペースを共有できます。リアルタイムで共同作業するには、招待制の Team プランが必要です。T3 Code では、ゲストがメッセージを提案し、あなたが承認できます。"
+    },
+    "rev:t3:note:laptop-closed": {
+      "h": "71cfffa3cb6f",
+      "t": "Conductor Cloud を使うには、有料の Pro、Team、または Enterprise プランが必要です。T3 Code では、電源を入れたままの別のマシンが必要です。"
+    },
+    "rev:t3:note:windows-linux": {
+      "h": "a35cff461e9b",
+      "t": "Conductor は Mac アプリです。T3 Code は Mac、Windows、Linux で使えます。"
+    },
+    "rev:t3:note:phone": {
+      "h": "734b7e2be44a",
+      "t": "Conductor には iPhone アプリがあります。T3 Code には iPhone と Android のアプリがあります。"
+    },
+    "rev:t3:note:separate-copies": {
+      "h": "7b75ac71a83c",
+      "t": "T3 Code では、スレッドごとに別のコピーを選ぶか、既定のコピーを設定できます。Conductor では、タスクごとに自動でコピーが作成されます。"
+    },
     "orig:conductor:plans": {
       "h": "0303a8e2d78a",
       "t": "Conductor は Mac で無料で使え、各エージェントには自分のプランまたはキーを使用します。Conductor Cloud は有料プランが必要ですが、公開ページに料金は記載されていません。2026年12月確認。"
@@ -453,8 +497,8 @@
       "t": "未テスト"
     },
     "gr:reviews/t3:T3 Code:Performance.s": {
-      "h": "8980e52f8422",
-      "t": "T3 Code と Emdash の所要時間は、まだ比較できていません。試験はどちらかのアプリの問題ではなく、テスト手順の誤りで中断しました。"
+      "h": "26e3de8e843b",
+      "t": "T3 Code と Emdash で同じ手順を試せなかったため、比較できる時間はありません。"
     },
     "gr:reviews/t3:T3 Code:Performance.st": {
       "h": "51e3a01219f2",

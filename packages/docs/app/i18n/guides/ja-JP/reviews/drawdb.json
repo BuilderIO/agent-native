@@ -428,6 +428,110 @@
       "h": "816df8a68d4a",
       "t": "GitHub、2025"
     },
+    "rev:drawdb:note:type-to-draw": {
+      "h": "60fba2f191f4",
+      "t": "dbdiagram.io では、DBML で表を記述する方法を確認できます。drawDB では同じテキストを入力すると、図が更新されます。"
+    },
+    "rev:drawdb:note:relationships": {
+      "h": "58e2e13df84b",
+      "t": "どちらも2つの列を関連付けて、表同士の関係を表示できます。たとえば、1人の顧客に複数の注文がある場合です。"
+    },
+    "rev:drawdb:note:mouse": {
+      "h": "008f962e3357",
+      "t": "どちらのエディターでも、マウスで関連線を描けます。表を追加するには、drawDB ではクリックし、dbdiagram.io では定義を入力します。"
+    },
+    "rev:drawdb:note:import-sql": {
+      "h": "e585cede3a07",
+      "t": "どちらのエディターも、表を作成する SQL 文から図を生成できます。"
+    },
+    "rev:drawdb:note:import-database": {
+      "h": "9ec7f45bd584",
+      "t": "dbdiagram.io は VS Code 拡張機能を通じて接続します。drawDB では実行するクエリが表示されるので、自分で実行して結果を貼り付けます。"
+    },
+    "rev:drawdb:note:export-sql": {
+      "h": "0b85ac241d94",
+      "t": "dbdiagram.io と drawDB の無料プランには、SQL 書き出しが含まれています。drawDB の PostgreSQL 書き出しコードは、表同士の関連に外部キーを設定します。"
+    },
+    "rev:drawdb:note:export-image": {
+      "h": "169def4a045d",
+      "t": "dbdiagram.io と drawDB の無料プランには、PNG、SVG、PDF 形式での書き出しが含まれています。"
+    },
+    "rev:drawdb:note:auto-arrange": {
+      "h": "a930e0d3b124",
+      "t": "drawDB では、関連する表を階層状に配置できます。dbdiagram.io では、サインインせずに「Left-right layout」で4つの表からなる図を並べ替えられました。より大きな図は確認していません。"
+    },
+    "rev:drawdb:note:groups": {
+      "h": "d6a403a6595b",
+      "t": "dbdiagram.io でグループを使うには Personal Pro が必要です。drawDB では無料で使え、「subject areas」と呼ばれています。"
+    },
+    "rev:drawdb:note:notes": {
+      "h": "caaf45c88c4c",
+      "t": "dbdiagram.io で付箋を使うには Personal Pro が必要です。drawDB では無料で使えます。"
+    },
+    "rev:drawdb:note:colors": {
+      "h": "1e4e80e1177f",
+      "t": "dbdiagram.io で表に色を付けるには Personal Pro が必要です。drawDB では無料で使えます。"
+    },
+    "rev:drawdb:note:sql-views": {
+      "h": "42a85df76974",
+      "t": "これはデータベース自体に保存されるビューです。dbdiagram.io のテキスト形式では、まだ対応が要望されている機能です。drawDB では結合と列を使ってビューを作成できます。"
+    },
+    "rev:drawdb:note:sample-data": {
+      "h": "7cec11878275",
+      "t": "dbdiagram.io ではサンプル行を表示し、SQL に変換できます。drawDB で設計できるのは表のみです。"
+    },
+    "rev:drawdb:note:migrations": {
+      "h": "559515880d33",
+      "t": "drawDB では、保存したバージョン間でデータベースを更新する SQL を作成できます。保存したバージョンの一覧表示には、有料プランの Solo Pro が必要です。dbdiagram.io のテキスト形式には、マイグレーション用 SQL はありません。"
+    },
+    "rev:drawdb:note:history": {
+      "h": "3d586eb88333",
+      "t": "バージョン履歴を使うには、drawDB では Solo Pro、dbdiagram.io では Personal Pro が必要です。"
+    },
+    "rev:drawdb:note:live-editing": {
+      "h": "624783eb01c6",
+      "t": "drawDB では、エディターごとに Team Pro のライセンスが必要です。dbdiagram.io では、Personal Pro の契約者が1つの図に最大4人のゲストエディターを招待できます。"
+    },
+    "rev:drawdb:note:export-mermaid": {
+      "h": "ef485d75e28e",
+      "t": "drawDB の書き出し形式には Mermaid が含まれています。dbdiagram.io では SQL、PDF、PNG、SVG に書き出せます。"
+    },
+    "rev:drawdb:note:password": {
+      "h": "562a640aedb3",
+      "t": "dbdiagram.io では Personal Pro が必要です。drawDB の Team Pro では図を開ける人を設定できますが、各プランにパスワードの記載はありません。"
+    },
+    "rev:drawdb:note:embed": {
+      "h": "1fe1ba68e488",
+      "t": "drawDB では「Share」ウィンドウから設定します。図のコピーがオンラインに公開されます。料金ページでは共有機能は Solo Pro に含まれると記載されていますが、無料のエディターでも使えます。"
+    },
+    "rev:drawdb:note:docs-site": {
+      "h": "78f54c808fc2",
+      "t": "dbdiagram.io のパートナーサイト dbdocs では、同じテキストからページを公開できます。drawDB では Markdown ファイルを書き出し、自分でホストできます。"
+    },
+    "rev:drawdb:note:vs-code": {
+      "h": "893327d6a844",
+      "t": "dbdiagram.io の拡張機能では、ファイルの横に図がリアルタイムで表示されます。drawDB には VS Code 拡張機能がありません。"
+    },
+    "rev:drawdb:note:command-line": {
+      "h": "62154dc7e5c1",
+      "t": "dbdiagram.io のツールでは、プロジェクト内のファイルに合わせて図を更新できます。drawDB では、まだ対応が要望されている機能です。"
+    },
+    "rev:drawdb:note:ai-chat": {
+      "h": "dd4819f1c1a5",
+      "t": "チャットでデータベースを設計するには、drawDB では Solo Pro、dbdiagram.io では Personal Pro が必要です。"
+    },
+    "rev:drawdb:note:coding-agents": {
+      "h": "658aa73c2ee5",
+      "t": "dbdiagram.io のファイルは無料でエージェントが編集でき、図も更新できます。drawDB の有料接続では、エージェントは図を読み取れますが、変更はできません。"
+    },
+    "rev:drawdb:note:self-host": {
+      "h": "94c4d4977a68",
+      "t": "drawDB は有料機能なしで Docker を使って自分のサーバーで実行できます。dbdiagram.io がセルフホストに対応しているかは、ドキュメントから確認できませんでした。"
+    },
+    "rev:drawdb:note:no-account": {
+      "h": "6a95c0482f3f",
+      "t": "dbdiagram.io では、書き出しにサインインが必要だったというユーザーの報告があります。drawDB ではアカウントなしで PNG を保存できました。"
+    },
     "orig:dbdiagram-io:plans": {
       "h": "e5d79c6c2bfc",
       "t": "dbdiagram.io は**10個までの図を無料で作成でき**、編集者は1人、図は非公開、閲覧者数に制限はありません。\n\n年払いの Personal Pro は月額 $8 です。図を無制限に作成でき、バージョン履歴、パスワード保護リンク、数人での共同編集が追加されます。\n\nTeam は年払いで編集者3人、月額 $75 です。学生、教員、研究者は Personal Pro を1年間無料で利用できます。\n\n料金確認日：2026年12月。"

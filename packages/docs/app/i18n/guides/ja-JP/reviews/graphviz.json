@@ -480,6 +480,14 @@
       "h": "a19bd6d1c9ee",
       "t": "Hacker News、2022年"
     },
+    "rev:graphviz:note:connectors": {
+      "h": "533623bf3985",
+      "t": "OmniGraffle では、図形を動かしても線がつながったままです。Graphviz Online では接続を入力するため、図形をドラッグできません。"
+    },
+    "rev:graphviz:note:arrange": {
+      "h": "de1774bb12ad",
+      "t": "どちらも同じレイアウトエンジンを使っています。OmniGraffle では、結果を手動で調整することもできます。"
+    },
     "rev:graphviz:note:from-text": {
       "h": "eb133029ad0e",
       "t": "Graphviz OnlineはDOTを読み込みます。OmniGraffleはDOTファイルを開けますが、言語の一部しか解釈できません。"
