@@ -3,7 +3,7 @@ import type { Trial } from "../store-fieldwork";
 export const signupSpeed =
   "**Umami showed the page counts sooner, but we waited about 91 seconds for its signup funnel.** PostHog reopened the same funnel in 1.2 seconds. That matters if you regularly check where people leave during signup.\n\nPostHog reused a saved result. Umami calculated the funnel again. We timed self-hosted versions with 78,750 made-up page views. We couldn’t time Amplitude because we didn’t have access to an account.";
 
-export const amplitudeTrial: Trial = {
+export const amplitudeTrial = {
   fullGroup: true,
   platform: "linux",
   scope: "Median wait over three rounds · December 26, 2026",
@@ -61,4 +61,4 @@ export const amplitudeTrial: Trial = {
       ],
     },
   ],
-};
+} satisfies Trial;

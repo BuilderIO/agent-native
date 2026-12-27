@@ -80,6 +80,9 @@ export const acrobatPerformance = {
   evidence: "How we timed it, and every run",
 };
 
+const pdfEditorSummary =
+  "**PdfCraft saved the edited book about 2.6 seconds sooner than ONLYOFFICE.** Removing one page and saving a new copy took 1.99 seconds in PdfCraft and 4.59 in ONLYOFFICE. PdfCraft also opened the 600-page book sooner, in 1.70 seconds against 2.39.\n\nONLYOFFICE was quicker at eight page jumps, taking 0.69 seconds in total against PdfCraft’s 1.25. We allow 0.1 seconds per jump, so both get full credit. With one allowance for all eight, PdfCraft would get a B and ONLYOFFICE would keep its C.\n\nONLYOFFICE earned a C and PdfCraft an A on these three jobs. The Acrobat test used different jobs, so its grades aren’t directly comparable.";
+
 export const onlyofficePdfTrial: Trial = {
   graded: true,
   apart: true,
@@ -87,8 +90,7 @@ export const onlyofficePdfTrial: Trial = {
   fullGroup: true,
   metric: "Opening, reading and editing a PDF",
   scope: "Three rounds on one Mac, December 26, 2026",
-  summary:
-    "**PdfCraft saved the edited book about 2.6 seconds sooner than ONLYOFFICE.** Removing one page and saving a new copy took 1.99 seconds in PdfCraft and 4.59 in ONLYOFFICE. PdfCraft also opened the 600-page book sooner, in 1.70 seconds against 2.39.\n\nONLYOFFICE was quicker at eight page jumps, taking 0.69 seconds in total against PdfCraft’s 1.25. We allow 0.1 seconds per jump, so both get full credit. With one allowance for all eight, PdfCraft would get a B and ONLYOFFICE would keep its C.\n\nONLYOFFICE earned a C and PdfCraft an A on these three jobs. The Acrobat test used different jobs, so its grades aren’t directly comparable.",
+  summary: pdfEditorSummary,
   method:
     "We ran ONLYOFFICE Desktop Editors 10.0.0 as a Mac app, signed out with the network on. Its helper made connections to destinations we couldn’t identify. PdfCraft 0.23.2 ran from a local copy in Chrome 159, restricted to the local site. We alternated which app went first and used the middle of three times. We chose the single-page edit before timing and checked all 599 remaining pages in each saved PDF. A separate AI reader checked the recorded changes without seeing the times.",
   source:
