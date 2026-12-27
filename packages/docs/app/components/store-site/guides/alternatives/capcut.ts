@@ -1,4 +1,4 @@
-import { clipSlide, filmcraftDesktop } from "../clips";
+import { clipSlide, filmcraftTrim } from "../clips";
 import type { AlternativesGuide } from "../types";
 import { works } from "../works";
 
@@ -389,7 +389,7 @@ export const capcutAlternatives: AlternativesGuide = {
       intro:
         "FilmCraft is a free editor with panels much like Premiere Pro’s. Bring a caption file or type the words, because **it doesn’t transcribe speech**.",
       slides: [
-        clipSlide(filmcraftDesktop),
+        clipSlide(filmcraftTrim),
         {
           src: "/store-preview/guides/capcut/color-filmcraft.webp",
           alt: "FilmCraft with its color tools beside a frozen waterfall",
