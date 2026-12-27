@@ -122,6 +122,20 @@ export const rustyfiles: AppGuide = {
     },
   ],
   notes: {
+    "search-files":
+      "Finder finds files by name and by words inside them. RustyFiles searches file names, not the words inside files.",
+    "make-and-open-zip-files":
+      "Finder: It makes and opens ZIP files. RustyFiles: It leaves linked files out of the ZIPs it makes.",
+    "color-tags": "RustyFiles: It uses the same ones.",
+    "rename-many-files-at-once": "RustyFiles: It warns you about clashes.",
+    airdrop:
+      "RustyFiles: The Agent-Native version has nearby sharing switched off. The maker’s own Mac download has AirDrop.",
+    "smart-folders": "RustyFiles: It opens Smart Folders you create in Finder.",
+    "run-the-desktop-and-its-icons":
+      "RustyFiles: Only its Windows version can.",
+    "see-whats-filling-your-disk":
+      "Finder: It can show folder sizes and sort by them once you turn on Calculate all sizes. RustyFiles adds up how much space every file and folder takes.",
+    "compare-two-folders": "RustyFiles needs the Compare folders mod for this.",
     "copy-move-delete":
       "Both copy, move, rename and delete files, and deleted files go to the Trash. In RustyFiles you do this between its two panels.",
   },
