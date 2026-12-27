@@ -32,9 +32,7 @@ const labeled = (review: AppGuide, name: string) =>
   reviewSections(review).flatMap((study) => {
     const images =
       study.kind === "story"
-        ? study.blocks.flatMap((block) =>
-            "images" in block ? block.images : [],
-          )
+        ? study.blocks.flatMap((block) => ("images" in block ? block.images : []))
         : study.images;
     return images.filter(({ label }) => label === name);
   });
@@ -43,9 +41,7 @@ it.each(reviews)(
   "keeps every picture for the apps shown in the $name review’s gallery",
   (review) => {
     const gallery = find(show(review), "#interface");
-    const described = [
-      ...gallery.querySelectorAll("button[aria-label], img[alt], video"),
-    ].map(
+    const described = [...gallery.querySelectorAll("button[aria-label], img[alt], video")].map(
       (item) => item.getAttribute("aria-label") ?? item.getAttribute("alt"),
     );
     const { name, slides } = reviewOriginal(review);
@@ -55,67 +51,64 @@ it.each(reviews)(
       for (const { alt } of own) expect(described).toContain(alt);
       // A picture that’s in both keeps the gallery’s own description.
       for (const { src, alt } of workflow)
-        expect(described).toContain(
-          own.find((slide) => slide.src === src)?.alt ?? alt,
-        );
+        expect(described).toContain(own.find((slide) => slide.src === src)?.alt ?? alt);
     };
     checkPictures(app, review.name);
-    // oracle-change: Unmatched originals stay out of the gallery even when the header has both apps.
+    // oracle-change: Unmatched originals stay out of the gallery and header.
     if (!review.hideOriginalGallery)
       checkPictures(review.pairs ? [review.pairs.slides[1]] : slides, name);
     // No preview comes up twice.
-    const previews = [
-      ...gallery.querySelectorAll("button[aria-pressed] img"),
-    ].map((image) => image.getAttribute("src"));
+    const previews = [...gallery.querySelectorAll("button[aria-pressed] img")].map((image) =>
+      image.getAttribute("src"),
+    );
     expect(new Set(previews).size).toBe(previews.length);
   },
 );
 
-it.each(reviews)(
-  "switches between $name and the original at the top",
-  (review) => {
-    const page = show(review);
-    const header = find(page, "header");
-    const names = [...find(page, "#interface").querySelectorAll("h3")].map(
-      (heading) => heading.textContent,
-    );
-    const tabs = [...header.querySelectorAll("button[aria-pressed]")];
-    const titles = tabs.map((tab) => tab.textContent);
-    // With both in the gallery, the top of the page has both too. A lone
-    // picture has no switch.
-    expect(titles).toEqual(
-      expect.arrayContaining(names.length > 1 ? names : []),
-    );
-    expect(titles).not.toHaveLength(1);
-    const first = tabs.at(0);
-    const second = tabs.at(1);
-    if (!first || !second) return;
-    const front = () =>
-      find(header, '[aria-hidden="false"] img, a[href] > img').getAttribute(
-        "src",
-      );
-    const opening = front();
-    expect(find(second, "img").getAttribute("src")).toBeTruthy();
-    fireEvent.click(second);
-    expect(second.getAttribute("aria-pressed")).toBe("true");
-    expect(front()).not.toBe(opening);
-    fireEvent.click(first);
-    expect(front()).toBe(opening);
-  },
-);
+it.each(reviews)("switches between $name and the original at the top", (review) => {
+  const page = show(review);
+  const header = find(page, "header");
+  const names = [...find(page, "#interface").querySelectorAll("h3")].map(
+    (heading) => heading.textContent,
+  );
+  const tabs = [...header.querySelectorAll("button[aria-pressed]")];
+  const titles = tabs.map((tab) => tab.textContent);
+  // With both in the gallery, the top of the page has both too. A lone
+  // picture has no switch.
+  expect(titles).toEqual(expect.arrayContaining(names.length > 1 ? names : []));
+  if (review.hideOriginalGallery && !review.pairs) expect(titles).toEqual([]);
+  expect(titles).not.toHaveLength(1);
+  const first = tabs.at(0);
+  const second = tabs.at(1);
+  if (!first || !second) return;
+  const front = () => find(header, '[aria-hidden="false"] img, a[href] > img').getAttribute("src");
+  const opening = front();
+  expect(find(second, "img").getAttribute("src")).toBeTruthy();
+  fireEvent.click(second);
+  expect(second.getAttribute("aria-pressed")).toBe("true");
+  expect(front()).not.toBe(opening);
+  fireEvent.click(first);
+  expect(front()).toBe(opening);
+});
 
-it("opens FigCraft’s review with FigCraft and Figma", () => {
+it("opens FigCraft alone and keeps its gallery previews", () => {
   const review = reviewFor("figcraft");
   assert(review);
   const page = show(review);
-  const tabs = [
-    ...find(page, "header").querySelectorAll("button[aria-pressed]"),
-  ];
-  expect(tabs.map((tab) => tab.textContent)).toEqual(["FigCraft", "Figma"]);
-  const previews = find(page, "#interface").querySelectorAll(
-    "button[aria-pressed]",
-  );
+  // oracle-change: A hidden original must not leave a second header picture.
+  const header = find(page, "header");
+  expect(header.querySelectorAll("button[aria-pressed]")).toHaveLength(0);
+  expect(header.querySelector('[aria-hidden="false"] img')).toBeTruthy();
+  const previews = find(page, "#interface").querySelectorAll("button[aria-pressed]");
   expect(previews.length).toBeGreaterThan(6);
+});
+
+it("keeps both header tabs for PhotoCraft’s matched poster pictures", () => {
+  const review = reviewFor("photocraft");
+  assert(review);
+  const header = find(show(review), "header");
+  const tabs = [...header.querySelectorAll("button[aria-pressed]")];
+  expect(tabs.map((tab) => tab.textContent)).toEqual(["PhotoCraft", "Photoshop"]);
 });
 
 it("puts a workflow’s text before its pictures, in two columns", () => {
