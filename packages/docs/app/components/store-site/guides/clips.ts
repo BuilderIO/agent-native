@@ -235,11 +235,11 @@ export const memosExplore: StudyClip = {
 };
 
 export const openpencilCard: StudyClip = {
-  src: "/store-preview/apps/openpencil-clip.mp4?v=3aa80ade7c",
-  poster: "/store-preview/apps/openpencil-clip.webp?v=6342b06744",
+  src: "/store-preview/apps/openpencil-clip.mp4?v=2ab7108c8b",
+  poster: "/store-preview/apps/openpencil-clip.webp?v=7b78c6fb3c",
   width: 1280,
   height: 800,
-  alt: "A made-up Weekend ferry card in OpenPencil. The orange Boarding badge turns blue and undoes back to orange, then the badge and its label are dragged to the right and back.",
+  alt: "A made-up Weekend ferry card in OpenPencil. The orange Boarding badge and its label are dragged to the right past the Book seats button, then back to their starting place.",
 };
 
 export const markmapTree: StudyClip = {
