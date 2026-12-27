@@ -642,6 +642,14 @@ const messages = {
       },
     },
     listing: {
+      meetily: {
+        overview: "Meetily Community 需要 Apple silicon Mac。當你點擊 Get 時，Desktop 會在從 Zackriya Solutions 下載應用程式 (48.1 MB) 以及從 Hugging Face 下載五個模型檔案 (總計 3.41 GB) 之前先徵求確認。Parakeet 轉錄錄音，Qwen 在你的 Mac 上產生摘要。\n\n對於存放在 Downloads 或 Desktop 中的錄音，請先開啟 Meetily。在 Agent-Native 中選擇「Copy recording to Meetily」，然後將副本匯入 Meetily。\n\n分享筆記前，請對照文字記錄核對姓名和截止日期。圖片展示的是 Linux 版本。",
+        features: {
+          "0": "轉錄已錄製的會議",
+          "1": "搜尋文字記錄",
+          "2": "在本機總結通話",
+        },
+      },
       hex: {
         overview:
           "在執行 macOS 15 或更新版本的 Apple silicon Mac 上口述訊息或草稿。\n\n在我們的 Mac 上，Hex 第一次開啟時自動下載了約 733 MB 的語音模型檔案。該應用程式本身為 49.8 MB，與模型分開下載。模型準備就緒後，你即可離線口述。\n\n示範影片展示的是 Linux 上的 Hex。",
@@ -1223,6 +1231,7 @@ const messages = {
     scrollMod: "讓捲軸更容易拖曳。",
     craftTagline: "{{product}} 的開放原始碼替代方案",
     summaries: {
+      meetily: "將會議錄音轉換為文字記錄和摘要。",
       hex: "使用 Hex 將語音離線轉換為文字。",
       opendesign: "在原型的特定部分標註意見。",
       pireel: "修剪片段、加上字幕並匯出 MP4。",

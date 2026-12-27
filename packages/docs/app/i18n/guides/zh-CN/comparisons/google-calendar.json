@@ -519,6 +519,10 @@
     "gr:alternatives/google-calendar:Thunderbird:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "报告太少"
+    },
+    "alt:google-calendar:heroNote": {
+      "h": "a5817ea35b99",
+      "t": "画面中的 Agent-Native Calendar 配有我们的可选 Focus Blocks 模组，并非内置功能。"
     }
   }
 }

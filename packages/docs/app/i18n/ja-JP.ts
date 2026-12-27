@@ -686,6 +686,14 @@ const jaJP = {
       },
     },
     listing: {
+      meetily: {
+        overview: "Meetily Community には Apple silicon Mac が必要です。Get をクリックすると、Desktop は Zackriya Solutions からアプリ (48.1 MB) と Hugging Face から5つのモデルファイル (合計 3.41 GB) をダウンロードする前に確認します。Parakeet が録音を文字起こしし、Qwen が Mac 上で要約を作成します。\n\nDownloads または Desktop にある録音の場合は、まず Meetily を開いてください。Agent-Native で「Copy recording to Meetily」を選択し、次にそのコピーを Meetily にインポートしてください。\n\nメモを共有する前に、文字起こしと照らし合わせて名前や期限を確認してください。写真は Linux 版を示しています。",
+        features: {
+          "0": "録音した会議を文字起こしする",
+          "1": "文字起こしを検索する",
+          "2": "通話をローカルで要約する",
+        },
+      },
       hex: {
         overview:
           "macOS 15 以降を実行する Apple silicon Mac で、メッセージや下書きを音声入力できます。\n\n私たちの Mac では、初めて開いたときに Hex が音声モデルファイル約 733 MB を自動的にダウンロードしました。49.8 MB のアプリ本体は別です。モデルの準備ができれば、オフラインで音声入力できます。\n\nデモでは Linux 上の Hex を示しています。",
@@ -1330,6 +1338,7 @@ const jaJP = {
     scrollMod: "スクロールバーをつかみやすくします。",
     craftTagline: "{{product}} に代わるオープンソースアプリ",
     summaries: {
+      meetily: "会議の録音を文字起こしと要約に変換します。",
       hex: "Hexで音声をオフラインでテキストに変換します。",
       opendesign: "プロトタイプの個々の部分にコメントを付けられます。",
       pireel: "クリップをトリミングし、字幕を付けて MP4 に書き出せます。",

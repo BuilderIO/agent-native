@@ -519,6 +519,10 @@
     "gr:alternatives/google-calendar:Thunderbird:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "عدد التقارير قليل جدًا"
+    },
+    "alt:google-calendar:heroNote": {
+      "h": "a5817ea35b99",
+      "t": "صورة Agent-Native Calendar معروضة مع التعديل الاختياري Focus Blocks الذي أنشأناه، وليست ميزة مدمجة."
     }
   }
 }

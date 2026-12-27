@@ -20,10 +20,6 @@
       "h": "3693dffc32dd",
       "t": "**Finder 支持标签页，但没有分屏视图。**要并排查看两个不同的文件夹，您需要摆好两个窗口。双击 ZIP 文件会将其解压。"
     },
-    "alt:finder:orig.slides[0].alt": {
-      "h": "8652ff1a0d8c",
-      "t": "Finder 列表视图中，Run1 文件夹里的 Sample1 和 Sample1 copy"
-    },
     "alt:finder:orig.rev.intro": {
       "h": "279da0fc6f0c",
       "t": "**Finder 仍然是与 Mac 集成最好的文件管理器**，但要在两个文件夹之间整理文件，就得来回切换窗口。"

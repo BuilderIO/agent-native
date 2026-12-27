@@ -17,14 +17,6 @@ export const finderAlternatives: AlternativesGuide = {
       "Finder comes with every Mac and ties directly into **iCloud, AirDrop, Quick Look and Smart Folders**.",
     good: "**Finder comes with your Mac.** Apple’s guide shows how to preview a file, save a search as a Smart Folder or send a file with AirDrop.",
     bad: "**Finder has tabs but no split view.** To see two unrelated folders side by side, line up two windows. Double-clicking a ZIP unpacks it.",
-    slides: [
-      {
-        src: "/store-preview/workflows/finder-finder.webp",
-        alt: "Finder in list view with Sample1 and Sample1 copy in the Run1 folder",
-        width: 1620,
-        height: 800,
-      },
-    ],
     review: {
       intro:
         "**Finder is still the best-connected file manager on a Mac**, but sorting between two folders means juggling windows.",
