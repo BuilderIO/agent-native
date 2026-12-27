@@ -468,7 +468,7 @@
     },
     "note": "We imported 13 different public JPEGs from Wikimedia Commons and PIXLS.US, all released under CC0. We downloaded the originals and checked every byte, the dimensions and every pixel at full size. We didn’t test Google Takeout, album transfers or sending edits back to Google Photos.",
     "notes": {
-      "Immich": "We imported the photos through Immich 4.0.1’s web app on our own server. We used its local API to find the photos by metadata and download each original. All 13 files matched byte for byte, and every pixel matched at full size.",
+      "Immich": "We imported the photos through Immich 4.0.1’s web app on our own server. Our first attempt stopped when we tried to read the album, and we couldn’t tell why. In a fresh library, we used the local API to find the photos by metadata and download each original from the server. All 13 files matched byte for byte, and every pixel matched at full size.",
       "Ente Photos": "We ran Ente Photos on our own server, reloaded the web app and downloaded the album. All 13 files matched byte for byte, and every pixel matched. An earlier check of 18 thumbnails didn’t count toward the grade."
     }
   },
