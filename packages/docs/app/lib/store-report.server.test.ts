@@ -14,7 +14,11 @@ import {
   communitySample,
   pilotIds,
 } from "../components/store-site/store-community-data";
-import { matchedTasks } from "../components/store-site/store-fieldwork";
+import {
+  matchedTasks,
+  speedScores,
+} from "../components/store-site/store-fieldwork";
+import { letterGrade } from "../components/store-site/store-grade";
 import { featureIntro } from "../components/store-site/store-photo-report-data";
 import en from "../i18n/en-US";
 import {
@@ -305,6 +309,58 @@ it("lists every review on the directory page and its Markdown edition", () => {
       "https://www.agent-native.com" + review.path,
     );
   }
+});
+
+it("shows the Mac grades for Typora and Zettlr, and the Linux grades on the MarkText review", () => {
+  const guide = alternatives.find(({ slug }) => slug === "typora");
+  assert.isDefined(guide);
+  const performance = (
+    rows: ReturnType<typeof guideScores>["rows"],
+    app: string,
+  ) => rows.find((row) => row.app === app)?.performance ?? null;
+  const letter = (
+    rows: ReturnType<typeof guideScores>["rows"],
+    app: string,
+  ) => {
+    const value = performance(rows, app);
+    return value === null ? null : letterGrade(value);
+  };
+  const alternativesRows = guideScores(guide).rows;
+  expect(performance(alternativesRows, "Zettlr")).toBeCloseTo(90.39, 1);
+  expect(letter(alternativesRows, "Zettlr")).toBe("A");
+  expect(performance(alternativesRows, "MarkText")).toBeNull();
+  const zettlrReview = reviews.find(({ id }) => id === "zettlr");
+  assert.isDefined(zettlrReview);
+  const zettlrRows = guideScores(guide, zettlrReview).rows;
+  expect(letter(zettlrRows, "Zettlr")).toBe("A");
+  // The original's own letter comes from the same trial scores.
+  const macScores = speedScores(
+    ["Typora", "Zettlr"],
+    storeFieldwork("en-US", "typora")?.trial,
+  );
+  expect(macScores[0]?.score).toBeCloseTo(48.28, 1);
+  expect(letterGrade(macScores[0]?.score ?? 0)).toBe("D");
+  const marktextReview = reviews.find(({ id }) => id === "marktext");
+  assert.isDefined(marktextReview);
+  const marktextRows = guideScores(guide, marktextReview).rows;
+  expect(performance(marktextRows, "MarkText")).toBeCloseTo(48.42, 1);
+  expect(letter(marktextRows, "MarkText")).toBe("D");
+  expect(performance(marktextRows, "Zettlr")).toBeCloseTo(34.4, 1);
+  expect(letter(marktextRows, "Zettlr")).toBe("D");
+  expect(performance(marktextRows, "Typora")).toBeNull();
+  // Borrowed grades elsewhere keep theirs.
+  const docsGuide = alternatives.find(({ slug }) => slug === "google-docs");
+  const gmailGuide = alternatives.find(({ slug }) => slug === "gmail");
+  assert.isDefined(docsGuide);
+  assert.isDefined(gmailGuide);
+  expect(performance(guideScores(docsGuide).rows, "WordCraft")).toBeCloseTo(
+    82.63,
+    1,
+  );
+  expect(performance(guideScores(gmailGuide).rows, "Thunderbird")).toBeCloseTo(
+    12.87,
+    1,
+  );
 });
 
 it("reviews an app from its guide's own feature list when the original has no comparison file", () => {

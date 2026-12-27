@@ -1,3 +1,4 @@
+import { marktextPerformance } from "../marktext-zettlr-performance";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -27,6 +28,7 @@ export const marktext: AppGuide = {
   edition: "Tested December 2026 on Linux. Not opened on a Mac",
   speed:
     "Timed on Linux against Zettlr, three rounds each. Typora wasn't in this test.",
+  performanceText: marktextPerformance,
   performance:
     "**MarkText exported the book as HTML in under half a second and as PDF in about 1.8 seconds, but cutting the whole book and saving took about 3.6 seconds.** Zettlr took about 4.6 seconds for HTML and 5.7 for PDF, and cut and saved in about 0.3 seconds. We timed both on Linux; Typora wasn't in this test.",
   choice: "A free, open-source Typora alternative for Markdown editing",

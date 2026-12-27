@@ -62,7 +62,7 @@ export const marktextZettlrTrial: Trial = {
   ],
 };
 
-export const typoraPerformance = {
+export const marktextPerformance = {
   summary,
   scope:
     "MarkText and Zettlr on Linux, three rounds each. Typora wasn't in this test.",

@@ -279,7 +279,32 @@ function feedbackSource(
 }
 
 // Recompute from the complete source test, including its other participants.
-function sharedSpeed(slug: string, name: string) {
+function sharedSpeed(slug: string, name: string, reviewId?: string) {
+  // On the MarkText review, both apps keep their grades from the Linux test
+  // with Zettlr under the marktext slug. Typora wasn't in that test, so it
+  // has no grade there.
+  if (slug === "typora" && reviewId === "marktext") {
+    if (name === "MarkText")
+      return {
+        source: "marktext",
+        href: "/apps/reviews/marktext/#performance",
+        replacesSourceNote: true,
+        note: "We timed MarkText against Zettlr on Linux, three rounds each. Typora wasn't in this test.",
+      };
+    if (name === "Zettlr")
+      return {
+        source: "marktext",
+        href: "/apps/reviews/marktext/#performance",
+        replacesSourceNote: true,
+        note: "We timed Zettlr against MarkText on Linux, three rounds each, using the Pandoc it comes with. Typora wasn't in this test.",
+      };
+    if (name === "Typora")
+      return {
+        source: "marktext",
+        href: "/apps/reviews/marktext/#performance",
+        note: "Typora wasn't in this test.",
+      };
+  }
   if (slug === "cursor" && (name === "Zed" || name === "VS Code (OSS)"))
     return {
       source: "vs-code",
@@ -424,7 +449,7 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
   const speed = (index: number) => {
     const name = grid.apps[index] ?? "";
     const timed = trial?.timedAs?.[name] ?? name;
-    const shared = sharedSpeed(guide.slug, name);
+    const shared = sharedSpeed(guide.slug, name, review?.id);
     const from = shared && sourceSpeed(shared.source, name);
     const result = shared ? from?.result : speeds[participants.indexOf(timed)];
     const sourceNote = shared?.replacesSourceNote ? undefined : from?.note;
@@ -438,7 +463,9 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
     return {
       ...(result &&
         shared?.note && {
-          performanceHref: alternativesPath + shared.source + "/#performance",
+          performanceHref:
+            (shared as { href?: string }).href ??
+            alternativesPath + shared.source + "/#performance",
         }),
       performance: result?.score ?? null,
       ...(result?.range && { performanceRange: result.range }),

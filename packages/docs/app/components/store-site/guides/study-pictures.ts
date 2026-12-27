@@ -177,6 +177,8 @@ export function reviewWindows(
       ...review,
       opensWithClip: app.length > 0 || review.opensWithClip === true,
     }) ?? opening(app.at(0)),
-    reviewOriginal(review).window ?? opening(original.at(0)),
+    review.hideOriginalGallery
+      ? undefined
+      : (reviewOriginal(review).window ?? opening(original.at(0))),
   ];
 }

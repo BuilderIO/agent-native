@@ -52,21 +52,21 @@ export const drawdb: AppGuide = {
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "Keep a copy of your original DBML until the returned design has been checked.",
+        "Keep your original DBML. The grade counts only published designs that made it back intact after a column rename.",
       columns: ["Result", "What to expect"],
       rows: [
         {
           app: "Published DBML design, round trip",
           cells: [
             { status: "partial", text: "2 of 16 complete" },
-            "Only two exports were complete. The problems below can overlap. 10 of the 16 didn’t open in drawDB. We renamed a column in the other 6. **Three of those exports wouldn’t reopen** in drawDB or dbdiagram.io, and one lost its named composite key definitions. In two exports, an index still used the old column name.",
+            "Ten designs didn’t open. Of the six we edited, **three exports wouldn’t reopen** in drawDB or dbdiagram.io. One lost its named composite key definitions and two kept the old column name in an index. Some exports had several problems.",
           ],
         },
         {
           app: "Published DBML design, opening only",
           cells: [
             { status: "partial", text: "7 of 10 opened with every table" },
-            "ChartDB opened 4 of the same 10 designs with all tables intact. Both editors dropped one table from a 56-table design, and drawDB refused two other files.",
+            "In a separate opening test, drawDB dropped one table from a 56-table design and refused two other files.",
           ],
         },
         {
