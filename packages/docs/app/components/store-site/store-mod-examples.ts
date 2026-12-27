@@ -318,7 +318,7 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
   "vscode-peel-stack": {
     heading: "Go through a branch one commit at a time", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "Open your project folder and enter main..HEAD. Each commit becomes a layer. Click one to see its own changes, including lines that a later commit replaced.",
+      "In your project folder, run Git: Peel the Stack on main..HEAD to turn each commit along first-parent history into a layer, then click any commit to inspect it on its own.",
   },
   "squoosh-crop-freely": {
     intro:

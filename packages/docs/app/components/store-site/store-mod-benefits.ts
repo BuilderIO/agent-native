@@ -889,9 +889,9 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "Send a research tab away until tomorrow morning and **have it back in its workspace when you are ready for it**.",
     points: [
-      "Choose Tomorrow 9 AM, Next week, or a custom date and time, and the tab leaves your workspace until it is due.",
+      "Choose Later today, Tomorrow 9 AM, Next week, or a custom date and time.",
       "If you need the page sooner, find it in the snoozed list and choose Wake now.",
-      "An overdue tab reopens when Zen next starts, restoring its workspace session when it can. Save form entries before snoozing, and remember only an active, unpinned web page can be snoozed, to a time in the future.",
+      "Works on an active, unpinned web page for any future time.",
     ],
     howTo:
       "Open Snooze tabs on the page you want to revisit and pick when it should come back.",
