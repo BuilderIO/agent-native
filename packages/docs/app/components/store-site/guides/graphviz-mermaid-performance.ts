@@ -1,6 +1,5 @@
 import type { Trial } from "../store-fieldwork";
 
-// i18n-raw-literal-disable-file: Guide copy is published in English only.
 const openTask = "Open a flowchart with 300 nodes and 450 connections";
 const editTask = "Change one label in a 300-node flowchart";
 const replaceTask = "Replace the flowchart text with a second 300-node graph";

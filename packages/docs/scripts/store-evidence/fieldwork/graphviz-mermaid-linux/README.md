@@ -27,12 +27,12 @@ Scoring: median per job over three rounds; ratio = median / (fastest median + 10
 
 ## Raw times (ms, rounds 1-3)
 
-| Job | Graphviz Online | Mermaid Live Editor |
-|---|---|---|
-| Open | 1919, 1933, 1974 | 682, 681, 680 |
-| Change one label | 3248, 3208, 3182 | 466, 470, 466 |
-| Replace whole text | 4418, 4467, 4530 | 177, 170, 176 |
-| Export PNG | 304, 304, 304 | 311, 311, 311 |
+| Job                | Graphviz Online  | Mermaid Live Editor |
+| ------------------ | ---------------- | ------------------- |
+| Open               | 1919, 1933, 1974 | 682, 681, 680       |
+| Change one label   | 3248, 3208, 3182 | 466, 470, 466       |
+| Replace whole text | 4418, 4467, 4530 | 177, 170, 176       |
+| Export PNG         | 304, 304, 304    | 311, 311, 311       |
 
 Medians: Graphviz 1933 / 3208 / 4467 / 304. Mermaid 681 / 466 / 176 / 311. Spread per job and app: at most 3.98%, all others 2.85% or less. No job spread over 15%.
 
