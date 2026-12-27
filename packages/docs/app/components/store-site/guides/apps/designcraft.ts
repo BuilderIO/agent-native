@@ -33,7 +33,7 @@ export const designcraft: AppGuide = {
     bad: [
       "**Imported text can disappear.** We lost headings when fonts were missing, and DesignCraft skips endnotes without warning.",
       "**Unreliable InDesign handoffs.** Only 5 of 16 layouts came back to InDesign intact.",
-      "**Check gradients before printing.** One user saw gray or brown bands in blue gradients in a PDF/X-1a file.",
+      "**Blue gradients can band in PDF/X-1a.** One user reported gray or brown bands in blue gradients exported to PDF/X-1a.",
     ],
   },
   hideOriginalGallery: true,
@@ -52,7 +52,7 @@ export const designcraft: AppGuide = {
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "For an editable handoff, send a sample with a PDF so your colleague can see exactly how the pages should look.",
+        "**Only 5 of 16 returned IDML layouts matched in InDesign**, and none of the nine with linked pictures passed.",
       columns: ["Result", "What to expect"],
       rows: [
         {
@@ -112,7 +112,7 @@ export const designcraft: AppGuide = {
         },
         {
           text: [
-            "An article can still run out of room at the end of the last frame. Check the last sentence after a big edit, especially when the page count is fixed.",
+            "An article can still run out of room at the end of the last frame when the page count is fixed, cutting off the ending.",
           ],
         },
       ],
@@ -132,17 +132,17 @@ export const designcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "**Expect to repair missing text.** DesignCraft’s separate import tool can open .indd files, but every one we tried lost text.",
+            "**Imported .indd files lost text.** DesignCraft’s separate import tool opened all four we tried, and every one dropped text.",
           ],
         },
         {
           text: [
-            "Missing fonts cause widespread text overflow, and frames can still cut off text even when the original fonts and pictures are installed.",
+            "Missing fonts can cause widespread text overflow, and frames can still cut off text even when the original fonts and pictures are installed.",
           ],
         },
         {
           text: [
-            "Save a PDF before you give up access to InDesign so you can check each page. Keep a separate copy of any endnotes, which DesignCraft drops without warning.",
+            "DesignCraft also drops endnotes without warning, and it can’t save back to .indd.",
           ],
         },
         {
@@ -185,7 +185,7 @@ export const designcraft: AppGuide = {
         },
         {
           text: [
-            "Check the fit after changing a style. A bigger headline may leave less room for the picture or the opening paragraph.",
+            "A larger headline style can push text out of its frame or leave less room beside a picture.",
           ],
         },
       ],
@@ -202,7 +202,7 @@ export const designcraft: AppGuide = {
         },
         {
           text: [
-            "If you have the separate desktop app, try a few addresses first. It lists CSV import, but we haven’t verified that it completes a mailing.",
+            "DesignCraft’s separate desktop app lists CSV import, though we haven’t verified that it completes a mailing.",
           ],
         },
       ],
@@ -214,12 +214,12 @@ export const designcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes, but ask the printer which PDF standard they accept.** You need to choose PDF/X-1a or PDF/X-4 yourself, even with the Commercial Printing preset.",
+            "**Yes, though you have to select PDF/X-1a or PDF/X-4 yourself.** The Commercial Printing preset doesn’t pick a PDF/X standard automatically.",
           ],
         },
         {
           text: [
-            "A placed PDF or a layout with RGB colors can fail the PDF/X-4 check. If you use PDF/X-1a, order a proof first, especially for skies or other smooth gradients.",
+            "A placed PDF or RGB colors in the layout can fail the PDF/X-4 check. PDF/X-1a converts RGB automatically, though a user reported gray or brown bands in blue gradients.",
           ],
         },
       ],
@@ -245,7 +245,7 @@ export const designcraft: AppGuide = {
     "see-each-ink-before-printing":
       "Both apps let you preview one ink at a time, including spot colors.",
     "epub-books":
-      "Both apps export EPUB. In DesignCraft, both chapters appeared in the contents once we marked headings as h1, enabled Split Document and split by export tags. In DesignCraft, fixed pages become pictures, so check the reading order separately.",
+      "Both apps export EPUB. In DesignCraft, both chapters appeared in the contents once we marked headings as h1, enabled Split Document and split by export tags. In DesignCraft, fixed pages export as pictures rather than live text.",
     "contents-indexes-and-multi-file-books":
       "DesignCraft can join chapters into a book and make one table of contents. It can’t build one index across the book.",
     "personalized-copies-from-a-spreadsheet":
@@ -253,11 +253,11 @@ export const designcraft: AppGuide = {
     "indesign-plug-ins-and-scripts":
       "DesignCraft supports its own scripts and AI assistants. InDesign plug-ins and scripts won’t run there.",
     "open-and-save-idml":
-      "Both apps exchange layouts through IDML. Keep a separate copy of your endnotes because DesignCraft drops them on import.",
+      "Both apps exchange layouts through IDML, though DesignCraft drops endnotes on import without warning.",
     "text-that-flows-from-frame-to-frame":
       "Both apps carry text across linked frames. Link them by hand in DesignCraft to avoid extra pages.",
     "pdf-x-files-for-printers":
-      "DesignCraft can flag RGB colors in PDF/X-4 files. Check gradients on a printed proof before ordering a full run.",
+      "DesignCraft can flag RGB colors in PDF/X-4 files, and a user reported banding in blue gradients with PDF/X-1a.",
   },
   questions: [
     [
@@ -274,13 +274,13 @@ export const designcraft: AppGuide = {
     ],
     [
       "Is DesignCraft ready for paid print work?",
-      "**DesignCraft is still in pre-alpha.** Start with a small job and check a printed proof before you commit to a full run.",
+      "**DesignCraft is still in pre-alpha.** Only 5 of 16 IDML handoffs came back intact, RGB colors can fail PDF/X-4 checks, and PDF/X-1a has a reported gradient-banding bug.",
       "What DesignCraft still lacks",
       "https://github.com/storytold/designcraft/blob/main/docs/gaps.md",
     ],
     [
       "Can I open my old layouts in DesignCraft after I cancel InDesign?",
-      "**Save PDF copies before you cancel** so you can spot missing text or changed line breaks. The separate import tool can read .indd files without InDesign installed, but we haven’t tried opening them in the app available here.",
+      "**Every .indd file we imported lost text**, and DesignCraft drops endnotes without warning. Its separate import tool reads .indd without InDesign installed, though we haven’t tried .indd import in the version available here.",
       "The open report about endnotes",
       "https://github.com/storytold/designcraft/issues/3941",
     ],
@@ -292,7 +292,7 @@ export const designcraft: AppGuide = {
     ],
     [
       "Does DesignCraft save my work reliably?",
-      "**Save manually and reopen a copy before you commit to a long project.** The app available here loses unsaved edits, and one user reported a long document that opened but wouldn’t save.",
+      "**Unsaved edits are lost in the app available here**, and one user reported a long document that opened but wouldn’t save.",
       "The open report about saving",
       "https://github.com/storytold/designcraft/issues/3211",
     ],
