@@ -266,7 +266,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "Turn separate scans of the fronts and backs into **one PDF in reading order**.",
     points: [
-      "If the backs came out last page first, the default setting reverses them for you.",
+      "Reverse backs is on by default. Turn it off if the backs already run from first to last.",
       "Check the alternating thumbnails before combining. Extra pages from the longer stack go at the end.",
     ],
     howTo:
