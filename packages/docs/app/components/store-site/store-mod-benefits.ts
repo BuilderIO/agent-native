@@ -1444,14 +1444,14 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "openpencil-simulate-colorblindness": {
     intro:
-      "**Preview your design as it appears with different color vision**, so color-only distinctions become visible before you ship.",
+      "Use four color vision simulations to **spot colors that may be hard to tell apart**.",
     points: [
-      "You preview your design under Protanopia, Deuteranopia, Tritanopia or Achromatopsia, so red and green lines that merge into similar olive and brown shades stand out before you ship.",
-      "You can switch between vision types and choose Normal to bring the colors back.",
-      "The preview changes only how the canvas looks, so fills, strokes, swatches and exports stay untouched.",
+      "Choose Protanopia, Deuteranopia, Tritanopia or Achromatopsia.",
+      "The preview applies only to the current document while it’s open.",
+      "Only the canvas view changes. Fills, strokes, swatches and exports keep their original colors.",
     ],
     howTo:
-      "Choose View → Color vision and pick a vision type. Choose Normal to restore the original view.",
+      "Choose View → Color vision and pick a simulation. Choose Normal to restore the original view.",
   },
   "openpencil-spacing-guides": {
     intro:
@@ -2043,22 +2043,18 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "**Zoom in on each click in a screen recording**, so viewers can see what you’re pointing at.",
     points: [
-      "You see the numbered click path before you apply it. The zooms stay as Scale and Position keyframes you can edit in Motion, and one undo removes them all.",
-      "Paste CSV rows as seconds,x,y with the header optional, with x and y from 0 to 1 starting at the top left. Use up to 500 clicks at least 0.1 seconds apart.",
-      "The clip must be the only selected video clip on an unlocked track, with Motion enabled, Uniform Scale on, and no existing Scale or Position keyframes.",
-      "Choose a zoom from 110% to 250%, then select Add keyframes.",
+      "Preview the numbered click path before applying. Each zoom becomes editable Scale and Position keyframes in Motion, and one undo removes them all.",
+      "Takes a pasted CSV of click times and frame coordinates, and leaves clips with existing Scale or Position keyframes untouched.",
     ],
     howTo:
-      "Select one unlocked video clip, choose Zoom clicks in the Timeline panel menu, paste the CSV and select Add keyframes, or press Escape to cancel.",
+      "Select one unlocked video clip, open Zoom clicks in the Timeline panel menu, paste your click CSV, pick a zoom level and select Add keyframes (or Escape to cancel).",
   },
   "effectcraft-find-gaps": {
     intro:
       "**Find stretches where nothing is on screen**, before you render. Select one to jump to its first frame.",
     points: [
-      "Each result in the work area shows the frame range and how many frames are empty.",
-      "The check follows layer timing plus enabled and solo switches only. It does not inspect pixels or opacity, so a fully transparent layer still counts as covering its frames.",
-      "Guide, adjustment and environment layers do not count as visual coverage.",
-      "No edits are made, and Escape restores the original playhead position.",
+      "Each result in the work area shows the frame range and how many frames are empty, without changing your composition.",
+      "Checks layer timing plus enabled and solo switches only (not pixels or opacity), and ignores guide, adjustment and environment layers.",
     ],
     howTo:
       "Right-click the work area bar in the timeline and choose Find gaps, then step through results with Previous and Next. Press Escape to return to your original playhead position.",
