@@ -523,8 +523,8 @@
     },
     "openingOnly": true,
     "notes": {
-      "AFFiNE": "We put ten published Markdown files in a ZIP ourselves, following the layout of a Notion export. AFFiNE 0.27.4 on Linux imported all ten pages with the expected titles and text previews. We didn’t export them from Notion or send them back.",
-      "AppFlowy": "On a Mac without an account, we selected ten Markdown pages together from one public Notion export of the Blendle employee handbook. AppFlowy 0.15.3 opened all ten. We matched each title and sampled the beginning and end of each page’s text. File IDs appeared in the titles. We didn’t test a ZIP or a whole workspace."
+      "AFFiNE": "10 of 10 published Markdown pages opened in a ZIP with their titles and text previews intact. Opening only: files weren’t exported from Notion or sent back.",
+      "AppFlowy": "10 of 10 Markdown pages from one public Notion export opened with expected titles and text (file IDs appeared in the titles). Opening only: we didn’t test a ZIP or a whole workspace."
     }
   },
   "apple-notes": {
@@ -637,7 +637,7 @@
     },
     "notes": {
       "FreeCAD": "Tested with built-in importers only, without the add-on that requires the paid CAD Exchanger app.",
-      "SolidCraft": "Tested with built-in importers only, without the Dutchman workshop plugin."
+      "SolidCraft": "Tested with built-in importers only, without the Dutchman workshop plugin (which partly converted one part in a separate check)."
     }
   },
   "dropbox": {
