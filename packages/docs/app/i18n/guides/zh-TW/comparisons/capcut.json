@@ -918,7 +918,7 @@
     },
     "cmp:capcut:trial.pgn": {
       "h": "89b7c9c448f6",
-      "t": "CapCut 從主畫面開啟專案，並在這段時間內建構其編輯器。FilmCraft、Shotcut 和 Kdenlive 已經有一個空白編輯器開啟著。Concat 也從主畫面開始，在專案開啟時才建構其編輯器。若不計開啟工作的時間，CapCut 會得到 B。在 FilmCraft 和 Concat 加入之前，CapCut 曾經得到 A，因為評分是將每個應用程式與每項工作中最快的應用程式進行比較。Shotcut 開啟專案的時間包括它的「開啟中」訊息，該訊息在專案出現後還會停留數秒。若沒有那則訊息，Shotcut 會得到 45.1，而不是 23.9，但仍是 D。匯入決定了 Concat 的等級。它的「已匯入 11 個檔案」通知在片段出現後又停留了約 5 秒，若沒有這段等待，Concat 會得到 A，而不是 C。Scrub copies 保持開啟時（這是預設值），匯入可能花更久。FilmCraft 的 B 來自 Concat 比它更快開啟專案：0.11 秒比 0.29 秒，而在 Concat 加入之前 FilmCraft 曾得到 A。Concat 的視窗比我們在其他編輯器中觀察的區域更小，但我們沒有測量這帶來多少幫助。FilmCraft 的速度等級適用於 Mac 應用程式。「取得」安裝的是網頁版，所以感受可能不同。"
+      "t": "CapCut 從主畫面開啟專案，並在這段時間內建構其編輯器。FilmCraft、Shotcut 和 Kdenlive 已經有一個空白編輯器開啟著。Concat 也從主畫面開始，在專案開啟時才建構其編輯器。若不計開啟工作的時間，CapCut 會得到 B。在 FilmCraft 和 Concat 加入之前，CapCut 曾經得到 A，因為評分是將每個應用程式與每項工作中最快的應用程式進行比較。Shotcut 開啟專案的時間包括它的「開啟中」訊息，該訊息在專案出現後還會停留數秒。若沒有那則訊息，Shotcut 會得到 45.1，而不是 23.9，但仍是 D。匯入決定了 Concat 的等級。它的「已匯入 11 個檔案」通知在片段出現後又停留了約 5 秒，若沒有這段等待，Concat 會得到 A，而不是 C。Scrub copies 保持開啟時（這是預設值），匯入可能花更久。FilmCraft 的 B 來自 Concat 比它更快開啟專案：0.11 秒比 0.29 秒，而在 Concat 加入之前 FilmCraft 曾得到 A。Concat 的視窗比我們在其他編輯器中觀察的區域更小，但我們沒有測量這帶來多少幫助。FilmCraft 的速度等級適用於 Mac 應用程式。「Get」安裝的是網頁版，所以感受可能不同。"
     },
     "cmp:capcut:trial.gn[CapCut]": {
       "h": "8b8a41534929",
@@ -930,7 +930,7 @@
     },
     "cmp:capcut:trial.gn[FilmCraft]": {
       "h": "0586ab07a424",
-      "t": "FilmCraft 的速度等級適用於 Mac 應用程式。「取得」安裝的是網頁版，所以感受可能不同。FilmCraft 的 B 來自 Concat 比它更快開啟專案：0.11 秒比 0.29 秒，而在 Concat 加入之前 FilmCraft 曾得到 A。Concat 的視窗比我們在其他編輯器中觀察的區域更小，但我們沒有測量這帶來多少幫助。"
+      "t": "FilmCraft 的速度等級適用於 Mac 應用程式。「Get」安裝的是網頁版，所以感受可能不同。FilmCraft 的 B 來自 Concat 比它更快開啟專案：0.11 秒比 0.29 秒，而在 Concat 加入之前 FilmCraft 曾得到 A。Concat 的視窗比我們在其他編輯器中觀察的區域更小，但我們沒有測量這帶來多少幫助。"
     },
     "cmp:capcut:qa[0][0]": {
       "h": "4fcf0d417f3d",
