@@ -61,6 +61,7 @@ export const concat: AppGuide = {
       credit: [works.fjords, works.macleod],
     },
   ],
+  hideOriginalGallery: true,
   headline: "What’s it like to cut a short in Concat?",
   body: "**If you edit in CapCut on a computer, the layout will feel familiar.** The media, text and captions tabs, the preview and the timeline share one window, with a color each for captions, sound and video.\n\nSelect a sound and its volume and fades appear beside the picture. Hide that panel when you want to judge how easy a caption is to read.",
   result:

@@ -32,7 +32,16 @@ export const gridcraft: AppGuide = {
       "**Keep team workbooks in Excel.** GridCraft can’t run Excel macros, refresh Power Query or let two people type in one file.",
     ],
   },
-  slides: [clipSlide(gridcraftFill)],
+  originalLead: "/store-preview/guides/gridcraft/formula-excel.webp",
+  slides: [
+    {
+      src: "/store-preview/guides/gridcraft/formula-gridcraft.webp",
+      alt: "XLOOKUP finds the $95 price of a monitor arm in GridCraft for Mac.",
+      width: 2000,
+      height: 780,
+    },
+    clipSlide(gridcraftFill),
+  ],
   headline: "Will GridCraft feel familiar after Excel?",
   body: "**Excel users will recognize the ribbon, formula bar and sheet tabs.** Files stay on your computer, with no Copilot or OneDrive.",
   result:

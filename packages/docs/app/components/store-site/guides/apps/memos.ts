@@ -17,6 +17,7 @@ export const memos: AppGuide = {
     "Write short notes with checklists, pictures and several tags, and keep them on a machine you run.",
   slides: [],
   originalLead: "/store-preview/guides/apple-notes/notes-checklist-photo.webp",
+  hideOriginalGallery: true,
   verdict: {
     intro:
       "Running your own notes feed puts you in charge of **keeping every note available and backed up**. Your Apple Notes archive won’t import automatically either, and shared checklists behave differently.",

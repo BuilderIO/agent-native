@@ -34,6 +34,7 @@ export const cadcraft: AppGuide = {
     height: 900,
     alt: "Our sample plate in CADCraft with the left circle selected and Properties showing a radius of 49 and a diameter of 98",
   },
+  hideOriginalGallery: true,
   slides: [clipSlide(cadcraftPlan), clipSlide(cadcraftMenu)],
   headline: "How much of my AutoCAD drafting routine carries over?",
   body: "**You can still type commands and draw at full size.** You can organize a plan in layers too, but the app you get here needs DXF files instead of DWGs.",

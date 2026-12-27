@@ -29,14 +29,14 @@ export const pdfcraft: AppGuide = {
     alt: "Travel guide pages in PdfCraft, with tools on the left and one page selected among thumbnails in the middle",
   },
   slides: [
-    clipSlide(pdfcraftRotate),
-    clipSlide(pdfcraftPageJump),
-    clipSlide(pdfcraftOcr),
     {
       src: "/store-preview/guides/pdfcraft-review/document-pdfcraft.webp",
       alt: "NASA’s Earth at Night open in PdfCraft, with a list of tools on the left, two-page spreads in the middle and bookmarks on the right",
       credit: works.earthAtNight,
     },
+    clipSlide(pdfcraftRotate),
+    clipSlide(pdfcraftPageJump),
+    clipSlide(pdfcraftOcr),
     {
       src: "/store-preview/guides/pdfcraft-review/organize-pdfcraft.webp",
       alt: "Page thumbnails in PdfCraft for Mac with a page about Mount Etna selected.",

@@ -21,6 +21,7 @@ export const comfyui: AppGuide = {
     height: 1800,
     alt: "ComfyUI’s resize step beside the smaller butterfly photo",
   },
+  hideOriginalGallery: true,
   slides: [
     {
       src: "/store-preview/apps/comfyui-butterfly-2.webp",

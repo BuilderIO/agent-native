@@ -377,8 +377,8 @@
       "t": "**他们几乎不用费心操心这件事。**"
     },
     "rev:brave:rep:fb[0].miss": {
-      "h": "b948cf04d165",
-      "t": "**广告和打扰更少。**一位用户因为启动画面上的广告离开了。另一位用户遇到更多验证，确认自己是真人。"
+      "h": "dae81dbae291",
+      "t": "**更少广告和干扰。** 有人因为启动画面上的广告而离开。也有人在它变慢后转用了 Firefox。"
     },
     "rev:brave:rep:fb[0].q[0].text": {
       "h": "897ae0565cdf",
@@ -435,6 +435,26 @@
     "rev:brave:rep:fb[1].q[2].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News，2026"
+    },
+    "rev:brave:note:translate": {
+      "h": "dba28ca62172",
+      "t": "Chrome 和 Brave 无需安装扩展程序，就能翻译整个网页。"
+    },
+    "rev:brave:note:profiles": {
+      "h": "ee3d1aa1ffdb",
+      "t": "Chrome 会为每个个人资料分别保存书签、密码和扩展程序。Brave 也一样。"
+    },
+    "rev:brave:note:tab-groups": {
+      "h": "f6a48833acc5",
+      "t": "Chrome 和 Brave 称之为标签页组。"
+    },
+    "rev:brave:note:reading-list": {
+      "h": "24dd67cf4e2a",
+      "t": "Chrome 和 Brave 都有单独的阅读列表，可保存稍后阅读的网页。"
+    },
+    "rev:brave:note:private-windows": {
+      "h": "48a667389124",
+      "t": "Brave：可选用 Tor 窗口。"
     },
     "rev:brave:note:chrome-web-store-extensions": {
       "h": "5a26d8657cfa",

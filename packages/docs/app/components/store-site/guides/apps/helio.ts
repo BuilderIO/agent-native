@@ -39,6 +39,7 @@ export const helio: AppGuide = {
       "**Check your instruments before you commit.** One musician reported that the VST version of the Vital synth crashed Helio.",
     ],
   },
+  hideOriginalGallery: true,
   headline: "How different is Helio from Ableton Live?",
   body: "**Expect a different way of working.** Every part shares one large note grid, each in its own color, so you can see how a melody moves against the bass.\n\nUse another app to record audio, mix tracks or launch clips on stage.",
   result:

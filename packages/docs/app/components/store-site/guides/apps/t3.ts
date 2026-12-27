@@ -37,6 +37,7 @@ export const t3: AppGuide = {
   },
   slides: [],
   originalLead: "/store-preview/guides/conductor/conductor-workspace.webp",
+  hideOriginalGallery: true,
   headline: "How does T3 Code look next to Conductor?",
   body: "**T3 Code puts the conversation first.** You can bring up changed files, a terminal or a browser as needed. Conductor gives each task a workspace with the changes and pull request beside the chat.",
   result:

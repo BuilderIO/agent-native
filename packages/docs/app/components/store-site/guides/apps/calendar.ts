@@ -34,6 +34,7 @@ export const calendar: AppGuide = {
   slides: [],
   originalLead:
     "/store-preview/guides/google-calendar-alternatives/google-calendar-booking-setup-by-google.webp",
+  hideOriginalGallery: true,
   headline: "What does Agent-Native Calendar look like?",
   body: "The weekly grid uses colored blocks much like Google Calendar. **The overlap panel below comes from Conflict Preview, and the suggested times at the top come from Focus Blocks**, both optional mods.",
   result:

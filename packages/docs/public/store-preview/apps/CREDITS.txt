@@ -3197,3 +3197,7 @@ guides/dbdiagram-io/typing-drawdb-clip.webp
 guides/graphviz-review/circle-graphviz-clip.mp4
 guides/graphviz-review/circle-graphviz-clip.webp
   Recorded in the GraphvizOnline Airlines demo (Postgres Professional, MIT) for the Graphviz review page. We captured it frame by frame and sped it up. The poster is the clip's first frame. The poster is 2880x1800 and best.dot was rebuilt from the still.
+
+Stills of VectorCraft Pathfinder cut, captured by us on Dec 26, 2026.
+  /store-preview/guides/illustrator/vectorcraft-logo-before.webp, vectorcraft-logo-after.webp
+  Captured in VectorCraft 0.25.3 (MIT or Apache-2.0, web edition) using our original Summit mountain logo drawing.
