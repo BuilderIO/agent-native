@@ -764,14 +764,6 @@
       "h": "f83d298e6751",
       "t": "غير مُقيّم"
     },
-    "gr:alternatives/powerpoint:DeckCraft:User feedback.s": {
-      "h": "2a72e78bc7cd",
-      "t": "تحققنا من أقل من 10 آراء مباشرة حول إعداد العروض التقديمية في DeckCraft، لذلك لم نقيّم آراء المستخدمين."
-    },
-    "gr:alternatives/powerpoint:DeckCraft:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "تقارير قليلة جدًا"
-    },
     "gr:alternatives/powerpoint:Google Slides:Compatibility.s": {
       "h": "4f4bec59348b",
       "t": "لم نفتح ملفات PowerPoint في Google Slides، الذي يتطلب حساب Google."
@@ -795,14 +787,6 @@
     "gr:alternatives/powerpoint:Microsoft PowerPoint:Performance.st": {
       "h": "f83d298e6751",
       "t": "غير مُقيّم"
-    },
-    "gr:alternatives/powerpoint:Open Slide:User feedback.s": {
-      "h": "7c0d7290a270",
-      "t": "تحققنا من أقل من 10 آراء مباشرة حول محرر العروض التقديمية Open Slide، لذلك لم نقيّم آراء المستخدمين."
-    },
-    "gr:alternatives/powerpoint:Open Slide:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "تقارير قليلة جدًا"
     },
     "cmp:powerpoint:speed[DeckCraft]": {
       "h": "284ae50d4fd7",

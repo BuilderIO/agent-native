@@ -205,8 +205,8 @@
       "t": "**Você pode trocar de modelo quando atinge o limite do plano.** Um desenvolvedor faz isso para continuar trabalhando, ou escolhe um modelo conforme a tarefa."
     },
     "rev:opencode:story:models.b[1].img[0].alt": {
-      "h": "a2ed153d654a",
-      "t": "Caixa de mensagem do OpenCode, mostrando Claude Opus 5.5 como modelo atual"
+      "h": "1f64134fbde6",
+      "t": "Seletor de modelo do OpenCode aberto, listando modelos locais Ollama ao lado de modelos hospedados OpenCode Free"
     },
     "rev:opencode:story:models.b[2].t[0]": {
       "h": "ff9461c7ba5d",

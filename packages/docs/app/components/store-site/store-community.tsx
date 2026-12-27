@@ -13,6 +13,7 @@ import {
   type Reports,
 } from "./store-community-data";
 import { Grade } from "./store-grade";
+import { feedbackSample } from "./store-grade-labels";
 import { Highlights } from "./store-highlights";
 
 const colors = ["bg-emerald-300", "bg-amber-200", "bg-rose-300"];
@@ -113,9 +114,12 @@ function useReportSources(reports: Reports | undefined) {
       onClick={() => setOpen(!open)}
       className="flex min-h-7 cursor-pointer items-center gap-1 text-xs whitespace-nowrap text-[var(--b-text-secondary)] tabular-nums hover:text-[var(--b-text-primary)]"
     >
-      {t(total === 1 ? "feedback.reportsCountOne" : "feedback.reportsCount", {
-        total,
-      })}
+      {total < reportsNeeded
+        ? t(
+            total === 1 ? "feedback.reportsCountOne" : "feedback.reportsCount",
+            { total },
+          )
+        : feedbackSample(total, t)}
       <IconChevronDown
         size={14}
         aria-hidden

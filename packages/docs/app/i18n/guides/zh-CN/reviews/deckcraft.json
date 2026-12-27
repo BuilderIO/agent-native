@@ -472,14 +472,6 @@
       "h": "f83d298e6751",
       "t": "未评分"
     },
-    "gr:reviews/deckcraft:DeckCraft:User feedback.s": {
-      "h": "2a72e78bc7cd",
-      "t": "我们核实到的亲身评价少于 10 条，且都与使用 DeckCraft 制作演示文稿有关，因此尚未对用户反馈评分。"
-    },
-    "gr:reviews/deckcraft:DeckCraft:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "报告太少"
-    },
     "gr:reviews/deckcraft:Microsoft PowerPoint:Performance.s": {
       "h": "1f2aaa9cc3aa",
       "t": "我们尚未对 PowerPoint 的速度评分。在一次试用中，三个任务里有两个完成得太快，无法可靠计时。"

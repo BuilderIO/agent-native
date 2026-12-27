@@ -58,6 +58,7 @@ export type Trial = {
   timesOnly?: readonly string[];
   /** Apps timed in a session of their own, so their rounds have their own numbers. */
   ownSession?: readonly string[];
+  plannedRounds?: 7;
   runs: {
     app: string;
     tasks: {
@@ -327,7 +328,7 @@ const sortedRounds = (entry: Measurement) =>
  * say which round it’s from. This looks at every recorded task before we choose
  * the ones that count, so a mistake can’t make a task disappear. We never guess.
  */
-function checkRounds({ runs, ownSession = [] }: Trial) {
+function checkRounds({ runs, ownSession = [], plannedRounds }: Trial) {
   if (new Set(runs.map(({ app }) => app)).size !== runs.length)
     throw new Error("An app is listed twice");
   const tasks = new Set(
@@ -352,8 +353,14 @@ function checkRounds({ runs, ownSession = [] }: Trial) {
             ? "Missing round numbers"
             : new Set(together.map(sortedRounds)).size > 1
               ? "Apps ran different rounds"
-              : !series.every(({ ms }) => ms.length >= 3 && ms.length <= 6)
-                ? "Needs three to six rounds"
+              : !series.every(({ ms }) =>
+                    plannedRounds
+                      ? ms.length === plannedRounds
+                      : ms.length >= 3 && ms.length <= 6,
+                  )
+                ? plannedRounds
+                  ? "Needs all seven planned rounds"
+                  : "Needs three to six rounds"
                 : !same(({ actions = 1 }) => actions)
                   ? "Apps repeated a task a different number of times"
                   : new Set(secondLong(series)).size > 1

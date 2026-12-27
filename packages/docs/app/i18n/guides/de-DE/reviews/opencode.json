@@ -205,8 +205,8 @@
       "t": "**Du kannst Modelle wechseln, wenn du ein Planlimit erreichst.** Ein Entwickler tut das, um weiterarbeiten zu können, oder wählt ein Modell passend zur Aufgabe."
     },
     "rev:opencode:story:models.b[1].img[0].alt": {
-      "h": "a2ed153d654a",
-      "t": "Das Nachrichtenfeld von OpenCode mit Claude Opus 5.5 als aktuellem Modell"
+      "h": "1f64134fbde6",
+      "t": "OpenCodes Modell-Auswahl ist geöffnet und führt lokale Ollama-Modelle neben gehosteten OpenCode Free-Modellen auf"
     },
     "rev:opencode:story:models.b[2].t[0]": {
       "h": "ff9461c7ba5d",

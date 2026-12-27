@@ -412,14 +412,6 @@
       "h": "51e3a01219f2",
       "t": "Não testado"
     },
-    "gr:reviews/posthog:Amplitude:User feedback.s": {
-      "h": "addbaad9f29b",
-      "t": "Não conseguimos verificar as 10 opiniões diretas sobre o Amplitude necessárias para dar uma nota de feedback dos usuários."
-    },
-    "gr:reviews/posthog:Amplitude:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "Poucos relatos"
-    },
     "rev:posthog:note:event-charts": {
       "h": "367b8654bfad",
       "t": "O Amplitude e o PostHog mostram em gráficos a frequência de um evento ao longo do tempo e permitem detalhar os dados por uma propriedade. O plano gratuito do Amplitude salva até dez gráficos."

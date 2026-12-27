@@ -744,14 +744,6 @@
       "h": "51e3a01219f2",
       "t": "لم يُختبر"
     },
-    "gr:alternatives/claude-code:Codex CLI:User feedback.s": {
-      "h": "bb7ca856d981",
-      "t": "لم نتحقق من آراء 10 مستخدمين على الأقل، وهو العدد المطلوب لتقييم آراء المستخدمين حول Codex CLI."
-    },
-    "gr:alternatives/claude-code:Codex CLI:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "تقارير قليلة جدًا"
-    },
     "alt:claude-code:app:opencode.rev.clip.alt": {
       "h": "472092ce1934",
       "t": "تطبيق OpenCode لسطح المكتب ومشروع عبّارة مختلق مفتوح فيه. كتابة @src في مربع الرسالة تفتح منتقيًا يعرض مجلد src وملفين مختلقين من ملفات TypeScript."

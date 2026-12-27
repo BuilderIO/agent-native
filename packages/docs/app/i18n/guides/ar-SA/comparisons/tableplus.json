@@ -936,14 +936,6 @@
       "h": "51e3a01219f2",
       "t": "لم يتم اختباره بعد"
     },
-    "gr:alternatives/tableplus:DbGate:User feedback.s": {
-      "h": "832c29386b4a",
-      "t": "لم نتحقق من 10 آراء مباشرة مطلوبة لتقييم آراء المستخدمين حول DbGate."
-    },
-    "gr:alternatives/tableplus:DbGate:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "تقارير قليلة جدًا"
-    },
     "alt:tableplus:app:dbeaver.slides[0].clip.alt": {
       "h": "303db7330aa7",
       "t": "جدول عبّارات افتراضي في DBeaver. يُبقي استعلام الصفوف التي تحتوي على 3 دراجات أو أكثر في العمود bikes_left. ويُظهر استعلام ثانٍ جميع العبّارات."

@@ -173,8 +173,8 @@
       "t": "**T3 Code는 기존 사본에서 시작하므로** 두 에이전트가 같은 파일을 수정할 수 있습니다. 두 번째 에이전트에게 보내기 전에 메시지 입력창 아래에서 New worktree를 선택하거나, 프로젝트의 기본 설정으로 지정하세요."
     },
     "rev:t3:story:copies.b[2].img[0].alt": {
-      "h": "bae63eefa147",
-      "t": "T3 Code의 메시지 입력창. 아래 왼쪽에는 Current checkout, 오른쪽에는 브랜치와 Full access가 표시되어 있습니다."
+      "h": "78e54a997079",
+      "t": "T3 Code의 체크아웃 선택기가 메시지 상자 아래에 열려 있으며 Current checkout과 New worktree를 보여줍니다"
     },
     "rev:t3:story:copies.b[3].t[0]": {
       "h": "609e667eaa69",

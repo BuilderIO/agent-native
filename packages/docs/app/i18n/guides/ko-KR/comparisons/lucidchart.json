@@ -992,14 +992,6 @@
       "h": "51e3a01219f2",
       "t": "테스트하지 않음"
     },
-    "gr:alternatives/lucidchart:drawDB:User feedback.s": {
-      "h": "e32377c60c4a",
-      "t": "drawDB의 사용자 피드백 등급을 산정하는 데 필요한 직접 작성된 의견 10개를 아직 확인하지 못했습니다."
-    },
-    "gr:alternatives/lucidchart:drawDB:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "보고가 너무 적음"
-    },
     "cmp:lucidchart:speed[Excalidraw]": {
       "h": "ab4a110e76b5",
       "t": "Excalidraw의 속도 등급은 tldraw와의 좌석 배치도 테스트에서 나왔습니다. 두 편집기 모두 차트당 좌석 수 3,240석인 자체 테스트 페이지에서 오프라인으로 실행했습니다. 그 테스트에는 Lucidchart가 포함되지 않았습니다."

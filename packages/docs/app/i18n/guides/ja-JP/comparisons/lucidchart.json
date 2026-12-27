@@ -992,14 +992,6 @@
       "h": "51e3a01219f2",
       "t": "未テスト"
     },
-    "gr:alternatives/lucidchart:drawDB:User feedback.s": {
-      "h": "e32377c60c4a",
-      "t": "drawDB のユーザー評価を採点するために必要な、実際の意見10件をまだ確認できていません。"
-    },
-    "gr:alternatives/lucidchart:drawDB:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "報告が少なすぎます"
-    },
     "cmp:lucidchart:speed[Excalidraw]": {
       "h": "ab4a110e76b5",
       "t": "Excalidraw の速度評価は、tldraw との座席表テストで得たものです。どちらのエディターも、チャートごとに 3,240 席を含む自社テストページ上でオフラインで実行されました。Lucidchart はそのテストには含まれていません。"

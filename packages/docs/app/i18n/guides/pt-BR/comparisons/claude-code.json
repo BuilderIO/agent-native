@@ -744,14 +744,6 @@
       "h": "51e3a01219f2",
       "t": "Não testado"
     },
-    "gr:alternatives/claude-code:Codex CLI:User feedback.s": {
-      "h": "bb7ca856d981",
-      "t": "Não verificamos as 10 opiniões de primeira mão necessárias para avaliar o feedback dos usuários do Codex CLI."
-    },
-    "gr:alternatives/claude-code:Codex CLI:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "Poucos relatos"
-    },
     "alt:claude-code:app:opencode.rev.clip.alt": {
       "h": "472092ce1934",
       "t": "App desktop do OpenCode com um projeto inventado de balsa aberto. Digitar @src na caixa de mensagens abre um seletor que lista a pasta src e dois arquivos TypeScript inventados."

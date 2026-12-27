@@ -1,3 +1,4 @@
+import enUS from "../../i18n/en-US";
 import type { guideScores } from "../../lib/store-report.server";
 import type { benchmarkFeedback, FeedbackGap } from "./store-community-data";
 import {
@@ -761,7 +762,15 @@ export const fileSample = ({
 };
 
 export function gradeSample({ value, fileResult, count }: GradeValue) {
-  if (count) return count + (count === 1 ? " report" : " reports");
+  if (count != null) {
+    const labels = enUS.feedback;
+    if (count < 3)
+      return [labels.noPublic, labels.onlyOne, labels.onlyTwo][count];
+    return (
+      labels.reportsCount.replace("{{total}}", String(count)) +
+      (count < 10 ? " · " + labels.smallSample : "")
+    );
+  }
   if (value != null && fileResult?.total) return fileSample(fileResult);
   return undefined;
 }
@@ -791,7 +800,13 @@ export function gradeCoverage(products: ProductGrades[]) {
         item.applies !== false &&
         !(label === "Compatibility" && compared && item.original),
     );
-    return applies && (items.some(hasGrade) || alwaysShown.includes(label));
+    return (
+      applies &&
+      (items.some(hasGrade) ||
+        (label === "User feedback" &&
+          items.some((item) => item.count != null)) ||
+        alwaysShown.includes(label))
+    );
   });
   const notes = [
     ...products.flatMap(({ cells }) =>
@@ -880,7 +895,9 @@ export function gradeText(
 export function gradesMarkdown(product: ProductGrades, shown: boolean[]) {
   const { pending, name = "" } = product;
   return everyGrade(product).flatMap((item, i) => {
-    const sample = item.fileResult && gradeSample(item);
+    const sample =
+      (item.fileResult || (item.count && item.value != null)) &&
+      gradeSample(item);
     const reason =
       item.sourceNote ??
       item.standard ??

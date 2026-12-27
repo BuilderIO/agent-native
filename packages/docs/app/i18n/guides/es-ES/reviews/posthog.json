@@ -412,14 +412,6 @@
       "h": "51e3a01219f2",
       "t": "Sin probar"
     },
-    "gr:reviews/posthog:Amplitude:User feedback.s": {
-      "h": "addbaad9f29b",
-      "t": "No pudimos verificar las 10 opiniones de primera mano sobre Amplitude necesarias para calificar las opiniones de los usuarios."
-    },
-    "gr:reviews/posthog:Amplitude:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "Muy pocas opiniones"
-    },
     "rev:posthog:note:event-charts": {
       "h": "367b8654bfad",
       "t": "Amplitude y PostHog muestran en gráficos la frecuencia de un evento a lo largo del tiempo y permiten desglosarla por una propiedad. El plan gratuito de Amplitude permite guardar hasta diez gráficos."

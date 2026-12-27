@@ -173,8 +173,8 @@
       "t": "**T3 Code 会在您已有的副本中开始工作**，因此两个代理可能会修改相同的文件。发送第二个任务前，请在消息框下方选择 New worktree；也可以将其设为该项目的默认选项。"
     },
     "rev:t3:story:copies.b[2].img[0].alt": {
-      "h": "bae63eefa147",
-      "t": "T3 Code 的消息框，下方左侧显示 Current checkout，右侧显示分支和 Full access"
+      "h": "78e54a997079",
+      "t": "T3 Code 的检出选择器在消息框下方打开，显示 Current checkout 和 New worktree"
     },
     "rev:t3:story:copies.b[3].t[0]": {
       "h": "609e667eaa69",

@@ -728,14 +728,6 @@
       "h": "00ce8159e51f",
       "t": "OmniGraffle Standard और Pro में सब कुछ"
     },
-    "gr:alternatives/omnigraffle:Graphviz Online:User feedback.s": {
-      "h": "e78565bbc1b0",
-      "t": "हमें Graphviz Online के बारे में 3 प्रत्यक्ष रिपोर्टें मिलीं। ग्रेड के लिए 10 चाहिए।"
-    },
-    "gr:alternatives/omnigraffle:Graphviz Online:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "रिपोर्ट बहुत कम हैं"
-    },
     "gr:alternatives/omnigraffle:OmniGraffle:Performance.s": {
       "h": "f2a817bed0cf",
       "t": "Graphviz Online टेक्स्ट से डायग्राम का लेआउट बनाता है, जबकि विज़ुअल एडिटर में शेप रखे जाते हैं, इसलिए लेबल बदलने के लिए अलग तरह से काम करना पड़ता है।"

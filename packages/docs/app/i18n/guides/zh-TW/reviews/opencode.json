@@ -205,8 +205,8 @@
       "t": "**遇到方案上限時，你可以切換模型。** 一位開發者這樣做是為了繼續工作，或選擇適合該項工作的模型。"
     },
     "rev:opencode:story:models.b[1].img[0].alt": {
-      "h": "a2ed153d654a",
-      "t": "OpenCode 的訊息框，顯示目前使用的模型為 Claude Opus 5.5"
+      "h": "1f64134fbde6",
+      "t": "OpenCode 的模型選擇器已開啟，本機 Ollama 模型與代管的 OpenCode Free 模型並列顯示。"
     },
     "rev:opencode:story:models.b[2].t[0]": {
       "h": "ff9461c7ba5d",

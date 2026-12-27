@@ -992,14 +992,6 @@
       "h": "51e3a01219f2",
       "t": "जाँच नहीं की"
     },
-    "gr:alternatives/lucidchart:drawDB:User feedback.s": {
-      "h": "e32377c60c4a",
-      "t": "drawDB के लिए उपयोगकर्ता प्रतिक्रिया को ग्रेड देने हेतु ज़रूरी 10 प्रत्यक्ष राय हमने अभी सत्यापित नहीं की हैं।"
-    },
-    "gr:alternatives/lucidchart:drawDB:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "रिपोर्ट बहुत कम हैं"
-    },
     "cmp:lucidchart:speed[Excalidraw]": {
       "h": "ab4a110e76b5",
       "t": "Excalidraw का गति ग्रेड tldraw के साथ हमारे सीटिंग-चार्ट परीक्षण से आता है। दोनों संपादक हमारे अपने परीक्षण पृष्ठों पर ऑफ़लाइन चले, जिनमें प्रति चार्ट 3,240 सीटें थीं। Lucidchart उस परीक्षण में शामिल नहीं था।"

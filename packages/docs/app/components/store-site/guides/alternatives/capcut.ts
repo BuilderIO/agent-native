@@ -511,7 +511,7 @@ export const capcutAlternatives: AlternativesGuide = {
         },
       ],
       caption:
-        "Concat kept both cuts in each of our four simple CapCut projects. It warned about missing audio in the three we made without audio tracks. We couldn’t find 10 published projects with their original media, so this import has no grade. We didn’t test encrypted projects.",
+        "Concat kept both cuts in each of our four simple CapCut projects. It warned about missing audio in the three we made without audio tracks. We couldn’t find 10 published projects with their original media. Four projects are too few for a grade. We didn’t test encrypted projects.",
     },
     body: "**CapCut’s desktop SRT export can leave out text overlays and some imported captions.** Choose SRT at export where it’s offered for automatic captions.\n\n**CapCut’s music license restricts reuse outside CapCut and TikTok.** Standard Sounds are limited to personal, noncommercial use, and Commercial Sounds need separate permission for other platforms, including YouTube.",
     evidence: {

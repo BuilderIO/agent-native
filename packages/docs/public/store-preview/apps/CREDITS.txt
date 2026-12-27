@@ -2955,7 +2955,7 @@ zen-clip.mp4
 zen-clip.webp
 zen-clip-640.webp
 zen-clip-960.webp
-  Recorded in Zen Browser 1.27.1b (MPL-2.0) on macOS, showing a made-up page. We trimmed static pauses.
+  Recorded in Zen Browser 1.28b (MPL-2.0) on macOS scrolling an invented article about street trees to its temperature chart figure and back. We cropped the toolbar and trimmed the ends.
 
 notecraft-clip.mp4
 notecraft-clip.webp

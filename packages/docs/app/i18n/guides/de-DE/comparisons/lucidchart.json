@@ -992,14 +992,6 @@
       "h": "51e3a01219f2",
       "t": "Nicht getestet"
     },
-    "gr:alternatives/lucidchart:drawDB:User feedback.s": {
-      "h": "e32377c60c4a",
-      "t": "Wir haben die 10 Erfahrungsberichte aus erster Hand, die für die Bewertung des Nutzer-Feedbacks zu drawDB erforderlich sind, noch nicht überprüft."
-    },
-    "gr:alternatives/lucidchart:drawDB:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "Zu wenige Berichte"
-    },
     "cmp:lucidchart:speed[Excalidraw]": {
       "h": "ab4a110e76b5",
       "t": "Die Geschwindigkeitsnote von Excalidraw stammt aus unserem Sitzplan-Test mit tldraw. Beide Editoren liefen offline auf unseren eigenen Testseiten mit jeweils 3.240 Plätzen pro Diagramm. Lucidchart war in diesem Test nicht dabei."

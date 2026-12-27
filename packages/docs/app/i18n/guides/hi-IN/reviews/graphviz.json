@@ -544,14 +544,6 @@
       "h": "6f24b2e49e8a",
       "t": "वायरफ़्रेम और ऐप डिज़ाइन के लिए"
     },
-    "gr:reviews/graphviz:Graphviz Online:User feedback.s": {
-      "h": "e78565bbc1b0",
-      "t": "हमने Graphviz Online के बारे में 3 प्रथम-हस्त रिपोर्ट पाईं। ग्रेड के लिए 10 चाहिए।"
-    },
-    "gr:reviews/graphviz:Graphviz Online:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "बहुत कम रिपोर्ट"
-    },
     "gr:reviews/graphviz:OmniGraffle:Performance.s": {
       "h": "f2a817bed0cf",
       "t": "Graphviz Online टेक्स्ट से डायग्राम का लेआउट बनाता है, जबकि विज़ुअल एडिटर में आकृतियाँ रखी जाती हैं। इसलिए किसी लेबल को बदलने का तरीका अलग होता है।"

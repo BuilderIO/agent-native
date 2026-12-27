@@ -416,14 +416,6 @@
       "h": "f83d298e6751",
       "t": "未评分"
     },
-    "gr:reviews/openslide:Open Slide:User feedback.s": {
-      "h": "7c0d7290a270",
-      "t": "我们核实到的关于 Open Slide 演示文稿编辑器的第一手评价少于 10 条，因此尚未对用户反馈评分。"
-    },
-    "gr:reviews/openslide:Open Slide:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "报告太少"
-    },
     "rev:openslide:note:pictures-and-charts": {
       "h": "01968992bd0f",
       "t": "在 Mac 版 PowerPoint 中，我们添加了一张图片和一个图表，图表会在数据变化时更新。Open Slide 的终端版本可以添加图片，但 Agent-Native 版本关闭了图片插入功能。图表需要编写代码。"

@@ -344,14 +344,6 @@
       "h": "6cd49c0652e4",
       "t": "まだテストできません"
     },
-    "gr:reviews/mailcraft:MailCraft:User feedback.s": {
-      "h": "35611fa40088",
-      "t": "MailCraft のメールアプリについて、実際に使った人の意見を10件未満しか確認できなかったため、ユーザーからの評価は採点していません。"
-    },
-    "gr:reviews/mailcraft:MailCraft:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "報告が少なすぎます"
-    },
     "gr:reviews/mailcraft:Microsoft Outlook:Compatibility.s": {
       "h": "fe143b860de8",
       "t": "他の人が作成した Outlook の下書きで、使用許可を得たものが10件ないため、テストしていません。"

@@ -764,14 +764,6 @@
       "h": "f83d298e6751",
       "t": "ग्रेड नहीं दिया गया"
     },
-    "gr:alternatives/powerpoint:DeckCraft:User feedback.s": {
-      "h": "2a72e78bc7cd",
-      "t": "DeckCraft में प्रस्तुतियाँ बनाने के बारे में हमें 10 से कम प्रत्यक्ष राय मिलीं, इसलिए हमने उपयोगकर्ता प्रतिक्रिया का ग्रेड नहीं दिया।"
-    },
-    "gr:alternatives/powerpoint:DeckCraft:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "बहुत कम रिपोर्टें"
-    },
     "gr:alternatives/powerpoint:Google Slides:Compatibility.s": {
       "h": "4f4bec59348b",
       "t": "हमने PowerPoint फ़ाइलें Google Slides में नहीं खोलीं। इसके लिए Google खाता चाहिए।"
@@ -795,14 +787,6 @@
     "gr:alternatives/powerpoint:Microsoft PowerPoint:Performance.st": {
       "h": "f83d298e6751",
       "t": "ग्रेड नहीं दिया गया"
-    },
-    "gr:alternatives/powerpoint:Open Slide:User feedback.s": {
-      "h": "7c0d7290a270",
-      "t": "Open Slide प्रेज़ेंटेशन एडिटर के बारे में हमें 10 से कम प्रत्यक्ष राय मिलीं, इसलिए हमने उपयोगकर्ता प्रतिक्रिया का ग्रेड नहीं दिया।"
-    },
-    "gr:alternatives/powerpoint:Open Slide:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "बहुत कम रिपोर्टें"
     },
     "cmp:powerpoint:speed[DeckCraft]": {
       "h": "284ae50d4fd7",

@@ -412,14 +412,6 @@
       "h": "51e3a01219f2",
       "t": "테스트하지 않음"
     },
-    "gr:reviews/posthog:Amplitude:User feedback.s": {
-      "h": "addbaad9f29b",
-      "t": "사용자 피드백 등급을 매기는 데 필요한 Amplitude 실사용 의견 10건을 확인하지 못했습니다."
-    },
-    "gr:reviews/posthog:Amplitude:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "의견이 너무 적음"
-    },
     "rev:posthog:note:event-charts": {
       "h": "367b8654bfad",
       "t": "Amplitude와 PostHog는 시간에 따른 이벤트 발생 횟수를 그래프로 보여 주고 속성별로 나눠 볼 수 있습니다. Amplitude 무료 플랜에서는 그래프를 최대 열 개까지 저장할 수 있습니다."

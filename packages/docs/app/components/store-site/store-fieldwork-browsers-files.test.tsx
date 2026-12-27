@@ -289,11 +289,18 @@ it("keeps composer scores separate from opening saved chats", () => {
   expect(pair[0]?.score).toBeCloseTo(41.8456, 3);
   expect(pair[1]?.score).toBeCloseTo(82.3913, 3);
   const table = speedScores(
-    ["ChatGPT", "Open WebUI", "Jan"],
+    ["ChatGPT", "Open WebUI", "Jan", "Gemini"],
     data.trial,
     data.additionalTrials,
   );
   expect(table[0]?.score).toBeCloseTo(41.8456, 3);
   expect(table[1]?.score).toBeCloseTo(85.5, 1);
   expect(table[2]?.score).toBeCloseTo(23.6, 1);
+  const gemini = data.additionalTrials?.find((t) => t.plannedRounds === 7);
+  assert(gemini);
+  expect(table[3]?.score).toBeCloseTo(42.9, 1);
+  expect(speedScores(["Gemini", "Open WebUI"], gemini)[1]?.score).toBeCloseTo(
+    53.8,
+    1,
+  );
 });

@@ -416,14 +416,6 @@
       "h": "f83d298e6751",
       "t": "Sem nota"
     },
-    "gr:reviews/openslide:Open Slide:User feedback.s": {
-      "h": "7c0d7290a270",
-      "t": "Verificamos menos de 10 opiniões em primeira mão sobre o editor de apresentações Open Slide, por isso não atribuímos nota ao feedback dos usuários."
-    },
-    "gr:reviews/openslide:Open Slide:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "Poucos relatos"
-    },
     "rev:openslide:note:pictures-and-charts": {
       "h": "01968992bd0f",
       "t": "No PowerPoint para Mac, adicionamos uma imagem e um gráfico que se atualizou quando os números mudaram. A versão de terminal do Open Slide pode adicionar imagens, mas a inserção de imagens está desativada na versão Agent-Native. Os gráficos exigem código."

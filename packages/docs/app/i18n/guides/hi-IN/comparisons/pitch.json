@@ -720,22 +720,6 @@
       "h": "f83d298e6751",
       "t": "ग्रेड नहीं दिया गया"
     },
-    "gr:alternatives/pitch:DeckCraft:User feedback.s": {
-      "h": "2a72e78bc7cd",
-      "t": "DeckCraft में प्रस्तुतियाँ बनाने के बारे में हमें 10 से कम प्रत्यक्ष अनुभव वाले लोगों की राय मिली, इसलिए हमने उपयोगकर्ता प्रतिक्रिया को ग्रेड नहीं दिया।"
-    },
-    "gr:alternatives/pitch:DeckCraft:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "बहुत कम रिपोर्टें"
-    },
-    "gr:alternatives/pitch:Open Slide:User feedback.s": {
-      "h": "7c0d7290a270",
-      "t": "Open Slide के प्रस्तुति संपादक के बारे में हमें 10 से कम प्रत्यक्ष अनुभव वाले लोगों की राय मिली, इसलिए हमने उपयोगकर्ता प्रतिक्रिया को ग्रेड नहीं दिया।"
-    },
-    "gr:alternatives/pitch:Open Slide:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "बहुत कम रिपोर्टें"
-    },
     "gr:alternatives/pitch:Pitch:Compatibility.s": {
       "h": "356de4bff5ad",
       "t": "हमने इसका परीक्षण नहीं किया है, क्योंकि जिस PowerPoint एक्सपोर्ट की हमें ज़रूरत होगी वह भुगतान Pitch योजना का हिस्सा है।"
@@ -743,14 +727,6 @@
     "gr:alternatives/pitch:Pitch:Compatibility.st": {
       "h": "6cd49c0652e4",
       "t": "अभी परीक्षण नहीं हो सकता"
-    },
-    "gr:alternatives/pitch:Pitch:User feedback.s": {
-      "h": "6574cb8737c4",
-      "t": "Pitch प्रस्तुति ऐप के बारे में हमें 10 से कम प्रत्यक्ष अनुभव वाले लोगों की राय मिली, इसलिए हमने उपयोगकर्ता प्रतिक्रिया को ग्रेड नहीं दिया।"
-    },
-    "gr:alternatives/pitch:Pitch:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "बहुत कम रिपोर्टें"
     },
     "alt:pitch:app:deckcraft.rev.q[2].text": {
       "h": "3bcb447be743",

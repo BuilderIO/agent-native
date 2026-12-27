@@ -796,14 +796,6 @@
       "h": "6cd49c0652e4",
       "t": "目前無法測試"
     },
-    "gr:alternatives/google-sheets:Univer Sheets:User feedback.s": {
-      "h": "ced0289ac6a9",
-      "t": "我們核實的 Univer 試算表編輯器第一手意見少於 10 則，因此尚未評定使用者回饋。"
-    },
-    "gr:alternatives/google-sheets:Univer Sheets:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "回饋太少"
-    },
     "cmp:google-sheets:link[3]": {
       "h": "618c6229acd1",
       "t": "Univer Sheets：凍結選取範圍指令"

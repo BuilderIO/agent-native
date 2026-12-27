@@ -33,7 +33,7 @@ const copy = {
   credits: "Credits",
   license: "License",
   feedback:
-    "A grade needs at least 10 firsthand reports. Small samples are less certain. The bar shows how those reports break down. Bug trackers, support forums and reviews of phone apps outside this comparison don’t count.",
+    "The bar shows how those reports break down. Bug trackers, support forums and reviews of phone apps outside this comparison don’t count.",
 };
 
 const section =
@@ -514,6 +514,8 @@ export function HowWeGrade({
           />
         </summary>
         <div className="grid gap-4 pb-6 text-[var(--b-text-secondary)]">
+          <p className={text}>{t("feedback.gradeRule")}</p>
+          <p className={text}>{t("feedback.fileRule")}</p>
           {english && (
             <>
               <p className={text}>{weightsText()}</p>

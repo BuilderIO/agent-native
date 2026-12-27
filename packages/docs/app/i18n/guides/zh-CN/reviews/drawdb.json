@@ -468,14 +468,6 @@
       "h": "df51fd741ffd",
       "t": "我们制作的虚构 books 表格，在 Get 安装的 drawDB 版本中打开了 note 列设置，Default 字段为空"
     },
-    "gr:reviews/drawdb:dbdiagram.io:User feedback.s": {
-      "h": "e9d0108681fc",
-      "t": "我们尚未核实对 dbdiagram.io 的 10 条第一手评价，因此无法为其用户反馈评分。"
-    },
-    "gr:reviews/drawdb:dbdiagram.io:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "评价数量太少"
-    },
     "gr:reviews/drawdb:drawDB:Compatibility.s": {
       "h": "b2a68d0fc18e",
       "t": "由于 SQL 是由脚本根据我们自己应用中的设计生成的，因此无法给出等级。"
@@ -483,14 +475,6 @@
     "gr:reviews/drawdb:drawDB:Compatibility.st": {
       "h": "f83d298e6751",
       "t": "未评分"
-    },
-    "gr:reviews/drawdb:drawDB:User feedback.s": {
-      "h": "e32377c60c4a",
-      "t": "我们尚未核实对 drawDB 的 10 条第一手评价，因此无法为其用户反馈评分。"
-    },
-    "gr:reviews/drawdb:drawDB:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "评价数量太少"
     },
     "rev:drawdb:note:type-to-draw": {
       "h": "60fba2f191f4",

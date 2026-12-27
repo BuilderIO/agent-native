@@ -468,14 +468,6 @@
       "h": "df51fd741ffd",
       "t": "drawDB के उस वर्शन में हमारी बनाई छोटी काल्पनिक books टेबल, जिसे Get इंस्टॉल करता है। note कॉलम की सेटिंग खुली है और Default फ़ील्ड खाली है"
     },
-    "gr:reviews/drawdb:dbdiagram.io:User feedback.s": {
-      "h": "e9d0108681fc",
-      "t": "हमने dbdiagram.io पर उपयोगकर्ता प्रतिक्रिया को ग्रेड देने के लिए ज़रूरी 10 प्रत्यक्ष राय की पुष्टि नहीं की है।"
-    },
-    "gr:reviews/drawdb:dbdiagram.io:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "रिपोर्टें कम हैं"
-    },
     "gr:reviews/drawdb:drawDB:Compatibility.s": {
       "h": "b2a68d0fc18e",
       "t": "हम ग्रेड नहीं दे सकते, क्योंकि एक स्क्रिप्ट ने हमारे अपने ऐप्स के डिज़ाइन से SQL बनाया था।"
@@ -483,14 +475,6 @@
     "gr:reviews/drawdb:drawDB:Compatibility.st": {
       "h": "f83d298e6751",
       "t": "ग्रेड नहीं दिया"
-    },
-    "gr:reviews/drawdb:drawDB:User feedback.s": {
-      "h": "e32377c60c4a",
-      "t": "हमने drawDB पर उपयोगकर्ता प्रतिक्रिया को ग्रेड देने के लिए ज़रूरी 10 प्रत्यक्ष राय की पुष्टि नहीं की है।"
-    },
-    "gr:reviews/drawdb:drawDB:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "रिपोर्टें कम हैं"
     },
     "rev:drawdb:note:type-to-draw": {
       "h": "60fba2f191f4",

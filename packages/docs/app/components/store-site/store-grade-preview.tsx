@@ -27,6 +27,7 @@ import {
   columnTextKeys,
   gradeTextCopy,
   gradeSampleLabel,
+  feedbackSample,
 } from "./store-grade-labels";
 import type { GradedProduct } from "./store-grade-table";
 import { Mark } from "./store-photo-report";
@@ -64,7 +65,7 @@ const copy = {
   month: "This count includes automated changes to public code. ",
   half: "Partial support or a mod counts as half.",
   share:
-    "A grade needs 10 firsthand reports. Small samples are less certain. Mixed reports count half.",
+    "A grade needs 3 firsthand reports. Fewer than 10 is a small sample. Mixed reports count half.",
   noFeatures: "We haven’t checked enough of {{app}}’s features to grade them.",
   noFiles: "{{app}} has no file grade.",
   untested:
@@ -642,6 +643,7 @@ function OverallPanel({
                 standard,
                 reason,
                 sample,
+                count,
                 fileResult,
                 hiddenPerformance,
               },
@@ -673,6 +675,11 @@ function OverallPanel({
                       field={label}
                       reference={standard && referenceApp}
                     />
+                  )}
+                  {label === "User feedback" && count != null && (
+                    <span className="block text-xs">
+                      {feedbackSample(count, t)}
+                    </span>
                   )}
                   {label === "Compatibility" && sample && (
                     <span className="block text-xs">
@@ -772,7 +779,7 @@ export function gradePanels({
                     .replace("{{total}}", String(compatibility.total)),
                   tested && copy.tested.replace("{{format}}", tested),
                   compatibility.detail,
-                  "A grade needs 10 published files with clear results. Small samples are less certain.",
+                  "A grade needs 10 files with clear results. Small samples are less certain.",
                 ]
                   .filter(Boolean)
                   .join(" ")
@@ -872,10 +879,12 @@ export function gradePanels({
 
 /** Every grade for one app in a row, or three to a row on a phone. */
 export function PreviewGrades(props: Parameters<typeof gradePanels>[0]) {
+  const t = useT();
   const { shown } = gradeCoverage(props.products);
-  const graded = gradePanels(props).filter(({ label, value }) =>
+  const graded = gradePanels(props).filter(({ label, value, count }) =>
     value === null
-      ? props.product.ungraded && label === "Overall"
+      ? (label === "User feedback" && count != null) ||
+        (props.product.ungraded && label === "Overall")
       : shown[gradeColumns.findIndex((grade) => grade === label)],
   );
   if (!graded.length) return null;
@@ -890,7 +899,17 @@ export function PreviewGrades(props: Parameters<typeof gradePanels>[0]) {
         }
       >
         {graded.map(
-          ({ label, value, standard, reason, sample, href, go, panel }) => (
+          ({
+            label,
+            value,
+            standard,
+            reason,
+            sample,
+            count,
+            href,
+            go,
+            panel,
+          }) => (
             <GradeLink
               key={label}
               name={props.product.name}
@@ -916,7 +935,13 @@ export function PreviewGrades(props: Parameters<typeof gradePanels>[0]) {
                   />
                 )}
               </span>
-              {sample && <span className="sr-only"> {sample}</span>}
+              {label === "User feedback" && count != null ? (
+                <span className={"block max-w-32 text-xs " + muted}>
+                  {feedbackSample(count, t)}
+                </span>
+              ) : (
+                sample && <span className="sr-only"> {sample}</span>
+              )}
             </GradeLink>
           ),
         )}

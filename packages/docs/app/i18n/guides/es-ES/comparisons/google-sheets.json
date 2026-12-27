@@ -796,14 +796,6 @@
       "h": "6cd49c0652e4",
       "t": "Aún no se puede probar"
     },
-    "gr:alternatives/google-sheets:Univer Sheets:User feedback.s": {
-      "h": "ced0289ac6a9",
-      "t": "Verificamos menos de 10 opiniones de primera mano sobre el editor de hojas de cálculo de Univer, así que no hemos puntuado las opiniones de los usuarios."
-    },
-    "gr:alternatives/google-sheets:Univer Sheets:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "Muy pocas opiniones"
-    },
     "cmp:google-sheets:link[3]": {
       "h": "618c6229acd1",
       "t": "Univer Sheets: comando para congelar la selección"

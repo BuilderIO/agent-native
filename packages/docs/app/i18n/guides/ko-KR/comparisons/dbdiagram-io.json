@@ -672,14 +672,6 @@
       "h": "e0ca338739e9",
       "t": "계정 없이 drawDB 사용해 보기"
     },
-    "gr:alternatives/dbdiagram-io:dbdiagram.io:User feedback.s": {
-      "h": "e9d0108681fc",
-      "t": "dbdiagram.io의 사용자 피드백 등급을 산정하는 데 필요한 실제 사용자의 의견 10건을 확인하지 못했습니다."
-    },
-    "gr:alternatives/dbdiagram-io:dbdiagram.io:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "보고서가 너무 적음"
-    },
     "gr:alternatives/dbdiagram-io:drawDB:Compatibility.s": {
       "h": "b2a68d0fc18e",
       "t": "저희 자체 앱 디자인의 SQL을 스크립트로 생성했기 때문에 글자 등급을 줄 수 없습니다."
@@ -687,22 +679,6 @@
     "gr:alternatives/dbdiagram-io:drawDB:Compatibility.st": {
       "h": "f83d298e6751",
       "t": "등급 없음"
-    },
-    "gr:alternatives/dbdiagram-io:drawDB:User feedback.s": {
-      "h": "e32377c60c4a",
-      "t": "drawDB의 사용자 피드백 등급을 산정하는 데 필요한 실제 사용자의 의견 10건을 확인하지 못했습니다."
-    },
-    "gr:alternatives/dbdiagram-io:drawDB:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "보고서가 너무 적음"
-    },
-    "gr:alternatives/dbdiagram-io:ChartDB:User feedback.s": {
-      "h": "fea25d852e59",
-      "t": "ChartDB의 사용자 피드백 등급을 산정하는 데 필요한 실제 사용자의 의견 10건을 확인하지 못했습니다."
-    },
-    "gr:alternatives/dbdiagram-io:ChartDB:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "보고서가 너무 적음"
     },
     "orig:dbdiagram-io:win.alt": {
       "h": "1f6d9d62d313",

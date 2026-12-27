@@ -720,22 +720,6 @@
       "h": "f83d298e6751",
       "t": "غير مُقيّم"
     },
-    "gr:alternatives/pitch:DeckCraft:User feedback.s": {
-      "h": "2a72e78bc7cd",
-      "t": "تحققنا من أقل من 10 آراء مباشرة عن إنشاء العروض التقديمية في DeckCraft، لذلك لم نقيّم آراء المستخدمين."
-    },
-    "gr:alternatives/pitch:DeckCraft:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "تقارير قليلة جدًا"
-    },
-    "gr:alternatives/pitch:Open Slide:User feedback.s": {
-      "h": "7c0d7290a270",
-      "t": "تحققنا من أقل من 10 آراء مباشرة عن محرر العروض التقديمية في Open Slide، لذلك لم نقيّم آراء المستخدمين."
-    },
-    "gr:alternatives/pitch:Open Slide:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "تقارير قليلة جدًا"
-    },
     "gr:alternatives/pitch:Pitch:Compatibility.s": {
       "h": "356de4bff5ad",
       "t": "لم نختبر هذا، لأن تصدير PowerPoint الذي نحتاجه جزء من خطة Pitch مدفوعة."
@@ -743,14 +727,6 @@
     "gr:alternatives/pitch:Pitch:Compatibility.st": {
       "h": "6cd49c0652e4",
       "t": "لا يمكن الاختبار بعد"
-    },
-    "gr:alternatives/pitch:Pitch:User feedback.s": {
-      "h": "6574cb8737c4",
-      "t": "تحققنا من أقل من 10 آراء مباشرة عن تطبيق العروض التقديمية Pitch، لذلك لم نقيّم آراء المستخدمين."
-    },
-    "gr:alternatives/pitch:Pitch:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "تقارير قليلة جدًا"
     },
     "alt:pitch:app:deckcraft.rev.q[2].text": {
       "h": "3bcb447be743",

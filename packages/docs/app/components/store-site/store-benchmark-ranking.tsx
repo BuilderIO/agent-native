@@ -19,6 +19,7 @@ import {
   defaults,
   doesNotApply,
   fileSample,
+  gradeSample,
   missingFileNote,
   outsideOverall,
   pendingText,
@@ -552,8 +553,8 @@ function gradeCell(r: Listed, { field, i }: (typeof everyColumn)[number]) {
     /** How many people’s reports are behind the grade, or counted so far. */
     reports: files?.total
       ? fileSample(files)
-      : field === "User feedback" && r.reports
-        ? r.reports + (r.reports === 1 ? " report" : " reports")
+      : field === "User feedback" && r.feedbackCount != null
+        ? gradeSample({ value, count: r.feedbackCount })
         : undefined,
     details: details.filter(Boolean).join(" "),
     evidence:
@@ -596,7 +597,14 @@ function NarrowGrades({ item: r, hidden }: { item: Listed; hidden: boolean }) {
                       shown(grade)
                     )}
                     {grade.reports && (
-                      <span className="sr-only"> {grade.reports}</span>
+                      <span
+                        className={
+                          grade.field === "User feedback" ? fine : "sr-only"
+                        }
+                      >
+                        {" "}
+                        {grade.reports}
+                      </span>
                     )}
                   </span>
                 ))}
@@ -781,6 +789,9 @@ function Row({
               </GradeLink>
             ) : (
               grade
+            )}
+            {field === "User feedback" && reports && (
+              <span className={"block " + fine}>{reports}</span>
             )}
           </td>
         );

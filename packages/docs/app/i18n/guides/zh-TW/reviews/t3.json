@@ -173,8 +173,8 @@
       "t": "**T3 Code 會直接在您現有的副本中開始工作**，因此兩個代理程式可能會修改到相同的檔案。在訊息框下方選擇 New worktree，再傳送給第二個代理程式；也可以將此選項設為專案的預設值。"
     },
     "rev:t3:story:copies.b[2].img[0].alt": {
-      "h": "bae63eefa147",
-      "t": "T3 Code 的訊息框，下方左側顯示 Current checkout，右側顯示分支和 Full access"
+      "h": "78e54a997079",
+      "t": "T3 Code 的 checkout 選擇器已在訊息框下方開啟，顯示 Current checkout 與 New worktree。"
     },
     "rev:t3:story:copies.b[3].t[0]": {
       "h": "609e667eaa69",

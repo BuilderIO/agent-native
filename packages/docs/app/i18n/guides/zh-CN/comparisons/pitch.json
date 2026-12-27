@@ -720,22 +720,6 @@
       "h": "f83d298e6751",
       "t": "未评分"
     },
-    "gr:alternatives/pitch:DeckCraft:User feedback.s": {
-      "h": "2a72e78bc7cd",
-      "t": "我们核实到的关于使用 DeckCraft 制作演示文稿的第一手评价不足 10 条，因此没有给用户反馈评分。"
-    },
-    "gr:alternatives/pitch:DeckCraft:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "报告太少"
-    },
-    "gr:alternatives/pitch:Open Slide:User feedback.s": {
-      "h": "7c0d7290a270",
-      "t": "我们核实到的关于 Open Slide 演示文稿编辑器的第一手评价不足 10 条，因此没有给用户反馈评分。"
-    },
-    "gr:alternatives/pitch:Open Slide:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "报告太少"
-    },
     "gr:alternatives/pitch:Pitch:Compatibility.s": {
       "h": "356de4bff5ad",
       "t": "我们没法测这个，因为测试需要的 PowerPoint 导出是付费 Pitch 套餐的一部分。"
@@ -743,14 +727,6 @@
     "gr:alternatives/pitch:Pitch:Compatibility.st": {
       "h": "6cd49c0652e4",
       "t": "还无法测试"
-    },
-    "gr:alternatives/pitch:Pitch:User feedback.s": {
-      "h": "6574cb8737c4",
-      "t": "我们核实到的关于 Pitch 演示文稿应用的第一手评价不足 10 条，因此没有给用户反馈评分。"
-    },
-    "gr:alternatives/pitch:Pitch:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "报告太少"
     },
     "alt:pitch:app:deckcraft.rev.q[2].text": {
       "h": "3bcb447be743",

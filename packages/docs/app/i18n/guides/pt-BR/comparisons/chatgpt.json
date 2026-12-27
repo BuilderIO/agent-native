@@ -704,22 +704,6 @@
       "h": "51e3a01219f2",
       "t": "Não testado"
     },
-    "gr:alternatives/chatgpt:Gemini:Performance.s": {
-      "h": "c8f8fea7ec23",
-      "t": "As respostas do Gemini vêm de modelos de IA nos servidores do Google. Por isso, uma medição de tempo avaliaria esses servidores, não o aplicativo."
-    },
-    "gr:alternatives/chatgpt:Gemini:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "Ainda não é possível testar"
-    },
-    "gr:alternatives/chatgpt:Jan:User feedback.s": {
-      "h": "cbe8195fa1c4",
-      "t": "Ainda não verificamos as 10 opiniões em primeira mão necessárias para avaliar o feedback dos usuários sobre o Jan."
-    },
-    "gr:alternatives/chatgpt:Jan:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "Relatos insuficientes"
-    },
     "orig:chatgpt:perf.summary": {
       "h": "8e3ccacf37b7",
       "t": "A velocidade mede com que rapidez você pode usar o app. Ela não mede com que rapidez as respostas da IA chegam. Cronometramos a abertura do app até poder digitar, a abertura de um chat longo salvo e a troca para outro chat longo. Usamos as mesmas conversas sintéticas em um único Mac e pegamos o tempo do meio entre três execuções. O servidor local do Open WebUI já estava em execução quando iniciamos o Chrome. Iniciar o servidor também elevou o tempo mediano de abertura dele para 5.51 segundos."
@@ -779,6 +763,26 @@
     "cmp:chatgpt:add[0].gn[Open WebUI]": {
       "h": "e3790be7770a",
       "t": "A nota do Open WebUI na tabela principal vem do teste de conversas salvas com Jan."
+    },
+    "cmp:chatgpt:add[1].scope": {
+      "h": "5c96f4389fa9",
+      "t": "Edição de rascunho · Sete rodadas em um Mac · 27 de dezembro de 2026"
+    },
+    "cmp:chatgpt:add[1].summary": {
+      "h": "b48a5e27194b",
+      "t": "O Gemini abriu um pouco mais cedo e limpou o rascunho mais rápido. O Open WebUI substituiu o rascunho em 0.46 segundos, contra 7.05 segundos no Gemini. Medimos os editores, não as respostas da IA."
+    },
+    "cmp:chatgpt:add[1].method": {
+      "h": "c048eb1b1221",
+      "t": "Usamos o Gemini sem login pela internet e o Open WebUI 0.14.3 no mesmo Mac M4 com seu servidor já em execução. Usamos o Chrome 159. O Gemini sem login cortava os rascunhos em 32,000 caracteres, então usamos o mesmo registro de 28,900 caracteres nos dois apps. Não enviamos nada. Colar levou menos de um segundo nos dois apps pela mediana dos tempos, então substituímos isso por limpar o rascunho. Os tempos de colar do Gemini variaram de 0.30 a 1.41 segundos. Como os tempos variaram, decidimos antes da quarta rodada executar sete rodadas e mantivemos todas elas. Os tempos de abertura do Gemini variaram 59.7%, a substituição variou 105.7% e a limpeza variou 23.6%. Uma substituição levou 0.35 segundos e as outras seis levaram de 6.9 a 7.8 segundos. O Google mostrou três layouts. Não sabemos por que os tempos diferiram."
+    },
+    "cmp:chatgpt:add[1].gn[Gemini]": {
+      "h": "58675313b28d",
+      "t": "Testamos o site sem login em comparação com o Open WebUI rodando no mesmo Mac. Isso mede a edição de um rascunho, não a rapidez das respostas."
+    },
+    "cmp:chatgpt:add[1].gn[Open WebUI]": {
+      "h": "f8d7268e8d24",
+      "t": "A tabela principal usa o teste separado do Open WebUI contra o Jan."
     }
   }
 }

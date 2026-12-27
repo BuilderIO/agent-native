@@ -416,14 +416,6 @@
       "h": "f83d298e6751",
       "t": "評価対象外"
     },
-    "gr:reviews/openslide:Open Slide:User feedback.s": {
-      "h": "7c0d7290a270",
-      "t": "Open Slide のプレゼンテーションエディターについて、実体験に基づく意見を10件未満しか確認できなかったため、ユーザーからの評価は採点していません。"
-    },
-    "gr:reviews/openslide:Open Slide:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "報告が少なすぎます"
-    },
     "rev:openslide:note:pictures-and-charts": {
       "h": "01968992bd0f",
       "t": "Mac 版 PowerPoint では、画像と、数値を変更すると更新されるグラフを追加しました。Open Slide のターミナル版では画像を追加できますが、Agent-Native 版では画像の挿入が無効になっています。グラフの作成にはコードが必要です。"

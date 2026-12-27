@@ -253,8 +253,8 @@
       "t": "Un vídeo terminado puede pasar de una aplicación a otra, pero no encontramos una forma de enviar una línea de tiempo editable de vuelta a CapCut."
     },
     "rev:concat:compat.table.caption": {
-      "h": "297be37047b5",
-      "t": "Esta importación no tiene nota, porque no pudimos encontrar 10 proyectos de CapCut publicados con sus medios originales. Concat abrió nuestra edición de 18 segundos y los tres proyectos de seis segundos con ambos cortes en su sitio. Mostró un aviso de audio en cada proyecto silencioso. Los clips no tenían pistas de audio. No hemos probado proyectos cifrados o complejos, grabaciones verticales de teléfono, grabaciones de cámara en 4K ni HDR."
+      "h": "325199fd8787",
+      "t": "No pudimos encontrar 10 proyectos de CapCut publicados con sus medios originales. Nuestros cuatro proyectos son demasiado pocos para una nota. Concat abrió nuestra edición de 18 segundos y los tres proyectos de seis segundos con ambos cortes en su sitio. Mostró un aviso de audio para cada proyecto silencioso. Los clips no tenían pistas de audio. No hemos probado proyectos cifrados o complejos, metraje vertical de teléfono, metraje de cámara 4K ni HDR."
     },
     "rev:concat:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -581,8 +581,8 @@
       "t": "No probado"
     },
     "gr:reviews/concat:Concat:Compatibility.s": {
-      "h": "775ed42eb7dd",
-      "t": "Concat abrió los cuatro proyectos sencillos que creamos en CapCut. Una nota necesita 10 proyectos publicados por otras personas con sus medios originales."
+      "h": "a1e58a13cb01",
+      "t": "Concat abrió los cuatro proyectos sencillos que hicimos en CapCut. No pudimos encontrar diez proyectos publicados con sus medios. Cuatro proyectos son demasiado pocos para una nota."
     },
     "gr:reviews/concat:Concat:Compatibility.st": {
       "h": "f83d298e6751",
@@ -595,14 +595,6 @@
     "gr:reviews/concat:Concat:Performance.st": {
       "h": "f83d298e6751",
       "t": "Sin calificar"
-    },
-    "gr:reviews/concat:Concat:User feedback.s": {
-      "h": "efd76d68fb17",
-      "t": "También encontramos dos testimonios recientes de primera mano, insuficientes para poner una nota."
-    },
-    "gr:reviews/concat:Concat:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "Muy pocas opiniones"
     }
   }
 }

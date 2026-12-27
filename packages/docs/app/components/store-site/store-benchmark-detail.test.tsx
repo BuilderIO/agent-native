@@ -478,8 +478,8 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
     // oracle-change: Count feedback letters separately from links to ungraded reports.
     const graded = html?.match(/ · User feedback · [A-D] · /g) ?? [];
     const editor = original === "Visual Studio Code";
-    // oracle-change: Cursor and GIMP now show their own feedback grades.
-    expect(graded).toHaveLength(editor ? 4 : 3);
+    // oracle-change: Compositor now has a letter from its three reports too.
+    expect(graded).toHaveLength(4);
     expect(new Set(panels.map((panel) => panel[1]))).toEqual(
       new Set(
         editor
@@ -489,7 +489,12 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
               "reports-code-server",
               "reports-cursor",
             ]
-          : ["reports-original", "reports-photocraft", "reports-gimp"],
+          : [
+              "reports-original",
+              "reports-photocraft",
+              "reports-gimp",
+              "reports-compositor",
+            ],
       ),
     );
     for (const panel of panels) expect(html).toContain('id="' + panel[1] + '"');

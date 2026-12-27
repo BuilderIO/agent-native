@@ -63,7 +63,7 @@ export function StoreApps() {
     (group) => group.id === params.get("category"),
   );
   const all = !category && params.get("tab") === "apps";
-  const overview = useAppShelves(!all && !category);
+  const overview = useAppShelves(!all && !category, !!category);
   function appsPath(group?: string) {
     return storePath(
       "/apps",

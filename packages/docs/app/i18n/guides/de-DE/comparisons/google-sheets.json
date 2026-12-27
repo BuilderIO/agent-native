@@ -796,14 +796,6 @@
       "h": "6cd49c0652e4",
       "t": "Noch nicht testbar"
     },
-    "gr:alternatives/google-sheets:Univer Sheets:User feedback.s": {
-      "h": "ced0289ac6a9",
-      "t": "Wir konnten weniger als 10 Erfahrungsberichte zum Tabelleneditor von Univer verifizieren und haben das Nutzer-Feedback daher nicht bewertet."
-    },
-    "gr:alternatives/google-sheets:Univer Sheets:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "Zu wenige Berichte"
-    },
     "cmp:google-sheets:link[3]": {
       "h": "618c6229acd1",
       "t": "Univer Sheets: Befehl „Auswahl einfrieren“"

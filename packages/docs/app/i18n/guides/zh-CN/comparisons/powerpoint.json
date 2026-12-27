@@ -764,14 +764,6 @@
       "h": "f83d298e6751",
       "t": "未评分"
     },
-    "gr:alternatives/powerpoint:DeckCraft:User feedback.s": {
-      "h": "2a72e78bc7cd",
-      "t": "我们核实到的亲自使用 DeckCraft 制作演示文稿的评价不足 10 条，因此没有给用户反馈评分。"
-    },
-    "gr:alternatives/powerpoint:DeckCraft:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "报告太少"
-    },
     "gr:alternatives/powerpoint:Google Slides:Compatibility.s": {
       "h": "4f4bec59348b",
       "t": "我们没有在 Google Slides 中打开这些 PowerPoint 文件，因为它需要 Google 账号。"
@@ -795,14 +787,6 @@
     "gr:alternatives/powerpoint:Microsoft PowerPoint:Performance.st": {
       "h": "f83d298e6751",
       "t": "未评分"
-    },
-    "gr:alternatives/powerpoint:Open Slide:User feedback.s": {
-      "h": "7c0d7290a270",
-      "t": "我们核实到的亲自使用 Open Slide 演示文稿编辑器的评价不足 10 条，因此没有给用户反馈评分。"
-    },
-    "gr:alternatives/powerpoint:Open Slide:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "报告太少"
     },
     "cmp:powerpoint:speed[DeckCraft]": {
       "h": "284ae50d4fd7",

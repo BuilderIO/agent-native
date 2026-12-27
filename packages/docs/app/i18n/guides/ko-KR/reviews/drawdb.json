@@ -468,14 +468,6 @@
       "h": "df51fd741ffd",
       "t": "drawDB 버전의 Get 설치에서 사용한 가상 books 테이블입니다. note 열 설정을 열어 두었고 Default 필드는 비어 있습니다"
     },
-    "gr:reviews/drawdb:dbdiagram.io:User feedback.s": {
-      "h": "e9d0108681fc",
-      "t": "dbdiagram.io의 사용자 피드백 등급 산정에 필요한 직접 사용 의견 10건을 확인하지 못했습니다."
-    },
-    "gr:reviews/drawdb:dbdiagram.io:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "보고가 너무 적음"
-    },
     "gr:reviews/drawdb:drawDB:Compatibility.s": {
       "h": "b2a68d0fc18e",
       "t": "SQL은 자체 앱의 설계에서 스크립트로 생성했기 때문에 등급을 매길 수 없습니다."
@@ -483,14 +475,6 @@
     "gr:reviews/drawdb:drawDB:Compatibility.st": {
       "h": "f83d298e6751",
       "t": "등급 없음"
-    },
-    "gr:reviews/drawdb:drawDB:User feedback.s": {
-      "h": "e32377c60c4a",
-      "t": "drawDB의 사용자 피드백 등급 산정에 필요한 직접 사용 의견 10건을 확인하지 못했습니다."
-    },
-    "gr:reviews/drawdb:drawDB:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "보고가 너무 적음"
     },
     "rev:drawdb:note:type-to-draw": {
       "h": "60fba2f191f4",

@@ -348,14 +348,6 @@
       "h": "6cd49c0652e4",
       "t": "لا يمكن اختباره بعد"
     },
-    "gr:reviews/open-webui:Gemini:Performance.s": {
-      "h": "c8f8fea7ec23",
-      "t": "تأتي إجابات Gemini من نماذج ذكاء اصطناعي على خوادم Google، لذا فإن قياس الوقت سيعكس سرعة تلك الخوادم، لا التطبيق."
-    },
-    "gr:reviews/open-webui:Gemini:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "لا يمكن اختباره بعد"
-    },
     "rev:open-webui:story:models-and-tools.heading": {
       "h": "b75eb49e2ada",
       "t": "هل يمكن لإعداد واحد من Open WebUI أن يخدم عدة نماذج وأدوات وأشخاص؟"

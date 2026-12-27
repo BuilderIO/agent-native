@@ -465,8 +465,8 @@
       "t": "未測試"
     },
     "gr:alternatives/google-calendar:Agent-Native Calendar:User feedback.s": {
-      "h": "0e5dbb37b3a8",
-      "t": "我們沒有找到 Agent-Native 團隊以外的人，最近關於 Agent-Native Calendar 的第一手回報。評級需要 10 份。"
+      "h": "bbe21f821464",
+      "t": "尚無公開評論。"
     },
     "gr:alternatives/google-calendar:Agent-Native Calendar:User feedback.st": {
       "h": "a1854e1350e4",
@@ -495,14 +495,6 @@
     "gr:alternatives/google-calendar:Thunderbird:Performance.st": {
       "h": "51e3a01219f2",
       "t": "未測試"
-    },
-    "gr:alternatives/google-calendar:Thunderbird:User feedback.s": {
-      "h": "91f8ff25b070",
-      "t": "我們尚未核實評估 Thunderbird 使用者回饋所需的 10 則第一手意見。"
-    },
-    "gr:alternatives/google-calendar:Thunderbird:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "回饋太少"
     },
     "alt:google-calendar:heroNote": {
       "h": "a5817ea35b99",

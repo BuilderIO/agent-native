@@ -19,7 +19,6 @@ import {
   apps,
   featuredApps,
   firstPartyNames,
-  groupForApp,
   homeCatalog,
   homeRows,
   storeApps,
@@ -208,21 +207,19 @@ it("keeps one Featured selection across the homepage, filters and the Apps page"
   );
 });
 
-it("features creative and developer apps a little more often than the rest", () => {
-  const counts: Record<string, number[]> = { favored: [], other: [] };
-  for (const app of homeCatalog) {
-    let times = 0;
-    for (let seed = 0; seed < 2000; seed++) {
-      const picks = featuredPicks(seed);
-      if (picks.includes(app)) times++;
-    }
-    const group = groupForApp(app);
-    const favored = group === "creative" || group === "develop";
-    counts[favored ? "favored" : "other"]?.push(times);
-    expect(times).toBeGreaterThan(300);
+// oracle-change: editorial tiers replace the category lottery across both Stores.
+it("leads with six Tier 1 apps and rotates two Tier 2 apps across visits", () => {
+  const seen = new Set();
+  for (let seed = 0; seed < 200; seed++) {
+    const picks = featuredPicks(seed);
+    expect(new Set(picks).size).toBe(8);
+    expect(picks.slice(0, 6).every((app) => featuredApps.includes(app))).toBe(
+      true,
+    );
+    expect(picks.slice(6).every((app) => homeRows.includes(app))).toBe(true);
+    picks.forEach((app) => seen.add(app));
   }
-  const { favored = [], other = [] } = counts;
-  expect(Math.min(...favored)).toBeGreaterThan(Math.max(...other));
+  expect(seen).toEqual(new Set(homeCatalog));
 });
 
 it("returns to the same Featured page on Back, but starts a new visit at the first app", () => {

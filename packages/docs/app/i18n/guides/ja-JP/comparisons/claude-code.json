@@ -744,14 +744,6 @@
       "h": "51e3a01219f2",
       "t": "未テスト"
     },
-    "gr:alternatives/claude-code:Codex CLI:User feedback.s": {
-      "h": "bb7ca856d981",
-      "t": "Codex CLI のユーザー評価を採点するために必要な、実体験に基づく意見 10 件を確認できていません。"
-    },
-    "gr:alternatives/claude-code:Codex CLI:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "報告が少なすぎます"
-    },
     "alt:claude-code:app:opencode.rev.clip.alt": {
       "h": "472092ce1934",
       "t": "架空のフェリー プロジェクトを開いた OpenCode デスクトップアプリ。メッセージ欄に @src と入力すると、src フォルダと架空の TypeScript ファイル 2 件を一覧表示する選択画面が開きます。"

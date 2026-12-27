@@ -968,14 +968,6 @@
       "h": "f83d298e6751",
       "t": "श्रेणी नहीं दी गई"
     },
-    "gr:alternatives/excel:GenOffice Sheets:User feedback.s": {
-      "h": "9e384041d442",
-      "t": "हमें GenOffice Sheets के बारे में 9 प्रत्यक्ष रिपोर्टें मिलीं। ग्रेड के लिए 10 चाहिए।"
-    },
-    "gr:alternatives/excel:GenOffice Sheets:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "बहुत कम रिपोर्टें"
-    },
     "gr:alternatives/excel:Univer Sheets:Performance.s": {
       "h": "0b55850977f4",
       "t": "Univer Sheets का मुफ़्त संस्करण Excel फ़ाइल खोल या सहेज नहीं सकता, इसलिए यह Excel जैसे काम नहीं कर सकता।"
@@ -983,14 +975,6 @@
     "gr:alternatives/excel:Univer Sheets:Performance.st": {
       "h": "51e3a01219f2",
       "t": "परीक्षण नहीं किया गया"
-    },
-    "gr:alternatives/excel:Univer Sheets:User feedback.s": {
-      "h": "ced0289ac6a9",
-      "t": "हमने Univer स्प्रेडशीट एडिटर के बारे में 10 से कम प्रत्यक्ष राय की पुष्टि की है, इसलिए उपयोगकर्ता प्रतिक्रिया को ग्रेड नहीं दिया है।"
-    },
-    "gr:alternatives/excel:Univer Sheets:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "बहुत कम रिपोर्टें"
     },
     "cmp:excel:add[1].scope": {
       "h": "ac2dd7ee5b18",

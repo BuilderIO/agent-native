@@ -512,14 +512,6 @@
       "h": "51e3a01219f2",
       "t": "Não testado"
     },
-    "gr:reviews/univer:Univer Sheets:User feedback.s": {
-      "h": "ced0289ac6a9",
-      "t": "Verificamos menos de 10 opiniões de primeira mão sobre o editor de planilhas Univer, então não avaliamos o feedback dos usuários."
-    },
-    "gr:reviews/univer:Univer Sheets:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "Poucos relatos"
-    },
     "rev:univer:note:print-sheet": {
       "h": "e0fdd4f4ba2d",
       "t": "O Excel permite escolher a área, a orientação e a escala. Para imprimir no Univer Sheets, é preciso ter um plano pago."
