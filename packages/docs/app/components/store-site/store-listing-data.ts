@@ -12,6 +12,11 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
     overview: enUS.store.listing.meetily.overview,
     features: Object.values(enUS.store.listing.meetily.features),
   },
+  openwhispr: {
+    alternative: "Wispr Flow",
+    overview: enUS.store.listing.openwhispr.overview,
+    features: Object.values(enUS.store.listing.openwhispr.features),
+  },
   opendesign: {
     overview: enUS.store.listing.opendesign.overview,
     features: Object.values(enUS.store.listing.opendesign.features),

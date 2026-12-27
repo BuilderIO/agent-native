@@ -697,6 +697,15 @@ const esES = {
       },
     },
     listing: {
+      openwhispr: {
+        overview:
+          "Dicta directamente en la aplicación en la que escribes o convierte una grabación en texto. Elige un modelo de reconocimiento de voz local para que el audio se quede en tu ordenador o conecta un servicio en la nube.\n\n«Get» instala OpenWhispr en los Mac con chip de Apple. El vídeo muestra la aplicación para Linux.\n\nCuando transcribimos una grabación de 10,7 segundos con Ribbon, el subtítulo exportado en formato SRT solo cubría los tres primeros segundos.",
+        features: {
+          "0": "Dictar una nota",
+          "1": "Importar archivos de audio",
+          "2": "Exportar texto y subtítulos SRT",
+        },
+      },
       meetily: {
         overview:
           "Meetily Community requiere un Apple silicon Mac. Cuando haces clic en Get, Desktop pide confirmación antes de descargar la app (48.1 MB) de Zackriya Solutions y cinco archivos de modelo (3.41 GB en total) de Hugging Face. Parakeet transcribe las grabaciones y Qwen crea resúmenes en tu Mac.\n\nPara una grabación en Downloads o en Desktop, abre primero Meetily. En Agent-Native, elige “Copy recording to Meetily” y luego importa la copia en Meetily.\n\nComprueba los nombres y los plazos en la transcripción antes de compartir tus notas. Las imágenes muestran la edición para Linux.",
@@ -1363,6 +1372,7 @@ const esES = {
     scrollMod: "Agarra las barras de desplazamiento con facilidad.",
     craftTagline: "Alternativa de código abierto a {{product}}",
     summaries: {
+      openwhispr: "Dicta texto o transcribe una grabación en tu equipo.",
       meetily:
         "Convierte una grabación de reunión en una transcripción y un resumen.",
       hex: "Convierte voz a texto sin conexión con Hex.",
