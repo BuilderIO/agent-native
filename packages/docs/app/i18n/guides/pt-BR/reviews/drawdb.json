@@ -29,8 +29,8 @@
       "t": "Você pode adicionar uma nova tabela com o mouse ou digitá-la como DBML e, depois, vinculá-la às tabelas relacionadas."
     },
     "rev:drawdb:snag": {
-      "h": "58aee90a7ad9",
-      "t": "Confira os grupos de tabelas e as notas adesivas depois de importar. Eles não foram transferidos no nosso exemplo de DBML."
+      "h": "e243f51ff89d",
+      "t": "**Grupos de tabelas e notas adesivas podem se perder na importação.** Eles não vieram da exportação DBML do drawDB."
     },
     "rev:drawdb:comparison": {
       "h": "5697d03daef4",
@@ -81,12 +81,12 @@
       "t": "**Os diagramas gratuitos ficam em um único navegador.** Limpar os dados dele pode apagar seu trabalho. Mantenha seu próprio arquivo de projeto e evite editar o mesmo diagrama em duas abas."
     },
     "rev:drawdb:v.bad[3]": {
-      "h": "c76c73fee3b5",
-      "t": "**Confira se há tabelas e views faltando.** Muitos arquivos DBML não abriram, e as tabelas PostgreSQL foram importadas sem a view."
+      "h": "246ba1d71130",
+      "t": "**Importações podem perder tabelas e views.** Muitos arquivos DBML não abriram, e tabelas de um arquivo PostgreSQL vieram sem a view."
     },
     "rev:drawdb:v.bad[4]": {
-      "h": "70add3c3f7ea",
-      "t": "**Aguarde antes de editar uma importação grande.** O app público parou de responder depois que o diagrama apareceu e voltou a funcionar. Não verificamos se essa pausa ocorre na versão instalada por Get."
+      "h": "9a4f24ae52cd",
+      "t": "**Importações grandes podem travar a página.** O app público parou de responder depois que o diagrama apareceu, depois se recuperou; não verificamos essa pausa na versão que o Get instala."
     },
     "rev:drawdb:win.alt": {
       "h": "bbf4d8ea78ff",
@@ -153,8 +153,8 @@
       "t": "Posso levar meu design de volta para dbdiagram.io?"
     },
     "rev:drawdb:compat.body": {
-      "h": "a9491989d062",
-      "t": "**Confira cada link com o original.** Nenhum dos designs com links dos nossos próprios apps abriu, então não conseguimos saber se drawDB os preserva."
+      "h": "d7d5bd954c6e",
+      "t": "**Links entre tabelas ficaram sem verificação no drawDB.** Nenhum dos designs vinculados dos nossos próprios apps abriu, então se o drawDB os preserva é desconhecido."
     },
     "rev:drawdb:compat.evidence": {
       "h": "26dec76967c4",
@@ -165,8 +165,8 @@
       "t": "O que você traz"
     },
     "rev:drawdb:compat.table.takeaway": {
-      "h": "213808c9b3d2",
-      "t": "Mantenha seu DBML original. A nota conta apenas designs publicados que voltaram intactos depois de uma renomeação de coluna."
+      "h": "b50c6c27cfae",
+      "t": "Apenas designs publicados que voltaram intactos após uma renomeação de coluna contam para a nota. Mantenha seu DBML original ao lado de qualquer cópia que você mover."
     },
     "rev:drawdb:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -197,8 +197,8 @@
       "t": "1 de 20 completos"
     },
     "rev:drawdb:compat.table.row[2].c[1]": {
-      "h": "e2e448b19134",
-      "t": "Cinco não abriram na edição instalada pelo Get, o drawDB não conseguiu reabrir sua própria cópia de mais 2 e 12 perderam a configuração que deixa alguns campos de texto vazios no início."
+      "h": "6bb89f72ec17",
+      "t": "A maioria dos designs falhou ao abrir na edição que o Get instala, não reabriu após salvar, ou perdeu padrões de texto vazio (5 não abriram, 2 não reabriram, e 12 perderam padrões de texto vazio)."
     },
     "rev:drawdb:compat.table.row[3].c[0]": {
       "h": "8a66a4e99f95",
@@ -225,8 +225,8 @@
       "t": "O drawDB preserva a estrutura do meu banco de dados?"
     },
     "rev:drawdb:story:sql.b[0].t[0]": {
-      "h": "2f2680f41055",
-      "t": "**Procure views faltando depois da importação.** As tabelas podem vir, enquanto a view, uma consulta salva, falta. Um usuário SQLite relatou o mesmo problema."
+      "h": "6b337008839d",
+      "t": "**Importações de SQL podem descartar views sem aviso.** As tabelas podem vir, enquanto a view, uma consulta salva, está ausente (como aconteceu com nosso arquivo PostgreSQL; um usuário do SQLite relatou o mesmo problema)."
     },
     "rev:drawdb:story:sql.b[1].t[0]": {
       "h": "71411677e724",

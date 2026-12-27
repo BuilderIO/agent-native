@@ -37,8 +37,8 @@
       "t": "**온라인 사용을 전제로 만들어졌습니다.** 오프라인 편집은 설정 후 Chrome 또는 Microsoft Edge에서만 가능하며 비공개 창에서는 사용할 수 없습니다."
     },
     "alt:google-sheets:orig.rev.bad[2]": {
-      "h": "faca2367dc2b",
-      "t": "**일부 AI 기능은 추가 비용이 듭니다.** Google은 Gemini 도구 중 일부를 유료 요금제에서만 제공합니다. 답변은 사용하기 전에 확인하세요."
+      "h": "7031a30daed6",
+      "t": "**일부 AI 기능은 추가 비용이 듭니다.** Google은 일부 Gemini 도구를 유료 플랜 전용으로 둡니다."
     },
     "alt:google-sheets:orig.rev.q[0].text": {
       "h": "622cc9b97037",
@@ -81,8 +81,8 @@
       "t": "Google Sheet가 왜 이렇게 느린가요?"
     },
     "alt:google-sheets:orig.rev.qa[0].a": {
-      "h": "c167a278896d",
-      "t": "스프레드시트가 크면 느려질 수 있습니다. 특히 IMPORTRANGE 같은 수식으로 다른 파일의 데이터를 가져올 때 그렇습니다. 오래된 행을 다른 파일로 옮기고, 계산이 반복되지 않도록 완료된 결과를 일반 값으로 붙여넣어 보세요."
+      "h": "c3394c7a33f7",
+      "t": "큰 시트는 느려질 수 있습니다. 특히 IMPORTRANGE 같은 수식이 다른 파일에서 데이터를 가져올 때 그렇습니다."
     },
     "alt:google-sheets:orig.rev.qa[0].sources[0]": {
       "h": "fd60df0b216e",
@@ -145,8 +145,8 @@
       "t": "GridCraft 웹 버전의 피벗 테이블입니다. 지역 네 곳의 판매량을 임의로 넣었습니다. Month를 Rows에서 Columns로 옮기면 긴 목록이 월별 열 하나씩 있는 작은 표로 바뀌고, 이어서 Month를 다시 옮깁니다."
     },
     "alt:google-sheets:app:gridcraft.rev.intro": {
-      "h": "88102f3d5d4e",
-      "t": "**Google 수식에 의존하는 합계를 확인하세요.** 이 결과는 Sheets 다운로드본을 본뜬 샘플 통합 문서에 대한 자동 편집을 다룹니다."
+      "h": "f570d5da2478",
+      "t": "**GridCraft는 경고 없이 잘못된 합계를 낼 수 있습니다.** Sheets 내려받기를 바탕으로 만든 통합 문서에 자동 편집을 적용한 뒤 이런 현상을 봤습니다."
     },
     "alt:google-sheets:app:gridcraft.rev.good[0]": {
       "h": "fda31650e140",
@@ -157,8 +157,8 @@
       "t": "**단순 합계는 여전히 업데이트될 수 있습니다.** SUM과 조건 하나짜리 FILTER가 올바른 답을 냈습니다."
     },
     "alt:google-sheets:app:gridcraft.rev.good[2]": {
-      "h": "35b3f5bfc4aa",
-      "t": "피벗 테이블로 **지역별 또는 월별 매출을 그룹화합니다**. Mac에서는 합계가 Excel과 일치했습니다."
+      "h": "625e433366c9",
+      "t": "**피벗 테이블로 매출을 지역별 또는 월별로 그룹화하세요.** GridCraft의 별도 Mac 앱에서는 합계가 Excel과 일치했습니다."
     },
     "alt:google-sheets:app:gridcraft.rev.bad[0]": {
       "h": "282de1a276af",
@@ -169,8 +169,8 @@
       "t": "**한 번에 한 사람만 사용할 수 있습니다.** 저장하면 사본이 다운로드되므로 원래 Google Sheets 링크를 사용하는 사람에게는 변경 사항이 보이지 않습니다. 여러 사람의 사본은 직접 합쳐야 합니다."
     },
     "alt:google-sheets:app:gridcraft.rev.bad[2]": {
-      "h": "4c440ff73ef6",
-      "t": "**되돌릴 버전 기록이 없습니다.** 크게 수정하기 전에 사본을 저장해 두면 이전 상태로 돌아갈 수 있습니다."
+      "h": "aaca862dc3ed",
+      "t": "**이전 초안을 복원할 버전 기록이 없습니다.**"
     },
     "alt:google-sheets:app:gridcraft.rev.q[0].text": {
       "h": "783e323325be",
@@ -193,8 +193,8 @@
       "t": "Google 수식은 계속 업데이트되나요?"
     },
     "alt:google-sheets:app:gridcraft.rev.qa[0].a": {
-      "h": "94de29a0f2e5",
-      "t": "**최신 상태를 유지해야 하는 수식은 다시 작성하세요.** 값이 바뀐 뒤에도 QUERY가 이전 결과를 유지했고, GridCraft는 IMPORTRANGE도 마찬가지일 수 있다고 경고합니다.\n\nFILTER와 SORT도 확인하세요. 두 가지 조건으로 필터링하면 잘못된 합계가 나왔고, 내림차순 정렬은 오류를 반환했습니다."
+      "h": "c7500170d9b3",
+      "t": "**일부 수식은 오래된 결과를 표시할 수 있습니다.** 값을 바꾼 뒤에도 QUERY는 이전 답을 유지했고, GridCraft는 IMPORTRANGE도 그럴 수 있다고 경고합니다.\n\n조건이 두 개인 FILTER는 경고 없이 잘못된 합계를 냈습니다. SORT는 내림차순 정렬에서 오류를 반환했습니다."
     },
     "alt:google-sheets:app:gridcraft.rev.qa[0].sources[0]": {
       "h": "db25513e64c1",
@@ -209,8 +209,8 @@
       "t": "Google Sheet를 GridCraft로 어떻게 옮기나요?"
     },
     "alt:google-sheets:app:gridcraft.rev.qa[1].a": {
-      "h": "d3cad1a01502",
-      "t": "Google Sheets에서 File을 선택한 다음 Download, Microsoft Excel 순으로 선택하고 해당 파일을 GridCraft에서 여세요. 한 Windows 사용자가 수식이 누락됐다고 보고했으니 합계를 확인하고 원본은 보관하세요."
+      "h": "ad9489a24219",
+      "t": "Google Sheets에서 File, Download, Microsoft Excel을 차례로 선택한 뒤 그 파일을 GridCraft에서 여세요. 한 Windows 사용자는 수식이 누락됐다고 보고했습니다."
     },
     "alt:google-sheets:app:gridcraft.rev.qa[1].sources[0]": {
       "h": "6f15281d3e63",
@@ -321,8 +321,8 @@
       "t": "Univer 가격"
     },
     "alt:google-sheets:app:libreoffice.intro": {
-      "h": "4d7f1047a7ab",
-      "t": "LibreOffice Calc는 컴퓨터에서 Excel 파일을 여는 무료 스프레드시트 앱입니다. Calc의 파일 및 속도 등급은 Excel 테스트 결과를 바탕으로 합니다. Calc에서 Google Sheets 다운로드 파일을 시험해 보지는 않았으므로 **전환하기 전에 합계를 확인하세요**."
+      "h": "81978b3ad30a",
+      "t": "LibreOffice Calc는 컴퓨터에서 Excel 파일을 여는 무료 스프레드시트 앱입니다.\n\n**Calc의 파일 및 속도 등급은 Excel 통합 문서에서 가져왔습니다.** Google Sheets 내려받기를 Calc에서 시험하지는 않았습니다."
     },
     "alt:google-sheets:app:libreoffice.slides[0].alt": {
       "h": "2f79dc43ed50",
@@ -349,8 +349,8 @@
       "t": "**Google Sheets처럼 공유 링크로 함께 작업할 수는 없습니다.** 여러 사람이 공유 파일을 편집할 수 있지만, 변경 사항은 각자 저장해야 합쳐지며 Google 링크를 사용하는 사람은 내 사본을 볼 수 없습니다."
     },
     "alt:google-sheets:app:libreoffice.rev.bad[1]": {
-      "h": "86c3564e685d",
-      "t": "**0으로 시작하는 코드를 확인하세요.** Calc는 00123을 123으로 바꿨습니다."
+      "h": "03ef07728328",
+      "t": "**앞자리 0이 사라질 수 있습니다.** 00123을 입력했더니 Calc가 123으로 바꿨습니다."
     },
     "alt:google-sheets:app:libreoffice.rev.bad[2]": {
       "h": "fd7ea7d033de",
@@ -377,8 +377,8 @@
       "t": "Google 시트를 LibreOffice Calc로 옮기려면 어떻게 하나요?"
     },
     "alt:google-sheets:app:libreoffice.rev.qa[0].a": {
-      "h": "979d215342b5",
-      "t": "Google Sheets에서 File을 선택한 다음 Download, Microsoft Excel을 차례로 선택하고 해당 파일을 Calc에서 여세요. 합계를 확인할 때까지 Google 원본을 보관하세요. 공유, 버전 기록, Apps Script는 원본에 그대로 남습니다."
+      "h": "5819adf6c85b",
+      "t": "Google Sheets에서 File, Download, Microsoft Excel을 차례로 선택한 뒤 그 파일을 Calc에서 여세요. 공유, 버전 기록, Apps Script는 Google 원본에 그대로 남습니다."
     },
     "alt:google-sheets:app:libreoffice.rev.qa[0].sources[0]": {
       "h": "6f15281d3e63",
@@ -425,16 +425,16 @@
       "t": "다운로드하면 무엇이 유지되나요?"
     },
     "alt:google-sheets:compat.body": {
-      "h": "705a791ce4e5",
-      "t": "**합계를 확인한 뒤에만 개인 시트를 옮기세요.** Excel 다운로드본을 쓰면 공유, 버전 기록, Apps Script 매크로는 Google에 남습니다.\n\n파일 등급은 Google Sheets 수식이 계속 업데이트되는지 말해 주지 않습니다."
+      "h": "7f1d2fbf3820",
+      "t": "Excel로 내려받으면 **공유, 버전 기록, Apps Script 매크로**는 Google에 남습니다. 파일 등급은 Excel 통합 문서에서 가져온 것이므로 Google Sheets 수식이 계속 업데이트될지는 알려 주지 않습니다."
     },
     "alt:google-sheets:compat.evidence": {
       "h": "6f15281d3e63",
       "t": "시트 다운로드에 관한 Google 안내"
     },
     "alt:google-sheets:compat.table.takeaway": {
-      "h": "d13d7a5bb22a",
-      "t": "Google 원본을 삭제하기 전에 **사본의 합계를 확인하세요.**"
+      "h": "a639e637aa41",
+      "t": "**숫자가 바뀐 뒤에도 내려받기 파일이 오래된 합계를 표시할 수 있습니다.**"
     },
     "alt:google-sheets:compat.table.caption": {
       "h": "9b20742fdf80",
@@ -461,8 +461,8 @@
       "t": "실시간 편집 불가"
     },
     "alt:google-sheets:compat.table.row[0].c[2]": {
-      "h": "c2c50c3a95b0",
-      "t": "**자동 편집 후에는 합계를 확인하세요.** QUERY, ARRAYFORMULA, SPLIT는 이전 결과를 표시할 수 있습니다.\n\n조건이 두 개인 FILTER는 경고 없이 잘못된 합계를 냈습니다. SORT로 내림차순 정렬하면 오류가 반환됐습니다."
+      "h": "19a5387d07f9",
+      "t": "**일부 Google Sheets 수식이 잘못되거나 오래된 답을 냈습니다.** 값을 바꾼 뒤에도 QUERY, ARRAYFORMULA, SPLIT는 오래된 결과를 유지했습니다.\n\n조건이 두 개인 FILTER는 경고 없이 잘못된 합계를 냈습니다. SORT는 내림차순 정렬에서 오류를 반환했습니다."
     },
     "alt:google-sheets:compat.table.row[1].c[0]": {
       "h": "f743ef6fa94d",
@@ -505,8 +505,8 @@
       "t": "가격 조회 결과를 믿어도 될까요?"
     },
     "orig:google-sheets:st:gridcraft-formulas.body": {
-      "h": "2bd1d5bb057b",
-      "t": "**작은 목록에서 XLOOKUP을 사용했을 때 GridCraft와 Excel은 같은 가격을 반환했습니다.** Mac 앱을 비교한 결과이므로, 주문에 사용하기 전에 직접 다운로드한 파일에서 가격 몇 개를 확인해 보세요."
+      "h": "198a73b98834",
+      "t": "**GridCraft와 Excel은 Mac 앱에서 작은 목록에 XLOOKUP으로 같은 가격을 반환했습니다.**"
     },
     "orig:google-sheets:st:gridcraft-formulas.img[0].alt": {
       "h": "c5526e476491",
@@ -537,8 +537,8 @@
       "t": "내 컴퓨터에서 쓰는 **개인용 스프레드시트라면 GridCraft나 LibreOffice Calc를 사용해 보세요.** **공유 링크, 권한 설정, 버전 기록이 필요하다면 Google Sheets를 계속 사용하세요.**\n\n다른 파일에서 가격이나 합계를 업데이트하기 위해 IMPORTRANGE에 의존하는 공유 예산 시트라면 Sheets에 그대로 두는 것이 좋습니다."
     },
     "cmp:google-sheets:method": {
-      "h": "1b6bf10402f2",
-      "t": "Univer Sheets 사진은 저희 테스트 페이지를 보여줍니다. Apps & Mods의 버전은 조금 다르게 보입니다. Google의 릴리스 노트는 업데이트가 모든 사용자에게 도달한 시점을 항상 명시하지 않으므로, Google Sheets의 1년치 릴리스 날짜를 모두 확인하지는 못했습니다.\n\nGoogle Sheets 인쇄에 대해서는 Google 도움말과 Spreadsheet Point의 2021년 2월 27일 가이드를 읽었습니다. 두 출처는 2026년 12월 26일에 확인했습니다. GridCraft의 Mac 앱에서 PivotTable을 만들었습니다. GridCraft의 명령줄 도구로 수식을 확인했습니다. 브라우저에서 스크립트를 이용해 Univer Sheets 1.6.3에서 수식, 정렬, 필터링을 확인했습니다. 2026년 12월 24일에는 Get이 설치하는 에디션에서 날짜, 통화, 색상, 테두리를 서식 설정했습니다. Chrome에서 GridCraft는 선택 영역 인쇄, 가로 방향 사용, 시트를 한 페이지에 맞추기를 할 수 있었습니다. Agent-Native에서는 PDF가 Preview에서 열렸지만, 빈 열까지 확장된 텍스트가 잘릴 수 있었습니다. 나머지 기능은 문서에서 가져왔습니다. Univer는 Excel 가져오기 및 내보내기를 유료 기능으로 나열합니다. 점수는 앱이 목록 중 커버하는 비율이며, 부분 지원이나 모드를 통한 지원은 절반으로 셉니다. A는 90 이상, B는 75 이상, C는 50 이상입니다. Univer Sheets의 기능 등급이 D에서 C로 오른 것은, 제작사가 유료 상용 버전으로 판매하는 기능에 이제 절반 점수를 주기 때문입니다. 무료 버전은 바뀌지 않았습니다.\n\nGridCraft는 2026년 10월에 처음 출시됐습니다. 개발 등급은 만 1개월을 다룹니다.\n\n제작사의 무료 패키지로 Univer Sheets 1.6.3을 조립하고 모든 메뉴를 열었습니다. Google Sheets에서 다운로드한 파일을 포함해 Excel 파일을 열거나 저장하는 기능은 없었습니다. 첫 번째 실행에서 작은 화살표 네 개를 놓쳤기 때문에 두 번에 걸쳐 확인했습니다. 키보드 단축키, 사이드 패널, 시트에 파일을 끌어다 놓는 방식은 시도하지 않았습니다. Get으로 설치하는 버전에는 무료 부품이 네 개 더 있습니다. 그 버전에서는 Excel 파일을 시도하지 않았지만, 같은 버전에 대해 제작사가 공개한 코드를 검색했고 Excel 파일을 열거나 저장하는 방법은 찾지 못했습니다.\n\nLibreOffice Calc의 호환성과 속도 등급은 저희 Excel 비교에서 가져왔습니다. 스크립트로 Calc에서 공개된 Excel 통합 문서 20개를 편집하고 저장했습니다. 일곱 개는 Calc에서 제대로 보였고, 저희 편집이 그대로 유지된 채 Excel에서도 다시 제대로 보였습니다. 행이 120,000개인 통합 문서로 Calc와 Excel, GridCraft의 속도를 측정했습니다. Google Sheets의 속도를 측정하거나 Calc에서 Google Sheets 다운로드 파일을 테스트하지는 않았습니다.\n\nGridCraft의 열기 등급을 위해 테스트 전에 다른 사람들이 공개한 Excel 통합 문서 10개를 골랐습니다. 여덟 개가 올바른 시트 이름과 셀 내용으로 열렸습니다.\n\n로그인 없이 Linux에서 GridCraft 0.20.0의 명령줄 도구를 사용했습니다. Get이 설치하는 웹 에디션과 엔진 및 파일 리더를 공유합니다.\n\n통화, 백분율, 날짜, 회계 서식을 허용해 표시 값을 비교했고, 도구 자체 검사를 이용해 수식을 재계산했습니다. 결과값이 매번 달라질 수 있는 오늘 날짜나 난수 기반 수식은 건너뛰었습니다.\n\nPersonal Scorecard는 수백 개 셀에서 달랐습니다. Interactive Dashboard는 수식 셀 일곱 개에서 #REF!를 표시했습니다.\n\n차트, 이미지, 색상, 페이지 레이아웃은 비교하지 않았습니다. Google 계정이 필요하므로 Google Sheets로 다시 저장하는 것도 테스트하지 않았습니다.\n\n수식 검사에서는 Google Sheets가 Excel 다운로드에 수식을 저장하는 방식으로 작은 통합 문서를 만들었습니다. GridCraft의 명령줄 도구로 통합 문서를 열고 숫자 하나를 바꾼 뒤 저장했습니다. SUM과 조건이 하나인 FILTER는 새 답을 냈습니다. QUERY와 ARRAYFORMULA도 달라졌어야 하지만 이전 답을 유지했습니다. 두 번째 파일에서는 SPLIT가 이전 답을 유지했고, 조건이 두 개인 FILTER는 잘못된 합계를 냈으며, SORT 내림차순 정렬은 오류를 표시했습니다. GridCraft는 동결된 수식이나 잘못된 합계에 대해 경고를 하지 않았습니다. 라이브 IMPORTRANGE는 테스트하지 않았습니다. GridCraft 문서는 그런 수식이 저장된 값을 유지한다고 설명합니다. 누락된 경고에 대한 보고서는 0.20.0 버전 출시 후인 2026년 12월 17일에 닫혔으므로, 이후 버전에서 알려줄 수도 있습니다.\n\n날짜가 있는 앱 릴리스가 있는 만료 개월의 비율을 최근 12개월까지 셉니다. 완전한 기록이 필요합니다. 만 6개월 미만의 앱은 첫 릴리스 후 최소 2주 간격으로 공개 업데이트가 두 번 이상 있어야 합니다. Univer Sheets는 속한 프로젝트를 통해 셉니다. 차트는 코드 변경을 보여주며 점수에는 영향을 주지 않습니다.\n\n각 앱의 사용자 피드백 출처는 보고서와 함께 나열됩니다. 등급은 긍정적인 비율이며, 혼합 보고서는 절반으로 셉니다. Google Sheets iPhone 및 iPad 앱 리뷰는 세지 않습니다. 사람들은 GitHub를 이용해 문제를 보고하므로, 그곳에서 말한 내용이 인용문 중에 나타날 수는 있지만 등급에는 절대 반영되지 않습니다.\n\nGemini 모델이 이 페이지의 사용자 리뷰를 정리하는 데 도움을 줬습니다. 그 제작사인 Google은 Google Sheets도 만듭니다.\n\nGoogle Sheets는 Google LLC의 상표입니다. 이 가이드는 Google의 보증이나 제휴를 받지 않았습니다."
+      "h": "3d553790d59d",
+      "t": "Univer Sheets 사진에는 테스트 페이지가 나옵니다. Apps & Mods의 버전은 조금 다르게 보입니다. Google 릴리스 노트는 업데이트가 모든 사용자에게 도달한 시점을 항상 알려 주지는 않으므로, Google Sheets의 전체 1년 릴리스 날짜는 확인할 수 없었습니다.\n\nGoogle Sheets 인쇄에 대해서는 Google 도움말과 Spreadsheet Point의 2021년 2월 27일 가이드를 읽었습니다. 두 출처 모두 2026년 12월 26일에 확인했습니다. GridCraft Mac 앱에서 피벗 테이블을 만들었습니다. 수식은 GridCraft 명령줄 도구로 확인했습니다. 수식, 정렬, 필터링은 브라우저 스크립트로 Univer Sheets 1.6.3에서 확인했습니다. 2026년 12월 24일에는 Get이 설치하는 에디션에서 날짜, 통화, 색상, 테두리를 서식했습니다. Chrome에서는 GridCraft가 선택 영역을 인쇄하고, 가로 방향을 사용하고, 시트를 한 페이지에 맞출 수 있었습니다. Agent-Native에서는 PDF가 Preview에서 열렸지만, 빈 열까지 확장된 텍스트는 잘릴 수 있었습니다. 나머지 기능은 문서에서 가져왔습니다. Univer는 Excel 가져오기와 내보내기를 유료 기능으로 나열합니다. 점수는 앱이 다루는 목록의 비율이며, 부분 지원이나 모드를 통한 지원은 절반으로 셉니다. A는 90 이상, B는 75 이상, C는 50 이상입니다. 제작사가 유료 상업 버전에 파는 기능에 절반을 주기 시작했기 때문에 Univer Sheets의 기능 등급이 D에서 C로 올랐습니다. 무료 버전은 바뀌지 않았습니다.\n\nGridCraft는 2026년 10월에 처음 나왔습니다. Development 등급은 전체 한 달을 다룹니다.\n\n제조사의 무료 패키지로 Univer Sheets 1.6.3을 조립해 모든 메뉴를 열었습니다. Google Sheets에서 내려받은 파일을 포함해 Excel 파일을 열거나 저장하는 것은 아무것도 없습니다. 첫 실행에서 작은 화살표 네 개를 놓쳐서 두 번 확인했습니다. 키보드 단축키, 사이드 패널, 시트에 파일을 떨어뜨리는 것은 시험하지 않았습니다. Get으로 설치하는 버전에는 무료 부품이 네 개 더 있습니다. 그 버전에서는 Excel 파일을 시험하지 않았지만, 제조사가 공개한 같은 버전의 코드를 검색해 Excel 파일을 열거나 저장하는 방법이 거기에도 없는 것을 확인했습니다.\n\nLibreOffice Calc의 호환성 및 속도 등급은 Excel 비교에서 가져왔습니다. 스크립트가 공개된 Excel 통합 문서 20개를 Calc에서 편집하고 저장했습니다. 일곱 개가 Calc와 Excel 모두에서 편집 내용이 온전한 채 제대로 보였습니다. 행이 120,000개인 통합 문서로 Calc를 Excel 및 GridCraft와 비교해 시간을 쟀습니다. Google Sheets의 시간은 재지 않았고, Google Sheets 내려받기를 Calc에서 시험하지도 않았습니다.\n\nGridCraft 열기 등급을 위해 시험 전에 다른 사람들이 공개한 Excel 통합 문서 10개를 골랐습니다. 여덟 개가 올바른 시트 이름과 셀 내용으로 열렸습니다.\n\n로그인하지 않고 Linux에서 GridCraft 0.20.0의 명령줄 도구를 사용했습니다. Get이 설치하는 웹 에디션과 엔진 및 파일 리더를 공유합니다.\n\n통화, 백분율, 날짜, 회계 서식을 허용해 표시 값을 비교했고, 도구 자체 검사로 수식을 재계산했습니다. 오늘 날짜나 난수에 기반한 수식은 결과가 매번 바뀔 수 있어 건너뛰었습니다.\n\nPersonal Scorecard는 셀 수백 개에서 달랐습니다. Interactive Dashboard는 수식 셀 일곱 개에서 #REF!를 표시했습니다.\n\n차트, 사진, 색상, 페이지 레이아웃은 비교하지 않았습니다. Google Sheets로 되돌려 저장은 Google 계정이 필요해 시험하지 않았습니다.\n\n수식 검사에서는 Google Sheets가 Excel 내려받기에 저장하는 방식대로 수식을 저장한 작은 통합 문서를 만들었습니다. GridCraft 명령줄 도구로 통합 문서를 열고 숫자 하나를 바꾸고 저장했습니다. SUM과 조건이 하나인 FILTER는 새 답을 냈습니다. QUERY와 ARRAYFORMULA도 바뀌어야 했지만 이전 답을 유지했습니다. 두 번째 파일에서는 SPLIT가 이전 답을 유지했고, 조건이 두 개인 FILTER는 잘못된 합계를 냈고, 내림차순 SORT는 오류를 표시했습니다. GridCraft는 동결된 수식이나 잘못된 합계에 대해 경고하지 않았습니다. 실시간 IMPORTRANGE는 시험하지 않았습니다. GridCraft 문서에는 그런 수식이 저장된 값을 유지한다고 되어 있습니다. 누락된 경고에 관한 보고서는 버전 0.20.0이 나온 뒤인 2026년 12월 17일에 닫혔으므로, 이후 버전에서는 알려 줄 수도 있습니다.\n\n날짜가 있는 앱 릴리스가 있는 전체 달의 비율을 최근 12개월까지 셉니다. 누락된 달이 문자를 바꿀 수 있으면 등급을 비워 둡니다. 전체 달이 여섯 개 미만인 앱은 첫 릴리스 후 공개 업데이트가 적어도 두 번, 최소 2주 간격으로 필요합니다. Univer Sheets는 속한 프로젝트를 통해 셉니다. 차트는 코드 변화를 보여 주며 점수에 영향을 주지 않습니다.\n\n각 앱의 사용자 피드백 출처는 보고서와 함께 나열되어 있습니다. 등급은 긍정적인 보고서의 비율이며, 혼합 보고서는 절반으로 셉니다. Google Sheets iPhone 및 iPad 앱 리뷰는 세지 않습니다. 사람들은 GitHub를 문제를 보고하는 데 사용하므로, 거기서 하는 말은 인용문에는 나올 수 있어도 등급에는 절대 세지 않습니다.\n\n Gemini 모델이 이 페이지의 사용자 리뷰를 정리하는 데 도움을 줬습니다. 그 제조사인 Google은 Google Sheets도 만듭니다.\n\nGoogle Sheets는 Google LLC의 상표입니다. 이 가이드는 Google의 승인이나 제휴를 받지 않았습니다."
     },
     "cmp:google-sheets:row:cell-formulas.note": {
       "h": "df76749627bd",
@@ -701,8 +701,8 @@
       "t": "Google Sheets를 대체할 만한 무료 앱은 무엇인가요?"
     },
     "cmp:google-sheets:qa[0][1]": {
-      "h": "3a7df5ba22a8",
-      "t": "**혼자 작업한다면 GridCraft를 추천합니다.** GridCraft에서는 스프레드시트 모양이 달라질 수 있으니 가져온 파일을 하나씩 확인하세요. 팀 작업이라면 Google Sheets가 이미 무료이고 대체하기 어렵습니다. 자체 도구를 만드는 개발자라면 Univer Sheets를 살펴보세요."
+      "h": "2f178ca04764",
+      "t": "**GridCraft는 혼자 작업에 적합합니다.** 다만 스프레드시트의 모습이 바뀔 수 있습니다. Google Sheets는 이미 팀을 위해 무료입니다.\n\nUniver Sheets는 개발자가 자신의 앱에 스프레드시트를 넣을 수 있게 합니다."
     },
     "cmp:google-sheets:qa[0][2]": {
       "h": "bebed331b4f3",
@@ -789,8 +789,8 @@
       "t": "테스트하지 않음"
     },
     "gr:alternatives/google-sheets:Google Sheets:Development.s": {
-      "h": "6604a4deca69",
-      "t": "웹에서 Google Sheets 업데이트 기록을 날짜별로 완전하게 확인할 수 없었습니다."
+      "h": "68e7db39ff1e",
+      "t": "웹에서 Google Sheets 업데이트가 아홉 달 동안 있었던 것을 확인했습니다. Google 발표는 모든 출시가 끝난 시점을 알려 주지 않습니다."
     },
     "gr:alternatives/google-sheets:Google Sheets:Development.st": {
       "h": "5f1009f86533",

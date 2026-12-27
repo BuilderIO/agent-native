@@ -41,8 +41,8 @@
       "t": "**ابدأ بالإضافات التي تستخدمها يوميًا.** إذا كنت تعمل داخل حاوية، فستحتاج إلى إعدادها بنفسك وتشغيل code-server داخلها.\n\nلم يعرض Open VSX إضافة Dev Containers من Microsoft. إذا كنت تريد فقط التعديل من المتصفح من حين إلى آخر، فيمكنك استخدام محرر الويب المجاني من Microsoft. تنقص Open VSX بعض إضافات Microsoft الشائعة، ومنها Pylance وLive Share، لذا تحقّق من إضافاتك أولًا."
     },
     "rev:code-server:takeaway": {
-      "h": "58f7551f94c4",
-      "t": "**جرّب VS Code (OSS) إذا كنت تريد تخصيص المحرر داخل Agent-Native.** تحقّق أولًا من إضافاتك الخمس الأكثر استخدامًا في Open VSX.\n\n**احتفظ بـ VS Code إذا كنت تعتمد على Pylance أو أدوات Microsoft للغتين C# أو C++.** لاستخدام المشروع نفسه على كمبيوتر محمول وجهاز لوحي، يمكنك استضافة code-server بنفسك."
+      "h": "abbc278da70d",
+      "t": "**جرّب VS Code (OSS) إذا أردت تخصيص المحرر داخل Agent-Native.**\n\n**احتفظ بـ VS Code إذا اعتمدت على Pylance أو أدوات Microsoft لـ C# أو C++.** لاستخدام مشروع واحد من حاسوب محمول وجهاز لوحي، يمكنك استضافة code-server بنفسك."
     },
     "rev:code-server:feedback": {
       "h": "ecf2710c495b",
@@ -165,8 +165,8 @@
       "t": "36 من أصل 50 مدرجة"
     },
     "rev:code-server:compat.table.row[2].c[1]": {
-      "h": "a8aaef35b207",
-      "t": "**36 فقط من إضافات VS Code الخمسين الأكثر تثبيتًا مدرجة في Open VSX.** غابت Pylance وLive Share وRemote SSH وDev Containers وMicrosoft C#/C++، لذا تحقق من إضافاتك الخاصة هناك قبل التبديل."
+      "h": "3c743a9b032a",
+      "t": "ذكر Open VSX وجود 36 من أكثر 50 إضافة VS Code تثبيتًا التي تحققنا منها (بما فيها GitLens و Prettier و ESLint)؛ **وغابت Pylance و Live Share و Remote SSH و Dev Containers و Microsoft C#/C++.**"
     },
     "rev:code-server:story:extensions.heading": {
       "h": "81f552705129",

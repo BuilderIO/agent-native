@@ -397,8 +397,8 @@
       "t": "**Les grands schémas deviennent encombrés.** Selon les utilisateurs, il est difficile de naviguer parmi de nombreuses tables et la barre latérale gauche devient encombrée."
     },
     "alt:lucidchart:app:drawdb.rev.bad[2]": {
-      "h": "2e58a4406f59",
-      "t": "**Vérifiez les vues manquantes après l’import.** drawDB peut importer les tables et laisser de côté la vue sans avertissement. Un utilisateur SQLite a signalé la même chose."
+      "h": "c84d2e4df000",
+      "t": "**Les imports SQL peuvent supprimer des vues sans avertissement.** drawDB peut importer les tables et laisser de côté la vue (la nôtre l'a fait sur PostgreSQL, et un utilisateur SQLite a signalé la même chose)."
     },
     "alt:lucidchart:app:drawdb.rev.q[0].text": {
       "h": "e16782555c1c",
@@ -597,8 +597,8 @@
       "t": "Lit les fichiers SQL"
     },
     "alt:lucidchart:compat.table.row[2].c[2]": {
-      "h": "19f55dde8d98",
-      "t": "L’**export SQL de Lucidchart omet les relations**, alors gardez le diagramme pour reconnecter les tables. Nous avons ouvert 5 des 10 fichiers SQL de bases de données d’exemple publiés ici (ouverture uniquement). Les cinq autres se sont arrêtés sur une erreur de syntaxe, souvent sur des instructions au-delà de CREATE TABLE. Aucun export SQL fait par Lucidchart n’a été testé. Vérifiez aussi les vues manquantes. La vue d’un fichier PostgreSQL a été laissée de côté après l’import."
+      "h": "0d4c8899ae9e",
+      "t": "Lucidchart : l'**export SQL omet les relations**, donc les tables arrivent déconnectées. Nous avons ouvert 5 des 10 fichiers SQL de bases d'exemple publiés ici (ouverture uniquement) ; les cinq autres se sont arrêtés sur une erreur de syntaxe, souvent sur des instructions au-delà de CREATE TABLE. Aucun export SQL réalisé par Lucidchart n'a été testé, et la vue d'un fichier PostgreSQL a été omise après importation."
     },
     "alt:lucidchart:compat.table.row[3].c[0]": {
       "h": "b92c45a7f145",
@@ -661,8 +661,8 @@
       "t": "Annuler les déplacements"
     },
     "cmp:lucidchart:gridIntro": {
-      "h": "cc82b211b3bf",
-      "t": "**Vérifiez comment vous renverrez les diagrammes.** Lucidchart propose l’export Visio avec ses formules payantes. Dans draw.io, cet export nécessite l’édition Atlassian."
+      "h": "5e78f5cda50c",
+      "t": "**L'export Visio est réservé aux formules payantes.** Lucidchart le propose sur les formules payantes, et dans draw.io il requiert l'édition Atlassian."
     },
     "cmp:lucidchart:takeaway": {
       "h": "9308646866c9",

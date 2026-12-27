@@ -93,8 +93,8 @@
       "t": "نتائج البحث المظللة من Agent-Native. على Linux، رفض Memos الملاحظات العشر المنشورة بصيغة Markdown من Apple Notes لأن أداة الاستيراد فيه تتوقع ملف ZIP من Memos."
     },
     "rev:memos:method[1][0]": {
-      "h": "735d8e034a69",
-      "t": "أزلنا درجة التطوير من تقييم Apple Notes لأن تحديثات الأمان من Apple تؤرّخ إصدارات macOS دون توضيح موعد تغيير Notes."
+      "h": "ff4365ad3c3d",
+      "t": "أكّدنا تحديثين لـ Apple Notes على Mac، لكننا لم نتمكن من معرفة ما إذا كان Notes تغيّر في خمسة أشهر أخرى."
     },
     "rev:memos:method[2][0]": {
       "h": "4ffd84393340",
@@ -357,8 +357,8 @@
       "t": "لم يُقيّم"
     },
     "gr:reviews/memos:Apple Notes:Development.s": {
-      "h": "fda59cbf897b",
-      "t": "تتضمن تحديثات الأمان من Apple تواريخ إصدارات macOS، لكنها لا توضح لنا متى تغيّر Apple Notes."
+      "h": "ff4365ad3c3d",
+      "t": "أكّدنا تحديثين لـ Apple Notes على Mac، لكننا لم نتمكن من معرفة ما إذا كان Notes تغيّر في خمسة أشهر أخرى."
     },
     "gr:reviews/memos:Apple Notes:Development.st": {
       "h": "5f1009f86533",

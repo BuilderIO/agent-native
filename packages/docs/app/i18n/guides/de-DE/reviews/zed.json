@@ -117,8 +117,8 @@
       "t": "Was Sie übernehmen"
     },
     "rev:zed:compat.table.takeaway": {
-      "h": "271cf4dc5b7e",
-      "t": "**Ihre Projektdateien bleiben in Zed nutzbar.** Eine kleine Bearbeitung kommt sauber zurück, abgesehen von einer Datei, die einen abschließenden Zeilenumbruch erhielt."
+      "h": "036591c627bb",
+      "t": "**Deine Projektdateien bleiben in Zed nutzbar.** Unsere Bearbeitungen stimmten fast Byte für Byte mit den Originalen überein; eine Datei gewann ein abschließendes Zeilenende dazu."
     },
     "rev:zed:compat.table.col[0]": {
       "h": "6e7d50e84f47",

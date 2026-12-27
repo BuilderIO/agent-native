@@ -45,8 +45,8 @@
       "t": "**No ComfyUI, você escolhe o modelo** para cada tarefa, seja para desenhar uma história em quadrinhos, ampliar uma foto ou criar um vídeo. No Midjourney, você pode começar com poucas palavras e orientar o estilo classificando imagens."
     },
     "rev:comfyui:takeaway": {
-      "h": "f2e253cd7e65",
-      "t": "**Escolha o ComfyUI se você repete as mesmas edições em um catálogo** ou precisa manter as fotos dos clientes no seu computador. Experimente configurar uma foto de produto e reutilizar as etapas em outra.\n\n**Continue com o Midjourney se preferir explorar ideias a partir de um prompt, sem escolher modelos.** Antes de cancelar o plano Basic de $10 por mês, confira se o seu computador consegue criar as imagens de que você precisa.\n\nSe quiser gerar imagens localmente com um formulário mais simples e um modelo inicial guiado, o InvokeAI é outra opção gratuita."
+      "h": "6f20fcc29a38",
+      "t": "**Escolha o ComfyUI se você repete as mesmas edições em um catálogo** ou precisa que imagens de clientes fiquem no seu computador. Fluxos de trabalho salvos permitem reutilizar as mesmas etapas em cada foto.\n\n**Mantenha o Midjourney se você prefere explorar ideias a partir de um prompt a escolher modelos.** A geração local precisa de Apple silicon e memória suficiente (16 GB recomendados em um Mac) em vez do plano Basic mensal de $10 do Midjourney.\n\nSe você quer geração local com um formulário mais simples e um modelo inicial guiado, o InvokeAI é outra opção gratuita."
     },
     "rev:comfyui:feedback": {
       "h": "cc2c8a9399ec",
@@ -81,8 +81,8 @@
       "t": "**Os modelos ainda exigem configuração.** Se faltar um modelo, talvez seja necessário baixar vários gigabytes."
     },
     "rev:comfyui:v.bad[1]": {
-      "h": "df554d885aed",
-      "t": "**Experimente um clipe curto antes de planejar um projeto de vídeo.** Um usuário ficou sem memória gráfica só ao carregar um vídeo."
+      "h": "d756bc87f239",
+      "t": "**A geração de vídeo exige muita memória gráfica.** Um usuário ficou sem memória gráfica só ao carregar um vídeo, e outro passou mais de uma hora para fazer nove segundos em um MacBook Pro de 64 GB."
     },
     "rev:comfyui:v.bad[2]": {
       "h": "3958e9d000aa",
@@ -341,8 +341,8 @@
       "t": "Não testado"
     },
     "gr:reviews/comfyui:Midjourney:Development.s": {
-      "h": "d12144062f3d",
-      "t": "Não conseguimos consultar um histórico completo e datado das atualizações do app Midjourney."
+      "h": "d82008e7ce86",
+      "t": "Confirmamos mudanças no Midjourney na web em abril, junho e julho. Não conseguimos verificar os outros nove meses."
     },
     "gr:reviews/comfyui:Midjourney:Development.st": {
       "h": "5f1009f86533",
@@ -373,8 +373,8 @@
       "t": "Mantenha a foto original, os modelos e os complementos junto com o PNG, pois o fluxo de trabalho apenas informa ao ComfyUI quais arquivos usar. Remova os metadados das cópias compartilhadas se quiser manter seus prompts e configurações privados."
     },
     "rev:comfyui:story:many-pictures.b[1].t[0]": {
-      "h": "34fd907e8ed9",
-      "t": "Confira os resultados antes de publicá-los, porque um corte quadrado adequado para sapatos pode cortar as alças de uma bolsa. Em um Mac com 16 GB, gerar quatro imagens seguidas pode levar mais de seis minutos, então planeje de acordo com a velocidade do seu hardware."
+      "h": "6960686d4291",
+      "t": "Um corte quadrado que serve para sapatos pode cortar as alças de uma bolsa. Em um Mac de 16 GB, gerar quatro imagens em sequência pode levar mais de seis minutos."
     },
     "rev:comfyui:story:one-area.b[1].t[0]": {
       "h": "77485442d6f3",
@@ -401,8 +401,8 @@
       "t": "Posso vender imagens que crio no ComfyUI?"
     },
     "rev:comfyui:qa[4][1]": {
-      "h": "cb25c0045806",
-      "t": "**O próprio ComfyUI é de código aberto, então a licença do modelo é que determina isso.** Alguns modelos abertos restringem o uso comercial, então confira os termos de cada modelo que baixar. Para o Midjourney, leia os termos atuais antes de vender qualquer coisa."
+      "h": "9935db80380f",
+      "t": "**O próprio ComfyUI é open source, então a licença do modelo é quem decide.** Alguns modelos abertos restringem o uso comercial, e o Midjourney define suas regras comerciais em seus termos."
     },
     "rev:comfyui:qa[4][2]": {
       "h": "ffbc3679a780",
@@ -477,20 +477,20 @@
       "t": "Com os modelos baixados no seu computador, o ComfyUI funciona offline. O Midjourney gera imagens nos próprios servidores e exige conexão com a internet."
     },
     "hl:comfyui[0].text": {
-      "h": "f872d1a0c12f",
-      "t": "…achei uma interface legal depois que você se acostuma. Copie e cole um fluxo de trabalho para começar se estiver perdido."
+      "h": "de0458251f0c",
+      "t": "Eu estava usando o ComfyUI recentemente e a documentação me mandou arrastar uma captura de tela de uma configuração de nó para carregá-la. Fiquei incrédulo, mas funcionou."
     },
     "hl:comfyui[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:comfyui[1].text": {
-      "h": "de0458251f0c",
-      "t": "Eu estava usando o ComfyUI recentemente e a documentação me disse para arrastar uma captura de tela de uma configuração de nó para carregá-la. Fiquei em descrença, mas funcionou."
-    },
-    "hl:comfyui[1].source": {
       "h": "1a76160646cb",
       "t": "Hacker News, 2024"
+    },
+    "hl:comfyui[1].text": {
+      "h": "f872d1a0c12f",
+      "t": "...achei uma interface legal depois que você se acostuma. Copie/cole um fluxo de trabalho para começar se estiver perdido."
+    },
+    "hl:comfyui[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
     },
     "hl:comfyui[2].text": {
       "h": "2dda1759d981",

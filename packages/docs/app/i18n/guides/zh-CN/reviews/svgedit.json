@@ -77,8 +77,8 @@
       "t": "**请先从 Illustrator 导出一份 SVG 副本。** SVG-Edit 无法打开 .ai 文件，而且返回 SVG 时颜色和明暗效果可能会发生变化。"
     },
     "rev:svgedit:v.bad[2]": {
-      "h": "50f19244eae4",
-      "t": "**长期支持情况不确定。** 维护者于 2026 年 12 月宣布正在寻找接手人，因此将它用于业务前请慎重考虑。"
+      "h": "5136e63a6886",
+      "t": "**长期支持情况尚不确定。** 维护者在 2026 年 12 月宣布，他们正在寻找接手者。"
     },
     "rev:svgedit:win.alt": {
       "h": "52351815a487",
@@ -97,8 +97,8 @@
       "t": "在 SVG-Edit 7.5.0 中绘制的虚构露营地。选中了绿色的大帐篷，帐篷向右移动到湖边，然后回到原位。"
     },
     "rev:svgedit:perf": {
-      "h": "d16caa7e82ba",
-      "t": "**Illustrator 和 VectorCraft 打开精细地图的速度大致相同**，SVG-Edit 慢了大约一秒。在简单标志上你几乎感觉不到差距。\n\n**保存为 SVG 在三款里都感觉很快**，VectorCraft 稍微领先一点。"
+      "h": "79c1b093e979",
+      "t": "**Illustrator 和 VectorCraft 打开一张细节丰富的地图速度大致相同**，SVG-Edit 慢了大约一秒。换成简单标志，差别可能就没那么明显。\n\n**三款应用保存为 SVG 都很快**，VectorCraft 稍稍领先。"
     },
     "rev:svgedit:method[0][0]": {
       "h": "4b9fcecc5b6f",
@@ -125,8 +125,8 @@
       "t": "您提供的文件"
     },
     "rev:svgedit:compat.table.takeaway": {
-      "h": "5e1ec0451113",
-      "t": "先索要一份 SVG 副本，并保留含可编辑文字的原文件。"
+      "h": "bd415bf89ae9",
+      "t": "**SVG-Edit 打不开也存不了 .ai 文件**，导出的 20 个 SVG 中有 13 个在 Illustrator 里恢复正确。"
     },
     "rev:svgedit:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -157,8 +157,8 @@
       "t": "取决于字体"
     },
     "rev:svgedit:compat.table.row[2].c[1]": {
-      "h": "38120091842b",
-      "t": "如果字体缺失，系统会显示另一种字体。制作徽标时，请在导出前于 Illustrator 中将文字转为轮廓，并**保留一份可编辑文字的副本**。"
+      "h": "1bbb03611ec8",
+      "t": "字体缺失时，会用其他字体替代。在 Illustrator 里把标志字母转成轮廓能保留其形状，不过**转成轮廓的文字无法再重新输入**。"
     },
     "rev:svgedit:compat.table.row[3].c[0]": {
       "h": "97152657a9f5",
@@ -209,8 +209,8 @@
       "t": "我的文字在 SVG-Edit 中显示效果会一样吗？"
     },
     "rev:svgedit:qa[1][1]": {
-      "h": "531fdfd91e93",
-      "t": "**缺少字体会改变文本的外观。**在 Illustrator 中将 Logo 字样转为轮廓可以保留字形，但请留一份保留可编辑文本的副本，方便后续修改。"
+      "h": "a1135b356f76",
+      "t": "**缺失字体会改变文字的外观。** 在 Illustrator 里把标志字形转成轮廓能保留其形状，不过转成轮廓的文字不能再作为活文本编辑了。"
     },
     "rev:svgedit:qa[1][2]": {
       "h": "426874587a52",
@@ -221,8 +221,8 @@
       "t": "SVG-Edit 能为打印机制作 PDF 吗？"
     },
     "rev:svgedit:qa[2][1]": {
-      "h": "1d6c70b87b24",
-      "t": "SVG-Edit 会在 PDF 中嵌入**绘图的平面图片**，放大时边缘可能会变模糊。请询问印刷商是否可以接受，或者使用 VectorCraft 或 Illustrator 制作 PDF。"
+      "h": "05cd3861379b",
+      "t": "SVG-Edit 会把**你的线条稿的一张平面图片**放进 PDF，所以放大时边缘可能发软。VectorCraft 和 Illustrator 则导出矢量 PDF。"
     },
     "rev:svgedit:qa[2][2]": {
       "h": "b4b8fa8908db",
@@ -353,16 +353,16 @@
       "t": "可以取消组合导入的图稿并调整曲线吗？"
     },
     "rev:svgedit:story:ungroup-and-curves.b[0].t[0]": {
-      "h": "c9e968c5ba38",
-      "t": "**可以，您可以取消形状组合来编辑标签或曲线，但请在之后检查文件。** 在 SVG-Edit 中，钢笔称为 Path 工具；右键点击组合即可取消组合元素，然后编辑其中一个部分。"
+      "h": "7c01bfa0d55c",
+      "t": "**可以取消形状组合来编辑标签或曲线，但复杂 artwork 可能会损坏。** 在 SVG-Edit 里，钢笔叫 Path 工具，右键点击组合可以取消组合元素，从而编辑其中一部分。"
     },
     "rev:svgedit:story:ungroup-and-curves.b[1].t[0]": {
       "h": "6a240f885a89",
       "t": "20个 Illustrator SVG 里有13个编辑后看起来正确，不过两个把文字拆成了额外的片段，大多数问题涉及颜色或着色。"
     },
     "rev:svgedit:story:ungroup-and-curves.b[2].t[0]": {
-      "h": "9f7058598614",
-      "t": "在 SVG-Edit 的错误跟踪页面上，用户也报告导入的图稿会损坏，或在取消组合后控制点发生偏移；在 Linux 上缩放时，曲线控制柄也可能移动。取消组合复杂图稿前，请备份原始 SVG。"
+      "h": "312a19c02019",
+      "t": "在 SVG-Edit 的问题跟踪器上，用户还反馈取消组合后导入的 artwork 会损坏或控制点漂移，在 Linux 上缩放时曲线手柄也会移位。"
     },
     "rev:svgedit:story:limits-and-print.heading": {
       "h": "881b3d3da2dd",

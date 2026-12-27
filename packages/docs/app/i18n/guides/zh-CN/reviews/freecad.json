@@ -41,8 +41,8 @@
       "t": "**FreeCAD 能让新设计从草图继续推进到更多环节。**您可以创建活动关节、绘制零件并规划铣削切削。\n\nSOLIDWORKS 订阅版包含基本铣削功能的文档。对于已有项目，更大的区别在于，您能否回到那个导致孔位错误的草图。"
     },
     "rev:freecad:takeaway": {
-      "h": "5158b517a3b5",
-      "t": "**如果是我们自己制作的新零件，我们会换用 FreeCAD。**FreeCAD 让我们能够修改同一个零件、把它放到图纸上，并查看刀具会留下什么。在迁移较旧的 FreeCAD 设计之前，先尝试修改一个尺寸，并检查所有依赖它的特征。\n\n**如果客户会发回原生零件文件供修改，我们会继续使用 SOLIDWORKS。**请确认 STEP 实体是否足够。如果接手的人需要通过编辑草图来移动孔，就继续在 SOLIDWORKS 中保留原始设计。"
+      "h": "5a21e3179488",
+      "t": "**自己设计的新零件，我们愿意改用 FreeCAD。** FreeCAD 让我们修改同一个零件、放上图纸，并看到刀具会留下什么，不过改尺寸时一个旧设计的一条圆边坏了，另一个则转换失败。\n\n**如果客户会把原生零件发回来修改，我们会继续用 SOLIDWORKS。** 先问清楚 STEP 实体是否够用。如果下一个人需要通过修改你的草图来移动孔位，请把原始设计留在 SOLIDWORKS 里。"
     },
     "rev:freecad:feedback": {
       "h": "78c295fe01f5",
@@ -69,8 +69,8 @@
       "t": "**切削前检查刀具路径。**铣削模拟可以显示刀具会留下哪些毛坯材料。"
     },
     "rev:freecad:v.bad[0]": {
-      "h": "0517fe8e5952",
-      "t": "**请索要 STEP，然后检查几何。**FreeCAD 无法打开原生 SOLIDWORKS 零件，重打开的 STEP 装配体即便仍报告出不可能的负体积，也能通过 FreeCAD 的有效性检查。"
+      "h": "5c278df83099",
+      "t": "**原生 SOLIDWORKS 零件打不开，STEP 几何还可能悄悄损坏。** 我们的 10 个 SOLIDWORKS 零件一个也没打开，重新打开的一个 STEP 装配体通过了 FreeCAD 的有效性检查，却报告了不可能的负体积。"
     },
     "rev:freecad:v.bad[1]": {
       "h": "5d8fe707e3ab",
@@ -81,8 +81,8 @@
       "t": "**钣金需要额外设置。**你需要 SheetMetal 附加组件和一个 Python 依赖，而当 FreeCAD 内置目录无法加载时只能手动安装。"
     },
     "rev:freecad:v.bad[3]": {
-      "h": "889f4a2721a8",
-      "t": "**调整大模型大小前请先保存。**FreeCAD 在缩放重型模型时崩溃过一次，不过重新打开后重试成功了。"
+      "h": "5668eb6df57e",
+      "t": "**FreeCAD 在缩放大型模型时崩溃过。** 它在我们 4 次计时运行里崩溃了一次，之前的一次尝试里也崩过，不过重试后成功了。"
     },
     "rev:freecad:win.alt": {
       "h": "363fb836fc74",
@@ -121,8 +121,8 @@
       "t": "FreeCAD 中带有两个孔的灰色支架。视图从斜角转为正上方，然后再转回来。"
     },
     "rev:freecad:perf": {
-      "h": "c5a1f6fb5075",
-      "t": "**打开和导出重型的 STEP 装配体时，SolidCraft 的感觉比 FreeCAD 灵敏得多。**FreeCAD 缩放整个模型时可能稍快，但请先保存，因为我们的程序在调整大小时崩溃过一次。\n\nSOLIDWORKS 只在 Windows 上运行，所以此处不为其计时，其他模型的速度也可能不同。"
+      "h": "0b4ca7e3b9b6",
+      "t": "**SolidCraft 比 FreeCAD 明显更利落**，尤其是在打开和导出沉重的 STEP 装配体时。FreeCAD 在缩放整个模型时稍快一些，不过它在那次任务中崩溃过一次。\n\nSOLIDWORKS 只在 Windows 上运行，所以这里没有计时，不同机型上的速度也可能不同。"
     },
     "rev:freecad:method[0][0]": {
       "h": "3dc60a2d4a71",
@@ -169,8 +169,8 @@
       "t": "我可以把编辑后的零件交回给 SOLIDWORKS 吗？"
     },
     "rev:freecad:compat.body": {
-      "h": "4d57c3d6a6df",
-      "t": "我们没有在 SOLIDWORKS 中打开过 FreeCAD 保存的副本，因此在依赖它之前，**请让对方检查他们那边的文件**。"
+      "h": "47d725c4c302",
+      "t": "**传回 SOLIDWORKS 的往返还没有测试。** 我们只在 FreeCAD 里重新打开 FreeCAD 保存的副本，没有在 SOLIDWORKS 里打开过。"
     },
     "rev:freecad:compat.evidence": {
       "h": "d789da2fc069",
@@ -181,8 +181,8 @@
       "t": "您提供的文件"
     },
     "rev:freecad:compat.table.takeaway": {
-      "h": "e0f6fee796de",
-      "t": "请索要 STEP 文件，保留 SOLIDWORKS 原始文件，并在继续发送 STEP 文件前检查一个已知尺寸。我们没有测试将修改后的零件发回 SOLIDWORKS。"
+      "h": "de4e69d03231",
+      "t": "**原生 SOLIDWORKS 零件打不开（10 个中 0 个打开成功），我们也没有测试把 FreeCAD 的 STEP 副本传回 SOLIDWORKS。** STEP 只带入实体形状，不带草图和配合。"
     },
     "rev:freecad:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -197,8 +197,8 @@
       "t": "尝试的 10 个文件全部无法打开，仅测试了打开功能"
     },
     "rev:freecad:compat.table.row[0].c[1]": {
-      "h": "4001b9f8e0b6",
-      "t": "**请对方提供 STEP 副本。** 我们的原生零件文件都无法打开，也没有尝试打开原生装配体文件。"
+      "h": "4bff94d17c35",
+      "t": "**我们的 10 个原生零件一个也没打开**，原生装配体也没有试过。需要改用 STEP 副本。"
     },
     "rev:freecad:compat.table.row[1].c[0]": {
       "h": "bec9d8cd1e0b",
@@ -221,8 +221,8 @@
       "t": "展开图案和孔已导出"
     },
     "rev:freecad:compat.table.row[3].c[1]": {
-      "h": "465ef27b792d",
-      "t": "展开一个弯曲零件会导出带完整孔洞的平面 DXF。切割前请与你的加工方确认折弯扣除量，因为我们没有折弯过实体零件。"
+      "h": "4d8b23d37282",
+      "t": "展开一个弯曲零件可以导出带完整孔洞的平面 DXF（我们的保留了全部 5 个孔），不过我们还没有真的弯一块实物来验证折弯补偿。"
     },
     "rev:freecad:story:resize-a-part.heading": {
       "h": "2f179b8c53ff",
@@ -269,8 +269,8 @@
       "t": "我可以为钣金加工车间生成平板展开图吗？"
     },
     "rev:freecad:story:flat-pattern.body": {
-      "h": "2a7ac586fee1",
-      "t": "**可以，需使用免费的 SheetMetal 插件。**您可以展开弯曲零件，并将平面 DXF 文件发送给加工厂。\n\n我们的支架保留了全部五个孔，但我们没有弯折实体零件。切割前请与加工厂确认折弯余量。"
+      "h": "4d27cf484277",
+      "t": "**可以，用免费的 SheetMetal 附加组件。** 你可以展开弯曲零件，并把平面 DXF 发给加工方。\n\n我们的支架平面 DXF 保留了全部 5 个孔，不过我们还没有真的弯一块实物来验证折弯补偿。"
     },
     "rev:freecad:story:flat-pattern.img[0].alt": {
       "h": "c8dc95b2fd04",
@@ -281,8 +281,8 @@
       "t": "我可以为 CNC 铣床规划切削路径吗？"
     },
     "rev:freecad:story:milling.body": {
-      "h": "d1b37eec21c3",
-      "t": "**FreeCAD 可在切割前帮你发现问题。**仿真显示角落里留下了两条细小的残料。\n\n请分别为凹槽、外轮廓和螺纹孔规划工序，并先配置你的机床配置。我们尚未在实体铣床上验证过 FreeCAD 的 G 代码。"
+      "h": "3c519bdbe7f6",
+      "t": "**FreeCAD 适合在切割前发现问题。** 模拟显示角落里还留着 2 条细小的余料。\n\n我们的 GRBL 程序只包含型腔和外轮廓，螺纹孔留待单独工序，FreeCAD 还提醒机器缺失。我们没有在真实铣床上验证 FreeCAD 的 G 代码。"
     },
     "rev:freecad:story:milling.img[0].alt": {
       "h": "b11c9ad41eef",
@@ -321,8 +321,8 @@
       "t": "我能用 FreeCAD 给加工厂提供图纸吗？"
     },
     "rev:freecad:qa[2][1]": {
-      "h": "a695168151d6",
-      "t": "**使用带标题栏的 TechDraw 模板。**我们在应用中放置视图和尺寸，然后导出了 PDF。发送前，请检查模板示例中的材料和公差值，并补上缺少的尺寸。"
+      "h": "029a2e9dea3a",
+      "t": "**使用带标题栏的 TechDraw 模板。** 模板自带示例材料和公差值，但孔螺纹和型腔深度仍需要手动添加。"
     },
     "rev:freecad:qa[2][2]": {
       "h": "7b6ef58ce78b",

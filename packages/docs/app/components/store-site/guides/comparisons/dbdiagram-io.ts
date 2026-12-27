@@ -344,7 +344,7 @@ export const dbdiagramIo: GuideData = {
   questions: [
     [
       "Can ChartDB open my dbdiagram.io diagram?",
-      "**Not reliably.** ChartDB sometimes accepted the DBML text but did nothing when we chose Import. Check the defaults on text fields even if the diagram opens.",
+      "**ChartDB can accept DBML and still do nothing on Import.** Text-field defaults can be wrong even on diagrams that open.",
       "ChartDB’s import choices in its code",
       "https://github.com/chartdb/chartdb/blob/ee95448d154cfdcf65264c45745f440c0480ef84/src/dialogs/import-database-dialog/import-database-dialog.tsx",
     ],

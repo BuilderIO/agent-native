@@ -41,8 +41,8 @@
       "t": "**रोज़ इस्तेमाल किए जाने वाले एक्सटेंशन से शुरुआत करें।** अगर आप किसी कंटेनर में काम करते हैं, तो आपको उसे खुद सेट अप करना होगा और उसके अंदर code-server चलाना होगा।\n\nOpen VSX में Microsoft का Dev Containers एक्सटेंशन नहीं था। अगर आप कभी-कभी ब्राउज़र से एडिट करना चाहते हैं, तो Microsoft का मुफ़्त वेब एडिटर यह काम करता है। Open VSX में Pylance और Live Share समेत Microsoft के कुछ लोकप्रिय एक्सटेंशन नहीं हैं, इसलिए पहले अपने एक्सटेंशन जाँच लें।"
     },
     "rev:code-server:takeaway": {
-      "h": "58f7551f94c4",
-      "t": "**अगर Agent-Native के अंदर एडिटर को अपनी ज़रूरत के मुताबिक बदलना चाहते हैं, तो VS Code (OSS) आज़माएँ।** पहले Open VSX में अपने सबसे ज़्यादा इस्तेमाल होने वाले पाँच एक्सटेंशन जाँच लें।\n\n**अगर आप Pylance या Microsoft के C# या C++ टूल पर निर्भर हैं, तो VS Code बनाए रखें।** लैपटॉप और टैबलेट पर एक ही प्रोजेक्ट इस्तेमाल करने के लिए, आप खुद code-server होस्ट कर सकते हैं।"
+      "h": "abbc278da70d",
+      "t": "**यदि आप Agent-Native के अंदर एडिटर को अनुकूलित करना चाहते हैं, तो VS Code (OSS) आज़माएँ।**\n\n**यदि आप Pylance या Microsoft के C# या C++ टूलों पर निर्भर हैं, तो VS Code रखें।** एक ही प्रोजेक्ट का उपयोग लैपटॉप और टैबलेट दोनों से करने के लिए, आप स्वयं code-server होस्ट कर सकते हैं।"
     },
     "rev:code-server:feedback": {
       "h": "ecf2710c495b",
@@ -165,8 +165,8 @@
       "t": "50 में से 36 सूचीबद्ध"
     },
     "rev:code-server:compat.table.row[2].c[1]": {
-      "h": "a8aaef35b207",
-      "t": "**सबसे अधिक इंस्टॉल किए गए 50 VS Code एक्सटेंशनों में से केवल 36 Open VSX में सूचीबद्ध हैं।** Pylance, Live Share, Remote SSH, Dev Containers और Microsoft C#/C++ गायब हैं, इसलिए बदलने से पहले वहाँ अपने एक्सटेंशन जाँचें।"
+      "h": "3c743a9b032a",
+      "t": "Open VSX ने हमने जाँचे गए 50 सबसे अधिक इंस्टॉल किए गए VS Code एक्सटेंशनों में से 36 को सूचीबद्ध किया (GitLens, Prettier और ESLint सहित); **Pylance, Live Share, Remote SSH, Dev Containers और Microsoft C#/C++ गायब थे।**"
     },
     "rev:code-server:story:extensions.heading": {
       "h": "81f552705129",

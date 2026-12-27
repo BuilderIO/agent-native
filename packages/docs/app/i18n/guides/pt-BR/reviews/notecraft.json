@@ -33,8 +33,8 @@
       "t": "No Mac, seções coloridas separam as páginas. Os resultados da busca ficam ao lado da página aberta para você acompanhar um assunto em vários blocos de anotações."
     },
     "rev:notecraft:snag": {
-      "h": "a6e530515303",
-      "t": "Mantenha um backup fora do Agent-Native. Exportar um caderno falhou, o menu Arquivo congelou, e excluir uma página ou seção trouxe um erro de lixeira. O menu Arquivo funciona na versão web mais nova."
+      "h": "c44f20e4c732",
+      "t": "No Agent-Native, exportar um notebook falhou, o menu Arquivo travou, e excluir uma página ou seção exibiu um erro de lixeira. O menu Arquivo funcionou na versão web mais nova."
     },
     "rev:notecraft:comparison": {
       "h": "5697d03daef4",
@@ -141,8 +141,8 @@
       "t": "O que você importa"
     },
     "rev:notecraft:compat.table.takeaway": {
-      "h": "527bed10e932",
-      "t": "**O A cobre o texto importado.** Todos os dez arquivos passaram nessa conferência. Confira imagens e escrita à mão separadamente antes de guardar os originais."
+      "h": "621f542abfd8",
+      "t": "**O A cobre apenas texto importado.** Todos os dez arquivos passaram nessa verificação; imagens e escrita à mão não fazem parte dessa nota."
     },
     "rev:notecraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",

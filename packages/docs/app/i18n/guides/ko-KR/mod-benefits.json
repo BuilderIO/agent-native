@@ -2,7 +2,7 @@
   "units": {
     "mod:simple-sidebar:intro": {
       "h": "0dd00b27a208",
-      "t": "새 메시지가 와도 고정된 채팅은 제자리에 유지되고, 프로젝트 전체에서 ‘고정’ 항목이 먼저 표시됩니다. ‘최근’ 항목은 마지막으로 보낸 순서대로 정렬됩니다. 각 행에는 제공업체 로고, 제목, 상태 표시 또는 짧은 시간만 표시됩니다."
+      "t": "**새 메시지가 와도 고정된 채팅은 제자리에 유지되고**, 프로젝트 전체에서 ‘고정’ 항목이 먼저 표시됩니다. ‘최근’ 항목은 마지막으로 보낸 순서대로 정렬됩니다. 각 행에는 제공업체 로고, 제목, 상태 표시 또는 짧은 시간만 표시됩니다."
     },
     "mod:simple-sidebar:points.0": {
       "h": "85011d3749f7",
@@ -22,7 +22,7 @@
     },
     "mod:mail-priority-inbox:intro": {
       "h": "719072f5d62e",
-      "t": "구분 없는 목록 대신 먼저 확인해야 할 대화를 높음, 보통, 낮음으로 나눠 확인하세요."
+      "t": "구분 없는 목록 대신 **먼저 확인해야 할 대화를 높음, 보통, 낮음으로 나눠 확인하세요**."
     },
     "mod:mail-priority-inbox:points.0": {
       "h": "a01db5d6f0bc",
@@ -38,7 +38,7 @@
     },
     "mod:figcraft-classic-tools:intro": {
       "h": "f4fc21a9168a",
-      "t": "도구 모음을 창 위쪽으로 옮기고 왼쪽에는 레이어, 오른쪽에는 디자인을 배치해 Figma의 이전 레이아웃처럼 사용할 수 있습니다."
+      "t": "**도구 모음을 창 위쪽으로 옮기고** 왼쪽에는 레이어, 오른쪽에는 디자인을 배치해 Figma의 이전 레이아웃처럼 사용할 수 있습니다."
     },
     "mod:figcraft-classic-tools:points.0": {
       "h": "ee9ada9cbba3",
@@ -62,7 +62,7 @@
     },
     "mod:calendar-conflict-preview:intro": {
       "h": "f2ca52f0bcfc",
-      "t": "초대장을 보내기 전에 제안한 회의 시간이 다른 일정과 겹치는지 확인하세요."
+      "t": "초대장을 보내기 전에 **제안한 회의 시간이 다른 일정과 겹치는지** 확인하세요."
     },
     "mod:calendar-conflict-preview:points.0": {
       "h": "1b7a4598b97d",
@@ -78,7 +78,7 @@
     },
     "mod:browser-element-picker:intro": {
       "h": "ddc7d7a0447a",
-      "t": "채팅 옆 브라우저에서 페이지 요소를 선택하면, 다음 메시지 위에 삭제할 수 있는 칩으로 추가됩니다. 칩에 요소 이름이 표시되어 요청하려는 페이지 부분을 정확히 가리킬 수 있습니다."
+      "t": "채팅 옆 브라우저에서 **페이지 요소를 선택하면, 다음 메시지 위에 삭제할 수 있는 칩으로 추가됩니다**. 칩에 요소 이름이 표시되어 요청하려는 페이지 부분을 정확히 가리킬 수 있습니다."
     },
     "mod:browser-element-picker:points.0": {
       "h": "74457f3a12a5",
@@ -98,7 +98,7 @@
     },
     "mod:mail-split-pane:intro": {
       "h": "33a6e74ad524",
-      "t": "받은 편지함 목록은 왼쪽에 두고 선택한 대화는 오른쪽에서 읽어, 메시지를 하나씩 열지 않아도 됩니다."
+      "t": "**받은 편지함 목록은 왼쪽에 두고 선택한 대화는 오른쪽에서 읽어**, 메시지를 하나씩 열지 않아도 됩니다."
     },
     "mod:mail-split-pane:points.0": {
       "h": "0c1e0e4ed202",
@@ -114,7 +114,7 @@
     },
     "mod:excalidraw-code-window:intro": {
       "h": "c007b9e955e1",
-      "t": "읽기 쉬운 코드 예제를 설명하는 다이어그램 부분 옆에 배치하세요."
+      "t": "**읽기 쉬운 코드 예제**를 설명하는 다이어그램 부분 옆에 배치하세요."
     },
     "mod:excalidraw-code-window:points.0": {
       "h": "8021e987c6af",
@@ -130,7 +130,7 @@
     },
     "mod:inbox:intro": {
       "h": "c3a459bc821e",
-      "t": "받은 편지함은 ‘고정’ 및 ‘최근’ 위에 표시되며, 프로젝트 전체에서 답변, 승인, 계획 검토를 기다리는 항목을 모아 보여줍니다. 대기 중인 채팅은 한 번만 표시되고, 해당 채팅에서 답하면 원래 위치로 돌아갑니다."
+      "t": "받은 편지함은 ‘고정’ 및 ‘최근’ 위에 표시되며, **프로젝트 전체에서 답변, 승인, 계획 검토를 기다리는 항목**을 모아 보여줍니다. 대기 중인 채팅은 한 번만 표시되고, 해당 채팅에서 답하면 원래 위치로 돌아갑니다."
     },
     "mod:inbox:points.0": {
       "h": "affa97e71f47",
@@ -150,7 +150,7 @@
     },
     "mod:photocraft-history-wipe:intro": {
       "h": "4893b8e2754d",
-      "t": "앞뒤로 전환하지 않고 편집 내용이 어떻게 바뀌었는지 확인하세요. 이전 버전과 현재 그림을 캔버스에 함께 표시하고, 두 버이 사이의 구분선을 드래그할 수 있습니다."
+      "t": "앞뒤로 전환하지 않고 **편집 내용이 어떻게 바뀌었는지 확인하세요**. 이전 버전과 현재 그림을 캔버스에 함께 표시하고, 두 버이 사이의 구분선을 드래그할 수 있습니다."
     },
     "mod:photocraft-history-wipe:points.0": {
       "h": "39ce1357974e",
@@ -174,7 +174,7 @@
     },
     "mod:calendar-focus-blocks:intro": {
       "h": "2668ac614eb2",
-      "t": "일정이 바쁜 캘린더에서 빈 시간을 하나씩 확인하지 않고도 방해받지 않는 한두 시간을 찾으세요."
+      "t": "일정이 바쁜 캘린더에서 빈 시간을 하나씩 확인하지 않고도 **방해받지 않는 한두 시간을 찾으세요**."
     },
     "mod:calendar-focus-blocks:points.0": {
       "h": "cc4f784cf8c4",
@@ -190,7 +190,7 @@
     },
     "mod:mail-compose-dock:intro": {
       "h": "8f509904ea40",
-      "t": "답장할 메일을 작성창으로 가리지 않고, 받은 편지함을 보면서 초안을 작성하세요."
+      "t": "답장할 메일을 작성창으로 가리지 않고, **받은 편지함을 보면서** 초안을 작성하세요."
     },
     "mod:mail-compose-dock:points.0": {
       "h": "36f54328ef76",
@@ -202,7 +202,7 @@
     },
     "mod:mail-unanswered-questions:intro": {
       "h": "14e4c5cfd350",
-      "t": "답장을 보내기 전에 상대방의 메시지에 있는 질문 중 초안에서 답하지 않은 항목을 확인하세요."
+      "t": "답장을 보내기 전에 **상대방의 메시지에 있는 질문 중 초안에서 답하지 않은 항목을 확인하세요**."
     },
     "mod:mail-unanswered-questions:points.0": {
       "h": "da88744304c1",
@@ -214,7 +214,7 @@
     },
     "mod:calendar-meeting-briefs:intro": {
       "h": "b8442ab818ea",
-      "t": "일정에서 바로 읽을 수 있는 비공개 브리프로 회의를 준비하세요."
+      "t": "일정에서 바로 읽을 수 있는 **비공개 브리프**로 회의를 준비하세요."
     },
     "mod:calendar-meeting-briefs:points.0": {
       "h": "49022043c4ad",
@@ -270,7 +270,7 @@
     },
     "mod:squoosh-batch-compression:intro": {
       "h": "5fae88364937",
-      "t": "Squoosh의 기본 JPEG 설정으로 사진을 JPEG로 압축하고 원본 크기와 결과를 각각 비교하세요. 완성된 JPEG를 ZIP 하나로 저장하거나 개별적으로 저장할 수 있습니다."
+      "t": "**Squoosh의 기본 JPEG 설정으로 사진을 JPEG로 압축하고** 원본 크기와 결과를 각각 비교하세요. 완성된 JPEG를 ZIP 하나로 저장하거나 개별적으로 저장할 수 있습니다."
     },
     "mod:squoosh-batch-compression:points.0": {
       "h": "ecc984443478",
@@ -290,7 +290,7 @@
     },
     "mod:super-productivity-freshstart:intro": {
       "h": "1acd9089bb28",
-      "t": "선택한 놓친 날짜의 계획을 마감일 변경 없이 오늘이나 이후 날짜로 한 번에 옮기세요. 선택 막대에 이동할 수 있는 선택된 작업 수가 표시됩니다."
+      "t": "**선택한 놓친 날짜의 계획을 마감일 변경 없이 오늘이나 이후 날짜로 한 번에 옮기세요**. 선택 막대에 이동할 수 있는 선택된 작업 수가 표시됩니다."
     },
     "mod:super-productivity-freshstart:points.0": {
       "h": "e5f12ddcb96e",
@@ -310,7 +310,7 @@
     },
     "mod:super-productivity-focus3:intro": {
       "h": "0a9145be90fe",
-      "t": "Today에서 작업을 최대 세 개까지 별표로 표시해 맨 위에 고정하고 나머지는 접어 두세요. 우선순위가 높은 작업과 오늘 또는 이전 날짜가 마감인 작업은 계속 표시됩니다."
+      "t": "**Today에서 작업을 최대 세 개까지 별표로 표시해 맨 위에 고정하고 나머지는 접어 두세요**. 우선순위가 높은 작업과 오늘 또는 이전 날짜가 마감인 작업은 계속 표시됩니다."
     },
     "mod:super-productivity-focus3:points.0": {
       "h": "e74f12e5d908",
@@ -326,7 +326,7 @@
     },
     "mod:dbeaver-assistant:intro": {
       "h": "71a41c502cd5",
-      "t": "긴 SQL 쿼리의 한 부분을 설명해 달라고 어시스턴트에게 요청하세요."
+      "t": "**긴 SQL 쿼리의 한 부분을 설명해 달라고** 어시스턴트에게 요청하세요."
     },
     "mod:dbeaver-assistant:points.0": {
       "h": "ee6efe7cbbfe",
@@ -342,7 +342,7 @@
     },
     "mod:excalidraw-slides:intro": {
       "h": "e2cb86832335",
-      "t": "그림 도구를 숨긴 채 화이트보드의 프레임을 한 장씩 발표하세요."
+      "t": "그림 도구를 숨긴 채 화이트보드의 **프레임을 한 장씩** 발표하세요."
     },
     "mod:excalidraw-slides:points.0": {
       "h": "0a15e4a3277a",
@@ -358,7 +358,7 @@
     },
     "mod:excalidraw-dark:intro": {
       "h": "a7e406da8af2",
-      "t": "Desktop이 다크 모드로 전환될 때 보드 배경을 검은색으로 바꾸세요."
+      "t": "Desktop이 다크 모드로 전환될 때 **보드 배경을 검은색으로** 바꾸세요."
     },
     "mod:excalidraw-dark:points.0": {
       "h": "897b433c79c3",
@@ -374,7 +374,7 @@
     },
     "mod:opencode-review:intro": {
       "h": "a4c75873b3a8",
-      "t": "에이전트가 변경한 파일을 하나씩 검토하고 각 파일을 검토 완료로 표시해 남은 항목을 파악하세요."
+      "t": "**에이전트가 변경한 파일을 하나씩 검토하고** 각 파일을 검토 완료로 표시해 남은 항목을 파악하세요."
     },
     "mod:opencode-review:points.0": {
       "h": "ecbf976f60ed",
@@ -394,7 +394,7 @@
     },
     "mod:photocraft-darkroom:intro": {
       "h": "36c632155c51",
-      "t": "편집 패널을 어두운 캔버스 위에 띄워 넓은 사진을 편하게 작업하세요."
+      "t": "편집 패널을 어두운 캔버스 위에 띄워 **넓은 사진을 편하게 작업하세요**."
     },
     "mod:photocraft-darkroom:points.0": {
       "h": "da142ab163c6",
@@ -422,7 +422,7 @@
     },
     "mod:appflowy-assistant:intro": {
       "h": "21b10f441b90",
-      "t": "페이지에서 선택한 텍스트를 복사해 다른 곳에 붙여넣지 않고 어시스턴트에게 물어보세요."
+      "t": "**페이지에서 선택한 텍스트**를 복사해 다른 곳에 붙여넣지 않고 어시스턴트에게 물어보세요."
     },
     "mod:appflowy-assistant:points.0": {
       "h": "684d8b16b88a",
@@ -446,7 +446,7 @@
     },
     "mod:photocraft-agent-mentions:intro": {
       "h": "c395890e1718",
-      "t": "작업 중인 레이어의 크기를 채팅에 복사하지 않고 어시스턴트에게 질문하세요."
+      "t": "**작업 중인 레이어**의 크기를 채팅에 복사하지 않고 어시스턴트에게 질문하세요."
     },
     "mod:photocraft-agent-mentions:points.0": {
       "h": "452d2c8b53ea",
@@ -462,7 +462,7 @@
     },
     "mod:appflowy-export-markdown:intro": {
       "h": "903f83193050",
-      "t": "페이지, 스페이스 또는 전체 워크스페이스를 AppFlowy에서 일반 Markdown 파일로 내보내 어디서나 보관하고 검색하고 편집하세요."
+      "t": "페이지, 스페이스 또는 전체 워크스페이스를 AppFlowy에서 **일반 Markdown 파일로 내보내 어디서나 보관하고 검색하고 편집하세요**."
     },
     "mod:appflowy-export-markdown:points.0": {
       "h": "95f955f20010",
@@ -482,7 +482,7 @@
     },
     "mod:chrome-devtools-responsive-bar:intro": {
       "h": "a6faadea2633",
-      "t": "로컬 빌드를 공유하기 전에 가로로 스크롤해야 하는 페이지를 찾아보세요."
+      "t": "로컬 빌드를 공유하기 전에 **가로로 스크롤해야 하는 페이지를 찾아보세요**."
     },
     "mod:chrome-devtools-responsive-bar:points.0": {
       "h": "41b89e63ef86",
@@ -534,7 +534,7 @@
     },
     "mod:excalidraw-agent-mentions:intro": {
       "h": "cc60997a39d6",
-      "t": "에이전트가 바꾸길 원하는 다이어그램의 정확한 위치에 요청을 고정하세요."
+      "t": "에이전트가 바꾸길 원하는 다이어그램의 정확한 위치에 **요청을 고정하세요**."
     },
     "mod:excalidraw-agent-mentions:points.0": {
       "h": "1047a1a599c1",
@@ -550,7 +550,7 @@
     },
     "mod:excalidraw-export-grid:intro": {
       "h": "6fd16b62ee97",
-      "t": "모눈종이에 그린 평면도를 공유할 때 축척이 보이도록 하세요."
+      "t": "모눈종이에 그린 평면도를 공유할 때 **축척이 보이도록 하세요**."
     },
     "mod:excalidraw-export-grid:points.0": {
       "h": "df1cb40ff096",
@@ -582,7 +582,7 @@
     },
     "mod:excalidraw-insert-equation:intro": {
       "h": "470f8944b213",
-      "t": "조판된 수식을 보드에 넣고 나중에 수정할 수 있도록 LaTeX도 보관하세요."
+      "t": "조판된 수식을 보드에 넣고 나중에 수정할 수 있도록 **LaTeX도 보관하세요**."
     },
     "mod:excalidraw-insert-equation:points.0": {
       "h": "b7c51b0d100a",
@@ -598,7 +598,7 @@
     },
     "mod:excalidraw-paste-table:intro": {
       "h": "04472939afb6",
-      "t": "스프레드시트 범위를 보드에 편집 가능한 표로 가져오세요."
+      "t": "스프레드시트 범위를 보드에 **편집 가능한 표**로 가져오세요."
     },
     "mod:excalidraw-paste-table:points.0": {
       "h": "ff258d1c9e3c",
@@ -614,7 +614,7 @@
     },
     "mod:figcraft-compare-gaps:intro": {
       "h": "e991f3b243b8",
-      "t": "카드의 행이나 열 간격이 일정하지 않게 되는 지점을 정확히 확인하세요. 이웃한 각 레이어 사이의 간격이 캔버스에 픽셀 단위로 표시됩니다."
+      "t": "**카드의 행이나 열 간격이 일정하지 않게 되는 지점을 정확히 확인하세요**. 이웃한 각 레이어 사이의 간격이 캔버스에 픽셀 단위로 표시됩니다."
     },
     "mod:figcraft-compare-gaps:points.0": {
       "h": "068ded7219c9",
@@ -634,7 +634,7 @@
     },
     "mod:figcraft-export-presets:intro": {
       "h": "78108d51d67c",
-      "t": "레이어 또는 프레임 하나를 1x, 2x, 3x 크기로 한 번에 내보내세요. 크기마다 직접 추가하고 이름을 붙일 필요가 없습니다."
+      "t": "**레이어 또는 프레임 하나를 1x, 2x, 3x 크기로 한 번에 내보내세요**. 크기마다 직접 추가하고 이름을 붙일 필요가 없습니다."
     },
     "mod:figcraft-export-presets:points.0": {
       "h": "926fc5bbfcc5",
@@ -674,7 +674,7 @@
     },
     "mod:figcraft-simulate-colorblindness:intro": {
       "h": "7e8a84d0362d",
-      "t": "색각 차이가 있는 독자가 페이지를 어떻게 볼 수 있는지 미리 보고, 색상만으로 의미를 전달하는 요소가 있는지 확인하세요."
+      "t": "색각 차이가 있는 독자가 페이지를 어떻게 볼 수 있는지 미리 보고, **색상만으로 의미를 전달하는 요소가 있는지 확인하세요**."
     },
     "mod:figcraft-simulate-colorblindness:points.0": {
       "h": "d7b1916b65fc",
@@ -694,7 +694,7 @@
     },
     "mod:vscode-canvas:intro": {
       "h": "dce7550b61f5",
-      "t": "열린 탭을 확대할 수 있는 캔버스에 펼쳐 놓으세요. 각 카드는 실제 편집기입니다. 가져오기 선을 따라 파일을 찾아 그곳에서 편집하세요."
+      "t": "**열린 탭을 확대할 수 있는 캔버스에 펼쳐 놓으세요. 각 카드는 실제 편집기입니다**. 가져오기 선을 따라 파일을 찾아 그곳에서 편집하세요."
     },
     "mod:vscode-canvas:points.0": {
       "h": "6cd09af83f54",
@@ -714,7 +714,7 @@
     },
     "mod:vscode-live-component:intro": {
       "h": "a972775c5cd3",
-      "t": "React 컴포넌트가 JSX 태그 바로 아래에 렌더링된 모습으로 표시됩니다. Command를 누른 채 숫자를 드래그하면 먼저 저장하지 않아도 결과가 실시간으로 바뀝니다."
+      "t": "**React 컴포넌트가 JSX 태그 바로 아래에 렌더링된 모습으로 표시됩니다**. Command를 누른 채 숫자를 드래그하면 먼저 저장하지 않아도 결과가 실시간으로 바뀝니다."
     },
     "mod:vscode-live-component:points.0": {
       "h": "504df6bbf158",
@@ -734,7 +734,7 @@
     },
     "mod:vscode-agent-workbench:intro": {
       "h": "2ac5670971a9",
-      "t": "코드 옆에 컴팩트한 다크 레이아웃으로 채팅을 두고, 별도의 Agents 창에서 에이전트 세션을 살펴보세요. 단축키 하나로 두 창을 전환할 수 있습니다."
+      "t": "**코드 옆에 컴팩트한 다크 레이아웃으로 채팅을 두고**, 별도의 Agents 창에서 에이전트 세션을 살펴보세요. 단축키 하나로 두 창을 전환할 수 있습니다."
     },
     "mod:vscode-agent-workbench:points.0": {
       "h": "d54d74951840",
@@ -754,7 +754,7 @@
     },
     "mod:vscode-code-move:intro": {
       "h": "73498fa9cf31",
-      "t": "다른 파일로 옮긴 코드는 보통 큰 삭제와 큰 추가로 표시됩니다. 코드 블록이 새 위치로 이동하는 모습을 확인한 다음, 남은 변경 사항만 살펴보세요."
+      "t": "**다른 파일로 옮긴 코드는 보통 큰 삭제와 큰 추가로 표시됩니다**. 코드 블록이 새 위치로 이동하는 모습을 확인한 다음, 남은 변경 사항만 살펴보세요."
     },
     "mod:vscode-code-move:points.0": {
       "h": "f6aa98b3f2eb",
@@ -774,7 +774,7 @@
     },
     "mod:vscode-pr-map:intro": {
       "h": "e3473fe20fae",
-      "t": "폴더별로 묶인 타일에서 pull request로 변경된 모든 파일을 확인할 수 있습니다. 변경 사항이 클수록 타일도 커집니다. 타일을 클릭하면 해당 diff가 열립니다."
+      "t": "폴더별로 묶인 **타일에서 pull request로 변경된 모든 파일을 확인할 수 있습니다**. 변경 사항이 클수록 타일도 커집니다. 타일을 클릭하면 해당 diff가 열립니다."
     },
     "mod:vscode-pr-map:points.0": {
       "h": "b8c5a5b4455f",
@@ -798,7 +798,7 @@
     },
     "mod:vscode-peel-stack:intro": {
       "h": "81fa530650b4",
-      "t": "여러 pull request를 하나로 합친 diff로 확인한 다음, 개별 레이어를 꺼내 변경 내용을 따로 볼 수 있습니다."
+      "t": "**여러 pull request를 하나로 합친 diff로 확인**한 다음, 개별 레이어를 꺼내 변경 내용을 따로 볼 수 있습니다."
     },
     "mod:vscode-peel-stack:points.0": {
       "h": "1f8a9ba459cf",
@@ -818,7 +818,7 @@
     },
     "mod:figcraft-explode-layers:intro": {
       "h": "5c5668e760da",
-      "t": "프레임의 레이어를 공간상으로 분리해 다른 레이어 뒤에 숨은 레이어를 선택할 수 있습니다. 문서는 변경되지 않습니다."
+      "t": "프레임의 레이어를 공간상으로 분리해 **다른 레이어 뒤에 숨은 레이어를 선택할 수 있습니다**. 문서는 변경되지 않습니다."
     },
     "mod:figcraft-explode-layers:points.0": {
       "h": "0b749a68623a",
@@ -838,7 +838,7 @@
     },
     "mod:figcraft-stress-test-text:intro": {
       "h": "338c35422fac",
-      "t": "번역으로 버튼이나 레이블이 약 1/3 더 길어져도 맞는지 미리 확인해 공간을 너무 좁게 디자인하지 않도록 하세요."
+      "t": "번역으로 **버튼이나 레이블이 약 1/3 더 길어져도 맞는지 미리 확인**해 공간을 너무 좁게 디자인하지 않도록 하세요."
     },
     "mod:figcraft-stress-test-text:points.0": {
       "h": "aa6f385ce5e6",
@@ -878,7 +878,7 @@
     },
     "mod:ghostty-fix-this-error:intro": {
       "h": "1aa3dac76734",
-      "t": "터미널 오류를 선택하고 Shift-Command-I를 누르면 Ghostty 위에 표시되는 오버레이에서 수정 명령어 제안을 받을 수 있습니다. Insert를 선택할 때만 명령어가 붙여넣어지며 자동으로 실행되지 않습니다."
+      "t": "**터미널 오류를 선택하고 Shift-Command-I를 누르면 Ghostty 위에 표시되는 오버레이에서 수정 명령어 제안을 받을 수 있습니다**. Insert를 선택할 때만 명령어가 붙여넣어지며 자동으로 실행되지 않습니다."
     },
     "mod:ghostty-fix-this-error:points.0": {
       "h": "206727e4168f",
@@ -914,7 +914,7 @@
     },
     "mod:ghostty-tag-agent:intro": {
       "h": "a3135e5cd068",
-      "t": "Apple silicon Mac에서 Ghostty의 빈 Tag 프롬프트에 로그인한 에이전트를 태그하면 터미널 오류를 설명하고 제안 명령어 하나를 프롬프트에 입력해 줍니다. Return을 눌러 실행하기 전에는 아무것도 실행되지 않습니다."
+      "t": "Apple silicon Mac에서 Ghostty의 빈 Tag 프롬프트에 **로그인한 에이전트를 태그하면 터미널 오류를 설명하고** 제안 명령어 하나를 프롬프트에 입력해 줍니다. Return을 눌러 실행하기 전에는 아무것도 실행되지 않습니다."
     },
     "mod:ghostty-tag-agent:points.0": {
       "h": "502e9a394b8e",
@@ -958,7 +958,7 @@
     },
     "mod:helio-arpeggio-patterns:intro": {
       "h": "d88be3d8d10c",
-      "t": "선택한 코드를 음을 하나씩 입력하는 대신 패턴으로 연주하세요."
+      "t": "선택한 코드를 **음을 하나씩 입력하는 대신** 패턴으로 연주하세요."
     },
     "mod:helio-arpeggio-patterns:points.0": {
       "h": "3cb40611f8b7",
@@ -982,7 +982,7 @@
     },
     "mod:lapce-review-changes:intro": {
       "h": "df10e9f9c45f",
-      "t": "메뉴 막대에서 Git 프로젝트의 변경 사항을 차례로 확인하고, 실제로 확인한 항목을 표시하세요."
+      "t": "메뉴 막대에서 Git 프로젝트의 변경 사항을 차례로 확인하고, **실제로 확인한 항목을 표시하세요**."
     },
     "mod:lapce-review-changes:points.0": {
       "h": "704256c6d7af",
@@ -998,7 +998,7 @@
     },
     "mod:openclaw-prompt-preflight:intro": {
       "h": "b3769c4534af",
-      "t": "프롬프트가 위험한 패턴과 일치하면 바로 전송되지 않고 경고가 표시됩니다. 프롬프트를 수정하거나 그대로 전송할 수 있습니다."
+      "t": "프롬프트가 위험한 패턴과 일치하면 **바로 전송되지 않고 경고가 표시됩니다**. 프롬프트를 수정하거나 그대로 전송할 수 있습니다."
     },
     "mod:openclaw-prompt-preflight:points.0": {
       "h": "8155f7e9e1f4",
@@ -1034,7 +1034,7 @@
     },
     "mod:opencode-diff-bookmarks:intro": {
       "h": "7b8f14f805bb",
-      "t": "자주 다시 찾는 파일과 diff 헝크를 고정하고, 워크스페이스별 검토 진행 상황을 한눈에 확인하세요."
+      "t": "**자주 다시 찾는 파일과 diff 헝크를 고정하고**, 워크스페이스별 검토 진행 상황을 한눈에 확인하세요."
     },
     "mod:opencode-diff-bookmarks:points.0": {
       "h": "807911bc3de6",
@@ -1054,7 +1054,7 @@
     },
     "mod:opendaw-select-alternates:intro": {
       "h": "a576d3e4dc98",
-      "t": "하이햇을 하나씩 골라내지 않고도 한 박자씩 건너뛰며 소리를 낮추세요."
+      "t": "하이햇을 하나씩 골라내지 않고도 **한 박자씩 건너뛰며 소리를 낮추세요**."
     },
     "mod:opendaw-select-alternates:points.0": {
       "h": "22531e3b2ecc",
@@ -1070,7 +1070,7 @@
     },
     "mod:opendaw-strip-silence:intro": {
       "h": "4fb1b909d38d",
-      "t": "녹음에서 조용한 공백을 잘라내면서 각 구절의 박자를 다른 트랙에 맞추세요."
+      "t": "녹음에서 **조용한 공백을 잘라내면서** 각 구절의 박자를 다른 트랙에 맞추세요."
     },
     "mod:opendaw-strip-silence:points.0": {
       "h": "a9ec844deb49",
@@ -1218,7 +1218,7 @@
     },
     "mod:openslide-agent-mentions:intro": {
       "h": "54d21482d13b",
-      "t": "슬라이드 댓글에서 @Claude 또는 @ChatGPT를 태그하면 선택한 텍스트나 영역에 대한 제안을 받을 수 있고, 답변은 같은 댓글 스레드에 표시됩니다. 명시적으로 멘션해 게시한 댓글이나 답글만 연결된 어시스턴트에 전송되며, 태그하지 않은 댓글은 로컬에 저장됩니다."
+      "t": "슬라이드 댓글에서 @Claude 또는 @ChatGPT를 태그하면 **선택한 텍스트나 영역에 대한 제안을 받을 수 있고**, 답변은 같은 댓글 스레드에 표시됩니다. 명시적으로 멘션해 게시한 댓글이나 답글만 연결된 어시스턴트에 전송되며, 태그하지 않은 댓글은 로컬에 저장됩니다."
     },
     "mod:openslide-agent-mentions:points.0": {
       "h": "0eda83efc8d8",
@@ -1254,7 +1254,7 @@
     },
     "mod:openslide-print-handouts:intro": {
       "h": "7b6d72384357",
-      "t": "A4 용지 한 장에 슬라이드 3개와 줄이 그어진 메모 공간을 함께 배치한 유인물을 만드세요. 각 슬라이드 옆에는 메모용 줄 8개가 있습니다. 작은 차트 레이블을 확인하려면 먼저 PDF로 저장한 다음, 현장에서 사용할 사본을 인쇄하세요."
+      "t": "**A4 용지 한 장에 슬라이드 3개와 줄이 그어진 메모 공간**을 함께 배치한 유인물을 만드세요. 각 슬라이드 옆에는 메모용 줄 8개가 있습니다. 작은 차트 레이블을 확인하려면 먼저 PDF로 저장한 다음, 현장에서 사용할 사본을 인쇄하세요."
     },
     "mod:openslide-print-handouts:points.0": {
       "h": "767e61a384a4",
@@ -1274,7 +1274,7 @@
     },
     "mod:openslide-speaker-notes:intro": {
       "h": "a8f29fbf7471",
-      "t": "발표자 보기에서 슬라이드마다 시간 목표를 설정하면 리허설 중 시간이 초과되는 슬라이드를 한눈에 확인할 수 있습니다. 목표 시간은 이 기기에 저장되며 청중에게 타이머가 표시되지 않습니다."
+      "t": "발표자 보기에서 슬라이드마다 시간 목표를 설정하면 **리허설 중 시간이 초과되는 슬라이드를 한눈에 확인할 수 있습니다**. 목표 시간은 이 기기에 저장되며 청중에게 타이머가 표시되지 않습니다."
     },
     "mod:openslide-speaker-notes:points.0": {
       "h": "67526a7d18f1",
@@ -1294,7 +1294,7 @@
     },
     "mod:pdfcraft-agent-mentions:intro": {
       "h": "25dc176f8b33",
-      "t": "관련 조항 옆에 질문을 남기고 댓글 스레드에서 답변을 확인하세요."
+      "t": "관련 조항 옆에 질문을 남기고 **댓글 스레드에서 답변을 확인하세요**."
     },
     "mod:pdfcraft-agent-mentions:points.0": {
       "h": "370bbd5e36d7",
@@ -1310,7 +1310,7 @@
     },
     "mod:pdfcraft-find-duplicates:intro": {
       "h": "334fef9ec58f",
-      "t": "PdfCraft가 기기에서 페이지를 비교해 첫 페이지는 그대로 두고 뒤의 사본을 선택합니다."
+      "t": "PdfCraft가 기기에서 페이지를 비교해 첫 페이지는 그대로 두고 **뒤의 사본을 선택합니다**."
     },
     "mod:pdfcraft-find-duplicates:points.0": {
       "h": "e74b2d202356",
@@ -1342,7 +1342,7 @@
     },
     "mod:openpencil-copy-all-text:intro": {
       "h": "d456f9a6eadd",
-      "t": "제목부터 버튼 이름까지 일반 텍스트로 붙여 넣습니다."
+      "t": "제목부터 버튼 이름까지 **일반 텍스트로 붙여 넣습니다**."
     },
     "mod:openpencil-copy-all-text:points.0": {
       "h": "59a98d97b856",
@@ -1374,7 +1374,7 @@
     },
     "mod:photocraft-separate-texture:intro": {
       "h": "245854d76534",
-      "t": "세밀한 디테일을 매끄럽게 뭉개지 않고 넓은 색상 영역을 보정하세요."
+      "t": "**세밀한 디테일을 매끄럽게 뭉개지 않고** 넓은 색상 영역을 보정하세요."
     },
     "mod:photocraft-separate-texture:points.0": {
       "h": "f27b06eabbac",
@@ -1390,7 +1390,7 @@
     },
     "mod:squoosh-choose-background:intro": {
       "h": "46119336d912",
-      "t": "인코딩 전에 투명한 이미지에 정확한 16진수 색상을 배경으로 합성해 선택한 배경이 내보낸 파일에 포함되도록 하세요."
+      "t": "**인코딩 전에 투명한 이미지에 정확한 16진수 색상을 배경으로 합성**해 선택한 배경이 내보낸 파일에 포함되도록 하세요."
     },
     "mod:squoosh-choose-background:points.0": {
       "h": "e5369927f745",
@@ -1410,7 +1410,7 @@
     },
     "mod:squoosh-crop-freely:intro": {
       "h": "34b9582cc191",
-      "t": "두 Squoosh 출력물을 원하는 부분으로 자른 다음 같은 이미지에서 두 인코더를 비교하세요. 자르기를 제거하기 전까지는 되돌릴 수 있습니다."
+      "t": "**두 Squoosh 출력물을 원하는 부분으로 자른 다음** 같은 이미지에서 두 인코더를 비교하세요. 자르기를 제거하기 전까지는 되돌릴 수 있습니다."
     },
     "mod:squoosh-crop-freely:points.0": {
       "h": "873123ae74d9",
@@ -1430,7 +1430,7 @@
     },
     "mod:squoosh-limit-size:intro": {
       "h": "341a294f946f",
-      "t": "파일 크기 한도를 설정하면 Squoosh가 내보낸 파일이 한도에 맞을 때까지 품질을 낮춥니다."
+      "t": "**파일 크기 한도를 설정**하면 Squoosh가 내보낸 파일이 한도에 맞을 때까지 품질을 낮춥니다."
     },
     "mod:squoosh-limit-size:points.0": {
       "h": "48b5f35663ac",
@@ -1450,7 +1450,7 @@
     },
     "mod:squoosh-presets:intro": {
       "h": "30b9d743136d",
-      "t": "형식과 품질을 직접 설정하는 대신 이름이 지정된 압축 레시피로 시작하세요."
+      "t": "형식과 품질을 직접 설정하는 대신 **이름이 지정된 압축 레시피로 시작하세요**."
     },
     "mod:squoosh-presets:points.0": {
       "h": "a6d85e13e22b",
@@ -1466,7 +1466,7 @@
     },
     "mod:rustyfiles-compare-folders:intro": {
       "h": "5c813d451454",
-      "t": "두 폴더의 내용을 비교해 누락되거나 변경된 파일을 확인하세요. 비교는 파일을 읽기만 하므로 복사, 이동, 삭제가 되지 않습니다."
+      "t": "**두 폴더의 내용을 비교해 누락되거나 변경된 파일을 확인하세요**. 비교는 파일을 읽기만 하므로 복사, 이동, 삭제가 되지 않습니다."
     },
     "mod:rustyfiles-compare-folders:points.0": {
       "h": "40b32d409050",
@@ -1482,7 +1482,7 @@
     },
     "mod:storybook-viewport-bar:intro": {
       "h": "f13330b80c41",
-      "t": "좁은 화면에서 가장자리를 벗어나는 구성 요소를 앱에 적용하기 전에 찾아보세요."
+      "t": "좁은 화면에서 **가장자리를 벗어나는 구성 요소**를 앱에 적용하기 전에 찾아보세요."
     },
     "mod:storybook-viewport-bar:points.0": {
       "h": "1e84c0152a6c",
@@ -1498,7 +1498,7 @@
     },
     "mod:univer-agent-mentions:intro": {
       "h": "4f228b6cf187",
-      "t": "셀의 댓글 스레드에서 @Claude 또는 @ChatGPT로 바로 질문하고, 질문이 있는 곳에서 답변을 확인하세요."
+      "t": "**셀의 댓글 스레드에서 @Claude 또는 @ChatGPT로 바로 질문하고**, 질문이 있는 곳에서 답변을 확인하세요."
     },
     "mod:univer-agent-mentions:points.0": {
       "h": "45b499dd9ad8",
@@ -1518,7 +1518,7 @@
     },
     "mod:univer-compare-sheets:intro": {
       "h": "b11126cc4371",
-      "t": "시트 두 버전 사이에서 바뀐 값을 모두 확인하세요. 추가되거나 삭제된 행은 단순한 가격 변경과 구분됩니다."
+      "t": "**시트 두 버전 사이에서 바뀐 값을 모두 확인하세요**. 추가되거나 삭제된 행은 단순한 가격 변경과 구분됩니다."
     },
     "mod:univer-compare-sheets:points.0": {
       "h": "73fda7ae5694",
@@ -1538,7 +1538,7 @@
     },
     "mod:univer-formula-auditor:intro": {
       "h": "acb3f3cc5d19",
-      "t": "어떤 셀을 바꿔야 할지 짐작하는 대신, 잘못된 합계의 원인이 된 첫 입력값을 찾아보세요."
+      "t": "어떤 셀을 바꿔야 할지 짐작하는 대신, **잘못된 합계의 원인이 된 첫 입력값을 찾아보세요**."
     },
     "mod:univer-formula-auditor:points.0": {
       "h": "63ff2dceac7d",
@@ -1558,7 +1558,7 @@
     },
     "mod:univer-match-names:intro": {
       "h": "2e11f53f9f6b",
-      "t": "이름 철자가 달라도 두 목록에서 같은 회사를 짝지어 보세요. 확신이 낮은 짝은 사람이 검토할 수 있도록 따로 표시됩니다."
+      "t": "**이름 철자가 달라도 두 목록에서 같은 회사를 짝지어 보세요**. 확신이 낮은 짝은 사람이 검토할 수 있도록 따로 표시됩니다."
     },
     "mod:univer-match-names:points.0": {
       "h": "c23cf78b1419",
@@ -1578,7 +1578,7 @@
     },
     "mod:univer-split-rows:intro": {
       "h": "f658819c433c",
-      "t": "이름 목록 전체가 들어 있는 셀을 이름마다 한 행으로 나누고, 나머지 행 내용은 각 이름 옆에 반복해서 표시하세요."
+      "t": "**이름 목록 전체가 들어 있는 셀을 이름마다 한 행으로 나누고**, 나머지 행 내용은 각 이름 옆에 반복해서 표시하세요."
     },
     "mod:univer-split-rows:points.0": {
       "h": "1c6ea36a24ae",
@@ -1598,7 +1598,7 @@
     },
     "mod:univer-unpivot-columns:intro": {
       "h": "0feb6e4bed95",
-      "t": "12개월 열을 월별 한 행으로 정리하고 고객 정보는 각 행에 그대로 붙여 두세요."
+      "t": "**12개월 열을 월별 한 행으로 정리하고** 고객 정보는 각 행에 그대로 붙여 두세요."
     },
     "mod:univer-unpivot-columns:points.0": {
       "h": "056fa4607f47",
@@ -1618,7 +1618,7 @@
     },
     "mod:zed-test-screenshot:intro": {
       "h": "50ec0273df63",
-      "t": "실패한 스크린샷 테스트에서 무엇이 감지됐는지, 예상 이미지와 실제 이미지를 직접 나란히 열지 않아도 실패한 줄 바로 아래에서 확인하세요."
+      "t": "**실패한 스크린샷 테스트에서 무엇이 감지됐는지**, 예상 이미지와 실제 이미지를 직접 나란히 열지 않아도 실패한 줄 바로 아래에서 확인하세요."
     },
     "mod:zed-test-screenshot:points.0": {
       "h": "3663c5cd1689",
@@ -1650,7 +1650,7 @@
     },
     "mod:zed-compare-syntax:intro": {
       "h": "c5dea50a71eb",
-      "t": "서식으로 인한 잡음을 제거한 코드 diff를 읽고, 바뀐 계산 부분에 집중하세요."
+      "t": "**서식으로 인한 잡음을 제거한 코드 diff를 읽고**, 바뀐 계산 부분에 집중하세요."
     },
     "mod:zed-compare-syntax:points.0": {
       "h": "19edebecc44a",
@@ -1670,7 +1670,7 @@
     },
     "mod:zed-open-workspace:intro": {
       "h": "424458f76e03",
-      "t": "VS Code 워크스페이스 파일을 한 번 열어 모든 로컬 프로젝트 폴더를 하나의 Zed 창에서 확인하세요."
+      "t": "VS Code 워크스페이스 파일을 한 번 열어 **모든 로컬 프로젝트 폴더를 하나의 Zed 창에서 확인하세요**."
     },
     "mod:zed-open-workspace:points.0": {
       "h": "b6f476a09c87",
@@ -1706,7 +1706,7 @@
     },
     "mod:zen-ask-my-tabs:intro": {
       "h": "86bf1f3a29bb",
-      "t": "선택한 페이지에 대해 어시스턴트에게 질문하고, 전송 전에 공유될 내용을 정확히 확인하세요."
+      "t": "선택한 페이지에 대해 어시스턴트에게 질문하고, **전송 전에 공유될 내용을 정확히 확인하세요**."
     },
     "mod:zen-ask-my-tabs:points.0": {
       "h": "abde2ba335db",
@@ -1722,7 +1722,7 @@
     },
     "mod:zen-link-scrolling:intro": {
       "h": "fef9cf3fc29e",
-      "t": "문서의 두 버전을 분할 보기에서 함께 스크롤해 읽을 때 서로 대응하는 위치가 나란히 유지됩니다."
+      "t": "**문서의 두 버전을 분할 보기에서 함께 스크롤**해 읽을 때 서로 대응하는 위치가 나란히 유지됩니다."
     },
     "mod:zen-link-scrolling:points.0": {
       "h": "1c7b8619b12a",
@@ -1750,7 +1750,7 @@
     },
     "mod:zen-snooze-tabs:intro": {
       "h": "bb50287dab62",
-      "t": "조사 중인 탭을 내일 아침까지 보류했다가 필요할 때 작업 공간에서 다시 여세요."
+      "t": "조사 중인 탭을 내일 아침까지 보류했다가 **필요할 때 작업 공간에서 다시 여세요**."
     },
     "mod:zen-snooze-tabs:points.0": {
       "h": "f97b67e2cc9e",
@@ -1770,7 +1770,7 @@
     },
     "mod:zen-tab-cleanup:intro": {
       "h": "cc88b6e34d69",
-      "t": "중복 탭과 사용하지 않는 탭을 한 번에 닫고, 필요할 때 다시 복원하세요."
+      "t": "중복 탭과 사용하지 않는 탭을 한 번에 닫고, **필요할 때 다시 복원하세요**."
     },
     "mod:zen-tab-cleanup:points.0": {
       "h": "375e5694658f",
@@ -1786,7 +1786,7 @@
     },
     "mod:zen-website-redesign:intro": {
       "h": "d3e8345c1d9b",
-      "t": "사이트마다 글자 크기와 대비를 저장해 나만의 읽기 스타일을 설정하세요."
+      "t": "사이트마다 글자 크기와 대비를 저장해 **나만의 읽기 스타일을 설정하세요**."
     },
     "mod:zen-website-redesign:points.0": {
       "h": "32d8ca7943fa",
@@ -1798,7 +1798,7 @@
     },
     "mod:code-server-ask-selection:intro": {
       "h": "5a2b47711326",
-      "t": "선택한 코드를 파일 이름과 함께 한 번에 복사해 채팅에 바로 붙여넣으세요."
+      "t": "**선택한 코드를 파일 이름과 함께 한 번에 복사**해 채팅에 바로 붙여넣으세요."
     },
     "mod:code-server-ask-selection:points.0": {
       "h": "e427e2fa7431",
@@ -1814,7 +1814,7 @@
     },
     "mod:code-server-modern-workbench:intro": {
       "h": "7d8887a4eba5",
-      "t": "코드를 보던 화면을 벗어나지 않고 에이전트에게 질문하세요. 사이드바 위에 도구 모음이 있는 창에서 작업할 수 있습니다."
+      "t": "**코드를 보던 화면을 벗어나지 않고 에이전트에게 질문하세요**. 사이드바 위에 도구 모음이 있는 창에서 작업할 수 있습니다."
     },
     "mod:code-server-modern-workbench:points.0": {
       "h": "8bc905249e67",
@@ -1830,7 +1830,7 @@
     },
     "mod:code-server-vertical-tabs:intro": {
       "h": "d5c273787654",
-      "t": "편집기 탭을 일일이 살펴보지 않아도 사이드바의 세로 목록에서 현재 열려 있는 파일을 편집기 창별로 확인하세요."
+      "t": "편집기 탭을 일일이 살펴보지 않아도 **사이드바의 세로 목록에서 현재 열려 있는 파일을 편집기 창별로 확인하세요**."
     },
     "mod:code-server-vertical-tabs:points.0": {
       "h": "72bc2974dea7",
@@ -1846,7 +1846,7 @@
     },
     "mod:immich-library-shortcuts:intro": {
       "h": "80410dc457e3",
-      "t": "사이드바를 열지 않고도 Photos, Albums, Favorites 사이를 이동하세요."
+      "t": "사이드바를 열지 않고도 **Photos, Albums, Favorites 사이를 이동하세요**."
     },
     "mod:immich-library-shortcuts:points.0": {
       "h": "17a16d5966ed",
@@ -1862,7 +1862,7 @@
     },
     "mod:immich-selection-focus:intro": {
       "h": "1594d6a997bf",
-      "t": "사진이 빽빽한 격자에서도 선택한 사진을 확인하세요."
+      "t": "사진이 빽빽한 격자에서도 **선택한 사진**을 확인하세요."
     },
     "mod:immich-selection-focus:points.0": {
       "h": "92a4c10858e9",
@@ -1878,7 +1878,7 @@
     },
     "mod:immich-thumbnail-privacy:intro": {
       "h": "b7d1bbe8a8c1",
-      "t": "화면을 공유할 때 썸네일을 흐리게 처리해 사진을 한 장씩 보여주세요."
+      "t": "화면을 공유할 때 **썸네일을 흐리게 처리**해 사진을 한 장씩 보여주세요."
     },
     "mod:immich-thumbnail-privacy:points.0": {
       "h": "f86346cff11f",
@@ -1894,7 +1894,7 @@
     },
     "mod:dbeaver-query-studio:intro": {
       "h": "b028461432f9",
-      "t": "불필요한 도구 모음 컨트롤과 아이콘을 숨겨 SQL과 결과를 볼 공간을 늘리세요."
+      "t": "불필요한 도구 모음 컨트롤과 아이콘을 숨겨 **SQL과 결과를 볼 공간을 늘리세요**."
     },
     "mod:dbeaver-query-studio:points.0": {
       "h": "9878a64cee98",
@@ -1910,7 +1910,7 @@
     },
     "mod:syncthing-sync-help:intro": {
       "h": "2c8fc36e409b",
-      "t": "동기화 문제가 생기면 보고서 내용을 확인한 다음 공유할 수 있도록 복사하세요."
+      "t": "동기화 문제가 생기면 보고서 내용을 확인한 다음 **공유할 수 있도록 복사하세요**."
     },
     "mod:syncthing-sync-help:points.0": {
       "h": "dc88f2890cd9",
@@ -1922,7 +1922,7 @@
     },
     "mod:appflowy-agent-mentions:intro": {
       "h": "3a380799eab2",
-      "t": "문단 끝이나 선택한 부분에 @Claude 또는 @ChatGPT를 태그하면 메모 바로 옆에 답변이 표시됩니다."
+      "t": "문단 끝이나 선택한 부분에 @Claude 또는 @ChatGPT를 태그하면 **메모 바로 옆에 답변이 표시됩니다**."
     },
     "mod:appflowy-agent-mentions:points.0": {
       "h": "8c835777a6ab",
@@ -1942,7 +1942,7 @@
     },
     "mod:comfyui-compare-workflows:intro": {
       "h": "26e691d178fc",
-      "t": "열려 있는 워크플로를 저장된 JSON 파일과 비교하고 일치하는 차이를 하나씩 확인하세요. 시드, 단계, 샘플러와 입력 링크를 노드별로 비교합니다."
+      "t": "**열려 있는 워크플로를 저장된 JSON 파일과 비교하고 일치하는 차이를 하나씩 확인하세요**. 시드, 단계, 샘플러와 입력 링크를 노드별로 비교합니다."
     },
     "mod:comfyui-compare-workflows:points.0": {
       "h": "032447c86d1d",
@@ -1962,7 +1962,7 @@
     },
     "mod:excalidraw-run-diagram:intro": {
       "h": "c48dcfd3d43f",
-      "t": "플로차트에서 펄스를 따라가며 각 결정이 어디로 이어지는지 확인하세요."
+      "t": "**플로차트에서 펄스를 따라가며** 각 결정이 어디로 이어지는지 확인하세요."
     },
     "mod:excalidraw-run-diagram:points.0": {
       "h": "da17bf3164ba",
@@ -1978,7 +1978,7 @@
     },
     "mod:excalidraw-select-branch:intro": {
       "h": "2dae900378bf",
-      "t": "플로차트의 한 분기를 옮기면서 나머지 다이어그램은 그대로 두세요."
+      "t": "**플로차트의 한 분기를 옮기면서** 나머지 다이어그램은 그대로 두세요."
     },
     "mod:excalidraw-select-branch:points.0": {
       "h": "c05f2e86d766",
@@ -1994,7 +1994,7 @@
     },
     "mod:excalidraw-tidy-diagram:intro": {
       "h": "8f91e4c5c64e",
-      "t": "화살표를 손으로 다시 연결하지 않고 엉킨 플로차트를 행으로 정돈하세요."
+      "t": "화살표를 손으로 다시 연결하지 않고 **엉킨 플로차트를 행으로 정돈하세요**."
     },
     "mod:excalidraw-tidy-diagram:points.0": {
       "h": "fcde681c4454",
@@ -2042,7 +2042,7 @@
     },
     "mod:memos-carry-unfinished:intro": {
       "h": "375042095f56",
-      "t": "완료하지 못한 작업만 담고 원래 메모로 연결되는 다음 메모를 시작하세요."
+      "t": "**완료하지 못한 작업만 담고** 원래 메모로 연결되는 다음 메모를 시작하세요."
     },
     "mod:memos-carry-unfinished:points.0": {
       "h": "d38c74108572",
@@ -2054,7 +2054,7 @@
     },
     "mod:memos-split-headings:intro": {
       "h": "8a6af29844e0",
-      "t": "만들어질 내용을 확인한 다음 긴 메모를 Markdown 제목별 연결 메모로 나누세요."
+      "t": "만들어질 내용을 확인한 다음 **긴 메모를 Markdown 제목별 연결 메모로 나누세요**."
     },
     "mod:memos-split-headings:points.0": {
       "h": "a42fc479380a",
@@ -2086,7 +2086,7 @@
     },
     "mod:super-productivity-quick-capture:intro": {
       "h": "2a8bb0d7853d",
-      "t": "플러스 버튼이나 키보드로 Quick capture를 열고 입력한 한 줄을 날짜, 프로젝트, 소요 시간이 포함된 작업으로 바꾸세요. 입력하는 동안 미리보기에 분석 결과가 표시됩니다."
+      "t": "플러스 버튼이나 키보드로 Quick capture를 열고 **입력한 한 줄을 날짜, 프로젝트, 소요 시간이 포함된 작업으로 바꾸세요**. 입력하는 동안 미리보기에 분석 결과가 표시됩니다."
     },
     "mod:super-productivity-quick-capture:points.0": {
       "h": "df56497941b8",
@@ -2106,7 +2106,7 @@
     },
     "mod:univer-highlight-duplicates:intro": {
       "h": "e57e875a95c1",
-      "t": "선택 영역에서 중복된 값이나 행을 모두 찾아낸 다음, 중복 항목을 일일이 고르지 않고 정리된 데이터를 새 시트에 복사하세요."
+      "t": "**선택 영역에서 중복된 값이나 행을 모두 찾아**낸 다음, 중복 항목을 일일이 고르지 않고 정리된 데이터를 새 시트에 복사하세요."
     },
     "mod:univer-highlight-duplicates:points.0": {
       "h": "933fec76974c",
@@ -2126,7 +2126,7 @@
     },
     "mod:univer-quick-pivot:intro": {
       "h": "0e27cd2935c2",
-      "t": "지역별 및 월별 매출처럼 두 기준으로 표를 집계해 몇 번의 선택만으로 새 시트에 표시하세요."
+      "t": "**지역별 및 월별 매출처럼 두 기준으로 표를 집계**해 몇 번의 선택만으로 새 시트에 표시하세요."
     },
     "mod:univer-quick-pivot:points.0": {
       "h": "ca620a1aee96",
@@ -2146,7 +2146,7 @@
     },
     "mod:zed-cursor-mode:intro": {
       "h": "bc93fec12498",
-      "t": "Cursor처럼 Zed의 모양과 사용감을 바꾸세요. 무광 Cursor Dark Midnight 및 Cursor Light 테마와 익숙한 키 바인딩을 사용할 수 있습니다."
+      "t": "**Cursor처럼 Zed의 모양과 사용감을 바꾸세요**. 무광 Cursor Dark Midnight 및 Cursor Light 테마와 익숙한 키 바인딩을 사용할 수 있습니다."
     },
     "mod:zed-cursor-mode:points.0": {
       "h": "52247a4af43f",
@@ -2166,7 +2166,7 @@
     },
     "mod:syncthing-test-ignores:intro": {
       "h": "e1309d92359d",
-      "t": "다음 동기화가 잘못된 뒤에야 알게 되는 대신, 저장하기 전에 경로에 어떤 제외 규칙이 적용되는지 확인하세요."
+      "t": "다음 동기화가 잘못된 뒤에야 알게 되는 대신, **저장하기 전에 경로에 어떤 제외 규칙이 적용되는지 확인하세요**."
     },
     "mod:syncthing-test-ignores:points.0": {
       "h": "40d428a2da94",
@@ -2178,7 +2178,7 @@
     },
     "mod:code-server-route-comments:intro": {
       "h": "08242a8c0b27",
-      "t": "코드에 이미 작성한 리뷰 메모를 에이전트가 처리하도록 하고, 파일을 수정하기 전에 해당 부분만 편집하는지 확인하세요."
+      "t": "**코드에 이미 작성한 리뷰 메모를 에이전트가 처리하도록 하고**, 파일을 수정하기 전에 해당 부분만 편집하는지 확인하세요."
     },
     "mod:code-server-route-comments:points.0": {
       "h": "d7df66ebf03d",
@@ -2194,7 +2194,7 @@
     },
     "mod:immich-compare-details:intro": {
       "h": "8d09cc2c9844",
-      "t": "확대해도 두 사진에서 같은 부분을 나란히 비교할 수 있습니다."
+      "t": "확대해도 **두 사진에서 같은 부분을 나란히 비교**할 수 있습니다."
     },
     "mod:immich-compare-details:points.0": {
       "h": "0bd461a7054e",
@@ -2210,7 +2210,7 @@
     },
     "mod:immich-rank-sharpness:intro": {
       "h": "e6bd50a76183",
-      "t": "비슷한 사진이 모인 그룹에서 보관할 사진을 결정하기 전에 괜찮은 사진을 찾아보세요."
+      "t": "비슷한 사진이 모인 그룹에서 보관할 사진을 결정하기 전에 **괜찮은 사진을 찾아보세요**."
     },
     "mod:immich-rank-sharpness:points.0": {
       "h": "de051e368075",
@@ -2226,7 +2226,7 @@
     },
     "mod:posthog-pin-baseline:intro": {
       "h": "fcb8446fdaf1",
-      "t": "불러온 숫자 타일의 현재 값을 고정하고 대시보드를 새로고침하면 각 타일에 부호가 표시된 변화 배지가 나타납니다. 기준값은 이 대시보드 보기에서만 유지되며 공유 대시보드에는 저장되지 않습니다."
+      "t": "**불러온 숫자 타일의 현재 값을 고정하고** 대시보드를 새로고침하면 각 타일에 부호가 표시된 변화 배지가 나타납니다. 기준값은 이 대시보드 보기에서만 유지되며 공유 대시보드에는 저장되지 않습니다."
     },
     "mod:posthog-pin-baseline:points.0": {
       "h": "ec6e3389a3b8",
@@ -2246,7 +2246,7 @@
     },
     "mod:univer-keep-latest:intro": {
       "h": "51ad40fef400",
-      "t": "각 ID에서 가장 최근 레코드만 남기고, 이전 행은 따로 저장하며, 확실하지 않은 항목은 추측하지 않고 검토 대상으로 보냅니다."
+      "t": "**각 ID에서 가장 최근 레코드만 남기고**, 이전 행은 따로 저장하며, 확실하지 않은 항목은 추측하지 않고 검토 대상으로 보냅니다."
     },
     "mod:univer-keep-latest:points.0": {
       "h": "a702f5d42c60",
@@ -2266,7 +2266,7 @@
     },
     "mod:actual-budget-check-balances:intro": {
       "h": "08b6c09835b3",
-      "t": "YNAB 예산을 가져오기 전에 계정 잔액이 거래 내역과 일치하지 않는지 확인하세요."
+      "t": "YNAB 예산을 가져오기 전에 **계정 잔액이 거래 내역과 일치하지 않는지 확인하세요**."
     },
     "mod:actual-budget-check-balances:points.0": {
       "h": "d3c5a9ca5bb1",
@@ -2282,7 +2282,7 @@
     },
     "mod:actual-budget-find-repeats:intro": {
       "h": "98d3c28e174e",
-      "t": "삭제하지 않고 중복으로 입력했을 수 있는 결제와 입금을 찾아보세요."
+      "t": "삭제하지 않고 **중복으로 입력했을 수 있는 결제와 입금**을 찾아보세요."
     },
     "mod:actual-budget-find-repeats:points.0": {
       "h": "4a6cca0a3cf0",
@@ -2298,7 +2298,7 @@
     },
     "mod:clips-copy-chapters:intro": {
       "h": "b3510200bb77",
-      "t": "편집된 영상에 맞는 타임스탬프가 포함된 챕터 목록을 복사하세요."
+      "t": "**편집된 영상에 맞는 타임스탬프**가 포함된 챕터 목록을 복사하세요."
     },
     "mod:clips-copy-chapters:points.0": {
       "h": "ce5f71db4c16",
@@ -2314,7 +2314,7 @@
     },
     "mod:clips-loop-selection:intro": {
       "h": "aff9289bfdaf",
-      "t": "재생 헤드를 매번 되돌리지 않고 까다로운 대사를 다시 들어보세요."
+      "t": "재생 헤드를 매번 되돌리지 않고 **까다로운 대사를 다시 들어보세요**."
     },
     "mod:clips-loop-selection:points.0": {
       "h": "47b677e8003e",
@@ -2330,7 +2330,7 @@
     },
     "mod:design-check-tap-zones:intro": {
       "h": "6b5d80ec0f6a",
-      "t": "너무 작거나 서로 겹치는 터치 영역을 강조 표시해 휴대폰 레이아웃의 문제를 테스트할 때까지 놓치지 않게 합니다."
+      "t": "**너무 작거나 서로 겹치는 터치 영역을 강조 표시**해 휴대폰 레이아웃의 문제를 테스트할 때까지 놓치지 않게 합니다."
     },
     "mod:design-check-tap-zones:points.0": {
       "h": "dbe720cb0925",
@@ -2342,7 +2342,7 @@
     },
     "mod:design-stress-text:intro": {
       "h": "0ae56c530d63",
-      "t": "디자인을 바꾸지 않고도 번역된 텍스트처럼 라벨을 약 35% 늘렸을 때 여전히 맞는지 확인할 수 있습니다."
+      "t": "디자인을 바꾸지 않고도 번역된 텍스트처럼 **라벨을 약 35% 늘렸을 때 여전히 맞는지 확인할 수 있습니다**."
     },
     "mod:design-stress-text:points.0": {
       "h": "a82162c91ffe",
@@ -2354,7 +2354,7 @@
     },
     "mod:drawdb-copy-join:intro": {
       "h": "d548d6c6a8fc",
-      "t": "필요하면 중간 테이블을 거쳐 다이어그램의 두 테이블을 잇는 가장 짧은 SQL 조인을 확인하세요. 결과를 복사해 직접 쿼리에 사용할 수 있습니다."
+      "t": "필요하면 중간 테이블을 거쳐 **다이어그램의 두 테이블을 잇는 가장 짧은 SQL 조인을 확인하세요**. 결과를 복사해 직접 쿼리에 사용할 수 있습니다."
     },
     "mod:drawdb-copy-join:points.0": {
       "h": "00ce47c31958",
@@ -2378,7 +2378,7 @@
     },
     "mod:drawdb-find-unindexed-keys:intro": {
       "h": "18f955c30ae2",
-      "t": "일치하는 인덱스가 없는 외래 키와 각 키가 참조하는 자식 열 및 부모 테이블을 나열합니다. 인덱스는 외래 키 열을 지정된 순서대로 첫 부분에 포함할 때만 일치하는 것으로 간주됩니다."
+      "t": "**일치하는 인덱스가 없는 외래 키**와 각 키가 참조하는 자식 열 및 부모 테이블을 나열합니다. 인덱스는 외래 키 열을 지정된 순서대로 첫 부분에 포함할 때만 일치하는 것으로 간주됩니다."
     },
     "mod:drawdb-find-unindexed-keys:points.0": {
       "h": "3a30a1a035eb",
@@ -2398,7 +2398,7 @@
     },
     "mod:stackedit-paste-table:intro": {
       "h": "836914c86c50",
-      "t": "표 계산 프로그램의 셀을 Markdown 문서에 붙여넣어 표 구분선을 직접 입력하지 않아도 됩니다."
+      "t": "**표 계산 프로그램의 셀을 Markdown 문서에 붙여넣어** 표 구분선을 직접 입력하지 않아도 됩니다."
     },
     "mod:stackedit-paste-table:points.0": {
       "h": "269af4663313",
@@ -2414,7 +2414,7 @@
     },
     "mod:stackedit-check-anchors:intro": {
       "h": "f64218b51dcc",
-      "t": "제목을 바꾼 뒤 작동하지 않게 된 링크를 찾아보세요."
+      "t": "제목을 바꾼 뒤 **작동하지 않게 된 링크를 찾아보세요**."
     },
     "mod:stackedit-check-anchors:points.0": {
       "h": "7bc3cdb6f03f",
@@ -2430,7 +2430,7 @@
     },
     "mod:mermaid-rename-node:intro": {
       "h": "c3d1440e6d9b",
-      "t": "변경되는 모든 줄을 확인한 후에만 순서도 노드 ID를 바꾸세요."
+      "t": "**변경되는 모든 줄을 확인한 후에만** 순서도 노드 ID를 바꾸세요."
     },
     "mod:mermaid-rename-node:points.0": {
       "h": "fa169cd2b169",
@@ -2442,7 +2442,7 @@
     },
     "mod:mermaid-number-edges:intro": {
       "h": "38dff1a95c0d",
-      "t": "순서도 화살표 옆의 번호를 클릭하면 해당 화살표의 코드 줄로 바로 이동합니다."
+      "t": "순서도 화살표 옆의 번호를 클릭하면 **해당 화살표의 코드 줄로 바로 이동합니다**."
     },
     "mod:mermaid-number-edges:points.0": {
       "h": "b6ed9db7e1b2",
@@ -2454,7 +2454,7 @@
     },
     "mod:plannotator-check-overlaps:intro": {
       "h": "f54dcf4b3d61",
-      "t": "피드백을 보내기 전에 같은 단어를 수정한 초안이 서로 충돌하는지 확인하세요. 삭제가 포함된 충돌만 표시되므로 댓글은 자유롭게 겹칠 수 있습니다."
+      "t": "**피드백을 보내기 전에 같은 단어를 수정한 초안이 서로 충돌하는지 확인하세요**. 삭제가 포함된 충돌만 표시되므로 댓글은 자유롭게 겹칠 수 있습니다."
     },
     "mod:plannotator-check-overlaps:points.0": {
       "h": "836ecbf6f76d",
@@ -2478,7 +2478,7 @@
     },
     "mod:plannotator-check-anchors:intro": {
       "h": "0816e48652ba",
-      "t": "계획 Markdown에서 연결되지 않는 링크를 찾아 각 링크로 바로 이동하세요. 잘못된 제목 앵커와 없는 상대 파일 링크를 확인하며, 외부 링크는 건너뜁니다."
+      "t": "**계획 Markdown에서 연결되지 않는 링크를 찾아 각 링크로 바로 이동하세요**. 잘못된 제목 앵커와 없는 상대 파일 링크를 확인하며, 외부 링크는 건너뜁니다."
     },
     "mod:plannotator-check-anchors:points.0": {
       "h": "441881a05b72",
@@ -2502,7 +2502,7 @@
     },
     "mod:open-webui-compare-answers:intro": {
       "h": "42ea2bf7e8ab",
-      "t": "같은 프롬프트에 대한 두 답변에서 정확히 무엇이 달라졌는지 확인하세요."
+      "t": "같은 프롬프트에 대한 **두 답변에서 정확히 무엇이 달라졌는지** 확인하세요."
     },
     "mod:open-webui-compare-answers:points.0": {
       "h": "25830e80bae9",
@@ -2518,7 +2518,7 @@
     },
     "mod:open-webui-collect-code:intro": {
       "h": "21e5a34f02b7",
-      "t": "답변 하나에 있는 모든 코드 블록을 Markdown 파일 하나로 저장하세요."
+      "t": "답변 하나에 있는 **모든 코드 블록**을 Markdown 파일 하나로 저장하세요."
     },
     "mod:open-webui-collect-code:points.0": {
       "h": "8a1fcf5de7a7",
@@ -2554,7 +2554,7 @@
     },
     "mod:graphviz-trace-branch:intro": {
       "h": "ac7a72c49583",
-      "t": "DOT 소스를 다시 쓰지 않고 선택한 노드에서 절대로 도달할 수 없는 렌더링된 노드를 확인하세요."
+      "t": "DOT 소스를 다시 쓰지 않고 **선택한 노드에서 절대로 도달할 수 없는 렌더링된 노드를 확인하세요**."
     },
     "mod:graphviz-trace-branch:points.0": {
       "h": "7556ecbfa942",
@@ -2566,7 +2566,7 @@
     },
     "mod:graphviz-shortest-route:intro": {
       "h": "8852fddc1ab6",
-      "t": "렌더링된 그래프에서 두 노드 사이의 간선 수가 가장 적은 경로를 강조 표시해 확인하세요."
+      "t": "렌더링된 그래프에서 **두 노드 사이의 간선 수가 가장 적은 경로를 강조 표시**해 확인하세요."
     },
     "mod:graphviz-shortest-route:points.0": {
       "h": "15a5e044dc12",
@@ -2578,7 +2578,7 @@
     },
     "mod:jsoncrack-create-patch:intro": {
       "h": "d9aa0c45ab54",
-      "t": "현재 JSON 문서와 붙여넣은 대상 버전을 표준 RFC 6902 JSON Patch로 변환하세요. 패치에는 다른 도구에서 재사용할 수 있는 add, remove 및 replace 작업이 나열됩니다."
+      "t": "**현재 JSON 문서와 붙여넣은 대상 버전을 표준 RFC 6902 JSON Patch로 변환하세요**. 패치에는 다른 도구에서 재사용할 수 있는 add, remove 및 replace 작업이 나열됩니다."
     },
     "mod:jsoncrack-create-patch:points.0": {
       "h": "7e4a06c58820",
@@ -2598,7 +2598,7 @@
     },
     "mod:jsoncrack-find-outliers:intro": {
       "h": "5bdfe601a185",
-      "t": "객체 배열을 마우스 오른쪽 버튼으로 클릭하면 나머지 항목의 패턴과 다른 항목을 찾을 수 있습니다. 각 결과에는 빠르게 이동할 수 있도록 누락되거나 추가되었거나 잘못 입력된 키가 표시됩니다."
+      "t": "**객체 배열을 마우스 오른쪽 버튼으로 클릭하면 나머지 항목의 패턴과 다른 항목을 찾을 수 있습니다**. 각 결과에는 빠르게 이동할 수 있도록 누락되거나 추가되었거나 잘못 입력된 키가 표시됩니다."
     },
     "mod:jsoncrack-find-outliers:points.0": {
       "h": "7c2812ea49b3",
@@ -2618,7 +2618,7 @@
     },
     "mod:dbeaver-compare-results:intro": {
       "h": "e581b7a5ec48",
-      "t": "두 개의 열린 쿼리 결과를 다시 실행하지 않고 추가되거나 삭제되거나 변경된 값을 찾으세요."
+      "t": "두 개의 열린 쿼리 결과를 다시 실행하지 않고 **추가되거나 삭제되거나 변경된 값을 찾으세요**."
     },
     "mod:dbeaver-compare-results:points.0": {
       "h": "d8ff08ef711f",
@@ -2634,7 +2634,7 @@
     },
     "mod:figcraft-check-tap-zones:intro": {
       "h": "230fbf58e606",
-      "t": "누군가 프로토타입을 테스트하기 전에 탭 영역을 점검하고, 너무 작거나 겹치는 영역으로 바로 이동하세요."
+      "t": "**누군가 프로토타입을 테스트하기 전에 탭 영역을 점검하고**, 너무 작거나 겹치는 영역으로 바로 이동하세요."
     },
     "mod:figcraft-check-tap-zones:points.0": {
       "h": "6b62dc1f0432",
@@ -2674,7 +2674,7 @@
     },
     "mod:openslide-speaker-teleprompter:intro": {
       "h": "250d8e0b7977",
-      "t": "현재 슬라이드, 다음 슬라이드와 경과 시간을 계속 보면서 스크롤 화면에서 발표자 노트를 읽으세요. 이 창에는 노트가 표시되므로, 별도의 청중 보기 화면을 사용해 발표하세요."
+      "t": "현재 슬라이드, 다음 슬라이드와 경과 시간을 계속 보면서 **스크롤 화면에서 발표자 노트를 읽으세요**. 이 창에는 노트가 표시되므로, 별도의 청중 보기 화면을 사용해 발표하세요."
     },
     "mod:openslide-speaker-teleprompter:points.0": {
       "h": "8a8038cce836",
@@ -2718,7 +2718,7 @@
     },
     "mod:pdfcraft-interleave-scans:intro": {
       "h": "d8b4088b1206",
-      "t": "앞면과 뒷면을 따로 스캔한 파일을 읽는 순서에 맞춰 PDF 하나로 합치세요."
+      "t": "앞면과 뒷면을 따로 스캔한 파일을 **읽는 순서에 맞춰 PDF 하나로** 합치세요."
     },
     "mod:pdfcraft-interleave-scans:points.0": {
       "h": "32adba835257",
@@ -2734,7 +2734,7 @@
     },
     "mod:pdfcraft-split-spreads:intro": {
       "h": "2fd02bbfcc4c",
-      "t": "펼쳐진 책을 스캔한 파일을 한 번에 한 페이지씩 읽을 수 있는 PDF로 바꾸세요."
+      "t": "펼쳐진 책을 스캔한 파일을 **한 번에 한 페이지씩 읽을 수 있는** PDF로 바꾸세요."
     },
     "mod:pdfcraft-split-spreads:points.0": {
       "h": "78619053dcad",
@@ -2750,7 +2750,7 @@
     },
     "mod:jspaint-mirror-brush:intro": {
       "h": "0f5893daa820",
-      "t": "브러시 한 번으로 나비의 양쪽 날개를 그리세요."
+      "t": "브러시 한 번으로 **나비의 양쪽 날개**를 그리세요."
     },
     "mod:jspaint-mirror-brush:points.0": {
       "h": "11a153269830",
@@ -2766,7 +2766,7 @@
     },
     "mod:jspaint-tile-preview:intro": {
       "h": "0db6d0c93450",
-      "t": "반복 패턴을 그리면서 가장자리가 맞지 않는 부분을 확인하세요."
+      "t": "반복 패턴을 그리면서 **가장자리가 맞지 않는 부분**을 확인하세요."
     },
     "mod:jspaint-tile-preview:points.0": {
       "h": "c26942a37338",
@@ -2834,7 +2834,7 @@
     },
     "mod:designcraft-size-cover:intro": {
       "h": "befd2cd5fc3e",
-      "t": "책의 앞표지, 책등, 뒷표지가 맞도록 표지 너비를 계산하세요."
+      "t": "책의 앞표지, 책등, 뒷표지가 맞도록 **표지 너비**를 계산하세요."
     },
     "mod:designcraft-size-cover:points.0": {
       "h": "91e12d3290fe",
@@ -2850,7 +2850,7 @@
     },
     "mod:designcraft-weigh-copies:intro": {
       "h": "fff6aaa8fbc6",
-      "t": "소책자 한 권 또는 전체 인쇄분에 필요한 종이 무게를 계산하세요."
+      "t": "소책자 한 권 또는 전체 인쇄분에 **필요한 종이 무게**를 계산하세요."
     },
     "mod:designcraft-weigh-copies:points.0": {
       "h": "e73c5c87be19",
@@ -2866,7 +2866,7 @@
     },
     "mod:cadcraft-total-paths:intro": {
       "h": "068866c5875f",
-      "t": "레이어별 경로 길이를 합산하고 총계를 복사해 절단 예상치를 계산하세요. 개체를 하나씩 측정할 필요가 없습니다."
+      "t": "**레이어별 경로 길이를 합산하고 총계를 복사해 절단 예상치를 계산하세요**. 개체를 하나씩 측정할 필요가 없습니다."
     },
     "mod:cadcraft-total-paths:points.0": {
       "h": "1748fa95cd1e",
@@ -2886,7 +2886,7 @@
     },
     "mod:cadcraft-group-circles:intro": {
       "h": "acc3e887a759",
-      "t": "원 지름을 비교하고 레이어별 중심 좌표를 복사해 가공 전에 구멍인지 확인하세요."
+      "t": "원 지름을 비교하고 레이어별 중심 좌표를 복사해 **가공 전에 구멍인지 확인하세요**."
     },
     "mod:cadcraft-group-circles:points.0": {
       "h": "e291f93a8975",
@@ -2942,7 +2942,7 @@
     },
     "mod:soundcraft-select-alternates:intro": {
       "h": "b73e1f390302",
-      "t": "각 음을 손으로 선택하지 않고도 일정한 MIDI 박자의 약박을 부드럽게 만들어 보세요."
+      "t": "각 음을 손으로 선택하지 않고도 일정한 MIDI 박자의 **약박을 부드럽게** 만들어 보세요."
     },
     "mod:soundcraft-select-alternates:points.0": {
       "h": "6462ac44c350",
@@ -2958,7 +2958,7 @@
     },
     "mod:soundcraft-strum-chords:intro": {
       "h": "544e4c996994",
-      "t": "MIDI 코드를 음 사이에 약간의 간격을 두어 스트럼처럼 들리게 해 보세요."
+      "t": "MIDI 코드를 음 사이에 약간의 간격을 두어 **스트럼처럼 들리게 해 보세요**."
     },
     "mod:soundcraft-strum-chords:points.0": {
       "h": "1cbde6c30fb3",
@@ -2974,7 +2974,7 @@
     },
     "mod:materialcraft-find-dead-ends:intro": {
       "h": "3441e3723630",
-      "t": "출력에 도달하지 않는 머티리얼 그래프 분기로 이동해 그래프 안에 쓸모없는 작업이 숨지 않게 하세요."
+      "t": "**출력에 도달하지 않는 머티리얼 그래프 분기로 이동**해 그래프 안에 쓸모없는 작업이 숨지 않게 하세요."
     },
     "mod:materialcraft-find-dead-ends:points.0": {
       "h": "c238d64264ca",
@@ -2990,7 +2990,7 @@
     },
     "mod:materialcraft-trace-impact:intro": {
       "h": "e0e9b7993a18",
-      "t": "상위 노드를 변경하기 전에 선택한 노드에서 영향을 받는 각 출력까지의 최단 경로를 확인하세요."
+      "t": "상위 노드를 변경하기 전에 **선택한 노드에서 영향을 받는 각 출력까지의 최단 경로를 확인하세요**."
     },
     "mod:materialcraft-trace-impact:points.0": {
       "h": "203df86454aa",
@@ -3090,7 +3090,7 @@
     },
     "mod:mailcraft-check-audience:intro": {
       "h": "99dae5351190",
-      "t": "Reply All에 새 외부 수신자나 비슷한 주소가 조용히 추가된 경우 보내기 전에 확인하세요."
+      "t": "**Reply All에 새 외부 수신자나 비슷한 주소가 조용히 추가된 경우** 보내기 전에 확인하세요."
     },
     "mod:mailcraft-check-audience:points.0": {
       "h": "2eb8b8b8748c",
@@ -3110,7 +3110,7 @@
     },
     "mod:vectorcraft-compare-gaps:intro": {
       "h": "41a7a9103518",
-      "t": "Compare gaps는 선택한 행이나 열에서 간격이 고르지 않은 곳을 찾습니다. 캔버스에서 해당 간격 하나를 표시하고 일반적인 간격 옆에 크기를 보여 줍니다."
+      "t": "**Compare gaps는 선택한 행이나 열에서 간격이 고르지 않은 곳을 찾습니다**. 캔버스에서 해당 간격 하나를 표시하고 일반적인 간격 옆에 크기를 보여 줍니다."
     },
     "mod:vectorcraft-compare-gaps:points.0": {
       "h": "0f704942407b",
@@ -3134,7 +3134,7 @@
     },
     "mod:vectorcraft-flag-fractional-edges:intro": {
       "h": "de5e24220c9f",
-      "t": "소수점 가장자리 표시 기능은 도형의 가장자리가 저장된 내보내기 배율에서 출력 픽셀의 정수 위치에 놓이는지 확인합니다. 정수 위치에 놓이지 않는 도형의 윤곽을 표시해 내보내기 전에 수정할 수 있습니다."
+      "t": "**소수점 가장자리 표시 기능은 도형의 가장자리가 저장된 내보내기 배율에서 출력 픽셀의 정수 위치에 놓이는지 확인합니다**. 정수 위치에 놓이지 않는 도형의 윤곽을 표시해 내보내기 전에 수정할 수 있습니다."
     },
     "mod:vectorcraft-flag-fractional-edges:points.0": {
       "h": "029564950ce2",
@@ -3158,7 +3158,7 @@
     },
     "mod:lightcraft-focus-peaking:intro": {
       "h": "adf8bbfb2996",
-      "t": "사진의 초점이 맞았는지 확대해서 확인할 위치를 찾으세요."
+      "t": "사진의 초점이 맞았는지 **확대해서 확인할 위치**를 찾으세요."
     },
     "mod:lightcraft-focus-peaking:points.0": {
       "h": "fc84701e92cf",
@@ -3174,7 +3174,7 @@
     },
     "mod:lightcraft-blink-compare:intro": {
       "h": "fd1a6ee1e21b",
-      "t": "같은 위치에서 사진 두 장을 번갈아 보며 초점이나 노출의 작은 차이를 찾아보세요."
+      "t": "같은 위치에서 사진 두 장을 번갈아 보며 **초점이나 노출의 작은 차이를 찾아보세요**."
     },
     "mod:lightcraft-blink-compare:points.0": {
       "h": "01e2288a33ee",
@@ -3190,7 +3190,7 @@
     },
     "mod:solidcraft-check-bed-fit:intro": {
       "h": "895cde14a14b",
-      "t": "솔리드 모델을 프린터의 출력 가능 영역과 여섯 가지 축 방향 모두에서 비교하고, 가장 적합한 출력 방향을 확인하세요."
+      "t": "**솔리드 모델을 프린터의 출력 가능 영역과 여섯 가지 축 방향 모두에서 비교하고**, 가장 적합한 출력 방향을 확인하세요."
     },
     "mod:solidcraft-check-bed-fit:points.0": {
       "h": "a1215390f1dd",
@@ -3210,7 +3210,7 @@
     },
     "mod:solidcraft-compare-blanks:intro": {
       "h": "838c3c98315b",
-      "t": "절삭 전에 솔리드 모델에 필요한 직육면체 소재와 환봉 소재를 비교하고, 각 선택지에서 낭비되는 소재량도 확인하세요."
+      "t": "**절삭 전에 솔리드 모델에 필요한 직육면체 소재와 환봉 소재를 비교하고**, 각 선택지에서 낭비되는 소재량도 확인하세요."
     },
     "mod:solidcraft-compare-blanks:points.0": {
       "h": "492d13ad51d3",
@@ -3270,7 +3270,7 @@
     },
     "mod:photocraft-check-fringes:intro": {
       "h": "691d241ffab6",
-      "t": "마스크를 확정하기 전에 누끼 가장자리 주변의 밝거나 어두운 테두리를 찾아보세요."
+      "t": "마스크를 확정하기 전에 누끼 가장자리 주변의 **밝거나 어두운 테두리를 찾아보세요**."
     },
     "mod:photocraft-check-fringes:points.0": {
       "h": "5a5a9748482c",
@@ -3286,7 +3286,7 @@
     },
     "mod:photocraft-keep-the-warp:intro": {
       "h": "0211a929b112",
-      "t": "곡면 라벨의 아트워크를 바꾸면서 새 디자인을 직접 휘어 맞출 필요가 없습니다."
+      "t": "곡면 라벨의 아트워크를 바꾸면서 **새 디자인을 직접 휘어 맞출 필요가 없습니다**."
     },
     "mod:photocraft-keep-the-warp:points.0": {
       "h": "0c86d9459c45",
@@ -3302,7 +3302,7 @@
     },
     "mod:photocraft-smooth-brush:intro": {
       "h": "b9387193a36a",
-      "t": "작은 브러시로 곡선을 빠르게 그릴 때 생길 수 있는 모서리를 둥글게 다듬으세요."
+      "t": "작은 브러시로 곡선을 빠르게 그릴 때 생길 수 있는 **모서리를 둥글게 다듬으세요**."
     },
     "mod:photocraft-smooth-brush:points.0": {
       "h": "43c05df37b98",
@@ -3318,7 +3318,7 @@
     },
     "mod:posthog-rotate-dashboards:intro": {
       "h": "0685391483c4",
-      "t": "공유 화면에서 여러 대시보드를 전체 화면으로 번갈아 표시하세요. 각 대시보드는 30초, 60초 또는 2분 동안 표시됩니다. 대시보드마다 필터 설정이 유지되며, 순환 표시는 현재 세션에서만 진행됩니다."
+      "t": "**공유 화면에서 여러 대시보드를 전체 화면으로 번갈아 표시하세요**. 각 대시보드는 30초, 60초 또는 2분 동안 표시됩니다. 대시보드마다 필터 설정이 유지되며, 순환 표시는 현재 세션에서만 진행됩니다."
     },
     "mod:posthog-rotate-dashboards:points.0": {
       "h": "56927bd9901c",
@@ -3338,7 +3338,7 @@
     },
     "mod:opendesign-comments:intro": {
       "h": "e7e4798b07b5",
-      "t": "디자인 댓글에 달린 답변을 확인하면서 원래 대화 흐름을 유지하세요."
+      "t": "**디자인 댓글에 달린 답변을 확인하면서** 원래 대화 흐름을 유지하세요."
     },
     "mod:opendesign-comments:points.0": {
       "h": "c313db2beaf7",
@@ -3354,7 +3354,7 @@
     },
     "mod:opendesign-check-tap-targets:intro": {
       "h": "b03aa698e850",
-      "t": "좁은 화면에서 누르기 어려울 수 있는 버튼과 링크를 찾아보세요."
+      "t": "좁은 화면에서 **누르기 어려울 수 있는 버튼과 링크**를 찾아보세요."
     },
     "mod:opendesign-check-tap-targets:points.0": {
       "h": "79bb0481048e",
@@ -3370,7 +3370,7 @@
     },
     "mod:presenton-comments:intro": {
       "h": "56d47d6c266f",
-      "t": "슬라이드의 댓글 스레드에서 @Claude에게 슬라이드를 간결하게 다듬거나 핵심 내용을 명확히 해 달라고 요청하세요."
+      "t": "슬라이드의 댓글 스레드에서 @Claude에게 **슬라이드를 간결하게 다듬거나 핵심 내용을 명확히** 해 달라고 요청하세요."
     },
     "mod:presenton-comments:points.0": {
       "h": "556ede5ebe09",
@@ -3386,7 +3386,7 @@
     },
     "mod:presenton-flag-overflow:intro": {
       "h": "d569a12ab590",
-      "t": "내보낸 뒤에야 발견하지 않도록, 덱을 하나씩 살펴보며 텍스트가 잘리는 슬라이드를 찾으세요."
+      "t": "내보낸 뒤에야 발견하지 않도록, 덱을 하나씩 살펴보며 **텍스트가 잘리는 슬라이드를 찾으세요**."
     },
     "mod:presenton-flag-overflow:points.0": {
       "h": "3300ceb15808",
@@ -3406,7 +3406,7 @@
     },
     "mod:pireel-import-captions:intro": {
       "h": "f4bf35071410",
-      "t": "로컬 SRT 파일을 타임라인에 바로 추가해, 전사 과정 없이 편집 가능한 타임드 캡션으로 사용할 수 있습니다. 가져올 때 현재 캡션을 바꿀지 확인하며, 편집된 타임라인의 큐 시간을 유지합니다."
+      "t": "**로컬 SRT 파일을 타임라인에 바로 추가해, 전사 과정 없이 편집 가능한 타임드 캡션으로 사용할 수 있습니다**. 가져올 때 현재 캡션을 바꿀지 확인하며, 편집된 타임라인의 큐 시간을 유지합니다."
     },
     "mod:pireel-import-captions:points.0": {
       "h": "3f0e386183ec",
@@ -3426,7 +3426,7 @@
     },
     "mod:pireel-correct-all:intro": {
       "h": "5c37c31b5cdf",
-      "t": "캡션에 나타나는 맞춤법이 틀린 이름이나 문구를 한 번에 수정하세요. 타이밍이나 녹음은 바뀌지 않습니다. 적용 전에 일치 항목 수를 확인하고, 한 번에 모든 변경을 실행 취소할 수 있습니다."
+      "t": "**캡션에 나타나는 맞춤법이 틀린 이름이나 문구를 한 번에 수정하세요**. 타이밍이나 녹음은 바뀌지 않습니다. 적용 전에 일치 항목 수를 확인하고, 한 번에 모든 변경을 실행 취소할 수 있습니다."
     },
     "mod:pireel-correct-all:points.0": {
       "h": "064173d5f797",
@@ -3446,7 +3446,7 @@
     },
     "mod:musescore-find-parallels:intro": {
       "h": "8200b5c34f68",
-      "t": "악보의 음표에 색을 입히지 않고 가능한 병행 5도와 8도를 찾습니다."
+      "t": "악보의 음표에 색을 입히지 않고 **가능한 병행 5도와 8도를 찾습니다**."
     },
     "mod:musescore-find-parallels:points.0": {
       "h": "3f3077a226ff",
@@ -3462,7 +3462,7 @@
     },
     "mod:musescore-check-page-turns:intro": {
       "h": "689e0a49d808",
-      "t": "연주자가 악보를 넘길 시간이 부족한 페이지 넘김 지점을 찾습니다."
+      "t": "**연주자가 악보를 넘길 시간이 부족한 페이지 넘김 지점**을 찾습니다."
     },
     "mod:musescore-check-page-turns:points.0": {
       "h": "540949e763a5",
@@ -3478,7 +3478,7 @@
     },
     "mod:audacity-detect-plosives:intro": {
       "h": "bf8f572603bb",
-      "t": "음성 녹음에 있는 파열음과 둔탁한 소리를 표시해 각 소리가 나는 부분을 수정할 수 있습니다."
+      "t": "음성 녹음에 있는 파열음과 둔탁한 소리를 표시해 **각 소리가 나는 부분을 수정할 수 있습니다**."
     },
     "mod:audacity-detect-plosives:points.0": {
       "h": "2986a534f17b",
@@ -3494,7 +3494,7 @@
     },
     "mod:audacity-tame-sibilance:intro": {
       "h": "c1891d8ec709",
-      "t": "목소리 전체를 낮추지 않고 녹음된 음성의 거친 S 및 SH 소리를 부드럽게 만듭니다."
+      "t": "**목소리 전체를 낮추지 않고** 녹음된 음성의 거친 S 및 SH 소리를 부드럽게 만듭니다."
     },
     "mod:audacity-tame-sibilance:points.0": {
       "h": "15b704e5df89",

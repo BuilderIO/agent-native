@@ -397,8 +397,8 @@
       "t": "适合在终端中使用 Google 的模型"
     },
     "orig:claude-code:perf.summary": {
-      "h": "c56e173c146f",
-      "t": "Claude Code 和 Codex CLI 读取整个项目的感觉不相上下，两款在这一点上都比 OpenCode 快。三款搜索起来都差不多接近。脚本回复没有算进真实模型的思考时间。"
+      "h": "d04d0e92fcee",
+      "t": "Claude Code 和 Codex CLI 在读取和编辑大量文件时表现相近，两者都比 OpenCode 快。搜索方面，三者都差不多。用脚本模拟的回复没有计入真实模型的思考时间。"
     },
     "orig:claude-code:perf.scope": {
       "h": "5894715ae997",
@@ -613,8 +613,8 @@
       "t": "Hacker News，2026"
     },
     "cmp:claude-code:trial.summary": {
-      "h": "751bf1269150",
-      "t": "**Claude Code 和 Codex CLI 读取整个项目的感觉不相上下，两款在这一点上都比 OpenCode 快。** 三款搜索起来都差不多接近。脚本回复没有算进真实模型的思考时间。"
+      "h": "a81873676f01",
+      "t": "**Claude Code 和 Codex CLI 在读取和编辑大量文件时表现相近，两者都比 OpenCode 快。** 搜索方面，三者都差不多。用脚本模拟的回复没有计入真实模型的思考时间。"
     },
     "cmp:claude-code:trial.method": {
       "h": "2f46078e5005",

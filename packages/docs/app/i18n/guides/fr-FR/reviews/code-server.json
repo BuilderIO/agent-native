@@ -41,8 +41,8 @@
       "t": "**Commencez par les extensions que vous utilisez tous les jours.** Si vous travaillez dans un conteneur, vous devrez le configurer vous-même et y exécuter code-server.\n\nOpen VSX ne répertoriait pas l’extension Dev Containers de Microsoft. Si vous voulez simplement modifier du code dans un navigateur de temps en temps, l’éditeur web gratuit de Microsoft le permet. Certaines extensions Microsoft populaires manquent dans Open VSX, notamment Pylance et Live Share. Vérifiez donc d’abord que les vôtres y sont disponibles."
     },
     "rev:code-server:takeaway": {
-      "h": "58f7551f94c4",
-      "t": "**Essayez VS Code (OSS) si vous souhaitez personnaliser l’éditeur dans Agent-Native.** Vérifiez d’abord si vos cinq extensions les plus utilisées sont disponibles dans Open VSX.\n\n**Gardez VS Code si vous comptez sur Pylance ou les outils C# ou C++ de Microsoft.** Pour utiliser un même projet depuis un ordinateur portable et une tablette, vous pouvez héberger code-server vous-même."
+      "h": "abbc278da70d",
+      "t": "**Essayez VS Code (OSS) si vous voulez personnaliser l’éditeur dans Agent-Native.**\n\n**Gardez VS Code si vous dépendez de Pylance ou des outils C# ou C++ de Microsoft.** Pour utiliser un même projet depuis un ordinateur portable et une tablette, vous pouvez héberger code-server vous-même."
     },
     "rev:code-server:feedback": {
       "h": "ecf2710c495b",
@@ -165,8 +165,8 @@
       "t": "36 sur 50 répertoriées"
     },
     "rev:code-server:compat.table.row[2].c[1]": {
-      "h": "a8aaef35b207",
-      "t": "**Seules 36 des 50 extensions VS Code les plus installées sont listées dans Open VSX.** Pylance, Live Share, Remote SSH, Dev Containers et Microsoft C#/C++ manquent, vérifiez donc vos propres extensions là avant de basculer."
+      "h": "3c743a9b032a",
+      "t": "Open VSX recensait 36 des 50 extensions VS Code les plus installées que nous avons vérifiées (dont GitLens, Prettier et ESLint) ; **Pylance, Live Share, Remote SSH, Dev Containers et Microsoft C#/C++ étaient manquants.**"
     },
     "rev:code-server:story:extensions.heading": {
       "h": "81f552705129",

@@ -25,8 +25,8 @@
       "t": "LightCraft 用起来和 Lightroom 相比怎么样？"
     },
     "rev:lightcraft:body": {
-      "h": "38aff45384d6",
-      "t": "在两款应用中，**胶片条位于照片下方，滑块位于右侧**。Mac 应用仍处于 alpha 阶段，因此任何无法重拍的内容都请保留第二份副本。"
+      "h": "65e0fa09f81b",
+      "t": "在两个应用中，**胶片条都在照片下方，滑块都在右侧**。这款 Mac 应用仍处于 alpha 阶段，也没有云备份。"
     },
     "rev:lightcraft:result": {
       "h": "62ba512381bd",
@@ -45,8 +45,8 @@
       "t": "**如果您需要在手机上编辑照片、同步云端或创建共享网页相册，请选择 Lightroom。**LightCraft 会将一次拍摄的照片保存在一台电脑上，因此您需要自行寻找分享方式。"
     },
     "rev:lightcraft:takeaway": {
-      "h": "3c2fb23467d2",
-      "t": "**如果您在一台电脑上编辑照片，可以先用已完成的一组照片的副本试试独立应用。**将色彩与 Lightroom 进行比较，并以全尺寸导出，然后再迁移您的照片库。\n\n由于此处提供的版本在导出大型 RAW 文件时会崩溃，我们已暂停提供 Get。如果您会在手机上编辑、分享网络相册，或需要多年来完成的编辑效果保持一致，请继续使用 Lightroom。"
+      "h": "03497e78f217",
+      "t": "**如果你能接受 alpha 阶段的限制和不同的 RAW 颜色，这款独立应用适合单台电脑编辑。** 我们已暂停 Get，因为这里提供的网页版在大 RAW 文件导出时崩溃。\n\n如果你在手机上编辑、分享网页相册，或需要多年前的成品编辑保持原样，就保留 Lightroom。"
     },
     "rev:lightcraft:feedback": {
       "h": "463db13fb849",
@@ -65,8 +65,8 @@
       "t": "**比较对焦效果时，无需丢失当前位置。** 在 Mac 上，放大一张照片时另一张也会同步放大，您还可以在同一视图中给选中的照片评分。"
     },
     "rev:lightcraft:v.good[1]": {
-      "h": "6d7e1f375b9a",
-      "t": "**桌面应用支持 Lightroom 预设。**使用后请检查色彩，尤其是预设需要单独配置文件时。"
+      "h": "be4bb8375ee8",
+      "t": "**桌面应用支持 Lightroom 预设。** 需要单独 Adobe 颜色配置文件的预设可能看起来不同，或没有任何可见效果。"
     },
     "rev:lightcraft:v.good[2]": {
       "h": "0eef2fcc1151",
@@ -77,16 +77,16 @@
       "t": "由于**导出大型 RAW 文件时应用会崩溃**，且没有任何提示，我们已暂停提供 Get。我们的编辑内容没有丢失，小批量导出也能正常进行。"
     },
     "rev:lightcraft:v.bad[1]": {
-      "h": "33a204a98ac2",
-      "t": "**请将 RAW 照片的色彩与 Lightroom 对照检查。**LightCraft 会根据嵌入的 JPEG 估算许多相机拍摄的照片色彩，因此即使滑块设置相同，成片也可能不同。"
+      "h": "f92bfc77cfd8",
+      "t": "**RAW 颜色可能与 Lightroom 不一致。** LightCraft 对许多相机是根据内嵌 JPEG 估算颜色的，所以把滑块调到一致也可能得到不同的图片。"
     },
     "rev:lightcraft:v.bad[2]": {
-      "h": "0abe113c9024",
-      "t": "**保留自动遮罩前请核对。** Sky（天空）和 Subject（主体）遵循没有 AI 模型的简单规则，因此可能溢入背景或漏掉主体（我们的把山脉拉进了天空遮罩）。"
+      "h": "a4ea315b07ea",
+      "t": "**自动蒙版可能溢出到背景，或漏掉主体。** Sky 和 Subject 没有用 AI 模型，只遵循简单规则（我们的测试把山体拉进了天空蒙版，还在中间选了一片柔和区域作为主体）。"
     },
     "rev:lightcraft:v.bad[3]": {
-      "h": "17caa44036f0",
-      "t": "**请自行安排备份。** 由于没有云端图库或共享网页相册，您无法在手机上开始编辑，再到笔记本电脑上完成。"
+      "h": "a2e26dd2b2e5",
+      "t": "**没有云图库，也没有手机应用。** 照片只存放在一台电脑上，没有在线备份，也不能共享网页相册。"
     },
     "rev:lightcraft:win.alt": {
       "h": "413757304d04",
@@ -153,8 +153,8 @@
       "t": "你的 RAW 照片在 LightCraft 中看起来会合适吗？"
     },
     "rev:lightcraft:compat.body": {
-      "h": "e795fe003d29",
-      "t": "**如果客户希望照片风格统一，请预留时间重新调整色彩。**相同的滑块设置让我们的 Canon RAW 照片在 LightCraft 和 Lightroom 中呈现出不同效果。\n\n切换前请确认 LightCraft 是否支持您的相机。部分 Nikon、Olympus 和 OM System 文件只能以预览形式打开，因此无法编辑完整 RAW 文件。"
+      "h": "38ce5df6a32a",
+      "t": "**同样的滑块设置，让我们的 Canon RAW 照片看起来与 Lightroom 不同。** 想要客户颜色保持一致，可能需要重新编辑。\n\n有些 Nikon、Olympus 和 OM System 文件只能以嵌入 JPEG 预览打开，因此无法编辑完整的 RAW。"
     },
     "rev:lightcraft:compat.evidence": {
       "h": "cf68d6ec810e",
@@ -165,8 +165,8 @@
       "t": "你提供的内容"
     },
     "rev:lightcraft:compat.table.takeaway": {
-      "h": "2ca909ef4f4d",
-      "t": "开始批量处理前，请先尝试以完整尺寸导出一张 RAW 照片。以下导出结果适用于此处提供的版本。"
+      "h": "78c307cc3a3a",
+      "t": "下面的导出结果适用于这里提供的网页版，其中 **45 到 60 兆像素文件和 42 兆像素批次都崩溃了**。"
     },
     "rev:lightcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -189,16 +189,16 @@
       "t": "包含 42 MP 照片的批次中，8 批有 6 批崩溃"
     },
     "rev:lightcraft:compat.table.row[1].c[1]": {
-      "h": "52db2d47df4d",
-      "t": "较小的 RAW 批次（最高30兆像素）导出干净。**包含42兆像素或更大照片的批次会反复崩溃且不生成文件**，因此请先试一个小批次。"
+      "h": "5c01d286fc9a",
+      "t": "较小的 RAW 批次（最高 30 兆像素）导出正常。**包含 42 兆像素或更大照片的批次会反复崩溃，一个文件都生不出来。**"
     },
     "rev:lightcraft:compat.table.row[2].c[0]": {
       "h": "a66e6bcca978",
       "t": "桌面版支持情况有文档说明，尚未测试"
     },
     "rev:lightcraft:compat.table.row[2].c[1]": {
-      "h": "85c11ac31429",
-      "t": "预设导入有桌面应用的文档说明（我们还没有在那里测试过），而这里提供的版本里预设选择器打不开。如果某个预设需要单独的 Adobe 配置文件，请核对颜色。"
+      "h": "bb4f930c9cd7",
+      "t": "桌面应用文档说明支持导入预设（我们没有在桌面版测试），而这里提供的版本中预设选择器打不开。LightCraft 读取不了 Adobe 单独的颜色配置文件，所以依赖这类配置文件的预设可能看起来不同，或没有可见效果。"
     },
     "rev:lightcraft:story:compare-shots.heading": {
       "h": "aa134ac7778a",
@@ -209,8 +209,8 @@
       "t": "**可以，尤其适合比较对焦效果。** 在 Mac 版 LightCraft 中，两张照片会像在 Lightroom 中一样同步缩放，更容易发现失焦的照片。"
     },
     "rev:lightcraft:story:compare-shots.b[1].t[0]": {
-      "h": "ec4a631b1f4a",
-      "t": "LightCraft 可以将相似照片归组并识别模糊照片，但无法检测闭上的眼睛。拍摄多人合照时，请检查每个人的脸。"
+      "h": "11a978071d77",
+      "t": "LightCraft 能把相似照片分组，并找出模糊照片，但检测不出合影里闭着的眼睛。"
     },
     "rev:lightcraft:story:compare-shots.b[2].t[0]": {
       "h": "74321863edf4",
@@ -249,8 +249,8 @@
       "t": "可以在 LightCraft 中只修整照片的一部分吗？"
     },
     "rev:lightcraft:story:darken-the-sky.body": {
-      "h": "509eb9c3dd8a",
-      "t": "**你可以压暗天空而不压暗地面。** 红色叠加层显示渐变在哪里淡出。\n\n应用自动遮罩前请核对。Sky（天空）和 Subject（主体）遵循没有 AI 模型的简单规则，因此天空遮罩可能溢入附近的山丘或建筑（我们的把一部分山脉包了进去）。\n\nLightroom 能选择一个人的头发或皮肤。在 LightCraft 里你得亲手在这些区域涂抹，对整套照片来说要花时间。"
+      "h": "fa9a10ed399e",
+      "t": "**你可以把天空调暗，而不把地面调暗。** 红色遮罩显示了渐变在哪里淡出。\n\nSky 和 Subject 没有用 AI 模型，只遵循简单规则，所以天空蒙版可能溢出到附近的山丘或建筑（我们的测试把一部分山体包了进去）。\n\nLightroom 能选出一个人的头发或皮肤。在 LightCraft 里，你得亲手在那些区域上涂抹，整套拍摄下来要花不少时间。"
     },
     "rev:lightcraft:story:darken-the-sky.img[0].alt": {
       "h": "76a8fb44a96a",
@@ -581,8 +581,8 @@
       "t": "未测试"
     },
     "rev:lightcraft:note:open-raw-photos": {
-      "h": "4a5a376c73db",
-      "t": "LightCraft 支持大多数 Canon、Nikon、Sony、Fujifilm 和 Panasonic 文件。对于压缩的 Olympus 和 OM System 文件、Nikon 高效格式文件和某些未压缩的 Nikon 文件，LightCraft 只打开 JPEG 预览，因此搬运整套照片前请核对你的相机。在网页应用里，最高42兆像素的单张 RAW 导出成功了，而单张45兆像素以上的文件和包含42兆像素照片的批次反复崩溃（编辑在重新打开后保留了）。"
+      "h": "02cd9cd55400",
+      "t": "LightCraft 支持大多数 Canon、Nikon、Sony、Fujifilm 和 Panasonic 文件。压缩的 Olympus 和 OM System 文件、Nikon High Efficiency 文件，以及部分未压缩的 Nikon 文件，只能以内嵌 JPEG 预览打开。在网页应用中，最高 42 兆像素的单张 RAW 导出正常，而我们试过的 45 到 60 兆像素单文件、以及包含 42 兆像素照片的批次，都反复崩溃（重新打开后编辑还在）。"
     },
     "rev:lightcraft:note:import-photos": {
       "h": "6ea6b512e215",
@@ -605,12 +605,12 @@
       "t": "Adobe Lightroom 和 LightCraft 都有裁剪工具和用于校正倾斜墙面的滑块。LightCraft 的自动拉直功能有时无法正确处理真实建筑，因此您可能需要使用滑块。"
     },
     "rev:lightcraft:note:bring-lightroom-presets": {
-      "h": "d4d261fadb9f",
-      "t": "LightCraft 桌面应用可以导入这些文件，但无法读取 Adobe 自有的色彩配置文件。依赖这些文件之前，请先检查几个样本。"
+      "h": "48ba1790c4df",
+      "t": "LightCraft 桌面应用可以导入这些预设，但读不了 Adobe 自己的颜色配置文件，所以依赖这类配置文件的预设可能看起来不同，或没有可见效果。"
     },
     "rev:lightcraft:note:export-photo": {
-      "h": "e755797ef1c4",
-      "t": "两个应用都能调整 JPEG 大小和画质。LightCraft 网页应用以全尺寸导出了最高42兆像素的单张 RAW 照片，但在45兆像素以上单张导出时崩溃，在包含42兆像素照片的批次上反复崩溃。"
+      "h": "7d77e010c5a8",
+      "t": "两个应用都能调整 JPEG 大小和质量。LightCraft 网页版能以全尺寸导出最高 42 兆像素的单张 RAW 照片，但我们试过的 45 到 60 兆像素单张导出会崩溃，包含 42 兆像素照片的批次也会反复崩溃。"
     },
     "rev:lightcraft:note:ratings-and-flags": {
       "h": "79a58c93c374",

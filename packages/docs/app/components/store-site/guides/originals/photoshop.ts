@@ -154,7 +154,7 @@ export const photoshop: OriginalGuide = {
       kind: "images",
       id: "compositor-removing-objects",
       heading: "How much work is left after removing a large object?",
-      body: "**Look at the hillside behind the bus.** Photoshop’s desert is mostly believable. Compositor cut the hill off sharply and smudged the sky. PhotoCraft repeated patches of rock and left an outline to clean up. Small bright stars against a soft background came out cleanly in all three Mac apps.",
+      body: "**The hillside behind the bus gave away the edit** in both free apps. Compositor cut the hill off sharply and smudged the sky, while PhotoCraft repeated patches of rock and left an outline.\n\nPhotoshop’s desert looked mostly believable. All three Mac apps removed small bright stars cleanly against a soft background.",
       images: [
         {
           label: "Original",

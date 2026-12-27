@@ -33,8 +33,8 @@
       "t": "与 Figma 相比，分享作品需要更多安排。互相传递文件时，请先商量好谁手里的是最新版本。"
     },
     "rev:figcraft:snag": {
-      "h": "33b1d4071c95",
-      "t": "FigCraft 仍处于 alpha 阶段。请备份客户正等待交付的所有内容。"
+      "h": "2b10404cfe2b",
+      "t": "FigCraft 仍是 alpha 版，复杂的 Figma 文件导入时可能让它崩溃。"
     },
     "rev:figcraft:comparison": {
       "h": "5697d03daef4",
@@ -81,8 +81,8 @@
       "t": "**计划好轮流编辑。** 您无法在这里实时编辑共享画布，所以请先确定谁手上的是最新版本。"
     },
     "rev:figcraft:v.bad[2]": {
-      "h": "e0aa99369b10",
-      "t": "**Figma 插件无法运行。**切换之前，先想好如何完成您现在依赖插件处理的工作。"
+      "h": "ec6d063601b2",
+      "t": "**Figma 的插件跑不起来。** FigCraft 只有自己的一套小型插件系统。"
     },
     "rev:figcraft:slides[0].alt": {
       "h": "02ce8ded400f",
@@ -189,8 +189,8 @@
       "t": "您需要准备什么"
     },
     "rev:figcraft:compat.table.takeaway": {
-      "h": "82b5efc5237b",
-      "t": "请将 .figcraft 原文件与您发送的任何 Figma 副本一起保存。"
+      "h": "76ba4cc3df2c",
+      "t": "**导出为 .fig 会丢掉注释、尺寸和图案填充**，返回的大多数版式视觉上移位了（19 个中只有 5 个在 Figma 中一致）。"
     },
     "rev:figcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -457,8 +457,8 @@
       "t": "Figma 会将文件保存在自己的服务器上，您也可以保存副本。FigCraft 则会将普通文件保存在您的电脑上。"
     },
     "rev:figcraft:note:open-figma": {
-      "h": "57fbdd2b6499",
-      "t": "FigCraft 可以导入本地 Figma 文件。请保留原文件，以便对照检查设计。"
+      "h": "1decec300af7",
+      "t": "FigCraft 能导入本地 Figma 文件，不过版式打开时可能看起来不同。"
     },
     "rev:figcraft:note:save-figma": {
       "h": "4961cf27bbcc",
@@ -557,8 +557,8 @@
       "t": "FigCraft"
     },
     "rev:figcraft:story:trip-card-layout.b[2].t[0]": {
-      "h": "90f0c2a7295d",
-      "t": "我们尚未测试从 Figma 导入的布局中的自动换行，所以请在你计划使用的每个宽度下检查导入的页面。"
+      "h": "7c0966b93ac3",
+      "t": "我们还没有在从 Figma 导入的版式上测试文字环绕。"
     },
     "hl:figcraft[0].text": {
       "h": "1b2cfd173f24",

@@ -93,8 +93,8 @@
       "t": "標示出來的搜尋結果來自 Agent-Native。在 Linux 上，Memos 拒絕匯入 Apple Notes 公開的十篇 Markdown 筆記，因為它的匯入工具需要 Memos ZIP 檔案。"
     },
     "rev:memos:method[1][0]": {
-      "h": "735d8e034a69",
-      "t": "我們移除了 Apple Notes 的開發評分，因為 Apple 的安全性更新只標示 macOS 版本，沒有說明 Notes 何時有所變更。"
+      "h": "ff4365ad3c3d",
+      "t": "我們在 Mac 上確認了兩次 Apple Notes 更新，但無法判斷其他五個月裡 Notes 是否有變化。"
     },
     "rev:memos:method[2][0]": {
       "h": "4ffd84393340",
@@ -357,8 +357,8 @@
       "t": "未評分"
     },
     "gr:reviews/memos:Apple Notes:Development.s": {
-      "h": "fda59cbf897b",
-      "t": "Apple 的安全性更新會列出 macOS 的日期，但沒有說明 Apple Notes 何時變更。"
+      "h": "ff4365ad3c3d",
+      "t": "我們在 Mac 上確認了兩次 Apple Notes 更新，但無法判斷其他五個月裡 Notes 是否有變化。"
     },
     "gr:reviews/memos:Apple Notes:Development.st": {
       "h": "5f1009f86533",

@@ -45,8 +45,8 @@
       "t": "**A maior diferença está no que acontece antes de você instalar um bloqueador de anúncios.** O Chrome filtra apenas os anúncios mais invasivos, enquanto o Brave diz que o Shields bloqueia anúncios e rastreadores de terceiros por padrão."
     },
     "rev:brave:takeaway": {
-      "h": "a095106f0021",
-      "t": "**Experimente o Brave se você gosta do layout do Chrome e quer ver menos anúncios.** Mantenha o Chrome instalado enquanto confere seus logins e os sites que usa no trabalho.\n\nContinue com o Chrome se sua empresa gerencia o navegador ou se você quer que o celular e o computador continuem compartilhando abas pelo Google.\n\nExperimente o Zen se você quer um espaço separado para cada projeto e pode usar complementos do Firefox."
+      "h": "b0eff4959ca5",
+      "t": "**Experimente o Brave se você gosta do layout do Chrome e quer menos anúncios.** Senhas não migram do Chrome para o Brave, então mantenha o Chrome para acessos no início.\n\nContinue com o Chrome se seu empregador o gerencia ou se você quer que celular e computador continuem compartilhando abas pelo Google.\n\nExperimente o Zen se você quer um espaço separado para cada projeto e pode usar complementos do Firefox."
     },
     "rev:brave:feedback": {
       "h": "2f465d2421f3",
@@ -149,8 +149,8 @@
       "t": "O que você pode levar"
     },
     "rev:brave:compat.table.takeaway": {
-      "h": "69253ca8f5ac",
-      "t": "Sua Conta do Google não vai transferir suas senhas e abas para o Brave. Planeje como lidar com isso antes de trocar de navegador."
+      "h": "710aa442d03f",
+      "t": "Sua Conta do Google não levará suas senhas e abas para o Brave."
     },
     "rev:brave:compat.table.caption": {
       "h": "7490d038f7ea",
@@ -353,8 +353,8 @@
       "t": "Minhas extensões do Chrome vão funcionar?"
     },
     "rev:brave:qa[3][1]": {
-      "h": "e19eb8d22830",
-      "t": "**Segundo o Brave, você pode instalar extensões da Chrome Web Store.** Não testamos extensões específicas. Confira as que você usa no trabalho, especialmente seu gerenciador de senhas."
+      "h": "9c7d4963e9d7",
+      "t": "**O Brave instala extensões da Chrome Web Store.** Extensões individuais não foram testadas, então um gerenciador de senhas pode não funcionar lá."
     },
     "rev:brave:qa[3][2]": {
       "h": "148dd6e284c7",

@@ -313,7 +313,7 @@ export const pitchAlternatives: AlternativesGuide = {
       caption:
         "Pitch itself imports widescreen PPTX files only, and parts can go missing: our NASA cover lost its telescope picture and its black background turned cream.",
     },
-    body: "**Keep the original in Pitch.** A paid Pitch plan can export a PowerPoint file for DeckCraft, but we haven’t tested that transfer.\n\nExpect to redo animations and replace uploaded videos, which become still pictures. Open Slide can’t import the exported deck.",
+    body: "**An exported PowerPoint copy is untested.** A paid Pitch plan can export a PowerPoint file for DeckCraft, but we haven’t tested that transfer.\n\n**Animations and uploaded videos don't survive the export.** Videos become still pictures, and Open Slide can’t import the exported deck.",
     evidence: {
       label: "Pitch on PowerPoint export",
       href: "https://help.pitch.com/en/articles/6713988-export-a-presentation-to-power-point",

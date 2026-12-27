@@ -165,8 +165,8 @@
       "t": "**Handschrift kann an der falschen Stelle landen.** Unterstreichungen und Hervorhebungen können etwa zwei Zeilen über ihren Wörtern sitzen."
     },
     "alt:onenote:app:notecraft.rev.bad[1]": {
-      "h": "3c988faba7d1",
-      "t": "**Verlassen Sie sich nicht auf den Export als einziges Backup.** Der Export schlug fehl und das Datei-Menü fror ein, als wir es versuchten, behalten Sie also eine weitere Kopie."
+      "h": "1ec16dfb73eb",
+      "t": "**Der Notizbuch-Export schlug in Agent-Native fehl.** Das File-Menü fror ein und wir konnten kein Notizbuch exportieren, als wir es versuchten."
     },
     "alt:onenote:app:notecraft.rev.bad[2]": {
       "h": "477933db0414",

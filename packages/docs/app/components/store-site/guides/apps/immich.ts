@@ -72,7 +72,7 @@ export const immich: AppGuide = {
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "Keep Google Photos until you’ve checked that your pictures, albums and captions made the trip. We haven’t tested the move.",
+        "**We haven’t tested a Google Photos migration.** We don’t know whether every picture, album and caption transfers to Immich.",
       columns: ["Result", "What to expect"],
       rows: [
         {
@@ -91,7 +91,7 @@ export const immich: AppGuide = {
         },
       ],
     },
-    body: "**Check every Takeout download before deleting anything.** Large libraries can span several files, so compare edited photos’ dates and captions and look for older pictures you’d hate to lose.",
+    body: "**A Google Takeout export can span several downloads.** One Google Photos user reported that Takeout left out photos.",
     evidence: {
       label: "Immich's advice on Google exports",
       href: "https://docs.immich.app/features/command-line-interface",

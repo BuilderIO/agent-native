@@ -13,8 +13,8 @@
       "t": "Uma alternativa gratuita ao Adobe Audition para gravações de voz"
     },
     "rev:audacity:reason": {
-      "h": "640a19c01bab",
-      "t": "O Audacity grava, reduz ruídos constantes e exporta MP3s gratuitamente. Faça uma cópia de segurança de qualquer projeto do Audacity 3 antes de abri-lo na versão 4."
+      "h": "08e58e9932a6",
+      "t": "O Audacity lida com gravação, limpeza de ruído constante e exportação de MP3 de graça. Abrir um projeto do Audacity 3 na versão 4 o converte para um formato que a versão 3 não consegue ler."
     },
     "rev:audacity:headline": {
       "h": "f39783fc2043",
@@ -41,8 +41,8 @@
       "t": "**O Audacity cobre a limpeza e os cortes de que a maioria do trabalho de voz precisa.** O Audition ainda é o melhor lugar para um lote grande ou uma mixagem complicada. Ele pode executar o mesmo conjunto de efeitos sobre uma pasta de arquivos, e o Audacity 4 ainda não tem macros."
     },
     "rev:audacity:takeaway": {
-      "h": "b353ab98aaf4",
-      "t": "**Escolha o Audacity se você grava pessoas falando e quer parar de pagar pelo Audition.** Limpe e corte um episódio real nele antes de cancelar.\n\n**Fique com o Audition se você processa arquivos por pasta**, monta programas longos a partir de muitas faixas em um mixer completo, ou troca sessões com outras pessoas que o usam.\n\n**Já satisfeito no Audacity 3? Sem pressa.** A versão 4.1 está a caminho e traz as macros de volta, embora você precise reconstruir as suas."
+      "h": "838cc056b329",
+      "t": "**Escolha o Audacity se você grava pessoas falando e quer parar de pagar pelo Audition.**\n\n**Continue com o Audition se você processa arquivos por pasta**, monta programas longos a partir de muitas faixas em um mixer completo ou troca sessões com outras pessoas que o usam.\n\n**Já está feliz no Audacity 3? Não tenha pressa.** A versão 4.1 está a caminho e traz as macros de volta, embora você precise reconstruir as suas."
     },
     "rev:audacity:desc": {
       "h": "b4d2ab3e24c3",
@@ -73,8 +73,8 @@
       "t": "**Não há janela de mixagem.** Cada faixa tem seu próprio volume e efeitos. Isso basta para uma entrevista, mas o Audition é melhor para um programa com vinte faixas."
     },
     "rev:audacity:v.bad[2]": {
-      "h": "f04caf53c482",
-      "t": "**Ainda há relatos de falhas e perda de trabalho.** O Audacity salva enquanto você grava, mas ainda não consegue recuperar um projeto sozinho depois de uma falha. Exporte um WAV de qualquer coisa que você não conseguiria gravar de novo."
+      "h": "d741e5c33f6d",
+      "t": "**As pessoas ainda relatam travamentos e trabalho perdido.** O Audacity salva enquanto você grava, mas a recuperação automática após falha ainda não está na versão 4.0."
     },
     "rev:audacity:win.alt": {
       "h": "8b090cb3aba5",
@@ -85,8 +85,8 @@
       "t": "Um episódio narrado no Audacity 4, com uma faixa colorida para o narrador, o tema, a música de fundo e a música de encerramento"
     },
     "rev:audacity:perf": {
-      "h": "c162f16bf8b6",
-      "t": "**O Audition e o Audacity fazem você esperar menos quando uma gravação longa está pronta para exportar.** Limitar e salvar uma gravação de meia hora leva apenas alguns segundos em qualquer um deles, contra quase um minuto no SoundCraft, uma pausa que você vai sentir toda vez que refizer uma exportação.\n\nAbrir uma gravação longa e mixar uma dúzia de faixas curtas é rápido o suficiente nos três para não decidir a escolha. Outras tarefas de edição e efeitos não foram cronometrados."
+      "h": "cdf73527ec31",
+      "t": "**O Audition e o Audacity fazem você esperar menos quando uma gravação longa está pronta para exportar.** Limitar e salvar uma gravação de meia hora levou apenas alguns segundos em qualquer um dos dois, contra quase um minuto no SoundCraft, uma pausa que você sentirá toda vez que refizer uma exportação.\n\nAbrir uma gravação longa e mixar uma dúzia de faixas curtas foi rápido o suficiente nos três para não decidirem a escolha. Outras tarefas de edição e efeitos não foram cronometrados."
     },
     "rev:audacity:method[0][0]": {
       "h": "e5e4098b2a26",
@@ -137,8 +137,8 @@
       "t": "O que você traz"
     },
     "rev:audacity:compat.table.takeaway": {
-      "h": "53dd0efa6501",
-      "t": "Guarde a sessão original do Audition para futuras edições, pois os cortes e efeitos não continuarão editáveis no Audacity."
+      "h": "84e55644796e",
+      "t": "**Os cortes e efeitos do Audition não continuam editáveis no Audacity.** Mover um projeto exige exportar cada faixa como áudio, enquanto arquivos WAV editados voltaram intactos ao Audition."
     },
     "rev:audacity:compat.table.caption": {
       "h": "49a374fbc8c6",
@@ -253,8 +253,8 @@
       "t": "O Audacity consegue suavizar sons de S muito fortes?"
     },
     "rev:audacity:story:sibilance.body": {
-      "h": "7df46f7e0b9b",
-      "t": "**Sim, com o mod Tame sibilance em Apps & Mods.** Algumas vozes e microfones fazem cada S chiar.\n\nO mod reduz apenas as frequências agudas mais ásperas quando elas aumentam demais, mantendo o restante da voz intacto.\n\n**Ele começa na intensidade máxima, como mostrado aqui, então diminua Reduction antes de aplicar** e ouça o resultado. O mod funciona na versão Agent-Native do Audacity, que exige um Mac com Apple silicon e só abre arquivos dentro da própria pasta.\n\nO Audition já vem com um de-esser."
+      "h": "4676454d2783",
+      "t": "**Sim, com o mod Tame sibilance de Apps & Mods.** Algumas vozes e microfones fazem todo S chiar.\n\nO mod reduz apenas as frequências altas e ásperas quando elas têm picos, deixando o restante da voz intacto.\n\n**Ele começa na força máxima, como mostrado aqui, então reduza Reduction antes de aplicar.** O mod roda na versão Agent-Native do Audacity, que exige um Mac com Apple silicon e só abre arquivos dentro da própria pasta.\n\nO Audition inclui um de-esser de fábrica."
     },
     "rev:audacity:story:sibilance.img[0].alt": {
       "h": "dcc78f07e86d",
@@ -277,8 +277,8 @@
       "t": "O Audacity vai manter minha gravação segura?"
     },
     "rev:audacity:qa[1][1]": {
-      "h": "ca5275160ba1",
-      "t": "**Na maior parte, mas não conte só com isso.** Atualize primeiro para a versão 4.0.2, que trouxe de volta o salvamento automático durante a gravação.\n\nA recuperação automática após uma falha só está disponível, por enquanto, na versão de teste 4.1. Ainda há relatos de falhas e perda de trabalho, então salve assim que parar. Depois, exporte um WAV de qualquer coisa que não possa gravar de novo e reproduza o arquivo para conferir."
+      "h": "82b3fdd3791a",
+      "t": "**O salvamento automático voltou, mas a recuperação após falha não.** A versão 4.0.2 restaurou o salvamento automático enquanto você grava.\n\nA recuperação automática após falha está apenas na versão de teste da 4.1 por enquanto, e usuários ainda relatam travamentos e trabalho perdido na 4.0."
     },
     "rev:audacity:qa[1][2]": {
       "h": "f0eed38ad345",
@@ -444,14 +444,6 @@
       "h": "c46701fbec13",
       "t": "CC BY 4.0"
     },
-    "gr:reviews/audacity:Adobe Audition:Development.s": {
-      "h": "34df1488d852",
-      "t": "Não conseguimos abrir as notas de versão da Adobe e não encontramos outra lista que indique a data de cada atualização do Adobe Audition."
-    },
-    "gr:reviews/audacity:Adobe Audition:Development.st": {
-      "h": "5f1009f86533",
-      "t": "Nenhum registro público"
-    },
     "rev:audacity:note:cut-clips": {
       "h": "578a71944aa8",
       "t": "Nos dois, você pode cortar, aparar e mover trechos de uma gravação."
@@ -509,8 +501,8 @@
       "t": "Audacity"
     },
     "rev:audacity:story:bleep-word.b[2].t[0]": {
-      "h": "db54e7cf0ff2",
-      "t": "No volume que usamos (0.8), o tom ficou mais alto que a fala ao redor, então **escolha uma amplitude menor e ouça de volta** antes de publicar. Desfazer traz a palavra de volta."
+      "h": "354e9734b423",
+      "t": "**Com amplitude de 0.8, o bip saiu mais alto que a fala ao redor**, então reduzir a amplitude o deixa mais próximo do nível da voz. Desfazer traz a palavra de volta."
     },
     "hl:audacity[0].text": {
       "h": "fabc83c8c527",

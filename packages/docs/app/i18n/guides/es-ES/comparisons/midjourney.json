@@ -69,8 +69,8 @@
       "t": "**Puedes corregir parte de una imagen.** Si el castillo se ve bien pero la torre se ve mal, borra solo la torre en el editor y vuelve a intentarlo."
     },
     "alt:midjourney:orig.rev.bad[0]": {
-      "h": "f9b49aefbabd",
-      "t": "**Se pueden perder pequeños detalles.** Un usuario observó que otros modelos seguían el prompt más fielmente, así que comprueba detalles como el número de sillas de una habitación."
+      "h": "009ba3390452",
+      "t": "**Los pequeños detalles pueden perderse.** Un usuario descubrió que otros modelos seguían con más fidelidad los detalles exactos del prompt."
     },
     "alt:midjourney:orig.rev.bad[1]": {
       "h": "a50178e8eed0",
@@ -133,8 +133,8 @@
       "t": "¿Puedo hacer más grande una imagen de Midjourney?"
     },
     "alt:midjourney:orig.rev.qa[1].a": {
-      "h": "afe3297233d9",
-      "t": "**Sí, con el escalado creativo.** Compare las dos versiones antes de enviar una a imprimir."
+      "h": "5785bd884e92",
+      "t": "**Sí, con un escalado creativo.** El escalado puede alterar los detalles finos de la imagen original."
     },
     "alt:midjourney:orig.rev.qa[1].sources[0]": {
       "h": "8fa3a904b3a6",
@@ -237,8 +237,8 @@
       "t": "¿Adónde van los ajustes de una imagen cuando la guardo?"
     },
     "alt:midjourney:app:invokeai.rev.qa[2].a": {
-      "h": "b0febe2a265f",
-      "t": "**La indicación y los ajustes viajan dentro del archivo descargado.** Recall all puede restaurarlos, así que compruebe qué incluye antes de compartir una imagen."
+      "h": "10cc78024c51",
+      "t": "**Tu prompt y tus ajustes viajan dentro del archivo descargado.** Cualquiera que tenga el archivo puede leer esos metadatos o restaurar los ajustes con Recall all."
     },
     "alt:midjourney:app:invokeai.rev.qa[2].sources[0]": {
       "h": "09af763e1320",
@@ -301,8 +301,8 @@
       "t": "**Empieza con una plantilla.** Muestra cómo se conectan los pasos y enumera los archivos de modelo que necesitas."
     },
     "alt:midjourney:app:comfyui.rev.bad[1]": {
-      "h": "80ccb1b1fcf8",
-      "t": "**Tu ordenador marca el ritmo.** Antes de prometer a una clienta un conjunto entero de ilustraciones, prueba a crear una al tamaño que entregarás."
+      "h": "dc0297c0fd13",
+      "t": "**Tu ordenador marca el ritmo.** La generación local de imágenes tardaba al menos un minuto por imagen en un Mac de 16 GB, y mucho más en tamaños mayores o con modelos más pesados."
     },
     "alt:midjourney:app:comfyui.rev.bad[2]": {
       "h": "6fe1151f337f",
@@ -533,8 +533,8 @@
       "t": "**Midjourney no requiere configuración local.** Las tres aplicaciones crean imágenes a partir de palabras y permiten editar partes de ellas.\n\nInvokeAI ofrece una forma más sencilla de empezar en tu propio ordenador, mientras que ComfyUI te permite reutilizar los mismos pasos para otra imagen."
     },
     "cmp:midjourney:takeaway": {
-      "h": "f0cede304242",
-      "t": "**Quédate con Midjourney para ideas rápidas**, como la portada de un libro o una ilustración para una diapositiva, cuando quieras escribir una frase y evitar configurar modelos.\n\n**Elige InvokeAI para crear una imagen a partir de una indicación y retocar una parte cada vez.** Su panel Generate es un formulario, y Model Manager instala un modelo inicial por ti.\n\n**Elige ComfyUI para crear un catálogo de fotos de producto que necesiten el mismo tratamiento.** Puedes guardar los pasos, cambiar una parte y volver a ejecutarlos.\n\nAmbas herramientas locales mantienen las fotos de tus clientes en tu equipo si proporcionas un modelo local y tienes suficiente memoria (se recomiendan al menos 16 GB en un Mac). Recrea una imagen real antes de cancelar."
+      "h": "2455f13f59b9",
+      "t": "**Quédate con Midjourney para ideas rápidas** como una portada de libro o la ilustración de una diapositiva, cuando quieres escribir una frase y saltarte la configuración del modelo.\n\n**Elige InvokeAI para crear una imagen desde un prompt y retocar una parte cada vez.** Su panel Generate es un formulario y Model Manager te instala un modelo inicial.\n\n**Elige ComfyUI para un catálogo de fotos de producto que necesitan el mismo tratamiento.** Puedes guardar los pasos, cambiar una pieza y volver a ejecutarlos.\n\nAmbas herramientas locales mantienen las imágenes de los clientes en tu máquina cuando aportas un modelo local y memoria suficiente (al menos 16 GB recomendados en un Mac)."
     },
     "cmp:midjourney:method": {
       "h": "1400b0d08d22",
@@ -717,8 +717,8 @@
       "t": "¿Puedo vender lo que creo?"
     },
     "cmp:midjourney:qa[3][1]": {
-      "h": "cb47ef129299",
-      "t": "**Comprueba la licencia del modelo antes de vender nada.** InvokeAI y ComfyUI son de código abierto, pero algunos modelos restringen el uso comercial. Para Midjourney, consulta sus condiciones actuales."
+      "h": "44ad49eb5b63",
+      "t": "**La licencia del propio modelo decide en las aplicaciones locales.** InvokeAI y ComfyUI son de código abierto, mientras que algunos modelos abiertos restringen el uso comercial y Midjourney establece las reglas comerciales en sus términos."
     },
     "cmp:midjourney:qa[3][2]": {
       "h": "ffbc3679a780",
@@ -765,8 +765,8 @@
       "t": "No probado"
     },
     "gr:alternatives/midjourney:Midjourney:Development.s": {
-      "h": "d12144062f3d",
-      "t": "No pudimos leer un registro completo con fechas de actualizaciones de la app de Midjourney."
+      "h": "d82008e7ce86",
+      "t": "Confirmamos cambios en Midjourney en la web en abril, junio y julio. No pudimos verificar los otros nueve meses."
     },
     "gr:alternatives/midjourney:Midjourney:Development.st": {
       "h": "5f1009f86533",

@@ -97,8 +97,8 @@
       "t": "¿Mis presentaciones de PowerPoint se importarán limpias en Pitch?"
     },
     "alt:pitch:orig.rev.qa[2].a": {
-      "h": "9909d77d1e4a",
-      "t": "**Comprueba las imágenes incluso en una presentación panorámica.** Pitch quitó la foto del telescopio de nuestra portada de la NASA y cambió el fondo de negro a crema. Pitch también advierte de que las animaciones y los vídeos incrustados no se conservarán."
+      "h": "8b6f5384ef20",
+      "t": "**Las imágenes pueden desaparecer incluso en una presentación panorámica.** Pitch eliminó la foto del telescopio de nuestra portada de la NASA y cambió el fondo de negro a crema. Pitch también advierte que las animaciones y los vídeos incrustados no se trasladarán."
     },
     "alt:pitch:orig.rev.qa[2].sources[0]": {
       "h": "87704a6dc0f3",
@@ -137,8 +137,8 @@
       "t": "**Las compañeras se turnan con el archivo.** DeckCraft todavía no tiene edición en vivo, aunque sus creadores están trabajando en ello."
     },
     "alt:pitch:app:deckcraft.rev.bad[2]": {
-      "h": "d32ad48eba7c",
-      "t": "**Es software alfa, así que ensaya la presentación.** La gente ha informado de notas privadas visibles en una pantalla compartida."
+      "h": "12ac8f978ae8",
+      "t": "**Es software alpha, y se ha reportado que notas privadas se veían en una pantalla compartida.**"
     },
     "alt:pitch:app:deckcraft.rev.q[0].text": {
       "h": "a4e787752aaf",
@@ -373,8 +373,8 @@
       "t": "No probado"
     },
     "alt:pitch:compat.table.row[0].c[2]": {
-      "h": "94838db90aab",
-      "t": "**Comprueba una presentación transferida antes de abrirla en Pitch.** 12 de 19 archivos de PowerPoint se vieron bien en DeckCraft y de vuelta en PowerPoint con tu edición intacta. No se ha probado una presentación exportada desde Pitch."
+      "h": "f935cc9fcaf5",
+      "t": "De 19 archivos de PowerPoint, **12 se veían correctamente en DeckCraft y de vuelta en PowerPoint** con nuestra edición intacta. No hemos probado una presentación exportada desde Pitch."
     },
     "alt:pitch:compat.table.row[1].c[0]": {
       "h": "38f12553b332",

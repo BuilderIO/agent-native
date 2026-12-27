@@ -29,16 +29,16 @@
       "t": "**Menschen können abstimmen, wo die Ideen sind.** Miro führt Abstimmung und einen Timer ab Starter auf. Sie können allen ein paar Minuten geben, um zu wählen, welche Vorschläge besprochen werden."
     },
     "alt:miro:orig.rev.bad[0]": {
-      "h": "7d7c2f03581b",
-      "t": "**Ein Teammitglied einzuladen kann Ihre Rechnung erhöhen.** Miro berechnet Mitgliedsplätze in kostenpflichtigen Tarifen. Prüfen Sie, ob ein Besucherlink genügt, bevor Sie einen Kunden zu Ihrem Team hinzufügen."
+      "h": "b534d1b8f60d",
+      "t": "**Einen Teamkollegen einzuladen kann Ihre Rechnung erhöhen.** Miro berechnet Plätze für Mitglieder auf bezahlten Plänen, selbst wenn ein Besucherlink für einen Kunden ausreichen würde."
     },
     "alt:miro:orig.rev.bad[1]": {
       "h": "593474d22db4",
       "t": "**Eine alte Idee zu finden kann länger dauern.** Ein Miro-Nutzer sagt, es dauere länger, eine Zeichnung eines Teammitglieds auf dem Board zu finden, als Text in einem Dokument zu finden."
     },
     "alt:miro:orig.rev.bad[2]": {
-      "h": "ed901ea00f94",
-      "t": "**Besucher können in Free nur schauen.** Miro führt Besucher-Bearbeitung ab Starter auf. Prüfen Sie Ihren Tarif, bevor Sie Kunden einladen, Ideen zu einem Board hinzuzufügen."
+      "h": "2642a9f14a47",
+      "t": "**Besucher können auf Free nur schauen.** Miro führt Besucher-Bearbeitung ab Starter auf, Kunden können also im kostenlosen Plan keine Ideen zu einem Board hinzufügen."
     },
     "alt:miro:orig.rev.q[0].text": {
       "h": "1453930b6b09",
@@ -169,8 +169,8 @@
       "t": "**Sie leiten den Workshop selbst.** Der kostenlose Tarif von Excalidraw führt weder Abstimmung noch einen Timer auf, Sie zählen also Hände und beobachten die Uhr."
     },
     "alt:miro:app:excalidraw.rev.bad[1]": {
-      "h": "d00946a3d2c7",
-      "t": "**Speichern Sie eine Datei für jedes Board.** Kostenloses Excalidraw behält eine Zeichnung im Browser, und das Löschen seiner Daten kann sie auslöschen. Excalidraw führt Online-Ordner unter Plus auf."
+      "h": "226fcad381ee",
+      "t": "**Das kostenlose Excalidraw behält nur eine Zeichnung im Browser.** Browserdaten zu löschen kann sie löschen; Excalidraw führt Online-Ordner unter Plus."
     },
     "alt:miro:app:excalidraw.rev.bad[2]": {
       "h": "312da7966dae",

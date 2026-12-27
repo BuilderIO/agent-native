@@ -33,8 +33,8 @@
       "t": "Sur Mac, des sections colorées séparent les pages. Les résultats de recherche restent à côté de la page ouverte, pour suivre un sujet dans plusieurs blocs-notes."
     },
     "rev:notecraft:snag": {
-      "h": "a6e530515303",
-      "t": "Gardez une sauvegarde hors d'Agent-Native. L'export d'un carnet a échoué, le menu File s'est figé, et supprimer une page ou une section a déclenché une erreur de corbeille de recyclage. Le menu File fonctionne dans la version web plus récente."
+      "h": "c44f20e4c732",
+      "t": "Dans Agent-Native, l’exportation d’un carnet échouait, le menu File se figeait, et la suppression d’une page ou d’une section provoquait une erreur de corbeille. Le menu File fonctionnait dans la version web plus récente."
     },
     "rev:notecraft:comparison": {
       "h": "5697d03daef4",
@@ -141,8 +141,8 @@
       "t": "Éléments importés"
     },
     "rev:notecraft:compat.table.takeaway": {
-      "h": "527bed10e932",
-      "t": "**Le A couvre le texte importé.** Les dix fichiers ont réussi ce contrôle. Vérifiez les images et l'écriture manuscrite séparément avant de ranger les originaux."
+      "h": "621f542abfd8",
+      "t": "**Le A ne concerne que le texte importé.** Les dix fichiers ont réussi ce contrôle ; les images et l’écriture manuscrite ne font pas partie de cette note."
     },
     "rev:notecraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",

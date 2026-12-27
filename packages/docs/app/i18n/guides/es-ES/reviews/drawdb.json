@@ -29,8 +29,8 @@
       "t": "Puede añadir una tabla nueva con el ratón o escribirla como DBML y luego vincularla con las tablas relacionadas."
     },
     "rev:drawdb:snag": {
-      "h": "58aee90a7ad9",
-      "t": "Revise los grupos de tablas y las notas adhesivas después de importar. No aparecieron en nuestro ejemplo DBML."
+      "h": "e243f51ff89d",
+      "t": "**Los grupos de tablas y las notas adhesivas pueden perderse al importar.** No llegaron desde la exportación DBML de drawDB."
     },
     "rev:drawdb:comparison": {
       "h": "5697d03daef4",
@@ -81,12 +81,12 @@
       "t": "**Los diagramas gratuitos se guardan en un solo navegador.** Si borra sus datos, puede perder su trabajo. Guarde su propio archivo de proyecto y evite editar el mismo diagrama en dos pestañas."
     },
     "rev:drawdb:v.bad[3]": {
-      "h": "c76c73fee3b5",
-      "t": "**Compruebe que no falten tablas ni vistas.** Muchos archivos DBML no se abrieron y las tablas de PostgreSQL aparecieron sin su vista."
+      "h": "246ba1d71130",
+      "t": "**Las importaciones pueden perder tablas y vistas.** Muchos archivos DBML no se abrieron, y las tablas de un archivo PostgreSQL llegaron sin la vista."
     },
     "rev:drawdb:v.bad[4]": {
-      "h": "70add3c3f7ea",
-      "t": "**Espere antes de editar una importación grande.** La aplicación pública dejó de responder después de mostrar el diagrama y luego se recuperó. No comprobamos si esta pausa ocurre en la versión que instala Get."
+      "h": "9a4f24ae52cd",
+      "t": "**Las importaciones grandes pueden congelar la página.** La app pública dejó de responder después de que apareció el diagrama, y luego se recuperó; no comprobamos esta pausa en la versión que instala Get."
     },
     "rev:drawdb:win.alt": {
       "h": "bbf4d8ea78ff",
@@ -153,8 +153,8 @@
       "t": "¿Puedo llevarme el diseño de vuelta a dbdiagram.io?"
     },
     "rev:drawdb:compat.body": {
-      "h": "a9491989d062",
-      "t": "**Compruebe cada enlace con el original.** Ninguno de los diseños enlazados de nuestras propias aplicaciones se abrió, así que no pudimos saber si drawDB los conserva."
+      "h": "d7d5bd954c6e",
+      "t": "**Los enlaces entre tablas quedaron sin comprobar en drawDB.** Ninguno de los diseños vinculados desde nuestras propias apps se abrió, así que se desconoce si drawDB los conserva."
     },
     "rev:drawdb:compat.evidence": {
       "h": "26dec76967c4",
@@ -165,8 +165,8 @@
       "t": "Lo que debe aportar"
     },
     "rev:drawdb:compat.table.takeaway": {
-      "h": "213808c9b3d2",
-      "t": "Conserva tu DBML original. La nota solo cuenta los diseños publicados que volvieron intactos después de renombrar una columna."
+      "h": "b50c6c27cfae",
+      "t": "Solo cuentan para la nota los diseños publicados que volvieron intactos tras renombrar una columna. Conserva tu DBML original junto a cualquier copia que muevas."
     },
     "rev:drawdb:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -197,8 +197,8 @@
       "t": "1 de 20 completo"
     },
     "rev:drawdb:compat.table.row[2].c[1]": {
-      "h": "e2e448b19134",
-      "t": "Cinco no se abrieron en la versión que instala Get, drawDB no pudo volver a abrir otras 2 copias y 12 perdieron la configuración que deja vacíos algunos campos de texto al empezar."
+      "h": "6bb89f72ec17",
+      "t": "La mayoría de los diseños no se abrían en la edición que instala Get, no se reabrían tras guardar o perdían los valores predeterminados de texto vacío (5 no se abrieron, 2 no se reabrieron y 12 perdieron los valores predeterminados de texto vacío)."
     },
     "rev:drawdb:compat.table.row[3].c[0]": {
       "h": "8a66a4e99f95",
@@ -225,8 +225,8 @@
       "t": "¿drawDB conservará la estructura de mi base de datos?"
     },
     "rev:drawdb:story:sql.b[0].t[0]": {
-      "h": "2f2680f41055",
-      "t": "**Comprueba si faltan vistas tras importar.** Las tablas pueden pasar, mientras que la vista, una consulta guardada, falta. Un usuario de SQLite informó del mismo problema."
+      "h": "6b337008839d",
+      "t": "**Las importaciones SQL pueden eliminar vistas sin avisar.** Las tablas pueden llegar mientras que la vista, una consulta guardada, falta (como ocurrió con nuestro archivo PostgreSQL; un usuario de SQLite informó del mismo problema)."
     },
     "rev:drawdb:story:sql.b[1].t[0]": {
       "h": "71411677e724",

@@ -65,8 +65,8 @@
       "t": "Fällt eine Gebühr an, wenn ich Photoshop vorzeitig kündige?"
     },
     "alt:photoshop:orig.rev.qa[0].a": {
-      "h": "202c02b4793f",
-      "t": "Bei einem US-Jahresabo mit monatlicher Zahlung kann laut Adobe bei einer Kündigung nach 14 Tagen die Hälfte des Restbetrags fällig werden. Bei noch drei Monaten zu je $22.99 sind das etwa $34.\n\nPrüfen Sie die Gebühr vor der Bestätigung, da die Bedingungen in Kalifornien und außerhalb der USA abweichen."
+      "h": "19f1596c839d",
+      "t": "Bei einem jährlichen US-Abo mit monatlicher Zahlung sagt Adobe, dass eine Kündigung nach 14 Tagen die Hälfte des Restbetrags kosten kann. Mit drei Monaten Restlaufzeit bei $22.99 sind das etwa $34.\n\nDie Bedingungen variieren in Kalifornien und außerhalb der US."
     },
     "alt:photoshop:orig.rev.qa[0].sources[0]": {
       "h": "ad19cc3e52b1",
@@ -141,12 +141,12 @@
       "t": "**Sie können eine Freistellung später verfeinern.** Die Maske in unserem gespeicherten Projekt war beim erneuten Öffnen noch bearbeitbar."
     },
     "alt:photoshop:app:photocraft.rev.bad[0]": {
-      "h": "cb445aa97342",
-      "t": "**Speichern Sie häufig und behalten Sie das Original.** Nutzer berichten von Abstürzen, und eine Person musste Sekunden warten, bis sich Menüs öffneten."
+      "h": "564d5af29c83",
+      "t": "**Nutzer melden Abstürze und langsame Menüs.** Eine Person wartete Sekunden, bis sich Menüs öffneten."
     },
     "alt:photoshop:app:photocraft.rev.bad[1]": {
-      "h": "60c0b077238f",
-      "t": "**Testen Sie Ihre Pinsel vor dem Wechsel.** Ein schneller Mausstrich mit einem kleinen harten Pinsel wurde in kurze gerade Linien unterteilt."
+      "h": "797221f1aee2",
+      "t": "**Schnelle Pinselstriche können kantig wirken.** Ein schneller Mausstrich mit einem kleinen harten Pinsel zerbrach in kurze gerade Linien."
     },
     "alt:photoshop:app:photocraft.rev.bad[2]": {
       "h": "a2f1520a5e0c",
@@ -193,8 +193,8 @@
       "t": "Kann ich meine Photoshop-Pinsel in PhotoCraft übernehmen?"
     },
     "alt:photoshop:app:photocraft.rev.qa[0].a": {
-      "h": "0941e0bed831",
-      "t": "Sie können eine ABR-Datei mit „Import Brushes“ im Bedienfeld „Brushes“ laden. Wir haben die Pinselstriche nicht verglichen, probieren Sie also zuerst Ihre Favoriten aus."
+      "h": "f14be4041b57",
+      "t": "Sie können eine ABR-Datei im Pinsel-Bereich mit Import Brushes laden. Wir haben die Striche nicht mit denen von Photoshop verglichen."
     },
     "alt:photoshop:app:photocraft.rev.qa[0].sources[0]": {
       "h": "5d1da77c6790",
@@ -209,8 +209,8 @@
       "t": "Funktioniert PhotoCraft mit einem Grafiktablett?"
     },
     "alt:photoshop:app:photocraft.rev.qa[1].a": {
-      "h": "88bd1c452a20",
-      "t": "Wir haben kein Tablet ausprobiert, aber PhotoCraft gibt Druckempfindlichkeit für Mac, Windows und Linux an. Unter Windows erfordert die Neigungserkennung ein kompatibles Tablet und die Aktivierung von WinTab.\n\nEin Windows-Nutzer berichtete von plötzlichen Sprüngen bei der Druckempfindlichkeit, ein weiterer Bericht beschreibt ausgefallene Tablet-Tasten in 0.24.6. Testen Sie zuerst Ihr eigenes Tablet."
+      "h": "a84325712bf8",
+      "t": "Wir haben kein Tablet getestet, aber PhotoCraft führt Druckunterstützung auf Mac, Windows und Linux auf. Unter Windows erfordert Neigung ein kompatibles Tablet und die Aktivierung von WinTab.\n\nEin Windows-Nutzer meldete plötzliche Drucksprünge, und ein weiterer Bericht beschreibt, dass Tablet-Schaltflächen in 0.24.6 versagten."
     },
     "alt:photoshop:app:photocraft.rev.qa[1].sources[0]": {
       "h": "73501bcb3d0f",
@@ -273,12 +273,12 @@
       "t": "**Anfragen werden umgesetzt.** Auf GitHub wurden Beschnitt und der Export von PSDs mit Ebenen gewünscht. Beides ist jetzt in der App verfügbar."
     },
     "alt:photoshop:app:compositor.rev.bad[0]": {
-      "h": "cb68bf3afeba",
-      "t": "**Prüfen Sie Farben und Beschriftung vor dem Drucken.** Grüne Schatten wurden in unserem Hubble-Foto gelb, und ein Stadtname verlor seinen letzten Buchstaben."
+      "h": "3cae72f0a8bf",
+      "t": "**Farben können sich verschieben und Buchstaben verschwinden.** Grüne Schatten wurden in unserem Hubble-Foto gelb, und ein Stadtname verlor sowohl auf dem Bildschirm als auch im exportierten Bild seinen letzten Buchstaben."
     },
     "alt:photoshop:app:compositor.rev.bad[1]": {
-      "h": "6e75c6260eec",
-      "t": "**Behalten Sie das Originalprojekt für Überarbeitungen.** Eine exportierte PSD kann Anpassungen verlieren und Formen oder Text in Pixel verwandeln, sodass Sie eine Überschrift neu tippen müssen."
+      "h": "afaa7de36f15",
+      "t": "**Ein PSD-Export kann Sie eine Überschrift neu tippen lassen.** Compositor kann Anpassungen verwerfen und Formen oder Text in Pixel verwandeln."
     },
     "alt:photoshop:app:compositor.rev.bad[2]": {
       "h": "7f47506fb417",
@@ -381,12 +381,12 @@
       "t": "**Rechnen Sie damit, einige vertraute Bearbeitungsschritte neu zu lernen.** Ein Photoshop-Nutzer fand selbst nach jahrelanger Nutzung einfache Aufgaben in GIMP noch schwierig."
     },
     "alt:photoshop:app:gimp.rev.bad[1]": {
-      "h": "17fea27961b9",
-      "t": "**Prüfen Sie zuerst Ihre Photoshop-Automatisierungen.** Wir konnten Photoshop-Aktionen oder Bedienfelder in GIMP nicht testen."
+      "h": "cb77a23a6ae9",
+      "t": "**Photoshop-Automatisierung ist eine offene Frage.** Wir konnten Photoshop-Aktionen oder -Panels in GIMP nicht testen."
     },
     "alt:photoshop:app:gimp.rev.bad[2]": {
-      "h": "26edf95486a7",
-      "t": "**Behalten Sie Ihre originale PSD.** Unsere Ebenen und Maske überstanden es, aber die Curves-Ebene war leer und Text wurde beim Import und Export zu Pixeln."
+      "h": "7aa63cc83a22",
+      "t": "**Unser PSD verlor bearbeitbaren Text und seine Curves-Anpassung.** Die Ebenen und die Maske blieben erhalten, aber die Curves-Ebene war leer und Text wurde beim Import und Export zu Pixeln."
     },
     "alt:photoshop:app:gimp.rev.q[0].text": {
       "h": "17c19626ff0b",
@@ -413,8 +413,8 @@
       "t": "Wird GIMP noch veröffentlicht oder ist es veraltete Software?"
     },
     "alt:photoshop:app:gimp.rev.qa[1].a": {
-      "h": "97add5fc4414",
-      "t": "**GIMP wird weiterhin aktualisiert.** Die 3.2-Reihe erhielt 2026 Fehlerbehebungen für Mac und Windows. Suchen Sie die Downloads für Ihr System auf der Projektseite."
+      "h": "274b02455f97",
+      "t": "**GIMP erhält weiterhin Updates.** Die 3.2-Serie im Jahr 2026 enthielt Korrekturen für Mac und Windows."
     },
     "alt:photoshop:app:gimp.rev.qa[1].sources[0]": {
       "h": "cf313684d75f",
@@ -457,8 +457,8 @@
       "t": "zum Zeichnen und digitalen Malen"
     },
     "orig:photoshop:perf.summary": {
-      "h": "0e1ad4bacdb3",
-      "t": "**Compositor exportierte ein PNG in voller Größe in etwa der Hälfte der Zeit**, die PhotoCraft auf demselben Mac brauchte. Beim Öffnen und Speichern einer PSD mit Ebenen betrug der Unterschied in beide Richtungen weniger als eine halbe Sekunde."
+      "h": "562314cf48bf",
+      "t": "**Compositor exportierte ein PNG in voller Größe in etwa der Hälfte der Zeit**, die PhotoCraft auf demselben Mac brauchte. Compositor öffnete und speicherte auch ein PSD mit Ebenen schneller, um weniger als eine halbe Sekunde pro Aufgabe."
     },
     "orig:photoshop:perf.scope": {
       "h": "548f7bbb1897",
@@ -653,8 +653,8 @@
       "t": "Zu wenige Berichte"
     },
     "cmp:photoshop:trial.summary": {
-      "h": "0e1ad4bacdb3",
-      "t": "**Compositor exportierte ein PNG in voller Größe in etwa der Hälfte der Zeit**, die PhotoCraft auf demselben Mac brauchte. Beim Öffnen und Speichern einer PSD mit Ebenen betrug der Unterschied in beide Richtungen weniger als eine halbe Sekunde."
+      "h": "562314cf48bf",
+      "t": "**Compositor exportierte ein PNG in voller Größe in etwa der Hälfte der Zeit**, die PhotoCraft auf demselben Mac brauchte. Compositor öffnete und speicherte auch ein PSD mit Ebenen schneller, um weniger als eine halbe Sekunde pro Aufgabe."
     },
     "cmp:photoshop:trial.method": {
       "h": "6d8f76062226",

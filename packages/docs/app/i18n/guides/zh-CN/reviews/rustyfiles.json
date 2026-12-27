@@ -161,8 +161,8 @@
       "t": "第一次测试前，有几次预演在计时之前就停止了。其中一次是 macOS 正在处理 Apple 更新活动，而我们的稳定性检查会因此停止测试。这些预演没有产生任何计时数据。"
     },
     "rev:rustyfiles:method[7][0]": {
-      "h": "5e2f34e528fe",
-      "t": "我们将 Finder 的 Development 等级留空。我们确认 Finder 在 12 个月中的三个月有更新（2026 年 2 月、9 月和 10 月），另外四个月没有更新（1 月、4 月、6 月和 11 月）。我们无法判断 Finder 在其余五个月是否有变化。"
+      "h": "9d96a6b39597",
+      "t": "Finder 的 Development 评级我们留空了。我们确认 Finder 在 12 个月中的 3 个月（2026 年 2 月、9 月和 10 月）有更新，在另外 5 个月（1 月、4 月、6 月、8 月和 11 月）没有更新，剩下的 4 个月是否变化则无法判断。"
     },
     "rev:rustyfiles:method[8][0]": {
       "h": "a4c6b7062419",
@@ -237,8 +237,8 @@
       "t": "链接文件被漏掉"
     },
     "rev:rustyfiles:compat.table.row[1].c[1]": {
-      "h": "b9177fb0f2b4",
-      "t": "RustyFiles 在未发出警告的情况下漏掉了一个链接文件，同一 ZIP 中的一个程序解压后无法运行。\n\nAgent-Native 安装的版本也有同样的问题。"
+      "h": "5f67b03c18ce",
+      "t": "RustyFiles 未经提示就漏掉了一个链接文件，同一个 ZIP 里的某个程序解压后也无法运行。\n\nAgent-Native 安装的版本跳过链接的代码相同。"
     },
     "rev:rustyfiles:compat.table.row[2].c[0]": {
       "h": "5c62db0012fb",
@@ -289,8 +289,8 @@
       "t": "**可以，这样您就能在解压大型下载文件前先检查内容。**双击 ZIP，就能像浏览文件夹一样查看内容。您也可以只复制其中一个文件。"
     },
     "rev:rustyfiles:story:can-i-look-inside-a-zip-without-unpacking-it.b[2].t[0]": {
-      "h": "ff6bf156581a",
-      "t": "**打包应用或代码项目请使用其他工具。**在 RustyFiles 中生成的 ZIP 可能会漏掉链接文件，且不会发出警告。压缩包中的程序解压后无法运行。"
+      "h": "b05862846325",
+      "t": "**打包应用或代码项目时请换用其他工具。** RustyFiles 生成的 ZIP 可能会未经提示漏掉链接文件，内含的程序解压后也可能无法运行（我们的就打不开）。"
     },
     "rev:rustyfiles:story:can-i-look-inside-a-zip-without-unpacking-it.b[3].t[0]": {
       "h": "04ed03f7103f",
@@ -509,8 +509,8 @@
       "t": "未测试"
     },
     "gr:reviews/rustyfiles:Finder:Development.s": {
-      "h": "8fc0fbb827a3",
-      "t": "我们确认 Finder 在三个月有更新，另外四个月没有更新。我们无法判断 Finder 在其余五个月是否有变化。"
+      "h": "b9368a989ba8",
+      "t": "我们确认 Finder 在 3 个月内有更新，在另外 5 个月没有更新，剩下的 4 个月是否变化则无法判断。"
     },
     "gr:reviews/rustyfiles:Finder:Development.st": {
       "h": "5f1009f86533",

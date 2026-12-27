@@ -25,8 +25,8 @@
       "t": "Wie schlägt sich LightCraft im Vergleich zu Lightroom?"
     },
     "rev:lightcraft:body": {
-      "h": "38aff45384d6",
-      "t": "In beiden Apps **befindet sich der Filmstreifen unter dem Foto und die Regler befinden sich rechts**. Die Mac-App ist noch in der Alpha-Phase, bewahren Sie daher eine zweite Kopie von allem auf, was Sie nicht erneut aufnehmen können."
+      "h": "65e0fa09f81b",
+      "t": "In beiden Apps **liegt der Filmstreifen unter dem Foto und die Regler rechts**. Die Mac-App ist noch in der Alpha-Phase und behält keine Cloud-Sicherung."
     },
     "rev:lightcraft:result": {
       "h": "62ba512381bd",
@@ -45,8 +45,8 @@
       "t": "**Wählen Sie Lightroom für die Bearbeitung auf dem Smartphone, die Cloud-Synchronisierung oder gemeinsam genutzte Webalben.** LightCraft speichert einen Fotoshoot auf einem Computer, daher brauchen Sie eine eigene Möglichkeit, ihn zu teilen."
     },
     "rev:lightcraft:takeaway": {
-      "h": "3c2fb23467d2",
-      "t": "**Probiere die eigenständige App mit einer Kopie eines fertigen Shootings aus**, wenn du auf einem Computer arbeitest. Vergleiche die Farben mit Lightroom und exportiere in voller Größe, bevor du deine Bibliothek umziehst.\n\nWir haben „Get“ pausiert, weil große RAW-Exporte in der hier angebotenen Version zum Absturz führten. Behalte Lightroom, wenn du auf deinem Smartphone arbeitest, Webalben teilst oder möchtest, dass deine fertigen Bearbeitungen über Jahre gleich aussehen."
+      "h": "03497e78f217",
+      "t": "**Die eigenständige App passt zum Bearbeiten auf einem einzigen Computer, wenn du Alpha-Grenzen und andere RAW-Farben akzeptieren kannst.** Wir haben Get pausiert, weil große RAW-Exporte in der hier angebotenen Webversion abstürzten.\n\nBehalte Lightroom, wenn du auf deinem Telefon bearbeitest, Webalben teilst oder brauchst, dass Jahre fertiger Bearbeitungen gleich aussehen."
     },
     "rev:lightcraft:feedback": {
       "h": "463db13fb849",
@@ -65,8 +65,8 @@
       "t": "**Vergleichen Sie den Fokus, ohne den Überblick zu verlieren.** Auf dem Mac wird beim Zoomen eines Fotos auch das andere gezoomt. Außerdem können Sie Ihre Auswahl in derselben Ansicht bewerten."
     },
     "rev:lightcraft:v.good[1]": {
-      "h": "6d7e1f375b9a",
-      "t": "**Die Desktop-App unterstützt Lightroom-Presets.** Prüfen Sie anschließend die Farben, besonders wenn ein Preset ein separates Profil benötigt."
+      "h": "be4bb8375ee8",
+      "t": "**Die Desktop-App unterstützt Lightroom-Presets.** Presets, die ein separates Adobe-Farbprofil brauchen, können anders aussehen oder keine sichtbare Wirkung haben."
     },
     "rev:lightcraft:v.good[2]": {
       "h": "0eef2fcc1151",
@@ -77,16 +77,16 @@
       "t": "Wir haben „Get“ pausiert, weil **große RAW-Exporte die App ohne Vorwarnung zum Absturz brachten**. Unsere Bearbeitungen blieben erhalten, und kleinere Stapel funktionierten."
     },
     "rev:lightcraft:v.bad[1]": {
-      "h": "33a204a98ac2",
-      "t": "**Vergleichen Sie die RAW-Farben mit Lightroom.** LightCraft schätzt die Farben vieler Kameras anhand eines eingebetteten JPEGs. Daher kann dasselbe Ergebnis bei den Reglern ein anderes Bild ergeben."
+      "h": "f92bfc77cfd8",
+      "t": "**RAW-Farben entsprechen möglicherweise nicht Lightroom.** LightCraft schätzt die Farbe für viele Kameras aus einem eingebetteten JPEG, sodass das Matching der Regler dir ein anderes Bild geben kann."
     },
     "rev:lightcraft:v.bad[2]": {
-      "h": "0abe113c9024",
-      "t": "**Prüfen Sie automatische Masken, bevor Sie sie behalten.** Sky und Subject folgen einfachen Regeln ohne KI-Modell, sodass sie in den Hintergrund auslaufen oder das Motiv verfehlen können (unsere zog Berge in eine Himmelsmaske)."
+      "h": "a4ea315b07ea",
+      "t": "**Automatische Masken können in den Hintergrund überlaufen oder das Motiv verfehlen.** Sky und Subject folgen einfachen Regeln ohne ein KI-Modell (unsere zog Berge in eine Himmelsmaske und wählte für Subject einen weichen Fleck in der Mitte)."
     },
     "rev:lightcraft:v.bad[3]": {
-      "h": "17caa44036f0",
-      "t": "**Planen Sie Ihre eigene Sicherung.** Ohne Cloud-Bibliothek oder geteilte Webalben können Sie eine Bearbeitung nicht auf dem Smartphone beginnen und auf dem Laptop abschließen."
+      "h": "a2e26dd2b2e5",
+      "t": "**Es gibt keine Cloud-Bibliothek und keine Telefon-App.** Fotos bleiben auf einem Computer, ohne Online-Sicherung oder geteilte Webalben."
     },
     "rev:lightcraft:win.alt": {
       "h": "413757304d04",
@@ -153,8 +153,8 @@
       "t": "Sehen deine RAW-Fotos in LightCraft richtig aus?"
     },
     "rev:lightcraft:compat.body": {
-      "h": "e795fe003d29",
-      "t": "**Planen Sie Zeit ein, die Farben erneut anzupassen, wenn Kunden ein einheitliches Erscheinungsbild erwarten.** Bei unseren Canon-RAW-Fotos führte dieselbe Reglereinstellung in LightCraft und Lightroom zu einem unterschiedlichen Ergebnis.\n\nPrüfen Sie vor dem Wechsel, ob LightCraft Ihre Kamera unterstützt. Einige Dateien von Nikon, Olympus und OM System lassen sich nur als Vorschau öffnen, sodass Sie die vollständige RAW-Datei nicht bearbeiten können."
+      "h": "38ce5df6a32a",
+      "t": "**Dieselben Reglereinstellungen gaben unseren Canon-RAW-Fotos ein anderes Aussehen als Lightroom.** Konsistente Kundenfarbe kann eine erneute Bearbeitung erfordern.\n\nManche Nikon-, Olympus- und OM System-Dateien öffnen sich nur als eingebettete JPEG-Vorschauen, sodass du das vollständige RAW nicht bearbeiten kannst."
     },
     "rev:lightcraft:compat.evidence": {
       "h": "cf68d6ec810e",
@@ -165,8 +165,8 @@
       "t": "Was du mitbringst"
     },
     "rev:lightcraft:compat.table.takeaway": {
-      "h": "2ca909ef4f4d",
-      "t": "Testen Sie vor einem Stapel-Export ein RAW-Foto in voller Größe. Die folgenden Exportergebnisse gelten für die hier angebotene Version."
+      "h": "78c307cc3a3a",
+      "t": "Die unten stehenden Exportergebnisse gelten für die hier angebotene Webversion, in der **Dateien mit 45 bis 60 Megapixeln und Stapel mit 42 Megapixeln abstürzten**."
     },
     "rev:lightcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -189,16 +189,16 @@
       "t": "6 von 8 Stapel-Exporten mit einem 42-MP-Foto stürzten ab"
     },
     "rev:lightcraft:compat.table.row[1].c[1]": {
-      "h": "52db2d47df4d",
-      "t": "Kleinere RAW-Stapel (bis zu 30 Megapixeln) wurden sauber exportiert. **Stapel mit einem Foto mit 42 Megapixeln oder mehr stürzten wiederholt ab und erzeugten keine Dateien**, testen Sie also zuerst einen kleinen Stapel."
+      "h": "5c01d286fc9a",
+      "t": "Kleinere RAW-Stapel (bis zu 30 Megapixel) wurden sauber exportiert. **Stapel mit einem Foto mit 42 Megapixeln oder mehr stürzten wiederholt ab und erzeugten keine Dateien.**"
     },
     "rev:lightcraft:compat.table.row[2].c[0]": {
       "h": "a66e6bcca978",
       "t": "Desktop-Unterstützung dokumentiert, nicht getestet"
     },
     "rev:lightcraft:compat.table.row[2].c[1]": {
-      "h": "85c11ac31429",
-      "t": "Der Import von Presets ist für die Desktop-App dokumentiert (wir haben ihn dort nicht getestet), während sich die Preset-Auswahl in der hier angebotenen Version nicht öffnete. Prüfen Sie die Farben, wenn ein Preset ein separates Adobe-Profil braucht."
+      "h": "bb4f930c9cd7",
+      "t": "Der Preset-Import ist für die Desktop-App dokumentiert (wir haben ihn dort nicht getestet), während sich die Preset-Auswahl in der hier angebotenen Version nicht öffnen ließ. LightCraft kann Adobes separate Farbprofildateien nicht lesen, sodass Presets, die von einem solchen Profil abhängen, anders aussehen oder keine sichtbare Wirkung haben können."
     },
     "rev:lightcraft:story:compare-shots.heading": {
       "h": "aa134ac7778a",
@@ -209,8 +209,8 @@
       "t": "**Ja, besonders zum Vergleichen des Fokus.** In LightCraft für Mac werden zwei Fotos gemeinsam gezoomt, genau wie in Lightroom. So lässt sich ein unscharfes Foto leichter erkennen."
     },
     "rev:lightcraft:story:compare-shots.b[1].t[0]": {
-      "h": "ec4a631b1f4a",
-      "t": "LightCraft gruppiert ähnliche Aufnahmen und erkennt Unschärfe, aber keine geschlossenen Augen. Prüfen Sie bei Gruppenporträts jedes Gesicht."
+      "h": "11a978071d77",
+      "t": "LightCraft gruppiert ähnliche Aufnahmen und erkennt Unschärfe, kann aber keine geschlossenen Augen in Gruppenporträts erkennen."
     },
     "rev:lightcraft:story:compare-shots.b[2].t[0]": {
       "h": "74321863edf4",
@@ -249,8 +249,8 @@
       "t": "Kannst du in LightCraft einen Teil eines Fotos bearbeiten?"
     },
     "rev:lightcraft:story:darken-the-sky.body": {
-      "h": "509eb9c3dd8a",
-      "t": "**Sie können den Himmel abdunkeln, ohne den Boden abzudunkeln.** Die rote Überlagerung zeigt, wo der Verlauf verblasst.\n\nPrüfen Sie automatische Masken, bevor Sie sie anwenden. Sky und Subject folgen einfachen Regeln ohne KI-Modell, sodass eine Himmelsmaske in nahe Hügel oder Gebäude auslaufen kann (unsere nahm einen Teil der Berge mit).\n\nLightroom kann Haare oder Haut einer Person auswählen. In LightCraft würden Sie diese Bereiche von Hand überpinseln, was über ein ganzes Shooting hinweg Zeit braucht."
+      "h": "fa9a10ed399e",
+      "t": "**Du kannst den Himmel abdunkeln, ohne den Boden abzudunkeln.** Die rote Überlagerung zeigt, wo der Verlauf verblasst.\n\nSky und Subject folgen einfachen Regeln ohne ein KI-Modell, sodass eine Himmelsmaske in nahe Hügel oder Gebäude überlaufen kann (unsere nahm einen Teil der Berge mit).\n\nLightroom kann Haare oder Haut einer einzelnen Person auswählen. In LightCraft würdest du diese Bereiche von Hand überpinseln, was bei einem ganzen Shooting Zeit kostet."
     },
     "rev:lightcraft:story:darken-the-sky.img[0].alt": {
       "h": "76a8fb44a96a",
@@ -581,8 +581,8 @@
       "t": "Nicht getestet"
     },
     "rev:lightcraft:note:open-raw-photos": {
-      "h": "4a5a376c73db",
-      "t": "LightCraft unterstützt die meisten Dateien von Canon, Nikon, Sony, Fujifilm und Panasonic. Für komprimierte Olympus- und OM-System-Dateien, Nikon-High-Efficiency-Dateien und manche unkomprimierten Nikon-Dateien öffnet LightCraft nur die JPEG-Vorschau, prüfen Sie also Ihre Kamera, bevor Sie ein Shooting verschieben. In der Web-App funktionierten einzelne RAW-Exporte bis zu 42 Megapixeln, während einzelne Dateien mit 45+ Megapixeln und Stapel mit einem 42-Megapixel-Foto wiederholt abstürzten (Bearbeitungen überlebten das erneute Öffnen)."
+      "h": "02cd9cd55400",
+      "t": "LightCraft unterstützt die meisten Dateien von Canon, Nikon, Sony, Fujifilm und Panasonic. Komprimierte Olympus- und OM System-Dateien, Nikon High Efficiency-Dateien und manche unkomprimierten Nikon-Dateien öffnen sich nur als die eingebettete JPEG-Vorschau. In der Web-App funktionierten einzelne RAW-Exporte bis zu 42 Megapixeln, während die einzelnen Dateien mit 45 bis 60 Megapixeln, die wir probierten, und Stapel mit einem Foto mit 42 Megapixeln wiederholt abstürzten (Bearbeitungen überlebten das erneute Öffnen)."
     },
     "rev:lightcraft:note:import-photos": {
       "h": "6ea6b512e215",
@@ -605,12 +605,12 @@
       "t": "Adobe Lightroom und LightCraft bieten beide Beschnitt und Regler zum Begradigen schiefer Wände. LightCraft richtet Fotos von echten Gebäuden nicht immer automatisch korrekt aus. Dann müssen Sie eventuell die Regler verwenden."
     },
     "rev:lightcraft:note:bring-lightroom-presets": {
-      "h": "d4d261fadb9f",
-      "t": "Die Desktop-App von LightCraft kann sie importieren, aber Adobes eigene Farbprofildateien nicht lesen. Prüfen Sie einige Dateien, bevor Sie sich darauf verlassen."
+      "h": "48ba1790c4df",
+      "t": "Die Desktop-App von LightCraft importiert sie, kann aber Adobes eigene Farbprofildateien nicht lesen, sodass Presets, die von einem solchen Profil abhängen, anders aussehen oder keine sichtbare Wirkung haben können."
     },
     "rev:lightcraft:note:export-photo": {
-      "h": "e755797ef1c4",
-      "t": "Beide Apps können JPEGs in der Größe ändern und ihre Qualität anpassen. Die Web-App von LightCraft exportierte einzelne RAW-Fotos bis zu 42 Megapixeln in voller Größe, stürzte aber bei einzelnen Exporten mit 45+ Megapixeln und wiederholt bei Stapeln mit einem 42-Megapixel-Foto ab."
+      "h": "7d77e010c5a8",
+      "t": "Beide Apps können JPEGs in der Größe ändern und ihre Qualität anpassen. Die Web-App von LightCraft exportierte einzelne RAW-Fotos bis zu 42 Megapixeln in voller Größe, stürzte aber bei den einzelnen Exporten mit 45 bis 60 Megapixeln, die wir probierten, und wiederholt bei Stapeln mit einem Foto mit 42 Megapixeln ab."
     },
     "rev:lightcraft:note:ratings-and-flags": {
       "h": "79a58c93c374",

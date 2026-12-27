@@ -41,8 +41,8 @@
       "t": "**先从您每天使用的扩展开始。**如果您在容器中工作，需要自行设置容器，并在其中运行 code-server。\n\nOpen VSX 中没有 Microsoft 的 Dev Containers 扩展。如果您只是偶尔想通过浏览器编辑，Microsoft 的免费网页版编辑器可以满足需求。Open VSX 缺少一些常用的 Microsoft 扩展，包括 Pylance 和 Live Share，请先检查您需要的扩展。"
     },
     "rev:code-server:takeaway": {
-      "h": "58f7551f94c4",
-      "t": "**如果您想在 Agent-Native 中自定义编辑器，可以试试 VS Code (OSS)。**请先在 Open VSX 中检查您最常用的五个扩展。\n\n**如果您依赖 Pylance 或 Microsoft 的 C#、C++ 工具，请继续使用 VS Code。**要在笔记本电脑和平板电脑上使用同一个项目，您可以自行托管 code-server。"
+      "h": "abbc278da70d",
+      "t": "**如果你想在 Agent-Native 里自定义编辑器，可以试试 VS Code (OSS)。**\n\n**如果你依赖 Pylance 或微软的 C#、C++ 工具，就保留 VS Code。** 想在笔记本和平板上用同一个项目，可以自己托管 code-server。"
     },
     "rev:code-server:feedback": {
       "h": "ecf2710c495b",
@@ -165,8 +165,8 @@
       "t": "列出 50 个中的 36 个"
     },
     "rev:code-server:compat.table.row[2].c[1]": {
-      "h": "a8aaef35b207",
-      "t": "**在最常安装的50个 VS Code 扩展中，只有36个列在 Open VSX 里。** Pylance、Live Share、Remote SSH、Dev Containers 和 Microsoft C#/C++ 都缺失，因此切换前请在那里核对你自己的扩展。"
+      "h": "3c743a9b032a",
+      "t": "Open VSX 收录了我们检查的 50 个最热门 VS Code 扩展中的 36 个（包括 GitLens、Prettier 和 ESLint）；**Pylance、Live Share、Remote SSH、Dev Containers 和 Microsoft C#/C++ 缺失。**"
     },
     "rev:code-server:story:extensions.heading": {
       "h": "81f552705129",
