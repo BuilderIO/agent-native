@@ -69,9 +69,7 @@ it("shows the verified minimum when missing months could change the letter", () 
   );
   // oracle-change: Manus now has eleven confirmed months and one unknown, like Miro.
   expect(required("Manus").score).toBeCloseTo(91.67, 2);
-  for (const [name, active, missing] of [
-    ["Sibelius", 8, 4],
-  ] as const) {
+  for (const [name, active, missing] of [["Sibelius", 8, 4]] as const) {
     const item = required(name);
     expect(item.score).toBeNull();
     expect(releaseSummary(item)).toBe(
