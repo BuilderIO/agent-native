@@ -578,11 +578,6 @@ export const gradeReasons: Partial<
           "We haven’t checked whether Google Photos keeps dates and captions when exported photos are added back.",
         status: "Not tested",
       },
-      Performance: {
-        sentence:
-          "Google Photos keeps your library on Google’s servers, so our times would partly measure those servers and your connection. We also had no matching photo library in it.",
-        status: "Not tested",
-      },
     },
   },
   "alternatives/google-sheets": {
@@ -733,10 +728,6 @@ export const gradeReasons: Partial<
       Compatibility: {
         sentence:
           "We didn’t have the paid Loom Business plan needed to download recordings and upload edited copies for comparison.",
-        status: "Can't test yet",
-      },
-      Performance: {
-        sentence: "We didn’t time Loom with these local videos.",
         status: "Can't test yet",
       },
     },
@@ -1411,10 +1402,6 @@ export const gradeReasons: Partial<
           "We didn’t have the paid Loom Business plan needed to download recordings and upload edited copies for comparison.",
         status: "Can't test yet",
       },
-      Performance: {
-        sentence: "We didn’t time Loom with these local videos.",
-        status: "Can't test yet",
-      },
     },
   },
   "reviews/code-server": {
@@ -1694,11 +1681,6 @@ export const gradeReasons: Partial<
       Compatibility: {
         sentence:
           "We haven’t checked whether Google Photos keeps dates and captions when exported photos are added back.",
-        status: "Not tested",
-      },
-      Performance: {
-        sentence:
-          "Google Photos keeps your library on Google’s servers, so our times would partly measure those servers and your connection. We also had no matching photo library in it.",
         status: "Not tested",
       },
     },

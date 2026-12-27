@@ -51,4 +51,4 @@ Median seconds over three rounds, with and without background work between click
 | PhotoCraft 0.24.6 (local) | Timed actions             | 3.137 |    3.280 |       4.354 |
 | PhotoCraft 0.24.6 (local) | Including background work | 3.137 |    3.280 |       6.525 |
 
-Counting that work changes the winner for both saves and all three letters. We left this test ungraded. The December 25 test used a different picture and included resizing. It did not record work between clicks. We cannot infer the earlier delay from the later test.
+Counting that work changes the winner for both saves and all three letters. We left this test ungraded. The December 25 test used a different picture and included resizing. The December 25 processor logs sampled activity about every tenth of a second. In two of three rounds, Pixelmator Pro kept working for about 0.7 seconds after the time we counted for the PNG export. Adding that would lower its score to about 79, still a B. Its B is a close call: counting every small burst of activity while the save window was open, even redrawing the window, would bring it to about 72, a C.
