@@ -41,8 +41,8 @@
       "t": "**시작하기 전에 작업 방식을 선택하세요.** 개발자는 코딩 에이전트로 Open Slide의 소스 파일을 수정할 수 있습니다. 기존 PowerPoint 프레젠테이션을 수정하려면 PowerPoint나 해당 파일을 열 수 있는 다른 앱이 필요합니다.\n\nOpen Slide 가이드에는 전환 효과와 발표자 보기가 소개되어 있습니다. 터미널 버전에서는 댓글로 에이전트에게 지시하므로, PowerPoint의 검토 댓글 기능처럼 사용할 수는 없습니다."
     },
     "rev:openslide:takeaway": {
-      "h": "8212355fc38a",
-      "t": "샘플 프레젠테이션에서 시작해 직접 수정하려면 **Agent-Native 버전을 선택하세요**. Claude Code 또는 Codex로 첫 초안을 만들려면 **터미널 버전을 선택하세요**.\n\n대부분의 작업을 PPTX 파일로 시작한다면 PowerPoint를 계속 사용하세요."
+      "h": "c9a4f93dcbf5",
+      "t": "샘플 덱에서 시작해 직접 수정하려면 **Agent-Native 버전을 선택하세요**. Claude Code나 Codex로 첫 초안을 만들려면 **터미널 버전을 선택하세요**.\n\n대부분의 작업을 PPTX 파일로 시작한다면 PowerPoint를 계속 사용하세요. Open Slide에서 편집 가능한 텍스트로 내보낼 수 있지만, 사용자들은 애니메이션이 사라지고 표를 편집하기 어렵다고 보고했습니다."
     },
     "rev:openslide:feedback": {
       "h": "16c5757702c5",
@@ -53,8 +53,8 @@
       "t": "Open Slide는 Agent-Native에서 직접 만들거나 터미널에서 Claude Code 및 Codex를 사용해 새 와이드스크린 프레젠테이션을 만듭니다. 기존 PowerPoint(.pptx) 파일은 가져올 수 없습니다."
     },
     "rev:openslide:v.intro": {
-      "h": "e508c0917208",
-      "t": "**Open Slide는 새로운 와이드스크린 발표 자료를 만드는 사람을 위한 무료 프레젠테이션 편집기입니다.** 슬라이드를 직접 디자인하거나 코딩 에이전트로 초안을 만들 수 있지만, 기존 PowerPoint 프레젠테이션을 수정하려면 다른 편집기가 필요합니다."
+      "h": "c193c221e6c6",
+      "t": "Open Slide는 직접 또는 코딩 에이전트와 함께 프레젠테이션을 만들 수 있는 무료 편집기입니다. 슬라이드를 보내면 **동료가 PowerPoint에서 얼마나 편집할 수 있을까요**?"
     },
     "rev:openslide:v.good[0]": {
       "h": "6a84707135b5",
@@ -137,8 +137,8 @@
       "t": "가져오기 기능을 찾지 못함"
     },
     "rev:openslide:compat.table.row[0].c[1]": {
-      "h": "2f8f43ad37a8",
-      "t": "기존 슬라이드는 다시 만들 준비를 하세요. PowerPoint 파일 하나를 Agent-Native 버전으로 끌어 놓았더니 슬라이드가 추가되지 않고 사본만 다운로드되었습니다. Open Slide 2.6.0 소스 코드에서도 가져오기 기능을 찾지 못했습니다."
+      "h": "6eec11725c32",
+      "t": "**기존 슬라이드를 다시 만들 계획을 세우세요**. PowerPoint 파일을 Agent-Native 버전으로 드래그했더니 슬라이드가 추가되지 않고 복사본만 다운로드되었습니다. Open Slide 2.6.0의 소스 코드에서 가져오기 기능을 찾지 못했습니다."
     },
     "rev:openslide:compat.table.row[1].c[0]": {
       "h": "4bcb4c0bc1a4",

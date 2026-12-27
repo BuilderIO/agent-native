@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:powerpoint:lead": {
-      "h": "21221a6672c1",
-      "t": "既存のPowerPointプレゼンを更新するならDeckCraft、チームで編集するならGoogle Slides、新しいスライド資料をコーディングエージェントで作るならOpen Slideを試してみてください。**動画や複雑なアニメーションを使うプレゼンなら、PowerPointを使い続けましょう。**"
+      "h": "b73153c11997",
+      "t": "次のプレゼンは、昨年の PowerPoint の資料を使って始めます。エディターを乗り換える前に、**どの動画やアニメーションが引き続き再生できるか**を確認しておきましょう。"
     },
     "alt:powerpoint:overview": {
       "h": "94adb8b896df",
@@ -165,16 +165,16 @@
       "t": "切り替えが途切れ途切れで、遅延があり、想定より滑らかではありません。"
     },
     "alt:powerpoint:app:deckcraft.rev.q[1].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub、2026年（数には含まれません）"
+      "h": "8bdfbd742036",
+      "t": "GitHub、2026年"
     },
     "alt:powerpoint:app:deckcraft.rev.q[2].text": {
       "h": "47824299be04",
       "t": "大学の講師のプレゼンテーションを表示したかったのですが、DeckCraft では正しく表示されず、MS PowerPoint では完璧でした。"
     },
     "alt:powerpoint:app:deckcraft.rev.q[2].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub、2026年（数には含まれません）"
+      "h": "8bdfbd742036",
+      "t": "GitHub、2026年"
     },
     "alt:powerpoint:app:deckcraft.rev.qa[0].q": {
       "h": "18be10b366af",
@@ -289,16 +289,16 @@
       "t": "現在のエクスポートは視覚的には問題ありませんが、.pptx 生成後に表を編集しづらくします…"
     },
     "alt:powerpoint:app:openslide.rev.q[0].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub、2026年（数には含まれません）"
+      "h": "8bdfbd742036",
+      "t": "GitHub、2026年"
     },
     "alt:powerpoint:app:openslide.rev.q[1].text": {
       "h": "0a7b1ee5b419",
       "t": "同じセルフホスト版 Open Slide インスタンスで複数人がデッキをレビューすると、どのコメントを誰が残したか分かりにくくなります。"
     },
     "alt:powerpoint:app:openslide.rev.q[1].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub、2026年（数には含まれません）"
+      "h": "8bdfbd742036",
+      "t": "GitHub、2026年"
     },
     "alt:powerpoint:app:openslide.rev.qa[0].q": {
       "h": "017394ee1fb4",
@@ -453,8 +453,8 @@
       "t": "損失付きで開く"
     },
     "alt:powerpoint:compat.table.row[0].c[2]": {
-      "h": "c8e26b00adac",
-      "t": "DeckCraft ウェブ版 0.20.0 では、確認したスライドで19件のデッキのうち12件が正しく見えました。PowerPoint に戻すと、19件すべてで私たちの編集が保たれ、18件が正しく見えました。古い .ppt ファイルは DeckCraft でアニメーション、サウンド、動画を失います。"
+      "h": "1599a3a40123",
+      "t": "DeckCraft のウェブ版 0.20.0 では、確認したスライドのうち 19 件中 12 件が正しく表示されました。PowerPoint に戻すと、19 件すべてで編集内容が保持され、18 件が正しく表示されました。古い .ppt ファイルでは、DeckCraft で**アニメーション、音声、動画が失われます**。"
     },
     "alt:powerpoint:compat.table.row[1].c[0]": {
       "h": "38f12553b332",
@@ -477,8 +477,8 @@
       "t": "未検証"
     },
     "alt:powerpoint:compat.table.row[2].c[2]": {
-      "h": "cc7304a774bb",
-      "t": "Googleによると、編集内容は元のOfficeファイルに保存され、埋め込みグラフや動画は画像に、SmartArtは図形描画になり、マクロは動作しません。"
+      "h": "77b48ddd3b4d",
+      "t": "Google によると、編集内容は元の Office ファイルに保存されますが、**埋め込みのグラフや動画は画像になり**、SmartArt は図形に変換され、マクロは動作しません。"
     },
     "alt:powerpoint:cred[0].text": {
       "h": "5d7631a1b57c",
@@ -488,13 +488,53 @@
       "h": "d2cff8144ba1",
       "t": "Open Slideの画像：Agent-Native版で作成しました。"
     },
+    "orig:powerpoint:plans": {
+      "h": "5a9830b3be3d",
+      "t": "Microsoft 365 Personal にはデスクトップ版 PowerPoint が含まれ、料金は月額 $9.99、年額 $99.99 です。**PowerPoint のウェブ版は無料です。**2026年12月確認。"
+    },
+    "orig:powerpoint:guideLink": {
+      "h": "e8e7e11f0674",
+      "t": "PowerPoint の代替ソフトを比較"
+    },
+    "orig:powerpoint:win.alt": {
+      "h": "b7723ea2a5a1",
+      "t": "PowerPoint for Mac で開いた NASA の銀河のスライド。上部にリボン、左側にサムネイルが表示されています"
+    },
+    "orig:powerpoint:slides[0].alt": {
+      "h": "5e31bd86f758",
+      "t": "PowerPoint for Mac で開いた NASA の講演資料の銀河のスライド。上部にリボン、左側にサムネイル、下部にノートが表示されています。"
+    },
+    "orig:powerpoint:slides[1].alt": {
+      "h": "f3082d8f3f45",
+      "t": "PowerPoint for Mac で開いた NASA の講演資料の表紙。"
+    },
+    "orig:powerpoint:slides[2].alt": {
+      "h": "38fa750a84e7",
+      "t": "PowerPoint for Mac で選択した銀河のスライドのタイトル。リボンにはフォントが表示されています。"
+    },
+    "orig:powerpoint:slides[3].alt": {
+      "h": "236c9d34aea2",
+      "t": "PowerPoint for Mac で NASA の資料の全31枚をグリッド表示。"
+    },
+    "orig:powerpoint:slides[4].alt": {
+      "h": "9a03c3f63006",
+      "t": "PowerPoint for Mac の「画面切り替え」タブ。銀河のスライドに「フェード」が選択されています。"
+    },
+    "orig:powerpoint:ch[0].fit": {
+      "h": "32201c4810e2",
+      "t": "PowerPoint ファイルを開ける、無料のオフィススイートを一式使いたい方に"
+    },
+    "orig:powerpoint:ch[1].fit": {
+      "h": "42f8dbcb7451",
+      "t": "Mac、iPhone、iPad で見栄えのよいプレゼンを作りたい方に"
+    },
     "cmp:powerpoint:gridIntro": {
       "h": "077e1532dfd4",
       "t": "DeckCraftは使い慣れたPowerPointツールを備え、Google Slidesではチームが1つのファイルで作業できます。Googleの機能評価はヘルプページに基づいています。\n\n**Open SlideにはPowerPointのインポート機能がありません。**空のデッキから始めるか、コーディングエージェントにコードでスライドを作成してもらいましょう。"
     },
     "cmp:powerpoint:takeaway": {
-      "h": "7537bcda038d",
-      "t": "動画を使うならPowerPointを使い続けましょう。たまにプレゼンする程度なら、まず無料のWeb版を試してください。\n\n**自分のコンピューターで既存のプレゼンを編集するなら、DeckCraftを選びましょう。**一部のスライドで記号が消えたりレイアウトが変わったりしたため、事前にリハーサルしてください。\n\n共有用の下書きにはGoogle Slidesを選びましょう。切り替える前に、埋め込みグラフや動画を確認してください。\n\nコーディングエージェントをすでに使っていて、古いスライドのインポートが不要なら、新しいプレゼンにOpen Slideを選びましょう。"
+      "h": "c85396617e66",
+      "t": "動画や複雑なアニメーションが必要なら、PowerPoint を使い続けましょう。たまにプレゼンをする程度なら、まず無料のウェブ版を試してみてください。\n\n**自分のパソコンで既存のプレゼン資料を編集するなら、DeckCraft を選びましょう。**一部のスライドで記号が消えたりレイアウトが変わったりしたため、事前にリハーサルしてください。\n\n共同で下書きを作るなら、Google Slides を選びましょう。乗り換える前に、埋め込みのグラフや動画を確認してください。\n\n新しいプレゼンを作るなら、すでにコーディングエージェントを使っていて、古いスライドを取り込む必要がない場合に Open Slide を選びましょう。"
     },
     "cmp:powerpoint:method": {
       "h": "78e6fe759111",

@@ -41,16 +41,16 @@
       "t": "Super Productivity에는 **타이머, 일일 계획, 무료 알림**이 포함되어 있습니다. Todoist는 로그인하면 동기화되며 다른 사람에게 작업을 할당할 수 있습니다."
     },
     "rev:super-productivity:takeaway": {
-      "h": "fc74cd7588a9",
-      "t": "**시간 단위로 비용을 청구하거나, 하루 일정을 지나치게 많이 잡거나, 주로 한 대의 컴퓨터로 작업한다면 Super Productivity로 전환하세요.** 하루 종일 휴대폰으로 작업을 추가하거나 다른 사람과 프로젝트를 공유한다면 Todoist를 계속 사용하세요."
+      "h": "39d0ea306699",
+      "t": "**시간 단위로 청구하거나, 하루 계획을 과하게 잡거나, 대부분 한 대의 컴퓨터로 작업한다면 Super Productivity로 바꾸세요.** 하루 종일 휴대폰으로 작업을 추가하거나 다른 사람과 프로젝트를 공유한다면 Todoist를 계속 사용하세요.\n\n마감일만 필요하다면 Todoist가 더 간편합니다."
     },
     "rev:super-productivity:desc": {
       "h": "dd4c39d76f1d",
       "t": "Super Productivity는 시간 단위로 업무를 계획하는 사람을 위한 무료 할 일 목록 앱입니다. 타이머와 하루 계획표가 있어 예상 시간을 합산해 줍니다. 한 사람이 한 컴퓨터에서 쓰기에 적합하고, 하루 종일 휴대폰으로 작업을 추가하거나 프로젝트를 공유한다면 Todoist가 더 잘 맞습니다."
     },
     "rev:super-productivity:v.intro": {
-      "h": "4b6c46faf3dd",
-      "t": "**하루를 마치고 나서 시간이 어디로 갔는지 궁금해하는 사람에게 Super Productivity가 잘 맞습니다.** 가이드에 따르면 작업마다 타이머를 사용할 수 있어 계획한 시간과 실제로 쓴 시간을 비교할 수 있습니다.\n\n마감일만 필요하다면 Todoist가 더 간편합니다."
+      "h": "35ccdd34c4cd",
+      "t": "Super Productivity에서는 각 작업에 타이머와 일일 계획을 설정할 수 있어 계획한 시간과 실제로 쓴 시간을 비교할 수 있습니다. **간단한 마감일 목록보다 하루를 더 자세히 살펴보는 데 노력을 들일 가치가 있을까요?**"
     },
     "rev:super-productivity:v.good[0]": {
       "h": "18e793df6b64",
@@ -125,8 +125,8 @@
       "t": "대부분 가져옴"
     },
     "rev:super-productivity:compat.table.row[0].c[1]": {
-      "h": "ef310aafa89e",
-      "t": "가이드에 따르면 섹션, 알림, 첨부 파일, 완료한 작업, 하위 작업의 라벨은 가져오지 않습니다. 우선순위는 가져오기 방식을 선택한 경우에만 유지되며 CSV 파일은 읽을 수 없습니다."
+      "h": "194210d4e48d",
+      "t": "가이드에 따르면 섹션, 미리 알림, **첨부 파일, 완료한 작업, 하위 작업의 라벨은 이전되지 않고**, 우선순위는 원하는 방식을 선택해야 이전할 수 있으며 CSV 파일은 읽을 수 없습니다."
     },
     "rev:super-productivity:compat.table.row[1].c[0]": {
       "h": "ce6cddc89cb0",
@@ -297,12 +297,12 @@
       "t": "Todoist 웹사이트에서 보기"
     },
     "gr:reviews/super-productivity:Super Productivity:Performance.s": {
-      "h": "902a9a736dfb",
-      "t": "이 앱들의 실행 시간을 측정하지 않았습니다."
+      "h": "e4929c87f898",
+      "t": "아직 이 앱들의 시간을 재는 작업을 마치지 못했습니다. 300개 작업 목록으로 세 앱에서 같은 작업을 진행 중이며, 결과도 아직 확인해야 합니다."
     },
     "gr:reviews/super-productivity:Super Productivity:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "테스트하지 않음"
+      "h": "f83d298e6751",
+      "t": "등급 미산정"
     },
     "gr:reviews/super-productivity:Todoist:Compatibility.s": {
       "h": "206d362d470f",
@@ -313,12 +313,12 @@
       "t": "테스트하지 않음"
     },
     "gr:reviews/super-productivity:Todoist:Performance.s": {
-      "h": "902a9a736dfb",
-      "t": "이 앱들의 실행 시간을 측정하지 않았습니다."
+      "h": "e4929c87f898",
+      "t": "아직 이 앱들의 시간을 재는 작업을 마치지 못했습니다. 300개 작업 목록으로 세 앱에서 같은 작업을 진행 중이며, 결과도 아직 확인해야 합니다."
     },
     "gr:reviews/super-productivity:Todoist:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "테스트하지 않음"
+      "h": "f83d298e6751",
+      "t": "등급 미산정"
     }
   }
 }

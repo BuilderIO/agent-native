@@ -37,8 +37,8 @@
       "t": "기능: VS Code (OSS)가 VS Code를 대체할 수 있을까요?"
     },
     "rev:code-server:tradeoff": {
-      "h": "41059ce24e43",
-      "t": "**매일 사용하는 확장 프로그램부터 확인하세요.** 컨테이너에서 작업한다면 직접 설정하고 그 안에서 code-server를 실행해야 합니다.\n\nOpen VSX에는 Microsoft의 Dev Containers 확장 프로그램이 없었습니다. 가끔 브라우저에서 편집하려는 경우라면 Microsoft도 웹 버전을 제공합니다."
+      "h": "2e21fb1e0069",
+      "t": "**먼저 매일 사용하는 확장 프로그램부터 확인하세요.** 컨테이너에서 작업한다면 직접 설정하고 그 안에서 code-server를 실행해야 합니다.\n\nOpen VSX에는 Microsoft의 Dev Containers 확장 프로그램이 없습니다. 가끔 브라우저에서 편집하려는 것뿐이라면 Microsoft에서 제공하는 웹 버전도 있습니다. Open VSX에는 Pylance와 Live Share를 비롯해 인기 있는 Microsoft 확장 프로그램이 일부 없으니, 먼저 필요한 확장 프로그램이 있는지 확인하세요."
     },
     "rev:code-server:takeaway": {
       "h": "6637d5c39cb8",
@@ -53,8 +53,8 @@
       "t": "VS Code (OSS)는 기존 프로젝트를 Agent-Native에서 열 수 있지만, 확장 프로그램 카탈로그에 Microsoft의 인기 도구 일부가 없습니다."
     },
     "rev:code-server:v.intro": {
-      "h": "63644eccec01",
-      "t": "**코드는 쉽게 옮길 수 있습니다. 도구는 대체하기 어려울 수 있습니다.** 두 편집기 모두 같은 폴더와 Git 저장소를 엽니다.\n\nVS Code (OSS)는 모드로 레이아웃을 바꿀 수 있지만, Microsoft Marketplace 대신 Open VSX에서 확장 프로그램을 가져옵니다."
+      "h": "f600cf9e2f69",
+      "t": "VS Code (OSS)는 VS Code의 기반이 되는 오픈 소스 편집기로, 같은 편집기와 프로젝트, Git 저장소를 사용할 수 있습니다. **확장 프로그램과 설정도 익숙하게 느껴질까요?**"
     },
     "rev:code-server:v.good[0]": {
       "h": "826225407806",

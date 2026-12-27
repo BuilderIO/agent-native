@@ -1,16 +1,16 @@
 {
   "units": {
     "alt:tableplus:lead": {
-      "h": "682af37a6eb6",
-      "t": "**無料版のTablePlusはタブを2つまでしか開けません。** DBeaver CommunityとDbGate Communityなら、2つのテーブルと、それらを結合するクエリを同時に開いておけます。"
+      "h": "2c9b525d1943",
+      "t": "2つのテーブルと、それらを結合するクエリでタブを3つ使います。TablePlusに慣れている方にとっての課題は、画面を散らかさずに**3つすべてを無料で開いておくこと**です。"
     },
     "alt:tableplus:overview": {
       "h": "931b302c6983",
       "t": "DBeaverではPostgreSQLのクエリプランをツリー表示できます。DbGateにはMongoDBとRedisが無料で含まれています。TablePlusはウィンドウがすっきりしていて、Macではクエリ結果をそのままグラフにできます。"
     },
     "alt:tableplus:orig.intro": {
-      "h": "7409e580542d",
-      "t": "TablePlus は Mac、Windows、Linux 向けの有料ネイティブアプリで、iPhone 版と iPad 版があり、制限付きの無料版があります。"
+      "h": "db122456eaff",
+      "t": "TablePlusは、**Macでの手早い編集やライブチャートの表示**に向いています。無料版では、タブ、ウィンドウ、高度なフィルターをそれぞれ2つまで使えます。"
     },
     "alt:tableplus:orig.slides[0].alt": {
       "h": "947e2e8b8241",
@@ -33,8 +33,8 @@
       "t": "棒グラフの縦軸は0から始まっていません。"
     },
     "alt:tableplus:orig.rev.intro": {
-      "h": "749c15de2f5d",
-      "t": "**TablePlus は素早い編集とライブチャートに最もすっきりした選択ですが、無料版はタブ2つ、ウィンドウ2つ、詳細フィルター2つで止まります。**"
+      "h": "6f535ed2bd32",
+      "t": "**手早い編集やライブチャートの表示には、TablePlusが最もすっきり使えます**。ただし、無料版ではタブ、ウィンドウ、高度なフィルターをそれぞれ2つまでしか使えません。"
     },
     "alt:tableplus:orig.rev.good[0]": {
       "h": "06305fb34570",
@@ -45,8 +45,8 @@
       "t": "**結果をグラフに変えられます。** Mac では、TablePlus はクエリ結果をアプリ内でグラフ化でき、そのガイドではグラフと表をライブダッシュボードにまとめる方法も説明しています。"
     },
     "alt:tableplus:orig.rev.good[2]": {
-      "h": "7cfeff0d3e05",
-      "t": "**電話からテーブルを確認できます。** TablePlus はデスクトップアプリと並んで iPhone アプリと iPad アプリを提供します。"
+      "h": "57bf3b329b58",
+      "t": "**スマートフォンからテーブルを確認できます。** TablePlusには、Mac、Windows、Linux向けのネイティブデスクトップアプリに加えて、iPhoneとiPad向けのアプリもあります。"
     },
     "alt:tableplus:orig.rev.bad[0]": {
       "h": "1aa8f362fe17",
@@ -149,8 +149,8 @@
       "t": "データベースユーザーに関する TablePlus の情報"
     },
     "alt:tableplus:app:dbeaver.intro": {
-      "h": "f5407c719d53",
-      "t": "DBeaver Communityは、関連するクエリやテーブルを同時に開いておける、無料のオープンソースアプリです。テーブル一覧が見づらい場合は、DBeaverが推奨するSimple viewを使えます。"
+      "h": "7b7ab051993f",
+      "t": "DBeaver Communityは、関連するクエリやテーブルを**まとめて開いておきたい方に向く**、無料のオープンソースアプリです。テーブル一覧が見づらいと感じたら、DBeaverでは Simple view をおすすめしています。"
     },
     "alt:tableplus:app:dbeaver.slides[0].alt": {
       "h": "2f3552a6d774",
@@ -173,8 +173,8 @@
       "t": "コスト付きツリーとして表示されたクエリプランがある DBeaver のウィンドウです。"
     },
     "alt:tableplus:app:dbeaver.rev.intro": {
-      "h": "9e7cff7f9822",
-      "t": "**DBeaver Community は TablePlus の2タブ制限を取り除き、職場で無料で PostgreSQL の視覚的クエリプランを追加します。代償はより混雑したウィンドウと電話アプリがないことです。**"
+      "h": "efed7f401978",
+      "t": "**DBeaver CommunityならTablePlusのタブ数上限を気にせず使えます**。ウィンドウ内の情報量が多く、スマートフォン向けアプリもありませんが、職場でもPostgreSQLのクエリプランを無料で視覚的に確認できます。"
     },
     "alt:tableplus:app:dbeaver.rev.good[0]": {
       "h": "94658ef09e42",
@@ -281,8 +281,8 @@
       "t": "iPhone と iPad 向け TablePlus"
     },
     "alt:tableplus:app:dbgate.intro": {
-      "h": "07cbf14ea7a1",
-      "t": "DbGate Communityは、SQLとMongoDBの両方を使う方におすすめの、無料のオープンソースアプリです。保存する前に、編集内容に対応するSQLを確認できます。"
+      "h": "351942dc34d5",
+      "t": "DbGate Communityは、**SQLとMongoDBの両方を使う方に向く**、無料のオープンソースアプリです。保存する前に、編集内容のもとになるSQLを確認できます。"
     },
     "alt:tableplus:app:dbgate.slides[0].alt": {
       "h": "140c046e9d89",
@@ -293,8 +293,8 @@
       "t": "DbGate での図としての航空会社データベースです。"
     },
     "alt:tableplus:app:dbgate.rev.intro": {
-      "h": "d804af4c9387",
-      "t": "**DbGate Community は、職場で無料で MongoDB や Redis が必要な場合の選択です。ただし結果グラフとデータベース比較は追加料金がかかり、ライブダッシュボードはありません。**"
+      "h": "9d0151dd04a2",
+      "t": "**職場でMongoDBやRedisを無料で使いたいなら、DbGate Communityがおすすめです**。ただし、結果のチャートやデータベースの比較は有料で、ライブダッシュボードもありません。"
     },
     "alt:tableplus:app:dbgate.rev.good[0]": {
       "h": "4533683e4d91",
@@ -425,20 +425,244 @@
       "t": "ここでは未確認"
     },
     "alt:tableplus:compat.table.row[1].c[2]": {
-      "h": "6273ff1091a2",
-      "t": "DbGate がそのどちらを持って来られるか確認していないため、再設定する時間を取ってください。"
+      "h": "19baeeb0e36e",
+      "t": "DbGateでどちらかを引き継げるかは確認していないため、**もう一度設定する時間を見込んでください**。"
     },
     "alt:tableplus:cred[0].text": {
       "h": "4cb990cdb5df",
       "t": "TablePlusの図：棒グラフの縦軸は0から始まっていません。"
+    },
+    "orig:tableplus:plans": {
+      "h": "b47184998a2d",
+      "t": "TablePlusの買い切りライセンスは、**1台のコンピューターにつき$99**で、1年間のアップデートが含まれます。対象期間の最終バージョンは、その後も使い続けられます。無料版では、タブ、ウィンドウ、高度なフィルターをそれぞれ同時に2つまで使えます。価格は2026年12月に確認しました。"
+    },
+    "orig:tableplus:guideLink": {
+      "h": "32212366b300",
+      "t": "TablePlusの代替アプリを比較"
+    },
+    "orig:tableplus:win.alt": {
+      "h": "c492844e3317",
+      "t": "TablePlusで、航空路線を収益順に並べたクエリと、その下に表示された結果"
+    },
+    "orig:tableplus:slides[0].alt": {
+      "h": "46762edb4dda",
+      "t": "TablePlusでフライト状況を Delayed に変更し、強調表示した画面。"
+    },
+    "orig:tableplus:slides[1].alt": {
+      "h": "70d135a62082",
+      "t": "航空会社のテーブルを線でつないだTablePlusの図。"
+    },
+    "orig:tableplus:slides[2].alt": {
+      "h": "04f56c7bb4e8",
+      "t": "TablePlusで航空路線別の収益を示す棒グラフ。"
+    },
+    "orig:tableplus:slides[2].caption": {
+      "h": "254f577c3fb6",
+      "t": "棒グラフの棒はゼロから始まっていません。"
+    },
+    "orig:tableplus:ch[0].fit": {
+      "h": "202a423e173a",
+      "t": "余白の多いレイアウトとテーブル図を備えたMacアプリをお探しの方に"
+    },
+    "orig:tableplus:ch[1].fit": {
+      "h": "594a4d155289",
+      "t": "MySQLをMacで使い、次の行へ移ると編集内容が保存されてもよい方に"
+    },
+    "orig:tableplus:ch[2].fit": {
+      "h": "ccb0de48650e",
+      "t": "クエリと、その結果の行をシンプルに確認したい方に"
+    },
+    "orig:tableplus:ch[3].fit": {
+      "h": "b115a23a20fd",
+      "t": "WindowsでMySQLのテーブルを編集し、次の行へ移ると変更が保存される使い方をしたい方に"
+    },
+    "orig:tableplus:perf.summary": {
+      "h": "5cda56d6802d",
+      "t": "**大きなMySQLの検索結果を表示する速さでは、TablePlusが大きく上回りました。** DBeaverの表示に約21秒かかったのに対し、TablePlusでは1秒もかかりませんでした。\n\n大きなCSVを書き出す場合は逆にDBeaverが速く、約22秒早く完了しました。"
+    },
+    "orig:tableplus:perf.scope": {
+      "h": "088c1656440c",
+      "t": "1台のMacで、4つの作業をそれぞれ3回実施しました。"
+    },
+    "orig:tableplus:perf.method": {
+      "h": "ade66f4f9cf9",
+      "t": "2026年12月24日 · 同じMySQL 8.4.9データベースで4つの作業にかかる時間を計測しました。結合クエリの実行、50,000行の読み込み、2,000,000行のCSV書き出し、5,000個のテーブル一覧の表示です。アプリの起動、クエリの入力、データの編集、その他のデータベースは計測していません。TablePlus 27.6.0の無料版とDBeaver 26.3.1を、M2 Pro、16 GB、macOS 26.5.2搭載のMacBook Proで実行しました。順番を入れ替えながら3回ずつ計測しました。計測時間はクリックまたはキー入力から結果が画面に表示されるまでです。書き出しでは、ファイルが完成するまでを計測しました。"
+    },
+    "orig:tableplus:perf.limits": {
+      "h": "e0590d20eb36",
+      "t": "TablePlusは、タブを2つまで使える無料版で実行しました。テスト前に自動アップデートをオフにしました。TablePlusには行数制限を設定せず、DBeaverは最大50,000行を読み込む設定にしました。5,000個のテーブルを一覧表示する作業の前に、両アプリをデータベースへ接続しておきました。書き出し設定の選択とファイル名の入力にかかる時間は含めていません。確認作業も含め、TablePlusでは書き出し1回につき約9秒、DBeaverでは約14秒が計測から外れています。書き出しの終了時点は、アプリにメッセージが表示されたときではなく、ファイルが完成したときとしました。DBeaverは日付と列名を引用符で囲むため、2つのファイルのサイズには約2%の差があります。どちらも2,000,000行が正しく含まれていました。2回目と3回目の計測では、確認用の画像にかぶせたカバーでDBeaverの結果の一部が隠れ、最初の画像判定では2枚の画像の判定が定まりませんでした。ルールで認められているため、2回目の判定を採用しました。実際の作業では、TablePlusの1つの作業の終了付近に撮った画像同士の間隔が離れすぎていました。その作業は本計測の前に練習をやり直しましたが、計測結果には含めていません。各手順の確認は1回だけ行いました。"
+    },
+    "orig:tableplus:perf.evidence": {
+      "h": "de8f07005af5",
+      "t": "すべての計測時間を見る"
+    },
+    "orig:tableplus:perf.short[883847275f48]": {
+      "h": "883847275f48",
+      "t": "結合クエリを実行"
+    },
+    "orig:tableplus:perf.short[a3a0b2397fe2]": {
+      "h": "a3a0b2397fe2",
+      "t": "50,000行を読み込む"
+    },
+    "orig:tableplus:perf.short[73194761249a]": {
+      "h": "73194761249a",
+      "t": "CSVに書き出す"
+    },
+    "orig:tableplus:perf.short[5731ce858107]": {
+      "h": "5731ce858107",
+      "t": "5,000個のテーブルを一覧表示"
+    },
+    "orig:tableplus:st:everyday-query.heading": {
+      "h": "a84b3c9f2dc4",
+      "t": "無料アプリの使い心地はTablePlusにどれくらい近いですか？"
+    },
+    "orig:tableplus:st:everyday-query.body": {
+      "h": "8b0188ffe80d",
+      "t": "**TablePlusに最も近い使い心地なのはTableProです。** Macではどちらも、SQLの周囲にほとんど何も表示せず、すっきりしています。DBeaver Communityでは同じクエリの周囲に、より多くの操作項目が表示されます。Sequel AceとHeidiSQLは、航空会社のデータベースを小さくしたMySQL版を使い、収益ではなく便数の順に路線を並べています。"
+    },
+    "orig:tableplus:st:everyday-query.img[0].alt": {
+      "h": "29732cc5b93a",
+      "t": "TablePlusで航空路線を収益順に表示"
+    },
+    "orig:tableplus:st:everyday-query.img[1].alt": {
+      "h": "fac8731ed34e",
+      "t": "DBeaverで航空路線を収益順に表示"
+    },
+    "orig:tableplus:st:everyday-query.img[2].alt": {
+      "h": "7c62db7b4add",
+      "t": "TableProで航空路線を収益順に表示"
+    },
+    "orig:tableplus:st:everyday-query.img[3].alt": {
+      "h": "2960716314df",
+      "t": "Sequel Aceで航空路線を便数順に表示"
+    },
+    "orig:tableplus:st:everyday-query.img[4].alt": {
+      "h": "6d293cbc06de",
+      "t": "Beekeeper Studioで航空路線を収益順に表示"
+    },
+    "orig:tableplus:st:everyday-query.img[5].alt": {
+      "h": "aba7bc54dea5",
+      "t": "DbGateで航空路線を収益順に表示"
+    },
+    "orig:tableplus:st:everyday-query.img[6].alt": {
+      "h": "5e183cf8b5b9",
+      "t": "HeidiSQLで航空路線を便数順に表示"
+    },
+    "orig:tableplus:st:everyday-query.credit[0]": {
+      "h": "e1f83fe3a8d2",
+      "t": "Postgres Professional"
+    },
+    "orig:tableplus:st:everyday-query.credit[1]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "orig:tableplus:st:everyday-query.credit[2]": {
+      "h": "e5dcffe836b6",
+      "t": "MIT"
+    },
+    "orig:tableplus:st:fixing-data.heading": {
+      "h": "aafdb4b46a52",
+      "t": "TablePlusと同じように安全にデータを変更できますか？"
+    },
+    "orig:tableplus:st:fixing-data.body": {
+      "h": "4f8ffeb3798c",
+      "t": "**TablePlusとDBeaver Communityでは、データベースに変更を反映する前に内容を確認できます。** TablePro、Beekeeper Studio、DbGateでも編集内容を保持できます。Sequel AceとHeidiSQLでは、次の行へ移ると変更が保存されます。"
+    },
+    "orig:tableplus:st:fixing-data.img[0].alt": {
+      "h": "8f28f32c6b58",
+      "t": "TablePlusで、変更後のフライトが確定待ちの状態"
+    },
+    "orig:tableplus:st:fixing-data.img[1].alt": {
+      "h": "74fb9bfdf4a9",
+      "t": "DBeaverで、変更後のフライトが保存待ちの状態"
+    },
+    "orig:tableplus:st:fixing-data.img[2].alt": {
+      "h": "8105af10c12c",
+      "t": "TableProで、変更後のフライトが保存待ちの状態"
+    },
+    "orig:tableplus:st:fixing-data.img[3].alt": {
+      "h": "d5959b35e7aa",
+      "t": "Beekeeper Studioで、変更後のフライトが Apply 待ちの状態"
+    },
+    "orig:tableplus:st:fixing-data.img[4].alt": {
+      "h": "266fa515699f",
+      "t": "DbGateで、変更後のフライトが保存待ちの状態"
+    },
+    "orig:tableplus:st:fixing-data.img[5].alt": {
+      "h": "c1970d8e4150",
+      "t": "Sequel Aceで別の行に移動した後の画面。変更後のフライトはすでに保存されています"
+    },
+    "orig:tableplus:st:fixing-data.img[6].alt": {
+      "h": "29b6fd6fedf1",
+      "t": "HeidiSQLで、次の行へ移ると変更が保存される直前のフライト"
+    },
+    "orig:tableplus:st:fixing-data.credit[0]": {
+      "h": "e1f83fe3a8d2",
+      "t": "Postgres Professional"
+    },
+    "orig:tableplus:st:fixing-data.credit[1]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "orig:tableplus:st:fixing-data.credit[2]": {
+      "h": "e5dcffe836b6",
+      "t": "MIT"
+    },
+    "orig:tableplus:st:database-diagram.heading": {
+      "h": "fee1b9b48b11",
+      "t": "データベースのテーブル同士のつながりを確認できますか？"
+    },
+    "orig:tableplus:st:database-diagram.body": {
+      "h": "46f95dc586b1",
+      "t": "**DBeaver Community、TablePro、DbGateでは、テーブル同士のつながりを無料で図にできます。** TablePlusでもガイドによると図を編集できます。以下のSequel Ace、Beekeeper Studio、HeidiSQLの画面では、テーブルを1つずつ表示しています。"
+    },
+    "orig:tableplus:st:database-diagram.img[0].alt": {
+      "h": "0d6c701c7ee4",
+      "t": "TablePlusで航空会社のデータベースを図で表示"
+    },
+    "orig:tableplus:st:database-diagram.img[1].alt": {
+      "h": "dd2bd06c7553",
+      "t": "DBeaverで航空会社のデータベースを図で表示"
+    },
+    "orig:tableplus:st:database-diagram.img[2].alt": {
+      "h": "e9d9d311ae02",
+      "t": "TableProで航空会社のデータベースを図で表示"
+    },
+    "orig:tableplus:st:database-diagram.img[3].alt": {
+      "h": "f66a8d998288",
+      "t": "DbGateで航空会社のデータベースを図で表示"
+    },
+    "orig:tableplus:st:database-diagram.img[4].alt": {
+      "h": "3b021ac75928",
+      "t": "Sequel Aceで一覧表示した flights テーブルのつながり"
+    },
+    "orig:tableplus:st:database-diagram.img[5].alt": {
+      "h": "1a067fd3ee95",
+      "t": "Beekeeper Studio で表示したテーブルの列"
+    },
+    "orig:tableplus:st:database-diagram.img[6].alt": {
+      "h": "6e8e27889c43",
+      "t": "HeidiSQL のテーブルエディターで開いた flights テーブル"
+    },
+    "orig:tableplus:st:database-diagram.credit[0]": {
+      "h": "e1f83fe3a8d2",
+      "t": "Postgres Professional"
+    },
+    "orig:tableplus:st:database-diagram.credit[1]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "orig:tableplus:st:database-diagram.credit[2]": {
+      "h": "e5dcffe836b6",
+      "t": "MIT"
     },
     "cmp:tableplus:gridIntro": {
       "h": "cacfb875125b",
       "t": "**ライブダッシュボードを使うならTablePlusを続けましょう。** 無料の代替アプリはどちらも編集内容をプレビューできますが、グラフ機能は有料です。"
     },
     "cmp:tableplus:takeaway": {
-      "h": "3b6d173f958e",
-      "t": "TablePlusでは物足りなくなり、より高度な機能が必要なら、DBeaverに乗り換えましょう。\n\n**MongoDB、Redis、無料の図表機能を1つのアプリで使いたいなら、DbGateに乗り換えましょう。** iPhoneアプリやライブダッシュボードが必要ない方に向いています。\n\nすでに購入済みで使い心地に満足している場合や、iPhoneアプリを使っている場合、ダッシュボードを活用している場合は、TablePlusを使い続けましょう。"
+      "h": "b2de72038036",
+      "t": "無料版の TablePlus ではタブが2つでは足りなくなった場合、DBeaver Community と DbGate Community なら、テーブル2つとクエリ1つを無料で開いておけます。より詳しい機能が必要なら DBeaver に乗り換えましょう。\n\n**MongoDB、Redis、無料の図表を1つのアプリで使いたい場合は DbGate に乗り換えましょう**。iPhone アプリやリアルタイムのダッシュボードが不要な場合におすすめです。\n\nすでに購入済みで使い勝手に満足している場合や、iPhone アプリを使っている場合、またはダッシュボードを活用している場合は、TablePlus を使い続けましょう。"
     },
     "cmp:tableplus:method": {
       "h": "4a2958369d36",

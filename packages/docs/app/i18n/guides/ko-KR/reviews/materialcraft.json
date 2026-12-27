@@ -41,8 +41,8 @@
       "t": "**다른 앱에서 재질을 조정해야 한다면 Designer를 선택하세요.** SBSAR 파일에 슬라이더가 함께 저장됩니다.\n\nMaterialCraft는 바로 쓸 수 있는 부품을 다양하게 제공해 기본 작업을 해결합니다. Designer에서는 글꼴을 더 자유롭게 사용할 수 있습니다."
     },
     "rev:materialcraft:takeaway": {
-      "h": "4fc183fc71ed",
-      "t": "**게임이나 장면에 완성된 이미지가 필요하다면 MaterialCraft를 선택하세요.** 이미 Designer를 사용 중이라면 중요한 프로젝트를 복사해 MaterialCraft에서 열고 다시 가져오는 작업부터 테스트해 보세요.\n\n**판매한 재질을 고객이 조정해야 한다면 Designer를 계속 사용하세요.** 마감이 빠듯할 때도 Designer가 더 안전합니다. 패턴을 단순하게 만들거나 크기를 줄여도 렌더링 실패가 항상 해결되는 것은 아니기 때문입니다."
+      "h": "65e2ce228af0",
+      "t": "**게임이나 장면에 완성된 이미지가 필요하다면 MaterialCraft를 선택하세요.** 이미 Designer를 사용하고 있다면, 먼저 가장 중요한 프로젝트의 복사본을 열고 다시 저장해 보세요.\n\n**고객이 조정 가능한 SBSAR 파일을 필요로 한다면 Designer를 계속 사용하세요.** 촉박한 일정에도 Designer가 더 안전합니다. 패턴을 단순화하거나 크기를 줄여도 렌더링 오류가 해결되지 않을 수 있기 때문입니다."
     },
     "rev:materialcraft:feedback": {
       "h": "20894346976c",
@@ -53,8 +53,8 @@
       "t": "MaterialCraft는 슬라이더로 조정할 수 있는 블록을 연결해 반복되는 3D 재질을 만들고 완성된 이미지를 렌더링합니다. 다른 앱으로 넘길 수 없는 부분을 확인해 보세요."
     },
     "rev:materialcraft:v.intro": {
-      "h": "97bd96e87a78",
-      "t": "**MaterialCraft를 사용하면 게임 아티스트가 표면을 한 번 만들고 슬라이더로 다양하게 바꿀 수 있습니다.** 완성된 텍스처 이미지가 필요하다면 잘 맞지만, 팀에서 조정 가능한 SBSAR 파일을 사용해야 한다면 Designer를 계속 사용하세요."
+      "h": "d4a7882485b2",
+      "t": "게임 아티스트는 MaterialCraft에서 표면을 만들고 슬라이더로 다양하게 조정할 수 있습니다. **작업을 넘긴 뒤에도 팀원이 마감 처리를 조정할 수 있을까요?**"
     },
     "rev:materialcraft:v.good[0]": {
       "h": "cdd0e17d9cd3",
@@ -189,8 +189,8 @@
       "t": "열 수 없음"
     },
     "rev:materialcraft:compat.table.row[1].c[1]": {
-      "h": "b2d325c53565",
-      "t": "MaterialCraft는 SBSAR을 열거나 Painter 또는 게임 엔진의 Substance 플러그인용 SBSAR을 만들 수 없습니다. SBSAR 파일만 있다면 블록을 수정할 수 있도록 SBS 프로젝트를 요청하세요."
+      "h": "42c47c0c8e02",
+      "t": "MaterialCraft는 SBSAR 파일을 열거나 Painter 또는 게임 엔진의 Substance 플러그인용 파일을 만들 수 없습니다. 공개된 SBSAR 파일만 있다면 **SBS 프로젝트를 요청하세요**. 그래야 블록을 편집할 수 있습니다."
     },
     "rev:materialcraft:story:ready-made-parts.heading": {
       "h": "27338a62a6c7",

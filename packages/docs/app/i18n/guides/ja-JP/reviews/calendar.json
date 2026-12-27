@@ -5,8 +5,8 @@
       "t": "Agent-Native Calendar レビュー 2027：Google Calendar に追加する価値はある？"
     },
     "rev:calendar:edition": {
-      "h": "72f2560678de",
-      "t": "2026年12月に確認"
+      "h": "b82c9a8604dc",
+      "t": "2026年12月に確認しました。オープンソース版とは別の、新しいWeb版です。"
     },
     "rev:calendar:choice": {
       "h": "707e54a567a8",
@@ -53,8 +53,8 @@
       "t": "Agent-Native Calendar は、Google Calendar と連携する無料アプリです。どんな人に向いているか、どの情報にアクセスして保存するか、Google Calendar だけで十分な場合についてご紹介します。"
     },
     "rev:calendar:v.intro": {
-      "h": "02c4c9a97d39",
-      "t": "**予約リンクだけが必要なら、Google Calendar から始めましょう。** 無料の個人アカウントでも予約ページを1つ利用できます。\n\nAgent-Native Calendar を試す理由は、Focus Blocks などのツールを今使っている予定表に追加できることです。この無料のアルファ版アプリは私たちが制作しています。\n\nオープンソース版とは別の、新しいウェブ版を確認しました。"
+      "h": "cbe9e0d73eac",
+      "t": "私たちが開発しているAgent-Native Calendarは、お使いのGoogle Calendarと連携し、Focus Blocksなどのツールを追加します。Googleにはすでに無料の予約ページがあります。**2つ目のカレンダーアプリを開く価値があるのはどんなときでしょうか？**"
     },
     "rev:calendar:v.good[0]": {
       "h": "8a4d12d2d804",
@@ -69,8 +69,12 @@
       "t": "**Google のアプリも引き続き使えます。** 通知をオンにしてスマートフォンに入れておけば、アラートを受け取れます。"
     },
     "rev:calendar:v.bad[0]": {
+      "h": "09ff9c869025",
+      "t": "**無料のアルファ版です。**失っても構わない予定でお試しください。"
+    },
+    "rev:calendar:v.bad[1]": {
       "h": "66238042b524",
-      "t": "**有料予約を受け付ける前に確認しましょう。** Agent-Native Calendar で支払いを受け付けたり、ゲストに独自の質問をしたりできるかは確認できませんでした。"
+      "t": "**有料予約を受け付ける前にご確認ください。**Agent-Native Calendarで支払いを受け取れるか、ゲストに独自の質問をできるかは確認できませんでした。"
     },
     "rev:calendar:win.alt": {
       "h": "f00538e19e98",

@@ -57,8 +57,8 @@
       "t": "MarkText는 Typora처럼 작성하는 곳에서 바로 서식을 적용하는 무료 오픈 소스 Markdown 편집기입니다. 간단한 메모에 적합하지만 저장 전에 표를 확인하세요. Mac용 다운로드는 Mac 보안 검사에서 거부됩니다."
     },
     "rev:marktext:v.intro": {
-      "h": "69b1590acc2c",
-      "t": "**간단한 메모를 쓴다면 MarkText는 Typora와 비슷한 대안입니다.** 파일에 폭이 넓은 표가 있다면 먼저 복사본으로 사용해 보세요."
+      "h": "37d23c5e6805",
+      "t": "MarkText는 무료이며, Typora처럼 글을 쓰는 동안 Markdown을 완성된 페이지 형태로 보여 줍니다. 직접 작성한 노트를 열기 전에 **넓은 표를 어떻게 처리하는지 확인해 보세요**."
     },
     "rev:marktext:v.good[0]": {
       "h": "aa8cb93075af",
@@ -165,8 +165,8 @@
       "t": "저장할 때 추가 셀이 사라짐"
     },
     "rev:marktext:compat.table.row[1].c[1]": {
-      "h": "221858d7d932",
-      "t": "제목을 바꾼 뒤 저장했더니 제목보다 넓은 행의 추가 셀이 완전히 사라졌습니다. 실행 취소로도 복구되지 않았습니다."
+      "h": "0d3d5b505b5c",
+      "t": "제목을 바꾼 뒤 저장하자 **제목보다 열이 많은 행의 추가 셀이 영구적으로 지워졌고**, 실행 취소로도 복구되지 않았습니다."
     },
     "rev:marktext:compat.table.row[2].c[0]": {
       "h": "d4affdb95e51",
@@ -417,8 +417,8 @@
       "t": "오픈 소스가 중요하지 않다면 연결된 노트용"
     },
     "orig:typora:perf.summary": {
-      "h": "a08fd0fdbdb0",
-      "t": "Linux에서 MarkText와 Zettlr를 서로 비교해 측정했습니다. Typora는 이 테스트에서 등급을 받지 않았습니다."
+      "h": "a2fe9e31d281",
+      "t": "Linux에서는 **Zettlr가 문서를 잘라내고 저장하는 작업이 가장 빨랐고, MarkText는 HTML과 PDF 내보내기가 가장 빨랐습니다.** Zettlr는 약 0.3초 만에 잘라내고 저장했지만 MarkText는 약 3.6초가 걸렸습니다. MarkText는 HTML을 0.5초 이내에 내보냈지만 Zettlr는 약 4.6초가 걸렸고, PDF는 MarkText가 약 1.8초, Zettlr가 약 5.7초 걸렸습니다. 두 앱 모두 내보낸 파일에 문서의 모든 글자를 보존했습니다. 잘라내기 작업 후에는 의도한 대로 문서의 마지막 줄만 남았습니다."
     },
     "orig:typora:perf.scope": {
       "h": "8d71b070db9f",

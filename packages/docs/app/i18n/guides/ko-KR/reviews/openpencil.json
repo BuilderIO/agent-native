@@ -9,8 +9,8 @@
       "t": "2026년 12월 · OpenPencil 0.18.0 데스크톱 앱에서 파일을 확인했습니다. Get을 선택하면 Agent-Native 안에 웹 버전이 설치됩니다."
     },
     "rev:openpencil:intro": {
-      "h": "8b033493b835",
-      "t": "Figma를 사용해 봤다면 왼쪽의 레이어와 오른쪽의 선택 항목 설정이 익숙하실 거예요. 계정 없이 로컬 .fig 파일을 편집할 수 있지만, 수정본을 보내기 전에 Figma에서 결과를 확인하세요."
+      "h": "8ff9cbc625f0",
+      "t": "OpenPencil을 사용하면 계정 없이 로컬 Figma 파일을 편집할 수 있습니다. 제목을 바꾸면 파일을 Figma로 다시 가져갔을 때 **또 어떤 점이 달라지나요?**"
     },
     "rev:openpencil:choice": {
       "h": "476a80ef216b",
@@ -45,8 +45,8 @@
       "t": "자동 레이아웃, 컴포넌트, 변수는 문서에 안내되어 있지만 **화면 간 프로토타입 링크는 아직 지원하지 않습니다.** Agent-Native 버전에는 라이브 룸과 호스팅 라이브러리도 없습니다."
     },
     "rev:openpencil:takeaway": {
-      "h": "2114e5e4727b",
-      "t": "**계정 없이 로컬 Figma 파일을 간단히 수정하고 내보내려면 OpenPencil을 선택하세요.** 프로토타입, 플러그인, 공유 라이브러리를 사용하려면 Figma를 계속 이용하세요."
+      "h": "30ec72cf568c",
+      "t": "계정 없이 로컬 Figma 파일을 조금 수정하고 내보낼 때는 **OpenPencil을 선택하세요**. 파일을 다시 보내기 전에 Figma에서 문구를 확인하세요.\n\n프로토타입, 플러그인, 공유 라이브러리는 Figma를 사용하세요."
     },
     "rev:openpencil:feedback": {
       "h": "8d80afced0d4",
@@ -57,8 +57,8 @@
       "t": "OpenPencil에서는 로컬 Figma 파일을 무료로 편집할 수 있어요. 디자인을 수정할 때 어떻게 작동하는지, 프로토타입, 플러그인, 팀 라이브러리가 없으면 어떤 점이 아쉬운지 알아보세요."
     },
     "rev:openpencil:v.intro": {
-      "h": "2cd18e4ba8e3",
-      "t": "**누군가 확인하거나 조금 수정하거나 내보내 달라며 Figma 파일을 보내면 OpenPencil이 유용해요.** 사용자 흐름을 발표하거나 디자인 시스템을 만들 때는 한계를 느낄 수 있어요."
+      "h": "8ff9cbc625f0",
+      "t": "OpenPencil을 사용하면 계정 없이 로컬 Figma 파일을 편집할 수 있습니다. 제목을 바꾸면 파일을 Figma로 다시 가져갔을 때 **또 어떤 점이 달라지나요?**"
     },
     "rev:openpencil:v.good[0]": {
       "h": "0d04df1d7c84",
@@ -201,16 +201,16 @@
       "t": "스타일은 유지되지만 라이브러리는 연결되지 않습니다"
     },
     "rev:openpencil:compat.table.row[1].c[1]": {
-      "h": "cdfa16814d73",
-      "t": "OpenPencil 가이드에 따르면 기존 스타일은 계속 작동하지만 새 텍스트나 색상 스타일을 만들 수는 없습니다. 팀 전체에 변경 사항을 적용하려면 Figma를 계속 사용하세요. OpenPencil은 Figma 공유 라이브러리에 연결할 수 없습니다."
+      "h": "855051e2baf1",
+      "t": "OpenPencil 가이드에 따르면 기존 스타일은 계속 작동하지만, 새 텍스트 스타일이나 색상 스타일은 만들 수 없습니다. 팀 전체에 업데이트를 적용하려면 Figma를 사용하세요. OpenPencil은 **Figma의 공유 라이브러리에 연결할 수 없습니다**."
     },
     "rev:openpencil:compat.table.row[2].c[0]": {
       "h": "74e8477e28e0",
       "t": "지원되지 않음"
     },
     "rev:openpencil:compat.table.row[2].c[1]": {
-      "h": "01cc560fc55a",
-      "t": "Figma 플러그인을 설치할 수 없습니다. 코드를 작성할 수 있다면 간단한 Figma 스크립트를 실행할 수 있습니다."
+      "h": "d2189e03d7f0",
+      "t": "**Figma 플러그인은 설치할 수 없습니다**. 대신 코딩할 줄 아는 사람은 간단한 Figma 스크립트를 실행할 수 있습니다."
     },
     "rev:openpencil:story:edit-a-figma-file.heading": {
       "h": "e4ba303ef0d7",
@@ -513,8 +513,8 @@
       "t": "두 앱 모두 사각형, 타원, 선, 사용자 지정 도형을 그릴 수 있습니다."
     },
     "orig:figma:plans": {
-      "h": "dcdc412d4f4c",
-      "t": "Figma 무료 요금제에는 무제한 초안과 매일 제공되는 AI 크레딧이 포함됩니다. Professional 요금제의 Full 디자인 좌석은 **연간 결제 시 월 $16, 월별 결제 시 월 $20**입니다. Developer 좌석은 $12 또는 $15, Collab 좌석은 $3 또는 $5입니다. Organization의 Full 좌석은 연간 결제 기준 $55, Enterprise는 $90입니다. 보기와 댓글만 사용하는 사람은 무료입니다. 2026년 12월 확인."
+      "h": "efd13c80f800",
+      "t": "**무료로 보고 댓글을 남길 수 있습니다**. Figma 무료 플랜에는 무제한 초안과 매일 제공되는 AI 크레딧도 포함됩니다.\n\nProfessional에서 Full 디자인 좌석은 연간 결제 시 월 $16, 월별 결제 시 월 $20입니다. Dev 좌석은 연간 결제 시 월 $12, 월별 결제 시 월 $15이며, Collab 좌석은 같은 결제 조건으로 $3 또는 $5입니다.\n\nFull 좌석은 Organization에서 연간 결제 시 월 $55, Enterprise에서 연간 결제 시 월 $90입니다. 2026년 12월 확인."
     },
     "orig:figma:guideLink": {
       "h": "691a7b678b43",

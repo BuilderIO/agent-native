@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:google-sheets:lead": {
-      "h": "1bfdeca4eef2",
-      "t": "**GridCraft と LibreOffice Calc は、自分のパソコンに保存して使うスプレッドシートに向いています。** 共有予算、ほかのファイルからのリアルタイム更新、変更を元に戻す必要があるチームには、Google Sheets が向いています。"
+      "h": "bf543fae3f5d",
+      "t": "チームで共有している予算表が、別のスプレッドシートから価格を取得しています。Google Sheets から移した場合、**全員の画面で数値は引き続き更新されますか**？"
     },
     "alt:google-sheets:overview": {
       "h": "a2ccc71a5d70",
@@ -173,12 +173,12 @@
       "t": "**変更履歴から元に戻すことはできません。** 大きな変更を加える前にコピーを保存して、戻せるようにしておきましょう。"
     },
     "alt:google-sheets:app:gridcraft.rev.q[0].text": {
-      "h": "9b484f1bab27",
-      "t": "gridcraft を使ってみましたが、自分の用途には驚くほどうまく使えました。"
+      "h": "783e323325be",
+      "t": "とても速いアプリで、LibreOffice よりずっと使いやすいです"
     },
     "alt:google-sheets:app:gridcraft.rev.q[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News、2026年"
+      "h": "3b4cf2f27654",
+      "t": "Linux アプリストアのレビュー、2026年"
     },
     "alt:google-sheets:app:gridcraft.rev.q[1].text": {
       "h": "085a1b87fbdc",
@@ -461,8 +461,8 @@
       "t": "リアルタイム編集はできません"
     },
     "alt:google-sheets:compat.table.row[0].c[2]": {
-      "h": "918faa1453a9",
-      "t": "更新が必要な数式は書き直してください。値を変更しても QUERY、ARRAYFORMULA、SPLIT の結果は古いままでした。2つの条件を指定した FILTER は、警告なしに誤った合計を出しました。降順で並べ替えると SORT はエラーを返しました。"
+      "h": "f6b2ad3fe9ac",
+      "t": "更新が必要な数式は書き換えてください。値を変更しても QUERY、ARRAYFORMULA、SPLIT の結果は古いままでした。2つの条件を指定した FILTER は、警告なしで**合計を誤って表示しました**。高い順に並べ替える SORT はエラーになりました。"
     },
     "alt:google-sheets:compat.table.row[1].c[0]": {
       "h": "f743ef6fa94d",
@@ -485,8 +485,8 @@
       "t": "共有ファイル、変更を保存"
     },
     "alt:google-sheets:compat.table.row[2].c[2]": {
-      "h": "d65294150c3f",
-      "t": "Google Sheets でスプレッドシートを Microsoft Excel ファイルとしてダウンロードし、.xlsx ファイルを Calc で開きます。共有、変更履歴、Apps Script は Google の元ファイルに残るため、合計と保存したコピーを確認してください。"
+      "h": "843c443beda2",
+      "t": "Google Sheets でスプレッドシートを Microsoft Excel ファイルとしてダウンロードし、.xlsx ファイルを Calc で開きます。**共有、変更履歴、Apps Script は Google の元ファイルに残る**ため、合計と保存したコピーを確認してください。"
     },
     "alt:google-sheets:cred[0].text": {
       "h": "cc5f9137f98e",
@@ -496,13 +496,49 @@
       "h": "ca0584aff9a2",
       "t": "Excel テンプレート: Microsoft"
     },
+    "orig:google-sheets:plans": {
+      "h": "23ff96ea8310",
+      "t": "自宅では Google Sheets に**料金はかかりません**。"
+    },
+    "orig:google-sheets:guideLink": {
+      "h": "d828e1b292c5",
+      "t": "Google Sheets の代替アプリを比較"
+    },
+    "orig:google-sheets:st:gridcraft-formulas.heading": {
+      "h": "80d3ab605b17",
+      "t": "価格の検索結果は信頼できますか？"
+    },
+    "orig:google-sheets:st:gridcraft-formulas.body": {
+      "h": "2bd1d5bb057b",
+      "t": "**小さなリストで XLOOKUP を使ったところ、GridCraft と Excel は同じ価格を返しました。** Mac アプリで比較した結果なので、注文に使う前に、ご自身でダウンロードしたファイルでいくつか価格を確認してください。"
+    },
+    "orig:google-sheets:st:gridcraft-formulas.img[0].alt": {
+      "h": "c5526e476491",
+      "t": "短いリストからモニターアームの価格を検索する、GridCraft の XLOOKUP 数式"
+    },
+    "orig:google-sheets:st:gridcraft-formulas.img[1].alt": {
+      "h": "6f2d0662ca73",
+      "t": "同じ XLOOKUP 数式を使った Microsoft Excel の画面。同じ結果が表示されています"
+    },
+    "orig:google-sheets:st:gridcraft-formulas.credit[0]": {
+      "h": "c707ee4ecc24",
+      "t": "出典："
+    },
+    "orig:google-sheets:st:gridcraft-formulas.credit[1]": {
+      "h": "1172f0e1e957",
+      "t": "GridCraft の関数一覧"
+    },
+    "orig:google-sheets:st:gridcraft-formulas.credit[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
     "cmp:google-sheets:gridIntro": {
       "h": "2cca75cea4c7",
       "t": "4つとも数式、並べ替え、フィルタリングに対応しています。共同作業をするなら、**Google Sheets では入力中に変更が表示されます。** LibreOffice Calc では、共有ファイルを保存すると編集内容が反映されます。"
     },
     "cmp:google-sheets:takeaway": {
-      "h": "2cbbe36a334f",
-      "t": "ファイルを1人で管理するなら、GridCraft または Calc を試してみてください。**共有リンク、権限、変更履歴が必要なら Sheets を使い続けましょう。**"
+      "h": "0d5c5f7fccd2",
+      "t": "ご自身のコンピューターで管理するスプレッドシートには、GridCraft または LibreOffice Calc をお試しください。**共有リンク、権限、変更履歴が必要なら Google Sheets を使い続けてください。**\n\n別のファイルから IMPORTRANGE で価格や合計を更新している場合は、共有予算表を Sheets に残しておきましょう。"
     },
     "cmp:google-sheets:method": {
       "h": "31dbfa37df12",
@@ -597,12 +633,12 @@
       "t": "**まだ使えない Excel の機能**や、一覧に表示されないフォントが不満として挙がっています。大きなファイルでは遅くなったり、ウィンドウが固まったりするという声もあります。作業内容を失った人もいました。"
     },
     "cmp:google-sheets:fb[1].q[0].text": {
-      "h": "9b484f1bab27",
-      "t": "gridcraft を使ってみたら、自分の用途ではとてもよく動きました。"
+      "h": "783e323325be",
+      "t": "とても速いアプリで、LibreOffice よりずっと使いやすいです"
     },
     "cmp:google-sheets:fb[1].q[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News、2026年"
+      "h": "3b4cf2f27654",
+      "t": "Linux アプリストアのレビュー、2026年"
     },
     "cmp:google-sheets:fb[2].love": {
       "h": "885598f6cf7b",

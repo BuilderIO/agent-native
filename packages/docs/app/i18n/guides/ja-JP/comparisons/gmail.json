@@ -228,6 +228,42 @@
       "h": "25c23df5bcad",
       "t": "Agent-Native Mail の画像：当社の Priority Inbox と Unanswered questions Mod を使用した画面です。"
     },
+    "orig:gmail:plans": {
+      "h": "d1ad841e7c71",
+      "t": "Gmail は 15 GB のストレージを無料で利用でき、Google Drive と Google Photos と共有されます。100 GB は月額 $1.99 です。仕事向けの Google Workspace は、年払いの場合、1人あたり月額 $7 から利用できます。米国の料金です。2026年12月確認。"
+    },
+    "orig:gmail:guideLink": {
+      "h": "88db2fcfc664",
+      "t": "無料で使える Gmail の代替サービスを見る"
+    },
+    "orig:gmail:slides[0].alt": {
+      "h": "948dadb090a2",
+      "t": "メッセージを作成中の Gmail 作成ウィンドウを描いた Google のイラスト"
+    },
+    "orig:gmail:ch[0].fit": {
+      "h": "edc5b7b278c2",
+      "t": "新しいメールアドレスで新しいメールボックスを作る場合"
+    },
+    "orig:gmail:ch[0].cmp": {
+      "h": "5fb15128907e",
+      "t": "Gmail アドレスを引き続き使いたい場合は、Thunderbird と Agent-Native Mail で既存の受信トレイを開けます。"
+    },
+    "orig:gmail:ch[0].free": {
+      "h": "16bea21c0e71",
+      "t": "無料プランではメールアドレスを1つ使え、1日に150件まで送信できます。ストレージは 500 MB から始まり、Mail の設定手順を完了すると 1 GB まで増やせます。"
+    },
+    "orig:gmail:ch[0].chk": {
+      "h": "7c05274264fb",
+      "t": "2026年12月"
+    },
+    "orig:gmail:ch[0].src": {
+      "h": "37961931c4a7",
+      "t": "Proton のプラン詳細"
+    },
+    "orig:gmail:ch[1].fit": {
+      "h": "66d8e1089bea",
+      "t": "広告なしの有料メールサービス"
+    },
     "cmp:gmail:takeaway": {
       "h": "929eba3e34fa",
       "t": "**Gmail アカウント用の無料デスクトップアプリを使いたいなら、まず Thunderbird を試してみてください。**オフラインで使え、複数のアカウントをまとめられます。\n\n**同じ受信トレイを別の Web 画面で見たいなら、Agent-Native Mail を試してみてください。**スマートフォンアプリをよく使うなら、Gmail を使い続けるのがおすすめです。"
@@ -441,14 +477,6 @@
       "t": "公平に比較できるだけのメールが入ったテスト用メールボックスがないため、この2つの計測は行っていません。"
     },
     "gr:alternatives/gmail:Gmail:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未検証"
-    },
-    "gr:alternatives/gmail:Thunderbird:Performance.s": {
-      "h": "5e22f8c4f504",
-      "t": "すべてのアプリで同じメールを使えるテスト用メールボックスがないため、Thunderbird の計測は行っていません。"
-    },
-    "gr:alternatives/gmail:Thunderbird:Performance.st": {
       "h": "51e3a01219f2",
       "t": "未検証"
     },
