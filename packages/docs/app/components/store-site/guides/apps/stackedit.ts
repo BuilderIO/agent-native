@@ -288,7 +288,7 @@ export const stackedit: AppGuide = {
       value: "missing",
       source:
         "https://github.com/benweet/stackedit/blob/master/src/components/StatusBar.vue",
-      note: "Both count words in a document. StackEdit’s status bar has no daily total. Typora’s guide doesn’t mention one and its code isn’t public, so it is unconfirmed there.",
+      note: "Both count words in a document. StackEdit’s status bar has no daily total, and neither does Typora itself: its guide lists only document counts, and counting by day is a separate add-on from its makers.",
     },
     "mac-check": {
       value: "missing",
