@@ -332,14 +332,6 @@
       "h": "51e3a01219f2",
       "t": "未测试"
     },
-    "gr:reviews/notecraft:Microsoft OneNote:Performance.s": {
-      "h": "0521e4c9d91f",
-      "t": "我们没有登录 OneNote，因此里面没有可用于计时的笔记本。"
-    },
-    "gr:reviews/notecraft:Microsoft OneNote:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未测试"
-    },
     "gr:reviews/notecraft:NoteCraft:User feedback.s": {
       "h": "7cca063dcf92",
       "t": "目前只有 1 份公开评论。"
@@ -365,8 +357,8 @@
       "t": "Homebrew 显示，在我们核查的 12 个月中，每个月都有 OneNote for Mac 的新版本。"
     },
     "rev:notecraft:perf": {
-      "h": "a165076dc42c",
-      "t": "**NoteCraft 打开笔记用时约四分之一秒。AFFiNE 用了17.5秒。** 一篇约176,000词的虚构笔记；较短笔记感觉可能接近得多。NoteCraft 保存了整篇笔记，但它的纯文本副本漏掉了表格里的全部1,332个词，因此我们测的是 HTML 导出。"
+      "h": "1036277edd65",
+      "t": "**OneNote 粘贴一篇 176,000 字的笔记用了 3.2 秒，NoteCraft 只用了 0.2 秒。** 剪切整篇笔记分别用了 1.6 秒和 0.1 秒。撤销剪切分别用了 1.5 秒和 0.2 秒。\n\n**NoteCraft 打开这篇笔记大约用了四分之一秒，AFFiNE 则用了 17.5 秒。** 这是一篇约 176,000 字的虚构笔记；笔记较短时，差距可能小得多。NoteCraft 保存了整篇笔记，但其纯文本副本遗漏了表格中的全部 1,332 个字，因此我们改测 HTML 导出。"
     },
     "rev:notecraft:method[7][0]": {
       "h": "ae8e694cd403",

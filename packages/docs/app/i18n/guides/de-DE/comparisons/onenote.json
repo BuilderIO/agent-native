@@ -389,8 +389,8 @@
       "t": "**Wähle die Desktop-App von NoteCraft, um alte Notizbücher zu öffnen** und Seiten in Ordnern zu speichern, die du sichern kannst. **Wähle AFFiNE für einen Neuanfang**, der Schreiben und Skizzen mischt. Behalte OneNote für gemeinsame Notizbücher oder wenn Stiftmarkierungen genau dort bleiben müssen, wo du sie gesetzt hast.\n\nFrag bei deiner Schule oder deinem Arbeitgeber nach, bevor du eine Kopie eines Notizbuchs nimmst, das ihnen gehört."
     },
     "cmp:onenote:method": {
-      "h": "b0835847a13e",
-      "t": "Das Menü File funktionierte in NoteCrafts Web-Version 0.0.42, fror aber in 0.0.34 in Agent-Native Desktop ein.\n\nFür den Import von OneNote-Notizbüchern haben wir Anleitungen und Dokumentation von Universitäten verwendet.\n\nAm 26. Dezember 2026 haben wir eine frische Installation von OneNote 16.118.1 für Mac geöffnet, abgemeldet. Der Begrüßungsbildschirm bot nur „Sign up for free“ und „Sign in“ an.\n\nDie Befehle zum Öffnen oder Erstellen eines Notizbuchs und zum Hinzufügen einer Seite waren deaktiviert. Wir haben dort aufgehört, also haben wir das Speichern oder erneute Öffnen von Notizen nicht geprüft.\n\nNoteCraft erhält ein C für Funktionen. In Agent-Native Desktop gab NoteCraft 0.0.34 einen Fehler aus, als wir aus Send Page zu exportieren versuchten, sodass wir kein Notizbuch herausbekamen. Die von uns angebotene Edition hat außerdem keine Audioaufnahme und keine Abschnitts-Sperren.\n\nHomebrew führt in jedem der 12 von uns geprüften Monate eine neue Version von OneNote für Mac auf.\n\nAFFiNEs Bewertungsnote für Entwicklung fiel von C auf D, nachdem wir Vorschauen, mobile Updates und Versionsnummern ohne Veröffentlichungsnotizen ausgeschlossen hatten.\n\nWir haben NoteCraft 0.0.42 auf einem Mac mit unseren eigenen Notizen verwendet. Wir haben sein Importtool außerdem auf fünf echten Kurs-Notizbüchern ausgeführt, die Studierende öffentlich geteilt hatten, und eines der fünf in NoteCraft geöffnet. Weil diese Notizbücher anderen Menschen gehören, zeigen wir sie nicht. Für AFFiNE haben wir seinen veröffentlichten Code und seine Dokumentation zu 0.27.4 verwendet. Das AFFiNE-Board und die AFFiNE-Seite auf den Bildern haben wir selbst erstellt, in Version 0.27.4 auf einem Mac. Am 24. Dezember 2026 haben wir NoteCraft 0.0.34 in Agent-Native Desktop 0.2.2099 auf einem Mac ausprobiert. Wir haben es beendet und erneut geöffnet, auf File geklickt und versucht, ein Notizbuch zu exportieren. Das Sortieren von Notizen in Notizbücher und Abschnitte haben wir aus der Funktionstabelle weggelassen, weil wir es in OneNote nicht prüfen konnten. Das OneNote-Bild stammt von Microsoft.\n\nJeder Bericht ist eine Person, die ihre eigene Nutzung beschreibt. Die Quellen für das Nutzerfeedback jeder App sind bei ihren Berichten aufgeführt. Die Punktzahl zählt Lob als eins und gemischte Gefühle als Hälfte, sodass 100 Lob von allen bedeuten würde. Eine App erhält erst eine Bewertung, wenn wir 3 Berichte über sie haben, und Listen von Fehlerberichten zählen nie, weil Menschen dorthin gehen, wenn etwas kaputtgeht.\n\nDie Ausstellung auf unseren Bildern ist ein Beispielplan. Die Drucke sind echte Werke von Katsushika Hokusai aus der Open Access-Sammlung von The Met."
+      "h": "6533043967b7",
+      "t": "Das Menü „Datei“ funktionierte in der Webversion 0.0.42 von NoteCraft, fror aber in 0.0.34 in Agent-Native Desktop ein.\n\nWir haben Anleitungen und Dokumentationen von Universitäten für den Import von OneNote-Notizbüchern verwendet.\n\nAm 26. Dezember 2026 haben wir eine frische Installation von OneNote 16.118.1 für Mac geöffnet, während wir nicht angemeldet waren. Der Willkommensbildschirm bot nur „Kostenlos registrieren“ und „Anmelden“ an.\n\nDie Befehle zum Öffnen oder Erstellen eines Notizbuchs und zum Hinzufügen einer Seite waren deaktiviert. Wir haben dort aufgehört, also haben wir an diesem Tag das Speichern oder erneute Öffnen von Notizen nicht geprüft. Am 27. Dezember haben wir uns für den Geschwindigkeitstest in Version 16.118 angemeldet.\n\nNoteCraft erhält ein C für die Funktionen. In Agent-Native Desktop gab NoteCraft 0.0.34 einen Fehler aus, als wir versucht haben, über „Seite senden“ zu exportieren, sodass wir kein Notizbuch herausbekommen konnten. Die von uns angebotene Edition hat außerdem keine Audioaufnahme und keine Abschnittsperren.\n\nHomebrew führt in jedem der 12 Monate, die wir geprüft haben, eine neue Version von OneNote für Mac auf.\n\nDie Entwicklungsnote von AFFiNE fiel von C auf D, nachdem wir Vorschauen, mobile Updates und Versionsnummern ohne Versionshinweise ausgeschlossen hatten.\n\nWir haben NoteCraft 0.0.42 auf einem Mac mit unseren eigenen Notizen verwendet. Wir haben sein Importtool außerdem auf fünf echte Kursnotizbücher angewendet, die Studierende öffentlich geteilt hatten, und eines der fünf in NoteCraft geöffnet. Da diese Notizbücher anderen Personen gehören, zeigen wir sie nicht. Für AFFiNE haben wir seinen veröffentlichten Code und seine Dokumentation in Version 0.27.4 verwendet. Wir haben das AFFiNE-Board und die Seite auf den Bildern selbst erstellt, in Version 0.27.4 auf einem Mac. Am 24. Dezember 2026 haben wir NoteCraft 0.0.34 in Agent-Native Desktop 0.2.2099 auf einem Mac ausprobiert. Wir haben es beendet und erneut geöffnet, auf „Datei“ geklickt und versucht, ein Notizbuch zu exportieren. Wir haben das Sortieren von Notizen in Notizbücher und Abschnitte aus der Funktionentabelle ausgelassen, weil wir es in OneNote nicht prüfen konnten. Das OneNote-Bild stammt von Microsoft selbst.\n\nJeder Bericht ist eine Person, die ihre eigene Nutzung beschreibt. Die Quellen für das Nutzerfeedback jeder App sind mit ihren Berichten aufgeführt. Die Bewertung zählt Lob als eins und gemischte Gefühle als halb, sodass 100 bedeuten würde, dass alle die App loben. Eine App erhält erst eine Note, wenn wir 3 Berichte über sie haben, und Listen mit Fehlerberichten zählen nie, weil Menschen dorthin gehen, wenn etwas kaputtgeht.\n\nDie Ausstellung auf unseren Bildern ist ein Beispielplan. Die Drucke sind echte Werke von Katsushika Hokusai aus der Open-Access-Sammlung des Met."
     },
     "cmp:onenote:row:write-anywhere.note": {
       "h": "ccc27b957ee6",
@@ -584,14 +584,6 @@
       "h": "51e3a01219f2",
       "t": "Nicht getestet"
     },
-    "gr:alternatives/onenote:Microsoft OneNote:Performance.s": {
-      "h": "0521e4c9d91f",
-      "t": "Wir haben uns nicht bei OneNote angemeldet, daher hatten wir dort kein Notizbuch zum Messen."
-    },
-    "gr:alternatives/onenote:Microsoft OneNote:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Nicht getestet"
-    },
     "gr:alternatives/onenote:NoteCraft:User feedback.s": {
       "h": "7cca063dcf92",
       "t": "Bisher nur 1 öffentliche Bewertung."
@@ -601,20 +593,20 @@
       "t": "Zu wenige Berichte"
     },
     "orig:onenote:perf.summary": {
-      "h": "a165076dc42c",
-      "t": "**NoteCraft öffnete die Notiz in etwa einer Viertel Sekunde. AFFiNE brauchte 17.5 Sekunden.** Eine erfundene Notiz mit etwa 176,000 Wörtern; kürzere Notizen können sich viel näher anfühlen. NoteCraft speicherte die gesamte Notiz, aber seine Klartext-Kopie ließ alle 1,332 Wörter in den Tabellen aus, sodass wir stattdessen den HTML-Export zeitlich maßen."
+      "h": "1036277edd65",
+      "t": "**OneNote brauchte 3.2 Sekunden, um eine Notiz mit 176,000 Wörtern einzufügen, und NoteCraft 0.2.** Das Ausschneiden der gesamten Notiz dauerte 1.6 Sekunden bzw. 0.1. Das Rückgängig machen dauerte 1.5 Sekunden bzw. 0.2.\n\n**NoteCraft öffnete die Notiz in etwa einer Viertelsekunde. AFFiNE brauchte 17.5 Sekunden.** Eine erfundene Notiz mit etwa 176,000 Wörtern; kürzere Notizen können sich deutlich ähnlicher anfühlen. NoteCraft speicherte die gesamte Notiz, aber seine Klartext-Kopie ließ alle 1,332 Wörter in den Tabellen aus, also haben wir stattdessen den HTML-Export gemessen."
     },
     "orig:onenote:perf.scope": {
-      "h": "be5f17cabe97",
-      "t": "Mediane Zeiten für eine Notiz von etwa 176,000 Wörtern, drei Runden pro App · 26. Dezember 2026"
+      "h": "a56babd31c6b",
+      "t": "Mediane Zeiten für eine Notiz mit etwa 176,000 Wörtern, drei Runden pro App in jedem Test · 26. und 27. Dezember 2026"
     },
     "orig:onenote:perf.method": {
       "h": "605207a394b9",
       "t": "Wir haben die eigenständigen Mac-Apps NoteCraft 0.0.42 und AFFiNE 0.27.4 am 26. Dezember 2026 gestoppt. Wir haben denselben Mac mini (M4, 16 GB, macOS 26.6.2) offline verwendet. Wir haben die Notiz vor dem Stoppen importiert. Wir wechselten ab, welche App zuerst lief, und nahmen für jede Aufgabe die mittlere Zeit von drei Runden. Wir haben eine Runde wiederholt, weil sich die Hintergrundaktivität zu stark unterschied.\n\nWir klickten die gespeicherte Notiz an und warteten auf den ersten Textbildschirm. Dann gaben wir „marigold“ in das Suchfeld der Notiz ein und warteten, bis der einzige Treffer im letzten Satz erschien. Wir zählten das erste korrekte Bild, das 0.2 Sekunden still blieb, ohne diese Wartezeit. Unser Timer kann ein leichtes Ausblenden übersehen. Weitere 57 Millisekunden dafür zu erlauben änderte keine der beiden Noten. Für den HTML-Export schlossen wir die Zeit ein, die Datei vorzubereiten und auf die Festplatte zu schreiben. Wir schlossen die Zeit aus, die wir mit Ordnerauswahl und Bestätigung verbrachten.\n\nAFFiNE 0.27.4 stürzte ab, als wir es nach dem Stoppen beendeten. Wir haben die letzte HTML-Datei nach dem Absturz erneut geprüft. Alle 176,271 Wörter und alle 32 Tabellen waren da."
     },
     "orig:onenote:perf.limits": {
-      "h": "8c81878f15ba",
-      "t": "Wir haben uns bei OneNote nicht angemeldet, daher konnten wir es nicht stoppen. Wir haben die eigenständige Mac-App von NoteCraft gestoppt. Die Version in Agent-Native Desktop war 0.0.34."
+      "h": "b2c1764f3e74",
+      "t": "Wir haben OneNote nur gegen NoteCraft gemessen, nicht gegen AFFiNE. Wir haben die eigenständige Mac-App von NoteCraft gemessen. Die Version in Agent-Native Desktop war 0.0.34."
     },
     "orig:onenote:perf.evidence": {
       "h": "807d499e54d6",
@@ -635,6 +627,26 @@
     "cmp:onenote:trial.gn[AFFiNE]": {
       "h": "5246dbbda056",
       "t": "Eine erfundene Notiz mit etwa 176,000 Wörtern; kürzere Notizen können sich viel näher anfühlen. NoteCraft speicherte die gesamte Notiz, aber seine Klartext-Kopie ließ alle 1,332 Wörter in den Tabellen aus, sodass wir stattdessen den HTML-Export zeitlich maßen."
+    },
+    "cmp:onenote:trial.gn[Microsoft OneNote]": {
+      "h": "ace89e95dc6d",
+      "t": "Wir haben OneNote an einer einzigen sehr langen Notiz mit etwa 176,000 Wörtern gegen NoteCraft gemessen. Kürzere Notizen können sich deutlich ähnlicher anfühlen. Wir haben Synchronisierung, Handschrift und Suche nicht gemessen."
+    },
+    "cmp:onenote:add[0].scope": {
+      "h": "2ab3cae00d2f",
+      "t": "Drei Runden mit drei Aufgaben · Mac · 27. Dezember 2026"
+    },
+    "cmp:onenote:add[0].metric": {
+      "h": "bfd4ba2ecd58",
+      "t": "Einfügen und Ausschneiden einer Notiz mit 176,000 Wörtern"
+    },
+    "cmp:onenote:add[0].summary": {
+      "h": "ab598855ab82",
+      "t": "**OneNote brauchte 3.2 Sekunden, um eine Notiz mit 176,000 Wörtern einzufügen, und NoteCraft 0.2.** Das Ausschneiden der gesamten Notiz dauerte 1.6 Sekunden bzw. 0.1. Das Rückgängig machen dauerte 1.5 Sekunden bzw. 0.2."
+    },
+    "cmp:onenote:add[0].method": {
+      "h": "ebac1baec006",
+      "t": "27. Dezember 2026 · Wir haben die Mac-Apps OneNote 16.118 und NoteCraft 0.0.42 auf einem Mac mit einem M4-Max-Chip, 48 GB Arbeitsspeicher und macOS 27.2 verwendet. Das Notizbuch von OneNote lag in OneDrive und das von NoteCraft auf dem Mac. Die Notiz war die aus unserem AFFiNE-Test, mit 176,271 Wörtern und 32 Tabellen.\n\nJede Messung läuft vom Tastendruck bis zur letzten großen Änderung auf der Seite. Ein blinkender Cursor und Rechtschreibmarkierungen zählten nicht. OneNote erhielt formatierten Text und NoteCraft Markdown, sodass beide die Tabellen aufbauen konnten. Wir haben die gesamte Notiz ausgewählt, bevor wir das Ausschneiden gemessen haben.\n\nWir haben für jede Aufgabe den mittleren der drei Zeiten verwendet und abgewechselt, welche App zuerst an der Reihe war. Die Zeiten von OneNote für das Ausschneiden variierten um 15.5%, aber keine zusätzliche Runde hätte eine der beiden Buchstabennoten ändern können.\n\nWir haben auch das Öffnen der gespeicherten Notiz gemessen, es aber aus der Note ausgelassen. OneNote zeichnete die Seite noch über zwei Sekunden lang neu, nachdem wir sie lesen konnten. Wir haben das Finden eines Wortes weggelassen, weil beide Apps unter einer Sekunde brauchten. Wir haben auch den Export weggelassen, den OneNote für Mac nicht abgleichen konnte, und das Fettformatieren, das unser Timer in NoteCraft nicht erfasst hat."
     }
   }
 }
