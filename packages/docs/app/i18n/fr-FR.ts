@@ -699,6 +699,15 @@ const frFR = {
       },
     },
     listing: {
+      meetily: {
+        overview:
+          "Meetily Community nécessite un Apple silicon Mac. Lorsque vous cliquez sur Get, Desktop vous demande confirmation avant de télécharger l'app (48.1 MB) de Zackriya Solutions et cinq fichiers de modèle (3.41 GB au total) de Hugging Face. Parakeet transcrit les enregistrements et Qwen crée des résumés sur votre Mac.\n\nPour un enregistrement situé dans Downloads ou sur Desktop, ouvrez d’abord Meetily. Dans Agent-Native, choisissez “Copy recording to Meetily”, puis importez la copie dans Meetily.\n\nVérifiez les noms et les délais dans la transcription avant de partager vos notes. Les images montrent l'édition Linux.",
+        features: {
+          "0": "Transcrire des réunions enregistrées",
+          "1": "Rechercher dans la transcription",
+          "2": "Résumer un appel localement",
+        },
+      },
       hex: {
         overview:
           "Dictez un message ou un brouillon sur un Mac Apple silicon sous macOS 15 ou une version ultérieure.\n\nSur notre Mac, Hex a automatiquement téléchargé environ 733 MB de fichiers de modèle vocal la première fois que nous l'avons ouvert. L'application de 49.8 MB est distincte. Une fois les modèles prêts, vous pouvez dicter hors ligne.\n\nLa démo montre Hex sous Linux.",
@@ -1359,6 +1368,8 @@ const frFR = {
     scrollMod: "Saisissez plus facilement les barres de défilement.",
     craftTagline: "Alternative open source à {{product}}",
     summaries: {
+      meetily:
+        "Transformez l'enregistrement d'une réunion en transcription et résumé.",
       hex: "Transforme la parole en texte hors ligne avec Hex.",
       opendesign:
         "Épinglez vos commentaires sur des éléments précis d’un prototype.",
@@ -4581,7 +4592,7 @@ const frFR = {
     levelFullSource: "Code source complet",
     levelExtensions: "Extensions",
     levelSettings: "Paramètres",
-    noImport: "Ouverture uniquement · Import impossible",
+    noImport: "Ouverture seule · sans importation",
     overallBreakdown: "Comment est calculée la note globale de {{app}}",
     scoreBreakdown: "Comment est calculé pour l’instant le score de {{app}}",
     gradeWeight: "{{n}} % de la note",
@@ -4593,7 +4604,7 @@ const frFR = {
     doesNotApply: "Sans objet",
     reference: "Application de référence",
     referenceNote:
-      "Application de référence (—) : Son score de 100 en Compatibilité compte dans Global, mais ce n’est pas un résultat de test et il n’entre pas dans le pourcentage testé.",
+      "L’application d’origine sert de référence pour la compatibilité. Elle obtient donc tous les points de cette rubrique dans la note globale. Faute de test distinct, cette rubrique ne compte pas dans le pourcentage testé.",
     borderline: "limite",
     borderlineNote:
       "{{column}} ({{app}}): Cette note est limite. Le score va de {{low}} à {{high}} avec une série exclue.",

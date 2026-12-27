@@ -253,8 +253,8 @@
       "t": "Google Takeout メタデータについての Ente Photos の説明"
     },
     "alt:google-photos:app:immich.intro": {
-      "h": "d60ed0ab77f1",
-      "t": "immich.appのフルバージョンなら、**自分のサーバーでスマートフォンのバックアップ、顔検索、共有アルバムを利用できます**。Agent-Native版はDockerを使うIntelまたはAMD搭載のLinuxパソコン1台で動作し、顔のグループ分け、地図、説明による検索には対応していません。"
+      "h": "87104ae1922e",
+      "t": "immich.app の完全版では、**スマートフォンのバックアップ、顔検索、自分のサーバーでの共有アルバム**が利用できます。Agent-Native 版は Docker を備えた Intel または AMD の Linux コンピュータ 1 台で動作し、顔グループ、地図、説明による検索はありません。写真を手作業で探すにはブラウズする必要があり、Landscapes アルバムを開き、写真を開き、アルバムを順に進んで、グリッドに戻ります。"
     },
     "alt:google-photos:app:immich.slides[0].alt": {
       "h": "1a77d108cf62",
@@ -787,6 +787,10 @@
     "cmp:google-photos:trial.gn[Ente Photos]": {
       "h": "f668a8c46b35",
       "t": "1 台の Linux コンピュータで、セルフホスト型 Web アプリを計測しました。新しいブラウザでの初回サインインには、鮮明なプレビューが表示されるまでの待ち時間が含まれます。Ente はブラウザ内で写真の暗号化と復号化も行います。"
+    },
+    "alt:google-photos:app:immich.rev.clip.alt": {
+      "h": "eff54c48bc1d",
+      "t": "グリッドに 13 枚の写真が並ぶ Immich の Landscapes アルバム。1 枚目（緑の海岸の上に立つ白い家々）は全画面で開き、次に夕暮れの谷と霧の荒野へ進み、グリッドに戻ります。"
     }
   }
 }

@@ -89,8 +89,8 @@
       "t": "Zed ouvert sur le projet de planification, avec le code de round-robin.ts au centre et les fichiers du projet à droite"
     },
     "rev:zed:perf": {
-      "h": "32cbd392755e",
-      "t": "**VS Code a terminé le remplacement global en premier sur les gros fichiers.** Zed a gagné plusieurs secondes lors du tri de plus d’un million de lignes et s’est aussi montré plus rapide pour les modifications simultanées. VS Code (OSS) dans Agent-Native a été le plus lent sur les trois tests."
+      "h": "9a4eb835f530",
+      "t": "**Sur les gros fichiers, VS Code a été le plus rapide pour remplacer le texte partout. Zed a été le plus rapide pour trier et modifier de nombreux endroits à la fois.** VS Code (OSS) dans Agent-Native a été le plus lent aux trois tâches."
     },
     "rev:zed:method[0][0]": {
       "h": "a92319ca80eb",
@@ -117,8 +117,8 @@
       "t": "Ce que vous conservez"
     },
     "rev:zed:compat.table.takeaway": {
-      "h": "2d1f2baff257",
-      "t": "**Vos fichiers de projet restent utilisables dans Zed.** Les modifications correspondaient presque exactement aux originaux ; un fichier a gagné un retour à la ligne final."
+      "h": "271cf4dc5b7e",
+      "t": "**Vos fichiers de projet restent utilisables dans Zed.** Une petite modification revient propre, à part un fichier qui a gagné un saut de ligne final."
     },
     "rev:zed:compat.table.col[0]": {
       "h": "6e7d50e84f47",

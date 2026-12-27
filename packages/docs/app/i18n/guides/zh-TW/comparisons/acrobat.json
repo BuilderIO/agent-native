@@ -193,8 +193,8 @@
       "t": "**可以填寫一般表單。** 儲存的答案會出現在另一款 PDF 閱讀器中，但我們沒有在 Acrobat 裡確認。"
     },
     "alt:acrobat:app:pdfcraft.rev.bad[0]": {
-      "h": "6bc5c826b2b9",
-      "t": "**請勿依賴它來塗銷私人資訊。** 在 Mac App 中塗黑標籤時，標籤後方的照片也被抹除了；即使清理過，這個詞仍留在隱藏的圖片描述中。"
+      "h": "7eb8b8f83ff5",
+      "t": "**不要仰賴它來遮蔽私密細節。** 把標籤塗黑可能抹掉背後整張照片，清理後那個詞仍殘留在隱藏的圖片描述中。"
     },
     "alt:acrobat:app:pdfcraft.rev.bad[1]": {
       "h": "a5108ee70073",
@@ -317,8 +317,8 @@
       "t": "**簽名是圖片，不是憑證。** 你可以手繪、輸入或上傳簽名，但沒有文件說明支援憑證簽名或可信任的時間戳記。"
     },
     "alt:acrobat:app:onlyoffice.rev.bad[2]": {
-      "h": "cab057112fd9",
-      "t": "**刪除頁面不代表內容就保密了。** 我們檢查的每份已儲存 PDF 都還包含完整原始檔，因此已刪除的頁面可以還原。"
+      "h": "7d33cb13d6b7",
+      "t": "**刪除頁面並不會讓它保密。** 我們檢查的每個儲存副本仍包含完整原始檔案，所以被刪的頁面可以從中還原。"
     },
     "alt:acrobat:app:onlyoffice.rev.bad[3]": {
       "h": "59a834d3fcb1",
@@ -377,8 +377,8 @@
       "t": "PDF 在 Acrobat 中看起來還會正常嗎？"
     },
     "alt:acrobat:compat.body": {
-      "h": "7ff552b9ae0b",
-      "t": "兩個編輯器在每個檔案中都保留了旋轉和頁面刪除。在 ONLYOFFICE 中，一個表單控制項和一條表格分隔線在編輯前就已經看起來不同了。PdfCraft 有六次失敗，七個檔案我們無法判斷。\n\n**在任何人簽名前就先完成變更，並保留已簽名的原本。** Acrobat 在我們更改文件頁面後，把文件的憑證標為無效。文字變更、表單和遮蔽要分開檢查。"
+      "h": "876fe5681281",
+      "t": "兩款編輯器在每個檔案中都保留了旋轉與刪除頁面。在 ONLYOFFICE 中，表單控制項與表格分隔線在編輯前外觀就已不同。**在 PdfCraft 中，儲存後只有 23 個檔案中的 10 個外觀正確，7 個難以判斷，所以寄出前請檢查副本。**\n\n**請在任何人簽署前先做修改，並保留已簽署的原始檔案。** 更改已簽署文件頁面會破壞它在 Acrobat 中的認證。文字變更、表單與遮蔽請分開檢查。"
     },
     "alt:acrobat:compat.evidence": {
       "h": "9fdb26421f37",
@@ -389,8 +389,8 @@
       "t": "**寄出前請在 Acrobat 中開啟已儲存的副本**，並在任何人簽署前完成頁面編輯。"
     },
     "alt:acrobat:compat.table.caption": {
-      "h": "c8921f9ac9fb",
-      "t": "我們在兩個編輯器中檢查了同樣的 23 個檔案、共 91 頁。其中三個是 PDF，20 個來自已發表的簡報。我們用 Acrobat Pro 把原本和它們比較，並在 Pro 中重新開啟 PdfCraft 的副本，在 Acrobat Reader 中重新開啟 ONLYOFFICE 的副本。一個檔案必須通過全部三項檢查。"
+      "h": "6dac7663380b",
+      "t": "檔案只有在開啟順利、保留兩項變更且外觀正確時才算通過。ONLYOFFICE 副本是在 Acrobat Reader 中檢查，不是在 Pro 中。"
     },
     "alt:acrobat:compat.table.col[0]": {
       "h": "4b0bfa97bbf1",
@@ -449,8 +449,8 @@
       "t": "適合在自己的伺服器上執行 PDF 工具"
     },
     "orig:acrobat:perf.summary": {
-      "h": "de6b6e9e35f9",
-      "t": "**PdfCraft 儲存個別擷取頁面並合併檔案的速度比 Acrobat 快。**在 PdfCraft 中新增文件約花三秒，在 Acrobat 中約花七秒。整理多份資料時，這個差異會很明顯。"
+      "h": "8680d21d4302",
+      "t": "**PdfCraft 儲存單獨摘錄與合併檔案比 Acrobat 快。** 組裝幾份文件包時你會注意到差距。"
     },
     "orig:acrobat:perf.scope": {
       "h": "badbb3513825",
@@ -641,8 +641,8 @@
       "t": "GitHub，2026"
     },
     "cmp:acrobat:trial.summary": {
-      "h": "de6b6e9e35f9",
-      "t": "**PdfCraft 儲存個別擷取頁面和合併檔案的速度都比 Acrobat 快。**在 PdfCraft 中加入文件約需三秒，在 Acrobat 中則需七秒。當你要組合好幾份文件時，這個差異就很明顯。"
+      "h": "8680d21d4302",
+      "t": "**PdfCraft 儲存單獨摘錄與合併檔案比 Acrobat 快。** 組裝幾份文件包時你會注意到差距。"
     },
     "cmp:acrobat:trial.method": {
       "h": "873478d765a3",
@@ -653,12 +653,12 @@
       "t": "Acrobat 的速度等級來自我們與 PdfCraft 的比較。ONLYOFFICE 是我們用不同工作另外針對 PdfCraft 計時的。它的結果不計入這個比較。"
     },
     "cmp:acrobat:trial.gn[Adobe Acrobat]": {
-      "h": "3ff29b49ff42",
-      "t": "差距很小：換一種計算方式，Acrobat 得 B 或 D，PdfCraft 得 B。主要原因是 Acrobat 在前兩次點擊後，每項工作都會讓畫面上的某個小地方繼續變動約兩秒，而我們的計時會等到變動結束。"
+      "h": "87ed7cab94f0",
+      "t": "難分難捨：換一種計算方式，兩者評等都會變，所以請將速度差距視為很小。"
     },
     "cmp:acrobat:trial.gn[PdfCraft]": {
-      "h": "3ff29b49ff42",
-      "t": "差距很小：換一種計算方式，Acrobat 得 B 或 D，PdfCraft 得 B。主要原因是 Acrobat 在前兩次點擊後，每項工作都會讓畫面上的某個小地方繼續變動約兩秒，而我們的計時會等到變動結束。"
+      "h": "87ed7cab94f0",
+      "t": "難分難捨：換一種計算方式，兩者評等都會變，所以請將速度差距視為很小。"
     },
     "cmp:acrobat:qa[0][0]": {
       "h": "95de38a29b87",
@@ -757,12 +757,12 @@
       "t": "開啟、閱讀和編輯 PDF"
     },
     "cmp:acrobat:add[0].summary": {
-      "h": "ed92b5915be7",
-      "t": "**PdfCraft 比 ONLYOFFICE 早大約 2.6 秒儲存編輯過的書。** 在 PdfCraft 中刪除一頁並存新副本花了 1.99 秒，在 ONLYOFFICE 中花了 4.59 秒。PdfCraft 也較早開啟這本 600 頁的書，花了 1.70 秒，而 ONLYOFFICE 花了 2.39 秒。\n\nONLYOFFICE 在跳頁到八個頁面上較快，總共花了 0.69 秒，PdfCraft 花了 1.25 秒。我們每次跳頁給 0.1 秒，所以兩者都得滿分。八次跳頁只給一次寬限的話，PdfCraft 會得到 B，ONLYOFFICE 會保住它的 C。\n\nONLYOFFICE 在這三項工作中得到 C，PdfCraft 得到 A。Acrobat 的測試用的是不同的工作，所以它的等級不能直接比較。"
+      "h": "af56d2444088",
+      "t": "**PdfCraft 比 ONLYOFFICE 更早儲存編輯後的書籍，快了幾秒。** PdfCraft 開啟大書也較早。ONLYOFFICE 在頁面之間跳轉較快，但只快了零點幾秒。\n\n在這三項工作中，ONLYOFFICE 得到 C，PdfCraft 得到 A。Acrobat 測試使用不同工作，所以其評級不能直接比較。"
     },
     "cmp:acrobat:add[0].method": {
-      "h": "6637ec3ef15d",
-      "t": "我們把 ONLYOFFICE Desktop Editors 10.0.0 以 Mac 應用程式形式運行，登出且網路開啟。它的協助程式建立了我們無法識別目的地的連線。PdfCraft 0.23.2 從 Chrome 159 中的本機副本運行，受限於本機網站。我們輪流讓哪個應用程式先跑，取三次時間的中間值。單頁編輯在計時之前就選定了，並檢查了每個已存 PDF 中剩下的全部 599 頁。一位獨立 AI 檢視者在看不到時間的情況下，檢查了錄下的變更。"
+      "h": "ef37a61da0e9",
+      "t": "我們以 Mac 應用程式形式執行 ONLYOFFICE Desktop Editors 10.0.0，登出狀態且網路開啟。它的輔助程式連線到我們無法識別的目的地。PdfCraft 0.23.2 在 Chrome 159 中從本機副本執行，限制在本機網站。我們輪流讓不同應用程式先跑，並採用三次時間的中間值。計時前我們先選了單頁編輯，並檢查每份儲存 PDF 中其餘全部 599 頁。另一位 AI 閱讀者檢查了記錄的變更，但看不到時間。刪除一頁並儲存，PdfCraft 花 1.99 秒，ONLYOFFICE 花 4.59 秒；開啟 600 頁的書籍，PdfCraft 花 1.70 秒、ONLYOFFICE 花 2.39 秒；八次跳頁，PdfCraft 花 1.25 秒、ONLYOFFICE 花 0.69 秒。評級中每次跳頁給予 0.1 秒寬限，所以兩者在此都拿到滿分；若八次跳頁只給一次寬限，PdfCraft 會得到 B，ONLYOFFICE 仍是 C。"
     }
   }
 }

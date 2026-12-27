@@ -57,8 +57,8 @@
       "t": "Un cliente le envía un dibujo de AutoCAD para hacer un pequeño cambio. **¿Podrá seguir editándolo** cuando se lo devuelva?"
     },
     "rev:cadcraft:v.good[0]": {
-      "h": "111a755d0b57",
-      "t": "**Deja despejados los recortes al sombrear un panel.** El sombreado siguió siendo editable al volver a abrir el DXF y se imprimió en negro sin rellenar los huecos."
+      "h": "bb5f7f012c3a",
+      "t": "**Mantén libres los recortes al aplicar un sombreado a un panel.** El patrón de nuestro panel se imprimió en negro y siguió siendo editable en el DXF guardado."
     },
     "rev:cadcraft:v.good[1]": {
       "h": "6ba203f1a828",
@@ -101,8 +101,8 @@
       "t": "Tres círculos en una cuadrícula de CADCraft, con Conjuntos de herramientas, Capas y Propiedades abiertos. Se abre el menú \"File\", se resalta \"Save As…\" y el menú se cierra. El dibujo sigue marcado como no guardado."
     },
     "rev:cadcraft:perf": {
-      "h": "b3f0aa9540ea",
-      "t": "**CADCraft nos ahorró más tiempo al mover un dibujo completo.** En un plano grande como el nuestro, tuvimos que esperar unos dos segundos, frente a los once de AutoCAD.\n\nCADCraft también alejó el zoom y creó un PDF antes. Además, abrió el archivo un poco más rápido, pero ambas aplicaciones fueron lo bastante rápidas como para que apenas se notara."
+      "h": "ef9aeeacbb64",
+      "t": "**Mover un plano entero fue mucho más rápido en CADCraft.** Apenas notamos diferencia al abrir el dibujo."
     },
     "rev:cadcraft:method[0][0]": {
       "h": "b749e8e21b9f",
@@ -129,12 +129,12 @@
       "t": "CADCraft añadió una capa vacía a 17 copias. En otra, acortó dos líneas situadas debajo de las notas de taladrado."
     },
     "rev:cadcraft:method[6][0]": {
-      "h": "90722432ed6f",
-      "t": "No pudo abrir los dos DWG y ninguna de las 20 copias superó la prueba. AutoCAD no pudo abrir una de las copias guardadas por CADCraft."
+      "h": "61551503e939",
+      "t": "CADCraft abrió los 18 DXF y ninguno de los dos DWG. Ninguno de los 20 pasó la prueba."
     },
     "rev:cadcraft:method[7][0]": {
-      "h": "20999707d539",
-      "t": "En 14 casos, el dibujo en sí se veía correctamente en ambas aplicaciones."
+      "h": "1d1ab7465d64",
+      "t": "En 14, el dibujo en sí se veía bien en ambas apps. AutoCAD no pudo abrir una de las copias que guardó CADCraft."
     },
     "rev:cadcraft:method[8][0]": {
       "h": "17560baecadb",
@@ -197,8 +197,8 @@
       "t": "0 de 20 superaron la prueba"
     },
     "rev:cadcraft:compat.table.row[1].c[1]": {
-      "h": "dc400c074566",
-      "t": "CADCraft abrió los 18 archivos DXF y ninguno de los DWG. Catorce dibujos se veían bien en ambas aplicaciones. Aun así, 17 copias añadieron una capa vacía. En un dibujo, dos líneas debajo de las notas de perforación quedaron cortadas. **AutoCAD no pudo abrir una copia guardada**."
+      "h": "ad6c44ad7425",
+      "t": "**AutoCAD no pudo abrir una copia guardada.** Comprueba también las líneas alrededor de las notas de perforación, ya que dos volvieron cortas en un dibujo."
     },
     "rev:cadcraft:compat.table.row[2].c[0]": {
       "h": "ecaf4b6fcb42",
@@ -213,8 +213,8 @@
       "t": "Aquí no se admiten dibujos vinculados"
     },
     "rev:cadcraft:compat.table.row[3].c[1]": {
-      "h": "33352d1c6b70",
-      "t": "El archivo DXF se abrió en otra pestaña en lugar de aparecer en el plano. La aplicación de escritorio admite vínculos, pero al cerrar el archivo olvida cuáles había descargado."
+      "h": "6a5d846b330d",
+      "t": "Pide un plano autocontenido, porque el DXF vinculado se abrió en una pestaña aparte. La app de escritorio admite vínculos, pero olvida cuáles habías descargado al cerrar el archivo."
     },
     "rev:cadcraft:story:draft-a-panel.heading": {
       "h": "1488a5368bdf",
@@ -237,12 +237,12 @@
       "t": "¿Cómo compruebo el tamaño de un agujero sin etiqueta?"
     },
     "rev:cadcraft:story:check-a-hole.b[0].t[0]": {
-      "h": "64fe5aab49d2",
-      "t": "**Selecciona el círculo para leer su diámetro.** En esta placa, el panel de propiedades nos mostró tanto el radio como el diámetro de la abertura izquierda."
+      "h": "e6f268ec7c28",
+      "t": "**Selecciona el círculo para leer su diámetro.** Properties muestra tanto el radio como el diámetro."
     },
     "rev:cadcraft:story:check-a-hole.b[1].t[0]": {
-      "h": "58b62d826de8",
-      "t": "El agujero mide 98 unidades de dibujo de lado a lado. Antes de pedir una pieza con un agujero de 98 mm, compruebe que el dibujo usa milímetros."
+      "h": "a277d78ee4d2",
+      "t": "El agujero de la izquierda mide 98 unidades de dibujo. Eso solo significa 98 mm si el dibujo usa milímetros."
     },
     "rev:cadcraft:story:check-a-hole.b[2].img[0].alt": {
       "h": "7b3962586c36",

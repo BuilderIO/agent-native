@@ -168,10 +168,6 @@
       "h": "a2ad77cb67de",
       "t": "**Empieza por identificar qué contenido te sobra.** Si son boletines o novedades de redes sociales, prueba las pestañas Promociones y Social de Gmail o crea un filtro para un remitente concreto.\n\nSi el problema es distinguir qué mensajes necesitan respuesta primero, Agent-Native Mail muestra pestañas como Important y Other.\n\nEl mod opcional Priority Inbox añade los grupos High, Medium y Low. No hemos comprobado cómo ordena el correo real."
     },
-    "rev:mail:story:less-noise.img[0].alt": {
-      "h": "da5e05e1bf92",
-      "t": "Bandeja de entrada de Agent-Native Mail con conversaciones ficticias en tres grupos: Alta, Media y Baja"
-    },
     "rev:mail:story:missed-questions.heading": {
       "h": "cb90bddd868c",
       "t": "¿Puede detectar una pregunta que olvidé responder?"

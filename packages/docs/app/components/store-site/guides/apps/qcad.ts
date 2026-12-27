@@ -1,4 +1,5 @@
 import { linuxCadPerformance } from "../autocad-performance";
+import { qcadMove } from "../clips";
 import type { AppGuide } from "../types";
 import { creditParts, works } from "../works";
 
@@ -25,7 +26,7 @@ export const qcad: AppGuide = {
     bad: [
       "**Ask for a DXF before accepting a job.** DWG support belongs to Professional and disappears when the trial ends.",
       "**Check the values attached to symbols before making a parts list.** Our DXF kept the values but lost their connection to the block.",
-      "**Keep the original sheets.** Plan images disappeared from both paper spaces after saving and reopening the DXF. Sheet viewports require Professional.",
+      "**Keep the original sheets.** Both sheets in our saved DXF lost their plan images.",
     ],
   },
   window: {
@@ -36,14 +37,14 @@ export const qcad: AppGuide = {
   },
   slides: [
     {
-      src: "/store-preview/guides/qcad-review/01-plan.webp",
-      alt: "Garden House floor plan open in QCAD Community with the glazing layer selected in the layer list",
-      credit: works.qcadIcons,
-    },
-    {
       src: "/store-preview/guides/qcad-review/02-keyboard.webp",
       alt: "A keyboard plate in QCAD Community with an orange edge above the switch openings",
       credit: [works.atomicPlate, works.qcadIcons],
+    },
+    {
+      src: "/store-preview/guides/qcad-review/01-plan.webp",
+      alt: "Garden House floor plan open in QCAD Community with the glazing layer selected in the layer list",
+      credit: works.qcadIcons,
     },
   ],
   originalLead: "/store-preview/guides/autocad/office-plan-autocad.webp",
@@ -51,7 +52,7 @@ export const qcad: AppGuide = {
   body: "**The layers will feel familiar, but some AutoCAD shortcuts do different jobs.** You can hide layers to clear the view or lock them to protect finished work.",
   result:
     "TR starts a rectangular selection instead of trimming a line. Use the Trim tool for the cut, C2 for a circle and LP for a parallel line.",
-  snag: "Ctrl+Z left our lines in place while the cursor was in the command box. Clicking back on the drawing let us undo them.",
+  snag: "Click back on the drawing before pressing Ctrl+Z. With the cursor in the command box, the shortcut didn’t undo our last drawing change.",
   comparison: "Features",
   tradeoff:
     "**QCAD Community works best for a self-contained drawing.** You can trim edges, hatch a ring and rotate copies around a center.\n\nYou need Professional to link other drawings, save named dimension styles or add viewports to a sheet. If your plan depends on linked files, ask for a self-contained copy.\n\nMany of the missing rows are AutoCAD’s tools for 3D work, linked tables and projects with many sheets. For a floor plan or a flat part, look at layers, blocks, snaps and DXF first.",
@@ -69,7 +70,7 @@ export const qcad: AppGuide = {
           app: "DWG drawing from a client",
           cells: [
             { status: "missing", text: "No importer in the free edition" },
-            "Ask for a DXF copy. None of the R14 DWGs opened in Community, even on a second try. QCAD lists DWG support under Professional.",
+            "Ask for DXF even for older drawings. Our R14 files wouldn’t open in Community, and QCAD lists DWG support under Professional.",
           ],
         },
         {
@@ -83,7 +84,7 @@ export const qcad: AppGuide = {
           app: "Edited DXF back to AutoCAD",
           cells: [
             { status: "partial", text: "0 of 20 exact copies" },
-            "QCAD opened 18 of 20 public drawings. The other two were DWGs. In 12, the drawing itself looked right in both apps. **AutoCAD couldn’t open one copy QCAD saved**. QCAD added an empty page tab to 14 copies and unused line types to 17.",
+            "**Check that the recipient can open the file.** AutoCAD couldn’t open one copy, and even drawings that looked right gained empty page tabs and unused line types.",
           ],
         },
       ],
@@ -99,7 +100,7 @@ export const qcad: AppGuide = {
       kind: "images",
       id: "keyboard-drafting",
       heading: "Can I draw precisely from the keyboard?",
-      body: "**Type coordinates, lengths and angles to position each corner.** Wait for the intersection marker before adding a dimension or you can measure the wrong points.",
+      body: "**Type coordinates, lengths and angles to position each corner.** Wait for the intersection marker before adding a dimension or you can measure the wrong points. Move 14 selected elements by typing @120,0, 120 units right and zero up or down, confirm the move, then Undo from the toolbar returns them.",
       images: [
         {
           label: "QCAD, coordinate entry",
@@ -108,6 +109,7 @@ export const qcad: AppGuide = {
         },
       ],
       credit: [...creditParts([works.qcadIcons])],
+      clip: qcadMove,
     },
     {
       kind: "images",
@@ -154,6 +156,12 @@ export const qcad: AppGuide = {
     "We built QCAD Community 27.1.0.0 from source on Linux (Debian 13.7) and made small changes for our Qt setup. We used a script to prepare our own starting drawings, then made the edits in QCAD’s window.",
   method: [
     [
+      "For the DWG feature check, we tried each of three R14 files at least twice. None opened in QCAD Community.",
+    ],
+    [
+      "With autosave set to one minute, we recovered unsaved inserts after forcing QCAD to close and saved a new copy.",
+    ],
+    [
       "All five attributes on our build plate stayed in the saved DXF but lost their connection to the block.",
     ],
     [
@@ -177,7 +185,7 @@ export const qcad: AppGuide = {
       "QCAD Community opened 18 of our 20 public drawings but couldn’t open the two DWGs, and none of the 20 passed. AutoCAD couldn’t open one of the copies QCAD saved.",
     ],
     [
-      "In 12, the drawing itself looked right in both apps. QCAD Community added an empty page tab to 14 copies, including those 12, and unused line types to 17 of the 18 copies it saved.",
+      "QCAD Community added an empty page tab to 14 of the 18 copies it saved and unused line types to 17. All 12 drawings that looked right in both apps had both changes.",
     ],
     [
       "AutoCAD is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
@@ -209,7 +217,7 @@ export const qcad: AppGuide = {
     ],
     [
       "Will dimensions follow a stretched part?",
-      "**Select the dimension points when stretching a part.** Both measurements updated when we included those points. We didn’t check whether they would follow the edit on their own.",
+      "**Include the dimension points when you stretch a part.** Both measurements on our part updated that way, but we didn’t check whether they would follow the edit on their own.",
       "QCAD’s drawing tools",
       "https://qcad.org/en/features/",
     ],
@@ -221,14 +229,14 @@ export const qcad: AppGuide = {
     ],
     [
       "Can I recover a drawing after a crash?",
-      "**Reopen the original drawing and look for the recovery prompt.** With autosave set to one minute, we recovered unsaved inserts after forcing QCAD to close and saved a new copy.",
+      "**Reopen the original drawing and look for the recovery prompt.** Save the recovered drawing as a new copy so you keep the original.",
       "QCAD’s project site",
       "https://qcad.org/en/",
     ],
   ],
   notes: {
     "dwg-files":
-      "Ask for a DXF copy. None of the R14 DWGs opened in Community, even on a second try. QCAD lists DWG support under Professional.",
+      "Ask for DXF even for older drawings. Our R14 files wouldn’t open in Community, and QCAD lists DWG support under Professional.",
     hatches:
       "Select both circles to hatch a ring without filling the hole. Automatic fills for complex boundaries require Professional.",
     "formatted-notes":
@@ -257,7 +265,7 @@ export const qcad: AppGuide = {
     "geometric-constraints":
       "QCAD Community can draw a parallel line, but it doesn’t keep the lines parallel when you rotate one.",
     "sheet-layouts":
-      "QCAD reserves sheet viewports for Professional. Both paper spaces we filled reopened empty.",
+      "QCAD reserves sheet viewports for Professional. Both sheets in our saved DXF lost their plan images.",
     "linked-drawings":
       "QCAD lists external drawing references as a Professional feature.",
     "dxf-files":

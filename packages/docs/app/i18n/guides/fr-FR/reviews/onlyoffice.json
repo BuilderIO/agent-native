@@ -113,32 +113,32 @@
       "t": "Une comparaison distincte de 1,000 fichiers a classé l’édition serveur d’ONLYOFFICE devant WordCraft 0.19.1, LibreOffice et GenOffice Docs. Nos vérifications sur les longs documents comprenaient un livre de 336 pages et un budget des Nations Unies qui est resté à 44 pages avec l’outil en ligne de commande."
     },
     "rev:onlyoffice:method[3][0]": {
+      "h": "f9ef238e245b",
+      "t": "Un remplacement dans tout l'ouvrage et une table des matières actualisée sont sortis correctement. Dans le PDF du budget, certains textes ont glissé à l'intérieur des pages."
+    },
+    "rev:onlyoffice:method[4][0]": {
+      "h": "22a65ea26c9b",
+      "t": "Dans un autre ensemble de documents enregistrés, certains commentaires masqués ont perdu leur lien avec la page."
+    },
+    "rev:onlyoffice:method[5][0]": {
       "h": "c7ab263b670f",
       "t": "Word est la référence pour son propre format, nous ne l’avons donc pas testé séparément. Il obtient la note maximale dans Global."
     },
-    "rev:onlyoffice:method[4][0]": {
+    "rev:onlyoffice:method[6][0]": {
       "h": "a17698e92bf3",
       "t": "Nous avons pris 20 documents Word publiés sur GOV.UK, le site Web du gouvernement britannique. Un agent d’IA a choisi lui-même les pages Web pour 18 d’entre eux, et une règle fixe a choisi les deux autres. Sur les 12 qui comptent, l’agent en a choisi 11. Les deux listes de pages ont été arrêtées avant qu’une application enregistre une copie. Nous avons ensuite remplacé trois documents contenant des adresses e-mail par d’autres documents issus des mêmes listes de pages et ayant passé nos vérifications. Certaines applications avaient déjà enregistré des copies de ces trois documents, mais nous ne les avions pas ouvertes dans Word. Un script a effectué une petite modification dans chaque document et l’a enregistré. Nous avons utilisé la fenêtre d’ONLYOFFICE 10.0.0. Nous avons ouvert les copies enregistrées dans Microsoft Word et comparé leurs pages aux originaux. Seuls 12 documents sont pris en compte, car les huit autres utilisent des polices absentes de l’un ou l’autre de nos Mac de test."
     },
-    "rev:onlyoffice:method[5][0]": {
+    "rev:onlyoffice:method[7][0]": {
       "h": "1dee423842e8",
       "t": "Pour les quatre applications, l’original devait s’afficher correctement dans l’éditeur et la copie modifiée devait de nouveau s’afficher correctement dans Word. Des modèles d’IA ont comparé les pages retournées sans savoir quelle application les avait enregistrées. Après notre premier comptage, nous avons ajouté un contrôle. Dans huit de ces 12 documents, la modification elle-même avait pu déplacer un élément, alors nous avons fait la même modification dans Word et comparé à nouveau. Un changement que Word produit aussi ne compte pas contre une application. Nous avons fixé cette règle avant de voir les nouveaux résultats. Un modèle d’IA, Claude Opus 5.6, a effectué cette deuxième comparaison. Il a ajouté un document au compteur d’ONLYOFFICE. Nous avons vérifié chaque page dans ONLYOFFICE 10.0.0 build 564 sur un Mac avec les cinq polices installées. Quatre originaux correspondaient à la mise en page de Word. Dans l’un des huit autres, un tableau débordait du bord droit de la page."
-    },
-    "rev:onlyoffice:method[6][0]": {
-      "h": "3a4b3f76cbc0",
-      "t": "Homebrew répertorie une nouvelle version de Word pour Mac pour chacun des 12 mois que nous avons vérifiés."
-    },
-    "rev:onlyoffice:method[7][0]": {
-      "h": "910ce01d0df0",
-      "t": "Nous avons testé Word 16.118 nous-mêmes le 23 décembre 2026 pour les citations, son panneau d’écriture IA, les colonnes de texte et le rechercher-remplacer. Le 24 décembre, nous avons cherché le choix des pages dans les fenêtres d’impression de Word, ONLYOFFICE 10.0.0 et GenOffice Docs 0.15.259, sans imprimer. Dans Chrome, WordCraft a imprimé les pages 2 et 3 en PDF. Une build signée d’Agent-Native a ouvert le PDF de WordCraft dans Preview, mais nous n’avons pas vérifié l’impression des pages sélectionnées depuis là. Word Desktop n’a pas de version Linux chez Microsoft, donc Runs on Linux compte comme zéro pour Word et laisse sa lettre Features inchangée."
     },
     "rev:onlyoffice:compat.heading": {
       "h": "c6fc9a768e38",
       "t": "Puis-je renvoyer mes modifications dans Word ?"
     },
     "rev:onlyoffice:compat.body": {
-      "h": "20e3525832ca",
-      "t": "**Vérifiez les commentaires manquants et les mots collés dans les légendes.** Dans un ensemble distinct de fichiers, certains commentaires masqués ont perdu leur lien vers la page. Word risque donc de ne pas les afficher.\n\nLes modifications suivies se divisent parfois en petits segments. Le texte, les tableaux et les notes de bas de page sont restés intacts dans les fichiers publiés que nous avons enregistrés, et une personne n’a constaté aucun changement de mise en forme en modifiant un CV dans les deux applications."
+      "h": "2e6c2a76c21b",
+      "t": "**Vérifiez les légendes des images pour les mots accolés.** Les commentaires masqués peuvent perdre leur lien avec le texte et disparaître de l'affichage dans Word.\n\nLe texte principal, les tableaux et les notes de bas de page ont survécu dans nos fichiers, mais les modifications suivies ont parfois été scindées en morceaux plus petits. Un utilisateur n'a constaté aucun changement de mise en forme en modifiant un CV dans les deux applications."
     },
     "rev:onlyoffice:compat.evidence": {
       "h": "4c1395947948",
@@ -165,16 +165,16 @@
       "t": "9 sur 12 s’affichaient correctement"
     },
     "rev:onlyoffice:compat.table.row[0].c[1]": {
-      "h": "cd596b34ce4a",
-      "t": "Seuls 4 documents sur 12 s’affichaient correctement à la fois dans ONLYOFFICE et dans Word après réouverture. Un document retourné comportait des tirets dans tout le texte."
+      "h": "cf8603efbe4f",
+      "t": "**Seuls 4 sur 12 semblaient corrects dans les deux applications.** Une copie est revenue avec des traits d'union supplémentaires partout."
     },
     "rev:onlyoffice:compat.table.row[1].c[0]": {
       "h": "e18c3180e3d7",
       "t": "18 sur 22 ont conservé leur nombre de pages"
     },
     "rev:onlyoffice:compat.table.row[1].c[1]": {
-      "h": "57e57dd4e023",
-      "t": "Les quatre autres avaient chacune une page de décalage. **Les lignes peuvent toujours bouger à l’intérieur d’une page** lorsque le nombre de pages correspond."
+      "h": "5eb6283ba474",
+      "t": "**Les lignes peuvent glisser** même si le nombre de pages correspond."
     },
     "rev:onlyoffice:compat.table.row[2].c[0]": {
       "h": "731724f78369",
@@ -189,8 +189,8 @@
       "t": "Mon PDF aura-t-il les mêmes sauts de page que dans Word ?"
     },
     "rev:onlyoffice:story:word-files.body": {
-      "h": "fd12728039b7",
-      "t": "**Vérifiez les références de page même si le nombre total de pages est identique.** Dans trois documents qui n’ont gagné ou perdu qu’une page, au moins la moitié des mots se sont retrouvés sur une autre page.\n\nWordCraft a obtenu des résultats tout aussi bons pour le nombre de pages et a conservé davantage de texte près de son emplacement d’origine. Les deux ensembles de PDF ont été créés avec des outils en ligne de commande. Cette comparaison ne permet donc pas de savoir comment un éditeur web traite votre fichier.\n\nDans une comparaison distincte, l’édition serveur d’ONLYOFFICE est arrivée en tête parmi ces éditeurs. Essayez un chapitre avec des illustrations avant de vous engager dans un projet long."
+      "h": "017168d074b2",
+      "t": "**Vérifiez les renvois de pages avant de partager un PDF.** Même un écart d'une page peut placer la moitié du texte sur d'autres pages.\n\nWordCraft a aussi souvent respecté le nombre de pages et gardé davantage de texte près de sa position d'origine. Ces résultats ne couvrent que les exports PDF automatisés. Ils ne vous disent pas comment les éditeurs web traitent votre fichier.\n\nL'édition serveur d'ONLYOFFICE s'est classée première parmi ces éditeurs dans une comparaison distincte. Essayez un chapitre avec illustrations avant de vous engager sur un long projet."
     },
     "rev:onlyoffice:story:word-files.img[0].alt": {
       "h": "ca9978ea4c16",
@@ -285,8 +285,8 @@
       "t": "Peut-il gérer une thèse ou un long rapport ?"
     },
     "rev:onlyoffice:story:long-documents.body": {
-      "h": "d5ed1f0af751",
-      "t": "**Essayez un chapitre avec des citations et vos styles habituels.** Le remplacement dans tout le livre et la mise à jour de la table des matières ont fonctionné, même si certains textes ont bougé sur les pages d’un PDF de qualité économique.\n\nONLYOFFICE propose des notes de bas de page, des équations, un panneau Headings et des plugins pour Zotero et Mendeley. Une personne a eu du mal à mettre en forme des mots individuellement.\n\nSi vous préférez une bibliographie intégrée, LibreOffice Writer en propose une. Une personne y a rédigé une thèse."
+      "h": "e5a642cf8ae6",
+      "t": "**Essayez un chapitre avec citations et vos styles habituels.** Après une modification importante, actualisez la table des matières et vérifiez que chaque entrée pointe toujours vers la bonne page.\n\nONLYOFFICE liste les notes de bas de page, les équations, un panneau Titres et des plugins pour Zotero et Mendeley. Une personne a eu du mal à mettre en forme des mots isolés.\n\nSi vous préférez une bibliographie intégrée, LibreOffice Writer en inclut une. Une personne y a rédigé un mémoire de fin d'études."
     },
     "rev:onlyoffice:story:long-documents.img[0].alt": {
       "h": "94ccfba226d1",
@@ -691,6 +691,14 @@
     "rev:onlyoffice:slides[3].clip.alt": {
       "h": "732869b4b85c",
       "t": "Un horaire de ferry inventé dans l’éditeur tableur d’ONLYOFFICE. Changer les vélos restants de 6 à 10 met à jour le total de 23 à 27, puis annuler restaure les deux."
+    },
+    "rev:onlyoffice:method[8][0]": {
+      "h": "3a4b3f76cbc0",
+      "t": "Homebrew répertorie une nouvelle version de Word pour Mac pour chacun des 12 mois que nous avons vérifiés."
+    },
+    "rev:onlyoffice:method[9][0]": {
+      "h": "910ce01d0df0",
+      "t": "Nous avons testé Word 16.118 nous-mêmes le 23 décembre 2026 pour les citations, son panneau d’écriture IA, les colonnes de texte et le rechercher-remplacer. Le 24 décembre, nous avons cherché le choix des pages dans les fenêtres d’impression de Word, ONLYOFFICE 10.0.0 et GenOffice Docs 0.15.259, sans imprimer. Dans Chrome, WordCraft a imprimé les pages 2 et 3 en PDF. Une build signée d’Agent-Native a ouvert le PDF de WordCraft dans Preview, mais nous n’avons pas vérifié l’impression des pages sélectionnées depuis là. Word Desktop n’a pas de version Linux chez Microsoft, donc Runs on Linux compte comme zéro pour Word et laisse sa lettre Features inchangée."
     }
   }
 }

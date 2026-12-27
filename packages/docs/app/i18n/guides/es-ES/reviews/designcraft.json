@@ -97,12 +97,12 @@
       "t": "Portada de una revista de ejemplo en DesignCraft. Al abrir el panel Páginas, se muestra un artículo a doble página y luego se vuelve a la portada."
     },
     "rev:designcraft:perf": {
-      "h": "4d4e7318c253",
-      "t": "**DesignCraft ahorra más tiempo al enviar pruebas.** Pudimos exportar un PDF nuevo de todo el libro en unos 2.5 segundos, frente a casi 15 segundos en InDesign.\n\nDesignCraft también abrió el archivo IDML más rápido. La diferencia fue menor para las correcciones pequeñas: ambas apps tardaron alrededor de un segundo en sustituir una palabra en todo el libro."
+      "h": "0629665e660a",
+      "t": "**DesignCraft ahorra más tiempo cuando envías pruebas.** Exportar un PDF de un libro entero se sintió aproximadamente seis veces más rápido que en InDesign.\n\nDesignCraft también abrió un libro largo notablemente más rápido, mientras que una búsqueda y sustitución en todo el libro se sintió rápida en ambos."
     },
     "rev:designcraft:method[0][0]": {
-      "h": "54203e1ae415",
-      "t": "Usamos DesignCraft 0.22.0 para la web, la versión disponible aquí. Comprobamos la importación de .indd y PDF/X con la herramienta independiente de línea de comandos 0.23.0."
+      "h": "334dc1d7d2fa",
+      "t": "Usamos DesignCraft 0.22.0 para la web, la versión disponible aquí. Comprobamos la importación de .indd y PDF/X con la herramienta de línea de comandos separada 0.23.0. Los cuatro archivos .indd se abrieron allí, pero cada uno perdió texto: sin las fuentes originales, el texto ya no cabía en 24 lugares en un folleto, y ni siquiera con las fuentes e imágenes originales, tres marcos cortaban el texto en un folleto de 28 páginas."
     },
     "rev:designcraft:method[1][0]": {
       "h": "9a54990ef9e8",
@@ -117,8 +117,8 @@
       "t": "¿Se puede devolver a InDesign un trabajo de DesignCraft?"
     },
     "rev:designcraft:compat.body": {
-      "h": "d5ac6b808d6c",
-      "t": "**Puedes enviar una copia editable, pero no guardar un archivo .indd de InDesign.** DesignCraft exporta IDML, que InDesign puede abrir.\n\nSi la maquetación debe coincidir exactamente, sigue editando en InDesign. Aunque los valores de color eran los mismos, tres maquetaciones volvieron con colores distintos."
+      "h": "298c21f2cac9",
+      "t": "**Puedes enviar una copia editable, pero no puedes guardar un archivo .indd de InDesign.** DesignCraft exporta IDML, que InDesign puede abrir.\n\nSi el diseño tiene que coincidir exactamente, sigue editando en InDesign. Los colores pueden desplazarse al volver, aunque los valores de color sigan siendo los mismos."
     },
     "rev:designcraft:compat.evidence": {
       "h": "c42683ae1a25",
@@ -145,8 +145,8 @@
       "t": "Se aprobaron 5 de 16"
     },
     "rev:designcraft:compat.table.row[0].c[1]": {
-      "h": "676290aa33c1",
-      "t": "Los colores cambiaron, el texto se dividió en líneas distintas y **dos diseños perdieron su primera página**. Un archivo hizo que InDesign se bloqueara cada vez que lo abrimos."
+      "h": "85d422b015cb",
+      "t": "Los colores se desplazaron, los saltos de línea se movieron, **dos diseños perdieron su primera página**, y un archivo exportado hizo que InDesign se cerrara al abrirlo."
     },
     "rev:designcraft:compat.table.row[1].c[0]": {
       "h": "0855ed41239f",
@@ -181,12 +181,12 @@
       "t": "¿Puedo reutilizar un diseño antiguo de InDesign?"
     },
     "rev:designcraft:story:open-indd.b[0].t[0]": {
-      "h": "61832dc67b2e",
-      "t": "**Prepárese para reparar texto que falte.** Los cuatro archivos .indd se abrieron en la herramienta de importación independiente de DesignCraft, pero todos perdieron algo de texto."
+      "h": "c557f8e3788c",
+      "t": "**Espera tener que reparar texto ausente.** La herramienta de importación separada de DesignCraft puede abrir archivos .indd, pero todos los que probamos perdieron texto."
     },
     "rev:designcraft:story:open-indd.b[1].t[0]": {
-      "h": "c44eb3e9ccb7",
-      "t": "Sin las fuentes originales, el texto dejó de caber en 24 sitios de un folleto. Incluso con las fuentes y las imágenes correctas, tres marcos cortaban texto en un folleto de 28 páginas."
+      "h": "bca7b9802a8e",
+      "t": "Las fuentes ausentes causan un desbordamiento de texto generalizado, y los marcos aún pueden cortar el texto aunque las fuentes e imágenes originales estén instaladas."
     },
     "rev:designcraft:story:open-indd.b[2].t[0]": {
       "h": "fc7d9cac4066",

@@ -1,3 +1,4 @@
+import { immichLandscapes } from "../clips";
 import type { AlternativesGuide } from "../types";
 import { works } from "../works";
 
@@ -210,7 +211,7 @@ export const googlePhotosAlternatives: AlternativesGuide = {
     },
     immich: {
       intro:
-        "The full version from immich.app offers **phone backup, face search and shared albums on your own server**. The Agent-Native edition works on one Intel or AMD Linux computer with Docker and has no face groups, map or search by description.",
+        "The full version from immich.app offers **phone backup, face search and shared albums on your own server**. The Agent-Native edition works on one Intel or AMD Linux computer with Docker and has no face groups, map or search by description. Finding a photo by hand means browsing: open the Landscapes album, open a photo, step through the album, then return to the grid.",
       slides: [
         {
           src: "/store-preview/apps/immich.webp?v=fa76fa589052",
@@ -232,6 +233,7 @@ export const googlePhotosAlternatives: AlternativesGuide = {
         },
       ],
       review: {
+        clip: immichLandscapes,
         intro:
           "Immich gives you Google Photos’ comforts on a drive you control, but **you become the person who keeps the server running.**",
         good: [

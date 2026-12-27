@@ -69,8 +69,8 @@
       "t": "**沒接案時仍得繼續付費。** Adobe 美國個人方案每月 $22.99，需承諾訂閱一年，並按月付款。"
     },
     "alt:premiere-pro:orig.rev.bad[1]": {
-      "h": "f6e8afa24892",
-      "t": "**就連 Premiere 自己匯出的檔案也會遺失編輯內容。** 重新開啟 Premiere 自己匯出的 OpenTimelineIO 和 AAF 檔案時，色彩調整消失了，因此請保留原始專案。"
+      "h": "32dac2cfb9a6",
+      "t": "**連 Premiere 自己的匯出都會遺失作品。** 顏色調整可能會從它的 OpenTimelineIO 和 AAF 檔案中消失，因此請保留原始專案。"
     },
     "alt:premiere-pro:orig.rev.q[0].text": {
       "h": "7e895d32b4ab",
@@ -213,8 +213,8 @@
       "t": "把 Kdenlive 剪輯專案傳給 FilmCraft 時，標題可以保留嗎？"
     },
     "alt:premiere-pro:app:kdenlive.rev.qa[0].a": {
-      "h": "f46391fdb6c7",
-      "t": "**請預留時間重做。** FilmCraft 保留了 Kdenlive 匯出的 OpenTimelineIO 檔案中的剪接和音樂，但標題不見了。"
+      "h": "1aaad0a88c89",
+      "t": "**請打算重新組裝它們。** 剪接和音樂到達時可能沒有標題，所以也要附上一支成品影片。"
     },
     "alt:premiere-pro:app:kdenlive.rev.qa[0].sources[0]": {
       "h": "81deb1a70197",
@@ -285,8 +285,8 @@
       "t": "FilmCraft **是三款中用起來最像 Premiere 的**，不過開發者仍稱它為 alpha 版。"
     },
     "alt:premiere-pro:app:filmcraft.rev.good[0]": {
-      "h": "6e56ea59436b",
-      "t": "**沿著時間軸拖曳，畫面就會跟著移動。**在 Mac 應用程式中，跳到另一個時間點不到十分之一秒。我們尚未計時網頁版「Get」安裝所需的時間。"
+      "h": "4b9ff5bd88dc",
+      "t": "**沿著時間軸拖曳，畫面就跟著走。** 在 Mac 應用程式中，你幾乎不用等下一張畫面。我們還沒有為 Get 所安裝的網頁版計時。"
     },
     "alt:premiere-pro:app:filmcraft.rev.good[1]": {
       "h": "e5604bd93f7a",
@@ -297,8 +297,8 @@
       "t": "**可以在旁白下方播放音樂。**混音器會在播放時記錄推桿調整，之後可再修改。我們尚未錄製混音。"
     },
     "alt:premiere-pro:app:filmcraft.rev.bad[0]": {
-      "h": "78d9cedcc34b",
-      "t": "**接手剪輯前，請先檢查片段。**FilmCraft 開啟了我們從 Premiere 匯出的時間軸，但找不到其中任何一個專案的素材。"
+      "h": "27a5b370e62f",
+      "t": "**接手一個 Premiere 編輯作品，意味著要更換它的畫面。** 匯出的時間軸可以開啟，但我們的每段片段都遺失了，你必須手動放回它們。"
     },
     "alt:premiere-pro:app:filmcraft.rev.bad[1]": {
       "h": "a13362c0c748",
@@ -449,8 +449,8 @@
       "t": "我可以把 Premiere 序列移到 Shotcut 嗎？"
     },
     "alt:premiere-pro:app:shotcut.rev.qa[0].a": {
-      "h": "8338b4319e76",
-      "t": "**不行。** Shotcut 沒有 Premiere 專案匯入工具，我們試過的專案也都無法開啟。\n\n您可以修剪匯出的影片，但不會有分開的軌道。"
+      "h": "40093bb2eb36",
+      "t": "**不行。** Shotcut 沒有 Premiere 專案的匯入器。\n\n你可以修剪一支匯出的影片，但不會有分開的音軌。"
     },
     "alt:premiere-pro:app:shotcut.rev.qa[0].sources[0]": {
       "h": "277a9a0369ec",
@@ -489,8 +489,8 @@
       "t": "你的 Premiere 專案能開啟嗎？"
     },
     "alt:premiere-pro:compat.body": {
-      "h": "b0bf1c8ff9d1",
-      "t": "**這裡介紹的免費編輯器都無法接手尚未完成的 Premiere 編輯專案。**Kdenlive 和 FilmCraft 可透過匯出的時間軸延續部分工作，Shotcut 則是從完成的影片開始編輯。\n\nFilmCraft 的標題也不太可靠。它將自己的編輯內容存成 XML 或 AAF 再重新開啟時，有一個標題消失了；AAF 也會遺失速度變更、縮放和色彩調整。"
+      "h": "2ec94d1b7dc5",
+      "t": "**這裡的免費編輯器沒有一款能直接接手進行中的 Premiere 編輯作品。** Kdenlive 和 FilmCraft 能透過匯出的時間軸帶你走一部分的路，Shotcut 則從一支成品影片開始。\n\n凡是從 FilmCraft 寄出的東西，也請保留一支成品影片。它的 XML 和 AAF 檔案可能會遺失標題，AAF 還可能遺失速度變更、縮放和顏色。\n\n如果版面必須完全相符，請繼續在 InDesign 中編輯。即使顏色值相同，傳回來時顏色也可能偏掉。"
     },
     "alt:premiere-pro:compat.evidence": {
       "h": "9dea34fb3229",
@@ -499,10 +499,6 @@
     "alt:premiere-pro:compat.table.takeaway": {
       "h": "c05099ccf46d",
       "t": "移轉尚未完成的剪輯前，請先保存原始媒體和參考影片。"
-    },
-    "alt:premiere-pro:compat.table.caption": {
-      "h": "c86e34aa854d",
-      "t": "這 12 個時間軸是我們自行製作的，因此不計入 FilmCraft 或 Kdenlive 的相容性評分。"
     },
     "alt:premiere-pro:compat.table.col[0]": {
       "h": "3b102762240a",
@@ -525,8 +521,8 @@
       "t": "0 / 12 項保留完整"
     },
     "alt:premiere-pro:compat.table.row[0].c[2]": {
-      "h": "46924ac6c67c",
-      "t": "有九個序列出現**標題不見、淡化效果不見**，或畫面尺寸或位置錯誤。其餘三個回到 Premiere 時，畫面都變小了。"
+      "h": "318a6f52b3ca",
+      "t": "請預期需要修復。**一個標題或淡化可能會遺失**，畫面也可能會變成錯誤的大小，有時候要等到編輯作品傳回 Premiere 才看得出來。"
     },
     "alt:premiere-pro:compat.table.row[1].c[0]": {
       "h": "74e8477e28e0",
@@ -537,8 +533,8 @@
       "t": "0 / 12 項保留完整"
     },
     "alt:premiere-pro:compat.table.row[1].c[2]": {
-      "h": "a6715a8691a7",
-      "t": "FilmCraft 能開啟匯出的時間軸，但**無法連結素材**。"
+      "h": "fada77b0a733",
+      "t": "剪接點會到達，但**我們的每一格畫面都遺失了**。請打算手動更換它們。"
     },
     "alt:premiere-pro:compat.table.row[2].c[0]": {
       "h": "4beec00edd4a",
@@ -645,8 +641,8 @@
       "t": "**如果客戶需要可編輯的專案檔，或您仍會在 After Effects 修改圖像，請保留 Premiere Pro。**如果要換用其他應用程式，請在不同專案之間轉換，別在客戶修改到一半時更換。\n\n**如果要製作新的訪談或紀錄片，並由您親自完成，請選 Kdenlive。**您可以並排使用色輪和示波器調色，但請預留時間設定語音辨識。\n\n**如果您熟悉 Premiere 的版面配置，並製作短片，可以試試 FilmCraft。**在交付期限前，請先用自己的素材完成一次完整匯出並檢查結果。\n\n**如果要用混合素材剪輯簡單影片，請選 Shotcut。**請預計交付完成的影片，因為它的剪輯清單內容太少，不適合交接。"
     },
     "cmp:premiere-pro:method": {
-      "h": "7b357fdb6fbe",
-      "t": "我們在 Mac 上用 Premiere Pro 27.0.1、Kdenlive 26.12、獨立版 FilmCraft 0.21.1 Mac app 和 Shotcut 26.11.15，開啟相同的腳本建立剪輯。圖片使用影片本身的字幕，FilmCraft 的影片和圖片則顯示 Mac app。\n\n重設為 None 的字幕設定是在 Mac app 中。我們只在 Linux 上測試 Shotcut 開啟 Premiere 專案，而它沒有匯入工具。\n\n我們測試了 Premiere 的語音轉錄、SRT 檔案、色彩控制、關鍵影格和單影格遮罩，也測試了 Kdenlive 的色彩控制，以及獨立版 FilmCraft Mac app 的 SRT 編輯和匯出功能。Get 會安裝 FilmCraft 0.21.1 的網頁版。\n\n我們在 Mac 上的桌面 app 外，以 Chrome 執行它。FilmCraft 的 Compatibility 評分涵蓋原生 Premiere 專案。\n\n我們在網頁版 0.21.1 中檢查匯入工具，並在 macOS 26.6.2 上測試三個公開的 .prproj 檔案。這個格式不受支援，三個檔案都在任何片段出現前遭 app 拒絕。\n\nKdenlive 的評分也涵蓋原生 Premiere 專案。Kdenlive 26.12.0 在 macOS 26.6.2 上也拒絕了同類型檔案：三個供檔案轉換器使用而公開的專案，搭配我們自己的替代素材。\n\nKdenlive 專案和影片都能正常開啟。以下的時間軸轉移結果不計入 Compatibility。\n\n我們用公開影片片段規劃了 20 條不同的時間軸，並以腳本建立。按照事先設定的順序，我們從 Premiere Pro 匯出時間軸，並測試前 12 條。\n\nFilmCraft 和 Kdenlive 都使用相同的 12 條。這些不是從別人那裡下載的專案。\n\n這 12 條在 FilmCraft 網頁版中都無法正確開啟：時間軸能開啟，但片段仍顯示為遺失，即使我們使用 FilmCraft 的 Locate 指令尋找片段也一樣。您可以逐一手動替換遺失的鏡頭。\n\nFilmCraft 有兩個相關指令。其中一個專案的第三個鏡頭使用 From Bin 時，會從片段開頭開始，而不是從 16 秒處開始；我們在 app 中設定每個位置後，使用 Match Frame 則四個鏡頭都正確。對 Kdenlive，我們在每條時間軸開啟後，立即和 Premiere 的畫面比較。\n\n其中九條一開啟就看起來不對，因此判定失敗，也沒有再用 Premiere 開啟。其餘專案中，我們在 Mac 上的 Kdenlive 視窗移動一個剪接點、匯出時間軸，再用 Premiere 開啟。\n\n只要能看出其他變化，就判定失敗。只有在檔案內才能找到的差異不計入。\n\n我們用 AI 模型比較畫面，並將 Kdenlive 的三個檔案帶回 Premiere。\n\nKdenlive 檔案中的片段位置無法使用，即使是在建立檔案的 Mac 上也一樣，因此我們必須重新指定片段位置。這不計為失敗。\n\n這項測試使用 Kdenlive 26.12.0 搭配我們的 12 條時間軸，進行 OpenTimelineIO 匯入和匯出。從 Premiere 匯出的 12 條時間軸，經過 Kdenlive 小幅編輯後，沒有一條能正確返回。\n\nKdenlive 開啟時，其中九條看起來就不對。五條缺少標題，三條顯示較小的畫面且尺寸或位置錯誤，一條缺少淡化效果。\n\n其餘三條在 Kdenlive 中看起來正確，鏡頭、時間和我們的小幅編輯都正確返回。但回到 Premiere 後，鏡頭比 Premiere 原版本小：兩條時間軸中的所有鏡頭都變小，第三條則有部分鏡頭變小。\n\n我們檢查了重新指定片段位置是否造成這種情況，結果並非如此：從一開始就找到片段時，畫面完全相同。\n\nFilmCraft 的時間軸交換功能得了半分。在 Mac 上的腳本測試中，我們匯入自己製作的八秒 OpenTimelineIO 檔案。\n\nFilmCraft 保留了四秒處的剪接點，但無法連結兩個片段，即使我們先載入片段也一樣。本次測試未測試往返 Premiere 的流程。\n\n這半分而非一整分，讓 FilmCraft 在此處的 Features 評分從 B 降到 C。FilmCraft 可以匯入 SRT 字幕，並另存為 SRT 檔案。\n\n在網頁版中，匯出的 MP4 和 MOV 都保留了字幕和聲音。我們透過選單和說明文件檢查其他功能。\n\n在 FilmCraft 和 Shotcut 中，我們看了示波器，也閱讀了色輪的相關說明。\n\nPremiere 匯入了腳本製作的 XML 檔案，也能重新開啟自己匯出的 AAF 和 OpenTimelineIO 檔案。我們使用 FilmCraft 的命令列工具，開啟一部從 Kdenlive 以 OpenTimelineIO 匯出的短片。\n\n工具回報有標題遺失，並將三個無法辨識的轉場視為交叉淡化。Kdenlive 沒有將色彩調整寫入檔案。\n\n另外，我們使用同一個工具，將一個 FilmCraft 剪輯匯出為 XML 和 AAF，並重新開啟兩個檔案。Premiere Pro 是自家格式的參考標準，因此我們沒有另外測試。\n\n這在 Overall 中可得滿分。\n\nDevelopment 計算發布以來有公開版本的完整月份占比，最多回溯 12 個月。FilmCraft 目前只有一個完整月份的紀錄。\n\n我們無法確認 Premiere Pro 的完整發布歷程。Kdenlive 沒有程式碼變更圖表，因為我們在 GitHub 上看到的公開版本是鏡像。"
+      "h": "913b7d206381",
+      "t": "我們在一台 Mac 上，於 Premiere Pro 27.0.1、Kdenlive 26.12、獨立的 FilmCraft 0.21.1 Mac 應用程式和 Shotcut 26.11.15 中開啟了相同的指令碼建立編輯作品。圖片使用影片本身的字幕，FilmCraft 的片段和圖片顯示的是 Mac 應用程式。\n\n那個重置回「無」的字幕設定是在 Mac 應用程式中。我們只在 Linux 上嘗試在 Shotcut 中開啟 Premiere 專案，它沒有這類專案的匯入器。\n\n我們嘗試了 Premiere 中的語音轉錄、SRT 檔案、顏色控制和關鍵幀，以及單幀遮罩；Kdenlive 中的顏色控制；以及獨立 FilmCraft Mac 應用程式中的 SRT 編輯和匯出。Get 安裝的是 FilmCraft 0.21.1 的網頁版。\n\n我們在 Mac 的 Chrome 中，在桌面應用程式之外執行它。FilmCraft 的相容性評級涵蓋原生 Premiere 專案。\n\n我們查核了網頁版 0.21.1 的匯入器，並在 macOS 26.6.2 上嘗試了三個公開的 .prproj 檔案。該格式不受支援，應用程式在任何片段出現之前就拒絕了全部三個檔案。\n\nKdenlive 的評級同樣涵蓋原生 Premiere 專案。Kdenlive 26.12.0 在 macOS 26.6.2 上拒絕了同類檔案：三個為檔案轉換器公開的專案，畫面是我們自己的替代素材。\n\n一個 Kdenlive 專案和一支影片都能正常開啟。下面的時間軸傳遞不計入相容性。\n\n我們使用公開的影片片段規劃了 20 條不同的時間軸，並用指令碼建立它們。我們預先訂好順序，從 Premiere Pro 匯出時間軸，並測試前 12 條。\n\nFilmCraft 和 Kdenlive 得到相同的這 12 條。它們不是從別人那裡下載的專案。\n\nFilmCraft 的網頁版沒有一條正確開啟這 12 條中的任何一條：時間軸打開了，但片段一直遺失，即使我們用了 FilmCraft 的定位命令去尋找它們也一樣。你可以逐一手動更換遺失的畫面。\n\nFilmCraft 有兩個做這件事的命令，其中「自媒體櫃」讓一個專案的第三格畫面從片段開頭開始，而不是從 16 秒處開始；「符合影格」在我們逐一在應用程式中設定每個位置之後，四格畫面全部正確。Kdenlive 方面，我們在每條時間軸一開啟時就將它與 Premiere 的畫面比較。\n\n其中九條已經看起來不對，因此失敗，我們沒有再把它們拿到 Premiere 中開啟。其餘的時間軸，我們在一台 Mac 上 Kdenlive 的視窗中移動了一個剪接點，匯出時間軸，並再次在 Premiere 中開啟。\n\n如果我們在那裡看到任何其他變化，就算失敗。只能在檔案內部找到的差異不予計算。\n\n畫面由 AI 模型比較。我們把 Kdenlive 的三個檔案帶回 Premiere。\n\nKdenlive 檔案中的片段位置無法運作，即使在製作它們的那台 Mac 上也一樣，因此我們必須重新指向 Premiere 到那些片段。我們沒有把這算作失敗。\n\n這是我們用 12 條時間軸在 Kdenlive 26.12.0 中進行的 OpenTimelineIO 匯入和匯出。我們從 Premiere 匯出的 12 條時間軸，沒有一條在 Kdenlive 中小幅編輯後正確傳回。\n\n九條在 Kdenlive 開啟時就已經看起來不對。其中五條遺失了標題，三條以錯誤的大小或位置顯示較小的畫面，一條遺失了一個淡化。\n\n另外三條在 Kdenlive 中看起來正確，它們的畫面、時間和我們的小幅編輯都正確傳回。但回到 Premiere 後，它們的畫面比 Premiere 自己的版本小：兩條時間軸全部畫面都如此，第三條則是部分畫面如此。\n\n我們查核了這是否由指向 Premiere 到片段所造成。並非如此：從一開始就找到片段時，畫面完全相同。\n\n我們給了 FilmCraft 在時間軸交換方面半分。在我們於一台 Mac 上進行的指令碼查核中，我們匯入了一個自己製作的八秒 OpenTimelineIO 檔案。\n\nFilmCraft 保留了四秒處的剪接點，卻無法連結那兩段片段，即使我們先載入它們也一樣。我們在這次查核中沒有測試來回傳遞到 Premiere。\n\n這個半分而非滿分，讓 FilmCraft 在這裡的功能評級從 B 降到 C。FilmCraft 可以匯入 SRT 字幕，並將它們存成獨立的 SRT 檔案。\n\n在網頁版中，匯出的 MP4 和 MOV 同時保留了字幕和聲音。其他功能我們在選單和文件中查核。\n\n在 FilmCraft 和 Shotcut 中，我們看到了示波器，並閱讀了關於色輪的說明。\n\nPremiere 匯入了一個指令碼製作的 XML 檔案，並重新開啟了它自己的 AAF 和 OpenTimelineIO 匯出。我們用 FilmCraft 的命令列工具開啟了一支從 Kdenlive 以 OpenTimelineIO 匯出的短片。\n\n它回報標題遺失，並將三個無法辨識的轉場當成交叉淡化。Kdenlive 已經把顏色調整排除在檔案之外。\n\n另外，我們用同一個工具將一個 FilmCraft 編輯作品匯出為 XML 和 AAF，並重新開啟兩個檔案。標題在兩者中都遺失了，AAF 還遺失了速度變更、縮放和顏色調整。Premiere Pro 是其自身格式的參考基準，因此我們沒有另外測試它。\n\n在整體評分中它計為滿分。\n\n開發方面，計算的是自推出以來，每個有公開發行版本的完整月份所占的比例，最多計算最近 12 個月。FilmCraft 有一個完整月份的紀錄。\n\n我們無法驗證 Premiere Pro 完整的發行歷史。Kdenlive 沒有程式碼變更圖表，因為我們在 GitHub 上閱讀的公開副本是鏡像。"
     },
     "cmp:premiere-pro:row:multicam.note": {
       "h": "798784fe5ecd",
@@ -947,6 +943,34 @@
     "cmp:premiere-pro:speed[Shotcut]": {
       "h": "50b9061410ab",
       "t": "Shotcut 的速度評級來自我們與 CapCut 的測試。Premiere Pro 未包含在該測試中。Shotcut 的開啟時間包含其 “Opening” 訊息，該訊息在專案出現後還會停留數秒。若沒有那個訊息，Shotcut 的分數會是 45.1，而不是 23.9，仍然是 D。"
+    },
+    "cmp:premiere-pro:trial.scope": {
+      "h": "eeb2145dde0d",
+      "t": "Premiere Pro 跑了五輪，另外三款編輯器各跑三輪。評級採用中間時間。"
+    },
+    "cmp:premiere-pro:trial.method": {
+      "h": "f02f551d60e1",
+      "t": "2026 年 12 月 27 日，我們在同一台 Mac 上用相同的片段為四款編輯器計時。沒有看到任何時間的 AI 模型檢查了每一步在哪裡結束。Premiere Pro 的第四輪在最後一個計時步驟之後停止，我們保留了這一輪的時間。Premiere Pro 開啟專案時，有兩輪用了約 1.5 秒，另外三輪用了約 6 秒。如果只算前三輪，它的評級是 C（62.0）。"
+    },
+    "cmp:premiere-pro:trial.gn[Premiere Pro]": {
+      "h": "978d6075de3c",
+      "t": "專案開啟約五秒後，Premiere Pro 的「Progress Dashboard」圖示會再變化一次。我們沒有計入這第二次變化。如果計入，Premiere Pro 會得 D（38.1）。"
+    },
+    "cmp:premiere-pro:trial.gn[Kdenlive]": {
+      "h": "e47f44791987",
+      "t": "Kdenlive 的開啟和匯入時間包含它自己的小訊息，這些訊息在全部載入完成後才消失。去掉這些訊息，Kdenlive 會得 D（30.1）。"
+    },
+    "cmp:premiere-pro:speed[Premiere Pro]": {
+      "h": "0a671a6c3c2e",
+      "t": "Premiere Pro 的速度評級來自與 FilmCraft、Kdenlive 和 Shotcut 一起進行的另一項測試。專案開啟約五秒後，Premiere Pro 的「Progress Dashboard」圖示會再變化一次。我們沒有計入這第二次變化。如果計入，Premiere Pro 會得 D（38.1）。"
+    },
+    "cmp:premiere-pro:trial.summary": {
+      "h": "9812225ab8f5",
+      "t": "2026 年 12 月 27 日，我們在同一台 Mac 上用相同的片段為四款編輯器計時。沒有看到任何時間的 AI 模型檢查了每一步在哪裡結束。Premiere Pro 的第四輪在最後一個計時步驟之後停止，我們保留了這一輪的時間。Premiere Pro 跑了五輪，另外三款編輯器各跑三輪。評級採用中間時間。Premiere Pro 開啟專案時，有兩輪用了約 1.5 秒，另外三輪用了約 6 秒。如果只算前三輪，它的評級是 C（62.0）。專案開啟約五秒後，Premiere Pro 的「Progress Dashboard」圖示會再變化一次。我們沒有計入這第二次變化。如果計入，Premiere Pro 會得 D（38.1）。Kdenlive 的開啟和匯入時間包含它自己的小訊息，這些訊息在全部載入完成後才消失。去掉這些訊息，Kdenlive 會得 D（30.1）。"
+    },
+    "cmp:premiere-pro:trial.gn[FilmCraft]": {
+      "h": "7beb122bac78",
+      "t": "我們計時的是 FilmCraft 的 Mac 應用程式，而不是 Get 所安裝的網頁版。"
     }
   }
 }

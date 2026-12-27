@@ -81,8 +81,8 @@
       "t": "Bloques conectados y un azulejo verde esmaltado sobre un cubo redondeado en MaterialCraft para Mac"
     },
     "rev:materialcraft:perf": {
-      "h": "7fcaee5a7976",
-      "t": "**Material Maker facilita ajustar una textura al detalle** con un cambio cada vez. Un ajuste de Levels tardó una fracción de segundo en Material Maker y casi nueve segundos en MaterialCraft.\n\nMaterial Maker también abrió el proyecto y exportó sus texturas antes. Cronometramos un material y no pudimos incluir Designer porque requería iniciar sesión con Adobe."
+      "h": "8efadeb4a751",
+      "t": "**Material Maker se siente mucho más ágil al ajustar un material** un cambio cada vez. Ajustar los niveles allí actualiza casi al instante, mientras que MaterialCraft puede pausarse durante casi nueve segundos.\n\nMaterial Maker también abre proyectos y exporta texturas terminadas más rápido. Substance 3D Designer no se incluye aquí, y los resultados pueden diferir en otros grafos."
     },
     "rev:materialcraft:method[0][0]": {
       "h": "1692883ed0a6",
@@ -177,12 +177,12 @@
       "t": "Qué puedes esperar"
     },
     "rev:materialcraft:compat.table.row[0].c[0]": {
-      "h": "a645794e7947",
-      "t": "7 de 12 conservaron nuestro cambio; 4 se veían bien"
+      "h": "ee47f39c9b20",
+      "t": "7 de 12 conservaron las ediciones, 4 se veían bien"
     },
     "rev:materialcraft:compat.table.row[0].c[1]": {
-      "h": "1f867fed6d61",
-      "t": "Las 12 se abrieron en MaterialCraft, pero **cinco perdieron nuestra edición al volver**. Esas cinco eran metales creados a partir de los mismos bloques. Siete volvieron a Designer sin necesidad de repararlas, y los dos lectores de IA coincidieron en que cuatro de esas siete tenían buen aspecto."
+      "h": "e6911fc0f6d9",
+      "t": "Los 12 proyectos se abrieron, pero **cinco perdieron ediciones y conexiones de bloques al volver a Designer**. Siete volvieron intactos, y cuatro coincidieron con el aspecto original."
     },
     "rev:materialcraft:compat.table.row[1].c[0]": {
       "h": "8a160fdb8a84",
@@ -333,8 +333,8 @@
       "t": "MaterialCraft usa una fuente guardada con el proyecto, pero no tiene ningún comando para añadir fuentes. Si falta la fuente, normalmente la sustituye por Liberation Mono sin avisar."
     },
     "rev:materialcraft:note:sbs-projects": {
-      "h": "d6fa6ced90fe",
-      "t": "Trabaje con una copia. Los 12 proyectos se abrieron en MaterialCraft, pero solo siete conservaron nuestra edición en Designer sin necesidad de repararlos. Los dos lectores de IA coincidieron en que cuatro de esas siete tenían buen aspecto."
+      "h": "4f118f5c28d6",
+      "t": "Trabaja en una copia. Los 12 proyectos se abrieron, 7 volvieron a Designer con las ediciones intactas y 4 coincidieron con el aspecto original."
     },
     "rev:materialcraft:note:adjust-in-painter": {
       "h": "673d0ac308d7",

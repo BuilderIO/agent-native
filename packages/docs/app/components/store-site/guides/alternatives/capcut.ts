@@ -157,7 +157,7 @@ export const capcutAlternatives: AlternativesGuide = {
         intro:
           "Concat suits **captioned shorts you make on a computer**. You can correct the words beside the picture and save them as a separate subtitle file.",
         good: [
-          "**Speed up speech without retiming every caption.** When we sped up a narration in Concat, its captions moved along with it.",
+          "**Speed up speech without retiming every caption.** Speeding up narration in Concat can carry its captions along with it.",
           "**Keep the whole shot in a vertical frame.** You can blur the empty space behind a wide clip. If the subject is in the middle, you can fill the frame and crop the edges instead.",
         ],
         bad: [
@@ -285,7 +285,7 @@ export const capcutAlternatives: AlternativesGuide = {
           },
           {
             q: "Can I hand a rough cut to someone using FilmCraft?",
-            a: "**Yes, a rough cut, but not its titles or color.** FilmCraft opened one short film from Kdenlive with its cuts and media links intact.\n\nThree transitions became crossfades, the titles were empty and the color adjustments were missing, so send a reference video too.",
+            a: "**Yes, a rough cut, but not its titles or color.** Cuts and media links came across in the short Kdenlive timeline we tried.\n\nTransitions can turn into crossfades while titles and color adjustments go missing, so send a reference video too.",
             sources: [
               [
                 "Kdenlive’s timeline formats",
@@ -416,7 +416,7 @@ export const capcutAlternatives: AlternativesGuide = {
         bad: [
           "**Check any rough cut you import.** FilmCraft couldn’t find the footage in any timeline we exported from Premiere. A Kdenlive timeline did open with its clips in place, but check titles and transitions before you continue.",
           "**Bring a caption file or type the words.** Automatic transcription is switched off in FilmCraft.",
-          "**Keep a copy of your titles.** We saved an edit from FilmCraft as XML and AAF. When we reopened both files there, the title was missing.",
+          "**Keep a copy of your titles.** Exporting an edit from FilmCraft as XML or AAF dropped our title when reopened.",
         ],
         quotes: [
           {
@@ -480,9 +480,9 @@ export const capcutAlternatives: AlternativesGuide = {
         {
           app: "Concat",
           cells: [
-            { status: "partial", text: "Opened our one project" },
+            { status: "partial", text: "Opened all four of our projects" },
             { status: "verified", text: "Imports and retimes" },
-            "Choose Open project and select the project folder itself. Our simple project opened with its clips in order. **Effects, filters, transitions, stickers, keyframes and masks are left out**, and we found no way to send the editable timeline back to CapCut.",
+            "Choose Open project and select the project folder itself. A simple cut can open with its clips in order. **Effects, filters, transitions, stickers, keyframes and masks are left out**, and we found no way to send the editable timeline back to CapCut.",
           ],
         },
         {
@@ -490,7 +490,7 @@ export const capcutAlternatives: AlternativesGuide = {
           cells: [
             { status: "missing", text: "Can’t open the project" },
             { status: "verified", text: "SRT import documented" },
-            "Kdenlive put the project file in the bin as a clip with no duration. The timeline stayed empty.",
+            "Kdenlive can’t import CapCut projects as timelines, so plan to rebuild from your source clips.",
           ],
         },
         {
@@ -506,12 +506,12 @@ export const capcutAlternatives: AlternativesGuide = {
           cells: [
             { status: "missing", text: "Can’t open it on the web" },
             { status: "verified", text: "Imports and saves SRT" },
-            "FilmCraft rejected the project file as an unknown format. You can still bring captions over as SRT.",
+            "FilmCraft doesn’t open CapCut project files, though you can still bring captions over as SRT.",
           ],
         },
       ],
       caption:
-        "Only one project we tried came from CapCut, an 18-second edit. We couldn’t find 10 published projects with their original media, so this import has no grade. We didn’t test encrypted projects.",
+        "Concat kept both cuts in each of our four simple CapCut projects. It warned about missing audio in the three we made without audio tracks. We couldn’t find 10 published projects with their original media, so this import has no grade. We didn’t test encrypted projects.",
     },
     body: "Save your subtitles separately. In CapCut on a computer, choose SRT at export if it’s offered for your automatic captions.\n\nKeep any files you imported, too. **Text overlays and some imported captions can be left out.**\n\nCheck the license before reusing music from CapCut. Keep your original clips and export a reference video, so you can compare the rebuilt edit.",
     evidence: {

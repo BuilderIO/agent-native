@@ -105,8 +105,8 @@
       "t": "Earth from Above 資料夾的 Ignore Patterns，/Archive 和 *.tmp 分別列在不同的行"
     },
     "rev:syncthing:perf": {
-      "h": "29ef619ed14d",
-      "t": "Syncthing 約 12 秒就將 400 個小檔案同步到第二個資料夾，Nextcloud 則花了 44 秒。新增一個 1 GiB 檔案，Syncthing 約花 16 秒，Nextcloud 則花了 42 秒。\n\n只修改該檔案中間的 8 MiB，花的時間幾乎和傳送整個檔案一樣久。Syncthing 花了 16 秒，Nextcloud 花了 41 秒。"
+      "h": "b371377cac72",
+      "t": "Syncthing 將 400 個小檔案移到第二個資料夾的速度比 Nextcloud 快得多，而且 1 GiB 檔案傳輸完成的時間不到一半。更改該檔案的一小部分在兩者中花的時間都幾乎和傳送全部一樣，所以小幅編輯也省不了多少時間。"
     },
     "rev:syncthing:method[0][0]": {
       "h": "c5e06adece35",
@@ -217,24 +217,24 @@
       "t": "編輯內容和刪除都已同步"
     },
     "rev:syncthing:compat.table.row[1].c[1]": {
-      "h": "414322addf78",
-      "t": "在一台 Mac 上，字幕檔的兩次編輯和一張 JPEG 的刪除都同步到了第二份副本。未測試不同電腦之間的同步。"
+      "h": "0deb146c1810",
+      "t": "圖片說明的編輯和一張已刪除的 JPEG 都傳到了另一份副本。不同的電腦沒有測試。"
     },
     "rev:syncthing:compat.table.row[2].c[0]": {
       "h": "7bba6ab20633",
       "t": "另一份副本沒有收到"
     },
     "rev:syncthing:compat.table.row[2].c[1]": {
-      "h": "5e3739c164ff",
-      "t": "唯讀接收資料夾可以接收變更，但不會傳回本機編輯內容。**在同一台 Mac 上新增的草稿，十一秒後另一份副本仍然沒有。**"
+      "h": "f5772b500b39",
+      "t": "唯讀接收資料夾可以接收變更，而不會把本機編輯傳回去。**十一秒後，另一份副本中仍缺少一份新草稿。**"
     },
     "rev:syncthing:compat.table.row[3].c[0]": {
       "h": "8f39e7d7882e",
       "t": "請事先開啟版本管理"
     },
     "rev:syncthing:compat.table.row[3].c[1]": {
-      "h": "7a55a8a0e794",
-      "t": "在接收裝置上為每個資料夾啟用版本管理。這無法保留裝置自行刪除的檔案。\n\nSyncthing 列出了一份已刪除 JPEG 的舊副本。**我們沒有試著還原它。**"
+      "h": "8716b1f83940",
+      "t": "請在接收裝置上為每個資料夾開啟版本控制。它不會儲存自己的刪除記錄。\n\nSyncthing 列出了已刪除 JPEG 的較舊副本，但**沒有嘗試還原**。"
     },
     "rev:syncthing:story:can-it-keep-up-when-my-laptop-is-asleep.heading": {
       "h": "4bb78a869825",

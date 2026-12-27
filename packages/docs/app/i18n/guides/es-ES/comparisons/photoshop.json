@@ -33,8 +33,8 @@
       "t": "**Puedes usar tus complementos y acciones.** Los paneles de Photoshop no se cargan en PhotoCraft, y una acción puede detenerse en un paso que no admite."
     },
     "alt:photoshop:orig.rev.good[3]": {
-      "h": "df4dbbe79f9a",
-      "t": "**Un pincel pequeño sigue un trazo rápido.** El mismo movimiento del ratón dibujó líneas suaves en Photoshop y líneas cortas y rectas en la app para Mac de PhotoCraft."
+      "h": "82dce215abdc",
+      "t": "**Un pincel pequeño sigue un trazo rápido.** Los bucles cerrados salieron suaves en Photoshop y angulosos en PhotoCraft."
     },
     "alt:photoshop:orig.rev.bad[0]": {
       "h": "3464952d9f89",
@@ -129,16 +129,16 @@
       "t": "**Quienes usan Photoshop reconocerán los paneles y los atajos.** PhotoCraft funciona sin conexión en Mac, Windows y Linux, sin cuenta ni suscripción."
     },
     "alt:photoshop:app:photocraft.rev.good[0]": {
-      "h": "115505b9e07e",
-      "t": "**Un compañero puede continuar el trabajo en Photoshop.** Cambiamos el nombre de una ciudad en un cartel y guardamos un PSD. Photoshop aún podía editar el texto con la fuente, el tamaño y el espaciado intactos."
+      "h": "af10d0c5479e",
+      "t": "**Un compañero puede seguir trabajando en Photoshop.** El nuevo nombre de ciudad de nuestro cartel se mantuvo editable en el PSD, con su fuente, tamaño y espaciado intactos."
     },
     "alt:photoshop:app:photocraft.rev.good[1]": {
       "h": "ec282e19a838",
       "t": "**Combine dos fotos sin recortar ninguna.** El modo de fusión «Screen» deja ver el faro y la costa a través de la foto de la montaña hasta que vuelva a «Normal»."
     },
     "alt:photoshop:app:photocraft.rev.good[2]": {
-      "h": "fa95b2fcfc25",
-      "t": "**Puede retocar un recorte más adelante.** Pudimos volver a pintar sobre la misma máscara después de abrir de nuevo el proyecto."
+      "h": "8a990b9b4974",
+      "t": "**Puedes refinar un recorte más tarde.** La máscara de nuestro proyecto guardado seguía siendo editable al reabrirlo."
     },
     "alt:photoshop:app:photocraft.rev.bad[0]": {
       "h": "cb445aa97342",
@@ -149,8 +149,8 @@
       "t": "**Pruebe sus pinceles antes de cambiar.** Un trazo rápido con el ratón y un pincel duro pequeño se dividió en líneas rectas cortas."
     },
     "alt:photoshop:app:photocraft.rev.bad[2]": {
-      "h": "0c696d278fa2",
-      "t": "**Cuente con retocar los bordes finos a mano.** Con un clic quedó gran parte del fondo alrededor del búho, mientras que Photoshop conservó las plumas limpias."
+      "h": "a2f1520a5e0c",
+      "t": "**Cuenta con terminar los bordes finos a mano.** PhotoCraft dejó gran parte del fondo alrededor de las plumas de nuestro búho, donde Photoshop hizo un recorte limpio."
     },
     "alt:photoshop:app:photocraft.rev.q[0].text": {
       "h": "0d2117d7eff4",
@@ -273,12 +273,12 @@
       "t": "**Las peticiones sí se llevan a cabo.** En GitHub pidieron las funciones de recortar y exportar PSD con capas, y ahora ambas están en la app."
     },
     "alt:photoshop:app:compositor.rev.bad[0]": {
-      "h": "9de4b2b8c704",
-      "t": "**Revise los colores y los finales de línea.** Compositor 2.1.1 volvió amarillas algunas partes de una foto del Hubble y cortó la última letra del nombre de una ciudad."
+      "h": "cb68bf3afeba",
+      "t": "**Revisa los colores y los rótulos antes de imprimir.** Las sombras verdes se volvieron amarillas en nuestra foto del Hubble, y un nombre de ciudad perdió su última letra."
     },
     "alt:photoshop:app:compositor.rev.bad[1]": {
-      "h": "bb8d8e5aaaca",
-      "t": "**Conserve el proyecto original para hacer cambios.** Un PSD exportado puede perder ajustes y convertir las formas en píxeles. Además, hubo que volver a escribir un titular de cartel creado en Compositor 1.9.5."
+      "h": "6e75c6260eec",
+      "t": "**Conserva el proyecto original para las revisiones.** Un PSD exportado puede perder ajustes y convertir formas o texto en píxeles, dejándote reescribir un titular."
     },
     "alt:photoshop:app:compositor.rev.bad[2]": {
       "h": "7f47506fb417",
@@ -385,8 +385,8 @@
       "t": "**Compruebe primero sus automatizaciones de Photoshop.** No pudimos probar acciones ni paneles de Photoshop en GIMP."
     },
     "alt:photoshop:app:gimp.rev.bad[2]": {
-      "h": "e4f2537f4a4e",
-      "t": "**Conserve el PSD original.** Nuestras capas y la máscara se conservaron al importarlas, pero la capa Curves estaba vacía y tanto el texto importado como el exportado se convirtió en píxeles."
+      "h": "26edf95486a7",
+      "t": "**Conserva tu PSD original.** Nuestras capas y la máscara sobrevivieron, pero la capa Curvas estaba vacía y el texto se convirtió en píxeles tanto al importar como al exportar."
     },
     "alt:photoshop:app:gimp.rev.q[0].text": {
       "h": "17c19626ff0b",
@@ -457,8 +457,8 @@
       "t": "para dibujar y pintar digitalmente"
     },
     "orig:photoshop:perf.summary": {
-      "h": "ab4735a165b3",
-      "t": "**Compositor ahorró más tiempo en exportaciones PNG a tamaño completo** en el Mac. Un PNG tardó unos 1,6 segundos en Compositor y 3,3 en PhotoCraft.\n\nAbrir el PSD con capas y volverlo a guardar estuvieron más igualados. Compositor terminó cada tarea menos de medio segundo por delante de PhotoCraft."
+      "h": "0e1ad4bacdb3",
+      "t": "**Compositor exportó un PNG a tamaño completo en aproximadamente la mitad del tiempo** que tardó PhotoCraft en el mismo Mac. Para abrir y guardar un PSD por capas, la diferencia fue de menos de medio segundo en cada sentido."
     },
     "orig:photoshop:perf.scope": {
       "h": "548f7bbb1897",
@@ -653,8 +653,8 @@
       "t": "Muy pocas opiniones"
     },
     "cmp:photoshop:trial.summary": {
-      "h": "ab4735a165b3",
-      "t": "**Compositor ahorró más tiempo en exportaciones PNG a tamaño completo** en el Mac. Un PNG tardó unos 1,6 segundos en Compositor y 3,3 en PhotoCraft.\n\nAbrir el PSD con capas y volverlo a guardar estuvieron más igualados. Compositor terminó cada tarea menos de medio segundo por delante de PhotoCraft."
+      "h": "0e1ad4bacdb3",
+      "t": "**Compositor exportó un PNG a tamaño completo en aproximadamente la mitad del tiempo** que tardó PhotoCraft en el mismo Mac. Para abrir y guardar un PSD por capas, la diferencia fue de menos de medio segundo en cada sentido."
     },
     "cmp:photoshop:trial.method": {
       "h": "6d8f76062226",
@@ -665,20 +665,20 @@
       "t": "Compositor y PhotoCraft en un Mac"
     },
     "cmp:photoshop:trial.gn[Compositor]": {
-      "h": "f912486ba18a",
-      "t": "Cronometramos Compositor frente a la versión web de PhotoCraft en un Mac. Photoshop no participó en esta prueba."
+      "h": "45144e553b05",
+      "t": "Estos resultados en Mac comparan Compositor con PhotoCraft en un navegador. Photoshop no formó parte de esta prueba."
     },
     "cmp:photoshop:trial.gn[PhotoCraft]": {
-      "h": "f912486ba18a",
-      "t": "Cronometramos Compositor frente a la versión web de PhotoCraft en un Mac. Photoshop no participó en esta prueba."
+      "h": "45144e553b05",
+      "t": "Estos resultados en Mac comparan Compositor con PhotoCraft en un navegador. Photoshop no formó parte de esta prueba."
     },
     "cmp:photoshop:add[0].metric": {
       "h": "c97e9d7f75cd",
       "t": "GIMP y PhotoCraft en Linux"
     },
     "cmp:photoshop:add[0].summary": {
-      "h": "269ff2de5918",
-      "t": "**GIMP fue más rápido en las tres tareas en Linux.** Si guardas archivos por capas con frecuencia, la mayor diferencia fue al escribir un PSD: unos nueve segundos en GIMP frente a 19 en PhotoCraft.\n\nAmbos mantuvieron la imagen intacta en PNG y PSD. Eran capas de imagen sencillas, así que el resultado no dice nada sobre editar texto o efectos más adelante."
+      "h": "7994cc12ea75",
+      "t": "**GIMP fue más rápido en las tres tareas en Linux.** El mayor ahorro llegó al escribir un PSD por capas, que tardó aproximadamente la mitad que en PhotoCraft.\n\nAmbos conservaron la imagen en PNG y PSD. Las capas eran imágenes sencillas, así que no podemos saber si el texto o los efectos se mantendrían editables."
     },
     "cmp:photoshop:add[0].method": {
       "h": "e227e061788d",

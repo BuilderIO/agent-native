@@ -145,24 +145,24 @@
       "t": "Uma Tabela Dinâmica na edição web do GridCraft, com vendas fictícias de quatro regiões. Mover Month de Rows para Columns transforma a lista longa em uma tabela pequena, com uma coluna por mês; depois, Month volta para Rows."
     },
     "alt:google-sheets:app:gridcraft.rev.intro": {
-      "h": "24baa51ef261",
-      "t": "**Confira os totais que dependem das fórmulas do Google.** Os resultados das fórmulas abaixo se aplicam à ferramenta de linha de comando do GridCraft com uma pasta de trabalho baseada em um download do Google Sheets."
+      "h": "88102f3d5d4e",
+      "t": "**Confira totais que dependem de fórmulas do Google.** Estes resultados cobrem edições automatizadas em uma pasta de trabalho de amostra modelada em um download do Sheets."
     },
     "alt:google-sheets:app:gridcraft.rev.good[0]": {
       "h": "fda31650e140",
       "t": "**Seus arquivos ficam com você.** São arquivos comuns do Excel no seu próprio computador, então você pode copiá-los, fazer backup ou abri-los no Excel sem depender de uma conta."
     },
     "alt:google-sheets:app:gridcraft.rev.good[1]": {
-      "h": "252b7c8c8083",
-      "t": "**Totais simples ainda podem ser atualizados.** SUM e um FILTER com uma condição foram recalculados corretamente."
+      "h": "2b4c10a74e00",
+      "t": "**Totais simples ainda podem atualizar.** SUM e um FILTER com uma condição deram as respostas certas."
     },
     "alt:google-sheets:app:gridcraft.rev.good[2]": {
-      "h": "21cc5baf8390",
-      "t": "**Você pode resumir as vendas por região ou mês.** O aplicativo separado do GridCraft para Mac mostrou os mesmos totais de Tabela Dinâmica que o Excel."
+      "h": "35b3f5bfc4aa",
+      "t": "**Agrupe vendas por região ou mês** com uma Tabela Dinâmica. No Mac, os totais corresponderam aos do Excel."
     },
     "alt:google-sheets:app:gridcraft.rev.bad[0]": {
-      "h": "97d2c6da0916",
-      "t": "**Um total pode parecer certo e ainda assim estar errado.** QUERY manteve um resultado antigo sem avisar, e um FILTER com duas condições retornou o total incorreto."
+      "h": "282de1a276af",
+      "t": "**Erros de fórmula podem passar despercebidos.** O QUERY pode mostrar um resultado antigo, e um FILTER com duas condições deu um total errado sem aviso."
     },
     "alt:google-sheets:app:gridcraft.rev.bad[1]": {
       "h": "12fe87781ebc",
@@ -341,16 +341,16 @@
       "t": "**Ele dá conta das tarefas do dia a dia.** A documentação do LibreOffice explica fórmulas, classificação e filtros, congelamento de painéis, formatação condicional, Tabelas Dinâmicas e opções de impressão."
     },
     "alt:google-sheets:app:libreoffice.rev.good[2]": {
-      "h": "18e9867079e0",
-      "t": "**Ele é menos propenso a transformar valores em datas.** No nosso teste, o código de peça 1-2 permaneceu como texto no Calc."
+      "h": "63adc12b2140",
+      "t": "**Um número de peça pode permanecer como texto.** O Calc manteve 1-2 em vez de transformá-lo em uma data."
     },
     "alt:google-sheets:app:libreoffice.rev.bad[0]": {
       "h": "7f05c9cc08c8",
       "t": "**Não há um link compartilhado como no Google Sheets.** Várias pessoas podem editar um arquivo compartilhado, mas as alterações só se combinam quando cada pessoa salva. Quem usa o link do Google nunca vê sua cópia."
     },
     "alt:google-sheets:app:libreoffice.rev.bad[1]": {
-      "h": "69a31f3693b0",
-      "t": "**Ele remove os zeros à esquerda.** No nosso teste, o Calc transformou o código 00123 em 123. Confira os códigos que começam com zero."
+      "h": "86c3564e685d",
+      "t": "**Confira códigos que começam com zero.** O Calc transformou 00123 em 123."
     },
     "alt:google-sheets:app:libreoffice.rev.bad[2]": {
       "h": "fd7ea7d033de",
@@ -425,8 +425,8 @@
       "t": "O que continua funcionando depois de baixar?"
     },
     "alt:google-sheets:compat.body": {
-      "h": "63c1c913116d",
-      "t": "**Só passe uma planilha pessoal para outro lugar depois de conferir os totais.** Ao baixar um arquivo do Excel, o compartilhamento, o histórico de versões e as macros do Apps Script continuam no Google.\n\nNossas notas de compatibilidade de arquivos vêm de pastas de trabalho do Excel, então não mostram se as fórmulas do Google Sheets vão continuar funcionando."
+      "h": "705a791ce4e5",
+      "t": "**Mova uma planilha pessoal apenas depois de conferir os totais.** Um download do Excel deixa compartilhamento, histórico de versões e macros do Apps Script com o Google.\n\nAs notas de arquivo não dizem se suas fórmulas do Google Sheets ainda vão atualizar."
     },
     "alt:google-sheets:compat.evidence": {
       "h": "6f15281d3e63",
@@ -461,8 +461,8 @@
       "t": "Sem edição ao vivo"
     },
     "alt:google-sheets:compat.table.row[0].c[2]": {
-      "h": "f6b2ad3fe9ac",
-      "t": "Reescreva as fórmulas que precisam ser atualizadas. QUERY, ARRAYFORMULA e SPLIT mantiveram os resultados antigos depois que um valor mudou. FILTER com duas condições **mostrou um total incorreto sem avisar**. SORT retornou um erro ao ordenar do maior para o menor."
+      "h": "c2c50c3a95b0",
+      "t": "**Confira os totais depois de uma edição automatizada.** QUERY, ARRAYFORMULA e SPLIT podem mostrar resultados antigos.\n\nUm FILTER com duas condições deu um total errado sem nenhum aviso. Ordenar do maior para o menor com SORT retornou um erro."
     },
     "alt:google-sheets:compat.table.row[1].c[0]": {
       "h": "f743ef6fa94d",
@@ -537,8 +537,8 @@
       "t": "**Experimente o GridCraft ou o LibreOffice Calc para uma planilha pessoal** no seu próprio computador. **Fique no Google Sheets para links compartilhados, permissões e histórico de versões.**\n\nMantenha um orçamento compartilhado no Sheets se ele depender do IMPORTRANGE para atualizar preços ou totais de outro arquivo."
     },
     "cmp:google-sheets:method": {
-      "h": "cc0408a418e1",
-      "t": "A imagem do Univer Sheets mostra nossa página de teste; a versão em Apps & Mods parece um pouco diferente. As notas de lançamento do Google nem sempre dizem quando uma atualização chegou a todos, então não conseguimos confirmar um ano completo de datas de lançamento para o Google Sheets.\n\nPara a impressão no Google Sheets, lemos a ajuda do Google e o guia de 27 de fevereiro de 2021 do Spreadsheet Point. Verificamos as duas fontes em 26 de dezembro de 2026. Fizemos uma Tabela Dinâmica no app para Mac do GridCraft. Verificamos fórmulas com a ferramenta de linha de comando do GridCraft. Verificamos fórmulas, ordenação e filtragem no Univer Sheets 1.6.3 com um script em um navegador. Em 24 de dezembro de 2026, formatamos datas, moeda, cores e bordas na edição que o Get instala. No Chrome, o GridCraft podia imprimir uma seleção, usar orientação paisagem e ajustar uma planilha em uma página. No Agent-Native, o PDF abriu no Preview, mas texto que se estendia para uma coluna vazia podia ser cortado. Outros recursos vêm da documentação. O Univer lista importação e exportação do Excel como recursos pagos. A pontuação é a parcela da lista que um app cobre, com suporte parcial, ou suporte por meio de um mod, contando como metade. A é 90 ou mais, B é 75 ou mais, C é 50 ou mais. A nota de recursos do Univer Sheets foi de D para C porque agora damos meio ponto por recursos que seu criador vende na versão comercial paga. A versão gratuita não mudou.\n\nO GridCraft foi lançado pela primeira vez em outubro de 2026. Sua nota de Desenvolvimento cobre um mês completo.\n\nMontamos o Univer Sheets 1.6.3 a partir dos pacotes gratuitos do seu criador e abrimos cada menu. Nada lá abre ou salva um arquivo do Excel, incluindo um baixado do Google Sheets. Verificamos em duas execuções, porque a primeira perdeu quatro setas pequenas. Não tentamos atalhos de teclado, painéis laterais nem soltar um arquivo na planilha. A versão que você instala com o Get tem quatro partes gratuitas a mais. Não tentamos arquivos do Excel nela, mas buscamos no código que seu criador publica para a mesma versão e não encontramos jeito de abrir ou salvar arquivos do Excel ali.\n\nAs notas de compatibilidade e velocidade do LibreOffice Calc vêm da nossa comparação com o Excel. Um script editou e salvou 20 pastas de trabalho do Excel publicadas no Calc. Sete pareceram corretas no Calc e de novo no Excel com nossa edição intacta. Cronometramos o Calc contra o Excel e o GridCraft em uma pasta de trabalho com 120,000 linhas. Não cronometramos o Google Sheets nem testamos um download do Google Sheets no Calc.\n\nA nota de compatibilidade do GridCraft aqui cobre apenas abrir arquivos. Sua ferramenta de linha de comando abriu 8 de 10 pastas de trabalho do Excel publicadas com os nomes de planilha e conteúdos de célula corretos. Não testamos salvar uma cópia de volta para o Google Sheets.\n\nPara a verificação de fórmulas, fizemos uma pequena pasta de trabalho com fórmulas armazenadas do jeito que o Google Sheets as armazena em um download do Excel. Usamos a ferramenta de linha de comando do GridCraft para abrir a pasta de trabalho, mudar um número e salvá-la. SUM e um FILTER com uma condição deram a nova resposta. QUERY e ARRAYFORMULA também deveriam ter mudado, mas mantiveram a antiga. Em um segundo arquivo, SPLIT manteve sua resposta antiga, um FILTER com duas condições deu um total errado, e SORT de alto para baixo mostrou um erro. O GridCraft não deu nenhum aviso sobre as fórmulas congeladas ou o total errado. Não testamos um IMPORTRANGE ativo. A documentação do GridCraft diz que fórmulas assim mantêm seu valor salvo. Um relato sobre o aviso ausente foi fechado em 17 de dezembro de 2026, depois que a versão 0.20.0 foi lançada, então uma versão posterior pode avisá-lo.\n\nContamos a parcela dos meses completos com um lançamento datado do app, até os últimos 12 meses. Precisamos de um registro completo. Um app com menos de seis meses completos também precisa de duas atualizações públicas depois do seu primeiro lançamento, com pelo menos duas semanas de distância. O Univer Sheets é contado por meio do projeto ao qual pertence. Os gráficos mostram mudanças no código e não afetam a pontuação.\n\nAs fontes de feedback dos usuários de cada app estão listadas com seus relatos. A nota é a parcela que é positiva, com relatos mistos contando como metade. Não contamos avaliações do app do Google Sheets para iPhone e iPad. As pessoas usam o GitHub para relatar problemas, então o que dizem lá pode aparecer entre as citações, mas nunca conta para uma nota.\n\nUm modelo Gemini ajudou a organizar as avaliações dos usuários nesta página. Seu criador, o Google, também cria o Google Sheets.\n\nGoogle Sheets é uma marca registrada do Google LLC. Este guia não é endossado nem afiliado ao Google de forma alguma."
+      "h": "1b6bf10402f2",
+      "t": "A imagem do Univer Sheets mostra a nossa página de teste; a versão em Apps & Mods parece um pouco diferente. As notas de lançamento do Google nem sempre dizem quando uma atualização chegou a todos, então não conseguimos confirmar um ano completo de datas de lançamento do Google Sheets.\n\nPara a impressão no Google Sheets, lemos a ajuda do Google e o guia do Spreadsheet Point de 27 de fevereiro de 2021. Conferimos as duas fontes em 26 de dezembro de 2026. Criamos uma Tabela Dinâmica no app Mac do GridCraft. Conferimos fórmulas com a ferramenta de linha de comando do GridCraft. Conferimos fórmulas, ordenação e filtragem no Univer Sheets 1.6.3 com um script no navegador. Em 24 de dezembro de 2026, formatamos datas, moeda, cores e bordas na edição que o Get instala. No Chrome, o GridCraft conseguiu imprimir uma seleção, usar orientação paisagem e ajustar uma planilha a uma página. No Agent-Native, o PDF abriu no Preview, mas texto que se estendia para uma coluna vazia podia ser cortado. Outros recursos vêm da documentação. O Univer lista importação e exportação de Excel como recursos pagos. A pontuação é a parcela da lista que um app cobre, com suporte parcial, ou suporte por meio de um mod, contando como metade. A é 90 ou mais, B é 75 ou mais, C é 50 ou mais. A nota de recursos do Univer Sheets subiu de D para C porque agora damos meio ponto para recursos que o fabricante vende na versão comercial paga. A versão gratuita não mudou.\n\nO GridCraft foi lançado em outubro de 2026. Sua nota de Desenvolvimento cobre um mês completo.\n\nMontamos o Univer Sheets 1.6.3 a partir dos pacotes gratuitos do fabricante e abrimos todos os menus. Nada ali abre ou salva um arquivo Excel, nem mesmo um baixado do Google Sheets. Conferimos em duas execuções, porque a primeira perdeu quatro setinhas pequenas. Não tentamos atalhos de teclado, painéis laterais nem soltar um arquivo na planilha. A versão que você instala com o Get tem quatro partes gratuitas a mais. Não tentamos arquivos Excel nessa versão, mas pesquisamos o código que o fabricante publica para a mesma versão e não encontramos nenhuma forma de abrir ou salvar arquivos Excel ali.\n\nAs notas de compatibilidade e velocidade do LibreOffice Calc vêm da nossa comparação de Excel. Um script editou e salvou 20 pastas de trabalho Excel publicadas no Calc. Sete pareceram certas no Calc e de novo no Excel com a nossa edição intacta. Cronometramos o Calc contra Excel e GridCraft em uma pasta de trabalho com 120.000 linhas. Não cronometramos o Google Sheets nem testamos um download do Google Sheets no Calc.\n\nPara a nota de abertura do GridCraft, escolhemos 10 pastas de trabalho Excel publicadas por outras pessoas antes de testar. Oito abriram com os nomes de planilha e o conteúdo das células certos.\n\nUsamos a ferramenta de linha de comando do GridCraft 0.20.0 no Linux sem fazer login. Ela compartilha o mecanismo e o leitor de arquivos da edição web que o Get instala.\n\nComparamos os valores exibidos, permitindo formatos de moeda, porcentagem, data e contabilidade, e recalculamos as fórmulas com a própria conferência da ferramenta. Pulamos fórmulas baseadas na data de hoje ou em números aleatórios porque seus resultados podem mudar a cada vez.\n\nO Personal Scorecard diferiu em centenas de células. O Interactive Dashboard mostrou #REF! em sete células de fórmula.\n\nNão comparamos gráficos, imagens, cores nem layout de página. Não testamos salvar de volta para o Google Sheets porque isso exige uma conta Google.\n\nPara a conferência de fórmulas, criamos uma pasta de trabalho pequena com fórmulas armazenadas do jeito que o Google Sheets as armazena em um download de Excel. Usamos a ferramenta de linha de comando do GridCraft para abrir a pasta de trabalho, mudar um número e salvá-la. SUM e um FILTER com uma condição deram a nova resposta. QUERY e ARRAYFORMULA deviam ter mudado também, mas mantiveram a antiga. Em um segundo arquivo, SPLIT manteve a resposta antiga, um FILTER com duas condições deu um total errado e SORT do maior para o menor mostrou um erro. O GridCraft não deu nenhum aviso sobre as fórmulas congeladas ou o total errado. Não testamos um IMPORTRANGE ao vivo. A documentação do GridCraft diz que fórmulas assim mantêm o valor salvo. Um relato sobre o aviso que faltava foi encerrado em 17 de dezembro de 2026, depois que a versão 0.20.0 saiu, então uma versão posterior pode avisar você.\n\nContamos a parcela de meses completos com um lançamento datado do app, até os últimos 12 meses. Precisamos de um registro completo. Um app com menos de seis meses completos também precisa de duas atualizações públicas depois do primeiro lançamento, com pelo menos duas semanas de intervalo. O Univer Sheets é contado por meio do projeto a que pertence. Os gráficos mostram mudanças no código e não afetam a pontuação.\n\nAs fontes de feedback dos usuários de cada app são listadas com seus relatos. A nota é a parcela que é positiva, com relatos mistos contando como metade. Não contamos avaliações do app Google Sheets para iPhone e iPad. As pessoas usam o GitHub para relatar problemas, então o que dizem ali pode aparecer entre as citações, mas nunca conta para uma nota.\n\nUm modelo Gemini ajudou a classificar as avaliações de usuários desta página. Seu fabricante, o Google, também faz o Google Sheets.\n\nGoogle Sheets é uma marca registrada da Google LLC. Este guia não é endossado nem afiliado ao Google de forma alguma."
     },
     "cmp:google-sheets:row:cell-formulas.note": {
       "h": "df76749627bd",
@@ -669,20 +669,20 @@
       "t": "Selecionando células no Google Sheets e no Univer Sheets"
     },
     "cmp:google-sheets:trial.summary": {
-      "h": "692a6607d75e",
-      "t": "Os dois editores selecionaram **os mesmos 30 nomes na mesma ordem**. Em uma verificação separada de fórmulas, Google Sheets e Univer Sheets Core produziram os mesmos oito totais."
+      "h": "be71dcc57bcb",
+      "t": "**Selecionar um bloco de células levou mais ou menos o mesmo tempo nos dois editores.** Isso diz pouco sobre a rapidez com que as fórmulas atualizam."
     },
     "cmp:google-sheets:trial.method": {
-      "h": "bb6cab408801",
-      "t": "21 de dezembro de 2026 · M4 Max · Chrome 159.0.8154.113. Abrimos a lista pública de turmas do Google no modo somente leitura e carregamos as mesmas 186 células na versão do Univer Sheets 1.6.3 para Agent-Native no Chrome. Depois do aquecimento, alternamos seis pares por tarefa. Partindo de A1, medimos o tempo de Enter após digitar A28 na caixa de nome. Partindo de A2, medimos Command-Shift-Down. Paramos depois de dois quadros com o endereço esperado e o foco na grade, e depois conferimos as linhas destacadas e o texto copiado. As 24 verificações foram aprovadas. Os testes de fórmula são separados. 19 de dezembro de 2026 · Google Sheets no Chrome em um M4 e Univer Sheets Core 1.6.3 em um M5 Pro. Os dois testes começaram com uma colagem. O Sheets copiou 54 células para conferência, enquanto o Univer leu os totais diretamente. As máquinas diferentes, os atrasos dos scripts e a atividade em segundo plano impedem comparar esses tempos de fórmula. Não testamos importação ou exportação de pastas de trabalho. Em 20 de dezembro de 2026, seis pares adicionais no Univer Sheets 1.6.3 em um M2 Pro mediram uma colagem automatizada e uma atualização de fórmula até a tela receber os valores esperados. Os totais aumentaram em 80 nas 12 planilhas. Em um teste separado no M5 Pro compartilhado, o Univer foi executado junto com um editor de áudio. Conferimos as células coladas, os resultados das fórmulas e a ação de desfazer nos dois tamanhos de tabela."
+      "h": "889bbb65247c",
+      "t": "21 de dezembro de 2026 · M4 Max · Chrome 159.0.8154.113. Abrimos a lista pública de turmas do Google em modo somente leitura e carregamos as mesmas 186 células na versão Agent-Native do Univer Sheets 1.6.3 no Chrome. Depois do aquecimento, alternamos seis pares por tarefa. De A1, cronometramos o Enter depois de digitar A28 na caixa de nome. De A2, cronometramos Command-Shift-Down. Paramos depois de dois quadros com o endereço esperado e o foco na grade, e então conferimos as linhas destacadas e o texto copiado. Todas as 24 verificações passaram. Os dois editores selecionaram os mesmos 30 nomes em ordem. O Google Sheets e o Univer Sheets Core também produziram os mesmos oito totais em uma conferência de fórmulas separada. 19 de dezembro de 2026 · Google Sheets no Chrome em um M4 e Univer Sheets Core 1.6.3 em um M5 Pro. Os dois testes começaram com uma colagem. O Sheets copiou 54 células para verificação, enquanto o Univer leu os totais diretamente. Máquinas diferentes, atrasos programados e carga em segundo plano impedem comparar esses tempos de fórmula. Não testamos importação ou exportação de pasta de trabalho. Em 20 de dezembro, seis pares adicionais no Univer Sheets 1.6.3 em um M2 Pro cronometraram uma colagem programada e uma atualização de fórmula até a tela receber os valores esperados. Os totais subiram 80 em todas as 12 planilhas. Em um teste separado no M5 Pro compartilhado, o Univer rodou ao lado de um editor de áudio. Verificamos as células coladas, os resultados das fórmulas e o desfazer nos dois tamanhos de tabela."
     },
     "cmp:google-sheets:add[0].scope": {
       "h": "309a8d33f8ff",
       "t": "Quatro rodadas cronometradas de três tarefas em 25,000 linhas · Linux · 26 de dezembro de 2026"
     },
     "cmp:google-sheets:add[0].summary": {
-      "h": "c287fa96ad17",
-      "t": "O GridCraft foi mais rápido nas três tarefas no Linux. Colar 25,000 linhas levou cerca de 2 segundos no Univer Sheets e 0.7 segundo no GridCraft. Preencher uma fórmula para baixo levou cerca de 1.4 segundos contra 0.7, e recalcular depois de alterar um valor levou cerca de 1.2 segundos contra 0.7."
+      "h": "33b7c0eb1201",
+      "t": "**O GridCraft foi mais rápido no Linux para colar tabelas grandes, preencher uma coluna e recalcular.** A maior espera foi colar 25.000 linhas no Univer Sheets, cerca de dois segundos contra menos de um segundo no GridCraft."
     },
     "cmp:google-sheets:add[0].method": {
       "h": "1b0d2d313a42",

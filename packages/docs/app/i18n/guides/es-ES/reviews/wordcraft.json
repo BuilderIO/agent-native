@@ -209,8 +209,8 @@
       "t": "9 de 12 conservaron bien el formato"
     },
     "rev:wordcraft:compat.table.row[0].c[1]": {
-      "h": "2cd7bf08ac98",
-      "t": "**Solo 4 de 12 parecían correctas en ambas aplicaciones.** Eso es lo que mide la nota. En uno de los tres que volvieron mal en Word, una tabla perdió su sombreado negro y sus encabezados blancos se volvieron negros sobre blanco."
+      "h": "6d679344670b",
+      "t": "**Solo 4 de 12 se veían bien en ambas apps.** Una tabla volvió a Word con los encabezados en negro sobre blanco en lugar de blanco sobre negro."
     },
     "rev:wordcraft:compat.table.row[1].c[0]": {
       "h": "09b6c1ce0ae1",
@@ -225,8 +225,8 @@
       "t": "De 44 páginas pasó a 53"
     },
     "rev:wordcraft:compat.table.row[2].c[1]": {
-      "h": "29a72bba7883",
-      "t": "Un presupuesto de las Naciones Unidas de 44 páginas **se convirtió en 53 páginas** en el PDF de WordCraft. Comprueba las referencias a páginas donde una tabla larga abarca varias páginas."
+      "h": "91c563ba4ebd",
+      "t": "**Las tablas largas pueden empujar texto a páginas posteriores.** Comprueba las referencias a páginas en el PDF antes de compartirlo."
     },
     "rev:wordcraft:story:reviewing.heading": {
       "h": "9dc1893ce81a",

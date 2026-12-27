@@ -266,13 +266,14 @@ export const abletonLiveAlternatives: AlternativesGuide = {
         {
           app: "Helio",
           cells: [
-            { status: "missing", text: "No .als loader in its code" },
+            { status: "missing", text: "Can’t open .als" },
             { status: "partial", text: "MIDI for parts to rewrite" },
             "Export the part as MIDI to rewrite the notes in Helio. To keep the synth’s sound, **export audio for a timeline app such as openDAW**.",
           ],
         },
       ],
-      caption: "We haven’t tested taking a Live Set apart in either app.",
+      caption:
+        "Helio let us select an empty Live Set but didn’t open it. We haven’t tested MIDI exported from Live.",
     },
     body: "**Start every audio export at the same bar** so the parts line up. You’ll still need Live to change the original instruments, effects and scenes.",
     evidence: {

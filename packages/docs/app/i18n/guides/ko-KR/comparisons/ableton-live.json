@@ -353,8 +353,8 @@
       "t": "**내보낸 오디오와 MIDI가 마디 단위로 정확히 맞을 때까지** Live Set을 유지하세요."
     },
     "alt:ableton-live:compat.table.caption": {
-      "h": "86fed132dc10",
-      "t": "어느 앱에서도 Live Set 분해는 테스트하지 않았어요."
+      "h": "d9ea629efe59",
+      "t": "Helio에서는 빈 Live Set을 선택할 수는 있었지만 열지는 못했습니다. Live에서 내보낸 MIDI는 테스트하지 않았습니다."
     },
     "alt:ableton-live:compat.table.col[0]": {
       "h": "ef0fe3b2c1c6",
@@ -381,8 +381,8 @@
       "t": "Live에서 보관할 각 트랙을 오디오로 내보내세요. openDAW에서 자르고 옮길 수 있지만 **음표는 바꿀 수 없습니다**."
     },
     "alt:ableton-live:compat.table.row[1].c[0]": {
-      "h": "ac55aeba9dea",
-      "t": "코드에 .als 로더가 없습니다"
+      "h": "a9a550247530",
+      "t": ".als를 열 수 없음"
     },
     "alt:ableton-live:compat.table.row[1].c[1]": {
       "h": "35fe5fb1cbc7",
@@ -449,8 +449,8 @@
       "t": "내장 사운드로 비트와 편곡을 만들거나 음악을 가르치거나 브라우저에서 열 수 있는 스튜디오를 원한다면 **openDAW를 선택하세요**.\n\n멜로디를 먼저 쓰고 프로덕션은 나중에 고민한다면 **Helio를 선택하세요**.\n\n보컬 테이크를 컴핑하거나 무대에서 VST 악기를 사용한다면 **Ableton Live를 계속 사용하세요**. 두 무료 앱 모두 Live Set을 열 수 없습니다."
     },
     "cmp:ableton-live:method": {
-      "h": "994c51041285",
-      "t": "Ableton Live는 자체 형식의 기준 앱이므로 별도로 시험하지 않았습니다. 종합 등급에서는 만점을 받습니다.\n\nHelio는 변경 기록에 있는 버전의 출시일을 확인할 수 없어 개발 등급이 없습니다.\n\n.helio 및 MIDI 파일을 여는 Helio 3.18의 코드를 읽었고, Live Set을 읽는 기능은 찾지 못했습니다. Mac에서 앱을 빌드했지만, 확인된 빈 Live Set이 없어 시험하지 못했습니다. openDAW는 Live Set을 열지 못합니다.\n\nAbleton Live, openDAW, Helio를 기능, 사용자 의견, 가격, 개발 활동을 기준으로 비교했습니다. 기능은 소스 코드와 제작사의 도움말 페이지를 확인했습니다.\n\n사용자 피드백 점수를 내려면 직접 사용해 본 사람의 보고가 10건 필요합니다. 버그 추적 도구에는 문제가 있는 사용자가 많이 모이므로, 보고 내용을 인용하되 점수에는 반영하지 않습니다."
+      "h": "a620ae1a4f6e",
+      "t": "Ableton Live는 자기 형식의 기준이므로 별도로 테스트하지 않았습니다. Overall에서는 만점으로 셉니다.\n\nHelio에는 Development 등급이 없습니다. 변경 목록에 있는 버전들의 출시일을 확인할 수 없었기 때문입니다.\n\nHelio 3.18 코드에는 Live Set 리더가 없습니다. Mac에서 Live 9.1.5의 빈 Set을 선택하면 프로젝트를 열지 않고 Studio로 돌아왔습니다. 같은 명령으로 직접 만든 MIDI 파일은 열렸습니다. openDAW도 Live Set을 열 수 없습니다.\n\nAbleton Live, openDAW, Helio는 각 앱이 할 수 있는 일, 사람들에 대한 평가, 비용, 개발 활성도를 비교했습니다. 기능은 소스 코드와 제조업체 도움말 페이지를 대조해 확인했습니다.\n\n피드백 점수에는 직접 보고한 사례 10개가 필요합니다. 버그 트래커에는 문제를 겪은 사람들이 모이므로 인용만 하고 점수는 매기지 않습니다."
     },
     "cmp:ableton-live:row:microphone.note": {
       "h": "f8671e0fec2c",
@@ -592,21 +592,17 @@
       "h": "b89f13cf6a1a",
       "t": "로그인된 사본이 없어 Ableton Live는 시간을 측정하지 않았습니다."
     },
-    "cmp:ableton-live:trial.gn[Helio]": {
-      "h": "5e97c32044c8",
-      "t": "그래픽 카드 없이 같은 SoundFont로 Linux에서 Helio와 openDAW Studio를 측정했습니다. 다른 Helio 검사 대부분은 Mac에서였습니다. 음표 편집기 열기는 openDAW 첫 작업에 포함됩니다."
-    },
     "cmp:ableton-live:trial.gn[openDAW]": {
-      "h": "5e97c32044c8",
-      "t": "그래픽 카드 없이 같은 SoundFont로 Linux에서 Helio와 openDAW Studio를 측정했습니다. 다른 Helio 검사 대부분은 Mac에서였습니다. 음표 편집기 열기는 openDAW 첫 작업에 포함됩니다."
+      "h": "d2e332b477d8",
+      "t": "노트 에디터를 여는 것은 openDAW의 첫 번째 작업에 포함됩니다."
     },
     "cmp:ableton-live:trial.dn[Helio]": {
-      "h": "e8f1a1898619",
-      "t": "Linux 속도 테스트와 Mac 기능 확인 모두 Helio 3.18을 사용했습니다."
+      "h": "3ce9ad58af9c",
+      "t": "그래픽 카드 없이 Linux에서 Helio 3.18 시간을 쟀고, openDAW와 같은 SoundFont를 사용했습니다. 다른 Helio 검사의 대부분은 Mac에서 했습니다."
     },
     "cmp:ableton-live:trial.dn[openDAW]": {
-      "h": "91cd97c56211",
-      "t": "Chrome for Testing 159.0.8154.112에서 openDAW Studio의 시간을 측정했습니다."
+      "h": "544c7b22d1f5",
+      "t": "그래픽 카드 없이 Linux에서 Chrome for Testing 159.0.8154.112로 openDAW Studio 시간을 쟀고, Helio와 같은 SoundFont를 사용했습니다."
     },
     "cmp:ableton-live:qa[0][0]": {
       "h": "2772f3d4c382",
@@ -676,17 +672,9 @@
       "h": "6cd49c0652e4",
       "t": "아직 테스트 못함"
     },
-    "gr:alternatives/ableton-live:Helio:Compatibility.s": {
-      "h": "b10a6386f2d7",
-      "t": "Helio에서 시험할 확인된 빈 Live Set이나 Live에서 내보낸 MIDI 파일이 없었습니다."
-    },
-    "gr:alternatives/ableton-live:Helio:Compatibility.st": {
-      "h": "6cd49c0652e4",
-      "t": "아직 테스트 못함"
-    },
     "gr:alternatives/ableton-live:openDAW:Development.s": {
-      "h": "63a12c7d2401",
-      "t": "일곱 달에 openDAW 업데이트를 확인했습니다. 나머지 다섯 달의 공개 업데이트는 확인할 수 없었습니다."
+      "h": "86cc64b91436",
+      "t": "9개월 동안 openDAW 업데이트를 확인했습니다. 12월, 1월, 2월 변경 사항이 사용자에게 전달되었는지는 알 수 없었습니다."
     },
     "gr:alternatives/ableton-live:openDAW:Development.st": {
       "h": "5f1009f86533",

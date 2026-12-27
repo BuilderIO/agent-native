@@ -96,17 +96,9 @@
       "h": "681f53b233c3",
       "t": "Étape de redimensionnement de ComfyUI à côté de la photo plus petite du papillon"
     },
-    "rev:comfyui:slides[0].alt": {
-      "h": "681f53b233c3",
-      "t": "Étape de redimensionnement de ComfyUI à côté de la photo plus petite du papillon"
-    },
-    "rev:comfyui:slides[0].caption": {
-      "h": "d72a97fc6381",
-      "t": "Aucun modèle d’IA utilisé."
-    },
     "rev:comfyui:perf": {
-      "h": "76e28c65c12a",
-      "t": "**Prévoyez au moins une minute par image dans chaque application sur un Mac comme le nôtre.** InvokeAI a produit la première image environ 13 secondes plus vite que ComfyUI, mais la retouche d’une image existante a pris à peu près autant de temps dans les deux applications.\n\nNous avons chronométré la génération et la retouche d’images, pas la réactivité des commandes. La comparaison exclut Midjourney et la version modifiée de ComfyUI installée par Get."
+      "h": "b6f219792521",
+      "t": "**Prévoyez au moins une minute par image dans l'une ou l'autre application sur un Mac de 16 GB.** InvokeAI est légèrement plus rapide sur la première image après le lancement, tandis que la modification d'une image existante prend environ le même temps dans les deux."
     },
     "rev:comfyui:method[0][0]": {
       "h": "d6e2ecdb1236",
@@ -205,8 +197,8 @@
       "t": "Peut-on rouvrir un ancien workflow ?"
     },
     "rev:comfyui:story:recipe-in-picture.b[0].t[0]": {
-      "h": "f25d1d2aee04",
-      "t": "**Oui, en faisant glisser une image PNG de ComfyUI sur le canevas, vous restaurez son workflow**, à condition que les métadonnées soient toujours présentes dans le fichier. Un utilisateur a indiqué avoir chargé une mise en page complète en faisant simplement glisser une capture d’écran de la documentation dans l’éditeur."
+      "h": "58f98eee4cde",
+      "t": "**Oui, en faisant glisser une image PNG de ComfyUI sur le canevas, vous restaurez son workflow**, à condition que les métadonnées soient toujours présentes dans le fichier. Un utilisateur a indiqué avoir chargé une mise en page complète en faisant simplement glisser une capture d’écran de la documentation dans l’éditeur. Nous avons déposé un PNG enregistré sur un canevas vide et les six boîtes sont toutes revenues avec leurs réglages, les boîtes de résultat étant vides jusqu’à Run."
     },
     "rev:comfyui:story:many-pictures.heading": {
       "h": "e421f94f429c",
@@ -376,17 +368,13 @@
       "h": "9cf53fde9ae0",
       "t": "Ce petit exemple se contente de redimensionner une photo, il n’a donc pas besoin de modèle d’IA. Pour créer une image à partir de texte, il faut davantage de blocs et un fichier de modèle de plusieurs gigaoctets."
     },
-    "rev:comfyui:story:recipe-in-picture.b[1].t[0]": {
+    "rev:comfyui:story:recipe-in-picture.b[2].t[0]": {
       "h": "b8f4283aff36",
       "t": "Gardez la photo d’origine, les modèles et les modules complémentaires avec le PNG, car le workflow indique seulement à ComfyUI quels fichiers utiliser. Supprimez les métadonnées des copies partagées si vous souhaitez garder vos prompts et réglages privés."
     },
-    "rev:comfyui:story:recipe-in-picture.b[2].t[0]": {
-      "h": "d380f4f30f7d",
-      "t": "Nous n’avons pas testé nous-mêmes la réouverture d’un PNG de workflow. Vous pouvez aussi exporter un workflow au format JSON pour le partager ou suivre ses modifications."
-    },
     "rev:comfyui:story:many-pictures.b[1].t[0]": {
-      "h": "0a1b1ee01fe1",
-      "t": "Vérifiez les résultats avant de les publier : un recadrage carré adapté à des chaussures pourrait couper les anses d’un sac à main. Sur un Mac de 16 GB, la génération de quatre images à la suite a pris plus de six minutes et demie lors de notre test chronométré. Tenez donc compte de la vitesse de votre matériel."
+      "h": "34fd907e8ed9",
+      "t": "Vérifiez les résultats avant de les publier, car un recadrage carré qui convient aux chaussures peut couper les anses d'un sac à main. Sur un Mac de 16 GB, générer quatre images à la suite peut prendre plus de six minutes, alors adaptez vos plans à la vitesse de votre matériel."
     },
     "rev:comfyui:story:one-area.b[1].t[0]": {
       "h": "77485442d6f3",
@@ -527,6 +515,14 @@
     "hl:comfyui[4].source": {
       "h": "7067f92c033f",
       "t": "Level1Techs, 2025"
+    },
+    "rev:comfyui:story:recipe-in-picture.b[1].img[0].alt": {
+      "h": "048c287a5fac",
+      "t": "ComfyUI après le dépôt du PNG de papillon enregistré : six boîtes restaurées avec leurs réglages et des boîtes de résultat vides jusqu’à Run"
+    },
+    "rev:comfyui:story:recipe-in-picture.b[3].t[0]": {
+      "h": "99d424e17670",
+      "t": "Vous pouvez aussi exporter un workflow au format JSON pour le partager ou suivre ses modifications."
     }
   }
 }

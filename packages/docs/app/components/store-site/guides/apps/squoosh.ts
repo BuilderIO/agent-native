@@ -168,7 +168,27 @@ export const squoosh: AppGuide = {
       blocks: [
         {
           text: [
-            "**Use OxiPNG or WebP to keep a transparent background.** JPEG can’t store transparency, and turning on Reduce palette can band soft shadows or gradients, so check the edges at full size before saving.",
+            "**Use OxiPNG or WebP to keep a transparent background.** JPEG can’t store transparency, and turning on Reduce palette can band soft shadows or gradients, so check the edges at full size before saving. Our made-up transparent logo went from 46.8 kB to 21.3 kB as OxiPNG and 18.1 kB as lossless WebP, with the same transparency at every pixel.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "Squoosh",
+              detail: "OxiPNG, native",
+              src: "/store-preview/guides/squoosh/squoosh-transparent-oxipng.png",
+              alt: "A made-up transparent sunset logo in Squoosh on the checkerboard: OxiPNG on the right is 21.3 kB instead of the original 46.8 kB, transparency kept",
+              width: 2560,
+              height: 1600,
+            },
+            {
+              label: "Squoosh",
+              detail: "WebP lossless, native",
+              src: "/store-preview/guides/squoosh/squoosh-transparent-webp.png",
+              alt: "The same made-up transparent sunset logo in Squoosh on the checkerboard: lossless WebP on the right is 18.1 kB instead of the original 46.8 kB, transparency kept",
+              width: 2560,
+              height: 1600,
+            },
           ],
         },
         {
@@ -181,6 +201,26 @@ export const squoosh: AppGuide = {
             "If a site requires JPEG for a transparent logo, the optional Choose background mod in Agent-Native composites the logo onto an exact hex color before export. Keep the original SVG if you brought one in, because Squoosh saves pixels rather than editable vectors.",
           ],
         },
+        {
+          images: [
+            {
+              label: "Squoosh",
+              detail: "with the Choose background mod",
+              src: "/store-preview/mods/squoosh-choose-background-result.webp",
+              alt: "A made-up harbor logo in Squoosh with the Choose background mod: the right side of the preview shows the logo over a blue matte, #88C8F9, before a JPEG save",
+              width: 1280,
+              height: 800,
+            },
+          ],
+        },
+      ],
+      credit: [
+        "Native pictures: stock Squoosh on Linux, December 27, 2026, with our made-up transparent logo. We decoded the exported OxiPNG and WebP files and found the same transparency at every pixel as the original. Bottom picture shown with our ",
+        {
+          text: "Choose background",
+          href: "https://www.agent-native.com/apps/mods/squoosh-choose-background/",
+        },
+        " mod. The blue matte is a preview composite from the mod, not a native Squoosh transparency export.",
       ],
     },
     {

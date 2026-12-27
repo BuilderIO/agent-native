@@ -69,20 +69,20 @@
       "t": "**Confira o percurso da ferramenta antes de cortar.** A simulação de fresagem pode revelar material que a ferramenta deixará para trás."
     },
     "rev:freecad:v.bad[0]": {
-      "h": "6e6997d066fe",
-      "t": "**Peça STEP e depois confira a forma.** O FreeCAD não conseguiu abrir nossa válvula SOLIDWORKS, e um motor que ele chamou de válido tinha volume negativo quando reabrimos o arquivo STEP."
+      "h": "0517fe8e5952",
+      "t": "**Peça STEP e então inspecione a geometria.** O FreeCAD não conseguiu abrir peças nativas do SOLIDWORKS, e um conjunto STEP reaberto pode passar na verificação de validade do FreeCAD mesmo reportando um volume negativo impossível."
     },
     "rev:freecad:v.bad[1]": {
-      "h": "e34c47d30f71",
-      "t": "**Uma mudança pode quebrar outra parte do design.** Nosso suporte de motor manteve suas novas dimensões, mas perdeu a referência de uma borda arredondada. Um arquivo mais antigo falhou ao converter por completo."
+      "h": "5d8fe707e3ab",
+      "t": "**Uma mudança pode quebrar recursos a jusante.** Redimensionar uma peça pode descartar a referência de uma borda arredondada, e arquivos antigos do FreeCAD podem falhar na conversão."
     },
     "rev:freecad:v.bad[2]": {
-      "h": "d8c32244adcc",
-      "t": "**Chapa metálica exige configuração extra.** Quando o catálogo do FreeCAD não carregava, tivemos que instalar o complemento SheetMetal e um pacote Python manualmente."
+      "h": "dc77cb962a5f",
+      "t": "**Chapa metálica exige configuração extra.** Você precisa do complemento SheetMetal e de uma dependência em Python, que teve de ser instalada à mão quando o catálogo integrado do FreeCAD não carregou."
     },
     "rev:freecad:v.bad[3]": {
-      "h": "9de0d3cc1c00",
-      "t": "**Salve antes de redimensionar um modelo grande.** O FreeCAD travou quando redimensionamos um modelo no Mac, embora a nova tentativa tenha funcionado."
+      "h": "889f4a2721a8",
+      "t": "**Salve antes de redimensionar um modelo grande.** O FreeCAD travou uma vez ao escalonar um modelo pesado, embora reabrir e tentar de novo tenha funcionado."
     },
     "rev:freecad:win.alt": {
       "h": "363fb836fc74",
@@ -121,8 +121,8 @@
       "t": "Suporte cinza com dois furos no FreeCAD. A vista gira de um ângulo para uma posição diretamente acima e depois volta."
     },
     "rev:freecad:perf": {
-      "h": "0aa6b1dbffed",
-      "t": "**O SolidCraft pareceu rápido em comparação com o FreeCAD**, especialmente ao abrir nosso modelo grande. Conseguimos ver o modelo inteiro em cerca de um segundo no SolidCraft, contra oito segundos no FreeCAD.\n\nO SolidCraft também exportou o modelo em cerca de metade do tempo. O FreeCAD redimensionou o modelo meio segundo mais rápido, embora tenha travado uma vez durante essa tarefa.\n\nTestamos um modelo grande em um Mac. Não cronometramos o SOLIDWORKS, que funciona no Windows."
+      "h": "c5a1f6fb5075",
+      "t": "**O SolidCraft parece muito mais ágil que o FreeCAD** ao abrir e exportar um conjunto STEP pesado. O FreeCAD pode parecer um pouco mais rápido ao escalonar o modelo inteiro, mas salve antes porque o nosso travou uma vez ao redimensionar.\n\nO SOLIDWORKS não é cronometrado aqui porque só roda no Windows, e as velocidades podem diferir em outros modelos."
     },
     "rev:freecad:method[0][0]": {
       "h": "3dc60a2d4a71",
@@ -133,8 +133,8 @@
       "t": "Dezessete passaram nas verificações de geometria."
     },
     "rev:freecad:method[2][0]": {
-      "h": "d7b428543563",
-      "t": "O agente repetiu 12 dessas verificações na própria janela do app e 11 passaram. A válvula e o cabeçote da impressora foram verificações separadas."
+      "h": "2c8a045327cd",
+      "t": "O agente repetiu 12 dessas verificações na janela do próprio app e 11 passaram. A válvula e o cabeçote de ferramenta da impressora foram verificações separadas. Em três peças STEP com bordas arredondadas (incluindo uma buzina de motor e um inserto de rolamento), duas perderam as cores das faces ao reabrir. Em uma verificação separada por script em um conjunto de motor com um componente inválido, duas tentativas de corte falharam e ler a cópia STEP salva de volta duas vezes produziu um volume negativo mesmo com o FreeCAD chamando a forma de válida. Em uma base de motor redimensionada, um filete perdeu sua referência de borda; um DXF de suporte manteve seus cinco círculos de furo; e um caminho GRBL cobriu apenas a cavidade e o perfil externo."
     },
     "rev:freecad:method[3][0]": {
       "h": "8e8ac0425c34",
@@ -205,32 +205,32 @@
       "t": "Editável, mas as cores podem mudar"
     },
     "rev:freecad:compat.table.row[1].c[1]": {
-      "h": "b11614d38cad",
-      "t": "**Especifique os acabamentos em um desenho.** De três peças em STEP que reabrimos depois de arredondar as bordas no FreeCAD, uma buzina de motor perdeu o acabamento dourado e um inserto de rolamento ficou cinza. Não testamos a transferência de esboços ou vínculos de montagem."
+      "h": "72513715f129",
+      "t": "**Especifique acabamentos em um desenho.** Arredondar bordas de uma peça STEP importada pode descartar cores das faces ao salvar (duas de três peças mudaram de cor ao reabrir). Não testamos se esboços ou acoplamentos de conjunto são transferidos."
     },
     "rev:freecad:compat.table.row[2].c[0]": {
       "h": "22e9e3d9b980",
       "t": "Volume negativo ao reabrir"
     },
     "rev:freecad:compat.table.row[2].c[1]": {
-      "h": "a88a4875c9f0",
-      "t": "Um script encontrou um componente inválido antes de editarmos, e nenhuma das duas tentativas de cortar o motor gerou um modelo válido. Lemos a cópia STEP de volta duas vezes. O FreeCAD considerou a geometria válida, mas as dimensões eram impossíveis nas duas vezes."
+      "h": "3671890677d0",
+      "t": "Um conjunto importado com um componente defeituoso pode falhar em cortes booleanos e reabrir com um volume negativo impossível, mesmo quando o FreeCAD reporta a forma como válida."
     },
     "rev:freecad:compat.table.row[3].c[0]": {
-      "h": "5b9ef192e295",
-      "t": "5 círculos de furos exportados"
+      "h": "8ac98a866d7e",
+      "t": "Padrão plano e furos exportados"
     },
     "rev:freecad:compat.table.row[3].c[1]": {
-      "h": "09d82c725a20",
-      "t": "O DXF exportado manteve os cinco círculos dos furos. Não dobramos uma peça física, então confirme com sua oficina a compensação da dobra."
+      "h": "465ef27b792d",
+      "t": "Desdobrar uma peça dobrada exporta um DXF plano com seus recortes de furo intactos. Confirme a tolerância de dobra com sua oficina antes de cortar, já que não dobramos uma peça física."
     },
     "rev:freecad:story:resize-a-part.heading": {
       "h": "2f179b8c53ff",
       "t": "É fácil revisar uma peça?"
     },
     "rev:freecad:story:resize-a-part.body": {
-      "h": "f3ac0af253e6",
-      "t": "**O FreeCAD funciona bem para famílias de peças criadas a partir do mesmo esboço.** Vincule uma dimensão a uma planilha para alterar tamanhos sem redesenhar os furos.\n\nNa nossa placa, o rebaixo permaneceu no lugar e os furos roscados continuaram atravessando a peça. Para mudar os tamanhos, foi preciso alterar qual célula controlava a espessura.\n\nSe a próxima revisão depender de um esboço do SOLIDWORKS, mantenha o original. Não conseguimos abrir as peças nativas que testamos e não verificamos se esboços ou vínculos de montagem são transferidos."
+      "h": "93ae98a03722",
+      "t": "**O FreeCAD funciona bem para famílias de peças construídas a partir do mesmo esboço.** Vincule uma dimensão a uma planilha e você pode mudar tamanhos sem redesenhar os furos.\n\nMudar qual célula da planilha controla a espessura de uma peça pode redimensionar o corpo mantendo rebaixos e furos passantes alinhados.\n\nSe a próxima revisão depender de um esboço do SOLIDWORKS, guarde o original. Não conseguimos abrir as peças nativas que experimentamos, e não verificamos se esboços ou acoplamentos de conjunto são transferidos."
     },
     "rev:freecad:story:resize-a-part.img[0].alt": {
       "h": "6467d3256200",
@@ -281,8 +281,8 @@
       "t": "Posso planejar os cortes para uma fresadora CNC?"
     },
     "rev:freecad:story:milling.body": {
-      "h": "95bf18b1a015",
-      "t": "**O FreeCAD ajuda a encontrar problemas antes do corte.** A simulação mostrou duas pequenas sobras de material nos cantos.\n\nO programa GRBL cobriu apenas o rebaixo e o contorno externo, então os furos roscados ainda precisavam de uma operação separada. O FreeCAD avisou que faltava a máquina, e não verificamos essas configurações em uma fresadora."
+      "h": "d1b37eec21c3",
+      "t": "**O FreeCAD é útil para encontrar problemas antes de você cortar.** A simulação mostrou dois filetes de material restantes nos cantos.\n\nPlaneje operações separadas para cavidades, perfis externos e furos roscados, e configure primeiro o perfil da sua máquina. Não verificamos o G-code do FreeCAD em uma fresadora física."
     },
     "rev:freecad:story:milling.img[0].alt": {
       "h": "b11c9ad41eef",
@@ -457,8 +457,8 @@
       "t": "Posicionamos quatro vistas e seis dimensões em uma folha do FreeCAD. O PDF ainda precisava de indicações dos furos e da profundidade do rebaixo."
     },
     "rev:freecad:note:step-files": {
-      "h": "db95e8053fa7",
-      "t": "Arredondamos as arestas de sólidos STEP importados no FreeCAD. Duas peças mudaram de cor."
+      "h": "a6b5a7ca3544",
+      "t": "Arredondar bordas em sólidos STEP importados funcionou, embora duas de três peças tenham perdido as cores das faces ao reabrir."
     },
     "rev:freecad:note:configurations": {
       "h": "3e204cd58644",

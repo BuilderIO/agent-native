@@ -169,12 +169,8 @@
       "t": "시간 단위로 비용을 청구한다면 유용한가요?"
     },
     "rev:super-productivity:story:track-time.b[0].t[0]": {
-      "h": "293e3eec09a2",
-      "t": "**네, 이 점에서 Todoist보다 앞섭니다.** 타이머가 기본으로 포함되어 있어 작업과 소요 시간을 한곳에서 관리할 수 있습니다."
-    },
-    "rev:super-productivity:story:track-time.b[1].t[0]": {
-      "h": "db2d559b21cb",
-      "t": "Todoist에서는 Toggl Track 브라우저 확장 프로그램과 계정을 추가해야 하며, Todoist 웹 앱에서만 작동합니다."
+      "h": "f61bab4e4d68",
+      "t": "**네, Todoist보다 유리한 점이 바로 여기 있습니다.** 타이머가 내장되어 있어 작업과 소요 시간이 한곳에 머물러 있습니다. 웹 앱에서 테스트 작업은 예상 시간 30분 중 1분을 사용한 것으로 표시되었고, Working today에도 1분이 표시되었습니다."
     },
     "rev:super-productivity:story:use-on-a-phone.heading": {
       "h": "0513e6033d1a",
@@ -441,8 +437,8 @@
       "t": "각 앱에서 작업에 우선순위를 지정할 수 있습니다. Todoist에는 네 단계가 있고, Super Productivity에는 높음, 보통, 낮음이 있습니다."
     },
     "rev:super-productivity:perf": {
-      "h": "d2a9df8ac372",
-      "t": "**Super Productivity는 프로젝트를 1.2초 만에 열었고, Vikunja는 2.8초가 걸렸습니다.** 다시 불러오기는 Super Productivity에서 약 2초, Vikunja에서 2.8초가 걸렸습니다. 프로젝트가 열린 뒤 여덟 번의 검색은 두 앱 모두 총 약 1.8초가 걸렸습니다. Todoist는 프로젝트당 미완료 작업을 300개로 제한하므로 포함할 수 없었습니다."
+      "h": "5ee0cabc9493",
+      "t": "**Super Productivity가 큰 프로젝트를 열고 다시 불러오는 속도가 Vikunja보다 눈에 띄게 더 빠릅니다.** 프로젝트가 열리면 검색은 양쪽 모두 동등하게 빠르게 느껴집니다. Todoist는 프로젝트를 열린 작업 300개로 제한하므로 이 시간 측정에는 포함되지 않았습니다."
     },
     "orig:todoist:perf.summary": {
       "h": "d2a9df8ac372",
@@ -495,6 +491,18 @@
     "hl:super-productivity[3].source": {
       "h": "f8d8d3ab1734",
       "t": "Linux app store, 2026"
+    },
+    "rev:super-productivity:story:track-time.b[2].t[0]": {
+      "h": "db2d559b21cb",
+      "t": "Todoist에서는 Toggl Track 브라우저 확장 프로그램과 계정을 추가해야 하며, Todoist 웹 앱에서만 작동합니다."
+    },
+    "rev:super-productivity:story:track-time.b[1].img[0].alt": {
+      "h": "1363c0a1559b",
+      "t": "웹 앱의 Super Productivity Today 화면: Sketch the garden layout 타이머가 실행 중이며 예상 시간 30분 중 1분을 사용한 것으로 표시되고, 헤더의 Working today에는 1분이 표시됩니다"
+    },
+    "rev:super-productivity:story:track-time.credit[0]": {
+      "h": "702cd22f85b1",
+      "t": "Linux의 Super Productivity 20.4.0WB 웹 앱, 2026년 12월 27일. Today 화면 상단의 원본 크롭입니다. 크롭 아래에서 Settings를 오프라인으로 열면 NG0750 오류가 발생해 Focus mode와 Schedule은 표시되지 않습니다."
     }
   }
 }

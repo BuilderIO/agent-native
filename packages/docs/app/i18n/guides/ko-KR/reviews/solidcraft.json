@@ -37,8 +37,8 @@
       "t": "기능"
     },
     "rev:solidcraft:tradeoff": {
-      "h": "ab6b518fecb6",
-      "t": "**전환하기 전에 STEP 사본을 요청하세요.** SolidCraft는 저희 SOLIDWORKS 부품 파일을 하나도 열지 못했습니다. STEP 파일을 사용하면 형상은 편집할 수 있지만 원래 스케치와 메이트는 사라집니다."
+      "h": "6a9e84a5a616",
+      "t": "**전환하기 전에 STEP 사본을 요청하세요.** SolidCraft는 네이티브 SOLIDWORKS 파트 파일을 열지 못했습니다. STEP이 있으면 모양은 편집할 수 있지만 원래 스케치와 메이트는 잃습니다."
     },
     "rev:solidcraft:takeaway": {
       "h": "efaf5797362c",
@@ -69,8 +69,8 @@
       "t": "**사용자들은 AI로 부품을 만든다고 합니다.** 데스크톱 채팅은 Claude Code와 Codex를 지원합니다."
     },
     "rev:solidcraft:v.bad[0]": {
-      "h": "de24b302cd43",
-      "t": "**STEP 사본이 필요합니다.** SOLIDWORKS 기본 형식의 부품은 하나도 열리지 않았고, SolidCraft에서 어셈블리를 여는 방법도 문서에 안내되어 있지 않습니다."
+      "h": "ef66e06c6763",
+      "t": "**STEP 사본이 필요합니다.** SolidCraft는 네이티브 SOLIDWORKS 파트를 열지 못했고, 네이티브 어셈블리 지원도 문서화된 바가 없습니다."
     },
     "rev:solidcraft:v.bad[1]": {
       "h": "f866485e25ef",
@@ -81,8 +81,8 @@
       "t": "**밀링에는 다른 도구가 필요합니다.** SOLIDWORKS는 구독 시 기본 밀링 기능을 제공하지만, SolidCraft는 가공 기능을 로드맵에 포함하고 있습니다."
     },
     "rev:solidcraft:perf": {
-      "h": "0aa6b1dbffed",
-      "t": "큰 모델을 열 때 특히 **FreeCAD보다 SolidCraft가 빠르게 느껴졌습니다**. SolidCraft에서는 전체 모델을 약 1초 만에 볼 수 있었지만, FreeCAD에서는 8초가 걸렸습니다.\n\nSolidCraft는 모델도 FreeCAD의 절반 정도 시간 만에 내보냈습니다. FreeCAD는 크기 조정을 0.5초 더 빨리 마쳤지만, 작업 중 한 번 충돌했습니다.\n\nMac에서 큰 모델 하나를 테스트했습니다. Windows에서 실행되는 SOLIDWORKS의 소요 시간은 측정하지 않았습니다."
+      "h": "c5a1f6fb5075",
+      "t": "**SolidCraft는 무거운 STEP 어셈블리를 열고 내보낼 때 FreeCAD보다 훨씬 경쾌하게 느껴집니다.** 모델 전체를 확대/축소할 때는 FreeCAD가 약간 더 빠르게 느껴질 수도 있지만, 저희는 크기를 바꾸는 중에 한 번 충돌했으므로 먼저 저장하세요.\n\nSOLIDWORKS는 Windows에서만 실행되므로 여기서는 시간을 측정하지 않았고, 다른 모델에서는 속도가 달라질 수 있습니다."
     },
     "rev:solidcraft:method[0][0]": {
       "h": "df3c66419458",
@@ -137,12 +137,12 @@
       "t": "예상되는 결과"
     },
     "rev:solidcraft:compat.table.row[0].c[0]": {
-      "h": "d65401ccdf4c",
-      "t": "시도한 10개 파일 모두 거부, 열기만 시도"
+      "h": "603a7f9eceab",
+      "t": "파트 10개 중 0개가 열렸습니다"
     },
     "rev:solidcraft:compat.table.row[0].c[1]": {
-      "h": "104f54ce51ae",
-      "t": "테스트한 부품 10개(.sldprt)는 SolidCraft에서 하나도 열리지 않았습니다. 부품과 어셈블리(.sldasm)는 SOLIDWORKS를 사용할 수 있을 때 **STEP 사본으로 저장하세요**."
+      "h": "d5e0b546d6ec",
+      "t": "네이티브 파트(.sldprt)는 열리지 않았고(10개 중 0개), 네이티브 어셈블리(.sldasm)는 지원되지 않습니다. SOLIDWORKS가 있을 때 **STEP 사본을 저장하세요**."
     },
     "rev:solidcraft:compat.table.row[1].c[0]": {
       "h": "63a3c2da1cc3",
@@ -165,8 +165,8 @@
       "t": "다시 열면 솔리드 바디로 표시"
     },
     "rev:solidcraft:compat.table.row[3].c[1]": {
-      "h": "55e8b55d3d1b",
-      "t": "Agent-Native에서는 ⌘S를 누르면 SolidCraft 안에 저장되므로, Mac에 .sc 파일을 보관하려면 Download design을 사용하세요. 파일을 다시 열었을 때 솔리드 바디가 그대로 있었습니다."
+      "h": "46c631519583",
+      "t": "Agent-Native에서는 ⌘S가 SolidCraft 안에 저장하므로, 로컬 .sc 사본을 보관하려면 Download design을 사용하세요. 다운로드한 .sc 파일을 다시 열었을 때 솔리드 바디가 온전히 유지됐습니다."
     },
     "rev:solidcraft:story:revise-a-part.heading": {
       "h": "7a39147eb2f0",

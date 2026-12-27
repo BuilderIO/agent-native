@@ -565,8 +565,8 @@
       "t": "Microsoft का Project Planner टेम्पलेट Microsoft Excel में खुला हुआ"
     },
     "orig:excel:perf.summary": {
-      "h": "bc072fa02fc1",
-      "t": "**GridCraft और LibreOffice Calc ने वर्कबुक को तीन सेकंड से भी कम समय में सॉर्ट किया।** Excel को लगभग दस सेकंड लगे।\n\nदर बदलने या सूची फ़िल्टर करने पर भी Calc सबसे पहले पूरा हुआ। वर्कबुक सहेजने और PivotTable रीफ़्रेश करने में Excel सबसे तेज़ था।"
+      "h": "db43eeb5f8e6",
+      "t": "**GridCraft और Calc ने एक बड़े क्रमीकरण की प्रतीक्षा Excel में करीब दस सेकंड से तीन से कम कर दी।** Calc ने फिर से गिनना और फ़िल्टर करना भी सबसे तेज़ किया।\n\nExcel ने workbook save की और PivotTable सबसे तेज़ ताज़ा किया।"
     },
     "orig:excel:perf.scope": {
       "h": "4f06e3783db3",
@@ -837,8 +837,8 @@
       "t": "एक बड़ी वर्कबुक पर पाँच रोज़मर्रा के काम"
     },
     "cmp:excel:trial.summary": {
-      "h": "6fdca6166752",
-      "t": "**GridCraft और LibreOffice Calc ने वर्कबुक को तीन सेकंड से कम में छाँटा। Excel को लगभग दस सेकंड लगे।**\n\nफिर से गणना और फ़िल्टर करने में Excel, GridCraft से तेज़ था, हालाँकि दोनों कामों में Calc सबसे तेज़ था। सहेजने और PivotTable रीफ़्रेश करने में Excel सबसे तेज़ था।"
+      "h": "32d13500f6cb",
+      "t": "**एक बड़ी workbook क्रमित करना GridCraft और Calc में Excel से कहीं तेज़ था।** फिर से गिनने और फ़िल्टर करने के लिए, Calc Excel से आगे रहा और Excel ने GridCraft को हराया।\n\nExcel ने workbook save की और PivotTable सबसे तेज़ ताज़ा किया।"
     },
     "cmp:excel:trial.method": {
       "h": "c865a38e07a9",
@@ -857,8 +857,8 @@
       "t": "Linux पर खोलना, खोजना और सहेजना"
     },
     "cmp:excel:add[0].summary": {
-      "h": "22f5e2a50801",
-      "t": "**Calc ने सभी 120 मिलान 0.597 सेकंड में खोजे, जबकि GenOffice Sheets में 1.424 सेकंड लगे।** GenOffice ने एक प्रति को अधिक तेज़ी से सहेजा, 2.047 सेकंड में, जबकि Calc में 2.423 सेकंड लगे।\n\n120,000 पंक्तियाँ खोलने और अंतिम सेल पर जाने में GenOffice में 1.623 सेकंड और Calc में 1.573 सेकंड लगे। हमने सूत्रों और PivotTables को छोड़ दिया क्योंकि 22 दिसंबर को, GenOffice ने Excel परीक्षण workbook की पुनः गणना नहीं की और उसे sort करने या उसका PivotTable refresh करने से इनकार कर दिया।\n\nLinux पर, GenOffice Sheets 0.15.893 को B मिला और Ubuntu के पुराने LibreOffice Calc 24.2.7 को A मिला। ये ग्रेड केवल इन संस्करणों पर इन तीन कार्यों के लिए लागू होते हैं और तालिका में दिए गए Mac ग्रेडों से इनकी तुलना नहीं की जा सकती।"
+      "h": "ad6dfbdfac1f",
+      "t": "**Linux पर, Calc ने GenOffice Sheets के समय के आधे से कम में हर मेल पाया।** GenOffice ने copy थोड़ी तेज़ save की, और workbook खोलने में दोनों में करीब समान समय लगा।\n\nLinux grade सिर्फ़ वे तीन काम कवर करते हैं और Mac grade से तुलनीय नहीं हैं। Excel परीक्षण workbook पर, GenOffice फिर से गिनने, क्रमित करने या PivotTable ताज़ा करने में विफल रहा।"
     },
     "cmp:excel:add[0].method": {
       "h": "0cf24f9e2ade",
@@ -1015,6 +1015,10 @@
     "orig:excel:slides[1].alt": {
       "h": "2de4cbce5949",
       "t": "XLOOKUP Excel में मॉनिटर आर्म की $95 कीमत पाता है।"
+    },
+    "cmp:excel:add[0].dn[GenOffice Sheets]": {
+      "h": "3434eb1c4f3f",
+      "t": "GenOffice Sheets 0.15.893 को B और Ubuntu के LibreOffice Calc 24.2.7 को A मिला। हमने formula और PivotTable बाहर छोड़े क्योंकि 22 दिसंबर को GenOffice Excel workbook फिर से नहीं गिन सका और उसे क्रमित करने या उसकी PivotTable ताज़ा करने से इनकार किया।"
     }
   }
 }

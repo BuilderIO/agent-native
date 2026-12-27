@@ -29,8 +29,8 @@
       "t": "Wenn Sie Ihr Google-Konto verbinden, erhält die App Zugriff auf Ihren Kalender. Gehört das Konto zu Ihrem Arbeitgeber oder Ihrer Schule, fragen Sie dort zuerst nach. Externe Apps können blockiert sein, und es kann Regeln dazu geben, wer Ihre Termine sehen darf."
     },
     "rev:calendar:snag": {
-      "h": "ef15446f1859",
-      "t": "Wenn Sie regelmäßig wiederkehrende Termine haben, behalten Sie Google Calendar griffbereit. Agent-Native Calendar lehnte alle Beispieldateien mit wiederkehrenden Terminen ab und verwies uns stattdessen auf Google Calendar."
+      "h": "a066593aaf8e",
+      "t": "Wenn Ihre Woche wiederkehrende Besprechungen enthält, halten Sie Google Calendar griffbereit. Agent-Native Calendar **lehnt Kalenderdateien mit wiederkehrenden Terminen ab** und verweist Sie stattdessen an Google Calendar."
     },
     "rev:calendar:comparison": {
       "h": "5697d03daef4",
@@ -81,8 +81,8 @@
       "t": "Eine Arbeitswoche in Agent-Native Calendar mit drei vorgeschlagenen Fokusblöcken unten"
     },
     "rev:calendar:method[0][0]": {
-      "h": "813d00745ec4",
-      "t": "Unsere Beschreibungen von Agent-Native Calendar beruhen auf dem Eintrag, veröffentlichten Bildern und dem Code der Open-Source-Vorlage. Eine Ausnahme ist ein Test, bei dem wir sechs Kalenderdateien importiert haben: Vier Dateien mit wiederkehrenden Ereignissen wurden abgelehnt, zwei ohne wiederkehrende Ereignisse akzeptiert. Wir haben die Buchungsseite, die Rücksynchronisierung, externe Kalenderfeeds und Mods nicht live getestet."
+      "h": "0714a37aa031",
+      "t": "Unsere Beschreibungen von Agent-Native Calendar stammen aus seinem Eintrag, veröffentlichten Bildern und dem Open-Source-Vorlagencode, abgesehen von der Prüfung von sechs Kalenderdateien (vier mit abgelehnten wiederkehrenden Terminen, zwei ohne wiederkehrende Termine angenommen) und 12 verschiedenen ICS-Dateien über den Import-Reader (vier von Mozilla, acht aus der Bibliothek icalendar; drei exakte Duplikate einmal gezählt; 21 Termine behielten ihre Titel; das Speichern in einem Konto wurde nicht getestet). Wir haben seine Buchungsseite, die Rücksynchronisierung, externe Feeds oder Mods nicht live getestet."
     },
     "rev:calendar:method[1][0]": {
       "h": "e4452dace800",
@@ -139,10 +139,6 @@
     "rev:calendar:story:focus-time.body": {
       "h": "1d88f3465839",
       "t": "**Eine freie Stunde und eine halbe zu finden ist einfacher, als sie freizuhalten.** Das optionale Mod Focus Blocks soll 90-minütige Zeitfenster in Ihrer Woche vorschlagen.\n\nWir haben es nicht ausprobiert und konnten nicht bestätigen, ob Agent-Native Calendar Einladungen für Sie ablehnen kann. Googles Fokuszeit kann das in geeigneten Arbeits- und Schulkonten tun."
-    },
-    "rev:calendar:story:focus-time.img[0].alt": {
-      "h": "f00538e19e98",
-      "t": "Eine Arbeitswoche in Agent-Native Calendar mit drei vorgeschlagenen Fokusblöcken unten"
     },
     "rev:calendar:qa[0][0]": {
       "h": "b6466b696a7c",
@@ -353,16 +349,16 @@
       "t": "2 von 2 Beispieldateien"
     },
     "rev:calendar:compat.table.row[2].c[1]": {
-      "h": "4ec0cb9a23a9",
-      "t": "Beide Beispieldateien mit einzelnen Ereignissen wurden in unserem Test fehlerfrei importiert."
+      "h": "901a18e0e520",
+      "t": ".ics-Dateien mit einem einzelnen Termin können sauber importiert werden."
     },
     "rev:calendar:compat.table.row[3].c[0]": {
       "h": "ec3692fd396c",
       "t": "0 von 4 Beispieldateien"
     },
     "rev:calendar:compat.table.row[3].c[1]": {
-      "h": "e6a6fe43754d",
-      "t": "Agent-Native Calendar **lehnte alle Beispieldateien mit wiederkehrenden Ereignissen ab** und empfahl uns, sie stattdessen in Google Calendar zu importieren."
+      "h": "962b3f9e3e5d",
+      "t": "Agent-Native Calendar **lehnt Dateien mit wiederkehrenden Terminen ab** und verweist Sie darauf, sie stattdessen in Google Calendar zu importieren."
     },
     "rev:calendar:story:shortcuts-and-booking-links.heading": {
       "h": "f68ee15ec914",

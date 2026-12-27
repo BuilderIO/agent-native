@@ -81,8 +81,8 @@
       "t": "Verbundene Blöcke und eine glasierte grüne Kachel auf einem abgerundeten Würfel in MaterialCraft auf dem Mac"
     },
     "rev:materialcraft:perf": {
-      "h": "7fcaee5a7976",
-      "t": "**Mit Material Maker lässt sich eine Textur einfacher Schritt für Schritt feinabstimmen.** Eine Levels-Anpassung dauerte in Material Maker einen Sekundenbruchteil und in MaterialCraft fast neun Sekunden.\n\nMaterial Maker öffnete das Projekt außerdem früher und exportierte die Texturen schneller. Wir haben ein Material gemessen und konnten Designer nicht einbeziehen, da dafür eine Adobe-Anmeldung erforderlich war."
+      "h": "8efadeb4a751",
+      "t": "**Material Maker fühlt sich beim Anpassen eines Materials Schritt für Schritt deutlich reaktionsschneller an.** Das Anpassen von Werten aktualisiert sich dort fast sofort, während MaterialCraft für nahezu neun Sekunden pausieren kann.\n\nMaterial Maker öffnet Projekte auch schneller und exportiert fertige Texturen schneller. Substance 3D Designer ist hier nicht enthalten, und die Ergebnisse können bei anderen Graphen abweichen."
     },
     "rev:materialcraft:method[0][0]": {
       "h": "1692883ed0a6",
@@ -177,12 +177,12 @@
       "t": "Was Sie erwartet"
     },
     "rev:materialcraft:compat.table.row[0].c[0]": {
-      "h": "a645794e7947",
-      "t": "Bei 7 von 12 blieb unsere Änderung erhalten, 4 sahen korrekt aus"
+      "h": "ee47f39c9b20",
+      "t": "7 von 12 behielten Änderungen, 4 sahen richtig aus"
     },
     "rev:materialcraft:compat.table.row[0].c[1]": {
-      "h": "1f867fed6d61",
-      "t": "Alle 12 ließen sich in MaterialCraft öffnen, aber **bei fünf ging unsere Bearbeitung beim Zurückwechseln verloren**. Diese fünf waren Metalle, die aus denselben Bausteinen erstellt wurden. Sieben ließen sich ohne Reparatur wieder in Designer öffnen, und beide KI-Prüfer waren sich einig, dass vier davon richtig aussahen."
+      "h": "e6911fc0f6d9",
+      "t": "Alle 12 Projekte öffneten sich, aber **fünf verloren Änderungen und Blockverbindungen auf dem Rückweg zu Designer**. Sieben kamen intakt zurück, und vier stimmten mit dem ursprünglichen Aussehen überein."
     },
     "rev:materialcraft:compat.table.row[1].c[0]": {
       "h": "8a160fdb8a84",
@@ -333,8 +333,8 @@
       "t": "MaterialCraft verwendet eine Schriftart, die mit dem Projekt gespeichert wird, bietet aber keinen Befehl zum Hinzufügen einer Schriftart. Fehlt die Schriftart, wird sie normalerweise ohne Warnung durch Liberation Mono ersetzt."
     },
     "rev:materialcraft:note:sbs-projects": {
-      "h": "d6fa6ced90fe",
-      "t": "Arbeiten Sie mit einer Kopie. Alle 12 Projekte ließen sich in MaterialCraft öffnen, aber nur bei sieben blieb unsere Bearbeitung in Designer ohne Reparatur erhalten. Beide KI-Prüfer waren sich einig, dass vier davon richtig aussahen."
+      "h": "4f118f5c28d6",
+      "t": "Arbeiten Sie an einer Kopie. Alle 12 Projekte öffneten sich, 7 kamen mit intakten Änderungen zu Designer zurück, und 4 stimmten mit dem ursprünglichen Aussehen überein."
     },
     "rev:materialcraft:note:adjust-in-painter": {
       "h": "673d0ac308d7",

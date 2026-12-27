@@ -642,6 +642,15 @@ const zhCN = {
       },
     },
     listing: {
+      meetily: {
+        overview:
+          "Meetily Community 需要 Apple silicon Mac。当你点击 Get 时，Desktop 会在从 Zackriya Solutions 下载应用 (48.1 MB) 以及从 Hugging Face 下载五个模型文件 (总计 3.41 GB) 之前先征求确认。Parakeet 转录录音，Qwen 在你的 Mac 上生成摘要。\n\n对于保存在 Downloads 或 Desktop 中的录音，请先打开 Meetily。在 Agent-Native 中选择“Copy recording to Meetily”，然后将副本导入 Meetily。\n\n分享笔记前，请对照文字记录核对姓名和截止日期。图片展示的是 Linux 版本。",
+        features: {
+          "0": "转录已录制的会议",
+          "1": "搜索文字记录",
+          "2": "在本地总结通话",
+        },
+      },
       hex: {
         overview:
           "在运行 macOS 15 或更高版本的 Apple silicon Mac 上口述消息或草稿。\n\n在我们的 Mac 上，Hex 第一次打开时自动下载了约 733 MB 的语音模型文件。49.8 MB 的应用本身是分开的。模型就绪后，你可以离线口述。\n\n演示展示了 Linux 上的 Hex。",
@@ -1210,6 +1219,7 @@ const zhCN = {
     scrollMod: "让滚动条更容易拖动。",
     craftTagline: "{{product}} 的开源替代品",
     summaries: {
+      meetily: "将会议录音转换为文字记录和摘要。",
       hex: "使用 Hex 将语音离线转换为文本。",
       opendesign: "在原型的具体部分标注反馈。",
       pireel: "修剪片段、添加字幕并导出 MP4。",
@@ -4257,7 +4267,7 @@ const zhCN = {
     levelFullSource: "完整源代码",
     levelExtensions: "扩展",
     levelSettings: "设置",
-    noImport: "仅测试打开 · 不支持导入",
+    noImport: "仅测试打开 · 未导入",
     overallBreakdown: "{{app}} 综合评级的计算方式",
     scoreBreakdown: "{{app}} 目前得分的计算方式",
     gradeWeight: "占评级的 {{n}}%",
@@ -4269,7 +4279,7 @@ const zhCN = {
     doesNotApply: "不适用",
     reference: "基准应用",
     referenceNote:
-      "基准应用（—）：它在“兼容性”一项的 100 分会计入“总体”，但这不是测试结果，也不计入已测试的百分比。",
+      "原应用是兼容性的评判基准，因此计算总体评分时，兼容性按满分计。我们没有单独测试它的兼容性，所以这一项不计入已测试的百分比。",
     borderline: "处于临界",
     borderlineNote:
       "{{column}}（{{app}}）：这项评分处于临界。省略一轮计时后，分数在 {{low}} 至 {{high}} 之间。",

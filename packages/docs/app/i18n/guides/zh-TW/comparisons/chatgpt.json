@@ -125,12 +125,12 @@
       "t": "Open WebUI 是你自己執行的聊天應用程式，模型可在你的電腦上，或花錢請服務商替你執行。"
     },
     "alt:chatgpt:app:open-webui.slides[0].alt": {
-      "h": "78ea72120206",
-      "t": "Open WebUI 中一場聊天，有一個 Python 問題和含兩段程式碼的回答，左側列出先前的聊天"
+      "h": "12c057196ac9",
+      "t": "離線測試中的 Open WebUI 聊天，上方附上一張 James Webb 望遠鏡圖片，下方是模型的圖庫標籤回答"
     },
     "alt:chatgpt:app:open-webui.slides[0].caption": {
-      "h": "1f38afea4e96",
-      "t": "我們寫的範例回答。"
+      "h": "cb33b7966cd3",
+      "t": "我們的測試（Open WebUI 0.14.3，離線）：提示上方附上一張望遠鏡圖片，並以圖庫標籤回答。"
     },
     "alt:chatgpt:app:open-webui.rev.intro": {
       "h": "a84c6d3eecf5",
@@ -249,12 +249,12 @@
       "t": "**專案讓檔案放在一起。**Jan 讓你一次把文件上傳到專案，每個聊天都能詢問相同檔案。"
     },
     "alt:chatgpt:app:jan.rev.bad[0]": {
-      "h": "a39a7a75110b",
-      "t": "**網頁搜尋可能把入門模型擠爆。**搜尋開啟時，Jan 自己的模型在 16 GB Mac 上兩次都沒空間，從未回答；搜尋關掉時，同一問題就成功了。"
+      "h": "ddbd94ddcb09",
+      "t": "**網頁搜尋可能讓入門模型耗盡空間。** 在 16 GB Mac 上，開啟網頁搜尋後，Jan 的入門模型完全無法回答，所以回覆失敗時請關閉搜尋。"
     },
     "alt:chatgpt:app:jan.rev.bad[1]": {
-      "h": "7af1bd7122c4",
-      "t": "**入門模型會弄錯事實。**搜尋關閉時，里斯本三天計畫包含在波多市的 São Bento 車站。"
+      "h": "2c9fdba6da22",
+      "t": "**入門模型會弄錯事實。** 未使用網頁搜尋時，它把 Porto 的 São Bento 車站放進了 Lisbon 的行程。"
     },
     "alt:chatgpt:app:jan.rev.bad[2]": {
       "h": "74d38bdfd857",
@@ -437,8 +437,8 @@
       "t": "若要將 ChatGPT 對話匯入 Gemini，您需要個人 Google 帳戶，且年滿 18 歲。**目前無法在 EEA、瑞士或英國使用匯入功能**。新對話的檔案請另外附加。"
     },
     "alt:chatgpt:cred[0].text": {
-      "h": "0efdc7dfa3d5",
-      "t": "Open WebUI 圖片：我們寫的範例回答。"
+      "h": "108b1ede46fb",
+      "t": "Open WebUI 圖片：我們對 0.14.3 版的離線測試；附上的圖片是 NASA 的 Cosmic Cliffs（NASA、ESA、CSA 與 STScI）。"
     },
     "orig:chatgpt:plans": {
       "h": "91a4a5147187",
@@ -733,12 +733,12 @@
       "t": "目前無法測試"
     },
     "gr:alternatives/chatgpt:Jan:Compatibility.s": {
-      "h": "3068b9975ef3",
-      "t": "Jan 的開發團隊沒有提供匯入過去聊天記錄的方式，因此我們無法測試將食譜聊天記錄匯入 Jan。"
+      "h": "cd7a4fa83da1",
+      "t": "Jan 0.8.8 在 Mac 上為三個新專案各自的全部 10 個檔案建立了文字索引。這些檔案由我們自行撰寫，因此不評分。我們未測試針對檔案內容的問答，也未測試從 ChatGPT 匯入過往對話。"
     },
     "gr:alternatives/chatgpt:Jan:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "未測試"
+      "h": "f83d298e6751",
+      "t": "未評級"
     },
     "gr:alternatives/chatgpt:Jan:Performance.s": {
       "h": "e5b8095568df",

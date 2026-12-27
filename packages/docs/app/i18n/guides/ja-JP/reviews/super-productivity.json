@@ -169,12 +169,8 @@
       "t": "時間単位で請求する人にも便利ですか？"
     },
     "rev:super-productivity:story:track-time.b[0].t[0]": {
-      "h": "293e3eec09a2",
-      "t": "**はい、そこが Todoist より優れている点です。** タイマーが標準搭載されているため、タスクと作業時間をひとつの場所で管理できます。"
-    },
-    "rev:super-productivity:story:track-time.b[1].t[0]": {
-      "h": "db2d559b21cb",
-      "t": "Todoist では Toggl Track のブラウザー拡張機能とアカウントを追加する必要があり、Todoist のウェブアプリでのみ使えます。"
+      "h": "f61bab4e4d68",
+      "t": "**はい、そこが Todoist よりも優れている点です。** タイマーが標準搭載されているため、タスクと作業時間はひとつの場所にまとまります。ウェブアプリでは、テストしたタスクで、30mの見積もりに対して1m使ったことが表示され、Working today も 1m になっていました。"
     },
     "rev:super-productivity:story:use-on-a-phone.heading": {
       "h": "0513e6033d1a",
@@ -441,8 +437,8 @@
       "t": "どちらのアプリでも、タスクに優先度を設定できます。Todoist は4段階、Super Productivity は「High」「Medium」「Low」の3段階です。"
     },
     "rev:super-productivity:perf": {
-      "h": "d2a9df8ac372",
-      "t": "**Super Productivity はプロジェクトを 1.2 秒で開き、Vikunja の 2.8 秒を上回りました。** 再読み込みは Super Productivity が約 2 秒、Vikunja が 2.8 秒でした。プロジェクトを開いた後の8回の検索は、どちらのアプリも合計約 1.8 秒でした。Todoist は1プロジェクトあたりの未完了タスク数が 300 件までに制限されているため、含めることができませんでした。"
+      "h": "5ee0cabc9493",
+      "t": "**Super Productivity は大きなプロジェクトを開くことと再読み込みが Vikunja より明らかに速いです。** プロジェクトが開いてしまえば、検索はどちらも同じくらい速く感じられます。Todoist はプロジェクトを未完了タスク 300 件までに制限するため、これらの計測には含まれていません。"
     },
     "orig:todoist:perf.summary": {
       "h": "d2a9df8ac372",
@@ -495,6 +491,18 @@
     "hl:super-productivity[3].source": {
       "h": "f8d8d3ab1734",
       "t": "Linux app store, 2026"
+    },
+    "rev:super-productivity:story:track-time.b[2].t[0]": {
+      "h": "db2d559b21cb",
+      "t": "Todoist では Toggl Track のブラウザー拡張機能とアカウントを追加する必要があり、Todoist のウェブアプリでのみ使えます。"
+    },
+    "rev:super-productivity:story:track-time.b[1].img[0].alt": {
+      "h": "1363c0a1559b",
+      "t": "ウェブアプリの Super Productivity の今日の画面。「Sketch the garden layout」のタイマーが動いており、見積もり30mに対して1m使ったことが表示され、ヘッダーの Working today は 1m になっています"
+    },
+    "rev:super-productivity:story:track-time.credit[0]": {
+      "h": "702cd22f85b1",
+      "t": "Linux 上の Super Productivity 20.4.0WB ウェブアプリ、2026年12月27日。今日の画面の上部をそのまま切り取っています。オフラインで Settings を開くと切り取りの下に NG0750 エラーが表示されたため、Focus mode と Schedule は表示されません。"
     }
   }
 }

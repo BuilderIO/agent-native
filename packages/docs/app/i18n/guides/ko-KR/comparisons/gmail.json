@@ -77,8 +77,8 @@
       "t": "Google 도움말 페이지"
     },
     "alt:gmail:app:thunderbird.intro": {
-      "h": "79443fcd5bd6",
-      "t": "Thunderbird는 Mozilla의 무료 데스크톱 메일 앱으로, 기존 계정에 연결하고 메일 사본을 컴퓨터에 보관합니다."
+      "h": "b23212dfb72f",
+      "t": "Thunderbird는 Mozilla의 무료 데스크톱 메일 앱으로, 기존 계정에 연결되고 메일 사본을 컴퓨터에 보관합니다. 클립에서는 Quick Filter에 Order가 이미 입력되어 가상 메시지 24개가 선택되어 있고, Tag 1 Important를 수동으로 적용하면 선택한 행이 빨간색으로 바뀝니다. 이후 Remove All Tags를 적용하면 선택 항목의 모든 태그가 제거됩니다. 이는 자동 규칙이 아닌 정렬 보조 기능입니다."
     },
     "alt:gmail:app:thunderbird.slides[0].alt": {
       "h": "1e0045b3a19c",
@@ -493,8 +493,16 @@
       "t": "**휴대폰의 Gmail 앱을 완전히 대체하지 못할 수도 있어요.** 휴대폰 앱, 오프라인 메일 또는 여러 계정을 한 목록에서 볼 수 있는지 확인하지 않았어요."
     },
     "cmp:gmail:speed[Thunderbird]": {
-      "h": "f6add060af12",
-      "t": "Thunderbird는 MailCraft와의 테스트에서 속도 등급을 받았습니다. 그 테스트에는 Gmail이 포함되지 않았습니다. Linux에서 로컬 폴더에 만든 메시지 100,000개로 MailCraft와 Thunderbird를 서로만 비교해 시간을 측정했습니다. 저희는 Get이 설치하는 웹 에디션이 아닌 MailCraft 데스크톱 앱의 시간을 측정했습니다. Thunderbird의 검색은 Quick Filter였습니다. 결과가 처음 나타날 때까지만 측정해도 Thunderbird는 여전히 D 등급을 받았을 것입니다."
+      "h": "e9a55cb8c91f",
+      "t": "Thunderbird는 MailCraft와의 테스트에서 속도 등급 문자를 받았습니다. Gmail은 그 테스트에 포함되지 않았습니다. Linux에서 만든 메시지 100,000개가 든 로컬 폴더로 시간을 쟀습니다. Outlook은 시간을 재지 않았습니다. MailCraft의 데스크톱 앱을 측정했고, 브라우저나 Mac 에디션은 측정하지 않았습니다. Thunderbird의 검색은 Quick Filter였습니다. Thunderbird는 첫 결과까지만 세어도 여전히 D를 받습니다."
+    },
+    "alt:gmail:app:thunderbird.rev.clip.alt": {
+      "h": "95b97ee8b730",
+      "t": "가상의 Orders 폴더가 열린 Thunderbird. Quick Filter에 Order가 이미 입력되어 있고 메시지 24개가 선택되어 있습니다. Tag 1 Important를 적용하면 선택한 행이 빨간색으로 바뀌고, 이후 Remove All Tags가 선택 항목의 모든 태그를 제거해 파란 행을 복원합니다."
+    },
+    "alt:gmail:cred[1].text": {
+      "h": "661dff04b06f",
+      "t": "Thunderbird 클립: 가상의 Orders 폴더를 녹화한 영상입니다. 실제 메시지는 없습니다."
     }
   }
 }

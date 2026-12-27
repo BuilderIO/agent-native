@@ -65,6 +65,20 @@ credit(
 );
 credit(
   {
+    text: "PostHog demo project, captured on our own server",
+    href: "https://posthog.com/docs/product-analytics/dashboards",
+  },
+  "/store-preview/guides/amplitude/funnel-posthog.webp",
+);
+credit(
+  {
+    text: "PostHog demo project, captured on our own server",
+    href: "https://posthog.com/docs/product-analytics/dashboards",
+  },
+  "/store-preview/guides/posthog/dashboard-posthog.webp",
+);
+credit(
+  {
     text: "PostHog, running locally on sample data",
     href: "https://posthog.com/docs/experiments/analyzing-results",
   },
@@ -191,6 +205,11 @@ credit(
   { text: "Immich", href: "https://immich.app/" },
   "/store-preview/guides/immich/faces-immich.webp",
   "/store-preview/guides/immich/phone-backup-immich.webp",
+);
+credit(
+  { text: "LibreCAD", href: "https://librecad.org/" },
+  "/store-preview/guides/librecad/librecad-island-clip.mp4",
+  "/store-preview/guides/librecad/librecad-island-clip.webp",
 );
 credit(
   { text: "Manus", href: "https://manus.im/blog/introducing-manus-flex" },
@@ -556,6 +575,8 @@ credit(
   libraryOfCongress("/store-preview/apps/immich-photo-credits.txt"),
   "/store-preview/apps/immich.webp",
   "/store-preview/apps/immich-2.webp",
+  "/store-preview/guides/immich/immich-landscapes-clip.mp4",
+  "/store-preview/guides/immich/immich-landscapes-clip.webp",
 );
 credit(
   works.macleod,

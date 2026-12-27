@@ -117,8 +117,8 @@
       "t": "Un rectángulo en FigCraft pasa de tener esquinas rectas a redondeadas y vuelve a tenerlas rectas al cambiar el radio de las esquinas."
     },
     "rev:figcraft:perf": {
-      "h": "6799b1c35d63",
-      "t": "**FigCraft fue el más rápido en las tres tareas.** Abrir el diseño tardó 1.6 segundos en FigCraft, 8.6 en Agent-Native Design y 12.7 en OpenPencil.\n\nCopiar 70 objetos tardó 0.6 segundos en FigCraft, 4.5 en OpenPencil y 21.8 en Agent-Native Design, que desarrollamos nosotros. Exportar un PNG estuvo más igualado, entre 1.3 y 2 segundos.\n\nDesign ya había guardado las 70 copias cuando terminó de dibujarlas. Guardar a mano después tardó otros 7.5 segundos en FigCraft y 14.2 en OpenPencil, incluidas nuestras elecciones en la ventana de guardar."
+      "h": "1d3d3bcddf69",
+      "t": "**FigCraft se sintió notablemente más rápida en un diseño grande**, sobre todo al abrir un archivo pesado o duplicar decenas de objetos a la vez. OpenPencil tardó más en abrirse, y Agent-Native Design (que creamos nosotros) se pausó más tiempo al duplicar.\n\n**Exportar un PNG grande se sintió rápido en las tres**, con poca diferencia entre ellas. Agent-Native Design guarda los cambios mientras dibuja, mientras que FigCraft y OpenPencil guardan cuando lo haces tú."
     },
     "rev:figcraft:method[0][0]": {
       "h": "30bef1721906",
@@ -205,16 +205,16 @@
       "t": "Se importaron 19 de 21"
     },
     "rev:figcraft:compat.table.row[0].c[1]": {
-      "h": "174627493d7b",
-      "t": "Los seis diseños que pudimos comparar al abrirlos tenían un aspecto distinto. No pudimos evaluar las otras 13 importaciones y **dos archivos más hicieron que FigCraft se bloqueara al importarlos**."
+      "h": "72671867afa3",
+      "t": "**Los archivos complejos de Figma pueden hacer que FigCraft se cierre al importarlos** (dos de 21 lo hicieron), y las importaciones que pudimos comparar se vieron distintas al abrirlas todas."
     },
     "rev:figcraft:compat.table.row[1].c[0]": {
-      "h": "896d8da2bd0d",
-      "t": "5 de 19 coincidían salvo por nuestro cambio"
+      "h": "f3c9df0c9897",
+      "t": "5 de 19 coincidieron aparte de la edición"
     },
     "rev:figcraft:compat.table.row[1].c[1]": {
-      "h": "6b87fd510704",
-      "t": "Nuestro encabezado siguió siendo editable y se mostró exactamente como lo escribimos en las 19 copias. La exportación **omite los comentarios, las notas para desarrolladores, las medidas y los rellenos de patrón**."
+      "h": "5c94c20dc9fd",
+      "t": "El texto editado se conservó intacto y editable en todas las copias, aunque la mayoría de los diseños se desplazó visualmente. La exportación **omite comentarios, notas para desarrolladores, medidas y rellenos de patrón**."
     },
     "rev:figcraft:compat.table.row[2].c[0]": {
       "h": "b8fc38ebd99f",
@@ -269,8 +269,8 @@
       "t": "¿Puede actualizar un botón en todos los sitios donde aparece?"
     },
     "rev:figcraft:story:change-every-button.b[0].t[0]": {
-      "h": "0f8eb3d5825d",
-      "t": "**Cambie un botón y sus copias enlazadas se actualizarán en todo el archivo.** Cambiamos el botón principal de blanco a naranja y las cuatro tarjetas de producto adoptaron el nuevo color."
+      "h": "656ca2019b4e",
+      "t": "**Cambia un botón y sus copias vinculadas se actualizan en todo el archivo.** Cambiar el botón principal de abajo de blanco a naranja actualiza a la vez las cuatro tarjetas de producto."
     },
     "rev:figcraft:story:change-every-button.b[1].t[0]": {
       "h": "661f6548211e",
@@ -557,8 +557,8 @@
       "t": "FigCraft"
     },
     "rev:figcraft:story:trip-card-layout.b[2].t[0]": {
-      "h": "e1ed71a82982",
-      "t": "Probamos esto en una página creada en FigCraft. Si vas a traer un diseño desde Figma, compruébalo en cada ancho que pienses usar."
+      "h": "90f0c2a7295d",
+      "t": "No hemos probado el ajuste de texto en un diseño importado desde Figma, así que comprueba las páginas importadas en cada ancho que planees usar."
     },
     "hl:figcraft[0].text": {
       "h": "1b2cfd173f24",

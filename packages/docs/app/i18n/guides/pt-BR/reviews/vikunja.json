@@ -5,8 +5,8 @@
       "t": "Avaliação do Vikunja: é uma boa alternativa ao Todoist em 2027?"
     },
     "rev:vikunja:edition": {
-      "h": "26f0f3043e2c",
-      "t": "Testado em dezembro de 2026 em um navegador no Mac"
+      "h": "795bee6bb713",
+      "t": "Testado em dezembro de 2026 em um navegador no Mac. O painel de compartilhamento foi examinado em uma instância auto-hospedada do Vikunja 2.9.1 no Linux, com contas locais inventadas; nenhum projeto foi compartilhado."
     },
     "rev:vikunja:intro": {
       "h": "5c7458b4abde",
@@ -81,8 +81,8 @@
       "t": "**Os apps para celular ainda não estão prontos.** O Android tem uma versão de teste e o app para iPhone ainda não foi lançado. Então, se sua lista de tarefas fica no celular, continue com o Todoist."
     },
     "rev:vikunja:v.bad[2]": {
-      "h": "f44a6dfa3ea8",
-      "t": "**Confira as datas.** Não é possível repetir uma tarefa em uma regra como a primeira terça-feira do mês. E um CSV de duas linhas no formato do Todoist foi importado com “toda sexta-feira”, mas sem data, repetição ou aviso."
+      "h": "3a817a034034",
+      "t": "**Confira suas datas.** Ele não consegue repetir em uma regra como a primeira terça-feira do mês, e uma importação CSV pode descartar regras recorrentes como “toda sexta-feira” sem data, sem repetição e sem aviso."
     },
     "rev:vikunja:win.alt": {
       "h": "79d03d9025f0",
@@ -101,8 +101,8 @@
       "t": "Posso transferir minhas tarefas do Todoist para o Vikunja?"
     },
     "rev:vikunja:compat.body": {
-      "h": "975f8964c393",
-      "t": "**Você precisa configurar as colunas: com as opções padrão do Vikunja, o arquivo no formato do Todoist (criado para o teste, não salvo pelo Todoist) geraria duas tarefas sem título, urgentes e sem datas.**"
+      "h": "f5d3e4cabe7d",
+      "t": "**Defina as colunas você mesmo ao importar um CSV no estilo Todoist.** O mapeamento padrão do Vikunja pode transformar linhas em tarefas urgentes sem título e sem datas, e não testamos um arquivo exportado direto do Todoist."
     },
     "rev:vikunja:compat.evidence": {
       "h": "0f008dec05a6",
@@ -137,28 +137,28 @@
       "t": "Funciona depois de mapear as colunas"
     },
     "rev:vikunja:compat.table.row[1].c[1]": {
-      "h": "cddb6aa7b40c",
-      "t": "Com as colunas de título e data de vencimento configuradas e a prioridade desativada, os dois nomes e a data simples chegaram. Um marcador escrito como @Rooms permaneceu no título da tarefa, e **uma tarefa com vencimento “every Friday” chegou sem data, repetição ou aviso**."
+      "h": "c277457fa38a",
+      "t": "Mapeie você mesmo as colunas de título e de data de vencimento (deixando a prioridade sem mapear) para que nomes e datas simples importem limpos. Rótulos no título ficam como texto simples, e **datas recorrentes como “toda sexta-feira” podem chegar sem data, sem repetição e sem aviso**."
     },
     "rev:vikunja:story:sharing-in-vikunja.heading": {
       "h": "9a3f2bf6abb9",
       "t": "Posso compartilhar um projeto no Vikunja?"
     },
     "rev:vikunja:story:sharing-in-vikunja.body": {
-      "h": "0e7e35a10708",
-      "t": "**Sim, mas o compartilhamento gratuito do Todoist talvez já seja suficiente.** O Todoist permite que até cinco pessoas participem de cada um dos cinco projetos pessoais, além de cinco projetos de equipe.\n\nO Vikunja faz sentido quando isso já não é suficiente ou quando você quer manter as tarefas no seu próprio servidor, onde o compartilhamento é gratuito para qualquer número de pessoas. Nós mesmos não compartilhamos um projeto.\n\nVocê pode compartilhar com uma pessoa, com uma equipe ou por um link que funciona sem uma conta. Você decide se cada pessoa pode apenas visualizar ou também adicionar tarefas. Também pode colocar uma senha no link ou excluí-lo para encerrar o acesso.\n\n**Confira o plano se você pretende usar a hospedagem paga.** O plano de €4 permite compartilhar apenas por link.\n\nO compartilhamento entre contas começa em €10 por mês para até cinco pessoas."
+      "h": "06d3cfeaffa7",
+      "t": "**Sim, mas o compartilhamento gratuito do Todoist talvez já seja suficiente.** O Todoist permite que até cinco pessoas participem de cada um dos cinco projetos pessoais, além de cinco projetos de equipe.\n\nO Vikunja faz sentido quando você supera esse limite ou quer manter as tarefas no seu próprio servidor, onde o compartilhamento é gratuito para qualquer número de pessoas. Nós mesmos não compartilhamos um projeto.\n\nVocê pode compartilhar com uma pessoa, com uma equipe ou por um link que funciona sem uma conta. Você decide se cada um pode apenas visualizar ou também adicionar tarefas, e pode colocar uma senha no link ou excluí-lo para encerrar o acesso. Na nossa instância auto-hospedada no Linux, o painel mostrava listas de usuários e de equipes vazias e um botão de compartilhamento por link; não criamos nenhum link e não compartilhamos nada.\n\n**Confira o plano se você pretende usar a hospedagem paga.** O plano de €4 permite compartilhar apenas por link.\n\nO compartilhamento entre contas começa em €10 por mês para até cinco pessoas."
     },
     "rev:vikunja:story:sharing-in-vikunja.credit[0]": {
+      "h": "a2d53a534aab",
+      "t": "Vikunja 2.9.1 auto-hospedado no Linux, apenas o painel. Nosso projeto fictício Seed swap; nenhum projeto foi compartilhado."
+    },
+    "rev:vikunja:story:sharing-in-vikunja.credit[1]": {
       "h": "90f93832aaad",
       "t": "Como funciona o compartilhamento"
     },
-    "rev:vikunja:story:sharing-in-vikunja.credit[1]": {
+    "rev:vikunja:story:sharing-in-vikunja.credit[2]": {
       "h": "9e5ff86cd85c",
       "t": "Limites do Todoist"
-    },
-    "rev:vikunja:story:sharing-in-vikunja.credit[2]": {
-      "h": "30564db99b42",
-      "t": "Preços do Vikunja"
     },
     "rev:vikunja:story:timeline-in-vikunja.heading": {
       "h": "19774c0b6c25",
@@ -405,8 +405,8 @@
       "t": "Não testado"
     },
     "rev:vikunja:perf": {
-      "h": "d2a9df8ac372",
-      "t": "**O Super Productivity abriu o projeto em 1,2 segundo, em comparação com 2,8 no Vikunja.** Recarregar levou cerca de 2 segundos no Super Productivity e 2,8 no Vikunja. Depois que o projeto foi aberto, as oito buscas levaram cerca de 1,8 segundo no total em qualquer um dos aplicativos. O Todoist limita cada projeto a 300 tarefas abertas, então não pudemos incluí-lo."
+      "h": "5ee0cabc9493",
+      "t": "**O Super Productivity abre e recarrega um projeto grande visivelmente mais rápido que o Vikunja.** Depois que o projeto está aberto, buscar parece igualmente rápido nos dois; o Todoist limita projetos a 300 tarefas abertas, então não está nestes tempos."
     },
     "orig:todoist:perf.summary": {
       "h": "d2a9df8ac372",
@@ -427,6 +427,18 @@
     "orig:todoist:perf.evidence": {
       "h": "dcae86c9ea2b",
       "t": "Como cronometramos as tarefas e cada execução"
+    },
+    "rev:vikunja:story:sharing-in-vikunja.credit[3]": {
+      "h": "30564db99b42",
+      "t": "Preços do Vikunja"
+    },
+    "rev:vikunja:story:sharing-in-vikunja.img[0].alt": {
+      "h": "85b25bb9b9ea",
+      "t": "Painel Share this project do Vikunja para nosso projeto fictício Seed swap, com listas de usuários e de equipes vazias e um botão Create a link share"
+    },
+    "rev:vikunja:story:sharing-in-vikunja.img[1].alt": {
+      "h": "eb537961d095",
+      "t": "Formulário de compartilhamento por link do Vikunja com o menu Permission aberto em Read only, com Read & write e Admin também oferecidos, e um campo de senha opcional vazio"
     }
   }
 }

@@ -329,8 +329,8 @@
       "t": "Apple Notes 中選取了 #coast 和 #packing，並顯示兩則符合的筆記：Friday at the shore 和 Saturday picnic"
     },
     "orig:apple-notes:perf.summary": {
-      "h": "c3336ca8e274",
-      "t": "**Apple Notes 在 0.14 秒內開啟一則約 176,000 字的筆記。**Memos 花了 0.79 秒，AFFiNE 則花了 18.3 秒。將文字貼上至按下 Save 前，Memos 最快，花了 0.40 秒；Apple Notes 花了 1.17 秒，AFFiNE 花了 4 分 51 秒。在 Memos 中使用 Chrome 搜尋找到一個字花了 0.13 秒，Apple Notes 花了 0.19 秒，AFFiNE 花了 1.86 秒。較短的筆記用起來可能會覺得差異小得多。"
+      "h": "7fbe86993c7d",
+      "t": "**Apple Notes 在 0.14 秒內開啟一份約 176,000 字的筆記。** Memos 花 0.79 秒，AFFiNE 花 18.3 秒。貼上在 Memos 中最快，在 AFFiNE 中以分鐘計最慢。尋找一個詞在 Apple Notes 與 Memos 中很快，在 AFFiNE 中較慢。較短的筆記感覺可能接近得多。"
     },
     "orig:apple-notes:perf.scope": {
       "h": "be5f17cabe97",
@@ -485,24 +485,24 @@
       "t": "GitHub, 2026"
     },
     "cmp:apple-notes:trial.summary": {
-      "h": "c3336ca8e274",
-      "t": "**Apple Notes 在 0.14 秒內開啟一則約 176,000 字的筆記。**Memos 花了 0.79 秒，AFFiNE 則花了 18.3 秒。將文字貼上至按下 Save 前，Memos 最快，花了 0.40 秒；Apple Notes 花了 1.17 秒，AFFiNE 花了 4 分 51 秒。在 Memos 中使用 Chrome 搜尋找到一個字花了 0.13 秒，Apple Notes 花了 0.19 秒，AFFiNE 花了 1.86 秒。較短的筆記用起來可能會覺得差異小得多。"
+      "h": "7fbe86993c7d",
+      "t": "**Apple Notes 在 0.14 秒內開啟一份約 176,000 字的筆記。** Memos 花 0.79 秒，AFFiNE 花 18.3 秒。貼上在 Memos 中最快，在 AFFiNE 中以分鐘計最慢。尋找一個詞在 Apple Notes 與 Memos 中很快，在 AFFiNE 中較慢。較短的筆記感覺可能接近得多。"
     },
     "cmp:apple-notes:trial.method": {
       "h": "0ec73e72b143",
       "t": "我們在 2026 年 12 月 26 日，使用同一部 Mac mini（M4、10 核心、16 GB 記憶體、macOS 26.6.2），為 Apple Notes 4.13、AFFiNE 0.27.4 和 Memos 26.11.3 計時。每個應用程式都使用同一份自製 Markdown 指南，約 176,000 字。每項作業各執行三次，輪流調整應用程式的測試順序，並採用中間值。比最快的應用程式慢不到 0.1 秒不扣分。我們連續拍照。Apple Notes 的畫面中位間隔為 19 毫秒，AFFiNE 為 22 毫秒，Memos 為 28 毫秒。我們將內容貼到空白筆記中，並等待最後一行出現。Apple Notes 將 Markdown 符號保留為文字。AFFiNE 將文字轉成格式化區塊。按下 Save 前，Memos 會在編輯器中顯示清單和核取方塊。儲存時間不列入計時。要開啟已儲存的筆記，我們會在清單中點選它，並等待第一個文字畫面出現。搜尋時，我們輸入只出現一次、位於最後一行的字。經過前幾次不計時的嘗試後，我們決定等待該行出現並確認找到符合項目。畫面首次正確且靜止 0.2 秒時就停止計時，不計入這段等待時間。Apple Notes 將筆記儲存在 Mac 上。Memos 在同一部 Mac 上透過 Chrome 159.0.8154.113 執行。管理員將每則備忘錄的上限從 8 KiB 調高至 1,024 KiB，以容納我們 933 KiB 的指南。Memos 沒有筆記內搜尋功能，因此我們使用 Chrome 的搜尋功能。AFFiNE 在離線狀態下透過拒絕連線的代理伺服器執行。計時結束後，每次離線關閉 AFFiNE 時都會當機。我們重新開啟每份已儲存的指南，確認第一行和最後一行都在。沒有發現內容遺失。"
     },
     "cmp:apple-notes:trial.gn[Apple Notes]": {
-      "h": "3f637c8467e9",
-      "t": "Apple Notes 得分 75.6，略高於 B 級所需的 75 分。只要差了百分之幾秒，就可能降到 C 級。"
+      "h": "35545681e07e",
+      "t": "難分難捨：Apple Notes 得到 75.6，僅略高於 B 所需的 75，所以正負零點幾秒都可能讓它變成 C。"
     },
     "cmp:apple-notes:trial.gn[Memos]": {
-      "h": "f64cd0f306dc",
-      "t": "我們計算貼上文字到按下 Save 前的時間，並在備忘錄中使用 Chrome 的搜尋功能。"
+      "h": "4f882bfae977",
+      "t": "Memos 無法在筆記內搜尋，所以其尋找時間使用 Chrome 的搜尋。它的貼上時間在儲存前就停止。"
     },
     "cmp:apple-notes:trial.gn[AFFiNE]": {
-      "h": "dcac4ba62de5",
-      "t": "AFFiNE 將約 176,000 字轉成格式化區塊。每次離線關閉時都會當機。重新開啟筆記後，我們沒有發現內容遺失。"
+      "h": "2ec995a3e5d4",
+      "t": "AFFiNE 會將貼上的文字轉成格式化區塊。我們離線結束它時每次都當機，但重新開啟時沒有遺失工作。"
     },
     "cmp:apple-notes:qa[0][0]": {
       "h": "7f2f5078ac25",

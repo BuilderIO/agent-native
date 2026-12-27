@@ -57,8 +57,8 @@
       "t": "Um cliente envia um desenho do AutoCAD para você fazer uma pequena alteração. **Ele ainda vai conseguir editá-lo** quando você devolver o arquivo?"
     },
     "rev:cadcraft:v.good[0]": {
-      "h": "111a755d0b57",
-      "t": "**Mantenha os recortes livres ao aplicar hachura a um painel.** A hachura continuou editável quando reabrimos o DXF e foi impressa em preto sem preencher os furos."
+      "h": "bb5f7f012c3a",
+      "t": "**Mantenha os recortes livres ao hachurar um painel.** O padrão no nosso painel foi impresso em preto e continuou editável no DXF salvo."
     },
     "rev:cadcraft:v.good[1]": {
       "h": "6ba203f1a828",
@@ -101,8 +101,8 @@
       "t": "Três círculos em uma grade do CADCraft, com Tool Sets, Layers e Properties abertos. O menu File é aberto, Save As… fica destacado e o menu se fecha. O desenho continua marcado como não salvo."
     },
     "rev:cadcraft:perf": {
-      "h": "b3f0aa9540ea",
-      "t": "**O CADCraft economizou mais tempo quando movemos um desenho inteiro.** Em uma planta grande como a nossa, esperamos cerca de dois segundos, em vez de onze no AutoCAD.\n\nO CADCraft também reduziu o zoom e gerou um PDF mais rápido. Ele abriu o arquivo um pouco mais depressa, mas os dois apps foram rápidos o bastante para que você mal percebesse a diferença."
+      "h": "ef9aeeacbb64",
+      "t": "**Mover um plano inteiro foi muito mais rápido no CADCraft.** Mal percebemos diferença ao abrir o desenho."
     },
     "rev:cadcraft:method[0][0]": {
       "h": "b749e8e21b9f",
@@ -129,12 +129,12 @@
       "t": "O CADCraft adicionou uma camada vazia a 17 cópias. Em outra, duas linhas abaixo das instruções de perfuração ficaram mais curtas."
     },
     "rev:cadcraft:method[6][0]": {
-      "h": "90722432ed6f",
-      "t": "Ele não conseguiu abrir os dois DWGs, e nenhum dos 20 passou. O AutoCAD não conseguiu abrir uma das cópias salvas pelo CADCraft."
+      "h": "61551503e939",
+      "t": "O CADCraft abriu todos os 18 DXFs e nenhum dos DWGs. Nenhum dos 20 passou."
     },
     "rev:cadcraft:method[7][0]": {
-      "h": "20999707d539",
-      "t": "Em 14 desenhos, o conteúdo parecia correto nos dois apps."
+      "h": "1d1ab7465d64",
+      "t": "Em 14, o desenho em si ficou correto nos dois apps. O AutoCAD não conseguiu abrir uma das cópias que o CADCraft salvou."
     },
     "rev:cadcraft:method[8][0]": {
       "h": "17560baecadb",
@@ -197,8 +197,8 @@
       "t": "0 de 20 aprovados"
     },
     "rev:cadcraft:compat.table.row[1].c[1]": {
-      "h": "dc400c074566",
-      "t": "O CADCraft abriu todos os 18 arquivos DXF e nenhum dos dois arquivos DWG. Quatorze desenhos ficaram com a aparência correta nos dois aplicativos. Mesmo assim, 17 cópias ganharam uma camada vazia. Duas linhas sob as notas da furadeira ficaram curtas em um dos desenhos. **O AutoCAD não conseguiu abrir uma cópia salva**."
+      "h": "ad6c44ad7425",
+      "t": "**O AutoCAD não conseguiu abrir uma cópia salva.** Confira também as linhas em volta das notas de furação, já que duas voltaram curtas em um desenho."
     },
     "rev:cadcraft:compat.table.row[2].c[0]": {
       "h": "ecaf4b6fcb42",
@@ -213,8 +213,8 @@
       "t": "Não há suporte a desenhos vinculados aqui"
     },
     "rev:cadcraft:compat.table.row[3].c[1]": {
-      "h": "33352d1c6b70",
-      "t": "O DXF abriu em outra aba em vez de aparecer na planta. O aplicativo para desktop oferece suporte a vínculos, mas, ao fechar o arquivo, esquece quais deles você descarregou."
+      "h": "6a5d846b330d",
+      "t": "Peça um plano autossuficiente, porque o DXF vinculado abriu em uma aba separada. O app para desktop suporta links, mas esquece quais você descarregou quando fecha o arquivo."
     },
     "rev:cadcraft:story:draft-a-panel.heading": {
       "h": "1488a5368bdf",
@@ -237,12 +237,12 @@
       "t": "Como verifico o tamanho de um furo sem indicação?"
     },
     "rev:cadcraft:story:check-a-hole.b[0].t[0]": {
-      "h": "64fe5aab49d2",
-      "t": "**Selecione o círculo para ver o diâmetro.** Nesta placa, o painel de propriedades mostrou o raio e o diâmetro da abertura à esquerda."
+      "h": "e6f268ec7c28",
+      "t": "**Selecione o círculo para ler seu diâmetro.** Propriedades mostra o raio e o diâmetro."
     },
     "rev:cadcraft:story:check-a-hole.b[1].t[0]": {
-      "h": "58b62d826de8",
-      "t": "O furo tem 98 unidades de desenho de diâmetro. Antes de encomendar uma peça com um furo de 98 mm, confira se o desenho usa milímetros."
+      "h": "a277d78ee4d2",
+      "t": "O furo esquerdo mede 98 unidades de desenho. Isso significa 98 mm apenas se o desenho usar milímetros."
     },
     "rev:cadcraft:story:check-a-hole.b[2].img[0].alt": {
       "h": "7b3962586c36",

@@ -1,7 +1,7 @@
 import type { Trial } from "../store-fieldwork";
 
 const gimpSummary =
-  "**GIMP was faster on all three jobs on Linux.** If you save layered files often, the biggest difference was writing a PSD, about nine seconds in GIMP against 19 in PhotoCraft.\n\nBoth kept the picture intact in PNG and PSD. These were simple image layers, so the result says nothing about editing text or effects later.";
+  "**GIMP was faster on all three jobs on Linux.** The biggest saving came when writing a layered PSD, which took about half as long as in PhotoCraft.\n\nBoth preserved the picture in PNG and PSD. The layers were simple images, so we can’t tell whether text or effects would stay editable.";
 
 export const gimpTrial: Trial = {
   platform: "linux",

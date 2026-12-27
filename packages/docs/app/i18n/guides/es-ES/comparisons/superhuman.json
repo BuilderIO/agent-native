@@ -81,8 +81,8 @@
       "t": "El sitio web de Superhuman"
     },
     "alt:superhuman:app:thunderbird.intro": {
-      "h": "961811936345",
-      "t": "Thunderbird es una aplicación de correo gratuita para ordenador de Mozilla que **funciona con Gmail y Microsoft 365 y guarda copias sin conexión**."
+      "h": "12ef13b151f9",
+      "t": "Thunderbird es una aplicación gratuita de correo para escritorio, de Mozilla, que **funciona con Gmail y Microsoft 365 y guarda copias sin conexión**. En el clip, Order ya está en Quick Filter con 24 mensajes inventados seleccionados, y Tag 1 Important tiñe de rojo a mano las filas seleccionadas. Remove All Tags borra entonces todas las etiquetas de la selección: es una ayuda para ordenar, no una regla automática."
     },
     "alt:superhuman:app:thunderbird.slides[0].alt": {
       "h": "1e0045b3a19c",
@@ -561,8 +561,16 @@
       "t": "Hilo de la comunidad de Superhuman"
     },
     "cmp:superhuman:speed[Thunderbird]": {
-      "h": "a5953d12c308",
-      "t": "Thunderbird obtuvo su calificación de velocidad en nuestra prueba con MailCraft. Superhuman no participó en esa prueba. Cronometramos MailCraft y Thunderbird en Linux, solo el uno frente al otro, con 100,000 mensajes inventados en una carpeta local. Cronometramos la aplicación de escritorio de MailCraft, no la edición web que instala Get. La búsqueda de Thunderbird fue su Filtro rápido. Si contáramos solo hasta que aparecen los resultados por primera vez, Thunderbird seguiría obteniendo una D."
+      "h": "23adb68890fe",
+      "t": "Thunderbird obtuvo su letra de velocidad en nuestra prueba con MailCraft. Superhuman no estaba en esa prueba. Cronometrado en Linux en una carpeta local de 100.000 mensajes inventados; Outlook no se cronometró. Se cronometró la app de escritorio de MailCraft, no la edición para navegador ni para Mac. La búsqueda de Thunderbird fue su Quick Filter. Thunderbird seguiría obteniendo una D aunque contáramos hasta los primeros resultados."
+    },
+    "alt:superhuman:app:thunderbird.rev.clip.alt": {
+      "h": "95b97ee8b730",
+      "t": "Thunderbird con una carpeta inventada llamada Orders. Order ya está en Quick Filter y hay 24 mensajes seleccionados. Tag 1 Important tiñe de rojo las filas seleccionadas, y luego Remove All Tags borra todas las etiquetas de la selección y restaura las filas azules."
+    },
+    "alt:superhuman:cred[1].text": {
+      "h": "661dff04b06f",
+      "t": "Clip de Thunderbird: nuestra grabación de una carpeta inventada llamada Orders, sin mensajes reales."
     }
   }
 }

@@ -363,6 +363,15 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
         delete (expected as Record<string, unknown>).performanceHref;
         delete (expected as Record<string, unknown>).performanceNote;
       }
+      // oracle-change: The Premiere Pro comparison takes every letter from its own speed test. These reviews keep their CapCut letters.
+      if (slug === "premiere-pro" && paired)
+        for (const key of [
+          "performance",
+          "performanceHref",
+          "performanceNote",
+          "performanceRange",
+        ])
+          delete (expected as Record<string, unknown>)[key];
       expect(page.scores).toContainEqual(expect.objectContaining(expected));
       expect(html.split('id="score-' + row.id + '"')).toHaveLength(2);
       expect(decodeHtml(html)).toContain(row.app);

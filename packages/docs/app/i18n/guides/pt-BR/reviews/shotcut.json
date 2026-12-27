@@ -73,8 +73,8 @@
       "t": "**Seus projetos do Premiere Pro não abrem.** Também não encontramos uma forma de importar uma linha do tempo editável do Premiere. Termine o trabalho que começou no Premiere antes de mudar."
     },
     "rev:shotcut:v.bad[1]": {
-      "h": "0b54754b98c7",
-      "t": "**Feche o projeto antes de sair.** O Shotcut travou todas as vezes que saímos com um projeto aberto, embora nosso trabalho tenha sido salvo, e não travou nenhuma vez quando fechamos o projeto primeiro. Os relatos de outras pessoas variam, de travamentos frequentes a funcionamento perfeitamente estável, então salve com frequência."
+      "h": "b05f193de06f",
+      "t": "**Feche seu projeto antes de sair.** O Shotcut travava toda vez que saíamos com um projeto aberto, embora nosso trabalho salvo estivesse intacto. Outras pessoas relatam de travamentos frequentes a nenhum problema, então salve com frequência."
     },
     "rev:shotcut:v.bad[2]": {
       "h": "2b4b56e0d496",
@@ -85,12 +85,12 @@
       "t": "Um filme de viagem aberto no Shotcut, com um filtro de contraste à esquerda, um fiorde nevado com o título Arctic Norway na prévia e títulos, filmagens e música na linha do tempo"
     },
     "rev:shotcut:slides[0].alt": {
-      "h": "63db6670c378",
-      "t": "Um filme de viagem aberto no Shotcut, com um filtro de contraste à esquerda, um fiorde nevado com o título Arctic Norway na pré-visualização e títulos, imagens e música na linha do tempo"
-    },
-    "rev:shotcut:slides[1].alt": {
       "h": "97c5723802de",
       "t": "Shotcut com suas ferramentas de cor ao lado de uma cachoeira congelada"
+    },
+    "rev:shotcut:slides[1].alt": {
+      "h": "63db6670c378",
+      "t": "Um filme de viagem aberto no Shotcut, com um filtro de contraste à esquerda, um fiorde nevado com o título Arctic Norway na prévia e títulos, filmagens e música na linha do tempo"
     },
     "rev:shotcut:slides[2].alt": {
       "h": "e263fb3247cb",
@@ -101,8 +101,8 @@
       "t": "O Premiere Pro é a referência para o próprio formato, então não o testamos separadamente. Ele recebe a pontuação máxima em Geral."
     },
     "rev:shotcut:method[1][0]": {
-      "h": "526d41ea926a",
-      "t": "Abrimos três projetos finalizados na janela do Shotcut em um Mac e examinamos os menus, as ferramentas e os filtros. Não editamos um filme inteiro nele manualmente. Testamos os sete arquivos no Shotcut 26.11.15 no Linux e testamos novamente o XML do Final Cut Pro 7 no Windows. O comando Open File rejeita esse arquivo, porque "
+      "h": "4ca5efd418ee",
+      "t": "Abrimos três projetos prontos na janela do Shotcut em um Mac e percorremos seus menus, ferramentas e filtros. Não editamos um filme inteiro nele à mão. Experimentamos três projetos públicos do Premiere e um arquivo em cada um dos outros quatro formatos no Shotcut 26.11.15 no Linux, e o XML do Final Cut Pro 7 novamente no Windows. O Abrir Arquivo rejeita esse arquivo, porque "
     },
     "rev:shotcut:method[1][1]": {
       "h": "641fff4fb3e5",
@@ -197,16 +197,16 @@
       "t": "Não é compatível com Linux"
     },
     "rev:shotcut:compat.table.row[0].c[1]": {
-      "h": "f7a47e772ed4",
-      "t": "O Shotcut não tem como importá-los, e nenhum dos projetos de exemplo públicos que testamos abriu."
+      "h": "e10366f1afff",
+      "t": "O Shotcut não tem como importá-los. Termine os projetos que você já começou antes de migrar."
     },
     "rev:shotcut:compat.table.row[1].c[0]": {
       "h": "e348a0880736",
       "t": "Nenhum abriu como uma edição"
     },
     "rev:shotcut:compat.table.row[1].c[1]": {
-      "h": "7d174ee91a41",
-      "t": "O Shotcut não abriu nenhum deles como uma edição quando testamos um de cada tipo. A importação de EDL e OpenTimelineIO está planejada. Por enquanto, **planeje trazer apenas suas filmagens e vídeos finalizados**."
+      "h": "6775c13f553c",
+      "t": "Seus cortes não serão levados. A importação de EDL e OpenTimelineIO está planejada. Por enquanto, **planeje trazer apenas sua filmagem e seus vídeos prontos**."
     },
     "rev:shotcut:compat.table.row[2].c[0]": {
       "h": "9f47a18ae11e",
@@ -397,8 +397,8 @@
       "t": ", deixe o Shotcut analisar o clipe e carregue esse movimento em um filtro de texto."
     },
     "rev:shotcut:story:tracking.b[1].t[0]": {
-      "h": "792f26dd7f7c",
-      "t": "Você só precisa rastrear uma vez: o mesmo movimento também pode orientar uma máscara ou uma imagem que você colocou por cima. Rastreamos um clipe, mas não testamos anexar texto."
+      "h": "f81f9152c5f2",
+      "t": "Você só rastreia uma vez: o mesmo movimento também pode guiar uma máscara ou uma imagem que você colocou por cima. Não tentamos anexar texto."
     },
     "rev:shotcut:story:tracking.b[2].img[0].alt": {
       "h": "cd38245cf916",
@@ -652,18 +652,6 @@
       "h": "0d676b1c21f4",
       "t": "um projeto vertical, com um clipe horizontal ampliado para preenchê-lo"
     },
-    "rev:shotcut:slides[0].credit[0]": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
-    },
-    "rev:shotcut:slides[0].credit[1]": {
-      "h": "ccb21f20e016",
-      "t": "Kevin MacLeod"
-    },
-    "rev:shotcut:slides[1].credit.text": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
-    },
     "rev:shotcut:slides[2].clip.alt": {
       "h": "e263fb3247cb",
       "t": "Exportação vertical de quinze segundos no Shotcut de um clipe fictício de balsa."
@@ -707,6 +695,18 @@
     "hl:shotcut[3].source": {
       "h": "7d4eb243f324",
       "t": "Loja de apps do Linux, maio de 2026"
+    },
+    "rev:shotcut:slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:shotcut:slides[1].credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:shotcut:slides[1].credit[1]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
     }
   }
 }

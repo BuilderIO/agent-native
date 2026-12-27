@@ -89,8 +89,8 @@
       "t": "Zed abierto en el proyecto de planificación, con el código de round-robin.ts en el centro y los archivos del proyecto a la derecha"
     },
     "rev:zed:perf": {
-      "h": "32cbd392755e",
-      "t": "**VS Code terminó antes la opción Replace All en archivos grandes.** Zed ahorró varios segundos al ordenar más de un millón de líneas y también fue más rápido al editar varios archivos a la vez. VS Code (OSS) dentro de Agent-Native fue el más lento en las tres pruebas."
+      "h": "9a4eb835f530",
+      "t": "**En archivos grandes, VS Code fue el más rápido para sustituir texto en todas partes. Zed fue el más rápido para ordenar y para editar muchos lugares a la vez.** VS Code (OSS) dentro de Agent-Native fue el más lento en las tres tareas."
     },
     "rev:zed:method[0][0]": {
       "h": "a92319ca80eb",
@@ -117,8 +117,8 @@
       "t": "Qué puedes conservar"
     },
     "rev:zed:compat.table.takeaway": {
-      "h": "2d1f2baff257",
-      "t": "**Los archivos de su proyecto siguen siendo utilizables en Zed.** Las ediciones coincidieron casi exactamente con los originales; un archivo ganó un salto de línea final."
+      "h": "271cf4dc5b7e",
+      "t": "**Tus archivos de proyecto siguen siendo utilizables en Zed.** Una pequeña edición vuelve limpia, aparte de un archivo que ganó un salto de línea final."
     },
     "rev:zed:compat.table.col[0]": {
       "h": "6e7d50e84f47",

@@ -172,14 +172,6 @@
       "h": "5330ef01707d",
       "t": "Agent-Native Calendar تطبيق تقويم مجاني مصمم للعمل مع Google Calendar. ما زال في مرحلة ألفا، أي إنه إصدار مبكر."
     },
-    "alt:google-calendar:app:calendar.slides[0].alt": {
-      "h": "f00538e19e98",
-      "t": "أسبوع عمل في Agent-Native Calendar، مع اقتراحات لثلاث فترات تركيز مدرجة في الأسفل"
-    },
-    "alt:google-calendar:app:calendar.slides[0].caption": {
-      "h": "7d6604f99e56",
-      "t": "معروض باستخدام التعديل Focus Blocks الذي أنشأناه."
-    },
     "alt:google-calendar:app:calendar.rev.intro": {
       "h": "09cf945c4bfe",
       "t": "نطوّر Agent-Native Calendar، وهذا يتناول **تطبيقه الأحدث على الويب، المنفصل عن الإصدار مفتوح المصدر**."
@@ -519,6 +511,10 @@
     "gr:alternatives/google-calendar:Thunderbird:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "عدد التقارير قليل جدًا"
+    },
+    "alt:google-calendar:heroNote": {
+      "h": "a5817ea35b99",
+      "t": "صورة Agent-Native Calendar معروضة مع التعديل الاختياري Focus Blocks الذي أنشأناه، وليست ميزة مدمجة."
     }
   }
 }

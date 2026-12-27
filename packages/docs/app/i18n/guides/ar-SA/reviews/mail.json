@@ -168,10 +168,6 @@
       "h": "a2ad77cb67de",
       "t": "**ابدأ بتحديد نوع الرسائل المزعجة.** إذا كانت نشرات بريدية أو تحديثات من شبكات التواصل، فجرّب علامتي التبويب Promotions وSocial في Gmail أو أنشئ فلترًا لمرسل معيّن.\n\nإذا كانت المشكلة هي العثور أولًا على الرسائل التي تحتاج إلى رد، يعرض Agent-Native Mail علامات تبويب مثل Important وOther.\n\nيضيف تعديل Priority Inbox الاختياري مجموعات High وMedium وLow. لم نختبر مدى دقته في ترتيب الرسائل الفعلية."
     },
-    "rev:mail:story:less-noise.img[0].alt": {
-      "h": "da5e05e1bf92",
-      "t": "صندوق وارد Agent-Native Mail مع محادثات تجريبية ضمن ثلاث مجموعات: High وMedium وLow"
-    },
     "rev:mail:story:missed-questions.heading": {
       "h": "cb90bddd868c",
       "t": "هل يمكنه اكتشاف سؤال نسيت الرد عليه؟"

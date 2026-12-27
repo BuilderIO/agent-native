@@ -193,8 +193,8 @@
       "t": "**Sie können gewöhnliche Formulare ausfüllen.** Gespeicherte Antworten waren in einem anderen PDF-Reader zu sehen. In Acrobat haben wir sie jedoch nicht überprüft."
     },
     "alt:acrobat:app:pdfcraft.rev.bad[0]": {
-      "h": "6bc5c826b2b9",
-      "t": "**Verlassen Sie sich beim Schwärzen privater Details nicht darauf.** Beim Schwärzen eines Etiketts wurde in der Mac-App das dahinterliegende Foto gelöscht. Das Wort blieb selbst nach der Bereinigung in verborgenen Bildbeschreibungen erhalten."
+      "h": "7eb8b8f83ff5",
+      "t": "**Verlassen Sie sich nicht darauf, private Details zu schwärzen.** Ein Etikett zu schwärzen kann das gesamte Foto dahinter auslöschen, und das Wort überlebte selbst nach der Bereinigung in versteckten Bildbeschreibungen."
     },
     "alt:acrobat:app:pdfcraft.rev.bad[1]": {
       "h": "a5108ee70073",
@@ -317,8 +317,8 @@
       "t": "**Die Signatur ist ein Bild, kein Zertifikat.** Sie können eine Signatur zeichnen, eingeben oder hochladen. Eine dokumentierte Unterstützung für Zertifikatssignaturen oder vertrauenswürdige Zeitstempel gibt es nicht."
     },
     "alt:acrobat:app:onlyoffice.rev.bad[2]": {
-      "h": "cab057112fd9",
-      "t": "**Durch das Löschen einer Seite bleibt sie nicht geheim.** Jedes gespeicherte PDF, das wir geprüft haben, enthielt weiterhin das vollständige Original. Die gelöschte Seite ließ sich also wiederherstellen."
+      "h": "7d33cb13d6b7",
+      "t": "**Eine Seite zu löschen hält sie nicht geheim.** Jede geprüfte gespeicherte Kopie enthielt noch das vollständige Original, sodass eine gelöschte Seite daraus wiederherstellbar war."
     },
     "alt:acrobat:app:onlyoffice.rev.bad[3]": {
       "h": "59a834d3fcb1",
@@ -377,8 +377,8 @@
       "t": "Sieht ein PDF in Acrobat weiterhin richtig aus?"
     },
     "alt:acrobat:compat.body": {
-      "h": "7ff552b9ae0b",
-      "t": "Beide Editoren behielten die Drehung und das Löschen von Seiten in jeder Datei. In ONLYOFFICE sahen ein Formularsteuerelement und eine Tabellen-Trennlinie vor der Bearbeitung bereits anders aus. PdfCraft hatte sechs Fehler und sieben Dateien, die wir nicht beurteilen konnten.\n\n**Nehmen Sie Änderungen vor, bevor jemand signiert, und behalten Sie das signierte Original.** Acrobat erklärte die Zertifizierung eines Dokuments nach unserer Änderung seiner Seiten für ungültig. Prüfen Sie Textänderungen, Formulare und Schwärzungen gesondert."
+      "h": "876fe5681281",
+      "t": "Beide Editoren behielten die Drehung und das Löschen von Seiten in jeder Datei. In ONLYOFFICE sahen ein Formularsteuerelement und eine Tabellen-Trennlinie schon vor der Bearbeitung anders aus. **In PdfCraft sahen nur 10 von 23 Dateien nach dem Speichern richtig aus, und 7 waren zu knapp zum Entscheiden, prüfen Sie also die Kopie vor dem Versenden.**\n\n**Nehmen Sie Änderungen vor, bevor jemand signiert, und behalten Sie das signierte Original.** Die Seiten eines signierten Dokuments zu ändern bricht dessen Zertifizierung in Acrobat. Prüfen Sie Textänderungen, Formulare und Schwärzungen getrennt."
     },
     "alt:acrobat:compat.evidence": {
       "h": "9fdb26421f37",
@@ -389,8 +389,8 @@
       "t": "**Öffnen Sie vor dem Senden die gespeicherte Kopie in Acrobat** und schließen Sie Seitenänderungen ab, bevor jemand unterschreibt."
     },
     "alt:acrobat:compat.table.caption": {
-      "h": "c8921f9ac9fb",
-      "t": "Wir haben dieselben 91 Seiten aus 23 Dateien in beiden Editoren geprüft. Drei waren PDFs und 20 stammten aus veröffentlichten Präsentationen. Wir haben die Originale mit Acrobat Pro verglichen und PdfCrafts Kopien in Pro und ONLYOFFICEs in Acrobat Reader erneut geöffnet. Eine Datei musste alle drei Prüfungen bestehen."
+      "h": "6dac7663380b",
+      "t": "Eine Datei zählt nur als bestanden, wenn sie sauber öffnet, beide Änderungen behält und richtig aussieht. Die Kopien von ONLYOFFICE wurden in Acrobat Reader geprüft, nicht in Pro."
     },
     "alt:acrobat:compat.table.col[0]": {
       "h": "4b0bfa97bbf1",
@@ -449,8 +449,8 @@
       "t": "um PDF-Werkzeuge auf Ihrem eigenen Server auszuführen"
     },
     "orig:acrobat:perf.summary": {
-      "h": "de6b6e9e35f9",
-      "t": "**PdfCraft speicherte einzelne Auszüge und zusammengeführte Dateien schneller als Acrobat.** Ein Dokument hinzuzufügen dauerte in PdfCraft etwa drei Sekunden und in Acrobat sieben. Das macht sich bemerkbar, wenn Sie mehrere Pakete zusammenstellen."
+      "h": "8680d21d4302",
+      "t": "**PdfCraft speicherte separate Auszüge und zusammengeführte Dateien schneller als Acrobat.** Sie bemerken den Unterschied, wenn Sie mehrere Pakete zusammenstellen."
     },
     "orig:acrobat:perf.scope": {
       "h": "badbb3513825",
@@ -641,8 +641,8 @@
       "t": "GitHub, 2026"
     },
     "cmp:acrobat:trial.summary": {
-      "h": "de6b6e9e35f9",
-      "t": "**PdfCraft speicherte einzelne Auszüge und zusammengeführte Dateien schneller als Acrobat.** Ein Dokument hinzuzufügen dauerte in PdfCraft etwa drei Sekunden, in Acrobat sieben. Das fällt auf, wenn Sie mehrere Dokumentensätze zusammenstellen."
+      "h": "8680d21d4302",
+      "t": "**PdfCraft speicherte separate Auszüge und zusammengeführte Dateien schneller als Acrobat.** Sie bemerken den Unterschied, wenn Sie mehrere Pakete zusammenstellen."
     },
     "cmp:acrobat:trial.method": {
       "h": "873478d765a3",
@@ -653,12 +653,12 @@
       "t": "Die Geschwindigkeitsnote von Acrobat stammt aus unserem Vergleich mit PdfCraft. Wir haben ONLYOFFICE gesondert gegen PdfCraft bei anderen Aufgaben gestoppt. Sein Ergebnis zählt nicht zu diesem Vergleich."
     },
     "cmp:acrobat:trial.gn[Adobe Acrobat]": {
-      "h": "3ff29b49ff42",
-      "t": "Knappes Ergebnis: Anders gezählt bekommt Acrobat eine B- oder D-Note und PdfCraft eine B-Note. Der Hauptgrund: Acrobat verändert nach den ersten beiden Klicks pro Aufgabe noch etwa zwei Sekunden lang eine Kleinigkeit auf dem Bildschirm, und unsere Stoppuhr wartet darauf."
+      "h": "87ed7cab94f0",
+      "t": "Knapp entschieden: Anders gezählt bewegen sich beide Buchstaben, betrachten Sie den Geschwindigkeitsunterschied also als klein."
     },
     "cmp:acrobat:trial.gn[PdfCraft]": {
-      "h": "3ff29b49ff42",
-      "t": "Knappes Ergebnis: Anders gezählt bekommt Acrobat eine B- oder D-Note und PdfCraft eine B-Note. Der Hauptgrund: Acrobat verändert nach den ersten beiden Klicks pro Aufgabe noch etwa zwei Sekunden lang eine Kleinigkeit auf dem Bildschirm, und unsere Stoppuhr wartet darauf."
+      "h": "87ed7cab94f0",
+      "t": "Knapp entschieden: Anders gezählt bewegen sich beide Buchstaben, betrachten Sie den Geschwindigkeitsunterschied also als klein."
     },
     "cmp:acrobat:qa[0][0]": {
       "h": "95de38a29b87",
@@ -757,12 +757,12 @@
       "t": "Öffnen, Lesen und Bearbeiten einer PDF"
     },
     "cmp:acrobat:add[0].summary": {
-      "h": "ed92b5915be7",
-      "t": "**PdfCraft speicherte das bearbeitete Buch etwa 2.6 Sekunden früher als ONLYOFFICE.** Eine Seite entfernen und eine neue Kopie speichern dauerte in PdfCraft 1.99 Sekunden und in ONLYOFFICE 4.59. PdfCraft öffnete das 600-seitige Buch auch früher, in 1.70 Sekunden gegenüber 2.39.\n\nONLYOFFICE war bei acht Seitensprüngen schneller und brauchte insgesamt 0.69 Sekunden gegenüber 1.25 bei PdfCraft. Wir erlauben 0.1 Sekunden pro Sprung, sodass beide die volle Punktzahl erhalten. Mit einer Erlaubnis für alle acht würde PdfCraft ein B erhalten und ONLYOFFICE sein C behalten.\n\nONLYOFFICE erhielt ein C und PdfCraft ein A bei diesen drei Aufgaben. Der Acrobat-Test verwendete andere Aufgaben, sodass seine Noten nicht direkt vergleichbar sind."
+      "h": "af56d2444088",
+      "t": "**PdfCraft speicherte das bearbeitete Buch früher als ONLYOFFICE, um ein paar Sekunden.** PdfCraft öffnete das große Buch außerdem früher. ONLYOFFICE war beim Springen zwischen Seiten schneller, aber nur um einen Bruchteil einer Sekunde.\n\nONLYOFFICE erhielt ein C und PdfCraft ein A bei diesen drei Aufgaben. Der Acrobat-Test verwendete andere Aufgaben, sodass seine Noten nicht direkt vergleichbar sind."
     },
     "cmp:acrobat:add[0].method": {
-      "h": "6637ec3ef15d",
-      "t": "Wir haben ONLYOFFICE Desktop Editors 10.0.0 als Mac-App ausgeführt, abgemeldet mit eingeschaltetem Netzwerk. Sein Helfer stellte Verbindungen zu Zielen her, die wir nicht identifizieren konnten. PdfCraft 0.23.2 lief von einer lokalen Kopie in Chrome 159, beschränkt auf die lokale Website. Wir wechselten ab, welche App zuerst lief, und nahmen die Mitte von drei Zeiten. Wir wählten die Einzelbearbeitung vor dem Stoppen und prüften alle 599 verbliebenen Seiten in jeder gespeicherten PDF. Ein gesonderter KI-Leser prüfte die aufgezeichneten Änderungen, ohne die Zeiten zu sehen."
+      "h": "ef37a61da0e9",
+      "t": "Wir führten ONLYOFFICE Desktop Editors 10.0.0 als Mac-App aus, abgemeldet und mit eingeschaltetem Netzwerk. Sein Helfer stellte Verbindungen zu Zielen her, die wir nicht identifizieren konnten. PdfCraft 0.23.2 lief aus einer lokalen Kopie in Chrome 159, beschränkt auf die lokale Site. Wir wechselten uns damit ab, welche App zuerst lief, und verwendeten die Mitte von drei Zeiten. Wir wählten die Bearbeitung einer einzelnen Seite vor der Zeitmessung und prüften alle 599 verbleibenden Seiten in jeder gespeicherten PDF. Ein separater KI-Leser prüfte die aufgezeichneten Änderungen, ohne die Zeiten zu sehen. Eine Seite zu entfernen und zu speichern dauerte 1.99 Sekunden in PdfCraft und 4.59 in ONLYOFFICE, das Öffnen des Buchs mit 600 Seiten dauerte 1.70 gegen 2.39, und acht Seitensprünge dauerten 1.25 gegen 0.69. Wir erlauben 0.1 Sekunden pro Sprung in der Note, sodass beide dort volle Punkte erhalten; mit einer Zulage für alle acht Sprünge würde PdfCraft ein B erhalten und ONLYOFFICE sein C behalten."
     }
   }
 }

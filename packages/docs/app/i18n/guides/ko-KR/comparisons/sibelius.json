@@ -89,8 +89,8 @@
       "t": "Sibelius 선택을 후회한 사용자 글"
     },
     "alt:sibelius:app:musescore.intro": {
-      "h": "56c2e191a333",
-      "t": "MuseScore Studio는 악보를 작성하는 무료 오픈 소스 앱입니다. **오선보가 여덟 단으로 제한되지 않으므로**, 학교 밴드와 교향악단 모두 같은 도구를 사용할 수 있습니다."
+      "h": "15072442b5a6",
+      "t": "MuseScore Studio는 악보를 작성하는 무료 오픈소스 앱입니다. **단수는 여덟 개로 제한되지 않으므로** 학교 밴드와 교향악단 모두 같은 도구를 사용할 수 있습니다. 클립에서는 파란 선이 피아노 연습곡의 처음 몇 마디를 따라 이동한 뒤 시작으로 돌아옵니다."
     },
     "alt:sibelius:app:musescore.slides[0].alt": {
       "h": "c6f892327bd5",
@@ -289,8 +289,8 @@
       "t": "탭에 연결된 파트"
     },
     "alt:sibelius:compat.table.row[1].c[2]": {
-      "h": "ca9a554536df",
-      "t": "Sibelius에서 내보낸 악보 대부분은 파트와 음표, 가사가 그대로 유지됐습니다. 하나는 몇몇 단어가 사라졌고, **세 개는 경고를 무시해야만 열렸으며** 일부 음표 길이가 바뀌었습니다. 인쇄본과 대조해 음표와 가사, 페이지 넘김을 확인하세요."
+      "h": "549deef1a834",
+      "t": "가져온 Sibelius 악보 대부분은 악기 파트, 음표, 가사를 유지했지만, 일부는 단어를 잃거나 **악보 경고를 무시해야 했고** 음표 길이가 바뀌었습니다. 인쇄본과 비교해 음표, 단어, 페이지 넘김을 확인하세요."
     },
     "alt:sibelius:compat.table.row[2].c[0]": {
       "h": "1c0def104f41",
@@ -329,8 +329,8 @@
       "t": "유료 Ultimate 에디션입니다. Sibelius는 Avid의 상표이며, Avid는 이 가이드와 관련이 없습니다."
     },
     "orig:sibelius:perf.summary": {
-      "h": "d5131903ea16",
-      "t": "**MuseScore Studio는 편집하는 동안 빠르게 반응합니다.** 긴 악보를 약 1초 만에 열었고, 곡 전체의 조를 약 3분의 1초 만에 바꿨습니다.\n\nLilyPond는 변경할 때마다 모든 페이지를 다시 계산합니다. 같은 악보에서 조를 바꾸는 데 10초 넘게 걸렸으므로, 수정 사항을 확인할 때마다 기다려야 할 수 있습니다.\n\n짧은 곡은 더 빨리 처리될 수 있지만, 시간을 재지는 않았습니다. Sibelius도 시간을 재지 않았습니다."
+      "h": "ad6a59f307b5",
+      "t": "**MuseScore Studio는 편집 속도를 따라잡습니다.** 긴 악보를 열고 조옮김하는 것 모두 거의 즉각적으로 느껴집니다.\n\nLilyPond는 변경할 때마다 모든 페이지를 다시 계산하므로, 긴 악보에서 편집을 확인할 때마다 눈에 띄는 멈춤이 예상됩니다. 짧은 곡은 더 빠르게 느껴질 수 있지만 시간을 측정하지 않았고, Sibelius도 측정하지 않았습니다."
     },
     "orig:sibelius:perf.scope": {
       "h": "03bc245795bc",
@@ -369,8 +369,8 @@
       "t": "**비용을 들이지 않고 오선보를 8개 넘게 사용하거나, 가르치거나, 학교 또는 지역 단체를 위해 편곡하거나, 작곡하려면 MuseScore Studio를 선택하세요.** 새 곡을 시작하기에 가장 쉬운 방법입니다.\n\n**음악을 텍스트로 입력하는 방식이 괜찮고 인쇄된 악보를 가장 중요하게 생각한다면 Frescobaldi와 함께 LilyPond를 선택하세요.** 기존 악보보다는 새 악보에 더 잘 맞습니다. 옮겨 본 악보 대부분은 손질이 필요했습니다.\n\n**출판사, 사보 담당자 또는 연주 단체가 Sibelius 파일을 기대하거나, 이미 리허설 중인 파트가 있다면 Sibelius를 계속 사용하세요.** 두 무료 앱 모두 Sibelius 파일을 열 수 없습니다.\n\n유료 에디션을 사용할 수 있을 때 기존 악보를 MusicXML로 내보낼 수 있도록 Sibelius를 충분히 오래 유지하고, 에디션에서 지원한다면 PDF도 저장하세요."
     },
     "cmp:sibelius:method": {
-      "h": "df1eb76655ae",
-      "t": "Sibelius는 자체 형식의 기준이므로 별도로 시험하지 않았습니다. 종합 등급에서는 만점을 받았습니다.\n\nSibelius, MuseScore Studio, LilyPond를 기능, 사용자 의견, 가격, 두 무료 선택지의 개발 활동을 기준으로 비교했습니다. LilyPond와 Frescobaldi는 한 행으로 묶었으므로 둘 중 어느 한쪽이라도 출시한 달을 집계했습니다.\n\n기능 점수는 MuseScore Studio를 직접 사용한 결과, 소스 코드, 두 제작사의 도움말 페이지를 바탕으로 매겼습니다. 아래에 설명한 MusicXML 테스트를 제외한 LilyPond와 Frescobaldi 점수는 설명서, 안내서, 소스 코드를 확인해 매겼습니다.\n\n이미지 확인을 위해 Linux의 Frescobaldi에서 바흐 코랄과 쇼팽 전주곡을 열었습니다. 다른 항목은 직접 시험하지 않았으므로 테스트 완료로 표시한 항목이 없습니다. Frescobaldi의 기능 목록이나 확인한 LilyPond와 Frescobaldi 설명서 및 코드에서 병행 진행 확인 기능을 찾지 못했습니다.\n\nSibelius의 iPhone 및 iPad 앱에 대한 App Store 리뷰는 제외했습니다. 별도 사이트인 musescore.com에만 해당하는 불만은 MuseScore Studio 평가에 포함하지 않았습니다.\n\n명령줄 테스트에서 MuseScore Studio는 짧은 MusicXML 악보를 다시 열었을 때 조옮김된 음표를 유지했습니다.\n\nLinux에서 LilyPond 2.24.4와 Debian 패키지의 변환기 musicxml2ly를 사용해 MusicXML 악보 20개를 시험했습니다. 최신 버전은 아니었습니다. 악보는 MuseScore로 작성한 공개 OpenScore Lieder 파일(GitHub의 CC0)이며, Sibelius가 아닌 MuseScore Studio 4.7.8에서 MusicXML로 내보냈습니다.\n\nFrescobaldi도 같은 musicxml2ly 도구로 MusicXML을 가져옵니다. 스크립트로 각 MusicXML 파일과 마디, 파트, 음표, 조표, 박자표, 가사, 셈여림을 비교한 다음, 페이지가 나온 악보는 최대 여덟 페이지까지 살펴봤습니다.\n\n정상적으로 나온 악보는 하나였습니다. 열다섯 개에는 오류가 있었고, 네 개는 변환기가 멈추거나 LilyPond가 읽을 수 없는 텍스트를 작성해 페이지가 나오지 않았습니다.\n\n세 악보에서는 “cresc.”나 “ritard.” 같은 단어 뒤의 점선이 트릴로 인쇄되었습니다. 이 테스트는 LilyPond로 작성한 악보가 아니라, 악보를 가져오는 과정을 확인한 것입니다.\n\n다른 악보 집합으로 MuseScore Studio도 별도로 시험했습니다. Sibelius 7.5.1에서 MusicXML로 내보낸 중세 악보 12개 중 8개는 Linux의 MuseScore Studio 4.7.8에서 파트, 마디, 음표, 가사가 유지되었습니다. 한 악보에서는 가사 항목 두 개가 빠졌습니다.\n\n다른 세 악보에서는 MuseScore 변환기가 멈췄습니다. 악보 경고를 무시하도록 설정하자 세 악보 모두에서 일부 음표 길이가 바뀌었고, 그중 한 악보에서는 가사 항목 24개가 사라졌습니다.\n\n페이지 배치, 재생, Sibelius로 편집 내용을 다시 보내는 과정은 확인하지 않았습니다. Karen Desmond가 편집하고 인코딩한 Measuring Polyphony, CC BY 3.0 US.\n\n가져온 악보를 MusicXML로 다시 읽어 비교했습니다. 표기된 리듬이 같으면 작은 반올림 차이는 일치로 처리했습니다."
+      "h": "3550a3e872b9",
+      "t": "Sibelius는 자기 형식의 기준이므로 별도로 테스트하지 않았습니다. 종합 점수에서 만점으로 셉니다.\n\nSibelius, MuseScore Studio, LilyPond를 각 기능, 사용자 평가, 비용, 무료 대안 두 가지의 개발 활발도를 기준으로 비교했습니다. LilyPond와 Frescobaldi는 한 행을 공유하므로, 둘 중 하나라도 릴리스가 있으면 그 달을 셉니다.\n\n기능 점수는 MuseScore Studio를 직접 사용한 경험, 소스 코드, 양쪽 제공업체의 도움말 페이지를 근거로 합니다. 아래 설명하는 MusicXML 테스트를 제외하고 LilyPond와 Frescobaldi 점수는 매뉴얼, 가이드, 소스에서 가져왔습니다.\n\n사진은 Linux의 Frescobaldi에서 Bach 코랄과 Chopin 전주곡을 열어 만들었습니다. 나머지 항목은 직접 시도하지 않았으므로 테스트 완료로 표시한 행이 없습니다. Frescobaldi의 기능 목록과 검색한 LilyPond 및 Frescobaldi 매뉴얼과 코드에서는 평행 검사(parallels check) 기능을 찾지 못했습니다.\n\nSibelius의 iPhone 및 iPad 앱에 대한 App Store 리뷰는 제외합니다. 별도 사이트인 musescore.com에만 관한 불만은 MuseScore Studio에 대한 평가로 세지 않습니다.\n\n명령줄 검사에서 MuseScore Studio는 자체 짧은 MusicXML 악보를 다시 열어도 조옮김한 음표를 유지했습니다.\n\nLinux에서 Debian 패키지인 LilyPond 2.24.4(최신 버전 아님)와 변환기 musicxml2ly에 MusicXML 악보 20개를 넣었습니다. 악보는 GitHub의 공개 OpenScore Lieder 파일(CC0)이며 MuseScore로 작성했고, MuseScore Studio 4.7.8이 Sibelius가 아닌 MusicXML로 내보냈습니다.\n\nFrescobaldi도 같은 musicxml2ly 도구로 MusicXML을 가져옵니다. 스크립트로 각 MusicXML 파일의 마디, 파트, 음표, 조표, 박자표, 단어, 셈여림을 비교한 뒤, 페이지가 생성된 악보는 최대 여덟 페이지까지 살펴봤습니다.\n\n하나는 올바르게 나왔습니다. 열다섯 개는 오류가 있었고, 네 개는 변환기가 중단되거나 LilyPond가 읽을 수 없는 텍스트를 써서 페이지가 나오지 않았습니다.\n\n세 악보에서는 “cresc.”나 “ritard.” 같은 단어 뒤의 점선이 트릴로 인쇄됐습니다. 이것은 악보를 가져오는 테스트이며 LilyPond로 작성한 악보는 아닙니다.\n\nMuseScore Studio는 다른 악보 세트로 별도 테스트했습니다. Sibelius 7.5.1에서 MusicXML로 내보낸 중세 악보 12개 중 8개가 Linux의 MuseScore Studio 4.7.8에서 파트, 마디, 음표, 가사를 유지했습니다. 한 악보는 가사 항목 두 개를 잃었습니다.\n\nMuseScore 변환기는 다른 악보 세 개에서 중단됐습니다. 악보 경고를 무시하라고 했을 때는 세 악보 모두에서 일부 음표 길이를 바꿨고, 한 악보에서는 가사 항목 24개를 버렸습니다.\n\n레이아웃, 재생, Sibelius로 편집을 되돌려 보내는 작업은 확인하지 않았습니다(저희 설정에서 Sibelius 체험판이 활성화되지 않았습니다). Measuring Polyphony, Karen Desmond 편집 및 인코딩, CC BY 3.0 US.\n\n가져온 악보는 MusicXML로 다시 읽어 비교했습니다. 기록한 리듬이 같으면 작은 반올림 차이는 일치로 셉니다."
     },
     "cmp:sibelius:row:midi-entry.note": {
       "h": "9dd4c72900dc",
@@ -465,8 +465,8 @@
       "t": "**더 부드러운 노트 입력을 그리워합니다.**"
     },
     "cmp:sibelius:trial.summary": {
-      "h": "d5131903ea16",
-      "t": "**MuseScore Studio는 편집할 때도 빠르게 반응합니다.** 긴 악보를 약 1초 만에 열었고, 곡 전체의 조성을 약 0.3초 만에 바꿨습니다.\n\nLilyPond는 변경 후 모든 페이지를 다시 만듭니다. 같은 악보에서 새 조성이 나타나기까지 10초 넘게 걸렸으므로, 수정 내용을 확인할 때마다 잠시 기다려야 합니다.\n\n짧은 곡은 더 빨리 처리될 수 있지만 시간을 재지는 않았습니다. Sibelius도 시간을 재지 않았습니다."
+      "h": "ad6a59f307b5",
+      "t": "**MuseScore Studio는 편집 속도를 따라잡습니다.** 긴 악보를 열고 조옮김하는 것 모두 거의 즉각적으로 느껴집니다.\n\nLilyPond는 변경할 때마다 모든 페이지를 다시 계산하므로, 긴 악보에서 편집을 확인할 때마다 눈에 띄는 멈춤이 예상됩니다. 짧은 곡은 더 빠르게 느껴질 수 있지만 시간을 측정하지 않았고, Sibelius도 측정하지 않았습니다."
     },
     "cmp:sibelius:trial.method": {
       "h": "ea528d36eca6",
@@ -639,6 +639,10 @@
     "cmp:sibelius:fb[1].q[1].source": {
       "h": "a19bd6d1c9ee",
       "t": "Hacker News, 2022"
+    },
+    "alt:sibelius:app:musescore.rev.clip.alt": {
+      "h": "4b482646aba2",
+      "t": "MuseScore Studio에서 Harbor Prelude Study라는 피아노 악보. 파란 선이 처음 마디들을 따라 이동한 뒤 시작으로 돌아갑니다."
     }
   }
 }

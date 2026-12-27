@@ -172,14 +172,6 @@
       "h": "5330ef01707d",
       "t": "Agent-Native Calendar एक मुफ़्त कैलेंडर है, जिसे आपके Google Calendar के साथ काम करने के लिए बनाया गया है। यह अल्फ़ा वर्शन है, यानी इसका शुरुआती वर्शन।"
     },
-    "alt:google-calendar:app:calendar.slides[0].alt": {
-      "h": "f00538e19e98",
-      "t": "Agent-Native Calendar में काम का एक सप्ताह, नीचे सुझाए गए तीन फ़ोकस ब्लॉक की सूची के साथ"
-    },
-    "alt:google-calendar:app:calendar.slides[0].caption": {
-      "h": "7d6604f99e56",
-      "t": "हमारे Focus Blocks मॉड के साथ दिखाया गया है।"
-    },
     "alt:google-calendar:app:calendar.rev.intro": {
       "h": "09cf945c4bfe",
       "t": "हम Agent-Native Calendar बनाते हैं, और यह इसके **नए वेब ऐप के बारे में है, जो ओपन-सोर्स वर्शन से अलग है**।"
@@ -519,6 +511,10 @@
     "gr:alternatives/google-calendar:Thunderbird:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "बहुत कम रिपोर्टें"
+    },
+    "alt:google-calendar:heroNote": {
+      "h": "a5817ea35b99",
+      "t": "Agent-Native Calendar का चित्र हमारे वैकल्पिक Focus Blocks मॉड के साथ दिखाया गया है, किसी अंतर्निहित सुविधा के रूप में नहीं।"
     }
   }
 }

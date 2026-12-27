@@ -97,8 +97,8 @@
       "t": "Una semana de reuniones inventadas en el calendario de MailCraft"
     },
     "rev:mailcraft:perf": {
-      "h": "37bb48823a12",
-      "t": "**La aplicación de escritorio de MailCraft fue más rápida en las tres tareas con una carpeta de 100,000 mensajes.** Ordenar por remitente tardó medio segundo, frente a unos 2.6 segundos en Thunderbird. Encontrar los correos de un remitente tardó 0.3 segundos, frente a unos 2.7.\n\nThunderbird mostró los primeros resultados al cabo de poco más de un segundo, pero la lista seguía cambiando. Medimos el tiempo hasta que se detiene.\n\nLa diferencia puede ser menor en un buzón normal. No medimos Outlook."
+      "h": "14c460a61ef6",
+      "t": "**La app de escritorio de MailCraft fue más rápida en los tres trabajos en una carpeta de 100,000 mensajes.** Ordenar y buscar correo allí llevó menos de un segundo, frente a varios segundos en Thunderbird.\n\nLa lista de Thunderbird puede seguir cambiando durante más de un segundo después de que aparezcan los resultados por primera vez. La diferencia puede ser menor en un buzón ordinario. No cronometramos Outlook."
     },
     "rev:mailcraft:compat.heading": {
       "h": "00a72c0ebb89",

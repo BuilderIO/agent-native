@@ -565,8 +565,8 @@
       "t": "Microsofts Vorlage „Project Planner“ in Microsoft Excel"
     },
     "orig:excel:perf.summary": {
-      "h": "bc072fa02fc1",
-      "t": "**GridCraft und LibreOffice Calc sortierten die Arbeitsmappe in weniger als drei Sekunden.** Excel brauchte fast zehn.\n\nAuch beim Ändern eines Satzes oder Filtern der Liste war Calc schneller fertig. Beim Speichern der Arbeitsmappe und Aktualisieren einer PivotTable war Excel am schnellsten."
+      "h": "db43eeb5f8e6",
+      "t": "**GridCraft und Calc senkten die Wartezeit für eine große Sortierung von knapp zehn Sekunden in Excel auf unter drei.** Calc berechnete und filterte außerdem am schnellsten.\n\nExcel speicherte die Arbeitsmappe und aktualisierte eine PivotTable am schnellsten."
     },
     "orig:excel:perf.scope": {
       "h": "4f06e3783db3",
@@ -837,8 +837,8 @@
       "t": "Fünf Alltagsaufgaben an einer großen Arbeitsmappe"
     },
     "cmp:excel:trial.summary": {
-      "h": "6fdca6166752",
-      "t": "**GridCraft und LibreOffice Calc sortierten die Arbeitsmappe in weniger als drei Sekunden. Excel brauchte fast zehn.**\n\nExcel war beim Neuberechnen und Filtern schneller als GridCraft, Calc war bei beidem jedoch am schnellsten. Excel speicherte am schnellsten und aktualisierte eine PivotTable am schnellsten."
+      "h": "32d13500f6cb",
+      "t": "**Eine große Arbeitsmappe zu sortieren war in GridCraft und Calc viel schneller als in Excel.** Beim Neuberechnen und Filtern führte Calc vor Excel, und Excel schlug GridCraft.\n\nExcel speicherte die Arbeitsmappe und aktualisierte eine PivotTable am schnellsten."
     },
     "cmp:excel:trial.method": {
       "h": "c865a38e07a9",
@@ -857,8 +857,8 @@
       "t": "Öffnen, Suchen und Speichern unter Linux"
     },
     "cmp:excel:add[0].summary": {
-      "h": "22f5e2a50801",
-      "t": "**Calc fand alle 120 Treffer in 0.597 Sekunden, GenOffice Sheets dagegen in 1.424 Sekunden.** Beim Speichern einer Kopie war GenOffice schneller: 2.047 Sekunden gegenüber 2.423 Sekunden bei Calc.\n\nDas Öffnen von 120,000 Zeilen und das Springen zur letzten Zelle dauerte in GenOffice 1.623 Sekunden und in Calc 1.573 Sekunden. Formeln und PivotTables haben wir weggelassen, weil GenOffice am 22. Dezember die Excel-Testarbeitsmappe nicht neu berechnet hat und sich geweigert hat, sie zu sortieren oder ihre PivotTable zu aktualisieren.\n\nUnter Linux erhielt GenOffice Sheets 0.15.893 eine B und die ältere Version LibreOffice Calc 24.2.7 von Ubuntu eine A. Diese Bewertungen gelten nur für diese Versionen bei diesen drei Aufgaben und lassen sich nicht mit den Mac-Bewertungen in der Tabelle vergleichen."
+      "h": "ad6dfbdfac1f",
+      "t": "**Unter Linux fand Calc jeden Treffer in weniger als der Hälfte der Zeit, die GenOffice Sheets brauchte.** GenOffice speicherte eine Kopie etwas schneller, und das Öffnen der Arbeitsmappe dauerte in beiden ungefähr gleich lange.\n\nDie Linux-Noten umfassen nur diese drei Aufgaben und sind mit den Mac-Noten nicht vergleichbar. In der Excel-Testarbeitsmappe gelang es GenOffice nicht, neu zu berechnen, zu sortieren oder eine PivotTable zu aktualisieren."
     },
     "cmp:excel:add[0].method": {
       "h": "0cf24f9e2ade",
@@ -1015,6 +1015,10 @@
     "orig:excel:slides[1].alt": {
       "h": "2de4cbce5949",
       "t": "XLOOKUP findet den Preis von $95 für einen Monitorarm in Excel."
+    },
+    "cmp:excel:add[0].dn[GenOffice Sheets]": {
+      "h": "3434eb1c4f3f",
+      "t": "GenOffice Sheets 0.15.893 erhielt ein B und LibreOffice Calc 24.2.7 von Ubuntu ein A. Wir ließen Formeln und PivotTables aus, weil GenOffice am 22. Dezember die Excel-Arbeitsmappe nicht neu berechnete und sich weigerte, sie zu sortieren oder ihre PivotTable zu aktualisieren."
     }
   }
 }

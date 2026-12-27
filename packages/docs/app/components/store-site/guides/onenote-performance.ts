@@ -1,10 +1,10 @@
 import type { Trial } from "../store-fieldwork";
 
 const note =
-  "We compared only NoteCraft and AFFiNE on one made-up note of about 176,000 words. Shorter notes may feel much closer. NoteCraft saved the whole note, but its plain-text copy left out all 1,332 words in the tables. We timed HTML export instead.";
+  "One made-up note of about 176,000 words; shorter notes may feel much closer. NoteCraft saved the whole note, but its plain-text copy left out all 1,332 words in the tables, so we timed HTML export instead.";
 
 const summary =
-  "**NoteCraft opened the note in about a quarter of a second. AFFiNE took 17.5 seconds.** Both apps found the word in the last line and exported every word, including the tables. " +
+  "**NoteCraft opened the note in about a quarter of a second. AFFiNE took 17.5 seconds.** " +
   note;
 
 export const onenoteTrial: Trial = {

@@ -301,12 +301,12 @@
       "t": "**將多種標誌樣式放在同一個檔案中**，方便您調整形狀和顏色。我們在 Linux 上使用 Inkscape，尚未在 Mac 或 Windows 上試用。"
     },
     "alt:illustrator:app:inkscape.rev.good[0]": {
-      "h": "4b9d1b189b52",
-      "t": "**合併圖形，或從一個圖形中切出另一個圖形。** 兩種操作都會產生單一可編輯路徑，拖曳一個節點即可調整曲線兩側。"
+      "h": "dfd93ea5429c",
+      "t": "**將圖形合併，或從另一個圖形中剪出一個圖形。** 使用 Union（聯集）與 Difference（差集）後，會留下單一條可編輯路徑，拖曳節點時，兩側的曲線仍可一起調整形狀。"
     },
     "alt:illustrator:app:inkscape.rev.good[1]": {
-      "h": "1313a5ea8077",
-      "t": "**匯出單一頁面。** 重新開啟儲存的檔案時，兩個頁面都還在，而且我們能單獨匯出第二頁。"
+      "h": "2edf5a97deaf",
+      "t": "**匯出單一頁面。** 多頁 SVG 重新開啟時會保留每一頁，你也可以只匯出其中一頁。"
     },
     "alt:illustrator:app:inkscape.rev.good[2]": {
       "h": "b3f7aefc7154",
@@ -321,8 +321,8 @@
       "t": "**沒有可留言的共用連結。**我們在選單中沒有找到共用或留言指令，所以請寄 PDF 供檢查。"
     },
     "alt:illustrator:app:inkscape.rev.bad[2]": {
-      "h": "e55d2f254420",
-      "t": "**共用文字樣式需要一點 CSS。**我們給兩個標題相同的 CSS 類別，並一次改了兩者的大小。我們在文字面板中沒有找到命名樣式。"
+      "h": "286a9459d1dd",
+      "t": "**共用文字樣式需要一點 CSS。** 要一次更新多個標題，得讓它們使用相同的 CSS 類別，因為我們在文字面板中沒有找到具名樣式。"
     },
     "alt:illustrator:app:inkscape.rev.qa[0].q": {
       "h": "f558f41c468c",
@@ -389,8 +389,8 @@
       "t": "20 幅圖稿中，11 幅通過"
     },
     "alt:illustrator:compat.table.row[0].c[3]": {
-      "h": "9cea9ccca7e0",
-      "t": "有些**筆刷和效果會變成一般形狀**。有八個 SVG 未通過，另有一個結果不明確。"
+      "h": "cfa8bd614314",
+      "t": "某些**筆刷與效果會變成普通圖形**。匯出的 SVG 中，文字後方可能出現粉紅色方塊，地圖上也可能出現細線。"
     },
     "alt:illustrator:compat.table.row[1].c[0]": {
       "h": "3340a18108ef",
@@ -409,8 +409,8 @@
       "t": "必須先取得 SVG 副本。**它的 PDF 內是平面圖片**，放大時邊緣可能會變模糊。"
     },
     "alt:illustrator:compat.table.row[2].c[0]": {
-      "h": "1159ea789b7e",
-      "t": "12 個檔案中有 11 個在 Inkscape 1.2.2 中開啟"
+      "h": "d3b4624f3b56",
+      "t": "12 個中開啟了 11 個"
     },
     "alt:illustrator:compat.table.row[2].c[1]": {
       "h": "54c1de4b0947",
@@ -421,8 +421,8 @@
       "t": "SVG 保留了我們在 Inkscape 中所做的編輯"
     },
     "alt:illustrator:compat.table.row[2].c[3]": {
-      "h": "bdea66b2a35f",
-      "t": "11 個有 PDF 副本的檔案全都開啟了，但一個較舊的 PostScript 檔案沒有。在 Inkscape 1.4.3 的另一項檢查中，**只有帶有 PDF 圖稿的地圖出現**。我們沒有把編輯過的 SVG 放回 Illustrator 檢查。"
+      "h": "12c2e3392a94",
+      "t": "**.ai 檔案內部需要帶一份 PDF 副本**，因此只支援舊版 PostScript 的檔案無法開啟。我們沒有檢查編輯後的 SVG 放回 Illustrator 後的情況。"
     },
     "orig:illustrator:plans": {
       "h": "b7e6fa8904a8",
@@ -433,8 +433,8 @@
       "t": "比較所有免費的 Illustrator 替代方案"
     },
     "orig:illustrator:perf.summary": {
-      "h": "5451df834ad6",
-      "t": "Illustrator 和 VectorCraft 開啟我們的詳細地圖約需 3.5 秒，比 SVG-Edit 快約一秒。處理簡單標誌時，差異可能沒那麼明顯。\n\n**三款應用程式儲存 SVG 都很快。**VectorCraft 最先完成，最慢的也不到 2.5 秒。"
+      "h": "d16caa7e82ba",
+      "t": "**Illustrator 與 VectorCraft 開啟詳細地圖的速度大致相同**，SVG-Edit 慢了大約一秒。簡單標誌的差異幾乎感覺不到。\n\n**三款軟體儲存為 SVG 都很快**，VectorCraft 稍快一點。"
     },
     "orig:illustrator:perf.scope": {
       "h": "e54cb4173b8e",
@@ -457,8 +457,8 @@
       "t": "描繪照片後，可以只編輯一種顏色嗎？"
     },
     "orig:illustrator:st:vectorcraft-trace-a-photo.body": {
-      "h": "6ed41a43bf00",
-      "t": "**展開描繪結果後，就能編輯個別色塊。**我們在 VectorCraft 中更改了蝴蝶翅膀上的一個色塊。使用 16 色描繪時，橘色變成棕色，細節也出現斑點。我們使用的照片寬 2,000 像素，高於應用程式建議的 1,500 像素。"
+      "h": "04e8c01eabc7",
+      "t": "**展開描摹後，每個色塊都可以個別編輯**，不過顏色可能偏移，細節也可能顯得斑駁。在我們的 2,000 像素照片上，橘色變成了棕色，這張照片超過應用程式建議的 1,500 像素。"
     },
     "orig:illustrator:st:vectorcraft-trace-a-photo.img[0].alt": {
       "h": "d12dbbf84d84",
@@ -613,20 +613,20 @@
       "t": "LightBurn Software Forum, 2023"
     },
     "cmp:illustrator:trial.summary": {
-      "h": "5451df834ad6",
-      "t": "Illustrator 和 VectorCraft 開啟詳細地圖約需 3.5 秒，比 SVG-Edit 快約一秒。若是簡單的標誌，差異可能不太明顯。\n\n**三款應用程式儲存 SVG 都很快。**VectorCraft 最快，最慢的一款也不到 2.5 秒。"
+      "h": "d16caa7e82ba",
+      "t": "**Illustrator 與 VectorCraft 開啟詳細地圖的速度大致相同**，SVG-Edit 慢了大約一秒。簡單標誌的差異幾乎感覺不到。\n\n**三款軟體儲存為 SVG 都很快**，VectorCraft 稍快一點。"
     },
     "cmp:illustrator:trial.method": {
       "h": "a7c0448df2e2",
       "t": "2026 年 12 月 24 日，我們在搭載 M4 晶片、10 核心和 16 GB 記憶體的 Mac mini 上，測試 VectorCraft 0.25.3（網頁版）和 SVG-Edit 7.5.0。系統為 macOS 26.6.2，瀏覽器為 Chrome 159。兩者都透過同一台 Mac 上的小型伺服器在 Chrome 中執行，輪流測試。12 月 25 日，我們在另一台同款 Mac mini 上測試 Adobe Illustrator 31.0.1，macOS 版本相同。每款應用程式都執行每項工作五次，採用中間值。我們在 35 MB 地圖的全新副本上分別測試三項工作：開啟地圖、將一座島改成黑色，以及將地圖儲存為 SVG。測試時都點選畫面上看得到的指令，計時不包含啟動應用程式。這張地圖是生成的島嶼圖，大小為 8,100 × 5,400，包含 19,529 個不規則區塊，每個區塊有 112 個點，並有四個方形角標。這張地圖的細節遠多於一般標誌或圖示。開啟時間從第一次點選選單開始，直到地圖符合視窗大小、選取一個區塊並取消選取為止。我們先開啟測試地圖，再開啟另一張地圖，只有最後一次開啟測試地圖的時間列入計算。變更色彩的計時從拖曳選取框圈住島嶼開始，接著變更填色、取消選取、選取一個已變更的區塊並再次取消選取。儲存時間從第一次點選儲存選單開始，經過選項設定，直到最後一次變更檔案為止。我們會等待兩秒確認檔案已儲存完成，並重新開啟檔案檢查編輯結果，這段時間不列入計算。儲存的副本保留原始色彩。我們也在地圖上將一座島群組起來，三款應用程式都不到一秒，因此不列入計算。在 SVG-Edit 中開啟地圖，包含兩次點選以讓繪圖符合視窗大小；VectorCraft 會自動調整。只要應用程式比最快者慢不到 0.1 秒，就給予滿分，並只計算超出這段時間的額外等待。Illustrator 在另一台同款 Mac 上執行。三款應用程式在步驟間仍持續使用處理器，即使結果已顯示也是如此。我們在每個步驟的結果出現時停止計時。完成一整輪後，這些背景作業約使用 28 到 30 秒的處理器時間（Illustrator）、23 到 25 秒（VectorCraft），以及 10 到 11 秒（SVG-Edit）。每項工作都給予 0.1 秒的寬限。若改成逐次點選計算，三款應用程式都會得到 A。VectorCraft 有兩輪約 2.1 秒開啟地圖，另外三輪則約 3.5 秒。我們不知道原因，也無法確認畫面上的每個步驟是否都已完成變更。只有部分應用程式在這些步驟多花 57 毫秒，Illustrator 或 SVG-Edit 就可能拿到 A；兩者的成績也都不會低於 B。"
     },
     "cmp:illustrator:add[0].summary": {
-      "h": "dc7fda45f51a",
-      "t": "在 Linux 上，**Inkscape 將詳細地圖中的色彩改完約需 24 秒，VectorCraft 則需 5 秒**。如果您要嘗試幾種配色，等待時間就會累積。\n\n這項比較只用來評定 Inkscape。VectorCraft 保留 Mac 上的成績，而瀏覽器在 Linux 上封鎖了 SVG-Edit 的「Save As」視窗。"
+      "h": "a39b306fa628",
+      "t": "**在 Linux 上，Inkscape 為密集地圖重新著色的速度約比 VectorCraft 慢五倍。** 試幾種配色時，這個延遲會累積起來。"
     },
     "cmp:illustrator:add[0].method": {
-      "h": "b35af04730bb",
-      "t": "2026 年 12 月 26 日，我們在同一台搭載 NVIDIA L4 的 Linux 電腦上，測試 Inkscape 1.4.3 和 VectorCraft 0.25.3 網頁版。VectorCraft 使用 Chrome for Testing 159.0.8154.112 執行。我們在三輪測試中交替安排應用程式的先後順序，並採用各項工作的中間值。每款應用程式都開啟一份全新的 35 MB 地圖副本，以原始色彩將它儲存為 SVG，然後把島上 4,562 個紅色區塊改成黑色（Inkscape 需 23.8 秒，VectorCraft 需 4.7 秒）。SVG-Edit 在 Linux 上能開啟地圖，但瀏覽器封鎖了它的「Save As」視窗。我們將三款應用程式在 Mac 上的成績與這些測試時間分開計算。"
+      "h": "9c1296880bd1",
+      "t": "2026 年 12 月 26 日，我們在同一台配備 NVIDIA L4 的 Linux 電腦上，為 Inkscape 1.4.3 與網路版 VectorCraft 0.25.3 計時。VectorCraft 在 Chrome for Testing 159.0.8154.112 中執行。我們在三輪測試中輪流讓不同應用程式先跑，並採用每項工作的中間時間。每款應用程式都開啟一份全新的 35 MB 地圖，以原始顏色儲存為 SVG，接著將島嶼的 4,562 個紅色色塊改為黑色（Inkscape 用時 23.8 秒，VectorCraft 用時 4.7 秒）。這次 Linux 測試只決定 Inkscape 的評級。VectorCraft 沿用它的 Mac 評級；SVG-Edit 在 Linux 上開啟了地圖，但瀏覽器封鎖了它的「另存新檔」視窗。我們將三款應用程式的 Mac 評級與這些時間分開計算。"
     },
     "cmp:illustrator:qa[0][0]": {
       "h": "c1c7515765dc",

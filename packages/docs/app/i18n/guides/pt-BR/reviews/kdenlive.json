@@ -25,8 +25,8 @@
       "t": "**Assim como o Premiere Pro, o Kdenlive tem espaços de trabalho separados para diferentes tarefas.** Você pode passar de organizar os vídeos para editar, mixar o som e ajustar as cores no mesmo projeto."
     },
     "rev:kdenlive:result": {
-      "h": "ce44f8993e47",
-      "t": "**As ferramentas que você usa o dia todo estão aqui:** cortes ripple e slip, crossfades, movimento animado e sequências que você pode colocar dentro de outras sequências.\n\nPara cortar entre câmeras, você clica em uma imagem ou pressiona um número enquanto o vídeo reproduz. Não testamos isso pessoalmente.\n\nNavegar por uma edição longa exige paciência. Em um projeto de dez minutos no nosso Mac, cada salto levou mais de meio segundo."
+      "h": "27c550b760c3",
+      "t": "**As ferramentas que você usa o dia todo estão aqui:** cortes ripple e slip, crossfades, movimento animado e sequências que você pode colocar dentro de outras sequências.\n\nPara cortar entre câmeras, você clica em uma imagem ou pressiona um número enquanto a filmagem é reproduzida. Não tentamos isso nós mesmos.\n\nPular ao redor de uma edição longa exige paciência. Pode haver uma pausa perceptível antes de cada nova imagem."
     },
     "rev:kdenlive:snag": {
       "h": "e4d6c1710293",
@@ -85,24 +85,20 @@
       "t": "Um filme de viagem aberto no Kdenlive, com os clipes no canto superior esquerdo, um fiorde nevado na prévia e títulos, imagens e música na linha do tempo"
     },
     "rev:kdenlive:slides[0].alt": {
-      "h": "e4c5037343b6",
-      "t": "Um filme de viagem aberto no Kdenlive, com seus clipes no canto superior esquerdo, um fiorde nevado na pré-visualização e títulos, imagens e música na linha do tempo"
+      "h": "b1a9adefe3ee",
+      "t": "Kdenlive com o mixer de áudio aberto"
     },
     "rev:kdenlive:slides[1].alt": {
-      "h": "f0029c11d44a",
-      "t": "Linha do tempo do Kdenlive com legendas cronometradas em um clipe fictício de balsa."
-    },
-    "rev:kdenlive:slides[1].clip.alt": {
-      "h": "f0029c11d44a",
-      "t": "Linha do tempo do Kdenlive com legendas cronometradas em um clipe fictício de balsa."
+      "h": "e4c5037343b6",
+      "t": "Um filme de viagem aberto no Kdenlive, com os clipes no canto superior esquerdo, um fiorde nevado na prévia e títulos, imagens e música na linha do tempo"
     },
     "rev:kdenlive:slides[2].alt": {
-      "h": "ec97d2b47e80",
-      "t": "Kdenlive em um Mac com um clipe de pôr do sol e um clipe de farol em duas faixas de vídeo. O indicador de reprodução percorre a linha do tempo enquanto o feixe do farol gira na pré-visualização, para e depois volta para onde começou."
+      "h": "f0029c11d44a",
+      "t": "Linha do tempo do Kdenlive com legendas cronometradas em um clipe fictício de balsa."
     },
     "rev:kdenlive:slides[3].alt": {
-      "h": "b1a9adefe3ee",
-      "t": "Kdenlive com seu mixer de áudio aberto"
+      "h": "ec97d2b47e80",
+      "t": "Kdenlive em um Mac com um clipe do pôr do sol e um clipe de um farol em duas faixas de vídeo. O indicador de reprodução percorre a linha do tempo enquanto o feixe do farol gira na prévia, para e depois volta ao ponto inicial."
     },
     "rev:kdenlive:method[0][0]": {
       "h": "f362275f2191",
@@ -165,8 +161,8 @@
       "t": "Não tinha: com os clipes localizados desde o início, as imagens eram idênticas."
     },
     "rev:kdenlive:method[15][0]": {
-      "h": "9b9d16cb1016",
-      "t": "Para o exemplo com OpenTimelineIO, usamos um filme de 35 segundos. Salvamos no Kdenlive 26.12 como OpenTimelineIO e abrimos com a ferramenta de linha de comando do FilmCraft 0.21.1, sem usar a janela do aplicativo."
+      "h": "142e631b9299",
+      "t": "Para o exemplo de OpenTimelineIO, usamos um filme de 35 segundos. Salvamos o filme do Kdenlive 26.12 como OpenTimelineIO e o abrimos com a ferramenta de linha de comando do FilmCraft 0.21.1, sem sua janela. Três transições viraram crossfades, e o Kdenlive tinha deixado os ajustes de cor fora do arquivo."
     },
     "rev:kdenlive:method[16][0]": {
       "h": "ef02d567ba8d",
@@ -185,12 +181,12 @@
       "t": "Um filme de cinco minutos levou 99 segundos para exportar no Kdenlive e 43 no Final Cut Pro."
     },
     "rev:kdenlive:method[18][0]": {
-      "h": "6c4dc1049c9c",
-      "t": "Testamos nosso projeto de teste FCPXML 1.13 no Kdenlive 26.12.0 pelas opções Open, importação de OpenTimelineIO, Add Clip e arrastar e soltar. O manual lista Open para projetos .kdenlive e a importação de OpenTimelineIO como uma opção separada."
+      "h": "6c803d4cdfe4",
+      "t": "Em um projeto de dez minutos em um Mac mini, cada salto ao longo da linha do tempo levou mais de meio segundo."
     },
     "rev:kdenlive:method[19][0]": {
-      "h": "385c0fcd048d",
-      "t": "Os relatos de falhas vêm de publicações e avaliações públicas. Não reproduzimos essas falhas."
+      "h": "6c4dc1049c9c",
+      "t": "Testamos nosso projeto de teste FCPXML 1.13 no Kdenlive 26.12.0 pelas opções Open, importação de OpenTimelineIO, Add Clip e arrastar e soltar. O manual lista Open para projetos .kdenlive e a importação de OpenTimelineIO como uma opção separada."
     },
     "rev:kdenlive:compat.heading": {
       "h": "fe8f109548d9",
@@ -225,8 +221,8 @@
       "t": "Não compatível com Mac"
     },
     "rev:kdenlive:compat.table.row[0].c[1]": {
-      "h": "36cf5dbc62ba",
-      "t": "O Kdenlive recusou os projetos que testamos. Primeiro, exporte uma linha do tempo do Premiere."
+      "h": "5411a06ec704",
+      "t": "O nosso não abriu. Exporte uma linha do tempo do Premiere primeiro e espere precisar repará-la."
     },
     "rev:kdenlive:compat.table.row[1].c[0]": {
       "h": "b7d31ce7540c",
@@ -241,24 +237,24 @@
       "t": "Não abre"
     },
     "rev:kdenlive:compat.table.row[2].c[1]": {
-      "h": "21c991baf88a",
-      "t": "O Kdenlive não abriu nosso projeto de teste de nenhuma das maneiras que tentamos. Comece com os vídeos originais ou com um filme finalizado."
+      "h": "927a9be8d49b",
+      "t": "O nosso não abriu. Comece pela filmagem original ou por um filme pronto."
     },
     "rev:kdenlive:compat.table.row[3].c[0]": {
       "h": "13c94cdae329",
       "t": "0 de 12 intactas"
     },
     "rev:kdenlive:compat.table.row[3].c[1]": {
-      "h": "f555e27b5510",
-      "t": "Em nove casos, o projeto abriu com **um título ausente, uma transição ausente** ou uma imagem no tamanho ou na posição errados. Os outros três voltaram ao Premiere com imagens menores depois de uma pequena edição no Kdenlive."
+      "h": "318a6f52b3ca",
+      "t": "Espere reparos. **Um título ou fade pode sumir**, e as tomadas podem acabar no tamanho errado, às vezes apenas quando a edição volta ao Premiere."
     },
     "rev:kdenlive:compat.table.row[4].c[0]": {
       "h": "ecb803ee6597",
       "t": "Títulos e cores perdidos"
     },
     "rev:kdenlive:compat.table.row[4].c[1]": {
-      "h": "d44f23c0693b",
-      "t": "No único curta-metragem que testamos, os clipes e a música estavam no lugar, e três transições viraram transições cruzadas. **Os títulos estavam vazios**, e o Kdenlive não manteve os ajustes de cor."
+      "h": "5b855fd3df79",
+      "t": "O nosso manteve os clipes e a música, mas **os títulos estavam vazios** e a cor tinha sumido. Algumas transições também viraram crossfades, então envie um filme pronto junto."
     },
     "rev:kdenlive:story:can-kdenlive-add-captions-for-you.heading": {
       "h": "29a463a50421",
@@ -289,8 +285,8 @@
       "t": "**Você pode ver cada legenda alinhada ao vídeo.** Selecione uma para abrir o texto e o tempo ao lado da linha do tempo, prontos para ajustar."
     },
     "rev:kdenlive:story:can-kdenlive-add-captions-for-you.b[4].t[0]": {
-      "h": "f6cf5a2e8ca7",
-      "t": "**No Mac, espere ter que pesquisar como fazer a configuração.** Você precisa do Python e de um modelo de fala, mas as instruções do Kdenlive para configurar o Python cobrem apenas Windows e Linux. O Premiere Pro transcreveu nosso clipe, embora tenhamos precisado corrigir algumas palavras."
+      "h": "eb059481030a",
+      "t": "**No Mac, espere precisar pesquisar a configuração por conta própria.** Você precisa de Python e de um modelo de fala, e as etapas em Python do Kdenlive cobrem apenas Windows e Linux. O Premiere Pro também pode transcrever a fala, embora você precise corrigir algumas palavras."
     },
     "rev:kdenlive:story:can-kdenlive-add-captions-for-you.credit[0]": {
       "h": "1e549c5316aa",
@@ -608,21 +604,9 @@
       "h": "f83d298e6751",
       "t": "Não avaliado"
     },
-    "rev:kdenlive:slides[0].credit.text": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
-    },
     "rev:kdenlive:slides[2].clip.alt": {
-      "h": "ec97d2b47e80",
-      "t": "Kdenlive em um Mac com um clipe de pôr do sol e um clipe de farol em duas faixas de vídeo. O indicador de reprodução percorre a linha do tempo enquanto o feixe do farol gira na pré-visualização, para e depois volta para onde começou."
-    },
-    "rev:kdenlive:slides[3].credit[0]": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
-    },
-    "rev:kdenlive:slides[3].credit[1]": {
-      "h": "ccb21f20e016",
-      "t": "Kevin MacLeod"
+      "h": "f0029c11d44a",
+      "t": "Linha do tempo do Kdenlive com legendas cronometradas em um clipe fictício de balsa."
     },
     "hl:kdenlive[0].text": {
       "h": "c94c2a300795",
@@ -647,6 +631,26 @@
     "hl:kdenlive[2].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News, 2026"
+    },
+    "rev:kdenlive:slides[0].credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:kdenlive:slides[0].credit[1]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "rev:kdenlive:slides[1].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:kdenlive:slides[3].clip.alt": {
+      "h": "ec97d2b47e80",
+      "t": "Kdenlive em um Mac com um clipe do pôr do sol e um clipe de um farol em duas faixas de vídeo. O indicador de reprodução percorre a linha do tempo enquanto o feixe do farol gira na prévia, para e depois volta ao ponto inicial."
+    },
+    "rev:kdenlive:method[20][0]": {
+      "h": "385c0fcd048d",
+      "t": "Os relatos de falhas vêm de publicações e avaliações públicas. Não reproduzimos essas falhas."
     }
   }
 }

@@ -168,10 +168,6 @@
       "h": "a2ad77cb67de",
       "t": "**先从你能明确说出的杂乱来源入手。**如果问题出在新闻邮件或社交动态，可以试试 Gmail 的 Promotions 和 Social 标签，或为特定发件人设置过滤器。\n\n如果你主要是想先找出哪些邮件需要回复，Agent-Native Mail 会显示 Important 和 Other 等标签。\n\n可选的 Priority Inbox 模组会添加 High、Medium 和 Low 分组。我们尚未测试它对真实邮件的分类效果。"
     },
-    "rev:mail:story:less-noise.img[0].alt": {
-      "h": "da5e05e1bf92",
-      "t": "Agent-Native Mail 收件箱，虚构的邮件对话分为 High、Medium 和 Low 三组"
-    },
     "rev:mail:story:missed-questions.heading": {
       "h": "cb90bddd868c",
       "t": "它能发现我忘记回答的问题吗？"

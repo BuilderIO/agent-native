@@ -97,8 +97,8 @@
       "t": "Desenho fictício de um acampamento no SVG-Edit 7.5.0. A barraca verde grande está selecionada e se move para a direita, em direção ao lago, e depois volta ao lugar."
     },
     "rev:svgedit:perf": {
-      "h": "5451df834ad6",
-      "t": "O Illustrator e o VectorCraft abriram nosso mapa detalhado em cerca de 3.5 segundos, aproximadamente um segundo antes do SVG-Edit. Em um logotipo simples, talvez você perceba menos diferença.\n\n**Salvar um SVG foi rápido nos três aplicativos.** O VectorCraft terminou primeiro, e até o mais lento levou menos de 2.5 segundos."
+      "h": "d16caa7e82ba",
+      "t": "**Illustrator e VectorCraft abriram um mapa detalhado em ritmo parecido**, com o SVG-Edit atrás por cerca de um segundo. Em um logotipo simples você quase não percebe a diferença.\n\n**Salvar como SVG pareceu rápido nos três**, com o VectorCraft um pouco à frente."
     },
     "rev:svgedit:method[0][0]": {
       "h": "4b9fcecc5b6f",
@@ -357,8 +357,8 @@
       "t": "**Sim, você pode desagrupar formas para editar um rótulo ou uma curva, mas confira o arquivo depois.** No SVG-Edit, a caneta se chama Path tool. Clique com o botão direito em um grupo para desagrupar os elementos e editar uma parte."
     },
     "rev:svgedit:story:ungroup-and-curves.b[1].t[0]": {
-      "h": "9ee4cf418788",
-      "t": "No nosso teste de retorno, 13 dos 20 SVGs do Illustrator continuaram com a aparência correta depois de editados e reabertos no Illustrator, embora dois tenham voltado com o texto dividido em partes extras. A maioria dos problemas envolveu cores ou sombreamento."
+      "h": "6a240f885a89",
+      "t": "13 de 20 SVGs do Illustrator voltaram com aparência certa depois da edição, embora dois tenham dividido o texto em pedaços extras e a maioria dos problemas tenha envolvido cores ou sombreamento."
     },
     "rev:svgedit:story:ungroup-and-curves.b[2].t[0]": {
       "h": "9f7058598614",

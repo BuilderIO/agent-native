@@ -57,8 +57,8 @@
       "t": "**Cuente las columnas antes de editar una tabla.** Al editar una celda y guardar, se borró texto de una fila con más celdas que encabezados. En cambio, al editar el párrafo de abajo, el texto sobrante se conservó."
     },
     "alt:typora:orig.rev.bad[3]": {
-      "h": "364c366b0375",
-      "t": "**Sustituir todo puede perder algunas coincidencias.** En un documento con 5,149 coincidencias, Sustituir todo de Typora dejó 118 sin cambiar hasta ejecutarlo una segunda vez. Zettlr las cambió todas de una vez."
+      "h": "59f0584b7e06",
+      "t": "**Reemplazar todo puede pasar por alto algunas coincidencias.** Reemplazar todo en Typora dejó 118 sin cambiar hasta que lo ejecutamos una segunda vez. Zettlr los cambió todos de una vez."
     },
     "alt:typora:orig.rev.q[0].text": {
       "h": "b601af63e4af",
@@ -125,8 +125,8 @@
       "t": "**MarkText es lo más parecido a la página con formato en tiempo real de Typora, gratis**, pero un error al guardar tablas en Linux y un posible bloqueo al abrirlo en Mac hacen recomendable trabajar primero con copias."
     },
     "alt:typora:app:marktext.rev.good[0]": {
-      "h": "500f15d1384b",
-      "t": "**Puedes cambiar al código fuente Markdown.** La mayoría de las marcas de formato desaparecen mientras escribes. Si una tabla se ve mal, cambia a la vista de código fuente antes de guardar."
+      "h": "9f454be4e15b",
+      "t": "**Puedes cambiar al código fuente en Markdown.** La mayoría de las marcas de formato desaparecen al escribir. Para una tabla ancha, haz primero tu edición en la vista de código fuente (Ctrl+E) y trabaja sobre una copia."
     },
     "alt:typora:app:marktext.rev.good[1]": {
       "h": "03c863f2cb89",
@@ -149,8 +149,8 @@
       "t": "**Un archivo de Word requiere una configuración adicional.** MarkText necesita una herramienta gratuita aparte llamada Pandoc y hay que activar su menú en la configuración."
     },
     "alt:typora:app:marktext.rev.bad[3]": {
-      "h": "777859f20a15",
-      "t": "**Tu Mac puede bloquear MarkText al principio.** Una comprobación de línea de comandos en un Mac rechazó la descarga de MarkText, así que probamos MarkText en Linux."
+      "h": "ba8bf97b8b00",
+      "t": "**Tu Mac puede bloquear MarkText al principio.** La descarga para Mac no está firmada, así que macOS puede negarse a abrirlo hasta que lo permitas."
     },
     "alt:typora:app:marktext.rev.q[0].text": {
       "h": "857efd17d06e",
@@ -201,8 +201,8 @@
       "t": "La guía de MarkText"
     },
     "alt:typora:app:zettlr.intro": {
-      "h": "eae52b75405a",
-      "t": "Zettlr es un editor de Markdown gratuito para **escribir con fuentes, notas al pie y fechas límite**."
+      "h": "acc3d761485a",
+      "t": "Zettlr es un editor de Markdown gratuito para **escribir con fuentes, notas al pie y plazos**. La búsqueda en todos los archivos muestra cada coincidencia en tus capítulos, y al elegir un resultado se abre ese capítulo justo en la coincidencia."
     },
     "alt:typora:app:zettlr.slides[0].alt": {
       "h": "e180f52445a1",
@@ -353,8 +353,8 @@
       "t": "Celdas extra en riesgo"
     },
     "alt:typora:compat.table.row[0].c[2]": {
-      "h": "37ac381aebae",
-      "t": "Seleccione «File» y luego «Open Folder». Los temas de Typora no se conservarán. En Linux, la vista con formato ocultaba celdas adicionales de las tablas y **las borraba al guardar; la vista de código fuente las conservaba intactas**."
+      "h": "719030191f14",
+      "t": "Elige Archivo y luego Abrir carpeta. Los temas de Typora no vendrán con él. La vista con formato ocultó celdas extra de tabla y **las borró al guardar; la vista de fuente las conservó intactas**."
     },
     "alt:typora:compat.table.row[1].c[0]": {
       "h": "73891669dc3d",
@@ -397,8 +397,8 @@
       "t": "para notas enlazadas, si el código abierto no le importa"
     },
     "orig:typora:perf.summary": {
-      "h": "cec9c8690a37",
-      "t": "En un Mac, **Zettlr fue más rápida cortando casi un libro entero y guardándolo como PDF, y Typora fue más rápida guardándolo como página web.** El corte tardó unos 1.86 segundos en Typora y 0.24 en Zettlr. El PDF tardó unos 6.2 segundos en Typora y 3.7 en Zettlr, y la página web (HTML) unos 1.9 en Typora y 2.8 en Zettlr. Ambas apps conservaron cada letra del libro en ambas exportaciones."
+      "h": "7d098ddfad5e",
+      "t": "En un Mac, **Zettlr fue más rápido al cortar casi todo un libro y al guardarlo como PDF, y Typora fue más rápido al guardarlo como página web.** El corte tardó unos 1.86 segundos en Typora y 0.24 en Zettlr. El PDF tardó unos 6.2 segundos en Typora y 3.7 en Zettlr, y la página web (HTML) unos 1.9 en Typora y 2.8 en Zettlr."
     },
     "orig:typora:perf.scope": {
       "h": "741bb8d2cbe8",
@@ -645,8 +645,8 @@
       "t": "Sin probar"
     },
     "cmp:typora:trial.summary": {
-      "h": "cec9c8690a37",
-      "t": "En un Mac, **Zettlr fue más rápida cortando casi un libro entero y guardándolo como PDF, y Typora fue más rápida guardándolo como página web.** El corte tardó unos 1.86 segundos en Typora y 0.24 en Zettlr. El PDF tardó unos 6.2 segundos en Typora y 3.7 en Zettlr, y la página web (HTML) unos 1.9 en Typora y 2.8 en Zettlr. Ambas apps conservaron cada letra del libro en ambas exportaciones."
+      "h": "7d098ddfad5e",
+      "t": "En un Mac, **Zettlr fue más rápido al cortar casi todo un libro y al guardarlo como PDF, y Typora fue más rápido al guardarlo como página web.** El corte tardó unos 1.86 segundos en Typora y 0.24 en Zettlr. El PDF tardó unos 6.2 segundos en Typora y 3.7 en Zettlr, y la página web (HTML) unos 1.9 en Typora y 2.8 en Zettlr."
     },
     "cmp:typora:trial.method": {
       "h": "15c2a61813ae",
@@ -657,12 +657,12 @@
       "t": "Typora y Zettlr en un Mac"
     },
     "cmp:typora:trial.gn[Typora]": {
-      "h": "db212d36fb42",
-      "t": "Cronometramos Typora frente a Zettlr en un Mac, seis rondas cada uno. Los tiempos en este Mac variaron hasta un 5.1%. Si los tiempos de ambas aplicaciones cambiaran esa cantidad en direcciones opuestas, Typora podría obtener una C."
+      "h": "1af320193972",
+      "t": "Decisión ajustada: en una ejecución más estable, Typora podría obtener una C. La cronometramos frente a Zettlr en un Mac, seis rondas cada una."
     },
     "cmp:typora:trial.gn[Zettlr]": {
-      "h": "8d41433fa5ed",
-      "t": "Muy ajustado: los tiempos en este Mac variaron hasta un 5.1%, y un cambio de ese tamaño podría hacer que Zettlr obtuviera una B. Lo cronometramos frente a Typora en un Mac, seis rondas cada uno."
+      "h": "a6d9ae4a36b7",
+      "t": "Decisión ajustada: en una ejecución más estable, Zettlr podría obtener una B. La cronometramos frente a Typora en un Mac, seis rondas cada una."
     },
     "cmp:typora:speed[stackedit:StackEdit]": {
       "h": "1919390e6960",
@@ -671,6 +671,10 @@
     "cmp:typora:speed[marktext:MarkText]": {
       "h": "e614adea2cf2",
       "t": "Cronometramos MarkText frente a Zettlr en Linux, tres rondas cada uno. Typora no estaba en esta prueba."
+    },
+    "alt:typora:app:zettlr.rev.clip.alt": {
+      "h": "82f38e67c792",
+      "t": "Zettlr buscando en unas notas inventadas de Mountain Lakes el término \"mountain\". La lista de resultados muestra coincidencias en varios capítulos, y al elegir una se abre ese capítulo justo en la coincidencia."
     }
   }
 }

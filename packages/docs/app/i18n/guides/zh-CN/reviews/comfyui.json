@@ -96,17 +96,9 @@
       "h": "681f53b233c3",
       "t": "ComfyUI 的调整尺寸步骤与缩小后的蝴蝶照片并排显示"
     },
-    "rev:comfyui:slides[0].alt": {
-      "h": "681f53b233c3",
-      "t": "ComfyUI 的调整尺寸步骤与缩小后的蝴蝶照片并排显示"
-    },
-    "rev:comfyui:slides[0].caption": {
-      "h": "d72a97fc6381",
-      "t": "未使用 AI 模型。"
-    },
     "rev:comfyui:perf": {
-      "h": "76e28c65c12a",
-      "t": "**在像我们这样的 Mac 上，使用任一应用，每张图片都至少预留一分钟。**InvokeAI 比 ComfyUI 约早 13 秒生成第一张图片，但在两款应用中编辑已有图片所需的时间差不多。\n\n我们计时的是图像生成和编辑，而不是控件的响应速度。对比不包括 Midjourney，也不包括 Get 安装的修改版 ComfyUI。"
+      "h": "b6f219792521",
+      "t": "**在 16 GB 的 Mac 上，两个应用中每张图片至少预留一分钟。**InvokeAI 在启动后的第一张图片上稍快，而编辑现有图片在两个应用中耗时大致相同。"
     },
     "rev:comfyui:method[0][0]": {
       "h": "d6e2ecdb1236",
@@ -205,8 +197,8 @@
       "t": "可以重新打开旧工作流吗？"
     },
     "rev:comfyui:story:recipe-in-picture.b[0].t[0]": {
-      "h": "f25d1d2aee04",
-      "t": "**是的，把 ComfyUI PNG 拖到画布上就能还原其中的工作流**，前提是文件中仍保留元数据。有用户表示，只要把文档中的截图拖进编辑器，就能加载完整布局。"
+      "h": "58f98eee4cde",
+      "t": "**是的，将 ComfyUI PNG 拖到画布上即可还原其工作流**，前提是文件中仍保留元数据。有用户表示，只要把文档中的截图拖进编辑器，就能加载完整布局。我们把保存好的 PNG 拖到空白画布上，六个框就连同各自的设置一起恢复了，在点击 Run 之前结果框都是空的。"
     },
     "rev:comfyui:story:many-pictures.heading": {
       "h": "e421f94f429c",
@@ -376,17 +368,13 @@
       "h": "9cf53fde9ae0",
       "t": "这个小示例只调整照片尺寸，因此不需要 AI 模型。要从文字生成图片，需要添加更多节点和一个数 GB 大小的模型文件。"
     },
-    "rev:comfyui:story:recipe-in-picture.b[1].t[0]": {
+    "rev:comfyui:story:recipe-in-picture.b[2].t[0]": {
       "h": "b8f4283aff36",
       "t": "请将原始照片、模型和附加组件与 PNG 一起保存，因为工作流只会告诉 ComfyUI 使用哪些文件。如果想让提示词和设置保持私密，请从分享的副本中移除元数据。"
     },
-    "rev:comfyui:story:recipe-in-picture.b[2].t[0]": {
-      "h": "d380f4f30f7d",
-      "t": "我们还没有亲自测试重新打开工作流 PNG。你也可以将工作流导出为 JSON，用于分享或跟踪更改。"
-    },
     "rev:comfyui:story:many-pictures.b[1].t[0]": {
-      "h": "0a1b1ee01fe1",
-      "t": "发布前请检查结果，因为适合鞋子的方形裁剪可能会把手提包的提手裁掉。在我们的计时测试中，一台 16 GB 的 Mac 连续生成四张图片花了六分半钟以上，因此请根据硬件速度安排时间。"
+      "h": "34fd907e8ed9",
+      "t": "发布前请检查结果，因为适合鞋子的方形裁剪可能会把手袋的提手切掉。在 16 GB 的 Mac 上，连续生成四张图片可能需要六分钟以上，所以请按你的硬件速度安排时间。"
     },
     "rev:comfyui:story:one-area.b[1].t[0]": {
       "h": "77485442d6f3",
@@ -527,6 +515,14 @@
     "hl:comfyui[4].source": {
       "h": "7067f92c033f",
       "t": "Level1Techs，2025"
+    },
+    "rev:comfyui:story:recipe-in-picture.b[1].img[0].alt": {
+      "h": "048c287a5fac",
+      "t": "拖入保存的蝴蝶 PNG 后的 ComfyUI：六个恢复的框及其设置，以及在点击 Run 之前为空的结果框"
+    },
+    "rev:comfyui:story:recipe-in-picture.b[3].t[0]": {
+      "h": "99d424e17670",
+      "t": "您也可以将工作流导出为 JSON，以便于分享或跟踪变更。"
     }
   }
 }

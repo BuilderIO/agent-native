@@ -77,8 +77,8 @@
       "t": "Googles Hilfeseite"
     },
     "alt:gmail:app:thunderbird.intro": {
-      "h": "79443fcd5bd6",
-      "t": "Thunderbird ist eine kostenlose Desktop-E-Mail-App von Mozilla, die sich mit Ihren vorhandenen Konten verbindet und Kopien Ihrer E-Mails auf Ihrem Computer speichert."
+      "h": "b23212dfb72f",
+      "t": "Thunderbird ist eine kostenlose Desktop-Mail-App von Mozilla, die sich mit Ihren bestehenden Konten verbindet und Kopien Ihrer Mails auf Ihrem Computer behält. Im Clip steht Order bereits im Quick Filter, 24 erfundene Nachrichten sind ausgewählt, und Tag 1 Important färbt die ausgewählten Zeilen manuell rot. Remove All Tags entfernt dann alle Tags aus der Auswahl - eine Hilfe beim Sortieren, keine automatische Regel."
     },
     "alt:gmail:app:thunderbird.slides[0].alt": {
       "h": "1e0045b3a19c",
@@ -493,8 +493,16 @@
       "t": "**Möglicherweise ersetzt die App nicht Gmail auf Ihrem Smartphone.** Wir konnten eine Smartphone-App, E-Mails ohne Internetverbindung oder mehrere Konten in einer Liste nicht bestätigen."
     },
     "cmp:gmail:speed[Thunderbird]": {
-      "h": "f6add060af12",
-      "t": "Thunderbird erhielt seine Geschwindigkeitsnote in unserem Test mit MailCraft. Gmail war in diesem Test nicht dabei. Wir haben MailCraft und Thunderbird unter Linux gemessen, nur gegeneinander, mit 100.000 fiktiven Nachrichten in einem lokalen Ordner. Wir haben die Desktop-App von MailCraft gemessen, nicht die Webedition, die Get installiert. Die Suche von Thunderbird war sein Quick Filter. Wenn nur bis zum ersten Erscheinen der Ergebnisse gezählt würde, würde Thunderbird weiterhin ein D erhalten."
+      "h": "e9a55cb8c91f",
+      "t": "Thunderbird erhielt seine Geschwindigkeitsnote in unserem Test mit MailCraft. Gmail war in diesem Test nicht dabei. Gemessen unter Linux in einem lokalen Ordner mit 100,000 erfundenen Nachrichten; Outlook wurde nicht gemessen. Gemessen wurde die Desktop-App von MailCraft, nicht die Browser- oder Mac-Edition. Thunderbirds Suche war sein Quick Filter. Thunderbird würde bis zu den ersten Ergebnissen weiterhin ein D erhalten."
+    },
+    "alt:gmail:app:thunderbird.rev.clip.alt": {
+      "h": "95b97ee8b730",
+      "t": "Thunderbird mit einem erfundenen Orders-Ordner. Order steht bereits im Quick Filter und 24 Nachrichten sind ausgewählt. Tag 1 Important färbt die ausgewählten Zeilen rot, dann entfernt Remove All Tags alle Tags aus der Auswahl und stellt die blauen Zeilen wieder her."
+    },
+    "alt:gmail:cred[1].text": {
+      "h": "661dff04b06f",
+      "t": "Thunderbird-Clip: unsere Aufnahme eines erfundenen Orders-Ordners - keine echten Nachrichten."
     }
   }
 }

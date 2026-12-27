@@ -25,8 +25,8 @@
       "t": "**准备好换一种工作方式。**所有部分都共用一个大型音符网格，各自使用不同颜色，这样您可以看清旋律如何与低音声部配合。\n\n录音、混音或在舞台上触发片段，请使用其他应用。"
     },
     "rev:helio:result": {
-      "h": "4f0e27f93edc",
-      "t": "**你可以在这里写旋律，再到其他应用里完成。**我们将一段简短旋律导出为 MIDI 后，音高和时值都保留了下来，不过音符听起来略微轻了一点。\n\n我们还没有在其他应用中打开这个文件。"
+      "h": "ad59943d0e91",
+      "t": "**你可以在这里写好旋律，再到另一个应用中完成。**导出的 MIDI 音符能保留音高和时值，不过我们的听起来略软一些。\n\n我们还没有在另一个应用中打开 Helio 的 MIDI 文件。"
     },
     "rev:helio:snag": {
       "h": "19984d24c4f7",
@@ -101,8 +101,8 @@
       "t": "在 Mac 上，我们从 Helio 导出了一段由 16 个音符组成的旋律。每个音符的音高、起始时间和时值都与编写时一致。每个音符的 MIDI 力度从 96 降到了 95。"
     },
     "rev:helio:method[3][0]": {
-      "h": "bcd65419e84b",
-      "t": "我们阅读了 Helio 3.18 的源代码：它的打开对话框支持 .helio 和 MIDI 文件，代码中没有找到 Live Set 加载器。我们在 Mac 上构建了 Helio 3.18，但没有经过验证的空 Live Set 可用于测试。"
+      "h": "53704dfd55fb",
+      "t": "在 Mac 上的 Helio 3.18 中，我们在 Open a project 中选择了一个空的 Ableton Live 9.1.5 Set。Helio 返回了 Studio，但没有添加该项目。同一个命令打开了我们的两个音符 MIDI 文件。我们在 Helio 的代码中没有找到 Live Set 读取器。"
     },
     "rev:helio:cred[0].text": {
       "h": "693cd19b74b9",
@@ -153,16 +153,16 @@
       "t": "音高保留，力度有变化"
     },
     "rev:helio:compat.table.row[2].c[1]": {
-      "h": "0cb5602974f2",
-      "t": "在一段简短旋律中，导出后音高和时值都保留了下来。每个音符听起来都略微轻了一点。"
+      "h": "5e66f199e583",
+      "t": "简短的 MIDI 导出保留了音高和时值，不过每个音符听起来都略软一些。"
     },
     "rev:helio:story:scales.heading": {
       "h": "be31add4f4cd",
       "t": "Helio 能帮我用不熟悉的音阶创作吗？"
     },
     "rev:helio:story:scales.body": {
-      "h": "65f440d2aefe",
-      "t": "**可以。Helio 会高亮显示属于当前音阶的行**，让您更容易发现不合适的音符。\n\n一段曲调中途可以改变音阶，较浅色的行也会随之变化。Custom scale 模组会添加 Studio Blues，这是一种可自行编辑的音阶。\n\n更改音阶后，请再听一遍这段乐句，因为有些音符可能会移动。"
+      "h": "00b0c4965da2",
+      "t": "**可以。Helio 会高亮显示属于当前音阶的行**，让您更容易发现不合适的音符。\n\n一段曲调中途可以改变音阶，较浅色的行也会随之变化。Custom scale 模组会添加 Studio Blues，这是一种可自行编辑的音阶。在视频片段中，选择 C Phrygian 并按下 Apply 时，Morning Tune 会从 C Ionian 变为 C Phrygian，于是另一组行会被点亮。随后 Undo 会恢复 C Ionian。这个内置更改与仍在其旁边的 Studio Blues 是分开的。\n\n更改音阶后，请再听一遍这段乐句，因为有些音符可能会移动。"
     },
     "rev:helio:story:scales.img[0].alt": {
       "h": "05c970186158",
@@ -189,12 +189,12 @@
       "t": "可以回到较早的版本吗？"
     },
     "rev:helio:story:saving.body": {
-      "h": "868998ba471f",
-      "t": "**可以。你可以在项目中保存多个版本**，这样尝试新想法时就不用丢掉旧版本，也不用留下一整个文件夹的副本。\n\n当前的作品也会保留。我们修改了一段旋律并退出 Helio，之后重新打开时，修改仍然在。\n\n也请在其他地方备份项目。"
+      "h": "a1b62ab8ed5e",
+      "t": "**可以。你可以在项目内保存版本**，这样尝试新想法时不会丢失旧版本，也不用留一文件夹的副本。版本页面左侧按轨道列出项目更改，右侧是始于“项目开始”的修订树。\n\n退出并重新打开 Helio 后，我们当前的作品仍已保存，不过你仍应为项目另行保留一份备份。"
     },
     "rev:helio:story:saving.img[0].alt": {
-      "h": "787e7380f3fc",
-      "t": "Helio 中一段包含 16 个音符的旋律，最高音已升高并处于选中状态"
+      "h": "c291c2dbc26a",
+      "t": "Helio 的 Versions 页面，左侧为 Project changes 列表，右侧为显示 Project start 的 Revision tree"
     },
     "rev:helio:qa[0][0]": {
       "h": "bab29552cb68",
@@ -420,14 +420,6 @@
       "h": "6cd49c0652e4",
       "t": "暂时无法测试"
     },
-    "gr:reviews/helio:Helio:Compatibility.s": {
-      "h": "b10a6386f2d7",
-      "t": "我们没有经过验证的空白 Live Set，也没有从 Live 导出的 MIDI 文件可用于在 Helio 中测试。"
-    },
-    "gr:reviews/helio:Helio:Compatibility.st": {
-      "h": "6cd49c0652e4",
-      "t": "暂时无法测试"
-    },
     "rev:helio:note:cut-clips": {
       "h": "17d64408c1fe",
       "t": "Ableton Live 可让您在时间轴上拆分、修剪和移动音频。Helio 处理的是音符，而不是录音。"
@@ -463,6 +455,14 @@
     "hl:helio[3].source": {
       "h": "816df8a68d4a",
       "t": "GitHub，2025"
+    },
+    "rev:helio:cred[1].text": {
+      "h": "0022098b395c",
+      "t": "在 Ubuntu 24.04 上录制的 Helio 3.18 原始屏幕录像，包含一个虚构的三音轨 MIDI 项目 Morning Tune。"
+    },
+    "rev:helio:story:scales.clip.alt": {
+      "h": "f27ea9599673",
+      "t": "在 Morning Tune 中，选择 C Phrygian 会改变 Helio 钢琴卷轴编辑器中高亮的行。Apply 会关闭对话框，Undo 则会恢复 C Ionian。"
     }
   }
 }

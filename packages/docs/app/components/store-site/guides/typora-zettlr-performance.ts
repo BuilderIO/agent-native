@@ -1,7 +1,7 @@
 import type { Trial } from "../store-fieldwork";
 
 const summary =
-  "On a Mac, **Zettlr was faster at cutting almost a whole book and at saving it as a PDF, and Typora was faster at saving it as a web page.** The cut took about 1.86 seconds in Typora and 0.24 in Zettlr. The PDF took about 6.2 seconds in Typora and 3.7 in Zettlr, and the web page (HTML) about 1.9 in Typora and 2.8 in Zettlr. Both apps kept every letter of the book in both exports.";
+  "On a Mac, **Zettlr was faster at cutting almost a whole book and at saving it as a PDF, and Typora was faster at saving it as a web page.** The cut took about 1.86 seconds in Typora and 0.24 in Zettlr. The PDF took about 6.2 seconds in Typora and 3.7 in Zettlr, and the web page (HTML) about 1.9 in Typora and 2.8 in Zettlr.";
 
 const method =
   "On December 26, 2026, we timed Typora 1.14.18 and Zettlr 4.11.1 on one Mac mini with an Apple M4 chip and 16 GB of memory, running macOS 26.6.2. We used the same Markdown book in both apps, the text of Moby-Dick with two added lines, 1,828,228 bytes, and a final End line for the cut job, with six rounds each and each app going first in three of them. The middle time counts for each job, with a tenth of a second per job without a deduction, and a job counts only if at least one app needed a second or more, also with any single round left out. Cutting selects everything but a final End line, then cuts and saves, with the same fixed 230 ms pause between the cut and save keys in both apps; that pause is part of both cut times, and without it Typora would score 34.7, still a D. HTML export uses each app's own HTML export, and PDF uses Typora's PDF export and Zettlr's Simple PDF profile. Each export clock starts at the last click, and stops when the finished file is complete and correct. We checked every exported file's contents against the book: every letter in order, including the chapter numeral that Zettlr's HTML writes as list numbering. In the first three rounds, macOS's notification service was active in the background; we saw no notice over the apps, but we looked before and after each job, not during it. We also timed the same small jobs over and over to see how steady this Mac was. The times varied by 5.1% in the first check, just over our 5% limit, and by 4.5% in a second one. A 5.1% change in one app's times could make Zettlr a B. If both apps' times changed that much in opposite directions, Typora could get a C.";
@@ -20,9 +20,9 @@ export const typoraZettlrTrial: Trial = {
     "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/typora-zettlr-mac/README.md",
   gradeNotes: {
     Typora:
-      "We timed Typora against Zettlr on a Mac, six rounds each. Times on this Mac varied by up to 5.1%. If both apps' times changed that much in opposite directions, Typora could get a C.",
+      "Close call: on a steadier run, Typora could get a C. We timed it against Zettlr on a Mac, six rounds each.",
     Zettlr:
-      "Close call: times on this Mac varied by up to 5.1%, and a change that size could make Zettlr a B. We timed it against Typora on a Mac, six rounds each.",
+      "Close call: on a steadier run, Zettlr could get a B. We timed it against Typora on a Mac, six rounds each.",
   },
   images: [],
   runs: [

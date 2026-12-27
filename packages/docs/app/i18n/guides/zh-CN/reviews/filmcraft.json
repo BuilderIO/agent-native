@@ -21,12 +21,12 @@
       "t": "哪些地方会让你觉得像 Premiere Pro？"
     },
     "rev:filmcraft:body": {
-      "h": "6b7903f64d6c",
-      "t": "**您熟悉的基本剪辑操作都能沿用。**源片段和剪辑内容会像在 Premiere 中一样并排显示在时间线上方，Q 和 W 等修剪快捷键也相同。片段的效果设置会在源素材旁边的标签页中打开，如图所示。\n\n**找镜头不用等太久。**在 Mac 应用中，跳转到 HD 剪辑中的另一个时间点耗时不到十分之一秒。我们没有计时网页版 Get 安装所需的时间。"
+      "h": "f0f86ebe0451",
+      "t": "**基础剪辑习惯可以沿用。**源片段和你的剪辑并排位于时间线上方，如同 Premiere 中的位置，你用于修剪的按键（如 Q 和 W）也相同。片段的效果设置在一个位于源片段旁的标签页中打开，如图所示。\n\n**找镜头不用等多久。**在 Mac 应用中，在 HD 剪辑里来回跳转时你几乎等不到画面出现。我们没有为“获取”所装的网页版计时。"
     },
     "rev:filmcraft:result": {
-      "h": "81ee074ff09e",
-      "t": "**4K 导出时请留出重试时间。**处理 4K 片段时，FilmCraft 停止运行了两次：一次是在时间线上跳转时，另一次是在导出结束时，导致没有生成文件。重试后都成功了，但不要在截止时间前才开始唯一一次导出。"
+      "h": "e1614bb8b606",
+      "t": "**请预留时间重试 4K 导出。**使用 4K 片段工作时 FilmCraft 可能会停止，我们的一次导出结束时没有留下任何文件。重试对我们有效，但不要在截止时间前才启动你唯一的导出。"
     },
     "rev:filmcraft:snag": {
       "h": "b08cdd5f8b4e",
@@ -137,8 +137,8 @@
       "t": "FilmCraft 可以导入 SRT 字幕，并将其保存为单独的 SRT 文件。在网页版本中，导出的 MP4 和 MOV 都保留了字幕和声音。"
     },
     "rev:filmcraft:method[10][0]": {
-      "h": "2bc9651169f6",
-      "t": "两次 4K 中断都发生在 FilmCraft 0.21.1 网页版本中。测试设备是搭载 M5 Pro 的 MacBook，配有 48 GB 内存，运行 macOS 27.2。在全新会话中，沿时间线跳转的八次操作都成功了；使用相同设置重新导出 H.264 也成功了。"
+      "h": "9710caa47f5d",
+      "t": "FilmCraft 在使用 4K 片段时停止了两次，一次是我们沿时间线跳转时，另一次是在 H.264 导出结束时且未留下文件。两次都发生在 FilmCraft 0.21.1 网页版、搭载 M5 Pro 且有 48 GB 内存的 MacBook 上，系统为 macOS 27.2。在全新会话中沿时间线的八次跳转都成功了，另一份相同设置的 H.264 导出也成功了。"
     },
     "rev:filmcraft:method[11][0]": {
       "h": "cf5589292236",
@@ -149,32 +149,32 @@
       "t": "我们用 FilmCraft 的命令行工具制作了图片中的项目，并在 Mac 应用中打开。我们还用该工具放大并重新定位了极光素材。"
     },
     "rev:filmcraft:method[13][0]": {
-      "h": "58a3c02b08db",
-      "t": "该工具还打开了一部从 Kdenlive 导出为 OpenTimelineIO 的短片，并将三个无法识别的转场处理为交叉淡化。另外，我们用它将一段 FilmCraft 剪辑导出为 Final Cut Pro 7 XML 和 AAF，并重新打开这两个文件。"
+      "h": "34a34a344170",
+      "t": "该工具还打开了一部由 Kdenlive 以 OpenTimelineIO 导出的短片，并把三个无法识别的转场当作交叉淡化处理。素材和音乐都传过来了，标题缺失，Kdenlive 也把颜色调整遗漏在了文件之外。"
     },
     "rev:filmcraft:method[14][0]": {
+      "h": "1a51fc93fe0e",
+      "t": "另外，我们用它把一处 FilmCraft 剪辑导出为 Final Cut Pro 7 XML 和 AAF，并重新打开两个文件。两个文件的标题都缺失。XML 保留了剪切、叠化、速度变化、缩放、音乐电平和基础颜色调整，而 AAF 还丢失了速度变化、缩放和颜色调整。"
+    },
+    "rev:filmcraft:method[15][0]": {
+      "h": "807321ec529f",
+      "t": "在 Mac 应用中，在 HD 剪辑中跳转到另一时刻耗时不到十分之一秒。"
+    },
+    "rev:filmcraft:method[16][0]": {
       "h": "4e1ccba7d1c6",
       "t": "我们在网页版中打开了 11 个已发布的 FCPXML 文件。Apple 列出的导出格式为 FCPXML 1.13 到 1.15，而 FilmCraft 0.21.1 列出的是 1.9 到 1.11。"
     },
-    "rev:filmcraft:method[15][0]": {
+    "rev:filmcraft:method[17][0]": {
       "h": "2bdb54667bad",
       "t": "我们还在 FilmCraft 的工作区中检查了其他功能，并查阅了 0.21.1 版本的文档，包括字幕、插件和摄像机格式方面的限制。"
-    },
-    "rev:filmcraft:method[16][0]": {
-      "h": "792422c29820",
-      "t": "我们在 Premiere Pro 27.0.1 中试用了字幕、SRT 文件、颜色控制、关键帧、单帧蒙版和时间线导入。我们还通过菜单和文档检查了其他控件。"
-    },
-    "rev:filmcraft:method[17][0]": {
-      "h": "f362275f2191",
-      "t": "Premiere Pro 是其自身格式的参考，因此我们没有单独测试。总体评分中按满分计。"
     },
     "rev:filmcraft:compat.heading": {
       "h": "2c3e66bee86d",
       "t": "我可以把 Premiere Pro 项目带过来吗？"
     },
     "rev:filmcraft:compat.body": {
-      "h": "7cf3ca97cf05",
-      "t": "**检查每个替换镜头的起始位置。**FilmCraft 的 From Bin 命令可能会从片段开头开始，而不是从剪辑点开始。设置好位置后，Match Frame 才能找到正确位置。\n\n**在原始素材旁保存一份参考影片。**FilmCraft 将剪辑保存为 Final Cut Pro 7 XML 或 AAF 并重新打开后，有一个标题消失了。XML 保留了剪辑、叠化、变速、缩放、音乐音量和基本调色。AAF 还丢失了变速、缩放和调色。\n\n**如果您从 Kdenlive 转来，请检查标题、转场和颜色。**在我们测试的那部影片中，素材和音乐都导入了，但标题不见了，三个转场变成了交叉淡化。Kdenlive 原本就没有导出调色效果。"
+      "h": "c584f9cded63",
+      "t": "**请检查每个替换镜头的起始位置。**FilmCraft 的“来自素材箱”命令可能会从片段开头而非你的剪切点开始。设置好位置后，“匹配帧”就能正确处理。\n\n**请将参考影片与原始素材一同保存。**将剪辑保存为 Final Cut Pro 7 XML 或 AAF 时，标题可能消失。能选 XML 就选 XML，因为 AAF 还可能丢弃速度变化、缩放和颜色。\n\n**从 Kdenlive 迁移过来时，请检查标题、转场和颜色。**素材和音乐可能到了却丢了标题或颜色，有些转场也可能变成交叉淡化。"
     },
     "rev:filmcraft:compat.evidence": {
       "h": "f45c18b9eaf6",
@@ -209,8 +209,8 @@
       "t": "12 条中 0 条完整"
     },
     "rev:filmcraft:compat.table.row[1].c[1]": {
-      "h": "decc109f9fcf",
-      "t": "12 条时间线都打开了，但 FilmCraft **无法关联素材**，所以每个镜头都缺失。"
+      "h": "fada77b0a733",
+      "t": "剪切能到达，但**我们的每个镜头都缺失了**。请预备手工替换它们。"
     },
     "rev:filmcraft:compat.table.row[2].c[0]": {
       "h": "2b4c8c6d38db",
@@ -229,24 +229,24 @@
       "t": "**如果你还需要继续编辑，就别用它。** FilmCraft 无法打开 Premiere 项目，我们从 Premiere 导出的时间线也没有一条能正确打开。"
     },
     "rev:filmcraft:story:take-over-an-edit.b[1].t[0]": {
-      "h": "1ef9de0ab292",
-      "t": "剪切点导入了，但即使告诉 FilmCraft 素材的位置，片段仍然缺失。这里左侧能播放片段，但剪辑无法使用它。"
+      "h": "e383a0cdefd4",
+      "t": "你得到的是没有画面的剪切，告诉 FilmCraft 去哪里找素材也无法找回我们的画面。在这一例中，片段在左侧播放，但剪辑用不了它。"
     },
     "rev:filmcraft:story:take-over-an-edit.b[2].t[0]": {
       "h": "91628e684a9d",
       "t": "**可以手动逐个替换镜头。**短视频这样做也许没问题，但长视频会很费事。"
     },
     "rev:filmcraft:story:take-over-an-edit.b[3].t[0]": {
-      "h": "37df63d84ec9",
-      "t": "**请导出成片，而不是可编辑项目。**FilmCraft 将剪辑保存为 "
+      "h": "0e3d07f0e46c",
+      "t": "**发送成片，不要发送可编辑的项目。**当 FilmCraft 将剪辑保存为 "
     },
     "rev:filmcraft:story:take-over-an-edit.b[3].t[1]": {
       "h": "c3758296247b",
       "t": "其他剪辑软件可以打开的格式"
     },
     "rev:filmcraft:story:take-over-an-edit.b[3].t[2]": {
-      "h": "363f9f3cf1d5",
-      "t": " 并重新打开后，有一个标题不见了。"
+      "h": "cdb4ee2aea69",
+      "t": "。"
     },
     "rev:filmcraft:story:take-over-an-edit.b[4].img[0].alt": {
       "h": "1488e28a45e0",
@@ -273,8 +273,8 @@
       "t": "FilmCraft 能为访谈添加字幕吗？"
     },
     "rev:filmcraft:story:captions.body": {
-      "h": "2fe205651f49",
-      "t": "**可以，但需要您提供文字。**您可以输入字幕或导入 SRT 文件，然后将修改后的字幕及其时间信息另存为新文件。\n\nPremiere Pro 可以转录访谈内容，长访谈能因此省下不少输入时间。不过我们仍然需要纠正一些词语。\n\n**更改格式后，请检查字幕设置。**设置可能会重置为 None，即使预览中仍显示字幕。"
+      "h": "6c8d79d27524",
+      "t": "**可以，但需要你提供文字。**输入文字或导入 SRT 文件，你可以将校正内容及其时值另存为新文件。\n\nPremiere Pro 可以转录访谈，长访谈能省下大量输入时间。请预留时间校正一些词语。\n\n**更改格式后请检查字幕设置。**预览中仍显示文字时，它可能会重置为“无”。"
     },
     "rev:filmcraft:story:captions.img[0].alt": {
       "h": "c206ff8cb947",
@@ -631,6 +631,14 @@
     "hl:filmcraft[1].source": {
       "h": "703348293bad",
       "t": "ProVideo Coalition，2026 年"
+    },
+    "rev:filmcraft:method[18][0]": {
+      "h": "792422c29820",
+      "t": "我们在 Premiere Pro 27.0.1 中试用了字幕、SRT 文件、颜色控制、关键帧、单帧蒙版和时间线导入。我们还通过菜单和文档检查了其他控件。"
+    },
+    "rev:filmcraft:method[19][0]": {
+      "h": "f362275f2191",
+      "t": "Premiere Pro 是其自身格式的参照标准，因此我们没有单独测试。总体评分按满分计算。"
     }
   }
 }

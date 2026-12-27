@@ -65,8 +65,8 @@
       "t": "**Você pode deixar as partes mais tediosas por conta de um agente de IA.** O SoundCraft pode ser controlado pelo agente que você já usa. Um engenheiro de áudio diz que isso funciona muito bem no trabalho real."
     },
     "rev:soundcraft:v.bad[0]": {
-      "h": "9f5727059f93",
-      "t": "**Confira se as gravações longas estão completas.** Se a taxa de amostragem da sessão não corresponder à da gravação, o SoundCraft pode cortar o final sem avisar. Ao criar a sessão, escolha a taxa da gravação, geralmente 44.1 kHz."
+      "h": "fdfd66a01ecd",
+      "t": "**Confira se gravações longas estão completas.** Se a taxa de amostragem da sessão não coincidir com a da gravação, o SoundCraft pode cortar o final sem aviso (o nosso perdeu 22 minutos). Defina a sessão para a taxa da gravação, geralmente 44.1 kHz, antes de importar."
     },
     "rev:soundcraft:v.bad[1]": {
       "h": "121be2b124fc",
@@ -97,8 +97,8 @@
       "t": "SoundCraft com a sessão Midnight Groove e uma faixa inventada de arpejo de porto. Ampliar a linha do tempo mostra o som da nova faixa como uma onda suave, depois voltar ao zoom mostra a visão mais ampla."
     },
     "rev:soundcraft:perf": {
-      "h": "66a9a48f2774",
-      "t": "**O Audition e o Audacity fazem você esperar menos quando uma gravação longa está pronta para exportar.** Reduzir os picos de uma gravação de meia hora e salvá-la levou cerca de sete segundos em cada um deles e cerca de 49 no SoundCraft. Você vai sentir essa espera toda vez que refizer uma exportação.\n\nAbrir uma gravação longa e mixar uma dúzia de faixas curtas levou alguns segundos nos três apps, então isso não vai ajudar a decidir. Esses foram os únicos trabalhos que cronometramos."
+      "h": "c162f16bf8b6",
+      "t": "**O Audition e o Audacity fazem você esperar menos quando uma gravação longa está pronta para exportar.** Limitar e salvar uma gravação de meia hora leva apenas alguns segundos em qualquer um deles, contra quase um minuto no SoundCraft, uma pausa que você vai sentir toda vez que refizer uma exportação.\n\nAbrir uma gravação longa e mixar uma dúzia de faixas curtas é rápido o suficiente nos três para não decidir a escolha. Outras tarefas de edição e efeitos não foram cronometrados."
     },
     "rev:soundcraft:method[0][0]": {
       "h": "e4a17394e0c9",
@@ -189,8 +189,8 @@
       "t": "20 de 20 intactos"
     },
     "rev:soundcraft:compat.table.row[1].c[1]": {
-      "h": "02abfd9b0e6e",
-      "t": "As edições estavam intactas quando o Audition abriu os 20 arquivos WAV mono curtos. O SoundCraft salva gravações de 16-bit como arquivos de 24-bit, então as cópias ficam maiores."
+      "h": "d1eaf6e82c9c",
+      "t": "Edições curtas em WAV mono voltaram intactas no Audition. O SoundCraft salva gravações de 16 bits como arquivos de 24 bits, então as cópias são maiores."
     },
     "rev:soundcraft:compat.table.row[2].c[0]": {
       "h": "ee04e411aa5d",
@@ -201,12 +201,12 @@
       "t": "O SoundCraft abre arquivos MP3 e salva em WAV, AIFF ou FLAC. **Outro aplicativo gera o MP3 final.**"
     },
     "rev:soundcraft:compat.table.row[3].c[0]": {
-      "h": "84f17e3f1886",
-      "t": "Cerca de 22 min finais cortados no Mac"
+      "h": "3a2306a49364",
+      "t": "O final pode ser cortado"
     },
     "rev:soundcraft:compat.table.row[3].c[1]": {
-      "h": "7ec7953b080f",
-      "t": "A mesma gravação de 115 minutos manteve a duração completa em uma sessão de 44.1 kHz, então **ajuste a sessão à gravação**."
+      "h": "4f7f1dd5403f",
+      "t": "Uma taxa de sessão incompatível pode cortar o final silenciosamente. **Combine a sessão com a taxa de amostragem da gravação** para manter a duração completa."
     },
     "rev:soundcraft:story:music-under-voice.heading": {
       "h": "607a1518a82d",
@@ -261,8 +261,8 @@
       "t": "O SoundCraft consegue lidar com uma gravação longa?"
     },
     "rev:soundcraft:story:long-recording.body": {
-      "h": "51d98dfed0ff",
-      "t": "**Sim, se a sessão corresponder à taxa de amostragem da gravação.** Se não corresponder, o final pode sumir sem aviso.\n\nNossa gravação de quase duas horas perdeu seus últimos 22 minutos em uma sessão definida com uma taxa diferente. Com as taxas correspondentes, tudo veio, então confira a taxa antes de importar uma entrevista longa e a duração depois."
+      "h": "5dd2600d7cdc",
+      "t": "**Sim, se a sessão coincidir com a taxa de amostragem da gravação.** Quando as taxas não coincidem, o final pode sumir sem aviso, como na sessão de 48 kHz abaixo.\n\nDefina a sessão para a taxa da sua gravação antes de importar uma entrevista longa e confira a duração depois."
     },
     "rev:soundcraft:story:long-recording.img[0].alt": {
       "h": "2a0093680422",

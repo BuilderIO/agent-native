@@ -105,8 +105,8 @@
       "t": "Ignoriermuster für den Ordner Earth from Above, mit /Archive und *.tmp in separaten Zeilen"
     },
     "rev:syncthing:perf": {
-      "h": "29ef619ed14d",
-      "t": "Syncthing übertrug 400 kleine Dateien in etwa 12 Sekunden in den zweiten Ordner, Nextcloud brauchte 44 Sekunden. Das Hinzufügen einer 1 GiB großen Datei dauerte bei Syncthing etwa 16 Sekunden und bei Nextcloud 42 Sekunden.\n\nNur 8 MiB in der Mitte dieser Datei zu ändern, dauerte fast so lange wie die Übertragung der ganzen Datei. Bei Syncthing warteten wir 16 Sekunden, bei Nextcloud 41 Sekunden."
+      "h": "b371377cac72",
+      "t": "Syncthing verschob 400 kleine Dateien in einen zweiten Ordner viel schneller als Nextcloud, und eine 1-GiB-Datei kam in deutlich weniger als der Hälfte der Zeit an. Das Ändern eines kleinen Teils dieser Datei dauerte in beiden fast so lange wie das Senden der ganzen Datei. Kleine Änderungen sparen also nicht viel Zeit."
     },
     "rev:syncthing:method[0][0]": {
       "h": "c5e06adece35",
@@ -217,24 +217,24 @@
       "t": "Änderungen und eine Löschung wurden übertragen"
     },
     "rev:syncthing:compat.table.row[1].c[1]": {
-      "h": "414322addf78",
-      "t": "Zwei Änderungen an einer Bildunterschrift und die Löschung einer JPEG-Datei erreichten die zweite Kopie auf einem Mac. Separate Computer wurden nicht getestet."
+      "h": "0deb146c1810",
+      "t": "Änderungen an einer Bildunterschrift und ein gelöschtes JPEG erreichten die andere Kopie. Separate Computer wurden nicht getestet."
     },
     "rev:syncthing:compat.table.row[2].c[0]": {
       "h": "7bba6ab20633",
       "t": "Blieb auf der anderen Kopie aus"
     },
     "rev:syncthing:compat.table.row[2].c[1]": {
-      "h": "5e3739c164ff",
-      "t": "Ein Ordner mit Nur-Empfangen kann Änderungen übernehmen, ohne lokale Bearbeitungen zurückzusenden. **Ein neuer Entwurf, der auf einem Mac hinzugefügt wurde, fehlte elf Sekunden später auf demselben Mac noch in der anderen Kopie.**"
+      "h": "f5772b500b39",
+      "t": "Ein Ordner nur zum Empfangen kann Änderungen übernehmen, ohne lokale Änderungen zurückzusenden. **Ein neuer Entwurf fehlte elf Sekunden später noch in der anderen Kopie.**"
     },
     "rev:syncthing:compat.table.row[3].c[0]": {
       "h": "8f39e7d7882e",
       "t": "Die Versionierung muss vorher aktiviert sein"
     },
     "rev:syncthing:compat.table.row[3].c[1]": {
-      "h": "7a55a8a0e794",
-      "t": "Aktivieren Sie die Versionsverwaltung für jeden Ordner auf dem empfangenden Gerät. Eigene Löschungen werden dadurch nicht gesichert.\n\nSyncthing zeigte eine ältere Kopie der gelöschten JPEG-Datei an. **Wir haben nicht versucht, sie wiederherzustellen.**"
+      "h": "8716b1f83940",
+      "t": "Aktivieren Sie die Versionsverwaltung für jeden Ordner auf dem empfangenden Gerät. Sie speichert ihre eigenen Löschungen nicht.\n\nSyncthing führte eine ältere Kopie des gelöschten JPEG auf, aber **das Wiederherstellen wurde nicht ausprobiert**."
     },
     "rev:syncthing:story:can-it-keep-up-when-my-laptop-is-asleep.heading": {
       "h": "4bb78a869825",

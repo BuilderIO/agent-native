@@ -145,8 +145,8 @@
       "t": "OmniGraffle 是其自身格式的参考应用，因此我们没有单独测试。它在总体评分中计为满分。"
     },
     "rev:graphviz:method[2][0]": {
-      "h": "1d1afd6c1a81",
-      "t": "我们在 Mac 上使用 Chrome 159 本地运行了 Graphviz Online 网页编辑器（ecaf161a）。其代码会将您输入的文本发送给 DOT 解析器。我们输入了两个公开的 .graffle 文件的完整文本。两者都在第一行出现语法错误。每次尝试前后，DOT 图表都能正常显示。"
+      "h": "ca04be4e0439",
+      "t": "我们在 Mac 的 Chrome 159 里本地运行了 Graphviz Online 的网页编辑器（ecaf161a）。其代码把你输入的文本发送到 DOT 解析器。我们输入了两个公开 .graffle 文件的全文。两者第一行都报了语法错误。DOT 图在每次尝试前后都能正常工作。在同一个离线浏览器副本里，语法错误显示时重载会无警告擦除未保存的编辑；我们没有测试其他浏览器或 Agent-Native 的 Mac 版。"
     },
     "rev:graphviz:method[3][0]": {
       "h": "338752ee6ef5",
@@ -169,8 +169,8 @@
       "t": "你需要准备什么"
     },
     "rev:graphviz:compat.table.takeaway": {
-      "h": "e8cc01e65eec",
-      "t": "Graphviz Online 无法打开我们试过的任何 OmniGraffle 绘图。两者都因编辑器期望 DOT 文本而出现语法错误。"
+      "h": "01c3e8a4c980",
+      "t": "Graphviz Online 期望 DOT 文本，因此不能直接打开 OmniGraffle（.graffle）文件。"
     },
     "rev:graphviz:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -193,8 +193,8 @@
       "t": "我们的文件无法打开"
     },
     "rev:graphviz:compat.table.row[1].c[1]": {
-      "h": "2941ab939d3a",
-      "t": "OmniGraffle 声明只支持 DOT 语言的一部分。我们在没有 Omni 账号的情况下尝试打开一个文件，但无法确定它打不开的原因。"
+      "h": "50c83a8dbaa0",
+      "t": "OmniGraffle 只标明支持部分 DOT 语言。我们的 DOT 文件在那里打不开，因此搬运整张图前请先试一个小样本。"
     },
     "rev:graphviz:compat.table.row[2].c[0]": {
       "h": "4285c3b25dc4",
@@ -317,8 +317,8 @@
       "t": "请为图表添加书签或保存 DOT 文本，因为主页打开时会显示一个示例。**重新加载前请先修复所有错误。**"
     },
     "rev:graphviz:story:share.b[5].t[0]": {
-      "h": "28e701373e0b",
-      "t": "我们在 Chrome 159 中离线运行的副本里发现，出错提示显示期间所做的更改会在重新加载时被清除，且没有警告。我们没有在其他浏览器或 Agent-Native Mac 版中测试这一点。"
+      "h": "d27af8e990b5",
+      "t": "语法错误显示时重载可能无警告擦除你最近的编辑。"
     },
     "rev:graphviz:story:share.credit[0]": {
       "h": "949b2bad4e06",
@@ -547,14 +547,6 @@
     "orig:omnigraffle:ch[2].fit": {
       "h": "6f24b2e49e8a",
       "t": "适合制作线框图和应用设计的用户"
-    },
-    "gr:reviews/graphviz:Graphviz Online:Development.s": {
-      "h": "2ca086dbfb2c",
-      "t": "我们确认 Graphviz Online 在 3 月有更新。我们无法验证网页编辑器在其他十一个月是否有更新。"
-    },
-    "gr:reviews/graphviz:Graphviz Online:Development.st": {
-      "h": "5f1009f86533",
-      "t": "无公开记录"
     },
     "gr:reviews/graphviz:Graphviz Online:Performance.s": {
       "h": "f2a817bed0cf",

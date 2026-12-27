@@ -695,6 +695,15 @@ const ptBR = {
       },
     },
     listing: {
+      meetily: {
+        overview:
+          "Meetily Community requer um Apple silicon Mac. Quando você clica em Get, o Desktop pergunta antes de baixar o app (48.1 MB) de Zackriya Solutions e cinco arquivos de modelo (3.41 GB no total) de Hugging Face. Parakeet transcreve gravações e Qwen cria resumos no seu Mac.\n\nPara uma gravação em Downloads ou em Desktop, abra primeiro o Meetily. No Agent-Native, escolha “Copy recording to Meetily” e depois importe a cópia no Meetily.\n\nVerifique nomes e prazos na transcrição antes de compartilhar suas notas. As imagens mostram a edição para Linux.",
+        features: {
+          "0": "Transcrever reuniões gravadas",
+          "1": "Pesquisar na transcrição",
+          "2": "Resumir uma chamada localmente",
+        },
+      },
       hex: {
         overview:
           "Dite uma mensagem ou um rascunho em um Mac com Apple silicon executando macOS 15 ou posterior.\n\nNo nosso Mac, o Hex baixou automaticamente cerca de 733 MB de arquivos de modelo de fala na primeira vez que o abrimos. O app de 49.8 MB é separado. Quando os modelos estiverem prontos, você pode ditar offline.\n\nA demonstração mostra o Hex no Linux.",
@@ -1348,6 +1357,7 @@ const ptBR = {
     scrollMod: "Agarre as barras de rolagem com mais facilidade.",
     craftTagline: "Alternativa de código aberto ao {{product}}",
     summaries: {
+      meetily: "Transforme uma gravação de reunião em transcrição e resumo.",
       hex: "Transforme fala em texto offline com o Hex.",
       opendesign: "Fixe comentários em partes específicas de um protótipo.",
       pireel: "Apare clipes, adicione legendas e exporte um MP4.",
@@ -4529,7 +4539,7 @@ const ptBR = {
     levelFullSource: "Código-fonte completo",
     levelExtensions: "Extensões",
     levelSettings: "Configurações",
-    noImport: "Apenas abertura · Sem importação",
+    noImport: "Apenas abertura · sem importação",
     overallBreakdown: "Como a nota geral do {{app}} é composta",
     scoreBreakdown: "Como a pontuação do {{app}} é composta por enquanto",
     gradeWeight: "{{n}}% da nota",
@@ -4541,7 +4551,7 @@ const ptBR = {
     doesNotApply: "Não se aplica",
     reference: "App de referência",
     referenceNote:
-      "App de referência (—): Os 100 pontos dele em Compatibilidade contam em Geral, mas não são resultado de um teste e não entram na porcentagem testada.",
+      "O app original é a referência de compatibilidade e recebe todos os pontos dessa categoria na nota geral. Como não testamos a compatibilidade dele separadamente, essa categoria não entra no percentual testado.",
     borderline: "no limite",
     borderlineNote:
       "{{column}} ({{app}}): Esta nota está no limite. A pontuação varia de {{low}} a {{high}} com uma rodada omitida.",

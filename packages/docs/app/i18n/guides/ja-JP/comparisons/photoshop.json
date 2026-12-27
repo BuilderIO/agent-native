@@ -33,8 +33,8 @@
       "t": "**プラグインやアクションを実行できます。** PhotoshopのパネルはPhotoCraftでは読み込めません。また、対応していない手順でアクションが止まることがあります。"
     },
     "alt:photoshop:orig.rev.good[3]": {
-      "h": "df4dbbe79f9a",
-      "t": "**小さなブラシでも、すばやい動きに追従します。** 同じマウス操作で、Photoshopでは滑らかな曲線を描けましたが、PhotoCraftのMacアプリでは短い直線になりました。"
+      "h": "82dce215abdc",
+      "t": "**小さなブラシが速いストロークに追随します。** Photoshopではきついループがなめらかになりましたが、PhotoCraftでは角張っていました。"
     },
     "alt:photoshop:orig.rev.bad[0]": {
       "h": "3464952d9f89",
@@ -129,16 +129,16 @@
       "t": "**Photoshop を使ったことがある方なら、パネルやショートカットになじみがあるはずです。** PhotoCraft はアカウントやサブスクリプションなしで、Mac、Windows、Linux 上でオフライン動作します。"
     },
     "alt:photoshop:app:photocraft.rev.good[0]": {
-      "h": "115505b9e07e",
-      "t": "**チームメンバーはPhotoshopで作業を続けられます。** ポスターの都市名を変更してPSDで保存したところ、Photoshopでもフォント、サイズ、文字間隔を保ったままテキストを編集できました。"
+      "h": "af10d0c5479e",
+      "t": "**同僚はPhotoshopで作業を引き継げます。** ポスターの新しい都市名はPSD内で編集可能なまま残り、フォント、サイズ、文字間隔もそのまま保持されました。"
     },
     "alt:photoshop:app:photocraft.rev.good[1]": {
       "h": "ec282e19a838",
       "t": "**どちらの写真も切り抜かずに、2枚を合成できます。** Screen ブレンドモードでは、Normal に戻すまで、山の写真越しに灯台と海岸が見えます。"
     },
     "alt:photoshop:app:photocraft.rev.good[2]": {
-      "h": "fa95b2fcfc25",
-      "t": "**切り抜きは後から調整できます。** プロジェクトを開き直した後も、同じマスクに再度ペイントできました。"
+      "h": "8a990b9b4974",
+      "t": "**切り抜きは後から調整できます。** 保存したプロジェクトのマスクは、再読み込み後も編集可能なままでした。"
     },
     "alt:photoshop:app:photocraft.rev.bad[0]": {
       "h": "cb445aa97342",
@@ -149,8 +149,8 @@
       "t": "**乗り換える前に、使っているブラシを試しましょう。** 小さくて硬いブラシでは、マウスをすばやく動かすと線が短い直線に途切れました。"
     },
     "alt:photoshop:app:photocraft.rev.bad[2]": {
-      "h": "0c696d278fa2",
-      "t": "**細かい輪郭は手作業で仕上げる必要がありそうです。** ワンクリックではフクロウの周りに背景が多く残りましたが、Photoshopでは羽毛をきれいに残せました。"
+      "h": "a2f1520a5e0c",
+      "t": "**細い境界は手作業で仕上げるつもりでいてください。** PhotoCraftはフクロウの羽の周りに背景の多くを残しました。一方Photoshopはきれいに切り抜きました。"
     },
     "alt:photoshop:app:photocraft.rev.q[0].text": {
       "h": "0d2117d7eff4",
@@ -273,12 +273,12 @@
       "t": "**要望は実際に実装されています。** トリミングとレイヤー付き PSD の書き出しは、どちらも GitHub で要望され、現在はアプリで使えます。"
     },
     "alt:photoshop:app:compositor.rev.bad[0]": {
-      "h": "9de4b2b8c704",
-      "t": "**色と行末を確認してください。** Compositor 2.1.1 では、ハッブル宇宙望遠鏡の写真の一部が黄色になり、都市名の最後の文字が切れました。"
+      "h": "cb68bf3afeba",
+      "t": "**印刷前に色と文字を確認してください。** ハッブル写真では緑のシャドウが黄色になり、都市名の最後の1文字が消えていました。"
     },
     "alt:photoshop:app:compositor.rev.bad[1]": {
-      "h": "bb8d8e5aaaca",
-      "t": "**修正には元のプロジェクトを残しておきましょう。** 書き出した PSD では調整内容が失われたり、図形がピクセル化したりすることがあります。Compositor 1.9.5 で作ったポスターの見出しは、入力し直す必要がありました。"
+      "h": "6e75c6260eec",
+      "t": "**修正に備えて元のプロジェクトを保持してください。** 書き出したPSDでは調整が失われたり、図形やテキストがピクセルに変わったりすることがあり、見出しを打ち直すことになります。"
     },
     "alt:photoshop:app:compositor.rev.bad[2]": {
       "h": "7f47506fb417",
@@ -385,8 +385,8 @@
       "t": "**まず Photoshop の自動化機能を確認してください。** GIMP で Photoshop のアクションやパネルを試すことはできませんでした。"
     },
     "alt:photoshop:app:gimp.rev.bad[2]": {
-      "h": "e4f2537f4a4e",
-      "t": "**元の PSD は残しておきましょう。** レイヤーとマスクは読み込み後も残りましたが、Curves レイヤーは空で、読み込んだテキストも新しく書き出したテキストもピクセル化しました。"
+      "h": "26edf95486a7",
+      "t": "**元のPSDを保持してください。** レイヤーとマスクは残りましたが、Curvesレイヤーは空になり、テキストはインポートと書き出しの両方でピクセルになりました。"
     },
     "alt:photoshop:app:gimp.rev.q[0].text": {
       "h": "17c19626ff0b",
@@ -457,8 +457,8 @@
       "t": "描画やデジタルペイントをしたい方に"
     },
     "orig:photoshop:perf.summary": {
-      "h": "ab4735a165b3",
-      "t": "MacでのフルサイズPNG書き出しでは、**Compositorが最も時間を短縮しました**。PNG1枚あたりCompositorでは約1.6秒、PhotoCraftでは約3.3秒かかりました。\n\nレイヤー付きPSDの読み込みと再保存はさらに僅差で、CompositorがPhotoCraftより0.5秒未満の差で先に各作業を終えました。"
+      "h": "0e1ad4bacdb3",
+      "t": "**CompositorはフルサイズPNGを、PhotoCraftが同じMacでかかった時間の約半分で書き出しました**。レイヤー付きPSDの読み込みと保存では、差はどちらも0.5秒未満でした。"
     },
     "orig:photoshop:perf.scope": {
       "h": "548f7bbb1897",
@@ -653,8 +653,8 @@
       "t": "報告が少なすぎます"
     },
     "cmp:photoshop:trial.summary": {
-      "h": "ab4735a165b3",
-      "t": "MacでのフルサイズPNG書き出しでは、**Compositorが最も時間を短縮しました**。PNG1枚あたりCompositorでは約1.6秒、PhotoCraftでは約3.3秒かかりました。\n\nレイヤー付きPSDの読み込みと再保存はさらに僅差で、CompositorがPhotoCraftより0.5秒未満の差で先に各作業を終えました。"
+      "h": "0e1ad4bacdb3",
+      "t": "**CompositorはフルサイズPNGを、PhotoCraftが同じMacでかかった時間の約半分で書き出しました**。レイヤー付きPSDの読み込みと保存では、差はどちらも0.5秒未満でした。"
     },
     "cmp:photoshop:trial.method": {
       "h": "6d8f76062226",
@@ -665,20 +665,20 @@
       "t": "Mac での Compositor と PhotoCraft"
     },
     "cmp:photoshop:trial.gn[Compositor]": {
-      "h": "f912486ba18a",
-      "t": "Mac で Compositor と PhotoCraft の Web 版を計測しました。Photoshop はこのテストには含まれていません。"
+      "h": "45144e553b05",
+      "t": "これらのMacでの結果はブラウザでのCompositorとPhotoCraftの比較です。Photoshopはこのテストに含まれていません。"
     },
     "cmp:photoshop:trial.gn[PhotoCraft]": {
-      "h": "f912486ba18a",
-      "t": "Mac で Compositor と PhotoCraft の Web 版を計測しました。Photoshop はこのテストには含まれていません。"
+      "h": "45144e553b05",
+      "t": "これらのMacでの結果はブラウザでのCompositorとPhotoCraftの比較です。Photoshopはこのテストに含まれていません。"
     },
     "cmp:photoshop:add[0].metric": {
       "h": "c97e9d7f75cd",
       "t": "Linux での GIMP と PhotoCraft"
     },
     "cmp:photoshop:add[0].summary": {
-      "h": "269ff2de5918",
-      "t": "**Linux では 3 つの作業すべてで GIMP の方が速かったです。** レイヤー付きファイルを頻繁に保存する場合は、PSD の書き込みで最大の差が見られ、GIMP では約 9 秒、PhotoCraft では 19 秒でした。\n\nどちらも PNG と PSD で画像をそのまま保持しました。対象は単純な画像レイヤーだったため、この結果から後でテキストやエフェクトを編集できるかどうかは分かりません。"
+      "h": "7994cc12ea75",
+      "t": "**Linuxでは3つの作業すべてでGIMPが速くなりました。** 最も時間短縮が大きかったのはレイヤー付きPSDの書き込みで、PhotoCraftの約半分の時間で済みました。\n\nどちらもPNGとPSDで画像を保持しました。レイヤーはシンプルな画像だったため、テキストやエフェクトが編集可能なままかは分かりません。"
     },
     "cmp:photoshop:add[0].method": {
       "h": "e227e061788d",

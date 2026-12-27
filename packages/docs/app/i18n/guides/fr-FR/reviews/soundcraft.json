@@ -65,8 +65,8 @@
       "t": "**Vous pouvez confier les tâches fastidieuses à un agent d’IA.** SoundCraft peut être contrôlé par l’agent que vous utilisez déjà. Un ingénieur du son indique que cela fonctionne remarquablement bien dans le cadre de son travail."
     },
     "rev:soundcraft:v.bad[0]": {
-      "h": "9f5727059f93",
-      "t": "**Vérifiez que vos enregistrements longs sont complets.** Si la fréquence d’échantillonnage de la session ne correspond pas à celle de l’enregistrement, SoundCraft peut en couper la fin sans avertissement. Choisissez la fréquence de l’enregistrement, souvent 44.1 kHz, lors de la création de la session."
+      "h": "fdfd66a01ecd",
+      "t": "**Vérifiez que les longs enregistrements sont complets.** Si la fréquence d'échantillonnage de la session ne correspond pas à celle de l'enregistrement, SoundCraft peut couper la fin sans avertissement (le nôtre a perdu 22 minutes). Réglez la session sur la fréquence de l'enregistrement, souvent 44.1 kHz, avant d'importer."
     },
     "rev:soundcraft:v.bad[1]": {
       "h": "121be2b124fc",
@@ -97,8 +97,8 @@
       "t": "SoundCraft avec la session Midnight Groove et une piste d’arpège portuaire inventée. Zoomer sur la timeline montre le son de la nouvelle piste comme une onde douce, puis dézoomer revient à la vue plus large."
     },
     "rev:soundcraft:perf": {
-      "h": "66a9a48f2774",
-      "t": "**Audition et Audacity vous font moins attendre lorsqu’un enregistrement long est prêt à être exporté.** Atténuer les crêtes d’un enregistrement d’une demi-heure et l’enregistrer a pris environ sept secondes dans chacun de ces logiciels, contre environ 49 secondes dans SoundCraft. Vous ressentirez cette attente chaque fois que vous referez un export.\n\nL’ouverture d’un enregistrement long et le mixage d’une douzaine de pistes courtes ont pris quelques secondes dans les trois logiciels. Ces tâches ne permettent donc pas de les départager. Ce sont les seules tâches que nous avons chronométrées."
+      "h": "c162f16bf8b6",
+      "t": "**Audition et Audacity vous font attendre moins longtemps quand un long enregistrement est prêt à exporter.** Limiter et enregistrer un enregistrement d'une demi-heure ne prend que quelques secondes dans l'un comme dans l'autre, contre près d'une minute dans SoundCraft, une pause que vous ressentirez à chaque nouvel export.\n\nOuvrir un long enregistrement et mixer une douzaine de courtes pistes sont assez rapides dans les trois pour ne pas décider. D'autres tâches de montage et effets n'ont pas été chronométrés."
     },
     "rev:soundcraft:method[0][0]": {
       "h": "e4a17394e0c9",
@@ -189,8 +189,8 @@
       "t": "20 sur 20 intacts"
     },
     "rev:soundcraft:compat.table.row[1].c[1]": {
-      "h": "02abfd9b0e6e",
-      "t": "Les modifications étaient intactes après l’ouverture des 20 courts fichiers WAV mono dans Audition. SoundCraft enregistre les fichiers 16 bits en 24 bits, ce qui augmente leur taille."
+      "h": "d1eaf6e82c9c",
+      "t": "De courts montages WAV mono sont revenus intacts dans Audition. SoundCraft enregistre les enregistrements 16 bits en fichiers 24 bits, les copies sont donc plus volumineuses."
     },
     "rev:soundcraft:compat.table.row[2].c[0]": {
       "h": "ee04e411aa5d",
@@ -201,12 +201,12 @@
       "t": "SoundCraft ouvre les fichiers MP3 et enregistre aux formats WAV, AIFF ou FLAC. **Une autre application crée le MP3 final.**"
     },
     "rev:soundcraft:compat.table.row[3].c[0]": {
-      "h": "84f17e3f1886",
-      "t": "Les ~22 dernières minutes manquent sur Mac"
+      "h": "3a2306a49364",
+      "t": "La fin peut être coupée"
     },
     "rev:soundcraft:compat.table.row[3].c[1]": {
-      "h": "7ec7953b080f",
-      "t": "Le même enregistrement de 115 minutes a conservé sa durée complète dans une session à 44.1 kHz. **Adaptez la session à l’enregistrement.**"
+      "h": "4f7f1dd5403f",
+      "t": "Une fréquence de session non concordante peut couper la fin en silence. **Alignez la session sur la fréquence d'échantillonnage de l'enregistrement** pour conserver toute la durée."
     },
     "rev:soundcraft:story:music-under-voice.heading": {
       "h": "607a1518a82d",
@@ -261,8 +261,8 @@
       "t": "SoundCraft peut-il gérer un enregistrement long ?"
     },
     "rev:soundcraft:story:long-recording.body": {
-      "h": "51d98dfed0ff",
-      "t": "**Oui, si la session correspond à la fréquence d’échantillonnage de l’enregistrement.** Sinon, la fin peut disparaître sans avertissement.\n\nNotre enregistrement de près de deux heures a perdu ses 22 dernières minutes dans une session réglée sur une autre fréquence. Avec les fréquences correspondantes, tout est entré, alors vérifiez la fréquence avant d’importer une longue interview et la longueur après."
+      "h": "5dd2600d7cdc",
+      "t": "**Oui, si la session correspond à la fréquence d'échantillonnage de l'enregistrement.** Quand les fréquences ne correspondent pas, la fin peut disparaître sans avertissement, comme dans la session 48 kHz ci-dessous.\n\nRéglez la session sur la fréquence de votre enregistrement avant d'importer une longue interview, et vérifiez la durée ensuite."
     },
     "rev:soundcraft:story:long-recording.img[0].alt": {
       "h": "2a0093680422",

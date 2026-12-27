@@ -145,8 +145,8 @@
       "t": "OmniGraffle 是自家格式的參考標準，因此我們沒有另外測試。它在「整體」項目獲得滿分。"
     },
     "rev:graphviz:method[2][0]": {
-      "h": "1d1afd6c1a81",
-      "t": "我們在 Mac 上使用 Chrome 159，於本機執行 Graphviz Online 網頁編輯器 (ecaf161a)。它的程式碼會將您輸入的文字傳送給 DOT 剖析器。我們輸入了兩個公開 .graffle 檔案的完整文字，兩者都在第一行出現語法錯誤。每次嘗試前後，DOT 圖表都能正常運作。"
+      "h": "ca04be4e0439",
+      "t": "我們在本機的一台 Mac 上，於 Chrome 159 中執行 Graphviz Online 的網頁編輯器（ecaf161a）。它的程式碼會把你輸入的文字送到 DOT 解析器。我們輸入了兩個公開 .graffle 檔案的完整文字。兩者都在第一行給出語法錯誤。每次嘗試之前和之後，一張 DOT 圖表都能運作。在同一個離線瀏覽器副本中，語法錯誤顯示時重新載入，未儲存的編輯會在沒有警告的情況下被清除；我們沒有測試其他瀏覽器或 Agent-Native Mac 版。"
     },
     "rev:graphviz:method[3][0]": {
       "h": "338752ee6ef5",
@@ -169,8 +169,8 @@
       "t": "你需要準備的內容"
     },
     "rev:graphviz:compat.table.takeaway": {
-      "h": "e8cc01e65eec",
-      "t": "我們試過的兩張 OmniGraffle 圖，Graphviz Online 一張也打不開。兩者都出現語法錯誤，因為編輯器預期的是 DOT 文字。"
+      "h": "01c3e8a4c980",
+      "t": "Graphviz Online 期望 DOT 文字，因此它無法直接開啟 OmniGraffle（.graffle）檔案。"
     },
     "rev:graphviz:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -193,8 +193,8 @@
       "t": "我們的檔案無法開啟"
     },
     "rev:graphviz:compat.table.row[1].c[1]": {
-      "h": "2941ab939d3a",
-      "t": "OmniGraffle 列出的支援範圍只涵蓋部分 DOT 語言。我們在沒有 Omni 帳戶的情況下試用一個檔案，但無法確認檔案無法開啟的原因。"
+      "h": "50c83a8dbaa0",
+      "t": "OmniGraffle 只列出部分 DOT 語言的支援。我們的 DOT 檔案在那裡無法開啟，因此搬移整張地圖前，請先測試一個小範例。"
     },
     "rev:graphviz:compat.table.row[2].c[0]": {
       "h": "4285c3b25dc4",
@@ -317,8 +317,8 @@
       "t": "請將圖表加入書籤或儲存 DOT 文字，因為首頁開啟時會顯示範例。**重新載入前，請先修正所有錯誤。**"
     },
     "rev:graphviz:story:share.b[5].t[0]": {
-      "h": "28e701373e0b",
-      "t": "我們在 Chrome 159 中執行的離線副本裡，重新載入頁面會清除錯誤訊息顯示期間所做的變更，而且不會發出警告。我們沒有在其他瀏覽器或 Agent-Native Mac 版中測試這個情況。"
+      "h": "d27af8e990b5",
+      "t": "語法錯誤顯示時重新載入，可能會在沒有警告的情況下清除你最新的編輯。"
     },
     "rev:graphviz:story:share.credit[0]": {
       "h": "949b2bad4e06",
@@ -547,14 +547,6 @@
     "orig:omnigraffle:ch[2].fit": {
       "h": "6f24b2e49e8a",
       "t": "適合製作線框圖和應用程式設計"
-    },
-    "gr:reviews/graphviz:Graphviz Online:Development.s": {
-      "h": "2ca086dbfb2c",
-      "t": "我們確認 Graphviz Online 在三月有更新。其他十一個月網頁編輯器的更新，我們無法驗證。"
-    },
-    "gr:reviews/graphviz:Graphviz Online:Development.st": {
-      "h": "5f1009f86533",
-      "t": "沒有公開紀錄"
     },
     "gr:reviews/graphviz:Graphviz Online:Performance.s": {
       "h": "f2a817bed0cf",

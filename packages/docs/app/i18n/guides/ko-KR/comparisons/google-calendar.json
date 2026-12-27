@@ -172,14 +172,6 @@
       "h": "5330ef01707d",
       "t": "Agent-Native Calendar는 Google Calendar와 연동되도록 만든 무료 캘린더입니다. 알파 버전은 초기 버전을 뜻합니다."
     },
-    "alt:google-calendar:app:calendar.slides[0].alt": {
-      "h": "f00538e19e98",
-      "t": "아래쪽에 추천 집중 시간 블록 세 개가 표시된 Agent-Native Calendar의 주간 일정"
-    },
-    "alt:google-calendar:app:calendar.slides[0].caption": {
-      "h": "7d6604f99e56",
-      "t": "저희 Focus Blocks 모드를 적용해 표시했습니다."
-    },
     "alt:google-calendar:app:calendar.rev.intro": {
       "h": "09cf945c4bfe",
       "t": "저희가 Agent-Native Calendar를 만들고 있으며, 여기서는 **오픈 소스 버전과 별개인 최신 웹 앱**을 다룹니다."
@@ -519,6 +511,10 @@
     "gr:alternatives/google-calendar:Thunderbird:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "보고서가 너무 적음"
+    },
+    "alt:google-calendar:heroNote": {
+      "h": "a5817ea35b99",
+      "t": "Agent-Native Calendar 화면은 저희의 선택적 Focus Blocks 모드와 함께 표시되며, 기본 내장 기능은 아닙니다."
     }
   }
 }

@@ -29,8 +29,8 @@
       "t": "TR startet eine rechteckige Auswahl, statt eine Linie zu kürzen. Verwenden Sie das Trim-Werkzeug zum Kürzen, C2 für einen Kreis und LP für eine parallele Linie."
     },
     "rev:qcad:snag": {
-      "h": "488695340884",
-      "t": "Ctrl+Z ließ unsere Linien bestehen, während der Cursor im Befehlsfeld stand. Als wir wieder in die Zeichnung klickten, konnten wir sie rückgängig machen."
+      "h": "3fc8b26d571c",
+      "t": "Klicken Sie vor dem Drücken von Strg+Z zurück auf die Zeichnung. Mit dem Cursor im Befehlsfeld machte die Tastenkombination unsere letzte Zeichnungsänderung nicht rückgängig."
     },
     "rev:qcad:comparison": {
       "h": "5697d03daef4",
@@ -77,40 +77,28 @@
       "t": "**Prüfen Sie die Symbolen zugewiesenen Werte, bevor Sie eine Teileliste erstellen.** In unserer DXF blieben die Werte erhalten, ihre Verknüpfung mit dem Block ging jedoch verloren."
     },
     "rev:qcad:v.bad[2]": {
-      "h": "4be08e4478fc",
-      "t": "**Originalblätter beibehalten.** Planbilder verschwanden nach dem Speichern und erneuten Öffnen der DXF aus beiden Papierbereichen. Blattansichtsfenster erfordern Professional."
+      "h": "49d3a1ba459f",
+      "t": "**Bewahren Sie die ursprünglichen Blätter auf.** Beide Blätter in unserer gespeicherten DXF verloren ihre Planbilder."
     },
     "rev:qcad:win.alt": {
       "h": "f0f7287d8f08",
       "t": "Grundriss des Gartenhauses in QCAD Community geöffnet, mit ausgewählter Verglasungsebene in der Ebenenliste"
     },
     "rev:qcad:slides[0].alt": {
-      "h": "f0f7287d8f08",
-      "t": "Grundriss des Gartenhauses in QCAD Community geöffnet, mit ausgewählter Verglasungsebene in der Ebenenliste"
-    },
-    "rev:qcad:slides[0].credit.text": {
-      "h": "70bf126df001",
-      "t": "QCAD"
+      "h": "ceee1c461c78",
+      "t": "Eine Tastaturplatte in QCAD Community mit einer orangefarbenen Kante über den Schalteröffnungen"
     },
     "rev:qcad:slides[1].alt": {
-      "h": "ceee1c461c78",
-      "t": "Eine Tastaturplatte in QCAD Community mit orangefarbener Kante über den Schalteröffnungen"
-    },
-    "rev:qcad:slides[1].credit[0]": {
-      "h": "9b8abd0b7fbf",
-      "t": "OLKB"
-    },
-    "rev:qcad:slides[1].credit[1]": {
-      "h": "70bf126df001",
-      "t": "QCAD"
+      "h": "f0f7287d8f08",
+      "t": "Garden-House-Grundriss, geöffnet in QCAD Community, mit in der Layer-Liste ausgewähltem Verglasungs-Layer"
     },
     "rev:qcad:perf": {
-      "h": "cc57d1195ccc",
-      "t": "CADCraft öffnete eine große Zeichnung am schnellsten und passte sie in den Bildschirm ein. **LibreCAD verschob den gesamten Plan am schnellsten.**\n\nDas ist wichtig, wenn Sie große Zeichnungen häufig verschieben. In LibreCAD dauerte das Verschieben etwa vier Sekunden, in CADCraft sieben und in QCAD Community fast zwei Minuten."
+      "h": "136165ff7771",
+      "t": "CADCraft war am schnellsten, unseren großen Plan zu öffnen und auf dem Bildschirm zu zeigen. **LibreCAD bewegte die ganze Zeichnung am schnellsten**, während QCAD Community uns fast zwei Minuten warten ließ."
     },
     "rev:qcad:perfText.summary": {
-      "h": "cc57d1195ccc",
-      "t": "CADCraft öffnete eine große Zeichnung am schnellsten und passte sie in den Bildschirm ein. **LibreCAD verschob den gesamten Plan am schnellsten.**\n\nDas ist wichtig, wenn Sie große Zeichnungen häufig verschieben. In LibreCAD dauerte das Verschieben etwa vier Sekunden, in CADCraft sieben und in QCAD Community fast zwei Minuten."
+      "h": "136165ff7771",
+      "t": "CADCraft war am schnellsten, unseren großen Plan zu öffnen und auf dem Bildschirm zu zeigen. **LibreCAD bewegte die ganze Zeichnung am schnellsten**, während QCAD Community uns fast zwei Minuten warten ließ."
     },
     "rev:qcad:perfText.scope": {
       "h": "5fb123218d91",
@@ -141,60 +129,60 @@
       "t": "Alles verschieben"
     },
     "rev:qcad:method[0][0]": {
+      "h": "4ad508650dcd",
+      "t": "Für die Prüfung der DWG-Funktionen probierten wir jede der drei R14-Dateien mindestens zweimal aus. Keine öffnete sich in QCAD Community."
+    },
+    "rev:qcad:method[1][0]": {
+      "h": "266248aa5f89",
+      "t": "Mit auf eine Minute eingestellter automatischer Speicherung stellten wir nicht gespeicherte Einfügungen wieder her, nachdem wir QCAD zum Schließen gezwungen hatten, und speicherten eine neue Kopie."
+    },
+    "rev:qcad:method[2][0]": {
       "h": "c43d58d5599a",
       "t": "Alle fünf Attribute auf unserer Montageplatte blieben in der gespeicherten DXF erhalten, verloren aber ihre Verknüpfung mit dem Block."
     },
-    "rev:qcad:method[1][0]": {
+    "rev:qcad:method[3][0]": {
       "h": "8977ea487304",
       "t": "In der Abbildung unseres Grundrisses färbten wir die Verglasung cyan, damit sie sich von den Wänden abhebt. Wir testeten Ebenen, Blöcke, Fangfunktionen, Schraffuren, kreisförmige Kopien, den Papierbereich und den Dateiaustausch."
     },
-    "rev:qcad:method[2][0]": {
+    "rev:qcad:method[4][0]": {
       "h": "116831437162",
       "t": "In einem A3-PDF mit Maßstab 1:50 maß eine 13.6 m lange Strecke 272.1 mm statt der erwarteten 272 mm. Wir haben es nicht auf Papier ausgedruckt."
     },
-    "rev:qcad:method[3][0]": {
+    "rev:qcad:method[5][0]": {
       "h": "d92684813dc8",
       "t": "Weitere Funktionen haben wir der Funktionsliste und dem öffentlich zugänglichen Quellcode von QCAD sowie der Dokumentation von Autodesk entnommen."
     },
-    "rev:qcad:method[4][0]": {
+    "rev:qcad:method[6][0]": {
       "h": "64a1f5be22f2",
       "t": "In unserem ersten Satz mit 20 Zeichnungen änderten wir in 18 DXFs eine Farbe oder Ebene und öffneten die R15-Kopien erneut in QCAD. Bei allen blieb die Änderung erhalten."
     },
-    "rev:qcad:method[5][0]": {
+    "rev:qcad:method[7][0]": {
       "h": "3f296123c972",
       "t": "Wir verglichen die Ansichten und prüften die Zeichnungsdaten mit einem Skript."
     },
-    "rev:qcad:method[6][0]": {
+    "rev:qcad:method[8][0]": {
       "h": "f9a1ecc8b05f",
       "t": "Eine Datei verlor die Verknüpfungen zu Blockattributen. Beide DWGs schlugen zweimal fehl."
     },
-    "rev:qcad:method[7][0]": {
+    "rev:qcad:method[9][0]": {
       "h": "b5bb09735c2f",
       "t": "Für die Kompatibilität musste eine Zeichnung in QCAD und anschließend in AutoCAD mit ausschließlich unserer Änderung korrekt aussehen. Nicht verwendete Einträge, die eine App hinzufügt oder entfernt, etwa eine leere Ebene oder ein zusätzlicher Linientyp, zählen als Änderung."
     },
-    "rev:qcad:method[8][0]": {
+    "rev:qcad:method[10][0]": {
       "h": "bd093708c9ec",
       "t": "QCAD Community öffnete 18 unserer 20 öffentlichen Zeichnungen, konnte die beiden DWGs jedoch nicht öffnen, und keine der 20 bestand den Test. AutoCAD konnte eine der von QCAD gespeicherten Kopien nicht öffnen."
     },
-    "rev:qcad:method[9][0]": {
-      "h": "bdc171e35f01",
-      "t": "Bei 12 Zeichnungen sah die Zeichnung selbst in beiden Apps korrekt aus. QCAD Community fügte 14 Kopien einen leeren Seitenreiter hinzu, darunter diese 12, und 17 der 18 gespeicherten Kopien nicht verwendete Linientypen."
-    },
-    "rev:qcad:method[10][0]": {
-      "h": "2897d3d2e509",
-      "t": "AutoCAD dient als Referenz für das eigene Format, deshalb haben wir es nicht separat getestet. Bei „Gesamt“ zählt es als volle Punktzahl."
-    },
     "rev:qcad:method[11][0]": {
-      "h": "d39937f04d71",
-      "t": "Die Bewertung für Funktionen vergleicht QCAD Community mit den professionellen Werkzeugen von AutoCAD und gewichtet jede Zeile gleich. Fünf Zeilen erhalten einen halben Punkt, weil QCAD diese Funktionen in Professional anbietet: DWG-Dateien, Kopien entlang eines Pfads, Bemaßungsstile, Ansichtsfenster für Blätter und verknüpfte Zeichnungen."
+      "h": "291f9a0c0b19",
+      "t": "QCAD Community fügte zu 14 der 18 Kopien, die es speicherte, einen leeren Seiten-Tab hinzu und zu 17 ungenutzte Linientypen. Alle 12 Zeichnungen, die in beiden Apps richtig aussahen, hatten beide Änderungen."
     },
     "rev:qcad:method[12][0]": {
-      "h": "86e538899a2d",
-      "t": "Community enthält diese Funktionen nicht. Die Bewertung misst nicht, wie gut QCAD Community mit einer einfachen 2D-Zeichnung zurechtkommt."
+      "h": "2897d3d2e509",
+      "t": "AutoCAD ist der Maßstab für das eigene Format, daher haben wir es nicht separat getestet. Bei „Gesamt“ erhält es die volle Punktzahl."
     },
     "rev:qcad:method[13][0]": {
-      "h": "87882379c172",
-      "t": "Die Personen, die zu QCAD zitiert wurden, haben nicht angegeben, welche Edition sie verwendet haben. Zuletzt aktualisiert im Dezember 2026."
+      "h": "d39937f04d71",
+      "t": "Die Bewertung für Funktionen vergleicht QCAD Community mit den professionellen Werkzeugen von AutoCAD und gewichtet jede Zeile gleich. Fünf Zeilen erhalten einen halben Punkt, weil QCAD diese Funktionen in Professional anbietet: DWG-Dateien, Kopien entlang eines Pfads, Bemaßungsstile, Ansichtsfenster für Blätter und verknüpfte Zeichnungen."
     },
     "rev:qcad:compat.heading": {
       "h": "badbf9f61a15",
@@ -229,8 +217,8 @@
       "t": "Kein Importer in der kostenlosen Edition"
     },
     "rev:qcad:compat.table.row[0].c[1]": {
-      "h": "df6c81e4c093",
-      "t": "Bitten Sie um eine DXF-Kopie. Keine der R14-DWG-Dateien ließ sich in Community öffnen, auch beim zweiten Versuch nicht. QCAD führt DWG-Unterstützung unter Professional auf."
+      "h": "82f060a1affe",
+      "t": "Bitten Sie auch für ältere Zeichnungen um DXF. Unsere R14-Dateien öffneten sich in Community nicht, und QCAD führt die DWG-Unterstützung unter Professional auf."
     },
     "rev:qcad:compat.table.row[1].c[0]": {
       "h": "f53197346051",
@@ -245,16 +233,16 @@
       "t": "0 von 20 exakten Kopien"
     },
     "rev:qcad:compat.table.row[2].c[1]": {
-      "h": "7b899d057431",
-      "t": "QCAD öffnete 18 von 20 öffentlichen Zeichnungen. Die beiden anderen waren DWG-Dateien. Bei 12 Zeichnungen sah die Zeichnung selbst in beiden Apps richtig aus. **AutoCAD konnte eine von QCAD gespeicherte Kopie nicht öffnen**. QCAD fügte 14 Kopien einen leeren Seiten-Tab und 17 Kopien ungenutzte Linientypen hinzu."
+      "h": "5344ee452a3d",
+      "t": "**Prüfen Sie, ob der Empfänger die Datei öffnen kann.** AutoCAD konnte eine Kopie nicht öffnen, und selbst Zeichnungen, die richtig aussahen, gewannen leere Seiten-Tabs und ungenutzte Linientypen."
     },
     "rev:qcad:story:keyboard-drafting.heading": {
       "h": "ed2a327819aa",
       "t": "Kann ich präzise über die Tastatur zeichnen?"
     },
     "rev:qcad:story:keyboard-drafting.body": {
-      "h": "88aedc3a0f69",
-      "t": "**Geben Sie Koordinaten, Längen und Winkel ein, um jede Ecke zu positionieren.** Warten Sie auf die Markierung des Schnittpunkts, bevor Sie eine Bemaßung hinzufügen, sonst messen Sie möglicherweise die falschen Punkte."
+      "h": "ef76b42c110d",
+      "t": "**Geben Sie Koordinaten, Längen und Winkel ein, um jede Ecke zu positionieren.** Warten Sie auf die Schnittpunktmarkierung, bevor Sie eine Bemaßung hinzufügen, sonst messen Sie möglicherweise die falschen Punkte. Verschieben Sie 14 ausgewählte Elemente, indem Sie @120,0 eingeben, 120 Einheiten nach rechts und null nach oben oder unten, bestätigen Sie die Verschiebung, dann bringt Undo aus der Symbolleiste sie zurück."
     },
     "rev:qcad:story:keyboard-drafting.img[0].alt": {
       "h": "037f87deb4d7",
@@ -357,8 +345,8 @@
       "t": "Passen sich Bemaßungen an, wenn ich ein Teil strecke?"
     },
     "rev:qcad:qa[2][1]": {
-      "h": "8491725bb478",
-      "t": "**Wählen Sie beim Strecken eines Teils die Bemaßungspunkte mit aus.** Beide Maße wurden aktualisiert, als wir diese Punkte einbezogen. Wir haben nicht geprüft, ob sie der Änderung auch von selbst folgen."
+      "h": "d323b1b5e231",
+      "t": "**Beziehen Sie die Maßpunkte ein, wenn Sie ein Teil strecken.** Beide Maße an unserem Teil aktualisierten sich auf diese Weise, aber wir prüften nicht, ob sie der Änderung von selbst folgen würden."
     },
     "rev:qcad:qa[2][2]": {
       "h": "2deb46f0973a",
@@ -381,8 +369,8 @@
       "t": "Kann ich eine Zeichnung nach einem Absturz wiederherstellen?"
     },
     "rev:qcad:qa[4][1]": {
-      "h": "5a60b323fe04",
-      "t": "**Öffnen Sie die Originalzeichnung erneut und achten Sie auf die Wiederherstellungsabfrage.** Bei einer auf eine Minute eingestellten automatischen Speicherung konnten wir nicht gespeicherte Einfügungen wiederherstellen, nachdem wir QCAD zwangsweise geschlossen hatten, und eine neue Kopie speichern."
+      "h": "5a0c8e9160e7",
+      "t": "**Öffnen Sie die ursprüngliche Zeichnung erneut und suchen Sie nach der Wiederherstellungsaufforderung.** Speichern Sie die wiederhergestellte Zeichnung als neue Kopie, damit Sie das Original behalten."
     },
     "rev:qcad:qa[4][2]": {
       "h": "34f4533103af",
@@ -445,8 +433,8 @@
       "t": "QCAD-Forum, 2026, Edition nicht angegeben"
     },
     "rev:qcad:note:dwg-files": {
-      "h": "df6c81e4c093",
-      "t": "Bitten Sie um eine DXF-Kopie. Keine der DWG-Dateien im R14-Format ließ sich in Community öffnen, auch nicht beim zweiten Versuch. Laut QCAD wird DWG-Unterstützung in Professional angeboten."
+      "h": "82f060a1affe",
+      "t": "Bitten Sie auch für ältere Zeichnungen um DXF. Unsere R14-Dateien öffneten sich in Community nicht, und QCAD führt die DWG-Unterstützung unter Professional auf."
     },
     "rev:qcad:note:hatches": {
       "h": "601c8478576c",
@@ -505,8 +493,8 @@
       "t": "QCAD Community kann eine parallele Linie zeichnen, hält die Linien aber nicht parallel, wenn Sie eine davon drehen."
     },
     "rev:qcad:note:sheet-layouts": {
-      "h": "4c49c2f68276",
-      "t": "Ansichtsfenster im Papierbereich gibt es bei QCAD nur in Professional. Beide Papierbereiche, die wir ausgefüllt hatten, waren nach dem erneuten Öffnen leer."
+      "h": "799c37efadd8",
+      "t": "QCAD reserviert Blatt-Ansichtsfenster für Professional. Beide Blätter in unserer gespeicherten DXF verloren ihre Planbilder."
     },
     "rev:qcad:note:linked-drawings": {
       "h": "07aa5c9aac14",
@@ -575,6 +563,30 @@
     "orig:autocad:st:librecad-stretch-dimensions.img[1].alt": {
       "h": "bdcb1f29f260",
       "t": "Der Abschnitt in LibreCAD zeigt jetzt 47; die Schultern sind schräg, wo der Absatz zuvor rechtwinklig war"
+    },
+    "rev:qcad:story:keyboard-drafting.clip.alt": {
+      "h": "ffd2557f2428",
+      "t": "In QCAD verschieben sich 14 ausgewählte Teile einer Halterung mit @120,0 um 120 Einheiten nach rechts. Undo bringt sie an die Ausgangsposition zurück."
+    },
+    "rev:qcad:slides[0].credit[0]": {
+      "h": "9b8abd0b7fbf",
+      "t": "OLKB"
+    },
+    "rev:qcad:slides[0].credit[1]": {
+      "h": "70bf126df001",
+      "t": "QCAD"
+    },
+    "rev:qcad:slides[1].credit.text": {
+      "h": "70bf126df001",
+      "t": "QCAD"
+    },
+    "rev:qcad:method[14][0]": {
+      "h": "86e538899a2d",
+      "t": "Community enthält diese Funktionen nicht. Die Bewertung misst nicht, wie gut QCAD Community mit einer einfachen 2D-Zeichnung zurechtkommt."
+    },
+    "rev:qcad:method[15][0]": {
+      "h": "87882379c172",
+      "t": "Die Personen, die zu QCAD zitiert wurden, haben nicht angegeben, welche Edition sie verwendet haben. Zuletzt aktualisiert im Dezember 2026."
     }
   }
 }

@@ -29,8 +29,8 @@
       "t": "En connectant votre compte Google, vous autorisez l’application à accéder à votre agenda. S’il s’agit d’un compte professionnel ou scolaire, demandez d’abord l’autorisation, car votre organisation peut bloquer les applications externes et avoir des règles sur les personnes qui peuvent voir vos réunions."
     },
     "rev:calendar:snag": {
-      "h": "ef15446f1859",
-      "t": "Si votre semaine comporte des réunions récurrentes, gardez Google Calendar à portée de main. Agent-Native Calendar a refusé tous les fichiers d’exemple contenant des événements récurrents et nous a orientés vers Google Calendar."
+      "h": "a066593aaf8e",
+      "t": "Si votre semaine inclut des réunions récurrentes, gardez Google Calendar sous la main. Agent-Native Calendar **rejette les fichiers de calendrier avec des événements récurrents** et vous dirige vers Google Calendar."
     },
     "rev:calendar:comparison": {
       "h": "5697d03daef4",
@@ -81,8 +81,8 @@
       "t": "Une semaine de travail dans Agent-Native Calendar, avec trois plages de concentration suggérées en bas"
     },
     "rev:calendar:method[0][0]": {
-      "h": "813d00745ec4",
-      "t": "Nos descriptions d’Agent-Native Calendar s’appuient sur sa fiche, les images publiées et le code du modèle open source, à l’exception d’un test d’importation de six fichiers de calendrier (quatre avec des événements récurrents ont été refusés, deux sans événements récurrents ont été acceptés). Nous n’avons pas testé en conditions réelles sa page de réservation, la synchronisation retour, les flux externes ni les mods."
+      "h": "0714a37aa031",
+      "t": "Nos descriptions d'Agent-Native Calendar proviennent de sa fiche, de photos publiées et du code du modèle open source, en dehors des tests de six fichiers de calendrier (quatre avec des événements récurrents rejetés, deux sans événements récurrents acceptés) et de 12 fichiers ICS distincts via le lecteur d'import (quatre de Mozilla, huit de la bibliothèque icalendar ; trois doublons exacts comptés une fois ; 21 événements ont conservé leurs titres ; l'enregistrement vers un compte n'a pas été testé). Nous n'avons pas testé en direct sa page de réservation, sa synchro retour, ses flux externes ni ses mods."
     },
     "rev:calendar:method[1][0]": {
       "h": "e4452dace800",
@@ -139,10 +139,6 @@
     "rev:calendar:story:focus-time.body": {
       "h": "1d88f3465839",
       "t": "**Il est plus facile de trouver une heure et demie de libre que de la garder libre.** Le mod facultatif Focus Blocks est conçu pour suggérer des créneaux de 90 minutes dans votre semaine.\n\nNous ne l’avons pas essayé et n’avons pas confirmé si Agent-Native Calendar peut refuser des invitations à votre place. La fonctionnalité de temps de concentration de Google peut le faire avec les comptes professionnels et scolaires compatibles."
-    },
-    "rev:calendar:story:focus-time.img[0].alt": {
-      "h": "f00538e19e98",
-      "t": "Une semaine de travail dans Agent-Native Calendar, avec trois plages de concentration suggérées en bas"
     },
     "rev:calendar:qa[0][0]": {
       "h": "b6466b696a7c",
@@ -353,16 +349,16 @@
       "t": "2 fichiers échantillons sur 2"
     },
     "rev:calendar:compat.table.row[2].c[1]": {
-      "h": "4ec0cb9a23a9",
-      "t": "Les deux fichiers échantillons avec un seul événement ont été importés sans erreur lors de notre test."
+      "h": "901a18e0e520",
+      "t": "Les fichiers .ics à un seul événement s'importent proprement."
     },
     "rev:calendar:compat.table.row[3].c[0]": {
       "h": "ec3692fd396c",
       "t": "0 fichier échantillon sur 4"
     },
     "rev:calendar:compat.table.row[3].c[1]": {
-      "h": "e6a6fe43754d",
-      "t": "Agent-Native Calendar **a refusé tous les fichiers échantillons avec des événements récurrents** et nous a indiqué de les importer dans Google Calendar à la place."
+      "h": "962b3f9e3e5d",
+      "t": "Agent-Native Calendar **rejette les fichiers avec des événements récurrents** et vous invite à les importer dans Google Calendar."
     },
     "rev:calendar:story:shortcuts-and-booking-links.heading": {
       "h": "f68ee15ec914",

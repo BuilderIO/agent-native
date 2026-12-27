@@ -113,8 +113,8 @@
       "t": "¿Puede Pixelmator Pro abrir un archivo de Photoshop con capas?"
     },
     "alt:pixelmator:orig.rev.qa[1].a": {
-      "h": "902e115c59f8",
-      "t": "**Sí, la aplicación de suscripción nos permitió seleccionar por separado el título, la máscara y el ajuste Curves.** No editamos el cartel ni lo devolvimos a Photoshop."
+      "h": "ca85aebb6a6f",
+      "t": "**Sí, las capas se mantuvieron separadas en nuestro cartel de siete capas.** En la aplicación de suscripción pudimos seleccionar el título, la máscara y el ajuste Curvas individualmente.\n\nNo editamos el cartel ni lo enviamos de vuelta a Photoshop."
     },
     "alt:pixelmator:orig.rev.qa[1].sources[0]": {
       "h": "978e6f6f5c72",
@@ -133,8 +133,8 @@
       "t": "Los proyectos de Compositor mantienen el texto y las imágenes editables, junto con las máscaras y los ajustes de color. También incluye eliminación de fondos, Warp y controles RAW."
     },
     "alt:pixelmator:app:compositor.bad": {
-      "h": "83711303f1a5",
-      "t": "**Necesitas un Mac con Apple silicon y macOS 26 o posterior.** No hay plantillas ni herramienta de pluma para logotipos, y al exportar a PSD el texto se convierte en píxeles y se omiten las capas de ajuste.\n\nComprueba también los colores y los finales de línea de los archivos importados. Una nebulosa se volvió amarilla y a una palabra le faltaba la última letra hasta que ampliamos su cuadro de texto."
+      "h": "0e5dda76b701",
+      "t": "**Necesitas un Mac con Apple silicon y macOS 26 o posterior.** No hay plantillas ni herramienta de pluma para logotipos, y la exportación a PSD convierte el texto en píxeles y elimina las capas de ajuste.\n\nComprueba los colores y los rótulos importados. Nuestra nebulosa se volvió amarilla y una palabra perdió su última letra hasta que ensanchamos el cuadro de texto."
     },
     "alt:pixelmator:app:compositor.slides[0].alt": {
       "h": "e4074b8c6398",
@@ -165,8 +165,8 @@
       "t": "**Necesita un Mac reciente.** Compositor solo funciona con Apple silicon y macOS 26 o posterior."
     },
     "alt:pixelmator:app:compositor.rev.bad[1]": {
-      "h": "8ed1990b0203",
-      "t": "**Comprueba los colores y los finales de línea en los archivos de Photoshop.** Una nebulosa se volvió amarilla y tuvimos que ensanchar un cuadro de texto para ver la última letra de una palabra."
+      "h": "48b1943e1a4f",
+      "t": "**Comprueba los colores y los rótulos importados.** Nuestra nebulosa se volvió amarilla, y una palabra perdió su última letra hasta que ensanchamos el cuadro de texto."
     },
     "alt:pixelmator:app:compositor.rev.bad[2]": {
       "h": "4cb9823d00cd",
@@ -205,8 +205,8 @@
       "t": "¿Puede Compositor eliminar un fondo?"
     },
     "alt:pixelmator:app:compositor.rev.qa[1].a": {
-      "h": "f870c322dd1f",
-      "t": "**Sí, Remove Background del menú Filter quitó casi todo lo que había detrás de nuestro búho.** Dejó una pequeña zona entre las plumas de una oreja y recortó las más finas.\n\nLa aplicación de suscripción de Pixelmator Pro conservó más plumas finas en esa foto. También dejó una parte del fondo transparente en el mismo sitio y difuminó la punta clara de la otra oreja."
+      "h": "6351caf2865b",
+      "t": "**Sí, pero las plumas finas pueden desaparecer con el fondo.** Compositor dejó un pequeño parche detrás de una oreja de nuestro búho y recortó las plumas más finas.\n\nLa aplicación de suscripción de Pixelmator Pro conservó más plumas finas en esa foto. También dejó algo de fondo transparente en el mismo sitio y desvaneció la punta pálida de la otra oreja."
     },
     "alt:pixelmator:app:compositor.rev.qa[1].sources[0]": {
       "h": "8bf1b81bd4a3",
@@ -281,8 +281,8 @@
       "t": "**Es un programa en fase temprana.** Sus creadores la describen como una versión alfa temprana, así que guarde a menudo y conserve una copia de todo lo importante."
     },
     "alt:pixelmator:app:photocraft.rev.bad[1]": {
-      "h": "5c15512b2451",
-      "t": "**Los recortes necesitan retoques.** Con un clic quedó gran parte del fondo alrededor de nuestro búho; incluso al dibujar un cuadro quedaron zonas detrás de la cabeza y entre los penachos de las orejas."
+      "h": "9af5f3443de1",
+      "t": "**Reserva tiempo para limpiar los recortes.** PhotoCraft dejó gran parte del fondo alrededor de nuestro búho, e incluso una selección más ajustada dejó parches detrás de su cabeza y entre los mechones de las orejas."
     },
     "alt:pixelmator:app:photocraft.rev.bad[2]": {
       "h": "1f7d77950238",
@@ -329,8 +329,8 @@
       "t": "¿Puede PhotoCraft abrir fotos RAW de mi cámara?"
     },
     "alt:pixelmator:app:photocraft.rev.qa[2].a": {
-      "h": "9cf49c193b0c",
-      "t": "**Prueba primero un archivo de tu cámara.** Aclaramos un archivo Canon CR2 y lo guardamos como PSD en la aplicación que instala Get, pero la vista previa RAW quedó en blanco, así que solo pudimos ver el cambio en el editor.\n\nLa herramienta de línea de comandos independiente para Mac procesó los diez archivos RAW que probamos, incluido un Canon CR3. No tenía un perfil de color para una de las cámaras."
+      "h": "1a53e268bf82",
+      "t": "**Prueba primero un archivo de tu cámara.** La versión que obtienes aquí mostró una previsualización RAW en blanco para nuestro único Canon CR2, pero la imagen más luminosa apareció en el editor y se guardó como PSD.\n\nLa herramienta independiente de línea de comandos para Mac gestionó los diez archivos RAW, incluido un Canon CR3, pero carecía de un perfil de color para una cámara."
     },
     "alt:pixelmator:app:photocraft.rev.qa[2].sources[0]": {
       "h": "86c3551a39a5",
@@ -381,20 +381,20 @@
       "t": "Se abrieron 10 de 19 en 1.9.5"
     },
     "alt:pixelmator:compat.table.row[0].c[2]": {
-      "h": "c4e0b2e64ddd",
-      "t": "**Compositor no pudo abrir ninguno de los 10 archivos PXD.** Exporta una copia PSD desde Pixelmator Pro; aun así, los diez PSD que se abrieron en la versión 1.9.5 volvieron con menos opciones de edición (no probado en la 2.1.1)."
+      "h": "c2bc74b94aeb",
+      "t": "**Conserva tu original para las revisiones.** Los diez PSD que pasaron en Compositor 1.9.5 regresaron menos editables, y no hemos repetido la comparación completa en 2.1.1."
     },
     "alt:pixelmator:compat.table.row[1].c[0]": {
       "h": "864952095595",
       "t": "Se abrieron 0 de 10"
     },
     "alt:pixelmator:compat.table.row[1].c[1]": {
-      "h": "d332aabc00b0",
-      "t": "Se abrieron 16 de 19 (edición web)"
+      "h": "bf066bfe41d3",
+      "t": "16 de 19 pasaron"
     },
     "alt:pixelmator:compat.table.row[1].c[2]": {
-      "h": "7b472e55f209",
-      "t": "**PhotoCraft no pudo abrir ninguno de los 10 archivos PXD.** Pasa el trabajo mediante una copia PSD y comprueba las plantillas con capas antes de depender de ellas."
+      "h": "96a92745263e",
+      "t": "**Exporta una copia PSD desde Pixelmator Pro.** Comprueba que las plantillas por capas sigan viéndose bien antes de empezar a editar."
     },
     "alt:pixelmator:cred[0].text": {
       "h": "8addad66a108",
@@ -501,8 +501,8 @@
       "t": "**Conserva Pixelmator Pro si todavía necesitas volver a abrir proyectos .pxd antiguos** o dependes de sus plantillas listas para usar. Ninguno de los dos editores gratuitos abre directamente los archivos de Pixelmator Pro.\n\nSi ya lo pagaste una vez y la app hace lo que necesitas, consérvala. Para Warp, ambas apps gratuitas ofrecen una opción gratis.\n\n**Elige Compositor para hacer retoques rápidos, carteles y portadas** en un Mac con chip de Apple y macOS 26 o posterior. Tiene menos paneles que aprender, aunque conviene conservar el proyecto original porque el texto se convierte en píxeles en un PSD.\n\n**Elige PhotoCraft si intercambias archivos de Photoshop** o también usas Windows o Linux. El texto editable se conservó en la app para Mac de PhotoCraft, aunque hubo que retocar los recortes y sus creadores todavía la consideran una versión alfa temprana, así que conserva copias de seguridad."
     },
     "cmp:pixelmator:method": {
-      "h": "a5f461219e08",
-      "t": "Las funciones proceden de la documentación de cada app y de usar las apps. La puntuación es la parte de la lista que cubre una app, contando la compatibilidad parcial como medio. Una A es 90 o más, una B es 75 o más, una C es 50 o más, y cualquier cosa menor es una D.\n\nCalificamos Pixelmator Pro 5.0, la versión por suscripción de Apple Creator Studio. No hemos ejecutado la app de pago único de $49.99, así que puede carecer de algunas de estas funciones. En la 5.0 abrimos un PSD por capas sin editarlo, usamos Remove Background una vez en una foto de un búho, y usamos Repair Selection una vez en una foto de un autobús. El contorno alrededor del autobús era el mismo que usamos en las apps gratuitas. No contamos un intento anterior con un pincel ancho, que cubrió mucho más de la foto y lo hizo peor. Dos revisores de IA juzgaron las tres imágenes del autobús sin saber qué app hizo cada una. Ambos dijeron parcialmente para Compositor. Discreparon sobre Pixelmator Pro: uno dijo sí y otro parcialmente. Habíamos decidido de antemano usar parcialmente si eso ocurría. También discreparon sobre PhotoCraft: uno dijo parcialmente y otro no. Usamos parcialmente allí también. También probamos ocho funciones más en la 5.0 con archivos de muestra: dibujar con la herramienta pluma, editar un SVG, recortar un vídeo, exportar para la web, guardar en CMYK, Warp, la herramienta de clonación y Super Resolution. Abrimos una foto de una mariposa en Pixelmator Pro 5.0 para mostrar los controles de color.\n\nAbrimos el cuadro de descripción de imagen pero no generamos ninguna imagen. Confirmamos la generación de imágenes, el recorte y el enderezado, y la edición en iPad en la documentación de Apple el 26 de diciembre de 2026. Las funciones restantes proceden de la guía del usuario, la página de producto y los listados de la App Store de Apple.\n\nPhotoCraft obtiene medio crédito por las fotos RAW. Su edición web, que es la que instala Get, desarrolló y guardó la que probamos, pero la vista previa se quedó en blanco.\n\nPhotoCraft era la versión 0.24.6. Editamos PSD por capas y ejecutamos las comprobaciones de recorte y eliminación de objetos en su app de Mac. Desarrollamos diez archivos RAW con su herramienta de línea de comandos y uno en la edición web. Get instala la edición web, también versión 0.24.6. Las demás funciones de PhotoCraft proceden de su documentación. Compositor era la versión 2.1.1. En su app de Mac, ejecutamos las comprobaciones de recorte y eliminación de objetos en las mismas fotos. Ejecutamos nuestras comprobaciones de PSD en la versión 1.9.5. Dos salieron mal, así que las repetimos en la 2.1.1. Ambas siguieron saliendo mal. En nuestra copia de prueba de la 2.1.1, desactivamos el acceso a internet, las comprobaciones de actualizaciones y el acceso a carpetas usadas por herramientas de codificación con IA, y no cambiamos ningún otro ajuste. Las demás funciones de Compositor proceden de su documentación y código.\n\nPixelmator Pro es la referencia para su propio formato, así que no lo probamos por separado. Cuenta con la máxima puntuación en Overall. Probamos los mismos 10 archivos .pxd publicados en un Mac en Compositor 2.1.1 y en la edición web 0.24.6 de PhotoCraft. Ninguno abrió ninguno. Los recuentos de archivos PSD en sus propias reseñas son para Photoshop, no para Pixelmator Pro.\n\nContamos los meses con una versión con fecha en los últimos 12 meses completos o, para una app más nueva, en los meses completos desde su salida. Una app con menos de seis también necesita dos actualizaciones públicas tras su primera versión, separadas al menos dos semanas. Para Pixelmator Pro contamos ambas ediciones de Mac.\n\nLas fuentes de comentarios de usuarios de cada app se enumeran con sus informes. La nota es la parte que son positivos, contando los informes mixtos como medio, y una app necesita al menos 10 informes en total para obtener una. Los comentarios de GitHub nunca cuentan, porque la gente va allí a informar de problemas."
+      "h": "12f526e4a683",
+      "t": "Las funciones proceden de la documentación de cada aplicación y de usar las aplicaciones. La puntuación es la proporción de la lista que cubre una aplicación, con el soporte parcial contando como medio. Una A es 90 o más, una B es 75 o más, una C es 50 o más, y todo lo demás es una D.\n\nValoramos Pixelmator Pro 5.0, la versión de suscripción de Apple Creator Studio. No hemos ejecutado la aplicación de pago único de $49.99, así que puede carecer de algunas de estas funciones. En 5.0 abrimos un PSD por capas sin editarlo, usamos Quitar fondo una vez en una foto de un búho y usamos Reparar selección una vez en una foto de un autobús. El contorno alrededor del autobús era el mismo que usamos en las aplicaciones gratuitas. No contamos una prueba anterior con un pincel ancho, que cubrió mucho más de la foto y lo hizo peor. Dos revisores de IA juzgaron las tres imágenes del autobús sin saber qué aplicación hizo cada una. Ambos dijeron parcial para Compositor. Discreparon sobre Pixelmator Pro: uno dijo sí y otro dijo parcial. Habíamos decidido de antemano usar parcial si eso ocurría. También discreparon sobre PhotoCraft: uno dijo parcial y otro dijo no. Usamos parcial también allí. También probamos ocho funciones más en 5.0 con archivos de ejemplo: dibujar con la herramienta de pluma, editar un SVG, recortar un vídeo, exportar para la web, guardar en CMYK, Warp, la herramienta de clonación y Super Resolution. Abrimos una foto de una mariposa en Pixelmator Pro 5.0 para mostrar los controles de color.\n\nAbrimos el cuadro de descripción de imagen pero no generamos una imagen. Confirmamos la generación de imágenes, el recorte y el enderezado, y la edición en iPad en la documentación de Apple el 26 de diciembre de 2026. El resto de funciones procede de la guía del usuario, la página de producto y las fichas de App Store de Apple.\n\nPhotoCraft obtiene medio crédito por las fotos RAW. Su edición web, que es la que instala Get, reveló y guardó la que probamos, pero la previsualización se mantuvo en blanco.\n\nPhotoCraft era la versión 0.24.6. Editamos PSD por capas y ejecutamos las comprobaciones de recorte y eliminación de objetos en su aplicación para Mac.\n\nRevelamos diez archivos RAW con su herramienta de línea de comandos. En la edición web aclaramos un Canon CR2 y lo guardamos como PSD.\n\nGet instala la edición web, también versión 0.24.6. Las demás funciones de PhotoCraft proceden de su documentación.\n\nCompositor era la versión 2.1.1. En su aplicación para Mac ejecutamos las comprobaciones de recorte y eliminación de objetos en las mismas fotos. Ejecutamos nuestras comprobaciones de PSD en la versión 1.9.5. Dos salieron mal, así que las repetimos en 2.1.1. Ambas siguieron saliendo mal. En nuestra copia de prueba de 2.1.1 desactivamos el acceso a internet, las comprobaciones de actualizaciones y el acceso a carpetas usadas por herramientas de codificación con IA, y no cambiamos ningún otro ajuste. Las demás funciones de Compositor proceden de su documentación y su código.\n\nPixelmator Pro es la referencia de su propio formato, así que no lo probamos por separado. Cuenta con la máxima puntuación en General.\n\nProbamos los mismos 10 archivos .pxd publicados en un Mac en Compositor 2.1.1 y la edición web 0.24.6 de PhotoCraft en Chrome 159. Compositor no pudo leerlos y PhotoCraft rechazó el tipo de archivo.\n\nLos 16 de 19 aprobados de plantillas PSD de PhotoCraft fueron en la edición web. Los recuentos de archivos PSD en las reseñas de las aplicaciones gratuitas son para Photoshop, no para Pixelmator Pro.\n\nContamos los meses con una versión fechada en los últimos 12 meses completos o, para una aplicación más nueva, en los meses completos desde que salió. Una aplicación con menos de seis también necesita dos actualizaciones públicas después de su primera versión, con al menos dos semanas de diferencia. Para Pixelmator Pro contamos ambas ediciones para Mac.\n\nLas fuentes de opiniones de usuarios de cada aplicación se enumeran junto con sus informes. La nota es la proporción de opiniones positivas, con los informes mixtos contando como medio, y una aplicación necesita al menos 10 informes en total para obtener una. Los comentarios de GitHub nunca cuentan, porque la gente va allí a informar de problemas."
     },
     "cmp:pixelmator:row:layers-and-groups.note": {
       "h": "cf8878e4f686",
@@ -537,8 +537,8 @@
       "t": "Cualquiera de las tres sirve para imágenes destinadas a una web o publicación en redes sociales. La versión de suscripción de Pixelmator Pro exportó los tres formatos de una vez."
     },
     "cmp:pixelmator:row:develop-raw-photos.note": {
-      "h": "80630fd7df00",
-      "t": "La edición web de PhotoCraft, que es la que instala Get, abrió una foto Canon CR2, la aclaró y la guardó como PSD. La vista previa RAW quedó en blanco, así que no pudimos ver el cambio hasta abrir la foto en el editor. Probamos una foto. La herramienta de línea de comandos de la app para Mac reveló los diez archivos RAW de cámara que probamos, incluidos DNG, CR2, CR3, NEF y ARW. No tenía un perfil de color para una de las cámaras."
+      "h": "0c16a4fd93e9",
+      "t": "La previsualización RAW de PhotoCraft se mantuvo en blanco en nuestro único Canon CR2, pero pudimos aclarar la foto en el editor y guardarla como PSD. Su herramienta independiente de línea de comandos para Mac reveló los diez archivos RAW, incluidos DNG, CR2, CR3, NEF y ARW, pero carecía de un perfil para una cámara."
     },
     "cmp:pixelmator:row:clone-stamp.note": {
       "h": "ded6095178e7",
@@ -549,8 +549,8 @@
       "t": "En la versión de suscripción de Pixelmator Pro, dibujamos un contorno con la herramienta pluma y pudimos seguir editándolo. Compositor tiene rectángulos, elipses y líneas editables, pero no una herramienta pluma para dibujar formas propias."
     },
     "cmp:pixelmator:row:open-layered-psd-files.note": {
-      "h": "275a17e917a9",
-      "t": "La versión de suscripción de Pixelmator Pro abrió un cartel de Photoshop con capas y mantuvo el texto, la máscara y la curva de color en capas separadas. Compositor conserva las capas, las máscaras y el texto sencillo. Convierte el texto vertical en píxeles e indica que algunos ajustes pueden verse distintos. Compruebe el resultado: en nuestras pruebas, una palabra perdió su última letra hasta que ampliamos su cuadro de texto, y una foto de una nebulosa se volvió amarilla."
+      "h": "16e527bd066f",
+      "t": "Pixelmator Pro mantuvo el título, la máscara y el ajuste Curvas separados en nuestro cartel. Compositor admite máscaras y texto sencillo pero convierte el texto vertical en píxeles, y los colores y rótulos importados pueden cambiar."
     },
     "cmp:pixelmator:row:save-layered-psd-files.note": {
       "h": "42bc1b09572a",

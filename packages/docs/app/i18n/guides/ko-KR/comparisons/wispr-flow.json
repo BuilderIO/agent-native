@@ -442,12 +442,12 @@
       "t": "Wispr Flow는 교정한 단어를 사전에 자동으로 추가할 수 있습니다. Hex에는 어휘 목록이 있으며 Priya Nair를 추가해도 저희 Linux 재테스트는 달라지지 않았는데 합성 음성의 발음이 여전히 잘못 나왔습니다. Handy에는 사용자 단어 목록이 있으며 Priya Nair를 추가해도 저희 Linux 재테스트에서 이름이 교정되지 않았습니다. OpenWhispr에는 사전이 있지만 제작자는 기본 Ribbon 1 모델이 받아쓰기에 이를 사용할 수 없다고 밝히므로 추가한 단어도 저희 결과를 바꾸지 못했습니다."
     },
     "cmp:wispr-flow:row:translate.note": {
-      "h": "2e683e795f6d",
-      "t": "OpenWhispr은 번역 핫키를 문서화합니다. 읽은 페이지에서는 나머지 셋에 대한 번역 모드를 찾지 못했습니다."
+      "h": "e113eafb39a5",
+      "t": "OpenWhispr에는 번역 단축키가 있습니다. Wispr Flow Pro에서는 받아쓰기한 뒤 텍스트를 선택하고 Command Mode에 번역을 요청하세요. Handy는 호환 모델로 영어로만 번역합니다. Hex는 Mac 개발 빌드에서만 번역을 제공합니다."
     },
     "cmp:wispr-flow:row:repaste.note": {
-      "h": "43390ae19af5",
-      "t": "Wispr Flow 도움말 페이지는 마지막 받아쓰기를 다시 붙여넣을 수 있는지 밝히지 않으며 저희는 검증하지 않았습니다. Hex는 마지막 받아쓰기를 다시 붙여넣는 바로가기를 나열하며 저희 Linux 테스트에서 Ctrl+Alt+V가 한 번 누를 때마다 한 번 복사하며 그렇게 했습니다. 저희 Linux 테스트에서 Handy 0.10.3이나 OpenWhispr 1.12.8의 Shortcuts 페이지에서는 마지막 받아쓰기를 다시 붙여넣는 바로가기를 찾지 못했습니다. Handy 기록에는 복사 버튼과 함께 마지막 받아쓰기 다섯 개가 유지되며 OpenWhispr은 Home 페이지에 지난 받아쓰기를 나열합니다."
+      "h": "e493b1787337",
+      "t": "Wispr Flow는 Mac과 Windows용 마지막 전사본 붙여넣기 단축키를 나열합니다. Linux 테스트에서는 Ctrl+Alt+V로 Hex에서 누를 때마다 복사본 하나씩 붙여넣었습니다. Handy와 OpenWhispr에서는 그와 동등한 단축키를 찾지 못했습니다. 어느 앱에서든 기록에서 받아쓰기 내용을 복사해 직접 붙여넣으세요."
     },
     "cmp:wispr-flow:row:phones.note": {
       "h": "0a8a56590893",

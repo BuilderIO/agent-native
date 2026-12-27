@@ -33,8 +33,8 @@
       "t": "포스터에서 이미지를 옮기는 방식은 Photoshop과 비슷하고, 패널에서 레이어를 쉽게 찾을 수 있습니다. PSD 파일을 열 때는 Open Project 대신 Import를 사용하세요."
     },
     "rev:compositor:snag": {
-      "h": "d3905bd668a3",
-      "t": "Compositor는 Smart Objects를 일반 이미지 레이어로 바꿀 때 알려 주기 때문에, 여러 목업의 로고를 바꾸려면 직접 수정해야 합니다. 테스트한 작은 샘플 두 개에서는 PhotoCraft가 Smart Objects를 유지했습니다."
+      "h": "53d43ce69290",
+      "t": "Compositor는 Smart Object를 일반 이미지 레이어로 바꿀 때 경고하므로, 목업 전반에서 로고를 교체하는 것은 수동 작업이 됩니다."
     },
     "rev:compositor:proof": {
       "h": "2c87233075bb",
@@ -73,8 +73,8 @@
       "t": "**PhotoCraft보다 배경을 더 많이 지웠습니다.** Photoshop은 올빼미의 가늘고 흩날리는 깃털을 더 잘 유지했습니다."
     },
     "rev:compositor:v.bad[0]": {
-      "h": "6f7e5d17ddc3",
-      "t": "**가져온 뒤 색상과 글자를 확인하세요.** 화면과 내보낸 이미지에서 녹색 그림자가 노란색으로 바뀌고 도시 이름의 마지막 글자가 사라졌습니다."
+      "h": "a8958bdf870b",
+      "t": "**캔버스뿐 아니라 내보낸 사진도 확인하세요.** 녹색 그림자가 노란색으로 바뀌었고 도시 이름은 두 곳 모두에서 마지막 글자를 잃었습니다."
     },
     "rev:compositor:v.bad[1]": {
       "h": "7bfa3e358531",
@@ -101,36 +101,32 @@
       "t": "리비에라 해안선 뒤에서 해가 왼쪽으로 이동한 Compositor 화면"
     },
     "rev:compositor:perf": {
-      "h": "ab4735a165b3",
-      "t": "**Mac에서는 Compositor가 전체 크기 PNG 내보내기에서 시간을 가장 많이 절약했습니다.** PNG 하나를 내보내는 데 Compositor에서는 약 1.6초, PhotoCraft에서는 3.3초가 걸렸습니다.\n\n레이어 PSD를 열고 다시 저장하는 작업은 더 비슷했습니다. Compositor가 각 작업을 PhotoCraft보다 반 초도 안 되는 차이로 먼저 마쳤습니다."
+      "h": "0e1ad4bacdb3",
+      "t": "**Compositor가 전체 크기 PNG를 같은 Mac에서 PhotoCraft가 걸린 시간의 약 절반 시간에 내보냈습니다.** 겹겹의 PSD를 열고 저장하는 데는 차이가 양방향 모두 0.5초 미만이었습니다."
     },
     "rev:compositor:method[0][0]": {
       "h": "1c48a9b2eb7d",
       "t": "Photoshop은 자체 파일 형식의 기준이므로 별도로 테스트하지 않았습니다. 종합 등급은 만점으로 계산했습니다."
     },
     "rev:compositor:method[1][0]": {
-      "h": "946026c6b0b6",
-      "t": "샘플 PSD와 저장한 사본, 오려낸 이미지, 개체 제거, 우주 사진, 도시 이름 작업에는 Compositor 2.1.1을 사용했습니다. 업데이트 확인과 ChatGPT 및 Claude 설정 접근을 끈 상태로 오프라인에서 실행했습니다. Apple silicon Mac에서 Compositor 2.1.1로 공개된 Pixelmator Pro (.pxd) 파일 10개를 열어 보았지만, 모두 열리지 않았습니다. 태양 이동, 포스터를 Photoshop으로 다시 보내기, 저장한 프로젝트 다시 열기에는 이런 제한이 없는 버전 1.9.5를 사용했습니다."
+      "h": "642d5e7ac61a",
+      "t": "PhotoCraft는 저희가 시도한 작은 샘플 두 개 모두에서 Smart Object를 유지했습니다."
     },
     "rev:compositor:method[2][0]": {
+      "h": "9752c70f88af",
+      "t": "샘플 PSD와 그 저장 사본, 누끼, 객체 제거, 우주 사진, 도시 이름에는 Compositor 2.1.1을 사용했습니다. 저희 사본은 오프라인으로 실행했고 업데이트 점검과 ChatGPT 및 Claude 설정 접근은 껐습니다."
+    },
+    "rev:compositor:method[3][0]": {
+      "h": "44d4b72758e9",
+      "t": "Apple silicon Mac에서 공개된 Pixelmator Pro(.pxd) 파일 10개를 Compositor 2.1.1으로 여는 것도 시도했습니다. 어느 것도 열리지 않았습니다. 그런 제한이 없는 1.9.5 버전을 이용해 태양을 옮기고, 포스터를 Photoshop으로 되돌리고, 저장한 프로젝트를 다시 열었습니다."
+    },
+    "rev:compositor:method[4][0]": {
       "h": "50bcea770e22",
       "t": "두 디자인 사이트의 무료 Photoshop 템플릿을 PhotoCraft 웹 버전 0.24.6과 Compositor 1.9.5에서 사용했습니다. 각 템플릿이 앱과 Photoshop에서 어떻게 보이는지 비교했습니다. 그런 다음 앱에서 한 번 수정하고 PSD로 저장한 뒤 Photoshop에서 열어 Photoshop에서 같은 수정을 한 결과와 비교했습니다. 스크립트로 수정 사항이 반영됐는지 확인했습니다. AI 검토자 2명은 어떤 앱으로 만들었는지 모르는 상태에서 이미지를 비교했습니다. 의견이 다르면 세 번째 검토자가 판정했습니다. 템플릿 20개를 사용할 계획이었지만 테스트 조건에 맞는 것은 19개였습니다. 다운로드 파일 하나가 평소 제한인 100 MB보다 컸습니다. 다른 파일들이 제외된 뒤 제한을 250 MB로 높여 포함했습니다. Compositor에서 문제가 생긴 템플릿의 주요 원인은 사라지거나 밋밋해진 질감, 빛 또는 음영(7개)과 눈에 띄게 달라진 색상(2개)이었습니다."
     },
-    "rev:compositor:method[3][0]": {
+    "rev:compositor:method[5][0]": {
       "h": "13bf3a279762",
       "t": "작은 샘플 파일은 등급에 반영하지 않습니다. Compositor는 샘플 PSD 26개 중 23개를 열었습니다. 열리지 않은 32비트 파일 3개와 아트보드 1개는 제외했습니다. 비교한 22개 가운데 Compositor에서 제대로 보인 파일은 10개였습니다. 이 10개에 빈 레이어를 추가하고 PSD로 내보냈습니다. 스크립트로 Photoshop에서 다시 열었습니다. 수정 사항을 포함해 9개는 여전히 제대로 보였지만, 그중 5개는 편집하기 어려워졌습니다. 색상 채널마다 0부터 255까지의 척도에서 최대 8단계 차이까지 허용했습니다."
-    },
-    "rev:compositor:method[4][0]": {
-      "h": "cc1f058044a1",
-      "t": "배경 제거와 개체 제거는 기본 설정으로 사용했고, 배경 제거는 Advanced도 시도했습니다. 이 결과는 기능 등급에 반영하지 않습니다. "
-    },
-    "rev:compositor:method[4][1]": {
-      "h": "4aa70c3663f9",
-      "t": "단계와 결과"
-    },
-    "rev:compositor:method[5][0]": {
-      "h": "959e3228a011",
-      "t": "Photoshop 이미지: 이 파일에서 제목은 이미지이므로 문구를 바꾸려면 글자를 교체해야 합니다."
     },
     "rev:compositor:compat.heading": {
       "h": "b3f2789b3fa8",
@@ -169,8 +165,8 @@
       "t": "19개 중 10개 통과"
     },
     "rev:compositor:compat.table.row[0].c[1]": {
-      "h": "ff3413f9a6fd",
-      "t": "템플릿 19개 중 10개는 Compositor에서 본 모습과 편집 내용을 유지한 채 Photoshop에서 다시 열었을 때의 모습이 모두 괜찮았습니다. **7개는 질감이나 음영이 사라졌고**, 2개는 색상이 달라졌습니다."
+      "h": "1bc9faf5a370",
+      "t": "디자인을 Photoshop으로 되돌리기 전에 **텍스처와 셰이딩을 확인하세요.** 템플릿 일곱 개는 텍스처나 셰이딩을 잃었고 두 개는 색상이 바뀌었습니다."
     },
     "rev:compositor:compat.table.row[1].c[0]": {
       "h": "997503d55a90",
@@ -185,8 +181,8 @@
       "t": "10개 중 9개가 제대로 보임"
     },
     "rev:compositor:compat.table.row[2].c[1]": {
-      "h": "db41207192a8",
-      "t": "사본 10개 중 9개는 빈 레이어를 추가한 뒤 Photoshop에서 다시 열어도 괜찮아 보였지만, 그중 5개는 편집하기가 더 어려워졌습니다. 별도의 포스터에서는 Compositor가 **텍스트를 픽셀로 변환했습니다**."
+      "h": "ddaeb00b6d86",
+      "t": "Photoshop에서 제대로 보였던 사본 아홉 개 중 다섯 개는 빈 레이어만 더했는데도 편집이 더 어려웠습니다. 별도의 포스터에서는 Compositor가 **글자를 픽셀로 바꿨습니다**."
     },
     "rev:compositor:compat.table.row[3].c[0]": {
       "h": "8cd8a2e671f9",
@@ -201,8 +197,8 @@
       "t": "시도한 10개 파일 모두 열지 못함"
     },
     "rev:compositor:compat.table.row[4].c[1]": {
-      "h": "e272a76f2fd2",
-      "t": "Compositor는 지원 형식에 PXD가 없으며, 시도한 파일 10개를 하나도 읽지 못했습니다. Pixelmator Pro에서 먼저 **PNG 또는 PSD로 내보내세요**."
+      "h": "99037ace405a",
+      "t": "Pixelmator Pro에서 먼저 **PNG나 PSD를 내보내세요.** Compositor는 PXD 파일을 지원하지 않습니다."
     },
     "rev:compositor:story:daily-editing.heading": {
       "h": "28dffc89b9c5",
@@ -265,8 +261,8 @@
       "t": "ChatGPT나 Claude를 연결해야 하나요?"
     },
     "rev:compositor:story:connecting-chatgpt-or-claude.b[0].t[0]": {
-      "h": "bd3a795dd68a",
-      "t": "**열려 있는 프로젝트를 AI 도우미가 편집하게 하려는 경우에만 연결이 필요합니다.** ChatGPT나 Claude에 연결하지 않고 레이어를 확인하고 편집할 수 있는지 Compositor의 MCP 서버 코드를 살펴봤습니다."
+      "h": "a933b2de6d28",
+      "t": "**열린 프로젝트에서 작업하길 원할 때만 어시스턴트를 연결하세요.** Compositor 코드는 레이어 검사와 편집을 지원하지만, 저희는 ChatGPT나 Claude로는 어느 것도 시도하지 않았습니다."
     },
     "rev:compositor:story:connecting-chatgpt-or-claude.b[1].t[0]": {
       "h": "ff64d8023341",
@@ -297,8 +293,8 @@
       "t": "사진에서 개체를 지울 수 있나요?"
     },
     "rev:compositor:story:removing-objects.b[0].t[0]": {
-      "h": "bd5d211fecda",
-      "t": "**작은 방해 요소는 쉽게 지울 수 있습니다.** 부드러운 성운 배경에서 밝은 별 두 개를 깔끔하게 지웠습니다."
+      "h": "8feb682a9c1f",
+      "t": "**부드러운 배경 위의 작은 객체는 제거하기 더 쉽습니다.** 밝은 별 두 개가 저희 성운 사진에서 깔끔하게 사라졌습니다."
     },
     "rev:compositor:story:removing-objects.b[1].t[0]": {
       "h": "7012530331dc",
@@ -453,8 +449,8 @@
       "t": "**게시하기 전에 각 줄의 마지막 글자를 확인하세요.** 글꼴이 설치되어 있어도 Compositor는 화면과 내보낸 파일에서 NICE를 NIC로, LYON을 LYO로 표시했습니다.\n\nPhotoshop과 PhotoCraft에서는 두 단어가 모두 온전히 표시됐습니다. 글자가 많은 포스터에는 먼저 PhotoCraft를 사용해 보세요."
     },
     "rev:compositor:st:template-test.advice": {
-      "h": "6e1fa292a121",
-      "t": "텍스트 상자를 넓히자 빠졌던 글자가 돌아왔지만, 단어를 다시 가운데에 맞춰야 했습니다. 포스터 한 장이면 금방 고칠 수 있지만, 여러 장이면 시간이 더 걸립니다."
+      "h": "17d840f49763",
+      "t": "글자용 공간을 여유 있게 두세요. 텍스트 상자를 넓히자 마지막 글자가 돌아왔지만 단어를 다시 가운데 정렬해야 했습니다."
     },
     "rev:compositor:st:template-test.evidence": {
       "h": "e71770fb5ef9",
@@ -699,6 +695,18 @@
     "hl:compositor[1].source": {
       "h": "91939820d0f7",
       "t": "OSXDaily, 2026"
+    },
+    "rev:compositor:method[6][0]": {
+      "h": "cc1f058044a1",
+      "t": "배경 제거와 개체 제거는 기본 설정으로 사용했고, 배경 제거는 Advanced도 시도했습니다. 이 결과는 기능 등급에 반영하지 않습니다. "
+    },
+    "rev:compositor:method[6][1]": {
+      "h": "4aa70c3663f9",
+      "t": "절차와 결과"
+    },
+    "rev:compositor:method[7][0]": {
+      "h": "959e3228a011",
+      "t": "Photoshop 이미지: 이 파일에서 제목은 이미지이므로 문구를 바꾸려면 글자를 교체해야 합니다."
     }
   }
 }

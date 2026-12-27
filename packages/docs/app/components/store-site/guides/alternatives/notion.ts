@@ -51,7 +51,7 @@ export const notionAlternatives: AlternativesGuide = {
       questions: [
         {
           q: "Which Notion export should I choose?",
-          a: "**Choose Markdown and CSV for AppFlowy on your computer.** Unzip the export and import each file separately.\n\nAFFiNE recommends HTML, but our pages lost headings and bullet lists when we used it.",
+          a: "**Choose Markdown and CSV for AppFlowy on your computer.** Unzip the export and import each file separately.\n\nAFFiNE recommends HTML, but pages lose headings and bullet lists with it.",
           sources: [
             [
               "Notion’s help page",
@@ -121,7 +121,7 @@ export const notionAlternatives: AlternativesGuide = {
           "**You can link tables and write formulas.** AppFlowy’s release notes list both, though you’ll need to rebuild formulas after importing a CSV.",
         ],
         bad: [
-          "**Check each page if you move back to Notion.** Our edits returned, but headings, quotes and tables turned into plain text with visible formatting marks.",
+          "**Check each page if you move back to Notion.** Your edits return, but headings, quotes and tables turn into plain text with visible formatting marks.",
           "**Check your deadlines.** Every date in our sample CSV files appeared a day early on US Pacific time, so compare a few against your original table before moving the rest.",
           "**A whole workspace takes a cloud account.** AppFlowy uses its cloud to import a full Notion workspace; without an account, you import individual Markdown and CSV files.",
           "**Adding teammates can cost more.** AppFlowy’s free cloud plan is for one person, and Pro costs $12 per person a month billed yearly, versus $10 for Notion Plus.",
@@ -145,7 +145,7 @@ export const notionAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can AppFlowy import my whole Notion workspace?",
-            a: "**AppFlowy offers whole-workspace import through its cloud**, with an email when it’s ready. Without an account we imported individual files, and pictures beside our Markdown pages needed full paths.",
+            a: "**AppFlowy offers whole-workspace import through its cloud**, with an email when it’s ready. Without an account you import files one by one, and pictures beside pages need full paths.",
             sources: [
               [
                 "AppFlowy’s guide",
@@ -201,7 +201,7 @@ export const notionAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can AFFiNE import my Notion databases?",
-            a: "**Keep your databases in Notion until you’ve checked the copy.** AFFiNE recommends HTML, but its experimental import lost our databases even though the exported file contained the tables.",
+            a: "**Keep your databases in Notion until you’ve checked the copy.** AFFiNE recommends HTML, but its experimental import loses databases even though the exported file contains the tables.",
             sources: [
               [
                 "AFFiNE’s guide",
@@ -249,7 +249,7 @@ export const notionAlternatives: AlternativesGuide = {
               text: "Individual files, no account",
             },
             { status: "missing", text: "0 of 12 pages looked right" },
-            "Every date in our sample CSVs **appeared a day early in AppFlowy (US Pacific)**. Pictures beside sample Markdown didn’t appear.",
+            "Imported dates can **land a day early in AppFlowy (US Pacific time)**. Pictures beside Markdown pages may not appear.",
           ],
         },
         {
@@ -260,7 +260,7 @@ export const notionAlternatives: AlternativesGuide = {
               text: "Text opened, layout and databases lost",
             },
             { status: "missing", text: "0 of 22 pages looked right" },
-            "**Databases were missing on all three pages that had one**, even though the tables were in the file we imported. AFFiNE marks its Notion import as experimental.",
+            "**Databases are missing on pages that have one**, even though the tables are in the imported file. AFFiNE marks its Notion import as experimental.",
           ],
         },
       ],

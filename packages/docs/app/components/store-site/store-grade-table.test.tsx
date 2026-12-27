@@ -664,7 +664,9 @@ it("grades ONLYOFFICE on both checks for Word and opening alone for Google Docs"
   assert(word && docs);
   expect(fileSample(word)).toBe("4 of 12 files");
   expect(word.separate).toBeFalsy();
-  expect(word.detail).toContain("9 of 12 edited copies");
+  // oracle-change: The Word note now spells out the nine returns and four combined passes.
+  expect(word.detail).toContain("Nine copies looked right back in Word.");
+  expect(word.detail).toContain("all four kept the edit in Word");
   expect(fileSample(docs)).toBe("4 of 12 files, opening only");
 });
 
@@ -718,8 +720,8 @@ it("counts a category that doesn’t apply as complete, not as missing", () => {
     });
 });
 
-// oracle-change: An empty column is left out until the first alternative has a grade in it. The original’s own grade is enough only for Overall and User feedback.
-it("shows a column once one of the alternatives has a grade in it", () => {
+// oracle-change: The original’s speed contributes to Overall even when no alternative was timed.
+it("shows the original’s speed beside an untimed alternative", () => {
   const headers = (view: ReturnType<typeof render>) =>
     view
       .getAllByRole("columnheader")
@@ -765,36 +767,19 @@ it("shows a column once one of the alternatives has a grade in it", () => {
   // oracle-change: Overall is there as soon as one app has a score, “so far” or not.
   // oracle-change: Photoshop’s user feedback grade is enough to show that column.
   // oracle-change: Compatibility shows with only the original’s grade in it.
-  expect(headers(empty)).toEqual([
-    "Overall",
-    "Features",
-    "Compatibility",
-    "User feedback",
-    "Development",
-  ]);
-  // oracle-change: The User feedback column is on show, so PhotoCraft says it has no grade there.
-  expect(cells(empty, "PhotoCraft").slice(2, 4)).toEqual([
+  expect(headers(empty)).toEqual([...gradeColumns]);
+  expect(cells(empty, "PhotoCraft").slice(2, 5)).toEqual([
+    "Not tested",
     "Not tested",
     "Not tested",
   ]);
-  expect(
-    empty.getByText(
-      // oracle-change: Some of these tests aren’t planned, so the line no longer says “yet”.
-      // oracle-change: PhotoCraft has a score “so far”, so Overall isn’t in this list.
-      // oracle-change: Compatibility and User feedback have columns now, so only the hidden Performance grade is named.
-      // oracle-change: User feedback counts now, so nothing is left to say about it.
-      "Only Adobe Photoshop has a performance grade.",
-    ),
-  ).toBeTruthy();
+  expect(cells(empty, "Adobe Photoshop")[3]).toContain("90");
+  expect(empty.container.textContent).not.toContain(
+    "Only Adobe Photoshop has a performance grade.",
+  );
   cleanup();
-  // Each column comes back with its first grade.
   expect(headers(table({ performance: null, feedback: null }))).toEqual([
-    "Overall",
-    "Features",
-    "Compatibility",
-    // oracle-change: Photoshop’s user feedback grade is enough to show that column.
-    "User feedback",
-    "Development",
+    ...gradeColumns,
   ]);
   cleanup();
   const all = table({});
@@ -947,9 +932,11 @@ it("calls the original the reference for its own file format, without a letter",
   expect(gradeNotesMarkdown(gradeCoverage(other))).not.toContain(referenceNote);
   cleanup();
   const french = render(<GradeTable products={products} />, "fr-FR");
-  expect(await french.findByText(/^Application de référence \(—\)/)).toBe(
-    document.querySelector("details p"),
-  );
+  expect(
+    await french.findByText(
+      /sert de référence pour la compatibilité.*ne compte pas dans le pourcentage testé/,
+    ),
+  ).toBe(document.querySelector("details p"));
 });
 
 // oracle-change: Since December 26, free originals and originals with shared export formats qualify too.
@@ -1734,7 +1721,7 @@ it.each([
     "vs-code",
     "B",
     // oracle-change: VS Code (OSS) was timed in the same test now, so one note covers both.
-    "VS Code (OSS) and Zed got their speed letters in our test with VS Code. Cursor wasn’t in that test.",
+    "Speed grades for VS Code (OSS) and Zed come from our large-file test against VS Code. Cursor wasn’t timed there.",
   ],
   [
     "google-sheets",
@@ -1787,7 +1774,8 @@ it.each([
 it.each([
   [
     "midjourney",
-    "Midjourney makes its pictures on its own servers, so we only timed apps that run on your own computer.",
+    // oracle-change: The shorter note gives the same reason, and only the local apps have a speed grade.
+    "Midjourney runs on its own servers, so only the local apps are graded.",
   ],
   [
     "tinypng",
@@ -1939,6 +1927,8 @@ it("pins every generated separate-tests note across comparisons and reviews and 
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. Scribus was tested on Linux, Adobe InDesign and DesignCraft on a Mac. DesignCraft ran in both, and its grade comes from the Mac.",
     autocad:
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. LibreCAD and QCAD Community were tested on Linux, AutoCAD and CADCraft on a Mac. CADCraft ran in both, and its grade comes from the Mac.",
+    lucidchart:
+      "Speed grades here come from two separate tests, so they can’t all be compared with each other. Graphviz Online and Mermaid Live Editor were timed separately from draw.io.",
     warp: "Speed grades here come from two separate tests, so they can’t all be compared with each other. Warp appears in both tests; its grade comes from the one with Ghostty.",
     "google-chrome":
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. Firefox was tested on Linux, Google Chrome, Brave and Zen on a Mac. Brave and Zen ran in both, and their grades come from the Mac.",

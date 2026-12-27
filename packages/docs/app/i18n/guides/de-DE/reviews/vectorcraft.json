@@ -101,16 +101,16 @@
       "t": "Mitwirkende an VectorCraft"
     },
     "rev:vectorcraft:perf": {
-      "h": "5451df834ad6",
-      "t": "Illustrator und VectorCraft öffneten unsere detaillierte Karte in etwa 3,5 Sekunden und waren damit ungefähr eine Sekunde schneller als SVG-Edit. Bei einem einfachen Logo fällt der Unterschied vielleicht geringer aus.\n\n**Das Speichern als SVG ging bei allen drei Apps schnell.** VectorCraft war zuerst fertig, und selbst die langsamste App brauchte weniger als 2,5 Sekunden."
+      "h": "d16caa7e82ba",
+      "t": "**Illustrator und VectorCraft öffneten eine detaillierte Karte ungefähr gleich schnell**, mit SVG-Edit etwa eine Sekunde dahinter. Bei einem einfachen Logo bemerken Sie den Abstand kaum.\n\n**Das Speichern als SVG fühlte sich in allen drei schnell an**, mit VectorCraft etwas vorn."
     },
     "rev:vectorcraft:method[0][0]": {
       "h": "4b9fcecc5b6f",
       "t": "Illustrator ist der Maßstab für das eigene Format. Deshalb haben wir es nicht separat getestet. Bei Gesamt erhält es die volle Punktzahl."
     },
     "rev:vectorcraft:method[1][0]": {
-      "h": "59db946fb315",
-      "t": "Wir haben in VectorCraft 0.25.3 für das Web Image Trace mit 16 Farben und Expand auf einem Schmetterlingsbild mit 2.000 Pixeln Breite ausprobiert. In einer SVG-Datei haben wir mit Direktauswahl einen Punkt verschoben, woraufhin sich die angrenzende Kurve mitbewegte. In Separations Preview konnten wir nur die cyanfarbene Druckfarbe in Graustufen anzeigen. Wir haben die Zeichnung nicht gedruckt. Unsere Informationen zur .ai-Unterstützung stammen aus der Dokumentation der Entwickler. Verlaufsnetze und mehrere Zeichenflächen in einer Datei haben wir nicht getestet."
+      "h": "662ae0ae1f37",
+      "t": "Wir versuchten Image Trace mit 16 Farben und Expand an einem 2,000 Pixel breiten Schmetterlingsbild in VectorCraft 0.25.3 für das Web. In einem SVG verschoben wir einen Punkt mit Direct Selection, und die angrenzende Kurve bewegte sich mit. In der Separationsvorschau konnten wir nur die Cyan-Tinte in Graustufen ansehen. Die Zeichnung druckten wir nicht. Unsere Informationen zur .ai-Unterstützung stammen aus der Dokumentation der Anbieter, und wir lasen den Quellcode des MCP-Servers, ohne ihn zu betreiben. Gradient Mesh oder mehrere Zeichenflächen in einer Datei haben wir nicht getestet."
     },
     "rev:vectorcraft:method[2][0]": {
       "h": "014aaba12576",
@@ -165,12 +165,12 @@
       "t": "**Ebenen und Live-Effekte können sich ändern**, wenn Sie als .ai speichern."
     },
     "rev:vectorcraft:compat.table.row[2].c[0]": {
-      "h": "1a2ddaaf5ce7",
-      "t": "11 von 20 bestanden unseren Test"
+      "h": "ce9f1a9cf898",
+      "t": "11 von 20 bestanden"
     },
     "rev:vectorcraft:compat.table.row[2].c[1]": {
-      "h": "8f6fb113e737",
-      "t": "Achten Sie auf **rosa Kästchen hinter Text** und feine Linien über einfarbigen Flächen auf Karten. Das waren die häufigsten Probleme bei den acht Zeichnungen, die fehlschlugen. Eine der 20 konnten wir nicht beurteilen."
+      "h": "c323d4dc3797",
+      "t": "Achten Sie auf **rosa Kästen hinter Text** und feine Linien über vollfarbigen Bereichen auf Karten, die beiden häufigsten Probleme."
     },
     "rev:vectorcraft:story:logo.heading": {
       "h": "284ecc5414fa",
@@ -205,8 +205,8 @@
       "t": "Ist das Bildnachzeichnen gut genug für die Praxis?"
     },
     "rev:vectorcraft:story:trace-a-photo.body": {
-      "h": "91c02a39009e",
-      "t": "**Die Nachzeichnung eignet sich besser für stilisierte Grafiken als für eine originalgetreue Kopie.** Das Orange auf unserem Schmetterling wurde braun, und feine Details wirkten gesprenkelt.\n\nMit Expand kannst du einzelne Formen neu einfärben, aber bei einem detailreichen Foto dauert das lange. VectorCraft empfiehlt, mit einem Bild zu beginnen, das höchstens 1.500 Pixel breit ist."
+      "h": "2bd6de1c8f2e",
+      "t": "**Das Nachzeichnen funktioniert für stilisierte Grafiken besser als für eine getreue Kopie.** Farben können sich verschieben und feine Details können gesprenkelt aussehen, wie bei diesem Schmetterling, wo Orange braun wurde.\n\nMit Expand können Sie einzelne Formen neu einfärben, aber das ist bei einem geschäftigen Foto langsam. VectorCraft empfiehlt, mit einem Bild zu beginnen, das nicht breiter als 1,500 Pixel ist."
     },
     "rev:vectorcraft:story:trace-a-photo.img[0].alt": {
       "h": "d12dbbf84d84",
@@ -217,8 +217,8 @@
       "t": "Kann ein Entwickler eine Zeichnung automatisieren?"
     },
     "rev:vectorcraft:qa[0][1]": {
-      "h": "3b65bf9bf555",
-      "t": "**Ein KI-Assistent kann über den MCP-Server in VectorCrafts separater Kommandozeilen-App Grafiken erstellen und prüfen.** Wir haben den Code geprüft, ohne den Server auszuführen."
+      "h": "a7056cef50f5",
+      "t": "**Ein KI-Assistent kann Grafiken zeichnen und untersuchen** über den MCP-Server in VectorCrafts separater Befehlszeilen-App. Wir haben den Server selbst nicht betrieben."
     },
     "rev:vectorcraft:qa[0][2]": {
       "h": "9554575bfbf8",
@@ -393,8 +393,8 @@
       "t": "**VectorCraft deckt die wichtigsten Druckfunktionen ab, aber testen Sie Schriften und PDFs, bevor Sie einen Auftrag zusagen.** Es unterstützt den PDF/X-Export, wiederverwendbare Textstile und die Separationsvorschau. Dort konnten wir die cyanfarbene Druckfarbe einzeln anzeigen, ohne zu drucken."
     },
     "rev:vectorcraft:story:print-and-type.b[1].t[0]": {
-      "h": "92b77b71e483",
-      "t": "Nutzer berichten von fehlenden Reglern für variable Schriftachsen, in einzelne Zeilen aufgeteiltem formatiertem Illustrator-Text nach dem Einfügen und ungleichmäßigen Linienübergängen in exportierten PDFs. Bei unserem SVG-Roundtrip-Test führten fehlende Schriftarten außerdem zu pinken Kästchen hinter dem Text."
+      "h": "a7c02290009b",
+      "t": "Nutzer melden fehlende Schieberegler für variable Schriften, gestylten Illustrator-Text, der sich beim Einfügen in separate Zeilen teilt, und ungleichmäßige Strichübergänge, die in exportierte PDFs übertragen werden. Fehlende Schriften in einem importierten SVG können außerdem rosa Kästen hinter Text hinterlassen."
     },
     "rev:vectorcraft:story:print-and-type.b[2].t[0]": {
       "h": "43f542e7f991",
@@ -405,8 +405,8 @@
       "t": "MCP-Server"
     },
     "rev:vectorcraft:story:print-and-type.b[2].t[2]": {
-      "h": "4e98c30f9400",
-      "t": " zum Zeichnen und Prüfen von Grafiken. Wir haben den Code geprüft, ohne den Server auszuführen."
+      "h": "d33fa3bfc242",
+      "t": " zum Zeichnen und Untersuchen von Grafiken. Wir haben den Server selbst nicht betrieben."
     },
     "rev:vectorcraft:note:export-artwork": {
       "h": "b36c0211a3fc",

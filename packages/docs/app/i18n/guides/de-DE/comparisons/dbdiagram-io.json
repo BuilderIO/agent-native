@@ -321,8 +321,8 @@
       "t": "Können Sie ein Diagramm in drawDB oder ChartDB bearbeiten und es zurück zu dbdiagram.io mitnehmen?"
     },
     "alt:dbdiagram-io:compat.body": {
-      "h": "87a25144fbe6",
-      "t": "**Prüfen Sie Spalten-Standardwerte und Indizes, nachdem Sie eine DBML-Datei übertragen haben.** In der drawDB-App, die Sie hier erhalten, blieb ein Text-Standardwert erhalten, ein leerer String als Standardwert ging jedoch verloren.\n\nNach einer Umbenennung verwendeten zwei drawDB-Exporte in einem Index noch den alten Spaltennamen. Der DBML-Exportcode von drawDB enthält Tabellen- und Spaltennotizen, lässt Bereiche und Haftnotizen aber aus."
+      "h": "d32cc3ba4c7f",
+      "t": "**Prüfen Sie Spalten-Standardwerte und Indizes nach dem Verschieben einer DBML-Datei.** In drawDB kann ein Standardwert für leeren String verschwinden, während ein Text-Standardwert überlebt. Sein DBML-Export enthält Tabellen- und Spaltennotizen, lässt aber Bereiche und Klebenotizen aus."
     },
     "alt:dbdiagram-io:compat.evidence": {
       "h": "18d162c64365",
@@ -373,12 +373,12 @@
       "t": "4 von 10 mit jeder Tabelle geöffnet"
     },
     "alt:dbdiagram-io:compat.table.row[2].c[1]": {
-      "h": "329342fea55b",
-      "t": "1 von 20 in einem gesonderten Test vollständig"
+      "h": "41d2998ef9bc",
+      "t": "1 von 20 vollständig"
     },
     "alt:dbdiagram-io:compat.table.row[2].c[2]": {
-      "h": "0ee494c91367",
-      "t": "In unserem gesonderten Test mit 20 Entwürfen aus unseren eigenen Apps ließen sich 7 nicht öffnen und 12 **verloren einen leeren Text-Standardwert**. Keine der 13 geöffneten hatte Links zwischen Tabellen, sodass wir diese nicht prüfen konnten. Wir haben die Kopien nur in ChartDB erneut geöffnet."
+      "h": "9f3854113b19",
+      "t": "Viele Entwürfe lassen sich möglicherweise nicht öffnen, und leere Text-Standardwerte können verloren gehen. Verknüpfungen zwischen Tabellen blieben ungeprüft, weil keine der geöffneten Kopien welche hatte."
     },
     "orig:dbdiagram-io:plans": {
       "h": "e5d79c6c2bfc",
@@ -389,8 +389,8 @@
       "t": "Alternativen zu dbdiagram.io im Vergleich"
     },
     "orig:dbdiagram-io:perf.summary": {
-      "h": "00eb61796ce8",
-      "t": "Bei einem großen Diagramm, das Sie häufig wieder öffnen, **konnten wir mit drawDB nach dem erneuten Öffnen oder dem Umordnen von Tabellen schneller weiterarbeiten.** Nach dem Import der SQL-Datei war ChartDB schneller: etwa 10 Sekunden gegenüber 32 bei drawDB.\n\nIn drawDB wurde das Diagramm jedes Mal innerhalb von zwei Sekunden angezeigt, danach reagierte die Seite jedoch eine Weile nicht mehr. Unsere Zeitangaben schließen diese Wartezeit ein.\n\nBei kleineren Diagrammen kann es anders sein. Wir haben dbdiagram.io nicht zeitlich gemessen."
+      "h": "1a57a9a85278",
+      "t": "Für ein großes Diagramm, das Sie oft erneut aufsuchen, **brachte drawDB uns nach dem erneuten Öffnen oder Anordnen von Tabellen schneller zurück an die Arbeit.** ChartDB war nur nach dem Import der SQL-Datei schneller.\n\nIn drawDB erscheint das Diagramm schnell, dann friert die Seite eine Weile ein. Unsere Zeiten enthalten diese Wartezeit.\n\nKleinere Diagramme können sich anders verhalten. Wir haben dbdiagram.io nicht zeitlich gemessen."
     },
     "orig:dbdiagram-io:perf.scope": {
       "h": "aecd04a902a6",
@@ -585,8 +585,8 @@
       "t": "Medianzeit, bis die Seite wieder einsatzbereit war, drei Durchgänge jeweils · 26. Dezember 2026"
     },
     "cmp:dbdiagram-io:trial.summary": {
-      "h": "00eb61796ce8",
-      "t": "Bei einem großen Diagramm, das Sie häufig wieder öffnen, **konnten wir mit drawDB nach dem erneuten Öffnen oder Umordnen von Tabellen schneller weiterarbeiten.** Nach dem Import der SQL-Datei war ChartDB schneller und brauchte etwa 10 Sekunden gegenüber 32 bei drawDB.\n\nIn drawDB wurde das Diagramm jedes Mal innerhalb von zwei Sekunden angezeigt, danach reagierte die Seite jedoch eine Weile nicht mehr. Unsere Zeiten enthalten diese Wartezeit.\n\nKleinere Diagramme können sich anders verhalten. Für dbdiagram.io haben wir keine Zeitmessung vorgenommen."
+      "h": "1a57a9a85278",
+      "t": "Für ein großes Diagramm, das Sie oft erneut aufsuchen, **brachte drawDB uns nach dem erneuten Öffnen oder Anordnen von Tabellen schneller zurück an die Arbeit.** ChartDB war nur nach dem Import der SQL-Datei schneller.\n\nIn drawDB erscheint das Diagramm schnell, dann friert die Seite eine Weile ein. Unsere Zeiten enthalten diese Wartezeit.\n\nKleinere Diagramme können sich anders verhalten. Wir haben dbdiagram.io nicht zeitlich gemessen."
     },
     "cmp:dbdiagram-io:trial.method": {
       "h": "7d9516fbe264",

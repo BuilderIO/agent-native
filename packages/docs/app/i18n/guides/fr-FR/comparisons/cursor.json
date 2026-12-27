@@ -861,12 +861,12 @@
       "t": "Impossible à tester pour l'instant"
     },
     "cmp:cursor:speed[Zed]": {
-      "h": "9b7b145d06a4",
-      "t": "VS Code (OSS) et Zed ont obtenu leurs notes de vitesse dans notre test avec VS Code. Cursor ne faisait pas partie de ce test."
+      "h": "97b21173b8e6",
+      "t": "Les notes de vitesse de VS Code (OSS) et de Zed viennent de notre test sur gros fichier face à VS Code. Cursor n’y a pas été chronométré."
     },
     "cmp:cursor:speed[VS Code (OSS)]": {
-      "h": "9b7b145d06a4",
-      "t": "VS Code (OSS) et Zed ont obtenu leurs notes de vitesse dans notre test avec VS Code. Cursor ne faisait pas partie de ce test."
+      "h": "97b21173b8e6",
+      "t": "Les notes de vitesse de VS Code (OSS) et de Zed viennent de notre test sur gros fichier face à VS Code. Cursor n’y a pas été chronométré."
     }
   }
 }

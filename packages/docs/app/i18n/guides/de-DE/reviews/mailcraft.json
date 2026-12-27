@@ -97,8 +97,8 @@
       "t": "Eine Woche erfundener Besprechungen im Kalender von MailCraft"
     },
     "rev:mailcraft:perf": {
-      "h": "37bb48823a12",
-      "t": "**MailCrafts Desktop-App war bei allen drei Aufgaben in einem Ordner mit 100,000 Nachrichten schneller.** Das Sortieren nach Absender dauerte eine halbe Sekunde, Thunderbird brauchte etwa 2.6 Sekunden. Das Suchen nach E-Mails eines Absenders dauerte 0.3 Sekunden, Thunderbird brauchte etwa 2.7.\n\nThunderbird zeigte seine ersten Ergebnisse nach etwas mehr als einer Sekunde an, aber die Liste änderte sich weiter. Unsere Zeitmessung lief, bis sie sich nicht mehr änderte.\n\nIn einem normalen Postfach könnte der Unterschied kleiner sein. Outlook haben wir nicht gemessen."
+      "h": "14c460a61ef6",
+      "t": "**Die Desktop-App von MailCraft war bei allen drei Aufgaben in einem Ordner mit 100,000 Nachrichten schneller.** Das Sortieren und Finden von Nachrichten dauerte dort unter einer Sekunde, gegenüber mehreren Sekunden in Thunderbird.\n\nDie Liste von Thunderbird kann sich noch über eine Sekunde lang verändern, nachdem die Ergebnisse erstmals erscheinen. Der Abstand kann in einem gewöhnlichen Postfach kleiner sein. Wir haben Outlook nicht gestoppt."
     },
     "rev:mailcraft:compat.heading": {
       "h": "00a72c0ebb89",

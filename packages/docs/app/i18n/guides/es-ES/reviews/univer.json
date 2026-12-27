@@ -89,20 +89,20 @@
       "t": "El informe sobre el teléfono se refiere a Univer 1.0.4. La página integrada tiene un aspecto distinto de la versión disponible en Apps & Mods. Las nueve fórmulas de la comprobación independiente dieron los resultados esperados."
     },
     "rev:univer:method[1][0]": {
+      "h": "9a097f83d51a",
+      "t": "XLOOKUP y FILTER funcionaron, y cambiar una cantidad actualizó el total. El presupuesto muestra un depósito del 30% y el ejemplo de ventas muestra 22,574 en total y 9,698 en el Sur."
+    },
+    "rev:univer:method[2][0]": {
       "h": "aa002ef2757e",
       "t": "Excel es la referencia de su propio formato, así que no lo probamos por separado. En General recibe la puntuación máxima."
     },
-    "rev:univer:method[2][0]": {
+    "rev:univer:method[3][0]": {
       "h": "9e68834c0bef",
       "t": "Homebrew muestra una nueva versión de Excel para Mac en cada uno de los 12 meses que comprobamos."
     },
-    "rev:univer:method[3][0]": {
+    "rev:univer:method[4][0]": {
       "h": "e76a1ad53945",
       "t": "Revisamos la lista de funciones, los precios y la documentación de Univer para la edición de código abierto y las herramientas de pago. Los detalles de Quick pivot proceden de las notas del mod, el problema del teléfono de un informe público de errores y el funcionamiento del guardado de la versión de Agent-Native de su ficha. Un script usó Univer Sheets gratis, 1.6.3, en un navegador. En una lista inventada de 24 ventas, escribió nueve fórmulas, ordenó la lista y eliminó las filas filtradas. Abrió un comentario y escribió un borrador, pero no lo publicó. También cambió un número en un presupuesto de muestra en una página web que creamos. No probamos la versión de pago ni hojas grandes. En la versión de Agent-Native, probamos formatos de fecha y moneda, un color de relleno y un borde el 24 de diciembre. Compilamos Univer Sheets 1.6.3 a partir de los paquetes gratuitos de su creador y abrimos todos los menús. No hay ninguna opción para abrir o guardar un archivo de Excel. Revisamos los menús dos veces, incluidas las cuatro flechas que se nos pasaron por alto la primera vez. No probamos los atajos de teclado, los paneles laterales ni arrastrar un archivo a la hoja. La versión que instalas con Get tiene cuatro componentes gratuitos más. No probamos archivos de Excel en esa versión, pero buscamos en el código que su creador publica para la misma versión y no encontramos ninguna forma de abrir o guardar archivos de Excel."
-    },
-    "rev:univer:method[4][0]": {
-      "h": "d4654af9e80b",
-      "t": "La nota de funciones de Univer Sheets pasó de una D a una C porque ahora damos medio punto a las funciones que su creador vende en la versión comercial de pago. La versión gratuita no ha cambiado."
     },
     "rev:univer:cred[0].text": {
       "h": "ca0584aff9a2",
@@ -165,16 +165,16 @@
       "t": "¿Puedo crear una herramienta para presupuestos?"
     },
     "rev:univer:story:in-your-own-page.b[0].t[0]": {
-      "h": "eb2e16818277",
-      "t": "**Univer puede mostrar una lista de precios editable junto a un presupuesto en su sitio web.** En nuestro ejemplo de muebles, los artículos suman $3,140 y el anticipo del 30% es de $942."
+      "h": "159c65805c8f",
+      "t": "**Univer puede poner una lista de precios editable junto a un presupuesto en tu sitio web.** Muestra a los clientes el depósito junto al total, como $942 de depósito en un pedido de $3,140."
     },
     "rev:univer:story:in-your-own-page.b[1].img[0].alt": {
       "h": "a2076cf24c31",
       "t": "Una cotización de muebles con los artículos en Univer Sheets y, junto a la hoja, un total de $3,140, un anticipo de $942 y un botón Send quote"
     },
     "rev:univer:story:in-your-own-page.b[2].t[0]": {
-      "h": "e19e99782e54",
-      "t": "El desarrollador aún tiene que añadir el almacenamiento. El botón Send quote pertenece a nuestra página de ejemplo y no probamos el envío."
+      "h": "e89d90232f9c",
+      "t": "Tu desarrollador aporta el almacenamiento y el botón Send quote. No intentamos enviar un presupuesto."
     },
     "rev:univer:story:in-your-own-page.b[3].t[0]": {
       "h": "22e947aff5b9",
@@ -241,8 +241,8 @@
       "t": "Recuento de aves por lugar y estación en nuestra página de prueba de Univer Sheets, con =SUM(B2:E2) en la columna Annual"
     },
     "rev:univer:story:formulas.b[2].t[0]": {
-      "h": "73012fa48669",
-      "t": "En una comprobación independiente, XLOOKUP y FILTER funcionaron, y al cambiar una cantidad se actualizó el total. Consulte la lista de Univer si depende de una función concreta de Excel."
+      "h": "ad5bd88ab542",
+      "t": "Puedes buscar un precio con XLOOKUP o reducir una lista con FILTER. Consulta la lista de funciones de Univer antes de depender de una función concreta de Excel."
     },
     "rev:univer:story:formulas.credit[0]": {
       "h": "c707ee4ecc24",
@@ -261,16 +261,16 @@
       "t": "¿Es útil Univer para los informes de ventas?"
     },
     "rev:univer:story:filters.b[0].t[0]": {
-      "h": "614ab982f2f3",
-      "t": "**Las barras de color ayudan a destacar los pedidos grandes.** La misma hoja muestra 22,574 en ventas en total y 9,698 en el Sur."
+      "h": "989de3c53b9b",
+      "t": "**Las barras de colores hacen que los pedidos grandes destaquen.** Compara las ventas de una región con el total general sin cambiar de hoja."
     },
     "rev:univer:story:filters.b[1].img[0].alt": {
       "h": "046c14e2c86c",
       "t": "Ventas con barras naranjas en la columna Total y totales separados para todas las ventas y el Sur"
     },
     "rev:univer:story:filters.b[2].t[0]": {
-      "h": "4929b4777f28",
-      "t": "Un filtro por región reduce la lista a los pedidos que forman esas cifras. Aquí solo se ven tres ventas del Oeste."
+      "h": "f3516ba32f2e",
+      "t": "Filtra por región para ver qué pedidos componen su total. Al elegir Oeste quedan a la vista solo las tres ventas coincidentes."
     },
     "rev:univer:story:filters.b[3].img[0].alt": {
       "h": "bf00f6ad7262",
@@ -567,6 +567,10 @@
     "rev:univer:note:named-ranges": {
       "h": "a5c61d010d00",
       "t": "En cualquiera de las apps, puedes asignar un nombre a un rango y usarlo en las fórmulas."
+    },
+    "rev:univer:method[5][0]": {
+      "h": "d4654af9e80b",
+      "t": "La nota de funciones de Univer Sheets pasó de una D a una C porque ahora damos medio punto a las funciones que su creador vende en la versión comercial de pago. La versión gratuita no ha cambiado."
     }
   }
 }

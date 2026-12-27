@@ -57,24 +57,24 @@ export const syncthing: AppGuide = {
           ],
         },
         {
-          app: "Folder shared by two copies of Syncthing on one Mac",
+          app: "Folder shared between two copies of Syncthing",
           cells: [
             { status: "verified", text: "Edits and a deletion came across" },
-            "Two edits to a caption and the deletion of a JPEG reached the second copy on one Mac. Separate computers weren’t tested.",
+            "Edits to a caption and a deleted JPEG reached the other copy. Separate computers weren’t tested.",
           ],
         },
         {
           app: "Draft added to a receive-only folder",
           cells: [
             { status: "verified", text: "Stayed off the other copy" },
-            "A receive-only folder can take changes without sending local edits back. **A new draft added on one Mac was still missing from the other copy eleven seconds later on the same Mac.**",
+            "A receive-only folder can take changes without sending local edits back. **A new draft was still missing from the other copy eleven seconds later.**",
           ],
         },
         {
           app: "Recovery of a deleted file",
           cells: [
             { status: "partial", text: "Versioning must be on first" },
-            "Turn on versioning for each folder on the receiving device. It won’t save its own deletions.\n\nSyncthing listed an older copy of the deleted JPEG. **We didn’t try restoring it.**",
+            "Turn on versioning for each folder on the receiving device. It won’t save its own deletions.\n\nSyncthing listed an older copy of the deleted JPEG, but **restoring it wasn’t tried**.",
           ],
         },
       ],

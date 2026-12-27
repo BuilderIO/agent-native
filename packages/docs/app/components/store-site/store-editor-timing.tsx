@@ -28,6 +28,9 @@ const palette = [
 export function timingColor(names: string[], name: string) {
   return name === "Compositor" ? "bg-amber-200" : palette[names.indexOf(name)];
 }
+export function speedWidth(values: number[], value: number) {
+  return value === 0 ? "100%" : (100 * Math.min(...values)) / value + "%";
+}
 type Row = { task: string; values: number[]; image?: string; names?: string[] };
 export function TimingChart({
   names,
@@ -40,11 +43,10 @@ export function TimingChart({
 }) {
   const [expanded, setExpanded] = useState(false);
   const id = useId();
-  const max = Math.max(...rows.flatMap((row) => row.values));
   return (
     <figure className="m-0">
       <figcaption className="mb-3 text-sm text-[var(--b-text-secondary)]">
-        {showAll ? "Median time · Longer bars are faster" : article.median}
+        {article.median}
       </figcaption>
       <div id={id}>
         {rows.map(({ task, values, image, names: editors = names }, index) => (
@@ -115,10 +117,7 @@ export function TimingChart({
                           timingColor(names, measurement(editors[i], task))
                         }
                         style={{
-                          width:
-                            (showAll
-                              ? (100 * Math.min(...values)) / value
-                              : (100 * value) / max) + "%",
+                          width: speedWidth(values, value),
                         }}
                       />
                     </div>
@@ -487,7 +486,7 @@ export function DesignSamples({ app }: { app?: string }) {
 
 // Editorial content for the English comparison edition.
 const article = {
-  median: "Median time · Lower is faster",
+  median: "Median time · Longer bars are faster",
   performance: "Performance comparison",
   setup: "Test setup, code and results",
   openLarge: "Open a 50 MiB text file",

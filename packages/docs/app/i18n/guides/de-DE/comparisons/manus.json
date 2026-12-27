@@ -181,12 +181,12 @@
       "t": "OpenClaw ist ein Open-Source-Assistent, den Sie selbst betreiben, **entwickelt für kleine, regelmäßig anfallende Aufgaben und Ihre eigenen bearbeitbaren Speicherdateien**."
     },
     "alt:manus:app:openclaw.slides[0].alt": {
-      "h": "a14abee8aca8",
-      "t": "OpenClaw mit einem Chat über überfällige Rechnungen links und einem Dashboard mit Diagramm und Kundenliste rechts"
+      "h": "52395d45a112",
+      "t": "OpenClaw-Automatisierung für wöchentliche Teleskopnachrichten, aktiv mit einem Zeitplan montags morgens an einen Chat, noch ohne Aktivität"
     },
     "alt:manus:app:openclaw.slides[1].alt": {
-      "h": "90cd7585fb80",
-      "t": "OpenClaw-Chat mit einer Tabelle zum Vergleich der Kosten für Victoria und Vancouver und einem späteren Hinweis auf gesunkene Preise"
+      "h": "a14abee8aca8",
+      "t": "OpenClaw mit einem Chat über überfällige Rechnungen links und einem Dashboard mit Diagramm und Kundenliste rechts"
     },
     "alt:manus:app:openclaw.rev.intro": {
       "h": "c7896c14db36",
@@ -613,12 +613,12 @@
       "t": "Noch nicht testbar"
     },
     "gr:alternatives/manus:OpenClaw:Compatibility.s": {
-      "h": "47af779912ed",
-      "t": "OpenClaw importiert frühere Sitzungen nur von einer anderen OpenClaw-Installation über deren laufendes Gateway. Deshalb konnten wir in dieser Runde nicht testen, ob sich Rezept-Chats übertragen lassen."
+      "h": "eb69c6b95a4d",
+      "t": "OpenClaw 2026.12.21 las in jedem der drei Läufe die Namen, Beschreibungen und Anweisungen in 10 von 10 lokalen Skill-Dateien. Wir haben die Dateien selbst geschrieben, es gibt also keine Note. Wir haben die Skills nicht ausgeführt und keine Chats von Manus übertragen."
     },
     "gr:alternatives/manus:OpenClaw:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "Nicht getestet"
+      "h": "f83d298e6751",
+      "t": "Nicht bewertet"
     },
     "gr:alternatives/manus:OpenClaw:Performance.s": {
       "h": "0c259b1045f5",
@@ -629,12 +629,12 @@
       "t": "Noch nicht testbar"
     },
     "gr:alternatives/manus:Hermes Agent:Compatibility.s": {
-      "h": "1af6adff0803",
-      "t": "Hermes Agent importiert frühere Sitzungen nur aus Claude Code oder Codex. Deshalb konnten wir nicht testen, ob sich Rezept-Chats übertragen lassen."
+      "h": "b822b288833b",
+      "t": "Hermes Agent 0.23.5 las in jedem der drei Läufe die Namen, Beschreibungen und Anweisungen in 10 von 10 lokalen Skill-Dateien. Wir haben die Dateien selbst geschrieben, es gibt also keine Note. Wir haben die Skills nicht ausgeführt und keine Chats von Manus übertragen."
     },
     "gr:alternatives/manus:Hermes Agent:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "Nicht getestet"
+      "h": "f83d298e6751",
+      "t": "Nicht bewertet"
     },
     "gr:alternatives/manus:Hermes Agent:Performance.s": {
       "h": "b99d0ea80cb5",
@@ -667,6 +667,10 @@
     "cmp:manus:fb[1].q[4].source": {
       "h": "e0d9042b83aa",
       "t": "Bluesky, März 2026"
+    },
+    "alt:manus:app:openclaw.slides[2].alt": {
+      "h": "90cd7585fb80",
+      "t": "OpenClaw-Chat mit einer Tabelle zum Vergleich der Kosten für Victoria und Vancouver und einem späteren Hinweis auf gesunkene Preise"
     }
   }
 }

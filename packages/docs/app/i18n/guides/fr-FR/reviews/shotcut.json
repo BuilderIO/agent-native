@@ -73,8 +73,8 @@
       "t": "**Vos projets Premiere Pro ne s’ouvriront pas.** Nous n’avons pas non plus trouvé de moyen d’importer une timeline modifiable depuis Premiere. Terminez le travail commencé dans Premiere avant de changer de logiciel."
     },
     "rev:shotcut:v.bad[1]": {
-      "h": "0b54754b98c7",
-      "t": "**Fermez votre projet avant de quitter l’application.** Shotcut a planté chaque fois que nous avons quitté l’application avec un projet ouvert, même si notre travail était enregistré, et n’a jamais planté quand nous fermions d’abord le projet. Les avis des autres sont partagés, des blocages fréquents à une stabilité parfaite : enregistrez souvent."
+      "h": "b05f193de06f",
+      "t": "**Fermez votre projet avant de quitter.** Shotcut a planté à chaque fois que nous quittions avec un projet ouvert, même si notre travail enregistré était intact. D'autres personnes signalent tout, de gels fréquents à aucun problème, alors enregistrez souvent."
     },
     "rev:shotcut:v.bad[2]": {
       "h": "2b4b56e0d496",
@@ -85,12 +85,12 @@
       "t": "Un film de voyage ouvert dans Shotcut, avec un filtre de contraste à gauche, un fjord enneigé intitulé Arctic Norway dans l’aperçu, et des titres, des séquences et de la musique sur la timeline"
     },
     "rev:shotcut:slides[0].alt": {
-      "h": "63db6670c378",
-      "t": "Un film de voyage ouvert dans Shotcut, avec un filtre de contraste à gauche, un fjord enneigé avec le titre Arctic Norway dans l'aperçu, et les titres, séquences et musique sur la timeline"
-    },
-    "rev:shotcut:slides[1].alt": {
       "h": "97c5723802de",
       "t": "Shotcut avec ses outils de couleur à côté d'une cascade gelée"
+    },
+    "rev:shotcut:slides[1].alt": {
+      "h": "63db6670c378",
+      "t": "Un film de voyage ouvert dans Shotcut, avec un filtre de contraste à gauche, un fjord enneigé intitulé Arctic Norway dans l’aperçu, et des titres, des séquences et de la musique sur la timeline"
     },
     "rev:shotcut:slides[2].alt": {
       "h": "e263fb3247cb",
@@ -101,8 +101,8 @@
       "t": "Premiere Pro est la référence pour son propre format : nous ne l’avons donc pas testé séparément. Il obtient la note maximale dans la catégorie Global."
     },
     "rev:shotcut:method[1][0]": {
-      "h": "526d41ea926a",
-      "t": "Nous avons ouvert trois projets terminés dans la fenêtre de Shotcut sur un Mac et parcouru ses menus, ses outils et ses filtres. Nous n’avons pas monté un film complet à la main avec ce logiciel. Nous avons essayé les sept fichiers dans Shotcut 26.11.15 sous Linux, puis de nouveau le fichier Final Cut Pro 7 XML sous Windows. La commande Open File refuse ce dernier, car "
+      "h": "4ca5efd418ee",
+      "t": "Nous avons ouvert trois projets terminés dans la fenêtre de Shotcut sur un Mac et parcouru ses menus, outils et filtres. Nous n'y avons pas monté un film entier à la main. Nous avons essayé trois projets Premiere publics et un fichier dans chacun des quatre autres formats dans Shotcut 26.11.15 sous Linux, et le XML Final Cut Pro 7 à nouveau sous Windows. Ouvrir un fichier le rejette, car "
     },
     "rev:shotcut:method[1][1]": {
       "h": "641fff4fb3e5",
@@ -197,16 +197,16 @@
       "t": "Non pris en charge sous Linux"
     },
     "rev:shotcut:compat.table.row[0].c[1]": {
-      "h": "f7a47e772ed4",
-      "t": "Shotcut ne permet pas de les importer, et aucun des projets d’exemple publics que nous avons essayés ne s’est ouvert."
+      "h": "e10366f1afff",
+      "t": "Shotcut ne peut pas les importer. Terminez les projets commencés avant de déménager."
     },
     "rev:shotcut:compat.table.row[1].c[0]": {
       "h": "e348a0880736",
       "t": "Aucun ne s’est ouvert comme montage"
     },
     "rev:shotcut:compat.table.row[1].c[1]": {
-      "h": "7d174ee91a41",
-      "t": "Quand nous en avons essayé un de chaque, Shotcut n’en a ouvert aucun sous forme de montage. L’importation EDL et OpenTimelineIO est prévue. Pour l’instant, **prévoyez de n’apporter que vos séquences et vos vidéos terminées**."
+      "h": "6775c13f553c",
+      "t": "Vos coupes ne passeront pas. L'import EDL et OpenTimelineIO est prévu. Pour l'instant, **prévoyez de n'emporter que vos rushes et vos vidéos terminées**."
     },
     "rev:shotcut:compat.table.row[2].c[0]": {
       "h": "9f47a18ae11e",
@@ -397,8 +397,8 @@
       "t": ", laissez Shotcut analyser le clip, puis chargez ce mouvement dans un filtre de texte."
     },
     "rev:shotcut:story:tracking.b[1].t[0]": {
-      "h": "792f26dd7f7c",
-      "t": "Vous n’effectuez le suivi qu’une fois : le même mouvement peut aussi guider un masque ou une image que vous avez placée par-dessus. Nous avons suivi un plan, mais n’avons pas essayé d’y associer du texte."
+      "h": "f81f9152c5f2",
+      "t": "Vous ne pistez qu'une fois : le même mouvement peut aussi guider un masque ou une image placée par-dessus. Nous n'avons pas essayé d'attacher du texte."
     },
     "rev:shotcut:story:tracking.b[2].img[0].alt": {
       "h": "cd38245cf916",
@@ -652,18 +652,6 @@
       "h": "0d676b1c21f4",
       "t": "un projet vertical, avec un plan large agrandi pour le remplir"
     },
-    "rev:shotcut:slides[0].credit[0]": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
-    },
-    "rev:shotcut:slides[0].credit[1]": {
-      "h": "ccb21f20e016",
-      "t": "Kevin MacLeod"
-    },
-    "rev:shotcut:slides[1].credit.text": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
-    },
     "rev:shotcut:slides[2].clip.alt": {
       "h": "e263fb3247cb",
       "t": "Export vertical de quinze secondes dans Shotcut d'un clip fictif de ferry."
@@ -707,6 +695,18 @@
     "hl:shotcut[3].source": {
       "h": "7d4eb243f324",
       "t": "Boutique d'applications Linux, mai 2026"
+    },
+    "rev:shotcut:slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:shotcut:slides[1].credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:shotcut:slides[1].credit[1]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
     }
   }
 }

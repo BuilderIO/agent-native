@@ -169,12 +169,8 @@
       "t": "هل يفيدك إذا كنت تحاسب بالساعة؟"
     },
     "rev:super-productivity:story:track-time.b[0].t[0]": {
-      "h": "293e3eec09a2",
-      "t": "**نعم، هنا يتفوّق على Todoist.** المؤقّت مدمج، لذا تبقى المهمة والساعات في مكان واحد."
-    },
-    "rev:super-productivity:story:track-time.b[1].t[0]": {
-      "h": "db2d559b21cb",
-      "t": "في Todoist، ستحتاج إلى إضافة إضافة المتصفح Toggl Track وإنشاء حساب لها، وهي تعمل في تطبيق Todoist على الويب فقط."
+      "h": "f61bab4e4d68",
+      "t": "**نعم، وهنا يتفوق على Todoist.** المؤقت مدمج فيه، لذا تبقى المهمة والساعات في مكان واحد. في تطبيق الويب، أظهرت مهمة الاختبار 1m مقضاة مقابل تقدير 30m، بينما عرضت عبارة Working today أيضًا 1m."
     },
     "rev:super-productivity:story:use-on-a-phone.heading": {
       "h": "0513e6033d1a",
@@ -441,8 +437,8 @@
       "t": "يمنح كل تطبيق المهمة مستوى أولوية. لدى Todoist أربعة مستويات، بينما تتوفر في Super Productivity مستويات High وMedium وLow."
     },
     "rev:super-productivity:perf": {
-      "h": "d2a9df8ac372",
-      "t": "**فتح Super Productivity المشروع في 1.2 ثانية، مقارنة بـ 2.8 ثانية لـ Vikunja.** استغرقت إعادة التحميل حوالي 2 ثانية في Super Productivity و2.8 ثانية في Vikunja. وبمجرد فتح المشروع، استغرقت عمليات البحث الثماني حوالي 1.8 ثانية إجمالًا في كلا التطبيقين. يحدد Todoist كل مشروع بـ 300 مهمة مفتوحة، لذلك لم نتمكن من تضمينه."
+      "h": "5ee0cabc9493",
+      "t": "**يفتح Super Productivity مشروعًا كبيرًا ويعيد تحميله أسرع بشكل ملحوظ من Vikunja.** وبعد فتح المشروع، يبدو البحث سريعًا بالتساوي في كليهما؛ يحد Todoist المشاريع بـ300 مهمة مفتوحة، لذا ليس في هذه التوقيتات."
     },
     "orig:todoist:perf.summary": {
       "h": "d2a9df8ac372",
@@ -495,6 +491,18 @@
     "hl:super-productivity[3].source": {
       "h": "f8d8d3ab1734",
       "t": "متجر تطبيقات Linux، 2026"
+    },
+    "rev:super-productivity:story:track-time.b[2].t[0]": {
+      "h": "db2d559b21cb",
+      "t": "في Todoist، ستحتاج إلى إضافة إضافة المتصفح Toggl Track وإنشاء حساب لها، وهي تعمل في تطبيق Todoist على الويب فقط."
+    },
+    "rev:super-productivity:story:track-time.b[1].img[0].alt": {
+      "h": "1363c0a1559b",
+      "t": "شاشة Today في Super Productivity ضمن تطبيق الويب: المؤقت يعمل على مهمة Sketch the garden layout، ويعرض 1m مقضاة مقابل تقديرها 30m، وتظهر Working today بقيمة 1m في الترويسة"
+    },
+    "rev:super-productivity:story:track-time.credit[0]": {
+      "h": "702cd22f85b1",
+      "t": "تطبيق ويب Super Productivity 20.4.0WB على Linux، 27 ديسمبر 2026. قص أصلي لأعلى شاشة Today. أدى فتح Settings دون اتصال إلى خطأ NG0750 أسفل القص، لذا لا يظهر Focus mode وSchedule."
     }
   }
 }

@@ -67,7 +67,7 @@ export const musescore: AppGuide = {
           app: "MusicXML opened in MuseScore Studio",
           cells: [
             { status: "partial", text: "8 of 12 scores matched" },
-            "One lost a few words, and **three opened only when we ignored warnings**, with some note lengths changed. Compare the notes and lyrics with the original before rehearsal.",
+            "Some imported scores can lose lyrics or **require ignoring score warnings**, which can alter note lengths. Compare notes and lyrics against the original before rehearsal.",
           ],
         },
         {
@@ -115,13 +115,13 @@ export const musescore: AppGuide = {
   ],
   original: "sibelius",
   performance:
-    "**MuseScore Studio keeps up with you as you edit.** It opened a 240-measure score in about a second, and changed the key of the whole piece in about a third of a second.\n\nThe chart shows it beside LilyPond, a free program where you type the music as text. LilyPond works out every page again after a change, so the new key took more than ten seconds to appear.\n\nShorter pieces may be quicker, but we didn’t time one. We didn’t time Sibelius.",
+    "**MuseScore Studio keeps up with you as you edit.** Opening and transposing a long score both feel nearly instant.\n\nIn the chart below, LilyPond (a free text-based engraver) recalculates every page after each change, causing a noticeable pause on a long score. Shorter pieces may feel quicker, though we didn’t time one, and we didn’t time Sibelius.",
   stories: [
     {
       kind: "images",
       id: "opening-an-imported-score",
       heading: "Can MuseScore Studio open scores from other apps?",
-      body: "**Yes, through MusicXML, but proofread the result.** Slurs and dynamics came across in the Beethoven quartet we imported, but the word “sempre” landed on top of “pp”.\n\nThat score was made in an earlier version of MuseScore, so a Sibelius export may bring different problems.\n\n**Check the markings in each player’s part at full size before printing.**",
+      body: "**Yes, through MusicXML, but proofread the result.** In the Beethoven quartet below, slurs and dynamics came across, while “sempre” landed on top of “pp”.\n\nThat score came from an earlier version of MuseScore, so a Sibelius export may behave differently. Each player still gets their own linked part tab, as in the cello part below; **check markings in each part at full size before printing.**",
       images: [
         {
           label: "MuseScore Studio, page one",
@@ -132,6 +132,13 @@ export const musescore: AppGuide = {
           label: "MuseScore Studio, close up",
           src: "/store-preview/guides/musescore/overlap-musescore.webp",
           alt: "Overlapping sempre and pp markings in MuseScore Studio",
+        },
+        {
+          label: "MuseScore Studio, cello part",
+          src: "/store-preview/guides/sibelius-alternatives/musescore-parts.webp",
+          alt: "The cello part of the Grosse Fuge in MuseScore Studio, with a tab for each of the four players",
+          width: 3456,
+          height: 2168,
         },
       ],
     },

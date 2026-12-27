@@ -696,6 +696,15 @@ const deDE = {
       },
     },
     listing: {
+      meetily: {
+        overview:
+          "Meetily Community erfordert einen Apple silicon Mac. Wenn Sie auf Get klicken, fragt Desktop vor dem Download der App (48.1 MB) von Zackriya Solutions und fünf Modelldateien (3.41 GB insgesamt) von Hugging Face. Parakeet transkribiert Aufnahmen und Qwen erstellt Zusammenfassungen auf Ihrem Mac.\n\nFür eine Aufnahme in Downloads oder auf dem Desktop öffne zuerst Meetily. Wähle in Agent-Native “Copy recording to Meetily” aus und importiere dann die Kopie in Meetily.\n\nPrüfen Sie Namen und Fristen anhand des Transkripts, bevor Sie Ihre Notizen teilen. Die Bilder zeigen die Linux-Edition.",
+        features: {
+          "0": "Besprechungsaufnahmen transkribieren",
+          "1": "Im Transkript suchen",
+          "2": "Einen Anruf lokal zusammenfassen",
+        },
+      },
       hex: {
         overview:
           "Diktiere eine Nachricht oder einen Entwurf auf einem Apple silicon Mac mit macOS 15 oder neuer.\n\nAuf unserem Mac hat Hex beim ersten Öffnen automatisch etwa 733 MB Sprachmodelldateien heruntergeladen. Die 49.8 MB große App ist separat. Sobald die Modelle bereit sind, kannst du offline diktieren.\n\nDie Demo zeigt Hex unter Linux.",
@@ -1354,6 +1363,8 @@ const deDE = {
     scrollMod: "Scrollleisten leichter greifen.",
     craftTagline: "Open-Source-Alternative zu {{product}}",
     summaries: {
+      meetily:
+        "Verwandeln Sie eine Besprechungsaufnahme in ein Transkript und eine Zusammenfassung.",
       hex: "Sprache offline mit Hex in Text umwandeln.",
       opendesign: "Hefte Feedback an einzelne Teile eines Prototyps.",
       pireel:
@@ -4561,7 +4572,7 @@ const deDE = {
     levelFullSource: "Voller Quellcode",
     levelExtensions: "Erweiterungen",
     levelSettings: "Einstellungen",
-    noImport: "Nur Öffnen · Kein Import möglich",
+    noImport: "Nur geöffnet · kein Import",
     overallBreakdown: "So setzt sich die Gesamtnote von {{app}} zusammen",
     scoreBreakdown:
       "So setzt sich der aktuelle Punktestand von {{app}} zusammen",
@@ -4574,7 +4585,7 @@ const deDE = {
     doesNotApply: "Entfällt",
     reference: "Referenz-App",
     referenceNote:
-      "Referenz-App (—): Ihre 100 Punkte bei Kompatibilität zählen in „Gesamt“ mit. Sie sind aber kein Testergebnis und zählen nicht zum getesteten Anteil in Prozent.",
+      "Die Original-App ist der Maßstab für die Kompatibilität und erhält dafür die volle Punktzahl in der Gesamtnote. Da wir die Kompatibilität nicht gesondert getestet haben, zählt sie nicht zum getesteten Anteil.",
     borderline: "Grenzfall",
     borderlineNote:
       "{{column}} ({{app}}): Diese Bewertung ist ein Grenzfall. Mit einer ausgelassenen Runde liegt der Wert zwischen {{low}} und {{high}}.",

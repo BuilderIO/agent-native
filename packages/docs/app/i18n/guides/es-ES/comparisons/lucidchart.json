@@ -397,8 +397,8 @@
       "t": "**Los esquemas grandes se ven recargados.** Los usuarios dicen que cuesta recorrer muchas tablas y que la barra lateral izquierda se llena demasiado."
     },
     "alt:lucidchart:app:drawdb.rev.bad[2]": {
-      "h": "be8d58e6c78e",
-      "t": "**Comprueba que no falten vistas después de importar.** drawDB importó las dos tablas de nuestro archivo PostgreSQL, pero omitió la vista sin avisar. Un usuario de SQLite también informó de que faltaban vistas."
+      "h": "2e58a4406f59",
+      "t": "**Comprueba si faltan vistas tras la importación.** drawDB puede importar las tablas y dejar fuera la vista sin avisar. Un usuario de SQLite informó de lo mismo."
     },
     "alt:lucidchart:app:drawdb.rev.q[0].text": {
       "h": "e16782555c1c",
@@ -597,8 +597,8 @@
       "t": "Lee archivos SQL"
     },
     "alt:lucidchart:compat.table.row[2].c[2]": {
-      "h": "478385f6bc91",
-      "t": "La **exportación SQL de Lucidchart omite las relaciones**, así que conserve el diagrama para volver a conectar las tablas. Abrimos 5 de los 10 archivos SQL de bases de datos de ejemplo publicados y elegimos el tipo de base de datos correspondiente a cada archivo (solo para abrirlos). Los otros cinco dieron un error de sintaxis, a menudo en instrucciones posteriores a CREATE TABLE. No probamos ninguna exportación SQL creada con Lucidchart. Compruebe también si faltan vistas. Tras la importación, se omitió la vista de un archivo PostgreSQL."
+      "h": "19f55dde8d98",
+      "t": "La **exportación SQL de Lucidchart omite las relaciones**, así que conserva el diagrama para volver a conectar las tablas. Aquí abrimos 5 de 10 archivos SQL publicados de bases de datos de ejemplo (solo apertura). Los otros cinco se detuvieron con un error de sintaxis, a menudo en instrucciones más allá de CREATE TABLE. No se probó ninguna exportación SQL creada por Lucidchart. Comprueba también si faltan vistas. La vista de un archivo PostgreSQL quedó fuera tras la importación."
     },
     "alt:lucidchart:compat.table.row[3].c[0]": {
       "h": "b92c45a7f145",
@@ -1001,8 +1001,8 @@
       "t": "No probado"
     },
     "gr:alternatives/lucidchart:Mermaid Live Editor:Development.s": {
-      "h": "4fd1573def43",
-      "t": "Confirmamos cambios en Mermaid Live Editor en siete meses. No pudimos verificar actualizaciones del editor en los otros cinco."
+      "h": "ad49c514926b",
+      "t": "Confirmamos actualizaciones de Mermaid Live Editor en siete meses. No pudimos saber si los cambios de enero a marzo llegaron a los usuarios."
     },
     "gr:alternatives/lucidchart:Mermaid Live Editor:Development.st": {
       "h": "5f1009f86533",
@@ -1031,6 +1031,26 @@
     "cmp:lucidchart:speed[drawDB]": {
       "h": "89f102a4bbb4",
       "t": "drawDB obtuvo su calificación de velocidad en nuestra prueba con ChartDB. Lucidchart no participó en esa prueba. Ambas calificaciones de velocidad están muy ajustadas, y cambiamos una regla después de la prueba. Al principio deteníamos el cronómetro cuando el diagrama ya estaba y la página respondía por primera vez. Después vimos que la página de drawDB deja de responder de nuevo tras una importación, durante unos 22 segundos. Comprobamos que esto también ocurre sin nuestra grabación. Ahora el cronómetro se detiene solo cuando no sigue ningún bloqueo largo en los dos segundos siguientes, en ambas aplicaciones y en las tres tareas. Un modelo de IA que no conocía ninguna de las dos aplicaciones ni los tiempos recomendó esa regla. Con la primera regla, drawDB obtendría una A y ChartDB una D. Si esperáramos solo un segundo ante otro bloqueo, drawDB obtendría una A y ChartDB una C."
+    },
+    "cmp:lucidchart:add[0].scope": {
+      "h": "8415a66a196a",
+      "t": "Tiempos medianos de cuatro tareas, tres rondas cada una en Graphviz Online y Mermaid Live Editor · Linux · 27 de diciembre de 2026"
+    },
+    "cmp:lucidchart:add[0].summary": {
+      "h": "b20b43994996",
+      "t": "Mermaid Live Editor fue más rápido al abrir, editar y reemplazar un diagrama de flujo grande. Abrir el grafo de 300 nodos tardó unos 0,68 segundos en Mermaid Live Editor y 1,93 segundos en Graphviz Online. Cambiar una etiqueta tardó unos 0,47 segundos frente a 3,21 segundos, y reemplazar todo el texto tardó unos 0,18 segundos frente a 4,47 segundos. Exportar un PNG de 1216 píxeles de ancho tardó unos 0,31 segundos en ambos."
+    },
+    "cmp:lucidchart:add[0].method": {
+      "h": "12ef4df101c5",
+      "t": "El 27 de diciembre de 2026, cronometramos Graphviz Online y Mermaid Live Editor desde copias locales en el mismo equipo Linux (8 núcleos, 30 GB de memoria), sin conexión en Chromium 156, sin iniciar sesión, con un perfil nuevo y vacío para cada turno de app. Creamos un diagrama de flujo con 300 nodos y 450 conexiones y lo escribimos tanto en DOT como en Mermaid. Abrir cronometró la navegación hasta que todo el dibujo estuvo en pantalla. Cambiar una etiqueta cronometró la edición con teclado del nombre de un nodo hasta que apareció el dibujo nuevo. Reemplazar cronometró pegar un segundo grafo del mismo tamaño hasta que se dibujó. Exportar cronometró el clic de descarga hasta que el archivo PNG estuvo completo, con 1216 píxeles de ancho en ambos editores. Comprobamos los 300 nodos, las 450 conexiones y las etiquetas después de cada tarea. Cada editor recibe una décima de segundo por tarea sin penalización, y una tarea solo cuenta si al menos un editor necesitó un segundo o más. Exportar tardó menos de un segundo en ambos, así que no cuenta para la nota. Alternamos qué editor iba primero durante tres rondas. Los diseños se ven distintos en cada editor. Graphviz Online dibujó el grafo como una sola columna alta, así que la imagen completa cuesta leerla de un vistazo. Estas notas comparan solo estos dos editores en Linux. No abarcan las páginas alojadas, Excalidraw, draw.io ni tldraw, y no se combinan con esas pruebas."
+    },
+    "cmp:lucidchart:add[0].gn[Graphviz Online]": {
+      "h": "5017ddac59b2",
+      "t": "Esta nota procede de una prueba independiente en Linux contra el otro editor únicamente. No se combina con draw.io, Excalidraw ni tldraw."
+    },
+    "cmp:lucidchart:add[0].gn[Mermaid Live Editor]": {
+      "h": "5017ddac59b2",
+      "t": "Esta nota procede de una prueba independiente en Linux contra el otro editor únicamente. No se combina con draw.io, Excalidraw ni tldraw."
     }
   }
 }

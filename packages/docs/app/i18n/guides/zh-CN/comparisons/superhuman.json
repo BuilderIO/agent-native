@@ -81,8 +81,8 @@
       "t": "Superhuman 网站"
     },
     "alt:superhuman:app:thunderbird.intro": {
-      "h": "961811936345",
-      "t": "Thunderbird 是 Mozilla 推出的一款免费桌面邮件应用，**支持 Gmail 和 Microsoft 365，并可离线保存副本**。"
+      "h": "12ef13b151f9",
+      "t": "Thunderbird 是 Mozilla 出品的一款免费桌面邮件应用，**兼容 Gmail 和 Microsoft 365，并可离线保留副本**。在片段中，Order 已经在 Quick Filter 中，并选中了 24 封虚构邮件，Tag 1 Important 可以手动把选中行变成红色。Remove All Tags 随后会清除选区上的所有标签，这只是整理邮件的辅助功能，不是自动规则。"
     },
     "alt:superhuman:app:thunderbird.slides[0].alt": {
       "h": "1e0045b3a19c",
@@ -561,8 +561,16 @@
       "t": "Superhuman 社区讨论帖"
     },
     "cmp:superhuman:speed[Thunderbird]": {
-      "h": "a5953d12c308",
-      "t": "Thunderbird 的速度评级来自我们与 MailCraft 的测试。Superhuman 没有参与该测试。我们仅在 Linux 上对 MailCraft 和 Thunderbird 进行了对比计时，本地文件夹中有 100,000 封虚构的邮件。我们计时的是 MailCraft 的桌面应用，而不是通过 Get 安装的网页版。Thunderbird 的搜索使用其 Quick Filter。如果只计时到结果首次出现为止，Thunderbird 仍会得到 D。"
+      "h": "23adb68890fe",
+      "t": "Thunderbird 的速度评级来自我们与 MailCraft 的测试。Superhuman 未参加那项测试。在 Linux 上的本地文件夹中计时，其中有100,000封虚构的邮件；Outlook 未计时。计时针对的是 MailCraft 的桌面应用，而不是浏览器版或 Mac 版。Thunderbird 的搜索用的是其“快速筛选”（Quick Filter）。即使只计算到首次结果出现，Thunderbird 的评级仍然是 D。"
+    },
+    "alt:superhuman:app:thunderbird.rev.clip.alt": {
+      "h": "95b97ee8b730",
+      "t": "Thunderbird 中有一个虚构的 Orders 文件夹。Order 已经在 Quick Filter 中，并选中了 24 封邮件。Tag 1 Important 把选中行变成红色，随后 Remove All Tags 会清除选区上的所有标签，并恢复蓝色行。"
+    },
+    "alt:superhuman:cred[1].text": {
+      "h": "661dff04b06f",
+      "t": "Thunderbird 片段：这是我们录制的一个虚构 Orders 文件夹，没有真实邮件。"
     }
   }
 }

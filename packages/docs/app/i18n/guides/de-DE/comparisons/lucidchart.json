@@ -397,8 +397,8 @@
       "t": "**Große Schemata werden schnell unübersichtlich.** Nutzer berichten, dass sich viele Tabellen nur schwer navigieren lassen und die linke Seitenleiste unübersichtlich wird."
     },
     "alt:lucidchart:app:drawdb.rev.bad[2]": {
-      "h": "be8d58e6c78e",
-      "t": "**Prüfen Sie nach dem Import, ob Ansichten fehlen.** drawDB importierte beide Tabellen aus unserer PostgreSQL-Datei, ließ die Ansicht jedoch ohne Hinweis aus. Auch ein SQLite-Nutzer berichtete von fehlenden Ansichten."
+      "h": "2e58a4406f59",
+      "t": "**Prüfen Sie nach dem Import auf fehlende Views.** drawDB kann die Tabellen importieren und die View ohne Warnung auslassen. Ein SQLite-Nutzer meldete dasselbe."
     },
     "alt:lucidchart:app:drawdb.rev.q[0].text": {
       "h": "e16782555c1c",
@@ -597,8 +597,8 @@
       "t": "Liest SQL-Dateien"
     },
     "alt:lucidchart:compat.table.row[2].c[2]": {
-      "h": "478385f6bc91",
-      "t": "Beim **SQL-Export aus Lucidchart fehlen Beziehungen**, bewahren Sie daher das Diagramm auf, um die Tabellen wieder zu verknüpfen. Wir konnten hier 5 von 10 veröffentlichten SQL-Beispieldatenbankdateien öffnen und haben jeweils den passenden Datenbanktyp ausgewählt (nur Öffnen). Bei den übrigen fünf trat ein Syntaxfehler auf, häufig bei Anweisungen nach CREATE TABLE. Es wurde kein SQL-Export aus Lucidchart getestet. Prüfen Sie auch, ob Ansichten fehlen. Eine Ansicht aus einer PostgreSQL-Datei fehlte nach dem Import."
+      "h": "19f55dde8d98",
+      "t": "Der **SQL-Export von Lucidchart lässt Beziehungen aus**, behalten Sie also das Diagramm, um Tabellen wieder zu verbinden. Wir öffneten hier 5 von 10 veröffentlichten SQL-Dateien mit Beispieldatenbanken (nur Öffnen). Die anderen fünf blieben mit einem Syntaxfehler stehen, oft bei Anweisungen über CREATE TABLE hinaus. Kein von Lucidchart erstellter SQL-Export wurde getestet. Prüfen Sie auch auf fehlende Views. Die View einer PostgreSQL-Datei wurde nach dem Import ausgelassen."
     },
     "alt:lucidchart:compat.table.row[3].c[0]": {
       "h": "b92c45a7f145",
@@ -1001,8 +1001,8 @@
       "t": "Nicht getestet"
     },
     "gr:alternatives/lucidchart:Mermaid Live Editor:Development.s": {
-      "h": "4fd1573def43",
-      "t": "Wir haben Änderungen an Mermaid Live Editor in sieben Monaten bestätigt. Aktualisierungen des Editors selbst konnten wir in den anderen fünf nicht verifizieren."
+      "h": "ad49c514926b",
+      "t": "Wir haben Updates für Mermaid Live Editor in sieben Monaten bestätigt. Wir konnten nicht feststellen, ob die Änderungen von Januar bis März die Nutzer erreicht haben."
     },
     "gr:alternatives/lucidchart:Mermaid Live Editor:Development.st": {
       "h": "5f1009f86533",
@@ -1031,6 +1031,26 @@
     "cmp:lucidchart:speed[drawDB]": {
       "h": "89f102a4bbb4",
       "t": "drawDB erhielt seine Geschwindigkeitsnote in unserem Test mit ChartDB. Lucidchart war in diesem Test nicht dabei. Beide Geschwindigkeitsnoten sind knappe Entscheidungen, und wir haben nach dem Test eine Regel geändert. Zunächst stoppten wir die Uhr, wenn das Diagramm vorhanden war und die Seite zum ersten Mal reagierte. Dann sahen wir, dass die Seite von drawDB nach einem Import für etwa 22 Sekunden erneut nicht mehr reagiert. Wir haben geprüft, dass dies auch ohne unsere Aufzeichnung geschieht. Jetzt stoppt die Uhr nur, wenn innerhalb von zwei Sekunden keine längere Einfrierung folgt, und zwar für beide Apps und alle drei Aufgaben. Ein KI-Modell, das weder die Apps noch die Zeiten kannte, empfahl diese Regel. Nach der ersten Regel würde drawDB ein A und ChartDB ein D erhalten. Wenn wir nur eine Sekunde auf eine weitere Einfrierung gewartet hätten, würde drawDB ein A und ChartDB ein C erhalten."
+    },
+    "cmp:lucidchart:add[0].scope": {
+      "h": "8415a66a196a",
+      "t": "Medianzeiten für vier Aufgaben, jeweils drei Durchläufe in Graphviz Online und Mermaid Live Editor · Linux · 27. Dezember 2026"
+    },
+    "cmp:lucidchart:add[0].summary": {
+      "h": "b20b43994996",
+      "t": "Der Mermaid Live Editor war beim Öffnen, Bearbeiten und Ersetzen eines großen Flussdiagramms schneller. Das Öffnen des Diagramms mit 300 Knoten dauerte im Mermaid Live Editor etwa 0,68 Sekunden und in Graphviz Online 1,93 Sekunden. Das Ändern einer Bezeichnung dauerte etwa 0,47 Sekunden gegenüber 3,21 Sekunden, und das Ersetzen des gesamten Textes dauerte etwa 0,18 Sekunden gegenüber 4,47 Sekunden. Der Export eines 1.216 Pixel breiten PNG dauerte in beiden Editoren etwa 0,31 Sekunden."
+    },
+    "cmp:lucidchart:add[0].method": {
+      "h": "12ef4df101c5",
+      "t": "Am 27. Dezember 2026 haben wir Graphviz Online und den Mermaid Live Editor von lokalen Kopien auf einem Linux-Computer (8 Kerne, 30 GB Arbeitsspeicher) gemessen, offline in Chromium 156, ohne Anmeldung und mit einem neuen leeren Profil für jeden Durchlauf einer App. Wir haben ein Flussdiagramm mit 300 Knoten und 450 Verbindungen erstellt und es sowohl als DOT-Text als auch als Mermaid-Text geschrieben. Beim Öffnen haben wir die Navigation gemessen, bis die gesamte Zeichnung auf dem Bildschirm zu sehen war. Beim Ändern einer Bezeichnung haben wir die Bearbeitung des Namens eines Knotens per Tastatur gemessen, bis die neue Zeichnung erschien. Beim Ersetzen haben wir das Einfügen eines zweiten Diagramms gleicher Größe gemessen, bis es gezeichnet war. Beim Export haben wir vom Klick auf den Download gemessen, bis die PNG-Datei vollständig war, in beiden Editoren bei einer Breite von 1.216 Pixeln. Nach jeder Aufgabe haben wir alle 300 Knoten, 450 Verbindungen und Bezeichnungen überprüft. Für jede Aufgabe erhält eine App ohne Abzug eine Zehntelsekunde, und eine Aufgabe zählt nur, wenn mindestens eine App eine Sekunde oder länger benötigte. Der Export dauerte in beiden Editoren unter einer Sekunde und zählt daher nicht für die Bewertung. Über drei Durchläufe haben wir abwechselnd den jeweils anderen Editor zuerst ausgeführt. Die Layouts sehen in jedem Editor anders aus. Graphviz Online zeichnete das Diagramm als eine hohe Spalte, sodass das Gesamtbild auf einen Blick schwer zu lesen ist. Diese Bewertungen vergleichen nur diese beiden Editoren unter Linux. Sie umfassen nicht die gehosteten Seiten, Excalidraw, draw.io oder tldraw und werden nicht mit diesen Tests zusammengefasst."
+    },
+    "cmp:lucidchart:add[0].gn[Graphviz Online]": {
+      "h": "5017ddac59b2",
+      "t": "Diese Bewertung stammt aus einem separaten Linux-Test nur gegen den anderen Editor. Sie wird nicht mit draw.io, Excalidraw oder tldraw zusammengefasst."
+    },
+    "cmp:lucidchart:add[0].gn[Mermaid Live Editor]": {
+      "h": "5017ddac59b2",
+      "t": "Diese Bewertung stammt aus einem separaten Linux-Test nur gegen den anderen Editor. Sie wird nicht mit draw.io, Excalidraw oder tldraw zusammengefasst."
     }
   }
 }

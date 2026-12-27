@@ -169,12 +169,8 @@
       "t": "É útil para quem cobra por hora?"
     },
     "rev:super-productivity:story:track-time.b[0].t[0]": {
-      "h": "293e3eec09a2",
-      "t": "**Sim, é aí que ele leva vantagem sobre o Todoist.** O cronômetro já vem integrado, então tarefas e horas ficam no mesmo lugar."
-    },
-    "rev:super-productivity:story:track-time.b[1].t[0]": {
-      "h": "db2d559b21cb",
-      "t": "No Todoist, você precisaria adicionar a extensão de navegador Toggl Track e criar uma conta. Ela funciona apenas no aplicativo web do Todoist."
+      "h": "f61bab4e4d68",
+      "t": "**Sim, é aí que ele leva vantagem sobre o Todoist.** O cronômetro já vem integrado, então a tarefa e as horas ficam no mesmo lugar. No app web, nossa tarefa de teste mostrou 1m gasto diante de uma estimativa de 30m, enquanto Working today também marcava 1m."
     },
     "rev:super-productivity:story:use-on-a-phone.heading": {
       "h": "0513e6033d1a",
@@ -441,8 +437,8 @@
       "t": "Cada app atribui um nível de prioridade às tarefas. O Todoist tem quatro níveis, e o Super Productivity tem Alta, Média e Baixa."
     },
     "rev:super-productivity:perf": {
-      "h": "d2a9df8ac372",
-      "t": "**O Super Productivity abriu o projeto em 1,2 segundo, em comparação com 2,8 no Vikunja.** Recarregar levou cerca de 2 segundos no Super Productivity e 2,8 no Vikunja. Depois que o projeto foi aberto, as oito buscas levaram cerca de 1,8 segundo no total em qualquer um dos aplicativos. O Todoist limita cada projeto a 300 tarefas abertas, então não pudemos incluí-lo."
+      "h": "5ee0cabc9493",
+      "t": "**O Super Productivity abre e recarrega um projeto grande visivelmente mais rápido que o Vikunja.** Depois que o projeto está aberto, buscar parece igualmente rápido nos dois; o Todoist limita projetos a 300 tarefas abertas, então não está nestes tempos."
     },
     "orig:todoist:perf.summary": {
       "h": "d2a9df8ac372",
@@ -495,6 +491,18 @@
     "hl:super-productivity[3].source": {
       "h": "f8d8d3ab1734",
       "t": "Loja de aplicativos Linux, 2026"
+    },
+    "rev:super-productivity:story:track-time.b[2].t[0]": {
+      "h": "db2d559b21cb",
+      "t": "No Todoist, você precisaria adicionar a extensão de navegador Toggl Track e criar uma conta. Ela funciona apenas no aplicativo web do Todoist."
+    },
+    "rev:super-productivity:story:track-time.b[1].img[0].alt": {
+      "h": "1363c0a1559b",
+      "t": "Tela Today do Super Productivity no app web: o cronômetro está rodando em Sketch the garden layout, mostrando 1m gasto diante da sua estimativa de 30m, e Working today marca 1m no cabeçalho"
+    },
+    "rev:super-productivity:story:track-time.credit[0]": {
+      "h": "702cd22f85b1",
+      "t": "App web do Super Productivity 20.4.0WB no Linux, 27 de dezembro de 2026. Recorte nativo do topo da tela Today. Abrir Settings offline gerou um erro NG0750 abaixo do recorte, por isso Focus mode e Schedule não aparecem."
     }
   }
 }

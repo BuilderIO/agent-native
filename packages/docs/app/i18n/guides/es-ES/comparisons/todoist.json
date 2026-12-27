@@ -101,24 +101,20 @@
       "t": "Super Productivity es una lista de tareas gratuita con **un temporizador para cada tarea y un plan para cada día**."
     },
     "alt:todoist:app:super-productivity.slides[0].alt": {
-      "h": "2e33db863653",
-      "t": "La lista de hoy en Super Productivity con tres tareas inventadas. El puntero marca la primera tarea para que pase a Tareas completadas, y luego la desmarca para que vuelva a Hoy."
-    },
-    "alt:todoist:app:super-productivity.slides[0].clip.alt": {
-      "h": "2e33db863653",
-      "t": "La lista de hoy en Super Productivity con tres tareas inventadas. El puntero marca la primera tarea para que pase a Tareas completadas, y luego la desmarca para que vuelva a Hoy."
+      "h": "1363c0a1559b",
+      "t": "Pantalla Hoy de Super Productivity en la app web: el temporizador está en marcha en la tarea Sketch the garden layout, mostrando 1m empleado frente a su estimación de 30m, y Working today marca 1m en el encabezado"
     },
     "alt:todoist:app:super-productivity.slides[1].alt": {
-      "h": "2efc2f6f80d4",
-      "t": "Tres tareas inventadas en la vista Hoy de Super Productivity. Al abrir el panel de detalles de Draft field report, su prioridad se pone en Alta y luego vuelve a Ninguna y el panel se cierra."
+      "h": "2e33db863653",
+      "t": "La lista de hoy en Super Productivity con tres tareas inventadas. El puntero marca la primera tarea para que pase a Tareas completadas, y luego la desmarca para que vuelva a Hoy."
     },
     "alt:todoist:app:super-productivity.slides[1].clip.alt": {
-      "h": "2efc2f6f80d4",
-      "t": "Tres tareas inventadas en la vista Hoy de Super Productivity. Al abrir el panel de detalles de Draft field report, su prioridad se pone en Alta y luego vuelve a Ninguna y el panel se cierra."
+      "h": "2e33db863653",
+      "t": "La lista de hoy en Super Productivity con tres tareas inventadas. El puntero marca la primera tarea para que pase a Tareas completadas, y luego la desmarca para que vuelva a Hoy."
     },
     "alt:todoist:app:super-productivity.slides[2].alt": {
-      "h": "61cafe0a8937",
-      "t": "Las tareas de hoy en Super Productivity, cada una con un proyecto y una estimación de tiempo, y la estimación del día completo encima de ellas"
+      "h": "2efc2f6f80d4",
+      "t": "Tres tareas inventadas en la vista Hoy de Super Productivity. Al abrir el panel de detalles de Draft field report, su prioridad se pone en Alta y luego vuelve a Ninguna y el panel se cierra."
     },
     "alt:todoist:app:super-productivity.slides[3].alt": {
       "h": "16cf894a8e7a",
@@ -213,20 +209,20 @@
       "t": "Vikunja es una aplicación de tareas gratuita para **proyectos compartidos que puede ejecutar en su propio servidor**."
     },
     "alt:todoist:app:vikunja.slides[0].alt": {
+      "h": "eb537961d095",
+      "t": "El formulario para compartir por enlace de Vikunja, con el menú Permission abierto en Read only, con Read & write y Admin también disponibles, y un campo de contraseña opcional vacío"
+    },
+    "alt:todoist:app:vikunja.slides[1].alt": {
       "h": "588e66a7e159",
       "t": "Vikunja con las tareas de la exposición como tarjetas en un tablero"
     },
-    "alt:todoist:app:vikunja.slides[1].alt": {
+    "alt:todoist:app:vikunja.slides[2].alt": {
       "h": "e0b62e15486c",
       "t": "Vikunja con las tareas de la exposición como lista"
     },
-    "alt:todoist:app:vikunja.slides[2].alt": {
+    "alt:todoist:app:vikunja.slides[3].alt": {
       "h": "f0ac7fa97c24",
       "t": "Vikunja con diez tareas de la exposición como barras en una línea de tiempo del 21 al 30 de diciembre"
-    },
-    "alt:todoist:app:vikunja.slides[3].alt": {
-      "h": "e01ddd65537d",
-      "t": "Vikunja con las tareas de la exposición en una tabla"
     },
     "alt:todoist:app:vikunja.rev.intro": {
       "h": "d8286b9dd903",
@@ -321,8 +317,8 @@
       "t": "¿Puedo traer mis proyectos y tareas de Todoist?"
     },
     "alt:todoist:compat.body": {
-      "h": "13b492114729",
-      "t": "**Traslade primero un proyecto y compárelo con el original.** Ninguna de las aplicaciones se probó con una cuenta real de Todoist.\n\nEn nuestra pequeña prueba con CSV, Vikunja eliminó la fecha y la repetición de una tarea con vencimiento “todos los viernes” sin avisar."
+      "h": "8eceeada0311",
+      "t": "**Mueve primero un proyecto y compáralo con el original.** Ninguna de las dos aplicaciones se probó con una cuenta real de Todoist.\n\nUna importación CSV en Vikunja puede eliminar tanto la fecha como la repetición de una tarea con vencimiento «every Friday» sin avisar."
     },
     "alt:todoist:compat.evidence": {
       "h": "9b0137d3a04b",
@@ -365,8 +361,8 @@
       "t": "Las columnas deciden el resultado"
     },
     "alt:todoist:compat.table.row[1].c[2]": {
-      "h": "81b7699cbc76",
-      "t": "En tu propio servidor, la opción de Todoist viene desactivada. Con las opciones de columnas CSV propias de Vikunja, **las tareas llegarían sin título y sin fechas**."
+      "h": "ffc348d2cc49",
+      "t": "En tu propio servidor, la opción de Todoist empieza desactivada. Para archivos CSV, asigna tú las columnas o **las tareas pueden llegar sin título y sin fechas**."
     },
     "orig:todoist:plans": {
       "h": "a02571f881b4",
@@ -641,8 +637,8 @@
       "t": "Tienda de aplicaciones de Linux, 2026"
     },
     "orig:todoist:perf.summary": {
-      "h": "d2a9df8ac372",
-      "t": "**Super Productivity abrió el proyecto en 1,2 segundos, frente a los 2,8 de Vikunja.** Volver a cargarlo llevó unos 2 segundos en Super Productivity y 2,8 en Vikunja. Una vez abierto el proyecto, las ocho búsquedas tardaron unos 1,8 segundos en total en cualquiera de las dos aplicaciones. Todoist limita cada proyecto a 300 tareas abiertas, así que no pudimos incluirlo."
+      "h": "5ee0cabc9493",
+      "t": "**Super Productivity abre y recarga un proyecto grande notablemente más rápido que Vikunja.** Una vez abierto el proyecto, buscar resulta igual de rápido en ambos; Todoist limita los proyectos a 300 tareas abiertas, así que no está en estos tiempos."
     },
     "orig:todoist:perf.scope": {
       "h": "d647cce2abdc",
@@ -673,20 +669,32 @@
       "t": "Mediana de tres rondas · 26 de diciembre de 2026"
     },
     "cmp:todoist:trial.summary": {
-      "h": "d2a9df8ac372",
-      "t": "**Super Productivity abrió el proyecto en 1,2 segundos, frente a los 2,8 de Vikunja.** Volver a cargarlo llevó unos 2 segundos en Super Productivity y 2,8 en Vikunja. Una vez abierto el proyecto, las ocho búsquedas tardaron unos 1,8 segundos en total en cualquiera de las dos aplicaciones. Todoist limita cada proyecto a 300 tareas abiertas, así que no pudimos incluirlo."
+      "h": "5ee0cabc9493",
+      "t": "**Super Productivity abre y recarga un proyecto grande notablemente más rápido que Vikunja.** Una vez abierto el proyecto, buscar resulta igual de rápido en ambos; Todoist limita los proyectos a 300 tareas abiertas, así que no está en estos tiempos."
     },
     "cmp:todoist:trial.method": {
       "h": "3b5113428ef2",
       "t": "Abrimos y volvimos a cargar un proyecto con 3.000 tareas ficticias y buscamos ocho de ellas en Chrome headless en el mismo Mac, con el servidor de Vikunja ejecutándose en ese Mac. Usamos Super Productivity 20.3.2 y Vikunja 2.9.1. Hicimos tres rondas, alternando qué aplicación iba primero. Cronometramos cada búsqueda desde la última pulsación de tecla hasta que apareció la tarea correcta y la página respondió. Sumamos las ocho esperas, permitiendo una décima de segundo por búsqueda antes de restar puntos. Vikunja mostraba 50 tareas a la vez. Super Productivity dibujó las 3.000 filas. Usamos la primera imagen que permaneció sin cambios. Contar desde que los títulos eran legibles dio a Vikunja 59 puntos en lugar de 70, aún una C. Estos tiempos excluyen el arranque de las aplicaciones y no indican cuánto tardaría en responder un servidor remoto."
     },
     "cmp:todoist:trial.gn[Super Productivity]": {
-      "h": "9dfa0ed4353e",
-      "t": "Abrimos y volvimos a cargar un proyecto con 3.000 tareas ficticias y buscamos ocho de ellas en Chrome headless en el mismo Mac, con el servidor de Vikunja ejecutándose en ese Mac."
+      "h": "786372f98d67",
+      "t": "Cronometrado en un proyecto de 3,000 tareas (apertura, recarga y búsqueda), con el servidor de Vikunja ejecutándose localmente."
     },
     "cmp:todoist:trial.gn[Vikunja]": {
-      "h": "9dfa0ed4353e",
-      "t": "Abrimos y volvimos a cargar un proyecto con 3.000 tareas ficticias y buscamos ocho de ellas en Chrome headless en el mismo Mac, con el servidor de Vikunja ejecutándose en ese Mac."
+      "h": "786372f98d67",
+      "t": "Cronometrado en un proyecto de 3,000 tareas (apertura, recarga y búsqueda), con el servidor de Vikunja ejecutándose localmente."
+    },
+    "alt:todoist:app:super-productivity.slides[2].clip.alt": {
+      "h": "2efc2f6f80d4",
+      "t": "Tres tareas inventadas en la vista Hoy de Super Productivity. Al abrir el panel de detalles de Draft field report, su prioridad se pone en Alta y luego vuelve a Ninguna y el panel se cierra."
+    },
+    "alt:todoist:app:vikunja.slides[4].alt": {
+      "h": "e01ddd65537d",
+      "t": "Vikunja con las tareas de la exposición en una tabla"
+    },
+    "alt:todoist:app:super-productivity.slides[0].caption": {
+      "h": "4dae5bf2ee75",
+      "t": "Bosquejar el diseño del jardín ha llevado 1 minuto hasta ahora, frente a una estimación de 30 minutos."
     }
   }
 }

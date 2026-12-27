@@ -161,8 +161,8 @@
       "t": "El texto de origen no se actualizó"
     },
     "rev:excalidraw:compat.table.row[2].c[1]": {
-      "h": "72623eb4290e",
-      "t": "**Mantenga actualizado por separado el texto de Mermaid**. Cuando editamos una etiqueta después de convertir un diagrama con la biblioteca de Excalidraw, el texto de origen no cambió."
+      "h": "c28fb3c4f53d",
+      "t": "**Mantén al día el texto de Mermaid por separado.** Editar un diagrama convertido en el lienzo no actualiza el texto fuente original de Mermaid."
     },
     "rev:excalidraw:story:join-without-signing-up.heading": {
       "h": "2a1e77ec09d9",
@@ -197,8 +197,8 @@
       "t": "Para una presentación, puedes terminar el diagrama en el lienzo. Si el diagrama va a formar parte de un documento, conserva el texto de Mermaid como copia maestra."
     },
     "rev:excalidraw:story:typed-flowchart.b[2].t[0]": {
-      "h": "64cb48c7fc11",
-      "t": "Si cambias el plan, actualiza ese texto y vuelve a convertirlo. En nuestra comprobación con la biblioteca de conversión de Excalidraw, los cambios en las etiquetas no se reflejaron en el texto de origen."
+      "h": "7c4e2ffcc405",
+      "t": "Si cambias el plan, actualiza ese texto y conviértelo otra vez, porque las ediciones en el lienzo no fluyen de vuelta al código fuente de Mermaid."
     },
     "rev:excalidraw:story:typed-flowchart.credit[0]": {
       "h": "949b2bad4e06",
@@ -333,8 +333,8 @@
       "t": "¿Excalidraw funciona sin conexión?"
     },
     "rev:excalidraw:qa[4][1]": {
-      "h": "fd510a819367",
-      "t": "**Excalidraw indica que su aplicación web funciona sin conexión.** Nuestro dibujo se mantuvo tras recargar la página mientras estábamos conectados. No probamos a recargar sin conexión."
+      "h": "6a2c2e829bc2",
+      "t": "**Excalidraw indica compatibilidad sin conexión para su app web**, aunque no hemos probado la recarga sin conexión. Guarda un archivo local si vas a trabajar sin conexión."
     },
     "rev:excalidraw:qa[4][2]": {
       "h": "b263ba30e2c9",

@@ -81,8 +81,8 @@
       "t": "Superhuman 的網站"
     },
     "alt:superhuman:app:thunderbird.intro": {
-      "h": "961811936345",
-      "t": "Thunderbird 是 Mozilla 推出的免費桌面郵件應用程式，**可搭配 Gmail 和 Microsoft 365 使用，也會保留離線副本**。"
+      "h": "12ef13b151f9",
+      "t": "Thunderbird 是 Mozilla 推出的免費桌面郵件應用程式，**可與 Gmail 和 Microsoft 365 配合運作，並離線保留副本**。在片段中，Quick Filter 中已套用 Order，並選取了 24 封虛構郵件，而 Tag 1 Important 會手動將選取的列標示為紅色。接著，Remove All Tags 會清除選取範圍上的所有標籤，這只是整理上的協助，不是自動規則。"
     },
     "alt:superhuman:app:thunderbird.slides[0].alt": {
       "h": "1e0045b3a19c",
@@ -561,8 +561,16 @@
       "t": "Superhuman 社群討論串"
     },
     "cmp:superhuman:speed[Thunderbird]": {
-      "h": "a5953d12c308",
-      "t": "Thunderbird 的速度評級來自我們與 MailCraft 的測試。Superhuman 未包含在該測試中。我們在 Linux 上僅對 MailCraft 與 Thunderbird 進行計時測試，環境是本機資料夾中有 100,000 封虛構的郵件。我們計時的是 MailCraft 的桌面應用程式，而不是 Get 所安裝的網頁版。Thunderbird 使用其 Quick Filter 進行搜尋。若只計算到結果首次出現為止，Thunderbird 仍然會得到 D。"
+      "h": "23adb68890fe",
+      "t": "Thunderbird 的速度評級來自我們與 MailCraft 的測試。Superhuman 不在那次測試中。計時是在 Linux 上、一個有 100,000 封虛構郵件的本機資料夾中進行的；Outlook 沒有計時。我們計時的是 MailCraft 的桌面應用程式，而不是瀏覽器版或 Mac 版。Thunderbird 使用的是它的快速篩選搜尋。即使只計算到首次出現結果，Thunderbird 仍然會得到 D。"
+    },
+    "alt:superhuman:app:thunderbird.rev.clip.alt": {
+      "h": "95b97ee8b730",
+      "t": "Thunderbird 開啟了一個虛構的 Orders 資料夾。Quick Filter 中已套用 Order，並選取了 24 封郵件。Tag 1 Important 會將選取的列標示為紅色，接著 Remove All Tags 會清除選取範圍上的所有標籤，並恢復藍色列。"
+    },
+    "alt:superhuman:cred[1].text": {
+      "h": "661dff04b06f",
+      "t": "Thunderbird 片段：這是我們錄製的虛構 Orders 資料夾，沒有真實郵件。"
     }
   }
 }
