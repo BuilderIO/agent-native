@@ -24,6 +24,26 @@ interface LocalWebModListing {
   readonly summary: string;
 }
 
+// Keep these tools out of Store search until the Hex host is listed.
+export const hexToolListings = [
+  {
+    appId: "hex",
+    id: "batch-transcription",
+    name: msg("Batch transcription"),
+    summary: msg(
+      "Transcribe several recordings locally and save them together as one text file.",
+    ),
+  },
+  {
+    appId: "hex",
+    id: "document-vocabulary",
+    name: msg("Vocabulary from writing"),
+    summary: msg(
+      "Find names and acronyms in pasted text, then add the ones you choose to Hex.",
+    ),
+  },
+] as const;
+
 export const nativeToolListings = [
   {
     appId: "bruno",
