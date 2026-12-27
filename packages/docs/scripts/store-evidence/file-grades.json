@@ -637,7 +637,7 @@
     },
     "notes": {
       "FreeCAD": "Tested with built-in importers only, without the add-on that requires the paid CAD Exchanger app.",
-      "SolidCraft": "Tested with built-in importers only, without the Dutchman workshop plugin."
+      "SolidCraft": "Tested with built-in importers only, without the Dutchman workshop plugin (which partly converted one part in a separate check)."
     }
   },
   "dropbox": {
