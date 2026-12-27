@@ -1564,25 +1564,26 @@ jobs:
             convergence: "true"
             shard: "3/3"
             admin_emails: ""
+          # These three files take half the gate-off time. New tests land in the complement.
           - group: stored-form-off-1
             report: stored-form-gate-off.1of2
-            specs: e2e/stored-form/
+            specs: e2e/stored-form/ --test-list e2e/stored-form/slow-tests.txt
             workers: 2
             gate: "off"
             grep: --grep-invert @known-loss
             known_loss: "false"
             convergence: "false"
-            shard: "1/2"
+            shard: ""
             admin_emails: ""
           - group: stored-form-off-2
             report: stored-form-gate-off.2of2
-            specs: e2e/stored-form/
+            specs: e2e/stored-form/ --test-list-invert e2e/stored-form/slow-tests.txt
             workers: 2
             gate: "off"
             grep: --grep-invert @known-loss
             known_loss: "false"
             convergence: "false"
-            shard: "2/2"
+            shard: ""
             admin_emails: ""
           - group: two-tab-on-1
             report: gate-on.1of2
