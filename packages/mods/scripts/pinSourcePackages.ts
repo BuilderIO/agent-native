@@ -10,18 +10,30 @@ import { readModPackage } from "../desktop/modPackage.ts";
 // Never run this during a build. Review the generated diff alongside the package.
 const root = NodePath.join(import.meta.dirname, "../../../mods");
 // Desktop can only update an installed mod while its exact patch still ships.
+function onMain(...args: string[]) {
+  return NodeChildProcess.execFileSync("git", args, {
+    cwd: root,
+    maxBuffer: 64 * 1024 * 1024,
+  });
+}
+// Fails without origin/main, because the versions people installed can't be checked.
+const shipped = onMain("ls-tree", "-r", "--name-only", "origin/main", ".")
+  .toString()
+  .split("\n");
+for (const file of shipped)
+  if (
+    /\/(?:previous|reviewed)\/[0-9a-f]{64}\.patch$/.test(file) &&
+    !NodeFS.existsSync(NodePath.join(root, file))
+  )
+    throw new Error(`Restore mods/${file}. People still have it installed.`);
 function requireShippedPatch(folder: string) {
-  const shipped = NodeChildProcess.spawnSync(
-    "git",
-    ["show", `origin/main:mods/${folder}/changes.patch`],
-    { cwd: root, maxBuffer: 64 * 1024 * 1024 },
-  );
-  if (shipped.status !== 0) return;
+  if (!shipped.includes(`${folder}/changes.patch`)) return;
+  const patch = onMain("show", `origin/main:mods/${folder}/changes.patch`);
   const current = NodeFS.readFileSync(
     NodePath.join(root, folder, "changes.patch"),
   );
-  if (current.equals(shipped.stdout)) return;
-  const digest = NodeCrypto.hash("sha256", shipped.stdout);
+  if (current.equals(patch)) return;
+  const digest = NodeCrypto.hash("sha256", patch);
   const kept = NodePath.join(folder, "previous", digest + ".patch");
   if (!NodeFS.existsSync(NodePath.join(root, kept)))
     throw new Error(
