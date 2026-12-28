@@ -144,6 +144,8 @@ const arSA = {
       "يغيّر ComfyUI حجم صورة فراشة ويعرض النتيجة دون استخدام أي نموذج.",
     t3PromoAlt:
       "يضيف T3 Code اختبارًا إلى مشروع trail-log، ثم يشغّل الاختبارات ويعرض نجاح الاختبارات الأربعة.",
+    photocraftPromoAlt:
+      "تعديل Curves في PhotoCraft يضيء صورة الجبل بالكامل ثم يعيد السطوع الأصلي.",
     figcraftPromoAlt:
       "في FigCraft، تتسع صورة المنارة عبر تخطيط Pacific Light ثم تُستدار زواياها.",
     hyperframesPromoAlt:

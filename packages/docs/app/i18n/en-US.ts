@@ -162,6 +162,8 @@ const enUS = {
       "ComfyUI resizes a butterfly photo and shows the result. No model is used.",
     t3PromoAlt:
       "T3 Code adds a test to the trail-log project, runs the tests and shows all four passing.",
+    photocraftPromoAlt:
+      "Adjusting Curves in PhotoCraft brightens the whole mountain photo, then restores the original brightness.",
     figcraftPromoAlt:
       "In FigCraft, the lighthouse photo expands across the Pacific Light layout, then its corners are rounded.",
     hyperframesPromoAlt:

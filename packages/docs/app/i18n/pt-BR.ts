@@ -162,6 +162,8 @@ const ptBR = {
       "O ComfyUI redimensiona a foto de uma borboleta e mostra o resultado. Nenhum modelo é usado.",
     t3PromoAlt:
       "O T3 Code adiciona um teste ao projeto trail-log, executa os testes e mostra que os quatro passaram.",
+    photocraftPromoAlt:
+      "Ajustar Curves no PhotoCraft clareia toda a foto da montanha e depois restaura o brilho original.",
     figcraftPromoAlt:
       "No FigCraft, a foto do farol se expande pelo layout Pacific Light e depois seus cantos são arredondados.",
     hyperframesPromoAlt:

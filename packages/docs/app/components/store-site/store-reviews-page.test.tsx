@@ -183,6 +183,12 @@ it("lists the credits its pictures need under the reviews, by app", () => {
   for (const [name, credit, license] of [
     // oracle-change: Kdenlive now shows our own sunset and lighthouse recording.
     // oracle-change: The author and the license are two links.
+    // oracle-change: The new Curves demonstration uses a CC BY-SA photograph.
+    [
+      "PhotoCraft",
+      "Mr. Waleed Ahmed Khan",
+      "https://creativecommons.org/licenses/by-sa/3.0/",
+    ],
     ["Shotcut", "anotherview, CC BY 3.0", by + "3.0/"],
     ["Concat", "Intel IoT DevKit, CC BY 4.0", by + "4.0/"],
     ["QCAD Community", "QCAD, CC BY 3.0", by + "3.0/"],

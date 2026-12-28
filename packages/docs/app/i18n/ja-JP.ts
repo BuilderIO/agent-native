@@ -154,6 +154,8 @@ const jaJP = {
       "ComfyUI で蝶の写真のサイズを変更し、結果を表示しています。モデルは使用していません。",
     t3PromoAlt:
       "T3 Code が trail-log プロジェクトにテストを追加して実行し、4 件すべてが合格したことを示しています。",
+    photocraftPromoAlt:
+      "PhotoCraft で Curves を調整して山の写真全体を明るくし、その後元の明るさに戻している様子。",
     figcraftPromoAlt:
       "FigCraft で灯台の写真が Pacific Light レイアウト全体に広がり、続いて角が丸められる様子。",
     hyperframesPromoAlt:
