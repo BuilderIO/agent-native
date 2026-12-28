@@ -3961,6 +3961,7 @@ const arSA = {
     openMods: "فتح التعديلات",
     setupApp: "{{app}} على طريقتك",
     setupIntro: "**أضف ميزات جديدة** وخصّص {{app}} بما يناسب أسلوب عملك.",
+    recommended: "موصى به",
     getVia: "الحصول عبر Agent-Native",
     customizeApp: "خصّص {{app}} و**أضف ميزات** بوصف ما تريده.",
     appOnly: "التطبيق فقط",

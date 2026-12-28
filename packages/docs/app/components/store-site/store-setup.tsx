@@ -30,6 +30,8 @@ import { useModCopy } from "./store-mods-copy";
 import { modIcon, type Mod } from "./store-mods-data";
 import { AppIcon } from "./store-tiles";
 
+import "./store-setup.css";
+
 type SetupProps = (
   | { makeMod: true; app: App | undefined; mod?: never; search?: never }
   | { makeMod?: false; app: App; mod?: Mod | undefined; search: boolean }
@@ -569,9 +571,14 @@ export function StoreSetup(props: SetupProps) {
                 </span>
               </span>
               <span className="flex-1">
-                <strong className="text-lg font-semibold">
-                  {t("downloadPage.getVia")}
-                </strong>
+                <span className="store-choice-heading">
+                  <strong className="text-lg font-semibold">
+                    {t("downloadPage.getVia")}
+                  </strong>{" "}
+                  <span className="store-recommended">
+                    {t("downloadPage.recommended")}
+                  </span>
+                </span>{" "}
                 <span className={choiceNote}>
                   <Highlights
                     text={t("downloadPage.customizeApp", {

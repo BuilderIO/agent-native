@@ -4048,6 +4048,7 @@ const ptBR = {
     setupApp: "{{app}} do seu jeito",
     setupIntro:
       "**Adicione recursos** e adapte o {{app}} à sua forma de trabalhar.",
+    recommended: "Recomendado",
     getVia: "Obter via Agent-Native",
     customizeApp:
       "Personalize o {{app}} e **adicione recursos** descrevendo o que você quer.",

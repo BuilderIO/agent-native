@@ -3936,6 +3936,7 @@ const hiIN = {
     openMods: "मॉड खोलें",
     setupApp: "{{app}} अपने तरीके से",
     setupIntro: "**नई सुविधाएँ जोड़ें** और {{app}} को अपने काम के हिसाब से ढालें।",
+    recommended: "सुझाया गया",
     getVia: "Agent-Native से पाएँ",
     customizeApp:
       "अपने अनुसार {{app}} को बदलें और जो चाहिए, वह बताकर **सुविधाएँ जोड़ें**।",
