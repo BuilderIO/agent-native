@@ -119,12 +119,13 @@ it("shows a credit only with its own picture on every guide", async () => {
   }
   expect(credits).toBeGreaterThan(0);
   // oracle-change: Only a license or a note puts a clip’s credit in the window.
-  expect(due).toContain("after-effects HyperFrames");
+  expect(due).not.toContain("after-effects HyperFrames");
+  expect(due).toContain("after-effects EffectCraft");
   expect(credited).toEqual(due);
 });
 
-// oracle-change: HyperFrames’ clip has a licensed credit. LightCraft’s no longer needs one.
-it("credits HyperFrames’ clip only while it is selected", async () => {
+// oracle-change: HyperFrames uses its starter. EffectCraft discloses a sped-up recording.
+it("shows EffectCraft’s speed note only while it is selected", async () => {
   const props = await guideWindows("after-effects");
   assert(props);
   const { container } = render(inSite(<EditorWindows {...props} />));
@@ -136,11 +137,11 @@ it("credits HyperFrames’ clip only while it is selected", async () => {
   };
   const others = props.windows
     .map(({ name }) => name)
-    .filter((name) => name !== "HyperFrames");
+    .filter((name) => name !== "EffectCraft");
   expect(others.length).toBeGreaterThan(0);
-  expect(creditFor("HyperFrames")).toBe("anotherview, CC BY 3.0");
-  expect(others.map(creditFor).join()).not.toContain("anotherview");
-  expect(creditFor("HyperFrames")).toBe("anotherview, CC BY 3.0");
+  expect(creditFor("EffectCraft").trim()).toBe("Recording sped up.");
+  expect(others.map(creditFor).join()).not.toContain("Recording sped up.");
+  expect(creditFor("EffectCraft").trim()).toBe("Recording sped up.");
 });
 
 it("shows Clips itself on the Loom guide, not one of our mods", async () => {

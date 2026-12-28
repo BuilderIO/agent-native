@@ -492,8 +492,13 @@ it("opens FigCraft on one picture at a time, with its credits at the bottom", as
   expect(
     container.querySelectorAll('img[src*="figcraft-clip.webp"]'),
   ).toHaveLength(1);
-  // oracle-change: The replacement hiking demo uses FigCraft’s sample and CC0 photos.
-  expect(container.textContent).toContain("Ridgeline");
+  // oracle-change: Pacific Light uses four Highsmith photographs in place of Ridgeline.
+  expect(container.textContent).toContain("Carol M. Highsmith Archive");
+  for (const item of ["2011630340", "2011634320", "2011630359", "2018703807"]) {
+    expect(
+      container.querySelector(`a[href="https://www.loc.gov/item/${item}/"]`),
+    ).toBeTruthy();
+  }
   // oracle-change: The review link now sits beside the heading of the review sample.
   screen.getByRole("link", { name: "Read the full FigCraft review" });
 });

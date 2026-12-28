@@ -237,12 +237,12 @@
       "t": "**HyperFrames 不是合成軟體。**它的工具可以追蹤手部或定位人臉，但沒有通用動態追蹤器、.aep 匯入功能、After Effects 運算式或綠幕去背工具。您可以在畫面上拖曳、縮放和微調物件，但有些動作只能透過程式碼修改。"
     },
     "alt:after-effects:app:hyperframes.slides[0].alt": {
-      "h": "2f81535cbc5b",
-      "t": "HyperFrames 中一部關於挪威北極地區的影片。拖動播放頭，畫面會從覆雪河流上的標題切換到 Tromsø 的日照時數圖表，然後再回到標題。"
+      "h": "7136a469308b",
+      "t": "在時間軸可見的情況下，拖曳瀏覽 HyperFrames 中的「My first video」入門專案。"
     },
     "alt:after-effects:app:hyperframes.slides[0].clip.alt": {
-      "h": "2f81535cbc5b",
-      "t": "HyperFrames 中一部關於挪威北極地區的影片。拖動播放頭，畫面會從覆雪河流上的標題切換到 Tromsø 的日照時數圖表，然後再回到標題。"
+      "h": "7136a469308b",
+      "t": "在時間軸可見的情況下，拖曳瀏覽 HyperFrames 中的「My first video」入門專案。"
     },
     "alt:after-effects:app:hyperframes.rev.intro": {
       "h": "70436ad869cb",
@@ -537,8 +537,8 @@
       "t": "哪一款可以匯出透明背景的標題？"
     },
     "cmp:after-effects:qa[3][1]": {
-      "h": "0134a80d8473",
-      "t": "**三款都可以。** 在 EffectCraft 中，隱藏背景圖層並匯出 ProRes 4444；在 Mac 上我們透過命令列成功做到了，不過尚未在 Get 安裝的版本中試過。\n\n在 HyperFrames 中，背景留空，匯出給影片編輯器使用的 MOV 或給網頁使用的 WebM。\n\n若需要透明度，請使用這些格式，而不是標準的 H.264 MP4。"
+      "h": "f91ce8761aa9",
+      "t": "**三款都可以。** 在 EffectCraft 中，隱藏背景圖層並匯出 ProRes 4444；在 Mac 上我們透過命令列成功做到了，不過尚未在 Get 安裝的版本中試過。\n\n在 HyperFrames 中，背景留空，匯出給影片編輯器使用的 MOV 或給網頁使用的 WebM。\n\n在 Kdenlive 和 Shotcut 中，影片透過我們 HyperFrames 標題的透明部分顯示出來；在 FilmCraft 網頁版中，影片也透過我們的 EffectCraft 標題顯示出來。若需要透明度，請使用這些格式，而不是標準的 H.264 MP4。"
     },
     "cmp:after-effects:qa[3][2]": {
       "h": "33d427a3b2a4",

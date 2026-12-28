@@ -54,7 +54,7 @@ function release(src: string, entry: SharedClip) {
 export function StoreVideo({
   clip: { src, width, height },
   poster,
-  alt,
+  alt: description,
   tile = false,
   hero = false,
   zoom = hero,
@@ -83,6 +83,7 @@ export function StoreVideo({
   decoding?: "async" | "sync";
 }) {
   const t = useT();
+  const alt = description && (promoAlt(poster, t) ?? description);
   const speedNote =
     pictureCredit(src)?.note === "store.modDetail.spedUp"
       ? t("store.modDetail.spedUp")
@@ -201,4 +202,17 @@ export function StoreVideo({
       )}
     </span>
   );
+}
+
+function promoAlt(poster: string, t: ReturnType<typeof useT>) {
+  switch (poster.split("?")[0]) {
+    case "/store-preview/apps/figcraft-clip.webp":
+      return t("store.figcraftPromoAlt");
+    case "/store-preview/apps/t3-clip.webp":
+      return t("store.t3PromoAlt");
+    case "/store-preview/apps/hyperframes-clip.webp":
+      return t("store.hyperframesPromoAlt");
+    case "/store-preview/apps/opencode-clip.webp":
+      return t("store.opencodePromoAlt");
+  }
 }

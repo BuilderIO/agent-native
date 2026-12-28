@@ -621,8 +621,8 @@
       "t": "我可以同时使用 Audacity 和 SoundCraft 吗？"
     },
     "cmp:audition:qa[3][1]": {
-      "h": "dcab17dc468b",
-      "t": "**可以，而且搭配起来很合适。**在 Audacity 中清理每段人声，导出为 WAV，然后在 SoundCraft 中混音。"
+      "h": "a9f4c9ff4ea2",
+      "t": "**可以，而且搭配起来很合适。**在 Audacity 中清理每段人声，导出为 WAV，然后在 SoundCraft 中混音。添加音乐前请先检查人声音量。在 SoundCraft 网页版（0.21.0）中，Bounce Mix 默认会将单声道录音转为立体声，每侧低 3 dB，而 FilmCraft 保留了这个音量。要保留原始音量，请选中片段并按 Cmd+Shift+K，这样会在不含混音的情况下导出片段。"
     },
     "cmp:audition:qa[3][2]": {
       "h": "f6036521f1d0",

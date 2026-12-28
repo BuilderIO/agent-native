@@ -621,8 +621,8 @@
       "t": "Puis-je utiliser Audacity et SoundCraft ensemble ?"
     },
     "cmp:audition:qa[3][1]": {
-      "h": "dcab17dc468b",
-      "t": "**Oui, et c’est une bonne combinaison.** Nettoyez chaque voix dans Audacity, exportez-la en WAV, puis faites le mixage dans SoundCraft."
+      "h": "a9f4c9ff4ea2",
+      "t": "**Oui, et c’est une bonne combinaison.** Nettoyez chaque voix dans Audacity, exportez-la en WAV, puis faites le mixage dans SoundCraft. Vérifiez le niveau de la voix avant d’ajouter de la musique. Dans la version web de SoundCraft (0.21.0), Bounce Mix convertit par défaut un enregistrement mono en stéréo, plus bas de 3 dB de chaque côté. FilmCraft a conservé ce niveau. Pour garder le niveau d’origine, sélectionnez le clip et appuyez sur Cmd+Shift+K. Cela exporte le clip sans votre mixage."
     },
     "cmp:audition:qa[3][2]": {
       "h": "f6036521f1d0",

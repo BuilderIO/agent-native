@@ -237,12 +237,12 @@
       "t": "**HyperFrames n’est pas un logiciel de compositing.** Ses outils peuvent suivre une main ou repérer un visage, mais il n’y a pas de suivi de mouvement général, d’importateur .aep, d’expressions After Effects ni d’outil de détourage sur fond vert. Vous pouvez déplacer et redimensionner les éléments à l’écran, mais certains mouvements ne peuvent être modifiés qu’en code."
     },
     "alt:after-effects:app:hyperframes.slides[0].alt": {
-      "h": "2f81535cbc5b",
-      "t": "Un film sur l’Arctique norvégien dans HyperFrames. En faisant glisser la tête de lecture, on passe du titre sur une rivière enneigée à un graphique des heures de clarté à Tromsø, puis on revient au titre."
+      "h": "7136a469308b",
+      "t": "Parcours du projet de démarrage « My first video » dans HyperFrames avec la timeline visible."
     },
     "alt:after-effects:app:hyperframes.slides[0].clip.alt": {
-      "h": "2f81535cbc5b",
-      "t": "Un film sur l’Arctique norvégien dans HyperFrames. En faisant glisser la tête de lecture, on passe du titre sur une rivière enneigée à un graphique des heures de clarté à Tromsø, puis on revient au titre."
+      "h": "7136a469308b",
+      "t": "Parcours du projet de démarrage « My first video » dans HyperFrames avec la timeline visible."
     },
     "alt:after-effects:app:hyperframes.rev.intro": {
       "h": "70436ad869cb",
@@ -537,8 +537,8 @@
       "t": "Lequel peut exporter un titre sur fond transparent ?"
     },
     "cmp:after-effects:qa[3][1]": {
-      "h": "0134a80d8473",
-      "t": "**Les trois le peuvent.** Dans EffectCraft, masquez les calques d’arrière-plan et exportez en ProRes 4444 ; cela a fonctionné en ligne de commande sur un Mac, même si nous ne l’avons pas essayé dans l’édition que Get installe.\n\nDans HyperFrames, laissez l’arrière-plan vide et exportez un MOV pour un éditeur vidéo ou un WebM pour une page web.\n\nUtilisez ces formats plutôt que le H.264 MP4 standard si vous avez besoin de transparence."
+      "h": "f91ce8761aa9",
+      "t": "**Les trois le peuvent.** Dans EffectCraft, masquez les calques d’arrière-plan et exportez en ProRes 4444 ; cela a fonctionné en ligne de commande sur un Mac, même si nous ne l’avons pas essayé dans l’édition que Get installe.\n\nDans HyperFrames, laissez l’arrière-plan vide et exportez un MOV pour un éditeur vidéo ou un WebM pour une page web.\n\nLa vidéo apparaissait à travers les zones transparentes de notre titre HyperFrames dans Kdenlive et Shotcut, et à travers notre titre EffectCraft dans l’édition web de FilmCraft. Utilisez ces formats plutôt que le H.264 MP4 standard si vous avez besoin de transparence."
     },
     "cmp:after-effects:qa[3][2]": {
       "h": "33d427a3b2a4",

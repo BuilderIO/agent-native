@@ -237,12 +237,12 @@
       "t": "**O HyperFrames não é um compositor.** As ferramentas dele podem acompanhar uma mão ou localizar um rosto, mas não há rastreador de movimento geral, importador de .aep, expressões do After Effects nem ferramenta de chroma key. Você pode arrastar, redimensionar e ajustar elementos na tela, mas só dá para alterar alguns movimentos pelo código."
     },
     "alt:after-effects:app:hyperframes.slides[0].alt": {
-      "h": "2f81535cbc5b",
-      "t": "Um filme sobre o norte da Noruega no HyperFrames. Ao arrastar o indicador de reprodução, o vídeo passa do título sobre um rio coberto de neve para um gráfico das horas de luz do dia em Tromsø e depois volta ao título."
+      "h": "7136a469308b",
+      "t": "Percorrendo o projeto inicial “My first video” no HyperFrames com a linha do tempo visível."
     },
     "alt:after-effects:app:hyperframes.slides[0].clip.alt": {
-      "h": "2f81535cbc5b",
-      "t": "Um filme sobre o norte da Noruega no HyperFrames. Ao arrastar o indicador de reprodução, o vídeo passa do título sobre um rio coberto de neve para um gráfico das horas de luz do dia em Tromsø e depois volta ao título."
+      "h": "7136a469308b",
+      "t": "Percorrendo o projeto inicial “My first video” no HyperFrames com a linha do tempo visível."
     },
     "alt:after-effects:app:hyperframes.rev.intro": {
       "h": "70436ad869cb",
@@ -537,8 +537,8 @@
       "t": "Qual deles pode exportar um título com fundo transparente?"
     },
     "cmp:after-effects:qa[3][1]": {
-      "h": "0134a80d8473",
-      "t": "**Os três podem.** No EffectCraft, oculte as camadas de fundo e exporte ProRes 4444; isso funcionou pela linha de comando em um Mac, embora não tenhamos tentado na edição que o Get instala.\n\nNo HyperFrames, deixe o fundo vazio e exporte um MOV para um editor de vídeo ou um WebM para uma página web.\n\nUse esses formatos em vez do H.264 MP4 padrão se você precisa de transparência."
+      "h": "f91ce8761aa9",
+      "t": "**Os três podem.** No EffectCraft, oculte as camadas de fundo e exporte ProRes 4444; isso funcionou pela linha de comando em um Mac, embora não tenhamos tentado na edição que o Get instala.\n\nNo HyperFrames, deixe o fundo vazio e exporte um MOV para um editor de vídeo ou um WebM para uma página web.\n\nO vídeo apareceu através das partes transparentes do nosso título do HyperFrames no Kdenlive e no Shotcut, e através do nosso título do EffectCraft na edição web do FilmCraft. Use esses formatos em vez do H.264 MP4 padrão se você precisa de transparência."
     },
     "cmp:after-effects:qa[3][2]": {
       "h": "33d427a3b2a4",
