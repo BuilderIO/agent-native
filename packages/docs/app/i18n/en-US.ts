@@ -164,9 +164,11 @@ const enUS = {
       "The Copy chapters mod in Clips shows five chapter titles and their start times.",
     clipsLoopAlt:
       "The Loop selection mod in Clips repeats the highlighted part of a transcript.",
-    cliTitle: "Mod an app with your agent",
+    cliDesktop: "Agent-Native Desktop",
+    cliDownload: "Download for {{platform}}",
+    cliTitle: "Three ways to mod an app",
     cliBody:
-      "Install the skill once. Then ask your coding agent to download the app, apply a mod and launch your copy.",
+      "In the desktop app, choose a mod and click Get. Prefer to code? Run a terminal command or use the an-mod skill in your coding agent.",
     cliSetup: "Read the skill and CLI guide",
     cliTerminal: "Terminal",
     cliSkills: "Agent Skills",
@@ -4684,7 +4686,7 @@ const enUS = {
     pick: "Pick",
     prompt: "Prompt",
     use: "Use",
-    appsTitle: "Free, infinitely customizable apps.",
+    appsTitle: "Install free, infinitely customizable apps.",
     appsBody: "Sketch a design, edit photos, write code or browse the web.",
     benchmarksBody:
       "Not sure which to pick? Benchmark and compare open source apps here.",

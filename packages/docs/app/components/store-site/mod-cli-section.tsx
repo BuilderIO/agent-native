@@ -1,21 +1,29 @@
 import { useT } from "@agent-native/core/client/i18n";
 import {
+  IconBrandAppleFilled,
+  IconBrandWindowsFilled,
+  IconDownload,
   IconChevronRight,
+  IconDeviceDesktop,
   IconSparkles,
   IconTerminal2,
 } from "@tabler/icons-react";
 import { useState } from "react";
 import { Link } from "react-router";
 
+import { Button } from "../website-redesign/ds/button";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
 import { Command, CopySnippet } from "./store-command";
 import { useDemoSteps } from "./store-demo-kit";
 import type { Mod } from "./store-mods-data";
-import { useStorePath } from "./store-site-flag";
+import {
+  useDesktopDownloadPath,
+  useMobileDevice,
+  useStorePath,
+} from "./store-site-flag";
 
 import "./mod-cli-section.css";
 
-const install = "npx an-mod skills install";
 const examples = [
   { repo: "t3", id: "simple-sidebar" },
   { repo: "opencode", id: "opencode-diff-bookmarks" },
@@ -24,9 +32,37 @@ const examples = [
 
 const durations = examples.map(() => 9000);
 
+function DesktopDownload() {
+  const t = useT();
+  const href = useDesktopDownloadPath();
+  const mobile = useMobileDevice();
+  // The server and first client render share the generic button.
+  const ua = mobile === false ? navigator.userAgent : "";
+  const platform = /Macintosh/i.test(ua)
+    ? "Mac"
+    : /Windows NT/i.test(ua)
+      ? "Windows"
+      : /Linux/i.test(ua)
+        ? "Linux"
+        : null;
+  const Icon =
+    platform === "Mac"
+      ? IconBrandAppleFilled
+      : platform === "Windows"
+        ? IconBrandWindowsFilled
+        : IconDownload;
+  return (
+    <Button variant="cta" icon={null} href={href} className="font-medium!">
+      <Icon size={17} aria-hidden />
+      {platform ? t("store.cliDownload", { platform }) : t("header.download")}
+    </Button>
+  );
+}
+
 export function ModCliSection() {
   const t = useT();
   const path = useStorePath();
+
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
   const [copies, setCopies] = useState(0);
@@ -37,8 +73,11 @@ export function ModCliSection() {
   });
   const slides = examples.map(({ repo, id }) => ({
     repo,
+    install: `npx an-mod@latest ${repo === "t3" ? "t3-code" : repo} ${id}`,
     skill: `/an-mod ${repo === "t3" ? "t3-code" : repo} ${id}`,
   }));
+  const active = slides.at(step);
+  if (!active) return null;
   const pause = () => setCopies((count) => count + 1);
   const label =
     "m-0 flex items-center gap-2 text-sm font-medium text-[var(--b-text-secondary)]";
@@ -79,46 +118,50 @@ export function ModCliSection() {
             />
           </Link>
         </div>
-        <div className="mod-cli-layers mod-cli-deck">
-          {slides.map(({ repo, skill }, index) => (
-            <div
-              key={repo}
-              aria-hidden={index !== step}
-              inert={index !== step}
-              className="mod-cli-slide grid grid-rows-subgrid min-w-0 overflow-hidden rounded-2xl border border-solid border-[var(--b-border-default)] bg-[var(--b-bg-inset)]"
-            >
-              <div className="mod-cli-example flex flex-col gap-3 px-4 pt-4 pb-6 sm:px-7">
-                <div className="flex items-center justify-between">
-                  <h3 className={label}>
-                    <IconTerminal2 size={18} aria-hidden />
-                    {t("store.cliTerminal")}
-                  </h3>
-                  <CopySnippet
-                    label={t("common.copyCode")}
-                    value={install}
-                    className="mod-cli-copy"
-                    onCopy={pause}
-                  />
-                </div>
-                <Command prompt>{install}</Command>
-              </div>
-              <div className="mod-cli-example flex flex-col gap-3 border-t border-solid border-[var(--b-border-default)] bg-[var(--b-bg-page)] px-4 pt-4 pb-6 sm:px-7">
-                <div className="flex items-center justify-between">
-                  <h3 className={label}>
-                    <IconSparkles size={18} aria-hidden />
-                    {t("store.cliSkills")}
-                  </h3>
-                  <CopySnippet
-                    label={t("siteContent.copyPrompt")}
-                    value={skill}
-                    className="mod-cli-copy"
-                    onCopy={pause}
-                  />
-                </div>
-                <Command>{skill}</Command>
-              </div>
+        <div className="mod-cli-deck rounded-2xl border border-solid border-[var(--b-border-default)] bg-[var(--b-bg-page)]">
+          <div className="mod-cli-example">
+            <h3 className={label}>
+              <IconDeviceDesktop size={18} aria-hidden />
+              {t("store.cliDesktop")}
+            </h3>
+            <div>
+              <DesktopDownload />
             </div>
-          ))}
+          </div>
+          {(["install", "skill"] as const).map((kind) => {
+            const terminal = kind === "install";
+            const Icon = terminal ? IconTerminal2 : IconSparkles;
+            return (
+              <div key={kind} className="mod-cli-example">
+                <h3 className={label}>
+                  <Icon size={18} aria-hidden />
+                  {terminal ? t("store.cliTerminal") : t("store.cliSkills")}
+                </h3>
+                <div className="flex min-w-0 items-center gap-2">
+                  <div className="mod-cli-layers">
+                    {slides.map((slide, index) => (
+                      <div
+                        key={slide.repo}
+                        aria-hidden={index !== step}
+                        inert={index !== step}
+                      >
+                        <Command prompt={terminal}>{slide[kind]}</Command>
+                      </div>
+                    ))}
+                  </div>
+                  <CopySnippet
+                    label={
+                      terminal
+                        ? t("common.copyCode")
+                        : t("siteContent.copyPrompt")
+                    }
+                    value={active[kind]}
+                    onCopy={pause}
+                  />
+                </div>
+              </div>
+            );
+          })}
         </div>
       </GridInner>
     </PageSection>

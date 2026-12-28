@@ -168,7 +168,7 @@ it.each([
   },
 );
 
-it("keeps one Featured selection across the homepage, filters and the Apps page", () => {
+it("keeps the Apps selection across filters and mixes the same catalog on the homepage", () => {
   const { container } = render(seeded(42, "/apps/", true));
   const featured = () =>
     appLinks(screen.getByRole("region", { name: "store.featured" })).filter(
@@ -199,7 +199,13 @@ it("keeps one Featured selection across the homepage, filters and the Apps page"
     </StoreSeedProvider>,
   );
   const catalog = appLinks(home);
-  expect(catalog.slice(0, picks.length)).toEqual(picks);
+  // oracle-change: the homepage leads with a varied set of demos, including HyperFrames.
+  const demos = catalog.slice(0, 8);
+  expect(demos[0]).toContain("/hyperframes/");
+  expect(demos.join(" ")).not.toMatch(/\/(zen|ghostty)\//);
+  expect(
+    catalog.slice(8, 17).filter((link) => link.endsWith("craft/")).length,
+  ).toBeLessThanOrEqual(5);
   expect(catalog.sort()).toEqual(
     [...featuredApps, ...homeRows]
       .map((app) => "/fr-fr/apps/store/" + app.id + "/")

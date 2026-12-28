@@ -56,24 +56,50 @@ it("copies executable lines without shell prompts and separately copies the skil
     .mockResolvedValueOnce(false);
   showSection();
   expect(
-    screen.getByRole("heading", { name: "Mod an app with your agent" }),
+    screen.getByRole("heading", { name: "Three ways to mod an app" }),
   ).toBeDefined();
-  // oracle-change: the skills have their own docs page.
-  expect(screen.getByRole("link").getAttribute("href")).toBe("/docs/skills/");
+  // oracle-change: Desktop now offers the installer independently of the rotating commands.
+  expect(
+    screen.getByRole("link", { name: /^Download/ }).getAttribute("href"),
+  ).toBe("/download/");
+  expect(
+    screen
+      .getByRole("link", { name: "Read the skill and CLI guide" })
+      .getAttribute("href"),
+  ).toBe("/docs/skills/");
   expect(screen.getByRole("region").textContent).toContain(
-    "npx an-mod skills install",
+    "npx an-mod@latest t3-code simple-sidebar",
   );
   fireEvent.click(screen.getByRole("button", { name: "Copy code" }));
   await waitFor(() =>
     expect(screen.getByRole("status").textContent).toContain("Copied"),
   );
-  expect(clipboard).toHaveBeenCalledWith("npx an-mod skills install");
+  expect(clipboard).toHaveBeenCalledWith(
+    "npx an-mod@latest t3-code simple-sidebar",
+  );
   fireEvent.click(screen.getByRole("button", { name: "Copy prompt" }));
   await waitFor(() =>
     expect(screen.getByRole("status").textContent).toContain("Copy failed"),
   );
   expect(clipboard).toHaveBeenLastCalledWith("/an-mod t3-code simple-sidebar");
 });
+
+it.each([
+  ["Macintosh; Intel Mac OS X", 0, "Download for Mac"],
+  ["Macintosh; Intel Mac OS X", 5, "Download"],
+  ["Windows NT 10.0", 0, "Download for Windows"],
+  ["Linux x86_64", 0, "Download for Linux"],
+  ["Android Linux", 0, "Download"],
+] as const)(
+  "labels Desktop on %s with %i touch points",
+  (userAgent, maxTouchPoints, name) => {
+    vi.stubGlobal("navigator", { userAgent, maxTouchPoints });
+    showSection();
+    expect(screen.getByRole("link", { name }).getAttribute("href")).toBe(
+      "/download/",
+    );
+  },
+);
 
 async function tick(ms = 9000) {
   await act(async () => {
@@ -86,7 +112,7 @@ const activeExample = () =>
   screen
     .getByRole("heading", { name: "Agent Skills" })
     .closest(".mod-cli-example")
-    ?.querySelector("code")?.textContent;
+    ?.querySelector('[aria-hidden="false"] code')?.textContent;
 
 it("rotates only while visible and stops for hover, focus and copy", async () => {
   vi.useFakeTimers();
@@ -108,7 +134,9 @@ it("rotates only while visible and stops for hover, focus and copy", async () =>
   fireEvent.click(button("Copy code"));
   await tick(2000);
   expect(activeExample()).toContain("/an-mod opencode opencode-diff-bookmarks");
-  expect(copyText).toHaveBeenLastCalledWith("npx an-mod skills install");
+  expect(copyText).toHaveBeenLastCalledWith(
+    "npx an-mod@latest opencode opencode-diff-bookmarks",
+  );
   await tick(7000);
   expect(activeExample()).toContain(
     "/an-mod excalidraw excalidraw-paste-table",
@@ -150,7 +178,9 @@ it("only suggests mods with a source patch for the requested app", async () => {
     const skill = `/an-mod ${repo === "t3" ? "t3-code" : repo} ${id}`;
     expect(activeExample()).toContain(skill);
     fireEvent.click(button("Copy code"));
-    expect(copyText).toHaveBeenLastCalledWith("npx an-mod skills install");
+    expect(copyText).toHaveBeenLastCalledWith(
+      skill.replace("/an-mod", "npx an-mod@latest"),
+    );
     expect(vi.mocked(copyText).mock.lastCall?.[0]).not.toContain("--repo");
     const listing = catalog.mods.find((entry) => entry.id === id);
     expect(listing).toMatchObject({ app: repo, source: { id } });

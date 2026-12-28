@@ -11,6 +11,7 @@ import {
   eligibleApp,
   featuredApps,
   homeCatalog,
+  mixApps,
   type App,
 } from "./store-content";
 
@@ -26,15 +27,27 @@ export function featuredPicks(seed: number) {
   ).slice(0, featuredApps.length);
 }
 
-export function useFeaturedShelf() {
+export function useFeaturedShelf(home = false) {
   const seed = useStoreSeed();
   return useMemo(() => {
-    const picks = featuredPicks(seed);
+    const picks = home
+      ? [
+          "hyperframes",
+          "filmcraft",
+          "t3",
+          "excalidraw",
+          "figcraft",
+          "brave",
+          "code-server",
+          "photocraft",
+        ].flatMap((id) => homeCatalog.filter((app) => app.id === id))
+      : featuredPicks(seed);
+    const rows = homeCatalog.filter((app) => !picks.includes(app));
     return {
       picks,
-      rows: homeCatalog.filter((app) => !picks.includes(app)),
+      rows: home ? mixApps(rows) : rows,
     };
-  }, [seed]);
+  }, [home, seed]);
 }
 
 function shelfItems(

@@ -124,9 +124,11 @@ const messages = {
       "Clips 的「Copy chapters」模組顯示五個章節的標題和開始時間。",
     clipsLoopAlt:
       "Clips 的「Loop selection」模組會重複播放逐字稿中反白選取的片段。",
-    cliTitle: "讓代理程式幫你改造應用程式",
+    cliDesktop: "Agent-Native 桌面版",
+    cliDownload: "下載 {{platform}} 版",
+    cliTitle: "修改應用程式的三種方式",
     cliBody:
-      "安裝一次技能，然後請程式設計代理程式下載應用程式、套用模組並啟動你的副本。",
+      "在桌面版中選擇模組並按一下「取得」、在終端機執行指令，或請程式設計代理程式使用 an-mod 技能套用模組。",
     cliSetup: "查看技能與 CLI 指南",
     cliTerminal: "終端機",
     cliSkills: "代理技能",
@@ -4480,7 +4482,7 @@ const messages = {
     pick: "挑選",
     prompt: "提出需求",
     use: "使用",
-    appsTitle: "免費應用程式，都能隨心自訂。",
+    appsTitle: "安裝可無限自訂的免費應用程式。",
     appsBody: "繪製設計草圖、編輯相片、撰寫程式碼或瀏覽網頁。",
     benchmarksBody:
       "不知道該選哪個？在這裡查看開源應用程式的基準測試並進行比較。",
