@@ -16,6 +16,7 @@ export function refreshAfterError(win: Window, now = Date.now()): boolean {
     } | null;
     if (last?.page === page && now - last.at < AGAIN_AFTER_MS) return false;
     win.sessionStorage.setItem(KEY, JSON.stringify({ page, at: now }));
+    // coercion-ok: false means not refreshed, and the caller shows the error.
   } catch {
     // Without a record of the refresh it could repeat forever.
     return false;

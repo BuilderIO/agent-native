@@ -242,27 +242,27 @@ describe("AgentNativeRouteWarmup", () => {
     },
   );
 
-  it("tells the app about each link it warms", async () => {
+  it("tells the app about each link it warms, using its latest callback", async () => {
     setReadyState("complete");
     document.body.innerHTML = '<a href="/screenshots">Screenshots</a>';
     container = document.createElement("div");
     document.body.appendChild(container);
-    const onWarm = vi.fn();
+    const first = vi.fn();
+    const latest = vi.fn();
+    const config = { strategy: "intent" } as const;
     await act(async () => {
       root = createRoot(container);
-      root.render(
-        <AgentNativeRouteWarmup
-          config={{ strategy: "intent" }}
-          onWarm={onWarm}
-        />,
-      );
+      root.render(<AgentNativeRouteWarmup config={config} onWarm={first} />);
     });
-    expect(onWarm).not.toHaveBeenCalled();
-    const link = document.querySelector("a")!;
     await act(async () => {
-      link.dispatchEvent(new Event("pointerover", { bubbles: true }));
+      root?.render(<AgentNativeRouteWarmup config={config} onWarm={latest} />);
     });
-    expect(onWarm).toHaveBeenCalledWith(link.href, true);
+    const link = document.querySelector("a");
+    await act(async () => {
+      link?.dispatchEvent(new Event("pointerover", { bubbles: true }));
+    });
+    expect(first).not.toHaveBeenCalled();
+    expect(latest).toHaveBeenCalledWith(link?.href, true);
   });
 
   it("drops the hold when it unmounts", async () => {
