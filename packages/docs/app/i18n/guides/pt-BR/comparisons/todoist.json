@@ -368,6 +368,10 @@
       "h": "ffc348d2cc49",
       "t": "No seu próprio servidor, a opção Todoist começa desativada. Para arquivos CSV, mapeie as colunas você mesmo ou **as tarefas podem chegar sem título e sem datas**."
     },
+    "orig:todoist:win.alt": {
+      "h": "8e565759e241",
+      "t": "Todoist mostra tarefas para uma festa no jardim com prioridades e prazos"
+    },
     "orig:todoist:plans": {
       "h": "a02571f881b4",
       "t": "O Todoist é grátis com cinco projetos pessoais e cinco de equipe. O Pro custa $5 por mês no plano anual ou $7 por mês no plano mensal. O Business custa $8 por pessoa por mês no plano anual ou $10 por mês no plano mensal. Impostos são cobrados à parte. Todos os planos permitem 300 tarefas abertas por projeto. Verificado em dezembro de 2026."
