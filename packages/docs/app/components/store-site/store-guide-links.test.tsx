@@ -20,6 +20,8 @@ it.each(DOCS_LOCALES)(
     const missing: string[] = [];
     let photoshopFilesLinked = false;
     let oldDrawingExercise: boolean | undefined;
+    let phoneCredits = 0;
+    let cadHtml = "";
     function check(path: string, node: React.ReactNode) {
       const html = renderToStaticMarkup(
         <AgentNativeI18nProvider
@@ -30,6 +32,14 @@ it.each(DOCS_LOCALES)(
           <MemoryRouter initialEntries={[path]}>{node}</MemoryRouter>
         </AgentNativeI18nProvider>,
       );
+      if (path.endsWith("/reviews/super-productivity/")) {
+        phoneCredits =
+          html
+            .split('id="use-on-a-phone"')[1]
+            ?.split("</section>")[0]
+            ?.match(/Super Productivity \(MIT\)/g)?.length ?? 0;
+      }
+      if (path.endsWith("/alternatives/autocad/")) cadHtml = html;
       const ids = new Set(
         Array.from(html.matchAll(/ id="([^"]+)"/g), (m) => m[1]),
       );
@@ -66,6 +76,11 @@ it.each(DOCS_LOCALES)(
           {...(questions && { questions })}
         />,
       );
+    }
+    expect(phoneCredits).toBe(1);
+    for (const id of ["cadcraft-total-paths", "cadcraft-group-circles"]) {
+      expect(cadHtml).toContain("/store-preview/mods/" + id + "-result.webp");
+      expect(cadHtml).toContain('href="' + prefix + "/apps/mods/" + id + '/"');
     }
     expect(oldDrawingExercise).toBe(false);
     expect(photoshopFilesLinked).toBe(true);

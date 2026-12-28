@@ -1840,10 +1840,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
       {modApps.map((app) => {
         if (tabbed && app !== activeHost) return null;
         const tasks = modTasks.filter(({ mod }) => mod.app === app.id);
-        const promos =
-          page.locale === "en-US"
-            ? tasks.filter((t) => modImage(t.mod)).slice(0, 2)
-            : [];
+        const promos = tasks.filter((t) => modImage(t.mod)).slice(0, 2);
         const compact = tasks.filter((t) => !promos.includes(t));
         const summaries = Object.fromEntries(
           tasks.map((task) => [task.mod.id, task.summary]),

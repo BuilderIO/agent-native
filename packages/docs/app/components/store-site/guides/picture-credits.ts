@@ -1062,7 +1062,7 @@ export const lightBackground = (src: string) =>
 /** Whether a clip shows its credit in a window too: a license or a note asks for it. */
 credit(
   {
-    text: "Phone screenshot: Super Productivity (MIT), github.com/super-productivity/super-productivity",
+    text: "Super Productivity (MIT), github.com/super-productivity/super-productivity",
     href: "https://github.com/super-productivity/super-productivity",
   },
   "/store-preview/guides/super-productivity/super-productivity-phone.webp",
