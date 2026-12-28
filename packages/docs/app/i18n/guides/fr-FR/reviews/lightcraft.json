@@ -45,20 +45,20 @@
       "t": "**Choisissez Lightroom pour retoucher vos photos sur téléphone, les synchroniser dans le cloud ou créer des albums web partagés.** LightCraft conserve une séance photo sur un seul ordinateur ; vous devrez donc trouver vous-même un moyen de la partager."
     },
     "rev:lightcraft:takeaway": {
-      "h": "03497e78f217",
-      "t": "**L’application autonome convient à l’édition sur un seul ordinateur si vous acceptez les limites de l’alpha et des couleurs RAW différentes.** Nous avons mis Get en pause parce que les grandes exportations RAW faisaient planter la version web proposée ici.\n\nGardez Lightroom si vous modifiez sur votre téléphone, partagez des albums web ou avez besoin que des modifications terminées il y a des années conservent la même apparence."
+      "h": "509ed3d0c625",
+      "t": "**L’application autonome convient à l’édition sur un seul ordinateur si vous acceptez les limites de l’alpha et des couleurs RAW différentes.** L’application web a planté lors de l’export de gros fichiers RAW.\n\nGardez Lightroom si vous modifiez sur votre téléphone, partagez des albums web ou avez besoin que des modifications terminées il y a des années conservent la même apparence."
     },
     "rev:lightcraft:feedback": {
       "h": "463db13fb849",
       "t": "Une personne a trouvé la présentation de LightCraft très proche de celle de Lightroom. Une autre n’a pas réussi à obtenir un bon rendu pour ses photos, et une troisième a été déçue par les masques."
     },
     "rev:lightcraft:desc": {
-      "h": "187905c3ab23",
-      "t": "LightCraft reprend une présentation familière aux utilisateurs de Lightroom. Les grands exports RAW ont fait planter la version web que nous avons testée. Nous avons donc suspendu Get pour le moment."
+      "h": "ef126541d355",
+      "t": "LightCraft reprend une présentation familière aux utilisateurs de Lightroom. Pour exporter de gros fichiers RAW, utilisez la version autonome de LightCraft."
     },
     "rev:lightcraft:v.intro": {
-      "h": "b52737e12e47",
-      "t": "**LightCraft** vous offre des commandes familières issues de Lightroom pour retoucher des photos RAW. Nous avons suspendu les téléchargements ici, car les gros exports peuvent faire planter l’application."
+      "h": "4d6cb8f1ab19",
+      "t": "**LightCraft** vous offre des commandes familières issues de Lightroom pour retoucher des photos RAW. Pour exporter de gros fichiers RAW, utilisez la version autonome de LightCraft."
     },
     "rev:lightcraft:v.good[0]": {
       "h": "ef3a42ccd28d",
@@ -73,8 +73,8 @@
       "t": "**Vos originaux restent à leur place.** L’application de bureau enregistre vos retouches séparément sur votre ordinateur."
     },
     "rev:lightcraft:v.bad[0]": {
-      "h": "f4f75632b461",
-      "t": "Nous avons suspendu le bouton Get, car **les exports de fichiers RAW volumineux faisaient planter l’application** sans avertissement. Nos retouches ont été conservées et les petits lots ont fonctionné."
+      "h": "845bb6dfcc95",
+      "t": "**L’application web a planté lors de l’export de gros fichiers RAW.** Nos retouches ont été conservées et les petits lots ont été exportés sans problème."
     },
     "rev:lightcraft:v.bad[1]": {
       "h": "f92bfc77cfd8",
@@ -489,8 +489,8 @@
       "t": "Temps médians pour trois tâches avec 20 photos RAW · cinq séries chacune · du 24 au 26 décembre 2026"
     },
     "orig:lightroom:perf.method": {
-      "h": "9e2dc9962f03",
-      "t": "Nous avons chronométré darktable 5.8.0 et Lightroom Classic 16.1 le 25 décembre 2026, et RawTherapee 5.13 le 24 décembre 2026, sur trois Mac mini du même modèle (M4, 10 cœurs, 16 GB de mémoire, macOS 26.6.2). Nous avons chronométré notre propre version web de LightCraft 0.23.0 pour Agent-Native (publiée dans Agent-Native Desktop 0.2.2233), qui inclut notre correctif pour le plantage à l’export des gros fichiers RAW ; la version publiée par LightCraft ne comprend pas ce correctif et Get reste suspendu sur cette page. Nous l’avons exécutée dans Google Chrome 159.0.8154.113 le 26 décembre 2026, sur un quatrième Mac mini du même modèle. Lors d’un test de vitesse standard sur les quatre Mac, la vitesse du processeur est restée dans une marge de 0.6% (0.05% en monocœur, 0.59% en multicœur) et les écritures sur disque dans une marge de 8.0%, sous nos limites de 5% pour le processeur et de 25% pour le disque. RawTherapee a été chronométré avec une version précédente de notre outil, selon les mêmes règles. Chaque application a reçu les mêmes 20 photos RAW provenant d’appareils Canon, Sony, Nikon et Fujifilm. Nous avons retenu le temps médian. Les quatre applications ont effectué chaque tâche cinq fois. Les JPEG ont été enregistrés en qualité 90, en sRGB. Le chronomètre s’arrête quand l’image cesse de changer ou quand le dernier fichier est terminé. Chaque application dispose d’un dixième de seconde par tâche, sans pénalité. Une autre personne a vérifié les images sans voir les temps."
+      "h": "510647f24cd1",
+      "t": "Nous avons chronométré darktable 5.8.0 et Lightroom Classic 16.1 le 25 décembre 2026, et RawTherapee 5.13 le 24 décembre 2026, sur trois Mac mini du même modèle (M4, 10 cœurs, 16 GB de mémoire, macOS 26.6.2). Nous avons chronométré notre propre version web de LightCraft 0.23.0 pour Agent-Native (publiée dans Agent-Native Desktop 0.2.2233), qui inclut notre correctif pour le plantage à l’export des gros fichiers RAW ; la version publiée par LightCraft ne comprend pas ce correctif. Nous l’avons exécutée dans Google Chrome 159.0.8154.113 le 26 décembre 2026, sur un quatrième Mac mini du même modèle. Lors d’un test de vitesse standard sur les quatre Mac, la vitesse du processeur est restée dans une marge de 0.6% (0.05% en monocœur, 0.59% en multicœur) et les écritures sur disque dans une marge de 8.0%, sous nos limites de 5% pour le processeur et de 25% pour le disque. RawTherapee a été chronométré avec une version précédente de notre outil, selon les mêmes règles. Chaque application a reçu les mêmes 20 photos RAW provenant d’appareils Canon, Sony, Nikon et Fujifilm. Nous avons retenu le temps médian. Les quatre applications ont effectué chaque tâche cinq fois. Les JPEG ont été enregistrés en qualité 90, en sRGB. Le chronomètre s’arrête quand l’image cesse de changer ou quand le dernier fichier est terminé. Chaque application dispose d’un dixième de seconde par tâche, sans pénalité. Une autre personne a vérifié les images sans voir les temps."
     },
     "orig:lightroom:perf.limits": {
       "h": "f98effd1bce4",

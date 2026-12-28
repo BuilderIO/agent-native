@@ -45,20 +45,20 @@
       "t": "**Escolha o Lightroom para editar fotos no celular, sincronizar com a nuvem ou compartilhar álbuns na web.** O LightCraft mantém cada sessão de fotos em um computador, então você precisará encontrar outra forma de compartilhá-la."
     },
     "rev:lightcraft:takeaway": {
-      "h": "03497e78f217",
-      "t": "**O app independente serve para edição em um único computador se você aceitar os limites do alfa e cores RAW diferentes.** Pausamos o Get porque exportações RAW grandes travaram a versão web oferecida aqui.\n\nMantenha o Lightroom se você edita no celular, compartilha álbuns web ou precisa que anos de edições concluídas tenham a mesma aparência."
+      "h": "509ed3d0c625",
+      "t": "**O app independente serve para edição em um único computador se você aceitar os limites do alfa e cores RAW diferentes.** O aplicativo web travou ao exportar arquivos RAW grandes.\n\nMantenha o Lightroom se você edita no celular, compartilha álbuns web ou precisa que anos de edições concluídas tenham a mesma aparência."
     },
     "rev:lightcraft:feedback": {
       "h": "463db13fb849",
       "t": "Uma pessoa achou a interface do LightCraft muito parecida com a do Lightroom. Outra não conseguiu deixar as fotos com uma aparência boa, e uma terceira se decepcionou com as máscaras."
     },
     "rev:lightcraft:desc": {
-      "h": "187905c3ab23",
-      "t": "O LightCraft tem uma interface parecida com a do Lightroom. As exportações de arquivos RAW grandes travaram na versão web que testamos, então pausamos o Get por enquanto."
+      "h": "ef126541d355",
+      "t": "O LightCraft tem uma interface parecida com a do Lightroom. Para exportar arquivos RAW grandes, use a versão independente do LightCraft."
     },
     "rev:lightcraft:v.intro": {
-      "h": "b52737e12e47",
-      "t": "O **LightCraft** oferece controles conhecidos do Lightroom para editar fotos em RAW. Pausamos os downloads aqui porque exportações grandes podem travar o aplicativo."
+      "h": "4d6cb8f1ab19",
+      "t": "O **LightCraft** oferece controles conhecidos do Lightroom para editar fotos em RAW. Para exportar arquivos RAW grandes, use a versão independente do LightCraft."
     },
     "rev:lightcraft:v.good[0]": {
       "h": "ef3a42ccd28d",
@@ -73,8 +73,8 @@
       "t": "**Seus originais permanecem no mesmo lugar.** O aplicativo para desktop salva as edições separadamente no seu computador."
     },
     "rev:lightcraft:v.bad[0]": {
-      "h": "f4f75632b461",
-      "t": "Pausamos a opção Get porque **as exportações de arquivos RAW grandes travaram o aplicativo** sem aviso. Nossas edições foram preservadas, e os lotes menores funcionaram."
+      "h": "845bb6dfcc95",
+      "t": "**O aplicativo web travou ao exportar arquivos RAW grandes.** As edições foram preservadas e conseguimos exportar lotes menores."
     },
     "rev:lightcraft:v.bad[1]": {
       "h": "f92bfc77cfd8",
@@ -489,8 +489,8 @@
       "t": "Tempos medianos para três tarefas com 20 fotos RAW · cinco rodadas cada · de 24 a 26 de dezembro de 2026"
     },
     "orig:lightroom:perf.method": {
-      "h": "9e2dc9962f03",
-      "t": "Cronometramos darktable 5.8.0 e Lightroom Classic 16.1 em 25 de dezembro de 2026, e RawTherapee 5.13 em 24 de dezembro de 2026, em três Mac minis do mesmo modelo (M4, 10 núcleos, 16 GB de memória, macOS 26.6.2). Cronometramos nossa própria versão web do LightCraft 0.23.0 para Agent-Native (publicada no Agent-Native Desktop 0.2.2233), que inclui nossa correção para a falha na exportação de arquivos RAW grandes; a versão lançada pelos desenvolvedores do LightCraft não inclui essa correção, e a opção Get nesta página continua pausada. Executamos essa versão no Google Chrome 159.0.8154.113 em 26 de dezembro de 2026, em um quarto Mac mini do mesmo modelo. Em uma verificação padrão de velocidade nos quatro Macs, a velocidade do processador variou no máximo 0.6% (0.05% em núcleo único, 0.59% em vários núcleos), e as gravações no disco variaram no máximo 8.0%, dentro dos nossos limites de 5% para o processador e 25% para o disco. O tempo do RawTherapee foi medido com uma versão anterior do nosso cronômetro, seguindo as mesmas regras. Cada app recebeu as mesmas 20 fotos RAW de câmeras Canon, Sony, Nikon e Fujifilm. Consideramos o tempo intermediário. Todos os quatro apps executaram cada tarefa cinco vezes. Os JPEGs foram salvos em sRGB com qualidade 90. O cronômetro para quando a imagem para de mudar ou quando o último arquivo termina de ser criado. Cada app recebe um décimo de segundo por tarefa sem desconto. Outra pessoa conferiu as imagens sem ver os tempos."
+      "h": "510647f24cd1",
+      "t": "Cronometramos darktable 5.8.0 e Lightroom Classic 16.1 em 25 de dezembro de 2026, e RawTherapee 5.13 em 24 de dezembro de 2026, em três Mac minis do mesmo modelo (M4, 10 núcleos, 16 GB de memória, macOS 26.6.2). Cronometramos nossa própria versão web do LightCraft 0.23.0 para Agent-Native (publicada no Agent-Native Desktop 0.2.2233), que inclui nossa correção para a falha na exportação de arquivos RAW grandes; a versão lançada pelos desenvolvedores do LightCraft não inclui essa correção. Executamos essa versão no Google Chrome 159.0.8154.113 em 26 de dezembro de 2026, em um quarto Mac mini do mesmo modelo. Em uma verificação padrão de velocidade nos quatro Macs, a velocidade do processador variou no máximo 0.6% (0.05% em núcleo único, 0.59% em vários núcleos), e as gravações no disco variaram no máximo 8.0%, dentro dos nossos limites de 5% para o processador e 25% para o disco. O tempo do RawTherapee foi medido com uma versão anterior do nosso cronômetro, seguindo as mesmas regras. Cada app recebeu as mesmas 20 fotos RAW de câmeras Canon, Sony, Nikon e Fujifilm. Consideramos o tempo intermediário. Todos os quatro apps executaram cada tarefa cinco vezes. Os JPEGs foram salvos em sRGB com qualidade 90. O cronômetro para quando a imagem para de mudar ou quando o último arquivo termina de ser criado. Cada app recebe um décimo de segundo por tarefa sem desconto. Outra pessoa conferiu as imagens sem ver os tempos."
     },
     "orig:lightroom:perf.limits": {
       "h": "f98effd1bce4",

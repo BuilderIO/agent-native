@@ -45,20 +45,20 @@
       "t": "**Wählen Sie Lightroom für die Bearbeitung auf dem Smartphone, die Cloud-Synchronisierung oder gemeinsam genutzte Webalben.** LightCraft speichert einen Fotoshoot auf einem Computer, daher brauchen Sie eine eigene Möglichkeit, ihn zu teilen."
     },
     "rev:lightcraft:takeaway": {
-      "h": "03497e78f217",
-      "t": "**Die eigenständige App passt zum Bearbeiten auf einem einzigen Computer, wenn du Alpha-Grenzen und andere RAW-Farben akzeptieren kannst.** Wir haben Get pausiert, weil große RAW-Exporte in der hier angebotenen Webversion abstürzten.\n\nBehalte Lightroom, wenn du auf deinem Telefon bearbeitest, Webalben teilst oder brauchst, dass Jahre fertiger Bearbeitungen gleich aussehen."
+      "h": "509ed3d0c625",
+      "t": "**Die eigenständige App passt zum Bearbeiten auf einem einzigen Computer, wenn du Alpha-Grenzen und andere RAW-Farben akzeptieren kannst.** Beim Export großer RAW-Dateien stürzte die Web-App ab.\n\nBehalte Lightroom, wenn du auf deinem Telefon bearbeitest, Webalben teilst oder brauchst, dass Jahre fertiger Bearbeitungen gleich aussehen."
     },
     "rev:lightcraft:feedback": {
       "h": "463db13fb849",
       "t": "Eine Person fand das Layout von LightCraft Lightroom sehr ähnlich. Eine andere konnte ihre Fotos nicht ansprechend gestalten. Eine dritte war von der Maskierung enttäuscht."
     },
     "rev:lightcraft:desc": {
-      "h": "187905c3ab23",
-      "t": "LightCraft hat ein vertrautes Lightroom-Layout. Große RAW-Exporte ließen die Web-Version, die wir getestet haben, abstürzen. Deshalb haben wir Get vorerst pausiert."
+      "h": "ef126541d355",
+      "t": "LightCraft hat ein vertrautes Lightroom-Layout. Nutze für große RAW-Exporte die eigenständige Version von LightCraft."
     },
     "rev:lightcraft:v.intro": {
-      "h": "b52737e12e47",
-      "t": "**LightCraft** bietet dir vertraute Lightroom-Bedienelemente zum Bearbeiten von RAW-Fotos. Wir haben Downloads hier pausiert, da große Exporte die App zum Absturz bringen können."
+      "h": "4d6cb8f1ab19",
+      "t": "**LightCraft** bietet dir vertraute Lightroom-Bedienelemente zum Bearbeiten von RAW-Fotos. Nutze für große RAW-Exporte die eigenständige Version von LightCraft."
     },
     "rev:lightcraft:v.good[0]": {
       "h": "ef3a42ccd28d",
@@ -73,8 +73,8 @@
       "t": "**Ihre Originale bleiben unverändert.** Die Desktop-App speichert Ihre Bearbeitungen separat auf Ihrem Computer."
     },
     "rev:lightcraft:v.bad[0]": {
-      "h": "f4f75632b461",
-      "t": "Wir haben „Get“ pausiert, weil **große RAW-Exporte die App ohne Vorwarnung zum Absturz brachten**. Unsere Bearbeitungen blieben erhalten, und kleinere Stapel funktionierten."
+      "h": "845bb6dfcc95",
+      "t": "**Beim Export großer RAW-Dateien stürzte die Web-App ab.** Unsere Änderungen blieben erhalten und kleinere Stapel ließen sich exportieren."
     },
     "rev:lightcraft:v.bad[1]": {
       "h": "f92bfc77cfd8",
@@ -489,8 +489,8 @@
       "t": "Medianzeiten für drei Aufgaben mit 20 RAW-Fotos · jeweils fünf Durchläufe · 24. bis 26. Dezember 2026"
     },
     "orig:lightroom:perf.method": {
-      "h": "9e2dc9962f03",
-      "t": "Wir haben darktable 5.8.0 und Lightroom Classic 16.1 am 25. Dez. 2026 sowie RawTherapee 5.13 am 24. Dez. 2026 auf drei Mac minis desselben Modells gemessen (M4, 10 Kerne, 16 GB Arbeitsspeicher, macOS 26.6.2). Gemessen haben wir unseren eigenen Agent-Native-Web-Build von LightCraft 0.23.0 (veröffentlicht in Agent-Native Desktop 0.2.2233), der unseren Patch für den Absturz beim Export großer RAW-Dateien enthält. In der eigenen Version von LightCraft fehlt diese Fehlerbehebung, und „Get“ auf dieser Seite ist weiterhin pausiert. Wir haben den Build am 26. Dez. 2026 in Google Chrome 159.0.8154.113 auf einem vierten Mac mini desselben Modells ausgeführt. Bei einem standardisierten Geschwindigkeitstest auf allen vier Macs lag die Prozessorgeschwindigkeit innerhalb von 0.6% (0.05% bei einem Kern, 0.59% bei mehreren Kernen) und die Schreibgeschwindigkeit der Festplatte innerhalb von 8.0%. Damit lagen beide innerhalb unserer Grenzwerte von 5% für den Prozessor und 25% für die Festplatte. RawTherapee haben wir mit einer früheren Version unseres Timers und denselben Regeln gemessen. Jede App erhielt dieselben 20 RAW-Fotos von Kameras von Canon, Sony, Nikon und Fujifilm. Der mittlere Messwert zählt. Alle vier Apps führten jede Aufgabe fünfmal aus. Die JPEGs wurden mit Qualität 90 in sRGB gespeichert. Die Zeitmessung endet, sobald sich das Bild nicht mehr verändert oder die letzte Datei fertig ist. Für jede Aufgabe erhält jede App eine Zehntelsekunde ohne Abzug. Eine separate Person hat die Bilder geprüft, ohne die Messzeiten zu kennen."
+      "h": "510647f24cd1",
+      "t": "Wir haben darktable 5.8.0 und Lightroom Classic 16.1 am 25. Dez. 2026 sowie RawTherapee 5.13 am 24. Dez. 2026 auf drei Mac minis desselben Modells gemessen (M4, 10 Kerne, 16 GB Arbeitsspeicher, macOS 26.6.2). Gemessen haben wir unseren eigenen Agent-Native-Web-Build von LightCraft 0.23.0 (veröffentlicht in Agent-Native Desktop 0.2.2233), der unseren Patch für den Absturz beim Export großer RAW-Dateien enthält. In der eigenen Version von LightCraft fehlt diese Fehlerbehebung. Wir haben den Build am 26. Dez. 2026 in Google Chrome 159.0.8154.113 auf einem vierten Mac mini desselben Modells ausgeführt. Bei einem standardisierten Geschwindigkeitstest auf allen vier Macs lag die Prozessorgeschwindigkeit innerhalb von 0.6% (0.05% bei einem Kern, 0.59% bei mehreren Kernen) und die Schreibgeschwindigkeit der Festplatte innerhalb von 8.0%. Damit lagen beide innerhalb unserer Grenzwerte von 5% für den Prozessor und 25% für die Festplatte. RawTherapee haben wir mit einer früheren Version unseres Timers und denselben Regeln gemessen. Jede App erhielt dieselben 20 RAW-Fotos von Kameras von Canon, Sony, Nikon und Fujifilm. Der mittlere Messwert zählt. Alle vier Apps führten jede Aufgabe fünfmal aus. Die JPEGs wurden mit Qualität 90 in sRGB gespeichert. Die Zeitmessung endet, sobald sich das Bild nicht mehr verändert oder die letzte Datei fertig ist. Für jede Aufgabe erhält jede App eine Zehntelsekunde ohne Abzug. Eine separate Person hat die Bilder geprüft, ohne die Messzeiten zu kennen."
     },
     "orig:lightroom:perf.limits": {
       "h": "f98effd1bce4",
