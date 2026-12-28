@@ -253,8 +253,8 @@ export const cursor: GuideData = {
       {
         id: "merge",
         name: "Resolving merge conflicts",
-        values: ["partial", "verified", "partial"],
-        note: "In Cursor, you can keep either change or both right in the file, without AI. We couldn’t open the side-by-side editor. VS Code (OSS) shows the two versions above the result. Zed lets you take either side or both.",
+        values: ["verified", "verified", "partial"],
+        note: "In Cursor, you can keep either change or both right in the file, without AI. With the Git merge editor enabled, Cursor showed both changes side by side above the editable result. VS Code (OSS) shows the two versions above the result. Zed lets you take either side or both.",
         sources: [
           "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/vs-code-cursor/README.md#merge-conflicts-and-extensions",
           "https://github.com/microsoft/vscode/blob/c1c08d4bc39acf595a956a93846b9cd257d466af/src/vs/workbench/contrib/mergeEditor/browser/view/mergeEditor.ts#L112-L132",

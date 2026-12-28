@@ -214,8 +214,8 @@ export const vsCode: GuideData = {
       {
         id: "merge",
         name: "Resolving merge conflicts",
-        values: ["verified", "verified", "partial", "partial"],
-        note: "VS Code and VS Code (OSS) show the two versions above the result. Zed marks the conflict in the file and lets you take either side or both. In Cursor, you can keep either change or both right in the file, without AI. We couldn’t open the side-by-side editor.",
+        values: ["verified", "verified", "partial", "verified"],
+        note: "VS Code and VS Code (OSS) show the two versions above the result. Zed marks the conflict in the file and lets you take either side or both. In Cursor, you can keep either change or both right in the file, without AI. With the Git merge editor enabled, Cursor showed both changes side by side above the editable result.",
         sources: [
           "https://code.visualstudio.com/docs/sourcecontrol/merge-conflicts",
           "https://github.com/microsoft/vscode/blob/c1c08d4bc39acf595a956a93846b9cd257d466af/src/vs/workbench/contrib/mergeEditor/browser/view/mergeEditor.ts#L112-L132",
@@ -358,7 +358,7 @@ export const vsCode: GuideData = {
     ],
   },
   gridIntro:
-    "**Zed covers most of what VS Code does without borrowing its code.** What you give up is VS Code’s extensions, a side-by-side view of merge conflicts and working in a browser, and notebooks are limited.\n\nIn return, it’s better at editing many files at once. **VS Code (OSS) shares VS Code’s open-source core.**\n\nLive collaboration, dev containers and shortcuts just take more setup. **Cursor covers most of the same list.** Merge conflicts, live collaboration, port forwarding and working in a browser are only partly covered, and its code is closed.",
+    "**Zed covers most of what VS Code does without borrowing its code.** What you give up is VS Code’s extensions, a side-by-side view of merge conflicts and working in a browser, and notebooks are limited.\n\nIn return, it’s better at editing many files at once. **VS Code (OSS) shares VS Code’s open-source core.**\n\nLive collaboration, dev containers and shortcuts just take more setup. **Cursor covers most of the same list.** Live collaboration, port forwarding and working in a browser are only partly covered, and its code is closed.",
   feedback: [
     {
       name: "VS Code",

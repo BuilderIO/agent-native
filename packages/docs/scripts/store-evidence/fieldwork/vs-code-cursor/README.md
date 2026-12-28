@@ -36,6 +36,6 @@ In a separate, untimed check on a Mac, we used Cursor 3.36.4’s built-in **Comp
 
 ## Merge conflicts and extensions
 
-In Cursor 3.36.4 on a Mac, we checked two files while signed out. We could accept either change or both in the file without AI. We couldn’t open the side-by-side merge editor.
+In Cursor 3.36.4 on a Mac, we checked two files while signed out. We could accept either change or both in the file without AI. With `git.mergeEditor` enabled, the built-in `git.openMergeEditor` command showed Incoming and Current side by side above an editable Result. No extension was needed.
 
 Searching the extension catalog prompted us to sign in. Installing by ID worked for Python, Jupyter, Vim, Cline and httpYac. Cursor didn’t find Live Share or Microsoft’s C/C++ extension by ID in that session.
