@@ -5,8 +5,8 @@
       "t": "**Thunderbird 可以编辑你的 Google 日程。** 你的公开预约页面和付款留在应用之外。"
     },
     "alt:google-calendar:quickTake": {
-      "h": "821937283989",
-      "t": "在符合条件的套餐上进行付费预约，请**继续使用 Google Calendar**。**Thunderbird** 可让你在桌面端编辑 Google 日程。**Agent-Native Calendar** 可让访客自主选择时间。"
+      "h": "c4c93afa6733",
+      "t": "在符合条件的套餐上进行付费预约，请**继续使用 Google Calendar**。**Thunderbird** 可让你在桌面端编辑 Google 日程。**Agent-Native Calendar** 可跨日历显示空闲时间。"
     },
     "alt:google-calendar:overview": {
       "h": "c0503cb92edf",
@@ -189,12 +189,12 @@
       "t": "**家人无需做任何更改。**共享设置在 Google Calendar 中，因此共享日历仍会保持共享。"
     },
     "alt:google-calendar:app:calendar.rev.good[2]": {
-      "h": "dea0cbdf3472",
-      "t": "**受邀者可以选择时间。**他们可以在 Agent-Native Calendar 中，从你开放预约的时段里选择。"
+      "h": "a36b7c9aad9e",
+      "t": "**查看你何时有空。**预约页面排除了已被占用的时段。"
     },
     "alt:google-calendar:app:calendar.rev.bad[0]": {
-      "h": "b00d82490b23",
-      "t": "**访客能看到无法预订的时段。** 在我们的本地副本中，有两个时段看起来空闲，但尝试预订时却返回已被占用。我们尚未检查实时 Google 同步或托管预订。"
+      "h": "be02bda77dd6",
+      "t": "**分享前请先检查预约链接。**在托管网站上，一位访客提交了表单，但没有收到确认或错误提示，也没有出现任何日程。"
     },
     "alt:google-calendar:app:calendar.rev.qa[0].q": {
       "h": "a0004c7e5575",
@@ -301,8 +301,8 @@
       "t": "Google Calendar 可以让您将任务与日程放在一起管理。Thunderbird 在日历旁边提供任务列表。任务可以保存在支持任务的日历中。我们没有在 Agent-Native Calendar 中找到任务列表。"
     },
     "cmp:google-calendar:row:booking.note": {
-      "h": "bf07180f4581",
-      "t": "免费的个人 Google 账号可获得一个预约页面，但 Workspace Frontline 和 Essentials 不包含预约页面。受邀者可以在 Agent-Native Calendar 中，从你开放预约的时段里选择。Thunderbird 桌面日历没有预约页面。其开发者提供的独立 Appointment 服务可以创建预约页面，但需要使用 Thunderbird 账号登录。"
+      "h": "e9bcc4baddb0",
+      "t": "免费的个人 Google 账号可获得一个预约页面，但 Workspace Frontline 和 Essentials 不包含预约页面。Agent-Native Calendar 显示了可预约时段，但访客在托管网站上提交表单后并未创建日程。Thunderbird 桌面日历没有预约页面。其开发者提供的独立 Appointment 服务可以创建预约页面，但需要使用 Thunderbird 账号登录。"
     },
     "cmp:google-calendar:row:conflicts.note": {
       "h": "2c3dcc5a04a4",
@@ -385,8 +385,8 @@
       "t": "Agent-Native Calendar 是免费的 Calendly 替代品吗？"
     },
     "cmp:google-calendar:qa[2][1]": {
-      "h": "63bf21e893f3",
-      "t": "受邀者可以从你开放预约的时段里选择。免费的个人 Google 账号已经包含一个预约页面，可以先从这里开始。"
+      "h": "a62d4ac573fc",
+      "t": "Agent-Native Calendar 显示了空闲时段，但我们的访客没有收到确认，也没有出现任何日程。免费的个人 Google 账号已经包含一个预约页面，可以先从这里开始。"
     },
     "cmp:google-calendar:qa[2][2]": {
       "h": "903a4e0d600e",
