@@ -1,10 +1,9 @@
-import { mailcraftTrial, outlookTrial } from "../outlook-performance";
+import { outlookTrial } from "../outlook-performance";
 import type { GuideData } from "./types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const outlook: GuideData = {
   slug: "outlook",
   trial: outlookTrial,
-  additionalTrials: [mailcraftTrial],
   grid: {
     apps: ["Microsoft Outlook", "MailCraft", "Thunderbird"],
     rows: [
@@ -273,5 +272,5 @@ export const outlook: GuideData = {
   takeaway:
     "**Try Thunderbird first** if you want a free mail and calendar app for several accounts.\n\n**Try MailCraft’s desktop app** if you miss classic Outlook, and keep Outlook while you do. For an old .pst file, expect to use its command-line tool.\n\nStay with Outlook if your employer won’t approve another mail app.",
   method:
-    "We compared Microsoft’s help pages with MailCraft’s documentation, release notes and list of known gaps. For Outlook for Mac 16.118, we checked the English menu commands and account choices in the app’s files. We didn’t connect a mailbox, send messages or book rooms. In the browser edition, 0.17.1, we chose the .pst import command. MailCraft said the browser couldn’t import the file. We didn’t select a file or connect an account. We relied on documentation and user reports for sign-in, sending mail and arranging meetings. Thunderbird’s answers come from its makers’ code in the current stable release. For the pictures, we opened Thunderbird 153.9, its long-term release, on Linux with made-up mail and events. We didn’t connect an account or test its features there. We timed the two free apps separately, on Linux. The feature comparison doesn’t cover searching mail or attaching files.",
+    "We compared Microsoft’s help pages with MailCraft’s documentation, release notes and list of known gaps. For Outlook for Mac 16.118, we checked the English menu commands and account choices in the app’s files. We didn’t connect a mailbox, send messages or book rooms. In the browser edition, 0.17.1, we chose the .pst import command. MailCraft said the browser couldn’t import the file. We didn’t select a file or connect an account. We relied on documentation and user reports for sign-in, sending mail and arranging meetings. Thunderbird’s answers come from its makers’ code in the current stable release. For the pictures, we opened Thunderbird 153.9, its long-term release, on Linux with made-up mail and events. We didn’t connect an account or test its features there. The feature comparison doesn’t cover searching mail or attaching files.",
 };

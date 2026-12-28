@@ -1,17 +1,23 @@
-# Outlook and Thunderbird on a Mac, December 27, 2026
+# Outlook, Thunderbird and MailCraft on a Mac, December 28, 2026
 
-Both apps used made-up mail on our local IMAP server. We sent no mail. Thunderbird went first in rounds one and three, Outlook in round two. We used the middle of three times in milliseconds.
+Outlook 16.118 (16.118.26121439), Thunderbird 162.0 and the MailCraft 0.19.0 Mac desktop app (universal unsigned disk image) on one Mac mini (Mac14,3, 16 GB, macOS 26.6.2). All three used made-up mail on our local IMAP server: Inbox 6001, Archive 2000, Sent 300. We checked all three counts in MailCraft and Thunderbird. In Outlook we checked Inbox and Sent; Archive showed 1990 unread and we did not read its total. Outlook and MailCraft connected through a local TLS proxy, Thunderbird without one. We sent no mail.
 
-| Job                            | Microsoft Outlook | Thunderbird      | Actions per round |
-| ------------------------------ | ----------------- | ---------------- | ----------------- |
-| Start and show the inbox       | 912, 887, 936     | 1139, 1200, 1191 | 1                 |
-| Search Archive seven times     | 3658, 3511, 3570  | 2483, 2423, 2434 | 7                 |
-| Open seven messages in Archive | 3227, 3076, 3159  | 798, 805, 842    | 7                 |
+App order, the same for each job: round 1 Thunderbird, MailCraft, Outlook; round 2 MailCraft, Outlook, Thunderbird; round 3 Outlook, Thunderbird, MailCraft. We used the middle of three times in milliseconds.
 
-After a practice start we quit each app fully before every launch. The clock ran from the open command to the first frame with readable senders and subjects. Each search found one known message. Thunderbird’s Quick Filter starts searching as text arrives, so we timed from the paste. In Outlook we started at Return with Current Folder selected. We stopped when the matching row was readable.
+| Job                            | Microsoft Outlook | Thunderbird      | MailCraft     | Actions per round |
+| ------------------------------ | ----------------- | ---------------- | ------------- | ----------------- |
+| Start and show the inbox       | 1025, 993, 997    | 1395, 5025, 1445 | 487, 485, 509 | 1                 |
+| Search Archive three times     | 1765, 1849, 1860  | 1082, 1038, 1042 | 155, 190, 176 | 3                 |
+| Open seven messages in Archive | 3020, 3035, 2960  | 914, 896, 996    | 798, 809, 842 | 7                 |
 
-Both apps had downloaded Archive before we opened messages. We timed each click until the first frame from which the reading pane stayed unchanged. The apps sorted messages with the same date differently, so we opened different messages of the same size and format. We added the seven waits for each repeated job, excluding gaps. Each action gets a 100 ms allowance.
+Start: all three apps quit and their processes gone, an 8 second wait, then open. The clock stopped at the first frame from which the inbox list stayed unchanged. In Thunderbird's second round the rows were first readable at 4825 ms and a reply count arrived at 5025 ms. The rows-only times in rounds 1 and 3 were 1195 and 1229 ms.
 
-Outlook scored 74.78 (C) and Thunderbird 94.72 (A). Omitting one round at a time gave Outlook 74.65 to 75.59 and Thunderbird 94.58 to 95.79. Waiting for all motion to stop at startup and during search would give 72.56 and 91.87 respectively.
+Search: all three quit, one app launched alone, a 10 second wait, then searches for the notes numbered 1042, 1237 and 1389, pasted with Archive selected. Thunderbird used the Quick Filter bar, MailCraft its top search box, and Outlook its search box with Current Folder, followed by Return. The clock ran from the paste, or Return, to the first recorded frame that matched the settled result list.
 
-We excluded earlier attempts where our server returned blank messages and accessibility polling lagged behind the screen. Before counting searches we fixed the server’s handling of search strings and character sets. The fixes did not affect the commands used for startup and opening downloaded messages. We repeated two overlapping search runs. Zettlr stayed open in the background at about 15% CPU use. A remote mail server could change these results.
+Open seven: all three left running. We timed each click until the reading pane stopped changing and added the seven waits. Each app opened the first seven rows in its own Archive order, so the messages differed between apps. They had already been opened in practice.
+
+A fourth job, opening an attachment, took under a second in every app (Outlook 656, 645, 648; Thunderbird 165, 132, 115; MailCraft 774, 737, 746), so it does not count toward the grade.
+
+Each action gets a 100 ms allowance. MailCraft scored 100 (A), Thunderbird 57.04 (C) and Outlook 42.31 (D). Omitting one round at a time gave Thunderbird 43.33 to 56.94 and Outlook 42.25 to 43.00. We did not log background apps for each round. A remote mail server could change these results.
+
+We replaced an earlier search set that ran against an older version of our test server, which did not answer some of Outlook's requests.
