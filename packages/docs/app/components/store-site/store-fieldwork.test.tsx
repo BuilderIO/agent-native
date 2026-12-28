@@ -1219,8 +1219,9 @@ it("keeps the cloud results separate from the self-hosted Umami comparison", () 
     96.04,
     2,
   );
+  // oracle-change: Umami was retimed on a Mac with ten times the page views on December 27.
   expect(rows.find((row) => row.app === "Umami")?.performance).toBeCloseTo(
-    24.43,
+    83.46,
     2,
   );
   const report = reviewReport(review);
