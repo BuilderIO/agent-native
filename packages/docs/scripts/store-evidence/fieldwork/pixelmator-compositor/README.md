@@ -8,7 +8,7 @@ The picture is one we made ourselves: a PSD of 10,240 by 7,680 pixels with two l
 - **Exporting a PNG:** from the first click until the PNG is completely written, the picture is still and no progress sign is showing.
 - **Shrinking it to half its width and height:** from the first click until the smaller picture has stopped changing, plus a click on the other layer until that has finished.
 
-Starting the app doesn’t count. Entering the file’s name and folder doesn’t count unless the app is working during that time. Before the timed opening, the app had already opened this picture and a second one. Each app did every job three times and the middle time counts. A separate reader checked the pictures of all rounds without seeing the times. [All 18 counted times in milliseconds](runs.csv)
+Starting the app doesn’t count. Entering the file’s name and folder doesn’t count unless the app is working during that time. Before the timed opening, the app had already opened this picture and a second one. Each app did every job three times and the middle time counts. For opening and resizing, a separate reader checked the pictures of all rounds without seeing the times. For the PNG export, we checked the final pictures ourselves. [All 18 counted times in milliseconds](runs.csv)
 
 | Job                                       | Pixelmator Pro | Compositor   |
 | ----------------------------------------- | -------------- | ------------ |
