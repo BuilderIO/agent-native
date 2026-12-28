@@ -111,7 +111,7 @@ export const solidworksAlternatives: AlternativesGuide = {
         intro:
           "SolidCraft suits parts you design from scratch for 3D printing. You can revisit earlier edits in a browser, but Agent-Native’s chat couldn’t build a part in our test.",
         good: [
-          "**Keep several sizes in one design.** Double-click a sketch dimension to change it. Check the size after reopening if you’ve already extruded the part.",
+          "**Keep several sizes in one design.** Double-click a sketch dimension to change it. After extrusion, use Parameters to resize it.",
           "**Use your own slicer.** In PrusaSlicer, both STL files from SolidCraft’s Mac command-line tool kept the plate’s dimensions and both holes stayed open through all 40 layers. The single hole in a different plate exported as 3MF from the web app stayed open on all 20 layers. We didn’t print either part.",
           "**Browser designs download as local .sc files.** Reopening our downloaded file kept the solid body intact.",
           "**You can connect an AI assistant in SolidCraft’s own desktop app.** One user modeled a part from a pencil sketch using Codex through MCP.",

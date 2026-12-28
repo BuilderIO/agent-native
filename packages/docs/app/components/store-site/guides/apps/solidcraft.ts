@@ -92,7 +92,7 @@ export const solidcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "**Double-click a dimension in the sketch and enter the new size.** Check it again after reopening. We changed a sketch to 80 mm, but in a separate test a later change to 60 mm after extrusion didn’t stick.",
+            "**Double-click a dimension in the sketch and enter the new size.** For an extruded part, open Parameters and change the dimension there. Our new size stayed in place after saving and reopening.",
           ],
         },
         {
@@ -230,7 +230,7 @@ export const solidcraft: AppGuide = {
     "We compared SolidCraft with SOLIDWORKS Design Standard. On a Mac, we tried building a part with Codex in Agent-Native 0.2.2439 and SolidCraft 0.62.0. The chat could see the design but had no tools to change it. For shortcuts and desktop chat, we used SolidCraft’s 0.69.1 documentation.",
   method: [
     [
-      "On a Mac in SolidCraft 0.62.0, the web edition installed by Agent-Native, we double-clicked a sketch dimension and changed it to 80 mm. We placed front and projected views with the pointer. In a separate check, a change from 80 to 60 mm after extrusion didn’t persist when we reopened the part. We used SolidCraft’s commands for the assembly joints, overlap check, part sizes, patterns, mirror, loft, sweep, flat pattern, surface thickening and OBJ, 3MF and IGES exports. We opened the results in the app.",
+      "On a Mac in SolidCraft 0.62.0, the web edition installed by Agent-Native, we double-clicked a sketch dimension and changed it to 80 mm. We placed front and projected views with the pointer. After extrusion, we changed 80 to 60 mm in Parameters, saved the part and reopened it. The dimension still read 60 mm. We used SolidCraft’s commands for the assembly joints, overlap check, part sizes, patterns, mirror, loft, sweep, flat pattern, surface thickening and OBJ, 3MF and IGES exports. We opened the results in the app.",
     ],
     ["We reopened a .sc design from the web version on a Mac."],
     [
@@ -263,7 +263,7 @@ export const solidcraft: AppGuide = {
       "SolidCraft exports color, metal and roughness. See-through parts and image textures can stop the export.",
     "flat-pattern": "Both fold sheet metal and save the flat shape as DXF.",
     "constrained-sketches":
-      "We changed a sketch dimension in SolidCraft. Check the size after reopening if you edit it after extrusion.",
+      "A change in SolidCraft’s Parameters dialog survived saving and reopening the part.",
     "assembly-motion":
       "SOLIDWORKS calls the connections mates. SolidCraft calls them joints.",
     "dimensioned-drawings":
