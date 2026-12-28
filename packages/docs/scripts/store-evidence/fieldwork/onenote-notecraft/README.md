@@ -38,3 +38,5 @@ NoteCraft used to leave tables behind when we copied or cut a page. The version 
 We used real Command-C, Command-X and Command-V on two Macs. TextEdit received a real table with every cell and the text around it. Checklist items arrived as ☑ and ☐ symbols. In a longer note with 32 tables, all 672 cells came through. After a cut, one Command-Z brought the whole note back.
 
 WordCraft received a real table when both apps came from Get in Agent-Native Desktop. When we ran both in Chrome instead, the table arrived as plain lines with tabs between the cells.
+
+We also copied a 2x2 table out of WordCraft 0.21.0, installed through Get the same day. Copying to TextEdit gave a real table. Of three cuts, the first put only plain text with tabs on the clipboard and the other two included the table. One Command-Z restored the original. Pasted into NoteCraft, every value arrived, but the lines before and after the table became extra rows, making it 5x2.
