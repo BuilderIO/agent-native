@@ -511,6 +511,10 @@
     "rev:deckcraft:story:presenting-with-deckcraft.clip.alt": {
       "h": "bffb5a880a5a",
       "t": "محرر DeckCraft على الويب على مجموعة Northern Lights حيث يطبق تبويب Transitions انتقال Push على الشريحة 1 ويغير Duration من 0.7s إلى 1s، ثم يعيد التراجع وفتح تبويب Home العرض البدئي"
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.clip.alt": {
+      "h": "0424a72cc18a",
+      "t": "محرر DeckCraft على الويب مع عنوان Northern Lights محددًا على الشريحة 1 حيث يلصق Command-V النص العادي Aurora Season Guide بتنسيق مطابق، ثم يعيد التراجع Northern Lights"
     }
   }
 }

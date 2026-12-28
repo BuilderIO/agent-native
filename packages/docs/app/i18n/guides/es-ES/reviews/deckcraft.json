@@ -511,6 +511,10 @@
     "rev:deckcraft:story:presenting-with-deckcraft.clip.alt": {
       "h": "bffb5a880a5a",
       "t": "El editor web de DeckCraft en la presentación Northern Lights donde la pestaña Transitions aplica una transición Push a la diapositiva 1 y cambia Duration de 0.7s a 1s, y luego deshacer y abrir la pestaña Home restaura la vista inicial"
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.clip.alt": {
+      "h": "0424a72cc18a",
+      "t": "El editor web de DeckCraft con el título Northern Lights seleccionado en la diapositiva 1 donde Command-V pega el texto plano Aurora Season Guide con el estilo coincidente, y luego deshacer restaura Northern Lights"
     }
   }
 }

@@ -1,6 +1,7 @@
 import { deckcraftFlagOverflow, workflowImage } from "../../workflow-clips";
 import {
   clipSlide,
+  deckcraftCopyPaste,
   deckcraftFonts,
   deckcraftPresenting,
   deckcraftSorterClip,
@@ -249,6 +250,7 @@ export const deckcraft: AppGuide = {
           href: "https://github.com/storytold/deckcraft/issues/2316",
         },
       ],
+      clip: deckcraftCopyPaste,
     },
   ],
   notes: {

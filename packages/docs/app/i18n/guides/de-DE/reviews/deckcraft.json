@@ -511,6 +511,10 @@
     "rev:deckcraft:story:presenting-with-deckcraft.clip.alt": {
       "h": "bffb5a880a5a",
       "t": "Der DeckCraft-Webeditor auf dem Northern-Lights-Deck, bei dem die Registerkarte Transitions einen Push-Übergang auf Folie 1 anwendet und Duration von 0.7s auf 1s ändert, und Undo und das Öffnen der Registerkarte Home dann die Ausgangsansicht wiederherstellen"
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.clip.alt": {
+      "h": "0424a72cc18a",
+      "t": "Der DeckCraft-Webeditor mit ausgewähltem Northern-Lights-Titel auf Folie 1, bei dem Command-V den Klartext Aurora Season Guide in passender Formatierung einfügt und Undo dann Northern Lights wiederherstellt"
     }
   }
 }
