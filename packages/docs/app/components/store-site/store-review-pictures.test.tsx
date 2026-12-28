@@ -35,6 +35,11 @@ it.each(reviews)(
     const page = show(review);
     const gallery = find(page, "#interface");
     expect(page.querySelector('img[src*="photocraft-brush"]')).toBeNull();
+    if (review.id === "photocraft") {
+      expect(
+        page.querySelector('img[src*="photocraft-paint-strokes"]'),
+      ).not.toBeNull();
+    }
     for (const example of page.querySelectorAll("[data-mod-example]")) {
       const poster = find(example, "img").getAttribute("src");
       expect(find(example, "a").getAttribute("href")).toContain(
