@@ -529,7 +529,7 @@
       "t": "3つのいずれも離れずに、変更をレビューしたりコミットしたりできます。"
     },
     "cmp:cursor:row:debugging.note": {
-      "h": "d2eab1c5d759",
+      "h": "87a0d9a00ca4",
       "t": "Cursor と Zed にはデバッガーがあります。Open VSX には Python デバッガーが掲載されています。VS Code (OSS) でも同じようにデバッグでき、言語用のデバッガーを拡張機能としてインストールします。"
     },
     "cmp:cursor:row:vscode-extensions.note": {
@@ -565,8 +565,8 @@
       "t": "Cursor と Zed では、ファイルを指定せずにコードについて質問できます。エージェントがプロジェクト内を検索します。VS Code (OSS) では、検索はエージェント拡張機能が行います。"
     },
     "cmp:cursor:row:extensions.note": {
-      "h": "7de3a0ff67b2",
-      "t": "Cursor と VS Code (OSS) は Open VSX を使います。それははるかに大きいです。Zed には独自のカタログがあります。"
+      "h": "8e7673ad219a",
+      "t": "Cursor と VS Code (OSS) は Open VSX を使います。それははるかに大きいです。Zed には独自のカタログがあります。Cursorでは検索するためにサインインを求められました。サインアウトした状態でもID指定でPython、Jupyter、Vim、Cline、httpYacをインストールできましたが、Live ShareやMicrosoftのC/C++拡張機能はその方法では見つかりませんでした。"
     },
     "cmp:cursor:row:panels.note": {
       "h": "6086cfadf3d9",
@@ -589,7 +589,7 @@
       "t": "Cursor と Zed は MCP に対応しています。MCP を使うと、データベースやチケット管理ツールなどにエージェントを接続できます。VS Code (OSS) も MCP サーバーの設定を読み込めます。エージェントからの接続には拡張機能を使います。"
     },
     "cmp:cursor:row:agents.note": {
-      "h": "46594bba7650",
+      "h": "dca8cebe2a9a",
       "t": "Cursor と Zed は Claude Code と Codex に対応しています。Open VSX には両方の拡張機能が掲載されています。VS Code (OSS) では Microsoft の Marketplace ではなく、Open VSX からインストールします。"
     },
     "cmp:cursor:row:parallel.note": {
@@ -597,15 +597,15 @@
       "t": "Cursor と Zed では、複数のエージェントを同時に実行できます。VS Code (OSS) ではエージェントは拡張機能から利用するため、複数のエージェントも拡張機能経由で実行できます。"
     },
     "cmp:cursor:row:merge.note": {
-      "h": "af4d3ab329e0",
-      "t": "Cursor では、ファイル内の1つまたはすべての競合をエージェントに解決させられます。ドキュメントには、2つのバージョンを並べて表示する機能の記載はありません。VS Code (OSS) では、結果の上に2つのバージョンが表示されます。Zed では、どちらか一方、または両方を採用できます。"
+      "h": "21a9aef71ff6",
+      "t": "Cursorでは、AIを使わずにファイル内でどちらか一方または両方の変更を残せます。並列マージエディターは開けませんでした。VS Code (OSS)は結果の上に2つのバージョンを表示します。Zedではどちらか一方または両方を選べます。"
     },
     "cmp:cursor:row:notebooks.note": {
       "h": "b2c673fb608e",
       "t": "Cursor では無料の拡張機能を使って Jupyter ノートブックを開けます。VS Code (OSS) には Jupyter ノートブックファイル用のエディターが含まれています。セルを実行できるかは確認できていません。Zed では通常のファイル内のセルを実行できますが、ノートブック専用のエディターはありません。"
     },
     "cmp:cursor:row:web-requests.note": {
-      "h": "d29794cee235",
+      "h": "7697f529847d",
       "t": "Cursor には無料の httpYac 拡張機能があります。Open VSX にも掲載されており、VS Code (OSS) でも同じように使えます。Zed の Kulala HTTP 拡張機能を使うには、別のツールが必要です。"
     },
     "cmp:cursor:row:containers.note": {

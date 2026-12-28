@@ -429,8 +429,8 @@
       "t": "Wechseln Sie zu Excalidraw, wenn Sie meist in kleinen Gruppen skizzieren, erklären und brainstormen. Gäste können kostenlos gemeinsam skizzieren.\n\nWechseln Sie zu Mermaid Live Editor, wenn Ihre Diagramme neben Code oder Dokumenten stehen und sich oft ändern.\n\nWenn Sie bereits ein Mermaid-Flussdiagramm haben, fügen Sie seinen Text in Excalidraw ein, damit die Gruppe die Kästen gemeinsam neu anordnen kann. Behalten Sie den ursprünglichen Text, weil Änderungen an der Zeichnung ihn nicht aktualisieren.\n\n**Bleiben Sie bei Miro, wenn Sie Workshops durchführen**, viele Gäste einladen oder langlebige Boards pflegen, auf die ein ganzes Team angewiesen ist. Starter- und höhere Pläne enthalten einen Timer und Abstimmungen.\n\nDie kostenlosen Alternativen hier kommen an Miros Kombination aus Workshop-Tools, Vorlagen und Verbindungen zu anderen Apps nicht heran."
     },
     "cmp:miro:method": {
-      "h": "4b9827e0baf2",
-      "t": "Miro erhielt in mindestens 11 der 12 Monate Updates. Homebrew verzeichnet Version 0.11.134 vom March 1, 2026. Januar konnten wir nicht verifizieren, aber so oder so lautet die Bewertung A.\n\nWir haben die kostenlosen Webversionen von Excalidraw und Mermaid Live Editor verwendet. Miros Funktionen haben wir anhand der eigenen Seiten geprüft. Zum Verschieben und Zoomen haben wir Miros öffentliche Flussdiagramm-Vorschau verwendet."
+      "h": "ce3a6e823398",
+      "t": "Für das Miro-Bild haben wir ein Beispiel-Board erstellt und Avatar, Werbehinweis, KI-Eingabe und Meeting-Steuerelemente per CSS ausgeblendet. Miro erhielt in mindestens 11 der 12 Monate Updates. Homebrew verzeichnet Version 0.11.134 vom March 1, 2026. Januar konnten wir nicht verifizieren, aber so oder so lautet die Bewertung A.\n\nWir haben die kostenlosen Webversionen von Excalidraw und Mermaid Live Editor verwendet. Miros Funktionen haben wir anhand der eigenen Seiten geprüft. Zum Verschieben und Zoomen haben wir Miros öffentliche Flussdiagramm-Vorschau verwendet."
     },
     "cmp:miro:row:together.note": {
       "h": "8ebab6a2f1c6",

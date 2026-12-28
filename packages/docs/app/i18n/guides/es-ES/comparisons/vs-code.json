@@ -725,8 +725,8 @@
       "t": "Los cuatro tienen uno. En VS Code (OSS), los comandos se ejecutan en el equipo que aloja el editor."
     },
     "cmp:vs-code:row:debugging.note": {
-      "h": "fa37430017f9",
-      "t": "VS Code, Zed y Cursor tienen depuradores. Open VSX incluye el depurador de Python,. En VS Code (OSS), la depuración funciona igual, con depuradores de lenguaje instalados como extensiones."
+      "h": "df465886686d",
+      "t": "VS Code, Zed y Cursor tienen depuradores. Open VSX incluye el depurador de Python. En VS Code (OSS), la depuración funciona igual, con depuradores de lenguaje instalados como extensiones."
     },
     "cmp:vs-code:row:vscode-extensions.note": {
       "h": "bc883ba2e196",
@@ -761,8 +761,8 @@
       "t": "VS Code, VS Code (OSS) y Zed te permiten seleccionar dos archivos para ver las diferencias. En Cursor, usa el comando integrado Compare Active File With…"
     },
     "cmp:vs-code:row:extensions.note": {
-      "h": "decfbe0317ea",
-      "t": "VS Code tiene, con diferencia, el catálogo más grande. VS Code (OSS) usa uno más pequeño llamado Open VSX, al igual que Cursor. Zed tiene su propio catálogo."
+      "h": "1280a39c7e3e",
+      "t": "VS Code tiene, con diferencia, el catálogo más grande. VS Code (OSS) usa uno más pequeño llamado Open VSX, al igual que Cursor. Zed tiene su propio catálogo. Cursor nos pidió iniciar sesión para buscar. Pudimos instalar Python, Jupyter, Vim, Cline y httpYac por ID sin iniciar sesión. Cursor no encontró Live Share ni la extensión C/C++ de Microsoft de ese modo."
     },
     "cmp:vs-code:row:panels.note": {
       "h": "d005645f757f",
@@ -777,24 +777,24 @@
       "t": "VS Code y Zed te permiten cambiar de modelo. Para las sugerencias en VS Code (OSS), la extensión gratuita Twinny es compatible con Mistral, DeepSeek y OpenRouter. Cursor también permite cambiar de modelo, pero para usar en su agente modelos de otras empresas necesitas un plan mensual de $30 o más en los nuevos planes individuales, además del uso. Los proveedores pueden cobrar por el uso."
     },
     "cmp:vs-code:row:agents.note": {
-      "h": "6989b0de4338",
-      "t": "VS Code, Zed y Cursor son compatibles con Claude Code y Codex. Open VSX incluye ambas extensiones,. VS Code (OSS) las instala desde Open VSX en lugar del Marketplace de Microsoft."
+      "h": "865cd1aafce2",
+      "t": "VS Code, Zed y Cursor son compatibles con Claude Code y Codex. Open VSX incluye ambas extensiones. VS Code (OSS) las instala desde Open VSX en lugar del Marketplace de Microsoft."
     },
     "cmp:vs-code:row:parallel.note": {
       "h": "767026dcd7b4",
       "t": "VS Code, Zed y Cursor pueden ejecutar más de un agente a la vez. En VS Code (OSS), los agentes se obtienen mediante extensiones, así que puedes ejecutar varios de ellos."
     },
     "cmp:vs-code:row:merge.note": {
-      "h": "ba1e31910706",
-      "t": "VS Code y VS Code (OSS) muestran las dos versiones encima del resultado. Zed marca el conflicto en el archivo y te permite elegir cualquiera de las dos versiones o ambas. En Cursor, puedes pedirle al agente que resuelva los conflictos."
+      "h": "bd38f5812cd7",
+      "t": "VS Code y VS Code (OSS) muestran las dos versiones sobre el resultado. Zed marca el conflicto en el archivo y te permite elegir cualquiera de los dos lados o ambos. En Cursor, puedes conservar cualquiera de los cambios o ambos directamente en el archivo, sin IA. No pudimos abrir el editor en paralelo."
     },
     "cmp:vs-code:row:notebooks.note": {
       "h": "2a1142ad1eae",
       "t": "VS Code abre cuadernos de Jupyter con una extensión gratuita. VS Code (OSS) incluye un editor para archivos de cuadernos de Jupyter. No hemos comprobado si puede ejecutar las celdas. Zed puede ejecutar celdas en un archivo normal, pero no tiene un editor completo para cuadernos. Cursor ejecuta las celdas de cuadernos con la extensión gratuita de Jupyter."
     },
     "cmp:vs-code:row:web-requests.note": {
-      "h": "57b4d94b7f2f",
-      "t": "VS Code tiene la extensión gratuita httpYac. Open VSX también la incluye,, y funciona igual en VS Code (OSS). La extensión HTTP Kulala de Zed necesita una herramienta aparte. Cursor puede usar httpYac desde Open VSX."
+      "h": "df8cd66ea991",
+      "t": "VS Code tiene la extensión gratuita httpYac. Open VSX también la incluye, y funciona igual en VS Code (OSS). La extensión HTTP Kulala de Zed necesita una herramienta aparte. Cursor puede usar httpYac desde Open VSX."
     },
     "cmp:vs-code:row:containers.note": {
       "h": "7cad32c94b3c",
