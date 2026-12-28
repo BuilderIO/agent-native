@@ -591,6 +591,10 @@
     "rev:mermaid:story:database.clip.alt": {
       "h": "0dd9848768c7",
       "t": "Mermaid Live Editor 显示一张虚构的机场数据库 erDiagram，输入 BOOKING ||--|{ TICKET : \"issues\" 会在 BOOKING 下方添加一个已链接的 TICKET 表，然后删除该行恢复三表图"
+    },
+    "rev:mermaid:story:picture.clip.alt": {
+      "h": "de45d73d615c",
+      "t": "Mermaid Live Editor 显示一张虚构的五节点航班计划流程图，打开 Export 菜单后 Download PNG 在 SVG 旁高亮，然后按 Escape 关闭菜单并恢复编辑器"
     }
   }
 }

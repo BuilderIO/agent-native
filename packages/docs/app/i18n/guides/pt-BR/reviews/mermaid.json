@@ -591,6 +591,10 @@
     "rev:mermaid:story:database.clip.alt": {
       "h": "0dd9848768c7",
       "t": "Mermaid Live Editor com um diagrama de relações de banco de dados aeroportuário fictício onde digitar BOOKING ||--|{ TICKET : \"issues\" adiciona uma tabela TICKET ligada abaixo de BOOKING, e excluir a linha restaura o diagrama de três tabelas"
+    },
+    "rev:mermaid:story:picture.clip.alt": {
+      "h": "de45d73d615c",
+      "t": "O Mermaid Live Editor com um fluxograma fictício de plano de voo de cinco nós onde abrir o menu Export destaca Download PNG ao lado de SVG, e pressionar Escape fecha o menu e restaura o editor"
     }
   }
 }

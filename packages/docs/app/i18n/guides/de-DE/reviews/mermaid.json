@@ -591,6 +591,10 @@
     "rev:mermaid:story:database.clip.alt": {
       "h": "0dd9848768c7",
       "t": "Mermaid Live Editor mit einem fiktiven Flughafen-Datenbankdiagramm, bei dem die Eingabe von BOOKING ||--|{ TICKET : \"issues\" eine verknüpfte TICKET-Tabelle unter BOOKING hinzufügt und das Löschen der Zeile dann das Drei-Tabellen-Diagramm wiederherstellt"
+    },
+    "rev:mermaid:story:picture.clip.alt": {
+      "h": "de45d73d615c",
+      "t": "Mermaid Live Editor mit einem fiktiven Flugplan-Flussdiagramm mit fünf Knoten, bei dem das Öffnen des Export-Menüs Download PNG neben SVG hervorhebt und Escape das Menü dann schließt und den Editor wiederherstellt"
     }
   }
 }

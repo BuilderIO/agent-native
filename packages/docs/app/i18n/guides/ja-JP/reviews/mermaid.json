@@ -591,6 +591,10 @@
     "rev:mermaid:story:database.clip.alt": {
       "h": "0dd9848768c7",
       "t": "架空の空港データベース erDiagram を表示する Mermaid Live Editor で、BOOKING ||--|{ TICKET : \"issues\" と入力すると BOOKING の下にリンクした TICKET テーブルが追加され、その行を削除すると3テーブルの図に戻ります"
+    },
+    "rev:mermaid:story:picture.clip.alt": {
+      "h": "de45d73d615c",
+      "t": "架空の5ノードのフライトプランフローチャートを表示する Mermaid Live Editor で、Export メニューを開くと SVG の横で Download PNG がハイライトされ、Escape を押すとメニューが閉じてエディターに戻ります"
     }
   }
 }

@@ -798,6 +798,15 @@ export const mermaidDatabase: StudyClip = {
   alt: 'Mermaid Live Editor with a fictional airport database erDiagram where typing BOOKING ||--|{ TICKET : "issues" adds a TICKET table linked below BOOKING, then deleting the line restores the three-table diagram',
 };
 
+export const mermaidPictureExport: StudyClip = {
+  src: "/store-preview/guides/mermaid-review/mermaid-picture.mp4?v=bb2ab58c50",
+  poster:
+    "/store-preview/guides/mermaid-review/mermaid-picture.webp?v=eb9ba6ee08",
+  width: 1280,
+  height: 800,
+  alt: "Mermaid Live Editor with a fictional five-node flight-plan flowchart where opening the Export menu highlights Download PNG beside SVG, then pressing Escape closes the menu and restores the editor",
+};
+
 export const storybookThemes: StudyClip = {
   src: "/store-preview/apps/storybook-clip.mp4?v=3539f714c1",
   poster: "/store-preview/apps/storybook-clip.webp?v=a8395b99ac",
