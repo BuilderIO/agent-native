@@ -1692,7 +1692,7 @@ const frFR = {
       stencilcraft: "Dessinez des pochoirs à découper.",
       opencode:
         "Écrivez et modifiez du code avec le modèle d’IA de votre choix.",
-      t3: "Gérez agents de programmation et projets.",
+      t3: "Claude Code et Codex dans une seule application.",
       excalidraw:
         "Dessinez des schémas sur un tableau blanc au rendu dessiné à la main.",
       mermaid:
@@ -4103,10 +4103,10 @@ const frFR = {
     openMods: "Ouvrir Mods",
     setupApp: "{{app}} à votre façon",
     setupIntro:
-      "Ajoutez des fonctionnalités et adaptez {{app}} à votre façon de travailler.",
+      "**Ajoutez des fonctionnalités** et adaptez {{app}} à votre façon de travailler.",
     getVia: "Obtenir via Agent-Native",
     customizeApp:
-      "Personnalisez {{app}} et ajoutez des fonctionnalités en décrivant ce que vous voulez.",
+      "Personnalisez {{app}} et **ajoutez des fonctionnalités** en décrivant ce que vous voulez.",
     appOnly: "Application uniquement",
     appOnlyNote:
       "Téléchargez {{app}} sans les outils de personnalisation d’Agent-Native.",

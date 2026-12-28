@@ -1666,7 +1666,7 @@ const ptBR = {
       loopcraft: "Programe batidas e arranje músicas.",
       stencilcraft: "Crie moldes para corte.",
       opencode: "Escreva e edite código com o modelo de IA que preferir.",
-      t3: "Gerencie agentes de programação e projetos.",
+      t3: "Claude Code e Codex em um só app.",
       excalidraw:
         "Esboce diagramas em um quadro branco com aparência de desenho à mão.",
       mermaid: "Transforme texto em fluxogramas e diagramas de sequência.",
@@ -4053,10 +4053,10 @@ const ptBR = {
     openMods: "Abrir Mods",
     setupApp: "{{app}} do seu jeito",
     setupIntro:
-      "Adicione recursos e adapte o {{app}} à sua forma de trabalhar.",
+      "**Adicione recursos** e adapte o {{app}} à sua forma de trabalhar.",
     getVia: "Obter via Agent-Native",
     customizeApp:
-      "Personalize o {{app}} e adicione recursos descrevendo o que você quer.",
+      "Personalize o {{app}} e **adicione recursos** descrevendo o que você quer.",
     appOnly: "Somente o app",
     appOnlyNote:
       "Baixe o {{app}} sem as ferramentas de personalização do Agent-Native.",
