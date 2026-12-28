@@ -221,8 +221,8 @@
       "t": "我能繼續編輯從 Excalidraw 寄出的 PNG 嗎？"
     },
     "alt:tldraw:app:excalidraw.rev.qa[1].a": {
-      "h": "655fda9cebb8",
-      "t": "PNG 選單提供 “Include drawing data”。我們未檢查匯出的 PNG 是否可重新開啟編輯。"
+      "h": "84f326d80395",
+      "t": "**可以，前提是在匯出時嵌入繪圖資料。** 在 Linux 上自架的網頁應用程式中，我們開啟了 Embed scene，並將匯出的 PNG 拖放到空白的 Excalidraw 畫布上。我們可以單獨編輯文字和移動矩形。關閉 Embed scene 後，整張繪圖只能作為一張圖片一起移動。"
     },
     "alt:tldraw:app:excalidraw.rev.qa[1].sources[0]": {
       "h": "9303c16b6f7a",

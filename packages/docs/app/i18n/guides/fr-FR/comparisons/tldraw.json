@@ -221,8 +221,8 @@
       "t": "Puis-je continuer à modifier un PNG que j’envoie depuis Excalidraw ?"
     },
     "alt:tldraw:app:excalidraw.rev.qa[1].a": {
-      "h": "655fda9cebb8",
-      "t": "Le menu PNG propose « Include drawing data ». Nous n'avons pas vérifié si le PNG exporté se rouvre pour modification."
+      "h": "84f326d80395",
+      "t": "**Oui, si vous intégrez le dessin lors de l’exportation.** Dans l’application web auto-hébergée sur Linux, nous avons activé Embed scene et déposé le PNG exporté sur un canevas Excalidraw vierge. Nous avons pu modifier le texte et déplacer le rectangle séparément. Avec Embed scene désactivé, le dessin s’est déplacé comme une seule image."
     },
     "alt:tldraw:app:excalidraw.rev.qa[1].sources[0]": {
       "h": "9303c16b6f7a",
