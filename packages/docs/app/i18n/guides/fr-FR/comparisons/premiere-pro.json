@@ -929,8 +929,8 @@
       "t": "Premiere Pro a fait cinq manches et les trois autres éditeurs trois chacun. La note utilise le temps médian."
     },
     "cmp:premiere-pro:trial.method": {
-      "h": "f02f551d60e1",
-      "t": "Nous avons chronométré les quatre éditeurs sur le même Mac, avec les mêmes clips, le 27 décembre 2026. Des modèles d’IA qui n’ont vu aucun temps ont vérifié où chaque étape se terminait. La quatrième manche de Premiere Pro s’est arrêtée après sa dernière étape chronométrée, et nous avons gardé ses temps. Premiere Pro a ouvert le projet en 1.5 seconde environ lors de deux manches et en 6 secondes environ lors des trois autres. Avec ses trois premières manches seulement, il obtiendrait C (62.0)."
+      "h": "e15a075400fb",
+      "t": "Nous avons chronométré les quatre éditeurs sur le même Mac, avec les mêmes clips, le 27 décembre 2026. Des modèles d’IA qui n’ont vu aucun temps ont vérifié où chaque étape se terminait. La quatrième manche de Premiere Pro s’est arrêtée après sa dernière étape chronométrée, et nous avons gardé ses temps. L’édition web de FilmCraft tournait sur un autre Mac. Elle a ouvert le projet en 1,11 seconde, importé les médias en 1,73, fait les huit sauts en 1,12 et mis 121,6 secondes à exporter. Les notes de Premiere Pro, Kdenlive et Shotcut viennent du test qui incluait Premiere Pro. Premiere Pro a ouvert le projet en 1.5 seconde environ lors de deux manches et en 6 secondes environ lors des trois autres. Avec ses trois premières manches seulement, il obtiendrait C (62.0)."
     },
     "cmp:premiere-pro:trial.gn[Premiere Pro]": {
       "h": "978d6075de3c",
@@ -941,8 +941,8 @@
       "t": "Les temps d’ouverture et d’importation de Kdenlive incluent de petits messages de l’application, qui disparaissent une fois que tout est chargé. Sans eux, Kdenlive obtiendrait D (30.1)."
     },
     "cmp:premiere-pro:trial.summary": {
-      "h": "206e9209e106",
-      "t": "**FilmCraft pour Mac a ouvert le projet bien plus tôt que Premiere Pro et exporté une minute de vidéo en moins de 10 secondes.** « Get » installe l’édition web de FilmCraft. Nous l’avons chronométrée à part, sur un autre Mac : elle a ouvert le projet en 1,11 seconde, importé les médias en 1,73, fait les huit sauts en 1,12 et mis 121,6 secondes à exporter, car elle n’utilise pas le matériel vidéo du Mac. Les notes de Premiere Pro, Kdenlive et Shotcut viennent du test qui incluait Premiere Pro."
+      "h": "47c36b3ac10f",
+      "t": "**FilmCraft pour Mac a ouvert le projet bien plus tôt que Premiere Pro et exporté une minute de vidéo en moins de 10 secondes.** « Get » installe l’édition web de FilmCraft. Son export a pris beaucoup plus de temps sur un autre Mac car elle ne pouvait pas utiliser le matériel vidéo du Mac."
     },
     "orig:premiere-pro:perf.summary": {
       "h": "af5cc4a454eb",
@@ -957,8 +957,8 @@
       "t": "Premiere Pro a fait cinq manches et les trois autres éditeurs trois chacun. La note utilise le temps médian."
     },
     "orig:premiere-pro:perf.method": {
-      "h": "f02f551d60e1",
-      "t": "Nous avons chronométré les quatre éditeurs sur le même Mac, avec les mêmes clips, le 27 décembre 2026. Des modèles d’IA qui n’ont vu aucun temps ont vérifié où chaque étape se terminait. La quatrième manche de Premiere Pro s’est arrêtée après sa dernière étape chronométrée, et nous avons gardé ses temps. Premiere Pro a ouvert le projet en 1.5 seconde environ lors de deux manches et en 6 secondes environ lors des trois autres. Avec ses trois premières manches seulement, il obtiendrait C (62.0)."
+      "h": "e15a075400fb",
+      "t": "Nous avons chronométré les quatre éditeurs sur le même Mac, avec les mêmes clips, le 27 décembre 2026. Des modèles d’IA qui n’ont vu aucun temps ont vérifié où chaque étape se terminait. La quatrième manche de Premiere Pro s’est arrêtée après sa dernière étape chronométrée, et nous avons gardé ses temps. L’édition web de FilmCraft tournait sur un autre Mac. Elle a ouvert le projet en 1,11 seconde, importé les médias en 1,73, fait les huit sauts en 1,12 et mis 121,6 secondes à exporter. Les notes de Premiere Pro, Kdenlive et Shotcut viennent du test qui incluait Premiere Pro. Premiere Pro a ouvert le projet en 1.5 seconde environ lors de deux manches et en 6 secondes environ lors des trois autres. Avec ses trois premières manches seulement, il obtiendrait C (62.0)."
     },
     "orig:premiere-pro:perf.evidence": {
       "h": "807d499e54d6",

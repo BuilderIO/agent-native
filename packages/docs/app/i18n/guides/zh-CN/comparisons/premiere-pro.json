@@ -929,8 +929,8 @@
       "t": "Premiere Pro 跑了五轮，另外三款编辑器各跑三轮。评级采用中间时间。"
     },
     "cmp:premiere-pro:trial.method": {
-      "h": "f02f551d60e1",
-      "t": "2026 年 12 月 27 日，我们在同一台 Mac 上用相同的片段为四款编辑器计时。没有看到任何时间的 AI 模型检查了每一步在哪里结束。Premiere Pro 的第四轮在最后一个计时步骤之后停止，我们保留了这一轮的时间。Premiere Pro 打开项目时，有两轮用了约 1.5 秒，另外三轮用了约 6 秒。如果只算前三轮，它的评级是 C（62.0）。"
+      "h": "e15a075400fb",
+      "t": "2026 年 12 月 27 日，我们在同一台 Mac 上用相同的片段为四款编辑器计时。没有看到任何时间的 AI 模型检查了每一步在哪里结束。Premiere Pro 的第四轮在最后一个计时步骤之后停止，我们保留了这一轮的时间。FilmCraft 网页版运行在另一台 Mac 上，打开项目用时 1.11 秒，导入素材 1.73 秒，八次跳转 1.12 秒，导出耗时 121.6 秒。Premiere Pro、Kdenlive 和 Shotcut 的评级来自包含 Premiere Pro 的测试。Premiere Pro 打开项目时，有两轮用了约 1.5 秒，另外三轮用了约 6 秒。如果只算前三轮，它的评级是 C（62.0）。"
     },
     "cmp:premiere-pro:trial.gn[Premiere Pro]": {
       "h": "978d6075de3c",
@@ -941,8 +941,8 @@
       "t": "Kdenlive 的打开和导入时间包括它自己的小提示，这些提示在全部加载完成后才消失。去掉这些提示，Kdenlive 会得 D（30.1）。"
     },
     "cmp:premiere-pro:trial.summary": {
-      "h": "206e9209e106",
-      "t": "**Mac 版 FilmCraft 打开项目远快于 Premiere Pro，并在 10 秒内导出了一分钟视频。** “Get”安装的是 FilmCraft 网页版。我们在另一台 Mac 上单独计时：打开项目 1.11 秒，导入素材 1.73 秒，八次跳转 1.12 秒，导出 121.6 秒，因为它不使用 Mac 的视频硬件。Premiere Pro、Kdenlive 和 Shotcut 的评级来自包含 Premiere Pro 的测试。"
+      "h": "47c36b3ac10f",
+      "t": "**Mac 版 FilmCraft 打开项目远快于 Premiere Pro，并在 10 秒内导出了一分钟视频。** “Get”安装的是 FilmCraft 网页版。它在另一台 Mac 上的导出耗时长得多，因为无法使用 Mac 的视频硬件。"
     },
     "orig:premiere-pro:perf.summary": {
       "h": "af5cc4a454eb",
@@ -957,8 +957,8 @@
       "t": "Premiere Pro 跑了五轮，另外三款编辑器各跑三轮。评级采用中间时间。"
     },
     "orig:premiere-pro:perf.method": {
-      "h": "f02f551d60e1",
-      "t": "2026 年 12 月 27 日，我们在同一台 Mac 上用相同的片段为四款编辑器计时。没有看到任何时间的 AI 模型检查了每一步在哪里结束。Premiere Pro 的第四轮在最后一个计时步骤之后停止，我们保留了这一轮的时间。Premiere Pro 打开项目时，有两轮用了约 1.5 秒，另外三轮用了约 6 秒。如果只算前三轮，它的评级是 C（62.0）。"
+      "h": "e15a075400fb",
+      "t": "2026 年 12 月 27 日，我们在同一台 Mac 上用相同的片段为四款编辑器计时。没有看到任何时间的 AI 模型检查了每一步在哪里结束。Premiere Pro 的第四轮在最后一个计时步骤之后停止，我们保留了这一轮的时间。FilmCraft 网页版运行在另一台 Mac 上，打开项目用时 1.11 秒，导入素材 1.73 秒，八次跳转 1.12 秒，导出耗时 121.6 秒。Premiere Pro、Kdenlive 和 Shotcut 的评级来自包含 Premiere Pro 的测试。Premiere Pro 打开项目时，有两轮用了约 1.5 秒，另外三轮用了约 6 秒。如果只算前三轮，它的评级是 C（62.0）。"
     },
     "orig:premiere-pro:perf.evidence": {
       "h": "807d499e54d6",
