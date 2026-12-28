@@ -300,7 +300,7 @@ export const powerpointAlternatives: AlternativesGuide = {
     },
     "google-slides": {
       intro:
-        "**Google Slides lets a team edit one presentation in a browser.** Like DeckCraft, it passed our PowerPoint file test with 12 of 19 presentations.",
+        "**Google Slides lets a team edit one presentation in a browser.** Check diagrams and line breaks before presenting a PowerPoint file.",
       review: {
         intro:
           "Choose Slides if you want to review a deck together instead of passing copies around.",
