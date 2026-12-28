@@ -3,8 +3,8 @@
   "id": "dbgate-confirm-writes",
   "app": "dbgate",
   "title": "Confirm before writes",
-  "description": "Ask before an UPDATE or DELETE that has no WHERE clause runs.",
-  "summary": "Ask before an UPDATE or DELETE that has no WHERE clause runs.",
+  "description": "Ask before DROP, TRUNCATE, or an UPDATE or DELETE without WHERE runs from a query.",
+  "summary": "Ask before DROP, TRUNCATE, or an UPDATE or DELETE without WHERE runs from a query.",
   "base": "a2b36ee098b586811c89d5dcbe454c44023ee389",
   "version": 1,
   "defaultOn": false,
@@ -14,6 +14,6 @@
   "author": "Agent Native",
   "kind": "source",
   "metadata": {
-    "intent": "In DbGate SQL query tabs, ask for confirmation before running a batch containing an UPDATE or DELETE with no WHERE clause of its own. Cancel holds focus and runs nothing. Ignore comments and quoted text, check nested and CTE statements, and leave filtered statements untouched. Cover every run shortcut and the Execute button."
+    "intent": "In DbGate SQL query tabs, ask for confirmation before running a batch containing DROP, TRUNCATE, or an UPDATE or DELETE with no WHERE clause of its own; ask when the text is ambiguous. Cancel holds focus and runs nothing. Ignore comments and quoted text, check nested and CTE statements, and leave filtered statements untouched. Cover every run shortcut and the Execute button."
   }
 }

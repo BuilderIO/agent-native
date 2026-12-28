@@ -99,47 +99,155 @@ index 0000000..0c0867f
 +</style>
 diff --git a/packages/web/src/query/explainPlan.ts b/packages/web/src/query/explainPlan.ts
 new file mode 100644
-index 0000000..ea0c209
+index 0000000..d8ebaf1
 --- /dev/null
 +++ b/packages/web/src/query/explainPlan.ts
-@@ -0,0 +1,146 @@
-+/** The plain EXPLAIN for one read-only SELECT, or the reason there is none. Never ANALYZE. */
+@@ -0,0 +1,268 @@
++/**
++ * The plain EXPLAIN for one SELECT, or the reason there is none. It does not try to understand
++ * quoting: any semicolon or any other first word is refused, so a second statement or ANALYZE can
++ * never be sent. The database also runs it in a read-only transaction. Never ANALYZE.
++ */
 +export function explainQuery(
 +  sql: string,
 +  engine: string,
 +): { query?: string; error?: string } {
-+  const mysql = /^(mysql|mariadb)@/.test(engine);
 +  const prefix = /^postgres@/.test(engine)
 +    ? "EXPLAIN (FORMAT JSON) "
-+    : mysql
++    : /^(mysql|mariadb)@/.test(engine)
 +      ? "EXPLAIN "
 +      : /^sqlite@/.test(engine)
 +        ? "EXPLAIN QUERY PLAN "
 +        : null;
-+  const pattern = mysql
-+    ? /'(?:\\[\s\S]|''|[^'\\])*'|"(?:\\[\s\S]|""|[^"\\])*"|`(?:``|[^`])*`|#[^\n]*|--(?=\s|$)[^\n]*|\/\*(?!!)[\s\S]*?\*\//g
-+    : /'(?:''|[^'])*'|"(?:""|[^"])*"|`(?:``|[^`])*`|(\$(?:[A-Za-z_]\w*)?\$)[\s\S]*?\1|--[^\n]*|\/\*[\s\S]*?\*\//g;
-+  const statement = sql.trim().replace(/;\s*$/, "");
-+  const bare = statement.replace(pattern, " _ ").toUpperCase().trim();
 +  if (!prefix)
 +    return {
 +      error: "Explain plan supports PostgreSQL, MySQL, MariaDB and SQLite.",
 +    };
-+  if (
-+    !/^[(\s_]*(SELECT|WITH)\b/.test(bare) ||
-+    /;|\/\*!|\b(INSERT|DELETE|MERGE|INTO|ANALYZE|ANALYSE)\b/.test(bare) ||
-+    /\bUPDATE\b/.test(bare.replace(/\bFOR\s+(NO\s+KEY\s+)?UPDATE\b/g, ""))
-+  )
-+    return { error: "Explain plan accepts a single read-only SELECT query." };
++  const statement = sql.trim().replace(/;$/, "").trim();
++  if (!/^(SELECT|WITH)\b/i.test(statement) || statement.includes(";"))
++    return {
++      error:
++        "Select one statement that starts with SELECT or WITH and has no semicolon inside it.",
++    };
 +  return { query: prefix + statement };
 +}
 +
-+export function explainDialect(engine: string) {
-+  return /^(postgres|mysql|mariadb|sqlite)@/.test(engine);
-+}
++/** The part of DbGate's API a plan needs. Desktop and the built-in patch each supply one. */
++export type DbgateApi = {
++  ready: () => Promise<void>;
++  call: (route: string, body: object) => Promise<unknown>;
++  on: (event: string, handler: (data: unknown) => void) => () => void;
++};
 +
-+export function prepareExplain(sql: string, _driver: any, engine: string) {
-+  return explainQuery(sql, engine);
++/**
++ * Runs one EXPLAIN on a connection of its own, inside a read-only transaction that is always rolled
++ * back, then closes that connection.
++ */
++export async function planInSession(
++  api: DbgateApi,
++  request: {
++    conid: string;
++    database: string | undefined;
++    engine: string;
++    query: string;
++  },
++): Promise<{ rows?: unknown[]; error?: string }> {
++  const text = (value: unknown, key: string): string | undefined => {
++    if (typeof value !== "object" || value === null) return undefined;
++    const found: unknown = Reflect.get(value, key);
++    return typeof found === "string" ? found : undefined;
++  };
++  const connection = await api.call("connections/get", {
++    conid: request.conid,
++  });
++  const password = text(connection, "passwordMode");
++  if (password === "askPassword" || password === "askUser")
++    return { error: "Explain plan needs a connection with a saved password." };
++  await api.ready();
++  const created = await api.call("sessions/create", {
++    conid: request.conid,
++    database: request.database,
++  });
++  const sesid = text(created, "sesid");
++  if (!sesid)
++    return {
++      error: text(created, "errorMessage") ?? "DbGate could not connect.",
++    };
++
++  const run = (sql: string) =>
++    new Promise<{ jslid: string | undefined; errors: string[] }>(
++      (resolve, reject) => {
++        const errors: string[] = [];
++        let jslid: string | undefined;
++        const stops: (() => void)[] = [];
++        const stop = () => {
++          for (const off of stops) off();
++          clearTimeout(timer);
++        };
++        const done = () => {
++          stop();
++          resolve({ jslid, errors });
++        };
++        const fail = (error: unknown) => {
++          stop();
++          reject(error);
++        };
++        const timer = setTimeout(
++          () => fail(new Error("The database did not answer.")),
++          20_000,
++        );
++        stops.push(
++          api.on("session-recordset-" + sesid, (data) => {
++            jslid = text(data, "jslid");
++          }),
++          api.on("session-info-" + sesid, (data) => {
++            if (text(data, "severity") === "error")
++              errors.push(
++                text(data, "message") ?? "The database refused the query.",
++              );
++          }),
++          api.on("session-done-" + sesid, done),
++          api.on("session-closed-" + sesid, () =>
++            fail(new Error("DbGate could not connect.")),
++          ),
++        );
++        // raw-sql-ok: the person's own single statement, or the fixed transaction statements above
++        api.call("sessions/execute-query", { sesid, sql }).then((answer) => {
++          const refused = text(answer, "errorMessage");
++          if (refused) fail(new Error(refused));
++        }, fail);
++      },
++    );
++
++  const begin = /^postgres@/.test(request.engine)
++    ? "BEGIN TRANSACTION READ ONLY"
++    : /^(mysql|mariadb)@/.test(request.engine)
++      ? "START TRANSACTION READ ONLY"
++      : null;
++  try {
++    if (begin) {
++      const started = await run(begin);
++      if (started.errors.length) return { error: started.errors.join(" ") };
++    }
++    const result = await run(request.query);
++    if (result.errors.length) return { error: result.errors.join(" ") };
++    if (!result.jslid) return { error: "The database returned no plan." };
++    const rows = await api.call("jsldata/get-rows", {
++      jslid: result.jslid,
++      offset: 0,
++      limit: 500,
++    });
++    return Array.isArray(rows) && rows.length
++      ? { rows }
++      : { error: "The database returned no plan." };
++  } finally {
++    try {
++      if (begin) await run("ROLLBACK");
++    } finally {
++      // Closing the connection also rolls back anything still open.
++      await api.call("sessions/kill", { sesid });
++    }
++  }
 +}
 +
 +export type PlanStep = {
@@ -152,24 +260,27 @@ index 0000000..ea0c209
 +};
 +
 +/** The engine's answer as indented steps. */
-+export function readPlan(engine: string, rows: any[]): PlanStep[] {
-+  const dialect = /^postgres@/.test(engine)
-+    ? "postgres"
-+    : /^sqlite@/.test(engine)
-+      ? "sqlite"
-+      : /^(mysql|mariadb)@/.test(engine)
-+        ? "mysql"
-+        : null;
++export function readPlan(engine: string, rows: unknown[]): PlanStep[] {
++  const record = (value: unknown): Record<string, unknown> =>
++    typeof value === "object" && value !== null
++      ? Object.fromEntries(Object.entries(value))
++      : {};
++  const text = (value: unknown): string =>
++    typeof value === "string" || typeof value === "number" ? String(value) : "";
++  const amount = (value: unknown): number | undefined =>
++    value === undefined || value === null || value === ""
++      ? undefined
++      : Number(value);
 +  const steps: PlanStep[] = [];
-+  function postgresSteps(node: any, depth: number, steps: PlanStep[]) {
-+    const type: string = node["Node Type"];
-+    const relation = node["Relation Name"]
-+      ? ` on ${node["Relation Name"]}`
-+      : "";
-+    const index = node["Index Name"];
++  function postgresSteps(node: Record<string, unknown>, depth: number) {
++    const type = text(node["Node Type"]);
++    const relation = text(node["Relation Name"]);
++    const join = text(node["Join Type"]);
++    const index = text(node["Index Name"]);
++    const title = join && /Join|Loop/.test(type) ? `${type} (${join})` : type;
 +    steps.push({
 +      depth,
-+      title: `${node["Join Type"] && /Join|Loop/.test(type) ? `${type} (${node["Join Type"]})` : type}${relation}`,
++      title: relation ? `${title} on ${relation}` : title,
 +      access: /Seq Scan/.test(type)
 +        ? "full"
 +        : /Index|Bitmap Heap/.test(type)
@@ -181,58 +292,65 @@ index 0000000..ea0c209
 +            : "other",
 +      detail: [
 +        index && `index ${index}`,
-+        node["Index Cond"],
-+        node["Hash Cond"],
-+        node["Merge Cond"],
-+        node["Join Filter"],
-+        node["Filter"],
++        text(node["Index Cond"]),
++        text(node["Hash Cond"]),
++        text(node["Merge Cond"]),
++        text(node["Join Filter"]),
++        text(node["Filter"]),
 +      ]
 +        .filter(Boolean)
 +        .join(" · "),
-+      rows: node["Plan Rows"],
-+      cost: node["Total Cost"],
++      rows: amount(node["Plan Rows"]),
++      cost: amount(node["Total Cost"]),
 +    });
-+    for (const child of node.Plans ?? [])
-+      postgresSteps(child, depth + 1, steps);
++    const children: unknown = node["Plans"];
++    if (Array.isArray(children))
++      for (const child of children) postgresSteps(record(child), depth + 1);
 +  }
-+  if (dialect === "postgres") {
-+    let plan = Object.values(rows[0] ?? {})[0] as any;
++  if (/^postgres@/.test(engine)) {
++    let plan: unknown = Object.values(record(rows[0]))[0];
 +    if (typeof plan === "string") plan = JSON.parse(plan);
-+    if (plan?.[0]?.Plan) postgresSteps(plan[0].Plan, 0, steps);
-+  } else if (dialect === "mysql") {
-+    for (const row of rows) {
-+      const type = row.type ?? "";
++    const root = Array.isArray(plan) ? record(plan[0])["Plan"] : undefined;
++    if (root) postgresSteps(record(root), 0);
++  } else if (/^(mysql|mariadb)@/.test(engine)) {
++    for (const value of rows) {
++      const row = record(value);
++      const type = text(row["type"]);
++      const table = text(row["table"]);
++      const key = text(row["key"]);
++      const ref = text(row["ref"]);
 +      steps.push({
 +        depth: 0,
-+        title: row.table
-+          ? `${row.table}${type ? ` (${type})` : ""}`
-+          : row.Extra || row.select_type,
++        title: table
++          ? `${table}${type ? ` (${type})` : ""}`
++          : text(row["Extra"]) || text(row["select_type"]),
 +        access:
 +          type === "ALL"
 +            ? "full"
 +            : type === "index"
 +              ? "fullIndex"
-+              : row.key
++              : key
 +                ? "index"
 +                : "other",
 +        detail: [
-+          row.select_type,
-+          row.key && `index ${row.key}`,
-+          row.ref && `matched on ${row.ref}`,
-+          row.Extra,
++          text(row["select_type"]),
++          key && `index ${key}`,
++          ref && `matched on ${ref}`,
++          text(row["Extra"]),
 +        ]
 +          .filter(Boolean)
 +          .join(" · "),
-+        rows: row.rows == null ? undefined : Number(row.rows),
++        rows: amount(row["rows"]),
 +      });
 +    }
-+  } else if (dialect === "sqlite") {
++  } else if (/^sqlite@/.test(engine)) {
 +    const depths = new Map<number, number>();
-+    for (const row of rows) {
-+      const parent = depths.get(Number(row.parent));
++    for (const value of rows) {
++      const row = record(value);
++      const parent = depths.get(Number(row["parent"]));
 +      const depth = parent === undefined ? 0 : parent + 1;
-+      depths.set(Number(row.id), depth);
-+      const title = String(row.detail);
++      depths.set(Number(row["id"]), depth);
++      const title = text(row["detail"]);
 +      steps.push({
 +        depth,
 +        title,
@@ -249,8 +367,12 @@ index 0000000..ea0c209
 +  }
 +  return steps;
 +}
++
++export function explainDialect(engine: string) {
++  return /^(postgres|mysql|mariadb|sqlite)@/.test(engine);
++}
 diff --git a/packages/web/src/tabs/QueryTab.svelte b/packages/web/src/tabs/QueryTab.svelte
-index abaf6f6..1c8a62e 100644
+index abaf6f6..5064477 100644
 --- a/packages/web/src/tabs/QueryTab.svelte
 +++ b/packages/web/src/tabs/QueryTab.svelte
 @@ -27,6 +27,13 @@
@@ -272,11 +394,11 @@ index abaf6f6..1c8a62e 100644
    import { getIntSettingsValue, isAiDisabled } from '../settings/settingsTools';
    import RowsLimitModal from '../modals/RowsLimitModal.svelte';
 +  import ExplainPlanModal from '../modals/ExplainPlanModal.svelte';
-+  import { explainDialect, prepareExplain, readPlan } from '../query/explainPlan';
++  import { explainDialect, explainQuery, planInSession, readPlan } from '../query/explainPlan';
    import _ from 'lodash';
    import FontIcon from '../icons/FontIcon.svelte';
    import QueryAiAssistant from '../ai/QueryAiAssistant.svelte';
-@@ -361,6 +370,34 @@
+@@ -361,6 +370,54 @@
      return !!conid && (!$connection?.isReadOnly || driver?.readOnlySessions);
    }
  
@@ -284,34 +406,54 @@ index abaf6f6..1c8a62e 100644
 +    return !!conid && !!explainDialect($connection?.engine ?? '') && !busy;
 +  }
 +
++  let isExplaining = false;
++
 +  export async function explainPlan() {
++    if (isExplaining) return;
 +    const engine = $connection?.engine ?? '';
 +    const selected = domEditor.getEditor().getSelectedText();
 +    // A lone statement is read from the editor itself; the cursor's statement can lag behind an edit.
 +    const whole = domEditor.getEditor().getValue();
 +    let sql = selected || whole;
-+    let prepared = prepareExplain(sql, driver, engine);
++    let prepared = explainQuery(sql, engine);
 +    if (!selected && !prepared.query) {
 +      sql = domEditor.getCurrentCommandText()?.text ?? '';
-+      prepared = prepareExplain(sql, driver, engine);
++      prepared = explainQuery(sql, engine);
 +    }
 +    const { query, error } = prepared;
-+    if (error) {
++    if (!query) {
 +      showSnackbarError(error);
 +      return;
 +    }
-+    const response = await apiCall('database-connections/query-data', { conid, database, sql: query });
-+    if (!response?.rows) {
-+      showSnackbarError(response?.errorMessage || 'The database returned no plan.');
-+      return;
++    isExplaining = true;
++    try {
++      const result = await planInSession(
++        {
++          ready: async () => {},
++          call: (route, body) => apiCall(route, body),
++          on: (event, handler) => {
++            apiOn(event, handler);
++            return () => apiOff(event, handler);
++          },
++        },
++        { conid, database, engine, query }
++      );
++      if (!result.rows) {
++        showSnackbarError(result.error);
++        return;
++      }
++      showModal(ExplainPlanModal, { engine, steps: readPlan(engine, result.rows), sql: sql.trim() });
++    } catch (err) {
++      showSnackbarError(err instanceof Error ? err.message : 'Explain plan failed.');
++    } finally {
++      isExplaining = false;
 +    }
-+    showModal(ExplainPlanModal, { engine, steps: readPlan(engine, response.rows), sql: sql.trim() });
 +  }
 +
    export function toggleVisibleResultTabs() {
      visibleResultTabs = !visibleResultTabs;
    }
-@@ -933,6 +970,11 @@
+@@ -933,6 +990,11 @@
        <ToolStripCommandButton command="query.kill" data-testid="QueryTab_killButton" />
        <ToolStripSaveButton idPrefix="query" />
        <ToolStripCommandButton command="query.formatCode" />
