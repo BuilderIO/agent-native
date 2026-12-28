@@ -595,6 +595,14 @@
     "hl:solidcraft[2].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News، 2026"
+    },
+    "rev:solidcraft:story:3d-printing.b[4].t[0]": {
+      "h": "eb6da4973dfa",
+      "t": "قبل الطباعة، توضح إضافة Check bed fit الاختيارية كيفية ملاءمة القطعة على سرير الطابعة. يمكنك ضبط المساحة التي تتركها حولها."
+    },
+    "rev:solidcraft:story:3d-printing.b[5].img[0].alt": {
+      "h": "58dc12b9a786",
+      "t": "لوحة ذات ثقوب في SolidCraft. يوضح Check bed fit أن القطعة تناسب سرير الطابعة في جميع المواضع الستة. يتم تغيير الخلوص إلى 25 mm، ثم يغلق مربع الحوار."
     }
   }
 }

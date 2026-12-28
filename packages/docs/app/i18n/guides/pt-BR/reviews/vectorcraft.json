@@ -177,8 +177,8 @@
       "t": "Você consegue criar um logo usando formas simples?"
     },
     "rev:vectorcraft:story:logo.b[0].t[0]": {
-      "h": "4c72944add2e",
-      "t": "**Você pode criar um logotipo com formas simples e ainda ajustar cada parte.** As partes permanecem separadas até você usar o Pathfinder para uni-las ou recortar uma com a outra, algo que o SVG-Edit não faz."
+      "h": "a6013bbf5ef6",
+      "t": "**Você pode criar um logotipo a partir de formas simples e ainda ajustar as peças.** Com o sol em sua própria camada, você pode movê-lo para trás das montanhas sem tocar nos cumes. O Pathfinder permite unir formas ou recortar uma da outra, uma etapa que o SVG-Edit não consegue fazer."
     },
     "rev:vectorcraft:story:logo.b[1].img[0].alt": {
       "h": "d964d337df39",
@@ -459,6 +459,10 @@
     "orig:illustrator:win.alt": {
       "h": "e9645ce91f5f",
       "t": "Adobe Illustrator com um veleiro selecionado em um pôster de lago de montanha e o painel de Camadas aberto"
+    },
+    "rev:vectorcraft:story:logo.clip.alt": {
+      "h": "43334330dc47",
+      "t": "Summit.svg no VectorCraft, com camadas de cumes de montanhas e um sol alinhado ao ponto médio do alvo, mantendo os caminhos vetoriais individuais no painel Layers."
     }
   }
 }

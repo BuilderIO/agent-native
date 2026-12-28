@@ -101,12 +101,12 @@
       "t": "drawDB に表示した架空の植物園スキーマ。サイドバーで gardens テーブルを展開し、Add column をクリックすると、テーブルカードに5行目が追加され、Problems が0から2に増えます。その後、操作を元に戻して折りたたむと、スキーマが最初の状態に戻ります。"
     },
     "rev:drawdb:slides[1].alt": {
-      "h": "58b8963e96c6",
-      "t": "架空の港湾スキーマを使った drawDB のエクスポートダイアログ。"
+      "h": "a531c3f8988c",
+      "t": "drawDB の「Export as」メニューで、フライトのデータベース向けの DBML オプションが開きます。"
     },
     "rev:drawdb:slides[1].clip.alt": {
-      "h": "58b8963e96c6",
-      "t": "架空の港湾スキーマを使った drawDB のエクスポートダイアログ。"
+      "h": "a531c3f8988c",
+      "t": "drawDB の「Export as」メニューで、フライトのデータベース向けの DBML オプションが開きます。"
     },
     "rev:drawdb:perf": {
       "h": "9ef495e661ae",
@@ -285,8 +285,8 @@
       "t": "drawDB の図を非公開で共有できますか？"
     },
     "rev:drawdb:story:share.b[0].t[0]": {
-      "h": "514cefc1b2f2",
-      "t": "**非公開の図なら、ファイルを直接送るのがより安全です。** drawDB のコードによると、「Share」を開くと、リンクを送る前にコピーがオンラインに置かれることがあります。dbdiagram.io では、新しい図は最初から非公開です。"
+      "h": "bb7bfc8818a3",
+      "t": "**ファイルを直接送る方が、非公開の図には安全です。** テーブル定義を送るには、File → Export as → DBML を選択してください。drawDB のコードを見ると、Share を開くとリンクを送る前にコピーがオンラインに置かれることが分かります。dbdiagram.io によれば、新しい図は最初から非公開になっています。"
     },
     "rev:drawdb:story:share.credit[0]": {
       "h": "6d490c2eb895",
@@ -587,6 +587,10 @@
     "gr:reviews/drawdb:dbdiagram.io:Performance.st": {
       "h": "f83d298e6751",
       "t": "評価なし"
+    },
+    "rev:drawdb:story:share.clip.alt": {
+      "h": "a531c3f8988c",
+      "t": "drawDB の「Export as」メニューで、フライトのデータベース向けの DBML オプションが開きます。"
     }
   }
 }

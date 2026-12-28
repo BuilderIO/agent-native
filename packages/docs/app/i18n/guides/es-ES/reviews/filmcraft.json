@@ -301,8 +301,8 @@
       "t": "¿Puede FilmCraft ajustar el color de un plano sin complementos?"
     },
     "rev:filmcraft:story:color.body": {
-      "h": "d71dac8fdcc0",
-      "t": "Como en Premiere, los scopes están junto a la toma para que puedas vigilar las luces mientras ajustas la imagen.\n\nHay ruedas separadas para sombras, tonos medios y luces, aunque solo hemos mirado los scopes.\n\n**Un aspecto que depende de un complemento OpenFX necesita reconstruirse**, porque FilmCraft no puede cargar uno."
+      "h": "c243faab39fa",
+      "t": "**Vigila los scopes mientras ajustas la toma.** En el editor web de FilmCraft, mover el control deslizante Temperature cambia el color de las montañas y desplaza los gráficos rojo y azul situados junto a la imagen.\n\nLas capturas de pantalla en Mac muestran la misma cascada en ambos editores. FilmCraft también tiene ruedas independientes para las sombras, los tonos medios y las luces altas. No hemos probado esas ruedas.\n\n**Un aspecto que depende de un complemento OpenFX necesita reconstruirse**, porque FilmCraft no puede cargar uno."
     },
     "rev:filmcraft:story:color.img[0].alt": {
       "h": "573734d267fc",
@@ -623,6 +623,10 @@
     "rev:filmcraft:method[19][0]": {
       "h": "64da1e50a5d2",
       "t": "Premiere Pro es la referencia de su propio formato, así que en Compatibilidad aparece «Formato nativo». La nota general no la tiene en cuenta."
+    },
+    "rev:filmcraft:story:color.clip.alt": {
+      "h": "fcaa9982435d",
+      "t": "Espacio de trabajo Color Grading de FilmCraft, ajustando Basic Correction Temperature (-55.2) en el clip de paisaje montañoso Dawn.mp4, junto a los medidores RGB Parade en tiempo real."
     }
   }
 }

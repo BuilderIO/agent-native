@@ -177,8 +177,8 @@
       "t": "Können Sie ein Logo aus einfachen Formen erstellen?"
     },
     "rev:vectorcraft:story:logo.b[0].t[0]": {
-      "h": "4c72944add2e",
-      "t": "**Sie können ein Logo aus einfachen Formen erstellen und die einzelnen Teile trotzdem weiter anpassen.** Die Teile bleiben getrennt, bis Sie sie mit Pathfinder verbinden oder eines aus einem anderen ausschneiden. Das kann SVG-Edit nicht."
+      "h": "a6013bbf5ef6",
+      "t": "**Sie können ein Logo aus einfachen Formen aufbauen und die Teile trotzdem noch anpassen.** Mit der Sonne auf einer eigenen Ebene können Sie sie hinter die Berge verschieben, ohne die Bergkämme zu berühren. Mit Pathfinder können Sie Formen verbinden oder eine Form aus einer anderen herausschneiden, was SVG-Edit nicht kann."
     },
     "rev:vectorcraft:story:logo.b[1].img[0].alt": {
       "h": "d964d337df39",
@@ -459,6 +459,10 @@
     "orig:illustrator:win.alt": {
       "h": "e9645ce91f5f",
       "t": "Adobe Illustrator mit ausgewähltem Segelboot auf einem Plakat zu einem Bergsee und geöffnetem Ebenenpanel"
+    },
+    "rev:vectorcraft:story:logo.clip.alt": {
+      "h": "43334330dc47",
+      "t": "Summit.svg in VectorCraft mit geschichteten Bergkämmen und einer Sonne, die auf den Zielmittelpunkt ausgerichtet ist. Die einzelnen Vektorpfade bleiben im Ebenen-Bedienfeld erhalten."
     }
   }
 }

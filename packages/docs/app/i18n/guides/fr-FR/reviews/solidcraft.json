@@ -595,6 +595,14 @@
     "hl:solidcraft[2].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News, 2026"
+    },
+    "rev:solidcraft:story:3d-printing.b[4].t[0]": {
+      "h": "eb6da4973dfa",
+      "t": "Avant d'imprimer, le mod optionnel Check bed fit indique dans quel sens la pièce tiendra sur le plateau de votre imprimante. Vous pouvez définir l'espace à laisser tout autour."
+    },
+    "rev:solidcraft:story:3d-printing.b[5].img[0].alt": {
+      "h": "58dc12b9a786",
+      "t": "Une plaque avec des trous dans SolidCraft. Check bed fit montre que la pièce tient sur le plateau de l'imprimante dans les six positions. Le jeu est réglé à 25 mm, puis la boîte de dialogue se ferme."
     }
   }
 }

@@ -265,8 +265,8 @@
       "t": "我可以估算游戏纹理需要多少内存吗？"
     },
     "rev:texturecraft:story:game-textures.body": {
-      "h": "08ae41dad600",
-      "t": "**免费的 Budget maps 模组可以估算项目纹理所需的内存。**在这里将宽度和高度减半，可将估算值从 9.33 MB 降至 2.33 MB。\n\nTextureCraft 列出了适用于 Unreal、Unity、Godot 和 Roblox 的导出预设。Adobe 为 Painter 列出了 Unreal、Unity 和 Roblox。\n\n两者都说明，工作室可以使用自定义模板，以不同方式打包贴图。我们没有在游戏引擎中测试导出结果。"
+      "h": "17b11911e080",
+      "t": "**免费的 Budget maps 模组可以估算项目纹理所需的内存。** 在这张静态图中，将宽度和高度减半后，估算值会从 9.33 MB 降至 2.33 MB。\n\n还有另一种降低内存占用的方法。对于视频中的花瓶和底座，选用压缩格式并关闭 mip levels 后，估算值会从 29.33 MB 降至 7 MB。\n\nTextureCraft 列出了适用于 Unreal、Unity、Godot 和 Roblox 的导出预设。Adobe 针对 Painter 列出了 Unreal、Unity 和 Roblox。\n\n双方都介绍了可供以不同方式打包贴图的工作室使用的自定义模板。我们尚未在游戏引擎中试用这些导出文件。"
     },
     "rev:texturecraft:story:game-textures.img[0].alt": {
       "h": "10cdc99166a1",
@@ -495,6 +495,10 @@
     "rev:texturecraft:story:painting-by-hand.clip.alt": {
       "h": "2089e8acb3db",
       "t": "TextureCraft 界面左侧是一个纯白球体，右侧是它空白的平面纹理。指针在球体上画出一条宽阔的暗红色笔触，平面纹理上也同步出现，随后该笔触被撤销。"
+    },
+    "rev:texturecraft:story:game-textures.clip.alt": {
+      "h": "5ed29f06f67e",
+      "t": "在 TextureCraft 中，Budget maps 列出了一个砖纹花瓶及其底座的纹理贴图所需的内存量。选择不带 mip levels 的压缩格式后，总量会从 29.33 MB 降至 7 MB。随后窗口关闭。"
     }
   }
 }

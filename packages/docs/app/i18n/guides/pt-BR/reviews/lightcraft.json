@@ -813,12 +813,8 @@
       "t": "Um farol branco, uma casa de madeira e uma árvore açoitada pelo vento junto ao mar no LightCraft. Um gradiente desce pela foto e a escurece do céu à cerca, depois volta a subir."
     },
     "rev:lightcraft:story:develop-and-export.b[2].t[0]": {
-      "h": "a61f77f18c09",
-      "t": "**Na edição web, arquivos RAW grandes podem travar o app durante a exportação.** As cinco fotos individuais de até 42 megapixels exportaram em tamanho real. As quatro de 45 a 60 megapixels travaram o app, mas as edições continuavam lá quando reabrimos o app."
-    },
-    "rev:lightcraft:story:develop-and-export.b[3].t[0]": {
-      "h": "9d234e6dc7d5",
-      "t": "Lotes de fotos de até 30 megapixels funcionaram. Com uma foto de 42 megapixels no lote, seis de oito exportações travaram."
+      "h": "a0224a293e79",
+      "t": "No editor web, observe o histograma acima dos controles deslizantes. Conforme a Exposição aumenta, os picos se deslocam para a direita e o céu claro perde detalhes. Clicar duas vezes no controle deslizante redefine o valor."
     },
     "rev:lightcraft:story:develop-and-export.b[1].img[0].alt": {
       "h": "65235d029c93",
@@ -837,18 +833,38 @@
       "t": "Canon RAW, mesmos controles deslizantes"
     },
     "rev:lightcraft:story:develop-and-export.b[4].t[0]": {
+      "h": "a61f77f18c09",
+      "t": "**Na edição web, arquivos RAW grandes podem travar o app durante a exportação.** As cinco fotos individuais de até 42 megapixels exportaram em tamanho real. As quatro de 45 a 60 megapixels travaram o app, mas as edições continuavam lá quando reabrimos o app."
+    },
+    "rev:lightcraft:story:develop-and-export.b[5].t[0]": {
+      "h": "9d234e6dc7d5",
+      "t": "Lotes de fotos de até 30 megapixels funcionaram. Com uma foto de 42 megapixels no lote, seis de oito exportações travaram."
+    },
+    "rev:lightcraft:story:develop-and-export.b[3].img[0].detail": {
+      "h": "cedbb1899378",
+      "t": "Exposição em uma paisagem de exemplo"
+    },
+    "rev:lightcraft:story:compare-shots.clip.alt": {
+      "h": "6dece53a1348",
+      "t": "O LightCraft mostra o Matterhorn lado a lado em preto e branco e em cores. O Blink Compare alterna as duas em tamanho real no mesmo lugar e depois volta para a vista lado a lado."
+    },
+    "rev:lightcraft:story:develop-and-export.b[3].img[0].alt": {
+      "h": "e0cd53414bd6",
+      "t": "LightCraft com sua paisagem de exemplo embutida LC01347 aberta. Arrastar o controle Exposição de 0.00 para +2.34 clareia a imagem e desloca o histograma para a direita, depois clicar duas vezes no controle redefine Exposição para 0.00."
+    },
+    "rev:lightcraft:story:develop-and-export.b[6].t[0]": {
       "h": "94403a23cc6e",
       "t": "**A edição permaneceu mesmo quando o JPEG não apareceu.** Em um teste separado, com um único arquivo RAW da Canon no LightCraft web 0.23.0, a janela de exportação ficou aberta sem nenhuma mensagem de erro. Quando fechamos e reabrimos o Chrome, a exposição ainda estava em +1."
     },
-    "rev:lightcraft:story:develop-and-export.b[5].t[0]": {
+    "rev:lightcraft:story:develop-and-export.b[7].t[0]": {
       "h": "bd09e723f729",
       "t": "Arquivo → Fazer backup da biblioteca salvou um ZIP com a foto original e o seu ajuste de exposição. Guarde uma cópia fora do navegador, caso você limpe o armazenamento dele."
     },
-    "rev:lightcraft:story:develop-and-export.b[6].img[0].alt": {
+    "rev:lightcraft:story:develop-and-export.b[8].img[0].alt": {
       "h": "02b1c366b7a9",
       "t": "O LightCraft confirma que fez backup de uma foto original (27,7 MB) e pede que guardemos o arquivo em um lugar seguro"
     },
-    "rev:lightcraft:story:develop-and-export.b[6].img[0].detail": {
+    "rev:lightcraft:story:develop-and-export.b[8].img[0].detail": {
       "h": "4ce2a4a515e5",
       "t": "Backup da biblioteca"
     }

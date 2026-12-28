@@ -265,8 +265,8 @@
       "t": "Kann ich abschätzen, wie viel Speicher meine Spieltexturen benötigen?"
     },
     "rev:texturecraft:story:game-textures.body": {
-      "h": "08ae41dad600",
-      "t": "**Der kostenlose Budget maps-Mod schätzt den Speicherbedarf der Texturen in Ihrem Projekt.** Wenn Sie hier Breite und Höhe halbieren, sinkt der Schätzwert von 9.33 MB auf 2.33 MB.\n\nTextureCraft nennt Exportvorgaben für Unreal, Unity, Godot und Roblox. Adobe nennt für Painter Unreal, Unity und Roblox.\n\nBeide bieten eigene Vorlagen für Studios an, die Maps anders zusammenstellen. Wir haben die Exporte nicht in einer Spiele-Engine ausprobiert."
+      "h": "17b11911e080",
+      "t": "**Die kostenlose Mod Budget maps schätzt den Speicherbedarf für die Texturen in Ihrem Projekt.** Auf dem Standbild senkt das Halbieren von Breite und Höhe die Schätzung von 9.33 MB auf 2.33 MB.\n\nEs gibt einen weiteren Weg, den Speicherverbrauch zu senken. Für Vase und Ständer im Clip senkt die Wahl komprimierter Formate bei deaktivierten Mip-Ebenen die Schätzung von 29.33 MB auf 7 MB.\n\nTextureCraft listet Export-Presets für Unreal, Unity, Godot und Roblox. Adobe listet Unreal, Unity und Roblox für Painter.\n\nBeide beschreiben benutzerdefinierte Vorlagen für Studios, die die Maps anders packen. Wir haben die Exporte noch nicht in einer Game-Engine getestet."
     },
     "rev:texturecraft:story:game-textures.img[0].alt": {
       "h": "10cdc99166a1",
@@ -495,6 +495,10 @@
     "rev:texturecraft:story:painting-by-hand.clip.alt": {
       "h": "2089e8acb3db",
       "t": "TextureCraft mit einer schlichten weißen Kugel links und ihrer leeren flachen Textur rechts. Der Zeiger malt einen breiten dunkelroten Strich quer über die Kugel, der auch auf der flachen Textur erscheint, dann wird der Strich rückgängig gemacht."
+    },
+    "rev:texturecraft:story:game-textures.clip.alt": {
+      "h": "5ed29f06f67e",
+      "t": "In TextureCraft listet Budget maps, wie viel Speicher die Texturkarten einer Vase aus Ziegelstein und ihres Ständers benötigen. Die Wahl komprimierter Formate ohne Mip-Ebenen senkt die Gesamtmenge von 29.33 MB auf 7 MB. Dann schließt sich das Fenster."
     }
   }
 }

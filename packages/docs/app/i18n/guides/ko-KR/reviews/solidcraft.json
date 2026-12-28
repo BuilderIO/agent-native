@@ -595,6 +595,14 @@
     "hl:solidcraft[2].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News, 2026"
+    },
+    "rev:solidcraft:story:3d-printing.b[4].t[0]": {
+      "h": "eb6da4973dfa",
+      "t": "출력하기 전에 선택 사항인 Check bed fit 모드를 사용하면 부품이 프린터 베드에 어떤 방향으로 맞춰지는지 확인할 수 있습니다. 부품 주변에 얼마만큼 여백을 둘지도 설정할 수 있습니다."
+    },
+    "rev:solidcraft:story:3d-printing.b[5].img[0].alt": {
+      "h": "58dc12b9a786",
+      "t": "SolidCraft에서 구멍이 있는 플레이트입니다. Check bed fit에서는 부품이 여섯 가지 위치 모두에서 프린터 베드에 맞는 것으로 표시됩니다. 간격을 25 mm로 변경한 뒤 대화 상자가 닫힙니다."
     }
   }
 }

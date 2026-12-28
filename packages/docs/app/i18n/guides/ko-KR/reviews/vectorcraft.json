@@ -177,8 +177,8 @@
       "t": "간단한 도형으로 로고를 만들 수 있나요?"
     },
     "rev:vectorcraft:story:logo.b[0].t[0]": {
-      "h": "4c72944add2e",
-      "t": "**단순한 도형으로 로고를 만들고 각 요소를 계속 조정할 수 있습니다.** Pathfinder로 도형을 합치거나 다른 도형에서 잘라내기 전까지 요소가 분리된 상태로 유지됩니다. SVG-Edit에서는 할 수 없는 작업입니다."
+      "h": "a6013bbf5ef6",
+      "t": "**간단한 도형만으로도 로고를 만들면서 각 요소를 조정할 수 있습니다.** 태양을 별도의 레이어에 두면 산 능선을 건드리지 않고도 태양을 산 뒤로 이동할 수 있습니다. Pathfinder를 사용하면 도형을 합치거나 다른 도형에서 일부를 잘라낼 수 있는데, 이는 SVG-Edit에서는 할 수 없는 단계입니다."
     },
     "rev:vectorcraft:story:logo.b[1].img[0].alt": {
       "h": "d964d337df39",
@@ -459,6 +459,10 @@
     "orig:illustrator:win.alt": {
       "h": "e9645ce91f5f",
       "t": "산속 호수 포스터에서 돛단배를 선택하고 레이어 패널을 연 Adobe Illustrator 화면"
+    },
+    "rev:vectorcraft:story:logo.clip.alt": {
+      "h": "43334330dc47",
+      "t": "VectorCraft의 Summit.svg에서 여러 겹의 산등성이와 목표 중간점에 맞춰 정렬된 태양을 보여 줍니다. 개별 벡터 경로는 Layers 패널에 그대로 보존되어 있습니다."
     }
   }
 }

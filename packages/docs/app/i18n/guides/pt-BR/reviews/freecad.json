@@ -89,12 +89,12 @@
       "t": "Cabeçote de impressora 3D vermelho e preto em um trilho no FreeCAD, com as peças listadas à esquerda"
     },
     "rev:freecad:slides[0].alt": {
-      "h": "360ecd2c4103",
-      "t": "Vista explodida no FreeCAD separando as peças de um modelo fictício de balsa."
+      "h": "e567ed1ac76f",
+      "t": "Dois parafusos se levantam de uma placa na vista explodida do FreeCAD."
     },
     "rev:freecad:slides[0].clip.alt": {
-      "h": "360ecd2c4103",
-      "t": "Vista explodida no FreeCAD separando as peças de um modelo fictício de balsa."
+      "h": "e567ed1ac76f",
+      "t": "Dois parafusos se levantam de uma placa na vista explodida do FreeCAD."
     },
     "rev:freecad:slides[1].alt": {
       "h": "363fb836fc74",
@@ -249,8 +249,8 @@
       "t": "Posso verificar como as peças se encaixam?"
     },
     "rev:freecad:story:moving-assembly.body": {
-      "h": "b00c44668681",
-      "t": "**Você pode verificar como as peças se movem e onde se sobrepõem.** Uma junta pode permitir que um pino deslize ao longo do próprio eixo, e uma vista explodida ajuda alguém a montar as peças.\n\nPara verificar a folga, selecione duas peças em uma posição específica. Não verificamos a detecção automática de colisões durante todo o movimento."
+      "h": "37a2ee64c5f2",
+      "t": "**Você pode verificar como as peças se movem e onde elas se sobrepõem.** Uma junta pode permitir que um pino deslize ao longo de seu eixo, e uma vista explodida mostra para onde cada peça vai. Observe como os dois parafusos se levantam da placa ao longo de seus eixos.\n\nPara uma verificação de folga, selecione duas peças em uma posição específica. Não verificamos a detecção automática de colisão ao longo de todo o movimento."
     },
     "rev:freecad:story:moving-assembly.img[0].alt": {
       "h": "1585f041570d",
@@ -595,6 +595,10 @@
     "gr:reviews/freecad:SOLIDWORKS:Performance.st": {
       "h": "6cd49c0652e4",
       "t": "Ainda não é possível testar"
+    },
+    "rev:freecad:story:moving-assembly.clip.alt": {
+      "h": "e567ed1ac76f",
+      "t": "Dois parafusos se levantam de uma placa na vista explodida do FreeCAD."
     }
   }
 }

@@ -265,8 +265,8 @@
       "t": "Puis-je estimer la mémoire nécessaire pour les textures de mon jeu ?"
     },
     "rev:texturecraft:story:game-textures.body": {
-      "h": "08ae41dad600",
-      "t": "**Le mod gratuit Budget maps estime la mémoire nécessaire pour les textures de votre projet.** Ici, diviser la largeur et la hauteur par deux fait passer l’estimation de 9.33 MB à 2.33 MB.\n\nTextureCraft répertorie des préréglages d’export pour Unreal, Unity, Godot et Roblox. Pour Painter, Adobe répertorie Unreal, Unity et Roblox.\n\nLes deux applications décrivent des modèles personnalisés pour les studios qui organisent les cartes différemment. Nous n’avons pas essayé les exports dans un moteur de jeu."
+      "h": "17b11911e080",
+      "t": "**Le mod gratuit Budget maps estime la mémoire nécessaire pour les textures de votre projet.** Sur l'image fixe, diviser la largeur et la hauteur par deux fait passer l'estimation de 9.33 MB à 2.33 MB.\n\nIl existe une autre façon de réduire l'usage de la mémoire. Pour le vase et son support dans le clip, choisir des formats compressés et désactiver les niveaux mip fait passer l'estimation de 29.33 MB à 7 MB.\n\nTextureCraft liste des préréglages d'export pour Unreal, Unity, Godot et Roblox. Adobe liste Unreal, Unity et Roblox pour Painter.\n\nLes deux décrivent des modèles personnalisés pour les studios qui emballent les maps différemment. Nous n'avons pas essayé les exports dans un moteur de jeu."
     },
     "rev:texturecraft:story:game-textures.img[0].alt": {
       "h": "10cdc99166a1",
@@ -495,6 +495,10 @@
     "rev:texturecraft:story:painting-by-hand.clip.alt": {
       "h": "2089e8acb3db",
       "t": "TextureCraft affichant une sphère blanche unie à gauche et sa texture plane vierge à droite. Le pointeur trace un large trait rouge foncé sur la sphère, qui apparaît aussi sur la texture plane, puis le trait est annulé."
+    },
+    "rev:texturecraft:story:game-textures.clip.alt": {
+      "h": "5ed29f06f67e",
+      "t": "Dans TextureCraft, Budget maps liste la mémoire nécessaire pour les textures d'un vase en briques et de son support. Choisir des formats compressés sans niveaux mip fait passer le total de 29.33 MB à 7 MB. La fenêtre se ferme ensuite."
     }
   }
 }

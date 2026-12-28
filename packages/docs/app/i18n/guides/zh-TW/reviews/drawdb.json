@@ -101,12 +101,12 @@
       "t": "drawDB 中自製的植物園架構。在側邊欄展開 gardens 資料表並點選 Add column，資料表卡片會新增第五列，Problems 數字從 0 增至 2；接著復原並收合後，架構便會回到原本狀態。"
     },
     "rev:drawdb:slides[1].alt": {
-      "h": "58b8963e96c6",
-      "t": "drawDB 中虛構港口架構的匯出對話框。"
+      "h": "a531c3f8988c",
+      "t": "在 drawDB 中，「Export as」選單會開啟 DBML 選項，適用於航班資料庫。"
     },
     "rev:drawdb:slides[1].clip.alt": {
-      "h": "58b8963e96c6",
-      "t": "drawDB 中虛構港口架構的匯出對話框。"
+      "h": "a531c3f8988c",
+      "t": "在 drawDB 中，「Export as」選單會開啟 DBML 選項，適用於航班資料庫。"
     },
     "rev:drawdb:perf": {
       "h": "9ef495e661ae",
@@ -285,8 +285,8 @@
       "t": "我可以私下分享 drawDB 圖表嗎？"
     },
     "rev:drawdb:story:share.b[0].t[0]": {
-      "h": "514cefc1b2f2",
-      "t": "**若要私下分享圖表，直接傳送檔案比較安全。**drawDB 的程式碼顯示，開啟 Share 時，可能會在您傳送連結前先將副本上傳到網路。dbdiagram.io 表示，新圖表預設為私人。"
+      "h": "bb7bfc8818a3",
+      "t": "**直接傳送檔案，才是私人圖表的較安全選擇。** 選擇「File → Export as → DBML」即可傳送資料表定義。drawDB 的程式碼顯示，打開「Share」可能會在你傳送連結之前，就先把副本放到網路上。dbdiagram.io 表示新圖表預設為私人圖表。"
     },
     "rev:drawdb:story:share.credit[0]": {
       "h": "6d490c2eb895",
@@ -587,6 +587,10 @@
     "gr:reviews/drawdb:dbdiagram.io:Performance.st": {
       "h": "f83d298e6751",
       "t": "未評級"
+    },
+    "rev:drawdb:story:share.clip.alt": {
+      "h": "a531c3f8988c",
+      "t": "在 drawDB 中，「Export as」選單會開啟 DBML 選項，適用於航班資料庫。"
     }
   }
 }

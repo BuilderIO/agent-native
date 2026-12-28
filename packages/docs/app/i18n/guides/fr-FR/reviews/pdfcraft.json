@@ -619,6 +619,10 @@
     "rev:pdfcraft:method[8][0]": {
       "h": "7cc5f653725f",
       "t": "Pour le contrôle de scan, l’outil en ligne de commande de PdfCraft sur un Mac a lu dix pages anglaises converties en images. Nous avons compté les mots correspondants indépendamment de l’ordre. Nous n’avons pas testé l’écriture manuscrite ni un scanner."
+    },
+    "rev:pdfcraft:story:pages.clip.alt": {
+      "h": "beac13d842b9",
+      "t": "Dans l'édition web de PdfCraft, faire glisser la page verte de la deuxième à la quatrième page remonte les pages jaune et violette."
     }
   }
 }

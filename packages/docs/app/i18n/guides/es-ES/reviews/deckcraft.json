@@ -237,8 +237,8 @@
       "t": "¿Seguirán cabiendo mis títulos de PowerPoint?"
     },
     "rev:deckcraft:story:fonts-in-deckcraft.body": {
-      "h": "ea908dbaf678",
-      "t": "**Una fuente distinta puede hacer que un título pase a una segunda línea.** El clasificador de diapositivas ayuda a detectar títulos demasiado largos, pero amplíe la vista para comprobar las etiquetas pequeñas.\n\nDeckCraft advierte de que las letras árabes o hebreas pueden aparecer como cuadros. En Mac, la app de escritorio independiente usa las fuentes instaladas, aunque un usuario siguió teniendo problemas con una fuente árabe."
+      "h": "c0db9cc621f6",
+      "t": "**Una fuente diferente puede hacer que un título ocupe una segunda línea.** El clasificador de diapositivas te ayuda a detectar los títulos demasiado apretados, pero acerca la vista para revisar las etiquetas pequeñas.\n\nEl mod opcional Flag overflow encuentra el texto que se sale de su cuadro. Haz clic en un resultado para ir a la diapositiva y seleccionar el cuadro.\n\nDeckCraft advierte de que las letras árabes o hebreas pueden aparecer como cuadros. En Mac, la aplicación de escritorio independiente utiliza las fuentes instaladas, aunque un usuario siguió teniendo problemas con una fuente árabe."
     },
     "rev:deckcraft:story:fonts-in-deckcraft.img[0].alt": {
       "h": "9c9ffee6b34b",
@@ -495,6 +495,10 @@
     "rev:deckcraft:story:fonts-in-deckcraft.img[2].alt": {
       "h": "94fb858cbd92",
       "t": "Diapositiva 7 de la presentación de la NASA en el editor web de DeckCraft, con el título y las viñetas reajustados y aún legibles"
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.img[3].alt": {
+      "h": "d52e5ba5752f",
+      "t": "La presentación Northern Lights integrada en DeckCraft en Slide Sorter. Flag overflow muestra un cuadro de texto demasiado alto en la diapositiva 1. Al hacer clic en él, se abre la diapositiva con ese subtítulo seleccionado y su segunda línea por debajo del cuadro. Después vuelven las diapositivas."
     }
   }
 }
