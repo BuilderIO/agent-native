@@ -18,7 +18,7 @@ index 8171db5ed3..bbb1008585 100644
  [dev-dependencies]
  photocraft-paint = { workspace = true }
 diff --git a/apps/photocraft-web/src/web.rs b/apps/photocraft-web/src/web.rs
-index 0aa0a7cfbb..f08ac85a90 100644
+index 0aa0a7cfbb..307b34e061 100644
 --- a/apps/photocraft-web/src/web.rs
 +++ b/apps/photocraft-web/src/web.rs
 @@ -49,6 +49,27 @@ struct ServedFonts {
@@ -72,14 +72,14 @@ index 0aa0a7cfbb..f08ac85a90 100644
      /// Read by the `beforeunload` listener ([`guard_unload`]).
      unsaved: Arc<AtomicBool>,
      served: Served,
-@@ -419,6 +449,44 @@ impl WebShell {
+@@ -419,6 +449,48 @@ impl WebShell {
          self.unsaved.store(self.app.has_unsaved_work() || self.presets.unsaved(), Ordering::Relaxed);
      }
  
 +    /// Reads the next dropped file, once the one before it has been opened or placed: they arrive in
 +    /// the order they were dropped, and each is checked against the memory that is really left.
 +    fn read_next_dropped(&mut self, ctx: &egui::Context) {
-+        if self.unread.is_empty() || self.reading.load(Ordering::Relaxed) {
++        if self.unread.is_empty() || self.reading.load(Ordering::Relaxed) || self.app.files_waiting() {
 +            return;
 +        }
 +        ctx.request_repaint();
@@ -90,8 +90,12 @@ index 0aa0a7cfbb..f08ac85a90 100644
 +        let Some((f, name, target_doc)) = self.unread.pop_front() else { return };
 +        if let Some(file) = f.web_file() {
 +            let size = file.size() as usize;
-+            if target_doc.is_some() && !photocraft_ui_egui::file_open::place_inbox_takes(0, 0, size) {
-+                let reason = "it is too large to place in a document (the limit is 256 MB). Use File › Open instead.";
++            if target_doc.is_some() && !self.app.place_queue_takes(size) {
++                let reason = if photocraft_ui_egui::file_open::place_inbox_takes(0, 0, size) {
++                    "too many dropped files are waiting to be placed. Finish placing them, then drop it again."
++                } else {
++                    "it is too large to place in a document (the limit is 256 MB). Use File › Open instead."
++                };
 +                UNREAD.with(|u| u.borrow_mut().push((name, reason.to_owned())));
 +                return;
 +            }
@@ -117,7 +121,7 @@ index 0aa0a7cfbb..f08ac85a90 100644
      /// Fetches the served families asked for (picked in a font menu, or needed by a layout) and
      /// installs the files that arrived.
      fn serve_fonts(&mut self, ctx: &egui::Context) {
-@@ -500,6 +568,8 @@ impl eframe::App for WebShell {
+@@ -500,6 +572,8 @@ impl eframe::App for WebShell {
          // The clipboard key mapping (`Event::PasteImage`), legacy pinch, pen-hold and titlebar
          // normalization live in the app hook and must run here too.
          eframe::App::raw_input_hook(&mut self.app, ctx, raw_input);
@@ -126,7 +130,7 @@ index 0aa0a7cfbb..f08ac85a90 100644
      }
  
      fn logic(&mut self, ctx: &egui::Context, frame: &mut eframe::Frame) {
-@@ -507,7 +577,7 @@ impl eframe::App for WebShell {
+@@ -507,7 +581,7 @@ impl eframe::App for WebShell {
              self.inbox.lock().unwrap_or_else(PoisonError::into_inner).push(("Selection.png".to_owned(), bytes));
              ctx.request_repaint();
          }
@@ -135,7 +139,7 @@ index 0aa0a7cfbb..f08ac85a90 100644
          if !dropped.is_empty() {
              let names: Vec<String> =
                  dropped.iter().map(|f| f.path().file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_else(|| "dropped".into())).collect();
-@@ -515,35 +585,11 @@ impl eframe::App for WebShell {
+@@ -515,35 +589,11 @@ impl eframe::App for WebShell {
              // as layers (as on the desktop), elsewhere opened.
              let places = self.app.dropped_on_canvas(ctx, &names);
              let target_doc = self.app.session.active().map(|st| st.doc.id);
@@ -176,7 +180,7 @@ index 0aa0a7cfbb..f08ac85a90 100644
          }
          self.serve_fonts(ctx);
          self.app.finish_download(ctx, save_result);
-@@ -789,16 +835,19 @@ fn services(inbox: Inbox, place_inbox: PlaceInbox, cursor_pos: photocraft_ui_egu
+@@ -789,16 +839,19 @@ fn services(inbox: Inbox, place_inbox: PlaceInbox, cursor_pos: photocraft_ui_egu
                          Some(picked) if !picked.is_empty() => {
                              let mut files = Vec::with_capacity(picked.len());
                              for file in picked {
@@ -895,11 +899,23 @@ index 9e38b58f31..5e442a26a9 100644
  /// `true` while the module's linear memory is within `bytes` of the 4 GiB wasm32 ceiling (web
  /// only; always `false` elsewhere unless a simulation is set). Allocates nothing, unlike
  /// [`ensure`]. Linear memory is a high-water mark, so this errs towards `true`: room freed inside
+diff --git a/crates/ui-egui/src/app.rs b/crates/ui-egui/src/app.rs
+index 29e37574a1..c7827a6891 100644
+--- a/crates/ui-egui/src/app.rs
++++ b/crates/ui-egui/src/app.rs
+@@ -242,6 +242,7 @@ impl PhotocraftApp {
+             disk_stamps: HashMap::new(),
+             held_opens: Default::default(),
+             held_memory_prompts: Default::default(),
++            arrived: Default::default(),
+             prompt_order: Default::default(),
+             held_record_again: None,
+             held_insert_menu: None,
 diff --git a/crates/ui-egui/src/app/files.rs b/crates/ui-egui/src/app/files.rs
-index 4c998ec23e..12c743c369 100644
+index 4c998ec23e..8a07a91f10 100644
 --- a/crates/ui-egui/src/app/files.rs
 +++ b/crates/ui-egui/src/app/files.rs
-@@ -68,6 +68,13 @@ impl PhotocraftApp {
+@@ -68,6 +68,35 @@ impl PhotocraftApp {
          self.open_bytes_from(name, bytes, None)
      }
  
@@ -910,10 +926,32 @@ index 4c998ec23e..12c743c369 100644
 +        self.open_contents_placed(name, &shared, Some(&shared), None, None, None)
 +    }
 +
++    /// Opens the files that arrived, in order, up to one that needs its memory approved: the rest
++    /// wait for the answer. Queued beside it, they could go over the limit on the memory such files
++    /// hold and be refused.
++    pub(crate) fn open_arrived(&mut self) {
++        if let Some(inbox) = &self.services.inbox {
++            self.arrived.extend(std::mem::take(&mut *inbox.lock().unwrap_or_else(|e| e.into_inner())));
++        }
++        while self.held_memory_prompts.is_empty()
++            && let Some((name, bytes)) = self.arrived.pop_front()
++        {
++            if let Err(e) = self.open_owned_bytes(&name, bytes) {
++                self.open_failed(&name, &e);
++            }
++        }
++    }
++
++    /// Whether a file waits for its memory to be approved, or for its turn after one that does. A
++    /// shell that reads files itself reads no more of them until then.
++    pub fn files_waiting(&self) -> bool {
++        !self.held_memory_prompts.is_empty() || !self.arrived.is_empty()
++    }
++
      /// [`Self::open_bytes`] for a file read from `path` (File › Save writes back there; it goes
      /// to Open Recent), when known.
      pub(crate) fn open_bytes_from(&mut self, name: &str, bytes: &[u8], path: Option<&str>) -> Result<Vec<String>, String> {
-@@ -83,14 +90,28 @@ impl PhotocraftApp {
+@@ -83,14 +112,28 @@ impl PhotocraftApp {
          path: Option<&str>,
          slot: Option<usize>,
          order: Option<crate::jobs_ui::OpenOrder>,
@@ -943,7 +981,7 @@ index 4c998ec23e..12c743c369 100644
              return Ok(Vec::new());
          }
          let import = self.services.import.as_ref().ok_or("no importer configured")?;
-@@ -108,10 +129,14 @@ impl PhotocraftApp {
+@@ -108,10 +151,14 @@ impl PhotocraftApp {
              // Read PSD damage as structured information in the same decode, not by
              // retrying an error or matching the text of a compatibility warning. A TIFF never
              // sets it: its layered import has no damaged-content confirmation.
@@ -961,33 +999,94 @@ index 4c998ec23e..12c743c369 100644
                  }
                  Err(error) => return Err(error.to_string()),
 diff --git a/crates/ui-egui/src/app/frame.rs b/crates/ui-egui/src/app/frame.rs
-index 02babef808..33db93c519 100644
+index 02babef808..a8df4c8e87 100644
 --- a/crates/ui-egui/src/app/frame.rs
 +++ b/crates/ui-egui/src/app/frame.rs
-@@ -129,7 +129,7 @@ impl PhotocraftApp {
-         let arrived: Vec<(String, Vec<u8>)> =
-             self.services.inbox.as_ref().map(|q| std::mem::take(&mut *q.lock().unwrap_or_else(|e| e.into_inner()))).unwrap_or_default();
-         for (name, bytes) in arrived {
--            if let Err(e) = self.open_bytes(&name, &bytes) {
-+            if let Err(e) = self.open_owned_bytes(&name, bytes) {
-                 self.open_failed(&name, &e);
-             }
+@@ -126,13 +126,7 @@ impl PhotocraftApp {
+             crate::shortcut_dispatch::record_view_commands(self);
+             shortcuts::handle(self, ctx);
          }
+-        let arrived: Vec<(String, Vec<u8>)> =
+-            self.services.inbox.as_ref().map(|q| std::mem::take(&mut *q.lock().unwrap_or_else(|e| e.into_inner()))).unwrap_or_default();
+-        for (name, bytes) in arrived {
+-            if let Err(e) = self.open_bytes(&name, &bytes) {
+-                self.open_failed(&name, &e);
+-            }
+-        }
++        self.open_arrived();
+         // Web drops onto the canvas, read since the last frame: placed below, one at a time.
+         self.queue_web_places();
+         // Finder double-click / Open With / Dock drops (macOS open-documents events).
+diff --git a/crates/ui-egui/src/dialogs/open_prompt.rs b/crates/ui-egui/src/dialogs/open_prompt.rs
+index 9ca4b2aedc..03375f8ea8 100644
+--- a/crates/ui-egui/src/dialogs/open_prompt.rs
++++ b/crates/ui-egui/src/dialogs/open_prompt.rs
+@@ -152,6 +152,8 @@ pub(crate) fn answer_prompt(app: &mut PhotocraftApp, _ctx: &egui::Context, answe
+         // `answer_memory` reports its own failures in the status bar.
+         if app.held_memory_prompts.front().map(|m| m.id) == Some(id) {
+             let _ = answer_memory(app, accept);
++            // The next file that waited opens on the next frame.
++            app.ctx().request_repaint();
+         }
+         return true;
+     }
+@@ -269,6 +271,7 @@ pub fn answer(app: &mut PhotocraftApp, action: Option<&str>) -> Result<Value, St
+         }
+         app.session.clear_pending_preflights();
+         app.held_opens.clear();
++        app.arrived.clear();
+         app.prompt_order.clear();
+         for job in app.jobs.opens.iter().map(|o| o.job).collect::<Vec<_>>() {
+             app.session.cancel_job(job);
 diff --git a/crates/ui-egui/src/file_dialog.rs b/crates/ui-egui/src/file_dialog.rs
-index cbc014657f..ea6f0a1e2d 100644
+index cbc014657f..5259079a1f 100644
 --- a/crates/ui-egui/src/file_dialog.rs
 +++ b/crates/ui-egui/src/file_dialog.rs
-@@ -470,7 +470,7 @@ impl PhotocraftApp {
+@@ -469,11 +469,8 @@ impl PhotocraftApp {
+     /// [`Self::open_paths`]), reporting each failure.
      fn open_contents(&mut self, mut files: Vec<(String, Vec<u8>)>) {
          files.sort_by(|a, b| crate::file_open::natural_cmp(&a.0, &b.0));
-         for (name, bytes) in files {
+-        for (name, bytes) in files {
 -            if let Err(e) = self.open_bytes(&name, &bytes) {
-+            if let Err(e) = self.open_owned_bytes(&name, bytes) {
-                 self.open_failed(&name, &e);
-             }
-         }
+-                self.open_failed(&name, &e);
+-            }
+-        }
++        self.arrived.extend(files);
++        self.open_arrived();
+     }
+ 
+     /// Run `next` on the result of the open dialog's action once it is answered; its result
+diff --git a/crates/ui-egui/src/file_open.rs b/crates/ui-egui/src/file_open.rs
+index c40cb777e5..5c3035ec75 100644
+--- a/crates/ui-egui/src/file_open.rs
++++ b/crates/ui-egui/src/file_open.rs
+@@ -709,9 +709,7 @@ impl PhotocraftApp {
+     /// bounded: files dropped on a document in another tab wait here, and a browser drop carries
+     /// its whole file. A path drop holds no contents, so any number of them queue.
+     fn queue_drop(&mut self, doc: DocId, place: DropPlace) {
+-        let held = self.drop_places.iter().filter(|(_, p)| p.holds_bytes()).count();
+-        let bytes = self.drop_places.iter().fold(0usize, |sum, (_, p)| sum.saturating_add(p.queued_bytes()));
+-        if place.holds_bytes() && !queue_takes_drop(held, bytes, place.queued_bytes()) {
++        if place.holds_bytes() && !self.place_queue_takes(place.queued_bytes()) {
+             self.ui.status = tl!("Dropped files weren't placed: too many are waiting for their document.").into();
+             self.ui.status_error = true;
+             return;
+@@ -719,6 +717,13 @@ impl PhotocraftApp {
+         self.drop_places.push_back((doc, place));
+     }
+ 
++    /// Whether a dropped file of `incoming` bytes can wait beside those already waiting to be placed.
++    pub fn place_queue_takes(&self, incoming: usize) -> bool {
++        let held = self.drop_places.iter().filter(|(_, p)| p.holds_bytes()).count();
++        let bytes = self.drop_places.iter().fold(0usize, |sum, (_, p)| sum.saturating_add(p.queued_bytes()));
++        queue_takes_drop(held, bytes, incoming)
++    }
++
+     /// Drop the queued files whose document has been closed, saying so. True when one was dropped
+     /// (the caller lets the notice stand).
+     fn discard_drops_of_closed_documents(&mut self) -> bool {
 diff --git a/crates/ui-egui/src/file_open/unreadable_alert_tests.rs b/crates/ui-egui/src/file_open/unreadable_alert_tests.rs
-index 41580d6888..0e282d74a6 100644
+index 41580d6888..ea68f37bd3 100644
 --- a/crates/ui-egui/src/file_open/unreadable_alert_tests.rs
 +++ b/crates/ui-egui/src/file_open/unreadable_alert_tests.rs
 @@ -399,6 +399,35 @@ fn recognized_psd_header_failures_keep_their_diagnostic_and_raw_error() {
@@ -1026,3 +1125,74 @@ index 41580d6888..0e282d74a6 100644
  #[cfg(not(target_arch = "wasm32"))]
  fn template_psd_for_memory_prompt() -> Vec<u8> {
      let mut s = photocraft_engine::Session::new();
+@@ -487,6 +516,57 @@ fn byte_template_memory_prompt_keeps_the_source_through_real_open_approve_and_ca
+     }
+ }
+ 
++/// Two files that each need their memory approved, the first larger than all such files may hold
++/// together: the second waits for the first one's answer, whichever it is, and then gets its own.
++#[cfg(not(target_arch = "wasm32"))]
++#[test]
++fn a_file_after_one_that_waits_for_its_memory_approval_still_arrives() {
++    if cfg!(target_pointer_width = "32") {
++        return; // The scoped 3 GiB estimate charge exceeds the 32-bit product cap.
++    }
++    let gb = 1u64 << 30;
++    let psd = template_psd_for_memory_prompt();
++    let memory = photocraft_io::memory::MemorySnapshot { available_ram: Some(5 * gb), swap_free: None, commit_headroom: None };
++    for dropped in [false, true] {
++        for accept in [false, true] {
++            // The capacity is what counts as held, and it is never written to.
++            let mut first = Vec::with_capacity((1 << 30) + 1);
++            first.extend_from_slice(&psd);
++            let files = vec![("1.psd".to_string(), first), ("2.psd".to_string(), psd.clone())];
++            let context = format!("dropped={dropped} accept={accept}");
++            photocraft_io::psd_budget::with_test_estimate_charge(3 * gb, || {
++                photocraft_io::memory::with_mock_memory(memory, || {
++                    let mut app = if dropped {
++                        let mut app = app_with(None);
++                        app.services.inbox = Some(Arc::new(std::sync::Mutex::new(files)));
++                        app.open_arrived();
++                        app
++                    } else {
++                        let mut app = app_with(Some(Picked::Contents(files)));
++                        pick(&mut app);
++                        app
++                    };
++                    let asked = |app: &PhotocraftApp| app.held_memory_prompts.iter().map(|m| m.name.clone()).collect::<Vec<_>>();
++                    assert_eq!(asked(&app), ["1.psd"], "{context}");
++                    app.open_arrived();
++                    assert_eq!(asked(&app), ["1.psd"], "still waiting: {context}");
++                    assert!(app.files_waiting() && messages(&app).is_empty(), "{context}");
++                    let dialog = memory_id(&app);
++                    memory_dialog_reply(&mut app, dialog, accept);
++                    assert_eq!(app.session.documents().len(), usize::from(accept), "{context}");
++                    app.open_arrived();
++                    assert_eq!(asked(&app), ["2.psd"], "{context}");
++                    let dialog = memory_id(&app);
++                    memory_dialog_reply(&mut app, dialog, true);
++                    assert_eq!(app.session.documents().last().unwrap().doc.name, "2.psd", "{context}");
++                    assert_eq!(app.session.documents().len(), 1 + usize::from(accept), "{context}");
++                    assert!(!app.files_waiting() && no_dialogs(&app), "{context}");
++                });
++            });
++        }
++    }
++}
++
+ /// A stored byte preflight with a valid identity but invalid PSD version drives the real
+ /// approval decoder, so both the immediate error and the later worker failure keep raw replies.
+ #[cfg(not(target_arch = "wasm32"))]
+diff --git a/crates/ui-egui/src/lib.rs b/crates/ui-egui/src/lib.rs
+index 9f509297ef..5277b687a7 100644
+--- a/crates/ui-egui/src/lib.rs
++++ b/crates/ui-egui/src/lib.rs
+@@ -775,6 +775,8 @@ pub struct PhotocraftApp {
+     pub(crate) held_opens: std::collections::VecDeque<open_prompt::Held>,
+     /// PSD files whose memory preflight requires user approval before pixel decoding (see `open_prompt`).
+     pub(crate) held_memory_prompts: std::collections::VecDeque<open_prompt::MemoryPrompt>,
++    /// Files read by the shell or a picker, not opened yet ([`Self::open_arrived`]).
++    pub(crate) arrived: std::collections::VecDeque<(String, Vec<u8>)>,
+     pub(crate) prompt_order: std::collections::VecDeque<open_prompt::PromptKind>,
+     pub(crate) held_record_again: Option<actions::record_again::Held>,
+     pub(crate) held_insert_menu: Option<actions::menu_item::Held>,
