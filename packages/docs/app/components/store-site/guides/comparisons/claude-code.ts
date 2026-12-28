@@ -150,7 +150,7 @@ export const claudeCode: GuideData = {
     ],
   },
   gridIntro:
-    "**All three apps support project instructions, permissions, skills and helper agents.** Claude Code and OpenCode describe limits on what each can undo, and Codex CLI has no undo for file edits.\n\nOpenCode supports more model providers. Anthropic can run Claude Code’s scheduled jobs while your computer is off, and Codex CLI can open a session on Codex Cloud.",
+    "**Claude Code, OpenCode and Codex CLI support project instructions, permissions, skills and helper agents.** T3 Code lets you use all three in one window, so we compare it separately as a workspace. Claude Code and OpenCode describe limits on what each can undo, and Codex CLI has no undo for file edits.\n\nOpenCode supports more model providers. Anthropic can run Claude Code’s scheduled jobs while your computer is off, and Codex CLI can open a session on Codex Cloud.",
   trial: {
     fullGroup: true,
     summary:
