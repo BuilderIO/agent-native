@@ -10,7 +10,10 @@ import {
   comparisonBundleInput,
   missingPairedNotes,
 } from "./comparison-bundle.server";
-import { localizeFeatureGrid } from "./feature-rows.server";
+import {
+  localizeFeatureGrid,
+  localizedFeatureRows,
+} from "./feature-rows.server";
 import { walkGuideData } from "./guides-i18n-walk";
 import { loadGuideI18n, resolveUnit } from "./guides-i18n.server";
 import { localizedReviewCopy } from "./localized-review-copy.server";
@@ -42,6 +45,7 @@ export async function loadLocalizedReview(
   if (!applied) return null;
   const base = reviewReport(review);
   const slug = review.original;
+  const labels = localizedFeatureRows(locale, slug, base.grid);
   const bundle = loadGuideI18n(locale, "comparison", slug);
   const { trial, additionalTrials, speedNotes } = comparisonBundleInput(slug);
   const local = walkGuideData(
@@ -112,7 +116,8 @@ export async function loadLocalizedReview(
         : [],
     trials: base.trials.map(translateTrial),
     panelTrials: base.panelTrials.map(translateTrial),
-    grid: localizeFeatureGrid(locale, slug, base.grid),
+    ...labels,
+    grid: localizeFeatureGrid(locale, slug, base.grid, labels),
     taskLabels: localizedTaskLabels(locale, [
       ...base.trials,
       ...base.panelTrials,
