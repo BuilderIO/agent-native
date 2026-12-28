@@ -1640,7 +1640,7 @@ const koKR = {
       loopcraft: "비트 제작과 편곡.",
       stencilcraft: "절단용 도안 제작.",
       opencode: "원하는 AI 모델로 코드를 작성하고 편집하세요.",
-      t3: "코딩 에이전트와 프로젝트 관리.",
+      t3: "한 앱에서 사용하는 Claude Code와 Codex.",
       excalidraw: "손으로 그린 듯한 화이트보드에서 다이어그램을 스케치하세요.",
       mermaid: "텍스트로 순서도와 시퀀스 다이어그램 만들기.",
       squoosh: "이미지 압축과 화질 비교.",
@@ -3977,10 +3977,11 @@ const koKR = {
       "에이전트에게 원하는 변경 사항을 설명하고 저장하기 전에 테스트하세요.",
     openMods: "모드 열기",
     setupApp: "나만의 {{app}}",
-    setupIntro: "새 기능을 추가하고 작업 방식에 맞게 {{app}} 앱을 꾸며 보세요.",
+    setupIntro:
+      "**새 기능을 추가**하고 작업 방식에 맞게 {{app}} 앱을 꾸며 보세요.",
     getVia: "Agent-Native로 받기",
     customizeApp:
-      "원하는 내용을 설명해 {{app}}를 맞춤 설정하고 기능을 추가하세요.",
+      "원하는 내용을 설명해 {{app}}를 맞춤 설정하고 **기능을 추가**하세요.",
     appOnly: "앱만 사용",
     appOnlyNote: "Agent-Native 맞춤 설정 도구 없이 {{app}}를 다운로드하세요.",
     viaTitle: "Agent-Native로 {{app}} 받기",

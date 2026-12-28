@@ -1,8 +1,8 @@
 {
   "units": {
     "rev:t3:title": {
-      "h": "4f80f0266eed",
-      "t": "Análise do T3 Code em 2027: ele pode substituir o Conductor?"
+      "h": "65477c7c16e9",
+      "t": "Análise do T3 Code em 2027: Claude Code e Codex em um só app"
     },
     "rev:t3:edition": {
       "h": "0302aa551754",
@@ -13,8 +13,8 @@
       "t": "T3 Code é uma caixa de entrada gratuita para agentes de programação, com apps para celular para você acompanhar o trabalho quando estiver longe. O Agent-Native Desktop, que desenvolvemos, é baseado no T3 Code. **O que mantém o trabalho em andamento depois que você fecha o notebook?**"
     },
     "rev:t3:choice": {
-      "h": "1bacb52c602f",
-      "t": "Uma alternativa gratuita e de código aberto ao Conductor"
+      "h": "a9b0bfeecd1c",
+      "t": "Claude Code e Codex em um só app"
     },
     "rev:t3:reason": {
       "h": "2a7e1fa2f515",

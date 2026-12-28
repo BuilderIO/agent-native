@@ -1678,7 +1678,7 @@ const deDE = {
       loopcraft: "Programmiere Beats und arrangiere Songs.",
       stencilcraft: "Gestalte Schablonen für den Zuschnitt.",
       opencode: "Schreibe und bearbeite Code mit dem KI-Modell deiner Wahl.",
-      t3: "Verwalte Programmieragenten und Projekte.",
+      t3: "Claude Code und Codex in einer App.",
       excalidraw:
         "Skizziere Diagramme auf einem Whiteboard im handgezeichneten Look.",
       mermaid: "Erzeuge Fluss- und Sequenzdiagramme aus Text.",
@@ -4083,10 +4083,10 @@ const deDE = {
     openMods: "Mods öffnen",
     setupApp: "{{app}} nach deinem Geschmack",
     setupIntro:
-      "Füge neue Funktionen hinzu und passe {{app}} an deine Arbeitsweise an.",
+      "**Füge neue Funktionen hinzu** und passe {{app}} an deine Arbeitsweise an.",
     getVia: "Über Agent-Native laden",
     customizeApp:
-      "Passe {{app}} an und füge Funktionen hinzu, indem du beschreibst, was du willst.",
+      "Passe {{app}} an und **füge Funktionen hinzu**, indem du beschreibst, was du willst.",
     appOnly: "Nur App",
     appOnlyNote:
       "Lade {{app}} ohne die Anpassungstools von Agent-Native herunter.",
