@@ -591,6 +591,10 @@
     "rev:drawdb:story:empty-default.clip.alt": {
       "h": "836f5c302be4",
       "t": "محرر drawDB مع جدول books في PostgreSQL مُستورد حيث يُظهر النقر على حقول عمود note تلميحًا Default: Not set بعد استيراد القيمة الافتراضية الفارغة، بجانب status الذي يحتفظ بـ Default: draft"
+    },
+    "rev:drawdb:story:type-or-click.clip.alt": {
+      "h": "8c9fdff7cb34",
+      "t": "محرر drawDB مع DBML للمؤلفين والكتب بجانب مخطط جدولين حيث تضيف كتابة كتلة جدول loans بطاقة loans ومفتاحها الخارجي إلى books مباشرة، ثم يعيد التراجع مخطط الجدولين"
     }
   }
 }

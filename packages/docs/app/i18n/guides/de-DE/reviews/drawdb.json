@@ -591,6 +591,10 @@
     "rev:drawdb:story:empty-default.clip.alt": {
       "h": "836f5c302be4",
       "t": "Der drawDB-Editor mit einer importierten PostgreSQL-books-Tabelle, bei dem das Klicken auf die Felder der note-Spalte nach dem Import des Leerstring-Defaults einen Tooltip Default: Not set zeigt, während status Default: draft behält"
+    },
+    "rev:drawdb:story:type-or-click.clip.alt": {
+      "h": "8c9fdff7cb34",
+      "t": "Der drawDB-Editor mit authors- und books-DBML neben einem Zwei-Tabellen-Diagramm, bei dem das Tippen eines loans-Tabellenblocks die loans-Karte und ihren Fremdschlüssel zu books live hinzufügt und Undo dann das Zwei-Tabellen-Diagramm wiederherstellt"
     }
   }
 }

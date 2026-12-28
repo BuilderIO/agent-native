@@ -5,6 +5,7 @@ import {
   drawdbSchema,
   drawdbExport,
   drawdbSql,
+  drawdbTypeOrClick,
 } from "../clips";
 import { dbdiagramPerformance } from "../dbdiagram-performance";
 import type { AppGuide } from "../types";
@@ -158,6 +159,7 @@ export const drawdb: AppGuide = {
           ],
         },
       ],
+      clip: drawdbTypeOrClick,
     },
     {
       kind: "story",
