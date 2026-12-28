@@ -499,6 +499,10 @@
     "rev:super-productivity:story:track-time.clip.alt": {
       "h": "a0a5a80212bb",
       "t": "Super Productivity の Today リストで、Sketch garden layout のライブタイマーを開始すると Working today が 30m の見積もりに対して 1m まで進み、一時停止して Time Spent を 0m にリセットすると元の表示に戻ります"
+    },
+    "rev:super-productivity:story:integrations-and-focus.clip.alt": {
+      "h": "25ed5ba470b7",
+      "t": "架空の Today タスク2件を表示する Super Productivity ウェブアプリ 20.4.0WB で、Settings、Plugins、Integrations が GitHub Issues を含むイシュープロバイダープラグインを一覧表示し（接続なし）、Today で元のリストに戻ります"
     }
   }
 }
