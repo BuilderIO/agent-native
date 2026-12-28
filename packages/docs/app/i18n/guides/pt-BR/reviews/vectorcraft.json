@@ -61,8 +61,8 @@
       "t": "O **VectorCraft** abre desenhos do Illustrator, mas ao salvar novamente nesse formato você pode perder camadas que o cliente precisa editar."
     },
     "rev:vectorcraft:v.good[0]": {
-      "h": "f624030f515e",
-      "t": "**Conseguimos editar um desenho do Illustrator diretamente.** Abrimos o arquivo .ai original, movemos uma cabana e desfizemos o movimento."
+      "h": "592ffd61a902",
+      "t": "**Não foi preciso converter a arte em SVG.** No nosso arquivo .ai, deu para reposicionar um grupo de formas sem mover o resto do desenho."
     },
     "rev:vectorcraft:v.good[1]": {
       "h": "324fa3493a4c",
@@ -109,8 +109,8 @@
       "t": "O Illustrator é a referência para o próprio formato, por isso a compatibilidade aparece como “Formato nativo”. A nota geral não a considera."
     },
     "rev:vectorcraft:method[1][0]": {
-      "h": "eeb11c439b9d",
-      "t": "Testamos Image Trace com 16 cores e Expand em uma imagem de borboleta com 2.000 pixels de largura no VectorCraft 0.25.3 para a web. Em um SVG, movemos um ponto com Direct Selection e a curva adjacente se moveu junto. Em Separations Preview, conseguimos ver apenas a tinta ciano em tons de cinza. Não imprimimos o desenho. Lemos o código-fonte do servidor MCP sem executá-lo. Em um teste separado no Chromium headless, salvamos um círculo e um retângulo em pranchetas diferentes e reabrimos o arquivo em uma nova sessão. Exportamos cada prancheta como PNG e SVG. Neste documento CMYK, algumas amostras pareciam azuis no seletor, mas geraram outras cores no arquivo salvo e nas exportações. No Chrome headless, usamos Object > Create Gradient Mesh em um retângulo, definimos três linhas e três colunas, mudamos as cores de três pontos e movemos o ponto central. Reabrimos o projeto em uma nova sessão e verificamos a malha e suas cores. O SVG exportado continha 113 polígonos e nenhuma malha de gradiente.\n\nTambém abrimos HutsScene.ai do Illustrator CC 23.1 diretamente no VectorCraft 0.25.3 para a web no Chrome headless em um Mac. Movemos a cabana do meio como um grupo e desfizemos o movimento. O VectorCraft informou ter deixado um pincel de fora do painel Brushes. Na exportação em PNG, a sombra sob a cabana mais próxima ficou ligeiramente mais escura do que na imagem do Illustrator. Reabrimos uma cópia .vectorcraft. Não a salvamos de volta em .ai. Essa verificação não entrou na nota de SVG."
+      "h": "7eba3b407ae4",
+      "t": "Testamos Image Trace com 16 cores e Expand em uma imagem de borboleta com 2.000 pixels de largura no VectorCraft 0.25.3 para a web. Em um SVG, movemos um ponto com Direct Selection e a curva adjacente se moveu junto. Em Separations Preview, conseguimos ver apenas a tinta ciano em tons de cinza. Não imprimimos o desenho. Lemos o código-fonte do servidor MCP sem executá-lo. Em um teste separado no Chromium headless, salvamos um círculo e um retângulo em pranchetas diferentes e reabrimos o arquivo em uma nova sessão. Exportamos cada prancheta como PNG e SVG. Neste documento CMYK, algumas amostras pareciam azuis no seletor, mas geraram outras cores no arquivo salvo e nas exportações. No Chrome headless, usamos Object > Create Gradient Mesh em um retângulo, definimos três linhas e três colunas, mudamos as cores de três pontos e movemos o ponto central. Reabrimos o projeto em uma nova sessão e verificamos a malha e suas cores. O SVG exportado continha 113 polígonos e nenhuma malha de gradiente.\n\nEm HutsScene.ai (Illustrator CC 23.1), um grupo de formas ainda podia ser movido em conjunto e o comando Desfazer restaurou sua posição. O VectorCraft 0.25.3 para a web informou que faltava um pincel no painel Pincéis. Uma sombra ficou um pouco mais escura no PNG exportado do que no Illustrator. A cópia .vectorcraft abriu novamente. Não testamos salvar de volta em .ai. Essa verificação separada no Chrome sem interface em um Mac não afetou a nota de SVG."
     },
     "rev:vectorcraft:method[2][0]": {
       "h": "014aaba12576",
@@ -149,12 +149,12 @@
       "t": "O que esperar"
     },
     "rev:vectorcraft:compat.table.row[0].c[0]": {
-      "h": "6ef2715db988",
-      "t": "Um arquivo aberto"
+      "h": "bbeff2708913",
+      "t": "Um grupo continuou editável"
     },
     "rev:vectorcraft:compat.table.row[0].c[1]": {
-      "h": "1c32f4b42b5d",
-      "t": "Conseguimos mover uma cabana como um grupo. O VectorCraft informou que deixou um pincel de fora do painel Brushes."
+      "h": "cd49825ca1f3",
+      "t": "No nosso arquivo .ai, o VectorCraft manteve um grupo de formas unido, mas faltava um pincel no painel Pincéis."
     },
     "rev:vectorcraft:compat.table.row[1].c[0]": {
       "h": "1a04355d2847",
@@ -233,8 +233,8 @@
       "t": "O VectorCraft consegue abrir meus arquivos .ai?"
     },
     "rev:vectorcraft:qa[1][1]": {
-      "h": "92c1ab7d4164",
-      "t": "**Teste com uma cópia do seu arquivo.** Abrimos um desenho .ai diretamente, movemos uma cabana e desfizemos o movimento. O VectorCraft deixou um pincel de fora do painel Brushes. Seus criadores alertam que alguns pincéis e efeitos podem virar formas simples."
+      "h": "7fdecb948245",
+      "t": "**Sim, mas guarde o original.** Um grupo de formas continuou editável no nosso arquivo .ai. Faltava um pincel, e os desenvolvedores alertam que alguns pincéis e efeitos podem virar formas simples."
     },
     "rev:vectorcraft:qa[1][2]": {
       "h": "8e7a3e1e28ab",
@@ -289,8 +289,8 @@
       "t": "Inkscape"
     },
     "rev:vectorcraft:note:open-ai-files": {
-      "h": "4f7474a08642",
-      "t": "Conseguimos mover um grupo no desenho .ai que testamos. O VectorCraft deixou um pincel de fora do painel Brushes."
+      "h": "cd49825ca1f3",
+      "t": "No nosso arquivo .ai, o VectorCraft manteve um grupo de formas unido, mas faltava um pincel no painel Pincéis."
     },
     "rev:vectorcraft:note:save-an-ai-file-someone-else-can-edit": {
       "h": "5d4dc2fd6f0e",

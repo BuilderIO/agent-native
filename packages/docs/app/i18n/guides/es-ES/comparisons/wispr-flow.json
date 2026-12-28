@@ -2,8 +2,8 @@
   "locale": "es-ES",
   "units": {
     "alt:wispr-flow:lead": {
-      "h": "3b24a05db62f",
-      "t": "El dictado gratuito también exige revisión. **Hex eliminó las muletillas** de nuestra grabación, pero siempre escribió mal el nombre de Priya."
+      "h": "b3f5597839e5",
+      "t": "El dictado gratuito puede eliminar todas las muletillas y aun así **escribir mal el nombre de tu cliente**. ¿Cuánto tendrás que corregir?"
     },
     "alt:wispr-flow:quickTake": {
       "h": "17793e11efc8",

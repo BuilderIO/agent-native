@@ -2,8 +2,8 @@
   "locale": "ko-KR",
   "units": {
     "alt:openai-skydive:lead": {
-      "h": "6786f51895a0",
-      "t": "앱에 양식 작성을 맡기시겠어요? **Freefall은 배송 요청 사항을 정확히 적었지만 두 번 저장했습니다.**"
+      "h": "62f6c4529f2d",
+      "t": "한 무료 비서는 스프레드시트를 수정했다고 했습니다. **저장된 파일은 달랐습니다.** 어떤 편집을 믿고 맡길 수 있을까요?"
     },
     "alt:openai-skydive:quickTake": {
       "h": "d3bcf76cbf57",

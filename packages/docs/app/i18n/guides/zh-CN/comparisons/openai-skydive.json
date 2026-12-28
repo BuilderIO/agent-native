@@ -2,8 +2,8 @@
   "locale": "zh-CN",
   "units": {
     "alt:openai-skydive:lead": {
-      "h": "6786f51895a0",
-      "t": "你放心让应用代填表单吗？**Freefall 写对了送货备注，却保存了两遍。**"
+      "h": "62f6c4529f2d",
+      "t": "一款免费助手声称更新了我们的电子表格，**保存的文件却并非如此。** 哪些修改可以放心交给它？"
     },
     "alt:openai-skydive:quickTake": {
       "h": "d3bcf76cbf57",

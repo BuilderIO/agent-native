@@ -2,8 +2,8 @@
   "locale": "fr-FR",
   "units": {
     "alt:openai-skydive:lead": {
-      "h": "6786f51895a0",
-      "t": "Confieriez-vous un formulaire à une application ? **Freefall a enregistré deux fois la bonne consigne de livraison.**"
+      "h": "62f6c4529f2d",
+      "t": "Un assistant gratuit affirmait avoir mis à jour notre feuille de calcul. **Le fichier enregistré disait tout autre chose.** À quelles modifications peut-on se fier ?"
     },
     "alt:openai-skydive:quickTake": {
       "h": "d3bcf76cbf57",

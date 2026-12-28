@@ -4,7 +4,7 @@ import type { AlternativesGuide } from "../types";
 
 export const wisprFlowAlternatives: AlternativesGuide = {
   slug: "wispr-flow",
-  lead: "Free dictation still needs an editor. **Hex cut the filler words** from our recording but misspelled Priya every time.",
+  lead: "Free dictation can cut every “um” and still **get your client’s name wrong**. How much editing will you have to do?",
   quickTake:
     "Pick **Handy** for simple offline dictation, **Hex** to strip out filler words, or **OpenWhispr** to dictate on an iPhone.",
   overview:

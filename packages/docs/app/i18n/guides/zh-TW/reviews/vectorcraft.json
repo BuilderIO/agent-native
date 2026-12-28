@@ -61,8 +61,8 @@
       "t": "**VectorCraft** 能開啟 Illustrator 圖稿，但存回原格式時可能遺失客戶需要編輯的圖層。"
     },
     "rev:vectorcraft:v.good[0]": {
-      "h": "f624030f515e",
-      "t": "**我們可以直接編輯 Illustrator 繪圖。** 我們開啟了原始 .ai 檔案，移動了一座小屋並復原了移動。"
+      "h": "592ffd61a902",
+      "t": "**不必先把圖稿轉成 SVG。** 在我們使用的 .ai 檔案中，可以單獨移動一組圖形，其他部分維持原位。"
     },
     "rev:vectorcraft:v.good[1]": {
       "h": "324fa3493a4c",
@@ -109,8 +109,8 @@
       "t": "Illustrator 是自身格式的基準，因此相容性顯示為「原生格式」。整體評分不計入這一項。"
     },
     "rev:vectorcraft:method[1][0]": {
-      "h": "eeb11c439b9d",
-      "t": "我們在網頁版 VectorCraft 0.25.3 中對一張 2,000 像素寬的蝴蝶圖片試用了 16 色 Image Trace 與 Expand。在一個 SVG 中，我們用 Direct Selection 移動了一個錨點，相鄰曲線隨之移動。在 Separations Preview 中，我們可以灰階單獨檢視青色油墨。我們沒有列印該繪圖。我們閱讀了 MCP 伺服器原始碼但未執行它。在無頭 Chromium 的另一項測試中，我們將圓形與矩形儲存在不同畫板上，並在新工作階段重新開啟檔案，將每個畫板分別匯出為 PNG 與 SVG。在這份 CMYK 文件中，部分色票在選色器中顯示為藍色，但在儲存的檔案與匯出結果中變成其他顏色。在無頭 Chrome 中，我們對矩形使用 Object > Create Gradient Mesh，設定三列三欄，更改三個點的顏色並移動中心點。我們在新工作階段重新開啟專案，檢查網格與其顏色。匯出的 SVG 包含 113 個多邊形，沒有漸層網格。\n\n我們也在 Mac 上的無頭 Chrome 中，使用網頁版 VectorCraft 0.25.3 直接開啟來自 Illustrator CC 23.1 的 HutsScene.ai。我們將中間的小屋作為群組移動並復原了移動。VectorCraft 回報 Brushes 面板中遺漏了一支筆刷。在其匯出的 PNG 中，最近小屋下方的陰影比 Illustrator 影像略深。我們重新開啟了一份 .vectorcraft 副本，沒有將它存回 .ai。這項檢查不計入 SVG 評分。"
+      "h": "7eba3b407ae4",
+      "t": "我們在網頁版 VectorCraft 0.25.3 中對一張 2,000 像素寬的蝴蝶圖片試用了 16 色 Image Trace 與 Expand。在一個 SVG 中，我們用 Direct Selection 移動了一個錨點，相鄰曲線隨之移動。在 Separations Preview 中，我們可以灰階單獨檢視青色油墨。我們沒有列印該繪圖。我們閱讀了 MCP 伺服器原始碼但未執行它。在無頭 Chromium 的另一項測試中，我們將圓形與矩形儲存在不同畫板上，並在新工作階段重新開啟檔案，將每個畫板分別匯出為 PNG 與 SVG。在這份 CMYK 文件中，部分色票在選色器中顯示為藍色，但在儲存的檔案與匯出結果中變成其他顏色。在無頭 Chrome 中，我們對矩形使用 Object > Create Gradient Mesh，設定三列三欄，更改三個點的顏色並移動中心點。我們在新工作階段重新開啟專案，檢查網格與其顏色。匯出的 SVG 包含 113 個多邊形，沒有漸層網格。\n\n在 HutsScene.ai（Illustrator CC 23.1）中，一組圖形仍可整組移動，還原後也回到原位。網頁版 VectorCraft 0.25.3 顯示筆刷面板少了一支筆刷。匯出的 PNG 裡有一處陰影比 Illustrator 中略深。.vectorcraft 副本可以重新開啟。尚未驗證能否存回 .ai 格式。這項檢查在 Mac 上透過無介面的 Chrome 另行進行，不計入 SVG 評分。"
     },
     "rev:vectorcraft:method[2][0]": {
       "h": "014aaba12576",
@@ -149,12 +149,12 @@
       "t": "使用時的預期狀況"
     },
     "rev:vectorcraft:compat.table.row[0].c[0]": {
-      "h": "6ef2715db988",
-      "t": "開啟了一個檔案"
+      "h": "bbeff2708913",
+      "t": "一組圖形仍可編輯"
     },
     "rev:vectorcraft:compat.table.row[0].c[1]": {
-      "h": "1c32f4b42b5d",
-      "t": "我們可以將一座小屋作為群組移動。VectorCraft 回報 Brushes 面板中遺漏了一支筆刷。"
+      "h": "cd49825ca1f3",
+      "t": "在我們的 .ai 檔案中，VectorCraft 保留了一組圖形的群組設定，但筆刷面板少了一支筆刷。"
     },
     "rev:vectorcraft:compat.table.row[1].c[0]": {
       "h": "1a04355d2847",
@@ -233,8 +233,8 @@
       "t": "VectorCraft 能開啟我的 .ai 檔案嗎？"
     },
     "rev:vectorcraft:qa[1][1]": {
-      "h": "92c1ab7d4164",
-      "t": "**請用檔案副本嘗試。** 我們直接開啟了一幅 .ai 繪圖，移動了一座小屋並復原了移動。VectorCraft 遺漏了 Brushes 面板中的一支筆刷。其開發團隊提醒，部分筆刷與效果可能會變成普通形狀。"
+      "h": "7fdecb948245",
+      "t": "**可以，但請保留原檔。** 我們的 .ai 檔案中有一組圖形仍可編輯，但少了一支筆刷。開發者提醒，部分筆刷和效果可能會變成一般圖形。"
     },
     "rev:vectorcraft:qa[1][2]": {
       "h": "8e7a3e1e28ab",
@@ -289,8 +289,8 @@
       "t": "Inkscape"
     },
     "rev:vectorcraft:note:open-ai-files": {
-      "h": "4f7474a08642",
-      "t": "在我們測試的 .ai 繪圖中，可以移動一個群組。VectorCraft 遺漏了 Brushes 面板中的一支筆刷。"
+      "h": "cd49825ca1f3",
+      "t": "在我們的 .ai 檔案中，VectorCraft 保留了一組圖形的群組設定，但筆刷面板少了一支筆刷。"
     },
     "rev:vectorcraft:note:save-an-ai-file-someone-else-can-edit": {
       "h": "5d4dc2fd6f0e",

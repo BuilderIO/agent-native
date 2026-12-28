@@ -4,7 +4,7 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const illustratorAlternatives: AlternativesGuide = {
   slug: "illustrator",
-  lead: "**We could move a hut in an Illustrator drawing opened in VectorCraft.** One brush was missing from the Brushes panel.",
+  lead: "You spot a typo in an Illustrator file. **Can you still fix it if the letters have turned into shapes?**",
   quickTake:
     "Choose **VectorCraft** for a logo you’ll deliver as PDF, **Inkscape** for a multipage SVG project and **SVG-Edit** for a quick icon repair. Keep **Illustrator** for editable .ai handoffs.",
   overview:
@@ -94,8 +94,8 @@ export const illustratorAlternatives: AlternativesGuide = {
         intro:
           "**Your habits come with you**, down to many of the shortcuts. VectorCraft is only months old, so save as you go.",
         good: [
-          "**Try the original .ai file first.** We opened one directly, moved a hut and undid the move.",
-          "**The drawing tools cover more than outlines.** We traced a photo into editable shapes. In VectorCraft 0.25.3 for the web, we also reopened two artboards in one file and exported each separately as PNG and SVG.",
+          "**No need to convert the artwork to SVG first.** In our .ai file, we could reposition a group of shapes without moving the rest of the drawing.",
+          "The photo tracing tool turns pictures into **shapes you can edit**. You can keep two designs in one file and export each separately as PNG or SVG.",
         ],
         bad: [
           "**Going back to Illustrator is the weak spot.** VectorCraft can save .ai, but its makers don’t call that reliable yet.",
@@ -313,7 +313,7 @@ export const illustratorAlternatives: AlternativesGuide = {
         {
           app: "VectorCraft",
           cells: [
-            { status: "partial", text: "One .ai file opened" },
+            { status: "partial", text: "One group stayed editable" },
             { status: "partial", text: "Saves .ai, but not reliably" },
             { status: "partial", text: "11 passed, 8 failed, 1 unclear" },
             "Some **brushes and effects turn into plain shapes**. Exported SVGs can pick up pink boxes behind text and fine lines across solid areas of a map.",

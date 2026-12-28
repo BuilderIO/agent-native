@@ -2,8 +2,8 @@
   "locale": "zh-CN",
   "units": {
     "alt:wispr-flow:lead": {
-      "h": "3b24a05db62f",
-      "t": "免费的语音输入仍要校对。**Hex 去掉了录音里的语气词**，却每次都把 Priya 的名字拼错。"
+      "h": "b3f5597839e5",
+      "t": "免费听写工具能删掉所有的“呃”，却可能**写错客户的名字**。听写完还得改多少？"
     },
     "alt:wispr-flow:quickTake": {
       "h": "17793e11efc8",
