@@ -563,6 +563,10 @@
     "rev:graphviz:story:flowchart.clip.alt": {
       "h": "05d89f29c88f",
       "t": "Graphviz Online avec un organigramme fictif de retard de vol où taper C -> D; relie Announce à Board en direct dans l’aperçu, puis restaurer le texte d’origine déconnecte Board de nouveau"
+    },
+    "rev:graphviz:story:share.clip.alt": {
+      "h": "87d36aa625fe",
+      "t": "Graphviz Online avec une carte d’itinéraires circulaire fictive à côté de son éditeur DOT où déplacer la carte et masquer l’éditeur donne toute la fenêtre à la carte, puis réafficher l’éditeur restaure la vue partagée"
     }
   }
 }
