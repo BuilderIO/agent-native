@@ -7,6 +7,12 @@ export const miro: OriginalGuide = {
   performance: miroPerformance,
   name: "Miro",
   icon: "/store-preview/brands/miro.png",
+  window: {
+    src: "/store-preview/guides/miro/miro-original-2026-12-28.png",
+    width: 1600,
+    height: 1000,
+    alt: "Nine yellow sticky notes on a Miro board for planning a seed swap",
+  },
   slides: [],
   plans:
     "Miro’s free plan lets you **edit three boards**. The paid Starter plan adds voting and a timer.",
