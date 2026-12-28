@@ -1,3 +1,4 @@
+import { smallSongMethod } from "../ableton-live-performance";
 import { opendawEditMelody, opendawSaving } from "../clips";
 import type { AppGuide } from "../types";
 
@@ -41,7 +42,7 @@ export const opendaw: AppGuide = {
   tradeoff:
     "**Vocal comping is a clear gap.** Ableton Live lets you build one vocal from the best parts of multiple takes, while openDAW puts each take on its own track and leaves the piecing together to you.",
   performance:
-    "**Expect pauses once a song gets big.** In a very dense song on openDAW’s website, moving every note to a new key took several seconds and saving the audio took about 16.\n\nThe chart shows it beside Ableton Live and Helio, a free note editor. Both did each of those jobs much sooner. Smaller songs may feel quicker, but we didn’t time one.",
+    "**Expect pauses once a song gets big.** In a very dense song on openDAW’s website, moving every note to a new key took several seconds and saving the audio took about 16.\n\nThe chart shows it beside Ableton Live and Helio, a free note editor. Both did each of those jobs much sooner. In a smaller song, moving the bass line took about half a second, but the audio clipped on export at the default volume.",
   compatibility: {
     heading: "Can I open my Ableton Live songs in openDAW?",
     table: {
@@ -82,6 +83,7 @@ export const opendaw: AppGuide = {
   takeaway:
     "**Choose openDAW for beats and arrangements built around its own instruments**, especially if you’re starting out and don’t own plug-ins.\n\nMost people should use the openDAW website. The version you install here needs developer tools and can’t record a microphone or MIDI keyboard.\n\n**Keep Ableton Live if you rely on VST plug-ins or assemble a vocal from several takes.**",
   method: [
+    [smallSongMethod],
     [
       "Ableton Live is the reference for its own format, so its Compatibility says Native. Overall leaves it out.",
     ],

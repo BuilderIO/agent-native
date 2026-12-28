@@ -675,6 +675,7 @@ credit(
 );
 credit(
   works.fjords,
+  "/store-preview/guides/premiere-pro/resolve-arctic.png",
   "/store-preview/apps/hyperframes-clip.mp4",
   "/store-preview/guides/after-effects/effectcraft-arctic-clip.mp4",
   "/store-preview/guides/kdenlive/main-kdenlive.webp",

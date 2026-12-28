@@ -12,7 +12,14 @@ export const videoEditorsMacTrial: Trial = {
     "December 28, 2026 · We tested the free edition of DaVinci Resolve 21.2.2, Shotcut 26.11.15, Kdenlive 26.12.0 and Concat 0.2.14 for Mac, and FilmCraft’s web edition from the Desktop 0.2.2425 Get build in Chrome 159.0.8154.113. All ran on one Mac with an M2 chip, 16 GB of memory and macOS 26.6.2. Importing ran five times and the other jobs three times. The middle time counts. We reran the second round of importing in all five apps after a problem with Concat’s file window. With the first try, FilmCraft’s middle import time would be 2.02 seconds instead of 2.27. The job asked for 44.1 kHz sound. Resolve, Concat and FilmCraft exported 48 kHz, and we kept their export times. Resolve’s jumps landed within five frames of the target. We didn’t check this in the other apps. Premiere Pro, Final Cut Pro and CapCut weren’t in this test, and these times set no grade.",
   source:
     "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/video-editors-mac/README.md",
-  images: [],
+  images: [
+    {
+      src: "/store-preview/guides/premiere-pro/resolve-arctic.png",
+      alt: "DaVinci Resolve showing the Arctic Norway timeline and a two-line title over the waterfall.",
+      caption:
+        "DaVinci Resolve 21.2.2 with the same edit, except straight cuts instead of dissolves, no opening or closing titles (only the two-line waterfall title), and colour only approximately matched.",
+    },
+  ],
   runs: [
     {
       app: "DaVinci Resolve",

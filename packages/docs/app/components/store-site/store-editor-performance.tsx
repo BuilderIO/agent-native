@@ -18,6 +18,7 @@ import {
   separateTestExtras,
   ApartGrades,
   timingNotes,
+  TrialPictures,
   type Trial,
 } from "./store-fieldwork";
 import { GradedHeading } from "./store-grade";
@@ -114,6 +115,9 @@ export function EditorPerformance({
           </p>
         ))}
         {trial.apart && <ApartGrades trial={trial} />}
+        {extras.map((extra) => (
+          <TrialPictures key={extra.source} trial={extra} />
+        ))}
         {gradedExtras.map((extra) => (
           <div key={extra.source} className="grid gap-3">
             {extra.summary.split("\n\n").map((paragraph, index) => (

@@ -35,3 +35,9 @@ Premiere Pro, Final Cut Pro and CapCut weren't in this test, so no grade comes f
 - The second round of import was rerun in all five apps, and the rerun replaced all five originals. Originals: Resolve 1341, Shotcut 2765, Kdenlive 5861, FilmCraft 2018, and Concat failed (no visible change after Import). With the originals, only FilmCraft's import median moves materially, from 2266 to 2018.
 - The job asked for 44.1 kHz sound. Resolve, Concat and FilmCraft exported 48 kHz. Their export times are kept. The picture check passed in all five.
 - Resolve's jumps were not frame exact (frames 745 to 753 for a target of 750). Frame accuracy was not measured in the other apps.
+
+![Arctic Norway timeline in Resolve](../../../../public/store-preview/guides/premiere-pro/resolve-arctic.png)
+
+DaVinci Resolve 21.2.2 with the same edit, except straight cuts instead of dissolves, no opening or closing titles (only the two-line waterfall title), and colour only approximately matched.
+
+[Arctic Norway footage](https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm), edited by anotherview, CC BY 3.0.
