@@ -69,8 +69,8 @@
       "t": "**Prüfen Sie Änderungen einzeln.** Jede Person, die Änderungen vornimmt, erhält eine eigene Farbe. Über der Seite finden Sie „Accept“ und „Reject“."
     },
     "rev:onlyoffice:v.bad[0]": {
-      "h": "10a53c1241b4",
-      "t": "**Für die gemeinsame Bearbeitung in Echtzeit ist ein gemeinsamer Dienst erforderlich.** ONLYOFFICE bietet eine eigene Cloud mit 2 GB kostenlos an. Sie können aber auch Nextcloud oder Ihren eigenen Server verbinden. Wir haben die gemeinsame Bearbeitung nicht getestet."
+      "h": "871ed1eb5eee",
+      "t": "**Gemeinsames Bearbeiten in Echtzeit erfordert einen gemeinsamen Dienst.** ONLYOFFICE bietet eine eigene Cloud mit 2 GB kostenlos, oder Sie verbinden Nextcloud oder Ihren eigenen Server. Wir haben ein Word-Dokument gemeinsam in zwei Browser-Sitzungen auf unserem eigenen ONLYOFFICE Docs-Server bearbeitet. Co-Authoring in Desktop Editors haben wir nicht getestet."
     },
     "rev:onlyoffice:v.bad[1]": {
       "h": "866668be691b",
@@ -257,8 +257,8 @@
       "t": "Können zwei Personen denselben Entwurf gleichzeitig bearbeiten?"
     },
     "rev:onlyoffice:story:writing-together.body": {
-      "h": "e380d3ed9fe6",
-      "t": "Laut ONLYOFFICE **kannst du live zusammen bearbeiten oder Änderungen bei jedem Speichern teilen.** Beide Optionen brauchen gemeinsam genutzten Speicher über die eigene Cloud, Nextcloud, Dropbox oder deinen eigenen Server.\n\nEin Nutzer lobte ein Jahr lang Team-Bearbeitung, während ein Update von 2023 die Verbindung eines anderen Teams zum Datei-Server kaputt gemacht hat. Das gemeinsame Bearbeiten haben wir selbst nicht ausprobiert."
+      "h": "6c062705d6f2",
+      "t": "**Ja, im Browser.** Zwei Bearbeitende öffneten dasselbe Word-Dokument auf unserem eigenen ONLYOFFICE Docs-Server. Beide sahen die Änderungen der anderen Person ohne Neuladen. Nachdem beide das Dokument geschlossen hatten, öffneten wir es erneut und fanden beide Änderungen vor.\n\nLaut ONLYOFFICE lassen sich Änderungen auch erst beim Speichern teilen. Beide Modi erfordern gemeinsamen Speicher über die eigene Cloud, Nextcloud, Dropbox oder einen eigenen Server.\n\nEin Nutzer lobte ein Jahr Teamarbeit, während ein Update von 2023 die Dateiserver-Verbindung eines anderen Teams unterbrach."
     },
     "rev:onlyoffice:story:writing-together.credit[0]": {
       "h": "889a1f10d1e2",
