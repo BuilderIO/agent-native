@@ -1,0 +1,296 @@
+diff --git a/crates/engine/src/cmd/file/export.rs b/crates/engine/src/cmd/file/export.rs
+index a52245e..28c5473 100644
+--- a/crates/engine/src/cmd/file/export.rs
++++ b/crates/engine/src/cmd/file/export.rs
+@@ -385,6 +385,12 @@ pub(super) fn export_layers(s: &mut Session, p: &Value) -> Result<Value> {
+         None if assets => (crate::devinspect::asset_jobs(doc, &ids), Vec::new()),
+         None => (export_jobs(doc, &ids), Vec::new()),
+     };
++    // Everything asked for, before the file and asset limits.
++    let total = match layout {
++        Some(_) => jobs.len(),
++        None if assets => crate::devinspect::asset_files(doc, &ids),
++        None => ids.iter().filter_map(|i| doc.node(*i)).map(|n| n.exports.len()).sum(),
++    };
+     if jobs.is_empty() {
+         return Err(EngineError::Disabled(cmd.into(), "no export settings (add one with export.add)".into()));
+     }
+@@ -422,7 +428,7 @@ pub(super) fn export_layers(s: &mut Session, p: &Value) -> Result<Value> {
+         files.push(f);
+     }
+     let with_settings: std::collections::BTreeSet<NodeId> = jobs.iter().map(|j| j.id).collect();
+-    let mut r = json!({"files": files, "skipped": ids.len().saturating_sub(with_settings.len())});
++    let mut r = json!({"files": files, "skipped": ids.len().saturating_sub(with_settings.len()), "total": total});
+     if zip {
+         let archive = figcraft_format::zip_files(members.iter().map(|(n, b)| (*n, b.as_slice()))).map_err(|e| EngineError::Other(e.to_string()))?;
+         r["data"] = json!(base64::engine::general_purpose::STANDARD.encode(&archive));
+diff --git a/crates/engine/src/dev/devinspect.rs b/crates/engine/src/dev/devinspect.rs
+index 1a83745..e9e6372 100644
+--- a/crates/engine/src/dev/devinspect.rs
++++ b/crates/engine/src/dev/devinspect.rs
+@@ -104,13 +104,23 @@ fn asset_kind(doc: &Document, n: &Node) -> Option<AssetKind> {
+ /// The assets in and under `ids`, in layer order: layers with export settings, icons and images
+ /// (an icon's own shapes aren't listed again).
+ pub fn assets(doc: &Document, ids: &[NodeId]) -> Vec<Asset> {
++    // Bounded: the Inspect tab asks every frame.
++    find_assets(doc, ids, MAX_ASSETS, 20_000)
++}
++
++/// How many files all the assets in and under `ids` make, past the limits of [`assets`] too.
++pub fn asset_files(doc: &Document, ids: &[NodeId]) -> usize {
++    find_assets(doc, ids, usize::MAX, usize::MAX).iter().map(|a| a.settings.len()).sum()
++}
++
++fn find_assets(doc: &Document, ids: &[NodeId], most: usize, visits: usize) -> Vec<Asset> {
+     let mut out = Vec::new();
++    let mut seen = std::collections::BTreeSet::new();
+     let mut stack: Vec<NodeId> = ids.iter().rev().copied().collect();
+-    // Bounded: the Inspect tab asks every frame.
+     let mut visited = 0usize;
+     while let Some(id) = stack.pop() {
+         visited += 1;
+-        if out.len() >= MAX_ASSETS || visited > 20_000 {
++        if out.len() >= most || visited > visits {
+             break;
+         }
+         let Some(n) = doc.node(id) else { continue };
+@@ -122,7 +132,7 @@ pub fn assets(doc: &Document, ids: &[NodeId]) -> Vec<Asset> {
+         }
+         let kind = asset_kind(doc, n);
+         if let Some(kind) = kind
+-            && !out.iter().any(|a: &Asset| a.id == id)
++            && seen.insert(id)
+         {
+             let settings = match kind {
+                 AssetKind::Export => n.exports.clone(),
+diff --git a/crates/ui-egui/locales/en.toml b/crates/ui-egui/locales/en.toml
+index a614b84..0ab26e8 100644
+--- a/crates/ui-egui/locales/en.toml
++++ b/crates/ui-egui/locales/en.toml
+@@ -837,6 +837,7 @@ name = "English"
+ "Export variables" = "Export variables"
+ "Export {name}" = "Export {name}"
+ "Export {n} layers" = { one = "Export {n} layer", other = "Export {n} layers" }
++"Exported {done} of {total} files. Select fewer layers to export the rest." = "Exported {done} of {total} files. Select fewer layers to export the rest."
+ "Exported {file}" = "Exported {file}"
+ "Exported {file} with {n} warnings, first: {warning}" = { one = "Exported {file} with {n} warning: {warning}", other = "Exported {file} with {n} warnings, first: {warning}" }
+ "Exported {name}" = "Exported {name}"
+diff --git a/crates/ui-egui/src/app.rs b/crates/ui-egui/src/app.rs
+index dbe624a..e87a77a 100644
+--- a/crates/ui-egui/src/app.rs
++++ b/crates/ui-egui/src/app.rs
+@@ -1,4 +1,6 @@
+-use super::clock::{AUTO_SAVE_RETRY_SECS, AUTO_SAVE_SECS, AUTOSAVE_SECS, CJK_CHANGES, FrameClock, TOAST_SECS, ToastClock, repaint_in};
++use super::clock::{
++    AUTO_SAVE_RETRY_SECS, AUTO_SAVE_SECS, AUTOSAVE_SECS, CJK_CHANGES, ERROR_TOAST_SECS, FrameClock, TOAST_SECS, ToastClock, repaint_in,
++};
+ use super::open::open_extensions;
+ use super::services::{DialogFuture, PickFuture, Picked, RepaintWaker, Services};
+ use super::state::{LEFT_PANEL, LeftTab, MOBILE_STRIP, MobilePanel, NARROW_WIDTH, PANEL_DEFAULT, RIGHT_PANEL, RightTab, TitleBar, fit_panels};
+diff --git a/crates/ui-egui/src/app/frame.rs b/crates/ui-egui/src/app/frame.rs
+index 0b6789e..18670a4 100644
+--- a/crates/ui-egui/src/app/frame.rs
++++ b/crates/ui-egui/src/app/frame.rs
+@@ -1,6 +1,6 @@
+ use super::{
+-    Arc, CJK_CHANGES, FigApp, LEFT_PANEL, MobilePanel, PANEL_DEFAULT, RIGHT_PANEL, RightTab, TOAST_SECS, ToastClock, Value, a11y, cjk, i18n, icons,
+-    json, repaint_in, theme,
++    Arc, CJK_CHANGES, ERROR_TOAST_SECS, FigApp, LEFT_PANEL, MobilePanel, PANEL_DEFAULT, RIGHT_PANEL, RightTab, TOAST_SECS, ToastClock, Value, a11y,
++    cjk, i18n, icons, json, repaint_in, theme,
+ };
+ 
+ impl FigApp {
+@@ -346,6 +346,7 @@ impl FigApp {
+     pub(super) fn toast_ui(&mut self, ctx: &egui::Context) {
+         let Some((msg, clock)) = &mut self.ui.toast else { return };
+         let now = ctx.input(|i| i.time);
++        let secs = if self.ui.last_error.as_deref() == Some(msg.as_str()) { ERROR_TOAST_SECS } else { TOAST_SECS };
+         // The clock starts on the frame after the one that first draws the toast: that frame's
+         // time was taken before whatever raised it ran (a file dialog, a long open), and would
+         // count that wait against it, so a failed open's message expired before it was seen.
+@@ -353,13 +354,13 @@ impl FigApp {
+             ToastClock::Raised => {
+                 *clock = ToastClock::Drawn;
+                 ctx.request_repaint();
+-                TOAST_SECS
++                secs
+             }
+             ToastClock::Drawn => {
+                 *clock = ToastClock::Since(now);
+-                TOAST_SECS
++                secs
+             }
+-            ToastClock::Since(t) => TOAST_SECS - (now - t),
++            ToastClock::Since(t) => secs - (now - t),
+         };
+         if left <= 0.0 {
+             self.ui.toast = None;
+diff --git a/crates/ui-egui/src/clock.rs b/crates/ui-egui/src/clock.rs
+index cca9c12..c65a56e 100644
+--- a/crates/ui-egui/src/clock.rs
++++ b/crates/ui-egui/src/clock.rs
+@@ -12,6 +12,8 @@ pub(crate) const AUTO_SAVE_RETRY_SECS: f64 = 60.0;
+ 
+ /// How long a toast shows (seconds).
+ pub(crate) const TOAST_SECS: f64 = 3.0;
++/// How long a toast with the last error shows: errors are longer, and can follow a long wait.
++pub(crate) const ERROR_TOAST_SECS: f64 = 10.0;
+ 
+ /// How long a toast has been showing ([`UiState::toast`]).
+ #[derive(Clone, Copy, Debug, PartialEq)]
+diff --git a/crates/ui-egui/src/layers_drag_tests.rs b/crates/ui-egui/src/layers_drag_tests.rs
+index b483f11..4a05c17 100644
+--- a/crates/ui-egui/src/layers_drag_tests.rs
++++ b/crates/ui-egui/src/layers_drag_tests.rs
+@@ -12,7 +12,7 @@ use crate::{FigApp, NoServices};
+ pub(crate) struct Ui {
+     pub(crate) ctx: egui::Context,
+     pub(crate) app: FigApp,
+-    time: f64,
++    pub(crate) time: f64,
+     /// The test screen's size (1440 x 900 unless a test shrinks it).
+     pub(crate) screen: egui::Vec2,
+ }
+diff --git a/crates/ui-egui/src/panels/export_panel.rs b/crates/ui-egui/src/panels/export_panel.rs
+index 4e0f887..e2a7d84 100644
+--- a/crates/ui-egui/src/panels/export_panel.rs
++++ b/crates/ui-egui/src/panels/export_panel.rs
+@@ -489,15 +489,23 @@ pub(crate) fn export_files(app: &mut FigApp, mut params: Value) {
+     });
+ }
+ 
+-/// What a `file.exportLayers` result `r` wrote. With a `layout`, the layers the engine's file
+-/// limit left out come first; Android Vector Drawables say what they changed or left out.
++/// What a `file.exportLayers` result `r` wrote. What the engine's file limit left out comes first,
++/// shown as an error; Android Vector Drawables say what they changed or left out.
+ fn exported_toast(app: &mut FigApp, r: &Value, layout: bool) {
+     let files = r["files"].as_array().map_or(&[][..], Vec::as_slice);
+     let left_out = if layout { r["skipped"].as_u64().unwrap_or(0) as usize } else { 0 };
++    let total = r["total"].as_u64().unwrap_or(0) as usize;
++    if left_out > 0 {
++        app.show_error(trn("{n} layers were left out: too many files for one export", left_out, &[]));
++        return;
++    }
++    if total > files.len() {
++        let counts: [(&str, &dyn std::fmt::Display); 2] = [("done", &files.len()), ("total", &total)];
++        app.show_error(trf("Exported {done} of {total} files. Select fewer layers to export the rest.", &counts));
++        return;
++    }
+     let changed = files.iter().any(|f| f["warnings"].as_array().is_some_and(|w| !w.is_empty()));
+-    app.toast(if left_out > 0 {
+-        trn("{n} layers were left out: too many files for one export", left_out, &[])
+-    } else if changed {
++    app.toast(if changed {
+         trn("Exported {n} files; some content was changed or left out", files.len(), &[])
+     } else {
+         trn("Exported {n} files", files.len(), &[])
+diff --git a/crates/ui-egui/src/panels/right/inspect.rs b/crates/ui-egui/src/panels/right/inspect.rs
+index de3162a..b57d338 100644
+--- a/crates/ui-egui/src/panels/right/inspect.rs
++++ b/crates/ui-egui/src/panels/right/inspect.rs
+@@ -84,7 +84,7 @@ const ASSET_THUMB: f32 = 40.0;
+ /// The selection's assets (layers with export settings, icons, images) as a list of a preview, a
+ /// name and a format: click one to export it in that format, or export them all with their own
+ /// export settings.
+-fn inspect_assets(app: &mut FigApp, ui: &mut Ui, doc: &Document, assets: &[figcraft_engine::devinspect::Asset]) {
++fn inspect_assets(app: &mut FigApp, ui: &mut Ui, doc: &Document, sel: &[NodeId], assets: &[figcraft_engine::devinspect::Asset]) {
+     let t = Tokens::get(ui.ctx());
+     widgets::separator(ui);
+     let export_all = [(Icon::Export, tr("Export all"))];
+@@ -93,7 +93,6 @@ fn inspect_assets(app: &mut FigApp, ui: &mut Ui, doc: &Document, assets: &[figcr
+         widgets::note(ui, tr("No assets: no export settings, icons or images. Add export settings in the Design tab."), t.text_secondary);
+         return;
+     }
+-    let mut export_all_ids: Option<Vec<NodeId>> = all.then(|| assets.iter().map(|a| a.id).collect());
+     let mut export_one: Option<(NodeId, ExportSetting, String)> = None;
+     let revision = app.session.ds().map(|d| d.revision).unwrap_or(0);
+     let cache_id = Id::unique("inspect_asset_ui");
+@@ -172,8 +171,9 @@ fn inspect_assets(app: &mut FigApp, ui: &mut Ui, doc: &Document, assets: &[figcr
+         }
+     }
+     ui.data_mut(|d| d.insert_temp(cache_id, state));
+-    if let Some(ids) = export_all_ids.take() {
+-        crate::export_panel::export_layers(app, &ids, true);
++    if all {
++        // The selection, not the rows: the list stops at its limit, and the export says so.
++        crate::export_panel::export_layers(app, sel, true);
+     } else if let Some((id, setting, file)) = export_one {
+         crate::export_panel::save_one(app, &[id], &setting, &file);
+     }
+@@ -227,7 +227,7 @@ pub(super) fn inspect(app: &mut FigApp, ui: &mut Ui) {
+     for s in figcraft_engine::devinspect::properties_with(&doc, first, fmt) {
+         inspect_section(app, ui, &s);
+     }
+-    inspect_assets(app, ui, &doc, &figcraft_engine::devinspect::assets(&doc, &sel));
++    inspect_assets(app, ui, &doc, &sel, &figcraft_engine::devinspect::assets(&doc, &sel));
+     use figcraft_engine::codegen::CodeLang;
+     let lang_id = Id::unique("inspect_lang");
+     let lang = ui.data(|d| d.get_temp::<usize>(lang_id)).and_then(|i| CodeLang::ALL.get(i).copied()).unwrap_or_default();
+diff --git a/crates/ui-egui/src/web_save_tests.rs b/crates/ui-egui/src/web_save_tests.rs
+index 4879add..3439039 100644
+--- a/crates/ui-egui/src/web_save_tests.rs
++++ b/crates/ui-egui/src/web_save_tests.rs
+@@ -7,6 +7,7 @@ use figcraft_engine::Session;
+ use serde_json::json;
+ 
+ use crate::FigApp;
++use crate::plugins_browse_tests::{centre, click, named};
+ use crate::variables_export_ui_tests::{Browser, Downloads};
+ 
+ fn browser(deliver: bool) -> (FigApp, Downloads, NodeId) {
+@@ -70,3 +71,55 @@ fn several_layers_download_as_one_zip() {
+     assert!(bytes.windows(15).any(|w| w == b"Rectangle 2.png"), "both layers are in the zip");
+     assert_eq!(toast(&app), "Exported 2 files");
+ }
++
++/// `n` rectangles, each with one export setting.
++fn exported(s: &mut Session, n: usize) -> Vec<NodeId> {
++    let ids: Vec<NodeId> = (0..n)
++        .map(|_| {
++            let r = s.execute("shape.rectangle", &json!({"x": 0, "y": 0, "width": 1, "height": 1})).unwrap();
++            serde_json::from_value(r["id"].clone()).unwrap()
++        })
++        .collect();
++    s.execute("export.add", &json!({"ids": ids})).unwrap();
++    ids
++}
++
++#[test]
++fn an_export_past_the_file_limit_says_so_and_stays() {
++    let mut s = Session::new();
++    let ids = exported(&mut s, 1001);
++    let got = Downloads::default();
++    let mut u = crate::layers_drag_tests::Ui::new(s);
++    u.app.services = Box::new(Browser { got: got.clone(), deliver: true });
++    crate::export_panel::export_layers(&mut u.app, &ids[..1000], false);
++    assert_eq!(toast(&u.app), "Exported 1000 files", "all of them");
++    crate::export_panel::export_layers(&mut u.app, &ids, false);
++    assert_eq!(got.lock().unwrap().len(), 2, "one zip each");
++    let said = "Exported 1000 of 1001 files. Select fewer layers to export the rest.";
++    assert_eq!(toast(&u.app), said);
++    u.frame(vec![]);
++    u.frame(vec![]);
++    u.time += 8.0;
++    u.frame(vec![]);
++    assert_eq!(toast(&u.app), said, "still there after a normal message has gone");
++    u.time += 3.0;
++    u.frame(vec![]);
++    assert_eq!(toast(&u.app), "");
++}
++
++#[test]
++fn export_all_past_the_inspect_limit_says_so() {
++    for (n, said) in [(200, "Exported 200 files"), (201, "Exported 200 of 201 files. Select fewer layers to export the rest.")] {
++        let mut s = Session::new();
++        let ids = exported(&mut s, n);
++        let r = s.execute("object.group", &json!({"ids": ids})).unwrap();
++        s.execute("select.set", &json!({"ids": [r["id"]]})).unwrap();
++        let mut u = crate::layers_drag_tests::Ui::new(s);
++        u.app.services = Box::new(Browser { got: Downloads::default(), deliver: true });
++        u.app.ui.right_tab = crate::RightTab::Inspect;
++        u.ctx.enable_accesskit();
++        let all = named(&mut u, "Export all");
++        click(&mut u, centre(all.first().expect("the Assets section's button")));
++        assert_eq!(toast(&u.app), said);
++    }
++}

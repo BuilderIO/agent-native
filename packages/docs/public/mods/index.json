@@ -236,6 +236,10 @@
         {
           "file": "006-store-commands.patch",
           "digest": "b6b2de090e7498a5a9b33b96e0e085b325e95d1f3ed5823bd892cee6677472f4"
+        },
+        {
+          "file": "007-export-limits.patch",
+          "digest": "837515773253b29b3c31aa2bda4b6be20239f38494238c48f821a09e43ff15f4"
         }
       ]
     },
