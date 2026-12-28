@@ -23,7 +23,7 @@ export const solidcraft: AppGuide = {
     good: [
       "**Use your own slicer.** Export your part as an STL or 3MF file.",
       "**Give the shop a drawing.** Put several views of a part and their dimensions on one sheet.",
-      "**Users report making parts with AI.** Desktop chat supports Claude Code and Codex.",
+      "**Users report making parts with AI in SolidCraft’s own desktop app.** Its chat supports Claude Code and Codex.",
     ],
     bad: [
       "**You’ll need a STEP copy.** SolidCraft couldn’t open native SOLIDWORKS parts, and has no documented support for native assemblies either.",
@@ -151,7 +151,7 @@ export const solidcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "**You can ask for a first draft in the desktop app.** One user gave Codex a photo of a pencil sketch and a paragraph and got a 3D model back.",
+            "**SolidCraft’s built-in chat was disabled in the version we installed with Get.** One user gave Codex a photo of a pencil sketch and a paragraph and got a 3D model back.",
           ],
         },
         {
@@ -166,7 +166,7 @@ export const solidcraft: AppGuide = {
         },
         {
           text: [
-            "We haven’t tried the assistant ourselves, so we haven’t verified the accuracy of its dimensions.",
+            "We haven’t tested building a part in Agent-Native’s own chat or checked the dimensions of an AI-generated part.",
           ],
         },
       ],
@@ -251,7 +251,7 @@ export const solidcraft: AppGuide = {
     "solidworks-files":
       "Ask for a STEP copy of an SLDPRT part or SLDASM assembly.",
     "ai-assistant":
-      "Users describe making parts with AI in SolidCraft, but we haven’t tried its desktop chat. SOLIDWORKS shows its assistant adding holes from a prompt and making STEP and IGES parts editable, but we couldn’t confirm it builds a whole part from a description.",
+      "SolidCraft’s built-in chat requires its separate desktop app. We haven’t tried building a part with Agent-Native’s own chat. SOLIDWORKS shows its assistant adding holes from a prompt and making STEP and IGES parts editable, but we couldn’t confirm it builds a whole part from a description.",
     machining:
       "SOLIDWORKS includes basic milling with a subscription and sells more advanced machining separately. SolidCraft lists machining as planned.",
     "product-renders":
