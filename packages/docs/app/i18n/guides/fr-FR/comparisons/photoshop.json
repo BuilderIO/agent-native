@@ -33,8 +33,8 @@
       "t": "**Il prend en charge vos plug-ins et vos actions.** Les panneaux de Photoshop ne se chargent pas dans PhotoCraft, et une action peut s’arrêter à une étape qu’il ne prend pas en charge."
     },
     "alt:photoshop:orig.rev.good[3]": {
-      "h": "82dce215abdc",
-      "t": "**Un petit pinceau suit un coup de brosse rapide.** Les boucles serrées sont sorties lisses dans Photoshop et anguleuses dans PhotoCraft."
+      "h": "85caa0312201",
+      "t": "**Un petit pinceau suit un trait rapide.** Les boucles serrées sont sorties lisses dans Photoshop et anguleuses dans PhotoCraft pour Mac."
     },
     "alt:photoshop:orig.rev.bad[0]": {
       "h": "3464952d9f89",
@@ -145,8 +145,8 @@
       "t": "**Les utilisateurs signalent des plantages et des menus lents.** Une personne a attendu plusieurs secondes pour que les menus s'ouvrent."
     },
     "alt:photoshop:app:photocraft.rev.bad[1]": {
-      "h": "b8f265caa1e7",
-      "t": "**Les courbes rapides peuvent paraître anguleuses.** Une petite brosse dure a laissé de courts segments droits lorsqu’elle a été déplacée rapidement à la souris."
+      "h": "e6a11a6da05d",
+      "t": "**Les courbes rapides peuvent paraître anguleuses dans l’application Mac.** Un petit pinceau dur a laissé des angles dans les boucles serrées. Un trait rapide à la souris dans l’édition web paraissait lisse."
     },
     "alt:photoshop:app:photocraft.rev.bad[2]": {
       "h": "a2f1520a5e0c",
@@ -193,8 +193,8 @@
       "t": "Puis-je importer mes pinceaux Photoshop dans PhotoCraft ?"
     },
     "alt:photoshop:app:photocraft.rev.qa[0].a": {
-      "h": "f14be4041b57",
-      "t": "Vous pouvez charger un fichier ABR via Import Brushes dans le panneau Brushes. Nous n'avons pas comparé les traits à ceux de Photoshop."
+      "h": "5c76dab52ed7",
+      "t": "Vous pouvez charger un fichier ABR avec Import Brushes dans le panneau Brushes. Nous n’avons pas comparé les pinceaux importés à leurs originaux dans Photoshop."
     },
     "alt:photoshop:app:photocraft.rev.qa[0].sources[0]": {
       "h": "5d1da77c6790",

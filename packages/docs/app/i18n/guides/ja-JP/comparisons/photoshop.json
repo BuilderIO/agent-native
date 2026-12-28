@@ -33,8 +33,8 @@
       "t": "**プラグインやアクションを実行できます。** PhotoshopのパネルはPhotoCraftでは読み込めません。また、対応していない手順でアクションが止まることがあります。"
     },
     "alt:photoshop:orig.rev.good[3]": {
-      "h": "82dce215abdc",
-      "t": "**小さなブラシが速いストロークに追随します。** Photoshopではきついループがなめらかになりましたが、PhotoCraftでは角張っていました。"
+      "h": "85caa0312201",
+      "t": "**小さなブラシで素早くストロークすると、角ばった線になります。** 緊密なループはPhotoshopでは滑らかに、PhotoCraft for Macでは角ばって描画されました。"
     },
     "alt:photoshop:orig.rev.bad[0]": {
       "h": "3464952d9f89",
@@ -145,8 +145,8 @@
       "t": "**ユーザーからクラッシュやメニューの遅さが報告されています。** メニューが開くまで数秒待った人がいます。"
     },
     "alt:photoshop:app:photocraft.rev.bad[1]": {
-      "h": "b8f265caa1e7",
-      "t": "**速いカーブは角張って見えることがあります。** 小さく硬いブラシを使い、マウスで素早くドラッグすると、短い直線の区間が残りました。"
+      "h": "e6a11a6da05d",
+      "t": "**素早いカーブはMacアプリでは角ばって見えることがあります。** 小さく硬いブラシでは、緊密なループに角が残りました。Web版でマウスを使って素早く描いたストロークは滑らかでした。"
     },
     "alt:photoshop:app:photocraft.rev.bad[2]": {
       "h": "a2f1520a5e0c",
@@ -193,8 +193,8 @@
       "t": "PhotoshopのブラシをPhotoCraftに持ち込めますか？"
     },
     "alt:photoshop:app:photocraft.rev.qa[0].a": {
-      "h": "f14be4041b57",
-      "t": "BrushesパネルのImport BrushesでABRファイルを読み込めます。Photoshopとのストロークの比較はしていません。"
+      "h": "5c76dab52ed7",
+      "t": "BrushesパネルでImport Brushesを使ってABRファイルを読み込めます。読み込んだブラシをPhotoshopのオリジナルと比較したことはまだありません。"
     },
     "alt:photoshop:app:photocraft.rev.qa[0].sources[0]": {
       "h": "5d1da77c6790",
