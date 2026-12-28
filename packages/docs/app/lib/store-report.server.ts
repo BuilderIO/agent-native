@@ -292,7 +292,7 @@ function sharedSpeed(slug: string, name: string, reviewId?: string) {
     return {
       source: "photoshop",
       replacesSourceNote: true,
-      note: "We timed opening, PNG export and PSD saving against Compositor on an M4 Mac with a 604 MB layered PSD. PhotoCraft couldn’t open the larger file in the main Pixelmator Pro test. All three apps could open the smaller file on the M5.",
+      note: "We timed opening, PNG export and PSD saving against Compositor on an M4 Mac with a 604 MB layered PSD. PhotoCraft couldn’t open the larger file in the main Pixelmator Pro test.",
     };
   if (slug === "google-docs" && name === "GenOffice Docs")
     return { source: "word", note: "Google Docs wasn’t in this test." };
