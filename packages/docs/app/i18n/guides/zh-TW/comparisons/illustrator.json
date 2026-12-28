@@ -106,7 +106,7 @@
     },
     "alt:illustrator:app:vectorcraft.rev.good[1]": {
       "h": "221643979fc1",
-      "t": "**繪圖工具涵蓋的不只是輪廓線。** 我們將一張照片描圖為可編輯形狀。在網頁版 VectorCraft 0.25.3 中，我們重新開啟同一個檔案中的兩塊畫板，並分別匯出為 PNG 與 SVG。"
+      "t": "**繪圖工具涵蓋的不只是輪廓線。** 我們將一張照片描圖為可編輯形狀。在網頁版 VectorCraft 0.25.3 中，我們也重新開啟同一個檔案中的兩塊畫板，並分別匯出為 PNG 與 SVG。"
     },
     "alt:illustrator:app:vectorcraft.rev.bad[0]": {
       "h": "e3d2bc36c8b9",
