@@ -693,8 +693,8 @@
       "t": "Nous avons exécuté PostHog build 91bf421c et Umami 3.5.1 avec PostgreSQL 15.20 dans une machine virtuelle Linux (6 processeurs, 11 GiB de mémoire) sur un Mac M2 de 16 GB sous macOS 26.6.2, avec Chrome 159 sans fenêtre visible sur le Mac. Ces résultats ne mesurent pas les services cloud.\n\nNous avons ouvert un tableau des pages vues sur 90 jours, changé huit fois la date de début et ouvert un entonnoir d’inscription en trois étapes. Chaque application a fait cinq séries, à tour de rôle, et le temps médian compte. Nous avons additionné les huit attentes. Chaque temps va de notre clic ou du chargement de la page jusqu’à l’affichage des nombres exacts. Nous n’avons pas enregistré de vidéo et personne d’autre n’a vérifié les écrans. PostHog réutilisait des résultats enregistrés et Umami recalculait. PostHog était en pause pendant les tours d’Umami. Umami restait inactif pendant ceux de PostHog. Nous avons lancé l’analyse de la base de données après le chargement. Un processus macOS d’analyse de photos a occupé le processeur pendant la plupart des tours.\n\nAvec 78 750 pages vues, la plupart des tâches prenaient moins d’une seconde, nous en avons donc chronométré dix fois plus. À 78 750, PostHog a pris 0,82 seconde pour le tableau, 3,46 pour les huit changements et 0,90 pour l’entonnoir, et Umami 0,32, 1,28 et 0,34.\n\nLe 26 décembre, sur un serveur Linux, Umami a mis environ 91 secondes pour cet entonnoir avec 78 750 pages vues. Ce test ne l’a pas reproduit et nous ne savons pas pourquoi."
     },
     "cmp:amplitude:add[0].gn[PostHog]": {
-      "h": "b635adc3fe76",
-      "t": "Nous avons chronométré PostHog auto-hébergé. L’édition Apps et mods se connecte à PostHog Cloud."
+      "h": "22bd7e95aac5",
+      "t": "Nous avons chronométré PostHog auto-hébergé. La version Agent-Native se connecte à PostHog Cloud."
     },
     "orig:amplitude:win.alt": {
       "h": "3d5c7bf444e3",

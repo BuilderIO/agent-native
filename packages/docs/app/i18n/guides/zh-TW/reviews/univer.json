@@ -517,16 +517,16 @@
       "t": "Excel 讓您選擇範圍、方向和縮放比例。使用 Univer Sheets 列印需要付費方案。"
     },
     "rev:univer:note:csv": {
-      "h": "50d0e5795527",
-      "t": "Excel 會將 CSV 檔案以可編輯欄位開啟。我們在應用程式與模組版本的 Univer Sheets 中找不到用來開啟 CSV 的選單指令。我們用應用程式與模組版 1.6.3 的原始碼在本機建置了應用程式。將 CSV 檔案拖放到工作表上後，工作表沒有變化。"
+      "h": "26692be9b6e5",
+      "t": "Excel 會將 CSV 檔案以可編輯欄位開啟。我們在Agent-Native 版本的 Univer Sheets 中找不到用來開啟 CSV 的選單指令。我們用Agent-Native 版 1.6.3 的原始碼在本機建置了應用程式。將 CSV 檔案拖放到工作表上後，工作表沒有變化。"
     },
     "rev:univer:note:tables": {
       "h": "712d960bb28e",
       "t": "Excel 可以加入總計列。Univer Sheets 會加入篩選按鈕，但沒有總計列；在表格正下方輸入內容也不會將其納入表格。"
     },
     "rev:univer:note:split-column": {
-      "h": "1814750362c4",
-      "t": "Excel 可以一步拆分姓名欄。在 Univer 的免費網頁版中，TEXTSPLIT 能把姓名拆到兩個儲存格。我們無法確認應用程式與模組版本是否支援，也找不到對應的選單指令。免費的 Split rows 模組可以把項目分到不同列。"
+      "h": "3f3959478ee1",
+      "t": "Excel 可以一步拆分姓名欄。在 Univer 的免費網頁版中，TEXTSPLIT 能把姓名拆到兩個儲存格。我們無法確認Agent-Native 版本是否支援，也找不到對應的選單指令。免費的 Split rows 模組可以把項目分到不同列。"
     },
     "rev:univer:note:format-cells": {
       "h": "72685f06b238",

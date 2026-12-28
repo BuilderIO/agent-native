@@ -517,16 +517,16 @@
       "t": "Excel 允许您选择打印区域、方向和缩放比例。Univer Sheets 需要付费方案才能打印。"
     },
     "rev:univer:note:csv": {
-      "h": "50d0e5795527",
-      "t": "Excel 会将 CSV 文件按可编辑的列打开。我们在应用和模组版 Univer Sheets 中没有找到打开 CSV 的菜单命令。我们用应用和模组版 1.6.3 的源代码在本地构建了应用。把 CSV 文件拖放到工作表上后，工作表没有变化。"
+      "h": "26692be9b6e5",
+      "t": "Excel 会将 CSV 文件按可编辑的列打开。我们在Agent-Native 版 Univer Sheets 中没有找到打开 CSV 的菜单命令。我们用Agent-Native 版 1.6.3 的源代码在本地构建了应用。把 CSV 文件拖放到工作表上后，工作表没有变化。"
     },
     "rev:univer:note:tables": {
       "h": "712d960bb28e",
       "t": "Excel 可以添加汇总行。Univer Sheets 可以添加筛选按钮，但没有汇总行；在表格下方输入内容也不会扩展表格。"
     },
     "rev:univer:note:split-column": {
-      "h": "1814750362c4",
-      "t": "Excel 可以一步拆分一列姓名。在 Univer 的免费网页版中，TEXTSPLIT 可以把姓名拆分到两个单元格中。我们无法确认应用和模组版本是否支持此功能，也没有找到相应的菜单命令。免费的 Split rows 模组可以将项目分别放到不同的行中。"
+      "h": "3f3959478ee1",
+      "t": "Excel 可以一步拆分一列姓名。在 Univer 的免费网页版中，TEXTSPLIT 可以把姓名拆分到两个单元格中。我们无法确认Agent-Native 版本是否支持此功能，也没有找到相应的菜单命令。免费的 Split rows 模组可以将项目分别放到不同的行中。"
     },
     "rev:univer:note:format-cells": {
       "h": "72685f06b238",

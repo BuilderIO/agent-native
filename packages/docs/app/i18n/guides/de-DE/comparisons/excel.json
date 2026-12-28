@@ -725,8 +725,8 @@
       "t": "Alle fünf haben SUMIFS, COUNTIFS und AVERAGEIFS. Wir haben sie mit zwei Bedingungen in GenOffice Sheets ausprobiert, und die Ergebnisse stimmten."
     },
     "cmp:excel:row:csv.note": {
-      "h": "8c6bcafb7320",
-      "t": "Excel, LibreOffice Calc, GridCraft und GenOffice Sheets öffnen eine CSV-Datei in Spalten, die Sie bearbeiten können. GridCraft und GenOffice Sheets erraten Trennzeichen und Textcodierung, ohne Sie wählen zu lassen, sodass eine ungewöhnliche Datei falsch hereinkommen kann. In Univer Sheets fanden wir in der Apps & Mods-Edition keinen Menübefehl, um eine zu öffnen. In einer lokal aus dem Quellcode der Apps & Mods-Version 1.6.3 erstellten Version blieb das Tabellenblatt unverändert, als wir unsere CSV-Datei darauf zogen und ablegten."
+      "h": "c2ffa1c2507c",
+      "t": "Excel, LibreOffice Calc, GridCraft und GenOffice Sheets öffnen eine CSV-Datei in Spalten, die Sie bearbeiten können. GridCraft und GenOffice Sheets erraten Trennzeichen und Textcodierung, ohne Sie wählen zu lassen, sodass eine ungewöhnliche Datei falsch hereinkommen kann. In Univer Sheets fanden wir in der Agent-Native-Version keinen Menübefehl, um eine zu öffnen. In einer lokal aus dem Quellcode der Agent-Native-Version 1.6.3 erstellten Version blieb das Tabellenblatt unverändert, als wir unsere CSV-Datei darauf zogen und ablegten."
     },
     "cmp:excel:row:pivottables.note": {
       "h": "0d8c56dcb2d4",
@@ -741,8 +741,8 @@
       "t": "Excel, GridCraft und GenOffice Sheets können einer Tabelle eine Summenzeile hinzufügen. LibreOffice Calc kann eine markieren, aber Sie schreiben ihre Formel selbst. Eine direkt unter einer Tabelle getippte neue Zeile vergrößerte die Tabelle in keiner der vier kostenlosen Apps. Univer Sheets erstellt eine Tabelle mit Filter-Schaltflächen, ohne Summenzeile."
     },
     "cmp:excel:row:split-column.note": {
-      "h": "c33d508ebddd",
-      "t": "Ein Befehl teilt vollständige Namen in jeder App außer Univer Sheets in zwei Spalten. Wir fanden keinen Teilungsbefehl in den Menüs der Apps & Mods-Edition. Der kostenlose Mod „Zeilen teilen“ teilt Listen in Zeilen, nicht in Spalten. In der kostenlosen Web-Version von Univer teilte die TEXTSPLIT-Formel einen Namen in zwei Zellen, aber wir haben das in der Apps & Mods-Edition nicht bestätigt."
+      "h": "01bf28715701",
+      "t": "Ein Befehl teilt vollständige Namen in jeder App außer Univer Sheets in zwei Spalten. Wir fanden keinen Teilungsbefehl in den Menüs der Agent-Native-Version. Der kostenlose Mod „Zeilen teilen“ teilt Listen in Zeilen, nicht in Spalten. In der kostenlosen Web-Version von Univer teilte die TEXTSPLIT-Formel einen Namen in zwei Zellen, aber wir haben das in der Agent-Native-Version nicht bestätigt."
     },
     "cmp:excel:row:dropdowns.note": {
       "h": "aab0326bcf10",

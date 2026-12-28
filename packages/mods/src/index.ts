@@ -105,7 +105,7 @@ Excalidraw uses automatic Node 22 selection on macOS and Linux (arm64/x64).
   updates enable [--daily|--weekly] | updates status | updates disable | update --check
 All commands accept --json. For skills install --json, also pass --yes.
 Add finds the mod’s installed app. Use --repo <path> for a checkout or fork with a matching GitHub origin or upstream.
-A mod ref is an Apps & Mods ID, a folder, owner/repo/path@ref, github:owner/repo/path or a github.com URL
+A mod ref is a mod ID, a folder, owner/repo/path@ref, github:owner/repo/path or a github.com URL
 (repo, /tree/<ref>/<path> or /blob/<ref>/<path>/mod.json).`;
 const flags = {
   agent: "s",
@@ -545,7 +545,7 @@ export async function run(args: string[]): Promise<Record<string, unknown>> {
       const mod = add.listing;
       check(
         mod.app === app.id && mod.id.length <= 80,
-        "Choose an Apps & Mods mod for " + app.id,
+        "Choose a mod for " + app.id,
       );
       const url = "agentnative-app://store/mod/" + mod.id;
       return {
@@ -936,7 +936,7 @@ async function launchMod(
       "Installed app differs from the pinned source. Use --dir <new parent>.",
     );
   const next = outdated
-    ? "Apps & Mods now lists a different version of " +
+    ? "Agent-Native now lists a different version of " +
       mod.manifest.title +
       ". Your installed version stays in place. " +
       (current.base === target.base

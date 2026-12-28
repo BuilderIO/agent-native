@@ -725,8 +725,8 @@
       "t": "五款都有 SUMIFS、COUNTIFS 和 AVERAGEIFS。我們在 GenOffice Sheets 中用兩條件試了，結果正確。"
     },
     "cmp:excel:row:csv.note": {
-      "h": "8c6bcafb7320",
-      "t": "Excel、LibreOffice Calc、GridCraft 和 GenOffice Sheets 把 CSV 檔案開啟進可編輯欄位。GridCraft 和 GenOffice Sheets 不讓你選就猜分隔符和文字編碼，所以不尋常的檔案可能進錯。在 Univer Sheets 中，應用程式與模組版選單裡沒有開啟命令。我們用應用程式與模組版 1.6.3 的原始碼在本機建置了應用程式。將 CSV 檔案拖放到工作表上後，工作表沒有變化。"
+      "h": "c2ffa1c2507c",
+      "t": "Excel、LibreOffice Calc、GridCraft 和 GenOffice Sheets 把 CSV 檔案開啟進可編輯欄位。GridCraft 和 GenOffice Sheets 不讓你選就猜分隔符和文字編碼，所以不尋常的檔案可能進錯。在 Univer Sheets 中，Agent-Native 版選單裡沒有開啟命令。我們用Agent-Native 版 1.6.3 的原始碼在本機建置了應用程式。將 CSV 檔案拖放到工作表上後，工作表沒有變化。"
     },
     "cmp:excel:row:pivottables.note": {
       "h": "0d8c56dcb2d4",
@@ -741,8 +741,8 @@
       "t": "Excel、GridCraft 和 GenOffice Sheets 能給表格加合計行。LibreOffice Calc 能標記一行，但公式由你自己寫。在四款免費應用程式中，表格正下方打新一行不會讓表格長大。Univer Sheets 做帶篩選按鈕的表格，沒有合計行。"
     },
     "cmp:excel:row:split-column.note": {
-      "h": "c33d508ebddd",
-      "t": "一條指令可以在每個應用程式中把全名分割成兩欄，Univer Sheets 除外。我們在應用程式與模組版的選單中找不到分割指令。免費的 Split rows mod 把清單分割成列，不是欄。在 Univer 的免費網頁版中，TEXTSPLIT 公式把名字分割成了兩個儲存格，但我們還沒有在應用程式與模組版中確認這一點。"
+      "h": "01bf28715701",
+      "t": "一條指令可以在每個應用程式中把全名分割成兩欄，Univer Sheets 除外。我們在Agent-Native 版的選單中找不到分割指令。免費的 Split rows mod 把清單分割成列，不是欄。在 Univer 的免費網頁版中，TEXTSPLIT 公式把名字分割成了兩個儲存格，但我們還沒有在Agent-Native 版中確認這一點。"
     },
     "cmp:excel:row:dropdowns.note": {
       "h": "aab0326bcf10",
