@@ -1,22 +1,48 @@
+diff --git a/apps/lightcraft-web/src/backup.rs b/apps/lightcraft-web/src/backup.rs
+index 6a4dd20..9f22d2a 100644
+--- a/apps/lightcraft-web/src/backup.rs
++++ b/apps/lightcraft-web/src/backup.rs
+@@ -136,6 +136,13 @@ impl ZipWriter {
+         Ok(h)
+     }
+ 
++    /// Forget the last [`ZipWriter::entry`], whose header was not emitted: the next one takes its place.
++    pub fn take_back(&mut self) {
++        if let Some(last) = self.entries.pop() {
++            self.offset = u64::from(last.offset);
++        }
++    }
++
+     /// The central directory and end record (emit last).
+     pub fn finish(self) -> Result<Vec<u8>, String> {
+         let mut cd = Vec::new();
 diff --git a/apps/lightcraft-web/src/downloads.rs b/apps/lightcraft-web/src/downloads.rs
 new file mode 100644
-index 0000000..c51278f
+index 0000000..e6f8cd9
 --- /dev/null
 +++ b/apps/lightcraft-web/src/downloads.rs
-@@ -0,0 +1,216 @@
+@@ -0,0 +1,300 @@
 +//! What one export hands to the browser. A single file downloads as it is. Several leave as one ZIP: a page that
 +//! starts many downloads at once loses some of them without an error (Chromium drops them), and the browser may ask
 +//! about each. The ZIP is built file by file, each moved out of the wasm heap as soon as it is encoded.
 +
-+use lightcraft_ui_egui::ExportDownload;
++use lightcraft_ui_egui::{DownloadAgain, Downloaded, DownloadedZip, ExportDownload};
 +
 +use crate::backup::{MAX_BYTES, ZipWriter};
 +use crate::store::{download_name, mime_for};
 +
 +/// Hands `bytes` over to the browser and returns its handle on them.
 +pub type Keep<B> = Box<dyn Fn(&[u8]) -> Result<B, String>>;
-+/// Offers the parts, one after the other, as a download with this name and type.
-+pub type Deliver<B> = Box<dyn FnMut(&str, &str, Vec<B>) -> Result<(), String>>;
++/// Offers the parts, one after the other, as a download with this name and type. Returns how to offer it again.
++pub type Deliver<B> = Box<dyn FnMut(&str, &str, Vec<B>) -> Result<DownloadAgain, String>>;
++
++/// One file of the ZIP being built.
++struct Packed<B> {
++    /// Its path as the export gave it.
++    path: String,
++    header: B,
++    data: B,
++}
 +
 +/// The files of one export so far.
 +pub struct Bundle<B> {
@@ -26,38 +52,45 @@ index 0000000..c51278f
 +    /// Bytes in `zip`, and the most it may hold before the next file starts another.
 +    size: u64,
 +    limit: u64,
-+    /// Each file's name in the ZIP, its header there and its bytes.
-+    files: Vec<(String, B, B)>,
-+    /// The ZIP files handed over.
-+    zips: Vec<String>,
++    files: Vec<Packed<B>>,
++    /// What was handed over, and the files that could not be.
++    done: Downloaded,
 +}
 +
 +impl<B> Bundle<B> {
 +    pub fn new(keep: Keep<B>, deliver: Deliver<B>) -> Self {
 +        // room for the central directory, which `ZipWriter` counts no bytes for
-+        Self { keep, deliver, zip: ZipWriter::default(), size: 0, limit: MAX_BYTES - (32 << 20), files: Vec::new(), zips: Vec::new() }
++        Self { keep, deliver, zip: ZipWriter::default(), size: 0, limit: MAX_BYTES - (32 << 20), files: Vec::new(), done: Downloaded::default() }
 +    }
 +
-+    /// Hand over what is held.
-+    fn flush(&mut self) -> Result<(), String> {
-+        let zip = std::mem::take(&mut self.zip);
-+        let mut files = std::mem::take(&mut self.files);
++    /// Hand over what is held; all of it counts as lost when that fails. `last`: nothing comes after it.
++    fn flush(&mut self, last: bool) {
++        let (zip, files) = (std::mem::take(&mut self.zip), std::mem::take(&mut self.files));
 +        self.size = 0;
-+        if files.len() == 1
-+            && self.zips.is_empty()
-+            && let Some((path, _, data)) = files.pop()
-+        {
-+            let name = download_name(&path);
-+            return (self.deliver)(name, mime_for(name), vec![data]);
-+        }
 +        if files.is_empty() {
++            return;
++        }
++        let paths: Vec<String> = files.iter().map(|file| file.path.clone()).collect();
++        if let Err(why) = self.hand_over(zip, files, last) {
++            self.done.lost.extend(paths.into_iter().map(|path| (path, why.clone())));
++        }
++    }
++
++    fn hand_over(&mut self, zip: ZipWriter, files: Vec<Packed<B>>, last: bool) -> Result<(), String> {
++        let only = last && files.len() == 1 && self.done.zips.is_empty();
++        if only {
++            for file in files {
++                let name = download_name(&file.path);
++                let _again = (self.deliver)(name, mime_for(name), vec![file.data])?;
++            }
 +            return Ok(());
 +        }
 +        let end = (self.keep)(&zip.finish()?)?;
-+        let parts = files.into_iter().flat_map(|(_, header, data)| [header, data]).chain([end]).collect();
-+        let name = if self.zips.is_empty() { "LightCraft Export.zip".to_string() } else { format!("LightCraft Export {}.zip", self.zips.len() + 1) };
-+        (self.deliver)(&name, "application/zip", parts)?;
-+        self.zips.push(name);
++        let parts = files.into_iter().flat_map(|file| [file.header, file.data]).chain([end]).collect();
++        let n = self.done.zips.len() + 1;
++        let name = if n == 1 { "LightCraft Export.zip".to_string() } else { format!("LightCraft Export {n}.zip") };
++        let again = (self.deliver)(&name, "application/zip", parts)?;
++        self.done.zips.push(DownloadedZip { name, again });
 +        Ok(())
 +    }
 +}
@@ -68,19 +101,26 @@ index 0000000..c51278f
 +        // (two headers per file, 76 bytes and the name twice)
 +        let room = bytes.len() as u64 + 2 * name.len() as u64 + 76;
 +        if !self.files.is_empty() && (self.size + room > self.limit || self.files.len() >= usize::from(u16::MAX)) {
-+            self.flush()?;
++            self.flush(false);
 +        }
-+        // (the bytes first: a file the browser refuses must not be in the ZIP's directory)
++        // (a file the browser refuses must leave nothing in the ZIP's directory)
 +        let data = (self.keep)(bytes)?;
-+        let header = (self.keep)(&self.zip.entry(&name, bytes)?)?;
++        let header = self.zip.entry(&name, bytes)?;
++        let header = match (self.keep)(&header) {
++            Ok(header) => header,
++            Err(why) => {
++                self.zip.take_back();
++                return Err(why);
++            }
++        };
 +        self.size += room;
-+        self.files.push((name, header, data));
++        self.files.push(Packed { path: path.to_string(), header, data });
 +        Ok(())
 +    }
 +
-+    fn finish(mut self: Box<Self>) -> Result<Option<String>, String> {
-+        self.flush()?;
-+        Ok((!self.zips.is_empty()).then(|| self.zips.join(", ")))
++    fn finish(mut self: Box<Self>) -> Downloaded {
++        self.flush(true);
++        self.done
 +    }
 +}
 +
@@ -100,6 +140,7 @@ index 0000000..c51278f
 +        Box::new(move |name, mime, parts| {
 +            let whole = blob(&parts.into_iter().collect(), mime)?;
 +            crate::safety::download_blob(name, &whole)?;
++            let (again_name, again_whole) = (name.to_string(), whole.clone());
 +            log::info!("exported {name} ({} bytes)", whole.size());
 +            // A browser out of room for the blob says nothing when it is made, and its download just stops: read the
 +            // end of it, and say so when that fails.
@@ -116,7 +157,7 @@ index 0000000..c51278f
 +                    ));
 +                }
 +            });
-+            Ok(())
++            Ok(Box::new(move || crate::safety::download_blob(&again_name, &again_whole)) as DownloadAgain)
 +        }),
 +    ))
 +}
@@ -131,8 +172,8 @@ index 0000000..c51278f
 +        self.0.save(path, bytes)
 +    }
 +
-+    fn finish(self: Box<Self>) -> Result<Option<String>, String> {
-+        Ok(None)
++    fn finish(self: Box<Self>) -> Downloaded {
++        Downloaded::default()
 +    }
 +}
 +
@@ -150,20 +191,27 @@ index 0000000..c51278f
 +        let to = out.clone();
 +        let deliver = move |name: &str, mime: &str, parts: Vec<Vec<u8>>| {
 +            to.borrow_mut().push((name.into(), mime.into(), parts.concat()));
-+            Ok(())
++            Ok(Box::new(|| Ok(())) as DownloadAgain)
 +        };
 +        (Box::new(Bundle::new(Box::new(|b| Ok(b.to_vec())), Box::new(deliver))), out)
++    }
++
++    /// The names of the ZIP files, when nothing was lost.
++    fn finished(bundle: Box<Bundle<Vec<u8>>>) -> Vec<String> {
++        let done = bundle.finish();
++        assert_eq!(done.lost, []);
++        done.zips.into_iter().map(|zip| zip.name).collect()
 +    }
 +
 +    #[test]
 +    fn one_file_downloads_as_it_is() {
 +        let (mut b, out) = bundle();
 +        b.add("Trip/a.jpg", b"jpeg").unwrap();
-+        assert_eq!(b.finish().unwrap(), None);
++        assert!(finished(b).is_empty());
 +        assert_eq!(*out.borrow(), [("a.jpg".to_string(), "image/jpeg".to_string(), b"jpeg".to_vec())]);
 +        // an export that wrote nothing downloads nothing
 +        let (b, out) = bundle();
-+        assert_eq!(b.finish().unwrap(), None);
++        assert!(finished(b).is_empty());
 +        assert!(out.borrow().is_empty());
 +    }
 +
@@ -174,7 +222,7 @@ index 0000000..c51278f
 +        for (name, bytes) in &files {
 +            b.add(name, bytes).unwrap();
 +        }
-+        assert_eq!(b.finish().unwrap().as_deref(), Some("LightCraft Export.zip"));
++        assert_eq!(finished(b), ["LightCraft Export.zip"]);
 +        let out = out.borrow();
 +        let [(name, mime, zip)] = &out[..] else { panic!("one download, not {}", out.len()) };
 +        assert_eq!((name.as_str(), mime.as_str()), ("LightCraft Export.zip", "application/zip"));
@@ -188,7 +236,7 @@ index 0000000..c51278f
 +        for i in 0..5u8 {
 +            b.add(&format!("{i}.jpg"), &[i; 200]).unwrap();
 +        }
-+        assert_eq!(b.finish().unwrap().as_deref(), Some("LightCraft Export.zip, LightCraft Export 2.zip, LightCraft Export 3.zip"));
++        assert_eq!(finished(b), ["LightCraft Export.zip", "LightCraft Export 2.zip", "LightCraft Export 3.zip"]);
 +        assert_eq!(out.borrow().iter().flat_map(|(_, _, zip)| unzip(zip)).count(), 5);
 +
 +        let (mut b, out) = bundle();
@@ -196,8 +244,62 @@ index 0000000..c51278f
 +        b.add("a.jpg", b"a").unwrap();
 +        assert_eq!(b.add("b.jpg", b"too much"), Err("full".into()));
 +        b.add("c.jpg", b"c").unwrap();
-+        b.finish().unwrap();
++        finished(b);
 +        assert_eq!(unzip(&out.borrow()[0].2), [("a.jpg".to_string(), b"a".to_vec()), ("c.jpg".to_string(), b"c".to_vec())]);
++
++        // a photo that fills the first ZIP alone is in it, not a download of its own
++        let (mut b, out) = bundle();
++        b.limit = 300;
++        b.add("a.jpg", &[1; 200]).unwrap();
++        b.add("b.jpg", &[2; 200]).unwrap();
++        assert_eq!(finished(b), ["LightCraft Export.zip", "LightCraft Export 2.zip"]);
++        assert_eq!(out.borrow().iter().flat_map(|(_, _, zip)| unzip(zip)).count(), 2);
++    }
++
++    #[test]
++    fn a_file_whose_header_is_refused_leaves_the_zip_whole() {
++        let (mut b, out) = bundle();
++        b.keep = Box::new(|bytes| {
++            // the header of b.jpg only: its bytes are taken before it
++            if bytes.starts_with(b"PK\x03\x04") && bytes.ends_with(b"b.jpg") { Err("full".into()) } else { Ok(bytes.to_vec()) }
++        });
++        b.add("a.jpg", b"first").unwrap();
++        assert_eq!(b.add("b.jpg", b"second"), Err("full".into()));
++        b.add("c.jpg", b"third").unwrap();
++        finished(b);
++        assert_eq!(unzip(&out.borrow()[0].2), [("a.jpg".to_string(), b"first".to_vec()), ("c.jpg".to_string(), b"third".to_vec())]);
++    }
++
++    #[test]
++    fn every_photo_of_a_zip_that_is_not_delivered_counts_as_lost() {
++        // the ZIP that is full while the export goes on, then the last one
++        for refused in [0, 2] {
++            let (mut b, _) = bundle();
++            b.limit = 700;
++            let mut deliveries = 0..;
++            b.deliver = Box::new(
++                move |_, _, _| {
++                    if deliveries.next() == Some(refused) { Err("no room".into()) } else { Ok(Box::new(|| Ok(())) as DownloadAgain) }
++                },
++            );
++            for i in 0..6u8 {
++                b.add(&format!("Trip/{i}.jpg"), &[i; 200]).unwrap();
++            }
++            let done = b.finish();
++            let lost = |i: usize| (format!("Trip/{i}.jpg"), "no room".to_string());
++            assert_eq!(done.lost, [lost(2 * refused), lost(2 * refused + 1)]);
++            assert_eq!(done.zips.len(), 2);
++        }
++        // the directory of a ZIP refused, and a single photo
++        let (mut b, _) = bundle();
++        b.keep = Box::new(|bytes| if bytes.starts_with(b"PK\x01\x02") { Err("full".into()) } else { Ok(bytes.to_vec()) });
++        b.add("a.jpg", b"a").unwrap();
++        b.add("b.jpg", b"b").unwrap();
++        assert_eq!(b.finish().lost.len(), 2);
++        let (mut b, _) = bundle();
++        b.deliver = Box::new(|_, _, _| Err("no room".into()));
++        b.add("a.jpg", b"a").unwrap();
++        assert_eq!(b.finish().lost, [("a.jpg".to_string(), "no room".to_string())]);
 +    }
 +
 +    /// The files of a stored ZIP, found through its central directory.
@@ -455,14 +557,16 @@ index 1ea20d5..27bd03c 100644
  pub fn total_ram_bytes() -> Option<u64> {
      crate::memory::total_ram().map(|r| r as u64)
 diff --git a/crates/ui-egui/locales/cs.json b/crates/ui-egui/locales/cs.json
-index e501f50..f24c5ac 100644
+index e501f50..db39cfd 100644
 --- a/crates/ui-egui/locales/cs.json
 +++ b/crates/ui-egui/locales/cs.json
-@@ -2575,10 +2575,12 @@
+@@ -2575,10 +2575,14 @@
    "Right-click ▸ Locate Missing File… to find it again.": "Klikněte pravým tlačítkem → Najít chybějící soubor… a najděte jej znovu.",
    "Right-click ▸ Reload from Disk to try again.": "Klikněte pravým tlačítkem → Znovu načíst z disku a zkuste to znovu.",
    "Album name (empty outside an album view)": "Název alba (prázdné mimo zobrazení alba)",
 +  "Several photos download as one ZIP file.": "Více fotek se stáhne jako jeden soubor ZIP.",
++  "ZIP files: {count} ({names}). Your browser may ask to allow several downloads.": "Soubory ZIP: {count} ({names}). Prohlížeč může požádat o povolení více stahování.",
++  "If a ZIP file did not arrive, download it again:": "Pokud některý soubor ZIP nedorazil, stáhněte ho znovu:",
    "Export date (YYYYMMDD)": "Datum exportu (YYYYMMDD)",
    "Export time (HHMM)": "Čas exportu (HHMM)",
    "Insert variable": "Vložit proměnnou",
@@ -473,14 +577,16 @@ index e501f50..f24c5ac 100644
 +  "This photo is too large for LightCraft to export.": "Tato fotografie je příliš velká, LightCraft ji nemůže exportovat."
  }
 diff --git a/crates/ui-egui/locales/de.json b/crates/ui-egui/locales/de.json
-index 890ba1c..c822fb7 100644
+index 890ba1c..d4ce264 100644
 --- a/crates/ui-egui/locales/de.json
 +++ b/crates/ui-egui/locales/de.json
-@@ -3632,10 +3632,12 @@
+@@ -3632,10 +3632,14 @@
    "Right-click ▸ Locate Missing File… to find it again.": "Rechtsklick → Fehlende Datei suchen…, um sie wiederzufinden.",
    "Right-click ▸ Reload from Disk to try again.": "Rechtsklick → Vom Datenträger neu laden, um es erneut zu versuchen.",
    "Album name (empty outside an album view)": "Albumname (leer außerhalb einer Albumansicht)",
 +  "Several photos download as one ZIP file.": "Mehrere Fotos werden als eine ZIP-Datei heruntergeladen.",
++  "ZIP files: {count} ({names}). Your browser may ask to allow several downloads.": "ZIP-Dateien: {count} ({names}). Dein Browser fragt eventuell, ob mehrere Downloads erlaubt sind.",
++  "If a ZIP file did not arrive, download it again:": "Falls eine ZIP-Datei nicht angekommen ist, lade sie erneut herunter:",
    "Export date (YYYYMMDD)": "Exportdatum (YYYYMMDD)",
    "Export time (HHMM)": "Exportzeit (HHMM)",
    "Insert variable": "Variable einfügen",
@@ -491,14 +597,16 @@ index 890ba1c..c822fb7 100644
 +  "This photo is too large for LightCraft to export.": "Dieses Foto ist zu groß, um von LightCraft exportiert zu werden."
  }
 diff --git a/crates/ui-egui/locales/es.json b/crates/ui-egui/locales/es.json
-index 36f2924..72834af 100644
+index 36f2924..c1cfbe1 100644
 --- a/crates/ui-egui/locales/es.json
 +++ b/crates/ui-egui/locales/es.json
-@@ -2529,10 +2529,12 @@
+@@ -2529,10 +2529,14 @@
    "Right-click ▸ Locate Missing File… to find it again.": "Clic derecho → Localizar archivo que falta… para encontrarlo de nuevo.",
    "Right-click ▸ Reload from Disk to try again.": "Clic derecho → Recargar desde el disco para intentarlo de nuevo.",
    "Album name (empty outside an album view)": "Nombre del álbum (vacío fuera de una vista de álbum)",
 +  "Several photos download as one ZIP file.": "Varias fotos se descargan en un solo archivo ZIP.",
++  "ZIP files: {count} ({names}). Your browser may ask to allow several downloads.": "Archivos ZIP: {count} ({names}). Es posible que el navegador pida permiso para varias descargas.",
++  "If a ZIP file did not arrive, download it again:": "Si algún archivo ZIP no ha llegado, descárgalo de nuevo:",
    "Export date (YYYYMMDD)": "Fecha de exportación (YYYYMMDD)",
    "Export time (HHMM)": "Hora de exportación (HHMM)",
    "Insert variable": "Insertar variable",
@@ -509,14 +617,16 @@ index 36f2924..72834af 100644
 +  "This photo is too large for LightCraft to export.": "Esta foto es demasiado grande para que LightCraft la exporte."
  }
 diff --git a/crates/ui-egui/locales/fi.json b/crates/ui-egui/locales/fi.json
-index 8bf2d40..84184ab 100644
+index 8bf2d40..afe95d4 100644
 --- a/crates/ui-egui/locales/fi.json
 +++ b/crates/ui-egui/locales/fi.json
-@@ -2483,10 +2483,12 @@
+@@ -2483,10 +2483,14 @@
    "Stars on hover: flags and colour labels always show; the stars and the edited mark appear while a photo is hovered or selected.": "Tähdet osoitettaessa: liput ja värimerkinnät näkyvät aina; tähdet ja muokattu-merkki näkyvät, kun kuvaa osoitetaan tai se on valittuna.",
    "Virtual copy": "Virtuaalikopio",
    "Album name (empty outside an album view)": "Albumin nimi (tyhjä albumnäkymän ulkopuolella)",
 +  "Several photos download as one ZIP file.": "Useat kuvat ladataan yhtenä ZIP-tiedostona.",
++  "ZIP files: {count} ({names}). Your browser may ask to allow several downloads.": "ZIP-tiedostoja: {count} ({names}). Selain voi pyytää lupaa useaan lataukseen.",
++  "If a ZIP file did not arrive, download it again:": "Jos jokin ZIP-tiedosto ei tullut perille, lataa se uudelleen:",
    "Export date (YYYYMMDD)": "Vientipäivämäärä (YYYYMMDD)",
    "Export time (HHMM)": "Vientiaika (HHMM)",
    "Insert variable": "Lisää muuttuja",
@@ -527,14 +637,16 @@ index 8bf2d40..84184ab 100644
 +  "This photo is too large for LightCraft to export.": "Tämä kuva on liian suuri LightCraftin vietäväksi."
  }
 diff --git a/crates/ui-egui/locales/fr.json b/crates/ui-egui/locales/fr.json
-index c3a5150..d4682f2 100644
+index c3a5150..dccafb9 100644
 --- a/crates/ui-egui/locales/fr.json
 +++ b/crates/ui-egui/locales/fr.json
-@@ -3710,10 +3710,12 @@
+@@ -3710,10 +3710,14 @@
    "Right-click ▸ Locate Missing File… to find it again.": "Clic droit → Localiser le fichier manquant… pour le retrouver.",
    "Right-click ▸ Reload from Disk to try again.": "Clic droit → Recharger depuis le disque pour réessayer.",
    "Album name (empty outside an album view)": "Nom de l'album (vide hors vue d'album)",
 +  "Several photos download as one ZIP file.": "Plusieurs photos sont téléchargées dans un seul fichier ZIP.",
++  "ZIP files: {count} ({names}). Your browser may ask to allow several downloads.": "Fichiers ZIP : {count} ({names}). Votre navigateur peut demander l’autorisation de télécharger plusieurs fichiers.",
++  "If a ZIP file did not arrive, download it again:": "Si un fichier ZIP n’est pas arrivé, téléchargez-le à nouveau :",
    "Export date (YYYYMMDD)": "Date d'export (YYYYMMDD)",
    "Export time (HHMM)": "Heure d'export (HHMM)",
    "Insert variable": "Insérer une variable",
@@ -545,14 +657,16 @@ index c3a5150..d4682f2 100644
 +  "This photo is too large for LightCraft to export.": "Cette photo est trop grande pour que LightCraft puisse l’exporter."
  }
 diff --git a/crates/ui-egui/locales/id.json b/crates/ui-egui/locales/id.json
-index 4c935a2..eec8fb3 100644
+index 4c935a2..8fa8b69 100644
 --- a/crates/ui-egui/locales/id.json
 +++ b/crates/ui-egui/locales/id.json
-@@ -2497,10 +2497,12 @@
+@@ -2497,10 +2497,14 @@
    "Stars on hover: flags and colour labels always show; the stars and the edited mark appear while a photo is hovered or selected.": "Bintang saat kursor di atas: bendera dan label warna selalu tampil; bintang dan tanda telah diedit muncul saat kursor berada di atas foto atau foto dipilih.",
    "Virtual copy": "Salinan virtual",
    "Album name (empty outside an album view)": "Nama album (kosong di luar tampilan album)",
 +  "Several photos download as one ZIP file.": "Beberapa foto diunduh sebagai satu file ZIP.",
++  "ZIP files: {count} ({names}). Your browser may ask to allow several downloads.": "Berkas ZIP: {count} ({names}). Peramban mungkin meminta izin untuk beberapa unduhan.",
++  "If a ZIP file did not arrive, download it again:": "Jika ada berkas ZIP yang tidak sampai, unduh lagi:",
    "Export date (YYYYMMDD)": "Tanggal ekspor (YYYYMMDD)",
    "Export time (HHMM)": "Waktu ekspor (HHMM)",
    "Insert variable": "Sisipkan variabel",
@@ -563,14 +677,16 @@ index 4c935a2..eec8fb3 100644
 +  "This photo is too large for LightCraft to export.": "Foto ini terlalu besar untuk diekspor oleh LightCraft."
  }
 diff --git a/crates/ui-egui/locales/it.json b/crates/ui-egui/locales/it.json
-index 71a492b..da3c1ae 100644
+index 71a492b..5ccffa3 100644
 --- a/crates/ui-egui/locales/it.json
 +++ b/crates/ui-egui/locales/it.json
-@@ -2690,10 +2690,12 @@
+@@ -2690,10 +2690,14 @@
    "Right-click ▸ Locate Missing File… to find it again.": "Clic destro → Trova file mancante… per ritrovarlo.",
    "Right-click ▸ Reload from Disk to try again.": "Clic destro → Ricarica dal disco per riprovare.",
    "Album name (empty outside an album view)": "Nome dell'album (vuoto fuori dalla vista album)",
 +  "Several photos download as one ZIP file.": "Più foto vengono scaricate in un unico file ZIP.",
++  "ZIP files: {count} ({names}). Your browser may ask to allow several downloads.": "File ZIP: {count} ({names}). Il browser potrebbe chiedere di consentire più download.",
++  "If a ZIP file did not arrive, download it again:": "Se un file ZIP non è arrivato, scaricalo di nuovo:",
    "Export date (YYYYMMDD)": "Data di esportazione (YYYYMMDD)",
    "Export time (HHMM)": "Ora di esportazione (HHMM)",
    "Insert variable": "Inserisci variabile",
@@ -581,14 +697,16 @@ index 71a492b..da3c1ae 100644
 +  "This photo is too large for LightCraft to export.": "Questa foto è troppo grande per essere esportata da LightCraft."
  }
 diff --git a/crates/ui-egui/locales/ja.json b/crates/ui-egui/locales/ja.json
-index 74da02d..814b0f6 100644
+index 74da02d..bb05712 100644
 --- a/crates/ui-egui/locales/ja.json
 +++ b/crates/ui-egui/locales/ja.json
-@@ -2528,10 +2528,12 @@
+@@ -2528,10 +2528,14 @@
    "Right-click ▸ Locate Missing File… to find it again.": "右クリック → 見つからないファイルを指定… で、ファイルをもう一度指定できます。",
    "Right-click ▸ Reload from Disk to try again.": "右クリック → ディスクから再読み込み で、もう一度試せます。",
    "Album name (empty outside an album view)": "アルバム名（アルバム表示外では空）",
 +  "Several photos download as one ZIP file.": "複数の写真は1つのZIPファイルとしてダウンロードされます。",
++  "ZIP files: {count} ({names}). Your browser may ask to allow several downloads.": "ZIP ファイル: {count} 個（{names}）。ブラウザーから複数のダウンロードの許可を求められることがあります。",
++  "If a ZIP file did not arrive, download it again:": "届いていない ZIP ファイルがある場合は、もう一度ダウンロードしてください:",
    "Export date (YYYYMMDD)": "書き出し日 (YYYYMMDD)",
    "Export time (HHMM)": "書き出し時刻 (HHMM)",
    "Insert variable": "変数を挿入",
@@ -599,14 +717,16 @@ index 74da02d..814b0f6 100644
 +  "This photo is too large for LightCraft to export.": "この写真は大きすぎるため、LightCraft では書き出せません。"
  }
 diff --git a/crates/ui-egui/locales/ka.json b/crates/ui-egui/locales/ka.json
-index 401df38..8375df3 100644
+index 401df38..d7e8d27 100644
 --- a/crates/ui-egui/locales/ka.json
 +++ b/crates/ui-egui/locales/ka.json
-@@ -3791,10 +3791,12 @@
+@@ -3791,10 +3791,14 @@
    "Right-click ▸ Locate Missing File… to find it again.": "მარჯვენა დაწკაპუნება → დაკარგული ფაილის მოძებნა… ფაილის ხელახლა საპოვნელად.",
    "Right-click ▸ Reload from Disk to try again.": "მარჯვენა დაწკაპუნება → დისკიდან ხელახლა ჩატვირთვა, ხელახლა საცდელად.",
    "Album name (empty outside an album view)": "ალბომის სახელი (ცარიელია ალბომის ხედის გარეთ)",
 +  "Several photos download as one ZIP file.": "რამდენიმე ფოტო ერთ ZIP ფაილად ჩამოიტვირთება.",
++  "ZIP files: {count} ({names}). Your browser may ask to allow several downloads.": "ZIP ფაილები: {count} ({names}). ბრაუზერმა შეიძლება რამდენიმე ჩამოტვირთვის ნებართვა მოგთხოვოთ.",
++  "If a ZIP file did not arrive, download it again:": "თუ რომელიმე ZIP ფაილი არ ჩამოიტვირთა, ჩამოტვირთეთ ხელახლა:",
    "Export date (YYYYMMDD)": "ექსპორტის თარიღი (YYYYMMDD)",
    "Export time (HHMM)": "ექსპორტის დრო (HHMM)",
    "Insert variable": "ცვლადის ჩასმა",
@@ -617,14 +737,16 @@ index 401df38..8375df3 100644
 +  "This photo is too large for LightCraft to export.": "ეს ფოტო ზედმეტად დიდია და LightCraft მას ვერ დააექსპორტებს."
  }
 diff --git a/crates/ui-egui/locales/pl.json b/crates/ui-egui/locales/pl.json
-index 4ec1a28..bd0a506 100644
+index 4ec1a28..3667193 100644
 --- a/crates/ui-egui/locales/pl.json
 +++ b/crates/ui-egui/locales/pl.json
-@@ -2454,10 +2454,12 @@
+@@ -2454,10 +2454,14 @@
    "Right-click ▸ Locate Missing File… to find it again.": "Kliknij prawym przyciskiem → Znajdź brakujący plik…, aby go odnaleźć ponownie.",
    "Right-click ▸ Reload from Disk to try again.": "Kliknij prawym przyciskiem → Wczytaj ponownie z dysku, aby spróbować jeszcze raz.",
    "Album name (empty outside an album view)": "Nazwa albumu (pusta poza widokiem albumu)",
 +  "Several photos download as one ZIP file.": "Kilka zdjęć jest pobieranych jako jeden plik ZIP.",
++  "ZIP files: {count} ({names}). Your browser may ask to allow several downloads.": "Pliki ZIP: {count} ({names}). Przeglądarka może poprosić o zgodę na pobranie wielu plików.",
++  "If a ZIP file did not arrive, download it again:": "Jeśli któryś plik ZIP nie dotarł, pobierz go ponownie:",
    "Export date (YYYYMMDD)": "Data eksportu (YYYYMMDD)",
    "Export time (HHMM)": "Czas eksportu (HHMM)",
    "Insert variable": "Wstaw zmienną",
@@ -635,14 +757,16 @@ index 4ec1a28..bd0a506 100644
 +  "This photo is too large for LightCraft to export.": "To zdjęcie jest zbyt duże, aby LightCraft mógł je wyeksportować."
  }
 diff --git a/crates/ui-egui/locales/pt-br.json b/crates/ui-egui/locales/pt-br.json
-index aa838ea..581cbdd 100644
+index aa838ea..a6b9594 100644
 --- a/crates/ui-egui/locales/pt-br.json
 +++ b/crates/ui-egui/locales/pt-br.json
-@@ -2373,10 +2373,12 @@
+@@ -2373,10 +2373,14 @@
    "Right-click ▸ Locate Missing File… to find it again.": "Clique com o botão direito → Localizar arquivo ausente… para encontrá-lo de novo.",
    "Right-click ▸ Reload from Disk to try again.": "Clique com o botão direito → Recarregar do disco para tentar de novo.",
    "Album name (empty outside an album view)": "Nome do álbum (vazio fora de uma visualização de álbum)",
 +  "Several photos download as one ZIP file.": "Várias fotos são baixadas em um único arquivo ZIP.",
++  "ZIP files: {count} ({names}). Your browser may ask to allow several downloads.": "Arquivos ZIP: {count} ({names}). O navegador pode pedir permissão para vários downloads.",
++  "If a ZIP file did not arrive, download it again:": "Se algum arquivo ZIP não chegou, baixe-o novamente:",
    "Export date (YYYYMMDD)": "Data de exportação (YYYYMMDD)",
    "Export time (HHMM)": "Hora de exportação (HHMM)",
    "Insert variable": "Inserir variável",
@@ -653,14 +777,16 @@ index aa838ea..581cbdd 100644
 +  "This photo is too large for LightCraft to export.": "Esta foto é grande demais para o LightCraft exportar."
  }
 diff --git a/crates/ui-egui/locales/ru.json b/crates/ui-egui/locales/ru.json
-index 34ecba0..1b18c76 100644
+index 34ecba0..a252333 100644
 --- a/crates/ui-egui/locales/ru.json
 +++ b/crates/ui-egui/locales/ru.json
-@@ -2735,10 +2735,12 @@
+@@ -2735,10 +2735,14 @@
    "Right-click ▸ Locate Missing File… to find it again.": "Щёлкните правой кнопкой → Указать отсутствующий файл…, чтобы найти его снова.",
    "Right-click ▸ Reload from Disk to try again.": "Щёлкните правой кнопкой → Перезагрузить с диска, чтобы повторить попытку.",
    "Album name (empty outside an album view)": "Название альбома (пусто вне просмотра альбома)",
 +  "Several photos download as one ZIP file.": "Несколько фотографий скачиваются одним ZIP-файлом.",
++  "ZIP files: {count} ({names}). Your browser may ask to allow several downloads.": "ZIP-файлы: {count} ({names}). Браузер может запросить разрешение на несколько загрузок.",
++  "If a ZIP file did not arrive, download it again:": "Если какой-то ZIP-файл не загрузился, загрузите его снова:",
    "Export date (YYYYMMDD)": "Дата экспорта (YYYYMMDD)",
    "Export time (HHMM)": "Время экспорта (HHMM)",
    "Insert variable": "Вставить переменную",
@@ -671,14 +797,16 @@ index 34ecba0..1b18c76 100644
 +  "This photo is too large for LightCraft to export.": "Эта фотография слишком большая, LightCraft не может её экспортировать."
  }
 diff --git a/crates/ui-egui/locales/sv.json b/crates/ui-egui/locales/sv.json
-index efadb8a..210f0e2 100644
+index efadb8a..7666549 100644
 --- a/crates/ui-egui/locales/sv.json
 +++ b/crates/ui-egui/locales/sv.json
-@@ -3913,10 +3913,12 @@
+@@ -3913,10 +3913,14 @@
    "Stars on hover: flags and colour labels always show; the stars and the edited mark appear while a photo is hovered or selected.": "Stjärnor vid pekaren: flaggor och färgetiketter visas alltid; stjärnorna och märket för redigerad visas när pekaren är över ett foto eller när det är markerat.",
    "Virtual copy": "Virtuell kopia",
    "Album name (empty outside an album view)": "Albumnamn (tomt utanför en albumvy)",
 +  "Several photos download as one ZIP file.": "Flera foton laddas ner som en ZIP-fil.",
++  "ZIP files: {count} ({names}). Your browser may ask to allow several downloads.": "ZIP-filer: {count} ({names}). Webbläsaren kan be dig tillåta flera nedladdningar.",
++  "If a ZIP file did not arrive, download it again:": "Om en ZIP-fil inte kom fram kan du ladda ner den igen:",
    "Export date (YYYYMMDD)": "Exportdatum (YYYYMMDD)",
    "Export time (HHMM)": "Exporttid (HHMM)",
    "Insert variable": "Infoga variabel",
@@ -689,14 +817,16 @@ index efadb8a..210f0e2 100644
 +  "This photo is too large for LightCraft to export.": "Det här fotot är för stort för att LightCraft ska kunna exportera det."
  }
 diff --git a/crates/ui-egui/locales/uk.json b/crates/ui-egui/locales/uk.json
-index 3e32e07..9a246cc 100644
+index 3e32e07..d36e1b6 100644
 --- a/crates/ui-egui/locales/uk.json
 +++ b/crates/ui-egui/locales/uk.json
-@@ -2525,10 +2525,12 @@
+@@ -2525,10 +2525,14 @@
    "Right-click ▸ Locate Missing File… to find it again.": "Клацніть правою кнопкою → Знайти відсутній файл…, щоб знайти його знову.",
    "Right-click ▸ Reload from Disk to try again.": "Клацніть правою кнопкою → Перезавантажити з диска, щоб спробувати ще раз.",
    "Album name (empty outside an album view)": "Назва альбому (порожньо поза переглядом альбому)",
 +  "Several photos download as one ZIP file.": "Кілька фотографій завантажуються одним ZIP-файлом.",
++  "ZIP files: {count} ({names}). Your browser may ask to allow several downloads.": "ZIP-файли: {count} ({names}). Браузер може запитати дозвіл на кілька завантажень.",
++  "If a ZIP file did not arrive, download it again:": "Якщо якийсь ZIP-файл не завантажився, завантажте його знову:",
    "Export date (YYYYMMDD)": "Дата експорту (YYYYMMDD)",
    "Export time (HHMM)": "Час експорту (HHMM)",
    "Insert variable": "Вставити змінну",
@@ -707,14 +837,16 @@ index 3e32e07..9a246cc 100644
 +  "This photo is too large for LightCraft to export.": "Ця фотографія завелика, LightCraft не може її експортувати."
  }
 diff --git a/crates/ui-egui/locales/vi.json b/crates/ui-egui/locales/vi.json
-index 836cf5f..c1f807a 100644
+index 836cf5f..a743495 100644
 --- a/crates/ui-egui/locales/vi.json
 +++ b/crates/ui-egui/locales/vi.json
-@@ -2809,10 +2809,12 @@
+@@ -2809,10 +2809,14 @@
    "Stars on hover: flags and colour labels always show; the stars and the edited mark appear while a photo is hovered or selected.": "Sao khi rê chuột: cờ và nhãn màu luôn hiển thị; sao và dấu đã chỉnh sửa xuất hiện khi ảnh được rê chuột qua hoặc được chọn.",
    "Virtual copy": "Bản sao ảo",
    "Album name (empty outside an album view)": "Tên album (trống ngoài chế độ xem album)",
 +  "Several photos download as one ZIP file.": "Nhiều ảnh được tải xuống dưới dạng một tệp ZIP.",
++  "ZIP files: {count} ({names}). Your browser may ask to allow several downloads.": "Tệp ZIP: {count} ({names}). Trình duyệt có thể hỏi bạn có cho phép tải xuống nhiều tệp không.",
++  "If a ZIP file did not arrive, download it again:": "Nếu có tệp ZIP chưa tải về, hãy tải lại:",
    "Export date (YYYYMMDD)": "Ngày xuất (YYYYMMDD)",
    "Export time (HHMM)": "Giờ xuất (HHMM)",
    "Insert variable": "Chèn biến",
@@ -725,14 +857,16 @@ index 836cf5f..c1f807a 100644
 +  "This photo is too large for LightCraft to export.": "Ảnh này quá lớn để LightCraft có thể xuất."
  }
 diff --git a/crates/ui-egui/locales/zh-hans.json b/crates/ui-egui/locales/zh-hans.json
-index 777c9dc..905109a 100644
+index 777c9dc..e60f42e 100644
 --- a/crates/ui-egui/locales/zh-hans.json
 +++ b/crates/ui-egui/locales/zh-hans.json
-@@ -2528,10 +2528,12 @@
+@@ -2528,10 +2528,14 @@
    "Right-click ▸ Locate Missing File… to find it again.": "右键单击 → 定位缺失的文件…，即可重新找到它。",
    "Right-click ▸ Reload from Disk to try again.": "右键单击 → 从磁盘重新读取，即可重试。",
    "Album name (empty outside an album view)": "相册名称（在相册视图外为空）",
 +  "Several photos download as one ZIP file.": "多张照片会以一个 ZIP 文件下载。",
++  "ZIP files: {count} ({names}). Your browser may ask to allow several downloads.": "ZIP 文件：{count} 个（{names}）。浏览器可能会询问是否允许下载多个文件。",
++  "If a ZIP file did not arrive, download it again:": "如果有 ZIP 文件未下载成功，请重新下载：",
    "Export date (YYYYMMDD)": "导出日期 (YYYYMMDD)",
    "Export time (HHMM)": "导出时间 (HHMM)",
    "Insert variable": "插入变量",
@@ -743,14 +877,16 @@ index 777c9dc..905109a 100644
 +  "This photo is too large for LightCraft to export.": "这张照片过大，LightCraft 无法导出。"
  }
 diff --git a/crates/ui-egui/locales/zh-hant.json b/crates/ui-egui/locales/zh-hant.json
-index 07604b8..cb72dd6 100644
+index 07604b8..0c8fe3b 100644
 --- a/crates/ui-egui/locales/zh-hant.json
 +++ b/crates/ui-egui/locales/zh-hant.json
-@@ -2529,10 +2529,12 @@
+@@ -2529,10 +2529,14 @@
    "Right-click ▸ Locate Missing File… to find it again.": "按右鍵 → 尋找遺失的檔案…，即可重新找到它。",
    "Right-click ▸ Reload from Disk to try again.": "按右鍵 → 從磁碟重新載入，即可重試。",
    "Album name (empty outside an album view)": "相簿名稱（在相簿檢視外為空）",
 +  "Several photos download as one ZIP file.": "多張照片會以一個 ZIP 檔案下載。",
++  "ZIP files: {count} ({names}). Your browser may ask to allow several downloads.": "ZIP 檔案：{count} 個（{names}）。瀏覽器可能會詢問是否允許下載多個檔案。",
++  "If a ZIP file did not arrive, download it again:": "如果有 ZIP 檔案未下載成功，請重新下載：",
    "Export date (YYYYMMDD)": "匯出日期 (YYYYMMDD)",
    "Export time (HHMM)": "匯出時間 (HHMM)",
    "Insert variable": "插入變數",
@@ -761,19 +897,20 @@ index 07604b8..cb72dd6 100644
 +  "This photo is too large for LightCraft to export.": "這張照片過大，LightCraft 無法匯出。"
  }
 diff --git a/crates/ui-egui/src/app.rs b/crates/ui-egui/src/app.rs
-index 7a97e31..492c193 100644
+index 7a97e31..50cf0b9 100644
 --- a/crates/ui-egui/src/app.rs
 +++ b/crates/ui-egui/src/app.rs
-@@ -198,6 +198,7 @@ impl LightcraftApp {
+@@ -198,6 +198,8 @@ impl LightcraftApp {
              export: None,
              tasks: Default::default(),
              last_export_result: None,
++            export_zips: Vec::new(),
 +            dialog_error: None,
              slideshow_export_reported: true,
              hover_preview: None,
              window_is_fullscreen: false,
 diff --git a/crates/ui-egui/src/control.rs b/crates/ui-egui/src/control.rs
-index b5c6bda..47f5301 100644
+index b5c6bda..b6ec2b3 100644
 --- a/crates/ui-egui/src/control.rs
 +++ b/crates/ui-egui/src/control.rs
 @@ -649,7 +649,7 @@ pub struct PreparedDirectExport {
@@ -807,17 +944,18 @@ index b5c6bda..47f5301 100644
          return Err(NO_EXPORT_FOLDER.into());
      }
      let to = Destination { dir: dir.clone(), exact };
-@@ -798,12 +803,20 @@ pub fn run_prepared_direct_export(
+@@ -798,20 +803,32 @@ pub fn run_prepared_direct_export(
      }
  
      let single = prepared.items.len() == 1;
 -    let w = app.services.write.as_mut().ok_or("no writer")?;
+-    let files = run_batch(
 +    let mut download = app.services.export_download.as_ref().map(|start| start());
 +    let mut w = app.services.write.as_mut();
 +    if download.is_none() && w.is_none() {
 +        return Err("no writer".into());
 +    }
-     let files = run_batch(
++    let mut files = run_batch(
          prepared.items,
          &prepared.opts,
          &prepared.to,
@@ -830,17 +968,19 @@ index b5c6bda..47f5301 100644
          lightcraft_engine::export::Disk::native(),
          single,
          &mut |_, _| true,
-@@ -812,6 +825,9 @@ pub fn run_prepared_direct_export(
+     )?;
++    let done = download.map(|d| d.finish()).unwrap_or_default();
++    crate::export_task::mark_lost(&mut files, done.lost);
+     if let Some(err) = all_failed(&files) {
          return Err(err);
      }
      let mut out = json!({"files": files});
-+    if let Some(zip) = download.map(|d| d.finish()).transpose()?.flatten() {
-+        out["zip"] = json!(zip);
-+    }
++    let mut said = crate::export_task::export_summary(&files, None, files.len(), false);
++    crate::export_task::report_zips(app, done.zips, &mut said, &mut out);
      if let Some(photos) = prepared.after.finish(&app.session, &files) {
          out["applePhotos"] = photos;
      }
-@@ -844,7 +860,7 @@ pub fn export_active(app: &mut LightcraftApp, p: &Value) -> Result<Value, String
+@@ -844,7 +861,7 @@ pub fn export_active(app: &mut LightcraftApp, p: &Value) -> Result<Value, String
      }
      use lightcraft_engine::export::{Destination, ExportOptions, prepare_batch_tolerant_with_held};
      let p = &app.session.export_params(p)?;
@@ -849,7 +989,7 @@ index b5c6bda..47f5301 100644
      let ids: Vec<_> = match p.get("ids").filter(|v| !v.is_null()) {
          Some(v) => v
              .as_array()
-@@ -865,7 +881,12 @@ pub fn export_active(app: &mut LightcraftApp, p: &Value) -> Result<Value, String
+@@ -865,7 +882,12 @@ pub fn export_active(app: &mut LightcraftApp, p: &Value) -> Result<Value, String
          return Err("no photo selected".into());
      }
      let exact = p.get("path").and_then(Value::as_str).filter(|s| !s.trim().is_empty()).map(str::to_string);
@@ -862,7 +1002,7 @@ index b5c6bda..47f5301 100644
          Some(d) => d.trim().to_string(),
          None => {
              let last_dir =
-@@ -874,7 +895,7 @@ pub fn export_active(app: &mut LightcraftApp, p: &Value) -> Result<Value, String
+@@ -874,7 +896,7 @@ pub fn export_active(app: &mut LightcraftApp, p: &Value) -> Result<Value, String
          }
      };
      let own_folders = opts.destination_mode == lightcraft_engine::export::DestinationMode::SameAsOriginal;
@@ -872,7 +1012,7 @@ index b5c6bda..47f5301 100644
      }
      let to = Destination { dir: dir.clone(), exact };
 diff --git a/crates/ui-egui/src/dialogs.rs b/crates/ui-egui/src/dialogs.rs
-index 6a6a016..e20fe71 100644
+index 6a6a016..ca259f3 100644
 --- a/crates/ui-egui/src/dialogs.rs
 +++ b/crates/ui-egui/src/dialogs.rs
 @@ -564,6 +564,10 @@ fn shell(app: &mut LightcraftApp, host: &mut egui::Ui, blocked: bool) {
@@ -925,7 +1065,7 @@ index 6a6a016..e20fe71 100644
  /// What a pass made of the open dialog: what its body asked for, the window it drew, and what the
  /// framework and the footer reported.
  struct Closing<'a> {
-@@ -768,8 +795,12 @@ fn settle_dialog(app: &mut LightcraftApp, ctx: &egui::Context, mut dlg: Dialog,
+@@ -768,8 +795,15 @@ fn settle_dialog(app: &mut LightcraftApp, ctx: &egui::Context, mut dlg: Dialog,
          }
      }
      if confirm {
@@ -934,11 +1074,30 @@ index 6a6a016..e20fe71 100644
      }
 +    if close {
 +        app.dialog_error = None;
++        if matches!(dlg, Dialog::ExportedZips { .. }) {
++            app.export_zips.clear(); // the browser may let go of them
++        }
 +    }
      // a dialog opened from inside this one (a button in Settings that shows a licence) takes its place
      if app.ui.dialog.as_ref().is_some_and(|now| *now != *at_start) {
          return;
-@@ -1094,7 +1125,13 @@ fn confirmed(app: &mut LightcraftApp, ctx: &egui::Context, dlg: &mut Dialog) ->
+@@ -871,6 +905,7 @@ fn dialog_title(app: &LightcraftApp, dlg: &Dialog) -> String {
+         Dialog::Print => "Print",
+         Dialog::Merge { opts } => opts.title(),
+         Dialog::MergeResult { .. } => "Photo Merge Result",
++        Dialog::ExportedZips { .. } => "Export",
+         Dialog::Settings { .. } => "Settings",
+         Dialog::ConfirmDelete { .. } => "Delete Photos",
+         Dialog::EmptyRecentlyDeleted { .. } => "Empty Recently Deleted",
+@@ -1021,6 +1056,7 @@ fn fixed_ok_label(app: &LightcraftApp, dlg: &Dialog, informational: bool) -> &'s
+         | Dialog::ManageEffects { .. }
+         | Dialog::ViewOptions
+         | Dialog::MergeResult { .. }
++        | Dialog::ExportedZips { .. }
+         | Dialog::LightroomResult { .. }
+         | Dialog::DenoiseModel { .. }
+         | Dialog::FaceModel { .. } => "Close",
+@@ -1094,7 +1130,13 @@ fn confirmed(app: &mut LightcraftApp, ctx: &egui::Context, dlg: &mut Dialog) ->
                      | Dialog::LensDatabase { .. }
              ) =>
          {
@@ -953,8 +1112,50 @@ index 6a6a016..e20fe71 100644
          }
          // the SAM 3 dialog stays open to show the download (or why it can't start)
          Err(e) if matches!(dlg, Dialog::SamModel { .. }) => {
+@@ -1423,6 +1465,21 @@ fn lightroom_result_body(ui: &mut egui::Ui, dlg: &mut Dialog) {
+     }
+ }
+ 
++/// The ZIP files of an export that made several, each to be downloaded again: a browser may hold back all but the first.
++fn exported_zips_body(app: &mut LightcraftApp, ui: &mut egui::Ui, summary: &str) {
++    ui.add(egui::Label::new(summary).wrap());
++    ui.label(crate::i18n::tr("If a ZIP file did not arrive, download it again:"));
++    let mut failed = None;
++    for (i, zip) in app.export_zips.iter_mut().enumerate() {
++        if dialog_button(ui, &format!("button:exportZip:{i}"), &zip.name) {
++            failed = (zip.again)().err();
++        }
++    }
++    if let Some(why) = failed {
++        app.toast_error(ui.ctx(), why);
++    }
++}
++
+ /// The browser can confirm or reject a copy asynchronously and can offer the same paths as a file.
+ fn kept_path_buttons(
+     app: &mut LightcraftApp,
+@@ -2365,6 +2422,7 @@ fn dialog_content(app: &mut LightcraftApp, ui: &mut egui::Ui, t: &Tokens, body_m
+         Dialog::Export { .. } => export_body(app, ui, t, dlg),
+         Dialog::Merge { opts } => crate::merge::body(app, ui, opts),
+         Dialog::MergeResult { summary, omitted } => crate::merge::result_body(ui, summary, omitted),
++        Dialog::ExportedZips { summary } => exported_zips_body(app, ui, summary),
+         Dialog::Import { opts } => crate::import::body(app, ui, opts),
+         // (Settings is never taller than `body_max`, so the scroll area round it never
+         // scrolls: its tab bar stays put and its pages scroll by themselves)
+diff --git a/crates/ui-egui/src/dialogs/confirm.rs b/crates/ui-egui/src/dialogs/confirm.rs
+index 75e43ff..693b715 100644
+--- a/crates/ui-egui/src/dialogs/confirm.rs
++++ b/crates/ui-egui/src/dialogs/confirm.rs
+@@ -290,6 +290,7 @@ pub fn confirm_dialog(app: &mut LightcraftApp, dlg: &Dialog) -> Result<serde_jso
+         | Dialog::Settings { .. }
+         | Dialog::ManageEffects { .. }
+         | Dialog::ViewOptions
++        | Dialog::ExportedZips { .. }
+         | Dialog::MergeResult { .. } => Ok(serde_json::Value::Null),
+     }
+ }
 diff --git a/crates/ui-egui/src/dialogs/export/core.rs b/crates/ui-egui/src/dialogs/export/core.rs
-index d8e0651..8b2bece 100644
+index d8e0651..bf17156 100644
 --- a/crates/ui-egui/src/dialogs/export/core.rs
 +++ b/crates/ui-egui/src/dialogs/export/core.rs
 @@ -583,7 +583,10 @@ fn export_destination_rows(app: &mut LightcraftApp, ui: &mut egui::Ui, t: &Token
@@ -1038,7 +1239,7 @@ index d8e0651..8b2bece 100644
          h.settle(T);
          ask(&mut h, "engine.execute", json!({"command": "dialog.export", "params": {}}));
          if let Some(Dialog::Export { full_size, resize, dir, .. }) = &mut h.app.ui.dialog {
-@@ -928,6 +955,90 @@ mod sdk_export_tests {
+@@ -928,6 +955,159 @@ mod sdk_export_tests {
          h.settle(T);
      }
  
@@ -1054,9 +1255,78 @@ index d8e0651..8b2bece 100644
 +            self.0.push(path.into());
 +            Ok(())
 +        }
-+        fn finish(self: Box<Self>) -> Result<Option<String>, String> {
++        fn finish(self: Box<Self>) -> crate::Downloaded {
 +            self.1.borrow_mut().push(self.0);
-+            Ok(Some("LightCraft Export.zip".into()))
++            crate::Downloaded { zips: vec![zip("LightCraft Export.zip", &self.1)], lost: Vec::new() }
++        }
++    }
++    /// A ZIP file that adds its name to `again` when it is downloaded once more.
++    fn zip(name: &str, again: &Downloads) -> crate::DownloadedZip {
++        let (called, again) = (name.to_string(), again.clone());
++        crate::DownloadedZip {
++            name: name.into(),
++            again: Box::new(move || {
++                again.borrow_mut().push(vec![called.clone()]);
++                Ok(())
++            }),
++        }
++    }
++
++    /// Takes four files into two ZIP files, or (`refused`) loses the first two on the way.
++    struct TwoZips(Vec<String>, Downloads, bool);
++    impl crate::ExportDownload for TwoZips {
++        fn add(&mut self, path: &str, _: &[u8]) -> Result<(), String> {
++            self.0.push(path.into());
++            Ok(())
++        }
++        fn finish(self: Box<Self>) -> crate::Downloaded {
++            if self.2 {
++                let lost = self.0.iter().take(2).map(|path| (path.clone(), "no room".to_string())).collect();
++                return crate::Downloaded { zips: vec![zip("LightCraft Export.zip", &self.1)], lost };
++            }
++            crate::Downloaded { zips: vec![zip("LightCraft Export.zip", &self.1), zip("LightCraft Export 2.zip", &self.1)], lost: Vec::new() }
++        }
++    }
++
++    #[test]
++    fn export_says_what_the_browser_got_and_offers_each_of_several_zips_again() {
++        for background in [true, false] {
++            let (mut h, _) = fixture();
++            h.app.ui.dialog = None;
++            let (again, refused) = (Downloads::default(), std::rc::Rc::new(std::cell::Cell::new(false)));
++            let (to, refuse) = (again.clone(), refused.clone());
++            h.app.services = Services {
++                export_download: Some(Box::new(move || Box::new(TwoZips(Vec::new(), to.clone(), refuse.get())))),
++                prepare_original: Some(Box::new(|_, _| crate::OriginalReady::Ready)),
++                write: Some(Box::new(|path, _| panic!("{path} left on its own"))),
++                ..Default::default()
++            };
++            let ids: Vec<_> = h.app.session.visible_cloned().iter().take(4).map(|id| id.0).collect();
++            let mut export = |h: &mut Headless| {
++                let r = h.app.run("app.export", json!({"ids": ids, "format": "png", "longEdge": 64, "background": background})).unwrap();
++                assert!(h.step_until(T, |h| h.app.export.is_none()));
++                if background { h.app.last_export_result.clone().unwrap() } else { r }
++            };
++            let result = export(&mut h);
++            assert_eq!(result["zips"], json!(["LightCraft Export.zip", "LightCraft Export 2.zip"]));
++            let Some(Dialog::ExportedZips { summary }) = &h.app.ui.dialog else { panic!("several ZIP files are listed") };
++            assert!(summary.starts_with("Exported 4 of 4 photos") && summary.contains("ZIP files: 2 (") && summary.contains("allow"), "{summary}");
++            h.settle(T);
++            click(&mut h, "button:exportZip:1");
++            assert_eq!(*again.borrow(), [["LightCraft Export 2.zip"]]);
++            click(&mut h, "button:dialogOk");
++            assert!(h.app.ui.dialog.is_none() && h.app.export_zips.is_empty(), "closing lets go of them");
++
++            // files taken and then lost on the way are not exported ones, and the last result is this export's
++            refused.set(true);
++            let result = export(&mut h);
++            let files = result["files"].as_array().unwrap();
++            assert_eq!(files.iter().filter(|f| f["error"] == "no room" && f.get("path").is_none()).count(), 2, "{result}");
++            assert!(h.app.ui.dialog.is_none());
++            if background {
++                let said = h.app.ui.toast.as_ref().unwrap().0.clone();
++                assert!(said.starts_with("Exported 2 of 4 photos") && said.contains("2 failed (") && said.contains("no room"), "{said}");
++            }
 +        }
 +    }
 +
@@ -1129,7 +1399,7 @@ index d8e0651..8b2bece 100644
      #[test]
      fn sdk_export_engine_refusal_keeps_empty_destination_and_writes_nothing() {
          let (mut h, writes) = fixture();
-@@ -936,10 +1047,15 @@ mod sdk_export_tests {
+@@ -936,10 +1116,15 @@ mod sdk_export_tests {
          assert!(dir.is_empty(), "clear must actually remove the destination before checking engine refusal");
          click(&mut h, "button:dialogOk");
          assert!(h.app.ui.dialog.is_some(), "missing destination remains correctable");
@@ -1158,8 +1428,19 @@ index b8278a7..b2c80d9 100644
              assert_eq!(r.draft(), &draft, "refusal keeps every correctable draft field");
              assert_eq!(r.params(), params, "real serialization remains unchanged after refusal");
              assert_eq!(r.unchanged_document(), before);
+diff --git a/crates/ui-egui/src/dialogs/frame.rs b/crates/ui-egui/src/dialogs/frame.rs
+index a4d7e03..124bc5f 100644
+--- a/crates/ui-egui/src/dialogs/frame.rs
++++ b/crates/ui-egui/src/dialogs/frame.rs
+@@ -216,5 +216,6 @@ pub(super) fn only_shows(dlg: &Dialog) -> bool {
+             | Dialog::ManageEffects { .. }
+             | Dialog::ViewOptions
+             | Dialog::MergeResult { .. }
++            | Dialog::ExportedZips { .. }
+     ) || matches!(dlg, Dialog::SynchronizeFolder { counts: Some(c), .. } if c.up_to_date())
+ }
 diff --git a/crates/ui-egui/src/export_task.rs b/crates/ui-egui/src/export_task.rs
-index 105bf1d..64dbcad 100644
+index 105bf1d..ac5bbbd 100644
 --- a/crates/ui-egui/src/export_task.rs
 +++ b/crates/ui-egui/src/export_task.rs
 @@ -17,8 +17,16 @@ use serde_json::{Value, json};
@@ -1205,7 +1486,7 @@ index 105bf1d..64dbcad 100644
      /// `{total, done, current}` for `ui.inspect`.
      pub fn status(&self) -> Value {
          let (done, current) = self.progress.lock().map(|g| g.clone()).unwrap_or_default();
-@@ -135,7 +155,8 @@ pub fn start_stepped(
+@@ -135,9 +155,11 @@ pub fn start_stepped(
      if app.export.is_some() {
          return Err("an export is already running".into());
      }
@@ -1214,8 +1495,11 @@ index 105bf1d..64dbcad 100644
 +    if download.is_none() && app.services.write.is_none() {
          return Err("no writer".into());
      }
++    app.export_zips.clear();
      let total = items.len();
-@@ -150,7 +171,7 @@ pub fn start_stepped(
+     let first_name = items.first().map(|i| i.file_name.clone()).unwrap_or_default();
+     let progress = Arc::new(Mutex::new((0, first_name.clone())));
+@@ -150,7 +172,7 @@ pub fn start_stepped(
          total,
          progress,
          cancel,
@@ -1224,15 +1508,69 @@ index 105bf1d..64dbcad 100644
          guard,
          warning,
      });
-@@ -358,6 +379,7 @@ fn finish_export(
+@@ -352,12 +374,61 @@ pub(crate) fn export_summary(files: &[Value], photos: Option<&Value>, total: usi
+     m
+ }
+ 
++/// Files the browser did not get count as failed, though they were exported.
++pub(crate) fn mark_lost(files: &mut [Value], lost: Vec<(String, String)>) {
++    let lost: std::collections::HashMap<String, String> = lost.into_iter().collect();
++    if lost.is_empty() {
++        return;
++    }
++    for file in files {
++        let Some(path) = file["path"].as_str().map(str::to_string) else { continue };
++        let sidecars = file["sidecars"].as_array().into_iter().flatten().filter_map(Value::as_str);
++        if let Some(why) = std::iter::once(path.as_str()).chain(sidecars).find_map(|name| lost.get(name)) {
++            *file = json!({"file": path, "error": why});
++        }
++    }
++}
++
++/// What the result says of the ZIP files. A browser may hold back a second download until the user allows it, and
++/// tells the page nothing.
++fn zips_note(names: &[&str]) -> String {
++    match names {
++        [] => String::new(),
++        [name] => format!(" · {name}"),
++        _ => {
++            let (count, names) = (names.len(), names.join(", "));
++            let note = crate::i18n::tr_format!(
++                "ZIP files: {count} ({names}). Your browser may ask to allow several downloads.",
++                count = count,
++                names = names
++            );
++            format!(" · {note}")
++        }
++    }
++}
++
++/// Adds the ZIP files to what an export says (`said`) and to its `result`. Several stay listed in a dialog, each to be
++/// downloaded again.
++pub(crate) fn report_zips(app: &mut LightcraftApp, zips: Vec<crate::DownloadedZip>, said: &mut String, result: &mut Value) {
++    let names: Vec<&str> = zips.iter().map(|zip| zip.name.as_str()).collect();
++    if names.is_empty() {
++        return;
++    }
++    *said += &zips_note(&names);
++    result["zips"] = json!(names);
++    if zips.len() > 1 && app.ui.dialog.is_none() {
++        app.ui.dialog = Some(crate::state::Dialog::ExportedZips { summary: said.clone() });
++        app.export_zips = zips;
++    }
++}
++
+ fn finish_export(
+     app: &mut LightcraftApp,
+     ctx: &egui::Context,
      r: Result<(Vec<Value>, Option<Value>, bool), String>,
      total: usize,
      warning: Option<String>,
-+    zip: Option<String>,
++    zips: Vec<crate::DownloadedZip>,
  ) {
      let cancelled = matches!(&r, Ok((_, _, true)));
      // Failures, Photos refusals or subfolder warnings stay on screen longer so the user can read
-@@ -365,6 +387,7 @@ fn finish_export(
+@@ -365,6 +436,7 @@ fn finish_export(
      let has_failures = matches!(&r, Ok((files, _, _)) if files.iter().any(|f| f.get("error").is_some()));
      let photos_failed = matches!(&r, Ok((_, Some(p), _)) if p.get("error").is_some());
      let warned = r.is_ok() && warning.is_some();
@@ -1240,19 +1578,20 @@ index 105bf1d..64dbcad 100644
      let msg = match r {
          Ok((files, photos, _)) => {
              let mut m = export_summary(&files, photos.as_ref(), total, cancelled);
-@@ -374,15 +397,21 @@ fn finish_export(
+@@ -374,15 +446,21 @@ fn finish_export(
                  m += crate::i18n::tr(w);
                  last["warning"] = json!(w);
              }
-+            if let Some(zip) = &zip {
-+                m += " · ";
-+                m += zip;
-+                last["zip"] = json!(zip);
-+            }
++            report_zips(app, zips, &mut m, &mut last);
              app.last_export_result = Some(last);
              m
          }
-         Err(e) => e,
+-        Err(e) => e,
++        Err(e) => {
++            // (not the export before it)
++            app.last_export_result = Some(json!({"files": [], "cancelled": false, "error": e}));
++            e
++        }
      };
 -    if has_failures || photos_failed || warned {
 +    if failed || has_failures || photos_failed || warned {
@@ -1264,22 +1603,22 @@ index 105bf1d..64dbcad 100644
      }
  }
  
-@@ -396,8 +425,13 @@ fn set_progress(task: &ExportTask, done: usize, detail: &str) {
+@@ -395,9 +473,12 @@ fn set_progress(task: &ExportTask, done: usize, detail: &str) {
+ }
  
  fn finish_stepped(app: &mut LightcraftApp, ctx: &egui::Context, stepped: SteppedExport, total: usize, warning: Option<String>, cancelled: bool) {
-     let files = stepped.stepper.finish();
+-    let files = stepped.stepper.finish();
++    let mut files = stepped.stepper.finish();
 +    // a cancelled export still hands over the photos it finished
-+    let zip = match stepped.download.map(|d| d.finish()).transpose() {
-+        Ok(zip) => zip.flatten(),
-+        Err(e) => return finish_export(app, ctx, Err(e), total, warning, None),
-+    };
++    let done = stepped.download.map(|d| d.finish()).unwrap_or_default();
++    mark_lost(&mut files, done.lost);
      let photos = stepped.after.run(&files, cancelled);
 -    finish_export(app, ctx, Ok((files, photos, cancelled)), total, warning);
-+    finish_export(app, ctx, Ok((files, photos, cancelled)), total, warning, zip);
++    finish_export(app, ctx, Ok((files, photos, cancelled)), total, warning, done.zips);
  }
  
  fn poll_stepped(app: &mut LightcraftApp, ctx: &egui::Context, mut task: ExportTask, mut stepped: Box<SteppedExport>) {
-@@ -449,7 +483,13 @@ fn poll_stepped(app: &mut LightcraftApp, ctx: &egui::Context, mut task: ExportTa
+@@ -449,7 +530,13 @@ fn poll_stepped(app: &mut LightcraftApp, ctx: &egui::Context, mut task: ExportTa
  
      // Step 2: yield one paint frame before running this photo so the activity row updates and a
      // Cancel click is observed before the synchronous render begins.
@@ -1294,7 +1633,7 @@ index 105bf1d..64dbcad 100644
          set_progress(&task, done, &name);
          stepped.painted_for = Some(done);
          task.kind = TaskKind::Stepped(stepped);
-@@ -459,9 +499,11 @@ fn poll_stepped(app: &mut LightcraftApp, ctx: &egui::Context, mut task: ExportTa
+@@ -459,9 +546,11 @@ fn poll_stepped(app: &mut LightcraftApp, ctx: &egui::Context, mut task: ExportTa
      }
  
      // Step 3: export this one photo, then immediately release its original & cached source.
@@ -1309,24 +1648,51 @@ index 105bf1d..64dbcad 100644
      };
      if let (Some(path), Some(release)) = (orig_path.as_deref(), app.services.release_original.as_mut()) {
          release(path);
-@@ -473,7 +515,7 @@ fn poll_stepped(app: &mut LightcraftApp, ctx: &egui::Context, mut task: ExportTa
+@@ -473,7 +562,7 @@ fn poll_stepped(app: &mut LightcraftApp, ctx: &egui::Context, mut task: ExportTa
      stepped.painted_for = None;
  
      match step_res {
 -        Err(e) => finish_export(app, ctx, Err(e), total, task.warning),
-+        Err(e) => finish_export(app, ctx, Err(e), total, task.warning, None),
++        Err(e) => finish_export(app, ctx, Err(e), total, task.warning, Vec::new()),
          Ok(_) if stepped.stepper.is_done() => finish_stepped(app, ctx, *stepped, total, task.warning, false),
          Ok(_) => {
              let next_done = stepped.stepper.done();
-@@ -491,7 +533,7 @@ pub fn poll(app: &mut LightcraftApp, ctx: &egui::Context) {
+@@ -491,7 +580,7 @@ pub fn poll(app: &mut LightcraftApp, ctx: &egui::Context) {
      let Some(mut task) = app.export.take() else { return };
      match task.kind {
          TaskKind::Worker { rx } => match rx.try_recv() {
 -            Ok(r) => finish_export(app, ctx, r, task.total, task.warning),
-+            Ok(r) => finish_export(app, ctx, r, task.total, task.warning, None),
++            Ok(r) => finish_export(app, ctx, r, task.total, task.warning, Vec::new()),
              Err(std::sync::mpsc::TryRecvError::Empty) => {
                  let (done, current) = task.progress.lock().map(|g| g.clone()).unwrap_or_default();
                  task.guard.progress(done as u64, task.total as u64);
+@@ -500,7 +589,7 @@ pub fn poll(app: &mut LightcraftApp, ctx: &egui::Context) {
+                 app.export = Some(task);
+             }
+             Err(std::sync::mpsc::TryRecvError::Disconnected) => {
+-                app.toast(ctx, crate::i18n::tr("Export stopped unexpectedly"));
++                finish_export(app, ctx, Err(crate::i18n::tr("Export stopped unexpectedly").to_string()), task.total, None, Vec::new());
+             }
+         },
+         TaskKind::Stepped(stepped) => {
+@@ -519,6 +608,17 @@ mod contact_sheet_tests {
+     use crate::state::Dialog;
+     use std::time::{Duration, Instant};
+ 
++    #[test]
++    fn a_failed_export_is_the_last_one() {
++        let mut app = LightcraftApp::new(lightcraft_engine::Session::with_demo(), Default::default());
++        let ctx = egui::Context::default();
++        finish_export(&mut app, &ctx, Ok((vec![json!({"path": "a.jpg"})], None, false)), 1, None, Vec::new());
++        assert_eq!(app.last_export_result.as_ref().unwrap()["files"][0]["path"], "a.jpg");
++        finish_export(&mut app, &ctx, Err("no room".into()), 1, None, Vec::new());
++        let last = app.last_export_result.as_ref().unwrap();
++        assert!(last["error"] == "no room" && last["files"] == json!([]), "{last}");
++    }
++
+     #[test]
+     fn contact_sheet_menu_dialog_picker_and_background_export() {
+         let asked = Arc::new(Mutex::new(Vec::<PickRequest>::new()));
 diff --git a/crates/ui-egui/src/i18n.rs b/crates/ui-egui/src/i18n.rs
 index f331580..a402547 100644
 --- a/crates/ui-egui/src/i18n.rs
@@ -1354,7 +1720,7 @@ index f331580..a402547 100644
      err.to_string()
  }
 diff --git a/crates/ui-egui/src/lib.rs b/crates/ui-egui/src/lib.rs
-index accbcf9..22cb1e1 100644
+index accbcf9..cc31c00 100644
 --- a/crates/ui-egui/src/lib.rs
 +++ b/crates/ui-egui/src/lib.rs
 @@ -108,9 +108,9 @@ pub use clock::{monotonic_ms, now_ms};
@@ -1364,16 +1730,18 @@ index accbcf9..22cb1e1 100644
 -    CheckEditorFn, EvictOriginalsFn, HeldOriginalsFn, HostAction, OpenAllWithFn, OpenUrlFn, OpenWithFn, OriginalReady, PickFiles, PickFolder,
 -    PngEncode, PrepareOriginalFn, ReleaseOriginalFn, RevealFn, RevealManyFn, Revealed, SaveFile, ScreenProfileFn, Services, SharedWrite,
 -    SystemReduceMotionFn, SystemThemeFn, WriteFn,
-+    CheckEditorFn, EvictOriginalsFn, ExportDownload, ExportDownloadFn, HeldOriginalsFn, HostAction, OpenAllWithFn, OpenUrlFn, OpenWithFn,
++    CheckEditorFn, DownloadAgain, Downloaded, DownloadedZip, EvictOriginalsFn, ExportDownload, ExportDownloadFn, HeldOriginalsFn, HostAction, OpenAllWithFn, OpenUrlFn, OpenWithFn,
 +    OriginalReady, PickFiles, PickFolder, PngEncode, PrepareOriginalFn, ReleaseOriginalFn, RevealFn, RevealManyFn, Revealed, SaveFile,
 +    ScreenProfileFn, Services, SharedWrite, SystemReduceMotionFn, SystemThemeFn, WriteFn,
  };
  use state::{GestureFrame, InjectedPress};
  
-@@ -400,6 +400,9 @@ pub struct LightcraftApp {
+@@ -400,6 +400,11 @@ pub struct LightcraftApp {
      pub tasks: tasks::Tasks,
      /// The files of the last finished background export (`ui.inspect` → `export.last`).
      pub last_export_result: Option<Value>,
++    /// The ZIP files of the last export when the browser got several, to download again from the dialog that lists them.
++    pub export_zips: Vec<DownloadedZip>,
 +    /// Why the open dialog refused its confirm button, and the settings it refused: shown in the dialog until the
 +    /// settings change or it closes (a toast would lie under a tall dialog).
 +    pub dialog_error: Option<(crate::state::Dialog, String)>,
@@ -1394,10 +1762,10 @@ index da53c75..9939e80 100644
          return;
      }
 diff --git a/crates/ui-egui/src/services.rs b/crates/ui-egui/src/services.rs
-index 71bb792..a6d3fbe 100644
+index 71bb792..b576801 100644
 --- a/crates/ui-egui/src/services.rs
 +++ b/crates/ui-egui/src/services.rs
-@@ -10,6 +10,17 @@ pub type SaveFile = Box<dyn FnMut(&str) -> Option<String>>;
+@@ -10,6 +10,35 @@ pub type SaveFile = Box<dyn FnMut(&str) -> Option<String>>;
  
  pub type WriteFn = Box<dyn FnMut(&str, &[u8]) -> Result<(), String>>;
  
@@ -1405,8 +1773,26 @@ index 71bb792..a6d3fbe 100644
 +pub trait ExportDownload {
 +    /// Take one finished file. `path` is its name, with the subfolder in front when there is one.
 +    fn add(&mut self, path: &str, bytes: &[u8]) -> Result<(), String>;
-+    /// Hand over everything taken so far. Returns the name of the ZIP file when the files left as one.
-+    fn finish(self: Box<Self>) -> Result<Option<String>, String>;
++    /// Hand over everything taken so far.
++    fn finish(self: Box<Self>) -> Downloaded;
++}
++
++/// Offers a download again.
++pub type DownloadAgain = Box<dyn FnMut() -> Result<(), String>>;
++
++/// A ZIP file handed to the browser. The browser keeps its bytes for as long as this lives.
++pub struct DownloadedZip {
++    pub name: String,
++    pub again: DownloadAgain,
++}
++
++/// What became of the files an [`ExportDownload`] took.
++#[derive(Default)]
++pub struct Downloaded {
++    /// The ZIP files (none when the only file left as it is).
++    pub zips: Vec<DownloadedZip>,
++    /// The files that could not be handed over (the paths [`ExportDownload::add`] got), and why.
++    pub lost: Vec<(String, String)>,
 +}
 +
 +/// Starts the download of one export ([`Services::export_download`]).
@@ -1415,7 +1801,7 @@ index 71bb792..a6d3fbe 100644
  /// A writer other threads can use (background export).
  pub type SharedWrite = std::sync::Arc<dyn Fn(&str, &[u8]) -> Result<(), String> + Send + Sync>;
  
-@@ -157,6 +168,9 @@ pub struct Services {
+@@ -157,6 +186,9 @@ pub struct Services {
      pub write_new: Option<WriteFn>,
      /// Thread-safe writer: with it, UI-started exports run in the background (desktop only).
      pub write_shared: Option<SharedWrite>,
@@ -1425,3 +1811,18 @@ index 71bb792..a6d3fbe 100644
      /// Prepare one original at a time before each photo in a stepped export (web only).
      pub prepare_original: Option<PrepareOriginalFn>,
      /// Release one original from memory after each photo in a stepped export (web only).
+diff --git a/crates/ui-egui/src/state/dialog.rs b/crates/ui-egui/src/state/dialog.rs
+index 5597074..5b7ab1e 100644
+--- a/crates/ui-egui/src/state/dialog.rs
++++ b/crates/ui-egui/src/state/dialog.rs
+@@ -54,6 +54,10 @@ pub enum Dialog {
+         summary: String,
+         omitted: Vec<String>,
+     },
++    /// An export the browser got as several ZIP files ([`crate::LightcraftApp::export_zips`]): what it said.
++    ExportedZips {
++        summary: String,
++    },
+     /// File ▸ Print…: the Print module. Its state is the session's (`print.*`); the page on show
+     /// and the selected cell are [`UiState::print`].
+     Print,
