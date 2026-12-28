@@ -1144,3 +1144,19 @@ it("gives the 3-app phone feature column room so words like Suggestions stay int
   expect(suggestionsButton.className).toContain("wrap-break-word");
   expect(suggestionsButton.className).not.toContain("[overflow-wrap:anywhere]");
 });
+
+it("shows the app action only while the review navigation is docked", async () => {
+  const { SectionNav } = await import("./store-guide-parts");
+  const view = render(
+    <SectionNav
+      sections={{ interface: true }}
+      action={<button>Get app</button>}
+    />,
+  );
+  const nav = view.getByRole("navigation");
+  for (const top of [380, 64, 100]) {
+    nav.getBoundingClientRect = () => new DOMRect(0, top, 900, 58);
+    fireEvent.scroll(window);
+    expect(Boolean(view.queryByText("Get app"))).toBe(top === 64);
+  }
+});
