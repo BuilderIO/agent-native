@@ -137,8 +137,8 @@
       "t": "O agente repetiu 12 dessas verificações na janela do próprio app e 11 passaram. A válvula e o cabeçote de ferramenta da impressora foram verificações separadas. Em três peças STEP com bordas arredondadas (incluindo uma buzina de motor e um inserto de rolamento), duas perderam as cores das faces ao reabrir. Em uma verificação separada por script em um conjunto de motor com um componente inválido, duas tentativas de corte falharam e ler a cópia STEP salva de volta duas vezes produziu um volume negativo mesmo com o FreeCAD chamando a forma de válida. Em uma base de motor redimensionada, um filete perdeu sua referência de borda; um DXF de suporte manteve seus cinco círculos de furo; e um caminho GRBL cobriu apenas a cavidade e o perfil externo."
     },
     "rev:freecad:method[3][0]": {
-      "h": "8e8ac0425c34",
-      "t": "Um script verificou as superfícies IGES. OBJ, GLB, lofts, varreduras, espessura de superfície, renderização, IA e todos os recursos do SOLIDWORKS Design Standard foram avaliados com base na documentação."
+      "h": "ba8fd126d147",
+      "t": "Um script verificou superfícies IGES. No FreeCAD 26.3.0 em um Mac, executamos uma macro que chamou ImportGui.export para salvar uma caixa vermelha e um cilindro azul como um único arquivo GLB. Conferimos as duas cores de base no arquivo e o abrimos no Pré-Visualização (Preview). OBJ, lofts, varreduras, espessura de superfície, renderização, IA e todos os recursos do SOLIDWORKS Design Standard vêm da documentação."
     },
     "rev:freecad:method[4][0]": {
       "h": "0c1dab06c6d6",
@@ -437,8 +437,8 @@
       "t": "Usamos Intersection no FreeCAD para ver exatamente onde duas peças selecionadas se sobrepunham. Não verificamos colisões automaticamente enquanto as peças se moviam."
     },
     "rev:freecad:note:glb-export": {
-      "h": "93af10c4db22",
-      "t": "Os guias de ambos os formatos listam a exportação GLB. Não verificamos como materiais ou texturas são transferidos."
+      "h": "868025204139",
+      "t": "Nossa caixa vermelha e cilindro azul mantiveram as cores quando abrimos o arquivo GLB do FreeCAD no Pré-Visualização (Preview) em um Mac. Não testamos texturas nem a exportação GLB do SOLIDWORKS."
     },
     "rev:freecad:note:flat-pattern": {
       "h": "9b3ccfcd27d6",
