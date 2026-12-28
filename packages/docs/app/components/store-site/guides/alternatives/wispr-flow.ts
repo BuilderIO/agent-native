@@ -137,7 +137,7 @@ export const wisprFlowAlternatives: AlternativesGuide = {
           "**Offline held, and re-paste works.** With the network cut, the same passage came out word for word the same on Linux. Ctrl+Alt+V pasted the last dictation again, one copy per press.",
         ],
         bad: [
-          '**It got the name wrong every time.** Our synthetic voice says Priya as pree-ya, and Hex wrote variants of "Prior" in every try. Adding Priya Nair to the vocabulary list didn’t help. Hex 3.9.1 also has an optional Sound-alike vocabulary setting that we didn’t test.',
+          '**It got the name wrong every time.** Our synthetic voice says Priya as pree-ya, and Hex wrote variants of "Prior" in every try. Adding Priya Nair to the vocabulary list didn’t help. On our Mac, Hex wrote Rudolfo for Rodolfo three times, even with a sounds-like spelling.',
           "**Hex typed “new paragraph” in our test.** To turn those words into a paragraph break, enable Spoken formatting in Labs.",
           "**On our Mac, Hex automatically downloaded about 733 MB of speech model files the first time we opened it.**",
           '**There is no phone app, and Linux calls itself beta.** Hex is for Mac, Windows and Linux desktop, and its command line calls the Linux version "Linux beta".',
@@ -207,10 +207,10 @@ export const wisprFlowAlternatives: AlternativesGuide = {
         ],
         good: [
           "**It pasted at your cursor offline.** In our Linux test Handy delivered text in a blank document and an unsent draft, and worked the same with the network cut. Its maker describes simple, privacy-focused transcription on your own computer, on Windows, Mac and Linux.",
-          "**You pick the speech model, and it asks first.** Handy offers Whisper models and Parakeet, with GPU acceleration when available. First run asks before downloading a model.",
+          "**The speech model mattered.** On three readings through a virtual microphone on our Mac, Handy made 6 errors in 528 words with Parakeet Unified English and 37 with Whisper Base. Hex made 11 with the same Parakeet model. We didn’t try Wispr Flow on these recordings.",
         ],
         bad: [
-          "**Its punctuation varied and names came out wrong.** The same recording got different punctuation between tries, final full stops were missing every time, and adding Priya Nair to its custom words did not correct the name.",
+          "**On Linux, punctuation varied and Handy misheard Priya.** The same recording got different punctuation between tries, final full stops were missing every time, and adding Priya Nair to its custom words did not correct the name.",
           '**"You know" stayed.** Handy removed "um" in our test, but "you know" stayed and a spoken new-paragraph instruction was typed as words.',
           "**There is no phone app.** Handy is a desktop app for Windows, Mac and Linux. We found no shortcut to paste the last dictation again in Handy 0.10.3 on Linux; its history keeps the last five dictations with copy buttons.",
         ],
