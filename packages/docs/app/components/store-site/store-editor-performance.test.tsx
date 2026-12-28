@@ -78,10 +78,10 @@ it("keeps timed-version notes inside Show all timings without losing them", () =
     expect(details).toContain(version);
   }
   expect(details).toContain(
-    "We timed SolidCraft 0.71.0 on a Mac. Most other checks on this page come from its 0.69.1 documentation.",
+    "We timed SolidCraft 0.71.0 on Windows. Most other checks on this page come from its 0.69.1 documentation.",
   );
   expect(details).toContain(
-    "We timed FreeCAD 26.3.0 on a Mac. Most other checks on this page used 26.3.0 on Linux.",
+    "We timed FreeCAD 26.3.0 on Windows. Most other checks on this page used 26.3.0 on Linux.",
   );
 });
 
@@ -121,10 +121,10 @@ it("keeps timed-version details in the method/how-we-tested blocks of Markdown p
   expect(perfSection).not.toContain("26.3.0");
   const howTested = reviewMd?.split("## How we tested").at(1) ?? "";
   expect(howTested).toContain(
-    "We timed SolidCraft 0.71.0 on a Mac. Most other checks on this page come from its 0.69.1 documentation.",
+    "We timed SolidCraft 0.71.0 on Windows. Most other checks on this page come from its 0.69.1 documentation.",
   );
   expect(howTested).toContain(
-    "We timed FreeCAD 26.3.0 on a Mac. Most other checks on this page used 26.3.0 on Linux.",
+    "We timed FreeCAD 26.3.0 on Windows. Most other checks on this page used 26.3.0 on Linux.",
   );
 
   const comparisonMd = buildAlternativesPages("true").find(
@@ -140,9 +140,9 @@ it("keeps timed-version details in the method/how-we-tested blocks of Markdown p
   expect(beforeRows).not.toContain("0.71.0");
   expect(beforeRows).not.toContain("26.3.0");
   expect(afterRows).toContain(
-    "We timed SolidCraft 0.71.0 on a Mac. Most other checks on this page come from its 0.69.1 documentation.",
+    "We timed SolidCraft 0.71.0 on Windows. Most other checks on this page come from its 0.69.1 documentation.",
   );
   expect(afterRows).toContain(
-    "We timed FreeCAD 26.3.0 on a Mac. Most other checks on this page used 26.3.0 on Linux.",
+    "We timed FreeCAD 26.3.0 on Windows. Most other checks on this page used 26.3.0 on Linux.",
   );
 });

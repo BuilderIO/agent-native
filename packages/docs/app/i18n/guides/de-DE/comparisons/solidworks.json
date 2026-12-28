@@ -417,20 +417,20 @@
       "t": "Erfordert den Premium-Tarif."
     },
     "orig:solidworks:perf.summary": {
-      "h": "ec37b01d6d83",
-      "t": "**Beim ersten Import eines Modells mit 4.000 Teilen war SolidCraft fast dreimal so schnell wie FreeCAD.** SolidCraft hat es auch schneller exportiert. FreeCAD war beim Skalieren des gesamten Modells etwas schneller, ist bei dieser Aufgabe aber einmal abgestürzt.\n\nSOLIDWORKS wird hier nicht gemessen, da es nur unter Windows läuft und die Geschwindigkeiten bei anderen Modellen abweichen können."
+      "h": "d47871d84ad6",
+      "t": "**SolidCraft war unter Windows bei allen drei Aufgaben mit einem Modell aus 4.000 Teilen am schnellsten.** Es hat das Modell früher geöffnet, exportiert und ein Teil verschoben als SOLIDWORKS und FreeCAD. SOLIDWORKS war beim Öffnen und beim Verschieben eines Teils schneller als FreeCAD, und FreeCAD war beim Exportieren viel schneller.\n\nEs handelt sich um ein Modell mit vielen identischen Teilen. Bei anderen Modellen können die Zeiten abweichen."
     },
     "orig:solidworks:perf.scope": {
-      "h": "52018614c08e",
-      "t": "Medianzeiten für drei Aufgaben mit einem Modell aus 4.000 Teilen, jeweils drei Durchgänge · 25. und 27. Dezember 2026"
+      "h": "428ce516df11",
+      "t": "Medianzeiten für drei Aufgaben mit einem Modell aus 4.000 Teilen · 27. Dezember 2026"
     },
     "orig:solidworks:perf.method": {
-      "h": "833a7e48c8d2",
-      "t": "Wir haben FreeCAD 26.3.0 und die Mac App SolidCraft 0.71.0 auf demselben Mac mini (M4, 10 Kerne, 16 GB Arbeitsspeicher, macOS 26.6.2) mit derselben Datei gemessen. Skalieren und Exportieren haben wir am 25. Dezember 2026 gemessen. Am 27. Dezember haben wir den Öffnungstest in beiden Apps wiederholt, weil SolidCraft die Datei in unserem ersten Test bereits geöffnet hatte. Die neuen Zeiten messen den ersten Import. Jede App hat jede Aufgabe dreimal ausgeführt und es zählt die mittlere Zeit. Die Zeitmessung endet, wenn sich das Bild nicht mehr verändert oder die Datei vollständig vorliegt. Jede App erhält pro Aufgabe ein Zehntel Sekunde ohne Abzug. Eine separate Person hat die Übungsbilder geprüft, ohne die Zeiten zu sehen. Nach jedem Export haben wir die Datei erneut geöffnet und alle 4.000 Teile geprüft. Das Modell ist eine 32,6 MB große STEP-Datei mit 4.000 identischen gebohrten Platten, erstellt von unserem eigenen Skript. Das Öffnen läuft vom letzten Klick im Importfenster, bis das gesamte Modell vollständig erscheint. Das Verdoppeln der Größe summiert die Wartezeiten nach jedem Klick oder jeder Taste: bis die vergrößerte Vorschau erscheint und nach OK. In FreeCAD kommt noch das Warten auf die Skalierungsfelder hinzu, nachdem man den Ursprung bestätigt hat. Das Exportieren läuft vom Klick auf Speichern, bis die Datei vollständig geschrieben ist. FreeCAD hat das Verdoppeln der Größe etwa eine halbe Sekunde früher abgeschlossen. Der Export dauerte in SolidCraft 0,7 Sekunden und in FreeCAD 1,4 Sekunden. SOLIDWORKS haben wir nicht gemessen."
+      "h": "10c08897660e",
+      "t": "Wir haben SOLIDWORKS Design Professional for Makers 2027 SP0.0, FreeCAD 26.3.0 und SolidCraft 0.71.0 am 27. Dezember 2026 auf demselben gemieteten Windows-PC (Shadow, AMD EPYC 7543P, 8 threads, 28 GB RAM, NVIDIA RTX A4500, Windows 11 Home 10.0.26300, 2389 × 1543) mit derselben Datei gemessen. Das Modell ist eine 32,6 MB große STEP-Datei mit 4.000 identischen gebohrten Platten, erstellt von unserem eigenen Skript. Jede App hat es als einen Satz von 4.000 Körpern geöffnet und ihre eigenen Befehle auf dem Bildschirm verwendet. Die drei Aufgaben waren: das Modell öffnen, es unverändert als STEP exportieren und eine Eckplatte um 10 mm verschieben. Jede App hat jede Aufgabe mindestens dreimal ausgeführt und es zählt die mittlere Zeit. SolidCraft hat vier Runden absolviert, die anderen drei; bei vier nehmen wir den Durchschnitt der beiden mittleren Zeiten. Die Zeitmessung beginnt mit dem Klick, der den Befehl ausführt. Sie endet, wenn sich das Bild nicht mehr verändert und die App wieder reagiert, oder wenn die exportierte Datei vollständig ist. Hinweise, die von selbst verschwinden, zählen nicht. Jede App erhält pro Aufgabe ein Zehntel Sekunde ohne Abzug. Vor jedem Öffnen haben wir die von SolidCraft gespeicherte Kopie des Imports gelöscht. In der ersten Runde haben wir jede exportierte Datei erneut eingelesen und alle 4.000 Teile gefunden."
     },
     "orig:solidworks:perf.limits": {
-      "h": "a2ba51058514",
-      "t": "FreeCAD ist bei vier gemessenen Versuchen einmal abgestürzt, im zweiten Schritt beim Verdoppeln der Größe. Wir wissen nicht, was den Absturz verursacht hat. Unser Testskript könnte dazu beigetragen haben. Wir haben diesen Versuch ausgelassen und die Runde wiederholt, und nur die Wiederholung zählt. Bei einem früheren Versuch, den wir nicht gemessen haben, ist FreeCAD auch abgestürzt, als wir auf OK geklickt haben, um ein Modell zu skalieren. Separat haben wir bei anderen, nicht gemessenen Versuchen gesehen, dass macOS „FreeCAD quit unexpectedly“ meldete, nachdem wir die App normal beendet hatten. Wenn wir zuvor eine Datei exportiert hatten, war die Datei bereits vollständig. SolidCraft hat bereits gearbeitet, während sein Exportfenster geöffnet war. Wir haben die Zeitmessung in beiden Apps beim Klick auf Speichern gestartet. SolidCraft hat weiterhin etwa 14 % eines Prozessorkerns verwendet, während es in seinem Fenster zum Öffnen wartete. Wir haben das Limit für diese Art von Hintergrundarbeit für beide Apps vor jeder gezählten Runde erhöht. Wo das vergrößerte Modell am Ende landet, unterscheidet sich: FreeCAD skaliert um den Ursprung, SolidCraft um die Mitte des Modells. Die Größe ist dieselbe. Wir haben zwölf weitere Versuche vor der Auswertung abgebrochen oder ausgesetzt, keinen wegen eines Fehlers in einer der beiden Apps."
+      "h": "40ebe2008234",
+      "t": "Wir wollten auch das Verdoppeln der Größe aller Teile messen. Beim Übungsversuch wurde SOLIDWORKS nicht innerhalb unseres Limits von 10 Minuten fertig (es brauchte etwa 14 Minuten), und FreeCAD ist zweimal abgestürzt. Deshalb haben wir diese Aufgabe weggelassen. SOLIDWORKS behielt seine Standardeinstellung für 3D Interconnect. Nach dem Öffnen fragt es, ob die Importdiagnose ausgeführt werden soll; seine Öffnungszeit endet bei dieser Frage. Eine Öffnungszeit von SOLIDWORKS haben wir korrigiert, nachdem ein Flackern in der Bildschirmecke die Uhr zu spät angehalten hatte. Wir haben den PC per Remote-Desktop bedient, die Uhr lief aber auf dem PC selbst. Der gemietete PC hat sich vor einer fünften SolidCraft-Runde abgeschaltet. Kein fünftes Ergebnis hätte eine Note ändern können."
     },
     "orig:solidworks:perf.evidence": {
       "h": "807d499e54d6",
@@ -677,24 +677,24 @@
       "t": "Hacker News, 2025, zu Version 1.0"
     },
     "cmp:solidworks:trial.summary": {
-      "h": "ec37b01d6d83",
-      "t": "**Beim ersten Import eines Modells mit 4.000 Teilen war SolidCraft fast dreimal so schnell wie FreeCAD.** SolidCraft hat es auch schneller exportiert. FreeCAD war beim Skalieren des gesamten Modells etwas schneller, ist bei dieser Aufgabe aber einmal abgestürzt.\n\nSOLIDWORKS wird hier nicht gemessen, da es nur unter Windows läuft und die Geschwindigkeiten bei anderen Modellen abweichen können."
+      "h": "d47871d84ad6",
+      "t": "**SolidCraft war unter Windows bei allen drei Aufgaben mit einem Modell aus 4.000 Teilen am schnellsten.** Es hat das Modell früher geöffnet, exportiert und ein Teil verschoben als SOLIDWORKS und FreeCAD. SOLIDWORKS war beim Öffnen und beim Verschieben eines Teils schneller als FreeCAD, und FreeCAD war beim Exportieren viel schneller.\n\nEs handelt sich um ein Modell mit vielen identischen Teilen. Bei anderen Modellen können die Zeiten abweichen."
     },
     "cmp:solidworks:trial.method": {
-      "h": "08815913df04",
-      "t": "Wir haben FreeCAD 26.3.0 und die Mac App SolidCraft 0.71.0 auf demselben Mac mini (M4, 10 Kerne, 16 GB Arbeitsspeicher, macOS 26.6.2) mit derselben Datei gemessen. Skalieren und Exportieren haben wir am 25. Dezember 2026 gemessen. Am 27. Dezember haben wir den Öffnungstest in beiden Apps wiederholt, weil SolidCraft die Datei in unserem ersten Test bereits geöffnet hatte. Die neuen Zeiten messen den ersten Import. Jede App hat jede Aufgabe dreimal ausgeführt und es zählt die mittlere Zeit. Die Zeitmessung endet, wenn sich das Bild nicht mehr verändert oder die Datei vollständig vorliegt. Jede App erhält pro Aufgabe ein Zehntel Sekunde ohne Abzug. Eine separate Person hat die Übungsbilder geprüft, ohne die Zeiten zu sehen. Nach jedem Export haben wir die Datei erneut geöffnet und alle 4.000 Teile geprüft. Das Modell ist eine 32,6 MB große STEP-Datei mit 4.000 identischen gebohrten Platten, erstellt von unserem eigenen Skript. Das Öffnen läuft vom letzten Klick im Importfenster, bis das gesamte Modell vollständig erscheint. Das Verdoppeln der Größe summiert die Wartezeiten nach jedem Klick oder jeder Taste: bis die vergrößerte Vorschau erscheint und nach OK. In FreeCAD kommt noch das Warten auf die Skalierungsfelder hinzu, nachdem man den Ursprung bestätigt hat. Das Exportieren läuft vom Klick auf Speichern, bis die Datei vollständig geschrieben ist. FreeCAD hat das Verdoppeln der Größe etwa eine halbe Sekunde früher abgeschlossen. Der Export dauerte in SolidCraft 0,7 Sekunden und in FreeCAD 1,4 Sekunden. SOLIDWORKS haben wir nicht gemessen. FreeCAD ist bei vier gemessenen Versuchen einmal abgestürzt, im zweiten Schritt beim Verdoppeln der Größe. Wir wissen nicht, was den Absturz verursacht hat. Unser Testskript könnte dazu beigetragen haben. Wir haben diesen Versuch ausgelassen und die Runde wiederholt, und nur die Wiederholung zählt. Bei einem früheren Versuch, den wir nicht gemessen haben, ist FreeCAD auch abgestürzt, als wir auf OK geklickt haben, um ein Modell zu skalieren. Separat haben wir bei anderen, nicht gemessenen Versuchen gesehen, dass macOS „FreeCAD quit unexpectedly“ meldete, nachdem wir die App normal beendet hatten. Wenn wir zuvor eine Datei exportiert hatten, war die Datei bereits vollständig. SolidCraft hat bereits gearbeitet, während sein Exportfenster geöffnet war. Wir haben die Zeitmessung in beiden Apps beim Klick auf Speichern gestartet. SolidCraft hat weiterhin etwa 14 % eines Prozessorkerns verwendet, während es in seinem Fenster zum Öffnen wartete. Wir haben das Limit für diese Art von Hintergrundarbeit für beide Apps vor jeder gezählten Runde erhöht. Wo das vergrößerte Modell am Ende landet, unterscheidet sich: FreeCAD skaliert um den Ursprung, SolidCraft um die Mitte des Modells. Die Größe ist dieselbe. Wir haben zwölf weitere Versuche vor der Auswertung abgebrochen oder ausgesetzt, keinen wegen eines Fehlers in einer der beiden Apps."
-    },
-    "cmp:solidworks:trial.gn[SOLIDWORKS]": {
-      "h": "9026c8614ae5",
-      "t": "SOLIDWORKS läuft nur unter Windows. Deshalb können wir es nicht auf demselben Mac wie FreeCAD und SolidCraft messen."
+      "h": "3b6c036dfafe",
+      "t": "Wir haben SOLIDWORKS Design Professional for Makers 2027 SP0.0, FreeCAD 26.3.0 und SolidCraft 0.71.0 am 27. Dezember 2026 auf demselben gemieteten Windows-PC (Shadow, AMD EPYC 7543P, 8 threads, 28 GB RAM, NVIDIA RTX A4500, Windows 11 Home 10.0.26300, 2389 × 1543) mit derselben Datei gemessen. Das Modell ist eine 32,6 MB große STEP-Datei mit 4.000 identischen gebohrten Platten, erstellt von unserem eigenen Skript. Jede App hat es als einen Satz von 4.000 Körpern geöffnet und ihre eigenen Befehle auf dem Bildschirm verwendet. Die drei Aufgaben waren: das Modell öffnen, es unverändert als STEP exportieren und eine Eckplatte um 10 mm verschieben. Jede App hat jede Aufgabe mindestens dreimal ausgeführt und es zählt die mittlere Zeit. SolidCraft hat vier Runden absolviert, die anderen drei; bei vier nehmen wir den Durchschnitt der beiden mittleren Zeiten. Die Zeitmessung beginnt mit dem Klick, der den Befehl ausführt. Sie endet, wenn sich das Bild nicht mehr verändert und die App wieder reagiert, oder wenn die exportierte Datei vollständig ist. Hinweise, die von selbst verschwinden, zählen nicht. Jede App erhält pro Aufgabe ein Zehntel Sekunde ohne Abzug. Vor jedem Öffnen haben wir die von SolidCraft gespeicherte Kopie des Imports gelöscht. In der ersten Runde haben wir jede exportierte Datei erneut eingelesen und alle 4.000 Teile gefunden. Wir wollten auch das Verdoppeln der Größe aller Teile messen. Beim Übungsversuch wurde SOLIDWORKS nicht innerhalb unseres Limits von 10 Minuten fertig (es brauchte etwa 14 Minuten), und FreeCAD ist zweimal abgestürzt. Deshalb haben wir diese Aufgabe weggelassen. SOLIDWORKS behielt seine Standardeinstellung für 3D Interconnect. Nach dem Öffnen fragt es, ob die Importdiagnose ausgeführt werden soll; seine Öffnungszeit endet bei dieser Frage. Eine Öffnungszeit von SOLIDWORKS haben wir korrigiert, nachdem ein Flackern in der Bildschirmecke die Uhr zu spät angehalten hatte. Wir haben den PC per Remote-Desktop bedient, die Uhr lief aber auf dem PC selbst. Der gemietete PC hat sich vor einer fünften SolidCraft-Runde abgeschaltet. Kein fünftes Ergebnis hätte eine Note ändern können."
     },
     "cmp:solidworks:trial.dn[SolidCraft]": {
-      "h": "5472ff3f4917",
-      "t": "Wir haben SolidCraft 0.71.0 auf einem Mac zeitlich gemessen. Die meisten anderen Prüfungen auf dieser Seite basieren auf der Dokumentation zu Version 0.69.1."
+      "h": "19eec97e2d93",
+      "t": "Wir haben SolidCraft 0.71.0 unter Windows gemessen. Die meisten anderen Prüfungen auf dieser Seite stammen aus der Dokumentation zu 0.69.1."
     },
     "cmp:solidworks:trial.dn[FreeCAD]": {
-      "h": "c050f1eca372",
-      "t": "Wir haben FreeCAD 26.3.0 auf einem Mac zeitlich gemessen. Bei den meisten anderen Prüfungen auf dieser Seite kam Version 26.3.0 unter Linux zum Einsatz."
+      "h": "6935b2bc4684",
+      "t": "Wir haben FreeCAD 26.3.0 unter Windows gemessen. Bei den meisten anderen Prüfungen auf dieser Seite kam 26.3.0 unter Linux zum Einsatz."
+    },
+    "cmp:solidworks:trial.dn[SOLIDWORKS]": {
+      "h": "d139a02f5913",
+      "t": "Wir haben SOLIDWORKS Design Professional for Makers 2027 unter Windows gemessen. Andere Prüfungen auf dieser Seite beruhen auf der Dokumentation des Herstellers."
     },
     "cmp:solidworks:qa[0][0]": {
       "h": "d2de72eaa270",
@@ -761,14 +761,6 @@
       "t": "Wir haben keinen kostenpflichtigen SOLIDWORKS-Tarif und keinen Windows-PC mit Grafikkarte aus der zertifizierten Liste."
     },
     "gr:alternatives/solidworks:FreeCAD:Compatibility.st": {
-      "h": "6cd49c0652e4",
-      "t": "Noch nicht testbar"
-    },
-    "gr:alternatives/solidworks:SOLIDWORKS:Performance.s": {
-      "h": "9026c8614ae5",
-      "t": "SOLIDWORKS läuft nur unter Windows. Deshalb können wir es nicht auf demselben Mac wie FreeCAD und SolidCraft messen."
-    },
-    "gr:alternatives/solidworks:SOLIDWORKS:Performance.st": {
       "h": "6cd49c0652e4",
       "t": "Noch nicht testbar"
     },
