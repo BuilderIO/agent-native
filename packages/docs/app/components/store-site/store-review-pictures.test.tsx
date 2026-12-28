@@ -309,7 +309,6 @@ it("matches full asset paths (never basename alone) and localizes every matching
       const opening = [pictures.windows[0]?.src, clip?.poster, clip?.src];
       expect(
         opening.filter((src) => src && inlinePaths.has(assetPath(src))),
-        localized.id,
       ).toEqual([]);
       if (!clip) continue;
       const matchingSlide = localized.slides.find(
@@ -325,7 +324,7 @@ it("matches full asset paths (never basename alone) and localizes every matching
       const expectedAlt =
         matchingSlide?.clip?.alt ?? matchingSlide?.alt ?? matchingWindow?.alt;
       if (expectedAlt === undefined) continue;
-      expect(clip.alt, localized.id).toBe(expectedAlt);
+      expect(clip.alt).toBe(expectedAlt);
     }
   }
 });
