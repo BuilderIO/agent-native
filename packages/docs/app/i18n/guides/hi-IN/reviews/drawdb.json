@@ -591,6 +591,10 @@
     "rev:drawdb:story:empty-default.clip.alt": {
       "h": "836f5c302be4",
       "t": "आयातित PostgreSQL books टेबल के साथ drawDB एडिटर जहाँ note कॉलम के फ़ील्ड पर क्लिक करने से खाली-स्ट्रिंग डिफ़ॉल्ट आयात के बाद Default: Not set टूलटिप दिखता है, जबकि status Default: draft बनाए रखता है"
+    },
+    "rev:drawdb:story:type-or-click.clip.alt": {
+      "h": "8c9fdff7cb34",
+      "t": "दो-टेबल आरेख के बगल में authors और books DBML के साथ drawDB एडिटर जहाँ loans टेबल ब्लॉक टाइप करने से loans कार्ड और books के लिए उसका विदेशी कुंजी लाइव जुड़ती है, फिर Undo करने से दो-टेबल आरेख वापस आता है"
     }
   }
 }

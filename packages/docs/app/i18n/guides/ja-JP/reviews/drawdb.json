@@ -591,6 +591,10 @@
     "rev:drawdb:story:empty-default.clip.alt": {
       "h": "836f5c302be4",
       "t": "インポートされた PostgreSQL の books テーブルを表示する drawDB エディターで、note 列のフィールドをクリックすると空文字列デフォルトのインポート後に Default: Not set ツールチップが表示され、status は Default: draft を保持します"
+    },
+    "rev:drawdb:story:type-or-click.clip.alt": {
+      "h": "8c9fdff7cb34",
+      "t": "2テーブル図の横に authors と books の DBML を表示する drawDB エディターで、loans テーブルブロックを入力すると loans カードと books への外部キーがライブで追加され、元に戻すと2テーブル図に戻ります"
     }
   }
 }

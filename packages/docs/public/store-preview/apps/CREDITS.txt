@@ -3590,3 +3590,7 @@ guides/vikunja/vikunja-repeating-in-vikunja.webp
 guides/graphviz-review/graphviz-share.mp4
 guides/graphviz-review/graphviz-share.webp
   Graphviz Online with a fictional circular routes graph; hiding the DOT editor gives the map the whole window. Captured frame by frame and sped up.
+
+guides/drawdb/drawdb-type-or-click.mp4
+guides/drawdb/drawdb-type-or-click.webp
+  drawDB hosted editor with synthetic authors, books and loans DBML typed live; the loans card links to books as it is typed.

@@ -591,6 +591,10 @@
     "rev:drawdb:story:empty-default.clip.alt": {
       "h": "836f5c302be4",
       "t": "L’éditeur drawDB avec une table books PostgreSQL importée où cliquer les champs de la colonne note affiche une info-bulle Default: Not set après l’import de la valeur par défaut chaîne vide, à côté de status qui garde Default: draft"
+    },
+    "rev:drawdb:story:type-or-click.clip.alt": {
+      "h": "8c9fdff7cb34",
+      "t": "L’éditeur drawDB avec le DBML authors et books à côté d’un diagramme à deux tables où taper un bloc de table loans ajoute la carte loans et sa clé étrangère vers books en direct, puis annuler restaure le diagramme à deux tables"
     }
   }
 }
