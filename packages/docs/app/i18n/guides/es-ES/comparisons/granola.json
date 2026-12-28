@@ -692,6 +692,10 @@
     "alt:granola:app:meetily.slides[2].caption": {
       "h": "9b3621036814",
       "t": "Cada línea tiene una hora, pero ningún nombre."
+    },
+    "alt:granola:app:meetily.rev.bad[4]": {
+      "h": "dc13d852614a",
+      "t": "**El resumen automático no siempre apareció.** Grabamos varias veces una reunión simulada de 10 minutos con Meetily 0.5.1 en un Mac. Según el registro, dos resúmenes estuvieron listos unos 69 y 79 segundos después de pulsar Detener. Dos veces detuvimos la grabación desde la barra de menús y no apareció ningún resumen en 11 minutos. No sabemos por qué. Hubo muy pocas pruebas comparables para puntuar la velocidad."
     }
   }
 }
