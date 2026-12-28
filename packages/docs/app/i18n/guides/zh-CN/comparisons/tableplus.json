@@ -943,6 +943,14 @@
     "cmp:tableplus:speed[DbGate]": {
       "h": "7a35ec20d099",
       "t": "DbGate 的速度字母等级来自它和 DataGrip 的测试，不是 TablePlus。"
+    },
+    "cmp:tableplus:add[0].summary": {
+      "h": "34eb202c2453",
+      "t": "**DbGate 不到八秒就导出了两百万行数据。TablePlus 用了大约 23 秒。** 两个应用运行联结查询和浏览 50,000 行数据所花的时间大致相同。我们的屏幕检查间隔太大，无法在这两项操作上分出胜负。"
+    },
+    "cmp:tableplus:add[0].method": {
+      "h": "971a57a4846d",
+      "t": "2026 年 12 月 27 日，我们在一台运行 macOS 26.6.2 的 Mac 上，用同一个本地 MySQL 8.4.9 商店数据库测试了 DbGate Community 7.4.0 和 TablePlus 27.6.0（版本 868）。我们取三次运行的中间时间，TablePlus 的联结查询取五次的中间时间。对于查询，我们等待屏幕上出现稳定的结果，这可能会多花几秒钟。对于表格网格，我们还会跳到最后一行并点击一个单元格。每次导出的计时从打开导出菜单开始，直到完整的 CSV 文件最后一次写入完成。TablePlus 保留它在单独的 DBeaver 测试中获得的评级。"
     }
   }
 }
