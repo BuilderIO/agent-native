@@ -1842,6 +1842,8 @@ jobs:
           inputs.target == 'production' && inputs.deploy_mode == 'production' &&
           steps.target.outputs.source_template == '@agent-native/docs'
         timeout-minutes: 15
+        # Losing old files must never hold back the new publish.
+        continue-on-error: true
         env:
           PUBLISH_DIRECTORY: ${{ steps.directories.outputs.publish_directory }}
         run: |
