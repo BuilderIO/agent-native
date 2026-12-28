@@ -65,8 +65,8 @@
       "t": "**A importação nativa de .ai está integrada.** O VectorCraft afirma abrir muitos arquivos do Illustrator, embora não tenhamos testado isso."
     },
     "rev:vectorcraft:v.good[1]": {
-      "h": "e15b7c78f04a",
-      "t": "**Você pode vetorizar uma foto e transformá-la em formas editáveis.** Os criadores também mencionam malha de gradiente e várias pranchetas."
+      "h": "324fa3493a4c",
+      "t": "**Você pode vetorizar uma foto em formas editáveis.** Também pode manter dois designs em um arquivo e exportar cada um separadamente."
     },
     "rev:vectorcraft:v.good[2]": {
       "h": "ec8a7ce83c76",
@@ -109,8 +109,8 @@
       "t": "O Illustrator é a referência para o próprio formato, por isso a compatibilidade aparece como “Formato nativo”. A nota geral não a considera."
     },
     "rev:vectorcraft:method[1][0]": {
-      "h": "662ae0ae1f37",
-      "t": "Tentamos Image Trace com 16 cores e Expand em uma imagem de borboleta de 2.000 pixels de largura no VectorCraft 0.25.3 para a web. Em um SVG, movemos um ponto com Direct Selection e a curva adjacente se moveu com ele. Em Separations Preview, pudemos ver só a tinta ciano em tons de cinza. Não imprimimos o desenho. Nossa informação sobre suporte a .ai vem da documentação dos fabricantes, e lemos o código-fonte do servidor MCP sem executá-lo. Não testamos malha em gradiente nem várias pranchetas em um arquivo."
+      "h": "11d27514025e",
+      "t": "Testamos o Image Trace com 16 cores e o Expand em uma imagem de borboleta com 2.000 pixels de largura no VectorCraft 0.25.3 para a web. Em um SVG, movemos um ponto com Direct Selection e a curva adjacente se moveu junto. Em Separations Preview, conseguimos ver apenas a tinta ciano em tons de cinza. Não imprimimos o desenho. Nossas informações sobre suporte a .ai vêm da documentação dos criadores, e lemos o código-fonte do servidor MCP sem executá-lo. Em um teste separado no Chromium headless, salvamos um círculo e um retângulo em pranchetas diferentes e reabrimos o arquivo em uma nova sessão. Exportamos cada prancheta como PNG e SVG. Neste documento CMYK, algumas amostras pareciam azuis no seletor, mas geraram outras cores no arquivo salvo e nas exportações. Não testamos malha de gradiente."
     },
     "rev:vectorcraft:method[2][0]": {
       "h": "014aaba12576",
@@ -297,8 +297,8 @@
       "t": "Use Pathfinder para unir formas ou recortar uma forma de outra."
     },
     "rev:vectorcraft:note:several-artboards-in-one-file": {
-      "h": "b3e36dd165eb",
-      "t": "Você pode manter várias pranchetas em um único documento."
+      "h": "77f1b104ad6b",
+      "t": "As duas pranchetas sobreviveram à reabertura. Cada PNG e SVG continha apenas a forma da sua própria prancheta."
     },
     "rev:vectorcraft:note:turn-a-picture-into-vector-shapes": {
       "h": "d3f3b060aafc",
