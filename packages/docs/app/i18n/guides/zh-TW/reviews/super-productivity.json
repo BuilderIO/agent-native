@@ -161,8 +161,8 @@
       "t": "Todoist 用起來更省事。您可以列出到期事項，不必猜需要花多久；但要在 Todoist 為任務設定所需時間，則需要 Pro。"
     },
     "rev:super-productivity:story:plan-a-day.clip.alt": {
-      "h": "17036628513b",
-      "t": "Super Productivity「今日」畫面中的三項虛構任務，預估工作時間約九小時。將「Order supplies」開啟並排到明天後，它會從清單中移除，剩下兩項任務，預估時間約七小時。"
+      "h": "0573cddd2d89",
+      "t": "Super Productivity 網頁版的 Today 檢視裡有三個虛構任務，預估合計約九小時，把 Order supplies 安排到明天會將其移除，留下約七小時的兩個任務，然後從 Inbox 安排回今天即恢復約九小時的三個任務"
     },
     "rev:super-productivity:story:track-time.heading": {
       "h": "b0674261b1cf",

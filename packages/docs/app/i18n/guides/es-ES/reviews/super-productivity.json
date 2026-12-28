@@ -161,8 +161,8 @@
       "t": "Todoist requiere menos. Puede anotar lo que tiene pendiente sin calcular cuánto tardará, pero para indicar la duración de las tareas necesita Pro."
     },
     "rev:super-productivity:story:plan-a-day.clip.alt": {
-      "h": "17036628513b",
-      "t": "Tres tareas ficticias en la vista Hoy de Super Productivity, con unas nueve horas de trabajo estimado. Al abrir Order supplies y programarla para mañana, desaparece de la lista, que se queda con dos tareas y unas siete horas."
+      "h": "0573cddd2d89",
+      "t": "La vista Hoy de la aplicación web de Super Productivity con tres tareas ficticias que suman unas nueve horas estimadas donde planificar Order supplies para mañana la quita dejando dos tareas en unas siete horas, y luego planificarla para hoy desde Inbox restaura tres tareas en unas nueve horas"
     },
     "rev:super-productivity:story:track-time.heading": {
       "h": "b0674261b1cf",

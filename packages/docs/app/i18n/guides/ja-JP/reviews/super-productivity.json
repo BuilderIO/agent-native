@@ -161,8 +161,8 @@
       "t": "Todoist のほうが手軽です。所要時間を見積もらずに締め切りを登録できます。ただし、タスクに所要時間を設定するには Pro が必要です。"
     },
     "rev:super-productivity:story:plan-a-day.clip.alt": {
-      "h": "17036628513b",
-      "t": "Super Productivity の今日の画面に表示した、見積もり時間の合計が約9時間になる架空のタスク3件。「Order supplies」を開いて明日の予定にすると、今日のリストから外れ、タスクは2件、合計時間は約7時間になります。"
+      "h": "0573cddd2d89",
+      "t": "見積もり合計約9時間の架空タスク3件を表示する Super Productivity ウェブアプリの Today ビューで、Order supplies を明日に予定すると消えて約7時間の2件が残り、Inbox から今日に予定し直すと約9時間の3件に戻ります"
     },
     "rev:super-productivity:story:track-time.heading": {
       "h": "b0674261b1cf",
