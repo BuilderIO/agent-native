@@ -507,7 +507,7 @@ export const googleDocsAlternatives: AlternativesGuide = {
       caption:
         "PDF page counts come from 22 published Word files (GenOffice finished 21). Get installs WordCraft’s web edition, which wasn’t in that count.",
     },
-    body: "**Settle comments and suggestions first.** We haven’t tested how well they carry over in a download.",
+    body: "**Comments and suggestions can come along.** In our test, a comment, a suggested insertion and a suggested deletion still worked in all four apps. We didn’t try replies or resolved comments, so settle those first.",
     evidence: {
       label: "Google on downloading a document",
       href: "https://support.google.com/docs/answer/49114",
