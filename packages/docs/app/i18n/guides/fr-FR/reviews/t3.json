@@ -541,20 +541,20 @@
       "t": "Comment nous avons chronométré les deux applications et chaque exécution"
     },
     "orig:conductor:perf.summary": {
-      "h": "e8df90b67aa8",
-      "t": "Conductor s’est rouvert et a cloné un projet plus vite. T3 Code a affiché un très gros fichier dans son terminal bien plus vite."
+      "h": "9c32db92a2ad",
+      "t": "**T3 Code a affiché un très gros fichier dans son terminal plus de dix fois plus vite que Conductor.** Conductor a rouvert un projet le plus tôt. Conductor et T3 Code en ont cloné un en moins de la moitié du temps d’Emdash."
     },
     "orig:conductor:perf.method": {
-      "h": "8eedb6aff191",
-      "t": "Nous avons utilisé T3 Code Beta 0.1.17 et Conductor 0.107.2 sur un Mac M4 doté de 16 GB de mémoire sous macOS 27.0.1, en faisant passer chacun en premier à tour de rôle. Nous avons enregistré l’écran à 60 images par seconde et chronométré chaque tâche d’une seule touche ou d’un seul clic jusqu’au dernier changement dans la fenêtre de l’application. Pour le fichier, nous avons saisi une commande qui affiche un fichier de 22 MB et 1 000 000 de lignes, puis chronométré depuis l’appui sur Retour jusqu’à l’apparition de la dernière ligne et d’une nouvelle invite. Pour la réouverture, nous avons quitté les deux applications et chronométré depuis le clic sur l’icône du Dock jusqu’à l’affichage de la conversation vide du projet le plus récent. Pour le clonage, nous avons copié un projet de 21 501 fichiers depuis un serveur Git sur le même Mac et chronométré jusqu’à l’affichage de la conversation vide du nouveau projet. Chaque manche ajoutait un projet à chaque application. Dans T3 Code, la réouverture et le clonage se terminaient à l’apparition du nom de la branche. Le terminal de T3 Code est un large panneau en bas, celui de Conductor un panneau plus étroit sur le côté. Ajouter un dossier de projet et ouvrir la liste des modifications prenaient moins d’une seconde dans les deux applications, donc aucun des deux ne compte."
+      "h": "203da092744b",
+      "t": "28 décembre 2026 · Nous avons utilisé Conductor 0.107.2, T3 Code Beta et Emdash sur un Mac avec une puce M4, 16 GB de mémoire et macOS 27.0.1. Le clonage a utilisé T3 Code 0.1.18 et Emdash 1.2.29. La réouverture et le terminal ont utilisé T3 Code 0.1.17 et Emdash 1.2.24. Rien n’a été envoyé à un modèle d’IA. Conductor était connecté, T3 Code n’avait aucun fournisseur d’IA configuré et Emdash utilisait OpenCode 2.6.7.\n\nNous avons enregistré l’écran à 60 images par seconde. Chaque tâche se terminait au dernier grand changement dans la fenêtre, suivi de cinq secondes de calme qui ne comptent pas. Les applications passaient en premier à tour de rôle, et nous avons retenu le temps médian de trois séries.\n\nPour le clonage, nous avons copié un projet de 21 501 fichiers et additionné le temps que chaque application mettait à répondre à chaque clic et à chaque Retour, jusqu’à ce que la discussion du nouveau projet soit prête pour la saisie. La saisie et nos pauses ne comptent pas. Conductor demandait quatre actions et les autres cinq. À la première série, notre premier clic dans Conductor n’a rien fait : nous avons donc écarté cette série pour les trois applications et en avons fait une quatrième. Dans la quatrième série de Conductor, un rafraîchissement tardif a ajouté environ six secondes. Nous l’avons gardé.\n\nPour la réouverture, nous avons quitté toutes les applications et chronométré depuis un clic dans le Dock jusqu’à ce que la discussion du projet cloné soit prête pour la saisie. Emdash a mis 8,2 secondes à la première série et environ 3,4 secondes ensuite.\n\nPour le terminal, nous avons appuyé sur Retour sur une commande qui affiche un fichier de 110 MB et 5 millions de lignes, et chronométré jusqu’à l’apparition de la dernière ligne. Chaque application gardait sa taille de terminal habituelle. Un passage d’Emdash a pris 7,1 secondes, contre environ 3 pour les autres."
     },
     "orig:conductor:perf.limits": {
       "h": "81d674f95f3a",
       "t": "Nous avons chronométré uniquement le travail sur le Mac, pas les réponses de l’IA."
     },
     "orig:conductor:perf.evidence": {
-      "h": "79dae7b411bf",
-      "t": "Comment nous avons chronométré les deux applications et chaque exécution"
+      "h": "813be9c9fcc5",
+      "t": "Comment nous avons chronométré les applications, et chaque passage"
     },
     "rev:t3:story:copies.clip.alt": {
       "h": "d585a4b8417b",

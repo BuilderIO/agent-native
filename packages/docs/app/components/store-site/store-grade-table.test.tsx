@@ -2001,9 +2001,6 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     // oracle-change: All four editors now share one trial.
     // oracle-change: Helio and openDAW were retimed on a Mac on December 27.
     // oracle-change: Ableton Live’s page now grades all three apps from one session.
-    // oracle-change: Conductor and T3 Code have their own test, and Emdash keeps the one with T3 Code.
-    conductor:
-      "Speed grades here come from two tests. T3 Code ran in both, and we used it to put Emdash on the same scale as the Conductor test. This assumes Emdash and T3 Code would differ by as much on those jobs.",
     // oracle-change: Midjourney’s page now takes all three grades from one test, so it has no note.
     // oracle-change: Notion’s page now takes all three grades from one test, so it has no note.
     // oracle-change: Nextcloud is linked to the Dropbox test through Syncthing.
@@ -2080,8 +2077,8 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     // oracle-change: Photoshop has no line under its table. The test details say which test each grade comes from.
   };
   // oracle-change: Emdash and Nextcloud are no longer linked, so their pages name two separate tests.
-  expectedBySlug.conductor =
-    "Speed grades here come from two separate tests, so they can’t all be compared with each other. T3 Code appears in both tests; its grade comes from the one with Conductor.";
+  // oracle-change: Conductor’s page now has one test for all three apps, so it has no two-test note.
+  delete expectedBySlug.conductor;
   expectedBySlug.dropbox =
     "Speed grades here come from two separate tests, so they can’t all be compared with each other. Syncthing appears in both tests; its grade comes from the one with Dropbox.";
   const actualBySlug: Record<string, string> = {};
