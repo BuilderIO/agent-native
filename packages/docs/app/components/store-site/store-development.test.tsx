@@ -50,8 +50,8 @@ it("never gives an F to a count that isn’t finished", () => {
       scored: record.score >= 0,
     }).toEqual({ name, finished: true, scored: true });
   }
-  // AutoCAD and SolidCraft are still being counted.
-  for (const name of ["AutoCAD", "SolidCraft"]) {
+  // oracle-change: SolidCraft now has its own count, so only AutoCAD keeps an earlier grade.
+  for (const name of ["AutoCAD"]) {
     expect(letterGrade(required(name).score ?? 0)).toBe("A");
     expect(activitySummary(required(name))).toContain("earlier grade");
   }
