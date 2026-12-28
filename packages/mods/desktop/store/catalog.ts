@@ -93,6 +93,10 @@ export const workspaceMods: Readonly<Record<string, readonly string[]>> = {
     "Cut the pauses: Make a tighter copy of your timeline with the silent gaps removed.",
     "Make a vertical copy: Turn a wide project into a 9:16 copy you can still adjust clip by clip.",
   ],
+  shotcut: [
+    "Cut the pauses: Make a tighter copy of your timeline with the silent gaps removed.",
+    "Make a vertical copy: Turn a wide project into a 9:16 copy you can still adjust clip by clip.",
+  ],
   helio: [
     "Custom scale: Add a blues scale you can edit. Use this if you haven’t added custom scales yet.",
     "Arpeggio patterns: Try five arpeggio patterns on selected chords.",
@@ -294,6 +298,12 @@ const curatedExtraApps = (t3Id: string, t3Name: string) =>
       "Kdenlive",
       "Video",
       "Edit video on a multitrack timeline on an Apple silicon Mac.",
+    ],
+    [
+      "shotcut",
+      "Shotcut",
+      "Video",
+      "Cut and mix video on a simple timeline on an Apple silicon Mac.",
     ],
     [
       "gimp",
