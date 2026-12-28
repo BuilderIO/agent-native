@@ -5,8 +5,8 @@
       "t": "**你的 Excel 文件里有哪些功能必须继续可用？**新建表格很简单，但迁移满是宏和查询的工作簿就麻烦得多。"
     },
     "alt:excel:quickTake": {
-      "h": "8bdb3e32c2a0",
-      "t": "需要 Power Query、VBA 和实时协作编辑就留在 **Excel**。**LibreOffice Calc** 可免费运行部分 Excel 宏。**GridCraft** 的界面布局最为熟悉。"
+      "h": "396f2732431c",
+      "t": "需要 Power Query、VBA 和实时协同编辑时保留 **Excel**。\n**LibreOffice Calc** 可免费运行部分 Excel 宏。\n**GridCraft** 的界面布局最让人熟悉。"
     },
     "alt:excel:overview": {
       "h": "904586be472f",

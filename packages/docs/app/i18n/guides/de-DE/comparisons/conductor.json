@@ -5,8 +5,8 @@
       "t": "**Wo sollen deine Agenten arbeiten?** Du kannst Aufgaben in der Cloud ausführen oder jedem Agenten eine separate Kopie deines Projekts auf deinem Computer geben."
     },
     "alt:conductor:quickTake": {
-      "h": "7f59d45b808f",
-      "t": "Wähle **Conductor** für Cloud-Agenten auf dem Mac, **T3 Code** für Multi-Repo-Arbeit unter Windows oder Linux und **Emdash** für einen kostenlosen Workspace pro Aufgabe."
+      "h": "40d619df3cb3",
+      "t": "Wähle **Conductor** für Cloud-Agents auf dem Mac.\nNutze **T3 Code** für Multi-Repo-Arbeit unter Windows oder Linux.\nProbiere **Emdash** für einen kostenlosen Workspace pro Aufgabe."
     },
     "alt:conductor:overview": {
       "h": "d6b141391a9f",

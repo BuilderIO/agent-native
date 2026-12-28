@@ -5,8 +5,8 @@
       "t": "你在 Illustrator 文件里发现了一个错字。**如果文字已经变成图形，还能改吗？**"
     },
     "alt:illustrator:quickTake": {
-      "h": "ce17ea166f3a",
-      "t": "要交成 PDF 的标志选 **VectorCraft**，多页 SVG 项目选 **Inkscape**，快速修图标选 **SVG-Edit**。可编辑的 .ai 交付留给 **Illustrator**。"
+      "h": "832151428cb6",
+      "t": "制作需要交付为 PDF 的标志选 **VectorCraft**。\n多页 SVG 项目用 **Inkscape**。\n快速修复图标试试 **SVG-Edit**。\n需要交接可编辑的 .ai 文件时保留 **Illustrator**。"
     },
     "alt:illustrator:overview": {
       "h": "571a445493c8",

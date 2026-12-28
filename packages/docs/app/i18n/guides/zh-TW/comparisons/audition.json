@@ -5,8 +5,8 @@
       "t": "**製作 Podcast 時，你可能只需要清理人聲。**但完整混音則需要控制多條音軌合在一起的聽覺效果。"
     },
     "alt:audition:quickTake": {
-      "h": "c2ebc06240cd",
-      "t": "去除旁白中的穩定雜音可用 **Audacity**，將乾淨音軌進行混音可用 **SoundCraft**，高難度音訊修復或 OMF 交接則使用 **Adobe Audition**。"
+      "h": "ae735c48ef30",
+      "t": "消除旁白中的穩定背景雜音可用 **Audacity**。\n混音乾淨音軌建議選擇 **SoundCraft**。\n遇到高難度音訊修復或 OMF 專案交付時，請保留 **Adobe Audition**。"
     },
     "alt:audition:overview": {
       "h": "d6bd6acf4af9",

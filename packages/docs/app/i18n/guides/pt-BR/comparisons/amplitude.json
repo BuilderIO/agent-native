@@ -5,8 +5,8 @@
       "t": "**Trocar de ferramenta de analytics pode significar reconstruir seus painéis.** Começar do zero dá mais liberdade para escolher o que acompanhar."
     },
     "alt:amplitude:quickTake": {
-      "h": "90138f5fe643",
-      "t": "Mantenha o **Amplitude** para gráficos e coortes existentes. Escolha o **PostHog** para feature flags e rastreamento de erros, ou hospede o **Umami** por conta própria para funis e replays sem tarifas por evento."
+      "h": "9b6769ade5af",
+      "t": "Mantenha o **Amplitude** para gráficos e coortes já existentes.\nEscolha o **PostHog** para feature flags e rastreamento de erros.\nHospede o **Umami** por conta própria para funis e replays sem cobrança por evento."
     },
     "alt:amplitude:overview": {
       "h": "b9ef890b0e20",

@@ -5,8 +5,8 @@
       "t": "**Thunderbird는 계정을 가로질러 Gmail을 오프라인으로 읽을 수 있게 합니다.** Android에서 실행되지만 iPhone에서는 다른 앱이 필요합니다."
     },
     "alt:gmail:quickTake": {
-      "h": "70d2516e3116",
-      "t": "**Thunderbird**는 여러 계정의 Gmail을 데스크톱에서 무료로 오프라인 유지합니다. **Agent-Native Mail**은 같은 Gmail 위에 가벼운 웹 받은편지함을 제공합니다. **Gmail**은 탭과 휴대폰 앱으로 충분할 때 맞습니다."
+      "h": "9902f91eba3e",
+      "t": "**Thunderbird**는 여러 계정의 Gmail을 데스크톱에서 오프라인으로 무료 관리해줘요.\n**Agent-Native Mail**은 같은 Gmail 위에서 더 가벼운 웹 받은편지함을 제공해요.\n기본 탭과 모바일 앱으로 충분하다면 **Gmail**이 여전히 잘 맞아요."
     },
     "alt:gmail:overview": {
       "h": "ae0f644a424d",

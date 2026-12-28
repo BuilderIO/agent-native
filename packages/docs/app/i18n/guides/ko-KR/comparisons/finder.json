@@ -5,8 +5,8 @@
       "t": "**일상적인 Mac 작업에는 Finder를 그대로 쓰고, 폴더 간 파일을 정리할 때만 보조 파일 관리자를 열어 둘 수 있습니다.**"
     },
     "alt:finder:quickTake": {
-      "h": "11a6ed646676",
-      "t": "iCloud, AirDrop, 구형 Mac에서는 **Finder**를 사용하세요. macOS 26에서 나란히 보며 정리하려면 **RustyFiles**를, 잦은 파일 이동과 서버 연결이 필요하면 **muCommander**를 추가하세요."
+      "h": "75afb61d1baf",
+      "t": "iCloud, AirDrop, 구형 Mac에는 **Finder**를 사용하세요.\nmacOS 26에서 나란히 정렬하려면 **RustyFiles**를 추가하세요.\n잦은 파일 이동과 서버 연결에는 **muCommander**를 선택하세요."
     },
     "alt:finder:overview": {
       "h": "3de42817d03a",

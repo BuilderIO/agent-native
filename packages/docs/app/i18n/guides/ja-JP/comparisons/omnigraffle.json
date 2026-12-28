@@ -5,8 +5,8 @@
       "t": "**すべての図形を正確に配置する必要がありますか、それとも要素同士のつながりを示せれば十分ですか？**"
     },
     "alt:omnigraffle:quickTake": {
-      "h": "91f35f0cc08e",
-      "t": "Appleデバイスでの縮尺図には**OmniGraffle**、アカウント不要でゲストとスケッチするなら**Excalidraw**、テキストから接続図を自動レイアウトするなら**Graphviz Online**を使いましょう。"
+      "h": "12f94d1956e8",
+      "t": "Appleデバイスでの縮尺図面には**OmniGraffle**を使用してください。\nアカウント不要でゲストとスケッチするなら**Excalidraw**を試してみてください。\nテキストから接続図を自動レイアウトするなら**Graphviz Online**を選びましょう。"
     },
     "alt:omnigraffle:overview": {
       "h": "a7bff0543d2a",

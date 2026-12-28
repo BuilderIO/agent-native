@@ -5,8 +5,8 @@
       "t": "**Wer kümmert sich um das Backup deiner Fotos?** Eine eigene Mediathek zu betreiben gibt dir Kontrolle und macht dich für eine zweite Kopie verantwortlich."
     },
     "alt:google-photos:quickTake": {
-      "h": "8823decadd44",
-      "t": "Wähle **Google Photos** für automatische Familien-Backups oder **Ente Photos** für verschlüsselten gehosteten Speicher. Für die Gesichtssuche auf eigener Hardware nutze den vollständigen **Immich**-Server. In der Get-Edition fehlt sie."
+      "h": "ce20c747f54d",
+      "t": "Wähle **Google Photos** für automatische Familien-Backups.\nNimm **Ente Photos** für verschlüsselten gehosteten Speicher.\nFür die Gesichtssuche auf eigener Hardware nutze den vollen **Immich**-Server. In der Get-Edition fehlt sie."
     },
     "alt:google-photos:overview": {
       "h": "ea445216d57e",

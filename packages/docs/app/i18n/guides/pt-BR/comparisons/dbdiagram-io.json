@@ -5,8 +5,8 @@
       "t": "**Vai começar com um rascunho ou com um banco de dados existente?** Um caso pede facilidade para alterar o design; o outro pede uma importação confiável."
     },
     "alt:dbdiagram-io:quickTake": {
-      "h": "c8033aea2755",
-      "t": "Use o **drawDB** para novos designs em DBML e exportação gratuita em SQL. Escolha o **ChartDB** para começar a partir de SQL ou de um banco ativo, e o **dbdiagram.io** para publicar diagramas ou trabalhar no VS Code."
+      "h": "09a2cf38f408",
+      "t": "Use o **drawDB** para novos projetos em DBML e exportação gratuita em SQL.\nEscolha o **ChartDB** para começar a partir de SQL ou de um banco de dados ativo.\nOpte pelo **dbdiagram.io** para publicar diagramas ou trabalhar no VS Code."
     },
     "alt:dbdiagram-io:overview": {
       "h": "6e973454ad56",

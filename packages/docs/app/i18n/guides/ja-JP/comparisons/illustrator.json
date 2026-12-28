@@ -5,8 +5,8 @@
       "t": "Illustrator ファイルに誤字を発見。**文字が図形に変わっていても直せるでしょうか？**"
     },
     "alt:illustrator:quickTake": {
-      "h": "ce17ea166f3a",
-      "t": "PDFで納品するロゴには**VectorCraft**、複数ページのSVGプロジェクトには**Inkscape**、素早いアイコン修復には**SVG-Edit**を選んでください。編集可能な.ai受け渡しには**Illustrator**を残します。"
+      "h": "832151428cb6",
+      "t": "PDFで納品するロゴ制作には**VectorCraft**を選びましょう。\n複数ページのSVGプロジェクトには**Inkscape**を使用してください。\n手早いアイコン修正には**SVG-Edit**を試してみてください。\n編集可能な.aiでの受け渡しには**Illustrator**を継続してください。"
     },
     "alt:illustrator:overview": {
       "h": "571a445493c8",

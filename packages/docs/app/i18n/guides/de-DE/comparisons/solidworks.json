@@ -5,8 +5,8 @@
       "t": "**Dein Lieferant kann das Bauteil öffnen und die zugrunde liegende Skizze womöglich trotzdem nicht bearbeiten.** Was muss bei der Übergabe erhalten bleiben?"
     },
     "alt:solidworks:quickTake": {
-      "h": "5d4014f856e7",
-      "t": "**SOLIDWORKS**, wenn Lieferanten Skizzen und Verbindungen bearbeiten. **SolidCraft** für Browserteile zum selbst Drucken. **FreeCAD**, wenn Zeichnungen und CNC Planung dazukommen."
+      "h": "9d56177a659d",
+      "t": "**SOLIDWORKS**, wenn Zulieferer Skizzen und Verknüpfungen bearbeiten.\n**SolidCraft** für Bauteile im Browser, die du selbst druckst.\n**FreeCAD**, wenn Zeichnungen und CNC-Planung dazukommen."
     },
     "alt:solidworks:overview": {
       "h": "05d770bbc905",

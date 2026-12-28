@@ -5,8 +5,8 @@
       "t": "**你应该保留文件的哪个版本？** 合并时，VS Code 将冲突的双方放在结果上方。"
     },
     "alt:vs-code:quickTake": {
-      "h": "6600b1a6bd85",
-      "t": "**VS Code** 适合目录规模、Copilot、Live Share 和笔记本。**VS Code (OSS)** 适合 Open VSX 代理。**Zed** 适合速度、Vim 和实时协作。"
+      "h": "1f7bdfe97b04",
+      "t": "看重插件生态规模、Copilot、Live Share 和 Notebook 选 **VS Code**。\n需要 Open VSX 智能体插件用 **VS Code (OSS)**。\n追求速度、Vim 模式和实时协作选 **Zed**。"
     },
     "alt:vs-code:overview": {
       "h": "27fa375708e3",

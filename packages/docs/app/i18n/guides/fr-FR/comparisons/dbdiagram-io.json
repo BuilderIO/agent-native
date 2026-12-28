@@ -5,8 +5,8 @@
       "t": "**Vous partez d’une ébauche ou d’une base de données existante ?** L’un demande de modifier facilement la conception, l’autre un import fiable."
     },
     "alt:dbdiagram-io:quickTake": {
-      "h": "c8033aea2755",
-      "t": "Utilisez **drawDB** pour de nouveaux schémas DBML et un export SQL gratuit. Choisissez **ChartDB** pour partir de SQL ou d’une base de données en ligne, et **dbdiagram.io** pour publier des diagrammes ou travailler dans VS Code."
+      "h": "09a2cf38f408",
+      "t": "Utilisez **drawDB** pour de nouveaux schémas DBML et l'export SQL gratuit.\nOptez pour **ChartDB** pour partir de SQL ou d'une base de données en direct.\nChoisissez **dbdiagram.io** pour publier des diagrammes ou travailler dans VS Code."
     },
     "alt:dbdiagram-io:overview": {
       "h": "6e973454ad56",

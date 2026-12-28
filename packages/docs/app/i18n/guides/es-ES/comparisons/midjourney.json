@@ -5,8 +5,8 @@
       "t": "**Un PNG de ComfyUI puede recuperar los pasos que lo crearon.** Si quitas los datos del flujo de trabajo, obtienes solo la imagen."
     },
     "alt:midjourney:quickTake": {
-      "h": "4c49e0d0fdeb",
-      "t": "**Midjourney** para ideas rápidas de portada con una frase. **InvokeAI** para retocar una zona cada vez. **ComfyUI** para volver a ejecutar pasos guardados en un catálogo."
+      "h": "f8a07cc8f51a",
+      "t": "**Midjourney** para ideas de portada en una frase.\n**InvokeAI** para retocar una zona cada vez.\n**ComfyUI** para repetir pasos guardados en todo un catálogo."
     },
     "alt:midjourney:overview": {
       "h": "477e8489253a",

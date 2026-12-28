@@ -5,8 +5,8 @@
       "t": "**是从草图开始，还是基于现有数据库？**前者需要灵活修改设计，后者则需要可靠的导入功能。"
     },
     "alt:dbdiagram-io:quickTake": {
-      "h": "c8033aea2755",
-      "t": "新建 DBML 设计并免费导出 SQL 用 **drawDB**。从 SQL 或实时数据库起步选 **ChartDB**，需要发布图表或在 VS Code 中使用则选 **dbdiagram.io**。"
+      "h": "09a2cf38f408",
+      "t": "新建 DBML 设计并免费导出 SQL 用 **drawDB**。\n从现有 SQL 或在线数据库生成图表选 **ChartDB**。\n需要发布图表或在 VS Code 中使用选 **dbdiagram.io**。"
     },
     "alt:dbdiagram-io:overview": {
       "h": "6e973454ad56",

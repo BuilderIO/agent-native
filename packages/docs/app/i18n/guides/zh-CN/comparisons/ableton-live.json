@@ -5,8 +5,8 @@
       "t": "**用循环素材开始制作曲目，比完整迁移包含乐器和插件的 Live 工程要容易得多。**"
     },
     "alt:ableton-live:quickTake": {
-      "h": "ecbc7b46cf37",
-      "t": "如果需要 VST 插件，请继续使用 **Ableton Live**。创作旋律可以试试 **Helio**，想用内置乐器则可以试试 **openDAW**。在 openDAW 中录制人声需要使用其网页版，Get 版本不支持麦克风录音。"
+      "h": "613b25952858",
+      "t": "需要 VST 插件时保留 **Ableton Live**。\n写旋律试试 **Helio**。\n喜欢内置乐器选 **openDAW**。录人声请用网页版，Get 版缺少麦克风录音功能。"
     },
     "alt:ableton-live:overview": {
       "h": "b7d362996d65",

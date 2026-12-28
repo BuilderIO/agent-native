@@ -5,8 +5,8 @@
       "t": "**删除 PDF 页面可能会留下内容。** 我们从保存在 ONLYOFFICE 的副本里找回了原文。"
     },
     "alt:acrobat:quickTake": {
-      "h": "174b8d8a8146",
-      "t": "合并文档用 **PdfCraft**，改错别字用 **ONLYOFFICE**。敏感涂黑留给 **Acrobat**，分享前先检查保存的副本。"
+      "h": "f4f7eb3448b9",
+      "t": "合并文档用 **PdfCraft**。\n修改错别字用 **ONLYOFFICE**。\n涉及敏感信息涂黑脱敏时保留 **Acrobat**，并在分享前检查保存后的副本。"
     },
     "alt:acrobat:overview": {
       "h": "f805dd6a3bfd",

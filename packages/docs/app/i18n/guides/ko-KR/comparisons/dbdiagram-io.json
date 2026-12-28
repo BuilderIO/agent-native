@@ -5,8 +5,8 @@
       "t": "**스케치부터 시작하시나요, 아니면 기존 데이터베이스에서 시작하시나요?** 전자는 손쉬운 설계 변경이, 후자는 믿을 수 있는 가져오기가 중요합니다."
     },
     "alt:dbdiagram-io:quickTake": {
-      "h": "c8033aea2755",
-      "t": "새 DBML 설계와 무료 SQL 내보내기에는 **drawDB**를 사용하세요. SQL이나 라이브 데이터베이스에서 시작하려면 **ChartDB**를, 다이어그램을 게시하거나 VS Code에서 작업하려면 **dbdiagram.io**를 선택하세요."
+      "h": "09a2cf38f408",
+      "t": "새 DBML 설계와 무료 SQL 내보내기에는 **drawDB**를 사용하세요.\nSQL이나 라이브 데이터베이스에서 바로 시작하려면 **ChartDB**를 고르세요.\n다이어그램을 게시하거나 VS Code에서 작업하려면 **dbdiagram.io**를 선택하세요."
     },
     "alt:dbdiagram-io:overview": {
       "h": "6e973454ad56",

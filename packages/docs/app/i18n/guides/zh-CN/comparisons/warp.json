@@ -5,8 +5,8 @@
       "t": "**你会和队友分享命令运行结果，还是主要在自己的终端里操作？**"
     },
     "alt:warp:quickTake": {
-      "h": "8d3e1ec1ac52",
-      "t": "需要命令块、输出链接或支持 Windows 就选 **Warp**。**Ghostty** 在 Mac 和 Linux 上无需登录账号。**iTerm2** 提供丰富的 Mac 设置以及基于历史记录的建议。"
+      "h": "789ea73d71f5",
+      "t": "需要命令块、输出链接或 Windows 支持选 **Warp**。\n**Ghostty** 在 Mac 和 Linux 上无需登录账号。\n**iTerm2** 提供丰富的 Mac 设置和历史命令建议。"
     },
     "alt:warp:overview": {
       "h": "0d3b4e7634a8",

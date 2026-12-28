@@ -5,8 +5,8 @@
       "t": "**새 컷을 시작하면 Final Cut 라이브러리를 다시 여는 것보다 선택지가 넓어집니다.** 편집기를 바꾸면 클립이 묶여 있는 방식도 달라집니다."
     },
     "alt:final-cut-pro:quickTake": {
-      "h": "583361396c2b",
-      "t": "기존 라이브러리와 연결된 클립을 유지하려면 **Final Cut Pro**를 계속 쓰세요. Windows나 Linux에서 멀티카메라 편집을 하려면 **Kdenlive**를, 자막이 있는 단일 카메라 영상에는 **Shotcut**을 사용하세요."
+      "h": "9cfdc7a4f514",
+      "t": "기존 라이브러리와 연결된 클립이 있다면 **Final Cut Pro**를 유지하세요.\nWindows나 Linux에서의 멀티카메라 편집에는 **Kdenlive**를 사용하세요.\n자막이 들어간 싱글카메라 영상에는 **Shotcut**을 써보세요."
     },
     "alt:final-cut-pro:overview": {
       "h": "1cf378ff4f20",

@@ -5,8 +5,8 @@
       "t": "**기존 Claude Code 자동화를 유지하시겠습니까, 아니면 프로젝트마다 다른 모델을 선택하시겠습니까?**"
     },
     "alt:claude-code:quickTake": {
-      "h": "077ab0ec7cd0",
-      "t": "CLAUDE.md, 훅, 클라우드 스케줄을 쓰려면 **Claude Code**를 유지하세요. **OpenCode**는 로컬 모델과 무료 공개 모델을 지원합니다. Codex Cloud, Ollama, LM Studio를 쓰려면 **Codex CLI**를 선택하세요."
+      "h": "e91f110b5c9f",
+      "t": "CLAUDE.md, 훅, 클라우드 스케줄을 쓴다면 **Claude Code**를 유지하세요.\n**OpenCode**는 로컬 모델과 무료 공개 모델을 지원해요.\nCodex Cloud, Ollama 또는 LM Studio를 쓴다면 **Codex CLI**를 선택하세요."
     },
     "alt:claude-code:overview": {
       "h": "ab5eac512747",

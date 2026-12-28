@@ -5,8 +5,8 @@
       "t": "**Claude Codeの自動化設定をそのまま維持しますか、それともプロジェクトごとに別のモデルを選びたいですか？**"
     },
     "alt:claude-code:quickTake": {
-      "h": "077ab0ec7cd0",
-      "t": "CLAUDE.md、フック、クラウドスケジュールを使うなら**Claude Code**を使い続けましょう。**OpenCode**はローカルモデルや無料の公開モデルに対応しています。Codex Cloud、Ollama、LM Studioを使うなら**Codex CLI**を選んでください。"
+      "h": "e91f110b5c9f",
+      "t": "CLAUDE.md、フック、クラウドスケジュールを使うなら**Claude Code**を継続してください。\n**OpenCode**はローカルモデルや無料の公開モデルに対応しています。\nCodex Cloud、Ollama、LM Studioを使うなら**Codex CLI**を選びましょう。"
     },
     "alt:claude-code:overview": {
       "h": "ab5eac512747",

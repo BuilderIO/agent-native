@@ -5,8 +5,8 @@
       "t": "**Möchtest du lieber deine Claude Code-Automatisierungen behalten oder für jedes Projekt ein anderes Modell wählen?**"
     },
     "alt:claude-code:quickTake": {
-      "h": "077ab0ec7cd0",
-      "t": "Behalte **Claude Code** für CLAUDE.md, Hooks und Cloud-Zeitpläne. **OpenCode** unterstützt lokale und kostenlose öffentliche Modelle. Wähle **Codex CLI** für Codex Cloud, Ollama oder LM Studio."
+      "h": "e91f110b5c9f",
+      "t": "Bleib bei **Claude Code** für CLAUDE.md, Hooks und Cloud-Zeitpläne.\n**OpenCode** unterstützt lokale und kostenlose öffentliche Modelle.\nWähle **Codex CLI** für Codex Cloud, Ollama oder LM Studio."
     },
     "alt:claude-code:overview": {
       "h": "ab5eac512747",

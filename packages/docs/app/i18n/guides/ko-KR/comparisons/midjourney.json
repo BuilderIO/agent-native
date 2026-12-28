@@ -5,8 +5,8 @@
       "t": "**ComfyUI PNG는 그것을 만든 단계를 되가져올 수 있습니다.** 워크플로 데이터를 제거하면 그림만 남습니다."
     },
     "alt:midjourney:quickTake": {
-      "h": "4c49e0d0fdeb",
-      "t": "**Midjourney**는 한 문장의 빠른 표지 아이디어용. **InvokeAI**는 한 영역씩 리터치할 때. **ComfyUI**는 카탈로그 전체에 저장 단계를 다시 실행할 때."
+      "h": "f8a07cc8f51a",
+      "t": "한 문장으로 표지 아이디어를 뽑을 때는 **Midjourney**가 좋아요.\n특정 영역만 하나씩 보정하려면 **InvokeAI**를 쓰세요.\n저장된 단계를 카탈로그 전체에 반복 실행하려면 **ComfyUI**가 적합해요."
     },
     "alt:midjourney:overview": {
       "h": "477e8489253a",

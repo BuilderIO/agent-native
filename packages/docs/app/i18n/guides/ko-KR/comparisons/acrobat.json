@@ -5,8 +5,8 @@
       "t": "**PDF 페이지를 삭제하면 내용이 남을 수 있습니다.** ONLYOFFICE에 저장한 복사본에서 원본을 복구했습니다."
     },
     "alt:acrobat:quickTake": {
-      "h": "174b8d8a8146",
-      "t": "문서를 합치려면 **PdfCraft**, 오타를 고치려면 **ONLYOFFICE**를 사용하세요. 민감한 검열 삭제에는 **Acrobat**을 유지하고 공유 전에 저장된 복사본을 확인하세요."
+      "h": "f4f7eb3448b9",
+      "t": "문서 병합에는 **PdfCraft**를 사용하세요.\n오타 수정에는 **ONLYOFFICE**를 사용하세요.\n민감한 내용의 마스킹(편집 가리기)에는 **Acrobat**을 유지하고 공유 전에 저장본을 확인하세요."
     },
     "alt:acrobat:overview": {
       "h": "f805dd6a3bfd",

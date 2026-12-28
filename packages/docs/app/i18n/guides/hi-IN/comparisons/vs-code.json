@@ -5,8 +5,8 @@
       "t": "**किसी file का कौन सा version रखना चाहिए?** VS Code merge करते समय conflict के दोनों पक्ष result के ऊपर रखता है।"
     },
     "alt:vs-code:quickTake": {
-      "h": "6600b1a6bd85",
-      "t": "**VS Code** catalog size, Copilot, Live Share और notebooks के लिए। **VS Code (OSS)** Open VSX agents के लिए। **Zed** speed, Vim और live collaboration के लिए।"
+      "h": "1f7bdfe97b04",
+      "t": "बड़े कैटलॉग, Copilot, Live Share और नोटबुक्स के लिए **VS Code**।\nOpen VSX एजेंट्स के लिए **VS Code (OSS)**।\nस्पीड, Vim और लाइव सहयोग के लिए **Zed**।"
     },
     "alt:vs-code:overview": {
       "h": "27fa375708e3",

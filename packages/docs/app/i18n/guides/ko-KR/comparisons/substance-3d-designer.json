@@ -5,8 +5,8 @@
       "t": "**다음 아티스트가 머티리얼을 직접 조정해야 하나요, 아니면 완성된 텍스처만 쓰면 되나요?**"
     },
     "alt:substance-3d-designer:quickTake": {
-      "h": "c0ed4eece62e",
-      "t": "Painter에서 SBSAR 슬라이더를 써야 한다면 **Substance 3D Designer**를 유지하세요. 익숙한 조작감과 이미지 내보내기에는 **MaterialCraft**를, 게임용 머티리얼 제작에는 **Material Maker**를 선택하세요."
+      "h": "27eb9eed9d3c",
+      "t": "Painter에서 SBSAR 슬라이더를 써야 한다면 **Substance 3D Designer**를 유지하세요.\n익숙한 조작과 이미지 내보내기에는 **MaterialCraft**를 선택하세요.\n게임용 머티리얼을 제작하려면 **Material Maker**를 써보세요."
     },
     "alt:substance-3d-designer:overview": {
       "h": "a5666d730b5e",

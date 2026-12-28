@@ -6,8 +6,8 @@
       "t": "La dictée gratuite peut supprimer tous les « euh » et quand même **écorcher le nom de votre client**. Combien de corrections vous restera-t-il à faire ?"
     },
     "alt:wispr-flow:quickTake": {
-      "h": "17793e11efc8",
-      "t": "Choisissez **Handy** pour dicter hors ligne, **Hex** pour nettoyer le texte au fil de la dictée ou **OpenWhispr** pour dicter sur iPhone."
+      "h": "6579fa67eb93",
+      "t": "Optez pour **Handy** pour une dictée hors ligne simple.\nChoisissez **Hex** pour supprimer les mots de remplissage.\nUtilisez **OpenWhispr** pour dicter sur un iPhone."
     },
     "alt:wispr-flow:overview": {
       "h": "0a70646269ad",

@@ -5,8 +5,8 @@
       "t": "**设计稿在其他应用中看起来可能有错位，回到 Figma 却依然完好。** 团队成员看到的会是什么样？"
     },
     "alt:figma:quickTake": {
-      "h": "8320ba3e1fef",
-      "t": "**OpenPencil** 适合快速改文字后再发回 Figma。**FigCraft** 更适合一个人做原型。同一个文件要一起编辑的团队，留住 **Figma**。"
+      "h": "aacb32aa1836",
+      "t": "快速修改文字后再发回 Figma，用 **OpenPencil**。\n个人做原型时 **FigCraft** 更合适。\n团队协作编辑同一个文件，保留 **Figma**。"
     },
     "alt:figma:overview": {
       "h": "3b33c0812f29",

@@ -5,8 +5,8 @@
       "t": "**Où vos agents doivent-ils travailler ?** Vous pouvez exécuter les tâches dans le cloud ou donner à chaque agent une copie distincte de votre projet sur votre ordinateur."
     },
     "alt:conductor:quickTake": {
-      "h": "7f59d45b808f",
-      "t": "Choisissez **Conductor** pour les agents cloud sur Mac, **T3 Code** pour le travail multi-dépôts sur Windows ou Linux et **Emdash** pour un espace de travail gratuit par tâche."
+      "h": "40d619df3cb3",
+      "t": "Choisissez **Conductor** pour des agents cloud sur Mac.\nUtilisez **T3 Code** pour travailler sur plusieurs dépôts sous Windows ou Linux.\nEssayez **Emdash** pour disposer d'un espace de travail gratuit par tâche."
     },
     "alt:conductor:overview": {
       "h": "d6b141391a9f",

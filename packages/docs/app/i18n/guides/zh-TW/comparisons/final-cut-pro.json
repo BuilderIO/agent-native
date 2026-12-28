@@ -5,8 +5,8 @@
       "t": "**從頭開始新剪輯比重新開啟 Final Cut 資料庫有更多選擇。**更換剪輯軟體也會改變片段彼此關聯的方式。"
     },
     "alt:final-cut-pro:quickTake": {
-      "h": "583361396c2b",
-      "t": "需要現有資料庫與連結片段請保留 **Final Cut Pro**。在 Windows 或 Linux 上進行多機剪輯可用 **Kdenlive**，單機素材搭配字幕則用 **Shotcut**。"
+      "h": "9cfdc7a4f514",
+      "t": "管理現有資料庫與連結片段請保留 **Final Cut Pro**。\n在 Windows 或 Linux 上進行多機剪輯可用 **Kdenlive**。\n單機位素材搭配字幕剪輯可試試 **Shotcut**。"
     },
     "alt:final-cut-pro:overview": {
       "h": "1cf378ff4f20",
