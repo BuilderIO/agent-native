@@ -345,8 +345,8 @@
       "t": "¿Puedo usar en FreeCAD un archivo STL o 3MF existente?"
     },
     "rev:freecad:qa[4][1]": {
-      "h": "b15e9ed3c313",
-      "t": "**Sí, si necesitas cambiar la posición de una malla.** Movimos ambos tipos y volvimos a abrir las copias guardadas con FreeCAD.\n\nUn script comprobó las coordenadas y el número de caras. No comprobamos si un programa de laminado conservaría los ajustes de impresión."
+      "h": "bcc0ddf3a445",
+      "t": "**Sí, puedes cambiar de posición una malla STL o 3MF.** Ambas mallas conservaron su nueva posición al volver a abrir los archivos de FreeCAD guardados. No comprobamos si un laminador conservaría los ajustes de impresión."
     },
     "rev:freecad:qa[4][2]": {
       "h": "e71558569efe",

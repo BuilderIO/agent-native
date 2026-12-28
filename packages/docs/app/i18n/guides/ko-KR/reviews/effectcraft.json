@@ -345,8 +345,8 @@
       "t": "EffectCraft는 브라우저에서 작동하나요?"
     },
     "rev:effectcraft:qa[1][1]": {
-      "h": "afd1530495c6",
-      "t": "**네.** EffectCraft 0.26.0은 Mac의 Chrome에서 12초짜리 1080p MP4를 내보냈습니다. 그전 세 번의 시도는 실패했습니다. ProRes도 작동했습니다."
+      "h": "5c46750ffcb5",
+      "t": "**네. 다만 먼저 짧은 영상을 내보내 보세요.** Mac의 Chrome에서 MP4와 ProRes 모두 내보낼 수 있었지만 앞서 MP4 내보내기는 여러 번 실패했습니다."
     },
     "rev:effectcraft:qa[1][2]": {
       "h": "0b40b9281ccb",

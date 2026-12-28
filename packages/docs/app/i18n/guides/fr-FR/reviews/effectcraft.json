@@ -345,8 +345,8 @@
       "t": "EffectCraft fonctionne-t-il dans un navigateur ?"
     },
     "rev:effectcraft:qa[1][1]": {
-      "h": "afd1530495c6",
-      "t": "**Oui.** EffectCraft 0.26.0 a exporté un MP4 1080p de 12 secondes dans Chrome sur un Mac. Trois essais précédents ont échoué. ProRes a aussi fonctionné."
+      "h": "5c46750ffcb5",
+      "t": "**Oui, mais essayez d’abord d’exporter un court extrait.** Nous avons pu exporter en MP4 et en ProRes dans Chrome sur Mac, malgré des échecs précédents en MP4."
     },
     "rev:effectcraft:qa[1][2]": {
       "h": "0b40b9281ccb",

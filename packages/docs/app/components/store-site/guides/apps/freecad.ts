@@ -247,7 +247,7 @@ export const freecad: AppGuide = {
     ],
     [
       "Can I use an existing STL or 3MF in FreeCAD?",
-      "**Yes, if you need to reposition a mesh.** We moved both kinds and reopened the saved FreeCAD copies.\n\nA script checked the coordinates and facet counts. We didn’t check whether a slicer would keep its print settings.",
+      "**Yes, you can reposition an STL or 3MF mesh.** Both meshes stayed in place when we reopened the saved FreeCAD files. We didn’t check whether a slicer would keep the print settings.",
       "FreeCAD’s file formats",
       "https://wiki.freecad.org/Import_Export",
     ],

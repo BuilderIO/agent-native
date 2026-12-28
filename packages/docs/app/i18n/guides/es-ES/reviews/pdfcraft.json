@@ -285,8 +285,8 @@
       "t": "¿Puedo corregir una errata sin alterar el diseño?"
     },
     "rev:pdfcraft:story:edit-text.body": {
-      "h": "4e1fe805e6e6",
-      "t": "En un Mac, PdfCraft en Agent-Native guardó las letras que añadimos dentro de una palabra. **Reemplazar una palabra con la herramienta de línea de comandos desplazó las viñetas y las sangrías de nuestra página**, aunque la fuente se mantuvo igual. Si tienes el documento original, edítalo allí y genera un PDF nuevo.\n\nEn Mac, las cajas marcan el texto que puedes editar. PdfCraft solo usa fuentes con licencia abierta instaladas en tu ordenador, así que el texto reemplazado puede verse distinto."
+      "h": "85a603e96aed",
+      "t": "**Si tienes el original, corrige la errata ahí y exporta un PDF nuevo.** La aplicación de PdfCraft para Mac guardó un pequeño cambio de texto, pero no comprobamos la maquetación. Al sustituir una palabra con la herramienta de línea de comandos de PdfCraft, se desplazaron las viñetas y las sangrías de una página.\n\nEn Mac, las cajas marcan el texto que puedes editar. PdfCraft solo usa fuentes con licencia abierta instaladas en tu ordenador, así que el texto reemplazado puede verse distinto."
     },
     "rev:pdfcraft:story:edit-text.img[0].alt": {
       "h": "ca8eb72e99b9",
@@ -549,8 +549,8 @@
       "t": "Encontramos texto en los campos que comprobamos en tres formularios guardados. No verificamos cada carácter. Solo admite parcialmente un tipo de formulario antiguo que usan algunos gobiernos. En Acrobat Pro, el texto, la casilla de verificación y la selección de la lista de un formulario siguieron siendo editables tras guardar y volver a abrir."
     },
     "rev:pdfcraft:note:edit-text": {
-      "h": "c68fc4987e44",
-      "t": "En un Mac, PdfCraft en Agent-Native guardó las letras que añadimos dentro de una palabra. Con la herramienta de línea de comandos, al sustituir una palabra se desplazaron las viñetas y las sangrías de una página, y un archivo firmado no se pudo editar en absoluto. Sus creadores advierten de que la edición de texto es limitada. En Acrobat Pro, un cambio de una palabra conservó los mismos saltos de línea al volver a abrirlo. No se probaron columnas, tablas ni escaneos."
+      "h": "920bdee2ae23",
+      "t": "La aplicación de PdfCraft para Mac guardó un pequeño cambio de texto, pero no comprobamos la maquetación. Al sustituir una palabra con la herramienta de línea de comandos de PdfCraft, se desplazaron las viñetas y las sangrías de una página. La herramienta no pudo editar un archivo firmado. Sus creadores advierten de que la edición de texto es limitada. En Acrobat Pro, un cambio de una palabra conservó los mismos saltos de línea al volver a abrirlo. No se probaron columnas, tablas ni escaneos."
     },
     "rev:pdfcraft:note:review-comments": {
       "h": "f47430769771",

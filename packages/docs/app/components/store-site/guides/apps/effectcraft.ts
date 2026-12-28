@@ -330,7 +330,7 @@ export const effectcraft: AppGuide = {
     ],
     [
       "Does EffectCraft work in a browser?",
-      "**Yes.** EffectCraft 0.26.0 exported a 12-second 1080p MP4 in Chrome on a Mac. Three earlier attempts failed. ProRes also worked.",
+      "**Yes, but try a short export first.** We exported both MP4 and ProRes in Chrome on a Mac, though earlier MP4 exports failed.",
       "About the browser version",
       "https://github.com/storytold/effectcraft/blob/main/docs/web.md",
     ],

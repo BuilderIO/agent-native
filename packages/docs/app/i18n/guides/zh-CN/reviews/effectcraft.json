@@ -345,8 +345,8 @@
       "t": "EffectCraft 能在浏览器中运行吗？"
     },
     "rev:effectcraft:qa[1][1]": {
-      "h": "afd1530495c6",
-      "t": "**是的。** EffectCraft 0.26.0 在 Mac 上的 Chrome 中导出了一个 12 秒的 1080p MP4。此前三次尝试均失败。ProRes 也可以正常导出。"
+      "h": "5c46750ffcb5",
+      "t": "**可以，但建议先试着导出一小段视频。** 我们在 Mac 上用 Chrome 成功导出了 MP4 和 ProRes，不过之前几次导出 MP4 都失败了。"
     },
     "rev:effectcraft:qa[1][2]": {
       "h": "0b40b9281ccb",

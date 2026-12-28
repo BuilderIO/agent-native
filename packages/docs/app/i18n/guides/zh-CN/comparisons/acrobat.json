@@ -525,8 +525,8 @@
       "t": "我们在登录状态下用 Acrobat Pro 中的证书签署了 PDF，又在未登录状态下用免费版 Acrobat Reader 签署了 PDF。重新打开副本时，每个应用都将我们自己的签名标记为有效。\n\n收件人的 PDF 阅读器可能不信任你自己创建的证书。\n\nPdfCraft 可以添加签名或用证书签署。另一个程序确认了我们用 PdfCraft 命令行工具生成的签名完整无损。\n\nONLYOFFICE 会把手写、键入或上传的签名作为图片插入。我们没有找到用证书签署 PDF 的相关文档。"
     },
     "cmp:acrobat:row:edit-text.note": {
-      "h": "761cddad086b",
-      "t": "在 Mac 的 Agent-Native 中，PdfCraft 保存了我们在单词中间添加的字母。它的命令行工具在测试中替换了一个词，但有一页的项目符号和缩进发生了偏移。它无法修改已签名的文件。PdfCraft 的开发者将可靠的文本编辑列为较弱或缺失的功能。在 Acrobat Pro 中，我们替换了普通文本里的一个词，保存并重新打开后，修改仍然保留，换行位置也相同。我们没有测试分栏、表格或扫描页面。ONLYOFFICE 的 PDF Editor 有一个 Edit Text 按钮，可以标记文本框供编辑。"
+      "h": "bbea161e7e23",
+      "t": "PdfCraft 的 Mac 应用保存了小幅文字修改，但我们没有检查版式。用 PdfCraft 的命令行工具替换一个词后，有一页的项目符号和缩进发生了偏移。该工具无法编辑已签名的文件。PdfCraft 的开发者将可靠的文本编辑列为较弱或缺失的功能。在 Acrobat Pro 中，我们替换了普通文本里的一个词，保存并重新打开后，修改仍然保留，换行位置也相同。我们没有测试分栏、表格或扫描页面。ONLYOFFICE 的 PDF Editor 有一个 Edit Text 按钮，可以标记文本框供编辑。"
     },
     "cmp:acrobat:row:review-comments.note": {
       "h": "ff071c15cb22",
@@ -669,8 +669,8 @@
       "t": "有和 Acrobat 一样好用的免费 PDF 编辑器吗？"
     },
     "cmp:acrobat:qa[0][1]": {
-      "h": "c326fb11ede3",
-      "t": "**日常使用时，PdfCraft 已经相当接近；ONLYOFFICE 则能在免费的桌面应用中编辑 PDF 文本。** 在 PdfCraft 中替换一个词后，有一页的项目符号和缩进发生了偏移。"
+      "h": "17fa8de5ca24",
+      "t": "**日常使用时，PdfCraft 已经相当接近；ONLYOFFICE 则能在免费的桌面应用中编辑 PDF 文本。**PdfCraft 的 Mac 应用保存了小幅文字修改，但我们没有检查版式。用 PdfCraft 的命令行工具替换一个词后，有一页的项目符号和缩进发生了偏移。"
     },
     "cmp:acrobat:qa[0][2]": {
       "h": "f804f7290acb",
