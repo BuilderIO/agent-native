@@ -204,7 +204,7 @@ function modMarkdown(
             : []),
         ]
       : []),
-    ...("openApp" in mod
+    ...("openApp" in mod && !withdrawnMods.has(mod.id)
       ? [
           messages.store.modDetail.selectMod
             .replace("{{app}}", app.name)

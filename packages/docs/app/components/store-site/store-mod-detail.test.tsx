@@ -641,6 +641,9 @@ it("says when a mod can't be installed and plays its clip only on its own page",
       </SnackbarProvider>,
     );
     expect(container.textContent).toContain("store.modDetail.unavailable");
+    expect(container.textContent).not.toContain("store.modDetail.selectMod");
+    expect(container.textContent).not.toContain("store.modDetail.get");
+    expect(container.querySelector('a[href*="#store=mod/"]')).toBeNull();
     expect(modCardVideo(mod)).toBeUndefined();
   }
 });
