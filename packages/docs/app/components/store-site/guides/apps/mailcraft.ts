@@ -157,7 +157,7 @@ export const mailcraft: AppGuide = {
     ],
     [
       "Can I use MailCraft and Outlook at the same time?",
-      "**Keep Outlook for your archives.** The MailCraft app that Agent-Native installed on our Mac couldn’t open our .pst file. A separate command-line tool imported mail in an earlier test, but MailCraft can’t save it back to a .pst. Both apps can show the same mailbox if your mail is on a server.",
+      "**Yes, if your mail is on a server, both apps can show the same mailbox.** Keep Outlook for your archives. The MailCraft app that Agent-Native installed on our Mac couldn’t open our .pst file. A separate command-line tool imported mail in an earlier test, but MailCraft can’t save it back to a .pst.",
       "What MailCraft connects to",
       "https://github.com/UCSLabs/mailcraft/blob/v0.17.1/README.md?plain=1#L43-L98",
     ],

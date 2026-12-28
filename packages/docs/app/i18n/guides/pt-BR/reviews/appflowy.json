@@ -297,8 +297,8 @@
       "t": "O AppFlowy tem fórmulas e tabelas vinculadas?"
     },
     "rev:appflowy:qa[4][1]": {
-      "h": "923a9b549b8e",
-      "t": "Quando alteramos a quantidade na tabela local, o total foi atualizado automaticamente. Não conseguimos verificar se a fórmula continuava funcionando ao reabrir a tabela.\n\nEm outro espaço de trabalho, um pedido vinculado mostrou na hora o novo nome do produto. O vínculo continuou funcionando nos dois sentidos após a reinicialização."
+      "h": "bfa73033659c",
+      "t": "Sim. Uma fórmula atualizou automaticamente o total na nossa tabela local. Em outro espaço de trabalho, um pedido vinculado mostrou na hora o novo nome do produto. O vínculo continuou funcionando nos dois sentidos após a reinicialização. Não conseguimos verificar se a fórmula continuava funcionando ao reabrir a tabela."
     },
     "rev:appflowy:qa[4][2]": {
       "h": "cc83c343eeb3",
