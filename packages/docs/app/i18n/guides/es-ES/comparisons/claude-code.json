@@ -369,8 +369,8 @@
       "t": "Claude Code sigue leyendo CLAUDE.md"
     },
     "alt:claude-code:compat.table.row[1].c[1]": {
-      "h": "16f98a0b02c1",
-      "t": "Elige New worktree para una copia independiente"
+      "h": "d53ed95b5a2b",
+      "t": "Elige New worktree para deshacer cambios de archivos desde el chat"
     },
     "alt:claude-code:compat.table.row[1].c[2]": {
       "h": "1d1677e183cd",

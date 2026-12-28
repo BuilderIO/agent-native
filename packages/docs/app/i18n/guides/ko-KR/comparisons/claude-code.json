@@ -369,8 +369,8 @@
       "t": "Claude Code는 계속 CLAUDE.md를 읽습니다"
     },
     "alt:claude-code:compat.table.row[1].c[1]": {
-      "h": "16f98a0b02c1",
-      "t": "별도의 복사본을 만들려면 New worktree를 선택하세요"
+      "h": "d53ed95b5a2b",
+      "t": "채팅에서 파일 변경을 되돌리려면 New worktree를 선택하세요"
     },
     "alt:claude-code:compat.table.row[1].c[2]": {
       "h": "1d1677e183cd",

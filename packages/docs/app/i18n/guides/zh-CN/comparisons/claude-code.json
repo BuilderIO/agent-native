@@ -369,8 +369,8 @@
       "t": "Claude Code 仍会读取 CLAUDE.md"
     },
     "alt:claude-code:compat.table.row[1].c[1]": {
-      "h": "16f98a0b02c1",
-      "t": "选择 New worktree 创建独立副本"
+      "h": "d53ed95b5a2b",
+      "t": "选择 New worktree 以便在聊天中撤销文件更改"
     },
     "alt:claude-code:compat.table.row[1].c[2]": {
       "h": "1d1677e183cd",

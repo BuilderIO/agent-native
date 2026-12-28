@@ -369,8 +369,8 @@
       "t": "يواصل Claude Code قراءة ملف CLAUDE.md"
     },
     "alt:claude-code:compat.table.row[1].c[1]": {
-      "h": "16f98a0b02c1",
-      "t": "اختر New worktree للحصول على نسخة منفصلة"
+      "h": "d53ed95b5a2b",
+      "t": "اختر New worktree للتراجع عن تغييرات الملفات من المحادثة"
     },
     "alt:claude-code:compat.table.row[1].c[2]": {
       "h": "1d1677e183cd",
