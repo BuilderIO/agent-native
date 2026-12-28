@@ -7,7 +7,15 @@ import {
   render,
   screen,
 } from "@testing-library/react";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  assert,
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from "vitest";
 
 import { useDemoSteps } from "./store-demo-kit";
 import { pickCentered, visibleShare, type Box } from "./store-demo-playback";
@@ -269,8 +277,9 @@ it("hands Store card playback to the selected video, respects pause and releases
         alt={id}
       />,
     );
-    const video = container.querySelector("video")!;
-    const button = container.querySelector("button")!;
+    const video = container.querySelector("video");
+    const button = container.querySelector("button");
+    assert(video && button);
     video.dataset.testid = id;
     let paused = true;
     Object.defineProperty(video, "paused", { get: () => paused });
