@@ -221,8 +221,8 @@
       "t": "هل يمكنني مواصلة تحرير PNG أرسله من Excalidraw؟"
     },
     "alt:tldraw:app:excalidraw.rev.qa[1].a": {
-      "h": "655fda9cebb8",
-      "t": "تعرض قائمة PNG خيار “Include drawing data”. ولم نتحقق مما إذا كان PNG المصدر يعيد الفتح للتحرير."
+      "h": "84f326d80395",
+      "t": "**نعم، إذا قمت بتضمين الرسم عند تصديره.** في تطبيق الويب المستضاف ذاتياً على Linux، فعّلنا Embed scene وأفلتنا ملف PNG المصدّر على لوحة Excalidraw فارغة. تمكنّا من تعديل النص وتحريك المستطيل بشكل منفصل. مع إيقاف Embed scene، تحرك الرسم كصورة واحدة."
     },
     "alt:tldraw:app:excalidraw.rev.qa[1].sources[0]": {
       "h": "9303c16b6f7a",

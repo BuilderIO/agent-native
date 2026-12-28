@@ -225,8 +225,8 @@
       "t": "O que acontece se o WordCraft travar enquanto estou escrevendo?"
     },
     "alt:word:app:wordcraft.rev.qa[0].a": {
-      "h": "866d0f38671b",
-      "t": "O WordCraft diz que seu aplicativo de desktop **salva cópias de recuperação, exceto para arquivos protegidos por senha**. Não verificamos a recuperação na edição web."
+      "h": "0293de1fdbf7",
+      "t": "**Salve antes de recarregar o WordCraft no navegador.** Na edição web, o AutoSave parecia estar desativado. Confirmamos o aviso de recarregamento do navegador e perdemos a edição não salva.\n\nO WordCraft diz que seu aplicativo para desktop salva cópias de recuperação, exceto em arquivos protegidos por senha. Não testamos recuperação após travamento nem recarregar com o AutoSave ativado."
     },
     "alt:word:app:wordcraft.rev.qa[0].sources[0]": {
       "h": "b0b246d2efc7",

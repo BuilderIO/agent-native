@@ -637,8 +637,8 @@
       "t": "Open WebUI avec une image de télescope jointe à une discussion et le libellé de galerie suggéré par le modèle"
     },
     "rev:open-webui:perf": {
-      "h": "c156c9d7ca94",
-      "t": "En combien de temps pouvez-vous commencer à taper, passer d’une longue conversation à une autre ou coller un long rapport ? C’est ce que couvre la note de vitesse. Elle ne dit rien du temps que met l’IA à répondre. Le serveur local d’Open WebUI tournait déjà lorsque nous avons lancé Chrome. Le démarrer depuis le début a porté l’attente habituelle à environ cinq secondes et demie."
+      "h": "f1cc9587942c",
+      "t": "**Jan a été la plus rapide pour coller un long brouillon**, tandis que Gemini a été de loin la plus lente pour le remplacer. L’ouverture semblait à peu près la même pour les quatre."
     },
     "rev:open-webui:story:bring-chats.heading": {
       "h": "052ac4b4189f",

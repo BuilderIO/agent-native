@@ -221,8 +221,8 @@
       "t": "¿Puedo seguir editando un PNG que envío desde Excalidraw?"
     },
     "alt:tldraw:app:excalidraw.rev.qa[1].a": {
-      "h": "655fda9cebb8",
-      "t": "El menú PNG ofrece “Include drawing data”. No comprobamos si el PNG exportado vuelve a abrirse para editarlo."
+      "h": "84f326d80395",
+      "t": "**Sí, si incrustas el dibujo al exportarlo.** En la aplicación web autoalojada en Linux, activamos Embed scene y soltamos el PNG exportado en un lienzo en blanco de Excalidraw. Pudimos editar el texto y mover el rectángulo por separado. Con Embed scene desactivado, el dibujo se movió como una sola imagen."
     },
     "alt:tldraw:app:excalidraw.rev.qa[1].sources[0]": {
       "h": "9303c16b6f7a",

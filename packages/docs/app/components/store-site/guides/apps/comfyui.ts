@@ -83,10 +83,10 @@ export const comfyui: AppGuide = {
           cells: [
             {
               status: "verified",
-              text: "ComfyUI documents it",
+              text: "Workflow restored",
               source: "https://docs.comfy.org/basic-concepts/workflow",
             },
-            "Dragging a workflow PNG onto the canvas restores its steps, as long as you still have the source photos, models and add-ons.",
+            "Our PNG restored the steps even without the model. You’ll need the model to run them.",
           ],
         },
         {
@@ -115,7 +115,7 @@ export const comfyui: AppGuide = {
       "We checked ClickUp’s hardware comparison and Zapier’s guide to Midjourney’s web app on December 26, 2026. We didn’t test individual browsers or operating systems.",
     ],
     [
-      "We checked both apps’ documentation and read firsthand accounts. Get installs a modified copy of ComfyUI 0.49.0 that we didn’t test.",
+      "We checked both apps’ documentation and read firsthand accounts. Get installs a modified copy of ComfyUI 0.49.0 that we didn’t test.\n\nIn a separate check with ComfyUI 0.50.0 on a Mac, we simulated dropping a PNG onto an empty canvas in Chrome. All 16 nodes and 30 links came back even though the model was missing. A copy with the same pixels but no text metadata loaded as an image only. We didn’t run the workflow.",
     ],
     [
       "We used a Midjourney Basic plan only for the speed test. We didn’t test how closely either app follows a prompt or a reference picture.",

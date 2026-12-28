@@ -57,8 +57,8 @@
       "t": "**¿Se sentirán como en casa tus extensiones y tu configuración en VS Code (OSS)?**"
     },
     "rev:code-server:v.good[0]": {
-      "h": "3a845283157c",
-      "t": "**Coder dice que puedes copiar la configuración y los atajos de VS Code.** No hemos comprobado cuáles funcionan después del cambio."
+      "h": "da67e840fbf0",
+      "t": "**Nuestro atajo personalizado sobrevivió a un reinicio.** En code-server autoalojado, nuestros ajustes copiados de VS Code también mantuvieron el tema claro, los números de línea relativos y el ajuste de línea."
     },
     "rev:code-server:v.good[1]": {
       "h": "b706811ad377",
@@ -105,8 +105,8 @@
       "t": "**Zed fue mucho más rápido en las tres tareas con archivos grandes.** VS Code quedó segundo, luego Cursor. VS Code (OSS) fue el más lento de los cuatro."
     },
     "rev:code-server:method[0][0]": {
-      "h": "a3742b73d0e5",
-      "t": "Retiramos las notas de Funciones y General de VS Code (OSS) porque no pudimos verificar suficientes funciones en la versión que instala Get. Las funciones marcadas como desconocidas aún podrían funcionar."
+      "h": "a11144cd9aca",
+      "t": "Retiramos las notas de Funciones y General de VS Code (OSS) porque no pudimos verificar suficientes funciones en la versión que instala Get. Las funciones marcadas como desconocidas aún podrían funcionar. Copiamos settings.json y keybindings.json que creamos para la prueba en code-server 4.150.0 autoalojado en un Mac. Antes y después de reiniciar el servidor, comprobamos el tema, los números de línea relativos y el ajuste de línea, luego usamos Alt+Shift+U y comprobamos el texto guardado. No probamos este traslado en la versión que instala Get."
     },
     "rev:code-server:method[1][0]": {
       "h": "86cd4ebc3157",
@@ -157,8 +157,8 @@
       "t": "Los ajustes copiados funcionaron"
     },
     "rev:code-server:compat.table.row[1].c[1]": {
-      "h": "97f79bbef548",
-      "t": "**Coder dice que puedes copiar la configuración y los atajos de VS Code.** Las pestañas del navegador cuando lo alojas por tu cuenta pueden interceptar algunos atajos."
+      "h": "586319cd0349",
+      "t": "**Nuestros ajustes y un atajo funcionaron en code-server autoalojado.** Las pestañas del navegador en sesiones autoalojadas pueden interceptar algunos atajos."
     },
     "rev:code-server:compat.table.row[2].c[0]": {
       "h": "afa18d17d255",
@@ -229,8 +229,8 @@
       "t": "¿Puedes conservar tus atajos de VS Code?"
     },
     "rev:code-server:story:feel.b[0].t[0]": {
-      "h": "ca438a3e30dc",
-      "t": "**Puedes copiar tus atajos de VS Code, según Coder.** En una sesión autohospedada, el navegador aún puede interceptar un atajo y cerrar una pestaña del navegador cuando querías cerrar un archivo."
+      "h": "2502e8705e12",
+      "t": "**Alt+Shift+U convirtió el texto seleccionado a mayúsculas.** Copiamos un atajo personalizado en code-server 4.150.0 autoalojado en un Mac. Volvió a funcionar tras reiniciar el servidor y abrir el editor en un perfil nuevo de Chrome. El navegador aún puede interceptar un atajo y cerrar una pestaña cuando querías cerrar un archivo."
     },
     "rev:code-server:story:feel.b[1].img[0].alt": {
       "h": "d9f008db502a",

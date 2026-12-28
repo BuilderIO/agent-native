@@ -137,8 +137,8 @@
       "t": "**您也可以修改應用程式本身。**模組能做到比擴充功能更多的事。例如，有個模組會把已開啟的檔案移到可搜尋的側邊欄。"
     },
     "alt:vs-code:app:code-server.rev.good[2]": {
-      "h": "0c62b62fdcee",
-      "t": "**您可以沿用自己的快捷鍵。** Coder 表示，您可以複製 VS Code 的設定和鍵盤快捷鍵。"
+      "h": "da67e840fbf0",
+      "t": "**我們的自訂快捷鍵在重新啟動後依然有效。** 在自架的 code-server 中，複製過來的 VS Code 設定也保留了淺色主題、相對行號和自動換行。"
     },
     "alt:vs-code:app:code-server.rev.bad[0]": {
       "h": "c0bf775158c0",
@@ -509,8 +509,8 @@
       "t": "來自 Open VSX"
     },
     "alt:vs-code:compat.table.row[0].c[2]": {
-      "h": "bd8342529330",
-      "t": "**Coder 表示，您可以複製 VS Code 設定和鍵盤快捷鍵。**Open VSX 上有 Python 和 Jupyter。"
+      "h": "ade878de0c9a",
+      "t": "**我們的設定和一個快捷鍵在自架的 code-server 中生效了。** Python 和 Jupyter 可在 Open VSX 中找到。"
     },
     "alt:vs-code:compat.table.row[1].c[0]": {
       "h": "9d1eca48679d",

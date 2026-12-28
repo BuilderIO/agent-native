@@ -740,23 +740,23 @@
       "h": "9b19e8f36645",
       "t": "Die Geschwindigkeitsnote von Excalidraw stammt aus unserem Sitzplan-Test mit tldraw. Beide Editoren liefen offline auf unseren eigenen Testseiten mit jeweils 3.240 Plätzen pro Diagramm. OmniGraffle war in diesem Test nicht dabei."
     },
-    "cmp:omnigraffle:trial.scope": {
+    "cmp:omnigraffle:add[0].scope": {
       "h": "8415a66a196a",
       "t": "Medianzeiten für vier Aufgaben, jeweils drei Durchläufe in Graphviz Online und Mermaid Live Editor · Linux · 27. Dezember 2026"
     },
-    "cmp:omnigraffle:trial.summary": {
+    "cmp:omnigraffle:add[0].summary": {
       "h": "8580074bf5a5",
       "t": "**Mermaid Live Editor zeichnete ein großes Flussdiagramm fast sofort neu** nach einer Beschriftungsänderung oder einem Einfügen, das das gesamte Diagramm ersetzte. Graphviz Online brauchte mehrere Sekunden, um eine der beiden Änderungen zu zeigen.\n\nMermaid öffnete das Diagramm ebenfalls schneller. Beide speicherten ein PNG in etwa einer Drittelsekunde."
     },
-    "cmp:omnigraffle:trial.method": {
+    "cmp:omnigraffle:add[0].method": {
       "h": "12ef4df101c5",
       "t": "Am 27. Dezember 2026 haben wir Graphviz Online und den Mermaid Live Editor von lokalen Kopien auf einem Linux-Computer (8 Kerne, 30 GB Arbeitsspeicher) gemessen, offline in Chromium 156, ohne Anmeldung und mit einem neuen leeren Profil für jeden Durchlauf einer App. Wir haben ein Flussdiagramm mit 300 Knoten und 450 Verbindungen erstellt und es sowohl als DOT-Text als auch als Mermaid-Text geschrieben. Beim Öffnen haben wir die Navigation gemessen, bis die gesamte Zeichnung auf dem Bildschirm zu sehen war. Beim Ändern einer Bezeichnung haben wir die Bearbeitung des Namens eines Knotens per Tastatur gemessen, bis die neue Zeichnung erschien. Beim Ersetzen haben wir das Einfügen eines zweiten Diagramms gleicher Größe gemessen, bis es gezeichnet war. Beim Export haben wir vom Klick auf den Download gemessen, bis die PNG-Datei vollständig war, in beiden Editoren bei einer Breite von 1.216 Pixeln. Nach jeder Aufgabe haben wir alle 300 Knoten, 450 Verbindungen und Bezeichnungen überprüft. Für jede Aufgabe erhält eine App ohne Abzug eine Zehntelsekunde, und eine Aufgabe zählt nur, wenn mindestens eine App eine Sekunde oder länger benötigte. Der Export dauerte in beiden Editoren unter einer Sekunde und zählt daher nicht für die Bewertung. Über drei Durchläufe haben wir abwechselnd den jeweils anderen Editor zuerst ausgeführt. Die Layouts sehen in jedem Editor anders aus. Graphviz Online zeichnete das Diagramm als eine hohe Spalte, sodass das Gesamtbild auf einen Blick schwer zu lesen ist. Diese Bewertungen vergleichen nur diese beiden Editoren unter Linux. Sie umfassen nicht die gehosteten Seiten, Excalidraw, draw.io oder tldraw und werden nicht mit diesen Tests zusammengefasst."
     },
-    "cmp:omnigraffle:trial.gn[Graphviz Online]": {
+    "cmp:omnigraffle:add[0].gn[Graphviz Online]": {
       "h": "c269fd84207c",
       "t": "Dieser separate Linux-Test vergleicht nur Graphviz Online und Mermaid Live Editor. Die Noten umfassen nicht draw.io, Excalidraw oder tldraw."
     },
-    "cmp:omnigraffle:trial.gn[Mermaid Live Editor]": {
+    "cmp:omnigraffle:add[0].gn[Mermaid Live Editor]": {
       "h": "c269fd84207c",
       "t": "Dieser separate Linux-Test vergleicht nur Graphviz Online und Mermaid Live Editor. Die Noten umfassen nicht draw.io, Excalidraw oder tldraw."
     },
@@ -764,25 +764,53 @@
       "h": "4c8bde0c9645",
       "t": "Die Linux-Ergebnisse vergleichen Graphviz Online mit Mermaid Live Editor. OmniGraffle war nicht in diesem Test."
     },
-    "cmp:omnigraffle:add[0].scope": {
+    "cmp:omnigraffle:add[1].scope": {
       "h": "77bb340d2881",
       "t": "Drei Runden pro Durchgang · 27. Dezember 2026"
     },
-    "cmp:omnigraffle:add[0].metric": {
+    "cmp:omnigraffle:add[1].metric": {
       "h": "9e7f6efbec66",
       "t": "OmniGraffle und Excalidraw auf einem Mac"
     },
-    "cmp:omnigraffle:add[0].summary": {
+    "cmp:omnigraffle:add[1].summary": {
       "h": "99d2803fbad7",
       "t": "Excalidraw öffnete eine Zeichnung mit 2,400 Formen in unter einer Sekunde. OmniGraffle brauchte fast zehn Sekunden allein, um sein Fenster zu zeigen. Das Duplizieren von 10,000 Formen und ihr Löschen dauerten in OmniGraffle jeweils über zehn Sekunden und in Excalidraw unter einer Sekunde."
     },
-    "cmp:omnigraffle:add[0].method": {
+    "cmp:omnigraffle:add[1].method": {
       "h": "1a68b0283caa",
       "t": "27. Dezember 2026 · Wir haben OmniGraffle 7.26.1 und Excalidraw in Chrome 159 auf einem Mac mit macOS 26.6.2 ausgeführt. Wir haben Excalidraw geladen, bevor wir offline gegangen sind. Wir haben dieselben Zeichnungen im jeweiligen eigenen Format der beiden Apps erstellt. Beide Apps liefen bereits. Das Öffnen endete, als das Fenster von OmniGraffle erschien, weil wir seinen Bildschirm nicht aufzeichnen konnten. Für Excalidraw haben wir gewartet, bis die Zeichnung erschien. Das gibt OmniGraffle einen Vorsprung. Wir haben das Öffnen wiederholt, nachdem ein früherer Test auch den Start von OmniGraffle umfasst hatte.\n\nWir haben alle 10,000 Formen ausgewählt, bevor die Uhr startete. Wir haben ab dem Tastendruck gemessen, bis es 20,000 Formen gab oder die Zeichenfläche leer war. Wir haben den Auswahlstatus von OmniGraffle und die Zeichenfläche von Excalidraw geprüft. Die Zeitmesswerkzeuge liefen bereits, sodass die Uhren weder den Start der Skripte noch Wartezeiten umfassen. Wir haben Move vor der ersten Runde durch Delete ersetzt, weil das Verschieben der Auswahl mit einem Tastendruck in der OmniGraffle-Übung zu einem Timeout führte. Wir haben den PNG-Export weggelassen, weil die Apps an unterschiedlichen Stellen des Speicher-Dialogs mit dem Schreiben begannen. Wir haben abgewechselt, welche App zuerst an der Reihe war, und alle drei Runden behalten. Die Löschzeiten von Excalidraw lagen zwischen 144 und 191 ms, eine Spanne von 32.4% des Medians. Der Unterschied von 47 ms lag innerhalb unserer Toleranz von 100 ms."
     },
-    "cmp:omnigraffle:add[0].gn[OmniGraffle]": {
-      "h": "0431420570cf",
-      "t": "Der Mac-Vergleich mit Excalidraw gibt OmniGraffle sofort Kredit, sobald sein Fenster erschien. Die Ergebnisse von Graphviz Online stammen aus einem separaten Linux-Vergleich."
+    "cmp:omnigraffle:trial.summary": {
+      "h": "418a4a11044a",
+      "t": "**Excalidraw war bei unseren drei Flussdiagramm-Aufgaben insgesamt am schnellsten.** Graphviz Online öffnete den Graphen am schnellsten, brauchte aber mehr als viermal so lange wie die beiden anderen, um eine Beschriftung zu ändern oder den Graphen auszutauschen. OmniGraffle öffnete ihn am langsamsten."
+    },
+    "cmp:omnigraffle:trial.scope": {
+      "h": "cd6454198007",
+      "t": "Drei Runden pro Aufgabe · Mac · 28. Dezember 2026"
+    },
+    "cmp:omnigraffle:trial.method": {
+      "h": "287b18d5d8c0",
+      "t": "Am 28. Dezember 2026 haben wir OmniGraffle 7.26.1, Excalidraw auf excalidraw.com und Graphviz Online auf einem Mac mini mit M1-Chip, 16 GB Arbeitsspeicher und macOS 26.6.2 ausgeführt, die beiden Websites in Chrome 159. Alle drei verwendeten ein Raster aus 300 Knoten und 450 Verbindungen. Wir haben es geöffnet, die Beschriftung eines Knotens geändert und es durch einen zweiten Graphen mit 300 Knoten ersetzt. Jede Zeit lief bis zur letzten Änderung auf dem Bildschirm, abgelesen von einem Bildschirmrekorder. In drei Runden begann jeweils eine andere App, und für jede Aufgabe zählt die mittlere Zeit. Graphviz Online hat keine Datei zum Öffnen, deshalb haben wir eine Webadresse geöffnet, die den Graphen enthält. Zum Ändern der Beschriftung haben wir in OmniGraffle und Excalidraw bei bereits ausgewähltem Knoten eine neue eingetippt und in Graphviz Online ein Wort im Text geändert. Das Tippen zählt jeweils mit. Die Linien in Excalidraw waren nicht mit den Kästen verbunden. OmniGraffle lief in einer bereits bestehenden Testversion, und die Websites waren nach einem Übungsdurchgang im Cache."
+    },
+    "orig:omnigraffle:perf.summary": {
+      "h": "418a4a11044a",
+      "t": "**Excalidraw war bei unseren drei Flussdiagramm-Aufgaben insgesamt am schnellsten.** Graphviz Online öffnete den Graphen am schnellsten, brauchte aber mehr als viermal so lange wie die beiden anderen, um eine Beschriftung zu ändern oder den Graphen auszutauschen. OmniGraffle öffnete ihn am langsamsten."
+    },
+    "orig:omnigraffle:perf.scope": {
+      "h": "cd6454198007",
+      "t": "Drei Runden pro Aufgabe · Mac · 28. Dezember 2026"
+    },
+    "orig:omnigraffle:perf.method": {
+      "h": "5dd776d0d59d",
+      "t": "Am 28. Dezember 2026 haben wir OmniGraffle 7.26.1, Excalidraw auf excalidraw.com und Graphviz Online auf einem Mac mini mit M1-Chip, 16 GB Arbeitsspeicher und macOS 26.6.2 ausgeführt, die beiden Websites in Chrome 159. Alle drei verwendeten ein Raster aus 300 Knoten und 450 Verbindungen. Wir haben es geöffnet, die Beschriftung eines Knotens geändert und es durch einen zweiten Graphen mit 300 Knoten ersetzt. Jede Zeit lief bis zur letzten Änderung auf dem Bildschirm, abgelesen von einem Bildschirmrekorder. In drei Runden begann jeweils eine andere App, und für jede Aufgabe zählt die mittlere Zeit."
+    },
+    "orig:omnigraffle:perf.limits": {
+      "h": "cb53a6201cf2",
+      "t": "Graphviz Online hat keine Datei zum Öffnen, deshalb haben wir eine Webadresse geöffnet, die den Graphen enthält. Zum Ändern der Beschriftung haben wir in OmniGraffle und Excalidraw bei bereits ausgewähltem Knoten eine neue eingetippt und in Graphviz Online ein Wort im Text geändert. Das Tippen zählt jeweils mit. Die Linien in Excalidraw waren nicht mit den Kästen verbunden. OmniGraffle lief in einer bereits bestehenden Testversion, und die Websites waren nach einem Übungsdurchgang im Cache."
+    },
+    "orig:omnigraffle:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "So haben wir gemessen und alle Durchläufe"
     }
   }
 }

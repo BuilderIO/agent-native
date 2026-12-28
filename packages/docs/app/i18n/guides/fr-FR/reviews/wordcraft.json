@@ -133,8 +133,8 @@
       "t": "**LibreOffice Writer a ouvert et enregistré les longs documents illustrés le plus rapidement, tandis que WordCraft a remplacé le texte dans tout un brouillon le plus vite.** Cette modification a pris plus de cinq minutes dans ONLYOFFICE et seulement quelques secondes dans Word et les deux autres éditeurs."
     },
     "rev:wordcraft:method[0][0]": {
-      "h": "3d6fa8efe176",
-      "t": "La note de WordCraft pour les Fonctionnalités est passée de B à C, car l’exportation PDF et la comparaison de deux brouillons sont désormais considérées comme partiellement disponibles. L’exportation PDF a fonctionné sur un document court dans l’application Mac, mais la version web ne nous a fourni aucun fichier. La comparaison de deux brouillons nécessite l’application de bureau WordCraft."
+      "h": "eb76e9061213",
+      "t": "La note de WordCraft pour les Fonctionnalités est passée de B à C, car l’exportation PDF et la comparaison de deux brouillons sont désormais considérées comme partiellement disponibles. L’exportation PDF a fonctionné sur un document court dans l’application Mac, mais la version web ne nous a fourni aucun fichier. La comparaison de deux brouillons nécessite l’application de bureau WordCraft. Lors d’une vérification distincte, nous avons exécuté WordCraft web 0.21.0 en local dans Chrome sur Mac. Nous avons saisi un mot dans un nouveau document et rechargé sans enregistrer. Après avoir confirmé l’avertissement, WordCraft est revenu à l’écran d’accueil sans fichiers récents ni invite de récupération."
     },
     "rev:wordcraft:method[1][0]": {
       "h": "240adf17ba04",
@@ -337,8 +337,8 @@
       "t": "WordCraft est-il sûr pour les documents importants ?"
     },
     "rev:wordcraft:qa[1][1]": {
-      "h": "290e6fb8ca88",
-      "t": "WordCraft affirme que son application de bureau **enregistre des copies de récupération, sauf pour les fichiers protégés par mot de passe**. Nous n’avons pas vérifié la récupération dans la version installée ici."
+      "h": "0293de1fdbf7",
+      "t": "**Enregistrez avant de recharger WordCraft dans votre navigateur.** Dans l’édition web, AutoSave semblait désactivé. Nous avons confirmé l’avertissement de rechargement du navigateur et perdu notre modification non enregistrée.\n\nWordCraft indique que son application de bureau enregistre des copies de récupération, sauf pour les fichiers protégés par mot de passe. Nous n’avons pas testé la récupération après plantage ni le rechargement avec AutoSave activé."
     },
     "rev:wordcraft:qa[1][2]": {
       "h": "c4666edef3b8",

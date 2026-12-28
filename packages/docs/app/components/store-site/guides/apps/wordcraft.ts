@@ -116,7 +116,7 @@ export const wordcraft: AppGuide = {
   original: "word",
   method: [
     [
-      "WordCraft’s Features grade went from a B to a C because PDF export and comparing two drafts now count as partly there. PDF export worked on a short document in the Mac app, but the web edition gave us no file. Comparing two drafts needs WordCraft’s desktop app.",
+      "WordCraft’s Features grade went from a B to a C because PDF export and comparing two drafts now count as partly there. PDF export worked on a short document in the Mac app, but the web edition gave us no file. Comparing two drafts needs WordCraft’s desktop app. In a separate check, we ran WordCraft web 0.21.0 locally in Chrome on a Mac. We typed one word in a new document and reloaded without saving. After we confirmed the warning, WordCraft returned to the start screen with no recent files or recovery prompt.",
     ],
     [
       "Word is the reference for its own format, so its Compatibility says Native. Overall leaves it out.",
@@ -255,7 +255,7 @@ export const wordcraft: AppGuide = {
     ],
     [
       "Is WordCraft safe for important documents?",
-      "WordCraft says its desktop app **saves recovery copies except for password-protected files**. We haven’t checked recovery in the version you install here.",
+      "**Save before reloading WordCraft in your browser.** In the web edition, AutoSave appeared to be off. We confirmed the browser’s reload warning and lost our unsaved edit.\n\nWordCraft says its desktop app saves recovery copies except for password-protected files. We didn’t test crash recovery or reloading with AutoSave on.",
       "How WordCraft recovers your work",
       "https://github.com/storytold/wordcraft/blob/main/docs/recovery.md",
     ],

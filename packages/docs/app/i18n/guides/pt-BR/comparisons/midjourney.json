@@ -369,8 +369,8 @@
       "t": "Posso copiar a receita de outra pessoa no ComfyUI?"
     },
     "alt:midjourney:app:comfyui.rev.qa[1].a": {
-      "h": "fb06443f2450",
-      "t": "**Arraste o PNG para a tela para carregar qualquer fluxo de trabalho salvo.** Se nada aparecer, peça o arquivo do fluxo de trabalho e confira se você tem os modelos e complementos necessários."
+      "h": "cd86ec594741",
+      "t": "**Solte o PNG na tela para carregar qualquer fluxo de trabalho salvo.** Se você vir apenas a imagem, peça o arquivo do fluxo de trabalho. Você precisará dos modelos e complementos certos para executá-lo."
     },
     "alt:midjourney:app:comfyui.rev.qa[1].sources[0]": {
       "h": "27200461804a",
@@ -445,12 +445,12 @@
       "t": "Editável como imagem"
     },
     "alt:midjourney:compat.table.row[1].c[1]": {
-      "h": "29427f95d99b",
-      "t": "PNG pode carregar sua receita (documentação)"
+      "h": "266f91a5a45d",
+      "t": "O PNG pode carregar sua receita"
     },
     "alt:midjourney:compat.table.row[1].c[2]": {
-      "h": "31158654c58e",
-      "t": "Arraste um PNG criado no ComfyUI de volta para a tela para reabrir as etapas. **Você ainda vai precisar dos modelos e complementos usados nele.**"
+      "h": "82aee576c241",
+      "t": "Arraste um PNG feito no ComfyUI de volta para a tela para reabrir suas etapas. **Você precisará dos modelos e complementos para executar essas etapas.**"
     },
     "alt:midjourney:cred[0].text": {
       "h": "7a88fc80f62f",
@@ -537,8 +537,8 @@
       "t": "**Mantenha o Midjourney para ideias rápidas** como capa de livro ou ilustração de slide, onde você quer digitar uma frase e pular a configuração do modelo.\n\n**Escolha o InvokeAI para criar uma imagem a partir de um prompt e retocar uma parte de cada vez.** Seu painel Generate é um formulário, e o Model Manager instala um modelo inicial para você.\n\n**Escolha o ComfyUI para um catálogo de fotos de produtos que precisam do mesmo tratamento.** Você pode salvar as etapas, mudar um pedaço e executá-las de novo.\n\nAs duas ferramentas locais mantêm as imagens de clientes na sua máquina quando você fornece um modelo local e memória suficiente (pelo menos 16 GB recomendados em um Mac)."
     },
     "cmp:midjourney:method": {
-      "h": "67ccc1378f8f",
-      "t": "Verificamos a documentação dos três apps e lemos relatos em primeira mão. Verificamos a comparação de hardware do ClickUp e o guia do Zapier para o app web do Midjourney em 26 de dezembro de 2026. Não testamos navegadores ou sistemas operacionais individuais. As linhas do InvokeAI vêm da documentação da sua versão 7.0.1. Fizemos imagens com o app, mas não testamos os recursos da tabela. Usamos um plano Basic do Midjourney apenas no teste de velocidade. Não testamos quão de perto qualquer app segue um prompt ou uma imagem de referência. Deixamos criar variações de uma imagem fora da tabela de recursos. O Get instala uma cópia modificada do ComfyUI 0.49.0 que não testamos. Fizemos a imagem da chaleira do InvokeAI em 24 de dezembro de 2026, em um Mac com 16 GB de memória, com um modelo no mesmo Mac. As imagens concluídas do Midjourney são exemplos compartilhados por Dennis Sylvester Hurd e Chikorita.\n\nÚltima atualização em dezembro de 2026."
+      "h": "163857b77782",
+      "t": "Verificamos a documentação dos três apps e lemos relatos em primeira mão. Verificamos a comparação de hardware do ClickUp e o guia do Zapier para o app web do Midjourney em 26 de dezembro de 2026. Não testamos navegadores ou sistemas operacionais individuais. As linhas do InvokeAI vêm da documentação da sua versão 7.0.1. Fizemos imagens com o app, mas não testamos os recursos da tabela. Usamos um plano Basic do Midjourney apenas no teste de velocidade. Não testamos quão de perto qualquer app segue um prompt ou uma imagem de referência. Deixamos criar variações de uma imagem fora da tabela de recursos. O Get instala uma cópia modificada do ComfyUI 0.49.0 que não testamos.\n\nEm uma verificação separada com o ComfyUI 0.50.0 em um Mac, simulamos soltar um PNG em uma tela vazia no Chrome. Todos os 16 nós e 30 links voltaram mesmo sem o modelo. Uma cópia com os mesmos pixels, mas sem metadados de texto, carregou apenas como imagem. Não executamos o fluxo de trabalho.\n\nFizemos a imagem da chaleira do InvokeAI em 24 de dezembro de 2026, em um Mac com 16 GB de memória, com um modelo no mesmo Mac. As imagens concluídas do Midjourney são exemplos compartilhados por Dennis Sylvester Hurd e Chikorita.\n\nÚltima atualização em dezembro de 2026."
     },
     "cmp:midjourney:row:pictures-from-a-description.note": {
       "h": "4d684e8dd2cf",

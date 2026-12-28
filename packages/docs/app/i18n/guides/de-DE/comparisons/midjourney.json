@@ -369,8 +369,8 @@
       "t": "Kann ich das ComfyUI-Rezept einer anderen Person kopieren?"
     },
     "alt:midjourney:app:comfyui.rev.qa[1].a": {
-      "h": "fb06443f2450",
-      "t": "**Ziehen Sie die PNG-Datei auf die Arbeitsfläche, um einen gespeicherten Workflow zu laden.** Wenn nichts angezeigt wird, fragen Sie nach der Workflow-Datei und prüfen Sie, ob Sie die erforderlichen Modelle und Add-ons haben."
+      "h": "cd86ec594741",
+      "t": "**Ziehe die PNG auf die Arbeitsfläche, um einen gespeicherten Workflow zu laden.** Wenn du nur das Bild siehst, frage nach der Workflow-Datei. Zum Ausführen brauchst du die passenden Modelle und Erweiterungen."
     },
     "alt:midjourney:app:comfyui.rev.qa[1].sources[0]": {
       "h": "27200461804a",
@@ -445,12 +445,12 @@
       "t": "Als Bild bearbeitbar"
     },
     "alt:midjourney:compat.table.row[1].c[1]": {
-      "h": "29427f95d99b",
-      "t": "PNG kann sein Rezept tragen (Dokumentation)"
+      "h": "266f91a5a45d",
+      "t": "PNG kann sein Rezept enthalten"
     },
     "alt:midjourney:compat.table.row[1].c[2]": {
-      "h": "31158654c58e",
-      "t": "Ziehen Sie eine in ComfyUI erstellte PNG-Datei zurück auf die Arbeitsfläche, um die einzelnen Schritte wieder zu öffnen. **Die verwendeten Modelle und Add-ons benötigen Sie weiterhin.**"
+      "h": "82aee576c241",
+      "t": "Ziehe eine in ComfyUI erstellte PNG zurück auf die Arbeitsfläche, um ihre Schritte wieder zu öffnen. **Zum Ausführen dieser Schritte brauchst du die Modelle und Erweiterungen.**"
     },
     "alt:midjourney:cred[0].text": {
       "h": "7a88fc80f62f",
@@ -537,8 +537,8 @@
       "t": "**Behalte Midjourney für schnelle Ideen** wie ein Buchcover oder eine Folienillustration, wenn du einen Satz tippen und die Einrichtung des Modells überspringen willst.\n\n**Wähle InvokeAI, um ein Bild aus einem Prompt zu erstellen und einen Teil nach dem anderen zu retuschieren.** Sein Generate-Bereich ist ein Formular, und der Model Manager installiert ein Startmodell für dich.\n\n**Wähle ComfyUI für einen Katalog von Produktfotos, die gleich behandelt werden müssen.** Du kannst die Schritte speichern, ein Stück ändern und sie erneut ausführen.\n\nBeide lokalen Werkzeuge behalten Kundenbilder auf deinem Rechner, wenn du ein lokales Modell und genug Speicher bereitstellst (mindestens 16 GB auf einem Mac empfohlen)."
     },
     "cmp:midjourney:method": {
-      "h": "67ccc1378f8f",
-      "t": "Wir haben die Dokumentation aller drei Apps geprüft und Berichte aus erster Hand gelesen. Wir haben den Hardwarevergleich von ClickUp und den Guide von Zapier zur Web-App von Midjourney am 26. Dezember 2026 geprüft. Wir haben keine einzelnen Browser oder Betriebssysteme getestet. Die Zeilen von InvokeAI stammen aus seiner Dokumentation zu Version 7.0.1. Wir haben Bilder mit der App erstellt, aber die Funktionen in der Tabelle nicht getestet. Einen Midjourney-Basic-Tarif haben wir nur für den Geschwindigkeitstest genutzt. Wir haben nicht getestet, wie nah eine App einem Prompt oder einem Referenzbild folgt. Wir haben das Erstellen von Variationen eines Bildes aus der Funktionstabelle gelassen. Get installiert eine modifizierte Kopie von ComfyUI 0.49.0, die wir nicht getestet haben. Wir haben das Wasserkocher-Bild von InvokeAI am 24. Dezember 2026 auf einem Mac mit 16 GB Arbeitsspeicher erstellt, mit einem Modell auf demselben Mac. Die fertigen Midjourney-Bilder sind Beispiele, die Dennis Sylvester Hurd und Chikorita geteilt haben.\n\nZuletzt aktualisiert im Dezember 2026."
+      "h": "163857b77782",
+      "t": "Wir haben die Dokumentation aller drei Apps geprüft und Berichte aus erster Hand gelesen. Wir haben den Hardwarevergleich von ClickUp und den Guide von Zapier zur Web-App von Midjourney am 26. Dezember 2026 geprüft. Wir haben keine einzelnen Browser oder Betriebssysteme getestet. Die Zeilen von InvokeAI stammen aus seiner Dokumentation zu Version 7.0.1. Wir haben Bilder mit der App erstellt, aber die Funktionen in der Tabelle nicht getestet. Einen Midjourney-Basic-Tarif haben wir nur für den Geschwindigkeitstest genutzt. Wir haben nicht getestet, wie nah eine App einem Prompt oder einem Referenzbild folgt. Wir haben das Erstellen von Variationen eines Bildes aus der Funktionstabelle gelassen. Get installiert eine modifizierte Kopie von ComfyUI 0.49.0, die wir nicht getestet haben.\n\nIn einer separaten Prüfung mit ComfyUI 0.50.0 auf einem Mac simulierten wir das Ablegen einer PNG auf einer leeren Arbeitsfläche in Chrome. Alle 16 Knoten und 30 Verbindungen kamen zurück, obwohl das Modell fehlte. Eine Kopie mit denselben Pixeln, aber ohne Text-Metadaten, wurde nur als Bild geladen. Wir haben den Workflow nicht ausgeführt.\n\nWir haben das Wasserkocher-Bild von InvokeAI am 24. Dezember 2026 auf einem Mac mit 16 GB Arbeitsspeicher erstellt, mit einem Modell auf demselben Mac. Die fertigen Midjourney-Bilder sind Beispiele, die Dennis Sylvester Hurd und Chikorita geteilt haben.\n\nZuletzt aktualisiert im Dezember 2026."
     },
     "cmp:midjourney:row:pictures-from-a-description.note": {
       "h": "4d684e8dd2cf",

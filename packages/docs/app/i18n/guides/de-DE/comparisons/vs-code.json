@@ -137,8 +137,8 @@
       "t": "**Sie können die App selbst anpassen.** Mods können mehr als Extensions. Einer verschiebt beispielsweise Ihre geöffneten Dateien in eine durchsuchbare Seitenleiste."
     },
     "alt:vs-code:app:code-server.rev.good[2]": {
-      "h": "0c62b62fdcee",
-      "t": "**Sie können Ihre Tastenkürzel übernehmen.** Laut Coder können Sie Ihre VS-Code-Einstellungen und Tastenkürzel kopieren."
+      "h": "da67e840fbf0",
+      "t": "**Unser eigenes Tastenkürzel überstand einen Neustart.** In selbst gehostetem code-server behielten unsere kopierten VS-Code-Einstellungen auch das helle Design, relative Zeilennummern und den Zeilenumbruch bei."
     },
     "alt:vs-code:app:code-server.rev.bad[0]": {
       "h": "c0bf775158c0",
@@ -509,8 +509,8 @@
       "t": "Aus Open VSX"
     },
     "alt:vs-code:compat.table.row[0].c[2]": {
-      "h": "bd8342529330",
-      "t": "**Laut Coder können Sie Ihre VS-Code-Einstellungen und Tastenkürzel kopieren.** Python und Jupyter sind in Open VSX verfügbar."
+      "h": "ade878de0c9a",
+      "t": "**Unsere Einstellungen und ein Tastenkürzel funktionierten in selbst gehostetem code-server.** Python und Jupyter sind in Open VSX."
     },
     "alt:vs-code:compat.table.row[1].c[0]": {
       "h": "9d1eca48679d",

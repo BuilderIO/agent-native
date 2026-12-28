@@ -137,8 +137,8 @@
       "t": "**앱 자체를 원하는 대로 바꿀 수 있습니다.** 모드는 확장 프로그램보다 더 많은 것을 바꿀 수 있습니다. 예를 들어 열린 파일을 검색 가능한 사이드바로 옮기는 모드도 있습니다."
     },
     "alt:vs-code:app:code-server.rev.good[2]": {
-      "h": "0c62b62fdcee",
-      "t": "**기존 단축키를 가져올 수 있습니다.** Coder에 따르면 VS Code 설정과 키보드 단축키를 복사할 수 있습니다."
+      "h": "da67e840fbf0",
+      "t": "**사용자 지정 단축키가 재시작 후에도 유지되었습니다.** 자체 호스팅 code-server에서 복사한 VS Code 설정은 라이트 테마, 상대 줄 번호, 자동 줄바꿈도 그대로 유지했습니다."
     },
     "alt:vs-code:app:code-server.rev.bad[0]": {
       "h": "c0bf775158c0",
@@ -509,8 +509,8 @@
       "t": "Open VSX에서 제공"
     },
     "alt:vs-code:compat.table.row[0].c[2]": {
-      "h": "bd8342529330",
-      "t": "**Coder에 따르면 VS Code 설정과 키보드 단축키를 복사할 수 있습니다.** Python과 Jupyter는 Open VSX에서 사용할 수 있습니다."
+      "h": "ade878de0c9a",
+      "t": "**설정과 단축키 하나가 자체 호스팅 code-server에서 작동했습니다.** Python과 Jupyter는 Open VSX에 있습니다."
     },
     "alt:vs-code:compat.table.row[1].c[0]": {
       "h": "9d1eca48679d",

@@ -97,16 +97,16 @@
       "t": "ComfyUIs Schritt zum Ändern der Größe neben dem kleineren Schmetterlingsfoto"
     },
     "rev:comfyui:perf": {
-      "h": "ed718ef2f046",
-      "t": "Midjourney war bei allen drei Bildaufgaben weit früher fertig als ComfyUI auf einem Mac mit 16 GB."
+      "h": "c8745d2b4c1c",
+      "t": "Midjourney war bei allen drei Bildaufgaben weit früher fertig als ComfyUI oder InvokeAI auf einem Mac mit 16 GB."
     },
     "rev:comfyui:method[0][0]": {
       "h": "d6e2ecdb1236",
       "t": "Wir prüften den Hardwarevergleich von ClickUp und die Anleitung von Zapier zur Web-App von Midjourney am 26. Dezember 2026. Wir testeten keine einzelnen Browser oder Betriebssysteme."
     },
     "rev:comfyui:method[1][0]": {
-      "h": "b546599e090a",
-      "t": "Wir haben die Dokumentation beider Apps geprüft und Erfahrungsberichte gelesen. Get installiert eine veränderte Kopie von ComfyUI 0.49.0, die wir nicht getestet haben."
+      "h": "085f5f67f7ee",
+      "t": "Wir haben die Dokumentation beider Apps geprüft und Erfahrungsberichte gelesen. Get installiert eine veränderte Kopie von ComfyUI 0.49.0, die wir nicht getestet haben.\n\nIn einer separaten Prüfung mit ComfyUI 0.50.0 auf einem Mac simulierten wir das Ablegen einer PNG auf einer leeren Arbeitsfläche in Chrome. Alle 16 Knoten und 30 Verbindungen kamen zurück, obwohl das Modell fehlte. Eine Kopie mit denselben Pixeln, aber ohne Text-Metadaten, wurde nur als Bild geladen. Wir haben den Workflow nicht ausgeführt."
     },
     "rev:comfyui:method[2][0]": {
       "h": "95f82dfacd40",
@@ -161,12 +161,12 @@
       "t": "Sie können eine neue Bearbeitung mit einem Midjourney-Download beginnen, aber er enthält **keinen ComfyUI-Workflow zum erneuten Öffnen**."
     },
     "rev:comfyui:compat.table.row[1].c[0]": {
-      "h": "3920b9304ed7",
-      "t": "Von ComfyUI dokumentiert"
+      "h": "447c7ce26288",
+      "t": "Workflow wiederhergestellt"
     },
     "rev:comfyui:compat.table.row[1].c[1]": {
-      "h": "68c678714451",
-      "t": "Wenn Sie eine Workflow-PNG-Datei auf die Arbeitsfläche ziehen, werden die Schritte wiederhergestellt, sofern Sie noch die Originalfotos, Modelle und Add-ons haben."
+      "h": "fcbffa0ea327",
+      "t": "Unsere PNG stellte die Schritte selbst ohne das Modell wieder her. Zum Ausführen brauchst du das Modell."
     },
     "rev:comfyui:compat.table.row[2].c[0]": {
       "h": "87ab7dffe537",
@@ -305,8 +305,8 @@
       "t": "Chikorita"
     },
     "orig:midjourney:perf.summary": {
-      "h": "ed718ef2f046",
-      "t": "Midjourney war bei allen drei Bildaufgaben weit früher fertig als ComfyUI auf einem Mac mit 16 GB."
+      "h": "c8745d2b4c1c",
+      "t": "Midjourney war bei allen drei Bildaufgaben weit früher fertig als ComfyUI oder InvokeAI auf einem Mac mit 16 GB."
     },
     "orig:midjourney:perf.scope": {
       "h": "c7bbff7041ca",
@@ -317,8 +317,8 @@
       "t": "Am 27. Dezember 2026 haben wir die Website von Midjourney im monatlichen Basic-Tarif (V7, Fast-Modus, quadratisch, Standard, Personalisierung aus) und ComfyUI 0.50.0 mit SDXL Base 1.0 auf einem Mac mit M4 und 16 GB Arbeitsspeicher gemessen. ComfyUI hat auf diesem Mac gerechnet, Midjourney auf seinen eigenen Servern über unsere Internetverbindung. Jede Aufgabe war eine Anfrage, die vier Bilder erzeugte, und wir haben sie dreimal ausgeführt. Gemessen haben wir vom Absenden der Anfrage, bis alle vier fertigen Bilder zu sehen waren und die Fortschrittsanzeige verschwunden war, einschließlich Wartezeit in einer Warteschlange. Die Bilder von ComfyUI waren 1024 × 1024 groß. Prompts schreiben, Remix wählen, die Maske malen und die Schritte laden geschah, bevor die Uhr lief. Die beiden Apps ändern einen Teil eines Bildes auf unterschiedliche Weise. Midjourney erzeugte das Bild mit Remix Strong aus einem neuen Prompt neu, während ComfyUI einen Bereich neu malte, den wir übermalt hatten. Bei Midjourney startete die Uhr beim ersten Zeichen auf dem Bildschirm, dass die Anfrage angekommen war, bei ComfyUI beim Klick auf Run. Bei einer Bearbeitung in Midjourney erschien das letzte Bild in der Seitenleiste, bevor wir alle vier in voller Größe sehen konnten, und wir haben diesen früheren Zeitpunkt verwendet."
     },
     "orig:midjourney:perf.limits": {
-      "h": "1a12ba2c6f6d",
-      "t": "Gemessen wird die Zeit, nicht die Bildqualität oder die Reaktion der Bedienelemente. Andere Computer ergeben bei ComfyUI andere Zeiten."
+      "h": "084c74bdb636",
+      "t": "Gemessen wird die Zeit, nicht die Bildqualität oder die Reaktion der Bedienelemente. Andere Computer ergeben bei ComfyUI andere Zeiten. InvokeAI 7.0.1 erledigte dieselben drei Aufgaben auf diesem Mac, mit macOS 26.7 und derselben Modelldatei, denselben Prompts, Seeds und Einstellungen. Es nutzte torch 2.7.1, ComfyUI torch 2.16.0. Die beiden wechselten sich nicht ab: ComfyUI absolvierte zuerst alle seine Durchläufe. Die Uhr von InvokeAI startete, als wir auf Invoke drückten. Es verteilt seine Sampling-Schritte und malt einen Bereich auf eigene Art neu, deshalb unterscheiden sich die Bilder der beiden Apps."
     },
     "orig:midjourney:perf.evidence": {
       "h": "807d499e54d6",

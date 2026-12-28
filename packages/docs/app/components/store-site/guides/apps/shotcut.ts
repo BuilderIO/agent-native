@@ -157,7 +157,7 @@ export const shotcut: AppGuide = {
       "A five-minute film took 186 seconds to export in Shotcut on a Mac and 43 in Final Cut Pro.",
     ],
     [
-      "We saw the scopes and track volume controls in Shotcut on a Mac. We checked the color wheels in the documentation.",
+      "In Shotcut 26.11.15 for Mac, we used File > Open MLT XML As Clip to add a saved project to another timeline. The new project linked to the original .mlt file. After quitting and reopening Shotcut, we checked that both scenes played in order and appeared in the exported MP4. We didn’t test whether later edits to the original carry over.\n\nWe saw the scopes and track volume controls in Shotcut on a Mac. We checked the color wheels in the documentation.",
     ],
     [
       "We timed exports in Shotcut 26.11.15 and Final Cut Pro 13.0.1 on one M5 Pro MacBook Pro in December 2026, three rounds each. We prepared the test projects beforehand. These projects are for speed only. They say nothing about how well files move between apps. ",

@@ -111,7 +111,7 @@ export const vsCodeAlternatives: AlternativesGuide = {
         good: [
           "**You can work from a tablet if you host code-server yourself.** One developer used an iPad and keyboard on a long bus commute.",
           "**The app itself is yours to change.** Mods can go further than extensions. One moves your open files into a searchable sidebar, for example.",
-          "**You can bring your shortcuts.** Coder says you can copy your VS Code settings and keyboard shortcuts.",
+          "**Our custom shortcut survived a restart.** In self-hosted code-server, our copied VS Code settings also kept the light theme, relative line numbers and word wrap.",
         ],
         bad: [
           "**Remote access takes setup.** If you host code-server yourself, you need to keep that computer on and control who can connect.",
@@ -389,7 +389,7 @@ export const vsCodeAlternatives: AlternativesGuide = {
           cells: [
             { status: "verified", text: "Copyable" },
             { status: "partial", text: "From Open VSX" },
-            "**Coder says you can copy your VS Code settings and keyboard shortcuts.** Python and Jupyter are in Open VSX.",
+            "**Our settings and one shortcut worked in self-hosted code-server.** Python and Jupyter are in Open VSX.",
           ],
         },
         {

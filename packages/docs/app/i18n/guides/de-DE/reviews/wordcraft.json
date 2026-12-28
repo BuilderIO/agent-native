@@ -133,8 +133,8 @@
       "t": "**LibreOffice Writer öffnete und speicherte lange Dokumente mit Abbildungen am schnellsten. WordCraft ersetzte Text im ganzen Entwurf am schnellsten.** Diese Änderung dauerte in ONLYOFFICE mehr als fünf Minuten, in Word und den beiden anderen Editoren nur wenige Sekunden."
     },
     "rev:wordcraft:method[0][0]": {
-      "h": "3d6fa8efe176",
-      "t": "Die Bewertung der Funktionen von WordCraft sank von B auf C, weil der PDF-Export und der Vergleich zweier Entwürfe nun als teilweise verfügbar gelten. In der Mac-App funktionierte der PDF-Export bei einem kurzen Dokument, aber die Webversion lieferte uns keine Datei. Zum Vergleichen zweier Entwürfe braucht man die Desktop-App von WordCraft."
+      "h": "eb76e9061213",
+      "t": "Die Bewertung der Funktionen von WordCraft sank von B auf C, weil der PDF-Export und der Vergleich zweier Entwürfe nun als teilweise verfügbar gelten. In der Mac-App funktionierte der PDF-Export bei einem kurzen Dokument, aber die Webversion lieferte uns keine Datei. Zum Vergleichen zweier Entwürfe braucht man die Desktop-App von WordCraft. In einer separaten Prüfung führten wir WordCraft Web 0.21.0 lokal in Chrome auf einem Mac aus. Wir tippten ein Wort in ein neues Dokument und luden ohne Speichern neu. Nachdem wir die Warnung bestätigt hatten, kehrte WordCraft ohne zuletzt geöffnete Dateien oder Wiederherstellungsabfrage zum Startbildschirm zurück."
     },
     "rev:wordcraft:method[1][0]": {
       "h": "240adf17ba04",
@@ -337,8 +337,8 @@
       "t": "Ist WordCraft sicher für wichtige Dokumente?"
     },
     "rev:wordcraft:qa[1][1]": {
-      "h": "290e6fb8ca88",
-      "t": "WordCraft sagt, seine Desktop-App **speichert Wiederherstellungskopien außer für passwortgeschützte Dateien**. Wir haben die Wiederherstellung in der hier installierten Version nicht geprüft."
+      "h": "0293de1fdbf7",
+      "t": "**Speichere vor dem Neuladen von WordCraft im Browser.** In der Web-Edition schien AutoSave ausgeschaltet zu sein. Wir bestätigten die Neulade-Warnung des Browsers und verloren unsere ungespeicherte Bearbeitung.\n\nWordCraft gibt an, dass seine Desktop-App Wiederherstellungskopien speichert, außer bei passwortgeschützten Dateien. Absturz-Wiederherstellung oder Neuladen mit eingeschaltetem AutoSave haben wir nicht getestet."
     },
     "rev:wordcraft:qa[1][2]": {
       "h": "c4666edef3b8",

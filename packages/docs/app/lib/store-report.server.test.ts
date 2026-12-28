@@ -296,6 +296,16 @@ it("keeps every review complete, with its pictures and Markdown edition", () => 
     ...reviews.map(({ path }) => path),
   ]);
   expect(missingPictures(reviews)).toEqual([]);
+  const zen = pages.find(({ path }) => path === "/apps/reviews/zen/");
+  assert.isDefined(zen);
+  expect(zen.markdown).not.toContain("Arc · Unverified");
+  expect(zen.markdown.match(/Arc · Arc has shut down/g)).toHaveLength(2);
+  expect(zen.markdown).toContain(
+    "[Zen · Supported](https://github.com/zen-browser/desktop/releases/tag/1.28b)",
+  );
+  expect(zen.markdown).toContain(
+    "[Zen · Supported](https://zen-browser.app/release-notes/)",
+  );
 });
 
 it("lists every review on the directory page and its Markdown edition", () => {

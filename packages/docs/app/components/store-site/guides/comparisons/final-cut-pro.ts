@@ -112,7 +112,7 @@ export const finalCutPro: GuideData = {
         id: "nest",
         name: "Grouping clips into one",
         values: ["verified", "verified", "verified", "partial"],
-        note: "Shotcut can group clips so they move together, or place a saved project on the timeline as one clip. We found no way to turn selected clips into one in place.",
+        note: "In Shotcut, we added a saved project to another timeline as one clip. Both scenes survived reopening and appeared in the exported MP4. We found no way to turn selected clips into a sequence in place.",
         sources: [
           "https://support.apple.com/guide/final-cut-pro/intro-to-compound-clips-verbbd3496b/mac",
           "https://docs.kdenlive.org/en/cutting_and_assembling/sequence.html",

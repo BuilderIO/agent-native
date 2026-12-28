@@ -465,8 +465,8 @@
       "t": "Puis-je ouvrir un ancien projet Shotcut dans un nouveau projet ?"
     },
     "alt:final-cut-pro:app:shotcut.rev.qa[0].a": {
-      "h": "e141fb8512f6",
-      "t": "**Oui, sous forme de clip.** C’est une façon de réutiliser une séquence d’ouverture. Nous ne l’avons pas essayé.\n\nNous n’avons trouvé aucun moyen de transformer une sélection en un seul clip sur place."
+      "h": "a2daeb6a9625",
+      "t": "**Oui. Choisissez File > Open MLT XML As Clip.** Nous avons ajouté un projet de deux scènes à une nouvelle timeline sous forme d’un seul clip. Les deux scènes ont été lues après la réouverture du nouveau projet et sont apparues dans le MP4 exporté.\n\nNous n’avons trouvé aucun moyen de transformer une sélection en un seul clip sur place."
     },
     "alt:final-cut-pro:app:shotcut.rev.qa[0].sources[0]": {
       "h": "d10c37850622",
@@ -705,8 +705,8 @@
       "t": "FilmCraft a importé nos sous-titres et les a enregistrés dans un nouveau fichier SRT."
     },
     "cmp:final-cut-pro:row:nest.note": {
-      "h": "4ba8749a01ad",
-      "t": "Shotcut permet de grouper des clips pour les déplacer ensemble ou de placer un projet enregistré sur la timeline comme un seul clip. Nous n’avons trouvé aucun moyen de convertir sur place des clips sélectionnés en un seul clip."
+      "h": "9b0c866203b3",
+      "t": "Dans Shotcut, nous avons ajouté un projet enregistré à une autre timeline sous forme d’un seul clip. Les deux scènes ont survécu à la réouverture et sont apparues dans le MP4 exporté. Nous n’avons trouvé aucun moyen de transformer des clips sélectionnés en une séquence sur place."
     },
     "cmp:final-cut-pro:row:auditions.note": {
       "h": "a62f412973b2",

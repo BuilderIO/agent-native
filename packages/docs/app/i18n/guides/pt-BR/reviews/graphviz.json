@@ -571,6 +571,30 @@
     "rev:graphviz:story:arrange.clip.alt": {
       "h": "c9546fc67fc1",
       "t": "O Graphviz Online com um diagrama de rotas fictício de três clusters em layout horizontal LR onde dar dois cliques em LR e digitar TB redesenha os clusters na vertical, e desfazer a digitação restaura o layout horizontal exato"
+    },
+    "orig:omnigraffle:perf.summary": {
+      "h": "418a4a11044a",
+      "t": "**O Excalidraw foi o mais rápido no conjunto das nossas três tarefas de fluxograma.** O Graphviz Online abriu o grafo mais cedo, mas levou mais de quatro vezes o tempo dos outros dois para mudar um rótulo ou trocar o grafo. O OmniGraffle foi o mais lento para abri-lo."
+    },
+    "orig:omnigraffle:perf.scope": {
+      "h": "cd6454198007",
+      "t": "Três rodadas por tarefa · Mac · 28 de dezembro de 2026"
+    },
+    "orig:omnigraffle:perf.method": {
+      "h": "5dd776d0d59d",
+      "t": "Em 28 de dezembro de 2026, executamos o OmniGraffle 7.26.1, o Excalidraw em excalidraw.com e o Graphviz Online em um Mac mini com chip M1, 16 GB de memória e macOS 26.6.2, com os dois sites no Chrome 159. Os três usaram uma grade de 300 nós e 450 conexões. Abrimos a grade, mudamos o rótulo de um nó e a substituímos por um segundo grafo de 300 nós. Cada tempo ia até a última mudança na tela, lida por um mesmo gravador de tela. Em três rodadas, alternamos qual app começava e usamos o tempo do meio em cada tarefa."
+    },
+    "orig:omnigraffle:perf.limits": {
+      "h": "cb53a6201cf2",
+      "t": "O Graphviz Online não tem arquivo para abrir, então abrimos um endereço web que carrega o grafo. Para mudar o rótulo, digitamos um novo no OmniGraffle e no Excalidraw com o nó já selecionado, e mudamos uma palavra do texto no Graphviz Online. A digitação faz parte de cada tempo. As linhas do Excalidraw não estavam presas às caixas. O OmniGraffle rodou em um teste gratuito já ativo, e os sites estavam em cache depois de uma vez de treino."
+    },
+    "orig:omnigraffle:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "Como medimos e todas as rodadas"
+    },
+    "rev:graphviz:perf": {
+      "h": "418a4a11044a",
+      "t": "**O Excalidraw foi o mais rápido no conjunto das nossas três tarefas de fluxograma.** O Graphviz Online abriu o grafo mais cedo, mas levou mais de quatro vezes o tempo dos outros dois para mudar um rótulo ou trocar o grafo. O OmniGraffle foi o mais lento para abri-lo."
     }
   }
 }
