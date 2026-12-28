@@ -495,6 +495,10 @@
     "rev:super-productivity:story:track-time.credit[0]": {
       "h": "702cd22f85b1",
       "t": "App web de Super Productivity 20.4.0WB en Linux, 27 de diciembre de 2026. Recorte nativo de la parte superior de la pantalla Hoy. Al abrir Settings sin conexión apareció un error NG0750 debajo del recorte, por lo que no se muestran Focus mode ni Schedule."
+    },
+    "rev:super-productivity:story:track-time.clip.alt": {
+      "h": "a0a5a80212bb",
+      "t": "La lista Hoy de Super Productivity donde iniciar el temporizador en vivo en Sketch garden layout se ejecuta hasta que Working today marca 1m frente a su estimación de 30m, y luego pausar y restablecer Time Spent a 0m restaura la vista inicial"
     }
   }
 }

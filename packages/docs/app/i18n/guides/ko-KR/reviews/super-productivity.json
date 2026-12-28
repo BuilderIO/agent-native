@@ -495,6 +495,10 @@
     "rev:super-productivity:story:track-time.credit[0]": {
       "h": "702cd22f85b1",
       "t": "Linux의 Super Productivity 20.4.0WB 웹 앱, 2026년 12월 27일. Today 화면 상단의 원본 크롭입니다. 크롭 아래에서 Settings를 오프라인으로 열면 NG0750 오류가 발생해 Focus mode와 Schedule은 표시되지 않습니다."
+    },
+    "rev:super-productivity:story:track-time.clip.alt": {
+      "h": "a0a5a80212bb",
+      "t": "Super Productivity Today 목록에서 Sketch garden layout의 실시간 타이머를 시작하면 Working today가 30m 예상 대비 1m로 올라가고, 일시 정지하고 Time Spent를 0m으로 재설정하면 시작 화면으로 복원됩니다"
     }
   }
 }

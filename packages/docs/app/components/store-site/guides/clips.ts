@@ -523,6 +523,15 @@ export const superProductivityPlanDay: StudyClip = {
   alt: "Three made-up tasks in Super Productivity’s Today view with about nine hours of estimated work. Opening Order supplies and planning it for tomorrow takes it off the list, leaving two tasks and about seven hours.",
 };
 
+export const superProductivityTrackTime: StudyClip = {
+  src: "/store-preview/guides/super-productivity/super-productivity-track-time.mp4?v=02626f827e",
+  poster:
+    "/store-preview/guides/super-productivity/super-productivity-track-time.webp?v=885cfb8fcc",
+  width: 1280,
+  height: 800,
+  alt: "Super Productivity Today list where starting the live timer on Sketch garden layout runs until Working today ticks to 1m against its 30m estimate, then pausing and resetting Time Spent to 0m restores the starting view",
+};
+
 export const syncthingFolder: StudyClip = {
   src: "/store-preview/apps/syncthing-clip.mp4?v=9f847013c3",
   poster: "/store-preview/apps/syncthing-clip.webp?v=747cf7f4b2",
