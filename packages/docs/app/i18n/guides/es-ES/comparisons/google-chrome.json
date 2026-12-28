@@ -437,8 +437,8 @@
       "t": "Pasos de Google para exportar contraseñas"
     },
     "alt:google-chrome:compat.table.takeaway": {
-      "h": "8452f4c8a55a",
-      "t": "**Brave, Zen y Firefox importan los marcadores de Chrome.** Las extensiones y las contraseñas no se trasladan con ellos."
+      "h": "ba98345ac5af",
+      "t": "**Brave, Zen y Firefox importan los marcadores de Chrome.** Zen y Firefox también trajeron nuestra contraseña guardada de prueba."
     },
     "alt:google-chrome:compat.table.caption": {
       "h": "08c088797943",
@@ -729,8 +729,8 @@
       "t": "¿Puedo llevarme todo?"
     },
     "cmp:google-chrome:qa[0][1]": {
-      "h": "5e7820b2a0e5",
-      "t": "Los desarrolladores de Brave dicen que importa los marcadores de Chrome. Las notas de la versión de Zen indican que importa los marcadores y el historial de Chrome.\n\nSi eliges Zen, busca una versión para Firefox de cada extensión antes de decidirte. **Empieza por tu gestor de contraseñas y cualquier herramienta de acceso al trabajo**, porque son las que podrían impedirte cambiar.\n\nTambién puedes guardar las contraseñas de tu cuenta de Google en un archivo. En Chrome, abre Google Password Manager, luego Settings y elige Download file junto a Export Passwords. Cualquiera que abra ese archivo podrá leerlo, así que bórralo cuando termines.\n\nEl móvil es lo que la gente suele olvidar. **Si quieres que los marcadores y las pestañas coincidan en todas partes, usa el mismo navegador en ambos dispositivos.** Los desarrolladores de Brave dicen que se sincroniza con móviles. Zen no tiene app para el móvil, pero sus desarrolladores dicen que se sincroniza mediante una cuenta gratuita de Mozilla, que también puedes usar con Firefox en el móvil."
+      "h": "2fd91b87cdad",
+      "t": "Los desarrolladores de Brave dicen que importa los marcadores de Chrome. Zen trajo nuestros marcadores, el historial y la contraseña guardada de prueba.\n\nSi eliges Zen, busca una versión para Firefox de cada extensión antes de decidirte. **Empieza por tu gestor de contraseñas y cualquier herramienta de acceso al trabajo**, porque son las que podrían impedirte cambiar.\n\nTambién puedes guardar las contraseñas de tu cuenta de Google en un archivo. En Chrome, abre Google Password Manager, luego Settings y elige Download file junto a Export Passwords. Cualquiera que abra ese archivo podrá leerlo, así que bórralo cuando termines.\n\nEl móvil es lo que la gente suele olvidar. **Si quieres que los marcadores y las pestañas coincidan en todas partes, usa el mismo navegador en ambos dispositivos.** Los desarrolladores de Brave dicen que se sincroniza con móviles. Zen no tiene app para el móvil, pero sus desarrolladores dicen que se sincroniza mediante una cuenta gratuita de Mozilla, que también puedes usar con Firefox en el móvil."
     },
     "cmp:google-chrome:qa[0][2]": {
       "h": "a732a82b4c33",

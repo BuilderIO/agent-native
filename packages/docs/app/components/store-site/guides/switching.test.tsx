@@ -22,9 +22,8 @@ it("answers only for the pairs we have results for", () => {
   });
 });
 
-// oracle-change: Brave is tested now, so Zen is the untested app. Its column is
-// on the Chrome alternatives page.
-it("shows an untested item as Not tested on the page and in Markdown", () => {
+// oracle-change: Zen is tested now, so nothing on the Chrome page is untested.
+it("shows Zen's results on the Chrome alternatives page and in Markdown", () => {
   const brave = reviews.find(({ id }) => id === "brave");
   assert.isDefined(brave);
   const answer = switchingFor(brave.original, [
@@ -38,11 +37,12 @@ it("shows an untested item as Not tested on the page and in Markdown", () => {
       </MemoryRouter>
     </AgentNativeI18nProvider>,
   );
-  expect(html.match(/Not tested/g)).toHaveLength(4);
+  expect(html).toContain("Our test password arrived");
+  expect(html).not.toContain("Not tested");
   const markdown = buildAlternativesPages("true").find(({ path }) =>
     path.includes("/apps/alternatives/google-chrome"),
   )?.markdown;
   expect(markdown).toContain("## What can I bring with me from Chrome to");
   for (const item of ["Bookmarks", "History", "Logins", "Extensions"])
-    expect(markdown).toMatch(new RegExp(item + ".*Not tested"));
+    expect(markdown).toMatch(new RegExp(item + ".*(arrived|click)"));
 });

@@ -131,7 +131,7 @@ const setups: Partial<Record<string, Setup>> = {
   },
   "google-chrome": {
     from: "Chrome",
-    lead: "**Brave and Zen both brought our test bookmarks and history across.** We tried made-up Chrome data.",
+    lead: "**Brave and Zen both brought our test bookmarks and history across.** Zen brought a saved password too. We tried made-up Chrome data.",
     rows: [
       {
         bring: "Bookmarks",
@@ -151,14 +151,14 @@ const setups: Partial<Record<string, Setup>> = {
         bring: "Logins",
         results: {
           brave: cell("missing", "Not offered; use a file"),
-          zen: untested,
+          zen: cell("verified", "Our test password arrived"),
         },
       },
       {
         bring: "Extensions",
         results: {
           brave: cell("partial", "Web Store ones, per Brave’s code"),
-          zen: untested,
+          zen: cell("partial", "Dark Reader, after one more click"),
         },
       },
     ],
@@ -166,7 +166,7 @@ const setups: Partial<Record<string, Setup>> = {
       {
         app: "zen",
         note: [
-          "We imported made-up data from Chrome 159 into Zen 1.28b on a Mac. Both bookmarks and the history for both pages arrived.",
+          "We imported made-up data from Chrome 159 into Zen 1.28b on a Mac. Both bookmarks, the history for both pages and one saved password arrived, after macOS asked twice for the Mac’s password. With the Dark Reader extension in Chrome, Zen then offered an Install Extensions button, and one click added it.",
         ],
       },
       {

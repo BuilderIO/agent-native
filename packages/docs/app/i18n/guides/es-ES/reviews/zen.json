@@ -177,12 +177,12 @@
       "t": "Guarde también la lista de enlaces desde la pantalla de Arc con la sesión cerrada y compruebe que puede iniciar sesión en los sitios que necesita."
     },
     "rev:zen:compat.table.row[2].c[0]": {
-      "h": "47645f0e523f",
-      "t": "Zen anuncia la importación"
+      "h": "f9ceeda4756f",
+      "t": "Llegó en nuestra prueba"
     },
     "rev:zen:compat.table.row[2].c[1]": {
-      "h": "26b8889c4913",
-      "t": "Zen indica que importa los marcadores y el historial de Chrome. Las extensiones de Chrome no se trasladan, así que busque versiones para Firefox."
+      "h": "6385f3cf9dd3",
+      "t": "Llegaron nuestros marcadores, el historial y la contraseña guardada de prueba. Las extensiones de Chrome no funcionan en Zen, pero un clic más añadió Dark Reader, que teníamos en Chrome."
     },
     "rev:zen:story:can-it-keep-work-and-home-apart.heading": {
       "h": "d64623df827e",
@@ -333,8 +333,8 @@
       "t": "¿Vienes de Chrome?"
     },
     "rev:zen:qa[1][1]": {
-      "h": "fc91c257eb4f",
-      "t": "**Zen afirma que importa los marcadores y el historial de Chrome.** Si dependes de Google para sincronizar las pestañas abiertas, comprueba cómo las compartirás con el teléfono antes de cambiarte."
+      "h": "655c7c3ed09b",
+      "t": "**Zen trajo de Chrome nuestros marcadores, historial y contraseña de prueba.** Si dependes de Google para sincronizar las pestañas abiertas, comprueba cómo compartirlas con tu teléfono antes de cambiar."
     },
     "rev:zen:qa[1][2]": {
       "h": "0d57c3ca823d",
@@ -357,8 +357,8 @@
       "t": "¿Puedo usar mis extensiones de Chrome?"
     },
     "rev:zen:qa[3][1]": {
-      "h": "0f5a8b10e3c5",
-      "t": "**No, Zen usa complementos de Firefox.** Las extensiones de Chrome no se trasladan, incluidos los gestores de contraseñas."
+      "h": "885c4c8976d0",
+      "t": "**No tal cual, porque Zen usa complementos de Firefox.** Su importación desde Chrome puede ofrecer alguna de nuevo: Dark Reader se instaló con un clic. Comprueba que tu gestor de contraseñas tenga un complemento para Firefox."
     },
     "rev:zen:qa[3][2]": {
       "h": "f93ac185fd14",

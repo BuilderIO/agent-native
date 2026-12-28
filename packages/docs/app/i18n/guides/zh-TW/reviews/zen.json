@@ -177,12 +177,12 @@
       "t": "也請從 Arc 已登出的畫面儲存連結清單，並確認你能登入需要使用的網站。"
     },
     "rev:zen:compat.table.row[2].c[0]": {
-      "h": "47645f0e523f",
-      "t": "Zen 列出了此匯入功能"
+      "h": "f9ceeda4756f",
+      "t": "測試中已匯入"
     },
     "rev:zen:compat.table.row[2].c[1]": {
-      "h": "26b8889c4913",
-      "t": "Zen 表示可以從 Chrome 匯入書籤和瀏覽記錄。Chrome 擴充功能不會一併匯入，請尋找對應的 Firefox 版本。"
+      "h": "6385f3cf9dd3",
+      "t": "我們的測試書籤、瀏覽記錄和已儲存的密碼都匯入了。Chrome 擴充功能無法在 Zen 中執行，但再按一次就加入了我們在 Chrome 使用的 Dark Reader。"
     },
     "rev:zen:story:can-it-keep-work-and-home-apart.heading": {
       "h": "d64623df827e",
@@ -333,8 +333,8 @@
       "t": "要從 Chrome 換過來嗎？"
     },
     "rev:zen:qa[1][1]": {
-      "h": "fc91c257eb4f",
-      "t": "**Zen 表示可以匯入 Chrome 書籤和瀏覽紀錄。**如果您依賴 Google 同步開啟的分頁，切換前請先確認如何與手機分享這些分頁。"
+      "h": "655c7c3ed09b",
+      "t": "**測試中，Zen 從 Chrome 帶來了書籤、瀏覽記錄和密碼。** 如果你依靠 Google 同步開啟的分頁，換用前請先確認如何與手機分享。"
     },
     "rev:zen:qa[1][2]": {
       "h": "0d57c3ca823d",
@@ -357,8 +357,8 @@
       "t": "可以使用 Chrome 擴充功能嗎？"
     },
     "rev:zen:qa[3][1]": {
-      "h": "0f5a8b10e3c5",
-      "t": "**不是，Zen 使用 Firefox 附加元件。** Chrome 擴充功能無法沿用，包括密碼管理工具在內。"
+      "h": "885c4c8976d0",
+      "t": "**無法原樣使用，因為 Zen 使用 Firefox 附加元件。** 從 Chrome 匯入時，它可能會重新提供其中某個：Dark Reader 按一次就裝好了。請確認你的密碼管理器有 Firefox 附加元件。"
     },
     "rev:zen:qa[3][2]": {
       "h": "f93ac185fd14",

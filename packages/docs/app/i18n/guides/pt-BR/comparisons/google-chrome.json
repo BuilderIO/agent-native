@@ -437,8 +437,8 @@
       "t": "Os passos do Google para exportar senhas"
     },
     "alt:google-chrome:compat.table.takeaway": {
-      "h": "8452f4c8a55a",
-      "t": "**Brave, Zen e Firefox importam marcadores do Chrome.** Extensões e senhas não acompanham."
+      "h": "ba98345ac5af",
+      "t": "**Brave, Zen e Firefox importam os favoritos do Chrome.** Zen e Firefox também trouxeram nossa senha salva de teste."
     },
     "alt:google-chrome:compat.table.caption": {
       "h": "08c088797943",
@@ -729,8 +729,8 @@
       "t": "Posso levar tudo comigo?"
     },
     "cmp:google-chrome:qa[0][1]": {
-      "h": "5e7820b2a0e5",
-      "t": "Os fabricantes do Brave dizem que ele importa favoritos do Chrome. As notas de versão do Zen dizem que ele importa favoritos e histórico do Chrome.\n\nSe escolher o Zen, procure uma versão para Firefox de cada extensão antes de decidir. **Comece pelo gerenciador de senhas e por qualquer ferramenta de acesso do trabalho**, pois são elas que podem impedir a troca.\n\nVocê também pode salvar em um arquivo as senhas da sua Conta do Google. No Chrome, abra Google Password Manager, depois Settings e selecione Download file ao lado de Export Passwords. Qualquer pessoa que abrir esse arquivo poderá lê-lo, então apague-o quando terminar.\n\nÉ fácil esquecer do celular. **Se quiser que favoritos e abas sejam iguais em todos os dispositivos, use o mesmo navegador nos dois.** Os fabricantes do Brave dizem que ele sincroniza com celulares. O Zen não tem aplicativo para celular, mas seus fabricantes dizem que ele sincroniza por uma conta Mozilla gratuita, que o Firefox no celular também pode usar."
+      "h": "2fd91b87cdad",
+      "t": "Os fabricantes do Brave dizem que ele importa favoritos do Chrome. O Zen trouxe nossos favoritos, o histórico e a senha salva de teste.\n\nSe escolher o Zen, procure uma versão para Firefox de cada extensão antes de decidir. **Comece pelo gerenciador de senhas e por qualquer ferramenta de acesso do trabalho**, pois são elas que podem impedir a troca.\n\nVocê também pode salvar em um arquivo as senhas da sua Conta do Google. No Chrome, abra Google Password Manager, depois Settings e selecione Download file ao lado de Export Passwords. Qualquer pessoa que abrir esse arquivo poderá lê-lo, então apague-o quando terminar.\n\nÉ fácil esquecer do celular. **Se quiser que favoritos e abas sejam iguais em todos os dispositivos, use o mesmo navegador nos dois.** Os fabricantes do Brave dizem que ele sincroniza com celulares. O Zen não tem aplicativo para celular, mas seus fabricantes dizem que ele sincroniza por uma conta Mozilla gratuita, que o Firefox no celular também pode usar."
     },
     "cmp:google-chrome:qa[0][2]": {
       "h": "a732a82b4c33",
