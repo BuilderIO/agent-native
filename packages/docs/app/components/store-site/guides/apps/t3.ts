@@ -135,6 +135,18 @@ export const t3: AppGuide = {
             "**Each model gets the same prompt and a separate copy of the project.** In a Git project, start a thread and Shift-click several models in the picker. Their answers arrive in separate threads for you to compare.",
           ],
         },
+        {
+          images: [
+            {
+              label: "T3 Code",
+              detail: "Multi-model picker",
+              src: "/store-preview/guides/t3-review/t3-several-models.webp?v=49d7eeba27",
+              alt: "T3 Code in a clean Fieldnotes Git repository with the model picker open showing both Flint 1.1 Free and Muse Ember 1.1 Free checkmarked, both listed in the empty composer, and New worktree from main automatically selected, with no prompt sent",
+              width: 740,
+              height: 475,
+            },
+          ],
+        },
       ],
       credit: [
         "Sources: ",

@@ -551,6 +551,14 @@
     "rev:t3:story:copies.clip.alt": {
       "h": "d585a4b8417b",
       "t": "T3 Code 0.1.17 Beta auf Linux mit einem fiktiven Fieldnotes-Repository, bei dem das Öffnen der Checkout-Auswahl unter dem Composer New worktree hervorhebt und die Auswahl von Current checkout dann den Ausgangsentwurf ohne erstelltes Worktree wiederherstellt"
+    },
+    "rev:t3:story:several-models.b[1].img[0].alt": {
+      "h": "e404b3d50368",
+      "t": "T3 Code in einem sauberen Fieldnotes-Git-Repository mit geöffneter Modellauswahl, die sowohl Flint 1.1 Free als auch Muse Ember 1.1 Free als ausgewählt zeigt, beide im leeren Composer aufgelistet, und New worktree from main automatisch ausgewählt, ohne gesendeten Prompt"
+    },
+    "rev:t3:story:several-models.b[1].img[0].detail": {
+      "h": "8ab35adb3477",
+      "t": "Multi-Modell-Auswahl"
     }
   }
 }

@@ -551,6 +551,14 @@
     "rev:t3:story:copies.clip.alt": {
       "h": "d585a4b8417b",
       "t": "काल्पनिक Fieldnotes रिपॉज़िटरी के साथ Linux पर T3 Code 0.1.17 बीटा जहाँ कंपोज़र के नीचे चेकआउट चयनकर्ता खोलने पर New worktree हाइलाइट होता है, फिर Current checkout चुनने से कोई वर्कट्री बनाए बिना शुरुआती ड्राफ़्ट वापस आ जाता है"
+    },
+    "rev:t3:story:several-models.b[1].img[0].alt": {
+      "h": "e404b3d50368",
+      "t": "एक साफ़ Fieldnotes Git repository में T3 Code जहां model picker खुला है और Flint 1.1 Free तथा Muse Ember 1.1 Free दोनों checkmarked दिखते हैं, दोनों खाली composer में सूचीबद्ध हैं, और New worktree from main स्वतः चयनित है, बिना कोई prompt भेजे"
+    },
+    "rev:t3:story:several-models.b[1].img[0].detail": {
+      "h": "8ab35adb3477",
+      "t": "मल्टी-मॉडल चयनकर्ता"
     }
   }
 }

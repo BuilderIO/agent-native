@@ -551,6 +551,14 @@
     "rev:t3:story:copies.clip.alt": {
       "h": "d585a4b8417b",
       "t": "Linux 版 T3 Code 0.1.17 測試版裡有一個虛構的 Fieldnotes 儲存庫，開啟編輯器下方的檢出選擇器會反白 New worktree，然後選擇 Current checkout 即恢復初始草稿且不建立任何工作樹"
+    },
+    "rev:t3:story:several-models.b[1].img[0].alt": {
+      "h": "e404b3d50368",
+      "t": "乾淨的 Fieldnotes Git 儲存庫中的 T3 Code，模型選擇器開啟並顯示 Flint 1.1 Free 和 Muse Ember 1.1 Free 均已選取，兩者都列在空白輸入框中，且 New worktree from main 已自動選取，未傳送任何提示"
+    },
+    "rev:t3:story:several-models.b[1].img[0].detail": {
+      "h": "8ab35adb3477",
+      "t": "多模型選擇器"
     }
   }
 }

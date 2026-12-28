@@ -551,6 +551,14 @@
     "rev:t3:story:copies.clip.alt": {
       "h": "d585a4b8417b",
       "t": "架空の Fieldnotes リポジトリを表示する Linux 版 T3 Code 0.1.17 ベータで、コンポーザー下のチェックアウトセレクターを開くと New worktree がハイライトされ、Current checkout を選ぶとワークツリーを作成せず元のドラフトに戻ります"
+    },
+    "rev:t3:story:several-models.b[1].img[0].alt": {
+      "h": "e404b3d50368",
+      "t": "クリーンな Fieldnotes Git リポジトリの T3 Code で、Flint 1.1 Free と Muse Ember 1.1 Free の両方にチェックが付いたモデルピッカーが開き、空のコンポーザーに両方が列挙され、New worktree from main が自動選択されており、プロンプトは送信されていません"
+    },
+    "rev:t3:story:several-models.b[1].img[0].detail": {
+      "h": "8ab35adb3477",
+      "t": "マルチモデルピッカー"
     }
   }
 }

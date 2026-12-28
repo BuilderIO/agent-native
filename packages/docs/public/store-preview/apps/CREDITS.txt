@@ -3753,3 +3753,6 @@ guides/comfyui/comfyui-batch-resize-after.webp
 
 guides/openclaw/openclaw-model-picker.webp
   OpenClaw 2026.12.22 in an isolated local profile with fictional settings.
+
+guides/t3-review/t3-several-models.webp
+  T3 Code with a fictional Fieldnotes repository; cropped from a genuine model picker capture.

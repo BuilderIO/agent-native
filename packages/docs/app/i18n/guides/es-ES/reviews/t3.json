@@ -551,6 +551,14 @@
     "rev:t3:story:copies.clip.alt": {
       "h": "d585a4b8417b",
       "t": "T3 Code 0.1.17 beta en Linux con un repositorio ficticio Fieldnotes donde abrir el selector de copia debajo del editor resalta New worktree, y luego seleccionar Current checkout restaura el borrador inicial sin crear ningún worktree"
+    },
+    "rev:t3:story:several-models.b[1].img[0].alt": {
+      "h": "e404b3d50368",
+      "t": "T3 Code en un repositorio Git Fieldnotes limpio con el selector de modelos abierto que muestra tanto Flint 1.1 Free como Muse Ember 1.1 Free marcados, ambos enumerados en el compositor vacío, y New worktree from main seleccionado automáticamente, sin enviar ningún prompt"
+    },
+    "rev:t3:story:several-models.b[1].img[0].detail": {
+      "h": "8ab35adb3477",
+      "t": "Selector multimodelo"
     }
   }
 }
