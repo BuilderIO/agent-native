@@ -21,16 +21,16 @@
       "t": "Was kommt Ihnen aus Premiere Pro bekannt vor?"
     },
     "rev:filmcraft:body": {
-      "h": "871e4711a257",
-      "t": "**Ihre grundlegenden Schnittgewohnheiten übertragen sich.** Der Quellclip und Ihre Bearbeitung sitzen nebeneinander über der Timeline, wie in Premiere, und die Tasten, mit denen Sie trimmen, etwa Q und W, sind dieselben. Die Effekt-Einstellungen eines Clips öffnen sich in einem Tab neben seiner Quelle, wie hier abgebildet.\n\n**Sie warten nicht lange, bis Sie eine Aufnahme finden.** In der Mac-App warten Sie beim Springen in einer HD-Bearbeitung kaum auf das Bild. Wir haben die Version, die Sie hier installieren, nicht gestoppt."
+      "h": "fae4c1c77a83",
+      "t": "**Ihre grundlegenden Schnittgewohnheiten übertragen sich.** Der Quellclip und Ihre Bearbeitung sitzen nebeneinander über der Timeline, wie in Premiere, und die Tasten, mit denen Sie trimmen, etwa Q und W, sind dieselben. Die Effekt-Einstellungen eines Clips öffnen sich in einem Tab neben seiner Quelle, wie hier abgebildet.\n\n**Sie warten nicht lange, bis Sie eine Aufnahme finden.** In der Mac-App warten Sie beim Springen in einer HD-Bearbeitung kaum auf das Bild, aber der Export nach ProRes war sehr langsam. Wir haben die Version, die Sie hier installieren, nicht gestoppt."
     },
     "rev:filmcraft:result": {
       "h": "5a2dac7514df",
       "t": "**Ein 4K-Export kann fehlschlagen, ohne eine Datei zu hinterlassen.** FilmCraft blieb zweimal stehen, während wir mit 4K-Clips arbeiteten, einmal am Ende eines Exports, obwohl ein anderer Export mit denselben Einstellungen funktionierte."
     },
     "rev:filmcraft:snag": {
-      "h": "186ce3d260a6",
-      "t": "**Wir haben in FilmCraft keinen vollständigen Film von Hand geschnitten**, noch getestet, wie es sich nach einem Absturz erholt."
+      "h": "186c6e1fd5f8",
+      "t": "**Speichern Sie vor einer langen Bearbeitung eine Kopie.** Die Wiederherstellung nach einem Absturz ist noch ungeprüft."
     },
     "rev:filmcraft:comparison": {
       "h": "5697d03daef4",
@@ -201,8 +201,8 @@
       "t": "Nicht unterstützt"
     },
     "rev:filmcraft:compat.table.row[0].c[1]": {
-      "h": "3b6eb88e3e08",
-      "t": "FilmCraft kann sie nicht öffnen. Ein späterer Test-Build bietet teilweise Unterstützung, die wir nicht ausprobiert haben."
+      "h": "88451c3c6525",
+      "t": "FilmCraft kann sie nicht öffnen."
     },
     "rev:filmcraft:compat.table.row[1].c[0]": {
       "h": "13c94cdae329",
@@ -301,8 +301,8 @@
       "t": "Kann FilmCraft eine Aufnahme ohne Plug-ins graden?"
     },
     "rev:filmcraft:story:color.body": {
-      "h": "c243faab39fa",
-      "t": "**Beobachten Sie die Messgeräte, während Sie die Einstellung anpassen.** Im Web-Editor von FilmCraft verändert das Verschieben des Temperaturreglers die Farbe der Berge und verschiebt die roten und blauen Kurven neben dem Bild.\n\nDie Mac-Screenshots zeigen denselben Wasserfall in beiden Editoren. FilmCraft bietet außerdem separate Farbräder für Schatten, Mitteltöne und Lichter. Wir haben diese Farbräder noch nicht ausprobiert.\n\n**Ein Look, der von einem OpenFX-Plug-in abhängt, muss neu aufgebaut werden**, weil FilmCraft kein solches Plug-in laden kann."
+      "h": "d0c2e8846a18",
+      "t": "**Beobachten Sie die Messgeräte, während Sie die Einstellung anpassen.** Im Web-Editor von FilmCraft verändert das Verschieben des Temperaturreglers die Farbe der Berge und verschiebt die roten und blauen Kurven neben dem Bild.\n\nDie Mac-Screenshots zeigen denselben Wasserfall in beiden Editoren. FilmCraft bietet außerdem separate Farbräder für Schatten, Mitteltöne und Lichter.\n\n**Ein Look, der von einem OpenFX-Plug-in abhängt, muss neu aufgebaut werden**, weil FilmCraft kein solches Plug-in laden kann."
     },
     "rev:filmcraft:story:color.img[0].alt": {
       "h": "573734d267fc",
@@ -453,8 +453,8 @@
       "t": "Timeline-Formate in FilmCraft"
     },
     "rev:filmcraft:note:prproj": {
-      "h": "2fcc231896ad",
-      "t": "FilmCraft kann Premiere-Projektdateien nicht öffnen. Ein späterer Test-Build bietet teilweise Importfunktionen, die wir nicht ausprobiert haben."
+      "h": "437ca1cc25af",
+      "t": "FilmCraft kann Premiere-Projektdateien nicht öffnen."
     },
     "rev:filmcraft:note:multicam": {
       "h": "a7fc8b54cf85",
@@ -481,8 +481,8 @@
       "t": "Die Objektmaske von Premiere hat eine Person in einem Einzelbild umrandet. Das Tracking haben wir nicht geprüft. FilmCraft hat dieses Werkzeug nicht. Mit Ultra Key entfernte FilmCraft einen einfarbigen grünen Hintergrund aus einer gezeichneten Form, doch die weiche Kante wurde schmaler und bekam einen leichten Farbstich."
     },
     "rev:filmcraft:note:steady": {
-      "h": "2002347433a4",
-      "t": "Der Stabilisator von FilmCraft korrigiert nur in zwei Dimensionen. Wir haben ihn nicht an verwackeltem Material getestet."
+      "h": "a1d0780a9666",
+      "t": "Kdenlive reduzierte simulierte Kamerabewegungen durch Zuschneiden und Heranzoomen. Der Warp-Stabilisator von FilmCraft beließ das Verwackeln in unserem exportierten Testclip."
     },
     "rev:filmcraft:note:linux": {
       "h": "896ca3d2e2d1",
@@ -497,8 +497,8 @@
       "t": "Premiere und FilmCraft können SRT-Untertitel importieren und speichern. FilmCraft hat den Text außerdem in MP4- und MOV-Exporte mit Ton eingebrannt."
     },
     "rev:filmcraft:note:color": {
-      "h": "5b38bb0e117d",
-      "t": "Beide haben Farbräder und Scopes. Wir haben mit FilmCrafts Farbrädern keine Aufnahme farbkorrigiert."
+      "h": "6ca21e67fc3e",
+      "t": "Beide Editoren haben Farbräder und Scopes. Der Web-Editor von FilmCraft behielt die Farbänderung im exportierten Video bei."
     },
     "orig:premiere-pro:plans": {
       "h": "f4c5c7565026",
@@ -628,9 +628,9 @@
       "h": "fcaa9982435d",
       "t": "Der Color-Grading-Arbeitsbereich von FilmCraft passt die Temperatur unter Basic Correction (-55.2) im Landschaftsclip Dawn.mp4 an. Daneben sind die Live-RGB-Parade-Scope-Anzeigen zu sehen."
     },
-    "rev:filmcraft:quickTake": {
-      "h": "46930753380c",
-      "t": "Beginne einen neuen Schnitt in **FilmCraft**, wenn du bearbeitbare Untertitel brauchst. Get installiert die Web-Edition, die getrennt von der Mac-App gezeigt wird."
+    "rev:filmcraft:v.bad[3]": {
+      "h": "ec8351968a80",
+      "t": "**Bei 4K-Arbeit kann es anhalten.** FilmCraft stoppte zweimal bei 4K-Clips, einmal am Ende eines Exports."
     }
   }
 }

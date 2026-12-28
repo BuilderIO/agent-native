@@ -13,8 +13,8 @@
       "t": "一款可与 Finder 搭配使用的免费双栏文件管理器"
     },
     "rev:rustyfiles:reason": {
-      "h": "61ce806f200a",
-      "t": "RustyFiles 是一款免费的开源 Mac 文件管理器，适合在并排显示的两个文件夹之间整理文件，也能在不先解压的情况下查看 ZIP 内容。Mac 版仍处于测试阶段，而且它创建的 ZIP 可能会漏掉链接文件，因此删除原文件前请先检查压缩包里的内容。"
+      "h": "25c4cfb8f2d0",
+      "t": "RustyFiles 是一款免费的开源 Mac 文件管理器，适合在并排显示的两个文件夹之间整理文件，也能在不先解压的情况下查看 ZIP 内容。Mac 版仍处于测试阶段。"
     },
     "rev:rustyfiles:headline": {
       "h": "cfdf392f90d2",
@@ -37,20 +37,20 @@
       "t": "功能"
     },
     "rev:rustyfiles:tradeoff": {
-      "h": "6c3931900d1e",
-      "t": "**查找 ZIP 文件时，RustyFiles 能省一步。**打开 ZIP 时，Finder 会解压整个压缩包。RustyFiles 则让您先浏览内容。\n\n它也能打开现有的智能文件夹。它的 Mac 版本仍处于测试阶段，而且它创建的 ZIP 可能会漏掉链接文件，因此请先检查文件是否齐全，再删除原文件。"
+      "h": "152b6b0280b8",
+      "t": "**查找 ZIP 文件时，RustyFiles 能省一步。**打开 ZIP 时，Finder 会解压整个压缩包。RustyFiles 则让您先浏览内容。\n\n它也能打开现有的智能文件夹。它的 Mac 版本仍处于测试阶段。"
     },
     "rev:rustyfiles:takeaway": {
-      "h": "203f6c90b9e3",
-      "t": "**如果你经常在文件夹之间整理照片，或查看 ZIP 文件内部，请添加 RustyFiles。** 它的 ZIP 文件可能会遗漏关联文件，所以应用和代码项目放在 Finder 中更安全。\n\n**如果你依赖 iCloud，或使用运行着早于 macOS 26 任何版本的 Mac，请继续使用 Finder。**"
+      "h": "9c97d7a65fba",
+      "t": "**如果你经常在文件夹之间整理照片，或查看 ZIP 文件内部，请添加 RustyFiles。**\n\n**如果你依赖 iCloud，或使用运行着早于 macOS 26 任何版本的 Mac，请继续使用 Finder。**"
     },
     "rev:rustyfiles:desc": {
       "h": "e289b6a879e2",
       "t": "RustyFiles 可以在 Mac 上并排显示两个文件夹，还能在解压 ZIP 前浏览其中的内容。不过，它创建的 ZIP 可能会漏掉链接文件。"
     },
     "rev:rustyfiles:v.intro": {
-      "h": "bc68a3e0e550",
-      "t": "从 **RustyFiles** 发送 ZIP 前，请检查其中内容。链接文件可能未经警告消失。"
+      "h": "0b56185cf8aa",
+      "t": "**RustyFiles** 让你能在 Mac 上并排整理两个文件夹中的文件。在共享 ZIP 之前请先检查，因为链接文件可能会被遗漏。"
     },
     "rev:rustyfiles:v.good[0]": {
       "h": "ad280335df5d",
@@ -93,12 +93,12 @@
       "t": "RustyFiles，一个照片文件夹与整个项目并排显示"
     },
     "rev:rustyfiles:slides[0].alt": {
-      "h": "d1a4d8a174fc",
-      "t": "Rusty Files，在文件列表中重命名了一个虚构的渡轮时刻表文件。"
+      "h": "62bf5036d881",
+      "t": "RustyFiles 预览多个文件名的共用前缀。"
     },
     "rev:rustyfiles:slides[0].clip.alt": {
-      "h": "d1a4d8a174fc",
-      "t": "Rusty Files，在文件列表中重命名了一个虚构的渡轮时刻表文件。"
+      "h": "62bf5036d881",
+      "t": "RustyFiles 预览多个文件名的共用前缀。"
     },
     "rev:rustyfiles:slides[1].alt": {
       "h": "0f3067becb57",
@@ -121,8 +121,8 @@
       "t": "RustyFiles，查看哪些内容占用空间最多"
     },
     "rev:rustyfiles:perf": {
-      "h": "bc52b0469833",
-      "t": "**压缩大文件夹是 RustyFiles 拉开差距的地方，而解压最快的是 Finder。**如果 ZIP 必须保持链接文件或程序可用，请改用其他工具。muCommander 在复制和解压上更慢。这些时间针对一个非常大的文件夹，更小的文件夹体感会更接近。"
+      "h": "b11049167cf2",
+      "t": "**压缩大文件夹是 RustyFiles 拉开差距的地方，Finder 解压最快。** 我们从测试文件夹中移除了链接文件和可执行权限标记，因为 RustyFiles 打包 ZIP 时会丢失它们。muCommander 在复制和解压上更慢。这些计时针对一个非常大的文件夹，较小的文件夹感觉会接近得多。"
     },
     "rev:rustyfiles:method[0][0]": {
       "h": "539c116f48a2",
@@ -177,8 +177,8 @@
       "t": "您需要准备"
     },
     "rev:rustyfiles:compat.table.takeaway": {
-      "h": "e7de699ff058",
-      "t": "**你的文件夹会原样迁移过来，但它的 ZIP 文件可能会丢失关联文件。**"
+      "h": "aeadae774263",
+      "t": "**你的文件夹会原样迁移过来。**"
     },
     "rev:rustyfiles:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -361,12 +361,12 @@
       "t": "RustyFiles 的文档"
     },
     "rev:rustyfiles:rep:fb[0].love": {
-      "h": "2b9b9054350c",
-      "t": "一位 Windows 用户评测者喜欢**照片缩略图显示得很快**，浏览时尤其明显。"
+      "h": "77da2029247a",
+      "t": "在 Windows 上浏览文件夹时呈现**快速的照片缩略图**。"
     },
     "rev:rustyfiles:rep:fb[0].miss": {
-      "h": "d7865753d03c",
-      "t": "在 Windows 11 上，有人有时无法**开始拖动文件或文件夹**。"
+      "h": "68a11a19ed3d",
+      "t": "在 Windows 11 上**可靠地拖拽**文件和文件夹。"
     },
     "rev:rustyfiles:rep:fb[0].q[0].text": {
       "h": "ecd655053235",
@@ -555,10 +555,6 @@
     "rev:rustyfiles:slides[3].clip.alt": {
       "h": "7a7fb652d280",
       "t": "RustyFiles 1.3.3 浏览一个虚构的 FieldKit.zip 压缩包，未进行解压。录屏已加速。"
-    },
-    "rev:rustyfiles:quickTake": {
-      "h": "81bde129cdd3",
-      "t": "在 Mac 上用 **RustyFiles** 并排整理照片。在 Agent-Native 版本中，AirDrop 请保留 Finder。"
     }
   }
 }

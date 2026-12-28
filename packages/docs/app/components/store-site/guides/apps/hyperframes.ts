@@ -10,11 +10,11 @@ export const hyperframes: AppGuide = {
   id: "hyperframes",
   name: "HyperFrames",
   path: "/apps/reviews/hyperframes/",
-  quickTake:
-    "Use **HyperFrames** for videos you generate from data. Keep After Effects for green-screen work.",
   title: "HyperFrames review: Can it replace After Effects in 2027?",
   description:
     "HyperFrames turns a web page into finished video, so the same animated template can be re-rendered with new words or numbers. Keep After Effects for compositing and .aep projects.",
+  intro:
+    "HyperFrames turns a web page into a video you can update with new words or numbers. **You may need the command line to export it.**",
   edition:
     "December 2026 · Based on HyperFrames documentation, source code and short MP4 exports",
   choice: "A free Adobe After Effects alternative for template-based videos",
@@ -211,7 +211,7 @@ export const hyperframes: AppGuide = {
   ],
   verdict: {
     intro:
-      "Exporting an MP4 from the installed **HyperFrames** editor on Mac may mean switching to the command line.",
+      "**HyperFrames** suits repeatable videos like weekly charts. The command line produced an MP4, but export failed in the installed Mac editor.",
     good: [
       "**Reuse a chart each week.** You pass new values into a template, so the figures change and the animation stays.",
       "**An agent can get you a long way in one go.** One person let theirs look around their app and asked for a demo video. It still needed a lot of polishing, but the first try did enough to make the video feel possible.",
@@ -260,7 +260,7 @@ export const hyperframes: AppGuide = {
     ],
     [
       "Can HyperFrames export a transparent title?",
-      "**Yes, as MOV or WebM.** Leave the background empty, and choose MOV if it’s going into Premiere Pro, Final Cut Pro or DaVinci Resolve.\n\nAn MP4 fills the background in. We’ve only exported MP4s ourselves.",
+      "**Yes, as MOV or WebM.** Leave the background empty, and choose MOV if it’s going into Premiere Pro, Final Cut Pro or DaVinci Resolve.\n\nAn MP4 fills the background in.",
       "HyperFrames export formats",
       "https://hyperframes.heygen.com/guides/rendering",
     ],

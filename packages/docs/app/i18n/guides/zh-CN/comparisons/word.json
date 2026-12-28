@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:word:lead": {
-      "h": "d2d804171c96",
-      "t": "**文档从 LibreOffice Writer 返回时，请检查脚注。** 在 Word 里，我们的脚注从 8 而非 1 重新开始。"
+      "h": "7a9fdbd4203a",
+      "t": "**独自写作时更换编辑器更自由。**但文档一旦发回 Word，分页符、脚注和修订记录都可能错位。"
     },
     "alt:word:quickTake": {
-      "h": "541bd5aec840",
-      "t": "**Microsoft Word**，当别人每天编辑、宏在运行或精确分页重要时。**LibreOffice Writer**，写个人长文档。**ONLYOFFICE**，通过已连接服务共享草稿。"
+      "h": "6e03d17c6f53",
+      "t": "需要精确排版和宏功能时保留 **Microsoft Word**。\n个人长篇文档试试 **LibreOffice Writer**。\n通过连接的服务协作起草文档用 **ONLYOFFICE**。"
     },
     "alt:word:overview": {
       "h": "3c75a63f6897",
@@ -17,8 +17,8 @@
       "t": "Microsoft Word 将**页面布局、修订和实时编辑整合在同一份文档中**。"
     },
     "alt:word:orig.slides[0].alt": {
-      "h": "e34472ba8b5a",
-      "t": "在 Microsoft Word for Mac 中为一篇咖啡主题文章检查拼写和语法"
+      "h": "8d5cb5cf909a",
+      "t": "深色模式下的 Microsoft Word，显示社区花园笔记以及春季任务、团队和截止日期表格。"
     },
     "alt:word:orig.slides[1].alt": {
       "h": "8543bacd7bde",
@@ -135,42 +135,6 @@
     "alt:word:app:wordcraft.slides[2].clip.alt": {
       "h": "7699e2e2189d",
       "t": "WordCraft 0.21.0 中的 Open Studio Handbook 模板。点击 Why share a studio? 标题并选择 Center align，标题就会在页面上居中；点击 Left align 后，标题回到左边距。最后再点击一次，将光标移回标题。"
-    },
-    "alt:word:app:wordcraft.slides[3].alt": {
-      "h": "557798b1e2b6",
-      "t": "WordCraft 0.21.0 中一份虚构的四行 Harbor 检查清单备忘录。选中三条清单内容并点击 Bullets，会将它们变成缩进项目符号列表；再次点击 Bullets 后，内容恢复为普通行。"
-    },
-    "alt:word:app:wordcraft.slides[3].clip.alt": {
-      "h": "557798b1e2b6",
-      "t": "WordCraft 0.21.0 中一份虚构的四行 Harbor 检查清单备忘录。选中三条清单内容并点击 Bullets，会将它们变成缩进项目符号列表；再次点击 Bullets 后，内容恢复为普通行。"
-    },
-    "alt:word:app:wordcraft.slides[4].alt": {
-      "h": "c8fdaeeaf7c5",
-      "t": "WordCraft 中一份带修订和评论的摄影合同"
-    },
-    "alt:word:app:wordcraft.slides[5].alt": {
-      "h": "a7870ccd7a51",
-      "t": "WordCraft 中一篇带公式的研究论文"
-    },
-    "alt:word:app:wordcraft.slides[6].alt": {
-      "h": "564dd1dd5b34",
-      "t": "WordCraft 中一份带宽幅星云照片的通讯"
-    },
-    "alt:word:app:wordcraft.slides[7].alt": {
-      "h": "51ff8b13ab39",
-      "t": "在 WordCraft 中的虚构服务协议里输入一句话。"
-    },
-    "alt:word:app:wordcraft.slides[7].clip.alt": {
-      "h": "51ff8b13ab39",
-      "t": "在 WordCraft 中的虚构服务协议里输入一句话。"
-    },
-    "alt:word:app:wordcraft.slides[8].alt": {
-      "h": "e50ab0e0b087",
-      "t": "在 WordCraft 中的虚构季节性模型文档里，将纸张尺寸从 Letter 改为 A4，再改回来。"
-    },
-    "alt:word:app:wordcraft.slides[8].clip.alt": {
-      "h": "e50ab0e0b087",
-      "t": "在 WordCraft 中的虚构季节性模型文档里，将纸张尺寸从 Letter 改为 A4，再改回来。"
     },
     "alt:word:app:wordcraft.rev.intro": {
       "h": "37d5cae0674c",
@@ -597,8 +561,8 @@
       "t": "在 Word 中编辑并重新打开了 12 份 GOV.UK 文档，另外还有一份单独的 22 文件 PDF 检查（GenOffice 完成了 21 个）。每个应用使用的是哪个版本或工具，见 How we grade。"
     },
     "alt:word:compat.table.col[0]": {
-      "h": "523eccd52744",
-      "t": "在 Word 中显示正常"
+      "h": "ce8c9bff91dd",
+      "t": "在两款应用中均显示正常"
     },
     "alt:word:compat.table.col[1]": {
       "h": "86941b7832f4",
@@ -609,8 +573,8 @@
       "t": "预期表现"
     },
     "alt:word:compat.table.row[0].c[0]": {
-      "h": "1b2b26bb5426",
-      "t": "9 / 12"
+      "h": "00bc00b667ab",
+      "t": "4 / 12"
     },
     "alt:word:compat.table.row[0].c[1]": {
       "h": "4373c0a057ee",
@@ -621,8 +585,8 @@
       "t": "其中一份文档的表格失去了黑色底纹，因此白色标题变成了白底黑字。"
     },
     "alt:word:compat.table.row[1].c[0]": {
-      "h": "e6fbbbc070d6",
-      "t": "3 / 12"
+      "h": "4b51f2c50447",
+      "t": "2 / 12"
     },
     "alt:word:compat.table.row[1].c[1]": {
       "h": "fa9eded4271d",
@@ -633,8 +597,8 @@
       "t": "大多数文档在 Word 中显示得都不一样。有一份文档里，**脚注从 8 开始编号，而不是 1**。"
     },
     "alt:word:compat.table.row[2].c[0]": {
-      "h": "1b2b26bb5426",
-      "t": "9 / 12"
+      "h": "00bc00b667ab",
+      "t": "4 / 12"
     },
     "alt:word:compat.table.row[2].c[1]": {
       "h": "4373c0a057ee",
@@ -645,8 +609,8 @@
       "t": "从桌面窗口保存的其他一些文件中，**隐藏批注失去了与页面的关联**，图片说明里的文字也连在了一起。"
     },
     "alt:word:compat.table.row[3].c[0]": {
-      "h": "884529cd532b",
-      "t": "11 / 12"
+      "h": "fe07d64b91d0",
+      "t": "6 / 12"
     },
     "alt:word:compat.table.row[3].c[1]": {
       "h": "614f4f4597ec",
@@ -665,12 +629,12 @@
       "t": "比较免费的 Microsoft Word 替代软件"
     },
     "orig:word:win.alt": {
-      "h": "e34472ba8b5a",
-      "t": "Microsoft Word for Mac 正在检查一篇咖啡主题文章的拼写和语法"
+      "h": "8d5cb5cf909a",
+      "t": "深色模式下的 Microsoft Word，显示社区花园笔记以及春季任务、团队和截止日期表格。"
     },
     "orig:word:slides[0].alt": {
-      "h": "e34472ba8b5a",
-      "t": "Microsoft Word for Mac 正在检查一篇咖啡主题文章的拼写和语法"
+      "h": "8d5cb5cf909a",
+      "t": "深色模式下的 Microsoft Word，显示社区花园笔记以及春季任务、团队和截止日期表格。"
     },
     "orig:word:slides[1].alt": {
       "h": "8543bacd7bde",
@@ -917,12 +881,12 @@
       "t": "WordCraft、LibreOffice Writer、ONLYOFFICE 和 GenOffice Docs 都有 Linux 版本。桌面版 Word 只能在 Windows 和 Mac 上运行：Rhode Island College 的 Microsoft 365 桌面需求，截至 2026 年 4 月，列出的受支持 Windows 和 macOS 版本中没有 Linux 版本。网页版 Word 是单独的版本，在浏览器中运行，通过 Wine 在 Linux 上运行 Windows 版本是另一条路径，不是 Microsoft 的 Linux 版本。"
     },
     "cmp:word:fb[0].love": {
-      "h": "ee97806779fa",
-      "t": "**实时查看协作者的更改。**有人喜欢每项更改都能在发生时立即显示。"
+      "h": "e19e4ba5bbb5",
+      "t": "实时**查看合作者的编辑内容**。"
     },
     "cmp:word:fb[0].miss": {
-      "h": "b15526addb35",
-      "t": "**轻松移动图片。**有人几乎一辈子都在用 Word，却还是说不清移动图片的规则。"
+      "h": "423ef8091023",
+      "t": "**移动图片**时不会打乱页面其余部分的排版。"
     },
     "cmp:word:fb[0].q[0].text": {
       "h": "66d8140cc5bf",
@@ -941,12 +905,12 @@
       "t": "Hacker News，2026"
     },
     "cmp:word:fb[1].love": {
-      "h": "eed55aa4110b",
-      "t": "有人说 WordCraft **从来没有让自己遇到崩溃**，并估计它已经具备 90% 的功能。"
+      "h": "7b1c93993776",
+      "t": "**丰富的编辑工具。** 关于稳定性的评价褒贬不一。"
     },
     "cmp:word:fb[1].miss": {
-      "h": "5989982aa5b1",
-      "t": "一位 Mac 用户说，将一行文字改成标题时，WordCraft **崩溃了**。"
+      "h": "8b0cd8d97277",
+      "t": "**更可靠的格式设置。** 在 Mac 上将文本设为标题曾触发崩溃。"
     },
     "cmp:word:fb[1].q[0].text": {
       "h": "3c068a6a74db",
@@ -973,12 +937,12 @@
       "t": "Hacker News，2026"
     },
     "cmp:word:fb[2].love": {
-      "h": "6a9c66b66505",
-      "t": "两个人称赞 LibreOffice Writer 适合**长期写作**：一位用它写小说，另一位用它完成整篇博士论文。还有一位说自己会**与 Word 用户交换文件**，很少遇到问题。"
+      "h": "05c9c7e0de5a",
+      "t": "**长篇文档**，从小说到学位论文都适用。也有作者与 Word 用户互传文件时未遇到问题。"
     },
     "cmp:word:fb[2].miss": {
-      "h": "cba560d69a6e",
-      "t": "有几个人在**与 Word 交换文件**时遇到了问题。有人说，Word 文件在 LibreOffice 中看起来仍然不同。一家小型家族企业因为文档排版错位而换回了原来的软件。Mac App Store 中的版本售价为 $8.99。LibreOffice 官网提供的下载版免费。"
+      "h": "2d05552bd8a8",
+      "t": "在 Writer 和 Word 之间迁移文档时**保持格式一致**。"
     },
     "cmp:word:fb[2].q[0].text": {
       "h": "1a4af8dce540",
@@ -1017,8 +981,8 @@
       "t": "大家喜欢它**处理 Word 文件的方式**，也喜欢可以一起写作。"
     },
     "cmp:word:fb[3].miss": {
-      "h": "70cd1c124d40",
-      "t": "几年前，有人因为**几天的工作成果丢失**而离开了。"
+      "h": "53687e9ac815",
+      "t": "**防止工作成果丢失的保护机制。** 一份较早的报告称曾丢失数天的编辑内容。"
     },
     "cmp:word:fb[3].q[0].text": {
       "h": "6f61e63a9cee",
@@ -1045,8 +1009,8 @@
       "t": "Hacker News，2026"
     },
     "cmp:word:fb[4].miss": {
-      "h": "0525b877ef54",
-      "t": "一位读者在将较旧的 .doc 文件转换成 .docx 时，发现**页眉和页脚发生了偏移**。"
+      "h": "7c103785747e",
+      "t": "将旧版 .doc 文件转换为 .docx 时，**页眉和页脚保持原位不乱**。"
     },
     "cmp:word:fb[4].q[0].text": {
       "h": "d578361c59a0",
@@ -1145,8 +1109,8 @@
       "t": "编辑一份 2,400 页的 Word 文档"
     },
     "cmp:word:add[0].summary": {
-      "h": "b8f59e0e0c40",
-      "t": "**LibreOffice Writer 打开文档并编辑最后一行用了 2.74 秒，GenOffice Docs 用了 34.92 秒。** GenOffice 中文字出现得更早，但我们需要等到最后一页。约 33 秒花在等待全部 2,400 页加载完成上。较短的文档感受可能不同。\n\nGenOffice 三次打开时间从 32.26 秒到 46.86 秒不等，差距占中位数的 42%。由于这种差异不会改变任何一方的评级，我们在三轮后就停止了。即使从两款应用的每次运行中减去加载等待时间，GenOffice 仍然是 D 级（20.6 分）。\n\nGenOffice Docs 获评 D 级，LibreOffice Writer 获评 A 级。我们在带图示的 Word 测试中使用了不同的文件和任务，因此两个测试之间的评级不可直接比较。"
+      "h": "957836a483bd",
+      "t": "**LibreOffice Writer 打开长文档并让我们编辑最后一行的速度，比 GenOffice Docs 快得多。** GenOffice 中文字出现得更早，但我们需要的是最后一页，而它会先加载整个文档。较短的文档感受可能不同。\n\nGenOffice Docs 获得 D 级，LibreOffice Writer 获得 A 级。图示 Word 测试使用了不同的文件和任务，因此不同测试之间的等级不可直接比较。"
     },
     "cmp:word:add[0].method": {
       "h": "2dc4e3c5370b",
@@ -1155,6 +1119,38 @@
     "cmp:word:trial.gn[GenOffice Docs]": {
       "h": "dac4aeaccd5b",
       "t": "在 Mac 上，我们将 GenOffice Docs 与 LibreOffice Writer 进行了对比，任务是在一份 2,400 页的文档中打开、编辑、保存和替换文本。"
+    },
+    "orig:word:ch[0].fit": {
+      "h": "00d40f964434",
+      "t": "适合在浏览器中免费实时编辑；它不是开源软件"
+    },
+    "alt:word:app:wordcraft.slides[3].alt": {
+      "h": "c8fdaeeaf7c5",
+      "t": "WordCraft 中一份带修订和评论的摄影合同"
+    },
+    "alt:word:app:wordcraft.slides[4].alt": {
+      "h": "a7870ccd7a51",
+      "t": "WordCraft 中一篇带公式的研究论文"
+    },
+    "alt:word:app:wordcraft.slides[5].alt": {
+      "h": "564dd1dd5b34",
+      "t": "WordCraft 中一份带宽幅星云照片的通讯"
+    },
+    "alt:word:app:wordcraft.slides[6].alt": {
+      "h": "51ff8b13ab39",
+      "t": "在 WordCraft 中的虚构服务协议里输入一句话。"
+    },
+    "alt:word:app:wordcraft.slides[6].clip.alt": {
+      "h": "51ff8b13ab39",
+      "t": "在 WordCraft 中的虚构服务协议里输入一句话。"
+    },
+    "alt:word:app:wordcraft.slides[7].alt": {
+      "h": "e50ab0e0b087",
+      "t": "在 WordCraft 中的虚构季节性模型文档里，将纸张尺寸从 Letter 改为 A4，再改回来。"
+    },
+    "alt:word:app:wordcraft.slides[7].clip.alt": {
+      "h": "e50ab0e0b087",
+      "t": "在 WordCraft 中的虚构季节性模型文档里，将纸张尺寸从 Letter 改为 A4，再改回来。"
     }
   }
 }

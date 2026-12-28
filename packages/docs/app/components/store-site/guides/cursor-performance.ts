@@ -1,7 +1,7 @@
 import type { Trial } from "../store-fieldwork";
 export const cursorTrial = {
   summary:
-    "**Zed was much faster at all three large-file jobs.** VS Code came second, then Cursor. VS Code (OSS) was the slowest of the four.",
+    "**Zed finished all three large-file edits first**, followed by Microsoft’s VS Code, Cursor and VS Code (OSS). These edits work without signing in. The grade tells you nothing about how quickly Tab suggests code or an agent finishes a task.",
   fullGroup: true,
   platform: "mac",
   scope: "Three rounds per job · Mac · December 28, 2026",

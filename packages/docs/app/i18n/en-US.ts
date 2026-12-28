@@ -3,7 +3,7 @@ const enUS = {
     intro:
       "Which app could replace the one you use now? Compare features, file support and what you’d have to do differently.",
     linkTitle: "{{product}} alternatives",
-    hub: "Open-source alternatives",
+    hub: "Free alternatives",
     title: "Open-source alternatives to {{product}}",
     compareApps: "Compare the apps",
     guideTitle: "Best free {{product}} alternatives in 2027",
@@ -164,12 +164,15 @@ const enUS = {
       "The Copy chapters mod in Clips shows five chapter titles and their start times.",
     clipsLoopAlt:
       "The Loop selection mod in Clips repeats the highlighted part of a transcript.",
-    cliTitle: "Mod an app with your agent",
+    cliDesktop: "Agent-Native Desktop",
+    cliDownload: "Download for {{platform}}",
+    cliTitle: "Three ways to mod an app",
     cliBody:
-      "Install the skill once. Then ask your coding agent to download the app, apply a mod and launch your copy.",
+      "In the desktop app, choose a mod and click Get. Prefer to code? Run a terminal command or use the an-mod skill in your coding agent.",
     cliSetup: "Read the skill and CLI guide",
     cliTerminal: "Terminal",
     cliSkills: "Agent Skills",
+    optionalMod: "Optional mod",
     macApp: "Mac app.",
     exampleAnswer: "Example answer.",
     fullComparison: "Read the full comparison",
@@ -432,10 +435,7 @@ const enUS = {
         task: "Change a suggested command",
         workflow:
           "At an empty prompt, type @claude or @codex and ask about the error. The agent explains it and puts one command at the prompt. Press Command-R to ask for a change. Nothing runs until you press Return.",
-        beforeAlt:
-          "A terminal shows that port 3000 is reserved. Claude has put PORT=3001 npm run dev at the prompt, with a short explanation below.",
-        alt: "After a follow-up, PORT=3002 npm run dev has run and the server is ready on port 3002.",
-        clipNote: "Typing and waiting are sped up.",
+        alt: "A terminal shows that port 3000 is reserved. Claude has put PORT=3001 npm run dev at the prompt, with a short explanation below.",
       },
       "ghostty-toggle-tabs": {
         task: "Jump back to the last active terminal tab",
@@ -706,6 +706,15 @@ const enUS = {
           "2": "Add names to your vocabulary",
         },
       },
+      handy: {
+        overview:
+          "Press a shortcut, speak, and Handy pastes your words where you’re typing. The speech model runs on your computer.\n\nGet installs Handy on Macs with Apple silicon. Handy asks for microphone and accessibility access, and downloads the speech model you choose before your first dictation.\n\nVoice snippets and Spoken formatting work on a copy of text you paste from Handy’s History. Snippets expand a saved phrase. Formatting turns “new line” and “new paragraph” into breaks. Neither one changes what Handy types while you dictate.",
+        features: {
+          "0": "Dictate into the app you’re typing in",
+          "1": "Choose a local speech model",
+          "2": "Copy a recent transcript from History",
+        },
+      },
       openwhispr: {
         overview:
           "Dictate into the app you’re writing in or turn a recording into text. Choose a local speech model to keep the audio on your computer, or connect a cloud provider.\n\nGet installs OpenWhispr on Macs with Apple silicon. The video shows the Linux app.\n\nWhen we transcribed a 10.7-second recording with Ribbon, the exported SRT caption covered only the first three seconds.",
@@ -753,7 +762,7 @@ const enUS = {
       },
       lightcraft: {
         overview:
-          "LightCraft is a free, open-source Lightroom alternative for sorting a shoot and editing photos without changing the originals. Zoom in on two frames together or flip between them with the optional Blink Compare mod to see which is sharper. You can save your picks as a PDF contact sheet with filenames, ready to print.\n\nFor RAW files or a Lightroom Classic catalog, use standalone LightCraft. Smart Collections become ordinary albums that no longer update automatically. We paused Get after the web edition crashed repeatedly on large RAW exports.",
+          "LightCraft is a free, open-source Lightroom alternative for sorting a shoot and editing photos without changing the originals. Zoom in on two frames together or flip between them with the optional Blink Compare mod to see which is sharper. You can save your picks as a PDF contact sheet with filenames, ready to print.\n\nUse the Mac app to import a Lightroom Classic catalog. Smart Collections become ordinary albums.",
       },
     },
     modNames: {
@@ -834,6 +843,8 @@ const enUS = {
       "pireel-correct-all": "Find and replace",
       "musescore-find-parallels": "Find parallels",
       "musescore-check-page-turns": "Check page turns",
+      "kdenlive-cut-pauses": "Cut the pauses",
+      "kdenlive-vertical-copy": "Make a vertical copy",
       "audacity-detect-plosives": "Detect plosives",
       "audacity-tame-sibilance": "Tame sibilance",
       "figcraft-classic-tools": "Classic UI",
@@ -946,6 +957,8 @@ const enUS = {
       "zen-tab-cleanup": "Archive idle tabs",
       "zen-website-redesign": "Site reading styles",
       "brave-ask-my-tabs": "Compare selected tabs",
+      "drawio-loose-connectors": "Check loose connectors",
+      "drawio-compare-revisions": "Compare revisions",
       "rustyfiles-compare-folders": "Compare folders",
       "syncthing-sync-help": "Copy a sync report",
       "syncthing-test-ignores": "Test ignores",
@@ -1064,7 +1077,7 @@ const enUS = {
       "cadcraft-group-circles":
         "Compare standalone circles by diameter and copy their center coordinates by layer.",
       "filmcraft-copy-chapters":
-        "Preview timeline markers as YouTube chapters and copy the timestamps.",
+        "Copy chapter timestamps from your markers for a YouTube video.",
       "filmcraft-zoom-clicks":
         "Turn recorded clicks into editable zoom keyframes on a video clip.",
       "zed-test-screenshot":
@@ -1123,13 +1136,17 @@ const enUS = {
       "presenton-comments": "Ask @Claude to refine a slide.",
       "presenton-flag-overflow": "Jump to slides with clipped text.",
       "pireel-import-captions":
-        "Bring an SRT file onto the timeline as editable captions.",
+        "Click Import SRT and pick your .srt file to add editable captions to the timeline.",
       "pireel-correct-all":
         "Replace repeated text within each caption without changing its timing.",
       "musescore-find-parallels":
         "Find parallel fifths and octaves where two parts play single notes starting together.",
       "musescore-check-page-turns":
         "Find page turns where a player has too little time to turn the page.",
+      "kdenlive-cut-pauses":
+        "Make a tighter copy of your timeline with the silent gaps removed.",
+      "kdenlive-vertical-copy":
+        "Turn a wide project into a 9:16 copy you can still adjust clip by clip.",
       "audacity-detect-plosives":
         "Label the pops and thumps in a voice recording so you can fix each one.",
       "audacity-tame-sibilance":
@@ -1147,7 +1164,7 @@ const enUS = {
       "photocraft-history-wipe":
         "Drag a divider to compare the canvas with a pinned history state.",
       "photocraft-clean-cutout":
-        "Cut out a subject with your Mac. If fur fills the photo and your Mac finds no subject, PhotoCraft uses its normal cutout.",
+        "Use Apple’s subject detection in Agent-Native Desktop on macOS 14 or later. Standalone PhotoCraft uses its own cutout.",
       "pdfcraft-compare-ocr":
         "Compare a scanned PDF’s text with a fresh OCR pass and apply only the corrections you choose.",
       "hyperframes-linked-narration":
@@ -1179,6 +1196,10 @@ const enUS = {
         "Mark just the deadline in yellow without breaking a paragraph into separate boxes.",
       "excalidraw-insert-equation":
         "Type a LaTeX fraction and get a sharp equation you can reopen and edit on the board.",
+      "drawio-loose-connectors":
+        "Find loose ends near shapes in a saved diagram from the menu bar.",
+      "drawio-compare-revisions":
+        "Review label and connection changes between two saved diagrams from the menu bar.",
       "rustyfiles-compare-folders":
         "Find missing and changed files in two folders from the menu bar.",
       "univer-agent-mentions":
@@ -1325,7 +1346,7 @@ const enUS = {
       "dbeaver-copy-mermaid":
         "Paste an editable database relationship diagram straight into a README.",
       "ghostty-toggle-tabs":
-        "Jump straight between logs and a shell even when six other tabs sit between them.",
+        "Press Command+B to switch between Shell and Logs. The demo uses fictional output.",
       "zed-compare-syntax":
         "See the one expression that changed inside a file full of formatting edits.",
       "zed-open-workspace":
@@ -1401,8 +1422,6 @@ const enUS = {
     installCount_one: "{{formatted}} install",
     installCount_other: "{{formatted}} installs",
     terminalInstall: "Install from the terminal",
-    getPaused: "Get is paused while we fix a crash with RAW photos.",
-    getPausedSaving: "Get is paused while we fix saving in the Mac app.",
     excalidrawIntro:
       "Sketch a flowchart on a shared whiteboard. Add Tidy diagram to line up connected shapes, or paste cells from a spreadsheet as an editable table.",
     otherAlternatives: "Other alternatives to {{product}}",
@@ -1413,8 +1432,6 @@ const enUS = {
     photocraftIntro:
       "Edit photos with layers and masks. Customize PhotoCraft in Agent-Native with a draggable divider that compares your edits with an earlier version.",
     modDetail: {
-      modRequest: "Ask your agent, “Add the {{mod}} mod to {{app}}.”",
-      customizeQuestion: "Can I change it?",
       // i18n-copy-ignore: Japanese, Korean and Chinese already say "About"; the other locales change here too
       about: "About {{app}}",
       more: "More mods for {{app}}",
@@ -1571,12 +1588,16 @@ const enUS = {
     craftTagline: "Open source {{product}} alternative",
     summaries: {
       hex: "Turn speech into text offline with Hex.",
+      anarlog:
+        "Take meeting notes and transcribe speech on an Apple silicon Mac with macOS 26 or later.",
       meetily: "Turn a meeting recording into a transcript and summary.",
+      handy: "Dictate into any app with speech recognition on your computer.",
       openwhispr: "Dictate text or transcribe a recording locally.",
       opendesign: "Pin feedback to individual parts of a prototype.",
       pireel: "Trim clips, add captions and export an MP4.",
       presenton: "Draft slides by hand or with an AI model you choose.",
 
+      kdenlive: "Edit video on a multitrack timeline on an Apple silicon Mac.",
       audacity: "Clean up and cut podcasts, interviews and voice-overs.",
       "chrome-devtools": "Inspect local web pages in Chromium.",
       codeedit: "Edit projects in a native Swift editor.",
@@ -1586,6 +1607,7 @@ const enUS = {
       lapce: "Edit code in a fast editor written in Rust.",
       musescore: "Write sheet music, hear it back and print every part.",
       opendaw: "Make beats and songs with built-in instruments.",
+      drawio: "Draw flowcharts and network diagrams offline.",
       rustyfiles: "A fast file manager written in Rust.",
       storybook: "Preview and adjust components in your local Storybook.",
       appflowy: "Plan projects with notes and databases.",
@@ -1627,7 +1649,7 @@ const enUS = {
       loopcraft: "Sequence beats and arrange songs.",
       stencilcraft: "Design stencils and prepare cuts.",
       opencode: "Write and edit code with your choice of AI model.",
-      t3: "Manage coding agents and projects in one workspace.",
+      t3: "Claude Code and Codex in one app.",
       excalidraw: "Sketch diagrams on a whiteboard with a hand-drawn look.",
       mermaid: "Turn text into flowcharts and sequence diagrams.",
       squoosh: "Compress images and compare quality side by side.",
@@ -1787,6 +1809,8 @@ const enUS = {
       "Both negative reports are from people whose Mac couldn’t open it (macOS Sequoia).",
     alternativeToSince2023: "Its AlternativeTo reports are from 2023 on.",
     ownVideo: "Counted from comments on our own video.",
+    rustyFilesPlatforms:
+      "Of 92 reports, 35 came from people on Windows and one from someone who used RustyFiles on both Windows and Mac. The other 56 didn’t say, so these reports tell you little about the Mac version.",
     trackerVerdicts:
       "Most of these reports come from the project’s own GitHub tracker, where people mostly go with problems. Crash and bug reports with no overall verdict aren’t counted.",
     trackerEarly:
@@ -1875,6 +1899,7 @@ const enUS = {
     notFoundBody:
       "The page you're looking for doesn't exist or has been moved.",
     goHome: "Go home",
+    refresh: "Refresh page",
     readDocs: "Read the docs",
     genericTitle: "Something went wrong",
     genericBody: "An unexpected error occurred.",
@@ -3974,8 +3999,17 @@ const enUS = {
       "Describe the change to your agent. Try it before you keep it.",
     openMods: "Open Mods",
     setupApp: "{{app}}, your way",
-    setupIntro: "Add new features and tailor {{app}} to how you work.",
+    setupIntro: "**Add features** and tailor {{app}} to how you work.",
+    recommended: "Recommended",
     getVia: "Get via Agent-Native",
+    customizeApp:
+      "Customize {{app}} and **add features** by describing what you want.",
+    appOnly: "App only",
+    appOnlyNote: "Download {{app}} without Agent-Native’s customization tools.",
+    viaTitle: "Get {{app}} via Agent-Native",
+    viaSetup:
+      "Install Agent-Native first. Then add {{app}} and ask AI to customize it.",
+    finishSetup: "Finish setting up {{app}}",
     standard: "Prefer the standard version?",
     downloadFrom: "Download from {{host}}",
     openListing: "Open {{app}}’s listing",
@@ -3991,6 +4025,7 @@ const enUS = {
     downloading: "Downloading Agent-Native",
     mobileTitle: "Continue on your computer",
     shareDesktop: "Share download link",
+    mailApp: "Email the link with your mail app",
     emailTitle: "Get Agent-Native for desktop",
     emailHint: "Enter your email to get a download link for your computer.",
     emailSend: "Email me the link",
@@ -4662,7 +4697,7 @@ const enUS = {
     pick: "Pick",
     prompt: "Prompt",
     use: "Use",
-    appsTitle: "Free, infinitely customizable apps.",
+    appsTitle: "Install free, infinitely customizable apps.",
     appsBody: "Sketch a design, edit photos, write code or browse the web.",
     benchmarksBody:
       "Not sure which to pick? Benchmark and compare open source apps here.",
@@ -4726,8 +4761,54 @@ const enUS = {
     levelExtensions: "Extensions",
     levelSettings: "Settings",
     fileCount: "{{passed}} of {{total}} files",
+    dueDateCount: "{{passed}} of {{total}} tasks kept the right due date",
+    folderCopyCount: "{{passed}} of {{total}} folder copies matched Finder",
+    folderZipCount:
+      "{{passed}} of {{total}} folder copies and ZIP jobs matched Finder",
+    saveProjectCount: "{{passed}} of {{total}} projects, save fidelity only",
+    openFormatCount: "{{passed}} of {{total}} · opening {{format}} files only",
+    otherFormatCount:
+      "{{passed}} of {{total}} different {{format}} files, opening only",
+    themeColorCount: "{{passed}} of {{total}} themes, saved colors only",
+    chatJsonCount: "{{passed}} of {{total}} chats, JSON import only",
+    blankLineCount:
+      "{{passed}} of {{total}} projects, exact blank-line saves only",
+    skillFileCount: "{{passed}} of {{total}} skill files, opening only",
+    markdownTextCount: "{{passed}} of {{total}} Markdown files, text only",
+    markdownIndexCount: "{{passed}} of {{total}} Markdown files, indexing only",
+    separateFileTest:
+      "This separate test doesn’t count toward Overall or the rankings.",
     quickTake: "Quick take",
     bookmarkCount: "{{passed}} of {{total}} bookmarks",
+    importAfterEffectsHyperFrames:
+      "HyperFrames can’t open After Effects projects (.aep).",
+    importPremiereProFilmCraft:
+      "FilmCraft’s web edition doesn’t support Premiere Pro projects (.prproj).",
+    importPremiereProKdenlive:
+      "Kdenlive on Mac doesn’t support opening Premiere Pro project files (.prproj) directly.",
+    importPremiereProShotcut: "This app can’t open Premiere Pro projects.",
+    importCapcutFilmCraft:
+      "FilmCraft’s web edition can’t open CapCut projects.",
+    importCapcutKdenlive:
+      "Kdenlive can’t open CapCut projects as editable timelines.",
+    importCapcutShotcut: "This app can’t open CapCut projects.",
+    importFinalCutProKdenlive: "This app can’t open Final Cut Pro projects.",
+    importTldrawExcalidraw: "This app can’t open tldraw files.",
+    importPowerpointOpenSlide: "This app can’t open PowerPoint files.",
+    importOmnigraffleExcalidraw: "This app can’t open OmniGraffle files.",
+    importOmnigraffleGraphvizOnline:
+      "This app can’t open OmniGraffle files because the editor expects DOT text. Both .graffle files we tried gave a syntax error.",
+    importAbletonLiveopenDAW: "This app can’t open Ableton Live Sets.",
+    importSubstance3dDesignerMaterialMaker:
+      "This app can’t open Substance 3D Designer projects.",
+    importAppleNotesMemos: "Memos can’t import Apple Notes Markdown files.",
+    importGmailAgentNativeMail:
+      "Agent-Native Mail has no way to open mail files (.eml or .mbox).",
+    importTodoistSuperProductivity:
+      "Super Productivity in Agent-Native can’t import Todoist CSV files or open the Todoist importer. The maker’s Mac app imported our tasks and kept their dates.",
+    importAmplitudeUmami: "Umami has no way to import Amplitude events.",
+    oneNoteImportUnavailable:
+      "NoteCraft in Agent-Native couldn’t import OneNote files.",
     noImport: "Opening only · no import",
     overallBreakdown: "How {{app}}’s overall grade adds up",
     scoreBreakdown: "How {{app}}’s score adds up for now",
@@ -4756,15 +4837,15 @@ const enUS = {
     seeAllMods: "See all mods",
     whatAreMods: "What are mods?",
     modIntroTarget:
-      "In the Agent-Native desktop app, you can ask AI for changes to {{name}}. To use an existing mod, open one below and get it from its page. Both need an AI account connected to the app.",
-    modIntroExisting:
-      "Open a mod below and get it in the Agent-Native desktop app. You’ll need an AI account connected to the app.",
-    modIntroPaused:
-      "Mods run in the Agent-Native desktop app with an AI account connected.",
+      "Describe what you want to **add or change** in {{name}}, and Agent-Native will build a mod for you. You can also **install a community mod** below.",
+    modIntroExisting: "**Add features** with community mods in Agent-Native.",
+    modIntroPaused: "Mods run in Agent-Native.",
     modIntroUnavailable:
-      "In the Agent-Native desktop app, you can ask AI for changes to {{name}}, with an AI account connected. The mods below aren’t available to install yet.",
+      "Describe a feature you want to **add to {{name}}** in Agent-Native. The mods below aren’t available to install yet.",
   },
   guideSections: {
+    chartScale:
+      "Each chart has its own scale, so compare the numbers and not the height of the bars. “Usually” means the middle count among the weeks or months that had any.",
     downloadMeasurements: "Download {{count}} measurements (CSV)",
     publisherImage: "Image from the publisher",
     appWithMod: "{{app}} with the {{mod}} mod",
@@ -4777,8 +4858,9 @@ const enUS = {
     sourcesPrefix: "Sources: ",
     sourceLink: "source",
     performanceTitle: "Performance",
-    longerBarsFaster: "Longer bars are faster",
-    medianLongerBarsFaster: "Median time · Longer bars are faster",
+    shorterBarsFaster: "Shorter bars are faster",
+    medianShorterBarsFaster: "Median time · Shorter bars are faster",
+    howWeTimed: "How we timed it",
     showAllTimings: "Show all timings",
     hideTimings: "Hide timings",
     speedByTask: "Speed by task",
@@ -4786,21 +4868,7 @@ const enUS = {
     roundOther: "{{count}} rounds",
     activeDevelopment: "Active development",
     howWeGradeDevelopment: "How we grade development",
-    devChartAllSameScale:
-      "Changes to each project’s public code per month, {{period}}, all on the same scale.",
-    devChartOneLine: "Changes to its public code per month, {{period}}.",
-    devChartSingleMonth:
-      "Changes to its public code, including automated changes.",
-    devChartMixed: "Monthly changes to public code.",
-    devChartMixedSameScale:
-      "Monthly changes to public code. All line charts use the same scale.",
-    devChartsFootnote:
-      "The chart counts changes on each project’s main branch, including automated changes. It doesn’t affect the grade.",
     dataAndMethod: "Data and method",
-    secondSource: "second source",
-    sinceMonth: "Since {{month}}",
-    changeInPeriodOne: "change in {{period}}",
-    changeInPeriodOther: "changes in {{period}}",
     moreTasks: "More tasks",
     performanceComparison: "Performance comparison",
     methodology: "Methodology",
@@ -4816,25 +4884,75 @@ const enUS = {
     sheetsSample:
       "The grade covers opening Excel workbooks with the right contents. It doesn’t cover charts, pictures, colors or saving changes back to Google Sheets.",
     developmentRule:
-      "Established commercial products still sold and supported get an A when we verify a dated release and continued support. For other apps, we count the share of full months with at least one dated release in the past year, starting when the app came out. If records are missing, we check the letter both with and without updates in every unknown month. We show the lower score only if both letters agree. Otherwise we show the minimum number of months with updates and leave the grade blank. An app with fewer than six full months also needs at least two public updates after its first release, two weeks or more apart. Every grade counts toward Overall. Short records are less certain.",
+      "Open source apps: We look at the code merged in the last 26 weeks, or since the app started if it’s newer. 60% of the grade is how much real work landed: merged pull requests and direct changes, each counted once. 40% is how many weeks had some. Bots, generated files, translations and tiny edits don’t count. Closed source apps: We count the real improvements the maker announced from December 2025 to November 2026. 60% of the grade is how many there were, with full marks at 12. 40% is how many months had one, with full marks at six. A month with only documented fixes counts half.",
     developmentLimits:
-      "We use the maker’s dated release notes for the app, with or without version numbers, including Mac App Store histories for Mac apps. When we can’t read the maker’s notes, we also accept public version histories such as Homebrew’s and dated news reports of a release. For web apps, we also count a successful public deployment when we can show that it changed something people see in the app. For established products, updates to the mobile app, operating system or official plugin can show continued support. For monthly counts we exclude undated announcements, partial rollouts, previews, nightly builds, phone and tablet updates, community roundups, code changes alone and releases of a library or package alone.",
+      "For open source apps, a change to 100 or more lines of code counts as one, and a change to 10 to 99 lines as half. One week counts for at most 20. For closed source apps, one yearly update with nothing else can’t get above a C. An app that has ended or released nothing gets an F. An app we haven’t finished counting keeps its earlier grade.",
   },
   gradePreview: {
+    takeaway: {
+      weekAll:
+        "Changes landed in all {{total}} weeks, usually about {{usual}} a week.",
+      weekNew:
+        "Changes landed in all {{total}} weeks since it started, usually about {{usual}} a week.",
+      weekSome:
+        "Changes landed in {{busy}} of {{total}} weeks, usually about {{usual}} in each.",
+      weekFew: "Changes landed in only {{busy}} of {{total}} weeks.",
+      weekNone: "No counted changes landed in these {{total}} weeks.",
+      monthAll:
+        "Improvements came every month, usually about {{usual}} a month.",
+      monthAllLeast:
+        "Improvements came every month, usually {{usual}} or more a month.",
+      monthEvery: "Improvements came every month.",
+      monthSome:
+        "Improvements came in {{busy}} of {{total}} months, usually about {{usual}} in each.",
+      monthSomeLeast:
+        "Improvements came in at least {{busy}} of {{total}} months, usually {{usual}} or more in each.",
+      monthFew: "Improvements came in only {{busy}} of {{total}} months.",
+      monthLeast: "Improvements came in at least {{busy}} of {{total}} months.",
+      monthGaps:
+        "We found {{found}} improvements in {{busy}} of {{total}} months. We couldn’t read {{unread}} of the months, so there may be more.",
+      monthFixes: "Only fixes came out, no improvements.",
+      monthNone: "No improvements were announced in these {{total}} months.",
+      monthUnread: "We found no improvements in the months we could read.",
+    },
+    week: "Counted changes per week",
+    month: "Improvements announced per month",
+    weekScale: "Tallest bar: {{count}} a week",
+    monthScale: "Tallest bar: {{count}} a month",
+    changes: "Counted changes",
+    improvements: "Improvements",
+    notRead: "We couldn’t read this month",
+    notReadKey: "Months we couldn’t read",
+    unread: "{{date}}: we couldn’t read this month",
+    activity: {
+      fromChangeLog:
+        "draw.io publishes each release as one code change, so we count the improvements in its change log.",
+      shipsVsCode:
+        "This app ships Microsoft’s open-source VS Code editor, so we count the work done there.",
+      fromNotes:
+        "ONLYOFFICE publishes its code in batches, so we count the improvements in its release notes.",
+      pullRequests:
+        "Pull requests merged in the same weeks: {{merged}}. Opened: {{opened}}.",
+      newApp:
+        "This app is newer than 26 weeks, so we count every full week since it started.",
+      fixMonths: "Months with only fixes: {{months}}.",
+      open: "Changes counted: {{changes}}. Weeks with at least one: {{busy}} out of {{weeks}}.",
+      closed:
+        "Improvements announced from December 2025 to November 2026: {{count}}. Months with one: {{months}}.",
+      closedAtLeast:
+        "Improvements announced from December 2025 to November 2026: at least {{count}}. Months with one: at least {{months}}.",
+      fixOnly: "Only fixes came out from December 2025 to November 2026.",
+      ended: "It shut down on {{date}}.",
+      nothing: "Nothing came out from December 2025 to November 2026.",
+      kept: "We haven’t finished counting its recent work, so it keeps its earlier grade.",
+      uncounted: "We haven’t counted {{app}}’s recent work yet.",
+    },
+    weekOf: "Week of {{date}}. Counted changes: {{count}}",
+    inMonth: "{{date}}. Improvements: {{count}}",
+    similarScores:
+      "Very different counts can earn similar scores. Past a certain amount, more changes or improvements add nothing, and steady work counts too.",
+    weeklyChanges: "Counted changes per week, {{from}} to {{to}}.",
     can: "What {{app}} can do",
-    releases: "{{app}} had {{summary}}",
-    noReleases: "We haven’t found a public release history for {{app}}.",
-    tooFewMonths: "We couldn’t check every month of {{app}}’s release history.",
-    noVersions: "We found no dated release notes for {{app}}.",
-    noMonth: "{{app}} has no full month of releases to check yet.",
-    fewUpdates:
-      "{{app}} is new, and we haven’t confirmed two updates at least two weeks apart.",
-    changes:
-      "Changes to its public code each month, {{period}}, automated ones included. ",
-    scale: "All line charts use the same scale. ",
-    line: "It doesn’t affect the grade.",
-    oneLine: "The line doesn’t affect the grade.",
-    month: "This count includes automated changes to public code. ",
     half: "Partial support or a mod counts as half.",
     share:
       "A grade needs 3 firsthand reports. Fewer than 10 is a small sample. Mixed reports count half.",
@@ -4871,53 +4989,9 @@ const enUS = {
     feedbackShare: "{{total}} reports ({{pct}}% positive)",
     feedbackOneReport: "1 report",
     feedbackNoReports: "No public reports yet",
-    commercialActive:
-      "Established commercial product, still updated regularly.",
     borderlineRange:
       "This grade is borderline. The score runs from {{low}} to {{high}} with one round left out.",
     partlyTested: "Tested on {{done}} of {{total}} graded areas so far.",
-    commercialMacOS:
-      "Established commercial product, still updated regularly. {{app}} is part of macOS, which Apple updated on {{date}}.",
-    commercialTinyPNG:
-      "Established commercial product, still updated regularly. TinyPNG updated its WordPress plugin to 3.9.1 on {{date}}.",
-    commercialAutoCAD:
-      "Established commercial product, still updated regularly. Autodesk released AutoCAD 2027 on {{date}} and has since announced 2027.1.",
-    commercialSkydive:
-      "Skydive is a mode of ChatGPT for Mac. The grade covers ChatGPT, whose new desktop app came out on {{chatgptDate}}. OpenAI added Skydive on {{skydiveDate}}.",
-    gradeNoteArc:
-      "Arc had a release every month from {{period}}. It shut down on {{date}}.",
-    gradeNoteSvgEdit:
-      "SVG-Edit’s release list shows nothing between {{period}}. Version 7.5.0 followed on {{date}}.",
-    partialOneUnknown:
-      "At least {{released}} of the last {{counted}} months had a dated release. We couldn’t find release dates for 1 month.",
-    partialOtherUnknown:
-      "At least {{released}} of the last {{counted}} months had a dated release. We couldn’t find release dates for the other {{unknown}} months.",
-    partialManyUnknown:
-      "At least {{released}} of the last {{counted}} months had a dated release. We couldn’t find release dates for {{unknown}} months.",
-    releasesEveryLast:
-      "{{app}} had a public release in each of the last {{counted}} months.",
-    releasesOfLast:
-      "{{app}} had public releases in {{released}} of the last {{counted}} months.",
-    releasesPhotoshopNote:
-      "Adobe calls 27.11 its September release, but it came out on {{date}}.",
-    releasesOfOneFull:
-      "{{app}} had public releases in {{released}} of 1 full month, {{period}}.",
-    releasesOfShortFull:
-      "{{app}} had public releases in {{released}} of {{counted}} full months, {{period}}.",
-    releasesAllFull:
-      "{{app}} had a public release in all {{counted}} of its full months, {{period}}.",
-    releasesOfItsFull:
-      "{{app}} had public releases in {{released}} of its {{counted}} full months, {{period}}.",
-    newSinceOnlyMonth:
-      "First released on {{date}}. It had a public update in its only full month so far.",
-    newSinceBothMonths:
-      "First released on {{date}}. It had public updates in both of its full months so far.",
-    newSinceAllMonths:
-      "First released on {{date}}. It had public updates in all {{counted}} of its full months so far.",
-    newSinceSomeMonths:
-      "First released on {{date}}. It had public updates in {{released}} of its {{counted}} full months so far.",
-    periodRange: "{{start}} to {{end}}",
-    periodBetween: "{{start}} and {{end}}",
     theGood: "The good",
     theBad: "The bad",
   },
@@ -4928,6 +5002,7 @@ const enUS = {
     performance: "Performance",
     userFeedback: "User feedback",
     development: "Development",
+    rawSupport: "RAW support",
   },
   status: {
     notTested: "Not tested",
@@ -5021,7 +5096,7 @@ const enUS = {
     handoff: "How the two Mac apps compare",
     existing:
       "All 26 files saved in PhotoCraft reopened in Photoshop. The only edit was an empty layer. Patterns and Hue/Saturation adjustments could still shift colors.",
-    breakdown: "How closely did PhotoCraft match Photoshop?",
+    breakdown: "Color differences across {{total}} PSDs",
     uncounted: "These results don’t cover 32-bit images or artboards.",
     identical: "Identical",
     accepted: "Small differences",

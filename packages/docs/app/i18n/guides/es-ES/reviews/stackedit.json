@@ -77,8 +77,8 @@
       "t": "**Los diagramas, las fórmulas y algunos enlaces pueden mostrarse mal.** Compara cada archivo con el original antes de confiar en la copia."
     },
     "rev:stackedit:v.bad[2]": {
-      "h": "5b57120b5dca",
-      "t": "**No cuentes con una solución rápida.** StackEdit no publicó ninguna versión entre diciembre de 2025 y noviembre de 2026, y varios usuarios informaron de notas perdidas en 2025 y de letras duplicadas y espacios ausentes en 2026."
+      "h": "9f2a3afa147c",
+      "t": "**No cuentes con una solución rápida.** StackEdit no ha tenido ninguna versión desde mayo de 2023, y varios usuarios informaron de notas perdidas en 2025 y de letras duplicadas con espacios ausentes en 2026."
     },
     "rev:stackedit:v.bad[3]": {
       "h": "9f429f15a3c5",
@@ -217,8 +217,8 @@
       "t": "¿Ha publicado StackEdit alguna versión reciente?"
     },
     "rev:stackedit:qa[1][1]": {
-      "h": "88854d3cc132",
-      "t": "El historial público de versiones de StackEdit no muestra ninguna entre diciembre de 2025 y noviembre de 2026. Si un error te impide trabajar, comprueba que puedas resolverlo antes de trasladar tus notas."
+      "h": "0accace91616",
+      "t": "StackEdit no ha tenido ninguna versión desde mayo de 2023. Si un error te impide trabajar, comprueba que puedas sortearlo antes de trasladar tus notas."
     },
     "rev:stackedit:qa[1][2]": {
       "h": "cb48ac38eb5f",
@@ -261,8 +261,8 @@
       "t": "StackEdit en Apps & Mods"
     },
     "rev:stackedit:rep:fb[0].love": {
-      "h": "1cbacec22f66",
-      "t": "**A una persona le gusta ver la página terminada junto al texto en StackEdit**. A otras les gusta lo fácil que es usarlo. Varias personas lo usan para matemáticas o para mantener sus notas sincronizadas con Google Drive o GitHub."
+      "h": "d5967e7fc523",
+      "t": "**Una vista previa en directo junto al texto** y edición sencilla para fórmulas matemáticas y notas sincronizadas."
     },
     "rev:stackedit:rep:fb[0].miss": {
       "h": "3e99bf824131",
@@ -369,12 +369,12 @@
       "t": "La nota de velocidad de StackEdit lo compara con Zettlr en un Mac. Typora no formaba parte de esta prueba."
     },
     "rev:stackedit:perf": {
-      "h": "97222351252a",
-      "t": "**Zettlr terminó las tres ediciones en menos de medio segundo cada una.** La mayor diferencia apareció al reemplazar una palabra en 5,881 lugares. StackEdit necesitó casi tres segundos para actualizar el texto y la vista previa con formato junto a él. Deshacer el cambio tomó otros dos segundos."
+      "h": "3eb6b84cc3a5",
+      "t": "**Zettlr terminó las tres ediciones casi al mismo tiempo.** La mayor diferencia apareció al reemplazar una palabra miles de veces, donde StackEdit tardó mucho más en actualizar el texto y la vista previa con formato junto a él, y en deshacer el cambio."
     },
     "rev:stackedit:perfText.summary": {
-      "h": "97222351252a",
-      "t": "**Zettlr terminó las tres ediciones en menos de medio segundo cada una.** La mayor diferencia apareció al reemplazar una palabra en 5,881 lugares. StackEdit necesitó casi tres segundos para actualizar el texto y la vista previa con formato junto a él. Deshacer el cambio tomó otros dos segundos."
+      "h": "3eb6b84cc3a5",
+      "t": "**Zettlr terminó las tres ediciones casi al mismo tiempo.** La mayor diferencia apareció al reemplazar una palabra miles de veces, donde StackEdit tardó mucho más en actualizar el texto y la vista previa con formato junto a él, y en deshacer el cambio."
     },
     "rev:stackedit:perfText.scope": {
       "h": "431cf2d0bd13",
@@ -491,22 +491,6 @@
     "rev:stackedit:story:math-in-stackedit.clip.alt": {
       "h": "bd0e52efa895",
       "t": "El editor dividido de StackEdit donde escribir un bloque de matemáticas en pantalla con v = lambda f en el panel Markdown renderiza la ecuación KaTeX en la vista previa en vivo, y luego borrar el bloque restaura la nota inicial"
-    },
-    "rev:stackedit:story:preview-in-stackedit.clip.alt": {
-      "h": "77e3134a00a4",
-      "t": "La vista dividida de StackEdit con una nota Markdown ficticia Seedling care a la izquierda y su vista previa a la derecha donde escribir un bloque de diagrama de flujo Mermaid renderiza un diagrama Seed, Sprout, Repot en vivo en la vista previa, y luego quitar el bloque restaura la nota original"
-    },
-    "rev:stackedit:story:keeping-notes-safe-in-stackedit.clip.alt": {
-      "h": "aa379462c2d8",
-      "t": "El editor dividido de StackEdit con una nota Markdown ficticia Autumn trip notes donde abrir Import and Export muestra Export as Markdown resaltado en el panel, y luego cerrar el panel vuelve al editor dividido"
-    },
-    "rev:stackedit:story:sync-in-stackedit.clip.alt": {
-      "h": "358e406c31ae",
-      "t": "El editor web de StackEdit sin sesión con una nota Markdown ficticia Autumn trip notes donde abrir Synchronize desde el menú lateral enumera los enlaces de cuenta de Dropbox, GitHub, GitLab y Google Drive sin ninguna cuenta conectada, y luego cerrar vuelve a la nota"
-    },
-    "rev:stackedit:quickTake": {
-      "h": "22cd3e633b13",
-      "t": "Elige **StackEdit** para borradores cortos en Markdown. Las imágenes guardadas junto a tu archivo se quedan atrás al importarlo."
     }
   }
 }

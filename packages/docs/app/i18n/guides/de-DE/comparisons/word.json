@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:word:lead": {
-      "h": "d2d804171c96",
-      "t": "**Prüfe die Fußnoten, wenn ein Dokument aus LibreOffice Writer zurückkommt.** In Word begannen unsere bei 8 statt 1."
+      "h": "7a9fdbd4203a",
+      "t": "**Wenn du allein schreibst, hast du mehr Freiheit, den Editor zu wechseln.** Gehen Dokumente zurück an Word, können sich Seitenumbrüche, Fußnoten und nachverfolgte Änderungen verschieben."
     },
     "alt:word:quickTake": {
-      "h": "541bd5aec840",
-      "t": "**Microsoft Word** wenn andere täglich bearbeiten, Makros laufen oder genaue Seitenumbrüche zählen. **LibreOffice Writer** für lange Arbeit allein. **ONLYOFFICE** für gemeinsame Entwürfe über einen verbundenen Dienst."
+      "h": "6e03d17c6f53",
+      "t": "Bleib bei **Microsoft Word** für exaktes Layout und Makros.\nProbiere **LibreOffice Writer** für lange Solo-Projekte.\nNutze **ONLYOFFICE** für gemeinsame Entwürfe über einen verbundenen Dienst."
     },
     "alt:word:overview": {
       "h": "3c75a63f6897",
@@ -17,8 +17,8 @@
       "t": "Microsoft Word vereint **Seitenlayout, nachverfolgte Änderungen und gemeinsames Bearbeiten in Echtzeit in einem Dokument**."
     },
     "alt:word:orig.slides[0].alt": {
-      "h": "e34472ba8b5a",
-      "t": "Microsoft Word für Mac prüft Rechtschreibung und Grammatik in einem Artikel über Kaffee"
+      "h": "8d5cb5cf909a",
+      "t": "Microsoft Word im Dunkelmodus mit Notizen eines Gemeinschaftsgartens und einer Tabelle mit Frühlingsaufgaben, Teams und Fristen."
     },
     "alt:word:orig.slides[1].alt": {
       "h": "8543bacd7bde",
@@ -135,42 +135,6 @@
     "alt:word:app:wordcraft.slides[2].clip.alt": {
       "h": "7699e2e2189d",
       "t": "Die Vorlage „Open Studio Handbook“ in WordCraft 0.21.0. Wenn Sie auf die Überschrift „Why share a studio?“ klicken und „Center align“ wählen, wird sie auf der Seite zentriert. Mit einem Klick auf „Left align“ rückt sie wieder an den linken Rand. Ein letzter Klick setzt den Cursor zurück in den Titel."
-    },
-    "alt:word:app:wordcraft.slides[3].alt": {
-      "h": "557798b1e2b6",
-      "t": "Ein ausgedachtes vierzeiliges Memo mit einer Harbor-Checkliste in WordCraft 0.21.0. Wenn Sie die drei Checklisten-Zeilen auswählen und auf „Bullets“ klicken, werden sie zu einer eingerückten Aufzählung. Ein erneuter Klick auf „Bullets“ stellt die einfachen Zeilen wieder her."
-    },
-    "alt:word:app:wordcraft.slides[3].clip.alt": {
-      "h": "557798b1e2b6",
-      "t": "Ein ausgedachtes vierzeiliges Memo mit einer Harbor-Checkliste in WordCraft 0.21.0. Wenn Sie die drei Checklisten-Zeilen auswählen und auf „Bullets“ klicken, werden sie zu einer eingerückten Aufzählung. Ein erneuter Klick auf „Bullets“ stellt die einfachen Zeilen wieder her."
-    },
-    "alt:word:app:wordcraft.slides[4].alt": {
-      "h": "c8fdaeeaf7c5",
-      "t": "Ein Fotografievertrag mit nachverfolgten Änderungen und Kommentaren in WordCraft"
-    },
-    "alt:word:app:wordcraft.slides[5].alt": {
-      "h": "a7870ccd7a51",
-      "t": "Eine wissenschaftliche Arbeit mit Gleichungen in WordCraft"
-    },
-    "alt:word:app:wordcraft.slides[6].alt": {
-      "h": "564dd1dd5b34",
-      "t": "Ein Newsletter mit einem breiten Nebelfoto in WordCraft"
-    },
-    "alt:word:app:wordcraft.slides[7].alt": {
-      "h": "51ff8b13ab39",
-      "t": "Einen Satz in eine ausgedachte Dienstleistungsvereinbarung in WordCraft eingeben."
-    },
-    "alt:word:app:wordcraft.slides[7].clip.alt": {
-      "h": "51ff8b13ab39",
-      "t": "Einen Satz in eine ausgedachte Dienstleistungsvereinbarung in WordCraft eingeben."
-    },
-    "alt:word:app:wordcraft.slides[8].alt": {
-      "h": "e50ab0e0b087",
-      "t": "Das Papierformat in einem ausgedachten saisonalen Modelldokument in WordCraft von Letter auf A4 und wieder zurück ändern."
-    },
-    "alt:word:app:wordcraft.slides[8].clip.alt": {
-      "h": "e50ab0e0b087",
-      "t": "Das Papierformat in einem ausgedachten saisonalen Modelldokument in WordCraft von Letter auf A4 und wieder zurück ändern."
     },
     "alt:word:app:wordcraft.rev.intro": {
       "h": "37d5cae0674c",
@@ -597,8 +561,8 @@
       "t": "12 GOV.UK-Dokumente bearbeitet und in Word erneut geöffnet, plus eine gesonderte PDF-Prüfung von 22 Dateien (GenOffice schloss 21 ab). Siehe „Wie wir benoten“ für die Edition oder das Tool, das pro App verwendet wurde."
     },
     "alt:word:compat.table.col[0]": {
-      "h": "523eccd52744",
-      "t": "In Word korrekt zurückgekommen"
+      "h": "ce8c9bff91dd",
+      "t": "Sah in beiden Apps richtig aus"
     },
     "alt:word:compat.table.col[1]": {
       "h": "86941b7832f4",
@@ -609,8 +573,8 @@
       "t": "Was Sie erwarten können"
     },
     "alt:word:compat.table.row[0].c[0]": {
-      "h": "1b2b26bb5426",
-      "t": "9 von 12"
+      "h": "00bc00b667ab",
+      "t": "4 von 12"
     },
     "alt:word:compat.table.row[0].c[1]": {
       "h": "4373c0a057ee",
@@ -621,8 +585,8 @@
       "t": "In einem Dokument verlor eine Tabelle ihre schwarze Schattierung. Dadurch erschienen weiße Überschriften schwarz auf weiß."
     },
     "alt:word:compat.table.row[1].c[0]": {
-      "h": "e6fbbbc070d6",
-      "t": "3 von 12"
+      "h": "4b51f2c50447",
+      "t": "2 von 12"
     },
     "alt:word:compat.table.row[1].c[1]": {
       "h": "fa9eded4271d",
@@ -633,8 +597,8 @@
       "t": "Die meisten Dokumente sahen in Word anders aus. In einem begannen die **Fußnoten bei 8 statt bei 1**."
     },
     "alt:word:compat.table.row[2].c[0]": {
-      "h": "1b2b26bb5426",
-      "t": "9 von 12"
+      "h": "00bc00b667ab",
+      "t": "4 von 12"
     },
     "alt:word:compat.table.row[2].c[1]": {
       "h": "4373c0a057ee",
@@ -645,8 +609,8 @@
       "t": "In einigen anderen Dateien, die im Desktop-Fenster gespeichert wurden, verloren **ausgeblendete Kommentare ihre Verknüpfung mit der Seite** und Wörter liefen in Bildunterschriften zusammen."
     },
     "alt:word:compat.table.row[3].c[0]": {
-      "h": "884529cd532b",
-      "t": "11 von 12"
+      "h": "fe07d64b91d0",
+      "t": "6 von 12"
     },
     "alt:word:compat.table.row[3].c[1]": {
       "h": "614f4f4597ec",
@@ -665,12 +629,12 @@
       "t": "Kostenlose Alternativen zu Microsoft Word im Vergleich"
     },
     "orig:word:win.alt": {
-      "h": "e34472ba8b5a",
-      "t": "Microsoft Word für Mac prüft Rechtschreibung und Grammatik in einem Artikel über Kaffee"
+      "h": "8d5cb5cf909a",
+      "t": "Microsoft Word im Dunkelmodus mit Notizen eines Gemeinschaftsgartens und einer Tabelle mit Frühlingsaufgaben, Teams und Fristen."
     },
     "orig:word:slides[0].alt": {
-      "h": "e34472ba8b5a",
-      "t": "Microsoft Word für Mac prüft Rechtschreibung und Grammatik in einem Artikel über Kaffee"
+      "h": "8d5cb5cf909a",
+      "t": "Microsoft Word im Dunkelmodus mit Notizen eines Gemeinschaftsgartens und einer Tabelle mit Frühlingsaufgaben, Teams und Fristen."
     },
     "orig:word:slides[1].alt": {
       "h": "8543bacd7bde",
@@ -917,12 +881,12 @@
       "t": "WordCraft, LibreOffice Writer, ONLYOFFICE und GenOffice Docs haben alle Linux-Versionen. Desktop-Word läuft nur unter Windows und Mac: Die Microsoft-365-Desktopanforderungen des Rhode Island College vom April 2026 führen unterstützte Windows- und macOS-Versionen ohne Linux-Version auf. Word im Web ist eine gesonderte Edition, die in einem Browser läuft, und die Windows-Version über Wine unter Linux auszuführen ist eine gesonderte Route, keine Linux-Version von Microsoft."
     },
     "cmp:word:fb[0].love": {
-      "h": "ee97806779fa",
-      "t": "**Änderungen von Mitbearbeitern live sehen.** Einer Person gefällt, dass jede Änderung sofort angezeigt wird."
+      "h": "e19e4ba5bbb5",
+      "t": "**Änderungen von Mitautoren sehen**, während sie entstehen."
     },
     "cmp:word:fb[0].miss": {
-      "h": "b15526addb35",
-      "t": "**Bilder verschieben, ohne rätseln zu müssen.** Eine Person nutzt Word schon fast ihr ganzes Leben und kann immer noch nicht sagen, welche Regeln dabei gelten."
+      "h": "423ef8091023",
+      "t": "**Bilder verschieben**, ohne den Rest der Seite durcheinanderzubringen."
     },
     "cmp:word:fb[0].q[0].text": {
       "h": "66d8140cc5bf",
@@ -941,12 +905,12 @@
       "t": "Hacker News, 2026"
     },
     "cmp:word:fb[1].love": {
-      "h": "eed55aa4110b",
-      "t": "Eine Person sagt, WordCraft sei bei ihr **noch nie abgestürzt** und schätzt, dass bereits 90% der Funktionen vorhanden sind."
+      "h": "7b1c93993776",
+      "t": "**Eine große Auswahl an Bearbeitungswerkzeugen.** Die Berichte zur Stabilität fallen gemischt aus."
     },
     "cmp:word:fb[1].miss": {
-      "h": "5989982aa5b1",
-      "t": "Eine Mac-Nutzerin sagt, WordCraft sei **abgestürzt**, als sie eine Textzeile in eine Überschrift umgewandelt hat."
+      "h": "8b0cd8d97277",
+      "t": "**Zuverlässigere Formatierung.** Das Umwandeln von Text in eine Überschrift hat auf dem Mac bereits einen Absturz ausgelöst."
     },
     "cmp:word:fb[1].q[0].text": {
       "h": "3c068a6a74db",
@@ -973,12 +937,12 @@
       "t": "Hacker News, 2026"
     },
     "cmp:word:fb[2].love": {
-      "h": "6a9c66b66505",
-      "t": "Zwei Personen loben LibreOffice Writer für **umfangreiche Arbeiten**: eine für einen Roman, eine für eine ganze Dissertation. Eine weitere **tauscht Dateien mit Word-Nutzern aus** und hat nur selten Probleme."
+      "h": "05c9c7e0de5a",
+      "t": "**Lange Dokumente**, von Romanen bis zu Dissertationen. Manche Autoren tauschen zudem problemlos Dateien mit Word-Nutzern aus."
     },
     "cmp:word:fb[2].miss": {
-      "h": "cba560d69a6e",
-      "t": "Mehrere Personen hatten Probleme beim **Austausch von Dateien mit Word**. Eine Person sagt, dass ihre Word-Dateien in LibreOffice immer noch anders aussehen. Ein kleiner Familienbetrieb wechselte zurück, weil seine Dokumente falsch ausgerichtet waren. Die Version im Mac App Store kostet $8.99. Der Download auf der Website von LibreOffice ist kostenlos."
+      "h": "2d05552bd8a8",
+      "t": "**Einheitliche Formatierung**, wenn Dokumente zwischen Writer und Word wechseln."
     },
     "cmp:word:fb[2].q[0].text": {
       "h": "1a4af8dce540",
@@ -1017,8 +981,8 @@
       "t": "Den Leuten gefällt, **wie es mit Word-Dateien umgeht** und dass sie gemeinsam schreiben können."
     },
     "cmp:word:fb[3].miss": {
-      "h": "70cd1c124d40",
-      "t": "Eine Person wechselte vor einigen Jahren, nachdem sie **mehrere Tage Arbeit verloren hatte**."
+      "h": "53687e9ac815",
+      "t": "**Schutz vor Datenverlust.** Ein älterer Bericht beschreibt den Verlust mehrerer Arbeitstage."
     },
     "cmp:word:fb[3].q[0].text": {
       "h": "6f61e63a9cee",
@@ -1045,8 +1009,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:word:fb[4].miss": {
-      "h": "0525b877ef54",
-      "t": "Eine lesende Person bemerkte, dass sich **Kopf- und Fußzeilen verschoben**, als ältere .doc-Dateien in .docx umgewandelt wurden."
+      "h": "7c103785747e",
+      "t": "**Kopf- und Fußzeilen, die erhalten bleiben**, wenn ältere .doc-Dateien in .docx umgewandelt werden."
     },
     "cmp:word:fb[4].q[0].text": {
       "h": "d578361c59a0",
@@ -1145,8 +1109,8 @@
       "t": "Bearbeiten eines 2,400-seitigen Word-Dokuments"
     },
     "cmp:word:add[0].summary": {
-      "h": "b8f59e0e0c40",
-      "t": "**LibreOffice Writer brauchte 2.74 Sekunden, um das Dokument zu öffnen und die letzte Zeile zu bearbeiten. GenOffice Docs brauchte 34.92 Sekunden.** In GenOffice erschien der Text früher, aber wir brauchten die letzte Seite. Etwa 33 Sekunden entfielen auf das Warten, bis alle 2,400 Seiten geladen waren. Kürzere Dokumente können sich anders anfühlen.\n\nDie drei Öffnungszeiten von GenOffice lagen zwischen 32.26 und 46.86 Sekunden, eine Spanne von 42% des Medians. Wir haben nach drei Durchgängen aufgehört, weil die Schwankung keiner der beiden Noten etwas ändern konnte. Selbst wenn wir die Ladewartezeit von jedem Durchlauf in beiden Apps abziehen, erhält GenOffice weiterhin ein D (20.6 Punkte).\n\nGenOffice Docs erhielt ein D und LibreOffice Writer ein A. Im dargestellten Word-Test haben wir unterschiedliche Dateien und Aufgaben verwendet, daher sind die Noten nicht zwischen den Tests vergleichbar."
+      "h": "957836a483bd",
+      "t": "**LibreOffice Writer hat das lange Dokument geöffnet und uns erlaubt, seine letzte Zeile deutlich früher zu bearbeiten als GenOffice Docs.** Der Text erschien in GenOffice früher, aber wir brauchten die letzte Seite, und dort wird zuerst das ganze Dokument geladen. Kürzere Dokumente können sich anders anfühlen.\n\nGenOffice Docs erhielt ein D und LibreOffice Writer ein A. Wir haben im illustrierten Word-Test unterschiedliche Dateien und Aufgaben verwendet, daher sind die Noten zwischen den Tests nicht vergleichbar."
     },
     "cmp:word:add[0].method": {
       "h": "2dc4e3c5370b",
@@ -1155,6 +1119,38 @@
     "cmp:word:trial.gn[GenOffice Docs]": {
       "h": "dac4aeaccd5b",
       "t": "Auf einem Mac haben wir GenOffice Docs mit LibreOffice Writer beim Öffnen, Bearbeiten, Speichern und Ersetzen von Text in einem 2,400-seitigen Dokument verglichen."
+    },
+    "orig:word:ch[0].fit": {
+      "h": "00d40f964434",
+      "t": "für kostenlose Live-Bearbeitung im Browser; nicht Open Source"
+    },
+    "alt:word:app:wordcraft.slides[3].alt": {
+      "h": "c8fdaeeaf7c5",
+      "t": "Ein Fotografievertrag mit nachverfolgten Änderungen und Kommentaren in WordCraft"
+    },
+    "alt:word:app:wordcraft.slides[4].alt": {
+      "h": "a7870ccd7a51",
+      "t": "Eine wissenschaftliche Arbeit mit Gleichungen in WordCraft"
+    },
+    "alt:word:app:wordcraft.slides[5].alt": {
+      "h": "564dd1dd5b34",
+      "t": "Ein Newsletter mit einem breiten Nebelfoto in WordCraft"
+    },
+    "alt:word:app:wordcraft.slides[6].alt": {
+      "h": "51ff8b13ab39",
+      "t": "Einen Satz in eine ausgedachte Dienstleistungsvereinbarung in WordCraft eingeben."
+    },
+    "alt:word:app:wordcraft.slides[6].clip.alt": {
+      "h": "51ff8b13ab39",
+      "t": "Einen Satz in eine ausgedachte Dienstleistungsvereinbarung in WordCraft eingeben."
+    },
+    "alt:word:app:wordcraft.slides[7].alt": {
+      "h": "e50ab0e0b087",
+      "t": "Das Papierformat in einem ausgedachten saisonalen Modelldokument in WordCraft von Letter auf A4 und wieder zurück ändern."
+    },
+    "alt:word:app:wordcraft.slides[7].clip.alt": {
+      "h": "e50ab0e0b087",
+      "t": "Das Papierformat in einem ausgedachten saisonalen Modelldokument in WordCraft von Letter auf A4 und wieder zurück ändern."
     }
   }
 }

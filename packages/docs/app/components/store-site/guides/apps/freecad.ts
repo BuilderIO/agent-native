@@ -8,8 +8,6 @@ export const freecad: AppGuide = {
   id: "freecad",
   name: "FreeCAD",
   path: "/apps/reviews/freecad/",
-  quickTake:
-    "Choose **FreeCAD** for parts you make in several sizes. A spreadsheet can set the thickness for each version.",
   title: "FreeCAD review: Can it replace SOLIDWORKS?",
   description:
     "FreeCAD is a free, open-source CAD app for new parts, assemblies and milling jobs. Opening a customer’s SOLIDWORKS part is the harder side, so ask for STEP first.",
@@ -29,7 +27,7 @@ export const freecad: AppGuide = {
       "**Native SOLIDWORKS parts didn’t open, and STEP geometry can break silently.** None of our 10 SOLIDWORKS parts opened, and a reopened STEP assembly passed FreeCAD’s validity check while reporting an impossible negative volume.",
       "**A change can break downstream features.** Resizing a part can drop a rounded edge’s reference, and older FreeCAD files can fail to convert.",
       "**Sheet metal takes extra setup.** You need the SheetMetal add-on and a Python dependency, which had to be installed by hand when FreeCAD’s built-in catalog wouldn’t load.",
-      "**FreeCAD crashed while scaling a large model.** It crashed once in our four timed runs and again in an earlier try, though retrying succeeded.",
+      "**FreeCAD can crash when you resize a very large model.** It happened in our tests on both Mac and Windows.",
     ],
   },
   window: {
@@ -247,7 +245,7 @@ export const freecad: AppGuide = {
     ],
     [
       "Can I use an existing STL or 3MF in FreeCAD?",
-      "**Yes, if you need to reposition a mesh.** We moved both kinds and reopened the saved FreeCAD copies.\n\nA script checked the coordinates and facet counts. We didn’t check whether a slicer would keep its print settings.",
+      "**Yes, you can reposition an STL or 3MF mesh.** Both meshes stayed in place when we reopened the saved FreeCAD files. We didn’t check whether a slicer would keep the print settings.",
       "FreeCAD’s file formats",
       "https://wiki.freecad.org/Import_Export",
     ],
@@ -295,7 +293,7 @@ export const freecad: AppGuide = {
     {
       name: "SOLIDWORKS",
       love: "A carefully built SOLIDWORKS model can follow a single change in a sketch.",
-      miss: "One user reports **crashes, lost work** and trouble keeping file versions straight.",
+      miss: "**Fewer crashes and better file version management** to prevent lost work.",
       quotes: [
         {
           text: "Then you just change a value (sketch dimension or global constant), hit rebuild, and everything regenerates fairly reliably.",
@@ -313,8 +311,8 @@ export const freecad: AppGuide = {
     },
     {
       name: "FreeCAD",
-      love: "One user found FreeCAD **easier to use** after the 1.0 update. Another found editing as reliable as in SOLIDWORKS or Onshape.",
-      miss: "One user preferred working in SOLIDWORKS. Another reported **unexpected crashes** in FreeCAD.",
+      love: "**Easier, more reliable editing** after updates.",
+      miss: "**More stable editing** and a workflow closer to SOLIDWORKS.",
       quotes: [
         {
           text: "It so far has suited all my needs as well as being significantly easier to use than the pre 1.0 versions.",

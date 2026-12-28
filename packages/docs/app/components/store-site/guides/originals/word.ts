@@ -8,16 +8,15 @@ export const word: OriginalGuide = {
   name: "Microsoft Word",
   icon: "/store-preview/brands/word.png",
   window: {
-    src: "/store-preview/guides/word/editor-microsoft-word.webp",
-    width: 2560,
-    height: 1600,
-    alt: "Microsoft Word for Mac checking spelling and grammar in an article about coffee",
+    src: "/store-preview/guides/word/spring-garden-notes.png",
+    width: 1728,
+    height: 1084,
+    alt: "Microsoft Word in dark mode showing community garden notes and a table of spring tasks, teams and due dates.",
   },
   slides: [
     {
-      src: "/store-preview/guides/word/editor-microsoft-word.webp",
-      alt: "Microsoft Word for Mac checking spelling and grammar in an article about coffee",
-      source: "https://apps.apple.com/us/app/microsoft-word/id462054704?mt=12",
+      src: "/store-preview/guides/word/spring-garden-notes.png",
+      alt: "Microsoft Word in dark mode showing community garden notes and a table of spring tasks, teams and due dates.",
     },
     {
       src: "/store-preview/guides/word/comments-microsoft-word.webp",
@@ -32,7 +31,13 @@ export const word: OriginalGuide = {
   ],
   plans:
     "Microsoft 365 Personal includes desktop Word and costs $9.99 a month or $99.99 a year for one person in the US. **Word for the web is free with a Microsoft account.**",
-  choices: [],
+  choices: [
+    {
+      name: "Google Docs",
+      href: "https://workspace.google.com/products/docs/",
+      fit: "for free live editing in a browser; it isn’t open source",
+    },
+  ],
   guideLink: "Compare free Microsoft Word alternatives",
   performance: wordPerformance,
   studies: [

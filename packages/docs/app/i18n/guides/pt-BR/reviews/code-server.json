@@ -45,16 +45,16 @@
       "t": "**Experimente o VS Code (OSS) se quiser personalizar o editor dentro do Agent-Native.**\n\n**Mantenha o VS Code se você depende do Pylance ou das ferramentas C# ou C++ da Microsoft.** Para usar um projeto de um laptop e de um tablet, você pode hospedar o code-server por conta própria."
     },
     "rev:code-server:feedback": {
-      "h": "ecf2710c495b",
-      "t": "Consultamos a documentação dos projetos, o código público e as listas do Open VSX. Não entramos em nenhuma conta de serviço de IA.\n\nO desenvolvimento considera meses com lançamentos públicos datados, de dezembro de 2025 a novembro de 2026."
+      "h": "0cbaa5fff18f",
+      "t": "Consultamos a documentação dos projetos, o código público e as listas do Open VSX. Não entramos em nenhuma conta de serviço de IA."
     },
     "rev:code-server:desc": {
       "h": "c11ccdb86d89",
       "t": "O VS Code (OSS) abre seus projetos existentes no Agent-Native, mas seu catálogo de extensões não inclui algumas das ferramentas mais populares da Microsoft."
     },
     "rev:code-server:v.intro": {
-      "h": "53b3c743d251",
-      "t": "Seus atalhos podem seguir você até o **VS Code (OSS)**. Algumas das suas extensões da Microsoft podem ter de ficar para trás."
+      "h": "fef3dd38c186",
+      "t": "O **VS Code (OSS)** abre seus projetos existentes no Agent-Native. Confira o Open VSX antes de mudar, já que algumas extensões da Microsoft estão ausentes."
     },
     "rev:code-server:v.good[0]": {
       "h": "da67e840fbf0",
@@ -65,8 +65,8 @@
       "t": "**Você pode compartilhar uma configuração entre dispositivos.** Se hospedar o code-server por conta própria, poderá acessar suas ferramentas de outro laptop ou de um iPad com teclado."
     },
     "rev:code-server:v.good[2]": {
-      "h": "6914a8eac1c2",
-      "t": "**Você pode modificar o próprio editor.** A Coder publica o código-fonte do code-server, então você pode adaptá-lo e hospedar sua própria cópia."
+      "h": "dff21d1d6f00",
+      "t": "**Você pode modificar o próprio editor.** A Coder, que cria o code-server, publica o código-fonte, então você pode adaptá-lo e hospedar sua própria cópia."
     },
     "rev:code-server:v.bad[0]": {
       "h": "7e9efcdb2a25",
@@ -85,12 +85,12 @@
       "t": "VS Code (OSS) com um notebook aberto no editor"
     },
     "rev:code-server:slides[0].alt": {
-      "h": "101195dd15c5",
-      "t": "Um arquivo TypeScript aberto no VS Code (OSS). A busca pela palavra morning destaca o termo nas linhas 1 e 4. Um comentário é digitado no final e depois apagado, deixando o arquivo como estava no início."
+      "h": "04f40ca89d08",
+      "t": "Editando a função buildAgenda em um arquivo TypeScript no VS Code (OSS)."
     },
     "rev:code-server:slides[0].clip.alt": {
-      "h": "101195dd15c5",
-      "t": "Um arquivo TypeScript aberto no VS Code (OSS). A busca pela palavra morning destaca o termo nas linhas 1 e 4. Um comentário é digitado no final e depois apagado, deixando o arquivo como estava no início."
+      "h": "04f40ca89d08",
+      "t": "Editando a função buildAgenda em um arquivo TypeScript no VS Code (OSS)."
     },
     "rev:code-server:slides[1].alt": {
       "h": "a1393e3ab1ca",
@@ -101,8 +101,8 @@
       "t": "Um arquivo TypeScript aberto no VS Code (OSS). Ao ir até a função plan na linha 6 e recolhê-la, o corpo da função na linha 7 é ocultado. Ao expandi-la, a linha 7 volta a aparecer; depois, o cursor retorna à linha 1."
     },
     "rev:code-server:perf": {
-      "h": "496a02263bba",
-      "t": "**O Zed foi muito mais rápido nas três tarefas com arquivos grandes.** O VS Code ficou em segundo, seguido pelo Cursor. O VS Code (OSS) foi o mais lento dos quatro."
+      "h": "3ced30af05fc",
+      "t": "**O Zed terminou primeiro as três edições em arquivos grandes**, seguido pelo VS Code da Microsoft, pelo Cursor e pelo VS Code (OSS). Essas edições funcionam sem fazer login. A nota não diz nada sobre a rapidez com que o Tab sugere código ou com que um agente conclui uma tarefa."
     },
     "rev:code-server:method[0][0]": {
       "h": "40c589c021fe",
@@ -521,8 +521,8 @@
       "t": "As pessoas gostam de **como é rápido adicionar suporte a outro idioma** e abrir um projeto em um servidor por SSH."
     },
     "rev:code-server:rep:fb[1].miss": {
-      "h": "9fb4caf8a4f8",
-      "t": "**Um editor que continua respondendo bem.** Às vezes, um desenvolvedor troca para o Sublime Text por alguns dias quando o VS Code deixa o computador lento."
+      "h": "8b23450e9af1",
+      "t": "**Um editor que continua ágil** sem deixar o resto do computador lento."
     },
     "rev:code-server:rep:fb[1].q[0].text": {
       "h": "f47b8eaf31c9",
@@ -581,8 +581,8 @@
       "t": "O VS Code tem a extensão gratuita httpYac. Ela funciona no VS Code (OSS) da mesma forma, vinda do Open VSX."
     },
     "rev:code-server:note:collab": {
-      "h": "009887a8bc79",
-      "t": "No VS Code, colaboradores usam a extensão gratuita Live Share da Microsoft. O VS Code (OSS) suporta o CodeTogether pelo guia do Coder, com sessões gratuitas de até uma hora."
+      "h": "5ad04abfd99e",
+      "t": "No VS Code, colaboradores usam a extensão gratuita Live Share da Microsoft. No VS Code (OSS), o Open Collaboration Tools foi instalado e ofereceu iniciar uma sessão sem uma conta. Não tentamos editar juntos."
     },
     "rev:code-server:note:containers": {
       "h": "5e09e33a967a",
@@ -621,8 +621,8 @@
       "t": "Os dois editores depuram com pontos de interrupção. No VS Code (OSS), os depuradores de linguagem vêm como extensões do Open VSX."
     },
     "rev:code-server:note:ai": {
-      "h": "636e1dcdebf3",
-      "t": "O VS Code da Microsoft inclui o Copilot. Não conseguimos confirmar se a versão do VS Code (OSS) do Agent-Native o inclui."
+      "h": "ce9760b0f6bd",
+      "t": "O VS Code da Microsoft inclui o Copilot. O VS Code (OSS) no Agent-Native inclui o GitHub Copilot. Chegamos ao login do GitHub, mas não pudemos verificar sugestões ou o modo de agente."
     },
     "rev:code-server:note:predictions": {
       "h": "325340cbf945",
@@ -701,8 +701,8 @@
       "t": "por um app para desktop feito com o mesmo núcleo de código aberto"
     },
     "orig:vs-code:perf.summary": {
-      "h": "496a02263bba",
-      "t": "**O Zed foi muito mais rápido nas três tarefas com arquivos grandes.** O VS Code ficou em segundo, seguido pelo Cursor. O VS Code (OSS) foi o mais lento dos quatro."
+      "h": "3ced30af05fc",
+      "t": "**O Zed terminou primeiro as três edições em arquivos grandes**, seguido pelo VS Code da Microsoft, pelo Cursor e pelo VS Code (OSS). Essas edições funcionam sem fazer login. A nota não diz nada sobre a rapidez com que o Tab sugere código ou com que um agente conclui uma tarefa."
     },
     "orig:vs-code:perf.scope": {
       "h": "cd6454198007",
@@ -905,16 +905,12 @@
       "t": "O editor VS Code em slots.ts onde o Cmd+P Quick Open filtra até SlotPicker.tsx, clicar nele muda o editor para esse arquivo e rola dentro dele, e fechar a guia volta para slots.ts"
     },
     "rev:code-server:story:open-files.clip.alt": {
-      "h": "d82df10e716b",
-      "t": "O code-server 4.151.0 em loopback com seis abas abertas do aplicativo de loja onde Command-P Quick Open lista cada arquivo aberto e digitar .test o reduz para cart.test.ts e tax.test.ts, e Escape e clicar em cart.ts restaura as abas iniciais"
+      "h": "4400d117a6da",
+      "t": "O Quick Open filtra a lista de arquivos conforme você digita."
     },
     "rev:code-server:story:extensions.clip.alt": {
-      "h": "277cf364b4cb",
-      "t": "O code-server 4.151.0 em loopback com um espaço de trabalho sintético pricing.ts aberto onde a pesquisa da barra lateral Extensions por @id:python.vscode-pylance mostra No extensions found, e limpar a pesquisa restaura Explorer e pricing.ts"
-    },
-    "rev:code-server:quickTake": {
-      "h": "96b80f33c863",
-      "t": "Hospede **VS Code (OSS)** por conta própria para acessar de dispositivos diferentes. Proteja esse acesso porque visitantes podem executar comandos no host."
+      "h": "d97fcd8aec76",
+      "t": "A busca por Pylance no code-server não retorna nenhuma extensão."
     }
   }
 }

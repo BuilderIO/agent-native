@@ -3877,6 +3877,7 @@ export interface RenderHtmlResult {
   frameCount: number;
   frames: RenderedFrame[];
   skippedFrames: SkippedRenderFrame[];
+  skippedLayers: string[];
   unresolvedImageRefs?: Set<string>;
   approximatedNodes: RenderHtmlFidelityEntry[];
   skipCounts: FigImportSkipCounts;
@@ -3913,20 +3914,20 @@ const DEFAULT_MAX_TOTAL_OUTPUT_BYTES = 24 * 1024 * 1024;
 
 const TOP_LEVEL_RENDERABLE_TYPES = new Set(["FRAME", "SYMBOL", "INSTANCE"]);
 
-function countSkippedCanvasNodeTypes(
+function skippedCanvasLayers(
   pages: FigNode[],
   childrenOf: Map<string, FigNode[]>,
-): number {
+): string[] {
   const stack = pages.flatMap(
     (page) => childrenOf.get(guidKey(page.guid)) ?? [],
   );
-  let count = 0;
+  const names: string[] = [];
   let visited = 0;
   const visitedSections = new Set<string>();
   while (stack.length > 0 && visited < MAX_IMPORT_SKIP_COUNT) {
     const node = stack.pop()!;
     visited += 1;
-    if (!node.type || node.visible === false) continue;
+    if (!node.type || node.visible === false || node.type === "SLICE") continue;
     if (node.type === "SECTION") {
       const key = guidKey(node.guid);
       if (visitedSections.has(key)) continue;
@@ -3935,10 +3936,10 @@ function countSkippedCanvasNodeTypes(
       continue;
     }
     if (!TOP_LEVEL_RENDERABLE_TYPES.has(node.type)) {
-      count = boundedIncrement(count);
+      names.push(node.name || node.type);
     }
   }
-  return count;
+  return names;
 }
 
 export function collectTopLevelFrames(
@@ -4303,6 +4304,7 @@ export function renderHtmlTemplates(
       frameCount: 0,
       frames: [],
       skippedFrames: [],
+      skippedLayers: [],
       approximatedNodes: [],
       skipCounts,
     };
@@ -4326,10 +4328,8 @@ export function renderHtmlTemplates(
         ).some((frame) => selection.has(guidKey(frame.guid)));
       })
     : allPages;
-  skipCounts.skippedNodeTypeCount = countSkippedCanvasNodeTypes(
-    pages,
-    childrenOf,
-  );
+  const skippedLayers = skippedCanvasLayers(pages, childrenOf);
+  skipCounts.skippedNodeTypeCount = skippedLayers.length;
 
   const frames: RenderedFrame[] = [];
   const skippedFrames: SkippedRenderFrame[] = [];
@@ -4410,6 +4410,7 @@ export function renderHtmlTemplates(
     frameCount: frames.length,
     frames,
     skippedFrames,
+    skippedLayers,
     approximatedNodes: ctx.approximatedNodes,
     skipCounts: ctx.skipCounts,
     ...(ctx.unresolvedImageRefs !== undefined

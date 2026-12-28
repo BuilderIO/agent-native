@@ -61,20 +61,20 @@
       "t": "**您可以打開片段直接開始剪輯。**不必先匯入，也能在同一條時間軸上混用不同尺寸和影格率的影片。"
     },
     "rev:shotcut:v.good[1]": {
-      "h": "0943825772d4",
-      "t": "**內建字幕功能。**下載語音模型後，Shotcut 就能在您的電腦上聆聽影片並產生字幕。我們還沒試過這項功能。"
+      "h": "bb8369a48e46",
+      "t": "**內建字幕功能。**在 Shotcut 中下載語音模型，即可在您的電腦上製作字幕。"
     },
     "rev:shotcut:v.good[2]": {
-      "h": "4b09ac536225",
-      "t": "**它可以在有人聲時降低音樂音量。**另一個工具會為每條音軌建議音量。我們都還沒試過。"
+      "h": "7505bc607459",
+      "t": "**它可以在有人聲時降低音樂音量。**在音樂音軌上使用自動閃避功能。"
     },
     "rev:shotcut:v.bad[0]": {
       "h": "7570191ac221",
       "t": "**你的 Premiere Pro 專案打不開。**我們也找不到從 Premiere 匯入可編輯時間軸的方法。"
     },
     "rev:shotcut:v.bad[1]": {
-      "h": "d04e4ebbcf7e",
-      "t": "**結束前先關閉專案。**我們在專案開著時結束，Shotcut 14 次全都當機，雖然已儲存的工作完好無損；先關閉專案再結束的 11 次嘗試則從未當機。其他人回報的情況從頻繁凍結到完全沒問題都有。"
+      "h": "f0b203a6cec6",
+      "t": "**結束前先關閉專案。** 每當我們在專案開啟時結束應用程式，Shotcut 都會當機。我們已儲存的工作內容則完好無損。"
     },
     "rev:shotcut:v.bad[2]": {
       "h": "2b4b56e0d496",
@@ -121,8 +121,8 @@
       "t": "開發路線圖"
     },
     "rev:shotcut:method[1][6]": {
-      "h": "aee8c82534ab",
-      "t": "。這包括自動轉錄、自動閃避、Audio Mixing Assistant、Reframe 與剪輯清單，這些功能我們都沒有親自執行過。我們在一個片段上執行了 Motion Tracker，但沒有附加任何文字。在 Mac 版 Shotcut 26.11.15 中，我們在 30 fps 專案裡將播放頭停在 10 秒處匯入了一份 UTF-8 格式的 SRT 檔案。匯出的字幕保留了重音符號、標點、換行與持續時間。每條字幕的開始與結束時間都向後平移了 10 秒。結束 Shotcut 並重新開啟專案後，字幕依然存在。在使用相同影片與 SRT 檔案的新專案中，我們在匯入前將播放頭歸零。匯出時三條字幕都精確保留了文字、開始時間與結束時間。"
+      "h": "c7ac34f2f502",
+      "t": "。我們在文件中查閱了 Audio Mixing Assistant 與 Reframe。在 Mac 上，Shotcut 能將語音轉成字幕並匯出 SRT 檔案。將閃避閾值設為 −30 dB 時，測得有人聲時的音樂音量降低約 8 到 10 dB。我們也試用了穩定功能並匯出 EDL。在 Mac 版 Shotcut 26.11.15 中，我們將追蹤器的關鍵影格載入到 Text: Simple 中。在匯出的 MP4 中，標籤在第 1、4 和 7 秒跟隨了有紋理的區域。追蹤在平坦的正方形上發生了漂移。我們沒有測試貼圖、遮罩或模糊效果。在 Mac 版 Shotcut 26.11.15 中，我們在 30 fps 專案裡將播放頭停在 10 秒處匯入了一份 UTF-8 格式的 SRT 檔案。匯出的字幕保留了重音符號、標點、換行與持續時間。每條字幕的開始與結束時間都向後平移了 10 秒。結束 Shotcut 並重新開啟專案後，字幕依然存在。在使用相同影片與 SRT 檔案的新專案中，我們在匯入前將播放頭歸零。匯出時三條字幕都精確保留了文字、開始時間與結束時間。"
     },
     "rev:shotcut:method[2][0]": {
       "h": "00a4cfb6d8ee",
@@ -133,8 +133,8 @@
       "t": "一支五分鐘的影片在 Mac 上用 Shotcut 匯出花了 186 秒，用 Final Cut Pro 則花了 43 秒。"
     },
     "rev:shotcut:method[4][0]": {
-      "h": "69ef3853d926",
-      "t": "在 Mac 版 Shotcut 26.11.15 中，我們使用 File > Open MLT XML As Clip 將一個已儲存的專案加入到另一條時間軸中。新專案連結到了原始 .mlt 檔案。結束並重新開啟 Shotcut 後，我們確認兩個場景能依序播放，並出現在匯出的 MP4 中。我們沒有測試之後對原專案的編輯是否會同步過來。\n\n我們在 Mac 上查看了 Shotcut 的示波器和軌道音量控制；色輪則參照文件確認。"
+      "h": "81ac9958921f",
+      "t": "在 Mac 版 Shotcut 26.11.15 中，我們使用 File > Open MLT XML As Clip 將一個已儲存的專案加入到另一條時間軸中。新專案連結到了原始 .mlt 檔案。結束並重新開啟 Shotcut 後，我們確認兩個場景能依序播放，並出現在匯出的 MP4 中。我們沒有測試之後對原專案的編輯是否會同步過來。\n\n我們在 Mac 上查看了 Shotcut 的示波器和軌道音量控制。使用色輪進行的色彩調整也保留到了匯出的檔案中。"
     },
     "rev:shotcut:method[5][0]": {
       "h": "4c2bb922327b",
@@ -221,8 +221,8 @@
       "t": "**每條軌道都有音量滑桿，而且你可以逐點設定音量變化。** 我們找不到在播放期間錄製推桿動作的方法，但 Premiere Pro 可以做到。"
     },
     "rev:shotcut:story:sound.b[1].t[0]": {
-      "h": "aa5fbf3005b0",
-      "t": "自動閃避音量可以在上方軌道變大聲時隨時降低音樂，Audio Mixing Assistant 也會建議音量水準。我們兩者都沒有試過，而對於細部修復，Shotcut 的製作者會請你改用免費音效編輯器 Audacity。"
+      "h": "494558b186d5",
+      "t": "**將人聲音軌置於音樂上方。**開啟自動閃避可在有人聲時降低音樂音量。若需進行詳細的音效修復，Shotcut 的製作者建議使用 Audacity。"
     },
     "rev:shotcut:story:sound.credit[0]": {
       "h": "4af16dbcf78f",
@@ -297,16 +297,16 @@
       "t": "Shotcut 能追蹤移動的主體嗎？"
     },
     "rev:shotcut:story:tracking.b[0].t[0]": {
-      "h": "2d29a262ea06",
-      "t": "**Motion Tracker 可以在整段影片中追蹤主體。** "
+      "h": "c035b27e03a3",
+      "t": "**Shotcut 將標籤保留在移動的主體上。**請選擇帶有紋理的位置。追蹤器在平坦的正方形上發生了漂移。 "
     },
     "rev:shotcut:story:tracking.b[0].t[1]": {
       "h": "a03a7b49345b",
       "t": "Shotcut 的 Motion Tracker 指南"
     },
     "rev:shotcut:story:tracking.b[0].t[2]": {
-      "h": "a58e32c020bf",
-      "t": " 示範文字、遮罩或圖片如何跟隨同樣的移動。我們尚未試過把文字接上去。"
+      "h": "e5687ce272d5",
+      "t": " 說明了如何追蹤主體。在 Motion Tracker 中選擇 Analyze，接著在 Text: Simple 濾鏡中選擇 Load Keyframes from Motion Tracker。"
     },
     "rev:shotcut:story:tracking.credit[0]": {
       "h": "4af16dbcf78f",
@@ -341,8 +341,8 @@
       "t": "Shotcut 能自動新增字幕嗎？"
     },
     "rev:shotcut:qa[0][1]": {
-      "h": "6f27aee8beec",
-      "t": "**是的。**在時間軸上開啟 Subtitles，並選擇 Speech to Text，在那裡你也能取得所需的語音模型。我們尚未試過。\n\n你也可以匯入你已有的字幕檔案。"
+      "h": "4d61f31db2e1",
+      "t": "**是的。**在時間軸上開啟 Subtitles 並選擇 Speech to Text，若有提示則下載語音模型。\n\n你也可以匯入你已有的字幕檔案。"
     },
     "rev:shotcut:qa[0][2]": {
       "h": "c119e77abbfc",
@@ -417,12 +417,12 @@
       "t": "Shotcut 可以將基本剪輯清單匯出為 EDL。我們在 Linux 上嘗試的 EDL、OpenTimelineIO 和兩個 XML 檔案，都無法作為可編輯專案開啟。"
     },
     "rev:shotcut:note:captions": {
-      "h": "b885decef711",
-      "t": "Premiere Pro 能轉錄語音，但需要進行一些修正。下載語音模型後，Shotcut 也能轉錄。我們還沒試過這項功能。"
+      "h": "2c0fe7899f5c",
+      "t": "Premiere Pro 能轉錄語音，但需要進行一些修正。在應用程式中下載語音模型後，Shotcut 即可製作字幕。"
     },
     "rev:shotcut:note:steady": {
-      "h": "93e18ff0c5af",
-      "t": "Shotcut 有穩定濾鏡。我們還沒用晃動的影片測試過。"
+      "h": "7d1a37222367",
+      "t": "Shotcut 的 Stabilize 濾鏡穩定了晃動的片段。"
     },
     "rev:shotcut:note:cutout": {
       "h": "fa3b3f963914",
@@ -581,8 +581,8 @@
       "t": "硬體編碼和解碼在你開啟之前都是關閉的。我們尚未手動剪輯過一部完整影片，而有一位評論者回報，播放含文字或效果的片段時會卡頓。"
     },
     "rev:shotcut:story:timeline-and-filters.b[2].t[0]": {
-      "h": "a39803040115",
-      "t": "**在專案開啟時結束應用程式，Shotcut 在 14 次嘗試中每次都當機。** 先關閉專案就能避免，在 11 次嘗試中都成功，而且我們儲存的工作都完好無缺。"
+      "h": "75e7eb32381f",
+      "t": "**每當我們在專案開啟時結束應用程式，Shotcut 都會當機。** 先關閉專案即可避免當機。我們已儲存的工作內容完好無損。"
     },
     "rev:shotcut:story:timeline-and-filters.b[3].t[0]": {
       "h": "347cb643c17c",
@@ -720,9 +720,17 @@
       "h": "b9e4517790a9",
       "t": "Shotcut 的 9:16 直式專案時間軸上有一條寬幅氣球片段，把 Size, Position & Rotate 裡的 Position X 從 -545 改為 -260 會讓氣球居中於直式畫框內，然後恢復為 -545 即回到初始構圖"
     },
-    "rev:shotcut:quickTake": {
-      "h": "69af6acb4271",
-      "t": "自己完成到底的影片請選擇 **Shotcut**。多機位剪輯中切換機位角度的工作請保留 Premiere。"
+    "rev:shotcut:qa[6][0]": {
+      "h": "e64637cac87d",
+      "t": "指令碼或 AI 助理可以編輯我的 Shotcut 時間軸嗎？"
+    },
+    "rev:shotcut:qa[6][1]": {
+      "h": "855a7fe2ea5f",
+      "t": "**僅適用於 Shotcut 27.1 的早期預覽版。**其 Coproducer 面板可以執行指令碼，而且您可以讓 AI 助理編輯開啟的專案。您可以復原這些編輯。我們評測的是 26.11.15 版，尚未試用預覽版。"
+    },
+    "rev:shotcut:qa[6][2]": {
+      "h": "8d643d6c1704",
+      "t": "Shotcut 關於 27.1 預覽版的公告"
     }
   }
 }

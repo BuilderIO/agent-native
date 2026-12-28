@@ -57,8 +57,8 @@
       "t": "MarkText est un éditeur Markdown gratuit et open source qui met en forme votre texte directement, comme Typora. Il convient aux notes simples, mais vérifiez vos tableaux avant d’enregistrer. Les contrôles Mac rejettent son téléchargement."
     },
     "rev:marktext:v.intro": {
-      "h": "d2860e05cd95",
-      "t": "**MarkText** peut perdre du texte en enregistrant un tableau contenant une barre verticale dans une cellule. Faites d’abord une copie."
+      "h": "8a817e3b4270",
+      "t": "**MarkText** convient aux notes courtes si vous souhaitez bénéficier gratuitement du formatage en direct de Typora. Sauvegardez les tableaux avant de les modifier, surtout si une cellule contient une barre verticale."
     },
     "rev:marktext:v.good[0]": {
       "h": "aa8cb93075af",
@@ -77,16 +77,16 @@
       "t": "**Faites une copie avant de modifier un tableau contenant un | dans une cellule.** L’enregistrement d’un fichier a fait perdre environ 8 000 mots sur 212 lignes. Le passage en vue source (Ctrl+E) avant la modification a permis de conserver le texte."
     },
     "rev:marktext:v.bad[1]": {
-      "h": "01e297bcdee4",
-      "t": "**Votre Mac peut le bloquer au départ.** Le téléchargement Mac n'est pas signé, macOS peut donc refuser de l'ouvrir avant votre autorisation."
+      "h": "c3f4f7621293",
+      "t": "**Notre Mac a bloqué le téléchargement.** Il n'est pas signé, vous devrez donc peut-être l'autoriser avant qu'il ne s'ouvre."
     },
     "rev:marktext:v.bad[2]": {
       "h": "d3a4e210dac0",
       "t": "**Les lignes de tableau collées et les images exportées peuvent se casser.** Du texte séparé par des tabulations collé dans un tableau réduisait les lignes à une seule cellule, et une page web exportée pointait vers une image sur notre propre ordinateur."
     },
     "rev:marktext:win.alt": {
-      "h": "47c83d55badd",
-      "t": "MarkText avec un thème sombre, trois fichiers ouverts dans des onglets et la page Passage report à côté de sa table des matières"
+      "h": "5b8c70b63fd4",
+      "t": "MarkText utilisant le thème Nord avec trois fichiers ouverts dans des onglets et la page du rapport Passage à côté de sa table des matières"
     },
     "rev:marktext:slides[0].alt": {
       "h": "3fc4f2029929",
@@ -293,8 +293,8 @@
       "t": "MarkText peut-il gérer de longs documents ?"
     },
     "rev:marktext:qa[3][1]": {
-      "h": "1f6742f25376",
-      "t": "Nous n’avons pas mesuré ses performances sur de longs documents. Ses développeurs indiquent que les versions récentes accélèrent le traitement des gros fichiers, mais un utilisateur signale encore des blocages pendant le défilement."
+      "h": "1543c6563a72",
+      "t": "Avec un roman entier sur un Mac, MarkText a été le plus lent des trois éditeurs à l’ouvrir et le plus rapide à l’enregistrer en PDF. Un utilisateur signale des blocages pendant le défilement."
     },
     "rev:marktext:qa[3][2]": {
       "h": "870b1906fc54",
@@ -313,12 +313,12 @@
       "t": "MarkText sur GitHub"
     },
     "rev:marktext:rep:fb[0].love": {
-      "h": "12cba7792bb2",
-      "t": "**Écrire dans MarkText.** Une personne l’utilise tous les jours pour prendre des notes dans un dossier synchronisé avec Git."
+      "h": "05701a22a19c",
+      "t": "**Écrire ses notes quotidiennes** dans des dossiers synchronisables avec Git."
     },
     "rev:marktext:rep:fb[0].miss": {
-      "h": "d9e1b4d33618",
-      "t": "En 2021, une personne a qualifié MarkText de « plutôt bogué » et a dit qu’elle avait perdu ses données. L’ancienne critique selon laquelle personne ne le mettait à jour n’est plus valable."
+      "h": "ca34db563d2b",
+      "t": "**Un enregistrement fiable.** Un signalement de 2021 décrit une perte de données. Le développement a repris depuis."
     },
     "rev:marktext:rep:fb[0].q[0].text": {
       "h": "857efd17d06e",
@@ -425,8 +425,8 @@
       "t": "MarkText, Typora et Zettlr sur un Mac · 27 décembre 2026"
     },
     "orig:typora:perf.method": {
-      "h": "7bcea81ae536",
-      "t": "Nous avons fait ce test le 27 décembre 2026 sur un Mac mini avec puce Apple M4 et 16 Go de mémoire, sous macOS 26.6.2. Les versions étaient MarkText 0.24.0, Typora 1.14.18 et Zettlr 4.11.1. Les trois ont utilisé le même livre en Markdown, le texte de Moby-Dick avec deux lignes ajoutées, 1,828,228 octets ; la copie à couper avait aussi une dernière ligne « End ». MarkText et Typora ont été chronométrés en premier, avec quatre tours de coupe et d’export PDF et trois d’ouverture. Zettlr a fait trois tours plus tard dans la soirée, après qu’un nouveau passage de Typora est resté à moins de 3 % de ses temps précédents. Le temps médian compte pour chaque tâche. Pour couper, on sélectionne tout sauf la ligne « End », on coupe et on enregistre. Le chronomètre démarre à Commande-X et Commande-S suit environ 0.3 s plus tard. Chaque temps de coupe est le milieu entre le temps écoulé jusqu’à ce que le fichier enregistré ne contienne plus que cette ligne et ce même temps sans la pause. Il est donc approximatif : celui de Zettlr est d’environ 0.2 s, entre 0.04 et 0.37 s, et les lettres sont les mêmes aux deux extrémités. Pour le PDF, chaque app utilise son propre export, Zettlr avec le profil Simple PDF, et le temps passé dans une fenêtre d’enregistrement est exclu. Les trois PDF sont au format A4 mais mis en page différemment : 592 pages avec MarkText, 362 avec Typora et 453 avec Zettlr. L’ouverture va de la commande qui ouvre le fichier jusqu’à ce que le titre et le premier paragraphe restent affichés, et peut paraître jusqu’à 0.1 s plus rapide qu’en réalité. Environ cinq secondes plus tard, nous avons vérifié que la fin du livre était chargée. Chaque tâche bénéficie d’un dixième de seconde sans pénalité et ne compte que si au moins une app a mis une seconde ou plus."
+      "h": "2b0157490e12",
+      "t": "Nous avons fait ce test le 27 décembre 2026 sur un Mac mini avec puce Apple M4 et 16 Go de mémoire, sous macOS 26.6.2. Les versions étaient MarkText 0.24.0, Typora 1.14.18 et Zettlr 4.11.1. Les trois ont utilisé le même livre en Markdown, deux romans dans un seul fichier avec trois lignes ajoutées, 1,828,228 octets : Moby-Dick et Typee d’Herman Melville ; la copie à couper avait aussi une dernière ligne « End ». MarkText et Typora ont été chronométrés en premier, avec quatre tours de coupe et d’export PDF et trois d’ouverture. Zettlr a fait trois tours plus tard dans la soirée, après qu’un nouveau passage de Typora est resté à moins de 3 % de ses temps précédents. Le temps médian compte pour chaque tâche. Pour couper, on sélectionne tout sauf la ligne « End », on coupe et on enregistre. Le chronomètre démarre à Commande-X et Commande-S suit environ 0.3 s plus tard. Chaque temps de coupe est le milieu entre le temps écoulé jusqu’à ce que le fichier enregistré ne contienne plus que cette ligne et ce même temps sans la pause. Il est donc approximatif : celui de Zettlr est d’environ 0.2 s, entre 0.04 et 0.37 s, et les lettres sont les mêmes aux deux extrémités. Pour le PDF, chaque app utilise son propre export, Zettlr avec le profil Simple PDF, et le temps passé dans une fenêtre d’enregistrement est exclu. Les trois PDF sont au format A4 mais mis en page différemment : 592 pages avec MarkText, 362 avec Typora et 453 avec Zettlr. L’ouverture va de la commande qui ouvre le fichier jusqu’à ce que le titre et le premier paragraphe restent affichés, et peut paraître jusqu’à 0.1 s plus rapide qu’en réalité. Environ cinq secondes plus tard, nous avons vérifié que la fin du livre était chargée. Chaque tâche bénéficie d’un dixième de seconde sans pénalité et ne compte que si au moins une app a mis une seconde ou plus."
     },
     "orig:typora:perf.limits": {
       "h": "dc72a8f1717e",
@@ -461,8 +461,8 @@
       "t": "MarkText, Typora et Zettlr sur un Mac · 27 décembre 2026"
     },
     "rev:marktext:perfText.method": {
-      "h": "7bcea81ae536",
-      "t": "Nous avons fait ce test le 27 décembre 2026 sur un Mac mini avec puce Apple M4 et 16 Go de mémoire, sous macOS 26.6.2. Les versions étaient MarkText 0.24.0, Typora 1.14.18 et Zettlr 4.11.1. Les trois ont utilisé le même livre en Markdown, le texte de Moby-Dick avec deux lignes ajoutées, 1,828,228 octets ; la copie à couper avait aussi une dernière ligne « End ». MarkText et Typora ont été chronométrés en premier, avec quatre tours de coupe et d’export PDF et trois d’ouverture. Zettlr a fait trois tours plus tard dans la soirée, après qu’un nouveau passage de Typora est resté à moins de 3 % de ses temps précédents. Le temps médian compte pour chaque tâche. Pour couper, on sélectionne tout sauf la ligne « End », on coupe et on enregistre. Le chronomètre démarre à Commande-X et Commande-S suit environ 0.3 s plus tard. Chaque temps de coupe est le milieu entre le temps écoulé jusqu’à ce que le fichier enregistré ne contienne plus que cette ligne et ce même temps sans la pause. Il est donc approximatif : celui de Zettlr est d’environ 0.2 s, entre 0.04 et 0.37 s, et les lettres sont les mêmes aux deux extrémités. Pour le PDF, chaque app utilise son propre export, Zettlr avec le profil Simple PDF, et le temps passé dans une fenêtre d’enregistrement est exclu. Les trois PDF sont au format A4 mais mis en page différemment : 592 pages avec MarkText, 362 avec Typora et 453 avec Zettlr. L’ouverture va de la commande qui ouvre le fichier jusqu’à ce que le titre et le premier paragraphe restent affichés, et peut paraître jusqu’à 0.1 s plus rapide qu’en réalité. Environ cinq secondes plus tard, nous avons vérifié que la fin du livre était chargée. Chaque tâche bénéficie d’un dixième de seconde sans pénalité et ne compte que si au moins une app a mis une seconde ou plus."
+      "h": "2b0157490e12",
+      "t": "Nous avons fait ce test le 27 décembre 2026 sur un Mac mini avec puce Apple M4 et 16 Go de mémoire, sous macOS 26.6.2. Les versions étaient MarkText 0.24.0, Typora 1.14.18 et Zettlr 4.11.1. Les trois ont utilisé le même livre en Markdown, deux romans dans un seul fichier avec trois lignes ajoutées, 1,828,228 octets : Moby-Dick et Typee d’Herman Melville ; la copie à couper avait aussi une dernière ligne « End ». MarkText et Typora ont été chronométrés en premier, avec quatre tours de coupe et d’export PDF et trois d’ouverture. Zettlr a fait trois tours plus tard dans la soirée, après qu’un nouveau passage de Typora est resté à moins de 3 % de ses temps précédents. Le temps médian compte pour chaque tâche. Pour couper, on sélectionne tout sauf la ligne « End », on coupe et on enregistre. Le chronomètre démarre à Commande-X et Commande-S suit environ 0.3 s plus tard. Chaque temps de coupe est le milieu entre le temps écoulé jusqu’à ce que le fichier enregistré ne contienne plus que cette ligne et ce même temps sans la pause. Il est donc approximatif : celui de Zettlr est d’environ 0.2 s, entre 0.04 et 0.37 s, et les lettres sont les mêmes aux deux extrémités. Pour le PDF, chaque app utilise son propre export, Zettlr avec le profil Simple PDF, et le temps passé dans une fenêtre d’enregistrement est exclu. Les trois PDF sont au format A4 mais mis en page différemment : 592 pages avec MarkText, 362 avec Typora et 453 avec Zettlr. L’ouverture va de la commande qui ouvre le fichier jusqu’à ce que le titre et le premier paragraphe restent affichés, et peut paraître jusqu’à 0.1 s plus rapide qu’en réalité. Environ cinq secondes plus tard, nous avons vérifié que la fin du livre était chargée. Chaque tâche bénéficie d’un dixième de seconde sans pénalité et ne compte que si au moins une app a mis une seconde ou plus."
     },
     "rev:marktext:perfText.limits": {
       "h": "dc72a8f1717e",
@@ -487,10 +487,6 @@
     "rev:marktext:story:export-in-marktext.clip.alt": {
       "h": "ebd389eb034e",
       "t": "MarkText 0.24.0 sous Linux ouvre File, Export et Export as HTML sur une note de randonnée fictive pour afficher la boîte de dialogue Export Options avec ses onglets Page, Style, Theme et Table of Contents, puis se referme sur l’éditeur"
-    },
-    "rev:marktext:quickTake": {
-      "h": "ddc33d94babc",
-      "t": "Choisissez **MarkText** pour des notes qui affichent la mise en forme pendant la saisie. macOS peut bloquer le téléchargement non signé."
     }
   }
 }

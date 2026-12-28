@@ -41,8 +41,8 @@
       "t": "**两位编辑使用 dbdiagram.io 更省钱。**按年付费时，Personal Pro 每月 $8，一位订阅者最多可邀请四位免费编辑共同编辑图表。\n\ndrawDB Team Pro 的两位编辑按年付费，每月需 $28。如果您习惯把设计和代码放在一起，dbdiagram.io 还提供 VS Code 扩展。"
     },
     "rev:drawdb:takeaway": {
-      "h": "eca1df826209",
-      "t": "**如果您独立设计数据库**，并且更喜欢无需账号即可使用的工具，请切换到 drawDB。设计时请随时保存项目文件。\n\n**如果您和同事一起编辑**，或者使用它的 VS Code 扩展，请继续使用 dbdiagram.io。一个 Personal Pro 订阅包含访客编辑者，而两个人一起在 drawDB 中编辑则需要两个 Team Pro 席位。\n\n迁移共享设计前，请先在副本中检查链接和备注。"
+      "h": "19c04c16c0e1",
+      "t": "**如果您独立设计数据库**，并且更喜欢无需账号即可使用的工具，请切换到 drawDB。很多 dbdiagram.io 文件在里面打不开，所以请先试试您自己的文件。设计时请随时保存项目文件。\n\n**如果您和同事一起编辑**，或者使用它的 VS Code 扩展，请继续使用 dbdiagram.io。一个 Personal Pro 订阅包含访客编辑者，而两个人一起在 drawDB 中编辑则需要两个 Team Pro 席位。\n\n迁移共享设计前，请先在副本中检查链接和备注。"
     },
     "rev:drawdb:feedback": {
       "h": "8d48174410f0",
@@ -85,8 +85,8 @@
       "t": "**导入可能丢失表和视图。** 许多 DBML 文件打不开，一个 PostgreSQL 文件的表导进来时视图不见了。"
     },
     "rev:drawdb:v.bad[4]": {
-      "h": "7e96ace9e7a4",
-      "t": "**大文件导入可能让页面卡死。** 公开版应用在图表出现后停止响应，随后又恢复；我们没有在此处安装的版本中检查这种停顿。"
+      "h": "1fbd5830fb8e",
+      "t": "**大文件导入请稍候片刻。** 公开版 Web 应用在图表出现后出现了停顿，随后恢复正常。"
     },
     "rev:drawdb:win.alt": {
       "h": "bbf4d8ea78ff",
@@ -137,12 +137,12 @@
       "t": "我们用脚本将自己应用中的 20 个数据库设计转换为 SQL。我们将每个 SQL 文件导入 dbdiagram.io，并从其编辑器中保存 DBML 文本，因为它的 Export 菜单不提供 DBML。我们检查了能否将 DBML 导入 drawDB、重命名一列、导出 DBML，并在两个编辑器中重新打开，确认数据库结构的其他部分没有丢失。其中一个设计由三列组成的键，在导入后被写在每列上，而不是写在同一行。dbdiagram.io 仍显示相同的三列键。由于这些文件由我们的脚本生成，我们只报告数量，不给字母评分。"
     },
     "rev:drawdb:method[6][0]": {
-      "h": "9ca545c48081",
-      "t": "我们从 24 个已发布设计开始，其中 19 个是 SQL，5 个是 DBML。我们提取 dbdiagram.io 能打开的 16 个设计中的 DBML，并在 drawDB 中尝试打开。对于成功打开的 6 个设计，我们重命名一列、导出 DBML，并尝试在两个编辑器中重新打开每个导出文件。16 个设计中只有 2 个完整保留。只有已发布的设计计入评分。在加载 dbdiagram.io 之前，我们拦截了对 Sentry、Crisp 和 community.dbdiagram.io 的访问。这三者中，页面只尝试联系 Sentry。"
+      "h": "dcc9beccb513",
+      "t": "我们从 24 个已发布设计开始，其中 19 个是 SQL，5 个是 DBML。我们提取 dbdiagram.io 能打开的 16 个设计中的 DBML，并在 drawDB 中尝试打开。对于成功打开的 6 个设计，我们重命名一列、导出 DBML，并尝试在两个编辑器中重新打开每个导出文件。16 个设计中只有 2 个完整保留。在加载 dbdiagram.io 之前，我们拦截了对 Sentry、Crisp 和 community.dbdiagram.io 的访问。这三者中，页面只尝试联系 Sentry。"
     },
     "rev:drawdb:method[7][0]": {
-      "h": "325e70e32e4e",
-      "t": "仅打开测试，2026 年 12 月 26 日：我们在 Linux 上用 drawDB 和 ChartDB 打开相同的 10 个已发布 DBML 设计；只有文件中的每张表都出现在图表中时，才算成功打开。drawDB 打开了 7 个，ChartDB 打开了 4 个。一个已发布文件不包含表格，因此我们将其搁置，并在两个编辑器进行测试前固定了一个包含 4 张表的替代架构。这项测试只打开文件，不会重命名列或导出副本，因此上述往返测试的数量保持不变。"
+      "h": "ab636ac18b7a",
+      "t": "仅打开测试，2026 年 12 月 26 日：我们在 Linux 上用 drawDB 和 ChartDB 打开相同的 10 个已发布 DBML 设计；只有文件中的每张表都出现在图表中时，才算成功打开。drawDB 打开了 7 个，ChartDB 打开了 4 个。一个已发布文件不包含表格，因此我们将其搁置，并在两个编辑器进行测试前固定了一个包含 4 张表的替代架构。这项测试只打开文件，不会重命名列或导出副本。评级采用这些打开结果，因为两个编辑器测试的是相同的文件。"
     },
     "rev:drawdb:method[8][0]": {
       "h": "b707eb5d6594",
@@ -165,8 +165,8 @@
       "t": "导入内容"
     },
     "rev:drawdb:compat.table.takeaway": {
-      "h": "b50c6c27cfae",
-      "t": "只有在列重命名后仍完整恢复的已发布设计才计入评级。移动任何副本时，请把原始 DBML 放在旁边。"
+      "h": "e2675200ea80",
+      "t": "评级只计算打开 10 个已发布设计的结果，不计列重命名后的往返测试。移动任何副本时，请把原始 DBML 放在旁边。"
     },
     "rev:drawdb:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -373,12 +373,12 @@
       "t": "Lucidchart 数据库导出包含的内容"
     },
     "rev:drawdb:rep:fb[0].love": {
-      "h": "39e135971265",
-      "t": "**文本清晰，容易上手。**一位用户喜欢和其他人一起敲定设计，并在讨论过程中进行修改。"
+      "h": "6f6546f6dfee",
+      "t": "**易于学习的文本格式**，方便协作规划和修改数据库设计。"
     },
     "rev:drawdb:rep:fb[0].miss": {
-      "h": "b72872412f59",
-      "t": "**无需登录即可导出。**一位用户指出，dbdiagram.io 导出时需要登录。"
+      "h": "2b4b1e75972a",
+      "t": "**无需登录即可导出。**"
     },
     "rev:drawdb:rep:fb[0].q[0].text": {
       "h": "30dcecd6797e",
@@ -405,12 +405,12 @@
       "t": "Hacker News，2025"
     },
     "rev:drawdb:rep:fb[1].love": {
-      "h": "03f6574d30dc",
-      "t": "**表格导入。**一位用户的 SQLite 表格完整导入了。"
+      "h": "17603750cbe9",
+      "t": "完整**导入 SQLite 数据表**。"
     },
     "rev:drawdb:rep:fb[1].miss": {
-      "h": "5b5fc7b18972",
-      "t": "**导入更顺畅。**同一次导入没有包含视图。"
+      "h": "baf69a8f2093",
+      "t": "从 SQLite 导入时，**在导入表的同时保留视图**。"
     },
     "rev:drawdb:rep:fb[1].q[0].text": {
       "h": "2a099e8ddb43",
@@ -581,8 +581,8 @@
       "t": "一位 dbdiagram.io 用户反馈，导出时需要登录。drawDB 无需账号即可保存 PNG。"
     },
     "rev:drawdb:story:share.clip.alt": {
-      "h": "2c5073bba096",
-      "t": "本地回环自托管 drawDB 1.9.0 里有一张由 airlines、airports 和 flights 组成的合成航班图，File 和 Export as 打开子菜单并高亮 DBML，然后按 Escape 并单击空白画布关闭菜单回到图上且不触发任何导出"
+      "h": "e2b12a2a29a7",
+      "t": "该图表的导出菜单提供 DBML 选项。"
     },
     "rev:drawdb:story:sql.clip.alt": {
       "h": "56caf2e9145a",
@@ -595,10 +595,6 @@
     "rev:drawdb:story:type-or-click.clip.alt": {
       "h": "8c9fdff7cb34",
       "t": "drawDB 编辑器里 authors 和 books 的 DBML 在两张表图旁，输入 loans 表块会实时添加 loans 卡片及其指向 books 的外键，然后撤销恢复两张表图"
-    },
-    "rev:drawdb:quickTake": {
-      "h": "fb92353ba208",
-      "t": "无需账号即可在 **drawDB** 中绘制草图。切换浏览器前，请先下载一份项目副本。"
     }
   }
 }

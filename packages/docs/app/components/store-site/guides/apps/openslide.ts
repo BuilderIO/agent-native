@@ -10,9 +10,7 @@ export const openslide: AppGuide = {
   name: "Open Slide",
   path: "/apps/reviews/openslide/",
   opensWithClip: true,
-  quickTake:
-    "Build a deck by hand in **Open Slide** or ask a coding agent to draft it from the terminal.",
-  title: "Open Slide review: Can it replace PowerPoint in 2027?",
+  title: "Open Slide review 2027: AI-built slide decks for developers",
   description:
     "Open Slide builds new widescreen decks either by hand in Agent-Native or via Claude Code and Codex in a terminal, without importing existing PowerPoint (.pptx) files.",
   edition: "Reviewed December 2026",
@@ -23,7 +21,7 @@ export const openslide: AppGuide = {
   slides: [],
   verdict: {
     intro:
-      "A deck made in **Open Slide** can be ready to present yet hard to update in PowerPoint, especially the charts.",
+      "**Open Slide** lets you build a new presentation by hand or with a coding agent. It can’t open an existing PowerPoint deck.",
     good: [
       "**Give your agent several revisions at once.** In the terminal version, pin a note to each part of the deck you want Claude Code or Codex to change.",
       "**You can build slides by hand in Agent-Native.** Add slides, text boxes and shapes yourself.",
@@ -40,7 +38,7 @@ export const openslide: AppGuide = {
   body: "**You can edit text on the slide as in PowerPoint, but the way you start a deck differs.** In Agent-Native you edit a sample deck by hand, while the terminal edition pairs a browser with Claude Code or Codex.",
   result:
     "The terminal version runs in your browser and keeps your deck in a folder on your computer.",
-  snag: "For the version with the agent panel, install Node.js and leave a terminal window open while you work.",
+  snag: "Get installs Open Slide without the agent panel. For that, install Node.js and leave a terminal window open while you work.",
   comparison: "Can it replace PowerPoint?",
   tradeoff:
     "**Start with the files your team needs to edit.** A developer can revise Open Slide’s source files with a coding agent. A colleague bringing an existing PowerPoint deck will need an app that can open it.\n\nOpen Slide offers transitions and a presenter view. In the terminal version, comments give your agent instructions instead of starting a discussion with colleagues.",
@@ -77,7 +75,7 @@ export const openslide: AppGuide = {
   takeaway:
     "**Choose the Agent-Native version** to start from a sample deck and make changes yourself. **Choose the terminal version** to have Claude Code or Codex write a first draft.\n\nKeep PowerPoint if most of your work starts with a PPTX file. If your client needs to update a chart’s numbers, build it in PowerPoint. Our exported chart was a picture.",
   feedback:
-    "Open Slide’s grades cover features, compatibility and development. The features grade gives partial credit for tasks that have limits or need a mod. The mods for skipping slides and printing handouts work in the Agent-Native version. We found no PowerPoint importer in Open Slide’s 2.6.0 source code. We tried importing one PowerPoint file in the Agent-Native version. We also pinned a comment to our own sample slide in a local build of the Agent-Native version. The other details about that version come from its source code. We checked the other features against the makers’ documentation and Open Slide’s code. Claude Code followed the slide-writing guide installed by Open Slide 2.6.0 with CLI 2.0.1. We inspected the exported PowerPoint file separately from the three-slide test. We didn’t use the built-in agent panel. For Development, we count how many of the last 12 full months had a dated release, starting with the first full month after launch for newer apps. Quotes come from Open Slide’s public issue list, where people go when something breaks, and don’t affect a grade.",
+    "Open Slide’s grades cover features, compatibility, performance, development and user feedback. The features grade gives partial credit for tasks that have limits or need a mod. The mods for skipping slides and printing handouts work in the Agent-Native version. We found no PowerPoint importer in Open Slide’s 2.6.0 source code. We tried importing one PowerPoint file in the Agent-Native version. We also pinned a comment to our own sample slide in a local build of the Agent-Native version. The other details about that version come from its source code. We checked the other features against the makers’ documentation and Open Slide’s code. Claude Code followed the slide-writing guide installed by Open Slide 2.6.0 with CLI 2.0.1. We inspected the exported PowerPoint file separately from the three-slide test. We didn’t use the built-in agent panel. Quotes come from Open Slide’s public issue list, where people go when something breaks, and don’t affect a grade.",
   method: [
     [
       "PowerPoint is the reference for its own format, so its Compatibility says Native. Overall leaves it out.",
@@ -152,7 +150,7 @@ export const openslide: AppGuide = {
       body: "**Open Slide works better for taking turns than for editing together.** You can pin a comment beside the words you want changed, but in Agent-Native the comments stay on your computer.\n\nChoose Google Slides if everyone needs to work on the deck at once. In the terminal version of Open Slide, a coding agent can work through several pinned comments together.",
       images: [
         {
-          label: "Open Slide 2.6.0 · Agent-Native version",
+          label: "Open Slide in Agent-Native",
           src: "/store-preview/guides/openslide-review/coast-walk-comment.png",
           alt: "A comment saying Add the meeting point pinned to the title of our Coast walk slide in Open Slide",
           width: 1440,
@@ -230,6 +228,12 @@ export const openslide: AppGuide = {
       "https://github.com/BuilderIO/agent-native/blob/main/mods/openslide/SOURCE.md",
     ],
     [
+      "What else makes slides from code?",
+      "**Slidev lets developers write slides in Markdown.** We haven’t tested it for this review.",
+      "Slidev",
+      "https://sli.dev/",
+    ],
+    [
       "Can I share an Open Slide deck as a web page?",
       "**Yes.** It builds a small website you can put on any ordinary web host, or you can export a PDF. Use Chrome for the PDF, because Safari can’t make it.",
       "Open Slide on exporting",
@@ -267,7 +271,7 @@ export const openslide: AppGuide = {
   reports: [
     {
       name: "Open Slide",
-      love: "One user likes **how the exported slides look**, even though the tables are hard to edit.",
+      love: "**The look of exported slides.**",
       miss: "People want **PowerPoint exports that keep their tables and animations**, and steadier control on video calls. The reports we quote come from Open Slide’s public issue list, where people go when something breaks.",
       quotes: [
         {

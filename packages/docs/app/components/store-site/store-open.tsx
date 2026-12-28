@@ -1,27 +1,32 @@
 import { useT } from "@agent-native/core/client/i18n";
 
-import { DesktopLinkDialog } from "./desktop-link";
+import { DesktopLinkDialog, DesktopLinkForm } from "./desktop-link";
 import { TerminalInstall } from "./store-command";
-import { isLinuxOnly, isReleased, pauseReason } from "./store-content";
+import { firstPartyNames, isLinuxOnly, isReleased } from "./store-content";
 import { storeDestination, type StoreTarget } from "./store-destination";
 import { modDetail } from "./store-mod-details";
 import { installCommand } from "./store-mod-hosts";
 import { modTarget } from "./store-mod-ideas";
 import { mods } from "./store-mods-data";
-import { StoreSetup } from "./store-setup";
+import { publisherUrl, StoreSetup } from "./store-setup";
 import {
   useDesktopDownloadPath,
   useMobileDevice,
   useStorePath,
 } from "./store-site-flag";
 
+export const sourceLink =
+  "inline-flex w-fit items-center gap-1 text-sm font-normal text-[var(--b-text-secondary)] no-underline! underline-offset-4 hover:text-[var(--b-text-primary)] hover:underline! focus-visible:underline!";
+
 export function StoreActions({
   align,
+  guide,
   hidePublisherLink,
   outline,
   link,
   ...target
 }: StoreTarget & {
+  guide?: boolean;
   align?: "start" | "end";
   hidePublisherLink?: boolean;
   /** Every Get below the one that opens the page. */
@@ -50,15 +55,7 @@ export function StoreActions({
       }
     />
   );
-  const paused = pauseReason(listed?.app ?? target.id);
-  if (!destination)
-    return terminal ? (
-      terminal
-    ) : paused ? (
-      <p className="m-0 max-w-[36ch] text-sm text-[var(--b-text-secondary)]">
-        {t(paused)}
-      </p>
-    ) : null;
+  if (!destination) return terminal || null;
   const { app, mod, search } = destination;
   const note = isLinuxOnly(app.id) && (
     <span className="text-sm text-[var(--b-text-secondary)]">
@@ -67,31 +64,40 @@ export function StoreActions({
   );
   const row = "flex max-w-full flex-wrap items-center gap-x-5 gap-y-3";
   const end = align ? align === "end" : Boolean(mod);
-  const get = mobile ? (
-    <DesktopLinkDialog
-      key={destination.hash}
-      hash={destination.hash}
-      outline={outline}
-      link={link}
-      label={
-        mod
-          ? t("store.modDetail.get")
-          : t("downloadPage.getApp", { app: app.name })
-      }
-    />
-  ) : (
-    <StoreSetup
-      key={destination.hash}
-      app={app}
-      mod={mod}
-      hidePublisherLink={hidePublisherLink}
-      outline={outline}
-      link={link}
-      search={search}
-      desktop={destination.desktop}
-      download={download}
-    />
-  );
+  const publisher =
+    guide && !mod && !Object.hasOwn(firstPartyNames, app.id)
+      ? publisherUrl(app)
+      : undefined;
+  const get =
+    mobile && !publisher ? (
+      <DesktopLinkDialog
+        key={destination.hash}
+        hash={destination.hash}
+        outline={outline}
+        link={link}
+        label={
+          mod
+            ? t("store.modDetail.get")
+            : t("downloadPage.getApp", { app: app.name })
+        }
+      />
+    ) : (
+      <StoreSetup
+        key={destination.hash}
+        app={app}
+        mod={mod}
+        publisher={publisher}
+        mobileForm={
+          mobile && <DesktopLinkForm hash={destination.hash} dialog />
+        }
+        hidePublisherLink={hidePublisherLink || !!publisher}
+        outline={outline}
+        link={link}
+        search={search}
+        desktop={destination.desktop}
+        download={download}
+      />
+    );
   // Get moves to the right edge at sm. Two copies keep Tab in the visual order,
   // which CSS order would not.
   return (

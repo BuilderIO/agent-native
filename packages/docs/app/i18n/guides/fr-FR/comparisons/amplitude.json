@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:amplitude:lead": {
-      "h": "6cb1027efbe5",
-      "t": "**Chaque visiteur semblait utiliser la même version d'OS après notre passage à PostHog.** L'importateur avait enregistré sa propre version."
+      "h": "9aa6d27a206c",
+      "t": "**Changer d’outil d’analyse peut impliquer de reconstruire vos tableaux de bord.** Repartir de zéro vous laisse plus de liberté pour choisir quoi suivre."
     },
     "alt:amplitude:quickTake": {
-      "h": "9c7fa5417b9e",
-      "t": "**Amplitude** si ses graphiques ou son offre gratuite conviennent déjà. **PostHog** si les ingénieurs veulent flags et suivi d'erreurs. **Umami** pour tunnels et relectures sur votre serveur, sans facture par événement."
+      "h": "9b6769ade5af",
+      "t": "Gardez **Amplitude** pour vos graphiques et cohortes existants.\nChoisissez **PostHog** pour les feature flags et le suivi des erreurs.\nHébergez **Umami** vous-même pour les entonnoirs et replays sans facturation par événement."
     },
     "alt:amplitude:overview": {
       "h": "b9ef890b0e20",
@@ -369,8 +369,8 @@
       "t": "Refaites-les"
     },
     "alt:amplitude:compat.table.row[0].c[2]": {
-      "h": "5c8c73e2712d",
-      "t": "PostHog peut importer les événements passés avec un forfait payant, mais l’import lui-même est gratuit. **Les cohortes doivent aussi être recréées.**"
+      "h": "d993f0820d29",
+      "t": "PostHog peut importer des événements passés sur un forfait payant, bien que l’importation elle-même soit gratuite. Lors de notre test auto-hébergé, les dix événements affichaient la version du système d’exploitation de l’importateur au lieu de celle du visiteur. **Les cohortes doivent également être recréées.**"
     },
     "alt:amplitude:compat.table.row[1].c[0]": {
       "h": "1e6b7d9ee1db",
@@ -489,12 +489,12 @@
       "t": "Le service d'Amplitude est fermé, même si son code de suivi est public. La plupart de PostHog est sous licence MIT, tandis que ses fonctionnalités entreprise ont une licence payante séparée. Toute la plateforme d'Umami est sous licence MIT."
     },
     "cmp:amplitude:fb[0].love": {
-      "h": "d4213c7e9e79",
-      "t": "Une équipe a choisi Amplitude pour son **plan gratuit généreux** et est restée pour son interface simple."
+      "h": "cdad9615bac6",
+      "t": "**Une offre gratuite généreuse** et une interface simple."
     },
     "cmp:amplitude:fb[0].miss": {
-      "h": "f2fa0e2d2441",
-      "t": "Une personne a passé **des jours à essayer d'obtenir un graphique utile**."
+      "h": "55944195e64f",
+      "t": "**Un moyen plus simple de créer des graphiques** répondant à une question précise."
     },
     "cmp:amplitude:fb[0].q[0].text": {
       "h": "c5c06e1a3612",
@@ -513,12 +513,12 @@
       "t": "Hacker News, 2021"
     },
     "cmp:amplitude:fb[1].love": {
-      "h": "2d0a5b759716",
-      "t": "Une personne aime le **plan gratuit généreux** de PostHog. Une autre aime la façon dont il répond aux questions sur ses données."
+      "h": "1db74a4988cd",
+      "t": "**L’offre gratuite** et la possibilité de poser des questions sur les données."
     },
     "cmp:amplitude:fb[1].miss": {
-      "h": "e741d7189af2",
-      "t": "Une personne qui utilise PostHog dans presque tous ses produits web le trouve encore **trop pour un petit site**."
+      "h": "a34f2b0ac41a",
+      "t": "**Une mise en place plus simple pour les petits sites.** La palette d’outils peut sembler excessive."
     },
     "cmp:amplitude:fb[1].q[0].text": {
       "h": "2a8dc3a46c42",
@@ -637,8 +637,8 @@
       "t": "Captures d’écran d’Umami : données d’exemple d’un magasin de meubles fictif."
     },
     "orig:amplitude:perf.summary": {
-      "h": "9a2cd42072f0",
-      "t": "PostHog Cloud a ouvert les rapports de tendances et de rétention en environ 1,8 seconde chacun. Amplitude a mis environ 3,3 secondes pour chacun. L'entonnoir en trois étapes a pris environ 1,5 seconde dans Amplitude et 1,8 seconde dans PostHog Cloud."
+      "h": "d1c69d2ea1b9",
+      "t": "PostHog Cloud a ouvert plus vite la tendance quotidienne et le rapport de rétention. Amplitude a ouvert un peu plus vite l'entonnoir en trois étapes."
     },
     "orig:amplitude:perf.scope": {
       "h": "d63962c323e7",
@@ -661,8 +661,8 @@
       "t": "Médiane de trois passages par tâche · Mac · 27 décembre 2026"
     },
     "cmp:amplitude:trial.summary": {
-      "h": "9a2cd42072f0",
-      "t": "PostHog Cloud a ouvert les rapports de tendances et de rétention en environ 1,8 seconde chacun. Amplitude a mis environ 3,3 secondes pour chacun. L'entonnoir en trois étapes a pris environ 1,5 seconde dans Amplitude et 1,8 seconde dans PostHog Cloud."
+      "h": "d1c69d2ea1b9",
+      "t": "PostHog Cloud a ouvert plus vite la tendance quotidienne et le rapport de rétention. Amplitude a ouvert un peu plus vite l'entonnoir en trois étapes."
     },
     "cmp:amplitude:trial.method": {
       "h": "378a7f8123f0",
@@ -685,16 +685,16 @@
       "t": "Attente médiane sur cinq séries · 27 décembre 2026"
     },
     "cmp:amplitude:add[0].summary": {
-      "h": "b16c5d601dd8",
-      "t": "**Les deux étaient proches, PostHog un peu plus rapide** pour ouvrir le tableau des pages et l’entonnoir d’inscription. Avec dix fois moins de données, Umami était plus rapide sur les trois tâches.\n\nCes résultats concernent les versions auto-hébergées."
+      "h": "497e08a03c4f",
+      "t": "**En auto-hébergement, PostHog et Umami étaient proches, PostHog étant un peu plus rapide** pour ouvrir le tableau des pages et l’entonnoir d’inscription. Avec dix fois moins de données, Umami était plus rapide sur les trois tâches."
     },
     "cmp:amplitude:add[0].method": {
       "h": "3f687e84ce70",
       "t": "Nous avons exécuté PostHog build 91bf421c et Umami 3.5.1 avec PostgreSQL 15.20 dans une machine virtuelle Linux (6 processeurs, 11 GiB de mémoire) sur un Mac M2 de 16 GB sous macOS 26.6.2, avec Chrome 159 sans fenêtre visible sur le Mac. Ces résultats ne mesurent pas les services cloud.\n\nNous avons ouvert un tableau des pages vues sur 90 jours, changé huit fois la date de début et ouvert un entonnoir d’inscription en trois étapes. Chaque application a fait cinq séries, à tour de rôle, et le temps médian compte. Nous avons additionné les huit attentes. Chaque temps va de notre clic ou du chargement de la page jusqu’à l’affichage des nombres exacts. Nous n’avons pas enregistré de vidéo et personne d’autre n’a vérifié les écrans. PostHog réutilisait des résultats enregistrés et Umami recalculait. PostHog était en pause pendant les tours d’Umami. Umami restait inactif pendant ceux de PostHog. Nous avons lancé l’analyse de la base de données après le chargement. Un processus macOS d’analyse de photos a occupé le processeur pendant la plupart des tours.\n\nAvec 78 750 pages vues, la plupart des tâches prenaient moins d’une seconde, nous en avons donc chronométré dix fois plus. À 78 750, PostHog a pris 0,82 seconde pour le tableau, 3,46 pour les huit changements et 0,90 pour l’entonnoir, et Umami 0,32, 1,28 et 0,34.\n\nLe 26 décembre, sur un serveur Linux, Umami a mis environ 91 secondes pour cet entonnoir avec 78 750 pages vues. Ce test ne l’a pas reproduit et nous ne savons pas pourquoi."
     },
     "cmp:amplitude:add[0].gn[PostHog]": {
-      "h": "ddd5eb50fc5a",
-      "t": "Nous avons chronométré PostHog auto-hébergé. Le Store se connecte à PostHog Cloud."
+      "h": "22bd7e95aac5",
+      "t": "Nous avons chronométré PostHog auto-hébergé. La version Agent-Native se connecte à PostHog Cloud."
     },
     "orig:amplitude:win.alt": {
       "h": "3d5c7bf444e3",

@@ -6,7 +6,7 @@ export const dropboxAlternatives: AlternativesGuide = {
   slug: "dropbox",
   lead: "**Nextcloud needs a server for Dropbox-style sharing links.** Syncthing keeps copies on your computers without a central server.",
   quickTake:
-    "**Dropbox** when clients open shared links daily. **Nextcloud** for those links plus an online copy on your server. **Syncthing** for private sync between your own computers.",
+    "**Google Drive** for a link anyone can open.\n**Nextcloud** for sharing from your own server.\n**Syncthing** for private sync between your computers.",
   overview:
     "**Where will your photos be when your laptop is off?** Dropbox keeps an online copy after you upload them. Nextcloud keeps one on your server, at home or with a hosting company. Syncthing passes changes directly between your devices, so another device needs a copy before you shut down.",
   original: {

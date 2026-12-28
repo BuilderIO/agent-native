@@ -73,20 +73,20 @@
       "t": "**Sie können die Dateien auch außerhalb von Memos lesen.** Beim Export werden Notizen als Markdown-Dateien und Anhänge separat gespeichert."
     },
     "rev:memos:v.bad[0]": {
+      "h": "5ab98dfe40d0",
+      "t": "**Lange Notizen erfordern eine Einstellungsänderung.** Standardmäßig endet ein Memo bei 8 KiB. Ein Administrator kann das Limit anheben."
+    },
+    "rev:memos:v.bad[1]": {
       "h": "b0bc4fe76650",
       "t": "**Lassen Sie die Familienliste in Apple Notes.** Eine Person, die Memos nutzt, berichtete, dass andere eine geteilte Checkliste nicht abhaken konnten."
     },
-    "rev:memos:v.bad[1]": {
+    "rev:memos:v.bad[2]": {
       "h": "6be491507c0b",
       "t": "**Wählen Sie einen Server, dem Sie vertrauen.** Sein Betreiber kann auch als privat markierte Notizen lesen. Wenn Sie den Server selbst betreiben, müssen Sie Updates und Backups verwalten."
     },
-    "rev:memos:v.bad[2]": {
-      "h": "e2ba5e96b6cc",
-      "t": "**Kein Zugang für Apple Notes-Archive.** Die Importseite von Memos erwartet das eigene ZIP-Backup und lehnte unsere Apple Notes-Markdown-Dateien ab."
-    },
     "rev:memos:perf": {
-      "h": "b1ae652c95e6",
-      "t": "**Apple Notes öffnete eine sehr lange Notiz fast augenblicklich. AFFiNE brauchte etwa 18 Sekunden.** Memos öffnete sie in unter einer Sekunde und war beim Einfügen und Speichern am schnellsten. Dasselbe Einfügen und Speichern dauerte in AFFiNE mehrere Minuten. Auch Apple Notes und Memos fanden ein Wort schneller. Kürzere Notizen können sich viel ähnlicher anfühlen."
+      "h": "dde0ce7e3ebd",
+      "t": "**Apple Notes hat eine sehr lange Notiz fast augenblicklich geöffnet, weit vor AFFiNE.** Memos war beim Öffnen ebenfalls schnell und am schnellsten beim Einfügen und Speichern, was AFFiNE deutlich länger brauchte. Apple Notes und Memos fanden außerdem ein Wort schneller. Bei kürzeren Notizen können die Unterschiede deutlich kleiner wirken."
     },
     "rev:memos:method[0][0]": {
       "h": "005524f72f14",
@@ -321,8 +321,8 @@
       "t": "Apple Notes mit ausgewählten Tags #coast und #packing und zwei passenden Notizen: Freitag am Ufer und Picknick am Samstag"
     },
     "orig:apple-notes:perf.summary": {
-      "h": "c3336ca8e274",
-      "t": "**Apple Notes öffnete eine Notiz mit etwa 176,000 Wörtern in 0.14 Sekunden.** Memos brauchte 0.79 Sekunden und AFFiNE 18.3. Memos fügte den Text vor dem Speichern mit 0.40 Sekunden am schnellsten ein. Apple Notes brauchte dafür 1.17 Sekunden und AFFiNE 4 Minuten 51 Sekunden. Ein Wort zu finden dauerte in Memos mit der Suche von Chrome 0.13 Sekunden, in Apple Notes 0.19 und in AFFiNE 1.86. Bei kürzeren Notizen könnten die Unterschiede deutlich geringer ausfallen."
+      "h": "dde0ce7e3ebd",
+      "t": "**Apple Notes hat eine sehr lange Notiz fast augenblicklich geöffnet, weit vor AFFiNE.** Memos war beim Öffnen ebenfalls schnell und am schnellsten beim Einfügen und Speichern, was AFFiNE deutlich länger brauchte. Apple Notes und Memos fanden außerdem ein Wort schneller. Bei kürzeren Notizen können die Unterschiede deutlich kleiner wirken."
     },
     "orig:apple-notes:perf.scope": {
       "h": "be5f17cabe97",
@@ -401,12 +401,12 @@
       "t": "Was Mods sind"
     },
     "rev:memos:rep:fb[0].love": {
-      "h": "7add24cebd5c",
-      "t": "**Apple Notes hält iPhone, iPad und Mac synchron und macht das Teilen einfach.** Eine Person sagt, es habe „auf allen Geräten perfekt funktioniert“, eine andere nennt das Teilen „kinderleicht, anders als bei den anderen Tools da draußen“."
+      "h": "b7df40721730",
+      "t": "**Einfaches Teilen und Synchronisieren** zwischen iPhone, iPad und Mac."
     },
     "rev:memos:rep:fb[0].miss": {
-      "h": "d6e3a1d848e1",
-      "t": "**Gleichzeitige Änderungen an Listen und Tabellenfehler.** Eine Person sagt, eine geteilte Einkaufsliste werde „durcheinandergebracht“, wenn zwei Personen gleichzeitig daran arbeiten. Eine andere berichtet, dass Tabellenzeilen auf dem Desktop allmählich verblassen."
+      "h": "d41eeb0aaef4",
+      "t": "**Zuverlässige geteilte Listen und Tabellen.** Gleichzeitige Bearbeitungen können eine Liste durcheinanderbringen, und Tabellenzeilen können verschwinden."
     },
     "rev:memos:rep:fb[0].q[0].text": {
       "h": "69e1fb16e09c",
@@ -441,12 +441,12 @@
       "t": "Bluesky, April 2024"
     },
     "rev:memos:rep:fb[1].love": {
-      "h": "caa959342571",
-      "t": "**Memos stellt die Zeit in den Mittelpunkt und lässt sich unkompliziert selbst hosten.** Eine Person sagt, es sei die erste Notizen-App, für die sie sich richtig entschieden habe und in der Zeit ein zentrales Merkmal ist. Eine andere nennt sie „wunderbar für schnelle Notizen und Gedanken“."
+      "h": "5c125b62326d",
+      "t": "**Chronologische Notizen** in einer App, die schlank genug für das eigene Hosting zu Hause ist."
     },
     "rev:memos:rep:fb[1].miss": {
-      "h": "ce942a93958b",
-      "t": "**Geteilte Checklisten, Exporte und das Finden älterer Notizen.** Eine Person sagt, andere könnten in einer geteilten Checkliste keine Elemente abhaken. Eine andere hatte Schwierigkeiten herauszufinden, wie der Export funktioniert. Eine dritte findet alte Notizen in der endlosen Scrollansicht nur schwer."
+      "h": "1c181cb462a9",
+      "t": "**Bessere geteilte Checklisten**, einfachere Exporte und ein schnellerer Weg, alte Notizen zu finden."
     },
     "rev:memos:rep:fb[1].q[0].text": {
       "h": "2dddb04b6d00",
@@ -544,21 +544,17 @@
       "h": "d4b805380569",
       "t": "Der vollständige Zeitlinien-Feed von Memos mit einer Tags-Seitenleiste, bei dem ein Klick auf #garden den Feed auf die einzelne Notiz Balcony garden checklist filtert und ein erneuter Klick auf #garden dann alle Notizen wiederherstellt"
     },
-    "rev:memos:story:find-a-note.clip.alt": {
-      "h": "c9f13d5311af",
-      "t": "Der Memos-Feed zeigt drei fiktive Notizen, bei dem die Eingabe von notebook in der Suche auf die zwei übereinstimmenden Notizen mit hervorgehobenem notebook filtert und das Entfernen des Filters dann alle drei Notizen wiederherstellt"
-    },
     "rev:memos:story:look-after-memos.clip.alt": {
-      "h": "1ed528be868a",
-      "t": "Memos 26.11.3 auf Loopback mit einer fiktiven Weekend-Camping-Packliste-Notiz, bei dem das Öffnen der Notizdetails über ihren Zeitstempel die Aktionen Edit, Write a comment und Share auf diesem eigenen Server zeigt und Home dann zur Zeitleiste zurückkehrt"
+      "h": "0148243b8619",
+      "t": "Das Öffnen einer Notiz in Memos zeigt Optionen zum Bearbeiten, Kommentieren und Teilen."
     },
     "rev:memos:story:capture-and-platforms.clip.alt": {
-      "h": "f607c64f4158",
-      "t": "Memos 26.11.3 auf Loopback mit einer fiktiven Weekend-Camping-Packliste-Notiz, bei dem das Öffnen ihrer Details über den Zeitstempel und das Ausklappen von Share die Optionen Copy Link, Share as image und Manage share links ohne erstellten Link zeigt und Home dann zur Zeitleiste zurückkehrt"
+      "h": "96e9a0f5e94d",
+      "t": "In Memos können Sie eine Notiz als Bild oder Link teilen."
     },
-    "rev:memos:quickTake": {
-      "h": "4ff22562c05d",
-      "t": "Nutze **Memos** für schnelle persönliche Notizen. Behalte gemeinsame Checklisten anderswo, wenn alle Punkte abhaken müssen."
+    "rev:memos:v.bad[3]": {
+      "h": "e2ba5e96b6cc",
+      "t": "**Kein Zugang für Apple Notes-Archive.** Die Importseite von Memos erwartet das eigene ZIP-Backup und lehnte unsere Apple Notes-Markdown-Dateien ab."
     }
   }
 }

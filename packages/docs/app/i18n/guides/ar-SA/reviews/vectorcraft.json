@@ -101,8 +101,8 @@
       "t": "المساهمون في VectorCraft"
     },
     "rev:vectorcraft:perf": {
-      "h": "79c1b093e979",
-      "t": "**فتح Illustrator و VectorCraft خريطة مفصلة بالسرعة نفسها تقريبًا**، مع تأخر SVG-Edit بنحو ثانية واحدة. في شعار بسيط قد تلاحظ فرقًا أقل.\n\n**بدا الحفظ بصيغة SVG سريعًا في التطبيقات الثلاثة كلها**، مع تقدّم VectorCraft قليلًا."
+      "h": "c9d476e9fc41",
+      "t": "**فتح Illustrator وVectorCraft خريطة مفصلة بالسرعة نفسها تقريبًا**، مع تأخر SVG-Edit قليلًا. في شعار بسيط قد تلاحظ فرقًا أقل.\n\n**بدا الحفظ بصيغة SVG سريعًا في الثلاثة**، مع تقدم VectorCraft قليلًا."
     },
     "rev:vectorcraft:method[0][0]": {
       "h": "7f3993414f0b",
@@ -349,8 +349,8 @@
       "t": "قارن بين جميع البدائل المجانية لـ Illustrator"
     },
     "orig:illustrator:perf.summary": {
-      "h": "5451df834ad6",
-      "t": "فتح Illustrator وVectorCraft خريطتنا المفصّلة في نحو 3.5 ثوانٍ، متقدمَين على SVG-Edit بنحو ثانية. قد تلاحظ فرقًا أقل مع شعار بسيط.\n\n**كان حفظ ملف SVG سريعًا في التطبيقات الثلاثة.** انتهى VectorCraft أولًا، واستغرق أبطؤها أقل من 2.5 ثانية."
+      "h": "c9d476e9fc41",
+      "t": "**فتح Illustrator وVectorCraft خريطة مفصلة بالسرعة نفسها تقريبًا**، مع تأخر SVG-Edit قليلًا. في شعار بسيط قد تلاحظ فرقًا أقل.\n\n**بدا الحفظ بصيغة SVG سريعًا في الثلاثة**، مع تقدم VectorCraft قليلًا."
     },
     "orig:illustrator:perf.scope": {
       "h": "e54cb4173b8e",
@@ -473,8 +473,8 @@
       "t": "يعرض Summit.svg في VectorCraft طبقات من قمم الجبال وشمسًا محاذاة إلى منتصفها المستهدف، مع الحفاظ على مسارات المتجهات الفردية في لوحة Layers."
     },
     "rev:vectorcraft:story:print-and-type.clip.alt": {
-      "h": "14dc8d77b324",
-      "t": "VectorCraft 0.25.3 يعرض ملصق CMYK متعدد الألوان مع فتح معاينة الفصل حيث يؤدي إيقاف لوحات Magenta وYellow وBlack إلى ترك Cyan نشطًا وحده مع عرض كثافة لوحة أحادية اللون على اللوحة ثم يؤدي إعادة تشغيل اللوحات الأربع إلى استعادة اللون الكامل"
+      "h": "8e8b48b3b5d8",
+      "t": "يعرض VectorCraft اللوحة السوداء وحدها، ثم يستعيد الألوان الأربعة كلها."
     },
     "rev:vectorcraft:story:print-and-type.b[3].img[0].alt": {
       "h": "60aa4ecd2aac",
@@ -483,10 +483,6 @@
     "rev:vectorcraft:story:print-and-type.b[3].img[0].detail": {
       "h": "a40174995a7d",
       "t": "تفصيل لوحة Cyan"
-    },
-    "rev:vectorcraft:quickTake": {
-      "h": "31dd84c21b12",
-      "t": "جرّب **VectorCraft** لتصميم رسومات SVG من الصفر. واحتفظ بملف Illustrator للعملاء الذين يحتاجون إلى تعديل التأثيرات."
     }
   }
 }

@@ -5,8 +5,8 @@
       "t": "你在 Illustrator 檔案裡發現了一個錯字。**如果文字已經變成圖形，還能改嗎？**"
     },
     "alt:illustrator:quickTake": {
-      "h": "ce17ea166f3a",
-      "t": "要交成 PDF 的標誌選 **VectorCraft**，多頁 SVG 專案選 **Inkscape**，快速修圖示選 **SVG-Edit**。可編輯的 .ai 交付留給 **Illustrator**。"
+      "h": "832151428cb6",
+      "t": "要交付 PDF 格式的標誌設計可選 **VectorCraft**。\n處理多頁 SVG 專案可用 **Inkscape**。\n快速修補圖示可試試 **SVG-Edit**。\n需要交付可編輯的 .ai 檔案時請保留 **Illustrator**。"
     },
     "alt:illustrator:overview": {
       "h": "571a445493c8",
@@ -437,8 +437,8 @@
       "t": "比較所有免費的 Illustrator 替代方案"
     },
     "orig:illustrator:perf.summary": {
-      "h": "79c1b093e979",
-      "t": "**Illustrator 和 VectorCraft 開啟詳細地圖的速度大致相同**，SVG-Edit 慢了約一秒。若是簡單的標誌，你可能感覺不出這麼大差異。\n\n**三款存成 SVG 都很快**，VectorCraft 稍佔優勢。"
+      "h": "c9d476e9fc41",
+      "t": "**Illustrator 和 VectorCraft 開啟詳細地圖的速度大致相同**，SVG-Edit 稍慢。若是簡單的標誌，差異可能較小。\n\n**三款應用程式存成 SVG 的速度都很快**，VectorCraft 略為領先。"
     },
     "orig:illustrator:perf.scope": {
       "h": "e54cb4173b8e",
@@ -477,8 +477,8 @@
       "t": "**VectorCraft 適合製作標誌、圖示、海報和地圖**，支援漸層網格、影像描繪，以及在同一個檔案中使用多個畫板。它沒有提供給客戶審閱的連結，也無法根據文字描述繪圖。\n\nSVG-Edit 支援形狀、曲線、文字、圖層和漸層。它無法從一個形狀中挖除另一個形狀、描繪圖片，也無法處理多個畫板。\n\nInkscape 適合製作可編輯的 SVG 和多頁繪圖。我們在 Linux 上測試了它。"
     },
     "cmp:illustrator:takeaway": {
-      "h": "44f61d158a0a",
-      "t": "若交付的是 PDF 或 SVG，**請選 VectorCraft 做標誌、圖示、海報和地圖**。它能開啟許多舊版 .ai 檔案，但當客戶需要可編輯的 .ai 檔案回傳，或需日常使用手寫板時，仍需要 Illustrator。\n\n需要可編輯的 SVG 和多頁圖稿時，請選 Inkscape。若只是偶爾修補圖示中的顏色、曲線或文字，請用 SVG-Edit。\n\nSVG-Edit 的維護者已宣布正在尋找接手者，因此長期維護狀況不明。"
+      "h": "aa590cbe3b28",
+      "t": "若交付的是 PDF 或 SVG，**請選 VectorCraft 做標誌、圖示、海報和地圖**。其開發者表示它能開啟許多 .ai 檔案，但當客戶需要可編輯的 .ai 檔案回傳，或需日常使用手寫板時，仍需要 Illustrator。\n\n需要可編輯的 SVG 和多頁圖稿時，請選 Inkscape。若只是偶爾修補圖示中的顏色、曲線或文字，請用 SVG-Edit。\n\nSVG-Edit 的維護者已宣布正在尋找接手者，因此長期維護狀況不明。"
     },
     "cmp:illustrator:method": {
       "h": "4b9ef7cda625",
@@ -585,8 +585,8 @@
       "t": "**它能處理偶爾的圖稿**，不用大費周章。"
     },
     "cmp:illustrator:fb[2].miss": {
-      "h": "5fabaf84697a",
-      "t": "**更容易使用的控制項。**還有一人想念合併與切割圖形的工具。這些留言大多是針對舊版的。"
+      "h": "3baa73067c1a",
+      "t": "合併與裁切形狀時**更好上手的控制項**。多數評論是針對舊版本。"
     },
     "cmp:illustrator:fb[2].q[0].text": {
       "h": "0c17bd058aec",
@@ -621,16 +621,16 @@
       "t": "LightBurn Software Forum, 2023"
     },
     "cmp:illustrator:trial.summary": {
-      "h": "79c1b093e979",
-      "t": "**Illustrator 和 VectorCraft 開啟詳細地圖的速度大致相同**，SVG-Edit 慢了約一秒。若是簡單的標誌，你可能感覺不出這麼大差異。\n\n**三款存成 SVG 都很快**，VectorCraft 稍佔優勢。"
+      "h": "c9d476e9fc41",
+      "t": "**Illustrator 和 VectorCraft 開啟詳細地圖的速度大致相同**，SVG-Edit 稍慢。若是簡單的標誌，差異可能較小。\n\n**三款應用程式存成 SVG 的速度都很快**，VectorCraft 略為領先。"
     },
     "cmp:illustrator:trial.method": {
       "h": "a7c0448df2e2",
       "t": "2026 年 12 月 24 日，我們在搭載 M4 晶片、10 核心和 16 GB 記憶體的 Mac mini 上，測試 VectorCraft 0.25.3（網頁版）和 SVG-Edit 7.5.0。系統為 macOS 26.6.2，瀏覽器為 Chrome 159。兩者都透過同一台 Mac 上的小型伺服器在 Chrome 中執行，輪流測試。12 月 25 日，我們在另一台同款 Mac mini 上測試 Adobe Illustrator 31.0.1，macOS 版本相同。每款應用程式都執行每項工作五次，採用中間值。我們在 35 MB 地圖的全新副本上分別測試三項工作：開啟地圖、將一座島改成黑色，以及將地圖儲存為 SVG。測試時都點選畫面上看得到的指令，計時不包含啟動應用程式。這張地圖是生成的島嶼圖，大小為 8,100 × 5,400，包含 19,529 個不規則區塊，每個區塊有 112 個點，並有四個方形角標。這張地圖的細節遠多於一般標誌或圖示。開啟時間從第一次點選選單開始，直到地圖符合視窗大小、選取一個區塊並取消選取為止。我們先開啟測試地圖，再開啟另一張地圖，只有最後一次開啟測試地圖的時間列入計算。變更色彩的計時從拖曳選取框圈住島嶼開始，接著變更填色、取消選取、選取一個已變更的區塊並再次取消選取。儲存時間從第一次點選儲存選單開始，經過選項設定，直到最後一次變更檔案為止。我們會等待兩秒確認檔案已儲存完成，並重新開啟檔案檢查編輯結果，這段時間不列入計算。儲存的副本保留原始色彩。我們也在地圖上將一座島群組起來，三款應用程式都不到一秒，因此不列入計算。在 SVG-Edit 中開啟地圖，包含兩次點選以讓繪圖符合視窗大小；VectorCraft 會自動調整。只要應用程式比最快者慢不到 0.1 秒，就給予滿分，並只計算超出這段時間的額外等待。Illustrator 在另一台同款 Mac 上執行。三款應用程式在步驟間仍持續使用處理器，即使結果已顯示也是如此。我們在每個步驟的結果出現時停止計時。完成一整輪後，這些背景作業約使用 28 到 30 秒的處理器時間（Illustrator）、23 到 25 秒（VectorCraft），以及 10 到 11 秒（SVG-Edit）。每項工作都給予 0.1 秒的寬限。若改成逐次點選計算，三款應用程式都會得到 A。VectorCraft 有兩輪約 2.1 秒開啟地圖，另外三輪則約 3.5 秒。我們不知道原因，也無法確認畫面上的每個步驟是否都已完成變更。只有部分應用程式在這些步驟多花 57 毫秒，Illustrator 或 SVG-Edit 就可能拿到 A；兩者的成績也都不會低於 B。"
     },
     "cmp:illustrator:add[0].summary": {
-      "h": "5dfacbb503cf",
-      "t": "**為密集地圖的一部分重新上色時，Inkscape 感覺比 VectorCraft 慢約三倍。** 開啟和儲存，Inkscape 各多花不到一秒。"
+      "h": "cae140628fd8",
+      "t": "**為密集地圖的一部分重新上色時，VectorCraft 比 Inkscape 快得多。** 開啟與儲存也略快一些。"
     },
     "cmp:illustrator:add[0].method": {
       "h": "9776e74aa2cc",
@@ -699,6 +699,10 @@
     "orig:illustrator:win.alt": {
       "h": "e9645ce91f5f",
       "t": "Adobe Illustrator，畫面顯示山湖海報上選取了一艘帆船，圖層面板已開啟"
+    },
+    "orig:illustrator:ch[0].fit": {
+      "h": "abfa6d279424",
+      "t": "適合可匯入 Illustrator 檔案的免費向量設計工作（若不介意閉源）。需要免費的 Canva 帳號"
     }
   }
 }

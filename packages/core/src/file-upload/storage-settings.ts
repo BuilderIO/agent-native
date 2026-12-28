@@ -23,9 +23,66 @@ import {
   listFileUploadProviders,
 } from "./registry.js";
 import {
+  cancelS3ResponseBody,
+  readS3ErrorText,
+  signedS3Request,
+  type S3ClientConfig,
+} from "./s3-client.js";
+import {
   getPrivateStorageReadinessForUser,
   type PrivateStorageReadinessStatus,
 } from "./storage-readiness.js";
+
+async function verifyWorkspaceBucket(config: S3ClientConfig) {
+  if (new URL(config.endpoint).protocol !== "https:") {
+    invalid("Storage endpoints saved in settings must use HTTPS", "endpoint");
+  }
+  const key = `storage-check/${crypto.randomUUID()}`;
+  const marker = crypto.randomUUID();
+  async function request(method: "PUT" | "GET" | "DELETE") {
+    const response = await signedS3Request(config, key, {
+      method,
+      timeoutMs: 10000,
+      ...(method === "PUT" && { body: new TextEncoder().encode(marker) }),
+    }).catch((error: unknown) => {
+      if (
+        error instanceof Error &&
+        error.message.includes("private/internal")
+      ) {
+        invalid(
+          "Workspace storage must use a publicly reachable HTTPS endpoint.",
+          "endpoint",
+        );
+      }
+      invalid(
+        `Could not reach the storage endpoint for the ${method} check. Verify the endpoint, region and network connection.`,
+        "endpoint",
+      );
+    });
+    if (!response.ok) {
+      await cancelS3ResponseBody(response);
+      invalid(
+        `Storage check failed (${method}, HTTP ${response.status}). Check the bucket, credentials and permissions.`,
+        "bucket",
+      );
+    }
+    return response;
+  }
+  await cancelS3ResponseBody(await request("PUT"));
+  try {
+    const contents = await readS3ErrorText(
+      await request("GET"),
+      marker.length + 1,
+    );
+    if (contents !== marker)
+      invalid(
+        "The bucket did not return the test file that was saved.",
+        "bucket",
+      );
+  } finally {
+    await cancelS3ResponseBody(await request("DELETE"));
+  }
+}
 
 export const FILE_STORAGE_SECRET_KEYS = {
   endpoint: "S3_ENDPOINT",
@@ -395,7 +452,19 @@ export async function saveFileStorage(
       field !== "region" &&
       (field !== "publicBaseUrl" || publicUrlRequired),
   );
-  if (missing.length > 0) {
+  const {
+    endpoint,
+    bucket: candidateBucket,
+    accessKeyId,
+    secretAccessKey,
+  } = next;
+  if (
+    !endpoint ||
+    !candidateBucket ||
+    !accessKeyId ||
+    !secretAccessKey ||
+    missing.length > 0
+  ) {
     fail(`Enter ${missing.map((field) => FIELD_LABELS[field]).join(", ")}.`, {
       errorCode: "invalid_file_storage",
       details: { missing },
@@ -413,6 +482,14 @@ export async function saveFileStorage(
       "bucket",
     );
   }
+
+  await verifyWorkspaceBucket({
+    endpoint,
+    bucket: candidateBucket,
+    region: next.region || "auto",
+    accessKeyId,
+    secretAccessKey,
+  });
 
   for (const [field, value] of writes) {
     await writeAppSecret({

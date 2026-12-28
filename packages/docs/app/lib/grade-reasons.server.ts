@@ -192,13 +192,7 @@ export const gradeReasons: Partial<
     DbGate: {},
   },
   "alternatives/dbdiagram-io": {
-    drawDB: {
-      Compatibility: {
-        sentence:
-          "We can’t give a letter because a script generated the SQL from our own apps’ designs.",
-        status: "Not graded",
-      },
-    },
+    drawDB: {},
     ChartDB: {},
   },
   "alternatives/dropbox": {

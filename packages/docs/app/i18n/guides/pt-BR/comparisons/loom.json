@@ -1,16 +1,16 @@
 {
   "units": {
     "alt:loom:lead": {
-      "h": "9ab929b95ac3",
-      "t": "**Uma gravação longa pode esgotar a memória do seu navegador enquanto o Clips monta o MP4.** O Cap exporta até 4K de graça."
+      "h": "ae2d05617f72",
+      "t": "**Precisa enviar um link assim que parar de gravar?** Se você for editar antes, um arquivo de vídeo local oferece mais controle."
     },
     "alt:loom:quickTake": {
-      "h": "e9beeaeab918",
-      "t": "Escolha o **Loom** para gravar pelo telefone com vídeos hospedados. Grave e refine localmente com o **Cap**. Mude para o **Agent-Native Clips** para evitar o limite gratuito de 25 vídeos do Loom e o corte pago."
+      "h": "5baba4a1d67b",
+      "t": "Use o **Loom** para gravar no celular e compartilhar um link hospedado.\n**Cap** edita localmente e exporta em até 4K de graça.\n**Agent-Native Clips** oferece cortes gratuitos, mas gravações longas podem esgotar a memória do navegador."
     },
     "alt:loom:overview": {
-      "h": "e20ccfd55e33",
-      "t": "O Cap tem um editor mais completo, mas o plano grátis é apenas para uso pessoal, então gravar para o trabalho exige uma licença paga. O Agent-Native Clips também é grátis para o trabalho, mas está em beta e você configura o armazenamento por conta própria. **Nenhum dos dois substitui o Loom no celular.**"
+      "h": "a8dcbf427180",
+      "t": "O Cap tem um editor mais completo. Se você baixar o app para desktop do Cap, precisará de uma licença paga para gravar para o trabalho. O Agent-Native Clips também é grátis para o trabalho, mas está em beta e você configura o armazenamento por conta própria. **Nenhum dos dois substitui o Loom no celular.**"
     },
     "alt:loom:orig.intro": {
       "h": "fa861e98ff79",
@@ -105,8 +105,8 @@
       "t": "**Você pode importar vídeos do Loom e usar seu próprio armazenamento.** Com o Cap Pro, você pode importar vídeos do Loom e guardar gravações em um armazenamento alugado por você ou no Google Drive. Também é possível executar o Cap no seu próprio servidor."
     },
     "alt:loom:app:cap.rev.bad[0]": {
-      "h": "3d69cff2245d",
-      "t": "**O plano grátis é para uso pessoal.** Os criadores do Cap exigem uma licença paga para desktop ou o Cap Pro para uso comercial. Eles consideram comunicação da equipe e demonstrações do produto da sua empresa como uso comercial."
+      "h": "ee64ce31bd15",
+      "t": "**O download do Cap para desktop é pago para o trabalho.** Até mesmo uma demonstração para a sua equipe conta. A licença comercial não se aplica se você compilar o app a partir do código-fonte."
     },
     "alt:loom:app:cap.rev.bad[1]": {
       "h": "f8b1ca6e0182",
@@ -121,8 +121,8 @@
       "t": "Posso usar o Cap para gravar vídeos de trabalho no plano grátis?"
     },
     "alt:loom:app:cap.rev.qa[0].a": {
-      "h": "2ce15f31b768",
-      "t": "**Não no plano gratuito.** Você precisa de uma Desktop License paga ou do Cap Pro para fins comerciais, que o Cap define como incluindo a comunicação entre membros da equipe e a divulgação do produto do seu empregador."
+      "h": "37d7bb8eb486",
+      "t": "**Apenas se você mesmo compilar o app.** Para o app para desktop que o Cap distribui, você precisa de uma Desktop License ou do Cap Pro para gravar para o trabalho. Isso inclui mensagens para colegas de equipe e demonstrações do produto do seu empregador."
     },
     "alt:loom:app:cap.rev.qa[0].sources[0]": {
       "h": "d5b1bc33dc5f",
@@ -309,12 +309,12 @@
       "t": "para criar aulas e tutoriais"
     },
     "cmp:loom:takeaway": {
-      "h": "b458d1b696ca",
-      "t": "**Experimente o Cap se quiser gravar e editar no seu próprio computador.** O plano gratuito é para uso pessoal. Para gravar no trabalho, você precisa de uma licença paga para desktop ou do Cap Pro.\n\n**Experimente o Agent-Native Clips se você atingiu o limite de 25 vídeos do Loom ou não quer pagar para cortar os vídeos.** Ele ainda está em beta, e você conecta o armazenamento por conta própria.\n\n**Continue com o Loom se você grava pelo celular** ou quer deixar que o Loom cuide dos seus vídeos."
+      "h": "df8d9df54638",
+      "t": "**Experimente o Cap se quiser gravar e editar no seu próprio computador.** Para o trabalho, o app para desktop que você baixa do Cap exige uma licença paga ou o Cap Pro. Você também pode compilá-lo a partir do código-fonte.\n\n**Experimente o Agent-Native Clips se você atingiu o limite de 25 vídeos do Loom ou não quer pagar para cortar os vídeos.** Ele ainda está em beta, e você conecta o armazenamento por conta própria.\n\n**Continue com o Loom se você grava pelo celular** ou quer deixar que o Loom cuide dos seus vídeos."
     },
     "cmp:loom:method": {
-      "h": "cc86ff06b8e8",
-      "t": "Não avaliamos o Loom em Personalização.\n\nEm 28 de dezembro de 2026, verificamos os preços e limites de gravação do Loom em sua página de preços. Usamos as páginas de ajuda da Atlassian para desfoque e logs do navegador. Não testamos esses dois recursos em uma conta conectada. Outras notas sobre recursos se baseiam em uma avaliação de 10 de dezembro de 2026 da ScreenOtter, que produz um gravador concorrente.\n\nPara Agent-Native Clips e Cap, usamos sua documentação pública e código, incluindo o código de preços do Cap. A tabela de preços do Cap lista gravações locais ilimitadas apenas para planos pagos, embora a mesma página diga que os gratuitos não têm limite de tempo.\n\nAs notas de lançamento do Clips mencionam gravações com mais de cinco minutos e um aplicativo para celular Agent-Native que grava vídeo da câmera. O código do Cap é aberto sob AGPLv3 e MIT, e uma cópia que você mesmo compila não precisa de licença paga.\n\nAbrimos as mesmas 10 gravações MP4 da documentação da Microsoft de VS Code no Cap 0.7.1 em um Mac e no leitor de arquivos beta do Clips no Chrome 159 no Ubuntu 24.04. Ambos mantiveram as dimensões originais. Permitimos um décimo de segundo de diferença na duração e comparamos três quadros por vídeo. Todos os 10 passaram nos dois aplicativos.\n\nTambém exportamos todos os 10 do Cap sem fazer login. As configurações padrão de MP4 redimensionaram cada gravação. Por exemplo, uma gravação de 668 × 146 se tornou 1280 × 280. Apenas a abertura contou para a nota. Não testamos áudio, uploads nem links do Loom.\n\nPara a imagem, gravamos uma página web fictícia no Cap 0.7.1 em um Mac em 24 de dezembro de 2026, sem fazer login. Para os testes de velocidade, gravamos no Chrome em uma conta de avaliação do Loom.\n\nDeixamos o compartilhamento de um vídeo por link fora da tabela de recursos porque não pudemos verificá-lo no Loom. Nós criamos o Agent-Native Clips."
+      "h": "74d7c683813f",
+      "t": "Não avaliamos o Loom em Personalização.\n\nEm 28 de dezembro de 2026, verificamos os preços e limites de gravação do Loom em sua página de preços. Usamos as páginas de ajuda da Atlassian para desfoque e logs do navegador. Não testamos esses dois recursos em uma conta conectada. Outras notas sobre recursos se baseiam em uma avaliação de 10 de dezembro de 2026 da ScreenOtter, que produz um gravador concorrente.\n\nPara Agent-Native Clips e Cap, usamos sua documentação pública e código, incluindo o código de preços do Cap. A tabela de preços do Cap lista gravações locais ilimitadas apenas para planos pagos, embora a mesma página diga que os gratuitos não têm limite de tempo.\n\nAs notas de lançamento do Clips mencionam gravações com mais de cinco minutos e um aplicativo para celular Agent-Native que grava vídeo da câmera. O app para desktop do Cap é executado nativamente e usa Rust e GPUI. Seu código está disponível sob AGPLv3 e MIT. A licença comercial do Cap se aplica aos aplicativos que ele distribui, não a cópias que você compila a partir do código-fonte.\n\nAbrimos as mesmas 10 gravações MP4 da documentação da Microsoft de VS Code no Cap 0.7.1 em um Mac e no leitor de arquivos beta do Clips no Chrome 159 no Ubuntu 24.04. Ambos mantiveram as dimensões originais. Permitimos um décimo de segundo de diferença na duração e comparamos três quadros por vídeo. Todos os 10 passaram nos dois aplicativos.\n\nTambém exportamos todos os 10 do Cap sem fazer login. As configurações padrão de MP4 redimensionaram cada gravação. Por exemplo, uma gravação de 668 × 146 se tornou 1280 × 280. Apenas a abertura contou para a nota. Não testamos áudio, uploads nem links do Loom.\n\nPara a imagem, gravamos uma página web fictícia no Cap 0.7.1 em um Mac em 24 de dezembro de 2026, sem fazer login. Para os testes de velocidade, gravamos no Chrome em uma conta de avaliação do Loom.\n\nDeixamos o compartilhamento de um vídeo por link fora da tabela de recursos porque não pudemos verificá-lo no Loom. Nós criamos o Agent-Native Clips."
     },
     "cmp:loom:row:record.note": {
       "h": "5545ad571935",
@@ -445,8 +445,8 @@
       "t": "**Não.** O plano Starter gratuito do Loom não inclui downloads, então confira isso antes de planejar a migração."
     },
     "cmp:loom:qa[3][2]": {
-      "h": "ff4a24fdec0c",
-      "t": "Análise do Loom pelo ScreenOtter, 10 de dezembro de 2026. O ScreenOtter produz um gravador concorrente"
+      "h": "676652a6fbce",
+      "t": "Página de preços do Loom"
     },
     "cmp:loom:qa[4][0]": {
       "h": "7867c68be30b",
@@ -533,8 +533,8 @@
       "t": "Visibilidade padrão das gravações no Clips"
     },
     "orig:loom:perf.summary": {
-      "h": "d4c09a7cd638",
-      "t": "A ferramenta de linha de comando do Cap exportou um vídeo de 20 segundos cerca de oito vezes mais rápido que o Clips. O Clips gerou um arquivo menor, 6.3 MB contra 18.5 MB. Ambos os apps levaram pouco menos de dez segundos para importar um vídeo de dois minutos."
+      "h": "45cea2cbd532",
+      "t": "A ferramenta de linha de comando do Cap exportou um vídeo muito antes do Clips. O Clips gerou um arquivo menor. Os dois apps importaram um vídeo quase na mesma velocidade."
     },
     "orig:loom:perf.scope": {
       "h": "81174657f166",
@@ -553,8 +553,8 @@
       "t": "Mediana de quatro exportações e três execuções por outra tarefa · Mac · 27 de dezembro de 2026"
     },
     "cmp:loom:trial.summary": {
-      "h": "d4c09a7cd638",
-      "t": "A ferramenta de linha de comando do Cap exportou um vídeo de 20 segundos cerca de oito vezes mais rápido que o Clips. O Clips gerou um arquivo menor, 6.3 MB contra 18.5 MB. Ambos os apps levaram pouco menos de dez segundos para importar um vídeo de dois minutos."
+      "h": "45cea2cbd532",
+      "t": "A ferramenta de linha de comando do Cap exportou um vídeo muito antes do Clips. O Clips gerou um arquivo menor. Os dois apps importaram um vídeo quase na mesma velocidade."
     },
     "cmp:loom:trial.method": {
       "h": "5b1a2c0fe43d",
@@ -573,8 +573,8 @@
       "t": "O Clips gerou um arquivo menor. Esta comparação cobre edição e exportação com o Clips e o Cap. A tabela principal compara gravação com o Clips e o Loom."
     },
     "cmp:loom:add[0].summary": {
-      "h": "330c5d117adb",
-      "t": "No Linux, o Cap importou a gravação em bem menos da metade do tempo que o Clips precisou. Pular pelo vídeo foi uma disputa mais apertada. O Cap terminou oito saltos cerca de um segundo mais rápido, mas os tempos variaram 20% no Cap e 21% no Clips."
+      "h": "791c9a7cce9a",
+      "t": "No Linux, o Cap importou a gravação muito mais rápido que o Clips. Pular pelo vídeo foi uma disputa mais apertada: o Cap terminou um pouco mais cedo, mas os tempos variaram bastante nos dois apps."
     },
     "cmp:loom:add[0].method": {
       "h": "cc889737c295",
@@ -601,8 +601,8 @@
       "t": "Gravação online · Cinco rodadas em um Mac · 27 de dezembro de 2026"
     },
     "cmp:loom:add[1].summary": {
-      "h": "8617c9bf7bcb",
-      "t": "Online, o Clips começou a gravar um pouco mais cedo. O Loom foi mais rápido na hora de compartilhar. A gravação estava pronta para reproduzir cerca de um segundo mais cedo, e reabri-la levou metade do tempo."
+      "h": "a2d69ef1c3ab",
+      "t": "Online, o Clips começou a gravar um pouco mais cedo. O Loom foi mais rápido na hora de compartilhar: a gravação ficou pronta para reproduzir e reabriu mais cedo."
     },
     "cmp:loom:add[1].method": {
       "h": "8c9f80e7a629",
@@ -637,8 +637,8 @@
       "t": "Clips local contra Loom online · Três rodadas em um Mac · 27 de dezembro de 2026"
     },
     "cmp:loom:add[3].summary": {
-      "h": "14b175223e11",
-      "t": "Com o Clips rodando localmente, a gravação começou cerca de um segundo e meio mais cedo do que no Loom online. Depois que pressionamos Parar, a espera para assistir à gravação foi menos da metade no Clips."
+      "h": "5f61168cc475",
+      "t": "Com o Clips rodando localmente, a gravação começou antes do que no Loom online, e depois que apertamos Parar, a gravação ficou pronta para assistir bem mais cedo."
     },
     "cmp:loom:add[3].method": {
       "h": "a6d480f7b663",
@@ -655,6 +655,14 @@
     "cmp:loom:speed[Agent-Native Clips]": {
       "h": "039d88dd4483",
       "t": "O Clips é nosso. Comparamos os dois serviços online. O tempo de início do Loom inclui a contagem regressiva. O Clips obteve nota 76.0 em gravação, perto do corte B/C. A nota do Cap cobre a gravação em comparação com o Loom."
+    },
+    "alt:loom:app:clips.rev.bad[2]": {
+      "h": "c7938ecd1859",
+      "t": "**O editor ainda é uma prévia.** Você precisa ativá-lo primeiro, e o corte falhou em um vídeo sem som."
+    },
+    "alt:loom:app:clips.rev.bad[3]": {
+      "h": "1a8f47faf66d",
+      "t": "**Edições longas podem não exportar.** Seu navegador gera o MP4 e pode ficar sem memória depois de dez minutos."
     }
   }
 }

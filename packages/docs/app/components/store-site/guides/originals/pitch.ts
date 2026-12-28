@@ -40,6 +40,11 @@ export const pitch: OriginalGuide = {
       href: "https://www.apple.com/keynote/",
       fit: "for polished talks on a Mac, iPhone or iPad",
     },
+    {
+      name: "Canva",
+      href: "https://www.canva.com/presentations/",
+      fit: "for ready-made designs on a free plan; it isn’t open source",
+    },
   ],
   guideLink: "Compare Pitch alternatives",
   studies: [

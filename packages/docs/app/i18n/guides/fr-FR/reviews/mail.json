@@ -37,32 +37,32 @@
       "t": "Fonctionnalités"
     },
     "rev:mail:tradeoff": {
-      "h": "66cc84487fe6",
-      "t": "**Agent-Native Mail réunit plusieurs comptes Gmail dans une seule boîte de réception sur votre ordinateur et recherche dans tous à la fois en une seule requête.** Dans Gmail sur ordinateur, vous changez de compte, tandis que l'application mobile de Gmail dispose déjà d'une vue All inboxes.\n\n**Vous renoncez au mode hors ligne de Gmail dans Chrome et dans ses applications mobiles.** Les deux applications ouvrent la même boîte aux lettres Gmail, vous pouvez donc essayer Agent-Native Mail sans changer d'adresse."
+      "h": "95dbe8a89cf4",
+      "t": "**Agent-Native Mail réunit plusieurs comptes Gmail dans une seule boîte de réception sur votre ordinateur.** Dans Gmail sur ordinateur, vous changez de compte, tandis que l'application mobile de Gmail dispose déjà d'une vue All inboxes.\n\n**Vous renoncez au mode hors ligne de Gmail dans Chrome et dans ses applications mobiles.** Les deux applications ouvrent la même boîte aux lettres Gmail, vous pouvez donc essayer Agent-Native Mail sans changer d'adresse."
     },
     "rev:mail:takeaway": {
-      "h": "05b06e55c195",
-      "t": "**Essayez Agent-Native Mail si vous jonglez avec plusieurs comptes Gmail sur un ordinateur** et que vous voulez une seule recherche sur tous, un tri au clavier et des divisions personnalisées de la boîte de réception sans quitter votre adresse Gmail.\n\n**Restez avec Gmail si vous dépendez de l'accès hors ligne dans Chrome ou d'une seule application sur téléphone et ordinateur.** Si vous voulez seulement moins d'encombrement dans une seule boîte de réception, désactivez d'abord les onglets Promotions et Social de Gmail."
+      "h": "b0ec1a8a5cc5",
+      "t": "**Essayez Agent-Native Mail si vous jonglez avec plusieurs comptes Gmail sur un ordinateur** et que vous voulez un tri au clavier et des divisions personnalisées de la boîte de réception sans quitter votre adresse Gmail.\n\n**Restez avec Gmail si vous dépendez de l'accès hors ligne dans Chrome ou d'une seule application sur téléphone et ordinateur.** Si vous voulez seulement moins d'encombrement dans une seule boîte de réception, désactivez d'abord les onglets Promotions et Social de Gmail."
     },
     "rev:mail:feedback": {
-      "h": "5b2d423181da",
-      "t": "Builder.io crée Agent-Native Mail et exploite ce site. Nous notons nos propres applications selon les mêmes règles que les autres.\n\nLes descriptions d'Agent-Native Mail viennent de sa fiche Apps & Mods, du code de son modèle open-source et de nos captures d'écran publiées, toutes avec du courrier synthétique. Nos résultats de recherche couvrent un seul compte Gmail. La recherche multi-comptes reste non vérifiée, tout comme les mods illustrés (Priority Inbox, Docked Compose, Unanswered questions et Split Reading Pane). Les descriptions des fonctionnalités de Gmail viennent des pages d'aide de Google."
+      "h": "1720b37a0859",
+      "t": "Builder.io crée Agent-Native Mail et exploite ce site. Nous notons nos propres applications selon les mêmes règles que les autres.\n\nSous Linux, Agent-Native Mail a combiné deux comptes Gmail simulés dans une seule boîte de réception. Une seule recherche a renvoyé des résultats des deux comptes de test. Nous n'avons pas vérifié comment Mail classe les résultats entre des comptes Gmail réels. La note de Compatibilité couvre l'ouverture des fichiers .eml et .mbox enregistrés. Nous n'avons pas testé si les règles, signatures ou paramètres Gmail sont transférés. Nous n'avons pas testé les mods illustrés (Priority Inbox, Docked Compose, Unanswered questions et Split Reading Pane). Les descriptions des fonctionnalités de Gmail viennent des pages d'aide de Google."
     },
     "rev:mail:desc": {
-      "h": "6c6045fda8c9",
-      "t": "Agent-Native Mail réunit plusieurs comptes Gmail dans une seule boîte de réception pensée pour le clavier, avec une seule recherche sur tous. Voyez ce qu'il gère à côté de Gmail."
+      "h": "a3f43285b355",
+      "t": "Agent-Native Mail réunit plusieurs comptes Gmail dans une seule boîte de réception pensée pour le clavier. Voyez ce qu'il gère à côté de Gmail."
     },
     "rev:mail:v.intro": {
       "h": "923274ca1ed6",
       "t": "**Agent-Native Mail** réunit vos comptes Gmail sur votre ordinateur. Vous aurez toujours besoin de Gmail pour les alertes sur téléphone."
     },
     "rev:mail:v.good[0]": {
-      "h": "d01a08b8a55b",
-      "t": "**Recherchez dans plusieurs comptes Gmail à la fois.** Une seule boîte de réception réunit les comptes Gmail connectés pour qu'une seule requête les couvre tous, au lieu de changer d'onglet comme dans Gmail sur ordinateur."
-    },
-    "rev:mail:v.good[1]": {
       "h": "eaa71d40f8fc",
       "t": "**Déplacez-vous dans vos courriers au clavier.** Parcourez les fils avec j et k ou les touches fléchées, marquez comme terminé ou reportez en une touche, et répondez en ligne à côté de la conversation."
+    },
+    "rev:mail:v.good[1]": {
+      "h": "5bd685717423",
+      "t": "**Composez vos propres divisions et règles de boîte de réception.** Conservez vos libellés Gmail, ajoutez des onglets personnalisés avec Add Split, et rédigez des règles en langage clair qui étiquettent, archivent, marquent d'une étoile ou suppriment les courriers entrants."
     },
     "rev:mail:v.bad[0]": {
       "h": "e78c140d0cc4",
@@ -89,12 +89,12 @@
       "t": "Nous avons confirmé des mises à jour de Gmail sur le web dans cinq mois. Les annonces de Google ne nous disent pas quand chaque déploiement s'est terminé."
     },
     "rev:mail:method[1][0]": {
-      "h": "c113f2fcc80a",
-      "t": "Nous avons utilisé sa fiche dans Apps & Mods, le code du modèle open-source et nos captures d'écran publiées de courrier synthétique. Nos résultats de recherche couvrent un seul compte Gmail. La recherche multi-comptes reste non vérifiée, tout comme les mods illustrés."
+      "h": "bc450fcd2257",
+      "t": "Nous avons vérifié la fiche produit, le code du modèle et les captures d'écran. Sous Linux, Agent-Native Mail a combiné deux comptes Gmail simulés dans une seule boîte de réception. Une seule recherche a renvoyé des résultats des deux comptes de test. Nous n'avons pas vérifié comment Mail classe les résultats entre des comptes Gmail réels. Nous n'avons pas testé les mods illustrés."
     },
     "rev:mail:method[2][0]": {
-      "h": "a24f4c84bbc4",
-      "t": "Les deux applications ouvrent la même boîte mail. Nous n’avons pas vérifié si les règles, les signatures et les paramètres sont bien transférés ; nous n’attribuons donc pas de note de Compatibilité."
+      "h": "ab74ace2eaf3",
+      "t": "La note de Compatibilité couvre l’ouverture des fichiers .eml et .mbox enregistrés. Nous n’avons pas testé si les règles, signatures ou paramètres Gmail sont transférés."
     },
     "rev:mail:method[3][0]": {
       "h": "78960f8bb682",
@@ -105,8 +105,8 @@
       "t": "Gmail est une marque déposée de Google LLC. Cet avis n’est ni approuvé par Google ni affilié à Google de quelque manière que ce soit."
     },
     "rev:mail:compat.heading": {
-      "h": "3f6d8008a5d6",
-      "t": "Agent-Native Mail fonctionne-t-il avec Outlook ou plusieurs comptes ?"
+      "h": "5f012a6cc619",
+      "t": "Quels courriers et comptes pouvez-vous importer ?"
     },
     "rev:mail:compat.body": {
       "h": "ec96cc250fae",
@@ -149,12 +149,12 @@
       "t": "Se connecte uniquement à Gmail, pas à Outlook, iCloud ou Yahoo."
     },
     "rev:mail:compat.table.row[2].c[0]": {
-      "h": "f6751cc436bd",
-      "t": "Documenté"
+      "h": "53fb71a5127c",
+      "t": "Deux comptes simulés"
     },
     "rev:mail:compat.table.row[2].c[1]": {
-      "h": "3c8683ae4264",
-      "t": "**Voir et rechercher des messages provenant de plusieurs comptes Gmail ensemble.** Documenté dans le projet Mail et le code du modèle ; nous avons testé la recherche avec un seul compte."
+      "h": "e560484ef1fd",
+      "t": "**Lire plusieurs comptes dans une seule liste.** Sous Linux, Agent-Native Mail a combiné deux comptes Gmail simulés dans une seule boîte de réception. Une seule recherche a renvoyé des résultats des deux comptes de test. Nous n'avons pas vérifié comment Mail classe les résultats entre des comptes Gmail réels."
     },
     "rev:mail:qa[0][0]": {
       "h": "242dec3ccd0c",
@@ -373,16 +373,16 @@
       "t": "Notre page Mail indique que vous pouvez continuer à utiliser votre compte Gmail."
     },
     "rev:mail:v.good[2]": {
-      "h": "5bd685717423",
-      "t": "**Composez vos propres divisions et règles de boîte de réception.** Conservez vos libellés Gmail, ajoutez des onglets personnalisés avec Add Split, et rédigez des règles en langage clair qui étiquettent, archivent, marquent d'une étoile ou suppriment les courriers entrants."
+      "h": "eea49f399ec1",
+      "t": "**Une seule recherche couvre vos boîtes de réception connectées.** Nous avons vu des résultats des deux comptes sur un serveur de test local."
     },
     "rev:mail:story:multi-account-search.heading": {
       "h": "087204d8109b",
       "t": "Puis-je rechercher dans plusieurs comptes Gmail à la fois ?"
     },
     "rev:mail:story:multi-account-search.body": {
-      "h": "a7b729e791a7",
-      "t": "**La documentation de Mail indique qu’une seule recherche couvre tous les comptes Gmail connectés.** Vous pouvez restreindre les résultats avec les filtres Gmail comme from: et is:unread.\n\nUne recherche par objet a trouvé la bonne conversation dans la seule boîte aux lettres que nous avons connectée. Nous n’avons pas encore testé une recherche sur deux comptes."
+      "h": "bcaf13a1d7ce",
+      "t": "**La documentation de Mail indique qu’une seule recherche couvre tous les comptes Gmail connectés.** Vous pouvez restreindre les résultats avec les filtres Gmail comme from: et is:unread.\n\nUne recherche par objet a trouvé la bonne conversation dans la seule boîte aux lettres que nous avons connectée. Nous avons aussi trouvé des correspondances dans deux comptes simulés en une seule recherche sur un serveur local."
     },
     "rev:mail:story:keyboard-triage.heading": {
       "h": "fc40a42d19cd",
@@ -409,8 +409,8 @@
       "t": "Le formulaire New Split Inbox dans Agent-Native Mail, avec Studio reviews comme nom d'onglet et « Studio review » comme filtre d'objet"
     },
     "rev:mail:perf": {
-      "h": "674f1ac1d06d",
-      "t": "**Gmail a affiché la boîte de réception environ une demi-seconde plus tôt.** Les deux applications ont ouvert une longue conversation depuis un lien direct en environ deux secondes. Un correctif daté du 27 décembre a réduit l’attente pour les premiers messages dans la boîte de réception d’Agent-Native Mail de près de 18 secondes à environ une seconde et demie."
+      "h": "70ad8eec836b",
+      "t": "**Gmail a affiché la boîte de réception plus tôt.** Les deux applications ont ouvert une longue conversation depuis un lien direct à peu près aussi vite."
     },
     "rev:mail:slides[1].alt": {
       "h": "dc801212e924",
@@ -423,10 +423,6 @@
     "rev:mail:story:keyboard-triage.clip.alt": {
       "h": "40b6883c2cf5",
       "t": "Boîte de réception d’Agent-Native Mail sur un compte fictif où appuyer sur j descend dans la boîte au clavier, appuyer sur h ouvre le menu Remind me avec la semaine prochaine en surbrillance, puis appuyer sur Escape ferme le menu et revient à la boîte de réception"
-    },
-    "rev:mail:quickTake": {
-      "h": "d49155e367fa",
-      "t": "Essayez **Agent-Native Mail** pour les raccourcis clavier entre boîtes de réception. Cette version alpha nécessite une connexion internet."
     }
   }
 }

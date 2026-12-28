@@ -13,8 +13,8 @@
       "t": "Um gerenciador de arquivos gratuito de painel duplo para usar junto com o Finder"
     },
     "rev:rustyfiles:reason": {
-      "h": "61ce806f200a",
-      "t": "RustyFiles é um gerenciador de arquivos gratuito e de código aberto para Mac. Ele ajuda a organizar arquivos entre duas pastas lado a lado e a ver o conteúdo de arquivos ZIP sem descompactá-los antes. A versão para Mac ainda está em beta, e um ZIP criado pelo aplicativo pode deixar arquivos vinculados de fora, então confira o que foi incluído antes de apagar os originais."
+      "h": "25c4cfb8f2d0",
+      "t": "RustyFiles é um gerenciador de arquivos gratuito e de código aberto para Mac, feito para organizar arquivos entre duas pastas lado a lado e ver o conteúdo de arquivos ZIP sem descompactá-los antes. A versão para Mac ainda está em beta."
     },
     "rev:rustyfiles:headline": {
       "h": "cfdf392f90d2",
@@ -37,20 +37,20 @@
       "t": "Recursos"
     },
     "rev:rustyfiles:tradeoff": {
-      "h": "6c3931900d1e",
-      "t": "**O RustyFiles economiza uma etapa na hora de procurar um arquivo em um ZIP.** O Finder descompacta todo o arquivo quando você o abre. Com o RustyFiles, você pode navegar primeiro.\n\nEle também abre Smart Folders existentes. A versão para Mac ainda está em beta, e um ZIP criado por ele pode deixar arquivos vinculados de fora. Por isso, confira o que foi incluído antes de apagar os originais."
+      "h": "152b6b0280b8",
+      "t": "**O RustyFiles economiza uma etapa na hora de procurar um arquivo em um ZIP.** O Finder descompacta todo o arquivo quando você o abre. Com o RustyFiles, você pode navegar primeiro.\n\nEle também abre Smart Folders existentes. A versão para Mac ainda está em beta."
     },
     "rev:rustyfiles:takeaway": {
-      "h": "203f6c90b9e3",
-      "t": "**Adicione o RustyFiles se você costuma organizar fotos entre pastas ou olhar dentro de arquivos ZIP.** Os ZIPs dele podem deixar de fora arquivos vinculados, então apps e projetos de código são mais seguros no Finder.\n\n**Fique no Finder se você depende do iCloud ou usa um Mac com qualquer versão anterior ao macOS 26.**"
+      "h": "9c97d7a65fba",
+      "t": "**Adicione o RustyFiles se você costuma organizar fotos entre pastas ou olhar dentro de arquivos ZIP.**\n\n**Fique no Finder se você depende do iCloud ou usa um Mac com qualquer versão anterior ao macOS 26.**"
     },
     "rev:rustyfiles:desc": {
       "h": "e289b6a879e2",
       "t": "O RustyFiles mostra duas pastas lado a lado no Mac e permite explorar um ZIP antes de descompactá-lo, mas um ZIP criado por ele pode deixar arquivos vinculados de fora."
     },
     "rev:rustyfiles:v.intro": {
-      "h": "bc68a3e0e550",
-      "t": "Antes de enviar um ZIP do **RustyFiles**, confira o que há dentro. Arquivos vinculados podem desaparecer sem aviso."
+      "h": "0b56185cf8aa",
+      "t": "O **RustyFiles** facilita a organização de arquivos entre duas pastas lado a lado em um Mac. Confira os arquivos ZIP antes de compartilhá-los, já que arquivos vinculados podem ser deixados de fora."
     },
     "rev:rustyfiles:v.good[0]": {
       "h": "ad280335df5d",
@@ -93,12 +93,12 @@
       "t": "RustyFiles, uma pasta de fotografias ao lado do projeto inteiro"
     },
     "rev:rustyfiles:slides[0].alt": {
-      "h": "d1a4d8a174fc",
-      "t": "Rusty Files com um arquivo fictício de horários de balsa renomeado na lista de arquivos."
+      "h": "62bf5036d881",
+      "t": "O RustyFiles mostra a prévia de um prefixo compartilhado para vários nomes de arquivos."
     },
     "rev:rustyfiles:slides[0].clip.alt": {
-      "h": "d1a4d8a174fc",
-      "t": "Rusty Files com um arquivo fictício de horários de balsa renomeado na lista de arquivos."
+      "h": "62bf5036d881",
+      "t": "O RustyFiles mostra a prévia de um prefixo compartilhado para vários nomes de arquivos."
     },
     "rev:rustyfiles:slides[1].alt": {
       "h": "0f3067becb57",
@@ -121,8 +121,8 @@
       "t": "RustyFiles, o que ocupa mais espaço"
     },
     "rev:rustyfiles:perf": {
-      "h": "bc52b0469833",
-      "t": "**É ao compactar uma pasta grande que o RustyFiles se destaca, e o Finder é o mais rápido para descompactar.** Use outra ferramenta se o ZIP precisar manter arquivos vinculados ou programas funcionando. O muCommander é mais lento para copiar e descompactar. Esses tempos são para uma pasta muito grande, então pastas menores parecerão mais próximas."
+      "h": "b11049167cf2",
+      "t": "**Compactar uma pasta grande é onde o RustyFiles dispara, e o Finder é o mais rápido para descompactar.** Tiramos arquivos vinculados e marcas de executável da pasta de teste, porque o RustyFiles os perde em um ZIP. O muCommander é mais lento para copiar e descompactar. Estes tempos são para uma pasta muito grande, então pastas menores parecerão mais próximas."
     },
     "rev:rustyfiles:method[0][0]": {
       "h": "539c116f48a2",
@@ -177,8 +177,8 @@
       "t": "O que você precisa"
     },
     "rev:rustyfiles:compat.table.takeaway": {
-      "h": "e7de699ff058",
-      "t": "**Suas pastas são mantidas sem alterações, mas os ZIPs dele podem perder arquivos vinculados.**"
+      "h": "aeadae774263",
+      "t": "**Suas pastas são mantidas sem alterações.**"
     },
     "rev:rustyfiles:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -361,12 +361,12 @@
       "t": "Documentação do RustyFiles"
     },
     "rev:rustyfiles:rep:fb[0].love": {
-      "h": "2b9b9054350c",
-      "t": "Um avaliador do Windows gostou de **como as miniaturas das fotos apareciam rapidamente** durante a rolagem."
+      "h": "77da2029247a",
+      "t": "**Miniaturas rápidas de fotos** ao rolar por pastas no Windows."
     },
     "rev:rustyfiles:rep:fb[0].miss": {
-      "h": "d7865753d03c",
-      "t": "No Windows 11, às vezes uma pessoa não conseguia **começar a arrastar um arquivo ou uma pasta**."
+      "h": "68a11a19ed3d",
+      "t": "**Arrastar e soltar confiável** de arquivos e pastas no Windows 11."
     },
     "rev:rustyfiles:rep:fb[0].q[0].text": {
       "h": "ecd655053235",
@@ -555,10 +555,6 @@
     "rev:rustyfiles:slides[3].clip.alt": {
       "h": "7a7fb652d280",
       "t": "Navegação no RustyFiles 1.3.3 dentro de um arquivo FieldKit.zip fictício, sem extraí-lo. A gravação está acelerada."
-    },
-    "rev:rustyfiles:quickTake": {
-      "h": "81bde129cdd3",
-      "t": "Organize fotos lado a lado no **RustyFiles** no Mac. Mantenha o Finder para o AirDrop na edição Agent-Native."
     }
   }
 }

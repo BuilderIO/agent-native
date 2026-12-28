@@ -110,15 +110,15 @@
     },
     "rev:appflowy:perf": {
       "h": "b11d6774d2e8",
-      "t": "**AppFlowy a exporté et rouvert une très longue page le plus vite, et AFFiNE l’a importée le plus vite.** Notion a mis beaucoup plus de temps à l’importer. Il coupe aussi à 100 000 caractères un long fichier sans lignes vides, tout en annonçant que l’importation est terminée."
+      "t": "**AppFlowy a exporté et rouvert une très longue page le plus vite, et AFFiNE l'a importée le plus vite.** Notion a mis beaucoup plus de temps à l'importer. Il coupe aussi, à 100 000 caractères, un long fichier sans lignes vides, bien qu'il annonce que l'importation est terminée."
     },
     "rev:appflowy:method[0][0]": {
       "h": "850ed7693d39",
       "t": "AppFlowy a ajouté les formules dans la version 0.14.5 en septembre 2026. Ses exports Markdown comportaient presque aucun saut de ligne, et aucune de nos 12 pages ne s’affichait correctement une fois réimportée dans Notion."
     },
     "rev:appflowy:method[1][0]": {
-      "h": "b351fc394e08",
-      "t": "Pour la vérification des fonctions, nous avons utilisé AppFlowy 0.15.3 sur Mac en décembre 2026 sans compte. Nous avons importé deux pages Markdown et trois fichiers CSV créés au format de Notion. Nous avons créé un tableau kanban et un calendrier, et exporté des pages et des tableaux. Nous ne nous sommes connectés ni à Notion ni au cloud d’AppFlowy pour cette vérification. Pour les fonctions de Notion ainsi que les imports cloud et le partage dans AppFlowy, nous avons utilisé les guides, pages de tarifs et notes de version des éditeurs. Nous avons testé une formule séparément dans un espace local dans AppFlowy 0.16.0 sur Mac. Le total s’est mis à jour lors de la modification de la quantité, mais l’application s’est bloquée au redémarrage. Dans un autre espace local en 0.16.0, nous avons ajouté une Relation à Orders et activé Two-way relation. AppFlowy a ajouté une colonne dans Products renvoyant vers Orders. Nous avons vérifié les deux liens après avoir renommé le produit et redémarré l’application. Le 25 décembre 2026, AppFlowy 0.15.3 et 0.16.0 ont tous deux refusé le fichier Markdown de 1,4 Mo sur un Mac déconnecté. Les deux versions ont accepté le fichier découpé en trois."
+      "h": "cb1b755fa889",
+      "t": "Pour la vérification des fonctions, nous avons utilisé AppFlowy 0.15.3 sur Mac en décembre 2026 sans compte. Nous avons importé deux pages Markdown et trois fichiers CSV créés au format de Notion. Nous avons créé un tableau kanban et un calendrier, et exporté des pages et des tableaux. Nous ne nous sommes connectés ni à Notion ni au cloud d’AppFlowy pour cette vérification. Pour les fonctions de Notion ainsi que les imports cloud et le partage dans AppFlowy, nous avons utilisé les guides, pages de tarifs et notes de version des éditeurs. Nous avons testé une formule séparément dans un espace local dans AppFlowy 0.16.0 sur Mac. Nous avons quitté et rouvert l’application trois fois. Chaque fois, la formule multipliait toujours la quantité par le prix. Lors d’une fermeture inattendue distincte, nous avons perdu une modification. Dans un autre espace local en 0.16.0, nous avons ajouté une Relation à Orders et activé Two-way relation. AppFlowy a ajouté une colonne dans Products renvoyant vers Orders. Nous avons vérifié les deux liens après avoir renommé le produit et redémarré l’application. Le 25 décembre 2026, AppFlowy 0.15.3 et 0.16.0 ont tous deux refusé le fichier Markdown de 1,4 Mo sur un Mac déconnecté. Les deux versions ont accepté le fichier découpé en trois."
     },
     "rev:appflowy:method[2][0]": {
       "h": "7df4036ac844",
@@ -297,20 +297,20 @@
       "t": "AppFlowy propose-t-il des formules et des tableaux liés ?"
     },
     "rev:appflowy:qa[4][1]": {
-      "h": "ab9d7cfbcd80",
-      "t": "Oui. Dans un tableau local d’AppFlowy 0.16.0 sur Mac, le total se mettait à jour automatiquement quand la quantité changeait. Nous n’avons pas pu vérifier si la formule fonctionnait encore après la réouverture du tableau.\n\nDans un espace de travail local distinct, une commande liée a immédiatement affiché le nouveau nom du produit. Le lien entre les tableaux a survécu à un redémarrage dans les deux sens."
+      "h": "a843bb5039a0",
+      "t": "Oui. Le total de notre commande s’est toujours mis à jour lorsque nous avons modifié la quantité après avoir rouvert AppFlowy. Dans un autre espace de travail, une commande liée au produit a aussitôt affiché son nouveau nom. Le lien fonctionnait toujours dans les deux sens après un redémarrage."
     },
     "rev:appflowy:qa[4][2]": {
       "h": "cc83c343eeb3",
       "t": "AppFlowy 0.14.5, qui a ajouté les formules"
     },
     "rev:appflowy:rep:fb[0].love": {
-      "h": "1761d8d3bf3a",
-      "t": "**Travailler ensemble.** Une personne trouve les outils de collaboration de Notion « vraiment puissants »."
+      "h": "9c1bb18293e6",
+      "t": "**Travailler ensemble** dans un espace partagé."
     },
     "rev:appflowy:rep:fb[0].miss": {
-      "h": "96f6e667b133",
-      "t": "**Une navigation moins fluide.** Une personne trouve la navigation dans Notion peu pratique lorsque les pages sont imbriquées."
+      "h": "ff17f47d5167",
+      "t": "**Une navigation plus simple** dans les pages imbriquées."
     },
     "rev:appflowy:rep:fb[0].q[0].text": {
       "h": "f958423d3eef",
@@ -382,7 +382,7 @@
     },
     "orig:notion:perf.summary": {
       "h": "b11d6774d2e8",
-      "t": "**AppFlowy a exporté et rouvert une très longue page le plus vite, et AFFiNE l’a importée le plus vite.** Notion a mis beaucoup plus de temps à l’importer. Il coupe aussi à 100 000 caractères un long fichier sans lignes vides, tout en annonçant que l’importation est terminée."
+      "t": "**AppFlowy a exporté et rouvert une très longue page le plus vite, et AFFiNE l'a importée le plus vite.** Notion a mis beaucoup plus de temps à l'importer. Il coupe aussi, à 100 000 caractères, un long fichier sans lignes vides, bien qu'il annonce que l'importation est terminée."
     },
     "orig:notion:perf.scope": {
       "h": "407d7c4254e2",
@@ -463,10 +463,6 @@
     "rev:appflowy:story:tables-boards-and-calendars-in-appflowy.clip.alt": {
       "h": "3fa4f5268054",
       "t": "AppFlowy 0.16.0 pour Mac avec la base de données New Workshop tasks en vue tableau Grid où passer à la vue Board affiche les colonnes Review, Build et Host, puis revenir à Grid restaure le tableau"
-    },
-    "rev:appflowy:quickTake": {
-      "h": "b9e89ee78f4a",
-      "t": "Choisissez **AppFlowy** pour travailler hors ligne sans compte. Partager un espace dans le nuage demande davantage de configuration."
     }
   }
 }

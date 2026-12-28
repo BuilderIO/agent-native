@@ -79,12 +79,15 @@ export const localTasksPerformance = {
 };
 
 const remoteSummary =
-  "**Vikunja is quicker at importing a project. Todoist gets you into the first task sooner.** Both finished marking 250 tasks complete in under two seconds.";
+  "**Vikunja is quicker at importing a project. Todoist gets you into the first task sooner.** Both marked many tasks complete about equally fast.";
 const remoteScope = "Five rounds per job · Mac and web · December 27, 2026";
 const remoteMethod =
   "We used Chrome 159 on a Mac with an M5 Pro chip and imported the same 300 made-up tasks from a CSV file into a fresh project in each app. Todoist ran on its own servers. We ran Vikunja 2.9.1 on a separate M4 Mac mini and reached it over a private internet connection, with 300 tasks per page instead of the usual 50. The times include the connection. A small request took about 0.2 seconds to either one. The apps took turns going first. We stopped timing the import when the new project showed all 300 tasks. For the second job we quit Chrome, emptied its disk cache, started it with the project’s address and stopped when the first task’s details were open. For the last job we stopped when only the 50 remaining tasks were listed. After each job we reloaded and checked every task, its date and whether it was complete.";
 const remoteLimits =
   "We added two rounds because some times varied by more than 15%. The first three alone gave Todoist a B and Vikunja a C. A background job ran during round three, but processor use stayed within the limits we set beforehand. Without that round, Todoist scores 70.16 and Vikunja 70.69. Both still get a C. We stayed signed in and kept the data each site stores in the browser. Todoist keeps part of its app there, which may have helped it start faster, so a first visit could take longer. Another Vikunja server or connection could change the results.";
+
+const todoistPairGradeNote =
+  "Vikunja imported the task list in about a third of the time Todoist needed. Starting the browser and opening a task took about three times as long.";
 
 export const todoistTrial: Trial = {
   fullGroup: true,
@@ -94,10 +97,8 @@ export const todoistTrial: Trial = {
   summary: remoteSummary,
   method: remoteMethod + "\n\n" + remoteLimits,
   gradeNotes: {
-    Todoist:
-      "Todoist took almost three times as long as Vikunja to import 300 tasks. It needed about a third of the time to go from starting the browser to an open task.",
-    Vikunja:
-      "Vikunja imported the task list in about a third of the time Todoist needed. Starting the browser and opening a task took about three times as long.",
+    Todoist: todoistPairGradeNote,
+    Vikunja: todoistPairGradeNote,
     "Super Productivity":
       "Super Productivity has its speed grade from our December 26 test with 3,000 tasks. It wasn’t in the test with Todoist.",
   },

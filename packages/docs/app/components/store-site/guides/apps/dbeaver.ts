@@ -8,8 +8,6 @@ export const dbeaver: AppGuide = {
   id: "dbeaver",
   name: "DBeaver",
   path: "/apps/reviews/dbeaver/",
-  quickTake:
-    "Explore unfamiliar databases free with **DBeaver** Community. Before renaming a column, check your saved SQL for references.",
   title: "DBeaver review: Can it replace DataGrip or TablePlus?",
   description:
     "DBeaver Community is a free SQL editor that keeps several databases in one window. It draws links between tables and previews edits as SQL before they run. Renaming a column across queries needs care, and charts of query results are a paid extra.",
@@ -19,7 +17,7 @@ export const dbeaver: AppGuide = {
     "DBeaver draws the links between tables and lets you check an edit before you save it. The window is busier than TablePlus, and DataGrip offers more help with changes across queries.",
   verdict: {
     intro:
-      "Your query may be finished even if **DBeaver** looks frozen. Large results can take time to display.",
+      "**DBeaver Community** lets you explore several databases and edit SQL in one window for free. Charts of your query results cost extra.",
     good: [
       "**You can keep related tables open.** Check both sides of a join while you work on the query in a third tab. Free TablePlus stops at two tabs.",
       "**You can find your way around a new database.** DBeaver draws a line between related tables. On PostgreSQL you can also see the steps the database plans to take when it runs your query.",
@@ -96,7 +94,7 @@ export const dbeaver: AppGuide = {
           app: "Saved SQL after a column rename",
           cells: [
             { status: "missing", text: "Didn’t list the affected queries" },
-            "**Search your saved SQL for the old name** yourself. We renamed a column in DBeaver Community 26.3.1 with SQLite and two saved scripts connected. The preview showed only the ALTER TABLE statement, neither script marked the old name, and the error appeared only when we ran each query.",
+            "**Search your saved SQL for the old name.** DBeaver previewed the column change but didn’t flag the queries it would break. The error surfaced only when the queries ran.",
           ],
         },
       ],
@@ -113,7 +111,7 @@ export const dbeaver: AppGuide = {
     "This review covers DBeaver Community for Mac. We used the makers’ documentation for project imports, comparison tools, SQL suggestions, toolbar settings and AI chat.",
   method: [
     [
-      "We opened 10 published SQL files in DBeaver Community 26.3.1 on Linux and checked the editor tabs and the file-open log.\n\nOn a Mac, DBeaver 26.3.1 imported two connections from DataGrip project files we wrote by hand.",
+      "We opened 10 published SQL files in DBeaver Community 26.3.1 on Linux and checked the editor tabs and the file-open log.\n\nOn a Mac, DBeaver 26.3.1 imported two connections from DataGrip project files we wrote by hand.\n\nWe renamed a column in DBeaver Community 26.3.1 with two saved scripts connected to SQLite. The preview showed only the ALTER TABLE statement. Neither script highlighted the old name.",
     ],
     [
       "We checked how version 26.3.1 displayed 50,000 rows after we raised the limit from 200. We measured one pause with PostgreSQL and two with SQLite.\n\nThe waits were about 20 seconds with PostgreSQL and about eight with SQLite.",
@@ -368,7 +366,7 @@ export const dbeaver: AppGuide = {
     {
       name: "DataGrip",
       love: "**DataGrip gets praise for its SQL suggestions.**",
-      miss: "**One user compares starting DataGrip to cranking an old car.**",
+      miss: "**A quicker start.** Waiting for DataGrip to open can be frustrating.",
       quotes: [
         {
           emphasis: "a pleasure to use",
@@ -386,8 +384,8 @@ export const dbeaver: AppGuide = {
     },
     {
       name: "TablePlus",
-      love: "**One user praises TablePlus for its design and how fast it feels.**",
-      miss: "**One user finds the free version’s tab limit annoying.**",
+      love: "**A polished interface** that feels quick to use.",
+      miss: "**More open tabs** in the free version.",
       quotes: [
         {
           emphasis: "Well designed and fast",
@@ -405,7 +403,7 @@ export const dbeaver: AppGuide = {
     },
     {
       name: "DBeaver",
-      love: "**One user likes being able to connect to different databases in DBeaver.**",
+      love: "**Connecting to different databases** in one app.",
       miss: "**DBeaver can feel cluttered.** People complain about popups and too many clicks.",
       quotes: [
         {

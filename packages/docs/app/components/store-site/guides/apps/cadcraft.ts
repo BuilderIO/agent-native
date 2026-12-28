@@ -20,8 +20,6 @@ export const cadcraft: AppGuide = {
   id: "cadcraft",
   name: "CADCraft",
   path: "/apps/reviews/cadcraft/",
-  quickTake:
-    "Use **CADCraft** for plans you deliver as PDFs. The installed web edition can’t open DWG files.",
   title: "CADCraft review: A free 2D drafting app compared with AutoCAD",
   description:
     "CADCraft’s free web app suits DXF plans that won’t go back to AutoCAD. Keep AutoCAD if clients need editable drawings back, 3D models or linked sheet sets.",
@@ -38,8 +36,8 @@ export const cadcraft: AppGuide = {
       "**You can lay out a drawing at scale.** Scale the view on the sheet while keeping the model at full size.",
     ],
     bad: [
+      "**It’s still pre-alpha.** Its makers advise against using it for client work.",
       "**Linked drawings won’t appear in the plan here.** The separate desktop app supports DWGs and linked drawings, but saving a DWG can drop objects.",
-      "**Save before closing the tab.** Otherwise you can lose the changes you just made.",
       "**Sending a drawing back to an AutoCAD office is risky.** Even drawings that looked right came back with changes.",
     ],
   },
@@ -111,7 +109,7 @@ export const cadcraft: AppGuide = {
       "Other features come from CADCraft’s documentation and public code. For DWG, hatches, plot styles, 3D modeling, sheet layouts and DXF, we read the sources for the Agent-Native version, 0.21.0.",
     ],
     [
-      "We also used 0.22.1 documentation and code, including the desktop app for DWG, CSV links and linked drawings. We used Autodesk’s documentation for AutoCAD.",
+      "On a Mac with Agent-Native Desktop 0.2.2508, we installed CADCraft through Get, created a two-column table and chose a CSV in the Mac file picker. We also used 0.22.1 documentation and code, including the desktop app for DWG, CSV links and linked drawings. We used Autodesk’s documentation for AutoCAD.",
     ],
     [
       "For compatibility, we used CADCraft web 0.21.0 and 20 public drawings. A drawing had to look right in CADCraft and again in AutoCAD, with the same page tabs and units.",
@@ -229,13 +227,13 @@ export const cadcraft: AppGuide = {
   studies: {},
   notes: {
     "dwg-files":
-      "Neither DWG opened here. The desktop app supports DWG, but saving can drop objects.",
+      "CADCraft’s web app needs DXF. Its separate desktop app opened both DWGs but warned that it had skipped a data table. Saving as DWG can also drop objects.",
     hatches:
       "Our ANSI31 hatch left interior holes clear. CADCraft lists 23 patterns but shows no preview in the hatch dialog.",
     "formatted-notes":
       "You can’t preview final tab, indent or column placement while typing.",
     "linked-tables":
-      "Desktop links CSV files only; you can’t link an Excel cell range or write changes back.",
+      "In CADCraft, select the table border and choose Insert → Data Link. Picking a CSV filled our table with names and cities. We didn’t check whether later changes to the file carried over. You can’t link an Excel range or write changes back.",
     "plot-styles":
       "Monochrome plotting turned our cyan hatch black in a one-page PDF, but CADCraft can’t import AutoCAD’s binary CTB or STB files.",
     "path-arrays":
@@ -300,8 +298,8 @@ export const cadcraft: AppGuide = {
   reports: [
     {
       name: "AutoCAD",
-      love: "One user likes **typing commands** while drawing.",
-      miss: "One beginner still felt **overwhelmed after two days** of tutorials.",
+      love: "**Drafting with typed commands.**",
+      miss: "**An easier start** for people learning to draw in CAD.",
       quotes: [
         {
           emphasis: "love the keyboard/commandline integration",
@@ -319,12 +317,12 @@ export const cadcraft: AppGuide = {
     },
     {
       name: "CADCraft",
-      love: "A CADCraft user chose it for personal projects. Another describes drawing through an AI agent.",
-      miss: "One user could open a DWG saved by CADCraft in AutoCAD but could switch layouts only once. Another reported trouble reading labels when zoomed out in CADCraft.",
+      love: "**Personal drafting projects**, including drawings made with an AI assistant.",
+      miss: "**Clearer labels** when zoomed out and reliable layout switching after opening a DWG in AutoCAD.",
       quotes: [
         {
           emphasis: "my daily driver for my own projects",
-          text: "It's now my daily driver for my own projects",
+          text: "Less features, sure, but it does everything I need, other than .dwg write support. It's now my daily driver for my own projects, and I expect this will be the last year I pay my AutoCAD license for commercial work.",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=50802425",
         },

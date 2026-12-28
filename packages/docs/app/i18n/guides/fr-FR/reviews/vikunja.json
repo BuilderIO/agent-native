@@ -49,16 +49,16 @@
       "t": "**Choisissez Vikunja si vous partagez des projets et que quelqu’un peut gérer un serveur, ou si vous êtes prêt à payer €10 par mois pour partager avec votre foyer sur son hébergement.** Gardez Todoist si vous utilisez surtout votre téléphone, comptez sur des dates comme “every third Friday” ou souhaitez commencer gratuitement sans rien configurer."
     },
     "rev:vikunja:feedback": {
-      "h": "ede6e5946d1c",
-      "t": "Nous avons utilisé Vikunja 2.9.1 dans un navigateur sur un Mac, sur notre propre copie locale avec des comptes jetables et des tâches inventées, y compris le partage d’un projet avec un second compte local et la création d’un lien de partage. Nous n’avons pas essayé le partage en équipe, l’hébergement payant, un vrai compte Todoist, les rappels par e-mail ni les applications mobiles. Ce que nous en disons provient des pages de Vikunja elles-mêmes. Le fichier CSV comptait deux lignes que nous avons créées selon la mise en page de Todoist, et non un fichier enregistré par Todoist."
+      "h": "53ebf21e99e1",
+      "t": "Nous avons utilisé Vikunja 2.9.1 dans un navigateur sur un Mac, sur notre propre copie locale avec des comptes jetables et des tâches inventées, y compris le partage d’un projet avec un second compte local et la création d’un lien de partage. Nous avons essayé un échantillon de deux lignes et un CSV exporté depuis Todoist. Nous avons utilisé la documentation de l'éditeur pour l'importation directe, l'hébergement payant, les rappels par e-mail et les applications mobiles."
     },
     "rev:vikunja:desc": {
       "h": "81dd4456504f",
       "t": "Vikunja est une application de tâches open source que vous pouvez héberger sur votre propre serveur ou faire héberger contre paiement. Les projets partagés s’affichent sous forme de liste, de tableau, de table ou de chronologie. Ses applications mobiles ne sont pas encore terminées, et les répétitions de dates sont plus simples que dans Todoist."
     },
     "rev:vikunja:v.intro": {
-      "h": "40dfc6f0cd58",
-      "t": "Des échéances hebdomadaires peuvent disparaître sans avertissement lorsque vous importez un CSV au format Todoist dans **Vikunja** auto-hébergé."
+      "h": "746fe1abbf02",
+      "t": "Hébergez vous-même **Vikunja** pour partager des projets sans payer par utilisateur. Todoist vous offre plus d’options pour les tâches récurrentes."
     },
     "rev:vikunja:v.good[0]": {
       "h": "99fbde328fd6",
@@ -97,8 +97,8 @@
       "t": "Puis-je transférer mes tâches Todoist vers Vikunja ?"
     },
     "rev:vikunja:compat.body": {
-      "h": "f5d3e4cabe7d",
-      "t": "**Définissez vous-même les colonnes lors de l'import d'un CSV au style Todoist.** Le mappage par défaut de Vikunja peut transformer des lignes en tâches urgentes sans titre et sans dates, et nous n'avons pas testé un fichier exporté directement depuis Todoist."
+      "h": "1e76f036aa09",
+      "t": "**Sept tâches sont devenues onze lignes** lorsque nous avons importé un CSV Todoist. Même après avoir fait correspondre les colonnes, la sous-tâche a perdu son lien avec sa tâche parente."
     },
     "rev:vikunja:compat.evidence": {
       "h": "0f008dec05a6",
@@ -109,8 +109,8 @@
       "t": "Ce que vous importez"
     },
     "rev:vikunja:compat.table.takeaway": {
-      "h": "9743c8963593",
-      "t": "Une échéance récurrente a disparu sans avertissement dans notre exemple à deux lignes. Nous n'avons pas essayé de transfert direct ni de CSV exporté par Todoist lui-même."
+      "h": "e8a15714489e",
+      "t": "**Ne comptez pas sur une importation CSV pour les échéances.** Aucune des 16 dates saisies dans Todoist n’est arrivée correctement, et les priorités ont été inversées. Une partie de la perte vient de l’export de Todoist, qui omet la prochaine date d’une tâche récurrente. La tâche « chaque vendredi » a perdu sa date et sa récurrence. Les titres des tâches sont bien arrivés dans les 10 modèles ouverts, qui n’avaient pas de dates."
     },
     "rev:vikunja:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -121,20 +121,20 @@
       "t": "À quoi s’attendre"
     },
     "rev:vikunja:compat.table.row[0].c[0]": {
-      "h": "80259beac1fb",
-      "t": "Indiqué dans son guide d’import"
+      "h": "1a367c79441e",
+      "t": "Configuration requise"
     },
     "rev:vikunja:compat.table.row[0].c[1]": {
-      "h": "53ba0515e2c3",
-      "t": "Todoist figure parmi les options d’importation de Vikunja dans son guide. Aucun compte Todoist n’a été connecté ici."
+      "h": "d9ce86f081e8",
+      "t": "Sur un serveur auto-hébergé, l'importateur Todoist de Vikunja est désactivé par défaut. L'administrateur du serveur doit l'enregistrer auprès de Todoist et l'activer. Nous n'avons pas essayé cette méthode."
     },
     "rev:vikunja:compat.table.row[1].c[0]": {
-      "h": "d41c37d34175",
-      "t": "Fonctionne après l’association des colonnes"
+      "h": "91dea5418caf",
+      "t": "Échéances perdues ou fausses"
     },
     "rev:vikunja:compat.table.row[1].c[1]": {
-      "h": "e93008ad28cf",
-      "t": "Choisir les colonnes titre et date d'échéance et laisser la priorité vide a préservé à la fois les noms de tâches et la date ordinaire. @Rooms est resté dans le titre, et **« every Friday » a perdu à la fois la date et la répétition**."
+      "h": "5aaec6e5e2be",
+      "t": "Dans un échantillon distinct de deux lignes, choisir les colonnes titre et date d'échéance et laisser la priorité vide a préservé les noms des deux tâches. @Rooms est resté dans le titre, et **« every Friday » a perdu à la fois la date et la répétition**."
     },
     "rev:vikunja:story:sharing-in-vikunja.heading": {
       "h": "8ca830222fe8",
@@ -285,12 +285,12 @@
       "t": "Démo de Vikunja"
     },
     "rev:vikunja:rep:fb[0].love": {
-      "h": "0ff01119bc2d",
-      "t": "**Partager une liste de courses.** Une personne qui utilise Vikunja chez elle dit que son foyer ne manque plus de lait à cause d’un manque de communication."
+      "h": "0176c4b03cf0",
+      "t": "**Partager les listes du foyer** sur un serveur à la maison."
     },
     "rev:vikunja:rep:fb[0].miss": {
-      "h": "c87bb08bfa49",
-      "t": "**Commandes au clavier.** Une personne qui a essayé Vikunja a constaté que les raccourcis clavier courants ne fonctionnent pas partout."
+      "h": "9a05d8cbdf66",
+      "t": "**Des raccourcis clavier cohérents** dans toute l’application."
     },
     "rev:vikunja:rep:fb[0].q[0].text": {
       "h": "e5e6ebb96437",
@@ -361,8 +361,8 @@
       "t": "L’offre gratuite de Todoist enregistre trois éléments."
     },
     "rev:vikunja:note:import": {
-      "h": "9abf8fdccf6e",
-      "t": "Todoist ouvre les fichiers CSV et les listes Microsoft To Do. Vikunja propose des imports depuis Todoist, Trello, TickTick et d'autres. Dans un CSV à deux lignes créé dans la mise en forme de Todoist, les propres choix de colonnes de Vikunja auraient donné deux tâches sans titre et sans dates. Après avoir défini les colonnes titre et date d'échéance dans l'application et laissé la priorité de côté, les deux noms et la date simple sont arrivés, une étiquette écrite @Rooms est restée dans le titre, et « every Friday » est arrivé sans date, sans répétition et sans avertissement."
+      "h": "1dfc96a5aa0c",
+      "t": "Todoist accepte les fichiers CSV et les listes Microsoft To Do. Sur un serveur auto-hébergé, l'importateur Todoist de Vikunja est désactivé par défaut. L'administrateur du serveur doit l'enregistrer auprès de Todoist et l'activer. Vikunja a importé notre CSV Todoist mais aucune échéance n’est arrivée correctement et les priorités ont été inversées."
     },
     "orig:todoist:plans": {
       "h": "a02571f881b4",
@@ -393,12 +393,12 @@
       "t": "Non testé"
     },
     "rev:vikunja:perf": {
-      "h": "66cddafa543d",
-      "t": "**Vikunja importe un projet plus vite. Todoist vous amène plus tôt à la première tâche.** Les deux ont marqué 250 tâches comme terminées en moins de deux secondes."
+      "h": "435e86bb87fc",
+      "t": "**Vikunja importe un projet plus vite. Todoist vous amène plus tôt à la première tâche.** Les deux ont marqué de nombreuses tâches comme terminées à peu près aussi vite."
     },
     "orig:todoist:perf.summary": {
-      "h": "66cddafa543d",
-      "t": "**Vikunja importe un projet plus vite. Todoist vous amène plus tôt à la première tâche.** Les deux ont marqué 250 tâches comme terminées en moins de deux secondes."
+      "h": "435e86bb87fc",
+      "t": "**Vikunja importe un projet plus vite. Todoist vous amène plus tôt à la première tâche.** Les deux ont marqué de nombreuses tâches comme terminées à peu près aussi vite."
     },
     "orig:todoist:perf.scope": {
       "h": "bc23906f083f",
@@ -433,12 +433,8 @@
       "t": "Vikunja 2.9.1 auto-hébergé avec la liste de projets Autumn Launch où Share this project ouvre une boîte de partage par lien réglée en lecture seule, puis Cancel ferme la boîte et revient à la liste de projets"
     },
     "rev:vikunja:story:repeating-in-vikunja.clip.alt": {
-      "h": "c69cfa268cd4",
-      "t": "Vikunja 2.9.1 auto-hébergé avec une liste fictive d’entretien du studio où taper Water studio ferns every 2 weeks crée une tâche due dans 2 heures, ouvrir son détail affiche Repeat Every 2 weeks, puis la supprimer restaure la liste"
-    },
-    "rev:vikunja:quickTake": {
-      "h": "15fc118ff564",
-      "t": "Dans **Vikunja** auto-hébergé, modifiez les dates dans la tâche elle-même. Glisser une barre de frise peut laisser l’échéance inchangée."
+      "h": "6a12207e4538",
+      "t": "Les détails de la tâche dans Vikunja indiquent qu’elle se répète toutes les deux semaines."
     }
   }
 }

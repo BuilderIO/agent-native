@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:substance-3d-painter:lead": {
-      "h": "5639a026525f",
-      "t": "**Prüfe das Bake, bevor du zu malen beginnst.** Material Maker kann dich ohne Warnung mit einer leeren Map zurücklassen."
+      "h": "53962a297522",
+      "t": "**Ein neues Modell zu bemalen gibt dir mehr Freiheit, als das Substance-Projekt eines Teammitglieds zu übernehmen.**"
     },
     "alt:substance-3d-painter:quickTake": {
-      "h": "8965dcce6631",
-      "t": "**Substance 3D Painter** für SPP Projekte und Teamarbeit. **TextureCraft** wirkt vertraut auf neuen Props. **ArmorPaint** zum direkten Malen ohne Abo."
+      "h": "540b14bf80ce",
+      "t": "Bleib bei **Substance 3D Painter** für gemeinsame SPP-Projekte.\nProbiere **TextureCraft** für vertraute Werkzeuge bei neuen Objekten.\nWähle **ArmorPaint**, um ohne Abo direkt zu texturieren."
     },
     "alt:substance-3d-painter:overview": {
       "h": "c40d2ce5a2cf",
@@ -405,20 +405,20 @@
       "t": "Eine grüne Malmaschine mit Farbtöpfen in Substance 3D Painter, links Materialien und rechts Ebenen"
     },
     "orig:substance-3d-painter:perf.summary": {
-      "h": "1ab58ca4dede",
-      "t": "**TextureCraft hat ein Projekt schneller angelegt und dessen Maps schneller gebacken als Substance 3D Painter.** Painter exportierte die Texturen in etwa der halben Zeit.\n\nDie Geschwindigkeitsnote gilt für die Mac-App von TextureCraft, Version 0.7.4. Get öffnet die Web-Version 0.7.3, die noch keine Geschwindigkeitsnote hat."
+      "h": "a4c8104e21fc",
+      "t": "**TextureCraft hat ein Projekt angelegt und seine Maps schneller gebacken als Substance 3D Painter** auf einem Mac, wo Painter über den Prozessor backt. Painter hat die Texturen deutlich schneller exportiert.\n\nDas B neben Painter gilt für die Mac-App von TextureCraft. Mit „Get“ wird die langsamere Web-Version installiert, die gegen die Mac-App ein D erhielt."
     },
     "orig:substance-3d-painter:perf.scope": {
-      "h": "9da785302ae0",
-      "t": "Medianzeiten für drei Aufgaben auf einem Mac mit M4-Chip · 27. Dezember 2026"
+      "h": "b03eaf939d88",
+      "t": "Medianzeiten für drei Aufgaben auf einem Mac mit M4-Chip · 28. Dezember 2026"
     },
     "orig:substance-3d-painter:perf.method": {
-      "h": "800792e1d407",
-      "t": "Wir haben am 27. Dezember 2026 die Mac-Apps Substance 3D Painter 12.2.1 und TextureCraft 0.7.4 auf einem Mac mini mit Apple-M4-Chip, 16 GB Arbeitsspeicher und macOS 26.6.2 ausgeführt. Dafür haben wir eine Testkugel mit drei Textursätzen erstellt. Das Low-Poly-Modell hat 12,288 Flächen, das High-Poly-Modell 589,824. Die Aufgaben waren: aus dem Low-Poly-Modell ein Projekt mit 4,096 Pixeln anlegen, die Normal-, Ambient-Occlusion- und Krümmungs-Maps aller drei Sätze mit 4,096 Pixeln ohne Kantenglättung backen und 18 PNG-Dateien mit 4,096 Pixeln und 8 Bit exportieren. Vor jeder Aufgabe haben wir die App geschlossen und neu geöffnet. Jede Uhr startet mit dem Tastendruck oder Klick, der die Aufgabe startet, und stoppt bei der letzten Änderung auf dem Bildschirm, beim Export erst, wenn die letzte Datei geschrieben ist und die App den Abschluss anzeigt, je nachdem, was später eintritt. Die Apps begannen abwechselnd, und für jede Aufgabe zählt die mittlere Zeit. Das Backen lief drei Durchläufe. Die beiden anderen Aufgaben liefen fünf, weil Painters Zeiten um mehr als 15 % schwankten. Jede App erhält je Aufgabe eine Zehntelsekunde ohne Abzug."
+      "h": "f2f22cce58d1",
+      "t": "Am 28. Dezember 2026 haben wir die Mac-Apps Substance 3D Painter 12.2.1 und TextureCraft 0.7.4 auf einem Mac mini mit Apple M4, 16 GB Arbeitsspeicher und macOS 26.6.2 ausgeführt. Unsere Testkugel hat ein Low-Poly-Modell mit 12.288 Flächen und ein High-Poly-Modell mit 589.824. Die Aufgaben waren: aus dem Low-Poly-Modell ein Projekt in 4.096 Pixeln mit drei Textursets anlegen, die Normal-, Ambient-Occlusion- und Krümmungsmaps der Kugel als ein Texturset in 4.096 Pixeln ohne Kantenglättung backen und 18 PNG-Dateien in 4.096 Pixeln und 8 Bit exportieren. Beim Backen wurden 64 Ambient-Occlusion-Strahlen verwendet. Vor jedem Durchlauf haben wir die App geschlossen und neu geöffnet, nur sie war offen. Jede Uhr startet mit dem Druck, der die Aufgabe auslöst, und endet mit der letzten Änderung auf dem Bildschirm. Das Backen endet, wenn alle drei Maps fertig und sichtbar sind, der Export, wenn die letzte Datei geschrieben ist oder sich der Bildschirm zuletzt ändert, je nachdem, was später kommt. Eine Ausnahme: Etwa eine Sekunde nach dem Ende eines Exports zeichnet Painter sein Fenster einmal neu, das haben wir nicht mitgezählt. Mit diesem Neuzeichnen würde Painters Export 2,64 statt 1,64 Sekunden dauern. Die Apps kamen abwechselnd zuerst dran, und wir nahmen die mittlere Zeit aus drei Runden. Jede App erhält pro Aufgabe eine Zehntelsekunde ohne Abzug."
     },
     "orig:substance-3d-painter:perf.limits": {
-      "h": "11dacb1b5d72",
-      "t": "Painter backte auf dem Prozessor, weil er auf diesem Mac kein Backen auf dem Grafikchip anbietet. TextureCraft backte auf dem Grafikchip. Das allererste Projekt von TextureCraft dauerte etwa 3 Sekunden, während es einmalig seine Grafik-Shader vorbereitete. Die Zeiten hier gelten für spätere Projekte, und Painters erste Nutzung haben wir nicht gemessen. Die 18 Dateien von TextureCraft waren zusammen 26 % größer, weil es auch die leeren Bereiche einiger Maps füllt. ArmorPaint und Material Maker wurden unter Linux gemessen, Painter und TextureCraft auf einem Mac."
+      "h": "c592e2651e7b",
+      "t": "Painter backte auf dem Prozessor, weil er auf diesem Mac kein Backen auf dem Grafikchip anbietet. TextureCraft backte auf dem Grafikchip. Die 18 Dateien von TextureCraft waren zusammen 26 % größer, weil es auch die leeren Bereiche einiger Maps füllt. ArmorPaint und Material Maker wurden unter Linux gemessen, Painter und TextureCraft auf einem Mac."
     },
     "orig:substance-3d-painter:perf.evidence": {
       "h": "807d499e54d6",
@@ -517,16 +517,16 @@
       "t": "TextureCraft zeigt die OpenColorIO-Einstellung, lässt Sie sie aber nicht nutzen. ArmorPaint kann eine .cube-Nachschlagetabelle auf die Vorschau anwenden, kann aber keine OpenColorIO-Konfiguration eines Studios laden. In Material Maker auf dem Mac wurden keine OpenColorIO-Einstellungen gefunden."
     },
     "cmp:substance-3d-painter:fb[1].miss": {
-      "h": "22d8b4dc0e3a",
-      "t": "**Kinderkrankheiten einer frühen Version.** Ein Nutzer fand wichtige Pinselregler nur schwer, ein anderer erlebte Startabstürze unter Windows, bevor ein späteres Update eine verdächtige Speicherprüfung entfernte."
+      "h": "acc904ec3e7f",
+      "t": "**Klarer erkennbare Pinselsteuerung.** Frühere Windows-Versionen führten auch zu Beschwerden über Abstürze beim Start."
     },
     "cmp:substance-3d-painter:trial.summary": {
-      "h": "1ab58ca4dede",
-      "t": "**TextureCraft hat ein Projekt schneller angelegt und dessen Maps schneller gebacken als Substance 3D Painter.** Painter exportierte die Texturen in etwa der halben Zeit.\n\nDie Geschwindigkeitsnote gilt für die Mac-App von TextureCraft, Version 0.7.4. Get öffnet die Web-Version 0.7.3, die noch keine Geschwindigkeitsnote hat."
+      "h": "a4c8104e21fc",
+      "t": "**TextureCraft hat ein Projekt angelegt und seine Maps schneller gebacken als Substance 3D Painter** auf einem Mac, wo Painter über den Prozessor backt. Painter hat die Texturen deutlich schneller exportiert.\n\nDas B neben Painter gilt für die Mac-App von TextureCraft. Mit „Get“ wird die langsamere Web-Version installiert, die gegen die Mac-App ein D erhielt."
     },
     "cmp:substance-3d-painter:trial.method": {
-      "h": "9305d5f3d94f",
-      "t": "Wir haben am 27. Dezember 2026 die Mac-Apps Substance 3D Painter 12.2.1 und TextureCraft 0.7.4 auf einem Mac mini mit Apple-M4-Chip, 16 GB Arbeitsspeicher und macOS 26.6.2 ausgeführt. Dafür haben wir eine Testkugel mit drei Textursätzen erstellt. Das Low-Poly-Modell hat 12,288 Flächen, das High-Poly-Modell 589,824. Die Aufgaben waren: aus dem Low-Poly-Modell ein Projekt mit 4,096 Pixeln anlegen, die Normal-, Ambient-Occlusion- und Krümmungs-Maps aller drei Sätze mit 4,096 Pixeln ohne Kantenglättung backen und 18 PNG-Dateien mit 4,096 Pixeln und 8 Bit exportieren. Vor jeder Aufgabe haben wir die App geschlossen und neu geöffnet. Jede Uhr startet mit dem Tastendruck oder Klick, der die Aufgabe startet, und stoppt bei der letzten Änderung auf dem Bildschirm, beim Export erst, wenn die letzte Datei geschrieben ist und die App den Abschluss anzeigt, je nachdem, was später eintritt. Die Apps begannen abwechselnd, und für jede Aufgabe zählt die mittlere Zeit. Das Backen lief drei Durchläufe. Die beiden anderen Aufgaben liefen fünf, weil Painters Zeiten um mehr als 15 % schwankten. Jede App erhält je Aufgabe eine Zehntelsekunde ohne Abzug. Painter backte auf dem Prozessor, weil er auf diesem Mac kein Backen auf dem Grafikchip anbietet. TextureCraft backte auf dem Grafikchip. Das allererste Projekt von TextureCraft dauerte etwa 3 Sekunden, während es einmalig seine Grafik-Shader vorbereitete. Die Zeiten hier gelten für spätere Projekte, und Painters erste Nutzung haben wir nicht gemessen. Die 18 Dateien von TextureCraft waren zusammen 26 % größer, weil es auch die leeren Bereiche einiger Maps füllt. ArmorPaint und Material Maker wurden unter Linux gemessen, Painter und TextureCraft auf einem Mac."
+      "h": "4447209bf69a",
+      "t": "Am 28. Dezember 2026 haben wir die Mac-Apps Substance 3D Painter 12.2.1 und TextureCraft 0.7.4 auf einem Mac mini mit Apple M4, 16 GB Arbeitsspeicher und macOS 26.6.2 ausgeführt. Unsere Testkugel hat ein Low-Poly-Modell mit 12.288 Flächen und ein High-Poly-Modell mit 589.824. Die Aufgaben waren: aus dem Low-Poly-Modell ein Projekt in 4.096 Pixeln mit drei Textursets anlegen, die Normal-, Ambient-Occlusion- und Krümmungsmaps der Kugel als ein Texturset in 4.096 Pixeln ohne Kantenglättung backen und 18 PNG-Dateien in 4.096 Pixeln und 8 Bit exportieren. Beim Backen wurden 64 Ambient-Occlusion-Strahlen verwendet. Vor jedem Durchlauf haben wir die App geschlossen und neu geöffnet, nur sie war offen. Jede Uhr startet mit dem Druck, der die Aufgabe auslöst, und endet mit der letzten Änderung auf dem Bildschirm. Das Backen endet, wenn alle drei Maps fertig und sichtbar sind, der Export, wenn die letzte Datei geschrieben ist oder sich der Bildschirm zuletzt ändert, je nachdem, was später kommt. Eine Ausnahme: Etwa eine Sekunde nach dem Ende eines Exports zeichnet Painter sein Fenster einmal neu, das haben wir nicht mitgezählt. Mit diesem Neuzeichnen würde Painters Export 2,64 statt 1,64 Sekunden dauern. Die Apps kamen abwechselnd zuerst dran, und wir nahmen die mittlere Zeit aus drei Runden. Jede App erhält pro Aufgabe eine Zehntelsekunde ohne Abzug. Painter backte auf dem Prozessor, weil er auf diesem Mac kein Backen auf dem Grafikchip anbietet. TextureCraft backte auf dem Grafikchip. Die 18 Dateien von TextureCraft waren zusammen 26 % größer, weil es auch die leeren Bereiche einiger Maps füllt. ArmorPaint und Material Maker wurden unter Linux gemessen, Painter und TextureCraft auf einem Mac."
     },
     "cmp:substance-3d-painter:qa[0][0]": {
       "h": "638ce21fabf7",
@@ -693,8 +693,20 @@
       "t": "Substance 3D Painter und TextureCraft auf dem Mac"
     },
     "cmp:substance-3d-painter:trial.scope": {
-      "h": "9da785302ae0",
-      "t": "Medianzeiten für drei Aufgaben auf einem Mac mit M4-Chip · 27. Dezember 2026"
+      "h": "b03eaf939d88",
+      "t": "Medianzeiten für drei Aufgaben auf einem Mac mit M4-Chip · 28. Dezember 2026"
+    },
+    "cmp:substance-3d-painter:add[1].scope": {
+      "h": "5dd67cccd9f9",
+      "t": "Drei Durchläufe auf einem Mac · 28. Dezember 2026"
+    },
+    "cmp:substance-3d-painter:add[1].summary": {
+      "h": "30c861037af8",
+      "t": "**Die Mac-App hat die Maps deutlich schneller gebacken als TextureCraft im Browser.** Sie hat zudem das Modell schneller importiert und die Bilder schneller exportiert. Painter war in diesem Vergleich nicht enthalten."
+    },
+    "cmp:substance-3d-painter:add[1].method": {
+      "h": "4a25b8de0039",
+      "t": "Über „Get“ wird TextureCraft 0.7.3 für das Web installiert. Wir haben es in drei abwechselnden Durchläufen auf einem Mac mit M4-Chip und 16 GB Arbeitsspeicher mit der Mac-App 0.7.4 des Entwicklers verglichen. Chrome nutzte den Grafikchip. Die mittlere Zeit für das Backen lag bei rund 11 Minuten im Web und 23 Sekunden in der App. Das Exportieren von 18 Bildern dauerte etwa 26 Sekunden beziehungsweise 3,5 Sekunden, und das Importieren dauerte 5,3 beziehungsweise 0,5 Sekunden. Die Webseite fror beim Backen ein, daher haben wir mit einer Stoppuhr gemessen, bis „Bake finished“ erschien. Die Mac-Zeit schließt die Rückkehr in den Malmodus ein. Die Web-Exportzeiten sind ungefähre Werte. Wir haben das sichtbare Ende vor einem späten Neuzeichnen verwendet. Die Aufzeichnung markierte einen Durchlauf, weil die Schaltfläche vor dem Klick die Farbe wechselte."
     }
   }
 }

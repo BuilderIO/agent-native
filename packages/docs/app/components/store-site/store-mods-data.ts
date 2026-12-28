@@ -12,6 +12,7 @@ import {
 import { publicHost, unlistedHosts } from "./store-mod-hosts";
 import {
   gridcraftUnpivot,
+  cadcraftGroupCircles,
   squooshBatch,
   solidcraftCheckBedFit,
   univerQuickPivot,
@@ -35,6 +36,37 @@ export type ModClip = StoreClip & {
 };
 
 const siteClips: Record<string, ModClip> = {
+  "photocraft-history-wipe": {
+    src: "/store-preview/mods/photocraft-history-wipe.mp4?v=1fe874453c",
+    width: 720,
+    height: 646,
+    alone: {
+      poster:
+        "/store-preview/mods/photocraft-history-wipe-result.webp?v=c7875d7568",
+      alt: "Comparing the earlier and current edits with History Wipe in PhotoCraft.",
+    },
+  },
+  "cadcraft-total-paths": {
+    src: "/store-preview/mods/cadcraft-total-paths.mp4?v=431f3993ea",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/cadcraft-total-paths-result.webp?v=6aa3e5ae9e",
+      alt: "Total Paths adds up the selected path lengths in CADCraft.",
+    },
+  },
+  "cadcraft-group-circles": cadcraftGroupCircles,
+  "ghostty-toggle-tabs": {
+    src: "/store-preview/mods/ghostty-toggle-tabs.mp4?v=5b52e5ddd4",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/ghostty-toggle-tabs-result.webp?v=bebae6b820",
+      alt: "Press Command+B to switch between Shell and Logs in Ghostty. The output is fictional.",
+    },
+  },
   "notecraft-show-backlinks": {
     src: "/store-preview/mods/notecraft-show-backlinks.mp4?v=a0f4c772d5",
     width: 1280,
@@ -56,13 +88,13 @@ const siteClips: Record<string, ModClip> = {
     },
   },
   "svgedit-select-matching-paint": {
-    src: "/store-preview/mods/svgedit-select-matching-paint.mp4?v=dfb860efc9",
+    src: "/store-preview/mods/svgedit-select-matching-paint.mp4?v=82728ccd79",
     width: 1280,
     height: 800,
     alone: {
       poster:
-        "/store-preview/mods/svgedit-select-matching-paint-result.webp?v=18b123eb43",
-      alt: "SVG-Edit with three matching blue shapes selected by fill color.",
+        "/store-preview/mods/svgedit-select-matching-paint-result.webp?v=e036d3720f",
+      alt: "Select matching paint selects three coral roofs in SVG-Edit. Choosing teal changes all three.",
     },
   },
   "excalidraw-code-window": {
@@ -135,13 +167,13 @@ const siteClips: Record<string, ModClip> = {
     },
   },
   "figcraft-stress-test-text": {
-    src: "/store-preview/mods/figcraft-stress-test-text.mp4?v=2416aeeed8",
-    width: 1280,
-    height: 800,
+    src: "/store-preview/mods/figcraft-stress-test-text.mp4?v=ff7aae89b2",
+    width: 800,
+    height: 790,
     alone: {
       poster:
-        "/store-preview/mods/figcraft-stress-test-text-result.webp?v=2727b9d3d1",
-      alt: "FigCraft with a coffee item screen beside its stressed copy, where longer accented text runs into the price and past the edge.",
+        "/store-preview/mods/figcraft-stress-test-text-result.webp?v=9c2d8f0926",
+      alt: "Stress Test Text shows how the layout handles longer text.",
     },
   },
   "opendaw-strip-silence": {
@@ -219,26 +251,6 @@ const siteClips: Record<string, ModClip> = {
       alt: "In FilmCraft, Zoom clicks turns three pasted click positions into Position and Scale keyframes on a sunset clip. Then one undo takes them away again.",
     },
   },
-  "cadcraft-group-circles": {
-    src: "/store-preview/mods/cadcraft-group-circles.mp4?v=0cc1bdba14",
-    width: 1280,
-    height: 800,
-    alone: {
-      poster:
-        "/store-preview/mods/cadcraft-group-circles-result.webp?v=f289c1e9af",
-      alt: "Three circles in a CADCraft drawing. Group circles in the Tools menu counts two of one diameter and one of another, with center coordinates. Then the window closes.",
-    },
-  },
-  "cadcraft-total-paths": {
-    src: "/store-preview/mods/cadcraft-total-paths.mp4?v=c0ee0a77ce",
-    width: 1280,
-    height: 800,
-    alone: {
-      poster:
-        "/store-preview/mods/cadcraft-total-paths-result.webp?v=5c959d8aaa",
-      alt: "Three circles in a CADCraft drawing. Total paths in the Tools menu adds up their lengths to 24.515 drawing units and shows the total by layer. Then the window closes.",
-    },
-  },
   "openpencil-stress-test-text": {
     src: "/store-preview/mods/openpencil-stress-test-text.mp4?v=f79d914db8",
     width: 1280,
@@ -261,16 +273,6 @@ const siteClips: Record<string, ModClip> = {
     },
   },
   "squoosh-batch-compression": squooshBatch,
-  "squoosh-crop-freely": {
-    src: "/store-preview/mods/squoosh-crop-freely.mp4?v=24d1f2de82",
-    width: 1280,
-    height: 800,
-    alone: {
-      poster:
-        "/store-preview/mods/squoosh-crop-freely-result.webp?v=25b375c82a",
-      alt: "In Squoosh, a mountain photo is cropped to a 640 by 440 section of the ridge, then restored.",
-    },
-  },
   "squoosh-limit-size": squooshLimit,
   "vectorcraft-flag-fractional-edges": {
     src: "/store-preview/mods/vectorcraft-flag-fractional-edges.mp4?v=5f6615f2fb",
@@ -283,13 +285,13 @@ const siteClips: Record<string, ModClip> = {
     },
   },
   "squoosh-choose-background": {
-    src: "/store-preview/mods/squoosh-choose-background.mp4?v=a2c46a7538",
+    src: "/store-preview/mods/squoosh-choose-background.mp4?v=46bfcf9291",
     width: 1280,
     height: 800,
     alone: {
       poster:
-        "/store-preview/mods/squoosh-choose-background-result.webp?v=e65e6999a1",
-      alt: "A made-up harbor-logo.png image with a transparent top band in Squoosh, rendered black on the MozJPEG side. A smooth wipe reveals Background enabled with #88C8F9, filling the transparent top with light blue and bringing the output from 3.56 kB to 3.45 kB.",
+        "/store-preview/mods/squoosh-choose-background-result.webp?v=c8e62a7696",
+      alt: "Switching between white and blue backgrounds in Squoosh.",
     },
   },
   "squoosh-presets": {
@@ -322,16 +324,6 @@ const siteClips: Record<string, ModClip> = {
     },
   },
   "lightcraft-blink-compare": lightcraftBlinkCompare,
-  "pdfcraft-agent-mentions": {
-    src: "/store-preview/mods/pdfcraft-agent-mentions.mp4?v=c4495995ad",
-    width: 1280,
-    height: 800,
-    alone: {
-      poster:
-        "/store-preview/mods/pdfcraft-agent-mentions-result.webp?v=4da606b8a9",
-      alt: "A contract clause in PdfCraft. In the Comments panel, a comment tags @Claude asking what would trigger a renewal, and the comment posts to the thread.",
-    },
-  },
   "pdfcraft-find-blanks": {
     src: "/store-preview/mods/pdfcraft-find-blanks.mp4?v=5dc700228f",
     width: 1280,
@@ -363,13 +355,13 @@ const siteClips: Record<string, ModClip> = {
     },
   },
   "pireel-import-captions": {
-    src: "/store-preview/mods/pireel-import-captions.mp4?v=16c033bded",
+    src: "/store-preview/mods/pireel-import-captions.mp4?v=13ef5ee9f5",
     width: 1280,
     height: 800,
     alone: {
       poster:
-        "/store-preview/mods/pireel-import-captions-result.webp?v=7c450cda26",
-      alt: "A test-bars video on the timeline in Pireel 0.1.0. Clicking Import SRT brings in three made-up captions from a SubRip file, which appear in the transcript, preview and timeline. Undo removes them all together.",
+        "/store-preview/mods/pireel-import-captions-result.webp?v=78ba9cb7f5",
+      alt: "Click Import SRT and pick your .srt file. The captions appear in the transcript, timeline and video.",
     },
   },
   "openslide-speaker-teleprompter": {
@@ -403,13 +395,13 @@ const siteClips: Record<string, ModClip> = {
     },
   },
   "excalidraw-export-grid": {
-    src: "/store-preview/mods/excalidraw-export-grid.mp4?v=d55f05fa63",
+    src: "/store-preview/mods/excalidraw-export-grid.mp4?v=4e93b06fbc",
     width: 1280,
     height: 800,
     alone: {
       poster:
-        "/store-preview/mods/excalidraw-export-grid-result.webp?v=1338ed23d3",
-      alt: "A rounded rectangle and an ellipse in Excalidraw’s Export image preview. Turning on Include grid adds light grid lines behind the shapes, then turning it off removes them.",
+        "/store-preview/mods/excalidraw-export-grid-result.webp?v=c862511716",
+      alt: "Exporting a drawing with the grid in Excalidraw.",
     },
   },
   "lightcraft-focus-peaking": {
@@ -694,12 +686,12 @@ const siteClips: Record<string, ModClip> = {
     },
   },
   "pireel-correct-all": {
-    src: "/store-preview/mods/pireel-correct-all.mp4?v=ef4363d5eb",
+    src: "/store-preview/mods/pireel-correct-all.mp4?v=0505e63146",
     width: 1280,
     height: 800,
     alone: {
-      poster: "/store-preview/mods/pireel-correct-all-result.webp?v=6f00905960",
-      alt: "Made-up captions in Pireel with the typo “teh” in two places. Find and replace corrects both at once, then Undo brings the typos back.",
+      poster: "/store-preview/mods/pireel-correct-all-result.webp?v=f0a4fe9d00",
+      alt: "Replacing Brigton with Brighton updates all three matches in Pireel and the caption on screen.",
     },
   },
   "excalidraw-insert-equation": {
@@ -803,13 +795,13 @@ const siteClips: Record<string, ModClip> = {
     },
   },
   "filmcraft-copy-chapters": {
-    src: "/store-preview/mods/filmcraft-copy-chapters.mp4?v=1c735c0bec",
+    src: "/store-preview/mods/filmcraft-copy-chapters.mp4?v=58ca5b3b4a",
     width: 1280,
     height: 800,
     alone: {
       poster:
-        "/store-preview/mods/filmcraft-copy-chapters-result.webp?v=d364bb7067",
-      alt: "A timeline in FilmCraft with three chapter markers. Copy chapters lists all three timestamps, ready to copy for YouTube, then the dialog closes.",
+        "/store-preview/mods/filmcraft-copy-chapters-result.webp?v=7062b0856a",
+      alt: "Copy Chapters copies chapter timestamps from your markers in FilmCraft.",
     },
   },
   "hyperframes-copy-chapters": {
@@ -854,13 +846,13 @@ const siteClips: Record<string, ModClip> = {
     },
   },
   "pdfcraft-split-spreads": {
-    src: "/store-preview/mods/pdfcraft-split-spreads.mp4?v=24ebd3a7f0",
+    src: "/store-preview/mods/pdfcraft-split-spreads.mp4?v=db60a01312",
     width: 1280,
     height: 800,
     alone: {
       poster:
-        "/store-preview/mods/pdfcraft-split-spreads-result.webp?v=c996dfae97",
-      alt: "A made-up PDF with two spreads in PdfCraft. Split spreads shows where each one will be cut into a blue left page and a green right page, then the dialog closes without changing the file.",
+        "/store-preview/mods/pdfcraft-split-spreads-result.webp?v=b469361301",
+      alt: "PdfCraft splits three two-page spreads into six individual pages.",
     },
   },
   "mermaid-number-edges": {
@@ -901,16 +893,6 @@ const siteClips: Record<string, ModClip> = {
       poster:
         "/store-preview/mods/stackedit-paste-table-result.webp?v=97392257a6",
       alt: "A made-up Harbor fares note in StackEdit, with the text next to its preview. Pasted spreadsheet cells become a table, then undo removes it.",
-    },
-  },
-  "pdfcraft-interleave-scans": {
-    src: "/store-preview/mods/pdfcraft-interleave-scans.mp4?v=579cd536cd",
-    width: 1280,
-    height: 800,
-    alone: {
-      poster:
-        "/store-preview/mods/pdfcraft-interleave-scans-result.webp?v=3041ef5b38",
-      alt: "A made-up Harbor PDF in PdfCraft. Interleave scans previews how three front pages and three reversed back pages will alternate into a six-page file, creates the combined file, and closes it without saving.",
     },
   },
   "opendesign-check-tap-targets": {
@@ -973,13 +955,13 @@ const siteClips: Record<string, ModClip> = {
     },
   },
   "gridcraft-compare-sheets": {
-    src: "/store-preview/mods/gridcraft-compare-sheets.mp4?v=ffac59e156",
+    src: "/store-preview/mods/gridcraft-compare-sheets.mp4?v=dbe801266b",
     width: 1280,
     height: 800,
     alone: {
       poster:
-        "/store-preview/mods/gridcraft-compare-sheets-result.webp?v=a0799ea874",
-      alt: "A made-up two-sheet table in GridCraft. Compare sheets highlights the two cells that differ from Sheet2 and shows a summary bar at the top, then clears the highlights.",
+        "/store-preview/mods/gridcraft-compare-sheets-result.webp?v=c77ae82c73",
+      alt: "GridCraft highlights 22 differences between two sheets.",
     },
   },
   "materialcraft-find-dead-ends": {
@@ -1007,8 +989,8 @@ const siteClips: Record<string, ModClip> = {
     width: 1280,
     height: 800,
     alone: {
-      poster: "/store-preview/mods/drawdb-copy-join-result.webp?v=c9c54714c1",
-      alt: "A made-up five-table Harbor ferry schema in drawDB. Copy join picks bookings and harbors, shows the three-table SQL join to copy, and closes back to the diagram.",
+      poster: "/store-preview/mods/drawdb-copy-join-poster.webp?v=c9c54714c1",
+      alt: "Copy join in drawDB: from bookings to harbors, the mod writes the three-table SQL join, ready to copy.",
     },
   },
   "pdfcraft-compare-ocr": {
@@ -1022,23 +1004,23 @@ const siteClips: Record<string, ModClip> = {
     },
   },
   "figcraft-check-tap-zones": {
-    src: "/store-preview/mods/figcraft-check-tap-zones.mp4?v=2a049cbf54",
-    width: 1280,
-    height: 800,
+    src: "/store-preview/mods/figcraft-check-tap-zones.mp4?v=6567b952d8",
+    width: 800,
+    height: 1056,
     alone: {
       poster:
-        "/store-preview/mods/figcraft-check-tap-zones-result.webp?v=096cf7be98",
-      alt: "A made-up coffee order screen in FigCraft Dev Mode. Clicking Check tap zones and switching to 48 px highlights four undersized hotspots with amber dashed outlines and size badges, then Escape clears the outlines.",
+        "/store-preview/mods/figcraft-check-tap-zones-result.webp?v=5418de3217",
+      alt: "Check Tap Zones flags a 42 px Back button on the trail screen.",
     },
   },
   "figcraft-compare-gaps": {
-    src: "/store-preview/mods/figcraft-compare-gaps.mp4?v=ef019aa354",
-    width: 1280,
-    height: 800,
+    src: "/store-preview/mods/figcraft-compare-gaps.mp4?v=a664cd225c",
+    width: 800,
+    height: 1134,
     alone: {
       poster:
-        "/store-preview/mods/figcraft-compare-gaps-result.webp?v=04a7dfe9c7",
-      alt: "A music-player screen in FigCraft with four stat tiles in a row. Selecting the tiles and choosing Compare gaps labels the two 12-pixel gaps and highlights the wider 28-pixel gap in red, then Escape clears the measurements.",
+        "/store-preview/mods/figcraft-compare-gaps-result.webp?v=095daa4751",
+      alt: "Compare Gaps marks the odd gap in red. It measures 8 px under the tags and 18 px elsewhere.",
     },
   },
   "figcraft-classic-tools": {
@@ -1052,33 +1034,33 @@ const siteClips: Record<string, ModClip> = {
     },
   },
   "figcraft-export-presets": {
-    src: "/store-preview/mods/figcraft-export-presets.mp4?v=d4e479d17f",
-    width: 1280,
-    height: 800,
+    src: "/store-preview/mods/figcraft-export-presets.mp4?v=f6ef3571f7",
+    width: 800,
+    height: 900,
     alone: {
       poster:
-        "/store-preview/mods/figcraft-export-presets-result.webp?v=bfb0267cc4",
-      alt: "A selected rectangle in FigCraft. Opening Export presets checks PNG 1x and SVG in the preset menu, updates the Export summary, then removes the export row.",
+        "/store-preview/mods/figcraft-export-presets-result.webp?v=80fc11cbb6",
+      alt: "Presets adds PNG export rows at 1x, 2x and 3x in FigCraft.",
     },
   },
   "figcraft-merge-shades": {
-    src: "/store-preview/mods/figcraft-merge-shades.mp4?v=64efcfa073",
-    width: 1280,
-    height: 800,
+    src: "/store-preview/mods/figcraft-merge-shades.mp4?v=1429a0990d",
+    width: 800,
+    height: 1200,
     alone: {
       poster:
-        "/store-preview/mods/figcraft-merge-shades-result.webp?v=dea8e266b9",
-      alt: "Six gray elements selected on the Where to next? travel page in FigCraft, with Merge shades showing 6 similar shades (#D5D8DA). A smooth wipe reveals the merged result with one consistent #D5D8DA fill.",
+        "/store-preview/mods/figcraft-merge-shades-result.webp?v=2e2bb3c6cd",
+      alt: "Merge Shades finds near-identical colors and lets you choose which to keep.",
     },
   },
   "figcraft-swatch-pinning": {
-    src: "/store-preview/mods/figcraft-swatch-pinning.mp4?v=2a8e75fcb8",
-    width: 1280,
-    height: 800,
+    src: "/store-preview/mods/figcraft-swatch-pinning.mp4?v=22f2960a2d",
+    width: 800,
+    height: 834,
     alone: {
       poster:
-        "/store-preview/mods/figcraft-swatch-pinning-result.webp?v=1fa09a0af6",
-      alt: "The fill color picker open for a rectangle in FigCraft. Right-clicking the swatch pins it with a blue outline, then right-clicking again unpins it back to the start.",
+        "/store-preview/mods/figcraft-swatch-pinning-result.webp?v=8cd15b1ba9",
+      alt: "Pinning a teal swatch in FigCraft and applying it to the title.",
     },
   },
   "gridcraft-unpivot-columns": gridcraftUnpivot,
@@ -1160,19 +1142,11 @@ const siteClips: Record<string, ModClip> = {
       alt: "In Audacity, the Detect plosives mod labels three low thumps in a synthetic voice recording. Undo removes the labels and restores the waveform view.",
     },
   },
-  "audacity-tame-sibilance": {
-    src: "/store-preview/mods/audacity-tame-sibilance.mp4?v=6a07be4158",
-    width: 1280,
-    height: 800,
-    alone: {
-      poster:
-        "/store-preview/mods/audacity-tame-sibilance-result.webp?v=c1bb960a4b",
-      alt: "In Audacity, Tame sibilance softens three harsh sibilant bursts in synthetic harmonic voice tones. Undo restores the original waveform.",
-    },
-  },
 };
 
 export function modVideo(mod: Mod): ModClip | undefined {
+  // The recorded command uses a different port from the one requested.
+  if (mod.id === "ghostty-tag-agent") return undefined;
   const clips: Record<string, StoreClip> = videos;
   return siteClips[mod.id] ?? clips[mod.id];
 }
@@ -1183,6 +1157,20 @@ export function modCardVideo(mod: Mod) {
 }
 
 export const mods = [
+  {
+    id: "drawio-loose-connectors",
+    app: "drawio",
+    width: 1000,
+    height: 736,
+    openApp: true,
+  },
+  {
+    id: "drawio-compare-revisions",
+    app: "drawio",
+    width: 1000,
+    height: 670,
+    openApp: true,
+  },
   { id: "simple-sidebar", app: "t3", width: 960, height: 600 },
   { id: "mail-priority-inbox", app: "mail", width: 992, height: 620 },
   { id: "figcraft-classic-tools", app: "figcraft", width: 2880, height: 1800 },
@@ -2016,6 +2004,8 @@ export const mods = [
     height: 960,
     openApp: true,
   },
+  { id: "kdenlive-cut-pauses", app: "kdenlive", openApp: true },
+  { id: "kdenlive-vertical-copy", app: "kdenlive", openApp: true },
 ] as const;
 export type Mod = (typeof mods)[number];
 
@@ -2030,25 +2020,25 @@ export type ModAppId = Mod["app"];
 export const pictureRevisions: Record<string, string> = {
   "audacity-detect-plosives": "9ee3e362ff",
   "audacity-tame-sibilance": "73ad9d3980",
-  "chrome-devtools-responsive-bar": "e5a57eac24",
+  "chrome-devtools-responsive-bar": "680acde239",
   "deckcraft-estimate-pacing": "45db7bc406",
   "deckcraft-flag-overflow": "3f81a5e2ab",
   "excalidraw-code-window": "2b126e2582",
   "excalidraw-dark": "54384f867c",
-  "excalidraw-export-grid": "10dedf9868",
+  "excalidraw-export-grid": "c862511716",
   "excalidraw-highlight-words": "82b83dbe9c",
   "excalidraw-paste-table": "5ec2bb5eeb",
   "excalidraw-select-branch": "03fccef039",
   "excalidraw-slides": "12e18accae",
   "excalidraw-tidy-diagram": "a6ab39d893",
   "excalidraw-tidy-diagram-before": "b835285028",
-  "figcraft-check-tap-zones": "19cca8bb2b",
+  "figcraft-check-tap-zones": "100aea6717",
   "figcraft-classic-tools": "b8749bea50",
   "figcraft-classic-tools-before": "e71921e8f0",
-  "figcraft-compare-gaps": "10e6374f8d",
+  "figcraft-compare-gaps": "6b33243706",
   "figcraft-simulate-colorblindness": "9c503d217a",
   "figcraft-simulate-colorblindness-before": "bda6d28962",
-  "figcraft-stress-test-text": "d4b046e2ca",
+  "figcraft-stress-test-text": "ccd43a3e22",
   "filmcraft-zoom-clicks": "1900173228",
   "graphviz-shortest-route": "3edcc9c64f",
   "graphviz-trace-branch": "7d65edc257",
@@ -2077,17 +2067,17 @@ export const pictureRevisions: Record<string, string> = {
   "photocraft-layer-names": "edebaf6b77",
   "openpencil-copy-all-text": "f78f4e44f2",
   "pdfcraft-interleave-scans": "9c5edbf8a7",
-  "pdfcraft-split-spreads": "ed4ba29f65",
-  "pireel-import-captions": "d456ab5dc8",
+  "pdfcraft-split-spreads": "b469361301",
+  "pireel-import-captions": "78ba9cb7f5",
   "soundcraft-select-alternates": "82c5a4f90a",
-  "squoosh-choose-background": "acb10bcec8",
+  "squoosh-choose-background": "c8e62a7696",
   "stackedit-check-anchors": "f7a121b7fb",
   "stackedit-paste-table": "8cb6250f3c",
   "storybook-viewport-bar": "bf2c880de5",
   "super-productivity-focus3": "2963374cc7",
   "super-productivity-quick-capture": "3a736056ff",
   "svgedit-merge-shades": "e4bef10ce9",
-  "svgedit-select-matching-paint": "894589ae45",
+  "svgedit-select-matching-paint": "e036d3720f",
   "univer-keep-latest": "840f7ff892",
   "univer-match-names-after": "ccc5f90f90",
   "univer-unpivot-columns-after": "2aee28be08",
@@ -2103,10 +2093,14 @@ export function modPicture(name: string) {
 }
 
 export function modImage(mod: Mod) {
+  // The old screenshot showed invented fares on real rail sites.
+  if (mod.id === "zen-ask-my-tabs") return undefined;
+  if (mod.id === "drawdb-copy-join")
+    return "/store-preview/mods/drawdb-copy-join-result.webp?v=70aaf0b3ed";
   if (mod.id === "photocraft-darkroom")
     return "/store-preview/mods/photocraft-darkroom.webp?v=b9eda91446";
   if (mod.id === "photocraft-history-wipe")
-    return "/store-preview/mods/photocraft-history-wipe.webp?v=07ed342f23";
+    return "/store-preview/mods/photocraft-history-wipe.webp?v=c7875d7568";
   if (mod.id === "helio-custom-scale") return "/store-preview/apps/helio.webp";
   if (mod.id === "squoosh-batch-compression")
     return "/store-preview/mods/squoosh-batch-compression-detail.webp";
@@ -2151,7 +2145,6 @@ export const illustratedMods = [
   "mailspring-smart-followups",
   "mailspring-check-recipients",
   "zen-agent-split-view",
-  "zen-ask-my-tabs",
   "zen-website-redesign",
   "zen-tab-cleanup",
   "zen-smart-history",
@@ -2197,6 +2190,8 @@ export const illustratedMods = [
   "designcraft-weigh-copies",
   "drawdb-copy-join",
   "drawdb-find-unindexed-keys",
+  "drawio-compare-revisions",
+  "drawio-loose-connectors",
   "effectcraft-find-busy-frames",
   "effectcraft-find-gaps",
   "figcraft-check-tap-zones",

@@ -41,8 +41,8 @@
       "t": "**QCAD Community funciona mejor para un dibujo autónomo.** Puedes recortar bordes, tramar un anillo y rotar copias alrededor de un centro.\n\nNecesitas Professional para vincular otros dibujos, guardar estilos de cota con nombre o añadir vistas a una lámina.\n\nMuchas de las filas que faltan son las herramientas de AutoCAD para trabajo 3D, tablas vinculadas y proyectos con muchas láminas."
     },
     "rev:qcad:takeaway": {
-      "h": "6ae9b304e50f",
-      "t": "**Usa QCAD Community para dibujos DXF autónomos y PDF de una sola lámina.** Puedes escribir coordenadas, repetir detalles y ajustar la escala tú mismo.\n\nEl soporte DWG y los vínculos a otros dibujos desaparecen cuando termina la prueba de Professional.\n\nSu nota de Funciones refleja la comparación con AutoCAD, incluido el modelado 3D y los conjuntos de láminas. Puedes prescindir de eso para un plano 2D sencillo.\n\n**Conserva AutoCAD para trabajos que tienen que volver como DWG.** Nuestros DXF guardados perdieron los vínculos entre símbolos y sus valores, y las láminas perdieron sus imágenes de plano."
+      "h": "81e4598678be",
+      "t": "**Usa QCAD Community para dibujos DXF autónomos y PDF de una sola lámina.** Puedes escribir coordenadas, repetir detalles y ajustar la escala tú mismo.\n\nEl soporte DWG y los vínculos a otros dibujos desaparecen cuando termina la prueba de Professional. Si necesitas DWG de vez en cuando, QCAD Professional cuesta $48 en un pago único.\n\nSu nota de Funciones refleja la comparación con AutoCAD, incluido el modelado 3D y los conjuntos de láminas. Puedes prescindir de eso para un plano 2D sencillo.\n\n**Conserva AutoCAD para trabajos que tienen que volver como DWG.** Nuestros DXF guardados perdieron los vínculos entre símbolos y sus valores, y las láminas perdieron sus imágenes de plano."
     },
     "rev:qcad:feedback": {
       "h": "0a4451d54522",
@@ -93,8 +93,8 @@
       "t": "Plano de Garden House abierto en QCAD Community con la capa de acristalamiento seleccionada en la lista de capas"
     },
     "rev:qcad:perf": {
-      "h": "6cc5cd87fc01",
-      "t": "**LibreCAD movió antes un dibujo grande, mientras que CADCraft lo abrió y creó el PDF antes.** Moverlo le llevó a AutoCAD unos diez segundos y a QCAD Community unos siete y medio. QCAD también fue el que más tardó en abrirlo y en crear el PDF."
+      "h": "a1a14ee23898",
+      "t": "**LibreCAD movió un dibujo grande en el menor tiempo, mientras que CADCraft lo abrió y creó el PDF antes.** QCAD Community tardó más en abrirlo y en crear el PDF."
     },
     "rev:qcad:method[0][0]": {
       "h": "4ad508650dcd",
@@ -149,8 +149,8 @@
       "t": "AutoCAD es la referencia de su propio formato, así que en Compatibilidad aparece «Formato nativo». La nota general no la tiene en cuenta."
     },
     "rev:qcad:method[13][0]": {
-      "h": "5125f6350de4",
-      "t": "La nota en Funciones compara QCAD Community con las herramientas profesionales de AutoCAD y da el mismo peso a cada fila. Cinco funciones requieren QCAD Professional y no obtienen puntos para Community: archivos DWG, copias a lo largo de un trazado, estilos de cotas, ventanas gráficas de plano y dibujos enlazados."
+      "h": "f1a33adebf9a",
+      "t": "La nota en Funciones da el mismo peso a cada fila. QCAD Community no obtiene puntos por archivos DWG, copias a lo largo de un trazado, ventanas gráficas de plano ni dibujos enlazados. Obtiene la mitad de los puntos por los ajustes de cotas aplicables a todo el dibujo."
     },
     "rev:qcad:compat.heading": {
       "h": "badbf9f61a15",
@@ -345,12 +345,12 @@
       "t": "Sitio del proyecto QCAD"
     },
     "rev:qcad:rep:fb[0].love": {
-      "h": "3813888f4ad1",
-      "t": "A un usuario de AutoCAD le gusta especialmente **dibujar con el teclado**."
+      "h": "8916baefecee",
+      "t": "**Dibujo técnico desde el teclado.**"
     },
     "rev:qcad:rep:fb[0].miss": {
-      "h": "31cdc1e6854b",
-      "t": "Otra persona se sintió abrumada tras dos días de tutoriales."
+      "h": "8de5aafedb3f",
+      "t": "**Un comienzo más fácil** para principiantes que están aprendiendo a usar las herramientas."
     },
     "rev:qcad:rep:fb[0].q[0].text": {
       "h": "1335e5a7dfb7",
@@ -369,12 +369,12 @@
       "t": "Hacker News, 2025"
     },
     "rev:qcad:rep:fb[1].love": {
-      "h": "772b1e89842b",
-      "t": "A un usuario de QCAD le gusta **todo lo que se puede hacer escribiendo**. A otra persona le pareció sencillo. Ninguno especificó la edición."
+      "h": "8765b09ee286",
+      "t": "**Dibujo técnico directo con el teclado.** Los informes no especifican qué edición."
     },
     "rev:qcad:rep:fb[1].miss": {
-      "h": "9bfedababb00",
-      "t": "El mismo usuario al que le gustó el precio echó en falta el **modelado 3D**. A un arquitecto que venía de otros programas CAD **le resultó poco familiar el flujo de trabajo**."
+      "h": "936b349184a1",
+      "t": "**Modelado 3D** y un flujo de trabajo más familiar para quienes cambian de herramienta CAD."
     },
     "rev:qcad:rep:fb[1].q[0].text": {
       "h": "eb76f137959c",
@@ -453,8 +453,8 @@
       "t": "Oculte capas para simplificar la vista o bloquéelas para evitar cambios accidentales. QCAD también incluye una opción para mostrar solo la capa activa."
     },
     "rev:qcad:note:dimension-styles": {
-      "h": "a237614173bf",
-      "t": "QCAD indica que los estilos de cota con nombre son una función de Professional."
+      "h": "e9f94d2cc483",
+      "t": "Cambiar la altura del texto actualizó nuestra cota. Guardar estilos con nombre requiere QCAD Professional."
     },
     "rev:qcad:note:geometric-constraints": {
       "h": "df6092960e9d",
@@ -493,8 +493,8 @@
       "t": "Plano de una planta de oficina en AutoCAD para Mac, con filas de escritorios, sillas verdes seleccionadas y una paleta de formas repetidas"
     },
     "orig:autocad:perf.summary": {
-      "h": "6cc5cd87fc01",
-      "t": "**LibreCAD movió antes un dibujo grande, mientras que CADCraft lo abrió y creó el PDF antes.** Moverlo le llevó a AutoCAD unos diez segundos y a QCAD Community unos siete y medio. QCAD también fue el que más tardó en abrirlo y en crear el PDF."
+      "h": "a1a14ee23898",
+      "t": "**LibreCAD movió un dibujo grande en el menor tiempo, mientras que CADCraft lo abrió y creó el PDF antes.** QCAD Community tardó más en abrirlo y en crear el PDF."
     },
     "orig:autocad:perf.scope": {
       "h": "b7be81ae8909",
@@ -555,10 +555,6 @@
     "rev:qcad:method[15][0]": {
       "h": "87882379c172",
       "t": "Las personas citadas sobre QCAD no dijeron qué edición usaban. Última actualización: diciembre de 2026."
-    },
-    "rev:qcad:quickTake": {
-      "h": "28bd5e6627ee",
-      "t": "Elige **QCAD Community** para un dibujo que debas imprimir en una sola hoja a una escala precisa."
     }
   }
 }

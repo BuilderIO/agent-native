@@ -45,16 +45,16 @@
       "t": "**如果你想在 Agent-Native 內自訂編輯器，可以試試 VS Code (OSS)。**\n\n**若你依賴 Pylance 或 Microsoft 的 C# 或 C++ 工具，就應該保留 VS Code。** 若想用一台筆記型電腦和平板共用同一個專案，你可以自行架設 code-server。"
     },
     "rev:code-server:feedback": {
-      "h": "ecf2710c495b",
-      "t": "我們查看了這些專案的文件、公開程式碼和 Open VSX 上的項目。我們沒有登入任何 AI 服務。\n\n開發進度以有日期的公開版本追蹤，時間從 2025 年 12 月到 2026 年 11 月。"
+      "h": "0cbaa5fff18f",
+      "t": "我們查看了這些專案的文件、公開程式碼和 Open VSX 上的項目。我們沒有登入任何 AI 服務。"
     },
     "rev:code-server:desc": {
       "h": "c11ccdb86d89",
       "t": "VS Code (OSS) 會在 Agent-Native 中開啟您現有的專案，但它的擴充功能目錄缺少 Microsoft 幾款最受歡迎的工具。"
     },
     "rev:code-server:v.intro": {
-      "h": "53b3c743d251",
-      "t": "你的快捷鍵能跟著你進入 **VS Code (OSS)**。你的一些 Microsoft 擴充功能可能只能留在原地。"
+      "h": "fef3dd38c186",
+      "t": "**VS Code (OSS)** 能在 Agent-Native 中開啟你既有的專案。切換前請先確認 Open VSX，因為缺少部分 Microsoft 擴充功能。"
     },
     "rev:code-server:v.good[0]": {
       "h": "da67e840fbf0",
@@ -65,8 +65,8 @@
       "t": "**您可以在不同裝置上共用同一套設定。**如果自行架設 code-server，就能用另一台筆電或搭配鍵盤的 iPad 存取工具。"
     },
     "rev:code-server:v.good[2]": {
-      "h": "6914a8eac1c2",
-      "t": "**您可以修改編輯器本身。**Coder 公開了 code-server 的原始碼，因此您可以自行調整並架設自己的版本。"
+      "h": "dff21d1d6f00",
+      "t": "**您可以修改編輯器本身。**開發 code-server 的 Coder 公開了其原始碼，因此您可以自行調整並架設自己的版本。"
     },
     "rev:code-server:v.bad[0]": {
       "h": "7e9efcdb2a25",
@@ -85,12 +85,12 @@
       "t": "在 VS Code (OSS) 編輯器中開啟筆記本"
     },
     "rev:code-server:slides[0].alt": {
-      "h": "101195dd15c5",
-      "t": "VS Code (OSS) 中開啟了一個 TypeScript 檔案。搜尋 morning 會在第 1 行和第 4 行標出這個字。接著在底部輸入一則註解，再將它刪除，檔案便回復原狀。"
+      "h": "04f40ca89d08",
+      "t": "在 VS Code (OSS) 中編輯 TypeScript 檔案裡的 buildAgenda 函式。"
     },
     "rev:code-server:slides[0].clip.alt": {
-      "h": "101195dd15c5",
-      "t": "VS Code (OSS) 中開啟了一個 TypeScript 檔案。搜尋 morning 會在第 1 行和第 4 行標出這個字。接著在底部輸入一則註解，再將它刪除，檔案便回復原狀。"
+      "h": "04f40ca89d08",
+      "t": "在 VS Code (OSS) 中編輯 TypeScript 檔案裡的 buildAgenda 函式。"
     },
     "rev:code-server:slides[1].alt": {
       "h": "a1393e3ab1ca",
@@ -101,8 +101,8 @@
       "t": "VS Code (OSS) 中開啟了一個 TypeScript 檔案。移至第 6 行的 plan 函式並摺疊後，第 7 行的函式內容會收起來。展開後第 7 行重新顯示，接著游標返回第 1 行。"
     },
     "rev:code-server:perf": {
-      "h": "496a02263bba",
-      "t": "**在三項大檔案任務中，Zed 都快得多。** VS Code 第二，Cursor 居次，VS Code (OSS) 是四者中最慢的。"
+      "h": "3ced30af05fc",
+      "t": "**Zed 最先完成三項大檔案編輯**，其次是 Microsoft 的 VS Code、Cursor 與 VS Code (OSS)。這些編輯無需登入即可運作。這項評級並不會告訴你 Tab 建議程式碼有多快，或代理完成任務有多快。"
     },
     "rev:code-server:method[0][0]": {
       "h": "40c589c021fe",
@@ -521,8 +521,8 @@
       "t": "使用者喜歡**快速新增其他語言的支援**，也能透過 SSH 開啟伺服器上的專案。"
     },
     "rev:code-server:rep:fb[1].miss": {
-      "h": "9fb4caf8a4f8",
-      "t": "**操作保持順暢的編輯器。** 有位開發者偶爾會改用 Sublime Text 幾天，因為 VS Code 會讓電腦變慢。"
+      "h": "8b23450e9af1",
+      "t": "**反應始終靈敏的編輯器**，不會拖慢電腦的其他作業。"
     },
     "rev:code-server:rep:fb[1].q[0].text": {
       "h": "f47b8eaf31c9",
@@ -581,8 +581,8 @@
       "t": "VS Code 有免費的 httpYac 擴充功能。它在 VS Code (OSS) 中以相同方式運作，來自 Open VSX。"
     },
     "rev:code-server:note:collab": {
-      "h": "009887a8bc79",
-      "t": "在 VS Code 中，協作者使用 Microsoft 免費的 Live Share 擴充功能。VS Code (OSS) 透過 Coder 的指南支援 CodeTogether，免費工作階段最長可達一小時。"
+      "h": "5ad04abfd99e",
+      "t": "在 VS Code 中，協作者使用 Microsoft 免費的 Live Share 擴充功能。在 VS Code (OSS) 中，Open Collaboration Tools 已安裝並提供無需帳號即可啟動工作階段。我們沒有嘗試共同編輯。"
     },
     "rev:code-server:note:containers": {
       "h": "5e09e33a967a",
@@ -621,8 +621,8 @@
       "t": "兩款編輯器都使用斷點進行除錯。在 VS Code (OSS) 中，語言除錯器會以擴充功能的形式來自 Open VSX。"
     },
     "rev:code-server:note:ai": {
-      "h": "636e1dcdebf3",
-      "t": "Microsoft 的 VS Code 內含 Copilot。我們無法確認 Agent-Native 版的 VS Code (OSS) 是否也內含 Copilot。"
+      "h": "ce9760b0f6bd",
+      "t": "Microsoft 的 VS Code 內含 Copilot。Agent-Native 中的 VS Code (OSS) 包含 GitHub Copilot。我們進入了 GitHub 登入畫面，但無法驗證程式碼建議或代理模式。"
     },
     "rev:code-server:note:predictions": {
       "h": "325340cbf945",
@@ -701,8 +701,8 @@
       "t": "適用於以相同開放核心打造的桌面應用程式"
     },
     "orig:vs-code:perf.summary": {
-      "h": "496a02263bba",
-      "t": "**在三項大檔案任務中，Zed 都快得多。** VS Code 第二，Cursor 居次，VS Code (OSS) 是四者中最慢的。"
+      "h": "3ced30af05fc",
+      "t": "**Zed 最先完成三項大檔案編輯**，其次是 Microsoft 的 VS Code、Cursor 與 VS Code (OSS)。這些編輯無需登入即可運作。這項評級並不會告訴你 Tab 建議程式碼有多快，或代理完成任務有多快。"
     },
     "orig:vs-code:perf.scope": {
       "h": "cd6454198007",
@@ -905,16 +905,12 @@
       "t": "slots.ts 的 VS Code 編輯器中，Cmd+P Quick Open 篩選到 SlotPicker.tsx，點選後編輯器切換到該檔案並在其中捲動，然後關閉標籤頁回到 slots.ts"
     },
     "rev:code-server:story:open-files.clip.alt": {
-      "h": "d82df10e716b",
-      "t": "本機 loopback 中的 code-server 4.151.0 有六個已開啟的 shop-app 標籤頁，Command-P Quick Open 列出所有已開啟的檔案，輸入 .test 後縮小為 cart.test.ts 和 tax.test.ts，然後按下 Escape 並單擊 cart.ts 即恢復起始標籤頁"
+      "h": "4400d117a6da",
+      "t": "Quick Open 會隨著輸入即時篩選檔案清單。"
     },
     "rev:code-server:story:extensions.clip.alt": {
-      "h": "277cf364b4cb",
-      "t": "本機 loopback 中的 code-server 4.151.0 開啟著一個合成的 pricing.ts 工作區，Extensions 側邊欄搜尋 @id:python.vscode-pylance 顯示 No extensions found，然後清除搜尋即恢復 Explorer 和 pricing.ts"
-    },
-    "rev:code-server:quickTake": {
-      "h": "96b80f33c863",
-      "t": "想從不同裝置存取，就自己託管 **VS Code (OSS)**。請保護好存取，因為訪客能在主機上執行命令。"
+      "h": "d97fcd8aec76",
+      "t": "在 code-server 中搜尋 Pylance 未找到任何擴充套件。"
     }
   }
 }

@@ -45,16 +45,16 @@
       "t": "**Essayez VS Code (OSS) si vous voulez personnaliser l’éditeur dans Agent-Native.**\n\n**Gardez VS Code si vous dépendez de Pylance ou des outils C# ou C++ de Microsoft.** Pour utiliser un même projet depuis un ordinateur portable et une tablette, vous pouvez héberger code-server vous-même."
     },
     "rev:code-server:feedback": {
-      "h": "ecf2710c495b",
-      "t": "Nous avons consulté la documentation des projets, leur code public et les catalogues d’Open VSX. Nous ne nous sommes connectés à aucun service d’IA.\n\nLe développement couvre les mois pour lesquels une version publique datée est disponible, de décembre 2025 à novembre 2026."
+      "h": "0cbaa5fff18f",
+      "t": "Nous avons consulté la documentation des projets, leur code public et les catalogues d’Open VSX. Nous ne nous sommes connectés à aucun service d’IA."
     },
     "rev:code-server:desc": {
       "h": "c11ccdb86d89",
       "t": "VS Code (OSS) ouvre vos projets existants dans Agent-Native, mais son catalogue d’extensions ne contient pas certains des outils les plus populaires de Microsoft."
     },
     "rev:code-server:v.intro": {
-      "h": "53b3c743d251",
-      "t": "Vos raccourcis peuvent vous suivre dans **VS Code (OSS)**. Certaines de vos extensions Microsoft devront peut-être rester derrière."
+      "h": "fef3dd38c186",
+      "t": "**VS Code (OSS)** ouvre vos projets existants dans Agent-Native. Vérifiez Open VSX avant de changer, car certaines extensions Microsoft sont absentes."
     },
     "rev:code-server:v.good[0]": {
       "h": "da67e840fbf0",
@@ -65,8 +65,8 @@
       "t": "**Vous pouvez partager une même configuration entre vos appareils.** Si vous hébergez vous-même code-server, vous pouvez accéder à vos outils depuis un autre ordinateur portable ou un iPad avec un clavier."
     },
     "rev:code-server:v.good[2]": {
-      "h": "6914a8eac1c2",
-      "t": "**Vous pouvez modifier l’éditeur lui-même.** Coder publie le code source de code-server, que vous pouvez adapter et héberger vous-même."
+      "h": "dff21d1d6f00",
+      "t": "**Vous pouvez modifier l’éditeur lui-même.** Coder, qui crée code-server, publie son code source, vous pouvez donc l’adapter et héberger votre propre copie."
     },
     "rev:code-server:v.bad[0]": {
       "h": "7e9efcdb2a25",
@@ -85,12 +85,12 @@
       "t": "VS Code (OSS) avec un notebook ouvert dans l’éditeur"
     },
     "rev:code-server:slides[0].alt": {
-      "h": "101195dd15c5",
-      "t": "Un fichier TypeScript ouvert dans VS Code (OSS). La recherche du mot morning le met en évidence aux lignes 1 et 4. Un commentaire est saisi en bas, puis supprimé, et le fichier retrouve son état initial."
+      "h": "04f40ca89d08",
+      "t": "Modification de la fonction buildAgenda dans un fichier TypeScript dans VS Code (OSS)."
     },
     "rev:code-server:slides[0].clip.alt": {
-      "h": "101195dd15c5",
-      "t": "Un fichier TypeScript ouvert dans VS Code (OSS). La recherche du mot morning le met en évidence aux lignes 1 et 4. Un commentaire est saisi en bas, puis supprimé, et le fichier retrouve son état initial."
+      "h": "04f40ca89d08",
+      "t": "Modification de la fonction buildAgenda dans un fichier TypeScript dans VS Code (OSS)."
     },
     "rev:code-server:slides[1].alt": {
       "h": "a1393e3ab1ca",
@@ -101,8 +101,8 @@
       "t": "Un fichier TypeScript ouvert dans VS Code (OSS). Le curseur est placé sur la fonction plan à la ligne 6, puis le repli masque le corps de la fonction à la ligne 7. Le dépliage réaffiche la ligne 7, puis le curseur revient à la ligne 1."
     },
     "rev:code-server:perf": {
-      "h": "496a02263bba",
-      "t": "**Zed a été beaucoup plus rapide sur les trois tâches avec de gros fichiers.** VS Code arrive deuxième, suivi de Cursor. VS Code (OSS) a été le plus lent des quatre."
+      "h": "3ced30af05fc",
+      "t": "**Zed a terminé les trois modifications sur de gros fichiers en premier**, suivi de VS Code de Microsoft, de Cursor et de VS Code (OSS). Ces modifications fonctionnent sans se connecter. La note ne dit rien sur la rapidité avec laquelle Tab suggère du code ou un agent termine une tâche."
     },
     "rev:code-server:method[0][0]": {
       "h": "40c589c021fe",
@@ -521,8 +521,8 @@
       "t": "Les utilisateurs apprécient **la rapidité avec laquelle ils peuvent ajouter la prise en charge d’une autre langue** et ouvrir un projet sur un serveur via SSH."
     },
     "rev:code-server:rep:fb[1].miss": {
-      "h": "9fb4caf8a4f8",
-      "t": "**Un éditeur qui reste réactif.** Un développeur passe parfois à Sublime Text pendant quelques jours quand VS Code ralentit son ordinateur."
+      "h": "8b23450e9af1",
+      "t": "**Un éditeur qui reste réactif** sans ralentir le reste de l’ordinateur."
     },
     "rev:code-server:rep:fb[1].q[0].text": {
       "h": "f47b8eaf31c9",
@@ -581,8 +581,8 @@
       "t": "VS Code dispose de l’extension gratuite httpYac. Elle fonctionne de la même façon dans VS Code (OSS), depuis Open VSX."
     },
     "rev:code-server:note:collab": {
-      "h": "009887a8bc79",
-      "t": "Dans VS Code, les collaborateurs utilisent l’extension gratuite Live Share de Microsoft. VS Code (OSS) prend en charge CodeTogether via le guide de Coder, avec des sessions gratuites pouvant durer jusqu’à une heure."
+      "h": "5ad04abfd99e",
+      "t": "Dans VS Code, les collaborateurs utilisent l’extension gratuite Live Share de Microsoft. Dans VS Code (OSS), Open Collaboration Tools s’est installé et a proposé de démarrer une session sans compte. Nous n’avons pas essayé de modifier ensemble."
     },
     "rev:code-server:note:containers": {
       "h": "5e09e33a967a",
@@ -621,8 +621,8 @@
       "t": "Les deux éditeurs déboguent avec des points d’arrêt. Dans VS Code (OSS), les débogueurs de langage arrivent sous forme d’extensions depuis Open VSX."
     },
     "rev:code-server:note:ai": {
-      "h": "636e1dcdebf3",
-      "t": "La version de VS Code de Microsoft inclut Copilot. Nous n’avons pas pu confirmer si la version Agent-Native de VS Code (OSS) l’inclut."
+      "h": "ce9760b0f6bd",
+      "t": "La version de VS Code de Microsoft inclut Copilot. VS Code (OSS) dans Agent-Native inclut GitHub Copilot. Nous avons accédé à la connexion GitHub mais n'avons pas pu vérifier les suggestions ni le mode agent."
     },
     "rev:code-server:note:predictions": {
       "h": "325340cbf945",
@@ -701,8 +701,8 @@
       "t": "pour une application de bureau construite à partir du même cœur ouvert"
     },
     "orig:vs-code:perf.summary": {
-      "h": "496a02263bba",
-      "t": "**Zed a été beaucoup plus rapide sur les trois tâches avec de gros fichiers.** VS Code arrive deuxième, suivi de Cursor. VS Code (OSS) a été le plus lent des quatre."
+      "h": "3ced30af05fc",
+      "t": "**Zed a terminé les trois modifications sur de gros fichiers en premier**, suivi de VS Code de Microsoft, de Cursor et de VS Code (OSS). Ces modifications fonctionnent sans se connecter. La note ne dit rien sur la rapidité avec laquelle Tab suggère du code ou un agent termine une tâche."
     },
     "orig:vs-code:perf.scope": {
       "h": "cd6454198007",
@@ -905,16 +905,12 @@
       "t": "L’éditeur VS Code sur slots.ts où Cmd+P Quick Open filtre jusqu’à SlotPicker.tsx, cliquer dessus bascule l’éditeur vers ce fichier et défile dedans, puis fermer l’onglet ramène à slots.ts"
     },
     "rev:code-server:story:open-files.clip.alt": {
-      "h": "d82df10e716b",
-      "t": "code-server 4.151.0 en boucle locale avec six onglets ouverts de l’application boutique où Command-P Quick Open liste chaque fichier ouvert et taper .test le réduit à cart.test.ts et tax.test.ts, puis Escape et un clic sur cart.ts restaurent les onglets de départ"
+      "h": "4400d117a6da",
+      "t": "Quick Open filtre la liste des fichiers pendant la saisie."
     },
     "rev:code-server:story:extensions.clip.alt": {
-      "h": "277cf364b4cb",
-      "t": "code-server 4.151.0 en boucle locale avec un espace de travail synthétique pricing.ts ouvert où la recherche de la barre latérale Extensions pour @id:python.vscode-pylance affiche No extensions found, puis effacer la recherche restaure Explorer et pricing.ts"
-    },
-    "rev:code-server:quickTake": {
-      "h": "96b80f33c863",
-      "t": "Hébergez **VS Code (OSS)** vous-même pour y accéder depuis plusieurs appareils. Protégez cet accès car les visiteurs peuvent exécuter des commandes sur l’hôte."
+      "h": "d97fcd8aec76",
+      "t": "Rechercher Pylance dans code-server ne renvoie aucune extension."
     }
   }
 }

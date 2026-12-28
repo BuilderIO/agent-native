@@ -7,8 +7,6 @@ export const comfyui: AppGuide = {
   id: "comfyui",
   name: "ComfyUI",
   path: "/apps/reviews/comfyui/",
-  quickTake:
-    "Choose **ComfyUI** for repeatable work with local models. Midjourney is simpler for trying ideas from a prompt.",
   title: "ComfyUI review: Is it worth leaving Midjourney for in 2027?",
   intro:
     "Once the first product shot looks right, how much setup goes into **repeating the same edit across a catalog**? And can your hardware keep up once you supply the AI models yourself?",
@@ -108,7 +106,7 @@ export const comfyui: AppGuide = {
     },
   },
   takeaway:
-    "**Choose ComfyUI if you repeat the same edits across a catalog** or need client pictures to stay on your computer. Saved workflows let you reuse the same steps across every shot.\n\n**Keep Midjourney if you’d rather explore ideas from a prompt than choose models.** Local generation needs Apple silicon and enough memory (16 GB recommended on a Mac) instead of Midjourney’s $10 monthly Basic plan.\n\nIf you want local generation with a simpler form and a guided starter model, InvokeAI is another free option.",
+    "**Choose ComfyUI if you repeat the same edits across a catalog** or need client pictures to stay on your computer. Saved workflows let you reuse the same steps across every shot.\n\n**Keep Midjourney if you’d rather explore ideas from a prompt than choose models.** Local generation needs a recent graphics card, or an Apple silicon Mac with 16 GB of memory, instead of Midjourney’s $10 monthly Basic plan.\n\nIf you want local generation with a simpler form and a guided starter model, InvokeAI is another free option.",
   feedback:
     "People like being able to save a recipe and change one step the next time they use it. The hard parts are learning how the boxes fit together and finding a model their computer can handle.",
   method: [
@@ -352,7 +350,7 @@ export const comfyui: AppGuide = {
   ],
   verdict: {
     intro:
-      "Need another shot in the same style? **ComfyUI** can save the workflow inside the original PNG.",
+      "**ComfyUI** lets you save a sequence of image edits and reuse it with new pictures. Midjourney takes less setup if you just want to try an idea.",
     good: [
       "**You can bring your own style.** One user made a comic with a model trained on their own drawings.",
       "**Use one workflow for a whole catalog.** Set the framing or resize once, export the workflow as JSON and automate the rest through ComfyUI’s API.",

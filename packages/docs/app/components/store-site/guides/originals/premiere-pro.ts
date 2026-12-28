@@ -40,6 +40,11 @@ export const premierePro: OriginalGuide = {
     "Premiere Pro costs $22.99 a month in the US on a yearly plan, billed monthly. Checked December 2026.",
   choices: [
     {
+      name: "DaVinci Resolve",
+      href: "https://www.blackmagicdesign.com/products/davinciresolve",
+      fit: "for editing, color and sound in one free app; it isn’t open source",
+    },
+    {
       name: "Flowblade",
       href: "https://github.com/jliljebl/flowblade",
       fit: "for a full editor on Linux",

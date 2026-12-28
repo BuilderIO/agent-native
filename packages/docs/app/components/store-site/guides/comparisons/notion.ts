@@ -29,7 +29,7 @@ export const notion: GuideData = {
           "https://github.com/AppFlowy-IO/AppFlowy",
           "https://github.com/toeverything/AFFiNE/blob/v0.27.4/blocksuite/affine/data-view/src/property-presets/index.ts#L13-L22",
         ],
-        tested: [1],
+        tested: [0, 1],
       },
       {
         id: "boards",
@@ -40,7 +40,7 @@ export const notion: GuideData = {
           "https://github.com/AppFlowy-IO/AppFlowy",
           "https://github.com/toeverything/AFFiNE/blob/v0.27.4/blocksuite/affine/blocks/database/src/configs/slash-menu.ts#L80-L110",
         ],
-        tested: [1],
+        tested: [0, 1],
       },
       {
         id: "calendar",
@@ -52,7 +52,31 @@ export const notion: GuideData = {
           "https://github.com/toeverything/AFFiNE/releases/tag/v0.27.0",
         ],
         note: "AFFiNE’s calendar arrived in July 2026.",
-        tested: [1],
+        tested: [0, 1],
+      },
+      {
+        id: "search",
+        name: "Search every page",
+        values: ["verified", "verified", "verified"],
+        sources: [
+          "https://www.notion.com/help/search",
+          "https://github.com/AppFlowy-IO/AppFlowy",
+          "https://github.com/toeverything/AFFiNE",
+        ],
+        note: "All three found a page by its title and by a word that appeared only in its text.",
+        tested: [0, 1, 2],
+      },
+      {
+        id: "templates",
+        name: "Make your own templates",
+        values: ["verified", "partial", "verified"],
+        sources: [
+          "https://www.notion.com/help/database-templates",
+          "https://github.com/AppFlowy-IO/AppFlowy",
+          "https://github.com/toeverything/AFFiNE",
+        ],
+        note: "We made and used a template in a Notion table and one for a whole page in AFFiNE. AppFlowy has templates for table rows, but we found none for ordinary pages.",
+        tested: [0, 1, 2],
       },
       {
         id: "comments",
@@ -64,6 +88,7 @@ export const notion: GuideData = {
           "https://github.com/toeverything/AFFiNE/releases/tag/v0.23.0",
         ],
         note: "In AFFiNE, turn on sync first.",
+        tested: [0],
       },
       {
         id: "page-access",
@@ -86,6 +111,7 @@ export const notion: GuideData = {
           "https://affine.pro/pricing",
         ],
         note: "All three keep seven days in their free cloud plans.",
+        tested: [0],
       },
       {
         id: "publish",
@@ -97,6 +123,7 @@ export const notion: GuideData = {
           "https://github.com/toeverything/AFFiNE/blob/canary/packages/frontend/i18n/src/resources/en.json",
         ],
         note: "In AppFlowy’s cloud, publishing needs Pro. Its free server includes it. In AFFiNE, turn on sync first.",
+        tested: [0],
       },
       {
         id: "invite-free",
@@ -129,7 +156,8 @@ export const notion: GuideData = {
           "https://github.com/AppFlowy-IO/AppFlowy/releases/tag/0.14.5",
           "https://github.com/toeverything/AFFiNE/tree/canary/blocksuite/affine/data-view/src/property-presets",
         ],
-        note: "AppFlowy’s formulas arrived in September 2026.",
+        note: "In AppFlowy, changing the quantity from 4 to 6 updated the order total from 100 to 150, even after reopening the app.",
+        tested: [0],
       },
       {
         id: "timeline",
@@ -141,6 +169,7 @@ export const notion: GuideData = {
           "https://docs.affine.pro/core-concepts/elements-of-affine/blocks-with-databases",
         ],
         note: "In AppFlowy’s cloud, the timeline comes with Pro. It was switched off when we worked without an account.",
+        tested: [0],
       },
       {
         id: "whiteboard",
@@ -175,7 +204,7 @@ export const notion: GuideData = {
           "https://github.com/AppFlowy-IO/AppFlowy",
           "https://github.com/toeverything/AFFiNE/blob/v0.27.4/packages/frontend/core/src/components/page-list/operation-menu-items/export.tsx#L107-L113",
         ],
-        tested: [1],
+        tested: [0, 1],
       },
       {
         id: "export-pdf",
@@ -187,7 +216,7 @@ export const notion: GuideData = {
           "https://github.com/toeverything/AFFiNE/blob/v0.27.4/packages/frontend/core/src/components/page-list/operation-menu-items/export.tsx#L62-L76",
         ],
         note: "In AFFiNE you print the page to a PDF.",
-        tested: [1],
+        tested: [0, 1],
       },
       {
         id: "offline",
@@ -199,6 +228,18 @@ export const notion: GuideData = {
           "https://affine.pro/download",
         ],
         note: "Notion works offline in its desktop and phone apps, not in a browser. On the free plan you choose each page before you leave.",
+        tested: [0],
+      },
+      {
+        id: "sync",
+        name: "Keep your devices in sync",
+        values: ["verified", "verified", "verified"],
+        sources: [
+          "https://www.notion.com/help/notion-for-web",
+          "https://appflowy.com/",
+          "https://affine.pro/pricing",
+        ],
+        note: "This comes from each maker’s own pages. We didn’t test it with a second device. AFFiNE needs an account for this, and its free plan covers three devices.",
       },
       {
         id: "phone",
@@ -271,8 +312,8 @@ export const notion: GuideData = {
   feedback: [
     {
       name: "Notion",
-      love: "**Working together.** One person finds Notion’s collaboration tools “really powerful”.",
-      miss: "**An easier way around.** One person finds Notion clunky to move through once pages sit under other pages.",
+      love: "**Working together** in a shared workspace.",
+      miss: "**Easier navigation** through nested pages.",
       quotes: [
         {
           text: "The collaborative components feel really powerful.",
@@ -290,8 +331,8 @@ export const notion: GuideData = {
     },
     {
       name: "AppFlowy",
-      love: "**Plans and to-do lists.** In 2024, one person found AppFlowy easy to use and good for “making plans, todo lists” and organizing a project.",
-      miss: "**Updates that don’t break it.** In June 2026, one Linux user said AppFlowy “completely broke” after the latest update, and reinstalling didn’t help. Keep copies of anything important.",
+      love: "**Organizing projects** with plans and to-do lists.",
+      miss: "**Reliable updates.** Some people couldn't open the app after an update. Keep copies of anything important.",
       quotes: [
         {
           text: "Good for making plans, todo lists, orginize project and so on.",
@@ -344,5 +385,5 @@ export const notion: GuideData = {
   takeaway:
     "**Try AppFlowy for a personal project** with pages, boards and calendars on your own computer. Both AppFlowy and AFFiNE let you start without an account.\n\n**Switch to AFFiNE if you think in whiteboards as much as documents**, or want a small group to share without paying per person. Plan to start with new pages, because imported Notion pages lost headings and bullet lists.\n\n**Stay with Notion if other people depend on your workspace.** Shared databases, permissions and comments are what you’d miss first, and neither alternative brought our pages back to Notion intact.\n\nIf you work alone and are happy keeping your notes online, Notion’s free plan is still the simplest choice.",
   method:
-    "All 12 AppFlowy edits came back in Notion, but the Markdown had almost no blank lines and formatting marks such as ##, > and | appeared as text. In the offline AFFiNE check on Mac, all three pages containing databases lost them. Compatibility grades come from a separate check of opening published Markdown files: ten pages opened in AppFlowy kept their titles and text, and ten other articles opened in AFFiNE.\n\nAFFiNE’s Development grade fell from C to D after we excluded previews, mobile updates and version numbers without release notes.\n\nWe checked AFFiNE’s features, column types, apps and plans against its public code, guides, pricing and download pages. We made the AFFiNE board and page in the pictures ourselves, in version 0.27.4 on a Mac.\n\nFor AFFiNE’s file test, we made 22 pages and exported them from Notion as HTML. We opened them in AFFiNE 0.27.4, using its own Notion import, which it marks as experimental. Twenty-one of them, including all three with databases, ran on a Mac without an account and without internet. The first page ran on another Mac with internet, and we didn’t record whether AFFiNE was signed in there. On each page we changed a short phrase, exported the page as HTML and imported it back into Notion. All 22 pages kept our edit on the way back to Notion, though none looked right. The page with pictures went back as a ZIP file, and for the page with two subpages we brought back only the main page. AFFiNE and the browser we used for Notion ran with a stand-in keychain instead of the Mac’s own password store. A page passed if it looked right in AFFiNE and again in Notion, with our edit in place. Two different AI models judged pictures of every page, which we keep private. We didn’t test AFFiNE’s other import commands.\n\nFor AppFlowy’s file test, we used 12 of the same 22 pages, this time exported from Notion as Markdown. We settled on the 12 before the two judges saw any of AppFlowy’s pages. We opened them in AppFlowy 0.15.3. Eleven ran on a Mac without an account and with the app’s internet access blocked. The first ran on another Mac, which was online, and we didn’t record whether AppFlowy itself went online or was signed in. On each main page we changed a short phrase, exported the page as Markdown and imported it back into Notion. We gave Notion the ZIP file exactly as AppFlowy saved it. We didn’t try unpacking it and importing the Markdown file by itself. The browser we used for Notion ran with a stand-in keychain instead of the Mac’s own password store. One page has a database, which we brought in as CSV and judged only inside AppFlowy. Another has two subpages, and we judged only its main page. We imported those parts later than planned, so we didn’t hold it against AppFlowy that they appeared as separate pages. None of the 12 pages had pictures. The pass rule was the same as for AFFiNE. In both tests, a title that appeared twice or picked up extra text from the file’s name didn’t fail a page by itself. The judges were two different AI models. They looked at pictures of every page, which we keep private. AppFlowy’s count is out of 12 and AFFiNE’s is out of 22, and the two apps started from different file formats, so don’t compare the counts directly.\n\nFor AppFlowy’s features and pictures, we used version 0.15.3 on a Mac set to US Pacific time, without an account. We made our own Markdown and CSV files in Notion’s format for that check. In separate local workspaces in AppFlowy 0.16.0 on a Mac, we checked a formula and a two-way link between tables. The formula recalculated as we edited a quantity, but we couldn’t check it after restarting. We confirmed both links after restarting in the other workspace. For cloud workspace import and plan limits, we used AppFlowy’s guides, release notes and pricing page. We signed in to Notion to export pages and import them back. Most of the feature table draws on Notion’s help and pricing pages and accounts from people who use it. One row is different: we saw headings, lists, checkboxes and pictures on our own test pages in Notion. We left searching all pages out of the feature table, because we couldn’t check it in Notion. The Notion picture is its maker’s own. We give AFFiNE half credit for running on your own server, because that takes a separate edition you install yourself.\n\nEach report is one person describing their own use. Each app’s sources are listed with its reports. The reports show patterns, not what everyone thinks. The score counts praise as one and mixed feelings as half, so 100 would mean praise from everyone. An app only gets a grade once we have 3 reports about it, and lists of bug reports never count, because people go there when something breaks.\n\nThe exhibition in our pictures is a sample plan. The prints are real works by Katsushika Hokusai, from The Met’s Open Access collection.",
+    "All 12 AppFlowy edits came back in Notion, but the Markdown had almost no blank lines and formatting marks such as ##, > and | appeared as text. In the offline AFFiNE check on Mac, all three pages containing databases lost them. The Compatibility grade comes from the round trip back to Notion. A separate check of opening published Markdown files isn’t part of it: ten pages opened in AppFlowy kept their titles and text, and ten other articles opened in AFFiNE.\n\nWe checked AFFiNE’s features, column types, apps and plans against its public code, guides, pricing and download pages. We made the AFFiNE board and page in the pictures ourselves, in version 0.27.4 on a Mac.\n\nFor AFFiNE’s file test, we made 22 pages and exported them from Notion as HTML. We opened them in AFFiNE 0.27.4, using its own Notion import, which it marks as experimental. Twenty-one of them, including all three with databases, ran on a Mac without an account and without internet. The first page ran on another Mac with internet, and we didn’t record whether AFFiNE was signed in there. On each page we changed a short phrase, exported the page as HTML and imported it back into Notion. All 22 pages kept our edit on the way back to Notion, though none looked right. The page with pictures went back as a ZIP file, and for the page with two subpages we brought back only the main page. AFFiNE and the browser we used for Notion ran with a stand-in keychain instead of the Mac’s own password store. A page passed if it looked right in AFFiNE and again in Notion, with our edit in place. Two different AI models judged pictures of every page, which we keep private. We didn’t test AFFiNE’s other import commands.\n\nFor AppFlowy’s file test, we used 12 of the same 22 pages, this time exported from Notion as Markdown. We settled on the 12 before the two judges saw any of AppFlowy’s pages. We opened them in AppFlowy 0.15.3. Eleven ran on a Mac without an account and with the app’s internet access blocked. The first ran on another Mac, which was online, and we didn’t record whether AppFlowy itself went online or was signed in. On each main page we changed a short phrase, exported the page as Markdown and imported it back into Notion. We gave Notion the ZIP file exactly as AppFlowy saved it. We didn’t try unpacking it and importing the Markdown file by itself. The browser we used for Notion ran with a stand-in keychain instead of the Mac’s own password store. One page has a database, which we brought in as CSV and judged only inside AppFlowy. Another has two subpages, and we judged only its main page. We imported those parts later than planned, so we didn’t hold it against AppFlowy that they appeared as separate pages. None of the 12 pages had pictures. The pass rule was the same as for AFFiNE. In both tests, a title that appeared twice or picked up extra text from the file’s name didn’t fail a page by itself. The judges were two different AI models. They looked at pictures of every page, which we keep private. AppFlowy’s count is out of 12 and AFFiNE’s is out of 22, and the two apps started from different file formats, so don’t compare the counts directly.\n\nFor AppFlowy’s features and pictures, we used version 0.15.3 on a Mac set to US Pacific time, without an account. We made our own Markdown and CSV files in Notion’s format for that check. In separate local workspaces in AppFlowy 0.16.0 on a Mac, we checked a formula and a two-way link between tables. The formula recalculated after all three restarts. We lost one edit when the app exited unexpectedly. We confirmed both links after restarting in the other workspace. For cloud workspace import and plan limits, we used AppFlowy’s guides, release notes and pricing page. We signed in to Notion to export pages and import them back. Most of the feature table draws on Notion’s help and pricing pages and accounts from people who use it. One row is different: we saw headings, lists, checkboxes and pictures on our own test pages in Notion. We left searching all pages out of the feature table, because we couldn’t check it in Notion. The Notion picture is its maker’s own. We give AFFiNE half credit for running on your own server, because that takes a separate edition you install yourself.\n\nEach report is one person describing their own use. Each app’s sources are listed with its reports. The reports show patterns, not what everyone thinks. The score counts praise as one and mixed feelings as half, so 100 would mean praise from everyone. An app only gets a grade once we have 3 reports about it, and lists of bug reports never count, because people go there when something breaks.\n\nThe exhibition in our pictures is a sample plan. The prints are real works by Katsushika Hokusai, from The Met’s Open Access collection.",
 };

@@ -15,13 +15,11 @@ export const deckcraft: AppGuide = {
   id: "deckcraft",
   name: "DeckCraft",
   path: "/apps/reviews/deckcraft/",
-  quickTake:
-    "Rehearse on the presenting computer. The web edition of **DeckCraft** can’t use your installed fonts.",
   title: "DeckCraft review: Can it replace PowerPoint in 2027?",
   description:
     "DeckCraft is a free, open-source editor for talks you write yourself, with tabs, thumbnails and speaker notes where PowerPoint puts them. Video in a talk and complex animations need rehearsal, and the web edition can’t use fonts installed on your computer.",
   edition:
-    "DeckCraft 0.20.0 for Mac, tested in December 2026. Get installs the web edition.",
+    "Tested in December 2026. File and speed grades are for the web edition that Get installs.",
   choice: "A free, open-source Microsoft PowerPoint alternative",
   reason:
     "DeckCraft puts tabs and speaker notes where PowerPoint users expect them. **Rehearse with your own slides** because fonts and animations can change.",
@@ -41,7 +39,7 @@ export const deckcraft: AppGuide = {
   originalLead: "/store-preview/guides/powerpoint/cover-powerpoint.webp",
   verdict: {
     intro:
-      "Pasting an outline into **DeckCraft** on the web can strip links and bold text or replace a selected title.",
+      "**DeckCraft** puts slides and speaker notes where PowerPoint users expect them. Rehearse before presenting, especially if the deck uses custom fonts or animations.",
     good: [
       "**Everyday edits take little searching.** You can rewrite a heading on the slide and rearrange the talk in the slide sorter.",
       "**Your speaking notes are in reach.** They sit just below the slide as you write, so you can move a long explanation off the screen.",
@@ -221,7 +219,7 @@ export const deckcraft: AppGuide = {
       kind: "images",
       id: "copy-and-paste-in-deckcraft",
       heading: "How much of an existing deck can I reuse?",
-      body: "**Use Command-V in DeckCraft 0.21.0 on the web.** It pasted plain text without bold, italics, links or bullets. It replaced a selected title, and Undo restored it. In an empty text box, it put the text in a new box. Neither the ribbon’s Paste button nor right-click Paste did anything in our browser test.\n\n**In DeckCraft 0.21.0 for Mac, use Command-V or right-click Paste to keep bold and italics.** Both turned the link and bullet points into ordinary text. After a right-click paste, bold and italics survived closing and reopening the presentation. The Home tab’s Paste button removed all the formatting. Undo reversed the paste.",
+      body: "**The web version pastes plain text.** Command-V drops bold, links and bullets.\n\n**The Mac app keeps bold and italics** with Command-V or right-click Paste, but links and bullets become ordinary text.",
       images: [
         {
           label: "PowerPoint’s Home tab",
@@ -285,8 +283,8 @@ export const deckcraft: AppGuide = {
   reports: [
     {
       name: "DeckCraft",
-      love: "One user likes how DeckCraft runs on a weak laptop. Another appreciates being able to script it.",
-      miss: "One presenter reported that the audience could see their speaker notes. This GitHub issue isn’t included in the count above.",
+      love: "**Running on a modest laptop** and the option to script edits.",
+      miss: "**Private presenter notes.** A GitHub report describes notes appearing on the shared screen. It isn’t included in the count above.",
       quotes: [
         {
           text: "I have to do powerpoint presentations all the time on a weak laptop and I can say that Deckcraft runs much better than LibreOffice",

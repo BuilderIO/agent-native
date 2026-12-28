@@ -77,8 +77,8 @@
       "t": "**Ihr Smartphone lässt sich auch ohne Konto synchronisieren.** Installieren Sie Brave dort und verknüpfen Sie Ihre Geräte mit einem privaten Code. Laut Brave werden so Lesezeichen, Passwörter und offene Tabs synchronisiert."
     },
     "rev:brave:v.bad[0]": {
-      "h": "32f3f07b899d",
-      "t": "**Auf der Startseite sehen Sie möglicherweise weiterhin Werbung.** Eine Person sagt, das sei der Grund für ihren Wechsel gewesen. Die Krypto-Wallet und das Prämienprogramm bleiben deaktiviert, bis Sie sie einschalten."
+      "h": "3219ab53938d",
+      "t": "**Auf der Startseite siehst du möglicherweise trotzdem Werbung.** Krypto-Wallet und Belohnungsprogramm bleiben ausgeschaltet, solange du sie nicht aktivierst."
     },
     "rev:brave:v.bad[1]": {
       "h": "42646f2b0a0e",
@@ -93,24 +93,24 @@
       "t": "**Tab-Gruppen bieten nur begrenzte Möglichkeiten.** Sie können benannte Tab-Gruppen oben oder seitlich anzeigen. Wenn Sie für jedes Projekt einen eigenen Bereich möchten, sehen Sie sich Zen an."
     },
     "rev:brave:slides[0].alt": {
-      "h": "77c9ffa1c576",
-      "t": "Eine erfundene Notizseite für ein Picknick am Hafen in Brave. Die Seite scrollt an farbigen Karten vorbei nach unten, hält kurz an und scrollt dann wieder nach oben."
+      "h": "437b52a5484b",
+      "t": "Der Lofoten-Reiseführer auf Wikivoyage in Brave, mit einem Bergpanorama und einer Luftaufnahme von Reine."
     },
     "rev:brave:slides[0].clip.alt": {
-      "h": "77c9ffa1c576",
-      "t": "Eine erfundene Notizseite für ein Picknick am Hafen in Brave. Die Seite scrollt an farbigen Karten vorbei nach unten, hält kurz an und scrollt dann wieder nach oben."
+      "h": "d10c4ad11c9b",
+      "t": "Stöbern im Lofoten-Artikel in Brave, dann Wechsel in die geteilte Ansicht mit Hallstatt und Matera nebeneinander."
     },
     "rev:brave:perf": {
-      "h": "a56643c261a0",
-      "t": "**Zen zeichnete eine Seite mit Miniaturansichten viel schneller als Chrome oder Brave** und fertigte auch das lange Handbuch und die große Tabelle als Erster fertig. Chrome und Brave lagen bei allen drei Aufgaben eng beieinander."
+      "h": "80b89a621d60",
+      "t": "**Zen erledigte alle drei Aufgaben schneller als Chrome und Brave.** Der größte Abstand zeigte sich beim Zeichnen von Miniaturen."
     },
     "rev:brave:method[0][0]": {
       "h": "cf1ef947663f",
       "t": "Zuletzt aktualisiert im Dezember 2026. Wir haben Brave 1.101.67 und Google Chrome 159.0.8154.113 für Mac anhand der Dokumentation und Versionshinweise der Browser verglichen."
     },
     "rev:brave:method[1][0]": {
-      "h": "20276a40de93",
-      "t": "Den Lesezeichenimport haben wir mit erfundenen Chrome-Daten ausprobiert. Unsere Angaben zum Gerätesync und zur Werbeblockierung stammen von Brave. In Brave 1.101.68 haben wir auf einem Mac ein geschütztes Testvideo abgespielt, Netflix aber nicht ausprobiert."
+      "h": "cb38e180059d",
+      "t": "Wir haben versucht, Lesezeichen aus einem Chrome-Testprofil zu importieren, ohne das gesamte Profil zu übernehmen. Unsere Angaben zur Gerätesynchronisierung und zum Werbeblocker stammen von Brave. Ein geschütztes Testvideo haben wir in Brave 1.101.68 auf einem Mac abgespielt, nachdem wir Widevine aktiviert hatten."
     },
     "rev:brave:method[2][0]": {
       "h": "36e091155fba",
@@ -151,10 +151,6 @@
     "rev:brave:compat.table.takeaway": {
       "h": "710aa442d03f",
       "t": "Dein Google Account trägt deine Passwörter und Tabs nicht nach Brave."
-    },
-    "rev:brave:compat.table.caption": {
-      "h": "7490d038f7ea",
-      "t": "Wir haben nicht versucht, ein Chrome-Profil zu übertragen."
     },
     "rev:brave:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -225,8 +221,8 @@
       "t": "Auf der Brave-Startseite kann trotzdem Werbung erscheinen."
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[0].alt": {
-      "h": "8d8b2c6a7a82",
-      "t": "Brave mit geöffnetem Shields-Panel über einer lokalen Terminseite, mit Shields up, 5 blockierten Trackern, Anzeigen und mehr sowie den ausgeklappten erweiterten Optionen"
+      "h": "14a8395c5b4c",
+      "t": "Brave Shields über Webbs Cosmic Cliffs auf einer NASA-Seite mit vier blockierten Trackern, Anzeigen und weiteren Elementen."
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[0].detail": {
       "h": "106bd5433860",
@@ -281,8 +277,8 @@
       "t": "**Der Browser selbst kann weiterhin Werbung anzeigen.** Eine Person wechselte wegen Werbung auf der Startseite von Brave weg."
     },
     "rev:brave:story:can-i-turn-off-the-crypto-and-the-sponsored-ads.b[3].img[0].alt": {
-      "h": "be21f54dcef8",
-      "t": "Die Brave-Startseite mit schlichtem Hintergrund und Suchfeld. Darunter zeigen Statistiken 0 blockierte Tracker und Werbeanzeigen. Ein Rewards-Bereich bietet Prämien, die deaktiviert bleiben, bis Sie sie aktivieren"
+      "h": "74b79a55e9a6",
+      "t": "Die Neuer-Tab-Seite von Brave mit der Anzahl blockierter Tracker und Anzeigen."
     },
     "rev:brave:story:can-i-turn-off-the-crypto-and-the-sponsored-ads.b[3].img[0].detail": {
       "h": "d0b3b9edd263",
@@ -341,8 +337,8 @@
       "t": "Welche Werbung blockiert Brave?"
     },
     "rev:brave:qa[2][1]": {
-      "h": "0a1caf5a5191",
-      "t": "**Brave gibt an, dass Shields standardmäßig Werbung und Tracker von Drittanbietern blockiert.** Nicht jede Werbung verschwindet: Ein Nutzer wechselte wegen Werbung auf der Startseite von Brave zu einem anderen Browser."
+      "h": "456480404fcd",
+      "t": "**Laut Brave blockiert Shields standardmäßig Werbung und Tracker von Drittanbietern.** Auf der eigenen Startseite kann Brave dennoch Werbung anzeigen."
     },
     "rev:brave:qa[2][2]": {
       "h": "a9fd1524e655",
@@ -361,24 +357,24 @@
       "t": "Braves Vergleich mit Chrome"
     },
     "rev:brave:qa[4][0]": {
-      "h": "dd6cda23fa25",
-      "t": "Funktioniert Netflix?"
+      "h": "618233a7a903",
+      "t": "Wie spiele ich geschützte Videos in Brave ab?"
     },
     "rev:brave:qa[4][1]": {
-      "h": "b283f0e04a0c",
-      "t": "**Schalten Sie für geschützte Videos Widevine ein.** Danach lief ein geschütztes Testvideo in Brave 1.101.68 auf einem Mac. Netflix selbst haben wir nicht ausprobiert."
+      "h": "bc625e548246",
+      "t": "**Aktiviere Widevine.** Unser geschütztes Testvideo lief, sobald wir es eingeschaltet hatten."
     },
     "rev:brave:qa[4][2]": {
       "h": "49309385a3e5",
       "t": "So erklärt Brave die Installation von Widevine"
     },
     "rev:brave:rep:fb[0].love": {
-      "h": "9e6e50514c6f",
-      "t": "**Wie wenig man sich darum kümmern muss.**"
+      "h": "69dfeb2c7e5d",
+      "t": "**Werbeblocker ohne zusätzliche Einrichtung.**"
     },
     "rev:brave:rep:fb[0].miss": {
-      "h": "dae81dbae291",
-      "t": "**Weniger Werbung und Unterbrechungen.** Eine Person wechselte wegen der Werbung auf dem Startbildschirm. Eine andere stieg auf Firefox um, weil Chrome langsam geworden war."
+      "h": "7c8ec8246125",
+      "t": "**Weniger Werbung auf der Startseite** und bessere Leistung."
     },
     "rev:brave:rep:fb[0].q[0].text": {
       "h": "897ae0565cdf",
@@ -405,8 +401,8 @@
       "t": "Hacker News, 2025"
     },
     "rev:brave:rep:fb[1].love": {
-      "h": "0cb195343ca9",
-      "t": "**Viele schätzen, dass Websites einfach funktionieren.** Eine Person bleibt wegen der Passwortsynchronisierung dabei."
+      "h": "4fba28da2d4f",
+      "t": "**Websites, die problemlos funktionieren**, und Passwörter, die synchron bleiben."
     },
     "rev:brave:rep:fb[1].miss": {
       "h": "af47186501af",
@@ -477,8 +473,8 @@
       "t": "Chrome hat Gemini. Brave hat Leo."
     },
     "rev:brave:note:netflix-and-other-protected-video": {
-      "h": "ea14a55d0a8d",
-      "t": "Ein geschütztes Testvideo lief in Brave 1.101.68 auf einem Mac, nachdem wir Widevine eingeschaltet hatten. Netflix selbst haben wir nicht ausprobiert."
+      "h": "77c45ce60a7e",
+      "t": "Unser geschütztes Testvideo lief, nachdem wir Widevine aktiviert hatten."
     },
     "rev:brave:note:sync-between-computers": {
       "h": "65b6ed1294a4",
@@ -505,8 +501,8 @@
       "t": "Google Chrome mit fünf Tabs oben, drei davon in einer blauen Tabgruppe „Winter trip“, mit einem erfundenen Artikel aus dem Larkhollow Journal und dem Foto eines Leuchtturms an der Küste"
     },
     "orig:google-chrome:perf.summary": {
-      "h": "cbd5d6405dc1",
-      "t": "**Zen zeichnete eine Seite mit Miniaturansichten mehr als dreimal so schnell** wie Chrome und Brave. Auch das lange Handbuch und die große Tabelle waren damit zuerst fertig. Chrome und Brave lagen bei allen drei Aufgaben dicht beieinander, trotz ihrer unterschiedlichen Bewertungen."
+      "h": "a1947ce5c235",
+      "t": "**Firefox und Zen haben alle drei Aufgaben schneller abgeschlossen als Chrome und Brave**, und eine Seite mit Vorschaubildern deutlich schneller gezeichnet. Chrome und Brave lagen bei allen drei Aufgaben eng beieinander."
     },
     "orig:google-chrome:perf.scope": {
       "h": "57778abae4c2",
@@ -585,8 +581,8 @@
       "t": "Hacker News, 2025"
     },
     "rev:brave:story:can-i-put-my-tabs-down-the-side.clip.alt": {
-      "h": "abad0ef979fa",
-      "t": "Brave 1.101.68 mit horizontalen Tabs auf einer lokalen Harbor-Picknick-Notizseite, bei dem das Einschalten von Vertical Tabs die Tabs Studio schedule und Reading list in der Seitenleiste zeigt und das Ausschalten dann die horizontalen Tabs wiederherstellt"
+      "h": "77bc36bb29a1",
+      "t": "Vier Orte als vertikale Tabs in Brave geöffnet, jeweils einen Klick entfernt."
     },
     "rev:brave:story:can-i-bring-everything-from-chrome.b[3].img[0].alt": {
       "h": "1fe94c6ac4aa",
@@ -595,10 +591,6 @@
     "rev:brave:story:can-i-bring-everything-from-chrome.b[3].img[0].detail": {
       "h": "64759ebf5596",
       "t": "Importoptionen"
-    },
-    "rev:brave:quickTake": {
-      "h": "5553f135ff1f",
-      "t": "Wähle **Brave**, wenn dir ein eingebauter Werbeblocker wichtig ist. Bleib bei Chrome, wenn du deine Geräte über dein Google-Konto synchronisieren willst."
     }
   }
 }

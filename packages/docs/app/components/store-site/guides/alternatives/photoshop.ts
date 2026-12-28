@@ -8,7 +8,7 @@ export const photoshopAlternatives: AlternativesGuide = {
     "The poster, brush, cutout and mask examples use PhotoCraft for Mac. The version available here runs in a browser.",
   lead: "**A Photoshop file can look just right until you try to edit it.** Which free alternatives keep your work editable?",
   quickTake:
-    "Try **PhotoCraft** for a text change, **Compositor** for a quick Mac touch-up or **GIMP** for batch work. Keep **Photoshop** when the next editor needs live Smart Objects.",
+    "Try **PhotoCraft** for a text change.\nUse **Compositor** for a quick Mac touch-up.\nChoose **GIMP** for batch work.\nKeep **Photoshop** when the next editor needs live Smart Objects.",
   overview:
     "Photoshop still has an edge for plug-ins, actions and fine hair selections. Before switching, try replacing a logo or editing a headline in a PSD you’ve sent back.",
   original: {
@@ -108,7 +108,7 @@ export const photoshopAlternatives: AlternativesGuide = {
         good: [
           "**A teammate can carry on in Photoshop.** The new city name on the poster stayed editable in the PSD and kept its font, size and spacing.",
           "**Blend two photos without cutting either one out.** The Screen blend mode lets the lighthouse and coast show through the mountain photo until you switch back to Normal.",
-          "**You can refine a cutout later.** The mask stayed editable after saving and reopening the project.",
+          "**You can keep editing masks and Curves.** In the version you install here, we could still paint on the mask and move the point on the curve after reopening the PSD.",
         ],
         bad: [
           "**Large PSDs can exceed the web app’s memory limit.** PhotoCraft 0.24.6 opened our 604 MB file but refused a 708 MB file because its pixels needed more memory than the app allowed.",
@@ -116,14 +116,6 @@ export const photoshopAlternatives: AlternativesGuide = {
           "**Fast curves can look angular in the Mac app.** A small hard brush left corners in tight loops. A quick mouse stroke in the web edition looked smooth.",
           "**Expect to finish fine edges by hand.** PhotoCraft left much of the background around our owl’s feathers, where Photoshop made a clean cutout.",
         ],
-        clip: {
-          src: "/store-preview/guides/photocraft/photocraft-blend-clip.mp4?v=9bcfecc682",
-          poster:
-            "/store-preview/guides/photocraft/photocraft-blend-clip.webp?v=74cbb22b28",
-          width: 1280,
-          height: 800,
-          alt: "Matterhorn photo layered over the Heceta Head coast in PhotoCraft. Choosing Screen in the blend mode menu lets the coast and lighthouse show through, then the layer goes back to Normal.",
-        },
         quotes: [
           {
             kind: "good",
@@ -266,7 +258,7 @@ export const photoshopAlternatives: AlternativesGuide = {
           },
           {
             q: "Will Compositor open all my PSDs?",
-            a: "Compositor 2.1.1 rejected our 32-bit PSDs and flattened Smart Objects in both small samples that used them. Read the import warnings before working on a copy.\n\nThe code accepts 8-bit and 16-bit RGB or CMYK files but rejects grayscale. The README still lists only 8-bit RGB.",
+            a: "**No.** Compositor rejected our 32-bit PSDs and flattened Smart Objects in both samples that contained them. Check the import warnings and keep your original PSD.",
             sources: [
               [
                 "What Compositor imports",
@@ -284,7 +276,7 @@ export const photoshopAlternatives: AlternativesGuide = {
           },
           {
             q: "Can Compositor edit RAW photos?",
-            a: "Compositor documents RAW development, but we haven’t opened a RAW file. In Compositor 1.9.5 for Mac, we used the Camera Raw filter on a synthetic image. Setting Exposure to +1 brightened the exported pixels and −1 darkened them. At zero and after Undo, the pixels matched the original.",
+            a: "**Yes.** On a Mac, open the RAW file with Compositor, adjust the exposure in Develop and import it to keep editing. This worked with a Sony A7 III .ARW file.",
             sources: [
               [
                 "Opening RAW photos",

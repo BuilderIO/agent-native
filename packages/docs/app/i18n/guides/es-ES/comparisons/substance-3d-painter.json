@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:substance-3d-painter:lead": {
-      "h": "5639a026525f",
-      "t": "**Revisa el horneado antes de empezar a pintar.** Material Maker puede dejarte con un mapa en blanco sin aviso."
+      "h": "53962a297522",
+      "t": "**Pintar un modelo nuevo te da más libertad que retomar el proyecto de Substance de un compañero.**"
     },
     "alt:substance-3d-painter:quickTake": {
-      "h": "8965dcce6631",
-      "t": "**Substance 3D Painter** para proyectos SPP y trabajo en equipo. **TextureCraft** resulta familiar en props nuevos. **ArmorPaint** para pintar directo sin suscripción."
+      "h": "540b14bf80ce",
+      "t": "Quédate con **Substance 3D Painter** para proyectos SPP compartidos.\nPrueba **TextureCraft** para herramientas familiares en nuevos objetos.\nElige **ArmorPaint** para pintar directamente sin suscripción."
     },
     "alt:substance-3d-painter:overview": {
       "h": "c40d2ce5a2cf",
@@ -405,20 +405,20 @@
       "t": "Una máquina de pintura verde con botes de colores en Substance 3D Painter, con los materiales a la izquierda y las capas a la derecha"
     },
     "orig:substance-3d-painter:perf.summary": {
-      "h": "1ab58ca4dede",
-      "t": "**TextureCraft creó un proyecto y horneó sus mapas antes que Substance 3D Painter.** Painter exportó las texturas en aproximadamente la mitad de tiempo.\n\nLa nota de velocidad corresponde a la aplicación para Mac de TextureCraft, versión 0.7.4. Get abre la versión web, 0.7.3, que todavía no tiene nota de velocidad."
+      "h": "a4c8104e21fc",
+      "t": "**TextureCraft creó un proyecto y horneó sus mapas antes que Substance 3D Painter** en un Mac, donde Painter hornea en el procesador. Painter exportó las texturas mucho antes.\n\nLa B junto a Painter corresponde a la app de Mac de TextureCraft. Get instala la edición web, más lenta, que obtuvo una D frente a la app de Mac."
     },
     "orig:substance-3d-painter:perf.scope": {
-      "h": "9da785302ae0",
-      "t": "Tiempos medianos de tres tareas en un Mac con chip M4 · 27 de diciembre de 2026"
+      "h": "b03eaf939d88",
+      "t": "Tiempos medianos de tres tareas en un Mac con chip M4 · 28 de diciembre de 2026"
     },
     "orig:substance-3d-painter:perf.method": {
-      "h": "800792e1d407",
-      "t": "El 27 de diciembre de 2026 ejecutamos las apps para Mac Substance 3D Painter 12.2.1 y TextureCraft 0.7.4 en un Mac mini con chip Apple M4, 16 GB de memoria y macOS 26.6.2. Creamos una esfera de prueba con tres conjuntos de texturas. El modelo de baja resolución tiene 12,288 caras y el de alta, 589,824. Las tareas fueron crear un proyecto a 4,096 píxeles a partir del modelo de baja resolución, hornear los mapas de normales, oclusión ambiental y curvatura de los tres conjuntos a 4,096 píxeles sin suavizado y exportar 18 archivos PNG a 4,096 píxeles y 8 bits. Cerramos y volvimos a abrir cada app antes de cada tarea. Cada reloj empieza con la pulsación que inicia la tarea y se detiene con el último cambio en pantalla o, en la exportación, cuando se ha escrito el último archivo y la app muestra que ha terminado, lo que ocurra más tarde. Alternamos qué app empezaba y usamos el tiempo intermedio de cada tarea. El horneado tuvo tres rondas. Las otras dos tareas tuvieron cinco, porque los tiempos de Painter variaron más del 15 %. Cada app tiene una décima de segundo por tarea sin penalización."
+      "h": "f2f22cce58d1",
+      "t": "El 28 de diciembre de 2026 ejecutamos las apps para Mac Substance 3D Painter 12.2.1 y TextureCraft 0.7.4 en un Mac mini con chip Apple M4, 16 GB de memoria y macOS 26.6.2. Nuestra esfera de prueba tiene un modelo de poco detalle con 12.288 caras y otro de mucho detalle con 589.824. Las tareas fueron crear un proyecto a 4.096 píxeles con tres conjuntos de texturas a partir del modelo de poco detalle, hornear los mapas de normales, oclusión ambiental y curvatura de la esfera como un solo conjunto de texturas a 4.096 píxeles sin suavizado, y exportar 18 archivos PNG a 4.096 píxeles y 8 bits. El horneado usó 64 rayos de oclusión ambiental. Cerramos y volvimos a abrir cada app antes de cada pasada, con solo esa app abierta. Cada reloj empieza en la pulsación que inicia la tarea y se detiene en el último cambio en pantalla. El horneado termina cuando los tres mapas están listos y visibles, y la exportación cuando se escribe el último archivo o cambia la pantalla por última vez, lo que ocurra más tarde. Una excepción: alrededor de un segundo después de terminar una exportación, Painter vuelve a dibujar su ventana una vez, y no lo contamos. Con ello, la exportación de Painter tardaría 2,64 segundos en lugar de 1,64. Las apps se turnaron para empezar y tomamos el tiempo intermedio de tres rondas. Cada app tiene una décima de segundo por tarea sin penalización."
     },
     "orig:substance-3d-painter:perf.limits": {
-      "h": "11dacb1b5d72",
-      "t": "Painter horneó con el procesador, porque en este Mac no ofrece horneado con el chip gráfico. TextureCraft horneó con el chip gráfico. El primer proyecto de TextureCraft tardó unos 3 segundos, mientras preparaba una sola vez sus sombreadores gráficos. Los tiempos de aquí son de proyectos posteriores, y no medimos el primer uso de Painter. Los 18 archivos de TextureCraft pesaban en total un 26 % más, porque también rellena las partes vacías de algunos mapas. ArmorPaint y Material Maker se midieron en Linux; Painter y TextureCraft, en un Mac."
+      "h": "c592e2651e7b",
+      "t": "Painter horneó con el procesador, porque en este Mac no ofrece horneado con el chip gráfico. TextureCraft horneó con el chip gráfico. Los 18 archivos de TextureCraft pesaban en total un 26 % más, porque también rellena las partes vacías de algunos mapas. ArmorPaint y Material Maker se midieron en Linux; Painter y TextureCraft, en un Mac."
     },
     "orig:substance-3d-painter:perf.evidence": {
       "h": "807d499e54d6",
@@ -517,16 +517,16 @@
       "t": "TextureCraft muestra el ajuste OpenColorIO pero no te deja usarlo. ArmorPaint puede aplicar una tabla de búsqueda .cube a la vista previa, pero no puede cargar la configuración OpenColorIO de un estudio. No se encontraron ajustes OpenColorIO en Material Maker en Mac."
     },
     "cmp:substance-3d-painter:fb[1].miss": {
-      "h": "22d8b4dc0e3a",
-      "t": "**Algunos problemas de las primeras versiones.** A un usuario le costó encontrar controles clave del pincel, y otro sufrió cierres al iniciar en Windows antes de que una actualización posterior eliminara una comprobación de memoria que se consideraba la posible causa."
+      "h": "acc904ec3e7f",
+      "t": "**Controles de pincel más evidentes.** Versiones anteriores de Windows también recibieron quejas por cierres inesperados al iniciar."
     },
     "cmp:substance-3d-painter:trial.summary": {
-      "h": "1ab58ca4dede",
-      "t": "**TextureCraft creó un proyecto y horneó sus mapas antes que Substance 3D Painter.** Painter exportó las texturas en aproximadamente la mitad de tiempo.\n\nLa nota de velocidad corresponde a la aplicación para Mac de TextureCraft, versión 0.7.4. Get abre la versión web, 0.7.3, que todavía no tiene nota de velocidad."
+      "h": "a4c8104e21fc",
+      "t": "**TextureCraft creó un proyecto y horneó sus mapas antes que Substance 3D Painter** en un Mac, donde Painter hornea en el procesador. Painter exportó las texturas mucho antes.\n\nLa B junto a Painter corresponde a la app de Mac de TextureCraft. Get instala la edición web, más lenta, que obtuvo una D frente a la app de Mac."
     },
     "cmp:substance-3d-painter:trial.method": {
-      "h": "9305d5f3d94f",
-      "t": "El 27 de diciembre de 2026 ejecutamos las apps para Mac Substance 3D Painter 12.2.1 y TextureCraft 0.7.4 en un Mac mini con chip Apple M4, 16 GB de memoria y macOS 26.6.2. Creamos una esfera de prueba con tres conjuntos de texturas. El modelo de baja resolución tiene 12,288 caras y el de alta, 589,824. Las tareas fueron crear un proyecto a 4,096 píxeles a partir del modelo de baja resolución, hornear los mapas de normales, oclusión ambiental y curvatura de los tres conjuntos a 4,096 píxeles sin suavizado y exportar 18 archivos PNG a 4,096 píxeles y 8 bits. Cerramos y volvimos a abrir cada app antes de cada tarea. Cada reloj empieza con la pulsación que inicia la tarea y se detiene con el último cambio en pantalla o, en la exportación, cuando se ha escrito el último archivo y la app muestra que ha terminado, lo que ocurra más tarde. Alternamos qué app empezaba y usamos el tiempo intermedio de cada tarea. El horneado tuvo tres rondas. Las otras dos tareas tuvieron cinco, porque los tiempos de Painter variaron más del 15 %. Cada app tiene una décima de segundo por tarea sin penalización. Painter horneó con el procesador, porque en este Mac no ofrece horneado con el chip gráfico. TextureCraft horneó con el chip gráfico. El primer proyecto de TextureCraft tardó unos 3 segundos, mientras preparaba una sola vez sus sombreadores gráficos. Los tiempos de aquí son de proyectos posteriores, y no medimos el primer uso de Painter. Los 18 archivos de TextureCraft pesaban en total un 26 % más, porque también rellena las partes vacías de algunos mapas. ArmorPaint y Material Maker se midieron en Linux; Painter y TextureCraft, en un Mac."
+      "h": "4447209bf69a",
+      "t": "El 28 de diciembre de 2026 ejecutamos las apps para Mac Substance 3D Painter 12.2.1 y TextureCraft 0.7.4 en un Mac mini con chip Apple M4, 16 GB de memoria y macOS 26.6.2. Nuestra esfera de prueba tiene un modelo de poco detalle con 12.288 caras y otro de mucho detalle con 589.824. Las tareas fueron crear un proyecto a 4.096 píxeles con tres conjuntos de texturas a partir del modelo de poco detalle, hornear los mapas de normales, oclusión ambiental y curvatura de la esfera como un solo conjunto de texturas a 4.096 píxeles sin suavizado, y exportar 18 archivos PNG a 4.096 píxeles y 8 bits. El horneado usó 64 rayos de oclusión ambiental. Cerramos y volvimos a abrir cada app antes de cada pasada, con solo esa app abierta. Cada reloj empieza en la pulsación que inicia la tarea y se detiene en el último cambio en pantalla. El horneado termina cuando los tres mapas están listos y visibles, y la exportación cuando se escribe el último archivo o cambia la pantalla por última vez, lo que ocurra más tarde. Una excepción: alrededor de un segundo después de terminar una exportación, Painter vuelve a dibujar su ventana una vez, y no lo contamos. Con ello, la exportación de Painter tardaría 2,64 segundos en lugar de 1,64. Las apps se turnaron para empezar y tomamos el tiempo intermedio de tres rondas. Cada app tiene una décima de segundo por tarea sin penalización. Painter horneó con el procesador, porque en este Mac no ofrece horneado con el chip gráfico. TextureCraft horneó con el chip gráfico. Los 18 archivos de TextureCraft pesaban en total un 26 % más, porque también rellena las partes vacías de algunos mapas. ArmorPaint y Material Maker se midieron en Linux; Painter y TextureCraft, en un Mac."
     },
     "cmp:substance-3d-painter:qa[0][0]": {
       "h": "638ce21fabf7",
@@ -693,8 +693,20 @@
       "t": "Substance 3D Painter y TextureCraft en un Mac"
     },
     "cmp:substance-3d-painter:trial.scope": {
-      "h": "9da785302ae0",
-      "t": "Tiempos medianos de tres tareas en un Mac con chip M4 · 27 de diciembre de 2026"
+      "h": "b03eaf939d88",
+      "t": "Tiempos medianos de tres tareas en un Mac con chip M4 · 28 de diciembre de 2026"
+    },
+    "cmp:substance-3d-painter:add[1].scope": {
+      "h": "5dd67cccd9f9",
+      "t": "Tres rondas en un Mac · 28 de diciembre de 2026"
+    },
+    "cmp:substance-3d-painter:add[1].summary": {
+      "h": "30c861037af8",
+      "t": "**La app de Mac horneó los mapas mucho antes que TextureCraft en un navegador.** También importó el modelo y exportó las imágenes más rápido. Painter no participó en esta comparativa."
+    },
+    "cmp:substance-3d-painter:add[1].method": {
+      "h": "4a25b8de0039",
+      "t": "Get instala TextureCraft 0.7.3 para la web. La comparamos con la app de Mac 0.7.4 del desarrollador en tres rondas alternas en un Mac con chip M4 y 16 GB de memoria. Chrome usó el chip gráfico. El tiempo intermedio de horneado fue de unos 11 minutos en la web y 23 segundos en la app. Exportar 18 imágenes tardó unos 26 segundos y 3.5 segundos respectivamente, e importar tardó 5.3 y 0.5 segundos. La página web se congeló durante el horneado, así que usamos un cronómetro hasta que apareció Bake finished. El tiempo en Mac incluye volver al modo de pintura. Los tiempos de exportación en la web son aproximados. Usamos la finalización visible antes de un redibujado tardío. El grabador marcó una ejecución porque el botón cambió de color antes del clic."
     }
   }
 }

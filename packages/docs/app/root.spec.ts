@@ -10,8 +10,10 @@ describe("docs root ErrorBoundary", () => {
   );
 
   it("imports stale-chunk recovery", () => {
-    expect(source).toContain(
-      'import { recoverFromStaleChunkError } from "@agent-native/core/client/route-chunk-recovery";',
+    // oracle-change: the import now also brings in the navigation recorder, so
+    // match the recovery function among the names instead of the exact line.
+    expect(source).toMatch(
+      /import \{[^}]*\brecoverFromStaleChunkError\b[^}]*\} from "@agent-native\/core\/client\/route-chunk-recovery";/,
     );
   });
 

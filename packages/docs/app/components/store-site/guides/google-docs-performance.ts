@@ -1,7 +1,7 @@
 import type { Trial } from "../store-fieldwork";
 
 const summary =
-  "**WordCraft and LibreOffice Writer replaced a word 3,599 times, undid it and saved a Word file sooner than Google Docs on a Mac.** LibreOffice Writer was quickest at replacing and saving, and WordCraft at undoing. We also planned to time pasting, but in WordCraft 0.21.0 on the web, pasting with Command-V left the page blank in both of our tries.";
+  "**WordCraft and LibreOffice Writer replaced a word throughout a long document, undid it and saved a Word file sooner than Google Docs on a Mac.** LibreOffice Writer was quickest at replacing and saving, and WordCraft at undoing. We left out pasting because the text didn’t appear in the WordCraft web edition its makers publish. In the version Get installs, plain and formatted text pasted with Command-V as they should.";
 
 export const googleDocsTrial: Trial = {
   fullGroup: true,
@@ -92,7 +92,7 @@ export const googleDocsDesktopTrial: Trial = {
   metric: "Replacing, undoing and saving in Google Docs and three desktop apps",
   scope: "Median of three rounds per job · Mac · December 27, 2026",
   summary: // i18n-ignore: Translated under cmp:google-docs:add[0].summary.
-    "**LibreOffice Writer replaced a word 3,599 times in under a fifth of a second.** GenOffice Docs took about 3 seconds, ONLYOFFICE 12 and Google Docs 14. Undo took 2 to 3 seconds in the three desktop apps and about 7 in Google Docs.",
+    "**LibreOffice Writer replaced a word throughout a long document far sooner than GenOffice Docs, ONLYOFFICE and Google Docs.** All three desktop apps also undid it sooner than Google Docs.",
   method:
     "On December 27, 2026, we timed Google Docs in Chrome, LibreOffice Writer 26.8.4.1, ONLYOFFICE 10.0.0 and GenOffice Docs 0.14.1121 on one Mac with an M4 chip and 16 GB of memory. All four opened the same Word file, with 3,600 short paragraphs and about 116,000 words. Google Docs worked online. We replaced “glacier” with “icefield”, undid it and saved a Word file of the replaced text. Replacing started with the click on Replace All and undo with the keyboard shortcut. Both ended at the last large change on screen, followed by ten quiet seconds that aren’t in the time. Saving started with the click and ended when the whole file was on disk. We checked the words in all 24 saved files. The apps went in that order in rounds 1 and 3, and in reverse in round 2. Each job uses the middle time.",
   source:

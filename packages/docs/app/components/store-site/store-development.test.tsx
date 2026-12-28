@@ -1,18 +1,19 @@
 // @vitest-environment jsdom
-import { cleanup, render } from "@testing-library/react";
-import { afterEach, expect, it } from "vitest";
+import { cleanup, fireEvent, render } from "@testing-library/react";
+import { afterEach, expect, it, onTestFinished } from "vitest";
 
-import projects from "../../../scripts/store-evidence/activity/repos.json";
+import scores from "../../../scripts/store-evidence/activity/scores.json";
 import {
-  activityPeriod,
+  activitySummary,
   development,
   developmentMarkdown,
-  months,
-  newSince,
-  releaseScore,
-  releaseSummary,
+  similarScores,
+  takeaway,
+  takeawayText,
+  type ActivityRecord,
 } from "./store-development";
 import { Development } from "./store-development-chart";
+import { letterGrade } from "./store-grade";
 
 afterEach(cleanup);
 
@@ -22,370 +23,332 @@ function required(name: string) {
   return item;
 }
 
-// oracle-change: Development grades now count months with a public release instead of weeks with commits.
-// oracle-change: Unknown months may not change the letter. Short records still need proof of updates.
-it("grades fully checked months, and short records only with proof of updates", () => {
-  expect(releaseScore({ counted: 12, released: 9 })).toBe(75);
-  expect(releaseScore({ counted: 5, released: 5 })).toBeNull();
-  const short = { first: "2026-08-02", counted: 3, released: 3 };
-  const updates = ["2026-08-04", "2026-08-18"];
-  expect(releaseScore({ ...short, updates })).toBe(100);
-  expect(releaseScore({ ...short, released: 1, updates })).toBeCloseTo(33.3, 1);
-  expect(
-    releaseScore({ ...short, released: 2, unknown: 1, updates }),
-  ).toBeNull();
-  // One update, two updates 13 days apart, or the first release itself prove too little.
-  expect(releaseScore({ ...short, updates: ["2026-08-04"] })).toBeNull();
-  expect(
-    releaseScore({ ...short, updates: ["2026-08-04", "2026-08-17"] }),
-  ).toBeNull();
-  expect(
-    releaseScore({ ...short, updates: ["2026-08-02", "2026-08-18"] }),
-  ).toBeNull();
-  // No full month, no division by zero.
-  expect(
-    releaseScore({ ...short, counted: 0, released: 0, updates }),
-  ).toBeNull();
-  expect(releaseScore({ counted: 6, released: 6 })).toBe(100);
-  expect(releaseScore({ counted: 12, released: 0 })).toBe(0);
-  expect(releaseScore({ counted: 0, released: 0 })).toBeNull();
-  // oracle-change: Both ends of the possible range earn A.
-  expect(releaseScore({ counted: 12, released: 11, unknown: 1 })).toBeCloseTo(
-    91.67,
-    2,
-  );
-  expect(releaseScore({ counted: 12, released: 7, unknown: 1 })).toBeCloseTo(
-    58.33,
-    2,
-  );
-  expect(releaseScore({ counted: 12, released: 10, unknown: 2 })).toBeNull();
-  expect(releaseScore({ counted: 12, released: 9, unknown: 3 })).toBeNull();
-});
+const records = Object.entries(scores as Record<string, ActivityRecord>);
+const sum = (values: number[]) => values.reduce((a, b) => a + b, 0);
 
-it("shows the verified minimum when missing months could change the letter", () => {
-  expect(required("Miro").score).toBeCloseTo(91.67, 2);
-  expect(releaseSummary(required("Miro"))).toContain(
-    "At least 11 of the last 12 months",
-  );
-  // oracle-change: Manus now has eleven confirmed months and one unknown, like Miro.
-  expect(required("Manus").score).toBeCloseTo(91.67, 2);
-  // oracle-change: Graphviz Online shipped share and presentation changes in December and March.
-  expect(required("Graphviz Online").score).toBeCloseTo((100 * 2) / 12, 2);
-  expect(required("Gemini").score).toBe(100);
-  // oracle-change: The editor deployed to GitHub Pages in January through November.
-  expect(required("Mermaid Live Editor").score).toBeCloseTo((100 * 11) / 12, 2);
-  // oracle-change: Production deployments confirm the three previously unknown Studio months.
-  expect(required("openDAW").score).toBe(100);
-});
-
-it("uses a dated update for supported commercial products without changing the month counts", () => {
-  for (const name of [
-    "Google Photos",
-    "Lucidchart",
-    "Granola",
-    "Wispr Flow",
-    "Pixelmator Pro",
-    "TinyPNG",
-    "Apple Notes",
-    "Finder",
-    "tldraw",
-    "Midjourney",
-    "AutoCAD",
-    "Skydive",
-    "Ableton Live",
-    "Final Cut Pro",
-    "Notion",
-    "Pitch",
-    "Typora",
-    "dbdiagram.io",
-    "OmniGraffle",
-    "Loom",
-    "SOLIDWORKS",
-    "Sibelius",
-    "Google Docs",
-    "Google Sheets",
-    "Gmail",
-    "Google Slides",
-    "Google Calendar",
-    "Adobe After Effects",
-    "Adobe Audition",
-    "Premiere Pro",
-    "Adobe Illustrator",
-    "Adobe InDesign",
-    "Adobe Lightroom",
-    "Substance 3D Designer",
-  ]) {
-    const item = required(name);
-    expect(item.score).toBe(100);
-    expect(item.status).toBeUndefined();
-    expect(item.releases?.source).toMatch(/^https:/);
-    expect(releaseSummary(item)).toContain(
-      name === "Skydive"
-        ? "a mode of ChatGPT for Mac"
-        : "Established commercial product, still updated regularly.",
+// oracle-change: Development grades now come from the amount and steadiness of real work, not release months.
+it("can rebuild every open source score from its weekly points", () => {
+  for (const [name, { kind, weekPoints = [], weeks, score }] of records) {
+    if (kind !== "open") continue;
+    expect(weeks).toHaveLength(weekPoints.length);
+    const n = weekPoints.length;
+    const average = sum(weekPoints.map((p) => Math.min(20, p))) / n;
+    const steady = sum(
+      weekPoints.map((p) => (p >= 1 ? 1 : p === 0.5 ? 0.5 : 0)),
     );
+    const rebuilt =
+      60 * Math.min(1, Math.log1p(average) / Math.log(7)) + (40 * steady) / n;
+    expect({ name, close: Math.abs(rebuilt - score) < 0.06 }).toEqual({
+      name,
+      close: true,
+    });
   }
-  expect(required("Sibelius").releases).toMatchObject({
-    released: 8,
-    unknown: 4,
-  });
-  const record = {
-    counted: 12,
-    released: 4,
-    source: "https://example.org",
-    commercialRelease: "2026-09-27",
-  };
-  expect(releaseScore(record)).toBe(100);
-  // oracle-change: An established product with continued support can have an annual release.
-  expect(releaseScore({ ...record, commercialRelease: "2026-03-25" })).toBe(
-    100,
-  );
-  expect(releaseSummary(required("AutoCAD"))).toContain("March 25, 2026");
-  expect(releaseSummary(required("TinyPNG"))).toContain("WordPress plugin");
-  expect(releaseSummary(required("Finder"))).toContain("part of macOS");
-  expect(required("Midjourney").releases?.unknown).toBe(9);
-  expect(releaseScore({ ...record, discontinued: true })).toBeCloseTo(33.33, 2);
-  expect(releaseScore({ ...record, source: "" })).toBeCloseTo(33.33, 2);
+});
+
+it("never gives an F to a count that isn’t finished", () => {
+  for (const [name, record] of records) {
+    expect({
+      name,
+      finished: ["complete", "ended"].includes(record.status),
+      scored: record.score >= 0,
+    }).toEqual({ name, finished: true, scored: true });
+  }
+  // oracle-change: SolidCraft now has its own count, so only AutoCAD keeps an earlier grade.
+  for (const name of ["AutoCAD"]) {
+    expect(letterGrade(required(name).score ?? 0)).toBe("A");
+    expect(activitySummary(required(name))).toContain("earlier grade");
+  }
 });
 
 it("grades originals and alternatives by the same rule, under either name", () => {
   expect(required("Adobe Photoshop")).toEqual(required("Photoshop"));
-  // oracle-change: Adobe dates its December 2025 and March 2026 releases, so only September has none and Photoshop has a grade.
-  expect(required("Photoshop").score).toBeCloseTo(91.7, 1);
-  // oracle-change: The dated stable Mac versions cover all twelve months.
-  for (const name of [
-    "Adobe Acrobat",
-    "Microsoft Excel",
-    "Microsoft Word",
-    "Microsoft PowerPoint",
-    "Microsoft OneNote",
-    "Microsoft Outlook",
-  ])
-    expect(required(name).score).toBe(100);
-  expect(required("Adobe InDesign").releases?.released).toBe(10);
-  expect(required("Adobe Illustrator").releases?.released).toBe(9);
-  // oracle-change: Only dated app releases count, and one rule applies to every maker.
-  expect(required("SVG-Edit").score).toBe(0);
-  // oracle-change: Eleven public deployments and November’s 1.9.0 release cover the whole year.
-  expect(required("drawDB").score).toBe(100);
-  // oracle-change: Homebrew dates Helio 3.17 and 3.18, and nothing came out in between.
-  expect(required("Helio").score).toBeCloseTo(16.7, 1);
-  // oracle-change: Dated stable versions cover CapCut in all twelve months.
-  expect(required("CapCut").score).toBe(100);
-  // oracle-change: Sibelius has a verified commercial update in November.
-  expect(required("Sibelius").releases?.commercialRelease).toBe("2026-11-19");
-  // oracle-change: Arc shipped in all twelve months before it shut down.
-  expect(required("Arc").score).toBe(100);
-  // oracle-change: Cursor also has dated stable versions in all twelve months.
-  expect(required("Cursor").score).toBe(100);
-  // oracle-change: Successful production deployments show changes to the editor in all twelve months.
-  expect(required("Excalidraw").score).toBe(100);
-  expect(releaseSummary(required("Excalidraw"))).toBe(
-    "a public release in each of the last 12 months",
-  );
-  // oracle-change: A newer app with proof of updates has a grade, and its summary says how short the record is.
-  expect(releaseSummary(required("GridCraft"))).toBe(
-    "public releases in 1 of 1 full month, November 2026",
-  );
-  expect(releaseSummary(required("MaterialCraft"))).toBe("New");
-  expect(releaseSummary(required("OpenPencil"))).toBe(
-    "public releases in 7 of its 9 full months, March to November 2026",
-  );
-  // oracle-change: Three full months with proof of updates earn a grade now.
-  expect(releaseSummary(required("GenOffice Sheets"))).toBe(
-    "public releases in 3 of 3 full months, September to November 2026",
-  );
-  expect(releaseSummary(required("LibreOffice Calc"))).toBe(
-    "public releases in 11 of the last 12 months",
-  );
-  expect(releaseSummary(required("Photoshop"))).toBe(
-    "public releases in 11 of the last 12 months. Adobe calls 27.11 its September release, but it came out on October 5.",
-  );
-  // oracle-change: Notion’s December update qualifies without changing the historical count.
-  expect(required("Notion").releases?.released).toBe(10);
+  expect(required("Syncthing").score).toBe(54.8);
+  expect(required("Shotcut").score).toBe(89.8);
 });
 
-it("says when an app with a short record came out", () => {
-  // oracle-change: The line gives the full date and says how short the record is.
-  expect(newSince(required("GridCraft"))).toBe(
-    "First released on October 8, 2026. It had a public update in its only full month so far.",
+it("shows pull requests only when they cover this app alone", () => {
+  expect(activitySummary(required("Syncthing"))).toMatch(
+    /^Changes counted: [\d,]+\. Weeks with at least one: \d+ out of 26\. Pull requests merged in the same weeks: [\d,]+\. Opened: [\d,]+\.$/,
   );
-  expect(newSince(required("Compositor"))).toBe(
-    "First released on September 16, 2026. It had public updates in both of its full months so far.",
+  expect(activitySummary(required("LibreOffice Calc"))).not.toContain(
+    "Pull requests",
   );
-  expect(newSince(required("GenOffice Sheets"))).toBe(
-    "First released on August 2, 2026. It had public updates in all 3 of its full months so far.",
-  );
-  expect(newSince(required("MaterialCraft"))).toBe(
-    "First released on November 3, 2026. It has no full month on record yet.",
-  );
-  expect(newSince(required("Open Slide"))).toBeUndefined();
-  expect(newSince(required("Univer Sheets"))).toBeUndefined();
-  expect(newSince(required("Adobe Illustrator"))).toBeUndefined();
 });
 
-it("has six months of activity for every listed repository", () => {
-  expect(months).toHaveLength(6);
-  for (const { name } of projects)
-    for (const count of required(name).changes?.commits ?? [])
-      expect(Number.isSafeInteger(count) && count >= 0).toBe(true);
+it("says a newer app is counted from its start and draws a bar for each week", () => {
+  expect(activitySummary(required("GridCraft"))).toContain(
+    "This app is newer than 26 weeks",
+  );
+  const view = render(<Development names={["GridCraft", "Syncthing"]} />);
+  // oracle-change: Each bar can be pointed at or focused, so the chart is a list of buttons.
+  const [gridcraft, syncthing] = view
+    .getAllByRole("list", { name: /Counted changes per week/ })
+    .map((chart) => chart.querySelectorAll("button").length);
+  expect(gridcraft).toBe(11);
+  expect(syncthing).toBe(26);
+  // oracle-change: Each chart has its own scale and names its tallest bar.
+  expect(view.getAllByText(/^Tallest bar: [\d,]+ a week$/)).toHaveLength(2);
 });
 
-it("starts each chart in the month the project began and keeps later zeros", () => {
-  const labels = (name: string) => required(name).changes?.labels;
-  expect(labels("GridCraft")).toEqual(["Oct", "Nov"]);
-  // Its repository dates from 2018, so a quiet month counts.
-  expect(required("Lapce").changes?.commits).toEqual([0, 0, 0, 17, 0, 7]);
-  // Its repository was made on the last day of July, before it had any code.
-  expect(labels("GenOffice Sheets")?.[0]).toBe("Aug");
-  const { changes } = required("MaterialCraft");
-  expect(changes?.period).toBe("November 2026");
-  const view = render(<Development names={["MaterialCraft"]} />);
-  // oracle-change: One month is no line, so its number is written out instead.
-  expect(view.queryByRole("img")).toBeNull();
-  expect(view.getByText(/changes in November 2026/).textContent).toBe(
-    changes?.commits[0]?.toLocaleString("en-US") + " changes in November 2026",
-  );
-  expect(view.queryByText(/per month|same scale/)).toBeNull();
-  view.rerender(<Development names={["MaterialCraft", "GridCraft"]} />);
-  expect(view.getAllByRole("img")).toHaveLength(1);
-  expect(view.getByText("Monthly changes to public code.")).toBeTruthy();
-  view.rerender(
-    <Development names={["MaterialCraft", "GridCraft", "Univer Sheets"]} />,
-  );
-  expect(view.getByText(/All line charts use the same scale/)).toBeTruthy();
+it("doesn’t call an app new when only its record ends early", () => {
+  const summary = activitySummary(required("PostHog"));
+  expect(summary).toContain("out of 23.");
+  expect(summary).not.toContain("newer than 26 weeks");
 });
 
-it("names only the months a lone project has, and the shared months for several", () => {
-  const lone = "October to November 2026";
-  const names = ["Microsoft Excel", "GridCraft"];
-  const view = render(<Development names={names} />);
+it("counts what a closed source maker announced", () => {
+  expect(activitySummary(required("Ableton Live"))).toBe(
+    "Improvements announced from December 2025 to November 2026: 5. Months with one: 2. Months with only fixes: 8.",
+  );
+  const view = render(<Development names={["Ableton Live"]} />);
+  // oracle-change: Closed source apps show what they announced, month by month.
   expect(
-    view.getByText(`Changes to its public code per month, ${lone}.`),
+    view.getByRole("list", { name: /Improvements announced per month/ }),
   ).toBeTruthy();
-  expect(view.queryByText("Since October")).toBeNull();
-  // A chart of its own fills the width.
-  const points = () =>
+  expect(
     view
-      .getAllByRole("img")
-      .at(0)
-      ?.querySelector("polyline")
-      ?.getAttribute("points");
-  expect(points()).toMatch(/^2\.0,.* 198\.0,/);
-  expect(developmentMarkdown(names)).toContain(
-    `Changes to public code per month, ${lone}:`,
-  );
-
-  const several = [...names, "Univer Sheets"];
-  view.rerender(<Development names={several} />);
-  expect(
-    view.getByText(
-      `Changes to each project’s public code per month, ${activityPeriod}, all on the same scale.`,
-    ),
-  ).toBeTruthy();
-  expect(view.getByText("Since October")).toBeTruthy();
-  expect(points()).not.toMatch(/^2\.0,/);
-  expect(developmentMarkdown(several)).toContain(
-    `Changes to public code per month, ${activityPeriod}:`,
-  );
-  expect(activityPeriod).toBe("June to November 2026");
+      .getAllByRole("link", { name: "Ableton Live" })
+      .at(-1)
+      ?.getAttribute("href"),
+  ).toMatch(/^https:\/\/www\.ableton\.com/);
 });
 
-it("shows a grade beside an app that has no chart", () => {
-  const view = render(<Development names={["FigCraft", "Figma"]} />);
-  const figma = view.getByRole("link", { name: "Figma" }).closest("li");
-  expect(figma?.textContent).toBe(
-    "Figma A100: a public release in each of the last 12 months",
+const tooltip = (view: ReturnType<typeof render>) =>
+  // Date ranges have thin spaces in them.
+  view
+    .queryByRole("tooltip", { hidden: true })
+    ?.textContent.replace(/\s/g, " ");
+
+it("shows the date and count of a bar on focus, and arrows go to the next", () => {
+  const view = render(<Development names={["Syncthing"]} />);
+  const [first, second] = view.getAllByRole("button", {
+    name: /^Week of/,
+  }) as [HTMLElement, HTMLElement];
+  expect(first.getAttribute("aria-label")).toMatch(
+    /^Week of June 29, 2026\. Counted changes: \d+$/,
+  );
+  fireEvent.focus(first);
+  // oracle-change: The tooltip has the week as its title and the count beside its label.
+  expect(tooltip(view)).toMatch(/^Jun 29 – Jul 5, 2026Counted changes\d+$/);
+  fireEvent.keyDown(first, { key: "ArrowRight" });
+  expect(document.activeElement).toBe(second);
+  expect(tooltip(view)).toMatch(/^Jul 6 – 12, 2026/);
+  // Tab reaches the chart once.
+  expect([first.tabIndex, second.tabIndex]).toEqual([-1, 0]);
+  fireEvent.blur(second);
+  expect(tooltip(view)).toBeUndefined();
+});
+
+it("follows the mouse, and stays after a tap", () => {
+  const view = render(<Development names={["Syncthing"]} />);
+  const [first, second] = view.getAllByRole("button", {
+    name: /^Week of/,
+  }) as [HTMLElement, HTMLElement];
+  const left = () => view.queryByRole("tooltip", { hidden: true })?.style.left;
+  Object.defineProperty(document.documentElement, "clientWidth", {
+    configurable: true,
+    value: 1000,
+  });
+  onTestFinished(() => {
+    Reflect.deleteProperty(document.documentElement, "clientWidth");
+  });
+  const mouse = { pointerType: "mouse", clientY: 200 };
+  fireEvent.pointerMove(first, { ...mouse, clientX: 100 });
+  expect(left()).toBe("114px");
+  fireEvent.pointerMove(first, { ...mouse, clientX: 130 });
+  expect(left()).toBe("144px");
+  // Past the edge it goes to the other side of the mouse.
+  fireEvent.pointerMove(first, { ...mouse, clientX: 990 });
+  expect(left()).toBe("976px");
+  fireEvent.pointerLeave(first, mouse);
+  expect(tooltip(view)).toBeUndefined();
+  fireEvent.pointerDown(second, { pointerType: "touch", clientX: 50 });
+  fireEvent.pointerLeave(second, { pointerType: "touch" });
+  expect(tooltip(view)).toMatch(/^Jul 6/);
+  fireEvent.pointerDown(document.body);
+  expect(tooltip(view)).toBeUndefined();
+});
+
+it("draws unread months, zeros and counts differently", () => {
+  // oracle-change: Premiere Pro has too many unread months for a chart now, so this uses Lightroom.
+  const view = render(<Development names={["Adobe Lightroom"]} />);
+  const months = view.getAllByRole("button");
+  const kinds = months.map((month) =>
+    month.querySelector("[data-unread]")
+      ? null
+      : month.querySelector("[data-zero]")
+        ? 0
+        : Number(month.getAttribute("aria-label")?.match(/\d+$/)?.[0]),
+  );
+  // oracle-change: An unread month is hatched and explained under the chart, not left empty.
+  expect(kinds).toEqual(required("Adobe Lightroom").changes?.values);
+  expect(view.getByText("Months we couldn’t read")).toBeTruthy();
+  expect(months[0]?.getAttribute("aria-label")).toBe(
+    "December 2025: we couldn’t read this month",
+  );
+  expect(view.getByText(/^Improvements came in at least/).textContent).toBe(
+    "Improvements came in at least 6 of 12 months, usually 2 or more in each.",
   );
 });
 
-it("draws public projects on one scale and leaves out private code", () => {
-  const names = ["Microsoft Excel", "GridCraft", "Univer Sheets"];
-  const view = render(<Development names={names} />);
-  const charts = view.getAllByRole("img");
-  expect(charts.map((chart) => chart.getAttribute("aria-label"))).toEqual([
-    expect.stringMatching(
-      /^Changes to GridCraft’s .* October to November 2026: Oct [\d,]+, Nov [\d,]+$/,
-    ),
-    expect.stringMatching(/^Changes to Univer Sheets’s .*Nov \d+$/),
-  ]);
-  const top = (chart: HTMLElement) =>
-    Math.min(
-      ...(chart.querySelector("polyline")?.getAttribute("points") ?? "")
-        .split(" ")
-        .map((point) => Number(point.split(",")[1])),
+const history = (months: (number | null)[]) => {
+  const { changes, ...item } = required("Adobe Lightroom");
+  if (!changes) throw new Error("No months for Adobe Lightroom");
+  const sparse = months.filter((value) => value === null).length >= 6;
+  return { ...item, changes: { ...changes, values: months, sparse } };
+};
+
+it("says what it found instead of a chart when half the months are unread", () => {
+  const sparse = records.filter(([, { months, status }]) => {
+    const unread = months?.filter((value) => value === null).length ?? 0;
+    return status === "complete" && unread > 0 && unread * 2 >= 12;
+  });
+  for (const [name, { months = [] }] of sparse) {
+    const view = render(<Development names={[name]} />);
+    const read = months.filter((value) => value !== null);
+    expect(view.queryByRole("list", { name: /per month/ })).toBeNull();
+    expect(view.container.querySelector("section > ul p")?.textContent).toBe(
+      `We found ${sum(read)} improvements in ${read.filter(Boolean).length} of 12 months. We couldn’t read ${12 - read.length} of the months, so there may be more.`,
     );
-  const [gridcraft, univer] = charts.map(top);
-  expect(gridcraft).toBe(2);
-  expect(univer).toBeGreaterThan(40);
-  expect(view.getByText(/all on the same scale/)).toBeTruthy();
-  // oracle-change: Excel now links to its dated stable versions.
+    const listed = [...view.container.querySelectorAll("details li li")];
+    expect(
+      listed.map(({ textContent }) =>
+        textContent.endsWith(": we couldn’t read this month")
+          ? null
+          : Number(textContent.match(/Improvements: (\d+)$/)?.[1]),
+      ),
+    ).toEqual(months);
+    view.unmount();
+  }
   expect(
-    view.getByRole("link", { name: "Microsoft Excel" }).getAttribute("href"),
-  ).toBe(
-    "https://github.com/Homebrew/homebrew-cask/commits/main/Casks/m/microsoft-excel.rb",
-  );
+    records
+      .filter(([name]) => required(name).changes?.sparse)
+      .map(([name]) => name),
+  ).toEqual(sparse.map(([name]) => name));
 });
 
-it("shows the evidence straight away when there is nothing to chart", () => {
-  const view = render(<Development names={["Microsoft Excel"]} />);
-  expect(view.queryByRole("img")).toBeNull();
-  // oracle-change: The releases stand on their own now, and the grading rule stays closed.
-  expect(view.getByRole("group").hasAttribute("open")).toBe(false);
+it("counts one improvement and none correctly when most months are unread", () => {
+  const gaps = Array<null>(10).fill(null);
+  expect(takeaway(history([...gaps, 1, 0]))?.key).toBe("monthLeast");
+  expect(takeaway(history([...gaps, 0, 0]))?.key).toBe("monthUnread");
+  expect(takeaway(history([...gaps, 2, 0]))).toEqual({
+    key: "monthGaps",
+    values: { busy: 1, total: 12, usual: 2, found: 2, unread: 10 },
+  });
+});
+
+it("explains similar scores only when the counts are far apart", () => {
+  const alike = (...names: string[]) => similarScores(names.map(required));
+  expect(alike("FilmCraft", "Premiere Pro")).toBe(true);
+  // Close counts, different scores, and one app alone.
+  expect(alike("Photoshop", "Figma")).toBe(false);
+  expect(alike("FilmCraft", "Syncthing")).toBe(false);
+  expect(alike("FilmCraft")).toBe(false);
+  // Neither has reached the most that the amount can earn.
+  expect(alike("Meetily", "Loom")).toBe(false);
+  const line = /^Very different counts can earn similar scores/;
+  const view = render(<Development names={["FilmCraft", "Premiere Pro"]} />);
+  expect(view.getByText(line).closest("details")).toBeNull();
+  view.rerender(<Development names={["FilmCraft"]} />);
+  expect(view.queryByText(line)).toBeNull();
+});
+
+// Every app’s takeaway, beside the counts it comes from.
+const takeaways = records.flatMap(([name]) => {
+  const item = required(name);
+  const said = takeaway(item);
+  if (!item.changes || !said) return [];
+  const { values } = item.changes;
+  return {
+    name,
+    ...said.values,
+    values,
+    active: values.filter((value) => value !== null && value > 0).map(Number),
+    sentence: takeawayText[said.key],
+    unsure: values.includes(null) || item.record?.atLeast === true,
+  };
+});
+const names = (items: typeof takeaways) => items.map(({ name }) => name);
+
+it("never says more than the counts do", () => {
+  expect(takeaways.length).toBeGreaterThan(100);
+  const wrong = {
+    counts: takeaways.filter(
+      ({ busy, total, active, values }) =>
+        busy !== active.length || total !== values.length,
+    ),
+    every: takeaways.filter(
+      ({ sentence, busy, total }) =>
+        /every month|in all/.test(sentence) && busy !== total,
+    ),
+    atLeast: takeaways.filter(
+      ({ sentence, unsure }) =>
+        unsure && !/at least|every month|Only fixes|may be more/.test(sentence),
+    ),
+    orMore: takeaways.filter(
+      ({ sentence, unsure }) =>
+        unsure &&
+        sentence.includes("{{usual}}") &&
+        !sentence.includes("{{usual}} or more"),
+    ),
+    usual: takeaways.filter(
+      ({ sentence, usual, active }) =>
+        sentence.includes("{{usual}}") &&
+        (active.length < 3 ||
+          active.filter((value) => value >= usual - 0.5).length * 2 <
+            active.length),
+    ),
+  };
   expect(
-    view.getByRole("link", { name: "Microsoft Excel" }).closest("details"),
-  ).toBeNull();
+    Object.fromEntries(
+      Object.entries(wrong).map(([rule, items]) => [rule, names(items)]),
+    ),
+  ).toEqual({ counts: [], every: [], atLeast: [], orMore: [], usual: [] });
+});
+
+it("puts dates, totals and the method in the foldout, and the takeaway under its chart", () => {
+  const view = render(<Development names={["FilmCraft", "Premiere Pro"]} />);
+  const details = view.container.querySelector("details");
+  expect(details?.open).toBe(false);
+  expect(details?.textContent).toContain("Pull requests merged");
+  details?.remove();
+  const cards = [...view.container.querySelectorAll("section > ul > li")];
+  expect(cards.map((card) => card.textContent.match(/20\d\d/))).toEqual([
+    null,
+    null,
+  ]);
+  expect(cards[0]?.textContent).toContain("Changes landed in");
+  // oracle-change: Half of Premiere Pro’s months are unread, so it has a sentence and no chart.
+  expect(cards[1]?.textContent).toContain("improvements in 5 of 12 months");
+});
+
+it("gives an app that shut down an F", () => {
+  const view = render(<Development names={["Arc"]} />);
+  expect(view.container.textContent).toContain(
+    "It shut down on December 22, 2026.",
+  );
+  expect(developmentMarkdown(["Arc"]).join("\n")).toContain("F (0)");
+});
+
+it("renders nothing for an app with no record", () => {
   expect(render(<Development names={["Unknown"]} />).container.innerHTML).toBe(
     "",
   );
 });
 
-it("gives the reason for a missing grade in place of the status, on the page and in Markdown", () => {
-  // oracle-change: MaterialCraft has no full month of releases yet.
-  const name = "MaterialCraft";
-  const reason =
-    "MaterialCraft first came out in November 2026, so it has no full month of releases to check yet.";
-  const reasons = new Map([[name, reason]]);
-  expect(development(name)?.score).toBeNull();
-  const view = render(<Development names={[name]} reasons={reasons} />);
-  const line = view.getByText(new RegExp(reason));
-  expect(line.closest("details")).toBeNull();
-  const markdown = developmentMarkdown([name], reasons).join("\n");
-  expect(markdown).toContain(reason);
-  for (const text of [line.textContent, markdown])
-    expect(text).not.toContain("Couldn’t check");
-});
-
-it("puts the grades and the charts in Markdown", () => {
-  // oracle-change: Brave and Excel both have a complete year of releases.
-  const text = developmentMarkdown([
-    "Brave",
-    "Microsoft Excel",
-    "GridCraft",
-  ]).join("\n");
-  expect(text).toContain(
-    "A (100) · a public release in each of the last 12 months",
-  );
-  expect(text).toContain(
-    "[Microsoft Excel](https://github.com/Homebrew/homebrew-cask/commits/main/Casks/m/microsoft-excel.rb) · A (100) · a public release in each of the last 12 months",
-  );
-  // oracle-change: GridCraft has a grade now, with its first release and its short record beside it.
-  expect(text).toContain(
-    "A (100) · public releases in 1 of 1 full month, November 2026 · First released on October 8, 2026. It had a public update in its only full month so far.",
-  );
-  expect(text).toMatch(
-    /\[GridCraft\]\(https:\/\/github\.com\S+\): Oct [\d,]+, Nov/,
+// oracle-change: Every app on the site has a Development grade now, so this uses a made-up one.
+it("gives the reason for a missing grade in place of the status", () => {
+  const missing = { ...required("SolidCraft"), name: "Unlisted", score: null };
+  const reason = "Unlisted has no public history to count yet.";
+  expect(activitySummary(missing, new Map([["Unlisted", reason]]))).toBe(
+    reason,
   );
 });
 
-it("shows no letter for a shut-down app’s releases", () => {
-  const view = render(<Development names={["Arc"]} />);
-  expect(view.container.textContent).toContain(
-    "It shut down on December 22, 2026.",
+it("puts the grades and the source in Markdown", () => {
+  const text = developmentMarkdown(["Syncthing", "Figma"]).join("\n");
+  expect(text).toContain(
+    "[Syncthing](https://github.com/syncthing/syncthing) · C (54.8) · Changes counted:",
   );
-  expect(view.container.textContent).not.toMatch(/A\s*100/);
-  expect(developmentMarkdown(["Arc"]).join("\n")).toContain(
-    "No longer available",
-  );
-  expect(developmentMarkdown(["Arc"]).join("\n")).not.toContain("A (100)");
+  expect(text).toMatch(/\[Figma\]\(https:\S+ · A \(100\) · Improvements/);
 });

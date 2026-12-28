@@ -201,7 +201,7 @@ describe("docs agent web generation", () => {
     expect(rows?.find((line) => line.includes("[MAZANOKE]"))).toMatch(
       /; Performance · A · 100\/100 \(MAZANOKE finished all three jobs fastest/,
     );
-    // oracle-change: Calc was retimed with Excel and GenOffice Sheets on December 28.
+    // oracle-change: Calc was retimed with Excel, GridCraft and GenOffice Sheets on December 28.
     // oracle-change: The speed grades are back, so LibreOffice Calc shows its Excel speed time again.
     expect(rows?.find((line) => line.includes("[LibreOffice Calc]"))).toMatch(
       /; Performance · D · 16\.5\/100/,
@@ -230,14 +230,9 @@ describe("docs agent web generation", () => {
     const testing = index?.split("### Still being tested")[1];
     expect(testing).toContain(rows?.at(placed));
     expect(testing).not.toContain(rows?.at(placed - 1));
-    // oracle-change: A single full month earns a Development grade with proof of updates. RustyFiles has no full month yet.
-    expect(index).toContain("Development · New");
-    expect(index).toContain(
-      "Development · A · 100/100 (a release in 1 of 1 full month)",
-    );
-    expect(index).toContain(
-      "Development · A · 100/100 (a release in 12 of 12 months)",
-    );
+    // oracle-change: Development grades come from counted work, so the index no longer names release months.
+    expect(index).toContain("Development · A · 100/100");
+    expect(index).not.toContain("(a release in");
     // oracle-change: The 19 published templates now earn a grade. The guide and reviews retain the sample details.
     for (const app of ["PhotoCraft", "Compositor"]) {
       const result = ranked.find((row) => row.app === app);
@@ -307,16 +302,25 @@ describe("docs agent web generation", () => {
     const acrobat = pages.find(
       ({ path }) => path === "/apps/alternatives/acrobat/",
     )?.markdown;
-    expect(acrobat).toContain("ONLYOFFICE earned a C and PdfCraft an A");
+    // oracle-change: All four editors now have whole-window results in the PDF table.
+    expect(acrobat).toContain(
+      "ONLYOFFICE was slightly quicker at deleting a page and saving a copy",
+    );
     expect(acrobat).not.toContain("We haven’t timed ONLYOFFICE");
-    for (const app of ["ONLYOFFICE Document Editor", "PdfCraft"])
+    for (const app of [
+      "ONLYOFFICE Document Editor",
+      "PdfCraft",
+      "Stirling PDF",
+      "Preview",
+    ])
       expect(acrobat).toContain("- Jump to eight pages · " + app + " · ");
     const sheets = pages.find(
       ({ path }) => path === "/apps/alternatives/google-sheets/",
     )?.markdown;
     // oracle-change: LibreOffice Calc is now linked through GridCraft, and Univer Sheets no longer is.
+    // oracle-change: GridCraft’s Excel grade now comes from the three jobs all four apps finished.
     expect(sheets).toContain(
-      "Speed grades here come from separate tests. GridCraft ran the same jobs against Google Sheets, Univer Sheets and LibreOffice Calc on a Mac, and we used it to put Univer Sheets and LibreOffice Calc on Google Sheets’ scale. GridCraft’s table grade is its Mac app’s, from the Excel comparison.",
+      "Speed grades here come from separate tests. GridCraft ran the same jobs against Google Sheets, Univer Sheets and LibreOffice Calc on a Mac, and we used it to put Univer Sheets and LibreOffice Calc on Google Sheets’ scale. GridCraft’s table grade is from the Excel comparison and covers opening, pasting and saving.",
     );
     expect(sheets).toContain(
       "GridCraft’s speed grade comes from our test against Excel.",

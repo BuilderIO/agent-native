@@ -1598,6 +1598,8 @@ export default {
       figImportSaving: "{{total}} में से {{saved}} फ़्रेम सहेजे जा रहे हैं",
       figImportFramesSkippedWarning:
         "आयात के लिए बहुत जटिल {{count}} फ़्रेम छोड़ दिए गए: {{names}}",
+      figImportLayersSkippedWarning:
+        "फ़्रेम के बाहर की लेयर आयात नहीं की गईं ({{count}}): {{names}}",
       figUploadImagesSkippedWarning:
         "Skipped embedded images ({{count}}) because browser uploads have a per-image limit.",
       htmlDescription:

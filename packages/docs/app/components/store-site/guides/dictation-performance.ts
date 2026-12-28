@@ -1,7 +1,7 @@
 import type { Trial } from "../store-fieldwork";
 
 const summary =
-  "Handy showed the final text in under 0.4 seconds after we stopped recording. Wispr Flow took about half a second for the short sentence and just under a second for each longer passage. The speed grade covers only the wait for the finished text after we released the shortcut, across three recordings of different lengths. In all three garden tests, OpenWhispr wrote “overlooking theoking the water” instead of “overlooking the water”. Handy, Hex and Wispr Flow got the words right in all nine tries each. OpenWhispr did so in four of nine.";
+  "Handy showed the final text soonest after we stopped recording, and Wispr Flow was close behind. The speed grade covers only the wait for the finished text after we released the shortcut. In all three garden tests, OpenWhispr wrote “overlooking theoking the water” instead of “overlooking the water”. Handy, Hex and Wispr Flow got the words right every time. OpenWhispr did not.";
 export const dictationTrial: Trial = {
   summary,
   fullGroup: true,

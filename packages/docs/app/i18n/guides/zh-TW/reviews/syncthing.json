@@ -53,8 +53,8 @@
       "t": "Syncthing 可免費同步你自己裝置之間的資料夾。兩台裝置必須同時上線，而且沒有 Dropbox 那種可傳給客戶的連結。"
     },
     "rev:syncthing:v.intro": {
-      "h": "7b12492c42d3",
-      "t": "太早合上筆記型電腦，桌上型電腦上可能還留著昨天的草稿。**Syncthing** 需要兩台電腦同時線上。"
+      "h": "1b8e152e0aa2",
+      "t": "**Syncthing** 能在你的各個裝置之間直接同步資料夾。裝置需要同時在線，變更才會生效同步。"
     },
     "rev:syncthing:v.good[0]": {
       "h": "c803e199c7c8",
@@ -105,8 +105,8 @@
       "t": "Earth from Above 資料夾的 Ignore Patterns，/Archive 和 *.tmp 分別列在不同的行"
     },
     "rev:syncthing:perf": {
-      "h": "5ffed6bd6b3f",
-      "t": "Syncthing 在 400 個小檔案方面最快。Dropbox 在一個大型檔案和該檔案的一次編輯方面最快。Google Drive 在三項工作中都是最慢的。由於先前的測試只把 Syncthing 與 Nextcloud 比較，而這次是與 Dropbox 和 Google Drive 比較，Syncthing 從 A (100) 降到 B (76.6)。"
+      "h": "eedc17126d17",
+      "t": "Syncthing 在 400 個小檔案方面最快。Dropbox 在一個大型檔案和該檔案的一次編輯方面最快。Google Drive 在三項工作中都是最慢的。"
     },
     "rev:syncthing:method[0][0]": {
       "h": "9f750f89f4b3",
@@ -213,8 +213,8 @@
       "t": "編輯內容和刪除都已同步"
     },
     "rev:syncthing:compat.table.row[1].c[1]": {
-      "h": "0deb146c1810",
-      "t": "圖片說明的編輯和一張已刪除的 JPEG 都傳到了另一份副本。不同的電腦沒有測試。"
+      "h": "995a36c5d5ac",
+      "t": "圖片說明的編輯和一張已刪除的 JPEG 都傳到了另一份副本。在我們的速度測試中，檔案也在兩台 Mac 之間同步成功。"
     },
     "rev:syncthing:compat.table.row[2].c[0]": {
       "h": "7bba6ab20633",
@@ -345,8 +345,8 @@
       "t": "可以在手機上使用嗎？"
     },
     "rev:syncthing:qa[1][1]": {
-      "h": "279cde65ed54",
-      "t": "**Syncthing 列出了適用於 Android 和 iPhone 的社群應用程式，但這裡沒有測試。** 我們沒有嘗試手機同步，所以那些應用程式的行為可能和桌面版不同。"
+      "h": "ea04bce3a1c0",
+      "t": "**在 Android 或 iPhone 上使用社群應用程式。** Syncthing 列出了適用於各款手機的選項。我們尚未測試行動裝置同步。"
     },
     "rev:syncthing:qa[1][2]": {
       "h": "73efabd370a7",
@@ -389,8 +389,8 @@
       "t": "Syncthing 對備份的建議"
     },
     "rev:syncthing:rep:fb[0].love": {
-      "h": "65124ba5fdb7",
-      "t": "**一位使用者表示，多年來使用都很順利。** 另一位則覺得同步很簡單。"
+      "h": "e7524594ba0b",
+      "t": "**輕鬆同步資料夾。** 長期使用者回報多年來同步一直穩定可靠。"
     },
     "rev:syncthing:rep:fb[0].miss": {
       "h": "7e45d1e6c0f9",
@@ -453,28 +453,28 @@
       "t": "Dropbox，還原已刪除的檔案"
     },
     "orig:dropbox:perf.summary": {
-      "h": "29ef619ed14d",
-      "t": "Syncthing 約 12 秒就將 400 個小檔案同步到第二個資料夾，Nextcloud 則花了 44 秒。新增一個 1 GiB 檔案，Syncthing 約花 16 秒，Nextcloud 則花了 42 秒。\n\n只修改該檔案中間的 8 MiB，花的時間幾乎和傳送整個檔案一樣久。Syncthing 花了 16 秒，Nextcloud 花了 41 秒。"
+      "h": "eedc17126d17",
+      "t": "Syncthing 在 400 個小檔案方面最快。Dropbox 在一個大型檔案和該檔案的一次編輯方面最快。Google Drive 在三項工作中都是最慢的。"
     },
     "orig:dropbox:perf.scope": {
-      "h": "b2dbdd7905a0",
-      "t": "第二個資料夾取得完整副本所需時間的中位數，測試五輪 · 2026 年 12 月 26 日"
+      "h": "d63962c323e7",
+      "t": "每項工作三輪的中位數 · Mac · December 27, 2026"
     },
     "orig:dropbox:perf.method": {
-      "h": "0a12eddb47e3",
-      "t": "我們測量 Syncthing 2.2.0 和 Nextcloud Desktop 35.0.7 的同步時間，從將檔案放進一個資料夾開始，到第二台桌面電腦取得完整副本為止。我們用檢查碼檢查每個檔案兩次。兩端都在同一台 Linux 電腦上執行，每端配置六個邏輯 CPU 和 24 GiB 記憶體。Nextcloud Server 35.0.4、MariaDB 12.3.4 和 Redis 8.12.2 共用接收端的資源額度。"
+      "h": "436e9a7f1f6e",
+      "t": "2026 年 12 月 27 日，我們在同一網路上的兩台 M4 Mac mini 之間同步檔案，系統從 macOS 26.6.2 到 27.2。我們從每次存檔開始計時，直到第二台 Mac 擁有完整且相同的副本為止。我們以每個檔案的 SHA-256 校驗值核對了所有檔案。我們使用了 20 個資料夾中的 400 個 16 KiB 檔案、一個 256 MiB 檔案，以及該檔案中段 8 MiB 的變更。我們輪換順序，並採用三輪的中間時間。網際網路連線速度約為上行 750 Mbps、下行 775 到 845 Mbps。"
     },
     "orig:dropbox:perf.limits": {
-      "h": "e13a6acecb0d",
-      "t": "我們交替安排兩個應用程式的執行順序，並改變每次工作前的等待時間。Syncthing 使用直接連線，關閉全域探索、中繼、NAT 穿透、使用情況報告和當機報告。我們保留原本的檢查間隔。Syncthing 會等待 10 秒，將本機變更合併處理。Nextcloud Desktop 預設每 30 秒檢查一次伺服器是否有變更。若變更剛好發生在下次檢查前，就會比剛檢查完才發生的變更更快送達。"
+      "h": "6f2269c53db8",
+      "t": "Syncthing 2.2.0 直接連線。它在同步前預設等待約 10 秒，這段時間也列入計算。Dropbox Basic 283.4.6250 和 Google Drive 135.0 使用了它們的伺服器。Drive 以串流方式傳輸檔案，所以它的時間包含開啟檔案時的下載。網路路徑會影響這些時間。"
     },
     "orig:dropbox:perf.evidence": {
       "h": "807d499e54d6",
-      "t": "測試方式與每次執行結果"
+      "t": "計時方式與每次測試結果"
     },
     "orig:dropbox:perf.note": {
       "h": "76a68dc7e25e",
-      "t": "五輪測試中，Syncthing 傳送 400 個檔案花了 12.0 到 13.9 秒，Nextcloud 則花了 32.4 到 55.8 秒。Syncthing 傳送 1 GiB 檔案花了 15.6 到 18.4 秒，Nextcloud 則花了 30.1 到 54.1 秒。編輯後，Syncthing 花了 15.94 到 15.96 秒，Nextcloud 則花了 28.6 到 52.6 秒。"
+      "t": "五輪測試中，Syncthing 傳送 400 個檔案花了 12.0 至 13.9 秒，Nextcloud 則花了 32.4 至 55.8 秒。Syncthing 傳送 1 GiB 檔案花了 15.6 至 18.4 秒，Nextcloud 則花了 30.1 至 54.1 秒。編輯後，Syncthing 花了 15.94 至 15.96 秒，Nextcloud 則花了 28.6 至 52.6 秒。"
     },
     "orig:dropbox:perf.short[3520c80bba8b]": {
       "h": "715146fe9aae",
@@ -486,7 +486,7 @@
     },
     "orig:dropbox:perf.short[56fe05ee2cbb]": {
       "h": "7a0e9c553655",
-      "t": "8 MiB 編輯"
+      "t": "編輯 8 MiB"
     },
     "gr:reviews/syncthing:Dropbox:Compatibility.s": {
       "h": "5fce415a8fff",
@@ -587,10 +587,6 @@
     "rev:syncthing:story:can-two-people-edit-the-same-file.b[3].img[0].detail": {
       "h": "d053d72a81a0",
       "t": "最近的變更"
-    },
-    "rev:syncthing:quickTake": {
-      "h": "61931a1fc8cc",
-      "t": "如果想在誤刪後還有退路，請在 **Syncthing** 裡開啟版本管理。刪除同樣會同步。"
     }
   }
 }

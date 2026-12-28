@@ -43,7 +43,7 @@ export const substance3dPainterLinuxTrial: Trial = {
       ],
     },
     {
-      app: "TextureCraft",
+      app: "TextureCraft (Linux)",
       tasks: [
         {
           task: "Open a 65,536-triangle sculpted mesh for 2K painting",
@@ -86,16 +86,16 @@ export const substance3dPainterLinuxTrial: Trial = {
 };
 
 const macSummary =
-  "**TextureCraft created a project and baked its maps sooner than Substance 3D Painter.** Painter exported the textures in about half the time.\n\nThe speed grade is for TextureCraft’s 0.7.4 Mac app. Get opens the web version, 0.7.3, which has no speed grade yet.";
+  "**TextureCraft created a project and baked its maps sooner than Substance 3D Painter** on a Mac, where Painter bakes on the processor. Painter exported the textures much sooner.\n\nThe B beside Painter is for the TextureCraft Mac app. Get installs the slower web edition, which earned a D against the Mac app.";
 
 export const substance3dPainterPerformance = {
   summary: macSummary,
   method:
-    "We ran the Mac apps of Substance 3D Painter 12.2.1 and TextureCraft 0.7.4 on one Mac mini with an Apple M4 chip, 16 GB of memory and macOS 26.6.2, on December 27, 2026. We made a test sphere with three texture sets. The low-detail model has 12,288 faces and the high-detail one 589,824. The jobs were creating a project at 4,096 pixels from the low-detail model, baking the normal, ambient occlusion and curvature maps of all three sets at 4,096 pixels without anti-aliasing, and exporting 18 PNG files at 4,096 pixels and 8 bits. We closed and reopened each app before every job. Each clock starts at the press that starts the job and stops at the last change on screen, or, for the export, when the last file is written and the app shows it has finished, whichever is later. We alternated which app went first and used the middle time for each job. Baking ran three rounds. The other two jobs ran five, because Painter’s times varied by more than 15%. Each app gets a tenth of a second per job without a deduction.",
+    "We ran the Mac apps of Substance 3D Painter 12.2.1 and TextureCraft 0.7.4 on one Mac mini with an Apple M4 chip, 16 GB of memory and macOS 26.6.2, on December 28, 2026. Our test sphere has a low-detail model with 12,288 faces and a high-detail one with 589,824. The jobs were creating a project at 4,096 pixels from the low-detail model with three texture sets, baking the normal, ambient occlusion and curvature maps of the sphere as one texture set at 4,096 pixels without anti-aliasing, and exporting 18 PNG files at 4,096 pixels and 8 bits. The bake used 64 ambient occlusion rays. We closed and reopened each app before every run, with only that app open. Each clock starts at the press that starts the job and stops at the last change on screen. The bake ends when all three maps are finished and visible, and the export when the last file is written or the screen last changes, whichever is later. One exception: about a second after an export finishes, Painter redraws its window once, and we didn’t count that. With it, Painter’s export would take 2.64 seconds instead of 1.64. We alternated which app went first and used the middle time of three rounds. Each app gets a tenth of a second per job without a deduction.",
   limits:
-    "Painter baked on the processor, because it doesn’t offer baking on the graphics chip of this Mac. TextureCraft baked on the graphics chip. TextureCraft’s very first project took about 3 seconds, while it prepared its graphics shaders once. The times here are for later projects, and we didn’t measure Painter’s first use. TextureCraft’s 18 files were 26% larger in total, because it also fills the empty parts of some maps. ArmorPaint and Material Maker were timed on Linux, Painter and TextureCraft on a Mac.",
+    "Painter baked on the processor, because it doesn’t offer baking on the graphics chip of this Mac. TextureCraft baked on the graphics chip. TextureCraft’s 18 files were 26% larger in total, because it also fills the empty parts of some maps. ArmorPaint and Material Maker were timed on Linux, Painter and TextureCraft on a Mac.",
   scope:
-    "Median times for three jobs on one Mac with an M4 chip · December 27, 2026",
+    "Median times for three jobs on one Mac with an M4 chip · December 28, 2026",
   evidence: "How we timed it, and every run",
 };
 
@@ -108,6 +108,7 @@ export const substance3dPainterTrial: Trial = {
   fullGroup: true,
   platform: "mac",
   noSeparateNote: true,
+  timedAs: { TextureCraft: "TextureCraft Mac app" },
   metric: "Substance 3D Painter and TextureCraft on a Mac",
   scope: substance3dPainterPerformance.scope,
   summary: substance3dPainterPerformance.summary,
@@ -124,39 +125,62 @@ export const substance3dPainterTrial: Trial = {
       tasks: [
         {
           task: macCreate,
-          ms: [1141, 1348, 1110, 1146, 1110],
-          rounds: [1, 2, 3, 4, 5],
-        },
-        {
-          task: macBake,
-          ms: [39611, 40096, 40379],
+          ms: [1128.615, 1129.713, 1143.743],
           rounds: [1, 2, 3],
         },
+        { task: macBake, ms: [36528, 37017, 37312], rounds: [1, 2, 3] },
         {
           task: macExport,
-          ms: [1696, 1715, 2610, 1748, 2558],
-          rounds: [1, 2, 3, 4, 5],
+          ms: [1676.272, 1644.593, 1643.562],
+          rounds: [1, 2, 3],
         },
       ],
     },
     {
-      app: "TextureCraft",
+      app: "TextureCraft Mac app",
       tasks: [
-        {
-          task: macCreate,
-          ms: [488, 489, 495, 496, 499],
-          rounds: [1, 2, 3, 4, 5],
-        },
-        {
-          task: macBake,
-          ms: [23580, 23456, 23496],
-          rounds: [1, 2, 3],
-        },
+        { task: macCreate, ms: [494.879, 494.89, 500.466], rounds: [1, 2, 3] },
+        { task: macBake, ms: [24890, 24999, 24939], rounds: [1, 2, 3] },
         {
           task: macExport,
-          ms: [3417, 3389, 3466, 3429, 3397],
-          rounds: [1, 2, 3, 4, 5],
+          ms: [3406.636, 3383.302, 3356.282],
+          rounds: [1, 2, 3],
         },
+      ],
+    },
+  ],
+};
+
+const webSummary =
+  "**The Mac app baked the maps far sooner than TextureCraft in a browser.** It also imported the model and exported the images faster. Painter wasn’t in this comparison.";
+
+export const textureWebTrial: Trial = {
+  graded: true,
+  apart: true,
+  fullGroup: true,
+  platform: "mac",
+  scope: "Three rounds on one Mac · December 28, 2026",
+  summary: webSummary,
+  method:
+    "Get installs TextureCraft 0.7.3 for the web. We compared it with the maker’s Mac app 0.7.4 in three alternating rounds on one Mac with an M4 chip and 16 GB of memory. Chrome used the graphics chip. The middle time for baking was about 11 minutes on the web and 23 seconds in the app. Exporting 18 images took about 26 seconds and 3.5 seconds respectively, and importing took 5.3 and 0.5 seconds. The web page froze while baking, so we used a stopwatch until Bake finished appeared. The Mac time includes returning to painting mode. Web export times are approximate. We used the visible finish before a late redraw. The recorder flagged one run because the button changed color before the click.",
+  source:
+    "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/painter-texturecraft/README.md#web-and-mac-editions",
+  images: [],
+  runs: [
+    {
+      app: "TextureCraft",
+      tasks: [
+        { task: macCreate, ms: [5303, 5302, 5244], rounds: [4, 5, 6] },
+        { task: macBake, ms: [679925, 684247, 682267], rounds: [1, 2, 3] },
+        { task: macExport, ms: [25512, 25551, 25606], rounds: [4, 5, 6] },
+      ],
+    },
+    {
+      app: "TextureCraft Mac app",
+      tasks: [
+        { task: macCreate, ms: [498.5, 500.5, 495.6], rounds: [4, 5, 6] },
+        { task: macBake, ms: [23018.7, 23150.6, 23094], rounds: [1, 2, 3] },
+        { task: macExport, ms: [3604.8, 3537.2, 3538], rounds: [4, 5, 6] },
       ],
     },
   ],

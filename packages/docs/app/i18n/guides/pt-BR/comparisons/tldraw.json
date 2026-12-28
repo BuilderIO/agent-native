@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:tldraw:lead": {
-      "h": "3f956b2febf8",
-      "t": "**Quer que só uma palavra se destaque num rótulo?** Você pode deixá-la em negrito no tldraw, mas o Excalidraw formata o rótulo inteiro."
+      "h": "074fa9e9f970",
+      "t": "**Os convidados vão fazer rascunhos com você uma única vez ou o quadro vai crescer e virar uma coleção de páginas e notas?**"
     },
     "alt:tldraw:quickTake": {
-      "h": "387f77d93782",
-      "t": "Escolha o **tldraw** para páginas num quadro e links de visualização ao vivo. Desenhe na hora com convidados ou incorpore num produto com o **Excalidraw**. Mantenha quadros ao lado das notas com o **AFFiNE**."
+      "h": "3cbde5de80bb",
+      "t": "Use o **Excalidraw** para rascunhos com convidados ou um canvas incorporado.\nEscolha o **tldraw** para várias páginas e links ao vivo somente leitura.\nExperimente o **AFFiNE** para manter desenhos ao lado das notas."
     },
     "alt:tldraw:overview": {
       "h": "a6300ff9a55c",
@@ -33,16 +33,16 @@
       "t": "**Há uma opção offline.** O tldraw diz que seu app desktop gratuito funciona com arquivos no seu computador sem uma conta."
     },
     "alt:tldraw:orig.rev.bad[0]": {
+      "h": "48e4683682d7",
+      "t": "**Produtos em produção precisam de uma chave de licença**, mesmo projetos pessoais. A licença MIT do Excalidraw não tem essa regra."
+    },
+    "alt:tldraw:orig.rev.bad[1]": {
       "h": "3b79214ff58e",
       "t": "**Desenhos salvos no navegador podem sumir no cadastro.** Um usuário relatou ter perdido os arquivos no armazenamento do navegador quando entrou no serviço de nuvem do tldraw."
     },
-    "alt:tldraw:orig.rev.bad[1]": {
+    "alt:tldraw:orig.rev.bad[2]": {
       "h": "e1fdcdef8923",
       "t": "**Adicione aos favoritos os quadros que você quer revisitar.** Um usuário precisou pesquisar o histórico do navegador por um projeto que esqueceu de favoritar."
-    },
-    "alt:tldraw:orig.rev.bad[2]": {
-      "h": "7cc62d31d043",
-      "t": "**Você escolhe de uma paleta definida.** Se um diagrama precisa das cores exatas da sua empresa, o Excalidraw permite inserir um código de cor."
     },
     "alt:tldraw:orig.rev.q[0].text": {
       "h": "f0eec77a2590",
@@ -373,8 +373,8 @@
       "t": "Compare alternativas ao tldraw"
     },
     "orig:tldraw:perf.summary": {
-      "h": "e82f50511ed2",
-      "t": "**tldraw e Excalidraw pareceram instantâneos**, terminando cada tarefa em um terço de segundo ou menos, embora o desfazer mais rápido do Excalidraw o tenha colocado uma nota à frente. O AFFiNE ficou visivelmente atrás no mesmo quadro, levando vários segundos por edição."
+      "h": "db75a80f961a",
+      "t": "**O tldraw e o Excalidraw pareceram instantâneos em todas as tarefas**, embora o desfazer mais rápido do Excalidraw lhe dê uma nota a mais. O AFFiNE ficou visivelmente para trás no mesmo quadro."
     },
     "orig:tldraw:perf.scope": {
       "h": "d647cce2abdc",
@@ -525,8 +525,8 @@
       "t": "**As pessoas gostam da rapidez com que podem começar a desenhar no tldraw**, e de quão bem ele funciona com uma caneta. Duas pessoas descrevem compartilhar uma tela com agentes de codificação."
     },
     "cmp:tldraw:fb[0].miss": {
-      "h": "5fb1c0581b84",
-      "t": "**Encontrar e manter trabalho antigo é um ponto delicado.** Algumas pessoas perderam quadros, incluindo uma que tinha acabado de criar uma conta."
+      "h": "5416f2df53f2",
+      "t": "**Encontrar e manter quadros antigos.** Algumas pessoas relataram perda de trabalho."
     },
     "cmp:tldraw:fb[0].q[0].text": {
       "h": "f0eec77a2590",
@@ -565,8 +565,8 @@
       "t": "**As pessoas adoram como há pouco o que pensar no Excalidraw.** Algumas gostam do seu estilo esboçado."
     },
     "cmp:tldraw:fb[1].miss": {
-      "h": "33e93e1c0687",
-      "t": "**Algumas pessoas o superam.** Outras têm dificuldade em acompanhar desenhos. Uma pessoa mudou para o draw.io porque a aparência parecia casual demais para clientes."
+      "h": "5fb6967163ae",
+      "t": "**Acompanhar os desenhos** à medida que os projetos crescem."
     },
     "cmp:tldraw:fb[1].q[0].text": {
       "h": "17507e468d6e",
@@ -597,8 +597,8 @@
       "t": "Mediana de três rodadas · 26 de dezembro de 2026"
     },
     "cmp:tldraw:trial.summary": {
-      "h": "e82f50511ed2",
-      "t": "**tldraw e Excalidraw pareceram instantâneos**, terminando cada tarefa em um terço de segundo ou menos, embora o desfazer mais rápido do Excalidraw o tenha colocado uma nota à frente. O AFFiNE ficou visivelmente atrás no mesmo quadro, levando vários segundos por edição."
+      "h": "db75a80f961a",
+      "t": "**O tldraw e o Excalidraw pareceram instantâneos em todas as tarefas**, embora o desfazer mais rápido do Excalidraw lhe dê uma nota a mais. O AFFiNE ficou visivelmente para trás no mesmo quadro."
     },
     "cmp:tldraw:trial.method": {
       "h": "3db64b5809f0",
@@ -731,6 +731,10 @@
     "alt:tldraw:app:affine.slides[1].alt": {
       "h": "abc038f33861",
       "t": "Uma página chamada Plano do catálogo da primavera no AFFiNE, com uma lista de tarefas, uma pequena tabela de preços e uma foto de um ônibus antigo"
+    },
+    "alt:tldraw:orig.rev.bad[3]": {
+      "h": "7cc62d31d043",
+      "t": "**Você escolhe de uma paleta definida.** Se um diagrama precisa das cores exatas da sua empresa, o Excalidraw permite inserir um código de cor."
     }
   }
 }

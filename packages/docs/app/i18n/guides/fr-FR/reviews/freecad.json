@@ -81,8 +81,8 @@
       "t": "**La tolerie exige une configuration supplémentaire.** Vous avez besoin de l'extension SheetMetal et d'une dépendance Python, qu'il a fallu installer à la main quand le catalogue intégré de FreeCAD ne se chargeait pas."
     },
     "rev:freecad:v.bad[3]": {
-      "h": "5668eb6df57e",
-      "t": "**FreeCAD a planté lors de la mise à l'échelle d'un gros modèle.** Il a planté une fois lors de nos quatre essais chronométrés et une autre fois lors d'un essai antérieur, même si un nouvel essai a réussi."
+      "h": "b0efa0df763b",
+      "t": "**FreeCAD peut planter lorsque vous redimensionnez un très gros modèle.** Cela s'est produit lors de nos tests sur Mac et sous Windows."
     },
     "rev:freecad:win.alt": {
       "h": "363fb836fc74",
@@ -121,8 +121,8 @@
       "t": "Une équerre grise à deux trous dans FreeCAD. La vue passe d’un angle à une vue du dessus, puis revient à l’angle initial."
     },
     "rev:freecad:perf": {
-      "h": "c3f52fcdce09",
-      "t": "**SolidCraft a été le plus rapide pour ouvrir un grand modèle, déplacer une pièce et exporter le modèle sous Windows.** SOLIDWORKS a ouvert le modèle et déplacé une pièce plus vite que FreeCAD, mais FreeCAD l'a exporté beaucoup plus vite. Le modèle utilisait de nombreuses pièces identiques, d'autres conceptions peuvent donc donner des résultats différents."
+      "h": "d3f5585b5882",
+      "t": "**SolidCraft a été le plus rapide pour ouvrir un grand modèle, déplacer une pièce et exporter le modèle sous Windows.** SOLIDWORKS a ouvert le modèle et déplacé une pièce plus vite que FreeCAD, mais FreeCAD l'a exporté beaucoup plus vite. Le modèle comportait de nombreuses pièces identiques, donc d'autres conceptions peuvent donner des résultats différents.\n\nLe déplacement dans FreeCAD n'a été lent que la première fois."
     },
     "rev:freecad:method[0][0]": {
       "h": "3dc60a2d4a71",
@@ -345,8 +345,8 @@
       "t": "Puis-je utiliser un fichier STL ou 3MF existant dans FreeCAD ?"
     },
     "rev:freecad:qa[4][1]": {
-      "h": "b15e9ed3c313",
-      "t": "**Oui, si vous devez repositionner un maillage.** Nous avons déplacé les deux types de maillages et rouvert les copies enregistrées dans FreeCAD.\n\nUn script a vérifié les coordonnées et le nombre de facettes. Nous n’avons pas vérifié si un logiciel de découpe conserverait ses réglages d’impression."
+      "h": "bcc0ddf3a445",
+      "t": "**Oui, vous pouvez déplacer un maillage STL ou 3MF.** Les deux maillages ont conservé leur nouvelle position à la réouverture des fichiers FreeCAD enregistrés. Nous n’avons pas vérifié si un logiciel de découpe conserverait les paramètres d’impression."
     },
     "rev:freecad:qa[4][2]": {
       "h": "e71558569efe",
@@ -357,8 +357,8 @@
       "t": "Un modèle SOLIDWORKS soigneusement construit peut suivre une modification unique dans une esquisse."
     },
     "rev:freecad:rep:fb[0].miss": {
-      "h": "f477c5f6eac3",
-      "t": "Un utilisateur signale des **plantages, du travail perdu** et des difficultés à s’y retrouver dans les versions des fichiers."
+      "h": "8ffa9f7b16e1",
+      "t": "**Moins de plantages et une meilleure gestion des versions de fichiers** pour éviter la perte de travail."
     },
     "rev:freecad:rep:fb[0].q[0].text": {
       "h": "5e17725fd258",
@@ -377,12 +377,12 @@
       "t": "Family Woodworking, 13 mars 2026"
     },
     "rev:freecad:rep:fb[1].love": {
-      "h": "b62fe34bac69",
-      "t": "Un utilisateur a trouvé FreeCAD **plus facile à utiliser** après la mise à jour 1.0. Un autre a trouvé les modifications aussi fiables que dans SOLIDWORKS ou Onshape."
+      "h": "6f0d15bf4a59",
+      "t": "**Une édition plus simple et plus fiable** après les mises à jour."
     },
     "rev:freecad:rep:fb[1].miss": {
-      "h": "074501205569",
-      "t": "Un utilisateur préférait travailler dans SOLIDWORKS. Un autre a signalé des **plantages inattendus** dans FreeCAD."
+      "h": "4bc361ce406a",
+      "t": "**Une édition plus stable** et un flux de travail plus proche de SOLIDWORKS."
     },
     "rev:freecad:rep:fb[1].q[0].text": {
       "h": "ba1512427da1",
@@ -513,8 +513,8 @@
       "t": "Nécessite l’offre Premium."
     },
     "orig:solidworks:perf.summary": {
-      "h": "c3f52fcdce09",
-      "t": "**SolidCraft a été le plus rapide pour ouvrir un grand modèle, déplacer une pièce et exporter le modèle sous Windows.** SOLIDWORKS a ouvert le modèle et déplacé une pièce plus vite que FreeCAD, mais FreeCAD l'a exporté beaucoup plus vite. Le modèle utilisait de nombreuses pièces identiques, d'autres conceptions peuvent donc donner des résultats différents."
+      "h": "d3f5585b5882",
+      "t": "**SolidCraft a été le plus rapide pour ouvrir un grand modèle, déplacer une pièce et exporter le modèle sous Windows.** SOLIDWORKS a ouvert le modèle et déplacé une pièce plus vite que FreeCAD, mais FreeCAD l'a exporté beaucoup plus vite. Le modèle comportait de nombreuses pièces identiques, donc d'autres conceptions peuvent donner des résultats différents.\n\nLe déplacement dans FreeCAD n'a été lent que la première fois."
     },
     "orig:solidworks:perf.scope": {
       "h": "428ce516df11",
@@ -591,10 +591,6 @@
     "rev:freecad:story:moving-assembly.clip.alt": {
       "h": "e567ed1ac76f",
       "t": "Deux vis se soulèvent d'une plaque dans la vue éclatée de FreeCAD."
-    },
-    "rev:freecad:quickTake": {
-      "h": "034a5eff2844",
-      "t": "Choisissez **FreeCAD** pour des pièces fabriquées en plusieurs tailles. Un tableur peut régler l’épaisseur de chaque version."
     }
   }
 }

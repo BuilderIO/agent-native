@@ -1,16 +1,16 @@
 {
   "units": {
     "alt:claude-code:lead": {
-      "h": "6a3d42aa386b",
-      "t": "**Claude Code の取り消しでは一部の編集が残ることがあります。** チェックポイントはシェルコマンドによる変更を見逃します。"
+      "h": "6030b88f453a",
+      "t": "**Claude Codeの自動化設定をそのまま維持しますか、それともプロジェクトごとに別のモデルを選びたいですか？**"
     },
     "alt:claude-code:quickTake": {
-      "h": "3397b98e7884",
-      "t": "**Claude Code** は CLAUDE.md、hooks、Anthropic のクラウドスケジュール向け。**OpenCode** はプロバイダー選択、ローカルモデル、無料の公開モデル向け。**Codex CLI** は OpenAI、Ollama/LM Studio、Codex Cloud 向け。"
+      "h": "e91f110b5c9f",
+      "t": "CLAUDE.md、フック、クラウドスケジュールを使うなら**Claude Code**を継続してください。\n**OpenCode**はローカルモデルや無料の公開モデルに対応しています。\nCodex Cloud、Ollama、LM Studioを使うなら**Codex CLI**を選びましょう。"
     },
     "alt:claude-code:overview": {
-      "h": "ab5eac512747",
-      "t": "**3つとも、会話を続けながらプロジェクトを編集し、テストを実行して、変更内容を表示できます。** Claude Code は VS Code でファイルの横に表示でき、OpenCode はデスクトップアプリで使えます。Codex CLI はターミナルで動作し、開発元によると、デスクトップアプリや Codex Cloud でも続けて作業できます。"
+      "h": "1f580256f6bd",
+      "t": "**Claude Code をそのまま使いながら、Codex や OpenCode も併用したいですか？** T3 Code なら、それぞれの会話と変更を 1 つのサイドバーにまとめられます。別のエージェントを使いたい場合は、表で Claude Code、OpenCode、Codex CLI を比較しています。"
     },
     "alt:claude-code:orig.intro": {
       "h": "bd837983a393",
@@ -265,8 +265,8 @@
       "t": "変更はまだ適用されていません。"
     },
     "alt:claude-code:app:codex-cli.rev.intro": {
-      "h": "27ab4c136eed",
-      "t": "**開発元によると、Codex CLIはパソコン上でローカルに動作します。** ChatGPTまたはAPIキーでOpenAIのモデルにサインインするか、自分のパソコン上にあるモデルサーバーを指定します。"
+      "h": "0ea5c23d5555",
+      "t": "**Codex CLI は無料でインストールできます。** OpenAI のモデルを使うには、CLI アクセスが含まれる ChatGPT アカウントでサインインするか、別途課金される API キーを使用します。サインインせずにローカルモデルを実行することもできました。"
     },
     "alt:claude-code:app:codex-cli.rev.good[0]": {
       "h": "83240088b5f9",
@@ -281,8 +281,8 @@
       "t": "**使い慣れた操作の一部を引き継げます。** AGENTS.md のプロジェクト指示を読み込み、承認とサンドボックスの設定を選べます。また、スキル、ヘルパーエージェント、接続済みツール、フック、プラグインをターミナルで一覧表示できます。"
     },
     "alt:claude-code:app:codex-cli.rev.bad[0]": {
-      "h": "4d4aae12f39d",
-      "t": "**ファイルの編集には取り消し機能がありません。** Esc キーを2回押すとチャットでは戻れますが、ファイルは元に戻りません。作業は Git に保存し、変更は1つずつ確認してください。小規模なローカルモデルは、後の編集でテストに合格するまで、ある試行でコードを壊していました。"
+      "h": "709fe48c24bb",
+      "t": "**ファイルの編集には取り消し機能がありません。** Esc キーを2回押すとチャットでは戻れますが、ファイルは元に戻りません。作業は Git に保存し、変更は1つずつ確認してください。"
     },
     "alt:claude-code:app:codex-cli.rev.bad[1]": {
       "h": "5f1e0ee0001c",
@@ -337,8 +337,8 @@
       "t": "**可能な範囲でAGENTS.mdに指示をまとめ、** 元に戻すにはGitを使います。"
     },
     "alt:claude-code:compat.table.caption": {
-      "h": "9fd529a051f7",
-      "t": "どのアプリもコードを直接編集するため、変換が必要なプロジェクトファイルはありません。権限、スキル、フックの設定方法はアプリごとに異なります。"
+      "h": "b033697dac8b",
+      "t": "これらのツールは既存のフォルダを開きます。T3 Code は選択したエージェントを実行するため、4 つ目のエージェントとしては採点していません。"
     },
     "alt:claude-code:compat.table.col[0]": {
       "h": "cd20ee42e310",
@@ -365,16 +365,16 @@
       "t": "フォルダに両方のファイルがある場合、OpenCodeはAGENTS.mdを使います。Claude AgentモードではClaude Codeの指示は無視されます。Undoは無視対象のファイルと**2 MBを超える新規ファイル**を対象にしません。"
     },
     "alt:claude-code:compat.table.row[1].c[0]": {
-      "h": "0ef7eb9d4f68",
-      "t": "設定で追加した場合のみ"
+      "h": "f607aebffef1",
+      "t": "Claude Code は引き続き CLAUDE.md を読み込みます"
     },
     "alt:claude-code:compat.table.row[1].c[1]": {
-      "h": "5e2c23eca99c",
-      "t": "ファイル編集を元に戻す機能はありません"
+      "h": "16f98a0b02c1",
+      "t": "別のコピーを作るには New worktree を選択します"
     },
     "alt:claude-code:compat.table.row[1].c[2]": {
-      "h": "08f50ae407ee",
-      "t": "Codex CLI は AGENTS.md を読み込みます。設定で CLAUDE.md を代替ファイル名に追加すると、AGENTS.md がない場合に読み込まれます。Esc を 2 回押してもチャット内を前に戻るだけなので、ファイル編集を戻すには Git を使います。"
+      "h": "4781e33de573",
+      "t": "同じフォルダを開いて Claude Code を選択します。スキルを表示するには $ を入力します。Settings → Tools の Found in your agents で MCP サーバーを確認してください。"
     },
     "alt:claude-code:cred[0].text": {
       "h": "033f7d52de60",
@@ -401,8 +401,8 @@
       "t": "ターミナル上のClaude Code。1つのセッションは入力待ち、1つは作業中、2つは完了"
     },
     "orig:claude-code:ch[0].fit": {
-      "h": "9d248eeb598a",
-      "t": "Googleのモデルを使ってターミナルで作業するなら"
+      "h": "f5dd4dad9f73",
+      "t": "Claude Code を維持しつつ、Codex や OpenCode と並べて変更を確認したい場合"
     },
     "orig:claude-code:perf.summary": {
       "h": "d04d0e92fcee",
@@ -493,16 +493,16 @@
       "t": "。"
     },
     "cmp:claude-code:gridIntro": {
-      "h": "c5268cc69851",
-      "t": "**3つのアプリはすべて、プロジェクト指示、権限、スキル、ヘルパーエージェントに対応しています。** Claude CodeとOpenCodeはUndoで元に戻せる変更の制限を説明しています。Codex CLIにはファイル編集を元に戻す機能がありません。\n\nOpenCodeはより多くのモデルプロバイダーに対応しています。Anthropicなら、パソコンの電源が切れていてもClaude Codeの予約ジョブを実行できます。Codex CLIでは、Codex Cloudでセッションを開けます。"
+      "h": "50c77e733d92",
+      "t": "**Claude Code、OpenCode、Codex CLI は、プロジェクト指示、権限設定、スキル、ヘルパーエージェントに対応しています。** T3 Code はこれら 3 つを 1 つのウィンドウで使えるため、ワークスペースとして別枠で比較しています。Claude Code と OpenCode は元に戻せる範囲に制限があると明記しており、Codex CLI にはファイル編集を元に戻す機能がありません。\n\nOpenCode はより多くのモデルプロバイダーに対応しています。Anthropic はパソコンの電源がオフの間も Claude Code のスケジュール済みジョブを実行でき、Codex CLI は Codex Cloud 上でセッションを開けます。"
     },
     "cmp:claude-code:takeaway": {
-      "h": "e4a3c0771b52",
-      "t": "**OpenCode に切り替える**場合は、異なるモデルプロバイダーを使いたい場合や、公開プロジェクトでの無料モデルも含め、モデルをローカルで実行したい場合です。\n\n**Codex CLI に切り替える**場合は、ターミナルで OpenAI のモデルを使いたい場合、Ollama や LM Studio を通じて自分のパソコンでモデルを使いたい場合、または Codex Cloud のセッションを使いたい場合です。OpenAI のモデルには ChatGPT プランまたは API クレジットが必要ですが、ローカルモデルにはどちらも不要です。**Codex CLI にはファイル編集の取り消し機能がないため、Git が戻る手段になります。**\n\n**Claude Code を使い続ける**場合は、Claude の設定やフックに依存している場合、またはノートパソコンを閉じている間に Anthropic にスケジュールジョブを実行させたい場合です。"
+      "h": "cbed96b361b8",
+      "t": "別のモデルプロバイダーを使いたい場合や、公開プロジェクトでの無料モデルを含めローカルでモデルを実行したい場合は、**OpenCode に切り替えてください**。\n\nターミナルで OpenAI のモデルを使いたい場合や、Ollama や LM Studio を通じて自分のパソコンでモデルを動かしたい場合、あるいは Codex Cloud でセッションを開きたい場合は、**Codex CLI に切り替えてください**。CLI 自体は無料です。OpenAI モデルは対象プランの ChatGPT 利用枠、または別途課金される API キーを使用します。ローカルモデルにはどちらも不要です。**Codex CLI にはファイル編集の取り消し機能がないため、元に戻すには Git を使います。**\n\nClaude Code と Codex の変更をまとめて確認したい場合は、**T3 Code を試してみてください**。各エージェントのアカウントはそのまま使います。\n\nClaude の設定やフックに依存している場合や、ノートパソコンを閉じている間も Anthropic にスケジュール済みジョブを実行させたい場合は、**Claude Code を使い続けてください**。"
     },
     "cmp:claude-code:method": {
-      "h": "703336e64028",
-      "t": "2026 年 12 月に Codex CLI 0.180.0、Claude Code 2.1.355、OpenCode 2.6.7 を確認しました。機能は開発元のドキュメントと公開コード、料金は開発元の料金表を参照しました。評価は、どのアプリがより優れたコードを書くかを測るものではありません。\n\n3 つのアプリすべてで AI モデルを動かさず、ターミナル上で 3 つのスクリプトジョブの所要時間を計りました。\n\n各機能は、完全対応なら 1 点、一部対応なら 0.5 点です。パソコンの電源が切れていてもスケジュール済みジョブを実行できる項目では、別のマシンを起動したままにする必要があるため、OpenCode は 0.5 点です。Codex CLI も、クラウドセッションは使えますが CLI にスケジュール済みジョブのコマンドがないため、この項目は 0.5 点です。\n\nユーザーからの評価は、各アプリのレポートに記載した情報源を参照しました。肯定的なレポートは 1 点、賛否のあるレポートは 0.5 点です。\n\nClaude Code と OpenCode は、2025 年 12 月から 2026 年 11 月まで、毎月日付と番号が付いたリリースがありました。Codex CLI も同じ各月に安定版をリリースしており、2025 年 12 月 4 日の rust-v0.65.0 から 2026 年 11 月 18 日の rust-v0.170.0 まで確認できました。\n\nClaude Code と OpenCode のスクリーンショットは各開発元から提供されたもので、異なるプロジェクトが表示されています。一部には以前のモデルが使われています。Codex CLI の画像は 2 枚とも、2026 年 12 月 24 日に同じ Mac でバージョン 0.180.0 と qwen3:8b モデルを使い、サインインせずに撮影しました。プロジェクト内のファイルで、各ジョブの進め方をモデルに指示しました。テストの前の試行は失敗しました。そのうち 1 回ではモデルがショップのコードを変更したうえで、すべてのテストに合格したと回答しました。\n\nこのガイドの草稿を作成した Claude Code と Claude モデルは Anthropic 製です。OpenAI の GPT が編集しました。Google の Gemini と Meta の Muse がユーザーからのレポートの整理を支援しました。OpenAI、Google、Meta はコーディングツールも開発しています。"
+      "h": "57bd1dd71d3b",
+      "t": "2026 年 12 月に Codex CLI 0.180.0、Claude Code 2.1.355、OpenCode 2.6.7 を確認しました。機能は開発元のドキュメントと公開コード、料金は開発元の料金表を参照しました。評価は、どのアプリがより優れたコードを書くかを測るものではありません。\n\n3 つのアプリすべてで AI モデルを動かさず、ターミナル上で 3 つのスクリプトジョブの所要時間を計りました。\n\n各機能は、完全対応なら 1 点、一部対応なら 0.5 点です。パソコンの電源が切れていてもスケジュール済みジョブを実行できる項目では、別のマシンを起動したままにする必要があるため、OpenCode は 0.5 点です。Codex CLI も、クラウドセッションは使えますが CLI にスケジュール済みジョブのコマンドがないため、この項目は 0.5 点です。\n\nユーザーからの評価は、各アプリのレポートに記載した情報源を参照しました。肯定的なレポートは 1 点、賛否のあるレポートは 0.5 点です。\n\nClaude Code と OpenCode のスクリーンショットは各開発元から提供されたもので、異なるプロジェクトが表示されています。一部には以前のモデルが使われています。Codex CLI の画像は 2 枚とも、2026 年 12 月 24 日に同じ Mac でバージョン 0.180.0 と qwen3:8b モデルを使い、サインインせずに撮影しました。プロジェクト内のファイルで、各ジョブの進め方をモデルに指示しました。テストの前の試行は失敗しました。そのうち 1 回ではモデルがショップのコードを変更したうえで、すべてのテストに合格したと回答しました。\n\nこのガイドの草稿を作成した Claude Code と Claude モデルは Anthropic 製です。OpenAI の GPT が編集しました。Google の Gemini と Meta の Muse がユーザーからのレポートの整理を支援しました。OpenAI、Google、Meta はコーディングツールも開発しています。"
     },
     "cmp:claude-code:row:project-instructions.note": {
       "h": "f21dd8818d8b",
@@ -725,16 +725,16 @@
       "t": "OpenCode の権限"
     },
     "cmp:claude-code:link[0]": {
-      "h": "a28c62554f55",
-      "t": "Claude Code の設定"
+      "h": "c0aca1aa4cae",
+      "t": "T3 Code レビュー"
     },
     "cmp:claude-code:link[1]": {
-      "h": "ddbfd197b92c",
-      "t": "Codex CLI"
+      "h": "09ffc8a855e8",
+      "t": "Codex CLI のサインインと課金"
     },
     "cmp:claude-code:link[2]": {
-      "h": "9ac1a92890bd",
-      "t": "Windows 版 ChatGPT デスクトップアプリ"
+      "h": "ffe0ceda3bac",
+      "t": "T3 Code の MCP 設定"
     },
     "gr:alternatives/claude-code:Claude Code:Compatibility.s": {
       "h": "2a89f3794867",
@@ -755,6 +755,42 @@
     "alt:claude-code:app:opencode.rev.clip.alt": {
       "h": "424dd7fdf5a2",
       "t": "架空の Summit Studio プロジェクトを開いた OpenCode Web 版。メッセージ欄に @src/ と入力するとファイルメンションピッカーが開き、TypeScript ファイルと CSS ファイルをスクロールした後、ピッカーを閉じて入力欄をクリアします。"
+    },
+    "orig:claude-code:ch[1].fit": {
+      "h": "9d248eeb598a",
+      "t": "Googleのモデルを使ってターミナルで作業するなら"
+    },
+    "orig:claude-code:ch[2].fit": {
+      "h": "20cd4534d173",
+      "t": "選んだモデルで変更ごとに Git へコミットする無料・オープンソースのターミナル支援ツール向け"
+    },
+    "cmp:claude-code:link[5]": {
+      "h": "9ac1a92890bd",
+      "t": "Windows 版 ChatGPT デスクトップアプリ"
+    },
+    "cmp:claude-code:link[4]": {
+      "h": "ddbfd197b92c",
+      "t": "Codex CLI"
+    },
+    "cmp:claude-code:link[3]": {
+      "h": "a28c62554f55",
+      "t": "Claude Code の設定"
+    },
+    "orig:claude-code:ch[3].fit": {
+      "h": "6a1059012a0e",
+      "t": "選んだモデルで動かせる無料・オープンソースのエージェント向け"
+    },
+    "alt:claude-code:compat.table.row[2].c[0]": {
+      "h": "0ef7eb9d4f68",
+      "t": "設定で追加した場合のみ"
+    },
+    "alt:claude-code:compat.table.row[2].c[1]": {
+      "h": "5e2c23eca99c",
+      "t": "ファイル編集を元に戻す機能はありません"
+    },
+    "alt:claude-code:compat.table.row[2].c[2]": {
+      "h": "08f50ae407ee",
+      "t": "Codex CLI は AGENTS.md を読み込みます。設定で CLAUDE.md を代替ファイル名に追加すると、AGENTS.md がない場合に読み込まれます。Esc を 2 回押してもチャット内を前に戻るだけなので、ファイル編集を戻すには Git を使います。"
     }
   }
 }

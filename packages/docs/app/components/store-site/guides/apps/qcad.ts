@@ -8,8 +8,6 @@ export const qcad: AppGuide = {
   id: "qcad",
   name: "QCAD Community",
   path: "/apps/reviews/qcad/",
-  quickTake:
-    "Choose **QCAD Community** for a drawing you need to print on a single sheet at a precise scale.",
   title: "QCAD Community review: Can it replace AutoCAD?",
   description:
     "QCAD Community is a free 2D drafting app for DXF drawings and scaled PDFs. Keep AutoCAD if clients need DWG files or editable sheet layouts.",
@@ -152,7 +150,7 @@ export const qcad: AppGuide = {
     },
   ],
   takeaway:
-    "**Use QCAD Community for self-contained DXF drawings and single-sheet PDFs.** You can type coordinates, repeat details and set the scale yourself.\n\nDWG support and links to other drawings go away when the Professional trial ends.\n\nIts Features grade reflects the comparison with AutoCAD, including 3D modeling and sheet sets. You can do without those for a simple 2D plan.\n\n**Keep AutoCAD for jobs that have to come back as DWG.** Our saved DXFs lost links between symbols and their values, and sheets lost their plan images.",
+    "**Use QCAD Community for self-contained DXF drawings and single-sheet PDFs.** You can type coordinates, repeat details and set the scale yourself.\n\nDWG support and links to other drawings go away when the Professional trial ends. If you need DWG now and then, QCAD Professional costs $48 once.\n\nIts Features grade reflects the comparison with AutoCAD, including 3D modeling and sheet sets. You can do without those for a simple 2D plan.\n\n**Keep AutoCAD for jobs that have to come back as DWG.** Our saved DXFs lost links between symbols and their values, and sheets lost their plan images.",
   feedback:
     "We built QCAD Community 27.1.0.0 from source on Linux (Debian 13.7) and made small changes for our Qt setup. We used a script to prepare our own starting drawings, then made the edits in QCAD’s window.",
   method: [
@@ -192,7 +190,7 @@ export const qcad: AppGuide = {
       "AutoCAD is the reference for its own format, so its Compatibility says Native. Overall leaves it out.",
     ],
     [
-      "The Features grade compares QCAD Community with AutoCAD’s professional tools and gives every row equal weight. Five features require QCAD Professional and earn no points for Community: DWG files, copies along a path, dimension styles, sheet viewports and linked drawings.",
+      "The Features grade gives every row equal weight. QCAD Community gets no credit for DWG files, copies along a path, sheet viewports or linked drawings. It gets half credit for drawing-wide dimension settings.",
     ],
     [
       "Community doesn’t include them. The grade doesn’t rate how well QCAD Community handles a simple 2D drawing.",
@@ -262,7 +260,7 @@ export const qcad: AppGuide = {
     "layer-controls":
       "Hide layers to simplify the view or lock them to prevent accidental changes. QCAD also lists an option to show only the active layer.",
     "dimension-styles":
-      "QCAD lists named dimension styles as a Professional feature.",
+      "Changing text height updated our dimension. Saving named styles requires QCAD Professional.",
     "geometric-constraints":
       "QCAD Community can draw a parallel line, but it doesn’t keep the lines parallel when you rotate one.",
     "sheet-layouts":
@@ -279,8 +277,8 @@ export const qcad: AppGuide = {
   reports: [
     {
       name: "AutoCAD",
-      love: "One AutoCAD user especially likes **drafting from the keyboard**.",
-      miss: "Another felt overwhelmed after two days of tutorials.",
+      love: "**Drafting from the keyboard.**",
+      miss: "**An easier start** for beginners learning the tools.",
       quotes: [
         {
           emphasis: "love the keyboard/commandline integration",
@@ -298,8 +296,8 @@ export const qcad: AppGuide = {
     },
     {
       name: "QCAD Community",
-      love: "One QCAD user likes **how much you can do by typing**. Another found it straightforward. Neither named the edition.",
-      miss: "The same user who liked the price missed **3D modeling**. An architect coming from other CAD software found **the workflow unfamiliar**.",
+      love: "**Straightforward keyboard drafting.** The reports don’t specify which edition.",
+      miss: "**3D modeling** and a more familiar workflow for people switching CAD tools.",
       quotes: [
         {
           emphasis: "love about qcad is how keyboard-driven it is",

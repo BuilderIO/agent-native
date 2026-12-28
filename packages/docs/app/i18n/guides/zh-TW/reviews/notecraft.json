@@ -57,12 +57,12 @@
       "t": "NoteCraft 桌面版會將筆記儲存在一般資料夾中。我們嘗試搬移五本 OneNote 筆記本，並檢查圖片、手寫內容和頁面日期的狀況。"
     },
     "rev:notecraft:v.intro": {
-      "h": "714162796d63",
-      "t": "錯誤行上的醒目標示可能會改變筆記的含義。匯入 **NoteCraft** 後，請檢查筆跡。"
+      "h": "416b308123db",
+      "t": "**NoteCraft** 讓你在電腦的資料夾中擁有自由格式的筆記本。若要與他人共同編輯筆記本，請保留 OneNote。"
     },
     "rev:notecraft:v.good[0]": {
-      "h": "113f639b5453",
-      "t": "**您可以匯入 OneNote 筆記本。**匯入工具成功轉換了我們試用的每本筆記本，但有些筆記本被標示缺少圖片或檔案，因此請保留原始檔。"
+      "h": "140d3c723461",
+      "t": "**請使用 NoteCraft 獨立的匯入工具來處理 OneNote 筆記本。**它成功轉換了我們試用的每本筆記本，但有些筆記本被標示缺少圖片或檔案，因此請保留原始檔。"
     },
     "rev:notecraft:v.good[1]": {
       "h": "8654a0469452",
@@ -77,20 +77,20 @@
       "t": "**不使用 NoteCraft 也能閱讀筆記。** NoteCraft 桌面版會將每個頁面連同文字和圖片儲存在資料夾中。若要在另一台電腦上使用，請將筆記本放在透過 Dropbox 或 iCloud 同步的資料夾中。"
     },
     "rev:notecraft:v.bad[0]": {
+      "h": "c84556cad96f",
+      "t": "**在 Agent-Native 中匯出失敗。**File 選單當機沒有回應，而刪除頁面或節區則會跳出資源回收筒錯誤。"
+    },
+    "rev:notecraft:v.bad[1]": {
       "h": "4a635c475a00",
       "t": "**底線可能會指向錯誤的句子。** 底線和醒目標示可能會比它們標記的文字高出約兩行。"
     },
-    "rev:notecraft:v.bad[1]": {
+    "rev:notecraft:v.bad[2]": {
       "h": "d25d35f1768a",
       "t": "**NoteCraft 的開發者稱它為早期版本。**由於它沒有以受信任的憑證簽署，你的電腦可能會對下載提出警告。"
     },
-    "rev:notecraft:v.bad[2]": {
+    "rev:notecraft:v.bad[3]": {
       "h": "576f4d50992a",
       "t": "**共用或隨身使用都不方便。** 在 NoteCraft 桌面版中，兩個人可以使用同一個資料夾，但必須輪流操作。它沒有 iPhone 或 iPad 應用程式，Android 版也仍是測試版。"
-    },
-    "rev:notecraft:v.bad[3]": {
-      "h": "f09f3f42d245",
-      "t": "**把筆記本送回 OneNote 會遇到問題。** 我們找到匯入 OneNote 章節的方法，但找不到將可編輯筆記本送回去的方法。"
     },
     "rev:notecraft:win.alt": {
       "h": "1abf500756b4",
@@ -105,16 +105,16 @@
       "t": "包含虛構渡輪啟航任務的 NoteCraft 待辦清單。"
     },
     "rev:notecraft:method[0][0]": {
-      "h": "8be1b7dfed6b",
-      "t": "在檔案評等部分，我們在 Linux 上檢查了 NoteCraft 0.0.44 命令列匯入工具從公開測試集中擷取的 9 個 .one 節區與 1 個 .onepkg 筆記本封裝檔的文字內容，10 個檔案全數通過。我們並未將複本匯回 OneNote。"
+      "h": "f5f5a66093b7",
+      "t": "在另一項獨立測試中，我們在 Linux 上檢查了 NoteCraft 0.0.44 命令列匯入工具從公開測試集中擷取的 9 個 .one 節區與 1 個 .onepkg 筆記本封裝檔的文字內容，10 個檔案全數通過。我們並未將複本匯回 OneNote。"
     },
     "rev:notecraft:method[1][0]": {
       "h": "7b83a35117ec",
       "t": "在另一項 Mac 檢查中，5 本課程筆記本中有 2 本各包含超過 1,000 張圖片。我們在其中 1 本筆記本的兩頁中檢查了畫筆落點。"
     },
     "rev:notecraft:method[2][0]": {
-      "h": "6424c51b4531",
-      "t": "在 Agent-Native Desktop 0.2.2099 中的 NoteCraft 0.0.34 裡，檔案選單凍結了，「傳送頁面」給出匯出錯誤；它在網頁版 0.0.42 中可以運作。"
+      "h": "7d879367e397",
+      "t": "在我們的 Mac 上，Agent-Native 中的 NoteCraft 0.0.42 無法匯入檔案，檔案選擇器始終沒有開啟。在 Agent-Native Desktop 0.2.2099 中的 NoteCraft 0.0.34 裡，檔案選單凍結了，「傳送頁面」給出匯出錯誤；它在網頁版 0.0.42 中可以運作。"
     },
     "rev:notecraft:method[3][0]": {
       "h": "b8e757bb181c",
@@ -129,8 +129,8 @@
       "t": "NoteCraft 可以開啟我的 OneNote 筆記本嗎？"
     },
     "rev:notecraft:compat.body": {
-      "h": "09f8e51a60e5",
-      "t": "**受密碼保護的區段和頁面日期不會隨匯入一起過來。**"
+      "h": "febc1d8f49b7",
+      "t": "**NoteCraft 的獨立匯入工具會略過受密碼保護的區段和原始頁面日期。**"
     },
     "rev:notecraft:compat.evidence": {
       "h": "9c7185926fd1",
@@ -141,8 +141,8 @@
       "t": "您要匯入的內容"
     },
     "rev:notecraft:compat.table.takeaway": {
-      "h": "621f542abfd8",
-      "t": "**那個 A 只涵蓋匯入的文字。** 十個檔案都通過了那項檢查；圖片和手寫內容不計入這項評分。"
+      "h": "45ef9d13678f",
+      "t": "**在 Agent-Native 中的 NoteCraft 無法匯入檔案。** 以下結果適用於獨立的匯入工具。"
     },
     "rev:notecraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -217,8 +217,8 @@
       "t": "我能跨頁面搜尋，同時不遺失目前位置嗎？"
     },
     "rev:notecraft:story:searching-in-notecraft.body": {
-      "h": "3614c4902475",
-      "t": "**搜尋結果會保留在開啟頁面的旁邊。**你可以來回查看符合項目，而不必重新開始。\n\n設定好文字讀取器後，NoteCraft 0.0.44 只憑一張圖片中出現過的詞語就找到了正確的筆記。它誤讀了該圖片的三個早期版本，因此沒有結果並不代表沒有符合項目。"
+      "h": "c5bef7f7d638",
+      "t": "**搜尋結果會保留在開啟頁面的旁邊。**你可以來回查看符合項目，而不必重新開始。\n\nAgent-Native 中的 NoteCraft 0.0.42 無法讀取我們圖片中的文字，因為缺少文字讀取器所需的檔案。\n\n另行設定好文字讀取器後，NoteCraft 0.0.44 只憑一張圖片中出現過的詞語就找到了正確的筆記。它誤讀了該圖片的三個早期版本，因此沒有結果並不代表沒有符合項目。"
     },
     "rev:notecraft:story:searching-in-notecraft.img[0].alt": {
       "h": "131bdfcd44c9",
@@ -285,20 +285,20 @@
       "t": "「應用程式與模組」中的 NoteCraft"
     },
     "rev:notecraft:note:open-onenote": {
-      "h": "7043c60032f3",
-      "t": "NoteCraft 的 Mac 匯入工具轉換了全部五本筆記本，但標記了其中兩本遺失的圖片或檔案。鋼筆筆跡可能高出約兩行。"
+      "h": "2777e8814981",
+      "t": "在我們的 Mac 上，Agent-Native 中的 NoteCraft 0.0.42 無法匯入檔案，檔案選擇器始終沒有開啟。NoteCraft 獨立的 Mac 匯入工具轉換了全部五本筆記本，但標記了其中兩本遺失的圖片或檔案。鋼筆筆跡可能高出約兩行。"
     },
     "rev:notecraft:note:take-out": {
       "h": "858e34721f50",
       "t": "OneNote 網頁版匯出需要使用個人 OneDrive 筆記本。NoteCraft 自家的桌面應用程式會將頁面存放在資料夾中，但在 Agent-Native 中，「Send Page」無法匯出筆記本。"
     },
     "rev:notecraft:note:ink-to-text": {
-      "h": "6eb92eccf87b",
-      "t": "NoteCraft 的文字辨識工具需要設定，且是為列印文字設計的。我們還沒測試它辨識手寫文字的效果。"
+      "h": "a8ab3934e71a",
+      "t": "在 Mac 上，兩次選擇「Ink to Text」都導致 Agent-Native 中的 NoteCraft 0.0.42 當機。我們已儲存的筆畫保留了下來，但並沒有轉換成文字。"
     },
     "rev:notecraft:note:search-pictures": {
-      "h": "65593cf661d8",
-      "t": "NoteCraft 的文字辨識器需要先設定。它在一張圖片中找到了拉丁字母印刷單字，但誤讀了三個較早版本。"
+      "h": "9392d298ef7a",
+      "t": "Agent-Native 中的 NoteCraft 0.0.42 無法讀取圖片中的文字，因為它的文字辨識器所需的檔案遺失。"
     },
     "rev:notecraft:note:password": {
       "h": "f142642f7060",
@@ -357,8 +357,8 @@
       "t": "Homebrew 顯示，在我們檢查的 12 個月中，每個月都有 OneNote for Mac 的新版本。"
     },
     "rev:notecraft:perf": {
-      "h": "29a97bb1ce11",
-      "t": "**NoteCraft 貼上 176,000 字的筆記只花了大約五分之一秒。** OneNote 需要略超過三秒。剪下整篇筆記並復原剪下，在 NoteCraft 中也花了五分之一秒或更短。每項在 OneNote 中都花了大約一秒半。\n\n**NoteCraft 幾乎立刻就開啟了整篇筆記。在 AFFiNE 中，等待時間接近 18 秒。** 日常筆記的差距可能小於這個 176,000 字範例。選擇 HTML 可以在 NoteCraft 中保留表格文字。存檔的筆記是完整的，但純文字匯出遺失了表格中的全部 1,332 字。這裡的匯出時間指的是 HTML。"
+      "h": "29cb35219ebb",
+      "t": "**NoteCraft 開啟整篇筆記的速度遠快於 AFFiNE。** 對於日常筆記，差距可能比這篇 176,000 字的範例小。若要在 NoteCraft 中保留表格文字，請選擇 HTML。儲存的筆記是完整的，但純文字匯出遺失了表格中全部 1,332 字。此處的匯出時間是 HTML 的時間。"
     },
     "rev:notecraft:method[7][0]": {
       "h": "ae8e694cd403",
@@ -381,16 +381,16 @@
       "t": "NoteCraft Desktop 0.0.42 裡開啟著一個虛構的五頁筆記本，在 Search all pages 輸入 Aurora 會在頁面旁開啟結果下拉框，並在五個相符中反白相符的 closing-notes 片段，然後清除搜尋即回到開啟的頁面"
     },
     "rev:notecraft:story:searching-in-notecraft.img[1].alt": {
-      "h": "03f599ab0018",
-      "t": "NoteCraft 0.0.44 搜尋框中輸入了 QUERCUS，顯示 Bench Notebook > General 下唯一匹配的筆記 Bench Scan，片段為 quercus 1 1"
+      "h": "304d8eb5e07c",
+      "t": "在 NoteCraft 搜尋框中輸入 QUERCUS，顯示唯一符合的筆記 Bench Scan（位於 Bench Notebook > General 下），摘要內容為 quercus 1 1"
     },
-    "rev:notecraft:story:searching-in-notecraft.img[1].detail": {
-      "h": "3c8b445822ff",
-      "t": "印刷文字搜尋結果"
+    "rev:notecraft:v.bad[4]": {
+      "h": "056e50b9d2f0",
+      "t": "**保留原始筆記本。** NoteCraft 的獨立匯入工具可轉換 OneNote 章節，但我們找不到將可編輯筆記本送回去的方法。"
     },
-    "rev:notecraft:quickTake": {
-      "h": "bf5e2c16bdff",
-      "t": "選擇 **NoteCraft** 在桌面資料夾中保存個人筆記。共享筆記本應放在別處。"
+    "rev:notecraft:note:history": {
+      "h": "a71b92c3a1a8",
+      "t": "在 Agent-Native 的 NoteCraft 0.0.42 中，我們的編輯在重新啟動後仍保留下來，但 Page Versions 只列出目前的頁面，我們無法還原較早的副本。"
     }
   }
 }

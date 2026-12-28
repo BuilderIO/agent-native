@@ -49,16 +49,16 @@
       "t": "**Escolha o Vikunja se você compartilha projetos e alguém pode administrar um servidor, ou se vai pagar €10 por mês para compartilhar com sua família na hospedagem dele.** Continue com o Todoist se você usa muito o celular, depende de datas como “every third Friday” ou quer começar de graça sem configurar nada."
     },
     "rev:vikunja:feedback": {
-      "h": "ede6e5946d1c",
-      "t": "Usamos o Vikunja 2.9.1 em um navegador em um Mac, na nossa própria cópia local com contas descartáveis e tarefas inventadas, incluindo compartilhar um projeto com uma segunda conta local e criar um link de compartilhamento. Não testamos compartilhamento em equipe, a hospedagem paga, uma conta real do Todoist, lembretes por e-mail nem os aplicativos de telefone. O que dizemos sobre isso vem das próprias páginas do Vikunja. O arquivo CSV tinha duas linhas que fizemos no layout do Todoist, não um arquivo salvo pelo Todoist."
+      "h": "53ebf21e99e1",
+      "t": "Usamos o Vikunja 2.9.1 em um navegador em um Mac, na nossa própria cópia local com contas descartáveis e tarefas inventadas, incluindo compartilhar um projeto com uma segunda conta local e criar um link de compartilhamento. Testamos uma amostra de duas linhas e um CSV exportado do Todoist. Usamos a documentação do fabricante para importação direta, hospedagem paga, lembretes por e-mail e apps para celular."
     },
     "rev:vikunja:desc": {
       "h": "81dd4456504f",
       "t": "Vikunja é um app de tarefas de código aberto que você executa no seu próprio servidor ou paga para hospedar, com projetos compartilhados em formato de lista, quadro, tabela ou linha do tempo. Os apps para celular ainda não estão prontos, e as repetições de datas são mais simples que as do Todoist."
     },
     "rev:vikunja:v.intro": {
-      "h": "40dfc6f0cd58",
-      "t": "Prazos semanais podem desaparecer sem aviso quando você importa um CSV no formato do Todoist para o **Vikunja** auto-hospedado."
+      "h": "746fe1abbf02",
+      "t": "Faça a auto-hospedagem do **Vikunja** para compartilhar projetos sem pagar por pessoa. O Todoist oferece mais opções para tarefas recorrentes."
     },
     "rev:vikunja:v.good[0]": {
       "h": "99fbde328fd6",
@@ -97,8 +97,8 @@
       "t": "Posso transferir minhas tarefas do Todoist para o Vikunja?"
     },
     "rev:vikunja:compat.body": {
-      "h": "f5d3e4cabe7d",
-      "t": "**Defina as colunas você mesmo ao importar um CSV no estilo Todoist.** O mapeamento padrão do Vikunja pode transformar linhas em tarefas urgentes sem título e sem datas, e não testamos um arquivo exportado direto do Todoist."
+      "h": "1e76f036aa09",
+      "t": "**Sete tarefas viraram onze linhas** quando importamos um CSV do Todoist. Mesmo depois de mapearmos as colunas, a subtarefa perdeu o vínculo com a tarefa pai."
     },
     "rev:vikunja:compat.evidence": {
       "h": "0f008dec05a6",
@@ -109,8 +109,8 @@
       "t": "O que você importa"
     },
     "rev:vikunja:compat.table.takeaway": {
-      "h": "9743c8963593",
-      "t": "Um prazo recorrente desapareceu sem aviso em nosso exemplo de duas linhas. Não testamos uma transferência direta ou um CSV exportado pelo próprio Todoist."
+      "h": "e8a15714489e",
+      "t": "**Não confie em uma importação CSV para datas de vencimento.** Nenhuma das 16 datas que digitamos no Todoist chegou certa, e as prioridades foram invertidas. Parte da perda vem da exportação do Todoist, que omite a próxima data de uma tarefa recorrente. “Toda sexta-feira” perdeu a data e a repetição. Os títulos das tarefas chegaram nos 10 modelos que abrimos, que não tinham datas."
     },
     "rev:vikunja:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -121,20 +121,20 @@
       "t": "O que esperar"
     },
     "rev:vikunja:compat.table.row[0].c[0]": {
-      "h": "80259beac1fb",
-      "t": "Consta no guia de importação"
+      "h": "1a367c79441e",
+      "t": "Configuração necessária"
     },
     "rev:vikunja:compat.table.row[0].c[1]": {
-      "h": "53ba0515e2c3",
-      "t": "O guia do Vikunja lista o Todoist entre as opções de importação. Nenhuma conta do Todoist foi conectada neste teste."
+      "h": "d9ce86f081e8",
+      "t": "Em um servidor auto-hospedado, o importador do Todoist do Vikunja fica desativado por padrão. O administrador do servidor precisa registrá-lo no Todoist e ativá-lo. Não tentamos esse caminho."
     },
     "rev:vikunja:compat.table.row[1].c[0]": {
-      "h": "d41c37d34175",
-      "t": "Funciona depois de mapear as colunas"
+      "h": "91dea5418caf",
+      "t": "Datas perdidas ou erradas"
     },
     "rev:vikunja:compat.table.row[1].c[1]": {
-      "h": "e93008ad28cf",
-      "t": "Escolher as colunas de título e data de entrega e deixar a prioridade em branco preservou os nomes das tarefas e a data comum. @Rooms permaneceu no título, e **“every Friday” perdeu tanto a data quanto a repetição**."
+      "h": "5aaec6e5e2be",
+      "t": "Em uma amostra separada de duas linhas, escolher as colunas de título e data de entrega e deixar a prioridade em branco preservou os nomes das duas tarefas. @Rooms permaneceu no título, e **“every Friday” perdeu tanto a data quanto a repetição**."
     },
     "rev:vikunja:story:sharing-in-vikunja.heading": {
       "h": "8ca830222fe8",
@@ -285,12 +285,12 @@
       "t": "Demonstração do Vikunja"
     },
     "rev:vikunja:rep:fb[0].love": {
-      "h": "0ff01119bc2d",
-      "t": "**Compartilhar uma lista de compras.** Uma pessoa que usa o Vikunja em casa diz que a família não fica mais sem leite por falta de comunicação."
+      "h": "0176c4b03cf0",
+      "t": "**Compartilhar listas da casa** em um servidor doméstico."
     },
     "rev:vikunja:rep:fb[0].miss": {
-      "h": "c87bb08bfa49",
-      "t": "**Controles do teclado.** Uma pessoa que experimentou o Vikunja descobriu que os atalhos de teclado comuns não funcionam em todos os lugares."
+      "h": "9a05d8cbdf66",
+      "t": "**Atalhos de teclado consistentes** em todo o app."
     },
     "rev:vikunja:rep:fb[0].q[0].text": {
       "h": "e5e6ebb96437",
@@ -361,8 +361,8 @@
       "t": "O plano gratuito do Todoist salva três."
     },
     "rev:vikunja:note:import": {
-      "h": "9abf8fdccf6e",
-      "t": "O Todoist abre arquivos CSV e listas do Microsoft To Do. O Vikunja oferece importações do Todoist, Trello, TickTick e outros. Em um CSV de duas linhas feito no layout do Todoist, as próprias escolhas de colunas do Vikunja teriam gerado duas tarefas sem título e sem datas. Depois que definimos as colunas de título e data de entrega no app e deixamos a prioridade de fora, ambos os nomes e a data simples chegaram, um rótulo escrito como @Rooms permaneceu no título, e “every Friday” chegou sem data, sem repetição e sem aviso."
+      "h": "1dfc96a5aa0c",
+      "t": "O Todoist aceita arquivos CSV e listas do Microsoft To Do. Em um servidor auto-hospedado, o importador do Todoist do Vikunja fica desativado por padrão. O administrador do servidor precisa registrá-lo no Todoist e ativá-lo. O Vikunja importou nosso CSV do Todoist, mas nenhuma data de vencimento chegou certa e as prioridades foram invertidas."
     },
     "orig:todoist:plans": {
       "h": "a02571f881b4",
@@ -393,12 +393,12 @@
       "t": "Não testado"
     },
     "rev:vikunja:perf": {
-      "h": "66cddafa543d",
-      "t": "**O Vikunja importa um projeto mais rápido. O Todoist leva você à primeira tarefa antes.** Ambos marcaram 250 tarefas como concluídas em menos de dois segundos."
+      "h": "435e86bb87fc",
+      "t": "**O Vikunja importa um projeto mais rápido. O Todoist leva você à primeira tarefa mais cedo.** Ambos marcaram muitas tarefas como concluídas quase na mesma velocidade."
     },
     "orig:todoist:perf.summary": {
-      "h": "66cddafa543d",
-      "t": "**O Vikunja importa um projeto mais rápido. O Todoist leva você à primeira tarefa antes.** Ambos marcaram 250 tarefas como concluídas em menos de dois segundos."
+      "h": "435e86bb87fc",
+      "t": "**O Vikunja importa um projeto mais rápido. O Todoist leva você à primeira tarefa mais cedo.** Ambos marcaram muitas tarefas como concluídas quase na mesma velocidade."
     },
     "orig:todoist:perf.scope": {
       "h": "bc23906f083f",
@@ -433,12 +433,8 @@
       "t": "O Vikunja 2.9.1 autossediado com a lista de projetos Autumn Launch onde Share this project abre uma caixa de diálogo de link compartilhado definida como somente leitura, e Cancel fecha a caixa de volta para a lista de projetos"
     },
     "rev:vikunja:story:repeating-in-vikunja.clip.alt": {
-      "h": "c69cfa268cd4",
-      "t": "O Vikunja 2.9.1 autossediado com uma lista fictícia de manutenção do estúdio onde digitar Water studio ferns every 2 weeks cria uma tarefa com vencimento em 2 horas, abrir seu detalhe mostra Repeat Every 2 weeks, e excluí-la restaura a lista"
-    },
-    "rev:vikunja:quickTake": {
-      "h": "15fc118ff564",
-      "t": "No **Vikunja** auto-hospedado, edite as datas dentro da tarefa. Arrastar uma barra da linha do tempo pode deixar o prazo inalterado."
+      "h": "6a12207e4538",
+      "t": "Os detalhes da tarefa no Vikunja mostram que a tarefa se repete a cada duas semanas."
     }
   }
 }

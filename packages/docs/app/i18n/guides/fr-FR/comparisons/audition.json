@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:audition:lead": {
-      "h": "658d31f93d4f",
-      "t": "**Vérifiez les niveaux avant d'envoyer le mixage.** SoundCraft a transformé notre enregistrement mono en fichier stéréo plus bas."
+      "h": "ca4033efb7f3",
+      "t": "**Pour un podcast, vous n’avez peut-être besoin que de nettoyer une voix.** Un mixage complet exige de contrôler la façon dont plusieurs pistes sonnent ensemble."
     },
     "alt:audition:quickTake": {
-      "h": "f22cfaedca2b",
-      "t": "**Audacity** pour nettoyer les voix de podcasts et narration. **SoundCraft** pour mixer des enregistrements déjà propres. **Adobe Audition** pour des sauvetages difficiles et des transferts OMF."
+      "h": "ae735c48ef30",
+      "t": "Utilisez **Audacity** pour supprimer le bruit constant d'une narration.\nChoisissez **SoundCraft** pour mixer des pistes propres.\nGardez **Adobe Audition** pour les réparations difficiles ou les transferts OMF."
     },
     "alt:audition:overview": {
       "h": "d6bd6acf4af9",
@@ -129,12 +129,12 @@
       "t": "Kevin MacLeod"
     },
     "alt:audition:app:audacity.slides[1].alt": {
-      "h": "8c3da430ac1e",
-      "t": "Une phrase parlée dans Audacity 4 avec un mot surligné de 1.18 à 1.74 secondes. Un balayage doux remplace le mot sélectionné par un bloc de ton sinusoïdal solide de 1,000 Hz, puis restaure la forme d’onde parlée. Recadré."
+      "h": "6f14357db6b9",
+      "t": "Découpe d’un enregistrement vocal à 59 secondes dans Audacity puis annulation de la coupe."
     },
     "alt:audition:app:audacity.slides[1].clip.alt": {
-      "h": "8c3da430ac1e",
-      "t": "Une phrase parlée dans Audacity 4 avec un mot surligné de 1.18 à 1.74 secondes. Un balayage doux remplace le mot sélectionné par un bloc de ton sinusoïdal solide de 1,000 Hz, puis restaure la forme d’onde parlée. Recadré."
+      "h": "6f14357db6b9",
+      "t": "Découpe d’un enregistrement vocal à 59 secondes dans Audacity puis annulation de la coupe."
     },
     "alt:audition:app:audacity.rev.intro": {
       "h": "ddba946d58f5",
@@ -417,8 +417,8 @@
       "t": "Kevin MacLeod"
     },
     "orig:audition:perf.summary": {
-      "h": "cdf73527ec31",
-      "t": "**Audition et Audacity vous font moins attendre lorsqu’un long enregistrement est prêt à exporter.** Limiter et enregistrer un enregistrement d’une demi-heure ne prenait que quelques secondes dans l’un ou l’autre, contre près d’une minute dans SoundCraft, une pause que vous ressentirez à chaque nouvel export.\n\nOuvrir un long enregistrement et mixer une douzaine de pistes courtes était assez rapide dans les trois pour ne pas décider. Les autres tâches d’édition et les effets n’ont pas été chronométrés."
+      "h": "69b385ed53ee",
+      "t": "**Audition et Audacity vous font bien moins attendre que SoundCraft lorsqu'un long enregistrement est prêt à être exporté**, une pause que vous ressentirez à chaque nouvel export.\n\nL'ouverture d'un long enregistrement et le mixage d'une douzaine de pistes courtes ont été assez rapides dans les trois pour ne pas trancher. Les autres tâches de montage et les effets n'ont pas été chronométrés."
     },
     "orig:audition:perf.scope": {
       "h": "171f83ad8584",
@@ -465,8 +465,8 @@
       "t": "**Choisissez Audacity si vous enregistrez et nettoyez des voix** : podcasts, narration, cours, entretiens. Pour la plupart de ces tâches, Audition ne vous manquera pas.\n\n**Choisissez SoundCraft si vos enregistrements sont déjà propres** et que vous voulez les mixer correctement avec de la musique.\n\n**Restez sur Audition si vous restaurez des enregistrements difficiles pour gagner votre vie**, si vous dépendez de plug-ins particuliers ou si vous échangez des projets avec une équipe qui utilise des applications Adobe. Aucune des deux applications gratuites ne remplit seule les deux fonctions d’Audition.\n\nPour transférer un projet depuis Audition, prévoyez d’exporter un fichier WAV distinct pour chaque piste."
     },
     "cmp:audition:method": {
-      "h": "54f2003ca9f5",
-      "t": "Les 20 enregistrements sont des extraits de cinq secondes issus d’une collection publique créée pour la recherche sur la reconnaissance sonore. Les 20 enregistrements retouchés dans Audacity se sont ouverts dans Audition avec leurs modifications intactes.\n\nSous Linux, nous avons baissé de 3 dB une seconde de chacun des 20 enregistrements mono de cinq secondes avec Audacity 4.0.2, puis ouvert les copies WAV dans Audition.\n\nLes 20 enregistrements retouchés dans l’édition Web de SoundCraft se sont ouverts dans Audition avec leurs modifications intactes.\n\nNous avons comparé Audition, Audacity et SoundCraft selon leurs fonctionnalités, les avis des utilisateurs, leur prix et le rythme de leur développement. Les notes sur les fonctionnalités reposent sur notre utilisation des applications, leur code source et les pages d’aide de leurs créateurs.\n\nNous synthétisons les avis recueillis auprès de plusieurs sources. Les suivis de bugs et les forums d’assistance nous aident à repérer les problèmes, mais ne comptent pas dans la note des avis des utilisateurs.\n\nAgent-Native installe l’édition Web de SoundCraft. Sur un Mac, nous avons mixé six clips de voix et trois morceaux de musique.\n\nSon maximiseur a amené le mixage à −16 LUFS. Avec un clip encore sélectionné, SoundCraft n’a exporté que 20 secondes de l’émission de quatre minutes.\n\nNous avons exporté les pistes séparées avec l’outil en ligne de commande de SoundCraft.\n\nSur un Mac, SoundCraft 0.21.0 a supprimé les 22 dernières minutes d’un enregistrement de près de deux heures à 44.1 kHz dans une session à 48 kHz. Sous Linux, sa commande Bounce Mix a transformé des enregistrements mono en stéréo, avec un niveau inférieur de 3 dB sur chaque canal.\n\nLa version 3 d’Audacity mentionnée ici est la 3.7.9. La version de test de la 4.1 est sortie le December 18, 2026.\n\nDans l’édition Web de SoundCraft (0.21.0), nous avons baissé de 3 dB une seconde de chacun des 20 courts enregistrements mono. Nous avons utilisé Export Clips as Files, puis ouvert les copies WAV dans Audition.\n\nNous n’avons pas évalué le son à l’oreille.\n\nDans Audition, nous avons appliqué la même modification aux mêmes 20 enregistrements : une seconde baissée de 3 dB, enregistrée en WAV, puis fermée et rouverte. Les 20 enregistrements sur 20 ont été rouverts correctement.\n\nDans chaque fichier, rien n’a changé en dehors de la seconde retouchée, et la modification mesure 3 dB dans les 20 fichiers. Il s’agit d’un seul type de retouche sur de courts enregistrements mono ; cela ne permet donc pas de tirer de conclusions sur les projets multipistes, les effets, la stéréo ou les longs fichiers.\n\nDes modèles d’IA ont évalué des images de la forme d’onde, pas le son, et personne n’a écouté les fichiers. Un fichier a été validé avec deux votes sur trois.\n\nEnregistrements : ESC-50 (sous-ensemble ESC-10) de Karol J. Piczak, CC BY 3.0, extraits de Freesound, https://github.com/karolpiczak/ESC-50.\n\nNous avons modifié le volume.\n\nDans l’édition Web de SoundCraft, une seule utilisation de Normalize a amené deux clips au même pic visible : les formes d’onde sont passées de 14 et 27 pixels à 29 chacune. Aucune mesure audio n’a été effectuée et nous ne prétendons pas que le volume perçu est identique."
+      "h": "bfbe39dc14b4",
+      "t": "Avec Surge XT installé, nous avons rechargé SoundCraft 0.21.0 dans Agent-Native. Ses listes VST3 et CLAP étaient toutes deux vides. Les 20 enregistrements sont des extraits de cinq secondes issus d’une collection publique créée pour la recherche sur la reconnaissance sonore. Les 20 enregistrements retouchés dans Audacity se sont ouverts dans Audition avec leurs modifications intactes.\n\nSous Linux, nous avons baissé de 3 dB une seconde de chacun des 20 enregistrements mono de cinq secondes avec Audacity 4.0.2, puis ouvert les copies WAV dans Audition.\n\nLes 20 enregistrements retouchés dans l’édition Web de SoundCraft se sont ouverts dans Audition avec leurs modifications intactes.\n\nNous avons comparé Audition, Audacity et SoundCraft selon leurs fonctionnalités, les avis des utilisateurs, leur prix et le rythme de leur développement. Les notes sur les fonctionnalités reposent sur notre utilisation des applications, leur code source et les pages d’aide de leurs créateurs.\n\nNous synthétisons les avis recueillis auprès de plusieurs sources. Les suivis de bugs et les forums d’assistance nous aident à repérer les problèmes, mais ne comptent pas dans la note des avis des utilisateurs.\n\nAgent-Native installe l’édition Web de SoundCraft. Sur un Mac, nous avons mixé six clips de voix et trois morceaux de musique.\n\nSon maximiseur a amené le mixage à −16 LUFS. Avec un clip encore sélectionné, SoundCraft n’a exporté que 20 secondes de l’émission de quatre minutes.\n\nNous avons exporté les pistes séparées avec l’outil en ligne de commande de SoundCraft.\n\nSur un Mac, SoundCraft 0.21.0 a supprimé les 22 dernières minutes d’un enregistrement de près de deux heures à 44.1 kHz dans une session à 48 kHz. Sous Linux, sa commande Bounce Mix a transformé des enregistrements mono en stéréo, avec un niveau inférieur de 3 dB sur chaque canal.\n\nLa version 3 d’Audacity mentionnée ici est la 3.7.9. La version de test de la 4.1 est sortie le December 18, 2026.\n\nDans l’édition Web de SoundCraft (0.21.0), nous avons baissé de 3 dB une seconde de chacun des 20 courts enregistrements mono. Nous avons utilisé Export Clips as Files, puis ouvert les copies WAV dans Audition.\n\nNous n’avons pas évalué le son à l’oreille.\n\nDans Audition, nous avons appliqué la même modification aux mêmes 20 enregistrements : une seconde baissée de 3 dB, enregistrée en WAV, puis fermée et rouverte. Les 20 enregistrements sur 20 ont été rouverts correctement.\n\nDans chaque fichier, rien n’a changé en dehors de la seconde retouchée, et la modification mesure 3 dB dans les 20 fichiers. Il s’agit d’un seul type de retouche sur de courts enregistrements mono ; cela ne permet donc pas de tirer de conclusions sur les projets multipistes, les effets, la stéréo ou les longs fichiers.\n\nDes modèles d’IA ont évalué des images de la forme d’onde, pas le son, et personne n’a écouté les fichiers. Un fichier a été validé avec deux votes sur trois.\n\nEnregistrements : ESC-50 (sous-ensemble ESC-10) de Karol J. Piczak, CC BY 3.0, extraits de Freesound, https://github.com/karolpiczak/ESC-50.\n\nNous avons modifié le volume.\n\nDans l’édition Web de SoundCraft, une seule utilisation de Normalize a amené deux clips au même pic visible : les formes d’onde sont passées de 14 et 27 pixels à 29 chacune. Aucune mesure audio n’a été effectuée et nous ne prétendons pas que le volume perçu est identique."
     },
     "cmp:audition:row:recording.note": {
       "h": "3399c4527614",
@@ -513,8 +513,8 @@
       "t": "Audition et SoundCraft intègrent un de-esser. Audacity en propose un avec le mod Tame sibilance."
     },
     "cmp:audition:row:macros.note": {
-      "h": "68132b30e1d1",
-      "t": "Audition peut exécuter une tâche sur tout un dossier de fichiers. Audacity 4.0 ne propose pas de macros. Elles sont disponibles dans une version de test de 4.1, qui ne permet pas d’importer vos anciennes macros. Si vous en dépendez, restez donc sur la version 3 pour le moment. L’outil en ligne de commande de SoundCraft exécute une liste de commandes enregistrée sur une session. Nous ne l’avons pas essayé sur un dossier de fichiers."
+      "h": "95ca5cd29e00",
+      "t": "Audition peut exécuter une tâche sur tout un dossier de fichiers. Audacity 4.0 ne propose pas de macros. Elles sont disponibles dans une version de test de 4.1, qui ne permet pas d’importer vos anciennes macros. Si vous en dépendez, restez donc sur la version 3 pour le moment. Nous n’avons trouvé aucune macro dans la version de SoundCraft proposée dans la boutique. Son outil en ligne de commande distinct exécute des commandes enregistrées sur une session à la fois."
     },
     "cmp:audition:row:omf.note": {
       "h": "2e0fc2120b49",
@@ -537,8 +537,8 @@
       "t": "**Les utilisateurs aiment Audacity parce qu’il est rapide, gratuit et toujours disponible.** Certains s’en servent pour raccourcir ou nettoyer des fichiers audio, ou pour enregistrer, et plusieurs l’utilisent depuis dix ans ou plus."
     },
     "cmp:audition:fb[1].miss": {
-      "h": "0d8cda13d874",
-      "t": "**Les utilisateurs souhaitent davantage de stabilité et une interface plus claire.** Ils évoquent des plantages et des pertes de travail. Une personne voulait revenir à la version 3 après avoir essayé Audacity 4."
+      "h": "0c8c0485821f",
+      "t": "**Plus de stabilité et des commandes plus claires.** Des signalements mentionnent des plantages et des pertes de travail."
     },
     "cmp:audition:fb[1].q[0].text": {
       "h": "4c55ad386e12",
@@ -549,8 +549,8 @@
       "t": "Hacker News, 2025, avant Audacity 4"
     },
     "cmp:audition:fb[2].love": {
-      "h": "bb39a15ae494",
-      "t": "**Une personne dit que son lien avec les agents d’IA fonctionne sans accroc.**"
+      "h": "c5ff83cad8f3",
+      "t": "**Une connexion fluide aux agents IA.**"
     },
     "cmp:audition:fb[2].miss": {
       "h": "38e42465ea43",
@@ -573,8 +573,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:audition:trial.summary": {
-      "h": "cdf73527ec31",
-      "t": "**Audition et Audacity vous font moins attendre lorsqu’un long enregistrement est prêt à exporter.** Limiter et enregistrer un enregistrement d’une demi-heure ne prenait que quelques secondes dans l’un ou l’autre, contre près d’une minute dans SoundCraft, une pause que vous ressentirez à chaque nouvel export.\n\nOuvrir un long enregistrement et mixer une douzaine de pistes courtes était assez rapide dans les trois pour ne pas décider. Les autres tâches d’édition et les effets n’ont pas été chronométrés."
+      "h": "69b385ed53ee",
+      "t": "**Audition et Audacity vous font bien moins attendre que SoundCraft lorsqu'un long enregistrement est prêt à être exporté**, une pause que vous ressentirez à chaque nouvel export.\n\nL'ouverture d'un long enregistrement et le mixage d'une douzaine de pistes courtes ont été assez rapides dans les trois pour ne pas trancher. Les autres tâches de montage et les effets n'ont pas été chronométrés."
     },
     "cmp:audition:trial.method": {
       "h": "93a0c54b5a04",
@@ -609,8 +609,8 @@
       "t": "Puis-je utiliser mes plug-ins VST ?"
     },
     "cmp:audition:qa[2][1]": {
-      "h": "54cc81712370",
-      "t": "**Audacity téléchargé depuis son propre site prend en charge VST3.** La version d’Audacity pour Agent-Native ne prend pas en charge les plug-ins externes.\n\nL’application de bureau de SoundCraft devrait aussi prendre en charge VST3. Nous n’avons essayé de plug-ins dans aucune des deux versions de SoundCraft."
+      "h": "7f02e5d6aba0",
+      "t": "**Audacity téléchargé depuis son propre site prend en charge VST3.** La version d’Audacity pour Agent-Native ne prend pas en charge les plug-ins externes.\n\nSoundCraft dans Agent-Native n'affichait aucun plug-in VST3 ou CLAP. Si votre mixage en dépend, conservez Audition."
     },
     "cmp:audition:qa[2][2]": {
       "h": "08f4c670bc1d",
@@ -659,6 +659,22 @@
     "cmp:audition:fb[1].q[1].source": {
       "h": "0a1dccdc95a6",
       "t": "Audacity Forum, 2026"
+    },
+    "orig:audition:ch[0].fit": {
+      "h": "539a71332cc8",
+      "t": "pour un studio multipiste complet, 60 $ pour un usage personnel ou en petite entreprise ; ce n’est pas open source"
+    },
+    "orig:audition:ch[1].fit": {
+      "h": "308fff605e67",
+      "t": "pour les outils audio Fairlight gratuits intégrés à un éditeur vidéo ; ce n’est pas open source"
+    },
+    "orig:audition:ch[2].fit": {
+      "h": "d1c727b2d195",
+      "t": "pour des retouches rapides sur un seul fichier, gratuit mais pas open source"
+    },
+    "orig:audition:ch[3].fit": {
+      "h": "6d10a1cc5a50",
+      "t": "pour l’enregistrement et le mixage sur Mac, gratuit mais pas open source"
     }
   }
 }

@@ -49,8 +49,8 @@
       "t": "Super Productivity 是一款免费的待办清单应用，带有计时器和每日计划工具，可汇总你的时间预估，适合按小时安排工作的人。它适合一个人在一台电脑上使用；如果你整天用手机添加任务或与他人共享项目，Todoist 会更合适。"
     },
     "rev:super-productivity:v.intro": {
-      "h": "be4f95404cb1",
-      "t": "如果把时间估时留空，一个下午的工作就可能从 **Super Productivity** 的每日合计中消失。"
+      "h": "49ee39d04f8c",
+      "t": "**Super Productivity** 帮助你规划日程并记录每个任务花费的时间。Todoist 更适合与队友一起规划工作。"
     },
     "rev:super-productivity:v.good[0]": {
       "h": "8fd6c051f0d3",
@@ -65,8 +65,8 @@
       "t": "**所有功能都无需额外付费。**没有付费版本、广告或账号要求，而且你可以为每项任务选择提醒时间；Todoist 免费版对所有设定了时间的任务使用同一个提醒设置，每项任务单独设置提醒则需要 Pro。"
     },
     "rev:super-productivity:v.good[3]": {
-      "h": "41337af41426",
-      "t": "**它有专为 Todoist 设计的导入器。** 项目、任务、标签和截止日期都可以导入，大多数英文重复任务也会继续重复；但分区、提醒和已完成的任务不会导入，因此取消 Todoist 前，请先检查一两个项目。"
+      "h": "3953ea2db873",
+      "t": "**使用官方 Mac 应用从 Todoist 导入。** 导入工具在 Agent-Native 中无法打开。项目、任务、标签和截止日期都可以导入，大多数英文重复任务也会继续重复；但分区、提醒和已完成的任务不会导入，因此取消 Todoist 前，请先检查一两个项目。"
     },
     "rev:super-productivity:v.bad[0]": {
       "h": "bed6e3ebaad4",
@@ -89,28 +89,28 @@
       "t": "Super Productivity 的“Today”视图中有三项虚构任务。打开“Draft field report”的详情面板，将优先级设为 High，再改回 None 并关闭面板。"
     },
     "rev:super-productivity:method[0][0]": {
-      "h": "cc08fee1bdc2",
-      "t": "我们对 Super Productivity 的介绍来自其使用指南、Agent-Native 本地构建说明，以及 Linux 应用商店、Bluesky、Lemmy 和 Mac App Store 上的用户反馈。我们没有迁移真实的 Todoist 账户。"
+      "h": "d1c1295e38d2",
+      "t": "我们将一个测试项目从 Todoist 导入了官方 Super Productivity 20.3.2 Mac 应用。在 Agent-Native Desktop 0.2.2439 中，我们尝试了这两个导入工具并检查了安装了哪些插件。我们还使用了该应用的使用指南、Agent-Native 本地构建说明，以及 Linux 应用商店、Bluesky、Lemmy 和 Mac App Store 上的用户反馈。"
     },
     "rev:super-productivity:compat.heading": {
       "h": "c679699442dc",
       "t": "可以把 Todoist 任务导入 Super Productivity 吗？"
     },
     "rev:super-productivity:compat.body": {
-      "h": "d1a5d055b9bb",
-      "t": "导入工具会使用你从 Todoist 设置中复制的密钥连接账号。**请像保护密码一样保护这个密钥。**\n\nSuper Productivity 会在添加任何内容前显示找到的内容供你检查。"
+      "h": "d5f2fedaa4ae",
+      "t": "在 Mac 应用中，在 Settings 中搜索 **Todoist** 并选择 **Import from Todoist**。\n\n在 Todoist 中，打开 **Settings → Integrations → Developer** 并复制你的 API token。**请像对待密码一样妥善保管。** 将其粘贴到 Super Productivity 中，并选择 **Load preview** 以在导入前选择项目。"
     },
     "rev:super-productivity:compat.evidence": {
-      "h": "ec2e2d8646d8",
-      "t": "Super Productivity 从 Todoist 导入的内容"
+      "h": "a3afd41eb11d",
+      "t": "下载 Mac 版 Super Productivity"
     },
     "rev:super-productivity:compat.table.rowLabel": {
       "h": "910d55dffc5e",
       "t": "导入内容"
     },
     "rev:super-productivity:compat.table.takeaway": {
-      "h": "ea7077a3312d",
-      "t": "分区、提醒、附件文件、已完成任务和子任务标签在导入时不会保留，而且 Todoist CSV 文件无法读取。"
+      "h": "25558a03d72d",
+      "t": "**这些结果针对的是官方 Mac 应用。** 在 Agent-Native 中，Todoist 和 Microsoft To Do 导入工具均无法打开。"
     },
     "rev:super-productivity:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -133,16 +133,16 @@
       "t": "大多数会继续重复"
     },
     "rev:super-productivity:compat.table.row[1].c[1]": {
-      "h": "577bca90454b",
-      "t": "这适用于英文重复任务。我们尚未使用 Todoist 账户验证过。"
+      "h": "786089421145",
+      "t": "我们的重复任务保留了其排期。导入器的指南涵盖用英文书写的重复规则。"
     },
     "rev:super-productivity:compat.table.row[2].c[0]": {
-      "h": "80259beac1fb",
-      "t": "导入指南中已列出"
+      "h": "75854e7c18ea",
+      "t": "已在官方 Mac 应用中导入"
     },
     "rev:super-productivity:compat.table.row[2].c[1]": {
-      "h": "866dda2052a8",
-      "t": "我们没有迁移真实账号。哪些内容可以迁移的信息来自 Super Productivity 的指南。"
+      "h": "8f4cd5173743",
+      "t": "Super Productivity 导入了我们的六个任务和一个子任务，包括截止日期、重复排期和一条备注。"
     },
     "rev:super-productivity:story:plan-a-day.heading": {
       "h": "400d67bba585",
@@ -159,10 +159,6 @@
     "rev:super-productivity:story:plan-a-day.b[2].t[0]": {
       "h": "004ea8d7199a",
       "t": "Todoist 用起来更省事。你可以直接列出待办事项，不必猜测每项任务要花多久；但要为任务设置时长，需要 Pro。"
-    },
-    "rev:super-productivity:story:plan-a-day.clip.alt": {
-      "h": "0573cddd2d89",
-      "t": "Super Productivity 网页版的 Today 视图里有三个虚构任务，预估合计约九小时，把 Order supplies 安排到明天会将其移除，留下约七小时的两个任务，然后从 Inbox 安排回今天恢复约九小时的三个任务"
     },
     "rev:super-productivity:story:track-time.heading": {
       "h": "b0674261b1cf",
@@ -205,8 +201,8 @@
       "t": "Super Productivity 不联网也能用吗？"
     },
     "rev:super-productivity:qa[1][1]": {
-      "h": "738ba5787531",
-      "t": "**可以。**桌面应用会将任务保存在你的电脑上；只有在同步或从 GitHub 等服务导入工作内容时才需要联网。"
+      "h": "392491fb959f",
+      "t": "**可以。**你可以离线规划一天并跟踪时间。官方应用只有在同步或获取 GitHub Issue 时才需要联网。"
     },
     "rev:super-productivity:qa[1][2]": {
       "h": "ec018a238ea7",
@@ -217,8 +213,8 @@
       "t": "Super Productivity 支持 Jira 和 GitHub 吗？"
     },
     "rev:super-productivity:qa[2][1]": {
-      "h": "076647e4f9be",
-      "t": "**可以。**它能导入来自 Jira、GitHub 和一些类似跟踪器的问题，用户反馈称可以将记录的工时回填到 Jira。"
+      "h": "c0fa264b6d4e",
+      "t": "**使用官方应用以使用 GitHub。**Agent-Native 中缺少 GitHub 插件。用户反馈称在官方应用中可以将记录的时间回填到 Jira。我们未在 Agent-Native 中测试 Jira。"
     },
     "rev:super-productivity:qa[2][2]": {
       "h": "0b231b93ddc4",
@@ -277,8 +273,8 @@
       "t": "Super Productivity 的 iPhone 小组件于 December 2026 上线。"
     },
     "rev:super-productivity:note:import": {
-      "h": "e4c62805c0cc",
-      "t": "Todoist 可以打开 CSV 文件和 Microsoft To Do 列表。Super Productivity 也可以从 Todoist 导入。"
+      "h": "3f7266244cc8",
+      "t": "Todoist 可以打开 CSV 文件和 Microsoft To Do 列表。Super Productivity 的官方 Mac 应用导入了我们的 Todoist 任务。在 Agent-Native 中无法打开这两个导入工具中的任何一个。"
     },
     "orig:todoist:plans": {
       "h": "a02571f881b4",
@@ -305,8 +301,8 @@
       "t": "我能围绕 Jira 或 GitHub 的问题来计划一天吗？"
     },
     "rev:super-productivity:story:integrations-and-focus.b[0].t[0]": {
-      "h": "c97f5441741d",
-      "t": "**你可以把问题带进任务列表，用定时专注时段逐个处理。**打开 "
+      "h": "635ce106a8a2",
+      "t": "**对于 GitHub Issue，请使用官方应用。**Agent-Native 中缺少 GitHub 插件。打开 "
     },
     "rev:super-productivity:story:integrations-and-focus.b[0].t[1]": {
       "h": "047cfdebdd83",
@@ -325,8 +321,8 @@
       "t": "，即可使用内置日历，而 Todoist 只在 Pro 版中提供日历。"
     },
     "rev:super-productivity:story:integrations-and-focus.b[1].t[0]": {
-      "h": "d833039be85e",
-      "t": "输入日期时，Super Productivity 只有在短语前加上 @，才能识别“每周五”或“下周二上午10点”这类说法。它还可以导入来自 "
+      "h": "2d2876e0be69",
+      "t": "输入日期时，Super Productivity 只有在短语前加上 @，才能识别“每周五”或“下周二上午10点”这类说法。官方应用还可以导入来自 "
     },
     "rev:super-productivity:story:integrations-and-focus.b[1].t[1]": {
       "h": "1d85814fcc90",
@@ -353,12 +349,12 @@
       "t": "什么是模组"
     },
     "rev:super-productivity:rep:fb[0].love": {
-      "h": "7b9a268d30fb",
-      "t": "**Todoist 能可靠地处理重复任务和长期日程。**一位用户表示，重复任务让他们“离不开 Todoist”；另一位用户说，设置好之后“特别好用，尤其适合重复任务和家务”。"
+      "h": "210adc33f3db",
+      "t": "**重复任务与日程安排**，即使规划到很远的未来也运行良好。"
     },
     "rev:super-productivity:rep:fb[0].miss": {
-      "h": "fc7c8961bc64",
-      "t": "**开始日期和日历同步偶有问题。**一位用户每周要花好几个小时应对缺少开始日期的问题；另一位用户发现 Google Calendar 同步后，“旧事项又变成了未完成”。"
+      "h": "eb96ac1299d5",
+      "t": "无需变通即可设置**开始日期**，且与 Google Calendar 的同步更可靠。"
     },
     "rev:super-productivity:rep:fb[0].q[0].text": {
       "h": "c1ec9cd117d4",
@@ -393,12 +389,12 @@
       "t": "Bluesky，2024年4月"
     },
     "rev:super-productivity:rep:fb[1].love": {
-      "h": "37d67b7e6bb9",
-      "t": "**Super Productivity 有助于规划每日安排和追踪时间。**一位用户说，这让两件事“都轻松多了”；另一位用户在每天使用两个月后推荐了它。"
+      "h": "8bb0a8283063",
+      "t": "在同一个地方**规划日程并追踪时间**。"
     },
     "rev:super-productivity:rep:fb[1].miss": {
-      "h": "83377aab0699",
-      "t": "**更稳定的专注模式。**2026 年，有位用户反馈，在专注模式下最小化应用时会崩溃。"
+      "h": "1e2894d298d9",
+      "t": "**更可靠的专注模式。** 最小化应用曾触发崩溃。"
     },
     "rev:super-productivity:rep:fb[1].q[0].text": {
       "h": "c16c57cdf797",
@@ -433,8 +429,8 @@
       "t": "**打开和重新加载大型项目时，Super Productivity 明显比 Vikunja 快。** 项目打开后，两款搜索的速度感一样；Todoist 把项目限制在300个未完成任务，因此没有参加这些计时。"
     },
     "orig:todoist:perf.summary": {
-      "h": "66cddafa543d",
-      "t": "**导入项目时 Vikunja 更快；进入第一条任务时 Todoist 更早。**两者都在两秒以内完成了 250 条任务的勾选。"
+      "h": "435e86bb87fc",
+      "t": "**Vikunja 导入项目更快。Todoist 更快让你进入第一个任务。** 两者标记大量任务完成的速度大致相同。"
     },
     "orig:todoist:perf.scope": {
       "h": "bc23906f083f",
@@ -496,10 +492,6 @@
       "h": "702cd22f85b1",
       "t": "Super Productivity 20.4.0WB 网页应用，运行于 Linux，2026 年 12 月 27 日。Today 界面顶部的原始裁图。在离线状态下打开 Settings 时，裁图下方出现了 NG0750 错误，因此未显示 Focus mode 和 Schedule。"
     },
-    "rev:super-productivity:story:track-time.clip.alt": {
-      "h": "a0a5a80212bb",
-      "t": "Super Productivity 的 Today 列表中，在 Sketch garden layout 上启动实时计时器后，Working today 会涨到对照 30m 预估的 1m，然后暂停并把 Time Spent 重置为 0m 恢复初始视图"
-    },
     "rev:super-productivity:story:integrations-and-focus.clip.alt": {
       "h": "25ed5ba470b7",
       "t": "Super Productivity 网页版 20.4.0WB 里有两个虚构的 Today 任务，Settings、Plugins 和 Integrations 列出了包括 GitHub Issues 在内的问题提供商插件且均未连接，然后 Today 回到初始列表"
@@ -512,9 +504,9 @@
       "h": "35e2c7a24f86",
       "t": "手机截图"
     },
-    "rev:super-productivity:quickTake": {
-      "h": "c961dd2715f8",
-      "t": "需要手机同步，请从开发者处获取 **Super Productivity**。Agent-Native 版本只把任务留在一台电脑上。"
+    "rev:super-productivity:story:plan-a-day.b[3].img[0].alt": {
+      "h": "54a1fe6d1211",
+      "t": "Super Productivity 显示今天还有三项任务，预计还需约九小时。"
     }
   }
 }

@@ -2,12 +2,7 @@ import enUS from "../../i18n/en-US";
 import type { guideScores } from "../../lib/store-report.server";
 import { isOwnApp } from "./store-community-data";
 import type { benchmarkFeedback, FeedbackGap } from "./store-community-data";
-import {
-  development,
-  releaseGradeNotes,
-  partialReleaseNote,
-  type DevelopmentReasons,
-} from "./store-development";
+import { development, type DevelopmentReasons } from "./store-development";
 import {
   borderline,
   gradeStatusLabel,
@@ -30,6 +25,7 @@ export const filesNeeded = 10;
 export type FileResult = {
   passed: number;
   openingOnly?: boolean;
+  rawOnly?: boolean;
   bookmarks?: boolean;
   importChecks?: boolean;
   separate?: boolean;
@@ -45,6 +41,7 @@ export type FileResult = {
   note?: string | undefined;
   /** Shown in place of the count, when there was nothing to count. */
   instead?: string | undefined;
+  insteadKey?: string | undefined;
 };
 type Reasons = Partial<Record<string, string | undefined>>;
 export type RankedApp = RankingRows[number] & {
@@ -329,15 +326,6 @@ function explain(
     ),
     cells: product.cells.map((item, i) => {
       const grade = gradeColumns.at(i + 1);
-      if (grade === "Development" && product.name) {
-        const sentence = partialReleaseNote(
-          development(product.name)?.releases,
-        );
-        if (sentence)
-          return item.value == null
-            ? { ...item, reason: { status: "Not graded" as const, sentence } }
-            : { ...item, sourceNote: sentence };
-      }
       const cell =
         grade === "Compatibility" &&
         item.value == null &&
@@ -345,19 +333,6 @@ function explain(
         product.overall !== null
           ? { ...item, note: item.note + " " + outsideOverall }
           : item;
-      if (
-        grade === "Development" &&
-        (cell.value != null || cell.gone) &&
-        product.name &&
-        releaseGradeNotes[product.name]
-      )
-        return {
-          ...cell,
-          sourceNote: releaseGradeNotes[product.name],
-          ...(cell.value == null && {
-            reason: missingReason(grade, cell, product, reasons),
-          }),
-        };
       if (
         grade === "Features" &&
         cell.value != null &&
@@ -431,7 +406,8 @@ export function originalValues(
           sourceNote: scores?.feedbackSource,
         },
         // A shut-down app keeps its release history, but no letter for it.
-        { value: gone ? null : values[3], gone },
+        // An app that shut down still has its Development grade: an F.
+        { value: values[3], gone },
       ],
     },
     scores?.reasons,
@@ -770,7 +746,7 @@ export const fileSample = ({
   if (importChecks) return `${passed} of ${total} import checks`;
   if (otherFiles)
     return `${passed} of ${total} different ${format ? `${format} ` : ""}files, opening only`;
-  if (separate && sampleLabel) return `${passed} of ${total} ${sampleLabel}`;
+  if (sampleLabel) return `${passed} of ${total} ${sampleLabel}`;
   return instead
     ? openingOnly
       ? "Opening only · no import"
@@ -852,6 +828,7 @@ export function gradeCoverage(products: ProductGrades[]) {
     files: fileNotes(products),
     details: gradeDetails(products, shown),
     reasons: gradeReasons(products),
+    notes,
     note: [...new Set(notes.filter(Boolean))].join(" ") || undefined,
     unfinished: products.some((product) => overallValue(product).soFar)
       ? soFarNote

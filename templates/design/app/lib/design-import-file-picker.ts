@@ -23,6 +23,21 @@ export const DESIGN_IMPORT_FORMATS: readonly ImportFileFormat[] = [
   HTML_IMPORT_FORMAT,
 ];
 
+export function splitDroppedFiles<T extends Pick<File, "name">>(
+  files: readonly T[],
+): { imports: T[]; media: T[] } {
+  const imports: T[] = [];
+  const media: T[] = [];
+  for (const file of files) {
+    const name = file.name.toLowerCase();
+    const importable = DESIGN_IMPORT_FORMATS.some((format) =>
+      format.extensions.some((extension) => name.endsWith(extension)),
+    );
+    (importable ? imports : media).push(file);
+  }
+  return { imports, media };
+}
+
 interface FilePickerAcceptType {
   description: string;
   accept: Record<string, string[]>;

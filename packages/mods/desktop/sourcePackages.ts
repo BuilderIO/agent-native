@@ -137,7 +137,11 @@ export const sourcePackages = {
   },
   "ghostty-tag-agent": {
     manifest: ghosttyTagAgent,
-    patchId: "baf53ede01434592c859e251c59b18e065313e3cff10930097e3c565f5388baf",
+    patchId: "9ee64a89cb1616385c3e70a2829a7361811ab3a9386e2b8b61cbed68bfde62a5",
+    previousPatchIds: [
+      "baf53ede01434592c859e251c59b18e065313e3cff10930097e3c565f5388baf",
+      "02fe1c60311f05f884c095baa951e14d8665a189263e62a3959f86a51009198d",
+    ],
   },
   "vscode-agent-workbench": {
     manifest: vscodeAgentWorkbench,
@@ -418,7 +422,10 @@ export const sourcePackages = {
   },
   "photocraft-clean-cutout": {
     manifest: photocraftCleanCutout,
-    patchId: "9584cbf4117aaf321e0ed909bb0b872288bd0476948e2e74662193246cf84761",
+    patchId: "3eb6e0afc5911d1e5375363a52b14b6cdc5d37a4e5cab338c927cab5619b7e64",
+    previousPatchIds: [
+      "9584cbf4117aaf321e0ed909bb0b872288bd0476948e2e74662193246cf84761",
+    ],
   },
   "photocraft-history": {
     manifest: photocraftHistory,
@@ -449,7 +456,10 @@ export const sourcePackages = {
   },
   "pdfcraft-agent-mentions": {
     manifest: pdfcraftAgentMentions,
-    patchId: "a43c1da607e0bbe21cb061ddd6b3887b770aa43dacf73aeae3645815e48bc092",
+    patchId: "985cf0b96ec4cdcdb1acc80d0b9dffa83b3ceda96ee3c7f4b41fcff05487360a",
+    previousPatchIds: [
+      "a43c1da607e0bbe21cb061ddd6b3887b770aa43dacf73aeae3645815e48bc092",
+    ],
   },
   "pdfcraft-ocr": {
     manifest: pdfcraftOcr,

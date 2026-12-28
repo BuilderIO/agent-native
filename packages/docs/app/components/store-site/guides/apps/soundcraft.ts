@@ -8,8 +8,6 @@ export const soundcraft: AppGuide = {
   id: "soundcraft",
   name: "SoundCraft",
   path: "/apps/reviews/soundcraft/",
-  quickTake:
-    "Mix existing WAV files in **SoundCraft**. Record voices elsewhere because the installed edition can’t use a microphone.",
   title: "SoundCraft review: Can it replace Audition in 2027?",
   description:
     "SoundCraft is a free, open-source mixing studio for finishing a show from clean voices and music. Rescuing noisy recordings and shared team sessions are where Audition differs.",
@@ -101,7 +99,7 @@ export const soundcraft: AppGuide = {
       "The 20 recordings are five-second excerpts from a public collection made for sound recognition research. All 20 recordings we edited in its web edition opened in Audition with the edits intact.",
     ],
     [
-      "On a Mac we mixed six clips of one narrator’s voice with three pieces of music. We made the separate voice and music files with SoundCraft’s command-line tool, and they matched the mix as it was before we raised the loudness.",
+      "With Surge XT installed, we reloaded SoundCraft 0.21.0 in Agent-Native. Its VST3 and CLAP lists were both empty. On a Mac we mixed six clips of one narrator’s voice with three pieces of music. We made the separate voice and music files with SoundCraft’s command-line tool, and they matched the mix as it was before we raised the loudness.",
     ],
     [
       "The maximizer raised that mix from −21.5 to −16 LUFS. With one clip still selected, the Mac exported only that clip.",
@@ -178,7 +176,7 @@ export const soundcraft: AppGuide = {
   ],
   verdict: {
     intro:
-      "**SoundCraft** can silently cut off the end of a long recording if the session uses a different sample rate.",
+      "**SoundCraft** lets you mix voices and music you’ve already recorded. To record from a microphone, use the desktop app from its maker.",
     good: [
       "**You get a whole mixing desk for free.** Each voice can have its own EQ, de-esser and compressor, and voices can share one reverb so they sound like they’re in the same room.",
       "**Nothing is locked in when the mix is done.** You can also export the voice and the music as separate files, so someone can swap a song later. To do that, turn off the maximizer (the loudness control), solo one track at a time and export the same stretch of time for each.",
@@ -211,7 +209,7 @@ export const soundcraft: AppGuide = {
     mp3: "SoundCraft opens MP3 files. To make one, export a WAV and convert it in another app.",
     omf: "SoundCraft can’t package a session as an OMF file. Send separate WAV files that start at the same moment.",
     macros:
-      "Audition can process a folder of recordings at once. SoundCraft can run saved commands, but we haven’t tried that on a folder.",
+      "Audition can process a folder of recordings at once. We found no macros in the Store version of SoundCraft. Its separate command-line tool runs saved commands on one session at a time.",
     sibilance: "Both apps have a de-esser built in.",
   },
   studies: {},
@@ -230,7 +228,7 @@ export const soundcraft: AppGuide = {
     ],
     [
       "Can SoundCraft run my plug-ins?",
-      "**The desktop app from its own site lists VST3, CLAP and Audio Units support.** We haven’t tried any plug-ins there or in the Agent-Native version.",
+      "**Keep Audition if you rely on plug-ins.** SoundCraft in Agent-Native didn’t list VST3 or CLAP plug-ins. The maker lists VST3, CLAP and Audio Units for its separate desktop app.",
       "What SoundCraft doesn’t do yet",
       "https://github.com/storytold/soundcraft/blob/main/docs/gaps.md",
     ],

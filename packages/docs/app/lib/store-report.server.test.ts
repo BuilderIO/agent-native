@@ -23,6 +23,7 @@ import {
   buildAlternativesPages,
   guideScore,
 } from "./alternatives-pages.server";
+import { loadGuideI18n, resolveUnit } from "./guides-i18n.server";
 import { recordedFieldwork, storeFieldwork } from "./store-fieldwork.server";
 import { storeMessages } from "./store-messages.server";
 import { guideScores } from "./store-report.server";
@@ -66,12 +67,12 @@ it("counts each alternative separately and locates the original on either side o
     )?.values,
     // oracle-change: The checked After Effects guide lists EffectCraft before HyperFrames.
   ).toEqual(["verified", "partial", "missing"]);
-  // oracle-change: EffectCraft’s command-line export is unavailable in the installed version.
+  // oracle-change: EffectCraft exported the full 12-second MP4 in its web editor on a Mac.
   expect(
     storeFieldwork("en-US", "after-effects")?.grid?.rows.find(
       (row) => row.id === "mp4",
     )?.values,
-  ).toEqual(["verified", "missing", "partial"]);
+  ).toEqual(["verified", "verified", "partial"]);
   // Miro is in the first column. Excalidraw's layout mod is partial.
   expect(countsFor("miro")).toMatchObject([
     { app: "Excalidraw" },
@@ -151,8 +152,19 @@ it("keeps the local OpenClaw edition distinct from upstream automation and names
   const watermark = storeFieldwork("en-US", "capcut")?.grid?.rows.find(
     (r) => r.id === "watermark",
   );
+  // oracle-change: Signed-out CapCut for Mac exported plain 1080p and 4K clips
+  // without a watermark. Automatic caption and SRT exports both prompted for Pro.
+  expect(watermark?.tested).toContain(0);
+  for (const id of ["captions", "srt"]) {
+    const row = storeFieldwork("en-US", "capcut")?.grid?.rows.find(
+      (item) => item.id === id,
+    );
+    expect(row?.values[0]).toBe("partial");
+    expect(row?.tested).toContain(0);
+    expect(row?.note).toContain("Pro");
+  }
   expect(watermark?.values).toEqual([
-    "partial",
+    "verified",
     "verified",
     "verified",
     "verified",
@@ -270,6 +282,34 @@ it("keeps every guide complete, with its products, pictures and Markdown edition
     Object.keys(en.alternatives.trials).sort(),
   );
   const pages = buildAlternativesPages(undefined);
+  for (const [slug, key, name] of [
+    ["miro", "trial", "Miro"],
+    ["todoist", "trial", "Todoist"],
+    ["google-calendar", "add[0]", "Google Calendar"],
+  ] as const) {
+    const data = guideData(slug);
+    const trial = key === "trial" ? data?.trial : data?.additionalTrials?.[0];
+    const note = trial?.gradeNotes?.[name];
+    if (!note) throw new Error(slug);
+    for (const locale of DOCS_LOCALES) {
+      const text =
+        locale === "en-US"
+          ? note
+          : resolveUnit(
+              loadGuideI18n(locale, "comparison", slug),
+              `cmp:${slug}:${key}.gn[${name}]`,
+              note,
+            );
+      if (!text) throw new Error(slug + " " + locale);
+      const path = sitePathForLocale(
+        "/apps/alternatives/" + slug + "/",
+        locale,
+      );
+      expect(
+        pages.find((p) => p.path === path)?.markdown?.split(text),
+      ).toHaveLength(2);
+    }
+  }
   for (const guide of alternatives) {
     const { rows, grid } = guideScores(guide);
     const page = alternativesGuide(guide.slug);
@@ -305,7 +345,12 @@ it("keeps every guide complete, with its products, pictures and Markdown edition
       const parts = edition?.markdown?.split(heading);
       expect(parts).toHaveLength(2);
       expect(parts?.[1]?.split("\n")[0]).toBeTruthy();
-      expect(parts?.[1]?.startsWith(page.quickTake)).toBe(locale === "en-US");
+      // oracle-change: Each recommendation now has its own Markdown bullet.
+      const choices = page.quickTake
+        .split("\n")
+        .map((choice) => "- " + choice)
+        .join("\n");
+      expect(parts?.[1]?.startsWith(choices)).toBe(locale === "en-US");
     }
     expect(pages.some(({ path }) => path === guide.path)).toBe(true);
     expect(
@@ -332,11 +377,10 @@ it("keeps every review complete, with its pictures and Markdown edition", () => 
   ]);
   expect(missingPictures(reviews)).toEqual([]);
   for (const review of reviews) {
-    if (!review.quickTake) continue;
+    // oracle-change: Individual reviews use The good and The bad. Comparisons keep Quick take.
     const page = pages.find(({ path }) => path === review.path);
-    expect(page?.markdown).toContain(
-      "## Quick take\n\n" + review.quickTake + "\n\n## Grades",
-    );
+    expect(page?.markdown).toContain("## Grades");
+    expect(page?.markdown).not.toContain("## Quick take");
   }
   const zen = pages.find(({ path }) => path === "/apps/reviews/zen/");
   assert.isDefined(zen);
@@ -396,8 +440,10 @@ it("grades MarkText, Typora and Zettlr from one Mac test on every page", () => {
     78.6,
     1,
   );
+  // oracle-change: Thunderbird’s letter now comes from the ordinary-mailbox test on the Outlook page.
   expect(performance(guideScores(gmailGuide).rows, "Thunderbird")).toBeCloseTo(
-    12.87,
+    // oracle-change: Two more start rounds on the Outlook test make five, which moves these speed scores slightly.
+    57.71,
     1,
   );
 });

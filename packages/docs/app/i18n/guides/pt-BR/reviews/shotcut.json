@@ -61,20 +61,20 @@
       "t": "**Você pode abrir um clipe e começar a editar.** Não há etapa de importação, e você pode misturar tamanhos e taxas de quadros na mesma linha do tempo."
     },
     "rev:shotcut:v.good[1]": {
-      "h": "0943825772d4",
-      "t": "**As legendas estão incluídas.** O Shotcut pode ouvir seu vídeo e gerar legendas no seu computador, depois que você baixar um arquivo de fala. Não testamos essa parte."
+      "h": "bb8369a48e46",
+      "t": "**As legendas estão incluídas.** Baixe um modelo de fala no Shotcut para criar legendas no seu computador."
     },
     "rev:shotcut:v.good[2]": {
-      "h": "4b09ac536225",
-      "t": "**Ele pode baixar o volume da música enquanto alguém fala.** Outra ferramenta sugere um nível para cada faixa. Não testamos nenhuma das duas."
+      "h": "7505bc607459",
+      "t": "**Ele pode baixar o volume da música enquanto alguém fala.** Use o ducking automático na trilha de música."
     },
     "rev:shotcut:v.bad[0]": {
       "h": "7570191ac221",
       "t": "**Seus projetos do Premiere Pro não vão abrir.** Também não encontramos nenhuma forma de importar uma linha do tempo editável do Premiere."
     },
     "rev:shotcut:v.bad[1]": {
-      "h": "d04e4ebbcf7e",
-      "t": "**Feche seu projeto antes de sair.** O Shotcut travou todas as 14 vezes em que saímos com um projeto aberto, embora nosso trabalho salvo estivesse intacto, e nunca em 11 tentativas quando o fechamos primeiro. Outras pessoas relatam desde travamentos frequentes até nenhum problema."
+      "h": "f0b203a6cec6",
+      "t": "**Feche seu projeto antes de sair.** O Shotcut travou sempre que saímos com um projeto aberto. Nosso trabalho salvo permaneceu intacto."
     },
     "rev:shotcut:v.bad[2]": {
       "h": "2b4b56e0d496",
@@ -121,8 +121,8 @@
       "t": "roteiro de desenvolvimento"
     },
     "rev:shotcut:method[1][6]": {
-      "h": "aee8c82534ab",
-      "t": ". Isso inclui transcrição automática, ducking automático, Audio Mixing Assistant, Reframe e a lista de cortes, nenhum dos quais executamos nós mesmos. Executamos o Motion Tracker em um clipe, mas não anexamos texto a ele. No Shotcut 26.11.15 para Mac, importamos um arquivo SRT em UTF-8 com o indicador de reprodução em 10 segundos em um projeto de 30 fps. As legendas exportadas mantiveram acentos, pontuação, quebras de linha e durações. Todos os tempos de início e fim avançaram 10 segundos. As legendas continuavam lá depois de encerrar o Shotcut e reabrir o projeto. Em um novo projeto com o mesmo vídeo e arquivo SRT, movemos o indicador de reprodução para zero antes de importar. Todas as três legendas mantiveram exatamente o texto, os tempos de início e os tempos de fim na exportação."
+      "h": "c7ac34f2f502",
+      "t": ". Conferimos o Audio Mixing Assistant e o Reframe na documentação. No Mac, o Shotcut criou legendas a partir da fala e exportou um arquivo SRT. Com o limite de ducking definido para −30 dB, a música ficou cerca de 8 a 10 dB mais baixa durante a fala. Também testamos a estabilização e exportamos uma EDL. No Shotcut 26.11.15 para Mac, carregamos os keyframes do rastreador no Text: Simple. No MP4 exportado, o rótulo acompanhou uma área com textura a 1, 4 e 7 segundos. O rastreamento desviou em um quadrado liso. Não testamos adesivos, máscaras nem desfoque. No Shotcut 26.11.15 para Mac, importamos um arquivo SRT em UTF-8 com o indicador de reprodução em 10 segundos em um projeto de 30 fps. As legendas exportadas mantiveram acentos, pontuação, quebras de linha e durações. Todos os tempos de início e fim avançaram 10 segundos. As legendas continuavam lá depois de encerrar o Shotcut e reabrir o projeto. Em um novo projeto com o mesmo vídeo e arquivo SRT, movemos o indicador de reprodução para zero antes de importar. Todas as três legendas mantiveram exatamente o texto, os tempos de início e os tempos de fim na exportação."
     },
     "rev:shotcut:method[2][0]": {
       "h": "00a4cfb6d8ee",
@@ -133,8 +133,8 @@
       "t": "Um filme de cinco minutos levou 186 segundos para exportar no Shotcut em um Mac e 43 no Final Cut Pro."
     },
     "rev:shotcut:method[4][0]": {
-      "h": "69ef3853d926",
-      "t": "No Shotcut 26.11.15 para Mac, usamos File > Open MLT XML As Clip para adicionar um projeto salvo a outra linha do tempo. O novo projeto ficou vinculado ao arquivo .mlt original. Depois de encerrar e reabrir o Shotcut, verificamos que ambas as cenas foram reproduzidas em ordem e apareceram no MP4 exportado. Não testamos se edições posteriores no original são refletidas.\n\nVimos os escopos e controles de volume das faixas no Shotcut em um Mac. Conferimos as rodas de cores na documentação."
+      "h": "81ac9958921f",
+      "t": "No Shotcut 26.11.15 para Mac, usamos File > Open MLT XML As Clip para adicionar um projeto salvo a outra linha do tempo. O novo projeto ficou vinculado ao arquivo .mlt original. Depois de encerrar e reabrir o Shotcut, verificamos que ambas as cenas foram reproduzidas em ordem e apareceram no MP4 exportado. Não testamos se edições posteriores no original são refletidas.\n\nVimos os escopos e controles de volume das faixas no Shotcut em um Mac. Um ajuste de cor feito com as rodas foi mantido na exportação."
     },
     "rev:shotcut:method[5][0]": {
       "h": "4c2bb922327b",
@@ -221,8 +221,8 @@
       "t": "**Cada trilha tem um controle deslizante de volume, e você pode definir mudanças de volume ponto a ponto.** Não encontramos um jeito de gravar movimentos do fader durante a reprodução, o que o Premiere Pro pode fazer."
     },
     "rev:shotcut:story:sound.b[1].t[0]": {
-      "h": "aa5fbf3005b0",
-      "t": "A atenuação automática pode baixar a música sempre que uma trilha acima dela fica alta, e um Audio Mixing Assistant sugere níveis. Não tentamos nenhum dos dois, e para reparos detalhados os criadores do Shotcut encaminham você ao Audacity, um editor de som gratuito."
+      "h": "494558b186d5",
+      "t": "**Coloque a faixa de voz acima da música.** Ative o ducking automático para baixar a música durante a fala. Para reparos detalhados de áudio, os criadores do Shotcut recomendam o Audacity."
     },
     "rev:shotcut:story:sound.credit[0]": {
       "h": "4af16dbcf78f",
@@ -297,16 +297,16 @@
       "t": "O Shotcut pode acompanhar um objeto em movimento?"
     },
     "rev:shotcut:story:tracking.b[0].t[0]": {
-      "h": "2d29a262ea06",
-      "t": "**O Motion Tracker pode acompanhar um objeto ao longo do clipe.** "
+      "h": "c035b27e03a3",
+      "t": "**O Shotcut manteve um rótulo em um assunto em movimento.** Escolha um ponto com alguma textura. O rastreador desviou em um quadrado liso. "
     },
     "rev:shotcut:story:tracking.b[0].t[1]": {
       "h": "a03a7b49345b",
       "t": "guia do Motion Tracker do Shotcut"
     },
     "rev:shotcut:story:tracking.b[0].t[2]": {
-      "h": "a58e32c020bf",
-      "t": " mostra como texto, uma máscara ou uma imagem podem acompanhar o mesmo movimento. Não tentamos anexar texto."
+      "h": "e5687ce272d5",
+      "t": " explica como rastrear um assunto. Escolha Analyze no Motion Tracker e, em seguida, escolha Load Keyframes from Motion Tracker no filtro Text: Simple."
     },
     "rev:shotcut:story:tracking.credit[0]": {
       "h": "4af16dbcf78f",
@@ -341,8 +341,8 @@
       "t": "O Shotcut consegue adicionar legendas automaticamente?"
     },
     "rev:shotcut:qa[0][1]": {
-      "h": "6f27aee8beec",
-      "t": "**Sim.** Abra Subtitles na linha do tempo e escolha Speech to Text, onde você também pode obter o modelo de fala de que ele precisa. Não testamos isso.\n\nVocê também pode trazer um arquivo de legendas que já tem."
+      "h": "4d61f31db2e1",
+      "t": "**Sim.** Abra Subtitles na linha do tempo e escolha Speech to Text e, em seguida, baixe um modelo de fala se solicitado.\n\nVocê também pode trazer um arquivo de legendas que já tem."
     },
     "rev:shotcut:qa[0][2]": {
       "h": "c119e77abbfc",
@@ -417,12 +417,12 @@
       "t": "O Shotcut pode exportar uma lista básica de cortes como EDL. A EDL, o OpenTimelineIO e os dois arquivos XML que testamos no Linux não abriram como projetos de edição."
     },
     "rev:shotcut:note:captions": {
-      "h": "b885decef711",
-      "t": "O Premiere Pro transcreveu a fala, mas foi preciso fazer algumas correções. O Shotcut também consegue, depois que você baixa um modelo de fala no aplicativo. Não testamos esse recurso."
+      "h": "2c0fe7899f5c",
+      "t": "O Premiere Pro transcreveu a fala, mas foi preciso fazer algumas correções. O Shotcut cria legendas depois que você baixa um modelo de fala no aplicativo."
     },
     "rev:shotcut:note:steady": {
-      "h": "93e18ff0c5af",
-      "t": "O Shotcut tem um filtro de estabilização. Não o testamos em filmagens tremidas."
+      "h": "7d1a37222367",
+      "t": "O filtro Stabilize do Shotcut estabilizou um clipe tremido."
     },
     "rev:shotcut:note:cutout": {
       "h": "fa3b3f963914",
@@ -581,8 +581,8 @@
       "t": "A codificação e a decodificação por hardware ficam desligadas até você ativá-las. Não editamos um filme inteiro à mão, e um crítico relatou engasgos ao reproduzir um clipe com texto ou efeito."
     },
     "rev:shotcut:story:timeline-and-filters.b[2].t[0]": {
-      "h": "a39803040115",
-      "t": "**Sair com um projeto aberto travou o Shotcut nas 14 vezes.** Fechar o projeto primeiro evitou isso nas 11 tentativas, e nosso trabalho salvo estava intacto."
+      "h": "75e7eb32381f",
+      "t": "**O Shotcut travou sempre que saímos com um projeto aberto.** Fechar o projeto primeiro evitou o travamento. Nosso trabalho salvo permaneceu intacto."
     },
     "rev:shotcut:story:timeline-and-filters.b[3].t[0]": {
       "h": "347cb643c17c",
@@ -720,9 +720,17 @@
       "h": "b9e4517790a9",
       "t": "O Shotcut em um projeto vertical 9:16 com um clipe largo de balão na linha do tempo onde mudar o Position X de Size, Position & Rotate de -545 para -260 centra o balão dentro do quadro vertical, e restaurar -545 volta ao enquadramento inicial"
     },
-    "rev:shotcut:quickTake": {
-      "h": "69af6acb4271",
-      "t": "Escolha o **Shotcut** para vídeos que você termina sozinho. Mantenha o Premiere para alternar entre ângulos de câmera em uma edição multicâmera."
+    "rev:shotcut:qa[6][0]": {
+      "h": "e64637cac87d",
+      "t": "Um script ou um assistente de IA pode editar minha linha do tempo do Shotcut?"
+    },
+    "rev:shotcut:qa[6][1]": {
+      "h": "855a7fe2ea5f",
+      "t": "**Apenas na prévia inicial do Shotcut 27.1.** Seu painel Coproducer pode executar scripts, e você pode permitir que um assistente de IA edite o projeto aberto. Você pode desfazer essas edições. Nós avaliamos a versão 26.11.15 e não testamos a prévia."
+    },
+    "rev:shotcut:qa[6][2]": {
+      "h": "8d643d6c1704",
+      "t": "Anúncio do Shotcut sobre a prévia do 27.1"
     }
   }
 }

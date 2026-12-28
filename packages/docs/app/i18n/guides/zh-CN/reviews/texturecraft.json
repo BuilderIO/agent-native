@@ -105,8 +105,8 @@
       "t": "TextureCraft 烘焙模式中的灰色相机，左侧列出待烘焙的贴图"
     },
     "rev:texturecraft:perf": {
-      "h": "1ab58ca4dede",
-      "t": "**TextureCraft 创建项目和烘焙贴图都比 Substance 3D Painter 快。** Painter 导出纹理只用了大约一半的时间。\n\n该速度评级针对 TextureCraft 的 Mac 应用 0.7.4 版。Get 打开的是 0.7.3 网页版，目前尚无速度评级。"
+      "h": "40e07e95b080",
+      "t": "此等级针对的是 TextureCraft 网页版，也就是 Get 安装的版本。在同一台 Mac 上，它比开发者的 Mac 应用慢得多。处理重度工作时，请使用开发者的 Mac 应用。这也是我们与 Substance Painter 进行计时对比的版本。"
     },
     "rev:texturecraft:method[0][0]": {
       "h": "243ac3c9dad7",
@@ -337,8 +337,8 @@
       "t": "关于文件大小的报告"
     },
     "rev:texturecraft:rep:fb[0].miss": {
-      "h": "370b2c93eeca",
-      "t": "**启动问题和画笔控制。**一位 Windows 用户无法启动三个较旧版本。另一位用户表示，用数位笔调整画笔大小时很难避免同时改变硬度。"
+      "h": "852abd80ffe9",
+      "t": "**使用数位笔时更顺手的画笔控制。** 早期 Windows 版本也曾出现启动失败的报告。"
     },
     "rev:texturecraft:rep:fb[0].q[0].text": {
       "h": "6344b8813616",
@@ -441,20 +441,20 @@
       "t": "Substance 3D Painter 中一台绿色的绘画机器，旁边放着颜料罐，左侧显示材质，右侧显示图层"
     },
     "orig:substance-3d-painter:perf.summary": {
-      "h": "1ab58ca4dede",
-      "t": "**TextureCraft 创建项目和烘焙贴图都比 Substance 3D Painter 快。** Painter 导出纹理只用了大约一半的时间。\n\n该速度评级针对 TextureCraft 的 Mac 应用 0.7.4 版。Get 打开的是 0.7.3 网页版，目前尚无速度评级。"
+      "h": "a4c8104e21fc",
+      "t": "**在 Mac 上，TextureCraft 创建项目并烘焙贴图的速度快于 Substance 3D Painter**，而 Painter 在处理器上进行烘焙。Painter 导出纹理的速度则快得多。\n\nPainter 旁的 B 对应 TextureCraft 的 Mac 应用。Get 安装的是更慢的网页版，它在与 Mac 应用的对比中获得了 D。"
     },
     "orig:substance-3d-painter:perf.scope": {
-      "h": "9da785302ae0",
-      "t": "一台 M4 芯片 Mac 上三项任务的中位时间 · 2026年12月27日"
+      "h": "b03eaf939d88",
+      "t": "一台 M4 芯片 Mac 上三项任务的中位时间 · 2026年12月28日"
     },
     "orig:substance-3d-painter:perf.method": {
-      "h": "800792e1d407",
-      "t": "2026年12月27日，我们在一台配备 Apple M4 芯片、16 GB 内存、运行 macOS 26.6.2 的 Mac mini 上运行了 Substance 3D Painter 12.2.1 和 TextureCraft 0.7.4 的 Mac 应用。我们制作了一个带三个纹理集的测试球体。低模有 12,288 个面，高模有 589,824 个面。任务是：用低模创建一个 4,096 像素的项目；以 4,096 像素、不抗锯齿烘焙三个纹理集的法线、环境光遮蔽和曲率贴图；导出 18 个 4,096 像素、8 位的 PNG 文件。每项任务前都关闭并重新打开应用。计时从启动任务的那次操作开始，到屏幕最后一次变化为止；导出则到最后一个文件写完与应用显示完成两者中较晚的时刻为止。两款应用轮流先开始，每项任务取中间时间。烘焙做了三轮。另外两项任务做了五轮，因为 Painter 的时间波动超过 15%。每款应用每项任务有 0.1 秒不扣分。"
+      "h": "f2f22cce58d1",
+      "t": "2026年12月28日，我们在一台配备 Apple M4、16 GB 内存和 macOS 26.6.2 的 Mac mini 上运行 Substance 3D Painter 12.2.1 和 TextureCraft 0.7.4 的 Mac 应用。测试球体包括一个 12,288 面的低精度模型和一个 589,824 面的高精度模型。任务包括：用低精度模型创建含三个纹理集的 4,096 像素项目；将球体作为一个纹理集，在 4,096 像素、不抗锯齿下烘焙法线、环境光遮蔽和曲率贴图；以及导出 18 个 4,096 像素、8 位的 PNG 文件。烘焙使用 64 条环境光遮蔽射线。每次运行前都关闭并重新打开应用，且只打开该应用。计时从启动任务的操作开始，到屏幕最后一次变化为止。烘焙以三张贴图全部完成并可见为止，导出以最后一个文件写入或屏幕最后一次变化中较晚者为止。有一个例外：导出结束约一秒后，Painter 会重绘一次窗口，我们没有计入。若计入，Painter 的导出将是 2.64 秒而不是 1.64 秒。各应用轮流先开始，取三轮的中间时间。每项任务每个应用有十分之一秒的宽限，不扣分。"
     },
     "orig:substance-3d-painter:perf.limits": {
-      "h": "11dacb1b5d72",
-      "t": "Painter 在处理器上烘焙，因为它在这台 Mac 上不提供图形芯片烘焙。TextureCraft 在图形芯片上烘焙。TextureCraft 的第一个项目用了约 3 秒，因为它要一次性准备图形着色器。这里的时间是之后项目的时间，我们没有测量 Painter 的首次使用。TextureCraft 的 18 个文件总体积大 26%，因为它还会填充部分贴图的空白区域。ArmorPaint 和 Material Maker 在 Linux 上计时，Painter 和 TextureCraft 在 Mac 上计时。"
+      "h": "c592e2651e7b",
+      "t": "Painter 在处理器上烘焙，因为它在这台 Mac 上不提供图形芯片烘焙。TextureCraft 在图形芯片上烘焙。TextureCraft 的 18 个文件总体积大 26%，因为它还会填充部分贴图的空白区域。ArmorPaint 和 Material Maker 在 Linux 上计时，Painter 和 TextureCraft 在 Mac 上计时。"
     },
     "orig:substance-3d-painter:perf.evidence": {
       "h": "807d499e54d6",
@@ -499,10 +499,6 @@
     "rev:texturecraft:story:game-textures.clip.alt": {
       "h": "5ed29f06f67e",
       "t": "在 TextureCraft 中，Budget maps 列出了一个砖纹花瓶及其底座的纹理贴图所需的内存量。选择不带 mip levels 的压缩格式后，总量会从 29.33 MB 降至 7 MB。随后窗口关闭。"
-    },
-    "rev:texturecraft:quickTake": {
-      "h": "1e9a4751ec88",
-      "t": "如果你想在平面纹理上绘制，同时在模型上看到每一笔的效果，可以用 **TextureCraft** 新建项目。"
     }
   }
 }

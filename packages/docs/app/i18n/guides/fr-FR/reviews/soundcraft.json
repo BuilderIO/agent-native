@@ -49,8 +49,8 @@
       "t": "SoundCraft est un studio de mixage gratuit et open source pour finaliser une émission à partir de voix et de musique déjà propres. Audition se démarque pour nettoyer les enregistrements bruyants et gérer les sessions partagées en équipe."
     },
     "rev:soundcraft:v.intro": {
-      "h": "4ec1068155b5",
-      "t": "Dans **SoundCraft**, la fin d'un long enregistrement peut être coupée en silence si la session utilise une fréquence d'échantillonnage différente."
+      "h": "b92c352ec648",
+      "t": "**SoundCraft** vous permet de mixer des voix et de la musique que vous avez déjà enregistrées. Pour enregistrer depuis un microphone, utilisez l’application de bureau de son éditeur."
     },
     "rev:soundcraft:v.good[0]": {
       "h": "f6e58e06ff98",
@@ -97,16 +97,16 @@
       "t": "SoundCraft avec la session Midnight Groove et une piste d’arpège portuaire inventée. Zoomer sur la timeline montre le son de la nouvelle piste comme une onde douce, puis dézoomer revient à la vue plus large."
     },
     "rev:soundcraft:perf": {
-      "h": "cdf73527ec31",
-      "t": "**Audition et Audacity vous font moins attendre lorsqu'un long enregistrement est prêt à exporter.** Limiter et enregistrer un enregistrement d'une demi-heure n'a pris que quelques secondes dans l'un ou l'autre, contre près d'une minute dans SoundCraft, une pause que vous ressentirez à chaque nouvel export.\n\nOuvrir un long enregistrement et mixer une douzaine de pistes courtes ont été assez rapides dans les trois applications pour ne pas les départager. D'autres tâches de montage et effets n'ont pas été chronométrés."
+      "h": "69b385ed53ee",
+      "t": "**Audition et Audacity vous font bien moins attendre que SoundCraft lorsqu'un long enregistrement est prêt à être exporté**, une pause que vous ressentirez à chaque nouvel export.\n\nL'ouverture d'un long enregistrement et le mixage d'une douzaine de pistes courtes ont été assez rapides dans les trois pour ne pas trancher. Les autres tâches de montage et les effets n'ont pas été chronométrés."
     },
     "rev:soundcraft:method[0][0]": {
       "h": "e4a17394e0c9",
       "t": "Les 20 enregistrements sont des extraits de cinq secondes issus d’une collection publique créée pour la recherche sur la reconnaissance sonore. Les 20 enregistrements modifiés dans sa version web se sont ouverts dans Audition avec les modifications intactes."
     },
     "rev:soundcraft:method[1][0]": {
-      "h": "c1968d36ea26",
-      "t": "Sur Mac, nous avons mixé six clips de la voix d’une personne narratrice avec trois morceaux de musique. Nous avons créé les fichiers séparés de voix et de musique avec l’outil en ligne de commande de SoundCraft. Ils correspondaient au mixage avant que nous en augmentions le niveau sonore."
+      "h": "84ad46e497ef",
+      "t": "Avec Surge XT installé, nous avons rechargé SoundCraft 0.21.0 dans Agent-Native. Ses listes VST3 et CLAP étaient toutes deux vides. Sur Mac, nous avons mixé six clips de la voix d’une personne narratrice avec trois morceaux de musique. Nous avons créé les fichiers séparés de voix et de musique avec l’outil en ligne de commande de SoundCraft. Ils correspondaient au mixage avant que nous en augmentions le niveau sonore."
     },
     "rev:soundcraft:method[2][0]": {
       "h": "46be9d89b39b",
@@ -301,8 +301,8 @@
       "t": "SoundCraft peut-il utiliser mes plug-ins ?"
     },
     "rev:soundcraft:qa[2][1]": {
-      "h": "a5809452470c",
-      "t": "**L'application de bureau disponible sur son propre site répertorie la prise en charge de VST3, CLAP et Audio Units.** Nous n'avons essayé aucun module enfichable là-bas ni dans la version Agent-Native."
+      "h": "d157cb48baf6",
+      "t": "**Gardez Audition si vous dépendez des plug-ins.** SoundCraft dans Agent-Native n'affichait aucun plug-in VST3 ou CLAP. L'éditeur mentionne VST3, CLAP et Audio Units pour son application de bureau distincte."
     },
     "rev:soundcraft:qa[2][2]": {
       "h": "c9ba9fa8ea83",
@@ -357,8 +357,8 @@
       "t": "SoundCraft ne peut pas regrouper une session dans un fichier OMF. Envoyez des fichiers WAV séparés qui commencent au même moment."
     },
     "rev:soundcraft:note:macros": {
-      "h": "92cf7820adc9",
-      "t": "Audition peut traiter un dossier d’enregistrements en une seule fois. SoundCraft peut exécuter des commandes enregistrées, mais nous n’avons pas testé cette fonction sur un dossier."
+      "h": "10044ed27aae",
+      "t": "Audition peut traiter un dossier d’enregistrements en une seule fois. Nous n’avons trouvé aucune macro dans la version de SoundCraft proposée dans la boutique. Son outil en ligne de commande distinct exécute des commandes enregistrées sur une session à la fois."
     },
     "rev:soundcraft:note:sibilance": {
       "h": "60333f4f0a7c",
@@ -393,8 +393,8 @@
       "t": "Kevin MacLeod"
     },
     "orig:audition:perf.summary": {
-      "h": "66a9a48f2774",
-      "t": "**Audition et Audacity vous font moins attendre lorsqu’un enregistrement long est prêt à être exporté.** Atténuer les crêtes d’un enregistrement d’une demi-heure et l’enregistrer a pris environ sept secondes dans chacun de ces logiciels, contre environ 49 secondes dans SoundCraft. Vous ressentirez cette attente chaque fois que vous referez un export.\n\nL’ouverture d’un enregistrement long et le mixage d’une douzaine de pistes courtes ont pris quelques secondes dans les trois logiciels. Ces tâches ne permettent donc pas de les départager. Ce sont les seules tâches que nous avons chronométrées."
+      "h": "69b385ed53ee",
+      "t": "**Audition et Audacity vous font bien moins attendre que SoundCraft lorsqu'un long enregistrement est prêt à être exporté**, une pause que vous ressentirez à chaque nouvel export.\n\nL'ouverture d'un long enregistrement et le mixage d'une douzaine de pistes courtes ont été assez rapides dans les trois pour ne pas trancher. Les autres tâches de montage et les effets n'ont pas été chronométrés."
     },
     "orig:audition:perf.scope": {
       "h": "171f83ad8584",
@@ -467,10 +467,6 @@
     "rev:soundcraft:slides[2].credit.text": {
       "h": "ccb21f20e016",
       "t": "Kevin MacLeod"
-    },
-    "rev:soundcraft:quickTake": {
-      "h": "9480a8dcc8ad",
-      "t": "Mixez des fichiers WAV existants dans **SoundCraft**. Enregistrez les voix ailleurs, car l'édition installée ne peut pas utiliser de micro."
     }
   }
 }

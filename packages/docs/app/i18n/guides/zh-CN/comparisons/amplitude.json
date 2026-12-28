@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:amplitude:lead": {
-      "h": "6cb1027efbe5",
-      "t": "**搬到 PostHog 后，每位访客看起来都在运行同一个系统版本。** 导入方记录的是它自己的版本。"
+      "h": "9aa6d27a206c",
+      "t": "**更换分析工具可能意味着重建仪表盘。**从零开始则让你能更自由地决定追踪哪些数据。"
     },
     "alt:amplitude:quickTake": {
-      "h": "9c7fa5417b9e",
-      "t": "**Amplitude** 图表或免费版已合适时用。**PostHog** 工程师要开关和错误追踪时用。**Umami** 在自己服务器免事件账单用漏斗和回放。"
+      "h": "9b6769ade5af",
+      "t": "已有图表和留存分组时保留 **Amplitude**。\n需要功能开关和错误追踪选 **PostHog**。\n想免去按事件计费并拥有漏斗与会话回放，自托管 **Umami**。"
     },
     "alt:amplitude:overview": {
       "h": "b9ef890b0e20",
@@ -369,8 +369,8 @@
       "t": "重新做"
     },
     "alt:amplitude:compat.table.row[0].c[2]": {
-      "h": "5c8c73e2712d",
-      "t": "PostHog 可以在付费方案中导入历史事件，不过导入本身免费。**队列也需要重新创建。**"
+      "h": "d993f0820d29",
+      "t": "PostHog 付费套餐支持导入历史事件，导入本身免费。在我们的自托管测试中，全部十条事件都显示了导入端的操作系统版本，而非访客的版本。**用户分群也必须重新创建。**"
     },
     "alt:amplitude:compat.table.row[1].c[0]": {
       "h": "1e6b7d9ee1db",
@@ -489,12 +489,12 @@
       "t": "Amplitude 的服务是闭源的，不过它的追踪代码公开。PostHog 大部分是 MIT 许可证，企业功能有单独的付费许可证。Umami 整个平台是 MIT 许可证。"
     },
     "cmp:amplitude:fb[0].love": {
-      "h": "d4213c7e9e79",
-      "t": "一支团队因为它**慷慨的免费套餐**选择了 Amplitude，又因为界面简单留了下来。"
+      "h": "cdad9615bac6",
+      "t": "**慷慨的免费方案**和简洁的界面。"
     },
     "cmp:amplitude:fb[0].miss": {
-      "h": "f2fa0e2d2441",
-      "t": "一人**花了几天才弄出一张有用的图**。"
+      "h": "55944195e64f",
+      "t": "**更轻松地构建图表**以回答具体问题。"
     },
     "cmp:amplitude:fb[0].q[0].text": {
       "h": "c5c06e1a3612",
@@ -513,12 +513,12 @@
       "t": "Hacker News，2021"
     },
     "cmp:amplitude:fb[1].love": {
-      "h": "2d0a5b759716",
-      "t": "有人喜欢 PostHog **慷慨的免费套餐**。另一人喜欢它回答数据问题的方式。"
+      "h": "1db74a4988cd",
+      "t": "**免费方案**以及针对数据直接提问的能力。"
     },
     "cmp:amplitude:fb[1].miss": {
-      "h": "e741d7189af2",
-      "t": "一位几乎在所有网页产品里都用 PostHog 的人，仍觉得它**对小站点来说太多了**。"
+      "h": "a34f2b0ac41a",
+      "t": "**适合小型网站的更简配置。** 工具种类过多有时会显得冗余。"
     },
     "cmp:amplitude:fb[1].q[0].text": {
       "h": "2a8dc3a46c42",
@@ -637,8 +637,8 @@
       "t": "Umami 图片：虚构家具店的示例数据。"
     },
     "orig:amplitude:perf.summary": {
-      "h": "9a2cd42072f0",
-      "t": "PostHog Cloud 打开趋势报告和留存报告各约需 1.8 秒。Amplitude 每份报告约需 3.3 秒。包含三个步骤的漏斗报告在 Amplitude 中约需 1.5 秒，在 PostHog Cloud 中约需 1.8 秒。"
+      "h": "d1c69d2ea1b9",
+      "t": "PostHog Cloud 打开每日趋势和留存报告更快。Amplitude 打开三步漏斗稍快一些。"
     },
     "orig:amplitude:perf.scope": {
       "h": "d63962c323e7",
@@ -661,8 +661,8 @@
       "t": "每项任务三轮的中位数 · Mac · 2026年12月27日"
     },
     "cmp:amplitude:trial.summary": {
-      "h": "9a2cd42072f0",
-      "t": "PostHog Cloud 打开趋势报告和留存报告各约需 1.8 秒。Amplitude 每份报告约需 3.3 秒。包含三个步骤的漏斗报告在 Amplitude 中约需 1.5 秒，在 PostHog Cloud 中约需 1.8 秒。"
+      "h": "d1c69d2ea1b9",
+      "t": "PostHog Cloud 打开每日趋势和留存报告更快。Amplitude 打开三步漏斗稍快一些。"
     },
     "cmp:amplitude:trial.method": {
       "h": "378a7f8123f0",
@@ -685,16 +685,16 @@
       "t": "五轮等待时间的中位数 · 2026 年 12 月 27 日"
     },
     "cmp:amplitude:add[0].summary": {
-      "h": "b16c5d601dd8",
-      "t": "**两者很接近，打开页面表格和注册漏斗时 PostHog 稍快。** 数据量只有十分之一时，Umami 三项任务都更快。\n\n这些结果来自自托管版本。"
+      "h": "497e08a03c4f",
+      "t": "**自托管的 PostHog 和 Umami 体验很接近，打开页面表格和注册漏斗时 PostHog 稍快。** 数据量只有十分之一时，Umami 三项任务都更快。"
     },
     "cmp:amplitude:add[0].method": {
       "h": "3f687e84ce70",
       "t": "我们在一台 16 GB 内存、macOS 26.6.2 的 M2 Mac 上的 Linux 虚拟机（6 个 CPU，11 GiB 内存）中运行 PostHog build 91bf421c 和 Umami 3.5.1（PostgreSQL 15.20），并在 Mac 上使用无可见窗口的 Chrome 159。这些结果不代表云服务的表现。\n\n我们打开 90 天的页面浏览表格，更改开始日期八次，并打开一个三步注册漏斗。各应用轮流测试五轮，取中间值。八次等待时间相加。计时从点击或页面加载开始，到页面显示准确数字为止。我们没有录像，也没有他人核对画面。PostHog 复用已保存的结果，Umami 重新计算。Umami 测试时 PostHog 暂停；PostHog 测试时 Umami 处于空闲状态。载入数据后我们运行了数据库的分析步骤。多数测试中，macOS 的照片分析进程占用了处理器。\n\n在 78,750 次浏览时多数任务不到一秒，所以我们改用十倍数据计时。78,750 次时，PostHog 打开表格用 0.82 秒，八次更改 3.46 秒，漏斗 0.90 秒；Umami 分别为 0.32、1.28 和 0.34 秒。\n\n12 月 26 日在一台 Linux 服务器上，Umami 处理 78,750 次浏览的这个漏斗约用了 91 秒。本次测试没有重现，原因不明。"
     },
     "cmp:amplitude:add[0].gn[PostHog]": {
-      "h": "ddd5eb50fc5a",
-      "t": "我们对自托管 PostHog 进行了计时。Store 连接到 PostHog Cloud。"
+      "h": "22bd7e95aac5",
+      "t": "我们对自托管 PostHog 进行了计时。Agent-Native 版连接到 PostHog Cloud。"
     },
     "orig:amplitude:win.alt": {
       "h": "3d5c7bf444e3",

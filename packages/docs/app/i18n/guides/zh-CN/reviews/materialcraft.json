@@ -81,8 +81,8 @@
       "t": "MaterialCraft Mac 版中连接的模块，以及圆角立方体上的绿色釉面瓷砖"
     },
     "rev:materialcraft:perf": {
-      "h": "97db985c314f",
-      "t": "**在 Mac 上，Material Maker 打开节点图和显示修改结果最快。** Designer 保存三张贴图用时不到一秒，MaterialCraft 约两秒，Material Maker 约十一秒。\n\n该速度评级针对 MaterialCraft 的 Mac 应用。Get 打开的是网页版。两者均为 0.5.0，但只有 Mac 应用参与了本次对比。"
+      "h": "2aaf0c35fe09",
+      "t": "此等级针对的是 MaterialCraft 网页版，也就是 Get 安装的版本。开发者的 Mac 应用在打开、修改和导出节点图时更快，但同样获得了 D。"
     },
     "rev:materialcraft:method[0][0]": {
       "h": "1692883ed0a6",
@@ -181,8 +181,8 @@
       "t": "12 份中 7 份保留了修改，4 份外观正确"
     },
     "rev:materialcraft:compat.table.row[0].c[1]": {
-      "h": "e6911fc0f6d9",
-      "t": "全部 12 个项目都能打开，但**其中五个在返回 Designer 的途中丢失了修改和图块连接。**七个完整返回，四个与原貌一致。"
+      "h": "b62bdc518f2e",
+      "t": "全部 12 个项目都能打开，但**其中五个在返回 Designer 的途中丢失了修改和图块连接**。七个保留了我们的修改，其中四个外观也正常。"
     },
     "rev:materialcraft:compat.table.row[1].c[0]": {
       "h": "8a160fdb8a84",
@@ -301,8 +301,8 @@
       "t": "浏览模组"
     },
     "rev:materialcraft:rep:fb[0].miss": {
-      "h": "f08b71928f0b",
-      "t": "有一位用户反映，**部分噪波图案在较大尺寸下会失效**。"
+      "h": "0a4bb2f69677",
+      "t": "**在大尺寸下依然好用的噪点纹理。**"
     },
     "rev:materialcraft:rep:fb[0].q[0].text": {
       "h": "b2b0894225b4",
@@ -385,8 +385,8 @@
       "t": "Substance 3D Designer 中的石材材质，以连接模块的形式展示，并呈现在圆柱体上及平面图像中"
     },
     "orig:substance-3d-designer:perf.summary": {
-      "h": "97db985c314f",
-      "t": "**在 Mac 上，Material Maker 打开节点图和显示修改结果最快。** Designer 保存三张贴图用时不到一秒，MaterialCraft 约两秒，Material Maker 约十一秒。\n\n该速度评级针对 MaterialCraft 的 Mac 应用。Get 打开的是网页版。两者均为 0.5.0，但只有 Mac 应用参与了本次对比。"
+      "h": "e475e3e16be5",
+      "t": "**在 Mac 上，Material Maker 打开节点图并显示更改的速度最快。** Designer 保存三张贴图最快，领先于 MaterialCraft，而 Material Maker 远远落后。\n\nDesigner 旁的 D 对应 MaterialCraft 的 Mac 应用。Get 安装的是更慢的网页版，它在与 Material Maker 的对比中同样获得了 D。"
     },
     "orig:substance-3d-designer:perf.scope": {
       "h": "954b97b45b2a",
@@ -427,10 +427,6 @@
     "rev:materialcraft:story:check-the-finish.clip.alt": {
       "h": "6362c5e6a3e8",
       "t": "MaterialCraft 中的 Atomic 示例节点图和 Rounded cube 的 3D 预览。将 Base Color 设为铜色并将 Metalness 调至 1 后，白色立方体会变成带有圆点浮雕的光泽金属铜，3D 视图倾斜以展现边角高光，随后设置恢复为白色表面。"
-    },
-    "rev:materialcraft:quickTake": {
-      "h": "4d02b8374ea5",
-      "t": "无需账号即可在浏览器里分享 **MaterialCraft** 项目。尽早试试细节纹理图案，因为细腻的纹理可能触发错误。"
     }
   }
 }

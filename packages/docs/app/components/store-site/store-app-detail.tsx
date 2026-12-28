@@ -37,8 +37,9 @@ import {
   screenshotAlt,
   useListingCopy,
 } from "./store-listing-copy";
+import { useModCopy } from "./store-mods-copy";
 import { modsForApp } from "./store-mods-data";
-import { StoreActions } from "./store-open";
+import { sourceLink, StoreActions } from "./store-open";
 import { listingGuides } from "./store-pages";
 import { StoreDisclaimer } from "./store-parts";
 import { reviewLinkLabel } from "./store-review-data";
@@ -78,6 +79,7 @@ export function AppDetail({ app }: { app: App }) {
   const storePath = useStorePath();
   const t = useT();
   const { locale } = useLocale();
+  const modCopy = useModCopy();
   const clip = appClip(app);
   const listed = appScreenshots(app);
   const shots =
@@ -117,7 +119,9 @@ export function AppDetail({ app }: { app: App }) {
   const highlights =
     (editorial && appHighlights[app.id]) ?? listing?.features.slice(0, 3);
   const alternative =
-    (editorial || customIntro) && !notPlainlyOpenSource.has(app.id)
+    (editorial || customIntro) &&
+    !listing?.leadWithSummary &&
+    !notPlainlyOpenSource.has(app.id)
       ? listing?.alternative
       : undefined;
   const intro = alternative || comparison ? summary : undefined;
@@ -147,10 +151,10 @@ export function AppDetail({ app }: { app: App }) {
               <div className="@container flex min-w-0 flex-[1_1_26rem] items-center gap-4">
                 <AppIcon app={app} size={64} />
                 <div className="min-w-0">
-                  <h1 className="m-0 break-normal hyphens-none text-[length:min(3rem,calc((100cqw-80px)/7.5))] font-medium leading-tight tracking-[-0.035em]">
+                  <h1 className="m-0 break-normal hyphens-none text-[length:min(2.875rem,calc((100cqw-80px)/7.5))] font-medium leading-tight tracking-[-0.035em]">
                     {app.name}
                   </h1>
-                  <p className="m-0 mt-1 text-lg leading-snug text-[var(--b-text-secondary)]">
+                  <p className="m-0 mt-1 text-base leading-snug text-[var(--b-text-secondary)]">
                     {alternative
                       ? t("store.freeAlternative", {
                           defaultValue:
@@ -181,6 +185,7 @@ export function AppDetail({ app }: { app: App }) {
               {canOpenInDesktop && isListed(app.id) && (
                 <div className="max-w-full sm:ms-auto">
                   <StoreActions
+                    guide
                     type="app"
                     id={app.id}
                     align="end"
@@ -211,6 +216,18 @@ export function AppDetail({ app }: { app: App }) {
           </div>
           {appMods.length > 0 && (
             <StoreSectionNav
+              action={
+                canOpenInDesktop &&
+                isListed(app.id) && (
+                  <StoreActions
+                    guide
+                    type="app"
+                    id={app.id}
+                    align="end"
+                    hidePublisherLink
+                  />
+                )
+              }
               label={t("store.storeName")}
               sections={[
                 { id: "overview", label: t("store.overview") },
@@ -224,16 +241,23 @@ export function AppDetail({ app }: { app: App }) {
               hero
               side={slides.length > 1}
               slides={slides.map(
-                ({ src, alt, clip, width, height }, index) => ({
-                  src,
-                  clip,
-                  width,
-                  height,
-                  alt:
+                ({ src, alt, clip, width, height, optionalMod }, index) => {
+                  const label = optionalMod
+                    ? `${t("store.optionalMod")} · ${modCopy.name(optionalMod)}`
+                    : undefined;
+                  const description =
                     (english && alt) ||
                     (screenshotAlt(src, t) ??
-                      `${app.name} ${index + 1}/${slides.length}`),
-                }),
+                      `${app.name} ${index + 1}/${slides.length}`);
+                  return {
+                    src,
+                    clip,
+                    width,
+                    height,
+                    modLabel: label,
+                    alt: label ? `${label}. ${description}` : description,
+                  };
+                },
               )}
             />
           ) : shot ? (
@@ -348,10 +372,7 @@ export function AppDetail({ app }: { app: App }) {
             pictures={more.length > 0 ? slides : slides.slice(0, clip ? 1 : 0)}
           />
           {app.source && (
-            <a
-              className="inline-flex items-center gap-1 text-sm font-normal text-[var(--b-text-secondary)] hover:text-[var(--b-text-primary)] hover:underline"
-              href={app.source}
-            >
+            <a className={sourceLink} href={app.source}>
               {t("store.source")}
               <IconArrowUpRight size={14} aria-hidden="true" />
             </a>

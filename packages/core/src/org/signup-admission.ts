@@ -2,8 +2,10 @@ import { APIError } from "better-auth/api";
 
 import { getAppConfig } from "../app-config/index.js";
 import { getDbExec } from "../db/client.js";
+import { readEmailRetiredAt } from "../identity/retired-emails.js";
 import {
   AUTH_SIGNUP_DOMAIN_NOT_ALLOWED_CODE,
+  AUTH_SIGNUP_UNAVAILABLE_CODE,
   AUTH_SIGNUP_INVITE_ONLY_CODE,
   AUTH_SIGNUP_VERIFIED_EMAIL_REQUIRED_CODE,
 } from "../shared/auth-copy.js";
@@ -123,6 +125,11 @@ export async function enforceSignupAdmission(
     throw new APIError("FORBIDDEN", {
       message: AUTH_SIGNUP_VERIFIED_EMAIL_REQUIRED_CODE,
     });
+  if (
+    user.email &&
+    (await readEmailRetiredAt(getDbExec(), user.email)) !== null
+  )
+    throw new APIError("FORBIDDEN", { message: AUTH_SIGNUP_UNAVAILABLE_CODE });
   if (
     getAppConfig().access.scim.enabled &&
     typeof context?.path === "string" &&

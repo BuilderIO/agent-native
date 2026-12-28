@@ -37,32 +37,32 @@
       "t": "Recursos"
     },
     "rev:mail:tradeoff": {
-      "h": "66cc84487fe6",
-      "t": "**O Agent-Native Mail reúne várias contas Gmail em uma caixa de entrada no seu computador e pesquisa todas elas em uma única consulta.** No Gmail em um computador você troca de conta, enquanto o app de celular do Gmail já tem uma visualização All inboxes.\n\n**Você abre mão do modo offline do Gmail no Chrome e nos apps dele para celular.** Os dois apps abrem a mesma caixa de correio Gmail, então você pode experimentar o Agent-Native Mail sem trocar seu endereço."
+      "h": "95dbe8a89cf4",
+      "t": "**O Agent-Native Mail reúne várias contas Gmail em uma caixa de entrada no seu computador.** No Gmail em um computador você troca de conta, enquanto o app de celular do Gmail já tem uma visualização All inboxes.\n\n**Você abre mão do modo offline do Gmail no Chrome e nos apps dele para celular.** Os dois apps abrem a mesma caixa de correio Gmail, então você pode experimentar o Agent-Native Mail sem trocar seu endereço."
     },
     "rev:mail:takeaway": {
-      "h": "05b06e55c195",
-      "t": "**Experimente o Agent-Native Mail se você lida com várias contas Gmail em um computador** e quer uma única pesquisa por todas elas, triagem pelo teclado e divisões personalizadas da caixa de entrada sem sair do seu endereço Gmail.\n\n**Continue com o Gmail se você depende de acesso offline no Chrome ou de um único app no celular e na área de trabalho.** Se você só quer menos bagunça em uma única caixa de entrada, desligue primeiro as abas Promoções e Social do Gmail."
+      "h": "b0ec1a8a5cc5",
+      "t": "**Experimente o Agent-Native Mail se você lida com várias contas Gmail em um computador** e quer triagem pelo teclado e divisões personalizadas da caixa de entrada sem sair do seu endereço Gmail.\n\n**Continue com o Gmail se você depende de acesso offline no Chrome ou de um único app no celular e na área de trabalho.** Se você só quer menos bagunça em uma única caixa de entrada, desligue primeiro as abas Promoções e Social do Gmail."
     },
     "rev:mail:feedback": {
-      "h": "5b2d423181da",
-      "t": "A Builder.io cria o Agent-Native Mail e executa este site. Avaliamos nossos próprios apps pelas mesmas regras aplicadas aos outros.\n\nAs descrições do Agent-Native Mail vêm de sua listagem em Apps & Mods, de seu código de modelo de código aberto e de nossas capturas de tela publicadas, todas usando e-mails sintéticos. Nossos resultados de busca cobrem uma única conta do Gmail. A busca entre contas continua não verificada, assim como os mods mostrados nas imagens (Priority Inbox, Docked Compose, Unanswered questions e Split Reading Pane). As descrições de recursos do Gmail vêm das páginas de ajuda do Google."
+      "h": "1720b37a0859",
+      "t": "A Builder.io cria o Agent-Native Mail e executa este site. Avaliamos nossos próprios apps pelas mesmas regras aplicadas aos outros.\n\nNo Linux, o Agent-Native Mail combinou duas contas simuladas do Gmail em uma caixa de entrada. Uma única busca retornou correspondências das duas contas de teste. Não verificamos como o Mail classifica os resultados entre contas reais do Gmail. A nota de Compatibilidade cobre a abertura de arquivos .eml e .mbox salvos. Não testamos se regras, assinaturas ou configurações do Gmail são transferidas. Não testamos os mods mostrados nas imagens (Priority Inbox, Docked Compose, Unanswered questions e Split Reading Pane). As descrições de recursos do Gmail vêm das páginas de ajuda do Google."
     },
     "rev:mail:desc": {
-      "h": "6c6045fda8c9",
-      "t": "O Agent-Native Mail reúne várias contas Gmail em uma caixa de entrada focada no teclado, com uma única pesquisa por todas elas. Veja como ele se compara ao Gmail."
+      "h": "a3f43285b355",
+      "t": "O Agent-Native Mail reúne várias contas Gmail em uma caixa de entrada focada no teclado. Veja o que ele faz ao lado do Gmail."
     },
     "rev:mail:v.intro": {
       "h": "923274ca1ed6",
       "t": "O **Agent-Native Mail** reúne suas contas do Gmail no seu computador. Você ainda precisará do Gmail para alertas no celular."
     },
     "rev:mail:v.good[0]": {
-      "h": "d01a08b8a55b",
-      "t": "**Pesquise várias contas Gmail ao mesmo tempo.** Uma caixa de entrada reúne as contas Gmail conectadas para que uma única consulta cubra todas elas, em vez de trocar de abas como no Gmail em um computador."
-    },
-    "rev:mail:v.good[1]": {
       "h": "eaa71d40f8fc",
       "t": "**Mova-se pelo correio pelo teclado.** Avance pelas conversas com j e k ou com as setas, marque como concluído ou adie com uma única tecla, e responda em linha ao lado da conversa."
+    },
+    "rev:mail:v.good[1]": {
+      "h": "5bd685717423",
+      "t": "**Monte suas próprias divisões e regras para a caixa de entrada.** Mantenha seus rótulos Gmail, adicione abas personalizadas com Add Split, e escreva regras em linguagem simples que rotulem, arquivem, destaquem com estrela ou excluam o correio recebido."
     },
     "rev:mail:v.bad[0]": {
       "h": "e78c140d0cc4",
@@ -89,12 +89,12 @@
       "t": "Confirmamos atualizações do Gmail na web em cinco meses. Os anúncios do Google não informam quando cada implantação foi concluída."
     },
     "rev:mail:method[1][0]": {
-      "h": "c113f2fcc80a",
-      "t": "Usamos sua listagem em Apps & Mods, o código do modelo de código aberto e nossas capturas de tela publicadas de e-mails sintéticos. Nossos resultados de busca cobrem uma única conta do Gmail. A busca entre contas continua não verificada, assim como os mods mostrados nas imagens."
+      "h": "bc450fcd2257",
+      "t": "Verificamos a listagem do produto, o código do modelo e as capturas de tela. No Linux, o Agent-Native Mail combinou duas contas simuladas do Gmail em uma caixa de entrada. Uma única busca retornou correspondências das duas contas de teste. Não verificamos como o Mail classifica os resultados entre contas reais do Gmail. Não testamos os mods mostrados nas imagens."
     },
     "rev:mail:method[2][0]": {
-      "h": "a24f4c84bbc4",
-      "t": "Os dois aplicativos abrem a mesma caixa de correio. Não testamos se regras, assinaturas e configurações são transferidas corretamente, então não há nota de Compatibilidade."
+      "h": "ab74ace2eaf3",
+      "t": "A nota de Compatibilidade cobre a abertura de arquivos .eml e .mbox salvos. Não testamos se regras, assinaturas ou configurações do Gmail são transferidas."
     },
     "rev:mail:method[3][0]": {
       "h": "78960f8bb682",
@@ -105,8 +105,8 @@
       "t": "Gmail é uma marca registrada da Google LLC. Esta avaliação não é endossada nem afiliada ao Google de nenhuma forma."
     },
     "rev:mail:compat.heading": {
-      "h": "3f6d8008a5d6",
-      "t": "O Agent-Native Mail funciona com Outlook ou com várias contas?"
+      "h": "5f012a6cc619",
+      "t": "Quais e-mails e contas você pode trazer?"
     },
     "rev:mail:compat.body": {
       "h": "ec96cc250fae",
@@ -149,12 +149,12 @@
       "t": "Conecta apenas ao Gmail, não ao Outlook, iCloud ou Yahoo."
     },
     "rev:mail:compat.table.row[2].c[0]": {
-      "h": "f6751cc436bd",
-      "t": "Documentado"
+      "h": "53fb71a5127c",
+      "t": "Duas contas simuladas"
     },
     "rev:mail:compat.table.row[2].c[1]": {
-      "h": "3c8683ae4264",
-      "t": "**Veja e busque mensagens de várias contas do Gmail juntas.** Documentado no projeto Mail e no código do modelo; testamos a busca com apenas uma conta."
+      "h": "e560484ef1fd",
+      "t": "**Leia várias contas em uma única lista.** No Linux, o Agent-Native Mail combinou duas contas simuladas do Gmail em uma caixa de entrada. Uma única busca retornou correspondências das duas contas de teste. Não verificamos como o Mail classifica os resultados entre contas reais do Gmail."
     },
     "rev:mail:qa[0][0]": {
       "h": "242dec3ccd0c",
@@ -373,16 +373,16 @@
       "t": "Nossa página do Mail diz que você pode continuar usando sua conta do Gmail."
     },
     "rev:mail:v.good[2]": {
-      "h": "5bd685717423",
-      "t": "**Monte suas próprias divisões e regras para a caixa de entrada.** Mantenha seus rótulos Gmail, adicione abas personalizadas com Add Split, e escreva regras em linguagem simples que rotulem, arquivem, destaquem com estrela ou excluam o correio recebido."
+      "h": "eea49f399ec1",
+      "t": "**Uma única busca cobre suas caixas de entrada conectadas.** Vimos resultados de ambas as contas em um servidor local de teste."
     },
     "rev:mail:story:multi-account-search.heading": {
       "h": "087204d8109b",
       "t": "Posso pesquisar várias contas Gmail ao mesmo tempo?"
     },
     "rev:mail:story:multi-account-search.body": {
-      "h": "a7b729e791a7",
-      "t": "**A documentação do Mail diz que uma única busca abrange todas as contas Gmail conectadas.** Você pode restringir os resultados com filtros do Gmail como from: e is:unread.\n\nUma busca por assunto encontrou a conversa certa na única caixa de entrada que conectamos. Ainda não testamos uma busca em duas contas."
+      "h": "bcaf13a1d7ce",
+      "t": "**A documentação do Mail diz que uma única busca abrange todas as contas Gmail conectadas.** Você pode restringir os resultados com filtros do Gmail como from: e is:unread.\n\nUma busca por assunto encontrou a conversa certa na única caixa de entrada que conectamos. Também encontramos correspondências de duas contas simuladas em uma única busca em um servidor local."
     },
     "rev:mail:story:keyboard-triage.heading": {
       "h": "fc40a42d19cd",
@@ -409,8 +409,8 @@
       "t": "O formulário New Split Inbox no Agent-Native Mail, com Studio reviews como nome da aba e “Studio review” como filtro de assunto"
     },
     "rev:mail:perf": {
-      "h": "674f1ac1d06d",
-      "t": "**O Gmail mostrou a caixa de entrada cerca de meio segundo antes.** Ambos os apps abriram uma conversa longa a partir de um link direto em cerca de dois segundos. Uma correção de 27 de dezembro reduziu a espera pelas primeiras mensagens na caixa de entrada do Agent-Native Mail de quase 18 segundos para cerca de um segundo e meio."
+      "h": "70ad8eec836b",
+      "t": "**O Gmail mostrou a caixa de entrada mais cedo.** Os dois apps abriram uma conversa longa a partir de um link direto quase na mesma velocidade."
     },
     "rev:mail:slides[1].alt": {
       "h": "dc801212e924",
@@ -423,10 +423,6 @@
     "rev:mail:story:keyboard-triage.clip.alt": {
       "h": "40b6883c2cf5",
       "t": "Caixa de entrada do Agent-Native Mail em uma conta fictícia onde pressionar j desce pela caixa de entrada pelo teclado, pressionar h abre o menu Remind me com a próxima semana destacada e pressionar Escape fecha o menu de volta à caixa de entrada"
-    },
-    "rev:mail:quickTake": {
-      "h": "d49155e367fa",
-      "t": "Experimente o **Agent-Native Mail** para atalhos de teclado entre caixas de entrada. Este alfa precisa de conexão com a internet."
     }
   }
 }

@@ -69,8 +69,8 @@
       "t": "**Exportieren Sie einen Plan im Maßstab.** Unser PDF im Maßstab 1:50 behielt die gemessene Strecke auf den nächsten Millimeter genau."
     },
     "rev:librecad:v.bad[0]": {
-      "h": "e01d8837a937",
-      "t": "**Keine unserer DWGs ließ sich öffnen.** Selbst DXFs, die in AutoCAD korrekt aussahen, kamen mit Änderungen zurück."
+      "h": "a18a62a64947",
+      "t": "**Keine unserer DWGs ließ sich öffnen.** Die FAQ von LibreCAD verweist auf den kostenlosen ODA File Converter, um sie in DXF umzuwandeln. Prüfen Sie das Ergebnis, denn unsere DXFs kamen verändert zurück."
     },
     "rev:librecad:v.bad[1]": {
       "h": "8a0643c4b74c",
@@ -93,8 +93,8 @@
       "t": "Ein Drei-Zimmer-Haus mit beschrifteten Räumen und einem Carport in LibreCAD, mit im Layer-Baum hervorgehobener Verglasung"
     },
     "rev:librecad:perf": {
-      "h": "6cc5cd87fc01",
-      "t": "**LibreCAD verschob eine große Zeichnung am schnellsten, während CADCraft sie schneller öffnete und schneller ein PDF daraus machte.** Das Verschieben dauerte in AutoCAD etwa zehn Sekunden und in QCAD Community etwa siebeneinhalb. QCAD brauchte auch zum Öffnen und für das PDF am längsten."
+      "h": "a1a14ee23898",
+      "t": "**LibreCAD hat eine große Zeichnung am schnellsten verschoben, während CADCraft sie schneller geöffnet und schneller ein PDF daraus erstellt hat.** QCAD Community brauchte am längsten zum Öffnen und für das PDF."
     },
     "rev:librecad:method[0][0]": {
       "h": "c0df9bff1966",
@@ -345,12 +345,12 @@
       "t": "In LibreCAD enthaltene Schriftarten"
     },
     "rev:librecad:rep:fb[0].love": {
-      "h": "3813888f4ad1",
-      "t": "Ein AutoCAD-Nutzer schätzt besonders **das Zeichnen über die Tastatur**."
+      "h": "8916baefecee",
+      "t": "**Zeichnen über die Tastatur.**"
     },
     "rev:librecad:rep:fb[0].miss": {
-      "h": "31cdc1e6854b",
-      "t": "Eine andere Person fühlte sich nach zwei Tagen mit Tutorials überfordert."
+      "h": "8de5aafedb3f",
+      "t": "**Ein leichterer Einstieg** für Anfänger, die die Werkzeuge kennenlernen."
     },
     "rev:librecad:rep:fb[0].q[0].text": {
       "h": "1335e5a7dfb7",
@@ -373,8 +373,8 @@
       "t": "Nutzer berichten, dass sie **Hauspläne zeichnen** und einem heruntergeladenen Plan ohne Konto Maße hinzufügen."
     },
     "rev:librecad:rep:fb[1].miss": {
-      "h": "1911a4efa084",
-      "t": "Ein Nutzer konnte die DWG-Datei eines Architekten nicht öffnen. Ein anderer wünschte sich **bessere Werkzeuge für Blöcke und Text**."
+      "h": "a1e498dab496",
+      "t": "**Bessere DWG-Unterstützung** und mehr Werkzeuge für Blöcke und Text."
     },
     "rev:librecad:rep:fb[1].q[0].text": {
       "h": "44f15dd0b33c",
@@ -509,8 +509,8 @@
       "t": "Ein Bürogrundriss in AutoCAD für Mac mit Schreibtischreihen, ausgewählten grünen Stühlen und einer Palette wiederholter Formen"
     },
     "orig:autocad:perf.summary": {
-      "h": "6cc5cd87fc01",
-      "t": "**LibreCAD verschob eine große Zeichnung am schnellsten, während CADCraft sie schneller öffnete und schneller ein PDF daraus machte.** Das Verschieben dauerte in AutoCAD etwa zehn Sekunden und in QCAD Community etwa siebeneinhalb. QCAD brauchte auch zum Öffnen und für das PDF am längsten."
+      "h": "a1a14ee23898",
+      "t": "**LibreCAD hat eine große Zeichnung am schnellsten verschoben, während CADCraft sie schneller geöffnet und schneller ein PDF daraus erstellt hat.** QCAD Community brauchte am längsten zum Öffnen und für das PDF."
     },
     "orig:autocad:perf.scope": {
       "h": "b7be81ae8909",
@@ -579,10 +579,6 @@
     "rev:librecad:story:zoom-to-detail.clip.alt": {
       "h": "308c89b95d4c",
       "t": "LibreCAD-Grundriss eines erfundenen Studios. Window Zoom rahmt die Kücheninsel ein und zeigt ihre 2410-Bemaßung, dann kehrt Auto Zoom zum vollständigen Plan zurück."
-    },
-    "rev:librecad:quickTake": {
-      "h": "b2b5c59e8081",
-      "t": "Nutze **LibreCAD** für ein einzelnes Blatt im Maßstab. Behalte AutoCAD, wenn der Kunde eine DWG zurückbraucht."
     }
   }
 }

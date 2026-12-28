@@ -9,8 +9,8 @@
       "t": "文件檢視日期：2026 年 12 月"
     },
     "rev:open-webui:intro": {
-      "h": "b54a477bcaf2",
-      "t": "離開 OpenAI 的代管聊天服務後，您就要負責**執行它的電腦、選用的模型，以及相關費用**。網路搜尋、圖片生成和行動裝置存取，也取決於您的設定方式。"
+      "h": "e2c7ddf22640",
+      "t": "離開 OpenAI 的代管聊天服務後，您就要負責**執行它的電腦、選用的模型，以及相關費用**。網路搜尋和圖片生成取決於您的設定方式。"
     },
     "rev:open-webui:choice": {
       "h": "6e2460da6b68",
@@ -81,8 +81,8 @@
       "t": "**網路搜尋和圖片功能需要額外設定。**管理員必須啟用網路搜尋，而圖片生成功能則需要連接外部圖片服務。"
     },
     "rev:open-webui:v.bad[2]": {
-      "h": "68237d01d5ec",
-      "t": "**手機能否使用取決於你的伺服器。**手機上要透過瀏覽器使用，因此若要在外出時使用，必須能遠端連線到主機。"
+      "h": "bba0346e758d",
+      "t": "**商店版本只能在電腦上開啟。**若要在手機上聊天，請自行架設手機能連上的 Open WebUI 伺服器。"
     },
     "rev:open-webui:method[0][0]": {
       "h": "981015cd512d",
@@ -105,8 +105,8 @@
       "t": "我們確認了應用程式提供哪些功能。回答品質取決於你選擇的模型。"
     },
     "rev:open-webui:method[3][0]": {
-      "h": "452183266835",
-      "t": "活動圖表統計程式碼變更次數。開發評分則統計有日期的應用程式版本發布月份。"
+      "h": "d1a5366dce5b",
+      "t": "活動圖表統計程式碼變更次數。"
     },
     "rev:open-webui:method[4][0]": {
       "h": "03e9926f9894",
@@ -149,8 +149,8 @@
       "t": "10 則範例對話，滿分 10 分"
     },
     "rev:open-webui:compat.table.row[0].c[1]": {
-      "h": "a59a4b036325",
-      "t": "解壓縮匯出檔，然後在 Settings → Data Controls → Import Chats 中選擇 conversations.json。我們的測試只涵蓋文字。"
+      "h": "3ae98a566192",
+      "t": "我們只檢查了 conversations.json 裡的文字。"
     },
     "rev:open-webui:compat.table.row[1].c[0]": {
       "h": "e34d04022186",
@@ -393,8 +393,8 @@
       "t": "在 Open WebUI 中，哪些 ChatGPT 功能需要額外設定？"
     },
     "rev:open-webui:story:extra-setup.b[0].t[0]": {
-      "h": "1f13ce8741a4",
-      "t": "**網頁搜尋、圖片生成和行動裝置存取都需要額外設定。**在 ChatGPT 中，登入後就能使用這些功能。"
+      "h": "83d64e902ec1",
+      "t": "**網頁搜尋和圖片生成都需要額外設定。**若要在手機上使用，您需要獨立的 Open WebUI 伺服器。"
     },
     "rev:open-webui:story:extra-setup.b[1].t[0]": {
       "h": "6a67cb370030",
@@ -425,8 +425,8 @@
       "t": "語音模式"
     },
     "rev:open-webui:story:extra-setup.b[2].t[2]": {
-      "h": "b2e80c2d5595",
-      "t": "，也能將相機畫面以靜態圖片分享給視覺模型；ChatGPT 則在 Plus 方案提供即時影片功能。手機只有在能連上伺服器時，才能透過瀏覽器使用 Open WebUI。有些使用者會透過 Tailscale 連線，也有人覺得在 iOS 上不太方便。"
+      "h": "0b77c768eda3",
+      "t": "，也能將相機畫面以靜態圖片分享給視覺模型；ChatGPT 則在 Plus 方案提供即時影片功能。有些人會使用 Tailscale 從手機連線到自己的 Open WebUI 伺服器。"
     },
     "rev:open-webui:story:extra-setup.credit[0]": {
       "h": "949b2bad4e06",
@@ -469,12 +469,12 @@
       "t": "什麼是模組"
     },
     "rev:open-webui:rep:fb[0].love": {
-      "h": "e769facad95d",
-      "t": "能把很多功能集中在一處。一位使用者稱讚它的程式碼、搜尋、語音、圖片和記憶功能，說它作為應用程式「真的領先很多」。另一位使用者問 Django 問題，也得到「完美」的回答。"
+      "h": "eb2550fdd745",
+      "t": "在單一應用程式中整合**程式碼、搜尋、語音、圖片與記憶功能**。"
     },
     "rev:open-webui:rep:fb[0].miss": {
-      "h": "e2c86c7e2a69",
-      "t": "速度和整理方式。一位使用者形容在瀏覽器中「按下按鍵到輸入出現要延遲 1 秒以上」。另一位則說「側邊欄亂成一團，要找聊天記錄很難」。"
+      "h": "297e6b2e7842",
+      "t": "**更流暢的打字體驗**，以及讓對話更容易查找的側邊欄。"
     },
     "rev:open-webui:rep:fb[0].q[0].text": {
       "h": "c848ed2d33d1",
@@ -509,12 +509,12 @@
       "t": "Hacker News，2026"
     },
     "rev:open-webui:rep:fb[1].love": {
-      "h": "2bc9a1ad7f11",
-      "t": "有人稱它是「比 ChatGPT 本身還好用的 ChatGPT 介面」，也有人稱讚使用 Ollama 離線運作的設定，在重視隱私的工作上「很難找到更好的選擇」。\n\n有個使用自有模型的團隊表示，它「很容易架設和維護」。"
+      "h": "82f05a123e6e",
+      "t": "**熟悉的本機模型介面**，且在私人伺服器上維護起來相當直覺。"
     },
     "rev:open-webui:rep:fb[1].miss": {
-      "h": "bc5dac7a1e7d",
-      "t": "對聊天視窗來說，它太占資源了。有人下載了好幾 GB 的相依套件後就放棄了；另一位則提到「超大的 Docker 映像檔」和介面上的不足。\n\n還有人發現，即使所有模型都託管在其他地方，它仍會使用「高達 960 MB」的記憶體。"
+      "h": "bf9015b52142",
+      "t": "**更小的下載體積**與更低的記憶體佔用。"
     },
     "rev:open-webui:rep:fb[1].q[0].text": {
       "h": "331ddcf0de52",
@@ -569,8 +569,8 @@
       "t": "在 ChatGPT 中，邊聊天邊觀看即時影片需要 Plus。Open WebUI 可以將相機畫面以靜態圖片分享給視覺模型。"
     },
     "rev:open-webui:note:phone": {
-      "h": "44fcc9e9368e",
-      "t": "ChatGPT 有 iPhone 和 Android 應用程式。如果手機能連上伺服器，也可以透過手機瀏覽器開啟 Open WebUI。"
+      "h": "7dfab90dd2bd",
+      "t": "ChatGPT 有 iPhone 和 Android 應用程式。透過「取得」安裝的 Open WebUI 版本只能在電腦上開啟。手機瀏覽器可以連線到您自行架設的獨立伺服器。"
     },
     "rev:open-webui:note:group-chats": {
       "h": "cb2c9d147ee5",
@@ -649,8 +649,8 @@
       "t": "**十份範例聊天記錄全都保留了標題、兩則訊息和發言者身分。**訊息順序也維持不變。我們用 ChatGPT 的檔案格式建立範例，並在 Linux 上匯入。"
     },
     "rev:open-webui:story:bring-chats.b[1].t[0]": {
-      "h": "815436e36908",
-      "t": "解壓縮 ChatGPT 匯出檔，並在 Settings → Data Controls → Import Chats 下選擇 conversations.json。在 Linux 上，檔案選擇器顯示了 JSON 檔案並隱藏了 ZIP 檔案。我們在另一次雙對話測試中的兩則對話在重新整理頁面後都能再次開啟。我們沒有測試附件。"
+      "h": "acb204847c7a",
+      "t": "解壓縮 ChatGPT 匯出檔，並在 Settings → Data Controls → Import Chats 下選擇 conversations.json。在另一次測試中，重新載入頁面後，匯入的兩段對話都還在。"
     },
     "rev:open-webui:story:bring-chats.b[2].img[0].alt": {
       "h": "9d065c737d4d",
@@ -723,10 +723,6 @@
     "rev:open-webui:story:extra-setup.clip.alt": {
       "h": "436d70387991",
       "t": "隔離的 Open WebUI 0.14.3 Admin Settings Web Search 頁面中，開啟 Enable Web Search 會顯示 Web Search Confirmation 開關、關閉的 Web Search Engine 選擇器、Search Limits 和 Domain Filter List，再次關閉後隱藏，且不輸入 API 金鑰、不選擇引擎、不執行搜尋"
-    },
-    "rev:open-webui:quickTake": {
-      "h": "3e8bb06f2062",
-      "t": "本機聊天請選擇 **Open WebUI**。完整版本提供文件搜尋，而安裝版本則將其省略。"
     }
   }
 }

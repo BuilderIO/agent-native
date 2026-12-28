@@ -381,12 +381,12 @@
       "t": "Mermaid Live Editorのコード"
     },
     "rev:mermaid:rep:fb[0].love": {
-      "h": "b61361f542fa",
-      "t": "**完成度の高い図を作れる。** あるユーザーは内蔵のAWSアイコンを評価しています。別のユーザーは、正式なプレゼンテーションにLucidchartを使っています。"
+      "h": "3baa9295427f",
+      "t": "**プレゼンにそのまま使える図**と組み込みのAWSアイコン。"
     },
     "rev:mermaid:rep:fb[0].miss": {
-      "h": "0668f8d36f54",
-      "t": "**同じことを、より安く。** あるユーザーは、無料アプリで同じ作業ができると言っています。"
+      "h": "89e9cace7a41",
+      "t": "無料ツールでもこなせる作業に対する**より手頃な価格**。"
     },
     "rev:mermaid:rep:fb[0].q[0].text": {
       "h": "d6ec858557df",
@@ -591,10 +591,6 @@
     "rev:mermaid:story:picture.clip.alt": {
       "h": "de45d73d615c",
       "t": "架空の5ノードのフライトプランフローチャートを表示する Mermaid Live Editor で、Export メニューを開くと SVG の横で Download PNG がハイライトされ、Escape を押すとメニューが閉じてエディターに戻ります"
-    },
-    "rev:mermaid:quickTake": {
-      "h": "1627c9deb353",
-      "t": "テキストとして修正する図には **Mermaid Live Editor** を選んでください。変更のたびに新しいリンクを送りましょう。"
     }
   }
 }

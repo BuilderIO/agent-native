@@ -5,8 +5,8 @@
       "t": "Avis sur DeckCraft : peut-il remplacer PowerPoint en 2027 ?"
     },
     "rev:deckcraft:edition": {
-      "h": "f3b0e4b2d611",
-      "t": "DeckCraft 0.20.0 pour Mac, testé en décembre 2026. Le bouton Get installe la version web."
+      "h": "f0fd76c5043c",
+      "t": "Testé en décembre 2026. Les notes de fichiers et de vitesse concernent l’édition web installée par Get."
     },
     "rev:deckcraft:choice": {
       "h": "2dec089f6d2f",
@@ -53,8 +53,8 @@
       "t": "DeckCraft est un éditeur gratuit et open source pour les présentations que vous créez vous-même. Il propose des onglets, des miniatures et des notes de présentation aux mêmes endroits que PowerPoint. Les vidéos et animations complexes nécessitent une répétition, et la version web ne peut pas utiliser les polices installées sur votre ordinateur."
     },
     "rev:deckcraft:v.intro": {
-      "h": "bdf94d63dfdf",
-      "t": "Coller un plan dans **DeckCraft** sur le web peut retirer les liens et le texte en gras ou remplacer un titre sélectionné."
+      "h": "daf140be2341",
+      "t": "**DeckCraft** place les diapositives et les notes du présentateur là où les utilisateurs de PowerPoint s’y attendent. Répétez avant de présenter, surtout si la présentation utilise des polices personnalisées ou des animations."
     },
     "rev:deckcraft:v.good[0]": {
       "h": "5574ede02ceb",
@@ -273,8 +273,8 @@
       "t": "Quelle part d’une présentation existante puis-je réutiliser ?"
     },
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.body": {
-      "h": "4bd67c7ff986",
-      "t": "**Utilisez Command-V dans DeckCraft 0.21.0 sur le web.** Il a collé du texte brut sans gras, italique, liens ni puces. Il a remplacé un titre sélectionné et Undo l’a restauré. Dans une zone de texte vide, il a placé le texte dans une nouvelle zone. Ni le bouton Paste du ruban ni Paste par clic droit n’ont eu d’effet lors de notre test dans le navigateur.\n\n**Dans DeckCraft 0.21.0 pour Mac, utilisez Command-V ou le collage par clic droit pour conserver le gras et l’italique.** Les deux ont transformé le lien et les puces en texte ordinaire. Après un collage par clic droit, le gras et l’italique ont survécu à la fermeture puis à la réouverture de la présentation. Le bouton Paste de l’onglet Home a supprimé toute la mise en forme. Annuler a annulé le collage."
+      "h": "d11bca60baa6",
+      "t": "**La version web colle du texte brut.** Command-V supprime le gras, les liens et les puces.\n\n**L’application Mac conserve le gras et l’italique** avec Command-V ou Coller par clic droit, mais les liens et les puces deviennent du texte ordinaire."
     },
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.img[0].alt": {
       "h": "12cb577f2986",
@@ -349,12 +349,12 @@
       "t": "Éléments supprimés des fichiers .ppt par DeckCraft"
     },
     "rev:deckcraft:rep:fb[0].love": {
-      "h": "9d4c81f6f0d3",
-      "t": "Un utilisateur apprécie le fonctionnement de DeckCraft sur un ordinateur portable peu puissant. Un autre apprécie de pouvoir le scripter."
+      "h": "0808b9fef99b",
+      "t": "**Fonctionner sur un ordinateur portable modeste** et pouvoir scripter des modifications."
     },
     "rev:deckcraft:rep:fb[0].miss": {
-      "h": "8080524bff9a",
-      "t": "Un présentateur a signalé que le public pouvait voir ses notes du présentateur. Ce problème GitHub n’est pas inclus dans le décompte ci-dessus."
+      "h": "39e3d95a6bdc",
+      "t": "**Des notes de présentateur privées.** Un signalement GitHub décrit des notes visibles sur l’écran partagé. Il n’est pas inclus dans le décompte ci-dessus."
     },
     "rev:deckcraft:rep:fb[0].q[0].text": {
       "h": "dd504ca20d23",
@@ -501,8 +501,8 @@
       "t": "La présentation intégrée Northern Lights de DeckCraft dans le trieur de diapositives. Flag overflow liste une zone de texte trop haute, sur la diapositive 1. Un clic dessus ouvre la diapositive avec ce sous-titre sélectionné, sa deuxième ligne sous la zone. Les diapositives réapparaissent ensuite."
     },
     "rev:deckcraft:perf": {
-      "h": "e1a4f2ab86b2",
-      "t": "**PowerPoint a été le premier à créer un PDF d’une présentation de 465 diapositives.** Il lui a fallu quelques secondes, environ neuf à Open Slide et près de quatre minutes à la version web de DeckCraft. DeckCraft a enregistré un fichier PowerPoint un peu plus tôt que PowerPoint, et PowerPoint a ouvert la présentation en premier."
+      "h": "0b40a68f8af0",
+      "t": "**PowerPoint a créé le PDF d'une très longue présentation le plus vite**, devant Open Slide, tandis que l'édition web de DeckCraft était loin derrière. DeckCraft a enregistré un fichier PowerPoint un peu plus vite que PowerPoint, et PowerPoint a ouvert la présentation en premier. L'export PDF de DeckCraft est depuis devenu plus rapide."
     },
     "rev:deckcraft:story:fonts-in-deckcraft.clip.alt": {
       "h": "16a9dbd84616",
@@ -515,10 +515,6 @@
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.clip.alt": {
       "h": "0424a72cc18a",
       "t": "L’éditeur web DeckCraft avec le titre Northern Lights sélectionné sur la diapositive 1 où Command-V colle le texte brut Aurora Season Guide dans le style correspondant, puis annuler restaure Northern Lights"
-    },
-    "rev:deckcraft:quickTake": {
-      "h": "d068a7bc4e87",
-      "t": "Répétez sur l’ordinateur de présentation. L’édition web de **DeckCraft** ne peut pas utiliser vos polices installées."
     }
   }
 }

@@ -41,8 +41,8 @@
       "t": "**Zwei Editoren zahlen mit dbdiagram.io weniger.** Für $8 im Monat bei jährlicher Abrechnung kann eine Person mit Personal Pro bis zu vier kostenlose Editoren zu einem Diagramm einladen.\n\nZwei Editoren mit drawDB Team Pro kosten bei jährlicher Abrechnung $28 im Monat. Wenn Sie Ihr Design zusammen mit Ihrem Code verwalten, bietet dbdiagram.io auch eine VS-Code-Erweiterung."
     },
     "rev:drawdb:takeaway": {
-      "h": "eca1df826209",
-      "t": "**Wechseln Sie zu drawDB, wenn Sie Datenbanken selbst entwerfen** und lieber ohne Konto arbeiten. Speichern Sie Ihr Projekt zwischendurch als Datei.\n\n**Bleiben Sie bei dbdiagram.io, wenn Sie mit Kollegen arbeiten** oder die VS-Code-Erweiterung nutzen. Ein Personal-Pro-Abo umfasst Gast-Editoren. Wenn zwei Personen gemeinsam in drawDB arbeiten, benötigen sie zwei Team-Pro-Lizenzen.\n\nPrüfen Sie Links und Notizen in einer Kopie, bevor Sie ein gemeinsam genutztes Design übertragen."
+      "h": "19c04c16c0e1",
+      "t": "**Wechseln Sie zu drawDB, wenn Sie Datenbanken selbst entwerfen** und lieber ohne Konto arbeiten. Viele dbdiagram.io-Dateien ließen sich darin nicht öffnen, probieren Sie also zuerst Ihre eigenen aus. Speichern Sie Ihr Projekt zwischendurch als Datei.\n\n**Bleiben Sie bei dbdiagram.io, wenn Sie mit Kollegen arbeiten** oder die VS-Code-Erweiterung nutzen. Ein Personal-Pro-Abo umfasst Gast-Editoren. Wenn zwei Personen gemeinsam in drawDB arbeiten, benötigen sie zwei Team-Pro-Lizenzen.\n\nPrüfen Sie Links und Notizen in einer Kopie, bevor Sie ein gemeinsam genutztes Design übertragen."
     },
     "rev:drawdb:feedback": {
       "h": "8d48174410f0",
@@ -85,8 +85,8 @@
       "t": "**Importe können Tabellen und Ansichten verlieren.** Viele DBML-Dateien ließen sich nicht öffnen, und die Tabellen einer PostgreSQL-Datei kamen ohne die Ansicht durch."
     },
     "rev:drawdb:v.bad[4]": {
-      "h": "7e96ace9e7a4",
-      "t": "**Große Importe können die Seite einfrieren.** Die öffentliche App reagierte nicht mehr, nachdem das Diagramm erschienen war, und erholte sich dann; wir haben diese Pause in der Version, die Sie hier installieren, nicht geprüft."
+      "h": "1fbd5830fb8e",
+      "t": "**Geben Sie großen Importen einen Moment Zeit.** Die öffentliche Web-App pausierte, nachdem das Diagramm erschienen war, und erholte sich dann."
     },
     "rev:drawdb:win.alt": {
       "h": "bbf4d8ea78ff",
@@ -137,12 +137,12 @@
       "t": "Mit einem Skript haben wir 20 Datenbankentwürfe aus unseren eigenen Apps in SQL umgewandelt. Wir haben jede SQL-Datei in dbdiagram.io importiert und den DBML-Text aus dem Editor gespeichert, da das Menü „Export“ kein DBML anbietet. Wir haben geprüft, ob sich das DBML in drawDB importieren, eine Spalte umbenennen, das DBML exportieren und in beiden Editoren erneut öffnen ließ, ohne andere Teile der Datenbankstruktur zu verlieren. Bei einem Entwurf wurde ein Schlüssel aus drei Spalten nach dem Export auf jeder Spalte einzeln statt in einer Zeile angezeigt. dbdiagram.io zeigte weiterhin dieselben drei Schlüsselspalten. Wir geben die Anzahl ohne Buchstabennote an, da diese Dateien aus unserem Skript stammen."
     },
     "rev:drawdb:method[6][0]": {
-      "h": "9ca545c48081",
-      "t": "Wir haben mit 24 veröffentlichten Entwürfen begonnen: 19 in SQL und 5 in DBML. Wir haben das DBML aus den 16 Entwürfen, die dbdiagram.io öffnen konnte, in drawDB ausprobiert. Bei den 6, die sich öffnen ließen, haben wir eine Spalte umbenannt, DBML exportiert und versucht, jeden Export in beiden Editoren erneut zu öffnen. Nur 2 von 16 wurden vollständig übernommen. Für die Bewertung zählen nur die veröffentlichten Entwürfe. Vor dem Laden von dbdiagram.io haben wir Sentry, Crisp und community.dbdiagram.io blockiert. Von diesen drei Seiten versuchte nur Sentry, eine Verbindung herzustellen."
+      "h": "dcc9beccb513",
+      "t": "Wir haben mit 24 veröffentlichten Entwürfen begonnen: 19 in SQL und 5 in DBML. Wir haben das DBML aus den 16 Entwürfen, die dbdiagram.io öffnen konnte, in drawDB ausprobiert. Bei den 6, die sich öffnen ließen, haben wir eine Spalte umbenannt, DBML exportiert und versucht, jeden Export in beiden Editoren erneut zu öffnen. Nur 2 von 16 wurden vollständig übernommen. Vor dem Laden von dbdiagram.io haben wir Sentry, Crisp und community.dbdiagram.io blockiert. Von diesen drei Seiten versuchte nur Sentry, eine Verbindung herzustellen."
     },
     "rev:drawdb:method[7][0]": {
-      "h": "325e70e32e4e",
-      "t": "Test nur zum Öffnen, 26. Dezember 2026: Wir haben dieselben 10 veröffentlichten DBML-Entwürfe in drawDB und ChartDB unter Linux geöffnet. Ein Entwurf zählte nur, wenn jede Tabelle aus der Datei im Diagramm erschien. drawDB öffnete 7, ChartDB 4. Eine veröffentlichte Datei enthielt keine Tabellen. Deshalb haben wir sie beiseitegelegt und ein Ersatzschema mit 4 Tabellen festgelegt, bevor wir es in einem der beiden Editoren getestet haben. Bei diesem Test werden Dateien geöffnet, aber keine Spalten umbenannt und keine Kopien zurückexportiert. Die oben genannten Werte für den vollständigen Rundlauf bleiben daher unverändert."
+      "h": "ab636ac18b7a",
+      "t": "Test nur zum Öffnen, 26. Dezember 2026: Wir haben dieselben 10 veröffentlichten DBML-Entwürfe in drawDB und ChartDB unter Linux geöffnet. Ein Entwurf zählte nur, wenn jede Tabelle aus der Datei im Diagramm erschien. drawDB öffnete 7, ChartDB 4. Eine veröffentlichte Datei enthielt keine Tabellen. Deshalb haben wir sie beiseitegelegt und ein Ersatzschema mit 4 Tabellen festgelegt, bevor wir es in einem der beiden Editoren getestet haben. Bei diesem Test werden Dateien geöffnet, aber keine Spalten umbenannt und keine Kopien zurückexportiert. Die Note beruht auf diesen Öffnungswerten, weil beide Editoren dieselben Dateien erhielten."
     },
     "rev:drawdb:method[8][0]": {
       "h": "b707eb5d6594",
@@ -165,8 +165,8 @@
       "t": "Was Sie mitbringen"
     },
     "rev:drawdb:compat.table.takeaway": {
-      "h": "b50c6c27cfae",
-      "t": "Nur veröffentlichte Entwürfe, die nach einer Umbenennung einer Spalte intakt zurückkamen, zählen für die Note. Behalte dein ursprüngliches DBML neben jeder Kopie, die du verschiebst."
+      "h": "e2675200ea80",
+      "t": "Für die Note zählt nur das Öffnen von 10 veröffentlichten Entwürfen, nicht der Rundlauf nach dem Umbenennen einer Spalte. Behalte dein ursprüngliches DBML neben jeder Kopie, die du verschiebst."
     },
     "rev:drawdb:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -373,12 +373,12 @@
       "t": "Was der Datenbankexport von Lucidchart umfasst"
     },
     "rev:drawdb:rep:fb[0].love": {
-      "h": "39e135971265",
-      "t": "**Leicht verständlicher Text.** Einer Person gefiel es, gemeinsam mit anderen ein Design abzustimmen und es im Gespräch zu ändern."
+      "h": "6f6546f6dfee",
+      "t": "**Ein leicht erlernbares Textformat**, um Datenbankentwürfe gemeinsam zu planen und zu überarbeiten."
     },
     "rev:drawdb:rep:fb[0].miss": {
-      "h": "b72872412f59",
-      "t": "**Export ohne Anmeldung.** Ein Nutzer weist darauf hin, dass für den Export bei dbdiagram.io eine Anmeldung erforderlich ist."
+      "h": "2b4b1e75972a",
+      "t": "**Exportieren ohne Anmeldung.**"
     },
     "rev:drawdb:rep:fb[0].q[0].text": {
       "h": "30dcecd6797e",
@@ -405,12 +405,12 @@
       "t": "Hacker News, 2025"
     },
     "rev:drawdb:rep:fb[1].love": {
-      "h": "03f6574d30dc",
-      "t": "**Tabellenimport.** Die SQLite-Tabellen eines Nutzers wurden vollständig übernommen."
+      "h": "17603750cbe9",
+      "t": "**Unverfälschter Import von SQLite-Tabellen.**"
     },
     "rev:drawdb:rep:fb[1].miss": {
-      "h": "5b5fc7b18972",
-      "t": "**Importe mit Einschränkungen.** Beim selben Import fehlten die Ansichten."
+      "h": "baf69a8f2093",
+      "t": "**Views neben Tabellen** beim Import aus SQLite."
     },
     "rev:drawdb:rep:fb[1].q[0].text": {
       "h": "2a099e8ddb43",
@@ -581,8 +581,8 @@
       "t": "Ein Nutzer von dbdiagram.io berichtet, dass er sich zum Export anmelden musste. drawDB speicherte ein PNG ohne Konto."
     },
     "rev:drawdb:story:share.clip.alt": {
-      "h": "2c5073bba096",
-      "t": "Selbst gehostetes drawDB 1.9.0 auf Loopback mit einem synthetischen Flugdiagramm aus airlines, airports und flights, bei dem File und Export as das Untermenü mit hervorgehobenem DBML öffnen und Escape und ein Klick auf die leere Zeichenfläche die Menüs dann ohne ausgelösten Export zurück zum Diagramm schließen"
+      "h": "e2b12a2a29a7",
+      "t": "Das Export-Menü des Diagramms bietet DBML an."
     },
     "rev:drawdb:story:sql.clip.alt": {
       "h": "56caf2e9145a",
@@ -595,10 +595,6 @@
     "rev:drawdb:story:type-or-click.clip.alt": {
       "h": "8c9fdff7cb34",
       "t": "Der drawDB-Editor mit authors- und books-DBML neben einem Zwei-Tabellen-Diagramm, bei dem das Tippen eines loans-Tabellenblocks die loans-Karte und ihren Fremdschlüssel zu books live hinzufügt und Undo dann das Zwei-Tabellen-Diagramm wiederherstellt"
-    },
-    "rev:drawdb:quickTake": {
-      "h": "fb92353ba208",
-      "t": "Skizzieren Sie in **drawDB** ohne Konto. Laden Sie eine Projektkopie herunter, bevor Sie den Browser wechseln."
     }
   }
 }

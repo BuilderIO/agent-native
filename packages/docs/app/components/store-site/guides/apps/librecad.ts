@@ -8,8 +8,6 @@ export const librecad: AppGuide = {
   id: "librecad",
   name: "LibreCAD",
   path: "/apps/reviews/librecad/",
-  quickTake:
-    "Use **LibreCAD** for a single sheet drawn to scale. Keep AutoCAD if the client needs a DWG back.",
   title: "LibreCAD review: Can it replace AutoCAD?",
   description:
     "LibreCAD draws 2D plans and parts you exchange as DXF and print as a scaled PDF sheet. See how its sheets, units and text survive a round trip.",
@@ -26,7 +24,7 @@ export const librecad: AppGuide = {
       "**Export a plan to scale.** Our 1:50 PDF kept the measured span accurate to the nearest millimeter.",
     ],
     bad: [
-      "**None of our DWGs opened.** Even DXFs that looked right in AutoCAD came back with changes.",
+      "**None of our DWGs opened.** LibreCAD’s FAQ points to the free ODA File Converter to turn them into DXF. Check what comes back, because our DXFs changed.",
       "**Both named sheets disappeared.** LibreCAD kept the floor plan but replaced the sheets with one empty layout.",
       "**Proofread the part numbers.** LibreCAD displayed “Arial” inside the labels on a cutting plan. On a separate electrical drawing, Cyrillic letters appeared as diamonds on our system.",
     ],
@@ -317,8 +315,8 @@ export const librecad: AppGuide = {
   reports: [
     {
       name: "AutoCAD",
-      love: "One AutoCAD user especially likes **drafting from the keyboard**.",
-      miss: "Another felt overwhelmed after two days of tutorials.",
+      love: "**Drafting from the keyboard.**",
+      miss: "**An easier start** for beginners learning the tools.",
       quotes: [
         {
           emphasis: "love the keyboard/commandline integration",
@@ -337,7 +335,7 @@ export const librecad: AppGuide = {
     {
       name: "LibreCAD",
       love: "Users describe **drawing house plans** and adding measurements to a downloaded drawing without an account.",
-      miss: "One user couldn’t open an architect’s DWG. Another wanted **better block and text tools**.",
+      miss: "**Better DWG support** and more tools for blocks and text.",
       quotes: [
         {
           emphasis: "No account, no background service",

@@ -53,8 +53,8 @@
       "t": "DBeaver Community 是一款免费的 SQL 编辑器，可在一个窗口中管理多个数据库。它会绘制表之间的关联，并在执行前以 SQL 形式预览编辑内容。跨多个查询重命名列时需要格外小心，而查询结果图表则需要付费版。"
     },
     "rev:dbeaver:v.intro": {
-      "h": "1b4058f89bd2",
-      "t": "即使 **DBeaver** 看起来像冻住了，查询可能已经完成。大型结果可能需要一些时间才能显示出来。"
+      "h": "6ef7124d0d4f",
+      "t": "**DBeaver Community** 让你能在一个窗口中免费探索多个数据库并编辑 SQL。查询结果的图表功能需要额外付费。"
     },
     "rev:dbeaver:v.good[0]": {
       "h": "07918c6c7162",
@@ -105,8 +105,8 @@
       "t": "**浏览方面 DataGrip 更快，导出方面 DBeaver 更快。** DataGrip 更早显示了大型 PostgreSQL 结果。DBeaver 更早完成了大型 CSV 导出。"
     },
     "rev:dbeaver:method[0][0]": {
-      "h": "91ca8c1be0cc",
-      "t": "我们在 Linux 上的 DBeaver Community 26.3.1 中打开了 10 个公开的 SQL 文件，并检查了编辑器标签页和文件打开日志。\n\n在 Mac 上，DBeaver 26.3.1 从我们手动编写的 DataGrip 项目文件中导入了两个连接。"
+      "h": "c8f514d440e5",
+      "t": "我们在 Linux 上的 DBeaver Community 26.3.1 中打开了 10 个公开的 SQL 文件，并检查了编辑器标签页和文件打开日志。\n\n在 Mac 上，DBeaver 26.3.1 从我们手动编写的 DataGrip 项目文件中导入了两个连接。\n\n我们在 DBeaver Community 26.3.1 中将两个已保存的脚本连接到 SQLite，然后重命名了一列。预览中只显示了 ALTER TABLE 语句。两个脚本都没有突出显示旧列名。"
     },
     "rev:dbeaver:method[1][0]": {
       "h": "569d8151eb0f",
@@ -257,8 +257,8 @@
       "t": "**DataGrip 因 SQL 建议功能而受到好评。**"
     },
     "rev:dbeaver:rep:fb[0].miss": {
-      "h": "1b79e35003dc",
-      "t": "**有位用户说，启动 DataGrip 就像发动一辆老式汽车。**"
+      "h": "a7d67afac47c",
+      "t": "**更快的启动速度。** 等待 DataGrip 打开的过程可能令人烦躁。"
     },
     "rev:dbeaver:rep:fb[0].q[0].text": {
       "h": "0040abf4995d",
@@ -277,12 +277,12 @@
       "t": "Hacker News，2026"
     },
     "rev:dbeaver:rep:fb[1].love": {
-      "h": "a6ad2c77df0f",
-      "t": "**有位用户称赞了 TablePlus 的设计和流畅感。**"
+      "h": "809d420b2f33",
+      "t": "**精致的界面**，使用起来感觉很轻快。"
     },
     "rev:dbeaver:rep:fb[1].miss": {
-      "h": "d37013cccf48",
-      "t": "**有位用户觉得免费版的标签页数量限制很烦人。**"
+      "h": "ff3257630646",
+      "t": "免费版中可同时打开**更多标签页**。"
     },
     "rev:dbeaver:rep:fb[1].q[0].text": {
       "h": "65a167ec0b46",
@@ -301,8 +301,8 @@
       "t": "Hacker News，2023"
     },
     "rev:dbeaver:rep:fb[2].love": {
-      "h": "4d1735fab123",
-      "t": "**有位用户喜欢 DBeaver 能连接不同数据库。**"
+      "h": "5fe75af21cfe",
+      "t": "在一个应用中**连接不同的数据库**。"
     },
     "rev:dbeaver:rep:fb[2].miss": {
       "h": "d35b8c57071e",
@@ -881,8 +881,8 @@
       "t": "未列出受影响的查询"
     },
     "rev:dbeaver:compat.table.row[3].c[1]": {
-      "h": "d24c4aa963f8",
-      "t": "**请自行在保存的 SQL 中搜索旧名称。** 我们在 DBeaver Community 26.3.1 中使用 SQLite 并连接两个已保存的脚本，重命名了一列。预览只显示 ALTER TABLE 语句，两个脚本都没有标出旧名称，直到运行各个查询时才出现错误。"
+      "h": "fa2b0086d15e",
+      "t": "**在已保存的 SQL 中搜索旧列名。** DBeaver 显示了列名更改预览，却没有提示哪些查询会因此失效。直到执行查询时才出现错误。"
     },
     "hl:dbeaver[0].text": {
       "h": "9bcf86b83e30",
@@ -927,10 +927,6 @@
     "rev:dbeaver:st:database-diagram.clip.alt": {
       "h": "cdb50637fefe",
       "t": "DBeaver Community 左侧展开着一个三表图书馆数据库，新建图表会打开一张 ER 图，把 chapters、books 和 authors 连同其列与外键线连起来，然后关闭标签页回到初始视图"
-    },
-    "rev:dbeaver:quickTake": {
-      "h": "919dd00cea1b",
-      "t": "使用 **DBeaver** Community 免费探索陌生数据库。重命名列之前，请先在已保存的 SQL 中检查引用。"
     }
   }
 }

@@ -1,3 +1,4 @@
+import { smallSongMethod } from "../ableton-live-performance";
 import { opendawEditMelody, opendawSaving } from "../clips";
 import type { AppGuide } from "../types";
 
@@ -7,8 +8,6 @@ export const opendaw: AppGuide = {
   name: "openDAW",
   path: "/apps/reviews/opendaw/",
   opensWithClip: true,
-  quickTake:
-    "Try **openDAW** for its built-in instruments. Bring parts that rely on VST plug-ins over as audio.",
   title:
     "openDAW review: Can a free browser studio replace Ableton Live in 2027?",
   description:
@@ -43,7 +42,7 @@ export const opendaw: AppGuide = {
   tradeoff:
     "**Vocal comping is a clear gap.** Ableton Live lets you build one vocal from the best parts of multiple takes, while openDAW puts each take on its own track and leaves the piecing together to you.",
   performance:
-    "**Expect pauses once a song gets big.** In a very dense song on openDAW’s website, moving every note to a new key took several seconds and saving the audio took about 16.\n\nThe chart shows it beside Ableton Live and Helio, a free note editor. Both did each of those jobs much sooner. Smaller songs may feel quicker, but we didn’t time one.",
+    "**Expect pauses once a song gets big.** In a very dense song on openDAW’s website, moving every note to a new key took several seconds and saving the audio took about 16.\n\nThe chart shows it beside Ableton Live and Helio, a free note editor. Both did each of those jobs much sooner. In a smaller song, moving the bass line took about half a second, but the audio clipped on export at the default volume.",
   compatibility: {
     heading: "Can I open my Ableton Live songs in openDAW?",
     table: {
@@ -84,6 +83,7 @@ export const opendaw: AppGuide = {
   takeaway:
     "**Choose openDAW for beats and arrangements built around its own instruments**, especially if you’re starting out and don’t own plug-ins.\n\nMost people should use the openDAW website. The version you install here needs developer tools and can’t record a microphone or MIDI keyboard.\n\n**Keep Ableton Live if you rely on VST plug-ins or assemble a vocal from several takes.**",
   method: [
+    [smallSongMethod],
     [
       "Ableton Live is the reference for its own format, so its Compatibility says Native. Overall leaves it out.",
     ],
@@ -271,8 +271,8 @@ export const opendaw: AppGuide = {
   reports: [
     {
       name: "Ableton Live",
-      love: "**One group changed how they write songs.** They try ideas in Session View and leave the order of the song until mixdown. Another musician enjoys its simplicity.",
-      miss: "**Stability matters on stage.** One musician reports crashes in almost every session. Another had trouble running Live on Linux.",
+      love: "**Trying ideas in Session View** before deciding on the order of a song.",
+      miss: "**Stability during live performances.** Feedback also mentions problems running Live on Linux.",
       quotes: [
         {
           text: "I love Ableton and use it a ton, but man does it crash almost every session for me",
@@ -296,8 +296,8 @@ export const opendaw: AppGuide = {
     },
     {
       name: "openDAW",
-      love: "**One musician singled out the instruments**, especially the way openDAW models physical sounds.",
-      miss: "**VST support matters to some musicians.** One said they’d need it to use openDAW.",
+      love: "**Built-in instruments** that model physical sounds.",
+      miss: "**Support for VST plug-ins** musicians already own.",
       quotes: [
         {
           text: "I don't see anything indicating it supports VST",

@@ -31,9 +31,24 @@ export const claudeCode: OriginalGuide = {
     "Claude Code is included with Claude Pro at $20 a month or $200 a year, and with the $100 and $200 plans. API accounts pay by use. Checked December 2026.",
   choices: [
     {
+      name: "T3 Code",
+      href: "/apps/reviews/t3/",
+      fit: "for keeping Claude Code and reviewing its changes alongside Codex and OpenCode",
+    },
+    {
       name: "Antigravity CLI",
       href: "https://antigravity.google/product/antigravity-cli",
       fit: "for working in the terminal with Google’s models",
+    },
+    {
+      name: "Aider",
+      href: "https://aider.chat/",
+      fit: "for a free, open-source terminal helper that commits each change to Git, using a model you choose",
+    },
+    {
+      name: "Goose",
+      href: "https://github.com/aaif-goose/goose",
+      fit: "for a free, open-source agent that works with the model you choose",
     },
   ],
   guideLink: "See Claude Code alternatives",

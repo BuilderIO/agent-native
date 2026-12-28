@@ -45,7 +45,7 @@ export function rankPromos(list: readonly Mod[]) {
 }
 
 /** How many of an app's mods a page shows large. */
-export const largeModCount = 4;
+export const largeModCount = 2;
 
 /** One app's mods as pages and their Markdown list them, the large ones first. */
 export function modsInOrder(list: readonly Mod[]) {
@@ -53,7 +53,7 @@ export function modsInOrder(list: readonly Mod[]) {
   const pictured = (mod: Mod) => Number(!!modImage(mod));
   // A guide sends its mods to the browser as copies, so compare them by id.
   const ids = new Set<string>(list.map(({ id }) => id));
-  // Start from the catalog's order, so every page picks the same four.
+  // Start from the catalog's order, so every page picks the same two.
   return rankPromos(mods.filter(({ id }) => ids.has(id))).sort(
     (a, b) => pictured(b) - pictured(a),
   );

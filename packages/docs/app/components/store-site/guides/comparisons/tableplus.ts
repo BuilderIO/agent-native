@@ -1,11 +1,10 @@
-import { tableplusTrial, tableplusDbgateTrial } from "../tableplus-performance";
+import { tableplusTrial } from "../tableplus-performance";
 import type { GuideData } from "./types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const tableplus: GuideData = {
   slug: "tableplus",
   trial: tableplusTrial,
-  additionalTrials: [tableplusDbgateTrial],
   grid: {
     apps: ["TablePlus", "DBeaver", "DbGate"],
     rows: [
@@ -333,7 +332,7 @@ export const tableplus: GuideData = {
     {
       name: "DBeaver",
       love: "**People like that one free app opens whatever database they’re given.** Several praise its diagrams, and a couple like how it guards live data.",
-      miss: "**DBeaver can feel cluttered.** People complain about popups and too many clicks. One person finds it dated.",
+      miss: "**Less clutter.** Pop-ups and extra clicks get in the way.",
       quotes: [
         {
           emphasis: "it was extremely pleasing",

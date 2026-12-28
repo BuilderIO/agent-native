@@ -48,7 +48,7 @@ export const googleDocs: GuideData = {
         id: "live-coauthoring",
         name: "Live coauthoring",
         values: ["verified", "missing", "missing", "partial", "missing"],
-        note: "Google Docs lets everyone type in the same document. ONLYOFFICE offers this through its own cloud or your own server, not in the free desktop app alone. With WordCraft, LibreOffice Writer and GenOffice Docs, you pass files back and forth.",
+        note: "Google Docs lets everyone type in the same document. ONLYOFFICE offers this through its own free 2 GB cloud or your own server, not in the free desktop app alone. With WordCraft, LibreOffice Writer and GenOffice Docs, you pass files back and forth.",
         sources: [
           "https://workspace.google.com/products/docs/",
           "https://github.com/storytold/wordcraft/blob/main/docs/gaps.md",
@@ -372,8 +372,8 @@ export const googleDocs: GuideData = {
   feedback: [
     {
       name: "Google Docs",
-      love: "**Writing together.** One person prefers its comments and live editing to Word’s. Another likes not sending files back and forth.",
-      miss: "**Keeping the formatting.** One person calls that “a huge pain”.",
+      love: "**Live edits and comments** without passing copies of a document back and forth.",
+      miss: "**Formatting that stays put** when exchanging documents.",
       quotes: [
         {
           text: "I've come to enjoy the comment/live editing functionality of Google Docs more than Word.",
@@ -397,8 +397,8 @@ export const googleDocs: GuideData = {
     },
     {
       name: "WordCraft",
-      love: "One person says WordCraft **hasn’t crashed on them** and estimates it already has 90% of the features.",
-      miss: "One Mac user says WordCraft **crashed** when they changed a line of text to a heading.",
+      love: "**A broad range of editing tools.** Reports on stability are mixed.",
+      miss: "**More reliable formatting.** Changing text to a heading has triggered a crash on Mac.",
       quotes: [
         {
           text: "hasn't crashed on me and has 90% of the features already there.",
@@ -422,8 +422,8 @@ export const googleDocs: GuideData = {
     },
     {
       name: "LibreOffice Writer",
-      love: "Two people praise LibreOffice Writer for **long work**: one for a novel, one for a whole dissertation. Another **trades files with Word users** and rarely has a problem.",
-      miss: "Several people had trouble **exchanging files with Word**. One says their Word files still look different in LibreOffice. A small family business switched back because its documents came out misaligned. The Mac App Store copy costs $8.99. The download on LibreOffice’s own site is free.",
+      love: "**Long documents**, from novels to dissertations. Some writers also exchange files with Word users without trouble.",
+      miss: "**Consistent formatting** when moving documents between Writer and Word.",
       quotes: [
         {
           text: "Writing a novel in Writer is a pleasure.",
@@ -455,7 +455,7 @@ export const googleDocs: GuideData = {
     {
       name: "ONLYOFFICE Document Editor",
       love: "People like **how it handles Word files** and how they can write together.",
-      miss: "One person left after **losing several days of work** a few years ago.",
+      miss: "**Protection against lost work.** An older report describes losing several days of edits.",
       quotes: [
         {
           text: 'I edit things like "my resume" in both word and onlyoffice and see no formatting differences.',
@@ -479,7 +479,7 @@ export const googleDocs: GuideData = {
     },
     {
       name: "GenOffice Docs",
-      miss: "One reader saw **headers and footers shift** when converting older .doc files to .docx.",
+      miss: "**Headers and footers that stay put** when converting older .doc files to .docx.",
       quotes: [
         {
           text: "the conversion frequently breaks the layout (table widths, page setup, fonts, headers/footers drift)",
@@ -499,7 +499,7 @@ export const googleDocs: GuideData = {
     ],
     [
       "Can I take my documents with me?",
-      "**Yes. Google Docs can download a document as a Word file**, and all four apps open those. To move everything at once, Google Takeout can export your whole Drive. Settle open comments and suggestions first, because we haven’t tested how well they carry over.",
+      "**Yes. Google Docs can download a document as a Word file**, and all four apps open those. To move everything at once, Google Takeout can export your whole Drive. In our test, a comment and two suggestions came along and still worked in all four apps. We didn’t try replies or resolved comments, so settle those first.",
       "Export your Google data",
       "https://support.google.com/accounts/answer/3024190",
     ],

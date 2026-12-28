@@ -7,7 +7,7 @@ const zhCN = {
     intro:
       "哪款应用能替代你现在用的应用？比较功能和支持的文件格式，看看哪些操作需要调整。",
     linkTitle: "{{product}} 的替代方案",
-    hub: "开源替代方案",
+    hub: "免费替代方案",
     title: "{{product}} 的开源替代方案",
     compareApps: "比较应用",
     guideTitle: "2027 年最好用的免费 {{product}} 替代方案",
@@ -126,11 +126,15 @@ const zhCN = {
       "Clips 的“Copy chapters”模组显示五个章节的标题和起始时间。",
     clipsLoopAlt:
       "Clips 的“Loop selection”模组循环播放转写文本中高亮显示的片段。",
-    cliTitle: "让智能体帮你改造应用",
-    cliBody: "安装一次技能，然后让编程智能体下载应用、应用模组并启动你的副本。",
+    cliDesktop: "Agent-Native 桌面版",
+    cliDownload: "下载 {{platform}} 版",
+    cliTitle: "修改应用的三种方式",
+    cliBody:
+      "在桌面应用中选择模组并点击“获取”，在终端运行命令，或让编程智能体使用 an-mod 技能应用模组。",
     cliSetup: "阅读技能和 CLI 指南",
     cliTerminal: "终端",
     cliSkills: "智能体技能",
+    optionalMod: "可选模组",
     macApp: "Mac 版应用。",
     exampleAnswer: "示例回答。",
     fullComparison: "查看完整对比",
@@ -387,10 +391,7 @@ const zhCN = {
         task: "修改建议的命令",
         workflow:
           "在空白命令行中输入 @claude 或 @codex，询问报错原因。智能体会解释错误，并在提示符后填入一条命令。按 Command-R 可要求修改。在你按下回车键之前，不会执行任何命令。",
-        beforeAlt:
-          "终端显示端口 3000 已被保留。Claude 在提示符后填入了 PORT=3001 npm run dev，下方有简短说明。",
-        alt: "提出修改后，PORT=3002 npm run dev 已执行，服务器已在端口 3002 上就绪。",
-        clipNote: "输入和等待过程已加速。",
+        alt: "终端显示端口 3000 已被保留。Claude 在提示符后填入了 PORT=3001 npm run dev，下方有简短说明。",
       },
       "ghostty-toggle-tabs": {
         task: "跳回上一个活动终端标签",
@@ -644,6 +645,15 @@ const zhCN = {
       },
     },
     listing: {
+      handy: {
+        overview:
+          "按下快捷键开口说话，Handy 会把文字粘贴到你正在输入的位置。语音模型在你的电脑上运行。\n\n点按“Get”即可在搭载 Apple 芯片的 Mac 上安装 Handy。Handy 会请求麦克风和辅助功能权限，并在第一次听写前下载你选择的语音模型。\n\n语音片段和口述格式处理的是你从 Handy 历史记录粘贴的文本副本。片段会展开保存的短语。格式功能把“new line”和“new paragraph”变成换行。两者都不会改变听写时 Handy 输入的内容。",
+        features: {
+          "0": "直接在正在输入的应用中听写",
+          "1": "选择本地语音模型",
+          "2": "从历史记录复制最近的转写",
+        },
+      },
       openwhispr: {
         overview:
           "在写作时直接向当前应用听写，也可以把录音转成文字。选择本地语音识别模型，音频就不会离开电脑。你也可以连接云服务。\n\n在搭载 Apple 芯片的 Mac 上，点击“Get”即可安装 OpenWhispr。视频展示的是 Linux 版。\n\n我们用 Ribbon 转写了一段 10.7 秒的录音，导出的 SRT 字幕只覆盖了前 3 秒。",
@@ -695,7 +705,7 @@ const zhCN = {
       },
       lightcraft: {
         overview:
-          "LightCraft 是免费开源的 Lightroom 替代品，可用来整理一次拍摄的照片并进行编辑，而不改动原片。你可以同时放大两张照片，或用可选模组“闪烁对比”在两者之间来回切换，看看哪张更清晰。选好的照片可以保存为带文件名的 PDF 联系表，随时可以打印。\n\n处理 RAW 文件或 Lightroom Classic 目录时，请使用独立版 LightCraft。智能收藏夹会变成普通相册，不再自动更新。由于网页版在导出大型 RAW 文件时多次崩溃，暂时无法获取。",
+          "LightCraft 是免费开源的 Lightroom 替代品，可用来整理一次拍摄的照片并进行编辑，而不改动原片。你可以同时放大两张照片，或用可选模组“闪烁对比”在两者之间来回切换，看看哪张更清晰。选好的照片可以保存为带文件名的 PDF 联系表，随时可以打印。\n\n请用 Mac 版导入 Lightroom Classic 目录。智能收藏集会变成普通相册。",
       },
     },
     modNames: {
@@ -776,6 +786,8 @@ const zhCN = {
       "pireel-correct-all": "查找和替换",
       "musescore-find-parallels": "查找平行五八度",
       "musescore-check-page-turns": "检查翻页位置",
+      "kdenlive-cut-pauses": "剪除停顿",
+      "kdenlive-vertical-copy": "生成竖屏副本",
       "audacity-detect-plosives": "检测爆破音",
       "audacity-tame-sibilance": "抑制齿音",
       "figcraft-classic-tools": "经典界面",
@@ -888,6 +900,8 @@ const zhCN = {
       "zen-tab-cleanup": "归档闲置标签页",
       "zen-website-redesign": "网站阅读样式",
       "brave-ask-my-tabs": "对比所选标签页",
+      "drawio-loose-connectors": "检查松脱的连接线",
+      "drawio-compare-revisions": "比较版本",
       "rustyfiles-compare-folders": "对比文件夹",
       "syncthing-sync-help": "复制同步报告",
       "syncthing-test-ignores": "测试忽略规则",
@@ -990,7 +1004,7 @@ const zhCN = {
         "按图层汇总直线、圆弧、圆和轻量多段线的长度，用于估算切割成本。块会被跳过。",
       "cadcraft-group-circles": "按直径比较独立的圆，并按图层复制圆心坐标。",
       "filmcraft-copy-chapters":
-        "将时间线标记预览为 YouTube 章节并复制时间戳。",
+        "从你的标记复制适用于 YouTube 视频的章节时间戳。",
       "filmcraft-zoom-clicks":
         "将录制的点击转换为视频片段上可编辑的缩放关键帧。",
       "zed-test-screenshot":
@@ -1042,11 +1056,14 @@ const zhCN = {
       "opendesign-check-tap-targets": "在当前预览尺寸下查找过小的按钮和链接。",
       "presenton-comments": "让 @Claude 优化单页幻灯片。",
       "presenton-flag-overflow": "跳转到文字被裁切的幻灯片。",
-      "pireel-import-captions": "将 SRT 文件导入时间线，生成可编辑的字幕。",
+      "pireel-import-captions":
+        "点击 Import SRT 并选择你的 .srt 文件，向时间线添加可编辑字幕。",
       "pireel-correct-all": "替换每条字幕中重复出现的文字，不改变时间。",
       "musescore-find-parallels":
         "在两个声部同时起音且各奏单音的位置，查找平行五度和平行八度。",
       "musescore-check-page-turns": "找出演奏者翻页时间不足的位置。",
+      "kdenlive-cut-pauses": "移除静音间隙，生成更紧凑的时间线副本。",
+      "kdenlive-vertical-copy": "将横屏项目转为 9:16 副本，仍可逐个片段调整。",
       "audacity-detect-plosives":
         "为语音录音中的爆破音和砰声添加标记，方便逐个修复。",
       "audacity-tame-sibilance": "柔化语音录音中刺耳的 S 和 SH 声。",
@@ -1062,7 +1079,7 @@ const zhCN = {
       "photocraft-history-wipe":
         "拖动分隔线，将当前画布与历史记录中固定的版本进行对比。",
       "photocraft-clean-cutout":
-        "用 Mac 抠出主体。如果动物毛发占满画面，Mac 无法识别主体，PhotoCraft 就会使用常规抠图功能。",
+        "在 macOS 14 或更高版本的 Agent-Native Desktop 中使用 Apple 的主体识别功能。独立版 PhotoCraft 使用自带的抠图功能。",
       "pdfcraft-compare-ocr":
         "将扫描版 PDF 的文本与新的 OCR 结果比较，只应用你选择的更正。",
       "hyperframes-linked-narration": "试听新录音，同时替换字幕和对应的音频。",
@@ -1090,6 +1107,10 @@ const zhCN = {
         "只把截止日期标成黄色，无需将段落拆成多个文本框。",
       "excalidraw-insert-equation":
         "输入 LaTeX 分数，即可得到可在白板上重新打开并编辑的清晰公式。",
+      "drawio-loose-connectors":
+        "从菜单栏查找已保存图表中靠近图形却未连接的线端。",
+      "drawio-compare-revisions":
+        "从菜单栏查看两个已保存图表之间的标签和连接变化。",
       "rustyfiles-compare-folders":
         "通过菜单栏查找两个文件夹中缺失和已更改的文件。",
       "univer-agent-mentions":
@@ -1209,7 +1230,7 @@ const zhCN = {
         "在决定保留哪张之前，查看几张近乎重复的照片中哪张细节最清晰。",
       "dbeaver-copy-mermaid": "将可编辑的数据库关系图直接粘贴到 README 中。",
       "ghostty-toggle-tabs":
-        "即使中间隔着六个其他标签页，也能直接在日志和 shell 之间切换。",
+        "按 Command+B 在 Shell 和 Logs 之间切换。演示中使用虚构输出。",
       "zed-compare-syntax":
         "在满是格式修改的文件中，准确找出被修改的那一个表达式。",
       "zed-open-workspace":
@@ -1276,8 +1297,6 @@ const zhCN = {
     installCount_one: "{{formatted}}次安装",
     installCount_other: "{{formatted}}次安装",
     terminalInstall: "从终端安装",
-    getPaused: "我们正在修复 RAW 照片导致的崩溃，暂时无法获取。",
-    getPausedSaving: "我们正在修复 Mac 版应用的保存问题，暂时无法获取。",
     excalidrawIntro:
       "在共享白板上绘制流程图。添加 Tidy diagram 来对齐相连的图形，或将电子表格中的单元格粘贴为可编辑的表格。",
     otherAlternatives: "{{product}} 的其他替代方案",
@@ -1288,8 +1307,6 @@ const zhCN = {
     photocraftIntro:
       "使用图层和蒙版编辑照片。通过 Agent-Native 为 PhotoCraft 添加一条可拖动的分隔线，滑动分隔线即可对比编辑后的照片与早期版本。",
     modDetail: {
-      modRequest: "可以对智能体说：“给 {{app}} 添加 {{mod}} 模组。”",
-      customizeQuestion: "我能自定义这个应用吗？",
       about: "关于 {{app}}",
       more: "更多 {{app}} 模组",
       alternativeInfo:
@@ -1438,6 +1455,7 @@ const zhCN = {
     scrollMod: "让滚动条更容易拖动。",
     craftTagline: "{{product}} 的开源替代品",
     summaries: {
+      handy: "用电脑上的语音识别向任何应用听写。",
       openwhispr: "在本机听写或将录音转成文字。",
       meetily: "将会议录音转换为文字记录和摘要。",
       hex: "使用 Hex 将语音离线转换为文本。",
@@ -1445,6 +1463,9 @@ const zhCN = {
       pireel: "修剪片段、添加字幕并导出 MP4。",
       presenton: "手动起草幻灯片，或使用你选择的 AI 模型。",
 
+      anarlog:
+        "在运行 macOS 26 或更高版本的 Apple 芯片 Mac 上记录会议笔记并转录语音。",
+      kdenlive: "在配备 Apple 芯片的 Mac 上使用多轨时间线剪辑视频。",
       audacity: "清理并剪辑播客、访谈和旁白。",
       "chrome-devtools": "在 Chromium 中检查本地网页。",
       codeedit: "用 Swift 原生编辑器编辑项目。",
@@ -1454,6 +1475,7 @@ const zhCN = {
       lapce: "在用 Rust 编写的快速编辑器中编写代码。",
       musescore: "编写乐谱、试听效果，并打印每个分谱。",
       opendaw: "用内置乐器制作节拍和歌曲。",
+      drawio: "离线绘制流程图和网络图。",
       rustyfiles: "一款用 Rust 编写的快速文件管理器。",
       storybook: "在本地 Storybook 中预览和调整组件。",
       appflowy: "用笔记和数据库规划项目。",
@@ -1494,7 +1516,7 @@ const zhCN = {
       loopcraft: "编排节拍和歌曲。",
       stencilcraft: "设计切割模板。",
       opencode: "用你选择的 AI 模型编写和编辑代码。",
-      t3: "管理编程智能体和项目。",
+      t3: "在同一款应用中使用 Claude Code 和 Codex。",
       excalidraw: "在白板上绘制手绘风格的图表。",
       mermaid: "将文字转换为流程图和时序图。",
       squoosh: "压缩图片并比较画质。",
@@ -1648,6 +1670,8 @@ const zhCN = {
     macLaunch: "两条负面反馈都来自在 Mac 上打不开它的用户（macOS Sequoia）。",
     alternativeToSince2023: "它在 AlternativeTo 上的反馈来自 2023 年及以后。",
     ownVideo: "根据我们自己视频下的评论统计。",
+    rustyFilesPlatforms:
+      "92 条反馈中，35 条来自 Windows 用户，1 条来自在 Windows 和 Mac 上都用过 RustyFiles 的用户。其余 56 条未注明系统，因此这些反馈很难反映 Mac 版的使用体验。",
     trackerVerdicts:
       "这些反馈大多来自项目自己的 GitHub 问题跟踪器，人们去那里通常是因为遇到了问题。没有整体评价的崩溃和缺陷报告不计入。",
     trackerEarly:
@@ -1713,6 +1737,7 @@ const zhCN = {
     notFoundTitle: "页面未找到",
     notFoundBody: "你要查找的页面不存在或已移动。",
     goHome: "返回首页",
+    refresh: "刷新页面",
     readDocs: "阅读文档",
     genericTitle: "出现问题",
     genericBody: "发生了意外错误。",
@@ -3770,8 +3795,16 @@ const zhCN = {
     describeMod: "向智能体描述你想做的更改，试用后再决定是否保留。",
     openMods: "打开模组",
     setupApp: "打造专属的 {{app}}",
-    setupIntro: "添加新功能，让 {{app}} 更符合你的工作习惯。",
+    setupIntro: "**添加新功能**，让 {{app}} 更符合你的工作习惯。",
+    recommended: "推荐",
     getVia: "通过 Agent-Native 获取",
+    customizeApp: "通过描述你的需求，自定义 {{app}} 并**添加功能**。",
+    appOnly: "仅应用",
+    appOnlyNote: "不使用 Agent-Native 的自定义工具，直接下载 {{app}}。",
+    viaTitle: "通过 Agent-Native 获取 {{app}}",
+    viaSetup:
+      "先安装 Agent-Native，再添加 {{app}}，然后告诉 AI 你想做哪些调整。",
+    finishSetup: "完成 {{app}} 的设置",
     standard: "更喜欢标准版？",
     downloadFrom: "从 {{host}} 下载",
     openListing: "打开 {{app}} 的页面",
@@ -3786,6 +3819,7 @@ const zhCN = {
     downloading: "正在下载 Agent-Native",
     mobileTitle: "在电脑上继续",
     shareDesktop: "分享下载链接",
+    mailApp: "通过邮件应用发送链接",
     emailTitle: "获取 Agent-Native 桌面版",
     emailHint: "输入邮箱地址，即可收到电脑版下载链接。",
     emailSend: "通过邮件接收链接",
@@ -4442,7 +4476,7 @@ const zhCN = {
     pick: "选择",
     prompt: "提出需求",
     use: "使用",
-    appsTitle: "免费应用，随你无限定制。",
+    appsTitle: "安装可无限自定义的免费应用。",
     appsBody: "绘制设计草图、编辑照片、编写代码或浏览网页。",
     benchmarksBody: "不知道选哪个？在这里查看开源应用的基准测试并进行比较。",
     benchmarksLink: "查看基准测试",
@@ -4502,6 +4536,8 @@ const zhCN = {
     levelFullSource: "完整源代码",
     levelExtensions: "扩展",
     levelSettings: "设置",
+    oneNoteImportUnavailable:
+      "Agent-Native 中的 NoteCraft 无法导入 OneNote 文件。",
     noImport: "仅测试打开 · 未导入",
     overallBreakdown: "{{app}} 综合评级的计算方式",
     scoreBreakdown: "{{app}} 目前得分的计算方式",
@@ -4514,8 +4550,47 @@ const zhCN = {
     otherFilesCount:
       "另一组 {{total}} 个文件中有 {{passed}} 个通过 · 仅测试打开",
     fileCount: "{{total}} 个文件中有 {{passed}} 个通过",
+    dueDateCount: "{{total}} 个任务中有 {{passed}} 个保留了正确的截止日期",
+    folderCopyCount: "{{total}} 个文件夹副本中有 {{passed}} 个与访达的副本一致",
+    folderZipCount:
+      "{{total}} 项文件夹拷贝和 ZIP 操作中有 {{passed}} 项与访达一致",
+    saveProjectCount: "{{passed}}/{{total}} 个项目，仅测保存保真度",
+    openFormatCount: "{{passed}}/{{total}} · 仅测打开 {{format}} 文件",
+    otherFormatCount: "{{passed}}/{{total}} 个不同的 {{format}} 文件，仅测打开",
+    themeColorCount: "{{passed}}/{{total}} 个主题，仅测已保存的颜色",
+    chatJsonCount: "{{passed}}/{{total}} 段对话，仅测 JSON 导入",
+    blankLineCount: "{{passed}}/{{total}} 个项目，仅测空行精确保存",
+    skillFileCount: "{{passed}}/{{total}} 个技能文件，仅测打开",
+    markdownTextCount: "{{passed}}/{{total}} 个 Markdown 文件，仅测文本",
+    markdownIndexCount: "{{passed}}/{{total}} 个 Markdown 文件，仅测索引",
+    separateFileTest: "这项单独测试不计入综合评级或排名。",
     quickTake: "快速结论",
     bookmarkCount: "{{total}} 个书签中有 {{passed}} 个通过",
+    importAfterEffectsHyperFrames:
+      "HyperFrames 无法打开 After Effects 项目 (.aep)。",
+    importPremiereProFilmCraft:
+      "FilmCraft 网页版不支持 Premiere Pro 项目 (.prproj)。",
+    importPremiereProKdenlive:
+      "Mac 上的 Kdenlive 不支持直接打开 Premiere Pro 项目文件 (.prproj)。",
+    importPremiereProShotcut: "此应用无法打开 Premiere Pro 项目。",
+    importCapcutFilmCraft: "FilmCraft 网页版无法打开 CapCut 项目。",
+    importCapcutKdenlive: "Kdenlive 无法将 CapCut 项目作为可编辑时间线打开。",
+    importCapcutShotcut: "此应用无法打开 CapCut 项目。",
+    importFinalCutProKdenlive: "此应用无法打开 Final Cut Pro 项目。",
+    importTldrawExcalidraw: "此应用无法打开 tldraw 文件。",
+    importPowerpointOpenSlide: "此应用无法打开 PowerPoint 文件。",
+    importOmnigraffleExcalidraw: "此应用无法打开 OmniGraffle 文件。",
+    importOmnigraffleGraphvizOnline:
+      "此应用无法打开 OmniGraffle 文件，因为编辑器需要 DOT 文本。我们尝试的两份 .graffle 文件均提示语法错误。",
+    importAbletonLiveopenDAW: "此应用无法打开 Ableton Live Sets。",
+    importSubstance3dDesignerMaterialMaker:
+      "此应用无法打开 Substance 3D Designer 项目。",
+    importAppleNotesMemos: "Memos 无法导入 Apple Notes Markdown 文件。",
+    importGmailAgentNativeMail:
+      "Agent-Native Mail 无法打开邮件文件 (.eml 或 .mbox)。",
+    importTodoistSuperProductivity:
+      "Agent-Native 中的 Super Productivity 无法导入 Todoist CSV 文件或打开 Todoist 导入工具。制作方的 Mac 应用导入了我们的任务并保留了它们的日期。",
+    importAmplitudeUmami: "Umami 无法导入 Amplitude 事件。",
     notYetGraded: "尚未评分",
     noLongerAvailable: "不再提供",
     doesNotApply: "不适用",
@@ -4533,14 +4608,15 @@ const zhCN = {
     seeAllMods: "查看全部模组",
     whatAreMods: "什么是模组？",
     modIntroTarget:
-      "在 Agent-Native 桌面应用中，你可以让 AI 来修改 {{name}}。如果想使用现有的模组，请打开下面的任意一个模组并在它的页面上获取。这两种方式都需要应用已连接 AI 账户。",
-    modIntroExisting:
-      "请打开下面的模组，在 Agent-Native 桌面应用中获取它。你需要先在应用中连接 AI 账户。",
-    modIntroPaused: "模组在 Agent-Native 桌面应用中运行，需要先连接 AI 账户。",
+      "告诉 Agent-Native 你想在 {{name}} 中**添加或更改什么**，它就会为你创建模组。你也可以**安装下方的社区模组**。",
+    modIntroExisting: "在 Agent-Native 中使用社区模组**添加功能**。",
+    modIntroPaused: "模组在 Agent-Native 中运行。",
     modIntroUnavailable:
-      "在 Agent-Native 桌面应用中，你可以让 AI 在连接 AI 账户的情况下修改 {{name}}。下面的模组目前还不能安装。",
+      "告诉 Agent-Native 你想为 {{name}} **添加哪些功能**。下方的模组暂时无法安装。",
   },
   guideSections: {
+    chartScale:
+      "每张图都有自己的刻度，请比较数字，而不是条形的高度。“通常”指有记录的那些周或月的中位数。",
     downloadMeasurements: "下载 {{count}} 条测量数据（CSV）",
     publisherImage: "图片由发布方提供",
     appWithMod: "使用 {{mod}} 模组的 {{app}}",
@@ -4553,8 +4629,9 @@ const zhCN = {
     sourcesPrefix: "来源： ",
     sourceLink: "来源",
     performanceTitle: "性能表现",
-    longerBarsFaster: "柱条越长代表速度越快",
-    medianLongerBarsFaster: "中位数耗时 · 柱条越长代表速度越快",
+    shorterBarsFaster: "条越短越快",
+    medianShorterBarsFaster: "时间中位数 · 条越短越快",
+    howWeTimed: "我们如何计时",
     showAllTimings: "显示所有耗时",
     hideTimings: "隐藏耗时",
     speedByTask: "按任务查看速度",
@@ -4562,19 +4639,7 @@ const zhCN = {
     roundOther: "{{count}} 轮",
     activeDevelopment: "开发活跃度",
     howWeGradeDevelopment: "我们如何评估开发活跃度",
-    devChartAllSameScale:
-      "各项目公开代码每月变更量（{{period}}），均采用相同刻度。",
-    devChartOneLine: "公开代码每月变更量（{{period}}）。",
-    devChartSingleMonth: "公开代码变更量，包含自动化提交。",
-    devChartMixed: "公开代码每月变更量。",
-    devChartMixedSameScale: "公开代码每月变更量。所有折线图均采用相同刻度。",
-    devChartsFootnote:
-      "图表统计了各项目主分支上的代码变更（包含自动化提交），不影响评级结果。",
     dataAndMethod: "数据与方法",
-    secondSource: "第二来源",
-    sinceMonth: "自 {{month}} 以来",
-    changeInPeriodOne: "{{period}} 内的变更",
-    changeInPeriodOther: "{{period}} 内的变更",
     moreTasks: "更多任务",
     performanceComparison: "性能对比",
     methodology: "测试方法",
@@ -4590,23 +4655,70 @@ const zhCN = {
     sheetsSample:
       "该评分涵盖以正确内容打开 Excel 工作簿，不涵盖图表、图片、颜色或将更改保存回 Google Sheets。",
     developmentRule:
-      "仍在销售并获得支持的成熟商业产品，在我们核实其有明确日期的发布版本和持续支持后会获得 A。对于其他应用，我们统计其发布以来过去一年内至少有一次带日期发布的完整月份所占比例。如果记录缺失，我们会分别按每个未知月份有更新和无更新来核对字母等级。只有两个字母一致时才显示较低的分数；否则只显示有更新的最少月份数，并将等级留空。不足六个完整月的应用，还需要在首次发布后至少有两次间隔两周及以上的公开发布更新。每项等级都会计入总评。时间较短的记录确定性更低。",
+      "开源应用：我们查看最近 26 周内合并的代码；更新的应用则从它开始时算起。评分的 60% 取决于实际落地的工作量：合并的拉取请求和直接提交的改动，各计一次。40% 取决于有改动的周数。机器人、生成的文件、翻译和极小的修改不计入。闭源应用：我们统计厂商在 2025 年 12 月至 2026 年 11 月公布的实质改进。评分的 60% 取决于改进数量，达到 12 项即满分。40% 取决于有改进的月份数，达到 6 个月即满分。只有记录在案的修复的月份按一半计。",
     developmentLimits:
-      "我们采用开发商为应用发布的带日期更新说明（无论是否带版本号），包括 Mac 应用的 Mac App Store 历史记录。当无法查阅开发商说明时，我们也接受 Homebrew 等公开版本历史以及带日期的发布新闻报道。对于网页应用，只要能证明一次成功的公开发布改变了用户在应用中看到的内容，我们也会计入。对于成熟产品，移动应用、操作系统或官方插件的更新均可证明持续支持。按月统计时，我们排除无日期公告、分批推送、预览版、每日构建、手机与平板更新、社区汇总、仅限代码的变更以及仅发布库或软件包的情况。",
+      "开源应用中，改动 100 行及以上代码计为 1，改动 10 到 99 行计为 0.5。一周最多计 20。闭源应用如果一年只有一次更新而没有别的，最高只能得 C。已停止运营或什么都没发布的应用得 F。尚未统计完成的应用保留原有评级。",
   },
   gradePreview: {
+    takeaway: {
+      weekAll: "这 {{total}} 周每周都有改动，通常每周约 {{usual}} 项。",
+      weekNew:
+        "自开始以来的 {{total}} 周每周都有改动，通常每周约 {{usual}} 项。",
+      weekSome:
+        "{{total}} 周中有 {{busy}} 周有改动，这些周通常各约 {{usual}} 项。",
+      weekFew: "{{total}} 周中只有 {{busy}} 周有改动。",
+      weekNone: "这 {{total}} 周没有计入的改动。",
+      monthAll: "每个月都有改进，通常每月约 {{usual}} 项。",
+      monthAllLeast: "每个月都有改进，通常每月 {{usual}} 项或更多。",
+      monthEvery: "每个月都有改进。",
+      monthSome:
+        "{{total}} 个月中有 {{busy}} 个月有改进，这些月通常各约 {{usual}} 项。",
+      monthSomeLeast:
+        "{{total}} 个月中至少有 {{busy}} 个月有改进，这些月通常各有 {{usual}} 项或更多。",
+      monthFew: "{{total}} 个月中只有 {{busy}} 个月有改进。",
+      monthLeast: "{{total}} 个月中至少有 {{busy}} 个月有改进。",
+      monthGaps:
+        "我们在 {{total}} 个月中的 {{busy}} 个月里找到了 {{found}} 项改进。有 {{unread}} 个月我们无法查到，所以实际可能更多。",
+      monthFixes: "只发布了修复，没有改进。",
+      monthNone: "这 {{total}} 个月没有公布任何改进。",
+      monthUnread: "在我们能查到的月份里，没有发现改进。",
+    },
+    week: "每周计入的改动数",
+    month: "每月公布的改进数",
+    weekScale: "最高的条形：每周 {{count}} 项",
+    monthScale: "最高的条形：每月 {{count}} 项",
+    changes: "计入的改动",
+    improvements: "改进",
+    notRead: "我们无法查到这个月的情况",
+    notReadKey: "我们无法查到的月份",
+    unread: "{{date}}：我们无法查到这个月的情况",
+    activity: {
+      fromChangeLog:
+        "draw.io 把每个版本作为一次代码改动发布，因此我们统计其更新日志中的改进。",
+      shipsVsCode:
+        "该应用发布的是微软开源的 VS Code 编辑器，因此我们统计那里完成的工作。",
+      fromNotes: "ONLYOFFICE 分批发布代码，因此我们统计其发行说明中的改进。",
+      pullRequests:
+        "同一时期合并的拉取请求：{{merged}} 个。新开：{{opened}} 个。",
+      newApp: "该应用问世不足 26 周，因此我们统计它开始以来的每个完整周。",
+      fixMonths: "只有修复的月份：{{months}} 个。",
+      open: "计入的改动：{{changes}} 项。有改动的周数：{{weeks}} 周中的 {{busy}} 周。",
+      closed:
+        "2025 年 12 月至 2026 年 11 月公布的改进：{{count}} 项。有改进的月份：{{months}} 个。",
+      closedAtLeast:
+        "2025 年 12 月至 2026 年 11 月公布的改进：至少 {{count}} 项。有改进的月份：至少 {{months}} 个。",
+      fixOnly: "2025 年 12 月至 2026 年 11 月只发布了修复。",
+      ended: "它已于 {{date}} 停止服务。",
+      nothing: "2025 年 12 月至 2026 年 11 月没有发布任何内容。",
+      kept: "我们尚未统计完它近期的工作，因此沿用原有评级。",
+      uncounted: "我们尚未统计 {{app}} 近期的工作。",
+    },
+    weekOf: "{{date}}起的一周：{{count}} 项改动",
+    inMonth: "{{date}}：{{count}} 项改进",
+    similarScores:
+      "数量相差很大，得分也可能相近。超过一定数量后，更多的改动或改进不再加分，持续稳定的工作也计入得分。",
+    weeklyChanges: "每周计入的改动数，{{from}}至{{to}}。",
     can: "{{app}} 能做什么",
-    releases: "{{app}} 发布过 {{summary}}",
-    noReleases: "我们还没有找到 {{app}} 的公开发布历史。",
-    tooFewMonths: "我们无法核查 {{app}} 发布历史中的每一个月。",
-    noVersions: "我们没有找到 {{app}} 带日期的发布说明。",
-    noMonth: "{{app}} 还没有满一个月的发布记录可供核查。",
-    fewUpdates: "{{app}} 是新应用，我们尚未确认它有两次至少相隔两周的更新。",
-    changes: "每个月其公开代码的变更，{{period}}，包括自动化变更。 ",
-    scale: "所有折线图使用相同的刻度。 ",
-    line: "这不影响评分。",
-    oneLine: "这条线不影响评分。",
-    month: "此计数包括对公开代码的自动化变更。 ",
     half: "部分支持或一个模组计为一半。",
     share: "评分需要 3 份一手报告。少于 10 份属于小样本。混合评价计为一半。",
     noFeatures: "我们还没有核查足够多的 {{app}} 功能，无法为其评分。",
@@ -4639,52 +4751,9 @@ const zhCN = {
     feedbackShare: "{{total}} 份报告（{{pct}}% 为正面）",
     feedbackOneReport: "1 份报告",
     feedbackNoReports: "暂无公开报告",
-    commercialActive: "成熟的商业产品，仍在定期更新。",
     borderlineRange:
       "此评分处于临界水平。去掉一轮后，分数范围为 {{low}} 到 {{high}}。",
     partlyTested: "目前已测试 {{total}} 个评分维度中的 {{done}} 个。",
-    commercialMacOS:
-      "成熟的商业产品，仍在定期更新。{{app}} 是 macOS 的一部分，Apple 于 {{date}} 对其进行了更新。",
-    commercialTinyPNG:
-      "成熟的商业产品，仍在定期更新。TinyPNG 于 {{date}} 将其 WordPress 插件更新至 3.9.1。",
-    commercialAutoCAD:
-      "成熟的商业产品，仍在定期更新。Autodesk 于 {{date}} 发布了 AutoCAD 2027，此后又宣布了 2027.1 版本。",
-    commercialSkydive:
-      "Skydive 是 ChatGPT for Mac 的一种模式。评级涵盖 ChatGPT，其新桌面应用已于 {{chatgptDate}} 发布。OpenAI 于 {{skydiveDate}} 新增了 Skydive。",
-    gradeNoteArc:
-      "Arc 从 {{period}} 起每个月都有发布。它于 {{date}} 已停止运营。",
-    gradeNoteSvgEdit:
-      "SVG-Edit 的发布记录显示，{{period}} 期间没有任何发布。7.5.0 版本于 {{date}} 发布。",
-    partialOneUnknown:
-      "最近 {{counted}} 个月中，至少有 {{released}} 个月有明确日期的发布。我们无法找到其中 1 个月的发布日期。",
-    partialOtherUnknown:
-      "最近 {{counted}} 个月中，至少有 {{released}} 个月有明确日期的发布。我们无法找到其余 {{unknown}} 个月的发布日期。",
-    partialManyUnknown:
-      "最近 {{counted}} 个月中，至少有 {{released}} 个月有明确日期的发布。我们无法找到 {{unknown}} 个月的发布日期。",
-    releasesEveryLast:
-      "{{app}} 在最近的 {{counted}} 个月中每个月都有公开发布。",
-    releasesOfLast:
-      "{{app}} 在最近的 {{counted}} 个月中，有 {{released}} 个月发布了公开版本。",
-    releasesPhotoshopNote:
-      "Adobe 称 27.11 为其 9 月发布版本，但它实际上于 {{date}} 才发布。",
-    releasesOfOneFull:
-      "{{app}} 在完整的 1 个月份 {{period}} 中，有 {{released}} 个月发布了公开版本。",
-    releasesOfShortFull:
-      "{{app}} 在 {{counted}} 个完整月份（{{period}}）中，有 {{released}} 个月发布了公开版本。",
-    releasesAllFull:
-      "{{app}} 在其全部 {{counted}} 个完整月份（{{period}}）中每个月都有公开发布。",
-    releasesOfItsFull:
-      "{{app}} 在其 {{counted}} 个完整月份（{{period}}）中，有 {{released}} 个月发布了公开版本。",
-    newSinceOnlyMonth:
-      "首次发布于 {{date}}。截至目前，它在其唯一一个完整月份中进行了一次公开更新。",
-    newSinceBothMonths:
-      "首次发布于 {{date}}。截至目前，它在两个完整月份中都进行了公开更新。",
-    newSinceAllMonths:
-      "首次发布于 {{date}}。截至目前，它在其全部 {{counted}} 个完整月份中都进行了公开更新。",
-    newSinceSomeMonths:
-      "首次发布于 {{date}}。截至目前，它在其 {{counted}} 个完整月份中，有 {{released}} 个月进行了公开更新。",
-    periodRange: "{{start}} 至 {{end}}",
-    periodBetween: "{{start}} 与 {{end}}",
     theGood: "优点",
     theBad: "缺点",
   },
@@ -4695,6 +4764,7 @@ const zhCN = {
     performance: "性能",
     userFeedback: "用户反馈",
     development: "开发",
+    rawSupport: "RAW 支持",
   },
   status: {
     notTested: "未测试",
@@ -4787,7 +4857,7 @@ const zhCN = {
     handoff: "两款 Mac 应用的对比",
     existing:
       "PhotoCraft 保存的全部 26 个文件都能在 Photoshop 中重新打开。唯一的编辑只是添加一个空图层。图案和色相/饱和度调整仍可能导致偏色。",
-    breakdown: "PhotoCraft 与 Photoshop 的还原度有多高？",
+    breakdown: "{{total}} 个 PSD 文件的颜色差异",
     uncounted: "这些结果不包含 32-bit 图像或画板。",
     identical: "完全一致",
     accepted: "细微差异",

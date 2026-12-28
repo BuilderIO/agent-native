@@ -53,8 +53,8 @@
       "t": "HyperFrames는 웹페이지를 완성된 동영상으로 만들어 줍니다. 같은 애니메이션 템플릿에 새 문구나 숫자를 넣어 다시 렌더링할 수 있습니다. 합성 작업과 .aep 프로젝트에는 After Effects를 사용하세요."
     },
     "rev:hyperframes:v.intro": {
-      "h": "424a91cb1afc",
-      "t": "Mac에 설치된 **HyperFrames** 에디터에서 MP4를 내보내려면 명령줄로 전환해야 할 수 있습니다."
+      "h": "451dfb7528f0",
+      "t": "**HyperFrames**는 주간 차트처럼 반복 제작하는 영상에 잘 맞습니다. 명령줄에서는 MP4를 생성했지만, 설치된 Mac용 에디터에서는 내보내기에 실패했습니다."
     },
     "rev:hyperframes:v.good[0]": {
       "h": "feac5e2f1229",
@@ -285,8 +285,8 @@
       "t": "HyperFrames에서 투명한 제목을 내보낼 수 있나요?"
     },
     "rev:hyperframes:qa[3][1]": {
-      "h": "06644c8444ec",
-      "t": "**MOV 또는 WebM으로 내보낼 수 있습니다.** 배경을 비워 두고 Premiere Pro, Final Cut Pro 또는 DaVinci Resolve에서 사용할 경우 MOV를 선택하세요.\n\nMP4는 배경이 채워집니다. 저희는 MP4만 직접 내보내 봤습니다."
+      "h": "14b46dc1eacd",
+      "t": "**네, MOV 또는 WebM으로 내보낼 수 있습니다.** 배경을 비워 두고 Premiere Pro, Final Cut Pro 또는 DaVinci Resolve에서 사용할 경우 MOV를 선택하세요.\n\nMP4는 배경이 채워집니다."
     },
     "rev:hyperframes:qa[3][2]": {
       "h": "33d427a3b2a4",
@@ -397,12 +397,12 @@
       "t": "GitHub, 2026, Linux에서"
     },
     "rev:hyperframes:perf": {
-      "h": "15ec06cd865e",
-      "t": "**Mac에서 HyperFrames는 이 영상들을 EffectCraft 웹 버전보다 약 2~5배 빠르게 렌더링했습니다.** HyperFrames는 5.5~19초, EffectCraft는 16~92초가 걸렸습니다."
+      "h": "eeaa957b11b3",
+      "t": "**Mac에서 HyperFrames는 이 동영상들을 EffectCraft 웹 버전보다 훨씬 빠르게 렌더링했습니다.**"
     },
     "rev:hyperframes:perfText.summary": {
-      "h": "15ec06cd865e",
-      "t": "**Mac에서 HyperFrames는 이 영상들을 EffectCraft 웹 버전보다 약 2~5배 빠르게 렌더링했습니다.** HyperFrames는 5.5~19초, EffectCraft는 16~92초가 걸렸습니다."
+      "h": "eeaa957b11b3",
+      "t": "**Mac에서 HyperFrames는 이 동영상들을 EffectCraft 웹 버전보다 훨씬 빠르게 렌더링했습니다.**"
     },
     "rev:hyperframes:perfText.scope": {
       "h": "d63962c323e7",
@@ -421,12 +421,12 @@
       "t": "측정 방식과 모든 실행 결과"
     },
     "rev:hyperframes:story:without-code.clip.alt": {
-      "h": "2917a143a5e2",
-      "t": "Autumn show 제목 카드의 HyperFrames Studio 미리보기에서 제목을 클릭하면 Inspector 설정이 열리고, 텍스트를 Winter show로, 크기를 58px에서 76px로 편집하면 미리보기가 실시간으로 업데이트되며, Autumn show를 58px로 복원하면 제목 선택이 해제됩니다"
+      "h": "1384cf00c551",
+      "t": "HyperFrames Studio에서 미리보기의 제목이 Autumn show에서 Winter show로 바뀌었다가 다시 되돌아가는 모습을 보여줍니다."
     },
-    "rev:hyperframes:quickTake": {
-      "h": "980453560c8c",
-      "t": "데이터로 생성하는 영상에는 **HyperFrames**를 사용하세요. 그린스크린 작업은 After Effects에 두세요."
+    "rev:hyperframes:intro": {
+      "h": "819ddc83171b",
+      "t": "HyperFrames는 웹 페이지를 문구나 숫자만 바꿔 다시 만들 수 있는 동영상으로 변환합니다. **내보내기에는 명령줄이 필요할 수 있습니다.**"
     }
   }
 }

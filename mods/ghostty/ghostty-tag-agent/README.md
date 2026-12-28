@@ -56,6 +56,8 @@ Always open it with this command. Opened from the Dock, it doesn't use this sett
 - Your shell needs Ghostty's shell integration, which is on by default for zsh. Otherwise `@` is an ordinary character.
 - Press ⌘K at an empty prompt to tag the last agent again. Press it once more to clear the screen.
 - Escape while typing gives you back the text you typed. Escape while waiting cancels the request.
+- If the signed-in agent has hit its usage limit, the card says so and suggests waiting for it to reset or signing in with another account in that CLI. Ghostty Tag never switches accounts for you.
+- If you are signed out of Claude, the card says so and offers **Connect Claude**. Press it, sign in in your browser, and your request resumes once with the same question and screen context. Escape cancels the sign-in and nothing resumes. Ghostty Tag runs Claude Code's own sign-in (`claude auth login`) only when you press the button; it never runs a command suggested by CLI output, and it never signs in on its own.
 
 ## Follow up
 

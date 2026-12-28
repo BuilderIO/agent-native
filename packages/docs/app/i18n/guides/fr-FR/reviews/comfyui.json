@@ -45,8 +45,8 @@
       "t": "**Dans ComfyUI, vous choisissez le modèle** adapté à votre tâche, que vous dessiniez une bande dessinée, agrandissiez une photo ou créiez une vidéo. Avec Midjourney, vous pouvez commencer par quelques mots et orienter le style en classant des images."
     },
     "rev:comfyui:takeaway": {
-      "h": "6f20fcc29a38",
-      "t": "**Choisissez ComfyUI si vous répétez les mêmes modifications sur un catalogue** ou si vous avez besoin que les images des clients restent sur votre ordinateur. Les flux de travail enregistrés vous permettent de réutiliser les mêmes étapes sur chaque prise de vue.\n\n**Gardez Midjourney si vous préférez explorer des idées à partir d’un prompt plutôt que choisir des modèles.** La génération locale nécessite une puce Apple silicon et suffisamment de mémoire (16 GB recommandé sur un Mac) au lieu du plan Basic mensuel de Midjourney à $10.\n\nSi vous voulez une génération locale avec un formulaire plus simple et un modèle de démarrage guidé, InvokeAI est une autre option gratuite."
+      "h": "74e4cccfb421",
+      "t": "**Choisissez ComfyUI si vous répétez les mêmes modifications sur un catalogue** ou si vous avez besoin que les images des clients restent sur votre ordinateur. Les flux de travail enregistrés vous permettent de réutiliser les mêmes étapes sur chaque prise de vue.\n\n**Gardez Midjourney si vous préférez explorer des idées à partir d’un prompt plutôt que choisir des modèles.** La génération locale nécessite une carte graphique récente, ou un Mac Apple silicon avec 16 GB de mémoire, au lieu du plan Basic mensuel de Midjourney à $10.\n\nSi vous voulez une génération locale avec un formulaire plus simple et un modèle de démarrage guidé, InvokeAI est une autre option gratuite."
     },
     "rev:comfyui:feedback": {
       "h": "cc2c8a9399ec",
@@ -57,8 +57,8 @@
       "t": "ComfyUI vous permet d’enregistrer les étapes de création d’une image et de les réutiliser gratuitement. Cela vaut-il la peine de prendre le temps de tout configurer, alors que vous pouvez commencer par une phrase dans Midjourney ?"
     },
     "rev:comfyui:v.intro": {
-      "h": "e8e88d0e6b98",
-      "t": "Il vous faut une autre prise dans le même style ? **ComfyUI** peut enregistrer le flux de travail dans le PNG d’origine."
+      "h": "4df958442483",
+      "t": "**ComfyUI** vous permet d’enregistrer une séquence de retouches d’image et de la réutiliser avec de nouvelles images. Midjourney demande moins de configuration si vous voulez simplement tester une idée."
     },
     "rev:comfyui:v.good[0]": {
       "h": "4b194688b196",
@@ -529,12 +529,12 @@
       "t": "Le workflow ci-dessus utilise l'inpainting SD 1.5 sur votre propre ordinateur. Pour plus de contrôle sur la forme d'un remplacement, un modèle de contrôle peut suivre un contour ou une pose. Nous n'avons pas essayé cette étape supplémentaire."
     },
     "rev:comfyui:story:recipe-in-picture.clip.alt": {
-      "h": "6e692895487e",
-      "t": "Le canevas vierge de ComfyUI où déposer une PNG de flux de travail enregistrée restaure quatre nœuds connectés (Load Image, Upscale Image, Sharpen Image et Preview Image) avec leurs réglages et un aperçu vide, puis effacer le flux de travail ramène au canevas vierge"
+      "h": "c53bbd0591a6",
+      "t": "Quatre nœuds connectés apparaissent sur le canevas de ComfyUI, puis le canevas s'efface."
     },
     "rev:comfyui:story:boxes.clip.alt": {
-      "h": "aa85733958a4",
-      "t": "ComfyUI 0.50.0 frontend 1.62.4 sur CPU en boucle locale avec un flux d’image de jardin synthétique où faire glisser la boîte centrale Upscale Image de 512 à 1024 et la déplacer à droite puis la ramener garde les liens branchés, puis retaper 512 restaure le flux de départ"
+      "h": "5f9785cc6a28",
+      "t": "Déplacer le nœud Upscale Image dans ComfyUI conserve ses connexions intactes."
     },
     "rev:comfyui:story:many-pictures.b[2].img[0].alt": {
       "h": "5931a4b655de",
@@ -551,10 +551,6 @@
     "rev:comfyui:story:many-pictures.b[2].img[1].detail": {
       "h": "3fb0cf8301a2",
       "t": "ComfyUI API 600x450"
-    },
-    "rev:comfyui:quickTake": {
-      "h": "dd6cf978e088",
-      "t": "Choisissez **ComfyUI** pour un travail répétable avec des modèles locaux. Midjourney est plus simple pour essayer des idées depuis une invite."
     }
   }
 }

@@ -52,6 +52,7 @@
     "Export 1 minute of 1080p video": "تصدير فيديو بدقة 1080p مدته دقيقة واحدة",
     "Export 18 texture files": "تصدير 18 ملف خامات",
     "Export 20 raw photos as full-size JPEGs": "تصدير 20 صورة خام بصيغة JPEG بالحجم الكامل",
+    "Export 20 raw photos as full-size TIFFs": "تصدير 20 صورة خام بصيغة TIFF بالحجم الكامل",
     "Export 93 pages as a PDF": "تصدير 93 صفحة بصيغة PDF",
     "Export a 20-second video": "تصدير فيديو مدته 20 ثانية",
     "Export a PDF": "تصدير ملف PDF",
@@ -305,8 +306,9 @@
     "Duplicate 315 shapes": "تكرار 315 شكلًا",
     "Export 70 shapes as a 1,600 x 1,000 PNG": "تصدير 70 شكلًا كصورة PNG بحجم 1,600 × 1,000",
     "Search Archive three times": "ابحث في Archive ثلاث مرات",
-    "Open a workbook with 120,000 rows": "فتح مصنف من 120,000 صف",
-    "Paste 10,000 rows": "لصق 10,000 صف"
+    "Open a workbook with 120,000 rows": "فتح مصنف يحتوي على 120,000 صف",
+    "Paste 10,000 rows": "لصق 10,000 صف",
+    "Show a 110 MB file in the terminal": "عرض ملف بحجم 110 MB في الطرفية"
   },
   "de-DE": {
     "Add 400 small files in 20 folders": "400 kleine Dateien in 20 Ordnern hinzufügen",
@@ -361,6 +363,7 @@
     "Export 1 minute of 1080p video": "1 Minute 1080p-Video exportieren",
     "Export 18 texture files": "18 Texturdateien exportieren",
     "Export 20 raw photos as full-size JPEGs": "20 RAW-Fotos als JPEGs in voller Größe exportieren",
+    "Export 20 raw photos as full-size TIFFs": "20 RAW-Fotos als TIFFs in voller Größe exportieren",
     "Export 93 pages as a PDF": "93 Seiten als PDF exportieren",
     "Export a 20-second video": "Ein 20-Sekunden-Video exportieren",
     "Export a PDF": "Ein PDF exportieren",
@@ -615,7 +618,8 @@
     "Export 70 shapes as a 1,600 x 1,000 PNG": "70 Formen als PNG mit 1.600 × 1.000 exportieren",
     "Search Archive three times": "Archive dreimal durchsuchen",
     "Open a workbook with 120,000 rows": "Eine Arbeitsmappe mit 120.000 Zeilen öffnen",
-    "Paste 10,000 rows": "10.000 Zeilen einfügen"
+    "Paste 10,000 rows": "10.000 Zeilen einfügen",
+    "Show a 110 MB file in the terminal": "Eine 110-MB-Datei im Terminal anzeigen"
   },
   "es-ES": {
     "Add 400 small files in 20 folders": "Añadir 400 archivos pequeños en 20 carpetas",
@@ -670,6 +674,7 @@
     "Export 1 minute of 1080p video": "Exportar 1 minuto de vídeo 1080p",
     "Export 18 texture files": "Exportar 18 archivos de textura",
     "Export 20 raw photos as full-size JPEGs": "Exportar 20 fotos en RAW como JPEG a tamaño completo",
+    "Export 20 raw photos as full-size TIFFs": "Exportar 20 fotos en RAW como TIFF a tamaño completo",
     "Export 93 pages as a PDF": "Exportar 93 páginas como PDF",
     "Export a 20-second video": "Exportar un vídeo de 20 segundos",
     "Export a PDF": "Exportar un PDF",
@@ -924,7 +929,8 @@
     "Export 70 shapes as a 1,600 x 1,000 PNG": "Exportar 70 formas como PNG de 1.600 × 1.000",
     "Search Archive three times": "Buscar tres veces en Archive",
     "Open a workbook with 120,000 rows": "Abrir un libro con 120.000 filas",
-    "Paste 10,000 rows": "Pegar 10.000 filas"
+    "Paste 10,000 rows": "Pegar 10.000 filas",
+    "Show a 110 MB file in the terminal": "Mostrar un archivo de 110 MB en el terminal"
   },
   "fr-FR": {
     "Add 400 small files in 20 folders": "Ajouter 400 petits fichiers dans 20 dossiers",
@@ -979,6 +985,7 @@
     "Export 1 minute of 1080p video": "Exporter 1 minute de vidéo 1080p",
     "Export 18 texture files": "Exporter 18 fichiers de texture",
     "Export 20 raw photos as full-size JPEGs": "Exporter 20 photos RAW en JPEG pleine taille",
+    "Export 20 raw photos as full-size TIFFs": "Exporter 20 photos RAW en TIFF pleine taille",
     "Export 93 pages as a PDF": "Exporter 93 pages en PDF",
     "Export a 20-second video": "Exporter une vidéo de 20 secondes",
     "Export a PDF": "Exporter un PDF",
@@ -1233,7 +1240,8 @@
     "Export 70 shapes as a 1,600 x 1,000 PNG": "Exporter 70 formes en PNG de 1 600 × 1 000",
     "Search Archive three times": "Rechercher trois fois dans Archive",
     "Open a workbook with 120,000 rows": "Ouvrir un classeur de 120 000 lignes",
-    "Paste 10,000 rows": "Coller 10 000 lignes"
+    "Paste 10,000 rows": "Coller 10 000 lignes",
+    "Show a 110 MB file in the terminal": "Afficher un fichier de 110 MB dans le terminal"
   },
   "hi-IN": {
     "Add 400 small files in 20 folders": "20 फ़ोल्डरों में 400 छोटी फ़ाइलें जोड़ें",
@@ -1288,6 +1296,7 @@
     "Export 1 minute of 1080p video": "1080p वीडियो का 1 मिनट निर्यात करें",
     "Export 18 texture files": "18 टेक्सचर फ़ाइलें एक्सपोर्ट करें",
     "Export 20 raw photos as full-size JPEGs": "20 raw फ़ोटो को पूर्ण आकार के JPEG के रूप में निर्यात करें",
+    "Export 20 raw photos as full-size TIFFs": "20 raw फ़ोटो को पूर्ण आकार के TIFF के रूप में निर्यात करें",
     "Export 93 pages as a PDF": "93 पृष्ठों को PDF के रूप में निर्यात करें",
     "Export a 20-second video": "20 सेकंड का वीडियो निर्यात करें",
     "Export a PDF": "PDF निर्यात करें",
@@ -1542,7 +1551,8 @@
     "Export 70 shapes as a 1,600 x 1,000 PNG": "70 आकार 1,600 × 1,000 PNG के रूप में एक्सपोर्ट करें",
     "Search Archive three times": "Archive में तीन बार खोजें",
     "Open a workbook with 120,000 rows": "120,000 पंक्तियों वाली वर्कबुक खोलें",
-    "Paste 10,000 rows": "10,000 पंक्तियाँ पेस्ट करें"
+    "Paste 10,000 rows": "10,000 पंक्तियाँ पेस्ट करें",
+    "Show a 110 MB file in the terminal": "टर्मिनल में 110 MB फ़ाइल दिखाएँ"
   },
   "ja-JP": {
     "Add 400 small files in 20 folders": "20個のフォルダに小さなファイルを400個追加する",
@@ -1597,6 +1607,7 @@
     "Export 1 minute of 1080p video": "1080p動画を1分エクスポートする",
     "Export 18 texture files": "18個のテクスチャファイルを書き出し",
     "Export 20 raw photos as full-size JPEGs": "20枚のRAW写真をフルサイズJPEGとしてエクスポートする",
+    "Export 20 raw photos as full-size TIFFs": "20枚のRAW写真をフルサイズTIFFとしてエクスポートする",
     "Export 93 pages as a PDF": "93ページをPDFとしてエクスポートする",
     "Export a 20-second video": "20秒の動画をエクスポートする",
     "Export a PDF": "PDFをエクスポートする",
@@ -1850,8 +1861,9 @@
     "Duplicate 315 shapes": "315 個の図形を複製する",
     "Export 70 shapes as a 1,600 x 1,000 PNG": "70 個の図形を 1,600 × 1,000 の PNG に書き出す",
     "Search Archive three times": "Archive を3回検索",
-    "Open a workbook with 120,000 rows": "120,000行のブックを開く",
-    "Paste 10,000 rows": "10,000行を貼り付ける"
+    "Open a workbook with 120,000 rows": "120,000 行のワークブックを開く",
+    "Paste 10,000 rows": "10,000 行を貼り付ける",
+    "Show a 110 MB file in the terminal": "110 MB のファイルをターミナルに表示する"
   },
   "ko-KR": {
     "Add 400 small files in 20 folders": "폴더 20개에 작은 파일 400개 추가",
@@ -1906,6 +1918,7 @@
     "Export 1 minute of 1080p video": "1080p 동영상 1분 내보내기",
     "Export 18 texture files": "텍스처 파일 18개 내보내기",
     "Export 20 raw photos as full-size JPEGs": "RAW 사진 20장을 원본 크기의 JPEG로 내보내기",
+    "Export 20 raw photos as full-size TIFFs": "RAW 사진 20장을 원본 크기의 TIFF로 내보내기",
     "Export 93 pages as a PDF": "93페이지를 PDF로 내보내기",
     "Export a 20-second video": "20초짜리 동영상 내보내기",
     "Export a PDF": "PDF 내보내기",
@@ -2160,7 +2173,8 @@
     "Export 70 shapes as a 1,600 x 1,000 PNG": "도형 70개를 1,600 × 1,000 PNG로 내보내기",
     "Search Archive three times": "Archive 세 번 검색",
     "Open a workbook with 120,000 rows": "120,000행 통합 문서 열기",
-    "Paste 10,000 rows": "10,000행 붙여넣기"
+    "Paste 10,000 rows": "10,000행 붙여넣기",
+    "Show a 110 MB file in the terminal": "터미널에 110 MB 파일 표시하기"
   },
   "pt-BR": {
     "Add 400 small files in 20 folders": "Adicionar 400 arquivos pequenos em 20 pastas",
@@ -2215,6 +2229,7 @@
     "Export 1 minute of 1080p video": "Exportar 1 minuto de vídeo 1080p",
     "Export 18 texture files": "Exportar 18 arquivos de textura",
     "Export 20 raw photos as full-size JPEGs": "Exportar 20 fotos raw como JPEGs em tamanho real",
+    "Export 20 raw photos as full-size TIFFs": "Exportar 20 fotos raw como TIFFs em tamanho real",
     "Export 93 pages as a PDF": "Exportar 93 páginas como um PDF",
     "Export a 20-second video": "Exportar um vídeo de 20 segundos",
     "Export a PDF": "Exportar um PDF",
@@ -2469,7 +2484,8 @@
     "Export 70 shapes as a 1,600 x 1,000 PNG": "Exportar 70 formas como PNG de 1.600 × 1.000",
     "Search Archive three times": "Pesquisar três vezes em Archive",
     "Open a workbook with 120,000 rows": "Abrir uma pasta de trabalho com 120.000 linhas",
-    "Paste 10,000 rows": "Colar 10.000 linhas"
+    "Paste 10,000 rows": "Colar 10.000 linhas",
+    "Show a 110 MB file in the terminal": "Mostrar um arquivo de 110 MB no terminal"
   },
   "zh-CN": {
     "Add 400 small files in 20 folders": "添加 400 个小文件到 20 个文件夹中",
@@ -2524,6 +2540,7 @@
     "Export 1 minute of 1080p video": "导出 1 分钟的 1080p 视频",
     "Export 18 texture files": "导出 18 个纹理文件",
     "Export 20 raw photos as full-size JPEGs": "将 20 张 RAW 照片导出为全尺寸 JPEG",
+    "Export 20 raw photos as full-size TIFFs": "将 20 张 RAW 照片导出为全尺寸 TIFF",
     "Export 93 pages as a PDF": "将 93 页导出为 PDF",
     "Export a 20-second video": "导出一段 20 秒视频",
     "Export a PDF": "导出一个 PDF",
@@ -2777,8 +2794,9 @@
     "Duplicate 315 shapes": "复制 315 个形状",
     "Export 70 shapes as a 1,600 x 1,000 PNG": "将 70 个形状导出为 1,600 × 1,000 的 PNG",
     "Search Archive three times": "在 Archive 中搜索三次",
-    "Open a workbook with 120,000 rows": "打开含 120,000 行的工作簿",
-    "Paste 10,000 rows": "粘贴 10,000 行"
+    "Open a workbook with 120,000 rows": "打开包含 120,000 行的工作簿",
+    "Paste 10,000 rows": "粘贴 10,000 行",
+    "Show a 110 MB file in the terminal": "在终端中显示 110 MB 文件"
   },
   "zh-TW": {
     "Add 400 small files in 20 folders": "在 20 個資料夾中新增 400 個小檔案",
@@ -2833,6 +2851,7 @@
     "Export 1 minute of 1080p video": "匯出 1 分鐘 1080p 影片",
     "Export 18 texture files": "匯出 18 個紋理檔案",
     "Export 20 raw photos as full-size JPEGs": "將 20 張 RAW 照片匯出為全尺寸 JPEG",
+    "Export 20 raw photos as full-size TIFFs": "將 20 張 RAW 照片匯出為全尺寸 TIFF",
     "Export 93 pages as a PDF": "將 93 頁匯出為 PDF",
     "Export a 20-second video": "匯出一段 20 秒的影片",
     "Export a PDF": "匯出一份 PDF",
@@ -3086,7 +3105,8 @@
     "Duplicate 315 shapes": "複製 315 個形狀",
     "Export 70 shapes as a 1,600 x 1,000 PNG": "將 70 個形狀匯出為 1,600 × 1,000 的 PNG",
     "Search Archive three times": "在 Archive 中搜尋三次",
-    "Open a workbook with 120,000 rows": "開啟含 120,000 列的活頁簿",
-    "Paste 10,000 rows": "貼上 10,000 列"
+    "Open a workbook with 120,000 rows": "開啟內含 120,000 列的活頁簿",
+    "Paste 10,000 rows": "貼上 10,000 列",
+    "Show a 110 MB file in the terminal": "在終端機顯示 110 MB 檔案"
   }
 }

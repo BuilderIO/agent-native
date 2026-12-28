@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:datagrip:lead": {
-      "h": "ac71831a09be",
-      "t": "**Um filtro pode perder linhas que você ainda não carregou.** No DataGrip, escolha Filter by numa célula para buscar na tabela inteira."
+      "h": "ab7f0bf9a4e5",
+      "t": "**Você costuma mais navegar e exportar dados ou alterar a estrutura do banco de dados?** Renomear uma coluna pode quebrar consultas salvas."
     },
     "alt:datagrip:quickTake": {
-      "h": "c75854417927",
-      "t": "**DataGrip** para SQL complexo, prévia de renomeação, scripts de esquema e Git. **DBeaver** para muitos tipos de banco em um app gratuito. **DbGate** para MongoDB gratuito e exportação simples para CSV ou JSON."
+      "h": "dc6f2d4a7eec",
+      "t": "Escolha o **DataGrip** para pré-visualizar renomeações e gerar scripts de esquema.\n**DBeaver** se conecta a muitos tipos de banco de dados de graça.\n**DbGate** lida com MongoDB e exporta CSV ou JSON."
     },
     "alt:datagrip:overview": {
       "h": "402a820c396f",
@@ -813,12 +813,12 @@
       "t": "O DataGrip não tem depurador PostgreSQL. O DBeaver gratuito precisa de uma extensão, e seu servidor também precisa de uma. Não encontramos depurador PostgreSQL no DbGate."
     },
     "cmp:datagrip:fb[0].love": {
-      "h": "3975a7898cde",
-      "t": "**Uma mudança bem-vinda.** Uma pessoa mudou do DBeaver para o DataGrip e \"não poderia estar mais feliz\"."
+      "h": "50eff20cb2b1",
+      "t": "**Sugestões de SQL** que ajudam ao escrever consultas."
     },
     "cmp:datagrip:fb[0].miss": {
-      "h": "d4cf3a9d87af",
-      "t": "**Um início mais rápido.** Uma pessoa odeia abrir o DataGrip, e o compara a ligar um carro de manivela."
+      "h": "a7d67afac47c",
+      "t": "**Inicialização mais rápida.** Esperar o DataGrip abrir pode ser frustrante."
     },
     "cmp:datagrip:fb[0].q[0].text": {
       "h": "737f51d6d168",
@@ -841,8 +841,8 @@
       "t": "**As pessoas gostam que um aplicativo gratuito abra qualquer banco de dados que recebam.** Várias elogiam seus diagramas, e algumas gostam de como ele protege dados em produção."
     },
     "cmp:datagrip:fb[1].miss": {
-      "h": "17b344128cba",
-      "t": "**O DBeaver pode parecer poluído.** As pessoas reclamam de pop-ups e cliques demais. Uma pessoa o acha datado."
+      "h": "c20a28e37ddb",
+      "t": "**Menos poluição visual.** Pop-ups e cliques extras atrapalham."
     },
     "cmp:datagrip:fb[1].q[0].text": {
       "h": "015f05e9dd2e",

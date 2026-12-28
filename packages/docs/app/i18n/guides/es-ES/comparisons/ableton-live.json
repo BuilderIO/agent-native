@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:ableton-live:lead": {
-      "h": "7dceab65076d",
-      "t": "**¿Cantando sobre un loop?** Puedes grabar tu voz en el sitio web de openDAW, pero la versión que instalas con Get la omite."
+      "h": "e872f73d999d",
+      "t": "**Empezar una pista con bucles es más fácil que trasladar un set de Live con sus instrumentos y plug-ins intactos.**"
     },
     "alt:ableton-live:quickTake": {
-      "h": "751c58031a70",
-      "t": "**openDAW** sirve para bocetos de loops y enseñanza en el navegador. **Helio** inicia melodías en el teléfono. **Ableton Live** queda para componer voces y VST."
+      "h": "613b25952858",
+      "t": "Quédate con **Ableton Live** por los plugins VST.\nPrueba **Helio** para componer melodías.\nElige **openDAW** por sus instrumentos integrados. Para grabar voces, usa la web. La edición Get no graba desde el micrófono."
     },
     "alt:ableton-live:overview": {
       "h": "b7d362996d65",
@@ -357,8 +357,8 @@
       "t": "**Ninguna de las aplicaciones gratuitas abre Live Sets (.als).** Exporta audio para sonidos terminados y MIDI para las partes que quieras reescribir."
     },
     "alt:ableton-live:compat.table.caption": {
-      "h": "d9ea629efe59",
-      "t": "Helio nos permitió seleccionar un Live Set vacío, pero no lo abrió. No hemos probado el MIDI exportado desde Live."
+      "h": "b59dd3d8eeef",
+      "t": "Helio nos permitió seleccionar un Live Set vacío, pero no lo abrió. Una melodía MIDI corta exportada desde Live entró en Helio con las 8 notas."
     },
     "alt:ableton-live:compat.table.col[0]": {
       "h": "ef0fe3b2c1c6",
@@ -421,8 +421,8 @@
       "t": "Ableton y Live son marcas registradas de Ableton AG, que no tiene relación con esta guía."
     },
     "orig:ableton-live:perf.summary": {
-      "h": "58834fe0eea1",
-      "t": "**Helio y Ableton Live se mantuvieron rápidos con una canción muy densa.** openDAW nos hizo esperar: mover todas las notas llevó unos siete segundos y guardar el audio, unos dieciséis. Las canciones más pequeñas pueden sentirse más rápidas, pero no cronometramos ninguna.\n\nEstos resultados corresponden a la web de openDAW. Get instala una edición distinta."
+      "h": "93cec7dae87e",
+      "t": "**Helio y Ableton Live se mantuvieron rápidos con una canción muy densa.** openDAW nos hizo esperar al mover cada nota y al guardar el audio. En una canción más pequeña, mover la línea de bajo llevó alrededor de medio segundo, pero el audio saturó al exportar con el volumen predeterminado.\n\nEstos resultados se aplican a la web de openDAW. Get instala otra edición."
     },
     "orig:ableton-live:perf.scope": {
       "h": "02b6503b64f9",
@@ -508,21 +508,13 @@
       "h": "a056b2c66ed8",
       "t": "openDAW tiene un dispositivo Arpeggio que toca un acorde sostenido nota a nota. El mod Arpeggio patterns para Helio prueba cinco patrones en el acorde que seleccionaste."
     },
-    "cmp:ableton-live:row:linux.note": {
-      "h": "c9bf2349b0a1",
-      "t": "openDAW funciona ahí en un navegador. Algunas personas ejecutan Ableton Live en Linux mediante Wine, que Ableton no ofrece por sí mismo."
-    },
-    "cmp:ableton-live:row:phone.note": {
-      "h": "bb27a4c106cc",
-      "t": "openDAW necesita la pantalla de un ordenador."
-    },
     "cmp:ableton-live:fb[0].love": {
       "h": "f20e7146bf90",
       "t": "**Es sencillo.** La gente valora su flujo de trabajo directo y que no te obligue a trastear sin necesidad."
     },
     "cmp:ableton-live:fb[0].miss": {
-      "h": "7c922f60ddef",
-      "t": "**Menos cierres.** Una persona que lo adora dice que se cierra «casi cada sesión»."
+      "h": "966ed7b1c43f",
+      "t": "**Sesiones más fiables.** Los cierres inesperados pueden interrumpir el trabajo."
     },
     "cmp:ableton-live:fb[0].q[0].text": {
       "h": "45ab05e0eb0a",
@@ -541,8 +533,8 @@
       "t": "Hacker News, 2023"
     },
     "cmp:ableton-live:fb[1].love": {
-      "h": "151bfb07c427",
-      "t": "**Sus instrumentos.** Una persona quedó especialmente impresionada por ellos."
+      "h": "363011f5813f",
+      "t": "**Los instrumentos integrados**, especialmente la forma en que modelan sonidos físicos."
     },
     "cmp:ableton-live:fb[1].miss": {
       "h": "6e87ab1a17f2",
@@ -569,8 +561,8 @@
       "t": "**A la gente le gusta su aspecto despejado y fluido** y poder esbozar ideas lejos del escritorio."
     },
     "cmp:ableton-live:fb[2].miss": {
-      "h": "250e9fed199d",
-      "t": "**Estabilidad de VST y controles más claros.** Un usuario tuvo bloqueos con un sintetizador VST, e incluso quienes lo aprecian dicen que lleva un tiempo aprender a usarlo."
+      "h": "e8545c3d831f",
+      "t": "**Complementos VST más fiables** y controles más fáciles de aprender."
     },
     "cmp:ableton-live:fb[2].q[0].text": {
       "h": "40fb4d6ae3b2",
@@ -589,12 +581,12 @@
       "t": "GitHub, 2025"
     },
     "cmp:ableton-live:trial.summary": {
-      "h": "58834fe0eea1",
-      "t": "**Helio y Ableton Live se mantuvieron rápidos con una canción muy densa.** openDAW nos hizo esperar: mover todas las notas llevó unos siete segundos y guardar el audio, unos dieciséis. Las canciones más pequeñas pueden sentirse más rápidas, pero no cronometramos ninguna.\n\nEstos resultados corresponden a la web de openDAW. Get instala una edición distinta."
+      "h": "93cec7dae87e",
+      "t": "**Helio y Ableton Live se mantuvieron rápidos con una canción muy densa.** openDAW nos hizo esperar al mover cada nota y al guardar el audio. En una canción más pequeña, mover la línea de bajo llevó alrededor de medio segundo, pero el audio saturó al exportar con el volumen predeterminado.\n\nEstos resultados se aplican a la web de openDAW. Get instala otra edición."
     },
     "cmp:ableton-live:trial.method": {
-      "h": "86a37b726cdb",
-      "t": "El 28 de diciembre de 2026 cronometramos Ableton Live 12.4.17 Suite (versión de prueba), Helio 3.18 y la web de openDAW Studio (versión fd15acfc, en Chrome 159.0.8154.113) en un Mac con chip M4, 16 GB de memoria y macOS 26.6.2. Compilamos Helio para este Mac a partir del código 3.18 de su creador. Las tres usaron el mismo archivo MIDI de 24.000 notas y 125 segundos. Cada aplicación hizo cada tarea cinco veces, el orden cambió entre rondas y cuenta el tiempo central. Cada aplicación tiene una décima de segundo por tarea sin penalización, y una tarea solo cuenta si al menos una aplicación necesitó un segundo o más. Importar es abrir el archivo y después el editor de notas, sumados. Live además necesitó un clic para aceptar el tempo del archivo. Mover es seleccionar todas las notas y subirlas un semitono, sumados. Exportar duraba hasta que se escribía el archivo WAV estéreo. La elección de archivos no se cronometró. Live tocó las notas con su instrumento predeterminado, y openDAW y Helio con un tono sencillo. Cada paso termina en el último cambio en pantalla antes de dos segundos sin cambios; una exportación termina cuando se escribe el archivo. Live movió las 24.000 notas con exactitud. openDAW cambió la duración de 528, y en Helio comprobamos el inicio y la altura de las notas. Una exportación de Live tardó unos 2,2 segundos frente a unos 1,5 en las demás; conservamos las cinco. En una prueba aparte del 27 de diciembre, mostrar 16 pistas de audio importadas llevó a Live cerca de una quinta de segundo y a openDAW unos cinco segundos y medio. No cuenta para estas notas. No se cronometraron la grabación ni la mezcla."
+      "h": "a34a96181650",
+      "t": "El 28 de diciembre de 2026 cronometramos Ableton Live 12.4.17 Suite (versión de prueba), Helio 3.18 y la web de openDAW Studio (versión fd15acfc, en Chrome 159.0.8154.113) en un Mac con chip M4, 16 GB de memoria y macOS 26.6.2. Compilamos Helio para este Mac a partir del código 3.18 de su creador. Las tres usaron el mismo archivo MIDI de 24.000 notas y 125 segundos. Cada aplicación hizo cada tarea cinco veces, el orden cambió entre rondas y cuenta el tiempo central. Cada aplicación tiene una décima de segundo por tarea sin penalización, y una tarea solo cuenta si al menos una aplicación necesitó un segundo o más. Importar es abrir el archivo y después el editor de notas, sumados. Live además necesitó un clic para aceptar el tempo del archivo. Mover es seleccionar todas las notas y subirlas un semitono, sumados. Exportar duraba hasta que se escribía el archivo WAV estéreo. La elección de archivos no se cronometró. Live tocó las notas con su instrumento predeterminado, y openDAW y Helio con un tono sencillo. Cada paso termina en el último cambio en pantalla antes de dos segundos sin cambios; una exportación termina cuando se escribe el archivo. Live movió las 24.000 notas con exactitud. openDAW cambió la duración de 528, y en Helio comprobamos el inicio y la altura de las notas. Una exportación de Live tardó unos 2,2 segundos frente a unos 1,5 en las demás; conservamos las cinco. En una prueba aparte del 27 de diciembre, mostrar 16 pistas de audio importadas llevó a Live cerca de una quinta de segundo y a openDAW unos cinco segundos y medio. No cuenta para estas notas. No se cronometraron la grabación ni la mezcla.\n\nEl 28 de diciembre probamos openDAW en solitario en opendaw.studio (fd15acfc) con Chrome 159 en un Mac mini M4 con 16 GB de memoria y macOS 27.2. La canción de tres minutos tenía 4320 notas en ocho pistas, todas con un tono sinusoidal. En cinco ejecuciones, el tiempo mediano para abrir el archivo MIDI y ver el bajo en el piano roll fue de 0,68 segundos. Subir un semitono sus 720 notas llevó 0,51 segundos (de 0,32 a 1,96). Exportar un WAV de 16 bits tardó 3,38 segundos. El WAV saturó con los niveles predeterminados. Con o sin la edición, 22 notas del bajo salieron acortadas en la exportación MIDI (390 ticks en lugar de 400). Esta prueba de una sola app no tiene nota. No probamos la edición que instala Get."
     },
     "cmp:ableton-live:trial.dn[Helio]": {
       "h": "7cd5fdbbffda",
@@ -667,6 +659,26 @@
     "cmp:ableton-live:gridIntro": {
       "h": "8618928886f2",
       "t": "**Ableton Live es el único de estos programas que combina grabación de audio, composición de tomas y complementos VST en un solo estudio.** Los tres permiten editar notas, dibujar automatizaciones y exportar una mezcla final.\n\nopenDAW incorpora la activación de loops y la deformación de audio en el navegador, aunque la grabación solo funciona en su sitio web y no carga VST. Helio funciona en un teléfono y admite VST en un ordenador, pero trabaja con notas MIDI en lugar de grabaciones de audio."
+    },
+    "orig:ableton-live:ch[0].fit": {
+      "h": "493756abe326",
+      "t": "para crear canciones en un Mac, gratis pero no de código abierto"
+    },
+    "orig:ableton-live:ch[1].fit": {
+      "h": "c9f8231d8efe",
+      "t": "para ritmos y MIDI en Windows, Mac o Linux, gratis y de código abierto"
+    },
+    "orig:ableton-live:ch[2].fit": {
+      "h": "ea7ef870748a",
+      "t": "para un estudio completo con complementos VST, gratis pero no de código abierto"
+    },
+    "cmp:ableton-live:row:instruments.note": {
+      "h": "1017cb7ea3f2",
+      "t": "Helio incluye un piano y un reproductor SoundFont para sonidos que tú añadas."
+    },
+    "cmp:ableton-live:row:effects.note": {
+      "h": "770896ff4ff4",
+      "t": "Helio no tiene efectos propios. Los efectos se añaden como plugins VST."
     }
   }
 }

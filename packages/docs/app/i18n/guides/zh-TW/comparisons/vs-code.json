@@ -5,8 +5,8 @@
       "t": "**你應該保留檔案的哪個版本？** 合併時，VS Code 將衝突的雙方放在結果上方。"
     },
     "alt:vs-code:quickTake": {
-      "h": "4580a0a2b877",
-      "t": "**VS Code** 適合目錄規模、Copilot、Live Share 和筆記本。**VS Code (OSS)** 適合沒有內建 Copilot 的 Open VSX 代理。**Zed** 適合速度、Vim 和即時協作。"
+      "h": "1f7bdfe97b04",
+      "t": "需要龐大擴充套件庫、Copilot、Live Share 與筆記本支援就選 **VS Code**。\n使用 Open VSX 代理工具可選 **VS Code (OSS)**。\n追求速度、Vim 模式與即時協作就選 **Zed**。"
     },
     "alt:vs-code:overview": {
       "h": "27fa375708e3",
@@ -225,8 +225,8 @@
       "t": "這和 VSCodium 有什麼不同？"
     },
     "alt:vs-code:app:code-server.rev.qa[3].a": {
-      "h": "0e487ca45e27",
-      "t": "**「應用程式與模組」中的 VS Code (OSS) 會在 Agent-Native 內開啟；VSCodium 則會在自己的視窗中開啟。** 兩者都以 VS Code 的開放核心為基礎建置。"
+      "h": "3c39192aaaa0",
+      "t": "**「應用程式與模組」中的版本是 Coder 的 code-server，會在 Agent-Native 內開啟；VSCodium 則會在自己的視窗中開啟。** 兩者都以 VS Code 的開放核心為基礎建置。"
     },
     "alt:vs-code:app:code-server.rev.qa[3].sources[0]": {
       "h": "56d02bcd0129",
@@ -525,8 +525,8 @@
       "t": "不會一併帶過來"
     },
     "alt:vs-code:compat.table.row[1].c[2]": {
-      "h": "9bef0fa1485d",
-      "t": "Zed 會在設定時匯入字型、索引標籤大小和格式設定。**擴充功能和自訂快捷鍵不會一起匯入**。"
+      "h": "df41307b49da",
+      "t": "Zed 匯入了字型、字級、定位字元寬度、自動儲存設定和終端機字級。**自訂快捷鍵需要重新設定。**VS Code 擴充功能無法移轉。"
     },
     "alt:vs-code:compat.table.row[2].c[0]": {
       "h": "ea19ed8c6033",
@@ -577,8 +577,8 @@
       "t": "適用於使用相同開放核心打造的桌面應用程式"
     },
     "orig:vs-code:perf.summary": {
-      "h": "496a02263bba",
-      "t": "**在三項大檔案任務中，Zed 都快得多。** VS Code 第二，Cursor 居次，VS Code (OSS) 是四者中最慢的。"
+      "h": "3ced30af05fc",
+      "t": "**Zed 最先完成三項大檔案編輯**，其次是 Microsoft 的 VS Code、Cursor 與 VS Code (OSS)。這些編輯無需登入即可運作。這項評級並不會告訴你 Tab 建議程式碼有多快，或代理完成任務有多快。"
     },
     "orig:vs-code:perf.scope": {
       "h": "cd6454198007",
@@ -713,8 +713,8 @@
       "t": "如果 VS Code 開始讓你覺得慢或擁擠，**先看看 Zed**。使用者稱讚它的速度與 Vim 模式，而且它仍具備主要功能。如果你喜歡 VS Code 又想要一個可以自行打開修改的版本，**選擇 VS Code (OSS)**。在我們的大檔案測試中，它的耗時大約是 VS Code 的 1.3 到 2 倍。\n\n前幾週先保留 VS Code 的安裝。有些試用過 Zed 的人仍會**為了擴充功能回到 VS Code**。\n\n如果想讓 Tab 跨檔案建議下一處修改，可以試試 **Cursor**。切換前先確認常用模型的費用。\n\n如果您仰賴 Pylance 或 Microsoft 的遠端工具，建議繼續使用目前的版本。如果您仰賴 Jupyter 筆記本，請保留 VS Code。"
     },
     "cmp:vs-code:method": {
-      "h": "a5c573608c14",
-      "t": "就 VS Code (OSS) 而言，我們比較的是 Agent-Native 版本，該版本執行 code-server 4.150.0。我們在 Mac 上使用內建命令，在 Cursor 3.36.4 中對兩個檔案進行了兩次比較。\n\n功能資訊來自各專案的文件、原始碼與擴充功能頁面。四款產品都使用相同的 28 項功能進行核對，其中包括使用者在留言中要求的功能。編輯器若具備某項功能即可得 1 分，部分支援則得 0.5 分。由免費擴充功能加入的功能計全分。我們尚未以登入狀態試用 Cursor，因此其欄位資訊依賴文件、條款與擴充功能頁面。\n\nVS Code 與 Zed 的畫面由我們拍攝。VS Code (OSS) 的畫面來自 Vertical Tabs mod 的上架頁面。就 VS Code (OSS) 而言，我們檢查了其在 Open VSX 的擴充功能上架資訊。\n\n開發追蹤 2025年12月至2026年11月中有正式公開發布日期的月份。圖表顯示程式碼的變更情況，這些圖表不納入評級。\n\n使用者回饋來自在公開貼文與留言中描述自身使用經驗的人。正面回饋計全分，混合評價計一半。編輯器總計至少需要 3 份報告才能獲得評級。\n\nClaude 起草了本指南，GPT 編輯了它，Gemini 與 Muse 協助整理了使用者報告。Anthropic、OpenAI、Google 與 Meta 是其廠商，他們都開發與 GitHub Copilot 競爭的程式設計代理，GitHub Copilot 是 VS Code 中的程式設計代理之一。"
+      "h": "da3cdcca12ce",
+      "t": "就 VS Code (OSS) 而言，我們比較的是 Agent-Native 版本，該版本執行 code-server 4.150.0。我們在 Mac 上使用內建命令，在 Cursor 3.36.4 中對兩個檔案進行了兩次比較。\n\n功能資訊來自各專案的文件、原始碼與擴充功能頁面。四款產品都使用相同的 28 項功能進行核對，其中包括使用者在留言中要求的功能。編輯器若具備某項功能即可得 1 分，部分支援則得 0.5 分。由免費擴充功能加入的功能計全分。我們尚未以登入狀態試用 Cursor，因此其欄位資訊依賴文件、條款與擴充功能頁面。\n\nVS Code 與 Zed 的畫面由我們拍攝。VS Code (OSS) 的畫面來自 Vertical Tabs mod 的上架頁面。就 VS Code (OSS) 而言，我們檢查了其在 Open VSX 的擴充功能上架資訊。\n\n使用者回饋來自在公開貼文與留言中描述自身使用經驗的人。正面回饋計全分，混合評價計一半。編輯器總計至少需要 3 份報告才能獲得評級。\n\nClaude 起草了本指南，GPT 編輯了它，Gemini 與 Muse 協助整理了使用者報告。Anthropic、OpenAI、Google 與 Meta 是其廠商，他們都開發與 GitHub Copilot 競爭的程式設計代理，GitHub Copilot 是 VS Code 中的程式設計代理之一。"
     },
     "cmp:vs-code:row:git.note": {
       "h": "51b9ee65652c",
@@ -733,12 +733,12 @@
       "t": "VS Code (OSS) 可以執行這些擴充功能，但它從名為 Open VSX 的開放市集取得擴充功能，而非 Microsoft 的市集。多數熱門擴充功能都找得到。Zed 無法執行這些擴充功能。Cursor 也使用 Open VSX，並以自家的擴充功能取代部分 Microsoft 擴充功能。"
     },
     "cmp:vs-code:row:ai.note": {
-      "h": "3d60bd33d491",
-      "t": "VS Code 內建 Copilot。Zed 和 Cursor 有自己的代理。VS Code (OSS) 沒有內建 Copilot。Microsoft 沒有開放 Copilot 後端服務的原始碼，而 OSS 版本也沒有 Microsoft 登入功能可供使用。"
+      "h": "3470b83a02f4",
+      "t": "VS Code 內建 Copilot。Zed 和 Cursor 有自己的代理。Agent-Native 中的 VS Code (OSS) 包含 GitHub Copilot。我們進入了 GitHub 登入畫面，但無法驗證程式碼建議或代理模式。"
     },
     "cmp:vs-code:row:predictions.note": {
-      "h": "47b725dcec29",
-      "t": "在 VS Code 中，Copilot 會建議您接下來的編輯內容。Zed 可讓您選擇服務商。Cursor Tab 也有這項功能，還能跨檔案提供建議。VS Code (OSS) 沒有 Copilot，因此沒有自己的編輯預測功能。"
+      "h": "99c9c20102a4",
+      "t": "在 VS Code 中，Copilot 會建議您接下來的編輯內容。Zed 可讓您選擇服務商。Cursor Tab 也有這項功能，還能跨檔案提供建議。我們無法確認 VS Code (OSS) 是否提供這些功能。"
     },
     "cmp:vs-code:row:tests.note": {
       "h": "84914aacfa3c",
@@ -761,8 +761,8 @@
       "t": "VS Code、VS Code (OSS) 和 Zed 都能讓您選取兩個檔案並檢視差異。在 Cursor 中，請使用內建的 Compare Active File With… 命令。"
     },
     "cmp:vs-code:row:extensions.note": {
-      "h": "1280a39c7e3e",
-      "t": "VS Code 的擴充功能市集規模遠大於其他產品。VS Code (OSS) 和 Cursor 使用規模較小的 Open VSX。Zed 則有自己的市集。Cursor 要求登入才能搜尋。在未登入狀態下，我們可以透過 ID 安裝 Python、Jupyter、Vim、Cline 和 httpYac，但 Cursor 無法透過這種方式找到 Live Share 或 Microsoft 的 C/C++ 擴充功能。"
+      "h": "f66b9f1988bd",
+      "t": "VS Code 的擴充功能市集規模遠大於其他產品。VS Code (OSS) 和 Cursor 使用規模較小的 Open VSX。Zed 則有自己的市集。在一個未登入的 Cursor 工作階段中，系統要求我們登入才能搜尋。另一個工作階段則在搜尋 Python 時沒有傳回任何結果。在未登入狀態下，我們可以透過 ID 安裝 Python、Jupyter、Vim、Cline 和 httpYac，但 Cursor 無法透過這種方式找到 Live Share 或 Microsoft 的 C/C++ 擴充功能。"
     },
     "cmp:vs-code:row:panels.note": {
       "h": "d005645f757f",
@@ -773,12 +773,12 @@
       "t": "您可以修改 VS Code、VS Code (OSS)、Zed 和 Cursor 的快速鍵。如果您自行架設 code-server，瀏覽器可能會攔截部分快速鍵。在 Chrome 中將它安裝為網頁應用程式即可恢復這些快速鍵。"
     },
     "cmp:vs-code:row:models.note": {
-      "h": "36b976cb053f",
-      "t": "VS Code 和 Zed 都能切換模型。如需在 VS Code (OSS) 中取得建議，免費的 Twinny 擴充功能支援 Mistral、DeepSeek 和 OpenRouter。Cursor 也能切換模型，但新個人方案中，若要在代理中使用其他公司的模型，需要訂閱每月 $30 以上的方案，另計用量費用。服務商可能會收取使用費。"
+      "h": "4f319bd2cc09",
+      "t": "VS Code 和 Zed 都能切換模型。如需在 VS Code (OSS) 中取得建議，免費的 Twinny 擴充功能支援 Mistral、DeepSeek 和 OpenRouter。Cursor 3.36.4 要求我們升級至付費方案以使用更多模型。在新個人方案中，若要在代理中使用其他公司的模型，需要訂閱每月 $30 以上的方案，另計用量費用。服務商可能會收取使用費。"
     },
     "cmp:vs-code:row:agents.note": {
-      "h": "865cd1aafce2",
-      "t": "VS Code、Zed 和 Cursor 都支援 Claude Code 和 Codex。Open VSX 上有這兩款擴充功能，。VS Code (OSS) 從 Open VSX 安裝它們，而非從 Microsoft 的市集安裝。"
+      "h": "dc1e270c8089",
+      "t": "VS Code、Zed 和 Cursor 都支援 Claude Code 和 Codex。在 VS Code 中，在我們設定了本機 Ollama 模型與自訂模型目錄後，Codex 無需登入即可編輯檔案並執行指令。Open VSX 上有這兩款擴充功能。VS Code (OSS) 從 Open VSX 安裝它們，而非從 Microsoft 的市集安裝。"
     },
     "cmp:vs-code:row:parallel.note": {
       "h": "767026dcd7b4",
@@ -809,8 +809,8 @@
       "t": "Zed 可透過桌面應用程式開啟另一台機器上的專案。VS Code (OSS) 在那台機器上執行，您再透過瀏覽器連線。Cursor 可透過桌面應用程式使用 SSH 連線。"
     },
     "cmp:vs-code:row:collab.note": {
-      "h": "c146350c93c7",
-      "t": "Zed 內建即時協作功能。在 VS Code 中，協作者可使用 Microsoft 的免費 Live Share 擴充功能。Coder 的 VS Code (OSS) 指南說明如何設定 code-server 以使用 CodeTogether。免費工作階段最長可達一小時。Cursor 可使用 Open Collaboration Tools，其公開伺服器適用於試用和開放原始碼專案。"
+      "h": "7219a9c04e03",
+      "t": "Zed 內建即時協作功能。在 VS Code 中，協作者可使用 Microsoft 的免費 Live Share 擴充功能。在 VS Code (OSS) 中，Open Collaboration Tools 已安裝並提供無需帳號即可啟動工作階段。我們沒有嘗試共同編輯。Cursor 可使用 Open Collaboration Tools，其公開伺服器適用於試用和開放原始碼專案。"
     },
     "cmp:vs-code:row:vim.note": {
       "h": "98b937b0a6df",
@@ -821,8 +821,8 @@
       "t": "VS Code、VS Code (OSS) 和 Zed 都能透過 Ollama 等工具使用在自己電腦上執行的模型。VS Code (OSS) 使用的是執行它的那台電腦，免費的 Cline 擴充功能則負責連接模型。Cline 在 Cursor 中也能使用。"
     },
     "cmp:vs-code:row:ai-off.note": {
-      "h": "1c532545612f",
-      "t": "VS Code 和 Zed 各有一項設定，可關閉內建的 AI 工具。VS Code (OSS) 沒有隨附 Copilot，因此沒有內建 AI 工具需要關閉；您可以在設定中關閉它的聊天檢視。在 Cursor 中，您可以關閉 Tab 建議。"
+      "h": "efb836a2ce05",
+      "t": "VS Code 和 Zed 各有一項設定，可隱藏內建的 AI 工具。在 VS Code (OSS) 中，您可以在設定中關閉聊天檢視。在 Cursor 中，您可以關閉 Tab 建議。"
     },
     "cmp:vs-code:row:browser.note": {
       "h": "9bdc16054579",
@@ -929,8 +929,8 @@
       "t": "Hacker News，2026 年"
     },
     "cmp:vs-code:trial.summary": {
-      "h": "496a02263bba",
-      "t": "**在三項大檔案任務中，Zed 都快得多。** VS Code 第二，Cursor 居次，VS Code (OSS) 是四者中最慢的。"
+      "h": "3ced30af05fc",
+      "t": "**Zed 最先完成三項大檔案編輯**，其次是 Microsoft 的 VS Code、Cursor 與 VS Code (OSS)。這些編輯無需登入即可運作。這項評級並不會告訴你 Tab 建議程式碼有多快，或代理完成任務有多快。"
     },
     "cmp:vs-code:trial.method": {
       "h": "20fe9bcc4dd1",

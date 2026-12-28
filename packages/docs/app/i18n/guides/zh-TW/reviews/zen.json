@@ -9,8 +9,8 @@
       "t": "2026 年 12 月 · Mac 版 Zen 1.27.1b · 根據文件及我們的速度測試"
     },
     "rev:zen:intro": {
-      "h": "10df0c6a7c38",
-      "t": "Zen 是一款以 Firefox 為基礎的免費瀏覽器，會依專案將分頁整理到不同空間。**你的 Arc 設定、分頁、釘選項目和登入資訊都能一起帶過來嗎？**"
+      "h": "726f15cc7391",
+      "t": "Zen 是一款免費的 Firefox 核心瀏覽器，為每個專案提供類似 Arc 風格的工作區。**即使你習慣把分頁放在頂部，它的分頁仍會固定在側邊欄。**"
     },
     "rev:zen:choice": {
       "h": "c56527dc2cab",
@@ -29,8 +29,8 @@
       "t": "**每個專案都能有自己的空間。** Zen 把分頁放在側邊，並以資料夾整理你釘選的頁面。你可以把工作專案和週末計畫分開，不必另外開一個視窗。"
     },
     "rev:zen:result": {
-      "h": "69c4e974e11a",
-      "t": "**Zen 匯入時會保留已釘選的分頁。**我們看過它的程式碼和版本資訊，但沒有親自試用，所以也請從 Arc 的未登入畫面另行儲存未釘選的連結。"
+      "h": "9f1f7b04c8b1",
+      "t": "**離開 Arc 前，請先儲存未釘選的連結。**Mac 版 Zen 提供匯入空間和已釘選分頁的選項，但我們無法確認實際轉移了哪些內容。"
     },
     "rev:zen:snag": {
       "h": "2a52955c2dfe",
@@ -41,12 +41,12 @@
       "t": "功能"
     },
     "rev:zen:tradeoff": {
-      "h": "eec65e588259",
-      "t": "Zen 涵蓋工作區、資料夾、分割檢視和連結預覽。**你需要以 Firefox 附加元件取代 Chrome 擴充功能。** 兩部公開的 Widevine 測試影片在 Mac 上的 Zen 1.28b 中播放成功。我們沒有測試 Netflix。"
+      "h": "a58ea5688ff4",
+      "t": "Zen 涵蓋工作區、資料夾、分割檢視和連結預覽。**你需要以 Firefox 附加元件取代 Chrome 擴充功能。**"
     },
     "rev:zen:takeaway": {
-      "h": "413395308031",
-      "t": "**如果你想找回 Arc 側邊欄，就試試 Zen。**\n\n兩部公開的 Widevine 測試影片在 Mac 上的 Zen 1.28b 中播放成功。我們沒有測試 Netflix。如果你需要沒有 Firefox 對等版本的 Chrome 擴充功能，請保留第二個瀏覽器。\n\n如果你希望手機和電腦使用同一款瀏覽器，就改試 Brave。"
+      "h": "b021a544b7fe",
+      "t": "**如果你想找回 Arc 側邊欄，就試試 Zen。**\n\n如果你需要沒有 Firefox 對等版本的 Chrome 擴充功能，請保留第二個瀏覽器。\n\n如果你希望手機和電腦使用同一款瀏覽器，就改試 Brave。"
     },
     "rev:zen:feedback": {
       "h": "a34696b769fd",
@@ -57,8 +57,8 @@
       "t": "Zen 像 Arc 一樣把分頁分到不同工作區。Zen 表示其匯入工具會略過未釘選的分頁。"
     },
     "rev:zen:v.intro": {
-      "h": "bb7113b596da",
-      "t": "**Zen** 表示，匯入時會略過 Arc 中未釘選的分頁。我們沒能驗證移轉結果，請先儲存這些連結。"
+      "h": "cf4baf6b6d71",
+      "t": "**Zen** 能將專案分頁集中管理，但它表示未釘選的 Arc 分頁不會移轉。我們無法驗證匯入功能，因此請先儲存這些連結。"
     },
     "rev:zen:v.good[0]": {
       "h": "fc849e9abf32",
@@ -77,8 +77,8 @@
       "t": "**你可以一開始就使用廣告封鎖器。** Zen 會在設定期間提供安裝完整的 uBlock Origin。有提供時會預先選取，你也可以選擇不安裝。"
     },
     "rev:zen:v.bad[0]": {
-      "h": "5ac940fb4124",
-      "t": "**我們沒有試用 Netflix 本身。** 一部受保護的測試影片在 Mac 上的 Zen 1.28b 中可以播放。Zen 曾表示 1.27.1b 無法播放受保護影片。"
+      "h": "83402190aa21",
+      "t": "**它目前仍是測試版。**Zen 自己的下載頁面就是這樣寫的。"
     },
     "rev:zen:v.bad[1]": {
       "h": "5be408a9d911",
@@ -93,12 +93,12 @@
       "t": "**記憶體和網站故障讓一些使用者卻步。** 一位使用者表示記憶體用量很高。另一位使用者回到 Arc，因為互動式網站看起來不正確。"
     },
     "rev:zen:slides[0].alt": {
-      "h": "a5115b13e8f0",
-      "t": "Zen 中兩個頁面並排，一個有整個地球的照片，另一個有月球上方的地球，分頁在左側邊欄"
+      "h": "c773bac31abb",
+      "t": "Zen Split View 並排顯示錫安與黃石國家公園指南。"
     },
     "rev:zen:perf": {
-      "h": "a56643c261a0",
-      "t": "**Zen 繪製一頁縮圖的速度比 Chrome 或 Brave 快得多**，而且長手冊和大型表格的工作也最先完成。Chrome 和 Brave 在三項工作中都很接近。"
+      "h": "84afbc615f21",
+      "t": "**Zen 繪製縮圖的速度比 Chrome 和 Brave 更快。**這是 macOS 上三個高負載本機頁面中最大的差距。Zen 開啟長篇手冊和排序大型表格的速度也更快。"
     },
     "rev:zen:method[0][0]": {
       "h": "da6c92f1be96",
@@ -149,8 +149,8 @@
       "t": "要搬移的內容"
     },
     "rev:zen:compat.table.takeaway": {
-      "h": "7e8763a66536",
-      "t": "**請另外儲存未釘選的連結。**Zen 匯入時會保留已釘選的分頁。"
+      "h": "f91ac8ebe761",
+      "t": "**請另外儲存未釘選的連結。**Zen 表示其匯入工具會略過這些連結。"
     },
     "rev:zen:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -161,8 +161,8 @@
       "t": "使用須知"
     },
     "rev:zen:compat.table.row[0].c[0]": {
-      "h": "ccb81b2fd66c",
-      "t": "Zen 程式碼支援匯入"
+      "h": "3531e4a26024",
+      "t": "提供匯入選項，轉移未測試"
     },
     "rev:zen:compat.table.row[0].c[1]": {
       "h": "15ebbdf7650c",
@@ -181,8 +181,8 @@
       "t": "測試中已匯入"
     },
     "rev:zen:compat.table.row[2].c[1]": {
-      "h": "6385f3cf9dd3",
-      "t": "我們的測試書籤、瀏覽記錄和已儲存的密碼都匯入了。Chrome 擴充功能無法在 Zen 中執行，但再按一次就加入了我們在 Chrome 使用的 Dark Reader。"
+      "h": "5b9478a7b98d",
+      "t": "我們的 Chrome 測試書籤、瀏覽記錄和已儲存的密碼都匯入了。Chrome 擴充功能無法在 Zen 中執行，但再按一次就加入了我們在 Chrome 使用的 Dark Reader。"
     },
     "rev:zen:story:can-it-keep-work-and-home-apart.heading": {
       "h": "d64623df827e",
@@ -197,8 +197,8 @@
       "t": "Zen 表示，容器仍會共用瀏覽記錄和擴充功能。如果工作資料必須完全分開，請為工作使用另一個瀏覽器。"
     },
     "rev:zen:story:can-it-keep-work-and-home-apart.b[2].img[0].alt": {
-      "h": "15ca3e86dae9",
-      "t": "Zen 的管理空間畫面，顯示 Personal 和 Work 兩個空間，各自開啟了不同的分頁"
+      "h": "805319185363",
+      "t": "Zen Spaces 並排顯示 Personal 與 Work，各自擁有獨立分頁。"
     },
     "rev:zen:story:can-it-keep-work-and-home-apart.b[2].img[0].detail": {
       "h": "077a293d1263",
@@ -213,52 +213,36 @@
       "t": "**分割檢視最適合用來比較兩個頁面。** 將兩份草稿並排顯示時，兩個頁面的分頁會共用側邊欄中的同一列。"
     },
     "rev:zen:story:can-i-see-two-pages-at-once.b[1].img[0].alt": {
-      "h": "a5115b13e8f0",
-      "t": "Zen 中兩個並排的頁面：一個顯示整個地球的照片，另一個顯示月球上方的地球，左側有分頁側邊欄"
-    },
-    "rev:zen:story:can-i-see-two-pages-at-once.b[1].img[0].detail": {
-      "h": "7f9fdf55349f",
-      "t": "1.27b"
+      "h": "c773bac31abb",
+      "t": "Zen Split View 並排顯示錫安與黃石國家公園指南。"
     },
     "rev:zen:story:can-i-see-two-pages-at-once.b[2].t[0]": {
       "h": "bb9424a16944",
       "t": "同一個視窗最多可開啟四個頁面。在筆記型電腦上，每個頁面可用的空間會很小。"
     },
     "rev:zen:story:can-i-see-two-pages-at-once.credit[0]": {
-      "h": "0ab9772f2aab",
-      "t": "NASA/Apollo 17 crew"
+      "h": "5a09f629c258",
+      "t": "錫安國家公園 · Wikivoyage 貢獻者"
     },
     "rev:zen:story:can-i-see-two-pages-at-once.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[2]": {
+      "h": "47f00cd36f1a",
+      "t": "CC BY-SA 4.0"
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[3]": {
       "h": "a137f17a19a0",
       "t": " · "
     },
-    "rev:zen:story:can-i-see-two-pages-at-once.credit[2]": {
-      "h": "23a3bd8b5611",
-      "t": "NASA/Bill Anders"
-    },
-    "rev:zen:story:can-i-see-two-pages-at-once.credit[3]": {
-      "h": "8a02cbb790af",
-      "t": " · 來源："
-    },
     "rev:zen:story:can-i-see-two-pages-at-once.credit[4]": {
-      "h": "619c53b816ea",
-      "t": "Zen 的分割檢視指南"
+      "h": "7af0ef53ae3a",
+      "t": "黃石國家公園 · Wikivoyage 貢獻者"
     },
     "rev:zen:story:can-i-see-two-pages-at-once.credit[5]": {
-      "h": "cdb4ee2aea69",
-      "t": "。"
-    },
-    "rev:zen:story:can-it-play-netflix.heading": {
-      "h": "6a4166be7a9f",
-      "t": "可以播放 Netflix 嗎？"
-    },
-    "rev:zen:story:can-it-play-netflix.b[0].t[0]": {
-      "h": "5e444a0d535e",
-      "t": "**一部受保護的測試影片在 Mac 上的 Zen 1.28b 中可以播放。** 我們沒有試用 Netflix 本身。"
-    },
-    "rev:zen:story:can-it-play-netflix.b[1].t[0]": {
-      "h": "59f11ced9bf9",
-      "t": "兩部使用 Widevine（Netflix 採用的版權保護技術）的公開影片在 Mac 上的 1.28b 中播放成功。其中一部可以向後跳五分鐘，另一部以 1080p 播放。Zen 曾表示 1.27.1b 無法播放受保護影片。"
+      "h": "d03502c43d74",
+      "t": ", "
     },
     "rev:zen:story:links-in-the-right-space.heading": {
       "h": "73d308c17a03",
@@ -269,20 +253,16 @@
       "t": "**Zen 可以把相符的連結傳送到指定的空間。** 例如，連到公司網站的連結可以和你的工作分頁一起開啟，很像 Arc 的 Air Traffic Control。"
     },
     "rev:zen:story:links-in-the-right-space.b[1].img[0].alt": {
-      "h": "e69f20ec70fe",
-      "t": "Zen 的路由面板：包含指定網址的連結會在名為 Studio 的空間中開啟"
-    },
-    "rev:zen:story:links-in-the-right-space.b[1].img[0].detail": {
-      "h": "1a57ab5c6428",
-      "t": "1.28b"
+      "h": "c87ebf36c82c",
+      "t": "Zen 的 New route 表單會將 wikivoyage.org 連結開啟至名為 Outdoors 的空間。"
     },
     "rev:zen:story:links-in-the-right-space.b[2].t[0]": {
       "h": "c97310078cc2",
       "t": "您能選取網址的一部分，並選擇相符的連結要在哪些空間開啟。"
     },
     "rev:zen:story:links-in-the-right-space.b[3].t[0]": {
-      "h": "338d97a472c9",
-      "t": "在 Mac 上的 Zen 1.28b 中，點選頁面上符合條件的連結會切換至所選的工作區。從 Zen 外部開啟同一個連結時，會在該工作區的背景新增一個分頁。不符合條件的外部連結則會在獨立的小視窗中開啟。"
+      "h": "38fc6c50e765",
+      "t": "在 Zen 中點選符合條件的連結即可切換工作區。從其他應用程式開啟的連結會在指派的工作區背景中開啟。不符合條件的外部連結則會在獨立的小視窗中開啟。"
     },
     "rev:zen:story:links-in-the-right-space.credit[0]": {
       "h": "c707ee4ecc24",
@@ -309,8 +289,8 @@
       "t": "在一般分頁中，您必須按住 Shift 再點擊連結。從固定分頁開啟時，前往其他網站的連結會自動以這種方式開啟。"
     },
     "rev:zen:story:can-i-peek-at-a-link-without-leaving-the-page.b[2].img[0].alt": {
-      "h": "c731d4c9262c",
-      "t": "Zen 的 Glance 面板顯示在步道指南文章上方，其中有一張手繪的 Cedar Ridge 環狀步道地圖，文章仍顯示在面板後方"
+      "h": "604463223288",
+      "t": "Zen Glance 在優勝美地指南上方開啟 Half Dome 文章。"
     },
     "rev:zen:story:can-i-peek-at-a-link-without-leaving-the-page.b[2].img[0].detail": {
       "h": "2327684d934b",
@@ -377,12 +357,12 @@
       "t": "Zen 的常見問題"
     },
     "rev:zen:rep:fb[0].love": {
-      "h": "166f29574c6a",
-      "t": "**它安排日常工作的方式。**"
+      "h": "5c9da312256d",
+      "t": "圍繞當天的工作來**整理分頁**。"
     },
     "rev:zen:rep:fb[0].miss": {
-      "h": "e8604d542931",
-      "t": "**速度快，也有充足的記憶體可用。**有人表示 Zen 有時會吃光記憶體。另一位使用者覺得它太慢，於是換回舊的瀏覽器。"
+      "h": "330ad0735ef2",
+      "t": "瀏覽網頁時**記憶體佔用更低、卡頓更少**。"
     },
     "rev:zen:rep:fb[0].q[0].text": {
       "h": "f215e80968e7",
@@ -413,8 +393,8 @@
       "t": "**它看待分頁的方式。**"
     },
     "rev:zen:rep:fb[1].miss": {
-      "h": "381f383c96dc",
-      "t": "**有人不喜歡長期專案中的分頁會消失。**"
+      "h": "22694024937b",
+      "t": "在長期專案期間**始終保持開啟的分頁**。"
     },
     "rev:zen:rep:fb[1].q[0].text": {
       "h": "99b2dfb87a4a",
@@ -441,8 +421,8 @@
       "t": "Hacker News，2023"
     },
     "rev:zen:note:your-arc-spaces-imported": {
-      "h": "7dba15ca39bf",
-      "t": "Zen 有文件說明匯入。我們沒有試。Arc：這是關於離開 Arc，所以不適用於 Arc 本身。"
+      "h": "e16e10a9bced",
+      "t": "Mac 版 Zen 提供了 Arc 匯入選項。我們無法使用真實的 Arc 空間進行測試。"
     },
     "rev:zen:note:a-space-for-each-project": {
       "h": "58ad0f324c31",
@@ -457,28 +437,28 @@
       "t": "Zen 會在側邊欄保留資料夾。"
     },
     "rev:zen:note:old-tabs-cleared-away": {
-      "h": "aaac4dfabb6d",
-      "t": "Zen 需要 Archive idle tabs 模組才能使用這項功能。"
+      "h": "7134430c1a4e",
+      "t": "Zen 會讓舊分頁保持開啟，直到你手動關閉。"
     },
     "rev:zen:note:peek-at-a-link-without-leaving-the-page": {
       "h": "df0584cf738a",
       "t": "Zen 將這項功能稱為 Glance。"
     },
     "rev:zen:note:links-that-open-in-the-right-space": {
-      "h": "1e5f562df561",
-      "t": "在 Mac 上的 Zen 1.28b 中，點選符合條件的連結會切換至所選的工作區。"
+      "h": "7246746a3214",
+      "t": "點選符合規則的連結，Zen 就會切換至你所選的工作區。"
     },
     "rev:zen:note:change-how-a-site-looks": {
       "h": "858a8781abd2",
       "t": "Zen 也將這項功能稱為 Boosts。"
     },
     "rev:zen:note:netflix-and-other-protected-video": {
-      "h": "621b4bb10576",
-      "t": "一部受保護的測試影片在 Mac 上的 Zen 1.28b 中可以播放。我們沒有試用 Netflix 本身。Zen 曾表示 1.27.1b 無法播放受保護影片。"
+      "h": "c36e514ec2c5",
+      "t": "Zen 順利播放了兩支受保護的測試影片。"
     },
     "rev:zen:note:pinned-tabs-that-stay-put": {
-      "h": "9cb493f10909",
-      "t": "Zen 匯入時會包含釘選的分頁。"
+      "h": "bdddf723d1f4",
+      "t": "Zen 表示其匯入工具包含釘選的分頁。我們未驗證實際轉移結果。"
     },
     "orig:arc:plans": {
       "h": "6e8f8ca7b2cd",
@@ -505,8 +485,8 @@
       "t": "**Zen 繪製一頁縮圖的速度比 Chrome 和 Brave 快了三倍以上**。它也最先完成長篇手冊和大型表格的測試。儘管評級不同，Chrome 和 Brave 在這三項測試中的表現都很接近。"
     },
     "orig:arc:perf.scope": {
-      "h": "57778abae4c2",
-      "t": "三項工作，每項在一台 Mac mini 上測試三輪。"
+      "h": "566b0b4dc2e0",
+      "t": "儲存在一台 Mac mini 上的三個高負載頁面，各測三輪。這些評級不衡量網站的載入速度。"
     },
     "orig:arc:perf.method": {
       "h": "1bd078dc1e7d",
@@ -617,28 +597,44 @@
       "t": "Zen 中兩個頁面並排，一個有整個地球的照片，另一個有月球上方的地球，分頁在左側邊欄"
     },
     "rev:zen:slides[0].credit[0]": {
-      "h": "0ab9772f2aab",
-      "t": "NASA/Apollo 17 crew"
+      "h": "5a09f629c258",
+      "t": "錫安國家公園 · Wikivoyage 貢獻者"
     },
     "rev:zen:slides[0].credit[1]": {
-      "h": "23a3bd8b5611",
-      "t": "NASA/Bill Anders"
+      "h": "7af0ef53ae3a",
+      "t": "黃石國家公園 · Wikivoyage 貢獻者"
     },
     "rev:zen:slides[1].alt": {
-      "h": "b1180a643652",
-      "t": "Zen 向下捲動一篇關於行道樹的文章，來到溫度圖表，然後再向上捲回頂端。"
+      "h": "0b287a7056cd",
+      "t": "在 Zen 的優勝美地指南上方透過 Glance 面板開啟連結，然後將其關閉。"
     },
     "rev:zen:slides[1].clip.alt": {
-      "h": "b1180a643652",
-      "t": "Zen 向下捲動一篇關於行道樹的文章，來到溫度圖表，然後再向上捲回頂端。"
+      "h": "0b287a7056cd",
+      "t": "在 Zen 的優勝美地指南上方透過 Glance 面板開啟連結，然後將其關閉。"
     },
-    "rev:zen:story:can-i-see-two-pages-at-once.clip.alt": {
-      "h": "202d26596fd1",
-      "t": "Mac 版 Zen Browser 1.27.1b 裡有在本地 loopback 上提供的虛構本地 Studio schedule 和 Session notes 範例頁面，右擊 notes 標籤並選擇 Add Split View 會在原生 Zen 分割檢視中左顯 Session notes、右顯 Studio schedule，然後關閉 notes 窗格並重新開啟 notes 標籤即恢復單頁"
+    "rev:zen:slides[2].alt": {
+      "h": "991f1f6da16e",
+      "t": "Zen 側邊欄在開啟的分頁上方分組顯示 Essentials、釘選分頁以及 Outdoors 與 Trail reading 資料夾。"
     },
-    "rev:zen:quickTake": {
-      "h": "c0bbb160bf00",
-      "t": "想讓每個專案都有獨立空間，可以選 **Zen**。分頁固定在側邊，不能移到上方。"
+    "rev:zen:slides[2].credit.text": {
+      "h": "b7477c77788d",
+      "t": "優勝美地國家公園 · Wikivoyage 貢獻者"
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[6]": {
+      "h": "47f00cd36f1a",
+      "t": "CC BY-SA 4.0"
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[7]": {
+      "h": "8a02cbb790af",
+      "t": " · 來源："
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[8]": {
+      "h": "619c53b816ea",
+      "t": "Zen 的分割檢視指南"
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[9]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
     }
   }
 }

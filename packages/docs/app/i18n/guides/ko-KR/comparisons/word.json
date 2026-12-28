@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:word:lead": {
-      "h": "d2d804171c96",
-      "t": "**문서가 LibreOffice Writer에서 돌아오면 각주를 확인하세요.** Word에서는 우리 각주가 1이 아닌 8에서 다시 시작했습니다."
+      "h": "7a9fdbd4203a",
+      "t": "**혼자 글을 쓸 때는 편집기를 훨씬 자유롭게 바꿀 수 있습니다.** 문서를 다시 Word로 넘기면 페이지 나누기, 각주, 변경 내용 추적이 틀어질 수 있습니다."
     },
     "alt:word:quickTake": {
-      "h": "541bd5aec840",
-      "t": "**Microsoft Word**는 다른 이들이 매일 편집하거나 매크로를 실행하거나 정확한 페이지 나눔이 중요할 때. **LibreOffice Writer**는 혼자 쓰는 긴 작업에. **ONLYOFFICE**는 연결된 서비스를 통한 공유 초안에."
+      "h": "6e03d17c6f53",
+      "t": "정확한 레이아웃과 매크로가 필요하다면 **Microsoft Word**를 유지하세요.\n혼자 쓰는 긴 문서에는 **LibreOffice Writer**를 써보세요.\n연결된 서비스를 통한 공동 초안 작업에는 **ONLYOFFICE**를 사용하세요."
     },
     "alt:word:overview": {
       "h": "3c75a63f6897",
@@ -17,8 +17,8 @@
       "t": "Microsoft Word는 **페이지 레이아웃, 변경 내용 추적, 실시간 편집을 하나의 문서에서 제공**합니다."
     },
     "alt:word:orig.slides[0].alt": {
-      "h": "e34472ba8b5a",
-      "t": "커피에 관한 글에서 맞춤법과 문법을 검사하는 Microsoft Word for Mac"
+      "h": "8d5cb5cf909a",
+      "t": "다크 모드의 Microsoft Word에 커뮤니티 정원 메모와 봄철 작업, 팀, 마감일 표가 표시되어 있습니다."
     },
     "alt:word:orig.slides[1].alt": {
       "h": "8543bacd7bde",
@@ -135,42 +135,6 @@
     "alt:word:app:wordcraft.slides[2].clip.alt": {
       "h": "7699e2e2189d",
       "t": "WordCraft 0.21.0의 Open Studio Handbook 서식 파일. Why share a studio? 제목을 클릭하고 Center align을 선택하면 제목이 페이지 가운데로 이동합니다. Left align을 클릭하면 왼쪽 여백으로 돌아오고, 마지막으로 클릭하면 커서가 제목 안으로 이동합니다."
-    },
-    "alt:word:app:wordcraft.slides[3].alt": {
-      "h": "557798b1e2b6",
-      "t": "WordCraft 0.21.0에서 만든 Harbor 체크리스트 메모. 네 줄 중 체크리스트 세 줄을 선택하고 Bullets를 클릭하면 들여쓰기된 글머리 기호 목록으로 바뀝니다. Bullets를 다시 클릭하면 일반 문장으로 돌아옵니다."
-    },
-    "alt:word:app:wordcraft.slides[3].clip.alt": {
-      "h": "557798b1e2b6",
-      "t": "WordCraft 0.21.0에서 만든 Harbor 체크리스트 메모. 네 줄 중 체크리스트 세 줄을 선택하고 Bullets를 클릭하면 들여쓰기된 글머리 기호 목록으로 바뀝니다. Bullets를 다시 클릭하면 일반 문장으로 돌아옵니다."
-    },
-    "alt:word:app:wordcraft.slides[4].alt": {
-      "h": "c8fdaeeaf7c5",
-      "t": "WordCraft에서 변경 내용 추적과 댓글을 표시한 사진 계약서"
-    },
-    "alt:word:app:wordcraft.slides[5].alt": {
-      "h": "a7870ccd7a51",
-      "t": "WordCraft에서 수식이 포함된 연구 논문"
-    },
-    "alt:word:app:wordcraft.slides[6].alt": {
-      "h": "564dd1dd5b34",
-      "t": "WordCraft에서 커다란 성운 사진이 포함된 뉴스레터"
-    },
-    "alt:word:app:wordcraft.slides[7].alt": {
-      "h": "51ff8b13ab39",
-      "t": "WordCraft에서 가상의 서비스 계약서에 문장을 입력하는 모습."
-    },
-    "alt:word:app:wordcraft.slides[7].clip.alt": {
-      "h": "51ff8b13ab39",
-      "t": "WordCraft에서 가상의 서비스 계약서에 문장을 입력하는 모습."
-    },
-    "alt:word:app:wordcraft.slides[8].alt": {
-      "h": "e50ab0e0b087",
-      "t": "WordCraft에서 가상의 계절 모델 문서의 용지 크기를 Letter에서 A4로 바꿨다가 다시 되돌리는 모습."
-    },
-    "alt:word:app:wordcraft.slides[8].clip.alt": {
-      "h": "e50ab0e0b087",
-      "t": "WordCraft에서 가상의 계절 모델 문서의 용지 크기를 Letter에서 A4로 바꿨다가 다시 되돌리는 모습."
     },
     "alt:word:app:wordcraft.rev.intro": {
       "h": "37d5cae0674c",
@@ -597,8 +561,8 @@
       "t": "Word에서 편집하고 다시 연 GOV.UK 문서 12개와 별도 22개 파일 PDF 검사(GenOffice는 21개를 완성했습니다). 앱마다 쓴 판이나 도구는 등급 매기기 방식을 참조하세요."
     },
     "alt:word:compat.table.col[0]": {
-      "h": "523eccd52744",
-      "t": "Word에서 제대로 표시됨"
+      "h": "ce8c9bff91dd",
+      "t": "두 앱 모두에서 제대로 표시됨"
     },
     "alt:word:compat.table.col[1]": {
       "h": "86941b7832f4",
@@ -609,8 +573,8 @@
       "t": "예상 결과"
     },
     "alt:word:compat.table.row[0].c[0]": {
-      "h": "1b2b26bb5426",
-      "t": "12개 중 9개"
+      "h": "00bc00b667ab",
+      "t": "12개 중 4개"
     },
     "alt:word:compat.table.row[0].c[1]": {
       "h": "4373c0a057ee",
@@ -621,8 +585,8 @@
       "t": "문서 하나에서 표의 검은 음영이 사라져 흰색 제목이 흰 바탕에 검은색으로 표시됐습니다."
     },
     "alt:word:compat.table.row[1].c[0]": {
-      "h": "e6fbbbc070d6",
-      "t": "12개 중 3개"
+      "h": "4b51f2c50447",
+      "t": "12개 중 2개"
     },
     "alt:word:compat.table.row[1].c[1]": {
       "h": "fa9eded4271d",
@@ -633,8 +597,8 @@
       "t": "대부분의 문서가 Word에서 다르게 보였습니다. 한 문서에서는 **각주가 1이 아니라 8부터 시작했습니다**."
     },
     "alt:word:compat.table.row[2].c[0]": {
-      "h": "1b2b26bb5426",
-      "t": "12개 중 9개"
+      "h": "00bc00b667ab",
+      "t": "12개 중 4개"
     },
     "alt:word:compat.table.row[2].c[1]": {
       "h": "4373c0a057ee",
@@ -645,8 +609,8 @@
       "t": "데스크톱 창에서 저장한 다른 파일 몇 개에서는 **숨겨진 댓글의 페이지 연결이 사라졌고** 그림 설명의 단어가 서로 붙었습니다."
     },
     "alt:word:compat.table.row[3].c[0]": {
-      "h": "884529cd532b",
-      "t": "12개 중 11개"
+      "h": "fe07d64b91d0",
+      "t": "12개 중 6개"
     },
     "alt:word:compat.table.row[3].c[1]": {
       "h": "614f4f4597ec",
@@ -665,12 +629,12 @@
       "t": "무료 Microsoft Word 대체 앱 비교"
     },
     "orig:word:win.alt": {
-      "h": "e34472ba8b5a",
-      "t": "커피에 관한 글에서 맞춤법과 문법을 검사하는 Microsoft Word for Mac"
+      "h": "8d5cb5cf909a",
+      "t": "다크 모드의 Microsoft Word에 커뮤니티 정원 메모와 봄철 작업, 팀, 마감일 표가 표시되어 있습니다."
     },
     "orig:word:slides[0].alt": {
-      "h": "e34472ba8b5a",
-      "t": "커피에 관한 글에서 맞춤법과 문법을 검사하는 Microsoft Word for Mac"
+      "h": "8d5cb5cf909a",
+      "t": "다크 모드의 Microsoft Word에 커뮤니티 정원 메모와 봄철 작업, 팀, 마감일 표가 표시되어 있습니다."
     },
     "orig:word:slides[1].alt": {
       "h": "8543bacd7bde",
@@ -917,12 +881,12 @@
       "t": "WordCraft, LibreOffice Writer, ONLYOFFICE, GenOffice Docs 모두 Linux 버전이 있습니다. 데스크톱 Word는 Windows와 Mac에서만 실행됩니다. 2026년 4월 기준 Rhode Island College의 Microsoft 365 데스크톱 요구 사항은 지원되는 Windows와 macOS 버전을 나열하며 Linux 버전은 없습니다. 웹용 Word는 브라우저에서 실행되는 별도 판이며, Linux에서 Wine으로 Windows 릴리스를 실행하는 것은 Microsoft의 Linux 버전이 아닌 별도 경로입니다."
     },
     "cmp:word:fb[0].love": {
-      "h": "ee97806779fa",
-      "t": "**공동 편집자의 변경 사항을 실시간으로 확인하기.** 한 사용자는 변경 사항이 적용되는 즉시 모두 표시되는 점이 마음에 든다고 합니다."
+      "h": "e19e4ba5bbb5",
+      "t": "공동 작성자의 편집 내용을 실시간으로 **확인하기**."
     },
     "cmp:word:fb[0].miss": {
-      "h": "b15526addb35",
-      "t": "**사진을 헤매지 않고 옮기기.** 한 사용자는 평생 거의 Word를 써 왔지만 여전히 사진 이동 규칙을 설명할 수 없다고 합니다."
+      "h": "423ef8091023",
+      "t": "페이지의 나머지 부분을 흐트러뜨리지 않고 **이미지 옮기기**."
     },
     "cmp:word:fb[0].q[0].text": {
       "h": "66d8140cc5bf",
@@ -941,12 +905,12 @@
       "t": "Hacker News, 2026"
     },
     "cmp:word:fb[1].love": {
-      "h": "eed55aa4110b",
-      "t": "한 사용자는 WordCraft가 **지금까지 한 번도 충돌하지 않았다**고 말하며 기능이 이미 90% 정도 갖춰졌다고 추정합니다."
+      "h": "7b1c93993776",
+      "t": "**폭넓은 편집 도구.** 안정성에 대한 평가는 엇갈립니다."
     },
     "cmp:word:fb[1].miss": {
-      "h": "5989982aa5b1",
-      "t": "한 Mac 사용자는 텍스트 한 줄을 제목으로 바꾸자 WordCraft가 **충돌했다**고 합니다."
+      "h": "8b0cd8d97277",
+      "t": "**더 안정적인 서식 지정.** Mac에서 텍스트를 제목으로 바꿀 때 충돌이 발생한 사례가 있습니다."
     },
     "cmp:word:fb[1].q[0].text": {
       "h": "3c068a6a74db",
@@ -973,12 +937,12 @@
       "t": "Hacker News, 2026"
     },
     "cmp:word:fb[2].love": {
-      "h": "6a9c66b66505",
-      "t": "두 사용자는 **긴 작업**에 LibreOffice Writer가 좋다고 합니다. 한 명은 소설을, 다른 한 명은 박사 논문 전체를 작성했습니다. 또 다른 사용자는 **Word 사용자와 파일을 주고받으며** 거의 문제를 겪지 않는다고 합니다."
+      "h": "05c9c7e0de5a",
+      "t": "소설부터 논문까지의 **긴 문서**. 일부 작성자는 Word 사용자와도 문제없이 파일을 주고받습니다."
     },
     "cmp:word:fb[2].miss": {
-      "h": "cba560d69a6e",
-      "t": "몇몇 사용자는 **Word와 파일을 주고받는 데** 어려움을 겪었습니다. 한 사용자는 Word 파일이 LibreOffice에서 여전히 다르게 보인다고 합니다. 소규모 가족 기업은 문서의 정렬이 어긋나 다시 Word로 돌아갔습니다. Mac App Store 버전은 $8.99입니다. LibreOffice 공식 사이트에서 내려받는 버전은 무료입니다."
+      "h": "2d05552bd8a8",
+      "t": "Writer와 Word 사이에서 문서를 옮길 때 **일관된 서식**."
     },
     "cmp:word:fb[2].q[0].text": {
       "h": "1a4af8dce540",
@@ -1017,8 +981,8 @@
       "t": "사용자들은 **Word 파일을 처리하는 방식**과 함께 글을 쓸 수 있는 점을 좋아합니다."
     },
     "cmp:word:fb[3].miss": {
-      "h": "70cd1c124d40",
-      "t": "한 사용자는 몇 년 전 **며칠치 작업물을 잃은 뒤** 사용을 중단했습니다."
+      "h": "53687e9ac815",
+      "t": "**작업 손실 방지.** 이전 리포트에는 며칠 치 편집 내용을 잃은 사례가 보고되었습니다."
     },
     "cmp:word:fb[3].q[0].text": {
       "h": "6f61e63a9cee",
@@ -1045,8 +1009,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:word:fb[4].miss": {
-      "h": "0525b877ef54",
-      "t": "한 사용자는 오래된 .doc 파일을 .docx로 변환할 때 **머리글과 바닥글이 밀리는 현상**을 경험했습니다."
+      "h": "7c103785747e",
+      "t": "구형 .doc 파일을 .docx로 변환할 때 **그대로 유지되는 머리글과 바닥글**."
     },
     "cmp:word:fb[4].q[0].text": {
       "h": "d578361c59a0",
@@ -1145,8 +1109,8 @@
       "t": "2,400쪽짜리 Word 문서를 편집하는 작업"
     },
     "cmp:word:add[0].summary": {
-      "h": "b8f59e0e0c40",
-      "t": "**LibreOffice Writer는 문서를 열고 마지막 줄을 편집하는 데 2.74초가 걸렸습니다. GenOffice Docs는 34.92초가 걸렸습니다.** GenOffice에서는 텍스트가 더 빨리 나타났지만 마지막 페이지까지 필요했습니다. 약 33초는 2,400페이지가 모두 불러와질 때까지 기다리는 데 사용됐습니다. 더 짧은 문서는 다르게 느껴질 수 있습니다.\n\nGenOffice의 세 번의 열기 시간은 32.26초에서 46.86초 사이로, 중간값의 42%에 해당하는 편차가 있었습니다. 편차 때문에 두 앱 중 어느 등급도 바뀌지 않으므로 세 차례 측정으로 중단했습니다. 두 앱 모두에서 각 실행의 불러오기 대기 시간을 빼더라도 GenOffice는 여전히 D등급(20.6점)입니다.\n\nGenOffice Docs는 D등급을, LibreOffice Writer는 A등급을 받았습니다. 예시 Word 테스트에서는 서로 다른 파일과 작업을 사용했으므로 등급을 테스트 간에 비교할 수 없습니다."
+      "h": "957836a483bd",
+      "t": "**LibreOffice Writer는 긴 문서를 열고 마지막 줄을 편집하기까지 GenOffice Docs보다 훨씬 짧은 시간이 걸렸습니다.** GenOffice에서는 텍스트가 더 빨리 나타났지만, 필요한 것은 마지막 페이지였고 GenOffice는 문서 전체를 먼저 불러옵니다. 짧은 문서에서는 체감이 다를 수 있습니다.\n\nGenOffice Docs는 D, LibreOffice Writer는 A 등급을 받았습니다. 그림이 포함된 Word 테스트에서는 서로 다른 파일과 작업을 사용했으므로 테스트 간 등급은 비교할 수 없습니다."
     },
     "cmp:word:add[0].method": {
       "h": "2dc4e3c5370b",
@@ -1155,6 +1119,38 @@
     "cmp:word:trial.gn[GenOffice Docs]": {
       "h": "dac4aeaccd5b",
       "t": "Mac에서 2,400페이지 문서를 열고 편집하고 저장하고 텍스트를 바꾸는 작업으로 GenOffice Docs와 LibreOffice Writer를 비교했습니다."
+    },
+    "orig:word:ch[0].fit": {
+      "h": "00d40f964434",
+      "t": "브라우저에서 무료로 실시간 편집을 하고 싶을 때; 오픈 소스는 아닙니다"
+    },
+    "alt:word:app:wordcraft.slides[3].alt": {
+      "h": "c8fdaeeaf7c5",
+      "t": "WordCraft에서 변경 내용 추적과 댓글을 표시한 사진 계약서"
+    },
+    "alt:word:app:wordcraft.slides[4].alt": {
+      "h": "a7870ccd7a51",
+      "t": "WordCraft에서 수식이 포함된 연구 논문"
+    },
+    "alt:word:app:wordcraft.slides[5].alt": {
+      "h": "564dd1dd5b34",
+      "t": "WordCraft에서 커다란 성운 사진이 포함된 뉴스레터"
+    },
+    "alt:word:app:wordcraft.slides[6].alt": {
+      "h": "51ff8b13ab39",
+      "t": "WordCraft에서 가상의 서비스 계약서에 문장을 입력하는 모습."
+    },
+    "alt:word:app:wordcraft.slides[6].clip.alt": {
+      "h": "51ff8b13ab39",
+      "t": "WordCraft에서 가상의 서비스 계약서에 문장을 입력하는 모습."
+    },
+    "alt:word:app:wordcraft.slides[7].alt": {
+      "h": "e50ab0e0b087",
+      "t": "WordCraft에서 가상의 계절 모델 문서의 용지 크기를 Letter에서 A4로 바꿨다가 다시 되돌리는 모습."
+    },
+    "alt:word:app:wordcraft.slides[7].clip.alt": {
+      "h": "e50ab0e0b087",
+      "t": "WordCraft에서 가상의 계절 모델 문서의 용지 크기를 Letter에서 A4로 바꿨다가 다시 되돌리는 모습."
     }
   }
 }

@@ -105,7 +105,7 @@ Excalidraw uses automatic Node 22 selection on macOS and Linux (arm64/x64).
   updates enable [--daily|--weekly] | updates status | updates disable | update --check
 All commands accept --json. For skills install --json, also pass --yes.
 Add finds the mod’s installed app. Use --repo <path> for a checkout or fork with a matching GitHub origin or upstream.
-A mod ref is a Store ID, a folder, owner/repo/path@ref, github:owner/repo/path or a github.com URL
+A mod ref is a mod ID, a folder, owner/repo/path@ref, github:owner/repo/path or a github.com URL
 (repo, /tree/<ref>/<path> or /blob/<ref>/<path>/mod.json).`;
 const flags = {
   agent: "s",
@@ -193,6 +193,8 @@ async function checkInstall(mods: Mod[]) {
     mods.some((m) => !bundledPatch(m.repo, m.manifest.id, hash(m.patch))),
   );
 }
+const cutoutNotice =
+  "Apple’s subject detection requires Agent-Native Desktop on macOS 14 or later. This standalone build uses PhotoCraft’s own cutout.";
 function announce(mod: Mod) {
   const { title, id, version, author, files, url } = summary(mod);
   const added = files.reduce((n, f) => n + f.added, 0),
@@ -264,6 +266,12 @@ export async function run(args: string[]): Promise<Record<string, unknown>> {
     count(1);
     check(command && command !== "launch", "Supply an app and a mod ID.");
     check(!repo || !dir, "Choose --repo <clone> or --dir <parent>, not both.");
+    if (
+      !v.json &&
+      command === "photocraft" &&
+      first === "photocraft-clean-cutout"
+    )
+      console.error(cutoutNotice);
     const cargoEnv = v.plan
       ? undefined
       : requireCargo(command, repo ? dirname(resolve(repo)) : dir);
@@ -293,6 +301,7 @@ export async function run(args: string[]): Promise<Record<string, unknown>> {
       !!v.yes,
       value("expect-patch"),
       !!file,
+      !!v.json,
     );
   }
   if (action === "skills") {
@@ -386,7 +395,7 @@ export async function run(args: string[]): Promise<Record<string, unknown>> {
       undefined,
       v.dev ? "dev" : undefined,
     );
-    reportFreshApp();
+    if (launched.state !== "source_ready") reportFreshApp();
     return { ...launched, root: app.root };
   }
   if (action === "open") {
@@ -545,7 +554,7 @@ export async function run(args: string[]): Promise<Record<string, unknown>> {
       const mod = add.listing;
       check(
         mod.app === app.id && mod.id.length <= 80,
-        "Choose a Store mod for " + app.id,
+        "Choose a mod for " + app.id,
       );
       const url = "agentnative-app://store/mod/" + mod.id;
       return {
@@ -624,6 +633,15 @@ export async function run(args: string[]): Promise<Record<string, unknown>> {
         ". Choose a matching install or pass --repo <path> with a matching GitHub origin or upstream.",
     );
     const mods = await add.load();
+    if (
+      !v.json &&
+      mods.some(
+        ({ manifest }) =>
+          manifest.app === "photocraft" &&
+          manifest.id === "photocraft-clean-cutout",
+      )
+    )
+      console.error(cutoutNotice);
     if (!v.plan) await checkInstall(mods);
     if (!v.plan && !v.json) for (const mod of mods) if (mod.url) announce(mod);
     const result = withSkill(["/an-mod-add", ...p, "--repo " + root], () =>
@@ -807,6 +825,7 @@ async function launchMod(
   yes = false,
   expectedPatch?: string,
   offline = false,
+  json = false,
 ) {
   const requested = name === "t3-code" ? "t3" : name;
   const row =
@@ -867,6 +886,12 @@ async function launchMod(
       ref +
       ".",
   );
+  const pdfSource =
+    listed?.id === "pdfcraft" && listed.repo === "storytold/pdfcraft" && !repo;
+  const buildNotice = pdfSource
+    ? "This command prepares PdfCraft source. To build it, allow several minutes and use Rust 1.95 or later with Cargo, Git with your name and email set, and the Xcode Command Line Tools on Mac. You can also get PdfCraft in Agent-Native Desktop."
+    : undefined;
+  if (buildNotice && !plan && !json) console.error(buildNotice);
   let mod: Mod;
   if (!row) {
     check(external, "Missing mod package");
@@ -936,7 +961,7 @@ async function launchMod(
       "Installed app differs from the pinned source. Use --dir <new parent>.",
     );
   const next = outdated
-    ? "The Store now lists a different version of " +
+    ? "Agent-Native now lists a different version of " +
       mod.manifest.title +
       ". Your installed version stays in place. " +
       (current.base === target.base
@@ -957,7 +982,9 @@ async function launchMod(
       appRevision: current?.base ?? target.base,
       mod: summary(mod),
       installed: !!receipt,
-      warning: cargoTools(id, repo ? dirname(resolve(repo)) : dir)?.warning,
+      warning:
+        buildNotice ??
+        cargoTools(id, repo ? dirname(resolve(repo)) : dir)?.warning,
       root: current?.root,
       custom,
       next,
@@ -1027,7 +1054,25 @@ async function launchMod(
     const next =
       "Changes prepared at " +
       location +
-      ". Follow the project's build instructions. Only run code from authors you trust.";
+      ". Only run code from authors you trust." +
+      (pdfSource && source
+        ? "\nBuild and open PdfCraft from the prepared folder with this command:\n" +
+          (process.platform === "win32"
+            ? "cargo run --release -p pdfcraft --manifest-path '" +
+              join(source, "Cargo.toml").replaceAll("'", "''") +
+              "'"
+            : "cd " +
+              shellQuote(source) +
+              " && cargo run --release -p pdfcraft") +
+          "\nThe default output is " +
+          join(
+            source,
+            "target",
+            "release",
+            process.platform === "win32" ? "pdfcraft.exe" : "pdfcraft",
+          ) +
+          "."
+        : " Follow the project's build instructions.");
     return {
       state: "source_ready",
       source,
@@ -1047,7 +1092,7 @@ async function launchMod(
     !custom,
     cargoEnv,
   );
-  reportLaunchInstalls();
+  if (launched.state !== "source_ready") reportLaunchInstalls();
   return {
     ...launched,
     root: app.root,

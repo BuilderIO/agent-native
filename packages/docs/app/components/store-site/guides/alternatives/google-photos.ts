@@ -1,13 +1,12 @@
-import { immichLandscapes } from "../clips";
 import type { AlternativesGuide } from "../types";
 import { works } from "../works";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const googlePhotosAlternatives: AlternativesGuide = {
   slug: "google-photos",
-  lead: "**Looking for a photo by face?** Immich supports that on your own server, but the Agent-Native edition leaves it out.",
+  lead: "**Who will keep your photos backed up?** Running your own library gives you control and makes you responsible for a second copy.",
   quickTake:
-    "**Google Photos** for automatic family backup without running a server. **Ente Photos** for encrypted hosted backup. **Immich** for a large library if you run the full server on your own hardware.",
+    "Choose **Google Photos** for automatic family backups.\nPick **Ente Photos** for encrypted hosted storage.\nFor face search on your own hardware, use the full **Immich** server. The Get edition omits it.",
   overview:
     "Ente hosts up to 10 GB for free. Immich’s full version needs someone to run the server and keep a second copy of the library.",
   original: {
@@ -222,12 +221,6 @@ export const googlePhotosAlternatives: AlternativesGuide = {
           alt: "Immich with landscape photos grouped by day, and albums, favorites and the archive in the sidebar",
         },
         {
-          src: "/store-preview/apps/immich-2.webp?v=4cdb1fadf4fc",
-          width: 2880,
-          height: 1800,
-          alt: "A Travel highlights album in Immich with lighthouse and desert photos grouped by day",
-        },
-        {
           src: "/store-preview/apps/immich-3.webp?v=ceb7399d2be9",
           width: 2880,
           height: 1800,
@@ -235,7 +228,6 @@ export const googlePhotosAlternatives: AlternativesGuide = {
         },
       ],
       review: {
-        clip: immichLandscapes,
         intro:
           "Immich gives you Google Photos’ comforts on a drive you control, but **you become the person who keeps the server running.**",
         good: [
@@ -303,7 +295,7 @@ export const googlePhotosAlternatives: AlternativesGuide = {
           },
           {
             q: "Does the Agent-Native version of Immich back up my phone?",
-            a: "**No, it runs on one computer and isn’t set up for phone connections.** We haven’t tried phone backup or shared albums in the Agent-Native version.",
+            a: "**No. Your phone can’t reach the version Get installs.** Use the full Immich server for phone backup. On an emulated Android 14 phone, new photos backed up even with the app closed.",
             sources: [
               [
                 "Network settings for the bundled server",
@@ -344,7 +336,7 @@ export const googlePhotosAlternatives: AlternativesGuide = {
           cells: [
             { status: "partial", text: "Via immich-go" },
             "Albums live in its database",
-            "immich-go is a separate community tool that reads the detail files beside your photos. **Back up the database with the photos**.",
+            "Use immich-go and **back up the database with the photos**. If a picture and its edit are stacked, check both copies. Our album download included both, but the full browser download included only the original.",
           ],
         },
         {
@@ -352,12 +344,12 @@ export const googlePhotosAlternatives: AlternativesGuide = {
           cells: [
             { status: "verified", text: "Desktop or website import" },
             "Desktop exports albums as folders",
-            "Each photo needs the detail file Google made for it beside it. **The web app can’t export albums.**",
+            "In Ente’s desktop app, choose **Separate albums**. All four sample albums came through from a ZIP or folder. Keep each photo beside its detail file. The website can’t export albums.",
           ],
         },
       ],
       caption:
-        "Outcomes follow each maker's import guidance. We did not run a full Takeout import in either app for this guide.",
+        "We used a simulated Takeout library, not an export from a Google account.",
     },
     body: "**Ente is the easier move**, since its desktop app or website imports a Takeout download itself. Immich needs a separate command-line tool, which suits people already comfortable running a server.",
     evidence: {

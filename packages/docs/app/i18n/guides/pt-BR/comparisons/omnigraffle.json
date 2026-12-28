@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:omnigraffle:lead": {
-      "h": "a3b2712ac606",
-      "t": "**O Graphviz Online pode reorganizar toda uma rede em um círculo.** A parte difícil é empurrar uma única caixa à mão."
+      "h": "8ed7f2bd2591",
+      "t": "**Você precisa posicionar cada forma com precisão ou apenas mostrar como as coisas se conectam?**"
     },
     "alt:omnigraffle:quickTake": {
-      "h": "ef6d79cdb331",
-      "t": "**OmniGraffle** para trabalho preciso em escala em dispositivos Apple. **Excalidraw** para esboçar juntos sem conta. **Graphviz Online** quando as conexões já vivem em texto."
+      "h": "12f94d1956e8",
+      "t": "Use o **OmniGraffle** para desenhos em escala em dispositivos Apple.\nExperimente o **Excalidraw** para rascunhar com convidados sem precisar de conta.\nEscolha o **Graphviz Online** para organizar conexões a partir de texto."
     },
     "alt:omnigraffle:overview": {
       "h": "a7bff0543d2a",
@@ -417,8 +417,12 @@
       "t": "Aceita apenas texto DOT"
     },
     "alt:omnigraffle:compat.table.row[1].c[2]": {
-      "h": "426e49e6dc8e",
-      "t": "Não é possível arrastar caixas no Graphviz Online, então edite o texto DOT ou troque o layout. O OmniGraffle lista importação parcial de DOT, **mas o arquivo que testamos não abriu**."
+      "h": "e2b3aa70d4fd",
+      "t": "Não é possível arrastar caixas no Graphviz Online, então edite o texto DOT ou troque o layout. O OmniGraffle 7.26.1 importou nosso arquivo DOT com seus rótulos, embora leia apenas parte da linguagem."
+    },
+    "orig:omnigraffle:win.alt": {
+      "h": "49189b596706",
+      "t": "Fluxograma no OmniGraffle de um pedido da verificação do estoque ao envio"
     },
     "orig:omnigraffle:plans": {
       "h": "ba3c0e34b721",
@@ -427,10 +431,6 @@
     "orig:omnigraffle:guideLink": {
       "h": "094f20970b23",
       "t": "Veja alternativas ao OmniGraffle"
-    },
-    "orig:omnigraffle:win.alt": {
-      "h": "1c7a8f8c8453",
-      "t": "Imagem do OmniGraffle feita pela própria empresa, com um grande diagrama de processos codificado por cores"
     },
     "orig:omnigraffle:slides[0].alt": {
       "h": "0e1eff41ca3c",
@@ -589,8 +589,8 @@
       "t": "**Agilidade e tranquilidade.** As pessoas abrem o aplicativo, esboçam a ideia e compartilham sem pedir que ninguém crie uma conta."
     },
     "cmp:omnigraffle:fb[1].miss": {
-      "h": "b56f54c7131a",
-      "t": "**Uma pessoa quer um visual mais refinado para os clientes.** Outras querem uma forma mais fácil de organizar os desenhos, texto em negrito e setas que funcionem melhor."
+      "h": "a60beda212ca",
+      "t": "**Mais acabamento para trabalhos de clientes** e formas mais fáceis de organizar desenhos, estilizar texto e traçar setas."
     },
     "cmp:omnigraffle:fb[1].q[0].text": {
       "h": "17507e468d6e",
@@ -629,8 +629,8 @@
       "t": "**Respostas rápidas.** Cole uma lista e veja o diagrama, sem pensar em onde cada coisa deve ficar."
     },
     "cmp:omnigraffle:fb[2].miss": {
-      "h": "94e607c9d770",
-      "t": "**Uma forma mais simples de editar.** Uma pessoa queria arrastar os elementos para o lugar certo. Em 2022, uma pessoa relatou que um diagrama grande não funcionou no editor web."
+      "h": "96e1d52e3cdc",
+      "t": "**Arrastar itens para o lugar** e melhor suporte a diagramas grandes no editor web."
     },
     "cmp:omnigraffle:fb[2].q[0].text": {
       "h": "c3f1a2e4d8e7",
@@ -749,8 +749,8 @@
       "t": "Tempos medianos para quatro tarefas, três rodadas cada uma no Graphviz Online e no Mermaid Live Editor · Linux · 27 de dezembro de 2026"
     },
     "cmp:omnigraffle:add[0].summary": {
-      "h": "8580074bf5a5",
-      "t": "**O Mermaid Live Editor redesenhou um fluxograma grande quase imediatamente** após uma mudança de rótulo ou uma colagem que substituiu o diagrama inteiro. O Graphviz Online levou vários segundos para mostrar qualquer uma das mudanças.\n\nO Mermaid também abriu o gráfico mais rápido. Ambos salvaram um PNG em cerca de um terço de segundo."
+      "h": "aa1d0188f272",
+      "t": "**O Mermaid Live Editor redesenhou um fluxograma grande muito antes do Graphviz Online**, depois de uma mudança de rótulo ou de uma colagem que substituiu o diagrama inteiro. O Mermaid também abriu o gráfico mais rápido. Ambos salvaram um PNG quase na mesma velocidade."
     },
     "cmp:omnigraffle:add[0].method": {
       "h": "12ef4df101c5",
@@ -777,16 +777,16 @@
       "t": "OmniGraffle e Excalidraw em um Mac"
     },
     "cmp:omnigraffle:add[1].summary": {
-      "h": "78cabac6fa33",
-      "t": "**O Excalidraw abriu um desenho complexo em menos de um segundo. O OmniGraffle levou quase dez segundos só para mostrar sua janela.** No mesmo Mac, duplicar um grande grupo de formas e excluí-lo levou mais de dez segundos em cada caso no OmniGraffle e menos de um segundo no Excalidraw."
+      "h": "0419060dc328",
+      "t": "**O Excalidraw abriu um desenho complexo bem antes do OmniGraffle.** No mesmo Mac, ele também duplicou e excluiu um grande grupo de formas bem antes."
     },
     "cmp:omnigraffle:add[1].method": {
       "h": "1a68b0283caa",
       "t": "27 de dezembro de 2026 · Executamos o OmniGraffle 7.26.1 e o Excalidraw no Chrome 159 em um único Mac com macOS 26.6.2. Carregamos o Excalidraw antes de ficar offline. Fizemos os mesmos desenhos no formato próprio de cada app. Ambos os apps já estavam em execução. A abertura terminou quando a janela do OmniGraffle apareceu, porque não conseguimos gravar sua tela. No Excalidraw, esperamos o desenho aparecer. Isso dá uma vantagem inicial ao OmniGraffle. Repetimos a abertura depois que um teste anterior incluiu a inicialização do OmniGraffle.\n\nSelecionamos todas as 10,000 formas antes de iniciar o cronômetro. Cronometramos desde o pressionamento da tecla até haver 20,000 formas ou a tela estar vazia. Verificamos o status da seleção no OmniGraffle e a tela no Excalidraw. As ferramentas de cronometragem já estavam em execução, então os cronômetros excluem a inicialização dos scripts e as esperas. Substituímos Mover por Excluir antes da primeira rodada porque mover a seleção com um único pressionamento de tecla estourou o tempo limite na prática no OmniGraffle. Abandonamos a exportação em PNG porque os apps começaram a gravar em estágios diferentes da caixa de diálogo de salvamento. Alternamos qual app começava primeiro e mantivemos as três rodadas. Os tempos de Excluir do Excalidraw variaram de 144 a 191 ms, uma variação de 32.4% da mediana. A diferença de 47 ms ficou dentro da nossa margem de 100 ms."
     },
     "cmp:omnigraffle:trial.summary": {
-      "h": "418a4a11044a",
-      "t": "**O Excalidraw foi o mais rápido no conjunto das nossas três tarefas de fluxograma.** O Graphviz Online abriu o grafo mais cedo, mas levou mais de quatro vezes o tempo dos outros dois para mudar um rótulo ou trocar o grafo. O OmniGraffle foi o mais lento para abri-lo."
+      "h": "3c7e65e4541c",
+      "t": "**O Excalidraw foi o mais rápido no geral nas nossas três tarefas de fluxograma.** O Graphviz Online abriu o grafo no menor tempo, mas foi bem mais lento que os outros dois para mudar um rótulo ou trocar o grafo. O OmniGraffle foi o mais lento para abri-lo."
     },
     "cmp:omnigraffle:trial.scope": {
       "h": "cd6454198007",
@@ -797,8 +797,8 @@
       "t": "Em 28 de dezembro de 2026, executamos o OmniGraffle 7.26.1, o Excalidraw em excalidraw.com e o Graphviz Online em um Mac mini com chip M1, 16 GB de memória e macOS 26.6.2, com os dois sites no Chrome 159. Os três usaram uma grade de 300 nós e 450 conexões. Abrimos a grade, mudamos o rótulo de um nó e a substituímos por um segundo grafo de 300 nós. Cada tempo ia até a última mudança na tela, lida por um mesmo gravador de tela. Em três rodadas, alternamos qual app começava e usamos o tempo do meio em cada tarefa. O Graphviz Online não tem arquivo para abrir, então abrimos um endereço web que carrega o grafo. Para mudar o rótulo, digitamos um novo no OmniGraffle e no Excalidraw com o nó já selecionado, e mudamos uma palavra do texto no Graphviz Online. A digitação faz parte de cada tempo. As linhas do Excalidraw não estavam presas às caixas. O OmniGraffle rodou em um teste gratuito já ativo, e os sites estavam em cache depois de uma vez de treino."
     },
     "orig:omnigraffle:perf.summary": {
-      "h": "418a4a11044a",
-      "t": "**O Excalidraw foi o mais rápido no conjunto das nossas três tarefas de fluxograma.** O Graphviz Online abriu o grafo mais cedo, mas levou mais de quatro vezes o tempo dos outros dois para mudar um rótulo ou trocar o grafo. O OmniGraffle foi o mais lento para abri-lo."
+      "h": "3c7e65e4541c",
+      "t": "**O Excalidraw foi o mais rápido no geral nas nossas três tarefas de fluxograma.** O Graphviz Online abriu o grafo no menor tempo, mas foi bem mais lento que os outros dois para mudar um rótulo ou trocar o grafo. O OmniGraffle foi o mais lento para abri-lo."
     },
     "orig:omnigraffle:perf.scope": {
       "h": "cd6454198007",

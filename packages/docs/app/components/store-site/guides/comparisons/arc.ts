@@ -56,7 +56,7 @@ export const arc: GuideData = {
         id: "peek-at-a-link-without-leaving-the-page",
         name: "Peek at a link without leaving the page",
         values: ["verified", "verified", "partial"],
-        note: "Zen: It’s called Glance. In Brave, we saw no preview when hovering, in the right-click menu or with Shift-click, but Brave can open a link beside the page in split view. We didn’t test Option-click or middle-click.",
+        note: "Zen calls its link preview Glance. In Brave, you can open a link beside the current page in split view.",
         sources: [
           "https://resources.arc.net/hc/en-us/articles/44413577819159-Arc-Sunset-Frequently-Asked-Questions",
           "https://docs.zen-browser.app/user-manual/glance",
@@ -77,15 +77,10 @@ export const arc: GuideData = {
       {
         id: "old-tabs-cleared-away",
         name: "Old tabs cleared away",
-        values: ["verified", "mod", "missing"],
-        note: "Zen: Archive idle tabs. We searched Brave’s settings for “archive”, “close” and “inactive” and found no option that closes or archives old tabs by itself. Memory Saver frees a tab’s memory but keeps the tab.",
+        values: ["verified", "missing", "missing"],
+        note: "Zen keeps old tabs open until you close them. We searched Brave’s settings for “archive”, “close” and “inactive” and found no option that closes or archives old tabs by itself. Memory Saver frees a tab’s memory but keeps the tab.",
         tested: [2],
-        sources: [
-          "https://news.ycombinator.com/item?id=38147071",
-          "https://www.agent-native.com/apps/mods/zen-tab-cleanup/",
-          "",
-        ],
-        mod: "Archive idle tabs",
+        sources: ["https://news.ycombinator.com/item?id=38147071", "", ""],
       },
       {
         id: "pinned-tabs-that-stay-put",
@@ -136,7 +131,7 @@ export const arc: GuideData = {
         id: "netflix-and-other-protected-video",
         name: "Protected video (DRM test)",
         values: ["unknown", "verified", "verified"],
-        note: "A protected test video played in Zen 1.28b and in Brave 1.101.68 on a Mac. Brave needed Widevine turned on first. We didn’t try Netflix itself. Zen said protected video didn’t work in 1.27.1b. Arc couldn’t be tested: a new install of Arc 1.178.2 on a Mac showed only a closing message, with no way to sign in.",
+        note: "Zen and Brave played protected video samples. In Brave, turn on Widevine first. Arc no longer lets you sign in.",
         reasons: ["Arc has shut down"],
         shown: [0],
         tested: [1, 2],
@@ -177,7 +172,7 @@ export const arc: GuideData = {
     {
       name: "Arc",
       love: "**The way it thought about tabs.**",
-      miss: "**One person dislikes tabs disappearing during long projects.**",
+      miss: "**Tabs that stay open** throughout a long project.",
       quotes: [
         {
           text: "It was a revelation when I first discovered it",
@@ -202,7 +197,7 @@ export const arc: GuideData = {
     {
       name: "Zen",
       love: "**It feels like Arc.**",
-      miss: "**Speed, and sites that look right.** Zen runs on Firefox’s engine, which some sites handle less well.",
+      miss: "**Lower memory use.** Reports on speed vary, even on powerful computers.",
       quotes: [
         {
           text: "a near drop-in replacement for Arc, albeit built on Firefox",
@@ -307,7 +302,7 @@ export const arc: GuideData = {
     ],
   ],
   takeaway:
-    "**Choose Zen first** if spaces, pinned tabs and link previews were the reason you used Arc.\n\n**Choose Brave** if you depend on a Chrome extension or want the same browser on your phone.\n\n**Choose Dia** if you want to bring passwords and extensions over from Arc and prefer to stay with the same company.",
+    "**Choose Zen first** if spaces, pinned tabs and link previews were the reason you used Arc.\n\n**Choose Brave** if you depend on a Chrome extension or want the same browser on your phone.\n\n**Consider Dia** if passwords and extensions matter most. The Browser Company says Dia imports both from Arc. We didn’t test or time that transfer.",
   method:
-    "Last updated December 2026. The feature table covers Arc, Zen and Brave. Its answers come from the makers’ websites, documentation, release notes and public code, and from published reports about Arc. We tested Brave 1.101.68 ourselves on December 23, 2026 for old tabs, link previews and opening links in a chosen space. We tried Zen’s Glance in Zen 1.27.1b ourselves on December 23, 2026: Shift-click opened our test link over the page. In Zen 1.28b on a Mac, we used a script to create a space and a rule matching part of a web address. We checked where links opened, without setting up the rule through Settings. We couldn’t confirm what happens when you click a nonmatching link inside a page. On December 27 we also played public Widevine test videos on a Mac in Zen 1.28b, a later release than the 1.27.1b build we reviewed, and in Brave 1.101.68. Everything about Arc’s closing comes from its maker’s site, read on the day it closed. We couldn’t use Arc or try importing into Zen, because Arc had already closed. We left bookmarks and syncing between computers out of the feature table, because we couldn’t check them in Arc. What Zen imports comes from its release notes and source code. The list reflects what some Arc users want, like bringing Arc spaces over, so these grades differ from the ones on our Chrome page. The video check covers Mac only. Brave’s no for Arc spaces comes from the Mac import code in version 1.101.67. We also opened the import windows in Zen 1.28b and Brave 1.101.68. Two rows give Arc no points. We couldn’t verify Netflix playback, and importing spaces from Arc only applies to browsers you switch to.",
+    "Last updated December 2026. The feature table covers Arc, Zen and Brave. Its answers come from the makers’ websites, documentation, release notes and public code, and from published reports about Arc. We tested Brave 1.101.68 ourselves on December 23, 2026 for old tabs, link previews and opening links in a chosen space. We tried Zen’s Glance in Zen 1.27.1b ourselves on December 23, 2026: Shift-click opened our test link over the page. In Zen 1.28b on a Mac, we used a script to create a space and a rule matching part of a web address. We checked where links opened, without setting up the rule through Settings. We couldn’t confirm what happens when you click a nonmatching link inside a page. On December 27 we also played public Widevine test videos on a Mac in Zen 1.28b, a later release than the 1.27.1b build we reviewed, and in Brave 1.101.68. Everything about Arc’s closing comes from its maker’s site, read on the day it closed. Arc had already closed, so we couldn’t try moving real Arc spaces into Zen. The compatibility grade measures whether edited bookmark titles and folders survived export and import across 20 project links. We left bookmarks and syncing between computers out of the feature table, because we couldn’t check them in Arc. What Zen imports comes from its release notes and source code. The list reflects what some Arc users want, like bringing Arc spaces over, so these grades differ from the ones on our Chrome page. The video check covers Mac only. Brave’s no for Arc spaces comes from the Mac import code in version 1.101.67. We also opened the import windows in Zen 1.28b and Brave 1.101.68. Two rows give Arc no points. We couldn’t verify protected video playback in Arc, and importing spaces from Arc only applies to browsers you switch to.",
 };

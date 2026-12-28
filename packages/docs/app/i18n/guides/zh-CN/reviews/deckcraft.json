@@ -5,8 +5,8 @@
       "t": "DeckCraft 评测：2027 年能替代 PowerPoint 吗？"
     },
     "rev:deckcraft:edition": {
-      "h": "f3b0e4b2d611",
-      "t": "Mac 版 DeckCraft 0.20.0，于 2026 年 12 月测试。点击 Get 会安装网页版。"
+      "h": "f0fd76c5043c",
+      "t": "于 2026 年 12 月测试。文件与速度评级针对点击 Get 安装的网页版。"
     },
     "rev:deckcraft:choice": {
       "h": "2dec089f6d2f",
@@ -53,8 +53,8 @@
       "t": "DeckCraft 是一款免费的开源编辑器，适合自己编写演讲稿件。它的标签页、缩略图和演讲者备注都在 PowerPoint 用户熟悉的位置。演讲中的视频和复杂动画需要提前排练，而且网页版无法使用电脑上安装的字体。"
     },
     "rev:deckcraft:v.intro": {
-      "h": "bdf94d63dfdf",
-      "t": "将大纲粘贴到网页版 **DeckCraft** 中，可能会去掉链接和粗体文本，或替换你选中的标题。"
+      "h": "daf140be2341",
+      "t": "**DeckCraft** 将幻灯片和演讲者备注放在了 PowerPoint 用户熟悉的位置。演讲前请先排练，尤其是当演示文稿使用了自定义字体或动画时。"
     },
     "rev:deckcraft:v.good[0]": {
       "h": "5574ede02ceb",
@@ -273,8 +273,8 @@
       "t": "现有演示文稿中，我能复用多少内容？"
     },
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.body": {
-      "h": "4bd67c7ff986",
-      "t": "**在网页版 DeckCraft 0.21.0 中请使用 Command-V。** 它粘贴的是纯文本，不保留粗体、斜体、链接或项目符号。它会替换选中的标题，Undo 可以恢复。在空文本框中，它会把文字放进一个新的文本框。在我们的浏览器测试中，功能区的 Paste 按钮和右键 Paste 都没有任何反应。\n\n**在 Mac 版 DeckCraft 0.21.0 中，使用 Command-V 或右键 Paste 可保留粗体和斜体。** 两者都会把链接和项目符号转为普通文本。右键粘贴后，关闭再重新打开演示文稿，粗体和斜体依然保留。Home 标签页中的 Paste 按钮会清除全部格式。撤销可还原该粘贴。"
+      "h": "d11bca60baa6",
+      "t": "**网页版粘贴的是纯文本。** Command-V 会去掉粗体、链接和项目符号。\n\n**Mac 应用使用 Command-V 或右键 Paste 可保留粗体和斜体**，但链接和项目符号会变成普通文本。"
     },
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.img[0].alt": {
       "h": "12cb577f2986",
@@ -349,12 +349,12 @@
       "t": "DeckCraft 对 .ppt 文件的支持限制"
     },
     "rev:deckcraft:rep:fb[0].love": {
-      "h": "9d4c81f6f0d3",
-      "t": "一位用户喜欢 DeckCraft 在性能较弱的笔记本电脑上的运行表现。另一位用户则很欣赏它支持脚本编写。"
+      "h": "0808b9fef99b",
+      "t": "**在配置普通的笔记本电脑上也能运行**，并支持通过脚本进行编辑。"
     },
     "rev:deckcraft:rep:fb[0].miss": {
-      "h": "8080524bff9a",
-      "t": "一位演示者报告观众能看到其演讲者备注。该 GitHub issue 未计入上文计数。"
+      "h": "39e3d95a6bdc",
+      "t": "**私密的演讲者备注。** 一条 GitHub 报告描述了备注出现在共享屏幕上的情况。该报告未计入上述统计。"
     },
     "rev:deckcraft:rep:fb[0].q[0].text": {
       "h": "dd504ca20d23",
@@ -501,8 +501,8 @@
       "t": "DeckCraft 内置的 Northern Lights 演示文稿显示在 Slide Sorter 中。Flag overflow 列出了第 1 张幻灯片上 1 个过高的文本框。点击它会打开该幻灯片并选中副标题，其中第 2 行位于文本框下方。随后又回到幻灯片列表视图。"
     },
     "rev:deckcraft:perf": {
-      "h": "e1a4f2ab86b2",
-      "t": "**最早把 465 页演示文稿做成 PDF 的是 PowerPoint。** PowerPoint 用了几秒，Open Slide 约九秒，DeckCraft 网页版将近四分钟。DeckCraft 保存 PowerPoint 文件比 PowerPoint 稍早，而 PowerPoint 最先打开演示文稿。"
+      "h": "0b40a68f8af0",
+      "t": "**PowerPoint 将超长演示文稿导出为 PDF 的速度最快，领先于 Open Slide，DeckCraft 网页版则远远落后。** DeckCraft 保存 PowerPoint 文件比 PowerPoint 略快，但 PowerPoint 先打开了演示文稿。DeckCraft 的 PDF 导出此后已变得更快。"
     },
     "rev:deckcraft:story:fonts-in-deckcraft.clip.alt": {
       "h": "16a9dbd84616",
@@ -515,10 +515,6 @@
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.clip.alt": {
       "h": "0424a72cc18a",
       "t": "DeckCraft 网页版编辑器里第 1 张幻灯片选中了 Northern Lights 标题，Command-V 会以匹配样式粘贴纯文本 Aurora Season Guide，然后撤销恢复 Northern Lights"
-    },
-    "rev:deckcraft:quickTake": {
-      "h": "d068a7bc4e87",
-      "t": "请在演示电脑上预演。**DeckCraft** 的网页版无法使用你已安装的字体。"
     }
   }
 }

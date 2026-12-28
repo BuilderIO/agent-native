@@ -41,8 +41,8 @@
       "t": "**QCAD Community funktioniert am besten für eine eigenständige Zeichnung.** Du kannst Kanten trimmen, einen Ring schraffieren und Kopien um ein Zentrum drehen.\n\nDu brauchst Professional, um andere Zeichnungen zu verknüpfen, benannte Bemaßungsstile zu speichern oder Ansichtsfenster zu einem Blatt hinzuzufügen.\n\nViele der fehlenden Zeilen sind AutoCADs Werkzeuge für 3D-Arbeit, verknüpfte Tabellen und Projekte mit vielen Blättern."
     },
     "rev:qcad:takeaway": {
-      "h": "6ae9b304e50f",
-      "t": "**Verwende QCAD Community für eigenständige DXF-Zeichnungen und einblättrige PDFs.** Du kannst Koordinaten eingeben, Details wiederholen und den Maßstab selbst festlegen.\n\nDie DWG-Unterstützung und Links zu anderen Zeichnungen fallen weg, wenn die Professional-Testphase endet.\n\nDie Features-Bewertung spiegelt den Vergleich mit AutoCAD wider, einschließlich 3D-Modellierung und Blattsets. Für einen einfachen 2D-Plan kannst du darauf verzichten.\n\n**Behalte AutoCAD für Aufgaben, die als DWG zurückkommen müssen.** Unsere gespeicherten DXFs verloren die Links zwischen Symbolen und ihren Werten, und Blätter verloren ihre Planbilder."
+      "h": "81e4598678be",
+      "t": "**Verwende QCAD Community für eigenständige DXF-Zeichnungen und einblättrige PDFs.** Du kannst Koordinaten eingeben, Details wiederholen und den Maßstab selbst festlegen.\n\nDie DWG-Unterstützung und Links zu anderen Zeichnungen fallen weg, wenn die Professional-Testphase endet. Wenn du ab und zu DWG brauchst, kostet QCAD Professional einmalig $48.\n\nDie Features-Bewertung spiegelt den Vergleich mit AutoCAD wider, einschließlich 3D-Modellierung und Blattsets. Für einen einfachen 2D-Plan kannst du darauf verzichten.\n\n**Behalte AutoCAD für Aufgaben, die als DWG zurückkommen müssen.** Unsere gespeicherten DXFs verloren die Links zwischen Symbolen und ihren Werten, und Blätter verloren ihre Planbilder."
     },
     "rev:qcad:feedback": {
       "h": "0a4451d54522",
@@ -93,8 +93,8 @@
       "t": "Garden-House-Grundriss, geöffnet in QCAD Community, mit in der Layer-Liste ausgewähltem Verglasungs-Layer"
     },
     "rev:qcad:perf": {
-      "h": "6cc5cd87fc01",
-      "t": "**LibreCAD verschob eine große Zeichnung am schnellsten, während CADCraft sie schneller öffnete und schneller ein PDF daraus machte.** Das Verschieben dauerte in AutoCAD etwa zehn Sekunden und in QCAD Community etwa siebeneinhalb. QCAD brauchte auch zum Öffnen und für das PDF am längsten."
+      "h": "a1a14ee23898",
+      "t": "**LibreCAD hat eine große Zeichnung am schnellsten verschoben, während CADCraft sie schneller geöffnet und schneller ein PDF daraus erstellt hat.** QCAD Community brauchte am längsten zum Öffnen und für das PDF."
     },
     "rev:qcad:method[0][0]": {
       "h": "4ad508650dcd",
@@ -149,8 +149,8 @@
       "t": "AutoCAD ist die Referenz für das eigene Format, daher steht bei der Kompatibilität „Natives Format“. In die Gesamtnote fließt sie nicht ein."
     },
     "rev:qcad:method[13][0]": {
-      "h": "5125f6350de4",
-      "t": "Die Bewertung für Funktionen vergleicht QCAD Community mit den professionellen Werkzeugen von AutoCAD und gewichtet jede Zeile gleich. Fünf Funktionen erfordern QCAD Professional und erhalten für Community keine Punkte: DWG-Dateien, Kopien entlang eines Pfads, Bemaßungsstile, Ansichtsfenster für Blätter und verknüpfte Zeichnungen."
+      "h": "f1a33adebf9a",
+      "t": "Die Bewertung für Funktionen gewichtet jede Zeile gleich. QCAD Community erhält keine Punkte für DWG-Dateien, Kopien entlang eines Pfads, Ansichtsfenster für Blätter oder verknüpfte Zeichnungen. Für zeichnungsweite Bemaßungseinstellungen erhält es halbe Punkte."
     },
     "rev:qcad:compat.heading": {
       "h": "badbf9f61a15",
@@ -345,12 +345,12 @@
       "t": "QCAD-Projektseite"
     },
     "rev:qcad:rep:fb[0].love": {
-      "h": "3813888f4ad1",
-      "t": "Ein AutoCAD-Nutzer schätzt besonders das **Zeichnen über die Tastatur**."
+      "h": "8916baefecee",
+      "t": "**Zeichnen über die Tastatur.**"
     },
     "rev:qcad:rep:fb[0].miss": {
-      "h": "31cdc1e6854b",
-      "t": "Ein anderer fühlte sich nach zwei Tagen Tutorials überfordert."
+      "h": "8de5aafedb3f",
+      "t": "**Ein leichterer Einstieg** für Anfänger, die die Werkzeuge kennenlernen."
     },
     "rev:qcad:rep:fb[0].q[0].text": {
       "h": "1335e5a7dfb7",
@@ -369,12 +369,12 @@
       "t": "Hacker News, 2025"
     },
     "rev:qcad:rep:fb[1].love": {
-      "h": "772b1e89842b",
-      "t": "Ein QCAD-Nutzer schätzt, **wie viel sich durch Eingaben erledigen lässt**. Ein anderer fand die Bedienung unkompliziert. Keiner nannte die Edition."
+      "h": "8765b09ee286",
+      "t": "**Direktes Zeichnen per Tastatur.** In den Berichten wird nicht angegeben, welche Edition gemeint ist."
     },
     "rev:qcad:rep:fb[1].miss": {
-      "h": "9bfedababb00",
-      "t": "Demselben Nutzer, dem der Preis gefiel, fehlte **3D-Modellierung**. Ein Architekt, der von einer anderen CAD-Software kam, fand **den Arbeitsablauf ungewohnt**."
+      "h": "936b349184a1",
+      "t": "**3D-Modellierung** und ein vertrauterer Arbeitsablauf für Umsteiger von anderen CAD-Tools."
     },
     "rev:qcad:rep:fb[1].q[0].text": {
       "h": "eb76f137959c",
@@ -453,8 +453,8 @@
       "t": "Blenden Sie Ebenen aus, um die Ansicht zu vereinfachen, oder sperren Sie sie, damit sie nicht versehentlich geändert werden. QCAD bietet außerdem eine Option, nur die aktive Ebene anzuzeigen."
     },
     "rev:qcad:note:dimension-styles": {
-      "h": "a237614173bf",
-      "t": "Laut QCAD sind benannte Bemaßungsstile eine Funktion von Professional."
+      "h": "e9f94d2cc483",
+      "t": "Das Ändern der Texthöhe hat unsere Bemaßung aktualisiert. Zum Speichern benannter Stile ist QCAD Professional erforderlich."
     },
     "rev:qcad:note:geometric-constraints": {
       "h": "df6092960e9d",
@@ -493,8 +493,8 @@
       "t": "Ein Bürogrundriss in AutoCAD für Mac mit Schreibtischreihen, ausgewählten grünen Stühlen und einer Palette mit wiederholten Formen"
     },
     "orig:autocad:perf.summary": {
-      "h": "6cc5cd87fc01",
-      "t": "**LibreCAD verschob eine große Zeichnung am schnellsten, während CADCraft sie schneller öffnete und schneller ein PDF daraus machte.** Das Verschieben dauerte in AutoCAD etwa zehn Sekunden und in QCAD Community etwa siebeneinhalb. QCAD brauchte auch zum Öffnen und für das PDF am längsten."
+      "h": "a1a14ee23898",
+      "t": "**LibreCAD hat eine große Zeichnung am schnellsten verschoben, während CADCraft sie schneller geöffnet und schneller ein PDF daraus erstellt hat.** QCAD Community brauchte am längsten zum Öffnen und für das PDF."
     },
     "orig:autocad:perf.scope": {
       "h": "b7be81ae8909",
@@ -555,10 +555,6 @@
     "rev:qcad:method[15][0]": {
       "h": "87882379c172",
       "t": "Die Personen, die zu QCAD zitiert wurden, haben nicht angegeben, welche Edition sie verwendet haben. Zuletzt aktualisiert im Dezember 2026."
-    },
-    "rev:qcad:quickTake": {
-      "h": "28bd5e6627ee",
-      "t": "Wähle **QCAD Community** für eine Zeichnung, die du auf einem Blatt in präzisem Maßstab drucken musst."
     }
   }
 }

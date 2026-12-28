@@ -1,4 +1,3 @@
-import { calendarWeekPlanning } from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -12,7 +11,7 @@ export const googleCalendarAlternatives: AlternativesGuide = {
     "The Agent-Native Calendar picture is shown with our optional Focus Blocks mod, not a built-in feature.",
   lead: "**Thunderbird can edit your Google events.** Your public booking page and payments stay outside the app.",
   quickTake:
-    "**Google Calendar** fits if clients book you or you charge for time. **Thunderbird** shows the same events free on desktop. **Agent-Native Calendar** handles guest picks; payment collection is unconfirmed.",
+    "**Keep Google Calendar** for paid bookings on an eligible plan.\n**Thunderbird** lets you edit Google events on your desktop.\n**Agent-Native Calendar** shows free times across calendars.",
   overview:
     "Thunderbird is a free desktop calendar that can show your Google events, with no new account. Agent-Native Calendar works with the same calendars and can be changed with mods.\n\nIt’s an alpha, so try it with a Google account that has nothing important in it. There’s less reason to leave Google Calendar if clients book you, you charge for appointments or you plan mostly from your phone.",
   original: {
@@ -163,16 +162,17 @@ export const googleCalendarAlternatives: AlternativesGuide = {
         },
       ],
       review: {
-        clip: calendarWeekPlanning,
         intro:
           "We make Agent-Native Calendar, and this covers its **newer web app, separate from the open-source version**.",
         good: [
           "**Keep your Google Calendar.** Changes you make sync with it.",
           "**Your family doesn’t have to change anything.** Sharing is set in Google Calendar, so a shared calendar stays shared.",
-          "**Guests can pick a time.** They choose from your bookable hours in Agent-Native Calendar.",
+          "**See when you’re free.** The booking page left out a time that was already taken.",
         ],
         bad: [
-          "**Payment collection and custom questions aren’t confirmed.** We couldn’t confirm whether Agent-Native Calendar lets you collect payments or ask guests your own questions.",
+          "**Check the booking link before you share it.** On the hosted site, a guest submitted the form and got no confirmation or error. No event appeared.",
+          "**No payments, task list or phone app.** Keep Google Calendar for those.",
+          "**Repeating events don’t import from files.** It rejected all four we tried.",
         ],
         questions: [
           {

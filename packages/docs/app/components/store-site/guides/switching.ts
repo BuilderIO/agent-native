@@ -16,6 +16,8 @@ type Setup = {
   checked: { app?: string; note: Inline[] }[];
   /** Apps whose own review already has a fuller table of results. */
   guideOnly?: string[];
+  /** The grade counts saved files, so it can’t answer this question. */
+  unlettered?: boolean;
 };
 
 type Status = Extract<FileCell, object>["status"];
@@ -40,6 +42,7 @@ const templates = (app: string): FileCell | undefined => {
 const setups: Partial<Record<string, Setup>> = {
   "claude-code": {
     from: "Claude Code",
+    unlettered: true,
     lead: "**OpenCode doesn’t pick up Claude Code’s MCP servers.** Project instructions and a Claude plan can carry over, with limits.",
     rows: [
       {
@@ -292,6 +295,7 @@ export function switchingFor(
           cells: covered.map(({ id }) => results[id] ?? untested),
         })),
     } satisfies FileResults,
+    unlettered: setup.unlettered,
     /** The page’s other apps, as they were. */
     rest: old && rest.length ? { columns: old.columns, rows: rest } : undefined,
     notes: [

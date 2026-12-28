@@ -33,6 +33,7 @@ import {
   importResourcePackSchema,
   default as importResourcePack,
 } from "./actions/import-resource-pack.js";
+import { canWriteSharedJob, isJobPath } from "./job-write-policy.js";
 import {
   getFrontmatterValue,
   getResourceKind,
@@ -68,6 +69,7 @@ import {
   resourceListAccessible,
   resourceListOrganization,
   resourceMove,
+  resourceMoveIfCurrent,
   resourceMoveSkillIfCurrent,
   resourceStoredPathsTaken,
   resourceStoredSpellings,
@@ -557,6 +559,13 @@ export async function handleCreateResource(event: any) {
   }
 
   const owner = await resolveOwner(event, body.shared);
+  if (
+    body.shared &&
+    !canWriteSharedJob(body.path, body.content ?? "", await resolveEmail(event))
+  ) {
+    setResponseStatus(event, 403);
+    return { error: "Shared job files must name you as their creator." };
+  }
 
   if (body.uniquePath) {
     const path = canonicalResourcePath(body.path);
@@ -705,6 +714,29 @@ export async function handleCreateResource(event: any) {
     return { error: "The file kept changing while it was created" };
   }
 
+  if (body.shared && isJobPath(body.path)) {
+    const email = await resolveEmail(event);
+    const orgId = organizationIdFromResourceOwner(owner);
+    const current = await resourceNamed(owner, body.path, { orgId });
+    const previous =
+      current ??
+      (orgId ? await resourceNamed(SHARED_OWNER, body.path, { orgId }) : null);
+    if (previous && !canWriteSharedJob(body.path, previous.content, email)) {
+      setResponseStatus(event, 403);
+      return { error: "Only the creator can replace a shared job file." };
+    }
+    const saved = await resourcePutIfSnapshot({
+      previous: current,
+      owner,
+      path: current?.path ?? body.path,
+      content: body.content ?? "",
+      mimeType: body.mimeType,
+      ...(writeOptions ? { options: writeOptions } : {}),
+    });
+    if (!saved) return resourcePathTaken(event, owner, body.path, false);
+    setResponseStatus(event, 201);
+    return withContentRevision(saved.resource);
+  }
   const resource = writeOptions
     ? await resourcePut(
         owner,
@@ -957,6 +989,40 @@ export async function handleUpdateResource(event: any) {
     !requestedPath || requestedPath === canonicalResourcePath(existing.path)
       ? existing.path
       : requestedPath;
+  if (
+    (existing.owner === SHARED_OWNER || existingOrganizationId) &&
+    (!canWriteSharedJob(nextPath, body.content ?? existing.content, email) ||
+      !canWriteSharedJob(existing.path, existing.content, email) ||
+      !canWriteSharedJob(nextPath, existing.content, email))
+  ) {
+    setResponseStatus(event, 403);
+    return { error: "Shared job files must name you as their creator." };
+  }
+  const sharedJob =
+    (existing.owner === SHARED_OWNER || !!existingOrganizationId) &&
+    isJobPath(nextPath);
+  const renamingSharedJob =
+    (existing.owner === SHARED_OWNER || !!existingOrganizationId) &&
+    isJobPath(existing.path) &&
+    nextPath !== existing.path;
+  if (
+    renamingSharedJob &&
+    (body.content !== undefined ||
+      body.mimeType !== undefined ||
+      body.metadata !== undefined)
+  ) {
+    setResponseStatus(event, 400);
+    return {
+      error:
+        "Rename the shared job first, then save changes in a separate request.",
+    };
+  }
+  if (sharedJob && !isJobPath(existing.path)) {
+    setResponseStatus(event, 400);
+    return {
+      error: "Create the shared job at the new path instead of moving it.",
+    };
+  }
   // The move and the content write are separate statements, so a conflict
   // found after the move would leave the resource renamed but not saved.
   if (checksRevision && nextPath !== existing.path) {
@@ -1128,6 +1194,17 @@ export async function handleUpdateResource(event: any) {
 
   if (!isLocalWorkspaceResource && nextPath !== existing.path) {
     try {
+      if (renamingSharedJob) {
+        const moved = await resourceMoveIfCurrent(existing, nextPath);
+        if (!moved) {
+          setResponseStatus(event, 409);
+          return {
+            error:
+              "The job or destination changed. Read it again before renaming.",
+          };
+        }
+        return withContentRevision(moved);
+      }
       await resourceMove(id, nextPath);
     } catch (error) {
       // Another write took the path between the check and the move.
@@ -1204,6 +1281,13 @@ export async function handleUpdateResource(event: any) {
           };
         },
         write: async ({ resource }) => {
+          if (
+            sharedJob &&
+            (resource.owner !== existing.owner ||
+              resource.path !== existing.path ||
+              !canWriteSharedJob(resource.path, resource.content, email))
+          )
+            return false;
           const written = await resourcePutIfSnapshot({
             previous: resource,
             owner: resource.owner,
@@ -1221,6 +1305,24 @@ export async function handleUpdateResource(event: any) {
     } catch (error) {
       return contractErrorResponse(event, error);
     }
+  }
+  if (sharedJob) {
+    const previous = existing;
+    const saved = await resourcePutIfSnapshot({
+      previous,
+      owner: existing.owner,
+      path: nextPath,
+      content: body.content ?? previous.content,
+      mimeType: body.mimeType ?? previous.mimeType,
+      ...(writeOptions ? { options: writeOptions } : {}),
+    });
+    if (!saved) {
+      setResponseStatus(event, 409);
+      return {
+        error: "The job changed while saving. Read it again before retrying.",
+      };
+    }
+    return withContentRevision(saved.resource);
   }
   const resource = writeOptions
     ? await resourcePut(
@@ -1387,6 +1489,10 @@ export async function handleUploadResource(event: any) {
     }
   }
   const owner = await resolveOwner(event, shared);
+  if (shared && isJobPath(path)) {
+    setResponseStatus(event, 403);
+    return { error: "Use the automation editor to create a shared job." };
+  }
 
   const isText =
     mimeType.startsWith("text/") || mimeType === "application/json";

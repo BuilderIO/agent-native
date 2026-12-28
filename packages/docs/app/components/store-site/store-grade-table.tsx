@@ -21,7 +21,6 @@ import {
   columnTextKeys,
   gradeTextCopy,
   gradeSampleLabel,
-  feedbackSample,
 } from "./store-grade-labels";
 import { GradeLink, type gradePanels } from "./store-grade-preview";
 import { Highlights } from "./store-highlights";
@@ -183,7 +182,9 @@ const deadOnTranslatedPages = new Set([
   "file-compatibility",
 ]);
 const unlinked = "flex min-h-14 items-center px-3 py-2 ";
-const cell = unlinked + "no-underline! hover:bg-[var(--b-bg-raised)]";
+const cell =
+  unlinked +
+  "no-underline! hover:bg-black/5 dark:hover:bg-white/5 focus-visible:bg-black/5 dark:focus-visible:bg-white/5 focus-visible:outline-2 focus-visible:-outline-offset-2";
 const besideEdge =
   " min-[360px]:max-[460px]:min-w-min min-[360px]:max-[460px]:max-w-12 min-[360px]:max-[460px]:wrap-normal";
 const plain =
@@ -192,12 +193,18 @@ const plain =
 export function QuickTake({ text }: { text: string }) {
   const t = useT();
   return (
-    <p className="m-0 text-pretty text-base leading-relaxed text-[var(--b-text-secondary)]">
-      <strong className="me-2 font-medium text-[var(--b-text-primary)]">
+    <div className="text-pretty text-base leading-relaxed text-[var(--b-text-secondary)]">
+      <strong className="font-medium text-[var(--b-text-primary)]">
         {t("grades.quickTake")}
-      </strong>{" "}
-      <Highlights text={text} />
-    </p>
+      </strong>
+      <ul className="m-0 mt-1 list-none space-y-1 p-0">
+        {text.split("\n").map((choice) => (
+          <li key={choice}>
+            <Highlights text={choice} />
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
@@ -241,7 +248,12 @@ export function GradeTable({
     ));
   const about = details.length + files.length + reasons.length > 0 || note;
   const labels = columnKeys.filter((_, i) => shown[i] ?? true);
-  const columnLabels = columnKeys.map((key) => t(columnTextKeys[key] ?? key));
+  const rawOnly = products.some(({ cells }) => cells[1]?.fileResult?.rawOnly);
+  const textKey = (key: string) =>
+    rawOnly && key === "Compatibility"
+      ? "col.rawSupport"
+      : (columnTextKeys[key] ?? key);
+  const columnLabels = columnKeys.map((key) => t(textKey(key)));
   // The English notes under the table already name a borderline score’s range.
   const ranges = english
     ? []
@@ -316,23 +328,22 @@ export function GradeTable({
         >
           <thead>
             <tr className="text-xs text-[var(--b-text-secondary)]">
-              {[
-                t("grades.app"),
-                ...labels.map((key) => t(columnTextKeys[key] ?? key)),
-              ].map((label, i) => (
-                <th
-                  key={label}
-                  scope="col"
-                  className={
-                    "py-3 text-start font-medium " +
-                    (i ? "px-3" : first) +
-                    (i > 1 ? line : "") +
-                    (phoneWidths[i] ?? "")
-                  }
-                >
-                  {label}
-                </th>
-              ))}
+              {[t("grades.app"), ...labels.map((key) => t(textKey(key)))].map(
+                (label, i) => (
+                  <th
+                    key={label}
+                    scope="col"
+                    className={
+                      "py-3 text-start font-medium " +
+                      (i ? "px-3" : first) +
+                      (i > 1 ? line : "") +
+                      (phoneWidths[i] ?? "")
+                    }
+                  >
+                    {label}
+                  </th>
+                ),
+              )}
             </tr>
           </thead>
           <tbody>
@@ -362,7 +373,7 @@ export function GradeTable({
         </table>
       </div>
       {((english && about) || everyNote.length > 0) && (
-        <GuideQuestion question={t("grades.about")}>
+        <GuideQuestion compact question={t("grades.about")}>
           <div className="pb-6">
             {english && lines(details)}
             {[...everyNote, ...(english ? files : [])].map((text) => (
@@ -464,12 +475,13 @@ function Row({
         {href ? (
           <a
             href={localizeStoreHref(href, locale)}
-            className={label + " group/app no-underline!"}
+            className={
+              label +
+              " group/app rounded no-underline! hover:bg-black/5 dark:hover:bg-white/5 focus-visible:outline-2"
+            }
           >
             {icon}
-            <span className="underline-offset-4 group-hover/app:underline">
-              {name}
-            </span>
+            <span>{name}</span>
             <IconArrowDown
               size={15}
               aria-hidden
@@ -518,7 +530,11 @@ function Row({
             product.ungraded &&
             i > 0 &&
             !(native && column === "Compatibility");
-          const sample = gradeSampleLabel(item, english, t);
+          const sample = gradeSampleLabel(
+            { value, fileResult: item.fileResult },
+            english,
+            t,
+          );
           const mark = dash ? (
             <span className={plain}>
               <span aria-hidden>—</span>
@@ -537,34 +553,38 @@ function Row({
           ) : (
             <Grade value={value} field={column} />
           );
-          const period =
-            item.gone &&
-            column === "Development" &&
-            development(name)?.releases?.historicalPeriod;
-          const caption =
-            column === "User feedback" && item.count != null
-              ? feedbackSample(item.count, t)
-              : period || undefined;
-          const grade =
-            caption && !dash ? (
-              <span className="flex flex-col items-start gap-1">
-                {mark}
-                <span className="max-w-24 sm:max-w-36 whitespace-normal text-xs leading-4 text-[var(--b-text-secondary)]">
-                  {caption}
+          const grade = (
+            <>
+              {i === 0 && reason && (
+                <span className="sr-only">
+                  {name} {columnLabels[i]}{" "}
                 </span>
-              </span>
-            ) : (
-              <>
-                {mark}
-                {sample && <span className="sr-only"> {sample}</span>}
-              </>
-            );
+              )}
+              {mark}
+              {i === 0 && reason && <span className="sr-only">{reason}</span>}
+              {sample && <span className="sr-only"> {sample}</span>}
+            </>
+          );
           return (
             <td
               key={columnKeys[i]}
               className={"p-0" + above + (shown.indexOf(true) < i ? line : "")}
             >
-              {panel ? (
+              {i === 0 ? (
+                product.href ? (
+                  <a
+                    className={cell}
+                    href={localizeStoreHref(product.href, locale)}
+                    aria-label={[name, columnLabels[i], text, reason]
+                      .filter(Boolean)
+                      .join(" · ")}
+                  >
+                    {grade}
+                  </a>
+                ) : (
+                  <span className={unlinked}>{grade}</span>
+                )
+              ) : panel ? (
                 <GradeLink
                   name={name}
                   {...panel}

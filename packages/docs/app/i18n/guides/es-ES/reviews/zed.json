@@ -45,16 +45,16 @@
       "t": "**Pruebe Zed si suele editar varios archivos a la vez** o quiere usar Claude Code o Codex junto al código. **Quédese con VS Code si necesita cuadernos, su editor de fusiones o una extensión que no pueda sustituir.** Siga con Cursor si echaría de menos sus sugerencias de Tab.\n\nAbra un proyecto real en Zed durante una semana y anote cada vez que vuelva a VS Code."
     },
     "rev:zed:feedback": {
-      "h": "05fcd98af65a",
-      "t": "Las notas comparan Zed con VS Code. Usamos ambas apps para Mac para editar archivos, ejecutar un programa en el terminal, depurarlo, revisar los cambios de Git y resolver un conflicto de fusión.\n\nLa información sobre otras funciones procede de la documentación y del código público. Para aconsejar sobre el cambio desde Cursor, consultamos su documentación, imágenes y opiniones de usuarios.\n\nEl desarrollo cuenta los meses en los que hubo una versión pública con fecha, de diciembre de 2025 a noviembre de 2026. Las opiniones sobre la rapidez de Zed proceden de usuarios."
+      "h": "3a4395ea33ed",
+      "t": "Las notas comparan Zed con VS Code. Usamos ambas apps para Mac para editar archivos, ejecutar un programa en el terminal, depurarlo, revisar los cambios de Git y resolver un conflicto de fusión.\n\nLa información sobre otras funciones procede de la documentación y del código público. Para aconsejar sobre el cambio desde Cursor, consultamos su documentación, imágenes y opiniones de usuarios.\n\nLas opiniones sobre la rapidez de Zed proceden de usuarios."
     },
     "rev:zed:desc": {
       "h": "5a0bf8250836",
       "t": "Zed es un editor de código gratuito y de código abierto que ejecuta el agente de IA que elija, o ninguno. No necesita una cuenta para editar.\n\nZed tiene su propio catálogo de extensiones, así que compruebe si incluye las herramientas que necesita antes de cambiarse."
     },
     "rev:zed:v.intro": {
-      "h": "d92156e4fc10",
-      "t": "Si navegas bases de datos dentro de VS Code, cambiar a **Zed** puede significar abrir otra aplicación. Sus extensiones no pueden añadir paneles."
+      "h": "302d76f5c48f",
+      "t": "**Zed** te permite empezar a programar sin una cuenta y añadir un agente de IA si quieres. Consulta su catálogo de extensiones para ver las herramientas que usas en VS Code."
     },
     "rev:zed:v.good[0]": {
       "h": "7cccb76488fd",
@@ -89,8 +89,8 @@
       "t": "Zed abierto en el proyecto de planificación, con el código de round-robin.ts en el centro y los archivos del proyecto a la derecha"
     },
     "rev:zed:perf": {
-      "h": "496a02263bba",
-      "t": "**Zed fue mucho más rápido en las tres tareas con archivos grandes.** VS Code quedó segundo, luego Cursor. VS Code (OSS) fue el más lento de los cuatro."
+      "h": "3ced30af05fc",
+      "t": "**Zed terminó primero las tres ediciones con archivos grandes**, seguido de VS Code de Microsoft, Cursor y VS Code (OSS). Estas ediciones funcionan sin iniciar sesión. La nota no indica lo rápido que Tab sugiere código ni lo que tarda un agente en terminar una tarea."
     },
     "rev:zed:method[0][0]": {
       "h": "a92319ca80eb",
@@ -129,20 +129,20 @@
       "t": "Qué puedes esperar"
     },
     "rev:zed:compat.table.row[0].c[0]": {
-      "h": "0f156201e119",
-      "t": "Importación documentada"
+      "h": "d8fc8b43f24e",
+      "t": "Ajustes básicos importados"
     },
     "rev:zed:compat.table.row[0].c[1]": {
-      "h": "4f432f970eb6",
-      "t": "**Zed indica que puede importar estos ajustes y usar los atajos estándar de VS Code.** Zed también lee las configuraciones de depuración guardadas en su proyecto."
+      "h": "c1f4fb57469a",
+      "t": "Zed importó la fuente, su tamaño, el ancho de tabulación, el guardado automático y el tamaño de letra del terminal. Revisa las variables del terminal. Zed 1.33.0 añadió comillas adicionales a los dos valores importados de VS Code 1.151.1."
     },
     "rev:zed:compat.table.row[1].c[0]": {
       "h": "ff341aa15bb3",
       "t": "No se transfiere"
     },
     "rev:zed:compat.table.row[1].c[1]": {
-      "h": "d8a6b1a75e59",
-      "t": "Zed tiene su propio catálogo, y sus funciones de extensión documentadas no incluyen paneles personalizados, como un explorador de bases de datos."
+      "h": "bf45dd88c39d",
+      "t": "**Vuelve a configurar tus atajos personalizados.** Ninguno de los dos se transfirió, pero ambos funcionaron al configurarlos en Zed. Las extensiones de VS Code no se transfieren."
     },
     "rev:zed:compat.table.row[2].c[0]": {
       "h": "8761628a966d",
@@ -453,12 +453,12 @@
       "t": "Colaborar en Zed"
     },
     "rev:zed:rep:fb[0].love": {
-      "h": "65229a9bcb35",
-      "t": "La gente elogia **la rapidez y ligereza de Zed**. A un desarrollador que dejó VS Code le gustó poder desactivar la IA."
+      "h": "c0c214077ef1",
+      "t": "**Un editor rápido y ligero** con la opción de desactivar la IA."
     },
     "rev:zed:rep:fb[0].miss": {
-      "h": "d55c3f8152dc",
-      "t": "**Las extensiones que usan en VS Code.** Un desarrollador no pudo traer una herramienta para diseñadores de chips. A otro le resultó agotador revisar muchos archivos modificados en una sola vista."
+      "h": "0f669574270d",
+      "t": "**Más extensiones de VS Code** y una forma más sencilla de revisar cambios en muchos archivos."
     },
     "rev:zed:rep:fb[0].q[0].text": {
       "h": "97bf9c94b3a3",
@@ -489,8 +489,8 @@
       "t": "A la gente le gusta **lo rápido que puede añadir compatibilidad con otro lenguaje** y abrir un proyecto en un servidor mediante SSH."
     },
     "rev:zed:rep:fb[1].miss": {
-      "h": "9fb4caf8a4f8",
-      "t": "**Un editor que sigue respondiendo con fluidez.** Un desarrollador a veces se pasa a Sublime Text durante unos días cuando VS Code ralentiza el ordenador."
+      "h": "8b23450e9af1",
+      "t": "**Un editor que responde con fluidez** sin ralentizar el resto del ordenador."
     },
     "rev:zed:rep:fb[1].q[0].text": {
       "h": "f47b8eaf31c9",
@@ -517,12 +517,12 @@
       "t": "Hacker News, abril de 2024"
     },
     "rev:zed:rep:fb[2].love": {
-      "h": "1a406dceaae6",
-      "t": "A la gente le encantan las **sugerencias de Tab de Cursor**. Un desarrollador mantiene abierto el editor y la ventana de agentes en el mismo proyecto."
+      "h": "7413c8bd5dba",
+      "t": "**Sugerencias con Tab** al escribir código."
     },
     "rev:zed:rep:fb[2].miss": {
-      "h": "8b6bb04f8836",
-      "t": "**La interfaz familiar de VS Code.** Un desarrollador estaba pensando en dejar Cursor por el cambio."
+      "h": "163d7a4d21f6",
+      "t": "**La distribución familiar de VS Code.**"
     },
     "rev:zed:rep:fb[2].q[0].text": {
       "h": "b856ab1cf972",
@@ -697,8 +697,8 @@
       "t": "para una app de escritorio basada en el mismo núcleo de código abierto"
     },
     "orig:vs-code:perf.summary": {
-      "h": "496a02263bba",
-      "t": "**Zed fue mucho más rápido en las tres tareas con archivos grandes.** VS Code quedó segundo, luego Cursor. VS Code (OSS) fue el más lento de los cuatro."
+      "h": "3ced30af05fc",
+      "t": "**Zed terminó primero las tres ediciones con archivos grandes**, seguido de VS Code de Microsoft, Cursor y VS Code (OSS). Estas ediciones funcionan sin iniciar sesión. La nota no indica lo rápido que Tab sugiere código ni lo que tarda un agente en terminar una tarea."
     },
     "orig:vs-code:perf.scope": {
       "h": "cd6454198007",
@@ -887,10 +887,6 @@
     "rev:zed:story:changes.clip.alt": {
       "h": "085932ece36e",
       "t": "El editor Zed con un archivo schedule.ts ficticio donde editar rounds de 6 a 8 y guardar ilumina el margen git, abrir git diff muestra Uncommitted Changes lado a lado, y luego deshacer y guardar restaura rounds 6"
-    },
-    "rev:zed:quickTake": {
-      "h": "9b9a0673bc49",
-      "t": "Prueba **Zed** para la depuración integrada de Python y TypeScript. Puedes empezar a editar sin una cuenta."
     }
   }
 }

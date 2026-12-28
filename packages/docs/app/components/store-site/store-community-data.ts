@@ -35,14 +35,14 @@ const apps: Record<Id, [string, string, string, string]> = {
   openpencil: [
     "OpenPencil",
     "icons/openpencil.svg",
-    "One person found it **a good fit for everyday Figma work**.",
-    "Another noticed **lag while sketching**.",
+    "**Familiar tools for everyday Figma work.**",
+    "**Smoother sketching.** Drawing can lag.",
   ],
   photocraft: [
     "PhotoCraft",
     "icons/photocraft.png",
     "Photoshop users felt at home with **PhotoCraft’s controls**. Several praised its speed.",
-    "People wanted **smoother brush strokes**. Some reported lag, and one saw sharp corners on curves. Another found subject selection too clumsy to make the switch.",
+    "People wanted **smoother brush strokes** and easier subject selection. They reported lag and sharp corners on curves.",
   ],
   photoshop: [
     "Photoshop",
@@ -66,7 +66,7 @@ const apps: Record<Id, [string, string, string, string]> = {
     "Miro",
     "brands/miro.png",
     "**Live collaboration** helped more people join workshops.",
-    "One user found a growing board **hard to manage**.",
+    "**Easier navigation** as boards grow.",
   ],
   mermaid: [
     "Mermaid",
@@ -158,6 +158,8 @@ export const reportNotes = {
     "Both negative reports are from people whose Mac couldn’t open it (macOS Sequoia).",
   alternativeToSince2023: "Its AlternativeTo reports are from 2023 on.",
   ownVideo: "Counted from comments on our own video.",
+  rustyFilesPlatforms:
+    "Of 92 reports, 35 came from people on Windows and one from someone who used RustyFiles on both Windows and Mac. The other 56 didn’t say, so these reports tell you little about the Mac version.",
   trackerVerdicts:
     "Most of these reports come from the project’s own GitHub tracker, where people mostly go with problems. Crash and bug reports with no overall verdict aren’t counted.",
   trackerEarly:

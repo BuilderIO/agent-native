@@ -7,6 +7,21 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
     overview: enUS.store.listing.hex.overview,
     features: Object.values(enUS.store.listing.hex.features),
   },
+  handy: {
+    alternative: "Wispr Flow",
+    overview: enUS.store.listing.handy.overview,
+    features: Object.values(enUS.store.listing.handy.features),
+  },
+  anarlog: {
+    alternative: "Granola",
+    overview:
+      "Take notes alongside a meeting transcript on an Apple silicon Mac running macOS 26 or later.",
+    features: [
+      "Type notes as you record",
+      "Read the transcript",
+      "Summarize a meeting",
+    ],
+  },
   meetily: {
     alternative: "Granola",
     overview: enUS.store.listing.meetily.overview,
@@ -28,6 +43,15 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   presenton: {
     overview: enUS.store.listing.presenton.overview,
     features: Object.values(enUS.store.listing.presenton.features),
+  },
+  kdenlive: {
+    alternative: "Premiere Pro",
+    overview: "Edit video on a multitrack timeline on an Apple silicon Mac.",
+    features: [
+      "Cut video across tracks",
+      "Mix dialogue and music",
+      "Add subtitles",
+    ],
   },
   audacity: {
     alternative: "Adobe Audition",
@@ -116,6 +140,19 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
       "Edit melodies in the piano roll",
       "Mix tracks with synthesizers and samplers",
       "Trim quiet passages with Strip silence",
+    ],
+  },
+  drawio: {
+    alternative: "Lucidchart",
+    leadWithSummary: true,
+    overview:
+      "Draw flowcharts and network diagrams offline on an Apple silicon Mac running macOS 13 or later. Diagrams stay in files on your Mac.",
+    features: [
+      "Shape libraries for flowcharts and networks",
+      "Connectors that follow shapes as you move them",
+      "Multiple pages in one diagram",
+      "Import from Visio (.vsdx)",
+      "Export to PNG, SVG and PDF",
     ],
   },
   rustyfiles: {
@@ -465,8 +502,9 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   },
   t3: {
     alternative: "Conductor",
+    leadWithSummary: true,
     overview:
-      "T3 Code is a free, open-source alternative to Conductor for working with AI coding agents. It brings agents, project files and Git into one workspace, so you can review each change beside the conversation.",
+      "T3 Code is a free, open-source workspace for Claude Code and Codex. Review changes to your files beside the conversation.",
     features: [
       "Describe a change and let an agent make it",
       "Follow the agent’s work as it happens",

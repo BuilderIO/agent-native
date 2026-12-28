@@ -17,7 +17,7 @@ import {
 import { benchmarkRows, guideScores } from "../../lib/store-report.server";
 import { reviewReport } from "../../lib/store-review.server";
 import { reviews } from "./guides";
-import { concatWindowNote, startScreens } from "./guides/capcut-performance";
+import { startScreens } from "./guides/capcut-performance";
 import { guideData } from "./guides/comparisons";
 import { alternatives } from "./store-alternatives-data";
 import { UserFeedback } from "./store-community";
@@ -401,9 +401,14 @@ it("uses the sticky-note board for Miro and the Excalidraw review", () => {
   ]);
   const row = rows.find((r) => r.app === "Excalidraw");
   expect(row?.performance).toBe(100);
-  expect(row?.performanceNote).toContain("1,600 notes");
+  // oracle-change: Keep the board size in timings and share the storage caveat.
+  expect(fieldwork?.trial?.method).toContain("1,600 sticky notes");
+  const note = fieldwork?.trial?.gradeNotes?.Miro;
+  expect(note).toContain("saved in the browser");
+  expect(note).toContain("over the internet");
+  expect(row?.performanceNote).toBe(note);
   expect(reviewReport(review).score.performance).toBe(100);
-  expect(reviewReport(review).score.performanceNote).toContain("1,600 notes");
+  expect(reviewReport(review).score.performanceNote).toBe(note);
 });
 
 // oracle-change: Only Lucidchart still borrows the seating-chart grade.
@@ -495,13 +500,14 @@ it("grades Outlook, Thunderbird and MailCraft from one Mac test", () => {
   for (const run of data.trial.runs)
     expect(run.tasks.map((t) => t.actions)).toEqual([1, 3, 7]);
   expect(speedScores(apps, data.trial).map((s) => s?.score.toFixed(2))).toEqual(
-    ["42.31", "57.04", "100.00"],
+    // oracle-change: Two more start rounds on the Outlook test make five, which moves these speed scores slightly.
+    ["42.11", "57.71", "100.00"],
   );
-  expect(originalScores.performance).toBeCloseTo(42.31, 2);
+  expect(originalScores.performance).toBeCloseTo(42.11, 2);
   expect(rows.find((item) => item.id === "mailcraft")?.performance).toBe(100);
   expect(
     rows.find((item) => item.app === "Thunderbird")?.performance,
-  ).toBeCloseTo(57.04, 2);
+  ).toBeCloseTo(57.71, 2);
 });
 
 // oracle-change: The December 27 Mac test times all three editors on the same three jobs.
@@ -682,17 +688,24 @@ it("grades Adobe Acrobat and PdfCraft on one 600-page PDF and uses the separate 
   const speed = (app: string) =>
     rows.find((row) => row.app === app)?.performance;
   expect(speed("PdfCraft")).toBeCloseTo(98.36, 2);
-  // oracle-change: ONLYOFFICE completed the separate test against PdfCraft.
-  expect(speed("ONLYOFFICE Document Editor")).toBeCloseTo(70.047861, 5);
+  // oracle-change: Four PDF apps were timed together on December 28, replacing the ONLYOFFICE and PdfCraft test.
+  expect(speed("ONLYOFFICE Document Editor")).toBeCloseTo(86.3, 2);
   const separate = fieldwork?.additionalTrials?.at(0);
   assert(separate?.apart);
-  const [office, pdfcraft] = speedRatios(
-    separate.runs.map(({ app }) => app),
-    separate,
-  );
-  assert(office && pdfcraft);
-  expect(100 / office).toBeCloseTo(70.047861, 5);
-  expect(100 / pdfcraft).toBe(100);
+  const apps = separate.runs.map(({ app }) => app);
+  const ratios = speedRatios(apps, separate);
+  const scores = {
+    PdfCraft: 98.36,
+    "ONLYOFFICE Document Editor": 86.3,
+    "Stirling PDF": 55.84,
+    Preview: 52.72,
+  };
+  expect(apps).toEqual(Object.keys(scores));
+  Object.values(scores).forEach((score, index) => {
+    const ratio = ratios.at(index);
+    assert(typeof ratio === "number");
+    expect(100 / ratio).toBeCloseTo(score, 2);
+  });
   expect(fieldwork?.trial?.runs.map(({ tasks }) => tasks.length)).toEqual([
     3, 3,
   ]);
@@ -766,10 +779,9 @@ it("grades the five timed apps on CapCut and names the different starting screen
   const { originalScores, rows, fieldwork } = guideScores(guide);
   const trial = fieldwork?.trial;
   assert(trial);
-  expect(originalScores.performance).toBeCloseTo(57.65, 2);
-  expect(originalScores.performanceNote).toBe(
-    "CapCut opens projects from its home screen and builds its editor in that time. FilmCraft, Shotcut and Kdenlive already had an empty editor open. Concat also starts on a home screen and builds its editor when a project opens. Without the opening job, CapCut would get a B. CapCut had an A before FilmCraft and Concat joined, because the score compares each app with the fastest app in each job.",
-  );
+  // oracle-change: All five were timed again on December 28, with FilmCraft’s web edition and no notes beside the grades.
+  expect(originalScores.performance).toBeCloseTo(63.84, 2);
+  expect(originalScores.performanceNote).toBeUndefined();
   const timed = rows.filter((row) => row.performance !== null);
   expect(timed.map((row) => row.app).sort()).toEqual([
     "Concat",
@@ -778,21 +790,19 @@ it("grades the five timed apps on CapCut and names the different starting screen
     "Shotcut",
   ]);
   const speed = (app: string) => timed.find((row) => row.app === app);
-  expect(speed("Concat")?.performance).toBeCloseTo(56.16, 2);
-  expect(speed("FilmCraft")?.performance).toBeCloseTo(85.27, 2);
-  expect(speed("Shotcut")?.performance).toBeCloseTo(23.93, 2);
-  expect(speed("Kdenlive")?.performance).toBeCloseTo(14.98, 2);
-  expect(speed("Shotcut")?.performanceNote).toContain(
-    "Shotcut would score 45.1 instead of 23.9, still a D.",
-  );
-  expect(originalScores.performanceNote).not.toContain("Opening");
+  // oracle-change: The December 28 rounds replace the earlier times.
+  expect(speed("Concat")?.performance).toBeCloseTo(64.64, 2);
+  expect(speed("FilmCraft")?.performance).toBeCloseTo(28.53, 2);
+  expect(speed("Shotcut")?.performance).toBeCloseTo(27.6, 2);
+  expect(speed("Kdenlive")?.performance).toBeCloseTo(20.97, 2);
   const view = render(
     <WorkflowTrial trial={trial} names={trialNames(fieldwork)} />,
   );
   // oracle-change: The result now comes first and how we timed it is in the details.
   expect(
     view
-      .getByText(/We timed FilmCraft 0\.21\.1/, { selector: "p" })
+      // oracle-change: One session now covers all five editors.
+      .getByText(/We tested CapCut 10\.0\.0/, { selector: "p" })
       .closest("details"),
   ).toBeTruthy();
   expect(view.getByText(new RegExp(startScreens))).toBeTruthy();
@@ -807,7 +817,8 @@ it("uses the CapCut test for FilmCraft’s review and the four-editor test for F
   assert(source && source.performance !== null);
   const macApp =
     "FilmCraft’s speed grade applies to the Mac app. Get installs the web edition, so it may feel different.";
-  expect(source.performanceNote).toBe(macApp + concatWindowNote);
+  // oracle-change: The CapCut page now grades the web edition, so it has no Mac app note.
+  expect(source.performanceNote).toBeUndefined();
   const finalCut = alternatives.find((page) => page.slug === "final-cut-pro");
   assert(finalCut);
   const shared = guideScores(finalCut).rows.find(
@@ -822,14 +833,18 @@ it("uses the CapCut test for FilmCraft’s review and the four-editor test for F
   const own = guideScores(premiere).rows.find(
     (item) => item.app === "FilmCraft",
   );
-  expect(own?.performanceNote).toBe(macApp);
-  expect(own && "performanceHref" in own && own.performanceHref).toBeFalsy();
+  // oracle-change: Get installs the web edition, so Premiere Pro’s page takes FilmCraft’s letter from the CapCut test of it.
+  expect(own?.performanceNote).toContain("our test with CapCut");
+  expect(own && "performanceHref" in own && own.performanceHref).toBe(
+    "/apps/alternatives/capcut/#performance",
+  );
   const review = reviews.find((item) => item.id === "filmcraft");
   assert(review);
   const { score } = reviewReport(review);
   expect(score.performance).toBe(source.performance);
   expect(score.performanceNote).toContain(startScreens);
-  expect(score.performanceNote?.split(macApp)).toHaveLength(2);
+  // oracle-change: The review takes the web edition’s grade from the CapCut test.
+  expect(score.performanceNote).not.toContain(macApp);
   expect(score.performanceNote).not.toContain("Concat");
   expect(reviewReport(review).originalScores.performanceNote).toContain(
     "Premiere Pro’s speed grade comes from a separate test with FilmCraft, Kdenlive and Shotcut.",
@@ -851,9 +866,8 @@ it("sends the Kdenlive and Shotcut reviews to the CapCut comparison for speed", 
     expect(score.performanceNote).toContain(
       `${review.name} got its speed letter in our test with CapCut. Premiere Pro wasn’t in that test.`,
     );
-    expect(score.performanceNote?.includes("“Opening” message")).toBe(
-      id === "shotcut",
-    );
+    // oracle-change: No notes sit beside the grades of the December 28 test.
+    expect(score.performanceNote).not.toContain("“Opening” message");
     const app = { id, name: review.name, icon: id + ".png" };
     const { container } = render(
       <MemoryRouter>
@@ -892,7 +906,8 @@ it("grades Pitch, Open Slide and DeckCraft on one 93-slide deck", () => {
   const timed = rows.filter((row) => row.performance !== null);
   // The rows are in order of their overall scores.
   expect(timed.map((row) => row.app)).toEqual(["DeckCraft", "Open Slide"]);
-  expect(timed[0]?.performance).toBeCloseTo(46.72, 2);
+  // oracle-change: DeckCraft was timed again with the build Get installs, which exports PDFs faster.
+  expect(timed[0]?.performance).toBeCloseTo(53.79, 2);
   expect(timed[1]?.performance).toBe(100);
 });
 
@@ -959,13 +974,15 @@ it("uses the same two-Mac sync test for all three apps and keeps Nextcloud separ
     1,
   );
   // oracle-change: Syncthing’s large-file time moved 17% between the tests, so Nextcloud keeps its own grade.
+  // oracle-change: Nextcloud’s grade now comes from the Dec 28 test that also has Dropbox.
   expect(rows.find((r) => r.app === "Nextcloud")?.performance).toBeCloseTo(
-    64.23,
+    57.16,
     2,
   );
-  expect(rows.find((r) => r.app === "Nextcloud")?.performanceNote).toContain(
-    "Linux",
-  );
+  // oracle-change: The grade no longer comes from a Linux test, so no note says it does.
+  expect(
+    rows.find((r) => r.app === "Nextcloud")?.performanceNote,
+  ).toBeUndefined();
   expect(reviewReport(review).score.performance).toBeCloseTo(76.6, 1);
 });
 
@@ -1017,6 +1034,20 @@ it("grades Lightroom Classic and darktable on the Lightroom guide", () => {
   const speed = (id: string) => rows.find((row) => row.id === id)?.performance;
   expect(speed("darktable")).toBeCloseTo(67.8991, 4);
   expect(speed("lightcraft")).toBeCloseTo(7.3048, 4);
+  const desktop = fieldwork?.additionalTrials?.find((trial) =>
+    trial.runs.some(({ app }) => app === "RapidRAW"),
+  );
+  assert(desktop?.apart);
+  const editors = desktop.runs.map(({ app }) => app);
+  expect(editors).toEqual([
+    "RapidRAW",
+    "darktable",
+    "RawTherapee",
+    "LightCraft Desktop",
+  ]);
+  expect(
+    speedScores(editors, desktop).map((result) => result?.score.toFixed(2)),
+  ).toEqual(["76.64", "70.53", "28.38", "49.77"]);
   assert(fieldwork?.trial);
   const names = ["darktable", "Lightroom Classic", "RawTherapee", "LightCraft"];
   expect(
@@ -1030,12 +1061,12 @@ it("grades Lightroom Classic and darktable on the Lightroom guide", () => {
   assert(review);
   const report = reviewReport(review);
   expect(report.score.performance).toBeCloseTo(7.3048, 4);
-  // oracle-change: Timing details move out of visible gradeNotes into detailNotes/Show all timings.
+  // oracle-change: Keep the fix in the translated grade note and the compact timing in details.
   expect(report.score.performanceNote).toContain(
-    "LightCraft’s grade comes from a patched build that fixes its large-RAW export crash.",
+    "LightCraft’s speed grade covers the Agent-Native web edition with a fix for large RAW exports.",
   );
   expect(fieldwork.trial.detailNotes?.LightCraft).toContain(
-    "exporting 20 full-size JPEGs in Chrome took about six and a half minutes",
+    "20 JPEG · Chrome 159 · ≈ 6 min 30 s",
   );
   expect(report.score.performanceNote).not.toContain("159.0.8154.113");
   expect(fieldwork.trial.method).toContain("Google Chrome 159.0.8154.113");
@@ -1225,33 +1256,41 @@ it("grades PowerPoint and Google Slides in separate tests", () => {
     ["Google Slides", "DeckCraft"],
     fieldwork?.additionalTrials?.[0],
   );
-  expect(scores[0]?.score).toBeCloseTo(35.843, 3);
-  expect(scores[1]?.score).toBeCloseTo(45.503, 3);
+  // oracle-change: DeckCraft was timed again with the build Get installs, which exports PDFs faster.
+  expect(scores[0]?.score).toBeCloseTo(35.782, 3);
+  expect(scores[1]?.score).toBeCloseTo(56.342, 3);
   expect(rows.find((row) => row.app === "Google Slides")?.performance).toBe(
     scores[0]?.score,
   );
   expect(rows.find((row) => row.app === "DeckCraft")?.performance).toBe(
     main[1]?.score,
   );
+  // PowerPoint wasn’t in this test, so its grades stay out of the page’s table.
+  const impress = speedScores(
+    ["LibreOffice Impress", "DeckCraft", "Open Slide"],
+    fieldwork?.additionalTrials?.[3],
+  );
+  expect(impress[0]?.score).toBeCloseTo(58.48, 2);
+  expect(impress[1]?.score).toBeCloseTo(42.58, 2);
+  expect(impress[2]?.score).toBeCloseTo(51.62, 2);
 });
 
-// oracle-change: Conductor and T3 Code now take their grades from the test of the two, and Emdash keeps its terminal test.
-it("grades Conductor and T3 Code from their own test in the guide and T3 Code review", () => {
+// oracle-change: All three coding apps were timed together on December 28, so the page has one test.
+it("grades Conductor, T3 Code and Emdash from one test in the guide and T3 Code review", () => {
   const guide = alternatives.find((page) => page.slug === "conductor");
   const review = reviews.find((r) => r.name === "T3 Code");
   assert(guide && review);
   const { rows, originalScores } = guideScores(guide);
-  expect(originalScores.performance).toBeCloseTo(51.15, 2);
+  expect(originalScores.performance).toBeCloseTo(45.18, 2);
   expect(rows.find((row) => row.app === "T3 Code")?.performance).toBeCloseTo(
-    82.71,
+    82.39,
     2,
   );
-  // oracle-change: The two tests ran different jobs, so Emdash keeps its own test’s grade.
   expect(rows.find((row) => row.app === "Emdash")?.performance).toBeCloseTo(
-    70.93,
+    46.99,
     2,
   );
-  expect(reviewReport(review).score.performance).toBeCloseTo(82.71, 2);
+  expect(reviewReport(review).score.performance).toBeCloseTo(82.39, 2);
 });
 
 // oracle-change: Zed completed the December 27 jobs, including the new duplicate removal test.
@@ -1363,11 +1402,8 @@ it("grades Pixelmator Pro and Compositor on one large picture and names the vers
   expect(score.performance).toBeCloseTo(100, 2);
   expect(score.performanceHref).toBeUndefined();
   // oracle-change: Version number moves out of visible gradeNotes; method and timedVersions retain 1.9.5 / 2.1.1.
-  // oracle-change: Compositor’s grade now comes from its test with Photoshop.
-  expect(score.performanceNote).toContain(
-    "This comparison covers opening a large PSD, saving a PNG and resizing it in Compositor and Photoshop on one Mac.",
-  );
-  expect(score.performanceNote).not.toContain("1.9.5");
+  // oracle-change: The four-app test has no remark beside Compositor’s grade.
+  expect(score.performanceNote).toBeUndefined();
 });
 
 it("keeps additional tasks outside a matched comparison and withholds invalid measurements", () => {
@@ -1395,7 +1431,8 @@ it("keeps additional tasks outside a matched comparison and withholds invalid me
   // oracle-change: Both matched tasks show two bars, with six submillisecond-precision samples per series.
   // oracle-change: App icons set their own width now, so count only the bars.
   expect(matched.querySelectorAll(":not(img)[style*=width]")).toHaveLength(4);
-  const details = view.getByText("Methodology").closest("details");
+  // oracle-change: The section is now named for what it holds.
+  const details = view.getByText("How we timed it").closest("details");
   const milliseconds = new Intl.NumberFormat("en-US", {
     maximumFractionDigits: 2,
   });
@@ -1469,7 +1506,8 @@ it("splits blank-line paragraphs in timed and untimed WorkflowTrial summaries", 
   ]);
 });
 
-it("rounds a matched median to two decimal places in the chart", () => {
+// oracle-change: Times in the chart keep a decimal only to tell two apps apart.
+it("shows a matched median in whole milliseconds in the chart", () => {
   // oracle-change: Use synthetic samples in place of the withdrawn browser runs.
   const names = ["A", "B"];
   const trial: Trial = {
@@ -1483,7 +1521,7 @@ it("rounds a matched median to two decimal places in the chart", () => {
     ],
   };
   const view = render(<WorkflowTrial trial={trial} names={names} />);
-  expect(within(view.getByRole("figure")).getByText("120.01 ms")).toBeTruthy();
+  expect(within(view.getByRole("figure")).getByText("120 ms")).toBeTruthy();
 });
 
 it("keeps five verified fits per app without grading Lucidchart navigation", () => {
@@ -1598,8 +1636,12 @@ it("keeps the old database timings out of the archive and the guide", () => {
 it("grades all four editors on the Final Cut Pro page from one test", () => {
   const data = storeFieldwork("en-US", "final-cut-pro");
   assert.isDefined(data?.trial);
-  const [exporting, ...rest] = data.additionalTrials ?? [];
+  const [exporting, others, ...rest] = data.additionalTrials ?? [];
   assert.isDefined(exporting);
+  // oracle-change: A December 28 test without Final Cut Pro adds times that set no grade.
+  assert.isDefined(others);
+  expect(others.graded).toBeUndefined();
+  expect(others.runs.map(({ app }) => app)).not.toContain("Final Cut Pro");
   expect(rest).toEqual([]);
   const timed = ["Final Cut Pro", "Kdenlive", "FilmCraft", "Shotcut"];
   expect(data.trial.runs.map(({ app }) => app)).toEqual(timed);
@@ -1673,9 +1715,9 @@ it("grades GIMP on the Photoshop page using three Linux jobs", () => {
     [9444.14, 10925.34],
     [8929.38, 19123.57],
   ]);
-  // oracle-change: The Linux rounds stay on record. The table takes GIMP’s grade from the test with Photoshop.
+  // oracle-change: The Linux rounds stay on record. The table takes GIMP’s grade from the December 28 test with Photoshop.
   expect(rows.find((row) => row.app === "GIMP")?.performance).toBeCloseTo(
-    55.22,
+    38.6,
     2,
   );
   expect(fieldwork?.trial?.unranked).not.toBe(true);
@@ -1706,15 +1748,15 @@ it("grades Compositor and PhotoCraft on the Photoshop page using three Mac jobs"
     100.0,
     2,
   );
-  // oracle-change: PhotoCraft’s grade comes from the test with Photoshop.
+  // oracle-change: PhotoCraft’s grade comes from the December 28 test with Photoshop.
   expect(rows.find((row) => row.app === "PhotoCraft")?.performance).toBeCloseTo(
-    54.88,
+    39.5,
     2,
   );
 });
 
-// oracle-change: The table takes GIMP’s and PhotoCraft’s grades from the test with Photoshop.
-it("grades Photoshop, GIMP and PhotoCraft from their Mac test", () => {
+// oracle-change: One December 28 test now grades all four apps on the Photoshop page.
+it("grades Photoshop, Compositor, GIMP and PhotoCraft from their Mac test", () => {
   const guide = alternatives.find((page) => page.slug === "photoshop");
   assert(guide);
   const { originalScores, rows, fieldwork } = guideScores(guide);
@@ -1722,26 +1764,24 @@ it("grades Photoshop, GIMP and PhotoCraft from their Mac test", () => {
     ["Photoshop", "GIMP"].every((name) => t.runs.some((r) => r.app === name)),
   );
   assert(trial);
-  const apps = ["Photoshop", "GIMP", "PhotoCraft"];
+  // oracle-change: Compositor ran in the same test as the other three.
+  const apps = ["Photoshop", "Compositor", "PhotoCraft", "GIMP"];
   expect(trial.runs.map(({ app }) => app)).toEqual(apps);
-  const scores = speedRatios(apps, trial).map((ratio) => ratio && 100 / ratio);
-  expect(scores[0]).toBe(100);
-  expect(scores[1]).toBeCloseTo(55.22, 2);
-  expect(scores[2]).toBeCloseTo(54.88, 2);
-  // oracle-change: Photoshop's grade now comes from its head-to-head test with Compositor on larger files.
-  expect(originalScores.performance).toBeCloseTo(69.36, 2);
+  // oracle-change: The December 28 rounds replace the two earlier Photoshop tests.
+  expect(originalScores.performance).toBeCloseTo(75.92, 2);
   for (const id of ["compositor", "photocraft"]) {
     const review = reviews.find((item) => item.id === id);
     assert(review);
     expect(reviewReport(review).originalScores.performance).toBeCloseTo(
-      69.36,
+      75.92,
       2,
     );
   }
   const speed = (app: string) =>
     rows.find((row) => row.app === app)?.performance;
-  expect(speed("GIMP")).toBeCloseTo(55.22, 2);
-  expect(speed("PhotoCraft")).toBeCloseTo(54.88, 2);
+  expect(speed("Compositor")).toBeCloseTo(100, 2);
+  expect(speed("GIMP")).toBeCloseTo(38.6, 2);
+  expect(speed("PhotoCraft")).toBeCloseTo(39.5, 2);
 });
 
 it("keeps launch and the excluded saves separate from the three-editor study", () => {
@@ -1770,6 +1810,7 @@ it("keeps launch and the excluded saves separate from the three-editor study", (
 
 // oracle-change: ArmorPaint 1.1 was timed on Linux on December 26 (three rounds on a second machine of the same type, verified within 0.7% on Material Maker) and added alongside TextureCraft and Material Maker; ArmorPaint scores A (94.2), TextureCraft moves from A to C (68.2), and Material Maker scores D (19.6).
 // oracle-change: Substance 3D Painter was timed against TextureCraft on a Mac on December 27, so both take their grades from that test.
+// oracle-change: The December 28 Mac session, with a matched bake, replaces the December 27 times.
 it("grades Painter and TextureCraft from a Mac test, and ArmorPaint and Material Maker from a Linux one", () => {
   const guide = alternatives.find(
     (page) => page.slug === "substance-3d-painter",
@@ -1783,13 +1824,14 @@ it("grades Painter and TextureCraft from a Mac test, and ArmorPaint and Material
   expect(linux.platform).toBe("linux");
   expect(linux.runs.map(({ app }) => app)).toEqual([
     "ArmorPaint",
-    "TextureCraft",
+    "TextureCraft (Linux)",
     "Material Maker",
   ]);
   expect(
-    matchedTasks(["ArmorPaint", "TextureCraft", "Material Maker"], linux).map(
-      ({ values }) => values,
-    ),
+    matchedTasks(
+      ["ArmorPaint", "TextureCraft (Linux)", "Material Maker"],
+      linux,
+    ).map(({ values }) => values),
   ).toEqual([
     [1668.5, 2600.1, 8511],
     [2552.6, 5688.1, 24943.8],
@@ -1801,11 +1843,15 @@ it("grades Painter and TextureCraft from a Mac test, and ArmorPaint and Material
   );
   expect(
     rows.find((row) => row.app === "TextureCraft")?.performance,
-  ).toBeCloseTo(81.474, 2);
+  ).toBeCloseTo(80.2, 1);
   expect(
     rows.find((row) => row.app === "Material Maker")?.performance,
   ).toBeCloseTo(19.643, 2);
-  expect(originalScores.performance).toBeCloseTo(67.451, 2);
+  expect(originalScores.performance).toBeCloseTo(70.9, 1);
+  const review = reviews.find((item) => item.id === "texturecraft");
+  assert(review);
+  expect(reviewReport(review).score.performance).toBeCloseTo(8.17, 1);
+  expect(reviewReport(review).trials[0]?.runs[0]?.app).toBe("TextureCraft");
 });
 
 // oracle-change: Graphviz Online now has its own Mac session; only Mermaid borrows the Linux score.
@@ -1937,7 +1983,8 @@ it("grades Sibelius First, MuseScore Studio and LilyPond from one Mac test", () 
 });
 
 // oracle-change: A December 28 Mac session times all three apps on the same graph and replaces the two-app run.
-it("uses the matched Mac graph for Designer, MaterialCraft and Material Maker and leaves the separate web comparison ungraded", () => {
+// oracle-change: The review grades Get’s web edition against Material Maker on Linux.
+it("keeps the MaterialCraft web grade apart from the Mac comparison", () => {
   const guide = alternatives.find(
     (page) => page.slug === "substance-3d-designer",
   );
@@ -1949,16 +1996,16 @@ it("uses the matched Mac graph for Designer, MaterialCraft and Material Maker an
     34.69,
     2,
   );
-  expect(reviewReport(review).score.performance).toBeCloseTo(34.69, 2);
+  expect(reviewReport(review).score.performance).toBeCloseTo(18.6, 1);
   expect(rows.find((r) => r.app === "Material Maker")?.performance).toBeCloseTo(
     40.5,
     2,
   );
-  expect(fieldwork?.additionalTrials?.[0]?.unranked).toBe(true);
+  expect(fieldwork?.additionalTrials?.[0]?.graded).toBe(true);
   assert(fieldwork?.trial);
   expect(
     matchedTasks(
-      ["Substance 3D Designer", "MaterialCraft", "Material Maker"],
+      ["Substance 3D Designer", "MaterialCraft Mac app", "Material Maker"],
       fieldwork.trial,
     ).map(({ values }) => values),
   ).toEqual([
@@ -1968,34 +2015,20 @@ it("uses the matched Mac graph for Designer, MaterialCraft and Material Maker an
   ]);
 });
 
-it("grades DbGate on the paired MySQL runs and keeps the original TablePlus and DBeaver grades", () => {
+// oracle-change: One December 28 session times TablePlus, DBeaver and DbGate together on PostgreSQL.
+it("grades TablePlus, DBeaver and DbGate from one test", () => {
   const guide = alternatives.find((page) => page.slug === "tableplus");
   assert(guide);
   const { originalScores, rows, fieldwork } = guideScores(guide);
-  const pair = fieldwork?.additionalTrials?.find((trial) =>
-    trial.runs.some(({ app }) => app === "DbGate"),
+  expect(fieldwork?.additionalTrials ?? []).toEqual([]);
+  expect(originalScores.performance).toBeCloseTo(68.5, 1);
+  expect(rows.find((r) => r.app === "DBeaver")?.performance).toBeCloseTo(
+    25.2,
+    1,
   );
-  assert(pair);
-  expect(
-    matchedTasks(["TablePlus", "DbGate"], pair).map(({ values }) => values),
-  ).toEqual([
-    [5014, 4917],
-    [3832, 4268],
-    [23210, 7738],
-  ]);
-  expect(speedScores(["TablePlus", "DbGate"], pair)[1]?.score).toBeCloseTo(
-    97.3,
-    2,
-  );
-  // oracle-change: The two tests ran different jobs, so DbGate keeps its own test’s grade.
-  expect(rows.find(({ app }) => app === "DbGate")?.performance).toBeCloseTo(
-    97.3,
-    2,
-  );
-  expect(originalScores.performance).toBeCloseTo(70.75, 2);
-  expect(rows.find(({ app }) => app === "DBeaver")?.performance).toBeCloseTo(
-    42.15,
-    2,
+  expect(rows.find((r) => r.app === "DbGate")?.performance).toBeCloseTo(
+    73.8,
+    1,
   );
 });
 
@@ -2011,8 +2044,6 @@ it("keeps unlinked speed tests out of a speed column", () => {
     // oracle-change: Inkscape, Scribus, Emdash, DbGate, Nextcloud and Univer lost links that don’t meet the job-by-job rule.
     illustrator: ["Inkscape"],
     indesign: ["Scribus"],
-    conductor: ["Emdash"],
-    tableplus: ["DbGate"],
     dropbox: ["Nextcloud"],
     // oracle-change: AutoCAD’s page now grades all four apps from one session.
     // oracle-change: Both editor pages now use the four-app test.
@@ -2024,8 +2055,8 @@ it("keeps unlinked speed tests out of a speed column", () => {
     "substance-3d-painter": ["ArmorPaint", "Material Maker"],
     // oracle-change: All four Final Cut Pro page editors are now timed in one test.
     word: ["GenOffice Docs"],
-    // oracle-change: Excel, Calc and GenOffice Sheets were timed together on the same three jobs; GridCraft keeps its earlier grade.
-    excel: ["GridCraft", "Univer Sheets"],
+    // oracle-change: GenOffice Sheets now ran in the Excel test.
+    excel: ["Univer Sheets"],
     // oracle-change: Calc and Univer are both linked through GridCraft.
     "google-sheets": ["GridCraft"],
     // oracle-change: Open Slide now ran in the PowerPoint test.

@@ -32,6 +32,7 @@ it.each(DOCS_LOCALES)(
     let cadHtml = "";
     let docsHtml = "";
     let sheetsHtml = "";
+    let photocraftHtml = "";
     let designerHtml = "";
     function check(path: string, node: React.ReactNode) {
       const html = renderToStaticMarkup(
@@ -47,15 +48,13 @@ it.each(DOCS_LOCALES)(
       if (slug === "capcut" || slug === "google-photos") {
         comparisonIntros.push(html.slice(0, html.indexOf("<table")));
       }
-      const advice =
-        slug &&
-        (path.includes("/reviews/")
-          ? reviews.find((review) => review.id === slug)
-          : alternativesGuide(slug)
-        )?.quickTake;
+      const isReview = path.includes("/reviews/");
+      const advice = slug && !isReview && alternativesGuide(slug)?.quickTake;
       if (slug && path.includes("/reviews/"))
         quoteCounts[slug] = html.match(/<blockquote\b/g)?.length ?? 0;
       const label = ">" + quickTakeLabel + "</strong>";
+      // oracle-change: Reviews already summarize both sides in The good and The bad.
+      if (isReview && html.includes(label)) openingErrors.push(path);
       const table = html.indexOf('id="score-');
       if (
         advice &&
@@ -63,6 +62,7 @@ it.each(DOCS_LOCALES)(
           (table >= 0 && html.indexOf(label) > table))
       )
         openingErrors.push(path);
+      if (path.endsWith("/reviews/photocraft/")) photocraftHtml = html;
       if (path.endsWith("/alternatives/google-sheets/")) sheetsHtml = html;
       if (path.endsWith("/alternatives/notion/")) notionHtml = html;
       if (path.endsWith("/alternatives/substance-3d-designer/"))
@@ -113,6 +113,17 @@ it.each(DOCS_LOCALES)(
         />,
       );
     }
+    expect(photocraftHtml).toContain(
+      ">" +
+        (locale === "en-US" ? "Source code" : messages.store.source) +
+        "</a>",
+    );
+    expect(
+      photocraftHtml.includes(">Download the editable poster (PSD)</a>"),
+    ).toBe(locale === "en-US");
+    expect(photocraftHtml).toContain(
+      "/store-preview/samples/psd/riviera-type.psd",
+    );
     expect(comparisonIntros).toHaveLength(2);
     for (const intro of comparisonIntros) {
       expect(intro).toContain(`href="#interface">${compareApps}</a>`);
@@ -138,7 +149,7 @@ it.each(DOCS_LOCALES)(
     expect(
       locale === "en-US" || !sheetsHtml.includes(">Customize with mods"),
     ).toBe(true);
-    expect(row("gridcraft")).toContain(" · D · 29/100");
+    expect(row("gridcraft")).toContain(" · D · 39.2/100");
     expect(row("gridcraft")).toContain(
       'href="' + prefix + '/apps/alternatives/excel/#performance"',
     );
@@ -146,9 +157,9 @@ it.each(DOCS_LOCALES)(
     expect(row("libreoffice")).toContain('href="#performance-3"');
     for (const phrase of [
       "its own tests.",
-      "with the right contents.",
-      "Established commercial products still sold",
-      "We use the maker’s dated release notes",
+      // oracle-change: The Development rule was replaced.
+      "Open source apps: We look at the code merged",
+      "For open source apps, a change to 100 or more lines",
       "in the app’s menus.",
       "More tasks",
       "Performance comparison",
@@ -175,9 +186,11 @@ it.each(DOCS_LOCALES)(
     expect(designerHtml).not.toContain("Overall lässt es aus.");
     expect(phoneCredits).toBe(1);
     for (const id of ["cadcraft-total-paths", "cadcraft-group-circles"]) {
-      expect(
-        cadHtml.includes("/store-preview/mods/" + id + "-result-800.webp"),
-      ).toBe(true);
+      // oracle-change: The replacement CAD recordings use responsive posters and load video after hydration.
+      expect(cadHtml).toContain(
+        "/store-preview/mods/" + id + "-result-800.webp",
+      );
+      expect(cadHtml).not.toContain("/store-preview/mods/" + id + ".mp4");
       expect(cadHtml).toContain('href="' + prefix + "/apps/mods/" + id + '/"');
     }
     expect(oldDrawingExercise).toBe(false);

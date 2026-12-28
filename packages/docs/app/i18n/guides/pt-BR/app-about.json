@@ -1365,8 +1365,8 @@
       "t": "Crie artes que permaneçam nítidas em qualquer tamanho"
     },
     "app:lightcraft:overview": {
-      "h": "8d22a1a8d449",
-      "t": "LightCraft é uma alternativa gratuita e de código aberto ao Lightroom para organizar uma sessão de fotos e editar imagens sem alterar os originais. Aumente o zoom em dois quadros ao mesmo tempo ou alterne entre eles com o mod opcional Blink Compare para ver qual está mais nítido. Você pode salvar suas escolhas em uma folha de contatos PDF com nomes de arquivo, pronta para impressão.\n\nPara arquivos RAW ou um catálogo do Lightroom Classic, use o LightCraft independente. As Smart Collections se tornam álbuns comuns, que deixam de ser atualizados automaticamente. Pausamos o Get depois que a versão web travou repetidamente ao exportar arquivos RAW grandes."
+      "h": "96002c93b7e4",
+      "t": "LightCraft é uma alternativa gratuita e de código aberto ao Lightroom para organizar uma sessão de fotos e editar imagens sem alterar os originais. Aumente o zoom em dois quadros ao mesmo tempo ou alterne entre eles com o mod opcional Blink Compare para ver qual está mais nítido. Você pode salvar suas escolhas em uma folha de contatos PDF com nomes de arquivo, pronta para impressão.\n\nUse o aplicativo para Mac para importar um catálogo do Lightroom Classic. As coleções inteligentes viram álbuns comuns."
     },
     "app:lightcraft:features.0": {
       "h": "a59f7aee5d11",
@@ -1695,6 +1695,38 @@
     "app:anicraft:features.3": {
       "h": "1e50a7ade8ae",
       "t": "Crie movimentos automaticamente entre poses-chave"
+    },
+    "app:kdenlive:overview": {
+      "h": "2063849a1267",
+      "t": "Edite vídeos em uma linha do tempo multipista em um Mac com chip da Apple."
+    },
+    "app:kdenlive:features.0": {
+      "h": "f1a6bcfe265d",
+      "t": "Corte vídeos em várias faixas"
+    },
+    "app:kdenlive:features.1": {
+      "h": "bb6d20f88c63",
+      "t": "Misture diálogos e música"
+    },
+    "app:kdenlive:features.2": {
+      "h": "39e62054e902",
+      "t": "Adicione legendas"
+    },
+    "app:anarlog:overview": {
+      "h": "2a38be3d3018",
+      "t": "Faça anotações ao lado da transcrição de uma reunião em um Mac com chip da Apple rodando macOS 26 ou posterior."
+    },
+    "app:anarlog:features.0": {
+      "h": "f775ebad5697",
+      "t": "Digite notas enquanto grava"
+    },
+    "app:anarlog:features.1": {
+      "h": "bc649e1cf2b3",
+      "t": "Leia a transcrição"
+    },
+    "app:anarlog:features.2": {
+      "h": "2b49de5edeff",
+      "t": "Resuma uma reunião"
     }
   }
 }

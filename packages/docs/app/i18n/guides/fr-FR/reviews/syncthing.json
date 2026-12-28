@@ -53,8 +53,8 @@
       "t": "Syncthing synchronise gratuitement des dossiers entre vos propres appareils. Les deux appareils doivent être connectés en même temps, et il n’y a pas de lien à envoyer à un client comme avec Dropbox."
     },
     "rev:syncthing:v.intro": {
-      "h": "7b12492c42d3",
-      "t": "Fermez votre portable trop tôt et votre bureau gardera peut-être le brouillon d'hier. **Syncthing** a besoin des deux ordinateurs en ligne ensemble."
+      "h": "1b8e152e0aa2",
+      "t": "**Syncthing** synchronise des dossiers directement entre vos propres appareils. Ils doivent être en ligne en même temps pour que les modifications soient appliquées."
     },
     "rev:syncthing:v.good[0]": {
       "h": "c803e199c7c8",
@@ -105,8 +105,8 @@
       "t": "Ignore Patterns pour le dossier Earth from Above, avec /Archive et *.tmp sur des lignes distinctes"
     },
     "rev:syncthing:perf": {
-      "h": "5ffed6bd6b3f",
-      "t": "Syncthing a été le plus rapide avec 400 petits fichiers. Dropbox a été le plus rapide avec un seul fichier volumineux et avec une modification de ce fichier. Google Drive a été le plus lent sur les trois tâches. Syncthing est passé de A (100) à B (76,6) parce que le test précédent le comparait uniquement à Nextcloud, tandis que celui-ci le compare à Dropbox et à Google Drive."
+      "h": "eedc17126d17",
+      "t": "Syncthing a été le plus rapide avec 400 petits fichiers. Dropbox a été le plus rapide avec un seul fichier volumineux et avec une modification de ce fichier. Google Drive a été le plus lent sur les trois tâches."
     },
     "rev:syncthing:method[0][0]": {
       "h": "9f750f89f4b3",
@@ -213,8 +213,8 @@
       "t": "Les modifications et une suppression ont été transmises"
     },
     "rev:syncthing:compat.table.row[1].c[1]": {
-      "h": "0deb146c1810",
-      "t": "Les modifications d'une légende et d'un JPEG supprimé ont atteint l'autre copie. Des ordinateurs distincts n'ont pas été testés."
+      "h": "995a36c5d5ac",
+      "t": "Les modifications d'une légende et d'un JPEG supprimé ont atteint l'autre copie. Lors de notre test de vitesse, les fichiers se sont aussi synchronisés entre deux Mac."
     },
     "rev:syncthing:compat.table.row[2].c[0]": {
       "h": "7bba6ab20633",
@@ -345,8 +345,8 @@
       "t": "Est-ce compatible avec un téléphone ?"
     },
     "rev:syncthing:qa[1][1]": {
-      "h": "279cde65ed54",
-      "t": "**Syncthing répertorie des applications communautaires pour Android et iPhone, non testées ici.** La synchronisation sur téléphone n'a pas été essayée, donc ces applications peuvent ne pas se comporter comme les versions de bureau."
+      "h": "ea04bce3a1c0",
+      "t": "**Utilisez une application communautaire sur Android ou iPhone.** Syncthing répertorie les options pour chaque téléphone. Nous n'avons pas vérifié la synchronisation mobile."
     },
     "rev:syncthing:qa[1][2]": {
       "h": "73efabd370a7",
@@ -389,8 +389,8 @@
       "t": "Conseils de Syncthing sur les sauvegardes"
     },
     "rev:syncthing:rep:fb[0].love": {
-      "h": "65124ba5fdb7",
-      "t": "**Une personne rapporte des années d’utilisation sans problème.** Une autre trouve la synchronisation facile."
+      "h": "e7524594ba0b",
+      "t": "**Une synchronisation de dossiers simple.** Les utilisateurs de longue date rapportent des années de synchronisation fiable."
     },
     "rev:syncthing:rep:fb[0].miss": {
       "h": "7e45d1e6c0f9",
@@ -453,28 +453,28 @@
       "t": "Dropbox, restauration d’un fichier supprimé"
     },
     "orig:dropbox:perf.summary": {
-      "h": "29ef619ed14d",
-      "t": "Syncthing a transféré 400 petits fichiers vers le second dossier en environ 12 secondes, contre 44 secondes pour Nextcloud. L’ajout d’un fichier de 1 GiB a pris environ 16 secondes avec Syncthing et 42 secondes avec Nextcloud.\n\nModifier seulement 8 MiB au milieu de ce fichier a pris presque autant de temps que de l’envoyer en entier. Nous avons attendu 16 secondes avec Syncthing et 41 secondes avec Nextcloud."
+      "h": "eedc17126d17",
+      "t": "Syncthing a été le plus rapide avec 400 petits fichiers. Dropbox a été le plus rapide avec un seul fichier volumineux et avec une modification de ce fichier. Google Drive a été le plus lent sur les trois tâches."
     },
     "orig:dropbox:perf.scope": {
-      "h": "b2dbdd7905a0",
-      "t": "Temps médian jusqu’à ce que le second dossier dispose d’une copie complète, cinq essais · 26 décembre 2026"
+      "h": "d63962c323e7",
+      "t": "Médiane de trois passages par tâche · Mac · 27 décembre 2026"
     },
     "orig:dropbox:perf.method": {
-      "h": "0a12eddb47e3",
-      "t": "Nous avons mesuré Syncthing 2.2.0 et Nextcloud Desktop 35.0.7 à partir du moment où nous avons placé les fichiers dans un dossier, jusqu’à ce que le second ordinateur de bureau dispose d’une copie complète. Nous avons vérifié deux fois chaque fichier à l’aide de son checksum. Les deux côtés fonctionnaient sur une machine Linux, avec six processeurs logiques et 24 GiB de mémoire chacun. Nextcloud Server 35.0.4, MariaDB 12.3.4 et Redis 8.12.2 partageaient les ressources allouées au côté récepteur."
+      "h": "436e9a7f1f6e",
+      "t": "Le 27 décembre 2026, nous avons synchronisé des fichiers entre deux Mac mini M4 sur le même réseau, de macOS 26.6.2 à 27.2. Nous avons chronométré chaque enregistrement jusqu'à ce que le second Mac dispose d'une copie complète et identique. Nous avons vérifié chaque fichier grâce à sa somme de contrôle SHA-256. Nous avons utilisé 400 fichiers de 16 Kio dans 20 dossiers, un fichier de 256 Mio et une modification de 8 Mio au milieu de ce fichier. Nous avons fait tourner l'ordre et retenu le temps médian de trois séries. La connexion Internet était d'environ 750 Mbps en envoi et de 775 à 845 Mbps en réception."
     },
     "orig:dropbox:perf.limits": {
-      "h": "e13a6acecb0d",
-      "t": "Nous avons alterné l’application lancée en premier et varié le délai avant chaque transfert. Syncthing utilisait une connexion directe, avec la découverte globale, les relais, la traversée NAT, les rapports d’utilisation et les rapports de plantage désactivés. Nous avons conservé les intervalles de vérification par défaut. Syncthing attend 10 secondes pour regrouper les modifications locales. Par défaut, Nextcloud Desktop vérifie toutes les 30 secondes si le serveur contient des modifications. Une modification faite juste avant la vérification suivante peut arriver beaucoup plus vite qu’une modification faite juste après."
+      "h": "6f2269c53db8",
+      "t": "Syncthing 2.2.0 s'est connecté directement. Son attente par défaut d'environ 10 secondes avant la synchronisation compte. Dropbox Basic 283.4.6250 et Google Drive 135.0 ont utilisé leurs serveurs. Drive a diffusé les fichiers en continu, son temps inclut donc leur téléchargement à l'ouverture. Le routage réseau influe sur ces temps."
     },
     "orig:dropbox:perf.evidence": {
       "h": "807d499e54d6",
-      "t": "Méthode de mesure et résultats de chaque essai"
+      "t": "Notre méthode de mesure et chaque essai"
     },
     "orig:dropbox:perf.note": {
       "h": "76a68dc7e25e",
-      "t": "Sur cinq essais, le transfert des 400 fichiers a pris de 12.0 à 13.9 secondes avec Syncthing et de 32.4 à 55.8 secondes avec Nextcloud. Le transfert du fichier de 1 GiB a pris de 15.6 à 18.4 secondes avec Syncthing et de 30.1 à 54.1 secondes avec Nextcloud. Après la modification, Syncthing a pris de 15.94 à 15.96 secondes et Nextcloud de 28.6 à 52.6 secondes."
+      "t": "Sur cinq essais, les 400 fichiers ont pris de 12.0 à 13.9 secondes avec Syncthing et de 32.4 à 55.8 secondes avec Nextcloud. Le fichier de 1 GiB a pris de 15.6 à 18.4 secondes avec Syncthing et de 30.1 à 54.1 secondes avec Nextcloud. Après la modification, Syncthing a pris de 15.94 à 15.96 secondes et Nextcloud de 28.6 à 52.6 secondes."
     },
     "orig:dropbox:perf.short[3520c80bba8b]": {
       "h": "715146fe9aae",
@@ -587,10 +587,6 @@
     "rev:syncthing:story:can-two-people-edit-the-same-file.b[3].img[0].detail": {
       "h": "d053d72a81a0",
       "t": "Modifications récentes"
-    },
-    "rev:syncthing:quickTake": {
-      "h": "61931a1fc8cc",
-      "t": "Activez le versionnage dans **Syncthing** si vous voulez revenir sur une suppression accidentelle. Les suppressions se synchronisent aussi."
     }
   }
 }

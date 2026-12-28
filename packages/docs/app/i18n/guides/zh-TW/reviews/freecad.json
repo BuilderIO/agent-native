@@ -81,8 +81,8 @@
       "t": "**鈑金需要額外設定。** 你需要 SheetMetal 附加元件和一個 Python 相依套件，當 FreeCAD 內建目錄無法載入時，它必須手動安裝。"
     },
     "rev:freecad:v.bad[3]": {
-      "h": "5668eb6df57e",
-      "t": "**FreeCAD 在縮放大型模型時當機。** 它在我們四次計時執行中有一次當機，在更早的一次嘗試中也當機過，不過重試後成功了。"
+      "h": "b0efa0df763b",
+      "t": "**縮放非常大型的模型時，FreeCAD 可能會當機。**這在我們於 Mac 和 Windows 的測試中都發生過。"
     },
     "rev:freecad:win.alt": {
       "h": "363fb836fc74",
@@ -121,8 +121,8 @@
       "t": "FreeCAD 中的灰色支架有兩個孔。視圖從斜角轉為正上方，再轉回來。"
     },
     "rev:freecad:perf": {
-      "h": "c3f52fcdce09",
-      "t": "**SolidCraft 在 Windows 上開啟大型模型、移動零件和匯出模型的速度最快。** SOLIDWORKS 開啟模型和移動零件都比 FreeCAD 快，但 FreeCAD 匯出要快得多。該模型使用了許多相同的零件，因此其他設計的結果可能不同。"
+      "h": "d3f5585b5882",
+      "t": "**在 Windows 上，SolidCraft 開啟大型模型、移動零件與匯出模型三項都最快。** SOLIDWORKS 開啟模型與移動零件比 FreeCAD 快，但 FreeCAD 匯出快得多。這個模型使用了許多相同的零件，因此其他設計的結果可能不同。\n\nFreeCAD 的移動只有第一次較慢。"
     },
     "rev:freecad:method[0][0]": {
       "h": "3dc60a2d4a71",
@@ -345,8 +345,8 @@
       "t": "我可以在 FreeCAD 中使用現有的 STL 或 3MF 檔案嗎？"
     },
     "rev:freecad:qa[4][1]": {
-      "h": "b15e9ed3c313",
-      "t": "**可以，如果您需要重新定位網格。**我們移動了兩種網格，並重新開啟儲存在 FreeCAD 中的副本。\n\n指令碼檢查了座標和面數。我們沒有檢查切片軟體是否會保留列印設定。"
+      "h": "bcc0ddf3a445",
+      "t": "**可以調整 STL 或 3MF 網格的位置。** 重新開啟儲存的 FreeCAD 檔案後，兩種網格都留在新位置。我們沒有確認切片軟體能否保留列印設定。"
     },
     "rev:freecad:qa[4][2]": {
       "h": "e71558569efe",
@@ -357,8 +357,8 @@
       "t": "仔細建立的 SOLIDWORKS 模型可以隨著草圖中的單一變更而更新。"
     },
     "rev:freecad:rep:fb[0].miss": {
-      "h": "f477c5f6eac3",
-      "t": "有位使用者表示會**當機、遺失工作內容**，而且難以管理檔案版本。"
+      "h": "8ffa9f7b16e1",
+      "t": "**更少的當機與更完善的檔案版本管理**，避免心血遺失。"
     },
     "rev:freecad:rep:fb[0].q[0].text": {
       "h": "5e17725fd258",
@@ -377,12 +377,12 @@
       "t": "Family Woodworking，2026 年 3 月 13 日"
     },
     "rev:freecad:rep:fb[1].love": {
-      "h": "b62fe34bac69",
-      "t": "一位使用者發現 FreeCAD 在 1.0 更新後**更容易上手**。另一位則認為編輯可靠度不輸 SOLIDWORKS 或 Onshape。"
+      "h": "6f0d15bf4a59",
+      "t": "更新後**更輕鬆、更穩定的編輯體驗**。"
     },
     "rev:freecad:rep:fb[1].miss": {
-      "h": "074501205569",
-      "t": "一位使用者比較喜歡在 SOLIDWORKS 中工作。另一位表示 FreeCAD 會**意外當機**。"
+      "h": "4bc361ce406a",
+      "t": "**更穩定的編輯表現**，以及更貼近 SOLIDWORKS 的工作流程。"
     },
     "rev:freecad:rep:fb[1].q[0].text": {
       "h": "ba1512427da1",
@@ -513,8 +513,8 @@
       "t": "需要 Premium 方案。"
     },
     "orig:solidworks:perf.summary": {
-      "h": "c3f52fcdce09",
-      "t": "**SolidCraft 在 Windows 上開啟大型模型、移動零件和匯出模型的速度最快。** SOLIDWORKS 開啟模型和移動零件都比 FreeCAD 快，但 FreeCAD 匯出要快得多。該模型使用了許多相同的零件，因此其他設計的結果可能不同。"
+      "h": "d3f5585b5882",
+      "t": "**在 Windows 上，SolidCraft 開啟大型模型、移動零件與匯出模型三項都最快。** SOLIDWORKS 開啟模型與移動零件比 FreeCAD 快，但 FreeCAD 匯出快得多。這個模型使用了許多相同的零件，因此其他設計的結果可能不同。\n\nFreeCAD 的移動只有第一次較慢。"
     },
     "orig:solidworks:perf.scope": {
       "h": "428ce516df11",
@@ -591,10 +591,6 @@
     "rev:freecad:story:moving-assembly.clip.alt": {
       "h": "e567ed1ac76f",
       "t": "在 FreeCAD 的分解圖中，兩顆螺絲從板件上被抬起。"
-    },
-    "rev:freecad:quickTake": {
-      "h": "034a5eff2844",
-      "t": "要做多種尺寸的零件，就選 **FreeCAD**。試算表可以為每個版本設定厚度。"
     }
   }
 }

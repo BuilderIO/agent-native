@@ -5,8 +5,8 @@
       "t": "**Thunderbird는 Google 이벤트를 편집할 수 있습니다.** 공개 예약 페이지와 결제는 앱 밖에 남습니다."
     },
     "alt:google-calendar:quickTake": {
-      "h": "9667196964ab",
-      "t": "**Google Calendar**는 고객 예약이나 시간 과금이 있을 때 맞습니다. **Thunderbird**는 같은 이벤트를 데스크톱에서 무료로 보여줍니다. **Agent-Native Calendar**는 게스트 시간 선택을 맡고, 결제 수납은 미확인입니다."
+      "h": "6f49c5b52c62",
+      "t": "지원 요금제에서 유료 예약 기능을 쓰고 있다면 **Google Calendar**를 유지하세요.\n**Thunderbird**를 사용하면 데스크톱에서 Google 일정을 편집할 수 있어요.\n**Agent-Native Calendar**는 여러 캘린더에 걸쳐 빈 시간을 한눈에 보여줘요."
     },
     "alt:google-calendar:overview": {
       "h": "c0503cb92edf",
@@ -180,10 +180,6 @@
       "h": "09cf945c4bfe",
       "t": "저희가 Agent-Native Calendar를 만들고 있으며, 여기서는 **오픈 소스 버전과 별개인 최신 웹 앱**을 다룹니다."
     },
-    "alt:google-calendar:app:calendar.rev.clip.alt": {
-      "h": "5e64d4eab2a2",
-      "t": "Agent-Native Calendar에서 주간 격자 위에 ‘Orchid 30’ 검색 창이 열립니다. 검색을 닫으면 같은 주가 다시 표시됩니다."
-    },
     "alt:google-calendar:app:calendar.rev.good[0]": {
       "h": "d7388aa5a584",
       "t": "**Google Calendar를 계속 사용하세요.** 변경 사항이 Google Calendar와 동기화돼요."
@@ -193,12 +189,12 @@
       "t": "**가족은 아무것도 바꿀 필요가 없습니다.** 공유 설정은 Google Calendar에서 관리하므로 공유 캘린더는 계속 공유됩니다."
     },
     "alt:google-calendar:app:calendar.rev.good[2]": {
-      "h": "dea0cbdf3472",
-      "t": "**게스트가 시간을 선택할 수 있습니다.** Agent-Native Calendar에서 예약 가능한 시간 중 선택합니다."
+      "h": "a36b7c9aad9e",
+      "t": "**비어 있는 시간을 확인할 수 있습니다.** 예약 페이지에서 이미 예약된 시간은 제외되었습니다."
     },
     "alt:google-calendar:app:calendar.rev.bad[0]": {
-      "h": "32ac46b937d4",
-      "t": "**결제 수금과 맞춤 질문은 확인되지 않았다.** Agent-Native Calendar가 결제를 받거나 게스트에게 자체 질문을 할 수 있는지 확인할 수 없었다."
+      "h": "be02bda77dd6",
+      "t": "**공유하기 전에 예약 링크를 확인하세요.** 호스팅 사이트에서 게스트가 양식을 제출했지만 확인 메시지나 오류가 표시되지 않았습니다. 일정도 생성되지 않았습니다."
     },
     "alt:google-calendar:app:calendar.rev.qa[0].q": {
       "h": "a0004c7e5575",
@@ -269,8 +265,8 @@
       "t": "Google 일정용 무료 데스크톱 캘린더를 원하신다면 **먼저 Thunderbird를 사용해 보세요**. 모드가 마음에 들고 중요한 정보가 없는 Google 계정이 있다면 Agent-Native Calendar를 사용해 보세요. 고객이 예약을 하거나, 예약에 요금을 청구하거나, 휴대전화로 일정을 관리한다면 Google Calendar를 계속 사용하세요."
     },
     "cmp:google-calendar:method": {
-      "h": "6d2f1d666a58",
-      "t": "Google Calendar에 대한 답변은 Google 도움말 페이지를 바탕으로 했습니다. 이 페이지에서는 더 새로운 Agent-Native Calendar 웹 앱을 다룹니다. Focus Blocks 모드에 대한 내용은 공개된 이미지에서 확인했습니다. 확인할 수 없는 내용은 미확인으로 표시했으며, 기능 등급을 매기기에는 미확인 항목이 너무 많습니다. Agent-Native Calendar는 반복 일정이 있는 캘린더 파일 4개를 가져오지 못했습니다. 앱에서는 대신 Google Calendar로 가져오라고 안내했습니다. 테스트한 반복 일정 없는 파일 2개는 가져왔습니다. 저희가 Agent-Native Calendar를 만듭니다. Thunderbird에 대한 평가는 제작사의 코드로 확인한 현재 안정 버전의 무료 데스크톱 캘린더를 기준으로 했습니다. Appointment는 별도의 로그인형 예약 서비스로만 언급했습니다. 이미지는 Linux에서 Thunderbird 153.9 장기 지원 버전을 열어 가상의 메일과 일정을 넣어 확인했습니다. 계정을 연결하거나 기능을 테스트하지는 않았습니다.\n\n이 페이지의 사용자 리뷰를 분류하는 데 Gemini 모델을 사용했습니다. Gemini를 만든 Google은 Google Calendar도 만듭니다.\n\nGoogle Calendar는 Google LLC의 상표입니다. 이 안내서는 Google의 후원이나 제휴를 받지 않습니다."
+      "h": "53ba4a5a842a",
+      "t": "Google Calendar에 대한 답변은 Google 도움말 페이지를 바탕으로 했습니다. 이 페이지에서는 더 새로운 Agent-Native Calendar 웹 앱을 다룹니다. Focus Blocks 모드에 대한 내용은 공개된 이미지에서 확인했습니다. 확인할 수 없는 내용은 미확인으로 표시했으며, 기능 등급을 매기기에는 미확인 항목이 너무 많습니다. Agent-Native Calendar는 공개된 캘린더 파일 12개와 저희가 만든 반복 일정 없는 파일 2개를 가져왔어요. 테스트용으로 만든 반복 일정 파일 4개는 가져오지 못했고, 대신 Google Calendar로 가져오라고 안내했어요. 저희가 Agent-Native Calendar를 만듭니다. Thunderbird에 대한 평가는 제작사의 코드로 확인한 현재 안정 버전의 무료 데스크톱 캘린더를 기준으로 했습니다. Appointment는 별도의 로그인형 예약 서비스로만 언급했습니다. 이미지는 Linux에서 Thunderbird 153.9 장기 지원 버전을 열어 가상의 메일과 일정을 넣어 확인했습니다. 계정을 연결하거나 기능을 테스트하지는 않았습니다.\n\n이 페이지의 사용자 리뷰를 분류하는 데 Gemini 모델을 사용했습니다. Gemini를 만든 Google은 Google Calendar도 만듭니다.\n\nGoogle Calendar는 Google LLC의 상표입니다. 이 안내서는 Google의 후원이나 제휴를 받지 않습니다."
     },
     "cmp:google-calendar:row:views.note": {
       "h": "8f4b346f3235",
@@ -305,8 +301,8 @@
       "t": "Google Calendar에서는 일정과 함께 할 일을 관리할 수 있습니다. Thunderbird에는 캘린더 옆에 할 일 목록이 있습니다. 할 일은 이를 지원하는 캘린더에 저장할 수 있습니다. Agent-Native Calendar에서는 할 일 목록을 찾지 못했습니다."
     },
     "cmp:google-calendar:row:booking.note": {
-      "h": "bf07180f4581",
-      "t": "무료 개인 Google 계정에는 예약 페이지가 하나 제공되지만, Workspace Frontline과 Essentials에는 예약 페이지가 포함되지 않습니다. 게스트는 Agent-Native Calendar에서 예약 가능한 시간 중 선택할 수 있습니다. Thunderbird 데스크톱 캘린더에는 예약 페이지가 없습니다. Thunderbird 제작사가 별도로 제공하는 Appointment 서비스에서 예약 페이지를 만들 수 있으며, Thunderbird 계정으로 로그인해야 합니다."
+      "h": "e9bcc4baddb0",
+      "t": "무료 개인 Google 계정에는 예약 페이지가 하나 제공되지만, Workspace Frontline과 Essentials에는 예약 페이지가 포함되지 않습니다. Agent-Native Calendar는 예약 가능한 시간을 보여 주었지만, 호스팅 사이트에서 게스트가 제출해도 일정이 생성되지 않았습니다. Thunderbird 데스크톱 캘린더에는 예약 페이지가 없습니다. Thunderbird 제작사가 별도로 제공하는 Appointment 서비스에서 예약 페이지를 만들 수 있으며, Thunderbird 계정으로 로그인해야 합니다."
     },
     "cmp:google-calendar:row:conflicts.note": {
       "h": "2c3dcc5a04a4",
@@ -325,8 +321,8 @@
       "t": "Google Calendar는 Google One Premium, Workspace Business Standard 같은 일부 요금제에서 이 알림을 보냅니다. Agent-Native Calendar는 예약한 사람에게 이메일로 알림을 보냅니다. Thunderbird 데스크톱 캘린더에는 예약 페이지가 없습니다. Appointment는 예약 시와 예약 변경 시 게스트에게 이메일을 보냅니다. Appointment에서는 회의 전에 보내는 알림 이메일을 찾지 못했습니다."
     },
     "cmp:google-calendar:row:questions.note": {
-      "h": "f90eba39ed98",
-      "t": "Agent-Native Calendar 예약 페이지에서도 맞춤 질문을 할 수 있습니다. Google Calendar에서는 예약 페이지에 질문을 추가할 수 있습니다. Workspace Frontline과 Essentials에는 예약 페이지가 포함되지 않습니다. Thunderbird 데스크톱 캘린더에는 예약 페이지가 없습니다. Appointment에서는 예약자의 이름, 이메일, 시간대, 언어만 물어볼 수 있으며 직접 질문을 설정하는 기능은 없습니다."
+      "h": "a1290fd01aca",
+      "t": "Agent-Native Calendar 코드에는 맞춤 예약 질문 지원이 들어 있습니다. 실제로 사용해 보지는 않았습니다. Google Calendar에서는 예약 페이지에 질문을 추가할 수 있습니다. Workspace Frontline과 Essentials에는 예약 페이지가 포함되지 않습니다. Thunderbird 데스크톱 캘린더에는 예약 페이지가 없습니다. Appointment에서는 예약자의 이름, 이메일, 시간대, 언어만 물어볼 수 있으며 직접 질문을 설정하는 기능은 없습니다."
     },
     "cmp:google-calendar:row:payments.note": {
       "h": "cbec70e4f702",
@@ -337,12 +333,12 @@
       "t": "Google Calendar에는 iPhone 및 Android 앱이 있습니다. Agent-Native Calendar에는 자체 휴대전화 앱이 없습니다. Thunderbird에는 Android 앱이 있지만 iPhone 앱은 아직 개발 중입니다. 알림을 받으려면 휴대전화에서 Google Calendar를 사용하세요."
     },
     "cmp:google-calendar:fb[0].love": {
-      "h": "e9b8a2bab1de",
-      "t": "**캘린더 공유.** 한 사용자는 공유 Google Calendar가 이전에 쓰던 것보다 “훨씬 잘 작동한다”고 말합니다."
+      "h": "8722bd0d0fbb",
+      "t": "다른 사람과 **캘린더 공유하기**."
     },
     "cmp:google-calendar:fb[0].miss": {
-      "h": "8be37ca07b0a",
-      "t": "**Outlook과 일정 동기화.** 회사에서는 Outlook을, 집에서는 Google Calendar를 사용하는 한 사용자는 HTTP로 두 캘린더를 동기화하는 것이 “완전히 믿을 수 없다”고 말합니다."
+      "h": "1cdf1935a9ad",
+      "t": "업무용과 개인용 캘린더 전반에서 **Outlook과의 더 안정적인 동기화**."
     },
     "cmp:google-calendar:fb[0].q[0].text": {
       "h": "70a5693832da",
@@ -389,8 +385,8 @@
       "t": "Agent-Native Calendar는 무료 Calendly 대안인가요?"
     },
     "cmp:google-calendar:qa[2][1]": {
-      "h": "63bf21e893f3",
-      "t": "게스트는 예약 가능한 시간 중 선택할 수 있습니다. 무료 개인 Google 계정에는 예약 페이지가 하나 기본 제공되니 먼저 이용해 보세요."
+      "h": "a62d4ac573fc",
+      "t": "Agent-Native Calendar는 비어 있는 시간을 보여 주었지만, 게스트에게 확인 메시지가 표시되지 않았고 일정도 생성되지 않았습니다. 무료 개인 Google 계정에는 예약 페이지가 하나 기본 제공되니 먼저 이용해 보세요."
     },
     "cmp:google-calendar:qa[2][2]": {
       "h": "903a4e0d600e",
@@ -537,24 +533,24 @@
       "t": "월 열기, 월 이동, 이벤트 찾기"
     },
     "cmp:google-calendar:add[0].summary": {
-      "h": "e8cd3367d6a1",
-      "t": "**Agent-Native Calendar는 Google Calendar가 필요로 한 시간의 약 3분의 1 만에 이벤트 5개를 찾았습니다.** Agent-Native Calendar는 로컬에서 실행되었습니다. Google Calendar의 시간에는 인터넷 연결이 포함됩니다."
+      "h": "24a64a575c50",
+      "t": "**Agent-Native Calendar는 Google Calendar보다 훨씬 빨리 일정을 찾았습니다.** Agent-Native Calendar는 로컬에서 실행되었습니다. Google Calendar의 시간에는 인터넷 연결 시간이 포함됩니다."
     },
     "cmp:google-calendar:add[0].method": {
       "h": "fcf1764b3148",
       "t": "같은 Mac에서 미리 불러온 5,000개의 가상 이벤트를 가지고 차례를 번갈아 가며 먼저 시작했습니다. 새 페이지를 열고 한 달 전체가 나타날 때까지 기다렸습니다. 2027년 6월부터 10월까지의 이동 5회와 별도로, 이미 아는 이벤트를 검색한 5회의 대기 시간을 합산했습니다. 동작 사이의 간격은 제외했습니다. Agent-Native Calendar의 로컬 버전을 테스트했으므로, 이 결과는 호스팅 버전의 속도를 말해 주지 않습니다.\n\n가져오기는 측정하지 않았습니다. Google Calendar는 5,000개 이벤트가 담긴 파일 한 개를 두 번 시도했지만 이벤트를 전혀 가져오지 못했습니다. 1,000개짜리 파일은 성공했습니다. 250개씩 20개 파일에 나눠 전체 세트를 불러왔습니다."
     },
     "cmp:google-calendar:add[0].gn[Google Calendar]": {
-      "h": "8a6920d5e61c",
-      "t": "Google Calendar는 온라인으로 실행됐습니다. 같은 Mac에 있는 Agent-Native Calendar의 로컬 복사본과 비교했습니다."
+      "h": "73a623512358",
+      "t": "같은 Mac에서 Google Calendar는 온라인으로, Agent-Native Calendar는 로컬로 실행했습니다. Agent-Native Calendar의 호스팅 버전은 테스트하지 않았습니다."
     },
     "cmp:google-calendar:add[0].scope": {
       "h": "77bb340d2881",
       "t": "작업당 세 라운드 · 2026년 12월 27일"
     },
     "cmp:google-calendar:add[0].gn[Agent-Native Calendar]": {
-      "h": "9dac0b175802",
-      "t": "이 등급은 같은 Mac에서 Agent-Native Calendar의 로컬 사본과 온라인 Google Calendar를 비교한 것입니다. 호스팅 버전은 포함하지 않습니다."
+      "h": "73a623512358",
+      "t": "같은 Mac에서 Google Calendar는 온라인으로, Agent-Native Calendar는 로컬로 실행했습니다. Agent-Native Calendar의 호스팅 버전은 테스트하지 않았습니다."
     },
     "cmp:google-calendar:trial.gn[Google Calendar]": {
       "h": "a558a95ac44e",
@@ -569,8 +565,8 @@
       "t": "작업당 세 라운드 · Mac 한 대 · 2026년 12월 27일"
     },
     "cmp:google-calendar:add[1].summary": {
-      "h": "6d7e8494cf11",
-      "t": "**Agent-Native Calendar는 캘린더 전체를 몇 초 만에 가져왔습니다. Thunderbird는 거의 3분이 걸렸습니다.** 같은 Mac에서 Agent-Native Calendar는 월 전환도 더 빨랐고, Thunderbird는 일정 찾기는 약간 더 빨랐습니다."
+      "h": "347376540405",
+      "t": "**Agent-Native Calendar는 Thunderbird보다 훨씬 빠르게 전체 캘린더를 가져왔습니다.** 같은 Mac에서 Agent-Native Calendar는 월 전환도 더 빨랐고, 일정 찾기는 Thunderbird가 약간 더 빨랐습니다."
     },
     "cmp:google-calendar:add[1].method": {
       "h": "a48a41fa4de1",
@@ -583,6 +579,14 @@
     "cmp:google-calendar:add[1].gn[Thunderbird]": {
       "h": "36b8afe0db88",
       "t": "Thunderbird 캘린더와 Agent-Native Calendar를 비교해 시간을 쟀습니다. Thunderbird 메일의 결과는 별도 테스트에서 가져온 것입니다."
+    },
+    "alt:google-calendar:app:calendar.rev.bad[1]": {
+      "h": "3abc55b7e469",
+      "t": "**결제, 할 일 목록, 휴대폰 앱이 없습니다.** 이 기능이 필요하다면 Google Calendar를 계속 쓰세요."
+    },
+    "alt:google-calendar:app:calendar.rev.bad[2]": {
+      "h": "d7ad789d8f94",
+      "t": "**반복 일정은 파일에서 가져오지 못합니다.** 테스트한 네 건 모두 거부했습니다."
     }
   }
 }

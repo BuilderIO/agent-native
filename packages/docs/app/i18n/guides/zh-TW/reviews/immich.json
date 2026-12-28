@@ -25,8 +25,8 @@
       "t": "執行 Immich 需要什麼？"
     },
     "rev:immich:body": {
-      "h": "514ece683d98",
-      "t": "**時間軸和相簿看起來很熟悉，但伺服器要由你自己運作。** 在片段中，我們的 Landscapes 測試相簿中的第一張照片會以全螢幕開啟，並依序切換到接下來的兩張照片，然後關閉回到網格畫面。Agent-Native 版本更簡單，只限在一台 Linux 電腦上使用副本。"
+      "h": "088f5ad3e5d0",
+      "t": "**時間軸和相簿看起來很熟悉，但伺服器要由你自己運作。**Agent-Native 版本更簡單，只限在一台 Linux 電腦上使用副本。"
     },
     "rev:immich:result": {
       "h": "5ac7aac23bbb",
@@ -57,8 +57,8 @@
       "t": "Immich 完整版會將手機照片備份到您管理的伺服器，並讓您依人臉或描述搜尋照片。"
     },
     "rev:immich:v.intro": {
-      "h": "26e66b9062f1",
-      "t": "只備份家庭照片可能會把多年的整理成果落下。**Immich** 需要它的資料庫來恢復相簿和人名。"
+      "h": "b4012ae2f094",
+      "t": "**Immich** 讓你可以將家庭相片保存在自己掌控的伺服器上。若需要手機備份與人臉搜尋功能，請從 Immich 官方網站安裝完整伺服器。"
     },
     "rev:immich:v.good[0]": {
       "h": "75473c53afd9",
@@ -89,16 +89,12 @@
       "t": "Immich 顯示依日期分組的風景照，側邊欄列有相簿、最愛和封存"
     },
     "rev:immich:slides[1].alt": {
-      "h": "6824363fc8da",
-      "t": "Immich 的「旅行精選」相簿，依日期分組顯示燈塔和沙漠照片"
-    },
-    "rev:immich:slides[2].alt": {
       "h": "e9213fdc05d7",
       "t": "Immich 照片檢視器中開啟的一座林木茂密岬角上的燈塔"
     },
     "rev:immich:method[0][0]": {
-      "h": "3331a04c6315",
-      "t": "我們依照完整版本 Immich 4.0.1 的指南操作。我們尚未試用 immich-go 搬移 Google Photos 相片庫；這是 Immich 推薦的獨立命令列工具。"
+      "h": "150be99952dc",
+      "t": "在模擬的 Android 14 手機上，即使關閉應用程式，Immich 應用程式也會將新照片備份到標準 Immich 伺服器。我們沒有測試實體手機、iPhone、關閉螢幕時的備份，或重新啟動手機後的備份。\n\n我們使用 immich-go 將模擬的 Google Takeout 資料夾匯入 Immich 4.0.1。瀏覽器的完整下載逐位元組還原了 21 張不重複原圖中的 20 張。編輯後的副本與原圖堆疊在一起。該次下載僅傳回原圖，但相簿下載同時包含兩者。我們沒有嘗試分開堆疊。來源照片未內嵌日期或位置資訊。"
     },
     "rev:immich:method[1][0]": {
       "h": "2563d97d3ad6",
@@ -117,8 +113,8 @@
       "t": "可以將 Google 相簿的相片庫搬到 Immich 嗎？"
     },
     "rev:immich:compat.body": {
-      "h": "8d5ab79008c4",
-      "t": "**Google Takeout 匯出可能分成多次下載。**一位 Google Photos 使用者回報，Takeout 漏掉了照片。"
+      "h": "681475762ae3",
+      "t": "**請檢查堆疊中的已編輯照片。**在我們的測試樣本中，immich-go 會將編輯後的照片與原圖歸為一組。透過瀏覽器下載整個相片庫時，該組照片只會下載到原圖；下載相簿則會同時包含兩者。"
     },
     "rev:immich:compat.evidence": {
       "h": "b8373b0a951a",
@@ -129,8 +125,8 @@
       "t": "匯入內容"
     },
     "rev:immich:compat.table.takeaway": {
-      "h": "4fa580356668",
-      "t": "**我們尚未測試從 Google Photos 遷移。**我們不知道每一張照片、每個相簿和每則說明是否都能轉移到 Immich。"
+      "h": "f5e0db21201f",
+      "t": "**在您檢查完照片、相簿與說明前，請先保留 Google 相片庫。**我們的範例使用的是模擬的 Takeout 資料夾。"
     },
     "rev:immich:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -153,8 +149,8 @@
       "t": "immich-go 列明支援兩者"
     },
     "rev:immich:compat.table.row[1].c[1]": {
-      "h": "1afff0df43ab",
-      "t": "我們沒有試過；immich-go 的指南列明支援兩者。在 Immich 中建立的相簿和姓名儲存在其資料庫中，因此請**將資料庫與照片一起備份**。"
+      "h": "552733797ac0",
+      "t": "匯入工具列明支援兩者。我們沒有檢查人物姓名。在 Immich 中建立的相簿和姓名儲存在其資料庫中，因此請**將資料庫與照片一起備份**。"
     },
     "rev:immich:story:find-a-photo.heading": {
       "h": "0fd71ae2f0e7",
@@ -181,8 +177,8 @@
       "t": "**手機自動備份需要完整的 Immich 伺服器。**你的手機無法連線到這裡取得的副本。"
     },
     "rev:immich:story:phone-backup.b[1].t[0]": {
-      "h": "c177a1a86002",
-      "t": "你開啟手機應用程式時，它會備份選取的相簿，並且定期在背景備份，預設透過 Wi-Fi 進行。iPhone 會決定背景應用程式何時可以執行，有些 Android 手機會暫停它們以省電。"
+      "h": "6d8a4184e275",
+      "t": "選擇要備份的相簿。在模擬的 Android 14 手機上，即使關閉應用程式，新照片也能傳送到標準 Immich 伺服器。實體手機可能會限制背景上傳以節省電力。"
     },
     "rev:immich:story:share-an-album.heading": {
       "h": "f743e750ab48",
@@ -269,20 +265,20 @@
       "t": "Agent-Native 版的 Immich 是完整版本嗎？"
     },
     "rev:immich:qa[5][1]": {
-      "h": "f7cd23cd3256",
-      "t": "**不行，它需要在 Intel 或 AMD Linux 電腦上安裝 Docker，而且不接受其他裝置的連線。**依描述搜尋、人臉群組和地圖功能都已停用，我們也沒有在此版本中測試手機備份或共用相簿。"
+      "h": "09b2d3a4cb53",
+      "t": "**不行，它需要在 Intel 或 AMD Linux 電腦上安裝 Docker，而且不接受其他裝置的連線。**它無法備份您的手機。依描述搜尋、人臉群組和地圖功能都已停用。我們尚未在此版本中測試共用相簿。"
     },
     "rev:immich:qa[5][2]": {
       "h": "5f82c8293a8e",
       "t": "Agent-Native 版的差異"
     },
     "rev:immich:rep:fb[0].love": {
-      "h": "494f60eec7eb",
-      "t": "**找出舊照片並與家人分享。**一位家長的相簿會自動加入女兒的照片。"
+      "h": "29872d8f1d6b",
+      "t": "**尋找舊照片**，以及分享會自動更新的家庭相簿。"
     },
     "rev:immich:rep:fb[0].miss": {
-      "h": "f0ecd7a635eb",
-      "t": "**匯出整個相片庫。**Google Takeout 可能會將內容拆成多個下載檔案。有使用者回報照片遺失。"
+      "h": "419e0028e112",
+      "t": "**更簡單的整庫匯出方式。**Takeout 可能會將下載檔拆成多個壓縮檔，且有回報指出部分照片遺失。"
     },
     "rev:immich:rep:fb[0].q[0].text": {
       "h": "37177798052b",
@@ -309,12 +305,12 @@
       "t": "Hacker News，2026"
     },
     "rev:immich:rep:fb[1].love": {
-      "h": "cc3cc485cd76",
-      "t": "**保有照片，同時不放棄搜尋功能。**有位使用者現在只用 Google Photos 編輯照片。"
+      "h": "a52b672c21cf",
+      "t": "**真正擁有自己的照片**，同時不必放棄搜尋功能。"
     },
     "rev:immich:rep:fb[1].miss": {
-      "h": "d8801e7c5dda",
-      "t": "**值得信賴的更新。**升級可能需要一些技術知識。有位使用者也覺得，要在保持伺服器私密的情況下與朋友分享照片有點麻煩。"
+      "h": "9364ce19105a",
+      "t": "**更輕鬆的升級流程**，以及在保持伺服器私密的前提下更方便地與朋友分享。"
     },
     "rev:immich:rep:fb[1].q[0].text": {
       "h": "ec9fb30b3f9b",
@@ -393,8 +389,8 @@
       "t": "未測試"
     },
     "rev:immich:note:automatic-phone-backup": {
-      "h": "6b1dcade3a9b",
-      "t": "兩款應用程式都能在 iPhone 和 Android 上自動備份相片，而 Immich 讓您選擇相簿。您需要使用完整版本的 Immich，因為您的手機無法連線到這裡提供的副本。"
+      "h": "552372244bef",
+      "t": "若要自動備份，請使用 Google Photos，或將 Immich 手機應用程式連線到標準 Immich 伺服器。您的手機無法連線到透過 Get 安裝的版本。"
     },
     "rev:immich:note:timeline": {
       "h": "41dbc0415520",
@@ -505,28 +501,16 @@
       "t": "Hacker News, 2025"
     },
     "rev:immich:perf": {
-      "h": "96bf9481dadf",
-      "t": "Google Photos 上傳這些照片快了大約一秒半。Immich 下載相簿快得多，不到五分之一的時間就完成了。兩款應用程式建立相簿都大約需要三秒。"
-    },
-    "rev:immich:slides[3].alt": {
-      "h": "eff54c48bc1d",
-      "t": "Immich 的 Landscapes 相簿以網格顯示 13 張照片。第一張照片是綠色海岸上方的白房子，以全螢幕開啟，然後依序切換到幽暗的山谷和霧氣朦朧的荒原，最後回到網格畫面。"
-    },
-    "rev:immich:slides[3].clip.alt": {
-      "h": "eff54c48bc1d",
-      "t": "Immich 的 Landscapes 相簿以網格顯示 13 張照片。第一張照片是綠色海岸上方的白房子，以全螢幕開啟，然後依序切換到幽暗的山谷和霧氣朦朧的荒原，最後回到網格畫面。"
+      "h": "506bb4f86334",
+      "t": "Google Photos 上傳照片較快。Immich 下載相簿快得多。兩款應用程式建立相簿的時間大致相同。"
     },
     "rev:immich:win.alt": {
-      "h": "6824363fc8da",
-      "t": "Immich 裡的「旅行亮點」相簿，燈塔與沙漠照片依日子分組"
+      "h": "1a77d108cf62",
+      "t": "Immich 顯示依日期分組的風景照，側邊欄列有相簿、最愛和封存"
     },
     "rev:immich:story:share-an-album.clip.alt": {
       "h": "0e9823dae0f9",
       "t": "自架 Immich 4.0.1 顯示虛構的 Coastal Lights 相簿，開啟分享與選項並捲動建立連結表單可查看密碼、到期、元資料、下載與上傳選項，取消後返回相簿且不建立連結"
-    },
-    "rev:immich:quickTake": {
-      "h": "003f752664a8",
-      "t": "用 **Immich** 託管你的家庭照片。它的網頁編輯器可以裁切、旋轉和翻轉圖片。"
     }
   }
 }

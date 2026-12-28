@@ -10,8 +10,6 @@ export const filmcraft: AppGuide = {
   id: "filmcraft",
   name: "FilmCraft",
   path: "/apps/reviews/filmcraft/",
-  quickTake:
-    "Start a new cut in **FilmCraft** if you need editable subtitles. Get installs the web edition shown separately from the Mac app.",
   title: "FilmCraft review: Can a free editor replace Premiere Pro in 2027?",
   description:
     "FilmCraft is a free video editor with a Premiere-style timeline. See how it handles existing edits, SRT captions and 4K exports.",
@@ -63,13 +61,14 @@ export const filmcraft: AppGuide = {
       "**Moving an edit from Premiere can mean rebuilding it.** FilmCraft can’t open Premiere projects, and every timeline we exported from Premiere lost the link to its clips.",
       "**Some camera files won’t open.** FilmCraft doesn’t support camera RAW, and 10-bit 4:2:2 H.264 and HEVC files need a compatible Mac.",
       "**The makers still call it an alpha.** It also gets less testing on Windows and Linux than on the Mac.",
+      "**It can stop during 4K work.** FilmCraft stopped twice with 4K clips, once at the end of an export.",
     ],
   },
   headline: "What will feel familiar from Premiere Pro?",
-  body: "**Your basic cutting habits carry over.** The source clip and your edit sit side by side above the timeline, as they do in Premiere, and the keys you use to trim, such as Q and W, are the same. A clip’s effect settings open in a tab beside its source, as pictured here.\n\n**You won’t wait long to find a shot.** In the Mac app you barely wait for the picture as you jump around an HD edit. We haven’t timed the version you install here.",
+  body: "**Your basic cutting habits carry over.** The source clip and your edit sit side by side above the timeline, as they do in Premiere, and the keys you use to trim, such as Q and W, are the same. A clip’s effect settings open in a tab beside its source, as pictured here.\n\n**You won’t wait long to find a shot.** In the Mac app you barely wait for the picture as you jump around an HD edit, but exporting to ProRes was very slow. We haven’t timed the version you install here.",
   result:
     "**A 4K export can fail without leaving a file.** FilmCraft stopped twice while we worked with 4K clips, once at the end of an export, though another export with the same settings worked.",
-  snag: "**We haven’t cut a full film by hand in FilmCraft**, or tested how it recovers after a crash.",
+  snag: "**Save a copy before a long edit.** Crash recovery is still unverified.",
   comparison: "Features",
   tradeoff:
     "**Most of the everyday editing list is here**, including multicam, nested sequences and a mixer.\n\n**Automatic captions and audio or effects plug-ins are missing.** FilmCraft can’t transcribe speech or load VST3, Audio Units or OpenFX plug-ins.",
@@ -85,7 +84,7 @@ export const filmcraft: AppGuide = {
           app: "Premiere project (.prproj)",
           cells: [
             { status: "missing", text: "Not supported" },
-            "FilmCraft can’t open them. A later test build has partial support, which we haven’t tried.",
+            "FilmCraft can’t open them.",
           ],
         },
         {
@@ -188,7 +187,7 @@ export const filmcraft: AppGuide = {
       kind: "images",
       id: "color",
       heading: "Can FilmCraft grade a shot without plug-ins?",
-      body: "**Watch the scopes as you adjust the shot.** In FilmCraft’s web editor, moving the Temperature slider changes the color of the mountains and shifts the red and blue graphs beside the picture.\n\nThe Mac screenshots show the same waterfall in both editors. FilmCraft also has separate wheels for shadows, midtones and highlights. We haven’t tried those wheels.\n\n**A look that depends on an OpenFX plug-in needs rebuilding**, because FilmCraft can’t load one.",
+      body: "**Watch the scopes as you adjust the shot.** In FilmCraft’s web editor, moving the Temperature slider changes the color of the mountains and shifts the red and blue graphs beside the picture.\n\nThe Mac screenshots show the same waterfall in both editors. FilmCraft also has separate wheels for shadows, midtones and highlights.\n\n**A look that depends on an OpenFX plug-in needs rebuilding**, because FilmCraft can’t load one.",
       images: [
         {
           label: "FilmCraft",
@@ -240,8 +239,7 @@ export const filmcraft: AppGuide = {
   ],
   studies: {},
   notes: {
-    prproj:
-      "FilmCraft can’t open Premiere project files. A later test build has partial import, which we haven’t tried.",
+    prproj: "FilmCraft can’t open Premiere project files.",
     multicam:
       "In FilmCraft 0.21.1 for Mac, we switched cameras twice during playback. Both cuts appeared in the exported MP4. We haven’t tried switching cameras in Premiere Pro.",
     nest: "Both let you use one sequence as a clip in another. We haven’t built a nested edit in either app.",
@@ -254,13 +252,13 @@ export const filmcraft: AppGuide = {
     cutout:
       "Premiere’s Object Mask outlined a person in one frame. We didn’t check tracking. FilmCraft lacks that tool. Its Ultra Key removed a flat green background from a drawn shape, but the soft edge narrowed and picked up a slight tint.",
     steady:
-      "FilmCraft’s stabilizer only corrects in two dimensions. We haven’t tried it on handheld footage.",
+      "FilmCraft’s Warp Stabilizer left the shake in our exported test clip.",
     linux: "FilmCraft gets less testing on Windows and Linux than on the Mac.",
     exchange:
       "None of the 12 timelines we exported from Premiere opened correctly in FilmCraft, which couldn’t link their clips. Premiere reopened its own OpenTimelineIO and AAF exports without their color adjustments. When FilmCraft reopened its own Final Cut Pro 7 XML and AAF exports, both were missing a title.",
     srt: "Premiere and FilmCraft can import and save SRT subtitles. FilmCraft also burned the words into MP4 and MOV exports with sound.",
     color:
-      "Both have wheels and scopes. We haven’t graded a shot with FilmCraft’s wheels.",
+      "Both editors have color wheels and scopes. FilmCraft’s web editor kept the color change in the exported video.",
   },
   method: [
     [

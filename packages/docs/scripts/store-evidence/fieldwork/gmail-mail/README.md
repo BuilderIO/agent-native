@@ -37,3 +37,19 @@ Times in milliseconds, in round order. Each job uses the median of all three run
 | Agent-Native Mail | Open the inbox           |   18399 |   17913 |   17922 |
 | Agent-Native Mail | Search by subject        |    1985 |    2206 |    1818 |
 | Agent-Native Mail | Open a 44-message thread |    2034 |    1978 |    2096 |
+
+## Why Mail’s times differ on our Gmail and Superhuman pages
+
+Agent-Native Mail got an A against Gmail and a C against Superhuman. Each grade compares only the two apps in that test, so the letters can’t be ranked against each other.
+
+|                     | Gmail test                                                           | Superhuman test                    |
+| ------------------- | -------------------------------------------------------------------- | ---------------------------------- |
+| Search clock starts | Click on a link in a new tab                                         | Return, with the app already open  |
+| Search clock stops  | The matching result is visible, after picking a suggestion if needed | The matching row has settled       |
+| Searches per round  | One                                                                  | Seven, added up                    |
+| Mail’s median       | 4.60 s for one, including loading the app                            | 0.64 s for all seven               |
+| Inbox clock starts  | Click on a link in a new tab                                         | Click on a link in a new tab       |
+| Inbox clock stops   | Ten readable rows for two frames                                     | Ten readable subjects and previews |
+| Mail’s inbox median | 1.52 s                                                               | 2.53 s                             |
+
+The two searches are different jobs. The inbox jobs are close to the same, but we ran them in separate sessions on December 27, 2026. We don’t know why Mail’s inbox took about a second longer in the Superhuman test.

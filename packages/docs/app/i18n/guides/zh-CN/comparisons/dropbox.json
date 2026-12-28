@@ -5,8 +5,8 @@
       "t": "**Nextcloud 需要服务器来提供 Dropbox 式分享链接。** Syncthing 无需中央服务器，把副本放在你的电脑上。"
     },
     "alt:dropbox:quickTake": {
-      "h": "e340312492e8",
-      "t": "**Dropbox** 客户每天打开分享链接时用。**Nextcloud** 要那些链接加服务器在线副本时用。**Syncthing** 自己电脑间私密同步时用。"
+      "h": "35130784148f",
+      "t": "生成任何人都能打开的分享链接用 **Google Drive**。\n从自有服务器分享文件选 **Nextcloud**。\n在多台自己的电脑之间私密同步用 **Syncthing**。"
     },
     "alt:dropbox:overview": {
       "h": "b6464aff823a",
@@ -497,8 +497,8 @@
       "t": "如果文件归你所有，流式传输的文件仍会占用 Google 存储空间。删除的文件会在回收站中保留 30 天，之后将永久删除。请在此之前从回收站恢复。**下载 ZIP 中的全部 17 个文件都保留了原来的名称、位置和内容。**"
     },
     "orig:dropbox:win.alt": {
-      "h": "09adb6282a4f",
-      "t": "Dropbox 搜索结果中显示 Packing list.csv"
+      "h": "19362bbb2618",
+      "t": "Dropbox 以列表视图显示 Garden Club 文件夹中的十个文件。"
     },
     "orig:dropbox:plans": {
       "h": "6330249a3be0",
@@ -525,8 +525,8 @@
       "t": "Dropbox，恢复已删除的文件"
     },
     "orig:dropbox:perf.summary": {
-      "h": "5ffed6bd6b3f",
-      "t": "400 个小文件时 Syncthing 最快。单个大文件以及对该文件的修改，Dropbox 最快。三个任务里 Google Drive 都最慢。Syncthing 从 A (100) 变成了 B (76.6)，因为先前的测试只把它和 Nextcloud 比较，而这次测试把它和 Dropbox、Google Drive 一起比较。"
+      "h": "eedc17126d17",
+      "t": "400 个小文件时 Syncthing 最快。单个大文件以及对该文件的修改，Dropbox 最快。三个任务里 Google Drive 都最慢。"
     },
     "orig:dropbox:perf.scope": {
       "h": "d63962c323e7",
@@ -697,8 +697,8 @@
       "t": "每项任务三轮的中位数 · Mac · 2026年12月27日"
     },
     "cmp:dropbox:trial.summary": {
-      "h": "5ffed6bd6b3f",
-      "t": "400 个小文件时 Syncthing 最快。单个大文件以及对该文件的修改，Dropbox 最快。三个任务里 Google Drive 都最慢。Syncthing 从 A (100) 变成了 B (76.6)，因为先前的测试只把它和 Nextcloud 比较，而这次测试把它和 Dropbox、Google Drive 一起比较。"
+      "h": "eedc17126d17",
+      "t": "400 个小文件时 Syncthing 最快。单个大文件以及对该文件的修改，Dropbox 最快。三个任务里 Google Drive 都最慢。"
     },
     "cmp:dropbox:trial.method": {
       "h": "0778e167ed89",
@@ -707,10 +707,6 @@
     "cmp:dropbox:trial.gn[Syncthing]": {
       "h": "fe2989f25cf7",
       "t": "Syncthing 在两台 Mac 之间直接发送文件。我们把同步前约 10 秒的默认等待也计入了。"
-    },
-    "cmp:dropbox:trial.gn[Nextcloud]": {
-      "h": "5b3adf4f51d5",
-      "t": "我们在 Linux 上单独测试了 Nextcloud 与 Syncthing 的对比。它的分数不能直接与另外三个比较。"
     },
     "cmp:dropbox:qa[0][0]": {
       "h": "c7ec3efb5d32",
@@ -873,16 +869,16 @@
       "t": "我们用了流式模式，所以计时包括打开时下载文件的时间。"
     },
     "cmp:dropbox:add[0].scope": {
-      "h": "07fe249648f4",
-      "t": "每项任务七轮的中位数 · Mac · 2026年12月27日"
+      "h": "3a7bfbb45666",
+      "t": "每项任务五轮的中位数 · Mac · 2026年12月28日"
     },
     "cmp:dropbox:add[0].summary": {
-      "h": "3cc13e81d6a3",
-      "t": "**在两台 Mac 之间传送 400 个小文件和同步一处修改，Syncthing 比 Nextcloud 快。**256 MiB 文件在两者中到达时间相近。"
+      "h": "934166ec890f",
+      "t": "**在两台 Mac 之间移动大量小文件，Syncthing 最快，领先于 Nextcloud，Dropbox 则远远落后。** 大文件在三者中的到达时间大致相似。对于文件编辑，Dropbox 和 Syncthing 都远快于 Nextcloud。"
     },
     "cmp:dropbox:add[0].method": {
-      "h": "8ae44541ccf7",
-      "t": "2026年12月27日，我们在同一网络中的两台 M4 Mac mini（16 GB 内存、macOS 26.6.2）之间同步文件，使用 Syncthing 2.2.0，以及 Nextcloud Desktop 35.0.7 搭配运行在发送端 Mac 上的 Nextcloud Server 35.0.4。从每次保存起，计到第二台 Mac 拥有完整一致的副本为止，并用 SHA-256 核对。我们使用 20 个文件夹中的 400 个 16 KiB 文件、一个 256 MiB 文件，以及该文件中部的 8 MiB 修改。每个应用的每项任务做七次，先后顺序轮换，取中间时间。每次保存前随机等待 31 到 60 秒。Nextcloud 客户端约每 30 秒向服务器查询一次更改，我们没有添加其推送服务，因此用时波动很大。Syncthing 直接连接，同步前约等待 10 秒。有一轮 Nextcloud 因我们自己到服务器的连接中断而停止，所以重做了大文件和修改。这是与 Dropbox 和 Google Drive 那次分开的另一项测试，使用同类的其他 Mac。Nextcloud 的评分来自与 Syncthing 的那次测试。"
+      "h": "3da45e6b3c98",
+      "t": "2026年12月28日，我们在同一网络内两台运行 macOS 26.6.2 的 M4 Mac mini 之间同步文件，使用 Dropbox Basic 283.4.6250、Syncthing 2.2.0，以及 Nextcloud Desktop 35.0.7 和运行在发送端 Mac 上的 Nextcloud Server 35.0.4。每次从保存开始计时，直到第二台 Mac 拥有完整且相同的副本，并用 SHA-256 校验。我们使用了分布在 20 个文件夹中的 400 个 16 KiB 文件、一个 256 MiB 文件，以及该文件中间的 8 MiB 修改。每个应用每项任务做五次，我们轮换先后顺序，取中间值。每次保存前随机等待 30 至 60 秒。Dropbox 通过其服务器同步。Syncthing 直接连接，同步前会等待约 10 秒。Nextcloud 通过我们转发的连接访问发送端 Mac 上的服务器。第三轮中该连接中断，因此我们用一组新文件重做了 Nextcloud 的小文件任务。多项任务各轮用时波动很大，因此接近的中间值并不代表明显差异。本次测试不包括 Google Drive。"
     }
   }
 }

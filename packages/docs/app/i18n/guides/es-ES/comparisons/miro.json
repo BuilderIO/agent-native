@@ -5,8 +5,8 @@
       "t": "**Nuestra invitada reabrió un enlace de Excalidraw y vio el dibujo más reciente.** Un enlace de Mermaid Live Editor entrega una copia a cada visitante."
     },
     "alt:miro:quickTake": {
-      "h": "aab7d014206e",
-      "t": "Elige **Miro** para talleres facilitados con temporizadores, votación y muchos invitados. Boceta en vivo en grupos pequeños con **Excalidraw**. Mantén los diagramas como texto junto al código en **Mermaid Live Editor**."
+      "h": "8ad3aed84738",
+      "t": "Elige **Miro** para talleres guiados con temporizadores, votaciones y muchos invitados.\nDibuja en vivo en grupos pequeños con **Excalidraw**.\nGuarda diagramas como texto junto al código en **Mermaid Live Editor**."
     },
     "alt:miro:overview": {
       "h": "30c07e14be13",
@@ -517,8 +517,8 @@
       "t": "**Un sitio para todo.** Los equipos usan Miro para diagramas, retrospectivas y compartir ideas tempranas. La gente dice que ayuda a participar a todo el mundo."
     },
     "cmp:miro:fb[0].miss": {
-      "h": "5e3791cf3fdc",
-      "t": "**Volver a encontrar cosas en un tablero grande puede costar.** A una persona no le gustó el precio, otra esperó 15 segundos para un tablero en blanco y dos sintieron que Miro tenía demasiadas funciones."
+      "h": "f648a87b40c0",
+      "t": "**Encontrar elementos en tableros grandes.** El coste, los tiempos de carga y la cantidad de herramientas también reciben críticas."
     },
     "cmp:miro:fb[0].q[0].text": {
       "h": "1453930b6b09",
@@ -549,8 +549,8 @@
       "t": "**Rapidez y calma.** La gente lo abre, esboza la idea y la comparte sin pedir a nadie que se registre."
     },
     "cmp:miro:fb[1].miss": {
-      "h": "b56f54c7131a",
-      "t": "**Una persona quiere un aspecto más pulido para clientes.** Otras quieren una forma más fácil de organizar sus dibujos, texto en negrita y flechas con mejor comportamiento."
+      "h": "a60beda212ca",
+      "t": "**Un acabado más cuidado para trabajos de clientes** y formas más sencillas de organizar dibujos, dar estilo al texto y trazar flechas."
     },
     "cmp:miro:fb[1].q[0].text": {
       "h": "f9f1c28a823a",
@@ -701,8 +701,8 @@
       "t": "Cómo cronometramos ambas aplicaciones y cada ronda"
     },
     "orig:miro:perf.summary": {
-      "h": "5da9774b1098",
-      "t": "**Excalidraw reabrió un tablero concurrido casi al instante. Miro tardó poco más de tres segundos.** Excalidraw también copió notas y añadió fotos más rápido. Borrar, exportar y ampliar tardaron mucho menos de un segundo en ambas aplicaciones. En tableros más pequeños, la diferencia puede ser más difícil de notar."
+      "h": "dd204a9c0306",
+      "t": "**Excalidraw reabrió un tablero lleno mucho antes que Miro.** También copió notas y añadió fotos más rápido. Borrar, exportar y hacer zoom se sintieron rápidos en ambas apps. En tableros más pequeños, la diferencia quizá cueste más de notar."
     },
     "orig:miro:perf.scope": {
       "h": "42358f5072fb",
@@ -721,20 +721,20 @@
       "t": "Tiempos medianos de tres tareas en un tablero con 1,600 notas adhesivas, tres rondas por aplicación · 27 de diciembre de 2026"
     },
     "cmp:miro:trial.summary": {
-      "h": "5da9774b1098",
-      "t": "**Excalidraw reabrió un tablero concurrido casi al instante. Miro tardó poco más de tres segundos.** Excalidraw también copió notas y añadió fotos más rápido. Borrar, exportar y ampliar tardaron mucho menos de un segundo en ambas aplicaciones. En tableros más pequeños, la diferencia puede ser más difícil de notar."
+      "h": "dd204a9c0306",
+      "t": "**Excalidraw reabrió un tablero lleno mucho antes que Miro.** También copió notas y añadió fotos más rápido. Borrar, exportar y hacer zoom se sintieron rápidos en ambas apps. En tableros más pequeños, la diferencia quizá cueste más de notar."
     },
     "cmp:miro:trial.method": {
       "h": "68b836a64b83",
       "t": "El 27 de diciembre de 2026, usamos ambas aplicaciones web en Chrome 159.0.8154.113 en un Mac mini (M4, 10 núcleos, 16 GB de memoria, macOS 27.2). Ambos tableros contenían las mismas 1,600 notas adhesivas, con el mismo texto, los mismos tamaños y las mismas posiciones. Tras practicar, realizamos tres rondas, alternando qué aplicación iba primero, y tomamos el tiempo intermedio. La primera décima de segundo de retraso respecto a la aplicación más rápida no resta puntos. Medimos desde que se pulsa la tecla, se hace clic o se suelta el elemento hasta el último cambio visible en el tablero. Una tarea solo cuenta para la nota si al menos una de las aplicaciones necesita un segundo o más. Miro guarda los tableros en sus servidores, por lo que sus tiempos incluyen nuestra conexión a Internet. Usamos su plan gratuito. Excalidraw guardó el dibujo en el navegador. Ambas aplicaciones ya se habían abierto antes en este navegador, por lo que una primera visita puede tardar más. Para el tiempo de apertura de Miro, excluimos su asistente de IA, que mostró una sugerencia antigua durante unos segundos más. Si la incluyéramos, Miro tardaría casi seis segundos y aun así obtendría una D. Las fotos eran JPEG generados por ordenador de unos 1.5 MB cada uno. Medimos hasta que las diez estuvieron en el tablero y no comprobamos cuándo Miro terminó de subirlas. No medimos el dibujo a mano ni el trabajo colaborativo."
     },
     "cmp:miro:trial.gn[Miro]": {
-      "h": "cb7b174819e4",
-      "t": "Esta nota compara el plan gratuito de Miro con Excalidraw en un tablero con 1,600 notas."
+      "h": "8eb2d3a24d3f",
+      "t": "Excalidraw volvió a abrir un tablero guardado en el navegador. Miro cargó el suyo por internet, así que la espera puede variar según tu conexión."
     },
     "cmp:miro:trial.gn[Excalidraw]": {
-      "h": "56925c75be4d",
-      "t": "Esta nota compara Excalidraw solo con Miro en un tablero con 1,600 notas."
+      "h": "8eb2d3a24d3f",
+      "t": "Excalidraw volvió a abrir un tablero guardado en el navegador. Miro cargó el suyo por internet, así que la espera puede variar según tu conexión."
     }
   }
 }

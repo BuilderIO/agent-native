@@ -45,20 +45,20 @@
       "t": "**휴대폰에서 편집하거나, 클라우드 동기화 또는 공유 웹 앨범이 필요하다면 Lightroom을 선택하세요.** LightCraft는 한 컴퓨터에서 사진 촬영분을 관리하므로 직접 공유 방법을 마련해야 합니다."
     },
     "rev:lightcraft:takeaway": {
-      "h": "03497e78f217",
-      "t": "**alpha의 한계와 달라지는 RAW 색상을 받아들일 수 있다면, 독립 실행 앱이 단일 컴퓨터 편집에 맞습니다.** 대용량 RAW 내보내기가 여기서 제공하는 웹 버전을 충돌시켜 Get을 일시 중단했습니다.\n\n휴대폰으로 편집하거나 웹 앨범을 공유하거나 완성된 편집 결과물을 수년간 같은 모습으로 유지해야 한다면 Lightroom을 유지하세요."
+      "h": "4a1bcf00eac1",
+      "t": "**alpha의 한계와 달라지는 RAW 색상을 받아들일 수 있다면, LightCraft가 단일 컴퓨터 편집에 맞습니다.**\n\n휴대폰으로 편집하거나 웹 앨범을 공유하거나 완성된 편집 결과물을 수년간 같은 모습으로 유지해야 한다면 Lightroom을 유지하세요."
     },
     "rev:lightcraft:feedback": {
       "h": "463db13fb849",
       "t": "한 사용자는 LightCraft의 레이아웃이 Lightroom과 매우 비슷하다고 했습니다. 다른 사용자는 사진을 보기 좋게 만들지 못했고, 또 다른 사용자는 마스킹 기능에 실망했습니다."
     },
     "rev:lightcraft:desc": {
-      "h": "187905c3ab23",
-      "t": "LightCraft는 Lightroom과 익숙한 레이아웃을 갖췄습니다. 테스트한 웹 버전에서는 대용량 RAW 내보내기 중 앱이 다운되어 현재 Get을 일시 중지했습니다."
+      "h": "ea040b7f1215",
+      "t": "LightCraft는 Lightroom과 익숙한 레이아웃을 갖췄습니다. Lightroom 설정이 같아도 색상이 다를 수 있습니다."
     },
     "rev:lightcraft:v.intro": {
-      "h": "a1eff1c18d05",
-      "t": "Lightroom 프리셋은 Adobe 프로필에 기대고 있으면 **LightCraft**에서 다른 색을 만들 수 있습니다."
+      "h": "3061773df65a",
+      "t": "**LightCraft**는 RAW 사진을 편집할 수 있는 익숙한 Lightroom 컨트롤을 제공합니다. Lightroom 설정이 같아도 색상이 다를 수 있습니다."
     },
     "rev:lightcraft:v.good[0]": {
       "h": "ef3a42ccd28d",
@@ -73,8 +73,8 @@
       "t": "**원본은 그대로 유지됩니다.** 데스크톱 앱은 편집 내용을 컴퓨터에 별도로 저장합니다."
     },
     "rev:lightcraft:v.bad[0]": {
-      "h": "f4f75632b461",
-      "t": "예고 없이 앱이 **대용량 RAW를 내보내는 중 충돌해** Get을 일시 중단했습니다. 편집 내용은 유지되었고, 적은 수의 사진은 내보낼 수 있었습니다."
+      "h": "2dfdf4584f30",
+      "t": "**Lightroom Classic 카탈로그를 가져오려면 Mac 앱을 사용하세요.**"
     },
     "rev:lightcraft:v.bad[1]": {
       "h": "f92bfc77cfd8",
@@ -117,8 +117,8 @@
       "t": "LightCraft 사진 격자에 금어초, 마터호른, 해안의 등대가 보임. 마터호른을 열면 작은 사진 띠 위에 크게 표시되고, 다시 격자로 돌아옴."
     },
     "rev:lightcraft:perf": {
-      "h": "d925cef13833",
-      "t": "테스트에서 **Lightroom Classic은 darktable보다 거의 두 배 빠르게 RAW 사진을 내보냈습니다.** RawTherapee는 눈에 띄게 더 오래 걸리고, LightCraft는 제공업체 공식 릴리스에는 없는 충돌 수정 버전을 써도 몇 분이 걸릴 수 있습니다.\n\n새 폴더를 여는 속도는 darktable과 RawTherapee 모두 거의 즉각적으로 느껴지며, 일괄 밝기 조정은 darktable이 가장 빠릅니다."
+      "h": "5262814b4442",
+      "t": "테스트에서 **Lightroom Classic은 darktable보다 거의 두 배 빠르게 RAW 사진을 내보냈습니다.** RawTherapee는 더 오래 걸렸고 LightCraft가 가장 느렸습니다.\n\n새 폴더를 여는 속도는 darktable과 RawTherapee 모두 거의 즉각적으로 느껴지며, 일괄 밝기 조정은 darktable이 가장 빠릅니다."
     },
     "rev:lightcraft:method[0][0]": {
       "h": "c013dbbc61ce",
@@ -129,16 +129,16 @@
       "t": "LightCraft 제작진은 0.23.0 버전에서 Adobe 목록에 있는 카메라 모델 1,446개 중 557개 모델의 파일을 확인했습니다."
     },
     "rev:lightcraft:method[2][0]": {
-      "h": "51d7f8fb1e13",
-      "t": "0.23.0 웹 에디션에서 카탈로그 가져오기와 RAW 내보내기를 확인했습니다. 메가픽셀 42 이하의 개별 RAW 사진 다섯 개 모두 전체 크기로 내보냈고, 45에서 60 메가픽셀 사이의 사진 네 개(Nikon D850, Canon EOS R5, Fujifilm GFX 50R, Sony a7R IV)는 모두 메시지 없이 충돌했습니다. 메가픽셀 30 이하 사진 12개와 20개 배치는 내보냈고, 더 작은 사진 14개 배치는 두 번 모두 작동했습니다. 메가픽셀 42 사진이 든 배치는 여덟 번 시도 중 여섯 번 충돌했습니다. 큰 RAW 사진 20개에 대한 별도 배치 테스트에서는 시도 다섯 번이 파일을 만들지 못했습니다(한 번은 macOS 27.2를 실행하는 M4 Mac mini의 눈에 보이는 창에서, 네 번은 숨긴 상태에서 실행했습니다)."
+      "h": "7f613c04e2b1",
+      "t": "Agent-Native 0.2.2490 · 메모리가 16GB인 Mac 한 대에서 LightCraft로 소니 61MP RAW 사진을 원본 크기로 내보냈습니다. JPEG를 다시 열었을 때 크기는 9504 × 6336픽셀이었습니다. 여러 종류의 사진을 일괄 내보낸 ZIP에서 일곱 장 모두 원본 크기로 열렸습니다.\n\n이전 웹 버전 테스트 · 0.23.0 웹 에디션에서 카탈로그 가져오기와 RAW 내보내기를 확인했습니다. 메가픽셀 42 이하의 개별 RAW 사진 다섯 개 모두 전체 크기로 내보냈고, 45에서 60 메가픽셀 사이의 사진 네 개(Nikon D850, Canon EOS R5, Fujifilm GFX 50R, Sony a7R IV)는 모두 메시지 없이 충돌했습니다. 메가픽셀 30 이하 사진 12개와 20개 배치는 내보냈고, 더 작은 사진 14개 배치는 두 번 모두 작동했습니다. 메가픽셀 42 사진이 든 배치는 여덟 번 시도 중 여섯 번 충돌했습니다. 큰 RAW 사진 20개에 대한 별도 배치 테스트에서는 시도 다섯 번이 파일을 만들지 못했습니다(한 번은 macOS 27.2를 실행하는 M4 Mac mini의 눈에 보이는 창에서, 네 번은 숨긴 상태에서 실행했습니다).\n\n**JPEG가 나타나지 않아도 편집 내용은 그대로 남아 있었다.** LightCraft web 0.23.0에서 Canon RAW 파일 하나만으로 따로 시도한 경우, Export 창은 오류 메시지 없이 열린 상태로 남았다. Chrome을 종료하고 다시 열었을 때도 Exposure는 여전히 +1로 유지되어 있었다."
     },
     "rev:lightcraft:method[3][0]": {
       "h": "ee21f6f4bf0b",
       "t": "Mac용 LightCraft 0.23.0에서 Canon RAW 사진이 열렸습니다. Lightroom 10.1과 Mac용 LightCraft 0.23.0에서 사진을 비교하고 하늘을 어둡게 했습니다. 각 앱에서 그라데이션을 따로 적용해 두 사진의 편집 영역은 약간 다릅니다. Lightroom과 Mac용 LightCraft 0.22.0에서 별점과 플래그를 확인했습니다. LightCraft 웹 버전에서는 Sky와 Subject를 사용해 봤습니다. 호수 사진의 하늘에 그라데이션을 그리고 Exposure를 +2.34로 설정했습니다. 오로라 JPEG에서는 Noise Reduction을 58로 설정했습니다."
     },
     "rev:lightcraft:method[4][0]": {
-      "h": "5c54986fb86f",
-      "t": "별점을 확인하기 위해 Mac용 LightCraft 0.22.0에서 Metadata를 All로 설정해 JPEG를 내보냈습니다. 별 5개가 EXIF와 XMP에 기록되어 있었습니다. 두 항목 어디에서도 Pick 플래그를 찾지 못했고, 해당 JPEG를 Lightroom에서 열어 보지는 않았습니다. "
+      "h": "9e162408dece",
+      "t": "Mac에서 Agent-Native Desktop 0.2.2508의 Get을 통해 LightCraft 0.23.0을 설치했습니다. GPX 파일에서 위치를 추가한 뒤 표시된 메시지는 확인했지만, 내보낸 사진의 좌표는 확인하지 않았습니다.\n\n별점을 확인하기 위해 Mac용 LightCraft 0.22.0에서 Metadata를 All로 설정해 JPEG를 내보냈습니다. 별 5개가 EXIF와 XMP에 기록되어 있었습니다. 두 항목 어디에서도 Pick 플래그를 찾지 못했고, 해당 JPEG를 Lightroom에서 열어 보지는 않았습니다. "
     },
     "rev:lightcraft:method[4][1]": {
       "h": "6a91b2367555",
@@ -165,8 +165,8 @@
       "t": "준비물"
     },
     "rev:lightcraft:compat.table.takeaway": {
-      "h": "78c307cc3a3a",
-      "t": "아래 내보내기 결과는 여기서 제공하는 웹 버전에 적용되며, 이 버전에서는 **45메가픽셀에서 60메가픽셀 파일과 42메가픽셀 배치가 충돌했습니다.**"
+      "h": "15dad8addf0e",
+      "t": "**LightCraft는 16 GB 메모리의 Mac에서 61 MP Sony RAW 사진을 원본 크기로 내보냈습니다.**"
     },
     "rev:lightcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -177,20 +177,20 @@
       "t": "예상 결과"
     },
     "rev:lightcraft:compat.table.row[0].c[0]": {
-      "h": "b4e0d6264cd6",
-      "t": "최대 42 MP 원본 크기"
+      "h": "725fcc79c4f0",
+      "t": "61 MP · 원본 크기"
     },
     "rev:lightcraft:compat.table.row[0].c[1]": {
-      "h": "787f34ef27d0",
-      "t": "메가픽셀 42 이하의 단일 RAW 사진은 전체 크기로 내보냈습니다. **45에서 60 메가픽셀 사이의 사진은 경고 없이 앱을 충돌시켜** 내보낸 파일을 남기지 않았습니다."
+      "h": "55efcceaa0ed",
+      "t": "JPEG를 다시 열었을 때 크기는 9504 × 6336픽셀이었습니다."
     },
     "rev:lightcraft:compat.table.row[1].c[0]": {
-      "h": "ee28f82fe6a1",
-      "t": "42 MP 사진이 포함된 배치 8개 중 6개에서 앱이 다운됨"
+      "h": "73dc739235b1",
+      "t": "7/7 · 원본 크기"
     },
     "rev:lightcraft:compat.table.row[1].c[1]": {
-      "h": "5c01d286fc9a",
-      "t": "더 작은 RAW 배치(최대 30메가픽셀)는 정상적으로 내보내졌습니다. **42메가픽셀 이상의 사진을 포함한 배치는 반복해서 충돌했고 파일을 하나도 만들지 못했습니다.**"
+      "h": "021f017f18d7",
+      "t": "여러 종류의 사진을 일괄 내보낸 ZIP에서 일곱 장 모두 원본 크기로 열렸습니다."
     },
     "rev:lightcraft:compat.table.row[2].c[0]": {
       "h": "3e1bfa679d7c",
@@ -361,16 +361,16 @@
       "t": "LightCraft for Mac은 언제 필요한가요?"
     },
     "rev:lightcraft:qa[5][1]": {
-      "h": "ecbb3e7bbfdd",
-      "t": "**Lightroom 카탈로그를 가져오려면 Mac 앱을 사용하자.** 웹 앱은 카탈로그를 가져오거나 프리셋 파일을 선택할 수 없었고, 대용량 RAW 내보내기는 반복적으로 충돌했다.\n\n나란히 비교한 일출 사진에서는 Mac 앱이 보인다. 라이브러리 백업 메시지는 웹 앱에서 표시된 것이다."
+      "h": "aefb9d4c9f5f",
+      "t": "**Lightroom Classic 카탈로그를 가져오려면 Mac 앱을 사용하세요.**\n\n나란히 비교한 일출 사진에서는 Mac 앱이 보인다. 라이브러리 백업 메시지는 웹 앱에서 표시된 것이다."
     },
     "rev:lightcraft:qa[5][2]": {
-      "h": "5f82c8293a8e",
-      "t": "Agent-Native 버전의 차이"
+      "h": "ad5ba8b6faee",
+      "t": "LightCraft 데스크톱 앱 다운로드"
     },
     "rev:lightcraft:rep:fb[0].love": {
-      "h": "0c16ef8d9df6",
-      "t": "한 사람은 **많이 배우지 않고도 좋은 결과를 얻었습니다**. 두 사람은 고ISO 사진에서 Lightroom의 노이즈 감소 기능을 칭찬했습니다."
+      "h": "15e97fa195c7",
+      "t": "**고감도 ISO 사진의 노이즈 감소**와 짧은 학습 곡선."
     },
     "rev:lightcraft:rep:fb[0].miss": {
       "h": "db8a97c3252c",
@@ -401,8 +401,8 @@
       "t": "Hacker News, 2025"
     },
     "rev:lightcraft:rep:fb[1].love": {
-      "h": "e974b207ec88",
-      "t": "**색상을 편집하기 익숙한 조작 방식.** 색 보정을 해 본 한 사람은 화면 구성이 Lightroom과 매우 비슷하다고 했습니다."
+      "h": "6790333ed0ee",
+      "t": "Lightroom에서 넘어온 사용자에게 **익숙한 색상 컨트롤**."
     },
     "rev:lightcraft:rep:fb[1].miss": {
       "h": "66abe1a20342",
@@ -481,16 +481,16 @@
       "t": "대규모 사진 컬렉션을 정리하는 용도"
     },
     "orig:lightroom:perf.summary": {
-      "h": "63b2390185d8",
-      "t": "**작업물을 전달할 때는 Lightroom Classic이 가장 많은 시간을 아꼈습니다.** 촬영 사진을 원본 크기 JPEG로 내보내는 데 Lightroom Classic은 약 8초, darktable은 그 두 배, RawTherapee는 1분 넘게 걸렸습니다.\n\n내보내기 충돌을 해결한 버전으로도 LightCraft는 약 6분 30초가 걸렸습니다. 개발사에서 제공하는 버전에는 이 수정 사항이 없습니다.\n\n사진 정리에서는 darktable과 RawTherapee가 거의 바로 사진을 표시했습니다. 다만 RawTherapee는 폴더만 열었습니다. LightCraft는 Lightroom Classic보다 먼저 썸네일 전체를 표시했고, 묶음 사진을 밝게 만드는 작업은 darktable이 가장 빨랐습니다."
+      "h": "5262814b4442",
+      "t": "테스트에서 **Lightroom Classic은 darktable보다 거의 두 배 빠르게 RAW 사진을 내보냈습니다.** RawTherapee는 더 오래 걸렸고 LightCraft가 가장 느렸습니다.\n\n새 폴더를 여는 속도는 darktable과 RawTherapee 모두 거의 즉각적으로 느껴지며, 일괄 밝기 조정은 darktable이 가장 빠릅니다."
     },
     "orig:lightroom:perf.scope": {
       "h": "fc6d92ee8954",
       "t": "RAW 사진 20장으로 작업 3가지를 수행한 중앙값 · 작업별 5회 · 2026년 12월 24일~26일"
     },
     "orig:lightroom:perf.method": {
-      "h": "9e2dc9962f03",
-      "t": "2026년 12월 25일에는 같은 모델의 Mac mini 3대(M4, 10코어, 메모리 16GB, macOS 26.6.2)에서 darktable 5.8.0과 Lightroom Classic 16.1을 측정했고, 2026년 12월 24일에는 RawTherapee 5.13을 측정했습니다. 대용량 RAW 내보내기 충돌을 해결한 패치를 포함한 자체 Agent-Native 웹 빌드 LightCraft 0.23.0(Agent-Native Desktop 0.2.2233에서 게시)을 측정했습니다. LightCraft 개발사의 릴리스에는 이 수정 사항이 없으며, 이 페이지의 Get은 여전히 일시 중지 상태입니다. 같은 모델의 네 번째 Mac mini에서 2026년 12월 26일 Google Chrome 159.0.8154.113으로 실행했습니다. 네 대의 Mac에서 표준 속도 확인을 수행한 결과, 프로세서 속도 차이는 0.6% 이내(싱글 코어 0.05%, 멀티 코어 0.59%)였고 디스크 쓰기 속도 차이는 8.0% 이내였습니다. 프로세서 5%, 디스크 25%라는 허용 범위 안입니다. RawTherapee는 같은 규칙을 적용한 이전 버전의 타이머로 측정했습니다. 각 앱에는 Canon, Sony, Nikon, Fujifilm 카메라로 촬영한 동일한 RAW 사진 20장을 사용했습니다. 중간값을 기록했습니다. 네 앱 모두 각 작업을 다섯 번 수행했습니다. JPEG는 sRGB, 품질 90으로 저장했습니다. 사진의 변화가 멈추거나 마지막 파일이 완성되면 시간을 멈췄습니다. 각 앱에는 작업당 0.1초를 허용 오차로 적용했습니다. 별도의 검토자가 측정 시간을 모르는 상태에서 사진을 확인했습니다."
+      "h": "510647f24cd1",
+      "t": "2026년 12월 25일에는 같은 모델의 Mac mini 3대(M4, 10코어, 메모리 16GB, macOS 26.6.2)에서 darktable 5.8.0과 Lightroom Classic 16.1을 측정했고, 2026년 12월 24일에는 RawTherapee 5.13을 측정했습니다. 대용량 RAW 내보내기 충돌을 해결한 패치를 포함한 자체 Agent-Native 웹 빌드 LightCraft 0.23.0(Agent-Native Desktop 0.2.2233에서 게시)을 측정했습니다. LightCraft 개발사의 릴리스에는 이 수정 사항이 없습니다. 같은 모델의 네 번째 Mac mini에서 2026년 12월 26일 Google Chrome 159.0.8154.113으로 실행했습니다. 네 대의 Mac에서 표준 속도 확인을 수행한 결과, 프로세서 속도 차이는 0.6% 이내(싱글 코어 0.05%, 멀티 코어 0.59%)였고 디스크 쓰기 속도 차이는 8.0% 이내였습니다. 프로세서 5%, 디스크 25%라는 허용 범위 안입니다. RawTherapee는 같은 규칙을 적용한 이전 버전의 타이머로 측정했습니다. 각 앱에는 Canon, Sony, Nikon, Fujifilm 카메라로 촬영한 동일한 RAW 사진 20장을 사용했습니다. 중간값을 기록했습니다. 네 앱 모두 각 작업을 다섯 번 수행했습니다. JPEG는 sRGB, 품질 90으로 저장했습니다. 사진의 변화가 멈추거나 마지막 파일이 완성되면 시간을 멈췄습니다. 각 앱에는 작업당 0.1초를 허용 오차로 적용했습니다. 별도의 검토자가 측정 시간을 모르는 상태에서 사진을 확인했습니다."
     },
     "orig:lightroom:perf.limits": {
       "h": "f98effd1bce4",
@@ -573,12 +573,12 @@
       "t": "테스트하지 않음"
     },
     "rev:lightcraft:note:open-raw-photos": {
-      "h": "02cd9cd55400",
-      "t": "LightCraft는 Canon, Nikon, Sony, Fujifilm, Panasonic의 대부분 파일을 지원합니다. 압축된 Olympus와 OM System 파일, Nikon High Efficiency 파일, 일부 비압축 Nikon 파일은 내장된 JPEG 미리보기로만 열립니다. 웹 앱에서는 최대 42메가픽셀의 단일 RAW 내보내기는 동작했지만, 시도한 45메가픽셀에서 60메가픽셀 단일 파일과 42메가픽셀 사진을 포함한 배치는 반복해서 충돌했습니다(편집 내용은 다시 열면 남아 있었습니다)."
+      "h": "7405a6cf770c",
+      "t": "LightCraft는 Canon, Nikon, Sony, Fujifilm, Panasonic의 대부분 파일을 지원합니다. 압축된 Olympus와 OM System 파일, Nikon High Efficiency 파일, 일부 비압축 Nikon 파일은 내장된 JPEG 미리보기로만 열립니다."
     },
     "rev:lightcraft:note:import-photos": {
-      "h": "6ea6b512e215",
-      "t": "두 앱 모두 폴더나 카드에서 촬영한 사진을 가져올 수 있습니다. LightCraft는 파일을 옮기지 않고 카탈로그에 추가할 수도 있지만, 여기서 사용할 수 있는 버전에서는 확인하지 못했습니다."
+      "h": "7f90a3031304",
+      "t": "Lightroom은 폴더나 카드에서 가져올 수 있습니다. Agent-Native의 LightCraft에서는 Import Photos를 선택해 파일을 고릅니다. 테스트한 Mac 환경에서는 Import from Folder를 사용할 수 없었습니다. 메모리 카드는 시도하지 않았습니다."
     },
     "rev:lightcraft:note:light-and-color": {
       "h": "a813f4e38453",
@@ -601,8 +601,8 @@
       "t": "Mac에서 LightCraft는 저희가 만든 XMP와 .lrtemplate 프리셋 두 가지의 노출 및 대비 설정을 모두 적용했습니다. 별도의 Adobe 색상 프로필이 필요한 프리셋은 다르게 보이거나 눈에 띄는 효과가 없을 수 있습니다."
     },
     "rev:lightcraft:note:export-photo": {
-      "h": "7d77e010c5a8",
-      "t": "두 앱 모두 JPEG 크기를 바꾸고 품질을 조정할 수 있습니다. LightCraft의 웹 앱은 최대 42메가픽셀의 단일 RAW 사진을 전체 크기로 내보냈지만, 시도한 45메가픽셀에서 60메가픽셀 단일 내보내기에서는 충돌했고, 42메가픽셀 사진을 포함한 배치에서는 반복해서 충돌했습니다."
+      "h": "ebdc61180caa",
+      "t": "두 앱 모두 JPEG 크기를 바꾸고 품질을 조정할 수 있습니다. 메모리가 16GB인 Mac 한 대에서 LightCraft로 소니 61MP RAW 사진을 원본 크기로 내보냈습니다. 여러 종류의 사진을 일괄 내보낸 ZIP에서 일곱 장 모두 원본 크기로 열렸습니다."
     },
     "rev:lightcraft:note:ratings-and-flags": {
       "h": "79a58c93c374",
@@ -621,12 +621,12 @@
       "t": "Adobe Lightroom과 LightCraft 모두 별점이나 카메라 같은 조건에 따라 앨범을 자동으로 채울 수 있습니다."
     },
     "rev:lightcraft:note:find-by-date-or-keyword": {
-      "h": "4cfee1bc1658",
-      "t": "Lightroom에서는 날짜, 키워드, 카메라 모델로 필터링할 수 있습니다. LightCraft 데스크톱에는 Keywords 및 By Date 보기가 있지만, 웹 앱에서는 확인하지 못했습니다."
+      "h": "d73fbd52acda",
+      "t": "LightCraft는 사진을 날짜별로 묶었습니다. 키워드를 추가하고 그 키워드로 필터링해 27장 중 일치하는 사진 1장을 찾았습니다. Lightroom에서는 카메라 모델로도 필터링할 수 있습니다."
     },
     "rev:lightcraft:note:clean-up-noise": {
-      "h": "fd2f3701f826",
-      "t": "LightCraft 데스크톱 앱에는 대부분의 카메라 RAW 파일에 한 번의 설정으로 적용하는 노이즈 제거 기능이 있지만, Fujifilm X-Trans 파일과 JPEG에는 적용되지 않습니다. 모델을 추가하지 않는 한 AI 모델을 사용하지 않습니다. Lightroom과 LightCraft에는 직접 설정하는 노이즈 슬라이더도 있습니다."
+      "h": "15533cb37ec6",
+      "t": "LightCraft에서는 Noise Reduction 슬라이더를 사용하세요. 내보낸 파일에서 입자가 줄어들었습니다. JPEG에서는 AI Denoise가 비활성화되어 있었습니다. RAW 사진에서는 100으로 설정해도 꺼 둔 것과 완전히 같은 파일이 나왔습니다."
     },
     "rev:lightcraft:note:remove-objects": {
       "h": "f2ad300692c8",
@@ -649,16 +649,16 @@
       "t": "Adobe Lightroom과 LightCraft 모두 비슷한 사진을 묶고 흐릿한 사진을 찾을 수 있습니다. LightCraft는 누군가 눈을 감았는지 알아내지 못합니다."
     },
     "rev:lightcraft:note:find-people": {
-      "h": "a2a542aac1ec",
-      "t": "LightCraft 데스크톱 앱에서 얼굴을 찾고 이름을 제안하도록 하려면 추가 파일을 다운로드해야 합니다."
+      "h": "5df81aaa4fb4",
+      "t": "Agent-Native의 LightCraft에서는 Detect Faces가 저희 인물 사진에서 아무도 찾지 못했습니다. 별도의 데스크톱 앱에서 이름을 제안하려면 추가 파일을 다운로드해야 합니다."
     },
     "rev:lightcraft:note:move-a-classic-catalog": {
       "h": "affd8b942756",
       "t": "Lightroom은 스마트 컬렉션, 폴더 구조, 편집 기록을 유지합니다. LightCraft 데스크톱 앱은 스마트 컬렉션을 일반 앨범으로 바꾸며, 편집한 사진의 모양이 달라질 수 있습니다. 여기서 사용할 수 있는 버전은 Lightroom 카탈로그를 가져올 수 없습니다."
     },
     "rev:lightcraft:note:print-photos": {
-      "h": "6e04841ecbec",
-      "t": "Adobe에서 구매할 때 포함되는 Lightroom Classic은 사진을 바로 인쇄할 수 있습니다. LightCraft 데스크톱 앱에서는 페이지를 배치하고 인쇄할 PDF를 저장할 수 있습니다."
+      "h": "6b5202bfcf75",
+      "t": "Lightroom Classic은 바로 인쇄할 수 있습니다. Mac에서 LightCraft의 인쇄 미리 보기를 열어 보았지만 페이지를 인쇄하거나 컨택트 시트를 만들지는 않았습니다."
     },
     "rev:lightcraft:note:enlarge-with-ai": {
       "h": "499cb6d39184",
@@ -833,12 +833,12 @@
       "t": "Canon RAW, 같은 슬라이더"
     },
     "rev:lightcraft:story:develop-and-export.b[4].t[0]": {
-      "h": "a61f77f18c09",
-      "t": "**웹 에디션에서는 대용량 RAW 파일이 내보내기 중 앱을 충돌시킬 수 있습니다.** 최대 42메가픽셀의 개별 사진 다섯 장은 모두 원본 크기로 내보냈습니다. 45메가픽셀부터 60메가픽셀까지의 사진 네 장은 모두 앱을 충돌시켰지만, 다시 열었을 때 편집 결과는 그대로 있었습니다."
+      "h": "7cd73cc0c1b1",
+      "t": "**메모리가 16GB인 Mac 한 대에서 LightCraft로 소니 61MP RAW 사진을 원본 크기로 내보냈습니다.** JPEG를 다시 열었을 때 크기는 9504 × 6336픽셀이었습니다."
     },
     "rev:lightcraft:story:develop-and-export.b[5].t[0]": {
-      "h": "9d234e6dc7d5",
-      "t": "최대 30메가픽셀 사진들의 일괄 처리는 문제없었습니다. 42메가픽셀 사진이 일괄 처리에 포함되면 여덟 번의 내보내기 중 여섯 번에서 충돌이 발생했습니다."
+      "h": "021f017f18d7",
+      "t": "여러 종류의 사진을 일괄 내보낸 ZIP에서 일곱 장 모두 원본 크기로 열렸습니다."
     },
     "rev:lightcraft:story:develop-and-export.b[3].img[0].detail": {
       "h": "cedbb1899378",
@@ -853,8 +853,8 @@
       "t": "내장된 LC01347 샘플 풍경을 연 LightCraft. 노출 슬라이더를 0.00에서 +2.34로 끌면 이미지가 밝아지고 히스토그램이 오른쪽으로 이동합니다. 슬라이더를 두 번 클릭하면 노출이 0.00으로 초기화됩니다."
     },
     "rev:lightcraft:story:develop-and-export.b[6].t[0]": {
-      "h": "94403a23cc6e",
-      "t": "**JPEG가 나타나지 않아도 편집 내용은 그대로 남아 있었다.** LightCraft web 0.23.0에서 Canon RAW 파일 하나만으로 따로 시도한 경우, Export 창은 오류 메시지 없이 열린 상태로 남았다. Chrome을 종료하고 다시 열었을 때도 Exposure는 여전히 +1로 유지되어 있었다."
+      "h": "7099d11609f7",
+      "t": "공유하기 전에 내보낸 JPEG를 열어 이미지 크기와 색상을 확인하세요."
     },
     "rev:lightcraft:story:develop-and-export.b[7].t[0]": {
       "h": "bd09e723f729",
@@ -868,9 +868,17 @@
       "h": "4ce2a4a515e5",
       "t": "라이브러리 백업"
     },
-    "rev:lightcraft:quickTake": {
-      "h": "e60e07263823",
-      "t": "큰 RAW 내보내기가 알파판을 충돌시킨 뒤 **LightCraft**의 Get은 일시 중단됐습니다. 더 작은 배치는 테스트에서 됐습니다."
+    "rev:lightcraft:qa[6][0]": {
+      "h": "0ad919d40b0a",
+      "t": "LightCraft에서 GPS 트랙으로 위치를 추가할 수 있나요?"
+    },
+    "rev:lightcraft:qa[6][1]": {
+      "h": "211fd3b82c06",
+      "t": "LightCraft에서 Photo → Metadata → Auto-Tag from Tracklog를 선택하고 GPX 파일을 엽니다. 카메라에 맞게 시간대를 설정하고 Add Locations를 선택합니다. UTC를 선택하자 LightCraft는 트랙 하나에서 사진 한 장에 태그를 지정했다고 표시했습니다."
+    },
+    "rev:lightcraft:qa[6][2]": {
+      "h": "9cd6db540c83",
+      "t": "위치 태그 지정 확인 방법"
     }
   }
 }

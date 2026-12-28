@@ -53,8 +53,8 @@
       "t": "ONLYOFFICE 可以免费离线编辑 Word 文件。我们检查了为 Word 用户另存副本时，分页、批注和修订会如何变化。"
     },
     "rev:onlyoffice:v.intro": {
-      "h": "56c5225d7ebd",
-      "t": "即使批注在 **ONLYOFFICE Document Editor** 保存的文档中失去位置，页数也可能保持不变。"
+      "h": "bc419a47d55a",
+      "t": "**ONLYOFFICE Document Editor** 让你能离线免费处理 Word 文件。如需协同编辑，你需要连接相关服务或服务器。"
     },
     "rev:onlyoffice:v.good[0]": {
       "h": "5178c65ea000",
@@ -69,16 +69,16 @@
       "t": "**逐条审核修改。**每位审阅者都有专属颜色，页面上方提供“接受”和“拒绝”选项。"
     },
     "rev:onlyoffice:v.bad[0]": {
+      "h": "42ec13dd00d7",
+      "t": "**数千次替换非常慢。** 它打开一份 836,000 词的文档比 Word 更快，但替换 5,168 个匹配项花了五分多钟，而 Word 仅用四秒。"
+    },
+    "rev:onlyoffice:v.bad[1]": {
       "h": "871ed1eb5eee",
       "t": "**实时协作编辑需要共享服务。** ONLYOFFICE 提供 2 GB 免费的官方云空间，您也可以连接 Nextcloud 或自建服务器。我们在自建的 ONLYOFFICE Docs 服务器上用两个浏览器会话共同编辑了一份 Word 文档。我们尚未测试 Desktop Editors 中的共同创作功能。"
     },
-    "rev:onlyoffice:v.bad[1]": {
+    "rev:onlyoffice:v.bad[2]": {
       "h": "866668be691b",
       "t": "**本地邮件合并和 VBA 宏仍用 Word。**ONLYOFFICE 仅为在线文档提供邮件合并功能，且其宏使用 JavaScript。"
-    },
-    "rev:onlyoffice:v.bad[2]": {
-      "h": "9656bc3fde6c",
-      "t": "有人反馈**给单个词和短语设置样式有困难**。"
     },
     "rev:onlyoffice:win.alt": {
       "h": "b3aa44bb9092",
@@ -377,12 +377,12 @@
       "t": "ONLYOFFICE 文档编辑器中的 AI"
     },
     "rev:onlyoffice:rep:fb[0].love": {
-      "h": "144ba94c1eca",
-      "t": "**多人协作。**有人认为，尤其是协同编辑这一点，Word 无法取代。"
+      "h": "8e6dc442c960",
+      "t": "**协作撰写与编辑。**"
     },
     "rev:onlyoffice:rep:fb[0].miss": {
-      "h": "b15526addb35",
-      "t": "**图片移动起来让人摸不着头脑。**有人几乎一辈子都在用 Word，却还是说不清其中的规则。"
+      "h": "423ef8091023",
+      "t": "**移动图片**时不会打乱页面其余部分的排版。"
     },
     "rev:onlyoffice:rep:fb[0].q[0].text": {
       "h": "009b87b93d74",
@@ -401,12 +401,12 @@
       "t": "Hacker News，2026"
     },
     "rev:onlyoffice:rep:fb[1].love": {
-      "h": "8042532dfa73",
-      "t": "**用户喜欢它处理 Word 文件的效果。**有人在两款应用中编辑简历，没有发现格式差异。"
+      "h": "53f8dd7f8fe4",
+      "t": "在两款应用中共同编辑时，**保持 Word 文档外观一致**。"
     },
     "rev:onlyoffice:rep:fb[1].miss": {
-      "h": "46d084d6680a",
-      "t": "**修订跟踪必须可靠。**一位用户说，他们的团队几年前因丢失了几天的工作而离开了。另一位用户注意到打字时有延迟。"
+      "h": "c7fe2ee730f2",
+      "t": "**可靠的修订跟踪**以及打字时更少的卡顿。一份较早的报告称曾丢失数天的工作内容。"
     },
     "rev:onlyoffice:rep:fb[1].q[0].text": {
       "h": "6f61e63a9cee",
@@ -541,12 +541,12 @@
       "t": "比较免费的 Microsoft Word 替代品"
     },
     "orig:word:win.alt": {
-      "h": "e34472ba8b5a",
-      "t": "Microsoft Word for Mac 正在检查一篇咖啡主题文章的拼写和语法"
+      "h": "8d5cb5cf909a",
+      "t": "深色模式下的 Microsoft Word，显示社区花园笔记以及春季任务、团队和截止日期表格。"
     },
     "orig:word:slides[0].alt": {
-      "h": "e34472ba8b5a",
-      "t": "Microsoft Word for Mac 正在检查一篇咖啡主题文章的拼写和语法"
+      "h": "8d5cb5cf909a",
+      "t": "深色模式下的 Microsoft Word，显示社区花园笔记以及春季任务、团队和截止日期表格。"
     },
     "orig:word:slides[1].alt": {
       "h": "8543bacd7bde",
@@ -712,9 +712,9 @@
       "h": "9cb6dbef67ba",
       "t": "实时共同编辑"
     },
-    "rev:onlyoffice:quickTake": {
-      "h": "f4dede00ccaa",
-      "t": "独自离线使用 **ONLYOFFICE Document Editor**。共同编辑需要已连接的服务或服务器。"
+    "rev:onlyoffice:v.bad[3]": {
+      "h": "9656bc3fde6c",
+      "t": "有人反馈**给单个词和短语设置样式有困难**。"
     }
   }
 }

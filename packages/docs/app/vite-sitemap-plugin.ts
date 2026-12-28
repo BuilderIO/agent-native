@@ -57,7 +57,6 @@ import {
   alternatives,
   alternativesPath,
 } from "./components/store-site/store-alternatives-data";
-import { releaseMonths } from "./components/store-site/store-development";
 import {
   appsMarkdown,
   buildStorePages,
@@ -861,9 +860,7 @@ function benchmarkPages() {
       grades,
       gradeColumns.map((_, i) => i > 0),
     ).map((line) => {
-      const months =
-        line.startsWith("- Development") && releaseMonths(row.project);
-      const text = line.slice(2) + (months ? ` (a release in ${months})` : "");
+      const text = line.slice(2);
       if (row.performanceNote && line.startsWith("- Performance"))
         return `${text} (${row.performanceNote})`;
       if (!row.reports || !line.startsWith("- User feedback")) return text;

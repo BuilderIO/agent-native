@@ -53,8 +53,8 @@
       "t": "O HyperFrames transforma uma página da web em um vídeo pronto, então o mesmo modelo animado pode ser renderizado de novo com palavras ou números diferentes. Continue usando o After Effects para composição e projetos .aep."
     },
     "rev:hyperframes:v.intro": {
-      "h": "424a91cb1afc",
-      "t": "Exportar um MP4 do editor instalado do **HyperFrames** no Mac pode significar mudar para a linha de comando."
+      "h": "451dfb7528f0",
+      "t": "O **HyperFrames** combina com vídeos recorrentes, como gráficos semanais. A linha de comando gerou um MP4, mas a exportação falhou no editor instalado para Mac."
     },
     "rev:hyperframes:v.good[0]": {
       "h": "feac5e2f1229",
@@ -285,8 +285,8 @@
       "t": "O HyperFrames pode exportar um título com transparência?"
     },
     "rev:hyperframes:qa[3][1]": {
-      "h": "06644c8444ec",
-      "t": "**Sim, em MOV ou WebM.** Deixe o fundo vazio e escolha MOV se for usar o arquivo no Premiere Pro, Final Cut Pro ou DaVinci Resolve.\n\nUm MP4 preenche o fundo. Nós só exportamos arquivos MP4."
+      "h": "14b46dc1eacd",
+      "t": "**Sim, em MOV ou WebM.** Deixe o fundo vazio e escolha MOV se for usar o arquivo no Premiere Pro, Final Cut Pro ou DaVinci Resolve.\n\nUm MP4 preenche o fundo."
     },
     "rev:hyperframes:qa[3][2]": {
       "h": "33d427a3b2a4",
@@ -397,12 +397,12 @@
       "t": "GitHub, 2026, no Linux"
     },
     "rev:hyperframes:perf": {
-      "h": "15ec06cd865e",
-      "t": "**No Mac, o HyperFrames renderizou estes vídeos cerca de duas a cinco vezes mais rápido que a edição web do EffectCraft.** Levou de 5,5 a 19 segundos, e o EffectCraft, de 16 a 92."
+      "h": "eeaa957b11b3",
+      "t": "**No Mac, o HyperFrames renderizou estes vídeos muito mais rápido que a edição web do EffectCraft.**"
     },
     "rev:hyperframes:perfText.summary": {
-      "h": "15ec06cd865e",
-      "t": "**No Mac, o HyperFrames renderizou estes vídeos cerca de duas a cinco vezes mais rápido que a edição web do EffectCraft.** Levou de 5,5 a 19 segundos, e o EffectCraft, de 16 a 92."
+      "h": "eeaa957b11b3",
+      "t": "**No Mac, o HyperFrames renderizou estes vídeos muito mais rápido que a edição web do EffectCraft.**"
     },
     "rev:hyperframes:perfText.scope": {
       "h": "d63962c323e7",
@@ -421,12 +421,12 @@
       "t": "Como cronometramos e todos os resultados"
     },
     "rev:hyperframes:story:without-code.clip.alt": {
-      "h": "2917a143a5e2",
-      "t": "A prévia do HyperFrames Studio de um cartão de título Autumn show onde clicar no título abre suas configurações do Inspector, editar as palavras para Winter show e o tamanho de 58px para 76px atualiza a prévia ao vivo, e restaurar Autumn show em 58px desseleciona o título"
+      "h": "1384cf00c551",
+      "t": "O HyperFrames Studio mostra o título mudando de Autumn show para Winter show na prévia e voltando novamente."
     },
-    "rev:hyperframes:quickTake": {
-      "h": "980453560c8c",
-      "t": "Use o **HyperFrames** para vídeos gerados a partir de dados. Mantenha o After Effects para trabalho de tela verde."
+    "rev:hyperframes:intro": {
+      "h": "819ddc83171b",
+      "t": "O HyperFrames transforma uma página web em um vídeo que você pode atualizar com novas palavras ou números. **Talvez você precise da linha de comando para exportá-lo.**"
     }
   }
 }

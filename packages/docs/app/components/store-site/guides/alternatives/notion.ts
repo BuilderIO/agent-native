@@ -6,7 +6,7 @@ export const notionAlternatives: AlternativesGuide = {
   slug: "notion",
   lead: "**A free app can link orders to products just like Notion.** Can you bring over the workspace your team already built?",
   quickTake:
-    "Choose **AppFlowy** for a personal workspace on your own computer. Use **AFFiNE** when boards belong beside notes. Keep **Notion** for shared permissions and comments.",
+    "Choose **AppFlowy** for a personal workspace on your own computer.\nUse **AFFiNE** when boards belong beside notes.\nKeep **Notion** for shared permissions and comments.",
   overview:
     "AppFlowy keeps tables, boards and calendars on your own computer, while AFFiNE pairs every page with a whiteboard. Moving an existing Notion workspace takes care, because **neither app brought pages over and back intact**.",
   original: {
@@ -267,7 +267,7 @@ export const notionAlternatives: AlternativesGuide = {
         },
       ],
       caption:
-        "The two apps got different Notion export formats, so don’t compare their counts directly. Compatibility grades come from a separate check of opening ten published Markdown files in each app.",
+        "The grade reflects how pages looked back in Notion. The apps used different export formats, so their counts aren’t directly comparable.",
     },
     body: "**Compare each moved page, especially its dates, with the original** before you delete anything.",
     evidence: {

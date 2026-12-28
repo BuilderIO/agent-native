@@ -44,9 +44,16 @@ function attribution() {
   const host = document.referrer
     ? new URL(document.referrer).hostname.replace(/^www\./, "")
     : "";
-  const assistant = assistants.get(host);
+  const fallback = channel(params, host);
+  const source = params
+    .get("utm_source")
+    ?.toLowerCase()
+    .replace(/^www\./, "");
+  const assistant =
+    assistants.get(host) ??
+    (source && fallback !== "Paid" ? assistants.get(source) : undefined);
   return {
-    channel: assistant ? "AI referral" : channel(params, host),
+    channel: assistant ? "AI referral" : fallback,
     assistant,
     campaign:
       campaign &&

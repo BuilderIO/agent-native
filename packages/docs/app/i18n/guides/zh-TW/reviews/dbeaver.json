@@ -53,8 +53,8 @@
       "t": "DBeaver Community 是免費的 SQL 編輯器，可在同一個視窗中管理多個資料庫。它會用線條連結資料表，並在執行前以 SQL 預覽編輯內容。跨多個查詢重新命名欄位需要多加留意，而查詢結果圖表則是付費功能。"
     },
     "rev:dbeaver:v.intro": {
-      "h": "1b4058f89bd2",
-      "t": "即使 **DBeaver** 看起來像凍住了，查詢可能已經完成。大型結果可能需要一些時間才能顯示出來。"
+      "h": "6ef7124d0d4f",
+      "t": "**DBeaver Community** 讓你可以免費在單一視窗中瀏覽多個資料庫並編輯 SQL。若要將查詢結果繪製成圖表則需額外付費。"
     },
     "rev:dbeaver:v.good[0]": {
       "h": "07918c6c7162",
@@ -105,8 +105,8 @@
       "t": "**DataGrip 瀏覽較快，DBeaver 匯出較快。** DataGrip 較早顯示出一份大型 PostgreSQL 結果。DBeaver 較早完成了大型 CSV 匯出。"
     },
     "rev:dbeaver:method[0][0]": {
-      "h": "91ca8c1be0cc",
-      "t": "我們在 Linux 上的 DBeaver Community 26.3.1 中開啟了 10 個已公開的 SQL 檔案，並檢查了編輯器分頁與開檔日誌。\n\n在 Mac 上，DBeaver 26.3.1 從我們手動編寫的 DataGrip 專案檔中匯入了兩個連線。"
+      "h": "c8f514d440e5",
+      "t": "我們在 Linux 上的 DBeaver Community 26.3.1 中開啟了 10 個已公開的 SQL 檔案，並檢查了編輯器分頁與開檔日誌。\n\n在 Mac 上，DBeaver 26.3.1 從我們手動編寫的 DataGrip 專案檔中匯入了兩個連線。\n\n我們在 DBeaver Community 26.3.1 中將兩個已儲存的指令碼連上 SQLite，再重新命名一個欄位。預覽僅顯示 ALTER TABLE 陳述式。兩個指令碼都沒有醒目標示舊欄名。"
     },
     "rev:dbeaver:method[1][0]": {
       "h": "569d8151eb0f",
@@ -257,8 +257,8 @@
       "t": "**DataGrip 的 SQL 建議功能廣受好評。**"
     },
     "rev:dbeaver:rep:fb[0].miss": {
-      "h": "1b79e35003dc",
-      "t": "**有位使用者形容，啟動 DataGrip 就像在搖一台老車。**"
+      "h": "a7d67afac47c",
+      "t": "**更快的啟動速度。**等待 DataGrip 開啟有時會令人煩躁。"
     },
     "rev:dbeaver:rep:fb[0].q[0].text": {
       "h": "0040abf4995d",
@@ -277,12 +277,12 @@
       "t": "Hacker News，2026"
     },
     "rev:dbeaver:rep:fb[1].love": {
-      "h": "a6ad2c77df0f",
-      "t": "**有位使用者稱讚 TablePlus 的設計和流暢度。**"
+      "h": "809d420b2f33",
+      "t": "**精緻的介面**，用起來輕快順手。"
     },
     "rev:dbeaver:rep:fb[1].miss": {
-      "h": "d37013cccf48",
-      "t": "**有位使用者覺得免費版的分頁數量限制很惱人。**"
+      "h": "ff3257630646",
+      "t": "免費版支援**開啟更多分頁**。"
     },
     "rev:dbeaver:rep:fb[1].q[0].text": {
       "h": "65a167ec0b46",
@@ -301,8 +301,8 @@
       "t": "Hacker News，2023"
     },
     "rev:dbeaver:rep:fb[2].love": {
-      "h": "4d1735fab123",
-      "t": "**有位使用者喜歡 DBeaver 可以連線到不同資料庫。**"
+      "h": "5fe75af21cfe",
+      "t": "在同一個應用程式中**連線至不同資料庫**。"
     },
     "rev:dbeaver:rep:fb[2].miss": {
       "h": "d35b8c57071e",
@@ -881,8 +881,8 @@
       "t": "未列出受影響的查詢"
     },
     "rev:dbeaver:compat.table.row[3].c[1]": {
-      "h": "d24c4aa963f8",
-      "t": "**請自行在儲存的 SQL 中搜尋舊名稱。** 我們在 DBeaver Community 26.3.1 中使用 SQLite 並連接兩個已儲存的指令碼，重新命名了一個欄位。預覽只顯示 ALTER TABLE 陳述式，兩個指令碼都沒有標出舊名稱，直到執行各個查詢時才出現錯誤。"
+      "h": "fa2b0086d15e",
+      "t": "**在已儲存的 SQL 中搜尋舊欄名。** DBeaver 預覽了欄名變更，卻沒有指出哪些查詢會因此失效。直到執行查詢時才出現錯誤。"
     },
     "hl:dbeaver[0].text": {
       "h": "9bcf86b83e30",
@@ -927,10 +927,6 @@
     "rev:dbeaver:st:database-diagram.clip.alt": {
       "h": "cdb50637fefe",
       "t": "DBeaver Community 左側展開著一個三表圖書館資料庫，新建圖表會開啟一張 ER 圖，把 chapters、books 和 authors 連同其欄位與外鍵線連起來，然後關閉標籤頁即回到初始檢視"
-    },
-    "rev:dbeaver:quickTake": {
-      "h": "919dd00cea1b",
-      "t": "使用 **DBeaver** Community 免費探索陌生資料庫。重新命名欄位前，請先在已儲存的 SQL 中檢查參照。"
     }
   }
 }

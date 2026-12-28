@@ -41,8 +41,8 @@
       "t": "**Considere quais grupos de pessoas você quer acompanhar.** O plano gratuito do PostHog permite salvar grupos com base no que as pessoas fizeram, como visitar a página de cadastro sem concluir o processo. O Amplitude lista grupos salvos no Plus.\n\nO plano gratuito do PostHog inclui jornadas básicas. Os recursos avançados, como agrupar páginas semelhantes, exigem um plano pago. Confira se a visualização básica mostra a jornada que você quer acompanhar."
     },
     "rev:posthog:takeaway": {
-      "h": "bb1966e9644c",
-      "t": "**Escolha o PostHog se os engenheiros investigam problemas no fluxo de cadastro.** Eles podem conferir gravações, atribuir erros e testar uma correção com um sinalizador de recurso.\n\nAntes de trocar, estime o custo com base na proporção de eventos associados a pessoas identificadas.\n\n**Continue com o Amplitude se a equipe já depende dos painéis dele** e o plano gratuito atende às suas necessidades. Você pode gravar mais visitas de graça e não precisa recriar esses gráficos."
+      "h": "f7a0171141fc",
+      "t": "**Escolha o PostHog se os engenheiros investigam problemas no fluxo de cadastro.** Eles podem conferir gravações, atribuir erros e testar uma correção com um sinalizador de recurso.\n\nAntes de trocar, estime o custo com base na proporção de eventos associados a pessoas identificadas. No PostHog auto-hospedado, todos os eventos importados mostraram a versão do sistema operacional do importador em vez da versão usada pelo visitante.\n\n**Continue com o Amplitude se a equipe já depende dos painéis dele** e o plano gratuito atende às suas necessidades. Você pode gravar mais visitas de graça e não precisa recriar esses gráficos."
     },
     "rev:posthog:feedback": {
       "h": "7005c5c2166b",
@@ -285,12 +285,12 @@
       "t": "PostHog em Apps & Mods"
     },
     "rev:posthog:rep:fb[0].love": {
-      "h": "dc100fcf3fb3",
-      "t": "Uma empresa fez com que **toda a equipe usasse o Amplitude**, de engenheiros a designers. Outro usuário gostou do generoso plano grátis."
+      "h": "20023a886500",
+      "t": "**Um plano gratuito generoso** e ferramentas que atendem tanto engenheiros quanto designers."
     },
     "rev:posthog:rep:fb[0].miss": {
-      "h": "a007ae32033f",
-      "t": "Uma pessoa achou **o aumento de preço** muito alto. Outra percebeu que buscas parciais por nome não retornavam resultados, mesmo quando havia correspondências."
+      "h": "d581222ffb1f",
+      "t": "**Preços mais previsíveis** e uma busca capaz de encontrar resultados por parte do nome."
     },
     "rev:posthog:rep:fb[0].q[0].text": {
       "h": "604cdff3bf02",
@@ -317,12 +317,12 @@
       "t": "Comunidade do Amplitude, 2026, sobre como encontrar uma pessoa"
     },
     "rev:posthog:rep:fb[1].love": {
-      "h": "7d66d288fc23",
-      "t": "Uma startup depende **do plano grátis**. Outro usuário gostou da IA do PostHog, apesar de normalmente não gostar de recursos de IA adicionados a outros produtos."
+      "h": "2cb762f7407f",
+      "t": "**O plano gratuito** e ajuda para analisar dados com IA."
     },
     "rev:posthog:rep:fb[1].miss": {
-      "h": "bde89502ea6d",
-      "t": "Uma pessoa teve dificuldade para **encontrar as ferramentas de que precisava**. Outra migrou para o PostHog Cloud depois de ter problemas para executá-lo nos próprios servidores."
+      "h": "12a682b13908",
+      "t": "**Navegação mais fácil** e uma forma mais simples de rodar o PostHog em servidores próprios."
     },
     "rev:posthog:rep:fb[1].q[0].text": {
       "h": "8d3f75dd3325",
@@ -453,8 +453,8 @@
       "t": "Ambos abrem o perfil de uma pessoa e listam os eventos dela. O Amplitude os agrupa por sessão, começando pelos mais recentes. O PostHog também permite pesquisar e filtrar os eventos."
     },
     "rev:posthog:perf": {
-      "h": "9a2cd42072f0",
-      "t": "O PostHog Cloud abriu os relatórios de tendência e de retenção em cerca de 1.8 segundos cada. O Amplitude levou cerca de 3.3 segundos em cada um. O funil de três etapas levou cerca de 1.5 segundos no Amplitude e 1.8 segundos no PostHog Cloud."
+      "h": "d1c69d2ea1b9",
+      "t": "O PostHog Cloud abriu a tendência diária e o relatório de retenção mais rápido. O Amplitude abriu o funil de três etapas um pouco mais rápido."
     },
     "hl:posthog[0].text": {
       "h": "aeebf4557278",
@@ -511,10 +511,6 @@
     "rev:posthog:story:funnels.clip.alt": {
       "h": "64de09c79a2a",
       "t": "O PostHog no Linux mostra um funil de cadastro fictício. De 403 visitantes da página inicial, 42 chegaram à página de cadastro e 21 se cadastraram. O gráfico mostra que 361 visitantes abandonaram na primeira etapa. Selecionar essa etapa abre uma lista de visitantes."
-    },
-    "rev:posthog:quickTake": {
-      "h": "bb34ffd974f2",
-      "t": "Estime os custos do **PostHog** Cloud pela parcela de eventos ligados a usuários conhecidos. Eventos anônimos custam menos."
     }
   }
 }

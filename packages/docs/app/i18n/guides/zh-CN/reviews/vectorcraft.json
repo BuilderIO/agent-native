@@ -101,8 +101,8 @@
       "t": "VectorCraft 贡献者"
     },
     "rev:vectorcraft:perf": {
-      "h": "79c1b093e979",
-      "t": "**Illustrator 和 VectorCraft 打开一张细节丰富的地图速度大致相同**，SVG-Edit 慢了大约一秒。换成简单标志，差别可能就没那么明显。\n\n**三款应用保存为 SVG 都很快**，VectorCraft 稍稍领先。"
+      "h": "c9d476e9fc41",
+      "t": "**Illustrator 和 VectorCraft 打开详细地图的速度大致相同**，SVG-Edit 稍慢一些。对于简单的徽标，差异可能较小。\n\n**三款应用保存为 SVG 的速度都很快**，VectorCraft 略微领先。"
     },
     "rev:vectorcraft:method[0][0]": {
       "h": "7f3993414f0b",
@@ -349,8 +349,8 @@
       "t": "比较所有免费的 Illustrator 替代品"
     },
     "orig:illustrator:perf.summary": {
-      "h": "5451df834ad6",
-      "t": "Illustrator 和 VectorCraft 打开我们的详细地图约需 3.5 秒，比 SVG-Edit 快约 1 秒。处理简单徽标时，差异可能不那么明显。\n\n**三款应用保存 SVG 都很快。**VectorCraft 最先完成，最慢的也不到 2.5 秒。"
+      "h": "c9d476e9fc41",
+      "t": "**Illustrator 和 VectorCraft 打开详细地图的速度大致相同**，SVG-Edit 稍慢一些。对于简单的徽标，差异可能较小。\n\n**三款应用保存为 SVG 的速度都很快**，VectorCraft 略微领先。"
     },
     "orig:illustrator:perf.scope": {
       "h": "e54cb4173b8e",
@@ -473,8 +473,8 @@
       "t": "VectorCraft 中的 Summit.svg，显示分层的山脊和一轮太阳，其中心对齐到目标中点；各个矢量路径保留在“图层”面板中。"
     },
     "rev:vectorcraft:story:print-and-type.clip.alt": {
-      "h": "14dc8d77b324",
-      "t": "VectorCraft 0.25.3 显示打开 Separations Preview 的多色 CMYK 海报，关闭 Magenta、Yellow 和 Black 色板后仅 Cyan 保持活动，画布呈现单色色板密度，再将四个色板全部开启恢复全彩"
+      "h": "8e8b48b3b5d8",
+      "t": "VectorCraft 单独显示黑色印版，然后恢复全部四种颜色。"
     },
     "rev:vectorcraft:story:print-and-type.b[3].img[0].alt": {
       "h": "60aa4ecd2aac",
@@ -483,10 +483,6 @@
     "rev:vectorcraft:story:print-and-type.b[3].img[0].detail": {
       "h": "a40174995a7d",
       "t": "Cyan 色板细节"
-    },
-    "rev:vectorcraft:quickTake": {
-      "h": "31dd84c21b12",
-      "t": "想从头绘制 SVG 图形，可以试试 **VectorCraft**。如果客户需要编辑效果，请保留 Illustrator 文件。"
     }
   }
 }

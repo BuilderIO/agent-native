@@ -49,8 +49,8 @@
       "t": "SoundCraft 是一款免费开源的混音工作室，适合用干净的人声和音乐完成节目。要修复有噪音的录音或共享团队工程，Audition 更有优势。"
     },
     "rev:soundcraft:v.intro": {
-      "h": "4ec1068155b5",
-      "t": "如果会话使用不同的采样率，**SoundCraft** 可能会悄无声息地截断长录音的结尾。"
+      "h": "b92c352ec648",
+      "t": "**SoundCraft** 让你能混合已经录制好的人声和音乐。若要从麦克风录音，请使用其官方桌面应用。"
     },
     "rev:soundcraft:v.good[0]": {
       "h": "f6e58e06ff98",
@@ -97,16 +97,16 @@
       "t": "SoundCraft 打开了 Midnight Groove 会话和一条虚构的港口琶音轨道。放大时间线可以看到新轨道的声音呈平滑波形，缩小后返回更宽的视图。"
     },
     "rev:soundcraft:perf": {
-      "h": "cdf73527ec31",
-      "t": "**长录音准备导出时，Audition 和 Audacity 的等待时间更短。** 对一段半小时的录音做限幅并保存，两个应用都只需几秒，而 SoundCraft 接近一分钟，每次重新导出你都会感觉到这段等待。\n\n打开长录音和混 12 条短轨道在三个应用里都足够快，不会成为决定因素。其他编辑操作和效果没有计时。"
+      "h": "69b385ed53ee",
+      "t": "**当长录音准备好导出时，Audition 和 Audacity 让你等待的时间远少于 SoundCraft**，每次重新导出时你都会感受到这段停顿。\n\n打开长录音和混合十几条短音轨，三者的速度都足够快，因此不会决定结果。其他编辑操作和效果未计时。"
     },
     "rev:soundcraft:method[0][0]": {
       "h": "e4a17394e0c9",
       "t": "这 20 段录音是从一个用于声音识别研究的公开资料集中截取的，每段长五秒。我们在网页版中编辑的全部 20 段录音都能在 Audition 中打开，且编辑内容完好无损。"
     },
     "rev:soundcraft:method[1][0]": {
-      "h": "c1968d36ea26",
-      "t": "我们在 Mac 上将一位旁白者的 6 段人声片段与 3 段音乐混在一起。我们使用 SoundCraft 的命令行工具分别生成了人声文件和音乐文件；在提高响度之前，它们与原来的混音一致。"
+      "h": "84ad46e497ef",
+      "t": "在安装了 Surge XT 的情况下，我们在 Agent-Native 中重新加载了 SoundCraft 0.21.0。它的 VST3 和 CLAP 列表都是空的。我们在 Mac 上将一位旁白者的 6 段人声片段与 3 段音乐混在一起。我们使用 SoundCraft 的命令行工具分别生成了人声文件和音乐文件；在提高响度之前，它们与原来的混音一致。"
     },
     "rev:soundcraft:method[2][0]": {
       "h": "46be9d89b39b",
@@ -301,8 +301,8 @@
       "t": "SoundCraft 能运行我的插件吗？"
     },
     "rev:soundcraft:qa[2][1]": {
-      "h": "a5809452470c",
-      "t": "**其官网桌面应用列出了 VST3、CLAP 和 Audio Units 支持。** 我们还没有在那里或在 Agent-Native 版本里试过任何插件。"
+      "h": "d157cb48baf6",
+      "t": "**如果你依赖插件，请保留 Audition。** Agent-Native 中的 SoundCraft 没有列出 VST3 或 CLAP 插件。开发者为其独立的桌面应用列出了 VST3、CLAP 和 Audio Units 支持。"
     },
     "rev:soundcraft:qa[2][2]": {
       "h": "c9ba9fa8ea83",
@@ -357,8 +357,8 @@
       "t": "SoundCraft 无法将会话打包为 OMF 文件。请发送从同一时刻开始的独立 WAV 文件。"
     },
     "rev:soundcraft:note:macros": {
-      "h": "92cf7820adc9",
-      "t": "Audition 可以一次处理整个文件夹中的录音。SoundCraft 可以运行已保存的命令，但我们尚未测试它对文件夹的处理效果。"
+      "h": "10044ed27aae",
+      "t": "Audition 可以一次处理整个文件夹中的录音。我们在商店版 SoundCraft 中没有找到宏。单独提供的命令行工具可以运行保存的命令，每次处理一个会话。"
     },
     "rev:soundcraft:note:sibilance": {
       "h": "60333f4f0a7c",
@@ -393,8 +393,8 @@
       "t": "Kevin MacLeod"
     },
     "orig:audition:perf.summary": {
-      "h": "66a9a48f2774",
-      "t": "**导出较长录音时，Audition 和 Audacity 等待时间更短。** 处理半小时录音的峰值并保存，在这两款应用中都约需 7 秒，在 SoundCraft 中约需 49 秒。每次重新导出时，您都会感受到这段等待。\n\n打开较长录音并混合十几条短音轨，在三款应用中都只需几秒，因此这不会影响选择。这些是我们计时的全部操作。"
+      "h": "69b385ed53ee",
+      "t": "**当长录音准备好导出时，Audition 和 Audacity 让你等待的时间远少于 SoundCraft**，每次重新导出时你都会感受到这段停顿。\n\n打开长录音和混合十几条短音轨，三者的速度都足够快，因此不会决定结果。其他编辑操作和效果未计时。"
     },
     "orig:audition:perf.scope": {
       "h": "171f83ad8584",
@@ -467,10 +467,6 @@
     "rev:soundcraft:slides[2].credit.text": {
       "h": "ccb21f20e016",
       "t": "Kevin MacLeod"
-    },
-    "rev:soundcraft:quickTake": {
-      "h": "9480a8dcc8ad",
-      "t": "请在 **SoundCraft** 中混音现有的 WAV 文件。安装版本用不了麦克风，请在别处录制人声。"
     }
   }
 }

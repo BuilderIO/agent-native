@@ -1,8 +1,8 @@
 {
   "units": {
     "rev:openslide:title": {
-      "h": "50a9bd47b89c",
-      "t": "Avis sur Open Slide : peut-il remplacer PowerPoint en 2027 ?"
+      "h": "e5c2d2a2dc26",
+      "t": "Avis sur Open Slide 2027 : des présentations générées par IA pour les développeurs"
     },
     "rev:openslide:edition": {
       "h": "72f2560678de",
@@ -29,8 +29,8 @@
       "t": "La version pour terminal s’exécute dans votre navigateur et enregistre votre présentation dans un dossier sur votre ordinateur."
     },
     "rev:openslide:snag": {
-      "h": "3785466cffa0",
-      "t": "Pour utiliser la version avec le panneau d’agent, installez Node.js et laissez une fenêtre de terminal ouverte pendant votre travail."
+      "h": "872d7d0e72e8",
+      "t": "Get installe Open Slide sans le panneau d’agent. Pour celui-ci, installez Node.js et laissez une fenêtre de terminal ouverte pendant votre travail."
     },
     "rev:openslide:comparison": {
       "h": "c3cfb8ca5ffb",
@@ -45,16 +45,16 @@
       "t": "**Choisissez la version Agent-Native** pour partir d'un exemple de présentation et faire vos modifications vous-même. **Choisissez la version terminal** pour faire écrire un premier brouillon par Claude Code ou Codex.\n\nGardez PowerPoint si la plupart de votre travail commence à partir d'un fichier PPTX. Si votre client doit mettre à jour les chiffres d'un graphique, créez-le dans PowerPoint. Notre graphique exporté était une image."
     },
     "rev:openslide:feedback": {
-      "h": "dc19383ff66c",
-      "t": "Les notes d'Open Slide couvrent les fonctionnalités, la compatibilité et le développement. La note de fonctionnalités attribue un crédit partiel aux tâches qui comportent des limites ou nécessitent un mod. Les mods permettant de passer des diapositives et d'imprimer les documents fonctionnent dans la version Agent-Native. Nous n'avons trouvé aucun importateur PowerPoint dans le code source 2.6.0 d'Open Slide. Nous avons essayé d'importer un fichier PowerPoint dans la version Agent-Native. Nous avons aussi épinglé un commentaire à notre propre diapositive d'exemple dans une compilation locale de la version Agent-Native. Les autres détails sur cette version proviennent de son code source. Nous avons vérifié les autres fonctionnalités à partir de la documentation des créateurs et du code d'Open Slide. Claude Code a suivi le guide de rédaction de diapositives installé par Open Slide 2.6.0 avec la CLI 2.0.1. Nous avons inspecté le fichier PowerPoint exporté séparément du test en trois diapositives. Nous n'avons pas utilisé le panneau d'agent intégré. Pour le développement, nous comptons combien des 12 derniers mois complets ont comporté une version datée, en commençant par le premier mois complet après le lancement pour les applications récentes. Les citations proviennent de la liste publique de problèmes d'Open Slide, l'endroit où les gens se rendent quand quelque chose se casse, et n'affectent aucune note."
+      "h": "aa33648413ab",
+      "t": "Les notes d'Open Slide couvrent les fonctionnalités, la compatibilité, les performances, le développement et les retours des utilisateurs. La note de fonctionnalités attribue un crédit partiel aux tâches qui comportent des limites ou nécessitent un mod. Les mods permettant de passer des diapositives et d'imprimer les documents fonctionnent dans la version Agent-Native. Nous n'avons trouvé aucun importateur PowerPoint dans le code source 2.6.0 d'Open Slide. Nous avons essayé d'importer un fichier PowerPoint dans la version Agent-Native. Nous avons aussi épinglé un commentaire à notre propre diapositive d'exemple dans une compilation locale de la version Agent-Native. Les autres détails sur cette version proviennent de son code source. Nous avons vérifié les autres fonctionnalités à partir de la documentation des créateurs et du code d'Open Slide. Claude Code a suivi le guide de rédaction de diapositives installé par Open Slide 2.6.0 avec la CLI 2.0.1. Nous avons inspecté le fichier PowerPoint exporté séparément du test en trois diapositives. Nous n'avons pas utilisé le panneau d'agent intégré. Les citations proviennent de la liste publique de problèmes d'Open Slide, l'endroit où les gens se rendent quand quelque chose se casse, et n'affectent aucune note."
     },
     "rev:openslide:desc": {
       "h": "6b440dc88cfa",
       "t": "Open Slide crée de nouvelles présentations au format large, soit manuellement dans Agent-Native, soit avec Claude Code et Codex dans un terminal, sans importer de fichiers PowerPoint (.pptx) existants."
     },
     "rev:openslide:v.intro": {
-      "h": "6efc2ba4fa98",
-      "t": "Une présentation créée dans **Open Slide** peut être prête à présenter tout en étant difficile à mettre à jour dans PowerPoint, surtout les graphiques."
+      "h": "c76623f801e5",
+      "t": "**Open Slide** vous permet de créer une nouvelle présentation à la main ou avec un agent de code. Il ne peut pas ouvrir une présentation PowerPoint existante."
     },
     "rev:openslide:v.good[0]": {
       "h": "776978049b7c",
@@ -281,20 +281,20 @@
       "t": "Fonctionnement de la version Agent-Native"
     },
     "rev:openslide:qa[5][0]": {
-      "h": "10661b8e3939",
-      "t": "Puis-je partager un jeu de diapositives Open Slide sous forme de page web ?"
+      "h": "d1c3bc2ff1e8",
+      "t": "Quels autres outils créent des diapositives à partir de code ?"
     },
     "rev:openslide:qa[5][1]": {
-      "h": "5875fe00612f",
-      "t": "**Oui.** L’application crée un petit site web que vous pouvez héberger sur n’importe quel hébergeur web classique, ou vous pouvez exporter un PDF. Utilisez Chrome pour le PDF, car Safari ne peut pas le créer."
+      "h": "dd7f236d5c43",
+      "t": "**Slidev permet aux développeurs d’écrire des diapositives en Markdown.** Nous ne l’avons pas testé pour cet avis."
     },
     "rev:openslide:qa[5][2]": {
-      "h": "df9e0051ef43",
-      "t": "Open Slide sur l’exportation"
+      "h": "3b0fff5ff699",
+      "t": "Slidev"
     },
     "rev:openslide:rep:fb[0].love": {
-      "h": "bcd3c91d6236",
-      "t": "Un utilisateur apprécie **le rendu des diapositives exportées**, même si les tableaux sont difficiles à modifier."
+      "h": "eb170c0a9b5b",
+      "t": "**L’aspect des diapositives exportées.**"
     },
     "rev:openslide:rep:fb[0].miss": {
       "h": "f0aaa3e7553f",
@@ -441,12 +441,20 @@
       "t": "La présentation exportée par Open Slide, ouverte dans PowerPoint avec sa zone de texte SCIENCE sélectionnée pour modification"
     },
     "rev:openslide:perf": {
-      "h": "e1a4f2ab86b2",
-      "t": "**PowerPoint a été le premier à créer un PDF d’une présentation de 465 diapositives.** Il lui a fallu quelques secondes, environ neuf à Open Slide et près de quatre minutes à la version web de DeckCraft. DeckCraft a enregistré un fichier PowerPoint un peu plus tôt que PowerPoint, et PowerPoint a ouvert la présentation en premier."
+      "h": "0b40a68f8af0",
+      "t": "**PowerPoint a créé le PDF d'une très longue présentation le plus vite**, devant Open Slide, tandis que l'édition web de DeckCraft était loin derrière. DeckCraft a enregistré un fichier PowerPoint un peu plus vite que PowerPoint, et PowerPoint a ouvert la présentation en premier. L'export PDF de DeckCraft est depuis devenu plus rapide."
     },
-    "rev:openslide:quickTake": {
-      "h": "24e4e6711523",
-      "t": "Créez une présentation à la main dans **Open Slide** ou demandez à un agent de code de la rédiger depuis le terminal."
+    "rev:openslide:qa[6][0]": {
+      "h": "10661b8e3939",
+      "t": "Puis-je partager un jeu de diapositives Open Slide sous forme de page web ?"
+    },
+    "rev:openslide:qa[6][1]": {
+      "h": "5875fe00612f",
+      "t": "**Oui.** L’application crée un petit site web que vous pouvez héberger sur n’importe quel hébergeur web classique, ou vous pouvez exporter un PDF. Utilisez Chrome pour le PDF, car Safari ne peut pas le créer."
+    },
+    "rev:openslide:qa[6][2]": {
+      "h": "df9e0051ef43",
+      "t": "Open Slide sur l’exportation"
     }
   }
 }

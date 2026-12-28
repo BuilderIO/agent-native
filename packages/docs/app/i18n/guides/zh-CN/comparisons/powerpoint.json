@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:powerpoint:lead": {
-      "h": "0a4d4ce8807c",
-      "t": "**在 DeckCraft 里打印讲义要绕点路。** 你要在 PDF 查看器里排每页的幻灯片。"
+      "h": "5263adff7a00",
+      "t": "**你们团队是要共同编写幻灯片，还是需要现有演示文稿完全按照排练时的效果播放？**"
     },
     "alt:powerpoint:quickTake": {
-      "h": "c4d1ae48e0b7",
-      "t": "视频和复杂动画留住 **Microsoft PowerPoint**。离线编辑已有演示稿用 **DeckCraft**。共享草稿一起写用 **Google Slides**。"
+      "h": "ab2c51c489b7",
+      "t": "免费做基础编辑用 **PowerPoint 网页版**。\n多人协作选 **Google Slides**。\n离线制作试试 **DeckCraft**。\n涉及视频和复杂动画时保留桌面端 **PowerPoint**。"
     },
     "alt:powerpoint:overview": {
       "h": "94adb8b896df",
@@ -129,12 +129,12 @@
       "t": "在 DeckCraft 内置的 Northern Lights 演示文稿中拖动形状。"
     },
     "alt:powerpoint:app:deckcraft.slides[6].alt": {
-      "h": "24e3987ce150",
-      "t": "在 DeckCraft 中为虚构的 Harbor Trip 演示文稿应用 Fade 切换效果。"
+      "h": "3c572a7390c6",
+      "t": "在 DeckCraft 的 Northern Lights 演示文稿中预览 Fade 切换效果。"
     },
     "alt:powerpoint:app:deckcraft.slides[6].clip.alt": {
-      "h": "24e3987ce150",
-      "t": "在 DeckCraft 中为虚构的 Harbor Trip 演示文稿应用 Fade 切换效果。"
+      "h": "3c572a7390c6",
+      "t": "在 DeckCraft 的 Northern Lights 演示文稿中预览 Fade 切换效果。"
     },
     "alt:powerpoint:app:deckcraft.rev.intro": {
       "h": "a217481367ab",
@@ -585,8 +585,8 @@
       "t": "有些效果在 DeckCraft 里看起来不同。把重要的那些先排练一遍。"
     },
     "cmp:powerpoint:row:print-handouts.note": {
-      "h": "272f0dca8b9e",
-      "t": "DeckCraft 通过 PDF 打印。选讲义，再在打开的 PDF 查看器里选你的打印机。Open Slide 自己做不到。Print handouts 模组能加一张带笔记空间的页面，但只在 Agent-Native 版本里。在 PowerPoint for Mac 里，File > Print 提供每页 2、3、4、6 或 9 张幻灯片的讲义。我们把一份每页三张、每张旁有笔记线的讲义存成了 PDF。我们没有在纸上打印，也没有试其他版式。"
+      "h": "0d0bd9749dd3",
+      "t": "DeckCraft 通过 PDF 进行打印。先选择讲义模式，再在打开的 PDF 查看器中排布每页幻灯片数量并选择打印机。Open Slide 本身无法做到这一点；Print handouts mod 可以添加带备注栏的页面，但仅限 Agent-Native 版本。在 Mac 版 PowerPoint 中，File > Print 提供每页 2、3、4、6 或 9 张幻灯片的讲义选项。我们将每页三张、旁带备注横线的讲义保存为了 PDF，没有用纸张实际打印，也未测试其他版式。"
     },
     "cmp:powerpoint:row:live-editing.note": {
       "h": "2f58d9e33f9c",
@@ -601,8 +601,8 @@
       "t": "DeckCraft 和 Google Slides 不支持 PPTM 文件。如果您有不含宏的 PPTX 副本，请改用它。在 PowerPoint for Mac 中，我们自己编写的宏在通常的警告后成功运行，保存后仍然存在。我们没有测试在 Windows 上制作的宏。"
     },
     "cmp:powerpoint:fb[0].love": {
-      "h": "31353397a24e",
-      "t": "人们喜欢 PowerPoint 的**快速图示**功能，也喜欢它对齐东西的能力。一位学术界人士称它为“准备研究演示的最佳工具”。"
+      "h": "330ca97871f9",
+      "t": "**快速绘图**以及用于对齐对象的工具。"
     },
     "cmp:powerpoint:fb[0].miss": {
       "h": "ef1d8ebda256",
@@ -625,8 +625,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:powerpoint:fb[1].love": {
-      "h": "78335dcdc0c0",
-      "t": "一位粉丝喜欢 **DeckCraft 处理 PowerPoint 文件的方式**，在配置普通的笔记本上也能跑。"
+      "h": "382c57d6616b",
+      "t": "在配置普通的笔记本电脑上**处理 PowerPoint 文件**。"
     },
     "cmp:powerpoint:fb[1].miss": {
       "h": "c171427715df",
@@ -661,8 +661,8 @@
       "t": "开发者称赞 **Open Slide 的 PDF 导出**和它背后的想法。我们引用的好评来自它的公开问题列表。"
     },
     "cmp:powerpoint:fb[2].miss": {
-      "h": "8c2f5d39ba59",
-      "t": "两人报告**动画去 PowerPoint 的路上丢了**，另一人说表格在那里很难编辑。这些报告来自 Open Slide 的公开问题列表，人们在出问题时去那里。"
+      "h": "fb9c9dd8ad32",
+      "t": "导出为 PowerPoint 时保留**可编辑表格和完整动画**。相关报告来自 Open Slide 的公开问题列表。"
     },
     "cmp:powerpoint:fb[2].q[0].text": {
       "h": "00f1420728a2",
@@ -773,32 +773,32 @@
       "t": "每项任务三轮或五轮 · Mac · 2026年12月27日和28日"
     },
     "cmp:powerpoint:add[2].summary": {
-      "h": "4e1d772077af",
-      "t": "**PowerPoint 几秒钟就能将一份很长的演示文稿保存为 PDF，而 DeckCraft 网页版几乎需要四分钟。** DeckCraft 复制每一页幻灯片的时间大约只有 PowerPoint 的五分之一。打开演示文稿时，PowerPoint 快大约一秒。"
+      "h": "5b6a263504ba",
+      "t": "**PowerPoint 将长演示文稿保存为 PDF 的速度远快于 DeckCraft 网页版，打开演示文稿也略快一些。** DeckCraft 复制每张幻灯片的速度快得多。DeckCraft 的 PDF 导出此后已变得更快。"
     },
     "cmp:powerpoint:trial.summary": {
-      "h": "e1a4f2ab86b2",
-      "t": "**最早把 465 页演示文稿做成 PDF 的是 PowerPoint。** PowerPoint 用了几秒，Open Slide 约九秒，DeckCraft 网页版将近四分钟。DeckCraft 保存 PowerPoint 文件比 PowerPoint 稍早，而 PowerPoint 最先打开演示文稿。"
+      "h": "0b40a68f8af0",
+      "t": "**PowerPoint 将超长演示文稿导出为 PDF 的速度最快，领先于 Open Slide，DeckCraft 网页版则远远落后。** DeckCraft 保存 PowerPoint 文件比 PowerPoint 略快，但 PowerPoint 先打开了演示文稿。DeckCraft 的 PDF 导出此后已变得更快。"
     },
     "cmp:powerpoint:add[0].metric": {
       "h": "db9cc2ae2182",
       "t": "打开和导出一份 465 张幻灯片的演示文稿"
     },
     "cmp:powerpoint:add[0].scope": {
-      "h": "f3a525350424",
-      "t": "打开操作三轮，每次导出五轮 · Mac · 2026年12月27日"
+      "h": "6eca7df8aacc",
+      "t": "打开操作三轮，每次导出五轮 · Mac · 2026年12月27日和28日"
     },
     "cmp:powerpoint:add[0].summary": {
-      "h": "f983c451735e",
-      "t": "**Google Slides 几秒钟就把一份很长的演示文稿保存成了 PDF，而 DeckCraft 用了三分钟以上。** 换成 PowerPoint 文件时，优势完全反转：DeckCraft 几乎瞬间完成保存，而 Google Slides 用了大约六秒。"
+      "h": "c5dc81822f63",
+      "t": "**Google Slides 将长演示文稿保存为 PDF 的速度远快于 DeckCraft。** 对于 PowerPoint 文件，优势则反转，DeckCraft 的保存速度远快于对方。"
     },
     "cmp:powerpoint:add[0].method": {
-      "h": "f4e7b6fa4283",
-      "t": "我们在同一台 Mac 上的 Chrome 159 中打开了同一份有 465 张幻灯片的 PowerPoint 演示文稿的新副本。Google Slides 在线运行，DeckCraft web 0.20.0 在本地运行。Google 在计时前转换了文件，丢失了 310 个幻灯片编号。DeckCraft 替换了字体。当最后一张幻灯片及其徽标出现且其缩略图被选中时，我们停止计时。对于导出，我们计时到下载完成为止。我们在第一轮重试了 Google 生成的占位 PDF。全部 20 次已完成的导出都有 465 页或 465 张幻灯片，并且与每个应用导入的文本一致。我们轮换了哪个应用先运行，从 Google 开始。我们进行了三轮，并因为时间变化超过 15%，为两种导出各增加了两轮。Google 的 PowerPoint 下载包括了网络等待时间，范围为 5.1 秒至 9.1 秒。该下载的范围除以中位数的比例为 65.4%，Google 的 PDF 为 23.3%，DeckCraft 的 PowerPoint 文件为 15.2%。"
+      "h": "e484ecb53467",
+      "t": "我们在 Chrome 159 中打开了同一份有 465 张幻灯片的 PowerPoint 演示文稿的新副本。Google Slides 在线运行，DeckCraft web 0.20.0 在本地运行。Google Slides 的计时来自 2026年12月27日，DeckCraft 的计时来自 12月28日，测试在两台同型号的 Mac mini 上进行，每台均配备 M4 芯片和 16 GB 内存。\n\n12月27日两款应用都运行了测试，但当时 DeckCraft 运行的是其开发者发布的版本。Get 安装的是 Agent-Native 自行构建的版本，生成 PDF 的时间大约只有一半，因此我们改测了该版本。为了对比两台 Mac，我们先在第二台 Mac 上运行了一次开发者版本。它生成 PDF 用了 195.9 秒，第一台 Mac 上为 196.7 秒，另外两项任务的耗时也相近。\n\nGoogle 在计时前转换了文件，丢失了 310 个幻灯片编号。DeckCraft 替换了字体。在我们对比的页面中，两份 DeckCraft PDF 里的图片在 200% 缩放下看起来一致。Get 的构建版本使用了更粗的字体，因此部分标签多折了一行。当最后一张幻灯片及其徽标出现且其缩略图被选中时，我们停止计时。对于导出，我们计时到下载完成为止，且每份计入统计的文件都有 465 页或 465 张幻灯片。我们在第一轮重试了 Google 生成的占位 PDF。我们进行了三轮，并因为 Google 的时间变化超过 15%，为两种导出各增加了两轮。Google 的 PowerPoint 下载包括了网络等待时间，范围为 5.1 秒至 9.1 秒。该下载的范围除以中位数的比例为 65.4%，Google 的 PDF 为 23.3%。对于 DeckCraft，PowerPoint 文件为 12.2%，PDF 不足 1%。"
     },
     "cmp:powerpoint:add[1].summary": {
-      "h": "1769609c7c2f",
-      "t": "**DeckCraft 复制 31 张幻灯片的用时约为 PowerPoint 的三分之一。** PowerPoint 保存文件用了一半的时间。两者打开文件都约需三秒。"
+      "h": "653b3845f2df",
+      "t": "**DeckCraft 复制幻灯片的速度远快于 PowerPoint。** PowerPoint 保存文件的速度更快。两者打开文件的速度大致相同。"
     },
     "cmp:powerpoint:add[1].scope": {
       "h": "e19b1e3b3fb1",
@@ -813,8 +813,8 @@
       "t": "在 DeckCraft 的 Mac 应用中打开、复制和保存一份 31 张幻灯片的演示文稿"
     },
     "orig:powerpoint:perf.summary": {
-      "h": "e1a4f2ab86b2",
-      "t": "**最早把 465 页演示文稿做成 PDF 的是 PowerPoint。** PowerPoint 用了几秒，Open Slide 约九秒，DeckCraft 网页版将近四分钟。DeckCraft 保存 PowerPoint 文件比 PowerPoint 稍早，而 PowerPoint 最先打开演示文稿。"
+      "h": "0b40a68f8af0",
+      "t": "**PowerPoint 将超长演示文稿导出为 PDF 的速度最快，领先于 Open Slide，DeckCraft 网页版则远远落后。** DeckCraft 保存 PowerPoint 文件比 PowerPoint 略快，但 PowerPoint 先打开了演示文稿。DeckCraft 的 PDF 导出此后已变得更快。"
     },
     "orig:powerpoint:perf.scope": {
       "h": "89bc25f3d5f9",
@@ -833,8 +833,8 @@
       "t": "这是一份很长、图片很多的演示文稿。在只有 31 张幻灯片时，PowerPoint 和 DeckCraft 的 Mac 应用打开速度大致相同。我们没有比较播放幻灯片放映的表现。"
     },
     "cmp:powerpoint:add[2].method": {
-      "h": "a7ff47a8dd3e",
-      "t": "2026年12月27日 · 我们在本地运行，在一台搭载 M4 Max 的 Mac 上，使用 Chrome 中的 PowerPoint for Mac 16.118 和 DeckCraft 网页版 0.20.0 进行了测试。两个应用都打开了同一份有 465 张幻灯片的演示文稿的全新副本，并且我们交替决定哪个应用先运行。每项任务我们都采用中间值作为用时。\n\n打开的用时由两个计时步骤相加而成：打开文件，然后按下 End 键，直到第 465 张幻灯片绘制完成。复制操作在 PowerPoint 中以 Command-D 开始，在 DeckCraft 中以点击 Duplicate Selected Slides 开始，并以屏幕停止变化时结束。PDF 任务以完整文件保存完成时结束。每个 PDF 都有 465 页。\n\nPowerPoint 提供两种 PDF。我们统计的是其在 Mac 上生成的“最适合打印”选项。在之前五轮测试中，我们的点击错过了该选项，改由 Microsoft 的在线服务来生成文件，用时 20 到 58 秒。我们不将这些用时计入统计，而且如果计入，双方的评分也不会改变。\n\n这台 Mac 上还有其他任务在运行，因此我们只在处理器至少有一半空闲时才开始一项任务。我们进行了五轮测试，因为用时的波动超过了 15%。极差除以中位数的比值，PowerPoint 的复制操作为 43.2%，DeckCraft 为 20.6%，PowerPoint 的 PDF 为 15.5%。在两个应用中，保存和撤销都不到一秒，太快了，无法评分。"
+      "h": "ceacdab1ac91",
+      "t": "2026年12月27日 · 我们在本地运行，在一台搭载 M4 Max 的 Mac 上，使用 Chrome 中的 PowerPoint for Mac 16.118 和 DeckCraft 网页版 0.20.0 进行了测试。两个应用都打开了同一份有 465 张幻灯片的演示文稿的全新副本，并且我们交替决定哪个应用先运行。每项任务我们都采用中间值作为用时。\n\n打开的用时由两个计时步骤相加而成：打开文件，然后按下 End 键，直到第 465 张幻灯片绘制完成。复制操作在 PowerPoint 中以 Command-D 开始，在 DeckCraft 中以点击 Duplicate Selected Slides 开始，并以屏幕停止变化时结束。PDF 任务以完整文件保存完成时结束。每个 PDF 都有 465 页。\n\nPowerPoint 提供两种 PDF。我们统计的是其在 Mac 上生成的“最适合打印”选项。在之前五轮测试中，我们的点击错过了该选项，改由 Microsoft 的在线服务来生成文件，用时 20 到 58 秒。我们不将这些用时计入统计，而且如果计入，双方的评分也不会改变。\n\n这台 Mac 上还有其他任务在运行，因此我们只在处理器至少有一半空闲时才开始一项任务。我们进行了五轮测试，因为用时的波动超过了 15%。极差除以中位数的比值，PowerPoint 的复制操作为 43.2%，DeckCraft 为 20.6%，PowerPoint 的 PDF 为 15.5%。在两个应用中，保存和撤销都不到一秒，太快了，无法评分。\n\n本次测试之后，DeckCraft 获得了新的 PDF 导出功能。我们于 12月28日 在另一台速度较慢的 Mac 上试用了该功能，同样的 465 张幻灯片用时约 104 秒。该用时不计入评分。"
     },
     "cmp:powerpoint:trial.method": {
       "h": "e6d4d12ad81c",
@@ -843,6 +843,22 @@
     "cmp:powerpoint:add[2].metric": {
       "h": "4c08ebdd687a",
       "t": "PowerPoint 与 DeckCraft 网页版，含复制幻灯片"
+    },
+    "cmp:powerpoint:add[3].metric": {
+      "h": "d91f65f829fe",
+      "t": "LibreOffice Impress、DeckCraft 和 Open Slide"
+    },
+    "cmp:powerpoint:add[3].scope": {
+      "h": "2aeab90d0f88",
+      "t": "每项任务三轮 · Mac · 2026年12月28日"
+    },
+    "cmp:powerpoint:add[3].summary": {
+      "h": "7fe5ce14edb3",
+      "t": "**LibreOffice Impress 将超长演示文稿导出为 PDF 的速度远快于 DeckCraft，Open Slide 则更快。** Impress 和 DeckCraft 打开演示文稿的速度大致相同，DeckCraft 保存 PowerPoint 副本最快。本测试未对 PowerPoint 计时，因此请勿将 Impress 的等级与 PowerPoint 的等级进行比较。"
+    },
+    "cmp:powerpoint:add[3].method": {
+      "h": "bcd1f3e23bcf",
+      "t": "2026年12月28日 · 我们在一台配有 M4 芯片、16 GB 内存且运行 macOS 26.6.2 的 Mac mini 上，使用了 LibreOffice Impress 26.8.4.1、Get 安装的 DeckCraft 0.20.0 版本以及 Open Slide 2.6.0。DeckCraft 和 Open Slide 在同一台 Mac 上的 Chrome 159.0.8154.113 中运行。各款应用轮流进行了三轮，每项任务我们均取中间用时。所有任务的最大波动幅度为 10%。\n\nImpress 和 DeckCraft 每次都打开同一份包含 465 张幻灯片的 PowerPoint 文件的新副本。Open Slide 无法打开此类文件，因此它使用了以自身格式重建的演示文稿副本。我们将打开演示文稿的时间与跳转到最后一张幻灯片的时间相加。Open Slide 在跳转时需要多点一次。两次导出均在成品文件停止增长时结束。每个 PDF 均为 465 页，每份 PowerPoint 副本均为 465 张幻灯片。\n\n我们未将 PowerPoint 纳入测试，因为这台 Mac 没有其许可证。本页面上 PowerPoint 自身的时间来自一台更快的 Mac，因此无法直接对比时间。导出的 PDF 大小分别为：Impress 38 MB、Open Slide 55 MB、DeckCraft 285 MB。排除任何一轮测试，给出的字母评级均相同。"
     }
   }
 }

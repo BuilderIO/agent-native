@@ -1,0 +1,1478 @@
+diff --git a/apps/notecraft-web/Cargo.toml b/apps/notecraft-web/Cargo.toml
+index 10848a5..e513979 100644
+--- a/apps/notecraft-web/Cargo.toml
++++ b/apps/notecraft-web/Cargo.toml
+@@ -26,4 +26,4 @@ zip = { workspace = true }
+ wasm-bindgen = "0.2"
+ wasm-bindgen-futures = "0.4"
+ js-sys = "0.3"
+-web-sys = { version = "0.3", features = ["Window", "Document", "Element", "Node", "HtmlElement", "HtmlAnchorElement", "HtmlCanvasElement", "Blob", "BlobPropertyBag", "Url", "Location", "Storage", "BeforeUnloadEvent", "console"] }
++web-sys = { version = "0.3", features = ["Window", "Document", "Element", "Node", "HtmlElement", "HtmlInputElement", "File", "FileList", "Event", "HtmlAnchorElement", "HtmlCanvasElement", "Blob", "BlobPropertyBag", "Url", "Location", "Storage", "BeforeUnloadEvent", "console"] }
+diff --git a/apps/notecraft-web/index.html b/apps/notecraft-web/index.html
+index c1d7f50..1be48df 100644
+--- a/apps/notecraft-web/index.html
++++ b/apps/notecraft-web/index.html
+@@ -4,6 +4,7 @@
+   <meta charset="utf-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+   <title>NoteCraft</title>
++  <link data-trunk rel="copy-dir" href="../../assets/models" />
+   <link data-trunk rel="icon" href="../../assets/brand/notecraft-64.png" />
+   <link data-trunk rel="rust" data-bin="notecraft-web" data-wasm-opt="0" data-cargo-profile="playground-web" />
+   <!-- The CJK face, loaded when a page needs it (src/main.rs), with its licence -->
+diff --git a/apps/notecraft-web/src/folder.rs b/apps/notecraft-web/src/folder.rs
+new file mode 100644
+index 0000000..c535329
+--- /dev/null
++++ b/apps/notecraft-web/src/folder.rs
+@@ -0,0 +1,89 @@
++//! Directory selection for notebook and vault imports. File names are relative to
++//! the directory the user picked, never paths on the host.
++use eframe::egui;
++use wasm_bindgen::{JsCast, closure::Closure};
++use wasm_bindgen_futures::{JsFuture, spawn_local};
++use web_sys::{FileList, HtmlInputElement};
++
++type Files = Vec<(String, Vec<u8>)>;
++type Answer = Result<Files, String>;
++
++use notecraft_ui_egui::NoteCraftApp;
++use std::sync::mpsc::{self, Receiver, TryRecvError};
++
++pub(super) struct Pending {
++    receive: Receiver<Answer>,
++    apply: Box<dyn FnOnce(&mut NoteCraftApp, Files) -> Result<(), String>>,
++}
++
++impl Pending {
++    pub fn start(ctx: &egui::Context, apply: impl FnOnce(&mut NoteCraftApp, Files) -> Result<(), String> + 'static) -> Result<Self, String> {
++        let (reply, receive) = mpsc::channel();
++        choose(ctx, reply)?;
++        Ok(Self { receive, apply: Box::new(apply) })
++    }
++
++    pub fn finish(self, app: &mut NoteCraftApp) -> Option<Self> {
++        let result = match self.receive.try_recv() {
++            Ok(Ok(files)) if files.is_empty() => return None,
++            Ok(result) => result.and_then(|files| (self.apply)(app, files)),
++            Err(TryRecvError::Empty) => return Some(self),
++            Err(_) => Err("The folder could not be opened.".into()),
++        };
++        if let Err(message) = result {
++            app.alert("open-folder", "Open folder", &message);
++        }
++        None
++    }
++}
++
++fn choose(ctx: &egui::Context, reply: std::sync::mpsc::Sender<Answer>) -> Result<(), String> {
++    let unavailable = || "Folder selection is unavailable in this browser.".to_owned();
++    let input = web_sys::window()
++        .and_then(|w| w.document())
++        .and_then(|doc| doc.create_element("input").ok())
++        .and_then(|node| node.dyn_into::<HtmlInputElement>().ok())
++        .ok_or_else(unavailable)?;
++    if !js_sys::Reflect::has(&input, &"webkitdirectory".into()).unwrap_or(false) {
++        return Err(unavailable());
++    }
++    input.set_type("file");
++    input.set_attribute("webkitdirectory", "").map_err(|_| unavailable())?;
++    let ctx = ctx.clone();
++    let done = Closure::once(move |event: web_sys::Event| {
++        let files = event.target().and_then(|t| t.dyn_into::<HtmlInputElement>().ok()).and_then(|i| i.files());
++        spawn_local(async move {
++            let result = match files {
++                Some(list) if list.length() != 0 => read(list).await,
++                _ => Ok(Vec::new()),
++            };
++            let _ = reply.send(result);
++            ctx.request_repaint();
++        });
++    });
++    input.add_event_listener_with_callback("cancel", done.as_ref().unchecked_ref()).map_err(|_| unavailable())?;
++    input.set_onchange(Some(done.as_ref().unchecked_ref()));
++    input.show_picker().map_err(|_| "Click the command again to choose a folder.".to_owned())?;
++    let _ = done.into_js_value();
++    Ok(())
++}
++
++async fn read(list: FileList) -> Answer {
++    if list.length() > 4096 {
++        return Err("Choose a folder with at most 4,096 files.".into());
++    }
++    let mut files = Vec::new();
++    let mut remaining = 128_usize << 20;
++    for i in 0..list.length() {
++        let file = list.get(i).ok_or("The folder changed. Choose it again.")?;
++        let path = js_sys::Reflect::get(&file, &"webkitRelativePath".into())
++            .ok()
++            .and_then(|p| p.as_string())
++            .filter(|p| p.contains('/') && p.split('/').count() <= 64)
++            .ok_or("Cannot read this folder. Choose a less deeply nested folder.")?;
++        remaining = remaining.checked_sub(file.size() as usize).ok_or("Choose a folder smaller than 128 MB.")?;
++        let bytes = JsFuture::from(file.array_buffer()).await.map_err(|_| "A file in the folder could not be read.")?;
++        files.push((path, js_sys::Uint8Array::new(&bytes).to_vec()));
++    }
++    Ok(files)
++}
+diff --git a/apps/notecraft-web/src/main.rs b/apps/notecraft-web/src/main.rs
+index 2281cbb..bfce175 100644
+--- a/apps/notecraft-web/src/main.rs
++++ b/apps/notecraft-web/src/main.rs
+@@ -17,9 +17,17 @@
+ #[path = "../../../.github/web-build/session_storage.web.rs"]
+ mod session_storage;
+ 
++#[cfg(target_arch = "wasm32")]
++use notecraft_ui_egui as picker_ui;
++#[cfg(target_arch = "wasm32")]
++#[path = "../../../crates/ui-egui/src/browser_picker.rs"]
++mod browser_picker;
++#[cfg(target_arch = "wasm32")]
++mod folder;
++
+ #[cfg(target_arch = "wasm32")]
+ mod web {
+-    use super::session_storage::SessionChanges;
++    use super::{folder, session_storage::SessionChanges};
+     use eframe::egui;
+     use notecraft_engine::{Output, Params, Session};
+     use notecraft_model::playground::std::fs;
+@@ -261,6 +269,7 @@ mod web {
+ 
+     pub struct Web {
+         pub app: NoteCraftApp,
++        folder: Option<folder::Pending>,
+         /// The in-memory folder is kept in Files.
+         persist: bool,
+         /// Standalone site preferences use browser-local storage; invitation sessions stay transient.
+@@ -451,7 +460,26 @@ mod web {
+ 
+         fn ui(&mut self, ui: &mut egui::Ui, _: &mut eframe::Frame) {
+             self.app.enable_file_downloads();
++            if let Some(pending) = self.folder.take() {
++                self.folder = pending.finish(&mut self.app);
++            }
++            if let Some(finish) = self.app.file_window.finish()
++                && let Err(message) = finish(&mut self.app)
++            {
++                self.app.alert("open-file", "Open file", &message);
++            }
+             self.app.show(ui);
++            crate::browser_picker::show(&mut self.app.file_window, ui.ctx());
++            if let Some(apply) = self.app.take_folder_request() {
++                if self.folder.is_some() {
++                    self.app.alert("open-folder", "Open folder", "Finish choosing the first folder before opening another.");
++                } else {
++                    match folder::Pending::start(ui.ctx(), apply) {
++                        Ok(pending) => self.folder = Some(pending),
++                        Err(message) => self.app.alert("open-folder", "Open folder", &message),
++                    }
++                }
++            }
+             self.app.take_egui_clipboard_commands(ui.ctx());
+             for file in self.app.take_file_downloads() {
+                 if let Err(error) = download_picture(&file) {
+@@ -628,7 +656,7 @@ mod web {
+                             let _ = fs::changes();
+                         }
+                         Ok(Box::new(Web {
+-                            app, persist, local_settings, unsaved: None,
++                            app, folder: None, persist, local_settings, unsaved: None,
+                             session_changes: SessionChanges::new(Path::new(ROOT)), unload_warning: None,
+                         }))
+                     }),
+diff --git a/crates/import/src/discover.rs b/crates/import/src/discover.rs
+index aad2e2d..6f6b01d 100644
+--- a/crates/import/src/discover.rs
++++ b/crates/import/src/discover.rs
+@@ -73,7 +73,7 @@ pub fn default_source() -> Option<PathBuf> {
+ /// OneNote sections and notebook TOCs under `source`, sorted by path.
+ pub fn scan(source: &Path) -> Scan {
+     let mut out = Scan::default();
+-    if source.is_file() {
++    if fs::metadata(source).is_ok_and(|m| m.is_file()) {
+         if let Some(file) = section_file(source, source.parent().unwrap_or(Path::new(""))) {
+             out.files.push(file);
+         }
+@@ -145,7 +145,11 @@ fn section_file(path: &Path, root: &Path) -> Option<SectionFile> {
+         .and_then(|p| p.strip_prefix(root).ok())
+         .map(|rel| rel.components().map(|c| c.as_os_str().to_string_lossy().into_owned()).collect())
+         .unwrap_or_default();
+-    Some(SectionFile { path: path.to_path_buf(), folders, name, date, modified: meta.modified().ok(), size: meta.len() })
++    #[cfg(target_arch = "wasm32")]
++    let modified = None;
++    #[cfg(not(target_arch = "wasm32"))]
++    let modified = meta.modified().ok();
++    Some(SectionFile { path: path.to_path_buf(), folders, name, date, modified, size: meta.len() })
+ }
+ 
+ /// A backup's file name into the section's name and the date in it.
+@@ -298,3 +302,6 @@ mod tests {
+         assert_eq!(all.iter().filter_map(|p| p.version_label.as_deref()).collect::<Vec<_>>(), ["2024-01-05"]);
+     }
+ }
++
++#[cfg(target_arch = "wasm32")]
++use notecraft_model::playground::std;
+diff --git a/crates/import/src/file_data.rs b/crates/import/src/file_data.rs
+index faea367..39e581b 100644
+--- a/crates/import/src/file_data.rs
++++ b/crates/import/src/file_data.rs
+@@ -41,14 +41,14 @@ impl<'a> FileData<'a> {
+ fn onefiles_dir(section: &Path) -> Option<PathBuf> {
+     // A section called Example.one stores external data in the sibling Example_onefiles.
+     let parent = section.parent()?.as_os_str();
+-    let parent = if parent.is_empty() { Path::new(".") } else { Path::new(parent) }.canonicalize().ok()?;
++    let parent = fs::canonicalize(if parent.is_empty() { Path::new(".") } else { Path::new(parent) }).ok()?;
+     let mut name = section.file_stem()?.to_os_string();
+     name.push("_onefiles");
+     let dir = parent.join(name);
+     if !fs::symlink_metadata(&dir).ok()?.is_dir() {
+         return None;
+     }
+-    let resolved = dir.canonicalize().ok()?;
++    let resolved = fs::canonicalize(&dir).ok()?;
+     (resolved.parent() == Some(parent.as_path())).then_some(resolved)
+ }
+ 
+@@ -62,3 +62,6 @@ fn is_onebin_name(name: &str) -> bool {
+         _ => byte.is_ascii_hexdigit(),
+     })
+ }
++
++#[cfg(target_arch = "wasm32")]
++use notecraft_model::playground::std;
+diff --git a/crates/import/src/lib.rs b/crates/import/src/lib.rs
+index 80dd2c6..bf20f77 100644
+--- a/crates/import/src/lib.rs
++++ b/crates/import/src/lib.rs
+@@ -236,7 +236,7 @@ impl fmt::Display for Report {
+ /// Runs the import.
+ pub fn run(options: &Options, progress: &mut dyn FnMut(&Event)) -> Result<Report, String> {
+     let started = Instant::now();
+-    if !options.source.exists() {
++    if fs::metadata(&options.source).is_err() {
+         return Err(format!("the source {} does not exist", options.source.display()));
+     }
+     // A package given on its own is not a section file: what is inside it is scanned instead.
+@@ -344,7 +344,7 @@ fn wanted(p: &Planned, only: &[String]) -> bool {
+ }
+ 
+ fn loose_notebook_name(source: &Path) -> String {
+-    let dir = if source.is_file() { source.parent().unwrap_or(source) } else { source };
++    let dir = if fs::metadata(source).is_ok_and(|m| m.is_file()) { source.parent().unwrap_or(source) } else { source };
+     let name = dir.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
+     if name.trim().is_empty() || name.eq_ignore_ascii_case("backup") { "OneNote import".to_string() } else { name }
+ }
+@@ -1173,3 +1173,6 @@ mod tests {
+         out
+     }
+ }
++
++#[cfg(target_arch = "wasm32")]
++use notecraft_model::playground::std;
+diff --git a/crates/import/src/notebook.rs b/crates/import/src/notebook.rs
+index cdd9845..bfb699c 100644
+--- a/crates/import/src/notebook.rs
++++ b/crates/import/src/notebook.rs
+@@ -47,7 +47,7 @@ pub fn import(
+ 
+ /// A folder, or a OneNote file type this importer understands.
+ fn is_supported_source(source: &Path) -> bool {
+-    source.is_dir()
++    fs::metadata(source).is_ok_and(|m| m.is_dir())
+         || crate::package::is_package(source)
+         || source.extension().is_some_and(|e| ["one", "onetoc2", "onepkg"].iter().any(|x| e.eq_ignore_ascii_case(x)))
+ }
+@@ -59,7 +59,7 @@ fn import_inner(
+     cancelled: &Arc<AtomicBool>,
+     progress: &mut impl FnMut(Progress),
+ ) -> Result<String, String> {
+-    if !source.exists() {
++    if fs::metadata(source).is_err() {
+         return Err(format!("{} does not exist", source.display()));
+     }
+     if !is_supported_source(source) {
+@@ -77,12 +77,12 @@ fn import_inner(
+         crate::package::unpack(source, &folder)?;
+         _unpacked = Some(scratch);
+         (folder, stem)
+-    } else if source.is_file() && source.extension().is_some_and(|e| e.eq_ignore_ascii_case("onetoc2")) {
++    } else if fs::metadata(source).is_ok_and(|m| m.is_file()) && source.extension().is_some_and(|e| e.eq_ignore_ascii_case("onetoc2")) {
+         // A notebook's table of contents stands for the folder it is in.
+         let folder = source.parent().unwrap_or(source).to_path_buf();
+         let name = folder.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
+         (folder, name)
+-    } else if source.is_file() {
++    } else if fs::metadata(source).is_ok_and(|m| m.is_file()) {
+         // One section: a notebook of that name holding it.
+         let file_name = source.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
+         (source.to_path_buf(), discover::parse_file_name(&file_name).0)
+@@ -353,3 +353,6 @@ mod tests {
+         assert!(whole.contains("Page Soup") && whole.contains("Page Beans"), "{whole}");
+     }
+ }
++
++#[cfg(target_arch = "wasm32")]
++use notecraft_model::playground::std;
+diff --git a/crates/import/src/obsidian.rs b/crates/import/src/obsidian.rs
+index b84dc0f..6027850 100644
+--- a/crates/import/src/obsidian.rs
++++ b/crates/import/src/obsidian.rs
+@@ -218,7 +218,7 @@ enum PlannedNode {
+ /// Imports the Obsidian vault at `options.source` into `options.dest`.
+ pub fn import_vault(options: &ObsidianOptions, progress: &mut dyn FnMut(&ObsidianEvent)) -> Result<ObsidianReport, String> {
+     let started = Instant::now();
+-    if !options.source.is_dir() {
++    if !fs::metadata(&options.source).is_ok_and(|m| m.is_dir()) {
+         return Err(format!("the Obsidian vault {} is not a folder", options.source.display()));
+     }
+     let vault = walk(&options.source)?;
+@@ -257,14 +257,14 @@ pub fn import_vault(options: &ObsidianOptions, progress: &mut dyn FnMut(&Obsidia
+         return Ok(report);
+     }
+ 
+-    let source = options.source.canonicalize().map_err(|e| format!("cannot resolve the source vault: {e}"))?;
++    let source = fs::canonicalize(&options.source).map_err(|e| format!("cannot resolve the source vault: {e}"))?;
+     if resolved.starts_with(&source) {
+         return Err("the notebook destination must be outside the source vault".to_string());
+     }
+     if let Some(orig) = existing.as_deref()
+         && options.existing == Existing::Replace
+     {
+-        let original = orig.canonicalize().map_err(|e| format!("cannot resolve the replacement target: {e}"))?;
++        let original = fs::canonicalize(&orig).map_err(|e| format!("cannot resolve the replacement target: {e}"))?;
+         if source.starts_with(&original) || original.starts_with(&source) {
+             return Err("the replacement target overlaps the source vault".to_string());
+         }
+@@ -380,6 +380,14 @@ fn publish_replacement(root: &Path, original: &Path, staged: &Path) -> Result<Op
+ 
+ // Follow existing directory links before interpreting ".."; lexical normalization alone
+ // would give the wrong destination when a link points into another directory tree.
++// The browser has an existing notebook root and no symlinks. Its virtual
++// filesystem does not store an entry for the implicit / above that root.
++#[cfg(target_arch = "wasm32")]
++fn resolved_destination(path: &Path) -> std::io::Result<PathBuf> {
++    fs::canonicalize(path)
++}
++
++#[cfg(not(target_arch = "wasm32"))]
+ fn resolved_destination(path: &Path) -> std::io::Result<PathBuf> {
+     let path = if path.is_absolute() {
+         path.to_path_buf()
+@@ -1363,3 +1371,6 @@ mod replacement_tests {
+         assert_eq!(fs::read_dir(root.path()).expect("destination").count(), 1);
+     }
+ }
++
++#[cfg(target_arch = "wasm32")]
++use notecraft_model::playground::std;
+diff --git a/crates/import/src/package.rs b/crates/import/src/package.rs
+index 0b2a47e..2b17fd5 100644
+--- a/crates/import/src/package.rs
++++ b/crates/import/src/package.rs
+@@ -18,7 +18,7 @@ pub const MAX_BYTES: u64 = 4 * 1024 * 1024 * 1024;
+ 
+ /// True when `path` names a OneNote package.
+ pub fn is_package(path: &Path) -> bool {
+-    path.is_file() && path.extension().is_some_and(|e| e.eq_ignore_ascii_case("onepkg"))
++    fs::metadata(path).is_ok_and(|m| m.is_file()) && path.extension().is_some_and(|e| e.eq_ignore_ascii_case("onepkg"))
+ }
+ 
+ /// A name from inside a package as a path under the folder it is unpacked into, or `None` when
+@@ -52,7 +52,8 @@ pub fn unpack(package: &Path, into: &Path) -> Result<usize, String> {
+         return Err(format!("the package holds more than {MAX_FILES} files"));
+     }
+     let total: u64 = entries.iter().map(|(_, size)| size).sum();
+-    if total > MAX_BYTES {
++    let limit = if cfg!(target_arch = "wasm32") { MAX_BYTES.min(128 << 20) } else { MAX_BYTES };
++    if total > limit {
+         return Err("the package unpacks to more than the importer will write".to_string());
+     }
+     let mut paths = Vec::with_capacity(entries.len());
+@@ -68,6 +69,9 @@ pub fn unpack(package: &Path, into: &Path) -> Result<usize, String> {
+             fs::create_dir_all(parent).map_err(|e| format!("cannot make {}: {e}", parent.display()))?;
+         }
+         let reader = cabinet.read_file(&name).map_err(|e| format!("cannot read {name:?} from the package: {e}"))?;
++        #[cfg(target_arch = "wasm32")]
++        let mut out = Vec::new();
++        #[cfg(not(target_arch = "wasm32"))]
+         let mut out = fs::File::create(&target).map_err(|e| format!("cannot write {}: {e}", target.display()))?;
+         // No more than the package says the file holds, whatever its compressed data claims.
+         let mut limited = reader.take(size);
+@@ -79,6 +83,8 @@ pub fn unpack(package: &Path, into: &Path) -> Result<usize, String> {
+             }
+             out.write_all(buf.get(..n).unwrap_or_default()).map_err(|e| format!("cannot write {}: {e}", target.display()))?;
+         }
++        #[cfg(target_arch = "wasm32")]
++        fs::write(&target, out).map_err(|e| e.to_string())?;
+         written += 1;
+     }
+     Ok(written)
+@@ -98,12 +104,15 @@ static SCRATCH_COUNT: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU6
+ impl Scratch {
+     pub fn new() -> Result<Scratch, String> {
+         let stamp = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_nanos()).unwrap_or_default();
+-        let base = std::env::temp_dir();
++        #[cfg(target_arch = "wasm32")]
++        let (base, pid) = (PathBuf::from("/"), 0);
++        #[cfg(not(target_arch = "wasm32"))]
++        let (base, pid) = (std::env::temp_dir(), std::process::id());
+         // Made here, as the old code did, so a missing temporary root does not fail the import.
+         fs::create_dir_all(&base).map_err(|e| format!("cannot make a folder to unpack into: {e}"))?;
+         loop {
+             let n = SCRATCH_COUNT.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+-            let path = base.join(format!("notecraft-onepkg-{}-{stamp}-{n}", std::process::id()));
++            let path = base.join(format!("notecraft-onepkg-{pid}-{stamp}-{n}"));
+             match fs::create_dir(&path) {
+                 Ok(()) => return Ok(Scratch { path }),
+                 Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => continue,
+@@ -225,3 +234,6 @@ mod tests {
+         assert!(!path.exists());
+     }
+ }
++
++#[cfg(target_arch = "wasm32")]
++use notecraft_model::playground::std;
+diff --git a/crates/store/src/assets.rs b/crates/store/src/assets.rs
+index dd4dc81..8eebd15 100644
+--- a/crates/store/src/assets.rs
++++ b/crates/store/src/assets.rs
+@@ -76,7 +76,10 @@ fn set_recorded(page_dir: &Path, icon: &str, recorded: bool) -> Result<()> {
+ /// Whether a file of this name in the page's `assets` folder may be written as an icon: there
+ /// is none yet, or the one there is an icon NoteCraft made. A user's own file is never replaced.
+ fn icon_slot_free(page_dir: &Path, icon: &str) -> bool {
+-    !page_dir.join("assets").join(icon).exists() || is_generated_icon(page_dir, icon)
++    match fs::symlink_metadata(page_dir.join("assets").join(icon)) {
++        Err(e) => e.kind() == std::io::ErrorKind::NotFound,
++        Ok(m) => m.is_file() && is_generated_icon(page_dir, icon),
++    }
+ }
+ 
+ pub fn ensure_icon(page_dir: &Path, file_name: &str) -> Result<()> {
+@@ -91,7 +94,7 @@ pub fn ensure_icon(page_dir: &Path, file_name: &str) -> Result<()> {
+             Ok(()) => {
+                 set_recorded(page_dir, &format!("{safe}.png"), true)?;
+                 let fallback = format!("{safe}.svg");
+-                if dir.join(&fallback).is_file() && is_generated_icon(page_dir, &fallback) {
++                if fs::metadata(&dir.join(&fallback)).is_ok_and(|m| m.is_file()) && is_generated_icon(page_dir, &fallback) {
+                     fs::remove_file(dir.join(&fallback)).map_err(|e| StoreError::io("remove", &dir.join(&fallback), e))?;
+                     set_recorded(page_dir, &fallback, false)?;
+                 }
+@@ -162,7 +165,7 @@ fn create_attachment(
+     dir: &Path,
+     name: &str,
+     _permissions: Option<fs::Permissions>,
+-    mut write: impl FnMut(&mut fs::File, &Path) -> io::Result<()>,
++    mut write: impl FnMut(&mut ::std::fs::File, &Path) -> io::Result<()>,
+ ) -> Result<String> {
+     let mut taken = attachment_names(dir)?;
+     loop {
+@@ -186,7 +189,7 @@ fn create_attachment(
+         let result = write(&mut file, &target);
+         #[cfg(unix)]
+         let result = result.and_then(|()| {
+-            use std::os::unix::fs::PermissionsExt;
++            use ::std::os::unix::fs::PermissionsExt;
+             if let Some(permissions) = &_permissions {
+                 file.set_permissions(fs::Permissions::from_mode(permissions.mode() & 0o777))?;
+             }
+@@ -218,8 +221,10 @@ pub fn attach_bytes(page_dir: &Path, name: &str, bytes: &[u8]) -> Result<String>
+     let dir = assets_dir(page_dir)?;
+     let safe = names::safe_file_name(name);
+     #[cfg(not(target_arch = "wasm32"))]
+-    let name = create_attachment(&dir, &safe, None, |file, _| file.write_all(bytes))?;
+-    #[cfg(target_arch = "wasm32")]
++    if !crate::page::browser_files() {
++        let name = create_attachment(&dir, &safe, None, |file, _| file.write_all(bytes))?;
++        return Ok(format!("assets/{name}"));
++    }
+     let name = {
+         // The browser tree is thread-local and these operations run synchronously.
+         let name = unique_name(&dir, &safe)?;
+@@ -243,7 +248,7 @@ pub fn set_alt_text(page_dir: &Path, picture: &str, text: &str) -> Result<()> {
+     if picture.is_empty() || picture.starts_with('.') || picture.contains(['/', '\\']) {
+         return Err(StoreError::invalid("a picture is named by its file name in the page's assets"));
+     }
+-    if !page_dir.join("assets").join(picture).is_file() {
++    if !fs::metadata(&page_dir.join("assets").join(picture)).is_ok_and(|m| m.is_file()) {
+         return Err(StoreError::NotFound(format!("no picture {picture} in this page")));
+     }
+     let page = crate::page::load_page(page_dir)?;
+@@ -535,7 +540,7 @@ pub fn remove(page_dir: &Path, name: &str) -> Result<()> {
+         return Err(StoreError::invalid("that is not a file in this page's folder"));
+     }
+     let file = page_dir.join("assets").join(name);
+-    if !file.is_file() {
++    if !fs::metadata(&file).is_ok_and(|m| m.is_file()) {
+         return Err(StoreError::NotFound(format!("no attachment called {name}")));
+     }
+     // Generated application icons belong to the attachment, not to the user's file list. Which
+@@ -546,7 +551,7 @@ pub fn remove(page_dir: &Path, name: &str) -> Result<()> {
+     fs::remove_file(&file).map_err(|e| StoreError::io("remove", &file, e))?;
+     for icon in icons {
+         let path = page_dir.join("assets").join(&icon);
+-        if path.is_file() {
++        if fs::metadata(&path).is_ok_and(|m| m.is_file()) {
+             fs::remove_file(&path).map_err(|e| StoreError::io("remove", &path, e))?;
+         }
+         set_recorded(page_dir, &icon, false)?;
+@@ -567,7 +572,7 @@ pub fn attach_file(page_dir: &Path, source: &Path) -> Result<String> {
+     let safe = names::safe_file_name(&source.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default());
+     #[cfg(not(target_arch = "wasm32"))]
+     let name = {
+-        let input = fs::File::open(source).map_err(|e| StoreError::io("read", source, e))?;
++        let input = ::std::fs::File::open(source).map_err(|e| StoreError::io("read", source, e))?;
+         let opened = input.metadata().map_err(|e| StoreError::io("read", source, e))?;
+         if !opened.is_file() || opened.len() > MAX_ASSET_BYTES {
+             return Err(StoreError::invalid("only files within the attachment size limit can be attached"));
+@@ -602,7 +607,7 @@ fn copy_download_mark(source: &Path, target: &Path) -> io::Result<()> {
+         name.push(":Zone.Identifier");
+         name.into()
+     }
+-    let mark = match fs::File::open(stream(source)) {
++    let mark = match ::std::fs::File::open(stream(source)) {
+         Ok(mark) => mark,
+         // A source volume without named streams cannot carry a download mark.
+         Err(e) if e.kind() == io::ErrorKind::NotFound || matches!(e.raw_os_error(), Some(1 | 50 | 123)) => return Ok(()),
+@@ -654,10 +659,12 @@ impl IconOwners {
+ 
+     fn owns(&self, page_dir: &Path, name: &str) -> bool {
+         let Some((source, extension)) = name.rsplit_once('.') else { return false };
+-        if !matches!(extension.to_ascii_lowercase().as_str(), "png" | "svg") || !page_dir.join("assets").join(source).is_file() {
++        if !matches!(extension.to_ascii_lowercase().as_str(), "png" | "svg") || !fs::metadata(&page_dir.join("assets").join(source)).is_ok_and(|m| m.is_file()) {
+             return false;
+         }
+-        self.recorded.contains(name) || self.drawn_as_card_icon(name)
++        // An imported picture can have an empty alt attribute too. Only the
++        // browser's own icon record proves we can remove or replace it.
++        self.recorded.contains(name) || (!crate::page::browser_files() && self.drawn_as_card_icon(name))
+     }
+ 
+     /// Whether the page draws `name` as the icon of an attachment card: in HTML an `<img>` with
+@@ -683,6 +690,33 @@ mod tests {
+     use crate::testing::TempDir;
+     use notecraft_model::NodeKind;
+ 
++    #[cfg(not(target_arch = "wasm32"))]
++    #[test]
++    fn browser_attachments_survive_icon_collisions() {
++        crate::test_std::fs::with_playground(|| {
++            let dir = TempDir::new("browser-attachments");
++            let p = dir.path();
++            fs::create_dir_all(p).expect("page");
++            fs::write(p.join("index.html"), r#"<html><body><img src="assets/report.pdf.svg" alt=""></body></html>"#).expect("body");
++            let drawing = b"<svg>user drawing</svg>";
++            attach_bytes(p, "report.pdf.svg", drawing).expect("drawing");
++            attach_bytes(p, "report.pdf", b"report").expect("pdf");
++            ensure_icon(p, "report.pdf").expect("icon");
++            let file = |name: &str| p.join("assets").join(name);
++            assert_eq!(fs::read(file("report.pdf.svg")).expect("no overwrite"), drawing);
++            set_alt_text(p, "report.pdf.svg", "lake").expect("alt");
++            assert!(crate::page::load_page(p).expect("page").body.contains("alt=\"lake\""));
++            remove(p, "report.pdf").expect("remove");
++            assert_eq!(fs::read(file("report.pdf.svg")).expect("user file retained"), drawing);
++            attach_bytes(p, "other.pdf", b"other").expect("attachment");
++            ensure_icon(p, "other.pdf").expect("generate icon");
++            assert_eq!(list(p).len(), 2);
++            assert!(fs::metadata(file("other.pdf.svg")).is_ok());
++            remove(p, "other.pdf").expect("remove card");
++            assert!(fs::metadata(file("other.pdf.svg")).is_err());
++        });
++    }
++
+     fn page(t: &TempDir) -> std::path::PathBuf {
+         let s = Settings::at(t.path().join("s.toml"));
+         let nb = ops::create_notebook(&t.path().join("nb"), "NB", None, &s).expect("nb");
+@@ -989,14 +1023,14 @@ mod tests {
+     #[cfg(unix)]
+     #[test]
+     fn copied_private_attachment_keeps_private_permissions() {
+-        use std::os::unix::fs::PermissionsExt;
++        use ::std::os::unix::fs::PermissionsExt;
+         let t = TempDir::new("assets-private-source");
+         let p = page(&t);
+         let source = t.path().join("private.png");
+         fs::write(&source, b"private").expect("source");
+         fs::set_permissions(&source, fs::Permissions::from_mode(0o600)).expect("permissions");
+         let attached = p.join(attach_file(&p, &source).expect("attach"));
+-        assert_eq!(fs::metadata(attached).expect("metadata").permissions().mode() & 0o077, 0);
++        assert_eq!(::std::fs::metadata(attached).expect("metadata").permissions().mode() & 0o077, 0);
+     }
+ 
+     #[cfg(windows)]
+@@ -1109,3 +1143,5 @@ mod tests {
+ 
+ // Playground's browser build: files (patches/onenote.yaml).
+ #[cfg(target_arch = "wasm32")] use notecraft_model::playground::std;
++
++#[cfg(all(not(target_arch = "wasm32"), test))] use crate::test_std as std;
+diff --git a/crates/store/src/ops.rs b/crates/store/src/ops.rs
+index d039a03..f77cd4f 100644
+--- a/crates/store/src/ops.rs
++++ b/crates/store/src/ops.rs
+@@ -582,7 +582,7 @@ pub fn save_copy(node: &Path, folder: &Path) -> Result<PathBuf> {
+         return Err(StoreError::invalid("only a page, section, section group or notebook can be copied"));
+     }
+     let folder = fs::canonicalize(folder).map_err(|e| StoreError::io("open", folder, e))?;
+-    if !folder.is_dir() {
++    if !fs::metadata(&folder).is_ok_and(|m| m.is_dir()) {
+         return Err(StoreError::invalid("the copy goes into a folder"));
+     }
+     if folder.starts_with(&node) {
+@@ -692,7 +692,7 @@ fn renew_ids(dir: &Path) -> Result<()> {
+             }
+         };
+         write_atomic(&file, &updated)?;
+-    } else if dir.join("_node.toml").is_file() {
++    } else if fs::metadata(dir.join("_node.toml")).is_ok_and(|m| m.is_file()) {
+         let file = dir.join("_node.toml");
+         let text = fs::read_to_string(&file).map_err(|e| StoreError::io("read", &file, e))?;
+         let line = format!("id = {}", kv::quote(&new_id()));
+diff --git a/crates/store/src/page.rs b/crates/store/src/page.rs
+index e5b3e53..d89e24b 100644
+--- a/crates/store/src/page.rs
++++ b/crates/store/src/page.rs
+@@ -99,7 +99,7 @@ pub fn versions(dir: &Path) -> Result<Vec<Version>> {
+     for entry in entries {
+         let entry = entry.map_err(|e| StoreError::io("read", &versions, e))?;
+         let dir = entry.path();
+-        if !dir.is_dir() {
++        if !fs::metadata(&dir).is_ok_and(|m| m.is_dir()) {
+             continue;
+         }
+         let info = dir.join("version.toml");
+@@ -207,9 +207,9 @@ pub fn restore_version(dir: &Path, id: &str) -> Result<()> {
+             return Err(StoreError::io("create", &staging, e));
+         }
+         let tmp = staging.join(staging_name());
+-        let written = fs::OpenOptions::new().write(true).create_new(true).open(&tmp).and_then(|mut f| std::io::Write::write_all(&mut f, bytes));
++        let written = stage_version_file(&tmp, bytes);
+         if let Err(e) = written {
+-            let _ = fs::remove_file(&tmp);
++            if e.kind() != std::io::ErrorKind::AlreadyExists { let _ = fs::remove_file(&tmp); }
+             cleanup(&staged);
+             return Err(StoreError::io("write", &tmp, e));
+         }
+@@ -333,6 +333,19 @@ fn content_name(bytes: &[u8]) -> String {
+     format!("{:016x}{:016x}", sum(0xcbf2_9ce4_8422_2325), sum(0x84222325_cbf29ce4))
+ }
+ 
++// OpenOptions targets the host even in a browser. The in-memory tree is
++// thread-local, so the existence check and write run without interleaving.
++fn stage_version_file(path: &Path, bytes: &[u8]) -> std::io::Result<()> {
++    if browser_files() {
++        return match fs::metadata(path) {
++            Ok(_) => Err(std::io::ErrorKind::AlreadyExists.into()),
++            Err(e) if e.kind() == std::io::ErrorKind::NotFound => fs::write(path, bytes),
++            Err(e) => Err(e),
++        };
++    }
++    fs::OpenOptions::new().write(true).create_new(true).open(path).and_then(|mut f| std::io::Write::write_all(&mut f, bytes))
++}
++
+ /// Keeps a copy of some bytes among the versions' copies, once, and gives its name.
+ fn keep_blob(dir: &Path, bytes: &[u8]) -> Result<String> {
+     let blobs = blobs_dir(dir);
+@@ -348,10 +361,9 @@ fn keep_blob(dir: &Path, bytes: &[u8]) -> Result<String> {
+                 // A name nobody can know beforehand, made new here: nothing already there, a link
+                 // included, is written through.
+                 let tmp = blobs.join(format!(".{}.tmp", new_id()));
+-                let written =
+-                    fs::OpenOptions::new().write(true).create_new(true).open(&tmp).and_then(|mut f| std::io::Write::write_all(&mut f, bytes));
++                let written = stage_version_file(&tmp, bytes);
+                 if let Err(e) = written {
+-                    let _ = fs::remove_file(&tmp);
++                    if e.kind() != std::io::ErrorKind::AlreadyExists { let _ = fs::remove_file(&tmp); }
+                     return Err(StoreError::io("write", &tmp, e));
+                 }
+                 fs::rename(&tmp, &path).map_err(|e| {
+@@ -459,14 +471,14 @@ fn drop_unused_blobs(dir: &Path, versions: &[PathBuf]) {
+         Ok(entries) => entries
+             .flatten()
+             .map(|e| e.path())
+-            .filter(|p| p.is_dir() && p.file_name().and_then(|n| n.to_str()).is_some_and(valid_version_id))
++            .filter(|p| fs::metadata(&p).is_ok_and(|m| m.is_dir()) && p.file_name().and_then(|n| n.to_str()).is_some_and(valid_version_id))
+             .collect(),
+         Err(_) => return,
+     };
+-    if all.iter().any(|v| !v.join("version.toml").is_file()) {
++    if all.iter().any(|v| !fs::metadata(v.join("version.toml")).is_ok_and(|m| m.is_file())) {
+         return;
+     }
+-    for version in versions.iter().chain(all.iter()).filter(|v| v.is_dir()) {
++    for version in versions.iter().chain(all.iter()).filter(|v| fs::metadata(&v).is_ok_and(|m| m.is_dir())) {
+         match read_manifest(version) {
+             Ok(kept) => used.extend(kept.unwrap_or_default().into_iter().filter_map(|k| k.blob)),
+             // A list that cannot be read may name any copy: none is taken away.
+@@ -491,7 +503,7 @@ fn valid_version_id(id: &str) -> bool {
+ }
+ 
+ fn snapshot_current(dir: &Path, file: &Path, force: bool) -> Result<()> {
+-    if !file.is_file() {
++    if !fs::metadata(file).is_ok_and(|m| m.is_file()) {
+         return Ok(());
+     }
+     let versions = version_dir(dir);
+@@ -499,7 +511,7 @@ fn snapshot_current(dir: &Path, file: &Path, force: bool) -> Result<()> {
+     let mut existing: Vec<PathBuf> = match fs::read_dir(&versions) {
+         Ok(entries) => entries
+             .filter_map(|entry| entry.ok().map(|e| e.path()))
+-            .filter(|path| path.is_dir() && path.file_name().and_then(|n| n.to_str()).is_some_and(valid_version_id))
++            .filter(|path| fs::metadata(&path).is_ok_and(|m| m.is_dir()) && path.file_name().and_then(|n| n.to_str()).is_some_and(valid_version_id))
+             .collect(),
+         Err(e) if e.kind() == std::io::ErrorKind::NotFound => Vec::new(),
+         Err(e) => return Err(StoreError::io("read", &versions, e)),
+@@ -745,7 +757,7 @@ pub fn ink_files(dir: &Path) -> Vec<String> {
+     let mut found: Vec<String> = Vec::new();
+     for entry in entries.flatten() {
+         let name = entry.file_name().to_string_lossy().into_owned();
+-        if !name.to_ascii_lowercase().ends_with(".svg") || !entry.path().is_file() {
++        if !name.to_ascii_lowercase().ends_with(".svg") || !fs::metadata(entry.path()).is_ok_and(|m| m.is_file()) {
+             continue;
+         }
+         let Ok(head) = read_head(&entry.path(), 4096) else { continue };
+@@ -1179,6 +1191,31 @@ fn write_atomic_file(path: &Path, text: &str) -> Result<()> {
+ 
+ #[cfg(test)]
+ mod tests {
++    #[cfg(not(target_arch = "wasm32"))]
++    #[test]
++    fn browser_history_restores_ink_pictures_and_files() {
++        crate::test_std::fs::with_playground(|| {
++            let dir = crate::testing::TempDir::new("browser-history");
++            let page = dir.path();
++            fs::create_dir_all(page.join("assets")).expect("assets");
++            fs::write(page.join("index.html"), "<html><body>before</body></html>").expect("page");
++            let ink = r#"<svg xmlns="http://www.w3.org/2000/svg" xmlns:nc="https://notecraft.org/ns/ink"></svg>"#;
++            fs::write(page.join("ink.svg"), ink).expect("ink");
++            fs::write(page.join("assets/one.png"), b"picture").expect("picture");
++            fs::write(page.join("assets/two.pdf"), b"file").expect("attachment");
++            save_body(page, "after").expect("change");
++            let saved = versions(page).expect("versions");
++            assert_eq!(saved[0].files, Some(3));
++            fs::remove_file(page.join("ink.svg")).expect("delete");
++            fs::remove_file(page.join("assets/one.png")).expect("delete");
++            fs::write(page.join("assets/two.pdf"), b"changed").expect("edit");
++            restore_version(page, &saved[0].id).expect("restore");
++            assert_eq!(fs::read(page.join("ink.svg")).expect("restored"), ink.as_bytes());
++            assert_eq!(fs::read(page.join("assets/one.png")).expect("restored"), b"picture");
++            assert_eq!(fs::read(page.join("assets/two.pdf")).expect("restored"), b"file");
++        });
++    }
++
+     #[test]
+     fn a_checked_page_save_updates_body_and_layout_together_in_both_formats() {
+         let t = crate::testing::TempDir::new("page-body-layout");
+@@ -1451,7 +1488,7 @@ mod tests {
+     #[cfg(unix)]
+     #[test]
+     fn unreadable_files_make_a_words_only_version() {
+-        use std::os::unix::fs::PermissionsExt;
++        use ::std::os::unix::fs::PermissionsExt;
+         let t = crate::testing::TempDir::new("page-version-unreadable");
+         let settings = crate::settings::Settings::at(t.path().join("settings.toml"));
+         let notebook = crate::ops::create_notebook(t.path(), "Notebook", None, &settings).expect("notebook");
+@@ -1924,3 +1961,12 @@ mod tests {
+ 
+ // Playground's browser build: files and the clock (patches/onenote.yaml).
+ #[cfg(target_arch = "wasm32")] use notecraft_model::playground::std;
++
++#[cfg(all(not(target_arch = "wasm32"), test))] use crate::test_std as std;
++
++pub(crate) fn browser_files() -> bool {
++    #[cfg(all(not(target_arch = "wasm32"), test))]
++    return crate::test_std::fs::active();
++    #[cfg(any(target_arch = "wasm32", not(test)))]
++    cfg!(target_arch = "wasm32")
++}
+diff --git a/crates/store/src/test_std.rs b/crates/store/src/test_std.rs
+index 8d6273f..3dc25ae 100644
+--- a/crates/store/src/test_std.rs
++++ b/crates/store/src/test_std.rs
+@@ -5,7 +5,7 @@ pub use ::std::*;
+ 
+ #[allow(dead_code)]
+ pub mod fs {
+-    pub use ::std::fs::{OpenOptions, read_link, set_permissions};
++    pub use ::std::fs::{Permissions, OpenOptions, read_link, set_permissions};
+     use ::std::{
+         cell::Cell,
+         ffi::OsString,
+@@ -19,7 +19,7 @@ pub mod fs {
+         static USE_PLAYGROUND: Cell<bool> = const { Cell::new(false) };
+     }
+ 
+-    fn active() -> bool {
++    pub(crate) fn active() -> bool {
+         USE_PLAYGROUND.with(Cell::get)
+     }
+ 
+diff --git a/crates/ui-egui/src/app.rs b/crates/ui-egui/src/app.rs
+index 39782f4..ddd290d 100644
+--- a/crates/ui-egui/src/app.rs
++++ b/crates/ui-egui/src/app.rs
+@@ -2682,6 +2682,10 @@ pub struct NoteCraftApp {
+     pad: Option<crate::inkpad::Pad>,
+     /// Present only when the host supplies a download facility.
+     file_downloads: Option<Vec<FileDownload>>,
++    #[cfg(target_arch = "wasm32")]
++    pub file_window: crate::file_window::FileWindow<Self>,
++    #[cfg(target_arch = "wasm32")]
++    folder_request: Option<Picked>,
+     /// Lines or squares behind the page.
+     rules: ribbon::RuleLines,
+     /// Where GridCraft is, when it is installed: a table can be handed to it. Looked for
+@@ -3057,6 +3061,10 @@ impl NoteCraftApp {
+             ink_text_tap: None,
+             pad: None,
+             file_downloads: None,
++            #[cfg(target_arch = "wasm32")]
++            file_window: Default::default(),
++            #[cfg(target_arch = "wasm32")]
++            folder_request: None,
+             rules: session_rules,
+             gridcraft: crate::gridcraft::installed(),
+             soft_keyboard: cfg!(target_os = "android"),
+@@ -9073,8 +9081,11 @@ impl NoteCraftApp {
+                     self.open_dictation_setup();
+                 }
+                 backstage::Act::ExportTelemetry(session) => {
++                    #[cfg(target_arch = "wasm32")]
++                    self.alert("telemetry-export", "Export", "Diagnostic files are not available in this version.");
++                    #[cfg(not(target_arch = "wasm32"))]
+                     if let Some(id) = session.file_name()
+-                        && let Some(destination) = playground_rfd::FileDialog::new()
++                        && let Some(destination) = rfd::FileDialog::new()
+                             .set_title(crate::tl_id!("ui.export_telemetry_zip"))
+                             .set_file_name(format!("notecraft-{}-telemetry.zip", id.to_string_lossy()))
+                             .save_file()
+@@ -9361,12 +9372,17 @@ impl NoteCraftApp {
+             );
+             return;
+         }
+-        let Some(picked) =
+-            ({ #[cfg(not(target_arch = "wasm32"))] { rfd::FileDialog::new().set_title(crate::tl_id!("ui.choose_a_notebook_a_folder_of_notebooks_or_an_empty_9de57f8f1f")).pick_folder() } #[cfg(target_arch = "wasm32")] { None::<std::path::PathBuf> } })
+-        else {
+-            return;
+-        };
+-        self.open_notebooks_from_folder(picked);
++        #[cfg(target_arch = "wasm32")]
++        self.web_folder(Picked::OpenNotebooks);
++        #[cfg(not(target_arch = "wasm32"))]
++        {
++            let Some(picked) =
++                rfd::FileDialog::new().set_title(crate::tl_id!("ui.choose_a_notebook_a_folder_of_notebooks_or_an_empty_9de57f8f1f")).pick_folder()
++            else {
++                return;
++            };
++            self.open_notebooks_from_folder(picked);
++        }
+     }
+ 
+     /// Handles the folder returned by the native chooser, using the same notebook operations
+@@ -9471,12 +9487,17 @@ impl NoteCraftApp {
+             self.browse(crate::tl_id!("ui.choose_a_onenote_notebook_folder"), crate::browse::Want::Folder, None, Picked::Import);
+             return;
+         }
+-        let mut dialog = playground_rfd::FileDialog::new().set_title(crate::tl_id!("ui.choose_a_onenote_notebook_folder"));
+-        if let Some(backup) = notecraft_import::discover::default_source() {
+-            dialog = dialog.set_directory(backup);
++        #[cfg(target_arch = "wasm32")]
++        self.web_folder(Picked::Import);
++        #[cfg(not(target_arch = "wasm32"))]
++        {
++            let mut dialog = rfd::FileDialog::new().set_title(crate::tl_id!("ui.choose_a_onenote_notebook_folder"));
++            if let Some(backup) = notecraft_import::discover::default_source() {
++                dialog = dialog.set_directory(backup);
++            }
++            let Some(source) = dialog.pick_folder() else { return };
++            self.import_onenote_source(source);
+         }
+-        let Some(source) = dialog.pick_folder() else { return };
+-        self.import_onenote_source(source);
+     }
+ 
+     fn import_file(&mut self) {
+@@ -9484,12 +9505,17 @@ impl NoteCraftApp {
+             self.browse(crate::tl_id!("ui.choose_a_file_to_import"), crate::browse::Want::File(Vec::new()), None, Picked::Import);
+             return;
+         }
+-        let mut dialog = playground_rfd::FileDialog::new().set_title(crate::tl_id!("ui.choose_a_file_to_import"));
+-        if let Some(backup) = notecraft_import::discover::default_source() {
+-            dialog = dialog.set_directory(backup);
++        #[cfg(target_arch = "wasm32")]
++        self.web_file(&["one", "onepkg", "onetoc2"], Picked::Import);
++        #[cfg(not(target_arch = "wasm32"))]
++        {
++            let mut dialog = rfd::FileDialog::new().set_title(crate::tl_id!("ui.choose_a_file_to_import"));
++            if let Some(backup) = notecraft_import::discover::default_source() {
++                dialog = dialog.set_directory(backup);
++            }
++            let Some(source) = dialog.pick_file() else { return };
++            self.import_onenote_source(source);
+         }
+-        let Some(source) = dialog.pick_file() else { return };
+-        self.import_onenote_source(source);
+     }
+ 
+     /// Imports a OneNote notebook folder, section, table of contents or package as a new
+@@ -9511,7 +9537,7 @@ impl NoteCraftApp {
+         let worker_cancel = Arc::clone(&cancel);
+         let source_for_worker = source.clone();
+         let output_for_worker = destination.clone();
+-        std::thread::spawn(move || {
++        let import = move || {
+             let mut progress = |event| {
+                 let message = match event {
+                     notecraft_import::notebook::Progress::Found { total } => ImportMessage::Found(total),
+@@ -9524,7 +9550,11 @@ impl NoteCraftApp {
+             };
+             let result = notecraft_import::notebook::import(&source_for_worker, &output_for_worker, format, &worker_cancel, &mut progress);
+             let _ = tx.send(ImportMessage::Finished(result));
+-        });
++        };
++        #[cfg(target_arch = "wasm32")]
++        import();
++        #[cfg(not(target_arch = "wasm32"))]
++        std::thread::spawn(import);
+         self.import_job = Some(ImportJob {
+             kind: ImportKind::OneNote,
+             rx,
+@@ -9545,9 +9575,14 @@ impl NoteCraftApp {
+             self.browse(crate::tl_id!("ui.choose_an_obsidian_vault_folder"), crate::browse::Want::Folder, None, Picked::ImportObsidian);
+             return;
+         }
+-        let dialog = playground_rfd::FileDialog::new().set_title(crate::tl_id!("ui.choose_an_obsidian_vault_folder"));
+-        let Some(source) = dialog.pick_folder() else { return };
+-        self.import_obsidian_source(source);
++        #[cfg(target_arch = "wasm32")]
++        self.web_folder(Picked::ImportObsidian);
++        #[cfg(not(target_arch = "wasm32"))]
++        {
++            let dialog = rfd::FileDialog::new().set_title(crate::tl_id!("ui.choose_an_obsidian_vault_folder"));
++            let Some(source) = dialog.pick_folder() else { return };
++            self.import_obsidian_source(source);
++        }
+     }
+ 
+     /// Imports an Obsidian vault as a new notebook beside the others (`Name (2)` when the name is
+@@ -9568,7 +9603,7 @@ impl NoteCraftApp {
+         options.format = format;
+         options.existing = notecraft_import::Existing::Keep;
+         options.cancelled = Some(Arc::clone(&cancel));
+-        std::thread::spawn(move || {
++        let import = move || {
+             let mut progress = |event: &notecraft_import::obsidian::ObsidianEvent| {
+                 let message = match event {
+                     notecraft_import::obsidian::ObsidianEvent::Found { notes, .. } => ImportMessage::Found(*notes),
+@@ -9592,7 +9627,11 @@ impl NoteCraftApp {
+                 Err(error) => Err(error),
+             };
+             let _ = tx.send(ImportMessage::Finished(finished));
+-        });
++        };
++        #[cfg(target_arch = "wasm32")]
++        import();
++        #[cfg(not(target_arch = "wasm32"))]
++        std::thread::spawn(import);
+         self.import_job = Some(ImportJob {
+             kind: ImportKind::Obsidian,
+             rx,
+@@ -10537,12 +10576,17 @@ impl NoteCraftApp {
+                     self.browse(crate::tl_id!("ui.choose_a_pdf_or_office_document_to_print_out"), want, None, Picked::Printout { dir });
+                     return;
+                 }
+-                let picker = playground_rfd::FileDialog::new().set_title(crate::tl_id!("ui.choose_a_pdf_or_office_document_to_print_out")).add_filter(
+-                    crate::tl_id!("ui.pdf_and_office_documents"),
+-                    &["pdf", "doc", "docx", "ppt", "pptx", "xls", "xlsx", "odt", "odp", "ods", "rtf"],
+-                );
+-                if let Some(file) = picker.pick_file() {
+-                    self.add_file(&dir, &file, FileChoice::Printout);
++                #[cfg(target_arch = "wasm32")]
++                self.web_file(&["pdf", "doc", "docx", "ppt", "pptx", "xls", "xlsx", "odt", "odp", "ods", "rtf"], Picked::Printout { dir });
++                #[cfg(not(target_arch = "wasm32"))]
++                {
++                    let picker = rfd::FileDialog::new().set_title(crate::tl_id!("ui.choose_a_pdf_or_office_document_to_print_out")).add_filter(
++                        crate::tl_id!("ui.pdf_and_office_documents"),
++                        &["pdf", "doc", "docx", "ppt", "pptx", "xls", "xlsx", "odt", "odp", "ods", "rtf"],
++                    );
++                    if let Some(file) = picker.pick_file() {
++                        self.add_file(&dir, &file, FileChoice::Printout);
++                    }
+                 }
+             }
+             ribbon::Act::AddFile | ribbon::Act::AddPicture => {
+@@ -10560,16 +10604,28 @@ impl NoteCraftApp {
+                     self.browse(title, want, None, Picked::Attach { dir });
+                     return;
+                 }
+-                let mut picker = playground_rfd::FileDialog::new().set_title(if matches!(act, ribbon::Act::AddPicture) {
+-                    crate::tl_id!("ui.choose_a_picture")
+-                } else {
+-                    crate::tl_id!("ui.choose_a_file_to_attach")
+-                });
+-                if matches!(act, ribbon::Act::AddPicture) {
+-                    picker = picker.add_filter(crate::tl_id!("ui.pictures"), &["png", "jpg", "jpeg", "gif", "webp", "bmp", "svg", "jxl"]);
++                #[cfg(target_arch = "wasm32")]
++                {
++                    let extensions: &[&str] = if matches!(act, ribbon::Act::AddPicture) {
++                        &["png", "jpg", "jpeg", "gif", "webp", "bmp", "svg", "jxl"]
++                    } else {
++                        &[]
++                    };
++                    self.web_file(extensions, Picked::Attach { dir });
+                 }
+-                if let Some(file) = picker.pick_file() {
+-                    self.dialog = Some(Dialog::FileOptions { dir, files: vec![file] });
++                #[cfg(not(target_arch = "wasm32"))]
++                {
++                    let mut picker = rfd::FileDialog::new().set_title(if matches!(act, ribbon::Act::AddPicture) {
++                        crate::tl_id!("ui.choose_a_picture")
++                    } else {
++                        crate::tl_id!("ui.choose_a_file_to_attach")
++                    });
++                    if matches!(act, ribbon::Act::AddPicture) {
++                        picker = picker.add_filter(crate::tl_id!("ui.pictures"), &["png", "jpg", "jpeg", "gif", "webp", "bmp", "svg", "jxl"]);
++                    }
++                    if let Some(file) = picker.pick_file() {
++                        self.dialog = Some(Dialog::FileOptions { dir, files: vec![file] });
++                    }
+                 }
+             }
+             ribbon::Act::ToggleSource => self.set_show_source(!self.show_source),
+@@ -18531,14 +18587,21 @@ impl NoteCraftApp {
+                     }
+                 }
+                 crate::codeview::FileAction::AddFile => {
+-                    if cfg!(target_os = "android")
+-                        && let Some(dir) = self.editor.as_ref().map(|ed| ed.dir.clone())
+-                    {
+-                        self.browse(crate::tl_id!("ui.add_file_to_this_page"), crate::browse::Want::File(Vec::new()), None, Picked::Attach { dir });
+-                    } else if let Some(dir) = self.editor.as_ref().map(|ed| ed.dir.clone())
+-                        && let Some(file) = playground_rfd::FileDialog::new().set_title(crate::tl_id!("ui.add_file_to_this_page")).pick_file()
++                    #[cfg(target_arch = "wasm32")]
++                    if let Some(dir) = self.editor.as_ref().map(|ed| ed.dir.clone()) {
++                        self.web_file(&[], Picked::Attach { dir });
++                    }
++                    #[cfg(not(target_arch = "wasm32"))]
+                     {
+-                        self.dialog = Some(Dialog::FileOptions { dir, files: vec![file] });
++                        if cfg!(target_os = "android")
++                            && let Some(dir) = self.editor.as_ref().map(|ed| ed.dir.clone())
++                        {
++                            self.browse(crate::tl_id!("ui.add_file_to_this_page"), crate::browse::Want::File(Vec::new()), None, Picked::Attach { dir });
++                        } else if let Some(dir) = self.editor.as_ref().map(|ed| ed.dir.clone())
++                            && let Some(file) = rfd::FileDialog::new().set_title(crate::tl_id!("ui.add_file_to_this_page")).pick_file()
++                        {
++                            self.dialog = Some(Dialog::FileOptions { dir, files: vec![file] });
++                        }
+                     }
+                 }
+             }
+@@ -21538,6 +21601,75 @@ impl NoteCraftApp {
+     }
+ 
+     /// Does what the button that opened the browser does with a system dialog's answer.
++    #[cfg(target_arch = "wasm32")]
++    fn web_file(&mut self, extensions: &'static [&'static str], then: Picked) {
++        self.file_window.ask(extensions, 64 << 20, move |app, name, bytes| {
++            if name.contains('/') {
++                return Err("Choose a single file.".into());
++            }
++            app.web_selection(then, vec![(name, bytes)])
++        });
++    }
++
++    #[cfg(target_arch = "wasm32")]
++    fn web_folder(&mut self, then: Picked) {
++        self.folder_request = Some(then);
++    }
++
++    #[cfg(target_arch = "wasm32")]
++    pub fn take_folder_request(&mut self) -> Option<impl FnOnce(&mut Self, Vec<(String, Vec<u8>)>) -> Result<(), String> + use<>> {
++        self.folder_request.take().map(|then| move |app: &mut Self, files| app.web_selection(then, files))
++    }
++
++    #[cfg(target_arch = "wasm32")]
++    fn web_selection(&mut self, then: Picked, files: Vec<(String, Vec<u8>)>) -> Result<(), String> {
++        if self.import_job.is_some() {
++            return Err("Wait for the current import to finish, then choose the file or folder again.".into());
++        }
++        // Keep input outside /NoteCraft. Only the imported or attached copy is persisted.
++        let root = Path::new("/.picked");
++        std::fs::create_dir(root).map_err(|e| e.to_string())?;
++        let result = (|| {
++            let first = files.first().and_then(|(name, _)| name.split('/').next()).ok_or("No files selected.")?.to_owned();
++            for (name, bytes) in files {
++                if name.split('/').next() != Some(&first) || name.contains(['\\', '\0'])
++                    || name.split('/').any(|part| matches!(part, "" | "." | ".."))
++                {
++                    return Err("Choose files in one folder.".to_string());
++                }
++                let path = root.join(&name);
++                if std::fs::metadata(&path).is_ok() {
++                    return Err("Two files have the same name.".into());
++                }
++                std::fs::put(&path, bytes);
++            }
++            let path = root.join(&first);
++            match then {
++                Picked::Attach { dir } => self.add_file(&dir, &path, FileChoice::Copy),
++                Picked::OpenNotebooks => {
++                    if first == "assets" || first.starts_with('.') {
++                        return Err("Rename the notebook folder to a visible name other than “assets”, then choose it again.".into());
++                    }
++                    let mut notebooks = notecraft_store::tree::load_notebooks(&path).into_iter().map(|n| n.path).collect::<Vec<_>>();
++                    if notecraft_store::tree::read_node(&path).is_some_and(|i| i.kind == NodeKind::Notebook) {
++                        notebooks = vec![path];
++                    }
++                    if notebooks.is_empty() {
++                        return Err("Choose a NoteCraft notebook folder. For OneNote, use Import notebook folder.".into());
++                    }
++                    for notebook in notebooks {
++                        let copy = notecraft_store::ops::save_copy(&notebook, self.session.root()).map_err(|e| e.to_string())?;
++                        self.open_notebook_from_path(&copy);
++                    }
++                }
++                _ => self.picked(then, path),
++            }
++            Ok(())
++        })();
++        let _ = std::fs::remove_dir_all(root);
++        result
++    }
++
+     fn picked(&mut self, then: Picked, path: PathBuf) {
+         match then {
+             Picked::OpenNotebooks => self.open_notebooks_from_folder(path),
+@@ -29082,21 +29214,3 @@ impl NoteCraftApp {
+ 
+ // Playground's browser build: files and the clock (patches/onenote.yaml).
+ #[cfg(target_arch = "wasm32")] use notecraft_model::playground::std;
+-
+-#[cfg(target_arch = "wasm32")] mod playground_rfd {
+-    use std::path::PathBuf;
+-    pub struct FileDialog;
+-    impl FileDialog { pub fn set_directory(self, _: impl AsRef<std::path::Path>) -> Self { self } pub fn add_filter(self, _: &str, _: &[&str]) -> Self { self } }
+-
+-    impl FileDialog {
+-        pub fn new() -> Self { Self }
+-        pub fn set_title(self, _: &str) -> Self { self }
+-        pub fn set_file_name(self, _: impl AsRef<str>) -> Self { self }
+-        pub fn pick_folder(self) -> Option<PathBuf> { None }
+-        pub fn pick_file(self) -> Option<PathBuf> { None }
+-        pub fn save_file(self) -> Option<PathBuf> { None }
+-    }
+-}
+-#[cfg(not(target_arch = "wasm32"))] mod playground_rfd {
+-    pub use ::rfd::FileDialog;
+-}
+diff --git a/crates/ui-egui/src/imagemenu.rs b/crates/ui-egui/src/imagemenu.rs
+index 6b090a5..defb67c 100644
+--- a/crates/ui-egui/src/imagemenu.rs
++++ b/crates/ui-egui/src/imagemenu.rs
+@@ -470,3 +470,6 @@ mod tests {
+         assert_eq!(*h.state(), vec![Act::PictureClipboard { src: "assets/photo.png".to_string(), block: 2, cut: false }]);
+     }
+ }
++
++#[cfg(target_arch = "wasm32")]
++use notecraft_model::playground::std;
+diff --git a/crates/ui-egui/src/ink_text.rs b/crates/ui-egui/src/ink_text.rs
+index e3f897f..357ffa1 100644
+--- a/crates/ui-egui/src/ink_text.rs
++++ b/crates/ui-egui/src/ink_text.rs
+@@ -39,9 +39,19 @@ impl Drop for ReviewFolder {
+ pub fn save_picture(picture: &image::GrayImage) -> Result<(ReviewFolder, PathBuf), String> {
+     use std::sync::atomic::{AtomicUsize, Ordering};
+     static NEXT: AtomicUsize = AtomicUsize::new(0);
++    #[cfg(target_arch = "wasm32")]
++    let path = PathBuf::from(format!("/ink-review-{}", NEXT.fetch_add(1, Ordering::Relaxed)));
++    #[cfg(not(target_arch = "wasm32"))]
+     let path = std::env::temp_dir().join(format!("notecraft-ink-to-text-{}-{}", std::process::id(), NEXT.fetch_add(1, Ordering::Relaxed)));
+     let folder = ReviewFolder::create(path).map_err(|e| e.to_string())?;
+     let path = folder.0.join("handwriting.png");
++    #[cfg(target_arch = "wasm32")]
++    {
++        let mut buffer = std::io::Cursor::new(Vec::new());
++        picture.write_to(&mut buffer, image::ImageFormat::Png).map_err(|e| e.to_string())?;
++        std::fs::write(&path, buffer.into_inner()).map_err(|e| e.to_string())?;
++    }
++    #[cfg(not(target_arch = "wasm32"))]
+     picture.save(&path).map_err(|e| e.to_string())?;
+     Ok((folder, path))
+ }
+@@ -118,3 +128,6 @@ mod tests {
+         assert!(paragraphs(" \n ").is_empty());
+     }
+ }
++
++#[cfg(target_arch = "wasm32")]
++use notecraft_model::playground::std;
+diff --git a/crates/ui-egui/src/lib.rs b/crates/ui-egui/src/lib.rs
+index c9c607c..e3aaa6e 100644
+--- a/crates/ui-egui/src/lib.rs
++++ b/crates/ui-egui/src/lib.rs
+@@ -148,3 +148,6 @@ pub const BANNER_DARK_PNG: &[u8] = include_bytes!("../../../assets/brand/notecra
+ pub mod meeting;
+ pub mod stickers;
+ pub mod windows;
++
++#[cfg(target_arch = "wasm32")]
++pub mod file_window;
+diff --git a/crates/ui-egui/src/picturesource.rs b/crates/ui-egui/src/picturesource.rs
+index 49fe365..2e9d238 100644
+--- a/crates/ui-egui/src/picturesource.rs
++++ b/crates/ui-egui/src/picturesource.rs
+@@ -70,6 +70,9 @@ pub fn file_name(address: &str, extension: &str) -> String {
+ 
+ /// A folder of its own for one picture, under the system's temporary folder.
+ fn scratch() -> Result<PathBuf, String> {
++    if cfg!(target_arch = "wasm32") {
++        return Err("Save the picture first, then choose Picture from a file.".into());
++    }
+     let stamp = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_nanos()).unwrap_or_default();
+     let dir = std::env::temp_dir().join(format!("notecraft-picture-{}-{stamp}", std::process::id()));
+     std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
+@@ -78,6 +81,9 @@ fn scratch() -> Result<PathBuf, String> {
+ 
+ /// Fetches the picture at `address` into a folder of its own. Runs on a thread of its own.
+ pub fn fetch(address: &str) -> Result<PathBuf, String> {
++    if cfg!(target_arch = "wasm32") {
++        return Err("Save the picture first, then choose Picture from a file.".into());
++    }
+     fetch_with_timeout(address, DOWNLOAD_TIMEOUT)
+ }
+ 
+@@ -189,6 +195,9 @@ pub fn camera_command() -> Result<Command, String> {
+ 
+ /// Takes one still from the camera into a folder of its own. Runs on a thread of its own.
+ pub fn snap() -> Result<PathBuf, String> {
++    if cfg!(target_arch = "wasm32") {
++        return Err("Save the picture first, then choose Picture from a file.".into());
++    }
+     let command = camera_command()?;
+     let dir = scratch()?;
+     let file = dir.join("camera.jpg");
+diff --git a/crates/ui-egui/src/printout.rs b/crates/ui-egui/src/printout.rs
+index 88d2bf0..3d25c40 100644
+--- a/crates/ui-egui/src/printout.rs
++++ b/crates/ui-egui/src/printout.rs
+@@ -100,6 +100,9 @@ fn render_in_workspace(
+     let pdf = if source.extension().and_then(OsStr::to_str).is_some_and(|e| e.eq_ignore_ascii_case("pdf")) {
+         source.to_path_buf()
+     } else {
++        #[cfg(target_arch = "wasm32")]
++        return Err("Save the Office document as a PDF, then insert the PDF as a printout.".into());
++        #[cfg(not(target_arch = "wasm32"))]
+         office_to_pdf(source, workspace, cancel)?
+     };
+     let (pages, total) = render_pdf_with(&pdf, workspace, progress, cancel, most)?;
+@@ -132,14 +135,17 @@ fn render_pdf_with(
+         let pdf = Pdf::new(data.clone()).map_err(|e| format!("cannot parse PDF for rendering: {e:?}"))?;
+         let total = pdf.pages().len();
+         let count = most.map_or(total, |most| total.min(most));
+-        if most.is_some() {
++        if cfg!(target_arch = "wasm32") && count > 32 {
++            return Err("Choose a PDF with at most 32 pages or attach the file instead.".into());
++        }
++        if most.is_some() || cfg!(target_arch = "wasm32") {
+             for (index, page) in pdf.pages().iter().take(count).enumerate() {
+                 if cancel.load(std::sync::atomic::Ordering::Acquire) {
+                     return Err(CANCELLED.into());
+                 }
+                 let (width, height) = page.render_dimensions();
+                 if !preview_dimensions_fit(width, height) {
+-                    return Err(format!("PDF page {} is too large or has invalid dimensions for automatic preview", index + 1));
++                    return Err(format!("PDF page {} is too large or has invalid dimensions for a printout", index + 1));
+                 }
+             }
+         }
+@@ -147,41 +153,59 @@ fn render_pdf_with(
+     };
+     let pages_dir = workspace.join("pages");
+     fs::create_dir_all(&pages_dir).map_err(|e| format!("cannot create printout pages folder: {e}"))?;
+-    let thread_cap = if most.is_some() { 2 } else { 8 };
+-    let threads = std::thread::available_parallelism().map_or(1, std::num::NonZeroUsize::get).clamp(1, thread_cap).min(count.max(1));
+-    let done = std::sync::atomic::AtomicUsize::new(0);
+-    let results: Vec<Result<Vec<(usize, PathBuf)>, String>> = std::thread::scope(|scope| {
+-        let workers: Vec<_> = (0..threads)
+-            .map(|worker| {
+-                let (data, pages_dir, done) = (data.clone(), &pages_dir, &done);
+-                scope.spawn(move || -> Result<Vec<(usize, PathBuf)>, String> {
+-                    let pdf = Pdf::new(data).map_err(|e| format!("cannot parse PDF for rendering: {e:?}"))?;
+-                    let interpreter = InterpreterSettings::default();
+-                    let settings = RenderSettings { x_scale: DEFAULT_SCALE, y_scale: DEFAULT_SCALE, bg_color: WHITE, ..Default::default() };
+-                    let mut mine = Vec::new();
+-                    for (index, page) in pdf.pages().iter().enumerate().take(count).skip(worker).step_by(threads) {
+-                        if cancel.load(std::sync::atomic::Ordering::Acquire) {
+-                            return Err(CANCELLED.into());
++    #[cfg(target_arch = "wasm32")]
++    {
++        let pdf = Pdf::new(data).map_err(|e| format!("Cannot open this PDF: {e:?}"))?;
++        let settings = RenderSettings { x_scale: DEFAULT_SCALE, y_scale: DEFAULT_SCALE, bg_color: WHITE, ..Default::default() };
++        let mut pages = Vec::new();
++        for (index, page) in pdf.pages().iter().take(count).enumerate() {
++            let png = render_pdf_page(page, &InterpreterSettings::default(), &settings)
++                .into_png().map_err(|e| format!("Cannot encode page {}: {e}", index + 1))?;
++            let path = pages_dir.join(format!("page-{:03}.png", index + 1));
++            fs::write(&path, png).map_err(|e| e.to_string())?;
++            pages.push(path);
++            progress(index + 1, count);
++        }
++        Ok((pages, total))
++    }
++    #[cfg(not(target_arch = "wasm32"))]
++    {
++        let thread_cap = if most.is_some() { 2 } else { 8 };
++        let threads = std::thread::available_parallelism().map_or(1, std::num::NonZeroUsize::get).clamp(1, thread_cap).min(count.max(1));
++        let done = std::sync::atomic::AtomicUsize::new(0);
++        let results: Vec<Result<Vec<(usize, PathBuf)>, String>> = std::thread::scope(|scope| {
++            let workers: Vec<_> = (0..threads)
++                .map(|worker| {
++                    let (data, pages_dir, done) = (data.clone(), &pages_dir, &done);
++                    scope.spawn(move || -> Result<Vec<(usize, PathBuf)>, String> {
++                        let pdf = Pdf::new(data).map_err(|e| format!("cannot parse PDF for rendering: {e:?}"))?;
++                        let interpreter = InterpreterSettings::default();
++                        let settings = RenderSettings { x_scale: DEFAULT_SCALE, y_scale: DEFAULT_SCALE, bg_color: WHITE, ..Default::default() };
++                        let mut mine = Vec::new();
++                        for (index, page) in pdf.pages().iter().enumerate().take(count).skip(worker).step_by(threads) {
++                            if cancel.load(std::sync::atomic::Ordering::Acquire) {
++                                return Err(CANCELLED.into());
++                            }
++                            let pixmap = render_pdf_page(page, &interpreter, &settings);
++                            let path = pages_dir.join(format!("page-{:03}.png", index + 1));
++                            let png = pixmap.into_png().map_err(|e| format!("cannot encode PDF page {} as PNG: {e}", index + 1))?;
++                            fs::write(&path, png).map_err(|e| format!("cannot write rendered PDF page {}: {e}", index + 1))?;
++                            mine.push((index, path));
++                            progress(done.fetch_add(1, std::sync::atomic::Ordering::SeqCst) + 1, count);
+                         }
+-                        let pixmap = render_pdf_page(page, &interpreter, &settings);
+-                        let path = pages_dir.join(format!("page-{:03}.png", index + 1));
+-                        let png = pixmap.into_png().map_err(|e| format!("cannot encode PDF page {} as PNG: {e}", index + 1))?;
+-                        fs::write(&path, png).map_err(|e| format!("cannot write rendered PDF page {}: {e}", index + 1))?;
+-                        mine.push((index, path));
+-                        progress(done.fetch_add(1, std::sync::atomic::Ordering::SeqCst) + 1, count);
+-                    }
+-                    Ok(mine)
++                        Ok(mine)
++                    })
+                 })
+-            })
+-            .collect();
+-        workers.into_iter().map(|w| w.join().unwrap_or_else(|_| Err("a page could not be rendered".to_string()))).collect()
+-    });
+-    let mut pages: Vec<(usize, PathBuf)> = Vec::with_capacity(count);
+-    for result in results {
+-        pages.extend(result?);
++                .collect();
++            workers.into_iter().map(|w| w.join().unwrap_or_else(|_| Err("a page could not be rendered".to_string()))).collect()
++        });
++        let mut pages: Vec<(usize, PathBuf)> = Vec::with_capacity(count);
++        for result in results {
++            pages.extend(result?);
++        }
++        pages.sort_by_key(|(index, _)| *index);
++        Ok((pages.into_iter().map(|(_, path)| path).collect(), total))
+     }
+-    pages.sort_by_key(|(index, _)| *index);
+-    Ok((pages.into_iter().map(|(_, path)| path).collect(), total))
+ }
+ 
+ /// Runs LibreOffice to make a PDF, stopping it when `cancel` is set or it takes too long.
+@@ -292,7 +316,7 @@ impl Job {
+         let (page, source) = (dir.to_path_buf(), file.to_path_buf());
+         let name = file.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
+         let job_name = name.clone();
+-        let spawned = std::thread::Builder::new().name("notecraft-printout".into()).spawn({
++        let work = {
+             let tell = tell.clone();
+             move || {
+                 let progress = std::sync::Mutex::new(tell.clone());
+@@ -303,8 +327,11 @@ impl Job {
+                 });
+                 let _ = tell.send(News::Done(made));
+             }
+-        });
+-        if let Err(e) = spawned {
++        };
++        #[cfg(target_arch = "wasm32")]
++        work();
++        #[cfg(not(target_arch = "wasm32"))]
++        if let Err(e) = std::thread::Builder::new().name("notecraft-printout".into()).spawn(work) {
+             let _ = tell.send(News::Done(Err(format!("cannot start making the printout: {e}"))));
+         }
+         Job { dir: dir.to_path_buf(), name, pages: (0, 0), news }
+@@ -360,15 +387,25 @@ fn store_printout_pages(assets: &Path, base: &str, pages: &[PathBuf]) -> Result<
+ }
+ 
+ fn store_printout_page(assets: &Path, base: &str, page: usize, source: &Path) -> std::io::Result<String> {
++    #[cfg(not(target_arch = "wasm32"))]
+     let mut source = fs::File::open(source)?;
+     for variant in 1..=10_000 {
+         let name = if variant == 1 { format!("{base}.printout-{page:03}.png") } else { format!("{base} ({variant}).printout-{page:03}.png") };
+         let target = assets.join(&name);
++        #[cfg(target_arch = "wasm32")]
++        {
++            if fs::metadata(&target).is_ok() {
++                continue;
++            }
++            fs::copy(source, &target)?;
++        }
++        #[cfg(not(target_arch = "wasm32"))]
+         let mut output = match fs::File::create_new(&target) {
+             Ok(output) => output,
+             Err(error) if error.kind() == std::io::ErrorKind::AlreadyExists => continue,
+             Err(error) => return Err(error),
+         };
++        #[cfg(not(target_arch = "wasm32"))]
+         if let Err(error) = std::io::copy(&mut source, &mut output) {
+             drop(output);
+             let _ = fs::remove_file(target);
+@@ -385,6 +422,9 @@ fn temporary_workspace() -> Result<PathBuf, String> {
+     static COUNTER: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+     let stamp = SystemTime::now().duration_since(UNIX_EPOCH).map_err(|e| format!("clock error: {e}"))?.as_nanos();
+     let n = COUNTER.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
++    #[cfg(target_arch = "wasm32")]
++    return Ok(PathBuf::from(format!("/printout-{stamp}-{n}")));
++    #[cfg(not(target_arch = "wasm32"))]
+     Ok(std::env::temp_dir().join(format!("notecraft-printout-{}-{stamp}-{n}", std::process::id())))
+ }
+ 
+@@ -562,3 +602,6 @@ pub(crate) mod tests {
+         pdf
+     }
+ }
++
++#[cfg(target_arch = "wasm32")]
++use notecraft_model::playground::std;
+diff --git a/crates/ui-egui/src/screenclip.rs b/crates/ui-egui/src/screenclip.rs
+index 9755570..56e19cc 100644
+--- a/crates/ui-egui/src/screenclip.rs
++++ b/crates/ui-egui/src/screenclip.rs
+@@ -336,6 +336,9 @@ pub fn fingerprint(png: &[u8]) -> [u8; 32] {
+ 
+ /// The folder a capture saves into: the system's temporary folder.
+ pub fn scratch_folder() -> PathBuf {
++    #[cfg(target_arch = "wasm32")]
++    return PathBuf::from("/screen-clip");
++    #[cfg(not(target_arch = "wasm32"))]
+     std::env::temp_dir()
+ }
+ 
+diff --git a/crates/ui-egui/src/videorec.rs b/crates/ui-egui/src/videorec.rs
+index 2bcfc79..b1f7e0d 100644
+--- a/crates/ui-egui/src/videorec.rs
++++ b/crates/ui-egui/src/videorec.rs
+@@ -95,6 +95,9 @@ pub struct Part {
+ impl Part {
+     /// Starts `command` recording into `file`.
+     pub fn start(command: &Command, file: &Path) -> Result<Part, String> {
++        if cfg!(target_arch = "wasm32") {
++            return Err("Video recording is unavailable in this version.".into());
++        }
+         let log = std::env::temp_dir().join(format!(
+             "notecraft-video-{}-{}.log",
+             std::process::id(),

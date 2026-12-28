@@ -1,4 +1,3 @@
-import { clipSlide, meetilyImportAudio } from "../clips";
 import type { AlternativesGuide } from "../types";
 // i18n-copy-ignore: i18n-raw-literal-disable-file for English source translated by the guide loader.
 const granolaDocs = "https://docs.granola.ai/help-center";
@@ -10,7 +9,7 @@ export const granolaAlternatives: AlternativesGuide = {
   slug: "granola",
   lead: "Can you send the notes as they are? **Meetily got every deadline right** on our call but mixed up who handed off a task.",
   quickTake:
-    "Try **Meetily** for action items, **Yogurt** to bring over your Granola notes, or **Anarlog** to edit the transcript yourself.",
+    "Try **Meetily** for action items.\nUse **Yogurt** to bring over your Granola notes.\nChoose **Anarlog** to edit the transcript yourself.",
   overview:
     "Try Meetily first. **Its first summary had every job and final deadline right each time we gave it our made-up call**, though it also added details nobody said.\n\nYogurt tops the table on features alone. Two of its three summaries got a person or date wrong. Summary accuracy doesn’t count toward the grade. Stay with Granola if you take notes on your phone.",
   original: {
@@ -232,7 +231,12 @@ export const granolaAlternatives: AlternativesGuide = {
           width: 2000,
           height: 1250,
         },
-        clipSlide(meetilyImportAudio),
+        {
+          src: "/store-preview/guides/granola/meetily-import-audio.webp?v=f3a26fbb1a",
+          alt: "Meetily showing the transcript of an imported meeting recording.",
+          width: 1280,
+          height: 800,
+        },
       ],
       review: {
         intro:

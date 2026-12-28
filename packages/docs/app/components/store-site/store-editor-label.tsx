@@ -9,7 +9,29 @@ const aliases: Partial<Record<string, string>> = {
   "Photoshop desktop": "Photoshop",
   Mermaid: "Mermaid Live Editor",
   ONLYOFFICE: "ONLYOFFICE Document Editor",
+  "Sibelius First": "Sibelius",
+  "Univer Sheets Core": "Univer Sheets",
 };
+const edition =
+  / (?:for (?:Mac|Windows|Linux)|(?:Mac|Windows|Linux) app|\((?:Mac|Windows|Linux)\)|Desktop|CLI)$/;
+
+function iconOf(product: string) {
+  const id = pilotIds[product];
+  const app = storeApps.find(
+    (a) => a.name === product || a.name === product + " Browser",
+  );
+  const guide = alternatives.find((g) => g.name === product);
+  const outside = outsideApp(product);
+  return id
+    ? productIcon(id)
+    : app
+      ? "icons/" + app.icon
+      : guide
+        ? "brands/" + guide.slug + ".png"
+        : outside
+          ? "icons/" + outside.icon
+          : undefined;
+}
 
 export function EditorLabel({
   name,
@@ -20,22 +42,9 @@ export function EditorLabel({
   label?: string;
   compact?: boolean | "inline";
 }) {
-  const product = aliases[name] ?? name;
-  const id = pilotIds[product];
-  const app = storeApps.find(
-    (a) => a.name === product || a.name === product + " Browser",
-  );
-  const guide = alternatives.find((g) => g.name === product);
-  const outside = outsideApp(product);
-  const icon = id
-    ? productIcon(id)
-    : app
-      ? "icons/" + app.icon
-      : guide
-        ? "brands/" + guide.slug + ".png"
-        : outside
-          ? "icons/" + outside.icon
-          : undefined;
+  // An edition has the icon of its app, unless it has one of its own.
+  const icon =
+    iconOf(aliases[name] ?? name) ?? iconOf(name.replace(edition, ""));
   if (!icon) return <span>{label}</span>;
   return (
     <span

@@ -57,8 +57,8 @@
       "t": "MarkText é um editor de Markdown gratuito e de código aberto que formata seu texto no próprio lugar, como o Typora. É adequado para anotações simples, mas confira as tabelas antes de salvar. As verificações do Mac rejeitam o download para Mac."
     },
     "rev:marktext:v.intro": {
-      "h": "d2860e05cd95",
-      "t": "O **MarkText** pode perder texto ao salvar uma tabela com uma barra vertical dentro de uma célula. Faça uma cópia primeiro."
+      "h": "8a817e3b4270",
+      "t": "O **MarkText** é ideal para notas curtas se você quiser a formatação em tempo real do Typora de graça. Faça backup das tabelas antes de editar, especialmente se uma célula contiver uma barra vertical."
     },
     "rev:marktext:v.good[0]": {
       "h": "aa8cb93075af",
@@ -77,16 +77,16 @@
       "t": "**Faça uma cópia antes de editar uma tabela com um | dentro de uma célula.** Salvar um arquivo perdeu cerca de 8.000 palavras em 212 linhas. Mudar para a visualização de código-fonte (Ctrl+E) antes de editar manteve o texto."
     },
     "rev:marktext:v.bad[1]": {
-      "h": "01e297bcdee4",
-      "t": "**Seu Mac pode bloquear na primeira vez.** O download para Mac não é assinado, então o macOS pode recusar abri-lo até você permitir."
+      "h": "c3f4f7621293",
+      "t": "**Nosso Mac bloqueou o download.** Ele não é assinado, então você pode precisar permitir antes que ele abra."
     },
     "rev:marktext:v.bad[2]": {
       "h": "d3a4e210dac0",
       "t": "**Linhas de tabela coladas e imagens exportadas podem quebrar.** Texto separado por tabulação colado em uma tabela colapsou linhas em uma única célula, e uma página web exportada apontou para uma imagem no nosso próprio computador."
     },
     "rev:marktext:win.alt": {
-      "h": "47c83d55badd",
-      "t": "MarkText em um tema escuro, com três arquivos abertos em abas e a página Passage report ao lado de seu sumário"
+      "h": "5b8c70b63fd4",
+      "t": "MarkText usando o tema Nord com três arquivos abertos em abas e a página do relatório Passage ao lado do sumário"
     },
     "rev:marktext:slides[0].alt": {
       "h": "3fc4f2029929",
@@ -293,8 +293,8 @@
       "t": "O MarkText dá conta de documentos longos?"
     },
     "rev:marktext:qa[3][1]": {
-      "h": "1f6742f25376",
-      "t": "Não medimos o desempenho em documentos longos. Os desenvolvedores dizem que lançamentos recentes aceleram arquivos grandes, mas um usuário ainda relata travamentos ao rolar a página."
+      "h": "1543c6563a72",
+      "t": "Com um romance inteiro em um Mac, o MarkText foi o mais lento dos três editores para abri-lo e o mais rápido para salvá-lo como PDF. Um usuário relata travamentos ao rolar a página."
     },
     "rev:marktext:qa[3][2]": {
       "h": "870b1906fc54",
@@ -313,12 +313,12 @@
       "t": "MarkText no GitHub"
     },
     "rev:marktext:rep:fb[0].love": {
-      "h": "12cba7792bb2",
-      "t": "**Escrevendo no MarkText.** Uma pessoa usa o app todos os dias para fazer anotações em uma pasta sincronizada com o Git."
+      "h": "05701a22a19c",
+      "t": "**Escrever anotações do dia a dia** em pastas que sincronizam com Git."
     },
     "rev:marktext:rep:fb[0].miss": {
-      "h": "d9e1b4d33618",
-      "t": "Em 2021, uma pessoa chamou o MarkText de “bastante cheio de bugs” e disse que havia perdido dados. A reclamação antiga de que ninguém o atualizava não se aplica mais."
+      "h": "ca34db563d2b",
+      "t": "**Salvamento confiável.** Um relato de 2021 descreve perda de dados. O desenvolvimento foi retomado desde então."
     },
     "rev:marktext:rep:fb[0].q[0].text": {
       "h": "857efd17d06e",
@@ -425,8 +425,8 @@
       "t": "MarkText, Typora e Zettlr em um Mac · 27 de dezembro de 2026"
     },
     "orig:typora:perf.method": {
-      "h": "7bcea81ae536",
-      "t": "Fizemos este teste em 27 de dezembro de 2026 em um Mac mini com chip Apple M4 e 16 GB de memória, com macOS 26.6.2. As versões foram MarkText 0.24.0, Typora 1.14.18 e Zettlr 4.11.1. Os três usaram o mesmo livro em Markdown, o texto de Moby-Dick com duas linhas acrescentadas, 1,828,228 bytes; a cópia para recortar também tinha uma linha final “End”. MarkText e Typora foram cronometrados primeiro, com quatro rodadas de recorte e exportação para PDF e três de abertura. O Zettlr fez três rodadas mais tarde naquela noite, depois que uma repetição com o Typora ficou a menos de 3% dos tempos anteriores. Vale o tempo do meio em cada tarefa. Para recortar, seleciona-se tudo menos a linha “End”, recorta-se e salva-se. O cronômetro começa no Command-X e o Command-S vem cerca de 0.3 s depois. Cada tempo de recorte é o ponto médio entre o tempo até o arquivo salvo conter só essa linha e o mesmo tempo sem essa pausa, portanto é aproximado: o do Zettlr é de cerca de 0.2 s, entre 0.04 e 0.37 s, e as letras são as mesmas em qualquer um dos extremos. No PDF cada app usa a própria exportação, o Zettlr com o perfil Simple PDF, e o tempo na janela de salvar não conta. Os três PDFs usam papel A4, mas com diagramação diferente: 592 páginas no MarkText, 362 no Typora e 453 no Zettlr. A abertura vai do comando que abre o arquivo até o título e o primeiro parágrafo permanecerem na tela, e pode aparecer até 0.1 s mais rápida do que foi. Cerca de cinco segundos depois, conferimos que o fim do livro tinha carregado. Cada tarefa tem um décimo de segundo sem desconto e só conta se pelo menos um app levou um segundo ou mais."
+      "h": "2b0157490e12",
+      "t": "Fizemos este teste em 27 de dezembro de 2026 em um Mac mini com chip Apple M4 e 16 GB de memória, com macOS 26.6.2. As versões foram MarkText 0.24.0, Typora 1.14.18 e Zettlr 4.11.1. Os três usaram o mesmo livro em Markdown, dois romances em um arquivo com três linhas acrescentadas, 1,828,228 bytes: Moby-Dick e Typee, de Herman Melville; a cópia para recortar também tinha uma linha final “End”. MarkText e Typora foram cronometrados primeiro, com quatro rodadas de recorte e exportação para PDF e três de abertura. O Zettlr fez três rodadas mais tarde naquela noite, depois que uma repetição com o Typora ficou a menos de 3% dos tempos anteriores. Vale o tempo do meio em cada tarefa. Para recortar, seleciona-se tudo menos a linha “End”, recorta-se e salva-se. O cronômetro começa no Command-X e o Command-S vem cerca de 0.3 s depois. Cada tempo de recorte é o ponto médio entre o tempo até o arquivo salvo conter só essa linha e o mesmo tempo sem essa pausa, portanto é aproximado: o do Zettlr é de cerca de 0.2 s, entre 0.04 e 0.37 s, e as letras são as mesmas em qualquer um dos extremos. No PDF cada app usa a própria exportação, o Zettlr com o perfil Simple PDF, e o tempo na janela de salvar não conta. Os três PDFs usam papel A4, mas com diagramação diferente: 592 páginas no MarkText, 362 no Typora e 453 no Zettlr. A abertura vai do comando que abre o arquivo até o título e o primeiro parágrafo permanecerem na tela, e pode aparecer até 0.1 s mais rápida do que foi. Cerca de cinco segundos depois, conferimos que o fim do livro tinha carregado. Cada tarefa tem um décimo de segundo sem desconto e só conta se pelo menos um app levou um segundo ou mais."
     },
     "orig:typora:perf.limits": {
       "h": "dc72a8f1717e",
@@ -461,8 +461,8 @@
       "t": "MarkText, Typora e Zettlr em um Mac · 27 de dezembro de 2026"
     },
     "rev:marktext:perfText.method": {
-      "h": "7bcea81ae536",
-      "t": "Fizemos este teste em 27 de dezembro de 2026 em um Mac mini com chip Apple M4 e 16 GB de memória, com macOS 26.6.2. As versões foram MarkText 0.24.0, Typora 1.14.18 e Zettlr 4.11.1. Os três usaram o mesmo livro em Markdown, o texto de Moby-Dick com duas linhas acrescentadas, 1,828,228 bytes; a cópia para recortar também tinha uma linha final “End”. MarkText e Typora foram cronometrados primeiro, com quatro rodadas de recorte e exportação para PDF e três de abertura. O Zettlr fez três rodadas mais tarde naquela noite, depois que uma repetição com o Typora ficou a menos de 3% dos tempos anteriores. Vale o tempo do meio em cada tarefa. Para recortar, seleciona-se tudo menos a linha “End”, recorta-se e salva-se. O cronômetro começa no Command-X e o Command-S vem cerca de 0.3 s depois. Cada tempo de recorte é o ponto médio entre o tempo até o arquivo salvo conter só essa linha e o mesmo tempo sem essa pausa, portanto é aproximado: o do Zettlr é de cerca de 0.2 s, entre 0.04 e 0.37 s, e as letras são as mesmas em qualquer um dos extremos. No PDF cada app usa a própria exportação, o Zettlr com o perfil Simple PDF, e o tempo na janela de salvar não conta. Os três PDFs usam papel A4, mas com diagramação diferente: 592 páginas no MarkText, 362 no Typora e 453 no Zettlr. A abertura vai do comando que abre o arquivo até o título e o primeiro parágrafo permanecerem na tela, e pode aparecer até 0.1 s mais rápida do que foi. Cerca de cinco segundos depois, conferimos que o fim do livro tinha carregado. Cada tarefa tem um décimo de segundo sem desconto e só conta se pelo menos um app levou um segundo ou mais."
+      "h": "2b0157490e12",
+      "t": "Fizemos este teste em 27 de dezembro de 2026 em um Mac mini com chip Apple M4 e 16 GB de memória, com macOS 26.6.2. As versões foram MarkText 0.24.0, Typora 1.14.18 e Zettlr 4.11.1. Os três usaram o mesmo livro em Markdown, dois romances em um arquivo com três linhas acrescentadas, 1,828,228 bytes: Moby-Dick e Typee, de Herman Melville; a cópia para recortar também tinha uma linha final “End”. MarkText e Typora foram cronometrados primeiro, com quatro rodadas de recorte e exportação para PDF e três de abertura. O Zettlr fez três rodadas mais tarde naquela noite, depois que uma repetição com o Typora ficou a menos de 3% dos tempos anteriores. Vale o tempo do meio em cada tarefa. Para recortar, seleciona-se tudo menos a linha “End”, recorta-se e salva-se. O cronômetro começa no Command-X e o Command-S vem cerca de 0.3 s depois. Cada tempo de recorte é o ponto médio entre o tempo até o arquivo salvo conter só essa linha e o mesmo tempo sem essa pausa, portanto é aproximado: o do Zettlr é de cerca de 0.2 s, entre 0.04 e 0.37 s, e as letras são as mesmas em qualquer um dos extremos. No PDF cada app usa a própria exportação, o Zettlr com o perfil Simple PDF, e o tempo na janela de salvar não conta. Os três PDFs usam papel A4, mas com diagramação diferente: 592 páginas no MarkText, 362 no Typora e 453 no Zettlr. A abertura vai do comando que abre o arquivo até o título e o primeiro parágrafo permanecerem na tela, e pode aparecer até 0.1 s mais rápida do que foi. Cerca de cinco segundos depois, conferimos que o fim do livro tinha carregado. Cada tarefa tem um décimo de segundo sem desconto e só conta se pelo menos um app levou um segundo ou mais."
     },
     "rev:marktext:perfText.limits": {
       "h": "dc72a8f1717e",
@@ -487,10 +487,6 @@
     "rev:marktext:story:export-in-marktext.clip.alt": {
       "h": "ebd389eb034e",
       "t": "O MarkText 0.24.0 no Linux abre File, Export e Export as HTML em uma nota de trilha fictícia para exibir a caixa de diálogo Export Options com as guias Page, Style, Theme e Table of Contents, e depois fecha de volta ao editor"
-    },
-    "rev:marktext:quickTake": {
-      "h": "ddc33d94babc",
-      "t": "Escolha o **MarkText** para notas que mostram a formatação enquanto você digita. O macOS pode bloquear o download não assinado."
     }
   }
 }

@@ -1,4 +1,3 @@
-import { musescorePlay } from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -12,7 +11,7 @@ export const sibeliusAlternatives: AlternativesGuide = {
   ],
   lead: "**LilyPond lets you edit music as text.** To hear it, you’ll need a conversion step and a separate player.",
   quickTake:
-    "**MuseScore Studio** handles teaching and scores over eight staves free. **LilyPond with Frescobaldi** favors printed page over easy playback. **Sibelius** is needed when partners expect its files.",
+    "**MuseScore Studio** handles teaching and scores over eight staves free.\n**LilyPond with Frescobaldi** favors printed page over easy playback.\n**Sibelius** is needed when partners expect its files.",
   overview:
     "MuseScore Studio is free for a group of any size. LilyPond is free too, but it’s a much bigger change, and scores you move into it often need repair. **Stay with Sibelius if a publisher or copyist expects its files.** Neither free app opens them, and only a paid Sibelius edition can export the MusicXML you’d need to switch.",
   original: {
@@ -110,7 +109,6 @@ export const sibeliusAlternatives: AlternativesGuide = {
       review: {
         intro:
           "**MuseScore Studio suits teachers, arrangers and community groups**, because everyone can open the score without paying. You write it once, and each player gets a part linked to it.",
-        clip: musescorePlay,
         good: [
           "**A change in the score reaches the parts.** Each player’s part opens in its own tab, linked to the full score. With a string quartet, you can switch straight to the cello part to see what that player will get.",
           "**You can hand out the parts in one go.** MuseScore Studio documents exporting each part as a separate PDF without a subscription.",
@@ -194,7 +192,7 @@ export const sibeliusAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**You type music, you don’t click it in.** Frescobaldi is a text editor for LilyPond files, where clicking a note moves the cursor to its text. People who sketch by ear with the mouse will feel this every day.",
-          "**Expect to repair scores you move in.** Most scores we tried had mistakes such as missing ties or words under the wrong note, and some gave no page at all. Sending a score back out as MusicXML is still experimental.",
+          "**Expect to repair scores you move in.** Most scores we tried had mistakes such as words under the wrong note, and some gave no page at all. Sending a score back out as MusicXML is still experimental.",
           "**You check the page by making it again.** You type, run LilyPond, fix any errors and run it again to see the new page.",
         ],
         questions: [

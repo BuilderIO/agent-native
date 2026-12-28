@@ -77,12 +77,12 @@
       "t": "**Bei großen Songs kann es langsam werden.** Das Bearbeiten oder Exportieren eines sehr dichten Songs auf der Website dauerte so lange, dass es Ihre Arbeit unterbrechen kann."
     },
     "rev:opendaw:perf": {
-      "h": "6cc06601d554",
-      "t": "**Rechne mit Pausen, sobald ein Song groß wird.** In einem sehr dichten Song auf der Website von openDAW dauerte es mehrere Sekunden, alle Noten in eine neue Tonart zu verschieben, und das Speichern des Audios etwa 16.\n\nDas Diagramm zeigt openDAW neben Ableton Live und Helio, einem kostenlosen Noten-Editor. Beide erledigten jede dieser Aufgaben deutlich schneller. Kleinere Songs fühlen sich vielleicht schneller an, aber wir haben keinen gemessen."
+      "h": "9f95231f871f",
+      "t": "**Rechne mit Pausen, sobald ein Song groß wird.** In einem sehr dichten Song auf der Website von openDAW dauerte es mehrere Sekunden, alle Noten in eine neue Tonart zu verschieben, und das Speichern des Audios etwa 16.\n\nDas Diagramm zeigt openDAW neben Ableton Live und Helio, einem kostenlosen Noten-Editor. Beide erledigten jede dieser Aufgaben deutlich schneller. In einem kleineren Song dauerte das Verschieben der Basslinie etwa eine halbe Sekunde, aber das Audio übersteuerte beim Export mit der Standardlautstärke."
     },
     "rev:opendaw:method[0][0]": {
-      "h": "ffc54f2df904",
-      "t": "Ableton Live ist die Referenz für das eigene Format, daher steht bei der Kompatibilität „Natives Format“. In die Gesamtnote fließt sie nicht ein."
+      "h": "ecaa361f20a8",
+      "t": "Am 28. Dezember haben wir openDAW allein auf opendaw.studio (fd15acfc) in Chrome 159 auf einem M4 Mac mini mit 16 GB Arbeitsspeicher und macOS 27.2 getestet. Der dreiminütige Song hatte 4.320 Noten auf acht Spuren, die alle einen Sinuston spielten. Über fünf Durchläufe betrug der Median zum Öffnen der MIDI-Datei und Anzeigen des Basses in der Pianorolle 0,68 Sekunden. Das Anheben der 720 Noten um einen Halbton dauerte 0,51 Sekunden (0,32 bis 1,96). Der Export einer 16-Bit-WAV dauerte 3,38 Sekunden. Die WAV übersteuerte bei den Standardpegeln. Mit oder ohne Bearbeitung fielen 22 Bassnoten beim MIDI-Export zu kurz aus (390 Ticks statt 400). Dieser Einzel-App-Test vergibt keine Bewertung. Wir haben die Edition, die Get installiert, nicht getestet."
     },
     "rev:opendaw:cred[0].text": {
       "h": "693cd19b74b9",
@@ -285,12 +285,12 @@
       "t": "Anleitungen von openDAW"
     },
     "rev:opendaw:rep:fb[0].love": {
-      "h": "0323b3d9b751",
-      "t": "**Eine Gruppe hat ihre Art, Songs zu schreiben, geändert.** Sie probieren Ideen in der Session-Ansicht aus und legen die Reihenfolge des Songs erst beim Mixdown fest. Ein anderer Musiker schätzt die Einfachheit."
+      "h": "ae56892ffa5b",
+      "t": "**Ideen in der Session View ausprobieren**, bevor die Reihenfolge eines Songs feststeht."
     },
     "rev:opendaw:rep:fb[0].miss": {
-      "h": "98e3f98ff03b",
-      "t": "**Auf der Bühne zählt Stabilität.** Ein Musiker berichtet von Abstürzen in fast jeder Session. Ein anderer hatte Schwierigkeiten, Live unter Linux auszuführen."
+      "h": "2c7ae385d863",
+      "t": "**Stabilität bei Live-Auftritten.** Rückmeldungen erwähnen auch Probleme beim Ausführen von Live unter Linux."
     },
     "rev:opendaw:rep:fb[0].q[0].text": {
       "h": "228922e2b354",
@@ -317,12 +317,12 @@
       "t": "HomeRecording, 2026"
     },
     "rev:opendaw:rep:fb[1].love": {
-      "h": "112a6807a4cf",
-      "t": "**Ein Musiker hob besonders die Instrumente hervor**, vor allem, wie openDAW physikalische Klänge modelliert."
+      "h": "7b0d09771654",
+      "t": "**Integrierte Instrumente**, die reale Klänge physikalisch nachbilden."
     },
     "rev:opendaw:rep:fb[1].miss": {
-      "h": "0ff4292fe24b",
-      "t": "**VST-Unterstützung ist für manche Musiker wichtig.** Eine Person sagte, sie bräuchte sie, um openDAW zu nutzen."
+      "h": "a8699f12ba50",
+      "t": "**Unterstützung für VST-Plug-ins**, die Musiker bereits besitzen."
     },
     "rev:opendaw:rep:fb[1].q[0].text": {
       "h": "c00683519457",
@@ -405,8 +405,8 @@
       "t": "Ableton und Live sind Marken der Ableton AG, die mit diesem Ratgeber nicht verbunden ist."
     },
     "orig:ableton-live:perf.summary": {
-      "h": "58834fe0eea1",
-      "t": "**Helio und Ableton Live blieben auch bei einem sehr dichten Song flott.** openDAW ließ uns warten: Alle Noten zu verschieben dauerte etwa sieben Sekunden, das Speichern des Audios etwa sechzehn. Kleinere Songs fühlen sich vielleicht schneller an, aber wir haben keinen gemessen.\n\nDie Ergebnisse gelten für die Website von openDAW. „Get“ installiert eine andere Edition."
+      "h": "93cec7dae87e",
+      "t": "**Helio und Ableton Live blieben bei einem sehr dichten Song flott.** openDAW ließ uns warten, wenn wir jede Note verschoben und das Audio gespeichert haben. In einem kleineren Song dauerte das Verschieben der Basslinie etwa eine halbe Sekunde, aber das Audio übersteuerte beim Export mit der Standardlautstärke.\n\nDiese Ergebnisse gelten für die Website von openDAW. Mit „Get“ wird eine andere Edition installiert."
     },
     "orig:ableton-live:perf.scope": {
       "h": "02b6503b64f9",
@@ -464,9 +464,9 @@
       "h": "95be6411a97d",
       "t": "Die openDAW-Studio-Webapp mit einem vorbereiteten Drum- und Bassprojekt, bei dem das App-Menü Save Bundle File to Disk für das portable .odb-Bundle hervorhebt und Escape das Menü dann zurück zum Projekt schließt"
     },
-    "rev:opendaw:quickTake": {
-      "h": "e001144e855f",
-      "t": "Probiere **openDAW** wegen seiner eingebauten Instrumente aus. Bringe Teile, die auf VST-Plug-ins angewiesen sind, als Audio herüber."
+    "rev:opendaw:method[1][0]": {
+      "h": "ffc54f2df904",
+      "t": "Ableton Live ist die Referenz für das eigene Format, daher steht bei der Kompatibilität „Natives Format“. In die Gesamtnote fließt sie nicht ein."
     }
   }
 }

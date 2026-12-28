@@ -1,16 +1,16 @@
 {
   "units": {
     "alt:outlook:lead": {
-      "h": "524a96d361ce",
-      "t": "**Ein altes Mail-Archiv nach Thunderbird mitnehmen?** Eine .pst-Datei zu importieren erfordert Outlook unter Windows."
+      "h": "ca2635120a28",
+      "t": "**Mehrere Posteingänge zusammenzuführen ist einfacher, als deine in Outlook aufgebauten Meeting-Routinen und Archive umzuziehen.**"
     },
     "alt:outlook:quickTake": {
-      "h": "88b71f699f90",
-      "t": "**Outlook** passt, wenn Besprechungen und Quick Steps Ihren Tag führen. **Thunderbird** ist kontenübergreifend kostenlos, mit von Ihnen sortierter Post. **MailCraft** passt zu klassischem Outlook, sobald IT zustimmt und Senden getestet ist."
+      "h": "d98f3b9ead9a",
+      "t": "Bleib bei **Outlook** für Besprechungen und QuickSteps.\nNutze **Thunderbird** für mehrere Konten.\nProbiere **MailCraft** für ein vertrautes Layout, sobald die IT den Zugriff freigibt und du den Versand getestet hast."
     },
     "alt:outlook:overview": {
-      "h": "2087a004f490",
-      "t": "Thunderbird und MailCraft vereinen E-Mail und Kalender ohne monatliche Kosten, gehen die Sache aber ganz unterschiedlich an. Thunderbird kann E-Mails aus Gmail, Outlook.com und geschäftlichen Microsoft 365-Konten in einer Liste anzeigen. Auch Google-Kalender lassen sich anzeigen.\n\nMailCraft bildet das klassische Outlook-Layout nach und kann alte .pst-Archive über die Befehlszeile importieren."
+      "h": "14a1bc71fb17",
+      "t": "Thunderbird und MailCraft vereinen E-Mail und Kalender ohne monatliche Kosten, gehen die Sache aber ganz unterschiedlich an. Thunderbird kann E-Mails aus Gmail, Outlook.com und geschäftlichen Microsoft 365-Konten in einer Liste anzeigen. Auch Google-Kalender lassen sich anzeigen.\n\nMailCraft bildet das klassische Outlook-Layout nach. Die Version in Agent-Native hat unser .pst-Testarchiv abgelehnt."
     },
     "alt:outlook:orig.intro": {
       "h": "5aa73f64427a",
@@ -61,12 +61,8 @@
       "t": "Was geben Sie auf, wenn Sie Outlook verlassen?"
     },
     "alt:outlook:orig.rev.qa[0].a": {
-      "h": "36ee908fa74d",
-      "t": "**Vor allem die Abkürzungen, die Klicks sparen.** MailCraft hat keine Quick Steps, sodass aus einer Aufgabe mit einem Klick mehrere werden, und wir haben auch in Thunderbird kein gleichwertiges Pendant mit einem Klick gefunden. MailCraft hat keinen automatischen Focused Inbox, und Thunderbird setzt auf Filter, die Sie selbst einrichten. Probieren Sie diese Aufgaben einige Tage lang manuell aus, bevor Sie wechseln."
-    },
-    "alt:outlook:orig.rev.qa[0].sources[0]": {
-      "h": "33c0973e5020",
-      "t": "Liste der fehlenden Funktionen von MailCraft"
+      "h": "48cb2f5e4c3f",
+      "t": "**Vor allem die Abkürzungen, die Klicks sparen.** MailCraft hat keine Quick Steps. In Thunderbird können Sie mit dem Add-on Quick Steps Aktionen wie das Kopieren und Archivieren einer Nachricht mit einem Klick kombinieren. Wir haben das Add-on nicht ausprobiert. MailCraft hat keinen automatischen Focused Inbox, und Thunderbird setzt auf Filter, die Sie selbst einrichten. Probieren Sie diese Aufgaben einige Tage lang manuell aus, bevor Sie wechseln."
     },
     "alt:outlook:orig.rev.qa[1].q": {
       "h": "220ada3e8f8a",
@@ -161,8 +157,8 @@
       "t": "Das Importfenster von MailCraft mit Optionen, wohin die Inhalte einer alten Outlook-Datei gelangen"
     },
     "alt:outlook:app:mailcraft.slides[1].caption": {
-      "h": "36741f4190dd",
-      "t": "Um Ihre eigene .pst-Datei zu importieren, nutzen Sie das Befehlszeilenwerkzeug der Desktop-App."
+      "h": "776d60c2a241",
+      "t": "Das Importfenster hat unsere synthetische .pst-Datei abgelehnt."
     },
     "alt:outlook:app:mailcraft.slides[2].alt": {
       "h": "574a3d03d394",
@@ -189,28 +185,28 @@
       "t": "**MailCraft ist für alle, denen das klassische Outlook fehlt**. Entscheidend ist, ob Sie sich damit bei Ihrem Arbeitsplatz anmelden können."
     },
     "alt:outlook:app:mailcraft.rev.good[0]": {
-      "h": "14e719f90b41",
-      "t": "**Ein altes Outlook-Archiv lässt sich übernehmen.** Das Befehlszeilenwerkzeug hat E-Mails aus einer .pst-Testdatei importiert. Das Importfenster auf dem Mac hat nichts übernommen."
-    },
-    "alt:outlook:app:mailcraft.rev.good[1]": {
       "h": "f5efc8799459",
       "t": "**In der Desktop-App können Sie Besprechungen planen.** Mit einem Microsoft 365-Arbeitskonto können Sie laut MailCraft Einladungen senden und beantworten, sehen, wann Ihre Kolleginnen und Kollegen Zeit haben, und einen Teams-Link hinzufügen."
+    },
+    "alt:outlook:app:mailcraft.rev.good[1]": {
+      "h": "6f341c10bade",
+      "t": "**Es ist ein Ausweg aus dem neuen Outlook.** Es behält das klassische Layout, kostet nichts und läuft auf Windows, Mac und Linux."
     },
     "alt:outlook:app:mailcraft.rev.good[2]": {
       "h": "6f341c10bade",
       "t": "**Es ist ein Ausweg aus dem neuen Outlook.** Es behält das klassische Layout, kostet nichts und läuft auf Windows, Mac und Linux."
     },
     "alt:outlook:app:mailcraft.rev.bad[0]": {
-      "h": "d99ad76daa3e",
-      "t": "**Ihr Unternehmen lässt es möglicherweise nicht zu.** Das Arbeitskonto einer Person wurde abgewiesen, weil ihr Arbeitgeber externe Apps nicht erlaubt. Fragen Sie zuerst Ihr IT-Team."
+      "h": "c8847e4ad9b6",
+      "t": "**Es ist neu.** MailCraft erschien erstmals im Oktober 2026."
     },
     "alt:outlook:app:mailcraft.rev.bad[1]": {
-      "h": "8317456cf415",
-      "t": "**Manche Outlook.com-Konten lassen ausgehende Mail im Postausgang stecken.** Die Hersteller von MailCraft warnen davor."
+      "h": "44fcf9429045",
+      "t": "**Behalten Sie Ihr ursprüngliches Outlook-Archiv.** MailCraft 0.19.0 in Agent-Native lehnte unsere Test-.pst auf einem Mac ab. Das separate Befehlszeilentool importierte E-Mails in einem früheren Test."
     },
     "alt:outlook:app:mailcraft.rev.bad[2]": {
-      "h": "5c948ee38f15",
-      "t": "**Einige alltägliche Werkzeuge fehlen.** Es gibt keine Snooze-Schaltfläche, keine Quick Steps und keinen Focused Inbox, und Ihre E-Mails lassen sich nicht als .pst zurückspeichern."
+      "h": "d99ad76daa3e",
+      "t": "**Ihr Unternehmen lässt es möglicherweise nicht zu.** Das Arbeitskonto einer Person wurde abgewiesen, weil ihr Arbeitgeber externe Apps nicht erlaubt. Fragen Sie zuerst Ihr IT-Team."
     },
     "alt:outlook:app:mailcraft.rev.q[0].text": {
       "h": "330ad7bd855a",
@@ -249,8 +245,8 @@
       "t": "Ist MailCraft ein gutes Zuhause für alte Outlook-Archive?"
     },
     "alt:outlook:app:mailcraft.rev.qa[0].a": {
-      "h": "0af5c6114783",
-      "t": "**Möglicherweise, aber betrachten Sie es als Umzug ohne Rückweg.** Das Befehlszeilenwerkzeug importiert .pst-E-Mails als separate Kopie (das Mac-Importfenster übernahm in unserem Test von 0.19.0 nichts): Spätere Änderungen in Outlook werden nicht übernommen, und MailCraft kann nicht wieder als .pst speichern. Behalten Sie also die Originaldatei."
+      "h": "c7eb14ea7215",
+      "t": "**Behalten Sie Outlook für Ihre Archive.** MailCraft in Agent-Native konnte unsere .pst-Datei auf dem Mac nicht öffnen. In einem früheren Test importierte ein separates Kommandozeilenprogramm die E-Mails, aber MailCraft kann sie nicht wieder als .pst speichern."
     },
     "alt:outlook:app:mailcraft.rev.qa[0].sources[0]": {
       "h": "d6d8def42958",
@@ -289,12 +285,12 @@
       "t": "Dokumentation von MailCraft"
     },
     "alt:outlook:compat.table.takeaway": {
-      "h": "a0d211dc77de",
-      "t": "**Ein altes .pst-Archiv braucht Outlook selbst unter Windows, um übertragen zu werden.**"
+      "h": "0680c838b946",
+      "t": "**Thunderbird braucht Outlook unter Windows. Das über Agent-Native installierte MailCraft hat unsere .pst abgelehnt.**"
     },
     "alt:outlook:compat.table.caption": {
-      "h": "538a287fec54",
-      "t": "Das Befehlszeilenwerkzeug von MailCraft 0.19.0 hat auf einem Mac eine .pst-Testdatei importiert; das Importfenster hat nichts übernommen. Die Browser-Version öffnet einen Beispiel-Posteingang."
+      "h": "0705d829823d",
+      "t": "Das über Agent-Native installierte MailCraft 0.19.0 hat unsere synthetische .pst auf einem Mac abgelehnt. Das separate Befehlszeilenwerkzeug hat in einem früheren Test E-Mails importiert."
     },
     "alt:outlook:compat.table.col[0]": {
       "h": "8afea86dc948",
@@ -321,24 +317,28 @@
       "t": "Ihr Arbeitgeber muss möglicherweise erst eine andere Mail-App zulassen, und **ein geschäftliches Konto muss E-Mails senden und nicht nur empfangen können**."
     },
     "alt:outlook:compat.table.row[1].c[0]": {
-      "h": "1a8478716764",
-      "t": "Desktop-App, laut Herstellern"
+      "h": "9968951a5537",
+      "t": "Unser Testarchiv wurde abgelehnt"
     },
     "alt:outlook:compat.table.row[1].c[1]": {
       "h": "bfcc14cf4248",
       "t": "Desktop-App kann dieselben Server-E-Mails anzeigen (Dokumentation)"
     },
     "alt:outlook:compat.table.row[1].c[2]": {
-      "h": "5b14ef28e912",
-      "t": "Eine importierte .pst-Datei ist eine separate Kopie, daher **werden spätere Änderungen nicht übernommen**. Für Quick Steps gibt es kein entsprechendes Pendant."
+      "h": "5df33e569475",
+      "t": "Das separate Befehlszeilenwerkzeug importiert eine Kopie. **Spätere Änderungen werden nicht übernommen.** Für Quick Steps gibt es kein entsprechendes Pendant."
     },
     "alt:outlook:cred[0].text": {
-      "h": "4b34b9f76eec",
-      "t": "MailCraft-Bild: Zum Importieren von .pst-Dateien benötigen Sie die Desktop-App."
+      "h": "fcaa0e750873",
+      "t": "Outlook-Bild: Wir haben E-Mail-Adressen und Avatare aus dem Beispiel-Posteingang entfernt."
+    },
+    "alt:outlook:cred[1].text": {
+      "h": "0f2cf04c5929",
+      "t": "MailCraft-Bild: Das Importfenster hat unsere .pst-Testdatei abgelehnt."
     },
     "orig:outlook:win.alt": {
-      "h": "32113473c534",
-      "t": "Outlook für Mac mit dem Posteingang links und dem Kalender rechts"
+      "h": "22cbbb62a7c9",
+      "t": "Outlook für Mac zeigt den Posteingang von Northpier Ferry mit einer rechts geöffneten Nachricht über Frühlingsüberfahrten."
     },
     "orig:outlook:plans": {
       "h": "82727664e8c6",
@@ -361,32 +361,32 @@
       "t": "um die E-Mails eines kleinen Unternehmens von Microsoft weg zu verlagern"
     },
     "orig:outlook:perf.summary": {
-      "h": "9da631b7c125",
-      "t": "**Die Desktop-App von MailCraft war auf dem Mac am schnellsten beim Anzeigen des Posteingangs, beim Suchen und beim Öffnen von Nachrichten.** MailCraft und Thunderbird öffneten eine Reihe von Nachrichten in unter einer Sekunde, während Outlook etwa drei Sekunden brauchte. Outlook zeigte den Posteingang früher als Thunderbird, suchte aber langsamer."
+      "h": "7837c4348a1e",
+      "t": "**Die Desktop-App von MailCraft war auf dem Mac am schnellsten beim Anzeigen des Posteingangs, bei der Suche und beim Öffnen von Nachrichten.** Outlook öffnete eine Reihe von Nachrichten langsamer als MailCraft und Thunderbird. Den Posteingang zeigte es früher als Thunderbird, suchte aber langsamer."
     },
     "orig:outlook:perf.scope": {
-      "h": "9db6bfcfacc0",
-      "t": "Mittlere Zeit aus drei Runden pro Aufgabe · Mac · 28. Dezember 2026"
+      "h": "d78645debc43",
+      "t": "Mittlere Zeit pro Aufgabe aus drei oder fünf Runden · Mac · 28. Dezember 2026"
     },
     "orig:outlook:perf.method": {
-      "h": "97903f87af3a",
-      "t": "Am 28. Dezember 2026 haben wir Microsoft Outlook 16.118, Thunderbird 162.0 und die Mac-Desktop-App von MailCraft 0.19.0 auf demselben Mac mini (M2, 16 GB, macOS 26.6.2) gemessen. Alle drei nutzten erfundene E-Mails auf unserem eigenen lokalen Server, mit 6.001 Nachrichten im Posteingang, 2.000 im Archive und 300 unter Gesendet. Wir starteten jede App, nachdem alle drei beendet waren, und stoppten, sobald sich die Posteingangsliste nicht mehr änderte. Im Archive fügten wir drei Suchen nach bekannten Notizen ein und stoppten, als die passenden Treffer erschienen. Wir öffneten sieben heruntergeladene Nachrichten und maßen jeden Klick, bis sich der Lesebereich nicht mehr änderte. Die Wartezeiten jeder Aufgabe addierten wir, ohne die Pausen zwischen den Aktionen. Die Reihenfolge der Apps wechselte in jeder Runde."
+      "h": "45f579407fe9",
+      "t": "Am 28. Dezember 2026 haben wir Microsoft Outlook 16.118, Thunderbird 162.0 und die Mac-Desktop-App von MailCraft 0.19.0 auf demselben Mac mini (M2, 16 GB, macOS 26.6.2) gemessen. Alle drei nutzten erfundene E-Mails auf unserem eigenen lokalen Server, mit 6.001 Nachrichten im Posteingang, 2.000 im Archive und 300 unter Gesendet. Wir starteten jede App, nachdem alle drei beendet waren, und stoppten, sobald sich die Posteingangsliste nicht mehr änderte. Im Archive fügten wir drei Suchen nach bekannten Notizen ein und stoppten, als die passenden Treffer erschienen. Wir öffneten sieben heruntergeladene Nachrichten und maßen jeden Klick, bis sich der Lesebereich nicht mehr änderte. Die Wartezeiten jeder Aufgabe addierten wir, ohne die Pausen zwischen den Aktionen. Die Reihenfolge der Apps wechselte in jeder Runde. Der Start lief fünfmal, die anderen Aufgaben dreimal. Die letzten beiden Starts liefen später am selben Tag mit einem neuen lokalen Testzertifikat."
     },
     "orig:outlook:perf.limits": {
-      "h": "1374ed324cbe",
-      "t": "Thunderbird suchte mit dem Schnellfilter, Outlook mit ausgewähltem „Aktuellen Ordner“ und MailCraft mit seinem Suchfeld. In Outlook drückten wir außerdem die Eingabetaste. Jede App öffnete die ersten sieben Nachrichten in ihrer eigenen Archive-Reihenfolge, es waren also nicht dieselben, und sie waren beim Üben schon geöffnet worden. Die Anzahl in allen drei Ordnern prüften wir in MailCraft und Thunderbird; in Outlook prüften wir die Gesamtzahl im Archive nicht. In einer Runde brauchte Thunderbird beim Start etwa fünf Sekunden: Die Zeilen des Posteingangs waren kurz vorher lesbar, bevor ein spät erscheinender Antwortzähler die Liste vervollständigte. Lässt man jeweils eine Runde weg, erhält Thunderbird ein C oder D. Das Öffnen eines Anhangs dauerte in allen drei weniger als eine Sekunde und zählt deshalb nicht. Outlook und MailCraft erreichten den Server über eine lokale Verschlüsselungsweiterleitung; Thunderbird verband sich direkt. Ein entfernter Server könnte die Zeiten ändern. Die Hintergrundaktivität haben wir nicht pro Runde protokolliert."
+      "h": "431ad580a0be",
+      "t": "Thunderbird suchte mit dem Schnellfilter, Outlook mit ausgewähltem „Aktuellen Ordner“ und MailCraft mit seinem Suchfeld. In Outlook drückten wir außerdem die Eingabetaste. Jede App öffnete die ersten sieben Nachrichten in ihrer eigenen Archive-Reihenfolge, es waren also nicht dieselben, und sie waren beim Üben schon geöffnet worden. Die Anzahl in allen drei Ordnern prüften wir in MailCraft und Thunderbird; in Outlook prüften wir die Gesamtzahl im Archive nicht. In einer Runde brauchte Thunderbird beim Start etwa fünf Sekunden: Die Zeilen des Posteingangs waren kurz vorher lesbar, bevor ein spät erscheinender Antwortzähler die Liste vervollständigte. Lässt man jeweils eine Runde weg, bleibt Thunderbird bei C. Das Öffnen eines Anhangs dauerte in allen drei weniger als eine Sekunde und zählt deshalb nicht. Outlook und MailCraft erreichten den Server über eine lokale Verschlüsselungsweiterleitung; Thunderbird verband sich direkt. Ein entfernter Server könnte die Zeiten ändern. Die Hintergrundaktivität haben wir nicht pro Runde protokolliert."
     },
     "orig:outlook:perf.evidence": {
       "h": "b389f939781e",
       "t": "Wie wir alle drei Apps und jede Runde gemessen haben"
     },
     "cmp:outlook:takeaway": {
-      "h": "eeff121fd906",
-      "t": "**Probieren Sie zuerst Thunderbird aus**, wenn Sie eine kostenlose E-Mail- und Kalender-App für mehrere Konten suchen.\n\n**Probieren Sie die Desktop-App von MailCraft aus**, wenn Sie das klassische Outlook vermissen, und verwenden Sie Outlook währenddessen weiter. Für eine alte .pst-Datei brauchen Sie voraussichtlich das Befehlszeilenwerkzeug.\n\nBleiben Sie bei Outlook, wenn Ihr Arbeitgeber keine andere E-Mail-App genehmigt."
+      "h": "645f35b77bd7",
+      "t": "**Probieren Sie zuerst Thunderbird aus**, wenn Sie eine kostenlose E-Mail- und Kalender-App für mehrere Konten suchen.\n\n**Probieren Sie die Desktop-App von MailCraft aus**, wenn Sie das klassische Outlook vermissen, und verwenden Sie Outlook währenddessen weiter. Behalten Sie Ihre ursprünglichen .pst-Dateien. Die Version, die Agent-Native installiert, konnte unsere nicht importieren.\n\nBleiben Sie bei Outlook, wenn Ihr Arbeitgeber keine andere E-Mail-App genehmigt."
     },
     "cmp:outlook:method": {
-      "h": "7d3f43c3d212",
-      "t": "Wir verglichen die Hilfeseiten von Microsoft mit der Dokumentation, den Versionshinweisen und der Liste bekannter Lücken von MailCraft. Für Outlook for Mac 16.118 prüften wir die englischen Menübefehle und Kontooptionen in den Dateien der App. Wir verbanden kein Postfach, sendeten keine Nachrichten und buchten keine Räume. In der Browser-Edition, 0.17.1, wählten wir den Befehl zum Importieren von .pst. MailCraft sagte, der Browser könne die Datei nicht importieren. Wir wählten keine Datei aus und verbanden kein Konto. Für Anmeldung, Senden von E-Mails und Anordnen von Besprechungen verließen wir uns auf Dokumentation und Nutzerberichte. Die Antworten von Thunderbird stammen aus dem Code seiner Entwickler in der aktuellen stabilen Version. Für die Bilder öffneten wir Thunderbird 153.9, seine Version mit langfristiger Unterstützung, auf Linux mit erfundenen E-Mails und Terminen. Wir verbanden dort kein Konto und testeten seine Funktionen dort nicht. Der Funktionsvergleich umfasst keine Suche in E-Mails und kein Anhängen von Dateien."
+      "h": "e59a80d476f9",
+      "t": "Wir verglichen die Hilfeseiten von Microsoft mit der Dokumentation, den Versionshinweisen und der Liste bekannter Lücken von MailCraft. Für Outlook for Mac 16.118 prüften wir die englischen Menübefehle und Kontooptionen in den Dateien der App. Wir verbanden kein Postfach, sendeten keine Nachrichten und buchten keine Räume. In der Browser-Edition, 0.17.1, wählten wir den Befehl zum Importieren von .pst. MailCraft sagte, der Browser könne die Datei nicht importieren. Wir wählten keine Datei aus und verbanden kein Konto. Auf einem Mac versuchten wir außerdem, eine synthetische .pst mit zwei Nachrichten in das über Agent-Native installierte MailCraft 0.19.0 zu importieren. Ein von Outlook erstelltes Archiv probierten wir nicht aus. Für Anmeldung, Senden von E-Mails und Anordnen von Besprechungen verließen wir uns auf Dokumentation und Nutzerberichte. Die Antworten von Thunderbird stammen aus dem Code seiner Entwickler in der aktuellen stabilen Version. Für die Bilder öffneten wir Thunderbird 153.9, seine Version mit langfristiger Unterstützung, auf Linux mit erfundenen E-Mails und Terminen. Wir verbanden dort kein Konto und testeten seine Funktionen dort nicht. Der Funktionsvergleich umfasst keine Suche in E-Mails und kein Anhängen von Dateien. In einem separaten Test unter Linux mit 100.000 erfundenen Nachrichten öffnete die Desktop-App von MailCraft den Ordner, sortierte und fand E-Mails jeweils in höchstens einer halben Sekunde, während Thunderbird jeweils rund zweieinhalb Sekunden brauchte. Outlook war nicht Teil davon."
     },
     "cmp:outlook:row:all-inboxes.note": {
       "h": "4d8516cdd836",
@@ -433,8 +433,8 @@
       "t": "Outlook for Mac unterstützt S/MIME mit einem Zertifikat. Die Desktop-App von MailCraft kann E-Mails signieren und verschlüsseln, aber Dateien in verschlüsselten Nachrichten lassen sich noch nicht öffnen oder speichern. Thunderbird kann E-Mails signieren und verschlüsseln. Dazu müssen Sie zuerst Ihren eigenen Schlüssel oder Ihr eigenes Zertifikat einrichten."
     },
     "cmp:outlook:row:pst.note": {
-      "h": "177d6e9597c2",
-      "t": "Outlook für Mac bietet einen Importbefehl für Windows-.pst-Archive. In unserem Test übernahm das Mac-Importfenster von MailCraft 0.19.0 nichts. Das Befehlszeilenwerkzeug importierte die E-Mails. MailCraft kann keine .pst speichern. Die Browser-Edition hier kann sie nicht importieren. Thunderbird importiert über Outlook selbst, auf demselben Windows-Computer. Eine .pst-Datei allein reicht nicht."
+      "h": "ba2e8252570d",
+      "t": "Outlook für Mac kann ein Windows-.pst-Archiv importieren. Das über Agent-Native installierte MailCraft 0.19.0 hat unsere synthetische .pst auf einem Mac abgelehnt. Das separate Befehlszeilenwerkzeug hat in einem früheren Test E-Mails importiert. Thunderbird braucht Outlook auf demselben Windows-PC."
     },
     "cmp:outlook:row:m365.note": {
       "h": "0a52dcf350be",
@@ -453,12 +453,12 @@
       "t": "Unter Linux verwenden Sie Outlook im Browser. Die inoffizielle Linux-App verpackt die Webversion. MailCraft hat eine eigene Linux-App. Thunderbird ebenfalls, genauso wie für Windows und Mac."
     },
     "cmp:outlook:fb[0].love": {
-      "h": "9cf1cdc45f87",
-      "t": "**E-Mail und Kalender an einem Ort.** Eine Person ist aus diesem Grund auf dem Handy zu Outlook gewechselt und kann sich nicht vorstellen, zurückzugehen."
+      "h": "4f6bc5e45ca6",
+      "t": "**E-Mails und Kalender zusammen** auf dem Smartphone."
     },
     "cmp:outlook:fb[0].miss": {
-      "h": "c176f863f5c7",
-      "t": "**E-Mails und Suche, auf die Sie sich verlassen können.** Eine Person konnte das neue Outlook nicht mit einigen ihrer Konten synchronisieren. Eine andere sagt, die Suche finde Nachrichten nicht, selbst wenn sie die genauen Wörter eingibt."
+      "h": "8652ff0f7c76",
+      "t": "**Verlässlichere Synchronisierung und Suche** über mehrere E-Mail-Konten hinweg."
     },
     "cmp:outlook:fb[0].q[0].text": {
       "h": "54579989defb",
@@ -485,12 +485,12 @@
       "t": "Hacker News, November 2026"
     },
     "cmp:outlook:fb[1].love": {
-      "h": "ec9e631c5ecb",
-      "t": "**Verbindung, wenn Outlook nicht konnte.** Eine Person nutzte MailCraft an einem Morgen, an dem Outlook keine Verbindung aufbauen wollte."
+      "h": "f39551b069a3",
+      "t": "**Ein weiterer Weg zum Postfach**, wenn Outlook keine Verbindung herstellt."
     },
     "cmp:outlook:fb[1].miss": {
-      "h": "db02b35b8f65",
-      "t": "**Anmeldung bei der Arbeit.** Eine Person konnte sich nicht anmelden, weil der Arbeitsplatz Drittanbieter-Apps in Microsoft 365 blockiert.\n\nDie meisten Berichte stammen aus dem Problem-Tracker von MailCraft, den Nutzerinnen und Nutzer aufrufen, wenn etwas nicht funktioniert. Sie zeigen daher, was schiefgehen kann, aber nicht, wie oft."
+      "h": "9d9edaa85b46",
+      "t": "**Anmeldung am Arbeitsplatz.** Eine Microsoft-365-Richtlinie des Arbeitgebers kann Drittanbieter-Apps blockieren.\n\nDie meisten Berichte stammen von Personen, die auf Probleme stießen und sie im Issue-Tracker von MailCraft meldeten. Sie zeigen, was schiefgehen kann, nicht wie oft."
     },
     "cmp:outlook:fb[1].q[0].text": {
       "h": "4e6741bf202f",
@@ -509,16 +509,16 @@
       "t": "GitHub, Dezember 2026"
     },
     "cmp:outlook:trial.scope": {
-      "h": "9db6bfcfacc0",
-      "t": "Mittlere Zeit aus drei Runden pro Aufgabe · Mac · 28. Dezember 2026"
+      "h": "d78645debc43",
+      "t": "Mittlere Zeit pro Aufgabe aus drei oder fünf Runden · Mac · 28. Dezember 2026"
     },
     "cmp:outlook:trial.summary": {
-      "h": "9da631b7c125",
-      "t": "**Die Desktop-App von MailCraft war auf dem Mac am schnellsten beim Anzeigen des Posteingangs, beim Suchen und beim Öffnen von Nachrichten.** MailCraft und Thunderbird öffneten eine Reihe von Nachrichten in unter einer Sekunde, während Outlook etwa drei Sekunden brauchte. Outlook zeigte den Posteingang früher als Thunderbird, suchte aber langsamer."
+      "h": "7837c4348a1e",
+      "t": "**Die Desktop-App von MailCraft war auf dem Mac am schnellsten beim Anzeigen des Posteingangs, bei der Suche und beim Öffnen von Nachrichten.** Outlook öffnete eine Reihe von Nachrichten langsamer als MailCraft und Thunderbird. Den Posteingang zeigte es früher als Thunderbird, suchte aber langsamer."
     },
     "cmp:outlook:trial.method": {
-      "h": "b3262c1f599b",
-      "t": "Am 28. Dezember 2026 haben wir Microsoft Outlook 16.118, Thunderbird 162.0 und die Mac-Desktop-App von MailCraft 0.19.0 auf demselben Mac mini (M2, 16 GB, macOS 26.6.2) gemessen. Alle drei nutzten erfundene E-Mails auf unserem eigenen lokalen Server, mit 6.001 Nachrichten im Posteingang, 2.000 im Archive und 300 unter Gesendet. Wir starteten jede App, nachdem alle drei beendet waren, und stoppten, sobald sich die Posteingangsliste nicht mehr änderte. Im Archive fügten wir drei Suchen nach bekannten Notizen ein und stoppten, als die passenden Treffer erschienen. Wir öffneten sieben heruntergeladene Nachrichten und maßen jeden Klick, bis sich der Lesebereich nicht mehr änderte. Die Wartezeiten jeder Aufgabe addierten wir, ohne die Pausen zwischen den Aktionen. Die Reihenfolge der Apps wechselte in jeder Runde. Thunderbird suchte mit dem Schnellfilter, Outlook mit ausgewähltem „Aktuellen Ordner“ und MailCraft mit seinem Suchfeld. In Outlook drückten wir außerdem die Eingabetaste. Jede App öffnete die ersten sieben Nachrichten in ihrer eigenen Archive-Reihenfolge, es waren also nicht dieselben, und sie waren beim Üben schon geöffnet worden. Die Anzahl in allen drei Ordnern prüften wir in MailCraft und Thunderbird; in Outlook prüften wir die Gesamtzahl im Archive nicht. In einer Runde brauchte Thunderbird beim Start etwa fünf Sekunden: Die Zeilen des Posteingangs waren kurz vorher lesbar, bevor ein spät erscheinender Antwortzähler die Liste vervollständigte. Lässt man jeweils eine Runde weg, erhält Thunderbird ein C oder D. Das Öffnen eines Anhangs dauerte in allen drei weniger als eine Sekunde und zählt deshalb nicht. Outlook und MailCraft erreichten den Server über eine lokale Verschlüsselungsweiterleitung; Thunderbird verband sich direkt. Ein entfernter Server könnte die Zeiten ändern. Die Hintergrundaktivität haben wir nicht pro Runde protokolliert."
+      "h": "5ba7690fe316",
+      "t": "Am 28. Dezember 2026 haben wir Microsoft Outlook 16.118, Thunderbird 162.0 und die Mac-Desktop-App von MailCraft 0.19.0 auf demselben Mac mini (M2, 16 GB, macOS 26.6.2) gemessen. Alle drei nutzten erfundene E-Mails auf unserem eigenen lokalen Server, mit 6.001 Nachrichten im Posteingang, 2.000 im Archive und 300 unter Gesendet. Wir starteten jede App, nachdem alle drei beendet waren, und stoppten, sobald sich die Posteingangsliste nicht mehr änderte. Im Archive fügten wir drei Suchen nach bekannten Notizen ein und stoppten, als die passenden Treffer erschienen. Wir öffneten sieben heruntergeladene Nachrichten und maßen jeden Klick, bis sich der Lesebereich nicht mehr änderte. Die Wartezeiten jeder Aufgabe addierten wir, ohne die Pausen zwischen den Aktionen. Die Reihenfolge der Apps wechselte in jeder Runde. Der Start lief fünfmal, die anderen Aufgaben dreimal. Die letzten beiden Starts liefen später am selben Tag mit einem neuen lokalen Testzertifikat. Thunderbird suchte mit dem Schnellfilter, Outlook mit ausgewähltem „Aktuellen Ordner“ und MailCraft mit seinem Suchfeld. In Outlook drückten wir außerdem die Eingabetaste. Jede App öffnete die ersten sieben Nachrichten in ihrer eigenen Archive-Reihenfolge, es waren also nicht dieselben, und sie waren beim Üben schon geöffnet worden. Die Anzahl in allen drei Ordnern prüften wir in MailCraft und Thunderbird; in Outlook prüften wir die Gesamtzahl im Archive nicht. In einer Runde brauchte Thunderbird beim Start etwa fünf Sekunden: Die Zeilen des Posteingangs waren kurz vorher lesbar, bevor ein spät erscheinender Antwortzähler die Liste vervollständigte. Lässt man jeweils eine Runde weg, bleibt Thunderbird bei C. Das Öffnen eines Anhangs dauerte in allen drei weniger als eine Sekunde und zählt deshalb nicht. Outlook und MailCraft erreichten den Server über eine lokale Verschlüsselungsweiterleitung; Thunderbird verband sich direkt. Ein entfernter Server könnte die Zeiten ändern. Die Hintergrundaktivität haben wir nicht pro Runde protokolliert."
     },
     "cmp:outlook:qa[0][0]": {
       "h": "acba0bea31ee",
@@ -537,8 +537,8 @@
       "t": "Kann ich meine alten Outlook-E-Mails zu MailCraft mitnehmen?"
     },
     "cmp:outlook:qa[1][1]": {
-      "h": "b94c2ec060cb",
-      "t": "**In unserem Test nur über die Befehlszeile.** Das Mac-Importfenster von MailCraft 0.19.0 übernahm nichts. Das Befehlszeilenwerkzeug importierte die E-Mails."
+      "h": "c7eb14ea7215",
+      "t": "**Behalten Sie Outlook für Ihre Archive.** MailCraft in Agent-Native konnte unsere .pst-Datei auf dem Mac nicht öffnen. In einem früheren Test importierte ein separates Kommandozeilenprogramm die E-Mails, aber MailCraft kann sie nicht wieder als .pst speichern."
     },
     "cmp:outlook:qa[1][2]": {
       "h": "050e37712135",
@@ -607,6 +607,26 @@
     "gr:alternatives/outlook:Microsoft Outlook:Compatibility.st": {
       "h": "6cd49c0652e4",
       "t": "Noch nicht testbar"
+    },
+    "alt:outlook:orig.rev.qa[0].sources[1]": {
+      "h": "33c0973e5020",
+      "t": "Liste der fehlenden Funktionen von MailCraft"
+    },
+    "alt:outlook:orig.rev.qa[0].sources[0]": {
+      "h": "fc263971e9d7",
+      "t": "Quick Steps für Thunderbird"
+    },
+    "alt:outlook:app:mailcraft.rev.bad[3]": {
+      "h": "8317456cf415",
+      "t": "**Manche Outlook.com-Konten lassen ausgehende Mail im Postausgang stecken.** Die Hersteller von MailCraft warnen davor."
+    },
+    "alt:outlook:app:mailcraft.rev.bad[4]": {
+      "h": "5c948ee38f15",
+      "t": "**Einige alltägliche Werkzeuge fehlen.** Es gibt keine Snooze-Schaltfläche, keine Quick Steps und keinen Focused Inbox, und Ihre E-Mails lassen sich nicht als .pst zurückspeichern."
+    },
+    "cmp:outlook:link[0]": {
+      "h": "e66b7cb7c071",
+      "t": "MailCraft und Thunderbird mit 100.000 Nachrichten"
     }
   }
 }

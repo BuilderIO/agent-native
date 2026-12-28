@@ -5,6 +5,12 @@ export const googleSheets: OriginalGuide = {
   slug: "google-sheets",
   name: "Google Sheets",
   icon: "/store-preview/brands/google-sheets.png",
+  window: {
+    src: "/store-preview/guides/google-sheets/sheets-picture-1228.png",
+    width: 2400,
+    height: 1604,
+    alt: "Google Sheets with a café’s weekly sales table and a column chart of items sold",
+  },
   slides: [],
   plans: "You **don’t pay for Google Sheets at home**.",
   choices: [],

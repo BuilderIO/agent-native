@@ -13,8 +13,6 @@ export const svgedit: AppGuide = {
   id: "svgedit",
   name: "SVG-Edit",
   path: "/apps/reviews/svgedit/",
-  quickTake:
-    "Use **SVG-Edit** to fix a web graphic in your browser. Ask for an SVG copy if you receive an Illustrator file.",
   title: "SVG-Edit review: A quick, free fix for SVG files in 2027",
   intro:
     "When you fix one color or label in a drawing, will the rest **keep every curve, font and shadow** when it returns to Illustrator or goes to a developer?",
@@ -93,7 +91,7 @@ export const svgedit: AppGuide = {
     "**SVG-Edit handles small repairs** to shapes, curves, text, layers and gradients. Use VectorCraft or Illustrator if you need to cut one shape out of another, trace a picture or work on several artboards.",
   performance: illustratorPerformance.summary,
   compatibility: {
-    heading: "Can SVG-Edit open an Illustrator file?",
+    heading: "Do Illustrator drawings survive as SVG?",
     table: {
       rowLabel: "What you bring",
       takeaway:

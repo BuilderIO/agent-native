@@ -53,8 +53,8 @@
       "t": "DBeaver Community est un éditeur SQL gratuit qui regroupe plusieurs bases de données dans une seule fenêtre. Il relie les tables entre elles et affiche les modifications en SQL avant de les exécuter. Renommer une colonne dans plusieurs requêtes demande de la prudence, et les graphiques des résultats de requête sont payants."
     },
     "rev:dbeaver:v.intro": {
-      "h": "1b4058f89bd2",
-      "t": "Votre requête est peut-être terminée même si **DBeaver** semble figé. Les gros résultats peuvent prendre du temps à s’afficher."
+      "h": "6ef7124d0d4f",
+      "t": "**DBeaver Community** vous permet d’explorer plusieurs bases de données et de modifier du SQL dans une seule fenêtre gratuitement. Les graphiques de vos résultats de requête coûtent plus cher."
     },
     "rev:dbeaver:v.good[0]": {
       "h": "07918c6c7162",
@@ -105,8 +105,8 @@
       "t": "**DataGrip a été plus rapide pour naviguer, DBeaver pour les exports.** DataGrip a affiché un gros résultat PostgreSQL plus tôt. DBeaver a terminé le gros export CSV plus tôt."
     },
     "rev:dbeaver:method[0][0]": {
-      "h": "91ca8c1be0cc",
-      "t": "Nous avons ouvert 10 fichiers SQL publiés dans DBeaver Community 26.3.1 sous Linux et vérifié les onglets de l'éditeur ainsi que le journal d'ouverture des fichiers.\n\nSur Mac, DBeaver 26.3.1 a importé deux connexions à partir de fichiers de projet DataGrip que nous avons créés à la main."
+      "h": "c8f514d440e5",
+      "t": "Nous avons ouvert 10 fichiers SQL publiés dans DBeaver Community 26.3.1 sous Linux et vérifié les onglets de l'éditeur ainsi que le journal d'ouverture des fichiers.\n\nSur Mac, DBeaver 26.3.1 a importé deux connexions à partir de fichiers de projet DataGrip que nous avons créés à la main.\n\nNous avons renommé une colonne dans DBeaver Community 26.3.1 avec deux scripts enregistrés connectés à SQLite. L’aperçu montrait uniquement l’instruction ALTER TABLE. Aucun des deux scripts ne surlignait l’ancien nom."
     },
     "rev:dbeaver:method[1][0]": {
       "h": "569d8151eb0f",
@@ -257,8 +257,8 @@
       "t": "**DataGrip est apprécié pour ses suggestions SQL.**"
     },
     "rev:dbeaver:rep:fb[0].miss": {
-      "h": "1b79e35003dc",
-      "t": "**Un utilisateur compare le démarrage de DataGrip au démarrage d’une vieille voiture.**"
+      "h": "a7d67afac47c",
+      "t": "**Un démarrage plus rapide.** Attendre l’ouverture de DataGrip peut être frustrant."
     },
     "rev:dbeaver:rep:fb[0].q[0].text": {
       "h": "0040abf4995d",
@@ -277,12 +277,12 @@
       "t": "Hacker News, 2026"
     },
     "rev:dbeaver:rep:fb[1].love": {
-      "h": "a6ad2c77df0f",
-      "t": "**Un utilisateur fait l’éloge du design de TablePlus et de sa rapidité.**"
+      "h": "809d420b2f33",
+      "t": "**Une interface soignée** qui semble rapide à utiliser."
     },
     "rev:dbeaver:rep:fb[1].miss": {
-      "h": "d37013cccf48",
-      "t": "**Un utilisateur trouve agaçante la limite d’onglets de la version gratuite.**"
+      "h": "ff3257630646",
+      "t": "**Plus d’onglets ouverts** dans la version gratuite."
     },
     "rev:dbeaver:rep:fb[1].q[0].text": {
       "h": "65a167ec0b46",
@@ -301,8 +301,8 @@
       "t": "Hacker News, 2023"
     },
     "rev:dbeaver:rep:fb[2].love": {
-      "h": "4d1735fab123",
-      "t": "**Un utilisateur apprécie de pouvoir se connecter à différentes bases de données avec DBeaver.**"
+      "h": "5fe75af21cfe",
+      "t": "**Se connecter à différentes bases de données** dans une seule application."
     },
     "rev:dbeaver:rep:fb[2].miss": {
       "h": "d35b8c57071e",
@@ -881,8 +881,8 @@
       "t": "N’a pas listé les requêtes concernées"
     },
     "rev:dbeaver:compat.table.row[3].c[1]": {
-      "h": "d24c4aa963f8",
-      "t": "**Cherchez vous-même l’ancien nom dans votre SQL enregistré.** Nous avons renommé une colonne dans DBeaver Community 26.3.1 avec SQLite et deux scripts enregistrés et connectés. L’aperçu n’affichait que l’instruction ALTER TABLE, aucun script ne signalait l’ancien nom et l’erreur n’est apparue qu’à l’exécution de chaque requête."
+      "h": "fa2b0086d15e",
+      "t": "**Recherchez l’ancien nom dans votre code SQL enregistré.** DBeaver a affiché un aperçu du changement de colonne sans signaler les requêtes qui allaient échouer. L’erreur n’est apparue qu’à leur exécution."
     },
     "hl:dbeaver[0].text": {
       "h": "9bcf86b83e30",
@@ -927,10 +927,6 @@
     "rev:dbeaver:st:database-diagram.clip.alt": {
       "h": "cdb50637fefe",
       "t": "DBeaver Community avec une base de données de bibliothèque à trois tables déployée à gauche où créer un nouveau diagramme ouvre un diagramme ER reliant chapters, books et authors avec leurs colonnes et lignes de clés étrangères, puis fermer l’onglet ramène à la vue de départ"
-    },
-    "rev:dbeaver:quickTake": {
-      "h": "919dd00cea1b",
-      "t": "Explorez gratuitement des bases de données inconnues avec **DBeaver** Community. Avant de renommer une colonne, vérifiez les références dans votre SQL enregistré."
     }
   }
 }

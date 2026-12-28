@@ -12,10 +12,6 @@
       "h": "8b133ce783fa",
       "t": "Wenn ein Kollege Ihren Vertriebsbericht in Excel öffnet, **stimmen Summen und Formatierung noch**?"
     },
-    "rev:gridcraft:launch": {
-      "h": "f6562fb2c2d0",
-      "t": "Excel brachte uns auch schneller zur Arbeitsmappe. Die Startzeit fließt nicht in die Bewertung ein."
-    },
     "rev:gridcraft:choice": {
       "h": "57f99f3e9a7f",
       "t": "Eine kostenlose Open-Source-Alternative zu Microsoft Excel"
@@ -85,24 +81,24 @@
       "t": "**Es ist kostenlos und läuft unter Windows, Mac und Linux.** Es gibt auch eine Browserversion, und Sie können Mods hinzufügen, zum Beispiel einen, der Änderungen zwischen zwei Tabellenblättern hervorhebt."
     },
     "rev:gridcraft:v.bad[0]": {
+      "h": "f84c599ed4ee",
+      "t": "**Aktualisieren Sie vor dem Einfügen großer Tabellen.** In Agent-Native Desktop vor Version 0.2.2395 kann Command-V die meisten Zeilen ohne Fehlermeldung auslassen."
+    },
+    "rev:gridcraft:v.bad[1]": {
       "h": "c758de5c365d",
       "t": "**Das Löschen gefilterter Zeilen kann Daten zerstören.** Laut den Entwicklern von GridCraft werden dabei auch die ausgeblendeten Zeilen gelöscht. Löschen Sie keine Zeilen, solange ein Filter aktiv ist."
     },
-    "rev:gridcraft:v.bad[1]": {
+    "rev:gridcraft:v.bad[2]": {
       "h": "523105374ee9",
       "t": "**Die meisten Arbeitsmappen veränderten ihr Aussehen**, obwohl die Bearbeitung erhalten blieb. Ein Nutzer konnte außerdem keine CSV-Datei speichern, auch nicht mit Save As."
-    },
-    "rev:gridcraft:v.bad[2]": {
-      "h": "0e12f21870e3",
-      "t": "**Lassen Sie Team-Arbeitsmappen in Excel.** GridCraft kann keine Excel-Makros ausführen, Power Query nicht aktualisieren und ermöglicht es nicht, dass zwei Personen gleichzeitig in einer Datei tippen."
     },
     "rev:gridcraft:slides[0].alt": {
       "h": "d3fd1ebdf58a",
       "t": "XLOOKUP findet den $95-Preis eines Monitorarms in GridCraft für Mac."
     },
     "rev:gridcraft:perf": {
-      "h": "f64aeca9bfe2",
-      "t": "**GridCraft war bei großen Sortierungen schneller.** Excel war schneller beim Neu berechnen nach einer Zinsänderung, beim Filtern der Liste, beim Aktualisieren einer PivotTable und beim Speichern der Arbeitsmappe."
+      "h": "ee687f776802",
+      "t": "**Excel öffnete und speicherte eine große Arbeitsmappe etwa dreimal so schnell.** Das Einfügen ging in beiden fast sofort."
     },
     "rev:gridcraft:method[0][0]": {
       "h": "3731d9f9c021",
@@ -125,8 +121,8 @@
       "t": "Homebrew führt in jedem der 12 Monate, die wir geprüft haben, eine neue Version von Excel für Mac auf."
     },
     "rev:gridcraft:method[5][0]": {
-      "h": "bc88cb54302e",
-      "t": "Nach der ersten Runde ersetzten wir zwei unserer ursprünglich 20 Arbeitsmappen. Eine Person, die keine Ergebnisse gesehen hatte, wählte die neuen Dateien aus, und jede App erhielt dieselben zwei. Zwei der 20 sind Beispieldateien, die eine Softwarebibliothek für eigene Tests bereithält. Zehn stammten von den Websites ihrer Herausgeber. Acht sind Vorlagen aus der öffentlichen Sammlung einer anderen Person. Wer sie erstellt hat, lässt sich nur anhand der Dateien selbst erkennen. Wir testeten die Webversion von GridCraft, also die Version, die Sie hier installieren. Wir änderten eine Zelle, speicherten eine Kopie und prüften sie in Excel für Mac. Bei der Dateibewertung zählen Kopien, in denen die Änderung erhalten blieb und die in beiden Apps korrekt aussahen. Die Bewertung von GridCraft unter Entwicklung umfasst nur den ersten vollen Monat, November 2026. In einem separaten Test führte eine andere Person "
+      "h": "da28c176efb0",
+      "t": "Nach der ersten Runde ersetzten wir zwei unserer ursprünglich 20 Arbeitsmappen. Eine Person, die keine Ergebnisse gesehen hatte, wählte die neuen Dateien aus, und jede App erhielt dieselben zwei. Zwei der 20 sind Beispieldateien, die eine Softwarebibliothek für eigene Tests bereithält. Zehn stammten von den Websites ihrer Herausgeber. Acht sind Vorlagen aus der öffentlichen Sammlung einer anderen Person. Wer sie erstellt hat, lässt sich nur anhand der Dateien selbst erkennen. Wir änderten eine Zelle in der Webversion von GridCraft, speicherten eine Kopie und prüften sie in Excel für Mac. Am 28. Dezember wiederholten wir die Änderungen sowohl in der Webversion der Entwickler von GridCraft als auch in der Edition, die Get installiert. Die Bildschirmdarstellungen und gespeicherten Kopien stimmten bei allen 20 Arbeitsmappen überein. Bei der Dateibewertung zählen Kopien, in denen die Änderung erhalten blieb und die in beiden Apps korrekt aussahen. In einem separaten Test führte eine andere Person "
     },
     "rev:gridcraft:method[5][1]": {
       "h": "e0e77e8005c4",
@@ -497,12 +493,12 @@
       "t": "GridCraft herunterladen"
     },
     "rev:gridcraft:rep:fb[0].love": {
-      "h": "cac6294e986d",
-      "t": "**Für alltägliche Tabellen reicht es aus.** Eine Person öffnete eine Arbeitsmappe mit Formeln, aber ohne gespeicherte Ergebnisse. GridCraft berechnete sie korrekt."
+      "h": "3b06c04bd7b8",
+      "t": "**Alltägliche Tabellenkalkulation**, einschließlich Neuberechnung von Formeln beim Öffnen einer Arbeitsmappe."
     },
     "rev:gridcraft:rep:fb[0].miss": {
-      "h": "1af6eefcbde5",
-      "t": "**Schriftarten zu finden und zu drucken kann schwierig sein.** Eine Person sah nur wenige installierte Schriftarten. Eine andere fand keine Möglichkeit zu drucken, obwohl die GridCraft-Dokumentation Drucken und PDF-Export aufführt."
+      "h": "2e5fe76b8730",
+      "t": "**Einfacherer Zugriff auf installierte Schriftarten und Druckfunktionen.** Druckoptionen können schwer zu finden sein, obwohl die Dokumentation Drucken und PDF-Export aufführt."
     },
     "rev:gridcraft:rep:fb[0].q[0].text": {
       "h": "9b484f1bab27",
@@ -537,12 +533,12 @@
       "t": "GitHub, 2026"
     },
     "rev:gridcraft:rep:fb[1].love": {
-      "h": "5d3049e803a5",
-      "t": "**Eine Idee lässt sich ganz einfach ausprobieren.** Eine Person nutzt Excel für ihr persönliches Budget und prüft Annahmen anhand einer Zahlentabelle."
+      "h": "3f7d73f73680",
+      "t": "**Schnelle Berechnungen**, um Ideen auszuprobieren und ein Budget zu prüfen."
     },
     "rev:gridcraft:rep:fb[1].miss": {
-      "h": "b7c5196419ce",
-      "t": "**Aus Codes können Datumsangaben werden.** Eine Person berichtet, 2-9 eingegeben und ohne es zu merken ein Datum erhalten zu haben."
+      "h": "581a8eea24ea",
+      "t": "**Codes genau wie eingegeben beibehalten.** Excel wandelt sie manchmal unerwartet in Datumsangaben um."
     },
     "rev:gridcraft:rep:fb[1].q[0].text": {
       "h": "0d2c445c4069",
@@ -609,28 +605,24 @@
       "t": "Microsofts Vorlage „Project Planner“ in Microsoft Excel geöffnet"
     },
     "orig:excel:perf.summary": {
-      "h": "b450aed364da",
-      "t": "**GenOffice Sheets öffnete eine große Arbeitsmappe in weniger als der halben Zeit von Excel.** LibreOffice Calc brauchte mehr als doppelt so lange wie Excel.\n\nExcel fügte eine große Tabelle fast sofort ein, Calc und GenOffice Sheets brauchten einige Sekunden. Excel speicherte am schnellsten, GenOffice Sheets lag knapp dahinter.\n\n**Früherer Test, 22. Dezember:** Calc berechnete und filterte die Arbeitsmappe am schnellsten. Calc und die Mac-App von GridCraft sortierten sie viel schneller als Excel."
+      "h": "ee0f9cdab8eb",
+      "t": "**GenOffice Sheets hat eine große Arbeitsmappe deutlich schneller geöffnet als Excel**, während LibreOffice Calc und GridCraft weit zurücklagen.\n\nExcel und GridCraft fügten eine große Tabelle fast sofort ein, während Calc und GenOffice Sheets länger brauchten. Excel war am schnellsten beim Speichern, dicht gefolgt von GenOffice Sheets.\n\n**Früherer Test, 22. Dezember:** Calc hat die Arbeitsmappe am schnellsten neu berechnet und gefiltert. Calc und die Mac-App von GridCraft sortierten sie deutlich schneller als Excel. Diese Ergebnisse fließen nicht in die Noten ein."
     },
     "orig:excel:perf.scope": {
-      "h": "cd332a1c2ad4",
-      "t": "Alle drei Apps liefen auf demselben Mac mit M4 Max."
+      "h": "b43a49c636dd",
+      "t": "Alle vier Apps liefen auf demselben Mac mit einem M4 Max."
     },
     "orig:excel:perf.method": {
-      "h": "bacdba9e013b",
-      "t": "Am 28. Dezember 2026 haben wir Excel 16.118, LibreOffice Calc 26.8.4.1 und GenOffice Sheets 0.15.893 gemessen. Alle drei liefen auf demselben MacBook Pro mit M4 Max, 48 GB Arbeitsspeicher und macOS 27.2. Die Arbeitsmappe hat 120.000 Zeilen und etwa 600.000 Formeln.\n\nWir haben diese drei Aufgaben gewählt, weil alle drei Apps sie abschließen können. Ein früherer Test umfasste auch Neuberechnen, Filtern, Sortieren und PivotTables, aber GenOffice Sheets berechnete diese Arbeitsmappe nicht neu und lehnte es ab, sie zu sortieren oder ihre PivotTable zu aktualisieren.\n\nWir haben echte Klicks und Tasten verwendet. Das Öffnen beginnt mit dem Klick auf Öffnen und endet mit der letzten großen Änderung in den Zellen. Die Zeilen haben wir als reinen Text außerhalb der Apps kopiert, das Einfügen beginnt mit Command-V. Beim Speichern zählt das Warten auf das Speicherfenster und dann auf die fertige Datei. Calc zeigt außerdem beim Einfügen ein Importfenster und fragt beim Speichern nach dem Dateiformat. Das Warten auf diese Fenster zählt, die Zeit für unsere Antworten nicht.\n\nDie Reihenfolge der Apps wechselte in jeder Runde, und wir nahmen die mittlere Zeit jeder Aufgabe. Die Einfügezeiten schwankten bei Excel und Calc um mehr als 15 %, die Speicherzeiten bei Excel, Calc und GenOffice Sheets.\n\nAndere Programme nutzten während der gezählten Aufgaben 19 % bis 38 % des Prozessors. Excel öffnete die Datei in einem größeren Fenster als die anderen Apps. In einer separaten Prüfung machte ein kleineres Fenster Excel nicht schneller. In den gespeicherten Kopien haben wir jede Formelanzahl und jede eingefügte Zelle geprüft."
+      "h": "9957f578b421",
+      "t": "Am 28. Dezember 2026 haben wir die Zeiten für Excel 16.118, LibreOffice Calc 26.8.4.1, GenOffice Sheets 0.15.893 und die Web-Edition 0.20.0 von GridCraft in Chrome 159 gemessen. Alle vier liefen auf demselben MacBook Pro mit einem M4 Max, 48 GB Arbeitsspeicher und macOS 27.2. Die Arbeitsmappe enthält 120.000 Zeilen und etwa 600.000 Formeln.\n\nWir haben diese drei Aufgaben ausgewählt, weil alle vier Apps sie abschließen können. Ein früherer Test umfasste auch das Neuberechnen, Filtern, Sortieren und PivotTables, aber GenOffice Sheets berechnete diese Arbeitsmappe nicht neu und weigerte sich, sie zu sortieren oder ihre PivotTable zu aktualisieren. Die Änderung von B2 von 1 auf 1,1 beließ H5 bei 2.471,6 statt 2.718,76, selbst nach dem Neuberechnen und Speichern. GenOffice Sheets meldete, dass die 120.000 Zeilen zu viele zum Sortieren seien.\n\nWir haben echte Klicks und Tastatureingaben verwendet. Das Öffnen beginnt mit dem Klick auf Öffnen und endet mit der letzten großen Änderung in den Zellen. Wir haben die Zeilen als einfachen Text außerhalb der Apps kopiert, und das Einfügen beginnt mit Command-V. Das Speichern umfasst das Warten auf das Speicherfenster und anschließend auf die fertige Datei. Calc zeigt beim Einfügen außerdem ein Importfenster an und fragt beim Speichern nach dem Dateiformat. Das Warten auf diese Fenster zählt, aber die Zeit, die wir für deren Beantwortung aufgewendet haben, zählt nicht.\n\nWir haben die Reihenfolge der Apps in jedem Durchgang geändert und für jede Aufgabe die mittlere Zeit verwendet. Die Einfügezeiten schwankten bei Excel, GridCraft und Calc um mehr als 15 %, ebenso die Speicherzeiten bei Excel, Calc und GenOffice Sheets. Wir haben 10.000 Zeilen eingefügt, da die Web-Edition 0.20.0 von GridCraft größere mit Command-V durchgeführte Einfügungen abschneiden kann. Agent-Native Desktop 0.2.2395 und neuer behebt dies. Wir haben die Web-Edition gemessen, die ihre Entwickler veröffentlichen. Get installiert Agent-Natives eigenen Build derselben Version. Auf einem anderen Mac lagen beide Builds bei allen drei Aufgaben innerhalb von 4 % voneinander.\n\nAndere Programme nutzten während der gewerteten Aufgaben 19 % bis 38 % des Mac-Prozessors. Excel öffnete die Datei in einem größeren Fenster als die anderen Apps. In einer separaten Prüfung machte ein kleineres Fenster es nicht schneller. Wir haben jede Formelanzahl und jede eingefügte Zelle in den gespeicherten Kopien überprüft."
     },
     "orig:excel:perf.limits": {
       "h": "c3ed9deff432",
-      "t": "Das war eine sehr große Arbeitsmappe auf einem Mac; bei kleineren Dateien kann der Unterschied gering sein."
+      "t": "Dies war eine sehr große Arbeitsmappe auf einem Mac, sodass bei kleineren Dateien möglicherweise kaum Unterschiede auftreten."
     },
     "orig:excel:perf.evidence": {
       "h": "97e9f32ec85e",
       "t": "Testdetails und Messwerte"
-    },
-    "orig:excel:perf.short[af5abd4a9845]": {
-      "h": "bcad85e7033f",
-      "t": "Starten und Öffnen (ohne Bewertung)"
     },
     "orig:excel:perf.short[d55cafa9ee32]": {
       "h": "071b97585777",
@@ -801,12 +793,12 @@
       "t": "Ändern der Artikel-ID in der Web-Edition"
     },
     "rev:gridcraft:story:compare-and-reshape.b[1].img[0].alt": {
-      "h": "070af4902fea",
-      "t": "Eine monatliche Tabelle mit zwei Zeilen auf Sheet1 in GridCraft. Data, Unpivot Columns erstellt auf einem neuen Blatt eine entpivotierte Tabelle mit sechs Zeilen, dann entfernt Undo das neue Blatt wieder und stellt den Ausgangszustand her."
+      "h": "5b2bbd6bca4d",
+      "t": "GridCraft wandelt drei Monatsspalten auf einem neuen Tabellenblatt in neun Zeilen um und lässt das Original unverändert."
     },
     "rev:gridcraft:story:compare-and-reshape.b[1].img[0].detail": {
-      "h": "8a994c7817a0",
-      "t": "Zwei Zeilen mit jeweils drei Monaten werden zu sechs Zeilen auf einem neuen Blatt."
+      "h": "4df51d8fe31b",
+      "t": "Aus drei Zeilen mit je drei Monaten werden neun Zeilen auf einem neuen Tabellenblatt."
     },
     "rev:gridcraft:story:formulas.b[3].img[0].alt": {
       "h": "7c8972bc667f",
@@ -837,32 +829,32 @@
       "t": "Die GridCraft-Webedition mit ausgewählter breiter Region-, Jan-, Feb- und Mar-Tabelle, bei der Data und Unpivot Columns sie in sechs geordnete Region-, Month- und Sales-Zeilen auf einem neuen Blatt Sheet1 (Unpivoted) umformt und Undo dann die breite Tabelle wiederherstellt"
     },
     "rev:gridcraft:story:formulas.clip.alt": {
-      "h": "bf14ce957202",
-      "t": "Die GridCraft-Webedition auf Loopback mit einer fiktiven Teileliste, bei der die Eingabe von =XLOOKUP(D2,A2:A6,B2:B6) unter Lookup Monitor arm live 129 berechnet, die erneute Auswahl des Ergebnisses die Formel neben 129 zeigt und Undo sie dann zur leeren Zelle entfernt"
+      "h": "aba340a42ebc",
+      "t": "GridCraft zeigt 129 als XLOOKUP-Ergebnis für Monitor arm. Das Auswählen der Zelle zeigt die Formel."
     },
     "rev:gridcraft:story:macros.clip.alt": {
-      "h": "f85974c9cc92",
-      "t": "Die GridCraft-Webedition auf Loopback mit einem leeren Blatt, bei der die Aufnahme eines Makros namens Answer42 42 in B2 tippt, Stoppen und Ausführen in B5 42 mit einem Toast Ran macro Answer42 wiederholt und drei Undos dann das leere Blatt wiederherstellen"
+      "h": "9d50263d2315",
+      "t": "Das Ausführen des Makros trägt 42 in eine zweite Zelle ein."
     },
     "rev:gridcraft:story:pivottables.clip.alt": {
-      "h": "3b0f18d5a0b4",
-      "t": "Die GridCraft-Webedition auf Loopback mit ausgewählter fiktiver Region-, Month- und Sales-Tabelle, bei der Insert PivotTable, das Ankreuzen von Region, Month und Sales und das Verschieben von Month zu Column Labels Regionen nach Feb, Jan und Mar mit Summe 1803 zeigt und das Zurückverschieben von Month und Undo dann die ausgewählte Tabelle wiederherstellen"
+      "h": "fa5797f32586",
+      "t": "Die Pivot-Tabelle von GridCraft zeigt Umsätze nach Region mit einer Spalte für jeden Monat."
     },
-    "rev:gridcraft:quickTake": {
-      "h": "a512f220bda9",
-      "t": "Nutze **GridCraft** für alleinige Arbeit. Hebe Filter auf, bevor du Zeilen löschst, denn ausgeblendete Zeilen können ebenfalls verschwinden."
+    "orig:excel:perf.short[f9bacf4cae35]": {
+      "h": "1509f561f241",
+      "t": "Speichern"
     },
-    "orig:excel:perf.short[ed077f3d8125]": {
+    "orig:excel:perf.short[4f97e32eba08]": {
       "h": "ed077f3d8125",
       "t": "Öffnen"
     },
-    "orig:excel:perf.short[f3380f7b44bd]": {
+    "orig:excel:perf.short[aa369bfccc60]": {
       "h": "f3380f7b44bd",
       "t": "Einfügen"
     },
-    "orig:excel:perf.short[1509f561f241]": {
-      "h": "1509f561f241",
-      "t": "Speichern"
+    "rev:gridcraft:v.bad[3]": {
+      "h": "0e12f21870e3",
+      "t": "**Lassen Sie Team-Arbeitsmappen in Excel.** GridCraft kann keine Excel-Makros ausführen, Power Query nicht aktualisieren und ermöglicht es nicht, dass zwei Personen gleichzeitig in einer Datei tippen."
     }
   }
 }

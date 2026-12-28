@@ -8,18 +8,16 @@ export const openclaw: AppGuide = {
   id: "openclaw",
   name: "OpenClaw",
   path: "/apps/reviews/openclaw/",
-  quickTake:
-    "Choose **OpenClaw** if you want to read and edit what your assistant remembers in ordinary files.",
   title: "OpenClaw review 2027: A free Manus alternative",
   description:
     "OpenClaw runs an AI assistant on a computer you manage, and the edition you choose determines whether it can work on a schedule.",
   edition: "Documentation reviewed December 2026",
   choice: "A free Manus alternative you run yourself",
   reason:
-    "OpenClaw’s own download can run jobs on a schedule and send the results to a chat app. The Agent-Native edition turns both features off.",
+    "OpenClaw’s own download can run jobs on a schedule and send the results to a chat app. Scheduled tasks and chat app connections aren’t available in the OpenClaw version you get in Agent-Native.",
   verdict: {
     intro:
-      "Overnight reports need a computer that stays awake. The Agent-Native edition of **OpenClaw** disables scheduling altogether.",
+      "**OpenClaw** lets you run an AI assistant on your own computer and edit its memory in ordinary files. For scheduled tasks, get OpenClaw from its maker.",
     good: [
       "**The full version can send updates to chat apps.** OpenClaw documents connections to WhatsApp, iMessage and Discord.",
       "**You choose where the model runs.** Models can run on your own computer or at a provider you choose.",
@@ -86,11 +84,11 @@ export const openclaw: AppGuide = {
     },
   },
   takeaway:
-    "**Choose the full version of OpenClaw if you want to manage recurring jobs yourself.** Hosted model costs vary sharply by model, from about 25¢ a week on a low-cost model to about $500 in one user’s first day on an expensive one.\n\n**Stay with Manus if you need work to continue while your laptop sleeps** and have no other computer to leave on. Manus runs them in the cloud.",
+    "**Choose OpenClaw’s own download for recurring jobs.** The Agent-Native edition turns scheduling off. Hosted model costs vary sharply by model, from about 25¢ a week on a low-cost model to about $500 in one user’s first day on an expensive one.\n\n**Stay with Manus if you need work to continue while your laptop sleeps** and have no other computer to leave on. Manus runs them in the cloud.",
   feedback:
     "The feature table draws on both makers’ documentation and the public settings for the Agent-Native version of OpenClaw. The invoice and trip chats are OpenClaw’s examples. The Manus pictures come from its guides.",
   activity:
-    "**OpenClaw’s public code changed more than 7,000 times a month** from June through November 2026. The chart includes automated changes to the original project. The Development grade counts months with a dated release.",
+    "**OpenClaw’s public code changed more than 7,000 times a month** from June through November 2026.",
   method: [
     [
       "OpenClaw earned no points for schedules or chat apps because the version you install here turns both off.",
@@ -257,7 +255,7 @@ export const openclaw: AppGuide = {
         },
         {
           text: [
-            "One person uses OpenClaw to get the price of silver each morning.",
+            "One person uses OpenClaw to get the price of silver each morning. We didn’t run a scheduled job ourselves for a full week.",
           ],
         },
         {
@@ -403,7 +401,7 @@ export const openclaw: AppGuide = {
   questions: [
     [
       "Is OpenClaw safe?",
-      "**Use a separate computer or user account and expose only the files it needs.** “Read only” is documented to block file edits and commands in that chat, while scheduled jobs use separate permissions.",
+      "**Use a separate computer or user account and expose only the files it needs.** Read any third-party skill before enabling it. It can include scripts. “Read only” is documented to block file edits and commands in that chat, while scheduled jobs use separate permissions.",
       "OpenClaw security",
       "https://docs.openclaw.ai/gateway/security",
     ],
@@ -435,8 +433,8 @@ export const openclaw: AppGuide = {
   reports: [
     {
       name: "Manus",
-      love: "Exploring ideas and deep research. One user calls it “a superior agent for RESEARCH”.",
-      miss: "Unpredictable credit costs and uneven conclusions. One person says it “ends up being expensive”, and another found its research conclusions “strange to say the least at times”.",
+      love: "**Exploring ideas and researching a topic in depth.**",
+      miss: "**More predictable credit costs** and more dependable conclusions.",
       quotes: [
         {
           text: "It is a superior agent for RESEARCH. To use it for other purposes is wasting its strength.",
@@ -460,8 +458,8 @@ export const openclaw: AppGuide = {
     },
     {
       name: "OpenClaw",
-      love: "Small daily chores and a memory they own. One person runs to-do lists and vocabulary practice for “about 25¢ per week”, and another says they have been “pretty happy about it” after a month.\n\nAnother likes keeping its memory in version control where they can read and edit it.",
-      miss: "Reliability, tinkering and token burn. One person says “it seems to fall apart when you give it any real work”, and another calls balancing model cost and intelligence “exhausting”.\n\nOf a first day with an expensive model, another says “it costs me ~$500”.",
+      love: "**Daily planning and personal memory** that stays under the user’s control.",
+      miss: "**More reliable results** without constant adjustments or high model costs.",
       quotes: [
         {
           text: "now it uses about 25¢ per week",

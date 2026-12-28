@@ -13,7 +13,7 @@ export const superhumanAlternatives: AlternativesGuide = {
   ],
   lead: "**What are you paying for with Superhuman?** A keyboard-driven inbox, while Gmail or Microsoft 365 still holds your mail.",
   quickTake:
-    "**Superhuman** clears mail by keyboard for $30/mo, mailbox separate. **Thunderbird** is free offline, with Unified Folders. **Agent-Native Mail** beside Gmail adds browser split tabs and snooze.",
+    "**Superhuman** for keyboard shortcuts at $25/mo billed yearly or $30 month to month, plus any mailbox fees.\n**Thunderbird** is free offline, with Unified Folders.\n**Agent-Native Mail** beside Gmail adds browser split tabs and snooze.",
   overview:
     "Thunderbird is the free desktop inbox, for Gmail and Microsoft 365 alike. Agent-Native Mail is the lighter web option for Gmail and still in alpha.\n\nIf you rely on Superhuman’s read receipts or keyboard routine, check those first.",
   original: {
@@ -81,7 +81,7 @@ export const superhumanAlternatives: AlternativesGuide = {
   apps: {
     thunderbird: {
       intro:
-        "Thunderbird is a free desktop mail app from Mozilla that **works with Gmail and Microsoft 365 and keeps copies offline**. In the clip, Order is already in Quick Filter with 24 invented messages selected, and Tag 1 Important turns the selected rows red by hand. Remove All Tags then clears every tag on the selection - sorting help, not an automatic rule.",
+        "Thunderbird is a free desktop mail app from Mozilla that **works with Gmail and Microsoft 365 and keeps copies offline**.",
       slides: [
         {
           src: "/store-preview/guides/superhuman/mail-thunderbird.webp",

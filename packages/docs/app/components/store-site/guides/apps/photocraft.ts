@@ -1,10 +1,4 @@
-import {
-  clipSlide,
-  photocraftBrightness,
-  photocraftBrushStrokes,
-  photocraftCutouts,
-  photocraftRemovingObjects,
-} from "../clips";
+import { photocraftBrushStrokes, photocraftRemovingObjects } from "../clips";
 import { photocraftCompositorPerformance } from "../photocraft-compositor-performance";
 import { posterWindows } from "../photocraft-poster";
 import { photoshopReports } from "../review-quotes";
@@ -16,24 +10,22 @@ export const photocraft: AppGuide = {
   id: "photocraft",
   name: "PhotoCraft",
   path: "/apps/reviews/photocraft/",
-  quickTake:
-    "Try **PhotoCraft** for personal projects with familiar Photoshop shortcuts. Save often while the app is in alpha.",
   title: "PhotoCraft review 2027: Can it replace Photoshop?",
   description:
     "PhotoCraft brings Photoshop’s layout, shortcuts and PSD workflow to a free early-alpha editor, without Photoshop plug-ins, Generative Fill or clean one-click cutouts.",
   intro:
-    "**Can you hand a PSD back to a client** with the text, cutouts and effects ready for another revision?",
+    "PhotoCraft lets you edit layered Photoshop files for free with familiar tools and shortcuts. It’s still in alpha, so work on a copy.",
   verdict: {
     intro:
-      "A headline can stay editable in Photoshop yet shift out of place on its way back from **PhotoCraft**.",
+      "**PhotoCraft** is a good fit for personal photo edits. Keep Photoshop if you rely on its plug-ins or need a client’s PSD to look exactly right.",
     good: [
       "**A teammate can still edit simple text in Photoshop.** A headline can keep its font and spacing even if its position shifts.",
       "**PhotoCraft is free and open source, with no account required.** You can work offline on Mac, Windows and Linux.",
     ],
     bad: [
+      "**Brush size and hardness did nothing in the version you install here.** A quick curve still looked smooth. In the Mac app, a small hard brush left corners in tight loops.",
       "**Users report crashes while editing**, including when merging layers. Some also report slow menus and adjustments.",
       "**Cutouts and big removals take handwork.** A small star disappeared cleanly, but removing a bus left a rough patch to repair with the Clone Stamp.",
-      "**Fast strokes can look jagged in the Mac app.** A small hard brush left corners in tight loops. A quick curve in the web edition looked smooth. In the version you install here, the brush size and hardness controls didn’t change the stroke.",
     ],
   },
   edition: "Reviewed December 2026 · Early alpha",
@@ -47,7 +39,14 @@ export const photocraft: AppGuide = {
     height: 1250,
     alt: "The Bug Nebula in PhotoCraft with the red adjustment hidden",
   },
-  slides: [clipSlide(photocraftBrightness)],
+  slides: [
+    {
+      src: "/store-preview/guides/photocraft/photocraft-blend-clip.webp?v=74cbb22b28",
+      width: 1280,
+      height: 800,
+      alt: "A mountain photo open in PhotoCraft’s Layers panel.",
+    },
+  ],
   pairs: {
     windows: posterWindows,
     slides: [
@@ -68,8 +67,11 @@ export const photocraft: AppGuide = {
     ],
   },
   compatibility: {
-    heading: "Will your old PSDs look the same?",
-    body: "**Text, Levels and Curves looked right in our small Mac samples.** Masks, patterns, Hue/Saturation and clipping with blend modes showed differences.\n\nThe color comparison excludes 32-bit files and artboards.\n\n**A large PSD can exceed the web app’s memory limit.** PhotoCraft opened our 604 MB file but refused a 708 MB file. It estimated that the pixels alone needed 2.84 GB of memory, above its 2.15 GB limit.",
+    heading: "Will my PSD look the same in PhotoCraft?",
+    body: "**Check textures, shadows and highlights before you make changes.** Some looked flatter in PhotoCraft, even though they looked right again when we reopened the saved file in Photoshop.\n\n**If you’re sending the file back, check the text too.** A headline can stay editable but move out of place.",
+    warning: "Very large PSDs may not open in the web app.",
+    sampleDetails:
+      "**Text, Levels and Curves looked right in our small Mac samples.** Masks, patterns, Hue/Saturation and clipping with blend modes showed differences.\n\n**A large PSD can exceed the web app’s memory limit.** PhotoCraft opened our 604 MB file but refused a 708 MB file. It estimated that the pixels alone needed 2.84 GB of memory, above its 2.15 GB limit.",
     evidence: {
       label: "See all 26 results",
       href: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/psd-import/mac-apps/README.md",
@@ -79,7 +81,7 @@ export const photocraft: AppGuide = {
   headline: "How much Photoshop muscle memory carries over?",
   body: "**The brush and move shortcuts are the same as Photoshop’s, and each layer sits beside its mask.** You can start editing without relearning the basics.",
   result:
-    "You can close a project, come back to it and keep painting on the same mask.",
+    "In the version you install here, the mask and the Curves adjustment layer stayed editable after we saved and reopened the PSD.",
   snag: "**Reopen the project if a disabled mask still looks active.** That cleared the problem for us on the Mac, and the export was correct.",
   proof: "painting-on-a-saved-photocraft-mask",
   comparison: "Features",
@@ -105,7 +107,7 @@ export const photocraft: AppGuide = {
       },
     ],
     [
-      "Get installs the web edition packaged by Agent-Native. We opened the Photoshop templates in the web edition, and the small sample files and posters in PhotoCraft’s Mac app. We developed one RAW photo in the web edition and ten with the Mac app’s command-line tool. For the color check, we switched off one Hue/Saturation layer in a layered Hubble photo in both Mac apps and compared the two pictures. The feature table links to our tests and to the makers’ documentation.",
+      "Get installs the web edition packaged by Agent-Native. We opened the Photoshop templates in the web edition, and the small sample files and posters in PhotoCraft’s Mac app. We developed one RAW photo in the web edition and ten with the Mac app’s command-line tool. We opened huesaturation_rgb.psd in PhotoCraft 0.24.6 installed through Get in Agent-Native Desktop 0.2.2425 and exported it without changing layer visibility. We compared the same area with the composite Photoshop saved in the PSD. The feature table links to our tests and to the makers’ documentation.",
     ],
     [
       "We compared brush strokes with Photoshop using PhotoCraft’s Mac app. We also drew a quick curve in the web edition, where the size and hardness controls didn’t change the stroke. We used the Mac app for cutouts, object removal and Smart Object swaps. We kept the default settings for cutouts, object removal and swaps. ",
@@ -115,7 +117,7 @@ export const photocraft: AppGuide = {
       },
     ],
     [
-      "Cutouts, object removal, Smart Object swaps, brush strokes and Generative Fill don’t count toward the features grade. If you rely on them, weigh them yourself.",
+      "The features grade counts whether cutouts, object removal, Generative Fill and brushes work fully or only partly. Smart Object swaps don’t count. If you rely on them, weigh them yourself.",
     ],
     [
       "The crash and slowdown reports are on GitHub: ",
@@ -135,13 +137,6 @@ export const photocraft: AppGuide = {
       },
       ". We haven’t reproduced them ourselves.",
     ],
-    [
-      "We count months with a dated release over the past 12 full months, starting with the first full month the app was available. PhotoCraft has had only one so far, November 2026. An app with fewer than six also needs two public updates after its first release, at least two weeks apart. ",
-      {
-        text: "PhotoCraft releases",
-        href: "https://github.com/storytold/photocraft/releases",
-      },
-    ],
     ["PhotoCraft’s Compatibility grade covers 19 published templates."],
     [
       "In PhotoCraft for Mac, one click left much of the background around the owl. Drawing a box helped, but we still had to clean up the edges.",
@@ -150,11 +145,7 @@ export const photocraft: AppGuide = {
       "Photoshop picture: The title is an image in this file, so changing the wording means replacing the lettering.",
     ],
   ],
-  credits: [
-    { text: "The hue and brightness clips show the version available here." },
-  ],
-  activity:
-    "The activity chart includes automated code changes. **It doesn’t tell you how many new features shipped.**",
+  activity: "**It doesn’t tell you how many new features shipped.**",
   original: "photoshop",
   reports: [photoshopReports],
   stories: [
@@ -214,7 +205,6 @@ export const photocraft: AppGuide = {
           ],
         },
       ],
-      clip: photocraftCutouts,
       credit: [...creditParts([works.owl])],
     },
     {
@@ -311,36 +301,33 @@ export const photocraft: AppGuide = {
   studies: {
     "color-adjustments": {
       heading: "Will a color adjustment look the same in Photoshop?",
-      body: "**Adjustment layers can change color on import.** In the Mac apps, one Hue/Saturation adjustment looked nearly identical, but another file showed a visible color difference.",
+      body: "**Look just right of center.** In this PSD with a Hue/Saturation adjustment, a bright green area in Photoshop looks almost gray in PhotoCraft’s export.",
       images: [
         {
-          label: "Original",
-          src: "/store-preview/guides/photocraft/photocraft-color-on.webp",
-          alt: "The Bug Nebula with gold clouds in PhotoCraft, before switching off the Hue/Saturation layer",
-          width: 2000,
-          height: 1250,
-        },
-        {
           label: "Photoshop",
-          src: "/store-preview/guides/photocraft/photoshop-color-off.webp",
-          alt: "The Bug Nebula in turquoise in Photoshop, with one Hue/Saturation layer switched off",
-          width: 2000,
-          height: 1250,
+          detail: "(matches the original)",
+          src: "/store-preview/guides/photocraft/hue-band-photoshop.png",
+          alt: "Bright green band in the image Photoshop saved in the PSD",
+          width: 360,
+          height: 336,
         },
         {
           label: "PhotoCraft",
-          src: "/store-preview/guides/photocraft/photocraft-color-off.webp",
-          alt: "The same turquoise nebula in PhotoCraft, with the same layer switched off",
-          width: 2000,
-          height: 1250,
+          src: "/store-preview/guides/photocraft/hue-band-photocraft.png",
+          alt: "Most of the band is gray in the PhotoCraft export, with a narrow green strip on the right",
+          width: 360,
+          height: 336,
         },
       ],
       credit: [
-        ...creditParts([works.bugNebulaFiles]),
-        " · ",
         {
-          text: "See both color tests",
-          href: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/visual/template-edits.md#color-adjustments",
+          text: "psd-tools © 2019 Kota Yamaguchi",
+          href: "https://github.com/psd-tools/psd-tools/blob/b42318a729167e87fb24e5d0007fb2954bd0fe76/tests/psd_files/adjustments/huesaturation_rgb.psd",
+        },
+        ", ",
+        {
+          text: "MIT",
+          href: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/psd-import/fixture-license.txt",
         },
       ],
       clip: {
@@ -349,6 +336,8 @@ export const photocraft: AppGuide = {
           "/store-preview/guides/photocraft/photocraft-hue-clip.webp?v=cbf3c61189",
         width: 1280,
         height: 800,
+        caption:
+          "Changing the hue in PhotoCraft turns the orange flowers purple.",
         alt: "Snapdragon flowers and leaves in a photo editor; rotating hue by -90 turns orange and yellow flowers violet and pink and browns the green leaves, then returns to the original colors.",
       },
     },

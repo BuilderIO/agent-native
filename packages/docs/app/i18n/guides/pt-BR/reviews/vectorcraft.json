@@ -101,8 +101,8 @@
       "t": "Colaboradores do VectorCraft"
     },
     "rev:vectorcraft:perf": {
-      "h": "79c1b093e979",
-      "t": "**O Illustrator e o VectorCraft abriram um mapa detalhado em ritmo semelhante**, com o SVG-Edit atrás por cerca de um segundo. Em um logo simples, você pode notar menos diferença.\n\n**Salvar como SVG pareceu rápido nos três**, com o VectorCraft um pouco à frente."
+      "h": "c9d476e9fc41",
+      "t": "**O Illustrator e o VectorCraft abriram um mapa detalhado em ritmo parecido**, com o SVG-Edit um pouco atrás. Em um logotipo simples, você pode notar menos diferença.\n\n**Salvar como SVG pareceu rápido nos três**, com o VectorCraft um pouco à frente."
     },
     "rev:vectorcraft:method[0][0]": {
       "h": "7f3993414f0b",
@@ -349,8 +349,8 @@
       "t": "Compare todas as alternativas gratuitas ao Illustrator"
     },
     "orig:illustrator:perf.summary": {
-      "h": "5451df834ad6",
-      "t": "O Illustrator e o VectorCraft abriram nosso mapa detalhado em cerca de 3.5 segundos, aproximadamente um segundo antes do SVG-Edit. Em um logotipo simples, talvez você perceba menos diferença.\n\n**Salvar um SVG foi rápido nos três aplicativos.** O VectorCraft terminou primeiro, e até o mais lento levou menos de 2.5 segundos."
+      "h": "c9d476e9fc41",
+      "t": "**O Illustrator e o VectorCraft abriram um mapa detalhado em ritmo parecido**, com o SVG-Edit um pouco atrás. Em um logotipo simples, você pode notar menos diferença.\n\n**Salvar como SVG pareceu rápido nos três**, com o VectorCraft um pouco à frente."
     },
     "orig:illustrator:perf.scope": {
       "h": "e54cb4173b8e",
@@ -473,8 +473,8 @@
       "t": "Summit.svg no VectorCraft, com camadas de cumes de montanhas e um sol alinhado ao ponto médio do alvo, mantendo os caminhos vetoriais individuais no painel Layers."
     },
     "rev:vectorcraft:story:print-and-type.clip.alt": {
-      "h": "14dc8d77b324",
-      "t": "VectorCraft 0.25.3 mostrando um pôster CMYK multicolorido com Separations Preview aberto, onde desligar as placas Magenta, Yellow e Black deixa apenas Cyan ativa e renderiza a densidade monocromática da placa na tela, e religar as quatro placas restaura a cor completa"
+      "h": "8e8b48b3b5d8",
+      "t": "O VectorCraft mostra a chapa preta sozinha e depois restaura todas as quatro cores."
     },
     "rev:vectorcraft:story:print-and-type.b[3].img[0].alt": {
       "h": "60aa4ecd2aac",
@@ -483,10 +483,6 @@
     "rev:vectorcraft:story:print-and-type.b[3].img[0].detail": {
       "h": "a40174995a7d",
       "t": "Detalhe da placa Cyan"
-    },
-    "rev:vectorcraft:quickTake": {
-      "h": "31dd84c21b12",
-      "t": "Experimente o **VectorCraft** para criar desenhos SVG do zero. Guarde o arquivo do Illustrator se o cliente precisar editar os efeitos."
     }
   }
 }

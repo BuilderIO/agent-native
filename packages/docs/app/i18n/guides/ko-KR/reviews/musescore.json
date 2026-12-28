@@ -85,8 +85,8 @@
       "t": "MuseScore Studio에서 열린 베토벤의 현악 4중주를 위한 Grosse Fuge 1페이지"
     },
     "rev:musescore:perf": {
-      "h": "8db54711d5e0",
-      "t": "Mac에서 MuseScore Studio가 긴 악보를 가장 빨리 열었습니다. Sibelius First가 조를 조금 더 빨리 바꿨지만 둘 다 1초 이내에 끝났습니다. LilyPond와 Frescobaldi는 몇 초가 걸렸습니다."
+      "h": "6f746a7cc5de",
+      "t": "Mac에서 MuseScore Studio가 악보를 가장 빨리 열었습니다. Sibelius First가 조를 조금 더 빨리 바꿨지만 둘 다 1초 이내에 끝났습니다. LilyPond와 Frescobaldi는 몇 초가 걸렸습니다."
     },
     "rev:musescore:method[0][0]": {
       "h": "5c3c0ca46012",
@@ -273,12 +273,12 @@
       "t": "Muse Sounds 설치 방법"
     },
     "rev:musescore:rep:fb[0].love": {
-      "h": "f037aed5b27d",
-      "t": "**한 음악가는 Finale를 수년간 사용한 뒤 Sibelius가 더 쉽다고 느꼈습니다.**"
+      "h": "f34b53e4985a",
+      "t": "**Finale에서의 더 수월한 전환.**"
     },
     "rev:musescore:rep:fb[0].miss": {
-      "h": "e0fcea4e6131",
-      "t": "**악보를 옮기는 일은 어려울 수 있습니다.** 한 음악가는 Sibelius와 MuseScore 사이에서 MusicXML 파일을 양방향으로 주고받는 데 문제가 있었다고 전했습니다."
+      "h": "79010bf73f28",
+      "t": "MuseScore와의 **더 안정적인 MusicXML 교환**."
     },
     "rev:musescore:rep:fb[0].q[0].text": {
       "h": "ea5fb2afb8f1",
@@ -289,12 +289,12 @@
       "t": "Hacker News, 2022년 2월 26일"
     },
     "rev:musescore:rep:fb[1].love": {
-      "h": "23dfe22cfbf0",
-      "t": "**유료 프로그램 대신 사용하기에 충분할 수 있습니다.** 한 사용자는 상용 프로그램을 써 본 뒤 MuseScore로 돌아왔습니다."
+      "h": "361677855b48",
+      "t": "상용 악보 소프트웨어를 대체하는 **무료 대안**."
     },
     "rev:musescore:rep:fb[1].miss": {
-      "h": "e75917739d85",
-      "t": "**박자를 세다 보면 스케치가 끊길 수 있습니다.** 한 음악가는 마디마다 음표 길이를 정확히 맞추면서 자유롭게 시도하기가 어렵다고 느꼈습니다."
+      "h": "69957c000c5e",
+      "t": "각 마디를 정확히 채우지 않고도 **멜로디를 자유롭게 스케치하기**."
     },
     "rev:musescore:rep:fb[1].q[0].text": {
       "h": "82bf0b0f0525",
@@ -381,8 +381,8 @@
       "t": "유료 Ultimate 에디션입니다. Sibelius는 Avid의 상표이며, Avid는 이 가이드와 관련이 없습니다."
     },
     "orig:sibelius:perf.summary": {
-      "h": "abb26c6a64aa",
-      "t": "**MuseScore Studio가 긴 악보를 가장 빨리 열었습니다. Sibelius First가 조를 바꾸는 속도가 가장 빨랐습니다.** Mac에서 둘 다 1초 이내에 이조했고 MIDI를 거의 즉시 내보냈습니다. LilyPond와 Frescobaldi는 악보를 열고 이조하는 데 몇 초가 걸렸습니다."
+      "h": "4c68c39033a3",
+      "t": "**MuseScore Studio는 악보를 가장 빨리 열었고, Sibelius First는 조성을 바꾸는 속도가 가장 빨랐습니다.** Mac에서 두 앱 모두 거의 즉시 이조하고 MIDI를 내보냈지만, LilyPond와 Frescobaldi는 악보를 열고 이조하는 데 훨씬 오래 걸렸습니다.\n\n훨씬 긴 악보에서는 Sibelius가 이조 속도가 훨씬 빨랐고, MuseScore는 여는 속도와 붙여넣기가 훨씬 빨랐습니다."
     },
     "orig:sibelius:perf.scope": {
       "h": "b2708a5328cf",
@@ -451,10 +451,6 @@
     "rev:musescore:story:notation-and-parts.clip.alt": {
       "h": "068622363608",
       "t": "가상의 현악 4성 악보를 표시하는 MuseScore Studio에서 File과 Export를 열면 Main score와 파트 체크박스가 있는 Export 대화상자가 표시되고, Cancel을 누르면 정지 상태의 악보로 돌아갑니다"
-    },
-    "rev:musescore:quickTake": {
-      "h": "e57d8c2e23bf",
-      "t": "**MuseScore Studio**에서 전체 관현악 악보를 무료로 쓰세요. 쉼표 위치에 페이지 넘김을 직접 배치할 시간을 두세요."
     }
   }
 }

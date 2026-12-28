@@ -1,14 +1,15 @@
 import type { Trial } from "../store-fieldwork";
 
 const summary =
-  "**Material Maker responds faster than MaterialCraft’s web version** when you change one value at a time. Adjusting levels updates almost instantly there, while MaterialCraft can pause for nearly nine seconds.\n\nMaterial Maker also opens projects and exports finished textures faster. Substance 3D Designer isn’t included here, and results can differ on other graphs.";
+  "**Material Maker responds far faster than MaterialCraft’s web version** when you change one value at a time, especially when adjusting levels.\n\nMaterial Maker also opens projects and exports finished textures faster. Substance 3D Designer isn’t included here, and results can differ on other graphs.";
 const method =
   "We timed Material Maker 1.8 (native Linux build using Vulkan on the NVIDIA L4) and MaterialCraft web 0.5.0 (in Chrome for Testing 159.0.8154.112 with hardware OpenGL via --use-angle=gl on the same NVIDIA L4) on December 26, 2026, on the same Ubuntu 24.04 Linux machine (16 virtual CPUs, 64 GB of memory, NVIDIA L4 GPU). Both apps ran the same self-made graph built from two 4096x4096 8-bit PNG bitmaps through Levels/Tones and a Multiply blend to produce BaseColour, Height and Roughness maps. MaterialCraft computes internally at 16 bits per channel on one CPU thread in WebAssembly and exports 8-bit Raw PNGs inside one uncompressed ZIP file; Material Maker renders node graphs on the GPU in 16-bit floating point per channel (rgba16f) by default and exports three separate 8-bit PNG files. Each app ran all three jobs five times in alternating order, one app open at a time in a fresh process, and the middle time counts. Each app gets a tenth of a second per job without a deduction, and a job counts only if at least one app needed a second or more. Opening runs from confirming the project file until the 512-pixel preview finishes drawing and stops changing for two seconds. Changing one Levels bound sets the color input’s Red output maximum from 0.90 to 0.00 at 2048-pixel preview until the preview settles on the recolored result for two seconds. Exporting runs from clicking Export/Open until the output files stop changing for two seconds, in a fresh session with no prior export.";
 const limits =
-  "We tested on Linux with an NVIDIA L4 graphics card, not on macOS or Windows. This separate Linux test compares Material Maker with MaterialCraft. This test covers one bitmap-based Levels and Multiply graph; procedural noises, FX-Maps and larger multi-graph projects may give different results.";
+  "We tested on Linux with an NVIDIA L4 graphics card, not on macOS or Windows. This Linux test compares Material Maker with the MaterialCraft web edition that Get installs. On a Mac we also compared the two editions of MaterialCraft 0.5.0 over three alternating rounds with the same project. Opening took 7.7 seconds on the web and 4.0 in the Mac app, editing 6.2 and 1.5, and exporting 17.6 and 2.2. This test covers one bitmap-based Levels and Multiply graph; procedural noises, FX-Maps and larger multi-graph projects may give different results.";
 
 export const linuxMaterialTrial: Trial = {
-  unranked: true,
+  graded: true,
+  apart: true,
   platform: "linux",
   fullGroup: true,
   summary,
@@ -62,7 +63,7 @@ export const linuxMaterialTrial: Trial = {
 };
 
 const macSummary =
-  "**Material Maker opened the graph and showed a change soonest on a Mac.** Designer saved the three maps in under a second, while MaterialCraft took about two and Material Maker about eleven.\n\nThe speed grade is for MaterialCraft’s Mac app. Get opens the web version. Both are 0.5.0, but only the Mac app ran in this comparison.";
+  "**Material Maker opened the graph and showed a change soonest on a Mac.** Designer saved the three maps soonest, ahead of MaterialCraft, with Material Maker far behind.\n\nThe D beside Designer is for the MaterialCraft Mac app. Get installs the slower web edition, which also earned a D against Material Maker.";
 
 export const substance3dDesignerPerformance = {
   summary: macSummary,
@@ -77,6 +78,8 @@ export const substance3dDesignerTrial: Trial = {
   graded: true,
   fullGroup: true,
   platform: "mac",
+  timedAs: { MaterialCraft: "MaterialCraft Mac app" },
+  noSeparateNote: true,
   summary: substance3dDesignerPerformance.summary,
   scope: substance3dDesignerPerformance.scope,
   method:
@@ -108,7 +111,7 @@ export const substance3dDesignerTrial: Trial = {
       ],
     },
     {
-      app: "MaterialCraft",
+      app: "MaterialCraft Mac app",
       tasks: [
         {
           task: "Open a material graph",

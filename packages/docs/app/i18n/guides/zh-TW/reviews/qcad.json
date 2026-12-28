@@ -41,8 +41,8 @@
       "t": "**QCAD Community 最適合獨立完整的圖面。** 你可以修剪邊緣、為圓環加上剖面線，並繞著中心旋轉副本。\n\n連結其他圖面、儲存具名標註樣式，或在圖紙上增加視埠，都需要 Professional。\n\n缺失的許多列都是 AutoCAD 用於 3D 工作、連結表格和多圖紙專案的工具。"
     },
     "rev:qcad:takeaway": {
-      "h": "6ae9b304e50f",
-      "t": "**獨立完整的 DXF 圖面和單張圖紙 PDF，請使用 QCAD Community。** 你可以輸入座標、重複細節，並自行設定比例。\n\nProfessional 試用結束後，DWG 支援和到其他圖面的連結就會消失。\n\n它的「Features」評級反映與 AutoCAD 的比較，包括 3D 建模和圖紙組。簡單的 2D 圖面可以沒有那些功能。\n\n**如果工作必須以 DWG 傳回，請保留 AutoCAD。** 我們儲存的 DXF 遺失了符號與其數值之間的連結，圖紙也遺失了平面圖影像。"
+      "h": "81e4598678be",
+      "t": "**獨立完整的 DXF 圖面和單張圖紙 PDF，請使用 QCAD Community。** 你可以輸入座標、重複細節，並自行設定比例。\n\nProfessional 試用結束後，DWG 支援和到其他圖面的連結就會消失。如果偶爾需要 DWG，QCAD Professional 一次性費用為 $48。\n\n它的「Features」評級反映與 AutoCAD 的比較，包括 3D 建模和圖紙組。簡單的 2D 圖面可以沒有那些功能。\n\n**如果工作必須以 DWG 傳回，請保留 AutoCAD。** 我們儲存的 DXF 遺失了符號與其數值之間的連結，圖紙也遺失了平面圖影像。"
     },
     "rev:qcad:feedback": {
       "h": "0a4451d54522",
@@ -93,8 +93,8 @@
       "t": "QCAD Community 中開啟的 Garden House 平面圖，圖層清單中選定玻璃圖層"
     },
     "rev:qcad:perf": {
-      "h": "6cc5cd87fc01",
-      "t": "**LibreCAD 移動大型圖面最快，而 CADCraft 開啟圖面和產生 PDF 較快。** 移動圖面，AutoCAD 花了約十秒，QCAD Community 約七秒半。QCAD 開啟圖面和產生 PDF 也最慢。"
+      "h": "a1a14ee23898",
+      "t": "**LibreCAD 移動大型圖面最快，而 CADCraft 開啟圖面與產生 PDF 較快。** QCAD Community 開啟圖面和產生 PDF 花費最長。"
     },
     "rev:qcad:method[0][0]": {
       "h": "4ad508650dcd",
@@ -149,8 +149,8 @@
       "t": "AutoCAD 是自身格式的基準，因此相容性顯示為「原生格式」。整體評分不計入這一項。"
     },
     "rev:qcad:method[13][0]": {
-      "h": "5125f6350de4",
-      "t": "功能評分將 QCAD Community 與 AutoCAD 的專業工具比較，並讓每個項目占相同比重。有五項功能需要 QCAD Professional，在 Community 中不得分：DWG 檔案、沿路徑複製、尺寸樣式、圖紙視埠和連結圖面。"
+      "h": "f1a33adebf9a",
+      "t": "功能評分讓每個項目占相同比重。QCAD Community 在 DWG 檔案、沿路徑複製、圖紙視埠和連結圖面這四項不得分。它在全圖面尺寸設定方面獲得半分。"
     },
     "rev:qcad:compat.heading": {
       "h": "badbf9f61a15",
@@ -345,12 +345,12 @@
       "t": "QCAD 專案網站"
     },
     "rev:qcad:rep:fb[0].love": {
-      "h": "3813888f4ad1",
-      "t": "一位 AutoCAD 使用者特別喜歡**用鍵盤繪圖**。"
+      "h": "8916baefecee",
+      "t": "**透過鍵盤進行繪圖。**"
     },
     "rev:qcad:rep:fb[0].miss": {
-      "h": "31cdc1e6854b",
-      "t": "另一位使用者覺得看了兩天教學後仍難以掌握。"
+      "h": "8de5aafedb3f",
+      "t": "對正在學習工具的新手來說**更容易上手**。"
     },
     "rev:qcad:rep:fb[0].q[0].text": {
       "h": "1335e5a7dfb7",
@@ -369,12 +369,12 @@
       "t": "Hacker News，2025"
     },
     "rev:qcad:rep:fb[1].love": {
-      "h": "772b1e89842b",
-      "t": "一位 QCAD 使用者喜歡**只要輸入文字就能完成許多操作**。另一位則覺得它容易上手。兩人都沒有說明使用的版本。"
+      "h": "8765b09ee286",
+      "t": "**直覺的鍵盤繪圖操作。**相關回報未指明具體版本。"
     },
     "rev:qcad:rep:fb[1].miss": {
-      "h": "9bfedababb00",
-      "t": "同一位喜歡價格的使用者也覺得缺少 **3D 建模**。一位從其他 CAD 軟體轉來的建築師覺得 **操作流程不熟悉**。"
+      "h": "936b349184a1",
+      "t": "**3D 建模**，以及讓轉換 CAD 工具的使用者感到更熟悉的工作流程。"
     },
     "rev:qcad:rep:fb[1].q[0].text": {
       "h": "eb76f137959c",
@@ -453,8 +453,8 @@
       "t": "隱藏圖層可簡化檢視畫面，鎖定圖層則可避免意外變更。QCAD 也列出只顯示目前圖層的選項。"
     },
     "rev:qcad:note:dimension-styles": {
-      "h": "a237614173bf",
-      "t": "QCAD 將命名尺寸樣式列為 Professional 功能。"
+      "h": "e9f94d2cc483",
+      "t": "變更文字高度會更新我們的尺寸標註。儲存命名樣式需要 QCAD Professional。"
     },
     "rev:qcad:note:geometric-constraints": {
       "h": "df6092960e9d",
@@ -493,8 +493,8 @@
       "t": "AutoCAD for Mac 中的辦公室平面圖，有多排辦公桌、選取中的綠色椅子，以及重複圖形的工具面板"
     },
     "orig:autocad:perf.summary": {
-      "h": "6cc5cd87fc01",
-      "t": "**LibreCAD 移動大型圖面最快，而 CADCraft 開啟圖面和產生 PDF 較快。** 移動圖面，AutoCAD 花了約十秒，QCAD Community 約七秒半。QCAD 開啟圖面和產生 PDF 也最慢。"
+      "h": "a1a14ee23898",
+      "t": "**LibreCAD 移動大型圖面最快，而 CADCraft 開啟圖面與產生 PDF 較快。** QCAD Community 開啟圖面和產生 PDF 花費最長。"
     },
     "orig:autocad:perf.scope": {
       "h": "b7be81ae8909",
@@ -555,10 +555,6 @@
     "rev:qcad:method[15][0]": {
       "h": "87882379c172",
       "t": "引用中提到 QCAD 的使用者沒有說明自己使用哪個版本。最後更新於 2026 年 12 月。"
-    },
-    "rev:qcad:quickTake": {
-      "h": "28bd5e6627ee",
-      "t": "需要按精確比例列印在單張紙上的圖紙，請選擇 **QCAD Community**。"
     }
   }
 }

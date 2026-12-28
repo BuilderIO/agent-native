@@ -53,7 +53,7 @@ it("uses each Excel file result on the guide and the reviews", () => {
   // oracle-change: Linked tests are now scaled job by job and need the same jobs and close shared times.
   // oracle-change: Univer Sheets was rerun within 15% of GridCraft, so it’s on Google Sheets’ scale.
   expect(scores(["univer"])[0]?.values[2]).toBeCloseTo(4.747, 2);
-  // oracle-change: GenOffice Sheets now shares one test with Excel and Calc.
+  // oracle-change: GenOffice Sheets now shares one test with Excel, Calc and GridCraft.
   expect(scores(["genoffice"])[0]?.values[2]).toBeCloseTo(40.683, 3);
   const sheets = rowsFor("google-sheets");
   const gridcraft = sheets.find((row) => row.id === "gridcraft");
@@ -120,17 +120,17 @@ it("uses each Excel file result on the guide and the reviews", () => {
   );
 });
 
-it("keeps the Excel round trip separate from opening files on the Google Sheets guide", () => {
-  // oracle-change: GridCraft opened eight of ten workbooks correctly. Its Excel round trip used twenty.
+it("grades GridCraft’s files from the Excel round trip on the Google Sheets guide", () => {
+  // oracle-change: GridCraft now has one file grade on both pages, from the twenty-workbook Excel test.
   const row = rowsFor("google-sheets").find((item) => item.id === "gridcraft");
   assert(row);
   const { compatibility, values } = guideScore(row);
   expect(compatibility).toMatchObject({
-    passed: 8,
-    total: 10,
-    detail: expect.stringContaining("opening only"),
+    passed: 6,
+    total: 20,
+    detail: expect.stringContaining("Excel workbooks"),
   });
-  expect(values[1]).toBe(80);
+  expect(values[1]).toBe(30);
 });
 
 const siteUrl = "https://www.agent-native.com";
@@ -149,11 +149,10 @@ async function guideHtml(slug: string) {
   return render(<StoreAlternatives page={page} />);
 }
 
-it("says beside GridCraft’s speed grade which edition we timed", async () => {
-  // oracle-change: The web edition Get installs has its own test against Google Sheets now.
-  // oracle-change: The newer Excel test leaves GridCraft out, so its note names the earlier test.
+it("identifies GridCraft’s timed edition in the grade and performance details", async () => {
+  // oracle-change: The Excel test now times GridCraft’s web edition.
   const note =
-    "This grade is for GridCraft’s Mac app, from our December 22 test with Excel and LibreOffice Calc.";
+    "This grade covers opening, pasting and saving in GridCraft’s web edition. It leaves out recalculating, filtering, sorting and PivotTables.";
   const review = reviewFor("gridcraft");
   assert.isDefined(review);
   const guide = await guideHtml("excel");
@@ -164,8 +163,18 @@ it("says beside GridCraft’s speed grade which edition we timed", async () => {
     // oracle-change: In the details right under the table, which holds only grades.
     const under = html.split("About these grades")[1]?.split("</details>")[0];
     expect(under).toContain(note);
+    // oracle-change: Performance explains the edition in How we timed it.
+    const speed = html
+      .split('id="performance"')
+      .at(1)
+      ?.split("</section>")
+      .at(0);
+    const method = speed
+      ?.split("How we timed it")
+      .at(1)
+      ?.split("</details>")[0];
+    expect(method).toContain(note);
   }
-  // oracle-change: The Excel page's timing section now shows the newer test, which leaves GridCraft out.
   const own = guide.split('id="option-gridcraft"')[1]?.split("</section>")[0];
   expect(own).toContain(note);
   const pages = [
@@ -175,8 +184,7 @@ it("says beside GridCraft’s speed grade which edition we timed", async () => {
   for (const path of ["/apps/alternatives/excel/", review.path]) {
     const page = pages.find((item) => item.path === path)?.markdown;
     expect(page).toContain(note);
-    // oracle-change: The timing section shows the newer test, so the note appears once.
-    expect(page?.split(note)).toHaveLength(2);
+    expect(page?.split(note)).toHaveLength(3);
   }
   // oracle-change: Google Sheets now shows GridCraft’s Excel speed grade and its edition note.
   expect(await guideHtml("google-sheets")).toContain(note);

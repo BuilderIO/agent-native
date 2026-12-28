@@ -1,8 +1,8 @@
 {
   "units": {
     "rev:openslide:title": {
-      "h": "50a9bd47b89c",
-      "t": "Open Slide 评测：2027 年它能取代 PowerPoint 吗？"
+      "h": "e5c2d2a2dc26",
+      "t": "Open Slide 2027 评测：面向开发者的 AI 幻灯片工具"
     },
     "rev:openslide:edition": {
       "h": "72f2560678de",
@@ -29,8 +29,8 @@
       "t": "终端版在浏览器中运行，演示文稿保存在您电脑上的一个文件夹中。"
     },
     "rev:openslide:snag": {
-      "h": "3785466cffa0",
-      "t": "如果要使用带智能体面板的版本，请安装 Node.js，并在工作时保持终端窗口开启。"
+      "h": "872d7d0e72e8",
+      "t": "点击 Get 安装的 Open Slide 不包含智能体面板。如果要使用该功能，请安装 Node.js，并在工作时保持终端窗口开启。"
     },
     "rev:openslide:comparison": {
       "h": "c3cfb8ca5ffb",
@@ -45,16 +45,16 @@
       "t": "**选择 Agent-Native 版本**，从一份示例演示文稿开始，自己动手修改。**选择终端版本**，让 Claude Code 或 Codex 先帮你写一份初稿。\n\n如果你的工作大多从 PPTX 文件开始，那就保留 PowerPoint。如果客户需要更新图表中的数字，请在 PowerPoint 中构建。我们导出的图表是一张图片。"
     },
     "rev:openslide:feedback": {
-      "h": "dc19383ff66c",
-      "t": "OpenSlide 的评级涵盖功能、兼容性和开发。功能评级对有局限或需要 mod 的任务给予部分分数。用于跳过幻灯片和打印讲义的 mod 在 Agent-Native 版本中可用。我们在 OpenSlide 2.6.0 的源代码中没有找到 PowerPoint 导入器。我们在 Agent-Native 版本中尝试导入了一个 PowerPoint 文件。我们还把一条评论固定到 Agent-Native 版本本地构建中的自有示例幻灯片上。关于该版本的其余细节来自其源代码。我们根据制作者的文档和 OpenSlide 的代码检查了其他功能。Claude Code 遵循了 OpenSlide 2.6.0 随 CLI 2.0.1 安装的幻灯片编写指南。我们单独检查了导出的 PowerPoint 文件, 与三张幻灯片的测试分开进行。我们没有使用内置的智能体面板。对于开发评级, 我们统计最近 12 个完整月份中有发布记录的月份数, 对于较新的应用, 从上线后的第一个完整月份开始算起。引文来自 OpenSlide 的公开问题列表, 那是出了问题时人们去的地方, 不影响评级。"
+      "h": "aa33648413ab",
+      "t": "Open Slide 的评级涵盖功能、兼容性、性能、开发和用户反馈。功能评级对有局限或需要 mod 的任务给予部分分数。用于跳过幻灯片和打印讲义的 mod 在 Agent-Native 版本中可用。我们在 Open Slide 2.6.0 的源代码中没有找到 PowerPoint 导入器。我们在 Agent-Native 版本中尝试导入了一个 PowerPoint 文件。我们还把一条评论固定到 Agent-Native 版本本地构建中的自有示例幻灯片上。关于该版本的其余细节来自其源代码。我们根据制作者的文档和 Open Slide 的代码检查了其他功能。Claude Code 遵循了 Open Slide 2.6.0 随 CLI 2.0.1 安装的幻灯片编写指南。我们单独检查了导出的 PowerPoint 文件，与三张幻灯片的测试分开进行。我们没有使用内置的智能体面板。引文来自 Open Slide 的公开问题列表，那是出了问题时人们去的地方，不影响评级。"
     },
     "rev:openslide:desc": {
       "h": "6b440dc88cfa",
       "t": "Open Slide 可以手动在 Agent-Native 中制作新的宽屏演示文稿，也可以在终端中通过 Claude Code 和 Codex 制作，无需导入现有 PowerPoint (.pptx) 文件。"
     },
     "rev:openslide:v.intro": {
-      "h": "6efc2ba4fa98",
-      "t": "在 **Open Slide** 中制作的幻灯片可能已可展示，却难以在 PowerPoint 中更新，尤其是图表。"
+      "h": "c76623f801e5",
+      "t": "**Open Slide** 让你能手动或通过编程智能体构建新的演示文稿。它无法打开现有的 PowerPoint 文稿。"
     },
     "rev:openslide:v.good[0]": {
       "h": "776978049b7c",
@@ -281,20 +281,20 @@
       "t": "Agent-Native 版本如何运作"
     },
     "rev:openslide:qa[5][0]": {
-      "h": "10661b8e3939",
-      "t": "可以把 Open Slide 演示文稿分享为网页吗？"
+      "h": "d1c3bc2ff1e8",
+      "t": "还有哪些工具能用代码制作幻灯片？"
     },
     "rev:openslide:qa[5][1]": {
-      "h": "5875fe00612f",
-      "t": "**可以。**它会生成一个小型网站，您可以放到任何普通的网页托管服务上，也可以导出 PDF。导出 PDF 请使用 Chrome，因为 Safari 无法生成。"
+      "h": "dd7f236d5c43",
+      "t": "**Slidev 让开发者可以用 Markdown 编写幻灯片。** 我们尚未在本评测中对其进行测试。"
     },
     "rev:openslide:qa[5][2]": {
-      "h": "df9e0051ef43",
-      "t": "Open Slide 的导出说明"
+      "h": "3b0fff5ff699",
+      "t": "Slidev"
     },
     "rev:openslide:rep:fb[0].love": {
-      "h": "bcd3c91d6236",
-      "t": "一位用户喜欢**导出幻灯片的外观**，尽管表格很难编辑。"
+      "h": "eb170c0a9b5b",
+      "t": "**导出幻灯片的视觉效果。**"
     },
     "rev:openslide:rep:fb[0].miss": {
       "h": "f0aaa3e7553f",
@@ -441,12 +441,20 @@
       "t": "Open Slide 导出的演示文稿，在 PowerPoint 中打开，SCIENCE 文本框被选中进行编辑"
     },
     "rev:openslide:perf": {
-      "h": "e1a4f2ab86b2",
-      "t": "**最早把 465 页演示文稿做成 PDF 的是 PowerPoint。** PowerPoint 用了几秒，Open Slide 约九秒，DeckCraft 网页版将近四分钟。DeckCraft 保存 PowerPoint 文件比 PowerPoint 稍早，而 PowerPoint 最先打开演示文稿。"
+      "h": "0b40a68f8af0",
+      "t": "**PowerPoint 将超长演示文稿导出为 PDF 的速度最快，领先于 Open Slide，DeckCraft 网页版则远远落后。** DeckCraft 保存 PowerPoint 文件比 PowerPoint 略快，但 PowerPoint 先打开了演示文稿。DeckCraft 的 PDF 导出此后已变得更快。"
     },
-    "rev:openslide:quickTake": {
-      "h": "24e4e6711523",
-      "t": "在 **Open Slide** 中手动搭建幻灯片，或让编程代理从终端起草。"
+    "rev:openslide:qa[6][0]": {
+      "h": "10661b8e3939",
+      "t": "可以把 Open Slide 演示文稿分享为网页吗？"
+    },
+    "rev:openslide:qa[6][1]": {
+      "h": "5875fe00612f",
+      "t": "**可以。**它会生成一个小型网站，您可以放到任何普通的网页托管服务上，也可以导出 PDF。导出 PDF 请使用 Chrome，因为 Safari 无法生成。"
+    },
+    "rev:openslide:qa[6][2]": {
+      "h": "df9e0051ef43",
+      "t": "Open Slide 的导出说明"
     }
   }
 }

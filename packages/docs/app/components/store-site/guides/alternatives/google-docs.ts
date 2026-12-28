@@ -2,7 +2,6 @@ import {
   clipSlide,
   wordcraftAlign,
   wordcraftItalic,
-  wordcraftList,
   wordcraftReport,
 } from "../clips";
 import type { AlternativesGuide } from "../types";
@@ -13,9 +12,9 @@ export const googleDocsAlternatives: AlternativesGuide = {
   credits: [
     { text: "Google Docs picture: only some paid plans have the video calls." },
   ],
-  lead: "**A UN budget grew by nine pages in WordCraft’s PDF export without a single new word.** A long table spread across more pages.",
+  lead: "**Are you writing together or preparing a report for print?** A shared draft can look fine online and still gain pages when exported.",
   quickTake:
-    "**Google Docs** for daily work from one shared link. **LibreOffice Writer** for long solo reports and theses. **ONLYOFFICE** for shared editing through your own service.",
+    "Use **Google Docs** for shared drafts.\nChoose **ONLYOFFICE** for live editing through your own service.\nTry **LibreOffice Writer** for long reports. Check page breaks before printing.",
   overview:
     "**ONLYOFFICE offers live editing through a shared online service.** For solo work, LibreOffice Writer can organize a thesis, WordCraft has familiar Word tabs and GenOffice Docs offers an AI assistant. All four work without a Google Account.",
   original: {
@@ -128,7 +127,6 @@ export const googleDocsAlternatives: AlternativesGuide = {
         clipSlide(wordcraftReport),
         clipSlide(wordcraftItalic),
         clipSlide(wordcraftAlign),
-        clipSlide(wordcraftList),
         {
           src: "/store-preview/guides/word/contract-wordcraft.webp",
           alt: "A photography contract with tracked changes and comments in WordCraft",
@@ -308,7 +306,7 @@ export const googleDocsAlternatives: AlternativesGuide = {
     },
     onlyoffice: {
       intro:
-        "ONLYOFFICE is a free office suite for your computer that can also **connect to a cloud service or your own server**.",
+        "ONLYOFFICE is a free office suite for your computer that can also **connect to its maker’s free cloud (2 GB) or your own server**.",
       slides: [
         {
           src: "/store-preview/guides/word/report-onlyoffice.webp",
@@ -507,7 +505,7 @@ export const googleDocsAlternatives: AlternativesGuide = {
       caption:
         "PDF page counts come from 22 published Word files (GenOffice finished 21). Get installs WordCraft’s web edition, which wasn’t in that count.",
     },
-    body: "**Settle comments and suggestions first.** We haven’t tested how well they carry over in a download.",
+    body: "**Comments and suggestions can come along.** In our test, a comment, a suggested insertion and a suggested deletion still worked in all four apps. We didn’t try replies or resolved comments, so settle those first.",
     evidence: {
       label: "Google on downloading a document",
       href: "https://support.google.com/docs/answer/49114",

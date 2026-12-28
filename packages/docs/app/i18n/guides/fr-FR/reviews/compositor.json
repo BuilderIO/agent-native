@@ -57,8 +57,8 @@
       "t": "Compositor convient aux personnes qui ont un Mac récent, recherchent un éditeur photo simple et partagent surtout des images terminées. Gardez Photoshop si vous échangez des fichiers PSD avec calques."
     },
     "rev:compositor:v.intro": {
-      "h": "5afb05a95703",
-      "t": "Un titre encore modifiable dans **Compositor** peut devenir des pixels quand vous envoyez l’affiche à Photoshop."
+      "h": "b5ee04383d2a",
+      "t": "**Compositor** convient bien aux retouches photo rapides sur un Mac Apple Silicon. Restez sur Photoshop si un client doit modifier le texte dans votre PSD."
     },
     "rev:compositor:v.good[0]": {
       "h": "62e667f35c5d",
@@ -88,21 +88,9 @@
       "h": "1c11885b5099",
       "t": "Photo d’un lac alpin ouverte dans Compositor, avec la barre d’outils et le panneau Calques visibles"
     },
-    "rev:compositor:slides[0].alt": {
-      "h": "19bc19607a9e",
-      "t": "Affiche de voyage sur la Riviera importée dans Compositor avec cinq calques distincts"
-    },
-    "rev:compositor:slides[0].caption": {
-      "h": "28c782d58d63",
-      "t": "Les cinq calques restent distincts."
-    },
-    "rev:compositor:slides[1].alt": {
-      "h": "ec5903d2b3a0",
-      "t": "Compositor avec le soleil déplacé à gauche, derrière le littoral de la Riviera"
-    },
     "rev:compositor:perf": {
-      "h": "35d5243d7b34",
-      "t": "Sur le même Mac, **Compositor a ouvert un gros fichier Photoshop et exporté un PNG en taille réelle en environ moitié moins de temps que PhotoCraft.** Il a aussi enregistré un PSD avec calques plus vite, d’environ un tiers de seconde."
+      "h": "83e45d2b5490",
+      "t": "Sur le même Mac, **Compositor a ouvert un gros fichier Photoshop et exporté un PNG en taille réelle bien plus vite que PhotoCraft.** Il a aussi enregistré un PSD avec calques un peu plus vite."
     },
     "rev:compositor:method[0][0]": {
       "h": "3cbe3aa032c0",
@@ -373,12 +361,12 @@
       "t": "Consulter la configuration requise"
     },
     "rev:compositor:rep:fb[0].love": {
-      "h": "e4076cf15fc9",
-      "t": "Des outils pour un travail professionnel. Plusieurs personnes préfèrent nettement Photoshop à GIMP. L’une d’elles apprécie le **remplissage génératif** pour « des tâches courantes, comme ajouter une rangée de briques à un mur »."
+      "h": "9c86e2ec5b35",
+      "t": "**Des outils de retouche professionnels**, dont le Remplissage génératif pour les retouches courantes."
     },
     "rev:compositor:rep:fb[0].miss": {
-      "h": "7bdcaeb02fb3",
-      "t": "Une **interface plus simple** et un prix plus bas. Une personne décrit « des menus imbriqués dans des menus, eux-mêmes imbriqués dans des boîtes de dialogue ». Une autre en a « vraiment assez de débourser 90 $ par mois pour Photoshop, Illustrator et Acrobat »."
+      "h": "cd485ae24534",
+      "t": "**Des menus plus simples et un prix plus bas.**"
     },
     "rev:compositor:rep:fb[0].q[0].text": {
       "h": "291278d3ba50",
@@ -409,8 +397,8 @@
       "t": "Le code de Compositor lit les réglages Courbes, mais ils n’ont produit aucune différence visible dans notre fichier d’exemple. L’application exclut aussi les calques de réglage des PSD exportés."
     },
     "rev:compositor:note:smart-filters": {
-      "h": "9055b0177b27",
-      "t": "Photoshop conserve les objets dynamiques et les filtres modifiables. Compositor transforme les objets dynamiques importés en simples calques de pixels."
+      "h": "cbbdae994797",
+      "t": "Un calque de filtre Flou gaussien est resté modifiable après avoir enregistré, quitté puis rouvert le fichier dans Compositor 2.2.1 pour Mac. Nous n’avons essayé que ce filtre. Les objets dynamiques Photoshop importés deviennent des calques de pixels."
     },
     "rev:compositor:note:history": {
       "h": "ef4a7290d06a",
@@ -489,16 +477,16 @@
       "t": "**Compositor a ouvert un gros PSD et enregistré un PNG plus tôt que Photoshop** sur un Mac. Dans un autre test sur Mac avec un fichier plus petit, Photoshop a été le plus rapide face à GIMP et PhotoCraft."
     },
     "orig:photoshop:perf.scope": {
-      "h": "b5b2bf470a5c",
-      "t": "Trois tests sur Mac et un sur Linux, avec trois tâches chacun · du 26 au 28 décembre 2026"
+      "h": "7d2abc706ee1",
+      "t": "Deux tests sur Mac et un sur Linux, avec trois tâches chacun · du 26 au 28 décembre 2026"
     },
     "orig:photoshop:perf.method": {
       "h": "379077ebf2a4",
       "t": "Le 26 décembre 2026, nous avons exécuté Compositor 1.9.5 (build 91) en tant qu'application Mac et PhotoCraft 0.24.6 pour le web dans Google Chrome 159.0.8154.113 sur le même Mac mini (M4, 10 cœurs, 16 Go de mémoire, macOS 26.6.2, écran 1920 × 1080). Les deux applications ont tourné hors ligne dans des sessions séparées sur le même Mac, sans alternance. Nous n'avons pas chronométré Compositor 2.1.1, la version utilisée pour certains contrôles de fonctionnalités sur cette page. Après entraînement, chaque application a effectué trois séries comptées sur un PSD RVB synthétique non compressé de 8192 × 6144 (604 Mo) avec trois calques raster opaques 8 bits, et le temps médian compte pour chaque tâche. Nous avons remis la fenêtre Dossier dans le même état initial avant chaque série de PhotoCraft. L'ouverture allait de la confirmation du fichier dans le sélecteur jusqu'au dernier redessin visible du canevas et à un clic sur le calque du milieu pour confirmer la réponse de l'éditeur, y compris l'invite de confirmation mémoire de PhotoCraft. PhotoCraft a obtenu 74,66, juste en dessous du seuil B de 75. Dans Compositor, une légère trace de la boîte de dialogue d'ouverture s'estompait encore lorsque notre chronomètre a considéré l'image comme prête. Son temps d'ouverture peut être trop court d'environ 53 ms au maximum, et la note de PhotoCraft pourrait alors être un B. L'export PNG et l'enregistrement du PSD avec calques ont été mesurés de la commande jusqu'à la dernière modification du fichier, hors la saisie du chemin et le contrôle de stabilité de cinq secondes. Nous avons inspecté nous-mêmes chaque image finale avant d'ouvrir les temps et vérifié chaque pixel du PNG, de l'aperçu PSD et des trois calques. Il s'agissait de simples calques d'image, donc le test ne dit rien sur la conservation du texte, des masques ou des effets modifiables. Nous avons chronométré Photoshop dans un test distinct avec GIMP et PhotoCraft, présenté ci-dessous."
     },
     "orig:photoshop:perf.limits": {
-      "h": "b4b34fbb932b",
-      "t": "Dans le test avec GIMP et PhotoCraft, un script exécutait les tâches de Photoshop : ses temps ne comprennent donc ni menus ni boîtes de dialogue. Les fichiers ne contenaient que des calques d’image simples."
+      "h": "a0ce20177179",
+      "t": "Les fichiers de test ne contenaient que des calques d’image simples."
     },
     "orig:photoshop:perf.evidence": {
       "h": "807d499e54d6",
@@ -681,8 +669,8 @@
       "t": "OSXDaily, 2026"
     },
     "rev:compositor:method[6][0]": {
-      "h": "cc1f058044a1",
-      "t": "Nous avons gardé les réglages par défaut pour le détourage et la suppression d’objet, puis nous avons aussi essayé le mode Advanced pour le détourage. Ces résultats ne comptent pas dans la note des fonctionnalités. "
+      "h": "da5df6de8837",
+      "t": "Nous avons gardé les réglages par défaut pour le détourage et la suppression d’objet, puis nous avons aussi essayé le mode Advanced pour le détourage. Dans la note des fonctionnalités, un outil qui ne fonctionne qu’en partie compte pour moitié."
     },
     "rev:compositor:method[6][1]": {
       "h": "4aa70c3663f9",
@@ -696,9 +684,9 @@
       "h": "131851b927e3",
       "t": "Compositor 1.9.5 pour Mac avec une affiche synthétique en calques de dégradé mer et sable, disque solaire et calques de texte de titre WORKSHOP où double-cliquer le titre et taper ATELIER modifie le mot du canevas pendant que le nom du calque reste WORKSHOP, puis annuler restaure WORKSHOP"
     },
-    "rev:compositor:quickTake": {
-      "h": "99034c589d6d",
-      "t": "Choisissez **Compositor** pour vos visuels sur Apple silicon. Gardez Photoshop pour des clients qui attendent des PSD modifiables."
+    "rev:compositor:slides[0].alt": {
+      "h": "f525db79a677",
+      "t": "L'affiche Riviera s'ouvre dans Compositor avec cinq calques distincts."
     }
   }
 }

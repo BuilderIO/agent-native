@@ -1,23 +1,23 @@
 import type { Trial } from "../store-fieldwork";
 
 const summary =
-  "**Syncthing was quicker than Nextcloud at moving 400 small files and picking up an edit between two Macs.** A 256 MiB file arrived in about the same time in both.";
-const scope = "Median of seven rounds per job · Mac · December 27, 2026";
+  "**Syncthing was quickest at moving many small files between two Macs**, ahead of Nextcloud, with Dropbox well behind. A large file arrived in a broadly similar time in all three. For an edit to a file, Dropbox and Syncthing were much quicker than Nextcloud.";
+const scope = "Median of five rounds per job · Mac · December 28, 2026";
 const method =
-  "On December 27, 2026, we synced files between two M4 Mac minis with 16 GB of memory and macOS 26.6.2 on the same network, using Syncthing 2.2.0 and Nextcloud Desktop 35.0.7 with Nextcloud Server 35.0.4 on the sending Mac. We timed each save until the second Mac had a complete, identical copy, checked by SHA-256. We used 400 files of 16 KiB in 20 folders, one 256 MiB file and an 8 MiB change in the middle of that file. Each app did each job seven times, we alternated which went first, and the middle time counts. We waited a random 31 to 60 seconds before each save.";
+  "On December 28, 2026, we synced files between two M4 Mac minis with macOS 26.6.2 on the same network, using Dropbox Basic 283.4.6250, Syncthing 2.2.0 and Nextcloud Desktop 35.0.7 with Nextcloud Server 35.0.4 on the sending Mac. We timed each save until the second Mac had a complete, identical copy, checked by SHA-256. We used 400 files of 16 KiB in 20 folders, one 256 MiB file and an 8 MiB change in the middle of that file. Each app did each job five times, we changed which went first, and the middle time counts. We waited a random 30 to 60 seconds before each save.";
 const limits =
-  "Nextcloud’s client checks the server for changes about every 30 seconds, and we didn’t add its push service, so its times vary widely. Syncthing connected directly and waits about 10 seconds before syncing. One Nextcloud round stopped when our own connection to the server broke, so we ran its large file and edit again. This was a separate test from the one with Dropbox and Google Drive, on other Macs of the same kind. Nextcloud’s grade comes from that test with Syncthing.";
+  "Dropbox synced through its servers. Syncthing connected directly and waits about 10 seconds before syncing. Nextcloud reached the sending Mac’s server through a connection we forwarded. In the third round that connection broke, so we ran Nextcloud’s small files again on a new set of files. Times varied widely between rounds for several jobs, so close middle times aren’t clear differences. Google Drive wasn’t in this test.";
 
 export const dropboxTrial: Trial = {
   graded: true,
   fullGroup: true,
   platform: "mac",
-  plannedRounds: 7,
+  plannedRounds: 5,
   scope,
   summary,
   method: method + " " + limits,
   source:
-    "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/syncthing-nextcloud-mac/README.md",
+    "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/dropbox-nextcloud-syncthing-mac/README.md",
   images: [],
   runs: [
     {
@@ -25,18 +25,38 @@ export const dropboxTrial: Trial = {
       tasks: [
         {
           task: "Sync 400 files of 16 KiB each",
-          ms: [10531, 16910, 11007, 13399, 13996, 13198, 14304],
-          rounds: [1, 2, 3, 4, 5, 6, 7],
+          ms: [14191, 13214, 10208, 12992, 15142],
+          rounds: [1, 2, 3, 4, 5],
         },
         {
           task: "Sync one 256 MiB file",
-          ms: [16927, 11376, 18152, 14367, 15091, 15631, 14792],
-          rounds: [1, 2, 3, 4, 5, 6, 7],
+          ms: [10084, 14205, 9487, 14283, 12139],
+          rounds: [1, 2, 3, 4, 5],
         },
         {
           task: "Sync an 8 MiB edit",
-          ms: [10853, 15129, 12177, 12074, 12377, 12169, 11959],
-          rounds: [1, 2, 3, 4, 5, 6, 7],
+          ms: [17897, 12143, 8909, 12278, 14747],
+          rounds: [1, 2, 3, 4, 5],
+        },
+      ],
+    },
+    {
+      app: "Dropbox",
+      tasks: [
+        {
+          task: "Sync 400 files of 16 KiB each",
+          ms: [58387, 61422, 57781, 61631, 56756],
+          rounds: [1, 2, 3, 4, 5],
+        },
+        {
+          task: "Sync one 256 MiB file",
+          ms: [15936, 16443, 29740, 14835, 17560],
+          rounds: [1, 2, 3, 4, 5],
+        },
+        {
+          task: "Sync an 8 MiB edit",
+          ms: [17234, 58687, 10775, 8438, 11801],
+          rounds: [1, 2, 3, 4, 5],
         },
       ],
     },
@@ -45,18 +65,18 @@ export const dropboxTrial: Trial = {
       tasks: [
         {
           task: "Sync 400 files of 16 KiB each",
-          ms: [34035, 24165, 14589, 20951, 34833, 11203, 17986],
-          rounds: [1, 2, 3, 4, 5, 6, 7],
+          ms: [11919, 34809, 28454, 34233, 10658],
+          rounds: [1, 2, 3, 4, 5],
         },
         {
           task: "Sync one 256 MiB file",
-          ms: [13995, 10922, 19105, 26449, 13557, 14500, 29116],
-          rounds: [1, 2, 3, 4, 5, 6, 7],
+          ms: [23899, 14502, 26591, 13114, 11063],
+          rounds: [1, 2, 3, 4, 5],
         },
         {
           task: "Sync an 8 MiB edit",
-          ms: [8616, 29836, 17701, 32488, 67604, 15760, 35911],
-          rounds: [1, 2, 3, 4, 5, 6, 7],
+          ms: [25162, 27497, 31091, 17951, 11101],
+          rounds: [1, 2, 3, 4, 5],
         },
       ],
     },

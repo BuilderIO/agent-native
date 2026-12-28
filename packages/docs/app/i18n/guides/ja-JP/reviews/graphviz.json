@@ -73,20 +73,20 @@
       "t": "**自動レイアウトは無料です。** OmniGraffle もレイアウトに Graphviz を使い、手作業で図を仕上げるためのツールも備えています。"
     },
     "rev:graphviz:v.bad[0]": {
+      "h": "508a57b5f2c9",
+      "t": "**更新頻度が低いです。**"
+    },
+    "rev:graphviz:v.bad[1]": {
       "h": "735f4fd9c2cc",
       "t": "**ラベルをドラッグして移動することはできません。** Graphviz のドキュメントには、一部のレイアウトで図形を固定する方法が載っていますが、座標を入力する必要があります。"
     },
-    "rev:graphviz:v.bad[1]": {
+    "rev:graphviz:v.bad[2]": {
       "h": "6f67001de6f2",
       "t": "**フローチャートは追いにくくなることがあります。** 線が見出しを横切ったり、大きく遠回りしたりしますが、ドラッグして避けることはできません。"
     },
-    "rev:graphviz:v.bad[2]": {
+    "rev:graphviz:v.bad[3]": {
       "h": "bf4a829bede6",
       "t": "**オフラインになる前に PNG または SVG で保存してください。** 接続がないとエディターを再読み込みできません。PDF 形式には対応しておらず、後で編集するには DOT テキストが必要です。"
-    },
-    "rev:graphviz:v.bad[3]": {
-      "h": "7e39f6df81ed",
-      "t": "**非常に大きなマップはブラウザーで失敗することがある。** 2022年に、大規模な図がウェブエディターで失敗したと報告した人がいる。"
     },
     "rev:graphviz:win.alt": {
       "h": "f0205664809a",
@@ -157,8 +157,8 @@
       "t": "Graphviz Online と OmniGraffle の間で図を移動できますか?"
     },
     "rev:graphviz:compat.body": {
-      "h": "4359ee24dd95",
-      "t": "OmniGraffle は DOT を書き出し形式として挙げていません。逆方向では、**OmniGraffle は DOT の部分対応を挙げており**、Omni アカウントなしで試した1つの DOT ファイルは開けませんでした。"
+      "h": "677128cba6b8",
+      "t": "OmniGraffle は DOT を書き出し形式として挙げていません。逆方向では、**OmniGraffle は DOT の部分対応を挙げています**。"
     },
     "rev:graphviz:compat.evidence": {
       "h": "dd0d3b016a74",
@@ -193,8 +193,8 @@
       "t": "テストの DOT ファイルを読み込めました"
     },
     "rev:graphviz:compat.table.row[1].c[1]": {
-      "h": "8c44db4a2b06",
-      "t": "OmniGraffle は DOT 言語の一部のみ対応としています。OmniGraffle 7.26.1 ではテストの DOT ファイルをラベル付きで読み込めました。Omni アカウントなしで行った以前の試行では開けませんでした。"
+      "h": "9f6282664aa9",
+      "t": "OmniGraffle は DOT 言語の一部のみ対応としています。OmniGraffle 7.26.1 ではテストの DOT ファイルをラベル付きで読み込めました。"
     },
     "rev:graphviz:compat.table.row[2].c[0]": {
       "h": "4285c3b25dc4",
@@ -409,8 +409,8 @@
       "t": "Graphviz Onlineに組み込まれている描画エンジン"
     },
     "rev:graphviz:rep:fb[0].love": {
-      "h": "298bd96656fa",
-      "t": "**細かな調整と仕上がり。**図を手作業で配置するときのお気に入りだというユーザーもいます。Macを使わなくなってから、恋しく思う人もいます。"
+      "h": "69870d204703",
+      "t": "図を手作業で配置する際の**細かな制御**。"
     },
     "rev:graphviz:rep:fb[0].miss": {
       "h": "e02f3df4b51b",
@@ -453,8 +453,8 @@
       "t": "**すぐに答えがわかります。**リストを貼り付けるだけで、配置を考えずに図を確認できます。"
     },
     "rev:graphviz:rep:fb[1].miss": {
-      "h": "8dc5fde29d3d",
-      "t": "**大きな図への対応。**2022年に、ウェブエディターで大きな図の作成に失敗したという報告がありました。"
+      "h": "dfb4076f40a6",
+      "t": "**大規模な図への対応。** 以前の報告では、Webエディターで大きな図が正常に処理できないケースが挙げられています。"
     },
     "rev:graphviz:rep:fb[1].q[0].text": {
       "h": "c3f1a2e4d8e7",
@@ -556,25 +556,17 @@
       "h": "193ca7001e06",
       "t": "Graphviz Online で fdp エンジンを用いてネットワークとしてレイアウトされた航空路線。左に DOT テキスト、右にグラフがあります。ドラッグするとネットワーク全体が枠内でパンし、開始位置に戻ります。"
     },
-    "rev:graphviz:story:exact.clip.alt": {
-      "h": "bbbcbd78c577",
-      "t": "dot レイアウトの架空円形ルートグラフを表示する Graphviz Online で、Engine を neato に切り替えて HillStation [pos=\"1,5!\"] と入力すると HillStation が上部中央に固定され、他の場所がその周りに落ち着き、元に戻して dot に戻すとレイアウトが復元されます"
-    },
     "rev:graphviz:story:flowchart.clip.alt": {
       "h": "05d89f29c88f",
       "t": "架空のフライト遅延フローチャートを表示する Graphviz Online で、C -> D; と入力するとプレビューで Announce と Board がライブ接続され、元のテキストに戻すと Board が再び切り離されます"
-    },
-    "rev:graphviz:story:share.clip.alt": {
-      "h": "87d36aa625fe",
-      "t": "DOT エディターの横に架空の円形ルートマップを表示する Graphviz Online で、マップをパンしてエディターを隠すとマップがウィンドウ全体になり、エディターを再表示すると分割表示に戻ります"
     },
     "rev:graphviz:story:arrange.clip.alt": {
       "h": "c9546fc67fc1",
       "t": "横向き LR レイアウトの架空3クラスタールート図を表示する Graphviz Online で、LR をダブルクリックして TB と入力するとクラスターが縦に描き直され、入力を元に戻すと正確な横レイアウトに戻ります"
     },
     "orig:omnigraffle:perf.summary": {
-      "h": "418a4a11044a",
-      "t": "**3 つのフローチャート作業の総合では Excalidraw が最も速い結果でした。** Graphviz Online はグラフを最も早く開きましたが、ラベルの変更やグラフの差し替えにはほかの 2 つの 4 倍以上かかりました。開くのが最も遅かったのは OmniGraffle です。"
+      "h": "3c7e65e4541c",
+      "t": "**フローチャートの 3 つの作業の総合では、Excalidraw が最も速かったです。** Graphviz Online はグラフを最も早く開きましたが、ラベルの変更やグラフの入れ替えは他の 2 つよりはるかに遅かったです。OmniGraffle は開くのが最も遅かったです。"
     },
     "orig:omnigraffle:perf.scope": {
       "h": "cd6454198007",
@@ -593,12 +585,12 @@
       "t": "計測方法とすべての実行結果"
     },
     "rev:graphviz:perf": {
-      "h": "418a4a11044a",
-      "t": "**3 つのフローチャート作業の総合では Excalidraw が最も速い結果でした。** Graphviz Online はグラフを最も早く開きましたが、ラベルの変更やグラフの差し替えにはほかの 2 つの 4 倍以上かかりました。開くのが最も遅かったのは OmniGraffle です。"
+      "h": "3c7e65e4541c",
+      "t": "**フローチャートの 3 つの作業の総合では、Excalidraw が最も速かったです。** Graphviz Online はグラフを最も早く開きましたが、ラベルの変更やグラフの入れ替えは他の 2 つよりはるかに遅かったです。OmniGraffle は開くのが最も遅かったです。"
     },
-    "rev:graphviz:quickTake": {
-      "h": "44f46f902761",
-      "t": "図が接続のリストから始まる場合は **Graphviz Online** を選んでください。機密性の高い図は共有リンクに載せないでください。"
+    "rev:graphviz:v.bad[4]": {
+      "h": "7e39f6df81ed",
+      "t": "**非常に大きなマップはブラウザーで失敗することがある。** 2022年に、大規模な図がウェブエディターで失敗したと報告した人がいる。"
     }
   }
 }

@@ -69,8 +69,8 @@
       "t": "**將平面圖依比例匯出。** 我們的 1:50 PDF 讓量測跨度精確到最接近的毫米。"
     },
     "rev:librecad:v.bad[0]": {
-      "h": "e01d8837a937",
-      "t": "**我們的 DWG 沒有一個能開啟。** 連在 AutoCAD 中看起來正確的 DXF，傳回時也出現了變化。"
+      "h": "a18a62a64947",
+      "t": "**我們的 DWG 沒有一個能開啟。**LibreCAD 的常見問題建議使用免費的 ODA File Converter 將它們轉成 DXF。轉換後請檢查結果，因為我們的 DXF 出現了變化。"
     },
     "rev:librecad:v.bad[1]": {
       "h": "8a0643c4b74c",
@@ -93,8 +93,8 @@
       "t": "LibreCAD 中一棟三臥房住宅，房間有標籤，還有車棚，圖層樹中玻璃已標亮"
     },
     "rev:librecad:perf": {
-      "h": "6cc5cd87fc01",
-      "t": "**LibreCAD 移動大型圖面最快，而 CADCraft 開啟圖面和產生 PDF 較快。** 移動圖面，AutoCAD 花了約十秒，QCAD Community 約七秒半。QCAD 開啟圖面和產生 PDF 也最慢。"
+      "h": "a1a14ee23898",
+      "t": "**LibreCAD 移動大型圖面最快，而 CADCraft 開啟圖面與產生 PDF 較快。** QCAD Community 開啟圖面和產生 PDF 花費最長。"
     },
     "rev:librecad:method[0][0]": {
       "h": "c0df9bff1966",
@@ -345,12 +345,12 @@
       "t": "LibreCAD 隨附的字型"
     },
     "rev:librecad:rep:fb[0].love": {
-      "h": "3813888f4ad1",
-      "t": "一位 AutoCAD 使用者特別喜歡**用鍵盤繪圖**。"
+      "h": "8916baefecee",
+      "t": "**透過鍵盤進行繪圖。**"
     },
     "rev:librecad:rep:fb[0].miss": {
-      "h": "31cdc1e6854b",
-      "t": "另一位使用者看了兩天教學後，覺得有些不知所措。"
+      "h": "8de5aafedb3f",
+      "t": "對正在學習工具的新手來說**更容易上手**。"
     },
     "rev:librecad:rep:fb[0].q[0].text": {
       "h": "1335e5a7dfb7",
@@ -373,8 +373,8 @@
       "t": "使用者提到**繪製房屋平面圖**，以及不用帳戶就能在下載的圖面上加尺寸。"
     },
     "rev:librecad:rep:fb[1].miss": {
-      "h": "1911a4efa084",
-      "t": "有位使用者無法開啟建築師提供的 DWG。另一位希望有**更好用的圖塊和文字工具**。"
+      "h": "a1e498dab496",
+      "t": "**更完善的 DWG 支援**，以及更多圖塊與文字工具。"
     },
     "rev:librecad:rep:fb[1].q[0].text": {
       "h": "44f15dd0b33c",
@@ -509,8 +509,8 @@
       "t": "AutoCAD for Mac 中的辦公室樓層平面圖，包含成排辦公桌、選取中的綠色椅子，以及重複圖形的調色盤"
     },
     "orig:autocad:perf.summary": {
-      "h": "6cc5cd87fc01",
-      "t": "**LibreCAD 移動大型圖面最快，而 CADCraft 開啟圖面和產生 PDF 較快。** 移動圖面，AutoCAD 花了約十秒，QCAD Community 約七秒半。QCAD 開啟圖面和產生 PDF 也最慢。"
+      "h": "a1a14ee23898",
+      "t": "**LibreCAD 移動大型圖面最快，而 CADCraft 開啟圖面與產生 PDF 較快。** QCAD Community 開啟圖面和產生 PDF 花費最長。"
     },
     "orig:autocad:perf.scope": {
       "h": "b7be81ae8909",
@@ -579,10 +579,6 @@
     "rev:librecad:story:zoom-to-detail.clip.alt": {
       "h": "308c89b95d4c",
       "t": "LibreCAD 的虛構工作室平面圖。Window Zoom 框住廚房中島，顯示其 2410 標註，然後 Auto Zoom 回到完整平面圖。"
-    },
-    "rev:librecad:quickTake": {
-      "h": "b2b5c59e8081",
-      "t": "單張按比例繪製的圖紙請用 **LibreCAD**。若客戶需要 DWG 檔案，則保留 AutoCAD。"
     }
   }
 }

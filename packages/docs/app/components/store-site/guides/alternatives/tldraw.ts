@@ -4,9 +4,9 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const tldrawAlternatives: AlternativesGuide = {
   slug: "tldraw",
-  lead: "**Want just one word in a label to stand out?** You can bold it in tldraw, but Excalidraw styles the whole label.",
+  lead: "**Will guests sketch with you once, or will the board grow into a collection of pages and notes?**",
   quickTake:
-    "Choose **tldraw** for pages within one board and live view-only links. Sketch instantly with guests or embed it in a product with **Excalidraw**. Keep boards beside notes with **AFFiNE**.",
+    "Use **Excalidraw** for guest sketches or an embedded canvas.\nChoose **tldraw** for multiple pages and live view-only links.\nTry **AFFiNE** to keep drawings beside notes.",
   overview:
     "Keep several pages in one tldraw drawing or turn a typed flowchart into movable boxes in Excalidraw. AFFiNE keeps your drawing and written notes together in one document.",
   compatibility: {
@@ -57,6 +57,7 @@ export const tldrawAlternatives: AlternativesGuide = {
         "**There’s an offline option.** tldraw says its free desktop app works with files on your computer without an account.",
       ],
       bad: [
+        "**Live products need a license key**, even hobby projects. Excalidraw’s MIT license has no such rule.",
         "**Browser-saved drawings can vanish on sign-up.** One user reported losing the files in browser storage when they joined tldraw’s cloud service.",
         "**Bookmark boards you want to revisit.** One user had to search their browser history for a project they forgot to bookmark.",
         "**You choose from a set palette.** If a diagram needs your company’s exact colors, Excalidraw lets you enter a color code.",

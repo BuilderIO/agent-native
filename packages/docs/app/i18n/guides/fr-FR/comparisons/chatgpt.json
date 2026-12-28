@@ -5,8 +5,8 @@
       "t": "**Quitter ChatGPT ne signifie pas repartir avec un historique de chat vide.** Préférez-vous mener la prochaine conversation sur votre ordinateur portable ou la laisser héberger par quelqu'un d'autre ?"
     },
     "alt:chatgpt:quickTake": {
-      "h": "4c2f21bd045e",
-      "t": "**Open WebUI** pour votre propre serveur, mémoire et prompts planifiés. **Jan** pour un modèle local sans serveur. **ChatGPT** pour images, vidéo en direct et app mobile."
+      "h": "b68fd402ca7d",
+      "t": "**Open WebUI** pour votre propre serveur, la mémoire et les prompts planifiés.\n**Jan** pour un modèle local sans serveur.\n**Gemini** pour des questions texte rapides sans connexion.\n**ChatGPT** pour les images, la vidéo en direct et l'application mobile."
     },
     "alt:chatgpt:overview": {
       "h": "e7de0c28406c",
@@ -213,8 +213,8 @@
       "t": "Comment Open WebUI fonctionne-t-il sur un téléphone ?"
     },
     "alt:chatgpt:app:open-webui.rev.qa[1].a": {
-      "h": "b577b04e8478",
-      "t": "**Cela fonctionne dans le navigateur du téléphone, à condition que celui-ci puisse accéder à l’ordinateur qui exécute Open WebUI.** C’est moins pratique que l’application ChatGPT si vous discutez en déplacement. Pour utiliser la voix, il vous faut aussi une adresse HTTPS afin que le navigateur puisse demander l’accès au microphone."
+      "h": "41806f4d5823",
+      "t": "**Pour y accéder depuis un téléphone, exécutez votre propre serveur Open WebUI.** La version installée par Get ne s’ouvre que sur votre ordinateur. Le navigateur de votre téléphone doit pouvoir accéder au serveur, et la discussion vocale nécessite HTTPS pour l’accès au microphone."
     },
     "alt:chatgpt:app:open-webui.rev.qa[1].sources[0]": {
       "h": "a8812b3f68ab",
@@ -293,8 +293,8 @@
       "t": "Que manquera-t-il de ChatGPT ?"
     },
     "alt:chatgpt:app:jan.rev.qa[2].a": {
-      "h": "a3de97efca3b",
-      "t": "**Images, voix et mémoire.** L’application de bureau stable ne peut pas créer d’image, parler à voix haute ni se souvenir de vous entre les discussions, bien qu’un modèle de vision puisse regarder une image ajoutée. Ses créateurs ont des demandes ouvertes pour la création d’images et la saisie vocale. Il n’y a pas non plus d’application téléphone."
+      "h": "6f3966dc4e2a",
+      "t": "**Images, voix et mémoire.** L’application de bureau stable ne peut pas créer d’image, parler à voix haute ni se souvenir de vous entre les discussions, bien qu’un modèle de vision puisse regarder une image ajoutée. Ses créateurs ont des demandes ouvertes pour la création d’images et la saisie vocale. Jan Web est distinct de l’application de bureau."
     },
     "alt:chatgpt:app:jan.rev.qa[2].sources[0]": {
       "h": "1f8b71c9190e",
@@ -473,8 +473,8 @@
       "t": "**Passez à Open WebUI** si vous voulez la plupart des outils quotidiens de ChatGPT sur un serveur que vous exécutez, dont la voix, la mémoire entre discussions et les invites programmées, ou une discussion pour une famille ou une équipe. \n\n**Passez à Jan** si vous voulez télécharger une application et discuter avec un modèle sur votre propre ordinateur, sans serveur à exécuter. Les discussions avec son propre modèle restent sur votre ordinateur, mais ce modèle est petit, vérifiez donc les faits qu’il donne.\n\nEssayez **Gemini** pour poser une question rapide dans votre navigateur sans vous connecter. Il vous faudra un compte Google pour joindre des fichiers ou garder vos conversations.\n\n**Restez avec ChatGPT** si vous voulez un modèle prêt à l’emploi, ou comptez sur la création d’images, la vidéo en direct ou une application téléphone.\n\nVous pouvez aussi utiliser ChatGPT pour les outils intégrés et exécuter Open WebUI ou Jan avec un modèle local pour les discussions que vous voulez garder sur votre ordinateur."
     },
     "cmp:chatgpt:method": {
-      "h": "85e6d92ba687",
-      "t": "Nous avons vérifié les fonctionnalités et les limites dans la documentation d'OpenAI, Open WebUI, Jan et Google. Nous avons évalué la version d'Open WebUI que vous installez ici et l'application de bureau stable de Jan. Nous avons aussi essayé Jan 0.8.8 avec son propre modèle sur un Mac mini avec 16 Go de mémoire.\n\nNous avons créé 10 discussions de deux messages à partir de recettes de l’OpenAI Cookbook et les avons enregistrées au format conversations.json de ChatGPT. Open WebUI 0.14.3 a importé les 10 sur Linux. Nous avons vérifié les titres enregistrés, les deux messages de chaque discussion, qui a dit quoi et l’ordre. Dans un test séparé, le sélecteur de fichiers Linux a masqué le ZIP. Nous avons extrait conversations.json et l’avons importé. Les deux discussions de ce fichier se sont rouvertes après un rechargement de la page. Nous n’avons pas testé les pièces jointes ni le retour des discussions vers ChatGPT. Seul le test à dix discussions compte pour la note d’import. Il n’influence pas le classement.\n\nRetours utilisateurs. Les sources de chaque application sont répertoriées avec ses rapports. Un rapport positif vaut un point et un rapport mitigé un demi-point.\n\nDéveloppement. Le score de développement compte les mois avec une version datée de l'application. Les notes de version de Google et les annonces Workspace montrent des mises à jour de l'application web Gemini dans les 12 mois.\n\nImages. Les images de ChatGPT sont celles d'OpenAI, tirées de sa page App Store. Les deux images de Jan sont les nôtres.\n\nOpenAI crée ChatGPT et le modèle GPT qui a révisé ce guide. Claude d'Anthropic en a rédigé le brouillon, et deux autres assistants concurrents, Gemini de Google et Muse de Meta, ont aidé à trier les rapports utilisateurs."
+      "h": "10ddba30476b",
+      "t": "Nous avons vérifié les fonctionnalités et les limites dans la documentation d'OpenAI, Open WebUI, Jan et Google. Nous avons évalué la version d'Open WebUI que vous installez ici et l'application de bureau stable de Jan. Nous avons aussi essayé Jan 0.8.8 avec son propre modèle sur un Mac mini avec 16 Go de mémoire.\n\nNous avons créé 10 discussions de deux messages à partir de recettes de l’OpenAI Cookbook et les avons enregistrées au format conversations.json de ChatGPT. Open WebUI 0.14.3 a importé les 10 sur Linux. Nous avons vérifié les titres enregistrés, les deux messages de chaque discussion, qui a dit quoi et l’ordre. Dans un test séparé, le sélecteur de fichiers Linux a masqué le ZIP. Nous avons extrait conversations.json et l’avons importé. Les deux discussions de ce fichier se sont rouvertes après un rechargement de la page. Nous n’avons pas testé les pièces jointes ni le retour des discussions vers ChatGPT. Seul le test à dix discussions compte pour la note d’import. Il n’influence pas le classement.\n\nRetours utilisateurs. Les sources de chaque application sont répertoriées avec ses rapports. Un rapport positif vaut un point et un rapport mitigé un demi-point.\n\nDéveloppement.\n\nImages. Les images de ChatGPT sont celles d'OpenAI, tirées de sa page App Store. Les deux images de Jan sont les nôtres.\n\nOpenAI crée ChatGPT et le modèle GPT qui a révisé ce guide. Claude d'Anthropic en a rédigé le brouillon, et deux autres assistants concurrents, Gemini de Google et Muse de Meta, ont aidé à trier les rapports utilisateurs."
     },
     "cmp:chatgpt:row:web-search.note": {
       "h": "e8807c43fc7b",
@@ -497,8 +497,8 @@
       "t": "Dans ChatGPT, la vidéo en direct pendant une conversation nécessite Plus. Open WebUI peut partager la caméra sous forme d’images fixes, avec un modèle capable de voir. Dans l’application de bureau stable, Jan ne propose ni saisie vocale ni lecture à voix haute des conversations. Une demande en cours invite ses créateurs à ajouter la saisie vocale. Gemini Live permet d’échanger à l’oral sur votre téléphone."
     },
     "cmp:chatgpt:row:phone.note": {
-      "h": "64500e489745",
-      "t": "Open WebUI s’ouvre dans le navigateur du téléphone, si celui-ci peut accéder à votre serveur. Jan propose des téléchargements d’applications de bureau pour Mac, Windows et Linux. Son créateur propose aussi une version pour navigateur, sans application pour téléphone. Google propose une application mobile Gemini."
+      "h": "8556eae19420",
+      "t": "L’Open WebUI installé par Get ne fonctionne que sur votre ordinateur. Le navigateur d’un téléphone peut se connecter à un serveur Open WebUI distinct si le téléphone peut y accéder. Jan Web est distinct de l’application de bureau de Jan. ChatGPT et Gemini disposent d’applications mobiles."
     },
     "cmp:chatgpt:row:group-chats.note": {
       "h": "191124049afa",
@@ -525,12 +525,12 @@
       "t": "ChatGPT ne fonctionne qu’avec les modèles hébergés par OpenAI. Jan télécharge un modèle par défaut au premier lancement : un modèle peut donc fonctionner sur votre ordinateur dès l’installation. L’application Mac de Gemini nécessite une connexion Internet."
     },
     "cmp:chatgpt:fb[0].love": {
-      "h": "5a2a706489ec",
-      "t": "Avoir beaucoup au même endroit. Une personne l’a appelé « tout simplement en avance » comme application pour son code, sa recherche, sa voix, ses images et sa mémoire. Une autre a construit un système de réservation de salles fonctionnel en quatre heures : « c’était comme une brise ». Une troisième téléverse des articles de recherche et demande un quiz à la fin."
+      "h": "46138921bdf6",
+      "t": "**Code, recherche, voix, images et mémoire au même endroit.** On les utilise pour tout, du développement d’applications à l’étude d’articles de recherche."
     },
     "cmp:chatgpt:fb[0].miss": {
-      "h": "89d4644335c6",
-      "t": "Vitesse et ordre. Une personne décrit un « délai de plus de 1+ seconde entre l’appui sur une touche et la saisie » dans la version web. Une autre dit « La barre latérale est une jungle, et retrouver des discussions est difficile »."
+      "h": "76268f7a395d",
+      "t": "**Une saisie plus rapide et un moyen plus simple d’organiser les discussions.** L’application web peut accuser un retard au clavier."
     },
     "cmp:chatgpt:fb[0].q[0].text": {
       "h": "c848ed2d33d1",
@@ -565,12 +565,12 @@
       "t": "Hacker News, 2026"
     },
     "cmp:chatgpt:fb[1].love": {
-      "h": "a8db8a56dd8d",
-      "t": "Une personne parle d’« une interface ChatGPT meilleure que ChatGPT ». Un parent qui l’utilise chez lui dit que son adolescent a « son propre compte qu’il peut utiliser sur notre réseau domestique ».\n\nUne équipe qui l’utilise avec ses propres modèles dit qu’il « est facile à mettre en place et à maintenir »."
+      "h": "7a4134bff629",
+      "t": "**Une interface de chat familière** pour exécuter des modèles chez soi."
     },
     "cmp:chatgpt:fb[1].miss": {
-      "h": "295a445d2e62",
-      "t": "C’est lourd pour une fenêtre de discussion. Une personne a renoncé « après les 12 premiers gigaoctets » de téléchargements.\n\nUne autre a constaté une utilisation de mémoire « énorme, de 960 MB », alors que tous les modèles étaient hébergés ailleurs."
+      "h": "ba62cd273eee",
+      "t": "**Des téléchargements plus légers et une consommation mémoire réduite**, même lorsque les modèles tournent ailleurs."
     },
     "cmp:chatgpt:fb[1].q[0].text": {
       "h": "cb8eb31d3662",
@@ -739,6 +739,38 @@
     "cmp:chatgpt:speed[Open WebUI]": {
       "h": "5ec5824b87f1",
       "t": "Cette note porte sur la modification d’un brouillon face à ChatGPT. Le test des conversations enregistrées avec Jan utilisait un autre Mac et d’autres tâches."
+    },
+    "orig:chatgpt:ch[1].chk": {
+      "h": "7c05274264fb",
+      "t": "Décembre 2026"
+    },
+    "orig:chatgpt:ch[3].chk": {
+      "h": "7c05274264fb",
+      "t": "Décembre 2026"
+    },
+    "orig:chatgpt:ch[1].fit": {
+      "h": "f8056a0c6fb5",
+      "t": "pour créer des fichiers ou exécuter du code dans un chat hébergé gratuit. Il n’est pas open source"
+    },
+    "orig:chatgpt:ch[1].src": {
+      "h": "cc78c77260ce",
+      "t": "Tarifs de Claude"
+    },
+    "orig:chatgpt:ch[2].fit": {
+      "h": "924664657f7e",
+      "t": "pour un chat gratuit avec un compte Microsoft, dans certaines limites ; ce n’est pas open source"
+    },
+    "orig:chatgpt:ch[3].fit": {
+      "h": "2e8354e46825",
+      "t": "pour exécuter des modèles sur votre propre ordinateur, gratuit à la maison comme au travail ; l’application n’est pas open source"
+    },
+    "orig:chatgpt:ch[3].src": {
+      "h": "15ac130efe5c",
+      "t": "Conditions d’utilisation gratuite de LM Studio"
+    },
+    "orig:chatgpt:ch[4].fit": {
+      "h": "6ab59ef1b36b",
+      "t": "pour une application de bureau gratuite et open source qui fonctionne sur votre appareil sans compte"
     }
   }
 }

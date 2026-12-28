@@ -32,6 +32,7 @@ export const superhuman: GuideData = {
       {
         id: "keyboard",
         name: "Clear mail from the keyboard",
+        tested: [0],
         values: ["verified", "verified", "partial"],
         note: "Agent-Native Mail’s code binds J and K or arrow keys to move through conversations, E to archive, R to reply and Enter to open. Thunderbird has shortcuts, including a button for its filter bar, but it is not built around clearing mail from the keyboard alone.",
         sources: [
@@ -43,6 +44,7 @@ export const superhuman: GuideData = {
       {
         id: "snooze",
         name: "Snooze a message",
+        tested: [0],
         values: ["verified", "verified", "missing"],
         note: "Agent-Native Mail snoozes a message until a time you pick. No snooze for a message was found in Thunderbird. You can archive it or leave it unread.",
         sources: [
@@ -65,6 +67,7 @@ export const superhuman: GuideData = {
       {
         id: "reminders",
         name: "Reminders if nobody replies",
+        tested: [0],
         values: ["verified", "missing", "missing"],
         note: "We found no remind-me-if-nobody-replies option in Agent-Native Mail. No remind-me-if-nobody-replies option was found in Thunderbird. Its reminders are for calendar events and for a forgotten attachment while you write.",
         sources: [
@@ -109,8 +112,9 @@ export const superhuman: GuideData = {
       {
         id: "block",
         name: "Unsubscribe and block senders",
-        values: ["verified", "partial", "partial"],
-        note: "Agent-Native Mail shows an unsubscribe button for mailing lists. We found no way to block a sender in it. Thunderbird shows an Unsubscribe button for mailing lists. Blocking a sender means making a filter rule of your own.",
+        values: ["verified", "verified", "partial"],
+        tested: [1, 2],
+        note: "Agent-Native Mail offers Unsubscribe for mailing lists. We blocked a sender with “Report spam & block sender” using a simulated Gmail account on Linux. Thunderbird showed no Unsubscribe button on either newsletter we tried. You can block a sender with a filter.",
         sources: [
           "https://superhuman.com/plans/mail",
           "https://github.com/BuilderIO/agent-native/blob/main/templates/mail/app/components/email/EmailThread.tsx",
@@ -175,8 +179,9 @@ export const superhuman: GuideData = {
       {
         id: "gmail",
         name: "Gmail accounts",
+        tested: [0],
         values: ["verified", "verified", "verified"],
-        note: "Our Mail page says you can keep using your Gmail account. Thunderbird connects to a Gmail account and shows its “All Mail” folder.",
+        note: "We opened and searched a Gmail inbox in Superhuman. Agent-Native Mail also works with Gmail. Thunderbird connects to a Gmail account and shows its “All Mail” folder.",
         sources: [
           "https://help.superhuman.com/hc/en-us/articles/46005777934733-Managing-Accounts",
           "https://www.agent-native.com/apps/mail/",
@@ -187,7 +192,7 @@ export const superhuman: GuideData = {
         id: "m365",
         name: "Microsoft 365 accounts",
         values: ["verified", "missing", "partial"],
-        note: "Superhuman works with Gmail and Microsoft 365. The Agent-Native Mail version live on December 23, 2026, connects only to Gmail. You can set up a Microsoft 365 account in Thunderbird. We haven’t confirmed that sending works, so check that before you rely on it for work.",
+        note: "Superhuman works with Gmail and Microsoft 365. Agent-Native Mail connects only to Gmail. You can set up a Microsoft 365 account in Thunderbird. We haven’t confirmed that sending works, so check that before you rely on it for work.",
         sources: [
           "https://help.superhuman.com/hc/en-us/articles/46005777934733-Managing-Accounts",
           "https://www.agent-native.com/apps/mail/",
@@ -223,8 +228,8 @@ export const superhuman: GuideData = {
   feedback: [
     {
       name: "Superhuman",
-      love: "**Speed and shortcuts.** One person says doing “absolutely everything” from the keyboard, in an app that responds so fast, makes a huge difference.",
-      miss: "**A price that’s easier to justify.** One person stopped using it because of what it cost.",
+      love: "**Fast keyboard shortcuts** for working through an inbox.",
+      miss: "**A price that’s easier to justify.**",
       quotes: [
         {
           text: "The ability to do absolutely everything from the keyboard and being so responsive really makes a huge difference.",
@@ -244,7 +249,7 @@ export const superhuman: GuideData = {
   questions: [
     [
       "Does Agent-Native Mail work with Outlook?",
-      "**Agent-Native Mail doesn’t.** The version live on December 23, 2026, connects only to Gmail. Superhuman works with Gmail and Microsoft 365.",
+      "**No.** Agent-Native Mail connects only to Gmail. Superhuman works with Gmail and Microsoft 365.",
       "Accounts Superhuman supports",
       "https://help.superhuman.com/hc/en-us/articles/46005777934733-Managing-Accounts",
     ],
@@ -282,5 +287,5 @@ export const superhuman: GuideData = {
   takeaway:
     "**Try Thunderbird first** if you want a free desktop app that works offline, brings several accounts into one inbox, or needs to connect to Microsoft 365.\n\n**Try Agent-Native Mail beside your current app** if you use Gmail and want keyboard triage, split tabs, snooze and AI summaries in a browser without paying monthly.\n\n**Keep Superhuman** if you depend on its speed, follow-up reminders, read receipts, or iPhone and offline support all in one place.",
   method:
-    "On December 27, 2026, we signed in to Superhuman and timed opening the inbox, opening a message and searching by subject. Our feature answers come from Superhuman’s help and plan pages. This page covers the newer Agent-Native Mail web app. We checked its public code in templates/mail, its listing in Apps & Mods and published mod pictures. Anything we couldn’t confirm is marked unknown. We don’t grade an app’s features while the unknown ones could change its grade. We make Agent-Native Mail. Thunderbird’s answers come from its public code and release dates. For the pictures, we opened Thunderbird 153.9, its long-term release, on Linux with made-up mail and events. We didn’t connect an account or test its features. Each app’s user feedback sources are listed with its reports. A user feedback grade needs 3 reports. Compatibility here means opening saved mail files (.eml and .mbox). All three apps can work with the same Gmail mailbox, so it only matters if you keep mail as files. We haven’t checked attachments in Superhuman.",
+    "We checked which accounts Agent-Native Mail supports on December 23, 2026. On December 27, 2026, we signed in to Superhuman and timed opening the inbox, opening a message and searching by subject. On December 28 we used eight sample messages in Superhuman to check search, keyboard shortcuts, labels and a reminder if nobody replied. We attached a text file to a draft and discarded it without sending. We used Superhuman’s help and plan pages for the remaining features. This page covers the newer Agent-Native Mail web app. We checked its public code in templates/mail, its listing in Apps & Mods and published mod pictures. On Linux we also tested sender blocking with a local stand-in for Gmail and checked two newsletters in Thunderbird 162.0. Anything we couldn’t confirm is marked unknown. We don’t grade an app’s features while the unknown ones could change its grade. We make Agent-Native Mail. Thunderbird’s answers come from its public code and release dates. For the pictures, we opened Thunderbird 153.9, its long-term release, on Linux with made-up mail and events. For that earlier photo session, we used no live account. In the later Linux test, Agent-Native Mail combined two simulated Gmail accounts in one inbox. Each app’s user feedback sources are listed with its reports. A user feedback grade needs 3 reports. Compatibility here means opening saved mail files (.eml and .mbox). All three apps can work with the same Gmail mailbox, so it only matters if you keep mail as files. We didn’t check attachment delivery.",
 };

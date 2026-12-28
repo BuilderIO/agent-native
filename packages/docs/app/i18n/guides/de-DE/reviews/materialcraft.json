@@ -81,8 +81,8 @@
       "t": "Verbundene Blöcke und eine glasierte grüne Kachel auf einem abgerundeten Würfel in MaterialCraft auf dem Mac"
     },
     "rev:materialcraft:perf": {
-      "h": "97db985c314f",
-      "t": "**Material Maker hat auf einem Mac den Graphen am schnellsten geöffnet und eine Änderung gezeigt.** Designer hat die drei Maps in weniger als einer Sekunde gespeichert, MaterialCraft brauchte etwa zwei und Material Maker etwa elf.\n\nDie Geschwindigkeitsnote gilt für die Mac-App von MaterialCraft. Get öffnet die Web-Version. Beide sind 0.5.0, aber nur die Mac-App lief in diesem Vergleich."
+      "h": "2aaf0c35fe09",
+      "t": "Diese Note gilt für die Web-Version von MaterialCraft, die über „Get“ installiert wird. Die Mac-App des Entwicklers hat den Graphen schneller geöffnet, geändert und exportiert, erhielt aber ebenfalls ein D."
     },
     "rev:materialcraft:method[0][0]": {
       "h": "1692883ed0a6",
@@ -181,8 +181,8 @@
       "t": "7 von 12 behielten Änderungen, 4 sahen richtig aus"
     },
     "rev:materialcraft:compat.table.row[0].c[1]": {
-      "h": "e6911fc0f6d9",
-      "t": "Alle 12 Projekte öffneten sich, aber **fünf verloren Änderungen und Blockverbindungen auf dem Rückweg zu Designer**. Sieben kamen intakt zurück, und vier stimmten mit dem ursprünglichen Aussehen überein."
+      "h": "b62bdc518f2e",
+      "t": "Alle 12 Projekte öffneten sich, aber **fünf verloren Änderungen und Blockverbindungen auf dem Rückweg zu Designer**. Sieben behielten unsere Änderung bei, und vier davon sahen auch richtig aus."
     },
     "rev:materialcraft:compat.table.row[1].c[0]": {
       "h": "8a160fdb8a84",
@@ -301,8 +301,8 @@
       "t": "Mods entdecken"
     },
     "rev:materialcraft:rep:fb[0].miss": {
-      "h": "f08b71928f0b",
-      "t": "Ein Nutzer berichtete, dass **manche Rauschmuster bei größeren Größen fehlschlagen**."
+      "h": "0a4bb2f69677",
+      "t": "**Rauschmuster, die auch in größeren Abmessungen funktionieren.**"
     },
     "rev:materialcraft:rep:fb[0].q[0].text": {
       "h": "b2b0894225b4",
@@ -385,8 +385,8 @@
       "t": "Ein Steinmaterial in Substance 3D Designer: als verbundene Bausteine, auf einem Zylinder und als flaches Bild"
     },
     "orig:substance-3d-designer:perf.summary": {
-      "h": "97db985c314f",
-      "t": "**Material Maker hat auf einem Mac den Graphen am schnellsten geöffnet und eine Änderung gezeigt.** Designer hat die drei Maps in weniger als einer Sekunde gespeichert, MaterialCraft brauchte etwa zwei und Material Maker etwa elf.\n\nDie Geschwindigkeitsnote gilt für die Mac-App von MaterialCraft. Get öffnet die Web-Version. Beide sind 0.5.0, aber nur die Mac-App lief in diesem Vergleich."
+      "h": "e475e3e16be5",
+      "t": "**Material Maker hat auf einem Mac den Graphen am schnellsten geöffnet und eine Änderung am schnellsten angezeigt.** Designer hat die drei Maps am schnellsten gespeichert, vor MaterialCraft, während Material Maker weit zurücklag.\n\nDas D neben Designer gilt für die Mac-App von MaterialCraft. Mit „Get“ wird die langsamere Web-Version installiert, die gegen Material Maker ebenfalls ein D erhielt."
     },
     "orig:substance-3d-designer:perf.scope": {
       "h": "954b97b45b2a",
@@ -427,10 +427,6 @@
     "rev:materialcraft:story:check-the-finish.clip.alt": {
       "h": "6362c5e6a3e8",
       "t": "Der Beispielgraph Atomic und die 3D-Vorschau des Rounded cube in MaterialCraft. Das Einstellen von Base Color auf Kupfer und das Anheben von Metalness auf 1 verwandelt den weißen Würfel in glänzendes metallisches Kupfer mit gepunktetem Relief, die 3D-Ansicht neigt sich, um Glanzlichter an den Kanten einzufangen, und danach kehren die Einstellungen zur weißen Oberfläche zurück."
-    },
-    "rev:materialcraft:quickTake": {
-      "h": "4d02b8374ea5",
-      "t": "Teile ein **MaterialCraft**-Projekt im Browser ohne Konto. Teste detaillierte Muster früh, denn feine Texturen können Fehler auslösen."
     }
   }
 }

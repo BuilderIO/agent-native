@@ -36,10 +36,6 @@ export const FILMS: Partial<Record<string, Loader>> = {
     import("./product-videos/agent-change/stackedit").then(
       (m) => m.CHANGE_STACKEDIT_PADDED,
     ),
-  "change-zen": () =>
-    import("./product-videos/agent-change/zen").then(
-      (m) => m.CHANGE_ZEN_PADDED,
-    ),
   "change-photocraft": () =>
     import("./product-videos/agent-change/photocraft").then(
       (m) => m.CHANGE_PHOTOCRAFT_PADDED,
@@ -95,10 +91,6 @@ export const FILMS: Partial<Record<string, Loader>> = {
   "mod-stackedit": () =>
     import("./product-videos/agent-change/mods/stackedit").then(
       (m) => m.MOD_STACKEDIT_PADDED,
-    ),
-  "mod-zen": () =>
-    import("./product-videos/agent-change/mods/zen").then(
-      (m) => m.MOD_ZEN_PADDED,
     ),
   "mod-photocraft": () =>
     import("./product-videos/agent-change/mods/photocraft").then(

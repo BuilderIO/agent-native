@@ -7,11 +7,9 @@ export const mail: AppGuide = {
   id: "mail",
   name: "Agent-Native Mail",
   path: "/apps/reviews/mail/",
-  quickTake:
-    "Try **Agent-Native Mail** for keyboard shortcuts across inboxes. This alpha needs an internet connection.",
   title: "Agent-Native Mail review 2027: Can it replace Gmail’s inbox?",
   description:
-    "Agent-Native Mail brings several Gmail accounts into one keyboard-first inbox with one search across all of them. See what it handles beside Gmail.",
+    "Agent-Native Mail brings several Gmail accounts into one keyboard-first inbox. See what it handles beside Gmail.",
   edition: "Reviewed December 2026",
   choice: "A free email client for Gmail",
   reason:
@@ -20,9 +18,9 @@ export const mail: AppGuide = {
     intro:
       "**Agent-Native Mail** brings your Gmail accounts together on your computer. You’ll still need Gmail for phone alerts.",
     good: [
-      "**Search several Gmail accounts at once.** One inbox brings connected Gmail accounts together so a single query covers all of them, instead of switching tabs as in Gmail on a computer.",
       "**Move through mail from the keyboard.** Step through threads with j and k or arrow keys, mark done or snooze in one keypress, and reply inline beside the conversation.",
       "**Shape your own inbox splits and rules.** Keep your Gmail labels, add custom tabs with Add Split, and write plain-language rules that label, archive, star or trash incoming mail.",
+      "**One search covers your connected inboxes.** We saw results from both accounts on a local test server.",
     ],
     bad: [
       "**Gmail accounts only.** It doesn’t connect to Outlook, iCloud or Yahoo mail.",
@@ -59,9 +57,9 @@ export const mail: AppGuide = {
   snag: "**Agent-Native Mail is still in alpha and needs a live connection.** Phone alerts and offline mail still come from Gmail, and an employer or school can block outside apps.",
   comparison: "Features",
   tradeoff:
-    "**Agent-Native Mail brings several Gmail accounts into one inbox on your computer and searches across all of them in one query.** In Gmail on a computer you switch accounts, while Gmail’s phone app already has an All inboxes view.\n\n**You give up Gmail’s offline mode in Chrome and its phone apps.** Both apps open the same Gmail mailbox, so you can try Agent-Native Mail without moving your address.",
+    "**Agent-Native Mail brings several Gmail accounts into one inbox on your computer.** In Gmail on a computer you switch accounts, while Gmail’s phone app already has an All inboxes view.\n\n**You give up Gmail’s offline mode in Chrome and its phone apps.** Both apps open the same Gmail mailbox, so you can try Agent-Native Mail without moving your address.",
   compatibility: {
-    heading: "Does Agent-Native Mail work with Outlook or several accounts?",
+    heading: "Which mail and accounts can you bring?",
     table: {
       rowLabel: "What you bring",
       takeaway:
@@ -90,8 +88,8 @@ export const mail: AppGuide = {
         {
           app: "Several accounts in one list",
           cells: [
-            { status: "verified", text: "Documented" },
-            "**See and search messages from several Gmail accounts together.** Documented in the Mail project and template code; we tested search with only one account.",
+            { status: "verified", text: "Two simulated accounts" },
+            "**Read several accounts in one list.** On Linux, Agent-Native Mail combined two simulated Gmail accounts in one inbox. One search returned matches from both test accounts. We haven’t checked how Mail ranks results across live Gmail accounts.",
           ],
         },
       ],
@@ -103,9 +101,9 @@ export const mail: AppGuide = {
     },
   },
   takeaway:
-    "**Try Agent-Native Mail if you juggle several Gmail accounts on a computer** and want one search across all of them, keyboard triage and custom inbox splits without leaving your Gmail address.\n\n**Stay with Gmail if you rely on offline access in Chrome or one app across phone and desktop.** If you only want less clutter in a single inbox, switch off Gmail’s Promotions and Social tabs first.",
+    "**Try Agent-Native Mail if you juggle several Gmail accounts on a computer** and want keyboard triage and custom inbox splits without leaving your Gmail address.\n\n**Stay with Gmail if you rely on offline access in Chrome or one app across phone and desktop.** If you only want less clutter in a single inbox, switch off Gmail’s Promotions and Social tabs first.",
   feedback:
-    "Builder.io makes Agent-Native Mail and runs this site. We grade our own apps by the same rules as the others.\n\nDescriptions of Agent-Native Mail come from its Apps & Mods listing, its open-source template code and our published screenshots, all using synthetic mail. Our search results cover a single Gmail account. Cross-account search remains unverified, as do the pictured mods (Priority Inbox, Docked Compose, Unanswered questions and Split Reading Pane). Gmail’s feature descriptions come from Google’s help pages.",
+    "Builder.io makes Agent-Native Mail and runs this site. We grade our own apps by the same rules as the others.\n\nOn Linux, Agent-Native Mail combined two simulated Gmail accounts in one inbox. One search returned matches from both test accounts. We haven’t checked how Mail ranks results across live Gmail accounts. The Compatibility grade covers opening saved .eml and .mbox files. We didn’t test whether Gmail rules, signatures or settings carry over. We didn’t test the pictured mods (Priority Inbox, Docked Compose, Unanswered questions and Split Reading Pane). Gmail’s feature descriptions come from Google’s help pages.",
   original: "gmail",
   notes: {
     accounts:
@@ -140,7 +138,7 @@ export const mail: AppGuide = {
       kind: "images",
       id: "multi-account-search",
       heading: "Can I search several Gmail accounts at once?",
-      body: "**Mail’s documentation says one search covers every connected Gmail account.** You can narrow the results with Gmail filters like from: and is:unread.\n\nA subject search found the right conversation in the one mailbox we connected. We haven’t tested a search across two accounts.",
+      body: "**Mail’s documentation says one search covers every connected Gmail account.** You can narrow the results with Gmail filters like from: and is:unread.\n\nA subject search found the right conversation in the one mailbox we connected. We also found matches from two simulated accounts in one search on a local server.",
       images: [],
     },
     {
@@ -218,10 +216,10 @@ export const mail: AppGuide = {
       "We confirmed Gmail updates on the web in five months. Google’s announcements don’t tell us when every rollout finished.",
     ],
     [
-      "We used its listing in Apps & Mods, the open-source template code and our published screenshots of synthetic mail. Our search results cover a single Gmail account. Cross-account search remains unverified, as do the pictured mods.",
+      "We checked the product listing, template code and screenshots. On Linux, Agent-Native Mail combined two simulated Gmail accounts in one inbox. One search returned matches from both test accounts. We haven’t checked how Mail ranks results across live Gmail accounts. We didn’t test the pictured mods.",
     ],
     [
-      "Both apps open the same mailbox. We haven’t tested how well rules, signatures and settings come across, so there’s no Compatibility grade.",
+      "The Compatibility grade covers opening saved .eml and .mbox files. We didn’t test whether Gmail rules, signatures or settings carry over.",
     ],
     [
       "A Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Gmail.",

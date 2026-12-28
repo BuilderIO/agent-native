@@ -13,8 +13,8 @@
       "t": "Un gestionnaire de fichiers gratuit à double volet à utiliser aux côtés du Finder"
     },
     "rev:rustyfiles:reason": {
-      "h": "61ce806f200a",
-      "t": "RustyFiles est un gestionnaire de fichiers gratuit et open source pour Mac. Il permet de trier des fichiers entre deux dossiers affichés côte à côte et de parcourir des ZIP sans les décompresser au préalable. La version Mac est encore en bêta, et un ZIP créé avec l’application peut omettre des fichiers liés. Vérifiez donc le contenu avant de supprimer les originaux."
+      "h": "25c4cfb8f2d0",
+      "t": "RustyFiles est un gestionnaire de fichiers gratuit et open source pour Mac. Il permet de trier des fichiers entre deux dossiers affichés côte à côte et de parcourir des ZIP sans les décompresser au préalable. La version Mac est encore en bêta."
     },
     "rev:rustyfiles:headline": {
       "h": "cfdf392f90d2",
@@ -37,20 +37,20 @@
       "t": "Fonctionnalités"
     },
     "rev:rustyfiles:tradeoff": {
-      "h": "6c3931900d1e",
-      "t": "**RustyFiles vous fait gagner une étape quand vous cherchez un fichier dans un ZIP.** Finder décompresse toute l’archive lorsque vous l’ouvrez. Avec RustyFiles, vous pouvez d’abord parcourir son contenu.\n\nIl peut aussi ouvrir les dossiers intelligents existants. Sa version pour Mac est encore en bêta, et un ZIP qu’il crée peut omettre des fichiers liés. Vérifiez donc le contenu avant de supprimer les originaux."
+      "h": "152b6b0280b8",
+      "t": "**RustyFiles vous fait gagner une étape quand vous cherchez un fichier dans un ZIP.** Finder décompresse toute l’archive lorsque vous l’ouvrez. Avec RustyFiles, vous pouvez d’abord parcourir son contenu.\n\nIl peut aussi ouvrir les dossiers intelligents existants. Sa version pour Mac est encore en bêta."
     },
     "rev:rustyfiles:takeaway": {
-      "h": "203f6c90b9e3",
-      "t": "**Ajoutez RustyFiles si vous triez souvent des photos entre dossiers ou si vous regardez à l’intérieur de fichiers ZIP.** Ses ZIP peuvent omettre des fichiers liés, donc les applications et les projets de code sont plus sûrs dans Finder.\n\n**Restez avec Finder si vous comptez sur iCloud ou si vous utilisez un Mac exécutant une version antérieure à macOS 26.**"
+      "h": "9c97d7a65fba",
+      "t": "**Ajoutez RustyFiles si vous triez souvent des photos entre dossiers ou si vous regardez à l’intérieur de fichiers ZIP.**\n\n**Restez avec Finder si vous comptez sur iCloud ou si vous utilisez un Mac exécutant une version antérieure à macOS 26.**"
     },
     "rev:rustyfiles:desc": {
       "h": "e289b6a879e2",
       "t": "RustyFiles affiche deux dossiers côte à côte sur Mac et permet de parcourir un ZIP avant de le décompresser, mais un ZIP qu’il crée peut omettre des fichiers liés."
     },
     "rev:rustyfiles:v.intro": {
-      "h": "bc68a3e0e550",
-      "t": "Avant d’envoyer un ZIP depuis **RustyFiles**, vérifiez ce qu’il contient. Des fichiers liés peuvent disparaître sans avertissement."
+      "h": "0b56185cf8aa",
+      "t": "**RustyFiles** facilite le tri de fichiers entre deux dossiers côte à côte sur un Mac. Vérifiez les archives ZIP avant de les partager, car les fichiers liés peuvent être omis."
     },
     "rev:rustyfiles:v.good[0]": {
       "h": "ad280335df5d",
@@ -93,12 +93,12 @@
       "t": "RustyFiles, un dossier de photos à côté du projet complet"
     },
     "rev:rustyfiles:slides[0].alt": {
-      "h": "d1a4d8a174fc",
-      "t": "Rusty Files avec un fichier de planning de ferry fictif renommé dans la liste des fichiers."
+      "h": "62bf5036d881",
+      "t": "RustyFiles affiche un aperçu d’un préfixe commun pour plusieurs noms de fichiers."
     },
     "rev:rustyfiles:slides[0].clip.alt": {
-      "h": "d1a4d8a174fc",
-      "t": "Rusty Files avec un fichier de planning de ferry fictif renommé dans la liste des fichiers."
+      "h": "62bf5036d881",
+      "t": "RustyFiles affiche un aperçu d’un préfixe commun pour plusieurs noms de fichiers."
     },
     "rev:rustyfiles:slides[1].alt": {
       "h": "0f3067becb57",
@@ -121,8 +121,8 @@
       "t": "RustyFiles, ce qui prend le plus de place"
     },
     "rev:rustyfiles:perf": {
-      "h": "bc52b0469833",
-      "t": "**C'est en compressant un gros dossier que RustyFiles se détache, et le Finder est le plus rapide à décompresser.** Utilisez un autre outil si le ZIP doit conserver des fichiers liés ou faire fonctionner des programmes. muCommander est plus lent en copie et en décompression. Ces temps concernent un très gros dossier, les plus petits sembleront donc plus proches."
+      "h": "b11049167cf2",
+      "t": "**C’est en zippant un gros dossier que RustyFiles se détache, et Finder est le plus rapide pour dézipper.** Nous avons retiré les fichiers liés et les droits d’exécution du dossier de test, car RustyFiles les perd dans un ZIP. muCommander est plus lent pour copier et dézipper. Ces temps concernent un très gros dossier, donc les plus petits sembleront plus proches."
     },
     "rev:rustyfiles:method[0][0]": {
       "h": "539c116f48a2",
@@ -177,8 +177,8 @@
       "t": "Ce qu’il vous faut"
     },
     "rev:rustyfiles:compat.table.takeaway": {
-      "h": "e7de699ff058",
-      "t": "**Vos dossiers sont repris tels quels, mais ses ZIP peuvent perdre des fichiers liés.**"
+      "h": "aeadae774263",
+      "t": "**Vos dossiers sont repris tels quels.**"
     },
     "rev:rustyfiles:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -361,12 +361,12 @@
       "t": "Documentation de RustyFiles"
     },
     "rev:rustyfiles:rep:fb[0].love": {
-      "h": "2b9b9054350c",
-      "t": "Un testeur Windows a apprécié **la rapidité d’affichage des miniatures des photos** pendant le défilement."
+      "h": "77da2029247a",
+      "t": "**Des vignettes photo rapides** lors du défilement des dossiers sous Windows."
     },
     "rev:rustyfiles:rep:fb[0].miss": {
-      "h": "d7865753d03c",
-      "t": "Sous Windows 11, une personne n’arrivait parfois pas à **commencer à faire glisser un fichier ou un dossier**."
+      "h": "68a11a19ed3d",
+      "t": "**Un glisser-déposer fiable** des fichiers et dossiers sous Windows 11."
     },
     "rev:rustyfiles:rep:fb[0].q[0].text": {
       "h": "ecd655053235",
@@ -555,10 +555,6 @@
     "rev:rustyfiles:slides[3].clip.alt": {
       "h": "7a7fb652d280",
       "t": "RustyFiles 1.3.3 parcourant le contenu d’une archive FieldKit.zip fictive sans l’extraire. L’enregistrement est accéléré."
-    },
-    "rev:rustyfiles:quickTake": {
-      "h": "81bde129cdd3",
-      "t": "Triez des photos côte à côte avec **RustyFiles** sur Mac. Gardez Finder pour AirDrop dans l’édition Agent-Native."
     }
   }
 }

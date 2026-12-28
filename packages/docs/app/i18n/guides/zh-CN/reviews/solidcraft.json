@@ -45,8 +45,8 @@
       "t": "**SolidCraft 适合你打算打印的新零件。** 草图保持可编辑, 并可导出 STL、3MF 和多视图图纸。\n\n对于业余项目, SOLIDWORKS 还提供每年 48 美元的 Makers 版。商业版 SOLIDWORKS 无法打开原生 Makers 文件。\n\n**如果客户需要修订你的草图或装配, 请保留 SOLIDWORKS。** STEP 副本会丢下设计历史。\n\n如果你需要为铣床规划切削, SOLIDWORKS 的订阅包含基础铣削功能。FreeCAD 是这项工作的一个免费选项。"
     },
     "rev:solidcraft:feedback": {
-      "h": "2b4360fb678d",
-      "t": "我们将 SolidCraft 0.69.1 与 SOLIDWORKS Design Standard 进行了对比。对于快捷键、工程图纸和桌面端聊天功能，我们参考了 SolidCraft 的文档。"
+      "h": "3467afa4c78a",
+      "t": "我们将 SolidCraft 与 SOLIDWORKS Design Standard 进行了对比。在 Mac 上，我们尝试在 Agent-Native 0.2.2439 和 SolidCraft 0.62.0 中用 Codex 构建零件。聊天能看到设计，但没有修改设计的工具。对于快捷键和桌面端聊天功能，我们参考了 SolidCraft 的 0.69.1 版文档。"
     },
     "rev:solidcraft:desc": {
       "h": "a94af6c76380",
@@ -61,12 +61,12 @@
       "t": "**请使用你自己的切片软件。** 将零件导出为 STL 或 3MF 文件。"
     },
     "rev:solidcraft:v.good[1]": {
-      "h": "3e0279788b70",
-      "t": "**给加工店一份工程图。**在一张图纸上放置零件的多个视图及其尺寸。"
+      "h": "eb8427104310",
+      "t": "**从多个角度展示零件。**我们在单张图纸上放置了主视图和投影视图。发送前请检查尺寸线，部分存在重叠。"
     },
     "rev:solidcraft:v.good[2]": {
-      "h": "8e9597ebd5f9",
-      "t": "**用户表示，他们会借助 AI 制作零件。** 桌面聊天支持 Claude Code 和 Codex。"
+      "h": "1f1e187078dd",
+      "t": "**用户表示，他们会在 SolidCraft 自带的桌面应用中借助 AI 制作零件。** 其聊天功能支持 Claude Code 和 Codex。"
     },
     "rev:solidcraft:v.bad[0]": {
       "h": "ef66e06c6763",
@@ -81,28 +81,28 @@
       "t": "**铣削需要使用其他工具。**SOLIDWORKS 订阅版包含基础铣削功能，而 SolidCraft 将加工功能列在开发路线图中。"
     },
     "rev:solidcraft:perf": {
-      "h": "c3f52fcdce09",
-      "t": "**SolidCraft 在 Windows 上打开大型模型、移动零件和导出模型的速度最快。** SOLIDWORKS 打开模型和移动零件都比 FreeCAD 快，但 FreeCAD 导出要快得多。该模型使用了许多相同的零件，因此其他设计的结果可能不同。"
+      "h": "d3f5585b5882",
+      "t": "**在 Windows 上，SolidCraft 在打开大型模型、移动零件和导出模型三项操作中都最快。** SOLIDWORKS 打开模型和移动零件比 FreeCAD 快，但 FreeCAD 导出快得多。该模型使用了许多相同的零件，因此其他设计的结果可能不同。\n\nFreeCAD 的移动操作只有第一次较慢。"
     },
     "rev:solidcraft:method[0][0]": {
+      "h": "3f871abb0a6f",
+      "t": "在 Mac 上，我们在由 Agent-Native 安装的 SolidCraft 0.62.0（网页版）中双击草图尺寸并将其修改为 80 mm。我们使用光标放置了主视图和投影视图。拉伸后，我们在 Parameters 中将尺寸从 80 mm 改为 60 mm，保存零件并重新打开。尺寸仍显示为 60 mm。我们使用了 SolidCraft 的命令进行装配关节连接、重叠检查、零件尺寸、阵列、镜像、放样、扫掠、展平图样、曲面加厚以及 OBJ、3MF 和 IGES 导出。我们在应用中打开了这些结果。"
+    },
+    "rev:solidcraft:method[1][0]": {
       "h": "df3c66419458",
       "t": "我们在 Mac 上重新打开了一个来自网页版的 .sc 设计文件。"
     },
-    "rev:solidcraft:method[1][0]": {
+    "rev:solidcraft:method[2][0]": {
       "h": "164f69e45d8c",
       "t": "在没有插件的情况下，Linux 上的 SolidCraft 0.73.0 打开了我们的 STEP 控制文件，但无法打开 10 个经验证的 .sldprt 零件文件。我们只检查了打开文件的情况。"
     },
-    "rev:solidcraft:method[2][0]": {
+    "rev:solidcraft:method[3][0]": {
       "h": "e885fd9264b6",
       "t": "我们在 SolidCraft 0.62.0 中保存了剖视图。网格导出截图展示的是 0.69.1 中的选项。两张图片均来自网页应用。我们另行使用 SolidCraft 0.75.0 的 Mac 命令行工具导出了薄板。两份 STL 网格均闭合，体积误差低于 0.01%。我们在 PrusaSlicer 2.7.2 中打开每份文件，按每层 0.2 mm 切片。我们检查了全部 40 层的刀具路径，以及第 1、20 和 40 层的预览。在 Linux 上的 Chromium 中运行 SolidCraft 0.75.0 时，我们使用 Save As Mesh 并选择 Standard 质量将另一块薄板导出为 3MF。PrusaSlicer 2.7.2 按每层 0.2 mm 对其切片。我们检查了全部 20 层的刀具路径。我们没有测试桌面端导出窗口或与切片软件的直接连接。"
     },
-    "rev:solidcraft:method[3][0]": {
+    "rev:solidcraft:method[4][0]": {
       "h": "9576d3bcdc23",
       "t": "SLDPRT 是 SOLIDWORKS 自己的格式，因此兼容性显示为“原生格式”。总体评分不计入这一项。"
-    },
-    "rev:solidcraft:method[4][0]": {
-      "h": "43fcab7af548",
-      "t": "每款应用的用户反馈来源都列在其报告中。SolidCraft 的错误跟踪器不计入其中。"
     },
     "rev:solidcraft:cred[0].text": {
       "h": "a25a28ec6ca2",
@@ -173,8 +173,8 @@
       "t": "我可以修改零件而不必重新绘制吗？"
     },
     "rev:solidcraft:story:revise-a-part.b[0].t[0]": {
-      "h": "b7e291444a56",
-      "t": "**如果零件是在 SolidCraft 中设计的，只需更改草图中的尺寸，零件就会重新生成。**对于安装板，您可以加宽螺栓孔，或将孔移得离边缘更远。"
+      "h": "761594620edb",
+      "t": "**双击草图中的尺寸并输入新大小。**对于已拉伸的零件，打开 Parameters 并在其中修改尺寸。保存并重新打开后，新尺寸得以保留。"
     },
     "rev:solidcraft:story:revise-a-part.b[1].t[0]": {
       "h": "bd5c4d03f407",
@@ -213,12 +213,12 @@
       "t": "AI 能帮我绘制零件吗？"
     },
     "rev:solidcraft:story:build-with-ai.b[0].t[0]": {
-      "h": "88ce71a2ae47",
-      "t": "**您可以在桌面版中让 AI 助手生成初稿。**一位用户给 Codex 一张铅笔草图照片和一段文字说明，得到了一份 3D 模型。"
+      "h": "6a3740e5123f",
+      "t": "**Agent-Native 的聊天无法为我们构建零件。**它能看到设计，但没有修改设计的工具。SolidCraft 的内置助手已被禁用。"
     },
     "rev:solidcraft:story:build-with-ai.b[1].t[0]": {
-      "h": "43ed8fa54d2f",
-      "t": "在桌面应用中，"
+      "h": "bf0a665e02e4",
+      "t": "在 SolidCraft 自带的桌面应用中， "
     },
     "rev:solidcraft:story:build-with-ai.b[1].t[1]": {
       "h": "94b740d182ac",
@@ -229,8 +229,8 @@
       "t": "。你可以撤销一次请求产生的所有更改。"
     },
     "rev:solidcraft:story:build-with-ai.b[2].t[0]": {
-      "h": "2c42576571fe",
-      "t": "我们还没有亲自试过那个助手，所以没有验证它给出的尺寸是否准确。"
+      "h": "81536e8f9ccf",
+      "t": "一位用户表示用 Codex 把一张铅笔草图和一段文字说明转换成了 3D 模型。我们尚未检查该零件的尺寸。"
     },
     "rev:solidcraft:story:3d-printing.heading": {
       "h": "6127fee7e1e3",
@@ -325,12 +325,12 @@
       "t": "什么是模组"
     },
     "rev:solidcraft:rep:fb[0].love": {
-      "h": "457d6aed2b22",
-      "t": "一位用户提到，**一个尺寸**就能驱动整个模型。另一位用户觉得，用 SOLIDWORKS 制作零件比用 FreeCAD 快。"
+      "h": "52d5b517b395",
+      "t": "只需修改单个尺寸即可**更新整个模型**。"
     },
     "rev:solidcraft:rep:fb[0].miss": {
-      "h": "f477c5f6eac3",
-      "t": "一位用户反映，SolidCraft 会**崩溃、丢失工作内容**，而且文件版本难以管理。"
+      "h": "8ffa9f7b16e1",
+      "t": "**更少的崩溃和更好的文件版本管理**，以防止工作成果丢失。"
     },
     "rev:solidcraft:rep:fb[0].q[0].text": {
       "h": "5e17725fd258",
@@ -357,12 +357,12 @@
       "t": "Family Woodworking，2026年3月13日"
     },
     "rev:solidcraft:rep:fb[1].love": {
-      "h": "a8b4497b54bb",
-      "t": "一位用户通过**铅笔草图和简短描述生成了 3D 模型**。另一位用户用 SolidCraft 制作了可以在家打印的零件。"
+      "h": "1ab97e9d4762",
+      "t": "**将草图转化为 3D 模型**并设计用于打印的零件。"
     },
     "rev:solidcraft:rep:fb[1].miss": {
-      "h": "7dd400f60967",
-      "t": "一位用户在 SolidCraft 遇到**错误和卡顿**后，更喜欢 FreeCAD。"
+      "h": "9f819522ff74",
+      "t": "处理模型时**更少的错误和卡顿**。"
     },
     "rev:solidcraft:rep:fb[1].q[0].text": {
       "h": "1f0fff9737e4",
@@ -401,8 +401,8 @@
       "t": "请对方提供 SLDPRT 零件或 SLDASM 装配体的 STEP 副本。"
     },
     "rev:solidcraft:note:ai-assistant": {
-      "h": "d4ab61caf59c",
-      "t": "用户提到在 SolidCraft 中用 AI 制作零件，但我们还没有测试它的桌面聊天功能。SOLIDWORKS 展示了它的助手如何根据提示添加孔，并让 STEP 和 IGES 零件变得可编辑，但我们无法确认它能否根据描述创建完整零件。"
+      "h": "f072034d97d9",
+      "t": "Agent-Native 的聊天能看到我们的设计，但无法构建零件。SolidCraft 自带的助手需要其独立的桌面应用。SOLIDWORKS 展示了它的助手如何根据提示添加孔，并让 STEP 和 IGES 零件变得可编辑，但我们无法确认它能否根据描述创建完整零件。"
     },
     "rev:solidcraft:note:machining": {
       "h": "f7931d842743",
@@ -413,8 +413,8 @@
       "t": "SOLIDWORKS 的 Professional 和 Premium 版本包含 Visualize，Standard 版本不包含。SolidCraft 表示内置了 Render 工作区。"
     },
     "rev:solidcraft:note:interference": {
-      "h": "6db2d171a595",
-      "t": "SolidCraft 的 STEP 指南说，干涉检查会跳过开放曲面，所以只检查封闭实体。"
+      "h": "357119095f8f",
+      "t": "SolidCraft 找到了两个实体之间的重叠部分。其 STEP 指南说明，该检查会跳过开放曲面。"
     },
     "rev:solidcraft:note:glb-export": {
       "h": "435326df8a4b",
@@ -425,16 +425,16 @@
       "t": "两款软件都可以折弯钣金，并将展开形状保存为 DXF。"
     },
     "rev:solidcraft:note:constrained-sketches": {
-      "h": "8fdd6be89737",
-      "t": "更改尺寸后，零件会重新生成。"
+      "h": "4f8f5016f014",
+      "t": "在 SolidCraft 的 Parameters 对话框中做出的修改在保存并重新打开零件后得以保留。"
     },
     "rev:solidcraft:note:assembly-motion": {
       "h": "db2d55abfb66",
       "t": "SOLIDWORKS 将连接称为配合关系。SolidCraft 将其称为关节。"
     },
     "rev:solidcraft:note:dimensioned-drawings": {
-      "h": "12cab7cdb429",
-      "t": "两款软件都可以制作包含多个视图和尺寸的工程图纸。"
+      "h": "832039e9fc6c",
+      "t": "SolidCraft 将模型尺寸引入了工程图，但线条存在重叠，且自动建议不可用。"
     },
     "rev:solidcraft:note:step-files": {
       "h": "c6f13110a373",
@@ -449,16 +449,16 @@
       "t": "为曲面指定厚度，使其可以制造。"
     },
     "rev:solidcraft:note:threads": {
-      "h": "db751d24933b",
-      "t": "两款软件都可以创建真实螺纹。"
+      "h": "527c65046c91",
+      "t": "在 SolidCraft 中，我们放置了一个 M5 螺纹孔。我们没有检查螺旋几何形状。"
     },
     "rev:solidcraft:note:exploded-views": {
       "h": "5a6bf87c60b1",
       "t": "将装配体拆开展示其组合方式。"
     },
     "rev:solidcraft:note:iges-files": {
-      "h": "8599d1d7ee0e",
-      "t": "一种较旧的交换格式，部分供应商仍会要求使用。"
+      "h": "3cbba8d2206c",
+      "t": "SolidCraft 重新打开了其导出的 IGES 文件。"
     },
     "rev:solidcraft:note:mesh-import": {
       "h": "cb57e0954023",
@@ -489,8 +489,8 @@
       "t": "需要 Premium 套餐。"
     },
     "orig:solidworks:perf.summary": {
-      "h": "c3f52fcdce09",
-      "t": "**SolidCraft 在 Windows 上打开大型模型、移动零件和导出模型的速度最快。** SOLIDWORKS 打开模型和移动零件都比 FreeCAD 快，但 FreeCAD 导出要快得多。该模型使用了许多相同的零件，因此其他设计的结果可能不同。"
+      "h": "d3f5585b5882",
+      "t": "**在 Windows 上，SolidCraft 在打开大型模型、移动零件和导出模型三项操作中都最快。** SOLIDWORKS 打开模型和移动零件比 FreeCAD 快，但 FreeCAD 导出快得多。该模型使用了许多相同的零件，因此其他设计的结果可能不同。\n\nFreeCAD 的移动操作只有第一次较慢。"
     },
     "orig:solidworks:perf.scope": {
       "h": "428ce516df11",
@@ -597,16 +597,16 @@
       "t": "SolidCraft 中有一块带孔的板。Check bed fit 显示，该部件在全部 6 种位置上都放得进打印机热床。随后将间隙改为 25 mm，然后关闭对话框。"
     },
     "rev:solidcraft:story:revise-a-part.clip.alt": {
-      "h": "f0f907738db2",
-      "t": "SolidCraft 网页应用正在编辑 Sample Plate 上的 Holes 草图，将一个螺栓孔的直径从 10.10 mm 改为 16.00 mm，使 3D 板件重新构建，然后撤销更改并恢复到原始尺寸"
+      "h": "06c3b995cee5",
+      "t": "SolidCraft 草图中的一个孔改变了尺寸。在完成草图前该修改被撤销。"
     },
     "rev:solidcraft:story:inspect-a-section.clip.alt": {
       "h": "c2f9cf3ad4cd",
       "t": "SolidCraft 显示其内置的 Sample Plate 零件，打开 25 mm 的 Section Analysis 会切出一个剖面，穿过中央轴套孔和两侧的孔，让每个孔都明显贯通，然后关闭剖面恢复实心板材"
     },
-    "rev:solidcraft:quickTake": {
-      "h": "16341e257613",
-      "t": "要把零件送往切片软件时，请使用 **SolidCraft**。需要直接连接请选择桌面应用。"
+    "rev:solidcraft:method[5][0]": {
+      "h": "43fcab7af548",
+      "t": "每款应用的用户反馈来源都列在其报告中。SolidCraft 的错误跟踪器不计入其中。"
     }
   }
 }

@@ -7,8 +7,6 @@ export const helio: AppGuide = {
   id: "helio",
   name: "Helio",
   path: "/apps/reviews/helio/",
-  quickTake:
-    "Try a different ending in **Helio** on Mac and return to a saved version. Record vocals elsewhere.",
   title: "Helio review: A free, calm place to write music in 2027",
   description:
     "Helio is a free app for writing melodies and chords on one shared note grid. Recording voices or guitar and mixing happen in another app.",
@@ -30,7 +28,7 @@ export const helio: AppGuide = {
   ],
   verdict: {
     intro:
-      "Spot a wrong note before you hear it. **Helio** highlights your chosen scale behind both melody and bass.",
+      "**Helio** puts melodies, chords and bass on one grid so you can write parts together. You’ll need another app to record vocals or guitar.",
     good: [
       "**It helps you stay in key.** Name a scale and its rows turn lighter, so a wrong note stands out before you hear it. Helio’s chord menu also starts with chords that fit.",
       "**You can sketch on a phone.** Helio has mobile and desktop editions. If you start a tune on your phone, you’ll need to move the file to your computer yourself.",
@@ -221,8 +219,8 @@ export const helio: AppGuide = {
   reports: [
     {
       name: "Ableton Live",
-      love: "**One group changed how they write songs.** They try ideas in Session View and leave the order of the song until mixdown. Another musician enjoys its simplicity.",
-      miss: "**Stability matters on stage.** One musician reports crashes in almost every session. Another had trouble running Live on Linux.",
+      love: "**Trying ideas in Session View** before deciding on the order of a song.",
+      miss: "**Stability during live performances.** Feedback also mentions problems running Live on Linux.",
       quotes: [
         {
           text: "I love Ableton and use it a ton, but man does it crash almost every session for me",
@@ -246,8 +244,8 @@ export const helio: AppGuide = {
     },
     {
       name: "Helio",
-      love: "**The chord suggestions stand out.** One musician singled out the wheel that suggests chords. Another liked how smoothly the interface responds.",
-      miss: "**The note names can take getting used to.** One musician wanted to see E-flat where Helio showed D-sharp.",
+      love: "**Chord suggestions** and a responsive interface.",
+      miss: "**More control over note names**, such as choosing E-flat instead of D-sharp.",
       quotes: [
         {
           text: "I really liked the UI of this app. It feels very smooth and looks amazing",

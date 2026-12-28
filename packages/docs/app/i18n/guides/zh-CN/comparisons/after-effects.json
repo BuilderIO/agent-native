@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:after-effects:lead": {
-      "h": "77cdca049405",
-      "t": "**你打算如何交付动画？** EffectCraft 从命令行导出了 ProRes，但我们网页导出 H.264 失败了。"
+      "h": "d26abc3d6693",
+      "t": "**每周数据图表可以复用同一套动画。**而定制特效镜头则需要对每个图层进行更精细的控制。"
     },
     "alt:after-effects:quickTake": {
-      "h": "18a9ee04a175",
-      "t": "**EffectCraft** 无截止压力，适合从命令行做自己频道标题。**HyperFrames** 用新文字重做一个模板。**Adobe After Effects** 留给客户 .aep 和插件。"
+      "h": "69a5cf6e3b85",
+      "t": "需要可复用模板选 **HyperFrames**。\n想通过命令行导出字幕标题用 **EffectCraft**。\n处理客户的 .aep 工程文件和插件时保留 **After Effects**。"
     },
     "alt:after-effects:overview": {
       "h": "780c082899bc",
@@ -153,8 +153,8 @@
       "t": "**它能在 After Effects 无法运行的系统上使用。**一位用户使用它，是因为自己的 macOS 版本太旧，无法运行较新版本的 After Effects。"
     },
     "alt:after-effects:app:effectcraft.rev.bad[0]": {
-      "h": "9723430c7439",
-      "t": "**MP4 导出可能失败。** 在 Get 安装的版本中试了多次，H.264 MP4 导出每次都失败；ProRes 可以，但你要先把那个大文件转换后才能发到网上。"
+      "h": "3b7b2d6c027c",
+      "t": "**要导出 MP4，请将合成添加到渲染队列。** 我们选择了 15 Mbps 的 H.264，并关闭了空闲帧缓存。全部 300 帧均正常解码。"
     },
     "alt:after-effects:app:effectcraft.rev.bad[1]": {
       "h": "8db4fe722e51",
@@ -381,8 +381,8 @@
       "t": "**如果你厌倦了按月付费，在自己的频道上可以用 EffectCraft 做标题、下方字幕条和分层图形。** 开发方仍称其为 alpha 版本，暂不建议用于有截止日期的工作。\n\n**如果你反复制作同一条视频，只是替换文字或数字，或者你已经在使用编程智能体，可以选择 HyperFrames。**\n\n**如果客户给你发送 .aep 文件，你的风格依赖付费插件**，或者延期交付的代价高于订阅费，请继续使用 After Effects。两款免费应用都无法运行 After Effects 插件，也不足以让人放心地完成客户项目。"
     },
     "cmp:after-effects:method": {
-      "h": "9599a38f4a0b",
-      "t": "After Effects 是自身格式的基准，因此兼容性显示为“原生格式”。总体评分不计入这一项。\n\n我们从各应用能做什么、用户如何评价、价格和开发活跃度等方面比较了 After Effects、EffectCraft 和 HyperFrames。功能得分来自各应用的文档和源代码，以及 Adobe 自己的帮助页面。\n\n我们综合不同来源的一手意见。有问题跟踪器和支持论坛帮助我们识别问题，但不计入反馈评级。\n\n我们试用的全部16个已发布的 After Effects 项目（来自 Fortiche 的 py-aep 收藏，包含40个合成且无外部素材）都能在 macOS 26.6.2 的 Chrome 159 中用 EffectCraft 0.26.0 打开；我们核对了名称、尺寸、帧率、时长、图层数量、背景、工作区域和嵌套合成设置；其中三个与已发布数据不同。\n\n我们还在 After Effects 里用公开的视频片段制作了20个不同的项目。它们不是从别人那里下载的项目。\n\n在 EffectCraft 的网页版（0.26.0）中，我们制作的项目里的视频在重新选择每个片段之前一直缺失。\n\n为了做文件检查，我们在 EffectCraft 网页版（0.26.0）中打开每个项目，重新选择每个缺失片段，编辑标题并移动一个关键帧。我们保存每个项目，并在 EffectCraft 中重新打开。\n\n只要缺失一个视频图层，该项目就算不通过。重新选择缺失片段并保存后，20个项目中有8个丢失了视频图层，另外12个项目在 After Effects 中显示了彩条。\n\n我们用 After Effects 打开了20个保存副本中的13个，其中一个已经丢失了视频图层。\n\n另外7个我们没有在 After Effects 中打开，因为它们已经在 EffectCraft 中丢失了视频图层。这13个项目里，标题和移动后的关键帧都保持可编辑。\n\n两个不知道哪个文件是哪个的 AI 模型比较了保留视频图层的12个项目的画面。两个模型都否决了全部12个。\n\n我们先从一个单独的文件夹打开这些保存副本。随后，我们又把这12个项目从存放原项目的文件夹打开，片段就留在原项目期望它们出现的位置。\n\nAfter Effects 显示的仍是同样的彩条。在我们试的那个项目中，把片段放进与项目相同的文件夹后，视频就恢复了。\n\n在另一项单独检查中，After Effects 打开了一个带移动后关键帧的简单练习项目，关键帧仍可编辑。\n\n那个项目不在20个项目之列。我们把同样的20个项目运行了两遍。\n\n计数来自第一遍，我们在那一遍重新选择了缺失片段。看到那个结果后，我们再跑一遍，这次放着缺失片段不动。After Effects 打开时，20个项目都保留了视频。网页版中稍宽的 Arial 标题也出现了。\n\n我们查阅了 EffectCraft 的文档和源代码。在网页版（0.26.0）中，三次 H.264 导出全部失败，没有生成视频，ProRes 则可以。\n\n用 EffectCraft 0.27.0 的 Mac 命令行工具在 CPU 上渲染一分钟的1080p 影片，峰值内存占用约为8 GB。\n\n我们用同一工具导出了一条透明的 ProRes 4444 标题，并用 FFmpeg 将其叠加在另一片段上检查。 \n\n我们根据 HyperFrames 的文档和源代码核对了其功能。在 Get 提供的0.10.42编辑器中，我们的两次 MP4 导出在 Mac 上都失败了。命令行工具可以制作 MP4。\n\n为了确认 HyperFrames 0.10.42 能否打开 .aep 文件，我们扫描了 Ubuntu 24.04.5 上命令行版安装的762个文件，没有找到导入器。FFmpeg 没有 .aep 读取器，它打开的 Studio 编辑器只支持导入视频、图片、音频和字体。"
+      "h": "8f66deb1738e",
+      "t": "After Effects 是自身格式的基准，因此兼容性显示为“原生格式”。总体评分不计入这一项。\n\n我们从各应用能做什么、用户如何评价、价格和开发活跃度等方面比较了 After Effects、EffectCraft 和 HyperFrames。功能得分来自各应用的文档和源代码，以及 Adobe 自己的帮助页面。\n\n我们综合不同来源的一手意见。有问题跟踪器和支持论坛帮助我们识别问题，但不计入反馈评级。\n\n我们试用的全部16个已发布的 After Effects 项目（来自 Fortiche 的 py-aep 收藏，包含40个合成且无外部素材）都能在 macOS 26.6.2 的 Chrome 159 中用 EffectCraft 0.26.0 打开；我们核对了名称、尺寸、帧率、时长、图层数量、背景、工作区域和嵌套合成设置；其中三个与已发布数据不同。\n\n我们还在 After Effects 里用公开的视频片段制作了20个不同的项目。它们不是从别人那里下载的项目。\n\n在 EffectCraft 的网页版（0.26.0）中，我们制作的项目里的视频在重新选择每个片段之前一直缺失。\n\n为了做文件检查，我们在 EffectCraft 网页版（0.26.0）中打开每个项目，重新选择每个缺失片段，编辑标题并移动一个关键帧。我们保存每个项目，并在 EffectCraft 中重新打开。\n\n只要缺失一个视频图层，该项目就算不通过。重新选择缺失片段并保存后，20个项目中有8个丢失了视频图层，另外12个项目在 After Effects 中显示了彩条。\n\n我们用 After Effects 打开了20个保存副本中的13个，其中一个已经丢失了视频图层。\n\n另外7个我们没有在 After Effects 中打开，因为它们已经在 EffectCraft 中丢失了视频图层。这13个项目里，标题和移动后的关键帧都保持可编辑。\n\n两个不知道哪个文件是哪个的 AI 模型比较了保留视频图层的12个项目的画面。两个模型都否决了全部12个。\n\n我们先从一个单独的文件夹打开这些保存副本。随后，我们又把这12个项目从存放原项目的文件夹打开，片段就留在原项目期望它们出现的位置。\n\nAfter Effects 显示的仍是同样的彩条。在我们试的那个项目中，把片段放进与项目相同的文件夹后，视频就恢复了。\n\n在另一项单独检查中，After Effects 打开了一个带移动后关键帧的简单练习项目，关键帧仍可编辑。\n\n那个项目不在20个项目之列。我们把同样的20个项目运行了两遍。\n\n计数来自第一遍，我们在那一遍重新选择了缺失片段。看到那个结果后，我们再跑一遍，这次放着缺失片段不动。After Effects 打开时，20个项目都保留了视频。网页版中稍宽的 Arial 标题也出现了。\n\n我们查阅了 EffectCraft 的文档和源代码。在网页版（0.26.0）中，三次 H.264 导出均失败，ProRes 则可以。在后来的测试中，我们在 Mac 上的 Chrome 中打开了同一网页版构建，关闭空闲帧缓存，并在渲染队列中选择了 15 Mbps 的 H.264。全部 300 帧均以 1080p 和 25 fps 正常解码。我们没有记录这次运行的耗时。\n\n用 EffectCraft 0.27.0 的 Mac 命令行工具在 CPU 上渲染一分钟的1080p 影片，峰值内存占用约为8 GB。\n\n我们用同一工具导出了一条透明的 ProRes 4444 标题，并用 FFmpeg 将其叠加在另一片段上检查。 \n\n我们根据 HyperFrames 的文档和源代码核对了其功能。在 Get 提供的0.10.42编辑器中，我们的两次 MP4 导出在 Mac 上都失败了。命令行工具可以制作 MP4。\n\n为了确认 HyperFrames 0.10.42 能否打开 .aep 文件，我们扫描了 Ubuntu 24.04.5 上命令行版安装的762个文件，没有找到导入器。FFmpeg 没有 .aep 读取器，它打开的 Studio 编辑器只支持导入视频、图片、音频和字体。"
     },
     "cmp:after-effects:row:keyframes.note": {
       "h": "caf441139822",
@@ -413,8 +413,8 @@
       "t": "HyperFrames 展示了如何用代码让渐变从字母形状中显现出来。我们无法确认它是否支持把另一个视频轨道用作蒙版。"
     },
     "cmp:after-effects:row:mp4.note": {
-      "h": "f8493af8ab5a",
-      "t": "EffectCraft 标明支持 MP4 导出，但在 Get 安装的版本中试了多次，H.264 导出每次都失败。HyperFrames 可以从命令行制作 MP4，但在 Get 安装的 Mac 编辑器中导出失败，因为它找不到也下载不了 Chrome。"
+      "h": "720ff06714d6",
+      "t": "先测试一段短视频导出。EffectCraft 0.26.0 在 Mac 上的 Chrome 中成功导出了 12 秒 1080p MP4，此前三次尝试均失败。HyperFrames 通过命令行生成了 MP4，但在此前的测试中，其 Mac 编辑器无法找到或下载 Chrome。"
     },
     "cmp:after-effects:row:nesting.note": {
       "h": "202d2ab3d83f",
@@ -441,12 +441,12 @@
       "t": "两款免费应用都无法运行它们。请在 After Effects 中渲染镜头，再作为素材导入。"
     },
     "cmp:after-effects:fb[0].love": {
-      "h": "25e64c6ae674",
-      "t": "**在动态视觉效果方面，没有其他应用能与之相比。** 两个人表示，没有其他应用能与它接近。另一个人说，它的插件、教程和模板实用得让人无法忽视。"
+      "h": "577d98537410",
+      "t": "**动态图形设计**，背后有丰富的插件和教程支持。"
     },
     "cmp:after-effects:fb[0].miss": {
-      "h": "02cc2500ada0",
-      "t": "**速度更慢。** 有人称它“慢得要命”，并表示换用新电脑似乎也没多大帮助。"
+      "h": "eacf2b7167a1",
+      "t": "**更快的运行性能**，即使在较新硬件上也是如此。"
     },
     "cmp:after-effects:fb[0].q[0].text": {
       "h": "bcf349713433",
@@ -473,8 +473,8 @@
       "t": "Hacker News，2021 年"
     },
     "cmp:after-effects:fb[1].miss": {
-      "h": "4f23b3a6ebad",
-      "t": "**一位评测者的 wiggle 表达式弄坏了一个图层。** EffectCraft 提醒了他们，他们改用普通数学表达式重写。"
+      "h": "a26e81c28690",
+      "t": "**更可靠的表达式支持**，包括抖动（wiggle）效果。"
     },
     "cmp:after-effects:fb[1].q[0].text": {
       "h": "c4a16d672246",
@@ -485,8 +485,8 @@
       "t": "GitHub，2026"
     },
     "cmp:after-effects:fb[2].love": {
-      "h": "d5cb372f0d3b",
-      "t": "**一个实用的初稿。** 有人说，第一个版本让这项工作变得可行，尽管之后还需要大量打磨。"
+      "h": "a52075d7b4f9",
+      "t": "**实用的初稿**，为剪辑师提供起步基础。"
     },
     "cmp:after-effects:fb[2].q[0].text": {
       "h": "a9f0580528c3",
@@ -581,8 +581,8 @@
       "t": "**三款应用都能制作动画标题。**到了特效镜头，差距就显现出来了：HyperFrames 没有绿幕抠像工具，也没有通用的运动跟踪器。\n\nEffectCraft 列出的工具大多与 After Effects 相同，但无法加载旧项目可能用到的插件或 .ffx 预设。"
     },
     "cmp:after-effects:fb[1].love": {
-      "h": "1e812181e71b",
-      "t": "**让旧款 Mac 重获新生。**一位用户的 macOS 无法运行较新版本的 After Effects，并称 EffectCraft 改变了他们的工作方式。"
+      "h": "3b88776170e9",
+      "t": "**支持无法运行新版 After Effects 的老款 Mac**。"
     },
     "cmp:after-effects:fb[1].q[1].text": {
       "h": "753e499bff06",
@@ -593,8 +593,8 @@
       "t": "Hashnode，2026"
     },
     "orig:after-effects:perf.summary": {
-      "h": "96d503c6ebb0",
-      "t": "**在 EffectCraft 中渲染会慢得多。** 渲染耗时约为 After Effects 的十倍，而构建预览和逐帧查看预览的差距要小得多。\n\n这些计时用的是一个只含图形的动画，因此含有视频、文字或效果的项目表现可能不同。"
+      "h": "9f9d8c842afe",
+      "t": "**预计 EffectCraft 的渲染会慢得多。** 渲染方面 After Effects 遥遥领先，而构建和逐帧浏览预览的速度较为接近。\n\n这些计时使用的是仅含图形的动画，因此包含视频、文字或特效的项目表现可能不同。"
     },
     "orig:after-effects:perf.scope": {
       "h": "b8e3637e53ec",
@@ -613,16 +613,16 @@
       "t": "我们如何计时，以及每次运行的结果"
     },
     "cmp:after-effects:fb[2].miss": {
-      "h": "7102132bf46e",
-      "t": "**时间线编辑更快。** Linux 上一位用户觉得它慢得难受，尽管小修改还是有用。"
+      "h": "e5f509d63bff",
+      "t": "在 Linux 上实现**更流畅的时间轴剪辑**。"
     },
     "cmp:after-effects:trial.metric": {
       "h": "e624ef9f0d57",
       "t": "Mac 上的 After Effects 和 EffectCraft"
     },
     "cmp:after-effects:trial.summary": {
-      "h": "96d503c6ebb0",
-      "t": "**在 EffectCraft 中渲染会慢得多。** 渲染耗时约为 After Effects 的十倍，而构建预览和逐帧查看预览的差距要小得多。\n\n这些计时用的是一个只含图形的动画，因此含有视频、文字或效果的项目表现可能不同。"
+      "h": "9f9d8c842afe",
+      "t": "**预计 EffectCraft 的渲染会慢得多。** 渲染方面 After Effects 遥遥领先，而构建和逐帧浏览预览的速度较为接近。\n\n这些计时使用的是仅含图形的动画，因此包含视频、文字或特效的项目表现可能不同。"
     },
     "cmp:after-effects:trial.method": {
       "h": "f88456ae385d",
@@ -649,20 +649,36 @@
       "t": "每项任务三轮的中位数 · Mac · 2026年12月27日"
     },
     "cmp:after-effects:add[0].summary": {
-      "h": "15ec06cd865e",
-      "t": "**在 Mac 上，HyperFrames 渲染这些视频的速度约为 EffectCraft 网页版的两到五倍。**HyperFrames 用时 5.5 到 19 秒，EffectCraft 用时 16 到 92 秒。"
+      "h": "eeaa957b11b3",
+      "t": "**在 Mac 上，HyperFrames 渲染这些视频的速度远快于 EffectCraft 网页版。**"
     },
     "cmp:after-effects:add[0].method": {
       "h": "3cf9a4ada665",
       "t": "我们为两款应用搭建了相同的三个 12 秒无声场景：大量移动的彩色矩形、三个淡入的标题，以及两张图片加一段视频素材。每款应用都在同一台搭载 M4 芯片、16 GB 内存、运行 macOS 27.2 的 Mac 上，保存了 1920 × 1080、每秒 25 帧、共 300 帧的 ProRes 422 HQ 视频。我们使用 HyperFrames 命令行工具 0.10.42，以及在 Chrome 159.0.8154.113 中运行的 EffectCraft 网页版 0.26.0。EffectCraft 从点击 Render 开始计时，HyperFrames 从渲染命令启动开始计时，两者都在视频文件写完时结束。我们交替决定先运行哪款应用，第一轮从 EffectCraft 开始。这些评级只涉及渲染，不包括预览或剪辑。EffectCraft 相对 After Effects 的评级来自另一项测试。在配备 NVIDIA L4 显卡的 Linux 上渲染其他场景时，EffectCraft 更快。"
     },
     "alt:after-effects:app:effectcraft.slides[3].alt": {
-      "h": "95daf58e058b",
-      "t": "EffectCraft 的时间轴下方打开着图表视图，曲线上显示速度控制柄。"
+      "h": "7f7cc23d213d",
+      "t": "在 EffectCraft 的图表视图中编辑曲线。"
     },
     "alt:after-effects:app:effectcraft.slides[3].clip.alt": {
-      "h": "95daf58e058b",
-      "t": "EffectCraft 的时间轴下方打开着图表视图，曲线上显示速度控制柄。"
+      "h": "7f7cc23d213d",
+      "t": "在 EffectCraft 的图表视图中编辑曲线。"
+    },
+    "orig:after-effects:ch[0].fit": {
+      "h": "8932a3f505ba",
+      "t": "适合在 Mac 和 Windows 上制作动态图形，个人免费但非开源"
+    },
+    "orig:after-effects:ch[1].fit": {
+      "h": "1d8afc4da2b4",
+      "t": "适合制作 3D 标题与合成，免费且开源"
+    },
+    "orig:after-effects:ch[2].fit": {
+      "h": "54eee91fdcc6",
+      "t": "适合基于节点的合成，免费且开源"
+    },
+    "orig:after-effects:ch[3].fit": {
+      "h": "6a2c0dfc3d29",
+      "t": "适合动态图形与合成，免费但非开源"
     }
   }
 }

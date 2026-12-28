@@ -57,8 +57,8 @@
       "t": "如果您使用较新的 Mac，想要一款简单的照片编辑器，而且主要是分享成品图片，Compositor 很适合您。如果您需要交换分层 PSD 文件，建议继续使用 Photoshop。"
     },
     "rev:compositor:v.intro": {
-      "h": "5afb05a95703",
-      "t": "在 **Compositor** 里仍可编辑的标题，在把海报发给 Photoshop 时可能变成像素。"
+      "h": "b5ee04383d2a",
+      "t": "**Compositor** 非常适合在 Apple 芯片的 Mac 上快速编辑照片。如果客户需要编辑 PSD 中的文字，请继续使用 Photoshop。"
     },
     "rev:compositor:v.good[0]": {
       "h": "62e667f35c5d",
@@ -88,21 +88,9 @@
       "h": "1c11885b5099",
       "t": "Compositor 中打开的高山湖泊照片，显示工具栏和“图层”面板"
     },
-    "rev:compositor:slides[0].alt": {
-      "h": "19bc19607a9e",
-      "t": "导入 Compositor 的 Riviera 旅行海报，包含五个独立图层"
-    },
-    "rev:compositor:slides[0].caption": {
-      "h": "28c782d58d63",
-      "t": "五个图层仍然各自独立。"
-    },
-    "rev:compositor:slides[1].alt": {
-      "h": "ec5903d2b3a0",
-      "t": "Compositor 中太阳已移到左侧、位于 Riviera 海岸线后方的画面"
-    },
     "rev:compositor:perf": {
-      "h": "35d5243d7b34",
-      "t": "在同一台 Mac 上，**Compositor 打开大型 Photoshop 文件并导出全尺寸 PNG 所花的时间大约只有 PhotoCraft 的一半。** 它保存分层 PSD 也更快，大约快三分之一秒。"
+      "h": "83e45d2b5490",
+      "t": "在同一台 Mac 上，**Compositor 打开大型 Photoshop 文件并导出全尺寸 PNG 的速度远快于 PhotoCraft。** 保存分层 PSD 也略快一些。"
     },
     "rev:compositor:method[0][0]": {
       "h": "3cbe3aa032c0",
@@ -373,12 +361,12 @@
       "t": "查看应用要求"
     },
     "rev:compositor:rep:fb[0].love": {
-      "h": "e4076cf15fc9",
-      "t": "适合专业工作的工具。几位用户给 Photoshop 的评价远高于 GIMP。一位用户喜欢**生成式填充**，可以用于“给墙面添上一排砖之类的日常操作”。"
+      "h": "9c86e2ec5b35",
+      "t": "**专业级编辑工具**，包括用于日常修图的 Generative Fill。"
     },
     "rev:compositor:rep:fb[0].miss": {
-      "h": "7bdcaeb02fb3",
-      "t": "**界面更简单**，价格也更低。一位用户形容它是“菜单里套菜单，菜单里还有对话框”。另一位用户说自己“真的受够了每月花 $90 订阅 Photoshop、Illustrator 和 Acrobat”。"
+      "h": "cd485ae24534",
+      "t": "**更简洁的菜单和更低的价格。**"
     },
     "rev:compositor:rep:fb[0].q[0].text": {
       "h": "291278d3ba50",
@@ -409,8 +397,8 @@
       "t": "Compositor 的代码可以读取曲线调整，但在我们的示例文件中没有带来可见变化。它也不会将调整图层包含在导出的 PSD 中。"
     },
     "rev:compositor:note:smart-filters": {
-      "h": "9055b0177b27",
-      "t": "Photoshop 会保留智能对象和滤镜的可编辑性。Compositor 会将导入的智能对象转成普通像素图层。"
+      "h": "cbbdae994797",
+      "t": "在 Mac 版 Compositor 2.2.1 中保存、退出并重新打开文件后，高斯模糊滤镜图层仍保持可编辑。我们只测试了这一个滤镜。导入的 Photoshop 智能对象会变成像素图层。"
     },
     "rev:compositor:note:history": {
       "h": "ef4a7290d06a",
@@ -489,16 +477,16 @@
       "t": "**在 Mac 上，Compositor 比 Photoshop 更早打开大型 PSD 并存好 PNG。** 在另一项使用较小文件的 Mac 测试中，Photoshop 在它与 GIMP、PhotoCraft 之间最快。"
     },
     "orig:photoshop:perf.scope": {
-      "h": "b5b2bf470a5c",
-      "t": "三项 Mac 测试和一项 Linux 测试，各三项任务 · 2026 年 12 月 26 日至 28 日"
+      "h": "7d2abc706ee1",
+      "t": "两项 Mac 测试和一项 Linux 测试，各三项任务 · 2026年12月26日至28日"
     },
     "orig:photoshop:perf.method": {
       "h": "379077ebf2a4",
       "t": "2026 年 12 月 26 日，我们在同一台 Mac mini（M4，10 核，16 GB 内存，macOS 26.6.2，1920 × 1080 显示器）上运行了 Mac 应用 Compositor 1.9.5（build 91）以及在 Google Chrome 159.0.8154.113 中运行的网页版 PhotoCraft 0.24.6。两款应用在同一台 Mac 上分不同会话离线运行，并未交替进行。我们尚未对本页面部分功能检查所使用的 Compositor 2.1.1 进行计时。练习之后，每款应用针对一个合成的未压缩 8192 × 6144 RGB PSD（604 MB，包含三个不透明的 8 位栅格图层）各运行了三轮计入成绩的测试，每项任务取中间值。在每轮 PhotoCraft 测试前，我们都将文件夹窗口恢复到相同的初始状态。打开耗时从在选择器中确认文件开始，直到画布最后一次可见重绘，并点击中间图层以确认编辑器响应为止，其中包括 PhotoCraft 的内存确认提示。PhotoCraft 得分为 74.66，略低于 75 分的 B 档门槛。在 Compositor 中，当我们的计时器判定图片已就绪时，打开对话框的痕迹仍在淡淡消退。其打开时间可能最多偏短约 53 ms，届时 PhotoCraft 的评分可能会达到 B。PNG 导出和分层 PSD 保存从执行命令开始计时，直到文件最后一次变化为止，不含路径输入和五秒稳定性检查。在查看耗时数据前，我们亲自检查了每一张生成的图片，并逐像素核对了 PNG、PSD 预览图以及全部三个图层。这些都是简单的图像图层，因此该测试不能说明文本、蒙版或效果的可编辑性如何保留。我们在与 GIMP 和 PhotoCraft 的单独测试中对 Photoshop 进行了计时，结果见下文。"
     },
     "orig:photoshop:perf.limits": {
-      "h": "b4b34fbb932b",
-      "t": "在与 GIMP、PhotoCraft 的测试中，Photoshop 的任务由脚本执行，因此其时间不含菜单和对话框。文件只有简单的图像图层。"
+      "h": "a0ce20177179",
+      "t": "测试文件只包含简单的图像图层。"
     },
     "orig:photoshop:perf.evidence": {
       "h": "807d499e54d6",
@@ -681,8 +669,8 @@
       "t": "OSXDaily，2026"
     },
     "rev:compositor:method[6][0]": {
-      "h": "cc1f058044a1",
-      "t": "抠图和对象移除使用默认设置进行测试，抠图也尝试了“高级”选项。这些测试不计入功能评分。"
+      "h": "da5df6de8837",
+      "t": "抠图和对象移除使用默认设置进行测试，抠图也尝试了“高级”选项。在功能评分中，仅部分可用的工具按一半计分。"
     },
     "rev:compositor:method[6][1]": {
       "h": "4aa70c3663f9",
@@ -696,9 +684,9 @@
       "h": "131851b927e3",
       "t": "Mac 版 Compositor 1.9.5 里有一张合成图层海报，由海天与沙地渐变、太阳圆盘和 WORKSHOP 标题文本层组成，双击标题输入 ATELIER 会编辑画布上的词而图层名仍为 WORKSHOP，然后撤销恢复 WORKSHOP"
     },
-    "rev:compositor:quickTake": {
-      "h": "99034c589d6d",
-      "t": "在 Apple silicon 上做自己的图形请选择 **Compositor**。期待可编辑 PSD 的客户请保留 Photoshop。"
+    "rev:compositor:slides[0].alt": {
+      "h": "f525db79a677",
+      "t": "Riviera 海报在 Compositor 中打开，包含五个独立图层。"
     }
   }
 }

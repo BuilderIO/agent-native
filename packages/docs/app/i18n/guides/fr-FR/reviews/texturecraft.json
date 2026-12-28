@@ -105,8 +105,8 @@
       "t": "Appareil photo en gris dans le mode de cuisson de TextureCraft, avec une liste de cartes à cuire à gauche"
     },
     "rev:texturecraft:perf": {
-      "h": "1ab58ca4dede",
-      "t": "**TextureCraft a créé un projet et précalculé ses maps plus vite que Substance 3D Painter.** Painter a exporté les textures en environ deux fois moins de temps.\n\nLa note de vitesse concerne l’application Mac de TextureCraft, version 0.7.4. Get ouvre la version web, 0.7.3, qui n’a pas encore de note de vitesse."
+      "h": "40e07e95b080",
+      "t": "Cette note concerne la version web de TextureCraft, qui est celle installée par Get. Elle était bien plus lente que l’application Mac de l’éditeur sur le même Mac. Pour les tâches lourdes, utilisez l’application Mac de l’éditeur. C’est celle que nous avons chronométrée face à Substance Painter."
     },
     "rev:texturecraft:method[0][0]": {
       "h": "243ac3c9dad7",
@@ -337,8 +337,8 @@
       "t": "Le signalement sur la taille des fichiers"
     },
     "rev:texturecraft:rep:fb[0].miss": {
-      "h": "370b2c93eeca",
-      "t": "**Problèmes de démarrage et contrôle du pinceau.** Un utilisateur Windows n’a pas réussi à lancer trois anciennes versions. Un autre indique qu’il est difficile de modifier la taille du pinceau avec un stylet sans aussi changer la dureté."
+      "h": "852abd80ffe9",
+      "t": "**Un contrôle du pinceau plus simple au stylet.** Les premières versions Windows ont aussi fait l’objet de signalements d’échecs au démarrage."
     },
     "rev:texturecraft:rep:fb[0].q[0].text": {
       "h": "6344b8813616",
@@ -441,20 +441,20 @@
       "t": "Une machine à peindre verte avec des pots de couleur dans Substance 3D Painter, les matériaux à gauche et les calques à droite"
     },
     "orig:substance-3d-painter:perf.summary": {
-      "h": "1ab58ca4dede",
-      "t": "**TextureCraft a créé un projet et précalculé ses maps plus vite que Substance 3D Painter.** Painter a exporté les textures en environ deux fois moins de temps.\n\nLa note de vitesse concerne l’application Mac de TextureCraft, version 0.7.4. Get ouvre la version web, 0.7.3, qui n’a pas encore de note de vitesse."
+      "h": "a4c8104e21fc",
+      "t": "**TextureCraft a créé un projet et précalculé ses maps plus vite que Substance 3D Painter** sur un Mac, où Painter effectue le précalcul sur le processeur. Painter a exporté les textures bien plus vite.\n\nLe B à côté de Painter concerne l’application Mac TextureCraft. Get installe la version web, plus lente, qui a obtenu un D face à l’application Mac."
     },
     "orig:substance-3d-painter:perf.scope": {
-      "h": "9da785302ae0",
-      "t": "Temps médians pour trois tâches sur un Mac à puce M4 · 27 décembre 2026"
+      "h": "b03eaf939d88",
+      "t": "Temps médians pour trois tâches sur un Mac à puce M4 · 28 décembre 2026"
     },
     "orig:substance-3d-painter:perf.method": {
-      "h": "800792e1d407",
-      "t": "Le 27 décembre 2026, nous avons lancé les apps Mac Substance 3D Painter 12.2.1 et TextureCraft 0.7.4 sur un Mac mini équipé d’une puce Apple M4, de 16 Go de mémoire et de macOS 26.6.2. Nous avons créé une sphère de test avec trois ensembles de textures. Le modèle basse définition a 12,288 faces et le modèle haute définition 589,824. Les tâches étaient de créer un projet en 4,096 pixels à partir du modèle basse définition, de précalculer les maps de normales, d’occlusion ambiante et de courbure des trois ensembles en 4,096 pixels sans anticrénelage, et d’exporter 18 fichiers PNG en 4,096 pixels et 8 bits. Nous avons fermé et rouvert chaque app avant chaque tâche. Chaque chronomètre démarre à l’action qui lance la tâche et s’arrête au dernier changement à l’écran ou, pour l’exportation, quand le dernier fichier est écrit et que l’app indique qu’elle a terminé, selon ce qui arrive en dernier. Les apps ont commencé à tour de rôle et le temps du milieu compte pour chaque tâche. Le précalcul a eu trois passages. Les deux autres tâches en ont eu cinq, car les temps de Painter variaient de plus de 15 %. Chaque app dispose d’un dixième de seconde par tâche sans pénalité."
+      "h": "f2f22cce58d1",
+      "t": "Le 28 décembre 2026, nous avons lancé les apps Mac Substance 3D Painter 12.2.1 et TextureCraft 0.7.4 sur un Mac mini équipé d’une puce Apple M4, de 16 Go de mémoire et de macOS 26.6.2. Notre sphère de test a un modèle basse définition de 12 288 faces et un modèle haute définition de 589 824 faces. Les tâches étaient de créer un projet en 4 096 pixels à partir du modèle basse définition avec trois ensembles de textures, de précalculer les maps de normales, d’occlusion ambiante et de courbure de la sphère en un seul ensemble de textures en 4 096 pixels sans anticrénelage, et d’exporter 18 fichiers PNG en 4 096 pixels et 8 bits. Le précalcul utilisait 64 rayons d’occlusion ambiante. Nous avons fermé et rouvert chaque app avant chaque passage, seule cette app étant ouverte. Chaque chronomètre démarre à l’action qui lance la tâche et s’arrête au dernier changement à l’écran. Le précalcul se termine quand les trois maps sont terminées et visibles, et l’exportation quand le dernier fichier est écrit ou que l’écran change pour la dernière fois, selon ce qui arrive en dernier. Une exception : environ une seconde après la fin d’une exportation, Painter redessine une fois sa fenêtre, et nous ne l’avons pas compté. Avec ce rafraîchissement, l’exportation de Painter prendrait 2,64 secondes au lieu de 1,64. Les apps ont commencé à tour de rôle et le temps médian de trois passages compte. Chaque app dispose d’un dixième de seconde par tâche sans pénalité."
     },
     "orig:substance-3d-painter:perf.limits": {
-      "h": "11dacb1b5d72",
-      "t": "Painter a précalculé sur le processeur, car il ne propose pas le précalcul sur la puce graphique de ce Mac. TextureCraft a précalculé sur la puce graphique. Le tout premier projet de TextureCraft a pris environ 3 secondes, le temps de préparer une fois ses shaders graphiques. Les temps présentés ici concernent les projets suivants, et nous n’avons pas mesuré la première utilisation de Painter. Les 18 fichiers de TextureCraft pesaient au total 26 % de plus, car il remplit aussi les zones vides de certaines maps. ArmorPaint et Material Maker ont été chronométrés sous Linux, Painter et TextureCraft sur un Mac."
+      "h": "c592e2651e7b",
+      "t": "Painter a précalculé sur le processeur, car il ne propose pas le précalcul sur la puce graphique de ce Mac. TextureCraft a précalculé sur la puce graphique. Les 18 fichiers de TextureCraft pesaient au total 26 % de plus, car il remplit aussi les zones vides de certaines maps. ArmorPaint et Material Maker ont été chronométrés sous Linux, Painter et TextureCraft sur un Mac."
     },
     "orig:substance-3d-painter:perf.evidence": {
       "h": "807d499e54d6",
@@ -499,10 +499,6 @@
     "rev:texturecraft:story:game-textures.clip.alt": {
       "h": "5ed29f06f67e",
       "t": "Dans TextureCraft, Budget maps liste la mémoire nécessaire pour les textures d'un vase en briques et de son support. Choisir des formats compressés sans niveaux mip fait passer le total de 29.33 MB à 7 MB. La fenêtre se ferme ensuite."
-    },
-    "rev:texturecraft:quickTake": {
-      "h": "1e9a4751ec88",
-      "t": "Partez de zéro dans **TextureCraft** pour peindre sur une texture à plat et voir chaque coup de pinceau sur le modèle."
     }
   }
 }

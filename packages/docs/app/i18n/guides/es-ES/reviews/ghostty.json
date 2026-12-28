@@ -9,8 +9,8 @@
       "t": "Comprobado en diciembre de 2026 · Ghostty 1.4.0 · Mac y Linux"
     },
     "rev:ghostty:intro": {
-      "h": "ecb16f7c4561",
-      "t": "Ghostty es un terminal gratuito que se abre directamente en el shell, con pestañas, paneles y búsqueda. El resto depende de usted. **Que le resulte sencillo o escueto depende de cuánto haga Warp por usted hoy.**"
+      "h": "5470035104bf",
+      "t": "Ghostty es un terminal gratuito que se abre directamente en la línea de comandos. Puedes dividir la ventana en paneles y empezar a trabajar sin necesidad de una cuenta."
     },
     "rev:ghostty:choice": {
       "h": "3b70a85d663a",
@@ -48,17 +48,13 @@
       "h": "a0dd0d6e168b",
       "t": "**Cámbiese a Ghostty si suele desactivar las funciones extra de Warp.** Es una buena opción para quienes conocen su shell, trabajan sobre todo en un Mac y no tienen inconveniente en ejecutar un agente de programación como Claude Code en una ventana sencilla.\n\nSi usa Linux, piense en cuántas veces vuelve a abrir una ventana llena de paneles.\n\n**Quédese con Warp si depende de su cuadro de texto**, comparte resultados con sus compañeros o usa Windows."
     },
-    "rev:ghostty:activity": {
-      "h": "30df9c2c12f0",
-      "t": "**El código de Ghostty cambió todos los meses de junio a noviembre de 2026.** Sin embargo, hasta noviembre, solo hubo versiones estables en dos meses del año: marzo y octubre. Por eso su nota de Desarrollo es baja."
-    },
     "rev:ghostty:desc": {
       "h": "1532235a59d7",
       "t": "Ghostty es un terminal gratuito con pestañas, paneles divididos y búsqueda. Vea cómo se compara con Warp para los comandos habituales y el trabajo en equipo."
     },
     "rev:ghostty:v.intro": {
-      "h": "a2da5deda771",
-      "t": "**Ghostty** resalta cada coincidencia visible en un registro. Decidir qué comando probar después depende de ti."
+      "h": "7715dc10bc58",
+      "t": "**Ghostty** se adapta a quienes ya conocen su shell. Quédate con Warp si dependes de las sugerencias integradas de comandos o compartes enlaces a los resultados de comandos con compañeros de equipo."
     },
     "rev:ghostty:v.good[0]": {
       "h": "83a7d15fd1de",
@@ -73,8 +69,8 @@
       "t": "**Puede desplegarse sobre las demás apps.** Asígnele un atajo y Ghostty aparecerá para ejecutar un comando rápido y luego volverá a ocultarse. Funciona en Mac y en algunos escritorios de Linux, pero no en GNOME ni X11.\n\nWarp también puede hacerlo."
     },
     "rev:ghostty:v.bad[0]": {
-      "h": "95653cd459fe",
-      "t": "**Tendrá que apañárselas con los comandos.** Algunas shells, como fish, sugieren cómo continuar mientras escribe, pero no hemos confirmado si Ghostty lo hace por sí solo. No puede escribir un comando a partir de una descripción sin un mod para Mac que requiere algo de trabajo para instalar.\n\nWarp hace ambas cosas y le permite editar un comando largo como si fuera un párrafo."
+      "h": "73c07cd3c2a0",
+      "t": "**Tendrá que apañárselas con los comandos.** Ghostty no sugiere comandos mientras escribe; una shell como fish sí puede hacerlo. No puede escribir un comando a partir de una descripción sin un mod para Mac que requiere algo de trabajo para instalar.\n\nWarp hace ambas cosas y le permite editar un comando largo como si fuera un párrafo."
     },
     "rev:ghostty:v.bad[1]": {
       "h": "0288e9431fd2",
@@ -85,38 +81,22 @@
       "t": "**En Linux no puedes restaurar la disposición.** Los ajustes de Ghostty te permiten volver a abrir pestañas y paneles en Mac. En Linux tendrás que colocarlos de nuevo y no hay versión para Windows."
     },
     "rev:ghostty:win.alt": {
-      "h": "55c06dc392eb",
-      "t": "La salida de un registro de Git en Ghostty, con marcas verdes y rojas junto a cada archivo modificado y el indicador de comandos abajo"
-    },
-    "rev:ghostty:slides[0].alt": {
-      "h": "bfd7aa7fccf9",
-      "t": "Ghostty avanza por los resultados de búsqueda en la salida de la terminal."
-    },
-    "rev:ghostty:slides[0].clip.alt": {
-      "h": "bfd7aa7fccf9",
-      "t": "Ghostty avanza por los resultados de búsqueda en la salida de la terminal."
-    },
-    "rev:ghostty:slides[1].alt": {
-      "h": "b0efaa928374",
-      "t": "La paleta de comandos de Ghostty abierta sobre un registro de Git, con acciones divididas, escritas y coincidentes en la lista"
+      "h": "15a80b0093c3",
+      "t": "Ghostty muestra el registro de Git junto a los archivos modificados y git status."
     },
     "rev:ghostty:perf": {
-      "h": "cb0b177082e4",
-      "t": "**Ghostty gestionó una salida enorme mucho más rápido que Warp.** Un registro de servidor enorme tardó en Ghostty aproximadamente un minuto y en Warp más de seis. La salida con color y el texto en japonés también fueron más rápidos en Ghostty."
+      "h": "be55ce466205",
+      "t": "**Ghostty procesó salidas enormes mucho más rápido que Warp**, incluidas las salidas en color y el texto en japonés."
     },
     "rev:ghostty:method[0][0]": {
       "h": "ffa316e2a66c",
       "t": "En diciembre de 2026 comparamos Ghostty 1.4.0 en un Mac M2 Pro con Warp Stable. En Ghostty usamos la búsqueda, los paneles divididos y la paleta de comandos por nuestra cuenta.\n\nEl resto de las funciones de Ghostty, todo lo relacionado con Linux y todo lo de Warp salvo su velocidad se basa en la documentación de cada producto y en la experiencia de quienes los usan. Medimos el tiempo de ambos terminales en un Mac."
     },
     "rev:ghostty:method[1][0]": {
-      "h": "2097f8a6aa28",
-      "t": "Para Desarrollo, contamos los meses con versiones públicas fechadas entre diciembre de 2025 y noviembre de 2026. Warp publicó una versión los doce meses.\n\nLas versiones de prueba de Ghostty no cuentan."
-    },
-    "rev:ghostty:method[2][0]": {
       "h": "e28cebe6a0ef",
       "t": "Agent-Native, que publica esta reseña, también desarrolla el mod Suggest commands."
     },
-    "rev:ghostty:method[3][0]": {
+    "rev:ghostty:method[2][0]": {
       "h": "1ae75edbcf4d",
       "t": "Un modelo de Claude escribió esta reseña, un modelo de GPT la editó y modelos de Gemini y Muse ayudaron a ordenar las opiniones de los usuarios. Sus fabricantes, Anthropic, OpenAI, Google y Meta, desarrollan agentes de programación que compiten con el de Warp."
     },
@@ -184,14 +164,6 @@
       "h": "f14471e4a19a",
       "t": "Divida la ventana en cualquier dirección, arrastre un panel a otro lugar y asigne una pestaña a cada proyecto. Una persona que usa hasta 100 paneles comentó que dejar iTerm2 fue «mucho más fácil de lo que esperaba»."
     },
-    "rev:ghostty:story:panes.b[2].img[0].alt": {
-      "h": "eda3fc157508",
-      "t": "Una ventana de Ghostty con un registro de Git a la izquierda, una lista de archivos modificados arriba a la derecha y el estado de git debajo"
-    },
-    "rev:ghostty:story:panes.b[3].t[0]": {
-      "h": "52e89f73837a",
-      "t": "**En un Mac, necesitas cambiar un ajuste para recuperarlos al salir; en Linux no es posible.** En un Mac, configura window-save-state como always y Ghostty restaurará tus pestañas y paneles. Warp vuelve a abrir las pestañas, los paneles y los resultados recientes de forma predeterminada."
-    },
     "rev:ghostty:story:panes.credit[0]": {
       "h": "949b2bad4e06",
       "t": "Fuentes: "
@@ -227,18 +199,6 @@
     "rev:ghostty:story:search.b[0].t[0]": {
       "h": "fb4eb70f2200",
       "t": "**La búsqueda cubre todo el panel.** Pulsa Command-F en un Mac o Ctrl-Shift-F en Linux para encontrar un error en el historial desplazable."
-    },
-    "rev:ghostty:story:search.b[1].img[0].alt": {
-      "h": "34ab7b454b17",
-      "t": "Ghostty salta entre las líneas coincidentes en la terminal y resalta la coincidencia actual en naranja"
-    },
-    "rev:ghostty:story:search.b[2].t[0]": {
-      "h": "24d320a9690f",
-      "t": "En Mac, puedes pulsar Command-G para ir a la coincidencia siguiente. El cuadro de búsqueda muestra en qué coincidencia estás y cuántas hay."
-    },
-    "rev:ghostty:story:search.b[3].t[0]": {
-      "h": "31d1120d11d9",
-      "t": "**Warp permite acotar mejor la búsqueda.** Puede buscar dentro del resultado de un solo comando u ocultar todas las líneas que no coinciden, algo útil en un registro largo."
     },
     "rev:ghostty:story:search.credit[0]": {
       "h": "949b2bad4e06",
@@ -457,8 +417,8 @@
       "t": "para usar un solo terminal en Mac, Linux y Windows"
     },
     "orig:warp:perf.summary": {
-      "h": "828dcdaa0b0b",
-      "t": "**Ghostty procesó un registro enorme del servidor en aproximadamente un minuto.** Warp tardó más de seis minutos. Ghostty también terminó antes con la salida en color y el texto en japonés, todo en modo de pantalla completa y sin historial para desplazarse."
+      "h": "be55ce466205",
+      "t": "**Ghostty procesó salidas enormes mucho más rápido que Warp**, incluidas las salidas en color y el texto en japonés."
     },
     "orig:warp:perf.scope": {
       "h": "57778abae4c2",
@@ -644,9 +604,21 @@
       "t": "Terminal Ghostty 1.4.0 con tres comandos sintéticos en prompts fieldnotes, donde solo las tres líneas de salida del segundo comando están resaltadas tras Command-triple-click, mientras la línea de comando, los prompts y las salidas vecinas permanecen sin seleccionar",
       "h": "8677792ab28b"
     },
-    "rev:ghostty:quickTake": {
-      "h": "22054268c8e5",
-      "t": "Prueba **Ghostty** como terminal para Mac con un atajo desplegable. En Linux tendrás que reconstruir los diseños de paneles al reabrir."
+    "rev:ghostty:slides[0].alt": {
+      "h": "2cca66c00fca",
+      "t": "Buscando split en la paleta de comandos de Ghostty."
+    },
+    "rev:ghostty:story:panes.b[2].t[0]": {
+      "h": "52e89f73837a",
+      "t": "**En un Mac, necesitas cambiar un ajuste para recuperarlos al salir; en Linux no es posible.** En un Mac, configura window-save-state como always y Ghostty restaurará tus pestañas y paneles. Warp vuelve a abrir las pestañas, los paneles y los resultados recientes de forma predeterminada."
+    },
+    "rev:ghostty:story:search.b[1].t[0]": {
+      "h": "24d320a9690f",
+      "t": "En Mac, puedes pulsar Command-G para ir a la coincidencia siguiente. El cuadro de búsqueda muestra en qué coincidencia estás y cuántas hay."
+    },
+    "rev:ghostty:story:search.b[2].t[0]": {
+      "h": "31d1120d11d9",
+      "t": "**Warp permite acotar mejor la búsqueda.** Puede buscar dentro del resultado de un solo comando u ocultar todas las líneas que no coinciden, algo útil en un registro largo."
     }
   }
 }

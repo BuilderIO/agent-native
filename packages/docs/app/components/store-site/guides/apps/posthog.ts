@@ -7,8 +7,6 @@ export const posthog: AppGuide = {
   id: "posthog",
   name: "PostHog",
   path: "/apps/reviews/posthog/",
-  quickTake:
-    "Estimate **PostHog** Cloud costs using the share of events tied to known users. Anonymous events cost less.",
   title: "PostHog review: Can it replace Amplitude?",
   description:
     "PostHog helps engineers trace a drop in signups from a chart to a recorded visit and assign an error to a teammate.",
@@ -88,7 +86,7 @@ export const posthog: AppGuide = {
     },
   },
   takeaway:
-    "**Choose PostHog if engineers investigate problems in your signup flow.** They can check recordings, assign errors and try a fix with a feature flag.\n\nBefore switching, estimate the bill using the share of events tied to identified people.\n\n**Stay with Amplitude if the team already relies on its dashboards** and the free plan covers your needs. You can record more visits for free, and you won’t have to rebuild those charts.",
+    "**Choose PostHog if engineers investigate problems in your signup flow.** They can check recordings, assign errors and try a fix with a feature flag.\n\nBefore switching, estimate the bill using the share of events tied to identified people. In self-hosted PostHog, every imported event showed the importer’s OS version instead of the visitor’s.\n\n**Stay with Amplitude if the team already relies on its dashboards** and the free plan covers your needs. You can record more visits for free, and you won’t have to rebuild those charts.",
   feedback:
     "We used the makers’ documentation for PostHog Cloud and Amplitude features, prices and migration limits. The Amplitude import result comes from a copy of PostHog we host ourselves. The replay and funnel pictures are captures from our own server running PostHog's demo project with sample data.\n\nUser feedback excludes bug trackers. Last updated December 2026.",
   original: "amplitude",
@@ -248,8 +246,8 @@ export const posthog: AppGuide = {
   reports: [
     {
       name: "Amplitude",
-      love: "One company got **the whole team using Amplitude**, from engineers to designers. Another user liked the generous free plan.",
-      miss: "One person found the **jump in price** steep. Another found partial name searches returning no results even when matches exist.",
+      love: "**A generous free plan** and tools that suit both engineers and designers.",
+      miss: "**More predictable pricing** and search that can find a match from part of a name.",
       quotes: [
         {
           text: "Amplitude has been the only analytics product that we've gotten the whole team using (operators, engineers, designers, product).",
@@ -274,8 +272,8 @@ export const posthog: AppGuide = {
     },
     {
       name: "PostHog",
-      love: "One startup relies on **the free plan**. Another user liked PostHog’s AI despite usually disliking AI additions to other products.",
-      miss: "One person struggled to **find the tools they needed**. Another switched to PostHog Cloud after trouble running it on their own servers.",
+      love: "**The free plan** and help analyzing data with AI.",
+      miss: "**Easier navigation** and a simpler way to run PostHog on their own servers.",
       quotes: [
         {
           text: "We use it at a startup I'm involved in (~5k MAU) and we have never paid a penny which I am constantly surprised by since it's such a backbone for us.",

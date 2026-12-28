@@ -69,8 +69,8 @@
       "t": "**Un titre peut conserver son fond transparent.** Les exports ProRes 4444 depuis la ligne de commande peuvent rester transparents par-dessus un autre clip, même si nous ne l'avons pas essayé dans la version que vous installez ici."
     },
     "rev:effectcraft:v.bad[0]": {
-      "h": "c8a63ee32250",
-      "t": "**L'export MP4 a échoué.** L'export H.264 a échoué à chaque essai dans la version que vous installez ici ; ProRes a fonctionné, même s'il crée des fichiers beaucoup plus gros."
+      "h": "2082479d0222",
+      "t": "**Testez d’abord un export court.** EffectCraft 0.26.0 a exporté un MP4 1080p de 12 secondes dans Chrome sur un Mac. Trois essais précédents ont échoué."
     },
     "rev:effectcraft:v.bad[1]": {
       "h": "a0649cde7dc2",
@@ -89,12 +89,12 @@
       "t": "After Effects sert de référence pour son propre format : sa compatibilité indique donc « Format natif ». La note globale n’en tient pas compte."
     },
     "rev:effectcraft:method[1][0]": {
-      "h": "cb37f0c55a31",
-      "t": "Nous avons évalué uniquement l’ouverture, avec 16 petits projets de la collection py-aep de Fortiche. Nous avons comparé 40 compositions avec les données publiées."
+      "h": "8c398fb769f8",
+      "t": "La note sur les fichiers vient de 20 projets que nous avons créés dans After Effects à partir de clips vidéo publics. Ce ne sont pas des projets téléchargés auprès d’autres personnes."
     },
     "rev:effectcraft:method[2][0]": {
-      "h": "c0f9da4242a8",
-      "t": "À part, nous avons créé 20 projets différents dans After Effects à partir de clips vidéo publics. Ce ne sont pas des projets téléchargés auprès d’autres personnes."
+      "h": "ba94fb74133d",
+      "t": "À part, nous avons vérifié uniquement l’ouverture avec 16 petits projets de la collection py-aep de Fortiche. Nous avons comparé 40 compositions avec les données publiées."
     },
     "rev:effectcraft:method[3][0]": {
       "h": "26d91618b749",
@@ -133,8 +133,8 @@
       "t": "Le nombre correspond au premier essai, où nous avons sélectionné de nouveau les clips manquants. Après ce résultat, nous avons relancé les projets sans toucher aux clips manquants."
     },
     "rev:effectcraft:method[12][0]": {
-      "h": "a48e0b3c19d8",
-      "t": "Nous avons vérifié les fonctionnalités d’EffectCraft à l’aide de sa documentation et de son code source. Nous avons essayé les exports H.264 dans la version web (0.26.0) sur des Mac mini M4, une fois manuellement sur macOS 26.6.2 et deux fois avec un script sur 27.0.1."
+      "h": "ec3602396bbf",
+      "t": "Nous avons vérifié les fonctionnalités d’EffectCraft à l’aide de sa documentation et de son code source. Nous avons essayé les exports H.264 dans la version web (0.26.0) sur des Mac mini M4, une fois manuellement sur macOS 26.6.2 et deux fois avec un script sur 27.0.1. Ces trois essais ont échoué. Lors d’un test ultérieur dans Chrome avec la mise en cache des images inactives désactivée, la file de rendu a produit une vidéo H.264 de 12 secondes à 15 Mbps. Les 300 images ont toutes été décodées."
     },
     "rev:effectcraft:method[13][0]": {
       "h": "0ba78dbd829a",
@@ -345,8 +345,8 @@
       "t": "EffectCraft fonctionne-t-il dans un navigateur ?"
     },
     "rev:effectcraft:qa[1][1]": {
-      "h": "0d27e0187421",
-      "t": "**Oui. L'édition navigateur est celle que vous installez ici.** L'export MP4 H.264 a échoué à chaque essai, tandis que ProRes a fonctionné."
+      "h": "5c46750ffcb5",
+      "t": "**Oui, mais essayez d’abord d’exporter un court extrait.** Nous avons pu exporter en MP4 et en ProRes dans Chrome sur Mac, malgré des échecs précédents en MP4."
     },
     "rev:effectcraft:qa[1][2]": {
       "h": "0b40b9281ccb",
@@ -405,8 +405,8 @@
       "t": "EffectCraft inclut un incrustateur sur fond vert."
     },
     "rev:effectcraft:note:mp4": {
-      "h": "b99497eaf9b1",
-      "t": "L'export MP4 H.264 a échoué à chaque essai dans la version que vous installez ici."
+      "h": "a1d8cc3f2571",
+      "t": "EffectCraft 0.26.0 a exporté un MP4 1080p de 12 secondes dans Chrome sur un Mac. Trois essais précédents ont échoué."
     },
     "rev:effectcraft:note:mattes": {
       "h": "6509470e55db",
@@ -465,16 +465,16 @@
       "t": "Augmentation de la taille d'un calque de titre fictif Harbor Nights dans EffectCraft, de 72px à 92px."
     },
     "rev:effectcraft:perf": {
-      "h": "96d503c6ebb0",
-      "t": "**Attendez-vous à des rendus beaucoup plus lents dans EffectCraft.** Le rendu prenait environ dix fois plus de temps qu'After Effects, tandis que construire et parcourir les aperçus restait plus proche.\n\nCes chronométrages utilisaient une seule animation de formes, les projets avec vidéo, texte ou effets peuvent donc se comporter différemment."
+      "h": "9f9d8c842afe",
+      "t": "**Attendez-vous à des rendus bien plus lents dans EffectCraft.** After Effects était très en avance sur le rendu, tandis que la construction et le parcours des aperçus restaient plus proches.\n\nCes mesures ont utilisé une seule animation composée uniquement de formes, donc les projets avec vidéo, texte ou effets peuvent se comporter différemment."
     },
     "rev:effectcraft:story:back-to-after-effects.b[4].img[0].alt": {
       "h": "183b8faec48e",
       "t": "Liste d'EffectCraft indiquant ce qu'une copie After Effects du projet va omettre ou modifier"
     },
     "orig:after-effects:perf.summary": {
-      "h": "14f9768ed222",
-      "t": "**Attendez-vous à une longue attente lors du rendu dans EffectCraft.** Douze secondes de vidéo 1080p lui ont pris environ 91 secondes, contre moins de neuf dans After Effects.\n\nLes prévisualisations sont plus proches. Préparer 300 images pour une lecture fluide a pris environ 13 secondes contre neuf, et afficher huit images en pleine résolution a pris environ trois secondes contre une.\n\nNous avons chronométré l'édition web d'EffectCraft dans Chrome avec un projet composé de rectangles en mouvement, un projet avec de la vidéo, du texte ou des effets peut donc se comporter différemment."
+      "h": "9f9d8c842afe",
+      "t": "**Attendez-vous à des rendus bien plus lents dans EffectCraft.** After Effects était très en avance sur le rendu, tandis que la construction et le parcours des aperçus restaient plus proches.\n\nCes mesures ont utilisé une seule animation composée uniquement de formes, donc les projets avec vidéo, texte ou effets peuvent se comporter différemment."
     },
     "orig:after-effects:perf.scope": {
       "h": "b8e3637e53ec",
@@ -519,10 +519,6 @@
     "rev:effectcraft:story:title-over-video.clip.alt": {
       "h": "03702415ce75",
       "t": "Un film sur la Norvège arctique ouvert dans EffectCraft. Les mots Norvège arctique apparaissent lettre par lettre au-dessus d'une rivière enneigée, une ligne plus petite apparaît en fondu en dessous, puis la tête de lecture revient au début."
-    },
-    "rev:effectcraft:quickTake": {
-      "h": "846bca7f3c77",
-      "t": "Pour les titres animés dans l’édition web d’**EffectCraft**, prévoyez de la place pour de gros fichiers ProRes. L’export MP4 peut échouer."
     }
   }
 }

@@ -69,8 +69,8 @@
       "t": "**계획을 축척대로 내보내세요.** 저희 1:50 PDF는 측정 구간을 가장 가까운 밀리미터까지 정확하게 유지했습니다."
     },
     "rev:librecad:v.bad[0]": {
-      "h": "e01d8837a937",
-      "t": "**저희 DWG는 어느 하나도 열리지 않았습니다.** AutoCAD에서 제대로 보이던 DXF도 변경된 채로 돌아왔습니다."
+      "h": "a18a62a64947",
+      "t": "**저희 DWG는 어느 하나도 열리지 않았습니다.** LibreCAD FAQ에서는 무료 ODA File Converter를 사용해 DXF로 변환하라고 안내합니다. 저희 DXF 파일이 변경되었으므로 변환된 결과를 꼭 확인하세요."
     },
     "rev:librecad:v.bad[1]": {
       "h": "8a0643c4b74c",
@@ -93,8 +93,8 @@
       "t": "LibreCAD에서 방 레이블과 차고가 있는 방 3개짜리 집. Layer Tree에서 유리가 강조돼 있어요."
     },
     "rev:librecad:perf": {
-      "h": "6cc5cd87fc01",
-      "t": "**큰 도면 이동은 LibreCAD가 가장 빨랐고, 도면 열기와 PDF 만들기는 CADCraft가 빨랐습니다.** 이동에는 AutoCAD가 약 10초, QCAD Community가 약 7.5초 걸렸습니다. 여는 것과 PDF 만들기도 QCAD가 가장 오래 걸렸습니다."
+      "h": "a1a14ee23898",
+      "t": "**큰 도면을 이동하는 작업은 LibreCAD가 가장 빨랐고, 도면을 여는 작업과 PDF 생성은 CADCraft가 더 빨랐습니다.** QCAD Community는 도면을 여는 작업과 PDF 생성 모두 가장 오래 걸렸습니다."
     },
     "rev:librecad:method[0][0]": {
       "h": "c0df9bff1966",
@@ -345,12 +345,12 @@
       "t": "LibreCAD에 포함된 글꼴"
     },
     "rev:librecad:rep:fb[0].love": {
-      "h": "3813888f4ad1",
-      "t": "한 AutoCAD 사용자는 특히 **키보드로 제도하는 방식**을 좋아합니다."
+      "h": "8916baefecee",
+      "t": "**키보드로 도면 작성하기.**"
     },
     "rev:librecad:rep:fb[0].miss": {
-      "h": "31cdc1e6854b",
-      "t": "또 다른 사용자는 튜토리얼을 이틀 본 뒤에도 벅차다고 느꼈습니다."
+      "h": "8de5aafedb3f",
+      "t": "도구를 배우는 초보자를 위한 **더 쉬운 시작**."
     },
     "rev:librecad:rep:fb[0].q[0].text": {
       "h": "1335e5a7dfb7",
@@ -373,8 +373,8 @@
       "t": "사용자들은 계정 없이 **집 도면을 그리거나** 다운로드한 도면에 치수를 추가한다고 합니다."
     },
     "rev:librecad:rep:fb[1].miss": {
-      "h": "1911a4efa084",
-      "t": "한 사용자는 건축가의 DWG를 열지 못했습니다. 다른 사용자는 **블록 및 텍스트 도구가 더 나아지길** 바랐습니다."
+      "h": "a1e498dab496",
+      "t": "**더 나은 DWG 지원**과 블록 및 텍스트용 추가 도구."
     },
     "rev:librecad:rep:fb[1].q[0].text": {
       "h": "44f15dd0b33c",
@@ -509,8 +509,8 @@
       "t": "AutoCAD for Mac의 사무실 평면도. 책상이 여러 줄로 배치되어 있고 녹색 의자가 선택되어 있으며, 반복 도형 팔레트가 보입니다"
     },
     "orig:autocad:perf.summary": {
-      "h": "6cc5cd87fc01",
-      "t": "**큰 도면 이동은 LibreCAD가 가장 빨랐고, 도면 열기와 PDF 만들기는 CADCraft가 빨랐습니다.** 이동에는 AutoCAD가 약 10초, QCAD Community가 약 7.5초 걸렸습니다. 여는 것과 PDF 만들기도 QCAD가 가장 오래 걸렸습니다."
+      "h": "a1a14ee23898",
+      "t": "**큰 도면을 이동하는 작업은 LibreCAD가 가장 빨랐고, 도면을 여는 작업과 PDF 생성은 CADCraft가 더 빨랐습니다.** QCAD Community는 도면을 여는 작업과 PDF 생성 모두 가장 오래 걸렸습니다."
     },
     "orig:autocad:perf.scope": {
       "h": "b7be81ae8909",
@@ -579,10 +579,6 @@
     "rev:librecad:story:zoom-to-detail.clip.alt": {
       "h": "308c89b95d4c",
       "t": "가상의 스튜디오를 그린 LibreCAD 평면도. Window Zoom으로 주방 아일랜드를 둘러싸면 2410 치수가 표시되고, 이후 Auto Zoom으로 전체 평면도로 돌아갑니다."
-    },
-    "rev:librecad:quickTake": {
-      "h": "b2b5c59e8081",
-      "t": "축척으로 그린 한 장에는 **LibreCAD**를 쓰세요. 고객이 DWG로 돌려받아야 한다면 AutoCAD를 유지하세요."
     }
   }
 }

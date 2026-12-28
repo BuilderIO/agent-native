@@ -34,7 +34,7 @@ import {
 } from "../components/store-site/store-community-data";
 import { questionsFor } from "../components/store-site/store-comparison-questions";
 import { editorPrice } from "../components/store-site/store-comparison-sources";
-import { isPaused, storeApps } from "../components/store-site/store-content";
+import { storeApps } from "../components/store-site/store-content";
 import { dataDate } from "../components/store-site/store-data-date";
 import { developmentMarkdown } from "../components/store-site/store-development";
 import { withoutQuickTasks } from "../components/store-site/store-fieldwork";
@@ -121,6 +121,12 @@ export function reviewReport(review: AppGuide) {
     ...(fieldwork?.additionalTrials ?? []),
   ];
   const originalName = reviewOriginal(review).name;
+  // The test a review draws first stays, even when it is apart from the main one.
+  const drawn = fieldwork?.additionalTrials?.find(
+    (trial) =>
+      String(trial.runs.map((run) => run.app)) ===
+      String(review.performanceText?.chart),
+  );
   const everyTrial = review.performance
     ? [
         ...(shared && !timedApart
@@ -139,7 +145,7 @@ export function reviewReport(review: AppGuide) {
           .filter(
             (trial) =>
               has(trial) &&
-              !(trial.apart && shared && has(shared)) &&
+              (trial === drawn || !(trial.apart && shared && has(shared))) &&
               (trial.graded || trial.runs.length <= 2 || review.launch),
           )
           .map((trial) =>
@@ -296,7 +302,6 @@ export function buildReviewPages(
         ? []
         : [verdict?.intro ?? review.intro ?? review.description]),
 
-      ...(review.quickTake ? ["## Quick take", review.quickTake] : []),
       "## Grades",
       "### " + review.name,
       gradesMarkdown(grades[0], coverage.shown).join("\n"),
@@ -411,7 +416,7 @@ export function buildReviewPages(
       ),
       outside
         ? `[${outside.action}](${outside.href})`
-        : `[${isPaused(review.id) ? "View" : "Get"} ${review.name}](/apps/store/${review.id}/)`,
+        : `[Get ${review.name}](/apps/store/${review.id}/)`,
       ...(trials.length || review.method?.length
         ? ["## How we tested", review.edition]
         : []),

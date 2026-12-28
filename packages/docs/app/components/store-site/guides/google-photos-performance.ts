@@ -62,7 +62,7 @@ export const localPhotosTrial: Trial = {
 };
 
 const cloudSummary =
-  "Google Photos uploaded the photos about a second and a half sooner. Immich was much quicker at downloading the album, finishing in less than a fifth of the time. Creating an album took about three seconds in either app.";
+  "Google Photos uploaded the photos sooner. Immich was much quicker at downloading the album. Creating an album took about the same time in either app.";
 
 export const googlePhotosPerformance = {
   summary: cloudSummary,
@@ -70,7 +70,7 @@ export const googlePhotosPerformance = {
   method:
     "We used Chrome 159 on an M4 Mac with 16 GB of memory. We uploaded the same 24 fresh JPEG crops to each service at original quality, created an album from the selected photos and downloaded the album as a ZIP. We checked that each ZIP contained all 24 originals byte for byte. We used the middle of three valid pairs per job. We excluded one upload pair because we missed the completion count and one album pair because selection failed.",
   limits:
-    "Immich 4.0.1 ran on a rented eight-core cloud server reached through a relay. Hosting and the network affected the times. Google Photos ZIP times varied by 81% and Immich album times by 15%. We cropped Hannes Röst’s Fronalpstock photo (CC BY-SA 3.0).",
+    "Immich 4.0.1 ran on a rented eight-core cloud server reached through a relay. Hosting and the network affected the times. The separate Ente Photos comparison used different tasks and ran both servers in a Linux virtual machine on a Mac. Google Photos ZIP times varied by 81% and Immich album times by 15%. We cropped Hannes Röst’s Fronalpstock photo (CC BY-SA 3.0).",
   evidence: "How we timed it, and every run",
 };
 
@@ -84,9 +84,7 @@ export const googlePhotosTrial: Trial = {
     "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/google-photos-immich/README.md",
   gradeNotes: {
     "Google Photos":
-      "Uploading photos, creating an album and downloading it all depend on your connection and how quickly each server responds.",
-    Immich:
-      "We reached the rented Immich server through a relay. The Linux test against Ente Photos used a different setup and different jobs.",
+      "Your connection and each server’s response time can affect all three tasks.",
   },
   images: [],
   runs: [

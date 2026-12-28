@@ -23,9 +23,9 @@ export const openaiSkydiveAlternatives: AlternativesGuide = {
   ],
   lead: "One free assistant said it had updated our spreadsheet. **The saved file told a different story.** Which edits can you trust?",
   quickTake:
-    "On a Mac, **Freefall** came closest to **Skydive**. For offline spreadsheet edits on Linux, we wouldn’t trust any of the four alternatives yet.",
+    "**Freefall** came closest to Skydive on a Mac. For offline spreadsheet edits on Linux, we wouldn’t trust any of the four alternatives yet.",
   overview:
-    "Skydive is OpenAI’s voice and screen layer in the ChatGPT desktop app. You talk or type, and it clicks, types and moves between apps while you watch, with drawings and notes overlaid on your screen. **On a Mac, Skydive completed all nine attempts on a bakery order form on December 27, 2026. Freefall finished 8 of 9, Opensky 6, LocalDive 3 and DeskDive 0.** We asked each to select an order, tick a box and save a delivery note three times each. We counted a task only if the app did exactly what we asked and the saved note survived a reload.\n\n**In our Dec 26, 2026 tests on rented Linux machines with local models, none of the four free options below changed the requested cell correctly in a made-up spreadsheet.** DeskDive’s one visible success was a highlight on the cell, which is guidance, not an edit.\n\nOpenAI limits it by plan and by week: about 5 hours a week on Pro 100, 10 on Pro 200 and 25 on Pro 500 at Default speed, drawn from the same pool as ChatGPT and Codex. **If that pool is the problem, the answer is how each free option spends your own model time, not a longer allowance.**",
+    "Skydive is OpenAI’s voice and screen layer in the ChatGPT desktop app. You talk or type, and it clicks, types and moves between apps while you watch, with drawings and notes overlaid on your screen. **On a Mac, Skydive completed all nine attempts on a bakery order form on December 27, 2026. Freefall finished 8 of 9, Opensky 6, LocalDive 3 and DeskDive 0.** We asked each to select an order, tick a box and save a delivery note three times each. We counted a task only if the app did exactly what we asked and the saved note survived a reload.\n\nOn Linux, none of the four saved the right spreadsheet edit with a local model.\n\nOpenAI limits it by plan and by week: about 5 hours a week on Pro 100, 10 on Pro 200 and 25 on Pro 500 at Default speed, drawn from the same pool as ChatGPT and Codex. **If that pool is the problem, the answer is how each free option spends your own model time, not a longer allowance.**",
   original: {
     intro:
       "Skydive is ChatGPT’s computer-use mode for Mac and Windows. You describe a task by voice or text and watch it happen on your screen. The January 4, 2027 shutdown affects agents on skydive.com, a separate product from OpenAI’s Skydive.",
@@ -116,6 +116,7 @@ export const openaiSkydiveAlternatives: AlternativesGuide = {
           },
         ],
         good: [
+          "**It nearly matched Skydive on a Mac.** Using Claude Sonnet 5, it missed only one of nine tries on our order form.",
           "**Freefall works with many models.** The maker lists OpenAI, Anthropic, Gemini, OpenRouter and local servers including Ollama, LM Studio and vLLM, plus a ChatGPT-plan route with no API key.",
           "**You can try it with no key and no network.** The maker’s Demo mode is scripted, runs offline and never clicks; it runs in dry-run and Guide modes only.",
           "**Private mode narrows the capture.** The maker says only the app you pick is captured and read, anything outside its windows is masked, and password field values are never read in either mode. There is no telemetry.",

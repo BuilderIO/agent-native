@@ -5,8 +5,8 @@
       "t": "DeckCraft im Test: Kann es PowerPoint im Jahr 2027 ersetzen?"
     },
     "rev:deckcraft:edition": {
-      "h": "f3b0e4b2d611",
-      "t": "DeckCraft 0.20.0 für Mac, getestet im Dezember 2026. Über Get wird die Webversion installiert."
+      "h": "f0fd76c5043c",
+      "t": "Getestet im Dezember 2026. Datei- und Geschwindigkeitsnoten gelten für die Webversion, die über Get installiert wird."
     },
     "rev:deckcraft:choice": {
       "h": "2dec089f6d2f",
@@ -53,8 +53,8 @@
       "t": "DeckCraft ist ein kostenloser Open-Source-Editor für Vorträge, die Sie selbst erstellen. Die Registerkarten, Miniaturansichten und Sprechernotizen sind dort, wo PowerPoint-Nutzer sie erwarten. Videos in einem Vortrag und komplexe Animationen müssen Sie vorher testen. Die Webversion kann keine Schriftarten verwenden, die auf Ihrem Computer installiert sind."
     },
     "rev:deckcraft:v.intro": {
-      "h": "bdf94d63dfdf",
-      "t": "Das Einfügen einer Gliederung in **DeckCraft** im Web kann Links und Fettdruck entfernen oder eine markierte Überschrift ersetzen."
+      "h": "daf140be2341",
+      "t": "**DeckCraft** platziert Folien und Vortragsnotizen dort, wo PowerPoint-Nutzer sie erwarten. Probe vor der Präsentation, besonders wenn das Deck benutzerdefinierte Schriftarten oder Animationen verwendet."
     },
     "rev:deckcraft:v.good[0]": {
       "h": "5574ede02ceb",
@@ -273,8 +273,8 @@
       "t": "Wie viel von einer bestehenden Präsentation kann ich wiederverwenden?"
     },
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.body": {
-      "h": "4bd67c7ff986",
-      "t": "**Nutzen Sie Command-V in DeckCraft 0.21.0 im Web.** Es fügte Klartext ohne Fett, Kursiv, Links oder Aufzählungspunkte ein. Es ersetzte einen ausgewählten Titel, und Undo stellte ihn wieder her. In einem leeren Textfeld legte es den Text in einem neuen Feld ab. Weder die Schaltfläche Paste im Menüband noch Paste per Rechtsklick bewirkten in unserem Browser-Test etwas.\n\n**Nutzen Sie in DeckCraft 0.21.0 für Mac Command-V oder Einfügen per Rechtsklick, um Fett und Kursiv zu behalten.** Beide machten den Link und die Aufzählungspunkte zu normalem Text. Nach dem Einfügen per Rechtsklick blieben Fett und Kursiv auch nach dem Schließen und erneuten Öffnen der Präsentation erhalten. Die Schaltfläche Paste auf dem Tab Home entfernte die gesamte Formatierung. Rückgängig machte das Einfügen rückgängig."
+      "h": "d11bca60baa6",
+      "t": "**Die Webversion fügt Klartext ein.** Command-V entfernt Fett, Links und Aufzählungspunkte.\n\n**Die Mac-App behält Fett und Kursiv** mit Command-V oder Einfügen per Rechtsklick, aber Links und Aufzählungspunkte werden zu normalem Text."
     },
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.img[0].alt": {
       "h": "12cb577f2986",
@@ -349,12 +349,12 @@
       "t": "Was DeckCraft aus .ppt-Dateien nicht übernimmt"
     },
     "rev:deckcraft:rep:fb[0].love": {
-      "h": "9d4c81f6f0d3",
-      "t": "Ein Nutzer schätzt, dass DeckCraft auch auf einem schwachen Laptop läuft. Ein anderer findet gut, dass sich damit Skripte erstellen lassen."
+      "h": "0808b9fef99b",
+      "t": "**Lauffähig auf einem einfachen Laptop** und die Möglichkeit, Bearbeitungen per Skript auszuführen."
     },
     "rev:deckcraft:rep:fb[0].miss": {
-      "h": "8080524bff9a",
-      "t": "Ein Präsentator meldete, dass das Publikum seine Referentennotizen sehen konnte. Dieses GitHub-Issue ist in der obigen Zählung nicht enthalten."
+      "h": "39e3d95a6bdc",
+      "t": "**Private Moderationsnotizen.** Ein GitHub-Bericht beschreibt, dass Notizen auf dem geteilten Bildschirm erschienen. Er ist in der obigen Zählung nicht enthalten."
     },
     "rev:deckcraft:rep:fb[0].q[0].text": {
       "h": "dd504ca20d23",
@@ -501,8 +501,8 @@
       "t": "Die integrierte Northern Lights-Präsentation von DeckCraft in der Slide Sorter-Ansicht. Flag overflow listet eine Textbox, die zu hoch ist, auf Folie 1. Ein Klick darauf öffnet die Folie mit ausgewähltem Untertitel, dessen zweite Zeile unterhalb der Box liegt. Danach erscheinen die Folien wieder."
     },
     "rev:deckcraft:perf": {
-      "h": "e1a4f2ab86b2",
-      "t": "**PowerPoint erstellte am frühesten ein PDF aus einer Präsentation mit 465 Folien.** Es brauchte wenige Sekunden, Open Slide etwa neun und die Webversion von DeckCraft fast vier Minuten. DeckCraft speicherte eine PowerPoint-Datei etwas früher als PowerPoint, und PowerPoint öffnete die Präsentation zuerst."
+      "h": "0b40a68f8af0",
+      "t": "**PowerPoint hat ein PDF aus einer sehr langen Präsentation am schnellsten erstellt**, vor Open Slide, während die Web-Edition von DeckCraft weit zurücklag. DeckCraft speicherte eine PowerPoint-Datei etwas schneller als PowerPoint, und PowerPoint öffnete die Präsentation zuerst. Der PDF-Export von DeckCraft ist inzwischen schneller geworden."
     },
     "rev:deckcraft:story:fonts-in-deckcraft.clip.alt": {
       "h": "16a9dbd84616",
@@ -515,10 +515,6 @@
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.clip.alt": {
       "h": "0424a72cc18a",
       "t": "Der DeckCraft-Webeditor mit ausgewähltem Northern-Lights-Titel auf Folie 1, bei dem Command-V den Klartext Aurora Season Guide in passender Formatierung einfügt und Undo dann Northern Lights wiederherstellt"
-    },
-    "rev:deckcraft:quickTake": {
-      "h": "d068a7bc4e87",
-      "t": "Üben Sie auf dem Präsentationscomputer. Die Web-Edition von **DeckCraft** kann Ihre installierten Schriftarten nicht verwenden."
     }
   }
 }

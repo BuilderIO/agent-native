@@ -4,7 +4,6 @@ import {
   drawdbEmptyDefault,
   drawdbSchema,
   drawdbExport,
-  drawdbSql,
   drawdbTypeOrClick,
   drawdbShare,
 } from "../clips";
@@ -16,8 +15,6 @@ export const drawdb: AppGuide = {
   id: "drawdb",
   name: "drawDB",
   path: "/apps/reviews/drawdb/",
-  quickTake:
-    "Sketch in **drawDB** without an account. Download a project copy before switching browsers.",
   title: "drawDB review: Can it replace dbdiagram.io?",
   description:
     "drawDB is a free, open-source database designer you can use in the browser without an account. Free diagrams stay in one browser, and live editing with colleagues costs extra.",
@@ -39,7 +36,7 @@ export const drawdb: AppGuide = {
       "**Be careful with private designs.** Opening Share can put a copy online. Send a file directly if you need to control who sees it.",
       "**Free diagrams stay in one browser.** Clearing its data can erase your work. Keep a project file of your own and avoid editing the same diagram in two tabs.",
       "**Imports can lose tables and views.** Many DBML files didn’t open, and a PostgreSQL file’s tables came through without the view.",
-      "**Large imports can freeze the page.** The public app stopped responding after the diagram appeared, then recovered; we didn’t check for this pause in the version you install here.",
+      "**Give large imports a moment.** The public web app paused after the diagram appeared, then recovered.",
     ],
   },
   window: {
@@ -63,7 +60,7 @@ export const drawdb: AppGuide = {
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "Only published designs that made it back intact after a column rename count toward the grade. Keep your original DBML beside any copy you move.",
+        "The grade counts opening only, on 10 published designs, not the round trip after a column rename. Keep your original DBML beside any copy you move.",
       columns: ["Result", "What to expect"],
       rows: [
         {
@@ -106,7 +103,7 @@ export const drawdb: AppGuide = {
     },
   },
   takeaway:
-    "**Switch to drawDB if you design databases on your own** and prefer to work without an account. Save a project file as you go.\n\n**Stay with dbdiagram.io if you edit with colleagues** or use its VS Code extension. One Personal Pro subscription includes guest editors, while two people editing together in drawDB need two Team Pro seats.\n\nBefore moving a shared design, check the links and notes in a copy.",
+    "**Switch to drawDB if you design databases on your own** and prefer to work without an account. Many dbdiagram.io files didn’t open in it, so try yours first. Save a project file as you go.\n\n**Stay with dbdiagram.io if you edit with colleagues** or use its VS Code extension. One Personal Pro subscription includes guest editors, while two people editing together in drawDB need two Team Pro seats.\n\nBefore moving a shared design, check the links and notes in a copy.",
   feedback:
     "We used drawDB’s web editor without signing in. We tried a made-up database, a separate DBML file with notes and a PostgreSQL file with a view.",
   method: [
@@ -129,10 +126,10 @@ export const drawdb: AppGuide = {
       "We used a script to turn 20 database designs from our own apps into SQL. We imported each SQL file into dbdiagram.io and saved the DBML text from its editor, because its Export menu doesn’t offer DBML. We checked whether we could import the DBML into drawDB, rename a column, export the DBML and reopen it in both editors without losing anything else in the database structure. In one design, a key made of three columns came back written on each column instead of on one line. dbdiagram.io still showed the same three key columns. We report the count without a letter because these files came from our script.",
     ],
     [
-      "We started with 24 published designs, 19 in SQL and 5 in DBML. We took the DBML from the 16 designs dbdiagram.io opened and tried it in drawDB. For the 6 that opened, we renamed one column, exported DBML and tried to reopen each export in both editors. Only 2 of 16 came back complete. Only the published designs count toward the grade. Before loading dbdiagram.io, we blocked Sentry, Crisp and community.dbdiagram.io. Of those three, the page tried to contact only Sentry.",
+      "We started with 24 published designs, 19 in SQL and 5 in DBML. We took the DBML from the 16 designs dbdiagram.io opened and tried it in drawDB. For the 6 that opened, we renamed one column, exported DBML and tried to reopen each export in both editors. Only 2 of 16 came back complete. Before loading dbdiagram.io, we blocked Sentry, Crisp and community.dbdiagram.io. Of those three, the page tried to contact only Sentry.",
     ],
     [
-      "Opening-only test, December 26, 2026: we opened the same 10 published DBML designs in drawDB and ChartDB on Linux and counted a design only when every table in the file appeared in the diagram. drawDB opened 7 and ChartDB opened 4. One published file held no tables, so we set it aside and froze a replacement schema with 4 tables before either editor was tested on it. This test opens files; it does not rename a column or export a copy back, so the round-trip counts above stay as they are.",
+      "Opening-only test, December 26, 2026: we opened the same 10 published DBML designs in drawDB and ChartDB on Linux and counted a design only when every table in the file appeared in the diagram. drawDB opened 7 and ChartDB opened 4. One published file held no tables, so we set it aside and froze a replacement schema with 4 tables before either editor was tested on it. This test opens files; it does not rename a column or export a copy back. The grade uses these opening counts, because both editors tried the same files.",
     ],
     [
       "Paid features earn half a point only when you can unlock them in the same app. Features that require switching to another version earn no points.",
@@ -180,7 +177,6 @@ export const drawdb: AppGuide = {
           ],
         },
       ],
-      clip: drawdbSql,
       credit: [
         {
           text: "The SQLite report",
@@ -367,8 +363,8 @@ export const drawdb: AppGuide = {
   reports: [
     {
       name: "dbdiagram.io",
-      love: "**Text that’s easy to pick up.** One person liked agreeing on a design with others and changing it as they talked.",
-      miss: "**Export without signing in.** One user points out that dbdiagram.io requires a login to export.",
+      love: "**An easy-to-learn text format** for planning and revising database designs together.",
+      miss: "**Export without signing in.**",
       quotes: [
         {
           emphasis: "super simple to change things",
@@ -392,8 +388,8 @@ export const drawdb: AppGuide = {
     },
     {
       name: "drawDB",
-      love: "**Importing tables.** One user’s SQLite tables came through intact.",
-      miss: "**Smoother imports.** The same import left out the views.",
+      love: "**Importing SQLite tables** intact.",
+      miss: "**Views alongside tables** when importing from SQLite.",
       quotes: [
         {
           emphasis: "the views were ignored",

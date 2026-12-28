@@ -57,8 +57,8 @@
       "t": "OpenPencil te permite editar gratis archivos locales de Figma. Descubre cómo gestiona los cambios de diseño y qué echarás en falta de los prototipos, los plugins y las bibliotecas de equipo."
     },
     "rev:openpencil:v.intro": {
-      "h": "0d9ca2879c0a",
-      "t": "Un diseño puede verse mal en **OpenPencil** y aun así volver intacto cuando tu compañero lo abra en Figma."
+      "h": "e5ed1e986ae0",
+      "t": "**OpenPencil** te permite editar archivos de Figma sin conexión y sin necesidad de una cuenta. Quédate con Figma si necesitas enlazar pantallas en un prototipo."
     },
     "rev:openpencil:v.good[0]": {
       "h": "0d04df1d7c84",
@@ -97,8 +97,8 @@
       "t": "La tarjeta Summit Pass en OpenPencil. El relleno coral de la insignia EARLY ACCESS se arrastra en el selector de color hasta el azul royal #4AB7FF y luego se deshace de vuelta al coral."
     },
     "rev:openpencil:perf": {
-      "h": "f087c9184a9f",
-      "t": "**FigCraft se mantuvo rápido en las tres tareas.** Duplicar unos cientos de formas le llevó a OpenPencil unos doce segundos, y Agent-Native Design (que es nuestro) fue el que más se detuvo al pegar un dibujo grande.\n\nExportar una imagen se sintió rápido en los tres, aunque Design tardó alrededor de un segundo."
+      "h": "7283a8976deb",
+      "t": "**FigCraft se mantuvo rápido en las tres tareas.** OpenPencil fue lento al duplicar muchas formas, y Agent-Native Design (que es nuestro) se quedó más tiempo congelado al pegar un dibujo grande.\n\nExportar una imagen se sintió rápido en los tres, aunque Design fue más lento."
     },
     "rev:openpencil:method[0][0]": {
       "h": "b075618d4baa",
@@ -151,10 +151,6 @@
     "rev:openpencil:method[6][2]": {
       "h": "c6cd6f6d03d4",
       "t": " y en los ajustes de la versión Agent-Native. No probamos la edición en directo ni el chat de IA."
-    },
-    "rev:openpencil:method[7][0]": {
-      "h": "e2f0698615e4",
-      "t": "El desarrollo es la proporción de meses naturales completos con una versión pública desde la primera, contando como máximo los últimos 12. OpenPencil se publicó por primera vez el 1 de marzo de 2026 y no tuvo ninguna versión en junio ni julio."
     },
     "rev:openpencil:compat.heading": {
       "h": "9286d9b4a3c7",
@@ -249,8 +245,8 @@
       "t": "**Puedes reutilizar un componente importado, pero OpenPencil no puede conectarse a las bibliotecas de equipo de Figma.** El encabezado de IT-Wallet sigue ofreciendo las opciones Color, Navigation y User Status, junto con avisos sobre cinco fuentes."
     },
     "rev:openpencil:story:design-system.b[1].t[0]": {
-      "h": "f5f1f0c4b737",
-      "t": "Puedes aplicar estilos existentes, pero no puedes crear estilos de texto ni de color nuevos. Para compartir componentes entre archivos, publica una biblioteca de OpenPencil o mantén en Figma la biblioteca existente del equipo."
+      "h": "2cbed4bff895",
+      "t": "Puedes aplicar estilos existentes, pero no puedes crear estilos de texto ni de color nuevos. Publica una biblioteca de OpenPencil para reutilizar componentes en este ordenador. Mantén la biblioteca compartida del equipo en Figma."
     },
     "rev:openpencil:story:design-system.b[2].img[0].alt": {
       "h": "24131582a67f",
@@ -317,8 +313,8 @@
       "t": "¿Puedo pasar nuestro sistema de diseño a OpenPencil?"
     },
     "rev:openpencil:qa[1][1]": {
-      "h": "6a59eafc9b91",
-      "t": "**Puede reutilizar estilos existentes y definir variables para colores y tamaños, pero no puede crear ni editar estilos.** Las bibliotecas de equipo de Figma no se conectan, así que tendría que publicar una biblioteca de OpenPencil para compartir elementos entre archivos."
+      "h": "3d0cd643f1d1",
+      "t": "**Puede reutilizar estilos existentes y definir variables para colores y tamaños, pero no puede crear ni editar estilos.** Las bibliotecas de equipo de Figma no se conectan. Publicar aquí una biblioteca de OpenPencil le permite reutilizar elementos entre archivos en el mismo ordenador."
     },
     "rev:openpencil:qa[1][2]": {
       "h": "2c8235daaf19",
@@ -413,8 +409,8 @@
       "t": "OpenPencil abre una sala en directo desde un enlace, sin necesidad de una cuenta. No hemos probado ninguna, y la versión de Agent-Native no las incluye."
     },
     "rev:openpencil:note:version-history": {
-      "h": "728c3f121424",
-      "t": "OpenPencil solo tiene historial de versiones para los archivos de su servicio en la nube, donde todavía está en fase de prueba."
+      "h": "d2165fe7b8a8",
+      "t": "No encontramos historial de versiones para archivos locales en el OpenPencil que instala Agent-Native. Su servicio en la nube ofrece una vista previa del historial de versiones."
     },
     "rev:openpencil:note:handoff": {
       "h": "e299be37b930",
@@ -497,8 +493,8 @@
       "t": "para equipos que quieren un servidor de diseño de código abierto y prototipos"
     },
     "orig:figma:perf.summary": {
-      "h": "f087c9184a9f",
-      "t": "**FigCraft se mantuvo rápido en las tres tareas.** Duplicar unos cientos de formas le llevó a OpenPencil unos doce segundos, y Agent-Native Design (que es nuestro) fue el que más se detuvo al pegar un dibujo grande.\n\nExportar una imagen se sintió rápido en los tres, aunque Design tardó alrededor de un segundo."
+      "h": "7283a8976deb",
+      "t": "**FigCraft se mantuvo rápido en las tres tareas.** OpenPencil fue lento al duplicar muchas formas, y Agent-Native Design (que es nuestro) se quedó más tiempo congelado al pegar un dibujo grande.\n\nExportar una imagen se sintió rápido en los tres, aunque Design fue más lento."
     },
     "orig:figma:perf.scope": {
       "h": "99ae484e6bae",
@@ -603,10 +599,6 @@
     "rev:openpencil:story:edit-a-figma-file.clip.alt": {
       "h": "38b187c8b51f",
       "t": "El lienzo a pantalla completa de la demostración de OpenPencil con el título ficticio Hello. seleccionado donde hacer doble clic edita el título a Spring launch notes are ready for everyone today, y luego deshacer restaura Hello."
-    },
-    "rev:openpencil:quickTake": {
-      "h": "efe6b29ef44d",
-      "t": "Usa **OpenPencil** para diseñar sin conexión y sin cuenta. Mantén Figma para prototipos que enlazan pantallas completas."
     }
   }
 }

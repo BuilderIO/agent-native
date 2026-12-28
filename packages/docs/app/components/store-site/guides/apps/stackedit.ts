@@ -1,10 +1,4 @@
-import {
-  stackeditKeepingNotesSafe,
-  stackeditLivePreview,
-  stackeditMath,
-  stackeditMermaidPreview,
-  stackeditSync,
-} from "../clips";
+import { stackeditLivePreview, stackeditMath } from "../clips";
 import { stackeditPerformance } from "../stackedit-zettlr-performance";
 import type { AppGuide } from "../types";
 
@@ -13,8 +7,6 @@ export const stackedit: AppGuide = {
   id: "stackedit",
   name: "StackEdit",
   path: "/apps/reviews/stackedit/",
-  quickTake:
-    "Choose **StackEdit** for short Markdown drafts. Pictures stored beside your file stay behind when you import it.",
   title:
     "StackEdit review: is it still a good free Typora alternative in 2027?",
   description:
@@ -32,7 +24,7 @@ export const stackedit: AppGuide = {
     bad: [
       "**Long files can lose their endings.** Documents are limited to 250,000 characters, so check the last paragraph before you replace the original, and a saved copy won’t bring the missing text back.",
       "**Diagrams, formulas and some links can come out wrong.** Compare each file with the original before you rely on the copy.",
-      "**Don’t count on a quick fix.** StackEdit published no releases from December 2025 through November 2026, and users reported lost notes in 2025 and doubled letters with missing spaces in 2026.",
+      "**Don’t count on a quick fix.** StackEdit hasn’t had a release since May 2023, and users reported lost notes in 2025 and doubled letters with missing spaces in 2026.",
       "**Google has blocked some people’s Drive access.** Syncing your notes depends on that access staying open.",
     ],
   },
@@ -177,7 +169,6 @@ export const stackedit: AppGuide = {
           ],
         },
       ],
-      clip: stackeditMermaidPreview,
       credit: [
         "StackEdit hosted web editor on Linux, signed out, Dec 27, 2026. Our fictional notes; no account linked.",
       ],
@@ -230,7 +221,6 @@ export const stackedit: AppGuide = {
           ],
         },
       ],
-      clip: stackeditSync,
       credit: [
         "StackEdit hosted web editor on Linux, signed out, Dec 27, 2026. Our fictional notes; no account linked.",
       ],
@@ -251,7 +241,6 @@ export const stackedit: AppGuide = {
           ],
         },
       ],
-      clip: stackeditKeepingNotesSafe,
     },
   ],
   questions: [
@@ -263,7 +252,7 @@ export const stackedit: AppGuide = {
     ],
     [
       "Has StackEdit had a recent release?",
-      "StackEdit’s public release history shows no releases from December 2025 through November 2026. If a bug gets in your way, check that you can work around it before moving your notes.",
+      "StackEdit hasn’t had a release since May 2023. If a bug gets in your way, check that you can work around it before moving your notes.",
       "StackEdit’s releases",
       "https://github.com/benweet/stackedit/releases",
     ],
@@ -289,7 +278,7 @@ export const stackedit: AppGuide = {
   reports: [
     {
       name: "StackEdit",
-      love: "**One person likes seeing the finished page beside their text in StackEdit**. Others like how simple it is to use. Several use it for math, or to keep notes in step with Google Drive or GitHub.",
+      love: "**A live preview beside the text** and simple editing for math and synced notes.",
       miss: "**Some writers had trouble syncing their notes.** They reported blocked access to Google Drive or text that appeared in the wrong place.",
       quotes: [
         {

@@ -4,6 +4,15 @@ import type { GuideData } from "./types";
 export const claudeCode: GuideData = {
   slug: "claude-code",
   links: [
+    { label: "T3 Code review", href: "/apps/reviews/t3/" },
+    {
+      label: "Codex CLI sign-in and billing",
+      href: "https://developers.openai.com/codex/auth/",
+    },
+    {
+      label: "T3 Code’s MCP settings",
+      href: "https://github.com/pingdotgg/t3code/blob/v0.1.17/docs/user/tools.md",
+    },
     {
       label: "Claude Code setup",
       href: "https://code.claude.com/docs/en/setup",
@@ -141,7 +150,7 @@ export const claudeCode: GuideData = {
     ],
   },
   gridIntro:
-    "**All three apps support project instructions, permissions, skills and helper agents.** Claude Code and OpenCode describe limits on what each can undo, and Codex CLI has no undo for file edits.\n\nOpenCode supports more model providers. Anthropic can run Claude Code’s scheduled jobs while your computer is off, and Codex CLI can open a session on Codex Cloud.",
+    "**Claude Code, OpenCode and Codex CLI support project instructions, permissions, skills and helper agents.** T3 Code lets you use all three in one window, so we compare it separately as a workspace. Claude Code and OpenCode describe limits on what each can undo, and Codex CLI has no undo for file edits.\n\nOpenCode supports more model providers. Anthropic can run Claude Code’s scheduled jobs while your computer is off, and Codex CLI can open a session on Codex Cloud.",
   trial: {
     fullGroup: true,
     summary:
@@ -324,7 +333,7 @@ export const claudeCode: GuideData = {
     ],
   ],
   takeaway:
-    "**Switch to OpenCode** if you want to use different model providers or run a model locally, including a free model on a public project. \n\n**Switch to Codex CLI** if you want OpenAI’s models in the terminal, a model on your own computer through Ollama or LM Studio, or a session on Codex Cloud. OpenAI’s models need a ChatGPT plan or API credit; a local model needs neither. **Codex CLI has no undo for file edits, so Git is your way back.**\n\n**Stay with Claude Code** if you rely on your Claude settings and hooks or want Anthropic to run scheduled jobs while your laptop is closed.",
+    "**Switch to OpenCode** if you want to use different model providers or run a model locally, including a free model on a public project. \n\n**Switch to Codex CLI** if you want OpenAI’s models in the terminal, a model on your own computer through Ollama or LM Studio, or a session on Codex Cloud. The CLI is free. OpenAI models use your eligible ChatGPT allowance or a separately billed API key. A local model needs neither. **Codex CLI has no undo for file edits, so Git is your way back.**\n\n**Try T3 Code** if you want to review Claude Code and Codex changes together. You still use each agent’s own account.\n\n**Stay with Claude Code** if you rely on your Claude settings and hooks or want Anthropic to run scheduled jobs while your laptop is closed.",
   method:
-    "We checked Codex CLI 0.180.0, Claude Code 2.1.355 and OpenCode 2.6.7 in December 2026. We used the makers’ documentation and public code for features, and the makers’ price lists for costs. The grades don’t measure which app writes better code.\n\nWe timed three scripted jobs in the terminal with no AI model running for all three apps.\n\nEach feature earns one point for full support and half a point for partial support. OpenCode gets half credit for scheduled jobs while your computer is off because you have to keep another machine running. Codex CLI gets half credit for the same row because cloud sessions exist but the CLI has no scheduled-job command.\n\nUser feedback. Each app’s sources are listed with its reports. A positive report is worth one point and a mixed one half.\n\nClaude Code and OpenCode each had a dated, numbered release in each month from December 2025 through November 2026. Codex CLI also had a stable release in each of those months, from rust-v0.65.0 on December 4, 2025 to rust-v0.170.0 on November 18, 2026.\n\nThe screenshots of Claude Code and OpenCode come from their makers and show different projects. Some show earlier models. We took both of Codex CLI’s pictures on December 24, 2026, with version 0.180.0 and the qwen3:8b model on the same Mac, without signing in. A file in the project told the model how to do each job. Earlier tries at the test failed. In one, the model changed the shop’s code and still said that all tests passed.\n\nAnthropic makes Claude Code and the Claude model that drafted this guide. OpenAI’s GPT edited it. Google’s Gemini and Meta’s Muse helped sort user reports. OpenAI, Google and Meta also make coding tools.",
+    "We checked Codex CLI 0.180.0, Claude Code 2.1.355 and OpenCode 2.6.7 in December 2026. We used the makers’ documentation and public code for features, and the makers’ price lists for costs. The grades don’t measure which app writes better code.\n\nWe timed three scripted jobs in the terminal with no AI model running for all three apps.\n\nEach feature earns one point for full support and half a point for partial support. OpenCode gets half credit for scheduled jobs while your computer is off because you have to keep another machine running. Codex CLI gets half credit for the same row because cloud sessions exist but the CLI has no scheduled-job command.\n\nUser feedback. Each app’s sources are listed with its reports. A positive report is worth one point and a mixed one half.\n\nThe screenshots of Claude Code and OpenCode come from their makers and show different projects. Some show earlier models. We took both of Codex CLI’s pictures on December 24, 2026, with version 0.180.0 and the qwen3:8b model on the same Mac, without signing in. A file in the project told the model how to do each job. Earlier tries at the test failed. In one, the model changed the shop’s code and still said that all tests passed.\n\nAnthropic makes Claude Code and the Claude model that drafted this guide. OpenAI’s GPT edited it. Google’s Gemini and Meta’s Muse helped sort user reports. OpenAI, Google and Meta also make coding tools.",
 };

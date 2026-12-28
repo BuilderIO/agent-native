@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:finder:lead": {
-      "h": "d4d67d13135e",
-      "t": "**두 파일의 날짜는 같았지만 내용은 달랐습니다.** muCommander는 폴더를 비교할 때 그 차이를 놓쳤습니다."
+      "h": "82fed7394a02",
+      "t": "**일상적인 Mac 작업에는 Finder를 그대로 쓰고, 폴더 간 파일을 정리할 때만 보조 파일 관리자를 열어 둘 수 있습니다.**"
     },
     "alt:finder:quickTake": {
-      "h": "587f2ac2eeb6",
-      "t": "**Finder**는 iCloud, AirDrop, macOS 26 이전 Mac용. **RustyFiles**는 나란히 두 폴더를 정리할 때. **muCommander**는 하루종일 파일을 옮기고 서버에 연결할 때."
+      "h": "75afb61d1baf",
+      "t": "iCloud, AirDrop, 구형 Mac에는 **Finder**를 사용하세요.\nmacOS 26에서 나란히 정렬하려면 **RustyFiles**를 추가하세요.\n잦은 파일 이동과 서버 연결에는 **muCommander**를 선택하세요."
     },
     "alt:finder:overview": {
       "h": "3de42817d03a",
@@ -345,8 +345,8 @@
       "t": "두 개 창을 지원하는 유료 Mac 파일 관리자를 찾는 경우"
     },
     "orig:finder:perf.summary": {
-      "h": "bc52b0469833",
-      "t": "**큰 폴더를 ZIP으로 압축할 때는 RustyFiles가 앞서고, 압축을 푸는 속도는 Finder가 가장 빠릅니다.** ZIP이 연결된 파일이나 프로그램을 계속 동작하게 해야 한다면 다른 도구를 사용하세요. muCommander는 복사와 압축 풀기가 더 느립니다. 이 시간은 매우 큰 폴더 하나 기준이므로 작은 폴더는 차이가 작게 느껴질 것입니다."
+      "h": "b11049167cf2",
+      "t": "**큰 폴더를 ZIP으로 압축할 때는 RustyFiles가 앞서고, 압축을 푸는 속도는 Finder가 가장 빠릅니다.** RustyFiles는 ZIP에서 연결된 파일과 실행 권한 표시를 잃어버리기 때문에 테스트 폴더에서 이 항목들은 뺐습니다. muCommander는 복사와 압축 풀기가 더 느립니다. 이 시간은 매우 큰 폴더 하나 기준이므로 작은 폴더는 차이가 작게 느껴질 것입니다."
     },
     "orig:finder:perf.scope": {
       "h": "df8127dd4e88",
@@ -369,8 +369,8 @@
       "t": "세 앱 모두 일상적인 복사, 이동, 이름 변경 작업을 처리해요. **RustyFiles와 muCommander는 폴더 두 개를 나란히 표시하고 ZIP을 압축 해제하지 않고 열 수 있어요.** iCloud, AirDrop 및 Mac의 다른 기능과는 Finder가 가장 잘 연동돼요."
     },
     "cmp:finder:takeaway": {
-      "h": "a48aeda53ecd",
-      "t": "**Finder를 계속 사용하세요** - 필요한 작업을 해 주거나, iCloud를 주로 사용하거나, Mac이 macOS 26보다 오래된 버전을 실행한다면.\n\n**사진을 정리하거나, 프로젝트를 납품하거나, 두 폴더 사이에서 자주 작업한다면 Finder와 함께 RustyFiles를 추가하세요.** Mac 앱은 여전히 베타 단계이며, ZIP 파일에서는 연결 파일과 실행 표시가 사라질 수도 있습니다.\n\n**하루 종일 폴더 사이에서 파일을 옮기거나, 폴더를 비교하거나, 서버에 연결한다면 muCommander를 추가하세요.** Apps & Mods에는 없습니다.\n\n더 오래된 Mac 앱에서 두 패널을 사용하고 싶고 비용을 지불해도 괜찮다면 ForkLift를 살펴보세요. Apps & Mods에는 없으며 등급을 매기지는 않았습니다."
+      "h": "c9a7f7079c2c",
+      "t": "**Finder를 계속 사용하세요** - 필요한 작업을 해 주거나, iCloud를 주로 사용하거나, Mac이 macOS 26보다 오래된 버전을 실행한다면.\n\n**사진을 정리하거나, 프로젝트를 납품하거나, 두 폴더 사이에서 자주 작업한다면 Finder와 함께 RustyFiles를 추가하세요.** Mac 앱은 여전히 베타 단계이며, ZIP 파일에서는 연결 파일과 실행 표시가 사라질 수도 있습니다.\n\n**하루 종일 폴더 사이에서 파일을 옮기거나, 폴더를 비교하거나, 서버에 연결한다면 muCommander를 추가하세요.** 별도로 다운로드해야 합니다.\n\n더 오래된 Mac 앱에서 두 패널을 사용하고 싶고 비용을 지불해도 괜찮다면 ForkLift를 살펴보세요."
     },
     "cmp:finder:method": {
       "h": "b86997167ea2",
@@ -421,8 +421,8 @@
       "t": "RustyFiles: Finder에서 만든 Smart Folder를 엽니다. muCommander: 기능 목록에서 Smart Folder 지원을 찾지 못했습니다."
     },
     "cmp:finder:row:connect-to-a-server.note": {
-      "h": "641dbb1d1932",
-      "t": "Finder에서는 이동 메뉴 서버에 연결이 서버 주소를 받는데 이 가이드에서는 연결을 만들지 않았습니다. RustyFiles 예는 자료에서 왔고 여기서도 테스트하지 않았습니다. muCommander 제작자는 FTP, SFTP, SMB, NFS 서버에 연결한다고 말합니다."
+      "h": "9f597dc0fd29",
+      "t": "Finder에서는 이동 > 서버에 연결을 선택하고 서버 주소를 입력합니다. RustyFiles는 문서에 서버 연결을 나열합니다. muCommander는 FTP, SFTP, SMB, NFS를 지원 항목으로 나열합니다."
     },
     "cmp:finder:row:look-inside-a-zip-without-unpacking-it.note": {
       "h": "1485b30a1071",
@@ -497,8 +497,8 @@
       "t": "GitHub, 2026, Windows 11 관련"
     },
     "cmp:finder:trial.summary": {
-      "h": "bc52b0469833",
-      "t": "**큰 폴더를 ZIP으로 압축할 때는 RustyFiles가 앞서고, 압축을 푸는 속도는 Finder가 가장 빠릅니다.** ZIP이 연결된 파일이나 프로그램을 계속 동작하게 해야 한다면 다른 도구를 사용하세요. muCommander는 복사와 압축 풀기가 더 느립니다. 이 시간은 매우 큰 폴더 하나 기준이므로 작은 폴더는 차이가 작게 느껴질 것입니다."
+      "h": "b11049167cf2",
+      "t": "**큰 폴더를 ZIP으로 압축할 때는 RustyFiles가 앞서고, 압축을 푸는 속도는 Finder가 가장 빠릅니다.** RustyFiles는 ZIP에서 연결된 파일과 실행 권한 표시를 잃어버리기 때문에 테스트 폴더에서 이 항목들은 뺐습니다. muCommander는 복사와 압축 풀기가 더 느립니다. 이 시간은 매우 큰 폴더 하나 기준이므로 작은 폴더는 차이가 작게 느껴질 것입니다."
     },
     "cmp:finder:trial.method": {
       "h": "5ca6c1ab9c6d",
@@ -613,12 +613,12 @@
       "t": "신규"
     },
     "cmp:finder:fb[1].love": {
-      "h": "e26e9db5a299",
-      "t": "**빠른 사진 썸네일.** Windows 사용자 한 명은 큰 사진 폴더를 스크롤할 때 썸네일이 거의 즉시 표시된다고 했어요."
+      "h": "77da2029247a",
+      "t": "Windows에서 폴더를 스크롤할 때의 **빠른 사진 썸네일**."
     },
     "cmp:finder:fb[1].miss": {
-      "h": "0c0724995826",
-      "t": "**안정적인 드래그 앤 드롭.** Windows 11 사용자 한 명은 파일이나 폴더를 드래그하기 시작해도 가끔 반응하지 않는다고 했어요."
+      "h": "68a11a19ed3d",
+      "t": "Windows 11에서 파일과 폴더의 **안정적인 드래그**."
     },
     "alt:finder:orig.slides[0].alt": {
       "h": "d009cc90b973",

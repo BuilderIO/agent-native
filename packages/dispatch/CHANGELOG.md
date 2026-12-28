@@ -1,5 +1,16 @@
 # @agent-native/dispatch
 
+## 0.43.31
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+- Updated dependencies
+- Updated dependencies [513f98d]
+  - @agent-native/agentkit@0.248.2
+  - @agent-native/design-system@0.248.2
+  - @agent-native/toolkit@0.248.2
+
 ## 0.43.30
 
 ### Patch Changes
@@ -1901,13 +1912,5 @@
 - 973e7d5: Stop deleting workspace app registry rows when an app is missing from the current deployment's manifest. Deployments that share one database (production, beta, local development) each see a different app list, so this removed access for apps that were still live elsewhere. Removing an app from the registry is now only done by archiving it.
 - Updated dependencies
   - @agent-native/toolkit@0.20.9
-
-## 0.38.6
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- Updated dependencies
-  - @agent-native/toolkit@0.20.8
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).

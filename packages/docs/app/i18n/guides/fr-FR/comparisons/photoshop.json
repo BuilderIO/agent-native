@@ -5,8 +5,8 @@
       "t": "**Un fichier Photoshop peut sembler parfait jusqu’au moment de le modifier.** Quelles solutions gratuites permettent de continuer à le retravailler ?"
     },
     "alt:photoshop:quickTake": {
-      "h": "51ef82561be9",
-      "t": "Essaie **PhotoCraft** pour changer un texte, **Compositor** pour une retouche rapide sur Mac ou **GIMP** pour le travail par lot. Garde **Photoshop** quand le prochain éditeur a besoin d’objets dynamiques actifs."
+      "h": "ca4c12fc07ec",
+      "t": "Essayez **PhotoCraft** pour modifier un texte.\nUtilisez **Compositor** pour une retouche rapide sur Mac.\nChoisissez **GIMP** pour le traitement par lots.\nGardez **Photoshop** lorsque l'éditeur suivant a besoin d'objets dynamiques actifs."
     },
     "alt:photoshop:overview": {
       "h": "18b1729dff6a",
@@ -141,8 +141,8 @@
       "t": "**Mélangez deux photos sans détourer l’une d’elles.** Le mode de fusion Screen laisse apparaître le phare et la côte à travers la photo de montagne, jusqu’à ce que vous reveniez à Normal."
     },
     "alt:photoshop:app:photocraft.rev.good[2]": {
-      "h": "7158940a9d58",
-      "t": "**Vous pouvez affiner un détour ultérieurement.** Le masque est resté modifiable après l’enregistrement et la réouverture du projet."
+      "h": "a90e99b3fe5e",
+      "t": "**Vous pouvez continuer à modifier les masques et les Courbes.** Dans la version que vous installez ici, nous pouvions toujours peindre sur le masque et déplacer le point sur la courbe après avoir rouvert le PSD."
     },
     "alt:photoshop:app:photocraft.rev.bad[0]": {
       "h": "76bcf12071b2",
@@ -191,10 +191,6 @@
     "alt:photoshop:app:photocraft.rev.q[3].source": {
       "h": "8bdfbd742036",
       "t": "GitHub, 2026"
-    },
-    "alt:photoshop:app:photocraft.rev.clip.alt": {
-      "h": "a4eb6e095a81",
-      "t": "Photo du Matterhorn superposée à la côte de Heceta Head dans PhotoCraft. En choisissant Screen dans le menu du mode de fusion, la côte et le phare apparaissent à travers l’image. Le calque repasse ensuite en mode Normal."
     },
     "alt:photoshop:app:photocraft.rev.qa[0].q": {
       "h": "1f1d973f2113",
@@ -333,8 +329,8 @@
       "t": "Compositor ouvrira-t-il tous mes PSD ?"
     },
     "alt:photoshop:app:compositor.rev.qa[1].a": {
-      "h": "834b3b982978",
-      "t": "Compositor 2.1.1 a refusé nos PSD 32 bits et aplati les objets dynamiques dans les deux petits exemples qui en contenaient. Lisez les avertissements d’importation avant de travailler sur une copie.\n\nLe code accepte les fichiers RGB ou CMJN en 8 bits et 16 bits, mais refuse les niveaux de gris. Le README n’indique toujours que la prise en charge du RGB 8 bits."
+      "h": "c8947b261774",
+      "t": "**Non.** Compositor a refusé nos PSD 32 bits et aplati les Smart Objects dans les deux exemples qui en contenaient. Vérifiez les avertissements d'importation et conservez votre PSD d'origine."
     },
     "alt:photoshop:app:compositor.rev.qa[1].sources[0]": {
       "h": "c847bd470969",
@@ -353,8 +349,8 @@
       "t": "Compositor peut-il retoucher les photos RAW ?"
     },
     "alt:photoshop:app:compositor.rev.qa[2].a": {
-      "h": "b6d67438dd2f",
-      "t": "Compositor documente le développement RAW, mais nous n’avons pas ouvert de fichier RAW. Dans Compositor 1.9.5 pour Mac, nous avons utilisé le filtre Camera Raw sur une image synthétique. Régler Exposure sur +1 a éclairci les pixels exportés et −1 les a assombris. À zéro et après Undo, les pixels correspondaient à l’original."
+      "h": "62632a019381",
+      "t": "**Oui.** Sur Mac, ouvrez le fichier RAW avec Compositor, ajustez l’exposition dans Develop et importez-le pour continuer à le modifier. Cela a fonctionné avec un fichier .ARW d’un Sony A7 III."
     },
     "alt:photoshop:app:compositor.rev.qa[2].sources[0]": {
       "h": "699856419c03",
@@ -457,28 +453,28 @@
       "t": "Affiche Riviera avec les mêmes calques dans Photoshop"
     },
     "orig:photoshop:ch[0].fit": {
+      "h": "ac90e3857fc0",
+      "t": "pour modifier un PSD et livrer une image finie. Le seul texte modifiable de notre affiche s’est transformé en pixels lorsque nous l’avons réexportée en PSD. Affinity est gratuit pour les particuliers, à code source fermé et nécessite un compte Canva. L’IA générative nécessite un forfait premium"
+    },
+    "orig:photoshop:ch[1].fit": {
       "h": "3ef03d63a654",
       "t": "pour modifier des images dans un navigateur sans rien installer"
     },
-    "orig:photoshop:ch[1].fit": {
-      "h": "71358098e51e",
-      "t": "pour le dessin et la peinture numérique"
-    },
     "orig:photoshop:perf.summary": {
-      "h": "6067ec3fa046",
-      "t": "**Compositor a ouvert un gros PSD et enregistré un PNG plus tôt que Photoshop** sur un Mac. Dans un autre test sur Mac avec un fichier plus petit, Photoshop a été le plus rapide face à GIMP et PhotoCraft."
+      "h": "7c6e26b69910",
+      "t": "**Compositor a ouvert un grand PSD bien plus tôt que Photoshop** sur un Mac, et Photoshop l’a enregistré et redimensionné plus tôt que PhotoCraft ou GIMP."
     },
     "orig:photoshop:perf.scope": {
-      "h": "b5b2bf470a5c",
-      "t": "Trois tests sur Mac et un sur Linux, avec trois tâches chacun · du 26 au 28 décembre 2026"
+      "h": "7d2abc706ee1",
+      "t": "Deux tests sur Mac et un sur Linux, avec trois tâches chacun · du 26 au 28 décembre 2026"
     },
     "orig:photoshop:perf.method": {
       "h": "16e4afc8b87e",
       "t": "Nous avons exécuté Compositor 1.9.5 (build 91) comme application Mac et PhotoCraft 0.24.6 pour le web dans Google Chrome 159.0.8154.113 sur le même Mac mini (M4, 10 cœurs, 16 GB de mémoire, macOS 26.6.2, écran 1920 × 1080). Les deux applications tournaient hors ligne. Nous n’avons pas chronométré Compositor 2.1.1, la version utilisée pour certains contrôles de fonctionnalités sur cette page. Nous avons utilisé un fichier synthétique non compressé de 8192 × 6144 RGB PSD (604 MB) avec trois calques raster opaques en 8-bit. Nous avons ramené la fenêtre Folder au même état de départ avant chaque série PhotoCraft. Le 26 décembre 2026, chaque application a exporté les deux fichiers trois fois dans des sessions séparées. Le 27 décembre, les applications ont ouvert le fichier en premier à tour de rôle sur cinq séries sur le même Mac. Le temps médian est retenu pour chaque tâche. L’ouverture était chronométrée de la confirmation du fichier dans le sélecteur jusqu’au dernier changement visible, y compris l’invite de mémoire de PhotoCraft, plus la réponse à un clic sur le calque central. Le temps de PhotoCraft inclut le contour qui clignote autour du calque sélectionné. Même sans ce clignotement, l’ouverture prend environ trois secondes et PhotoCraft obtient toujours un C. L’export PNG et l’enregistrement du PSD en couches étaient chronométrés de la commande jusqu’à la dernière modification du fichier, hors saisie du chemin et vérification de stabilité de cinq secondes. Nous avons examiné nous-mêmes chaque image terminée avant de consulter les temps et vérifié chaque pixel du PNG, de l’aperçu PSD et des trois calques. Il s’agissait de simples calques d’image, donc le test ne dit rien sur la conservation de la modifiabilité du texte, des masques ou des effets. Nous avons chronométré Photoshop dans un test séparé avec GIMP et PhotoCraft, présenté ci-dessous."
     },
     "orig:photoshop:perf.limits": {
-      "h": "b4b34fbb932b",
-      "t": "Dans le test avec GIMP et PhotoCraft, un script exécutait les tâches de Photoshop : ses temps ne comprennent donc ni menus ni boîtes de dialogue. Les fichiers ne contenaient que des calques d’image simples."
+      "h": "a0ce20177179",
+      "t": "Les fichiers de test ne contenaient que des calques d’image simples."
     },
     "orig:photoshop:perf.evidence": {
       "h": "807d499e54d6",
@@ -645,8 +641,8 @@
       "t": "CC0 1.0"
     },
     "cmp:photoshop:trial.summary": {
-      "h": "35d5243d7b34",
-      "t": "Sur le même Mac, **Compositor a ouvert un gros fichier Photoshop et exporté un PNG en taille réelle en environ moitié moins de temps que PhotoCraft.** Il a aussi enregistré un PSD avec calques plus vite, d’environ un tiers de seconde."
+      "h": "83e45d2b5490",
+      "t": "Sur le même Mac, **Compositor a ouvert un gros fichier Photoshop et exporté un PNG en taille réelle bien plus vite que PhotoCraft.** Il a aussi enregistré un PSD avec calques un peu plus vite."
     },
     "cmp:photoshop:trial.method": {
       "h": "16e4afc8b87e",
@@ -748,45 +744,25 @@
       "h": "af63a172b226",
       "t": "GIMP avec la boîte de dialogue Hue-Saturation ouverte en aperçu divisé sur l’affiche Saturne, montrant un décalage de teinte violet à gauche par rapport aux couleurs d’origine à droite, avec le calque Saturne sélectionné dans le panneau des calques"
     },
-    "cmp:photoshop:add[2].scope": {
-      "h": "52aee6d3cce0",
-      "t": "Trois à cinq séries sur un seul Mac · 27 décembre 2026"
-    },
-    "cmp:photoshop:add[2].metric": {
-      "h": "d2a037382066",
-      "t": "Photoshop, GIMP et PhotoCraft sur Mac"
-    },
-    "cmp:photoshop:add[2].summary": {
-      "h": "9c70f861e1d1",
-      "t": "**Photoshop a été le plus rapide sur les trois tâches.** Photoshop a exporté le PNG en moins de la moitié du temps de l’une ou l’autre application gratuite. GIMP et l’édition web de PhotoCraft ont ouvert le PSD à peu près aussi vite. PhotoCraft a été plus rapide pour le redimensionner, tandis que GIMP a été plus rapide pour l’exporter."
-    },
-    "cmp:photoshop:add[2].method": {
-      "h": "98f7df8949f2",
-      "t": "Le 27 décembre 2026, nous avons exécuté Photoshop 2027 (28.1.0), GIMP 3.2.8 et PhotoCraft 0.24.6 pour le web dans Google Chrome 159.0.8154.113 sur un seul Mac mini M4 doté de 16 Go de mémoire et de macOS 26.6.2. Les trois applications ont utilisé le même PSD de 7 680 × 5 760 avec deux calques. Après entraînement, nous avons effectué trois séries de toutes les tâches, puis deux autres de l'export PNG et du redimensionnement, car certains de ces temps variaient de plus de 15 %. Nous avons changé l'ordre à chaque fois, et le temps médian compte pour chaque tâche. Nous avons chronométré l'ouverture de la remise du fichier jusqu'à l'apparition de l'image. Pour PhotoCraft, cela inclut son avertissement mémoire. Un script a confirmé l'avertissement, et environ 0,43 seconde de chaque ouverture correspondait à l'attente de notre chronomètre pour le faire. Le chronomètre du PNG s'est arrêté à la dernière modification du fichier. Nous avions prévu de chronométrer le PNG de Photoshop jusqu'au retour de son script (médiane de 1,15 seconde). Après avoir vu les résultats, nous sommes passés au fichier terminé (0,59 seconde), car c'est ainsi que nous avons chronométré GIMP et PhotoCraft. Ses temps d'ouverture et de redimensionnement se terminent lorsque le script retourne après avoir dit à Photoshop de redessiner, et nous n'avons pas vérifié à l'écran que l'image était apparue à ce moment-là. GIMP et PhotoCraft se terminent lorsque l'image a cessé de changer. Un script Photoshop vide prenait environ 0,08 seconde, que nous avons laissé dans ses temps. Les redimensionnements de GIMP allaient de 3,14 à 3,65 secondes, avec une médiane de 3,20, et nous ne savons pas pourquoi ils variaient autant. Avec le chronométrage PNG d'origine, Photoshop a obtenu 100, GIMP 67,18 et PhotoCraft 66,76. Les trois notes en lettres sont restées les mêmes. Chaque PNG correspondait à l'original pixel pour pixel, et chaque image redimensionnée a conservé ses deux calques à 3 840 × 2 880."
-    },
-    "cmp:photoshop:add[2].gn[Photoshop]": {
-      "h": "fc15f681802e",
-      "t": "Un script a exécuté les tâches de Photoshop, donc ses temps ne tiennent pas compte des menus et des boîtes de dialogue. Nous avons exécuté GIMP et PhotoCraft au clavier et à la souris."
-    },
     "cmp:photoshop:add[1].summary": {
-      "h": "fdf4f8dd115c",
-      "t": "**Compositor a ouvert un grand PSD et enregistré un PNG en taille réelle plus vite que Photoshop sur un Mac.** La réduction de moitié a pris environ une seconde dans les deux."
+      "h": "bb65e7d581a9",
+      "t": "**Compositor a ouvert le grand PSD en moins de la moitié du temps de Photoshop.** Les deux ont enregistré un PNG et l’ont redimensionné en un temps comparable. L’édition web de PhotoCraft l’a ouvert plus tôt que Photoshop, mais elle et GIMP ont mis plus de quatre secondes à le redimensionner."
     },
     "cmp:photoshop:add[1].method": {
-      "h": "ab532e6b4868",
-      "t": "27 et 28 décembre 2026 · Photoshop 2027 (28.1.0) et Compositor 1.9.5 (build 91) ont tourné sur un même Mac doté d’une puce M4 et de macOS 26.6.2. Les deux applications ont ouvert des copies neuves des mêmes fichiers. L’ouverture utilisait un PSD de 604 MB et 8,192 × 6,144 pixels. L’export en PNG et la réduction de moitié utilisaient un PSD de 708 MB et 10,240 × 7,680 pixels, car les deux applications terminaient ces tâches sur le petit fichier en moins d’une seconde. L’ouverture et la réduction étaient mesurées sur un enregistrement d’écran, de l’appui à l’image terminée, à environ un trentième de seconde près. L’export allait de l’appui sur Retour dans la fenêtre d’enregistrement à la dernière écriture du fichier. Nous avons retenu le temps médian de trois séries pour l’ouverture et l’export, et de cinq pour la réduction, car les temps de Photoshop variaient de plus de 15%. Les applications n’ont pas alterné : Photoshop passait en premier dans toutes les séries sauf la quatrième de réduction. Nous avons refait la première ouverture de Photoshop après l’écrasement de son fichier de test, et réenregistré la deuxième ouverture de Compositor après la perte de l’enregistrement. Compositor affiche un petit message « Working... » resté jusqu’à un dixième de seconde après l’écriture du PNG. Les notes de Photoshop et de Compositor dans le tableau viennent de ce test. Celles de GIMP et de PhotoCraft viennent de leur test avec Photoshop sur un fichier plus petit, où un script exécutait les tâches de Photoshop."
+      "h": "02eee2996c14",
+      "t": "28 décembre 2026 · Le test de vitesse portait sur Photoshop 2027 (28.1.0), Compositor 1.9.5 (build 91), GIMP 3.2.8 et l’édition web de PhotoCraft, la copie qu’installe « Get », dans Google Chrome. Les quatre ont partagé un même Mac avec puce M4, 16 Go de mémoire et macOS 26.6.2. Chaque app a fait les mêmes trois tâches sur une copie neuve du même PSD de 604 Mo, de 8 192 × 6 144 pixels et trois calques : l’ouvrir, exporter un PNG en taille réelle et le redimensionner à 4 096 × 3 072. Un script envoyait les clics et les touches. Chaque chronomètre partait à la dernière pression qui confirmait la tâche. L’ouverture et le redimensionnement s’arrêtaient à l’image terminée dans un enregistrement d’écran, précis à environ un trentième de seconde. L’export s’arrêtait à la dernière écriture du fichier. Une seule app tournait à la fois, l’ordre changeait à chaque tour et le temps du milieu sur trois tours compte. Pour redimensionner : Automatique dans Photoshop, High quality dans Compositor, Bicubic Sharper dans PhotoCraft et LoHalo dans GIMP. Avant le premier tour, PhotoCraft web 0.24.6 a refusé le PSD de 708 Mo de 10 240 × 7 680 pixels, en estimant 2,84 Go de mémoire de pixels pour une limite de 2,15 Go. Toutes les apps ont donc utilisé le PSD plus petit de 604 Mo et 8 192 × 6 144 pixels, qui s’ouvrait lors des essais. Nous avons refait le premier tour de PhotoCraft, car il avait utilisé une ancienne copie. Nous avons aussi refait dans les quatre apps la première tentative du troisième tour, après qu’un ancien fichier est resté ouvert dans Compositor et que Photoshop a planté."
     },
     "cmp:photoshop:add[1].scope": {
-      "h": "c7b8c555cfa3",
-      "t": "Trois séries pour l’ouverture et l’export, cinq pour la réduction · Mac · 27 et 28 décembre 2026"
+      "h": "5dd67cccd9f9",
+      "t": "Trois tours sur un Mac · 28 décembre 2026"
     },
     "cmp:photoshop:add[1].metric": {
-      "h": "5fa9e8706d1e",
-      "t": "Photoshop et Compositor sur un Mac"
+      "h": "3cd5315733e0",
+      "t": "Photoshop, Compositor, GIMP et PhotoCraft sur un Mac"
     },
-    "cmp:photoshop:add[1].gn[Compositor]": {
-      "h": "3125940ea1ef",
-      "t": "Cette comparaison porte sur l’ouverture d’un grand PSD, l’enregistrement d’un PNG et son redimensionnement dans Compositor et Photoshop sur un même Mac."
+    "orig:photoshop:ch[2].fit": {
+      "h": "71358098e51e",
+      "t": "pour le dessin et la peinture numérique"
     }
   }
 }

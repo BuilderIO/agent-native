@@ -1,0 +1,647 @@
+diff --git a/crates/ui-egui/src/app/clipboard.rs b/crates/ui-egui/src/app/clipboard.rs
+index 3e0904f13..536712b84 100644
+--- a/crates/ui-egui/src/app/clipboard.rs
++++ b/crates/ui-egui/src/app/clipboard.rs
+@@ -73,6 +73,9 @@ impl PdfCraftApp {
+     /// not. Reading aloud and accessibility tools don't ask (assistive technology may read
+     /// anything, §7.6.4.2).
+     pub(crate) fn may_copy(&mut self, id: DocId) -> bool {
++        if self.block_marked_output(id) {
++            return false;
++        }
+         if self.session.get(id).is_none_or(pdfcraft_engine::Document::allows_copying) {
+             return true;
+         }
+@@ -355,6 +358,11 @@ impl PdfCraftApp {
+     /// clipboard (for Paste in any tab or window) and onto the system clipboard as text. False
+     /// when nothing is selected.
+     pub fn copy_selected_comments(&mut self, i: usize) -> bool {
++        if let Some(id) = self.views.get(i).map(|v| v.id)
++            && self.block_marked_output(id)
++        {
++            return false;
++        }
+         let Some(view) = self.views.get(i) else { return false };
+         let keys = view.session.comments.selection();
+         if keys.is_empty() {
+diff --git a/crates/ui-egui/src/app/files.rs b/crates/ui-egui/src/app/files.rs
+index 08c23de46..5f98d09fd 100644
+--- a/crates/ui-egui/src/app/files.rs
++++ b/crates/ui-egui/src/app/files.rs
+@@ -534,6 +534,9 @@ impl PdfCraftApp {
+     /// already open in). Only bytes that are a PDF open, whatever the file's name says; anything
+     /// else asked to open is offered to save.
+     pub fn attachment_action(&mut self, ctx: &egui::Context, doc: DocId, index: usize, open: bool) {
++        if self.block_marked_output(doc) {
++            return;
++        }
+         let Some(d) = self.session.get(doc) else { return };
+         let Some(att) = d.info.attachments.get(index).cloned() else { return };
+         let data = pdfcraft_render::attachment_data(&d.bytes, d.password.as_deref(), &att);
+@@ -684,6 +687,9 @@ impl PdfCraftApp {
+ 
+     /// [`Self::attachment_action`] for the file of the attachment comment at (page, index).
+     pub fn comment_attachment_action(&mut self, ctx: &egui::Context, doc: DocId, page: usize, index: usize, open: bool) {
++        if self.block_marked_output(doc) {
++            return;
++        }
+         let source = pdfcraft_render::AttachmentSource::Annotation { page, index };
+         // The menus offer the items only for a listed file, so a miss is a comment gone since.
+         if let Some(i) = self.session.get(doc).and_then(|d| d.info.attachments.iter().position(|a| a.source == source)) {
+diff --git a/crates/ui-egui/src/control.rs b/crates/ui-egui/src/control.rs
+index b65981fcc..56d4755b6 100644
+--- a/crates/ui-egui/src/control.rs
++++ b/crates/ui-egui/src/control.rs
+@@ -61,6 +61,26 @@ use crate::PdfCraftApp;
+ mod host;
+ mod requests;
+ 
++/// Only commands whose reply is a command id can continue the redaction workflow.
++/// In particular, never pass simulated input or dialog responses to a confirmation.
++fn redaction_command(method: &str, params: &Value) -> bool {
++    method == "ui.command"
++        && matches!(params.get("id").and_then(Value::as_str), Some("redact.mark" | "redact.pages" | "redact.search" | "redact.apply"))
++}
++
++#[test]
++fn chat_can_continue_marking_and_request_apply_but_never_confirm_or_export() {
++    for id in ["redact.mark", "redact.pages", "redact.search", "redact.apply"] {
++        assert!(redaction_command("ui.command", &serde_json::json!({"id": id})));
++    }
++    for id in ["redact.clear", "file.save", "file.save_as", "print.dialog", "edit.copy", "export.text"] {
++        assert!(!redaction_command("ui.command", &serde_json::json!({"id": id})));
++    }
++    for method in ["ui.dialog.confirm", "ui.click", "ui.key", "ui.state", "ui.screenshot", "ui.inspect"] {
++        assert!(!redaction_command(method, &serde_json::json!({"id":"redact.mark"})));
++    }
++}
++
+ /// The token the next `ui.screenshot` is admitted under; each differs from every pending one.
+ static NEXT_CAPTURE: AtomicU64 = AtomicU64::new(1);
+ 
+@@ -118,7 +138,15 @@ impl PdfCraftApp {
+ 
+     /// The reply to one request: the framework's methods, then the app's.
+     fn answer(&mut self, ctx: &egui::Context, req: &ControlRequest) -> Reply {
++        // Check before dispatching input, dialog answers, screenshots or commands.
++        // A chat command must not approve the prompt or read the underlying text.
+         let (method, params) = (req.method.as_str(), &req.params);
++        if self.prompts.redaction_save.is_some() || self.prompts.apply_redactions.is_some() {
++            return Reply::from_result(Err("Please review the redaction confirmation in PdfCraft.".into()));
++        }
++        if self.views.iter().any(|view| self.marked(view.id)) && (self.modal_open() || !redaction_command(method, params)) {
++            return Reply::from_result(Err("Only marking and requesting Apply are available until you review the redactions in PdfCraft.".into()));
++        }
+         let host = WindowHost::of(ctx);
+         if let Some(queued) = input_method(method, params, &host, ViewportId::ROOT, &|_, _| None) {
+             return match queued {
+diff --git a/crates/ui-egui/src/control/requests.rs b/crates/ui-egui/src/control/requests.rs
+index 3338b8113..374e2d31c 100644
+--- a/crates/ui-egui/src/control/requests.rs
++++ b/crates/ui-egui/src/control/requests.rs
+@@ -42,6 +42,27 @@ pub(super) fn handle(app: &mut PdfCraftApp, ctx: &egui::Context, method: &str, p
+         "ui.commands" => Ok(app.commands()),
+         "ui.panel" | "ui.dock.reset" => app.panel(method == "ui.dock.reset", p),
+         "ui.command" if str_param("id")? == "ui.panel" => app.panel(false, p.get("params").unwrap_or(p)),
++        // Mark phone numbers locally, including when earlier marks prevent a read-back.
++        // Return neither the matched passages nor a count. Apply remains a separate prompt.
++        "ui.command" if str_param("id")? == "redact.search" && p.pointer("/params/pattern").is_some() => {
++            if p.pointer("/params/pattern").and_then(Value::as_str) != Some("phone") {
++                return Err("Use the phone pattern or open Find text and redact.".into());
++            }
++            let enabled = pdfcraft_engine::commands::command("redact.search").is_some_and(|s| app.command_enabled(s));
++            if !enabled || app.modal_open() {
++                return Err("Redaction is unavailable right now.".into());
++            }
++            let draft = crate::redact_ui::SearchDraft {
++                mode: crate::redact_ui::SearchMode::Patterns,
++                pattern: pdfcraft_engine::RedactPattern::Phone,
++                ..Default::default()
++            };
++            let original = std::mem::replace(&mut app.redact_search, draft);
++            let result = pdfcraft_engine::guard(|| app.redact_search(ctx));
++            app.redact_search = original;
++            result.map_err(|_| "Could not mark phone numbers. Review the document in PdfCraft.".to_string())?;
++            Ok(json!({"ran": "redact.search"}))
++        }
+         "ui.command" => app.command(ctx, str_param("id")?),
+         "ui.set" => {
+             let value = match p.get("value") {
+diff --git a/crates/ui-egui/src/dialogs/prompts.rs b/crates/ui-egui/src/dialogs/prompts.rs
+index 37be24228..6a1adfbbc 100644
+--- a/crates/ui-egui/src/dialogs/prompts.rs
++++ b/crates/ui-egui/src/dialogs/prompts.rs
+@@ -17,6 +17,7 @@ pub(crate) struct OpenPrompts {
+     pub(crate) link: Option<DialogId>,
+     /// The question about opening `pending_remote_link`.
+     pub(crate) remote_link: Option<DialogId>,
++    pub(crate) redaction_save: Option<crate::editing::save::RedactionSave>,
+     /// The Apply redactions question.
+     pub(crate) apply_redactions: Option<DialogId>,
+     /// The Sanitize question.
+@@ -190,6 +191,11 @@ impl PdfCraftApp {
+                 self.prompts.remote_link = None;
+             }
+         }
++        if let Some(save) = &self.prompts.redaction_save
++            && let Some(go) = proceeded(self.dialogs.take_by_id::<StandardPrompt>(save.dialog))
++        {
++            self.answer_redaction_save(ctx, go);
++        }
+         if let Some(dialog) = self.prompts.apply_redactions
+             && let Some(go) = proceeded(self.dialogs.take_by_id::<StandardPrompt>(dialog))
+         {
+diff --git a/crates/ui-egui/src/editing.rs b/crates/ui-egui/src/editing.rs
+index 7b303a034..2f667eff2 100644
+--- a/crates/ui-egui/src/editing.rs
++++ b/crates/ui-egui/src/editing.rs
+@@ -777,6 +777,9 @@ impl PdfCraftApp {
+             return;
+         }
+         let Some((i, id)) = self.active_ids() else { return };
++        if self.block_marked_output(id) {
++            return;
++        }
+         let Some(doc) = self.session.get(id) else { return };
+         let pages = self.views[i].target_pages();
+         let n = doc.info.pages.len();
+diff --git a/crates/ui-egui/src/editing/save.rs b/crates/ui-egui/src/editing/save.rs
+index 9cb15672c..859c8bfbc 100644
+--- a/crates/ui-egui/src/editing/save.rs
++++ b/crates/ui-egui/src/editing/save.rs
+@@ -47,6 +47,72 @@ struct BrowserSave {
+ /// What runs once a save has ended one way or the other, given the context of the pass it ends on.
+ type SaveThen = Box<dyn FnOnce(&mut PdfCraftApp, &egui::Context)>;
+ 
++/// A save awaiting the user's decision about this exact revision of the PDF.
++pub(crate) struct RedactionSave {
++    pub dialog: craft::ui::dialog::DialogId,
++    id: DocId,
++    generation: u64,
++    target: SaveTarget,
++    after: SaveThen,
++    failed: SaveThen,
++}
++
++impl PdfCraftApp {
++    pub(crate) fn marked(&self, id: DocId) -> bool {
++        self.session.get(id).is_some_and(|doc| doc.redaction_marks() > 0)
++    }
++
++    /// Never resume a different operation (such as printing) behind a save confirmation.
++    /// Let the user check the redacted document first, then repeat that operation.
++    pub(crate) fn block_marked_output(&mut self, id: DocId) -> bool {
++        if !self.marked(id) {
++            return false;
++        }
++        self.ask_redaction_save(id, SaveTarget::As, Box::new(|_, _| {}), Box::new(|_, _| {}));
++        true
++    }
++
++    fn ask_redaction_save(&mut self, id: DocId, target: SaveTarget, after: SaveThen, failed: SaveThen) {
++        use craft::ui::dialog::{PromptChoice, StandardPrompt};
++        if self.prompts.redaction_save.is_some() {
++            return;
++        }
++        let Some(doc) = self.session.get(id) else { return };
++        let generation = doc.edit_generation();
++        let index = self.views.iter().position(|v| v.id == id);
++        if self.active != index {
++            self.notify_tr("Open the marked document and apply its redactions before saving.");
++            return;
++        }
++        let prompt = StandardPrompt::custom(tl!("Marked content is still readable. Apply the marks to remove it before saving a redacted PDF."))
++            .title(tl!("Apply redactions before saving?"))
++            .paragraph(tl!("This permanently removes marked content and can remove a whole picture even if only part is marked. Check the result before printing, exporting or sharing."))
++            .button(PromptChoice::Proceed, tl!("Apply and save"))
++            .button(PromptChoice::Cancel, tl!("Cancel"))
++            .instance("redact-save");
++        let dialog = crate::dialogs::host::open_over(self, prompt);
++        self.prompts.redaction_save = Some(RedactionSave { dialog, id, generation, target, after, failed });
++    }
++
++    pub(crate) fn answer_redaction_save(&mut self, ctx: &egui::Context, go: bool) {
++        let Some(p) = self.prompts.redaction_save.take() else { return };
++        if go
++            && let Some((index, id)) = self.active_ids()
++            && id == p.id
++            && self.session.get(id).is_some_and(|d| d.edit_generation() == p.generation && d.redaction_marks() > 0)
++            && crate::redact_ui::finish_apply(ctx, self)
++            && !self.marked(id)
++        {
++            self.save_then(ctx, index, p.target, p.after, p.failed);
++            return;
++        }
++        if go {
++            self.notify_tr("Nothing saved. Check the document and its redactions, then try again.");
++        }
++        (p.failed)(self, ctx);
++    }
++}
++
+ /// A save held back by [`Dialog::LockSignatures`](crate::Dialog::LockSignatures) (#2149).
+ pub struct PendingLock {
+     pub id: DocId,
+@@ -129,6 +195,15 @@ impl PdfCraftApp {
+             failed(self, ctx);
+             return false;
+         };
++        if self.marked(id) {
++            if self.prompts.redaction_save.is_some() || self.active != Some(index) {
++                self.notify_tr("Open the marked document and apply its redactions before saving.");
++                failed(self, ctx);
++            } else {
++                self.ask_redaction_save(id, target, Box::new(after), Box::new(failed));
++            }
++            return false;
++        }
+         // A signature just placed with Fill & Sign is a removable comment unless it is flattened:
+         // ask once whether to lock it into the page (#2149). Only while a Fill & Sign mark is still
+         // there (undo may have taken it away), and never on a digitally signed document: locking
+@@ -548,6 +623,10 @@ impl PdfCraftApp {
+             return None;
+         };
+         self.run_document_actions(ctx, id, pdfcraft_engine::js::DocumentScriptEvent::WillSave);
++        // A picker or a WillSave action can change the document after the original check.
++        if self.block_marked_output(id) {
++            return None;
++        }
+         let bytes = if full { self.session.save_full_bytes(id) } else { self.session.save_bytes(id) };
+         match bytes.and_then(|b| self.session.check_save(id, &b).map(|()| b)) {
+             Ok(b) => Some((name, b)),
+diff --git a/crates/ui-egui/src/editing/tests.rs b/crates/ui-egui/src/editing/tests.rs
+index 861ff2b3f..0da45fa10 100644
+--- a/crates/ui-egui/src/editing/tests.rs
++++ b/crates/ui-egui/src/editing/tests.rs
+@@ -598,3 +598,44 @@ fn recolouring_print_ink_text_in_its_box_drops_the_ink_without_an_empty_step() {
+     let finished = finish(&mut app);
+     assert!(finished.is_none(), "an empty Undo step: {finished:?}");
+ }
++
++#[test]
++fn marked_pdf_never_reaches_a_host_or_a_print_job_without_consent() {
++    let mut app = crate::PdfCraftApp::for_unit_tests();
++    let ctx = egui::Context::default();
++    app.open_bytes(&ctx, "private.pdf", None, one_page_pdf()).unwrap();
++    let id = app.views[0].id;
++    app.redact_pages(&ctx, &[0]);
++    assert!(app.marked(id));
++    app.host_save = Some(Box::new(|_, _, _| panic!("a marked PDF escaped")));
++    for target in [SaveTarget::InPlace, SaveTarget::As, SaveTarget::Copy] {
++        assert_eq!(app.save_to_host(&ctx, id, "private.pdf", target), Some(false));
++    }
++    assert!(app.prompts.redaction_save.is_some());
++    assert!(app.print_now(&ctx).is_err());
++    app.answer_redaction_save(&ctx, false);
++    assert!(app.marked(id));
++    assert_eq!(app.views[0].redactions_applied, 0);
++}
++
++#[test]
++fn confirmation_does_not_follow_a_changed_pdf_or_another_tab() {
++    for switch in [false, true] {
++        let mut app = crate::PdfCraftApp::for_unit_tests();
++        let ctx = egui::Context::default();
++        app.open_bytes(&ctx, "private.pdf", None, one_page_pdf()).unwrap();
++        let id = app.views[0].id;
++        app.redact_pages(&ctx, &[0]);
++        assert!(!app.save_active(&ctx, SaveTarget::As));
++        assert!(app.prompts.redaction_save.is_some());
++        if switch {
++            app.open_bytes(&ctx, "other.pdf", None, one_page_pdf()).unwrap();
++            app.redact_pages(&ctx, &[0]);
++        } else {
++            assert!(app.apply_edit(&ctx, pdfcraft_engine::Edit::RotatePages { pages: vec![0], degrees: 90 }));
++        }
++        app.answer_redaction_save(&ctx, true);
++        assert!(app.marked(id));
++        assert!(app.views.iter().all(|v| v.redactions_applied == 0 && app.marked(v.id)));
++    }
++}
+diff --git a/crates/ui-egui/src/panels/tools.rs b/crates/ui-egui/src/panels/tools.rs
+index 8943e432a..d0b1fbfd4 100644
+--- a/crates/ui-egui/src/panels/tools.rs
++++ b/crates/ui-egui/src/panels/tools.rs
+@@ -291,6 +291,14 @@ pub(crate) fn footer(app: &mut PdfCraftApp, ui: &mut egui::Ui) {
+         return;
+     }
+     let marks = app.active_ids().and_then(|(_, id)| app.session.get(id)).map_or(0, |d| d.redaction_marks());
++    // The count can use up the whole row in a narrow side panel. Keep Apply first.
++    let mut run = None;
++    if Button::new(tl!("Apply").to_owned()).enabled(marks > 0).show(ui).clicked() {
++        run = Some("redact.apply");
++    }
++    if Button::new(tl!("Clear all").to_owned()).enabled(marks > 0).show(ui).clicked() {
++        run = Some("redact.clear");
++    }
+     if marks > 0 {
+         caption_row(
+             ui,
+@@ -298,13 +306,6 @@ pub(crate) fn footer(app: &mut PdfCraftApp, ui: &mut egui::Ui) {
+             false,
+         );
+     }
+-    let mut run = None;
+-    if Button::new(tl!("Clear all").to_owned()).enabled(marks > 0).show(ui).clicked() {
+-        run = Some("redact.clear");
+-    }
+-    if Button::new(tl!("Redact all").to_owned()).enabled(marks > 0).show(ui).clicked() {
+-        run = Some("redact.apply");
+-    }
+     if let Some(cmd) = run {
+         app.run_command(ui.ctx(), cmd);
+     }
+diff --git a/crates/ui-egui/src/tools/measure_ui.rs b/crates/ui-egui/src/tools/measure_ui.rs
+index da9dc1f98..c0005e4aa 100644
+--- a/crates/ui-egui/src/tools/measure_ui.rs
++++ b/crates/ui-egui/src/tools/measure_ui.rs
+@@ -851,6 +851,9 @@ pub(crate) fn command(app: &mut PdfCraftApp, id: &str) {
+ }
+ fn export_csv(app: &mut PdfCraftApp) {
+     let Some((_, id)) = app.active_ids() else { return };
++    if app.block_marked_output(id) {
++        return;
++    }
+     let result = app.session.get(id).ok_or_else(|| "no such document".to_string()).and_then(|d| d.measurements());
+     match result {
+         Err(e) => app.notify(&e),
+diff --git a/crates/ui-egui/src/tools/redact_ui.rs b/crates/ui-egui/src/tools/redact_ui.rs
+index e2ed7e026..3f94080c6 100644
+--- a/crates/ui-egui/src/tools/redact_ui.rs
++++ b/crates/ui-egui/src/tools/redact_ui.rs
+@@ -285,10 +285,10 @@ impl PdfCraftApp {
+ 
+ /// The Apply redactions prompt was confirmed: apply every mark, count the step for the
+ /// `_Redacted` save rules, and say what the removed text left behind.
+-pub(crate) fn finish_apply(ctx: &egui::Context, app: &mut PdfCraftApp) {
++pub(crate) fn finish_apply(ctx: &egui::Context, app: &mut PdfCraftApp) -> bool {
+     let marks = app.active_ids().and_then(|(_, id)| app.session.get(id)).map_or(0, |d| d.redaction_marks());
+     if !app.apply_edit(ctx, Edit::ApplyRedactions { pages: None }) {
+-        return;
++        return false;
+     }
+     if let Some(view) = app.active.and_then(|i| app.views.get_mut(i)) {
+         let delivered_undone = view.redactions_applied < view.redactions_downloaded;
+@@ -315,6 +315,7 @@ pub(crate) fn finish_apply(ctx: &egui::Context, app: &mut PdfCraftApp) {
+     let id = doc.and_then(|d| d.redaction_identification()).and_then(|id| identification_note(&id));
+     let message = [Some(applied), left, id].into_iter().flatten().collect::<Vec<_>>().join(" ");
+     app.notify(message);
++    true
+ }
+ 
+ /// The Sanitize prompt was confirmed: remove every kind of hidden information.
+diff --git a/crates/ui-egui/src/tools/redact_ui/dialogs.rs b/crates/ui-egui/src/tools/redact_ui/dialogs.rs
+index 3c348b02a..fc8c93c8b 100644
+--- a/crates/ui-egui/src/tools/redact_ui/dialogs.rs
++++ b/crates/ui-egui/src/tools/redact_ui/dialogs.rs
+@@ -292,6 +292,7 @@ pub(crate) fn open_apply(app: &mut PdfCraftApp) {
+     };
+     let prompt = StandardPrompt::custom(message)
+         .title(tl!("Apply redactions"))
++        .paragraph(tl!("Marking part of a picture can remove the whole picture."))
+         .paragraph(tl!("Save the document afterwards: saving rewrites the whole file so no trace of the removed content stays in it."))
+         .button(PromptChoice::Proceed, tl!("Apply"))
+         .button(PromptChoice::Cancel, tl!("Cancel"))
+diff --git a/crates/ui-egui/src/workflows/a11y_ui.rs b/crates/ui-egui/src/workflows/a11y_ui.rs
+index 9b2965a31..a6f0cc949 100644
+--- a/crates/ui-egui/src/workflows/a11y_ui.rs
++++ b/crates/ui-egui/src/workflows/a11y_ui.rs
+@@ -570,6 +570,9 @@ impl PdfCraftApp {
+     /// Save the accessibility report (HTML) for the last check, checking first if needed.
+     pub fn show_accessibility_report(&mut self) {
+         let Some((_, id)) = self.active_ids() else { return };
++        if self.block_marked_output(id) {
++            return;
++        }
+         if !self.a11y.report.as_ref().is_some_and(|(d, _)| *d == id) {
+             let create = std::mem::replace(&mut self.a11y_options.create_report, false);
+             self.run_accessibility_check();
+diff --git a/crates/ui-egui/src/workflows/actions_ui.rs b/crates/ui-egui/src/workflows/actions_ui.rs
+index afb3081e1..45dd78a3f 100644
+--- a/crates/ui-egui/src/workflows/actions_ui.rs
++++ b/crates/ui-egui/src/workflows/actions_ui.rs
+@@ -358,6 +358,11 @@ impl PdfCraftApp {
+         }
+         #[cfg(target_arch = "wasm32")]
+         {
++            if let Some((_, id)) = self.active_ids()
++                && self.block_marked_output(id)
++            {
++                return;
++            }
+             // The open document stands in for a file picker.
+             if let Some(doc) = self.active_ids().and_then(|(_, id)| self.session.get(id)) {
+                 let files = vec![(doc.name.clone(), doc.bytes.to_vec())];
+diff --git a/crates/ui-egui/src/workflows/combine_ui/session.rs b/crates/ui-egui/src/workflows/combine_ui/session.rs
+index c0c733fb4..c1f6207ed 100644
+--- a/crates/ui-egui/src/workflows/combine_ui/session.rs
++++ b/crates/ui-egui/src/workflows/combine_ui/session.rs
+@@ -500,6 +500,10 @@ impl PdfCraftApp {
+     /// Add documents open in tabs (by tab index), as they are now; those already in the list
+     /// stay out (#1356). The same document, not the same name: two files called alike are two.
+     pub(crate) fn add_open_documents(&mut self, tabs: &[usize]) {
++        if let Some(id) = tabs.iter().filter_map(|&i| self.views.get(i)).map(|v| v.id).find(|&id| self.marked(id)) {
++            self.block_marked_output(id);
++            return;
++        }
+         let mut incoming = Vec::new();
+         for &i in tabs {
+             let Some(doc) = self.views.get(i).and_then(|v| self.session.get(v.id)) else { continue };
+@@ -520,6 +524,12 @@ impl PdfCraftApp {
+     /// Combine the listed files into a new, unsaved document; the tab makes way for it.
+     /// Files that can't be read are left out (the user was asked).
+     pub fn combine_staged(&mut self, ctx: &egui::Context) {
++        // A tab can be edited after its snapshot was added to this batch.
++        if self.combine_draft.iter().any(|f| f.open_doc.is_some_and(|id| self.marked(id) || self.session.get(id).is_some_and(|d| d.bytes != f.bytes)))
++        {
++            self.notify_tr("An open PDF changed or has redaction marks. Check it and add it again before combining.");
++            return;
++        }
+         let files: Vec<&CombineFile> = self.combine_draft.iter().filter(|f| !f.unreadable()).collect();
+         if files.is_empty() {
+             return;
+diff --git a/crates/ui-egui/src/workflows/create_ui.rs b/crates/ui-egui/src/workflows/create_ui.rs
+index 6f07d9684..cacfde22a 100644
+--- a/crates/ui-egui/src/workflows/create_ui.rs
++++ b/crates/ui-egui/src/workflows/create_ui.rs
+@@ -289,6 +289,9 @@ impl PdfCraftApp {
+         result: Result<(Arc<Vec<u8>>, String), pdfcraft_engine::EditError>,
+         destination: Option<String>,
+     ) {
++        if self.block_marked_output(id) {
++            return;
++        }
+         let Some(doc) = self.session.get(id) else { return };
+         let (before, name) = (doc.bytes.len(), optimized_name(&doc.name, kind));
+         let folder = doc.path.as_deref().and_then(|p| Path::new(p).parent()).map(Path::to_path_buf);
+diff --git a/crates/ui-egui/src/workflows/export_ui.rs b/crates/ui-egui/src/workflows/export_ui.rs
+index 9ae35bee6..876eac98d 100644
+--- a/crates/ui-egui/src/workflows/export_ui.rs
++++ b/crates/ui-egui/src/workflows/export_ui.rs
+@@ -128,6 +128,11 @@ fn fields_of(d: &ExportDraft) -> DialogFields {
+ 
+ /// Opens the Export dialog for `kind` over the active document.
+ pub(crate) fn open(app: &mut PdfCraftApp, ctx: &egui::Context, kind: ExportKind) {
++    if let Some((_, id)) = app.active_ids()
++        && app.block_marked_output(id)
++    {
++        return;
++    }
+     let (count, current) = match app.active_ids() {
+         Some((i, id)) => (app.session.get(id).map_or(0, |d| d.info.pages.len()), app.views[i].current()),
+         None => (0, 0),
+diff --git a/crates/ui-egui/src/workflows/files.rs b/crates/ui-egui/src/workflows/files.rs
+index 6a19a6017..389229cc3 100644
+--- a/crates/ui-egui/src/workflows/files.rs
++++ b/crates/ui-egui/src/workflows/files.rs
+@@ -503,6 +503,9 @@ impl PdfCraftApp {
+             return;
+         }
+         let Some((i, id)) = self.active_ids() else { return };
++        if self.block_marked_output(id) {
++            return;
++        }
+         let pages = match pages_to_extract(&opts.pages, self.views[i].target_pages(), self.views[i].page_count()) {
+             Ok(pages) => pages,
+             Err(e) => {
+@@ -619,6 +622,9 @@ impl PdfCraftApp {
+             return;
+         }
+         let Some((i, id)) = self.active_ids() else { return };
++        if self.block_marked_output(id) {
++            return;
++        }
+         let pages = self.views[i].target_pages();
+         let (Some(first), Some(last)) = (pages.first().map(|p| p + 1), pages.last().map(|p| p + 1)) else { return };
+         let which = if first == last {
+@@ -798,6 +804,9 @@ impl PdfCraftApp {
+             return;
+         }
+         let Some((_, id)) = self.active_ids() else { return };
++        if self.block_marked_output(id) {
++            return;
++        }
+         let stem = self.session.get(id).map(|d| strip_pdf(&d.name).to_string()).unwrap_or_else(|| "document".into());
+         let (parts, titles) = match plan {
+             SplitPlan::By(by) => (self.session.split(id, by), Vec::new()),
+@@ -844,6 +853,9 @@ impl PdfCraftApp {
+     /// Summarize Comments: make the summary and open it as a new document.
+     pub fn summarize_comments(&mut self) {
+         let Some((_, id)) = self.active_ids() else { return };
++        if self.block_marked_output(id) {
++            return;
++        }
+         let stem =
+             self.session.get(id).map(|d| std::path::Path::new(&d.name).file_stem().map(|s| s.to_string_lossy().into_owned()).unwrap_or_default());
+         match self.session.summarize_comments(id, self.summary_sort) {
+@@ -978,6 +990,9 @@ impl PdfCraftApp {
+         }
+         self.pick_file(request, None, move |app, _, picked| {
+             let Some(path) = picked.first_path() else { return };
++            if app.block_marked_output(id) {
++                return;
++            }
+             match app.host.files().write(&path, &bytes, WriteIntent::SaveAs) {
+                 Ok(_) => app.notify_written("Exported to {path}", &path.display().to_string()),
+                 Err(e) => app.notify_fmt("Couldn't write {name}: {e}", &[("name", &path.display().to_string()), ("e", &e.to_string())]),
+@@ -1025,6 +1040,9 @@ impl PdfCraftApp {
+             return;
+         }
+         let Some((_, id)) = self.active_ids() else { return };
++        if self.block_marked_output(id) {
++            return;
++        }
+         let Some(doc) = self.session.get(id) else { return };
+         let stem = doc.name.trim_end_matches(".pdf").trim_end_matches(".PDF").to_string();
+         let folder = document_folder(doc.path.as_deref());
+@@ -1051,6 +1069,9 @@ impl PdfCraftApp {
+         }
+         self.pick_file(request, None, move |app, ctx, picked| {
+             let Some(path) = picked.first_path() else { return };
++            if app.block_marked_output(id) {
++                return;
++            }
+             // Include what was typed while the save panel was open (#166).
+             if !app.commit_typing_in(ctx, id) {
+                 return;
+diff --git a/crates/ui-egui/src/workflows/ocr_ui.rs b/crates/ui-egui/src/workflows/ocr_ui.rs
+index 3b43427e6..061b7a5ce 100644
+--- a/crates/ui-egui/src/workflows/ocr_ui.rs
++++ b/crates/ui-egui/src/workflows/ocr_ui.rs
+@@ -570,6 +570,13 @@ impl PdfCraftApp {
+     /// Without an engine the page waits for one (see [`Self::await_ocr_models`]).
+     pub(crate) fn auto_ocr_scanned_page(&mut self, ctx: &egui::Context) {
+         let Some(scan) = self.scan_to_read() else { return };
++        // Merely entering Edit must not add an invisible text layer to a scanned page.
++        // The explicit Recognize Text command still uses the normal worker and page range.
++        if cfg!(target_arch = "wasm32") {
++            self.views[scan.view].auto_ocr_tried.insert(scan.page);
++            self.notify_tr("This page is a scan. Choose Scan & OCR > Recognize Text to add searchable text.");
++            return;
++        }
+         // the engine this run will use, not always the built-in one
+         let mut settings = self.ocr_draft.settings();
+         if pdfcraft_engine::ocr::engine_unavailable_reason(settings.engine).is_some() {
+diff --git a/crates/ui-egui/src/workflows/ocr_verify.rs b/crates/ui-egui/src/workflows/ocr_verify.rs
+index aaaa39dd6..d5a97a5fe 100644
+--- a/crates/ui-egui/src/workflows/ocr_verify.rs
++++ b/crates/ui-egui/src/workflows/ocr_verify.rs
+@@ -1394,6 +1394,9 @@ fn do_accept(v: &mut OcrVerify, app: &mut PdfCraftApp, ctx: &egui::Context) {
+ /// review when the file lands, and returns to ReviewReady when it does not, so a failed or
+ /// cancelled save can simply be tried again.
+ fn save_editable(app: &mut PdfCraftApp, bytes: Arc<Vec<u8>>, name: String, doc: Option<DocId>) {
++    if doc.is_some_and(|id| app.block_marked_output(id)) {
++        return;
++    }
+     let source = doc.and_then(|id| app.session.get(id)).and_then(|d| d.path.clone());
+     // The chosen file is the open source when both resolve to the same path (a new file does
+     // not exist yet, so fall back to its folder and name).
+diff --git a/crates/ui-egui/src/workflows/optimize_ui.rs b/crates/ui-egui/src/workflows/optimize_ui.rs
+index b069d153c..736d702e2 100644
+--- a/crates/ui-egui/src/workflows/optimize_ui.rs
++++ b/crates/ui-egui/src/workflows/optimize_ui.rs
+@@ -717,6 +717,9 @@ impl PdfCraftApp {
+         discard: &[Hidden],
+         destination: Option<String>,
+     ) {
++        if self.block_marked_output(id) {
++            return;
++        }
+         // What's typed in a form field is part of the document (#166).
+         if !self.commit_form_typing(ctx) {
+             return;
+diff --git a/crates/ui-egui/src/workflows/print_ui.rs b/crates/ui-egui/src/workflows/print_ui.rs
+index 90b5bae2e..0e294eb33 100644
+--- a/crates/ui-egui/src/workflows/print_ui.rs
++++ b/crates/ui-egui/src/workflows/print_ui.rs
+@@ -546,10 +546,16 @@ impl PdfCraftApp {
+             return Err(tl!("A form field has text that can't be kept yet.").to_string());
+         }
+         let Some((_, id)) = self.active_ids() else { return Err(tl!("There is no document to print.").to_string()) };
++        if self.block_marked_output(id) {
++            return Err(tl!("Apply redactions before printing.").to_string());
++        }
+         // A form's Will Print script runs first: what it changes is printed.
+         if self.session.get(id).is_some_and(|d| d.allows_printing()) {
+             let before = self.session.get(id).map(|d| d.edit_generation());
+             self.run_document_actions(ctx, id, pdfcraft_engine::js::DocumentScriptEvent::WillPrint);
++            if self.block_marked_output(id) {
++                return Err(tl!("Apply redactions before printing.").to_string());
++            }
+             // What it showed may lie outside the printed areas Label printing found: find them again.
+             if self.session.get(id).map(|d| d.edit_generation()) != before && self.print_draft.handling == Handling::Label {
+                 self.print_draft.crop_pages = None;
+diff --git a/crates/ui-egui/src/workflows/print_ui/dialog.rs b/crates/ui-egui/src/workflows/print_ui/dialog.rs
+index e08ca41db..d8b9a6808 100644
+--- a/crates/ui-egui/src/workflows/print_ui/dialog.rs
++++ b/crates/ui-egui/src/workflows/print_ui/dialog.rs
+@@ -49,6 +49,9 @@ impl PdfCraftApp {
+     /// Open the Print dialog, preselecting the default printer and reading papers in the background.
+     pub fn open_print(&mut self) {
+         let Some((i, id)) = self.active_ids() else { return };
++        if self.block_marked_output(id) {
++            return;
++        }
+         #[cfg(not(target_arch = "wasm32"))]
+         let (printers, listening) = if self.printer_source.is_some() {
+             // The list from the last time the dialog opened, until the fresh one arrives.

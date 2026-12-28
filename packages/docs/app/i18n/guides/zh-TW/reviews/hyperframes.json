@@ -53,8 +53,8 @@
       "t": "HyperFrames 能把網頁轉成完成的影片，因此同一個動畫範本可以換上新文字或數字後重新算圖。合成工作和 .aep 專案仍可使用 After Effects。"
     },
     "rev:hyperframes:v.intro": {
-      "h": "424a91cb1afc",
-      "t": "在 Mac 上從安裝的 **HyperFrames** 編輯器匯出 MP4，可能意味著要改用命令列。"
+      "h": "451dfb7528f0",
+      "t": "**HyperFrames** 適合每週圖表這類可重複製作的影片。指令列能順利產生 MP4，但在已安裝的 Mac 編輯器中匯出失敗。"
     },
     "rev:hyperframes:v.good[0]": {
       "h": "feac5e2f1229",
@@ -285,8 +285,8 @@
       "t": "HyperFrames 能匯出透明背景的標題嗎？"
     },
     "rev:hyperframes:qa[3][1]": {
-      "h": "06644c8444ec",
-      "t": "**可以匯出為 MOV 或 WebM。**將背景留空；如果要放進 Premiere Pro、Final Cut Pro 或 DaVinci Resolve，請選擇 MOV。\n\nMP4 會填滿背景。我們自己只匯出過 MP4。"
+      "h": "14b46dc1eacd",
+      "t": "**可以，格式為 MOV 或 WebM。**將背景留空；如果要放進 Premiere Pro、Final Cut Pro 或 DaVinci Resolve，請選擇 MOV。\n\nMP4 會填滿背景。"
     },
     "rev:hyperframes:qa[3][2]": {
       "h": "33d427a3b2a4",
@@ -397,12 +397,12 @@
       "t": "GitHub, 2026, on Linux"
     },
     "rev:hyperframes:perf": {
-      "h": "15ec06cd865e",
-      "t": "**在 Mac 上，HyperFrames 算繪這些影片的速度約為 EffectCraft 網頁版的兩到五倍。**HyperFrames 花了 5.5 到 19 秒，EffectCraft 花了 16 到 92 秒。"
+      "h": "eeaa957b11b3",
+      "t": "**在 Mac 上，HyperFrames 算繪這些影片的速度遠快於 EffectCraft 網頁版。**"
     },
     "rev:hyperframes:perfText.summary": {
-      "h": "15ec06cd865e",
-      "t": "**在 Mac 上，HyperFrames 算繪這些影片的速度約為 EffectCraft 網頁版的兩到五倍。**HyperFrames 花了 5.5 到 19 秒，EffectCraft 花了 16 到 92 秒。"
+      "h": "eeaa957b11b3",
+      "t": "**在 Mac 上，HyperFrames 算繪這些影片的速度遠快於 EffectCraft 網頁版。**"
     },
     "rev:hyperframes:perfText.scope": {
       "h": "d63962c323e7",
@@ -421,12 +421,12 @@
       "t": "計時方式與每次測試結果"
     },
     "rev:hyperframes:story:without-code.clip.alt": {
-      "h": "2917a143a5e2",
-      "t": "HyperFrames Studio 中 Autumn show 標題卡的預覽，點選標題會開啟其 Inspector 設定，把文字編輯為 Winter show、字型大小從 58px 改為 76px 會即時更新預覽，然後把 Autumn show 恢復為 58px 並取消選取標題"
+      "h": "1384cf00c551",
+      "t": "HyperFrames Studio 顯示預覽中的標題從 Autumn show 變為 Winter show，然後再變回來。"
     },
-    "rev:hyperframes:quickTake": {
-      "h": "980453560c8c",
-      "t": "用資料生成的影片就用 **HyperFrames**。綠幕工作請留在 After Effects。"
+    "rev:hyperframes:intro": {
+      "h": "819ddc83171b",
+      "t": "HyperFrames 能將網頁轉換成可隨時更新文字或數字的影片。**你可能需要使用指令列才能匯出。**"
     }
   }
 }

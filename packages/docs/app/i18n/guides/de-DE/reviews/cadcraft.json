@@ -69,12 +69,12 @@
       "t": "**Sie können eine Zeichnung maßstabsgetreu anordnen.** Ändern Sie den Maßstab der Ansicht auf dem Blatt, während das Modell in Originalgröße bleibt."
     },
     "rev:cadcraft:v.bad[0]": {
-      "h": "4b9fda81ae1a",
-      "t": "**Verknüpfte Zeichnungen erscheinen hier nicht im Plan.** Die separate Desktop-App unterstützt DWGs und verknüpfte Zeichnungen, aber das Speichern einer DWG kann Objekte verlieren."
+      "h": "dd56fb1fd6f0",
+      "t": "**Es ist noch Pre-Alpha.** Die Entwickler raten davon ab, es für Kundenarbeit zu verwenden."
     },
     "rev:cadcraft:v.bad[1]": {
-      "h": "931218d46c92",
-      "t": "**Speichern Sie, bevor Sie den Tab schließen.** Sonst können Ihre letzten Änderungen verloren gehen."
+      "h": "4b9fda81ae1a",
+      "t": "**Verknüpfte Zeichnungen erscheinen hier nicht im Plan.** Die separate Desktop-App unterstützt DWGs und verknüpfte Zeichnungen, aber das Speichern einer DWG kann Objekte verlieren."
     },
     "rev:cadcraft:v.bad[2]": {
       "h": "b2b2cde5cae9",
@@ -101,8 +101,8 @@
       "t": "Drei Kreise auf einem CADCraft-Raster mit geöffneten Werkzeuggruppen, Ebenen und Eigenschaften. Das Menü File öffnet sich, Save As… wird hervorgehoben und das Menü schließt sich. Die Zeichnung ist weiterhin als ungespeichert markiert."
     },
     "rev:cadcraft:perf": {
-      "h": "6cc5cd87fc01",
-      "t": "**LibreCAD verschob eine große Zeichnung am schnellsten, während CADCraft sie schneller öffnete und schneller ein PDF daraus machte.** Das Verschieben dauerte in AutoCAD etwa zehn Sekunden und in QCAD Community etwa siebeneinhalb. QCAD brauchte auch zum Öffnen und für das PDF am längsten."
+      "h": "a1a14ee23898",
+      "t": "**LibreCAD hat eine große Zeichnung am schnellsten verschoben, während CADCraft sie schneller geöffnet und schneller ein PDF daraus erstellt hat.** QCAD Community brauchte am längsten zum Öffnen und für das PDF."
     },
     "rev:cadcraft:method[0][0]": {
       "h": "b749e8e21b9f",
@@ -113,8 +113,8 @@
       "t": "Weitere Angaben zu Funktionen stammen aus der Dokumentation und dem öffentlichen Code von CADCraft. Für DWG, Schraffuren, Plotstile, 3D-Modellierung, Blattlayouts und DXF haben wir die Quellen der Agent-Native-Version 0.21.0 gelesen."
     },
     "rev:cadcraft:method[2][0]": {
-      "h": "c9a3cf964cd7",
-      "t": "Wir haben außerdem die Dokumentation und den Code von 0.22.1 verwendet, darunter die Desktop-App für DWG, CSV-Verknüpfungen und verknüpfte Zeichnungen. Für AutoCAD haben wir die Dokumentation von Autodesk herangezogen."
+      "h": "31afd1f2e33e",
+      "t": "Auf einem Mac mit Agent-Native Desktop 0.2.2508 installierten wir CADCraft über Get, erstellten eine zweispaltige Tabelle und wählten eine CSV in der Mac-Dateiauswahl aus. Wir haben außerdem die Dokumentation und den Code von 0.22.1 verwendet, darunter die Desktop-App für DWG, CSV-Verknüpfungen und verknüpfte Zeichnungen. Für AutoCAD haben wir die Dokumentation von Autodesk herangezogen."
     },
     "rev:cadcraft:method[3][0]": {
       "h": "16dda4ea5753",
@@ -317,12 +317,12 @@
       "t": "Welche Mods gibt es"
     },
     "rev:cadcraft:rep:fb[0].love": {
-      "h": "7deb7eecac5b",
-      "t": "Ein Nutzer zeichnet gerne mit **Tastaturbefehlen**."
+      "h": "409523258a74",
+      "t": "**Zeichnen über eingetippte Befehle.**"
     },
     "rev:cadcraft:rep:fb[0].miss": {
-      "h": "d7755201afb4",
-      "t": "Ein Anfänger fühlte sich selbst nach zwei Tagen mit Tutorials noch **überfordert**."
+      "h": "5a546433c334",
+      "t": "**Ein leichterer Einstieg** für alle, die das Zeichnen in CAD lernen."
     },
     "rev:cadcraft:rep:fb[0].q[0].text": {
       "h": "1335e5a7dfb7",
@@ -341,16 +341,16 @@
       "t": "Hacker News, 2025"
     },
     "rev:cadcraft:rep:fb[1].love": {
-      "h": "21d06e843ac7",
-      "t": "Ein CADCraft-Nutzer hat sich für persönliche Projekte dafür entschieden. Ein anderer beschreibt, wie er mithilfe eines KI-Agenten zeichnet."
+      "h": "76b2360fc50b",
+      "t": "**Private Zeichenprojekte**, einschließlich Zeichnungen, die mit einem KI-Assistenten erstellt wurden."
     },
     "rev:cadcraft:rep:fb[1].miss": {
-      "h": "11db2c1f1c37",
-      "t": "Ein Nutzer konnte eine mit CADCraft gespeicherte DWG-Datei in AutoCAD öffnen, aber nur einmal zwischen Layouts wechseln. Ein anderer berichtete, dass Beschriftungen in CADCraft beim Herauszoomen schwer zu lesen sind."
+      "h": "72edf5ed5b6a",
+      "t": "**Klarere Beschriftungen** beim Herauszoomen und zuverlässiges Umschalten zwischen Layouts nach dem Öffnen einer DWG-Datei in AutoCAD."
     },
     "rev:cadcraft:rep:fb[1].q[0].text": {
-      "h": "01a433e00a87",
-      "t": "Es ist jetzt mein tägliches Werkzeug für meine eigenen Projekte."
+      "h": "3a0a4972d5a8",
+      "t": "Weniger Funktionen, klar, aber es macht alles, was ich brauche, außer der .dwg-Schreibunterstützung. Es ist jetzt mein tägliches Werkzeug für meine eigenen Projekte, und ich rechne damit, dass ich in diesem Jahr zum letzten Mal meine AutoCAD-Lizenz für kommerzielle Arbeit bezahle."
     },
     "rev:cadcraft:rep:fb[1].q[0].source": {
       "h": "dd17cd69c905",
@@ -381,8 +381,8 @@
       "t": "GitHub, 2026, zum Herauszoomen"
     },
     "rev:cadcraft:note:dwg-files": {
-      "h": "89654484b4f9",
-      "t": "Keine der beiden DWGs ließ sich hier öffnen. Die Desktop-App unterstützt DWG, beim Speichern können jedoch Objekte verloren gehen."
+      "h": "432fa337cf37",
+      "t": "Die Web-App von CADCraft braucht DXF. Die separate Desktop-App öffnete beide DWG-Dateien, warnte aber, dass sie eine Datentabelle übersprungen hatte. Auch beim Speichern als DWG können Objekte verloren gehen."
     },
     "rev:cadcraft:note:hatches": {
       "h": "65ed9998c4a9",
@@ -393,8 +393,8 @@
       "t": "Während der Eingabe können Sie die endgültige Position von Tabulatoren, Einzügen oder Spalten nicht in der Vorschau sehen."
     },
     "rev:cadcraft:note:linked-tables": {
-      "h": "3cf88fa169f3",
-      "t": "Die Desktop-Version verknüpft nur CSV-Dateien. Sie können weder einen Zellbereich aus Excel verknüpfen noch Änderungen zurückschreiben."
+      "h": "2fc91d6b4f6e",
+      "t": "Wählen Sie in CADCraft den Tabellenrahmen aus und wählen Sie Insert → Data Link. Durch die Auswahl einer CSV wurde unsere Tabelle mit Namen und Städten gefüllt. Wir haben nicht geprüft, ob spätere Änderungen an der Datei übernommen wurden. Sie können weder einen Zellbereich aus Excel verknüpfen noch Änderungen zurückschreiben."
     },
     "rev:cadcraft:note:plot-styles": {
       "h": "df859cc949b7",
@@ -473,8 +473,8 @@
       "t": "Bürogrundriss in AutoCAD für Mac mit Schreibtischreihen, ausgewählten grünen Stühlen und einer Palette wiederholter Formen"
     },
     "orig:autocad:perf.summary": {
-      "h": "6cc5cd87fc01",
-      "t": "**LibreCAD verschob eine große Zeichnung am schnellsten, während CADCraft sie schneller öffnete und schneller ein PDF daraus machte.** Das Verschieben dauerte in AutoCAD etwa zehn Sekunden und in QCAD Community etwa siebeneinhalb. QCAD brauchte auch zum Öffnen und für das PDF am längsten."
+      "h": "a1a14ee23898",
+      "t": "**LibreCAD hat eine große Zeichnung am schnellsten verschoben, während CADCraft sie schneller geöffnet und schneller ein PDF daraus erstellt hat.** QCAD Community brauchte am längsten zum Öffnen und für das PDF."
     },
     "orig:autocad:perf.scope": {
       "h": "b7be81ae8909",
@@ -543,10 +543,6 @@
     "rev:cadcraft:story:draft-a-panel.clip.alt": {
       "h": "0d8051efb8d0",
       "t": "Die CADCraft-Webapp mit der synthetischen Jubilee-back-panel-DXF, bei der der Hatch-Dialog mit voreingestelltem ANSI31 einen Innenpunkt wählt und die Platte mit Schraffur füllt, wobei jedes Loch, jeder Schlitz und Ausschnitt frei bleibt, mit dem Rad hinein- und herauszoomt, dann die Schraffur über Properties cyan einfärbt und zweifaches Undo die schlichte Platte wiederherstellt"
-    },
-    "rev:cadcraft:quickTake": {
-      "h": "6cdc02d99d4a",
-      "t": "Nutze **CADCraft** für Pläne, die du als PDF lieferst. Die installierte Webedition kann keine DWG-Dateien öffnen."
     }
   }
 }

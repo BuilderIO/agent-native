@@ -9,8 +9,8 @@
       "t": "2026년 12월 문서 검토"
     },
     "rev:open-webui:intro": {
-      "h": "b54a477bcaf2",
-      "t": "OpenAI의 호스팅 채팅을 떠나면 **실행할 컴퓨터와 선택할 모델, 관련 비용을 직접 관리해야 합니다**. 웹 검색, 이미지 생성, 모바일 이용도 설정 방식에 따라 달라집니다."
+      "h": "e2c7ddf22640",
+      "t": "OpenAI의 호스팅 채팅을 떠나면 **실행할 컴퓨터와 선택할 모델, 관련 비용을 직접 관리해야 합니다**. 웹 검색과 이미지 생성은 설정 방식에 따라 달라집니다."
     },
     "rev:open-webui:choice": {
       "h": "6e2460da6b68",
@@ -81,8 +81,8 @@
       "t": "**웹 검색과 이미지 기능은 추가 설정이 필요합니다.** 관리자가 웹 검색을 활성화해야 하며, 이미지 생성은 외부 이미지 서비스에 연결해야 사용할 수 있습니다."
     },
     "rev:open-webui:v.bad[2]": {
-      "h": "68237d01d5ec",
-      "t": "**모바일 사용은 서버에 따라 달라집니다.** 휴대폰에서는 브라우저로 사용하므로, 집 밖에서 이용하려면 호스트 컴퓨터에 원격으로 접속할 수 있어야 합니다."
+      "h": "bba0346e758d",
+      "t": "**스토어 버전은 컴퓨터에서만 열립니다.** 휴대폰에서 채팅하려면 휴대폰이 접속할 수 있는 자체 Open WebUI 서버를 실행하세요."
     },
     "rev:open-webui:method[0][0]": {
       "h": "981015cd512d",
@@ -105,8 +105,8 @@
       "t": "앱에서 제공하는 기능을 확인했습니다. 답변의 품질은 선택한 모델에 따라 달라집니다."
     },
     "rev:open-webui:method[3][0]": {
-      "h": "452183266835",
-      "t": "활동 차트는 코드 변경 횟수를 집계합니다. 개발 등급은 날짜가 표시된 앱 릴리스가 있었던 달의 수를 기준으로 합니다."
+      "h": "d1a5366dce5b",
+      "t": "활동 차트는 코드 변경 횟수를 집계합니다."
     },
     "rev:open-webui:method[4][0]": {
       "h": "03e9926f9894",
@@ -149,8 +149,8 @@
       "t": "샘플 채팅 10개 중 10개"
     },
     "rev:open-webui:compat.table.row[0].c[1]": {
-      "h": "a59a4b036325",
-      "t": "내보낸 파일의 압축을 풀고 Settings → Data Controls → Import Chats에서 conversations.json을 선택하세요. 테스트는 텍스트만 대상으로 했습니다."
+      "h": "3ae98a566192",
+      "t": "conversations.json의 텍스트만 확인했습니다."
     },
     "rev:open-webui:compat.table.row[1].c[0]": {
       "h": "e34d04022186",
@@ -393,8 +393,8 @@
       "t": "Open WebUI에서 ChatGPT 기능을 사용하려면 추가 설정이 필요한가요?"
     },
     "rev:open-webui:story:extra-setup.b[0].t[0]": {
-      "h": "1f13ce8741a4",
-      "t": "**웹 검색, 이미지 생성, 모바일 사용은 모두 추가 설정이 필요합니다.** ChatGPT에서는 로그인만 하면 바로 사용할 수 있습니다."
+      "h": "83d64e902ec1",
+      "t": "**웹 검색과 이미지 생성은 추가 설정이 필요합니다.** 휴대폰에서 접속하려면 별도의 Open WebUI 서버가 필요합니다."
     },
     "rev:open-webui:story:extra-setup.b[1].t[0]": {
       "h": "6a67cb370030",
@@ -425,8 +425,8 @@
       "t": "음성 모드"
     },
     "rev:open-webui:story:extra-setup.b[2].t[2]": {
-      "h": "b2e80c2d5595",
-      "t": "가 있으며, 카메라 화면을 스틸 이미지로 비전 모델에 공유할 수도 있습니다. ChatGPT에서는 Plus에서 실시간 동영상을 사용할 수 있습니다. 휴대폰에서는 서버에 접속할 수 있을 때만 브라우저로 Open WebUI를 사용할 수 있습니다. 일부 사용자는 Tailscale로 접속하지만, iOS에서는 불편하다는 의견도 있습니다."
+      "h": "0b77c768eda3",
+      "t": "가 있으며, 카메라 화면을 스틸 이미지로 비전 모델에 공유할 수도 있습니다. ChatGPT에서는 Plus에서 실시간 동영상을 사용할 수 있습니다. 일부 사용자는 Tailscale을 사용해 휴대폰에서 자체 Open WebUI 서버에 접속합니다."
     },
     "rev:open-webui:story:extra-setup.credit[0]": {
       "h": "949b2bad4e06",
@@ -469,12 +469,12 @@
       "t": "모드란 무엇인가요"
     },
     "rev:open-webui:rep:fb[0].love": {
-      "h": "e769facad95d",
-      "t": "한곳에서 다양한 기능을 쓸 수 있다는 점입니다. 한 사용자는 코드, 검색, 음성, 이미지, 메모리 기능을 갖춘 앱으로서 “정말 훨씬 앞서 있다”고 했습니다. 또 다른 사용자는 Django 질문에 “완벽하게” 답변을 받았습니다."
+      "h": "eb2550fdd745",
+      "t": "하나의 앱에서 **코드, 검색, 음성, 이미지, 메모리**를 모두 사용."
     },
     "rev:open-webui:rep:fb[0].miss": {
-      "h": "e2c86c7e2a69",
-      "t": "속도와 구성입니다. 한 사용자는 브라우저에서 “키를 누른 뒤 입력될 때까지 1초 이상 지연”된다고 했습니다. 또 다른 사용자는 “사이드바가 너무 복잡해서 채팅을 찾기 어렵다”고 했습니다."
+      "h": "297e6b2e7842",
+      "t": "**더 빠른 입력**과 대화를 쉽게 찾을 수 있는 사이드바."
     },
     "rev:open-webui:rep:fb[0].q[0].text": {
       "h": "c848ed2d33d1",
@@ -509,12 +509,12 @@
       "t": "Hacker News, 2026"
     },
     "rev:open-webui:rep:fb[1].love": {
-      "h": "2bc9a1ad7f11",
-      "t": "한 사용자는 “ChatGPT보다 더 나은 ChatGPT 인터페이스”라고 했고, 또 다른 사용자는 개인정보 보호가 중요한 작업에 오프라인 Ollama 설정이 “따라올 만한 게 없다”고 평가했습니다.\n\n자체 모델로 사용하는 한 팀은 “쉽게 구축하고 유지할 수 있다”고 말합니다."
+      "h": "82f05a123e6e",
+      "t": "**로컬 모델을 위한 익숙한 인터페이스**와 개인 서버에서의 간편한 유지 관리."
     },
     "rev:open-webui:rep:fb[1].miss": {
-      "h": "bc5dac7a1e7d",
-      "t": "채팅 창치고는 무겁습니다. 한 사용자는 수 GB의 종속 항목을 다운로드하다가 포기했고, 또 다른 사용자는 “엄청나게 큰 Docker 이미지”와 UI의 부족한 점을 언급했습니다.\n\n모든 모델을 다른 곳에서 호스팅했는데도 메모리를 “무려 960 MB” 사용한 사례도 있습니다."
+      "h": "bf9015b52142",
+      "t": "**더 작은 다운로드 용량**과 낮은 메모리 사용량."
     },
     "rev:open-webui:rep:fb[1].q[0].text": {
       "h": "331ddcf0de52",
@@ -569,8 +569,8 @@
       "t": "ChatGPT에서 대화 중 실시간 동영상을 사용하려면 Plus가 필요합니다. Open WebUI에서는 비전 모델과 함께 카메라 화면을 정지 이미지로 공유할 수 있습니다."
     },
     "rev:open-webui:note:phone": {
-      "h": "44fcc9e9368e",
-      "t": "ChatGPT에는 iPhone 및 Android 앱이 있습니다. 휴대폰에서 서버에 접속할 수 있다면 Open WebUI를 휴대폰 브라우저에서 열 수 있습니다."
+      "h": "7dfab90dd2bd",
+      "t": "ChatGPT에는 iPhone 및 Android 앱이 있습니다. Get이 설치하는 Open WebUI 버전은 컴퓨터에서만 열립니다. 휴대폰 브라우저로는 직접 실행하는 별도의 서버에 연결할 수 있습니다."
     },
     "rev:open-webui:note:group-chats": {
       "h": "cb2c9d147ee5",
@@ -649,8 +649,8 @@
       "t": "**샘플 채팅 열 개 모두 제목, 메시지 두 개, 누가 무엇을 말했는지를 유지했습니다.** 메시지는 순서 그대로였습니다. 저희는 ChatGPT 파일 형식으로 예시를 만든 뒤 Linux에서 가져왔습니다."
     },
     "rev:open-webui:story:bring-chats.b[1].t[0]": {
-      "h": "815436e36908",
-      "t": "ChatGPT 내보내기 파일의 압축을 풀고 Settings → Data Controls → Import Chats에서 conversations.json을 선택하세요. Linux에서는 파일 선택기가 JSON 파일은 표시하고 ZIP 파일은 숨겼습니다. 별도로 진행한 2개 대화 테스트의 두 대화 모두 페이지를 새로고침한 뒤 다시 열렸습니다. 첨부 파일은 테스트하지 않았습니다."
+      "h": "acb204847c7a",
+      "t": "ChatGPT 내보내기 파일의 압축을 풀고 Settings → Data Controls → Import Chats에서 conversations.json을 선택하세요. 별도 테스트에서 페이지를 새로고침한 뒤에도 가져온 대화 두 개가 모두 남아 있었습니다."
     },
     "rev:open-webui:story:bring-chats.b[2].img[0].alt": {
       "h": "9d065c737d4d",
@@ -723,10 +723,6 @@
     "rev:open-webui:story:extra-setup.clip.alt": {
       "h": "436d70387991",
       "t": "격리된 Open WebUI 0.14.3 Admin Settings Web Search 페이지에서 Enable Web Search를 켜면 Web Search Confirmation 토글, 닫힌 Web Search Engine 선택기, Search Limits, Domain Filter List가 나타나고 끄면 다시 숨겨지며 API 키 입력, 엔진 선택, 검색 실행은 없습니다"
-    },
-    "rev:open-webui:quickTake": {
-      "h": "3e8bb06f2062",
-      "t": "로컬 채팅에는 **Open WebUI**를 선택하세요. 전체판은 문서 검색을 제공하지만 설치판에는 빠져 있습니다."
     }
   }
 }

@@ -49,8 +49,8 @@
       "t": "SoundCraft ist ein kostenloses Open-Source-Mischstudio, um aus sauberen Stimmen und Musik eine fertige Sendung zu machen. Bei verrauschten Aufnahmen und gemeinsamen Teamsitzungen hat Audition die Nase vorn."
     },
     "rev:soundcraft:v.intro": {
-      "h": "4ec1068155b5",
-      "t": "Bei **SoundCraft** kann das Ende einer langen Aufnahme still abgeschnitten werden, wenn die Sitzung eine andere Sample-Rate verwendet."
+      "h": "b92c352ec648",
+      "t": "**SoundCraft** lässt dich bereits aufgenommene Stimmen und Musik abmischen. Um über ein Mikrofon aufzunehmen, verwende die Desktop-App des Herstellers."
     },
     "rev:soundcraft:v.good[0]": {
       "h": "f6e58e06ff98",
@@ -97,16 +97,16 @@
       "t": "SoundCraft mit der Midnight Groove-Sitzung und einer erfundenen Harbor-Arpeggio-Spur. Das Zoomen in der Zeitleiste zeigt den Klang der neuen Spur als glatte Welle, dann führt das Herauszoomen zur breiteren Ansicht zurück."
     },
     "rev:soundcraft:perf": {
-      "h": "cdf73527ec31",
-      "t": "**Audition und Audacity lassen dich weniger warten, wenn eine lange Aufnahme zum Export bereit ist.** Das Begrenzen und Speichern einer halbstündigen Aufnahme dauerte in beiden nur wenige Sekunden, verglichen mit knapp einer Minute in SoundCraft, einer Pause, die du bei jedem erneuten Export spürst.\n\nDas Öffnen einer langen Aufnahme und das Mischen eines Dutzends kurzer Spuren waren in allen dreien schnell genug, um die Entscheidung nicht zu beeinflussen. Andere Bearbeitungsaufgaben und Effekte wurden nicht gemessen."
+      "h": "69b385ed53ee",
+      "t": "**Audition und Audacity lassen Sie deutlich weniger warten als SoundCraft, wenn eine lange Aufnahme exportbereit ist**, eine Pause, die Sie jedes Mal spüren, wenn Sie einen Export wiederholen.\n\nDas Öffnen einer langen Aufnahme und das Mischen von einem Dutzend kurzer Spuren ging bei allen dreien schnell genug, dass dies nicht entscheidend ist. Andere Bearbeitungsaufgaben und Effekte wurden nicht gemessen."
     },
     "rev:soundcraft:method[0][0]": {
       "h": "e4a17394e0c9",
       "t": "Die 20 Aufnahmen sind fünfsekündige Ausschnitte aus einer öffentlichen Sammlung für die Forschung zur Geräuscherkennung. Alle 20 Aufnahmen, die wir in der Webversion bearbeitet haben, ließen sich in Audition mit den erhaltenen Änderungen öffnen."
     },
     "rev:soundcraft:method[1][0]": {
-      "h": "c1968d36ea26",
-      "t": "Auf einem Mac haben wir sechs Clips mit der Stimme einer Sprecherin und drei Musikstücke gemischt. Die separaten Sprach- und Musikdateien haben wir mit dem Befehlszeilen-Tool von SoundCraft erstellt. Sie entsprachen dem Mix vor der Anhebung der Lautstärke."
+      "h": "84ad46e497ef",
+      "t": "Mit installiertem Surge XT haben wir SoundCraft 0.21.0 in Agent-Native neu geladen. Die VST3- und CLAP-Listen waren beide leer. Auf einem Mac haben wir sechs Clips mit der Stimme einer Sprecherin und drei Musikstücke gemischt. Die separaten Sprach- und Musikdateien haben wir mit dem Befehlszeilen-Tool von SoundCraft erstellt. Sie entsprachen dem Mix vor der Anhebung der Lautstärke."
     },
     "rev:soundcraft:method[2][0]": {
       "h": "46be9d89b39b",
@@ -301,8 +301,8 @@
       "t": "Kann SoundCraft meine Plug-ins ausführen?"
     },
     "rev:soundcraft:qa[2][1]": {
-      "h": "a5809452470c",
-      "t": "**Die Desktop-App von der eigenen Website führt Unterstützung für VST3, CLAP und Audio Units auf.** Wir haben dort oder in der Agent-Native-Version keine Plug-ins ausprobiert."
+      "h": "d157cb48baf6",
+      "t": "**Behalten Sie Audition, wenn Sie auf Plug-ins angewiesen sind.** SoundCraft in Agent-Native listete keine VST3- oder CLAP-Plug-ins auf. Der Hersteller führt VST3, CLAP und Audio Units für seine separate Desktop-App auf."
     },
     "rev:soundcraft:qa[2][2]": {
       "h": "c9ba9fa8ea83",
@@ -357,8 +357,8 @@
       "t": "SoundCraft kann eine Sitzung nicht als OMF-Datei verpacken. Senden Sie stattdessen einzelne WAV-Dateien, die alle am selben Zeitpunkt beginnen."
     },
     "rev:soundcraft:note:macros": {
-      "h": "92cf7820adc9",
-      "t": "Audition kann einen Ordner mit Aufnahmen auf einmal verarbeiten. SoundCraft kann gespeicherte Befehle ausführen, aber wir haben das nicht mit einem Ordner ausprobiert."
+      "h": "10044ed27aae",
+      "t": "Audition kann einen Ordner mit Aufnahmen auf einmal verarbeiten. In der Store-Version von SoundCraft fanden wir keine Makros. Das separate Kommandozeilenprogramm führt gespeicherte Befehle für jeweils eine Sitzung aus."
     },
     "rev:soundcraft:note:sibilance": {
       "h": "60333f4f0a7c",
@@ -393,8 +393,8 @@
       "t": "Kevin MacLeod"
     },
     "orig:audition:perf.summary": {
-      "h": "66a9a48f2774",
-      "t": "**Bei Audition und Audacity müssen Sie weniger warten, bis eine lange Aufnahme exportiert ist.** Das Abmildern der Spitzen in einer halbstündigen Aufnahme und das Speichern dauerten bei beiden etwa sieben Sekunden, bei SoundCraft etwa 49 Sekunden. Diese Pause fällt bei jedem erneuten Export an.\n\nDas Öffnen einer langen Aufnahme und das Mischen eines Dutzends kurzer Spuren dauerten bei allen drei Programmen nur wenige Sekunden. Diese Aufgaben geben also nicht den Ausschlag. Nur diese Aufgaben haben wir gemessen."
+      "h": "69b385ed53ee",
+      "t": "**Audition und Audacity lassen Sie deutlich weniger warten als SoundCraft, wenn eine lange Aufnahme exportbereit ist**, eine Pause, die Sie jedes Mal spüren, wenn Sie einen Export wiederholen.\n\nDas Öffnen einer langen Aufnahme und das Mischen von einem Dutzend kurzer Spuren ging bei allen dreien schnell genug, dass dies nicht entscheidend ist. Andere Bearbeitungsaufgaben und Effekte wurden nicht gemessen."
     },
     "orig:audition:perf.scope": {
       "h": "171f83ad8584",
@@ -467,10 +467,6 @@
     "rev:soundcraft:slides[2].credit.text": {
       "h": "ccb21f20e016",
       "t": "Kevin MacLeod"
-    },
-    "rev:soundcraft:quickTake": {
-      "h": "9480a8dcc8ad",
-      "t": "Mische vorhandene WAV-Dateien in **SoundCraft**. Nimm Stimmen anderswo auf, weil die installierte Edition kein Mikrofon nutzen kann."
     }
   }
 }

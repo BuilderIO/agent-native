@@ -69,12 +69,12 @@
       "t": "**축척에 맞춰 도면을 배치할 수 있어요.** 모델은 실제 크기로 유지하면서 시트에서 뷰의 축척을 조정하세요."
     },
     "rev:cadcraft:v.bad[0]": {
-      "h": "4b9fda81ae1a",
-      "t": "**연결된 도면은 여기 도면에 나타나지 않습니다.** 별도의 데스크톱 앱은 DWG와 연결된 도면을 지원하지만, DWG를 저장하면 객체가 사라질 수 있습니다."
+      "h": "dd56fb1fd6f0",
+      "t": "**아직 프리 알파 단계입니다.** 제작사는 클라이언트 작업에 사용하지 말 것을 권고합니다."
     },
     "rev:cadcraft:v.bad[1]": {
-      "h": "931218d46c92",
-      "t": "**탭을 닫기 전에 저장하세요.** 그렇지 않으면 방금 변경한 내용을 잃을 수 있어요."
+      "h": "4b9fda81ae1a",
+      "t": "**연결된 도면은 여기 도면에 나타나지 않습니다.** 별도의 데스크톱 앱은 DWG와 연결된 도면을 지원하지만, DWG를 저장하면 객체가 사라질 수 있습니다."
     },
     "rev:cadcraft:v.bad[2]": {
       "h": "b2b2cde5cae9",
@@ -101,8 +101,8 @@
       "t": "CADCraft 격자에 원 세 개가 있고 Tool Sets, Layers, Properties가 열려 있습니다. File 메뉴를 열고 Save As…를 강조 표시한 뒤 메뉴를 닫습니다. 도면은 여전히 저장되지 않은 상태로 표시됩니다."
     },
     "rev:cadcraft:perf": {
-      "h": "6cc5cd87fc01",
-      "t": "**큰 도면 이동은 LibreCAD가 가장 빨랐고, 도면 열기와 PDF 만들기는 CADCraft가 빨랐습니다.** 이동에는 AutoCAD가 약 10초, QCAD Community가 약 7.5초 걸렸습니다. 여는 것과 PDF 만들기도 QCAD가 가장 오래 걸렸습니다."
+      "h": "a1a14ee23898",
+      "t": "**큰 도면을 이동하는 작업은 LibreCAD가 가장 빨랐고, 도면을 여는 작업과 PDF 생성은 CADCraft가 더 빨랐습니다.** QCAD Community는 도면을 여는 작업과 PDF 생성 모두 가장 오래 걸렸습니다."
     },
     "rev:cadcraft:method[0][0]": {
       "h": "b749e8e21b9f",
@@ -113,8 +113,8 @@
       "t": "그 밖의 기능은 CADCraft의 문서와 공개 코드를 참고했어요. DWG, 해치, 플롯 스타일, 3D 모델링, 시트 레이아웃, DXF는 Agent-Native 버전 0.21.0의 소스 코드를 확인했어요."
     },
     "rev:cadcraft:method[2][0]": {
-      "h": "c9a3cf964cd7",
-      "t": "DWG, CSV 링크, 연결된 도면을 지원하는 데스크톱 앱을 포함해 0.22.1 버전의 문서와 코드도 확인했어요. AutoCAD는 Autodesk 문서를 참고했어요."
+      "h": "31afd1f2e33e",
+      "t": "Agent-Native Desktop 0.2.2508이 설치된 Mac에서는 Get을 통해 CADCraft를 설치하고, 2열 표를 만든 뒤 Mac 파일 선택기에서 CSV를 선택했어요. DWG, CSV 링크, 연결된 도면을 지원하는 데스크톱 앱을 포함해 0.22.1 버전의 문서와 코드도 확인했어요. AutoCAD는 Autodesk 문서를 참고했어요."
     },
     "rev:cadcraft:method[3][0]": {
       "h": "16dda4ea5753",
@@ -317,12 +317,12 @@
       "t": "모드란"
     },
     "rev:cadcraft:rep:fb[0].love": {
-      "h": "7deb7eecac5b",
-      "t": "한 사용자는 그림을 그릴 때 **명령어를 입력하는 방식**을 좋아합니다."
+      "h": "409523258a74",
+      "t": "**명령어 입력으로 도면 작성하기.**"
     },
     "rev:cadcraft:rep:fb[0].miss": {
-      "h": "d7755201afb4",
-      "t": "한 초보 사용자는 튜토리얼을 이틀 동안 봤는데도 **여전히 막막했습니다**."
+      "h": "5a546433c334",
+      "t": "CAD 도면을 처음 배우는 사람들을 위한 **더 쉬운 시작**."
     },
     "rev:cadcraft:rep:fb[0].q[0].text": {
       "h": "1335e5a7dfb7",
@@ -341,16 +341,16 @@
       "t": "Hacker News, 2025"
     },
     "rev:cadcraft:rep:fb[1].love": {
-      "h": "21d06e843ac7",
-      "t": "한 CADCraft 사용자는 개인 프로젝트를 위해 이 앱을 선택했습니다. 또 다른 사용자는 AI 에이전트를 통해 그림을 그린다고 합니다."
+      "h": "76b2360fc50b",
+      "t": "AI 어시스턴트로 그린 도면을 포함한 **개인 도면 프로젝트**."
     },
     "rev:cadcraft:rep:fb[1].miss": {
-      "h": "11db2c1f1c37",
-      "t": "한 사용자는 CADCraft에서 저장한 DWG를 AutoCAD에서 열 수 있었지만, 배치를 한 번만 전환할 수 있었습니다. 또 다른 사용자는 CADCraft에서 축소했을 때 라벨을 읽기 어렵다고 했습니다."
+      "h": "72edf5ed5b6a",
+      "t": "축소했을 때의 **더 선명한 라벨**과 AutoCAD에서 DWG 파일을 연 뒤 안정적인 레이아웃 전환."
     },
     "rev:cadcraft:rep:fb[1].q[0].text": {
-      "h": "01a433e00a87",
-      "t": "이제 제 개인 프로젝트에 매일 사용하고 있습니다"
+      "h": "3a0a4972d5a8",
+      "t": "기능은 물론 적지만, .dwg 쓰기 지원만 빼면 제게 필요한 건 다 됩니다. 이제 제 개인 프로젝트에서 매일 쓰는 앱이 됐고, 상업용 AutoCAD 라이선스 비용을 내는 것도 올해가 마지막이 될 것 같습니다."
     },
     "rev:cadcraft:rep:fb[1].q[0].source": {
       "h": "dd17cd69c905",
@@ -381,8 +381,8 @@
       "t": "GitHub, 2026, 축소에 관한 의견"
     },
     "rev:cadcraft:note:dwg-files": {
-      "h": "89654484b4f9",
-      "t": "여기서는 두 DWG 모두 열리지 않았습니다. 데스크톱 앱은 DWG를 지원하지만 저장할 때 객체가 누락될 수 있습니다."
+      "h": "432fa337cf37",
+      "t": "CADCraft 웹 앱에는 DXF가 필요합니다. 별도 데스크톱 앱에서 DWG 파일 두 개가 모두 열렸지만 데이터 표 하나를 건너뛰었다는 경고가 떴습니다. DWG로 저장할 때도 객체가 사라질 수 있습니다."
     },
     "rev:cadcraft:note:hatches": {
       "h": "65ed9998c4a9",
@@ -393,8 +393,8 @@
       "t": "입력하는 동안 최종 탭, 들여쓰기 또는 열 위치를 미리 볼 수 없습니다."
     },
     "rev:cadcraft:note:linked-tables": {
-      "h": "3cf88fa169f3",
-      "t": "데스크톱에서는 CSV 파일에만 연결할 수 있습니다. Excel 셀 범위에 연결하거나 변경 내용을 다시 쓸 수 없습니다."
+      "h": "2fc91d6b4f6e",
+      "t": "CADCraft에서는 표 테두리를 선택하고 Insert → Data Link를 선택합니다. CSV를 고르자 표에 이름과 도시가 채워졌습니다. 이후 파일의 변경 내용이 반영되는지는 확인하지 않았습니다. Excel 셀 범위에 연결하거나 변경 내용을 다시 쓸 수 없습니다."
     },
     "rev:cadcraft:note:plot-styles": {
       "h": "df859cc949b7",
@@ -473,8 +473,8 @@
       "t": "Mac용 AutoCAD에서 사무실 평면도를 그리고 책상 여러 줄과 선택된 녹색 의자, 반복 도형 팔레트가 보이는 화면"
     },
     "orig:autocad:perf.summary": {
-      "h": "6cc5cd87fc01",
-      "t": "**큰 도면 이동은 LibreCAD가 가장 빨랐고, 도면 열기와 PDF 만들기는 CADCraft가 빨랐습니다.** 이동에는 AutoCAD가 약 10초, QCAD Community가 약 7.5초 걸렸습니다. 여는 것과 PDF 만들기도 QCAD가 가장 오래 걸렸습니다."
+      "h": "a1a14ee23898",
+      "t": "**큰 도면을 이동하는 작업은 LibreCAD가 가장 빨랐고, 도면을 여는 작업과 PDF 생성은 CADCraft가 더 빨랐습니다.** QCAD Community는 도면을 여는 작업과 PDF 생성 모두 가장 오래 걸렸습니다."
     },
     "orig:autocad:perf.scope": {
       "h": "b7be81ae8909",
@@ -543,10 +543,6 @@
     "rev:cadcraft:story:draft-a-panel.clip.alt": {
       "h": "0d8051efb8d0",
       "t": "합성 Jubilee back panel DXF가 있는 CADCraft 웹 앱에서 ANSI31이 미리 선택된 Hatch 대화상자가 내부 점을 골라 모든 구멍, 슬롯, 절개를 비워 둔 채 패널을 해치로 채우고, 휠로 확대·축소한 뒤 Properties로 해치를 시안으로 다시 칠하고 두 번 실행 취소하면 일반 패널로 복원됩니다"
-    },
-    "rev:cadcraft:quickTake": {
-      "h": "6cdc02d99d4a",
-      "t": "PDF로 넘길 계획에는 **CADCraft**를 사용하세요. 설치된 웹 버전은 DWG 파일을 열 수 없습니다."
     }
   }
 }

@@ -158,6 +158,7 @@ async function importFigBuffer({
     stats: converted.stats,
     unresolvedImageRefCount: converted.stats.unresolvedImageRefCount,
     skippedFrames: converted.skippedFrames.map((frame) => frame.frameName),
+    skippedLayers: converted.skippedLayers,
   };
 }
 

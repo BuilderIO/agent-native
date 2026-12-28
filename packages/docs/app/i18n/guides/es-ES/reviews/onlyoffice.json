@@ -53,8 +53,8 @@
       "t": "ONLYOFFICE te permite editar archivos de Word sin conexión y gratis. Comprobamos qué pasó con los saltos de página, los comentarios y el control de cambios al guardar una copia para alguien que usa Word."
     },
     "rev:onlyoffice:v.intro": {
-      "h": "56c5225d7ebd",
-      "t": "El número de páginas puede mantenerse igual aunque los comentarios pierdan su lugar en un documento guardado por **ONLYOFFICE Document Editor**."
+      "h": "bc419a47d55a",
+      "t": "**ONLYOFFICE Document Editor** te permite trabajar en archivos de Word sin conexión y gratis. Para editar en equipo, necesitarás un servicio o servidor conectado."
     },
     "rev:onlyoffice:v.good[0]": {
       "h": "5178c65ea000",
@@ -69,16 +69,16 @@
       "t": "**Revise los cambios uno por uno.** Cada persona que revisa tiene un color, con Aceptar y Rechazar encima de la página."
     },
     "rev:onlyoffice:v.bad[0]": {
+      "h": "42ec13dd00d7",
+      "t": "**Miles de reemplazos son muy lentos.** Abrió un documento de 836.000 palabras antes que Word, pero reemplazar 5.168 coincidencias llevó más de cinco minutos frente a los cuatro segundos de Word."
+    },
+    "rev:onlyoffice:v.bad[1]": {
       "h": "871ed1eb5eee",
       "t": "**La edición en directo necesita un servicio compartido.** ONLYOFFICE ofrece su propia nube con 2 GB gratuitos, o puedes conectar Nextcloud o tu propio servidor. Editamos un documento de Word juntos en dos sesiones de navegador en nuestro propio servidor de ONLYOFFICE Docs. No hemos probado la coautoría en Desktop Editors."
     },
-    "rev:onlyoffice:v.bad[1]": {
+    "rev:onlyoffice:v.bad[2]": {
       "h": "866668be691b",
       "t": "**Use Word para combinar correspondencia y macros VBA en local.** ONLYOFFICE indica que la combinación de correspondencia solo está disponible para documentos en línea y que sus macros usan JavaScript."
-    },
-    "rev:onlyoffice:v.bad[2]": {
-      "h": "9656bc3fde6c",
-      "t": "Una persona tuvo **problemas para dar estilo a palabras y frases individuales**."
     },
     "rev:onlyoffice:win.alt": {
       "h": "b3aa44bb9092",
@@ -377,12 +377,12 @@
       "t": "IA en el editor de documentos ONLYOFFICE"
     },
     "rev:onlyoffice:rep:fb[0].love": {
-      "h": "144ba94c1eca",
-      "t": "**Escribir en equipo.** Una persona dice que, sobre todo, eso es lo que no se puede sustituir en Word."
+      "h": "8e6dc442c960",
+      "t": "**Escribir y editar en equipo.**"
     },
     "rev:onlyoffice:rep:fb[0].miss": {
-      "h": "b15526addb35",
-      "t": "**Mover imágenes sin tener que adivinar.** Una persona lleva casi toda la vida usando Word y aún no sabe cuáles son las reglas."
+      "h": "423ef8091023",
+      "t": "**Mover imágenes** sin descolocar el resto de la página."
     },
     "rev:onlyoffice:rep:fb[0].q[0].text": {
       "h": "009b87b93d74",
@@ -401,12 +401,12 @@
       "t": "Hacker News, 2026"
     },
     "rev:onlyoffice:rep:fb[1].love": {
-      "h": "8042532dfa73",
-      "t": "**A la gente le gusta cómo gestiona los archivos de Word.** Una persona edita un currículum en las dos aplicaciones y no nota diferencias de formato."
+      "h": "53f8dd7f8fe4",
+      "t": "**Mantener el mismo aspecto en los documentos de Word** al editarlos en ambas apps."
     },
     "rev:onlyoffice:rep:fb[1].miss": {
-      "h": "46d084d6680a",
-      "t": "**Es importante que el seguimiento de cambios sea fiable.** Una persona cuenta que su equipo se fue hace unos años tras perder varios días de trabajo. Otra notó un retraso al escribir."
+      "h": "c7fe2ee730f2",
+      "t": "**Control de cambios fiable** y menos retraso al escribir. Un informe anterior describe la pérdida de varios días de trabajo."
     },
     "rev:onlyoffice:rep:fb[1].q[0].text": {
       "h": "6f61e63a9cee",
@@ -541,12 +541,12 @@
       "t": "Comparativa de alternativas gratuitas a Microsoft Word"
     },
     "orig:word:win.alt": {
-      "h": "e34472ba8b5a",
-      "t": "Microsoft Word para Mac revisa la ortografía y la gramática en un artículo sobre el café"
+      "h": "8d5cb5cf909a",
+      "t": "Microsoft Word en modo oscuro mostrando notas de un huerto comunitario y una tabla con tareas de primavera, equipos y fechas límite."
     },
     "orig:word:slides[0].alt": {
-      "h": "e34472ba8b5a",
-      "t": "Microsoft Word para Mac revisa la ortografía y la gramática en un artículo sobre el café"
+      "h": "8d5cb5cf909a",
+      "t": "Microsoft Word en modo oscuro mostrando notas de un huerto comunitario y una tabla con tareas de primavera, equipos y fechas límite."
     },
     "orig:word:slides[1].alt": {
       "h": "8543bacd7bde",
@@ -712,9 +712,9 @@
       "h": "9cb6dbef67ba",
       "t": "Coedición en vivo"
     },
-    "rev:onlyoffice:quickTake": {
-      "h": "f4dede00ccaa",
-      "t": "Usa **ONLYOFFICE Document Editor** sin conexión por tu cuenta. Editar juntos requiere un servicio o servidor conectado."
+    "rev:onlyoffice:v.bad[3]": {
+      "h": "9656bc3fde6c",
+      "t": "Una persona tuvo **problemas para dar estilo a palabras y frases individuales**."
     }
   }
 }
