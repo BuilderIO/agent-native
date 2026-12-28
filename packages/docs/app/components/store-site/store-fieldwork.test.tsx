@@ -1072,14 +1072,14 @@ it("grades SolidCraft and FreeCAD on one model and leaves SOLIDWORKS ungraded", 
   const speed = (app: string) =>
     rows.find((row) => row.app === app)?.performance;
   expect(speed("SolidCraft")).toBeCloseTo(97.476, 2);
-  expect(speed("FreeCAD")).toBeCloseTo(42.466, 2);
+  expect(speed("FreeCAD")).toBeCloseTo(58.675, 2);
   assert(fieldwork?.trial);
   expect(
     matchedTasks(["SolidCraft", "FreeCAD"], fieldwork.trial).map(
       ({ values }) => values,
     ),
   ).toEqual([
-    [1023.5, 7943.2],
+    [3055.86, 8458.8],
     [5126.8, 4648.3],
     [657, 1398.1],
   ]);
