@@ -217,12 +217,8 @@
       "t": "Zen 会像 Arc 那样自动清理旧标签页吗？"
     },
     "alt:arc:app:zen.rev.qa[0].a": {
-      "h": "5379bb348973",
-      "t": "**不会自动清理。**固定标签页和普通标签页分开保存，但普通标签页会一直留着，直到你关闭它们。我们的 Archive idle tabs 模组会找出你没用过的标签页，并在你确认后将它们收起。"
-    },
-    "alt:arc:app:zen.rev.qa[0].sources[0]": {
-      "h": "8d7cdb40a9ed",
-      "t": "Archive idle tabs"
+      "h": "1ee2be3e97ae",
+      "t": "**不会自动清理。**固定标签页和普通标签页分开保存，但普通标签页会一直留着，直到你关闭它们。"
     },
     "alt:arc:app:zen.rev.qa[1].q": {
       "h": "c5ff586d1913",
@@ -513,8 +509,8 @@
       "t": "Zen：使用 Firefox 附加组件。"
     },
     "cmp:arc:row:old-tabs-cleared-away.note": {
-      "h": "744c8f5e2c02",
-      "t": "Zen：归档闲置标签页。我们在 Brave 设置中搜索了“archive”、“close”和“inactive”，没有找到会自动关闭或归档旧标签页的选项。Memory Saver 会释放标签页占用的内存，但保留标签页。"
+      "h": "caaabd75b708",
+      "t": "Zen 会一直保持旧标签页打开，直到你手动关闭。我们在 Brave 设置中搜索了“archive”、“close”和“inactive”，没有找到会自动关闭或归档旧标签页的选项。Memory Saver 会释放标签页占用的内存，但保留标签页。"
     },
     "cmp:arc:row:pinned-tabs-that-stay-put.note": {
       "h": "b2fd40a25209",

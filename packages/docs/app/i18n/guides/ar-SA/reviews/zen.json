@@ -457,8 +457,8 @@
       "t": "يحتفظ Zen بالمجلدات في الشريط الجانبي."
     },
     "rev:zen:note:old-tabs-cleared-away": {
-      "h": "aaac4dfabb6d",
-      "t": "يحتاج Zen إلى تعديل Archive idle tabs لهذا الغرض."
+      "h": "7134430c1a4e",
+      "t": "يُبقي Zen علامات التبويب القديمة مفتوحة حتى تغلقها."
     },
     "rev:zen:note:peek-at-a-link-without-leaving-the-page": {
       "h": "df0584cf738a",

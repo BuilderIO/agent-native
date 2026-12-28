@@ -217,12 +217,8 @@
       "t": "Zen도 Arc처럼 오래된 탭을 정리하나요?"
     },
     "alt:arc:app:zen.rev.qa[0].a": {
-      "h": "5379bb348973",
-      "t": "**자동으로 정리하지는 않습니다.** 고정 탭과 일반 탭은 따로 관리되지만, 일반 탭은 직접 닫을 때까지 남습니다. Archive idle tabs 모드는 사용하지 않은 탭을 찾아 정리하기 전에 사용자 동의를 받습니다."
-    },
-    "alt:arc:app:zen.rev.qa[0].sources[0]": {
-      "h": "8d7cdb40a9ed",
-      "t": "유휴 탭 보관"
+      "h": "1ee2be3e97ae",
+      "t": "**자동으로 정리하지는 않습니다.** 고정 탭과 일반 탭은 따로 관리되지만, 일반 탭은 직접 닫을 때까지 남습니다."
     },
     "alt:arc:app:zen.rev.qa[1].q": {
       "h": "c5ff586d1913",
@@ -513,8 +509,8 @@
       "t": "Zen: Firefox 부가 기능을 사용해요."
     },
     "cmp:arc:row:old-tabs-cleared-away.note": {
-      "h": "744c8f5e2c02",
-      "t": "Zen: 사용하지 않는 탭을 보관 처리해요. Brave 설정에서 “archive”, “close”, “inactive”를 검색했지만 오래된 탭을 자동으로 닫거나 보관하는 옵션은 찾지 못했어요. Memory Saver는 탭을 유지하면서 메모리를 확보해요."
+      "h": "caaabd75b708",
+      "t": "Zen은 오래된 탭을 직접 닫을 때까지 열어 둡니다. Brave 설정에서 “archive”, “close”, “inactive”를 검색했지만 오래된 탭을 자동으로 닫거나 보관하는 옵션은 찾지 못했어요. Memory Saver는 탭을 유지하면서 메모리를 확보해요."
     },
     "cmp:arc:row:pinned-tabs-that-stay-put.note": {
       "h": "b2fd40a25209",

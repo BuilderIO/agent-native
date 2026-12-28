@@ -217,12 +217,8 @@
       "t": "Zen 會像 Arc 一樣自動收起舊分頁嗎？"
     },
     "alt:arc:app:zen.rev.qa[0].a": {
-      "h": "5379bb348973",
-      "t": "**不會自動整理。**釘選分頁和一般分頁會分開保留，但一般分頁會一直留著，直到你關閉為止。我們的 Archive idle tabs 模組會找出你沒用過的分頁，經你同意後將它們收起。"
-    },
-    "alt:arc:app:zen.rev.qa[0].sources[0]": {
-      "h": "8d7cdb40a9ed",
-      "t": "Archive idle tabs"
+      "h": "1ee2be3e97ae",
+      "t": "**不會自動整理。**釘選分頁和一般分頁會分開保留，但一般分頁會一直留著，直到你關閉為止。"
     },
     "alt:arc:app:zen.rev.qa[1].q": {
       "h": "c5ff586d1913",
@@ -513,8 +509,8 @@
       "t": "Zen：使用 Firefox 附加元件。"
     },
     "cmp:arc:row:old-tabs-cleared-away.note": {
-      "h": "744c8f5e2c02",
-      "t": "Zen：封存閒置分頁。我們在 Brave 設定中搜尋了「archive」、「close」和「inactive」，沒有找到會自動關閉或封存舊分頁的選項。Memory Saver 會釋放分頁使用的記憶體，但分頁仍會保留。"
+      "h": "caaabd75b708",
+      "t": "Zen 會讓舊分頁保持開啟，直到你手動關閉。我們在 Brave 設定中搜尋了「archive」、「close」和「inactive」，沒有找到會自動關閉或封存舊分頁的選項。Memory Saver 會釋放分頁使用的記憶體，但分頁仍會保留。"
     },
     "cmp:arc:row:pinned-tabs-that-stay-put.note": {
       "h": "b2fd40a25209",

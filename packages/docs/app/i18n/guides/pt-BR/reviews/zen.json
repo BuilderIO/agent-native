@@ -457,8 +457,8 @@
       "t": "O Zen mantém as pastas na barra lateral."
     },
     "rev:zen:note:old-tabs-cleared-away": {
-      "h": "aaac4dfabb6d",
-      "t": "O Zen precisa do mod Archive idle tabs para isso."
+      "h": "7134430c1a4e",
+      "t": "O Zen mantém as abas antigas abertas até você fechá-las."
     },
     "rev:zen:note:peek-at-a-link-without-leaving-the-page": {
       "h": "df0584cf738a",

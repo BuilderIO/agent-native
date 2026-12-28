@@ -457,8 +457,8 @@
       "t": "Zen mantiene las carpetas en la barra lateral."
     },
     "rev:zen:note:old-tabs-cleared-away": {
-      "h": "aaac4dfabb6d",
-      "t": "Zen necesita el mod Archive idle tabs para esto."
+      "h": "7134430c1a4e",
+      "t": "Zen mantiene abiertas las pestañas antiguas hasta que las cierres."
     },
     "rev:zen:note:peek-at-a-link-without-leaving-the-page": {
       "h": "df0584cf738a",

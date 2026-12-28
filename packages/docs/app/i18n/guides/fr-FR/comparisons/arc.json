@@ -217,12 +217,8 @@
       "t": "Zen range-t-il les anciens onglets comme Arc ?"
     },
     "alt:arc:app:zen.rev.qa[0].a": {
-      "h": "5379bb348973",
-      "t": "**Pas tout seul.** Les onglets épinglés et les onglets libres sont séparés, mais les onglets libres restent ouverts jusqu’à ce que vous les fermiez. Notre mod Archive idle tabs repère ceux que vous n’avez pas utilisés et les range après votre accord."
-    },
-    "alt:arc:app:zen.rev.qa[0].sources[0]": {
-      "h": "8d7cdb40a9ed",
-      "t": "Archive idle tabs"
+      "h": "1ee2be3e97ae",
+      "t": "**Pas tout seul.** Les onglets épinglés et les onglets libres sont séparés, mais les onglets libres restent ouverts jusqu’à ce que vous les fermiez."
     },
     "alt:arc:app:zen.rev.qa[1].q": {
       "h": "c5ff586d1913",
@@ -513,8 +509,8 @@
       "t": "Zen : il utilise les modules complémentaires de Firefox."
     },
     "cmp:arc:row:old-tabs-cleared-away.note": {
-      "h": "744c8f5e2c02",
-      "t": "Zen : archiver les onglets inactifs. Nous avons recherché “archive”, “close” et “inactive” dans les réglages de Brave et n’avons trouvé aucune option qui ferme ou archive automatiquement les anciens onglets. L’économiseur de mémoire libère la mémoire d’un onglet, mais le conserve."
+      "h": "caaabd75b708",
+      "t": "Zen garde les anciens onglets ouverts jusqu’à ce que vous les fermiez. Nous avons recherché “archive”, “close” et “inactive” dans les réglages de Brave et n’avons trouvé aucune option qui ferme ou archive automatiquement les anciens onglets. L’économiseur de mémoire libère la mémoire d’un onglet, mais le conserve."
     },
     "cmp:arc:row:pinned-tabs-that-stay-put.note": {
       "h": "b2fd40a25209",

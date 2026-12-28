@@ -457,8 +457,8 @@
       "t": "Zen ではフォルダーがサイドバーに表示されます。"
     },
     "rev:zen:note:old-tabs-cleared-away": {
-      "h": "aaac4dfabb6d",
-      "t": "Zen で使うには、Archive idle tabs Mod が必要です。"
+      "h": "7134430c1a4e",
+      "t": "Zen では古いタブは自分で閉じるまで開いたまま残ります。"
     },
     "rev:zen:note:peek-at-a-link-without-leaving-the-page": {
       "h": "df0584cf738a",

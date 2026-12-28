@@ -217,12 +217,8 @@
       "t": "Zen は Arc のように古いタブを片づけてくれますか？"
     },
     "alt:arc:app:zen.rev.qa[0].a": {
-      "h": "5379bb348973",
-      "t": "**自動では片づきません。**ピン留めしたタブと通常のタブは分けて管理できますが、通常のタブは自分で閉じるまで残ります。Archive idle tabs Mod を使うと、使っていないタブを見つけて、確認後に片づけられます。"
-    },
-    "alt:arc:app:zen.rev.qa[0].sources[0]": {
-      "h": "8d7cdb40a9ed",
-      "t": "使っていないタブをアーカイブ"
+      "h": "1ee2be3e97ae",
+      "t": "**自動では片づきません。**ピン留めしたタブと通常のタブは分けて管理できますが、通常のタブは自分で閉じるまで残ります。"
     },
     "alt:arc:app:zen.rev.qa[1].q": {
       "h": "c5ff586d1913",
@@ -513,8 +509,8 @@
       "t": "Zen：Firefox のアドオンを使います。"
     },
     "cmp:arc:row:old-tabs-cleared-away.note": {
-      "h": "744c8f5e2c02",
-      "t": "Zen：操作していないタブをアーカイブします。Brave の設定で「archive」、「close」、「inactive」を検索しましたが、古いタブを自動で閉じたりアーカイブしたりする設定は見つかりませんでした。Memory Saver はタブを開いたままメモリを解放します。"
+      "h": "caaabd75b708",
+      "t": "Zen では古いタブは自分で閉じるまで開いたまま残ります。Brave の設定で「archive」、「close」、「inactive」を検索しましたが、古いタブを自動で閉じたりアーカイブしたりする設定は見つかりませんでした。Memory Saver はタブを開いたままメモリを解放します。"
     },
     "cmp:arc:row:pinned-tabs-that-stay-put.note": {
       "h": "b2fd40a25209",
