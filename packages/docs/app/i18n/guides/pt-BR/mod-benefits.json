@@ -3729,8 +3729,8 @@
       "t": "Uma linha pode parecer ligada e parar um pouco antes. **Encontre pontas que ficaram rente a uma forma** em um diagrama salvo antes de compartilhar."
     },
     "mod:drawio-loose-connectors:points.0": {
-      "h": "64f0608bb0d9",
-      "t": "Cada resultado mostra a página, a forma próxima e onde está a ponta solta."
+      "h": "13751e8b5b8c",
+      "t": "A ferramenta mostra onde olhar e cita uma forma próxima quando encontra alguma."
     },
     "mod:drawio-loose-connectors:points.1": {
       "h": "6a02cbd6f0d0",

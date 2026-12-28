@@ -3729,8 +3729,8 @@
       "t": "Un trait peut sembler relié et s’arrêter juste avant. **Repérez les extrémités restées tout près d’une forme** dans un diagramme enregistré avant de le partager."
     },
     "mod:drawio-loose-connectors:points.0": {
-      "h": "64f0608bb0d9",
-      "t": "Chaque résultat indique la page, la forme voisine et la position de l’extrémité libre."
+      "h": "13751e8b5b8c",
+      "t": "L’outil indique où regarder et nomme une forme voisine lorsqu’il en trouve une."
     },
     "mod:drawio-loose-connectors:points.1": {
       "h": "6a02cbd6f0d0",

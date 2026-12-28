@@ -2151,7 +2151,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "A line can look joined and still stop short. **Find ends left just off a shape** in a saved diagram before you share it.",
     points: [
-      "Each result names the page, the nearby shape and where the loose end sits.",
+      "The tool shows where to look and names a nearby shape when it finds one.",
       "It reads the file without changing it. Some free lines are decoration, so check before you move one.",
     ],
     howTo:

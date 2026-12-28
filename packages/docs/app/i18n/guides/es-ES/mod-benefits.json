@@ -3729,8 +3729,8 @@
       "t": "Una línea puede parecer unida y quedarse corta. **Encuentra los extremos que se quedan justo fuera de una forma** en un diagrama guardado antes de compartirlo."
     },
     "mod:drawio-loose-connectors:points.0": {
-      "h": "64f0608bb0d9",
-      "t": "Cada resultado indica la página, la forma cercana y dónde está el extremo suelto."
+      "h": "13751e8b5b8c",
+      "t": "La herramienta muestra dónde mirar y nombra una forma cercana cuando la encuentra."
     },
     "mod:drawio-loose-connectors:points.1": {
       "h": "6a02cbd6f0d0",
