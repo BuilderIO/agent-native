@@ -89,8 +89,8 @@
       "t": "终端中的 OpenCode，新增代码行以绿色显示，五项测试通过，侧边栏显示对话已使用 3%"
     },
     "rev:opencode:slides[0].alt": {
-      "h": "36e71bdcf016",
-      "t": "OpenCode 桌面应用，左侧显示通过的测试和摘要，右侧显示两个已修改的文件"
+      "h": "a7b2ccdbaf15",
+      "t": "OpenCode 左侧报告四项测试通过，右侧显示从公里改为英里的变更"
     },
     "rev:opencode:perf": {
       "h": "fe05b9af1f0c",

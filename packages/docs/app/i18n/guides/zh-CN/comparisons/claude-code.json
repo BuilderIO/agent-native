@@ -141,8 +141,8 @@
       "t": "终端中的 OpenCode：新增行以绿色显示，删除行以红色显示，下方显示测试通过"
     },
     "alt:claude-code:app:opencode.slides[1].alt": {
-      "h": "fbe7a9680817",
-      "t": "OpenCode 桌面应用：左侧显示已完成的深色模式请求，右侧显示新代码"
+      "h": "a7b2ccdbaf15",
+      "t": "OpenCode 左侧报告四项测试通过，右侧显示从公里改为英里的变更"
     },
     "alt:claude-code:app:opencode.rev.intro": {
       "h": "549d370f0882",

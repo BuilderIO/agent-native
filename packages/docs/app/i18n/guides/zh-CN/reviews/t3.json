@@ -711,6 +711,10 @@
     "orig:conductor:ch[3].fit": {
       "h": "b95d019c7781",
       "t": "无需离开终端即可管理多个智能体"
+    },
+    "rev:t3:story:switching.b[0].img[0].alt": {
+      "h": "7aaad49e83c6",
+      "t": "在 trail-log 上打开的 T3 Code 项目选择器，新会话中已准备好发送请求"
     }
   }
 }

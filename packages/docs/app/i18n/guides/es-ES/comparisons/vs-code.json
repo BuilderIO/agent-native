@@ -241,8 +241,8 @@
       "t": "**Zed reúne los cambios de varios archivos en una sola vista con desplazamiento** para que puedas revisarlos juntos."
     },
     "alt:vs-code:app:zed.slides[0].alt": {
-      "h": "62042fd90867",
-      "t": "Zed abierto en el proyecto de planificación, con el código de round-robin.ts en el centro y los archivos del proyecto a la derecha"
+      "h": "d5f3e507663a",
+      "t": "Zed con el proyecto trail-log a la izquierda y código TypeScript para rutas en index.ts"
     },
     "alt:vs-code:app:zed.slides[1].alt": {
       "h": "947f92e90511",

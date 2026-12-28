@@ -241,8 +241,8 @@
       "t": "**Zed는 여러 파일의 변경 사항을 하나의 스크롤 화면에 모아** 함께 검토할 수 있게 합니다."
     },
     "alt:vs-code:app:zed.slides[0].alt": {
-      "h": "62042fd90867",
-      "t": "일정 관리 프로젝트에서 열린 Zed. 가운데에는 round-robin.ts 코드가 있고 오른쪽에는 프로젝트 파일이 표시됩니다."
+      "h": "d5f3e507663a",
+      "t": "왼쪽에 trail-log 프로젝트를 두고 index.ts에 하이킹용 TypeScript 코드를 연 Zed"
     },
     "alt:vs-code:app:zed.slides[1].alt": {
       "h": "947f92e90511",

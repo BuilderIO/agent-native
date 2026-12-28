@@ -711,6 +711,10 @@
     "orig:conductor:ch[3].fit": {
       "h": "b95d019c7781",
       "t": "für die Verwaltung mehrerer Agents direkt im Terminal"
+    },
+    "rev:t3:story:switching.b[0].img[0].alt": {
+      "h": "7aaad49e83c6",
+      "t": "Die Projektauswahl von T3 Code ist auf trail-log geöffnet, mit einer sendebereiten Anfrage in einem neuen Thread"
     }
   }
 }

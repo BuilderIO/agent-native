@@ -81,12 +81,12 @@
       "t": "**PyCharm에서 넘어온 사람들은 자주 다시 돌아갑니다.** Python 개발자 한 명은 계속 PyCharm으로 돌아갔습니다. 또 다른 개발자는 VS Code가 대규모 TypeScript 프로젝트를 더 잘 처리한다고 느꼈습니다."
     },
     "rev:zed:win.alt": {
-      "h": "62042fd90867",
-      "t": "예약 프로젝트를 연 Zed 화면. 가운데에는 round-robin.ts 코드가 있고 오른쪽에는 프로젝트 파일이 보입니다"
+      "h": "d5f3e507663a",
+      "t": "왼쪽에 trail-log 프로젝트를 두고 index.ts에 하이킹용 TypeScript 코드를 연 Zed"
     },
     "rev:zed:slides[0].alt": {
-      "h": "62042fd90867",
-      "t": "예약 프로젝트를 연 Zed 화면. 가운데에는 round-robin.ts 코드가 있고 오른쪽에는 프로젝트 파일이 보입니다"
+      "h": "d5f3e507663a",
+      "t": "왼쪽에 trail-log 프로젝트를 두고 index.ts에 하이킹용 TypeScript 코드를 연 Zed"
     },
     "rev:zed:perf": {
       "h": "3ced30af05fc",

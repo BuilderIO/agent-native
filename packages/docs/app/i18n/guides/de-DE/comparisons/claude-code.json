@@ -141,8 +141,8 @@
       "t": "OpenCode im Terminal mit hinzugefügten Zeilen in Grün, einer entfernten Zeile in Rot und bestandenen Tests darunter"
     },
     "alt:claude-code:app:opencode.slides[1].alt": {
-      "h": "fbe7a9680817",
-      "t": "OpenCode-Desktop-App mit einer abgeschlossenen Anfrage für den dunklen Modus links und dem neuen Code rechts"
+      "h": "a7b2ccdbaf15",
+      "t": "OpenCode meldet links vier bestandene Tests und zeigt rechts die Änderung von Kilometern zu Meilen"
     },
     "alt:claude-code:app:opencode.rev.intro": {
       "h": "549d370f0882",

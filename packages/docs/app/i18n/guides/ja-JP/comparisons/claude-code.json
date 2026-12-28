@@ -141,8 +141,8 @@
       "t": "ターミナルに表示された OpenCode。追加された行は緑、削除された行は赤で示され、下にテストの成功結果が表示されている"
     },
     "alt:claude-code:app:opencode.slides[1].alt": {
-      "h": "fbe7a9680817",
-      "t": "OpenCode のデスクトップアプリ。左側に完了したダークモードの依頼、右側に新しいコードが表示されている"
+      "h": "a7b2ccdbaf15",
+      "t": "左側に 4 件のテスト合格を報告し、右側にキロメートルからマイルへの変更を表示する OpenCode"
     },
     "alt:claude-code:app:opencode.rev.intro": {
       "h": "549d370f0882",

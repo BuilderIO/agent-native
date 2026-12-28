@@ -89,8 +89,8 @@
       "t": "OpenCode dans un terminal, avec les lignes ajoutées en vert, cinq tests réussis et un panneau latéral indiquant que 3 % de la conversation a été utilisé"
     },
     "rev:opencode:slides[0].alt": {
-      "h": "36e71bdcf016",
-      "t": "Application de bureau OpenCode, avec les tests réussis et un résumé à gauche, et deux fichiers modifiés à droite"
+      "h": "a7b2ccdbaf15",
+      "t": "OpenCode indique quatre tests réussis à gauche et affiche le passage des kilomètres aux miles à droite"
     },
     "rev:opencode:perf": {
       "h": "fe05b9af1f0c",

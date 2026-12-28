@@ -141,8 +141,8 @@
       "t": "終端機中的 OpenCode，新增的行以綠色顯示、刪除的行以紅色顯示，下方列出通過的測試"
     },
     "alt:claude-code:app:opencode.slides[1].alt": {
-      "h": "fbe7a9680817",
-      "t": "OpenCode 桌面應用程式，左側顯示已完成的深色模式需求，右側顯示新增的程式碼"
+      "h": "a7b2ccdbaf15",
+      "t": "OpenCode 左側回報四項測試通過，右側顯示從公里改為英里的變更"
     },
     "alt:claude-code:app:opencode.rev.intro": {
       "h": "549d370f0882",
