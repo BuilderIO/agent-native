@@ -119,7 +119,7 @@ export const librecad: AppGuide = {
       kind: "images",
       id: "stretch-dimensions",
       heading: "Will a part keep its shape if I stretch it?",
-      body: "**Stretching distorted our part even though the dimension updated.** With the dimension points included, the measurement changed from 37 to 47, but square shoulders turned into slopes.\n\nWe couldn’t confirm whether dimensions follow edits automatically.",
+      body: "**Stretching distorted our part even though the dimension updated.** With the dimension points included, the measurement changed from 37 to 47, but square shoulders turned into slopes.\n\nIn a separate test, we stretched two copies of a 100 mm rectangle to 120 mm. The label stayed at 100 mm when we left its right reference point outside the selection. When we included that point, the label changed to 120 mm. Both labels stayed that way after we reopened the files.",
       images: [
         {
           label: "LibreCAD, before stretching",
@@ -184,7 +184,7 @@ export const librecad: AppGuide = {
   feedback: "We tested LibreCAD 2.2.1.6 on Linux (Debian 13.7).",
   method: [
     [
-      "One section measured 111 by eye and 110 with endpoint snapping. In the stretch check, the dimension changed from 37 to 47.",
+      "One section measured 111 by eye and 110 with endpoint snapping. On the stepped part, the dimension changed from 37 to 47. In a separate check in LibreCAD 2.2.1.6 on Ubuntu 24.04.5, we placed the dimension’s reference points 5 mm above the rectangle’s top corners. We selected both right corners each time and moved them 20 mm to the right. The height stayed at 50 mm. This check didn’t affect the grades.",
     ],
     [
       "After we forced LibreCAD to close, the autosaved file still contained the last circle we drew.",
