@@ -37,7 +37,7 @@
       "t": "**어디서든 따라가요.** Windows, Mac, 웹, 휴대폰용 Excel이 있어요."
     },
     "alt:excel:orig.rev.bad[0]": {
-      "h": "094cda72ba8e",
+      "h": "1f3945de6e8b",
       "t": "**Excel은 입력한 코드를 임의로 바꿀 수 있습니다.** Excel for Mac은 제품 코드를 날짜로 변환하거나 앞자리 0을 지울 수 있습니다. 실제로 코드를 입력했을 때 MAR1은 March 1로, 00123은 123으로 바뀌었습니다."
     },
     "alt:excel:orig.rev.bad[1]": {

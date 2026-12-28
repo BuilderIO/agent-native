@@ -37,7 +37,7 @@
       "t": "**它随处可用。** Excel 有 Windows、Mac、网页和手机版本。"
     },
     "alt:excel:orig.rev.bad[0]": {
-      "h": "094cda72ba8e",
+      "h": "1f3945de6e8b",
       "t": "**Excel 可能会改动你的编码。**Mac 版 Excel 会把产品编码转成日期或去掉前导零。我们输入编码时，MAR1 变成了 March 1，00123 变成了 123。"
     },
     "alt:excel:orig.rev.bad[1]": {

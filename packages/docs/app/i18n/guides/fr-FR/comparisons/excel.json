@@ -37,7 +37,7 @@
       "t": "**Il vous suit partout.** Il existe un Excel pour Windows, Mac, le web et votre téléphone."
     },
     "alt:excel:orig.rev.bad[0]": {
-      "h": "094cda72ba8e",
+      "h": "1f3945de6e8b",
       "t": "**Excel peut modifier vos codes.** Excel pour Mac peut transformer des codes produits en dates ou supprimer les zéros en début de chaîne. Lorsque nous avons saisi les codes, MAR1 est devenu 1er mars et 00123 est devenu 123."
     },
     "alt:excel:orig.rev.bad[1]": {
