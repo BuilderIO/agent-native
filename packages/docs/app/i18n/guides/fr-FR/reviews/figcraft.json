@@ -177,8 +177,8 @@
       "t": "affiché dans Figma"
     },
     "rev:figcraft:story:back-in-figma.b[2].t[0]": {
-      "h": "5846901dce6d",
-      "t": "Si vous avez déjà fait le travail dans FigCraft, envoyez une image de l’écran d’origine avec le fichier modifiable pour que le destinataire puisse voir ce qui a changé."
+      "h": "5c4db8651750",
+      "t": "Figma a ouvert un fichier .fig créé à partir de l’exemple d’application de randonnée de FigCraft. Sa page, ses trois écrans, ses photos, ses composants liés, sa mise en page automatique, ses variables de couleur et son texte sélectionnable ont été conservés. Une annotation de développeur manquait. FigCraft a averti qu’il avait omis quelque chose sans préciser quoi. Lorsque FigCraft a rouvert son propre export, il a affiché 205 calques et conservé les 14 liens de composants. Nous n’avons ni vérifié les polices ni compté les calques dans Figma. Ce test ne couvrait pas l’import d’un fichier Figma original.\n\nSi vous avez déjà fait le travail dans FigCraft, envoyez une image de l’écran d’origine avec le fichier modifiable pour que le destinataire puisse voir ce qui a changé."
     },
     "rev:figcraft:story:trip-card-layout.heading": {
       "h": "fcbc9fa2770c",

@@ -177,8 +177,8 @@
       "t": "in Figma angezeigt"
     },
     "rev:figcraft:story:back-in-figma.b[2].t[0]": {
-      "h": "5846901dce6d",
-      "t": "Wenn Sie die Arbeit bereits in FigCraft erledigt haben, schicken Sie zusammen mit der bearbeitbaren Datei auch ein Bild des Originalbildschirms, damit der Empfänger Änderungen erkennen kann."
+      "h": "5c4db8651750",
+      "t": "Figma öffnete eine .fig-Datei, die aus FigCrafts eigenem Wander-App-Beispiel erstellt wurde. Ihre Seite, drei Bildschirme, Fotos, verknüpfte Komponenten, Auto-Layout, Farbvariablen und auswählbarer Text wurden übernommen. Eine Entwickleranmerkung fehlte. FigCraft warnte, dass etwas weggelassen wurde, ohne zu nennen, was. Als FigCraft seinen eigenen Export erneut öffnete, zeigte es 205 Ebenen und behielt alle 14 Komponentenverknüpfungen bei. Wir haben in Figma weder Schriften geprüft noch Ebenen gezählt. Dieser Test deckte nicht den Import eines Figma-Originals ab.\n\nWenn Sie die Arbeit bereits in FigCraft erledigt haben, schicken Sie zusammen mit der bearbeitbaren Datei auch ein Bild des Originalbildschirms, damit der Empfänger Änderungen erkennen kann."
     },
     "rev:figcraft:story:trip-card-layout.heading": {
       "h": "fcbc9fa2770c",

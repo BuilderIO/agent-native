@@ -109,7 +109,7 @@ export const cadcraft: AppGuide = {
       "Other features come from CADCraft’s documentation and public code. For DWG, hatches, plot styles, 3D modeling, sheet layouts and DXF, we read the sources for the Agent-Native version, 0.21.0.",
     ],
     [
-      "We also used 0.22.1 documentation and code, including the desktop app for DWG, CSV links and linked drawings. We used Autodesk’s documentation for AutoCAD.",
+      "On a Mac with Agent-Native Desktop 0.2.2508, we installed CADCraft through Get, created a two-column table and chose a CSV in the Mac file picker. We also used 0.22.1 documentation and code, including the desktop app for DWG, CSV links and linked drawings. We used Autodesk’s documentation for AutoCAD.",
     ],
     [
       "For compatibility, we used CADCraft web 0.21.0 and 20 public drawings. A drawing had to look right in CADCraft and again in AutoCAD, with the same page tabs and units.",
@@ -233,7 +233,7 @@ export const cadcraft: AppGuide = {
     "formatted-notes":
       "You can’t preview final tab, indent or column placement while typing.",
     "linked-tables":
-      "We could create a table in the version you install here, but Data Link wouldn’t let us choose a CSV file. The separate desktop app links CSV files only. You can’t link an Excel cell range or write changes back.",
+      "In CADCraft, select the table border and choose Insert → Data Link. Picking a CSV filled our table with names and cities. We didn’t check whether later changes to the file carried over. You can’t link an Excel range or write changes back.",
     "plot-styles":
       "Monochrome plotting turned our cyan hatch black in a one-page PDF, but CADCraft can’t import AutoCAD’s binary CTB or STB files.",
     "path-arrays":

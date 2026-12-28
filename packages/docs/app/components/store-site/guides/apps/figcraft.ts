@@ -183,7 +183,7 @@ export const figcraft: AppGuide = {
         },
         {
           text: [
-            "If you’ve already done the work in FigCraft, send a picture of the original screen alongside the editable file so the recipient can spot what changed.",
+            "Figma opened one .fig file made from FigCraft’s own hiking app example. Its page, three screens, photos, linked components, auto layout, color variables and selectable text came through. A developer annotation was missing. FigCraft warned that it had left something out without saying what. When FigCraft reopened its own export, it showed 205 layers and kept all 14 component links. We didn’t check fonts or count layers in Figma. This test didn’t cover importing a Figma original.\n\nIf you’ve already done the work in FigCraft, send a picture of the original screen alongside the editable file so the recipient can spot what changed.",
           ],
         },
       ],

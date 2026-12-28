@@ -791,6 +791,22 @@
     "cmp:solidworks:row:patterns-mirrors.note": {
       "h": "08c000558fd6",
       "t": "SolidCraft では、矩形パターンと円形パターンを作成し、ミラーを使用しました。"
+    },
+    "cmp:solidworks:add[0].scope": {
+      "h": "5dd67cccd9f9",
+      "t": "1台のMacで3回 · 2026年12月28日"
+    },
+    "cmp:solidworks:add[0].metric": {
+      "h": "59480770d05a",
+      "t": "Mac版SolidCraftとFreeCAD"
+    },
+    "cmp:solidworks:add[0].summary": {
+      "h": "9aef2f7eb590",
+      "t": "**Macでは、部品の再構築と図面を開く操作はSolidCraftがFreeCADより早く終わりました。** アセンブリを開き終えるまでは、どちらも6秒強でした。SolidCraftのモデルは約1秒で表示されましたが、「Opened」のメッセージが止まるよりずっと前のことです。SOLIDWORKSはこのテストに含まれていません。"
+    },
+    "cmp:solidworks:add[0].method": {
+      "h": "bbdab67db631",
+      "t": "2026年12月28日 · テストには開発元のMac版SolidCraft 0.76.0とMac版FreeCAD 26.3.0を使いました。「Get」でインストールされるのはSolidCraftのWeb版で、このテストの対象外です。両方とも、M4チップと16 GBのメモリを搭載したmacOS 26.7のMac miniでMacアプリとして実行しました。モデルは自作の1,200個の穴があるプレートです。作業は、幅を80 mmから60 mmに変えた後の再構築、アセンブリを開く、図面を開くの3つです。回ごとに順番を入れ替え、3回の真ん中の時間を採用します。再構築の計測は最初のキー入力から始めました。各作業は画面の最後の変化で終了とし、アプリ自身の完了メッセージも含めます。アセンブリでは6.45秒のSolidCraftの「Opened」メッセージがそれに当たります。モデル自体は約1秒で表示されていました。SolidCraftの再構築時間には進行状況バーも含まれます。この結果は1つのモデルだけのもので、Windowsのテストとは合算していません。"
     }
   }
 }

@@ -177,8 +177,8 @@
       "t": "vista en Figma"
     },
     "rev:figcraft:story:back-in-figma.b[2].t[0]": {
-      "h": "5846901dce6d",
-      "t": "Si ya ha hecho el trabajo en FigCraft, envíe una imagen de la pantalla original junto con el archivo editable para que quien lo reciba pueda ver qué ha cambiado."
+      "h": "5c4db8651750",
+      "t": "Figma abrió un archivo .fig creado a partir del propio ejemplo de aplicación de senderismo de FigCraft. Se conservaron su página, las tres pantallas, las fotos, los componentes vinculados, el diseño automático, las variables de color y el texto seleccionable. Faltaba una anotación para desarrolladores. FigCraft avisó de que había omitido algo sin decir qué. Cuando FigCraft volvió a abrir su propia exportación, mostró 205 capas y conservó los 14 vínculos de componentes. No comprobamos las fuentes ni contamos las capas en Figma. Esta prueba no cubrió la importación de un archivo original de Figma.\n\nSi ya ha hecho el trabajo en FigCraft, envíe una imagen de la pantalla original junto con el archivo editable para que quien lo reciba pueda ver qué ha cambiado."
     },
     "rev:figcraft:story:trip-card-layout.heading": {
       "h": "fcbc9fa2770c",
