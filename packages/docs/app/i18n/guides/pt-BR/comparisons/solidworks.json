@@ -125,8 +125,8 @@
       "t": "**Redimensione uma peça a partir do esboço.** O SolidCraft explica como a alteração de uma dimensão atualiza os recursos que dependem dela."
     },
     "alt:solidworks:app:solidcraft.rev.good[1]": {
-      "h": "9074fd8796ce",
-      "t": "**Use seu próprio slicer.** No PrusaSlicer, os dois arquivos STL gerados pela ferramenta de linha de comando para Mac do SolidCraft mantiveram as dimensões da placa e os dois furos permaneceram abertos em todas as 40 camadas. Não tentamos o 3MF nem imprimimos a peça."
+      "h": "ae291682959c",
+      "t": "**Use seu próprio fatiador.** No PrusaSlicer, os dois arquivos STL da ferramenta de linha de comando para Mac do SolidCraft mantiveram as dimensões da placa e os dois furos permaneceram abertos em todas as 40 camadas. O furo único de uma placa diferente exportada em 3MF pelo aplicativo web permaneceu aberto em todas as 20 camadas. Não imprimimos nenhuma das duas peças."
     },
     "alt:solidworks:app:solidcraft.rev.good[2]": {
       "h": "e959a73bed36",
@@ -489,8 +489,8 @@
       "t": "**O SolidCraft oferece o básico para projetar uma peça para impressão 3D.** O FreeCAD também permite planejar cortes para uma fresadora.\n\nMantenha os arquivos SOLIDWORKS originais se precisar editar esboços ou vínculos da montagem. Uma cópia STEP não preserva nenhum dos dois."
     },
     "cmp:solidworks:takeaway": {
-      "h": "1e2049bc3eba",
-      "t": "**Fique com o SOLIDWORKS se clientes precisam de um conjunto editável de volta.** Você também pode mudar um esboço e levar essa mudança para seus designs existentes.\n\n**Experimente o SolidCraft para peças novas que você vai imprimir em 3D.** Nossos arquivos STL mantiveram os dois furos abertos no PrusaSlicer. O SolidCraft também lista exportação 3MF. Não testamos 3MF nem imprimimos a peça.\n\n**Experimente o FreeCAD se você quer modelar uma peça e planejar a usinagem em um aplicativo gratuito para desktop.** Chapa metálica precisa do complemento separado SheetMetal e de uma dependência do Python."
+      "h": "639f3ef0a077",
+      "t": "**Continue com o SOLIDWORKS se os clientes precisarem de uma montagem editável de volta.** Você também pode alterar um esboço e levar essa alteração para os projetos existentes.\n\n**Experimente o SolidCraft para peças novas que você vai imprimir em 3D.** O PrusaSlicer manteve os dois furos abertos nos nossos arquivos STL e o furo único aberto em um arquivo 3MF separado do aplicativo web. Não imprimimos nenhuma das duas peças.\n\n**Experimente o FreeCAD se quiser modelar uma peça e planejar a usinagem em um único aplicativo desktop gratuito.** Chapa metálica exige o complemento SheetMetal separado e uma dependência em Python."
     },
     "cmp:solidworks:method": {
       "h": "d6c3cdf70458",
@@ -549,8 +549,8 @@
       "t": "Conseguimos mover as malhas STL que testamos no FreeCAD no Linux. O suporte a OBJ está documentado nos guias de arquivos."
     },
     "cmp:solidworks:row:3mf-printing.note": {
-      "h": "38182d30521a",
-      "t": "O guia de arquivos do SolidCraft lista exportação 3MF. No FreeCAD no Linux, abrimos um arquivo 3MF e movemos a malha. Não fatiamos nem imprimimos o modelo."
+      "h": "fa59154edcdb",
+      "t": "O furo da placa 3MF do SolidCraft permaneceu aberto em todas as 20 camadas no PrusaSlicer. No FreeCAD no Linux, abrimos um 3MF diferente e movemos a malha sem fatiá-la. Não imprimimos nenhuma das duas peças."
     },
     "cmp:solidworks:row:iges-files.note": {
       "h": "420203f35559",

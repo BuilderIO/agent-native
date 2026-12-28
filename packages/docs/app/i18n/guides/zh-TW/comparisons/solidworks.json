@@ -125,8 +125,8 @@
       "t": "**從草圖調整零件尺寸。** SolidCraft 說明了變更一個尺寸時，依賴它的功能會如何更新。"
     },
     "alt:solidworks:app:solidcraft.rev.good[1]": {
-      "h": "9074fd8796ce",
-      "t": "**使用你自己的切片軟體。** 在 PrusaSlicer 中，SolidCraft 的 Mac 命令列工具所匯出的兩份 STL 檔案都保留了平板的尺寸，兩個孔在全部 40 層也都保持貫通。我們沒有嘗試 3MF，也沒有列印這項零件。"
+      "h": "ae291682959c",
+      "t": "**使用你自己的切片軟體。** 在 PrusaSlicer 中，SolidCraft 的 Mac 命令列工具匯出的兩份 STL 檔案都維持了薄板尺寸，兩個孔在全部 40 層中都保持通暢。網頁應用程式以 3MF 匯出的另一塊薄板上的單一孔洞在全部 20 層中也保持通暢。我們沒有列印這兩件模型中的任何一件。"
     },
     "alt:solidworks:app:solidcraft.rev.good[2]": {
       "h": "e959a73bed36",
@@ -489,8 +489,8 @@
       "t": "**SolidCraft 涵蓋了設計 3D 列印零件的基本功能。** FreeCAD 也能讓您規劃銑床切削。\n\n如果您需要編輯草圖或組合件配合關係，請保留原始 SOLIDWORKS 檔案。STEP 副本不會保留這兩者。"
     },
     "cmp:solidworks:takeaway": {
-      "h": "1e2049bc3eba",
-      "t": "**若客戶需要存回可編輯的組件，請繼續使用 SOLIDWORKS。** 你也可以更改一個草圖，並將該變更帶入既有設計。\n\n**若要製作新零件並以 3D 列印，可試用 SolidCraft。** 我們的 STL 檔案在 PrusaSlicer 中讓兩個孔都保持貫通。SolidCraft 也列有 3MF 匯出。我們沒有測試 3MF，也沒有列印這項零件。\n\n**若想在同一款免費桌面應用程式中建模零件並規劃加工，可試用 FreeCAD。** 鈑金需要使用獨立的 SheetMetal 附加元件和 Python 相依套件。"
+      "h": "639f3ef0a077",
+      "t": "**如果客戶需要收回可編輯的組合件，請繼續使用 SOLIDWORKS。** 你也可以修改一個草圖，並將該變更套用到現有設計中。\n\n**如果要製作準備 3D 列印的新零件，可以試試 SolidCraft。** PrusaSlicer 讓我們的 STL 檔案中的兩個孔保持通暢，也讓網頁應用程式匯出的另一份 3MF 檔案中的單一孔洞保持通暢。我們沒有列印這兩件模型中的任何一件。\n\n**如果你想在單一免費桌面應用程式中同時完成零件建模與加工規劃，可以試試 FreeCAD。** 鈑金功能需要另外安裝 SheetMetal 外掛與一項 Python 相依套件。"
     },
     "cmp:solidworks:method": {
       "h": "d6c3cdf70458",
@@ -549,8 +549,8 @@
       "t": "我們可以移動在 Linux 版 FreeCAD 中測試的 STL 網格。OBJ 支援資訊來自檔案指南。"
     },
     "cmp:solidworks:row:3mf-printing.note": {
-      "h": "38182d30521a",
-      "t": "SolidCraft 的檔案指南列出 3MF 匯出功能。在 Linux 版 FreeCAD 中，我們開啟了 3MF 並移動網格。我們沒有切片或列印模型。"
+      "h": "fa59154edcdb",
+      "t": "SolidCraft 的 3MF 薄板上的孔洞在 PrusaSlicer 的全部 20 層中都保持通暢。在 Linux 上的 FreeCAD 中，我們開啟了另一份 3MF 並移動了網格，沒有進行切片。我們沒有列印這兩件模型中的任何一件。"
     },
     "cmp:solidworks:row:iges-files.note": {
       "h": "420203f35559",

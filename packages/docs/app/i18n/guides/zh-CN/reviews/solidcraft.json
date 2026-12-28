@@ -45,8 +45,8 @@
       "t": "**SolidCraft 适合你打算打印的新零件。** 草图保持可编辑, 并可导出 STL、3MF 和多视图图纸。\n\n对于业余项目, SOLIDWORKS 还提供每年 48 美元的 Makers 版。商业版 SOLIDWORKS 无法打开原生 Makers 文件。\n\n**如果客户需要修订你的草图或装配, 请保留 SOLIDWORKS。** STEP 副本会丢下设计历史。\n\n如果你需要为铣床规划切削, SOLIDWORKS 的订阅包含基础铣削功能。FreeCAD 是这项工作的一个免费选项。"
     },
     "rev:solidcraft:feedback": {
-      "h": "2d92fafb702d",
-      "t": "我们对比了 SolidCraft 0.69.1 和 SOLIDWORKS Design Standard。关于快捷键、工程图图纸、桌面聊天和 3MF 导出，我们参考了 SolidCraft 的文档。"
+      "h": "2b4360fb678d",
+      "t": "我们将 SolidCraft 0.69.1 与 SOLIDWORKS Design Standard 进行了对比。对于快捷键、工程图纸和桌面端聊天功能，我们参考了 SolidCraft 的文档。"
     },
     "rev:solidcraft:desc": {
       "h": "a94af6c76380",
@@ -93,8 +93,8 @@
       "t": "在没有插件的情况下，Linux 上的 SolidCraft 0.73.0 打开了我们的 STEP 控制文件，但无法打开 10 个经验证的 .sldprt 零件文件。我们只检查了打开文件的情况。"
     },
     "rev:solidcraft:method[2][0]": {
-      "h": "a62f017175b1",
-      "t": "我们在 SolidCraft 0.62.0 中保存了剖面视图。网格导出图片展示的是 0.69.1 中的选项。两张图片都来自网页版应用。我们另外使用 SolidCraft 0.75.0 的 Mac 命令行工具导出了这块板。两份 STL 网格都是封闭的，体积误差小于 0.01%。我们在 PrusaSlicer 2.7.2 中打开每个文件，并以每层 0.2 mm 进行切片。我们检查了全部 40 层的刀具路径，以及第 1、20 和 40 层的预览。我们没有测试桌面导出窗口，也没有测试直连切片软件。"
+      "h": "e885fd9264b6",
+      "t": "我们在 SolidCraft 0.62.0 中保存了剖视图。网格导出截图展示的是 0.69.1 中的选项。两张图片均来自网页应用。我们另行使用 SolidCraft 0.75.0 的 Mac 命令行工具导出了薄板。两份 STL 网格均闭合，体积误差低于 0.01%。我们在 PrusaSlicer 2.7.2 中打开每份文件，按每层 0.2 mm 切片。我们检查了全部 40 层的刀具路径，以及第 1、20 和 40 层的预览。在 Linux 上的 Chromium 中运行 SolidCraft 0.75.0 时，我们使用 Save As Mesh 并选择 Standard 质量将另一块薄板导出为 3MF。PrusaSlicer 2.7.2 按每层 0.2 mm 对其切片。我们检查了全部 20 层的刀具路径。我们没有测试桌面端导出窗口或与切片软件的直接连接。"
     },
     "rev:solidcraft:method[3][0]": {
       "h": "9576d3bcdc23",
@@ -153,12 +153,12 @@
       "t": "您可以为导入的形状添加功能，但**原始草图和配合关系不会一并导入**。装配体中的零件起初会锁定在一起，因此请先解锁，再按需添加关节以实现活动。"
     },
     "rev:solidcraft:compat.table.row[2].c[0]": {
-      "h": "4f0ca20494c2",
-      "t": "STL 已检查, 3MF 有文档记录"
+      "h": "87ef19590bf9",
+      "t": "STL 与 3MF 均已验证"
     },
     "rev:solidcraft:compat.table.row[2].c[1]": {
-      "h": "460e97e3e64e",
-      "t": "两份 STL 文件在 PrusaSlicer 中都保留了平板的尺寸。两个孔在每一层都保持贯通。我们没有打印这个零件。"
+      "h": "1a5b11fabdb2",
+      "t": "PrusaSlicer 从两份 STL 文件和另一份 3MF 文件中都读出了正确尺寸。所有孔在每一层都保持通畅。我们没有打印这两件模型中的任何一件。"
     },
     "rev:solidcraft:compat.table.row[3].c[0]": {
       "h": "a18be42bfcd3",
@@ -253,8 +253,8 @@
       "t": "。EasyPrint 会把零件上传到在线切片软件，并且需要登录 Printables。"
     },
     "rev:solidcraft:story:3d-printing.b[2].t[0]": {
-      "h": "d9c352d467d9",
-      "t": "SolidCraft 的 Mac 命令行工具导出的标准和最精细两份 STL 文件在 PrusaSlicer 中测得均为 60 × 40 × 8 mm。每个文件中的两个孔在全部 40 层里都保持贯通。我们没有打印这个零件，也没有测试 3MF。"
+      "h": "6b6f9bbd1f94",
+      "t": "SolidCraft 的 Mac 命令行工具导出的标准和最精细两份 STL 文件在 PrusaSlicer 中测得均为 60 × 40 × 8 mm。每份文件中的两个孔在全部 40 层中都保持通畅。对于网页应用另行导出的 3MF，PrusaSlicer 显示出与我们绘制一致的 50 × 30 × 4 mm 薄板。其 8 mm 的孔在全部 20 层中都保持通畅。我们没有打印这两件模型中的任何一件。"
     },
     "rev:solidcraft:story:3d-printing.b[3].img[0].alt": {
       "h": "18cc7316a736",
@@ -465,8 +465,8 @@
       "t": "两款软件都可以导入网格模型作为设计起点。"
     },
     "rev:solidcraft:note:3mf-printing": {
-      "h": "aa7cfa978fdb",
-      "t": "这是记录在案的 3D 打印导出方式；我们还没有在切片软件里测试过。"
+      "h": "b78057adfb64",
+      "t": "PrusaSlicer 保留了 SolidCraft 网页应用导出的 3MF 薄板尺寸。其孔在全部 20 层中都保持通畅。"
     },
     "orig:solidworks:plans": {
       "h": "544ff8d54128",

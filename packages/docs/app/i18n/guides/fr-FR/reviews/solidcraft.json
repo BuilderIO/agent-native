@@ -45,8 +45,8 @@
       "t": "**SolidCraft convient aux nouvelles pièces que vous prévoyez d'imprimer.** Les esquisses restent modifiables et il exporte en STL, 3MF et en dessins multivues.\n\nPour les projets de passionnés, SOLIDWORKS propose aussi une édition Makers annuelle à $48. SOLIDWORKS Commercial ne peut pas ouvrir les fichiers Makers natifs.\n\n**Gardez SOLIDWORKS si vos clients doivent réviser vos esquisses ou vos assemblages.** Une copie STEP laisse l'historique de conception derrière elle.\n\nSi vous devez planifier des découpes pour une fraiseuse, SOLIDWORKS inclut un fraisage de base avec un abonnement. FreeCAD est une option gratuite pour ce travail."
     },
     "rev:solidcraft:feedback": {
-      "h": "2d92fafb702d",
-      "t": "Nous avons comparé SolidCraft 0.69.1 à SOLIDWORKS Design Standard. Pour les raccourcis, les feuilles de dessin, la discussion sur ordinateur et l’export 3MF, nous nous sommes appuyés sur la documentation de SolidCraft."
+      "h": "2b4360fb678d",
+      "t": "Nous avons comparé SolidCraft 0.69.1 à SOLIDWORKS Design Standard. Pour les raccourcis, les feuilles de mise en plan et le chat sur ordinateur, nous nous sommes appuyés sur la documentation de SolidCraft."
     },
     "rev:solidcraft:desc": {
       "h": "a94af6c76380",
@@ -93,8 +93,8 @@
       "t": "Sans plugins, SolidCraft 0.73.0 sous Linux a ouvert notre fichier de contrôle STEP, mais aucune des 10 pièces .sldprt vérifiées. Nous avons uniquement testé l’ouverture."
     },
     "rev:solidcraft:method[2][0]": {
-      "h": "a62f017175b1",
-      "t": "Nous avons enregistré la vue en coupe dans SolidCraft 0.62.0. L’image de l’export de maillage montre les options de la version 0.69.1. Les deux images proviennent de l’application web. Nous avons exporté la plaque séparément avec l’outil en ligne de commande Mac de SolidCraft 0.75.0. Les deux maillages STL étaient fermés, avec moins de 0,01 % d’erreur de volume. Nous avons ouvert chaque fichier dans PrusaSlicer 2.7.2 et l’avons tranché à 0,2 mm par couche. Nous avons vérifié les trajectoires d’outil des 40 couches ainsi que les aperçus des couches 1, 20 et 40. Nous n’avons testé ni la fenêtre d’export de bureau ni la connexion directe à un trancheur."
+      "h": "e885fd9264b6",
+      "t": "Nous avons enregistré la vue en coupe dans SolidCraft 0.62.0. L’image d’export de maillage montre les choix disponibles dans la 0.69.1. Les deux images proviennent de l’application web. Nous avons exporté la plaque séparément avec l’outil en ligne de commande Mac de SolidCraft 0.75.0. Les deux maillages STL étaient fermés, avec moins de 0,01 % d’erreur de volume. Nous avons ouvert chaque fichier dans PrusaSlicer 2.7.2 et l’avons tranché à 0,2 mm par couche. Nous avons vérifié les parcours d’outil pour les 40 couches et les aperçus des couches 1, 20 et 40. Dans SolidCraft 0.75.0 dans Chromium sur Linux, nous avons exporté une autre plaque en 3MF via Save As Mesh en qualité Standard. PrusaSlicer 2.7.2 l’a tranchée à 0,2 mm par couche. Nous avons vérifié les parcours d’outil pour les 20 couches. Nous n’avons pas testé la fenêtre d’export sur ordinateur ni la connexion directe à un trancheur."
     },
     "rev:solidcraft:method[3][0]": {
       "h": "9576d3bcdc23",
@@ -153,12 +153,12 @@
       "t": "Vous pouvez ajouter des fonctionnalités à la forme importée, mais **les esquisses et les contraintes d’assemblage d’origine ne sont pas conservées**. Les pièces d’un assemblage sont d’abord verrouillées ensemble. Déverrouillez-les et ajoutez des articulations là où vous avez besoin de mouvement."
     },
     "rev:solidcraft:compat.table.row[2].c[0]": {
-      "h": "4f0ca20494c2",
-      "t": "STL vérifié, 3MF documenté"
+      "h": "87ef19590bf9",
+      "t": "STL et 3MF vérifiés"
     },
     "rev:solidcraft:compat.table.row[2].c[1]": {
-      "h": "460e97e3e64e",
-      "t": "Les deux fichiers STL ont conservé les dimensions de la plaque dans PrusaSlicer. Les deux trous sont restés ouverts sur chaque couche. Nous n’avons pas imprimé la pièce."
+      "h": "1a5b11fabdb2",
+      "t": "PrusaSlicer a lu les bonnes dimensions sur les deux fichiers STL et sur un fichier 3MF distinct. Tous les trous sont restés ouverts sur chaque couche. Nous n’avons imprimé aucune des deux pièces."
     },
     "rev:solidcraft:compat.table.row[3].c[0]": {
       "h": "a18be42bfcd3",
@@ -253,8 +253,8 @@
       "t": ". EasyPrint envoie la pièce vers un trancheur en ligne et nécessite de se connecter à Printables."
     },
     "rev:solidcraft:story:3d-printing.b[2].t[0]": {
-      "h": "d9c352d467d9",
-      "t": "Les fichiers STL standard et le plus fin issus de l’outil en ligne de commande Mac de SolidCraft mesuraient tous deux 60 × 40 × 8 mm dans PrusaSlicer. Les deux trous sont restés ouverts à travers les 40 couches dans chaque fichier. Nous n’avons ni imprimé la pièce ni testé le 3MF."
+      "h": "6b6f9bbd1f94",
+      "t": "Les fichiers STL standard et le plus fin issus de l’outil en ligne de commande Mac de SolidCraft mesuraient tous deux 60 × 40 × 8 mm dans PrusaSlicer. Les deux trous sont restés ouverts sur les 40 couches dans chaque fichier. Pour un export 3MF distinct depuis l’application web, PrusaSlicer a affiché la même plaque de 50 × 30 × 4 mm que nous avions dessinée. Son trou de 8 mm est resté ouvert sur les 20 couches. Nous n’avons imprimé aucune des deux pièces."
     },
     "rev:solidcraft:story:3d-printing.b[3].img[0].alt": {
       "h": "18cc7316a736",
@@ -465,8 +465,8 @@
       "t": "Les deux permettent d’importer des modèles maillés pour s’en servir de point de départ."
     },
     "rev:solidcraft:note:3mf-printing": {
-      "h": "aa7cfa978fdb",
-      "t": "Export documenté pour l'impression 3D ; nous ne l'avons pas testé dans un trancheur."
+      "h": "b78057adfb64",
+      "t": "PrusaSlicer a conservé les dimensions de la plaque 3MF issue de l’application web de SolidCraft. Son trou est resté ouvert sur les 20 couches."
     },
     "orig:solidworks:plans": {
       "h": "544ff8d54128",
