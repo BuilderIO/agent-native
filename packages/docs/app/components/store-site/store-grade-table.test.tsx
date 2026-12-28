@@ -2140,9 +2140,7 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     // oracle-change: Super Productivity keeps its December 26 grade.
     "super-productivity":
       "Super Productivity and Todoist were timed in separate tests, so their speed grades can’t be compared directly.",
-    // oracle-change: Both editors have a grade from separate Zettlr trials.
-    marktext:
-      "MarkText and Typora were timed in separate tests, so their speed grades can’t be compared directly.",
+    // oracle-change: MarkText and Typora are now timed in one test, so its note is gone.
     // oracle-change: VS Code now has a new trial while the OSS edition retains the December 24 grade.
     "code-server":
       "VS Code (OSS) and VS Code were timed in separate tests, so their speed grades can’t be compared directly.",

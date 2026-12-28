@@ -515,27 +515,15 @@ it("keeps Outlook’s Mac mail results separate from MailCraft on Linux", () => 
   expect(thunderbird?.performance).toBeCloseTo(94.72, 2);
 });
 
-// oracle-change: The Mac test grades Typora and Zettlr on the Typora guide and leaves MarkText ungraded. The Linux MarkText and Zettlr test lives under the marktext slug.
-it("keeps MarkText out of the Typora trial and uses its Linux grade on the page", () => {
+// oracle-change: The December 27 Mac test times all three editors on the same three jobs.
+it("grades MarkText, Typora and Zettlr from one Mac test", () => {
   const data = storeFieldwork("en-US", "typora");
-  assert.isDefined(data?.grid);
-  assert.isDefined(data.trial);
-  const ratios = speedRatios(data.grid.apps, data.trial);
-  const byApp = Object.fromEntries(
-    data.grid.apps.map((app, i) => [app, ratios.at(i) ?? null]),
+  assert(data?.trial);
+  const apps = ["MarkText", "Typora", "Zettlr"];
+  expect(speedScores(apps, data.trial).map((s) => s?.score.toFixed(1))).toEqual(
+    ["29.2", "38.5", "74.8"],
   );
-  expect(byApp.Typora).toBeGreaterThan(1);
-  expect(byApp.MarkText).toBeNull();
-  expect(byApp.Zettlr).toBeGreaterThan(1);
-  // oracle-change: The December 27 follow-up has different jobs and keeps its own grades.
-  expect(data.additionalTrials).toHaveLength(1);
-  const extra = data.additionalTrials?.at(0);
-  assert(extra?.apart);
-  const [typora, zettlr] = speedRatios(["Typora", "Zettlr"], extra);
-  assert(typora && zettlr);
-  expect(100 / typora).toBeCloseTo(73.8088, 3);
-  expect(100 / zettlr).toBeCloseTo(62.5481, 3);
-  expect(speedRatios(data.grid.apps, data.trial, [extra])).toEqual(ratios);
+  expect(data.additionalTrials).toBeUndefined();
   expect(storeFieldwork("fr-FR", "typora")).toBeUndefined();
 });
 
@@ -1851,7 +1839,6 @@ it("links the Linux flowchart grades to their own test across guides, reviews an
 });
 
 it.each([
-  ["typora", "MarkText", 48.42, "Zettlr"],
   ["google-docs", "GenOffice Docs", 8.91, "LibreOffice Writer"],
   ["pixelmator", "PhotoCraft", 60.16, "Compositor"],
 ] as const)(
@@ -2022,7 +2009,8 @@ it("keeps unlinked speed tests out of a speed column", () => {
     powerpoint: ["Google Slides", "Open Slide"],
     acrobat: ["ONLYOFFICE Document Editor"],
     onenote: ["AFFiNE"],
-    typora: ["MarkText", "StackEdit", "Typora", "Zettlr"],
+    // oracle-change: Only StackEdit’s grade still comes from a separate test.
+    typora: ["StackEdit"],
     amplitude: ["Umami"],
     lucidchart: ["Excalidraw", "Mermaid Live Editor", "drawDB"],
     omnigraffle: ["Graphviz Online"],

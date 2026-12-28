@@ -1,6 +1,6 @@
 import { marktextExport, marktextHandle } from "../clips";
-import { marktextPerformance } from "../marktext-zettlr-performance";
 import type { AppGuide } from "../types";
+import { typoraPerformance } from "../typora-zettlr-performance";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const marktext: AppGuide = {
@@ -26,12 +26,11 @@ export const marktext: AppGuide = {
       "**Pasted table rows and exported pictures can break.** Tab-separated text pasted into a table collapsed rows into a single cell, and an exported web page linked to a picture on our own computer.",
     ],
   },
-  edition: "Tested December 2026 on Linux. Not opened on a Mac",
-  speed:
-    "Timed on Linux against Zettlr, three rounds each. Typora wasn't in this test.",
-  performanceText: marktextPerformance,
+  edition: "Tested December 2026 on Linux, with speed timed on a Mac",
+  speed: "Timed on a Mac against Typora and Zettlr.",
+  performanceText: typoraPerformance,
   performance:
-    "**MarkText exported the book as HTML in under half a second and as PDF in about 1.8 seconds, but cutting the whole book and saving took about 3.6 seconds.** Zettlr took about 4.6 seconds for HTML and 5.7 for PDF, and cut and saved in about 0.3 seconds. We timed both on Linux; Typora wasn't in this test.",
+    "**MarkText saved a whole book as a PDF fastest of the three editors we timed on a Mac, but was slowest to open it and to cut most of it and save.** Typora opened it fastest, and Zettlr cut and saved it fastest.",
   choice: "A free, open-source Typora alternative for Markdown editing",
   reason:
     "You write on one clean page and the Markdown symbols disappear as you type. **It’s free, open source and being updated again.**",
