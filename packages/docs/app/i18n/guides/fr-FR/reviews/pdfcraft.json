@@ -630,7 +630,7 @@
     },
     "rev:pdfcraft:story:redaction.clip.alt": {
       "h": "bdc1a389c1be",
-      "t": "PdfCraft web 0.23.2 en boucle locale avec un PDF synthétique de rapport de terrain où dessiner une marque de rédaction sur le code de compte fictif PINE-4082 et appliquer les redactions le couvre d’une barre noire pleine, puis annuler deux fois supprime la marque et restaure la page"
+      "t": "PdfCraft web 0.23.2 en boucle locale avec un PDF synthétique de rapport de terrain où dessiner une marque de caviardage sur le code de compte fictif PINE-4082 et appliquer les caviardages le couvre d’une barre noire pleine, puis annuler deux fois supprime la marque et restaure la page"
     }
   }
 }

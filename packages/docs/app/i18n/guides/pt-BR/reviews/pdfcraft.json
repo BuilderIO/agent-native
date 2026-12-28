@@ -630,7 +630,7 @@
     },
     "rev:pdfcraft:story:redaction.clip.alt": {
       "h": "bdc1a389c1be",
-      "t": "O PdfCraft web 0.23.2 em loopback com um PDF sintético de relatório de campo onde desenhar uma marca de redação sobre o código de conta fictício PINE-4082 e aplicar as redações o cobre com uma barra preta sólida, e desfazer duas vezes remove a marca e restaura a página"
+      "t": "O PdfCraft web 0.23.2 em loopback com um PDF sintético de relatório de campo onde desenhar uma marca de tarjamento sobre o código de conta fictício PINE-4082 e aplicar os tarjamentos o cobre com uma barra preta sólida, e desfazer duas vezes remove a marca e restaura a página"
     }
   }
 }

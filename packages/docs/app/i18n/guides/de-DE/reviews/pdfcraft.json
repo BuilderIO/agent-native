@@ -630,7 +630,7 @@
     },
     "rev:pdfcraft:story:redaction.clip.alt": {
       "h": "bdc1a389c1be",
-      "t": "PdfCraft Web 0.23.2 auf Loopback mit einem synthetischen Feldbericht-PDF, bei dem das Zeichnen einer Redaktionsmarkierung über den fiktiven Account-Code PINE-4082 und das Anwenden der Redaktionen ihn mit einem durchgehenden schwarzen Balken abdeckt und zweifaches Undo dann die Markierung entfernt und die Seite wiederherstellt"
+      "t": "PdfCraft Web 0.23.2 auf Loopback mit einem synthetischen Feldbericht-PDF, bei dem das Zeichnen einer Schwärzungsmarkierung über den fiktiven Account-Code PINE-4082 und das Anwenden der Schwärzungen ihn mit einem durchgehenden schwarzen Balken abdeckt und zweifaches Undo dann die Markierung entfernt und die Seite wiederherstellt"
     }
   }
 }
