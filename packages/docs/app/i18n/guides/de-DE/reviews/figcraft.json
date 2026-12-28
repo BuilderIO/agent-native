@@ -165,8 +165,8 @@
       "t": ". Wir haben keinen der beiden Server gestartet. FigCrafts Kommandozeilen-App führt den lokalen Server zusammen mit der Desktop-App oder ohne Fenster aus. Das ist unabhängig von den Installationen über Get in der Web-App."
     },
     "rev:figcraft:method[7][0]": {
-      "h": "f407c60eee4f",
-      "t": "Wir haben Umbruch, Größenänderung von Ebenen, Entwickleransicht (einschließlich Abständen), eine Änderung an einer Hauptkomponente und einen verknüpften Prototyp an eigenen Entwürfen geprüft. In einem separaten Test in FigCraft 0.21.0 für Mac gaben wir im Inspektor eine neue Breite für einen importierten Figma-Rahmen ein. Der Inspektor zeigte nach dem Import Fill für beide Dimensionen an. Die Schaltfläche Wrap wirkte deaktiviert, aber die Elemente brachen um. Bei aktiviertem Clip content wuchs der Rahmen von 100 auf nur 104 Pixel Höhe, zu wenig für die dritte Zeile. Unsere Beschreibungen zu exportierten Prototypen, Kommentaren, dem Desktop-Tab Agent, Plugins und dem Versionsverlauf stammen aus "
+      "h": "92328019924d",
+      "t": "Wir haben Umbruch, Größenänderung von Ebenen, Entwickleransicht (einschließlich Abständen), eine Änderung an einer Hauptkomponente und einen verknüpften Prototyp an eigenen Entwürfen geprüft. In einem separaten Test in FigCraft 0.21.0 für Mac gaben wir im Inspektor eine neue Breite für einen importierten Figma-Rahmen ein. Der Inspektor zeigte nach dem Import Fill für beide Dimensionen an. Die Schaltfläche Wrap wirkte deaktiviert, aber die Elemente brachen um. Bei aktiviertem Clip content wuchs der Rahmen von 100 auf nur 104 Pixel Höhe, zu wenig für die dritte Zeile. Wir verglichen einen Prototyp im Mac-Editor mit seiner exportierten Webseite in den Versionen 0.20.0 und 0.21.0. Wir prüften Navigation, Back, Overlays, das Scrollen innerhalb eines Bildschirms und das Scrollen des gesamten Bildschirms. Unsere Beschreibungen zu Kommentaren, dem Desktop-Tab Agent, Plugins und dem Versionsverlauf stammen aus "
     },
     "rev:figcraft:method[7][1]": {
       "h": "e9b967e26f7b",
@@ -221,8 +221,8 @@
       "t": "Einfacher als in Figma"
     },
     "rev:figcraft:compat.table.row[2].c[1]": {
-      "h": "19e53ba9b967",
-      "t": "Exportierte Prototypen enthalten kein Scrollen und keine Overlays. Wir haben es nicht ausprobiert."
+      "h": "7238784d7a9d",
+      "t": "Navigation und Back funktionierten in beiden Web-Exporten. Overlays und das Scrollen innerhalb eines Bildschirms funktionierten nur im Editor. Ein ganzer Bildschirm, der höher als sein Rahmen war, ließ sich im Export von 0.21.0 scrollen, nicht aber in 0.20.0."
     },
     "rev:figcraft:story:back-in-figma.heading": {
       "h": "3332dad4e1bb",
@@ -337,8 +337,8 @@
       "t": "**FigCraft eignet sich gut, um die Reihenfolge Ihrer Bildschirme zu prüfen.** Verknüpfen Sie eine Schaltfläche mit dem Bildschirm, den sie öffnen soll, und spielen Sie den Ablauf ab. So finden Sie fehlende Schritte, bevor die Entwicklung beginnt."
     },
     "rev:figcraft:story:clickable-prototype.b[1].t[0]": {
-      "h": "20138b5ee994",
-      "t": "Für einen Prototyp, den Sie an jemand anderen schicken, ist es weniger geeignet. Bleiben Sie bei Figma, wenn ein Kunde Scrollen oder Overlays ausprobieren soll, denn beides fehlt im FigCraft-Export."
+      "h": "ce4c15f2f85d",
+      "t": "Für einen Prototyp, den Sie an jemand anderen senden, ist es die schwächere Wahl. Bleiben Sie bei Figma, wenn ein Kunde Overlays öffnen oder innerhalb eines Bildschirmbereichs scrollen muss. FigCraft 0.21.0 lässt ihn im Web-Export einen ganzen hohen Bildschirm scrollen."
     },
     "rev:figcraft:story:clickable-prototype.b[2].img[0].alt": {
       "h": "95a2a1fef4e8",
@@ -421,8 +421,8 @@
       "t": "Was FigCraft in einer Figma-Datei beibehält"
     },
     "rev:figcraft:note:prototypes": {
-      "h": "0995645c0960",
-      "t": "Verknüpfen Sie Bildschirme in FigCraft, um einen Prototyp durchzuspielen. In der exportierten Version fehlen Scrollen und Overlays."
+      "h": "2ee1a73c9407",
+      "t": "Verknüpfen Sie Bildschirme in FigCraft, um einen Prototyp durchzuspielen. Im Web-Export von 0.21.0 ließ sich ein hoher Bildschirm als Ganzes scrollen, Overlays und das Scrollen innerhalb eines Bildschirms fehlten jedoch."
     },
     "rev:figcraft:note:plugins": {
       "h": "4eb321b6a878",
