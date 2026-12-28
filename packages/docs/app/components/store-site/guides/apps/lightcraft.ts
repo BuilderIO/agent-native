@@ -308,7 +308,7 @@ export const lightcraft: AppGuide = {
     "open-raw-photos":
       "LightCraft supports most Canon, Nikon, Sony, Fujifilm and Panasonic files. Compressed Olympus and OM System files, Nikon High Efficiency files and some uncompressed Nikon files open only as the embedded JPEG preview. In the web app, single RAW exports up to 42 megapixels worked, while the 45-to-60-megapixel single files we tried and batches with a 42-megapixel photo crashed repeatedly (edits survived reopening).",
     "import-photos":
-      "Lightroom can import a folder or a card. In LightCraft from Agent-Native, choose Import Photos and select the files. Import from Folder was grayed out on our Mac. We didn’t try a memory card.",
+      "Lightroom can import a folder or a card. In LightCraft from Agent-Native, choose Import Photos and select the files. Import from Folder was unavailable in the Mac setup we tried. We didn’t try a memory card.",
     "light-and-color":
       "Both apps let you adjust exposure, contrast, highlights, shadows and saturation for the whole photo.",
     "white-balance":

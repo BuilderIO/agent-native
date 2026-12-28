@@ -25,7 +25,7 @@ export const lightroom: GuideData = {
         id: "import-photos",
         name: "Import photos from a folder or memory card",
         values: ["verified", "missing", "verified", "partial"],
-        note: "Lightroom and darktable can import a folder or card. In LightCraft from Agent-Native, choose Import Photos and select the files. Import from Folder was grayed out on our Mac. We didn’t try a memory card. RawTherapee opened our folder without adding the photos to a library.",
+        note: "Lightroom and darktable can import a folder or card. In LightCraft from Agent-Native, choose Import Photos and select the files. Import from Folder was unavailable in the Mac setup we tried. We didn’t try a memory card. RawTherapee opened our folder without adding the photos to a library.",
         sources: [
           "https://helpx.adobe.com/lightroom/desktop/add-import-and-capture-photos/add-photos.html",
           "https://github.com/storytold/lightcraft/blob/cc863a3bbc2bb9f8e79f25f10393299d09614f2d/docs/user/guides/import-photos.md",
