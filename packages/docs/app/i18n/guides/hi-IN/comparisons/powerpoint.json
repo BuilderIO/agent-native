@@ -853,8 +853,8 @@
       "t": "हर काम के लिए तीन राउंड · Mac · 28 दिसंबर, 2026"
     },
     "cmp:powerpoint:add[3].summary": {
-      "h": "82ffbed19354",
-      "t": "**LibreOffice Impress ने 30 सेकंड में 465-स्लाइड डेक की PDF बनाई।** Open Slide को करीब आठ और DeckCraft को 100 लगे। Impress ने डेक तीन सेकंड से कम में खोला और एक PowerPoint कॉपी एक सेकंड से कम में सहेजी। इस टेस्ट में PowerPoint का समय नहीं मापा गया था, इसलिए Impress के ग्रेड की तुलना PowerPoint के ग्रेड से न करें।"
+      "h": "c326cff2fdfa",
+      "t": "**LibreOffice Impress ने एक बहुत लंबे डेक की PDF DeckCraft से तीन गुना से अधिक तेज़ी से बनाई।** Open Slide को Impress के समय का लगभग एक चौथाई ही लगा। Impress और DeckCraft ने डेक लगभग बराबर तेज़ी से खोला, और PowerPoint कॉपी सहेजने में DeckCraft सबसे तेज़ था। इस टेस्ट में PowerPoint का समय नहीं मापा गया था, इसलिए Impress के ग्रेड की तुलना PowerPoint के ग्रेड से न करें।"
     },
     "cmp:powerpoint:add[3].method": {
       "h": "bcd1f3e23bcf",

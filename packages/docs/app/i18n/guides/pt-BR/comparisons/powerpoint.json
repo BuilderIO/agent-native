@@ -853,8 +853,8 @@
       "t": "Três rodadas para cada tarefa · Mac · 28 de dezembro de 2026"
     },
     "cmp:powerpoint:add[3].summary": {
-      "h": "82ffbed19354",
-      "t": "**O LibreOffice Impress gerou um PDF de uma apresentação de 465 slides em 30 segundos.** O Open Slide precisou de cerca de oito e o DeckCraft de 100. O Impress abriu a apresentação em menos de três segundos e salvou uma cópia em PowerPoint em menos de um. O PowerPoint não foi cronometrado neste teste, então não compare a nota do Impress com a do PowerPoint."
+      "h": "c326cff2fdfa",
+      "t": "**O LibreOffice Impress gerou um PDF de uma apresentação muito longa mais de três vezes mais rápido que o DeckCraft.** O Open Slide precisou de apenas cerca de um quarto do tempo do Impress. O Impress e o DeckCraft abriram a apresentação quase na mesma velocidade, e o DeckCraft foi o mais rápido ao salvar uma cópia em PowerPoint. O PowerPoint não foi cronometrado neste teste, então não compare a nota do Impress com a do PowerPoint."
     },
     "cmp:powerpoint:add[3].method": {
       "h": "bcd1f3e23bcf",

@@ -853,8 +853,8 @@
       "t": "每项任务三轮 · Mac · 2026年12月28日"
     },
     "cmp:powerpoint:add[3].summary": {
-      "h": "82ffbed19354",
-      "t": "**LibreOffice Impress 在 30 秒内将一份 465 张幻灯片的演示文稿做成了 PDF。** Open Slide 大约需要 8 秒，DeckCraft 需要 100 秒。Impress 打开演示文稿用时不到 3 秒，保存一份 PowerPoint 副本用时不到 1 秒。PowerPoint 本次测试未计入时间，因此不要将 Impress 的评级与 PowerPoint 相比。"
+      "h": "c326cff2fdfa",
+      "t": "**LibreOffice Impress 将一份很长的演示文稿导出为 PDF 的速度是 DeckCraft 的三倍多。** Open Slide 仅需 Impress 约四分之一的时间。Impress 和 DeckCraft 打开演示文稿的速度大致相当，DeckCraft 保存 PowerPoint 副本最快。PowerPoint 本次测试未计入时间，因此不要将 Impress 的评级与 PowerPoint 相比。"
     },
     "cmp:powerpoint:add[3].method": {
       "h": "bcd1f3e23bcf",

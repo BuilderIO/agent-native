@@ -853,8 +853,8 @@
       "t": "每項工作三輪 · Mac · 2026 年 12 月 28 日"
     },
     "cmp:powerpoint:add[3].summary": {
-      "h": "82ffbed19354",
-      "t": "**LibreOffice Impress 在 30 秒內將一份 465 張投影片的簡報做成 PDF。** Open Slide 需要約八秒，DeckCraft 則需 100 秒。Impress 開啟簡報耗時不到三秒，且儲存一份 PowerPoint 副本不到一秒。PowerPoint 在此測試中並未計時，所以請勿將 Impress 的評級與 PowerPoint 的評級相比。"
+      "h": "c326cff2fdfa",
+      "t": "**LibreOffice Impress 將一份很長的簡報做成 PDF 的速度是 DeckCraft 的三倍以上。** Open Slide 只需要 Impress 約四分之一的時間。Impress 和 DeckCraft 開啟簡報的速度大致相同，而 DeckCraft 儲存 PowerPoint 副本最快。PowerPoint 在此測試中並未計時，所以請勿將 Impress 的評級與 PowerPoint 的評級相比。"
     },
     "cmp:powerpoint:add[3].method": {
       "h": "bcd1f3e23bcf",

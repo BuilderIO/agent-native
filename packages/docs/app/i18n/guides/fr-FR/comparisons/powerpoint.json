@@ -853,8 +853,8 @@
       "t": "Trois manches pour chaque tâche · Mac · 28 décembre 2026"
     },
     "cmp:powerpoint:add[3].summary": {
-      "h": "82ffbed19354",
-      "t": "**LibreOffice Impress a produit un PDF d’une présentation de 465 diapositives en 30 secondes.** Open Slide a eu besoin d’environ huit secondes et DeckCraft de 100. Impress a ouvert la présentation en moins de trois secondes et a enregistré une copie PowerPoint en moins d’une. PowerPoint n’a pas été chronométré dans ce test, ne comparez donc pas la note d’Impress avec celle de PowerPoint."
+      "h": "c326cff2fdfa",
+      "t": "**LibreOffice Impress a produit un PDF d’une très longue présentation plus de trois fois plus vite que DeckCraft.** Open Slide n’a eu besoin que d’environ un quart du temps d’Impress. Impress et DeckCraft ont ouvert la présentation à peu près aussi vite, et DeckCraft a été le plus rapide pour enregistrer une copie PowerPoint. PowerPoint n’a pas été chronométré dans ce test, ne comparez donc pas la note d’Impress avec celle de PowerPoint."
     },
     "cmp:powerpoint:add[3].method": {
       "h": "bcd1f3e23bcf",

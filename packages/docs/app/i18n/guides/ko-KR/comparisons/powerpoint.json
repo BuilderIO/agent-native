@@ -853,8 +853,8 @@
       "t": "각 작업마다 세 번의 라운드 · Mac · 2026년 12월 28일"
     },
     "cmp:powerpoint:add[3].summary": {
-      "h": "82ffbed19354",
-      "t": "**LibreOffice Impress는 465장 슬라이드 덱의 PDF를 30초 만에 만들었습니다.** Open Slide는 약 8초, DeckCraft는 100초가 걸렸습니다. Impress는 덱을 3초 미만에 열었고 PowerPoint 사본을 1초 미만에 저장했습니다. 이 테스트에서는 PowerPoint의 시간을 측정하지 않았으므로 Impress의 등급을 PowerPoint의 등급과 비교하지 마세요."
+      "h": "c326cff2fdfa",
+      "t": "**LibreOffice Impress는 매우 긴 덱의 PDF를 DeckCraft보다 세 배 넘게 빠르게 만들었습니다.** Open Slide는 Impress 시간의 약 4분의 1만 필요했습니다. Impress와 DeckCraft는 덱을 거의 비슷한 속도로 열었고, PowerPoint 사본 저장은 DeckCraft가 가장 빨랐습니다. 이 테스트에서는 PowerPoint의 시간을 측정하지 않았으므로 Impress의 등급을 PowerPoint의 등급과 비교하지 마세요."
     },
     "cmp:powerpoint:add[3].method": {
       "h": "bcd1f3e23bcf",

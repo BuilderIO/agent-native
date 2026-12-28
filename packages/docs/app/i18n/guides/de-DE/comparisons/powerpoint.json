@@ -853,8 +853,8 @@
       "t": "Drei Runden für jede Aufgabe · Mac · 28. Dezember 2026"
     },
     "cmp:powerpoint:add[3].summary": {
-      "h": "82ffbed19354",
-      "t": "**LibreOffice Impress erstellte eine PDF eines Decks mit 465 Folien in 30 Sekunden.** Open Slide benötigte etwa acht und DeckCraft 100. Impress öffnete das Deck in unter drei Sekunden und speicherte eine PowerPoint-Kopie in unter einer. PowerPoint wurde in diesem Test nicht gemessen, vergleichen Sie die Note von Impress also nicht mit der von PowerPoint."
+      "h": "c326cff2fdfa",
+      "t": "**LibreOffice Impress erstellte eine PDF eines sehr langen Decks mehr als dreimal so schnell wie DeckCraft.** Open Slide benötigte nur etwa ein Viertel der Zeit von Impress. Impress und DeckCraft öffneten das Deck ungefähr gleich schnell, und DeckCraft speicherte eine PowerPoint-Kopie am schnellsten. PowerPoint wurde in diesem Test nicht gemessen, vergleichen Sie die Note von Impress also nicht mit der von PowerPoint."
     },
     "cmp:powerpoint:add[3].method": {
       "h": "bcd1f3e23bcf",

@@ -853,8 +853,8 @@
       "t": "各作業 3 ラウンド · Mac · 2026年12月28日"
     },
     "cmp:powerpoint:add[3].summary": {
-      "h": "82ffbed19354",
-      "t": "**LibreOffice Impressは465スライドのデッキのPDFを30秒で作成しました。** Open Slideは約8秒、DeckCraftは100秒かかりました。Impressはデッキを3秒未満で開き、PowerPointのコピーを1秒未満で保存しました。このテストではPowerPointの時間は計測していないため、Impressの評価をPowerPointの評価と比較しないでください。"
+      "h": "c326cff2fdfa",
+      "t": "**LibreOffice Impressは、非常に長いデッキのPDFをDeckCraftの3倍以上の速さで作成しました。** Open Slideが必要としたのはImpressの約4分の1の時間だけでした。ImpressとDeckCraftはデッキをほぼ同じ速さで開き、PowerPointのコピーの保存ではDeckCraftが最速でした。このテストではPowerPointの時間は計測していないため、Impressの評価をPowerPointの評価と比較しないでください。"
     },
     "cmp:powerpoint:add[3].method": {
       "h": "bcd1f3e23bcf",

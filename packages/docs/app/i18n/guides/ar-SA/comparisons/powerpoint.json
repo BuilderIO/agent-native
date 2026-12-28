@@ -853,8 +853,8 @@
       "t": "ثلاث جولات لكل مهمة · Mac · 28 ديسمبر 2026"
     },
     "cmp:powerpoint:add[3].summary": {
-      "h": "82ffbed19354",
-      "t": "**أنشأ LibreOffice Impress ملف PDF لعرض من 465 شريحة في 30 ثانية.** احتاج Open Slide إلى نحو ثماني ثوانٍ و DeckCraft إلى 100. فتح Impress العرض في أقل من ثلاث ثوانٍ وحفظ نسخة PowerPoint في أقل من ثانية واحدة. لم يُقَس وقت PowerPoint في هذا الاختبار، لذلك لا تقارن درجة Impress بدرجة PowerPoint."
+      "h": "c326cff2fdfa",
+      "t": "**أنشأ LibreOffice Impress ملف PDF لعرض طويل جدًا أسرع بأكثر من ثلاث مرات من DeckCraft.** احتاج Open Slide إلى نحو ربع وقت Impress فقط. فتح Impress و DeckCraft العرض بالسرعة نفسها تقريبًا، وكان DeckCraft الأسرع في حفظ نسخة PowerPoint. لم يُقَس وقت PowerPoint في هذا الاختبار، لذلك لا تقارن درجة Impress بدرجة PowerPoint."
     },
     "cmp:powerpoint:add[3].method": {
       "h": "bcd1f3e23bcf",
