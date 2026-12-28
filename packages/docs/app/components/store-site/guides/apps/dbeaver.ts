@@ -17,7 +17,7 @@ export const dbeaver: AppGuide = {
     "DBeaver draws the links between tables and lets you check an edit before you save it. The window is busier than TablePlus, and DataGrip offers more help with changes across queries.",
   verdict: {
     intro:
-      "Your query may be finished even if **DBeaver** looks frozen. Large results can take time to display.",
+      "**DBeaver Community** lets you explore several databases and edit SQL in one window for free. Charts of your query results cost extra.",
     good: [
       "**You can keep related tables open.** Check both sides of a join while you work on the query in a third tab. Free TablePlus stops at two tabs.",
       "**You can find your way around a new database.** DBeaver draws a line between related tables. On PostgreSQL you can also see the steps the database plans to take when it runs your query.",

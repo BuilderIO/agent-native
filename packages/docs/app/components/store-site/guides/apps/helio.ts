@@ -28,7 +28,7 @@ export const helio: AppGuide = {
   ],
   verdict: {
     intro:
-      "Spot a wrong note before you hear it. **Helio** highlights your chosen scale behind both melody and bass.",
+      "**Helio** puts melodies, chords and bass on one grid so you can write parts together. You’ll need another app to record vocals or guitar.",
     good: [
       "**It helps you stay in key.** Name a scale and its rows turn lighter, so a wrong note stands out before you hear it. Helio’s chord menu also starts with chords that fit.",
       "**You can sketch on a phone.** Helio has mobile and desktop editions. If you start a tune on your phone, you’ll need to move the file to your computer yourself.",

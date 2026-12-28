@@ -14,7 +14,7 @@ export const zettlr: AppGuide = {
     "Zettlr is a free Markdown editor for longer work, for writers whose **drafts grow into chapters with sources to cite**. Citations, linked notes and whole-document export come built in; short pieces need less machinery.",
   verdict: {
     intro:
-      "A linked note’s name can disappear from a sentence when **Zettlr** removes the link during export.",
+      "**Zettlr** keeps chapters, citations and linked notes together while you write. Check that the names of linked notes survive the export to Word or PDF.",
     good: [
       "**Citing a source takes a few letters.** Type @ and part of a name, pick the book, and Zettlr builds the reference list from a Zotero library. Typora has no Zotero link of its own.",
       "**Separate chapters become one document.** Put them in a project, choose their order and save them all as one file.",

@@ -18,7 +18,7 @@ export const zed: AppGuide = {
     "Zed puts code at the center and lets you choose an AI agent, or none, for people who edit across several files at once. You don’t need an account to edit. VS Code goes further with extensions, notebooks and harder merge conflicts.",
   verdict: {
     intro:
-      "If you browse databases inside VS Code, switching to **Zed** may mean opening another app. Its extensions can’t add panels.",
+      "**Zed** lets you start coding without an account and add an AI agent if you want one. Check its extension catalog for the tools you rely on in VS Code.",
     good: [
       "**You can start debugging without an extension.** Zed lists built-in debuggers for eight languages, including Python and TypeScript.",
       "**You choose the AI, or none at all.** Zed lists Claude, Codex, Copilot and OpenCode as outside agents you can connect. One setting hides the AI tools.",

@@ -44,7 +44,7 @@ export const wordcraft: AppGuide = {
   ],
   verdict: {
     intro:
-      "Check page breaks before sending a report. Long tables can add pages to PDFs made with **WordCraft**’s command-line tool.",
+      "**WordCraft** gives solo writers familiar Word tools for free. Keep Word for macros or editing a document with teammates in real time.",
     good: [
       "**Word’s tools are where you expect them.** Look under References for footnotes, Review for tracked changes and Insert for equations.",
       "**See who changed each passage.** Each reviewer gets a color, and you can accept or reject edits one at a time.",

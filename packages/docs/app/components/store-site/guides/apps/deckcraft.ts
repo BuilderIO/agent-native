@@ -39,7 +39,7 @@ export const deckcraft: AppGuide = {
   originalLead: "/store-preview/guides/powerpoint/cover-powerpoint.webp",
   verdict: {
     intro:
-      "Pasting an outline into **DeckCraft** on the web can strip links and bold text or replace a selected title.",
+      "**DeckCraft** puts slides and speaker notes where PowerPoint users expect them. Rehearse before presenting, especially if the deck uses custom fonts or animations.",
     good: [
       "**Everyday edits take little searching.** You can rewrite a heading on the slide and rearrange the talk in the slide sorter.",
       "**Your speaking notes are in reach.** They sit just below the slide as you write, so you can move a long explanation off the screen.",

@@ -33,7 +33,7 @@ export const audacity: AppGuide = {
   ],
   verdict: {
     intro:
-      "A pause in an interview gives **Audacity** a sample of fan noise to reduce throughout the recording.",
+      "**Audacity** lets you record and edit interviews for free. Audition saves time if you need to apply the same effects to a whole folder.",
     good: [
       "**You can reduce steady noise.** Give Audacity a few seconds of fan noise or tape hiss on its own, and it cleans the rest of the recording with it.",
       "**Everyone you work with can have it.** Audacity is free on Windows, Mac and Linux, so a co-host or a whole class can use the same program without anyone paying for Audition.",
