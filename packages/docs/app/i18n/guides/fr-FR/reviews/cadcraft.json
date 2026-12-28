@@ -381,8 +381,8 @@
       "t": "GitHub, 2026, à propos du dézoom"
     },
     "rev:cadcraft:note:dwg-files": {
-      "h": "89654484b4f9",
-      "t": "Aucun des deux DWG ne s’est ouvert ici. L’application de bureau prend en charge les DWG, mais l’enregistrement peut supprimer des objets."
+      "h": "432fa337cf37",
+      "t": "La version web de CADCraft exige un fichier DXF. L’application de bureau distincte a ouvert les deux DWG, mais a signalé qu’elle avait ignoré une table de données. L’enregistrement au format DWG peut aussi faire perdre des objets."
     },
     "rev:cadcraft:note:hatches": {
       "h": "65ed9998c4a9",

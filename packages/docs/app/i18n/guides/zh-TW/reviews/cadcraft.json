@@ -381,8 +381,8 @@
       "t": "GitHub，2026，談縮小檢視"
     },
     "rev:cadcraft:note:dwg-files": {
-      "h": "89654484b4f9",
-      "t": "這裡兩個 DWG 都無法開啟。桌面應用程式支援 DWG，但儲存時可能會遺失物件。"
+      "h": "432fa337cf37",
+      "t": "CADCraft 網頁版需要 DXF 檔案。另行下載的桌面版開啟了兩個 DWG 檔案，但提示略過了一個資料表。另存為 DWG 時也可能遺失物件。"
     },
     "rev:cadcraft:note:hatches": {
       "h": "65ed9998c4a9",
