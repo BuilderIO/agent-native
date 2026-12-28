@@ -4619,6 +4619,41 @@ const enUS = {
     modIntroUnavailable:
       "In the Agent-Native desktop app, you can ask AI for changes to {{name}}, with an AI account connected. The mods below aren’t available to install yet.",
   },
+  guideSections: {
+    moreHighlightsOne: "{{count}} more user report highlight",
+    moreHighlightsOther: "{{count}} more user report highlights",
+    whatPeopleLike: "What people like",
+    whatPeopleDislike: "What people dislike",
+    faqs: "FAQs",
+    sourcePrefix: "Source: ",
+    sourcesPrefix: "Sources: ",
+    sourceLink: "source",
+    performanceTitle: "Performance",
+    longerBarsFaster: "Longer bars are faster",
+    medianLongerBarsFaster: "Median time · Longer bars are faster",
+    showAllTimings: "Show all timings",
+    hideTimings: "Hide timings",
+    speedByTask: "Speed by task",
+    roundOne: "{{count}} round",
+    roundOther: "{{count}} rounds",
+    activeDevelopment: "Active development",
+    howWeGradeDevelopment: "How we grade development",
+    devChartAllSameScale:
+      "Changes to each project’s public code per month, {{period}}, all on the same scale.",
+    devChartOneLine: "Changes to its public code per month, {{period}}.",
+    devChartSingleMonth:
+      "Changes to its public code, including automated changes.",
+    devChartMixed: "Monthly changes to public code.",
+    devChartMixedSameScale:
+      "Monthly changes to public code. All line charts use the same scale.",
+    devChartsFootnote:
+      "The chart counts changes on each project’s main branch, including automated changes. It doesn’t affect the grade.",
+    dataAndMethod: "Data and method",
+    secondSource: "second source",
+    sinceMonth: "Since {{month}}",
+    changeInPeriodOne: "change in {{period}}",
+    changeInPeriodOther: "changes in {{period}}",
+  },
   gradePreview: {
     can: "What {{app}} can do",
     releases: "{{app}} had {{summary}}",

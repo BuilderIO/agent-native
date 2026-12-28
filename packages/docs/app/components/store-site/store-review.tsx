@@ -436,6 +436,7 @@ export function StoreReview({
               extras={extras}
               slug={review.id}
               score={gradeFor("Performance")}
+              taskLabels={taskLabels}
             />
           )}
           <GuideStudies studies={studies} />

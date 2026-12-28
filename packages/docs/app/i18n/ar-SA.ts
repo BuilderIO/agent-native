@@ -4586,6 +4586,41 @@ const arSA = {
     modIntroUnavailable:
       "في تطبيق Agent-Native لسطح المكتب، يمكنك أن تطلب من الذكاء الاصطناعي إجراء تغييرات على {{name}}، مع حساب ذكاء اصطناعي متصل. التعديلات أدناه غير متاحة للتثبيت بعد.",
   },
+  guideSections: {
+    moreHighlightsOne: "{{count}} مقتطف إضافي من تقارير المستخدمين",
+    moreHighlightsOther: "{{count}} مقتطفات إضافية من تقارير المستخدمين",
+    whatPeopleLike: "ما يعجب المستخدمين",
+    whatPeopleDislike: "ما لا يعجب المستخدمين",
+    faqs: "الأسئلة الشائعة",
+    sourcePrefix: "المصدر: ",
+    sourcesPrefix: "المصادر: ",
+    sourceLink: "المصدر",
+    performanceTitle: "الأداء",
+    longerBarsFaster: "الأشرطة الأطول تعني أداءً أسرع",
+    medianLongerBarsFaster: "الوسيط الزمني · الأشرطة الأطول تعني أداءً أسرع",
+    showAllTimings: "عرض جميع التوقيتات",
+    hideTimings: "إخفاء التوقيتات",
+    speedByTask: "السرعة حسب المهمة",
+    roundOne: "{{count}} جولة",
+    roundOther: "{{count}} جولات",
+    activeDevelopment: "التطوير النشط",
+    howWeGradeDevelopment: "كيف نقيّم مستوى التطوير",
+    devChartAllSameScale:
+      "التغييرات على الشيفرة البرمجية العامة لكل مشروع شهرياً، {{period}}، وجميعها بالمقياس نفسه.",
+    devChartOneLine: "التغييرات على الشيفرة البرمجية العامة شهرياً، {{period}}.",
+    devChartSingleMonth:
+      "التغييرات على الشيفرة البرمجية العامة، بما في ذلك التغييرات الآلية.",
+    devChartMixed: "التغييرات الشهرية على الشيفرة البرمجية العامة.",
+    devChartMixedSameScale:
+      "التغييرات الشهرية على الشيفرة البرمجية العامة. تستخدم جميع المخططات الخطية المقياس نفسه.",
+    devChartsFootnote:
+      "يحسب المخطط التغييرات على الفرع الرئيسي لكل مشروع، بما في ذلك التغييرات الآلية، ولا يؤثر ذلك على التقييم.",
+    dataAndMethod: "البيانات والمنهجية",
+    secondSource: "مصدر ثانٍ",
+    sinceMonth: "منذ {{month}}",
+    changeInPeriodOne: "تغيير خلال {{period}}",
+    changeInPeriodOther: "تغييرات خلال {{period}}",
+  },
   gradePreview: {
     can: "ما يمكن أن يفعله {{app}}",
     releases: "كان لدى {{app}} {{summary}}",

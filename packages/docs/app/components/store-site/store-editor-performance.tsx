@@ -1,3 +1,4 @@
+import { useOptionalLocale, useT } from "@agent-native/core/client/i18n";
 import { IconChevronDown } from "@tabler/icons-react";
 
 import type { PerformanceText } from "./guides/types";
@@ -32,6 +33,7 @@ export function EditorPerformance({
   text,
   summary,
   score,
+  taskLabels,
 }: {
   trial: Trial;
   extras: Trial[];
@@ -40,7 +42,18 @@ export function EditorPerformance({
   summary: string;
   /** A review shows its app’s Performance grade. */
   score?: number | null | undefined;
+  taskLabels?: Record<string, string> | undefined;
 }) {
+  const t = useT();
+  const locale = useOptionalLocale()?.locale ?? "en-US";
+  const english = locale === "en-US";
+  const localizedList = english ? listed : new Intl.ListFormat(locale);
+  const formatRounds = (count: number) =>
+    english
+      ? `${count} ${count === 1 ? "round" : "rounds"}`
+      : count === 1
+        ? t("guideSections.roundOne", { count })
+        : t("guideSections.roundOther", { count });
   const names = trial.runs.map((r) => r.app);
   const notes = [
     ...new Set(names.flatMap((name) => trial.gradeNotes?.[name] ?? [])),
@@ -68,14 +81,18 @@ export function EditorPerformance({
   }
   const nameLinks = hasGradedExtras || methodLinks.size > 0;
   const linkText = (apps: Iterable<string>) =>
-    nameLinks ? listed.format(apps) + " " + text.evidence : text.evidence;
+    nameLinks
+      ? localizedList.format(apps) + " " + text.evidence
+      : text.evidence;
   const roundsOf = (t: Trial) => t.runs[0]?.tasks[0]?.ms.length ?? 0;
   return (
     <section
       id="performance"
       className="min-w-0 scroll-mt-32 border-t border-[var(--b-border-subtle)] pt-10 md:pt-12"
     >
-      <GradedHeading value={score}>{copy.title}</GradedHeading>
+      <GradedHeading value={score}>
+        {english ? copy.title : t("guideSections.performanceTitle")}
+      </GradedHeading>
       <div className="mt-4 mb-6 grid max-w-[68ch] gap-3 leading-relaxed text-[var(--b-text-secondary)]">
         {summary.split("\n\n").map((paragraph, index) => (
           <p key={index} className="m-0">
@@ -104,7 +121,9 @@ export function EditorPerformance({
             <EditorLabel name={name} compact="inline" />
           </li>
         ))}
-        <li className="ms-auto text-[var(--b-text-secondary)]">{copy.scale}</li>
+        <li className="ms-auto text-[var(--b-text-secondary)]">
+          {english ? copy.scale : t("guideSections.longerBarsFaster")}
+        </li>
       </ul>
       {!trial.apart &&
         notes.map((note) => (
@@ -119,7 +138,7 @@ export function EditorPerformance({
         <summary className="cursor-pointer list-none text-sm [&::-webkit-details-marker]:hidden">
           <span className="block pt-4 group-open:hidden" aria-hidden="true">
             <span className="mb-3 block text-xs text-[var(--b-text-secondary)]">
-              {copy.mini}
+              {english ? copy.mini : t("guideSections.speedByTask")}
             </span>
             <span
               className={
@@ -128,9 +147,11 @@ export function EditorPerformance({
               }
             >
               {graded.map((row) => {
-                const [task, ...context] = (
-                  text.shortLabels?.[row.task] ?? row.task
-                ).split("\n");
+                const rawLabel =
+                  (!english && taskLabels?.[row.task]) ||
+                  text.shortLabels?.[row.task] ||
+                  row.task;
+                const [task, ...context] = rawLabel.split("\n");
                 return (
                   <span
                     key={row.task}
@@ -166,8 +187,12 @@ export function EditorPerformance({
             </span>
           </span>
           <span className="flex items-center gap-2 py-4 font-medium">
-            <span className="group-open:hidden">{copy.details}</span>
-            <span className="hidden group-open:inline">{copy.collapse}</span>
+            <span className="group-open:hidden">
+              {english ? copy.details : t("guideSections.showAllTimings")}
+            </span>
+            <span className="hidden group-open:inline">
+              {english ? copy.collapse : t("guideSections.hideTimings")}
+            </span>
             <IconChevronDown
               size={16}
               className="group-open:rotate-180"
@@ -177,8 +202,7 @@ export function EditorPerformance({
         </summary>
         {hasGradedExtras && (
           <p className="pt-4 text-sm font-medium">
-            {listed.format(names)} · {roundsOf(trial)}{" "}
-            {roundsOf(trial) === 1 ? "round" : "rounds"}
+            {localizedList.format(names)} · {formatRounds(roundsOf(trial))}
           </p>
         )}
         <TimingChart
@@ -188,6 +212,7 @@ export function EditorPerformance({
             ...extras.filter((t) => !gradedExtras.includes(t)),
           ].flatMap(rowsFor)}
           showAll
+          taskLabels={taskLabels}
         />
         <div className="mt-5 max-w-[68ch] space-y-3 text-sm leading-relaxed text-[var(--b-text-secondary)]">
           <p>{text.scope}</p>
@@ -207,10 +232,15 @@ export function EditorPerformance({
             return (
               <div key={extra.source} className="space-y-3">
                 <p className="font-medium text-[var(--b-text-primary)]">
-                  {listed.format(extraNames)} · {roundsOf(extra)}{" "}
-                  {roundsOf(extra) === 1 ? "round" : "rounds"}
+                  {localizedList.format(extraNames)} ·{" "}
+                  {formatRounds(roundsOf(extra))}
                 </p>
-                <TimingChart names={extraNames} rows={rowsFor(extra)} showAll />
+                <TimingChart
+                  names={extraNames}
+                  rows={rowsFor(extra)}
+                  showAll
+                  taskLabels={taskLabels}
+                />
                 {extraDetailNotes.map((note) => (
                   <p key={note}>{note}</p>
                 ))}

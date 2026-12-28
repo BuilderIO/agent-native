@@ -4559,6 +4559,41 @@ const hiIN = {
     modIntroUnavailable:
       "Agent-Native डेस्कटॉप ऐप में, आप जुड़े हुए AI अकाउंट के साथ {{name}} में बदलावों के लिए AI से कह सकते हैं। नीचे दिए गए मॉड्स अभी इंस्टॉल करने के लिए उपलब्ध नहीं हैं।",
   },
+  guideSections: {
+    moreHighlightsOne: "{{count}} और यूज़र रिपोर्ट हाइलाइट",
+    moreHighlightsOther: "{{count}} और यूज़र रिपोर्ट हाइलाइट्स",
+    whatPeopleLike: "लोगों को क्या पसंद है",
+    whatPeopleDislike: "लोगों को क्या पसंद नहीं है",
+    faqs: "अक्सर पूछे जाने वाले सवाल",
+    sourcePrefix: "स्रोत: ",
+    sourcesPrefix: "स्रोत: ",
+    sourceLink: "स्रोत",
+    performanceTitle: "परफ़ॉर्मेंस",
+    longerBarsFaster: "लंबे बार ज़्यादा तेज़ हैं",
+    medianLongerBarsFaster: "मीडियन समय · लंबे बार ज़्यादा तेज़ हैं",
+    showAllTimings: "सभी समय दिखाएं",
+    hideTimings: "समय छिपाएं",
+    speedByTask: "टास्क के अनुसार स्पीड",
+    roundOne: "{{count}} राउंड",
+    roundOther: "{{count}} राउंड",
+    activeDevelopment: "सक्रिय विकास",
+    howWeGradeDevelopment: "हम विकास का मूल्यांकन कैसे करते हैं",
+    devChartAllSameScale:
+      "प्रत्येक प्रोजेक्ट के सार्वजनिक कोड में प्रति माह किए गए बदलाव, {{period}}, सभी एक ही स्केल पर।",
+    devChartOneLine: "इसके सार्वजनिक कोड में प्रति माह किए गए बदलाव, {{period}}।",
+    devChartSingleMonth:
+      "इसके सार्वजनिक कोड में किए गए बदलाव, जिसमें स्वचालित बदलाव भी शामिल हैं।",
+    devChartMixed: "सार्वजनिक कोड में मासिक बदलाव।",
+    devChartMixedSameScale:
+      "सार्वजनिक कोड में मासिक बदलाव। सभी लाइन चार्ट एक ही स्केल का उपयोग करते हैं।",
+    devChartsFootnote:
+      "यह चार्ट प्रत्येक प्रोजेक्ट की मुख्य ब्रांच में हुए बदलावों की गिनती करता है, जिसमें स्वचालित बदलाव भी शामिल हैं। यह ग्रेड को प्रभावित नहीं करता है।",
+    dataAndMethod: "डेटा और पद्धति",
+    secondSource: "दूसरा स्रोत",
+    sinceMonth: "{{month}} से",
+    changeInPeriodOne: "{{period}} में बदलाव",
+    changeInPeriodOther: "{{period}} में बदलाव",
+  },
   gradePreview: {
     can: "{{app}} क्या कर सकता है",
     releases: "{{app}} में {{summary}} हुए",

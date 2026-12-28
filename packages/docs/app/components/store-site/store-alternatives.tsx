@@ -1677,6 +1677,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           slug={original.slug}
           text={original.performance}
           summary={original.performance.summary}
+          taskLabels={page.taskLabels}
         />
       ) : (
         <>

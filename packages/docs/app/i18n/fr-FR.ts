@@ -4737,6 +4737,45 @@ const frFR = {
     modIntroUnavailable:
       "Dans l’application de bureau Agent-Native, vous pouvez demander à l’IA de modifier {{name}}, avec un compte IA connecté. Les mods ci-dessous ne sont pas encore disponibles à l’installation.",
   },
+  guideSections: {
+    moreHighlightsOne: "{{count}} autre point marquant des avis utilisateurs",
+    moreHighlightsOther:
+      "{{count}} autres points marquants des avis utilisateurs",
+    whatPeopleLike: "Ce que les utilisateurs apprécient",
+    whatPeopleDislike: "Ce que les utilisateurs apprécient moins",
+    faqs: "FAQ",
+    sourcePrefix: "Source : ",
+    sourcesPrefix: "Sources : ",
+    sourceLink: "source",
+    performanceTitle: "Performances",
+    longerBarsFaster:
+      "Plus les barres sont longues, plus l'exécution est rapide",
+    medianLongerBarsFaster:
+      "Temps médian · Plus les barres sont longues, plus l'exécution est rapide",
+    showAllTimings: "Afficher tous les temps",
+    hideTimings: "Masquer les temps",
+    speedByTask: "Vitesse par tâche",
+    roundOne: "{{count}} tour",
+    roundOther: "{{count}} tours",
+    activeDevelopment: "Développement actif",
+    howWeGradeDevelopment: "Comment nous évaluons le développement",
+    devChartAllSameScale:
+      "Modifications apportées au code public de chaque projet par mois, {{period}}, toutes à la même échelle.",
+    devChartOneLine:
+      "Modifications apportées à son code public par mois, {{period}}.",
+    devChartSingleMonth:
+      "Modifications apportées à son code public, y compris les modifications automatisées.",
+    devChartMixed: "Modifications mensuelles du code public.",
+    devChartMixedSameScale:
+      "Modifications mensuelles du code public. Tous les graphiques linéaires utilisent la même échelle.",
+    devChartsFootnote:
+      "Le graphique comptabilise les modifications sur la branche principale de chaque projet, y compris les modifications automatisées. Cela n'influe pas sur la note.",
+    dataAndMethod: "Données et méthodologie",
+    secondSource: "deuxième source",
+    sinceMonth: "Depuis {{month}}",
+    changeInPeriodOne: "modification sur {{period}}",
+    changeInPeriodOther: "modifications sur {{period}}",
+  },
   gradePreview: {
     can: "Ce que {{app}} sait faire",
     releases: "{{app}} a connu {{summary}}",

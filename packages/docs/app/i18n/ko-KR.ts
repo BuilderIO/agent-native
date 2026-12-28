@@ -4600,6 +4600,41 @@ const koKR = {
     modIntroUnavailable:
       "Agent-Native 데스크톱 앱에서는 앱에 연결된 AI 계정으로 AI에게 {{name}} 변경을 요청할 수 있습니다. 아래 모드는 아직 설치할 수 없습니다.",
   },
+  guideSections: {
+    moreHighlightsOne: "사용자 리포트 하이라이트 {{count}}개 더 보기",
+    moreHighlightsOther: "사용자 리포트 하이라이트 {{count}}개 더 보기",
+    whatPeopleLike: "사용자들이 만족하는 점",
+    whatPeopleDislike: "사용자들이 아쉬워하는 점",
+    faqs: "자주 묻는 질문",
+    sourcePrefix: "출처: ",
+    sourcesPrefix: "출처: ",
+    sourceLink: "출처",
+    performanceTitle: "성능",
+    longerBarsFaster: "막대가 길수록 더 빠릅니다",
+    medianLongerBarsFaster: "중앙값 소요 시간 · 막대가 길수록 더 빠릅니다",
+    showAllTimings: "전체 소요 시간 보기",
+    hideTimings: "소요 시간 숨기기",
+    speedByTask: "작업별 속도",
+    roundOne: "{{count}}회",
+    roundOther: "{{count}}회",
+    activeDevelopment: "개발 활성도",
+    howWeGradeDevelopment: "개발 활동 평가 방식",
+    devChartAllSameScale:
+      "{{period}} 동안 각 프로젝트의 공개 코드에 반영된 월별 변경 사항 (모두 동일한 기준 스케일 적용).",
+    devChartOneLine: "{{period}} 동안 공개 코드에 반영된 월별 변경 사항.",
+    devChartSingleMonth:
+      "공개 코드에 반영된 변경 사항 (자동 생성된 변경 사항 포함).",
+    devChartMixed: "공개 코드에 반영된 월별 변경 사항.",
+    devChartMixedSameScale:
+      "공개 코드에 반영된 월별 변경 사항입니다. 모든 선형 차트는 동일한 스케일을 사용합니다.",
+    devChartsFootnote:
+      "이 차트는 자동 생성된 변경 사항을 포함하여 각 프로젝트의 메인 브랜치에 반영된 변경 건수를 집계합니다. 등급 평가에는 영향을 미치지 않습니다.",
+    dataAndMethod: "데이터 및 산출 방식",
+    secondSource: "두 번째 출처",
+    sinceMonth: "{{month}} 이후",
+    changeInPeriodOne: "{{period}} 동안의 변경 사항",
+    changeInPeriodOther: "{{period}} 동안의 변경 사항",
+  },
   gradePreview: {
     can: "{{app}}가 할 수 있는 것",
     releases: "{{app}}에는 {{summary}}가 있었습니다",

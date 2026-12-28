@@ -4699,6 +4699,44 @@ const esES = {
     modIntroUnavailable:
       "En la aplicación de escritorio de Agent-Native, puedes pedir a la IA que haga cambios en {{name}} con una cuenta de IA conectada. Los mods siguientes aún no están disponibles para instalar.",
   },
+  guideSections: {
+    moreHighlightsOne:
+      "{{count}} aspecto destacado más de los informes de usuarios",
+    moreHighlightsOther:
+      "{{count}} aspectos destacados más de los informes de usuarios",
+    whatPeopleLike: "Lo que gusta",
+    whatPeopleDislike: "Lo que no gusta",
+    faqs: "Preguntas frecuentes",
+    sourcePrefix: "Fuente: ",
+    sourcesPrefix: "Fuentes: ",
+    sourceLink: "fuente",
+    performanceTitle: "Rendimiento",
+    longerBarsFaster: "Las barras más largas indican mayor rapidez",
+    medianLongerBarsFaster:
+      "Tiempo mediano · Las barras más largas indican mayor rapidez",
+    showAllTimings: "Mostrar todos los tiempos",
+    hideTimings: "Ocultar tiempos",
+    speedByTask: "Velocidad por tarea",
+    roundOne: "{{count}} ronda",
+    roundOther: "{{count}} rondas",
+    activeDevelopment: "Desarrollo activo",
+    howWeGradeDevelopment: "Cómo evaluamos el desarrollo",
+    devChartAllSameScale:
+      "Cambios mensuales en el código público de cada proyecto, {{period}}, todos en la misma escala.",
+    devChartOneLine: "Cambios mensuales en su código público, {{period}}.",
+    devChartSingleMonth:
+      "Cambios en su código público, incluidos los cambios automatizados.",
+    devChartMixed: "Cambios mensuales en el código público.",
+    devChartMixedSameScale:
+      "Cambios mensuales en el código público. Todos los gráficos de líneas usan la misma escala.",
+    devChartsFootnote:
+      "El gráfico contabiliza los cambios en la rama principal de cada proyecto, incluidos los cambios automatizados. No influye en la evaluación.",
+    dataAndMethod: "Datos y metodología",
+    secondSource: "segunda fuente",
+    sinceMonth: "Desde {{month}}",
+    changeInPeriodOne: "cambio en {{period}}",
+    changeInPeriodOther: "cambios en {{period}}",
+  },
   gradePreview: {
     can: "Qué puede hacer {{app}}",
     releases: "{{app}} tuvo {{summary}}",

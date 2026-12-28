@@ -4714,6 +4714,41 @@ const deDE = {
     modIntroUnavailable:
       "In der Agent-Native Desktop-App kannst du die KI um Änderungen an {{name}} bitten, mit einem verbundenen KI-Konto. Die Mods unten sind noch nicht zur Installation verfügbar.",
   },
+  guideSections: {
+    moreHighlightsOne: "{{count}} weiteres Highlight aus Nutzerberichten",
+    moreHighlightsOther: "{{count}} weitere Highlights aus Nutzerberichten",
+    whatPeopleLike: "Was Nutzern gefällt",
+    whatPeopleDislike: "Was Nutzern missfällt",
+    faqs: "Häufige Fragen",
+    sourcePrefix: "Quelle: ",
+    sourcesPrefix: "Quellen: ",
+    sourceLink: "Quelle",
+    performanceTitle: "Leistung",
+    longerBarsFaster: "Längere Balken sind schneller",
+    medianLongerBarsFaster: "Medianzeit · Längere Balken sind schneller",
+    showAllTimings: "Alle Zeiten anzeigen",
+    hideTimings: "Zeiten ausblenden",
+    speedByTask: "Geschwindigkeit nach Aufgabe",
+    roundOne: "{{count}} Runde",
+    roundOther: "{{count}} Runden",
+    activeDevelopment: "Aktive Entwicklung",
+    howWeGradeDevelopment: "Wie wir die Entwicklung bewerten",
+    devChartAllSameScale:
+      "Änderungen am öffentlichen Code jedes Projekts pro Monat, {{period}}, alle im selben Maßstab.",
+    devChartOneLine: "Änderungen am öffentlichen Code pro Monat, {{period}}.",
+    devChartSingleMonth:
+      "Änderungen am öffentlichen Code, einschließlich automatisierter Änderungen.",
+    devChartMixed: "Monatliche Änderungen am öffentlichen Code.",
+    devChartMixedSameScale:
+      "Monatliche Änderungen am öffentlichen Code. Alle Liniendiagramme verwenden denselben Maßstab.",
+    devChartsFootnote:
+      "Das Diagramm zählt Änderungen im Main-Branch jedes Projekts, einschließlich automatisierter Änderungen. Dies hat keinen Einfluss auf die Bewertung.",
+    dataAndMethod: "Daten und Methodik",
+    secondSource: "zweite Quelle",
+    sinceMonth: "Seit {{month}}",
+    changeInPeriodOne: "Änderung in {{period}}",
+    changeInPeriodOther: "Änderungen in {{period}}",
+  },
   gradePreview: {
     can: "Was {{app}} kann",
     releases: "{{app}} hatte {{summary}}",
