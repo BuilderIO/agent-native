@@ -164,6 +164,7 @@ const deDE = {
       "Die Mod „Copy chapters“ in Clips zeigt fünf Kapitel mit Titel und Startzeit.",
     clipsLoopAlt:
       "Die Mod „Loop selection“ in Clips wiederholt den markierten Teil des Transkripts.",
+    cliDownload: "Für {{platform}} herunterladen",
     cliTitle: "Drei Wege, eine App anzupassen",
     cliBody:
       "Wähle in der Desktop-App eine Mod und klicke auf „Laden“, führe einen Befehl im Terminal aus oder lass deinen Programmieragenten die Mod mit dem an-mod-Skill anwenden.",

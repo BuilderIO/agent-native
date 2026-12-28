@@ -1,5 +1,8 @@
 import { useT } from "@agent-native/core/client/i18n";
 import {
+  IconBrandAppleFilled,
+  IconBrandWindowsFilled,
+  IconDownload,
   IconChevronRight,
   IconDeviceDesktop,
   IconSparkles,
@@ -8,14 +11,16 @@ import {
 import { useState } from "react";
 import { Link } from "react-router";
 
+import { Button } from "../website-redesign/ds/button";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
 import { Command, CopySnippet } from "./store-command";
 import { useDemoSteps } from "./store-demo-kit";
-import { useAppName } from "./store-mod-rows";
-import { useModCopy } from "./store-mods-copy";
-import { mods, type Mod } from "./store-mods-data";
-import { modHref } from "./store-pages";
-import { useStorePath } from "./store-site-flag";
+import type { Mod } from "./store-mods-data";
+import {
+  useDesktopDownloadPath,
+  useMobileDevice,
+  useStorePath,
+} from "./store-site-flag";
 
 import "./mod-cli-section.css";
 
@@ -27,11 +32,37 @@ const examples = [
 
 const durations = examples.map(() => 9000);
 
+function DesktopDownload() {
+  const t = useT();
+  const href = useDesktopDownloadPath();
+  const mobile = useMobileDevice();
+  // The server and first client render share the generic button.
+  const ua = mobile === false ? navigator.userAgent : "";
+  const platform = /Macintosh/i.test(ua)
+    ? "Mac"
+    : /Windows NT/i.test(ua)
+      ? "Windows"
+      : /Linux/i.test(ua)
+        ? "Linux"
+        : null;
+  const Icon =
+    platform === "Mac"
+      ? IconBrandAppleFilled
+      : platform === "Windows"
+        ? IconBrandWindowsFilled
+        : IconDownload;
+  return (
+    <Button variant="cta" icon={null} href={href} className="font-medium!">
+      <Icon size={17} aria-hidden />
+      {platform ? t("store.cliDownload", { platform }) : t("header.download")}
+    </Button>
+  );
+}
+
 export function ModCliSection() {
   const t = useT();
   const path = useStorePath();
-  const copy = useModCopy();
-  const appName = useAppName();
+
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
   const [copies, setCopies] = useState(0);
@@ -42,7 +73,6 @@ export function ModCliSection() {
   });
   const slides = examples.map(({ repo, id }) => ({
     repo,
-    mod: mods.find((mod) => mod.id === id)!,
     install: `npx an-mod@latest ${repo === "t3" ? "t3-code" : repo} ${id}`,
     skill: `/an-mod ${repo === "t3" ? "t3-code" : repo} ${id}`,
   }));
@@ -86,63 +116,55 @@ export function ModCliSection() {
             />
           </Link>
         </div>
-        <div className="mod-cli-layers mod-cli-deck">
-          {slides.map(({ repo, mod, install, skill }, index) => (
-            <div
-              key={repo}
-              aria-hidden={index !== step}
-              inert={index !== step}
-              className="mod-cli-slide grid grid-rows-subgrid min-w-0 overflow-hidden rounded-2xl border border-solid border-[var(--b-border-default)] bg-[var(--b-bg-inset)]"
-            >
-              <div className="mod-cli-example flex flex-col gap-3 border-b border-solid border-[var(--b-border-default)] bg-[var(--b-bg-page)] px-4 pt-4 pb-6 sm:px-7">
-                <h3 className={label}>
-                  <IconDeviceDesktop size={18} aria-hidden />
-                  Agent-Native Desktop
-                </h3>
-                <Link
-                  to={modHref(path, mod)}
-                  className="inline-flex items-center gap-2 font-medium text-[var(--b-text-primary)] hover:underline"
-                >
-                  {appName(mod.app)} · {copy.name(mod.id)}
-                  <IconChevronRight
-                    size={18}
-                    aria-hidden
-                    className="rtl:rotate-180"
-                  />
-                </Link>
-              </div>
-              <div className="mod-cli-example flex flex-col gap-3 px-4 pt-4 pb-6 sm:px-7">
-                <div className="flex items-center justify-between">
-                  <h3 className={label}>
-                    <IconTerminal2 size={18} aria-hidden />
-                    {t("store.cliTerminal")}
-                  </h3>
-                  <CopySnippet
-                    label={t("common.copyCode")}
-                    value={install}
-                    className="mod-cli-copy"
-                    onCopy={pause}
-                  />
+        <div className="mod-cli-deck rounded-2xl border border-solid border-[var(--b-border-default)] bg-[var(--b-bg-page)]">
+          <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-5 sm:px-7">
+            <h3 className={label}>
+              <IconDeviceDesktop size={18} aria-hidden />
+              Agent-Native Desktop
+            </h3>
+            <DesktopDownload />
+          </div>
+          <div className="mod-cli-layers">
+            {slides.map(({ repo, install, skill }, index) => (
+              <div
+                key={repo}
+                aria-hidden={index !== step}
+                inert={index !== step}
+                className="mod-cli-slide grid grid-rows-subgrid min-w-0 overflow-hidden rounded-b-2xl border-t border-solid border-[var(--b-border-default)] bg-[var(--b-bg-inset)]"
+              >
+                <div className="mod-cli-example flex flex-col gap-3 px-4 pt-4 pb-6 sm:px-7">
+                  <div className="flex items-center justify-between">
+                    <h3 className={label}>
+                      <IconTerminal2 size={18} aria-hidden />
+                      {t("store.cliTerminal")}
+                    </h3>
+                    <CopySnippet
+                      label={t("common.copyCode")}
+                      value={install}
+                      className="mod-cli-copy"
+                      onCopy={pause}
+                    />
+                  </div>
+                  <Command prompt>{install}</Command>
                 </div>
-                <Command prompt>{install}</Command>
-              </div>
-              <div className="mod-cli-example flex flex-col gap-3 border-t border-solid border-[var(--b-border-default)] bg-[var(--b-bg-page)] px-4 pt-4 pb-6 sm:px-7">
-                <div className="flex items-center justify-between">
-                  <h3 className={label}>
-                    <IconSparkles size={18} aria-hidden />
-                    {t("store.cliSkills")}
-                  </h3>
-                  <CopySnippet
-                    label={t("siteContent.copyPrompt")}
-                    value={skill}
-                    className="mod-cli-copy"
-                    onCopy={pause}
-                  />
+                <div className="mod-cli-example flex flex-col gap-3 border-t border-solid border-[var(--b-border-default)] bg-[var(--b-bg-page)] px-4 pt-4 pb-6 sm:px-7">
+                  <div className="flex items-center justify-between">
+                    <h3 className={label}>
+                      <IconSparkles size={18} aria-hidden />
+                      {t("store.cliSkills")}
+                    </h3>
+                    <CopySnippet
+                      label={t("siteContent.copyPrompt")}
+                      value={skill}
+                      className="mod-cli-copy"
+                      onCopy={pause}
+                    />
+                  </div>
+                  <Command>{skill}</Command>
                 </div>
-                <Command>{skill}</Command>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </GridInner>
     </PageSection>

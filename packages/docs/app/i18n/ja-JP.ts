@@ -156,6 +156,7 @@ const jaJP = {
       "Clips の「Copy chapters」Mod に表示された 5 つのチャプターのタイトルと開始時刻。",
     clipsLoopAlt:
       "Clips の「Loop selection」Mod で文字起こしの選択部分を繰り返し再生している様子。",
+    cliDownload: "{{platform}} 版をダウンロード",
     cliTitle: "アプリを改造する 3 つの方法",
     cliBody:
       "デスクトップアプリで Mod を選んで「入手」をクリックするか、ターミナルでコマンドを実行するか、コーディングエージェントに an-mod スキルでの適用を依頼します。",

@@ -58,13 +58,15 @@ it("copies executable lines without shell prompts and separately copies the skil
   expect(
     screen.getByRole("heading", { name: "Three ways to mod an app" }),
   ).toBeDefined();
-  // oracle-change: each example offers the same mod via Desktop, CLI and skill.
-  expect(screen.getAllByRole("link")[1]?.getAttribute("href")).toContain(
-    "simple-sidebar",
-  );
-  expect(screen.getAllByRole("link")[0]?.getAttribute("href")).toBe(
-    "/docs/skills/",
-  );
+  // oracle-change: Desktop now offers the installer independently of the rotating commands.
+  expect(
+    screen.getByRole("link", { name: /^Download/ }).getAttribute("href"),
+  ).toBe("/download/");
+  expect(
+    screen
+      .getByRole("link", { name: "Read the skill and CLI guide" })
+      .getAttribute("href"),
+  ).toBe("/docs/skills/");
   expect(screen.getByRole("region").textContent).toContain(
     "npx an-mod@latest t3-code simple-sidebar",
   );
@@ -81,6 +83,23 @@ it("copies executable lines without shell prompts and separately copies the skil
   );
   expect(clipboard).toHaveBeenLastCalledWith("/an-mod t3-code simple-sidebar");
 });
+
+it.each([
+  ["Macintosh; Intel Mac OS X", 0, "Download for Mac"],
+  ["Macintosh; Intel Mac OS X", 5, "Download"],
+  ["Windows NT 10.0", 0, "Download for Windows"],
+  ["Linux x86_64", 0, "Download for Linux"],
+  ["Android Linux", 0, "Download"],
+] as const)(
+  "labels Desktop on %s with %i touch points",
+  (userAgent, maxTouchPoints, name) => {
+    vi.stubGlobal("navigator", { userAgent, maxTouchPoints });
+    showSection();
+    expect(screen.getByRole("link", { name }).getAttribute("href")).toBe(
+      "/download/",
+    );
+  },
+);
 
 async function tick(ms = 9000) {
   await act(async () => {

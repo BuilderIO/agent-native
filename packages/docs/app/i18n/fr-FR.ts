@@ -167,6 +167,7 @@ const frFR = {
       "Le mod « Copy chapters » de Clips affiche les titres de cinq chapitres et leur heure de début.",
     clipsLoopAlt:
       "Le mod « Loop selection » de Clips répète le passage surligné dans la transcription.",
+    cliDownload: "Télécharger pour {{platform}}",
     cliTitle: "Trois façons de modifier une app",
     cliBody:
       "Choisissez un mod dans l’app de bureau et cliquez sur Obtenir, lancez une commande dans le terminal ou demandez à votre agent de programmation d’utiliser la compétence an-mod.",

@@ -1,6 +1,7 @@
 /* Each layer contributes its natural height, including translated text and wrapped commands. */
 .mod-cli-layers {
   display: grid;
+  grid-template-rows: auto auto;
   min-width: 0;
   perspective: 1000px;
 }
@@ -21,7 +22,6 @@
 
 .mod-cli-deck {
   position: relative;
-  grid-template-rows: repeat(3, auto);
   isolation: isolate;
 }
 

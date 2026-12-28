@@ -154,6 +154,7 @@ const koKR = {
       "Clips의 Copy chapters 모드에 표시된 챕터 5개의 제목과 시작 시간.",
     clipsLoopAlt:
       "Clips의 Loop selection 모드가 대본에서 강조 표시된 구간을 반복 재생하는 모습.",
+    cliDownload: "{{platform}}용 다운로드",
     cliTitle: "앱을 수정하는 세 가지 방법",
     cliBody:
       "데스크톱 앱에서 모드를 선택하고 받기를 클릭하거나, 터미널에서 명령을 실행하거나, 코딩 에이전트에게 an-mod 스킬로 모드를 적용해 달라고 요청하세요.",

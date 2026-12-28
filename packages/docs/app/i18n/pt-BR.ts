@@ -164,6 +164,7 @@ const ptBR = {
       "O mod Copy chapters do Clips mostra os títulos e os tempos de início de cinco capítulos.",
     clipsLoopAlt:
       "O mod Loop selection do Clips repete o trecho destacado na transcrição.",
+    cliDownload: "Baixar para {{platform}}",
     cliTitle: "Três maneiras de modificar um app",
     cliBody:
       "Escolha um mod no app para desktop e clique em Obter, execute um comando no terminal ou peça ao agente de programação para aplicá-lo com a habilidade an-mod.",
