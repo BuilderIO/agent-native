@@ -369,8 +369,8 @@
       "t": "La version Agent-Native d'Immich sauvegarde-t-elle mon téléphone ?"
     },
     "alt:google-photos:app:immich.rev.qa[2].a": {
-      "h": "ad354baaadb3",
-      "t": "**Non, il fonctionne sur un seul ordinateur et n’est pas conçu pour se connecter à des téléphones.** Nous n’avons pas essayé la sauvegarde depuis un téléphone ni les albums partagés dans la version Agent-Native."
+      "h": "2c1552faee9d",
+      "t": "**Non. Votre téléphone ne peut pas joindre la version installée par Get.** Utilisez le serveur Immich complet pour la sauvegarde depuis un téléphone. Sur un téléphone Android 14 émulé, les nouvelles photos ont été sauvegardées même avec l’application fermée."
     },
     "alt:google-photos:app:immich.rev.qa[2].sources[0]": {
       "h": "5d96070bf410",
@@ -401,8 +401,8 @@
       "t": "**Conservez la copie Google jusqu’à ce que les dates, légendes et albums soient vérifiés** dans la nouvelle photothèque."
     },
     "alt:google-photos:compat.table.caption": {
-      "h": "eb307b0c1bed",
-      "t": "Les résultats suivent les consignes d'import de chaque créateur. Nous n'avons lancé aucun import Takeout complet dans l'une ou l'autre application pour ce guide."
+      "h": "5f8fe1113073",
+      "t": "Nous avons utilisé une bibliothèque Takeout simulée, pas un export provenant d’un compte Google."
     },
     "alt:google-photos:compat.table.col[0]": {
       "h": "0595bf97573a",
@@ -425,8 +425,8 @@
       "t": "Les albums vivent dans sa base de données"
     },
     "alt:google-photos:compat.table.row[0].c[2]": {
-      "h": "afa6fc8f0819",
-      "t": "immich-go est un outil communautaire distinct qui lit les fichiers de détails associés à vos photos. **Sauvegardez la base de données avec les photos**."
+      "h": "7c877d529638",
+      "t": "Utilisez immich-go et **sauvegardez la base de données avec les photos**. Si une photo et sa version retouchée sont empilées, vérifiez les deux copies. Notre téléchargement d’album comprenait les deux, mais le téléchargement complet depuis le navigateur ne comprenait que l’original."
     },
     "alt:google-photos:compat.table.row[1].c[0]": {
       "h": "e73e62123f59",
@@ -437,8 +437,8 @@
       "t": "Le bureau exporte les albums en dossiers"
     },
     "alt:google-photos:compat.table.row[1].c[2]": {
-      "h": "8c3dc772626b",
-      "t": "Chaque photo doit rester à côté du fichier de détails créé par Google. **L’application web ne peut pas exporter les albums.**"
+      "h": "67ed71251d80",
+      "t": "Dans l’application de bureau d’Ente, choisissez **Separate albums**. Les quatre albums d’exemple ont tous été importés depuis un fichier ZIP ou un dossier. Gardez chaque photo à côté de son fichier de détails. Le site web ne peut pas exporter les albums."
     },
     "alt:google-photos:cred[0].text": {
       "h": "351cb7e54b99",
@@ -489,12 +489,12 @@
       "t": "**Gardez Google Photos pour les sauvegardes familiales automatiques** si le coût du stockage vous convient et que vous souhaitez confier la maintenance à quelqu’un d’autre.\n\n**Choisissez Ente Photos pour des sauvegardes chiffrées sans gérer de serveur.** Son offre hébergée comprend 10 GB gratuits, et vous pourrez passer à votre propre serveur plus tard.\n\n**Choisissez Immich pour stocker une grande bibliothèque sur vos propres disques.** Prévoyez dès le départ une deuxième copie dans un autre endroit.\n\nLes deux applications complètes proposent des frises chronologiques, des albums et des groupes de visages familiers. Utilisez votre choix en parallèle de Google Photos pendant quelques mois avant de vous décider."
     },
     "cmp:google-photos:method": {
-      "h": "70693a298c80",
-      "t": "Nous avons comparé Immich et Ente Photos à Google Photos à partir des guides des éditeurs, du code public et des détails des offres. Ente Photos n’est pas proposé dans Agent-Native. Nous avons donc pris en compte ses versions complètes, hébergées et auto-hébergées, lorsqu’elles permettent d’effectuer la tâche. La version d’Immich que vous installez ici n’accepte que les connexions provenant du même ordinateur. La sauvegarde mobile et les albums partagés n’ont obtenu aucun point. Nous avons vérifié les paramètres du serveur sans transférer de photos depuis un téléphone ni inviter qui que ce soit. Immich est noté sur la version que vous installez ici.\n\nLes images de Google Photos sont celles de Google, tirées de sa page Google Photos. Nous avons recadré l’image principale. Nous avons pris les deux images d’Ente Photos le 24 décembre 2026 dans son application web, connectée à une copie du serveur d’Ente que nous avons exécutée nous-mêmes. Les photos qu’elles contiennent sont sous licences libres.\n\nPour les fonctionnalités, une réponse entièrement positive vaut un point, une réponse partielle un demi-point et une réponse négative zéro. Google Photos obtient 13.5 points sur 16. Immich obtient 9.5 points sur 16. Ente Photos obtient 12.5 points sur 16.\n\nLes sources d’avis des utilisateurs pour chaque application sont indiquées dans les avis correspondants. Il faut au moins 3 avis pour qu’un produit obtienne une note. Nous ne transformons pas les listes publiques de bugs en notes, car les utilisateurs s’en servent pour signaler des problèmes.\n\nUn modèle Gemini nous a aidés à trier les avis des utilisateurs sur cette page. Son éditeur, Google, crée aussi Google Photos.\n\nGoogle Photos est une marque déposée de Google LLC. Ce guide n’est ni approuvé par Google ni affilié à Google de quelque manière que ce soit.\n\nPour la liste des fonctionnalités de cette page, nous avons confirmé que Google Photos en propose 13 sur 16 dans leur intégralité, qu’Immich en propose cinq dans leur intégralité et quatre partiellement, et qu’Ente Photos en propose neuf dans leur intégralité et sept partiellement."
+      "h": "d1a51cee6432",
+      "t": "Nous avons comparé Immich et Ente Photos à Google Photos à partir des guides des éditeurs, du code public et des détails des offres. Ente Photos n’est pas proposé dans Agent-Native, nous avons donc pris en compte ses versions complètes, hébergées et auto-hébergées, lorsqu’elles permettent d’effectuer la tâche. Immich est noté sur la version que vous installez ici, qui n’accepte que les connexions provenant du même ordinateur. La sauvegarde mobile et les albums partagés n’ont obtenu aucun point. Nous avons vérifié les paramètres du serveur local sans inviter qui que ce soit. Sur un téléphone Android 14 émulé, l’application Immich a sauvegardé les nouvelles photos vers un serveur Immich standard même avec l’application fermée. Nous n’avons pas essayé de téléphone physique, d’iPhone, de sauvegarde écran éteint ni de sauvegarde après redémarrage du téléphone.\n\nNous avons importé un dossier Google Takeout simulé avec immich-go dans Immich 4.0.1. Le téléchargement complet depuis le navigateur a renvoyé 20 des 21 originaux distincts octet par octet. La copie retouchée était empilée avec son original. Seul l’original a été inclus dans ce téléchargement, mais le téléchargement de l’album contenait les deux. Nous n’avons pas essayé de séparer la pile. Les photos sources ne contenaient ni dates ni lieux intégrés. Ente Photos desktop 2.0.1 sur un serveur local a restauré les quatre albums depuis un fichier ZIP ou un dossier avec Separate albums sélectionné. Son export a conservé l’ensemble des 22 fichiers octet par octet, y compris un doublon, avec les dossiers d’albums et les fichiers annexes JSON.\n\nLes images de Google Photos sont celles de Google, tirées de sa page Google Photos. Nous avons recadré l’image principale. Nous avons pris les deux images d’Ente Photos le 24 décembre 2026 dans son application web, connectée à une copie du serveur d’Ente que nous avons exécutée nous-mêmes. Les photos qu’elles contiennent sont sous licences libres.\n\nPour les fonctionnalités, une réponse entièrement positive vaut un point, une réponse partielle un demi-point et une réponse négative zéro. Google Photos obtient 13.5 points sur 16. Immich obtient 9.5 points sur 16. Ente Photos obtient 12.5 points sur 16.\n\nLes sources d’avis des utilisateurs pour chaque application sont indiquées dans les avis correspondants. Il faut au moins 3 avis pour qu’un produit obtienne une note. Nous ne transformons pas les listes publiques de bugs en notes, car les utilisateurs s’en servent pour signaler des problèmes.\n\nUn modèle Gemini nous a aidés à trier les avis des utilisateurs sur cette page. Son éditeur, Google, crée aussi Google Photos.\n\nGoogle Photos est une marque déposée de Google LLC. Ce guide n’est ni approuvé par Google ni affilié à Google de quelque manière que ce soit.\n\nPour la liste des fonctionnalités de cette page, nous avons confirmé que Google Photos en propose 13 sur 16 dans leur intégralité, qu’Immich en propose cinq dans leur intégralité et quatre partiellement, et qu’Ente Photos en propose neuf dans leur intégralité et sept partiellement."
     },
     "cmp:google-photos:row:automatic-phone-backup.note": {
-      "h": "b527b9429e96",
-      "t": "Google Photos et la version complète d’Immich peuvent sauvegarder automatiquement les photos sur iPhone et Android une fois la sauvegarde activée. Dans Immich, vous choisissez les albums à inclure. Votre téléphone ne peut pas se connecter à la copie d’Immich installée par Get. Ente Photos sauvegarde en arrière-plan les albums sélectionnés sur le téléphone, en qualité d’origine. Toutefois, Ente indique que la synchronisation en arrière-plan n’est pas actuellement fiable sur iOS et certains téléphones Android, et qu’il peut être nécessaire de laisser l’application ouverte pour une première sauvegarde volumineuse sur iPhone."
+      "h": "f5ec5cbe459f",
+      "t": "Activez la sauvegarde dans Google Photos ou choisissez des albums dans l’application mobile d’Immich. Sur un téléphone Android 14 émulé, les nouvelles photos ont atteint un serveur Immich standard même avec l’application fermée. Votre téléphone ne peut pas joindre la version installée par Get. Ente Photos sauvegarde en arrière-plan les albums sélectionnés sur le téléphone, en qualité d’origine, mais Ente indique que la synchronisation en arrière-plan n’est pas actuellement fiable sur iOS et certains téléphones Android, et qu’il peut être nécessaire de laisser l’application ouverte pour une première sauvegarde volumineuse sur iPhone."
     },
     "cmp:google-photos:row:timeline.note": {
       "h": "20fe233009e4",

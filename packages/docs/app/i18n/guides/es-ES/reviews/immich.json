@@ -97,8 +97,8 @@
       "t": "Un faro en un cabo boscoso abierto en el visor de fotos de Immich"
     },
     "rev:immich:method[0][0]": {
-      "h": "3331a04c6315",
-      "t": "Hemos usado las guías para la versión completa de Immich 4.0.1. No hemos probado a trasladar una biblioteca de Google Photos con immich-go, la herramienta independiente de línea de comandos que recomienda Immich."
+      "h": "150be99952dc",
+      "t": "En un teléfono Android 14 emulado, la aplicación de Immich hizo copias de seguridad de las fotos nuevas en un servidor estándar de Immich incluso con la aplicación cerrada. No probamos con un teléfono físico, un iPhone, una copia de seguridad con la pantalla apagada ni una copia de seguridad tras reiniciar el teléfono.\n\nImportamos una carpeta simulada de Google Takeout con immich-go en Immich 4.0.1. La descarga completa desde el navegador devolvió 20 de 21 originales distintos byte a byte. La copia editada quedó apilada con su original. En esa descarga solo volvió la original, pero la descarga del álbum incluyó ambas. No probamos a separar la pila. Las fotos de origen no tenían fechas ni ubicaciones incrustadas."
     },
     "rev:immich:method[1][0]": {
       "h": "2563d97d3ad6",
@@ -117,8 +117,8 @@
       "t": "¿Puedes trasladar tu biblioteca de Google Fotos a Immich?"
     },
     "rev:immich:compat.body": {
-      "h": "8d5ab79008c4",
-      "t": "**Una exportación de Google Takeout puede ocupar varias descargas.** Un usuario de Google Photos informó de que Takeout dejó fuera algunas fotos."
+      "h": "681475762ae3",
+      "t": "**Revisa las fotos editadas en pilas.** En nuestra muestra, immich-go agrupó una edición con su original. Al descargar toda la biblioteca desde el navegador solo obtuvimos la original de esa pareja. Al descargar el álbum obtuvimos ambas."
     },
     "rev:immich:compat.evidence": {
       "h": "b8373b0a951a",
@@ -129,8 +129,8 @@
       "t": "Qué se transfiere"
     },
     "rev:immich:compat.table.takeaway": {
-      "h": "4fa580356668",
-      "t": "**No hemos probado una migración desde Google Photos.** No sabemos si todas las imágenes, álbumes y pies de foto se transfieren a Immich."
+      "h": "f5e0db21201f",
+      "t": "**Conserva tu biblioteca de Google hasta que hayas comprobado las fotos, los álbumes y los pies de foto.** Nuestro ejemplo usó una carpeta simulada de Takeout."
     },
     "rev:immich:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -153,8 +153,8 @@
       "t": "immich-go indica ambos"
     },
     "rev:immich:compat.table.row[1].c[1]": {
-      "h": "1afff0df43ab",
-      "t": "No lo hemos probado; la guía de immich-go indica ambos. Los álbumes y nombres que crees en Immich están en su base de datos, así que **haz copia de seguridad de ella junto con las fotos**."
+      "h": "552733797ac0",
+      "t": "El importador indica compatibilidad con ambos. No comprobamos los nombres de personas. Los álbumes y nombres que crees en Immich están en su base de datos, así que **haz copia de seguridad de ella junto con las fotos**."
     },
     "rev:immich:story:find-a-photo.heading": {
       "h": "0fd71ae2f0e7",
@@ -181,8 +181,8 @@
       "t": "**La copia de seguridad automática del teléfono necesita el servidor completo de Immich.** Tu teléfono no puede conectarse a la copia que obtienes aquí."
     },
     "rev:immich:story:phone-backup.b[1].t[0]": {
-      "h": "c177a1a86002",
-      "t": "La aplicación para teléfono hace copia de seguridad de los álbumes elegidos cuando la abres y periódicamente en segundo plano, por Wi-Fi de forma predeterminada. Un iPhone decide cuándo pueden ejecutarse las aplicaciones en segundo plano, y algunos teléfonos Android las suspenden para ahorrar energía."
+      "h": "6d8a4184e275",
+      "t": "Elige los álbumes de los que hacer copia de seguridad. En un teléfono Android 14 emulado, las fotos nuevas llegaron a un servidor estándar de Immich incluso con la aplicación cerrada. Los teléfonos reales pueden limitar las subidas en segundo plano para ahorrar energía."
     },
     "rev:immich:story:share-an-album.heading": {
       "h": "f743e750ab48",
@@ -269,8 +269,8 @@
       "t": "¿La versión de Immich de Agent-Native es la versión completa?"
     },
     "rev:immich:qa[5][1]": {
-      "h": "f7cd23cd3256",
-      "t": "**No, necesita Docker en un ordenador Linux con procesador Intel o AMD y no acepta conexiones de otros dispositivos.** La búsqueda por descripción, los grupos de caras y el mapa están desactivados, y no hemos probado las copias de seguridad del teléfono ni los álbumes compartidos en esta edición."
+      "h": "09b2d3a4cb53",
+      "t": "**No, necesita Docker en un ordenador Linux con procesador Intel o AMD y no acepta conexiones de otros dispositivos.** No puede hacer copias de seguridad de tu teléfono. La búsqueda por descripción, los grupos de caras y el mapa están desactivados. No hemos probado los álbumes compartidos en esta edición."
     },
     "rev:immich:qa[5][2]": {
       "h": "5f82c8293a8e",
@@ -393,8 +393,8 @@
       "t": "No probado"
     },
     "rev:immich:note:automatic-phone-backup": {
-      "h": "6b1dcade3a9b",
-      "t": "Ambas aplicaciones pueden hacer copias de seguridad automáticas de las fotos en iPhone y Android, e Immich permite elegir álbumes. Necesitas la versión completa de Immich porque tu teléfono no puede conectarse a la copia disponible aquí."
+      "h": "552372244bef",
+      "t": "Para la copia de seguridad automática, usa Google Photos o conecta la aplicación para teléfono de Immich a un servidor estándar de Immich. Tu teléfono no puede conectarse a la versión que instala Get."
     },
     "rev:immich:note:timeline": {
       "h": "41dbc0415520",

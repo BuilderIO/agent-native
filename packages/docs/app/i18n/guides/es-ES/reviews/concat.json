@@ -153,8 +153,8 @@
       "t": "Seis fragmentos de vídeo no tenían pista de audio y otros seis tenían pistas en silencio. El equipo con Linux no tenía salida de audio."
     },
     "rev:concat:method[5][0]": {
-      "h": "4d1bb7d8a25a",
-      "t": "En un proyecto independiente de CapCut con audio en los clips de origen, Concat exportó un MP4 de 20,28 segundos que coincidió con su vista previa en cuatro puntos. Faltaba el clip a doble velocidad. Cuando los vídeos de origen no tenían pista de audio, la misma edición no se pudo exportar.\n\nEn Mac, Concat 0.2.14 mantuvo las tres tomas de voz a menos de 0,1 ms de sus posiciones previstas con los efectos desactivados. En una exportación independiente de un solo clip con Reduce noise activado, el audio se retrasó 25 ms en todo momento. No aislamos la causa ni escuchamos la mezcla."
+      "h": "054b2974ad4c",
+      "t": "En un proyecto que hicimos en CapCut 10.0.0 fuera de los diez proyectos puntuados, Concat 0.2.14 perdió un sticker y una máscara rectangular. Los fotogramas clave de escala y posición quedaron fijos en sus valores finales. Eliminar el clip central dejó un hueco. Tras guardar, cerrar y volver a abrir, seguíamos pudiendo editar los clips y cambiar su tamaño y posición. No apareció ningún aviso en los primeros ocho segundos. No comprobamos otras formas de máscara.\n\nCon pistas de audio en los clips de origen, Concat exportó un MP4 de 20,28 segundos que coincidió con su vista previa en cuatro puntos. Faltaba el clip a doble velocidad. Sin pistas de audio en los vídeos de origen, la exportación falló.\n\nEn Mac, Concat 0.2.14 mantuvo las tres tomas de voz a menos de 0,1 ms de sus posiciones previstas con los efectos desactivados. En una exportación independiente de un solo clip con Reduce noise activado, el audio se retrasó 25 ms en todo momento. No aislamos la causa ni escuchamos la mezcla."
     },
     "rev:concat:method[6][0]": {
       "h": "c5e8cd65bd4c",
@@ -237,8 +237,8 @@
       "t": "¿Puedo seguir trabajando en un proyecto de CapCut en Concat?"
     },
     "rev:concat:compat.body": {
-      "h": "458a7ba658a7",
-      "t": "**Revisa la línea de tiempo importada.** En un proyecto independiente, Concat conservó los dos clips a velocidad normal, las palabras del título y los tiempos de la música. Omitió el clip a doble velocidad, el filtro, el desenfoque, ambas transiciones, los fundidos de música y el estilo del título. No encontramos forma de enviar una línea de tiempo editable de vuelta a CapCut.\n\n**Selecciona la carpeta individual del proyecto.** Elegir su carpeta padre da un error."
+      "h": "c6ad3fd32a75",
+      "t": "En Concat, elige **File → Open project** y selecciona la propia carpeta del proyecto. Elegir su carpeta padre da un error.\n\n**Compara la línea de tiempo con CapCut antes de eliminar nada.** Fuera de los diez proyectos puntuados, una edición perdió un clip a doble velocidad, efectos, transiciones, fundidos de música y el estilo del título. En otra, desaparecieron el sticker y la máscara rectangular. El tamaño y la posición se quedaron en sus valores finales en lugar de cambiar durante la reproducción. Si eliminas un clip, comprueba si queda un hueco antes de exportar."
     },
     "rev:concat:compat.evidence": {
       "h": "c2e260c1f9ba",

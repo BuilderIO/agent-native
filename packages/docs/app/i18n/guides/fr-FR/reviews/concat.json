@@ -153,8 +153,8 @@
       "t": "Six extraits vidéo n’avaient pas de piste audio et six avaient des pistes silencieuses. La machine Linux n’avait aucune sortie audio."
     },
     "rev:concat:method[5][0]": {
-      "h": "4d1bb7d8a25a",
-      "t": "Dans un projet CapCut séparé avec de l’audio dans les clips sources, Concat a exporté un MP4 de 20.28 secondes qui correspondait à son aperçu en quatre points. Le clip à double vitesse manquait. Lorsque les vidéos sources n’avaient pas de piste audio, ce même montage n’a pas pu être exporté.\n\nSur Mac, Concat 0.2.14 a maintenu les trois prises de parole à moins de 0.1 ms de leurs positions prévues avec les effets désactivés. Dans un export séparé d’un seul clip avec Reduce noise activé, l’audio avait 25 ms de retard tout du long. Nous n’avons pas isolé la cause ni écouté le mixage."
+      "h": "054b2974ad4c",
+      "t": "Dans un projet créé dans CapCut 10.0.0 en dehors des dix projets notés, Concat 0.2.14 a perdu un autocollant et un masque rectangulaire. Les images clés d’échelle et de position sont restées figées à leurs valeurs finales. La suppression du clip du milieu a laissé un vide. Après avoir enregistré, quitté et rouvert le projet, nous pouvions toujours modifier les clips et changer leur taille et leur position. Aucun avertissement n’est apparu durant les huit premières secondes. Nous n’avons pas vérifié d’autres formes de masque.\n\nAvec des pistes audio dans les clips sources, Concat a exporté un MP4 de 20.28 secondes qui correspondait à son aperçu en quatre points. Le clip à double vitesse manquait. Sans piste audio dans les vidéos sources, l’export a échoué.\n\nSur Mac, Concat 0.2.14 a maintenu les trois prises de parole à moins de 0.1 ms de leurs positions prévues avec les effets désactivés. Dans un export séparé d’un seul clip avec Reduce noise activé, l’audio avait 25 ms de retard tout du long. Nous n’avons pas isolé la cause ni écouté le mixage."
     },
     "rev:concat:method[6][0]": {
       "h": "c5e8cd65bd4c",
@@ -237,8 +237,8 @@
       "t": "Puis-je continuer à travailler sur un projet CapCut dans Concat ?"
     },
     "rev:concat:compat.body": {
-      "h": "458a7ba658a7",
-      "t": "**Vérifiez la timeline importée.** Dans un projet séparé, Concat a conservé les deux clips à vitesse normale, les mots du titre et le minutage de la musique. Il a supprimé le clip à double vitesse, le filtre, le flou, les deux transitions, les fondus musicaux et le style du titre. Nous n’avons trouvé aucun moyen de renvoyer une timeline modifiable vers CapCut.\n\n**Sélectionnez le dossier du projet individuel.** Choisir son dossier parent donne une erreur."
+      "h": "c6ad3fd32a75",
+      "t": "Dans Concat, choisissez **File → Open project** et sélectionnez le dossier du projet lui-même. Choisir son dossier parent donne une erreur.\n\n**Comparez la timeline avec CapCut avant de supprimer quoi que ce soit.** En dehors des dix projets notés, un montage a perdu un clip à double vitesse, des effets, des transitions, des fondus musicaux et le style du titre. Dans un autre, l’autocollant et le masque rectangulaire ont disparu. La taille et la position sont restées à leurs valeurs finales au lieu de changer pendant la lecture. Si vous supprimez un clip, vérifiez l’absence de vide avant d’exporter."
     },
     "rev:concat:compat.evidence": {
       "h": "c2e260c1f9ba",
