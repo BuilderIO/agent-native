@@ -1015,6 +1015,18 @@
     "orig:lightroom:ch[1].fit": {
       "h": "e6437b3ed5f9",
       "t": "適合整理大量照片"
+    },
+    "cmp:lightroom:add[0].scope": {
+      "h": "544c7ba69cdf",
+      "t": "同一台 Mac 測試 20 張 RAW 照片 · 2026 年 12 月 28 日"
+    },
+    "cmp:lightroom:add[0].summary": {
+      "h": "b0489ed7dfcd",
+      "t": "**RapidRAW 批次調亮並匯出的速度最快。** RawTherapee 最先顯示新照片。在相同設定下，RapidRAW 匯出的成果比 darktable 和 LightCraft 稍微明亮一些。\n\nLightCraft Desktop 是開發者的 Mac App，「Get」安裝的是 Lightroom 比較中顯示的網頁版。Lightroom 沒有參與這次測試。"
+    },
+    "cmp:lightroom:add[0].method": {
+      "h": "243c7758935d",
+      "t": "我們在同一台 Mac 上輪流執行 RapidRAW 1.7.5、darktable 5.8.0、RawTherapee 5.13 與 LightCraft Desktop 0.24.0，並取五輪的中位數。每款編輯器都對相同的 20 張照片套用 +1.00，但亮度控制方式不同。每次匯出都會產生 20 個完整尺寸檔案（8 位元 JPEG 或 16 位元 TIFF）。TIFF 耗時在 darktable 中差異最大，介於 24.7 到 34.3 秒之間。Lightroom 比較使用的是另一台 Mac 以及 LightCraft 網頁版 0.23.0。"
     }
   }
 }
