@@ -821,7 +821,17 @@ it.each(["capcut", "google-photos"])(
         </MemoryRouter>
       </AgentNativeI18nProvider>,
     );
-    const firstAction = html.indexOf("/download/#store=app/");
+    // oracle-change: Kdenlive also offers Get. Verify each action follows its own heading.
+    const firstAction = html.indexOf(
+      "/download/#store=app/" + (slug === "capcut" ? "filmcraft" : "immich"),
+    );
+    for (const id of slug === "capcut" ? ["kdenlive"] : ["immich"]) {
+      const heading = html.indexOf('id="option-' + id + '"');
+      expect(heading).toBeGreaterThan(0);
+      expect(html.indexOf("/download/#store=app/" + id)).toBeGreaterThan(
+        heading,
+      );
+    }
     expect(firstAction).toBeGreaterThan(0);
 
     const app = slug === "capcut" ? "FilmCraft" : "Immich";
@@ -877,10 +887,10 @@ it.each(["capcut", "google-photos"])(
     // oracle-change: The pictures come before the feature table.
     expect(bare || hero < table).toBe(true);
     expect(html.slice(gallery)).not.toContain("optional Zoom clicks mod");
-    // oracle-change: A single app has Get in its own section and beside its free price. The CapCut guide also links to it from “Make your own mod”.
+    // oracle-change: The two Get links stay with each editor. The mod tab now opens on Kdenlive instead of FilmCraft.
     expect(
       html.split("/download/#store=app/" + app.toLowerCase()),
-    ).toHaveLength(slug === "capcut" ? 4 : 3);
+    ).toHaveLength(3);
   },
 );
 
@@ -1115,6 +1125,19 @@ it("gives every English comparison a table and sourced questions that start clos
     expect(html).not.toMatch(/id="workflows"|>Workflows</);
     const markdown = pages.find((entry) => entry.path === path)?.markdown;
     expect(markdown).not.toContain("## What’s it like to use?");
+    for (const id of (
+      {
+        granola: ["meetily", "anarlog"],
+        "wispr-flow": ["handy", "hex", "openwhispr"],
+        lucidchart: ["drawio"],
+      } as Record<string, string[]>
+    )[slug] ?? []) {
+      const section = html
+        .split('id="option-' + id + '"')[1]
+        ?.split('id="option-')[0];
+      expect(section).toContain("/download/#store=app/" + id);
+      expect(section).not.toContain(">Visit ");
+    }
     if (slug === "granola") {
       for (const source of [
         "/issues/448",
@@ -1127,7 +1150,9 @@ it("gives every English comparison a table and sourced questions that start clos
       }
       assert.include(html, "/apps/store/meetily/");
       assert.include(html, "/download/#store=app/meetily");
-      assert.notInclude(html, "/apps/store/anarlog/");
+      // oracle-change: Anarlog ships through Desktop on Apple silicon.
+      assert.include(html, "/apps/store/anarlog/");
+      assert.include(html, "/download/#store=app/anarlog");
       assert.notInclude(html, "/apps/store/yogurt/");
     }
     const { placed } = studyPictures(slug, [

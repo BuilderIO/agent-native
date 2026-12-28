@@ -298,8 +298,8 @@ export const cadcraft: AppGuide = {
   reports: [
     {
       name: "AutoCAD",
-      love: "One user likes **typing commands** while drawing.",
-      miss: "One beginner still felt **overwhelmed after two days** of tutorials.",
+      love: "**Drafting with typed commands.**",
+      miss: "**An easier start** for people learning to draw in CAD.",
       quotes: [
         {
           emphasis: "love the keyboard/commandline integration",
@@ -317,8 +317,8 @@ export const cadcraft: AppGuide = {
     },
     {
       name: "CADCraft",
-      love: "A CADCraft user chose it for personal projects. Another describes drawing through an AI agent.",
-      miss: "One user could open a DWG saved by CADCraft in AutoCAD but could switch layouts only once. Another reported trouble reading labels when zoomed out in CADCraft.",
+      love: "**Personal drafting projects**, including drawings made with an AI assistant.",
+      miss: "**Clearer labels** when zoomed out and reliable layout switching after opening a DWG in AutoCAD.",
       quotes: [
         {
           emphasis: "my daily driver for my own projects",

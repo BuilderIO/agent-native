@@ -381,12 +381,8 @@
       "t": "NoteCraft Desktop 0.0.42 con un cuaderno ficticio de cinco páginas abierto donde escribir Aurora en Search all pages abre el desplegable de resultados junto a la página resaltando el fragmento coincidente closing-notes entre cinco coincidencias, y luego borrar la búsqueda vuelve a la página abierta"
     },
     "rev:notecraft:story:searching-in-notecraft.img[1].alt": {
-      "h": "03f599ab0018",
-      "t": "Cuadro de búsqueda de NoteCraft 0.0.44 con QUERCUS escrito, que muestra la única nota coincidente Bench Scan en Bench Notebook > General con el fragmento quercus 1 1"
-    },
-    "rev:notecraft:story:searching-in-notecraft.img[1].detail": {
-      "h": "3c8b445822ff",
-      "t": "Coincidencia de texto impreso"
+      "h": "304d8eb5e07c",
+      "t": "Cuadro de búsqueda de NoteCraft con QUERCUS escrito, mostrando la única nota coincidente Bench Scan en Bench Notebook > General con el fragmento quercus 1 1"
     },
     "rev:notecraft:v.bad[4]": {
       "h": "056e50b9d2f0",

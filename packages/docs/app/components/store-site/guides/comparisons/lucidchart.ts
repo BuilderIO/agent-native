@@ -341,8 +341,8 @@ export const lucidchart: GuideData = {
   feedback: [
     {
       name: "Lucidchart",
-      love: "**Finished-looking diagrams.** One user praises the built-in AWS icons. Another uses Lucidchart for formal presentations.",
-      miss: "**The same thing for less.** One user says a free app covers the same work.",
+      love: "**Presentation-ready diagrams** and built-in AWS icons.",
+      miss: "**A lower price** for work that free tools can also handle.",
       quotes: [
         {
           emphasis: "worked well for me",
@@ -366,7 +366,7 @@ export const lucidchart: GuideData = {
     {
       name: "Excalidraw",
       love: "**Speed and calm.** People open it, sketch the idea and share it without asking anyone to sign up.",
-      miss: "**One person wants a more polished look for clients.** Others want an easier way to organize their drawings, bold text and better-behaved arrows.",
+      miss: "**More polish for client work** and easier ways to organize drawings, style text and route arrows.",
       quotes: [
         {
           emphasis: "No login required",
@@ -402,12 +402,12 @@ export const lucidchart: GuideData = {
     {
       name: "draw.io",
       love: "**Quick first drafts.** People liked making diagrams quickly and adjusting complex layouts by hand.",
-      miss: "**Editing diagrams.** One person struggled to untangle crossing lines. Another got a flat image on import and didn’t know why.",
+      miss: "**Easier editing** when lines cross or an import arrives as a flat image.",
     },
     {
       name: "drawDB",
-      love: "**Importing tables.** One user’s SQLite tables came through intact.",
-      miss: "**Smoother imports.** The same import left out the views.",
+      love: "**Importing SQLite tables** intact.",
+      miss: "**Views alongside tables** when importing from SQLite.",
       quotes: [
         {
           emphasis: "the views were ignored",

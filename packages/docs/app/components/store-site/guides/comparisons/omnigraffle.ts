@@ -262,7 +262,7 @@ export const omnigraffle: GuideData = {
     {
       name: "Excalidraw",
       love: "**Speed and calm.** People open it, sketch the idea and share it without asking anyone to sign up.",
-      miss: "**One person wants a more polished look for clients.** Others want an easier way to organize their drawings, bold text and better-behaved arrows.",
+      miss: "**More polish for client work** and easier ways to organize drawings, style text and route arrows.",
       quotes: [
         {
           emphasis: "my quick go-to option",
@@ -299,7 +299,7 @@ export const omnigraffle: GuideData = {
     {
       name: "Graphviz Online",
       love: "**Quick answers.** Paste in a list and see the picture, without thinking about where anything goes.",
-      miss: "**A friendlier way to edit.** One person wanted to drag things into place. One person reported in 2022 that a large diagram failed in the web editor.",
+      miss: "**Dragging items into place** and better support for large diagrams in the web editor.",
       quotes: [
         {
           emphasis: "always found it great",

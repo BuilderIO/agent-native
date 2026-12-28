@@ -381,12 +381,8 @@
       "t": "NoteCraft Desktop 0.0.42 mit einem offenen fiktiven Fünf-Seiten-Notizbuch, bei dem die Eingabe von Aurora in Search all pages das Ergebnis-Dropdown neben der Seite öffnet und den übereinstimmenden closing-notes-Ausschnitt unter fünf Treffern hervorhebt und das Leeren der Suche dann zur offenen Seite zurückkehrt"
     },
     "rev:notecraft:story:searching-in-notecraft.img[1].alt": {
-      "h": "03f599ab0018",
-      "t": "NoteCraft 0.0.44 Suchfeld mit eingegebenem QUERCUS, das die einzige übereinstimmende Notiz Bench Scan unter Bench Notebook > General mit dem Ausschnitt quercus 1 1 zeigt"
-    },
-    "rev:notecraft:story:searching-in-notecraft.img[1].detail": {
-      "h": "3c8b445822ff",
-      "t": "Treffer für gedruckten Text"
+      "h": "304d8eb5e07c",
+      "t": "NoteCraft-Suchfeld mit der Eingabe QUERCUS, das die einzige passende Notiz Bench Scan unter Bench Notebook > General mit dem Ausschnitt quercus 1 1 anzeigt"
     },
     "rev:notecraft:v.bad[4]": {
       "h": "056e50b9d2f0",

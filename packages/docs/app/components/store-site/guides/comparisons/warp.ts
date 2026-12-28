@@ -160,8 +160,8 @@ export const warp: GuideData = {
   feedback: [
     {
       name: "Warp",
-      love: "**Editing long commands in place.** One person calls it “the only terminal where I can actually edit a long command in place”. Another says connecting to their home server over SSH makes them “feel like a wizard”.",
-      miss: "**A plain start.** One person writes that “when i open a new tab in warp now it defaults to their agent and not my actual terminal”. Others left over memory use or an old requirement to sign in, which Warp has since dropped.",
+      love: "**Editing long commands** in place.",
+      miss: "**A plain terminal** when opening a new tab.",
       quotes: [
         {
           text: "the only terminal where I can actually edit a long command in place",
@@ -185,8 +185,8 @@ export const warp: GuideData = {
     },
     {
       name: "Ghostty",
-      love: "**Speed and simplicity.** “Ghostty just feels fast, clean, and out of the way,” says one person who uses it as their main terminal at work. Another likes that their config file is “3 lines long”.",
-      miss: "**Lower memory use and quicker starts on Linux.** One person “switched mostly back to konsole for only one reason: memory usage”, and another left over “horrendous startup time on linux”. The first person said they’d reconsider after reading about recent updates.",
+      love: "**A fast, uncluttered terminal** that stays out of the way.",
+      miss: "**Lower memory use** and quicker starts on Linux.",
       quotes: [
         {
           text: "Ghostty just feels fast, clean, and out of the way",

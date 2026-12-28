@@ -182,7 +182,7 @@ it("lists the credits its pictures need under the reviews, by app", () => {
   const by = "https://creativecommons.org/licenses/by/";
   for (const [name, credit, license] of [
     ["HyperFrames", "anotherview", by + "3.0/"],
-    ["Kdenlive", "anotherview", by + "3.0/"],
+    // oracle-change: Kdenlive now shows our own sunset and lighthouse recording.
     // oracle-change: The author and the license are two links.
     ["Shotcut", "anotherview, CC BY 3.0", by + "3.0/"],
     ["Concat", "Intel IoT DevKit, CC BY 4.0", by + "4.0/"],
@@ -198,6 +198,7 @@ it("lists the credits its pictures need under the reviews, by app", () => {
     lines.get("DBeaver")?.querySelector(".sr-only")?.textContent,
   ).toContain("Recording sped up.");
   // oracle-change: Cards whose picture needs no credit have no line.
+  expect(lines.has("Kdenlive")).toBe(false);
   expect(lines.has("Audacity")).toBe(false);
   expect(lines.has("Graphviz Online")).toBe(false);
   expect(text("Immich")).toContain("Carol M. Highsmith Archive");

@@ -831,6 +831,8 @@ const koKR = {
       "pireel-correct-all": "찾기 및 바꾸기",
       "musescore-find-parallels": "병행 5도/8도 찾기",
       "musescore-check-page-turns": "페이지 넘김 확인",
+      "kdenlive-cut-pauses": "무음 구간 자르기",
+      "kdenlive-vertical-copy": "세로 복사본 만들기",
       "audacity-detect-plosives": "파열음 찾기",
       "audacity-tame-sibilance": "치찰음 줄이기",
       "figcraft-classic-tools": "클래식 UI",
@@ -1129,6 +1131,10 @@ const koKR = {
         "두 성부가 동시에 시작하는 단음을 연주하는 곳에서 병행 5도와 병행 8도를 찾으세요.",
       "musescore-check-page-turns":
         "연주자가 악보를 넘길 시간이 부족한 곳을 찾으세요.",
+      "kdenlive-cut-pauses":
+        "무음 공백을 제거해 더 간결한 타임라인 복사본을 만듭니다.",
+      "kdenlive-vertical-copy":
+        "가로 프로젝트를 클립별로 계속 조정할 수 있는 9:16 복사본으로 바꿉니다.",
       "audacity-detect-plosives":
         "음성 녹음의 파열음과 퍽 소리에 라벨을 달아 하나씩 고칠 수 있습니다.",
       "audacity-tame-sibilance":
@@ -1581,6 +1587,10 @@ const koKR = {
       pireel: "클립을 다듬고 자막을 넣어 MP4로 내보내세요.",
       presenton: "직접 또는 원하는 AI 모델로 슬라이드 초안을 만드세요.",
 
+      anarlog:
+        "macOS 26 이상을 실행하는 Apple 실리콘 Mac에서 회의록을 작성하고 음성을 받아씁니다.",
+      kdenlive:
+        "Apple 실리콘 Mac에서 멀티트랙 타임라인으로 동영상을 편집합니다.",
       audacity: "팟캐스트, 인터뷰, 내레이션의 잡음을 줄이고 잘라 내세요.",
       "chrome-devtools": "Chromium에서 로컬 웹페이지를 검사하세요.",
       codeedit: "Swift로 만든 네이티브 편집기에서 프로젝트를 편집하세요.",
@@ -4886,6 +4896,8 @@ const koKR = {
         "{{total}}개월 중 적어도 {{busy}}개월에 개선이 있었고, 그런 달에는 보통 {{usual}}건 이상이었습니다.",
       monthFew: "{{total}}개월 중 {{busy}}개월에만 개선이 있었습니다.",
       monthLeast: "{{total}}개월 중 적어도 {{busy}}개월에 개선이 있었습니다.",
+      monthGaps:
+        "{{total}}개월 중 {{busy}}개월에서 개선 {{found}}건을 찾았습니다. {{unread}}개월은 확인할 수 없었으므로 실제로는 더 많을 수 있습니다.",
       monthFixes: "수정만 나왔고 개선은 없었습니다.",
       monthNone: "이 {{total}}개월 동안 발표된 개선이 없었습니다.",
       monthUnread: "확인할 수 있었던 달에는 개선을 찾지 못했습니다.",
@@ -4924,6 +4936,8 @@ const koKR = {
     },
     weekOf: "{{date}} 주: 변경 {{count}}건",
     inMonth: "{{date}}: 개선 {{count}}건",
+    similarScores:
+      "건수가 크게 달라도 점수는 비슷할 수 있습니다. 일정한 양을 넘으면 변경이나 개선이 더 많아도 점수가 오르지 않으며, 꾸준히 작업했는지도 점수에 들어갑니다.",
     weeklyChanges: "주별로 센 변경 수, {{from}}~{{to}}.",
     can: "{{app}}가 할 수 있는 것",
     half: "부분 지원 또는 모드는 절반으로 계산합니다.",

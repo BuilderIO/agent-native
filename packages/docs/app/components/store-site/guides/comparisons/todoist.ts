@@ -272,8 +272,8 @@ export const todoist: GuideData = {
   feedback: [
     {
       name: "Todoist",
-      love: "**Todoist remembers what’s coming.** One person says recurring tasks and tasks far into the future have them “locked into Todoist”.",
-      miss: "**Start dates.** One person spends a few hours a week working around not having them.",
+      love: "**Keeping track of recurring tasks** and plans well into the future.",
+      miss: "**Start dates** without manual workarounds.",
       quotes: [
         {
           text: "Recurring tasks or tasks far into the future is what has me locked into Todoist.",
@@ -291,8 +291,8 @@ export const todoist: GuideData = {
     },
     {
       name: "Super Productivity",
-      love: "**Super Productivity helps with planning the day.** One person says that and tracking their time are both much easier with it.",
-      miss: "**A steadier focus mode.** In 2026, one person said the app crashes when they minimize it in focus mode.",
+      love: "**Planning the day** and tracking time together.",
+      miss: "**More reliable focus mode.** Minimizing the app has triggered a crash.",
       quotes: [
         {
           text: "It makes tracking my time and planning my day so much easier.",
@@ -316,8 +316,8 @@ export const todoist: GuideData = {
     },
     {
       name: "Vikunja",
-      love: "**Running it at home for shared lists.** One person says moving to self-hosted Vikunja kept them from looking back.",
-      miss: "**Keyboard controls.** One person running Vikunja locally wished the interface were more keyboard-driven.",
+      love: "**Sharing household lists** on a server at home.",
+      miss: "**Better keyboard controls** for everyday tasks.",
       quotes: [
         {
           text: "A few years ago I moved to “self hosting” Vikunja and haven’t really looked back.",

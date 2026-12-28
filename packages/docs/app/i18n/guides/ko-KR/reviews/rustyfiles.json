@@ -361,12 +361,12 @@
       "t": "RustyFiles 문서"
     },
     "rev:rustyfiles:rep:fb[0].love": {
-      "h": "2b9b9054350c",
-      "t": "Windows 사용자 한 명은 스크롤할 때 **사진 썸네일이 빠르게 표시되는 점**을 좋게 평가했습니다."
+      "h": "77da2029247a",
+      "t": "Windows에서 폴더를 스크롤할 때의 **빠른 사진 썸네일**."
     },
     "rev:rustyfiles:rep:fb[0].miss": {
-      "h": "d7865753d03c",
-      "t": "Windows 11에서는 가끔 **파일이나 폴더를 드래그하기 시작할 수 없는** 문제가 있었습니다."
+      "h": "68a11a19ed3d",
+      "t": "Windows 11에서 파일과 폴더의 **안정적인 드래그**."
     },
     "rev:rustyfiles:rep:fb[0].q[0].text": {
       "h": "ecd655053235",

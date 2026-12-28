@@ -813,12 +813,12 @@
       "t": "DataGrip hat keinen PostgreSQL-Debugger. Kostenloses DBeaver braucht eine Erweiterung, und Ihr Server braucht auch eine. Wir fanden in DbGate keinen PostgreSQL-Debugger."
     },
     "cmp:datagrip:fb[0].love": {
-      "h": "3975a7898cde",
-      "t": "**Ein willkommener Wechsel.** Eine Person wechselte von DBeaver zu DataGrip und „könnte nicht glücklicher sein“."
+      "h": "50eff20cb2b1",
+      "t": "**SQL-Vorschläge**, die beim Schreiben von Abfragen helfen."
     },
     "cmp:datagrip:fb[0].miss": {
-      "h": "d4cf3a9d87af",
-      "t": "**Ein schnellerer Start.** Eine Person hasst das Öffnen von DataGrip und vergleicht es mit dem Starten eines Autos mit Handkurbel."
+      "h": "a7d67afac47c",
+      "t": "**Ein schnellerer Start.** Das Warten auf den Start von DataGrip kann frustrierend sein."
     },
     "cmp:datagrip:fb[0].q[0].text": {
       "h": "737f51d6d168",
@@ -841,8 +841,8 @@
       "t": "**Die Leute mögen, dass eine kostenlose App jede Datenbank öffnet, die sie bekommen.** Mehrere loben ihre Diagramme, und ein paar mögen, wie sie Live-Daten schützt."
     },
     "cmp:datagrip:fb[1].miss": {
-      "h": "17b344128cba",
-      "t": "**DBeaver kann unübersichtlich wirken.** Die Leute beschweren sich über Popups und zu viele Klicks. Eine Person findet es veraltet."
+      "h": "c20a28e37ddb",
+      "t": "**Weniger Ballast.** Pop-ups und zusätzliche Klicks stehen im Weg."
     },
     "cmp:datagrip:fb[1].q[0].text": {
       "h": "015f05e9dd2e",

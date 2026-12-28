@@ -500,13 +500,14 @@ it("grades Outlook, Thunderbird and MailCraft from one Mac test", () => {
   for (const run of data.trial.runs)
     expect(run.tasks.map((t) => t.actions)).toEqual([1, 3, 7]);
   expect(speedScores(apps, data.trial).map((s) => s?.score.toFixed(2))).toEqual(
-    ["42.31", "57.04", "100.00"],
+    // oracle-change: Two more start rounds on the Outlook test make five, which moves these speed scores slightly.
+    ["42.11", "57.71", "100.00"],
   );
-  expect(originalScores.performance).toBeCloseTo(42.31, 2);
+  expect(originalScores.performance).toBeCloseTo(42.11, 2);
   expect(rows.find((item) => item.id === "mailcraft")?.performance).toBe(100);
   expect(
     rows.find((item) => item.app === "Thunderbird")?.performance,
-  ).toBeCloseTo(57.04, 2);
+  ).toBeCloseTo(57.71, 2);
 });
 
 // oracle-change: The December 27 Mac test times all three editors on the same three jobs.

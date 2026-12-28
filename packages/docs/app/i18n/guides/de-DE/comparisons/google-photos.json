@@ -265,10 +265,6 @@
       "t": "Immich mit Landschaftsfotos, gruppiert nach Tag, und Alben, Favoriten und dem Archiv in der Seitenleiste"
     },
     "alt:google-photos:app:immich.slides[1].alt": {
-      "h": "6824363fc8da",
-      "t": "Ein Album mit Reise-Highlights in Immich mit Leuchtturm- und Wüstenfotos, gruppiert nach Tag"
-    },
-    "alt:google-photos:app:immich.slides[2].alt": {
       "h": "e9213fdc05d7",
       "t": "Ein Leuchtturm auf einer bewaldeten Landzunge, geöffnet in Immichs Fotobetrachter"
     },
@@ -557,8 +553,8 @@
       "t": "Mit Immich installieren Sie oder jemand, dem Sie vertrauen, Aktualisierungen und erstellen Sicherungen. Ente Photos läuft auch als gehosteter Dienst mit 10 GB kostenlos, sodass Sie das Kümmern um einen Server überspringen können. Self-Hosting ist die andere Wahl."
     },
     "cmp:google-photos:fb[0].love": {
-      "h": "494f60eec7eb",
-      "t": "**Alte Fotos finden und mit der Familie teilen.** Das Album eines Elternteils fügt Bilder seiner Tochter automatisch hinzu."
+      "h": "29872d8f1d6b",
+      "t": "**Alte Fotos wiederfinden** und Familienalben teilen, die sich automatisch aktualisieren."
     },
     "cmp:google-photos:fb[0].miss": {
       "h": "29cfff7044f7",
@@ -589,12 +585,12 @@
       "t": "Hacker News, 2026"
     },
     "cmp:google-photos:fb[1].love": {
-      "h": "47c01d74203d",
-      "t": "**Ihre Dateien besitzen, ohne die Annehmlichkeiten von Google Photos zu verlieren.** Ein Nutzer sagt, die Handy-Apps hätten sich verbessert."
+      "h": "2d6dfbc6d9c9",
+      "t": "**Die Kontrolle über eigene Dateien behalten**, während vertraute Fotosuche und mobile Apps erhalten bleiben."
     },
     "cmp:google-photos:fb[1].miss": {
-      "h": "f67fe739a601",
-      "t": "**Das Teilen mit Freunden erforderte für eine Person einiges Know-how.** Mehrere fanden Aktualisierungen knifflig, und einige zögerten, erneut zu aktualisieren."
+      "h": "0ff2390ac11a",
+      "t": "**Einfachere Upgrades** und unkomplizierteres Teilen mit Freunden. Mehrere Nutzer empfanden Updates als knifflig."
     },
     "cmp:google-photos:fb[1].q[0].text": {
       "h": "ec9fb30b3f9b",

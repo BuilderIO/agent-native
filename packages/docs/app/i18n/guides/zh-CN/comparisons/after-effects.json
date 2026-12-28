@@ -441,12 +441,12 @@
       "t": "两款免费应用都无法运行它们。请在 After Effects 中渲染镜头，再作为素材导入。"
     },
     "cmp:after-effects:fb[0].love": {
-      "h": "25e64c6ae674",
-      "t": "**在动态视觉效果方面，没有其他应用能与之相比。** 两个人表示，没有其他应用能与它接近。另一个人说，它的插件、教程和模板实用得让人无法忽视。"
+      "h": "577d98537410",
+      "t": "**动态图形设计**，背后有丰富的插件和教程支持。"
     },
     "cmp:after-effects:fb[0].miss": {
-      "h": "02cc2500ada0",
-      "t": "**速度更慢。** 有人称它“慢得要命”，并表示换用新电脑似乎也没多大帮助。"
+      "h": "eacf2b7167a1",
+      "t": "**更快的运行性能**，即使在较新硬件上也是如此。"
     },
     "cmp:after-effects:fb[0].q[0].text": {
       "h": "bcf349713433",
@@ -473,8 +473,8 @@
       "t": "Hacker News，2021 年"
     },
     "cmp:after-effects:fb[1].miss": {
-      "h": "4f23b3a6ebad",
-      "t": "**一位评测者的 wiggle 表达式弄坏了一个图层。** EffectCraft 提醒了他们，他们改用普通数学表达式重写。"
+      "h": "a26e81c28690",
+      "t": "**更可靠的表达式支持**，包括抖动（wiggle）效果。"
     },
     "cmp:after-effects:fb[1].q[0].text": {
       "h": "c4a16d672246",
@@ -485,8 +485,8 @@
       "t": "GitHub，2026"
     },
     "cmp:after-effects:fb[2].love": {
-      "h": "d5cb372f0d3b",
-      "t": "**一个实用的初稿。** 有人说，第一个版本让这项工作变得可行，尽管之后还需要大量打磨。"
+      "h": "a52075d7b4f9",
+      "t": "**实用的初稿**，为剪辑师提供起步基础。"
     },
     "cmp:after-effects:fb[2].q[0].text": {
       "h": "a9f0580528c3",
@@ -581,8 +581,8 @@
       "t": "**三款应用都能制作动画标题。**到了特效镜头，差距就显现出来了：HyperFrames 没有绿幕抠像工具，也没有通用的运动跟踪器。\n\nEffectCraft 列出的工具大多与 After Effects 相同，但无法加载旧项目可能用到的插件或 .ffx 预设。"
     },
     "cmp:after-effects:fb[1].love": {
-      "h": "1e812181e71b",
-      "t": "**让旧款 Mac 重获新生。**一位用户的 macOS 无法运行较新版本的 After Effects，并称 EffectCraft 改变了他们的工作方式。"
+      "h": "3b88776170e9",
+      "t": "**支持无法运行新版 After Effects 的老款 Mac**。"
     },
     "cmp:after-effects:fb[1].q[1].text": {
       "h": "753e499bff06",
@@ -613,8 +613,8 @@
       "t": "我们如何计时，以及每次运行的结果"
     },
     "cmp:after-effects:fb[2].miss": {
-      "h": "7102132bf46e",
-      "t": "**时间线编辑更快。** Linux 上一位用户觉得它慢得难受，尽管小修改还是有用。"
+      "h": "e5f509d63bff",
+      "t": "在 Linux 上实现**更流畅的时间轴剪辑**。"
     },
     "cmp:after-effects:trial.metric": {
       "h": "e624ef9f0d57",

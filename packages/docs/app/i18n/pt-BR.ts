@@ -843,6 +843,8 @@ const ptBR = {
       "pireel-correct-all": "Localizar e substituir",
       "musescore-find-parallels": "Encontrar paralelas",
       "musescore-check-page-turns": "Verificar viradas de página",
+      "kdenlive-cut-pauses": "Cortar as pausas",
+      "kdenlive-vertical-copy": "Criar cópia vertical",
       "audacity-detect-plosives": "Detectar plosivas",
       "audacity-tame-sibilance": "Domar a sibilância",
       "figcraft-classic-tools": "Interface clássica",
@@ -1145,6 +1147,10 @@ const ptBR = {
         "Encontre quintas e oitavas paralelas onde duas partes tocam notas simples que começam juntas.",
       "musescore-check-page-turns":
         "Encontre viradas de página em que o músico tem pouco tempo para virar a folha.",
+      "kdenlive-cut-pauses":
+        "Crie uma cópia mais enxuta da sua linha do tempo sem os intervalos de silêncio.",
+      "kdenlive-vertical-copy":
+        "Transforme um projeto widescreen em uma cópia 9:16 que você ainda pode ajustar clipe por clipe.",
       "audacity-detect-plosives":
         "Marque os estouros e pancadas em uma gravação de voz para corrigir cada um deles.",
       "audacity-tame-sibilance":
@@ -1606,6 +1612,10 @@ const ptBR = {
       presenton:
         "Crie rascunhos de slides à mão ou com o modelo de IA que preferir.",
 
+      anarlog:
+        "Faça anotações de reuniões e transcreva falas em um Mac com chip da Apple e macOS 26 ou posterior.",
+      kdenlive:
+        "Edite vídeos em uma linha do tempo multipista em um Mac com chip da Apple.",
       audacity: "Limpe e corte podcasts, entrevistas e locuções.",
       "chrome-devtools": "Inspecione páginas locais no Chromium.",
       codeedit: "Edite projetos em um editor nativo em Swift.",
@@ -4973,6 +4983,8 @@ const ptBR = {
         "Houve melhorias em pelo menos {{busy}} de {{total}} meses, geralmente {{usual}} ou mais em cada um.",
       monthFew: "Houve melhorias em apenas {{busy}} de {{total}} meses.",
       monthLeast: "Houve melhorias em pelo menos {{busy}} de {{total}} meses.",
+      monthGaps:
+        "Encontramos {{found}} melhorias em {{busy}} de {{total}} meses. Não conseguimos consultar {{unread}} meses, então pode haver mais melhorias.",
       monthFixes: "Só saíram correções, sem melhorias.",
       monthNone: "Nenhuma melhoria foi anunciada nestes {{total}} meses.",
       monthUnread:
@@ -5012,6 +5024,8 @@ const ptBR = {
     },
     weekOf: "Semana de {{date}}. Mudanças contadas: {{count}}",
     inMonth: "{{date}}. Melhorias: {{count}}",
+    similarScores:
+      "Números muito diferentes podem dar pontuações parecidas. A partir de certa quantidade, mais mudanças ou melhorias não somam nada, e o trabalho constante também conta.",
     weeklyChanges: "Mudanças contadas por semana, de {{from}} a {{to}}.",
     can: "O que {{app}} pode fazer",
     half: "Suporte parcial ou um mod conta como metade.",

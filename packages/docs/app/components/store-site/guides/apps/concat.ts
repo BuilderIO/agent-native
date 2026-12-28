@@ -307,8 +307,8 @@ export const concat: AppGuide = {
   reports: [
     {
       name: "CapCut",
-      love: "One desktop editor especially liked **the interface**.",
-      miss: "Another wanted **more of the phone app’s tools on desktop**. CapCut’s own help describes a smaller template selection there.",
+      love: "**The desktop editing interface.**",
+      miss: "**More of the phone app’s tools** on desktop, including a wider choice of templates.",
       quotes: [
         {
           text: "IMO it has the best UI of any video editing software I've used",
@@ -326,8 +326,8 @@ export const concat: AppGuide = {
     },
     {
       name: "Concat",
-      love: "One editor praised **how smoothly Concat ran on an older computer**.",
-      miss: "The same editor wanted **more ready-made animations** for social videos.",
+      love: "**Smooth editing on older computers.**",
+      miss: "**More ready-made animations** for social videos.",
       quotes: [
         {
           text: "super fast, lightweight, and runs smoothly even on older hardware",

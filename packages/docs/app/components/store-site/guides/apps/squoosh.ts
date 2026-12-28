@@ -358,7 +358,7 @@ export const squoosh: AppGuide = {
   reports: [
     {
       name: "TinyPNG",
-      love: "One user prefers **TinyPNG’s image quality** to Photoshop’s at the same file size.",
+      love: "**Image quality at small file sizes.**",
       quotes: [
         {
           text: "Tinypng consistently creates better looking jpg and ping files than the Photoshop’s exporting algorithm- at the same filesize.",
@@ -376,8 +376,8 @@ export const squoosh: AppGuide = {
     },
     {
       name: "Squoosh",
-      love: "One user likes **the layout for shrinking large pictures**.",
-      miss: "One user says **the number of settings can feel overwhelming**.",
+      love: "**An easy way to shrink large pictures** while comparing the results.",
+      miss: "**Simpler controls.** The number of settings can be overwhelming.",
       quotes: [
         {
           text: "squoosh is quite good if you want to squeeze out the last bit or compare different formats",

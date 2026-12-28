@@ -312,8 +312,8 @@ export const notion: GuideData = {
   feedback: [
     {
       name: "Notion",
-      love: "**Working together.** One person finds Notion’s collaboration tools “really powerful”.",
-      miss: "**An easier way around.** One person finds Notion clunky to move through once pages sit under other pages.",
+      love: "**Working together** in a shared workspace.",
+      miss: "**Easier navigation** through nested pages.",
       quotes: [
         {
           text: "The collaborative components feel really powerful.",
@@ -331,8 +331,8 @@ export const notion: GuideData = {
     },
     {
       name: "AppFlowy",
-      love: "**Plans and to-do lists.** In 2024, one person found AppFlowy easy to use and good for “making plans, todo lists” and organizing a project.",
-      miss: "**Updates that don’t break it.** In June 2026, one Linux user said AppFlowy “completely broke” after the latest update, and reinstalling didn’t help. Keep copies of anything important.",
+      love: "**Organizing projects** with plans and to-do lists.",
+      miss: "**Reliable updates.** Some people couldn't open the app after an update. Keep copies of anything important.",
       quotes: [
         {
           text: "Good for making plans, todo lists, orginize project and so on.",

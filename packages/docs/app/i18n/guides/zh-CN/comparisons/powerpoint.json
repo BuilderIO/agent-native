@@ -601,8 +601,8 @@
       "t": "DeckCraft 和 Google Slides 不支持 PPTM 文件。如果您有不含宏的 PPTX 副本，请改用它。在 PowerPoint for Mac 中，我们自己编写的宏在通常的警告后成功运行，保存后仍然存在。我们没有测试在 Windows 上制作的宏。"
     },
     "cmp:powerpoint:fb[0].love": {
-      "h": "31353397a24e",
-      "t": "人们喜欢 PowerPoint 的**快速图示**功能，也喜欢它对齐东西的能力。一位学术界人士称它为“准备研究演示的最佳工具”。"
+      "h": "330ca97871f9",
+      "t": "**快速绘图**以及用于对齐对象的工具。"
     },
     "cmp:powerpoint:fb[0].miss": {
       "h": "ef1d8ebda256",
@@ -625,8 +625,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:powerpoint:fb[1].love": {
-      "h": "78335dcdc0c0",
-      "t": "一位粉丝喜欢 **DeckCraft 处理 PowerPoint 文件的方式**，在配置普通的笔记本上也能跑。"
+      "h": "382c57d6616b",
+      "t": "在配置普通的笔记本电脑上**处理 PowerPoint 文件**。"
     },
     "cmp:powerpoint:fb[1].miss": {
       "h": "c171427715df",
@@ -661,8 +661,8 @@
       "t": "开发者称赞 **Open Slide 的 PDF 导出**和它背后的想法。我们引用的好评来自它的公开问题列表。"
     },
     "cmp:powerpoint:fb[2].miss": {
-      "h": "8c2f5d39ba59",
-      "t": "两人报告**动画去 PowerPoint 的路上丢了**，另一人说表格在那里很难编辑。这些报告来自 Open Slide 的公开问题列表，人们在出问题时去那里。"
+      "h": "fb9c9dd8ad32",
+      "t": "导出为 PowerPoint 时保留**可编辑表格和完整动画**。相关报告来自 Open Slide 的公开问题列表。"
     },
     "cmp:powerpoint:fb[2].q[0].text": {
       "h": "00f1420728a2",

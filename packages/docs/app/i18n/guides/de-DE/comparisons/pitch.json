@@ -533,8 +533,8 @@
       "t": "Personen mögen Pitchs **gut aussehende Vorlagen, einfache Teamarbeit und einfache Links**."
     },
     "cmp:pitch:fb[0].miss": {
-      "h": "0d526770d345",
-      "t": "**Leichtere Formwerkzeuge.** Eine Person möchte zwei Formen direkt von der Leinwand aus mit einem Pfeil verbinden."
+      "h": "dd68a76e1219",
+      "t": "**Einfachere Möglichkeiten, Formen direkt auf der Zeichenfläche zu verbinden.**"
     },
     "cmp:pitch:fb[0].q[0].text": {
       "h": "b633f6f4e638",
@@ -573,8 +573,8 @@
       "t": "Entwickler loben **den PDF-Export von Open Slide** und die Idee dahinter."
     },
     "cmp:pitch:fb[1].miss": {
-      "h": "f232e83422dd",
-      "t": "Zwei Personen berichten von **auf dem Weg nach PowerPoint verlorenen Animationen**, und eine andere sagt, Tabellen seien dort schwer zu bearbeiten. Die Berichte, die wir zitieren, stammen aus der öffentlichen Issue-Liste von Open Slide, wohin Personen gehen, wenn etwas kaputtgeht."
+      "h": "e07eee765e43",
+      "t": "**PowerPoint-Exporte**, bei denen Animationen erhalten bleiben und Tabellen leicht bearbeitbar bleiben. Die Berichte stammen aus der öffentlichen Issue-Liste von Open Slide."
     },
     "cmp:pitch:fb[1].q[0].text": {
       "h": "00f1420728a2",
@@ -601,8 +601,8 @@
       "t": "GitHub, 2026"
     },
     "cmp:pitch:fb[2].love": {
-      "h": "78335dcdc0c0",
-      "t": "Ein Fan mag, **wie DeckCraft mit PowerPoint-Dateien umgeht**, auf einem bescheidenen Laptop."
+      "h": "382c57d6616b",
+      "t": "**Arbeiten mit PowerPoint-Dateien** auf einem einfachen Laptop."
     },
     "cmp:pitch:fb[2].miss": {
       "h": "c171427715df",

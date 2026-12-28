@@ -305,12 +305,12 @@
       "t": "Agent-Native Calendar **拒絕了我們嘗試的全部四個週期性活動檔案**，並指示我們改在 Google Calendar 中匯入。"
     },
     "rev:calendar:rep:fb[0].love": {
-      "h": "96d404f055ce",
-      "t": "**分享行事曆。**一位使用者表示，共用 Google Calendar「比以前用的好太多了」。另一位表示，他們家「靠 Google calendar 安排行程」，用來管理學校和運動活動。"
+      "h": "f6868eb690ec",
+      "t": "與他人**共用行事曆**。"
     },
     "rev:calendar:rep:fb[0].miss": {
-      "h": "28e3b42efd1d",
-      "t": "**與 Outlook 同步，以及跨時區旅行。**一位使用者表示，透過 HTTP 同步 Outlook 和 Google Calendar「完全不可靠」。另一位在外地安排活動時遇到「兩次行程重複安排的慘劇」。"
+      "h": "7b1bdf0e20ac",
+      "t": "**可靠的 Outlook 同步**，跨時區旅行時也較不易出問題。"
     },
     "rev:calendar:rep:fb[0].q[0].text": {
       "h": "70a5693832da",

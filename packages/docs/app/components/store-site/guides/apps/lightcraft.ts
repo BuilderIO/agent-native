@@ -82,7 +82,7 @@ export const lightcraft: AppGuide = {
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "Agent-Native 0.2.2490 · **On one 16 GB Mac, LightCraft exported a 61 MP Sony RAW photo at full size.**",
+        "**LightCraft exported a 61 MP Sony RAW photo at full size** on a Mac with 16 GB of memory.",
       columns: ["Result", "What to expect"],
       rows: [
         {
@@ -220,7 +220,7 @@ export const lightcraft: AppGuide = {
         {
           images: [
             {
-              label: "LightCraft web 0.23.0",
+              label: "LightCraft on the web",
               detail: "Library backup",
               src: "/store-preview/guides/lightcraft/web-library-backup.webp",
               alt: "LightCraft confirms it backed up one original photo (27.7 MB) and asks us to keep the file somewhere safe",
@@ -409,7 +409,7 @@ export const lightcraft: AppGuide = {
   reports: [
     {
       name: "Adobe Lightroom",
-      love: "One person got **good results without much learning**. Two people praised Lightroom’s noise reduction on high-ISO shots.",
+      love: "**Noise reduction for high-ISO photos** and a short learning curve.",
       miss: "**Paying once.** People who edit a few times a year resent the monthly bill.",
       quotes: [
         {
@@ -434,7 +434,7 @@ export const lightcraft: AppGuide = {
     },
     {
       name: "LightCraft",
-      love: "**Familiar controls for editing color.** One person who tried color correction found the layout very similar to Lightroom.",
+      love: "**Familiar color controls** for people coming from Lightroom.",
       miss: "**Better color from RAW files, and masks they can trust.**",
       quotes: [
         {

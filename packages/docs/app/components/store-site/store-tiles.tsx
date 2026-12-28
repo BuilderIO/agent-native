@@ -240,7 +240,7 @@ export function FeatureCard({
       )}
     </>
   );
-  // Every picture spans the card from its top edge. Tall ones lose their bottom
+  // Videos fit the frame so toolbars stay visible. Tall stills lose their bottom
   // edge, and wide ones leave a little space below, so pictures, names and
   // text line up across a row. The hero's text is beside its picture, on one surface.
   const content = compact ? (

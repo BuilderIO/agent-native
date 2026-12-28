@@ -2501,15 +2501,17 @@ Pictures of Audacity in the Audacity review, taken by us on Dec 25, 2026
   /store-preview/guides/audacity/audacity-noise-reduction.webp, audacity-spectrogram.webp
   Audacity 4.0.2 (GPL-3.0-or-later, https://github.com/audacity/audacity). Synthetic test audio.
 
-Picture of link routing in the Zen review, taken by us on Dec 25, 2026
+Picture of link routing in the Zen review, taken on December 28, 2026.
   /store-preview/guides/arc/zen-space-route.webp
   Zen 1.28b (MPL-2.0, https://github.com/zen-browser/desktop). Made-up local route and space.
 
 Zen Browser, https://zen-browser.app/
-zen.webp is a local capture of Zen Browser 1.27b in split view with two sample pages.
-The Blue Marble (NASA / Apollo 17 crew) and Earthrise (NASA / Bill Anders):
-https://commons.wikimedia.org/wiki/File:The_Earth_seen_from_Apollo_17.jpg
-https://commons.wikimedia.org/wiki/File:NASA-Apollo8-Dec24-Earthrise.jpg
+Zen 1.28b on Mac. Split View, Spaces, Glance and the sidebar show pages by Wikivoyage and Wikipedia contributors (CC BY-SA 4.0).
+https://en.wikivoyage.org/wiki/Zion_National_Park
+https://en.wikivoyage.org/wiki/Yellowstone_National_Park
+https://en.wikivoyage.org/wiki/Yosemite_National_Park
+https://en.wikipedia.org/wiki/Half_Dome
+https://creativecommons.org/licenses/by-sa/4.0/
 zen-2.webp and zen-3.webp are /media/glance/poster.webp and /media/compact-mode/poster.webp.
 Zen icon from https://zen-browser.app/favicon.svg, rasterized at 256px.
 
@@ -2570,9 +2572,7 @@ The editor previews for these apps show their mods from Apps & Mods in use with 
 Product names and marks belong to their respective owners.
 
 Lapce (Apache-2.0), copyright Lapce contributors.
-lapce.webp is the upstream v0.4.6 screenshot with its black backdrop trimmed,
-resized and converted to WebP. The modal editing mod preview is a local capture.
-https://github.com/lapce/lapce/blob/b012cef466741528f338879fa708355217fc40bd/extra/images/screenshot.png
+lapce.webp shows a sample checkout.ts file in Lapce.
 See the Apache License above under "HyperFrames, StackEdit and JSON Crack".
 
 RustyFiles (MIT), copyright (c) 2026 Özer Güzel (gelenmedya).
@@ -2985,7 +2985,7 @@ zen-clip.mp4
 zen-clip.webp
 zen-clip-640.webp
 zen-clip-960.webp
-  Yellowstone National Park, National Park Service, public domain https://www.nps.gov/yell/index.htm
+  Glance in Zen. Half Dome by Wikipedia contributors and Yosemite National Park by Wikivoyage contributors. See Zen credits above.
 
 notecraft-clip.mp4
 notecraft-clip.webp
@@ -3801,3 +3801,5 @@ Firefox tab groups, Reader View and picture-in-picture
   The Gift of the Magi by O. Henry, public domain, via Wikisource.
   Spring by Blender Foundation, https://studio.blender.org/films/spring/ (CC BY 4.0), over the Wikibooks contributors' recipe https://en.wikibooks.org/wiki/Cookbook:Okonomiyaki_(Japanese_Savory_Pancake) (CC BY-SA 4.0).
   https://creativecommons.org/licenses/by-sa/4.0/ and https://creativecommons.org/licenses/by/4.0/
+
+Brave and Shields: Photosynthesis, Wikipedia contributors (CC BY-SA 4.0), https://en.wikipedia.org/wiki/Photosynthesis

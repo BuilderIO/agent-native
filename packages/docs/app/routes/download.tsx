@@ -24,6 +24,7 @@ import {
 import { DesktopLinkForm } from "../components/store-site/desktop-link";
 import {
   isLinuxOnly,
+  isAppleSiliconOnly,
   supportsInstaller,
 } from "../components/store-site/store-content";
 import { readStoreDestination } from "../components/store-site/store-destination";
@@ -402,14 +403,15 @@ function DesktopDownload({
   };
   const selected = !!appId;
   const linuxOnly = isLinuxOnly(appId);
-  const platforms = PLATFORMS.filter(
-    ({ name }) => !linuxOnly || name === "Linux",
+  const macOnly = isAppleSiliconOnly(appId);
+  const platforms = PLATFORMS.filter(({ name }) =>
+    macOnly ? name === "macOS" : !linuxOnly || name === "Linux",
   );
   const downloadOptions = installers.filter((o) =>
     supportsInstaller(appId, o.kind),
   );
   const [detectedOS, setDetectedOS] = useState<"Windows" | "Linux">();
-  const visitorOS = linuxOnly ? "Linux" : detectedOS;
+  const visitorOS = linuxOnly ? "Linux" : macOnly ? undefined : detectedOS;
   const [isDesktopApp, setIsDesktopApp] = useState(false);
 
   useEffect(() => {
@@ -704,7 +706,11 @@ function DesktopDownload({
       <PageSection>
         <GridInner className="flex flex-wrap items-center gap-[var(--spacing-4)] border-t border-solid border-[var(--b-border-default)] px-[var(--spacing-8)] py-[var(--spacing-5)]">
           <span className="font-[family-name:var(--b-font-mono)] text-[length:var(--b-t-label-2)] font-semibold tracking-[0.02em] text-[var(--b-text-secondary)] uppercase">
-            {linuxOnly ? "Linux" : t("downloadPage.allPlatforms")}
+            {linuxOnly
+              ? "Linux"
+              : macOnly
+                ? "macOS"
+                : t("downloadPage.allPlatforms")}
           </span>
           <div className="flex-1" />
           <ChannelToggle channel={channel} onChange={handleChannelChange} />
@@ -774,7 +780,7 @@ function DesktopDownload({
                           </a>
                           {installHelpFor(intelOption, "grid")}
                         </>
-                      ) : (
+                      ) : macOnly ? null : (
                         <div
                           className={`${GRID_ROW_CLASS} text-[var(--b-text-muted)]`}
                         >

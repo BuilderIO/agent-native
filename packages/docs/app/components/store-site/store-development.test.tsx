@@ -7,6 +7,7 @@ import {
   activitySummary,
   development,
   developmentMarkdown,
+  similarScores,
   takeaway,
   takeawayText,
   type ActivityRecord,
@@ -169,7 +170,8 @@ it("follows the mouse, and stays after a tap", () => {
 });
 
 it("draws unread months, zeros and counts differently", () => {
-  const view = render(<Development names={["Premiere Pro"]} />);
+  // oracle-change: Premiere Pro has too many unread months for a chart now, so this uses Lightroom.
+  const view = render(<Development names={["Adobe Lightroom"]} />);
   const months = view.getAllByRole("button");
   const kinds = months.map((month) =>
     month.querySelector("[data-unread]")
@@ -179,14 +181,76 @@ it("draws unread months, zeros and counts differently", () => {
         : Number(month.getAttribute("aria-label")?.match(/\d+$/)?.[0]),
   );
   // oracle-change: An unread month is hatched and explained under the chart, not left empty.
-  expect(kinds).toEqual(required("Premiere Pro").changes?.values);
+  expect(kinds).toEqual(required("Adobe Lightroom").changes?.values);
   expect(view.getByText("Months we couldn’t read")).toBeTruthy();
   expect(months[0]?.getAttribute("aria-label")).toBe(
     "December 2025: we couldn’t read this month",
   );
   expect(view.getByText(/^Improvements came in at least/).textContent).toBe(
-    "Improvements came in at least 5 of 12 months, usually 3 or more in each.",
+    "Improvements came in at least 6 of 12 months, usually 2 or more in each.",
   );
+});
+
+const history = (months: (number | null)[]) => {
+  const { changes, ...item } = required("Adobe Lightroom");
+  if (!changes) throw new Error("No months for Adobe Lightroom");
+  const sparse = months.filter((value) => value === null).length >= 6;
+  return { ...item, changes: { ...changes, values: months, sparse } };
+};
+
+it("says what it found instead of a chart when half the months are unread", () => {
+  const sparse = records.filter(([, { months, status }]) => {
+    const unread = months?.filter((value) => value === null).length ?? 0;
+    return status === "complete" && unread > 0 && unread * 2 >= 12;
+  });
+  for (const [name, { months = [] }] of sparse) {
+    const view = render(<Development names={[name]} />);
+    const read = months.filter((value) => value !== null);
+    expect(view.queryByRole("list", { name: /per month/ })).toBeNull();
+    expect(view.container.querySelector("section > ul p")?.textContent).toBe(
+      `We found ${sum(read)} improvements in ${read.filter(Boolean).length} of 12 months. We couldn’t read ${12 - read.length} of the months, so there may be more.`,
+    );
+    const listed = [...view.container.querySelectorAll("details li li")];
+    expect(
+      listed.map(({ textContent }) =>
+        textContent.endsWith(": we couldn’t read this month")
+          ? null
+          : Number(textContent.match(/Improvements: (\d+)$/)?.[1]),
+      ),
+    ).toEqual(months);
+    view.unmount();
+  }
+  expect(
+    records
+      .filter(([name]) => required(name).changes?.sparse)
+      .map(([name]) => name),
+  ).toEqual(sparse.map(([name]) => name));
+});
+
+it("counts one improvement and none correctly when most months are unread", () => {
+  const gaps = Array<null>(10).fill(null);
+  expect(takeaway(history([...gaps, 1, 0]))?.key).toBe("monthLeast");
+  expect(takeaway(history([...gaps, 0, 0]))?.key).toBe("monthUnread");
+  expect(takeaway(history([...gaps, 2, 0]))).toEqual({
+    key: "monthGaps",
+    values: { busy: 1, total: 12, usual: 2, found: 2, unread: 10 },
+  });
+});
+
+it("explains similar scores only when the counts are far apart", () => {
+  const alike = (...names: string[]) => similarScores(names.map(required));
+  expect(alike("FilmCraft", "Premiere Pro")).toBe(true);
+  // Close counts, different scores, and one app alone.
+  expect(alike("Photoshop", "Figma")).toBe(false);
+  expect(alike("FilmCraft", "Syncthing")).toBe(false);
+  expect(alike("FilmCraft")).toBe(false);
+  // Neither has reached the most that the amount can earn.
+  expect(alike("Meetily", "Loom")).toBe(false);
+  const line = /^Very different counts can earn similar scores/;
+  const view = render(<Development names={["FilmCraft", "Premiere Pro"]} />);
+  expect(view.getByText(line).closest("details")).toBeNull();
+  view.rerender(<Development names={["FilmCraft"]} />);
+  expect(view.queryByText(line)).toBeNull();
 });
 
 // Every app’s takeaway, beside the counts it comes from.
@@ -219,7 +283,7 @@ it("never says more than the counts do", () => {
     ),
     atLeast: takeaways.filter(
       ({ sentence, unsure }) =>
-        unsure && !/at least|every month|Only fixes/.test(sentence),
+        unsure && !/at least|every month|Only fixes|may be more/.test(sentence),
     ),
     orMore: takeaways.filter(
       ({ sentence, unsure }) =>
@@ -254,7 +318,8 @@ it("puts dates, totals and the method in the foldout, and the takeaway under its
     null,
   ]);
   expect(cards[0]?.textContent).toContain("Changes landed in");
-  expect(cards[1]?.textContent).toContain("Improvements came in");
+  // oracle-change: Half of Premiere Pro’s months are unread, so it has a sentence and no chart.
+  expect(cards[1]?.textContent).toContain("improvements in 5 of 12 months");
 });
 
 it("gives an app that shut down an F", () => {

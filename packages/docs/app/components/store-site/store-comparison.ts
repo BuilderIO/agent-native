@@ -9,6 +9,7 @@ import {
   alternativesPath,
   guideAppNames,
   guideApps,
+  comparisonHosts,
   orderedApps,
   type Comparison,
 } from "./store-alternatives-data";
@@ -109,7 +110,9 @@ export function comparisonPage(
   const names: Partial<Record<string, string>> = store.modNames;
   const summaries: Partial<Record<string, string>> = store.modSummaries;
   const apps = guide ? listed : [];
-  const tasks = apps.flatMap((app) => {
+  const tasks = (
+    guide ? comparisonHosts(guide.slug, apps, orders) : []
+  ).flatMap((app) => {
     const available = modsForApp(app.id).flatMap((mod) => {
       if (!isReleasedMod(mod)) return [];
       if (locale !== "en-US" && !names[mod.id]?.trim()) return [];

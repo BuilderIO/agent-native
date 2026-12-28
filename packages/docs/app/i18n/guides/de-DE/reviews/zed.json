@@ -453,12 +453,12 @@
       "t": "Gemeinsam in Zed arbeiten"
     },
     "rev:zed:rep:fb[0].love": {
-      "h": "65229a9bcb35",
-      "t": "Viele loben, **wie schnell und leicht sich Zed anfühlt**. Ein Entwickler, der von VS Code gewechselt ist, fand es gut, dass sich die KI ausschalten lässt."
+      "h": "c0c214077ef1",
+      "t": "**Ein schneller, schlanker Editor** mit der Option, KI auszuschalten."
     },
     "rev:zed:rep:fb[0].miss": {
-      "h": "d55c3f8152dc",
-      "t": "**Erweiterungen, die sie in VS Code nutzen.** Ein Entwickler konnte ein Tool für Chipdesigner nicht mitnehmen. Ein anderer fand es anstrengend, viele geänderte Dateien in einer Ansicht zu überprüfen."
+      "h": "0f669574270d",
+      "t": "**Mehr VS Code-Erweiterungen** und eine einfachere Möglichkeit, Änderungen über viele Dateien hinweg zu prüfen."
     },
     "rev:zed:rep:fb[0].q[0].text": {
       "h": "97bf9c94b3a3",
@@ -489,8 +489,8 @@
       "t": "Viele schätzen, **wie schnell sie Unterstützung für eine weitere Sprache hinzufügen** und ein Projekt per SSH auf einem Server öffnen können."
     },
     "rev:zed:rep:fb[1].miss": {
-      "h": "9fb4caf8a4f8",
-      "t": "**Ein Editor, der reaktionsschnell bleibt.** Ein Entwickler wechselt manchmal für ein paar Tage zu Sublime Text, wenn VS Code den Computer ausbremst."
+      "h": "8b23450e9af1",
+      "t": "**Ein Editor, der flüssig reagiert**, ohne den restlichen Computer auszubremsen."
     },
     "rev:zed:rep:fb[1].q[0].text": {
       "h": "f47b8eaf31c9",
@@ -517,12 +517,12 @@
       "t": "Hacker News, April 2024"
     },
     "rev:zed:rep:fb[2].love": {
-      "h": "1a406dceaae6",
-      "t": "Viele loben **Cursors Tab-Vorschläge**. Ein Entwickler lässt den Editor und das Agents-Fenster im selben Projekt geöffnet."
+      "h": "7413c8bd5dba",
+      "t": "**Tab-Vorschläge** beim Schreiben von Code."
     },
     "rev:zed:rep:fb[2].miss": {
-      "h": "8b6bb04f8836",
-      "t": "**Das vertraute VS Code-Layout.** Ein Entwickler überlegte, Cursor wegen der Änderung den Rücken zu kehren."
+      "h": "163d7a4d21f6",
+      "t": "**Das vertraute VS Code-Layout.**"
     },
     "rev:zed:rep:fb[2].q[0].text": {
       "h": "b856ab1cf972",

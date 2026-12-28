@@ -433,8 +433,8 @@
       "t": "计算一个单一的值，哪里都能用。Material Maker 大多数小数字段都接受公式。我们没法确认有办法在整个项目里共享一个计算结果。"
     },
     "cmp:substance-3d-designer:fb[0].miss": {
-      "h": "933b86c9e325",
-      "t": "一位艺术家表示，制作**复杂材质需要投入大量精力**。"
+      "h": "62eb33be3926",
+      "t": "构建复杂材质时**更省力**。"
     },
     "cmp:substance-3d-designer:fb[0].q[0].text": {
       "h": "ee8558797768",
@@ -445,8 +445,8 @@
       "t": "Hacker News，2021 年 7 月 4 日"
     },
     "cmp:substance-3d-designer:fb[1].miss": {
-      "h": "b767c567f307",
-      "t": "一位用户报告说，**一些资源库噪波在较高缩放比例下会失败**。"
+      "h": "10ee9baf37c1",
+      "t": "**在更大尺度下依然好用的噪点纹理。**"
     },
     "cmp:substance-3d-designer:fb[1].q[0].text": {
       "h": "b2b0894225b4",

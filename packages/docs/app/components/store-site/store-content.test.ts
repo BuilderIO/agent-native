@@ -71,14 +71,17 @@ describe("Store categories", () => {
       "musescore",
       "hex",
       "handy",
+      // oracle-change: Anarlog and Kdenlive join the Store media shelf.
+      "anarlog",
       "meetily",
       "openwhispr",
       "helio",
       "audacity",
-      "filmcraft",
       "hyperframes",
-      "soundcraft",
+      "filmcraft",
       "pireel",
+      "soundcraft",
+      "kdenlive",
       "effectcraft",
     ]);
   });

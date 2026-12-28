@@ -290,11 +290,6 @@ function ReviewContent({
 
               <div className="flex flex-wrap items-center gap-5">
                 {listed && <StoreActions guide type="app" id={listed.id} />}
-                {outside && (
-                  <a className={sourceLink} href={outside.href}>
-                    {outside.action}
-                  </a>
-                )}
                 {listed?.source && (
                   <a className={sourceLink} href={listed.source}>
                     {locale === "en-US" ? copy.source : t("store.source")}

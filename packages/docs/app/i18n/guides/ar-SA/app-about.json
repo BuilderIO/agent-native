@@ -1695,6 +1695,38 @@
     "app:anicraft:features.3": {
       "h": "1e50a7ade8ae",
       "t": "أنشئ الحركة تلقائيًا بين الوضعيات الرئيسية"
+    },
+    "app:kdenlive:overview": {
+      "h": "2063849a1267",
+      "t": "عدّل الفيديو على خط زمني متعدد المسارات على جهاز Mac بشريحة Apple silicon."
+    },
+    "app:kdenlive:features.0": {
+      "h": "f1a6bcfe265d",
+      "t": "قصّ الفيديو عبر المسارات"
+    },
+    "app:kdenlive:features.1": {
+      "h": "bb6d20f88c63",
+      "t": "امزج الحوار والموسيقى"
+    },
+    "app:kdenlive:features.2": {
+      "h": "39e62054e902",
+      "t": "أضف الترجمات"
+    },
+    "app:anarlog:overview": {
+      "h": "2a38be3d3018",
+      "t": "دوّن الملاحظات إلى جانب نص الاجتماع على جهاز Mac بشريحة Apple silicon يعمل بنظام macOS 26 أو أحدث."
+    },
+    "app:anarlog:features.0": {
+      "h": "f775ebad5697",
+      "t": "اكتب الملاحظات أثناء التسجيل"
+    },
+    "app:anarlog:features.1": {
+      "h": "bc649e1cf2b3",
+      "t": "اقرأ النص المنسوخ"
+    },
+    "app:anarlog:features.2": {
+      "h": "2b49de5edeff",
+      "t": "لخّص الاجتماع"
     }
   }
 }

@@ -317,12 +317,12 @@
       "t": "模組是什麼"
     },
     "rev:cadcraft:rep:fb[0].love": {
-      "h": "7deb7eecac5b",
-      "t": "有位使用者喜歡在繪圖時**輸入指令**。"
+      "h": "409523258a74",
+      "t": "**透過輸入指令進行繪圖。**"
     },
     "rev:cadcraft:rep:fb[0].miss": {
-      "h": "d7755201afb4",
-      "t": "有位初學者看了兩天教學後，仍覺得**不知所措**。"
+      "h": "5a546433c334",
+      "t": "讓正在學習 CAD 繪圖的新手**更容易上手**。"
     },
     "rev:cadcraft:rep:fb[0].q[0].text": {
       "h": "1335e5a7dfb7",
@@ -341,12 +341,12 @@
       "t": "Hacker News，2025"
     },
     "rev:cadcraft:rep:fb[1].love": {
-      "h": "21d06e843ac7",
-      "t": "有位 CADCraft 使用者選它來做個人專案。另一位則描述透過 AI 代理程式繪圖。"
+      "h": "76b2360fc50b",
+      "t": "**個人繪圖專案**，包含使用 AI 助理製作的圖面。"
     },
     "rev:cadcraft:rep:fb[1].miss": {
-      "h": "11db2c1f1c37",
-      "t": "有位使用者能在 AutoCAD 開啟由 CADCraft 儲存的 DWG，但只能切換配置一次。另一位回報，在 CADCraft 縮小檢視時很難看清標籤。"
+      "h": "72edf5ed5b6a",
+      "t": "在 AutoCAD 開啟 DWG 檔後，縮小檢視時**標籤更清晰**，且配置切換也更穩定可靠。"
     },
     "rev:cadcraft:rep:fb[1].q[0].text": {
       "h": "3a0a4972d5a8",

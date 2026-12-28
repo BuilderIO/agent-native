@@ -165,8 +165,8 @@
       "t": "준비물"
     },
     "rev:lightcraft:compat.table.takeaway": {
-      "h": "0d23a51b2cf0",
-      "t": "Agent-Native 0.2.2490 · **메모리가 16GB인 Mac 한 대에서 LightCraft로 소니 61MP RAW 사진을 원본 크기로 내보냈습니다.**"
+      "h": "15dad8addf0e",
+      "t": "**LightCraft는 16 GB 메모리의 Mac에서 61 MP Sony RAW 사진을 원본 크기로 내보냈습니다.**"
     },
     "rev:lightcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -369,8 +369,8 @@
       "t": "LightCraft 데스크톱 앱 다운로드"
     },
     "rev:lightcraft:rep:fb[0].love": {
-      "h": "0c16ef8d9df6",
-      "t": "한 사람은 **많이 배우지 않고도 좋은 결과를 얻었습니다**. 두 사람은 고ISO 사진에서 Lightroom의 노이즈 감소 기능을 칭찬했습니다."
+      "h": "15e97fa195c7",
+      "t": "**고감도 ISO 사진의 노이즈 감소**와 짧은 학습 곡선."
     },
     "rev:lightcraft:rep:fb[0].miss": {
       "h": "db8a97c3252c",
@@ -401,8 +401,8 @@
       "t": "Hacker News, 2025"
     },
     "rev:lightcraft:rep:fb[1].love": {
-      "h": "e974b207ec88",
-      "t": "**색상을 편집하기 익숙한 조작 방식.** 색 보정을 해 본 한 사람은 화면 구성이 Lightroom과 매우 비슷하다고 했습니다."
+      "h": "6790333ed0ee",
+      "t": "Lightroom에서 넘어온 사용자에게 **익숙한 색상 컨트롤**."
     },
     "rev:lightcraft:rep:fb[1].miss": {
       "h": "66abe1a20342",

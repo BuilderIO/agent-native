@@ -337,12 +337,12 @@
       "t": "Zettlr herunterladen"
     },
     "rev:zettlr:rep:fb[0].love": {
-      "h": "db8405d96e6c",
-      "t": "**Eine Abschlussarbeit schreiben.** Eine Person hat ihre gesamte Masterarbeit mit Zettlr geschrieben. Eine andere ist von Typora gewechselt und fand gut, dass Zettlr kostenlos und Open Source ist."
+      "h": "5d2ae8a89a0a",
+      "t": "**Lange wissenschaftliche Projekte**, besonders Abschlussarbeiten, in einem kostenlosen Open-Source-Editor."
     },
     "rev:zettlr:rep:fb[0].miss": {
-      "h": "390723bef95d",
-      "t": "**Geöffnete Dateien aktuell halten.** Eine Person berichtet von Abstürzen, wenn ein anderes Programm eine geöffnete Datei ändert. Bei einer Person, die das Linux-Flatpak verwendete, war ein zusätzliches Tool nötig, um Ordner außerhalb von Documents zu öffnen."
+      "h": "fa1df89dfa5a",
+      "t": "**Dateien aktuell halten**, ohne abzustürzen, wenn ein anderes Programm sie bearbeitet. Das Öffnen von Ordnern kann unter Linux außerdem zusätzliche Schritte erfordern."
     },
     "rev:zettlr:rep:fb[0].q[0].text": {
       "h": "5bd30bc708b6",

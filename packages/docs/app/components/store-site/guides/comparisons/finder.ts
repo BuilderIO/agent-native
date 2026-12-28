@@ -232,8 +232,8 @@ export const finder: GuideData = {
     },
     {
       name: "RustyFiles",
-      love: "**Fast photo thumbnails.** One reviewer on Windows said thumbnails appeared almost instantly while scrolling a large photo folder.",
-      miss: "**Reliable drag-and-drop.** One Windows 11 user reported that starting a drag on files or folders intermittently fails.",
+      love: "**Fast photo thumbnails** when scrolling through folders on Windows.",
+      miss: "**Reliable dragging** of files and folders on Windows 11.",
       quotes: [
         {
           text: "I opened one of my photo folders, and the thumbnails appeared almost instantly as I scrolled through the large collection.",

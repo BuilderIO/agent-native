@@ -12,6 +12,7 @@ import {
 import { publicHost, unlistedHosts } from "./store-mod-hosts";
 import {
   gridcraftUnpivot,
+  cadcraftGroupCircles,
   squooshBatch,
   solidcraftCheckBedFit,
   univerQuickPivot,
@@ -55,16 +56,7 @@ const siteClips: Record<string, ModClip> = {
       alt: "Total Paths adds up the selected path lengths in CADCraft.",
     },
   },
-  "cadcraft-group-circles": {
-    src: "/store-preview/mods/cadcraft-group-circles.mp4?v=c7aa99f172",
-    width: 1280,
-    height: 800,
-    alone: {
-      poster:
-        "/store-preview/mods/cadcraft-group-circles-result.webp?v=9d096466aa",
-      alt: "CADCraft groups 11 circles by their four diameters.",
-    },
-  },
+  "cadcraft-group-circles": cadcraftGroupCircles,
   "ghostty-toggle-tabs": {
     src: "/store-preview/mods/ghostty-toggle-tabs.mp4?v=5b52e5ddd4",
     width: 1280,
@@ -2012,6 +2004,8 @@ export const mods = [
     height: 960,
     openApp: true,
   },
+  { id: "kdenlive-cut-pauses", app: "kdenlive", openApp: true },
+  { id: "kdenlive-vertical-copy", app: "kdenlive", openApp: true },
 ] as const;
 export type Mod = (typeof mods)[number];
 

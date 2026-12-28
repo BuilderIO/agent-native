@@ -271,8 +271,8 @@ export const opendaw: AppGuide = {
   reports: [
     {
       name: "Ableton Live",
-      love: "**One group changed how they write songs.** They try ideas in Session View and leave the order of the song until mixdown. Another musician enjoys its simplicity.",
-      miss: "**Stability matters on stage.** One musician reports crashes in almost every session. Another had trouble running Live on Linux.",
+      love: "**Trying ideas in Session View** before deciding on the order of a song.",
+      miss: "**Stability during live performances.** Feedback also mentions problems running Live on Linux.",
       quotes: [
         {
           text: "I love Ableton and use it a ton, but man does it crash almost every session for me",
@@ -296,8 +296,8 @@ export const opendaw: AppGuide = {
     },
     {
       name: "openDAW",
-      love: "**One musician singled out the instruments**, especially the way openDAW models physical sounds.",
-      miss: "**VST support matters to some musicians.** One said they’d need it to use openDAW.",
+      love: "**Built-in instruments** that model physical sounds.",
+      miss: "**Support for VST plug-ins** musicians already own.",
       quotes: [
         {
           text: "I don't see anything indicating it supports VST",

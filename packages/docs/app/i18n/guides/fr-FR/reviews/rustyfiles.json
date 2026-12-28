@@ -361,12 +361,12 @@
       "t": "Documentation de RustyFiles"
     },
     "rev:rustyfiles:rep:fb[0].love": {
-      "h": "2b9b9054350c",
-      "t": "Un testeur Windows a apprécié **la rapidité d’affichage des miniatures des photos** pendant le défilement."
+      "h": "77da2029247a",
+      "t": "**Des vignettes photo rapides** lors du défilement des dossiers sous Windows."
     },
     "rev:rustyfiles:rep:fb[0].miss": {
-      "h": "d7865753d03c",
-      "t": "Sous Windows 11, une personne n’arrivait parfois pas à **commencer à faire glisser un fichier ou un dossier**."
+      "h": "68a11a19ed3d",
+      "t": "**Un glisser-déposer fiable** des fichiers et dossiers sous Windows 11."
     },
     "rev:rustyfiles:rep:fb[0].q[0].text": {
       "h": "ecd655053235",
