@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:todoist:lead": {
-      "h": "b780e6443af4",
-      "t": "**在 Super Productivity 裡，「every friday」前面需要加 @。** Vikunja 可以每週重複任務，卻選不了每月的第三個星期五。"
+      "h": "0f0f43ce90a4",
+      "t": "**任務從 Todoist 搬過來後可能還在，卻丟了下一次截止日期。** 你能信任你的週五提醒會繼續重複嗎？"
     },
     "alt:todoist:quickTake": {
       "h": "f01187816b14",

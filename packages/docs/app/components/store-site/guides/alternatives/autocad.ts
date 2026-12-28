@@ -5,7 +5,7 @@ import { works } from "../works";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const autocadAlternatives: AlternativesGuide = {
   slug: "autocad",
-  lead: "**CADCraft let us hatch a panel without filling its holes.** To edit it on the web, bring a DXF file instead of a DWG.",
+  lead: "**You can keep the drawing and still lose parts of the sheets you need to print.** What will your client get when you switch from AutoCAD?",
   quickTake:
     "**AutoCAD** for editable DWG and sheet sets across files. **CADCraft** for solo DXF plans. **LibreCAD** for a free sheet that reuses symbols.",
   overview:

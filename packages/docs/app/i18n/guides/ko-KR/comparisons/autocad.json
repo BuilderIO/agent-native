@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:autocad:lead": {
-      "h": "bba3989ba8ae",
-      "t": "**CADCraft 덕분에 구멍을 채우지 않고 패널을 해칭할 수 있었습니다.** 웹에서 편집하려면 DWG 대신 DXF 파일을 가져오세요."
+      "h": "b19a2282df8c",
+      "t": "**도면은 그대로 유지하면서 인쇄에 필요한 시트의 일부를 잃을 수 있습니다.** AutoCAD에서 전환하면 고객은 무엇을 받게 될까요?"
     },
     "alt:autocad:quickTake": {
       "h": "fb6188fd7565",

@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:chatgpt:lead": {
-      "h": "23fc30418bf8",
-      "t": "**Open WebUI a conservé les titres de nos chats et l'ordre des messages.** Sous Linux, nous avons dû dézipper l'export ChatGPT avant de pouvoir sélectionner le JSON."
+      "h": "74213c6b38c1",
+      "t": "**Quitter ChatGPT ne signifie pas repartir avec un historique de chat vide.** Préférez-vous mener la prochaine conversation sur votre ordinateur portable ou la laisser héberger par quelqu'un d'autre ?"
     },
     "alt:chatgpt:quickTake": {
       "h": "4c2f21bd045e",

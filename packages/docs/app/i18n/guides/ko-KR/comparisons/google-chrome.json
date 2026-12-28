@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:google-chrome:lead": {
-      "h": "9459d11ef882",
-      "t": "**Chrome이 지원을 중단한 확장 프로그램을 계속 쓰려고 Chrome을 떠날 수도 있습니다.** 어떤 브라우저에서 계속 쓸 수 있을까요?"
+      "h": "bcfd840ece1b",
+      "t": "**Chrome을 떠나는 한 가지 이유는 Chrome이 버린 확장을 계속 사용하는 것입니다.** 원래의 uBlock Origin은 어디에서 여전히 사용할 수 있을까요?"
     },
     "alt:google-chrome:quickTake": {
       "h": "cd74b4fedfab",

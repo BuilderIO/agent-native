@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:solidworks:lead": {
-      "h": "0caf09197ed5",
-      "t": "**Nous avons redimensionné un support moteur dans FreeCAD.** Les nouvelles dimensions ont tenu, mais un bord arrondi a perdu sa référence."
+      "h": "48f44db19e5e",
+      "t": "**Un fournisseur peut ouvrir votre pièce et ne toujours avoir aucun moyen de modifier l’esquisse qui l’a façonnée.** Que doit survivre au transfert ?"
     },
     "alt:solidworks:quickTake": {
       "h": "5d4014f856e7",

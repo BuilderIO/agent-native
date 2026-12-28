@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:solidworks:lead": {
-      "h": "0caf09197ed5",
-      "t": "**Wir haben einen Motorträger in FreeCAD neu skaliert.** Die neuen Maße blieben, aber eine abgerundete Kante verlor ihren Bezug."
+      "h": "48f44db19e5e",
+      "t": "**Dein Lieferant kann das Bauteil öffnen und die zugrunde liegende Skizze womöglich trotzdem nicht bearbeiten.** Was muss bei der Übergabe erhalten bleiben?"
     },
     "alt:solidworks:quickTake": {
       "h": "5d4014f856e7",
