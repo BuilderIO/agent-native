@@ -2826,8 +2826,8 @@ Clip of code-server, recorded by us on Dec 25, 2026. The poster is the clip's fi
   Recorded in code-server 4.150.0 (MIT, github.com/coder/code-server) with a made-up sample file. We added the pointer and trimmed pauses between edits.
 
 Second clip of Squoosh, recorded by us on Dec 25, 2026. The poster is the clip's first frame.
-  /store-preview/guides/squoosh/squoosh-quality-clip.mp4, squoosh-quality-clip.webp
-  Recorded in Squoosh (Apache-2.0, squoosh.app). Photo: Heceta Head Lighthouse, Yachats, Oregon. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division (https://www.loc.gov/item/2011630340/).
+  /store-preview/guides/squoosh/squoosh-quality.mp4, squoosh-quality.webp
+  Squoosh web app on loopback with the Heceta Head Lighthouse photograph by Carol M. Highsmith, Library of Congress; Quality 75 down to 11 cuts 374 kB to 48.8 kB. Captured frame by frame and sped up.
 
 openslide-clip.mp4
 openslide-clip.webp

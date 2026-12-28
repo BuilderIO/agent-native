@@ -169,8 +169,8 @@
       "t": "O TinyPNG escolhe as configurações para você. O Squoosh atualiza a prévia dividida conforme você move o controle deslizante, assim você pode decidir se a redução no tamanho do arquivo compensa a perda de detalhes."
     },
     "rev:squoosh:story:quality.clip.alt": {
-      "h": "5d4cc3d66cf1",
-      "t": "Heceta Head Lighthouse aberto no Squoosh. Ao arrastar o controle MozJPEG Quality de 75 para 11, o lado direito fica pixelado e o arquivo diminui de 374 kB para 48.8 kB. Ao voltar o controle para 75, a imagem é restaurada."
+      "h": "def07be9c3bf",
+      "t": "O Squoosh em loopback com a fotografia do Farol Heceta Head de Carol M. Highsmith onde descer o controle deslizante de Quality MozJPEG de 75 para 11 por etapas corta o arquivo de 374 kB para 48.8 kB com céu em blocos e bordas quebradas, arrastar a alça de comparação revela o lado comprimido, e restaurar Quality 75 volta ao início"
     },
     "rev:squoosh:story:transparent.heading": {
       "h": "ab6ceea70df9",
