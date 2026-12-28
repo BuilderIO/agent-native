@@ -258,7 +258,7 @@ export const typoraAlternatives: AlternativesGuide = {
       takeaway:
         "Markdown files move; **themes and some table details do not come along unchanged**.",
       caption:
-        "Zettlr passed 4 of 20 Markdown files. We counted 18 files for the other two editors. MarkText passed 8 and Typora passed 7.",
+        "Keep a backup and check how tables look after you reopen the file.",
       columns: ["Markdown folder", "Tables", "What to expect"],
       rows: [
         {
