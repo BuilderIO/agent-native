@@ -974,6 +974,7 @@ note(
   "/store-preview/guides/pdfcraft-review/pdfcraft-redaction.webp",
   "/store-preview/guides/pdfcraft-review/pdfcraft-forms.mp4",
   "/store-preview/guides/pdfcraft-review/pdfcraft-forms.webp",
+  "/store-preview/guides/openclaw/openclaw-model-picker.webp",
   "/store-preview/guides/comfyui/comfyui-batch-resize-after.webp",
   "/store-preview/guides/comfyui/comfyui-batch-resize-before.webp",
   "/store-preview/guides/vectorcraft/vectorcraft-print-and-type.mp4",

@@ -679,6 +679,14 @@
     "rev:openclaw:story:skills.clip.alt": {
       "h": "42cbd0053570",
       "t": "虛構示範工作區的 Linux 終端機中，cat 顯示 demo-notes SKILL.md 檔案，openclaw skills info demo-notes 在本機辨識該技能且不執行任何內容，然後 clear 回到乾淨的提示字元"
+    },
+    "rev:openclaw:story:browser-and-models.b[3].img[0].alt": {
+      "h": "e04bb99c27b0",
+      "t": "隔離本機設定檔中的 OpenClaw Settings Models 頁面，顯示包括 OpenAI、Anthropic、Google 和 Copilot 在內的 15 個未連線的託管提供商，位於用於 Ollama 和 llmman 的本機 Pull a Model 部分之上，未連線任何帳戶也未傳送任何提示"
+    },
+    "rev:openclaw:story:browser-and-models.b[3].img[0].detail": {
+      "h": "f873c1e1b69c",
+      "t": "模型設定"
     }
   }
 }

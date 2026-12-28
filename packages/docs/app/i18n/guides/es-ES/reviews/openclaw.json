@@ -679,6 +679,14 @@
     "rev:openclaw:story:skills.clip.alt": {
       "h": "42cbd0053570",
       "t": "Una terminal Linux en un espacio de demostración ficticio donde cat muestra el archivo demo-notes SKILL.md y openclaw skills info demo-notes reconoce la habilidad localmente sin ejecutar nada, y luego clear vuelve al indicador limpio"
+    },
+    "rev:openclaw:story:browser-and-models.b[3].img[0].alt": {
+      "h": "e04bb99c27b0",
+      "t": "Página Models de Settings de OpenClaw en un perfil local aislado que muestra 15 proveedores alojados no conectados, incluidos OpenAI, Anthropic, Google y Copilot, sobre la sección local Pull a Model para Ollama y llmman, sin ninguna cuenta conectada ni ningún prompt enviado"
+    },
+    "rev:openclaw:story:browser-and-models.b[3].img[0].detail": {
+      "h": "f873c1e1b69c",
+      "t": "Ajustes de modelos"
     }
   }
 }

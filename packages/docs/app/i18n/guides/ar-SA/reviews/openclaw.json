@@ -679,6 +679,14 @@
     "rev:openclaw:story:skills.clip.alt": {
       "h": "42cbd0053570",
       "t": "طرفية Linux في مساحة عمل تجريبية خيالية حيث يُظهر cat ملف demo-notes SKILL.md ويتعرف openclaw skills info demo-notes على المهارة محليًا دون تنفيذ شيء، ثم يعيد clear الموجه النظيف"
+    },
+    "rev:openclaw:story:browser-and-models.b[3].img[0].alt": {
+      "h": "e04bb99c27b0",
+      "t": "صفحة Models في Settings في OpenClaw في ملف تعريف محلي معزول تعرض 15 مزودًا مستضافًا غير متصل بما في ذلك OpenAI وAnthropic وGoogle وCopilot فوق قسم Pull a Model المحلي الخاص بـ Ollama وllmman، دون اتصال أي حساب أو إرسال أي موجه"
+    },
+    "rev:openclaw:story:browser-and-models.b[3].img[0].detail": {
+      "h": "f873c1e1b69c",
+      "t": "إعدادات النماذج"
     }
   }
 }
