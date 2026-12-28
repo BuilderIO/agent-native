@@ -4894,6 +4894,90 @@ const ptBR = {
     showFirstFeatures: "Mostrar os primeiros {{limit}} recursos",
     showFirstTasks: "Mostrar as primeiras {{limit}} tarefas",
   },
+  psdFidelity: {
+    seeAll: "Ver todos os {{summary}}",
+    resultFiles: "{{count}} arquivos e resultados",
+    viewSourceFile: "Ver arquivo de origem",
+    sample: "Escolha um arquivo de exemplo",
+    psdHeading: "Compatibilidade com PSD",
+    exampleScope:
+      "Compare a cor das nuvens de poeira neste exemplo separado, uma foto em camadas da Nebulosa de Ômega.",
+    omegaName: "Nebulosa de Ômega",
+    omegaSourceLabel: "Baixar o projeto do Hubble",
+    omegaResultText:
+      "Ocultar o ajuste na exposição vermelha deixou as nuvens de poeira quentes azuis nos dois editores.",
+    omegaOriginal: "Original",
+    omegaPhotoCraftMac: "PhotoCraft para Mac",
+    templateMethod:
+      "Usamos modelos gratuitos do Photoshop de dois sites de design na edição web do PhotoCraft, versão 0.24.6, e no Compositor 1.9.5. Comparamos a aparência de cada modelo no app e no Photoshop. Depois, fizemos uma edição no app, salvamos um PSD e o comparamos no Photoshop com a mesma edição feita lá. Um script verificou se cada edição estava presente. Dois revisores de IA compararam as imagens sem saber qual app as gerou. Quando discordaram, um terceiro decidiu. Planejamos 20 modelos, mas apenas 19 passaram nas nossas verificações. Um download era maior que o nosso limite habitual de 100 MB. Depois que outros ficaram de fora, aumentamos o limite para 250 MB para incluí-lo. Principais problemas nos modelos que falharam no PhotoCraft: textura, brilho ou sombreamento ausente ou mais plano ao abrir o arquivo (3). Nos três casos, a cópia salva ficou correta no Photoshop. Principais problemas nos modelos que falharam no Compositor: textura, luz ou sombreamento ausente ou mais plano (7) e cores claramente diferentes (2).",
+    gradeLabel:
+      "O PhotoCraft passou em 17 dos 22 arquivos elegíveis para comparação. O Compositor passou em nove. Cinco desses nove voltaram menos editáveis: um ajuste de cor foi descartado, ou Smart Objects, formas ou camadas de preenchimento viraram pixels comuns. Estes {{total}} pequenos arquivos de exemplo não contam para a nota.",
+    soloGrade:
+      "Estes {{total}} pequenos arquivos de exemplo não contam para a nota. Um ajuste de Matiz/Saturação deixou áreas rosas e verdes cinzentas, embora a maioria das exportações tenha ficado idêntica ou quase idêntica.",
+    soloHandoff:
+      "Todos os 26 PSDs do PhotoCraft reabriram no Photoshop com suas camadas. A única edição foi uma camada vazia, portanto esses resultados não cobrem alterações em máscaras, texto ou filtros.",
+    handoff: "Como os dois apps para Mac se comparam",
+    existing:
+      "Todos os 26 arquivos salvos no PhotoCraft reabriram no Photoshop. A única edição foi uma camada vazia. Padrões e ajustes de Matiz/Saturação ainda podiam alterar as cores.",
+    breakdown: "Quão fielmente o PhotoCraft correspondeu ao Photoshop?",
+    uncounted: "Esses resultados não cobrem imagens 32-bit nem pranchetas.",
+    identical: "Idêntico",
+    accepted: "Pequenas diferenças",
+    outside: "Diferenças maiores",
+    psdGrade: "PhotoCraft · Diferença máxima",
+    compositorPsdGrade: "Compositor · Diferença máxima",
+    pass: "Aprovado",
+    fail: "Reprovado",
+    unscored: "Não comparado",
+    rejected: "Rejeitado",
+    exact: "Exato",
+    sizeDiffers: "Tamanho diferente",
+    bitDepth: "{{depth}}-bit",
+    gradeMethod: "Como verificamos esses arquivos",
+    compareCode: "Código de comparação de pixels",
+    comparison:
+      "Um PSD pode parecer correto e ainda ser mais difícil de editar. Para ser aprovado, a imagem precisava parecer correta nos dois editores e manter uma camada adicionada ao voltar para o Photoshop.",
+    compositor:
+      "O Compositor não conseguiu abrir os três arquivos 32-bit. Ele avisou sobre a maioria das alterações, ignorou camadas de Brilho/Contraste, Exposição, Inverter e Limiar e não mostrou efeito visível para Curvas.",
+    posterScope:
+      "Em exemplos separados, o Compositor 2.1.1 alterou as cores da nebulosa e cortou o nome da cidade, enquanto a versão 1.9.5 transformou o título de um pôster em pixels na exportação. Usamos o app do PhotoCraft para Mac nas comparações de nome da cidade, máscara, recorte e pincel.",
+    sampleScope:
+      "Cada um dos 26 arquivos de exemplo de código aberto isola um recurso, portanto esses resultados não mostram como projetos grandes abrem. Nossa única edição no PhotoCraft 0.24.6 ou no Compositor 2.1.1 para Mac foi uma camada vazia, então não testamos alterações em máscaras, texto ou filtros.",
+    exclusions:
+      "Três arquivos 32-bit precisavam de uma comparação de cores diferente, e uma prancheta foi exportada em tamanhos diferentes. Excluímos esses quatro.",
+    photoshopMisses:
+      "No PhotoCraft, cerca de um em cada dez pixels excedeu o limite em padrões e Matiz/Saturação. As outras três falhas envolveram máscaras, recorte e mesclagem.",
+    omegaResult:
+      "Com o ajuste de exposição vermelha oculto, as exportações da Nebulosa de Ômega no Photoshop e no PhotoCraft para Mac diferiram em no máximo seis níveis por canal de cor.",
+    thresholdKey:
+      "O número abaixo de Aprovado ou Reprovado mostra a maior diferença de cor, seja no app ou de volta no Photoshop depois de salvar. Esses exemplos são separados da arte acima.",
+    psdMethod:
+      "Comparamos os valores de vermelho, verde e azul de cada pixel em uma escala de 0 a 255. As porcentagens abaixo mostram quanto da exportação do PhotoCraft diferiu em mais de oito níveis em qualquer canal.",
+    compositorCopies:
+      "O Compositor 2.1.1 abriu 23 dos mesmos 26 arquivos, ignorando camadas de Brilho/Contraste, Exposição, Inverter e Limiar e sem mostrar efeito para Curvas. Não salvamos cópias que já pareciam erradas.",
+    psdFile: "PSD de origem",
+    threshold: "PhotoCraft · Área fora da tolerância",
+    whatWeChecked: "O que verificamos",
+    switchHeading: "O que posso trazer do Photoshop para {{apps}}?",
+    switchOr: "{{a}} ou {{b}}",
+    switchBring: "O que você traz",
+    switchLead:
+      "**Alguns designs PSD perdem textura, brilho ou sombreamento em outro editor.** Nem o PhotoCraft nem o Compositor reproduzem todos os efeitos do Photoshop.",
+    switchRowTemplates: "Modelos do Photoshop",
+    switchLookedRight: "{{passed}} de {{total}} pareceram corretos",
+    switchRowLayer: "Mover ou ocultar uma camada neles",
+    switchKeptEditable: "Mantido, ainda editável",
+    switchKeptLessEditable: "Mantido, mas menos editável",
+    switchRow32Bit: "PSDs 32-bit",
+    switchOpenedSmall: "Abriu nosso pequeno arquivo de teste",
+    switchDidntOpen: "Não abriu",
+    switchNoteWebSamples:
+      "**Na edição web do PhotoCraft (0.24.6), 12 de 22 pequenos arquivos de exemplo PSD corresponderam exatamente às cores do Photoshop.** Outros cinco ficaram dentro de oito níveis por canal de cor (17 de 22 nessa faixa), excluindo três arquivos 32-bit e um com corte diferente; esses exemplos são separados dos modelos. ",
+    switchNoteResultsLink: "Resultados",
+    switchNoteBackInPs:
+      "**Um arquivo pode parecer diferente no PhotoCraft e ainda ficar correto de volta no Photoshop.** Todos os 23 exemplos de oito bits corresponderam exatamente aos originais de volta no Photoshop. Adicionamos apenas uma camada vazia na edição web. Todos os 26 arquivos reabriram com essa camada, as mesmas dimensões, profundidade de cor e tipos de camada. ",
+    switchNoteBackInPsLink: "Arquivos de volta no Photoshop",
+  },
 } satisfies PluralLocaleMessages;
 
 export default ptBR;

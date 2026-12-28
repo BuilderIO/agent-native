@@ -4931,6 +4931,91 @@ const deDE = {
     showFirstFeatures: "Erste {{limit}} Funktionen anzeigen",
     showFirstTasks: "Erste {{limit}} Aufgaben anzeigen",
   },
+  psdFidelity: {
+    seeAll: "Alle {{summary}} ansehen",
+    resultFiles: "{{count}} Dateien und Ergebnisse",
+    viewSourceFile: "Quelldatei ansehen",
+    sample: "Beispieldatei auswählen",
+    psdHeading: "PSD-Kompatibilität",
+    exampleScope:
+      "Vergleichen Sie die Farbe der Staubwolken in diesem separaten Beispiel, einem Foto des Omeganebels mit mehreren Ebenen.",
+    omegaName: "Omeganebel",
+    omegaSourceLabel: "Hubble-Projekt herunterladen",
+    omegaResultText:
+      "Durch das Ausblenden der Korrektur auf der roten Belichtung verfärbten sich die warmen Staubwolken in beiden Editoren blau.",
+    omegaOriginal: "Original",
+    omegaPhotoCraftMac: "PhotoCraft für Mac",
+    templateMethod:
+      "Wir haben kostenlose Photoshop-Vorlagen von zwei Design-Websites mit der Webversion von PhotoCraft, Version 0.24.6, und Compositor 1.9.5 getestet. Wir verglichen, wie jede Vorlage in der App und in Photoshop aussah. Anschließend nahmen wir eine Änderung in der App vor, speicherten eine PSD und verglichen sie in Photoshop mit derselben dort vorgenommenen Änderung. Ein Skript prüfte, ob jede Änderung vorhanden war. Zwei KI-Prüfer verglichen die Bilder, ohne zu wissen, welche App sie erstellt hatte. Bei Uneinigkeit entschied ein dritter. Geplant waren 20 Vorlagen, aber nur 19 bestanden unsere Prüfungen. Ein Download war größer als unser übliches Limit von 100 MB. Nachdem andere ausgeschieden waren, hoben wir das Limit auf 250 MB an, um ihn einzubeziehen. Hauptprobleme bei den Vorlagen, die in PhotoCraft durchfielen: Textur, Glanz oder Schattierung fehlten oder wirkten beim Öffnen der Datei flacher (3). Bei allen dreien sah die gespeicherte Kopie in Photoshop richtig aus. Hauptprobleme bei den Vorlagen, die in Compositor durchfielen: Textur, Licht oder Schattierung fehlten oder wirkten flacher (7) sowie deutlich abweichende Farben (2).",
+    gradeLabel:
+      "PhotoCraft hat 17 der 22 für den Vergleich geeigneten Dateien bestanden. Compositor bestand neun. Fünf dieser neun kamen schlechter bearbeitbar zurück: Eine Farbkorrektur ging verloren, oder Smart Objects, Formen oder Füllebenen wurden zu einfachen Pixeln. Diese {{total}} kleinen Beispieldateien fließen nicht in eine Bewertung ein.",
+    soloGrade:
+      "Diese {{total}} kleinen Beispieldateien fließen nicht in eine Bewertung ein. Eine Farbton/Sättigung-Korrektur färbte rosa und grüne Bereiche grau, obwohl die meisten Exporte identisch oder nahezu identisch aussahen.",
+    soloHandoff:
+      "Alle 26 PhotoCraft-PSDs ließen sich in Photoshop mit ihren Ebenen wieder öffnen. Die einzige Änderung war eine leere Ebene, daher decken diese Ergebnisse keine Änderungen an Masken, Text oder Filtern ab.",
+    handoff: "Wie die beiden Mac-Apps im Vergleich abschneiden",
+    existing:
+      "Alle 26 in PhotoCraft gespeicherten Dateien ließen sich in Photoshop wieder öffnen. Die einzige Änderung war eine leere Ebene. Muster sowie Farbton/Sättigung-Korrekturen konnten dennoch Farben verschieben.",
+    breakdown: "Wie genau stimmte PhotoCraft mit Photoshop überein?",
+    uncounted:
+      "Diese Ergebnisse decken keine 32-bit-Bilder oder Zeichenflächen ab.",
+    identical: "Identisch",
+    accepted: "Kleine Unterschiede",
+    outside: "Größere Unterschiede",
+    psdGrade: "PhotoCraft · Max. Abweichung",
+    compositorPsdGrade: "Compositor · Max. Abweichung",
+    pass: "Bestanden",
+    fail: "Nicht bestanden",
+    unscored: "Nicht verglichen",
+    rejected: "Abgelehnt",
+    exact: "Exakt",
+    sizeDiffers: "Größe weicht ab",
+    bitDepth: "{{depth}}-bit",
+    gradeMethod: "So haben wir diese Dateien geprüft",
+    compareCode: "Code für den Pixelvergleich",
+    comparison:
+      "Eine PSD kann richtig aussehen und sich dennoch schlechter bearbeiten lassen. Zum Bestehen musste das Bild in beiden Editoren richtig aussehen und eine hinzugefügte Ebene bei der Rückkehr nach Photoshop behalten.",
+    compositor:
+      "Compositor konnte die drei 32-bit-Dateien nicht öffnen. Es warnte vor den meisten Änderungen, übersprang Ebenen für Helligkeit/Kontrast, Belichtung, Umkehren und Schwellenwert und zeigte bei Gradationskurven keinen sichtbaren Effekt.",
+    posterScope:
+      "In separaten Beispielen veränderte Compositor 2.1.1 die Farben des Nebels und schnitt den Stadtnamen ab, während 1.9.5 eine Plakatüberschrift beim Export in Pixel umwandelte. Für die Vergleiche zu Stadtname, Maske, Freistellung und Pinsel verwendeten wir die Mac-App von PhotoCraft.",
+    sampleScope:
+      "Jede der 26 Open-Source-Beispieldateien isoliert eine einzelne Funktion, sodass diese Ergebnisse nicht zeigen, wie sich große Projekte öffnen lassen. Unsere einzige Änderung in PhotoCraft 0.24.6 oder Compositor 2.1.1 für Mac war eine leere Ebene, daher haben wir keine Änderungen an Masken, Text oder Filtern getestet.",
+    exclusions:
+      "Drei 32-bit-Dateien erforderten einen anderen Farbvergleich, und eine Zeichenfläche wurde in unterschiedlichen Größen exportiert. Diese vier haben wir ausgeschlossen.",
+    photoshopMisses:
+      "In PhotoCraft überschritt etwa jeder zehnte Pixel den Grenzwert bei Mustern und Farbton/Sättigung. Die anderen drei Abweichungen betrafen Masken, Schnittmasken und Mischmodi.",
+    omegaResult:
+      "Bei ausgeblendeter Korrektur der roten Belichtung wichen die Exporte des Omeganebels aus Photoshop und PhotoCraft auf dem Mac um höchstens sechs Stufen pro Farbkanal voneinander ab.",
+    thresholdKey:
+      "Die Zahl unter Bestanden oder Nicht bestanden zeigt die größere Farbabweichung, entweder in der App oder nach dem Speichern wieder in Photoshop. Diese Beispiele sind von den Grafiken oben getrennt.",
+    psdMethod:
+      "Wir verglichen die Rot-, Grün- und Blauwerte jedes Pixels auf einer Skala von 0 bis 255. Die Prozentwerte unten zeigen, welcher Anteil des PhotoCraft-Exports in einem beliebigen Kanal um mehr als acht Stufen abwich.",
+    compositorCopies:
+      "Compositor 2.1.1 öffnete 23 derselben 26 Dateien, übersprang Ebenen für Helligkeit/Kontrast, Belichtung, Umkehren und Schwellenwert und zeigte bei Gradationskurven keinen Effekt. Kopien, die bereits falsch aussahen, haben wir nicht gespeichert.",
+    psdFile: "Quell-PSD",
+    threshold: "PhotoCraft · Bereich außerhalb der Toleranz",
+    whatWeChecked: "Was wir geprüft haben",
+    switchHeading: "Was kann ich aus Photoshop zu {{apps}} mitnehmen?",
+    switchOr: "{{a}} oder {{b}}",
+    switchBring: "Was Sie mitbringen",
+    switchLead:
+      "**Manche PSD-Designs verlieren in einem anderen Editor Textur, Glanz oder Schattierung.** Weder PhotoCraft noch Compositor bildet jeden Photoshop-Effekt identisch ab.",
+    switchRowTemplates: "Photoshop-Vorlagen",
+    switchLookedRight: "{{passed}} von {{total}} sahen richtig aus",
+    switchRowLayer: "Eine Ebene darin verschieben oder ausblenden",
+    switchKeptEditable: "Beibehalten, weiterhin bearbeitbar",
+    switchKeptLessEditable: "Beibehalten, aber schlechter bearbeitbar",
+    switchRow32Bit: "32-bit-PSDs",
+    switchOpenedSmall: "Unsere kleine Testdatei geöffnet",
+    switchDidntOpen: "Ließ sich nicht öffnen",
+    switchNoteWebSamples:
+      "**In der Webversion von PhotoCraft (0.24.6) stimmten 12 von 22 kleinen PSD-Beispieldateien exakt mit den Photoshop-Farben überein.** Fünf weitere lagen innerhalb von acht Stufen pro Farbkanal (17 von 22 innerhalb dieses Bereichs), ohne drei 32-bit-Dateien und eine Datei mit anderem Zuschnitt; diese Beispiele sind von den Vorlagen getrennt. ",
+    switchNoteResultsLink: "Ergebnisse",
+    switchNoteBackInPs:
+      "**Eine Datei kann in PhotoCraft anders aussehen und zurück in Photoshop trotzdem richtig wirken.** Alle 23 Acht-Bit-Beispieldateien stimmten zurück in Photoshop exakt mit den Originalen überein. In der Webversion haben wir nur eine leere Ebene hinzugefügt. Alle 26 Dateien ließen sich mit dieser Ebene sowie denselben Abmessungen, Farbtiefen und Ebenentypen wieder öffnen. ",
+    switchNoteBackInPsLink: "Dateien zurück in Photoshop",
+  },
 } satisfies typeof enUS;
 
 export default deDE;

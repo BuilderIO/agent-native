@@ -61,7 +61,7 @@ it.each(DOCS_LOCALES)(
         />,
       );
     }
-    expect(photoshopFilesLinked).toBe(locale === "en-US");
+    expect(photoshopFilesLinked).toBe(true);
     expect([...new Set(missing)]).toEqual([]);
   },
   60000,

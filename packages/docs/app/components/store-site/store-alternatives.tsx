@@ -1426,7 +1426,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
     desktopEditors || hasPrimary || hasGuideTimings(extra);
   const english = isRich(page);
   const words = pageWords(page, guide.slug);
-  const psds = decision && guide.slug === "photoshop";
+  const psds = (Boolean(decision) || english) && guide.slug === "photoshop";
   const sharing = psds ? undefined : words?.compatibility;
   const files = Boolean(psds || sharing);
   const switching = english

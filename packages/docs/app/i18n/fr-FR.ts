@@ -4958,6 +4958,91 @@ const frFR = {
     showFirstFeatures: "Afficher les {{limit}} premières fonctionnalités",
     showFirstTasks: "Afficher les {{limit}} premières tâches",
   },
+  psdFidelity: {
+    seeAll: "Voir tout : {{summary}}",
+    resultFiles: "{{count}} fichiers et résultats",
+    viewSourceFile: "Voir le fichier source",
+    sample: "Choisir un fichier exemple",
+    psdHeading: "Compatibilité PSD",
+    exampleScope:
+      "Comparez la couleur des nuages de poussière dans cet exemple distinct, une photo avec calques de la nébuleuse Oméga.",
+    omegaName: "Nébuleuse Oméga",
+    omegaSourceLabel: "Télécharger le projet Hubble",
+    omegaResultText:
+      "Masquer le réglage sur l’exposition rouge a fait passer les nuages de poussière chauds au bleu dans les deux éditeurs.",
+    omegaOriginal: "Original",
+    omegaPhotoCraftMac: "PhotoCraft pour Mac",
+    templateMethod:
+      "Nous avons utilisé des modèles Photoshop gratuits provenant de deux sites de design avec l’édition web de PhotoCraft, version 0.24.6, et Compositor 1.9.5. Nous avons comparé l’aspect de chaque modèle dans l’application et dans Photoshop. Nous avons ensuite effectué une modification dans l’application, enregistré un fichier PSD et comparé le résultat dans Photoshop avec la même modification effectuée directement dedans. Un script a vérifié que chaque modification était bien présente. Deux évaluateurs IA ont comparé les images sans savoir quelle application les avait générées. En cas de désaccord, un troisième a tranché. Nous avions prévu 20 modèles, mais seuls 19 ont passé nos vérifications. Un téléchargement dépassait notre limite habituelle de 100 Mo. Après le retrait d’autres modèles, nous avons relevé la limite à 250 Mo pour l’inclure. Principaux problèmes dans les modèles ayant échoué dans PhotoCraft : texture, brillance ou ombrage manquant ou plus plat à l’ouverture du fichier (3). Dans les trois cas, la copie enregistrée s’affichait correctement dans Photoshop. Principaux problèmes dans les modèles ayant échoué dans Compositor : texture, lumière ou ombrage manquant ou plus plat (7) et couleurs nettement différentes (2).",
+    gradeLabel:
+      "PhotoCraft a réussi 17 des 22 fichiers éligibles à la comparaison. Compositor en a réussi neuf. Cinq de ces neuf fichiers sont revenus moins modifiables : un réglage de couleur a été supprimé, ou des objets dynamiques, des formes ou des calques de remplissage ont été convertis en simples pixels. Ces {{total}} petits fichiers exemples ne comptent pas pour la note.",
+    soloGrade:
+      "Ces {{total}} petits fichiers exemples ne comptent pas pour la note. Un réglage Teinte/Saturation a transformé des zones roses et vertes en gris, même si la plupart des exports paraissaient identiques ou presque.",
+    soloHandoff:
+      "Les 26 fichiers PSD de PhotoCraft se sont tous rouverts dans Photoshop avec leurs calques. La seule modification était un calque vide, donc ces résultats ne couvrent pas les modifications de masques, de texte ou de filtres.",
+    handoff: "Comparaison des deux applications Mac",
+    existing:
+      "Les 26 fichiers enregistrés dans PhotoCraft se sont tous rouverts dans Photoshop. La seule modification était un calque vide. Les motifs et les réglages Teinte/Saturation pouvaient tout de même décaler les couleurs.",
+    breakdown: "Dans quelle mesure PhotoCraft correspondait-il à Photoshop ?",
+    uncounted:
+      "Ces résultats ne couvrent pas les images 32 bits ni les plans de travail.",
+    identical: "Identique",
+    accepted: "Petites différences",
+    outside: "Différences plus marquées",
+    psdGrade: "PhotoCraft · Différence max",
+    compositorPsdGrade: "Compositor · Différence max",
+    pass: "Réussi",
+    fail: "Échec",
+    unscored: "Non comparé",
+    rejected: "Rejeté",
+    exact: "Exact",
+    sizeDiffers: "Taille différente",
+    bitDepth: "{{depth}} bits",
+    gradeMethod: "Comment nous avons vérifié ces fichiers",
+    compareCode: "Code de comparaison de pixels",
+    comparison:
+      "Un PSD peut sembler correct tout en étant plus difficile à modifier. Pour réussir, l’image devait s’afficher correctement dans les deux éditeurs et conserver un calque ajouté à son retour dans Photoshop.",
+    compositor:
+      "Compositor n’a pas pu ouvrir les trois fichiers 32 bits. Il a affiché un avertissement pour la plupart des modifications, a ignoré les calques Luminosité/Contraste, Exposition, Négatif et Seuil, et n’a montré aucun effet visible pour les Courbes.",
+    posterScope:
+      "Dans des exemples distincts, Compositor 2.1.1 a modifié les couleurs de la nébuleuse et rogné le nom de la ville, tandis que la version 1.9.5 a converti un titre d’affiche en pixels à l’export. Nous avons utilisé l’application Mac de PhotoCraft pour les comparaisons de nom de ville, de masque, de détourage et de pinceau.",
+    sampleScope:
+      "Chacun des 26 fichiers exemples open source isole une seule fonctionnalité, donc ces résultats n’indiquent pas comment les gros projets s’ouvrent. Notre seule modification dans PhotoCraft 0.24.6 ou Compositor 2.1.1 pour Mac a été un calque vide, nous n’avons donc pas testé les modifications de masques, de texte ou de filtres.",
+    exclusions:
+      "Trois fichiers 32 bits nécessitaient une comparaison de couleurs différente, et un plan de travail s’est exporté à des dimensions différentes. Nous avons exclu ces quatre fichiers.",
+    photoshopMisses:
+      "Dans PhotoCraft, environ un pixel sur dix a dépassé la limite pour les motifs et Teinte/Saturation. Les trois autres écarts concernaient les masques, l’écrêtage et la fusion.",
+    omegaResult:
+      "Avec le réglage d’exposition rouge masqué, les exports de la nébuleuse Oméga depuis Photoshop et PhotoCraft sur Mac différaient d’au plus six niveaux par canal de couleur.",
+    thresholdKey:
+      "Le chiffre sous Réussi ou Échec indique la plus grande différence de couleur, soit dans l’application, soit de retour dans Photoshop après enregistrement. Ces échantillons sont distincts des visuels ci-dessus.",
+    psdMethod:
+      "Nous avons comparé les valeurs rouge, vert et bleu de chaque pixel sur une échelle de 0 à 255. Les pourcentages ci-dessous indiquent quelle part de l’export de PhotoCraft différait de plus de huit niveaux sur au moins un canal.",
+    compositorCopies:
+      "Compositor 2.1.1 a ouvert 23 de ces mêmes 26 fichiers, en ignorant les calques Luminosité/Contraste, Exposition, Négatif et Seuil et sans effet visible pour les Courbes. Nous n’avons pas enregistré les copies qui s’affichaient déjà mal.",
+    psdFile: "PSD source",
+    threshold: "PhotoCraft · Zone hors tolérance",
+    whatWeChecked: "Ce que nous avons vérifié",
+    switchHeading: "Que puis-je importer de Photoshop vers {{apps}} ?",
+    switchOr: "{{a}} ou {{b}}",
+    switchBring: "Ce que vous importez",
+    switchLead:
+      "**Certains designs PSD perdent de la texture, de la brillance ou de l’ombrage dans un autre éditeur.** Ni PhotoCraft ni Compositor ne reproduit tous les effets de Photoshop.",
+    switchRowTemplates: "Modèles Photoshop",
+    switchLookedRight: "{{passed}} sur {{total}} s’affichaient correctement",
+    switchRowLayer: "Déplacer ou masquer un calque dedans",
+    switchKeptEditable: "Conservé, toujours modifiable",
+    switchKeptLessEditable: "Conservé, mais moins modifiable",
+    switchRow32Bit: "PSD 32 bits",
+    switchOpenedSmall: "A ouvert notre petit fichier de test",
+    switchDidntOpen: "Ne s’est pas ouvert",
+    switchNoteWebSamples:
+      "**Dans l’édition web de PhotoCraft (0.24.6), 12 des 22 petits échantillons PSD correspondaient exactement aux couleurs de Photoshop.** Cinq autres étaient à moins de huit niveaux par canal de couleur (17 sur 22 dans cette plage), en excluant trois fichiers 32 bits et un fichier au recadrage différent ; ces échantillons sont distincts des modèles. ",
+    switchNoteResultsLink: "Résultats",
+    switchNoteBackInPs:
+      "**Un fichier peut paraître différent dans PhotoCraft et pourtant s’afficher correctement de retour dans Photoshop.** Les 23 échantillons 8 bits correspondaient tous exactement aux originaux de retour dans Photoshop. Nous avons seulement ajouté un calque vide dans l’édition web. Les 26 fichiers se sont tous rouverts avec ce calque, les mêmes dimensions, la même profondeur de couleur et les mêmes types de calques. ",
+    switchNoteBackInPsLink: "Fichiers de retour dans Photoshop",
+  },
 } satisfies PluralLocaleMessages;
 
 export default frFR;
