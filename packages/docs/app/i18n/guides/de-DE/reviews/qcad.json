@@ -41,8 +41,8 @@
       "t": "**QCAD Community funktioniert am besten für eine eigenständige Zeichnung.** Du kannst Kanten trimmen, einen Ring schraffieren und Kopien um ein Zentrum drehen.\n\nDu brauchst Professional, um andere Zeichnungen zu verknüpfen, benannte Bemaßungsstile zu speichern oder Ansichtsfenster zu einem Blatt hinzuzufügen.\n\nViele der fehlenden Zeilen sind AutoCADs Werkzeuge für 3D-Arbeit, verknüpfte Tabellen und Projekte mit vielen Blättern."
     },
     "rev:qcad:takeaway": {
-      "h": "6ae9b304e50f",
-      "t": "**Verwende QCAD Community für eigenständige DXF-Zeichnungen und einblättrige PDFs.** Du kannst Koordinaten eingeben, Details wiederholen und den Maßstab selbst festlegen.\n\nDie DWG-Unterstützung und Links zu anderen Zeichnungen fallen weg, wenn die Professional-Testphase endet.\n\nDie Features-Bewertung spiegelt den Vergleich mit AutoCAD wider, einschließlich 3D-Modellierung und Blattsets. Für einen einfachen 2D-Plan kannst du darauf verzichten.\n\n**Behalte AutoCAD für Aufgaben, die als DWG zurückkommen müssen.** Unsere gespeicherten DXFs verloren die Links zwischen Symbolen und ihren Werten, und Blätter verloren ihre Planbilder."
+      "h": "81e4598678be",
+      "t": "**Verwende QCAD Community für eigenständige DXF-Zeichnungen und einblättrige PDFs.** Du kannst Koordinaten eingeben, Details wiederholen und den Maßstab selbst festlegen.\n\nDie DWG-Unterstützung und Links zu anderen Zeichnungen fallen weg, wenn die Professional-Testphase endet. Wenn du ab und zu DWG brauchst, kostet QCAD Professional einmalig $48.\n\nDie Features-Bewertung spiegelt den Vergleich mit AutoCAD wider, einschließlich 3D-Modellierung und Blattsets. Für einen einfachen 2D-Plan kannst du darauf verzichten.\n\n**Behalte AutoCAD für Aufgaben, die als DWG zurückkommen müssen.** Unsere gespeicherten DXFs verloren die Links zwischen Symbolen und ihren Werten, und Blätter verloren ihre Planbilder."
     },
     "rev:qcad:feedback": {
       "h": "0a4451d54522",

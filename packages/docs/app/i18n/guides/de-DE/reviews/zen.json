@@ -29,8 +29,8 @@
       "t": "**Jedes Projekt kann einen eigenen Space haben.** Zen zeigt die Tabs am Rand an und bietet Ordner für angeheftete Seiten. So können Sie ein Arbeitsprojekt von Ihren Wochenendplänen getrennt halten, ohne ein weiteres Fenster zu öffnen."
     },
     "rev:zen:result": {
-      "h": "b315b33494dd",
-      "t": "**Speichern Sie Ihre nicht angehefteten Links, bevor Sie Arc verlassen.** Auf unserem Mac bot Zen an, Spaces und angeheftete Tabs zu importieren. Wir konnten nicht prüfen, was tatsächlich übertragen wurde."
+      "h": "9f1f7b04c8b1",
+      "t": "**Speichern Sie Ihre nicht angehefteten Links, bevor Sie Arc verlassen.** Zen für Mac bot an, Spaces und angeheftete Tabs zu importieren. Wir konnten nicht prüfen, was tatsächlich übertragen wurde."
     },
     "rev:zen:snag": {
       "h": "2a52955c2dfe",
@@ -41,12 +41,12 @@
       "t": "Funktionen"
     },
     "rev:zen:tradeoff": {
-      "h": "eec65e588259",
-      "t": "Zen bietet Bereiche, Ordner, geteilte Ansicht und Linkvorschauen. **Sie benötigen Firefox-Add-ons anstelle von Chrome-Erweiterungen.** Zwei öffentliche Widevine-Testvideos wurden in Zen 1.28b auf einem Mac abgespielt. Wir haben Netflix nicht ausprobiert."
+      "h": "a58ea5688ff4",
+      "t": "Zen bietet Bereiche, Ordner, geteilte Ansicht und Linkvorschauen. **Sie benötigen Firefox-Add-ons anstelle von Chrome-Erweiterungen.**"
     },
     "rev:zen:takeaway": {
-      "h": "413395308031",
-      "t": "**Probieren Sie Zen aus, wenn Sie Ihre Arc-Seitenleiste zurückhaben möchten.**\n\nZwei öffentliche Widevine-Testvideos wurden in Zen 1.28b auf einem Mac abgespielt. Wir haben Netflix nicht ausprobiert. Behalten Sie einen zweiten Browser, wenn Sie eine Chrome-Erweiterung ohne Firefox-Entsprechung benötigen.\n\nWenn Sie denselben Browser auf Handy und Computer möchten, probieren Sie stattdessen Brave aus."
+      "h": "b021a544b7fe",
+      "t": "**Probieren Sie Zen aus, wenn Sie Ihre Arc-Seitenleiste zurückhaben möchten.**\n\nBehalten Sie einen zweiten Browser, wenn Sie eine Chrome-Erweiterung ohne Firefox-Entsprechung benötigen.\n\nWenn Sie denselben Browser auf Handy und Computer möchten, probieren Sie stattdessen Brave aus."
     },
     "rev:zen:feedback": {
       "h": "a34696b769fd",
@@ -77,8 +77,8 @@
       "t": "**Sie können direkt mit einem Werbeblocker starten.** Zen bietet während der Einrichtung an, die vollständige Version von uBlock Origin zu installieren. Wenn verfügbar, ist sie vorausgewählt. Sie können das Angebot ablehnen."
     },
     "rev:zen:v.bad[0]": {
-      "h": "5ac940fb4124",
-      "t": "**Netflix selbst haben wir nicht ausprobiert.** Ein geschütztes Testvideo lief in Zen 1.28b auf einem Mac. Laut Zen lief geschütztes Video in 1.27.1b nicht."
+      "h": "83402190aa21",
+      "t": "**Es ist noch eine Beta.** Das steht auch auf Zens eigener Download-Seite."
     },
     "rev:zen:v.bad[1]": {
       "h": "5be408a9d911",
@@ -97,8 +97,8 @@
       "t": "Zwei Seiten nebeneinander in Zen, eine mit einem Foto der ganzen Erde und eine mit der Erde über dem Mond, und die Tabs in einer Seitenleiste links"
     },
     "rev:zen:perf": {
-      "h": "a56643c261a0",
-      "t": "**Zen zeichnete eine Seite mit Miniaturansichten viel schneller als Chrome oder Brave** und fertigte auch das lange Handbuch und die große Tabelle als Erster fertig. Chrome und Brave lagen bei allen drei Aufgaben eng beieinander."
+      "h": "80b89a621d60",
+      "t": "**Zen erledigte alle drei Aufgaben schneller als Chrome und Brave.** Der größte Abstand zeigte sich beim Zeichnen von Miniaturen."
     },
     "rev:zen:method[0][0]": {
       "h": "da6c92f1be96",
@@ -441,8 +441,8 @@
       "t": "Hacker News, 2023"
     },
     "rev:zen:note:your-arc-spaces-imported": {
-      "h": "746663b4cef9",
-      "t": "Zen bot auf unserem Mac einen Arc-Import an. Wir konnten ihn nicht mit echten Arc-Spaces testen."
+      "h": "e16e10a9bced",
+      "t": "Zen für Mac bot einen Arc-Import an. Wir konnten ihn nicht mit echten Arc-Spaces testen."
     },
     "rev:zen:note:a-space-for-each-project": {
       "h": "58ad0f324c31",

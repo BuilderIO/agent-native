@@ -5,8 +5,8 @@
       "t": "**Die Zeichnung bleibt beim Wechsel von AutoCAD womöglich erhalten, aber auf den Druckbögen fehlen Teile.** Was bekommt dein Kunde?"
     },
     "alt:autocad:quickTake": {
-      "h": "fb6188fd7565",
-      "t": "**AutoCAD** für bearbeitbare DWG und Blattsätze über Dateien. **CADCraft** für eigene DXF Pläne. **LibreCAD** für ein kostenloses Blatt mit wiederverwendeten Symbolen."
+      "h": "bf02403a0f24",
+      "t": "Nutzen Sie **CADCraft** für DXF-Pläne, die Sie als PDF abgeben. Es befindet sich noch in der Pre-Alpha-Phase. Behalten Sie **AutoCAD**, wenn ein Kunde eine bearbeitbare Zeichnung zurückbraucht."
     },
     "alt:autocad:overview": {
       "h": "d018850a2c08",
@@ -21,8 +21,8 @@
       "t": "**Behalten Sie die Zeichnung in DWG.** Wenn ein Kunde eine bearbeitbare AutoCAD-Datei zurückhaben möchte, können Sie im Originalformat arbeiten. Autodesks eTransmit-Tool bündelt die Zeichnung mit ihren verknüpften Dateien."
     },
     "alt:autocad:orig.bad": {
-      "h": "a1e112a3a8ab",
-      "t": "**Das Abonnement summiert sich.** Autodesk nennt einen US-Arbeitsplatz mit $2,095 pro Jahr oder $260 monatlich. Autodesk bietet auch eine 15-tägige Testversion."
+      "h": "4f8976bb24bb",
+      "t": "**Das Abonnement summiert sich.** Ein US-Arbeitsplatz kostet $2,095 pro Jahr. Das reine 2D-AutoCAD LT kostet $540, und berechtigte Studierende sowie Lehrkräfte können AutoCAD kostenlos nutzen."
     },
     "alt:autocad:orig.slides[0].alt": {
       "h": "9e414883459a",
@@ -45,8 +45,8 @@
       "t": "**Verwalten Sie Blätter über Zeichnungen hinweg.** Autodesks Sheet Set Manager gruppiert die Blätter für ein ganzes Projekt, selbst wenn sie in getrennten Dateien liegen."
     },
     "alt:autocad:orig.rev.bad[0]": {
-      "h": "a1e112a3a8ab",
-      "t": "**Das Abonnement summiert sich.** Autodesk nennt einen US-Arbeitsplatz mit $2,095 pro Jahr oder $260 monatlich. Autodesk bietet auch eine 15-tägige Testversion."
+      "h": "4f8976bb24bb",
+      "t": "**Das Abonnement summiert sich.** Ein US-Arbeitsplatz kostet $2,095 pro Jahr. Das reine 2D-AutoCAD LT kostet $540, und berechtigte Studierende sowie Lehrkräfte können AutoCAD kostenlos nutzen."
     },
     "alt:autocad:orig.rev.bad[1]": {
       "h": "f5f426a6f921",
@@ -121,8 +121,8 @@
       "t": "**Zeigen Sie einen Plan im Maßstab.** Der Guide von CADCraft zeigt, wie man eine maßstabsgetreue Ansicht einer Zeichnung auf ein Blatt legt."
     },
     "alt:autocad:app:cadcraft.bad": {
-      "h": "d91eb9341d58",
-      "t": "**Die hier angebotene Version braucht DXF für AutoCAD-Zeichnungen.** Sie kann keine DWGs öffnen und hat kein autosave, sodass das Schließen des Tabs ungespeicherte Arbeit verlieren kann."
+      "h": "59c179a0cf89",
+      "t": "**Es befindet sich noch in der Pre-Alpha-Phase und erschien erstmals im Oktober 2026.** Die Entwickler raten davon ab, es für Kundenarbeit zu verwenden."
     },
     "alt:autocad:app:cadcraft.slides[0].alt": {
       "h": "3bd69a56820d",
@@ -153,20 +153,20 @@
       "t": "**Ein Panel ausfüllen, ohne die Löcher zu verdecken.** Das Muster auf unserem Panel druckte in Schwarz und blieb in der gespeicherten DXF bearbeitbar."
     },
     "alt:autocad:app:cadcraft.rev.bad[0]": {
+      "h": "59c179a0cf89",
+      "t": "**Es befindet sich noch in der Pre-Alpha-Phase und erschien erstmals im Oktober 2026.** Die Entwickler raten davon ab, es für Kundenarbeit zu verwenden."
+    },
+    "alt:autocad:app:cadcraft.rev.bad[1]": {
       "h": "d91eb9341d58",
       "t": "**Die hier angebotene Version braucht DXF für AutoCAD-Zeichnungen.** Sie kann keine DWGs öffnen und hat kein autosave, sodass das Schließen des Tabs ungespeicherte Arbeit verlieren kann."
     },
-    "alt:autocad:app:cadcraft.rev.bad[1]": {
+    "alt:autocad:app:cadcraft.rev.bad[2]": {
       "h": "f7c73f1d03b6",
       "t": "**Verknüpfte Zeichnungen brauchen die Desktop-App.** Die Web-App lehnte eine DWG-Anlage ab und öffnete ein verknüpftes DXF in einem gesonderten Tab, statt es im Plan zu zeigen."
     },
-    "alt:autocad:app:cadcraft.rev.bad[2]": {
-      "h": "5a8bdf22aa2e",
-      "t": "**AutoCAD-Plotstile lassen sich nicht übertragen.** CADCraft kann binäre CTB- oder STB-Dateien nicht lesen, die steuern, wie Linien auf Papier aussehen."
-    },
     "alt:autocad:app:cadcraft.rev.q[0].text": {
-      "h": "01a433e00a87",
-      "t": "Es ist jetzt mein täglicher Treiber für meine eigenen Projekte"
+      "h": "3a0a4972d5a8",
+      "t": "Weniger Funktionen, klar, aber es macht alles, was ich brauche, außer der .dwg-Schreibunterstützung. Es ist jetzt mein tägliches Werkzeug für meine eigenen Projekte, und ich rechne damit, dass ich in diesem Jahr zum letzten Mal meine AutoCAD-Lizenz für kommerzielle Arbeit bezahle."
     },
     "alt:autocad:app:cadcraft.rev.q[0].source": {
       "h": "dd17cd69c905",
@@ -461,8 +461,8 @@
       "t": "Soll ich QCAD Community oder LibreCAD für DWG-Dateien wählen?"
     },
     "alt:autocad:app:qcad.rev.qa[2].a": {
-      "h": "18b9d1b4811d",
-      "t": "**Weder LibreCAD noch QCAD Community öffneten unsere DWGs.** Das Zurückgeben einer DWG braucht eine andere App, etwa AutoCAD."
+      "h": "a3942447af32",
+      "t": "**Keines von beiden öffnete unsere DWGs.** Die FAQ von LibreCAD verweisen auf den kostenlosen ODA File Converter. Konvertieren Sie die Zeichnung in DXF, bearbeiten Sie sie, konvertieren Sie sie zurück und prüfen Sie das Ergebnis nach Möglichkeit in AutoCAD."
     },
     "alt:autocad:app:qcad.rev.qa[2].sources[0]": {
       "h": "efd84f76d98e",
@@ -729,8 +729,8 @@
       "t": "Ein Nutzer konnte ein von CADCraft gespeichertes DWG in AutoCAD öffnen, konnte Layouts aber nur einmal wechseln. Ein anderer berichtete von Schwierigkeiten, Beschriftungen in CADCraft herausgezoomt zu lesen."
     },
     "cmp:autocad:fb[1].q[0].text": {
-      "h": "01a433e00a87",
-      "t": "Es ist jetzt mein täglicher Treiber für meine eigenen Projekte"
+      "h": "3a0a4972d5a8",
+      "t": "Weniger Funktionen, klar, aber es macht alles, was ich brauche, außer der .dwg-Schreibunterstützung. Es ist jetzt mein tägliches Werkzeug für meine eigenen Projekte, und ich rechne damit, dass ich in diesem Jahr zum letzten Mal meine AutoCAD-Lizenz für kommerzielle Arbeit bezahle."
     },
     "cmp:autocad:fb[1].q[0].source": {
       "h": "dd17cd69c905",
@@ -827,6 +827,10 @@
     "cmp:autocad:qa[4][2]": {
       "h": "6e95123e96bd",
       "t": "CADCrafts Roadmap"
+    },
+    "alt:autocad:app:cadcraft.rev.bad[3]": {
+      "h": "5a8bdf22aa2e",
+      "t": "**AutoCAD-Plotstile lassen sich nicht übertragen.** CADCraft kann binäre CTB- oder STB-Dateien nicht lesen, die steuern, wie Linien auf Papier aussehen."
     }
   }
 }

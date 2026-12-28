@@ -7,7 +7,7 @@ const frFR = {
     intro:
       "Quelle application pourrait remplacer celle que vous utilisez ? Comparez les fonctions et les formats de fichiers pour voir ce qui changerait dans votre travail.",
     linkTitle: "Alternatives à {{product}}",
-    hub: "Alternatives open source",
+    hub: "Alternatives gratuites",
     title: "Alternatives open source à {{product}}",
     compareApps: "Comparer les applications",
     guideTitle: "Meilleures alternatives gratuites à {{product}} en 2027",

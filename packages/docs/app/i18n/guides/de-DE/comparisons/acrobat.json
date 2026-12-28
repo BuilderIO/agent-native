@@ -565,8 +565,8 @@
       "t": "Der integrierte Reader von PdfCraft übersieht Akzente. Prüfen Sie daher Namen wie José. Durch die Installation von Tesseract, einem kostenlosen Texterkenner, kommen weitere Sprachen hinzu. ONLYOFFICE liest keine Scans in einer PDF. Sein Scan-Reader kopiert Text aus einem Bild lediglich in ein Dokument."
     },
     "cmp:acrobat:row:permanent-redaction.note": {
-      "h": "8a06ae5c1cae",
-      "t": "In unserem Test entfernte PdfCraft das Wort von den Seiten. Die Mac-App löschte außerdem ein Foto hinter dem Wort. In einer Kopie aus dem Befehlszeilentool war das Wort noch in verborgenen Bildbeschreibungen enthalten. Verwenden Sie PdfCraft nicht für Scans, Fotos oder wirklich vertrauliche Inhalte. Acrobat behielt das Foto bei. Bei aktivierter normaler Bereinigung entfernte Acrobat auch das verborgene Wort, wandelte aber die meisten Seiten in Bilder ohne auswählbaren Text um. Bei deaktivierter Bereinigung blieb das verborgene Wort erhalten. ONLYOFFICE hat einen Tab Redact, der Text und Seiten schwärzt, alle Vorkommen eines Wortes findet und verborgene Daten wie Metadaten beim Speichern entfernt."
+      "h": "48a35c3039bc",
+      "t": "In unserem Test entfernte PdfCraft das Wort von den Seiten. Die Mac-App löschte außerdem ein Foto hinter dem Wort, und in einer Kopie aus dem Befehlszeilentool war das Wort noch in verborgenen Bildbeschreibungen enthalten. Verwenden Sie es nicht für Scans, Fotos und wirklich vertrauliche Inhalte. Acrobat behielt das Foto bei. Bei aktivierter normaler Bereinigung entfernte es auch das verborgene Wort, wandelte aber die meisten Seiten in Bilder ohne auswählbaren Text um. Bei deaktivierter Bereinigung blieb das verborgene Wort erhalten. Laut ONLYOFFICE schwärzt der Tab Redact Text und Seiten, findet alle Vorkommen eines Wortes und entfernt beim Speichern verborgene Daten wie Metadaten. Wir haben das nicht getestet, prüfen Sie also eine gespeicherte Kopie, bevor Sie ihm private Inhalte anvertrauen."
     },
     "cmp:acrobat:row:trusted-timestamps.note": {
       "h": "786619a5e7ee",
@@ -763,6 +763,14 @@
     "cmp:acrobat:trial.gn[ONLYOFFICE Document Editor]": {
       "h": "e41dfc859647",
       "t": "Auf einem Mac haben wir ONLYOFFICE mit PdfCraft beim Öffnen einer 600-seitigen PDF, beim Springen zwischen Seiten und beim Speichern nach dem Löschen einer Seite verglichen."
+    },
+    "alt:acrobat:app:pdfcraft.rev.bad[3]": {
+      "h": "4fd090295922",
+      "t": "**Das Speichern vieler Seiten kann stillschweigend fehlschlagen.** In der Webversion von PdfCraft lieferte das Speichern der Seiten 100–300 einer 600-seitigen PDF weder eine Datei noch eine Fehlermeldung."
+    },
+    "orig:acrobat:ch[2].fit": {
+      "h": "d2ceabf4a34a",
+      "t": "für eine kostenlose Sammlung von PDF-Tools unter Windows; es ist nicht Open Source"
     }
   }
 }

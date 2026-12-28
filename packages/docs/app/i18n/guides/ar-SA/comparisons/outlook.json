@@ -185,28 +185,28 @@
       "t": "**يناسب MailCraft من يفتقدون Outlook الكلاسيكي**، والاختبار الحقيقي هو ما إذا كان مكان عملك يسمح بتسجيل الدخول إليه."
     },
     "alt:outlook:app:mailcraft.rev.good[0]": {
-      "h": "2724c5f44386",
-      "t": "**احتفظ بأرشيف Outlook الأصلي.** رفض MailCraft 0.19.0 المثبّت عبر Agent-Native ملف .pst الاصطناعي لدينا على Mac. أما أداة سطر الأوامر المنفصلة فاستوردت البريد في اختبار سابق."
-    },
-    "alt:outlook:app:mailcraft.rev.good[1]": {
       "h": "f5efc8799459",
       "t": "**يمكنك ترتيب الاجتماعات في تطبيق سطح المكتب.** يذكر MailCraft أنه يمكنك إرسال الدعوات والرد عليها ومعرفة أوقات فراغ الزملاء مع حساب عمل Microsoft 365، وإضافة رابط Teams."
+    },
+    "alt:outlook:app:mailcraft.rev.good[1]": {
+      "h": "6f341c10bade",
+      "t": "**إنه مهرب من Outlook الجديد.** يحتفظ بالتخطيط الكلاسيكي ولا يكلف شيئًا ويعمل على Windows وMac وLinux."
     },
     "alt:outlook:app:mailcraft.rev.good[2]": {
       "h": "6f341c10bade",
       "t": "**إنه مهرب من Outlook الجديد.** يحتفظ بالتخطيط الكلاسيكي ولا يكلف شيئًا ويعمل على Windows وMac وLinux."
     },
     "alt:outlook:app:mailcraft.rev.bad[0]": {
-      "h": "d99ad76daa3e",
-      "t": "**قد لا تسمح شركتك بدخوله.** رفض حساب عمل لدى أحد الأشخاص لأنه لا يسمح بالتطبيقات الخارجية. اسأل فريق تقنية المعلومات أولًا."
+      "h": "c8847e4ad9b6",
+      "t": "**التطبيق جديد.** صدر MailCraft لأول مرة في أكتوبر 2026."
     },
     "alt:outlook:app:mailcraft.rev.bad[1]": {
-      "h": "8317456cf415",
-      "t": "**قد تعلق الرسائل الصادرة لبعض حسابات Outlook.com في مجلد الصادر.** يحذر صانعو MailCraft من ذلك."
+      "h": "44fcf9429045",
+      "t": "**احتفظ بأرشيف Outlook الأصلي.** رفض MailCraft 0.19.0 في Agent-Native ملف .pst التجريبي لدينا على جهاز Mac. وقد استوردت أداة سطر الأوامر المنفصلة البريد في اختبار سابق."
     },
     "alt:outlook:app:mailcraft.rev.bad[2]": {
-      "h": "5c948ee38f15",
-      "t": "**بعض الأدوات اليومية مفقودة.** لا يوجد زر Snooze ولا Quick Steps ولا Focused Inbox، ولا يمكنه حفظ بريدك مجددًا بصيغة .pst."
+      "h": "d99ad76daa3e",
+      "t": "**قد لا تسمح شركتك بدخوله.** رفض حساب عمل لدى أحد الأشخاص لأنه لا يسمح بالتطبيقات الخارجية. اسأل فريق تقنية المعلومات أولًا."
     },
     "alt:outlook:app:mailcraft.rev.q[0].text": {
       "h": "330ad7bd855a",
@@ -615,6 +615,14 @@
     "alt:outlook:orig.rev.qa[0].sources[0]": {
       "h": "fc263971e9d7",
       "t": "Quick Steps لـ Thunderbird"
+    },
+    "alt:outlook:app:mailcraft.rev.bad[3]": {
+      "h": "8317456cf415",
+      "t": "**قد تعلق الرسائل الصادرة لبعض حسابات Outlook.com في مجلد الصادر.** يحذر صانعو MailCraft من ذلك."
+    },
+    "alt:outlook:app:mailcraft.rev.bad[4]": {
+      "h": "5c948ee38f15",
+      "t": "**بعض الأدوات اليومية مفقودة.** لا يوجد زر Snooze ولا Quick Steps ولا Focused Inbox، ولا يمكنه حفظ بريدك مجددًا بصيغة .pst."
     }
   }
 }

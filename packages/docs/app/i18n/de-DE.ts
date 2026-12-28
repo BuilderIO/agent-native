@@ -7,7 +7,7 @@ const deDE = {
     intro:
       "Welche App könnte deine bisherige ersetzen? Vergleiche Funktionen und Dateiformate und sieh nach, was sich für dich ändern würde.",
     linkTitle: "Alternativen zu {{product}}",
-    hub: "Open-Source-Alternativen",
+    hub: "Kostenlose Alternativen",
     title: "Open-Source-Alternativen zu {{product}}",
     compareApps: "Apps vergleichen",
     guideTitle: "Die besten kostenlosen Alternativen zu {{product}} 2027",

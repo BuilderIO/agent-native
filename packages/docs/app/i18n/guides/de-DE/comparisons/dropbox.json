@@ -5,8 +5,8 @@
       "t": "**Nextcloud braucht einen Server für Freigabelinks im Dropbox-Stil.** Syncthing bewahrt Kopien auf Ihren Computern ohne zentralen Server."
     },
     "alt:dropbox:quickTake": {
-      "h": "e340312492e8",
-      "t": "**Dropbox**, wenn Kunden Ihre Links täglich öffnen. **Nextcloud** für diese Links plus Onlinekopie auf Ihrem Server. **Syncthing** für privaten Abgleich zwischen Ihren Rechnern."
+      "h": "d0a0fef6ca17",
+      "t": "**Google Drive** für einen Link, den jeder öffnen kann. **Nextcloud** zum Teilen über Ihren eigenen Server. **Syncthing** für privaten Abgleich zwischen Ihren Rechnern."
     },
     "alt:dropbox:overview": {
       "h": "b6464aff823a",

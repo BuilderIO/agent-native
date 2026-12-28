@@ -5,8 +5,8 @@
       "t": "**أي نسخة من الملف يجب أن تحتفظ بها؟** يضع VS Code جانبي التعارض فوق النتيجة أثناء الدمج."
     },
     "alt:vs-code:quickTake": {
-      "h": "4580a0a2b877",
-      "t": "**VS Code** لحجم الكتالوج وCopilot وLive Share والدفاتر. **VS Code (OSS)** لوكلاء Open VSX دون Copilot مدمج. **Zed** للسرعة وVim والتعاون المباشر."
+      "h": "6600b1a6bd85",
+      "t": "**VS Code** لحجم الكتالوج وCopilot وLive Share والدفاتر. **VS Code (OSS)** لوكلاء Open VSX. **Zed** للسرعة وVim والتعاون المباشر."
     },
     "alt:vs-code:overview": {
       "h": "27fa375708e3",
@@ -225,8 +225,8 @@
       "t": "ما الفرق بينه وبين VSCodium؟"
     },
     "alt:vs-code:app:code-server.rev.qa[3].a": {
-      "h": "0e487ca45e27",
-      "t": "**يفتح إصدار VS Code (OSS) في Apps & Mods داخل Agent-Native، بينما يفتح VSCodium في نافذته الخاصة.** كلاهما مبني على النواة المفتوحة المصدر لـ VS Code."
+      "h": "3c39192aaaa0",
+      "t": "**الإصدار الموجود في Apps & Mods هو code-server من Coder، ويفتح داخل Agent-Native؛ بينما يفتح VSCodium في نافذته الخاصة.** كلاهما مبني على النواة المفتوحة المصدر لـ VS Code."
     },
     "alt:vs-code:app:code-server.rev.qa[3].sources[0]": {
       "h": "56d02bcd0129",
@@ -733,12 +733,12 @@
       "t": "يشغّلها VS Code (OSS)، لكنه يحصل عليها من كتالوج مفتوح يُسمى Open VSX بدلًا من Microsoft. تتوفر هناك معظم الإضافات الشائعة. لا يستطيع Zed تشغيلها. يستخدم Cursor أيضًا Open VSX، ويستبدل بعض إضافات Microsoft بإضافاته الخاصة."
     },
     "cmp:vs-code:row:ai.note": {
-      "h": "3d60bd33d491",
-      "t": "يتضمن VS Code Copilot. لدى Zed وCursor وكلاؤهما الخاصون. لا يتضمن VS Code (OSS) Copilot. لا تفتح Microsoft الشفرة المصدرية لخدمات Copilot الخلفية، ولا يتضمن إصدار OSS تسجيل دخول Microsoft لاستخدامها."
+      "h": "fca0bc088688",
+      "t": "يتضمن VS Code Copilot. لدى Zed وCursor وكلاؤهما الخاصون. لم نتمكن من تأكيد عمل Copilot في إصدار VS Code (OSS) الذي يثبّته Get."
     },
     "cmp:vs-code:row:predictions.note": {
-      "h": "47b725dcec29",
-      "t": "يقترح Copilot في VS Code تعديلك التالي. يتيح لك Zed اختيار المزوّد. ويقدم Cursor Tab ذلك أيضًا، حتى عبر الملفات. لا يتضمن VS Code (OSS) Copilot، لذا لا يقدم توقعات للتعديلات من تلقاء نفسه."
+      "h": "99c9c20102a4",
+      "t": "يقترح Copilot في VS Code تعديلك التالي. يتيح لك Zed اختيار المزوّد. ويقدم Cursor Tab ذلك أيضًا، حتى عبر الملفات. لم نتمكن من تأكيد أن VS Code (OSS) يوفرها."
     },
     "cmp:vs-code:row:tests.note": {
       "h": "84914aacfa3c",
@@ -821,8 +821,8 @@
       "t": "يمكن لـ VS Code وVS Code (OSS) وZed استخدام نموذج يعمل على جهازك عبر أداة مثل Ollama. بالنسبة إلى VS Code (OSS)، يعني ذلك الجهاز الذي يستضيفه، وتنفّذ إضافة Cline المجانية المهمة. وتعمل Cline في Cursor أيضًا."
     },
     "cmp:vs-code:row:ai-off.note": {
-      "h": "1c532545612f",
-      "t": "لدى VS Code وZed إعداد واحد لإخفاء أدوات الذكاء الاصطناعي المضمّنة. لا يتضمن VS Code (OSS) حزمة Copilot، لذا لا توجد فيه أدوات ذكاء اصطناعي مضمّنة لإخفائها، ويمكن إيقاف عرض الدردشة من الإعدادات. وفي Cursor، يمكنك إيقاف اقتراحات Tab."
+      "h": "efb836a2ce05",
+      "t": "لدى VS Code وZed إعداد واحد لإخفاء أدوات الذكاء الاصطناعي المضمّنة. في VS Code (OSS)، يمكنك إيقاف عرض الدردشة من الإعدادات. وفي Cursor، يمكنك إيقاف اقتراحات Tab."
     },
     "cmp:vs-code:row:browser.note": {
       "h": "9bdc16054579",

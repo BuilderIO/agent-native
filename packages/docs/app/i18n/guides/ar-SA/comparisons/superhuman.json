@@ -85,8 +85,8 @@
       "t": "موقع Superhuman الإلكتروني"
     },
     "alt:superhuman:app:thunderbird.intro": {
-      "h": "12ef13b151f9",
-      "t": "Thunderbird تطبيق بريد مجاني لسطح المكتب من Mozilla **يعمل مع Gmail وMicrosoft 365 ويحتفظ بنسخ دون اتصال**. في المقطع، كلمة Order موجودة أصلاً في Quick Filter مع تحديد 24 رسالة مختلقة، وTag 1 Important يحول الصفوف المحددة إلى اللون الأحمر يدويًا. ثم يمسح Remove All Tags كل وسم من التحديد - إنه يساعد على الفرز، وليس قاعدة تلقائية."
+      "h": "961811936345",
+      "t": "Thunderbird تطبيق بريد مجاني لسطح المكتب من Mozilla **يعمل مع Gmail وMicrosoft 365 ويحتفظ بنسخ دون اتصال**."
     },
     "alt:superhuman:app:thunderbird.slides[0].alt": {
       "h": "1e0045b3a19c",
@@ -309,8 +309,8 @@
       "t": "يمكن لـ Agent-Native Mail نسخ رابط إلى محادثة. لم نجد فيه إمكانية إضافة تعليقات إليها. ويمكن لـ Thunderbird نسخ رابط إلى رسالة، لكنه يفتح في تطبيق بريد لا على صفحة ويب، ولا يمكن لأحد التعليق عليها."
     },
     "cmp:superhuman:row:gmail.note": {
-      "h": "78e7cd649e9a",
-      "t": "تقول صفحة Mail الخاصة بنا إنه يمكنك الاستمرار في استخدام حساب Gmail. ويتصل Thunderbird بحساب Gmail ويعرض مجلد \"All Mail\" الخاص به."
+      "h": "d25fa1e5796a",
+      "t": "فتحنا صندوق وارد Gmail وبحثنا فيه داخل Superhuman. يعمل Agent-Native Mail أيضًا مع Gmail. ويتصل Thunderbird بحساب Gmail ويعرض مجلد \"All Mail\" الخاص به."
     },
     "cmp:superhuman:row:m365.note": {
       "h": "7f61741686d3",

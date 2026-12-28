@@ -185,28 +185,28 @@
       "t": "**MailCraft ist für alle, denen das klassische Outlook fehlt**. Entscheidend ist, ob Sie sich damit bei Ihrem Arbeitsplatz anmelden können."
     },
     "alt:outlook:app:mailcraft.rev.good[0]": {
-      "h": "2724c5f44386",
-      "t": "**Behalten Sie Ihr ursprüngliches Outlook-Archiv.** Das über Agent-Native installierte MailCraft 0.19.0 hat unsere synthetische .pst auf einem Mac abgelehnt. Das separate Befehlszeilenwerkzeug hat in einem früheren Test E-Mails importiert."
-    },
-    "alt:outlook:app:mailcraft.rev.good[1]": {
       "h": "f5efc8799459",
       "t": "**In der Desktop-App können Sie Besprechungen planen.** Mit einem Microsoft 365-Arbeitskonto können Sie laut MailCraft Einladungen senden und beantworten, sehen, wann Ihre Kolleginnen und Kollegen Zeit haben, und einen Teams-Link hinzufügen."
+    },
+    "alt:outlook:app:mailcraft.rev.good[1]": {
+      "h": "6f341c10bade",
+      "t": "**Es ist ein Ausweg aus dem neuen Outlook.** Es behält das klassische Layout, kostet nichts und läuft auf Windows, Mac und Linux."
     },
     "alt:outlook:app:mailcraft.rev.good[2]": {
       "h": "6f341c10bade",
       "t": "**Es ist ein Ausweg aus dem neuen Outlook.** Es behält das klassische Layout, kostet nichts und läuft auf Windows, Mac und Linux."
     },
     "alt:outlook:app:mailcraft.rev.bad[0]": {
-      "h": "d99ad76daa3e",
-      "t": "**Ihr Unternehmen lässt es möglicherweise nicht zu.** Das Arbeitskonto einer Person wurde abgewiesen, weil ihr Arbeitgeber externe Apps nicht erlaubt. Fragen Sie zuerst Ihr IT-Team."
+      "h": "c8847e4ad9b6",
+      "t": "**Es ist neu.** MailCraft erschien erstmals im Oktober 2026."
     },
     "alt:outlook:app:mailcraft.rev.bad[1]": {
-      "h": "8317456cf415",
-      "t": "**Manche Outlook.com-Konten lassen ausgehende Mail im Postausgang stecken.** Die Hersteller von MailCraft warnen davor."
+      "h": "44fcf9429045",
+      "t": "**Behalten Sie Ihr ursprüngliches Outlook-Archiv.** MailCraft 0.19.0 in Agent-Native lehnte unsere Test-.pst auf einem Mac ab. Das separate Befehlszeilentool importierte E-Mails in einem früheren Test."
     },
     "alt:outlook:app:mailcraft.rev.bad[2]": {
-      "h": "5c948ee38f15",
-      "t": "**Einige alltägliche Werkzeuge fehlen.** Es gibt keine Snooze-Schaltfläche, keine Quick Steps und keinen Focused Inbox, und Ihre E-Mails lassen sich nicht als .pst zurückspeichern."
+      "h": "d99ad76daa3e",
+      "t": "**Ihr Unternehmen lässt es möglicherweise nicht zu.** Das Arbeitskonto einer Person wurde abgewiesen, weil ihr Arbeitgeber externe Apps nicht erlaubt. Fragen Sie zuerst Ihr IT-Team."
     },
     "alt:outlook:app:mailcraft.rev.q[0].text": {
       "h": "330ad7bd855a",
@@ -615,6 +615,14 @@
     "alt:outlook:orig.rev.qa[0].sources[0]": {
       "h": "fc263971e9d7",
       "t": "Quick Steps für Thunderbird"
+    },
+    "alt:outlook:app:mailcraft.rev.bad[3]": {
+      "h": "8317456cf415",
+      "t": "**Manche Outlook.com-Konten lassen ausgehende Mail im Postausgang stecken.** Die Hersteller von MailCraft warnen davor."
+    },
+    "alt:outlook:app:mailcraft.rev.bad[4]": {
+      "h": "5c948ee38f15",
+      "t": "**Einige alltägliche Werkzeuge fehlen.** Es gibt keine Snooze-Schaltfläche, keine Quick Steps und keinen Focused Inbox, und Ihre E-Mails lassen sich nicht als .pst zurückspeichern."
     }
   }
 }

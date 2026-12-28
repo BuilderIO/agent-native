@@ -727,6 +727,14 @@
     "cmp:todoist:add[0].gn[Vikunja]": {
       "h": "c598082be917",
       "t": "Esta nota cubre abrir, recargar y buscar en un proyecto con 3.000 tareas. El servidor de Vikunja se ejecutó localmente."
+    },
+    "orig:todoist:ch[0].fit": {
+      "h": "00a6325c05d9",
+      "t": "para listas y recordatorios sencillos y gratuitos; no es de código abierto"
+    },
+    "orig:todoist:ch[1].fit": {
+      "h": "fc0de212854a",
+      "t": "para tareas y vistas de calendario, gratis hasta 9 listas con 99 tareas cada una; no es de código abierto"
     }
   }
 }

@@ -373,8 +373,8 @@
       "t": "La aplicación de escritorio propia de NoteCraft puede importar blocs de OneNote, pero **las imágenes y los trazos del lápiz pueden cambiar al transferirlos**. AFFiNE califica su importación de OneNote como experimental."
     },
     "cmp:onenote:takeaway": {
-      "h": "e5317e3a5eb6",
-      "t": "**Elige la aplicación de escritorio de NoteCraft para abrir cuadernos antiguos** y guarda páginas en carpetas que puedas respaldar. **Elige AFFiNE para empezar de cero** mezclando escritura y bocetos. Quédate con OneNote para cuadernos compartidos o cuando las marcas de lápiz deben quedarse exactamente donde las pusiste.\n\nConsulta con tu centro educativo o empleador antes de llevarte una copia de un cuaderno que les pertenece."
+      "h": "88715362d6b9",
+      "t": "**Descarga la aplicación de escritorio de NoteCraft desde su creador para abrir cuadernos antiguos** y guarda páginas en carpetas que puedas respaldar. La exportación falló en la versión que instalas aquí. **Elige AFFiNE para empezar de cero** mezclando escritura y bocetos. Quédate con OneNote para cuadernos compartidos o cuando las marcas de lápiz deben quedarse exactamente donde las pusiste.\n\nConsulta con tu centro educativo o empleador antes de llevarte una copia de un cuaderno que les pertenece."
     },
     "cmp:onenote:method": {
       "h": "650d249611a6",
@@ -401,16 +401,16 @@
       "t": "La app de escritorio de NoteCraft graba sonido, pero la versión de Agent-Native no puede. AFFiNE graba reuniones, solo en un Mac."
     },
     "cmp:onenote:row:ink-to-text.note": {
-      "h": "391dee083b2b",
-      "t": "La aplicación de escritorio de OneNote puede convertir trazos de lápiz en texto escrito. En nuestro Mac, elegir Ink to Text hizo que NoteCraft 0.0.42 en Agent-Native se cerrara inesperadamente las dos veces. Los trazos de lápiz guardados se conservaron, pero no se convirtieron en texto. La barra de herramientas de pincel de la pizarra de AFFiNE solo cambia el grosor y el color del trazo, y convertir trazos a texto sin formato da como resultado «Brush Stroke» sin leer la escritura a mano."
+      "h": "8f5f29c0adc9",
+      "t": "La aplicación de escritorio de OneNote puede convertir trazos de lápiz en texto escrito. Elegir Ink to Text hizo que NoteCraft 0.0.42 en Agent-Native se cerrara inesperadamente las dos veces en un Mac. Los trazos de lápiz guardados se conservaron, pero no se convirtieron en texto. La barra de herramientas de pincel de la pizarra de AFFiNE solo cambia el grosor y el color del trazo, y convertir trazos a texto sin formato da como resultado «Brush Stroke» sin leer la escritura a mano."
     },
     "cmp:onenote:row:history.note": {
-      "h": "f829a92ee5bb",
-      "t": "La nube gratuita de AFFiNE conserva siete días."
+      "h": "45b34454423b",
+      "t": "En NoteCraft 0.0.42 en Agent-Native, nuestras ediciones sobrevivieron a un reinicio, pero Page Versions solo mostró la página actual. No pudimos restaurar una copia anterior. La nube gratuita de AFFiNE conserva siete días."
     },
     "cmp:onenote:row:search-pictures.note": {
-      "h": "5eea7867e87e",
-      "t": "Tras configurar el lector de texto de NoteCraft, encontró QUERCUS impresa solo en una imagen. Leyó mal tres versiones anteriores de la imagen. La búsqueda de AFFiNE cubre el pie de una imagen, no las palabras de la imagen."
+      "h": "d43408e74ef1",
+      "t": "NoteCraft 0.0.42 en Agent-Native no pudo leer el texto de nuestra imagen porque faltaban los archivos que necesita su lector de texto. AFFiNE solo busca en los pies de imagen."
     },
     "cmp:onenote:row:password.note": {
       "h": "84285e517700",

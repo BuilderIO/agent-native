@@ -241,16 +241,16 @@
       "t": "Alle 20 Arbeitsmappen behielten unsere Bearbeitung, aber **nur sechs sahen in beiden Apps richtig aus**. Ein Nutzer sah eine Reparaturaufforderung für eine Arbeitsmappe mit Bildern."
     },
     "alt:excel:app:gridcraft.rev.bad[1]": {
+      "h": "f84c599ed4ee",
+      "t": "**Aktualisieren Sie vor dem Einfügen großer Tabellen.** In Agent-Native Desktop vor Version 0.2.2395 kann Command-V die meisten Zeilen ohne Fehlermeldung auslassen."
+    },
+    "alt:excel:app:gridcraft.rev.bad[2]": {
       "h": "616b88f02b0c",
       "t": "**Heben Sie den Filter auf, bevor Sie Zeilen löschen.** Sonst können auch die ausgeblendeten Zeilen verloren gehen. Ein Nutzer verlor außerdem Arbeit, als GridCraft ohne Nachfrage geschlossen wurde."
     },
-    "alt:excel:app:gridcraft.rev.bad[2]": {
+    "alt:excel:app:gridcraft.rev.bad[3]": {
       "h": "e25b3c24c21d",
       "t": "**Speichern kann umständlich sein.** In der eigenen Mac-App von GridCraft kann Speichern unter XLSX auslassen oder die App schließen."
-    },
-    "alt:excel:app:gridcraft.rev.bad[3]": {
-      "h": "b2c5529921f1",
-      "t": "**Es gibt keine Excel-Makros, kein Power Query und keine gemeinsame Live-Bearbeitung.** Wenn Ihr Team in einer Datei zusammenarbeitet, ist dies nicht die App dafür."
     },
     "alt:excel:app:gridcraft.rev.q[0].text": {
       "h": "783e323325be",
@@ -365,20 +365,20 @@
       "t": "**Es geht sorgfältig mit Codes in einer CSV-Datei um.** 1-2 blieb, wie es war, und 00123 behielt seine Nullen. Beim Tippen ist das anders: 1-2 wird zu einem Datum und 00123 verliert seine Nullen."
     },
     "alt:excel:app:genoffice.rev.bad[0]": {
+      "h": "e0734b46b874",
+      "t": "**Eine Summe kann veraltet bleiben.** In einer importierten Arbeitsmappe haben wir eine Zahl geändert, und GenOffice Sheets behielt selbst nach dem Neuberechnen die alte Summe bei."
+    },
+    "alt:excel:app:genoffice.rev.bad[1]": {
       "h": "aa4377966b0b",
       "t": "**Speichere eine Kopie, bevor du über Daten einfügst.** In GenOffice Sheets 0.15.893 auf einem Mac haben wir 10.000 Zeilen eingefügt und einmal Command-Z gedrückt. Die Zeilen 122 bis 10.000 waren in der gespeicherten Kopie leer. In der gespeicherten Kopie standen in den Zeilen 5 bis 121 Zahlen anstelle der Formeln. Die Originaldatei blieb intakt."
     },
-    "alt:excel:app:genoffice.rev.bad[1]": {
+    "alt:excel:app:genoffice.rev.bad[2]": {
       "h": "1342fd87ad41",
       "t": "Die meisten gespeicherten Kopien sahen in Excel richtig aus zurück, aber **weniger als die Hälfte sah in GenOffice Sheets selbst richtig aus**."
     },
-    "alt:excel:app:genoffice.rev.bad[2]": {
+    "alt:excel:app:genoffice.rev.bad[3]": {
       "h": "84e51c22b020",
       "t": "**Eine gestaltete Arbeitsmappe kann auf dem Bildschirm schwer zu lesen sein.** In einigen Vorlagen verdeckten schwarze Bereiche den Text in GenOffice Sheets, obwohl die Farben in den gespeicherten Kopien blieben."
-    },
-    "alt:excel:app:genoffice.rev.bad[3]": {
-      "h": "8295a47a0e13",
-      "t": "**Es kann keine Makros ausführen, Power Query aktualisieren oder mehreren Personen gleichzeitig die Bearbeitung erlauben.** Im Dezember 2026 sagte sein Team, gemeinsame Live-Bearbeitung stehe nicht auf der Roadmap."
     },
     "alt:excel:app:genoffice.rev.q[0].text": {
       "h": "74fccb90f676",
@@ -849,8 +849,8 @@
       "t": "Am 28. Dezember 2026 haben wir die Zeiten für Excel 16.118, LibreOffice Calc 26.8.4.1, GenOffice Sheets 0.15.893 und die Web-Edition 0.20.0 von GridCraft in Chrome 159 gemessen. Alle vier liefen auf demselben MacBook Pro mit einem M4 Max, 48 GB Arbeitsspeicher und macOS 27.2. Die Arbeitsmappe enthält 120.000 Zeilen und etwa 600.000 Formeln.\n\nWir haben diese drei Aufgaben ausgewählt, weil alle vier Apps sie abschließen können. Ein früherer Test umfasste auch das Neuberechnen, Filtern, Sortieren und PivotTables, aber GenOffice Sheets berechnete diese Arbeitsmappe nicht neu und weigerte sich, sie zu sortieren oder ihre PivotTable zu aktualisieren. Die Änderung von B2 von 1 auf 1,1 beließ H5 bei 2.471,6 statt 2.718,76, selbst nach dem Neuberechnen und Speichern. GenOffice Sheets meldete, dass die 120.000 Zeilen zu viele zum Sortieren seien.\n\nWir haben echte Klicks und Tastatureingaben verwendet. Das Öffnen beginnt mit dem Klick auf Öffnen und endet mit der letzten großen Änderung in den Zellen. Wir haben die Zeilen als einfachen Text außerhalb der Apps kopiert, und das Einfügen beginnt mit Command-V. Das Speichern umfasst das Warten auf das Speicherfenster und anschließend auf die fertige Datei. Calc zeigt beim Einfügen außerdem ein Importfenster an und fragt beim Speichern nach dem Dateiformat. Das Warten auf diese Fenster zählt, aber die Zeit, die wir für deren Beantwortung aufgewendet haben, zählt nicht.\n\nWir haben die Reihenfolge der Apps in jedem Durchgang geändert und für jede Aufgabe die mittlere Zeit verwendet. Die Einfügezeiten schwankten bei Excel, GridCraft und Calc um mehr als 15 %, ebenso die Speicherzeiten bei Excel, Calc und GenOffice Sheets. Wir haben 10.000 Zeilen eingefügt, da die Web-Edition 0.20.0 von GridCraft größere mit Command-V durchgeführte Einfügungen abschneiden kann. Agent-Native Desktop 0.2.2395 und neuer behebt dies. Wir haben die Web-Edition gemessen, die ihre Entwickler veröffentlichen. Get installiert Agent-Natives eigenen Build derselben Version. Auf einem anderen Mac lagen beide Builds bei allen drei Aufgaben innerhalb von 4 % voneinander.\n\nAndere Programme nutzten während der gewerteten Aufgaben 19 % bis 38 % des Mac-Prozessors. Excel öffnete die Datei in einem größeren Fenster als die anderen Apps. In einer separaten Prüfung machte ein kleineres Fenster es nicht schneller. Wir haben jede Formelanzahl und jede eingefügte Zelle in den gespeicherten Kopien überprüft."
     },
     "cmp:excel:trial.gn[GridCraft]": {
-      "h": "1fa20de40ddc",
-      "t": "Diese Note umfasst das Öffnen, Einfügen und Speichern in der Web-Edition von GridCraft. Sie lässt das Neuberechnen, Filtern, Sortieren und PivotTables aus. Aktualisieren Sie Agent-Native Desktop auf 0.2.2395 oder neuer, bevor Sie große Tabellen in GridCraft einfügen. In älteren Versionen kann Command-V die meisten Zeilen auslassen, ohne dass eine Fehlermeldung erscheint."
+      "h": "b23971b1334a",
+      "t": "Diese Note umfasst das Öffnen, Einfügen und Speichern in der Web-Edition von GridCraft. Sie lässt das Neuberechnen, Filtern, Sortieren und PivotTables aus."
     },
     "cmp:excel:add[1].scope": {
       "h": "24ee31c9ded5",
@@ -1039,6 +1039,26 @@
     "orig:excel:perf.short[aa369bfccc60]": {
       "h": "f3380f7b44bd",
       "t": "Einfügen"
+    },
+    "alt:excel:app:gridcraft.rev.bad[4]": {
+      "h": "b2c5529921f1",
+      "t": "**Es gibt keine Excel-Makros, kein Power Query und keine gemeinsame Live-Bearbeitung.** Wenn Ihr Team in einer Datei zusammenarbeitet, ist dies nicht die App dafür."
+    },
+    "alt:excel:app:genoffice.rev.bad[4]": {
+      "h": "8295a47a0e13",
+      "t": "**Es kann keine Makros ausführen, Power Query aktualisieren oder mehreren Personen gleichzeitig die Bearbeitung erlauben.** Im Dezember 2026 sagte sein Team, gemeinsame Live-Bearbeitung stehe nicht auf der Roadmap."
+    },
+    "orig:excel:ch[0].fit": {
+      "h": "683c30b0b010",
+      "t": "für kostenlose gemeinsame Tabellenkalkulationen online; es ist nicht Open Source"
+    },
+    "orig:excel:ch[1].fit": {
+      "h": "5b931dbb0b23",
+      "t": "für eine kostenlose Open-Source-Tabellenkalkulation, die Excel-Dateien öffnet"
+    },
+    "orig:excel:ch[2].fit": {
+      "h": "788907bc57ba",
+      "t": "für Microsofts eigene kostenlose Browserversion; sie ist nicht Open Source"
     }
   }
 }

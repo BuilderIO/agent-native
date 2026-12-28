@@ -659,6 +659,22 @@
     "cmp:audition:fb[1].q[1].source": {
       "h": "0a1dccdc95a6",
       "t": "Audacity Forum, 2026"
+    },
+    "orig:audition:ch[0].fit": {
+      "h": "539a71332cc8",
+      "t": "für ein vollständiges Mehrspurstudio, $60 für private Nutzung und Kleinunternehmen; es ist nicht Open Source"
+    },
+    "orig:audition:ch[1].fit": {
+      "h": "308fff605e67",
+      "t": "für die kostenlosen Fairlight-Audiotools in einem Videoeditor; es ist nicht Open Source"
+    },
+    "orig:audition:ch[2].fit": {
+      "h": "d1c727b2d195",
+      "t": "für schnelle Bearbeitungen an einer einzelnen Datei, kostenlos, aber nicht Open Source"
+    },
+    "orig:audition:ch[3].fit": {
+      "h": "6d10a1cc5a50",
+      "t": "für Aufnahmen und Mischen auf dem Mac, kostenlos, aber nicht Open Source"
     }
   }
 }

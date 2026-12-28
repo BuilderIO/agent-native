@@ -5,8 +5,8 @@
       "t": "**Dejar ChatGPT no significa empezar con un historial de chat vacío.** ¿Prefieres ejecutar la próxima conversación en tu portátil o que otro la aloje?"
     },
     "alt:chatgpt:quickTake": {
-      "h": "4c2f21bd045e",
-      "t": "**Open WebUI** para tu propio servidor, memoria y prompts programados. **Jan** para un modelo local sin servidor. **ChatGPT** para imágenes, video en vivo y app móvil."
+      "h": "f2f1222e2494",
+      "t": "**Open WebUI** para tu propio servidor, memoria y prompts programados. **Jan** para un modelo local sin servidor. **Gemini** para preguntas rápidas de texto sin iniciar sesión. **ChatGPT** para imágenes, vídeo en vivo y app móvil."
     },
     "alt:chatgpt:overview": {
       "h": "e7de0c28406c",
@@ -739,6 +739,38 @@
     "cmp:chatgpt:speed[Open WebUI]": {
       "h": "5ec5824b87f1",
       "t": "Esta nota cubre la edición de un borrador frente a ChatGPT. La prueba de chats guardados con Jan usó otro Mac y otras tareas."
+    },
+    "orig:chatgpt:ch[1].chk": {
+      "h": "7c05274264fb",
+      "t": "diciembre de 2026"
+    },
+    "orig:chatgpt:ch[3].chk": {
+      "h": "7c05274264fb",
+      "t": "diciembre de 2026"
+    },
+    "orig:chatgpt:ch[1].fit": {
+      "h": "f8056a0c6fb5",
+      "t": "para crear archivos o ejecutar código en un chat alojado gratuito. No es de código abierto"
+    },
+    "orig:chatgpt:ch[1].src": {
+      "h": "cc78c77260ce",
+      "t": "Precios de Claude"
+    },
+    "orig:chatgpt:ch[2].fit": {
+      "h": "924664657f7e",
+      "t": "para chatear gratis con una cuenta de Microsoft, dentro de unos límites; no es de código abierto"
+    },
+    "orig:chatgpt:ch[3].fit": {
+      "h": "2e8354e46825",
+      "t": "para ejecutar modelos en tu propio ordenador, gratis en casa y en el trabajo; la app no es de código abierto"
+    },
+    "orig:chatgpt:ch[3].src": {
+      "h": "15ac130efe5c",
+      "t": "Aviso de uso gratuito de LM Studio"
+    },
+    "orig:chatgpt:ch[4].fit": {
+      "h": "6ab59ef1b36b",
+      "t": "para una app de escritorio gratuita y de código abierto que se ejecuta en tu dispositivo sin cuenta"
     }
   }
 }

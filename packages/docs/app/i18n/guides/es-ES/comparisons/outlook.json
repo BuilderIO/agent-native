@@ -185,28 +185,28 @@
       "t": "**MailCraft es para quienes echan de menos el Outlook clásico**, y la verdadera prueba es si en su trabajo le permiten iniciar sesión."
     },
     "alt:outlook:app:mailcraft.rev.good[0]": {
-      "h": "2724c5f44386",
-      "t": "**Conserva tu archivo original de Outlook.** MailCraft 0.19.0 instalado a través de Agent-Native rechazó nuestro .pst sintético en un Mac. La herramienta de línea de comandos independiente importó el correo en una prueba anterior."
-    },
-    "alt:outlook:app:mailcraft.rev.good[1]": {
       "h": "f5efc8799459",
       "t": "**Puede organizar reuniones en la aplicación de escritorio.** Con una cuenta de trabajo de Microsoft 365, MailCraft afirma que puede enviar y responder invitaciones y consultar cuándo están disponibles sus compañeros, con un enlace de Teams."
+    },
+    "alt:outlook:app:mailcraft.rev.good[1]": {
+      "h": "6f341c10bade",
+      "t": "**Es una vía de escape del nuevo Outlook.** Mantiene el diseño clásico, no cuesta nada y funciona en Windows, Mac y Linux."
     },
     "alt:outlook:app:mailcraft.rev.good[2]": {
       "h": "6f341c10bade",
       "t": "**Es una vía de escape del nuevo Outlook.** Mantiene el diseño clásico, no cuesta nada y funciona en Windows, Mac y Linux."
     },
     "alt:outlook:app:mailcraft.rev.bad[0]": {
-      "h": "d99ad76daa3e",
-      "t": "**Tu empresa puede no permitirle el acceso.** La cuenta laboral de una persona la rechazó porque su empresa no permite apps externas. Pregunta antes a tu equipo de TI."
+      "h": "c8847e4ad9b6",
+      "t": "**Es nueva.** MailCraft salió por primera vez en octubre de 2026."
     },
     "alt:outlook:app:mailcraft.rev.bad[1]": {
-      "h": "8317456cf415",
-      "t": "**Algunas cuentas de Outlook.com dejan el correo saliente atascado en la bandeja de salida.** Los creadores de MailCraft advierten de ello."
+      "h": "44fcf9429045",
+      "t": "**Conserva tu archivo original de Outlook.** MailCraft 0.19.0 en Agent-Native rechazó nuestro archivo .pst de prueba en un Mac. La herramienta independiente de línea de comandos importó el correo en una prueba anterior."
     },
     "alt:outlook:app:mailcraft.rev.bad[2]": {
-      "h": "5c948ee38f15",
-      "t": "**Faltan algunas herramientas cotidianas.** No hay botón de posponer, Quick Steps ni Focused Inbox, y no puede guardar tu correo de nuevo como un archivo .pst."
+      "h": "d99ad76daa3e",
+      "t": "**Tu empresa puede no permitirle el acceso.** La cuenta laboral de una persona la rechazó porque su empresa no permite apps externas. Pregunta antes a tu equipo de TI."
     },
     "alt:outlook:app:mailcraft.rev.q[0].text": {
       "h": "330ad7bd855a",
@@ -615,6 +615,14 @@
     "alt:outlook:orig.rev.qa[0].sources[0]": {
       "h": "fc263971e9d7",
       "t": "Quick Steps para Thunderbird"
+    },
+    "alt:outlook:app:mailcraft.rev.bad[3]": {
+      "h": "8317456cf415",
+      "t": "**Algunas cuentas de Outlook.com dejan el correo saliente atascado en la bandeja de salida.** Los creadores de MailCraft advierten de ello."
+    },
+    "alt:outlook:app:mailcraft.rev.bad[4]": {
+      "h": "5c948ee38f15",
+      "t": "**Faltan algunas herramientas cotidianas.** No hay botón de posponer, Quick Steps ni Focused Inbox, y no puede guardar tu correo de nuevo como un archivo .pst."
     }
   }
 }

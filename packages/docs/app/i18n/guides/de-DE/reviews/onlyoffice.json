@@ -69,16 +69,16 @@
       "t": "**Prüfen Sie Änderungen einzeln.** Jede Person, die Änderungen vornimmt, erhält eine eigene Farbe. Über der Seite finden Sie „Accept“ und „Reject“."
     },
     "rev:onlyoffice:v.bad[0]": {
+      "h": "42ec13dd00d7",
+      "t": "**Tausende Ersetzungen sind sehr langsam.** Es öffnete ein Dokument mit 836.000 Wörtern schneller als Word, aber das Ersetzen von 5.168 Treffern dauerte über fünf Minuten gegenüber vier Sekunden in Word."
+    },
+    "rev:onlyoffice:v.bad[1]": {
       "h": "871ed1eb5eee",
       "t": "**Gemeinsames Bearbeiten in Echtzeit erfordert einen gemeinsamen Dienst.** ONLYOFFICE bietet eine eigene Cloud mit 2 GB kostenlos, oder Sie verbinden Nextcloud oder Ihren eigenen Server. Wir haben ein Word-Dokument gemeinsam in zwei Browser-Sitzungen auf unserem eigenen ONLYOFFICE Docs-Server bearbeitet. Co-Authoring in Desktop Editors haben wir nicht getestet."
     },
-    "rev:onlyoffice:v.bad[1]": {
+    "rev:onlyoffice:v.bad[2]": {
       "h": "866668be691b",
       "t": "**Verwenden Sie Word weiterhin für den lokalen Seriendruck und VBA-Makros.** Laut ONLYOFFICE ist der Seriendruck nur für Online-Dokumente verfügbar. Die Makros verwenden JavaScript."
-    },
-    "rev:onlyoffice:v.bad[2]": {
-      "h": "9656bc3fde6c",
-      "t": "Eine Person hatte **Schwierigkeiten, einzelne Wörter und Phrasen zu formatieren**."
     },
     "rev:onlyoffice:win.alt": {
       "h": "b3aa44bb9092",
@@ -715,6 +715,10 @@
     "rev:onlyoffice:quickTake": {
       "h": "f4dede00ccaa",
       "t": "Nutze **ONLYOFFICE Document Editor** offline allein. Gemeinsames Bearbeiten erfordert einen verbundenen Dienst oder Server."
+    },
+    "rev:onlyoffice:v.bad[3]": {
+      "h": "9656bc3fde6c",
+      "t": "Eine Person hatte **Schwierigkeiten, einzelne Wörter und Phrasen zu formatieren**."
     }
   }
 }

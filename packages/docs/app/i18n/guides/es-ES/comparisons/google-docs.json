@@ -369,8 +369,8 @@
       "t": "La página de licencia de LibreOffice"
     },
     "alt:google-docs:app:onlyoffice.intro": {
-      "h": "a5fa15c2e2b6",
-      "t": "ONLYOFFICE es una suite ofimática gratuita para tu ordenador que también puede **conectarse a un servicio en la nube o a tu propio servidor**."
+      "h": "de496920128f",
+      "t": "ONLYOFFICE es una suite ofimática gratuita para tu ordenador que también puede **conectarse a la nube gratuita de su creador (2 GB) o a tu propio servidor**."
     },
     "alt:google-docs:app:onlyoffice.slides[0].alt": {
       "h": "ef25646b1b68",
@@ -737,8 +737,8 @@
       "t": "Las cinco te dejan dar un nuevo estilo a los encabezados en todo un documento. Google Docs lo hace con sus títulos y encabezados integrados."
     },
     "cmp:google-docs:row:live-coauthoring.note": {
-      "h": "7da7d9f1e57c",
-      "t": "Google Docs deja que todas escriban en el mismo documento. ONLYOFFICE lo ofrece mediante su propia nube o tu propio servidor, no solo en la app de escritorio gratuita. Con WordCraft, LibreOffice Writer y GenOffice Docs os pasáis archivos de un lado a otro."
+      "h": "7522036c32db",
+      "t": "Google Docs deja que todos escriban en el mismo documento. ONLYOFFICE lo ofrece mediante su propia nube gratuita de 2 GB o tu propio servidor, no solo en la app de escritorio gratuita. Con WordCraft, LibreOffice Writer y GenOffice Docs os pasáis archivos de un lado a otro."
     },
     "cmp:google-docs:row:comments.note": {
       "h": "8e589a0de871",
@@ -1061,8 +1061,8 @@
       "t": "Editar y guardar un archivo Word de 116,000 palabras"
     },
     "cmp:google-docs:trial.summary": {
-      "h": "7cb7bfc0bea2",
-      "t": "**WordCraft y LibreOffice Writer reemplazaron una palabra 3,599 veces, lo deshicieron y guardaron un archivo Word antes que Google Docs en un Mac.** LibreOffice Writer fue el más rápido al reemplazar y guardar, y WordCraft al deshacer. También pensábamos medir el pegado, pero en WordCraft 0.21.0 en la web, pegar con Command-V dejó la página en blanco en nuestros dos intentos."
+      "h": "b4418ca68867",
+      "t": "**WordCraft y LibreOffice Writer reemplazaron una palabra 3,599 veces, lo deshicieron y guardaron un archivo Word antes que Google Docs en un Mac.** LibreOffice Writer fue el más rápido al reemplazar y guardar, y WordCraft al deshacer. Dejamos fuera el pegado porque el texto no aparecía en la edición web de WordCraft que publican sus creadores. En la versión que instala Get, una línea de texto sin formato se pegó con Command-V como debía."
     },
     "cmp:google-docs:trial.method": {
       "h": "4afb1eaa7405",
@@ -1087,6 +1087,10 @@
     "cmp:google-docs:add[0].method": {
       "h": "70ea7bbe3e89",
       "t": "El 27 de diciembre de 2026 medimos Google Docs en Chrome, LibreOffice Writer 26.8.4.1, ONLYOFFICE 10.0.0 y GenOffice Docs 0.14.1121 en un Mac con chip M4 y 16 GB de memoria. Las cuatro abrieron el mismo archivo de Word, con 3.600 párrafos cortos y unas 116.000 palabras. Google Docs funcionaba en línea. Reemplazamos “glacier” por “icefield”, lo deshicimos y guardamos un archivo de Word con el texto reemplazado. El reemplazo empezaba con el clic en Replace All y deshacer, con el atajo de teclado. Ambos terminaban en el último cambio grande en pantalla, seguido de diez segundos de calma que no cuentan. El guardado empezaba con el clic y terminaba cuando el archivo completo estaba en el disco. Comprobamos las palabras de los 24 archivos guardados. Las apps fueron en ese orden en las rondas 1 y 3, y al revés en la 2. En cada tarea cuenta el tiempo central."
+    },
+    "orig:google-docs:ch[0].fit": {
+      "h": "dd3f02615382",
+      "t": "para documentos de código abierto con cifrado de extremo a extremo que varias personas editan juntas; hay servidores públicos gratuitos disponibles"
     }
   }
 }

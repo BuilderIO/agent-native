@@ -373,8 +373,8 @@
       "t": "NoteCrafts eigene Desktop-App kann OneNote-Notizbücher importieren, aber **Bilder und Stiftstriche können sich beim Umzug verändern**. AFFiNE bezeichnet den OneNote-Import als experimentell."
     },
     "cmp:onenote:takeaway": {
-      "h": "e5317e3a5eb6",
-      "t": "**Wähle die Desktop-App von NoteCraft, um alte Notizbücher zu öffnen** und Seiten in Ordnern zu speichern, die du sichern kannst. **Wähle AFFiNE für einen Neuanfang**, der Schreiben und Skizzen mischt. Behalte OneNote für gemeinsame Notizbücher oder wenn Stiftmarkierungen genau dort bleiben müssen, wo du sie gesetzt hast.\n\nFrag bei deiner Schule oder deinem Arbeitgeber nach, bevor du eine Kopie eines Notizbuchs nimmst, das ihnen gehört."
+      "h": "88715362d6b9",
+      "t": "**Lade die Desktop-App von NoteCraft beim Hersteller herunter, um alte Notizbücher zu öffnen** und Seiten in Ordnern zu speichern, die du sichern kannst. Der Export schlug in der Version fehl, die über „Get“ installiert wird. **Wähle AFFiNE für einen Neuanfang**, der Schreiben und Skizzen mischt. Behalte OneNote für gemeinsame Notizbücher oder wenn Stiftmarkierungen genau dort bleiben müssen, wo du sie gesetzt hast.\n\nFrag bei deiner Schule oder deinem Arbeitgeber nach, bevor du eine Kopie eines Notizbuchs nimmst, das ihnen gehört."
     },
     "cmp:onenote:method": {
       "h": "650d249611a6",
@@ -401,16 +401,16 @@
       "t": "Die Desktop-App von NoteCraft nimmt Ton auf, die Agent-Native-Version kann es nicht. AFFiNE nimmt Meetings auf, nur auf einem Mac."
     },
     "cmp:onenote:row:ink-to-text.note": {
-      "h": "391dee083b2b",
-      "t": "Die Desktop-App von OneNote kann Stiftstriche in getippten Text umwandeln. Auf unserem Mac brachte die Auswahl von „Ink to Text“ NoteCraft 0.0.42 in Agent-Native beide Male zum Absturz. Unsere gespeicherten Stiftstriche blieben erhalten, wurden aber nicht in Text umgewandelt. Die Pinsel-Symbolleiste des Whiteboards von AFFiNE ändert nur Strichstärke und Farbe, und das Umwandeln von Strichen in Klartext gibt „Brush Stroke“ aus, ohne Handschrift zu lesen."
+      "h": "8f5f29c0adc9",
+      "t": "Die Desktop-App von OneNote kann Stiftstriche in getippten Text umwandeln. Die Auswahl von „Ink to Text“ brachte NoteCraft 0.0.42 in Agent-Native auf einem Mac beide Male zum Absturz. Unsere gespeicherten Stiftstriche blieben erhalten, wurden aber nicht in Text umgewandelt. Die Pinsel-Symbolleiste des Whiteboards von AFFiNE ändert nur Strichstärke und Farbe, und das Umwandeln von Strichen in Klartext gibt „Brush Stroke“ aus, ohne Handschrift zu lesen."
     },
     "cmp:onenote:row:history.note": {
-      "h": "f829a92ee5bb",
-      "t": "Die kostenlose Cloud von AFFiNE behält sieben Tage."
+      "h": "45b34454423b",
+      "t": "In NoteCraft 0.0.42 in Agent-Native überlebten unsere Änderungen einen Neustart, aber Page Versions listete nur die aktuelle Seite auf. Wir konnten keine frühere Kopie wiederherstellen. Die kostenlose Cloud von AFFiNE behält sieben Tage."
     },
     "cmp:onenote:row:search-pictures.note": {
-      "h": "5eea7867e87e",
-      "t": "Nachdem wir den Textleser von NoteCraft eingerichtet hatten, fand er QUERCUS, das nur in einem Bild gedruckt war. Drei frühere Versionen des Bildes las er falsch. Die Suche von AFFiNE umfasst die Bildunterschrift eines Bildes, nicht die Wörter im Bild."
+      "h": "d43408e74ef1",
+      "t": "NoteCraft 0.0.42 in Agent-Native konnte keinen Text in unserem Bild lesen, weil die Dateien fehlten, die sein Textleser benötigt. AFFiNE durchsucht nur Bildunterschriften."
     },
     "cmp:onenote:row:password.note": {
       "h": "84285e517700",
