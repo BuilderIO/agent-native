@@ -3674,3 +3674,7 @@ guides/graphviz-review/graphviz-arrange.webp
 guides/pdfcraft-review/pdfcraft-redaction.mp4
 guides/pdfcraft-review/pdfcraft-redaction.webp
   PdfCraft web 0.23.2 on loopback with a synthetic field report PDF; PINE-4082 is blacked out by an applied redaction, then undone.
+
+guides/compositor/compositor-daily-editing.mp4
+guides/compositor/compositor-daily-editing.webp
+  Compositor 1.9.5 for Mac with a synthetic layered poster built in the app; WORKSHOP headline text layer is edited to ATELIER then undone. Captured frame by frame and sped up.

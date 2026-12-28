@@ -691,6 +691,10 @@
     "rev:compositor:method[7][0]": {
       "h": "959e3228a011",
       "t": "Photoshop 이미지: 이 파일에서 제목은 이미지이므로 문구를 바꾸려면 글자를 교체해야 합니다."
+    },
+    "rev:compositor:story:daily-editing.clip.alt": {
+      "h": "131851b927e3",
+      "t": "Mac용 Compositor 1.9.5에서 바다와 모래 그라데이션, 태양 원반, WORKSHOP 제목 텍스트 레이어로 만든 합성 레이어 포스터를 보여주며 제목을 더블 클릭하고 ATELIER를 입력하면 레이어 이름은 WORKSHOP으로 유지된 채 캔버스 단어가 편집되고, 실행 취소하면 WORKSHOP으로 복원됩니다"
     }
   }
 }
