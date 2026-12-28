@@ -116,14 +116,14 @@ export const illustratorPerformance = {
 };
 
 export const inkscapeTrial: Trial = {
-  platform: "linux",
+  platform: "mac",
   graded: true,
   summary:
-    "**Recoloring a dense map felt roughly five times slower in Inkscape than in VectorCraft on Linux.** That delay adds up when you try several color schemes.",
+    "**Recoloring part of a dense map felt about three times slower in Inkscape than in VectorCraft.** Opening and saving each took Inkscape less than a second longer.",
   method:
-    "On December 26, 2026, we timed Inkscape 1.4.3 and VectorCraft 0.25.3 in its web edition on the same Linux machine with an NVIDIA L4. VectorCraft ran in Chrome for Testing 159.0.8154.112. We alternated which app went first over three rounds and used the middle time for each job. Each app opened a fresh copy of the 35 MB map, saved it as an SVG in its original colors and then changed the island’s 4,562 red patches to black (23.8 seconds in Inkscape and 4.7 in VectorCraft). This Linux run sets only Inkscape’s grade. VectorCraft keeps its Mac grade, and SVG-Edit opened the map on Linux, but the browser blocked its Save As window. We kept all three Mac grades separate from these times.",
+    "On December 27, 2026, we timed Inkscape 1.4.3 and VectorCraft 0.25.3 in its web edition on an M4 Mac with 16 GB of memory and macOS 26.6.2. VectorCraft ran in Chrome 159. Both did the same three jobs on the same 35 MB map as the Illustrator test, three times each, taking turns, and the middle time counts. As in that test, pauses between steps and typing file names aren’t timed. Each saved SVG held all 19,533 shapes in their original colors. Inkscape’s grade comes from this test. VectorCraft and SVG-Edit keep their grades from the Illustrator test. In one VectorCraft opening, a faint flicker after the file window had finished drawing added about a second, and we took it out. In the first round, we read both save times again from the recordings, because a blinking text cursor and our own typing had been counted.",
   source:
-    "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/drawing-pair/linux.md",
+    "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/drawing-pair/mac-inkscape.md",
   images: [],
   runs: [
     {
@@ -131,17 +131,17 @@ export const inkscapeTrial: Trial = {
       tasks: [
         {
           task: "Open a 35 MB map with 19,533 shapes",
-          ms: [12535.877933, 13082.205656, 12587.430235],
+          ms: [4217, 4261, 4301],
           rounds: [1, 2, 3],
         },
         {
           task: "Turn one island black on a 35 MB map",
-          ms: [23663.779179, 23939.894848, 23756.255984],
+          ms: [3833, 3958, 3925],
           rounds: [1, 2, 3],
         },
         {
           task: "Save 19,533 shapes as an editable SVG",
-          ms: [5009.94226, 5006.147716, 4927.591598],
+          ms: [2504, 2541, 2539],
           rounds: [1, 2, 3],
         },
       ],
@@ -151,17 +151,17 @@ export const inkscapeTrial: Trial = {
       tasks: [
         {
           task: "Open a 35 MB map with 19,533 shapes",
-          ms: [6688.368758, 6605.428688, 6695.673299],
+          ms: [3530, 3557, 3648],
           rounds: [1, 2, 3],
         },
         {
           task: "Turn one island black on a 35 MB map",
-          ms: [4770.959037, 4720.574868, 4453.352846],
+          ms: [1288, 1256, 1240],
           rounds: [1, 2, 3],
         },
         {
           task: "Save 19,533 shapes as an editable SVG",
-          ms: [2813.677065, 3969.682186, 3527.754658],
+          ms: [1668, 1613, 1550],
           rounds: [1, 2, 3],
         },
       ],
