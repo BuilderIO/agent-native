@@ -1,5 +1,5 @@
 import { browserPerformance } from "../browser-performance";
-import { braveScroll, clipSlide } from "../clips";
+import { braveScroll, braveVerticalTabs, clipSlide } from "../clips";
 import type { AppGuide } from "../types";
 import { libraryOfCongress } from "../works";
 
@@ -289,6 +289,7 @@ export const brave: AppGuide = {
           ],
         },
       ],
+      clip: braveVerticalTabs,
     },
   ],
   questions: [
