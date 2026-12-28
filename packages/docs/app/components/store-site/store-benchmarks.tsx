@@ -2,33 +2,20 @@ import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 
 import choices from "../../../scripts/store-evidence/ranking.json";
-import { Toggle } from "../website-redesign/ds/toggle";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
-import {
-  benchmarkHref,
-  benchmarkIndex,
-  benchmarkMethodology,
-} from "./benchmark-pages";
+import { benchmarkIndex, benchmarkMethodology } from "./benchmark-pages";
 import { reviewsDirectory } from "./reviews-directory";
 import { alternatives, alternativesPath } from "./store-alternatives-data";
 import { Ranking, type RankingRows } from "./store-benchmark-ranking";
 import { CategoryFilter, categoryFrom } from "./store-category-filter";
-import { storeApps } from "./store-content";
 import { guideScore } from "./store-file-results";
-import { display, letterGrade } from "./store-grade";
 import { StoreDisclaimer } from "./store-parts";
-import { benchmarkFields, rankApps } from "./store-scoring";
+import { rankApps } from "./store-scoring";
 import { useStorePath } from "./store-site-flag";
-import { AppIcon, FeatureCard } from "./store-tiles";
 const copy = {
   pageTitle: benchmarkIndex.title,
-  pick: "Our pick for editing Photoshop files",
-  pickReason:
-    "The poster text stayed editable in Photoshop after a round trip through PhotoCraft. Fine edges on cutouts still needed work.",
-  defaultScore: "Overall with default weights",
-  readReview: "Read review",
   intro:
-    "Which open source apps rank highest when speed or file compatibility matters most to you? Adjust the weights to see the order change. Open an app’s page to check which parts are paid or closed source.",
+    "See how open source apps compare on everyday tasks. Give speed or file compatibility more weight to see how the rankings change.",
   methodology: "How we score apps",
   resources: "Further reading",
   guides: "All comparison guides",
@@ -37,12 +24,10 @@ const copy = {
   original: "Original app",
   anyOriginal: "All",
   compare: "Compare the free {{name}} alternatives",
-  tested: "At least 80% tested",
 };
 
-const wellTested = 80;
 /** The filters in the address, in the order they narrow the list. */
-const filterNames = ["category", "original", "tested"] as const;
+const filterNames = ["category", "original"] as const;
 type Filters = Partial<Record<(typeof filterNames)[number], string>>;
 
 const guides = [...alternatives].sort((a, b) =>
@@ -61,6 +46,7 @@ export function StoreBenchmarks({ rows }: { rows: RankingRows }) {
     setParams(
       (previous) => {
         const next = new URLSearchParams(previous);
+        next.delete("tested");
         for (const name of filterNames) {
           if (!(name in filters)) continue;
           const value = filters[name];
@@ -88,15 +74,9 @@ export function StoreBenchmarks({ rows }: { rows: RankingRows }) {
           ),
         ].sort(([, a], [, b]) => a.localeCompare(b, "en"));
   const original = originals.find(([slug]) => slug === chosen("original"));
-  const tested = chosen("tested") === String(wellTested);
-  const ranked = inCategory.filter(
-    (app) =>
-      (!original || app.slug === original[0]) &&
-      (!tested || app.measured >= wellTested),
-  );
-  const filtered = category !== "all" || tested;
-  const pick = !filtered && everyone.find((row) => row.id === "photocraft");
-  const app = pick && storeApps.find(({ id }) => id === pick.id);
+  const ranked = original
+    ? inCategory.filter((app) => app.slug === original[0])
+    : inCategory;
   const notes = original
     ? []
     : choices.notRanked
@@ -105,7 +85,7 @@ export function StoreBenchmarks({ rows }: { rows: RankingRows }) {
   return (
     <div className="builder-brand-tokens font-[family-name:var(--b-font-sans)] text-[var(--b-text-primary)]">
       <PageSection gridLines="edges" className="overflow-clip!">
-        <GridInner className="flex flex-col gap-12 px-[var(--b-hero-px)] py-10 md:gap-16 md:py-12">
+        <GridInner className="flex flex-col gap-7 px-[var(--b-hero-px)] py-8 md:gap-10 md:py-12">
           <header className="flex flex-wrap items-baseline justify-between gap-3">
             <h1 className="m-0 text-balance text-[clamp(2.25rem,4.6vw,4.25rem)] font-medium leading-[1.03] tracking-[-0.045em]">
               {copy.pageTitle}
@@ -121,38 +101,10 @@ export function StoreBenchmarks({ rows }: { rows: RankingRows }) {
               {copy.intro}
             </p>
           </header>
-          {pick && app && pick.score != null && (
-            <section aria-label={copy.pick} className="space-y-3">
-              <h2 className="m-0 text-lg font-medium">{copy.pick}</h2>
-              <FeatureCard
-                to={benchmarkHref(pick, path)}
-                name={app.name}
-                icon={<AppIcon app={app} size={52} />}
-                action={copy.readReview}
-                summary={copy.pickReason}
-                note={{
-                  text: [
-                    copy.defaultScore + " " + display(pick.score) + "/100",
-                    ...pick.values.flatMap((value, i) =>
-                      value == null
-                        ? []
-                        : [
-                            benchmarkFields[i] +
-                              " " +
-                              letterGrade(value, benchmarkFields[i]),
-                          ],
-                    ),
-                  ].join(" · "),
-                }}
-              />
-            </section>
-          )}
           <Ranking
             rows={ranked}
-            everyone={filtered ? everyone : undefined}
-            onClear={() =>
-              setFilters({ category: "", original: "", tested: "" })
-            }
+            everyone={category !== "all" ? everyone : undefined}
+            onClear={() => setFilters({ category: "", original: "" })}
             notes={notes}
           >
             <CategoryFilter
@@ -162,8 +114,8 @@ export function StoreBenchmarks({ rows }: { rows: RankingRows }) {
                 setFilters({ category: id === "all" ? "" : id, original: "" })
               }
             />
-            <div className="flex w-full flex-wrap items-center gap-x-6 gap-y-3 text-sm">
-              {originals.length > 0 && (
+            {originals.length > 0 && (
+              <div className="flex w-full flex-wrap items-center gap-x-6 gap-y-3 text-sm">
                 <label className="flex items-center gap-2 max-sm:w-full">
                   {copy.original}
                   <select
@@ -181,26 +133,16 @@ export function StoreBenchmarks({ rows }: { rows: RankingRows }) {
                     ))}
                   </select>
                 </label>
-              )}
-              {original && (
-                <Link
-                  to={path(alternativesPath + original[0] + "/")}
-                  className="underline! underline-offset-4 max-sm:py-2"
-                >
-                  {copy.compare.replace("{{name}}", original[1])}
-                </Link>
-              )}
-              <label className="flex cursor-pointer items-center gap-2 max-sm:min-h-11 sm:ms-auto">
-                {copy.tested}
-                <Toggle
-                  label={copy.tested}
-                  checked={tested}
-                  onChange={(on) =>
-                    setFilters({ tested: on ? String(wellTested) : "" })
-                  }
-                />
-              </label>
-            </div>
+                {original && (
+                  <Link
+                    to={path(alternativesPath + original[0] + "/")}
+                    className="underline! underline-offset-4 max-sm:py-2"
+                  >
+                    {copy.compare.replace("{{name}}", original[1])}
+                  </Link>
+                )}
+              </div>
+            )}
           </Ranking>
 
           <section className="border-t border-[var(--b-border-subtle)] pt-6">
