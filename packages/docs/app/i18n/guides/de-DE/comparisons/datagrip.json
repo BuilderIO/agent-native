@@ -693,8 +693,8 @@
       "t": "**DbGate bietet MongoDB kostenlos an.** DBeaver zeigt Ihnen einen visuellen Abfrageplan. Behalten Sie DataGrip, wenn Sie eine Spalte in gespeicherten Abfragen umbenennen möchten."
     },
     "cmp:datagrip:takeaway": {
-      "h": "377ced44b1ec",
-      "t": "Wechseln Sie zu DBeaver, wenn Sie beruflich mit vielen Datenbanktypen arbeiten und eine kostenlose App dafür nutzen möchten.\n\nDbGate Community ist ebenfalls kostenlos für die berufliche Nutzung und unterstützt MongoDB.\n\nBleiben Sie bei DataGrip, wenn Sie den Großteil des Tages komplexes SQL schreiben. **Bei Autovervollständigung, sicherem Umbenennen und Vergleichen kommen die kostenlosen Apps zusammen nicht an den Funktionsumfang heran.**\n\nDataGrip zeigt, welche Abfragen von einer Umbenennung betroffen sind, und erstellt ein Skript, um zwei Schemas anzugleichen. Für bezahlte Arbeit benötigen Sie ein Abonnement, persönliche Projekte sind jedoch kostenlos."
+      "h": "2d4c857bc5ed",
+      "t": "Wechseln Sie zu DBeaver, wenn Sie beruflich mit vielen Datenbanktypen arbeiten und eine kostenlose App dafür nutzen möchten. DbGate schneidet insgesamt etwas besser ab, aber DBeaver deckt mehr vom Funktionsumfang von DataGrip ab.\n\nDbGate Community ist ebenfalls kostenlos für die berufliche Nutzung und unterstützt MongoDB.\n\nBleiben Sie bei DataGrip, wenn Sie den Großteil des Tages komplexes SQL schreiben. **Bei Autovervollständigung, sicherem Umbenennen und Vergleichen kommen die kostenlosen Apps zusammen nicht an den Funktionsumfang heran.**\n\nDataGrip zeigt, welche Abfragen von einer Umbenennung betroffen sind, und erstellt ein Skript, um zwei Schemas anzugleichen. Für bezahlte Arbeit benötigen Sie ein Abonnement, persönliche Projekte sind jedoch kostenlos."
     },
     "cmp:datagrip:method": {
       "h": "a58df6eb1851",

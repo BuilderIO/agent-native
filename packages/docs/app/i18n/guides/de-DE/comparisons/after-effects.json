@@ -663,6 +663,22 @@
     "alt:after-effects:app:effectcraft.slides[3].clip.alt": {
       "h": "95daf58e058b",
       "t": "Die Diagrammansicht von EffectCraft unter der Zeitleiste mit Geschwindigkeitsgriffen an einer Kurve."
+    },
+    "orig:after-effects:ch[0].fit": {
+      "h": "8932a3f505ba",
+      "t": "für Motion Graphics auf Mac und Windows, kostenlos für Einzelpersonen, aber nicht Open Source"
+    },
+    "orig:after-effects:ch[1].fit": {
+      "h": "1d8afc4da2b4",
+      "t": "für 3D-Titel und Compositing, kostenlos und Open Source"
+    },
+    "orig:after-effects:ch[2].fit": {
+      "h": "54eee91fdcc6",
+      "t": "für knotenbasiertes Compositing, kostenlos und Open Source"
+    },
+    "orig:after-effects:ch[3].fit": {
+      "h": "6a2c0dfc3d29",
+      "t": "für Motion Graphics und Compositing, kostenlos, aber nicht Open Source"
     }
   }
 }

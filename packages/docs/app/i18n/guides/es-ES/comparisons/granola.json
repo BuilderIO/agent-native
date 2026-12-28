@@ -478,8 +478,8 @@
       "t": "Anarlog guarda archivos PDF, texto, Markdown y Org. Yogurt guarda Markdown. Guardamos un archivo Markdown de cada una, con las notas, el resumen y la transcripción. Granola te envía por correo un CSV con todo tu historial. En Meetily gratuito copias el texto; sus exportaciones de archivo forman parte de Pro."
     },
     "cmp:granola:row:keep-audio.note": {
-      "h": "e0567ea31b86",
-      "t": "Granola nunca guarda el sonido. Meetily guardó audio.wav en nuestro Mac, pero no encontramos ningún reproductor en la app. Abre el archivo en un reproductor de audio para volver a escucharlo. Puedes desactivarlo en Yogurt, o elegir cuánto tiempo lo conserva Anarlog."
+      "h": "07e83fd48809",
+      "t": "Granola nunca guarda el sonido. Meetily para Mac guardó audio.wav, pero no encontramos ningún reproductor en la app. Abre el archivo en un reproductor de audio para volver a escucharlo. Puedes desactivarlo en Yogurt, o elegir cuánto tiempo lo conserva Anarlog."
     },
     "cmp:granola:row:import-audio.note": {
       "h": "96d68ae41bcd",
@@ -708,6 +708,30 @@
     "alt:granola:app:meetily.slides[3].alt": {
       "h": "022c1ce00bd3",
       "t": "App de escritorio Meetily 0.5.1 que importa localmente una grabación de audio sintética donde el diálogo de importación muestra una transcripción con marcas de tiempo que comienza con The Cedar Workshop budget review y luego vuelve a la pantalla de inicio de Meetily"
+    },
+    "orig:granola:ch[0].chk": {
+      "h": "7c05274264fb",
+      "t": "diciembre de 2026"
+    },
+    "orig:granola:ch[1].chk": {
+      "h": "7c05274264fb",
+      "t": "diciembre de 2026"
+    },
+    "orig:granola:ch[0].fit": {
+      "h": "7cc0560a8979",
+      "t": "para un tomador de notas alojado con grabaciones ilimitadas en su plan gratuito; no es de código abierto"
+    },
+    "orig:granola:ch[0].src": {
+      "h": "f74e1f0eaae3",
+      "t": "Precios de Fathom"
+    },
+    "orig:granola:ch[1].fit": {
+      "h": "6ec418626962",
+      "t": "para transcripciones en directo en tu ordenador o móvil, con 300 minutos gratis al mes; no es de código abierto"
+    },
+    "orig:granola:ch[1].src": {
+      "h": "8d39cfb040bd",
+      "t": "Precios de Otter"
     }
   }
 }

@@ -701,12 +701,12 @@
       "t": "¿Cuál es la mejor alternativa gratuita a Google Sheets?"
     },
     "cmp:google-sheets:qa[0][1]": {
-      "h": "2f178ca04764",
-      "t": "**GridCraft encaja para el trabajo en solitario**, aunque las hojas de cálculo pueden cambiar de aspecto. Google Sheets ya es gratuito para los equipos.\n\nUniver Sheets permite a los desarrolladores incorporar una hoja de cálculo en su propia aplicación."
+      "h": "2bd7e04a281a",
+      "t": "**LibreOffice Calc encaja para archivos de Excel privados**, y GridCraft es una alternativa familiar para el trabajo en solitario. Google Sheets ya es gratuito para los equipos.\n\nUniver Sheets permite a los desarrolladores incorporar una hoja de cálculo en su propia aplicación."
     },
     "cmp:google-sheets:qa[0][2]": {
-      "h": "bebed331b4f3",
-      "t": "Obtener GridCraft"
+      "h": "a88643bac6ce",
+      "t": "Descarga LibreOffice"
     },
     "cmp:google-sheets:qa[1][0]": {
       "h": "effda9384632",

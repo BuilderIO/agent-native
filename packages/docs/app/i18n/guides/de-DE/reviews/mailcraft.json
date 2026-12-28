@@ -69,20 +69,20 @@
       "t": "**Meeting-Planung für Microsoft 365-Arbeitskonten.** Die Desktop-App prüft die freien Zeiten von Kollegen, sendet Einladungen mit Teams-Links, verfolgt Antworten und schlägt eine andere Zeit vor, obwohl du keinen Raum buchen kannst."
     },
     "rev:mailcraft:v.bad[0]": {
-      "h": "b3d378f3e0de",
-      "t": "**Außerhalb des Mac öffnet Get ein Browser-Postfach, das sich nicht mit Live-Mail verbinden kann.** Es liest Beispielnachrichten und lokale .eml- oder .mbox-Dateien. Auf einem Mac baut Get die native App aus dem Quellcode und lässt dein Browser-Postfach unangetastet. Live-Konten bleiben in dieser Edition nicht verifiziert."
+      "h": "eecec752a817",
+      "t": "**Außerhalb des Mac öffnet Get ein Browser-Postfach ohne Live-Mail.** Auf einem Mac baut es die Mac-App, in der wir noch kein Live-Konto getestet haben."
     },
     "rev:mailcraft:v.bad[1]": {
+      "h": "c8847e4ad9b6",
+      "t": "**Es ist neu.** MailCraft erschien erstmals im Oktober 2026."
+    },
+    "rev:mailcraft:v.bad[2]": {
       "h": "169567419b96",
       "t": "**Dein Arbeits- oder Outlook.com-Konto könnte Anmeldung oder Senden blockieren.** Ein Arbeitgeber muss möglicherweise Drittanbieter-Apps in Microsoft 365 erlauben, und die Entwickler von MailCraft warnen, dass viele neuere Outlook.com-Konten Mail empfangen, aber nicht senden können."
     },
-    "rev:mailcraft:v.bad[2]": {
+    "rev:mailcraft:v.bad[3]": {
       "h": "db6f640e14c9",
       "t": "**Focused Inbox, Quick Steps und Snooze fehlen.** In der Desktop-App behalten Gmail-Konten die Gruppen von Gmail, während du Regeln für andere Konten selbst erstellen musst."
-    },
-    "rev:mailcraft:v.bad[3]": {
-      "h": "6663c1cbe7c0",
-      "t": "**Still, wenn geschlossen, mit begrenzter Handy-Abdeckung.** Erinnerungen und Benachrichtigungen über neue Mail erscheinen nur, solange MailCraft läuft (eine Einstellung hält die App im Hintergrund am Laufen), geplante Mail geht verspätet raus, wenn die App nicht läuft, und es gibt keine iPhone-App; Android akzeptiert nur Microsoft-Konten."
     },
     "rev:mailcraft:win.alt": {
       "h": "85e53decaec4",
@@ -467,6 +467,10 @@
     "rev:mailcraft:quickTake": {
       "h": "ed4bd5031984",
       "t": "Prüfe die Edition vor dem Wechsel. Außerhalb des Mac öffnet Get **MailCraft** in einem Browser ohne Live-Mail."
+    },
+    "rev:mailcraft:v.bad[4]": {
+      "h": "6663c1cbe7c0",
+      "t": "**Still, wenn geschlossen, mit begrenzter Handy-Abdeckung.** Erinnerungen und Benachrichtigungen über neue Mail erscheinen nur, solange MailCraft läuft (eine Einstellung hält die App im Hintergrund am Laufen), geplante Mail geht verspätet raus, wenn die App nicht läuft, und es gibt keine iPhone-App; Android akzeptiert nur Microsoft-Konten."
     }
   }
 }

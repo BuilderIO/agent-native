@@ -9,8 +9,8 @@
       "t": "Geprüft im Dezember 2026 · T3 Code 0.1.17 (Beta) · Mac, Windows und Linux"
     },
     "rev:t3:intro": {
-      "h": "1241838f7065",
-      "t": "T3 Code ist ein kostenloser Posteingang für Coding-Agenten. Mit den Smartphone-Apps können Sie auch unterwegs nach dem Rechten sehen. **Was hält die Arbeit am Laufen, wenn Sie den Laptop zuklappen?**"
+      "h": "cc64a89e0283",
+      "t": "T3 Code ist ein kostenloser Posteingang für Coding-Agenten. Mit den Smartphone-Apps können Sie auch unterwegs nach dem Rechten sehen. Agent-Native Desktop, unsere eigene App, basiert auf T3 Code. **Was hält die Arbeit am Laufen, wenn Sie den Laptop zuklappen?**"
     },
     "rev:t3:choice": {
       "h": "1bacb52c602f",
@@ -45,8 +45,8 @@
       "t": "Mit beiden Apps können Sie Agenten parallel ausführen, ihre Änderungen überprüfen und einen Pull Request zusammenführen. **Auf Conductor Cloud müssen Sie verzichten.** Wenn Ihr Laptop während einer laufenden Aufgabe geschlossen bleiben soll, müssen Sie T3 Code auf einem anderen Computer oder Server ausführen, der eingeschaltet bleibt."
     },
     "rev:t3:takeaway": {
-      "h": "c511634880e0",
-      "t": "**Wechseln Sie zu T3 Code, wenn Sie mit Windows oder Linux arbeiten**, ein Android-Smartphone nutzen oder eine quelloffene App möchten, die Sie anpassen können.\n\n**Bleiben Sie bei Conductor, wenn Ihre Agenten in der Cloud laufen sollen**, ohne dass Sie einen Computer betreuen müssen, oder wenn Sie die letzten Schritte vor dem Zusammenführen übersichtlich dargestellt haben möchten.\n\nBeide Apps sind auf Ihrem eigenen Computer kostenlos. Sie können T3 Code also eine Woche lang ausprobieren, bevor Sie sich entscheiden.\n\nAgent-Native Desktop, unsere App, basiert auf T3 Code."
+      "h": "f5dd9d0d9863",
+      "t": "**Wechseln Sie zu T3 Code, wenn Sie mit Windows oder Linux arbeiten**, ein Android-Smartphone nutzen oder eine quelloffene App möchten, die Sie anpassen können.\n\n**Bleiben Sie bei Conductor, wenn Ihre Agenten in der Cloud laufen sollen**, ohne dass Sie einen Computer betreuen müssen, oder wenn Sie die letzten Schritte vor dem Zusammenführen übersichtlich dargestellt haben möchten.\n\nBeide Apps sind auf Ihrem eigenen Computer kostenlos. Sie können T3 Code also eine Woche lang ausprobieren, bevor Sie sich entscheiden."
     },
     "rev:t3:activity": {
       "h": "f49a95f4f536",

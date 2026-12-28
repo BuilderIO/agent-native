@@ -701,12 +701,12 @@
       "t": "Was ist die beste kostenlose Alternative zu Google Sheets?"
     },
     "cmp:google-sheets:qa[0][1]": {
-      "h": "2f178ca04764",
-      "t": "**GridCraft eignet sich für Einzelarbeit**, auch wenn Tabellenkalkulationen ihr Aussehen ändern können. Google Sheets ist für Teams bereits kostenlos.\n\nUniver Sheets lässt Entwickler eine Tabellenkalkulation in ihre eigene App einbauen."
+      "h": "2bd7e04a281a",
+      "t": "**LibreOffice Calc eignet sich für private Excel-Dateien**, und GridCraft ist eine vertraute Alternative für Einzelarbeit. Google Sheets ist für Teams bereits kostenlos.\n\nUniver Sheets lässt Entwickler eine Tabellenkalkulation in ihre eigene App einbauen."
     },
     "cmp:google-sheets:qa[0][2]": {
-      "h": "bebed331b4f3",
-      "t": "GridCraft herunterladen"
+      "h": "a88643bac6ce",
+      "t": "LibreOffice herunterladen"
     },
     "cmp:google-sheets:qa[1][0]": {
       "h": "effda9384632",

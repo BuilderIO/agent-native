@@ -153,8 +153,8 @@
       "t": "**Für eine Word-Datei ist eine zusätzliche Einrichtung nötig.** MarkText benötigt ein separates kostenloses Tool namens Pandoc. Dessen Menü muss in den Einstellungen aktiviert werden."
     },
     "alt:typora:app:marktext.rev.bad[3]": {
-      "h": "ba8bf97b8b00",
-      "t": "**Ihr Mac kann MarkText anfangs blockieren.** Der Mac-Download ist unsigniert, sodass macOS sich weigern kann, ihn zu öffnen, bis Sie ihn erlauben."
+      "h": "03f141af9790",
+      "t": "**Unser Mac hat den MarkText-Download blockiert.** Er ist unsigniert, daher müssen Sie ihn möglicherweise erst erlauben, bevor er sich öffnen lässt."
     },
     "alt:typora:app:marktext.rev.q[0].text": {
       "h": "857efd17d06e",

@@ -5,8 +5,8 @@
       "t": "**¿Cantando sobre un loop?** Puedes grabar tu voz en el sitio web de openDAW, pero la versión que instalas con Get la omite."
     },
     "alt:ableton-live:quickTake": {
-      "h": "751c58031a70",
-      "t": "**openDAW** sirve para bocetos de loops y enseñanza en el navegador. **Helio** inicia melodías en el teléfono. **Ableton Live** queda para componer voces y VST."
+      "h": "7a8db4883418",
+      "t": "Prueba **openDAW** por sus instrumentos integrados. Para grabar voces, usa el sitio web. Trae las partes de VST como audio."
     },
     "alt:ableton-live:overview": {
       "h": "b7d362996d65",
@@ -357,8 +357,8 @@
       "t": "**Ninguna de las aplicaciones gratuitas abre Live Sets (.als).** Exporta audio para sonidos terminados y MIDI para las partes que quieras reescribir."
     },
     "alt:ableton-live:compat.table.caption": {
-      "h": "d9ea629efe59",
-      "t": "Helio nos permitió seleccionar un Live Set vacío, pero no lo abrió. No hemos probado el MIDI exportado desde Live."
+      "h": "b59dd3d8eeef",
+      "t": "Helio nos permitió seleccionar un Live Set vacío, pero no lo abrió. Una melodía MIDI corta exportada desde Live entró en Helio con las 8 notas."
     },
     "alt:ableton-live:compat.table.col[0]": {
       "h": "ef0fe3b2c1c6",
@@ -667,6 +667,18 @@
     "cmp:ableton-live:gridIntro": {
       "h": "8618928886f2",
       "t": "**Ableton Live es el único de estos programas que combina grabación de audio, composición de tomas y complementos VST en un solo estudio.** Los tres permiten editar notas, dibujar automatizaciones y exportar una mezcla final.\n\nopenDAW incorpora la activación de loops y la deformación de audio en el navegador, aunque la grabación solo funciona en su sitio web y no carga VST. Helio funciona en un teléfono y admite VST en un ordenador, pero trabaja con notas MIDI en lugar de grabaciones de audio."
+    },
+    "orig:ableton-live:ch[0].fit": {
+      "h": "493756abe326",
+      "t": "para crear canciones en un Mac, gratis pero no de código abierto"
+    },
+    "orig:ableton-live:ch[1].fit": {
+      "h": "c9f8231d8efe",
+      "t": "para ritmos y MIDI en Windows, Mac o Linux, gratis y de código abierto"
+    },
+    "orig:ableton-live:ch[2].fit": {
+      "h": "ea7ef870748a",
+      "t": "para un estudio completo con complementos VST, gratis pero no de código abierto"
     }
   }
 }

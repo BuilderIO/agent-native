@@ -281,8 +281,8 @@
       "t": "**Algunos controles le resultarán familiares.** Lee las instrucciones del proyecto en AGENTS.md, permite elegir los ajustes de aprobación y entorno aislado, y muestra las habilidades, los agentes auxiliares, las herramientas conectadas, los hooks y los plugins en la terminal."
     },
     "alt:claude-code:app:codex-cli.rev.bad[0]": {
-      "h": "4d4aae12f39d",
-      "t": "**No hay forma de deshacer las ediciones de archivos.** Pulsar Esc dos veces retrocede en el chat, pero no restaura los archivos. Guarda tu trabajo en Git y revisa cada cambio. Un modelo local pequeño rompió el código en un intento antes de que una edición posterior superara las pruebas."
+      "h": "709fe48c24bb",
+      "t": "**No hay forma de deshacer las ediciones de archivos.** Pulsar Esc dos veces retrocede en el chat, pero no restaura los archivos. Guarda tu trabajo en Git y revisa cada cambio."
     },
     "alt:claude-code:app:codex-cli.rev.bad[1]": {
       "h": "5f1e0ee0001c",
@@ -755,6 +755,14 @@
     "alt:claude-code:app:opencode.rev.clip.alt": {
       "h": "424dd7fdf5a2",
       "t": "Edición web de OpenCode con un proyecto ficticio de Summit Studio abierto. Al escribir @src/ en el cuadro de mensajes se abre el selector de mención de archivos y se desplaza por archivos TypeScript y CSS; luego se cierra y vacía el campo de redacción."
+    },
+    "orig:claude-code:ch[1].fit": {
+      "h": "20cd4534d173",
+      "t": "para un asistente de terminal gratuito y de código abierto que guarda cada cambio en Git, usando el modelo que elijas"
+    },
+    "orig:claude-code:ch[2].fit": {
+      "h": "6a1059012a0e",
+      "t": "para un agente gratuito y de código abierto que funciona con el modelo que elijas"
     }
   }
 }

@@ -77,20 +77,20 @@
       "t": "**Sie können Ihre Notizen auch ohne NoteCraft lesen.** Die eigene Desktop-App von NoteCraft speichert jede Seite samt Text und Bildern in einem Ordner. Um einen zweiten Computer zu nutzen, legen Sie das Notizbuch in einem Ordner ab, den Sie über Dropbox oder iCloud synchronisieren."
     },
     "rev:notecraft:v.bad[0]": {
+      "h": "c84556cad96f",
+      "t": "**Der Export schlug in Agent-Native fehl.** Das File-Menü fror ein, und beim Löschen einer Seite oder eines Abschnitts erschien ein Papierkorb-Fehler."
+    },
+    "rev:notecraft:v.bad[1]": {
       "h": "4a635c475a00",
       "t": "**Eine Unterstreichung kann auf den falschen Satz zeigen.** Unterstreichungen und Markierungen können etwa zwei Zeilen über den Wörtern sitzen, die sie markierten."
     },
-    "rev:notecraft:v.bad[1]": {
+    "rev:notecraft:v.bad[2]": {
       "h": "d25d35f1768a",
       "t": "**Die Entwickler von NoteCraft nennen es eine frühe Version.** Ihr Computer warnt Sie möglicherweise vor dem Download, weil er nicht mit einem vertrauenswürdigen Zertifikat signiert ist."
     },
-    "rev:notecraft:v.bad[2]": {
+    "rev:notecraft:v.bad[3]": {
       "h": "576f4d50992a",
       "t": "**Teilen und Mitnehmen ist schwierig.** In der eigenen Desktop-App von NoteCraft können zwei Personen denselben Ordner nutzen, müssen sich aber abwechseln. Eine iPhone- oder iPad-App gibt es nicht, und die Android-App ist eine Testversion."
-    },
-    "rev:notecraft:v.bad[3]": {
-      "h": "056e50b9d2f0",
-      "t": "**Behalten Sie das ursprüngliche Notizbuch.** Der separate Importer von NoteCraft wandelt OneNote-Abschnitte um, aber wir haben keinen Weg gefunden, ein bearbeitbares Notizbuch zurückzusenden."
     },
     "rev:notecraft:win.alt": {
       "h": "1abf500756b4",
@@ -217,8 +217,8 @@
       "t": "Kann ich seitenübergreifend suchen, ohne meine Stelle zu verlieren?"
     },
     "rev:notecraft:story:searching-in-notecraft.body": {
-      "h": "3614c4902475",
-      "t": "**Suchergebnisse bleiben neben der offenen Seite.** Du kannst zwischen Treffern wechseln, ohne von vorn zu beginnen.\n\nNach Einrichtung der Texterkennung fand NoteCraft 0.0.44 die richtige Notiz über ein Wort, das nur in einem Bild vorkam. Es las drei frühere Versionen des Bildes falsch, sodass ein fehlendes Ergebnis eine Übereinstimmung nicht ausschließt."
+      "h": "c5bef7f7d638",
+      "t": "**Suchergebnisse bleiben neben der offenen Seite.** Du kannst zwischen Treffern wechseln, ohne von vorn zu beginnen.\n\nNoteCraft 0.0.42 in Agent-Native konnte Text in unserem Bild nicht lesen, weil die Dateien fehlten, die seine Texterkennung benötigt.\n\nMit separat eingerichteter Texterkennung fand NoteCraft 0.0.44 die richtige Notiz über ein Wort, das nur in einem Bild vorkam. Es las drei frühere Versionen des Bildes falsch, sodass ein fehlendes Ergebnis eine Übereinstimmung nicht ausschließt."
     },
     "rev:notecraft:story:searching-in-notecraft.img[0].alt": {
       "h": "131bdfcd44c9",
@@ -293,12 +293,12 @@
       "t": "Für den Webexport von OneNote ist ein persönliches OneDrive-Notizbuch erforderlich. Die eigene Desktop-App von NoteCraft speichert Seiten in Ordnern, aber Send Page konnte in Agent-Native kein Notizbuch exportieren."
     },
     "rev:notecraft:note:ink-to-text": {
-      "h": "23e5a478b3b3",
-      "t": "Auf unserem Mac brachte die Auswahl von „Ink to Text“ NoteCraft 0.0.42 in Agent-Native beide Male zum Absturz. Unsere gespeicherten Stiftstriche blieben erhalten, wurden aber nicht in Text umgewandelt."
+      "h": "a8ab3934e71a",
+      "t": "Die Auswahl von „Ink to Text“ brachte NoteCraft 0.0.42 in Agent-Native auf einem Mac beide Male zum Absturz. Unsere gespeicherten Stiftstriche blieben erhalten, wurden aber nicht in Text umgewandelt."
     },
     "rev:notecraft:note:search-pictures": {
-      "h": "65593cf661d8",
-      "t": "Der Textleser von NoteCraft muss eingerichtet werden. Er fand ein gedrucktes Wort in lateinischen Buchstaben in einem Bild, las aber drei frühere Versionen falsch."
+      "h": "9392d298ef7a",
+      "t": "NoteCraft 0.0.42 in Agent-Native konnte keinen Text in unserem Bild lesen, weil die Dateien fehlten, die sein Textleser benötigt."
     },
     "rev:notecraft:note:password": {
       "h": "f142642f7060",
@@ -391,6 +391,14 @@
     "rev:notecraft:quickTake": {
       "h": "bf5e2c16bdff",
       "t": "Wähle **NoteCraft** für persönliche Notizen in Desktopordnern. Behalte ein gemeinsam genutztes Notizbuch anderswo."
+    },
+    "rev:notecraft:v.bad[4]": {
+      "h": "056e50b9d2f0",
+      "t": "**Behalten Sie das ursprüngliche Notizbuch.** Der separate Importer von NoteCraft wandelt OneNote-Abschnitte um, aber wir haben keinen Weg gefunden, ein bearbeitbares Notizbuch zurückzusenden."
+    },
+    "rev:notecraft:note:history": {
+      "h": "a71b92c3a1a8",
+      "t": "In NoteCraft 0.0.42 in Agent-Native überlebten unsere Änderungen einen Neustart, aber Page Versions listete nur die aktuelle Seite auf. Wir konnten keine frühere Kopie wiederherstellen."
     }
   }
 }

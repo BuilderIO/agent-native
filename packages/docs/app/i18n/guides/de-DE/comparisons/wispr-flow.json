@@ -38,8 +38,8 @@
       "t": "**Modelltraining ist bei Free und Pro standardmäßig eingeschaltet.** Das Hilfe-Center von Wispr sagt, die Wahl ist eingeschaltet, außer Sie schalten sie in Settings > Data and Privacy aus oder wählen Don't use my data for training bei der Anmeldung."
     },
     "alt:wispr-flow:orig.rev.bad[2]": {
-      "h": "41b2fbce16fb",
-      "t": "**Die hier zitierten Fehlerraten stammen von einem Konkurrenten.** Eine Person las 525 synthetische Prompts. Ihre Ergebnisse können abweichen."
+      "h": "38ebd288a398",
+      "t": "**Der kostenlose Plan geht aus.** Free enthält ein wöchentliches Diktat-Kontingent. Pro kostet $15 pro Monat oder $12 pro Monat bei jährlicher Abrechnung."
     },
     "alt:wispr-flow:orig.rev.bad[3]": {
       "h": "38ebd288a398",

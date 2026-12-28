@@ -727,6 +727,14 @@
     "cmp:todoist:add[0].gn[Vikunja]": {
       "h": "c598082be917",
       "t": "Diese Note betrifft das Öffnen, Neuladen und Durchsuchen eines Projekts mit 3,000 Aufgaben. Der Server von Vikunja lief lokal."
+    },
+    "orig:todoist:ch[0].fit": {
+      "h": "00a6325c05d9",
+      "t": "für kostenlose, einfache Listen und Erinnerungen; nicht Open Source"
+    },
+    "orig:todoist:ch[1].fit": {
+      "h": "fc0de212854a",
+      "t": "für Aufgaben und Kalenderansichten, kostenlos bis zu 9 Listen mit je 99 Aufgaben; nicht Open Source"
     }
   }
 }

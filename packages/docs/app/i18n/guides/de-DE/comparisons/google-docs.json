@@ -369,8 +369,8 @@
       "t": "LibreOffices Lizenzseite"
     },
     "alt:google-docs:app:onlyoffice.intro": {
-      "h": "a5fa15c2e2b6",
-      "t": "ONLYOFFICE ist ein kostenloses Office-Paket für Ihren Computer, das sich auch **mit einem Cloud-Dienst oder Ihrem eigenen Server verbinden lässt**."
+      "h": "de496920128f",
+      "t": "ONLYOFFICE ist ein kostenloses Office-Paket für Ihren Computer, das sich auch **mit der kostenlosen Cloud seines Herstellers (2 GB) oder Ihrem eigenen Server verbinden lässt**."
     },
     "alt:google-docs:app:onlyoffice.slides[0].alt": {
       "h": "ef25646b1b68",
@@ -737,8 +737,8 @@
       "t": "Alle fünf lassen Sie Überschriften im ganzen Dokument umgestalten. Google Docs tut dies mit seinen eingebauten Titeln und Überschriften."
     },
     "cmp:google-docs:row:live-coauthoring.note": {
-      "h": "7da7d9f1e57c",
-      "t": "Google Docs lässt alle im selben Dokument tippen. ONLYOFFICE bietet dies über seine eigene Cloud oder Ihren eigenen Server, nicht allein in der kostenlosen Desktop-App. Mit WordCraft, LibreOffice Writer und GenOffice Docs geben Sie Dateien hin und her."
+      "h": "7522036c32db",
+      "t": "Google Docs lässt alle im selben Dokument tippen. ONLYOFFICE bietet dies über seine eigene kostenlose 2-GB-Cloud oder Ihren eigenen Server, nicht allein in der kostenlosen Desktop-App. Mit WordCraft, LibreOffice Writer und GenOffice Docs geben Sie Dateien hin und her."
     },
     "cmp:google-docs:row:comments.note": {
       "h": "8e589a0de871",
@@ -1087,6 +1087,10 @@
     "cmp:google-docs:add[0].method": {
       "h": "70ea7bbe3e89",
       "t": "Am 27. Dezember 2026 haben wir Google Docs in Chrome, LibreOffice Writer 26.8.4.1, ONLYOFFICE 10.0.0 und GenOffice Docs 0.14.1121 auf einem Mac mit M4-Chip und 16 GB Arbeitsspeicher gemessen. Alle vier öffneten dieselbe Word-Datei mit 3.600 kurzen Absätzen und etwa 116.000 Wörtern. Google Docs lief online. Wir haben „glacier“ durch „icefield“ ersetzt, das rückgängig gemacht und eine Word-Datei mit dem ersetzten Text gespeichert. Das Ersetzen begann mit dem Klick auf Replace All, das Rückgängigmachen mit dem Tastenkürzel. Beides endete mit der letzten größeren Änderung auf dem Bildschirm, gefolgt von zehn ruhigen Sekunden, die nicht mitzählen. Das Speichern begann mit dem Klick und endete, als die ganze Datei auf der Festplatte lag. Wir haben die Wörter in allen 24 gespeicherten Dateien geprüft. Die Apps liefen in Durchgang 1 und 3 in dieser Reihenfolge, in Durchgang 2 umgekehrt. Für jede Aufgabe zählt die mittlere Zeit."
+    },
+    "orig:google-docs:ch[0].fit": {
+      "h": "dd3f02615382",
+      "t": "für Ende-zu-Ende-verschlüsselte Open-Source-Dokumente, die gemeinsam bearbeitet werden; kostenlose öffentliche Server sind verfügbar"
     }
   }
 }

@@ -7,7 +7,7 @@ const esES = {
     intro:
       "¿Qué app podría sustituir a la que usas? Compara funciones y formatos de archivo y descubre qué tendrías que hacer de otra manera.",
     linkTitle: "Alternativas a {{product}}",
-    hub: "Alternativas de código abierto",
+    hub: "Alternativas gratuitas",
     title: "Alternativas de código abierto a {{product}}",
     compareApps: "Comparar las apps",
     guideTitle: "Las mejores alternativas gratis a {{product}} en 2027",

@@ -185,8 +185,8 @@
       "t": "Wir haben Anfang, Mitte und Ende des Standard-Exports auf dem Mac auf ein Wasserzeichen geprüft.\n\nIn Concat 0.2.14 beta auf einem Mac haben wir für zwei Prüfungen die Skripting-Schnittstelle der App verwendet. Nachdem wir das Originalprojekt verschoben hatten, haben wir einen Vorlagenplatz mit einem anderen Clip gefüllt. Die Änderungen am neuen Projekt blieben nach einem Neustart erhalten und ließen Vorlage und Original unberührt. Wir haben die Vorlage nicht zwischen Computern geteilt.\n\nDer 4K-Export war ein sechs Sekunden langer, stiller H.264-Clip ohne Titel oder Effekte. Alle 150 Frames wurden mit 3840 × 2160 decodiert. Wir haben Anfang, Mitte und Ende auf ein Wasserzeichen geprüft."
     },
     "rev:concat:method[13][0]": {
-      "h": "8afd789c49ef",
-      "t": "Nutzer-Feedback ist noch nicht bewertet. GitHub-Issues und Diskussionen fließen nicht in die Bewertung des Nutzer-Feedbacks ein."
+      "h": "42224031d599",
+      "t": "Für In Transit haben wir die Untertitelzeilen erstellt und importiert. Das Video verwendet gekürztes und farbkorrigiertes Material von "
     },
     "rev:concat:method[14][0]": {
       "h": "42224031d599",
@@ -457,8 +457,8 @@
       "t": "Bei den automatischen Untertiteln von Concat mussten wir zwei Wörter einer synthetischen Stimme korrigieren. Auf einem Mac generierte CapCut im abgemeldeten Zustand Untertitel kostenlos, verlangte aber Pro, um das Video damit zu exportieren."
     },
     "rev:concat:note:templates": {
-      "h": "5f0847f9187b",
-      "t": "CapCut liefert fertige Designs. In Concat kannst du dein eigenes Intro speichern und mit neuem Filmmaterial wiederverwenden. Wähle den Ersatz-Clip, wenn du das Projekt erstellst. Titel und Überblendung blieben bearbeitbar, und der feste Clip kam mit, selbst nachdem wir das Originalprojekt verschoben hatten."
+      "h": "541934a69f62",
+      "t": "CapCut exportierte unsere eigene wiederverwendbare Vorlage kostenlos. Seine fertigen Designs haben wir nicht ausprobiert. In Concat kannst du dein eigenes Intro speichern und mit neuem Filmmaterial wiederverwenden. Wähle den Ersatz-Clip, wenn du das Projekt erstellst. Titel und Überblendung blieben bearbeitbar, und der feste Clip kam mit, selbst nachdem wir das Originalprojekt verschoben hatten."
     },
     "rev:concat:note:ramps": {
       "h": "3e173203db77",
@@ -473,8 +473,8 @@
       "t": "CapCut entfernte den Hintergrund eines Standbilds in der Vorschau, verlangte für den Export aber Pro. Die automatische Freistellung von Concat haben wir nicht mit Personen ausprobiert."
     },
     "rev:concat:note:color": {
-      "h": "9a3cb7eb785c",
-      "t": "Beide haben Farbräder. Bei Concat finden Sie Lift, Gamma und Gain unter Adjust. Scopes konnten wir in keiner der beiden Apps bestätigen."
+      "h": "bb96495f795c",
+      "t": "Concat hat Lift-, Gamma- und Gain-Räder unter Adjust. Scopes fanden wir dort nicht. Die Scopes von CapCut sind kostenlos, aber der Export mit den Farbrädern erfordert Pro."
     },
     "rev:concat:note:noise": {
       "h": "120fd16225df",
@@ -509,12 +509,12 @@
       "t": "CapCut importierte auf dem Mac eine SRT, verlangte für den Export jedoch Pro. Concat importiert und exportiert bearbeitete SRT-Dateien. Entfernen Sie Zeilen, die über die letzte Einstellung hinausgehen, sonst läuft der Export auf schwarzem Bild weiter."
     },
     "rev:concat:note:vertical": {
-      "h": "15168b34bcd4",
-      "t": "Concat wechselt zwischen vertikalen, quadratischen und breiten Layouts und exportiert vertikales Video, wobei breite Clips vergrößert oder mit geschwenkten Keyframes versehen werden müssen, um einen vertikalen Rahmen zu füllen."
+      "h": "2b8b576b2406",
+      "t": "CapCut exportierte ein vertikales Video kostenlos ohne Wasserzeichen. Concat wechselt zwischen vertikalen, quadratischen und breiten Layouts und exportiert vertikales Video, wobei breite Clips vergrößert oder mit geschwenkten Keyframes versehen werden müssen, um einen vertikalen Rahmen zu füllen."
     },
     "rev:concat:note:dissolves": {
-      "h": "87c2899f18ec",
-      "t": "Beide unterstützen Überblendungen. Wir haben nur die Funktion von Concat ausprobiert."
+      "h": "5f070764bc4e",
+      "t": "Beide exportierten eine Überblendung. Der kostenlose 1080p-Export von CapCut blendete die beiden Aufnahmen ineinander über."
     },
     "rev:concat:note:keyframes": {
       "h": "3814bee3b6ae",
@@ -603,6 +603,46 @@
     "rev:concat:quickTake": {
       "h": "2852e7f95701",
       "t": "Probieren Sie die Beta von **Concat** für kurze Videos, die Sie selbst drehen, besonders wenn Sie einen Untertitelstil wiederverwenden."
+    },
+    "rev:concat:method[13][1]": {
+      "h": "a89cfb4e586d",
+      "t": "Intel IoT DevKit"
+    },
+    "rev:concat:method[13][2]": {
+      "h": "32ebb1abcc1c",
+      "t": " ("
+    },
+    "rev:concat:method[13][3]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:concat:method[13][4]": {
+      "h": "d734478fe7a5",
+      "t": "). Die Helikopteraufnahme von senorstudy und der Regen von cognito perceptu stammen aus der Sammlung "
+    },
+    "rev:concat:method[13][5]": {
+      "h": "e0d92170fd62",
+      "t": "Karol J. Piczak’s ESC-10 collection"
+    },
+    "rev:concat:method[13][6]": {
+      "h": "32ebb1abcc1c",
+      "t": " ("
+    },
+    "rev:concat:method[13][7]": {
+      "h": "afce57636292",
+      "t": "CC BY 3.0"
+    },
+    "rev:concat:method[13][8]": {
+      "h": "a024fc155a92",
+      "t": "). Beide Sounds haben wir in der ersten Bearbeitung geteilt. Arctic Norway verwendet bearbeitetes Videomaterial von anotherview (CC BY 3.0) und "
+    },
+    "rev:concat:method[13][9]": {
+      "h": "235fec2440bf",
+      "t": "Frost Waltz by Kevin MacLeod"
+    },
+    "rev:concat:method[13][10]": {
+      "h": "042c1f12d0d8",
+      "t": " (CC BY 4.0)."
     }
   }
 }

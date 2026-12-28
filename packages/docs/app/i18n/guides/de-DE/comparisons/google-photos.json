@@ -5,8 +5,8 @@
       "t": "**Du möchtest ein Foto anhand eines Gesichts finden?** Immich kann das auf deinem eigenen Server. In der Agent-Native-Version fehlt die Funktion."
     },
     "alt:google-photos:quickTake": {
-      "h": "e1e4d95d7e32",
-      "t": "**Google Photos** für automatische Familienbackups ohne eigenen Server. **Ente Photos** für verschlüsselte gehostete Backups. **Immich** für eine große Bibliothek, wenn Sie den vollständigen Server auf eigener Hardware betreiben."
+      "h": "a6c16c9387d8",
+      "t": "**Google Photos** für automatische Familienbackups ohne eigenen Server. **Ente Photos** für verschlüsselte gehostete Backups. Für eine große Bibliothek auf eigener Hardware betreiben Sie den vollständigen Server von **immich.app**."
     },
     "alt:google-photos:overview": {
       "h": "ea445216d57e",

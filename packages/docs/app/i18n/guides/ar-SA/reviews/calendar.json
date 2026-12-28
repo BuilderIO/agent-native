@@ -397,8 +397,8 @@
       "t": "ترسل Google هذه التذكيرات في بعض الخطط، مثل Google One Premium وWorkspace Business Standard. ويرسل Agent-Native Calendar تذكيرات بالبريد الإلكتروني إلى الأشخاص الذين يحجزون."
     },
     "rev:calendar:note:questions": {
-      "h": "a35a93131730",
-      "t": "تتيح صفحات الحجز في Agent-Native Calendar طرح أسئلة مخصصة أيضًا. وفي Google Calendar، يمكنك إضافة أسئلة إلى صفحة الحجز. ولا تتضمن خطتا Workspace Frontline وEssentials صفحة حجز."
+      "h": "d8f445658d77",
+      "t": "يدعم كود Agent-Native Calendar أسئلة الحجز المخصصة، لكننا لم نجرّبها مباشرة. وفي Google Calendar، يمكنك إضافة أسئلة إلى صفحة الحجز. ولا تتضمن خطتا Workspace Frontline وEssentials صفحة حجز."
     },
     "rev:calendar:note:payments": {
       "h": "51db7d381423",
@@ -469,8 +469,8 @@
       "t": "عرض الأسبوع في Agent-Native Calendar مع منطقتين زمنيتين إلى جانب ثلاثة أحداث، Studio planning وReview new concepts وDesign workshop"
     },
     "rev:calendar:perf": {
-      "h": "6d7e8494cf11",
-      "t": "**استورد Agent-Native Calendar تقويماً كاملاً في ثوانٍ. استغرق Thunderbird قرابة ثلاث دقائق.** على الحاسوب نفسه، بدّل Agent-Native Calendar بين الأشهر أيضاً بسرعة أكبر، بينما كان Thunderbird أسرع قليلاً في العثور على الأحداث."
+      "h": "4c05a5453748",
+      "t": "**عثر Agent-Native Calendar على خمسة أحداث معروفة في نحو ثلث الوقت الذي استغرقه Google Calendar.**"
     },
     "rev:calendar:story:week-planning.b[0].t[0]": {
       "h": "6ea373b478fc",

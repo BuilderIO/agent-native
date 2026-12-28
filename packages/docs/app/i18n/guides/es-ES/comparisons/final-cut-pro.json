@@ -637,20 +637,20 @@
       "t": "Kevin MacLeod"
     },
     "orig:final-cut-pro:ch[0].fit": {
+      "h": "69c06f9593bf",
+      "t": "para edición, color y sonido en una sola app gratuita; no es de código abierto"
+    },
+    "orig:final-cut-pro:ch[1].fit": {
+      "h": "3f0a18996336",
+      "t": "para cortes sencillos en un Mac, gratis pero no de código abierto"
+    },
+    "orig:final-cut-pro:ch[2].fit": {
       "h": "2b8471cbe88a",
       "t": "para una línea de tiempo magnética que puede activar, según sus creadores, Concat"
     },
-    "orig:final-cut-pro:ch[1].fit": {
-      "h": "fb2893e3e94f",
-      "t": "para un editor completo en Linux"
-    },
-    "orig:final-cut-pro:ch[2].fit": {
-      "h": "b1698dd99176",
-      "t": "para recortar grabaciones sin volver a codificar el vídeo"
-    },
     "orig:final-cut-pro:perf.summary": {
-      "h": "c1f47f90b201",
-      "t": "**Final Cut Pro exportó mucho más rápido que los editores gratuitos.** Una película de un minuto le llevó unos 6 segundos; a Kdenlive 17, a Shotcut 32 y a FilmCraft 74.\n\nFilmCraft fue el más rápido en abrir un proyecto de diez minutos y en saltar por él."
+      "h": "e6c5d9d89e5c",
+      "t": "**Final Cut Pro exportó mucho más rápido que los editores gratuitos.** Exportar una película de un minuto a ProRes le llevó unos 6 segundos; a Kdenlive 17, a Shotcut 32 y a FilmCraft 74.\n\nFilmCraft fue el más rápido en abrir un proyecto de diez minutos y en saltar por él."
     },
     "orig:final-cut-pro:perf.scope": {
       "h": "687ff6d246bd",
@@ -853,8 +853,8 @@
       "t": "Tienda de aplicaciones de Linux, mayo de 2026"
     },
     "cmp:final-cut-pro:trial.summary": {
-      "h": "c1f47f90b201",
-      "t": "**Final Cut Pro exportó mucho más rápido que los editores gratuitos.** Una película de un minuto le llevó unos 6 segundos; a Kdenlive 17, a Shotcut 32 y a FilmCraft 74.\n\nFilmCraft fue el más rápido en abrir un proyecto de diez minutos y en saltar por él."
+      "h": "e6c5d9d89e5c",
+      "t": "**Final Cut Pro exportó mucho más rápido que los editores gratuitos.** Exportar una película de un minuto a ProRes le llevó unos 6 segundos; a Kdenlive 17, a Shotcut 32 y a FilmCraft 74.\n\nFilmCraft fue el más rápido en abrir un proyecto de diez minutos y en saltar por él."
     },
     "cmp:final-cut-pro:trial.method": {
       "h": "bc658f622c70",
@@ -967,6 +967,26 @@
     "cmp:final-cut-pro:speed[Shotcut]": {
       "h": "513c992f88fc",
       "t": "Shotcut obtuvo su calificación de velocidad en nuestra prueba con CapCut. Final Cut Pro no participó en esa prueba. La calificación abarca varias tareas, y los tiempos de exportación de esta página son una medición aparte. El tiempo de apertura de Shotcut incluye su mensaje «Opening», que permanece visible varios segundos después de que aparece el proyecto. Sin ese mensaje, Shotcut obtendría 45.1 en lugar de 23.9, y seguiría siendo una D."
+    },
+    "orig:final-cut-pro:ch[3].fit": {
+      "h": "fb2893e3e94f",
+      "t": "para un editor completo en Linux"
+    },
+    "orig:final-cut-pro:ch[4].fit": {
+      "h": "b1698dd99176",
+      "t": "para recortar grabaciones sin volver a codificar el vídeo"
+    },
+    "alt:final-cut-pro:app:filmcraft.rev.bad[3]": {
+      "h": "923c27f2a199",
+      "t": "**Las exportaciones fueron las más lentas aquí.** Una película ProRes de un minuto llevó unos 74 segundos, frente a unos 6 en Final Cut Pro."
+    },
+    "alt:final-cut-pro:app:filmcraft.rev.bad[4]": {
+      "h": "ec8351968a80",
+      "t": "**Puede detenerse durante trabajos en 4K.** FilmCraft se detuvo dos veces con clips en 4K, una de ellas al final de una exportación."
+    },
+    "alt:final-cut-pro:app:shotcut.rev.bad[3]": {
+      "h": "034ced982e8f",
+      "t": "**Cierra tu proyecto antes de salir.** Shotcut se cerró de golpe cada vez que no lo hicimos."
     }
   }
 }

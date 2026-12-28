@@ -10,8 +10,8 @@
       "t": "En Mac, **Freefall** fue la que más se acercó a **Skydive**. Para editar hojas de cálculo sin conexión en Linux, aún no confiaríamos en ninguna de las cuatro alternativas."
     },
     "alt:openai-skydive:overview": {
-      "h": "443c9d4306bf",
-      "t": "Skydive es la capa de voz y pantalla de OpenAI en la app de escritorio de ChatGPT. Hablas o escribes, y hace clics, escribe y se mueve entre apps mientras miras, con dibujos y notas superpuestos en tu pantalla. **En un Mac, Skydive completó los nueve intentos con un formulario de pedido de panadería el 27 de diciembre de 2026. Freefall terminó 8 de 9, Opensky 6, LocalDive 3 y DeskDive 0.** Pedimos a cada una que seleccionara un pedido, marcara una casilla y guardara una nota de entrega tres veces por app. Contamos una tarea solo si la app hacía exactamente lo que pedimos y la nota guardada sobrevivía a una recarga.\n\n**En nuestras pruebas del 26 de diciembre de 2026 en máquinas Linux alquiladas con modelos locales, ninguna de las cuatro opciones gratuitas siguientes cambió correctamente la celda solicitada en una hoja de cálculo inventada.** El único éxito visible de DeskDive fue un resaltado en la celda, que es una orientación, no una edición.\n\nOpenAI lo limita por plan y por semana: unas 5 horas por semana en Pro 100, 10 en Pro 200 y 25 en Pro 500 a velocidad Default, extraídas del mismo fondo que ChatGPT y Codex. **Si ese fondo es el problema, la respuesta está en cómo cada opción gratuita gasta tu propio tiempo de modelo, no en una asignación más larga.**"
+      "h": "58a89d29370e",
+      "t": "Skydive es la capa de voz y pantalla de OpenAI en la app de escritorio de ChatGPT. Hablas o escribes, y hace clics, escribe y se mueve entre apps mientras miras, con dibujos y notas superpuestos en tu pantalla. **En un Mac, Skydive completó los nueve intentos con un formulario de pedido de panadería el 27 de diciembre de 2026. Freefall terminó 8 de 9, Opensky 6, LocalDive 3 y DeskDive 0.** Pedimos a cada una que seleccionara un pedido, marcara una casilla y guardara una nota de entrega tres veces por app. Contamos una tarea solo si la app hacía exactamente lo que pedimos y la nota guardada sobrevivía a una recarga.\n\nEn Linux, ninguna de las cuatro guardó la edición correcta en la hoja de cálculo con un modelo local.\n\nOpenAI lo limita por plan y por semana: unas 5 horas por semana en Pro 100, 10 en Pro 200 y 25 en Pro 500 a velocidad Default, extraídas del mismo fondo que ChatGPT y Codex. **Si ese fondo es el problema, la respuesta está en cómo cada opción gratuita gasta tu propio tiempo de modelo, no en una asignación más larga.**"
     },
     "alt:openai-skydive:orig.intro": {
       "h": "c4d73b391bce",
@@ -114,20 +114,20 @@
       "t": "El fabricante de Freefall dice que **empieza a actuar mientras todavía estás hablando**, juzgado paso a paso por un modelo local rápido de decisión, de modo que el modelo grande solo planifica."
     },
     "alt:openai-skydive:app:freefall.rev.good[0]": {
+      "h": "13356206a7d1",
+      "t": "**Casi igualó a Skydive en un Mac.** Con Claude Sonnet 5, solo falló uno de los nueve intentos en nuestro formulario de pedido."
+    },
+    "alt:openai-skydive:app:freefall.rev.good[1]": {
       "h": "e5e441e87dce",
       "t": "**Freefall funciona con muchos modelos.** El fabricante incluye OpenAI, Anthropic, Gemini, OpenRouter y servidores locales como Ollama, LM Studio y vLLM, además de una ruta con plan de ChatGPT sin clave de API."
     },
-    "alt:openai-skydive:app:freefall.rev.good[1]": {
+    "alt:openai-skydive:app:freefall.rev.good[2]": {
       "h": "0051e597c9ce",
       "t": "**Puedes probarlo sin clave y sin red.** El modo Demo del fabricante tiene un guion, funciona sin conexión y nunca hace clic; solo funciona en los modos dry-run y Guide."
     },
-    "alt:openai-skydive:app:freefall.rev.good[2]": {
+    "alt:openai-skydive:app:freefall.rev.good[3]": {
       "h": "8c9ae553af7c",
       "t": "**El modo privado limita la captura.** El fabricante dice que solo se captura y se lee la app que eliges, que todo lo que queda fuera de sus ventanas se enmascara y que los valores de los campos de contraseña nunca se leen en ninguno de los dos modos. No hay telemetría."
-    },
-    "alt:openai-skydive:app:freefall.rev.good[3]": {
-      "h": "a0b38f8754c2",
-      "t": "**En Linux, la pantalla de consentimiento funciona como describe el fabricante.** En nuestra prueba del 26 de diciembre de 2026 en una máquina Linux alquilada, Freefall nombró el servicio alojado al que enviaría y no envió nada cuando nos negamos. Con un modelo local informó de que nada sale del ordenador, y nuestra comprobación de red estuvo de acuerdo. La voz no se probó allí: el cliente de Linux no tiene entrada de voz."
     },
     "alt:openai-skydive:app:freefall.rev.bad[0]": {
       "h": "0e0904141cc1",
@@ -534,8 +534,8 @@
       "t": "LocalDive README"
     },
     "cmp:openai-skydive:gridIntro": {
-      "h": "94dca028272d",
-      "t": "Freefall, Opensky, DeskDive y LocalDive se tratan en esta página sin notas. Sus columnas muestran lo que apoyan nuestras pruebas en Linux y la documentación de sus fabricantes, no una clasificación. **En nuestras pruebas del 26 de diciembre de 2026 en máquinas Linux alquiladas con modelos locales, ninguna de las cuatro cambió correctamente la celda solicitada en una hoja de cálculo inventada.** El resaltado de DeskDive es una indicación, no una edición."
+      "h": "0b2887b99c8b",
+      "t": "Freefall, Opensky, DeskDive y LocalDive se tratan en esta página sin notas. Sus columnas muestran lo que apoyan nuestras pruebas en Linux y la documentación de sus fabricantes, no una clasificación. En un formulario de pedido en Mac, Freefall casi igualó a Skydive. El resaltado de DeskDive es una indicación, no una edición."
     },
     "cmp:openai-skydive:takeaway": {
       "h": "33a473311768",
@@ -650,8 +650,8 @@
       "t": "¿Probamos Skydive mismo?"
     },
     "cmp:openai-skydive:qa[1][1]": {
-      "h": "e5fe41d14411",
-      "t": "**Sí. Skydive terminó los nueve intentos en un Mac.** Usamos la velocidad Default en la familia de modelos GPT-6. Desde Enviar hasta la acción solicitada, la mediana fue de 0,85 segundos para seleccionar Muffins del miércoles, 0,77 para marcar Envolver para regalo y 1,69 para escribir “Ring the bell” y guardarlo. Cada nota guardada sobrevivió a una recarga. Usamos Mac distintos para las demás apps, así que comparamos los intentos completados sin asignar notas de velocidad."
+      "h": "93b1ab00b2a3",
+      "t": "**Sí. Skydive terminó los nueve intentos en un Mac.** Usamos la velocidad Default en la familia de modelos GPT-6. Desde Enviar hasta la acción solicitada, la mediana fue de 0,85 segundos para seleccionar Muffins del miércoles, 0,77 para marcar Envolver para regalo y 1,69 para escribir “Ring the bell” y guardarlo. Cada nota guardada sobrevivió a una recarga. Freefall usó Claude Sonnet 5 en Safari. Cuando probamos dos configuraciones de una app, contamos la mejor. Usamos Mac distintos para las demás apps, así que comparamos los intentos completados sin asignar notas de velocidad."
     },
     "cmp:openai-skydive:qa[1][2]": {
       "h": "f25a85790271",
@@ -736,6 +736,10 @@
     "alt:openai-skydive:app:opensky.slides[1].caption": {
       "h": "2e0d4b932bc4",
       "t": "En una demo separada en Mac, los comandos integrados de Opensky escribieron ‘Ring the bell’ y pulsaron Enter. La nota sobrevivió a una recarga. No se ejecutó ningún modelo de IA."
+    },
+    "alt:openai-skydive:app:freefall.rev.good[4]": {
+      "h": "a0b38f8754c2",
+      "t": "**En Linux, la pantalla de consentimiento funciona como describe el fabricante.** En nuestra prueba del 26 de diciembre de 2026 en una máquina Linux alquilada, Freefall nombró el servicio alojado al que enviaría y no envió nada cuando nos negamos. Con un modelo local informó de que nada sale del ordenador, y nuestra comprobación de red estuvo de acuerdo. La voz no se probó allí: el cliente de Linux no tiene entrada de voz."
     }
   }
 }

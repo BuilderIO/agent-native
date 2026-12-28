@@ -81,8 +81,8 @@
       "t": "**Blech erfordert zusätzliche Einrichtung.** Sie brauchen das Add-on SheetMetal und eine Python-Abhängigkeit, die von Hand installiert werden musste, als FreeCADs integrierter Katalog nicht geladen wurde."
     },
     "rev:freecad:v.bad[3]": {
-      "h": "5668eb6df57e",
-      "t": "**FreeCAD stürzte beim Skalieren eines großen Modells ab.** Es stürzte einmal in unseren vier gemessenen Läufen ab und noch einmal bei einem früheren Versuch, wobei ein erneuter Versuch gelang."
+      "h": "b0efa0df763b",
+      "t": "**FreeCAD kann abstürzen, wenn Sie ein sehr großes Modell skalieren.** Das passierte in unseren Tests sowohl auf dem Mac als auch unter Windows."
     },
     "rev:freecad:win.alt": {
       "h": "363fb836fc74",
@@ -121,8 +121,8 @@
       "t": "Eine graue Halterung mit zwei Bohrungen in FreeCAD. Die Ansicht dreht sich von einer schrägen Position senkrecht nach oben und wieder zurück."
     },
     "rev:freecad:perf": {
-      "h": "c3f52fcdce09",
-      "t": "**SolidCraft war am schnellsten beim Öffnen eines großen Modells, beim Verschieben eines Teils und beim Exportieren des Modells unter Windows.** SOLIDWORKS öffnete das Modell und verschob ein Teil schneller als FreeCAD, aber FreeCAD exportierte es viel schneller. Das Modell verwendete viele identische Teile, sodass andere Designs andere Ergebnisse liefern können."
+      "h": "6e5d10d8cab3",
+      "t": "**SolidCraft war am schnellsten beim Öffnen eines großen Modells, beim Verschieben eines Teils und beim Exportieren des Modells unter Windows.** SOLIDWORKS öffnete das Modell und verschob ein Teil schneller als FreeCAD, aber FreeCAD exportierte es viel schneller. Das Modell verwendete viele identische Teile, sodass andere Designs andere Ergebnisse liefern können.\n\nDas Verschieben in FreeCAD war nur beim ersten Mal langsam, und in einem früheren Test auf einem Mac öffnete es dieselbe Datei in etwa 8 Sekunden."
     },
     "rev:freecad:method[0][0]": {
       "h": "3dc60a2d4a71",

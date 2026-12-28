@@ -77,8 +77,8 @@
       "t": "**Erstellen Sie eine Kopie, bevor Sie eine Tabelle mit einem | in einer Zelle bearbeiten.** Beim Speichern einer Datei gingen etwa 8.000 Wörter in 212 Zeilen verloren. Das Wechseln in die Quellansicht (Ctrl+E) vor dem Bearbeiten bewahrte den Text."
     },
     "rev:marktext:v.bad[1]": {
-      "h": "01e297bcdee4",
-      "t": "**Ihr Mac kann es zuerst blockieren.** Der Mac-Download ist unsigniert, sodass macOS sich möglicherweise weigert, ihn zu öffnen, bis Sie ihn erlauben."
+      "h": "c3f4f7621293",
+      "t": "**Unser Mac hat den Download blockiert.** Er ist unsigniert, daher müssen Sie ihn möglicherweise erst erlauben, bevor er sich öffnen lässt."
     },
     "rev:marktext:v.bad[2]": {
       "h": "d3a4e210dac0",
@@ -293,8 +293,8 @@
       "t": "Kommt MarkText mit langen Dokumenten zurecht?"
     },
     "rev:marktext:qa[3][1]": {
-      "h": "1f6742f25376",
-      "t": "Lange Dokumente haben wir nicht selbst gemessen. Die Entwickler geben an, dass aktuelle Versionen große Dateien schneller verarbeiten. Ein Nutzer berichtet jedoch weiterhin von Einfrieren beim Scrollen."
+      "h": "1543c6563a72",
+      "t": "Bei einem ganzen Roman auf einem Mac war MarkText von drei Editoren beim Öffnen am langsamsten und beim Speichern als PDF am schnellsten. Ein Nutzer berichtet von Einfrieren beim Scrollen."
     },
     "rev:marktext:qa[3][2]": {
       "h": "870b1906fc54",
@@ -489,8 +489,8 @@
       "t": "MarkText 0.24.0 unter Linux öffnet File, Export und Export as HTML an einer fiktiven Wandernotiz, um den Dialog Export Options mit den Registerkarten Page, Style, Theme und Table of Contents anzuzeigen, und schließt dann zurück zum Editor"
     },
     "rev:marktext:quickTake": {
-      "h": "ddc33d94babc",
-      "t": "Wähle **MarkText** für Notizen, die Formatierung beim Tippen zeigen. macOS kann den unsignierten Download blockieren."
+      "h": "16a5261c26f9",
+      "t": "Wähle **MarkText** für Notizen, die Formatierung beim Tippen zeigen. Unser Mac hat den unsignierten Download blockiert."
     }
   }
 }

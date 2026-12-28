@@ -73,16 +73,16 @@
       "t": "**PhotoCraft ist kostenlos und Open Source, ein Konto ist nicht erforderlich.** Sie können offline auf Mac, Windows und Linux arbeiten."
     },
     "rev:photocraft:v.bad[0]": {
+      "h": "47cbbf4e6f8d",
+      "t": "**Pinselgröße und -härte hatten in der Version, die Sie hier installieren, keine Wirkung.** Eine schnelle Kurve sah dennoch glatt aus. In der Mac-App hinterließ ein kleiner, harter Pinsel in engen Schleifen Ecken."
+    },
+    "rev:photocraft:v.bad[1]": {
       "h": "ccb9eae94774",
       "t": "**Nutzer melden Abstürze beim Bearbeiten**, auch beim Zusammenführen von Ebenen. Manche melden außerdem langsame Menüs und Anpassungen."
     },
-    "rev:photocraft:v.bad[1]": {
+    "rev:photocraft:v.bad[2]": {
       "h": "88bfb781e9a4",
       "t": "**Freisteller und größere Entfernungen erfordern Handarbeit.** Ein kleiner Stern ließ sich sauber entfernen. Beim Entfernen eines Busses blieb jedoch eine unsaubere Stelle zurück, die sich mit dem Kopierstempel ausbessern ließ."
-    },
-    "rev:photocraft:v.bad[2]": {
-      "h": "41aa3c389d84",
-      "t": "**Schnelle Striche können in der Mac-App gezackt wirken.** Ein kleiner harter Pinsel hinterließ Ecken in engen Schleifen. Eine schnelle Kurve in der Web-Edition sah glatt aus. In der Version, die Sie hier installieren, änderten die Regler für Pinselgröße und Härte den Strich nicht."
     },
     "rev:photocraft:win.alt": {
       "h": "df83bf45bd30",

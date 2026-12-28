@@ -478,8 +478,8 @@
       "t": "Anarlog speichert PDF-, Text-, Markdown- und Org-Dateien. Yogurt speichert Markdown. Wir speicherten von jeder eine Markdown-Datei, mit Notizen, Zusammenfassung und Transkript. Granola sendet Ihnen per E-Mail eine CSV mit Ihrem gesamten Verlauf. In kostenlosem Meetily kopieren Sie den Text; seine Datei-Exporte sind Teil von Pro."
     },
     "cmp:granola:row:keep-audio.note": {
-      "h": "e0567ea31b86",
-      "t": "Granola speichert den Ton nie. Meetily speicherte audio.wav auf unserem Mac, aber wir haben keinen Player in der App gefunden. Öffnen Sie die Datei in einem Audioplayer, um sie erneut anzuhören. Sie können das in Yogurt ausschalten oder wählen, wie lange Anarlog ihn behält."
+      "h": "07e83fd48809",
+      "t": "Granola speichert den Ton nie. Meetily für Mac speicherte audio.wav, aber wir haben keinen Player in der App gefunden. Öffnen Sie die Datei in einem Audioplayer, um sie erneut anzuhören. Sie können das in Yogurt ausschalten oder wählen, wie lange Anarlog ihn behält."
     },
     "cmp:granola:row:import-audio.note": {
       "h": "96d68ae41bcd",
@@ -708,6 +708,30 @@
     "alt:granola:app:meetily.slides[3].alt": {
       "h": "022c1ce00bd3",
       "t": "Meetily 0.5.1 Desktop-App importiert lokal eine synthetische Audioaufnahme, wobei der Importdialog ein Zeitstempel-Transkript zeigt, das mit The Cedar Workshop budget review beginnt, und dann zum Meetily-Startbildschirm zurückkehrt"
+    },
+    "orig:granola:ch[0].chk": {
+      "h": "7c05274264fb",
+      "t": "Dezember 2026"
+    },
+    "orig:granola:ch[1].chk": {
+      "h": "7c05274264fb",
+      "t": "Dezember 2026"
+    },
+    "orig:granola:ch[0].fit": {
+      "h": "7cc0560a8979",
+      "t": "für einen gehosteten Notizassistenten mit unbegrenzten Aufnahmen im kostenlosen Tarif; er ist nicht Open Source"
+    },
+    "orig:granola:ch[0].src": {
+      "h": "f74e1f0eaae3",
+      "t": "Fathom-Preise"
+    },
+    "orig:granola:ch[1].fit": {
+      "h": "6ec418626962",
+      "t": "für Live-Transkripte auf Ihrem Computer oder Smartphone mit 300 kostenlosen Minuten pro Monat; es ist nicht Open Source"
+    },
+    "orig:granola:ch[1].src": {
+      "h": "8d39cfb040bd",
+      "t": "Otter-Preise"
     }
   }
 }
