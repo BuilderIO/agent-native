@@ -368,6 +368,42 @@ const curatedExtraApps = (t3Id: string, t3Name: string) =>
       "Shrink and convert images offline right on your Mac.",
     ],
     [
+      "jan",
+      "Jan",
+      "AI chat",
+      "Chat with local AI models offline in a separate Jan profile.",
+    ],
+    [
+      "emdash",
+      "Emdash",
+      "Developer tools",
+      "Run coding agents in isolated Git worktrees on an Apple silicon Mac.",
+    ],
+    [
+      "yogurt",
+      "Yogurt",
+      "Audio",
+      "Record, transcribe and summarize meetings locally on Apple silicon.",
+    ],
+    [
+      "opensky",
+      "Opensky",
+      "Productivity",
+      "Control your Mac by voice or text with local or cloud AI models.",
+    ],
+    [
+      "invokeai",
+      "InvokeAI",
+      "Design",
+      "Generate and edit images locally on a layered canvas on Apple silicon.",
+    ],
+    [
+      "cap",
+      "Cap",
+      "Video",
+      "Record and edit screen walkthroughs locally on an Apple silicon Mac.",
+    ],
+    [
       "plannotator",
       "Plannotator",
       "Developer tools",
