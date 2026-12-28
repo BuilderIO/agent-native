@@ -265,7 +265,7 @@ export const todoistAlternatives: AlternativesGuide = {
     heading: "Can I bring my Todoist projects and tasks?",
     table: {
       takeaway:
-        "**Neither importer was tested with a real Todoist account**, and a Vikunja CSV import can drop repeating dates without warning.",
+        "**Check repeating dates after a CSV import into Vikunja.** They can disappear without warning. Neither importer has been verified with a real Todoist account here.",
       columns: ["Todoist import", "CSV import", "What to expect"],
       rows: [
         {
@@ -286,7 +286,7 @@ export const todoistAlternatives: AlternativesGuide = {
         },
       ],
     },
-    body: "**Neither app was tested with a real Todoist account.**\n\nIn our two-row CSV check, Vikunja dropped both the date and repeat from a task due “every Friday” without warning.",
+    body: "**A task due “every Friday” lost both its date and its repeat in Vikunja.** The two-row CSV import gave no warning. We haven’t transferred a real Todoist account into either app.",
     evidence: {
       label: "Vikunja’s guide to import and export",
       href: "https://vikunja.io/help/import-and-export/",
