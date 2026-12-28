@@ -192,6 +192,10 @@
       "h": "c7896c14db36",
       "t": "조금 손볼 의향이 있다면 OpenClaw로 간단한 반복 작업을 저렴하게 처리할 수 있습니다. 다만 **Get에서 설치하는 버전에는 채팅 앱과 예약 기능이 빠져 있습니다**."
     },
+    "alt:manus:app:openclaw.rev.clip.alt": {
+      "h": "42cbd0053570",
+      "t": "가상의 데모 워크스페이스에서 cat이 demo-notes SKILL.md 파일을 표시하고 openclaw skills info demo-notes가 아무것도 실행하지 않고 스킬을 로컬에서 인식하며, clear를 하면 깨끗한 프롬프트로 돌아가는 Linux 터미널"
+    },
     "alt:manus:app:openclaw.rev.good[0]": {
       "h": "a0986c2dd412",
       "t": "**휴대폰에서 작업을 요청할 수 있습니다.** 한 사용자는 여행 중 WhatsApp 그룹에 매일 일정을 올리는 데 OpenClaw를 이용했습니다."

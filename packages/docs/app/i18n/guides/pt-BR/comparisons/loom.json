@@ -172,6 +172,10 @@
       "h": "3b8214dea57b",
       "t": "**O Clips funciona de forma parecida com o Loom**, com uma página para cada gravação, onde as pessoas podem assistir e comentar. Como você conecta seu próprio armazenamento, não há um limite fixo de 25 vídeos."
     },
+    "alt:loom:app:clips.rev.clip.alt": {
+      "h": "8832efe9f6f5",
+      "t": "Agent-Native Clips mostrando uma demonstração inventada da Juniper Supply pausada no início. Clicar no timestamp do comentário em 0:08 leva o player diretamente para Delivery and settings com o comentário destacado na linha do tempo, e depois voltar retorna ao início."
+    },
     "alt:loom:app:clips.rev.good[0]": {
       "h": "61734300559b",
       "t": "**Corte e adicione senhas de graça.** Ajuste o início e o fim de um corte na linha do tempo e desfaça a alteração se mudar de ideia. O Loom cobra por essas duas funções."

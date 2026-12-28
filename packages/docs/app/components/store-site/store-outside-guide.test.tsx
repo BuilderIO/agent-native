@@ -106,6 +106,13 @@ it.each([
       assert(opening.includes(next.caption), next.caption);
     const section = html.split(`id="option-${id}"`)[1]?.split("</section>")[0];
     assert(section);
+    const clip = alternativesGuide(slug)?.apps[id]?.review?.clip;
+    // oracle-change: With video first, the original still stays in the gallery picker.
+    if (clip) {
+      expect(section).toContain(clip.poster);
+      expect(section).toContain('src="' + first.src + '"');
+      return;
+    }
     expect(section.match(/<figure[^>]*>.*?<a href="([^"]+)"/s)?.[1]).toBe(
       first.src,
     );

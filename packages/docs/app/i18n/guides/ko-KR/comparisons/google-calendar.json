@@ -176,6 +176,10 @@
       "h": "09cf945c4bfe",
       "t": "저희가 Agent-Native Calendar를 만들고 있으며, 여기서는 **오픈 소스 버전과 별개인 최신 웹 앱**을 다룹니다."
     },
+    "alt:google-calendar:app:calendar.rev.clip.alt": {
+      "h": "5e64d4eab2a2",
+      "t": "Agent-Native Calendar에서 주간 격자 위에 ‘Orchid 30’ 검색 창이 열립니다. 검색을 닫으면 같은 주가 다시 표시됩니다."
+    },
     "alt:google-calendar:app:calendar.rev.good[0]": {
       "h": "d7388aa5a584",
       "t": "**Google Calendar를 계속 사용하세요.** 변경 사항이 Google Calendar와 동기화돼요."

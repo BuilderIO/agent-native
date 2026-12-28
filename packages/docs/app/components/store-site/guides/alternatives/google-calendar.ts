@@ -1,3 +1,4 @@
+import { calendarWeekPlanning } from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -160,6 +161,7 @@ export const googleCalendarAlternatives: AlternativesGuide = {
         },
       ],
       review: {
+        clip: calendarWeekPlanning,
         intro:
           "We make Agent-Native Calendar, and this covers its **newer web app, separate from the open-source version**.",
         good: [
