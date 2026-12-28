@@ -105,8 +105,8 @@
       "t": "Prueba a **abrir el archivo .ai original** antes de pedir una copia en SVG."
     },
     "alt:illustrator:app:vectorcraft.rev.good[1]": {
-      "h": "c4f25b914509",
-      "t": "**Las herramientas de dibujo abarcan más que contornos.** Vectorizamos una foto en formas editables. En una prueba aparte en VectorCraft 0.25.3 para la web, volvimos a abrir dos mesas de trabajo en un archivo y exportamos cada una por separado como PNG y SVG."
+      "h": "221643979fc1",
+      "t": "**Las herramientas de dibujo abarcan más que contornos.** Vectorizamos una foto en formas editables. En VectorCraft 0.25.3 para la web, volvimos a abrir dos mesas de trabajo en un archivo y exportamos cada una por separado como PNG y SVG."
     },
     "alt:illustrator:app:vectorcraft.rev.bad[0]": {
       "h": "e3d2bc36c8b9",

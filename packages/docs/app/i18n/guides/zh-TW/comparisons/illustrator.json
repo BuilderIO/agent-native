@@ -105,8 +105,8 @@
       "t": "先試著**開啟原始 .ai 檔案**，再請對方提供 SVG 副本。"
     },
     "alt:illustrator:app:vectorcraft.rev.good[1]": {
-      "h": "c4f25b914509",
-      "t": "**繪圖工具涵蓋的不只是輪廓線。** 我們將一張照片描圖為可編輯形狀。在網頁版 VectorCraft 0.25.3 的另一項測試中，我們重新開啟同一個檔案中的兩塊畫板，並分別匯出為 PNG 與 SVG。"
+      "h": "221643979fc1",
+      "t": "**繪圖工具涵蓋的不只是輪廓線。** 我們將一張照片描圖為可編輯形狀。在網頁版 VectorCraft 0.25.3 中，我們重新開啟同一個檔案中的兩塊畫板，並分別匯出為 PNG 與 SVG。"
     },
     "alt:illustrator:app:vectorcraft.rev.bad[0]": {
       "h": "e3d2bc36c8b9",

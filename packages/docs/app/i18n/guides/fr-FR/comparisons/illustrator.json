@@ -105,8 +105,8 @@
       "t": "Essayez **d’ouvrir le fichier .ai d’origine** avant de demander une copie SVG."
     },
     "alt:illustrator:app:vectorcraft.rev.good[1]": {
-      "h": "c4f25b914509",
-      "t": "**Les outils de dessin vont au-delà des simples contours.** Nous avons vectorisé une photo en formes modifiables. Dans un test séparé dans VectorCraft 0.25.3 pour le web, nous avons rouvert deux plans de travail dans un même fichier et exporté chacun séparément en PNG et SVG."
+      "h": "221643979fc1",
+      "t": "**Les outils de dessin vont au-delà des simples contours.** Nous avons vectorisé une photo en formes modifiables. Dans VectorCraft 0.25.3 pour le web, nous avons rouvert deux plans de travail dans un même fichier et exporté chacun séparément en PNG et SVG."
     },
     "alt:illustrator:app:vectorcraft.rev.bad[0]": {
       "h": "e3d2bc36c8b9",
