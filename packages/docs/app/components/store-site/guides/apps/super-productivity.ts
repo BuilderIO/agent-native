@@ -52,7 +52,7 @@ export const superProductivity: AppGuide = {
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "**These results are for the official Mac app.** The version installed with Get couldn’t open the Todoist or Microsoft To Do importer.",
+        "**These results are for the official Mac app.** In Agent-Native, neither the Todoist nor the Microsoft To Do importer opened.",
       columns: ["Result", "What to expect"],
       rows: [
         {
@@ -83,10 +83,10 @@ export const superProductivity: AppGuide = {
         },
       ],
     },
-    body: "In the official Mac app, the importer connects to your account with a key you copy from Todoist’s settings. **Treat that key like a password.**\n\nSuper Productivity shows you what it found before adding anything.",
+    body: "In the Mac app, search Settings for **Todoist** and choose **Import from Todoist**.\n\nIn Todoist, open **Settings → Integrations → Developer** and copy your API token. **Treat it like a password.** Paste it into Super Productivity and choose **Load preview** to select projects before importing.",
     evidence: {
-      label: "What Super Productivity imports from Todoist",
-      href: "https://super-productivity.com/docs/how-to/import-from-todoist/",
+      label: "Download Super Productivity for Mac",
+      href: "https://super-productivity.com/download/",
     },
   },
   takeaway:
