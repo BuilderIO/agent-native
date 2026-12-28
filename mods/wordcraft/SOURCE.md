@@ -50,8 +50,11 @@ existing file delivery mechanisms.
 2. A paste that reaches WordCraft while its page area is not the active control also keeps its text. This part is local.
 3. **Paste** in the ribbon and in the right-click menu cannot read the browser's clipboard. They now say to press Cmd+V or Ctrl+V. This part is local.
 4. Cmd+Shift+V or Ctrl+Shift+V pastes the browser's text without formatting instead of nothing or an older copy. If formatting was copied, it still applies that formatting instead. This part is local.
-5. The framework cuts a paste after 1,048,576 characters. WordCraft now says so for 20 seconds. This part is local.
-6. Adds tests for blank documents, one paste per key press, older copies, equations, the menu message, pasting without formatting and the length warning.
+5. The framework joins several pastes that arrive in one frame, as on a slow page, into the last one's text. WordCraft now passes on one paste per frame, so each keeps its own text. This part is local.
+6. The framework cuts a paste after 1,048,576 characters. WordCraft now says so for 20 seconds once such text is pasted into the document. This part is local.
+7. Adds tests for blank documents, one paste per key press, several pastes in one frame, older copies, equations, the menu message, pasting without formatting, the length warning and native pasting.
+
+Native builds still read the live clipboard with its formats.
 
 Still limited on the web, as in upstream v0.21.0:
 
