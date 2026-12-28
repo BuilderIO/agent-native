@@ -801,8 +801,8 @@
       "t": "SolidCraft et FreeCAD sur un Mac"
     },
     "cmp:solidworks:add[0].summary": {
-      "h": "6e2ff2e43f2e",
-      "t": "**Sur un Mac, SolidCraft a reconstruit une pièce et ouvert un dessin plus tôt que FreeCAD.** Les deux ont mis un peu plus de six secondes à finir d’ouvrir un assemblage. Le modèle de SolidCraft était à l’écran au bout d’environ une seconde, mais son message « Opened » a continué de changer jusqu’à 6,45 secondes. SOLIDWORKS ne faisait pas partie de ce test."
+      "h": "9aef2f7eb590",
+      "t": "**Sur un Mac, SolidCraft a reconstruit une pièce et ouvert un dessin plus tôt que FreeCAD.** Les deux ont mis un peu plus de six secondes à finir d’ouvrir un assemblage. Le modèle de SolidCraft était à l’écran au bout d’environ une seconde, bien avant que son message « Opened » cesse de changer. SOLIDWORKS ne faisait pas partie de ce test."
     },
     "cmp:solidworks:add[0].method": {
       "h": "bbdab67db631",

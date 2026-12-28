@@ -801,8 +801,8 @@
       "t": "SolidCraft und FreeCAD auf einem Mac"
     },
     "cmp:solidworks:add[0].summary": {
-      "h": "6e2ff2e43f2e",
-      "t": "**Auf einem Mac baute SolidCraft ein Teil früher neu auf und öffnete eine Zeichnung früher als FreeCAD.** Beide brauchten etwas über sechs Sekunden, bis eine Baugruppe fertig geöffnet war. Das Modell von SolidCraft war nach etwa einer Sekunde zu sehen, seine Meldung „Opened“ änderte sich aber bis 6,45 Sekunden. SOLIDWORKS war nicht in diesem Test."
+      "h": "9aef2f7eb590",
+      "t": "**Auf einem Mac baute SolidCraft ein Teil früher neu auf und öffnete eine Zeichnung früher als FreeCAD.** Beide brauchten etwas über sechs Sekunden, bis eine Baugruppe fertig geöffnet war. Das Modell von SolidCraft war nach etwa einer Sekunde zu sehen, lange bevor sich seine Meldung „Opened“ nicht mehr änderte. SOLIDWORKS war nicht in diesem Test."
     },
     "cmp:solidworks:add[0].method": {
       "h": "bbdab67db631",
