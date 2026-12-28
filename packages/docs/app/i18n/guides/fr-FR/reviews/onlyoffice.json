@@ -703,6 +703,14 @@
     "rev:onlyoffice:story:long-documents.clip.alt": {
       "h": "c7d53ca47fa8",
       "t": "Dans ONLYOFFICE, un clic sur les titres dans la barre latérale vous fait passer du sommaire d'un rapport de marées à un graphique situé près de la fin."
+    },
+    "rev:onlyoffice:story:writing-together.img[0].alt": {
+      "h": "932619f773d1",
+      "t": "Éditeur web ONLYOFFICE Docs sur Linux affichant un document d’exemple édité en direct par deux sessions, avec un curseur violet John Smith après Look for the blue flag. et le curseur local après Bags provided., édition navigateur uniquement"
+    },
+    "rev:onlyoffice:story:writing-together.img[0].detail": {
+      "h": "9cb6dbef67ba",
+      "t": "Coédition en direct"
     }
   }
 }

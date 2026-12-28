@@ -703,6 +703,14 @@
     "rev:onlyoffice:story:long-documents.clip.alt": {
       "h": "c7d53ca47fa8",
       "t": "في ONLYOFFICE، يؤدي النقر على العناوين في الشريط الجانبي إلى الانتقال من محتويات تقرير المد والجزر إلى مخطط قرب النهاية."
+    },
+    "rev:onlyoffice:story:writing-together.img[0].alt": {
+      "h": "932619f773d1",
+      "t": "محرر ONLYOFFICE Docs على الويب على Linux يعرض مستندًا نموذجيًا يتم تحريره مباشرة بواسطة جلستين، مع مؤشر John Smith الأرجواني بعد Look for the blue flag. والمؤشر المحلي بعد Bags provided.، إصدار المتصفح فقط"
+    },
+    "rev:onlyoffice:story:writing-together.img[0].detail": {
+      "h": "9cb6dbef67ba",
+      "t": "التحرير التعاوني المباشر"
     }
   }
 }

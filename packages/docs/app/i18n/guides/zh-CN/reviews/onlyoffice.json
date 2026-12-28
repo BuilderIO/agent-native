@@ -703,6 +703,14 @@
     "rev:onlyoffice:story:long-documents.clip.alt": {
       "h": "c7d53ca47fa8",
       "t": "在 ONLYOFFICE 中，点击侧边栏里的标题，可以从一份潮汐报告的目录跳转到文档末尾附近的一张图表。"
+    },
+    "rev:onlyoffice:story:writing-together.img[0].alt": {
+      "h": "932619f773d1",
+      "t": "Linux 上的 ONLYOFFICE Docs 网页编辑器显示一份示例文档正由两个会话实时编辑，紫色 John Smith 光标位于 Look for the blue flag. 之后，本地光标位于 Bags provided. 之后，仅限浏览器版"
+    },
+    "rev:onlyoffice:story:writing-together.img[0].detail": {
+      "h": "9cb6dbef67ba",
+      "t": "实时共同编辑"
     }
   }
 }
