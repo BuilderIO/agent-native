@@ -1636,6 +1636,7 @@ const koKR = {
     macLaunch:
       "부정적인 후기 2건은 모두 Mac(macOS Sequoia)에서 앱을 열지 못한 사람들의 것입니다.",
     alternativeToSince2023: "AlternativeTo 후기는 2023년 이후의 것입니다.",
+    ownVideo: "저희 동영상에 달린 댓글을 센 것입니다.",
     noneFound: "등급을 매길 수 있는 실제 사용 후기를 찾지 못했습니다.",
     designSearch:
       "Agent-Native 팀 외부에서 직접 사용한 최근 후기는 찾지 못했습니다.",
@@ -4567,6 +4568,7 @@ const koKR = {
     gradeWeight: "등급의 {{n}}%",
     scoreWeight: "점수의 {{n}}%",
     openingCount: "파일 {{total}}개 중 {{passed}}개 · 열기만 테스트",
+    otherFilesCount: "다른 파일 {{total}}개 중 {{passed}}개 · 열기만 테스트",
     fileCount: "파일 {{total}}개 중 {{passed}}개",
     notYetGraded: "아직 등급 없음",
     noLongerAvailable: "더 이상 사용할 수 없음",

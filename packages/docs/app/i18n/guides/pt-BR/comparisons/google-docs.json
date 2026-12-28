@@ -1069,8 +1069,8 @@
       "t": "Editando e baixando um arquivo do Word com 116,000 palavras"
     },
     "cmp:google-docs:trial.summary": {
-      "h": "34c3ff405765",
-      "t": "**Substituir uma palavra 3,599 vezes levou meio segundo no WordCraft e 15 segundos no Google Docs.** Desfazer levou 0.36 segundos no WordCraft e 21 no Google Docs. Baixar um arquivo do Word foi mais próximo, com 0.69 e 1.13 segundos."
+      "h": "5964590384e1",
+      "t": "**Substituir uma palavra 3,599 vezes levou meio segundo no WordCraft e 15 segundos no Google Docs.** Desfazer levou 0.36 segundos no WordCraft e 21 no Google Docs. Baixar um arquivo do Word foi mais próximo, com 0.69 e 1.13 segundos. Também planejávamos cronometrar a colagem, mas no WordCraft 0.21.0 na web, colar com Command-V deixou a página em branco nas nossas duas tentativas."
     },
     "cmp:google-docs:trial.method": {
       "h": "bafe624143de",

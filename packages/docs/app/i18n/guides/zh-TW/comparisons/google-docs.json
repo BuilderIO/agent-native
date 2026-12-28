@@ -1069,8 +1069,8 @@
       "t": "編輯與下載一份 116,000 字的 Word 檔案"
     },
     "cmp:google-docs:trial.summary": {
-      "h": "34c3ff405765",
-      "t": "**將一個詞取代 3,599 次，WordCraft 只花了半秒，Google Docs 花了 15 秒。**復原它在 WordCraft 花了 0.36 秒，在 Google Docs 花了 21 秒。下載 Word 檔案的差距比較小，分別是 0.69 秒和 1.13 秒。"
+      "h": "5964590384e1",
+      "t": "**將一個詞取代 3,599 次，WordCraft 只花了半秒，Google Docs 花了 15 秒。**復原它在 WordCraft 花了 0.36 秒，在 Google Docs 花了 21 秒。下載 Word 檔案的差距比較小，分別是 0.69 秒和 1.13 秒。我們原本也打算為貼上計時，但在網頁版 WordCraft 0.21.0 中，兩次嘗試按 Command-V 貼上後頁面都是空白的。"
     },
     "cmp:google-docs:trial.method": {
       "h": "bafe624143de",

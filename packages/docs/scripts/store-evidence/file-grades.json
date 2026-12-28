@@ -47,6 +47,7 @@
     "separate": {
       "GIMP": {
         "method": "open",
+        "otherFiles": true,
         "passed": 6,
         "total": 12,
         "label": "PSDs with matching canvas size and average color",
@@ -114,6 +115,7 @@
     "separate": {
       "ChartDB": {
         "method": "open",
+        "otherFiles": true,
         "passed": 4,
         "total": 10,
         "label": "DBML designs that opened with every table",
@@ -309,6 +311,7 @@
     "separate": {
       "Google Slides": {
         "method": "open",
+        "otherFiles": true,
         "passed": 11,
         "total": 11,
         "label": "Decks that opened through the last slide",
@@ -514,6 +517,7 @@
     "separate": {
       "Inkscape": {
         "method": "open",
+        "otherFiles": true,
         "passed": 11,
         "total": 12,
         "label": "Illustrator files that opened",
@@ -677,6 +681,7 @@
     "separate": {
       "MuseScore Studio": {
         "method": "open",
+        "otherFiles": true,
         "format": "MusicXML",
         "passed": 8,
         "total": 12,
@@ -881,20 +886,13 @@
     "passed": {
       "Umami": 0
     },
-    "separate": {
-      "PostHog": {
-        "method": "open",
-        "sampleLabel": "events, parser only",
-        "passed": 10,
-        "total": 10,
-        "label": "Amplitude events converted by PostHog’s parser",
-        "detail": "We made 10 events in Amplitude’s Export API format. PostHog’s parser converted all 10 on Linux, keeping their names, times and properties, with page views renamed to $pageview. We didn’t run a PostHog server or check whether it stored the events."
-      }
+    "counts": {
+      "PostHog": "In our test, self-hosted PostHog brought in 10 of 10 events and 5 of 5 users from a made-up Amplitude export, and passed 248 of 248 property checks, dates included. It’s a small test on our own data, so it has no letter. Times were stored a few milliseconds late, and OS version data was wrong. We added the import worker by hand and used our own file storage. We didn’t test Amplitude’s API route, PostHog Cloud, groups or importing twice."
     },
     "instead": {
       "Umami": "Umami has no way to import Amplitude events"
     },
-    "note": "Tested on Linux on December 26, 2026, opening only. We fixed a set of 10 events in Amplitude's Export API format before running anything: page views, sign-ups, purchases and other actions with properties. Umami's makers say it does not import historical Amplitude events, and imports run through their Umami Cloud team; in our own self-hosted Umami 3.5.1 there was no import page or route, and an Amplitude-format event sent to its tracking address was turned away."
+    "note": "Tested in December 2026 on a made-up Amplitude export. PostHog: self-hosted revision 91bf421c3992, built December 9, through Managed migrations > S3 > Amplitude Events; every event showed the importer's own system version (12.0.0) as the visitor's OS version. Umami's makers say it does not import historical Amplitude events, and imports run through their Umami Cloud team; in our own self-hosted Umami 3.5.1 there was no import page or route, and an Amplitude-format event sent to its tracking address was turned away on December 26, 2026."
   },
   "arc": {
     "label": "Bookmarks that kept their link and edited title",

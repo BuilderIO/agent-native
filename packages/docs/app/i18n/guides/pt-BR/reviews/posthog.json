@@ -45,8 +45,8 @@
       "t": "**Escolha o PostHog se os engenheiros investigam problemas no fluxo de cadastro.** Eles podem conferir gravações, atribuir erros e testar uma correção com um sinalizador de recurso.\n\nAntes de trocar, estime o custo com base na proporção de eventos associados a pessoas identificadas.\n\n**Continue com o Amplitude se a equipe já depende dos painéis dele** e o plano gratuito atende às suas necessidades. Você pode gravar mais visitas de graça e não precisa recriar esses gráficos."
     },
     "rev:posthog:feedback": {
-      "h": "6b2495cac1ac",
-      "t": "Usamos a documentação dos desenvolvedores para os recursos, preços e limites de migração do PostHog Cloud e do Amplitude. As imagens de reprodução e de funil são capturas do nosso próprio servidor executando o projeto de demonstração do PostHog com dados de amostra.\n\nO feedback dos usuários não inclui rastreadores de bugs. Última atualização: dezembro de 2026."
+      "h": "7005c5c2166b",
+      "t": "Usamos a documentação dos desenvolvedores para os recursos, preços e limites de migração do PostHog Cloud e do Amplitude. Testamos a importação do Amplitude no nosso próprio PostHog auto-hospedado. As imagens de reprodução e de funil são capturas do nosso próprio servidor executando o projeto de demonstração do PostHog com dados de amostra.\n\nO feedback dos usuários não inclui rastreadores de bugs. Última atualização: dezembro de 2026."
     },
     "rev:posthog:desc": {
       "h": "4702869fd8d3",
@@ -85,8 +85,8 @@
       "t": "Posso levar meu histórico do Amplitude para o PostHog?"
     },
     "rev:posthog:compat.body": {
-      "h": "2256d6d3e7e1",
-      "t": "**Use os dois serviços lado a lado antes de comparar os totais.** O PostHog informa que filtra bots por padrão, enquanto o Amplitude não. Por isso, a contagem de visitantes pode ser diferente."
+      "h": "690dff3b43d9",
+      "t": "**O PostHog auto-hospedado recebeu nossa exportação fictícia do Amplitude.** Chegaram todos os 10 eventos e todos os 5 usuários, e todas as 248 verificações de propriedades passaram, datas incluídas. Os horários foram gravados com alguns milissegundos de atraso. Todos os eventos mostraram a versão do sistema do próprio importador (12.0.0) como a versão do sistema do visitante, então esse dado fica errado após a importação. Adicionamos o worker de importação manualmente e usamos nosso próprio armazenamento local de arquivos, então uma instalação padrão pode se comportar de outro jeito. Não testamos a via direta pela API do Amplitude, o PostHog Cloud, grupos nem importar duas vezes.\n\n**Use os dois serviços lado a lado antes de comparar os totais.** O PostHog informa que filtra bots por padrão, enquanto o Amplitude não. Por isso, a contagem de visitantes pode ser diferente."
     },
     "rev:posthog:compat.evidence": {
       "h": "68c27a499f3a",

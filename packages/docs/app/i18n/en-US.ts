@@ -1641,6 +1641,7 @@ const enUS = {
     macLaunch:
       "Both negative reports are from people whose Mac couldn’t open it (macOS Sequoia).",
     alternativeToSince2023: "Its AlternativeTo reports are from 2023 on.",
+    ownVideo: "Counted from comments on our own video.",
     noneFound: "We found no firsthand reports to grade.",
     designSearch:
       "We found no recent firsthand reports from people outside the Agent-Native team.",
@@ -4586,6 +4587,7 @@ const enUS = {
     gradeWeight: "{{n}}% of the grade",
     scoreWeight: "{{n}}% of the score",
     openingCount: "{{passed}} of {{total}} files, opening only",
+    otherFilesCount: "{{passed}} of {{total}} different files, opening only",
     notYetGraded: "Not yet graded",
     noLongerAvailable: "No longer available",
     doesNotApply: "Doesn’t apply",
