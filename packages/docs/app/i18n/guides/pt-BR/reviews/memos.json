@@ -535,6 +535,10 @@
     "rev:memos:story:share-a-list.b[2].t[0]": {
       "h": "ca8922e6de56",
       "t": "Um usuário do Memos disse que as pessoas com quem compartilhou uma lista de tarefas não conseguiam marcar os itens. Um link funciona melhor quando sua família só precisa ler a lista. Você pode configurá-lo para expirar depois de um dia, uma semana ou um mês."
+    },
+    "rev:memos:story:share-a-list.clip.alt": {
+      "h": "cc6d879e5ae2",
+      "t": "O Memos exibe uma lista de verificação fictícia chamada Weekend camping pack list, abre Share e Manage share links e depois seleciona 7 days no menu de expiração do link sem criar um link"
     }
   }
 }

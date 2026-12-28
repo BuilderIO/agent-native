@@ -535,6 +535,10 @@
     "rev:memos:story:share-a-list.b[2].t[0]": {
       "h": "ca8922e6de56",
       "t": "一位 Memos 用户表示，与他共享清单的人无法勾选已完成的项目。如果家人只需要查看清单，使用链接更合适。您可以将链接设置为一天、一周或一个月后失效。"
+    },
+    "rev:memos:story:share-a-list.clip.alt": {
+      "h": "cc6d879e5ae2",
+      "t": "Memos 显示一份虚构的 Weekend camping pack list 清单，打开 Share 和 Manage share links，然后在链接过期菜单中选择 7 days，而不会创建链接"
     }
   }
 }

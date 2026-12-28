@@ -3342,3 +3342,7 @@ guides/stackedit/stackedit-live-preview-clip.mp4
 guides/stackedit/stackedit-live-preview-clip.webp
   Recorded in StackEdit hosted web editor (Apache-2.0) signed out, typing Markdown on the left while the live preview updates on the right, then restoring the start; trimmed static pauses.
   https://github.com/benweet/stackedit
+
+guides/memos/memos-share-a-list.mp4
+guides/memos/memos-share-a-list.webp
+  Memos 26.11.3 on a Mac with a fictional camping checklist; sped up slightly from stepped captures.

@@ -261,6 +261,14 @@ export const memosExplore: StudyClip = {
   alt: "Memos’ public demo timeline with tags and a calendar on the left. The feed scrolls down to a Point Reyes sunset sketch note and a quote note, then scrolls back to the top.",
 };
 
+export const memosShareList: StudyClip = {
+  src: "/store-preview/guides/memos/memos-share-a-list.mp4?v=6e05c2377f",
+  poster: "/store-preview/guides/memos/memos-share-a-list.webp?v=ab569f81ea",
+  width: 1280,
+  height: 800,
+  alt: "Memos showing a fictional Weekend camping pack list checklist, opening Share and Manage share links, then selecting 7 days in the link expiry menu without creating a link",
+};
+
 export const openpencilCard: StudyClip = {
   src: "/store-preview/apps/openpencil-clip.mp4?v=29d776d982",
   poster: "/store-preview/apps/openpencil-clip.webp?v=e4c50bba71",
