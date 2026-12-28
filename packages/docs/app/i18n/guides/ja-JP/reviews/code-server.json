@@ -621,8 +621,8 @@
       "t": "どちらのエディタもブレークポイントでデバッグします。VS Code (OSS) では言語デバッガは Open VSX の拡張機能として提供されます。"
     },
     "rev:code-server:note:ai": {
-      "h": "3df609c34a19",
-      "t": "Microsoft の VS Code には Copilot が含まれています。Agent-Native の VS Code (OSS) には GitHub Copilot が含まれています。チャットを開き、GitHub サインイン画面まで到達しました。サインイン後のテストは行っていません。"
+      "h": "ce9760b0f6bd",
+      "t": "Microsoft の VS Code には Copilot が含まれています。Agent-Native の VS Code (OSS) には GitHub Copilot が含まれています。GitHub サインイン画面まで到達しましたが、提案やエージェントモードは確認できませんでした。"
     },
     "rev:code-server:note:predictions": {
       "h": "325340cbf945",

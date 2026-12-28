@@ -621,8 +621,8 @@
       "t": "Ambos editores depuran con puntos de interrupción. En VS Code (OSS), los depuradores de lenguaje llegan como extensiones desde Open VSX."
     },
     "rev:code-server:note:ai": {
-      "h": "3df609c34a19",
-      "t": "El VS Code de Microsoft incluye Copilot. VS Code (OSS) en Agent-Native incluye GitHub Copilot. Abrimos el chat y llegamos al inicio de sesión de GitHub. No lo probamos con la sesión iniciada."
+      "h": "ce9760b0f6bd",
+      "t": "El VS Code de Microsoft incluye Copilot. VS Code (OSS) en Agent-Native incluye GitHub Copilot. Llegamos al inicio de sesión de GitHub, pero no pudimos verificar las sugerencias ni el modo agente."
     },
     "rev:code-server:note:predictions": {
       "h": "325340cbf945",

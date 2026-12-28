@@ -249,8 +249,8 @@
       "t": "**Probieren Sie zuerst Thunderbird aus**, wenn Sie eine kostenlose Desktop-App mit Offline-Zugriff möchten, mehrere Konten in einem Posteingang bündeln oder Microsoft 365 verbinden müssen.\n\n**Probieren Sie Agent-Native Mail parallel zu Ihrer aktuellen App aus**, wenn Sie Gmail verwenden und im Browser E-Mails per Tastatur sortieren, geteilte Tabs, eine Schlummerfunktion und KI-Zusammenfassungen nutzen möchten, ohne monatlich zu zahlen.\n\n**Bleiben Sie bei Superhuman**, wenn Sie auf die Geschwindigkeit, Erinnerungen für Nachfassaktionen, Lesebestätigungen oder die Unterstützung für iPhone und Offline-Zugriff an einem Ort angewiesen sind."
     },
     "cmp:superhuman:method": {
-      "h": "1d7c9a4e462c",
-      "t": "Am 27. Dezember 2026 haben wir uns bei Superhuman angemeldet und gemessen, wie lange das Öffnen des Posteingangs, das Öffnen einer Nachricht und die Suche nach Betreff dauerten. Am 28. Dezember haben wir acht Beispielnachrichten in Superhuman verwendet, um die Suche, Tastenkombinationen, Labels und eine Erinnerung bei ausbleibender Antwort zu prüfen. Wir haben eine Textdatei an einen Entwurf angehängt und diesen ohne Senden verworfen. Für die übrigen Funktionen haben wir Superhumans Hilfe- und Tarifseiten verwendet. Diese Seite behandelt die neuere Agent-Native Mail Web-App. Wir haben seinen öffentlichen Code in templates/mail, seinen Eintrag in Apps & Mods und veröffentlichte Mod-Bilder geprüft. Unter Linux haben wir außerdem das Blockieren von Absendern mit einem lokalen Gmail-Ersatz getestet und zwei Newsletter in Thunderbird 162.0 geprüft. Alles, was wir nicht bestätigen konnten, ist als unbekannt markiert. Wir bewerten die Funktionen einer App nicht, solange die unbekannten ihren Rang ändern könnten. Wir stellen Agent-Native Mail her. Thunderbirds Angaben stammen aus seinem öffentlichen Code und seinen Veröffentlichungsdaten. Für die Bilder haben wir Thunderbird 153.9, seine Langzeit-Veröffentlichung, unter Linux mit erfundenen Mails und Terminen geöffnet. Für diese frühere Fotositzung haben wir kein Live-Konto verwendet. Im späteren Linux-Test kombinierte Agent-Native Mail zwei simulierte Gmail-Konten in einem Posteingang. Die Quellen für das Nutzerfeedback jeder App sind bei ihren Berichten aufgeführt. Eine Nutzerfeedback-Bewertung braucht 3 Berichte. Kompatibilität bedeutet hier das Öffnen gespeicherter Mail-Dateien (.eml und .mbox). Alle drei Apps können mit demselben Gmail-Postfach arbeiten, also spielt es nur eine Rolle, wenn du Mails als Dateien aufbewahrst. Die Zustellung von Anhängen haben wir nicht geprüft."
+      "h": "f8bec3369667",
+      "t": "Wir haben am 23. Dezember 2026 geprüft, welche Konten Agent-Native Mail unterstützt. Am 27. Dezember 2026 haben wir uns bei Superhuman angemeldet und gemessen, wie lange das Öffnen des Posteingangs, das Öffnen einer Nachricht und die Suche nach Betreff dauerten. Am 28. Dezember haben wir acht Beispielnachrichten in Superhuman verwendet, um die Suche, Tastenkombinationen, Labels und eine Erinnerung bei ausbleibender Antwort zu prüfen. Wir haben eine Textdatei an einen Entwurf angehängt und diesen ohne Senden verworfen. Für die übrigen Funktionen haben wir Superhumans Hilfe- und Tarifseiten verwendet. Diese Seite behandelt die neuere Agent-Native Mail Web-App. Wir haben seinen öffentlichen Code in templates/mail, seinen Eintrag in Apps & Mods und veröffentlichte Mod-Bilder geprüft. Unter Linux haben wir außerdem das Blockieren von Absendern mit einem lokalen Gmail-Ersatz getestet und zwei Newsletter in Thunderbird 162.0 geprüft. Alles, was wir nicht bestätigen konnten, ist als unbekannt markiert. Wir bewerten die Funktionen einer App nicht, solange die unbekannten ihren Rang ändern könnten. Wir stellen Agent-Native Mail her. Thunderbirds Angaben stammen aus seinem öffentlichen Code und seinen Veröffentlichungsdaten. Für die Bilder haben wir Thunderbird 153.9, seine Langzeit-Veröffentlichung, unter Linux mit erfundenen Mails und Terminen geöffnet. Für diese frühere Fotositzung haben wir kein Live-Konto verwendet. Im späteren Linux-Test kombinierte Agent-Native Mail zwei simulierte Gmail-Konten in einem Posteingang. Die Quellen für das Nutzerfeedback jeder App sind bei ihren Berichten aufgeführt. Eine Nutzerfeedback-Bewertung braucht 3 Berichte. Kompatibilität bedeutet hier das Öffnen gespeicherter Mail-Dateien (.eml und .mbox). Alle drei Apps können mit demselben Gmail-Postfach arbeiten, also spielt es nur eine Rolle, wenn du Mails als Dateien aufbewahrst. Die Zustellung von Anhängen haben wir nicht geprüft."
     },
     "cmp:superhuman:row:accounts.note": {
       "h": "0e247720e8b3",
@@ -317,8 +317,8 @@
       "t": "Wir haben in Superhuman einen Gmail-Posteingang geöffnet und durchsucht. Agent-Native Mail funktioniert ebenfalls mit Gmail. Thunderbird verbindet sich mit einem Gmail-Konto und zeigt seinen Ordner „All Mail“."
     },
     "cmp:superhuman:row:m365.note": {
-      "h": "7f61741686d3",
-      "t": "Superhuman funktioniert mit Gmail und Microsoft 365. Die Version von Agent-Native Mail, die am 23. Dezember 2026 live war, verbindet sich nur mit Gmail. Sie können ein Microsoft 365-Konto in Thunderbird einrichten. Wir haben nicht bestätigt, dass das Senden funktioniert, prüfen Sie das also, bevor Sie sich für die Arbeit darauf verlassen."
+      "h": "03747889648a",
+      "t": "Superhuman funktioniert mit Gmail und Microsoft 365. Agent-Native Mail verbindet sich nur mit Gmail. Sie können ein Microsoft 365-Konto in Thunderbird einrichten. Wir haben nicht bestätigt, dass das Senden funktioniert, prüfen Sie das also, bevor Sie sich für die Arbeit darauf verlassen."
     },
     "cmp:superhuman:row:phone.note": {
       "h": "dad18b11c980",
@@ -357,8 +357,8 @@
       "t": "Funktioniert Agent-Native Mail mit Outlook?"
     },
     "cmp:superhuman:qa[0][1]": {
-      "h": "d13699ce59cd",
-      "t": "**Agent-Native Mail nicht.** Die am December 23, 2026 verfügbare Version verbindet sich nur mit Gmail. Superhuman funktioniert mit Gmail und Microsoft 365."
+      "h": "3addd5b06f5c",
+      "t": "**Nein.** Agent-Native Mail verbindet sich nur mit Gmail. Superhuman funktioniert mit Gmail und Microsoft 365."
     },
     "cmp:superhuman:qa[0][2]": {
       "h": "45887a1455a6",

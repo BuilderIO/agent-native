@@ -733,8 +733,8 @@
       "t": "O VS Code (OSS) executa extensões, mas as obtém de um catálogo aberto chamado Open VSX, em vez do catálogo da Microsoft. A maioria das mais populares está disponível lá. O Zed não consegue executá-las. O Cursor também usa o Open VSX e substitui algumas extensões da Microsoft pelas próprias."
     },
     "cmp:vs-code:row:ai.note": {
-      "h": "63ad92cb9742",
-      "t": "O VS Code inclui o Copilot. Zed e Cursor têm seus próprios agentes. O VS Code (OSS) no Agent-Native inclui o GitHub Copilot. Abrimos o chat e chegamos ao login do GitHub. Não testamos após o login."
+      "h": "3470b83a02f4",
+      "t": "O VS Code inclui o Copilot. Zed e Cursor têm seus próprios agentes. O VS Code (OSS) no Agent-Native inclui o GitHub Copilot. Chegamos ao login do GitHub, mas não pudemos verificar sugestões ou o modo de agente."
     },
     "cmp:vs-code:row:predictions.note": {
       "h": "99c9c20102a4",
