@@ -813,8 +813,8 @@
       "t": "DataGrip में कोई PostgreSQL डीबगर नहीं है। मुफ़्त DBeaver को एक्सटेंशन चाहिए, और आपके सर्वर को भी एक चाहिए। हमें DbGate में कोई PostgreSQL डीबगर नहीं मिला।"
     },
     "cmp:datagrip:fb[0].love": {
-      "h": "50eff20cb2b1",
-      "t": "**SQL सुझाव** जो क्वेरी लिखते समय मदद करते हैं।"
+      "h": "aa16d011c876",
+      "t": "**DBeaver से एक संतोषजनक बदलाव।**"
     },
     "cmp:datagrip:fb[0].miss": {
       "h": "a7d67afac47c",

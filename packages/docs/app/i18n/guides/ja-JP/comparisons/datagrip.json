@@ -813,8 +813,8 @@
       "t": "DataGrip には PostgreSQL デバッガーがありません。無料の DBeaver には拡張機能が必要で、サーバーにも1つ必要です。DbGate に PostgreSQL デバッガーは見つかりませんでした。"
     },
     "cmp:datagrip:fb[0].love": {
-      "h": "50eff20cb2b1",
-      "t": "クエリ作成を助ける**SQL補完候補**。"
+      "h": "aa16d011c876",
+      "t": "**DBeaver からの満足のいく乗り換え。**"
     },
     "cmp:datagrip:fb[0].miss": {
       "h": "a7d67afac47c",

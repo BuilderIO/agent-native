@@ -813,8 +813,8 @@
       "t": "DataGrip n'a pas de débogueur PostgreSQL. La version gratuite de DBeaver a besoin d’une extension, et votre serveur en a également besoin. Nous n'avons trouvé aucun débogueur PostgreSQL dans DbGate."
     },
     "cmp:datagrip:fb[0].love": {
-      "h": "50eff20cb2b1",
-      "t": "**Des suggestions SQL** utiles lors de l’écriture de requêtes."
+      "h": "aa16d011c876",
+      "t": "**Un passage réussi depuis DBeaver.**"
     },
     "cmp:datagrip:fb[0].miss": {
       "h": "a7d67afac47c",

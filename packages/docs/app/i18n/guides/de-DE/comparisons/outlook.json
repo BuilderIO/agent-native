@@ -489,8 +489,8 @@
       "t": "**Ein weiterer Weg zum Postfach**, wenn Outlook keine Verbindung herstellt."
     },
     "cmp:outlook:fb[1].miss": {
-      "h": "2f8214630123",
-      "t": "**Anmeldung am Arbeitsplatz.** Die Microsoft-365-Richtlinie eines Arbeitgebers kann Drittanbieter-Apps blockieren.\n\nDie meisten Berichte stammen aus dem Issue-Tracker von MailCraft. Sie zeigen, was schiefgehen kann, nicht wie oft."
+      "h": "9d9edaa85b46",
+      "t": "**Anmeldung am Arbeitsplatz.** Eine Microsoft-365-Richtlinie des Arbeitgebers kann Drittanbieter-Apps blockieren.\n\nDie meisten Berichte stammen von Personen, die auf Probleme stießen und sie im Issue-Tracker von MailCraft meldeten. Sie zeigen, was schiefgehen kann, nicht wie oft."
     },
     "cmp:outlook:fb[1].q[0].text": {
       "h": "4e6741bf202f",

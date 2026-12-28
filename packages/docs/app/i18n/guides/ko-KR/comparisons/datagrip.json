@@ -813,8 +813,8 @@
       "t": "DataGrip에는 PostgreSQL 디버거가 없습니다. 무료 DBeaver에는 확장이 필요하고 서버에도 하나가 필요합니다. DbGate에서는 PostgreSQL 디버거를 찾지 못했습니다."
     },
     "cmp:datagrip:fb[0].love": {
-      "h": "50eff20cb2b1",
-      "t": "쿼리를 작성할 때 도움이 되는 **SQL 자동 완성 제안**."
+      "h": "aa16d011c876",
+      "t": "**DBeaver에서의 만족스러운 전환.**"
     },
     "cmp:datagrip:fb[0].miss": {
       "h": "a7d67afac47c",

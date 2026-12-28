@@ -489,8 +489,8 @@
       "t": "**Otra forma de acceder a un buzón** cuando Outlook no consigue conectarse."
     },
     "cmp:outlook:fb[1].miss": {
-      "h": "2f8214630123",
-      "t": "**Iniciar sesión en el trabajo.** Una política de Microsoft 365 de la empresa puede bloquear apps de terceros.\n\nLa mayoría de los informes proceden del gestor de incidencias de MailCraft. Muestran lo que puede salir mal, no con qué frecuencia ocurre."
+      "h": "9d9edaa85b46",
+      "t": "**Iniciar sesión en el trabajo.** La política de Microsoft 365 de una empresa puede bloquear aplicaciones de terceros.\n\nLa mayoría de los informes provienen de personas que tuvieron problemas y los publicaron en el gestor de incidencias de MailCraft. Muestran qué puede fallar, no con qué frecuencia."
     },
     "cmp:outlook:fb[1].q[0].text": {
       "h": "4e6741bf202f",

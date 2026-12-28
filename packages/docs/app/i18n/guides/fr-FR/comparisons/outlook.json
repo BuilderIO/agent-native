@@ -489,8 +489,8 @@
       "t": "**Un autre moyen d’accéder à une boîte mail** quand Outlook ne se connecte pas."
     },
     "cmp:outlook:fb[1].miss": {
-      "h": "2f8214630123",
-      "t": "**Se connecter au travail.** La politique Microsoft 365 d’un employeur peut bloquer les applications tierces.\n\nLa plupart des signalements proviennent du suivi des tickets de MailCraft. Ils montrent ce qui peut mal tourner, pas à quelle fréquence."
+      "h": "9d9edaa85b46",
+      "t": "**Se connecter au travail.** Une politique Microsoft 365 d’entreprise peut bloquer les applications tierces.\n\nLa plupart des retours viennent de personnes ayant rencontré des problèmes et les ayant signalés sur le suivi des tickets de MailCraft. Ils montrent ce qui peut mal tourner, pas à quelle fréquence."
     },
     "cmp:outlook:fb[1].q[0].text": {
       "h": "4e6741bf202f",

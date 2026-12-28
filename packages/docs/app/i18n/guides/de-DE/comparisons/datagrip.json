@@ -813,8 +813,8 @@
       "t": "DataGrip hat keinen PostgreSQL-Debugger. Kostenloses DBeaver braucht eine Erweiterung, und Ihr Server braucht auch eine. Wir fanden in DbGate keinen PostgreSQL-Debugger."
     },
     "cmp:datagrip:fb[0].love": {
-      "h": "50eff20cb2b1",
-      "t": "**SQL-Vorschläge**, die beim Schreiben von Abfragen helfen."
+      "h": "aa16d011c876",
+      "t": "**Ein gelungener Wechsel von DBeaver.**"
     },
     "cmp:datagrip:fb[0].miss": {
       "h": "a7d67afac47c",

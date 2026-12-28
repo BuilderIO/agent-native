@@ -813,8 +813,8 @@
       "t": "ليس لدى DataGrip مصحح أخطاء PostgreSQL. يحتاج DBeaver المجاني إلى إضافة، ويحتاج خادمك إلى واحدة أيضًا. لم نجد مصحح أخطاء PostgreSQL في DbGate."
     },
     "cmp:datagrip:fb[0].love": {
-      "h": "50eff20cb2b1",
-      "t": "**اقتراحات SQL** تساعد أثناء كتابة الاستعلامات."
+      "h": "aa16d011c876",
+      "t": "**انتقال موفق من DBeaver.**"
     },
     "cmp:datagrip:fb[0].miss": {
       "h": "a7d67afac47c",

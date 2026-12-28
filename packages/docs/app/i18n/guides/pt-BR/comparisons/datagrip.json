@@ -813,8 +813,8 @@
       "t": "O DataGrip não tem depurador PostgreSQL. O DBeaver gratuito precisa de uma extensão, e seu servidor também precisa de uma. Não encontramos depurador PostgreSQL no DbGate."
     },
     "cmp:datagrip:fb[0].love": {
-      "h": "50eff20cb2b1",
-      "t": "**Sugestões de SQL** que ajudam ao escrever consultas."
+      "h": "aa16d011c876",
+      "t": "**Uma troca satisfatória saindo do DBeaver.**"
     },
     "cmp:datagrip:fb[0].miss": {
       "h": "a7d67afac47c",

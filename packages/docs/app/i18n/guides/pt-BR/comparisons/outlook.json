@@ -489,8 +489,8 @@
       "t": "**Outra forma de acessar a caixa de entrada** quando o Outlook não conecta."
     },
     "cmp:outlook:fb[1].miss": {
-      "h": "2f8214630123",
-      "t": "**Fazer login no trabalho.** A política de Microsoft 365 de uma empresa pode bloquear apps de terceiros.\n\nA maioria dos relatos vem do rastreador de problemas do MailCraft. Eles mostram o que pode dar errado, não com que frequência."
+      "h": "9d9edaa85b46",
+      "t": "**Entrar no trabalho.** A política de Microsoft 365 de um empregador pode bloquear apps de terceiros.\n\nA maioria dos relatos vem de pessoas que tiveram problemas e postaram no rastreador de issues do MailCraft. Eles mostram o que pode dar errado, não com que frequência."
     },
     "cmp:outlook:fb[1].q[0].text": {
       "h": "4e6741bf202f",

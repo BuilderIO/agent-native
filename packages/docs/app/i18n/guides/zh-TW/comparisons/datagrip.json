@@ -813,8 +813,8 @@
       "t": "DataGrip 沒有 PostgreSQL 除錯器。免費 DBeaver 需要擴充功能，你的伺服器也需要一個。我們在 DbGate 中沒有找到 PostgreSQL 除錯器。"
     },
     "cmp:datagrip:fb[0].love": {
-      "h": "50eff20cb2b1",
-      "t": "撰寫查詢時派上用場的 **SQL 建議**。"
+      "h": "aa16d011c876",
+      "t": "**從 DBeaver 愉快切換過來。**"
     },
     "cmp:datagrip:fb[0].miss": {
       "h": "a7d67afac47c",

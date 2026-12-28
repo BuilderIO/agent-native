@@ -813,8 +813,8 @@
       "t": "DataGrip 没有 PostgreSQL 调试器。免费版 DBeaver 需要扩展，你的服务器也需要。我们在 DbGate 里没有找到 PostgreSQL 调试器。"
     },
     "cmp:datagrip:fb[0].love": {
-      "h": "50eff20cb2b1",
-      "t": "编写查询时很有帮助的 **SQL 建议**。"
+      "h": "aa16d011c876",
+      "t": "**从 DBeaver 愉快切换过来。**"
     },
     "cmp:datagrip:fb[0].miss": {
       "h": "a7d67afac47c",
