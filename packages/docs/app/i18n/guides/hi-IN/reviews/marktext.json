@@ -483,6 +483,10 @@
     "rev:marktext:story:folders-in-marktext.img[0].alt": {
       "h": "29263ef0b13e",
       "t": "MarkText में फ़ोल्डर खोज खुली हुई है। खुले Beacon log पेज के बगल में, चार फ़ाइलों में light शब्द के मिलान दिख रहे हैं"
+    },
+    "rev:marktext:story:export-in-marktext.clip.alt": {
+      "h": "ebd389eb034e",
+      "t": "Linux पर MarkText 0.24.0 एक काल्पनिक हाइकिंग नोट पर File, Export और Export as HTML खोलता है, जिससे Page, Style, Theme और Table of Contents टैब के साथ Export Options डायलॉग दिखता है, फिर एडिटर पर वापस बंद हो जाता है"
     }
   }
 }

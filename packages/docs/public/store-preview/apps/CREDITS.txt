@@ -3378,3 +3378,7 @@ guides/excalidraw/excalidraw-join-without-signing-up.webp
 guides/wordcraft/wordcraft-tracked-changes.mp4
 guides/wordcraft/wordcraft-tracked-changes.webp
   WordCraft web 0.21.0 reviewing a fictional studio rental agreement; captured frame by frame and sped up.
+
+guides/marktext/marktext-export.mp4
+guides/marktext/marktext-export.webp
+  MarkText 0.24.0 on Linux with a fictional hiking note.

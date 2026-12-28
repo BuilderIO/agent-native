@@ -1,4 +1,4 @@
-import { marktextHandle } from "../clips";
+import { marktextExport, marktextHandle } from "../clips";
 import { marktextPerformance } from "../marktext-zettlr-performance";
 import type { AppGuide } from "../types";
 
@@ -167,6 +167,7 @@ export const marktext: AppGuide = {
           href: "https://github.com/marktext/marktext/issues/1746",
         },
       ],
+      clip: marktextExport,
     },
     {
       kind: "images",

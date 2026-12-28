@@ -483,6 +483,10 @@
     "rev:marktext:story:folders-in-marktext.img[0].alt": {
       "h": "29263ef0b13e",
       "t": "MarkText 開啟資料夾搜尋畫面。在開啟的頁面 Beacon log 旁，列出四個檔案中符合 light 一詞的結果"
+    },
+    "rev:marktext:story:export-in-marktext.clip.alt": {
+      "h": "ebd389eb034e",
+      "t": "Linux 上的 MarkText 0.24.0 在一篇虛構的健行筆記中開啟 File、Export 和 Export as HTML，顯示帶有 Page、Style、Theme 和 Table of Contents 標籤頁的 Export Options 對話框，然後關閉回到編輯器"
     }
   }
 }
