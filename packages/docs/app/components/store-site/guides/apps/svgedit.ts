@@ -1,6 +1,7 @@
 import {
   clipSlide,
   svgeditCampground,
+  svgeditLimitsPrint,
   svgeditRecolorIcon,
   svgeditUngroupCurves,
 } from "../clips";
@@ -218,6 +219,7 @@ export const svgedit: AppGuide = {
           ],
         },
       ],
+      clip: svgeditLimitsPrint,
     },
   ],
   questions: [
