@@ -441,7 +441,8 @@ it("gives every released mod the way into Desktop that fits it", () => {
         : "none"
       : found.join() === "Open in Agent-Native" + store + "mod/" + mod.id
         ? "mod"
-        : /^Open [^,]+ agentnative-app:\/\/store\/app\/([a-z0-9-]+)$/.exec(
+        : // oracle-change: public Desktop 0.2.2534 has no draw.io page, so its mods open the search.
+          /^Open [^,]+ agentnative-app:\/\/store\/(?:app\/|\?tab=apps&q=)([a-z0-9-]+)$/.exec(
               found.join(),
             )?.[1] === mod.app
           ? "app"
