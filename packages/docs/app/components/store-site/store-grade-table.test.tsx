@@ -2113,6 +2113,11 @@ it("pins every generated separate-tests note across comparisons and reviews and 
       noticeEl.closest("details")?.querySelector("summary")?.textContent,
     ).toContain("About these grades");
   }
+  // oracle-change: the second Dropbox page test now has Dropbox too, so the note names Google Drive.
+  expectedBySlug.dropbox = expectedBySlug.dropbox!.replace(
+    "the one with Dropbox.",
+    "the one with Google Drive.",
+  );
   expect(actualBySlug).toEqual(expectedBySlug);
 
   // oracle-change: LibreCAD and QCAD now share AutoCAD’s session, so their reviews carry no note.

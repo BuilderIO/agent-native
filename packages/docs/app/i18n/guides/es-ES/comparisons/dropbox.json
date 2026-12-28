@@ -525,8 +525,8 @@
       "t": "Dropbox, recuperar un archivo eliminado"
     },
     "orig:dropbox:perf.summary": {
-      "h": "5ffed6bd6b3f",
-      "t": "Syncthing fue la más rápida con 400 archivos pequeños. Dropbox fue la más rápida con un archivo grande y con una edición de ese archivo. Google Drive fue la más lenta en los tres trabajos. Syncthing bajó de A (100) a B (76.6) porque la prueba anterior solo la comparaba con Nextcloud, mientras que esta la compara con Dropbox y Google Drive."
+      "h": "eedc17126d17",
+      "t": "Syncthing fue la más rápida con 400 archivos pequeños. Dropbox fue la más rápida con un archivo grande y con una edición de ese archivo. Google Drive fue la más lenta en los tres trabajos."
     },
     "orig:dropbox:perf.scope": {
       "h": "d63962c323e7",
@@ -697,8 +697,8 @@
       "t": "Mediana de tres rondas por tarea · Mac · 27 de diciembre de 2026"
     },
     "cmp:dropbox:trial.summary": {
-      "h": "5ffed6bd6b3f",
-      "t": "Syncthing fue la más rápida con 400 archivos pequeños. Dropbox fue la más rápida con un archivo grande y con una edición de ese archivo. Google Drive fue la más lenta en los tres trabajos. Syncthing bajó de A (100) a B (76.6) porque la prueba anterior solo la comparaba con Nextcloud, mientras que esta la compara con Dropbox y Google Drive."
+      "h": "eedc17126d17",
+      "t": "Syncthing fue la más rápida con 400 archivos pequeños. Dropbox fue la más rápida con un archivo grande y con una edición de ese archivo. Google Drive fue la más lenta en los tres trabajos."
     },
     "cmp:dropbox:trial.method": {
       "h": "0778e167ed89",
@@ -707,10 +707,6 @@
     "cmp:dropbox:trial.gn[Syncthing]": {
       "h": "fe2989f25cf7",
       "t": "Syncthing enviaba los archivos directamente entre dos Mac. Incluimos su espera predeterminada de unos 10 segundos."
-    },
-    "cmp:dropbox:trial.gn[Nextcloud]": {
-      "h": "5b3adf4f51d5",
-      "t": "Probamos Nextcloud en Linux solo frente a Syncthing. Su puntuación no se puede comparar directamente con la de las otras tres."
     },
     "cmp:dropbox:qa[0][0]": {
       "h": "c7ec3efb5d32",
@@ -873,16 +869,16 @@
       "t": "Usamos el modo streaming, así que el cronómetro incluía descargar los archivos al abrirlos."
     },
     "cmp:dropbox:add[0].scope": {
-      "h": "07fe249648f4",
-      "t": "Mediana de siete rondas por tarea · Mac · 27 de diciembre de 2026"
+      "h": "3a7bfbb45666",
+      "t": "Mediana de cinco rondas por tarea · Mac · 28 de diciembre de 2026"
     },
     "cmp:dropbox:add[0].summary": {
-      "h": "3cc13e81d6a3",
-      "t": "**Syncthing fue más rápido que Nextcloud al pasar 400 archivos pequeños y detectar un cambio entre dos Mac.** Un archivo de 256 MiB llegó en un tiempo parecido en ambos."
+      "h": "ccd877b84169",
+      "t": "**Syncthing fue el más rápido al pasar 400 archivos pequeños entre dos Mac.** Nextcloud tardó aproximadamente el doble, y Dropbox más del cuádruple. Un archivo de 256 MiB llegó en un tiempo parecido con los tres. Con un cambio de 8 MiB, Dropbox y Syncthing tardaron alrededor de la mitad que Nextcloud."
     },
     "cmp:dropbox:add[0].method": {
-      "h": "8ae44541ccf7",
-      "t": "El 27 de diciembre de 2026 sincronizamos archivos entre dos Mac mini M4 con 16 GB de memoria y macOS 26.6.2 en la misma red, con Syncthing 2.2.0 y Nextcloud Desktop 35.0.7 con Nextcloud Server 35.0.4 en el Mac emisor. Cronometramos cada guardado hasta que el segundo Mac tuvo una copia completa e idéntica, comprobada con SHA-256. Usamos 400 archivos de 16 KiB en 20 carpetas, un archivo de 256 MiB y un cambio de 8 MiB en mitad de ese archivo. Cada aplicación hizo cada tarea siete veces, alternamos cuál empezaba y cuenta el tiempo intermedio. Antes de cada guardado esperamos al azar entre 31 y 60 segundos. El cliente de Nextcloud consulta los cambios del servidor cada 30 segundos aproximadamente y no añadimos su servicio de notificaciones, así que sus tiempos varían mucho. Syncthing se conectó directamente y espera unos 10 segundos antes de sincronizar. Una ronda de Nextcloud se detuvo cuando falló nuestra propia conexión con el servidor, así que repetimos el archivo grande y el cambio. Fue una prueba aparte de la de Dropbox y Google Drive, en otros Mac del mismo tipo. La nota de Nextcloud viene de esa prueba con Syncthing."
+      "h": "3da45e6b3c98",
+      "t": "El 28 de diciembre de 2026 sincronizamos archivos entre dos Mac mini M4 con macOS 26.6.2 en la misma red, con Dropbox Basic 283.4.6250, Syncthing 2.2.0 y Nextcloud Desktop 35.0.7 con Nextcloud Server 35.0.4 en el Mac que enviaba. Cronometramos cada guardado hasta que el segundo Mac tuvo una copia completa e idéntica, comprobada con SHA-256. Usamos 400 archivos de 16 KiB en 20 carpetas, un archivo de 256 MiB y un cambio de 8 MiB en la mitad de ese archivo. Cada app hizo cada tarea cinco veces, cambiamos cuál iba primero y cuenta el tiempo intermedio. Antes de cada guardado esperamos un tiempo aleatorio de 30 a 60 segundos. Dropbox sincronizó a través de sus servidores. Syncthing se conectó directamente y espera unos 10 segundos antes de sincronizar. Nextcloud llegaba al servidor del Mac que enviaba mediante una conexión que reenviamos. En la tercera ronda esa conexión se cortó, así que repetimos los archivos pequeños de Nextcloud con un conjunto nuevo de archivos. Los tiempos variaron mucho entre rondas en varias tareas, así que los tiempos intermedios cercanos no son diferencias claras. Google Drive no participó en esta prueba."
     }
   }
 }
