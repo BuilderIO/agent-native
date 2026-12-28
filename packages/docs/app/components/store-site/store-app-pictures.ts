@@ -2,6 +2,7 @@ import { clipSlide, lightcraftNightfall } from "./guides/clips";
 import type { GuideSlide, StudyClip } from "./guides/types";
 import { libraryOfCongress, works } from "./guides/works";
 import type { App } from "./store-content";
+import { workflowImage, cadcraftGroupCircles } from "./workflow-clips";
 
 // i18n-raw-literal-disable-file: English pages only. Other languages name the picture by app and number.
 
@@ -100,12 +101,6 @@ const pictures: Record<string, AppPicture[]> = {
       width: 2880,
       height: 1800,
       alt: "Immich with landscape photos grouped by day, and albums, favorites and the archive in the sidebar",
-    },
-    {
-      src: "/store-preview/apps/immich-2.webp?v=4cdb1fadf4fc",
-      width: 2880,
-      height: 1800,
-      alt: "A Travel highlights album in Immich with lighthouse and desert photos grouped by day",
     },
     {
       src: "/store-preview/apps/immich-3.webp?v=ceb7399d2be9",
@@ -255,6 +250,10 @@ const pictures: Record<string, AppPicture[]> = {
     },
   ],
   cadcraft: [
+    {
+      ...workflowImage(cadcraftGroupCircles),
+      optionalMod: "cadcraft-group-circles",
+    },
     {
       src: "/store-preview/guides/cadcraft/twin-vent.png",
       width: 1440,

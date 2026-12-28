@@ -32,10 +32,10 @@ export const immich: AppGuide = {
     ],
   },
   window: {
-    src: "/store-preview/apps/immich-2.webp?v=4cdb1fadf4fc",
+    src: "/store-preview/apps/immich.webp?v=fa76fa589052",
     width: 2880,
     height: 1800,
-    alt: "A Travel highlights album in Immich with lighthouse and desert photos grouped by day",
+    alt: "Immich with landscape photos grouped by day, and albums, favorites and the archive in the sidebar",
   },
   slides: [
     {
@@ -43,12 +43,6 @@ export const immich: AppGuide = {
       width: 2880,
       height: 1800,
       alt: "Immich with landscape photos grouped by day, and albums, favorites and the archive in the sidebar",
-    },
-    {
-      src: "/store-preview/apps/immich-2.webp?v=4cdb1fadf4fc",
-      width: 2880,
-      height: 1800,
-      alt: "A Travel highlights album in Immich with lighthouse and desert photos grouped by day",
     },
     {
       src: "/store-preview/apps/immich-3.webp?v=ceb7399d2be9",

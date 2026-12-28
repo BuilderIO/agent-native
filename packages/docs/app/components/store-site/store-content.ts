@@ -813,11 +813,6 @@ const shotSizes: Partial<Record<string, readonly Shot[]>> = {
     [1280, 800, "bf563f894285"],
     [1600, 999],
   ],
-  cadcraft: [
-    [1600, 1000],
-    [1600, 1000],
-    [1600, 1000],
-  ],
   calendar: [[1860, 1215, "ceffec48c080"]],
   "chrome-devtools": [
     [1440, 1080],
@@ -873,11 +868,6 @@ const shotSizes: Partial<Record<string, readonly Shot[]>> = {
   hyperframes: [
     [2880, 1800],
     [1280, 800],
-  ],
-  immich: [
-    [2880, 1800, "fa76fa589052"],
-    [2880, 1800, "4cdb1fadf4fc"],
-    [2880, 1800, "ceb7399d2be9"],
   ],
   jsoncrack: [
     [2880, 1800],
@@ -1022,7 +1012,6 @@ const shotSizes: Partial<Record<string, readonly Shot[]>> = {
   wordcraft: [
     [2880, 1800],
     [2880, 1800],
-    [2880, 1800],
   ],
   worldmonitor: [[2880, 1800]],
   zen: [
@@ -1038,6 +1027,22 @@ export type Screenshot = { src: string; width: number; height: number };
 // /store-preview/apps. A version sets apart one whose credit is filed for the
 // Store, because our guides credit the same file themselves.
 const guideShots: Partial<Record<string, readonly Screenshot[]>> = {
+  immich: [
+    {
+      src: "/store-preview/apps/immich.webp?v=fa76fa589052",
+      width: 2880,
+      height: 1800,
+    },
+    {
+      src: "/store-preview/apps/immich-3.webp?v=ceb7399d2be9",
+      width: 2880,
+      height: 1800,
+    },
+  ],
+  cadcraft: [
+    { src: "/store-preview/apps/cadcraft.webp", width: 1600, height: 1000 },
+    { src: "/store-preview/apps/cadcraft-3.webp", width: 1600, height: 1000 },
+  ],
   figcraft: [
     {
       src: "/store-preview/apps/figcraft-clip.webp",
@@ -1138,9 +1143,9 @@ const guideShots: Partial<Record<string, readonly Screenshot[]>> = {
   ],
   lightcraft: [
     {
-      src: "/store-preview/apps/lightcraft-nofilmstrip.webp",
-      width: 3200,
-      height: 1610,
+      src: "/store-preview/apps/lightcraft-nofilmstrip.webp?v=2d2c24b5d90b",
+      width: 1280,
+      height: 800,
     },
     {
       src: "/store-preview/apps/lightcraft-3-nofilmstrip.webp",
