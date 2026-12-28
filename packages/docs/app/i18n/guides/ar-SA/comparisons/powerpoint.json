@@ -843,6 +843,22 @@
     "cmp:powerpoint:add[2].metric": {
       "h": "4c08ebdd687a",
       "t": "PowerPoint وإصدار الويب من DeckCraft، مع تكرار الشرائح"
+    },
+    "cmp:powerpoint:add[3].metric": {
+      "h": "d91f65f829fe",
+      "t": "LibreOffice Impress و DeckCraft و Open Slide"
+    },
+    "cmp:powerpoint:add[3].scope": {
+      "h": "2aeab90d0f88",
+      "t": "ثلاث جولات لكل مهمة · Mac · 28 ديسمبر 2026"
+    },
+    "cmp:powerpoint:add[3].summary": {
+      "h": "82ffbed19354",
+      "t": "**أنشأ LibreOffice Impress ملف PDF لعرض من 465 شريحة في 30 ثانية.** احتاج Open Slide إلى نحو ثماني ثوانٍ و DeckCraft إلى 100. فتح Impress العرض في أقل من ثلاث ثوانٍ وحفظ نسخة PowerPoint في أقل من ثانية واحدة. لم يُقَس وقت PowerPoint في هذا الاختبار، لذلك لا تقارن درجة Impress بدرجة PowerPoint."
+    },
+    "cmp:powerpoint:add[3].method": {
+      "h": "bcd1f3e23bcf",
+      "t": "28 ديسمبر 2026 · استخدمنا LibreOffice Impress 26.8.4.1، وإصدار DeckCraft 0.20.0 الذي يثبّته Get، و Open Slide 2.6.0 على جهاز Mac mini واحد بشريحة M4، وذاكرة 16 GB ونظام macOS 26.6.2. عمل DeckCraft و Open Slide في Chrome 159.0.8154.113، من جهاز Mac نفسه. تناوبت التطبيقات على مدى ثلاث جولات، واستخدمنا الوقت الأوسط لكل مهمة. أقصى تباين لأي مهمة كان 10%.\n\nفتح Impress و DeckCraft نسخة جديدة من ملف PowerPoint نفسه المكون من 465 شريحة في كل مرة. لا يستطيع Open Slide فتح تلك الملفات، لذلك استخدم نسخة من العرض أُعيد بناؤها بصيغته الخاصة. جمعنا وقت فتح العرض ووقت الانتقال إلى الشريحة الأخيرة. احتاج Open Slide إلى نقرة إضافية واحدة للانتقال. انتهى كلا التصديرين عندما توقف الملف المنتهي عن الزيادة في الحجم. احتوى كل ملف PDF على 465 صفحة وكل نسخة PowerPoint على 465 شريحة.\n\nاستبعدنا PowerPoint لأن جهاز Mac هذا لم يكن يحتوي على ترخيص له. تأتي أوقات PowerPoint الخاصة على هذه الصفحة من جهاز Mac أسرع، لذلك لا يمكن مقارنة الأوقات مباشرة. كانت ملفات PDF بحجم 38 MB من Impress، و 55 MB من Open Slide و 285 MB من DeckCraft. واستبعاد أي جولة واحدة يعطي الأحرف نفسها."
     }
   }
 }

@@ -843,6 +843,22 @@
     "cmp:powerpoint:add[2].metric": {
       "h": "4c08ebdd687a",
       "t": "복제를 포함한 PowerPoint와 DeckCraft 웹 버전"
+    },
+    "cmp:powerpoint:add[3].metric": {
+      "h": "d91f65f829fe",
+      "t": "LibreOffice Impress, DeckCraft 및 Open Slide"
+    },
+    "cmp:powerpoint:add[3].scope": {
+      "h": "2aeab90d0f88",
+      "t": "각 작업마다 세 번의 라운드 · Mac · 2026년 12월 28일"
+    },
+    "cmp:powerpoint:add[3].summary": {
+      "h": "82ffbed19354",
+      "t": "**LibreOffice Impress는 465장 슬라이드 덱의 PDF를 30초 만에 만들었습니다.** Open Slide는 약 8초, DeckCraft는 100초가 걸렸습니다. Impress는 덱을 3초 미만에 열었고 PowerPoint 사본을 1초 미만에 저장했습니다. 이 테스트에서는 PowerPoint의 시간을 측정하지 않았으므로 Impress의 등급을 PowerPoint의 등급과 비교하지 마세요."
+    },
+    "cmp:powerpoint:add[3].method": {
+      "h": "bcd1f3e23bcf",
+      "t": "2026년 12월 28일 · M4 칩, 메모리 16 GB, macOS 26.6.2를 갖춘 Mac mini 한 대에서 LibreOffice Impress 26.8.4.1, Get이 설치하는 DeckCraft 0.20.0 에디션, Open Slide 2.6.0을 사용했습니다. DeckCraft와 Open Slide는 동일한 Mac에서 Chrome 159.0.8154.113으로 실행했습니다. 앱들은 세 라운드 동안 번갈아 실행했고 각 작업의 중간 시간을 사용했습니다. 작업별 편차는 최대 10%였습니다.\n\nImpress와 DeckCraft는 매번 동일한 465장 슬라이드 PowerPoint 파일의 새 복사본을 열었습니다. Open Slide는 이 파일들을 열 수 없으므로 자체 형식으로 다시 만든 덱의 복사본을 사용했습니다. 덱을 여는 시간과 마지막 슬라이드로 이동하는 시간을 합산했습니다. Open Slide는 이동 시 클릭이 한 번 더 필요했습니다. 두 내보내기 모두 완성된 파일의 용량이 더 이상 늘어나지 않을 때 종료되었습니다. 모든 PDF는 465페이지였고 모든 PowerPoint 복사본은 465장 슬라이드였습니다.\n\n이 Mac에는 라이선스가 없었기 때문에 PowerPoint는 제외했습니다. 이 페이지에 있는 PowerPoint 자체 시간은 더 빠른 Mac에서 측정한 것이므로 시간을 직접 비교할 수 없습니다. PDF 크기는 Impress 38 MB, Open Slide 55 MB, DeckCraft 285 MB였습니다. 어느 한 라운드를 제외하더라도 같은 등급이 됩니다."
     }
   }
 }
