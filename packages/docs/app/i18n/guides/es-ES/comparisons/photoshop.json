@@ -457,8 +457,8 @@
       "t": "para dibujar y pintar digitalmente"
     },
     "orig:photoshop:perf.summary": {
-      "h": "5647800e6d4c",
-      "t": "**Photoshop fue el más rápido en las tres tareas** en una prueba en Mac frente a GIMP y PhotoCraft. Frente a Compositor con archivos más grandes, Compositor abrió un PSD y guardó un PNG antes."
+      "h": "6067ec3fa046",
+      "t": "**Compositor abrió un PSD grande y guardó un PNG antes que Photoshop** en un Mac. En otra prueba en Mac con un archivo más pequeño, Photoshop fue el más rápido entre él, GIMP y PhotoCraft."
     },
     "orig:photoshop:perf.scope": {
       "h": "b5b2bf470a5c",
@@ -469,8 +469,8 @@
       "t": "Ejecutamos Compositor 1.9.5 (build 91) como aplicación para Mac y PhotoCraft 0.24.6 para la web en Google Chrome 159.0.8154.113 en el mismo Mac mini (M4, 10 núcleos, 16 GB de memoria, macOS 26.6.2, pantalla de 1920 × 1080). Ambas aplicaciones funcionaron sin conexión. No hemos medido los tiempos de Compositor 2.1.1, la versión utilizada para algunas comprobaciones de funciones en esta página. Utilizamos un archivo RGB PSD sintético sin comprimir de 8192 × 6144 (604 MB) con tres capas ráster opacas de 8-bit. Antes de cada ronda de PhotoCraft, dejamos la ventana Carpeta en el mismo estado inicial. El 26 de diciembre de 2026, cada aplicación exportó ambos archivos tres veces en sesiones independientes. El 27 de diciembre, las aplicaciones se turnaron para abrir primero el archivo durante cinco rondas en el mismo Mac. Para cada tarea cuenta el tiempo intermedio. La medición de apertura abarcó desde la confirmación del archivo en el selector hasta el último cambio visible, incluido el aviso de memoria de PhotoCraft, más la respuesta a un clic en la capa intermedia. El tiempo de PhotoCraft incluye el contorno parpadeante alrededor de la capa seleccionada. Incluso sin el parpadeo, la apertura tarda unos tres segundos y PhotoCraft sigue obteniendo una C. La exportación a PNG y el guardado del PSD por capas se midieron desde el comando hasta el último cambio en el archivo, excluyendo la introducción de la ruta y la comprobación de estabilidad de cinco segundos. Inspeccionamos personalmente cada imagen terminada antes de consultar los tiempos y verificamos cada píxel del PNG, la vista previa del PSD y las tres capas. Eran capas de imagen sencillas, por lo que la prueba no dice nada sobre si se mantienen editables el texto, las máscaras o los efectos. Medimos Photoshop en una prueba separada con GIMP y PhotoCraft, que se muestra más abajo."
     },
     "orig:photoshop:perf.limits": {
-      "h": "e77dbf8a86f5",
-      "t": "Un script ejecutó las tareas de Photoshop, así que sus tiempos no incluyen menús ni diálogos. Los archivos tenían solo capas de imagen simples."
+      "h": "b4b34fbb932b",
+      "t": "En la prueba con GIMP y PhotoCraft, un script ejecutó las tareas de Photoshop, así que sus tiempos no incluyen menús ni diálogos. Los archivos solo tenían capas de imagen sencillas."
     },
     "orig:photoshop:perf.evidence": {
       "h": "807d499e54d6",
@@ -740,43 +740,43 @@
       "h": "af63a172b226",
       "t": "GIMP con el diálogo Hue-Saturation abierto en vista previa dividida sobre el póster de Saturno, que muestra un cambio de tono morado a la izquierda frente a los colores originales a la derecha, con la capa de Saturno seleccionada en el panel Capas"
     },
-    "cmp:photoshop:add[1].scope": {
+    "cmp:photoshop:add[2].scope": {
       "h": "52aee6d3cce0",
       "t": "De tres a cinco rondas en un Mac · 27 de diciembre de 2026"
     },
-    "cmp:photoshop:add[1].metric": {
+    "cmp:photoshop:add[2].metric": {
       "h": "d2a037382066",
       "t": "Photoshop, GIMP y PhotoCraft en un Mac"
     },
-    "cmp:photoshop:add[1].summary": {
+    "cmp:photoshop:add[2].summary": {
       "h": "9c70f861e1d1",
       "t": "**Photoshop fue el más rápido en las tres tareas.** Photoshop exportó el PNG en menos de la mitad del tiempo que cualquiera de las aplicaciones gratuitas. GIMP y la edición web de PhotoCraft abrieron el PSD aproximadamente igual de rápido. PhotoCraft fue más rápido al redimensionarlo, mientras que GIMP fue más rápido al exportarlo."
     },
-    "cmp:photoshop:add[1].method": {
+    "cmp:photoshop:add[2].method": {
       "h": "98f7df8949f2",
       "t": "El 27 de diciembre de 2026 ejecutamos Photoshop 2027 (28.1.0), GIMP 3.2.8 y PhotoCraft 0.24.6 para la web en Google Chrome 159.0.8154.113 en un mismo Mac mini M4 con 16 GB de memoria y macOS 26.6.2. Las tres usaron el mismo PSD de 7.680 × 5.760 con dos capas. Tras practicar, ejecutamos tres rondas de todas las tareas y luego dos más de la exportación a PNG y el redimensionado, porque algunos de esos tiempos variaron más de un 15 %. Cambiamos el orden cada vez, y cuenta el tiempo intermedio de cada tarea. Cronometramos la apertura desde entregar el archivo hasta que apareció la imagen. En PhotoCraft, eso incluye su aviso de memoria. Un script confirmó el aviso, y unos 0,43 segundos de cada apertura fueron nuestro temporizador esperando para hacerlo. El reloj del PNG se detuvo en el último cambio del archivo. Habíamos planeado cronometrar el PNG de Photoshop hasta que su script regresara (mediana de 1,15 segundos). Después de ver los resultados, cambiamos al archivo terminado (0,59 segundos), porque así cronometramos GIMP y PhotoCraft. Sus tiempos de apertura y redimensionado terminan cuando el script regresa tras pedirle a Photoshop que redibujara, y no comprobamos en pantalla que la imagen hubiera aparecido para entonces. GIMP y PhotoCraft terminan cuando la imagen dejó de cambiar. Un script vacío de Photoshop tardó unos 0,08 segundos, que dejamos en sus tiempos. Los redimensionados de GIMP oscilaron entre 3,14 y 3,65 segundos, con una mediana de 3,20, y no sabemos por qué variaron tanto. Con el cronometraje original del PNG, Photoshop obtuvo 100, GIMP 67,18 y PhotoCraft 66,76. Las tres calificaciones con letra se mantuvieron iguales. Cada PNG coincidía con el original píxel a píxel, y cada imagen redimensionada conservó ambas capas a 3.840 × 2.880."
     },
-    "cmp:photoshop:add[1].gn[Photoshop]": {
+    "cmp:photoshop:add[2].gn[Photoshop]": {
       "h": "fc15f681802e",
       "t": "Un script ejecutó las tareas de Photoshop, así que sus tiempos no incluyen menús ni diálogos. Ejecutamos GIMP y PhotoCraft con teclado y ratón."
     },
-    "cmp:photoshop:add[2].summary": {
+    "cmp:photoshop:add[1].summary": {
       "h": "fdf4f8dd115c",
       "t": "**Compositor abrió un PSD grande y guardó un PNG a tamaño completo antes que Photoshop en un Mac.** Reducirlo a la mitad llevó cerca de un segundo en ambos."
     },
-    "cmp:photoshop:add[2].method": {
-      "h": "d9b96bcb7e1e",
-      "t": "27 y 28 de diciembre de 2026 · Photoshop 2027 (28.1.0) y Compositor 1.9.5 (compilación 91) se ejecutaron en un mismo Mac con chip M4 y macOS 26.6.2. Ambas apps abrieron copias nuevas de los mismos archivos. Para abrir se usó un PSD de 604 MB y 8,192 × 6,144 píxeles. Para exportar un PNG y reducir a la mitad se usó un PSD de 708 MB y 10,240 × 7,680 píxeles, porque ambas apps terminaban esas tareas con el archivo menor en menos de un segundo. Abrir y reducir se midieron en una grabación de pantalla desde la pulsación hasta la imagen terminada, con una precisión de una trigésima de segundo. La exportación iba desde pulsar Retorno en la ventana de guardado hasta la última escritura del archivo. Usamos el tiempo central de tres rondas al abrir y exportar, y de cinco al reducir, porque los tiempos de Photoshop variaron más de un 15%. Las apps no se turnaron para ir primero: Photoshop fue primero en todas las rondas menos la cuarta de reducción. Repetimos la primera apertura de Photoshop después de que su archivo de prueba se sobrescribiera, y volvimos a grabar la segunda apertura de Compositor tras perderse la grabación. Compositor muestra un pequeño aviso “Working...” que siguió hasta una décima de segundo después de escribirse el PNG. En esta prueba Photoshop obtuvo 69, una C, y Compositor 100. La nota de Photoshop en la tabla viene de su prueba con GIMP y PhotoCraft, que usó un archivo menor y ejecutó las tareas de Photoshop con un script."
+    "cmp:photoshop:add[1].method": {
+      "h": "ab532e6b4868",
+      "t": "27 y 28 de diciembre de 2026 · Photoshop 2027 (28.1.0) y Compositor 1.9.5 (compilación 91) se ejecutaron en un mismo Mac con chip M4 y macOS 26.6.2. Ambas apps abrieron copias nuevas de los mismos archivos. Para abrir se usó un PSD de 604 MB y 8,192 × 6,144 píxeles. Para exportar un PNG y reducir a la mitad se usó un PSD de 708 MB y 10,240 × 7,680 píxeles, porque ambas apps terminaban esas tareas con el archivo menor en menos de un segundo. Abrir y reducir se midieron en una grabación de pantalla desde la pulsación hasta la imagen terminada, con una precisión de una trigésima de segundo. La exportación iba desde pulsar Retorno en la ventana de guardado hasta la última escritura del archivo. Usamos el tiempo central de tres rondas al abrir y exportar, y de cinco al reducir, porque los tiempos de Photoshop variaron más de un 15%. Las apps no se turnaron para ir primero: Photoshop fue primero en todas las rondas menos la cuarta de reducción. Repetimos la primera apertura de Photoshop después de que su archivo de prueba se sobrescribiera, y volvimos a grabar la segunda apertura de Compositor tras perderse la grabación. Compositor muestra un pequeño aviso “Working...” que siguió hasta una décima de segundo después de escribirse el PNG. Las notas de Photoshop y Compositor en la tabla salen de esta prueba. Las de GIMP y PhotoCraft salen de su prueba con Photoshop con un archivo más pequeño, en la que un script ejecutó las tareas de Photoshop."
     },
-    "cmp:photoshop:add[2].scope": {
+    "cmp:photoshop:add[1].scope": {
       "h": "c7b8c555cfa3",
       "t": "Tres rondas para abrir y exportar y cinco para reducir · Mac · 27 y 28 de diciembre de 2026"
     },
-    "cmp:photoshop:add[2].metric": {
+    "cmp:photoshop:add[1].metric": {
       "h": "5fa9e8706d1e",
       "t": "Photoshop y Compositor en un Mac"
     },
-    "cmp:photoshop:add[2].gn[Compositor]": {
+    "cmp:photoshop:add[1].gn[Compositor]": {
       "h": "3125940ea1ef",
       "t": "Esta comparación cubre abrir un PSD grande, guardar un PNG y redimensionarlo en Compositor y Photoshop en un mismo Mac."
     }

@@ -23,4 +23,4 @@ Milliseconds in round order
 - Resize got two more rounds because Photoshop's times varied by more than 15%.
 - Compositor's "Working…" sign had gone when the open and resize clocks stopped. For PNG it stayed up to 0.1 s after the file was finished.
 
-Compositor scores 100 and Photoshop 69.4.
+Compositor scores 100 and Photoshop 69.4. These are the grades the Photoshop page shows for both.

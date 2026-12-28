@@ -8154,8 +8154,8 @@ function allFieldwork(locale: string, slug?: string): Fieldwork | undefined {
       trial: photocraftCompositorTrial,
       additionalTrials: [
         gimpTrial,
-        photoshopMacTrial,
         photoshopCompositorTrial,
+        photoshopMacTrial,
       ],
     };
   }
