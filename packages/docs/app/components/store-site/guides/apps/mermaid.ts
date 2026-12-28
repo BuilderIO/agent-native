@@ -3,6 +3,7 @@ import {
   mermaidFlowchartEdit,
   mermaidTickets,
   mermaidPicture,
+  mermaidSequence,
 } from "../clips";
 import type { AppGuide } from "../types";
 import { works } from "../works";
@@ -206,6 +207,7 @@ export const mermaid: AppGuide = {
           ],
         },
       ],
+      clip: mermaidSequence,
     },
     {
       kind: "story",
