@@ -1929,6 +1929,20 @@
     "fixOnly": false,
     "source": "https://www.scoringnotes.com/news/sibelius-2026-2/"
   },
+  "SolidCraft": {
+    "kind": "open",
+    "status": "complete",
+    "score": 100,
+    "from": "2026-10-12",
+    "to": "2026-12-27",
+    "weeks": [769, 692, 796, 508, 1190, 1284, 1974, 1831, 2241, 1142, 2664],
+    "weekPoints": [
+      623.5, 525.5, 620, 416, 999.5, 1077, 1718.5, 1516.5, 1779, 941, 2290.5
+    ],
+    "prsOpened": 22126,
+    "prsMerged": 17180,
+    "repo": "tangency-labs/solidcraft"
+  },
   "SoundCraft": {
     "kind": "open",
     "status": "complete",
@@ -2223,6 +2237,20 @@
     "prsMerged": 918,
     "repo": "dream-num/univer",
     "partOfRepo": true
+  },
+  "VectorCraft": {
+    "kind": "open",
+    "status": "complete",
+    "score": 100,
+    "from": "2026-10-05",
+    "to": "2026-12-27",
+    "weeks": [576, 817, 582, 544, 833, 1218, 724, 922, 582, 621, 664, 1972],
+    "weekPoints": [
+      460, 626.5, 443, 420, 652, 1041.5, 640.5, 671.5, 463.5, 495.5, 579, 1654
+    ],
+    "prsOpened": 12500,
+    "prsMerged": 11182,
+    "repo": "storytold/vectorcraft"
   },
   "Vikunja": {
     "kind": "open",
