@@ -33,3 +33,9 @@ The load rule was in place before the counted rounds. The table below lists the 
 ## Comparing two files
 
 In a separate, untimed check on a Mac, we used Cursor 3.36.4’s built-in **Compare Active File With…** command twice. Both times it showed the differences between the two files.
+
+## Merge conflicts and extensions
+
+In Cursor 3.36.4 on a Mac, we checked two files while signed out. We could accept either change or both in the file without AI. We couldn’t open the side-by-side merge editor.
+
+Searching the extension catalog prompted us to sign in. Installing by ID worked for Python, Jupyter, Vim, Cline and httpYac. Cursor didn’t find Live Share or Microsoft’s C/C++ extension by ID in that session.
