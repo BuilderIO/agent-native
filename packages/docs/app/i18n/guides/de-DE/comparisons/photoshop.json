@@ -345,8 +345,8 @@
       "t": "Kann Compositor RAW-Fotos bearbeiten?"
     },
     "alt:photoshop:app:compositor.rev.qa[2].a": {
-      "h": "99bb4fd439cf",
-      "t": "Compositor dokumentiert einen RAW-Entwicklungsschritt und einen Camera-Raw-Filter für Licht, Farbe, Details und Objektivkorrekturen. Wir haben beides nicht ausprobiert."
+      "h": "b6d67438dd2f",
+      "t": "Compositor dokumentiert die RAW-Entwicklung, aber wir haben keine RAW-Datei geöffnet. In Compositor 1.9.5 für Mac nutzten wir den Camera Raw-Filter an einem synthetischen Bild. Exposure auf +1 hellte die exportierten Pixel auf und −1 dunkelte sie ab. Bei null und nach Undo stimmten die Pixel mit dem Original überein."
     },
     "alt:photoshop:app:compositor.rev.qa[2].sources[0]": {
       "h": "699856419c03",
