@@ -397,8 +397,8 @@
       "t": "2026년 12월 28일에 M4 칩, 16GB 메모리, macOS 26.6.2를 갖춘 Mac mini 한 대에서 Substance 3D Designer 16.1.2, MaterialCraft의 Mac 앱(0.5.0), Material Maker 1.8을 실행했습니다. 세 앱 모두 같은 그래프를 만들고 색상, 높이, 거칠기 맵을 4,096 × 4,096픽셀 8비트 PNG 파일로 내보냈습니다. 3라운드 동안 먼저 실행하는 앱을 바꿨고 각 작업은 가운데 시간을 사용했습니다. 세 앱 모두 같은 화면 녹화기로 측정했습니다. 열기는 Open을 누른 때부터 화면의 마지막 변화까지입니다. 편집은 새 값을 적용한 때부터 색상 맵이 완성될 때까지이며, 시작점은 MaterialCraft에서는 숫자 입력, Designer에서는 Return 키, Material Maker에서는 드래그의 첫 움직임입니다. 내보내기는 Export를 누른 때부터 파일이 기록되고 앱이 완료를 알릴 때까지입니다."
     },
     "orig:substance-3d-designer:perf.limits": {
-      "h": "b9f97ab31fd8",
-      "t": "시간을 재는 조작 전에 스크립트가 두 무료 앱의 컨트롤을 읽었는데, 이 때문에 앱, 특히 MaterialCraft가 느려졌을 수 있습니다. MaterialCraft와 Designer는 노드 세 개를 8비트로 설정한 그래프 사본을 사용했습니다. Material Maker는 같은 구성의 그래프를 자체 정밀도로 사용했고, 2D 보기는 패널 크기로 그립니다. 비트맵 그래프 하나의 결과이므로 다른 그래프에서는 다를 수 있습니다."
+      "h": "029d12a3f483",
+      "t": "시간을 재는 조작 전에 스크립트가 두 무료 앱의 컨트롤을 읽었는데, 이 때문에 앱, 특히 MaterialCraft가 느려졌을 수 있습니다. MaterialCraft와 Designer는 노드 세 개를 8비트로 설정한 그래프 사본을 사용했습니다. Material Maker는 같은 구성의 그래프를 자체 정밀도로 사용했고, 2D 보기는 패널 크기로 그립니다. 그래프를 열 때 Material Maker는 3D 미리보기만 보여줍니다. Designer와 MaterialCraft는 4096픽셀 전체 이미지도 그리므로, Material Maker의 열기 시간에는 더 적은 작업이 포함됩니다. 비트맵 그래프 하나의 결과이므로 다른 그래프에서는 다를 수 있습니다."
     },
     "orig:substance-3d-designer:perf.evidence": {
       "h": "807d499e54d6",
