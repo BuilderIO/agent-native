@@ -3358,3 +3358,7 @@ guides/opendaw/opendaw-edit-a-melody.webp
 guides/solidcraft-review/solidcraft-revise-a-part.mp4
 guides/solidcraft-review/solidcraft-revise-a-part.webp
   SolidCraft web app (v0.75.0, MIT or Apache-2.0) modifying the built-in Sample Plate example; captured frame by frame.
+
+guides/cadcraft/cadcraft-check-a-hole.mp4
+guides/cadcraft/cadcraft-check-a-hole.webp
+  CADCraft web 0.22.1 with a synthetic two-vent plate DXF; sped up slightly from stepped captures.

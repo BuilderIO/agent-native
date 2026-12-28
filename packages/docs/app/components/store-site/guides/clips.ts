@@ -1049,6 +1049,15 @@ export const cadcraftPlan: StudyClip = {
   alt: "Zooming through a doorway to dimensioned glazing in an invented studio plan in CADCraft, then back.",
 };
 
+export const cadcraftCheckHole: StudyClip = {
+  src: "/store-preview/guides/cadcraft/cadcraft-check-a-hole.mp4?v=5dd472a380",
+  poster:
+    "/store-preview/guides/cadcraft/cadcraft-check-a-hole.webp?v=778e66d94e",
+  width: 1280,
+  height: 800,
+  alt: "CADCraft web app showing a two-vent plate drawing where selecting the left circle opens Properties with Radius 49.0000 and Diameter 98.0000, then pressing Escape clears the selection",
+};
+
 export const notecraftPage: StudyClip = {
   src: "/store-preview/guides/onenote/page-notecraft-clip.mp4?v=e2f17d16b2",
   poster: "/store-preview/guides/onenote/page-notecraft-clip.webp?v=2414b1994c",
