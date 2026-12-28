@@ -459,6 +459,10 @@
     "rev:opendaw:story:edit-a-melody.clip.alt": {
       "h": "a2813fb82cd3",
       "t": "محرر النوتات في openDAW Studio يعرض لحنًا من خمس نوتات، حيث تُسحب النوتة الوسطى E3 إلى C3 بينما تبقى النوتات الأخرى في مكانها، ثم تُعاد إلى E3"
+    },
+    "rev:opendaw:story:saving.clip.alt": {
+      "h": "95be6411a97d",
+      "t": "تطبيق openDAW Studio على الويب مع مشروع طبول وباس مُعد حيث يميز قائمة التطبيق خيار Save Bundle File to Disk لحزمة .odb المحمولة، ثم يغلق Escape القائمة ويعيد المشروع"
     }
   }
 }

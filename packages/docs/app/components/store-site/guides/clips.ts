@@ -844,6 +844,14 @@ export const opendawEditMelody: StudyClip = {
   alt: "openDAW Studio note editor showing a five-note melody where the middle E3 note is dragged down to C3 while the other notes stay in place, then dragged back to E3",
 };
 
+export const opendawSaving: StudyClip = {
+  src: "/store-preview/guides/opendaw/opendaw-saving.mp4?v=09cb4d26be",
+  poster: "/store-preview/guides/opendaw/opendaw-saving.webp?v=beedb64bcc",
+  width: 1280,
+  height: 800,
+  alt: "openDAW Studio web app with a seeded drum and bass project where the app menu highlights Save Bundle File to Disk for the portable .odb bundle, then Escape closes the menu back to the project",
+};
+
 export const plannotatorComment: StudyClip = {
   src: "/store-preview/apps/plannotator-clip.mp4?v=088f437c1a",
   poster: "/store-preview/apps/plannotator-clip.webp?v=316c9232ba",

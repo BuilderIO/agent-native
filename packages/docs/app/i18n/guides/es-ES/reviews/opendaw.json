@@ -459,6 +459,10 @@
     "rev:opendaw:story:edit-a-melody.clip.alt": {
       "h": "a2813fb82cd3",
       "t": "El editor de notas de openDAW Studio muestra una melodía de cinco notas en la que la nota central E3 se arrastra hasta C3 mientras las demás notas permanecen en su sitio, y luego se devuelve a E3"
+    },
+    "rev:opendaw:story:saving.clip.alt": {
+      "h": "95be6411a97d",
+      "t": "La aplicación web openDAW Studio con un proyecto de batería y bajo preparado donde el menú de la aplicación resalta Save Bundle File to Disk para el paquete .odb portable, y luego Escape cierra el menú de vuelta al proyecto"
     }
   }
 }

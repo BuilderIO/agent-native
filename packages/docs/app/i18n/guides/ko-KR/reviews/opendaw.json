@@ -459,6 +459,10 @@
     "rev:opendaw:story:edit-a-melody.clip.alt": {
       "h": "a2813fb82cd3",
       "t": "openDAW Studio의 노트 편집기에서 다섯 음표로 된 멜로디가 표시되며, 가운데 E3 음표가 다른 음표는 그대로 둔 채 C3로 드래그된 뒤 다시 E3로 돌아갑니다"
+    },
+    "rev:opendaw:story:saving.clip.alt": {
+      "h": "95be6411a97d",
+      "t": "시딩된 드럼과 베이스 프로젝트가 있는 openDAW Studio 웹 앱에서 앱 메뉴가 휴대용 .odb 번들을 위한 Save Bundle File to Disk를 강조 표시하고, Escape를 누르면 메뉴가 닫혀 프로젝트로 돌아갑니다"
     }
   }
 }
