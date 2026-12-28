@@ -696,6 +696,10 @@
     "alt:granola:app:meetily.rev.bad[4]": {
       "h": "dc13d852614a",
       "t": "**Le résumé automatique n’est pas toujours apparu.** Nous avons enregistré plusieurs fois une réunion fictive de 10 minutes avec Meetily 0.5.1 sur Mac. D’après le journal, deux résumés étaient prêts environ 69 et 79 secondes après le clic sur Arrêter. À deux reprises, nous avons arrêté l’enregistrement depuis la barre des menus et aucun résumé n’est apparu en 11 minutes. Nous ignorons pourquoi. Nous avons eu trop peu d’essais comparables pour noter la vitesse."
+    },
+    "alt:granola:app:meetily.slides[3].clip.alt": {
+      "h": "022c1ce00bd3",
+      "t": "Application bureau Meetily 0.5.1 important localement un enregistrement audio synthétique où la boîte de dialogue d’import affiche une transcription horodatée commençant par The Cedar Workshop budget review, puis revient à l’écran d’accueil Meetily"
     }
   }
 }

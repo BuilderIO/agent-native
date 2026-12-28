@@ -3718,3 +3718,7 @@ guides/mail/mail-keyboard-triage.webp
 guides/immich/immich-share-an-album.mp4
 guides/immich/immich-share-an-album.webp
   Self-hosted Immich 4.0.1 on Linux with a fictional Coastal Lights album; sped up slightly from stepped captures.
+
+guides/granola/meetily-import-audio.mp4
+guides/granola/meetily-import-audio.webp
+  Meetily 0.5.1 with a fictional imported audio recording; sped up slightly from stepped captures.

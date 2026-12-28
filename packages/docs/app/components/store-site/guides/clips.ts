@@ -1772,6 +1772,15 @@ export const immichShareAlbum: StudyClip = {
   alt: "Self-hosted Immich 4.0.1 showing a fictional Coastal Lights album where opening Share and Options and scrolling through the create link form shows password, expiry, metadata, download and upload options, then canceling returns to the album without creating a link",
 };
 
+export const meetilyImportAudio: StudyClip = {
+  src: "/store-preview/guides/granola/meetily-import-audio.mp4?v=816e1f4cef",
+  poster:
+    "/store-preview/guides/granola/meetily-import-audio.webp?v=19b6c24b75",
+  width: 1280,
+  height: 800,
+  alt: "Meetily 0.5.1 desktop app importing a synthetic audio recording locally where the import dialog displays a timestamped transcript beginning The Cedar Workshop budget review, then returning to the Meetily home screen",
+};
+
 export const cadcraftPlan: StudyClip = {
   src: "/store-preview/guides/cadcraft/plan-cadcraft-clip.mp4?v=e21b41f4ed",
   poster: "/store-preview/guides/cadcraft/plan-cadcraft-clip.webp?v=b4dd618b34",
