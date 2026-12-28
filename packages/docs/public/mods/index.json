@@ -261,6 +261,10 @@
         {
           "file": "007-export-limits.patch",
           "digest": "960c63e145100426162351c2186d007e7a715f9e14cc2a4f6c0a6fc78fbe9127"
+        },
+        {
+          "file": "008-fig-export-warning.patch",
+          "digest": "1e45374944c5a4bd302835951bd64a3b704e95231f4ccea71352f74a5f60b0b2"
         }
       ]
     },
