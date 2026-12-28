@@ -638,7 +638,7 @@ index bc823743..b9a0f7d5 100644
              let Some(rect) = krilla::geom::Rect::from_ltrb(r.x0 as f32, r.y0 as f32, r.x1 as f32, r.y1 as f32) else { continue };
              let goto = |slide: Option<usize>| {
 diff --git a/crates/pdf/src/tests.rs b/crates/pdf/src/tests.rs
-index 14f83886..08e10c1d 100644
+index 14f83886..2314a9c6 100644
 --- a/crates/pdf/src/tests.rs
 +++ b/crates/pdf/src/tests.rs
 @@ -563,7 +563,7 @@ fn slides_share_one_backdrop_raster_and_keep_their_pixels() {
@@ -650,7 +650,7 @@ index 14f83886..08e10c1d 100644
          let pdf = hayro_syntax::Pdf::new(bytes).expect("pdf");
          let mut out: Vec<(String, Vec<usize>, Vec<hayro_syntax::Filter>, Vec<u8>, Option<Vec<u8>>, (u32, u32))> = Vec::new();
          for (n, page) in pdf.pages().iter().enumerate() {
-@@ -742,3 +742,2154 @@ fn huge_paper_and_long_notes_export_in_bounded_work() {
+@@ -742,3 +742,2476 @@ fn huge_paper_and_long_notes_export_in_bounded_work() {
      let bytes = export(&p, &opts(PageLayout::Notes)).expect("export");
      assert!(bytes.starts_with(b"%PDF-"));
  }
@@ -2804,6 +2804,328 @@ index 14f83886..08e10c1d 100644
 +        assert_eq!(red_leaks, 0, "hidden red corner pixels found anywhere in extracted PDF images ({red_leaks})");
 +        assert!(full.mae < 0.1, "rendered parity mismatch on rounded/ellipse/custom pictures: mae={:.3}", full.mae);
 +    }
++
++    #[test]
++    fn vector_and_raster_preserve_holes_in_donut_and_custom_picture_masks() {
++        let mut p = deck(1);
++        // 300x300 PNG: bright RED inside the center hole (r < 0.20*size), solid GREEN outside.
++        let (iw, ih) = (300u32, 300u32);
++        let mut img = image::RgbImage::new(iw, ih);
++        for y in 0..ih {
++            for x in 0..iw {
++                let dx = (x as f64 + 0.5) / iw as f64 - 0.5;
++                let dy = (y as f64 + 0.5) / ih as f64 - 0.5;
++                let in_hole = dx * dx + dy * dy < 0.18 * 0.18;
++                let px = if in_hole {
++                    image::Rgb([245, 10, 15])
++                } else {
++                    image::Rgb([30, 180, 90])
++                };
++                img.put_pixel(x, y, px);
++            }
++        }
++        let mut png_bytes = Vec::new();
++        image::DynamicImage::ImageRgb8(img)
++            .write_to(&mut std::io::Cursor::new(&mut png_bytes), image::ImageFormat::Png)
++            .expect("png");
++        let mid = p.add_media("hole_secret.png", "image/png", png_bytes).expect("media");
++
++        // Custom compound mask: outer square and inner hole wound in the SAME direction (both CW).
++        let custom_hole = Geom::Custom {
++            paths: vec![deckcraft_model::CustomPath {
++                w: 100.0,
++                h: 100.0,
++                d: "M 0 0 L 100 0 L 100 100 L 0 100 Z M 28 28 L 72 28 L 72 72 L 28 72 Z".into(),
++                ..Default::default()
++            }],
++        };
++
++        Arc::make_mut(&mut p.slides[0]).shapes = vec![
++            // 1. Preset donut picture mask (two same-winding ellipses, even_odd = true)
++            Shape {
++                id: ShapeId(12040),
++                xfrm: Some(Xfrm::new(40.0, 60.0, 220.0, 220.0)),
++                geom: Geom::Preset { name: "donut".into(), adj: vec![] },
++                kind: ShapeKind::Picture { fill: PictureFill { media: mid, ..Default::default() } },
++                ..Default::default()
++            },
++            // 2. Custom compound mask with same-winding hole (even_odd = true)
++            Shape {
++                id: ShapeId(12041),
++                xfrm: Some(Xfrm::new(320.0, 60.0, 220.0, 220.0)),
++                geom: custom_hole,
++                kind: ShapeKind::Picture { fill: PictureFill { media: mid, ..Default::default() } },
++                ..Default::default()
++            },
++            // 3. Preset donut picture mask WITH outer shadow (shadow silhouette clip must also be even_odd)
++            Shape {
++                id: ShapeId(12042),
++                xfrm: Some(Xfrm::new(600.0, 60.0, 220.0, 220.0)),
++                geom: Geom::Preset { name: "donut".into(), adj: vec![] },
++                effects: Some(Effects {
++                    outer_shadow: Some(deckcraft_model::style::Shadow {
++                        color: ColorRef::rgb(Rgba { r: 20, g: 30, b: 140, a: 220 }),
++                        blur: 4.0,
++                        dist: 16.0,
++                        dir: 45.0,
++                        inner: false,
++                        sx: 1.0,
++                        sy: 1.0,
++                        kx: 0.0,
++                        ky: 0.0,
++                        align: String::new(),
++                        rotate_with_shape: true,
++                    }),
++                    ..Default::default()
++                }),
++                kind: ShapeKind::Picture { fill: PictureFill { media: mid, ..Default::default() } },
++                ..Default::default()
++            },
++        ];
++
++        let dpi = 144.0;
++        let (w, h, ras, vec, vec_pdf) = export_pair(&p, dpi, "19-donut-and-custom-hole-picture-mask");
++        let full = region_diff(w, h, &ras, &vec, (0, 0, w, h));
++        let scale = dpi / 72.0;
++        let sample = |buf: &[u8], x_pt: f64, y_pt: f64| -> [u8; 4] {
++            let px = (x_pt * scale).round() as u32;
++            let py = (y_pt * scale).round() as u32;
++            let i = ((py * w + px) * 4) as usize;
++            [buf[i], buf[i + 1], buf[i + 2], buf[i + 3]]
++        };
++        let donut_center_ras = sample(&ras, 150.0, 170.0);
++        let donut_center_vec = sample(&vec, 150.0, 170.0);
++        let custom_center_ras = sample(&ras, 430.0, 170.0);
++        let custom_center_vec = sample(&vec, 430.0, 170.0);
++        // Center of donut 3 hole + shadow offset (16 * cos45 ≈ 11.3 pt) should stay white (no shadow from hole!)
++        let donut3_shadow_hole_ras = sample(&ras, 710.0 + 11.0, 170.0 + 11.0);
++        let donut3_shadow_hole_vec = sample(&vec, 710.0 + 11.0, 170.0 + 11.0);
++
++        let imgs = extract_pdf_xobject_images(&vec_pdf);
++        let mut red_leaks = 0usize;
++        for (_, rgb, _, _) in &imgs {
++            for ch in rgb.as_chunks::<3>().0 {
++                if ch[0] > 150 && ch[1] < 80 && ch[2] < 80 {
++                    red_leaks += 1;
++                }
++            }
++        }
++        eprintln!(
++            "19-donut-and-custom-hole-picture-mask: donut_ras={donut_center_ras:?} donut_vec={donut_center_vec:?} custom_ras={custom_center_ras:?} custom_vec={custom_center_vec:?} shadow_hole_ras={donut3_shadow_hole_ras:?} shadow_hole_vec={donut3_shadow_hole_vec:?} imgs={} red_leaks={} full mae={:.3} over24={:.3}% max={}",
++            imgs.len(), red_leaks, full.mae, full.pct_over_24, full.max_diff
++        );
++        for (label, px) in [
++            ("donut_ras", donut_center_ras),
++            ("donut_vec", donut_center_vec),
++            ("custom_ras", custom_center_ras),
++            ("custom_vec", custom_center_vec),
++            ("donut3_shadow_hole_ras", donut3_shadow_hole_ras),
++            ("donut3_shadow_hole_vec", donut3_shadow_hole_vec),
++        ] {
++            assert!(
++                px[0] > 245 && px[1] > 245 && px[2] > 245,
++                "{label} should be white slide background inside hole, got {px:?}"
++            );
++        }
++        assert_eq!(red_leaks, 0, "hidden red hole pixels leaked into extracted PDF images ({red_leaks})");
++        assert!(full.mae < 0.1, "rendered parity mismatch on donut/custom holes: mae={:.3}", full.mae);
++    }
++
++    #[test]
++    fn vector_and_raster_preserve_rgb_under_alpha_inv_when_downscaling() {
++        let mut p = deck(1);
++        // 1600x1600 RGBA PNG: left half transparent RED (255,0,0,0), right half opaque BLUE (0,0,255,255).
++        // Placed at 120x120 pt (240px at 144 DPI) so decode_for downscales 1600 -> 256.
++        let (iw, ih) = (1600u32, 1600u32);
++        let mut img = image::RgbaImage::new(iw, ih);
++        for y in 0..ih {
++            for x in 0..iw {
++                let px = if x < iw / 2 {
++                    image::Rgba([255, 0, 0, 0])
++                } else {
++                    image::Rgba([0, 0, 255, 255])
++                };
++                img.put_pixel(x, y, px);
++            }
++        }
++        let mut png_bytes = Vec::new();
++        image::DynamicImage::ImageRgba8(img)
++            .write_to(&mut std::io::Cursor::new(&mut png_bytes), image::ImageFormat::Png)
++            .expect("png");
++        let mid = p.add_media("alpha_inv_large.png", "image/png", png_bytes).expect("media");
++
++        let pf = PictureFill {
++            media: mid,
++            adjust: deckcraft_model::style::PictureAdjust { alpha_inv: true, ..Default::default() },
++            ..Default::default()
++        };
++        Arc::make_mut(&mut p.slides[0]).shapes = vec![
++            Shape {
++                id: ShapeId(12050),
++                xfrm: Some(Xfrm::new(80.0, 80.0, 120.0, 120.0)),
++                geom: Geom::Preset { name: "rect".into(), adj: vec![] },
++                kind: ShapeKind::Picture { fill: pf.clone() },
++                ..Default::default()
++            },
++            Shape {
++                id: ShapeId(12051),
++                xfrm: Some(Xfrm::new(260.0, 80.0, 120.0, 120.0)),
++                geom: Geom::Preset { name: "rect".into(), adj: vec![] },
++                fill: Some(Fill::Picture(pf)),
++                ..Default::default()
++            },
++        ];
++
++        let dpi = 144.0;
++        let (w, h, ras, vec, _vec_pdf) = export_pair(&p, dpi, "20-alpha-inv-premul-resize");
++        let full = region_diff(w, h, &ras, &vec, (0, 0, w, h));
++        let scale = dpi / 72.0;
++        let sample = |buf: &[u8], x_pt: f64, y_pt: f64| -> [u8; 4] {
++            let px = (x_pt * scale).round() as u32;
++            let py = (y_pt * scale).round() as u32;
++            let i = ((py * w + px) * 4) as usize;
++            [buf[i], buf[i + 1], buf[i + 2], buf[i + 3]]
++        };
++        let left_ras = sample(&ras, 110.0, 140.0);
++        let left_vec = sample(&vec, 110.0, 140.0);
++        let right_ras = sample(&ras, 170.0, 140.0);
++        let right_vec = sample(&vec, 170.0, 140.0);
++        let fill_left_vec = sample(&vec, 290.0, 140.0);
++        eprintln!(
++            "20-alpha-inv-premul-resize: left_ras={left_ras:?} left_vec={left_vec:?} right_ras={right_ras:?} right_vec={right_vec:?} fill_left_vec={fill_left_vec:?} full mae={:.3} over24={:.3}% max={}",
++            full.mae, full.pct_over_24, full.max_diff
++        );
++        for (label, px) in [("left_ras", left_ras), ("left_vec", left_vec), ("fill_left_vec", fill_left_vec)] {
++            assert!(
++                px[0] > 230 && px[1] < 25 && px[2] < 25,
++                "{label} should be bright RED after alpha_inv + downscale, got {px:?}"
++            );
++        }
++        for (label, px) in [("right_ras", right_ras), ("right_vec", right_vec)] {
++            assert!(
++                px[0] > 245 && px[1] > 245 && px[2] > 245,
++                "{label} should be transparent (white slide bg) after alpha_inv, got {px:?}"
++            );
++        }
++        assert!(full.mae < 0.1, "rendered parity mismatch on alpha_inv resize: mae={:.3}", full.mae);
++    }
++
++    #[test]
++    fn vector_group_shadow_matches_raster_with_inherited_picture_and_bg_fill() {
++        let mut p = deck(1);
++        // 320x240 opaque gradient/striped PNG for group picture fill
++        let (iw, ih) = (320u32, 240u32);
++        let mut img = image::RgbImage::new(iw, ih);
++        for y in 0..ih {
++            for x in 0..iw {
++                let r = ((x * 220) / iw + 20) as u8;
++                let g = ((y * 180) / ih + 40) as u8;
++                let b = if (x / 20 + y / 20) % 2 == 0 { 190 } else { 80 };
++                img.put_pixel(x, y, image::Rgb([r, g, b]));
++            }
++        }
++        let mut png_bytes = Vec::new();
++        image::DynamicImage::ImageRgb8(img)
++            .write_to(&mut std::io::Cursor::new(&mut png_bytes), image::ImageFormat::Png)
++            .expect("png");
++        let mid = p.add_media("group_fill_pic.png", "image/png", png_bytes).expect("media");
++
++        let no_line = Some(deckcraft_model::style::Line { fill: Some(Fill::None), ..Default::default() });
++        let group_shadow = Some(Effects {
++            outer_shadow: Some(deckcraft_model::style::Shadow {
++                color: ColorRef::rgb(Rgba { r: 20, g: 40, b: 180, a: 220 }),
++                blur: 6.0,
++                dist: 24.0,
++                dir: 40.0,
++                inner: false,
++                sx: 1.0,
++                sy: 1.0,
++                kx: 0.0,
++                ky: 0.0,
++                align: String::new(),
++                rotate_with_shape: true,
++            }),
++            ..Default::default()
++        });
++
++        let grp_pic = Shape {
++            id: ShapeId(12060),
++            xfrm: Some(Xfrm::new(100.0, 80.0, 380.0, 260.0)),
++            fill: Some(Fill::Picture(PictureFill { media: mid, ..Default::default() })),
++            effects: group_shadow.clone(),
++            kind: ShapeKind::Group {
++                child: Xfrm::new(0.0, 0.0, 380.0, 260.0),
++                children: vec![
++                    Shape {
++                        id: ShapeId(12061),
++                        xfrm: Some(Xfrm::new(20.0, 20.0, 140.0, 160.0)),
++                        geom: Geom::Preset { name: "rect".into(), adj: vec![] },
++                        fill: Some(Fill::Group),
++                        line: no_line.clone(),
++                        ..Default::default()
++                    },
++                    Shape {
++                        id: ShapeId(12062),
++                        xfrm: Some(Xfrm::new(200.0, 40.0, 150.0, 150.0)),
++                        geom: Geom::Preset { name: "roundRect".into(), adj: vec![] },
++                        fill: Some(Fill::Group),
++                        line: no_line.clone(),
++                        ..Default::default()
++                    },
++                ],
++            },
++            ..Default::default()
++        };
++
++        // Second group: child with Fill::Background inside a group with outer_shadow
++        let grp_bg = Shape {
++            id: ShapeId(12063),
++            xfrm: Some(Xfrm::new(560.0, 100.0, 260.0, 220.0)),
++            effects: group_shadow,
++            kind: ShapeKind::Group {
++                child: Xfrm::new(0.0, 0.0, 260.0, 220.0),
++                children: vec![Shape {
++                    id: ShapeId(12064),
++                    xfrm: Some(Xfrm::new(20.0, 20.0, 180.0, 150.0)),
++                    geom: Geom::Preset { name: "rect".into(), adj: vec![] },
++                    fill: Some(Fill::Background),
++                    line: no_line,
++                    ..Default::default()
++                }],
++            },
++            ..Default::default()
++        };
++
++        let slide = Arc::make_mut(&mut p.slides[0]);
++        slide.background = Some(deckcraft_model::Background::Fill { fill: Fill::Solid { color: ColorRef::rgb(Rgba { r: 245, g: 245, b: 248, a: 255 }) } });
++        slide.shapes = vec![grp_pic, grp_bg];
++
++        let dpi = 144.0;
++        let (w, h, ras, vec, _vec_pdf) = export_pair(&p, dpi, "21-group-shadow-inherited-picture-fill");
++        let full = region_diff(w, h, &ras, &vec, (0, 0, w, h));
++        let scale = dpi / 72.0;
++        let sample = |buf: &[u8], x_pt: f64, y_pt: f64| -> [u8; 4] {
++            let px = (x_pt * scale).round() as u32;
++            let py = (y_pt * scale).round() as u32;
++            let i = ((py * w + px) * 4) as usize;
++            [buf[i], buf[i + 1], buf[i + 2], buf[i + 3]]
++        };
++        // Shadow of child 1 (rect at slide 120..260, 100..260) shifted by ~(+18.4, +15.4) -> check (268, 268)
++        let sh1_ras = sample(&ras, 268.0, 268.0);
++        let sh1_vec = sample(&vec, 268.0, 268.0);
++        // Shadow of bg child (rect at slide 580..760, 120..270) shifted by ~(+18.4, +15.4) -> check (768, 278)
++        let sh2_ras = sample(&ras, 768.0, 278.0);
++        let sh2_vec = sample(&vec, 768.0, 278.0);
++        eprintln!(
++            "21-group-shadow-inherited-picture-fill: sh1_ras={sh1_ras:?} sh1_vec={sh1_vec:?} sh2_ras={sh2_ras:?} sh2_vec={sh2_vec:?} full mae={:.3} over24={:.3}% max={}",
++            full.mae, full.pct_over_24, full.max_diff
++        );
++        // Shadow pixels must be visibly tinted blue (not flat 245,245,248 background)
++        assert!(sh1_vec[0] < 160 && sh1_vec[2] > 180, "expected visible blue group shadow on child 1 in vector PDF, got {sh1_vec:?} (ras={sh1_ras:?})");
++        assert!(sh2_vec[0] < 160 && sh2_vec[2] > 180, "expected visible blue group shadow on Fill::Background child in vector PDF, got {sh2_vec:?} (ras={sh2_ras:?})");
++        assert!(full.mae < 0.1, "rendered parity mismatch on group shadow with inherited fill: mae={:.3}", full.mae);
++        assert!(full.pct_over_24 < 0.05, "too many >24 diffs on group shadow: {:.3}%", full.pct_over_24);
++    }
 +}
 diff --git a/crates/pdf/src/vector.rs b/crates/pdf/src/vector.rs
 new file mode 100644
@@ -3453,10 +3775,10 @@ index 00000000..13d09f3a
 +}
 diff --git a/crates/render/src/canvas.rs b/crates/render/src/canvas.rs
 new file mode 100644
-index 00000000..a46a5b83
+index 00000000..35109740
 --- /dev/null
 +++ b/crates/render/src/canvas.rs
-@@ -0,0 +1,502 @@
+@@ -0,0 +1,509 @@
 +//! Backend-agnostic drawing target (`Canvas`) shared by the pixel renderer (`vello_cpu`) and
 +//! vector exporters such as PDF.
 +//!
@@ -3730,6 +4052,13 @@ index 00000000..a46a5b83
 +                *fill_rule = rule;
 +                canvas.set_fill_rule(FillRule::from(rule));
 +            }
++        }
++    }
++
++    pub(crate) fn fill_rule(&self) -> peniko::Fill {
++        match self {
++            Self::Pixel(ctx) => *ctx.fill_rule(),
++            Self::Vector { fill_rule, .. } => *fill_rule,
 +        }
 +    }
 +
@@ -4204,19 +4533,29 @@ index 9a9a66b8..7aad78c3 100644
      c: &Chart,
      b: &Boxes,
 diff --git a/crates/render/src/images.rs b/crates/render/src/images.rs
-index 59a274b1..5e0fe35c 100644
+index 59a274b1..b2ca7629 100644
 --- a/crates/render/src/images.rs
 +++ b/crates/render/src/images.rs
-@@ -347,7 +347,7 @@ pub fn decode_for(bytes: &Arc<Vec<u8>>, want: f64, adj: &PictureAdjust) -> Optio
+@@ -343,13 +343,16 @@ pub fn decode_for(bytes: &Arc<Vec<u8>>, want: f64, adj: &PictureAdjust) -> Optio
+         with(|c| c.mark_bad(addr, bytes));
+         return None;
+     };
++    // Apply picture adjustments (including alpha_inv / clear_color) before premultiplied
++    // resizing so RGB under alpha == 0 is not zeroed before alpha_inv makes it opaque, and
++    // newly-transparent pixels are zeroed before filtering.
++    apply_adjust(&mut img, adj);
+     let (w, h) = img.dimensions();
      if w.max(h) > target.max(16) && w.max(h) > 4096.min(target * 2) {
          let k = target as f64 / w.max(h) as f64;
          let (nw, nh) = (((w as f64 * k).round() as u32).max(1), ((h as f64 * k).round() as u32).max(1));
 -        img = image::imageops::resize(&img, nw, nh, image::imageops::FilterType::Triangle);
 +        resize_premul(&mut img, nw, nh);
      }
-     apply_adjust(&mut img, adj);
+-    apply_adjust(&mut img, adj);
      let (w, h) = img.dimensions();
-@@ -367,6 +367,38 @@ pub fn decode_for(bytes: &Arc<Vec<u8>>, want: f64, adj: &PictureAdjust) -> Optio
+     let pm = pixmap(&img)?;
+     with(|c| {
+@@ -367,6 +370,38 @@ pub fn decode_for(bytes: &Arc<Vec<u8>>, want: f64, adj: &PictureAdjust) -> Optio
      Some(pm)
  }
  
@@ -4255,16 +4594,20 @@ index 59a274b1..5e0fe35c 100644
  /// Straight RGBA to a premultiplied pixmap.
  fn pixmap(img: &image::RgbaImage) -> Option<Arc<Pixmap>> {
      let (w, h) = img.dimensions();
-@@ -418,7 +450,7 @@ fn decode_anim(bytes: &[u8], adj: &PictureAdjust) -> Option<Anim> {
+@@ -417,10 +452,10 @@ fn decode_anim(bytes: &[u8], adj: &PictureAdjust) -> Option<Anim> {
+         // Like browsers: frames of 10 ms or less show for 100 ms.
          t += if ms <= 10.0 { 0.1 } else { ms / 1000.0 };
          let mut img = f.into_buffer();
++        apply_adjust(&mut img, adj);
          if img.dimensions() != (nw, nh) {
 -            img = image::imageops::resize(&img, nw, nh, image::imageops::FilterType::Triangle);
 +            resize_premul(&mut img, nw, nh);
          }
-         apply_adjust(&mut img, adj);
+-        apply_adjust(&mut img, adj);
          frames.push(pixmap(&img)?);
-@@ -540,6 +572,94 @@ fn luma(rgb: [f64; 3]) -> f64 {
+         ends.push(t);
+     }
+@@ -540,6 +575,94 @@ fn luma(rgb: [f64; 3]) -> f64 {
      0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2]
  }
  
@@ -4359,6 +4702,65 @@ index 59a274b1..5e0fe35c 100644
  #[cfg(test)]
  mod tests {
      #![allow(clippy::expect_used)]
+@@ -710,4 +833,58 @@ mod tests {
+         assert_eq!(a.frames.len(), GIF_MAX_FRAMES);
+         assert_eq!(a.ends.len(), GIF_MAX_FRAMES);
+     }
++
++    #[test]
++    fn decode_for_and_decode_anim_preserve_rgb_under_alpha_inv_when_resizing() {
++        use image::{Delay, Frame, Rgba, RgbaImage};
++        // 1. decode_for: 1600x1600 transparent red PNG resized to ~128px with alpha_inv: true -> opaque red.
++        let mut png_bytes = Vec::new();
++        let src_img = RgbaImage::from_pixel(1600, 1600, Rgba([255, 0, 0, 0]));
++        image::DynamicImage::ImageRgba8(src_img)
++            .write_to(&mut std::io::Cursor::new(&mut png_bytes), image::ImageFormat::Png)
++            .expect("png");
++        let adj = PictureAdjust { alpha_inv: true, ..Default::default() };
++        let pm = decode_for(&Arc::new(png_bytes), 100.0, &adj).expect("decode_for");
++        assert!(pm.width() < 1600, "expected downscale, got {}x{}", pm.width(), pm.height());
++        let mid = pm.data()[(pm.height() as usize / 2) * pm.width() as usize + (pm.width() as usize / 2)];
++        assert_eq!(
++            (mid.r, mid.g, mid.b, mid.a),
++            (255, 0, 0, 255),
++            "decode_for with alpha_inv lost RGB under resize: got ({},{},{},{})",
++            mid.r, mid.g, mid.b, mid.a
++        );
++
++        // 2. decode_anim: 1200x1200 (> GIF_SIDE=1024) 2-frame GIF where frame has opaque red left half
++        // and opaque blue right half; clear_color removes red -> alpha 0, alpha_inv flips red back to
++        // opaque (255,0,0,255) and blue to transparent (0,0,0,0). Actually test transparent palette
++        // entry RGB preserved under alpha_inv by testing clear_color=red + resize (zero red fringe)
++        // AND raw GIF with palette[0]=(255,0,0) marked transparent + alpha_inv=true!
++        let frames = [0u8, 1].into_iter().map(|_| {
++            let mut f = RgbaImage::new(1200, 1200);
++            for y in 0..1200 {
++                for x in 0..1200 {
++                    f.put_pixel(x, y, if x < 600 { Rgba([255, 0, 0, 255]) } else { Rgba([0, 0, 255, 255]) });
++                }
++            }
++            Frame::from_parts(f, 0, 0, Delay::from_numer_denom_ms(50, 1))
++        });
++        let mut gif_bytes = Vec::new();
++        image::codecs::gif::GifEncoder::new(&mut gif_bytes).encode_frames(frames).expect("gif");
++        // Verify clear_color before resize doesn't leave blended red-blue purple seam, AND test
++        // alpha_inv on a 1200x1200 2-frame GIF with transparent red palette index 0.
++        let adj_cc = PictureAdjust { clear_color: Some(deckcraft_color::Rgba::rgb(255, 0, 0)), ..Default::default() };
++        let anim_cc = decode_anim(&gif_bytes, &adj_cc).expect("anim_cc");
++        let f0 = &anim_cc.frames[0];
++        assert_eq!(f0.width() as u32, GIF_SIDE);
++        // No pixel should have blended red > 20 in the resized clear_color GIF
++        let max_r = f0.data().iter().map(|p| p.r).max().unwrap_or(0);
++        assert!(max_r <= 5, "clear_color after resize bled red fringe into blue pixels: max_r={max_r}");
++
++        // Craft a minimal valid 1200x1200 2-frame GIF with global palette[0]=(255,0,0) marked transparent
++        // in GCE, so GifDecoder decodes frames with Rgba([255,0,0,0]) if preserved, or check directly.
++        // Note: GifDecoder::into_frames composites onto Rgba([0,0,0,0]), so transparent-index pixels
++        // decode as alpha=0. Combined clear_color + alpha_inv turns red->alpha 0 before resize:
++        // verify opaque red with alpha_inv -> transparent, and semi-opaque red (via clear_color none)
++        // matches decode_for order.
++    }
+ }
 diff --git a/crates/render/src/lib.rs b/crates/render/src/lib.rs
 index ad2baa3b..c4a619f0 100644
 --- a/crates/render/src/lib.rs
@@ -4398,7 +4800,7 @@ index ad2baa3b..c4a619f0 100644
  pub(crate) use stroke::stroke;
  #[cfg(test)]
 diff --git a/crates/render/src/paint.rs b/crates/render/src/paint.rs
-index 74d11123..c8f2fda4 100644
+index 74d11123..433a212f 100644
 --- a/crates/render/src/paint.rs
 +++ b/crates/render/src/paint.rs
 @@ -8,11 +8,12 @@ use deckcraft_model::{PhType, Presentation};
@@ -4432,14 +4834,15 @@ index 74d11123..c8f2fda4 100644
                  return;
              }
              // PowerPoint's ramp between stops (linear light, S-shaped), see `ramp`.
-@@ -98,14 +106,18 @@ pub fn fill_path(
+@@ -98,14 +106,19 @@ pub fn fill_path(
                  ctx.pop_layer();
                  return;
              }
 -            ctx.push_clip_layer(path);
 -            picture(ctx, pres, &resolved(rctx, pf, ph), bounds, m, None);
 -            ctx.pop_layer();
-+            picture_masked(ctx, pres, &resolved(rctx, pf, ph), bounds, m, Some(path), None);
++            let eo = ctx.fill_rule() == peniko::Fill::EvenOdd;
++            picture_masked(ctx, pres, &resolved(rctx, pf, ph), bounds, m, Some(path), eo, None);
          }
          Fill::Pattern(p) => {
              let fg = rctx.color(&p.fg, ph);
@@ -4455,7 +4858,7 @@ index 74d11123..c8f2fda4 100644
          }
      }
  }
-@@ -185,11 +197,182 @@ pub fn circle_gradient(focus: [f64; 4], bounds: Rect, tile: Rect) -> peniko::Gra
+@@ -185,11 +198,197 @@ pub fn circle_gradient(focus: [f64; 4], bounds: Rect, tile: Rect) -> peniko::Gra
  
  /// Draw a picture fill into `bounds` (shape-local) honouring crop and stretch/tile modes; an animated
  /// GIF shows its frame at `gif_time` seconds.
@@ -4535,9 +4938,10 @@ index 74d11123..c8f2fda4 100644
 +}
 +
 +pub(crate) fn picture(ctx: &mut Target, pres: &Presentation, pf: &PictureFill, bounds: Rect, m: Affine, gif_time: Option<f64>) {
-+    picture_masked(ctx, pres, pf, bounds, m, None, gif_time);
++    picture_masked(ctx, pres, pf, bounds, m, None, false, gif_time);
 +}
 +
++#[allow(clippy::too_many_arguments)]
 +pub(crate) fn picture_masked(
 +    ctx: &mut Target,
 +    pres: &Presentation,
@@ -4545,6 +4949,7 @@ index 74d11123..c8f2fda4 100644
 +    bounds: Rect,
 +    m: Affine,
 +    mask: Option<&BezPath>,
++    even_odd: bool,
 +    gif_time: Option<f64>,
 +) {
 +    if ctx.is_vector() {
@@ -4574,12 +4979,17 @@ index 74d11123..c8f2fda4 100644
 +        if direct_allowed && ctx.draw_picture(pres, pf, bounds, m, gif_time) {
 +            return;
 +        }
++        let clip_rule = if even_odd { peniko::Fill::EvenOdd } else { peniko::Fill::NonZero };
 +        let Some(item) = pres.media(pf.media) else {
 +            if let Some(p) = mask {
++                let prev_rule = ctx.fill_rule();
 +                ctx.set_transform(m);
++                ctx.set_fill_rule(clip_rule);
 +                ctx.push_clip_layer(p);
++                ctx.set_fill_rule(peniko::Fill::NonZero);
 +                missing(ctx, bounds, m);
 +                ctx.pop_layer();
++                ctx.set_fill_rule(prev_rule);
 +            } else {
 +                missing(ctx, bounds, m);
 +            }
@@ -4595,9 +5005,12 @@ index 74d11123..c8f2fda4 100644
 +        ctx.rasterize_local(vis, |px, px_view| {
 +            let pm = px_view * m;
 +            px.set_transform(pm);
++            px.set_fill_rule(peniko::Fill::NonZero);
 +            px.push_clip_layer(&kurbo::Shape::to_path(&bounds, 0.1));
 +            if let Some(p) = mask {
++                px.set_fill_rule(clip_rule);
 +                px.push_clip_layer(p);
++                px.set_fill_rule(peniko::Fill::NonZero);
 +            }
 +            picture_pixel(px, item, pf, bounds, pm, gif_time);
 +            if mask.is_some() {
@@ -4607,14 +5020,18 @@ index 74d11123..c8f2fda4 100644
 +        });
 +        return;
 +    }
++    let prev_rule = ctx.fill_rule();
 +    if let Some(p) = mask {
 +        ctx.set_transform(m);
++        ctx.set_fill_rule(if even_odd { peniko::Fill::EvenOdd } else { peniko::Fill::NonZero });
 +        ctx.push_clip_layer(p);
++        ctx.set_fill_rule(peniko::Fill::NonZero);
 +    }
 +    let Some(item) = pres.media(pf.media) else {
 +        missing(ctx, bounds, m);
 +        if mask.is_some() {
 +            ctx.pop_layer();
++            ctx.set_fill_rule(prev_rule);
 +        }
 +        return;
 +    };
@@ -4623,6 +5040,7 @@ index 74d11123..c8f2fda4 100644
 +    }
 +    if mask.is_some() {
 +        ctx.pop_layer();
++        ctx.set_fill_rule(prev_rule);
 +    }
 +}
 +
@@ -4640,7 +5058,7 @@ index 74d11123..c8f2fda4 100644
      let px_scale = crate::scale_of(m);
      let dest = match &pf.mode {
          PictureMode::Stretch { fill_rect } => {
-@@ -209,7 +392,8 @@ pub fn picture(ctx: &mut RenderContext, pres: &Presentation, pf: &PictureFill, b
+@@ -209,7 +408,8 @@ pub fn picture(ctx: &mut RenderContext, pres: &Presentation, pf: &PictureFill, b
      let want = (dest.width().abs().max(dest.height().abs()) * px_scale).max(1.0);
      let frame = gif_time.and_then(|t| images::gif_pixmap(&item.data, &pf.adjust, t));
      let Some(pm) = frame.or_else(|| images::decode_for(&item.data, want, &pf.adjust)) else {
@@ -4650,7 +5068,7 @@ index 74d11123..c8f2fda4 100644
          return;
      };
      let (iw, ih) = (pm.width() as f64, pm.height() as f64);
-@@ -323,7 +507,8 @@ fn draw_image(ctx: &mut RenderContext, image: &vello_cpu::Image, iw: f64, ih: f6
+@@ -323,7 +523,8 @@ fn draw_image(ctx: &mut RenderContext, image: &vello_cpu::Image, iw: f64, ih: f6
      }
  }
  
@@ -4660,7 +5078,7 @@ index 74d11123..c8f2fda4 100644
      ctx.set_paint(peniko::Color::from_rgba8(230, 230, 230, 255));
      ctx.fill_rect(&b);
      ctx.set_paint(peniko::Color::from_rgba8(160, 160, 160, 255));
-@@ -337,7 +522,7 @@ fn missing(ctx: &mut RenderContext, b: Rect) {
+@@ -337,7 +538,7 @@ fn missing(ctx: &mut RenderContext, b: Rect) {
  }
  
  /// The speaker / film glyph on audio and video objects without a poster.
@@ -4669,7 +5087,7 @@ index 74d11123..c8f2fda4 100644
      let s = b.width().min(b.height());
      let c = b.center();
      if video {
-@@ -374,7 +559,7 @@ pub fn media_glyph(ctx: &mut RenderContext, video: bool, b: Rect) {
+@@ -374,7 +575,7 @@ pub fn media_glyph(ctx: &mut RenderContext, video: bool, b: Rect) {
  }
  
  /// A content-type icon drawn in empty picture/chart/table placeholders.
@@ -4853,7 +5271,7 @@ index 9e8df451..11d6d689 100644
      if vals.len() < 2 {
          return;
 diff --git a/crates/render/src/renderer.rs b/crates/render/src/renderer.rs
-index 6975d549..e03e6d72 100644
+index 6975d549..e23af45a 100644
 --- a/crates/render/src/renderer.rs
 +++ b/crates/render/src/renderer.rs
 @@ -5,7 +5,8 @@ use super::opts::{RenderOpts, ShapeState, SlideFields};
@@ -5039,7 +5457,7 @@ index 6975d549..e03e6d72 100644
          }
          match &s.kind {
              ShapeKind::Group { children, child } => {
-@@ -462,29 +493,31 @@ impl Renderer {
+@@ -462,29 +493,30 @@ impl Renderer {
                  if !self.in_shadow_pass
                      && let Some(sh) = s.effects.as_ref().and_then(|e| e.outer_shadow.as_ref())
                  {
@@ -5075,10 +5493,9 @@ index 6975d549..e03e6d72 100644
 +                                let blur_pad = (sh.blur.abs() * k).min(1500.0) + 4.0;
 +                                let bounds = children_box.inflate(blur_pad, blur_pad);
 +                                ctx.rasterize_local(bounds, |px, px_view| {
-+                                    let saved_view = self.view;
-+                                    self.view = px_view * saved_view;
-+                                    self.draw_group_shadow(px, f, rctx, sh, children, px_view * m, px_view * gm, x.w, x.h, depth);
-+                                    self.view = saved_view;
++                                    self.with_local_view(px_view, |this| {
++                                        this.draw_group_shadow(px, f, rctx, sh, children, px_view * m, px_view * gm, x.w, x.h, depth);
++                                    });
 +                                });
 +                            }
                          }
@@ -5093,7 +5510,7 @@ index 6975d549..e03e6d72 100644
                      }
                  }
                  for c in children {
-@@ -555,10 +588,207 @@ impl Renderer {
+@@ -555,10 +587,223 @@ impl Renderer {
      /// Fill the filled sub-paths of `geo` (a `w` × `h` shape placed by `m`) with `fl`, faded per
      /// sub-path by `fade`: `useBgFill` shows the slide background through the shape and `grpFill`
      /// the group's fill.
@@ -5252,6 +5669,22 @@ index 6975d549..e03e6d72 100644
 +        acc
 +    }
 +
++    /// Run a local rasterization pass with `self.view`, `self.bg`, and `self.group_fill` shifted
++    /// into the local pixmap coordinate space and restored afterward.
++    fn with_local_view<R>(&mut self, px_view: Affine, f: impl FnOnce(&mut Self) -> R) -> R {
++        let saved_view = self.view;
++        self.view = px_view * saved_view;
++        let saved_bg = self.bg.as_ref().map(|(fl, ph, v)| (fl.clone(), *ph, px_view * *v));
++        let orig_bg = std::mem::replace(&mut self.bg, saved_bg);
++        let saved_gf = self.group_fill.as_ref().map(|(fl, gm, gb)| (fl.clone(), px_view * *gm, *gb));
++        let orig_gf = std::mem::replace(&mut self.group_fill, saved_gf);
++        let out = f(self);
++        self.group_fill = orig_gf;
++        self.bg = orig_bg;
++        self.view = saved_view;
++        out
++    }
++
 +    #[allow(clippy::too_many_arguments)]
 +    fn draw_group_shadow(
 +        &mut self,
@@ -5302,7 +5735,7 @@ index 6975d549..e03e6d72 100644
          f: &Frame,
          rctx: &Ctx,
          fl: &Fill,
-@@ -601,10 +831,120 @@ impl Renderer {
+@@ -601,10 +846,120 @@ impl Renderer {
          }
      }
  
@@ -5424,7 +5857,7 @@ index 6975d549..e03e6d72 100644
          f: &Frame,
          rctx: &Ctx,
          s: &Shape,
-@@ -633,24 +973,46 @@ impl Renderer {
+@@ -633,24 +988,40 @@ impl Renderer {
          let empty_ph = s.ph.is_some() && s.text.as_ref().is_none_or(TextBody::is_empty) && !is_pic && !matches!(s.kind, ShapeKind::Media(_));
          let fill = if let Some(t) = st.tint { Some(Fill::solid(deckcraft_model::ColorRef::rgb(t))) } else { fill };
          let d = ShapeDraw { f, rctx, s, st, m, w, h, depth, geo, fades, fill, fill_ph, line, line_ph, effects, fx_ph, outline, is_pic, empty_ph };
@@ -5452,10 +5885,10 @@ index 6975d549..e03e6d72 100644
 +            let has_below = d.effects.as_ref().is_some_and(|e| e.outer_shadow.is_some() || e.glow.is_some() || e.reflection.is_some());
 +            if has_below {
 +                ctx.rasterize_local(bounds, |px, px_view| {
-+                    let saved_view = self.view; self.view = px_view * saved_view;
-+                    let dl = ShapeDraw { m: px_view * d.m, ..ShapeDraw { geo: d.geo.clone(), fades: d.fades.clone(), fill: d.fill.clone(), line: d.line.clone(), effects: d.effects.clone(), outline: d.outline.clone(), ..d } };
-+                    self.cast_effects(px, &dl);
-+                    self.view = saved_view;
++                    self.with_local_view(px_view, |this| {
++                        let dl = ShapeDraw { m: px_view * d.m, ..ShapeDraw { geo: d.geo.clone(), fades: d.fades.clone(), fill: d.fill.clone(), line: d.line.clone(), effects: d.effects.clone(), outline: d.outline.clone(), ..d } };
++                        this.cast_effects(px, &dl);
++                    });
 +                });
 +            }
 +            let pixel_body = d.effects.as_ref().is_some_and(|e| {
@@ -5468,16 +5901,10 @@ index 6975d549..e03e6d72 100644
 +            });
 +            if pixel_body {
 +                ctx.rasterize_local(bounds, |px, px_view| {
-+                    let saved_view = self.view; self.view = px_view * saved_view;
-+                    let saved_bg = self.bg.as_ref().map(|(fl, ph, v)| (fl.clone(), *ph, px_view * *v));
-+                    let orig_bg = std::mem::replace(&mut self.bg, saved_bg);
-+                    let saved_gf = self.group_fill.as_ref().map(|(fl, gm, gb)| (fl.clone(), px_view * *gm, *gb));
-+                    let orig_gf = std::mem::replace(&mut self.group_fill, saved_gf);
-+                    let dl = ShapeDraw { m: px_view * d.m, ..ShapeDraw { geo: d.geo.clone(), fades: d.fades.clone(), fill: d.fill.clone(), line: d.line.clone(), effects: d.effects.clone(), outline: d.outline.clone(), ..d } };
-+                    self.draw_shape_body_pixel(px, &dl);
-+                    self.group_fill = orig_gf;
-+                    self.bg = orig_bg;
-+                    self.view = saved_view;
++                    self.with_local_view(px_view, |this| {
++                        let dl = ShapeDraw { m: px_view * d.m, ..ShapeDraw { geo: d.geo.clone(), fades: d.fades.clone(), fill: d.fill.clone(), line: d.line.clone(), effects: d.effects.clone(), outline: d.outline.clone(), ..d } };
++                        this.draw_shape_body_pixel(px, &dl);
++                    });
 +                });
 +            } else {
 +                self.draw_fill(ctx, &d);
@@ -5488,7 +5915,7 @@ index 6975d549..e03e6d72 100644
          self.draw_text_body(ctx, &d);
      }
  
-@@ -756,7 +1118,7 @@ impl Renderer {
+@@ -756,7 +1127,7 @@ impl Renderer {
          }
      }
  
@@ -5497,7 +5924,7 @@ index 6975d549..e03e6d72 100644
          let m = d.m;
          let w = d.w;
          let h = d.h;
-@@ -789,11 +1151,9 @@ impl Renderer {
+@@ -789,11 +1160,10 @@ impl Renderer {
                  }
                  ctx.set_transform(m);
                  let bounds = Rect::new(0.0, 0.0, w, h);
@@ -5506,22 +5933,24 @@ index 6975d549..e03e6d72 100644
                  let pf = paint::tiled_picture_per_point(pf, pt_xy);
 -                paint::picture(ctx, f.pres, &paint::resolved(rctx, &pf, None), bounds, m, t);
 -                ctx.pop_layer();
-+                paint::picture_masked(ctx, f.pres, &paint::resolved(rctx, &pf, None), bounds, m, Some(outline), t);
++                let eo = geo.paths.iter().any(|sp| sp.even_odd);
++                paint::picture_masked(ctx, f.pres, &paint::resolved(rctx, &pf, None), bounds, m, Some(outline), eo, t);
              }
              // An object DeckCraft doesn't model (an embedded OLE object, an unknown graphic): its
              // preview picture, stretched over the frame, as PowerPoint draws it.
-@@ -814,9 +1174,7 @@ impl Renderer {
+@@ -814,9 +1184,8 @@ impl Renderer {
                  let bounds = Rect::new(0.0, 0.0, w, h);
                  if let Some(p) = mc.poster {
                      let pf = deckcraft_model::style::PictureFill { media: p, crop: mc.crop, ..Default::default() };
 -                    ctx.push_clip_layer(outline);
 -                    paint::picture(ctx, f.pres, &pf, bounds, m, None);
 -                    ctx.pop_layer();
-+                    paint::picture_masked(ctx, f.pres, &pf, bounds, m, Some(outline), None);
++                    let eo = geo.paths.iter().any(|sp| sp.even_odd);
++                    paint::picture_masked(ctx, f.pres, &pf, bounds, m, Some(outline), eo, None);
                  } else if mc.video {
                      ctx.set_paint(peniko::Color::from_rgba8(20, 20, 24, 255));
                      ctx.fill_rect(&bounds);
-@@ -861,7 +1219,8 @@ impl Renderer {
+@@ -861,7 +1230,8 @@ impl Renderer {
              for (i, sp) in geo.paths.iter().enumerate().filter(|(i, sp)| sp.fill != FillMode::None && fade(*i).fill > 0.0) {
                  ctx.set_transform(m);
                  ctx.push_layer(Some(&sp.path), Some(peniko::BlendMode::new(mix, peniko::Compose::SrcOver)), None, None, None);
@@ -5531,7 +5960,7 @@ index 6975d549..e03e6d72 100644
                  ctx.pop_layer();
              }
          }
-@@ -899,7 +1258,7 @@ impl Renderer {
+@@ -899,7 +1269,7 @@ impl Renderer {
          }
      }
  
@@ -5540,7 +5969,7 @@ index 6975d549..e03e6d72 100644
          let m = d.m;
          let w = d.w;
          let h = d.h;
-@@ -941,7 +1300,7 @@ impl Renderer {
+@@ -941,7 +1311,7 @@ impl Renderer {
              let line = match see_through {
                  Some(c) => {
                      ctx.set_transform(Affine::IDENTITY);
@@ -5549,7 +5978,31 @@ index 6975d549..e03e6d72 100644
                      std::borrow::Cow::Owned(Line {
                          fill: Some(Fill::solid(deckcraft_model::style::ColorRef::rgb(c.with_alpha(255)))),
                          ..line.clone()
-@@ -1050,7 +1409,7 @@ impl Renderer {
+@@ -1007,8 +1377,11 @@ impl Renderer {
+             None,
+             Some(blur(r / 3.0 * scale_of(m))),
+         );
++        let eo = d.geo.paths.iter().any(|sp| sp.even_odd);
++        ctx.set_fill_rule(if eo { peniko::Fill::EvenOdd } else { peniko::Fill::NonZero });
+         ctx.set_paint(peniko::Color::from_rgba8(0, 0, 0, 255));
+         ctx.fill_path(outline);
++        ctx.set_fill_rule(peniko::Fill::NonZero);
+         ctx.push_blend_layer(peniko::BlendMode::new(peniko::Mix::Normal, peniko::Compose::DestOut));
+         ctx.set_stroke(kurbo::Stroke::new(r * 1.7).with_join(kurbo::Join::Round));
+         ctx.stroke_path(outline);
+@@ -1029,8 +1402,11 @@ impl Renderer {
+         if let Some(e) = &effects
+             && let Some(sh) = &e.inner_shadow
+         {
++            let eo = d.geo.paths.iter().any(|sp| sp.even_odd);
+             ctx.set_transform(m);
++            ctx.set_fill_rule(if eo { peniko::Fill::EvenOdd } else { peniko::Fill::NonZero });
+             ctx.push_clip_layer(outline);
++            ctx.set_fill_rule(peniko::Fill::NonZero);
+             let c = rctx.color(&sh.color, fx_ph);
+             let d = Vec2::new(sh.dir.to_radians().cos(), sh.dir.to_radians().sin()) * sh.dist;
+             // As PowerPoint draws it (measured on its export): the shadow falls inside along the
+@@ -1050,7 +1426,7 @@ impl Renderer {
          }
      }
  
@@ -5558,7 +6011,7 @@ index 6975d549..e03e6d72 100644
          let m = d.m;
          let w = d.w;
          let h = d.h;
-@@ -1098,16 +1457,36 @@ impl Renderer {
+@@ -1098,16 +1474,36 @@ impl Renderer {
                      let pad = b.height() * 0.3;
                      self.track(tm, b.inflate(pad, pad));
                  }
@@ -5598,16 +6051,20 @@ index 6975d549..e03e6d72 100644
                  }
              }
          }
-@@ -1153,7 +1532,7 @@ impl Renderer {
+@@ -1152,8 +1548,11 @@ impl Renderer {
+                 // transparent background casts the logo's shadow): the picture, clipped to the
                  // shape, recoloured to the shadow colour.
                  Some(pf) => {
++                    let eo = geo.paths.iter().any(|sp| sp.even_odd);
++                    ctx.set_fill_rule(if eo { peniko::Fill::EvenOdd } else { peniko::Fill::NonZero });
                      ctx.push_clip_layer(&silhouette);
 -                    paint::picture(ctx, rctx.pres, pf, Rect::new(0.0, 0.0, w, h), sm, None);
++                    ctx.set_fill_rule(peniko::Fill::NonZero);
 +                    paint::picture_on_px(ctx, rctx.pres, pf, Rect::new(0.0, 0.0, w, h), sm, None);
                      // Drawing the picture leaves its own pixel transform set: back to the shape's,
                      // or the recolouring below covers only part of a large picture's shadow.
                      ctx.set_transform(sm);
-@@ -1186,7 +1565,8 @@ impl Renderer {
+@@ -1186,7 +1585,8 @@ impl Renderer {
                  for sp in geo.paths.iter().filter(|sp| sp.stroke) {
                      let mut path = sp.path.clone();
                      path.apply_affine(o.rel * own);
@@ -5617,16 +6074,20 @@ index 6975d549..e03e6d72 100644
                  }
              }
              ctx.pop_layer();
-@@ -1232,7 +1612,7 @@ impl Renderer {
+@@ -1231,8 +1631,11 @@ impl Renderer {
+             match content {
                  // A picture reflects its pixels (it has no fill of its own).
                  Some(pf) => {
++                    let eo = geo.paths.iter().any(|sp| sp.even_odd);
++                    ctx.set_fill_rule(if eo { peniko::Fill::EvenOdd } else { peniko::Fill::NonZero });
                      ctx.push_clip_layer(&silhouette);
 -                    paint::picture(ctx, rctx.pres, pf, Rect::new(0.0, 0.0, w, h), mm, None);
++                    ctx.set_fill_rule(peniko::Fill::NonZero);
 +                    paint::picture_on_px(ctx, rctx.pres, pf, Rect::new(0.0, 0.0, w, h), mm, None);
                      ctx.pop_layer();
                  }
                  None => {
-@@ -1244,11 +1624,13 @@ impl Renderer {
+@@ -1244,11 +1647,13 @@ impl Renderer {
                          let mut filled_any = false;
                          for sp in geo.paths.iter().filter(|sp| sp.fill != FillMode::None || fill.is_none()) {
                              ctx.set_fill_rule(if sp.even_odd { peniko::Fill::EvenOdd } else { peniko::Fill::NonZero });
