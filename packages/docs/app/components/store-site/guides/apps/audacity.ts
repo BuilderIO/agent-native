@@ -182,6 +182,19 @@ export const audacity: AppGuide = {
           ],
         },
         {
+          images: [
+            {
+              label: "Audacity",
+              detail: "Volume envelope",
+              src: "/store-preview/guides/audacity/audacity-voice-music-envelope.webp?v=9362b7757b",
+              alt: "Audacity narrator waveform above the green Theme track volume envelope dipping down under the voice and rising again afterward, with track labels visible inside the clips",
+              width: 440,
+              height: 355,
+              credit: works.macleod,
+            },
+          ],
+        },
+        {
           text: [
             "There’s no mixer window, so you set the volume and effects one track at a time. That’s fine for an interview. For a show with twenty tracks, Audition is easier to manage.",
           ],

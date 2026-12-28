@@ -220,7 +220,7 @@
       "h": "0cd1f8e9545e",
       "t": "**Puedes bajar el volumen de la música en el propio clip mientras suena la voz** y volver a subirlo cuando termina la voz."
     },
-    "rev:audacity:story:voice-and-music.b[2].t[0]": {
+    "rev:audacity:story:voice-and-music.b[3].t[0]": {
       "h": "a0836f6477b9",
       "t": "No hay ventana de mezclador, así que ajustas el volumen y los efectos pista a pista. Para una entrevista va bien. Para un programa con veinte pistas, Audition es más fácil de gestionar."
     },
@@ -507,6 +507,14 @@
     "rev:audacity:story:steady-noise.clip.alt": {
       "h": "bea95ea1f310",
       "t": "Audacity 4.0.2 para Mac con una pista de introducción de pódcast generada con zumbido constante de 60 Hz y narración ficticia donde seleccionar la entrada solo de zumbido, obtener su perfil de ruido y aplicar Noise Reduction adelgaza la banda de zumbido mientras la narración permanece intacta, y luego deshacer restaura la gruesa forma de onda de zumbido"
+    },
+    "rev:audacity:story:voice-and-music.b[2].img[0].alt": {
+      "h": "6cf2d5fffbce",
+      "t": "Forma de onda del narrador de Audacity sobre la envolvente de volumen verde de la pista Theme que baja bajo la voz y vuelve a subir después, con etiquetas de pista visibles dentro de los clips"
+    },
+    "rev:audacity:story:voice-and-music.b[2].img[0].detail": {
+      "h": "465045299b29",
+      "t": "Envolvente de volumen"
     }
   }
 }

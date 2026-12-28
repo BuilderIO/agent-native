@@ -220,7 +220,7 @@
       "h": "0cd1f8e9545e",
       "t": "**आप क्लिप पर ही आवाज़ के नीचे संगीत धीमा कर सकते हैं**, फिर बातचीत रुकने पर उसे दोबारा तेज़ कर सकते हैं।"
     },
-    "rev:audacity:story:voice-and-music.b[2].t[0]": {
+    "rev:audacity:story:voice-and-music.b[3].t[0]": {
       "h": "a0836f6477b9",
       "t": "कोई मिक्सर विंडो नहीं है, इसलिए आप वॉल्यूम और प्रभाव एक-एक करके प्रत्येक ट्रैक पर सेट करते हैं। साक्षात्कार के लिए यह ठीक है। बीस ट्रैक वाले शो के लिए Audition को प्रबंधित करना आसान है।"
     },
@@ -507,6 +507,14 @@
     "rev:audacity:story:steady-noise.clip.alt": {
       "h": "bea95ea1f310",
       "t": "Mac के लिए Audacity 4.0.2 के साथ स्थिर 60 Hz गुनगुन और काल्पनिक कथन वाली उत्पन्न पॉडकास्ट इंट्रो ट्रैक जहाँ केवल-गुनगुन लीड-इन चुनकर उसका शोर प्रोफ़ाइल लेकर Noise Reduction लगाने से कथन बरकरार रहते हुए गुनगुन बैंड पतला होता है, फिर Undo करने से मोटी गुनगुन वेवफ़ॉर्म वापस आती है"
+    },
+    "rev:audacity:story:voice-and-music.b[2].img[0].alt": {
+      "h": "6cf2d5fffbce",
+      "t": "Audacity narrator waveform के ऊपर green Theme track का volume envelope आवाज़ के नीचे झुकता है और बाद में फिर उठता है, clips के अंदर track labels दिखाई देते हैं"
+    },
+    "rev:audacity:story:voice-and-music.b[2].img[0].detail": {
+      "h": "465045299b29",
+      "t": "वॉल्यूम एनवेलप"
     }
   }
 }
