@@ -495,6 +495,10 @@
     "rev:super-productivity:story:track-time.credit[0]": {
       "h": "702cd22f85b1",
       "t": "Linux 上の Super Productivity 20.4.0WB ウェブアプリ、2026年12月27日。今日の画面の上部をそのまま切り取っています。オフラインで Settings を開くと切り取りの下に NG0750 エラーが表示されたため、Focus mode と Schedule は表示されません。"
+    },
+    "rev:super-productivity:story:track-time.clip.alt": {
+      "h": "a0a5a80212bb",
+      "t": "Super Productivity の Today リストで、Sketch garden layout のライブタイマーを開始すると Working today が 30m の見積もりに対して 1m まで進み、一時停止して Time Spent を 0m にリセットすると元の表示に戻ります"
     }
   }
 }

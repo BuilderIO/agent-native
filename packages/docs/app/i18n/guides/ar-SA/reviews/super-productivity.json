@@ -495,6 +495,10 @@
     "rev:super-productivity:story:track-time.credit[0]": {
       "h": "702cd22f85b1",
       "t": "تطبيق ويب Super Productivity 20.4.0WB على Linux، 27 ديسمبر 2026. قص أصلي لأعلى شاشة Today. أدى فتح Settings دون اتصال إلى خطأ NG0750 أسفل القص، لذا لا يظهر Focus mode وSchedule."
+    },
+    "rev:super-productivity:story:track-time.clip.alt": {
+      "h": "a0a5a80212bb",
+      "t": "قائمة Super Productivity اليوم حيث يؤدي بدء المؤقت المباشر على Sketch garden layout إلى التشغيل حتى يصل Working today إلى 1m مقابل تقديره 30m، ثم تعيد الإيقاف المؤقت وإعادة ضبط Time Spent إلى 0m العرض البدئي"
     }
   }
 }
