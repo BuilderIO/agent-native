@@ -394,6 +394,9 @@ export class Project {
 
   // Give the copy its own id so it never shares backups with the original.
   newIdentity() {
+    // The copy gets its own cache folder, not the original's.
+    const shared = (child) => child instanceof Element && child.tag === "property" && child.get("name") === "kdenlive:docproperties.storagefolder";
+    for (const element of this.root.walk()) element.children = element.children.filter((child) => !shared(child));
     for (const element of this.root.walk())
       if (element.tag === "property" && element.get("name") === "kdenlive:docproperties.documentid")
         element.text = String(Date.now());

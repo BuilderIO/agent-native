@@ -269,3 +269,20 @@ test("only a real .kdenlive file is accepted as the project", async () => {
     assert.throws(() => script(tall, [join(work, name), "--dry-run"]), name);
   }
 });
+
+test("the copy does not share the original's cache folder", async () => {
+  const { profile } = await install([TALL]);
+  const work = mkdtempSync(join(tmpdir(), "kdenlive-cache-"));
+  const source = join(work, "talk.kdenlive");
+  writeFileSync(
+    source,
+    project(
+      '<property name="kdenlive:docproperties.storagefolder">/tmp/theirs</property>',
+    ),
+  );
+  const tall = join(profile, "AgentNative", TALL, "vertical_copy.mjs");
+  assert.doesNotMatch(
+    readFileSync(script(tall, [source]).output, "utf8"),
+    /storagefolder/,
+  );
+});
