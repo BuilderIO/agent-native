@@ -273,8 +273,8 @@
       "t": "¿Cuánto puedo reutilizar de una presentación existente?"
     },
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.body": {
-      "h": "8c7ded3813be",
-      "t": "**Usa Command-V en DeckCraft 0.21.0 en la web.** Pegó texto sin formato, sin negrita, cursiva, enlaces ni viñetas. Sustituyó un título seleccionado y Undo lo restauró. En un cuadro de texto vacío, colocó el texto en un cuadro nuevo. Ni el botón Paste de la cinta ni Paste con clic derecho hicieron nada en nuestra prueba en el navegador.\n\nEn una prueba anterior con el editor web 0.20.0, ambos comandos de menú borraron el título seleccionado. Undo lo recuperó. Un PNG pegado nunca apareció, así que usa el botón Picture para imágenes. No puedes copiar diapositivas ni formas entre dos ventanas de DeckCraft.\n\n**En DeckCraft 0.21.0 para Mac, usa Command-V o Pegar con clic derecho para conservar la negrita y la cursiva.** Ambos convirtieron el enlace y las viñetas en texto normal. Tras pegar con clic derecho, la negrita y la cursiva sobrevivieron al cerrar y reabrir la presentación. El botón Paste de la pestaña Home eliminó todo el formato. Deshacer revirtió el pegado."
+      "h": "4bd67c7ff986",
+      "t": "**Usa Command-V en DeckCraft 0.21.0 en la web.** Pegó texto sin formato, sin negrita, cursiva, enlaces ni viñetas. Sustituyó un título seleccionado y Undo lo restauró. En un cuadro de texto vacío, colocó el texto en un cuadro nuevo. Ni el botón Paste de la cinta ni Paste con clic derecho hicieron nada en nuestra prueba en el navegador.\n\n**En DeckCraft 0.21.0 para Mac, usa Command-V o Pegar con clic derecho para conservar la negrita y la cursiva.** Ambos convirtieron el enlace y las viñetas en texto normal. Tras pegar con clic derecho, la negrita y la cursiva sobrevivieron al cerrar y reabrir la presentación. El botón Paste de la pestaña Home eliminó todo el formato. Deshacer revirtió el pegado."
     },
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.img[0].alt": {
       "h": "12cb577f2986",

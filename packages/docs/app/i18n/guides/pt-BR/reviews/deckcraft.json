@@ -273,8 +273,8 @@
       "t": "Quanto de um deck existente posso reaproveitar?"
     },
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.body": {
-      "h": "8c7ded3813be",
-      "t": "**Use Command-V no DeckCraft 0.21.0 na web.** Ele colou texto simples sem negrito, itálico, links nem marcadores. Substituiu um título selecionado, e Undo o restaurou. Em uma caixa de texto vazia, colocou o texto em uma nova caixa. Nem o botão Paste da faixa de opções nem Paste com o botão direito fizeram nada no nosso teste no navegador.\n\nEm um teste anterior com o editor web 0.20.0, ambos os comandos de menu apagavam o título selecionado. Undo o trazia de volta. Um PNG colado nunca apareceu, então use o botão Picture para imagens. Não é possível copiar slides nem formas entre duas janelas do DeckCraft.\n\n**No DeckCraft 0.21.0 para Mac, use Command-V ou Paste pelo botão direito para manter negrito e itálico.** Ambos transformaram o link e os marcadores em texto comum. Após colar com o botão direito, negrito e itálico sobreviveram ao fechar e reabrir a apresentação. O botão Paste da aba Home removeu toda a formatação. Desfazer reverteu a colagem."
+      "h": "4bd67c7ff986",
+      "t": "**Use Command-V no DeckCraft 0.21.0 na web.** Ele colou texto simples sem negrito, itálico, links nem marcadores. Substituiu um título selecionado, e Undo o restaurou. Em uma caixa de texto vazia, colocou o texto em uma nova caixa. Nem o botão Paste da faixa de opções nem Paste com o botão direito fizeram nada no nosso teste no navegador.\n\n**No DeckCraft 0.21.0 para Mac, use Command-V ou Paste pelo botão direito para manter negrito e itálico.** Ambos transformaram o link e os marcadores em texto comum. Após colar com o botão direito, negrito e itálico sobreviveram ao fechar e reabrir a apresentação. O botão Paste da aba Home removeu toda a formatação. Desfazer reverteu a colagem."
     },
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.img[0].alt": {
       "h": "12cb577f2986",

@@ -273,8 +273,8 @@
       "t": "我能重用多少既有的簡報內容？"
     },
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.body": {
-      "h": "8c7ded3813be",
-      "t": "**在網頁版 DeckCraft 0.21.0 中請使用 Command-V。** 它會貼上純文字，不保留粗體、斜體、連結或項目符號。它會取代選取的標題，Undo 可以還原。在空白文字方塊中，它會將文字放進新的方塊。在我們的瀏覽器測試中，功能區的 Paste 按鈕與右鍵 Paste 都沒有任何反應。\n\n在先前使用 0.20.0 網頁編輯器的測試中，這兩個選單指令都會清除選取的標題，Undo 可以還原。貼上的 PNG 從未出現，因此插入圖片請使用 Picture 按鈕。你無法在兩個 DeckCraft 視窗之間複製投影片或形狀。\n\n**在 Mac 版 DeckCraft 0.21.0 中，使用 Command-V 或右鍵 Paste 可保留粗體與斜體。** 兩者都會將連結與項目符號轉為一般文字。右鍵貼上後，關閉再重新開啟簡報，粗體與斜體仍然保留。Home 分頁的 Paste 按鈕會移除所有格式。復原可還原該次貼上。"
+      "h": "4bd67c7ff986",
+      "t": "**在網頁版 DeckCraft 0.21.0 中請使用 Command-V。** 它會貼上純文字，不保留粗體、斜體、連結或項目符號。它會取代選取的標題，Undo 可以還原。在空白文字方塊中，它會將文字放進新的方塊。在我們的瀏覽器測試中，功能區的 Paste 按鈕與右鍵 Paste 都沒有任何反應。\n\n**在 Mac 版 DeckCraft 0.21.0 中，使用 Command-V 或右鍵 Paste 可保留粗體與斜體。** 兩者都會將連結與項目符號轉為一般文字。右鍵貼上後，關閉再重新開啟簡報，粗體與斜體仍然保留。Home 分頁的 Paste 按鈕會移除所有格式。復原可還原該次貼上。"
     },
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.img[0].alt": {
       "h": "12cb577f2986",
