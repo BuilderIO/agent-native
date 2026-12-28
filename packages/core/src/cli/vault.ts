@@ -202,7 +202,9 @@ const CONNECTION_FIELDS = [
   "appKey",
   "enrollmentCode",
 ] as const;
-type Connection = Partial<Record<(typeof CONNECTION_FIELDS)[number], string>>;
+type Connection = Partial<
+  Record<(typeof CONNECTION_FIELDS)[number], string | undefined>
+>;
 type ConnectionNames = Record<(typeof CONNECTION_FIELDS)[number], string>;
 
 interface AppEnv {
