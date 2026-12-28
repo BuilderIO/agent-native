@@ -1,5 +1,10 @@
 import { deckcraftFlagOverflow, workflowImage } from "../../workflow-clips";
-import { clipSlide, deckcraftFonts, deckcraftSorterClip } from "../clips";
+import {
+  clipSlide,
+  deckcraftFonts,
+  deckcraftPresenting,
+  deckcraftSorterClip,
+} from "../clips";
 import { powerpointPerformance } from "../powerpoint-performance";
 import type { AppGuide } from "../types";
 import { creditParts, works } from "../works";
@@ -166,6 +171,7 @@ export const deckcraft: AppGuide = {
           href: "https://github.com/storytold/deckcraft/blob/v0.20.0/docs/slideshow-parity.md",
         },
       ],
+      clip: deckcraftPresenting,
     },
     {
       kind: "images",

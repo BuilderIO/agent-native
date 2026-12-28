@@ -507,6 +507,10 @@
     "rev:deckcraft:story:fonts-in-deckcraft.clip.alt": {
       "h": "16a9dbd84616",
       "t": "Der DeckCraft-Webeditor zeigt die Titelfolie Northern Lights auf einer Zeile, bei dem ein Vergrößern des Titels die Überschrift in Folie und Vorschaubild auf zwei Zeilen schiebt und Undo dann die einzeilige Überschrift wiederherstellt"
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.clip.alt": {
+      "h": "bffb5a880a5a",
+      "t": "Der DeckCraft-Webeditor auf dem Northern-Lights-Deck, bei dem die Registerkarte Transitions einen Push-Übergang auf Folie 1 anwendet und Duration von 0.7s auf 1s ändert, und Undo und das Öffnen der Registerkarte Home dann die Ausgangsansicht wiederherstellen"
     }
   }
 }

@@ -507,6 +507,10 @@
     "rev:deckcraft:story:fonts-in-deckcraft.clip.alt": {
       "h": "16a9dbd84616",
       "t": "El editor web de DeckCraft muestra la diapositiva de título Northern Lights en una línea donde agrandar el título empuja el encabezado a dos líneas tanto en la diapositiva como en la miniatura, y luego deshacer restaura el encabezado de una línea"
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.clip.alt": {
+      "h": "bffb5a880a5a",
+      "t": "El editor web de DeckCraft en la presentación Northern Lights donde la pestaña Transitions aplica una transición Push a la diapositiva 1 y cambia Duration de 0.7s a 1s, y luego deshacer y abrir la pestaña Home restaura la vista inicial"
     }
   }
 }

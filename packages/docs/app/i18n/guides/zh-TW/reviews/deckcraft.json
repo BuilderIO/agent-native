@@ -507,6 +507,10 @@
     "rev:deckcraft:story:fonts-in-deckcraft.clip.alt": {
       "h": "16a9dbd84616",
       "t": "DeckCraft 網頁版編輯器裡 Northern Lights 標題頁顯示為一行，放大標題會把標題擠到投影片和縮圖中都變成兩行，然後復原即恢復單行標題"
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.clip.alt": {
+      "h": "bffb5a880a5a",
+      "t": "DeckCraft 網頁版編輯器的 Northern Lights 文稿中，Transitions 標籤頁給第 1 張投影片套用 Push 轉場，並把 Duration 從 0.7s 改為 1s，然後復原並開啟 Home 標籤頁即恢復初始檢視"
     }
   }
 }
