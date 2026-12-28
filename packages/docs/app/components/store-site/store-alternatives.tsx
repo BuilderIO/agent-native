@@ -1415,6 +1415,8 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
     (page.locale === "en-US" ? recommendationFor(guide.slug) : undefined);
   const group = page.locale === "en-US" && groupReport(guide.slug);
   const desktopEditors = Boolean(group && guide.slug === "vs-code");
+  const performanceLive =
+    desktopEditors || hasPrimary || hasGuideTimings(extra);
   const english = isRich(page);
   const words = pageWords(page, guide.slug);
   const psds = decision && guide.slug === "photoshop";
@@ -1534,9 +1536,10 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
         <GradeTable
           products={products}
           {...(page.featureNames ? { matrixLive: true } : {})}
+          performanceLive={performanceLive}
           notice={
             page.separateTests
-              ? english
+              ? page.locale === "en-US"
                 ? page.separateTests.sentence
                 : t(
                     page.separateTests.linked
@@ -1575,7 +1578,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
                   matrix: page.locale === "en-US" || Boolean(page.featureNames),
                   recommendation: Boolean(verdict),
                   "file-compatibility": files,
-                  performance: desktopEditors || hasPrimary || Boolean(extra),
+                  performance: performanceLive,
                   prices: true,
                   development: Boolean(scoreGrid) && released.some(development),
                   customization: hasCustomization,

@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import { AgentNativeI18nProvider } from "@agent-native/core/client/i18n";
 import { renderToStaticMarkup } from "react-dom/server";
 import { MemoryRouter } from "react-router";
@@ -16,7 +17,7 @@ async function renderReview(
 ) {
   const seg = locale === "en-US" ? undefined : locale.toLowerCase();
   const report = await loadLocalizedReview(seg, slug);
-  if (!report) throw new Error(`Missing review ${slug} for ${locale}`);
+  if (!report?.grid) throw new Error(`Missing review ${slug} for ${locale}`);
   const messages = await loadDocsMessages(locale);
   const path = seg ? `/${seg}/apps/reviews/${slug}/` : `/apps/reviews/${slug}/`;
   return renderToStaticMarkup(
@@ -26,7 +27,7 @@ async function renderReview(
         initialLocale={locale}
         initialMessages={messages}
       >
-        <StoreReview {...report} />
+        <StoreReview {...report} grid={report.grid} />
       </AgentNativeI18nProvider>
     </MemoryRouter>,
   );
@@ -35,6 +36,12 @@ async function renderReview(
 describe("RelatedGuides and Credits i18n", () => {
   it("localizes ComfyUI DE/HI Related guides, Midjourney card, Credits, and localized links while preserving English", async () => {
     const deHtml = await renderReview("comfyui", "de-DE");
+    expect(deHtml.includes('id="performance"')).toBe(true);
+    const root = document.createElement("div");
+    root.innerHTML = deHtml;
+    expect(
+      root.querySelector('#score-comfyui a[href="#performance"]'),
+    ).toBeTruthy();
     expect(deHtml).toContain("Verwandte Ratgeber");
     expect(deHtml).toContain(
       "Die kostenlose Alternative zu Midjourney im Vergleich",

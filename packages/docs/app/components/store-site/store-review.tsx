@@ -294,6 +294,7 @@ export function StoreReview({
           </header>
           <GradeTable
             matrixLive={Boolean(featureNames)}
+            performanceLive={Boolean(timings)}
             products={products}
             notice={separateSpeedNotice}
             notes={translatedSpeedNotes}
