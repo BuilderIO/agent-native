@@ -89,12 +89,12 @@
       "t": "MuseScore Studio a transposé 240 mesures en 0.33 seconde sous Linux. Lors d'un test Mac séparé, la transposition de 1,920 mesures a pris 25.92 secondes. Le tableau utilise le résultat Linux pour MuseScore Studio."
     },
     "rev:musescore:method[0][0]": {
-      "h": "cc9d49790e90",
-      "t": "Nous avons ouvert dans MuseScore Studio 4.7.8 sous Linux 12 partitions médiévales exportées depuis Sibelius 7.5.1 au format MusicXML. Nous avons réexporté les partitions importées au format MusicXML et comparé les parties, les mesures, les hauteurs, les rythmes notés et les paroles. Nous n’avons pas tenu compte des arrondis qui ne modifiaient pas le rythme noté."
+      "h": "5c3c0ca46012",
+      "t": "Ces 63 partitions inhabituellement difficiles utilisent la notation mensurale médiévale pour la polyphonie des 13e et 14e siècles. Elles ont été exportées depuis Sibelius 7.5.1 au format MusicXML. Nous les avons ouvertes dans MuseScore Studio 4.7.8 sous Linux et avons comparé le MusicXML exporté à chaque original, partie par partie et mesure par mesure."
     },
     "rev:musescore:method[1][0]": {
-      "h": "bfbc7a9d9ba1",
-      "t": "Huit des 12 partitions correspondaient. Une partition a perdu deux entrées de paroles. Le convertisseur de MuseScore s’est arrêté sur les trois autres. Lorsque nous lui avons demandé d’ignorer les avertissements de la partition, il a modifié la durée de certaines notes dans les trois partitions et supprimé 24 entrées de paroles dans l’une d’elles."
+      "h": "c7b80f153090",
+      "t": "Sur les 45 partitions qui se sont ouvertes sans avoir à outrepasser les avertissements, 41 correspondent et quatre n’ont perdu que les paroles. Les 18 qui ont nécessité l’ignorance des avertissements ont toutes perdu les crochets de tuplet et présentent des durées de notes modifiées. Dans les deux groupes, 15 ont perdu des paroles lorsque deux entrées sur une même note partageaient le même numéro de couplet."
     },
     "rev:musescore:method[2][0]": {
       "h": "cbebe3967d5b",
@@ -153,12 +153,12 @@
       "t": "Exportez d’abord au format MusicXML depuis Sibelius Artist ou Ultimate. L’édition gratuite, Sibelius First, ne permet pas cet export."
     },
     "rev:musescore:compat.table.row[1].c[0]": {
-      "h": "5868a93f841a",
-      "t": "8 partitions sur 12 correspondaient"
+      "h": "70466fbc61e2",
+      "t": "41 partitions sur 63 correspondent"
     },
     "rev:musescore:compat.table.row[1].c[1]": {
-      "h": "50b31b9f9d14",
-      "t": "Certaines partitions importées peuvent perdre des paroles ou **exiger d'ignorer les avertissements de partition**, ce qui peut modifier la durée des notes (dans nos 12 partitions Sibelius, une a perdu deux paroles et trois ont nécessité d'ignorer des avertissements, avec des durées de notes modifiées et 24 paroles supprimées dans l'une)."
+      "h": "92e972983a63",
+      "t": "**Vérifiez les paroles et les rythmes par rapport à l’original.** MuseScore a parfois perdu la deuxième ligne de paroles sur une note. Les 18 partitions qui ont nécessité l’ignorance des avertissements présentent toutes des durées de notes modifiées."
     },
     "rev:musescore:compat.table.row[2].c[0]": {
       "h": "5367d621b6d4",
