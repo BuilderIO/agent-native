@@ -88,6 +88,7 @@ export const tableplusPerformance = {
 const exportSummary =
   "**DbGate exported two million rows in under eight seconds. TablePlus took about 23 seconds.** Running a join and browsing 50,000 rows took about as long in both apps. Our screen checks were too far apart to call a winner on those two jobs.";
 export const tableplusDbgateTrial: Trial = {
+  linkThrough: "TablePlus",
   graded: true,
   fullGroup: true,
   platform: "mac",

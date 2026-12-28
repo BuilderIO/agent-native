@@ -8,6 +8,7 @@ const limits =
   "We tested on Linux with an NVIDIA L4 graphics card, not on macOS or Windows. This separate Linux test compares Material Maker with MaterialCraft. This test covers one bitmap-based Levels and Multiply graph; procedural noises, FX-Maps and larger multi-graph projects may give different results.";
 
 export const linuxMaterialTrial: Trial = {
+  linkThrough: "MaterialCraft",
   apart: true,
   graded: true,
   platform: "linux",
@@ -75,13 +76,6 @@ export const substance3dDesignerPerformance = {
   evidence: "How we timed it, and every run",
 };
 export const substance3dDesignerTrial: Trial = {
-  separateGradeSources: {
-    shared: "MaterialCraft",
-    other: "Substance 3D Designer",
-    extra: "Material Maker",
-    sentence:
-      "Designer and MaterialCraft’s speed grades compare the two on a Mac. Material Maker’s grade compares it with MaterialCraft on Linux, so you can’t compare its grade directly with Designer’s.",
-  },
   graded: true,
   fullGroup: true,
   platform: "mac",

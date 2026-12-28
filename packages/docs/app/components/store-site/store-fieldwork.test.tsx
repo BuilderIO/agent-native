@@ -1981,8 +1981,12 @@ it("grades DbGate on the paired MySQL runs and keeps the original TablePlus and 
     [3832, 4268],
     [23210, 7738],
   ]);
-  expect(rows.find(({ app }) => app === "DbGate")?.performance).toBeCloseTo(
+  expect(speedScores(["TablePlus", "DbGate"], pair)[1]?.score).toBeCloseTo(
     97.3,
+    2,
+  );
+  expect(rows.find(({ app }) => app === "DbGate")?.performance).toBeCloseTo(
+    98.86,
     2,
   );
   expect(originalScores.performance).toBeCloseTo(70.75, 2);
@@ -2019,7 +2023,6 @@ it("keeps unlinked speed tests out of a speed column", () => {
     acrobat: ["ONLYOFFICE Document Editor"],
     onenote: ["AFFiNE"],
     typora: ["MarkText", "StackEdit", "Typora", "Zettlr"],
-    tableplus: ["DbGate"],
     amplitude: ["Umami"],
     lucidchart: ["Excalidraw", "Mermaid Live Editor", "drawDB"],
     omnigraffle: ["Graphviz Online"],
