@@ -58,12 +58,12 @@ export function localizedFeatureRows(
  * from `store-feature-row-registry.json`, leaving `grid` unchanged for `en-US`
  * or when any row lacks a valid translation.
  */
-export function localizeFeatureGrid(
+export function localizeFeatureGrid<Row extends FeatureGrid["rows"][number]>(
   locale: string,
   slug: string,
-  grid?: FeatureGrid,
+  grid: { apps: string[]; rows: Row[] } | undefined,
   { featureNames } = localizedFeatureRows(locale, slug, grid),
-): FeatureGrid | undefined {
+) {
   if (!grid || locale === "en-US") return grid;
   if (!featureNames) return grid;
   return {
