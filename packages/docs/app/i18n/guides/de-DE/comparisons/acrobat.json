@@ -669,8 +669,8 @@
       "t": "**Ja, wenn Sie Formulare ausfüllen, Notizen hinzufügen und Seiten neu anordnen.** In unserem Test war eine in Vorschau geschwärzte Zeile aus der gespeicherten Datei verschwunden.\n\nVorschau kann vorhandenen Text nicht ändern, keine zwei Versionen vergleichen und nicht nach Word exportieren. Als wir zwei PDFs zusammenführten, verlor das zweite seine Lesezeichen."
     },
     "cmp:acrobat:qa[4][2]": {
-      "h": "21a8defc59d6",
-      "t": "Was wir in Vorschau getestet haben"
+      "h": "bbc63900bc42",
+      "t": "Testergebnisse für Vorschau"
     },
     "cmp:acrobat:qa[5][0]": {
       "h": "ba466e6c0780",
@@ -681,8 +681,8 @@
       "t": "**Es deckt viel ab, ganz ohne Konto.** Wir haben Text geändert, ein Formular ausgefüllt, Dateien zusammengefügt und mit einem Zertifikat signiert.\n\nDas Speichern aus dem Seiteneditor entfernte in unserem Test alle Lesezeichen. Die separaten Werkzeuge zum Drehen und Entfernen von Seiten behielten sie. Für das Auslesen gescannter Seiten ist ein Konto nötig."
     },
     "cmp:acrobat:qa[5][2]": {
-      "h": "cefa81832f93",
-      "t": "Was wir in Stirling PDF getestet haben"
+      "h": "76cb15fc9383",
+      "t": "Testergebnisse für Stirling PDF"
     },
     "alt:acrobat:app:pdfcraft.rev.qa[0].sources[1]": {
       "h": "6da08c1399d6",
