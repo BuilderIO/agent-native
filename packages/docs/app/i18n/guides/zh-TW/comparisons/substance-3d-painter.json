@@ -413,8 +413,8 @@
       "t": "2026年12月27日，我們在一台配備 Apple M4 晶片、16 GB 記憶體、執行 macOS 26.6.2 的 Mac mini 上執行 Substance 3D Painter 12.2.1 和 TextureCraft 0.7.4 的 Mac App。我們製作了一個有三個紋理集的測試球體。低模有 12,288 個面，高模有 589,824 個面。工作是：用低模建立一個 4,096 像素的專案；以 4,096 像素、不做反鋸齒烘焙三個紋理集的法線、環境光遮蔽和曲率貼圖；匯出 18 個 4,096 像素、8 位元的 PNG 檔案。每項工作前都先結束並重新開啟 App。計時從啟動工作的那次操作開始，到畫面最後一次變化為止；匯出則到最後一個檔案寫完與 App 顯示完成兩者中較晚的時刻為止。兩款 App 輪流先開始，每項工作取中間時間。烘焙做了三輪。另外兩項工作做了五輪，因為 Painter 的時間差異超過 15%。每款 App 每項工作有 0.1 秒不扣分。"
     },
     "orig:substance-3d-painter:perf.limits": {
-      "h": "2536549418ac",
-      "t": "Painter 用處理器烘焙，因為它在這台 Mac 上不提供圖形晶片烘焙。TextureCraft 用圖形晶片烘焙。TextureCraft 的第一個專案花了約 3 秒，因為它要一次性準備圖形著色器。這裡的時間是之後專案的時間，我們沒有測量 Painter 的首次使用。TextureCraft 的 18 個檔案總大小多 26%，因為它也會填滿部分貼圖的空白區域。"
+      "h": "11dacb1b5d72",
+      "t": "Painter 用處理器烘焙，因為它在這台 Mac 上不提供圖形晶片烘焙。TextureCraft 用圖形晶片烘焙。TextureCraft 的第一個專案花了約 3 秒，因為它要一次性準備圖形著色器。這裡的時間是之後專案的時間，我們沒有測量 Painter 的首次使用。TextureCraft 的 18 個檔案總大小多 26%，因為它也會填滿部分貼圖的空白區域。ArmorPaint 和 Material Maker 在 Linux 上計時，Painter 和 TextureCraft 在 Mac 上計時。"
     },
     "orig:substance-3d-painter:perf.evidence": {
       "h": "807d499e54d6",
@@ -521,8 +521,8 @@
       "t": "**TextureCraft 建立專案和烘焙貼圖都比 Substance 3D Painter 快。** Painter 匯出紋理只用了大約一半的時間。"
     },
     "cmp:substance-3d-painter:trial.method": {
-      "h": "61c837e74be4",
-      "t": "2026年12月27日，我們在一台配備 Apple M4 晶片、16 GB 記憶體、執行 macOS 26.6.2 的 Mac mini 上執行 Substance 3D Painter 12.2.1 和 TextureCraft 0.7.4 的 Mac App。我們製作了一個有三個紋理集的測試球體。低模有 12,288 個面，高模有 589,824 個面。工作是：用低模建立一個 4,096 像素的專案；以 4,096 像素、不做反鋸齒烘焙三個紋理集的法線、環境光遮蔽和曲率貼圖；匯出 18 個 4,096 像素、8 位元的 PNG 檔案。每項工作前都先結束並重新開啟 App。計時從啟動工作的那次操作開始，到畫面最後一次變化為止；匯出則到最後一個檔案寫完與 App 顯示完成兩者中較晚的時刻為止。兩款 App 輪流先開始，每項工作取中間時間。烘焙做了三輪。另外兩項工作做了五輪，因為 Painter 的時間差異超過 15%。每款 App 每項工作有 0.1 秒不扣分。Painter 用處理器烘焙，因為它在這台 Mac 上不提供圖形晶片烘焙。TextureCraft 用圖形晶片烘焙。TextureCraft 的第一個專案花了約 3 秒，因為它要一次性準備圖形著色器。這裡的時間是之後專案的時間，我們沒有測量 Painter 的首次使用。TextureCraft 的 18 個檔案總大小多 26%，因為它也會填滿部分貼圖的空白區域。"
+      "h": "9305d5f3d94f",
+      "t": "2026年12月27日，我們在一台配備 Apple M4 晶片、16 GB 記憶體、執行 macOS 26.6.2 的 Mac mini 上執行 Substance 3D Painter 12.2.1 和 TextureCraft 0.7.4 的 Mac App。我們製作了一個有三個紋理集的測試球體。低模有 12,288 個面，高模有 589,824 個面。工作是：用低模建立一個 4,096 像素的專案；以 4,096 像素、不做反鋸齒烘焙三個紋理集的法線、環境光遮蔽和曲率貼圖；匯出 18 個 4,096 像素、8 位元的 PNG 檔案。每項工作前都先結束並重新開啟 App。計時從啟動工作的那次操作開始，到畫面最後一次變化為止；匯出則到最後一個檔案寫完與 App 顯示完成兩者中較晚的時刻為止。兩款 App 輪流先開始，每項工作取中間時間。烘焙做了三輪。另外兩項工作做了五輪，因為 Painter 的時間差異超過 15%。每款 App 每項工作有 0.1 秒不扣分。Painter 用處理器烘焙，因為它在這台 Mac 上不提供圖形晶片烘焙。TextureCraft 用圖形晶片烘焙。TextureCraft 的第一個專案花了約 3 秒，因為它要一次性準備圖形著色器。這裡的時間是之後專案的時間，我們沒有測量 Painter 的首次使用。TextureCraft 的 18 個檔案總大小多 26%，因為它也會填滿部分貼圖的空白區域。ArmorPaint 和 Material Maker 在 Linux 上計時，Painter 和 TextureCraft 在 Mac 上計時。"
     },
     "cmp:substance-3d-painter:qa[0][0]": {
       "h": "638ce21fabf7",
