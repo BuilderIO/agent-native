@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { defineAction } from "../../action.js";
+import { defineAction, fail } from "../../action.js";
 import { requireOrgMember } from "../actions.js";
 import {
   getAppPermissionOverrides,
@@ -15,7 +15,12 @@ export default defineAction({
   run: async ({ appId }, ctx) => {
     const caller = await requireOrgMember(ctx);
     const descriptor = getRegisteredAppRoles(appId);
-    if (!descriptor) throw new Error(`No app roles registered for ${appId}.`);
+    if (!descriptor) {
+      fail(`No app roles registered for ${appId}.`, {
+        statusCode: 404,
+        errorCode: "not_found",
+      });
+    }
     const overrides = await getAppPermissionOverrides(appId, caller.orgId);
     return {
       appId,
