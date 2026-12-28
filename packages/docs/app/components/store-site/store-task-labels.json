@@ -275,7 +275,10 @@
     "Zoom out to all 300,000 objects": "صغّر لعرض جميع الكائنات البالغ عددها 300,000",
     "Show a 22 MB file in the terminal": "عرض ملف حجمه 22 MB في الطرفية",
     "Reopen the app": "إعادة فتح التطبيق",
-    "Clone a 21,501-file project": "استنساخ مشروع من 21,501 ملف"
+    "Clone a 21,501-file project": "استنساخ مشروع من 21,501 ملف",
+    "Make four new images": "أنشئ أربع صور جديدة",
+    "Change part of an image": "غيّر جزءًا من صورة",
+    "Make subtle variations": "أنشئ تنويعات طفيفة"
   },
   "de-DE": {
     "Add 400 small files in 20 folders": "400 kleine Dateien in 20 Ordnern hinzufügen",
@@ -553,7 +556,10 @@
     "Zoom out to all 300,000 objects": "Zoome heraus, um alle 300,000 Objekte zu sehen",
     "Show a 22 MB file in the terminal": "Eine 22-MB-Datei im Terminal anzeigen",
     "Reopen the app": "Die App neu öffnen",
-    "Clone a 21,501-file project": "Ein Projekt mit 21.501 Dateien klonen"
+    "Clone a 21,501-file project": "Ein Projekt mit 21.501 Dateien klonen",
+    "Make four new images": "Vier neue Bilder erzeugen",
+    "Change part of an image": "Einen Teil eines Bildes ändern",
+    "Make subtle variations": "Leichte Variationen erzeugen"
   },
   "es-ES": {
     "Add 400 small files in 20 folders": "Añadir 400 archivos pequeños en 20 carpetas",
@@ -831,7 +837,10 @@
     "Zoom out to all 300,000 objects": "Aléjate con zoom para ver los 300,000 objetos",
     "Show a 22 MB file in the terminal": "Mostrar un archivo de 22 MB en el terminal",
     "Reopen the app": "Reabrir la app",
-    "Clone a 21,501-file project": "Clonar un proyecto de 21.501 archivos"
+    "Clone a 21,501-file project": "Clonar un proyecto de 21.501 archivos",
+    "Make four new images": "Crear cuatro imágenes nuevas",
+    "Change part of an image": "Cambiar una parte de una imagen",
+    "Make subtle variations": "Crear variaciones sutiles"
   },
   "fr-FR": {
     "Add 400 small files in 20 folders": "Ajouter 400 petits fichiers dans 20 dossiers",
@@ -1109,7 +1118,10 @@
     "Zoom out to all 300,000 objects": "Dézoomer pour voir les 300,000 objets",
     "Show a 22 MB file in the terminal": "Afficher un fichier de 22 MB dans le terminal",
     "Reopen the app": "Rouvrir l’application",
-    "Clone a 21,501-file project": "Cloner un projet de 21 501 fichiers"
+    "Clone a 21,501-file project": "Cloner un projet de 21 501 fichiers",
+    "Make four new images": "Créer quatre nouvelles images",
+    "Change part of an image": "Modifier une partie d’une image",
+    "Make subtle variations": "Créer des variations subtiles"
   },
   "hi-IN": {
     "Add 400 small files in 20 folders": "20 फ़ोल्डरों में 400 छोटी फ़ाइलें जोड़ें",
@@ -1387,7 +1399,10 @@
     "Zoom out to all 300,000 objects": "सभी 300,000 ऑब्जेक्ट दिखाने के लिए ज़ूम आउट करें",
     "Show a 22 MB file in the terminal": "टर्मिनल में 22 MB की फ़ाइल दिखाएँ",
     "Reopen the app": "ऐप दोबारा खोलें",
-    "Clone a 21,501-file project": "21,501 फ़ाइलों वाला प्रोजेक्ट क्लोन करें"
+    "Clone a 21,501-file project": "21,501 फ़ाइलों वाला प्रोजेक्ट क्लोन करें",
+    "Make four new images": "चार नई तस्वीरें बनाएँ",
+    "Change part of an image": "तस्वीर का एक हिस्सा बदलें",
+    "Make subtle variations": "हल्के वेरिएशन बनाएँ"
   },
   "ja-JP": {
     "Add 400 small files in 20 folders": "20個のフォルダに小さなファイルを400個追加する",
@@ -1665,7 +1680,10 @@
     "Zoom out to all 300,000 objects": "300,000オブジェクトすべてが見えるまでズームアウトする",
     "Show a 22 MB file in the terminal": "22 MBのファイルをターミナルに表示",
     "Reopen the app": "アプリを再起動",
-    "Clone a 21,501-file project": "21,501ファイルのプロジェクトをクローン"
+    "Clone a 21,501-file project": "21,501ファイルのプロジェクトをクローン",
+    "Make four new images": "新しい画像を4枚作成",
+    "Change part of an image": "画像の一部を変更",
+    "Make subtle variations": "わずかに違うバリエーションを作成"
   },
   "ko-KR": {
     "Add 400 small files in 20 folders": "폴더 20개에 작은 파일 400개 추가",
@@ -1943,7 +1961,10 @@
     "Zoom out to all 300,000 objects": "객체 300,000개 전체가 보이도록 축소하기",
     "Show a 22 MB file in the terminal": "터미널에 22 MB 파일 표시",
     "Reopen the app": "앱 다시 열기",
-    "Clone a 21,501-file project": "파일 21,501개 프로젝트 복제"
+    "Clone a 21,501-file project": "파일 21,501개 프로젝트 복제",
+    "Make four new images": "새 그림 네 장 만들기",
+    "Change part of an image": "그림의 일부 바꾸기",
+    "Make subtle variations": "미세한 변형 만들기"
   },
   "pt-BR": {
     "Add 400 small files in 20 folders": "Adicionar 400 arquivos pequenos em 20 pastas",
@@ -2221,7 +2242,10 @@
     "Zoom out to all 300,000 objects": "Afaste para ver todos os 300,000 objetos",
     "Show a 22 MB file in the terminal": "Mostrar um arquivo de 22 MB no terminal",
     "Reopen the app": "Reabrir o app",
-    "Clone a 21,501-file project": "Clonar um projeto de 21.501 arquivos"
+    "Clone a 21,501-file project": "Clonar um projeto de 21.501 arquivos",
+    "Make four new images": "Criar quatro imagens novas",
+    "Change part of an image": "Alterar parte de uma imagem",
+    "Make subtle variations": "Criar variações sutis"
   },
   "zh-CN": {
     "Add 400 small files in 20 folders": "添加 400 个小文件到 20 个文件夹中",
@@ -2499,7 +2523,10 @@
     "Zoom out to all 300,000 objects": "缩小视图以查看全部 300,000 个对象",
     "Show a 22 MB file in the terminal": "在终端中显示 22 MB 文件",
     "Reopen the app": "重新打开应用",
-    "Clone a 21,501-file project": "克隆含 21,501 个文件的项目"
+    "Clone a 21,501-file project": "克隆含 21,501 个文件的项目",
+    "Make four new images": "生成四张新图片",
+    "Change part of an image": "修改图片的一部分",
+    "Make subtle variations": "生成细微变体"
   },
   "zh-TW": {
     "Add 400 small files in 20 folders": "在 20 個資料夾中新增 400 個小檔案",
@@ -2777,6 +2804,9 @@
     "Zoom out to all 300,000 objects": "縮小到顯示全部 300,000 個物件",
     "Show a 22 MB file in the terminal": "在終端機顯示 22 MB 檔案",
     "Reopen the app": "重新開啟應用程式",
-    "Clone a 21,501-file project": "複製含 21,501 個檔案的專案"
+    "Clone a 21,501-file project": "複製含 21,501 個檔案的專案",
+    "Make four new images": "產生四張新圖片",
+    "Change part of an image": "修改圖片的一部分",
+    "Make subtle variations": "產生細微變化"
   }
 }

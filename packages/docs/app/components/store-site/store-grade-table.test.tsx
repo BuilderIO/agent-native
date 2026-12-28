@@ -1865,11 +1865,7 @@ it.each([
 );
 
 it.each([
-  [
-    "midjourney",
-    // oracle-change: The shorter note gives the same reason, and only the local apps have a speed grade.
-    "Midjourney runs on its own servers, so only the local apps are graded.",
-  ],
+  // oracle-change: Midjourney was timed against ComfyUI, so it has a speed grade now.
   [
     "solidworks",
     "SOLIDWORKS only runs on Windows, so we can’t time it on the same Mac as FreeCAD and SolidCraft.",
@@ -2012,6 +2008,9 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     // oracle-change: Conductor and T3 Code have their own test, and Emdash keeps the one with T3 Code.
     conductor:
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. T3 Code appears in both tests; its grade comes from the one with Conductor.",
+    // oracle-change: Midjourney and ComfyUI have their own test, and InvokeAI keeps the one with ComfyUI.
+    midjourney:
+      "Speed grades here come from two separate tests, so they can’t all be compared with each other. ComfyUI appears in both tests; its grade comes from the one with Midjourney.",
     dropbox:
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. Nextcloud was tested on Linux, Syncthing, Dropbox and Google Drive on a Mac. Syncthing ran in both, and its grade comes from the Mac.",
 
