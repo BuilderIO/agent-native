@@ -61,8 +61,8 @@
       "t": "**Confira quantas colunas há antes de editar uma tabela.** Editar uma célula e salvar apagou o texto de uma linha com mais células do que cabeçalhos, enquanto editar o parágrafo abaixo preservou o texto extra."
     },
     "alt:typora:orig.rev.bad[3]": {
-      "h": "efed97a30528",
-      "t": "**Você pode precisar executar Substituir tudo duas vezes.** O Typora encontrou 5,149 correspondências, mas deixou 118 inalteradas até a segunda passagem. O Zettlr mudou todas de uma vez."
+      "h": "28caa2ccf310",
+      "t": "**Substituir tudo para no meio em um arquivo muito grande.** Em um arquivo com 5.881 correspondências, o Typora alterou 5.001 e deixou 880, três vezes seguidas, e uma segunda tentativa não mudou nada. O Zettlr e o StackEdit alteraram todas as 5.881 de uma vez."
     },
     "alt:typora:orig.rev.q[0].text": {
       "h": "b601af63e4af",

@@ -137,8 +137,8 @@
       "t": "Mac के लिए LightCraft 0.23.0 में हमारी Canon RAW फ़ोटो खुल गईं। हमने Lightroom 10.1 और Mac के लिए LightCraft 0.23.0 में फ़ोटो की तुलना की और आसमान को गहरा किया। हमने दोनों ऐप्स में ग्रेडिएंट अलग-अलग रखा, इसलिए तस्वीरों में थोड़ा अलग हिस्सा शामिल है। हमने Lightroom और Mac के लिए LightCraft 0.22.0 में रेटिंग और फ़्लैग जाँचे। हमने LightCraft के वेब संस्करण में Sky और Subject आज़माए। वहाँ हमने झील वाली फ़ोटो में आसमान पर ग्रेडिएंट बनाया और Exposure को +2.34 पर रखा। उत्तरी रोशनी की JPEG फ़ोटो में Noise Reduction को 58 पर रखा।"
     },
     "rev:lightcraft:method[4][0]": {
-      "h": "5c54986fb86f",
-      "t": "स्टार रेटिंग जाँचने के लिए, हमने Mac के लिए LightCraft 0.22.0 से Metadata को All पर रखकर JPEG एक्सपोर्ट किया। उसमें पाँच सितारे EXIF और XMP में थे। हमें Pick फ़्लैग इनमें से किसी में नहीं मिला, और हमने उस JPEG को Lightroom में नहीं खोला। "
+      "h": "9e162408dece",
+      "t": "Mac पर, हमने Agent-Native Desktop 0.2.2508 में Get के ज़रिए LightCraft 0.23.0 इंस्टॉल किया। हमने GPX फ़ाइल से स्थान जोड़ने के बाद संदेश की जाँच की, लेकिन निर्यात की गई तस्वीर में निर्देशांक नहीं जाँचे।\n\nस्टार रेटिंग जाँचने के लिए, हमने Mac के लिए LightCraft 0.22.0 से Metadata को All पर रखकर JPEG एक्सपोर्ट किया। उसमें पाँच सितारे EXIF और XMP में थे। हमें Pick फ़्लैग इनमें से किसी में नहीं मिला, और हमने उस JPEG को Lightroom में नहीं खोला। "
     },
     "rev:lightcraft:method[4][1]": {
       "h": "6a91b2367555",
@@ -867,6 +867,18 @@
     "rev:lightcraft:story:develop-and-export.b[8].img[0].detail": {
       "h": "4ce2a4a515e5",
       "t": "Library backup"
+    },
+    "rev:lightcraft:qa[6][0]": {
+      "h": "0ad919d40b0a",
+      "t": "क्या LightCraft किसी GPS ट्रैक से स्थान जोड़ सकता है?"
+    },
+    "rev:lightcraft:qa[6][1]": {
+      "h": "211fd3b82c06",
+      "t": "LightCraft में, Photo → Metadata → Auto-Tag from Tracklog चुनें और एक GPX फ़ाइल खोलें। अपने कैमरे से मेल खाने के लिए समय क्षेत्र सेट करें और Add Locations चुनें। UTC चुने होने पर, LightCraft ने रिपोर्ट किया कि उसने एक ट्रैक से हमारी एक तस्वीर को टैग कर दिया।"
+    },
+    "rev:lightcraft:qa[6][2]": {
+      "h": "9cd6db540c83",
+      "t": "हमने लोकेशन टैगिंग कैसे जाँची"
     }
   }
 }

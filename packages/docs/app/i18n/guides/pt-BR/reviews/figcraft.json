@@ -177,8 +177,8 @@
       "t": "visualizado no Figma"
     },
     "rev:figcraft:story:back-in-figma.b[2].t[0]": {
-      "h": "5846901dce6d",
-      "t": "Se você já fez o trabalho no FigCraft, envie uma imagem da tela original junto com o arquivo editável para que a pessoa que receber possa ver o que mudou."
+      "h": "5c4db8651750",
+      "t": "O Figma abriu um arquivo .fig criado a partir do próprio exemplo de app de trilhas do FigCraft. Sua página, três telas, fotos, componentes vinculados, auto layout, variáveis de cor e texto selecionável vieram corretamente. Uma anotação de desenvolvedor estava faltando. O FigCraft avisou que havia deixado algo de fora sem dizer o quê. Quando o FigCraft reabriu sua própria exportação, mostrou 205 camadas e manteve todos os 14 vínculos de componentes. Não verificamos fontes nem contamos camadas no Figma. Este teste não cobriu a importação de um original do Figma.\n\nSe você já fez o trabalho no FigCraft, envie uma imagem da tela original junto com o arquivo editável para que a pessoa que receber possa ver o que mudou."
     },
     "rev:figcraft:story:trip-card-layout.heading": {
       "h": "fcbc9fa2770c",

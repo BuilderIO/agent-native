@@ -137,8 +137,8 @@
       "t": "Mac版LightCraft 0.23.0で、CanonのRAW写真を開けました。Lightroom 10.1とMac版LightCraft 0.23.0で写真を比べ、空を暗くしました。グラデーションは各アプリで別々に配置したため、2枚の写真では対象範囲が少し異なります。LightroomとMac版LightCraft 0.22.0で、評価とフラグを確認しました。LightCraftのウェブ版では「Sky」と「Subject」を試しました。湖の写真の空にグラデーションを描き、「Exposure」を+2.34に設定しました。オーロラのJPEGでは、「Noise Reduction」を58に設定しました。"
     },
     "rev:lightcraft:method[4][0]": {
-      "h": "5c54986fb86f",
-      "t": "星評価については、Mac版LightCraft 0.22.0から「Metadata」を「All」にしてJPEGを書き出しました。5つ星はEXIFとXMPに記録されていました。Pickフラグはどちらにも見つからず、そのJPEGをLightroomで開いてもいません。"
+      "h": "9e162408dece",
+      "t": "Mac で、Agent-Native Desktop 0.2.2508 の Get 経由で LightCraft 0.23.0 をインストールしました。GPX ファイルから位置情報を追加した後のメッセージを確認しましたが、書き出した写真内の座標までは確認していません。\n\n星評価については、Mac版LightCraft 0.22.0から「Metadata」を「All」にしてJPEGを書き出しました。5つ星はEXIFとXMPに記録されていました。Pickフラグはどちらにも見つからず、そのJPEGをLightroomで開いてもいません。"
     },
     "rev:lightcraft:method[4][1]": {
       "h": "6a91b2367555",
@@ -867,6 +867,18 @@
     "rev:lightcraft:story:develop-and-export.b[8].img[0].detail": {
       "h": "4ce2a4a515e5",
       "t": "ライブラリのバックアップ"
+    },
+    "rev:lightcraft:qa[6][0]": {
+      "h": "0ad919d40b0a",
+      "t": "LightCraft で GPS トラックから位置情報を追加できますか？"
+    },
+    "rev:lightcraft:qa[6][1]": {
+      "h": "211fd3b82c06",
+      "t": "LightCraft で Photo → Metadata → Auto-Tag from Tracklog を選び、GPX ファイルを開きます。カメラに合わせてタイムゾーンを設定し、Add Locations を選択します。UTC を選択したところ、LightCraft は 1 つのトラックから 1 枚の写真にタグ付けしたと報告しました。"
+    },
+    "rev:lightcraft:qa[6][2]": {
+      "h": "9cd6db540c83",
+      "t": "位置情報タグ付けの確認方法"
     }
   }
 }

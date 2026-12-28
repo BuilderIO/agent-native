@@ -113,8 +113,8 @@
       "t": "그 밖의 기능은 CADCraft의 문서와 공개 코드를 참고했어요. DWG, 해치, 플롯 스타일, 3D 모델링, 시트 레이아웃, DXF는 Agent-Native 버전 0.21.0의 소스 코드를 확인했어요."
     },
     "rev:cadcraft:method[2][0]": {
-      "h": "c9a3cf964cd7",
-      "t": "DWG, CSV 링크, 연결된 도면을 지원하는 데스크톱 앱을 포함해 0.22.1 버전의 문서와 코드도 확인했어요. AutoCAD는 Autodesk 문서를 참고했어요."
+      "h": "31afd1f2e33e",
+      "t": "Agent-Native Desktop 0.2.2508이 설치된 Mac에서는 Get을 통해 CADCraft를 설치하고, 2열 표를 만든 뒤 Mac 파일 선택기에서 CSV를 선택했어요. DWG, CSV 링크, 연결된 도면을 지원하는 데스크톱 앱을 포함해 0.22.1 버전의 문서와 코드도 확인했어요. AutoCAD는 Autodesk 문서를 참고했어요."
     },
     "rev:cadcraft:method[3][0]": {
       "h": "16dda4ea5753",
@@ -393,8 +393,8 @@
       "t": "입력하는 동안 최종 탭, 들여쓰기 또는 열 위치를 미리 볼 수 없습니다."
     },
     "rev:cadcraft:note:linked-tables": {
-      "h": "905298aeb971",
-      "t": "여기서 설치하는 버전에서는 표를 만들 수 있었지만 Data Link에서 CSV 파일을 선택할 수 없었습니다. 별도의 데스크톱 앱에서는 CSV 파일에만 연결할 수 있습니다. Excel 셀 범위에 연결하거나 변경 내용을 다시 쓸 수 없습니다."
+      "h": "2fc91d6b4f6e",
+      "t": "CADCraft에서는 표 테두리를 선택하고 Insert → Data Link를 선택합니다. CSV를 고르자 표에 이름과 도시가 채워졌습니다. 이후 파일의 변경 내용이 반영되는지는 확인하지 않았습니다. Excel 셀 범위에 연결하거나 변경 내용을 다시 쓸 수 없습니다."
     },
     "rev:cadcraft:note:plot-styles": {
       "h": "df859cc949b7",

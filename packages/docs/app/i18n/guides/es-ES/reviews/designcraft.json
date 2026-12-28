@@ -105,8 +105,8 @@
       "t": "**DesignCraft ahorra más tiempo cuando envías pruebas de imprenta**, con una exportación a PDF de libro completo mucho más rápida que InDesign.\n\nDesignCraft también abrió un libro largo notablemente más rápido, mientras que una búsqueda y reemplazo en todo el libro se sintió rápida en ambos."
     },
     "rev:designcraft:method[0][0]": {
-      "h": "0f6d23ddbeaf",
-      "t": "En un Mac, abrimos el archivo proof.indd de Kenneth Ormandy en la edición web de DesignCraft 0.22.0 instalada a través de Get. El archivo tenía una página de texto y ninguna imagen. DesignCraft mantuvo el tamaño de página y el texto, y señaló dos fuentes ausentes que sustituyó. Editamos el texto, guardamos una copia .designcraft y la volvimos a abrir en DesignCraft. La edición seguía ahí. Un folleto de ocho páginas se abrió con las ocho páginas y sus imágenes. La primera página coincidía con el PDF de referencia. DesignCraft sustituyó seis fuentes y mantuvo nuestra edición después de guardar y volver a abrir su propio archivo. Nuestra sesión automatizada no produjo ningún archivo PDF ni IDML. No hemos comprobado esas exportaciones a mano. Comprobamos la importación de .indd y PDF/X con la herramienta de línea de comandos separada 0.23.0. Los cuatro archivos .indd se abrieron allí, pero cada uno perdió texto: sin las fuentes originales, el texto ya no cabía en 24 lugares en un folleto, y ni siquiera con las fuentes e imágenes originales, tres marcos cortaban el texto en un folleto de 28 páginas. En una prueba aparte, abrimos el folleto Neddy de OpenPreserve en DesignCraft 0.23.0 para Linux. Faltaban cuatro fuentes. Usamos los controles de la aplicación para sustituir “Neddy” por “Proof” en un titular, guardamos una copia .designcraft y la volvimos a abrir. La edición seguía ahí. Con fuentes sustitutas, la aplicación señaló desbordamiento en los 28 bloques de texto."
+      "h": "188ee0560d84",
+      "t": "En un Mac, abrimos el archivo proof.indd de Kenneth Ormandy en la edición web de DesignCraft 0.22.0 instalada a través de Get. El archivo tenía una página de texto y ninguna imagen. DesignCraft mantuvo el tamaño de página y el texto, y señaló dos fuentes ausentes que sustituyó. Editamos el texto, guardamos una copia .designcraft y la volvimos a abrir en DesignCraft. La edición seguía ahí. Un folleto de ocho páginas se abrió con las ocho páginas y sus imágenes. La primera página coincidía con el PDF de referencia. DesignCraft sustituyó seis fuentes y mantuvo nuestra edición después de guardar y volver a abrir su propio archivo. Nuestra sesión automatizada no produjo ningún archivo PDF ni IDML. No hemos comprobado esas exportaciones a mano. En un Mac con Agent-Native Desktop 0.2.2508, instalamos DesignCraft a través de Get, añadimos dos capítulos desde el selector de archivos y volvimos a abrir el PDF del libro exportado con las ocho páginas. La imagen de portada dentro del EPUB exportado coincidía byte por byte con el archivo que elegimos. Comprobamos la importación de .indd y PDF/X con la herramienta de línea de comandos separada 0.23.0. Los cuatro archivos .indd se abrieron allí, pero cada uno perdió texto: sin las fuentes originales, el texto ya no cabía en 24 lugares en un folleto, y ni siquiera con las fuentes e imágenes originales, tres marcos cortaban el texto en un folleto de 28 páginas. En una prueba aparte, abrimos el folleto Neddy de OpenPreserve en DesignCraft 0.23.0 para Linux. Faltaban cuatro fuentes. Usamos los controles de la aplicación para sustituir “Neddy” por “Proof” en un titular, guardamos una copia .designcraft y la volvimos a abrir. La edición seguía ahí. Con fuentes sustitutas, la aplicación señaló desbordamiento en los 28 bloques de texto."
     },
     "rev:designcraft:method[1][0]": {
       "h": "efc4a616a151",
@@ -469,12 +469,12 @@
       "t": "En ambas apps puedes previsualizar una tinta cada vez, incluidos los colores directos."
     },
     "rev:designcraft:note:epub-books": {
-      "h": "71465deef666",
-      "t": "Ambas apps exportan EPUB. En DesignCraft, ambos capítulos aparecieron en el índice cuando marcamos los encabezados como h1, activamos Split Document y dividimos por etiquetas de exportación. En DesignCraft, las páginas fijas se exportan como imágenes en lugar de texto vivo."
+      "h": "72d152ae2519",
+      "t": "En DesignCraft, usa File → Export EPUB → Choose para elegir una portada. Nuestro libro electrónico conservó la imagen original. En DesignCraft, ambos capítulos aparecieron en el índice cuando marcamos los encabezados como h1, activamos Split Document y dividimos por etiquetas de exportación. En DesignCraft, las páginas fijas se exportan como imágenes en lugar de texto vivo."
     },
     "rev:designcraft:note:contents-indexes-and-multi-file-books": {
-      "h": "7d9b27fa8770",
-      "t": "En DesignCraft 0.22.0 en Agent-Native, no pudimos combinar documentos en un libro. New Book indicó que necesitaba un sistema de archivos y Open no mostró ningún selector de archivos."
+      "h": "6b2e04ea96a2",
+      "t": "En DesignCraft, elige New Book, añade cada capítulo y usa Update Numbering. Nuestros dos capítulos ocuparon las páginas 1–4 y 5–8 de un mismo PDF. No probamos un índice compartido."
     },
     "rev:designcraft:note:personalized-copies-from-a-spreadsheet": {
       "h": "45e21744db44",

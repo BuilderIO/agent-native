@@ -113,8 +113,8 @@
       "t": "Os outros recursos vêm da documentação e do código público do CADCraft. Para DWG, hachuras, estilos de plotagem, modelagem 3D, layouts de folhas e DXF, consultamos o código-fonte da versão para Agent-Native, 0.21.0."
     },
     "rev:cadcraft:method[2][0]": {
-      "h": "c9a3cf964cd7",
-      "t": "Também usamos a documentação e o código da versão 0.22.1, incluindo o app para desktop para DWG, vínculos com CSV e desenhos vinculados. Para o AutoCAD, usamos a documentação da Autodesk."
+      "h": "31afd1f2e33e",
+      "t": "Em um Mac com Agent-Native Desktop 0.2.2508, instalamos o CADCraft pelo Get, criamos uma tabela de duas colunas e escolhemos um CSV no seletor de arquivos do Mac. Também usamos a documentação e o código da versão 0.22.1, incluindo o app para desktop para DWG, vínculos com CSV e desenhos vinculados. Para o AutoCAD, usamos a documentação da Autodesk."
     },
     "rev:cadcraft:method[3][0]": {
       "h": "16dda4ea5753",
@@ -393,8 +393,8 @@
       "t": "Não é possível ver uma prévia da posição final de tabulações, recuos ou colunas enquanto você digita."
     },
     "rev:cadcraft:note:linked-tables": {
-      "h": "905298aeb971",
-      "t": "Conseguimos criar uma tabela na versão que você instala aqui, mas o Data Link não permitiu escolher um arquivo CSV. O aplicativo separado para desktop só vincula arquivos CSV. Não é possível vincular um intervalo de células do Excel nem gravar as alterações de volta no arquivo."
+      "h": "2fc91d6b4f6e",
+      "t": "No CADCraft, selecione a borda da tabela e escolha Insert → Data Link. Escolher um CSV preencheu nossa tabela com nomes e cidades. Não verificamos se alterações posteriores no arquivo foram refletidas. Não é possível vincular um intervalo de células do Excel nem gravar as alterações de volta."
     },
     "rev:cadcraft:note:plot-styles": {
       "h": "df859cc949b7",

@@ -61,8 +61,8 @@
       "t": "**Cuente las columnas antes de editar una tabla.** Al editar una celda y guardar, se borró texto de una fila con más celdas que encabezados. En cambio, al editar el párrafo de abajo, el texto sobrante se conservó."
     },
     "alt:typora:orig.rev.bad[3]": {
-      "h": "efed97a30528",
-      "t": "**Puede que necesites ejecutar Reemplazar todo dos veces.** Typora encontró 5.149 coincidencias pero dejó 118 sin cambiar hasta la segunda pasada. Zettlr las cambió todas de una sola vez."
+      "h": "28caa2ccf310",
+      "t": "**Reemplazar todo se detiene a mitad de camino en un archivo muy grande.** En un archivo con 5.881 coincidencias, Typora cambió 5.001 y dejó 880, tres veces seguidas, y un segundo intento no cambió nada. Zettlr y StackEdit cambiaron las 5.881 de una sola vez."
     },
     "alt:typora:orig.rev.q[0].text": {
       "h": "b601af63e4af",
