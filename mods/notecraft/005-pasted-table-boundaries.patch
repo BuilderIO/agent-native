@@ -1,0 +1,120 @@
+diff --git a/crates/ui-egui/src/pageedit.rs b/crates/ui-egui/src/pageedit.rs
+index efd20cf..d7fc6d4 100644
+--- a/crates/ui-egui/src/pageedit.rs
++++ b/crates/ui-egui/src/pageedit.rs
+@@ -4579,6 +4579,8 @@ pub enum Pasted {
+     Inline,
+     /// Rows of cells, the first row being the heading.
+     Table(Vec<Vec<String>>),
++    /// Paragraphs and tab-separated tables copied together.
++    Mixed(Vec<Pasted>),
+     /// One paragraph per line.
+     Paragraphs(Vec<String>),
+     /// Markup: the richest flavour, with the table structure and the marks inside the cells.
+@@ -4667,28 +4669,53 @@ pub fn pasted(text: &str) -> Pasted {
+     if let Some(markdown) = notecraft_formats::pasted_text::markdown(&text) {
+         return Pasted::Markdown(markdown);
+     }
++    // A word processor puts its paragraphs and tab-separated rows in the same
++    // plain-text flavor. Keep the paragraphs outside the table, including blanks.
+     if lines.iter().any(|l| l.contains('\t')) {
+-        let rows: Vec<Vec<String>> = lines.iter().map(|l| l.split('\t').map(|c| c.trim().to_string()).collect()).collect();
+-        let width = rows.iter().map(Vec::len).max().unwrap_or(0);
+-        // A table of one column is a list of lines, not a table. That counts the columns words are
+-        // in, not the tabs: plain text from OneNote can end every line in a tab (#846), and lines
+-        // indented alike start with one, and neither makes a second column.
+-        let filled = (0..width).filter(|&c| rows.iter().any(|r| r.get(c).is_some_and(|cell| !cell.is_empty()))).count();
+-        if filled > 1 {
+-            let rows: Vec<Vec<String>> = rows
+-                .into_iter()
+-                .map(|mut r| {
+-                    r.resize(width, String::new());
+-                    r
+-                })
+-                .collect();
+-            return Pasted::Table(rows);
++        if lines.iter().all(|l| l.contains('\t')) {
++            return tabbed_lines(&lines);
++        }
++        // A single label between rows of the same width belongs to the first
++        // column. A blank line or a change of width separates the tables.
++        let tabs: Vec<_> = lines.iter().map(|line| line.matches('\t').count()).collect();
++        let is_row = |i: usize| {
++            tabs[i] > 0 || (i > 0 && i + 1 < lines.len() && !lines[i].trim().is_empty()
++                && tabs[i - 1] > 0 && tabs[i - 1] == tabs[i + 1])
++        };
++        let mut groups = Vec::new();
++        let mut start = 0;
++        while start < lines.len() {
++            let table = is_row(start);
++            let end = (start + 1..lines.len()).find(|&i| is_row(i) != table).unwrap_or(lines.len());
++            let group = &lines[start..end];
++            groups.push(if table { tabbed_lines(group) } else { Pasted::Paragraphs(group.to_vec()) });
++            start = end;
+         }
+-        return Pasted::Paragraphs(lines.iter().map(|l| l.trim_matches('\t').to_string()).collect());
++        return Pasted::Mixed(groups);
+     }
+     Pasted::Paragraphs(lines)
+ }
+ 
++fn tabbed_lines(lines: &[String]) -> Pasted {
++    let rows: Vec<Vec<String>> = lines.iter().map(|l| l.split('\t').map(|c| c.trim().to_string()).collect()).collect();
++    let width = rows.iter().map(Vec::len).max().unwrap_or(0);
++    // A table of one column is a list of lines, not a table. That counts the columns words are
++    // in, not the tabs: plain text from OneNote can end every line in a tab (#846), and lines
++    // indented alike start with one, and neither makes a second column.
++    let filled = (0..width).filter(|&c| rows.iter().any(|r| r.get(c).is_some_and(|cell| !cell.is_empty()))).count();
++    if filled > 1 {
++        let rows: Vec<Vec<String>> = rows
++            .into_iter()
++            .map(|mut r| {
++                r.resize(width, String::new());
++                r
++            })
++            .collect();
++        return Pasted::Table(rows);
++    }
++    Pasted::Paragraphs(lines.iter().map(|l| l.trim_matches('\t').to_string()).collect())
++}
++
+ thread_local! {
+     /// The blocks last copied from a box in this window, with the Markdown that went on the clipboard
+     /// for them. The clipboard holds only text, so a heading, a link and a diagram copied as Markdown
+@@ -4751,6 +4778,7 @@ pub fn merge_formatting(mut blocks: Vec<Block>) -> Vec<Block> {
+ pub fn pasted_blocks(p: Pasted) -> Vec<Block> {
+     match p {
+         Pasted::Inline => Vec::new(),
++        Pasted::Mixed(groups) => groups.into_iter().flat_map(pasted_blocks).collect(),
+         // The same path an HTML page takes when it is opened, so a pasted table keeps its
+         // cells and a pasted sentence keeps its bold and its links. Other programs' HTML is
+         // cleaned first: browsers, Word and OneNote write emphasis, sizes, colours and lists
+@@ -6919,6 +6947,28 @@ mod tests {
+         assert_eq!(over_marks(&plain, 5), 5);
+     }
+ 
++    #[test]
++    fn word_processor_paragraphs_stay_outside_pasted_tables() {
++        let text = "Harbor before\r\nKite\tRed\r\nSail\tBlue\r\n\r\nHarbor after";
++        let mut expected = pasted_blocks(pasted("Harbor before\nKite\tRed\nSail\tBlue\n\nHarbor after"));
++        let blocks = blocks_to_paste(text);
++        assert_eq!(blocks, expected);
++        assert!(matches!(&blocks[..], [Block::Paragraph(..), Block::Table { .. }, Block::Paragraph(..), Block::Paragraph(..)]));
++        assert_eq!(expected.remove(1), pasted_blocks(pasted("Kite\tRed\nSail\tBlue")).remove(0));
++        assert_eq!(expected, pasted_blocks(pasted("Harbor before\n\nHarbor after")));
++        let sparse = blocks_to_paste("a\t\n\tb\n\nc\td\ne\tf");
++        assert!(matches!(&sparse[..], [Block::Table { .. }, Block::Paragraph(..), Block::Table { .. }]));
++    }
++
++    #[test]
++    fn keep_a_single_label_within_matching_pasted_rows() {
++        let expected = blocks_to_paste("Item\tQty\nFruits\t\nApples\t5");
++        assert!(matches!(&expected[..], [Block::Table { .. }]));
++        assert_eq!(blocks_to_paste("Item\tQty\nFruits\nApples\t5"), expected);
++        let unequal = blocks_to_paste("Item\tQty\nFruits\nApples\t5\tRed");
++        assert!(matches!(&unequal[..], [Block::Table { .. }, Block::Paragraph(..), Block::Table { .. }]));
++    }
++
+     #[test]
+     fn a_table_copied_from_another_app_comes_back_as_a_table() {
+         // What OneNote puts on the clipboard: a tab between cells, a newline between rows.

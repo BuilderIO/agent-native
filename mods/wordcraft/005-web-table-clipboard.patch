@@ -1,5 +1,5 @@
 diff --git a/apps/wordcraft-web/src/web.rs b/apps/wordcraft-web/src/web.rs
-index fffd35d7..2681f750 100644
+index fffd35d7..fe282133 100644
 --- a/apps/wordcraft-web/src/web.rs
 +++ b/apps/wordcraft-web/src/web.rs
 @@ -9,7 +9,7 @@ use craft::automation::control::ControlChannel;
@@ -90,4 +90,23 @@ index fffd35d7..2681f750 100644
 +    ctx.copy_text(plain.into_owned());
      Ok(index)
  }
+ 
+@@ -242,6 +285,18 @@ impl eframe::App for WebShell {
+             });
+         }
+         embed::before_input(ctx, |out| self.app.frame_input(out));
++        // A repaint between keydown and the browser's Copy or Cut event could
++        // consume the selection before we can write HTML. Filter the duplicate
++        // chord only in this runner's focused canvas/text agent. Leave host keys,
++        // Customize Keyboard and the actual Copy and Cut events alone.
++        if raw.focused && self.app.dialog_host.is_empty() {
++            let mac = craft::ui::runtime::windows::os_of(ctx) == craft::host::target::Os::Mac;
++            raw.events.retain(|event| {
++                !matches!(event, egui::Event::Key { key: egui::Key::C | egui::Key::X, modifiers, pressed: true, .. }
++                    if !modifiers.alt && !modifiers.shift
++                        && modifiers.mac_cmd == mac && modifiers.ctrl != mac)
++            });
++        }
+         self.app.read_paste_event(ctx, &mut raw.events);
+     }
  
