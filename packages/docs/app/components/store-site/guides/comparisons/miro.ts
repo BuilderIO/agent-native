@@ -250,9 +250,10 @@ export const miro: GuideData = {
           href: "https://news.ycombinator.com/item?id=49644282",
         },
         {
-          text: "I can never find what others have drawn nearly as quickly as I can find test in a 1D document.",
-          source: "Hacker News, 2023",
-          href: "https://news.ycombinator.com/item?id=34761577",
+          emphasis: "buggier and less intuitive",
+          text: "I hate to say it, but after a long time away from #Miro using #Figjam I find Miro buggier and less intuitive",
+          source: "Mastodon, 2026-10-16",
+          href: "https://mastodon.social/@edeverett/117450725855461547",
         },
         {
           emphasis: "_awful_ on an unreliable internet connection",
