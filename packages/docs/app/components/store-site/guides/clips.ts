@@ -1533,6 +1533,15 @@ export const pdfcraftEditText: StudyClip = {
   alt: "PdfCraft web 0.23.2 on loopback with a synthetic one-line PDF reading The quick invented fox visits the harbor where double-clicking and dragging over invented and typing curious replaces the word in place, then one undo restores invented",
 };
 
+export const pdfcraftRedaction: StudyClip = {
+  src: "/store-preview/guides/pdfcraft-review/pdfcraft-redaction.mp4?v=d74ea7d5de",
+  poster:
+    "/store-preview/guides/pdfcraft-review/pdfcraft-redaction.webp?v=895bb69559",
+  width: 1280,
+  height: 800,
+  alt: "PdfCraft web 0.23.2 on loopback with a synthetic field report PDF where drawing a redaction mark over the fictional Account code PINE-4082 and applying redactions covers it with a solid black bar, then undoing twice removes the mark and restores the page",
+};
+
 export const wordcraftContract: StudyClip = {
   src: "/store-preview/guides/word/contract-wordcraft-clip.mp4?v=8eee400e4d",
   poster:

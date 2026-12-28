@@ -627,6 +627,10 @@
     "rev:pdfcraft:story:edit-text.clip.alt": {
       "h": "98a0d95a1cd5",
       "t": "PdfCraft على الويب 0.23.2 على loopback مع ملف PDF اصطناعي من سطر واحد يقرأ The quick invented fox visits the harbor حيث يؤدي النقر المزدوج والسحب فوق invented وكتابة curious إلى استبدال الكلمة في مكانها، ثم يعيد تراجع واحد invented"
+    },
+    "rev:pdfcraft:story:redaction.clip.alt": {
+      "h": "bdc1a389c1be",
+      "t": "PdfCraft على الويب 0.23.2 على loopback مع ملف PDF اصطناعي لتقرير ميداني حيث يؤدي رسم علامة تنقيح فوق رمز الحساب الخيالي PINE-4082 وتطبيق التنقيحات إلى تغطيته بشريط أسود مصمت، ثم يزيل التراجع مرتين العلامة ويعيد الصفحة"
     }
   }
 }
