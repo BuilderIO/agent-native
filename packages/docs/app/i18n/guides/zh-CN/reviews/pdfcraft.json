@@ -632,10 +632,6 @@
       "h": "d58d21589023",
       "t": "在 PdfCraft 中原地修改一个词。"
     },
-    "rev:pdfcraft:story:redaction.clip.alt": {
-      "h": "ca217881b548",
-      "t": "在 PdfCraft 中应用涂黑会用黑条覆盖账号代码。"
-    },
     "forms": {
       "h": "baf2be633c1c",
       "t": "PdfCraft web 0.23.2 的填写并签署中，在虚构的 WorkshopPermit.pdf 许可表单的四个表单字段中输入虚构的姓名、地址、日期和打字签名可填满空白表单，撤销则将每个字段清空"

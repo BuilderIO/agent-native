@@ -544,10 +544,6 @@
       "h": "d4b805380569",
       "t": "Le fil chronologique complet de Memos avec une barre latérale d’étiquettes où cliquer #garden filtre le fil jusqu’à la seule note de liste de contrôle Balcony garden, puis recliquer #garden restaure toutes les notes"
     },
-    "rev:memos:story:find-a-note.clip.alt": {
-      "h": "c9f13d5311af",
-      "t": "Le fil Memos affiche trois notes fictives où taper notebook dans la recherche filtre jusqu’aux deux notes correspondantes avec notebook surligné, puis retirer le filtre restaure les trois notes"
-    },
     "rev:memos:story:look-after-memos.clip.alt": {
       "h": "0148243b8619",
       "t": "Ouvrir une note dans Memos affiche des options pour modifier, commenter et partager."

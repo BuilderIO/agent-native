@@ -632,10 +632,6 @@
       "h": "d58d21589023",
       "t": "在 PdfCraft 中直接就地修改單字。"
     },
-    "rev:pdfcraft:story:redaction.clip.alt": {
-      "h": "ca217881b548",
-      "t": "在 PdfCraft 中套用遮蔽會以黑條覆蓋帳號代碼。"
-    },
     "forms": {
       "h": "baf2be633c1c",
       "t": "PdfCraft web 0.23.2 的填寫並簽署中，在虛構的 WorkshopPermit.pdf 許可表單的四個表單欄位中輸入虛構的姓名、地址、日期和打字簽名可填滿空白表單，復原則將每個欄位清空"

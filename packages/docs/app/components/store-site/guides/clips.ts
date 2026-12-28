@@ -426,14 +426,6 @@ export const memosOrganizeByTag: StudyClip = {
   alt: "Memos full timeline feed with a Tags sidebar where clicking #garden filters the feed to the single Balcony garden checklist note, then clicking #garden again restores all notes",
 };
 
-export const memosFindNote: StudyClip = {
-  src: "/store-preview/guides/memos/memos-find-a-note.mp4?v=b91fb23d7d",
-  poster: "/store-preview/guides/memos/memos-find-a-note.webp?v=bea27afb96",
-  width: 1280,
-  height: 800,
-  alt: "Memos feed showing three fictional notes where typing notebook in Search filters to the two matching notes with notebook highlighted, then removing the filter restores all three notes",
-};
-
 export const openpencilCard: StudyClip = {
   src: "/store-preview/apps/openpencil-clip.mp4?v=29d776d982",
   poster: "/store-preview/apps/openpencil-clip.webp?v=e4c50bba71",
@@ -1401,15 +1393,6 @@ export const pdfcraftForms: StudyClip = {
   alt: "PdfCraft web 0.23.2 Fill and Sign on a fictional WorkshopPermit.pdf permit form where typing a fictional name, address, date and typed signature into the four form fields fills the blank form, then undoing clears every field back to blank",
 };
 
-export const pdfcraftRedaction: StudyClip = {
-  src: "/store-preview/guides/pdfcraft-review/pdfcraft-redaction.mp4?v=d74ea7d5de",
-  poster:
-    "/store-preview/guides/pdfcraft-review/pdfcraft-redaction.webp?v=895bb69559",
-  width: 1280,
-  height: 800,
-  alt: "Applying a redaction in PdfCraft covers an account code with a black bar.",
-};
-
 export const wordcraftContract: StudyClip = {
   src: "/store-preview/guides/word/contract-wordcraft-clip.mp4?v=8eee400e4d",
   poster:
@@ -1452,15 +1435,6 @@ export const photocraftBrushStrokes: StudyClip = {
   width: 1280,
   height: 800,
   alt: "PhotoCraft web editor on a blank white canvas with the Brush tool selected where dragging across the canvas paints a smooth black S-curve and updates the histogram, then undoing clears the canvas back to blank",
-};
-
-export const photocraftCutouts: StudyClip = {
-  src: "/store-preview/guides/photocraft/photocraft-cutouts.mp4?v=1b46604337",
-  poster:
-    "/store-preview/guides/photocraft/photocraft-cutouts.webp?v=38675cbaa1",
-  width: 1280,
-  height: 800,
-  alt: "A layer mask in PhotoCraft hides the area outside the selection.",
 };
 
 export const deckcraftEditClip: StudyClip = {

@@ -544,10 +544,6 @@
       "h": "d4b805380569",
       "t": "Der vollständige Zeitlinien-Feed von Memos mit einer Tags-Seitenleiste, bei dem ein Klick auf #garden den Feed auf die einzelne Notiz Balcony garden checklist filtert und ein erneuter Klick auf #garden dann alle Notizen wiederherstellt"
     },
-    "rev:memos:story:find-a-note.clip.alt": {
-      "h": "c9f13d5311af",
-      "t": "Der Memos-Feed zeigt drei fiktive Notizen, bei dem die Eingabe von notebook in der Suche auf die zwei übereinstimmenden Notizen mit hervorgehobenem notebook filtert und das Entfernen des Filters dann alle drei Notizen wiederherstellt"
-    },
     "rev:memos:story:look-after-memos.clip.alt": {
       "h": "0148243b8619",
       "t": "Das Öffnen einer Notiz in Memos zeigt Optionen zum Bearbeiten, Kommentieren und Teilen."

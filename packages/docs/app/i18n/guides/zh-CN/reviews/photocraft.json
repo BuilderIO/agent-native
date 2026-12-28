@@ -748,10 +748,6 @@
       "h": "be818efaafa0",
       "t": "PhotoCraft 网页版编辑器在空白的白色画布上选中了画笔工具，拖过画布会画出一条平滑的黑色 S 形曲线并更新直方图，然后撤销把画布清空回空白"
     },
-    "rev:photocraft:story:cutouts.clip.alt": {
-      "h": "8f7befdc7c8e",
-      "t": "PhotoCraft 中的图层蒙版会隐藏选区之外的区域。"
-    },
     "rev:photocraft:story:removing-objects.clip.alt": {
       "h": "f8c755c8441d",
       "t": "PhotoCraft 网页编辑器中，污点修复画笔将合成天空照片开阔天空中的一小块深色尘斑去除，撤销后恢复带尘斑的原图"

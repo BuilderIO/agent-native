@@ -903,16 +903,6 @@ const siteClips: Record<string, ModClip> = {
       alt: "A made-up Harbor fares note in StackEdit, with the text next to its preview. Pasted spreadsheet cells become a table, then undo removes it.",
     },
   },
-  "pdfcraft-interleave-scans": {
-    src: "/store-preview/mods/pdfcraft-interleave-scans.mp4?v=579cd536cd",
-    width: 1280,
-    height: 800,
-    alone: {
-      poster:
-        "/store-preview/mods/pdfcraft-interleave-scans-result.webp?v=3041ef5b38",
-      alt: "A made-up Harbor PDF in PdfCraft. Interleave scans previews how three front pages and three reversed back pages will alternate into a six-page file, creates the combined file, and closes it without saving.",
-    },
-  },
   "opendesign-check-tap-targets": {
     src: "/store-preview/mods/opendesign-check-tap-targets.mp4?v=9df47d973f",
     width: 1280,

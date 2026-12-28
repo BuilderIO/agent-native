@@ -632,10 +632,6 @@
       "h": "d58d21589023",
       "t": "PdfCraft で単語がその場で変更されます。"
     },
-    "rev:pdfcraft:story:redaction.clip.alt": {
-      "h": "ca217881b548",
-      "t": "PdfCraft で墨消しを適用すると、アカウントコードが黒いバーで覆われます。"
-    },
     "forms": {
       "h": "baf2be633c1c",
       "t": "PdfCraft web 0.23.2 の Fill and Sign で架空の WorkshopPermit.pdf 許可フォームに架空の氏名、住所、日付、入力した署名を4つのフォームフィールドに入力すると空のフォームが埋まり、元に戻すとすべてのフィールドが空に戻ります"

@@ -632,10 +632,6 @@
       "h": "d58d21589023",
       "t": "Uma palavra é alterada no próprio texto no PdfCraft."
     },
-    "rev:pdfcraft:story:redaction.clip.alt": {
-      "h": "ca217881b548",
-      "t": "Aplicar uma tarja no PdfCraft cobre um código de conta com uma barra preta."
-    },
     "forms": {
       "h": "baf2be633c1c",
       "t": "PdfCraft web 0.23.2 Preencher e assinar em um formulário fictício WorkshopPermit.pdf onde digitar um nome, endereço, data e assinatura digitada inventados nos quatro campos do formulário preenche o formulário em branco e desfazer limpa cada campo de volta"

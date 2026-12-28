@@ -632,10 +632,6 @@
       "h": "d58d21589023",
       "t": "PdfCraft에서 단어가 제자리에서 변경됩니다."
     },
-    "rev:pdfcraft:story:redaction.clip.alt": {
-      "h": "ca217881b548",
-      "t": "PdfCraft에서 레댁션을 적용하면 계정 코드가 검은 막대로 가려집니다."
-    },
     "forms": {
       "h": "baf2be633c1c",
       "t": "PdfCraft 웹 0.23.2의 채우기 및 서명에서 가상의 WorkshopPermit.pdf 양식에 가상 이름, 주소, 날짜와 입력한 서명을 네 개의 양식 필드에 입력하면 빈 양식이 채워지고 실행 취소하면 모든 필드가 다시 비워집니다"

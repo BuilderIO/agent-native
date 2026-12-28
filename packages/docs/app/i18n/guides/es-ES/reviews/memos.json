@@ -544,10 +544,6 @@
       "h": "d4b805380569",
       "t": "El feed completo de la línea de tiempo de Memos con una barra lateral de etiquetas donde hacer clic en #garden filtra el feed hasta la única nota de lista de verificación Balcony garden, y luego hacer clic en #garden de nuevo restaura todas las notas"
     },
-    "rev:memos:story:find-a-note.clip.alt": {
-      "h": "c9f13d5311af",
-      "t": "El feed de Memos muestra tres notas ficticias donde escribir notebook en la búsqueda filtra hasta las dos notas coincidentes con notebook resaltado, y luego quitar el filtro restaura las tres notas"
-    },
     "rev:memos:story:look-after-memos.clip.alt": {
       "h": "0148243b8619",
       "t": "Abrir una nota en Memos muestra opciones para editar, comentar y compartir."

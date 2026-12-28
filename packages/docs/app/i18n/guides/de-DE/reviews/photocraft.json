@@ -748,10 +748,6 @@
       "h": "be818efaafa0",
       "t": "Der PhotoCraft-Webeditor auf einer leeren weißen Zeichenfläche mit ausgewähltem Pinselwerkzeug, bei dem ein Ziehen über die Zeichenfläche eine glatte schwarze S-Kurve malt und das Histogramm aktualisiert, und Undo die Zeichenfläche dann wieder leert"
     },
-    "rev:photocraft:story:cutouts.clip.alt": {
-      "h": "8f7befdc7c8e",
-      "t": "Eine Ebenenmaske in PhotoCraft verbirgt den Bereich außerhalb der Auswahl."
-    },
     "rev:photocraft:story:removing-objects.clip.alt": {
       "h": "f8c755c8441d",
       "t": "PhotoCraft Web-Editor mit einem synthetischen Himmelsfoto, bei dem der Fleckreparaturpinsel einen kleinen dunklen Staubfleck aus dem offenen Himmel entfernt und ein Rückgängigmachen das Originalbild mit dem Fleck wiederherstellt"

@@ -6,7 +6,6 @@ import {
   pdfcraftOcr,
   pdfcraftPageJump,
   pdfcraftRotate,
-  pdfcraftRedaction,
   pdfcraftRedact,
   pdfcraftForms,
 } from "../clips";
@@ -271,7 +270,6 @@ export const pdfcraft: AppGuide = {
         " · ",
         ...creditParts([works.earthAtNight]),
       ],
-      clip: pdfcraftRedaction,
     },
   ],
   studies: {},

@@ -632,10 +632,6 @@
       "h": "d58d21589023",
       "t": "In PdfCraft wird ein Wort direkt an Ort und Stelle geändert."
     },
-    "rev:pdfcraft:story:redaction.clip.alt": {
-      "h": "ca217881b548",
-      "t": "Das Anwenden einer Schwärzung in PdfCraft deckt einen Account-Code mit einem schwarzen Balken ab."
-    },
     "forms": {
       "h": "baf2be633c1c",
       "t": "PdfCraft Web 0.23.2 Ausfüllen und Signieren bei einem fiktiven WorkshopPermit.pdf-Formular, bei dem die Eingabe eines fiktiven Namens, einer Adresse, eines Datums und einer getippten Unterschrift in die vier Formularfelder das leere Formular ausfüllt und ein Rückgängigmachen jedes Feld wieder leert"
