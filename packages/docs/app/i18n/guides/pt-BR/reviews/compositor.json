@@ -409,8 +409,8 @@
       "t": "O código do Compositor lê ajustes de Curvas, mas, no nosso arquivo de amostra, eles não fizeram nenhuma diferença visível. O Compositor também deixa as camadas de ajuste de fora dos PSDs exportados."
     },
     "rev:compositor:note:smart-filters": {
-      "h": "9055b0177b27",
-      "t": "O Photoshop mantém Smart Objects e filtros editáveis. O Compositor transforma Smart Objects importados em camadas de pixels simples."
+      "h": "cbbdae994797",
+      "t": "Uma camada de filtro Gaussian Blur permaneceu editável depois que salvamos, fechamos e reabrimos o arquivo no Compositor 2.2.1 para Mac. Testamos apenas esse filtro. Smart Objects importados do Photoshop se tornam camadas de pixels."
     },
     "rev:compositor:note:history": {
       "h": "ef4a7290d06a",

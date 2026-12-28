@@ -409,8 +409,8 @@
       "t": "Le code de Compositor lit les réglages Courbes, mais ils n’ont produit aucune différence visible dans notre fichier d’exemple. L’application exclut aussi les calques de réglage des PSD exportés."
     },
     "rev:compositor:note:smart-filters": {
-      "h": "9055b0177b27",
-      "t": "Photoshop conserve les objets dynamiques et les filtres modifiables. Compositor transforme les objets dynamiques importés en simples calques de pixels."
+      "h": "cbbdae994797",
+      "t": "Un calque de filtre Flou gaussien est resté modifiable après avoir enregistré, quitté puis rouvert le fichier dans Compositor 2.2.1 pour Mac. Nous n’avons essayé que ce filtre. Les objets dynamiques Photoshop importés deviennent des calques de pixels."
     },
     "rev:compositor:note:history": {
       "h": "ef4a7290d06a",

@@ -533,8 +533,8 @@
       "t": "L’alpha de **FigCraft** vous permet de relier les écrans dans un prototype. Sans collaboration en direct, convenez de qui garde le fichier le plus récent."
     },
     "rev:figcraft:method[4][0]": {
-      "h": "633552895306",
-      "t": "Nous n’avons pas essayé de session en direct ni de serveur d’équipe. Le navigateur nous a permis de publier un composant dans un même fichier, mais nous n’avons pas pu vérifier la réutilisation dans un second fichier."
+      "h": "14aac4ad2678",
+      "t": "Dans l’application web publique de FigCraft, deux navigateurs ont pu modifier un fichier ensemble à l’aide d’un code sans expiration. Nous n’avons pas pu confirmer la réutilisation d’une bibliothèque publiée dans un autre fichier. L’édition Agent-Native bloque ce serveur."
     },
     "rev:figcraft:method[5][0]": {
       "h": "55d34d7a01f2",
