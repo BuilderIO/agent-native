@@ -26,6 +26,21 @@ function note(text: PictureNote, ...files: string[]) {
 
 credit(
   {
+    text: "Wikivoyage, Ximonic, Inkey and Lukas Beck",
+    href: "/store-preview/apps/CREDITS.txt",
+  },
+  "/store-preview/apps/brave.webp",
+  "/store-preview/apps/brave-clip.webp",
+);
+credit(
+  {
+    text: "Wikivoyage, Ximonic, Inkey, Lukas Beck, Nick Csakany and Marcok",
+    href: "/store-preview/apps/CREDITS.txt",
+  },
+  "/store-preview/apps/brave-clip.mp4",
+);
+credit(
+  {
     text: "Fog Mountains by Matt Bango",
     href: "https://stocksnap.io/photo/fog-mountains-VPT6IXPXNV",
     license: {

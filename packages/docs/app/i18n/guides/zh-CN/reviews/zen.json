@@ -473,8 +473,8 @@
       "t": "Zen 也将此功能称为 Boosts。"
     },
     "rev:zen:note:netflix-and-other-protected-video": {
-      "h": "2af3a84e8fff",
-      "t": "**切换前请先试用你的流媒体服务。** Zen 可以在 Mac 上播放受保护视频，但我们没有测试 Netflix。"
+      "h": "5c7ccbbdf3d9",
+      "t": "切换前请先试用你的流媒体服务。 Zen 可以在 Mac 上播放受保护视频，但我们没有测试 Netflix。"
     },
     "rev:zen:note:pinned-tabs-that-stay-put": {
       "h": "bdddf723d1f4",

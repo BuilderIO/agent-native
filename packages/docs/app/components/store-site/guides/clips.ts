@@ -746,11 +746,11 @@ export const compositorDailyEditing: StudyClip = {
 };
 
 export const braveScroll: StudyClip = {
-  src: "/store-preview/apps/brave-clip.mp4?v=290bcb2bd2",
-  poster: "/store-preview/apps/brave-clip.webp?v=9f7cddf280",
+  src: "/store-preview/apps/brave-clip.mp4?v=ead90d20d4",
+  poster: "/store-preview/apps/brave-clip.webp?v=41faafdfbb",
   width: 1280,
   height: 800,
-  alt: "A made-up Harbor picnic notes page in Brave. The page scrolls down past colored cards, pauses, then scrolls back to the top.",
+  alt: "Browsing Lofoten in Brave, then one click to see two places side by side in split view.",
 };
 
 export const braveVerticalTabs: StudyClip = {

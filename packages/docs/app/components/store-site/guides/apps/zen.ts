@@ -55,7 +55,7 @@ export const zen: AppGuide = {
       "Click a link that matches a rule and Zen switches to the space you chose.",
     "change-how-a-site-looks": "Zen also calls this Boosts.",
     "netflix-and-other-protected-video":
-      "**Try your streaming service before switching.** Zen played protected video on a Mac, but we didn’t check Netflix.",
+      "Try your streaming service before switching. Zen played protected video on a Mac, but we didn’t check Netflix.",
     "pinned-tabs-that-stay-put":
       "Zen says its importer includes pinned tabs. We didn’t verify the transfer.",
   },

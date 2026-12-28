@@ -2970,7 +2970,19 @@ brave-clip.mp4
 brave-clip.webp
 brave-clip-640.webp
 brave-clip-960.webp
-  Recorded in Brave Browser 1.101.68 (MPL-2.0) on macOS, showing a made-up page.
+brave.webp, brave-640.webp, brave-960.webp, brave-1400.webp
+  Brave showing Wikivoyage. Text CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+  https://en.wikivoyage.org/wiki/Lofoten
+  Photos scaled and cropped in the recording and still:
+  Lofoten banner by Ximonic (Simo Räsänen), edit by Inkey, CC BY-SA 2.5 https://creativecommons.org/licenses/by-sa/2.5/
+  https://commons.wikimedia.org/wiki/File:Moskenes%C3%B8ya_banner.jpg
+  Reine aerial by Lukas Beck, CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+  https://commons.wikimedia.org/wiki/File:Moskenes_Reinebringen_lub_2025-07-21_img09_Aussicht.jpg
+  Also in the video, scaled and cropped:
+  https://en.wikivoyage.org/wiki/Hallstatt and https://en.wikivoyage.org/wiki/Matera
+  Hallstatt by Nick Csakany, public domain https://commons.wikimedia.org/wiki/File:Hallstatt_300.jpg
+  Matera by Marcok, derivative by Inkey, CC BY-SA 2.5 https://creativecommons.org/licenses/by-sa/2.5/
+  https://commons.wikimedia.org/wiki/File:Sassi_di_Matera_banner.jpg
 
 zen-clip.mp4
 zen-clip.webp

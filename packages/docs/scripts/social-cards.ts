@@ -53,6 +53,7 @@ const shareShots: Partial<Record<string, string>> = {
   jsoncrack: "apps/jsoncrack-clip.webp",
   lapce: "mods/lapce-review-changes.webp",
   lightcraft: "guides/lightroom/compare-lightcraft.webp",
+  mail: "guides/mail/workshop-draft.webp",
   mailcraft: "social-sources/mailcraft.jpg",
   materialcraft: "guides/substance-3d-designer/tile-graph-materialcraft.webp",
   memos: "guides/memos/memos-notes.png",
