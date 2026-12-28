@@ -397,24 +397,24 @@
       "t": "GitHub, 2026, sous Linux"
     },
     "rev:hyperframes:perf": {
-      "h": "050b70189613",
-      "t": "Dans un test de rendu distinct sous Linux avec une NVIDIA L4, EffectCraft a terminé chaque vidéo en 4,6 à 6,8 secondes. HyperFrames a pris 8 à 9,6 secondes. Chaque application utilisait sa propre qualité par défaut, les tailles de fichiers différaient donc fortement. La vidéo avec images pesait 9,2 Mo dans EffectCraft et 3,4 Mo dans HyperFrames."
+      "h": "15ec06cd865e",
+      "t": "**Sur Mac, HyperFrames a effectué le rendu de ces vidéos environ deux à cinq fois plus vite que la version web d’EffectCraft.** Il a mis de 5,5 à 19 secondes, et EffectCraft de 16 à 92."
     },
     "rev:hyperframes:perfText.summary": {
-      "h": "050b70189613",
-      "t": "Dans un test de rendu distinct sous Linux avec une NVIDIA L4, EffectCraft a terminé chaque vidéo en 4,6 à 6,8 secondes. HyperFrames a pris 8 à 9,6 secondes. Chaque application utilisait sa propre qualité par défaut, les tailles de fichiers différaient donc fortement. La vidéo avec images pesait 9,2 Mo dans EffectCraft et 3,4 Mo dans HyperFrames."
+      "h": "15ec06cd865e",
+      "t": "**Sur Mac, HyperFrames a effectué le rendu de ces vidéos environ deux à cinq fois plus vite que la version web d’EffectCraft.** Il a mis de 5,5 à 19 secondes, et EffectCraft de 16 à 92."
     },
     "rev:hyperframes:perfText.scope": {
-      "h": "8fec63f40577",
-      "t": "Médiane de trois passages par tâche · Linux · 27 décembre 2026"
+      "h": "d63962c323e7",
+      "t": "Médiane de trois séries par tâche · Mac · 27 décembre 2026"
     },
     "rev:hyperframes:perfText.method": {
-      "h": "50b4e7b474b3",
-      "t": "Nous avons créé les mêmes trois scènes muettes de dix secondes dans chaque application. Nous avons chronométré chaque rendu depuis le démarrage du processus jusqu'à la dernière écriture dans le fichier H.264. Nous avons alterné l'application qui démarrait en premier, en commençant par EffectCraft. Les 18 vidéos contenaient 250 images à 1920 × 1080 et 25 images par seconde. EffectCraft a choisi le processeur pour le texte et la carte graphique pour les deux autres tâches."
+      "h": "51519cc4eb2f",
+      "t": "Nous avons construit les trois mêmes scènes muettes de 12 secondes pour chaque application : de nombreux rectangles colorés en mouvement, trois titres qui apparaissent en fondu et deux images avec un clip vidéo. Chaque application a enregistré une vidéo ProRes 422 HQ de 300 images en 1920 × 1080 à 25 images par seconde, sur le même Mac avec puce M4, 16 Go de mémoire et macOS 27.2. Nous avons utilisé l’outil en ligne de commande de HyperFrames 0.10.42 et la version web d’EffectCraft 0.26.0 dans Chrome 159.0.8154.113. Le temps d’EffectCraft commence au clic sur Render, celui de HyperFrames au lancement de la commande de rendu. Les deux s’arrêtent quand le fichier vidéo est complet. Nous avons alterné l’application lancée en premier, en commençant par EffectCraft."
     },
     "rev:hyperframes:perfText.limits": {
-      "h": "f930884a7127",
-      "t": "Ces notes portent uniquement sur le rendu. La note d'EffectCraft face à After Effects provient du test Mac distinct."
+      "h": "21838c3c00d7",
+      "t": "Ces notes ne portent que sur le rendu, pas sur l’aperçu ni le montage. La note d’EffectCraft face à After Effects vient du test séparé. Sur d’autres scènes, sous Linux avec une carte graphique NVIDIA L4, EffectCraft était plus rapide."
     },
     "rev:hyperframes:perfText.evidence": {
       "h": "807d499e54d6",
