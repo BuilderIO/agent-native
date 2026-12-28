@@ -435,7 +435,14 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
         );
   const speed = (index: number) => {
     const name = grid.apps[index] ?? "";
-    const timed = trial?.timedAs?.[name] ?? name;
+    // The comparison can time a different edition from the one Get installs.
+    const reviewedEdition =
+      review?.name === name &&
+      trial?.timedAs?.[name] &&
+      fieldwork?.additionalTrials?.some(
+        (test) => test.graded && test.apart && hasRun(test, name),
+      );
+    const timed = reviewedEdition ? name : (trial?.timedAs?.[name] ?? name);
     if (name === "Excalidraw" && guide.slug === "lucidchart")
       return seatingChartSpeed(guide.name);
     const shared = sharedSpeed(guide.slug, name, review?.id);

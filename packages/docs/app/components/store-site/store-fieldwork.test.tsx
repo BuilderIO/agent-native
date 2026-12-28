@@ -1818,13 +1818,14 @@ it("grades Painter and TextureCraft from a Mac test, and ArmorPaint and Material
   expect(linux.platform).toBe("linux");
   expect(linux.runs.map(({ app }) => app)).toEqual([
     "ArmorPaint",
-    "TextureCraft",
+    "TextureCraft (Linux)",
     "Material Maker",
   ]);
   expect(
-    matchedTasks(["ArmorPaint", "TextureCraft", "Material Maker"], linux).map(
-      ({ values }) => values,
-    ),
+    matchedTasks(
+      ["ArmorPaint", "TextureCraft (Linux)", "Material Maker"],
+      linux,
+    ).map(({ values }) => values),
   ).toEqual([
     [1668.5, 2600.1, 8511],
     [2552.6, 5688.1, 24943.8],
@@ -1841,6 +1842,10 @@ it("grades Painter and TextureCraft from a Mac test, and ArmorPaint and Material
     rows.find((row) => row.app === "Material Maker")?.performance,
   ).toBeCloseTo(19.643, 2);
   expect(originalScores.performance).toBeCloseTo(70.9, 1);
+  const review = reviews.find((item) => item.id === "texturecraft");
+  assert(review);
+  expect(reviewReport(review).score.performance).toBeCloseTo(8.17, 1);
+  expect(reviewReport(review).trials[0]?.runs[0]?.app).toBe("TextureCraft");
 });
 
 // oracle-change: Graphviz Online now has its own Mac session; only Mermaid borrows the Linux score.
@@ -1972,7 +1977,8 @@ it("grades Sibelius First, MuseScore Studio and LilyPond from one Mac test", () 
 });
 
 // oracle-change: A December 28 Mac session times all three apps on the same graph and replaces the two-app run.
-it("uses the matched Mac graph for Designer, MaterialCraft and Material Maker and leaves the separate web comparison ungraded", () => {
+// oracle-change: The review grades Get’s web edition against Material Maker on Linux.
+it("keeps the MaterialCraft web grade apart from the Mac comparison", () => {
   const guide = alternatives.find(
     (page) => page.slug === "substance-3d-designer",
   );
@@ -1984,16 +1990,16 @@ it("uses the matched Mac graph for Designer, MaterialCraft and Material Maker an
     34.69,
     2,
   );
-  expect(reviewReport(review).score.performance).toBeCloseTo(34.69, 2);
+  expect(reviewReport(review).score.performance).toBeCloseTo(18.6, 1);
   expect(rows.find((r) => r.app === "Material Maker")?.performance).toBeCloseTo(
     40.5,
     2,
   );
-  expect(fieldwork?.additionalTrials?.[0]?.unranked).toBe(true);
+  expect(fieldwork?.additionalTrials?.[0]?.graded).toBe(true);
   assert(fieldwork?.trial);
   expect(
     matchedTasks(
-      ["Substance 3D Designer", "MaterialCraft", "Material Maker"],
+      ["Substance 3D Designer", "MaterialCraft Mac app", "Material Maker"],
       fieldwork.trial,
     ).map(({ values }) => values),
   ).toEqual([

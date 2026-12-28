@@ -2008,6 +2008,9 @@ it("counts AutoCAD’s and CADCraft’s speed in their Overall, with no note abo
 it("pins every generated separate-tests note across comparisons and reviews and counts 3+ tests", () => {
   // oracle-change: A test with the page’s own product now grades the apps in it, and each note says so.
   const expectedBySlug: Record<string, string> = {
+    // oracle-change: RapidRAW and the desktop edition of LightCraft have a separate four-editor test.
+    lightroom:
+      "Speed grades here come from two separate tests, so they can’t all be compared with each other. darktable appears in both tests; its grade comes from the one with Lightroom Classic.",
     // oracle-change: The additional long-note trial includes Obsidian.
     "apple-notes":
       "Compare Obsidian with Apple Notes, AFFiNE and Memos in the four-app table. The main table keeps the other three apps’ grades from their original comparison.",

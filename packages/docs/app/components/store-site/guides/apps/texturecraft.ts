@@ -1,6 +1,5 @@
 import { texturecraftBudgetMaps, workflowImage } from "../../workflow-clips";
 import { texturecraftPaint } from "../clips";
-import { substance3dPainterPerformance } from "../substance-3d-painter-performance";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -72,7 +71,8 @@ export const texturecraft: AppGuide = {
   comparison: "Features",
   tradeoff:
     "**Keep Painter if your studio shares SPP projects or adjustable SBSAR materials from Designer.** TextureCraft uses its own project format.\n\nPainter also supports OpenColorIO color settings. TextureCraft shows the setting but leaves it disabled.",
-  performance: substance3dPainterPerformance.summary,
+  performance:
+    "This grade is for TextureCraft’s web version, which is what Get installs. It was much slower than the maker’s Mac app on the same Mac. For heavy work, use the maker’s Mac app. That’s the one we timed against Substance Painter.",
   compatibility: {
     heading: "Can I carry on with my Painter projects?",
     table: {
