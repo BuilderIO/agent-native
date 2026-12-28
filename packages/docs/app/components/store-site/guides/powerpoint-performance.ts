@@ -1,7 +1,7 @@
 import type { Trial } from "../store-fieldwork";
 
 const summary =
-  "For a PDF of the 465-slide deck, Google Slides finished in under 20 seconds and DeckCraft needed over three minutes. Saving a PowerPoint file reversed the result. DeckCraft finished almost instantly and Google Slides needed about six seconds.";
+  "**Google Slides saved a long presentation as a PDF in seconds. DeckCraft took over three minutes.** For a PowerPoint file, the advantage flipped. DeckCraft saved almost instantly, while Google Slides took about six seconds.";
 export const googleSlidesTrial: Trial = {
   summary,
   graded: true,
@@ -61,7 +61,7 @@ export const googleSlidesTrial: Trial = {
 };
 
 const powerpointSummary =
-  "**PowerPoint saves a 465-slide deck as a PDF in a few seconds, while DeckCraft’s web edition needs almost four minutes.** DeckCraft duplicates every slide in about a fifth of the time PowerPoint needs. PowerPoint opens the deck about a second sooner.";
+  "**PowerPoint saves a long presentation as a PDF in a few seconds, while DeckCraft’s web edition needs almost four minutes.** DeckCraft duplicates every slide in about a fifth of the time PowerPoint needs. PowerPoint opens the deck about a second sooner.";
 
 const powerpointScope = "Five rounds for each job · Mac · December 27, 2026";
 
