@@ -27,7 +27,7 @@ export const lightcraft: AppGuide = {
   },
   verdict: {
     intro:
-      "A Lightroom preset can produce different colors in **LightCraft** if it relies on an Adobe profile.",
+      "**LightCraft** gives you familiar Lightroom controls for editing RAW photos. We’ve paused downloads here because large exports can crash the app.",
     good: [
       "**Compare focus without losing your place.** On the Mac, zooming one shot zooms the other too, and you can rate your pick in the same view.",
       "**The desktop app supports Lightroom presets.** Presets that need a separate Adobe color profile can look different or have no visible effect.",

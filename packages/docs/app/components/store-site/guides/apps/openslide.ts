@@ -21,7 +21,7 @@ export const openslide: AppGuide = {
   slides: [],
   verdict: {
     intro:
-      "A deck made in **Open Slide** can be ready to present yet hard to update in PowerPoint, especially the charts.",
+      "**Open Slide** lets you build a new presentation by hand or with a coding agent. It can’t open an existing PowerPoint deck.",
     good: [
       "**Give your agent several revisions at once.** In the terminal version, pin a note to each part of the deck you want Claude Code or Codex to change.",
       "**You can build slides by hand in Agent-Native.** Add slides, text boxes and shapes yourself.",

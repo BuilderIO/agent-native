@@ -17,7 +17,7 @@ export const openclaw: AppGuide = {
     "OpenClaw’s own download can run jobs on a schedule and send the results to a chat app. Scheduled tasks and chat app connections aren’t available in the OpenClaw version you get in Agent-Native.",
   verdict: {
     intro:
-      "Overnight reports need a computer that stays awake. The Agent-Native edition of **OpenClaw** disables scheduling altogether.",
+      "**OpenClaw** lets you run an AI assistant on your own computer and edit its memory in ordinary files. For scheduled tasks, get OpenClaw from its maker.",
     good: [
       "**The full version can send updates to chat apps.** OpenClaw documents connections to WhatsApp, iMessage and Discord.",
       "**You choose where the model runs.** Models can run on your own computer or at a provider you choose.",

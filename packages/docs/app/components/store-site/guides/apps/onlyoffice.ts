@@ -18,7 +18,7 @@ export const onlyoffice: AppGuide = {
     "ONLYOFFICE opens and saves Word files offline. To edit the same draft together, connect it to a shared service or your own server.",
   verdict: {
     intro:
-      "Page counts can stay the same even when comments lose their place in a document saved by **ONLYOFFICE Document Editor**.",
+      "**ONLYOFFICE Document Editor** lets you work on Word files offline for free. To edit together, you’ll need a connected service or server.",
     good: [
       "**You can work offline without an account.** Save your draft as a Word file and send it back without converting it.",
       "**See a style before applying it.** The toolbar shows a sample of each style, and the left sidebar keeps headings and comments within reach.",

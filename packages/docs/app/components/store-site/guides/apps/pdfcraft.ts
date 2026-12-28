@@ -52,7 +52,7 @@ export const pdfcraft: AppGuide = {
   ],
   verdict: {
     intro:
-      "A screen reader can still read a name from a picture description after you black it out in **PdfCraft**.",
+      "**PdfCraft** makes it easy to combine PDFs and rearrange pages. For sensitive redactions, use Acrobat Pro with cleanup turned on. PdfCraft’s command-line tool can leave blacked-out names in image descriptions.",
     good: [
       "**Find a page by its thumbnail.** You can spot an upside-down scan or a duplicate in a long document without opening each page.",
       "**Fill in ordinary forms.** In the web app you can enter your name and address, then type a signature and date.",
