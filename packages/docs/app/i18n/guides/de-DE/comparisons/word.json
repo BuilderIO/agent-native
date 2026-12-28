@@ -1109,8 +1109,8 @@
       "t": "Bearbeiten eines 2,400-seitigen Word-Dokuments"
     },
     "cmp:word:add[0].summary": {
-      "h": "13be2ba058dc",
-      "t": "**LibreOffice Writer brauchte 2.74 Sekunden, um das Dokument zu öffnen und die letzte Zeile zu bearbeiten. GenOffice Docs brauchte 34.92 Sekunden.** In GenOffice erschien der Text früher, aber wir brauchten die letzte Seite. Etwa 33 Sekunden entfielen auf das Warten, bis alle 2,400 Seiten geladen waren. Kürzere Dokumente können sich anders anfühlen.\n\nGenOffice Docs erhielt ein D und LibreOffice Writer ein A. Im dargestellten Word-Test haben wir unterschiedliche Dateien und Aufgaben verwendet, daher sind die Noten nicht zwischen den Tests vergleichbar."
+      "h": "957836a483bd",
+      "t": "**LibreOffice Writer hat das lange Dokument geöffnet und uns erlaubt, seine letzte Zeile deutlich früher zu bearbeiten als GenOffice Docs.** Der Text erschien in GenOffice früher, aber wir brauchten die letzte Seite, und dort wird zuerst das ganze Dokument geladen. Kürzere Dokumente können sich anders anfühlen.\n\nGenOffice Docs erhielt ein D und LibreOffice Writer ein A. Wir haben im illustrierten Word-Test unterschiedliche Dateien und Aufgaben verwendet, daher sind die Noten zwischen den Tests nicht vergleichbar."
     },
     "cmp:word:add[0].method": {
       "h": "2dc4e3c5370b",

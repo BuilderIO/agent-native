@@ -913,8 +913,8 @@
       "t": "四項工作的中間時間，CapCut、Shotcut、Kdenlive 和 FilmCraft 各三輪，Concat 五輪 · 2026 年 12 月 24 日至 26 日"
     },
     "cmp:capcut:trial.summary": {
-      "h": "0a02d0a228d4",
-      "t": "**CapCut 是五款編輯器中在畫面之間跳轉和匯出完成影片最快的。** 每一次跳轉都遠小於十分之一秒。在 Kdenlive 中，一次跳轉要超過半秒，當你在尋找某個畫面時，這點時間就足以讓人察覺。\n\nConcat 開啟專案最快，FilmCraft 匯入素材最快。CapCut 從主畫面開始，必須建構它的編輯器。FilmCraft、Shotcut 和 Kdenlive 啟動時就已經開啟一個空白編輯器。Concat 從主畫面開始，在專案開啟時才建構編輯器。\n\nKdenlive 匯入素材最慢，所以專案一開始會有點停頓。"
+      "h": "b6dab3bec182",
+      "t": "**在五款剪輯工具中，CapCut 在畫面之間跳轉以及匯出成片方面最快。** 在 Kdenlive 中，找畫面時跳轉慢到足以察覺。\n\nConcat 開啟專案最快，FilmCraft 匯入素材最快。CapCut 從首頁開始，必須建立它的編輯器。FilmCraft、Shotcut 和 Kdenlive 啟動時已開啟空白編輯器。Concat 從首頁開始，專案開啟時才建立編輯器。\n\nKdenlive 匯入素材最慢，所以專案一開始會有點停頓。"
     },
     "cmp:capcut:trial.method": {
       "h": "af53889407d8",

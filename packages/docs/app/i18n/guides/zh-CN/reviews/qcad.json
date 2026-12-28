@@ -93,8 +93,8 @@
       "t": "QCAD Community 里打开的 Garden House 平面图，图层列表里选中了玻璃层"
     },
     "rev:qcad:perf": {
-      "h": "6cc5cd87fc01",
-      "t": "**LibreCAD 移动大型图纸最快，而 CADCraft 打开图纸和生成 PDF 更快。** 移动图纸，AutoCAD 用了约十秒，QCAD Community 约七秒半。QCAD 打开图纸和生成 PDF 也最慢。"
+      "h": "a1a14ee23898",
+      "t": "**LibreCAD 移动大型图纸最快，而 CADCraft 打开图纸和生成 PDF 更快。** QCAD Community 打开图纸和生成 PDF 耗时最长。"
     },
     "rev:qcad:method[0][0]": {
       "h": "4ad508650dcd",
@@ -493,8 +493,8 @@
       "t": "AutoCAD for Mac 中的办公室平面图，包含多排办公桌、选中的绿色椅子，以及一组重复形状"
     },
     "orig:autocad:perf.summary": {
-      "h": "6cc5cd87fc01",
-      "t": "**LibreCAD 移动大型图纸最快，而 CADCraft 打开图纸和生成 PDF 更快。** 移动图纸，AutoCAD 用了约十秒，QCAD Community 约七秒半。QCAD 打开图纸和生成 PDF 也最慢。"
+      "h": "a1a14ee23898",
+      "t": "**LibreCAD 移动大型图纸最快，而 CADCraft 打开图纸和生成 PDF 更快。** QCAD Community 打开图纸和生成 PDF 耗时最长。"
     },
     "orig:autocad:perf.scope": {
       "h": "b7be81ae8909",

@@ -101,8 +101,8 @@
       "t": "Ghostty 的命令面板覆盖在 Git 日志上方，显示已输入的拆分命令及匹配操作"
     },
     "rev:ghostty:perf": {
-      "h": "cb0b177082e4",
-      "t": "**Ghostty 处理巨量输出比 Warp 快得多。** 一份巨大的服务器日志 Ghostty 用了约一分钟，Warp 用了六分钟多。彩色输出和日语文字在 Ghostty 里也更快。"
+      "h": "be55ce466205",
+      "t": "**Ghostty 处理海量输出的速度远快于 Warp**，包括带颜色的输出和日文文本。"
     },
     "rev:ghostty:method[0][0]": {
       "h": "ffa316e2a66c",
@@ -453,8 +453,8 @@
       "t": "适合需要在 Mac、Linux 和 Windows 上使用同一款终端的用户"
     },
     "orig:warp:perf.summary": {
-      "h": "828dcdaa0b0b",
-      "t": "**Ghostty 用了大约一分钟处理完一份超大型服务器日志。**Warp 花了六分多钟。Ghostty 处理带颜色的输出和日文文本也更快。所有测试都在全屏模式下进行，且未保留滚动历史。"
+      "h": "be55ce466205",
+      "t": "**Ghostty 处理海量输出的速度远快于 Warp**，包括带颜色的输出和日文文本。"
     },
     "orig:warp:perf.scope": {
       "h": "57778abae4c2",

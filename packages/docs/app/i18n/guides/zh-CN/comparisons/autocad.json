@@ -565,8 +565,8 @@
       "t": "AutoCAD for Mac 中的办公室平面图，排列着多排办公桌，绿色椅子处于选中状态，旁边有一组重复形状的工具栏"
     },
     "orig:autocad:perf.summary": {
-      "h": "6cc5cd87fc01",
-      "t": "**LibreCAD 移动大型图纸最快，而 CADCraft 打开图纸和生成 PDF 更快。** 移动图纸，AutoCAD 用了约十秒，QCAD Community 约七秒半。QCAD 打开图纸和生成 PDF 也最慢。"
+      "h": "a1a14ee23898",
+      "t": "**LibreCAD 移动大型图纸最快，而 CADCraft 打开图纸和生成 PDF 更快。** QCAD Community 打开图纸和生成 PDF 耗时最长。"
     },
     "orig:autocad:perf.scope": {
       "h": "b7be81ae8909",
@@ -761,8 +761,8 @@
       "t": "GitHub, 2026, 关于缩小查看"
     },
     "cmp:autocad:trial.summary": {
-      "h": "6cc5cd87fc01",
-      "t": "**LibreCAD 移动大型图纸最快，而 CADCraft 打开图纸和生成 PDF 更快。** 移动图纸，AutoCAD 用了约十秒，QCAD Community 约七秒半。QCAD 打开图纸和生成 PDF 也最慢。"
+      "h": "a1a14ee23898",
+      "t": "**LibreCAD 移动大型图纸最快，而 CADCraft 打开图纸和生成 PDF 更快。** QCAD Community 打开图纸和生成 PDF 耗时最长。"
     },
     "cmp:autocad:trial.method": {
       "h": "6ecdcd2846db",

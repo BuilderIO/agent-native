@@ -505,8 +505,8 @@
       "t": "Google Chrome mit fünf Tabs oben, drei davon in einer blauen Tabgruppe „Winter trip“, mit einem erfundenen Artikel aus dem Larkhollow Journal und dem Foto eines Leuchtturms an der Küste"
     },
     "orig:google-chrome:perf.summary": {
-      "h": "cbd5d6405dc1",
-      "t": "**Zen zeichnete eine Seite mit Miniaturansichten mehr als dreimal so schnell** wie Chrome und Brave. Auch das lange Handbuch und die große Tabelle waren damit zuerst fertig. Chrome und Brave lagen bei allen drei Aufgaben dicht beieinander, trotz ihrer unterschiedlichen Bewertungen."
+      "h": "a1947ce5c235",
+      "t": "**Firefox und Zen haben alle drei Aufgaben schneller abgeschlossen als Chrome und Brave**, und eine Seite mit Vorschaubildern deutlich schneller gezeichnet. Chrome und Brave lagen bei allen drei Aufgaben eng beieinander."
     },
     "orig:google-chrome:perf.scope": {
       "h": "57778abae4c2",

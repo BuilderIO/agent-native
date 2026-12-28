@@ -81,8 +81,8 @@
       "t": "**Você precisará de outra ferramenta para fresamento.** O SOLIDWORKS inclui fresamento básico com uma assinatura, enquanto o SolidCraft lista usinagem no roteiro de desenvolvimento."
     },
     "rev:solidcraft:perf": {
-      "h": "6e5d10d8cab3",
-      "t": "**O SolidCraft foi o mais rápido para abrir um modelo grande, mover uma peça e exportar o modelo no Windows.** O SOLIDWORKS abriu o modelo e moveu uma peça mais rápido que o FreeCAD, mas o FreeCAD o exportou muito mais rápido. O modelo usava muitas peças idênticas, então outros projetos podem dar resultados diferentes.\n\nA movimentação no FreeCAD foi lenta apenas na primeira vez e, em um teste anterior em um Mac, ele abriu o mesmo arquivo em cerca de 8 segundos."
+      "h": "d3f5585b5882",
+      "t": "**O SolidCraft foi o mais rápido para abrir um modelo grande, mover uma peça e exportar o modelo no Windows.** O SOLIDWORKS abriu o modelo e moveu uma peça mais rápido que o FreeCAD, mas o FreeCAD exportou muito mais rápido. O modelo usava muitas peças idênticas, então outros projetos podem dar resultados diferentes.\n\nA movimentação no FreeCAD foi lenta apenas na primeira vez."
     },
     "rev:solidcraft:method[0][0]": {
       "h": "df3c66419458",
@@ -489,8 +489,8 @@
       "t": "Requer o plano Premium."
     },
     "orig:solidworks:perf.summary": {
-      "h": "c3f52fcdce09",
-      "t": "**O SolidCraft foi o mais rápido para abrir um modelo grande, mover uma peça e exportar o modelo no Windows.** O SOLIDWORKS abriu o modelo e moveu uma peça mais rápido que o FreeCAD, mas o FreeCAD o exportou muito mais rápido. O modelo usava muitas peças idênticas, então outros projetos podem dar resultados diferentes."
+      "h": "d3f5585b5882",
+      "t": "**O SolidCraft foi o mais rápido para abrir um modelo grande, mover uma peça e exportar o modelo no Windows.** O SOLIDWORKS abriu o modelo e moveu uma peça mais rápido que o FreeCAD, mas o FreeCAD exportou muito mais rápido. O modelo usava muitas peças idênticas, então outros projetos podem dar resultados diferentes.\n\nA movimentação no FreeCAD foi lenta apenas na primeira vez."
     },
     "orig:solidworks:perf.scope": {
       "h": "428ce516df11",

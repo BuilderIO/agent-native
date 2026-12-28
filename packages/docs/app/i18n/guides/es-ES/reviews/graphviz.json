@@ -565,8 +565,8 @@
       "t": "Graphviz Online con un diagrama de rutas ficticio de tres grupos en diseño horizontal LR donde hacer doble clic en LR y escribir TB redibuja los grupos en vertical, y luego deshacer la escritura restaura el diseño horizontal exacto"
     },
     "orig:omnigraffle:perf.summary": {
-      "h": "418a4a11044a",
-      "t": "**Excalidraw fue el más rápido en el conjunto de nuestras tres tareas con diagramas de flujo.** Graphviz Online fue el que antes abrió el grafo, pero tardó más de cuatro veces que los otros dos en cambiar una etiqueta o sustituir el grafo. OmniGraffle fue el más lento al abrirlo."
+      "h": "3c7e65e4541c",
+      "t": "**Excalidraw fue el más rápido en general en nuestras tres tareas de diagramas de flujo.** Graphviz Online abrió el gráfico en el menor tiempo, pero fue mucho más lento que las otras dos opciones para cambiar una etiqueta o reemplazar el gráfico. OmniGraffle fue el más lento en abrirlo."
     },
     "orig:omnigraffle:perf.scope": {
       "h": "cd6454198007",
@@ -585,8 +585,8 @@
       "t": "Cómo medimos los tiempos y cada ejecución"
     },
     "rev:graphviz:perf": {
-      "h": "418a4a11044a",
-      "t": "**Excalidraw fue el más rápido en el conjunto de nuestras tres tareas con diagramas de flujo.** Graphviz Online fue el que antes abrió el grafo, pero tardó más de cuatro veces que los otros dos en cambiar una etiqueta o sustituir el grafo. OmniGraffle fue el más lento al abrirlo."
+      "h": "3c7e65e4541c",
+      "t": "**Excalidraw fue el más rápido en general en nuestras tres tareas de diagramas de flujo.** Graphviz Online abrió el gráfico en el menor tiempo, pero fue mucho más lento que las otras dos opciones para cambiar una etiqueta o reemplazar el gráfico. OmniGraffle fue el más lento en abrirlo."
     },
     "rev:graphviz:quickTake": {
       "h": "44f46f902761",

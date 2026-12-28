@@ -505,8 +505,8 @@
       "t": "上部に5つのタブを表示した Google Chrome。そのうち3つは青い「Winter trip」タブグループに入っています。海岸の灯台の写真が載った、架空の「Larkhollow Journal」の記事を表示"
     },
     "orig:google-chrome:perf.summary": {
-      "h": "cbd5d6405dc1",
-      "t": "**Zen はサムネイル1ページ分を描画する速度が Chrome や Brave の3倍以上でした**。長いマニュアルと大きな表も最初に処理を終えました。Chrome と Brave は評価が異なるものの、3つの項目ではほぼ同じ結果でした。"
+      "h": "a1947ce5c235",
+      "t": "**Firefox と Zen は 3 つの作業すべてを Chrome と Brave より早く終え、サムネイルのページの描画もはるかに早かったです。** Chrome と Brave は 3 つの作業すべてで僅差でした。"
     },
     "orig:google-chrome:perf.scope": {
       "h": "57778abae4c2",

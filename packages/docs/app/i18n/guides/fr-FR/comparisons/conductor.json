@@ -657,8 +657,8 @@
       "t": "Flux de travail Conductor"
     },
     "orig:conductor:perf.summary": {
-      "h": "9c32db92a2ad",
-      "t": "**T3 Code a affiché un très gros fichier dans son terminal plus de dix fois plus vite que Conductor.** Conductor a rouvert un projet le plus tôt. Conductor et T3 Code en ont cloné un en moins de la moitié du temps d’Emdash."
+      "h": "afa27303984d",
+      "t": "**T3 Code a affiché un très gros fichier dans son terminal bien plus vite que Conductor.** Conductor a rouvert un projet le plus vite. Conductor et T3 Code en ont cloné un bien plus vite qu'Emdash."
     },
     "orig:conductor:perf.scope": {
       "h": "18bbff5f9773",
@@ -681,8 +681,8 @@
       "t": "Temps médian de trois séries par tâche · Mac · 28 décembre 2026"
     },
     "cmp:conductor:trial.summary": {
-      "h": "9c32db92a2ad",
-      "t": "**T3 Code a affiché un très gros fichier dans son terminal plus de dix fois plus vite que Conductor.** Conductor a rouvert un projet le plus tôt. Conductor et T3 Code en ont cloné un en moins de la moitié du temps d’Emdash."
+      "h": "afa27303984d",
+      "t": "**T3 Code a affiché un très gros fichier dans son terminal bien plus vite que Conductor.** Conductor a rouvert un projet le plus vite. Conductor et T3 Code en ont cloné un bien plus vite qu'Emdash."
     },
     "cmp:conductor:trial.method": {
       "h": "203da092744b",

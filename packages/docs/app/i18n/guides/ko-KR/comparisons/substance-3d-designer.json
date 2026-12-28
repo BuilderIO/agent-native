@@ -329,8 +329,8 @@
       "t": "Substance 3D Designer에서 만든 돌 머티리얼을 연결된 블록으로 표시한 모습, 원기둥에 적용한 모습, 평면 이미지"
     },
     "orig:substance-3d-designer:perf.summary": {
-      "h": "6e0eea62d497",
-      "t": "**Mac에서 그래프를 열고 변경을 보여주는 것은 Material Maker가 가장 빨랐습니다.** Designer는 맵 세 장을 1초도 안 되어 저장했고, MaterialCraft는 약 2초, Material Maker는 약 11초가 걸렸습니다.\n\n속도 등급은 MaterialCraft 0.5.0 Mac 앱 기준입니다. Get에서는 웹 버전이 열리며, 웹 버전은 같은 작업에 약 2~8배의 시간이 걸렸습니다."
+      "h": "982939e7cf1b",
+      "t": "**Mac에서 그래프를 열고 변경 사항을 보여주는 작업은 Material Maker가 가장 빨랐습니다.** Designer가 세 개의 맵을 MaterialCraft보다 먼저 저장했고, Material Maker는 크게 뒤처졌습니다.\n\n이 속도 등급은 MaterialCraft 0.5.0 Mac 앱 기준입니다. Get은 웹 버전을 여는데, 같은 작업에서 웹 버전이 더 느렸습니다."
     },
     "orig:substance-3d-designer:perf.scope": {
       "h": "954b97b45b2a",
@@ -457,8 +457,8 @@
       "t": "GitHub, 2026"
     },
     "cmp:substance-3d-designer:trial.summary": {
-      "h": "6e0eea62d497",
-      "t": "**Mac에서 그래프를 열고 변경을 보여주는 것은 Material Maker가 가장 빨랐습니다.** Designer는 맵 세 장을 1초도 안 되어 저장했고, MaterialCraft는 약 2초, Material Maker는 약 11초가 걸렸습니다.\n\n속도 등급은 MaterialCraft 0.5.0 Mac 앱 기준입니다. Get에서는 웹 버전이 열리며, 웹 버전은 같은 작업에 약 2~8배의 시간이 걸렸습니다."
+      "h": "982939e7cf1b",
+      "t": "**Mac에서 그래프를 열고 변경 사항을 보여주는 작업은 Material Maker가 가장 빨랐습니다.** Designer가 세 개의 맵을 MaterialCraft보다 먼저 저장했고, Material Maker는 크게 뒤처졌습니다.\n\n이 속도 등급은 MaterialCraft 0.5.0 Mac 앱 기준입니다. Get은 웹 버전을 여는데, 같은 작업에서 웹 버전이 더 느렸습니다."
     },
     "cmp:substance-3d-designer:trial.method": {
       "h": "af0fcd11525d",
@@ -585,8 +585,8 @@
       "t": "가운데에 Warp와 Blend 블록이 연결되어 있고 왼쪽에 블록 라이브러리, 오른쪽 아래 3D 미리보기에는 둥근 큐브에 적용된 목재 질감이 있는, 목재 재질을 만드는 Material Maker 1.8"
     },
     "cmp:substance-3d-designer:add[0].summary": {
-      "h": "324b04e9e6c1",
-      "t": "**값을 하나씩 바꿀 때 Material Maker가 MaterialCraft 웹 버전보다 더 빠르게 반응합니다.** 레벨 조정은 거기서 거의 즉시 업데이트되지만, MaterialCraft는 거의 9초 동안 멈출 수 있습니다.\n\nMaterial Maker는 프로젝트를 열고 완성된 텍스처를 내보내는 것도 더 빠릅니다. Substance 3D Designer는 여기 포함되지 않으며, 다른 그래프에서는 결과가 다를 수 있습니다."
+      "h": "116558a32946",
+      "t": "**한 번에 값 하나를 바꿀 때, 특히 레벨을 조정할 때 Material Maker는 MaterialCraft 웹 버전보다 훨씬 빨리 반응합니다.**\n\nMaterial Maker는 프로젝트를 여는 속도와 완성된 텍스처를 내보내는 속도도 더 빠릅니다. Substance 3D Designer는 여기에 포함되지 않았으며, 다른 그래프에서는 결과가 다를 수 있습니다."
     },
     "cmp:substance-3d-designer:trial.scope": {
       "h": "954b97b45b2a",

@@ -557,8 +557,8 @@
       "t": "Thunderbird 片段：這是我們錄製的虛構 Orders 資料夾，沒有真實郵件。"
     },
     "orig:superhuman:perf.summary": {
-      "h": "af0cc9dc2748",
-      "t": "Superhuman 讀取新郵件更快。收件匣和個別訊息都在一秒內開啟。Agent-Native Mail 尋找舊郵件更快，完成七次搜尋的時間不到前者的三分之一。"
+      "h": "db6cc25060a1",
+      "t": "Superhuman 讀取新郵件較快，無論是在收件匣還是單封郵件中。Agent-Native Mail 尋找舊郵件則快得多。"
     },
     "orig:superhuman:perf.scope": {
       "h": "67559622f850",
@@ -581,8 +581,8 @@
       "t": "收件匣測試五輪，其他每項任務三輪 · Mac · 2026 年 12 月 27 日"
     },
     "cmp:superhuman:trial.summary": {
-      "h": "af0cc9dc2748",
-      "t": "Superhuman 讀取新郵件更快。收件匣和個別訊息都在一秒內開啟。Agent-Native Mail 尋找舊郵件更快，完成七次搜尋的時間不到前者的三分之一。"
+      "h": "db6cc25060a1",
+      "t": "Superhuman 讀取新郵件較快，無論是在收件匣還是單封郵件中。Agent-Native Mail 尋找舊郵件則快得多。"
     },
     "cmp:superhuman:trial.method": {
       "h": "f295aaed30b8",

@@ -373,8 +373,8 @@
       "t": "比较 tldraw 的替代品"
     },
     "orig:tldraw:perf.summary": {
-      "h": "e82f50511ed2",
-      "t": "**tldraw 和 Excalidraw 都感觉是瞬间完成**，每项任务都在三分之一秒或更短内完成，不过 Excalidraw 撤销更快，所以高了一个等级。AFFiNE 在同一个画板上明显落后，每次编辑都要几秒。"
+      "h": "db75a80f961a",
+      "t": "**tldraw 和 Excalidraw 在每项任务中都感觉即时**，不过 Excalidraw 撤销更快，因此高一个等级。在同一画板上，AFFiNE 明显落后。"
     },
     "orig:tldraw:perf.scope": {
       "h": "d647cce2abdc",
@@ -597,8 +597,8 @@
       "t": "三轮测试的中位数 · 2026年12月26日"
     },
     "cmp:tldraw:trial.summary": {
-      "h": "e82f50511ed2",
-      "t": "**tldraw 和 Excalidraw 都感觉是瞬间完成**，每项任务都在三分之一秒或更短内完成，不过 Excalidraw 撤销更快，所以高了一个等级。AFFiNE 在同一个画板上明显落后，每次编辑都要几秒。"
+      "h": "db75a80f961a",
+      "t": "**tldraw 和 Excalidraw 在每项任务中都感觉即时**，不过 Excalidraw 撤销更快，因此高一个等级。在同一画板上，AFFiNE 明显落后。"
     },
     "cmp:tldraw:trial.method": {
       "h": "3db64b5809f0",

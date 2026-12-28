@@ -701,8 +701,8 @@
       "t": "Abrir, leer y editar un PDF"
     },
     "cmp:acrobat:add[0].summary": {
-      "h": "af56d2444088",
-      "t": "**PdfCraft guardó el libro editado antes que ONLYOFFICE, por unos segundos.** PdfCraft también abrió antes el libro grande. ONLYOFFICE fue más rápido al saltar entre páginas, pero solo por una fracción de segundo.\n\nONLYOFFICE obtuvo una C y PdfCraft una A en estas tres tareas. La prueba de Acrobat usó tareas diferentes, así que sus notas no son directamente comparables."
+      "h": "b3ab35418e85",
+      "t": "**PdfCraft guardó el libro editado y abrió el libro grande antes que ONLYOFFICE.** ONLYOFFICE solo fue ligeramente más rápido al saltar entre páginas.\n\nEn estas tres tareas, ONLYOFFICE obtuvo una C y PdfCraft una A. La prueba de Acrobat usó tareas distintas, así que sus notas no son directamente comparables."
     },
     "cmp:acrobat:add[0].method": {
       "h": "ef37a61da0e9",

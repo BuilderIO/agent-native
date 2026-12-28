@@ -1,7 +1,7 @@
 import type { Trial } from "../store-fieldwork";
 
 export const calendarSummary =
-  "**Agent-Native Calendar imported a full calendar in seconds. Thunderbird took nearly three minutes.** On the same Mac, Agent-Native Calendar also switched months faster, while Thunderbird was slightly quicker at finding events.";
+  "**Agent-Native Calendar imported a full calendar far sooner than Thunderbird.** On the same Mac, Agent-Native Calendar also switched months faster, while Thunderbird was slightly quicker at finding events.";
 export const calendarTrial: Trial = {
   graded: true,
   apart: true,
@@ -70,7 +70,7 @@ export const calendarTrial: Trial = {
 };
 
 const googleCalendarSummary =
-  "**Agent-Native Calendar found five events in about a third of the time Google Calendar needed.** Agent-Native Calendar ran locally. Google Calendar’s times include the internet connection.";
+  "**Agent-Native Calendar found events much sooner than Google Calendar.** Agent-Native Calendar ran locally. Google Calendar’s times include the internet connection.";
 
 const calendarPairGradeNote =
   "Google Calendar ran online and Agent-Native Calendar ran locally on the same Mac. We didn’t test the hosted edition of Agent-Native Calendar.";

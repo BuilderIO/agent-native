@@ -586,8 +586,8 @@
       "t": "Zeit vom Beenden des Diktats bis zum Erscheinen des Textes"
     },
     "cmp:wispr-flow:trial.summary": {
-      "h": "3db39b0f8b11",
-      "t": "Handy zeigte den endgültigen Text in unter 0.4 Sekunden, nachdem wir die Aufnahme gestoppt hatten. Wispr Flow brauchte für den kurzen Satz etwa eine halbe Sekunde und für jeden längeren Abschnitt jeweils knapp eine Sekunde. Die Geschwindigkeitsnote umfasst nur die Wartezeit auf den fertigen Text, nachdem wir die Tastenkombination losgelassen hatten, über drei Aufnahmen unterschiedlicher Länge. In allen drei Garten-Tests schrieb OpenWhispr „overlooking theoking the water“ statt „overlooking the water“. Handy, Hex und Wispr Flow trafen die Wörter bei allen neun Versuchen jeweils richtig. OpenWhispr gelang dies bei vier von neun."
+      "h": "a16b4c725c98",
+      "t": "Handy hat den endgültigen Text nach dem Stoppen der Aufnahme am schnellsten angezeigt, und Wispr Flow lag knapp dahinter. Die Geschwindigkeitsnote umfasst nur die Wartezeit auf den fertigen Text, nachdem wir das Tastenkürzel losgelassen haben. In allen drei Garten-Tests schrieb OpenWhispr “overlooking theoking the water” statt “overlooking the water”. Handy, Hex und Wispr Flow trafen die Wörter jedes Mal richtig. OpenWhispr nicht."
     },
     "cmp:wispr-flow:trial.method": {
       "h": "2f7d6b75c00a",

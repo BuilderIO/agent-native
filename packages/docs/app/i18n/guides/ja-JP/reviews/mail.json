@@ -409,8 +409,8 @@
       "t": "Agent-Native Mail の New Split Inbox フォームで、タブ名は Studio reviews、件名フィルターは「Studio review」です"
     },
     "rev:mail:perf": {
-      "h": "04f8ff3d62ea",
-      "t": "**Gmailは受信箱を約0.5秒早く表示しました。** どちらのアプリも直接リンクから長い会話を約2秒で開きました。"
+      "h": "70ad8eec836b",
+      "t": "**Gmail の方が受信トレイを早く表示しました。** 直接リンクから長い会話を開く速さは、両アプリでほぼ同じでした。"
     },
     "rev:mail:slides[1].alt": {
       "h": "dc801212e924",

@@ -369,12 +369,12 @@
       "t": "La nota de velocidad de StackEdit lo compara con Zettlr en un Mac. Typora no formaba parte de esta prueba."
     },
     "rev:stackedit:perf": {
-      "h": "97222351252a",
-      "t": "**Zettlr terminó las tres ediciones en menos de medio segundo cada una.** La mayor diferencia apareció al reemplazar una palabra en 5,881 lugares. StackEdit necesitó casi tres segundos para actualizar el texto y la vista previa con formato junto a él. Deshacer el cambio tomó otros dos segundos."
+      "h": "3eb6b84cc3a5",
+      "t": "**Zettlr terminó las tres ediciones casi al mismo tiempo.** La mayor diferencia apareció al reemplazar una palabra miles de veces, donde StackEdit tardó mucho más en actualizar el texto y la vista previa con formato junto a él, y en deshacer el cambio."
     },
     "rev:stackedit:perfText.summary": {
-      "h": "97222351252a",
-      "t": "**Zettlr terminó las tres ediciones en menos de medio segundo cada una.** La mayor diferencia apareció al reemplazar una palabra en 5,881 lugares. StackEdit necesitó casi tres segundos para actualizar el texto y la vista previa con formato junto a él. Deshacer el cambio tomó otros dos segundos."
+      "h": "3eb6b84cc3a5",
+      "t": "**Zettlr terminó las tres ediciones casi al mismo tiempo.** La mayor diferencia apareció al reemplazar una palabra miles de veces, donde StackEdit tardó mucho más en actualizar el texto y la vista previa con formato junto a él, y en deshacer el cambio."
     },
     "rev:stackedit:perfText.scope": {
       "h": "431cf2d0bd13",

@@ -409,8 +409,8 @@
       "t": "Le formulaire New Split Inbox dans Agent-Native Mail, avec Studio reviews comme nom d'onglet et « Studio review » comme filtre d'objet"
     },
     "rev:mail:perf": {
-      "h": "04f8ff3d62ea",
-      "t": "**Gmail a affiché la boîte de réception environ une demi-seconde plus tôt.** Les deux applications ont ouvert une longue conversation depuis un lien direct en environ deux secondes."
+      "h": "70ad8eec836b",
+      "t": "**Gmail a affiché la boîte de réception plus tôt.** Les deux applications ont ouvert une longue conversation depuis un lien direct à peu près aussi vite."
     },
     "rev:mail:slides[1].alt": {
       "h": "dc801212e924",

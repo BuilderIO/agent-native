@@ -557,8 +557,8 @@
       "t": "Clip Thunderbird : notre enregistrement d’un dossier Orders fictif - aucun vrai message."
     },
     "orig:superhuman:perf.summary": {
-      "h": "af0cc9dc2748",
-      "t": "Superhuman était plus rapide pour lire les nouveaux e-mails. La boîte de réception comme un message individuel s'ouvraient en moins d'une seconde. Agent-Native Mail était plus rapide pour retrouver d'anciens e-mails, en terminant sept recherches en moins d'un tiers du temps."
+      "h": "db6cc25060a1",
+      "t": "Superhuman était plus rapide pour lire les nouveaux e-mails, aussi bien dans la boîte de réception que dans un message isolé. Agent-Native Mail était bien plus rapide pour retrouver les anciens e-mails."
     },
     "orig:superhuman:perf.scope": {
       "h": "67559622f850",
@@ -581,8 +581,8 @@
       "t": "Cinq manches pour la boîte de réception et trois pour chaque autre tâche · Mac · 27 décembre 2026"
     },
     "cmp:superhuman:trial.summary": {
-      "h": "af0cc9dc2748",
-      "t": "Superhuman était plus rapide pour lire les nouveaux e-mails. La boîte de réception comme un message individuel s'ouvraient en moins d'une seconde. Agent-Native Mail était plus rapide pour retrouver d'anciens e-mails, en terminant sept recherches en moins d'un tiers du temps."
+      "h": "db6cc25060a1",
+      "t": "Superhuman était plus rapide pour lire les nouveaux e-mails, aussi bien dans la boîte de réception que dans un message isolé. Agent-Native Mail était bien plus rapide pour retrouver les anciens e-mails."
     },
     "cmp:superhuman:trial.method": {
       "h": "f295aaed30b8",

@@ -533,8 +533,8 @@
       "t": "打开月份、切换月份并查找事件"
     },
     "cmp:google-calendar:add[0].summary": {
-      "h": "e8cd3367d6a1",
-      "t": "**Agent-Native Calendar 找到五个活动所用的时间约为 Google Calendar 所需时间的三分之一。** Agent-Native Calendar 在本地运行。Google Calendar 的计时包含互联网连接时间。"
+      "h": "24a64a575c50",
+      "t": "**Agent-Native Calendar 查找活动的速度远快于 Google Calendar。** Agent-Native Calendar 在本地运行。Google Calendar 的时间包含网络连接的时间。"
     },
     "cmp:google-calendar:add[0].method": {
       "h": "fcf1764b3148",
@@ -565,8 +565,8 @@
       "t": "每项任务三轮 · 一台 Mac · 2026年12月27日"
     },
     "cmp:google-calendar:add[1].summary": {
-      "h": "6d7e8494cf11",
-      "t": "**Agent-Native Calendar 只用了几秒就导入了整个日历。Thunderbird 几乎花了三分钟。**在同一台 Mac 上，Agent-Native Calendar 切换月份也更快，而 Thunderbird 在查找活动方面稍快一些。"
+      "h": "347376540405",
+      "t": "**Agent-Native Calendar 导入完整日历的速度远快于 Thunderbird。** 在同一台 Mac 上，Agent-Native Calendar 切换月份也更快，而 Thunderbird 查找活动略快一些。"
     },
     "cmp:google-calendar:add[1].method": {
       "h": "a48a41fa4de1",

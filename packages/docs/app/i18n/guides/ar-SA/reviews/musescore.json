@@ -357,8 +357,8 @@
       "t": "إصدار Ultimate المدفوع. Sibelius علامة تجارية لـ Avid، التي لا علاقة لها بهذا الدليل."
     },
     "orig:sibelius:perf.summary": {
-      "h": "abb26c6a64aa",
-      "t": "**فتح MuseScore Studio نوتة طويلة بأسرع ما يمكن. وكان Sibelius First الأسرع في تغيير مقامها.** على Mac، نقل كلاهما المقام في أقل من ثانية وصدّر MIDI فوراً تقريباً. استغرق LilyPond مع Frescobaldi عدة ثوانٍ لفتح النوتة ونقل مقامها."
+      "h": "4c68c39033a3",
+      "t": "**فتح MuseScore Studio النوتة الموسيقية أسرع من غيره. وكان Sibelius First الأسرع في تغيير مقامها.** على Mac، نقل الاثنان المقام وصدّرا MIDI تقريبًا فورًا، بينما استغرق LilyPond مع Frescobaldi وقتًا أطول بكثير لفتحها ونقل مقامها.\n\nفي نوتة أطول بكثير، نقل Sibelius المقام أسرع بكثير، بينما فتح MuseScore ولصق أسرع بكثير."
     },
     "orig:sibelius:perf.scope": {
       "h": "b2708a5328cf",

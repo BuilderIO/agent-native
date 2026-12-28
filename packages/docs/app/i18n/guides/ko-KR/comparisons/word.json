@@ -1109,8 +1109,8 @@
       "t": "2,400쪽짜리 Word 문서를 편집하는 작업"
     },
     "cmp:word:add[0].summary": {
-      "h": "13be2ba058dc",
-      "t": "**LibreOffice Writer는 문서를 열고 마지막 줄을 편집하는 데 2.74초가 걸렸습니다. GenOffice Docs는 34.92초가 걸렸습니다.** GenOffice에서는 텍스트가 더 빨리 나타났지만 마지막 페이지까지 필요했습니다. 약 33초는 2,400페이지가 모두 불러와질 때까지 기다리는 데 사용됐습니다. 더 짧은 문서는 다르게 느껴질 수 있습니다.\n\nGenOffice Docs는 D등급을, LibreOffice Writer는 A등급을 받았습니다. 예시 Word 테스트에서는 서로 다른 파일과 작업을 사용했으므로 등급을 테스트 간에 비교할 수 없습니다."
+      "h": "957836a483bd",
+      "t": "**LibreOffice Writer는 긴 문서를 열고 마지막 줄을 편집하기까지 GenOffice Docs보다 훨씬 짧은 시간이 걸렸습니다.** GenOffice에서는 텍스트가 더 빨리 나타났지만, 필요한 것은 마지막 페이지였고 GenOffice는 문서 전체를 먼저 불러옵니다. 짧은 문서에서는 체감이 다를 수 있습니다.\n\nGenOffice Docs는 D, LibreOffice Writer는 A 등급을 받았습니다. 그림이 포함된 Word 테스트에서는 서로 다른 파일과 작업을 사용했으므로 테스트 간 등급은 비교할 수 없습니다."
     },
     "cmp:word:add[0].method": {
       "h": "2dc4e3c5370b",

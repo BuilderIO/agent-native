@@ -93,8 +93,8 @@
       "t": "Plano de Garden House abierto en QCAD Community con la capa de acristalamiento seleccionada en la lista de capas"
     },
     "rev:qcad:perf": {
-      "h": "6cc5cd87fc01",
-      "t": "**LibreCAD movió antes un dibujo grande, mientras que CADCraft lo abrió y creó el PDF antes.** Moverlo le llevó a AutoCAD unos diez segundos y a QCAD Community unos siete y medio. QCAD también fue el que más tardó en abrirlo y en crear el PDF."
+      "h": "a1a14ee23898",
+      "t": "**LibreCAD movió un dibujo grande en el menor tiempo, mientras que CADCraft lo abrió y creó el PDF antes.** QCAD Community tardó más en abrirlo y en crear el PDF."
     },
     "rev:qcad:method[0][0]": {
       "h": "4ad508650dcd",
@@ -493,8 +493,8 @@
       "t": "Plano de una planta de oficina en AutoCAD para Mac, con filas de escritorios, sillas verdes seleccionadas y una paleta de formas repetidas"
     },
     "orig:autocad:perf.summary": {
-      "h": "6cc5cd87fc01",
-      "t": "**LibreCAD movió antes un dibujo grande, mientras que CADCraft lo abrió y creó el PDF antes.** Moverlo le llevó a AutoCAD unos diez segundos y a QCAD Community unos siete y medio. QCAD también fue el que más tardó en abrirlo y en crear el PDF."
+      "h": "a1a14ee23898",
+      "t": "**LibreCAD movió un dibujo grande en el menor tiempo, mientras que CADCraft lo abrió y creó el PDF antes.** QCAD Community tardó más en abrirlo y en crear el PDF."
     },
     "orig:autocad:perf.scope": {
       "h": "b7be81ae8909",

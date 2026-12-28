@@ -1041,8 +1041,8 @@
       "t": "Editar y guardar un archivo Word de 116,000 palabras"
     },
     "cmp:google-docs:trial.summary": {
-      "h": "b4418ca68867",
-      "t": "**WordCraft y LibreOffice Writer reemplazaron una palabra 3,599 veces, lo deshicieron y guardaron un archivo Word antes que Google Docs en un Mac.** LibreOffice Writer fue el más rápido al reemplazar y guardar, y WordCraft al deshacer. Dejamos fuera el pegado porque el texto no aparecía en la edición web de WordCraft que publican sus creadores. En la versión que instala Get, una línea de texto sin formato se pegó con Command-V como debía."
+      "h": "25488a639852",
+      "t": "**WordCraft y LibreOffice Writer reemplazaron una palabra en todo un documento largo, la deshicieron y guardaron un archivo de Word antes que Google Docs en un Mac.** LibreOffice Writer fue el más rápido al reemplazar y guardar, y WordCraft al deshacer. Omitimos el pegado porque el texto no apareció en la edición web de WordCraft que publican sus creadores. En la versión que instala Get, una línea de texto sin formato se pegó con Command-V como debía."
     },
     "cmp:google-docs:trial.method": {
       "h": "4afb1eaa7405",
@@ -1061,8 +1061,8 @@
       "t": "Mediana de tres rondas por tarea · Mac · 27 de diciembre de 2026"
     },
     "cmp:google-docs:add[0].summary": {
-      "h": "7e37a119fb3c",
-      "t": "**LibreOffice Writer reemplazó una palabra 3.599 veces en menos de una quinta parte de segundo.** GenOffice Docs tardó unos 3 segundos, ONLYOFFICE 12 y Google Docs 14. Deshacer llevó de 2 a 3 segundos en las tres apps de escritorio y unos 7 en Google Docs."
+      "h": "c7af17027824",
+      "t": "**LibreOffice Writer reemplazó una palabra en todo un documento largo mucho antes que GenOffice Docs, ONLYOFFICE y Google Docs.** Las tres apps de escritorio también la deshicieron antes que Google Docs."
     },
     "cmp:google-docs:add[0].method": {
       "h": "70ea7bbe3e89",

@@ -1109,8 +1109,8 @@
       "t": "2,400 ページの Word ドキュメントの編集"
     },
     "cmp:word:add[0].summary": {
-      "h": "13be2ba058dc",
-      "t": "**LibreOffice Writer はドキュメントを開いて最終行を編集するまでに 2.74 秒かかりました。GenOffice Docs は 34.92 秒かかりました。** GenOffice ではテキストが早く表示されましたが、必要なのは最終ページでした。全 2,400 ページの読み込みを待つ時間に約 33 秒が費やされました。より短いドキュメントでは体感が異なる場合があります。\n\nGenOffice Docs は D、LibreOffice Writer は A という評価でした。図解された Word テストでは異なるファイルと作業を使用したため、評価をテスト間で比較することはできません。"
+      "h": "957836a483bd",
+      "t": "**LibreOffice Writer は長いドキュメントを開き、最終行の編集に取りかかるまでが GenOffice Docs より大幅に早かったです。** テキストは GenOffice の方が早く表示されましたが、必要だったのは最終ページで、GenOffice は先にドキュメント全体を読み込みます。短いドキュメントでは感じ方が異なるかもしれません。\n\nGenOffice Docs は D、LibreOffice Writer は A の評価でした。図解付きの Word テストでは別のファイルと作業を使ったため、テスト間で評価を比べることはできません。"
     },
     "cmp:word:add[0].method": {
       "h": "2dc4e3c5370b",

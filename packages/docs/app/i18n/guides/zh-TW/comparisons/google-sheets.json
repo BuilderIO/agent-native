@@ -677,8 +677,8 @@
       "t": "重新計算、貼上與排序一份 120,000 列的工作簿"
     },
     "cmp:google-sheets:trial.summary": {
-      "h": "25c5404c279f",
-      "t": "**GridCraft 重新計算 120,000 列的時間大約只有 Google Sheets 的三分之一。** Google Sheets 在重新整理資料方面更快。它排序試算表的時間不到一半，貼上 60,000 列也快了大約一秒。"
+      "h": "bcb02c7ea270",
+      "t": "**GridCraft 重新計算大型工作表的速度遠快於 Google Sheets。** Google Sheets 在重新排列資料方面較快：排序活頁簿與貼上列的速度都較快。"
     },
     "cmp:google-sheets:trial.method": {
       "h": "d618e60d8468",
@@ -689,8 +689,8 @@
       "t": "每項工作三輪的中位數 · Mac · 2026年12月28日"
     },
     "cmp:google-sheets:add[0].summary": {
-      "h": "657bcabb552e",
-      "t": "**在 Mac 上，GridCraft 在三項工作中都比 Univer Sheets 快。**Univer Sheets 重新計算約需 12 秒，貼上 60,000 列需 35 秒，排序需 14 秒。GridCraft 網頁版分別約為 2 秒、3.5 秒和 5 秒。"
+      "h": "c2ee164e78c0",
+      "t": "**在 Mac 上，GridCraft 在三項工作（重新計算、貼上與排序）中都快於 Univer Sheets。**"
     },
     "cmp:google-sheets:add[0].method": {
       "h": "7e6ffa76c6f9",

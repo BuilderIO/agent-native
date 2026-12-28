@@ -533,8 +533,8 @@
       "t": "Abrir un mes, moverse por los meses y buscar eventos"
     },
     "cmp:google-calendar:add[0].summary": {
-      "h": "e8cd3367d6a1",
-      "t": "**Agent-Native Calendar encontró cinco eventos en aproximadamente un tercio del tiempo que necesitó Google Calendar.** Agent-Native Calendar se ejecutó localmente. Los tiempos de Google Calendar incluyen la conexión a Internet."
+      "h": "24a64a575c50",
+      "t": "**Agent-Native Calendar encontró eventos mucho antes que Google Calendar.** Agent-Native Calendar se ejecutó en local. Los tiempos de Google Calendar incluyen la conexión a Internet."
     },
     "cmp:google-calendar:add[0].method": {
       "h": "fcf1764b3148",
@@ -565,8 +565,8 @@
       "t": "Tres rondas por trabajo · Un Mac · 27 de diciembre de 2026"
     },
     "cmp:google-calendar:add[1].summary": {
-      "h": "6d7e8494cf11",
-      "t": "**Agent-Native Calendar importó un calendario completo en segundos. Thunderbird tardó casi tres minutos.** En el mismo Mac, Agent-Native Calendar también cambió de mes más rápido, mientras que Thunderbird fue ligeramente más rápido al buscar eventos."
+      "h": "347376540405",
+      "t": "**Agent-Native Calendar importó un calendario completo mucho antes que Thunderbird.** En el mismo Mac, Agent-Native Calendar también cambió de mes más rápido, mientras que Thunderbird fue ligeramente más rápido para encontrar eventos."
     },
     "cmp:google-calendar:add[1].method": {
       "h": "a48a41fa4de1",

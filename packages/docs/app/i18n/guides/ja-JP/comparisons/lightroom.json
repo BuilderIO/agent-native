@@ -633,8 +633,8 @@
       "t": "Mac、Windows、Linux、Android で Lightroom Classic のカタログをインポートできるとする無料のオープンソースエディターを使いたいなら"
     },
     "orig:lightroom:perf.summary": {
-      "h": "d925cef13833",
-      "t": "私たちのテストでは、**Lightroom Classic は darktable の約2倍の速さで RAW 写真を書き出せました。** RawTherapeeは明らかに時間がかかり、LightCraftは開発元公式リリースにないクラッシュ修正を入れても数分かかることがあります。\n\n新しいフォルダを開く処理はdarktableとRawTherapeeがほぼ瞬時に感じられ、バッチの明るさ調整が最も速いのはdarktableです。"
+      "h": "d63f4a62e217",
+      "t": "私たちのテストでは、**Lightroom Classic は RAW 写真の書き出しが darktable よりはるかに早かったです。** RawTherapee は明らかに時間がかかり、LightCraft はさらに長く、制作元の正式版にはないクラッシュ修正版でも同様でした。\n\n新しいフォルダーを開く操作では darktable と RawTherapee がほぼ瞬時に感じられ、バッチの明るさ調整は darktable が最も速かったです。"
     },
     "orig:lightroom:perf.scope": {
       "h": "fc6d92ee8954",
@@ -889,8 +889,8 @@
       "t": "Cameraderie、2026"
     },
     "cmp:lightroom:trial.summary": {
-      "h": "d925cef13833",
-      "t": "私たちのテストでは、**Lightroom Classic は darktable の約2倍の速さで RAW 写真を書き出せました。** RawTherapeeは明らかに時間がかかり、LightCraftは開発元公式リリースにないクラッシュ修正を入れても数分かかることがあります。\n\n新しいフォルダを開く処理はdarktableとRawTherapeeがほぼ瞬時に感じられ、バッチの明るさ調整が最も速いのはdarktableです。"
+      "h": "d63f4a62e217",
+      "t": "私たちのテストでは、**Lightroom Classic は RAW 写真の書き出しが darktable よりはるかに早かったです。** RawTherapee は明らかに時間がかかり、LightCraft はさらに長く、制作元の正式版にはないクラッシュ修正版でも同様でした。\n\n新しいフォルダーを開く操作では darktable と RawTherapee がほぼ瞬時に感じられ、バッチの明るさ調整は darktable が最も速かったです。"
     },
     "cmp:lightroom:trial.method": {
       "h": "b3491c8dfe26",

@@ -373,8 +373,8 @@
       "t": "tldraw の代替アプリを比較"
     },
     "orig:tldraw:perf.summary": {
-      "h": "e82f50511ed2",
-      "t": "**tldrawとExcalidrawはいずれも瞬時に感じられました**。すべての作業を3分の1秒以下で終えましたが、Excalidrawの方が元に戻す処理が速く、1段階上の評価になりました。AFFiNEは同じボードで明らかに遅れ、編集ごとに数秒かかりました。"
+      "h": "db75a80f961a",
+      "t": "**tldraw と Excalidraw は、どの作業でも即座に感じられました。** Excalidraw の方が取り消しが速かったため、評価で 1 段階上になりました。同じボードでは AFFiNE が目に見えて遅れました。"
     },
     "orig:tldraw:perf.scope": {
       "h": "d647cce2abdc",
@@ -597,8 +597,8 @@
       "t": "3ラウンドの中央値 · 2026年12月26日"
     },
     "cmp:tldraw:trial.summary": {
-      "h": "e82f50511ed2",
-      "t": "**tldrawとExcalidrawはいずれも瞬時に感じられました**。すべての作業を3分の1秒以下で終えましたが、Excalidrawの方が元に戻す処理が速く、1段階上の評価になりました。AFFiNEは同じボードで明らかに遅れ、編集ごとに数秒かかりました。"
+      "h": "db75a80f961a",
+      "t": "**tldraw と Excalidraw は、どの作業でも即座に感じられました。** Excalidraw の方が取り消しが速かったため、評価で 1 段階上になりました。同じボードでは AFFiNE が目に見えて遅れました。"
     },
     "cmp:tldraw:trial.method": {
       "h": "3db64b5809f0",

@@ -101,8 +101,8 @@
       "t": "리비에라 해안선 뒤에서 해가 왼쪽으로 이동한 Compositor 화면"
     },
     "rev:compositor:perf": {
-      "h": "35d5243d7b34",
-      "t": "같은 Mac에서 **Compositor는 큰 Photoshop 파일을 열고 전체 크기 PNG를 내보내는 데 PhotoCraft가 걸린 시간의 약 절반만 걸렸습니다.** 레이어가 포함된 PSD 저장도 약 3분의 1초 더 빨랐습니다."
+      "h": "83e45d2b5490",
+      "t": "같은 Mac에서 **Compositor는 큰 Photoshop 파일을 열고 전체 크기 PNG를 내보내는 작업을 PhotoCraft보다 훨씬 빨리 끝냈습니다.** 레이어가 있는 PSD 저장도 조금 더 빨랐습니다."
     },
     "rev:compositor:method[0][0]": {
       "h": "3cbe3aa032c0",

@@ -421,8 +421,8 @@
       "t": "Ableton und Live sind Marken der Ableton AG, die mit diesem Ratgeber nicht verbunden ist."
     },
     "orig:ableton-live:perf.summary": {
-      "h": "58834fe0eea1",
-      "t": "**Helio und Ableton Live blieben auch bei einem sehr dichten Song flott.** openDAW ließ uns warten: Alle Noten zu verschieben dauerte etwa sieben Sekunden, das Speichern des Audios etwa sechzehn. Kleinere Songs fühlen sich vielleicht schneller an, aber wir haben keinen gemessen.\n\nDie Ergebnisse gelten für die Website von openDAW. „Get“ installiert eine andere Edition."
+      "h": "ac18dc5b229c",
+      "t": "**Helio und Ableton Live blieben bei einem sehr dichten Song flott.** openDAW ließ uns warten, wenn wir jede Note verschoben und das Audio gespeichert haben. Kleinere Songs fühlen sich vielleicht schneller an, aber wir haben keinen gemessen.\n\nDiese Ergebnisse gelten für die Website von openDAW. Mit „Get“ wird eine andere Edition installiert."
     },
     "orig:ableton-live:perf.scope": {
       "h": "02b6503b64f9",
@@ -581,8 +581,8 @@
       "t": "GitHub, 2025"
     },
     "cmp:ableton-live:trial.summary": {
-      "h": "58834fe0eea1",
-      "t": "**Helio und Ableton Live blieben auch bei einem sehr dichten Song flott.** openDAW ließ uns warten: Alle Noten zu verschieben dauerte etwa sieben Sekunden, das Speichern des Audios etwa sechzehn. Kleinere Songs fühlen sich vielleicht schneller an, aber wir haben keinen gemessen.\n\nDie Ergebnisse gelten für die Website von openDAW. „Get“ installiert eine andere Edition."
+      "h": "ac18dc5b229c",
+      "t": "**Helio und Ableton Live blieben bei einem sehr dichten Song flott.** openDAW ließ uns warten, wenn wir jede Note verschoben und das Audio gespeichert haben. Kleinere Songs fühlen sich vielleicht schneller an, aber wir haben keinen gemessen.\n\nDiese Ergebnisse gelten für die Website von openDAW. Mit „Get“ wird eine andere Edition installiert."
     },
     "cmp:ableton-live:trial.method": {
       "h": "86a37b726cdb",

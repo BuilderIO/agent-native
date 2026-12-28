@@ -97,8 +97,8 @@
       "t": "Die Summit Pass Karte in OpenPencil. Die korallenrote Füllung des EARLY ACCESS Abzeichens wird in der Farbauswahl zu Königsblau #4AB7FF gezogen und dann zu Korallenrot zurückgesetzt."
     },
     "rev:openpencil:perf": {
-      "h": "f087c9184a9f",
-      "t": "**FigCraft blieb bei allen drei Aufgaben flott.** Das Duplizieren einiger hundert Formen dauerte bei OpenPencil etwa zwölf Sekunden, und Agent-Native Design (von uns) stockte beim Einfügen einer großen Zeichnung am längsten.\n\nDer Bildexport fühlte sich bei allen drei schnell an, auch wenn Design etwa eine Sekunde brauchte."
+      "h": "7283a8976deb",
+      "t": "**FigCraft blieb bei allen drei Aufgaben flott.** OpenPencil war langsam beim Duplizieren vieler Formen, und Agent-Native Design (das wir entwickeln) stockte beim Einfügen einer großen Zeichnung am längsten.\n\nDas Exportieren eines Bilds fühlte sich bei allen dreien schnell an, wobei Design etwas langsamer war."
     },
     "rev:openpencil:method[0][0]": {
       "h": "b075618d4baa",
@@ -493,8 +493,8 @@
       "t": "für Teams, die einen Open-Source-Designserver und Prototypen möchten"
     },
     "orig:figma:perf.summary": {
-      "h": "f087c9184a9f",
-      "t": "**FigCraft blieb bei allen drei Aufgaben flott.** Das Duplizieren einiger hundert Formen dauerte bei OpenPencil etwa zwölf Sekunden, und Agent-Native Design (von uns) stockte beim Einfügen einer großen Zeichnung am längsten.\n\nDer Bildexport fühlte sich bei allen drei schnell an, auch wenn Design etwa eine Sekunde brauchte."
+      "h": "7283a8976deb",
+      "t": "**FigCraft blieb bei allen drei Aufgaben flott.** OpenPencil war langsam beim Duplizieren vieler Formen, und Agent-Native Design (das wir entwickeln) stockte beim Einfügen einer großen Zeichnung am längsten.\n\nDas Exportieren eines Bilds fühlte sich bei allen dreien schnell an, wobei Design etwas langsamer war."
     },
     "orig:figma:perf.scope": {
       "h": "99ae484e6bae",

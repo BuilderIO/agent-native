@@ -533,8 +533,8 @@
       "t": "فتح شهر والتنقل بين الأشهر والبحث عن الأحداث"
     },
     "cmp:google-calendar:add[0].summary": {
-      "h": "e8cd3367d6a1",
-      "t": "**عثر Agent-Native Calendar على خمسة أحداث في حوالي ثلث الوقت الذي احتاجه Google Calendar.** عمل Agent-Native Calendar محليًا. تشمل أوقات Google Calendar الاتصال بالإنترنت."
+      "h": "24a64a575c50",
+      "t": "**عثر Agent-Native Calendar على الأحداث أسرع بكثير من Google Calendar.** عمل Agent-Native Calendar محليًا. تتضمن أوقات Google Calendar الاتصال بالإنترنت."
     },
     "cmp:google-calendar:add[0].method": {
       "h": "fcf1764b3148",
@@ -565,8 +565,8 @@
       "t": "ثلاث جولات لكل مهمة · جهاز Mac واحد · 27 ديسمبر 2026"
     },
     "cmp:google-calendar:add[1].summary": {
-      "h": "6d7e8494cf11",
-      "t": "**استورد Agent-Native Calendar تقويماً كاملاً في ثوانٍ. استغرق Thunderbird قرابة ثلاث دقائق.** على الحاسوب نفسه، بدّل Agent-Native Calendar بين الأشهر أيضاً بسرعة أكبر، بينما كان Thunderbird أسرع قليلاً في العثور على الأحداث."
+      "h": "347376540405",
+      "t": "**استورد Agent-Native Calendar تقويمًا كاملًا أسرع بكثير من Thunderbird.** على الجهاز نفسه، بدّل Agent-Native Calendar بين الأشهر أسرع أيضًا، بينما كان Thunderbird أسرع قليلًا في العثور على الأحداث."
     },
     "cmp:google-calendar:add[1].method": {
       "h": "a48a41fa4de1",

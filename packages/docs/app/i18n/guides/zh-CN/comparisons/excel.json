@@ -573,8 +573,8 @@
       "t": "Microsoft Excel 中打开的 Microsoft Project Planner 模板"
     },
     "orig:excel:perf.summary": {
-      "h": "732831a12a39",
-      "t": "**GenOffice Sheets 打开大型工作簿所用时间不到 Excel 的一半。** LibreOffice Calc 用时是 Excel 的两倍多，GridCraft 接近三倍。\n\nExcel 和 GridCraft 几乎瞬间粘贴了大型表格，Calc 和 GenOffice Sheets 则用了几秒。保存最快的是 Excel，GenOffice Sheets 紧随其后。\n\n**较早的测试（12月22日）：** Calc 重新计算和筛选工作簿最快。Calc 和 GridCraft 的 Mac 应用排序比 Excel 快得多。这些结果不计入评级。"
+      "h": "ee0f9cdab8eb",
+      "t": "**GenOffice Sheets 打开大型工作簿的速度远快于 Excel**，LibreOffice Calc 和 GridCraft 则远远落后。\n\nExcel 和 GridCraft 几乎同时粘贴了大型表格，而 Calc 和 GenOffice Sheets 用时更长。保存最快的是 Excel，GenOffice Sheets 紧随其后。\n\n**较早的测试（12 月 22 日）：** Calc 重新计算和筛选工作簿最快。Calc 和 GridCraft 的 Mac 应用排序速度远快于 Excel。这些结果不计入等级。"
     },
     "orig:excel:perf.scope": {
       "h": "b43a49c636dd",
@@ -841,8 +841,8 @@
       "t": "打开、粘贴和保存大型工作簿"
     },
     "cmp:excel:trial.summary": {
-      "h": "732831a12a39",
-      "t": "**GenOffice Sheets 打开大型工作簿所用时间不到 Excel 的一半。** LibreOffice Calc 用时是 Excel 的两倍多，GridCraft 接近三倍。\n\nExcel 和 GridCraft 几乎瞬间粘贴了大型表格，Calc 和 GenOffice Sheets 则用了几秒。保存最快的是 Excel，GenOffice Sheets 紧随其后。\n\n**较早的测试（12月22日）：** Calc 重新计算和筛选工作簿最快。Calc 和 GridCraft 的 Mac 应用排序比 Excel 快得多。这些结果不计入评级。"
+      "h": "ee0f9cdab8eb",
+      "t": "**GenOffice Sheets 打开大型工作簿的速度远快于 Excel**，LibreOffice Calc 和 GridCraft 则远远落后。\n\nExcel 和 GridCraft 几乎同时粘贴了大型表格，而 Calc 和 GenOffice Sheets 用时更长。保存最快的是 Excel，GenOffice Sheets 紧随其后。\n\n**较早的测试（12 月 22 日）：** Calc 重新计算和筛选工作簿最快。Calc 和 GridCraft 的 Mac 应用排序速度远快于 Excel。这些结果不计入等级。"
     },
     "cmp:excel:trial.method": {
       "h": "9957f578b421",
@@ -861,8 +861,8 @@
       "t": "在 Mac 版 Excel 和 GridCraft 网页版中重新计算、粘贴和排序"
     },
     "cmp:excel:add[1].summary": {
-      "h": "5140506e752d",
-      "t": "**Excel 重新计算大型工作簿和粘贴大型表格通常都不到一秒。GridCraft 网页版每项大约需要三秒。** 对整个工作簿排序时，GridCraft 快了大约三秒。\n\n这项较早的测试不计入速度评级。"
+      "h": "4f029c242019",
+      "t": "**Excel 通常比 GridCraft 网页版更快地重新计算大型工作簿并粘贴大型表格。** GridCraft 对整个工作簿排序更快。\n\n这项较早的测试不计入速度等级。"
     },
     "cmp:excel:add[1].method": {
       "h": "b48efdb9b9b8",
@@ -973,8 +973,8 @@
       "t": "在 Linux 上打开、搜索和保存"
     },
     "cmp:excel:add[2].summary": {
-      "h": "ad6dfbdfac1f",
-      "t": "**在 Linux 上，Calc 找到每个匹配结果所用时间还不到 GenOffice Sheets 的一半。** GenOffice 保存副本略快一些，两款打开工作簿用时大约一样。\n\nLinux 等级只涵盖这三项任务，与 Mac 等级不可比。在 Excel 测试工作簿上，GenOffice 无法重算、排序或刷新数据透视表。"
+      "h": "88ac68c07617",
+      "t": "**在 Linux 上，Calc 找到每个匹配项的速度远快于 GenOffice Sheets。** GenOffice 保存副本略快，两者打开工作簿所用时间大致相同。\n\nLinux 的等级只涵盖这三项任务，与 Mac 等级不可比。在 Excel 测试工作簿上，GenOffice 无法重新计算、排序或刷新数据透视表。"
     },
     "cmp:excel:add[2].method": {
       "h": "0cf24f9e2ade",

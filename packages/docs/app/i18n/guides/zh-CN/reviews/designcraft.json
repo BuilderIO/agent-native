@@ -101,8 +101,8 @@
       "t": "DesignCraft 中示例杂志的封面。打开 Pages 面板会切换到双页文章跨页，再返回封面。"
     },
     "rev:designcraft:perf": {
-      "h": "0629665e660a",
-      "t": "**你要发送校样时，DesignCraft 省时最多。** 导出整本书的 PDF 的感觉大约比在 InDesign 里快六倍。\n\nDesignCraft 打开长书也明显更快，整本书查找替换在两款里都感觉很快。"
+      "h": "36516ae10bc2",
+      "t": "**发送校样时，DesignCraft 最能节省时间**，导出整本书 PDF 的速度比 InDesign 快得多。\n\nDesignCraft 打开长书也明显更快，而全书查找替换在两者中都感觉很快。"
     },
     "rev:designcraft:method[0][0]": {
       "h": "0f6d23ddbeaf",
@@ -457,8 +457,8 @@
       "t": "Adobe InDesign 2027，左侧页面是圣保罗大教堂的照片，右侧选中了两栏正文上方的标题框"
     },
     "orig:indesign:perf.summary": {
-      "h": "4d4e7318c253",
-      "t": "**发送校样时，DesignCraft 最省时间。**导出整本书的新 PDF 大约只需 2.5 秒，而 InDesign 接近 15 秒。\n\nDesignCraft 打开 IDML 文件也更快。对于小幅修改，差距就没那么明显了：两个应用在全书范围内替换一个词都只需大约一秒。"
+      "h": "36516ae10bc2",
+      "t": "**发送校样时，DesignCraft 最能节省时间**，导出整本书 PDF 的速度比 InDesign 快得多。\n\nDesignCraft 打开长书也明显更快，而全书查找替换在两者中都感觉很快。"
     },
     "orig:indesign:perf.scope": {
       "h": "0b066cf2a6d9",

@@ -753,8 +753,8 @@
       "t": "编辑一份 465 张幻灯片的演示文稿"
     },
     "cmp:pitch:add[0].summary": {
-      "h": "02af0c6fac37",
-      "t": "**在有 465 张幻灯片时，DeckCraft 在每项任务上都比 Pitch 快，只有一项例外：打开演示文稿。** 复制全部幻灯片，DeckCraft 用了 0.4 秒，Pitch 用了 2.2 秒。撤销这个操作，DeckCraft 用了 0.3 秒，Pitch 用了 2.2 秒。"
+      "h": "1e4678f4572c",
+      "t": "**对于超长演示文稿，除了打开操作，DeckCraft 在其他所有操作上都快于 Pitch。**"
     },
     "cmp:pitch:add[0].method": {
       "h": "b0c9eefa0ea8",

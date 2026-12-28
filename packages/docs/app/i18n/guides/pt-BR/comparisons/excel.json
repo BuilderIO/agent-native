@@ -573,8 +573,8 @@
       "t": "O modelo Project Planner da Microsoft aberto no Microsoft Excel"
     },
     "orig:excel:perf.summary": {
-      "h": "732831a12a39",
-      "t": "**O GenOffice Sheets abriu uma pasta de trabalho grande em menos da metade do tempo do Excel.** O LibreOffice Calc levou mais que o dobro do tempo do Excel, e o GridCraft quase o triplo.\n\nO Excel e o GridCraft colaram uma tabela grande quase na hora, enquanto o Calc e o GenOffice Sheets levaram alguns segundos. O Excel foi o mais rápido para salvar, com o GenOffice Sheets logo atrás.\n\n**Teste anterior, 22 de dezembro:** o Calc recalculou e filtrou a pasta de trabalho mais rápido. O Calc e o app para Mac do GridCraft a classificaram muito mais rápido que o Excel. Esses resultados não contam para as notas."
+      "h": "ee0f9cdab8eb",
+      "t": "**O GenOffice Sheets abriu uma pasta de trabalho grande muito antes do Excel**, com o LibreOffice Calc e o GridCraft bem atrás.\n\nO Excel e o GridCraft colaram uma tabela grande quase de imediato, enquanto o Calc e o GenOffice Sheets levaram mais tempo. O Excel foi o mais rápido para salvar, com o GenOffice Sheets logo atrás.\n\n**Teste anterior, 22 de dezembro:** o Calc recalculou e filtrou a pasta de trabalho mais rápido. O Calc e o app para Mac do GridCraft a ordenaram muito mais rápido que o Excel. Esses resultados não fazem parte das notas."
     },
     "orig:excel:perf.scope": {
       "h": "b43a49c636dd",
@@ -841,8 +841,8 @@
       "t": "Abrir, colar e salvar uma pasta de trabalho grande"
     },
     "cmp:excel:trial.summary": {
-      "h": "732831a12a39",
-      "t": "**O GenOffice Sheets abriu uma pasta de trabalho grande em menos da metade do tempo do Excel.** O LibreOffice Calc levou mais que o dobro do tempo do Excel, e o GridCraft quase o triplo.\n\nO Excel e o GridCraft colaram uma tabela grande quase na hora, enquanto o Calc e o GenOffice Sheets levaram alguns segundos. O Excel foi o mais rápido para salvar, com o GenOffice Sheets logo atrás.\n\n**Teste anterior, 22 de dezembro:** o Calc recalculou e filtrou a pasta de trabalho mais rápido. O Calc e o app para Mac do GridCraft a classificaram muito mais rápido que o Excel. Esses resultados não contam para as notas."
+      "h": "ee0f9cdab8eb",
+      "t": "**O GenOffice Sheets abriu uma pasta de trabalho grande muito antes do Excel**, com o LibreOffice Calc e o GridCraft bem atrás.\n\nO Excel e o GridCraft colaram uma tabela grande quase de imediato, enquanto o Calc e o GenOffice Sheets levaram mais tempo. O Excel foi o mais rápido para salvar, com o GenOffice Sheets logo atrás.\n\n**Teste anterior, 22 de dezembro:** o Calc recalculou e filtrou a pasta de trabalho mais rápido. O Calc e o app para Mac do GridCraft a ordenaram muito mais rápido que o Excel. Esses resultados não fazem parte das notas."
     },
     "cmp:excel:trial.method": {
       "h": "9957f578b421",
@@ -861,8 +861,8 @@
       "t": "Recalcular, colar e classificar no Excel para Mac e na edição web do GridCraft"
     },
     "cmp:excel:add[1].summary": {
-      "h": "5140506e752d",
-      "t": "**O Excel geralmente recalculava uma pasta de trabalho grande e colava uma tabela grande em menos de um segundo. A edição web do GridCraft precisou de cerca de três segundos para cada tarefa.** O GridCraft classificou toda a pasta de trabalho cerca de três segundos antes.\n\nEsse teste anterior não conta para as notas de velocidade."
+      "h": "4f029c242019",
+      "t": "**O Excel normalmente recalculou uma pasta de trabalho grande e colou uma tabela grande antes da edição web do GridCraft.** O GridCraft ordenou a pasta de trabalho inteira mais cedo.\n\nEsse teste anterior não faz parte das notas de velocidade."
     },
     "cmp:excel:add[1].method": {
       "h": "b48efdb9b9b8",
@@ -973,8 +973,8 @@
       "t": "Abertura, busca e salvamento no Linux"
     },
     "cmp:excel:add[2].summary": {
-      "h": "ad6dfbdfac1f",
-      "t": "**No Linux, o Calc encontrou todas as ocorrências em menos da metade do tempo que o GenOffice Sheets levou.** O GenOffice salvou uma cópia um pouco mais rápido, e abrir a pasta de trabalho levou cerca do mesmo tempo nos dois.\n\nAs notas do Linux cobrem apenas aquelas três tarefas e não são comparáveis às notas de Mac. Na pasta de trabalho de teste do Excel, o GenOffice falhou ao recalcular, ordenar ou atualizar uma Tabela Dinâmica."
+      "h": "88ac68c07617",
+      "t": "**No Linux, o Calc encontrou cada ocorrência bem antes do GenOffice Sheets.** O GenOffice salvou uma cópia um pouco mais rápido, e abrir a pasta de trabalho levou cerca do mesmo tempo nos dois.\n\nAs notas do Linux cobrem apenas essas três tarefas e não são comparáveis às notas do Mac. Na pasta de trabalho de teste do Excel, o GenOffice não conseguiu recalcular, ordenar nem atualizar uma Tabela Dinâmica."
     },
     "cmp:excel:add[2].method": {
       "h": "0cf24f9e2ade",

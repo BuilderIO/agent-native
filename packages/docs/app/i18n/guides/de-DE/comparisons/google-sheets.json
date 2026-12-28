@@ -677,8 +677,8 @@
       "t": "Neuberechnung, Einfügen und Sortieren einer Arbeitsmappe mit 120.000 Zeilen"
     },
     "cmp:google-sheets:trial.summary": {
-      "h": "25c5404c279f",
-      "t": "**GridCraft berechnete 120.000 Zeilen in etwa einem Drittel der Zeit neu, die Google Sheets brauchte.** Google Sheets war beim Umordnen von Daten schneller. Es sortierte die Arbeitsmappe in weniger als der Hälfte der Zeit und fügte 60.000 Zeilen etwa eine Sekunde früher ein."
+      "h": "bcb02c7ea270",
+      "t": "**GridCraft hat ein großes Tabellenblatt deutlich schneller neu berechnet als Google Sheets.** Google Sheets war beim Umordnen von Daten schneller: Es sortierte die Arbeitsmappe und fügte Zeilen früher ein."
     },
     "cmp:google-sheets:trial.method": {
       "h": "d618e60d8468",
@@ -689,8 +689,8 @@
       "t": "Median von drei Durchgängen pro Aufgabe · Mac · 28. Dezember 2026"
     },
     "cmp:google-sheets:add[0].summary": {
-      "h": "657bcabb552e",
-      "t": "**Auf dem Mac war GridCraft bei allen drei Aufgaben schneller als Univer Sheets.** Univer Sheets brauchte etwa 12 Sekunden zum Neuberechnen, 35 zum Einfügen von 60.000 Zeilen und 14 zum Sortieren. Die Webversion von GridCraft brauchte etwa 2, 3,5 und 5."
+      "h": "c2ee164e78c0",
+      "t": "**GridCraft war auf einem Mac bei allen drei Aufgaben schneller als Univer Sheets**: Neuberechnen, Einfügen und Sortieren."
     },
     "cmp:google-sheets:add[0].method": {
       "h": "7e6ffa76c6f9",

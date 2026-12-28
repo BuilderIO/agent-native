@@ -333,8 +333,8 @@
       "t": "Notas de Apple con #coast y #packing seleccionados y dos notas coincidentes, Friday at the shore y Saturday picnic"
     },
     "orig:apple-notes:perf.summary": {
-      "h": "b1ae652c95e6",
-      "t": "**Apple Notes abrió una nota muy larga casi al instante. AFFiNE tardó unos 18 segundos.** Memos la abrió en menos de un segundo y fue la más rápida al pegarla y guardarla. El mismo pegado y guardado tardó varios minutos en AFFiNE. Apple Notes y Memos también encontraron una palabra más rápido. Las notas más cortas pueden sentirse mucho más parecidas."
+      "h": "dde0ce7e3ebd",
+      "t": "**Apple Notes abrió una nota muy larga casi al instante, muy por delante de AFFiNE.** Memos también la abrió rápido y fue el más veloz al pegarla y guardarla, algo que tardó mucho más en AFFiNE. Apple Notes y Memos también encontraron una palabra más rápido. En notas más cortas, la diferencia puede parecer mucho menor."
     },
     "orig:apple-notes:perf.scope": {
       "h": "56cebcac6600",
@@ -489,8 +489,8 @@
       "t": "GitHub, 2026"
     },
     "cmp:apple-notes:trial.summary": {
-      "h": "b1ae652c95e6",
-      "t": "**Apple Notes abrió una nota muy larga casi al instante. AFFiNE tardó unos 18 segundos.** Memos la abrió en menos de un segundo y fue la más rápida al pegarla y guardarla. El mismo pegado y guardado tardó varios minutos en AFFiNE. Apple Notes y Memos también encontraron una palabra más rápido. Las notas más cortas pueden sentirse mucho más parecidas."
+      "h": "dde0ce7e3ebd",
+      "t": "**Apple Notes abrió una nota muy larga casi al instante, muy por delante de AFFiNE.** Memos también la abrió rápido y fue el más veloz al pegarla y guardarla, algo que tardó mucho más en AFFiNE. Apple Notes y Memos también encontraron una palabra más rápido. En notas más cortas, la diferencia puede parecer mucho menor."
     },
     "cmp:apple-notes:trial.method": {
       "h": "64d29b07a0d8",

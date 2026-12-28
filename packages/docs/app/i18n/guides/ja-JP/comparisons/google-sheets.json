@@ -677,8 +677,8 @@
       "t": "120,000行のワークブックを再計算し、貼り付け、並べ替え"
     },
     "cmp:google-sheets:trial.summary": {
-      "h": "25c5404c279f",
-      "t": "**GridCraft は Google Sheets が必要とした時間の約 3 分の 1 で 120,000 行を再計算しました。** Google Sheets の方がデータを並べ替えるのは速かったです。ワークブックの並べ替えは半分未満の時間で終わり、60,000 行の貼り付けも約 1 秒速く終わりました。"
+      "h": "bcb02c7ea270",
+      "t": "**大きなシートの再計算は、GridCraft が Google Sheets よりはるかに早かったです。** データの並べ替えは Google Sheets の方が速く、ブックの並べ替えと行の貼り付けを早く終えました。"
     },
     "cmp:google-sheets:trial.method": {
       "h": "d618e60d8468",
@@ -689,8 +689,8 @@
       "t": "各作業3回の中央値 · Mac · 2026年12月28日"
     },
     "cmp:google-sheets:add[0].summary": {
-      "h": "657bcabb552e",
-      "t": "**Macでは、3つの作業すべてでGridCraftがUniver Sheetsより速い結果でした。**Univer Sheetsは再計算に約12秒、60,000行の貼り付けに35秒、並べ替えに14秒かかりました。GridCraftのWeb版は約2秒、3.5秒、5秒でした。"
+      "h": "c2ee164e78c0",
+      "t": "**Mac では、GridCraft は再計算、貼り付け、並べ替えの 3 つすべてで Univer Sheets より速かったです。**"
     },
     "cmp:google-sheets:add[0].method": {
       "h": "7e6ffa76c6f9",

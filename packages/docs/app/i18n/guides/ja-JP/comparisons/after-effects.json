@@ -593,8 +593,8 @@
       "t": "Hashnode, 2026"
     },
     "orig:after-effects:perf.summary": {
-      "h": "96d503c6ebb0",
-      "t": "**EffectCraft ではレンダリングがはるかに遅くなるとみておいてください。** レンダリングは After Effects の約 10 倍の時間がかかりましたが、プレビューの構築とステップ移動は近い値でした。\n\nこれらの計測では図形のみのアニメーション 1 件を使用したため、ビデオ、テキスト、エフェクトを含むプロジェクトでは挙動が異なる場合があります。"
+      "h": "9f9d8c842afe",
+      "t": "**EffectCraft ではレンダリングがかなり遅くなる想定でお考えください。** レンダリングでは After Effects が大きくリードしましたが、プレビューの作成と送りは差が小さめでした。\n\nこの計測は図形のみのアニメーション 1 本で行ったため、動画、テキスト、エフェクトを含むプロジェクトでは異なる動きをする可能性があります。"
     },
     "orig:after-effects:perf.scope": {
       "h": "b8e3637e53ec",
@@ -621,8 +621,8 @@
       "t": "Mac 上の After Effects と EffectCraft"
     },
     "cmp:after-effects:trial.summary": {
-      "h": "96d503c6ebb0",
-      "t": "**EffectCraft ではレンダリングがはるかに遅くなるとみておいてください。** レンダリングは After Effects の約 10 倍の時間がかかりましたが、プレビューの構築とステップ移動は近い値でした。\n\nこれらの計測では図形のみのアニメーション 1 件を使用したため、ビデオ、テキスト、エフェクトを含むプロジェクトでは挙動が異なる場合があります。"
+      "h": "9f9d8c842afe",
+      "t": "**EffectCraft ではレンダリングがかなり遅くなる想定でお考えください。** レンダリングでは After Effects が大きくリードしましたが、プレビューの作成と送りは差が小さめでした。\n\nこの計測は図形のみのアニメーション 1 本で行ったため、動画、テキスト、エフェクトを含むプロジェクトでは異なる動きをする可能性があります。"
     },
     "cmp:after-effects:trial.method": {
       "h": "f88456ae385d",
@@ -649,8 +649,8 @@
       "t": "各作業3回の中央値 · Mac · 2026年12月27日"
     },
     "cmp:after-effects:add[0].summary": {
-      "h": "15ec06cd865e",
-      "t": "**Macでは、HyperFramesはこれらの動画をEffectCraftのWeb版の約2～5倍の速さで書き出しました。**かかった時間はHyperFramesが5.5～19秒、EffectCraftが16～92秒です。"
+      "h": "eeaa957b11b3",
+      "t": "**Mac では、HyperFrames はこれらの動画を EffectCraft のウェブ版よりはるかに速くレンダリングしました。**"
     },
     "cmp:after-effects:add[0].method": {
       "h": "3cf9a4ada665",

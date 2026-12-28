@@ -649,8 +649,8 @@
       "t": "لخط زمني مغناطيسي يمكنك تفعيله، بحسب مطوّري Concat"
     },
     "orig:final-cut-pro:perf.summary": {
-      "h": "e6c5d9d89e5c",
-      "t": "**صدّر Final Cut Pro أسرع بكثير من المحررات المجانية.** استغرق تصدير فيلم مدته دقيقة إلى ProRes نحو 6 ثوانٍ فيه، و17 في Kdenlive، و32 في Shotcut، و74 في FilmCraft.\n\nكان FilmCraft الأسرع في فتح مشروع مدته عشر دقائق والتنقل داخله."
+      "h": "7f624e7c91fc",
+      "t": "**صدّر Final Cut Pro أسرع بكثير من المحررات المجانية.**\n\nكان FilmCraft الأسرع في فتح مشروع طويل والتنقل داخله."
     },
     "orig:final-cut-pro:perf.scope": {
       "h": "687ff6d246bd",
@@ -853,8 +853,8 @@
       "t": "متجر تطبيقات Linux، مايو 2026"
     },
     "cmp:final-cut-pro:trial.summary": {
-      "h": "e6c5d9d89e5c",
-      "t": "**صدّر Final Cut Pro أسرع بكثير من المحررات المجانية.** استغرق تصدير فيلم مدته دقيقة إلى ProRes نحو 6 ثوانٍ فيه، و17 في Kdenlive، و32 في Shotcut، و74 في FilmCraft.\n\nكان FilmCraft الأسرع في فتح مشروع مدته عشر دقائق والتنقل داخله."
+      "h": "7f624e7c91fc",
+      "t": "**صدّر Final Cut Pro أسرع بكثير من المحررات المجانية.**\n\nكان FilmCraft الأسرع في فتح مشروع طويل والتنقل داخله."
     },
     "cmp:final-cut-pro:trial.method": {
       "h": "bc658f622c70",
@@ -865,8 +865,8 @@
       "t": "تصدير فيلم مكتمل"
     },
     "cmp:final-cut-pro:add[0].summary": {
-      "h": "4a6e03b85f38",
-      "t": "**Final Cut Pro أسرع بكثير في التصدير.** استغرق تصدير فيلم مدته خمس دقائق 43 ثانية، مقارنة بـ 99 ثانية في Kdenlive و186 ثانية في Shotcut."
+      "h": "eff4901a8155",
+      "t": "**Final Cut Pro أسرع بكثير في التصدير** من Kdenlive وShotcut."
     },
     "cmp:final-cut-pro:add[0].method": {
       "h": "dc553e8a87de",

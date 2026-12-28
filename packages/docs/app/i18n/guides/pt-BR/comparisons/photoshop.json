@@ -645,8 +645,8 @@
       "t": "CC0 1.0"
     },
     "cmp:photoshop:trial.summary": {
-      "h": "35d5243d7b34",
-      "t": "No mesmo Mac, **o Compositor abriu um arquivo grande do Photoshop e exportou um PNG em tamanho real em cerca de metade do tempo que o PhotoCraft levou.** Ele também salvou um PSD em camadas mais rápido, por cerca de um terço de segundo."
+      "h": "83e45d2b5490",
+      "t": "No mesmo Mac, **o Compositor abriu um arquivo grande do Photoshop e exportou um PNG em tamanho real muito antes do PhotoCraft.** Ele também salvou um PSD com camadas um pouco mais rápido."
     },
     "cmp:photoshop:trial.method": {
       "h": "16e4afc8b87e",
@@ -757,8 +757,8 @@
       "t": "Photoshop, GIMP e PhotoCraft em um Mac"
     },
     "cmp:photoshop:add[2].summary": {
-      "h": "9c70f861e1d1",
-      "t": "**O Photoshop foi o mais rápido nas três tarefas.** O Photoshop exportou o PNG em menos da metade do tempo de qualquer app gratuito. O GIMP e a edição web do PhotoCraft abriram o PSD em tempo quase igual. O PhotoCraft foi mais rápido para redimensioná-lo, enquanto o GIMP foi mais rápido para exportá-lo."
+      "h": "30ff0f0e5c7c",
+      "t": "**O Photoshop foi o mais rápido nas três tarefas**, e bem à frente na exportação do PNG. O GIMP e a edição web do PhotoCraft abriram o PSD quase na mesma velocidade. O PhotoCraft foi mais rápido para redimensioná-lo, enquanto o GIMP foi mais rápido para exportá-lo."
     },
     "cmp:photoshop:add[2].method": {
       "h": "98f7df8949f2",
@@ -769,8 +769,8 @@
       "t": "Um script executou as tarefas do Photoshop, portanto seus tempos excluem menus e caixas de diálogo. Executamos o GIMP e o PhotoCraft pelo teclado e mouse."
     },
     "cmp:photoshop:add[1].summary": {
-      "h": "fdf4f8dd115c",
-      "t": "**O Compositor abriu um PSD grande e salvou um PNG em tamanho real antes do Photoshop em um Mac.** Reduzir à metade levou cerca de um segundo nos dois."
+      "h": "fc319e54cdd7",
+      "t": "**O Compositor abriu um PSD grande e salvou um PNG em tamanho real antes do Photoshop em um Mac.** Reduzir pela metade levou cerca do mesmo tempo nos dois."
     },
     "cmp:photoshop:add[1].method": {
       "h": "ab532e6b4868",

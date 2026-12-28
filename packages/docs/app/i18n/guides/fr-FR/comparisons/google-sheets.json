@@ -677,8 +677,8 @@
       "t": "Recalcul, collage et tri d’un classeur de 120 000 lignes"
     },
     "cmp:google-sheets:trial.summary": {
-      "h": "25c5404c279f",
-      "t": "**GridCraft a recalculé 120 000 lignes en environ un tiers du temps de Google Sheets.** Google Sheets était plus rapide pour réorganiser les données. Il a trié le classeur en moins de la moitié du temps et collé 60 000 lignes environ une seconde plus tôt."
+      "h": "bcb02c7ea270",
+      "t": "**GridCraft a recalculé une grande feuille bien plus vite que Google Sheets.** Google Sheets a été plus rapide pour réorganiser les données : il a trié le classeur et collé des lignes plus tôt."
     },
     "cmp:google-sheets:trial.method": {
       "h": "d618e60d8468",
@@ -689,8 +689,8 @@
       "t": "Médiane de trois séries par tâche · Mac · 28 décembre 2026"
     },
     "cmp:google-sheets:add[0].summary": {
-      "h": "657bcabb552e",
-      "t": "**Sur Mac, GridCraft a été plus rapide qu’Univer Sheets pour les trois tâches.** Univer Sheets a mis environ 12 secondes pour recalculer, 35 pour coller 60 000 lignes et 14 pour trier. La version web de GridCraft a mis environ 2, 3,5 et 5."
+      "h": "c2ee164e78c0",
+      "t": "**Sur Mac, GridCraft a été plus rapide qu'Univer Sheets sur les trois tâches** : recalcul, collage et tri."
     },
     "cmp:google-sheets:add[0].method": {
       "h": "7e6ffa76c6f9",

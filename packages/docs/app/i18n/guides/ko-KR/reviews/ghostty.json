@@ -101,8 +101,8 @@
       "t": "Git 로그 위에 Ghostty 명령어 팔레트가 열린 모습. split typed와 matching 작업이 목록에 표시됩니다"
     },
     "rev:ghostty:perf": {
-      "h": "cb0b177082e4",
-      "t": "**Ghostty는 방대한 출력을 Warp보다 훨씬 더 빠르게 처리했습니다.** 거대한 서버 로그는 Ghostty가 약 1분, Warp가 6분이 넘게 걸렸습니다. 색상이 있는 출력과 일본어 텍스트도 Ghostty가 더 빨랐습니다."
+      "h": "be55ce466205",
+      "t": "**Ghostty는 색상이 있는 출력과 일본어 텍스트를 포함한 방대한 출력을 Warp보다 훨씬 빨리 처리했습니다.**"
     },
     "rev:ghostty:method[0][0]": {
       "h": "ffa316e2a66c",
@@ -453,8 +453,8 @@
       "t": "Mac, Linux, Windows에서 터미널 하나를 사용하려는 분께"
     },
     "orig:warp:perf.summary": {
-      "h": "828dcdaa0b0b",
-      "t": "**Ghostty는 방대한 서버 로그를 약 1분 만에 처리했습니다.** Warp는 6분 넘게 걸렸습니다. Ghostty는 색상 출력과 일본어 텍스트도 더 빨리 처리했습니다. 모두 전체 화면 모드에서 스크롤 기록을 남기지 않고 진행했습니다."
+      "h": "be55ce466205",
+      "t": "**Ghostty는 색상이 있는 출력과 일본어 텍스트를 포함한 방대한 출력을 Warp보다 훨씬 빨리 처리했습니다.**"
     },
     "orig:warp:perf.scope": {
       "h": "57778abae4c2",

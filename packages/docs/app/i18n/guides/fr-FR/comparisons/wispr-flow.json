@@ -586,8 +586,8 @@
       "t": "Délai entre l'arrêt de la dictée et l'affichage du texte"
     },
     "cmp:wispr-flow:trial.summary": {
-      "h": "3db39b0f8b11",
-      "t": "Handy a affiché le texte final en moins de 0.4 seconde après l'arrêt de l'enregistrement. Wispr Flow a mis environ une demi-seconde pour la phrase courte et juste moins d'une seconde pour chaque passage plus long. La note de vitesse couvre uniquement l'attente du texte terminé après le relâchement du raccourci, sur trois enregistrements de longueurs différentes. Dans les trois tests du jardin, OpenWhispr a écrit “overlooking theoking the water” au lieu de “overlooking the water”. Handy, Hex et Wispr Flow ont obtenu les mots corrects dans les neuf essais chacun. OpenWhispr l'a fait dans quatre essais sur neuf."
+      "h": "a16b4c725c98",
+      "t": "Handy a affiché le texte final le plus vite après l'arrêt de l'enregistrement, et Wispr Flow n'était pas loin derrière. La note de vitesse ne couvre que l'attente du texte final après le relâchement du raccourci. Dans les trois tests du jardin, OpenWhispr a écrit “overlooking theoking the water” au lieu de “overlooking the water”. Handy, Hex et Wispr Flow ont toujours reconnu les mots correctement. OpenWhispr non."
     },
     "cmp:wispr-flow:trial.method": {
       "h": "2f7d6b75c00a",

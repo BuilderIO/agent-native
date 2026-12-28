@@ -481,8 +481,8 @@
       "t": "Un brouillon Gmail non envoyé avec l'ordre du jour d'un atelier de design"
     },
     "orig:gmail:perf.summary": {
-      "h": "04f8ff3d62ea",
-      "t": "**Gmail a affiché la boîte de réception environ une demi-seconde plus tôt.** Les deux applications ont ouvert une longue conversation depuis un lien direct en environ deux secondes."
+      "h": "70ad8eec836b",
+      "t": "**Gmail a affiché la boîte de réception plus tôt.** Les deux applications ont ouvert une longue conversation depuis un lien direct à peu près aussi vite."
     },
     "orig:gmail:perf.method": {
       "h": "c7aa8e43fcc7",
@@ -493,8 +493,8 @@
       "t": "Les temps incluent le réseau et les serveurs. Le navigateur a pu réutiliser des données en cache. La recherche Gmail variait de 2,33 à 5,97 secondes et la boîte de réception de Mail de 1,46 à 2,30 secondes. À deux reprises, un raccourci dans Mail n'a pas réussi à afficher le message dans les 24 secondes. Pour les cinq passages chronométrés, nous avons utilisé le lien que Mail a créé lorsque nous avons ouvert la conversation. Mail a obtenu 90,84 (A). Retirer un passage à la fois donnait de 86,99 à 90,77, avec un B dans quatre des cinq cas."
     },
     "cmp:gmail:trial.summary": {
-      "h": "04f8ff3d62ea",
-      "t": "**Gmail a affiché la boîte de réception environ une demi-seconde plus tôt.** Les deux applications ont ouvert une longue conversation depuis un lien direct en environ deux secondes."
+      "h": "70ad8eec836b",
+      "t": "**Gmail a affiché la boîte de réception plus tôt.** Les deux applications ont ouvert une longue conversation depuis un lien direct à peu près aussi vite."
     },
     "cmp:gmail:trial.method": {
       "h": "f06ff4209288",

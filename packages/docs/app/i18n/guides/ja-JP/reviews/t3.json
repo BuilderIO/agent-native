@@ -513,12 +513,12 @@
       "t": "Bluesky, 2026"
     },
     "rev:t3:perf": {
-      "h": "9c32db92a2ad",
-      "t": "**T3 Code は非常に大きいファイルを Conductor の10倍以上の速さでターミナルに表示しました。** プロジェクトの再度開く操作は Conductor が最速でした。クローンは Conductor と T3 Code が Emdash の半分未満の時間で終えました。"
+      "h": "afa27303984d",
+      "t": "**T3 Code は、非常に大きなファイルをターミナルに表示するのが Conductor よりはるかに早かったです。** プロジェクトの再度開く操作は Conductor が最も速かったです。Conductor と T3 Code は、クローンを Emdash よりはるかに早く完了しました。"
     },
     "rev:t3:perfText.summary": {
-      "h": "9c32db92a2ad",
-      "t": "**T3 Code は非常に大きいファイルを Conductor の10倍以上の速さでターミナルに表示しました。** プロジェクトの再度開く操作は Conductor が最速でした。クローンは Conductor と T3 Code が Emdash の半分未満の時間で終えました。"
+      "h": "afa27303984d",
+      "t": "**T3 Code は、非常に大きなファイルをターミナルに表示するのが Conductor よりはるかに早かったです。** プロジェクトの再度開く操作は Conductor が最も速かったです。Conductor と T3 Code は、クローンを Emdash よりはるかに早く完了しました。"
     },
     "rev:t3:perfText.scope": {
       "h": "18bbff5f9773",
@@ -537,8 +537,8 @@
       "t": "アプリの計測方法と全回の結果"
     },
     "orig:conductor:perf.summary": {
-      "h": "9c32db92a2ad",
-      "t": "**T3 Code は非常に大きいファイルを Conductor の10倍以上の速さでターミナルに表示しました。** プロジェクトの再度開く操作は Conductor が最速でした。クローンは Conductor と T3 Code が Emdash の半分未満の時間で終えました。"
+      "h": "afa27303984d",
+      "t": "**T3 Code は、非常に大きなファイルをターミナルに表示するのが Conductor よりはるかに早かったです。** プロジェクトの再度開く操作は Conductor が最も速かったです。Conductor と T3 Code は、クローンを Emdash よりはるかに早く完了しました。"
     },
     "orig:conductor:perf.method": {
       "h": "203da092744b",

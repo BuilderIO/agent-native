@@ -513,12 +513,12 @@
       "t": "Bluesky، 2026"
     },
     "rev:t3:perf": {
-      "h": "9c32db92a2ad",
-      "t": "**عرض T3 Code ملفًا كبيرًا جدًا في طرفيته أسرع من Conductor بأكثر من عشر مرات.** وكان Conductor الأسرع في إعادة فتح مشروع. واستنسخ Conductor وT3 Code مشروعًا في أقل من نصف وقت Emdash."
+      "h": "afa27303984d",
+      "t": "**عرض T3 Code ملفًا كبيرًا جدًا في طرفيته أسرع بكثير من Conductor.** أعاد Conductor فتح مشروع أسرع من غيره. واستنسخ Conductor وT3 Code أحدهما أسرع بكثير من Emdash."
     },
     "rev:t3:perfText.summary": {
-      "h": "9c32db92a2ad",
-      "t": "**عرض T3 Code ملفًا كبيرًا جدًا في طرفيته أسرع من Conductor بأكثر من عشر مرات.** وكان Conductor الأسرع في إعادة فتح مشروع. واستنسخ Conductor وT3 Code مشروعًا في أقل من نصف وقت Emdash."
+      "h": "afa27303984d",
+      "t": "**عرض T3 Code ملفًا كبيرًا جدًا في طرفيته أسرع بكثير من Conductor.** أعاد Conductor فتح مشروع أسرع من غيره. واستنسخ Conductor وT3 Code أحدهما أسرع بكثير من Emdash."
     },
     "rev:t3:perfText.scope": {
       "h": "18bbff5f9773",
@@ -537,8 +537,8 @@
       "t": "كيف قسنا توقيت التطبيقات، وكل تشغيل"
     },
     "orig:conductor:perf.summary": {
-      "h": "9c32db92a2ad",
-      "t": "**عرض T3 Code ملفًا كبيرًا جدًا في طرفيته أسرع من Conductor بأكثر من عشر مرات.** وكان Conductor الأسرع في إعادة فتح مشروع. واستنسخ Conductor وT3 Code مشروعًا في أقل من نصف وقت Emdash."
+      "h": "afa27303984d",
+      "t": "**عرض T3 Code ملفًا كبيرًا جدًا في طرفيته أسرع بكثير من Conductor.** أعاد Conductor فتح مشروع أسرع من غيره. واستنسخ Conductor وT3 Code أحدهما أسرع بكثير من Emdash."
     },
     "orig:conductor:perf.method": {
       "h": "203da092744b",

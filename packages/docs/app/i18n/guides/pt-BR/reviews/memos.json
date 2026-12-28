@@ -85,8 +85,8 @@
       "t": "**Escolha um servidor em que você confia.** Quem o opera pode ler até mesmo notas marcadas como privadas, e manter seu próprio servidor significa gerenciar atualizações e backups."
     },
     "rev:memos:perf": {
-      "h": "b1ae652c95e6",
-      "t": "**O Apple Notes abriu uma nota muito longa quase instantaneamente. O AFFiNE levou cerca de 18 segundos.** O Memos a abriu em menos de um segundo e foi o mais rápido para colar e salvá-la. A mesma colagem e salvamento levou vários minutos no AFFiNE. O Apple Notes e o Memos também encontraram uma palavra mais rápido. Notas mais curtas podem parecer muito mais próximas."
+      "h": "dde0ce7e3ebd",
+      "t": "**O Apple Notes abriu uma nota muito longa quase instantaneamente, bem à frente do AFFiNE.** O Memos também a abriu rápido e foi o mais veloz para colar e salvar, o que levou bem mais tempo no AFFiNE. O Apple Notes e o Memos também encontraram uma palavra mais rápido. Em notas mais curtas, a diferença pode parecer bem menor."
     },
     "rev:memos:method[0][0]": {
       "h": "005524f72f14",
@@ -321,8 +321,8 @@
       "t": "Apple Notes com #coast e #packing selecionadas e duas notas correspondentes: sexta-feira à beira-mar e piquenique no sábado"
     },
     "orig:apple-notes:perf.summary": {
-      "h": "c3336ca8e274",
-      "t": "**O Apple Notes abriu uma nota com cerca de 176,000 palavras em 0.14 segundos.** O Memos levou 0.79 segundos e o AFFiNE, 18.3. O Memos foi o mais rápido para colar o texto, levando 0.40 segundos antes de Salvar, contra 1.17 segundos no Apple Notes e 4 minutos e 51 segundos no AFFiNE. Para encontrar uma palavra, o Memos levou 0.13 segundos usando a busca do Chrome, o Apple Notes levou 0.19 e o AFFiNE, 1.86. Com notas mais curtas, o desempenho pode ser bem parecido."
+      "h": "dde0ce7e3ebd",
+      "t": "**O Apple Notes abriu uma nota muito longa quase instantaneamente, bem à frente do AFFiNE.** O Memos também a abriu rápido e foi o mais veloz para colar e salvar, o que levou bem mais tempo no AFFiNE. O Apple Notes e o Memos também encontraram uma palavra mais rápido. Em notas mais curtas, a diferença pode parecer bem menor."
     },
     "orig:apple-notes:perf.scope": {
       "h": "be5f17cabe97",

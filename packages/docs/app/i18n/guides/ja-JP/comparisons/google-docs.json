@@ -1041,8 +1041,8 @@
       "t": "116,000語の Word ファイルの編集と保存"
     },
     "cmp:google-docs:trial.summary": {
-      "h": "b4418ca68867",
-      "t": "**Mac では、単語の3,599回の置き換え、元に戻す操作、Word ファイルの保存を、WordCraft と LibreOffice Writer は Google Docs より速く終えました。**置き換えと保存は LibreOffice Writer、元に戻す操作は WordCraft が最速でした。開発元が公開している Web 版の WordCraft ではテキストが表示されなかったため、貼り付けは計測から除外しました。Get でインストールされるバージョンでは、プレーンテキスト 1 行を Command-V で問題なく貼り付けられました。"
+      "h": "25488a639852",
+      "t": "**Mac では、WordCraft と LibreOffice Writer は、長いドキュメント内での単語の一括置換、取り消し、Word ファイルの保存を Google Docs より早く行いました。** 置換と保存は LibreOffice Writer が、取り消しは WordCraft が最も速かったです。貼り付けは、開発元が公開している WordCraft のウェブ版でテキストが表示されなかったため除外しました。Get でインストールされるバージョンでは、プレーンテキストの 1 行が Command-V で正しく貼り付けられました。"
     },
     "cmp:google-docs:trial.method": {
       "h": "4afb1eaa7405",
@@ -1061,8 +1061,8 @@
       "t": "各作業3回の中央値 · Mac · 2026年12月27日"
     },
     "cmp:google-docs:add[0].summary": {
-      "h": "7e37a119fb3c",
-      "t": "**LibreOffice Writerは、ある単語の3,599か所の置換を0.2秒未満で終えました。**GenOffice Docsは約3秒、ONLYOFFICEは12秒、Google Docsは14秒でした。元に戻す操作は、デスクトップの3アプリが2～3秒、Google Docsは約7秒でした。"
+      "h": "c7af17027824",
+      "t": "**LibreOffice Writer は、長いドキュメント内の単語の一括置換を GenOffice Docs、ONLYOFFICE、Google Docs よりはるかに早く行いました。** デスクトップアプリ 3 つはいずれも、取り消しも Google Docs より早かったです。"
     },
     "cmp:google-docs:add[0].method": {
       "h": "70ea7bbe3e89",

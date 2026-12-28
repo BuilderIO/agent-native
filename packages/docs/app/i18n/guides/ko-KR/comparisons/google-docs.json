@@ -1041,8 +1041,8 @@
       "t": "116,000단어 Word 파일 편집하고 저장하기"
     },
     "cmp:google-docs:trial.summary": {
-      "h": "b4418ca68867",
-      "t": "**Mac에서 WordCraft와 LibreOffice Writer는 단어를 3,599번 바꾸고, 실행 취소하고, Word 파일을 저장하는 일을 Google Docs보다 빨리 끝냈습니다.** 바꾸기와 저장은 LibreOffice Writer가, 실행 취소는 WordCraft가 가장 빨랐습니다. 제작사가 배포하는 WordCraft 웹 버전에서는 텍스트가 나타나지 않아 붙여넣기는 제외했습니다. Get으로 설치되는 버전에서는 일반 텍스트 한 줄이 Command-V로 정상적으로 붙여넣어졌습니다."
+      "h": "25488a639852",
+      "t": "**Mac에서 WordCraft와 LibreOffice Writer는 긴 문서에서 단어를 바꾸고, 실행 취소하고, Word 파일을 저장하는 작업을 Google Docs보다 빨리 끝냈습니다.** 바꾸기와 저장은 LibreOffice Writer가, 실행 취소는 WordCraft가 가장 빨랐습니다. 붙여넣기는 제작사가 공개한 WordCraft 웹 버전에서 텍스트가 나타나지 않아 제외했습니다. Get으로 설치되는 버전에서는 일반 텍스트 한 줄이 Command-V로 정상 붙여넣기되었습니다."
     },
     "cmp:google-docs:trial.method": {
       "h": "4afb1eaa7405",
@@ -1061,8 +1061,8 @@
       "t": "작업별 3회 측정의 중앙값 · Mac · 2026년 12월 27일"
     },
     "cmp:google-docs:add[0].summary": {
-      "h": "7e37a119fb3c",
-      "t": "**LibreOffice Writer는 한 단어를 3,599번 바꾸는 데 0.2초도 걸리지 않았습니다.** GenOffice Docs는 약 3초, ONLYOFFICE는 12초, Google Docs는 14초가 걸렸습니다. 실행 취소는 데스크톱 앱 세 개에서 2~3초, Google Docs에서 약 7초였습니다."
+      "h": "c7af17027824",
+      "t": "**LibreOffice Writer는 긴 문서에서 단어를 바꾸는 작업을 GenOffice Docs, ONLYOFFICE, Google Docs보다 훨씬 빨리 끝냈습니다.** 세 데스크톱 앱은 모두 실행 취소도 Google Docs보다 빨랐습니다."
     },
     "cmp:google-docs:add[0].method": {
       "h": "70ea7bbe3e89",

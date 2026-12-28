@@ -586,8 +586,8 @@
       "t": "從停止口述到看見文字的時間"
     },
     "cmp:wispr-flow:trial.summary": {
-      "h": "3db39b0f8b11",
-      "t": "Handy 在我們停止錄音後不到 0.4 秒就顯示最終文字。Wispr Flow 處理短句約需半秒，處理每段較長錄音則不到一秒。速度評級只計算我們放開快捷鍵後等待完成文字的時間，並涵蓋三段不同長度的錄音。在三個花園測試中，OpenWhispr 都寫成「overlooking theoking the water」，而不是「overlooking the water」。Handy、Hex 和 Wispr Flow 在各自的九次嘗試中都正確無誤。OpenWhispr 則九次中只有四次正確。"
+      "h": "a16b4c725c98",
+      "t": "停止錄音後，Handy 最快顯示最終文字，Wispr Flow 緊追在後。速度評級只涵蓋放開快捷鍵後等待完成文字的時間。在三次 garden 測試中，OpenWhispr 都把 “overlooking the water” 寫成了 “overlooking theoking the water”。Handy、Hex 和 Wispr Flow 每次都正確辨識了文字，OpenWhispr 則沒有。"
     },
     "cmp:wispr-flow:trial.method": {
       "h": "2f7d6b75c00a",

@@ -117,8 +117,8 @@
       "t": "A grade de fotos do LightCraft mostra bocas-de-leão, o Matterhorn e um farol no litoral. O Matterhorn é aberto em tamanho grande acima de uma faixa de miniaturas e, em seguida, a grade volta a aparecer."
     },
     "rev:lightcraft:perf": {
-      "h": "d925cef13833",
-      "t": "Nos nossos testes, **o Lightroom Classic exportou fotos RAW quase duas vezes mais rápido que o darktable.** O RawTherapee leva visivelmente mais tempo, e o LightCraft pode levar vários minutos mesmo com uma correção de travamento que a versão lançada pelos criadores não tem.\n\nPara abrir uma pasta nova, darktable e RawTherapee parecem quase instantâneos, e o darktable clareia um lote mais rápido."
+      "h": "d63f4a62e217",
+      "t": "Em nossos testes, **o Lightroom Classic exportou fotos RAW bem mais rápido que o darktable.** O RawTherapee leva bem mais tempo, e o LightCraft muito mais, mesmo com uma correção de travamento que a versão lançada pelos criadores não tem.\n\nPara abrir uma pasta nova, o darktable e o RawTherapee parecem quase instantâneos, e o darktable clareia um lote mais rápido."
     },
     "rev:lightcraft:method[0][0]": {
       "h": "c013dbbc61ce",
@@ -481,8 +481,8 @@
       "t": "para organizar uma grande coleção de fotos"
     },
     "orig:lightroom:perf.summary": {
-      "h": "63b2390185d8",
-      "t": "**O Lightroom Classic economizou mais tempo na entrega.** Exportar o ensaio como JPEGs em tamanho original levou cerca de oito segundos no Lightroom Classic, o dobro no darktable e mais de um minuto no RawTherapee.\n\nO LightCraft levou cerca de seis minutos e meio, mesmo com nossa correção para a falha na exportação. A versão dos desenvolvedores não inclui essa correção.\n\nPara organizar as fotos, darktable e RawTherapee as exibiram quase imediatamente, embora o RawTherapee só tenha aberto a pasta. O LightCraft exibiu o primeiro conjunto completo de miniaturas antes do Lightroom Classic, e o darktable foi o mais rápido para clarear o lote."
+      "h": "d63f4a62e217",
+      "t": "Em nossos testes, **o Lightroom Classic exportou fotos RAW bem mais rápido que o darktable.** O RawTherapee leva bem mais tempo, e o LightCraft muito mais, mesmo com uma correção de travamento que a versão lançada pelos criadores não tem.\n\nPara abrir uma pasta nova, o darktable e o RawTherapee parecem quase instantâneos, e o darktable clareia um lote mais rápido."
     },
     "orig:lightroom:perf.scope": {
       "h": "fc6d92ee8954",

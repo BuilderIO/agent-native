@@ -117,8 +117,8 @@
       "t": "FigCraft 中的矩形隨著圓角半徑調整，從直角變成圓角，再變回直角。"
     },
     "rev:figcraft:perf": {
-      "h": "f087c9184a9f",
-      "t": "**FigCraft 三項工作都很快。** 複製幾百個形狀，OpenPencil 花了大約十二秒；貼上大型圖稿時停頓最久的是 Agent-Native Design（我們的產品）。\n\n匯出圖片在三者中都感覺很快，不過 Design 花了大約一秒。"
+      "h": "7283a8976deb",
+      "t": "**FigCraft 在三項工作中都保持快速。** OpenPencil 複製大量形狀較慢，而貼上大型圖稿時停頓最久的是 Agent-Native Design（我們自己的產品）。\n\n匯出圖片在三者中都感覺很快，不過 Design 較慢。"
     },
     "rev:figcraft:method[0][0]": {
       "h": "b075618d4baa",
@@ -481,8 +481,8 @@
       "t": "適合想使用開放原始碼設計伺服器和原型的團隊"
     },
     "orig:figma:perf.summary": {
-      "h": "f087c9184a9f",
-      "t": "**FigCraft 三項工作都很快。** 複製幾百個形狀，OpenPencil 花了大約十二秒；貼上大型圖稿時停頓最久的是 Agent-Native Design（我們的產品）。\n\n匯出圖片在三者中都感覺很快，不過 Design 花了大約一秒。"
+      "h": "7283a8976deb",
+      "t": "**FigCraft 在三項工作中都保持快速。** OpenPencil 複製大量形狀較慢，而貼上大型圖稿時停頓最久的是 Agent-Native Design（我們自己的產品）。\n\n匯出圖片在三者中都感覺很快，不過 Design 較慢。"
     },
     "orig:figma:perf.scope": {
       "h": "99ae484e6bae",

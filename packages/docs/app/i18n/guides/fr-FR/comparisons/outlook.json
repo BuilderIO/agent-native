@@ -361,8 +361,8 @@
       "t": "pour transférer la messagerie d’une petite entreprise depuis Microsoft"
     },
     "orig:outlook:perf.summary": {
-      "h": "9da631b7c125",
-      "t": "**L’application de bureau de MailCraft a été la plus rapide sur Mac pour afficher la boîte de réception, chercher et ouvrir des messages.** MailCraft et Thunderbird ont ouvert un lot de messages en moins d’une seconde, tandis qu’Outlook a pris environ trois secondes. Outlook a affiché la boîte de réception plus tôt que Thunderbird, mais a cherché plus lentement."
+      "h": "7837c4348a1e",
+      "t": "**L'application de bureau de MailCraft était la plus rapide sur Mac pour afficher la boîte de réception, rechercher et ouvrir des messages.** Outlook a ouvert un lot de messages plus lentement que MailCraft et Thunderbird. Il a affiché la boîte de réception plus tôt que Thunderbird, mais a recherché plus lentement."
     },
     "orig:outlook:perf.scope": {
       "h": "9db6bfcfacc0",
@@ -513,8 +513,8 @@
       "t": "Temps médian de trois séries par tâche · Mac · 28 décembre 2026"
     },
     "cmp:outlook:trial.summary": {
-      "h": "9da631b7c125",
-      "t": "**L’application de bureau de MailCraft a été la plus rapide sur Mac pour afficher la boîte de réception, chercher et ouvrir des messages.** MailCraft et Thunderbird ont ouvert un lot de messages en moins d’une seconde, tandis qu’Outlook a pris environ trois secondes. Outlook a affiché la boîte de réception plus tôt que Thunderbird, mais a cherché plus lentement."
+      "h": "7837c4348a1e",
+      "t": "**L'application de bureau de MailCraft était la plus rapide sur Mac pour afficher la boîte de réception, rechercher et ouvrir des messages.** Outlook a ouvert un lot de messages plus lentement que MailCraft et Thunderbird. Il a affiché la boîte de réception plus tôt que Thunderbird, mais a recherché plus lentement."
     },
     "cmp:outlook:trial.method": {
       "h": "b3262c1f599b",

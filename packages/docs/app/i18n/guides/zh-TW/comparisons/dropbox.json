@@ -873,8 +873,8 @@
       "t": "每項任務五輪的中位數 · Mac · 2026年12月28日"
     },
     "cmp:dropbox:add[0].summary": {
-      "h": "ccd877b84169",
-      "t": "**在兩台 Mac 之間傳輸 400 個小檔案，Syncthing 最快。**Nextcloud 耗時約為兩倍，Dropbox 超過四倍。一個 256 MiB 的檔案，三者送達時間大致相近。對於 8 MiB 的修改，Dropbox 和 Syncthing 的耗時約為 Nextcloud 的一半。"
+      "h": "934166ec890f",
+      "t": "**在兩台 Mac 之間移動大量小檔案，Syncthing 最快，領先 Nextcloud，Dropbox 則遠遠落後。** 大檔案在三者中的到達時間大致相近。對於檔案編輯，Dropbox 和 Syncthing 都遠快於 Nextcloud。"
     },
     "cmp:dropbox:add[0].method": {
       "h": "3da45e6b3c98",

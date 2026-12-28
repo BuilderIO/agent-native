@@ -117,8 +117,8 @@
       "t": "LightCraft 사진 격자에 금어초, 마터호른, 해안의 등대가 보임. 마터호른을 열면 작은 사진 띠 위에 크게 표시되고, 다시 격자로 돌아옴."
     },
     "rev:lightcraft:perf": {
-      "h": "d925cef13833",
-      "t": "테스트에서 **Lightroom Classic은 darktable보다 거의 두 배 빠르게 RAW 사진을 내보냈습니다.** RawTherapee는 눈에 띄게 더 오래 걸리고, LightCraft는 제공업체 공식 릴리스에는 없는 충돌 수정 버전을 써도 몇 분이 걸릴 수 있습니다.\n\n새 폴더를 여는 속도는 darktable과 RawTherapee 모두 거의 즉각적으로 느껴지며, 일괄 밝기 조정은 darktable이 가장 빠릅니다."
+      "h": "d63f4a62e217",
+      "t": "저희 테스트에서 **Lightroom Classic은 RAW 사진을 darktable보다 훨씬 빨리 내보냈습니다.** RawTherapee는 눈에 띄게 더 오래 걸렸고, LightCraft는 제작사 정식 버전에 없는 충돌 수정을 적용해도 훨씬 더 오래 걸렸습니다.\n\n새 폴더를 여는 속도는 darktable과 RawTherapee가 거의 즉각적으로 느껴졌고, 일괄 밝기 조정은 darktable이 가장 빨랐습니다."
     },
     "rev:lightcraft:method[0][0]": {
       "h": "c013dbbc61ce",
@@ -481,8 +481,8 @@
       "t": "대규모 사진 컬렉션을 정리하는 용도"
     },
     "orig:lightroom:perf.summary": {
-      "h": "63b2390185d8",
-      "t": "**작업물을 전달할 때는 Lightroom Classic이 가장 많은 시간을 아꼈습니다.** 촬영 사진을 원본 크기 JPEG로 내보내는 데 Lightroom Classic은 약 8초, darktable은 그 두 배, RawTherapee는 1분 넘게 걸렸습니다.\n\n내보내기 충돌을 해결한 버전으로도 LightCraft는 약 6분 30초가 걸렸습니다. 개발사에서 제공하는 버전에는 이 수정 사항이 없습니다.\n\n사진 정리에서는 darktable과 RawTherapee가 거의 바로 사진을 표시했습니다. 다만 RawTherapee는 폴더만 열었습니다. LightCraft는 Lightroom Classic보다 먼저 썸네일 전체를 표시했고, 묶음 사진을 밝게 만드는 작업은 darktable이 가장 빨랐습니다."
+      "h": "d63f4a62e217",
+      "t": "저희 테스트에서 **Lightroom Classic은 RAW 사진을 darktable보다 훨씬 빨리 내보냈습니다.** RawTherapee는 눈에 띄게 더 오래 걸렸고, LightCraft는 제작사 정식 버전에 없는 충돌 수정을 적용해도 훨씬 더 오래 걸렸습니다.\n\n새 폴더를 여는 속도는 darktable과 RawTherapee가 거의 즉각적으로 느껴졌고, 일괄 밝기 조정은 darktable이 가장 빨랐습니다."
     },
     "orig:lightroom:perf.scope": {
       "h": "fc6d92ee8954",

@@ -429,8 +429,8 @@
       "t": "**Super Productivity 開啟和重新載入一個大型專案，明顯快於 Vikunja。** 專案開啟後，兩款搜尋感覺同樣快；Todoist 將專案上限設為 300 個開啟中的工作，因此不在這些計時中。"
     },
     "orig:todoist:perf.summary": {
-      "h": "66cddafa543d",
-      "t": "**匯入專案時 Vikunja 較快；進入第一項任務時 Todoist 較早。**兩者都在兩秒以內將 250 項任務標記完成。"
+      "h": "435e86bb87fc",
+      "t": "**匯入專案時 Vikunja 較快。進入第一項工作時 Todoist 較快。** 兩者標記大量工作完成的速度大致相同。"
     },
     "orig:todoist:perf.scope": {
       "h": "bc23906f083f",

@@ -573,8 +573,8 @@
       "t": "Microsoft Excel에서 Microsoft의 Project Planner 템플릿을 연 모습"
     },
     "orig:excel:perf.summary": {
-      "h": "732831a12a39",
-      "t": "**GenOffice Sheets는 큰 통합 문서를 Excel의 절반도 안 되는 시간에 열었습니다.** LibreOffice Calc는 Excel보다 두 배 넘게, GridCraft는 거의 세 배 걸렸습니다.\n\nExcel과 GridCraft는 큰 표를 거의 즉시 붙여넣었고, Calc와 GenOffice Sheets는 몇 초가 걸렸습니다. 저장은 Excel이 가장 빨랐고 GenOffice Sheets가 바로 뒤를 이었습니다.\n\n**이전 테스트, 12월 22일:** 통합 문서의 재계산과 필터는 Calc가 가장 빨랐습니다. 정렬은 Calc와 GridCraft Mac 앱이 Excel보다 훨씬 빨랐습니다. 이 결과는 등급에 포함되지 않습니다."
+      "h": "ee0f9cdab8eb",
+      "t": "**GenOffice Sheets는 큰 통합 문서를 Excel보다 훨씬 빨리 열었고, LibreOffice Calc와 GridCraft는 크게 뒤처졌습니다.**\n\nExcel과 GridCraft는 큰 표를 거의 즉시 붙여넣었지만, Calc와 GenOffice Sheets는 더 오래 걸렸습니다. 저장은 Excel이 가장 빨랐고 GenOffice Sheets가 근소하게 뒤따랐습니다.\n\n**이전 테스트(12월 22일):** 통합 문서 재계산과 필터는 Calc가 가장 빨랐습니다. Calc와 GridCraft의 Mac 앱은 정렬을 Excel보다 훨씬 빨리 끝냈습니다. 이 결과는 등급에 포함되지 않습니다."
     },
     "orig:excel:perf.scope": {
       "h": "b43a49c636dd",
@@ -841,8 +841,8 @@
       "t": "큰 통합 문서 열기, 붙여넣기 및 저장"
     },
     "cmp:excel:trial.summary": {
-      "h": "732831a12a39",
-      "t": "**GenOffice Sheets는 큰 통합 문서를 Excel의 절반도 안 되는 시간에 열었습니다.** LibreOffice Calc는 Excel보다 두 배 넘게, GridCraft는 거의 세 배 걸렸습니다.\n\nExcel과 GridCraft는 큰 표를 거의 즉시 붙여넣었고, Calc와 GenOffice Sheets는 몇 초가 걸렸습니다. 저장은 Excel이 가장 빨랐고 GenOffice Sheets가 바로 뒤를 이었습니다.\n\n**이전 테스트, 12월 22일:** 통합 문서의 재계산과 필터는 Calc가 가장 빨랐습니다. 정렬은 Calc와 GridCraft Mac 앱이 Excel보다 훨씬 빨랐습니다. 이 결과는 등급에 포함되지 않습니다."
+      "h": "ee0f9cdab8eb",
+      "t": "**GenOffice Sheets는 큰 통합 문서를 Excel보다 훨씬 빨리 열었고, LibreOffice Calc와 GridCraft는 크게 뒤처졌습니다.**\n\nExcel과 GridCraft는 큰 표를 거의 즉시 붙여넣었지만, Calc와 GenOffice Sheets는 더 오래 걸렸습니다. 저장은 Excel이 가장 빨랐고 GenOffice Sheets가 근소하게 뒤따랐습니다.\n\n**이전 테스트(12월 22일):** 통합 문서 재계산과 필터는 Calc가 가장 빨랐습니다. Calc와 GridCraft의 Mac 앱은 정렬을 Excel보다 훨씬 빨리 끝냈습니다. 이 결과는 등급에 포함되지 않습니다."
     },
     "cmp:excel:trial.method": {
       "h": "9957f578b421",
@@ -861,8 +861,8 @@
       "t": "Mac용 Excel과 GridCraft 웹 에디션의 재계산, 붙여넣기, 정렬"
     },
     "cmp:excel:add[1].summary": {
-      "h": "5140506e752d",
-      "t": "**Excel은 큰 통합 문서 재계산과 큰 표 붙여넣기를 대체로 1초 안에 끝냈습니다. GridCraft 웹 에디션은 각각 약 3초가 걸렸습니다.** 통합 문서 전체를 정렬하는 것은 GridCraft가 약 3초 빨랐습니다.\n\n이 이전 테스트는 속도 등급에 포함되지 않습니다."
+      "h": "4f029c242019",
+      "t": "**Excel은 대개 큰 통합 문서 재계산과 큰 표 붙여넣기를 GridCraft 웹 버전보다 빨리 끝냈습니다.** 통합 문서 전체 정렬은 GridCraft가 더 빨랐습니다.\n\n이 이전 테스트는 속도 등급에 포함되지 않습니다."
     },
     "cmp:excel:add[1].method": {
       "h": "b48efdb9b9b8",
@@ -973,8 +973,8 @@
       "t": "Linux에서 열기, 검색 및 저장"
     },
     "cmp:excel:add[2].summary": {
-      "h": "ad6dfbdfac1f",
-      "t": "**Linux에서는 Calc가 모든 일치 항목을 GenOffice Sheets가 걸린 시간의 절반 미만 시간에 찾았습니다.** GenOffice는 사본을 조금 더 빨리 저장했고, 통합 문서를 여는 시간은 양쪽 모두 비슷했습니다.\n\nLinux 등급은 그 세 작업만 다루므로 Mac 등급과 비교할 수 없습니다. Excel 테스트 통합 문서에서는 GenOffice가 재계산, 정렬, 피벗 테이블 새로 고침에 실패했습니다."
+      "h": "88ac68c07617",
+      "t": "**Linux에서 Calc는 모든 일치 항목을 GenOffice Sheets보다 훨씬 빨리 찾았습니다.** GenOffice는 사본 저장이 조금 더 빨랐고, 통합 문서를 여는 시간은 두 앱이 비슷했습니다.\n\nLinux 등급은 이 세 가지 작업만 다루며 Mac 등급과 비교할 수 없습니다. Excel 테스트 통합 문서에서 GenOffice는 재계산, 정렬, 피벗 테이블 새로 고침에 실패했습니다."
     },
     "cmp:excel:add[2].method": {
       "h": "0cf24f9e2ade",
