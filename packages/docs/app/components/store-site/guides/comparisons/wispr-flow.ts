@@ -174,7 +174,7 @@ export const wisprFlow: GuideData = {
     ],
     [
       "Do the free apps work on phones?",
-      "**OpenWhispr offers free on-device dictation on iPhone and iPad.** Hex and Handy are desktop apps. We tested the desktop versions.",
+      "**OpenWhispr offers free on-device dictation on iPhone and iPad.** Hex and Handy are desktop apps. Our results cover the desktop versions.",
       "OpenWhispr for iPhone and iPad",
       "https://openwhispr.com/use-cases/iphone",
     ],

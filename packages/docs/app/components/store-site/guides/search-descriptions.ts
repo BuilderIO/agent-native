@@ -52,7 +52,7 @@ export const searchDescriptions: Partial<Record<string, string>> = {
   "google-calendar":
     "Thunderbird is a free desktop calendar that can show Google events. Agent-Native Calendar suits its mods. Keep Google Calendar for bookings or phone use.",
   "google-chrome":
-    "Brave suits people who want ads blocked and most of their extensions kept. Zen suits people with a lot of tabs. Keep Chrome if you rely on Google sync.",
+    "Pick Firefox for on-device translation, Brave for Chrome extensions or Zen for tab spaces. Keep Chrome if you rely on Google sync.",
   "google-docs":
     "LibreOffice Writer suits solo drafts, WordCraft feels like Word and ONLYOFFICE adds live editing online. Keep Google Docs if your team writes together daily.",
   "google-photos":

@@ -131,7 +131,7 @@ const setups: Partial<Record<string, Setup>> = {
   },
   "google-chrome": {
     from: "Chrome",
-    lead: "**Brave and Zen both brought our test bookmarks and history across.** Zen brought a saved password too. We tried made-up Chrome data.",
+    lead: "**Firefox, Brave and Zen imported our Chrome bookmarks.** Brave and Zen also brought our test history across. Firefox and Zen imported a saved test password.",
     rows: [
       {
         bring: "Bookmarks",

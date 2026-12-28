@@ -29,7 +29,7 @@ export const squoosh: AppGuide = {
     intro:
       "**How small can you shrink a photo** before fine detail breaks up, without uploading it to someone else’s server? And is tuning each image by hand worth giving up TinyPNG’s batch queue?",
     good: [
-      "**See what you lose before saving.** Adjust quality and watch for blocky edges. At the settings we tested, TinyPNG made the smallest JPEGs. MAZANOKE was fastest but made the largest.",
+      "**See what you lose before saving.** Adjust quality and watch for blocky edges. With the settings we chose, TinyPNG made the smallest JPEGs. MAZANOKE was fastest but made the largest.",
       "**Your pictures stay on your computer.** Squoosh reports file sizes to Google Analytics, while TinyPNG can keep uploaded pictures for up to 48 hours.",
       "**Resize and compare modern formats in one view.** Switch between MozJPEG, OxiPNG, WebP, AVIF and beta JPEG XL without TinyPNG’s 5 MB free file limit.",
     ],

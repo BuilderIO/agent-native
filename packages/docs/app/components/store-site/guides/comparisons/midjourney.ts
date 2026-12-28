@@ -113,7 +113,7 @@ export const midjourney: GuideData = {
         id: "choose-your-model",
         name: "Choose your model",
         values: ["partial", "verified", "verified"],
-        note: "Midjourney lets you choose among its own models. V9 is the default. We timed V7. ComfyUI runs many families of models. InvokeAI runs open families such as FLUX, SDXL and Z-Image on your own computer, and can call outside providers too.",
+        note: "Midjourney lets you choose among its own models. V9 is the default. Our speed results cover V7. ComfyUI runs many families of models. InvokeAI runs open families such as FLUX, SDXL and Z-Image on your own computer, and can call outside providers too.",
         sources: [
           "https://docs.midjourney.com/hc/en-us/articles/32199405667853-Version",
           "https://github.com/Comfy-Org/ComfyUI#readme",
