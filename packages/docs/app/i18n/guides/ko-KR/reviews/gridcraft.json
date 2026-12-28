@@ -827,6 +827,10 @@
     "rev:gridcraft:story:formulas.b[6].t[0]": {
       "h": "5234c2877741",
       "t": "해당 보고에서 GridCraft는 독일식 숫자 107,689를 실제보다 1,000배 큰 값으로 읽었고, 1/4를 4월 1일이 아니라 1월 4일로 처리했어요. 수식 이름은 영어로 입력해야 하므로 SUMME를 주로 사용하더라도 SUM이라고 입력하세요."
+    },
+    "rev:gridcraft:story:charts.clip.alt": {
+      "h": "d81fbd160aca",
+      "t": "가상의 Month 및 Sales 표가 선택된 GridCraft 시트에서 Insert와 Clustered Column이 데이터 옆에 Sales 열 차트를 만들고, 실행 취소하고 표를 다시 선택하면 정확한 시작 선택으로 복원됩니다"
     }
   }
 }
