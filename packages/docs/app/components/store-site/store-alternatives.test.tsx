@@ -42,6 +42,24 @@ import { decodeHtml } from "./store-test-pages";
 
 const siteUrl = "https://www.agent-native.com";
 
+it.each(DOCS_LOCALES.slice(1))(
+  "lists the same installable mods in %s as in English, including inactive tabs",
+  async (locale) => {
+    const messages = await loadDocsMessages(locale);
+    for (const guide of alternatives) {
+      const expected = comparisonPage("en-US", en, guide).tasks;
+      const actual = comparisonPage(locale, messages, guide).tasks;
+      expect(actual.map(({ mod }) => mod.id).sort(), guide.slug).toEqual(
+        expected.map(({ mod }) => mod.id).sort(),
+      );
+      expect(
+        actual.every(({ mod }) => isReleasedMod(mod)),
+        guide.slug,
+      ).toBe(true);
+    }
+  },
+);
+
 it("shows a non-indexed mod only with its translated name and summary", () => {
   const guide = alternatives.find((g) => g.slug === "google-photos");
   assert(guide);
