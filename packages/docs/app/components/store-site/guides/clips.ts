@@ -260,6 +260,15 @@ export const stackeditMermaidPreview: StudyClip = {
   alt: "StackEdit split view with a fictional Seedling care Markdown note on the left and its preview on the right where typing a Mermaid flowchart block renders a Seed, Sprout, Repot diagram live in the preview, then removing the block restores the original note",
 };
 
+export const stackeditKeepingNotesSafe: StudyClip = {
+  src: "/store-preview/guides/stackedit/stackedit-keeping-notes-safe.mp4?v=2b582416a6",
+  poster:
+    "/store-preview/guides/stackedit/stackedit-keeping-notes-safe.webp?v=c2c6e96c07",
+  width: 1280,
+  height: 800,
+  alt: "StackEdit split editor with a fictional Autumn trip notes Markdown note where opening Import and Export shows Export as Markdown highlighted in the panel, then closing the panel returns to the split editor",
+};
+
 export const readestReader: StudyClip = {
   src: "/store-preview/apps/readest-clip.mp4?v=7e7fcf9dc9",
   poster: "/store-preview/apps/readest-clip.webp?v=bec602d617",

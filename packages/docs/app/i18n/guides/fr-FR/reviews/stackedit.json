@@ -487,6 +487,10 @@
     "rev:stackedit:story:preview-in-stackedit.clip.alt": {
       "h": "77e3134a00a4",
       "t": "La vue partagée StackEdit avec une note Markdown fictive Seedling care à gauche et son aperçu à droite où taper un bloc d’organigramme Mermaid rend un diagramme Seed, Sprout, Repot en direct dans l’aperçu, puis supprimer le bloc restaure la note d’origine"
+    },
+    "rev:stackedit:story:keeping-notes-safe-in-stackedit.clip.alt": {
+      "h": "aa379462c2d8",
+      "t": "L’éditeur partagé StackEdit avec une note Markdown fictive Autumn trip notes où ouvrir Import and Export affiche Export as Markdown en surbrillance dans le panneau, puis fermer le panneau ramène à l’éditeur partagé"
     }
   }
 }

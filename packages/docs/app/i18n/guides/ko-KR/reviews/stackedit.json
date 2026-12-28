@@ -487,6 +487,10 @@
     "rev:stackedit:story:preview-in-stackedit.clip.alt": {
       "h": "77e3134a00a4",
       "t": "왼쪽에 가상의 Seedling care Markdown 노트와 오른쪽에 그 미리보기가 있는 StackEdit 분할 보기에서 Mermaid 순서도 블록을 입력하면 Seed, Sprout, Repot 다이어그램이 미리보기에 실시간으로 렌더링되고, 블록을 제거하면 원래 노트로 복원됩니다"
+    },
+    "rev:stackedit:story:keeping-notes-safe-in-stackedit.clip.alt": {
+      "h": "aa379462c2d8",
+      "t": "가상의 Autumn trip notes Markdown 메모가 있는 StackEdit 분할 편집기에서 Import and Export를 열면 패널에 Export as Markdown이 강조 표시되고, 패널을 닫으면 분할 편집기로 돌아갑니다"
     }
   }
 }
