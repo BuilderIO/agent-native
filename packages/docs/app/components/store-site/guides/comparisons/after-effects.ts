@@ -94,7 +94,7 @@ export const afterEffects: GuideData = {
         name: "MP4 export",
         values: ["verified", "verified", "partial"],
         tested: [1],
-        note: "EffectCraft 0.26.0 exported a 12-second 1080p MP4 in Chrome on a Mac. Three earlier attempts failed. HyperFrames made MP4s from the command line. Its Mac editor couldn’t find or download Chrome in our earlier test.",
+        note: "Test a short export first. EffectCraft 0.26.0 exported a 12-second 1080p MP4 in Chrome on a Mac. Three earlier attempts failed. HyperFrames made MP4s from the command line. Its Mac editor couldn’t find or download Chrome in our earlier test.",
         sources: [
           "https://helpx.adobe.com/after-effects/desktop/render-and-export/export-h-264-from-the-after-effects/exporting-h264-from-the-after-effects-render-queue.html",
           "https://github.com/storytold/effectcraft/blob/c9339144c4ed1c5fc58292273b1c2c81c6116b58/crates/project/src/render_queue.rs#L518-L522",

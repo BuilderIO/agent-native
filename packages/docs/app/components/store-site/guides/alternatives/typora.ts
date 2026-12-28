@@ -4,11 +4,11 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const typoraAlternatives: AlternativesGuide = {
   slug: "typora",
-  lead: "**Saving in MarkText erased parts of a table with a | inside a cell.** Switching to source view first kept the text.",
+  lead: "**Seeing a formatted page as you type is handy for short drafts.** A thesis also needs citations and a way to organize chapters.",
   quickTake:
-    "**Typora** if bought and loved. **MarkText** for the same live page free, copies first for extra-pipe rows. **Zettlr** for theses, books and cited work.",
+    "Keep **Typora** if you like its live formatting. **MarkText** gives you a similar view for free, with a risk of losing table text. Choose **Zettlr** for books and theses.",
   overview:
-    "MarkText keeps Typora’s finished-page view. On Linux, changing a heading in MarkText lost text in a table that had not been touched.\n\nZettlr kept the text intact and adds tools for citations and chapters. Some tables still looked like code in Zettlr.",
+    "MarkText keeps Typora’s finished-page view. **Save a copy before editing tables.** On Linux, saving a heading change erased parts of an untouched table with a | inside a cell. Switching to source view first kept the text.\n\nZettlr kept the text intact and adds tools for citations and chapters. Some tables still looked like code in Zettlr.",
   original: {
     intro:
       "Typora is a paid Markdown editor where **your writing takes its finished shape as you type**.",

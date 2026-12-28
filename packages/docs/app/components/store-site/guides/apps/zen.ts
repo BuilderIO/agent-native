@@ -12,7 +12,7 @@ export const zen: AppGuide = {
   description:
     "Zen groups tabs in spaces like Arc. Zen says its importer skips unpinned tabs.",
   intro:
-    "Zen is a free browser built on Firefox that organizes tabs into spaces by project. **Can your Arc setup, tabs, pins and sign-ins, come with you?**",
+    "Zen is a free Firefox-based browser with Arc-style spaces for each project. **Tabs stay in the sidebar, even if you prefer them across the top.**",
   performance: browserPerformance.summary,
   edition:
     "December 2026 · Zen 1.27.1b for Mac · Based on documentation, plus our speed test",
@@ -381,7 +381,7 @@ export const zen: AppGuide = {
   ],
   verdict: {
     intro:
-      "**Zen** says its importer skips unpinned Arc tabs. We couldn’t verify the transfer, so save those links first.",
+      "**Zen** keeps project tabs together, but it says unpinned Arc tabs won’t transfer. We couldn’t verify the import, so save those links first.",
     good: [
       "**Every project can have its own space.** Zen says you can keep the tabs, pins and folders for each project together. Zen says each space can have its own container, keeping work and personal sign-ins apart.",
       "**You can peek at a link and keep your place.** Glance opens it in a panel over what you’re reading. In an ordinary tab, hold Shift and click.\n\nIn a pinned tab, links to other sites do it without the shortcut.",

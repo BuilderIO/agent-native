@@ -11,9 +11,9 @@ export const arcAlternatives: AlternativesGuide = {
       text: "On our two sample pages, Brave’s Shields panel shows 5 items blocked on Harbor Ferries and 0 on Larkhollow Journal.",
     },
   ],
-  lead: "**Zen says it can import pinned Arc tabs.** Save Arc’s list of links so you can reopen unpinned tabs yourself.",
+  lead: "**Leaving Arc means deciding which parts of your setup to keep.** Save your links first, especially unpinned tabs.",
   quickTake:
-    "**Zen** for spaces, pinned tabs and link previews. We couldn’t verify the transfer from Arc. **Brave** for Chrome extensions and a phone app, groups rebuilt by hand. Keep **Arc** installed until sign-ins check out.",
+    "Choose **Zen** for spaces, pins and link previews. We couldn’t verify the import. **Brave** supports Chrome extensions and phones, but you’ll rebuild groups. Keep **Arc** until you’ve checked sign-ins.",
   overview:
     "Zen says it can import your spaces, folders and pinned tabs. Brave lets you use Chrome extensions, but **spaces come back as tab groups you rebuild yourself**. **Arc’s own list of links is the fallback for both**, covering the tabs neither importer takes.",
   original: {

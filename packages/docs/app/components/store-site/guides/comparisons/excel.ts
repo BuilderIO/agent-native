@@ -153,7 +153,7 @@ export const excel: GuideData = {
         id: "csv",
         name: "Open a CSV file",
         values: ["verified", "verified", "partial", "partial", "missing"],
-        note: "Excel, LibreOffice Calc, GridCraft and GenOffice Sheets open a CSV file into columns you can edit. GridCraft and GenOffice Sheets guess the separator and text encoding without letting you choose, so an unusual file can come in wrong. In Univer Sheets, we found no menu command to open one in the Agent-Native version. In a local build from the Agent-Native source for Univer Sheets 1.6.3, dropping our CSV file onto the sheet left it unchanged.",
+        note: "Excel, LibreOffice Calc, GridCraft and GenOffice Sheets open a CSV file into columns you can edit. Check product codes after import. Typing them can give different results. In Excel for Mac, typing MAR1 gave us March 1 and 00123 became 123. GridCraft and GenOffice Sheets guess the separator and text encoding without letting you choose, so an unusual file can come in wrong. In Univer Sheets, we found no menu command to open one in the Agent-Native version. In a local build from the Agent-Native source for Univer Sheets 1.6.3, dropping our CSV file onto the sheet left it unchanged.",
         sources: [
           "https://libguides.brown.edu/gis_data_tutorials/s4excel",
           "https://github.com/LibreOffice/help/blob/7decc199d5601038108cf04c2e265853d5c83a12/source/text/scalc/guide/csv_files.xhp",
