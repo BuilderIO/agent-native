@@ -189,10 +189,10 @@ it.each(reviews)(
     expect(mods?.includes(`href="/apps/mods/?app=${review.id}"`) ?? false).toBe(
       hasMods,
     );
-    const intro = modIntro(review.id, review.name);
+    const expectedModIntro = modIntro(review.id, review.name);
     const modText = mods && decodeHtml(mods.replace(/<[^>]+>/g, ""));
-    expect(Boolean(intro)).toBe(hasMods);
-    expect(modText?.includes(intro) ?? false).toBe(hasMods);
+    expect(Boolean(expectedModIntro)).toBe(hasMods);
+    expect(modText?.includes(expectedModIntro) ?? false).toBe(hasMods);
     const md = pages.find((r) => r.path === review.path)?.markdown;
     const { verdict } = review;
     for (const output of [html, md])
