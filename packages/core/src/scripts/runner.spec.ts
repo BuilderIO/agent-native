@@ -5,7 +5,15 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  afterEach,
+  beforeAll,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from "vitest";
 import { z } from "zod";
 
 const approvalAudit = vi.hoisted(() => vi.fn(async (_input: any) => {}));
@@ -27,7 +35,9 @@ vi.mock("../org/context.js", async (importOriginal) => {
   };
 });
 
+import { createTestPglite } from "../a2a/test-pglite.js";
 import { defineAction } from "../action.js";
+import { withDbExec } from "../db/client.js";
 import { devActionDiscoveryFilePath } from "../server/dev-action-discovery.js";
 import { openCliHandoff, runScript } from "./runner.js";
 
@@ -69,13 +79,9 @@ const tsxIsBinShim = !tsxCli.endsWith(".mjs") && !tsxCli.endsWith(".js");
 const tsxCommand = tsxIsBinShim ? tsxCli : process.execPath;
 const tsxLeadingArgs = tsxIsBinShim ? [] : [tsxCli];
 const spawnTimeoutMs = 30_000;
-const runnerDatabaseDir = path.join(
-  fs.mkdtempSync(path.join(os.tmpdir(), "an-runner-db-")),
-  "pglite",
-);
 
 beforeEach(() => {
-  vi.stubEnv("DATABASE_URL", `pglite:${runnerDatabaseDir}`);
+  vi.stubEnv("DATABASE_URL", "pglite:memory");
 });
 
 afterEach(() => {
@@ -83,9 +89,12 @@ afterEach(() => {
 });
 
 describe("runScript CLI approval", () => {
-  beforeEach(() => {
-    vi.stubEnv("DATABASE_URL", "pglite:memory");
-    vi.stubEnv("AGENT_ORG_SCOPE", "personal");
+  // These calls only read the approval setting. Scope the database so the
+  // CLI's normal closeDbExec() does not rebuild it for every prompt.
+  let db: Awaited<ReturnType<typeof createTestPglite>>;
+  beforeAll(async () => {
+    db = await createTestPglite({ reuseEmptyBootstrap: false });
+    return () => db.close();
   });
 
   const originalArgv = process.argv;
@@ -117,6 +126,7 @@ describe("runScript CLI approval", () => {
     setTty(false);
     error = vi.spyOn(console, "error").mockImplementation(() => {});
     log = vi.spyOn(console, "log").mockImplementation(() => {});
+    vi.stubEnv("AGENT_ORG_SCOPE", "personal");
     vi.stubEnv("AGENT_USER_EMAIL", "owner@example.test");
   });
 
@@ -136,17 +146,16 @@ describe("runScript CLI approval", () => {
   ) {
     vi.mocked(process.exit).mockClear();
     process.argv = ["node", "actions/run.ts", "fixture-action", ...args];
-    return runScript({
-      packageActions: {
-        "fixture-action": defineAction({
-          schema: z.object({ action: z.string().default("delete") }).strict(),
-          needsApproval,
-          audit: { enabled: auditEnabled },
-          changeEvents: false,
-          run,
-        }),
-      },
-    }).catch((error) => {
+    const action = defineAction({
+      schema: z.object({ action: z.string().default("delete") }).strict(),
+      needsApproval,
+      audit: { enabled: auditEnabled },
+      changeEvents: false,
+      run,
+    });
+    return withDbExec(db, () =>
+      runScript({ packageActions: { "fixture-action": action } }),
+    ).catch((error) => {
       // A mocked exit throws through dispatch's catch; the first exit is the CLI result.
       const code = vi.mocked(process.exit).mock.calls[0]?.[0];
       if (code !== undefined) throw new Error(`exit:${code}`);
@@ -155,7 +164,6 @@ describe("runScript CLI approval", () => {
   }
 
   it("reports a failed org lookup as a failed action and never runs", async () => {
-    vi.stubEnv("DATABASE_URL", "pglite:memory");
     vi.stubEnv("AGENT_ORG_ID", "");
     vi.stubEnv("AGENT_ORG_SCOPE", "");
     orgLookup.failure = new Error("org lookup down");
@@ -417,20 +425,32 @@ describe("runScript package actions", () => {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   });
 
-  it("lists package actions in help output", () => {
+  function runCli(args: string[], env: NodeJS.ProcessEnv) {
     const result = spawnSync(
       tsxCommand,
-      [...tsxLeadingArgs, "actions/run.ts", "--help"],
+      [...tsxLeadingArgs, "actions/run.ts", ...args],
       {
         cwd: tmpDir,
         encoding: "utf8",
-        env: {
-          ...process.env,
-          AGENT_USER_EMAIL: "owner@example.test",
-        },
+        env,
         timeout: spawnTimeoutMs,
       },
     );
+    if (result.error) throw result.error;
+    return result;
+  }
+
+  function runAsOwner(args: string[], overrides: NodeJS.ProcessEnv = {}) {
+    return runCli(args, {
+      ...process.env,
+      AGENT_USER_EMAIL: "owner@example.test",
+      AGENT_ORG_SCOPE: "personal",
+      ...overrides,
+    });
+  }
+
+  it("lists package actions in help output", () => {
+    const result = runAsOwner(["--help"]);
 
     expect(result.status).toBe(0);
     expect(result.stdout).toContain("Fixture package actions:");
@@ -443,19 +463,7 @@ describe("runScript package actions", () => {
       `export default async function () { throw new Error("No image variations were generated successfully."); }`,
     );
 
-    const result = spawnSync(
-      tsxCommand,
-      [...tsxLeadingArgs, "actions/run.ts", "failing-script"],
-      {
-        cwd: tmpDir,
-        encoding: "utf8",
-        env: {
-          ...process.env,
-          AGENT_USER_EMAIL: "owner@example.test",
-        },
-        timeout: spawnTimeoutMs,
-      },
-    );
+    const result = runAsOwner(["failing-script"]);
 
     expect(result.status).toBe(1);
     expect(result.stderr).toContain(
@@ -536,16 +544,7 @@ describe("runScript package actions", () => {
     env.NODE_ENV = "development";
     env.HOME = homeDir;
 
-    const result = spawnSync(
-      tsxCommand,
-      [...tsxLeadingArgs, "actions/run.ts", "mutating-action", "--help"],
-      {
-        cwd: tmpDir,
-        encoding: "utf8",
-        env,
-        timeout: spawnTimeoutMs,
-      },
-    );
+    const result = runCli(["mutating-action", "--help"], env);
 
     expect(result.status).toBe(0);
     expect(result.stdout).toContain("Usage: pnpm action");
@@ -563,43 +562,28 @@ describe("runScript package actions", () => {
     }
     expect(fs.existsSync(path.join(tmpDir, "session-db"))).toBe(false);
 
-    const forwarded = spawnSync(
-      tsxCommand,
-      [...tsxLeadingArgs, "actions/run.ts", "mutating-action"],
-      { cwd: tmpDir, encoding: "utf8", env, timeout: spawnTimeoutMs },
-    );
+    const forwarded = runCli(["mutating-action"], env);
     expect(forwarded.status).toBe(0);
     expect(forwarded.stdout).toContain("forwarded fixture");
     expect(fs.existsSync(marker("forward.marker"))).toBe(true);
     expect(fs.existsSync(path.join(tmpDir, "session-db"))).toBe(false);
   }, 40_000);
 
-  it("runs a package action when no local action exists", () => {
-    const result = spawnSync(
-      tsxCommand,
-      [
-        ...tsxLeadingArgs,
-        "actions/run.ts",
-        "package-action",
-        "--enabled",
-        "true",
-        "--dryRun=false",
-        "--sourceIds",
-        "mail",
-        "--sourceIds=calendar",
-        "--limit",
-        "8",
-      ],
-      {
-        cwd: tmpDir,
-        encoding: "utf8",
-        env: {
-          ...process.env,
-          AGENT_USER_EMAIL: "owner@example.test",
-        },
-        timeout: spawnTimeoutMs,
-      },
-    );
+  // oracle-change: exercise empty values alongside repeated and boolean flags in the same CLI process.
+  it("dispatches package actions with repeated, boolean and empty flags", () => {
+    const result = runAsOwner([
+      "package-action",
+      "--enabled",
+      "true",
+      "--dryRun=false",
+      "--sourceIds",
+      "mail",
+      "--sourceIds=calendar",
+      "--limit",
+      "8",
+      "--label",
+      "",
+    ]);
 
     expect(result.status).toBe(0);
     expect(result.stdout).toContain("package-ok");
@@ -611,30 +595,20 @@ describe("runScript package actions", () => {
       enabled: true,
       dryRun: false,
       sourceIds: ["mail", "calendar"],
+      label: "",
       limit: "8",
     });
   }, 40_000);
 
   it("resolves the built-in S3 provider with no server plugins mounted", () => {
-    const result = spawnSync(
-      tsxCommand,
-      [...tsxLeadingArgs, "actions/run.ts", "package-upload"],
-      {
-        cwd: tmpDir,
-        encoding: "utf8",
-        env: {
-          ...process.env,
-          AGENT_USER_EMAIL: "owner@example.test",
-          S3_ENDPOINT: "https://s3.example.com",
-          S3_BUCKET: "uploads-example",
-          S3_ACCESS_KEY_ID: "access-example",
-          S3_SECRET_ACCESS_KEY: "secret-example",
-          S3_REGION: "us-east-1",
-          S3_PUBLIC_BASE_URL: "https://cdn.example.com/assets",
-        },
-        timeout: spawnTimeoutMs,
-      },
-    );
+    const result = runAsOwner(["package-upload"], {
+      S3_ENDPOINT: "https://s3.example.com",
+      S3_BUCKET: "uploads-example",
+      S3_ACCESS_KEY_ID: "access-example",
+      S3_SECRET_ACCESS_KEY: "secret-example",
+      S3_REGION: "us-east-1",
+      S3_PUBLIC_BASE_URL: "https://cdn.example.com/assets",
+    });
 
     expect(result.stdout).toContain("upload-ok");
     expect(result.status).toBe(0);
@@ -646,20 +620,9 @@ describe("runScript package actions", () => {
   }, 40_000);
 
   it("loads the app's CLI bootstrap and keeps its provider", () => {
-    const result = spawnSync(
-      tsxCommand,
-      [...tsxLeadingArgs, "actions/run.ts", "package-upload"],
-      {
-        cwd: tmpDir,
-        encoding: "utf8",
-        env: {
-          ...process.env,
-          AGENT_USER_EMAIL: "owner@example.test",
-          FIXTURE_APP_UPLOAD_PROVIDER: "1",
-        },
-        timeout: spawnTimeoutMs,
-      },
-    );
+    const result = runAsOwner(["package-upload"], {
+      FIXTURE_APP_UPLOAD_PROVIDER: "1",
+    });
 
     expect(result.stdout).toContain("upload-ok");
     expect(result.status).toBe(0);
@@ -677,16 +640,7 @@ describe("runScript package actions", () => {
     env.AGENT_NATIVE_APP_ID = "fixture-app";
     env.NODE_ENV = "production";
 
-    const result = spawnSync(
-      tsxCommand,
-      [...tsxLeadingArgs, "actions/run.ts", "package-context"],
-      {
-        cwd: tmpDir,
-        encoding: "utf8",
-        env,
-        timeout: spawnTimeoutMs,
-      },
-    );
+    const result = runCli(["package-context"], env);
 
     expect(result.status).toBe(0);
     expect(result.stdout).toContain("context-ok");
@@ -719,11 +673,7 @@ describe("runScript package actions", () => {
       delete env.AGENT_ORG_SCOPE;
       if (personal) env.AGENT_ORG_SCOPE = "personal";
 
-      const result = spawnSync(
-        tsxCommand,
-        [...tsxLeadingArgs, "actions/run.ts", "package-context"],
-        { cwd: tmpDir, encoding: "utf8", env, timeout: spawnTimeoutMs },
-      );
+      const result = runCli(["package-context"], env);
 
       expect(result.status).toBe(0);
       expect(
@@ -756,16 +706,7 @@ describe("runScript package actions", () => {
     env.AGENT_NATIVE_APP_ID = "fixture-app";
     env.NODE_ENV = "production";
 
-    const result = spawnSync(
-      tsxCommand,
-      [...tsxLeadingArgs, "actions/run.ts", "guarded-action"],
-      {
-        cwd: tmpDir,
-        encoding: "utf8",
-        env,
-        timeout: spawnTimeoutMs,
-      },
-    );
+    const result = runCli(["guarded-action"], env);
 
     expect(result.status).toBe(1);
     expect(result.stderr).toContain("An authenticated user is required.");
@@ -775,20 +716,9 @@ describe("runScript package actions", () => {
   }, 40_000);
 
   it("fails safely when browser handoff is disabled without printing its credential", () => {
-    const result = spawnSync(
-      tsxCommand,
-      [...tsxLeadingArgs, "actions/run.ts", "package-handoff"],
-      {
-        cwd: tmpDir,
-        encoding: "utf8",
-        env: {
-          ...process.env,
-          AGENT_NATIVE_NO_OPEN: "1",
-          AGENT_USER_EMAIL: "owner@example.test",
-        },
-        timeout: spawnTimeoutMs,
-      },
-    );
+    const result = runAsOwner(["package-handoff"], {
+      AGENT_NATIVE_NO_OPEN: "1",
+    });
 
     expect(result.status).toBe(1);
     expect(result.stdout).toContain("/visual-edit/design_1");
@@ -803,20 +733,9 @@ describe("runScript package actions", () => {
   }, 40_000);
 
   it("redacts an embed handoff credential from runner error output", () => {
-    const result = spawnSync(
-      tsxCommand,
-      [...tsxLeadingArgs, "actions/run.ts", "package-handoff-error"],
-      {
-        cwd: tmpDir,
-        encoding: "utf8",
-        env: {
-          ...process.env,
-          AGENT_NATIVE_NO_OPEN: "1",
-          AGENT_USER_EMAIL: "owner@example.test",
-        },
-        timeout: spawnTimeoutMs,
-      },
-    );
+    const result = runAsOwner(["package-handoff-error"], {
+      AGENT_NATIVE_NO_OPEN: "1",
+    });
 
     expect(result.status).toBe(1);
     expect(result.stderr).toContain("[redacted embed handoff]");
@@ -824,6 +743,65 @@ describe("runScript package actions", () => {
     expect(result.stderr).not.toContain("/_agent-native/embed/start");
   }, 40_000);
 
+  it("runs a package action with a positional JSON object", () => {
+    const result = runAsOwner([
+      "package-action",
+      JSON.stringify({
+        enabled: true,
+        limit: 8,
+        cursors: { slack: "next-page" },
+        sourceIds: ["mail", "calendar"],
+      }),
+    ]);
+
+    expect(result.status).toBe(0);
+    expect(result.stdout).toContain("package-ok");
+    expect(
+      JSON.parse(
+        fs.readFileSync(path.join(tmpDir, "package-output.json"), "utf8"),
+      ),
+    ).toEqual({
+      enabled: true,
+      limit: 8,
+      cursors: { slack: "next-page" },
+      sourceIds: ["mail", "calendar"],
+    });
+  }, 40_000);
+
+  it("lets explicit flags override positional JSON object keys", () => {
+    const result = runAsOwner([
+      "package-action",
+      JSON.stringify({
+        enabled: true,
+        limit: 8,
+        cursors: { slack: "next-page" },
+      }),
+      "--enabled=false",
+      "--limit",
+      "12",
+    ]);
+
+    expect(result.status).toBe(0);
+    expect(
+      JSON.parse(
+        fs.readFileSync(path.join(tmpDir, "package-output.json"), "utf8"),
+      ),
+    ).toEqual({
+      enabled: false,
+      limit: "12",
+      cursors: { slack: "next-page" },
+    });
+  }, 40_000);
+
+  it("reports invalid positional JSON object input", () => {
+    const result = runAsOwner(["package-action", "{bad-json"]);
+
+    expect(result.status).toBe(1);
+    expect(result.stderr).toContain("Invalid positional JSON argument");
+  }, 40_000);
+});
+
+describe("openCliHandoff", () => {
   it("invokes the system opener with the absolute handoff URL", () => {
     const calls: Array<{ command: string; args: string[] }> = [];
     const result = openCliHandoff(
@@ -945,7 +923,6 @@ describe("runScript package actions", () => {
     expect(JSON.stringify(result)).not.toContain("/_agent-native/embed/start");
   });
 
-  // oracle-change: the approval and bad-URL spawn assertions moved to the in-process invoke and openCliHandoff tests above.
   it("reports a handoff with no app base URL without the credential", () => {
     const result = openCliHandoff(
       "/_agent-native/embed/start?ticket=trusted-only",
@@ -984,124 +961,4 @@ describe("runScript package actions", () => {
     expect(calls).toEqual([]);
     expect(JSON.stringify(result)).not.toContain("trusted-only");
   });
-
-  it("runs a package action with a positional JSON object", () => {
-    const result = spawnSync(
-      tsxCommand,
-      [
-        ...tsxLeadingArgs,
-        "actions/run.ts",
-        "package-action",
-        JSON.stringify({
-          enabled: true,
-          limit: 8,
-          cursors: { slack: "next-page" },
-          sourceIds: ["mail", "calendar"],
-        }),
-      ],
-      {
-        cwd: tmpDir,
-        encoding: "utf8",
-        env: {
-          ...process.env,
-          AGENT_USER_EMAIL: "owner@example.test",
-        },
-        timeout: spawnTimeoutMs,
-      },
-    );
-
-    expect(result.status).toBe(0);
-    expect(result.stdout).toContain("package-ok");
-    expect(
-      JSON.parse(
-        fs.readFileSync(path.join(tmpDir, "package-output.json"), "utf8"),
-      ),
-    ).toEqual({
-      enabled: true,
-      limit: 8,
-      cursors: { slack: "next-page" },
-      sourceIds: ["mail", "calendar"],
-    });
-  }, 40_000);
-
-  it("lets explicit flags override positional JSON object keys", () => {
-    const result = spawnSync(
-      tsxCommand,
-      [
-        ...tsxLeadingArgs,
-        "actions/run.ts",
-        "package-action",
-        JSON.stringify({
-          enabled: true,
-          limit: 8,
-          cursors: { slack: "next-page" },
-        }),
-        "--enabled=false",
-        "--limit",
-        "12",
-      ],
-      {
-        cwd: tmpDir,
-        encoding: "utf8",
-        env: {
-          ...process.env,
-          AGENT_USER_EMAIL: "owner@example.test",
-        },
-        timeout: spawnTimeoutMs,
-      },
-    );
-
-    expect(result.status).toBe(0);
-    expect(
-      JSON.parse(
-        fs.readFileSync(path.join(tmpDir, "package-output.json"), "utf8"),
-      ),
-    ).toEqual({
-      enabled: false,
-      limit: "12",
-      cursors: { slack: "next-page" },
-    });
-  }, 40_000);
-
-  it("reports invalid positional JSON object input", () => {
-    const result = spawnSync(
-      tsxCommand,
-      [...tsxLeadingArgs, "actions/run.ts", "package-action", "{bad-json"],
-      {
-        cwd: tmpDir,
-        encoding: "utf8",
-        env: {
-          ...process.env,
-          AGENT_USER_EMAIL: "owner@example.test",
-        },
-        timeout: spawnTimeoutMs,
-      },
-    );
-
-    expect(result.status).toBe(1);
-    expect(result.stderr).toContain("Invalid positional JSON argument");
-  }, 40_000);
-
-  it("preserves empty package action arguments", () => {
-    const result = spawnSync(
-      tsxCommand,
-      [...tsxLeadingArgs, "actions/run.ts", "package-action", "--label", ""],
-      {
-        cwd: tmpDir,
-        encoding: "utf8",
-        env: {
-          ...process.env,
-          AGENT_USER_EMAIL: "owner@example.test",
-        },
-        timeout: spawnTimeoutMs,
-      },
-    );
-
-    expect(result.status).toBe(0);
-    expect(
-      JSON.parse(
-        fs.readFileSync(path.join(tmpDir, "package-output.json"), "utf8"),
-      ),
-    ).toEqual({ label: "" });
-  }, 40_000);
 });
