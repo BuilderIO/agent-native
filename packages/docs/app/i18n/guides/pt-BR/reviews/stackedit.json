@@ -483,6 +483,10 @@
     "rev:stackedit:story:math-in-stackedit.clip.alt": {
       "h": "bd0e52efa895",
       "t": "O editor dividido do StackEdit onde digitar um bloco de matemática em exibição com v = lambda f no painel Markdown renderiza a equação KaTeX na prévia ao vivo, e excluir o bloco restaura a nota inicial"
+    },
+    "rev:stackedit:story:preview-in-stackedit.clip.alt": {
+      "h": "77e3134a00a4",
+      "t": "A vista dividida do StackEdit com uma nota Markdown fictícia Seedling care à esquerda e sua prévia à direita onde digitar um bloco de fluxograma Mermaid renderiza um diagrama Seed, Sprout, Repot ao vivo na prévia, e remover o bloco restaura a nota original"
     }
   }
 }

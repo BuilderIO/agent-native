@@ -3454,3 +3454,7 @@ guides/excalidraw/excalidraw-typed-flowchart.webp
 guides/solidcraft-review/solidcraft-inspect-a-section.mp4
 guides/solidcraft-review/solidcraft-inspect-a-section.webp
   SolidCraft web 0.75.0 built-in Sample Plate with Section Analysis at 25 mm; captured frame by frame and sped up.
+
+guides/stackedit/stackedit-mermaid-preview.mp4
+guides/stackedit/stackedit-mermaid-preview.webp
+  StackEdit web editor, signed out, with a fictional Seedling care note; the Mermaid block renders live in the preview. Captured frame by frame and sped up.

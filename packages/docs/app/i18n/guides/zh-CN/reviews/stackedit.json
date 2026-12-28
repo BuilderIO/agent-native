@@ -483,6 +483,10 @@
     "rev:stackedit:story:math-in-stackedit.clip.alt": {
       "h": "bd0e52efa895",
       "t": "StackEdit 的分屏编辑器中，在 Markdown 面板输入带 v = lambda f 的展示数学块后，实时预览会渲染出 KaTeX 公式，然后删除该块恢复种子笔记"
+    },
+    "rev:stackedit:story:preview-in-stackedit.clip.alt": {
+      "h": "77e3134a00a4",
+      "t": "StackEdit 分屏视图左侧是一篇虚构的 Seedling care Markdown 笔记，右侧是其预览，输入一个 Mermaid 流程图块后预览会实时渲染出 Seed、Sprout、Repot 图，然后删除该块恢复原笔记"
     }
   }
 }
