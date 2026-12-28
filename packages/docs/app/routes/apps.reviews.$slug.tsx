@@ -10,6 +10,7 @@ import {
   sitePathForLocale,
 } from "../components/docs-locale";
 import { reviewFor, reviewOriginal } from "../components/store-site/guides";
+import { guideClientLoader } from "../components/store-site/guides/load";
 import { makerWindows } from "../components/store-site/guides/maker-windows";
 import { searchTitles } from "../components/store-site/search-titles";
 import { questionsFor } from "../components/store-site/store-comparison-questions";
@@ -78,6 +79,8 @@ export const meta: MetaFunction<typeof loader> = ({ loaderData }) => {
     },
   ]);
 };
+
+export const clientLoader = guideClientLoader;
 
 export default function ReviewPage() {
   const report = useLoaderData<typeof loader>();

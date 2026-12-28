@@ -1,11 +1,13 @@
 import { defineConfig, mergeConfig } from "vitest/config";
 
 import baseConfig from "../../vitest.shared";
+import { guideSplitPlugin } from "./app/vite-guide-split-plugin";
 
 export default mergeConfig(
   baseConfig,
   defineConfig({
     plugins: [
+      guideSplitPlugin({ swap: false }),
       {
         name: "docs-test-markdown-inventory",
         resolveId(id) {

@@ -6,6 +6,7 @@ import {
 } from "react-router";
 
 import { sitePathForLocale } from "../components/docs-locale";
+import { loadGuides } from "../components/store-site/guides/load";
 import { searchTitles } from "../components/store-site/search-titles";
 import { AppDetail } from "../components/store-site/store-app-detail";
 import { StoreCommunityAppDetailPage } from "../components/store-site/store-community-app-detail";
@@ -35,7 +36,7 @@ export type AppRouteLoaderData =
   | { communitySlug: string }
   | ReturnType<typeof data<null>>;
 
-export function clientLoader({
+function findApp({
   params,
   request,
 }: Pick<LoaderFunctionArgs, "params" | "request">): AppRouteLoaderData {
@@ -49,10 +50,17 @@ export function clientLoader({
   return data(null, { status: 404 });
 }
 
+export async function clientLoader(
+  args: Pick<LoaderFunctionArgs, "params" | "request">,
+) {
+  await loadGuides(new URL(args.request.url).pathname);
+  return findApp(args);
+}
+
 export function loader(
   args: Pick<LoaderFunctionArgs, "params" | "request">,
 ): AppRouteLoaderData {
-  const result = clientLoader(args);
+  const result = findApp(args);
   if (!("app" in result)) return result;
   const page = storeAppPage(result.app);
   const card = page.listed ? socialCard(page.path) : undefined;

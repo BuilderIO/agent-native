@@ -16,6 +16,7 @@ import {
   originalGuide,
   reviewFor,
 } from "../components/store-site/guides";
+import { guideClientLoader } from "../components/store-site/guides/load";
 import { searchTitles } from "../components/store-site/search-titles";
 import {
   StoreAlternatives,
@@ -306,6 +307,8 @@ export const meta: MetaFunction<typeof loader> = ({
     },
   ]);
 };
+
+export const clientLoader = guideClientLoader;
 
 export default function Alternatives() {
   const page = useLoaderData<typeof loader>();
