@@ -743,6 +743,10 @@
     "rev:wordcraft:story:pictures-and-tables.credit[5]": {
       "h": "cdb4ee2aea69",
       "t": "."
+    },
+    "rev:wordcraft:v.bad[4]": {
+      "h": "14c3e6848c73",
+      "t": "**Vérifiez un tableau après l'avoir collé dans une autre application.** L'un des trois tableaux que nous avons coupés depuis WordCraft est arrivé sous forme de texte brut. Dans NoteCraft, les tableaux ont également inclus les lignes environnantes sous forme de lignes supplémentaires."
     }
   }
 }

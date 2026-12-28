@@ -627,6 +627,30 @@
     "orig:notion:ch[2].fit": {
       "h": "6caea1fe99ab",
       "t": "适合免费开源的大纲笔记"
+    },
+    "cmp:notion:row:search.name": {
+      "h": "127df94c0a7f",
+      "t": "搜索所有页面"
+    },
+    "cmp:notion:row:search.note": {
+      "h": "82aa28dfafa0",
+      "t": "这三款应用都能通过页面标题以及仅在正文中出现的字词找到页面。"
+    },
+    "cmp:notion:row:templates.name": {
+      "h": "302b15ffc03b",
+      "t": "制作自定义模板"
+    },
+    "cmp:notion:row:templates.note": {
+      "h": "50f9c180ffb7",
+      "t": "我们在 Notion 表格中制作并使用了一个模板，在 AFFiNE 中为整个页面制作了一个模板。AppFlowy 拥有表格行模板，但我们没有找到用于普通页面的模板。"
+    },
+    "cmp:notion:row:sync.name": {
+      "h": "b6fb109641d1",
+      "t": "保持设备同步"
+    },
+    "cmp:notion:row:sync.note": {
+      "h": "913820cffab1",
+      "t": "此信息来自各厂商的页面。我们未在第二台设备上进行测试。AFFiNE 需要账户才能使用此功能，其免费方案支持三台设备。"
     }
   }
 }

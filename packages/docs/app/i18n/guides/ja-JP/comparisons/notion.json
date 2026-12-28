@@ -627,6 +627,30 @@
     "orig:notion:ch[2].fit": {
       "h": "6caea1fe99ab",
       "t": "無料・オープンソースのアウトラインノート向け"
+    },
+    "cmp:notion:row:search.name": {
+      "h": "127df94c0a7f",
+      "t": "すべてのページを検索"
+    },
+    "cmp:notion:row:search.note": {
+      "h": "82aa28dfafa0",
+      "t": "3つのアプリすべてで、タイトルや本文にのみ含まれる単語からページを見つけることができました。"
+    },
+    "cmp:notion:row:templates.name": {
+      "h": "302b15ffc03b",
+      "t": "独自のテンプレートを作成"
+    },
+    "cmp:notion:row:templates.note": {
+      "h": "50f9c180ffb7",
+      "t": "Notionのテーブル内でテンプレートを作成して使用し、AFFiNEではページ全体のテンプレートを作成して使用しました。AppFlowyにはテーブル行用のテンプレートがありますが、通常のページ用のものは見つかりませんでした。"
+    },
+    "cmp:notion:row:sync.name": {
+      "h": "b6fb109641d1",
+      "t": "デバイス間の同期を維持"
+    },
+    "cmp:notion:row:sync.note": {
+      "h": "913820cffab1",
+      "t": "これは各メーカーの公式ページの情報に基づいています。2台目のデバイスを使ったテストは行っていません。AFFiNEではこれを利用するのにアカウントが必要で、無料プランは3台のデバイスに対応しています。"
     }
   }
 }

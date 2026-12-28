@@ -743,6 +743,10 @@
     "rev:wordcraft:story:pictures-and-tables.credit[5]": {
       "h": "cdb4ee2aea69",
       "t": "."
+    },
+    "rev:wordcraft:v.bad[4]": {
+      "h": "14c3e6848c73",
+      "t": "**Prüfen Sie eine Tabelle, nachdem Sie sie in eine andere App eingefügt haben.** Eine der drei Tabellen, die wir aus WordCraft ausgeschnitten haben, kam als reiner Text an. In NoteCraft übernahmen Tabellen auch die Zeilen um sie herum als zusätzliche Zeilen."
     }
   }
 }

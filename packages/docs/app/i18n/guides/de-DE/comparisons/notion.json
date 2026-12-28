@@ -627,6 +627,30 @@
     "orig:notion:ch[2].fit": {
       "h": "6caea1fe99ab",
       "t": "für kostenlose Open-Source-Gliederungsnotizen"
+    },
+    "cmp:notion:row:search.name": {
+      "h": "127df94c0a7f",
+      "t": "Jede Seite durchsuchen"
+    },
+    "cmp:notion:row:search.note": {
+      "h": "82aa28dfafa0",
+      "t": "Alle drei fanden eine Seite anhand ihres Titels und anhand eines Wortes, das nur in ihrem Text vorkam."
+    },
+    "cmp:notion:row:templates.name": {
+      "h": "302b15ffc03b",
+      "t": "Eigene Vorlagen erstellen"
+    },
+    "cmp:notion:row:templates.note": {
+      "h": "50f9c180ffb7",
+      "t": "Wir erstellten und verwendeten eine Vorlage in einer Notion-Tabelle und eine für eine ganze Seite in AFFiNE. AppFlowy hat Vorlagen für Tabellenzeilen, aber wir fanden keine für normale Seiten."
+    },
+    "cmp:notion:row:sync.name": {
+      "h": "b6fb109641d1",
+      "t": "Ihre Geräte synchron halten"
+    },
+    "cmp:notion:row:sync.note": {
+      "h": "913820cffab1",
+      "t": "Dies stammt von den eigenen Seiten der jeweiligen Hersteller. Wir haben es nicht mit einem zweiten Gerät getestet. AFFiNE benötigt dafür ein Konto, und der kostenlose Tarif deckt drei Geräte ab."
     }
   }
 }

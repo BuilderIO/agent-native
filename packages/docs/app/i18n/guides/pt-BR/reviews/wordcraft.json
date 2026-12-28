@@ -743,6 +743,10 @@
     "rev:wordcraft:story:pictures-and-tables.credit[5]": {
       "h": "cdb4ee2aea69",
       "t": "."
+    },
+    "rev:wordcraft:v.bad[4]": {
+      "h": "14c3e6848c73",
+      "t": "**Verifique uma tabela depois de colá-la em outro aplicativo.** Uma das três tabelas que recortamos do WordCraft chegou como texto sem formatação. No NoteCraft, as tabelas também incorporaram as linhas ao redor delas como linhas extras."
     }
   }
 }

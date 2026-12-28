@@ -627,6 +627,30 @@
     "orig:notion:ch[2].fit": {
       "h": "6caea1fe99ab",
       "t": "무료 오픈 소스 아웃라인 메모용"
+    },
+    "cmp:notion:row:search.name": {
+      "h": "127df94c0a7f",
+      "t": "모든 페이지 검색"
+    },
+    "cmp:notion:row:search.note": {
+      "h": "82aa28dfafa0",
+      "t": "세 앱 모두 제목과 본문에만 있는 단어로 페이지를 찾았습니다."
+    },
+    "cmp:notion:row:templates.name": {
+      "h": "302b15ffc03b",
+      "t": "나만의 템플릿 만들기"
+    },
+    "cmp:notion:row:templates.note": {
+      "h": "50f9c180ffb7",
+      "t": "Notion 표에서 템플릿을 만들어 사용했고, AFFiNE에서는 전체 페이지용 템플릿을 만들어 사용했습니다. AppFlowy에는 표 행용 템플릿이 있지만, 일반 페이지용 템플릿은 찾지 못했습니다."
+    },
+    "cmp:notion:row:sync.name": {
+      "h": "b6fb109641d1",
+      "t": "기기 간 동기화 유지"
+    },
+    "cmp:notion:row:sync.note": {
+      "h": "913820cffab1",
+      "t": "이 내용은 각 개발사의 안내 페이지를 참고한 것입니다. 두 번째 기기로 직접 테스트하지는 않았습니다. AFFiNE에서는 이 기능을 사용하려면 계정이 필요하며, 무료 요금제는 기기 3대까지 지원합니다."
     }
   }
 }

@@ -627,6 +627,30 @@
     "orig:notion:ch[2].fit": {
       "h": "6caea1fe99ab",
       "t": "para notas em tópicos gratuitas e de código aberto"
+    },
+    "cmp:notion:row:search.name": {
+      "h": "127df94c0a7f",
+      "t": "Pesquisar em todas as páginas"
+    },
+    "cmp:notion:row:search.note": {
+      "h": "82aa28dfafa0",
+      "t": "Os três encontraram uma página pelo título e por uma palavra que aparecia apenas no texto."
+    },
+    "cmp:notion:row:templates.name": {
+      "h": "302b15ffc03b",
+      "t": "Criar seus próprios modelos"
+    },
+    "cmp:notion:row:templates.note": {
+      "h": "50f9c180ffb7",
+      "t": "Criamos e usamos um modelo em uma tabela do Notion e um para uma página inteira no AFFiNE. O AppFlowy tem modelos para linhas de tabela, mas não encontramos nenhum para páginas comuns."
+    },
+    "cmp:notion:row:sync.name": {
+      "h": "b6fb109641d1",
+      "t": "Manter seus dispositivos sincronizados"
+    },
+    "cmp:notion:row:sync.note": {
+      "h": "913820cffab1",
+      "t": "Isso vem das próprias páginas de cada desenvolvedor. Não testamos com um segundo dispositivo. O AFFiNE precisa de uma conta para isso, e seu plano gratuito cobre três dispositivos."
     }
   }
 }

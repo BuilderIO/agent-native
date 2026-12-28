@@ -743,6 +743,10 @@
     "rev:wordcraft:story:pictures-and-tables.credit[5]": {
       "h": "cdb4ee2aea69",
       "t": "。"
+    },
+    "rev:wordcraft:v.bad[4]": {
+      "h": "14c3e6848c73",
+      "t": "**将表格粘贴到其他应用后请进行检查。** 我们从 WordCraft 剪切的三个表格中，有一个变成了纯文本。在 NoteCraft 中，表格还会将周围的文本行作为额外行包含进去。"
     }
   }
 }
