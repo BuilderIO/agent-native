@@ -591,6 +591,10 @@
     "rev:squoosh:story:formats-and-limits.credit[2]": {
       "h": "5ff11ab00565",
       "t": "CC0 1.0"
+    },
+    "rev:squoosh:story:transparent.clip.alt": {
+      "h": "10e8e149bb84",
+      "t": "Squoosh avec un logo hexagonal transparent où l’original est à gauche et MozJPEG aplatit le fond transparent en noir à droite, puis passer à WebP sans perte restaure le fond transparent et réduit la taille du fichier, puis revenir à MozJPEG ramène au départ"
     }
   }
 }

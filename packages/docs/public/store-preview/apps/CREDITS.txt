@@ -3474,3 +3474,7 @@ guides/photocraft/photocraft-paint-strokes.webp
 guides/powerpoint/deckcraft-fonts.mp4
 guides/powerpoint/deckcraft-fonts.webp
   DeckCraft web 0.21.0 built-in Northern Lights deck; enlarging the title wraps it onto two lines and Undo restores one line. Captured frame by frame and sped up.
+
+guides/squoosh/squoosh-transparent.mp4
+guides/squoosh/squoosh-transparent.webp
+  Squoosh web app with a synthetic transparent hexagon logo; MozJPEG flattens the transparency to black while lossless WebP keeps it. Captured frame by frame and sped up.

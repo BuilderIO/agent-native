@@ -872,6 +872,8 @@ note(
   "/store-preview/guides/photocraft/photocraft-paint-strokes.webp",
   "/store-preview/guides/powerpoint/deckcraft-fonts.mp4",
   "/store-preview/guides/powerpoint/deckcraft-fonts.webp",
+  "/store-preview/guides/squoosh/squoosh-transparent.mp4",
+  "/store-preview/guides/squoosh/squoosh-transparent.webp",
   "/store-preview/mods/squoosh-presets.mp4",
   "/store-preview/mods/squoosh-presets-result.webp",
   "/store-preview/guides/excalidraw/excalidraw-mermaid-clip.mp4",

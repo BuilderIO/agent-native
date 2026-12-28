@@ -591,6 +591,10 @@
     "rev:squoosh:story:formats-and-limits.credit[2]": {
       "h": "5ff11ab00565",
       "t": "CC0 1.0"
+    },
+    "rev:squoosh:story:transparent.clip.alt": {
+      "h": "10e8e149bb84",
+      "t": "Squoosh مع شعار سداسي شفاف حيث يجلس الأصل على اليسار وMozJPEG يبسط الخلفية الشفافة إلى الأسود على اليمين، ثم يعيد التبديل إلى WebP بدون فقدان الخلفية الشفافة ويقلل حجم الملف، ثم يعيد التبديل مجددًا إلى MozJPEG البداية"
     }
   }
 }
