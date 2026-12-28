@@ -3690,3 +3690,7 @@ guides/open-webui/open-webui-another-try.webp
 guides/squoosh/squoosh-many-images.mp4
 guides/squoosh/squoosh-many-images.webp
   Squoosh Batch mod on loopback with Squoosh built-in demo JPEGs panda-photo.jpg and artwork-scan.jpg; 5.71 MB compresses to 1.25 MB and Save all JPEGs downloads the zip.
+
+guides/notecraft/notecraft-search-five-pages.mp4
+guides/notecraft/notecraft-search-five-pages.webp
+  NoteCraft Desktop 0.0.42 with a fictional five-page notebook; Search all pages for Aurora lists five matches beside the open page. Captured frame by frame and sped up.

@@ -375,6 +375,10 @@
     "rev:notecraft:method[8][0]": {
       "h": "1fab4e12c2bd",
       "t": "저희는 2026년 12월 Mac에서 직접 만든 노트들로 NoteCraft 0.0.42를 사용했습니다. 학생들이 공개적으로 공유한 강의 노트북 5개에 가져오기 도구를 실행해 그중 하나를 NoteCraft에서 열기도 했습니다. 2026년 12월 24일에는 Mac에서 Agent-Native Desktop 0.2.2099의 NoteCraft 0.0.34를 시도했습니다. 종료하고 다시 연 뒤 File을 클릭해 노트북을 내보내려고 했습니다."
+    },
+    "rev:notecraft:story:searching-in-notecraft.clip.alt": {
+      "h": "9081ca8ad6c3",
+      "t": "가상의 다섯 페이지 노트북이 열린 NoteCraft Desktop 0.0.42에서 Search all pages에 Aurora를 입력하면 페이지 옆에 결과 드롭다운이 열리고 다섯 개 일치 중 일치하는 closing-notes 스니펫이 강조 표시되며, 검색을 지우면 열린 페이지로 돌아갑니다"
     }
   }
 }

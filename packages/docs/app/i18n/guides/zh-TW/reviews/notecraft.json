@@ -375,6 +375,10 @@
     "rev:notecraft:method[8][0]": {
       "h": "1fab4e12c2bd",
       "t": "我們在 2026 年 12 月於一台 Mac 上使用 NoteCraft 0.0.42 和我們自己的筆記。我們也對其匯入工具執行了五本學生公開分享的課程筆記本，並在 NoteCraft 中開啟其中一本。2026 年 12 月 24 日，我們在一台 Mac 的 Agent-Native Desktop 0.2.2099 上試用 NoteCraft 0.0.34。我們結束它又重新開啟，按下 File 並試圖匯出一本筆記本。"
+    },
+    "rev:notecraft:story:searching-in-notecraft.clip.alt": {
+      "h": "9081ca8ad6c3",
+      "t": "NoteCraft Desktop 0.0.42 裡開啟著一個虛構的五頁筆記本，在 Search all pages 輸入 Aurora 會在頁面旁開啟結果下拉框，並在五個相符中反白相符的 closing-notes 片段，然後清除搜尋即回到開啟的頁面"
     }
   }
 }
