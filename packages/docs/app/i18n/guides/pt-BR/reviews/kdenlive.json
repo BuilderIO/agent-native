@@ -37,8 +37,8 @@
       "t": "Recursos"
     },
     "rev:kdenlive:tradeoff": {
-      "h": "d78e9835bfbc",
-      "t": "**No papel, o Kdenlive se equipara ao Premiere Pro na maior parte da lista do dia a dia**, incluindo multicam, proxies e estabilização de imagem tremida. Legendas geradas a partir de fala e recorte de pessoas também estão lá, mas você precisa configurá-los primeiro.\n\n**O som é onde você notará lacunas.** O mixer permite definir o volume de cada faixa, mas não encontramos uma maneira de gravar movimentos dos faders. O Kdenlive pode ajustar uma mixagem para o padrão de volume de transmissão, embora não tenhamos encontrado um medidor de volume para conferir."
+      "h": "0e48616f96a6",
+      "t": "**Você pode alternar cortes entre câmeras e editar com cópias de menor resolução.** Em nosso teste no Mac, o Kdenlive usou a filmagem 4K original no vídeo final. Legendas geradas a partir da fala e recorte de pessoas também estão lá, mas você precisa configurá-los primeiro.\n\n**O som é onde você notará lacunas.** O mixer permite definir o volume de cada faixa, mas não encontramos uma maneira de gravar movimentos dos faders. O Kdenlive pode ajustar uma mixagem para o padrão de volume de transmissão, embora não tenhamos encontrado um medidor de volume para conferir."
     },
     "rev:kdenlive:takeaway": {
       "h": "10edcb756c99",
@@ -117,8 +117,8 @@
       "t": "A maioria das linhas da tabela de recursos vem do manual do Kdenlive 26.12 e das páginas da Adobe ou da Frame.io, e cada uma tem um link para a fonte. Ainda não passamos dias inteiros editando no Kdenlive. Abrimos curtas finalizados, movemos cortes individuais e vimos as rodas de cor e os escopos, a faixa de legendas e linhas do tempo prontas em um Mac."
     },
     "rev:kdenlive:method[4][0]": {
-      "h": "bb287d508d82",
-      "t": "Ativamos o Object Mask no Kdenlive 26.12.0 em um Mac. O instalador do modelo parou em “opencv-python required”. Tentar novamente não concluiu a configuração. Não testamos legendas por voz. Para testar o backup, salvamos um projeto com um clipe, adicionamos um segundo clipe em outra faixa e salvamos novamente. O backup coincidiu byte a byte com o primeiro salvamento. Abri-lo deixou o segundo arquivo no disco inalterado. Em um projeto separado de seis segundos, clicamos entre dois ângulos durante a reprodução com a Multicam Tool. Verificamos os cortes na linha do tempo salva e comparamos quadros do MP4 1280 × 720 exportado. Não testamos teclas numéricas nem alinhamento automático. Planejamos 20 linhas do tempo diferentes com clipes públicos e as montamos com um script."
+      "h": "b96f72669e0e",
+      "t": "No Kdenlive 26.12.0 em um Mac, Automatic (VideoToolBox) manteve o proxy em 4K mesmo com a largura definida para 640 pixels. Trocar para x264 nos deu uma cópia de 640 × 360. Colocamos na linha do tempo e exportamos com Use Proxy Clips desativado. A exportação em 4K manteve as listras finas do original, que haviam desaparecido no proxy.\n\nAtivamos o Object Mask no Kdenlive 26.12.0 em um Mac. O instalador do modelo parou em “opencv-python required”. Tentar novamente não concluiu a configuração. Não testamos legendas por voz. Para testar o backup, salvamos um projeto com um clipe, adicionamos um segundo clipe em outra faixa e salvamos novamente. O backup coincidiu byte a byte com o primeiro salvamento. Abri-lo deixou o segundo arquivo no disco inalterado. Em um projeto separado de seis segundos, clicamos entre dois ângulos durante a reprodução com a Multicam Tool. Verificamos os cortes na linha do tempo salva e comparamos quadros do MP4 1280 × 720 exportado. Não testamos teclas numéricas nem alinhamento automático. Planejamos 20 linhas do tempo diferentes com clipes públicos e as montamos com um script."
     },
     "rev:kdenlive:method[5][0]": {
       "h": "ffc882595843",

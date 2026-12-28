@@ -501,8 +501,8 @@
       "t": "DesignCraft puede unir capítulos en un libro y hacer una tabla de contenidos. No puede construir un índice único para todo el libro. Scribus construye una tabla de contenidos, pero su ficha técnica estable no enumera ningún índice. No encontramos ninguna sincronización de libro de varios archivos en su ficha técnica."
     },
     "cmp:indesign:row:personalized-copies-from-a-spreadsheet.note": {
-      "h": "978bf996c028",
-      "t": "InDesign y DesignCraft llaman a esto Combinación de datos. Rellena nombres, direcciones o imágenes en una plantilla. En la edición web que instala Get no hay forma de elegir un archivo de hoja de cálculo; el creador ofrece esto en su app de escritorio. Scribus en sí no tiene combinación de hoja de cálculo, pero el complemento separado Scribus Generator rellena una plantilla desde datos de hoja de cálculo, así que necesita una descarga extra."
+      "h": "e13ee0784ed4",
+      "t": "InDesign y DesignCraft llaman a esto Data Merge. Rellena nombres, direcciones o imágenes en una plantilla. No pudimos seleccionar nuestra lista de direcciones en la edición web de DesignCraft. Su aplicación de escritorio incluye importación de CSV, pero no hemos comprobado que pueda completar un envío masivo. Scribus en sí no tiene combinación con hojas de cálculo, pero el complemento independiente Scribus Generator rellena una plantilla con datos de una hoja de cálculo, así que requiere una descarga adicional."
     },
     "cmp:indesign:row:indesign-plug-ins-and-scripts.note": {
       "h": "43f9b072d0b8",

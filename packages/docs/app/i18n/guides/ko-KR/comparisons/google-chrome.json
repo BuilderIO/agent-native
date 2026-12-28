@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:google-chrome:lead": {
-      "h": "2bc4fb88b4db",
-      "t": "Chrome은 익숙하고 Google 계정과 연동됩니다. **중요한 데이터를 잃지 않고 Brave나 Zen으로 일상적인 웹 탐색을 할 수 있을까요?**"
+      "h": "ed87e51436a1",
+      "t": "Chrome은 익숙하고 Google 계정에 연결되어 있습니다. **Firefox, Brave 또는 Zen이 중요한 것을 잃지 않고 일상 브라우징을 대신할 수 있을까요?**"
     },
     "alt:google-chrome:overview": {
-      "h": "4840743324a1",
-      "t": "Brave는 Chrome과 같은 확장 프로그램 스토어를 사용하고, 처음부터 타사 광고를 차단한다고 합니다. **Zen은 프로젝트마다 별도의 공간을 제공하지만 Firefox 추가 기능이 필요합니다.**"
+      "h": "118cdc4a2902",
+      "t": "Firefox는 기기에서 바로 페이지를 번역하고 Chrome 북마크를 가져옵니다. Brave는 Chrome과 같은 확장 프로그램 스토어를 사용하며 처음부터 타사 광고를 차단한다고 밝힙니다. **Zen은 프로젝트마다 별도 공간을 제공하지만 Firefox 부가 기능이 필요합니다.**"
     },
     "alt:google-chrome:orig.intro": {
       "h": "95a404547daa",

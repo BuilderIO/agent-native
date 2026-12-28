@@ -473,8 +473,8 @@
       "t": "DesignCraft kann Kapitel zu einem Buch zusammenfügen und ein gemeinsames Inhaltsverzeichnis erstellen. Einen gemeinsamen Index für das ganze Buch kann es nicht erstellen."
     },
     "rev:designcraft:note:personalized-copies-from-a-spreadsheet": {
-      "h": "a2c6ce0a77f2",
-      "t": "Beide Apps nennen diese Funktion Data Merge. Hier kannst du keine Tabellenkalkulation auswählen. Verwende für einen Serienbrief daher InDesign oder die separate Desktop-App von DesignCraft."
+      "h": "6b86c08e6ca9",
+      "t": "Für personalisierte Briefe nutze InDesign. In der Web-Edition von DesignCraft konnten wir unsere Adressliste in Data Merge nicht auswählen."
     },
     "rev:designcraft:note:indesign-plug-ins-and-scripts": {
       "h": "2b589968304b",

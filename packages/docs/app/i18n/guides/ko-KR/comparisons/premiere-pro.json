@@ -648,6 +648,10 @@
       "h": "798784fe5ecd",
       "t": "Shotcut에서는 멀티캠 도구를 찾지 못했습니다. 개발 계획에는 포함되어 있습니다."
     },
+    "cmp:premiere-pro:row:proxies.note": {
+      "h": "541864dd4613",
+      "t": "Kdenlive는 Mac에서 x264로 640 × 360 편집용 복사본을 만들어 주었습니다. Automatic (VideoToolBox)는 이를 4K로 유지했습니다. 내보낼 때 Use Proxy Clips를 끄자 4K 영상에는 프록시에서 사라졌던 가는 줄무늬가 유지되었습니다."
+    },
     "cmp:premiere-pro:row:captions.note": {
       "h": "9eedc175fe02",
       "t": "Premiere는 음성을 전사했지만 일부 단어는 수정해야 했습니다. Kdenlive에는 Python 3와 음성 모델이 필요합니다. Shotcut에서는 앱 안에서 모델을 다운로드할 수 있습니다. FilmCraft에서는 직접 단어를 입력해야 하지만, 이후 테스트 빌드에는 자동 자막 기능이 추가됩니다."

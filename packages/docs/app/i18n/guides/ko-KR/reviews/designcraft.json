@@ -473,8 +473,8 @@
       "t": "DesignCraft에서는 장을 묶어 책을 만들고 목차 하나를 생성할 수 있습니다. 책 전체를 아우르는 색인은 만들 수 없습니다."
     },
     "rev:designcraft:note:personalized-copies-from-a-spreadsheet": {
-      "h": "a2c6ce0a77f2",
-      "t": "두 앱 모두 이 기능을 Data Merge라고 합니다. 여기서는 스프레드시트를 선택할 수 없으므로 우편물 발송에는 InDesign이나 DesignCraft의 별도 데스크톱 앱을 사용하세요."
+      "h": "6b86c08e6ca9",
+      "t": "맞춤형 편지에는 InDesign을 사용하세요. DesignCraft 웹 버전에서는 Data Merge에서 주소록을 선택할 수 없었습니다."
     },
     "rev:designcraft:note:indesign-plug-ins-and-scripts": {
       "h": "2b589968304b",

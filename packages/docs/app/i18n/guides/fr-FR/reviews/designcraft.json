@@ -473,8 +473,8 @@
       "t": "DesignCraft permet de réunir des chapitres dans un livre et de créer un sommaire unique. Il ne peut pas générer un index unique pour tout le livre."
     },
     "rev:designcraft:note:personalized-copies-from-a-spreadsheet": {
-      "h": "a2c6ce0a77f2",
-      "t": "Les deux applications appellent cette fonction Data Merge. Vous ne pouvez pas choisir de feuille de calcul ici. Pour un publipostage, utilisez InDesign ou l’application de bureau distincte de DesignCraft."
+      "h": "6b86c08e6ca9",
+      "t": "Pour des courriers personnalisés, utilisez InDesign. Dans l’édition web de DesignCraft, nous n’avons pas pu sélectionner notre liste d’adresses dans Data Merge."
     },
     "rev:designcraft:note:indesign-plug-ins-and-scripts": {
       "h": "2b589968304b",

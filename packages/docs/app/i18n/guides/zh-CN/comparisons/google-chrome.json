@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:google-chrome:lead": {
-      "h": "2bc4fb88b4db",
-      "t": "Chrome 很熟悉，也与你的 Google 账号绑定。**Brave 或 Zen 能否接替日常浏览，同时保留重要内容？**"
+      "h": "ed87e51436a1",
+      "t": "Chrome 熟悉顺手，并与你的 Google 账号紧密绑定。**Firefox、Brave 或 Zen 能否接手你的日常浏览，同时不丢掉重要的东西？**"
     },
     "alt:google-chrome:overview": {
-      "h": "4840743324a1",
-      "t": "Brave 表示，它使用与 Chrome 相同的扩展商店，并默认屏蔽第三方广告。**Zen 为每个项目提供独立空间，但需要使用 Firefox 附加组件。**"
+      "h": "118cdc4a2902",
+      "t": "Firefox 可以在本机翻译网页并导入你的 Chrome 书签。Brave 表示自己使用与 Chrome 相同的扩展商店，并从一开始就拦截第三方广告。**Zen 为每个项目提供独立空间，但需要 Firefox 附加组件。**"
     },
     "alt:google-chrome:orig.intro": {
       "h": "95a404547daa",

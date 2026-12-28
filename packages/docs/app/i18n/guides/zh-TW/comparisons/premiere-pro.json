@@ -648,6 +648,10 @@
       "h": "798784fe5ecd",
       "t": "我們在 Shotcut 中找不到多機位工具。目前已列入規劃。"
     },
+    "cmp:premiere-pro:row:proxies.note": {
+      "h": "541864dd4613",
+      "t": "在我們的 Mac 上，Kdenlive 使用 x264 產生了 640 × 360 的編輯副本。Automatic (VideoToolBox) 將其維持在 4K。匯出時關閉 Use Proxy Clips，4K 影片保留了代理中消失的細條紋。"
+    },
     "cmp:premiere-pro:row:captions.note": {
       "h": "9eedc175fe02",
       "t": "Premiere 能轉錄語音，但有些字詞需要修正。Kdenlive 需要 Python 3 和語音模型。Shotcut 提供 app 內的模型下載。FilmCraft 需要您自行輸入文字，不過較新的測試版本加入了自動字幕。"

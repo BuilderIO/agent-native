@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:google-chrome:lead": {
-      "h": "2bc4fb88b4db",
-      "t": "Chrome resulta familiar y está vinculado a tu cuenta de Google. **¿Pueden Brave o Zen sustituirlo en tu día a día sin que pierdas lo importante?**"
+      "h": "ed87e51436a1",
+      "t": "Chrome resulta familiar y está ligado a tu cuenta de Google. **¿Pueden Firefox, Brave o Zen encargarse de tu navegación diaria sin perder lo importante?**"
     },
     "alt:google-chrome:overview": {
-      "h": "4840743324a1",
-      "t": "Brave afirma que usa la misma tienda de extensiones que Chrome y bloquea los anuncios de terceros desde el principio. **Zen ofrece a cada proyecto su propio espacio, pero necesita complementos de Firefox.**"
+      "h": "118cdc4a2902",
+      "t": "Firefox traduce páginas en tu dispositivo e importa tus marcadores de Chrome. Brave afirma que usa la misma tienda de extensiones que Chrome y bloquea anuncios de terceros desde el principio. **Zen da a cada proyecto su propio espacio, pero necesita complementos de Firefox.**"
     },
     "alt:google-chrome:orig.intro": {
       "h": "95a404547daa",

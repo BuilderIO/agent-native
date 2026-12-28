@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:google-chrome:lead": {
-      "h": "2bc4fb88b4db",
-      "t": "Chrome は使い慣れていて、Google アカウントとも連携しています。**大切なものを失わずに、Brave や Zen を普段使いのブラウザにできるでしょうか？**"
+      "h": "ed87e51436a1",
+      "t": "Chromeは使い慣れており、Googleアカウントとも結びついています。**Firefox、Brave、Zenは大切なものを失わずに普段のブラウジングを引き継げるでしょうか？**"
     },
     "alt:google-chrome:overview": {
-      "h": "4840743324a1",
-      "t": "Brave によると、Chrome と同じ拡張機能ストアを使い、初期設定でサードパーティ広告をブロックします。**Zen はプロジェクトごとに専用のスペースを作れますが、Firefox アドオンが必要です。**"
+      "h": "118cdc4a2902",
+      "t": "Firefoxは端末上でページを翻訳でき、Chromeのブックマークも取り込めます。BraveはChromeと同じ拡張機能ストアを使い、最初からサードパーティ広告をブロックするとしています。**Zenはプロジェクトごとに作業空間を分けられますが、Firefoxアドオンが必要です。**"
     },
     "alt:google-chrome:orig.intro": {
       "h": "95a404547daa",
