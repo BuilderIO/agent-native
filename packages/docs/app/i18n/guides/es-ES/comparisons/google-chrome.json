@@ -273,8 +273,8 @@
       "t": "**Cada proyecto tiene su propio conjunto de pestañas.** Puedes poner hasta cuatro páginas en una ventana o echar un vistazo a un enlace sin perder tu sitio."
     },
     "alt:google-chrome:app:zen.bad": {
-      "h": "4a7092a58bff",
-      "t": "**Zen necesita complementos de Firefox en lugar de extensiones de Chrome y no tiene app para el móvil.** Un vídeo de prueba protegido se reprodujo en Zen 1.28b en un Mac. No probamos Netflix."
+      "h": "35d9a33959ba",
+      "t": "**Zen necesita complementos de Firefox en lugar de extensiones de Chrome y no tiene app para el móvil.**"
     },
     "alt:google-chrome:app:zen.slides[0].alt": {
       "h": "a5115b13e8f0",
@@ -305,8 +305,8 @@
       "t": "**Puedes comprobar un enlace sin perder tu sitio.** Glance lo abre sobre la página en la que estás. Ciérralo o guárdalo como pestaña. Hasta cuatro páginas pueden estar también una junto a la otra."
     },
     "alt:google-chrome:app:zen.rev.bad[0]": {
-      "h": "cc092ca14b0e",
-      "t": "**No hemos probado Netflix en Zen.** Un vídeo de prueba protegido se reprodujo en la 1.28b en un Mac. Zen dijo que el vídeo protegido no funcionaba en la 1.27.1b."
+      "h": "2af3a84e8fff",
+      "t": "**Prueba tu servicio de streaming antes de cambiar.** Zen reprodujo vídeo protegido en un Mac, pero no comprobamos Netflix."
     },
     "alt:google-chrome:app:zen.rev.bad[1]": {
       "h": "21f735352c6d",
@@ -565,8 +565,8 @@
       "t": "Para la mayoría, empezaríamos con **Firefox**. Si tu trabajo depende de extensiones de Chrome, **Brave** facilita la transición. **Zen** es el que elegiríamos para gestionar decenas de pestañas en proyectos distintos. Si la estrecha integración de Google entre tus dispositivos te mantiene productivo, quédate con **Chrome**."
     },
     "cmp:google-chrome:method": {
-      "h": "bbb7fa4a7171",
-      "t": "Última actualización: diciembre de 2026. La tabla de funciones compara Google Chrome, Brave, Zen y Firefox. Consultamos los sitios web de los desarrolladores, la documentación, las notas de las versiones y el código público, además de guías independientes. Comprobamos por nuestra cuenta los perfiles de Zen en Zen 1.27.1b en un Mac. Cuando no encontramos una respuesta, lo indicamos.\n\nUn modelo Gemini ayudó a clasificar las opiniones de los usuarios de esta página. Su desarrollador, Google, también desarrolla Google Chrome.\n\nGoogle Chrome es una marca registrada de Google LLC. Esta guía no cuenta con el respaldo de Google ni está afiliada a Google de ninguna manera."
+      "h": "af3c5ae2bce1",
+      "t": "Última actualización: diciembre de 2026. La tabla de funciones compara Google Chrome, Brave, Zen y Firefox. Consultamos los sitios web de los desarrolladores, la documentación, las notas de las versiones y el código público, además de guías independientes. Comprobamos por nuestra cuenta los perfiles de Zen en Zen 1.27.1b en un Mac. Reprodujimos vídeo protegido en Chrome, Brave 1.101.68 y Zen 1.28b en un Mac. No lo probamos en Firefox. Cuando no encontramos una respuesta, lo indicamos.\n\nUn modelo Gemini ayudó a clasificar las opiniones de los usuarios de esta página. Su desarrollador, Google, también desarrolla Google Chrome.\n\nGoogle Chrome es una marca registrada de Google LLC. Esta guía no cuenta con el respaldo de Google ni está afiliada a Google de ninguna manera."
     },
     "cmp:google-chrome:row:chrome-web-store-extensions.note": {
       "h": "6f17571866a4",
@@ -601,8 +601,8 @@
       "t": "Google Chrome: solo bloquea anuncios muy intrusivos. Firefox: bloquea automáticamente los rastreadores conocidos, pero necesitas un complemento para bloquear los anuncios. Zen ofrece uBlock Origin, un complemento gratuito, durante la configuración cuando está disponible. Puedes rechazarlo."
     },
     "cmp:google-chrome:row:netflix-and-other-protected-video.note": {
-      "h": "e92e8e3bf971",
-      "t": "Un vídeo de prueba protegido se reprodujo en Chrome, Brave 1.101.68 y Zen 1.28b en un Mac. En Brave hubo que activar antes Widevine. No probamos Netflix. Google indica que Firefox Browser admite Widevine; no reprodujimos ningún vídeo en él."
+      "h": "9e8bc7ad5a24",
+      "t": "Chrome, Brave y Zen reprodujeron vídeo protegido en un Mac. En Brave, activa antes Widevine. Google indica que Firefox es compatible. No comprobamos Netflix."
     },
     "cmp:google-chrome:row:private-windows.note": {
       "h": "dd23d59fb0de",

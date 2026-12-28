@@ -273,8 +273,8 @@
       "t": "**各プロジェクトに独自のタブ一式があります。** 1つのウィンドウに最大4ページを置いたり、場所を失わずにリンクをのぞいたりできます。"
     },
     "alt:google-chrome:app:zen.bad": {
-      "h": "4a7092a58bff",
-      "t": "**Zen は Chrome 拡張機能の代わりに Firefox のアドオンが必要で、スマートフォンアプリもありません。** Mac の Zen 1.28b で保護されたテスト動画が再生されました。Netflix は試していません。"
+      "h": "35d9a33959ba",
+      "t": "**Zen は Chrome 拡張機能の代わりに Firefox のアドオンが必要で、スマートフォンアプリもありません。**"
     },
     "alt:google-chrome:app:zen.slides[0].alt": {
       "h": "a5115b13e8f0",
@@ -305,8 +305,8 @@
       "t": "**場所を失わずにリンクを確認できます。** Glance は今いるページの上に開きます。閉じるか、タブとして保持します。最大4ページも並べられます。"
     },
     "alt:google-chrome:app:zen.rev.bad[0]": {
-      "h": "cc092ca14b0e",
-      "t": "**Zen で Netflix そのものは試していません。** Mac の 1.28b では保護されたテスト動画が再生されました。Zen は 1.27.1b では保護された動画が再生できないとしていました。"
+      "h": "2af3a84e8fff",
+      "t": "**乗り換える前にお使いの配信サービスを試してください。** Mac の Zen で保護された動画が再生されましたが、Netflix は確認していません。"
     },
     "alt:google-chrome:app:zen.rev.bad[1]": {
       "h": "21f735352c6d",
@@ -565,8 +565,8 @@
       "t": "ほとんどの人には **Firefox** から始めるのがおすすめです。仕事が Chrome 拡張機能に依存するなら、**Brave** が移行を容易にします。異なるプロジェクトにまたがる何十ものタブを管理するなら **Zen** を選びます。デバイス間で Google の緊密な連携が生産性を保つなら、**Chrome** を使い続けましょう。"
     },
     "cmp:google-chrome:method": {
-      "h": "bbb7fa4a7171",
-      "t": "最終更新日 2026年12月。この機能一覧では Google Chrome、Brave、Zen、Firefox を比較しています。各社のウェブサイト、ドキュメント、リリースノート、公開コードに加え、独立したガイドも参考にしました。Mac の Zen 1.27.1b でプロファイルを自分たちで確認しました。答えを確認できなかった項目は、その旨を記載しています。\n\nこのページのユーザーレビューの分類には Gemini モデルを使用しました。開発元の Google は Google Chrome も開発しています。\n\nGoogle Chrome は Google LLC の商標です。このガイドは Google の承認を受けておらず、Google との提携もありません。"
+      "h": "af3c5ae2bce1",
+      "t": "最終更新日 2026年12月。この機能一覧では Google Chrome、Brave、Zen、Firefox を比較しています。各社のウェブサイト、ドキュメント、リリースノート、公開コードに加え、独立したガイドも参考にしました。Mac の Zen 1.27.1b でプロファイルを自分たちで確認しました。Mac の Chrome、Brave 1.101.68、Zen 1.28b で保護された動画を再生しました。Firefox では試していません。答えを確認できなかった項目は、その旨を記載しています。\n\nこのページのユーザーレビューの分類には Gemini モデルを使用しました。開発元の Google は Google Chrome も開発しています。\n\nGoogle Chrome は Google LLC の商標です。このガイドは Google の承認を受けておらず、Google との提携もありません。"
     },
     "cmp:google-chrome:row:chrome-web-store-extensions.note": {
       "h": "6f17571866a4",
@@ -601,8 +601,8 @@
       "t": "Google Chrome：非常に目立つ広告のみです。Firefox：既知のトラッカーは自動的にブロックされますが、広告のブロックにはアドオンが必要です。Zen では利用できる場合、セットアップ中に無料アドオンの uBlock Origin があらかじめ選択されています。選択しないこともできます。"
     },
     "cmp:google-chrome:row:netflix-and-other-protected-video.note": {
-      "h": "e92e8e3bf971",
-      "t": "Mac の Chrome、Brave 1.101.68、Zen 1.28b で保護されたテスト動画が再生されました。Brave では先に Widevine をオンにする必要がありました。Netflix は試していません。Google は Firefox Browser が Widevine に対応していると掲載していますが、そこでは動画を再生していません。"
+      "h": "9e8bc7ad5a24",
+      "t": "Mac の Chrome、Brave、Zen で保護された動画が再生されました。Brave では先に Widevine をオンにしてください。Google は Firefox が対応していると掲載しています。Netflix は確認していません。"
     },
     "cmp:google-chrome:row:private-windows.note": {
       "h": "dd23d59fb0de",

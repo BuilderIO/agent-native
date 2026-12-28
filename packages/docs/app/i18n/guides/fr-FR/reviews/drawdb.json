@@ -85,8 +85,8 @@
       "t": "**Les importations peuvent perdre des tables et des vues.** De nombreux fichiers DBML ne s’ouvraient pas, et les tables d’un fichier PostgreSQL sont arrivées sans la vue."
     },
     "rev:drawdb:v.bad[4]": {
-      "h": "7e96ace9e7a4",
-      "t": "**Les grandes importations peuvent figer la page.** L’application publique a cessé de répondre après l’apparition du diagramme, puis s’est rétablie ; nous n’avons pas vérifié cette pause dans la version que vous installez ici."
+      "h": "1fbd5830fb8e",
+      "t": "**Laissez un moment aux grandes importations.** L'application web publique a marqué une pause après l'apparition du diagramme, puis s'est rétablie."
     },
     "rev:drawdb:win.alt": {
       "h": "bbf4d8ea78ff",

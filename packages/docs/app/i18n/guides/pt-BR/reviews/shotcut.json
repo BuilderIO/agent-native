@@ -73,8 +73,8 @@
       "t": "**Seus projetos do Premiere Pro não vão abrir.** Também não encontramos nenhuma forma de importar uma linha do tempo editável do Premiere."
     },
     "rev:shotcut:v.bad[1]": {
-      "h": "d04e4ebbcf7e",
-      "t": "**Feche seu projeto antes de sair.** O Shotcut travou todas as 14 vezes em que saímos com um projeto aberto, embora nosso trabalho salvo estivesse intacto, e nunca em 11 tentativas quando o fechamos primeiro. Outras pessoas relatam desde travamentos frequentes até nenhum problema."
+      "h": "f0b203a6cec6",
+      "t": "**Feche seu projeto antes de sair.** O Shotcut travou sempre que saímos com um projeto aberto. Nosso trabalho salvo permaneceu intacto."
     },
     "rev:shotcut:v.bad[2]": {
       "h": "2b4b56e0d496",
@@ -581,8 +581,8 @@
       "t": "A codificação e a decodificação por hardware ficam desligadas até você ativá-las. Não editamos um filme inteiro à mão, e um crítico relatou engasgos ao reproduzir um clipe com texto ou efeito."
     },
     "rev:shotcut:story:timeline-and-filters.b[2].t[0]": {
-      "h": "a39803040115",
-      "t": "**Sair com um projeto aberto travou o Shotcut nas 14 vezes.** Fechar o projeto primeiro evitou isso nas 11 tentativas, e nosso trabalho salvo estava intacto."
+      "h": "75e7eb32381f",
+      "t": "**O Shotcut travou sempre que saímos com um projeto aberto.** Fechar o projeto primeiro evitou o travamento. Nosso trabalho salvo permaneceu intacto."
     },
     "rev:shotcut:story:timeline-and-filters.b[3].t[0]": {
       "h": "347cb643c17c",

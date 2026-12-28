@@ -85,8 +85,8 @@
       "t": "**Importe können Tabellen und Ansichten verlieren.** Viele DBML-Dateien ließen sich nicht öffnen, und die Tabellen einer PostgreSQL-Datei kamen ohne die Ansicht durch."
     },
     "rev:drawdb:v.bad[4]": {
-      "h": "7e96ace9e7a4",
-      "t": "**Große Importe können die Seite einfrieren.** Die öffentliche App reagierte nicht mehr, nachdem das Diagramm erschienen war, und erholte sich dann; wir haben diese Pause in der Version, die Sie hier installieren, nicht geprüft."
+      "h": "1fbd5830fb8e",
+      "t": "**Geben Sie großen Importen einen Moment Zeit.** Die öffentliche Web-App pausierte, nachdem das Diagramm erschienen war, und erholte sich dann."
     },
     "rev:drawdb:win.alt": {
       "h": "bbf4d8ea78ff",

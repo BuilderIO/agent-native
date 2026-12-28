@@ -29,8 +29,8 @@
       "t": "**Un export 4K peut échouer sans laisser de fichier.** FilmCraft s’est arrêté deux fois pendant notre travail avec des clips 4K, une fois à la fin d’un export, bien qu’un autre export avec les mêmes paramètres ait fonctionné."
     },
     "rev:filmcraft:snag": {
-      "h": "186ce3d260a6",
-      "t": "**Nous n’avons pas monté un film complet à la main dans FilmCraft**, ni testé comment il se remet d’un plantage."
+      "h": "186c6e1fd5f8",
+      "t": "**Enregistrez une copie avant un long montage.** La récupération après plantage n'a pas encore été vérifiée."
     },
     "rev:filmcraft:comparison": {
       "h": "5697d03daef4",

@@ -73,8 +73,8 @@
       "t": "**Vos projets Premiere Pro ne s’ouvriront pas.** Nous n’avons trouvé aucun moyen d’importer non plus une timeline modifiable depuis Premiere."
     },
     "rev:shotcut:v.bad[1]": {
-      "h": "d04e4ebbcf7e",
-      "t": "**Fermez votre projet avant de quitter.** Shotcut a planté les 14 fois où nous avons quitté avec un projet ouvert, bien que notre travail enregistré fût intact, et jamais en 11 essais lorsque nous l’avons fermé d’abord. D’autres personnes signalent tout, de gels fréquents à aucun problème."
+      "h": "f0b203a6cec6",
+      "t": "**Fermez votre projet avant de quitter.** Shotcut a planté à chaque fois que nous avons quitté avec un projet ouvert. Notre travail enregistré est resté intact."
     },
     "rev:shotcut:v.bad[2]": {
       "h": "2b4b56e0d496",
@@ -581,8 +581,8 @@
       "t": "L'encodage et le décodage matériels sont désactivés tant que vous ne les activez pas. Nous n'avons pas monté un film complet à la main, et un testeur a signalé des saccades lors de la lecture d'un clip avec du texte ou un effet."
     },
     "rev:shotcut:story:timeline-and-filters.b[2].t[0]": {
-      "h": "a39803040115",
-      "t": "**Quitter avec un projet ouvert a fait planter Shotcut à chaque fois, 14 fois sur 14.** Fermer d'abord le projet a évité le problème aux 11 essais, et notre travail enregistré était intact."
+      "h": "75e7eb32381f",
+      "t": "**Shotcut a planté à chaque fois que nous avons quitté avec un projet ouvert.** Fermer d'abord le projet a évité le plantage. Notre travail enregistré est resté intact."
     },
     "rev:shotcut:story:timeline-and-filters.b[3].t[0]": {
       "h": "347cb643c17c",

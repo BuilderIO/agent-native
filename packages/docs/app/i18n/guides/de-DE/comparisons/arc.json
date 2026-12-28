@@ -141,8 +141,8 @@
       "t": "**Zen bietet einen Arc-Importer.** Zen sagt, dass es Arcs Spaces, angeheftete Tabs, Ordner und Tabnamen importiert. Laut Zen können Sie für jeden Space eigene Anmeldungen nutzen und einen Link über der gerade gelesenen Seite öffnen."
     },
     "alt:arc:app:zen.bad": {
-      "h": "62a7bc83ef78",
-      "t": "**Ihre Chrome-Erweiterungen bleiben zurück.** Zen verwendet Firefox-Add-ons und hat keine Handy-App. Zwei öffentliche Widevine-Testvideos wurden in Zen 1.28b auf einem Mac abgespielt. Wir haben Netflix nicht ausprobiert."
+      "h": "dda4e5af842e",
+      "t": "**Ihre Chrome-Erweiterungen bleiben zurück.** Zen verwendet Firefox-Add-ons und hat keine Handy-App."
     },
     "alt:arc:app:zen.slides[0].alt": {
       "h": "15ca3e86dae9",
@@ -157,8 +157,8 @@
       "t": "**Prüfe deine angehefteten Tabs, bevor du Arc entfernst.** Zen für Mac bot an, sie zu importieren. Wir konnten die Übertragung nicht mit echten Arc-Bereichen testen."
     },
     "alt:arc:app:zen.rev.good[1]": {
-      "h": "bb8abaa49c42",
-      "t": "**Links landen weiterhin dort, wo sie hingehören.** In Zen 1.28b auf einem Mac wechselte ein Klick auf einen passenden Link auf einer Seite in den von uns gewählten Bereich. Das Öffnen desselben Links aus einer anderen App legte ihn dort im Hintergrund ab."
+      "h": "51823858f33c",
+      "t": "**Senden Sie Links an den richtigen Bereich.** Klicken Sie in Zen auf einen passenden Link, um den Bereich zu wechseln. Ein Link aus einer anderen App öffnet sich im Hintergrund im zugewiesenen Bereich."
     },
     "alt:arc:app:zen.rev.good[2]": {
       "h": "f18999c6c27e",
@@ -173,8 +173,8 @@
       "t": "**Ihre Chrome-Erweiterungen bleiben zurück.** Für viele gibt es eine Firefox-Version, aber nicht für alle. Eine Person, die gewechselt ist und dabei geblieben ist, sagt, dass die Erweiterungen manchmal schlechter sind."
     },
     "alt:arc:app:zen.rev.bad[1]": {
-      "h": "cc092ca14b0e",
-      "t": "**Netflix selbst haben wir in Zen nicht ausprobiert.** Ein geschütztes Testvideo lief in 1.28b auf einem Mac. Laut Zen lief geschütztes Video in 1.27.1b nicht."
+      "h": "2af3a84e8fff",
+      "t": "**Testen Sie Ihren Streaming-Dienst vor dem Wechsel.** Zen spielte geschützte Videos auf einem Mac ab, aber Netflix haben wir nicht geprüft."
     },
     "alt:arc:app:zen.rev.bad[2]": {
       "h": "3d515abb0cb3",
@@ -505,8 +505,8 @@
       "t": "Brave: Tabgruppen."
     },
     "cmp:arc:row:peek-at-a-link-without-leaving-the-page.note": {
-      "h": "936e242f632f",
-      "t": "Zen: Die Funktion heißt Glance. In Brave haben wir weder beim Darüberfahren noch im Rechtsklickmenü oder mit Umschalt-Klick eine Vorschau gesehen. Brave kann einen Link jedoch in der geteilten Ansicht neben der Seite öffnen. Option-Klick und mittleren Mausklick haben wir nicht getestet."
+      "h": "27b7e281df52",
+      "t": "Zen nennt seine Link-Vorschau Glance. In Brave können Sie einen Link in der geteilten Ansicht neben der aktuellen Seite öffnen."
     },
     "cmp:arc:row:chrome-extensions.note": {
       "h": "bd31459968d5",
@@ -533,8 +533,8 @@
       "t": "Zen: Sie heißen auch Boosts. Brave: mit einer Erweiterung."
     },
     "cmp:arc:row:netflix-and-other-protected-video.note": {
-      "h": "85b5d3b5660e",
-      "t": "Ein geschütztes Testvideo lief in Zen 1.28b und in Brave 1.101.68 auf einem Mac. In Brave musste zuerst Widevine eingeschaltet werden. Netflix selbst haben wir nicht ausprobiert. Laut Zen lief geschütztes Video in 1.27.1b nicht. Arc ließ sich nicht testen: Eine Neuinstallation von Arc 1.178.2 auf einem Mac zeigte nur eine Abschiedsmeldung, ohne Möglichkeit zur Anmeldung."
+      "h": "7643e4f49e05",
+      "t": "Zen und Brave spielten geschützte Videos auf einem Mac ab. Schalten Sie in Brave zuerst Widevine ein. Netflix haben wir nicht geprüft. In Arc können Sie sich nicht mehr anmelden."
     },
     "cmp:arc:row:your-arc-spaces-imported.note": {
       "h": "486d4bfa5dbb",

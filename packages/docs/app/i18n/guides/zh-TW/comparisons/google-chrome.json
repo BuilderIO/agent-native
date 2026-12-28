@@ -273,8 +273,8 @@
       "t": "**每個專案都有自己的一組分頁。**你可以在一個視窗中放最多四個頁面，或在不失去位置的情況下，先瞥一眼連結。"
     },
     "alt:google-chrome:app:zen.bad": {
-      "h": "4a7092a58bff",
-      "t": "**Zen 需要用 Firefox 附加元件取代 Chrome 擴充功能，也沒有手機應用程式。** 在 Mac 上的 Zen 1.28b 中，一部受保護的測試影片可以播放。我們沒有試用 Netflix。"
+      "h": "35d9a33959ba",
+      "t": "**Zen 需要用 Firefox 附加元件取代 Chrome 擴充功能，也沒有手機應用程式。**"
     },
     "alt:google-chrome:app:zen.slides[0].alt": {
       "h": "a5115b13e8f0",
@@ -305,8 +305,8 @@
       "t": "**你可以不失去位置就查看連結。**「Glance」會在此刻的頁面上方開啟它。關閉它，或把它留作分頁。最多也可以把四個頁面並排放置。"
     },
     "alt:google-chrome:app:zen.rev.bad[0]": {
-      "h": "cc092ca14b0e",
-      "t": "**我們沒有在 Zen 中試用 Netflix 本身。** 在 Mac 上的 1.28b 中，一部受保護的測試影片可以播放。Zen 曾表示 1.27.1b 無法播放受保護影片。"
+      "h": "2af3a84e8fff",
+      "t": "**切換前請先試用你的串流服務。** Zen 可以在 Mac 上播放受保護影片，但我們沒有測試 Netflix。"
     },
     "alt:google-chrome:app:zen.rev.bad[1]": {
       "h": "21f735352c6d",
@@ -565,8 +565,8 @@
       "t": "對大多數人來說，我們會從 **Firefox** 開始。如果你的工作依賴 Chrome 擴充功能，**Brave** 會讓轉換更容易。管理不同專案裡幾十個分頁時，我們會選 **Zen**。如果 Google 在你各裝置間的緊密整合讓你保持高效，就繼續用 **Chrome**。"
     },
     "cmp:google-chrome:method": {
-      "h": "bbb7fa4a7171",
-      "t": "最後更新：2026 年 12 月。功能表涵蓋 Google Chrome、Brave、Zen 和 Firefox。我們參考了開發商網站、說明文件、版本資訊和公開程式碼，以及獨立指南。我們也在 Mac 上使用 Zen 1.27.1b，親自檢查了 Zen 的設定檔。若找不到答案，我們會明確說明。\n\nGemini 模型協助整理了本頁的使用者評論。Gemini 的開發商 Google 也開發了 Google Chrome。\n\nGoogle Chrome 是 Google LLC 的商標。本指南未獲 Google 背書，也與 Google 沒有任何關聯。"
+      "h": "af3c5ae2bce1",
+      "t": "最後更新：2026 年 12 月。功能表涵蓋 Google Chrome、Brave、Zen 和 Firefox。我們參考了開發商網站、說明文件、版本資訊和公開程式碼，以及獨立指南。我們也在 Mac 上使用 Zen 1.27.1b，親自檢查了 Zen 的設定檔。我們在 Mac 上使用 Chrome、Brave 1.101.68 與 Zen 1.28b 播放了受保護影片。我們沒有在 Firefox 中嘗試。若找不到答案，我們會明確說明。\n\nGemini 模型協助整理了本頁的使用者評論。Gemini 的開發商 Google 也開發了 Google Chrome。\n\nGoogle Chrome 是 Google LLC 的商標。本指南未獲 Google 背書，也與 Google 沒有任何關聯。"
     },
     "cmp:google-chrome:row:chrome-web-store-extensions.note": {
       "h": "6f17571866a4",
@@ -601,8 +601,8 @@
       "t": "Google Chrome：只封鎖侵擾性很強的廣告。Firefox：會自動封鎖已知追蹤器，但封鎖廣告本身需要安裝附加元件。Zen 在設定期間會預先選取免費附加元件 uBlock Origin（若可用），您可以選擇不要安裝。"
     },
     "cmp:google-chrome:row:netflix-and-other-protected-video.note": {
-      "h": "e92e8e3bf971",
-      "t": "一部受保護的測試影片在 Mac 上的 Chrome、Brave 1.101.68 與 Zen 1.28b 中可以播放。Brave 需要先開啟 Widevine。我們沒有試用 Netflix。Google 將 Firefox Browser 列為支援 Widevine；我們沒有在其中播放影片。"
+      "h": "9e8bc7ad5a24",
+      "t": "Chrome、Brave 與 Zen 可以在 Mac 上播放受保護影片。在 Brave 中請先開啟 Widevine。Google 將 Firefox 列為相容。我們沒有測試 Netflix。"
     },
     "cmp:google-chrome:row:private-windows.note": {
       "h": "dd23d59fb0de",

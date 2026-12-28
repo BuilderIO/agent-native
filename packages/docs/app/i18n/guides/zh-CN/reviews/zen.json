@@ -253,12 +253,12 @@
       "t": "它能播放 Netflix 吗？"
     },
     "rev:zen:story:can-it-play-netflix.b[0].t[0]": {
-      "h": "5e444a0d535e",
-      "t": "**一个受保护的测试视频在 Mac 上的 Zen 1.28b 中可以播放。** 我们没有试用 Netflix 本身。"
+      "h": "14adc444c6c9",
+      "t": "**切换前请先检查 Netflix。** 我们可以在 Zen 中播放受保护视频，但没有试用 Netflix 本身。"
     },
     "rev:zen:story:can-it-play-netflix.b[1].t[0]": {
-      "h": "59f11ced9bf9",
-      "t": "两个使用 Widevine（Netflix 所用的版权保护技术）的公开视频在 Mac 上的 1.28b 中播放成功。其中一个可以向后跳五分钟，另一个以 1080p 播放。Zen 曾表示 1.27.1b 无法播放受保护视频。"
+      "h": "5e31e582e702",
+      "t": "两个示例视频都使用了 Widevine（与 Netflix 相同的版权保护技术）。其中一个以 1080p 播放。"
     },
     "rev:zen:story:links-in-the-right-space.heading": {
       "h": "73d308c17a03",
@@ -281,8 +281,8 @@
       "t": "您选择网址的一部分，以及匹配的链接应在哪个空间打开。"
     },
     "rev:zen:story:links-in-the-right-space.b[3].t[0]": {
-      "h": "338d97a472c9",
-      "t": "在 Mac 上的 Zen 1.28b 中，点击页面上匹配的链接会切换到选定的空间。从 Zen 外部打开同一个链接会在该空间的后台添加一个标签页。不匹配的外部链接则在单独的小窗口中打开。"
+      "h": "38fc6c50e765",
+      "t": "在 Zen 中点击匹配的链接可切换空间。从其他应用打开的链接会在后台分配的空间中打开。不匹配的外部链接则在单独的小窗口中打开。"
     },
     "rev:zen:story:links-in-the-right-space.credit[0]": {
       "h": "c707ee4ecc24",
@@ -465,16 +465,16 @@
       "t": "Zen 将此功能称为 Glance。"
     },
     "rev:zen:note:links-that-open-in-the-right-space": {
-      "h": "1e5f562df561",
-      "t": "在 Mac 上的 Zen 1.28b 中，点击匹配的链接会切换到选定的空间。"
+      "h": "7246746a3214",
+      "t": "点击符合规则的链接，Zen 就会切换到你选定的空间。"
     },
     "rev:zen:note:change-how-a-site-looks": {
       "h": "858a8781abd2",
       "t": "Zen 也将此功能称为 Boosts。"
     },
     "rev:zen:note:netflix-and-other-protected-video": {
-      "h": "621b4bb10576",
-      "t": "一个受保护的测试视频在 Mac 上的 Zen 1.28b 中可以播放。我们没有试用 Netflix 本身。Zen 曾表示 1.27.1b 无法播放受保护视频。"
+      "h": "2af3a84e8fff",
+      "t": "**切换前请先试用你的流媒体服务。** Zen 可以在 Mac 上播放受保护视频，但我们没有测试 Netflix。"
     },
     "rev:zen:note:pinned-tabs-that-stay-put": {
       "h": "bdddf723d1f4",

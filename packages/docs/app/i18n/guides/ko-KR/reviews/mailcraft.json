@@ -29,8 +29,8 @@
       "t": "**MailCraft는 무료이며, 이메일 주소와 이용 중인 서비스 제공업체를 그대로 사용할 수 있습니다.** MailCraft for Business는 조직을 위한 유료 배포 및 지원을 제공하며, 기존에 내던 메일함 요금은 계속 부과됩니다."
     },
     "rev:mailcraft:snag": {
-      "h": "61a03ce455af",
-      "t": "**계정이 걸림돌이 될 수 있습니다.** 고용주는 Microsoft 365에서 외부 앱을 차단할 수 있으며, MailCraft 개발자들은 많은 최신 Outlook.com 계정이 이 앱에서 발송할 수 없다고 경고합니다. 실시간 계정은 테스트하지 않았습니다."
+      "h": "39addd43ed98",
+      "t": "**계정이 걸림돌이 될 수 있습니다.** 고용주는 Microsoft 365에서 외부 앱을 차단할 수 있으며, MailCraft 개발자들은 많은 최신 Outlook.com 계정이 이 앱에서 발송할 수 없다고 경고합니다."
     },
     "rev:mailcraft:comparison": {
       "h": "5697d03daef4",
@@ -117,8 +117,8 @@
       "t": "가져올 항목"
     },
     "rev:mailcraft:compat.table.takeaway": {
-      "h": "8ad7dbe50343",
-      "t": "**실시간 계정에는 데스크톱 앱이 필요합니다.** 무엇이 동작하는지는 제공업체에 달려 있으며 저희는 어느 것도 테스트하지 않았습니다."
+      "h": "1025caffb67f",
+      "t": "**실제 메일에는 Mac 앱을 사용하세요.** 전환하기 전에 메시지를 보내고 받을 수 있는지 확인하세요."
     },
     "rev:mailcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",

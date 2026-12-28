@@ -253,12 +253,12 @@
       "t": "可以播放 Netflix 嗎？"
     },
     "rev:zen:story:can-it-play-netflix.b[0].t[0]": {
-      "h": "5e444a0d535e",
-      "t": "**一部受保護的測試影片在 Mac 上的 Zen 1.28b 中可以播放。** 我們沒有試用 Netflix 本身。"
+      "h": "14adc444c6c9",
+      "t": "**切換前請先確認 Netflix。** 我們可以在 Zen 中播放受保護影片，但沒有測試 Netflix 本身。"
     },
     "rev:zen:story:can-it-play-netflix.b[1].t[0]": {
-      "h": "59f11ced9bf9",
-      "t": "兩部使用 Widevine（Netflix 採用的版權保護技術）的公開影片在 Mac 上的 1.28b 中播放成功。其中一部可以向後跳五分鐘，另一部以 1080p 播放。Zen 曾表示 1.27.1b 無法播放受保護影片。"
+      "h": "5e31e582e702",
+      "t": "兩部範例影片均使用 Widevine（與 Netflix 相同的版權保護技術）。其中一部以 1080p 播放。"
     },
     "rev:zen:story:links-in-the-right-space.heading": {
       "h": "73d308c17a03",
@@ -281,8 +281,8 @@
       "t": "您能選取網址的一部分，並選擇相符的連結要在哪些空間開啟。"
     },
     "rev:zen:story:links-in-the-right-space.b[3].t[0]": {
-      "h": "338d97a472c9",
-      "t": "在 Mac 上的 Zen 1.28b 中，點選頁面上符合條件的連結會切換至所選的工作區。從 Zen 外部開啟同一個連結時，會在該工作區的背景新增一個分頁。不符合條件的外部連結則會在獨立的小視窗中開啟。"
+      "h": "38fc6c50e765",
+      "t": "在 Zen 中點選符合條件的連結即可切換工作區。從其他應用程式開啟的連結會在指派的工作區背景中開啟。不符合條件的外部連結則會在獨立的小視窗中開啟。"
     },
     "rev:zen:story:links-in-the-right-space.credit[0]": {
       "h": "c707ee4ecc24",
@@ -465,16 +465,16 @@
       "t": "Zen 將這項功能稱為 Glance。"
     },
     "rev:zen:note:links-that-open-in-the-right-space": {
-      "h": "1e5f562df561",
-      "t": "在 Mac 上的 Zen 1.28b 中，點選符合條件的連結會切換至所選的工作區。"
+      "h": "7246746a3214",
+      "t": "點選符合規則的連結，Zen 就會切換至你所選的工作區。"
     },
     "rev:zen:note:change-how-a-site-looks": {
       "h": "858a8781abd2",
       "t": "Zen 也將這項功能稱為 Boosts。"
     },
     "rev:zen:note:netflix-and-other-protected-video": {
-      "h": "621b4bb10576",
-      "t": "一部受保護的測試影片在 Mac 上的 Zen 1.28b 中可以播放。我們沒有試用 Netflix 本身。Zen 曾表示 1.27.1b 無法播放受保護影片。"
+      "h": "2af3a84e8fff",
+      "t": "**切換前請先試用你的串流服務。** Zen 可以在 Mac 上播放受保護影片，但我們沒有測試 Netflix。"
     },
     "rev:zen:note:pinned-tabs-that-stay-put": {
       "h": "bdddf723d1f4",

@@ -273,8 +273,8 @@
       "t": "**每个项目有自己的一组标签页。** 一个窗口最多放四页，或瞥一眼链接而不丢位置。"
     },
     "alt:google-chrome:app:zen.bad": {
-      "h": "4a7092a58bff",
-      "t": "**Zen 需要用 Firefox 附加组件代替 Chrome 扩展程序，也没有手机应用。** 在 Mac 上的 Zen 1.28b 中，一个受保护的测试视频可以播放。我们没有试用 Netflix。"
+      "h": "35d9a33959ba",
+      "t": "**Zen 需要用 Firefox 附加组件代替 Chrome 扩展程序，也没有手机应用。**"
     },
     "alt:google-chrome:app:zen.slides[0].alt": {
       "h": "a5115b13e8f0",
@@ -305,8 +305,8 @@
       "t": "**不丢位置也能看链接。** Glance 在你当前页上方打开它。关掉它，或留作标签页。最多四页也能并排坐。"
     },
     "alt:google-chrome:app:zen.rev.bad[0]": {
-      "h": "cc092ca14b0e",
-      "t": "**我们没有在 Zen 中试用 Netflix 本身。** 在 Mac 上的 1.28b 中，一个受保护的测试视频可以播放。Zen 曾表示 1.27.1b 无法播放受保护视频。"
+      "h": "2af3a84e8fff",
+      "t": "**切换前请先试用你的流媒体服务。** Zen 可以在 Mac 上播放受保护视频，但我们没有测试 Netflix。"
     },
     "alt:google-chrome:app:zen.rev.bad[1]": {
       "h": "21f735352c6d",
@@ -565,8 +565,8 @@
       "t": "对大多数人来说，我们会从 **Firefox** 开始。如果你的工作依赖 Chrome 扩展，**Brave** 会让转换更容易。管理不同项目里几十个标签页时，我们会选 **Zen**。如果 Google 在你各设备间的紧密整合让你保持高效，就继续用 **Chrome**。"
     },
     "cmp:google-chrome:method": {
-      "h": "bbb7fa4a7171",
-      "t": "最后更新于 2026 年 12 月。功能表涵盖 Google Chrome、Brave、Zen 和 Firefox。我们参考了各产品官网、文档、发行说明和公开代码，以及独立指南。我们在 Mac 上使用 Zen 1.27.1b，亲自检查了 Zen 的配置文件。如果找不到相关答案，我们会明确说明。\n\n本页的用户评价由 Gemini 模型协助整理。其开发者 Google 也开发了 Google Chrome。\n\nGoogle Chrome 是 Google LLC 的商标。本指南与 Google 无关，也未获得 Google 背书。"
+      "h": "af3c5ae2bce1",
+      "t": "最后更新于 2026 年 12 月。功能表涵盖 Google Chrome、Brave、Zen 和 Firefox。我们参考了各产品官网、文档、发行说明和公开代码，以及独立指南。我们在 Mac 上使用 Zen 1.27.1b，亲自检查了 Zen 的配置文件。我们在 Mac 上使用 Chrome、Brave 1.101.68 和 Zen 1.28b 播放了受保护视频。我们没有在 Firefox 中进行测试。如果找不到相关答案，我们会明确说明。\n\n本页的用户评价由 Gemini 模型协助整理。其开发者 Google 也开发了 Google Chrome。\n\nGoogle Chrome 是 Google LLC 的商标。本指南与 Google 无关，也未获得 Google 背书。"
     },
     "cmp:google-chrome:row:chrome-web-store-extensions.note": {
       "h": "6f17571866a4",
@@ -601,8 +601,8 @@
       "t": "Google Chrome：只拦截干扰性很强的广告。Firefox：会自动拦截已知跟踪器，但需要安装附加组件才能拦截广告本身。Zen 在设置过程中会预选免费的 uBlock Origin 附加组件（如果可用）。您可以拒绝安装。"
     },
     "cmp:google-chrome:row:netflix-and-other-protected-video.note": {
-      "h": "e92e8e3bf971",
-      "t": "一个受保护的测试视频在 Mac 上的 Chrome、Brave 1.101.68 和 Zen 1.28b 中可以播放。Brave 需要先开启 Widevine。我们没有试用 Netflix。Google 将 Firefox Browser 列为支持 Widevine；我们没有在其中播放视频。"
+      "h": "9e8bc7ad5a24",
+      "t": "Chrome、Brave 和 Zen 可以在 Mac 上播放受保护视频。在 Brave 中，需要先开启 Widevine。Google 将 Firefox 列为兼容浏览器。我们没有测试 Netflix。"
     },
     "cmp:google-chrome:row:private-windows.note": {
       "h": "dd23d59fb0de",

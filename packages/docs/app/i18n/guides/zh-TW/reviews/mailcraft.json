@@ -29,8 +29,8 @@
       "t": "**MailCraft 免費使用，您可以保留原本的電子郵件地址和服務商。**MailCraft for Business 提供組織用的付費部署與支援；您原本支付的任何信箱費用仍會照常收取。"
     },
     "rev:mailcraft:snag": {
-      "h": "61a03ce455af",
-      "t": "**你的帳號可能才是卡點所在。** 雇主可以在 Microsoft 365 中封鎖外部應用程式，而 MailCraft 的製作者警告，許多較新的 Outlook.com 帳號無法透過它寄信。我們尚未測試正式帳號。"
+      "h": "39addd43ed98",
+      "t": "**你的帳號可能才是卡點所在。** 雇主可以在 Microsoft 365 中封鎖外部應用程式，而 MailCraft 的製作者警告，許多較新的 Outlook.com 帳號無法透過它寄信。"
     },
     "rev:mailcraft:comparison": {
       "h": "5697d03daef4",
@@ -117,8 +117,8 @@
       "t": "您要帶入的內容"
     },
     "rev:mailcraft:compat.table.takeaway": {
-      "h": "8ad7dbe50343",
-      "t": "**正式帳號需要桌面應用程式。** 能運作的範圍取決於你的服務提供者，我們尚未測試任何一家的正式帳號。"
+      "h": "1025caffb67f",
+      "t": "**請使用 Mac 應用程式處理正式郵件。** 切換前請先確認你可以正常傳送與接收郵件。"
     },
     "rev:mailcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",

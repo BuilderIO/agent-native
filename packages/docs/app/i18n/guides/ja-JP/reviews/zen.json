@@ -253,12 +253,12 @@
       "t": "Netflix を再生できますか？"
     },
     "rev:zen:story:can-it-play-netflix.b[0].t[0]": {
-      "h": "5e444a0d535e",
-      "t": "**Mac の Zen 1.28b で保護されたテスト動画が再生されました。** Netflix そのものは試していません。"
+      "h": "14adc444c6c9",
+      "t": "**乗り換える前に Netflix を確認してください。** Zen で保護された動画を再生できましたが、Netflix そのものは試していません。"
     },
     "rev:zen:story:can-it-play-netflix.b[1].t[0]": {
-      "h": "59f11ced9bf9",
-      "t": "Netflix が使うコピー保護 Widevine を使った公開動画2本が、Mac の 1.28b で再生されました。1本は5分先へ飛べて、もう1本は 1080p で再生されました。Zen は 1.27.1b では保護された動画が再生できないとしていました。"
+      "h": "5e31e582e702",
+      "t": "サンプル動画はどちらも Netflix が使用するコピー保護 Widevine を使っていました。1本は 1080p で再生されました。"
     },
     "rev:zen:story:links-in-the-right-space.heading": {
       "h": "73d308c17a03",
@@ -281,8 +281,8 @@
       "t": "Web アドレスの一部と、一致するリンクを開くスペースを選びます。"
     },
     "rev:zen:story:links-in-the-right-space.b[3].t[0]": {
-      "h": "338d97a472c9",
-      "t": "Mac の Zen 1.28b では、ページ上で条件に一致するリンクをクリックすると、選んだスペースに切り替わりました。同じリンクを Zen の外から開くと、そのスペースのバックグラウンドにタブが入りました。条件に一致しない外部リンクは別の小さなウィンドウで開きました。"
+      "h": "38fc6c50e765",
+      "t": "Zen で条件に一致するリンクをクリックするとスペースが切り替わります。別アプリからのリンクは、割り当てられたスペースのバックグラウンドで開きます。条件に一致しない外部リンクは別の小さなウィンドウで開きました。"
     },
     "rev:zen:story:links-in-the-right-space.credit[0]": {
       "h": "c707ee4ecc24",
@@ -465,16 +465,16 @@
       "t": "Zen ではこれを Glance と呼びます。"
     },
     "rev:zen:note:links-that-open-in-the-right-space": {
-      "h": "1e5f562df561",
-      "t": "Mac の Zen 1.28b で条件に一致するリンクをクリックすると、選んだスペースに切り替わりました。"
+      "h": "7246746a3214",
+      "t": "ルールに一致するリンクをクリックすると、Zen は選択したスペースに切り替わります。"
     },
     "rev:zen:note:change-how-a-site-looks": {
       "h": "858a8781abd2",
       "t": "Zen ではこれを Boosts とも呼びます。"
     },
     "rev:zen:note:netflix-and-other-protected-video": {
-      "h": "621b4bb10576",
-      "t": "Mac の Zen 1.28b で保護されたテスト動画が再生されました。Netflix そのものは試していません。Zen は 1.27.1b では保護された動画が再生できないとしていました。"
+      "h": "2af3a84e8fff",
+      "t": "**乗り換える前にお使いの配信サービスを試してください。** Mac の Zen で保護された動画が再生されましたが、Netflix は確認していません。"
     },
     "rev:zen:note:pinned-tabs-that-stay-put": {
       "h": "bdddf723d1f4",

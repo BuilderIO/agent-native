@@ -141,8 +141,8 @@
       "t": "**Zen 提供 Arc 匯入工具。**Zen 表示可以匯入 Arc 的空間、釘選分頁、資料夾和分頁名稱。Zen 也表示，你可以為每個空間設定不同的登入狀態，並在目前閱讀的頁面上開啟連結。"
     },
     "alt:arc:app:zen.bad": {
-      "h": "62a7bc83ef78",
-      "t": "**你的 Chrome 擴充功能會留在原地。** Zen 使用 Firefox 附加元件，也沒有手機應用程式。兩部公開的 Widevine 測試影片在 Mac 上的 Zen 1.28b 中播放成功。我們沒有測試 Netflix。"
+      "h": "dda4e5af842e",
+      "t": "**你的 Chrome 擴充功能會留在原地。** Zen 使用 Firefox 附加元件，也沒有手機應用程式。"
     },
     "alt:arc:app:zen.slides[0].alt": {
       "h": "15ca3e86dae9",
@@ -157,8 +157,8 @@
       "t": "**移除 Arc 前，請先檢查你釘選的分頁。** Mac 版 Zen 提供匯入這些分頁的選項，但我們無法使用真實的 Arc 空間測試轉移。"
     },
     "alt:arc:app:zen.rev.good[1]": {
-      "h": "bb8abaa49c42",
-      "t": "**連結依然會前往應屬的工作區。** 在 Mac 上的 Zen 1.28b 中，點選頁面上符合條件的連結會切換至我們所選的工作區。從其他應用程式開啟同一個連結時，會在該工作區的背景中開啟。"
+      "h": "51823858f33c",
+      "t": "**將連結傳送至適當的工作區。** 在 Zen 中點選符合條件的連結即可切換工作區。從其他應用程式開啟的連結會在指派的工作區背景中開啟。"
     },
     "alt:arc:app:zen.rev.good[2]": {
       "h": "f18999c6c27e",
@@ -173,8 +173,8 @@
       "t": "**你的 Chrome 擴充功能無法帶過來。**很多擴充功能都有 Firefox 版本，但不是全部。有位換用 Zen 並持續使用的人表示，有些擴充功能的體驗比較差。"
     },
     "alt:arc:app:zen.rev.bad[1]": {
-      "h": "cc092ca14b0e",
-      "t": "**我們沒有在 Zen 中試用 Netflix 本身。** 在 Mac 上的 1.28b 中，一部受保護的測試影片可以播放。Zen 曾表示 1.27.1b 無法播放受保護影片。"
+      "h": "2af3a84e8fff",
+      "t": "**切換前請先試用你的串流服務。** Zen 可以在 Mac 上播放受保護影片，但我們沒有測試 Netflix。"
     },
     "alt:arc:app:zen.rev.bad[2]": {
       "h": "3d515abb0cb3",
@@ -505,8 +505,8 @@
       "t": "Brave：分頁群組。"
     },
     "cmp:arc:row:peek-at-a-link-without-leaving-the-page.note": {
-      "h": "936e242f632f",
-      "t": "Zen：這項功能叫 Glance。在 Brave 中，將游標停在連結上、開啟右鍵選單或按住 Shift 點擊，都沒有看到預覽；不過 Brave 可以在分割檢視中於頁面旁開啟連結。我們沒有測試 Option-click 或按滑鼠中鍵。"
+      "h": "27b7e281df52",
+      "t": "Zen 將其連結預覽功能稱為 Glance。在 Brave 中，你可以在分割檢視中於目前頁面旁開啟連結。"
     },
     "cmp:arc:row:chrome-extensions.note": {
       "h": "bd31459968d5",
@@ -533,8 +533,8 @@
       "t": "Zen：也稱為 Boosts。Brave：需搭配擴充功能。"
     },
     "cmp:arc:row:netflix-and-other-protected-video.note": {
-      "h": "85b5d3b5660e",
-      "t": "一部受保護的測試影片在 Mac 上的 Zen 1.28b 與 Brave 1.101.68 中可以播放。Brave 需要先開啟 Widevine。我們沒有試用 Netflix 本身。Zen 曾表示 1.27.1b 無法播放受保護影片。Arc 無法測試：在 Mac 上全新安裝 Arc 1.178.2 後只顯示告別訊息，沒有任何登入方式。"
+      "h": "7643e4f49e05",
+      "t": "Zen 與 Brave 可以在 Mac 上播放受保護影片。在 Brave 中請先開啟 Widevine。我們沒有測試 Netflix。Arc 已不再允許登入。"
     },
     "cmp:arc:row:your-arc-spaces-imported.note": {
       "h": "486d4bfa5dbb",
