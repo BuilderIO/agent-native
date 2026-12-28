@@ -277,8 +277,8 @@
       "t": "PdfCraft peut-il masquer définitivement des informations privées ?"
     },
     "rev:pdfcraft:story:redaction.body": {
-      "h": "5d688138003b",
-      "t": "**Marquer un mot ne le supprime pas.** Dans PdfCraft, cliquez sur … puis sur « Apply » avant d’enregistrer. Recherchez ensuite le mot dans la copie enregistrée. Évitez cette fonction sur les pages contenant des photos. Elle peut supprimer toute l’image.\n\nEn enregistrant avant de cliquer sur « Apply », nous avons conservé le mot dans le PDF sans avertissement. Après ce clic, la recherche dans la copie enregistrée n’a donné aucun résultat. La vidéo montre la version web de PdfCraft.\n\nAcrobat a conservé la photo mais supprimé des mots voisins sur d'autres pages. Le nettoyage par défaut d'Acrobat a supprimé le mot partout où nous avons vérifié, mais la plupart des pages ont perdu leur texte sélectionnable et sont devenues des images.\n\nL’outil en ligne de commande de PdfCraft a supprimé le mot de la page, mais l’a laissé dans les signets et les descriptions masquées des images. Le nettoyage a supprimé les signets, mais le mot figurait toujours dans les descriptions."
+      "h": "42c0e4d6df2e",
+      "t": "**Marquer un mot ne le supprime pas.** Dans PdfCraft, cliquez sur … puis sur « Apply » avant d’enregistrer. Recherchez ensuite le mot dans la copie enregistrée. Évitez cette fonction sur les pages contenant des photos. Elle peut supprimer toute l’image.\n\nEn enregistrant avant de cliquer sur « Apply », nous avons conservé le mot dans le PDF sans avertissement. Après ce clic, la recherche dans la copie enregistrée n’a donné aucun résultat.\n\nAcrobat a conservé la photo mais supprimé des mots voisins sur d'autres pages. Le nettoyage par défaut d'Acrobat a supprimé le mot partout où nous avons vérifié, mais la plupart des pages ont perdu leur texte sélectionnable et sont devenues des images.\n\nL’outil en ligne de commande de PdfCraft a supprimé le mot de la page, mais l’a laissé dans les signets et les descriptions masquées des images. Le nettoyage a supprimé les signets, mais le mot figurait toujours dans les descriptions."
     },
     "rev:pdfcraft:story:redaction.img[0].alt": {
       "h": "c3dac168bd72",
@@ -617,18 +617,10 @@
       "t": "NASA"
     },
     "rev:pdfcraft:slides[4].alt": {
-      "h": "23884d1c08c4",
-      "t": "Masquage d’une partie d’une page PDF dans PdfCraft."
-    },
-    "rev:pdfcraft:slides[4].clip.alt": {
-      "h": "23884d1c08c4",
-      "t": "Masquage d’une partie d’une page PDF dans PdfCraft."
-    },
-    "rev:pdfcraft:slides[5].alt": {
       "h": "a813b78ade76",
       "t": "PdfCraft pour Mac, avec un paragraphe sélectionné au-dessus d’une photo de l’Etna."
     },
-    "rev:pdfcraft:slides[5].credit.text": {
+    "rev:pdfcraft:slides[4].credit.text": {
       "h": "06552eff6885",
       "t": "NASA"
     }

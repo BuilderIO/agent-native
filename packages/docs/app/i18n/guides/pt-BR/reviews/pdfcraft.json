@@ -277,8 +277,8 @@
       "t": "O PdfCraft pode ocultar informações privadas?"
     },
     "rev:pdfcraft:story:redaction.body": {
-      "h": "5d688138003b",
-      "t": "**Marcar uma palavra não a remove.** No PdfCraft, clique em … e depois em “Apply” antes de salvar. Procure a palavra na cópia salva. Não use a função em páginas com fotos. Ela pode apagar a imagem inteira.\n\nAo salvar antes de clicar em “Apply”, a palavra ficou no PDF sem nenhum aviso. Depois do clique, a busca na cópia salva não encontrou a palavra. O vídeo mostra a versão web do PdfCraft.\n\nO Acrobat manteve a foto, mas removeu palavras próximas em outras páginas. A limpeza padrão do Acrobat removeu a palavra em todos os lugares que verificamos, mas a maioria das páginas perdeu o texto selecionável e virou imagem.\n\nA ferramenta de linha de comando do PdfCraft removeu a palavra da página, mas a manteve nos marcadores e nas descrições ocultas das imagens. A limpeza excluiu os marcadores, mas a palavra continuou nas descrições."
+      "h": "42c0e4d6df2e",
+      "t": "**Marcar uma palavra não a remove.** No PdfCraft, clique em … e depois em “Apply” antes de salvar. Procure a palavra na cópia salva. Não use a função em páginas com fotos. Ela pode apagar a imagem inteira.\n\nAo salvar antes de clicar em “Apply”, a palavra ficou no PDF sem nenhum aviso. Depois do clique, a busca na cópia salva não encontrou a palavra.\n\nO Acrobat manteve a foto, mas removeu palavras próximas em outras páginas. A limpeza padrão do Acrobat removeu a palavra em todos os lugares que verificamos, mas a maioria das páginas perdeu o texto selecionável e virou imagem.\n\nA ferramenta de linha de comando do PdfCraft removeu a palavra da página, mas a manteve nos marcadores e nas descrições ocultas das imagens. A limpeza excluiu os marcadores, mas a palavra continuou nas descrições."
     },
     "rev:pdfcraft:story:redaction.img[0].alt": {
       "h": "c3dac168bd72",
@@ -617,18 +617,10 @@
       "t": "NASA"
     },
     "rev:pdfcraft:slides[4].alt": {
-      "h": "23884d1c08c4",
-      "t": "Redação de parte de uma página de PDF no PdfCraft."
-    },
-    "rev:pdfcraft:slides[4].clip.alt": {
-      "h": "23884d1c08c4",
-      "t": "Redação de parte de uma página de PDF no PdfCraft."
-    },
-    "rev:pdfcraft:slides[5].alt": {
       "h": "a813b78ade76",
       "t": "PdfCraft para Mac com um parágrafo selecionado acima de uma foto do Monte Etna."
     },
-    "rev:pdfcraft:slides[5].credit.text": {
+    "rev:pdfcraft:slides[4].credit.text": {
       "h": "06552eff6885",
       "t": "NASA"
     }

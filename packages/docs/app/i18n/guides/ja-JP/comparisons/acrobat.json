@@ -751,18 +751,6 @@
     "alt:acrobat:app:pdfcraft.slides[5].clip.alt": {
       "h": "6223291c6f26",
       "t": "PdfCraft の「Organize pages」画面で、架空の FieldGuide.pdf の4ページを表示しています。2ページ目が選択され、サムネイルの下に回転と削除の操作が表示されています。"
-    },
-    "alt:acrobat:app:pdfcraft.slides[6].alt": {
-      "h": "ab08c747d41a",
-      "t": "PdfCraft の「Redact a PDF」ツールで、架空のテキストのみの RedactionExample.pdf ページにあるサンプルコードの行を指定しています。"
-    },
-    "alt:acrobat:app:pdfcraft.slides[6].caption": {
-      "h": "9ad25372b49f",
-      "t": "動画はPdfCraftのウェブ版です。PdfCraftで保存する前に「…」から「Apply」を選び、保存したコピーでその単語を検索してください。写真のあるページでは使わないでください。写真全体が消えることがあります。"
-    },
-    "alt:acrobat:app:pdfcraft.slides[6].clip.alt": {
-      "h": "ab08c747d41a",
-      "t": "PdfCraft の「Redact a PDF」ツールで、架空のテキストのみの RedactionExample.pdf ページにあるサンプルコードの行を指定しています。"
     }
   }
 }

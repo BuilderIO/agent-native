@@ -1,9 +1,4 @@
-import {
-  acrobatOrganize,
-  acrobatRedaction,
-  clipSlide,
-  pdfcraftPageJump,
-} from "../clips";
+import { acrobatOrganize, clipSlide, pdfcraftPageJump } from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -126,11 +121,6 @@ export const acrobatAlternatives: AlternativesGuide = {
           alt: "The cover of Earth at Night in PdfCraft.",
         },
         clipSlide(acrobatOrganize),
-        {
-          ...clipSlide(acrobatRedaction),
-          caption:
-            "The clip shows PdfCraft’s web edition. In PdfCraft, click … and then Apply before you save, and search the saved copy for the word. Don’t use it on pages with photos. It can delete the whole picture.",
-        },
       ],
       review: {
         intro:

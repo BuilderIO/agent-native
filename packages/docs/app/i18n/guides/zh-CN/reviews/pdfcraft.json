@@ -277,8 +277,8 @@
       "t": "PdfCraft 能涂黑私人信息吗？"
     },
     "rev:pdfcraft:story:redaction.body": {
-      "h": "5d688138003b",
-      "t": "**只标记一个词并不会将它删除。**在 PdfCraft 中，保存前先点击“…”再选“Apply”，然后在保存的副本中搜索这个词。不要在有照片的页面上使用此功能。它可能会删除整张照片。\n\n点击“Apply”之前就保存，词仍留在 PDF 中，应用没有发出警告。点击后保存的副本中搜不到这个词。视频展示的是 PdfCraft 网页版。\n\nAcrobat 保留了照片，但删除了其他页面上附近的词语。Acrobat 的默认清理在我们检查的每一处都移除了该词，但大多数页面失去了可选择的文字，变成了图片。\n\nPdfCraft 的命令行工具删除了页面上的词，但书签和隐藏的图片描述中仍有这个词。清理后书签被删除了，描述里却还留着这个词。"
+      "h": "42c0e4d6df2e",
+      "t": "**只标记一个词并不会将它删除。**在 PdfCraft 中，保存前先点击“…”再选“Apply”，然后在保存的副本中搜索这个词。不要在有照片的页面上使用此功能。它可能会删除整张照片。\n\n点击“Apply”之前就保存，词仍留在 PDF 中，应用没有发出警告。点击后保存的副本中搜不到这个词。\n\nAcrobat 保留了照片，但删除了其他页面上附近的词语。Acrobat 的默认清理在我们检查的每一处都移除了该词，但大多数页面失去了可选择的文字，变成了图片。\n\nPdfCraft 的命令行工具删除了页面上的词，但书签和隐藏的图片描述中仍有这个词。清理后书签被删除了，描述里却还留着这个词。"
     },
     "rev:pdfcraft:story:redaction.img[0].alt": {
       "h": "c3dac168bd72",
@@ -617,18 +617,10 @@
       "t": "NASA"
     },
     "rev:pdfcraft:slides[4].alt": {
-      "h": "23884d1c08c4",
-      "t": "在 PdfCraft 中遮盖 PDF 页面的一部分。"
-    },
-    "rev:pdfcraft:slides[4].clip.alt": {
-      "h": "23884d1c08c4",
-      "t": "在 PdfCraft 中遮盖 PDF 页面的一部分。"
-    },
-    "rev:pdfcraft:slides[5].alt": {
       "h": "a813b78ade76",
       "t": "PdfCraft for Mac 中选中了一段文字，下方是埃特纳火山的照片。"
     },
-    "rev:pdfcraft:slides[5].credit.text": {
+    "rev:pdfcraft:slides[4].credit.text": {
       "h": "06552eff6885",
       "t": "NASA"
     }

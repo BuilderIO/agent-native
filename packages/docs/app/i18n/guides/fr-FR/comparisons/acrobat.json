@@ -751,18 +751,6 @@
     "alt:acrobat:app:pdfcraft.slides[5].clip.alt": {
       "h": "6223291c6f26",
       "t": "Quatre pages fictives de FieldGuide.pdf dans la vue Organiser les pages de PdfCraft, avec la page 2 sélectionnée et les commandes de rotation et de suppression prêtes sous la vignette."
-    },
-    "alt:acrobat:app:pdfcraft.slides[6].alt": {
-      "h": "ab08c747d41a",
-      "t": "Les outils Rédiger un PDF de PdfCraft marquent une ligne de code d’exemple sur une page fictive de RedactionExample.pdf, contenant uniquement du texte."
-    },
-    "alt:acrobat:app:pdfcraft.slides[6].caption": {
-      "h": "9ad25372b49f",
-      "t": "La vidéo montre la version web de PdfCraft. Dans PdfCraft, cliquez sur … puis sur « Apply » avant d’enregistrer. Recherchez ensuite le mot dans la copie enregistrée. Évitez cette fonction sur les pages contenant des photos. Elle peut supprimer toute l’image."
-    },
-    "alt:acrobat:app:pdfcraft.slides[6].clip.alt": {
-      "h": "ab08c747d41a",
-      "t": "Les outils Rédiger un PDF de PdfCraft marquent une ligne de code d’exemple sur une page fictive de RedactionExample.pdf, contenant uniquement du texte."
     }
   }
 }

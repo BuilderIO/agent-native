@@ -277,8 +277,8 @@
       "t": "PdfCraft 可以遮蔽私人資訊嗎？"
     },
     "rev:pdfcraft:story:redaction.body": {
-      "h": "5d688138003b",
-      "t": "**只標記一個詞並不會將它刪除。**在 PdfCraft 中，儲存前先按「…」再選「Apply」，然後在儲存的副本中搜尋這個詞。請勿在有相片的頁面上使用此功能。它可能會刪除整張相片。\n\n按下「Apply」之前就儲存，詞仍留在 PDF 中，應用程式沒有發出警告。按下後儲存的副本中搜尋不到這個詞。影片展示的是 PdfCraft 網頁版。\n\nAcrobat 保留了照片，但移除了其他頁面附近的文字。Acrobat 的預設清理功能在我們檢查的每個地方都移除了該字，但大多數頁面失去了可選取的文字，變成了圖片。\n\nPdfCraft 的命令列工具移除了頁面上的詞，但書籤和隱藏的圖片描述中仍有這個詞。清理後書籤被刪除了，描述裡卻還留著這個詞。"
+      "h": "42c0e4d6df2e",
+      "t": "**只標記一個詞並不會將它刪除。**在 PdfCraft 中，儲存前先按「…」再選「Apply」，然後在儲存的副本中搜尋這個詞。請勿在有相片的頁面上使用此功能。它可能會刪除整張相片。\n\n按下「Apply」之前就儲存，詞仍留在 PDF 中，應用程式沒有發出警告。按下後儲存的副本中搜尋不到這個詞。\n\nAcrobat 保留了照片，但移除了其他頁面附近的文字。Acrobat 的預設清理功能在我們檢查的每個地方都移除了該字，但大多數頁面失去了可選取的文字，變成了圖片。\n\nPdfCraft 的命令列工具移除了頁面上的詞，但書籤和隱藏的圖片描述中仍有這個詞。清理後書籤被刪除了，描述裡卻還留著這個詞。"
     },
     "rev:pdfcraft:story:redaction.img[0].alt": {
       "h": "c3dac168bd72",
@@ -617,18 +617,10 @@
       "t": "NASA"
     },
     "rev:pdfcraft:slides[4].alt": {
-      "h": "23884d1c08c4",
-      "t": "在 PdfCraft 中遮蔽 PDF 頁面的部分內容。"
-    },
-    "rev:pdfcraft:slides[4].clip.alt": {
-      "h": "23884d1c08c4",
-      "t": "在 PdfCraft 中遮蔽 PDF 頁面的部分內容。"
-    },
-    "rev:pdfcraft:slides[5].alt": {
       "h": "a813b78ade76",
       "t": "PdfCraft for Mac 中選取了一段文字，位於 Mount Etna 照片上方。"
     },
-    "rev:pdfcraft:slides[5].credit.text": {
+    "rev:pdfcraft:slides[4].credit.text": {
       "h": "06552eff6885",
       "t": "NASA"
     }

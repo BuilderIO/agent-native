@@ -751,18 +751,6 @@
     "alt:acrobat:app:pdfcraft.slides[5].clip.alt": {
       "h": "6223291c6f26",
       "t": "PdfCraft 的“整理页面”视图中显示了虚构的 FieldGuide.pdf 的四个页面。第 2 页已选中，缩略图下方显示旋转和删除控件。"
-    },
-    "alt:acrobat:app:pdfcraft.slides[6].alt": {
-      "h": "ab08c747d41a",
-      "t": "PdfCraft 的“涂黑 PDF”工具正在虚构的纯文本 RedactionExample.pdf 页面上标记一行示例代码。"
-    },
-    "alt:acrobat:app:pdfcraft.slides[6].caption": {
-      "h": "9ad25372b49f",
-      "t": "视频展示的是 PdfCraft 网页版。在 PdfCraft 中，保存前先点击“…”再选“Apply”，然后在保存的副本中搜索这个词。不要在有照片的页面上使用此功能。它可能会删除整张照片。"
-    },
-    "alt:acrobat:app:pdfcraft.slides[6].clip.alt": {
-      "h": "ab08c747d41a",
-      "t": "PdfCraft 的“涂黑 PDF”工具正在虚构的纯文本 RedactionExample.pdf 页面上标记一行示例代码。"
     }
   }
 }

@@ -751,18 +751,6 @@
     "alt:acrobat:app:pdfcraft.slides[5].clip.alt": {
       "h": "6223291c6f26",
       "t": "PdfCraft「Organize pages」檢視中的四頁虛構 FieldGuide.pdf，已選取第 2 頁，縮圖下方備有旋轉和刪除控制項。"
-    },
-    "alt:acrobat:app:pdfcraft.slides[6].alt": {
-      "h": "ab08c747d41a",
-      "t": "PdfCraft 的「Redact a PDF」工具正在虛構的純文字 RedactionExample.pdf 頁面上標記一行範例程式碼。"
-    },
-    "alt:acrobat:app:pdfcraft.slides[6].caption": {
-      "h": "9ad25372b49f",
-      "t": "影片展示的是 PdfCraft 網頁版。在 PdfCraft 中，儲存前先按「…」再選「Apply」，然後在儲存的副本中搜尋這個詞。請勿在有相片的頁面上使用此功能。它可能會刪除整張相片。"
-    },
-    "alt:acrobat:app:pdfcraft.slides[6].clip.alt": {
-      "h": "ab08c747d41a",
-      "t": "PdfCraft 的「Redact a PDF」工具正在虛構的純文字 RedactionExample.pdf 頁面上標記一行範例程式碼。"
     }
   }
 }

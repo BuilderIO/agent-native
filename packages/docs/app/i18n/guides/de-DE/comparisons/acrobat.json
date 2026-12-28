@@ -751,18 +751,6 @@
     "alt:acrobat:app:pdfcraft.slides[5].clip.alt": {
       "h": "6223291c6f26",
       "t": "Vier frei erfundene Seiten aus FieldGuide.pdf in PdfCrafts Ansicht „Organize pages“. Seite 2 ist ausgewählt, darunter stehen die Optionen zum Drehen und Löschen bereit."
-    },
-    "alt:acrobat:app:pdfcraft.slides[6].alt": {
-      "h": "ab08c747d41a",
-      "t": "PdfCrafts Werkzeuge „Redact a PDF“ markieren eine Beispiel-Codezeile auf einer frei erfundenen, reinen Textseite in RedactionExample.pdf."
-    },
-    "alt:acrobat:app:pdfcraft.slides[6].caption": {
-      "h": "9ad25372b49f",
-      "t": "Der Clip zeigt die Webversion von PdfCraft. Klicken Sie in PdfCraft vor dem Speichern auf … und dann auf „Apply“. Suchen Sie anschließend in der gespeicherten Kopie nach dem Wort. Verwenden Sie die Funktion nicht auf Seiten mit Fotos. Sie kann das ganze Bild löschen."
-    },
-    "alt:acrobat:app:pdfcraft.slides[6].clip.alt": {
-      "h": "ab08c747d41a",
-      "t": "PdfCrafts Werkzeuge „Redact a PDF“ markieren eine Beispiel-Codezeile auf einer frei erfundenen, reinen Textseite in RedactionExample.pdf."
     }
   }
 }

@@ -277,8 +277,8 @@
       "t": "Kann PdfCraft private Informationen unkenntlich machen?"
     },
     "rev:pdfcraft:story:redaction.body": {
-      "h": "5d688138003b",
-      "t": "**Ein Wort zu markieren entfernt es noch nicht.** Klicken Sie in PdfCraft vor dem Speichern auf … und dann auf „Apply“. Suchen Sie anschließend in der gespeicherten Kopie nach dem Wort. Verwenden Sie die Funktion nicht auf Seiten mit Fotos. Sie kann das ganze Bild löschen.\n\nBeim Speichern vor dem Klick auf „Apply“ blieb das Wort ohne Warnung im PDF. Nach dem Klick ergab die Suche in der gespeicherten Kopie keine Treffer. Der Clip zeigt die Webversion von PdfCraft.\n\nAcrobat behielt das Foto, entfernte aber nahe Wörter auf anderen Seiten. Die Standardbereinigung von Acrobat entfernte das Wort überall, wo wir geprüft haben, aber die meisten Seiten verloren ihren auswählbaren Text und wurden zu Bildern.\n\nDas Kommandozeilenprogramm von PdfCraft entfernte das Wort von der Seite, ließ es aber in Lesezeichen und verborgenen Bildbeschreibungen stehen. Die Bereinigung löschte die Lesezeichen, doch die Beschreibungen enthielten das Wort weiterhin."
+      "h": "42c0e4d6df2e",
+      "t": "**Ein Wort zu markieren entfernt es noch nicht.** Klicken Sie in PdfCraft vor dem Speichern auf … und dann auf „Apply“. Suchen Sie anschließend in der gespeicherten Kopie nach dem Wort. Verwenden Sie die Funktion nicht auf Seiten mit Fotos. Sie kann das ganze Bild löschen.\n\nBeim Speichern vor dem Klick auf „Apply“ blieb das Wort ohne Warnung im PDF. Nach dem Klick ergab die Suche in der gespeicherten Kopie keine Treffer.\n\nAcrobat behielt das Foto, entfernte aber nahe Wörter auf anderen Seiten. Die Standardbereinigung von Acrobat entfernte das Wort überall, wo wir geprüft haben, aber die meisten Seiten verloren ihren auswählbaren Text und wurden zu Bildern.\n\nDas Kommandozeilenprogramm von PdfCraft entfernte das Wort von der Seite, ließ es aber in Lesezeichen und verborgenen Bildbeschreibungen stehen. Die Bereinigung löschte die Lesezeichen, doch die Beschreibungen enthielten das Wort weiterhin."
     },
     "rev:pdfcraft:story:redaction.img[0].alt": {
       "h": "c3dac168bd72",
@@ -617,18 +617,10 @@
       "t": "NASA"
     },
     "rev:pdfcraft:slides[4].alt": {
-      "h": "23884d1c08c4",
-      "t": "Einen Teil einer PDF-Seite in PdfCraft schwärzen."
-    },
-    "rev:pdfcraft:slides[4].clip.alt": {
-      "h": "23884d1c08c4",
-      "t": "Einen Teil einer PDF-Seite in PdfCraft schwärzen."
-    },
-    "rev:pdfcraft:slides[5].alt": {
       "h": "a813b78ade76",
       "t": "PdfCraft für Mac mit markiertem Absatz über einem Foto des Ätna."
     },
-    "rev:pdfcraft:slides[5].credit.text": {
+    "rev:pdfcraft:slides[4].credit.text": {
       "h": "06552eff6885",
       "t": "NASA"
     }

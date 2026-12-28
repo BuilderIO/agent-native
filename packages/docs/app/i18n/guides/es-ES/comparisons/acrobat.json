@@ -751,18 +751,6 @@
     "alt:acrobat:app:pdfcraft.slides[5].clip.alt": {
       "h": "6223291c6f26",
       "t": "Cuatro páginas ficticias de FieldGuide.pdf en la vista Organizar páginas de PdfCraft, con la página 2 seleccionada y los controles para girar y eliminar listos debajo de la miniatura."
-    },
-    "alt:acrobat:app:pdfcraft.slides[6].alt": {
-      "h": "ab08c747d41a",
-      "t": "Herramientas Redactar un PDF de PdfCraft marcando una línea de código de muestra en una página ficticia de RedactionExample.pdf que solo contiene texto."
-    },
-    "alt:acrobat:app:pdfcraft.slides[6].caption": {
-      "h": "9ad25372b49f",
-      "t": "El vídeo muestra la versión web de PdfCraft. En PdfCraft, haz clic en … y luego en «Apply» antes de guardar. Busca la palabra en la copia guardada. No lo uses en páginas con fotos. Puede borrar la imagen entera."
-    },
-    "alt:acrobat:app:pdfcraft.slides[6].clip.alt": {
-      "h": "ab08c747d41a",
-      "t": "Herramientas Redactar un PDF de PdfCraft marcando una línea de código de muestra en una página ficticia de RedactionExample.pdf que solo contiene texto."
     }
   }
 }

@@ -3169,14 +3169,6 @@ guides/acrobat/organize-pdfcraft-clip.mp4
 guides/acrobat/organize-pdfcraft-clip.webp
   Recorded in PdfCraft 0.23.2 (MIT or Apache-2.0) for the Acrobat alternatives page. We captured it frame by frame, sped it up and added the pointer. The poster is the clip's first frame.
 
-guides/acrobat/redaction-pdfcraft-clip.mp4
-guides/acrobat/redaction-pdfcraft-clip.webp
-  Recorded in PdfCraft 0.23.2 (MIT or Apache-2.0) for the Acrobat alternatives page. We captured it frame by frame, sped it up and added the pointer. The poster is the clip's first frame.
-
-guides/pdfcraft-review/redact-pdfcraft-clip.mp4
-guides/pdfcraft-review/redact-pdfcraft-clip.webp
-  Recorded in PdfCraft 0.23.2 (MIT or Apache-2.0) for the PdfCraft review page. We captured it frame by frame, sped it up and added the pointer. The poster is the clip's first frame.
-
 
 guides/word/contract-wordcraft-clip.mp4
 guides/word/contract-wordcraft-clip.webp

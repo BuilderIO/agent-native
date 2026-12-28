@@ -1313,24 +1313,6 @@ export const acrobatOrganize: StudyClip = {
   alt: "Four made-up FieldGuide.pdf pages in PdfCraft’s Organize pages view, with page 2 selected and rotate and delete controls ready beneath the thumbnail.",
 };
 
-export const acrobatRedaction: StudyClip = {
-  src: "/store-preview/guides/acrobat/redaction-pdfcraft-clip.mp4?v=20d96efadc",
-  poster:
-    "/store-preview/guides/acrobat/redaction-pdfcraft-clip.webp?v=d9ec06e926",
-  width: 1280,
-  height: 800,
-  alt: "PdfCraft’s Redact a PDF tools marking a sample code line on a made-up text-only RedactionExample.pdf page.",
-};
-
-export const pdfcraftRedact: StudyClip = {
-  src: "/store-preview/guides/pdfcraft-review/redact-pdfcraft-clip.mp4?v=c621fd38a9",
-  poster:
-    "/store-preview/guides/pdfcraft-review/redact-pdfcraft-clip.webp?v=598427eb91",
-  width: 1280,
-  height: 800,
-  alt: "Redacting part of a PDF page in PdfCraft.",
-};
-
 export const pdfcraftEditText: StudyClip = {
   src: "/store-preview/guides/pdfcraft-review/pdfcraft-edit-text.mp4?v=8bf643d100",
   poster:
