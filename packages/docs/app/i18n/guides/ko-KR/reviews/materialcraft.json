@@ -81,8 +81,8 @@
       "t": "Mac의 MaterialCraft에서 연결된 블록과 둥근 큐브 위에 표시된 유약 처리 녹색 타일"
     },
     "rev:materialcraft:perf": {
-      "h": "89fdb46196e6",
-      "t": "**Mac에서 그래프를 열고 변경을 보여주는 것은 Material Maker가 가장 빨랐습니다.** Designer는 맵 세 장을 1초도 안 되어 저장했고, MaterialCraft는 약 2초, Material Maker는 약 11초가 걸렸습니다.\n\n측정한 버전은 MaterialCraft 0.5.0 Mac 앱입니다. Get에서는 같은 0.5.0 웹 버전이 열리며, 이 Mac에서 웹 버전은 측정하지 않았습니다."
+      "h": "97db985c314f",
+      "t": "**Mac에서 그래프를 열고 변경을 보여주는 것은 Material Maker가 가장 빨랐습니다.** Designer는 맵 세 장을 1초도 안 되어 저장했고, MaterialCraft는 약 2초, Material Maker는 약 11초가 걸렸습니다.\n\n속도 등급은 MaterialCraft Mac 앱 기준입니다. Get에서는 웹 버전이 열립니다. 둘 다 0.5.0이지만 이 비교에는 Mac 앱만 포함되었습니다."
     },
     "rev:materialcraft:method[0][0]": {
       "h": "1692883ed0a6",
@@ -385,8 +385,8 @@
       "t": "Substance 3D Designer에서 만든 돌 머티리얼을 연결된 블록으로 표시한 모습, 원기둥에 적용한 모습, 평면 이미지"
     },
     "orig:substance-3d-designer:perf.summary": {
-      "h": "89fdb46196e6",
-      "t": "**Mac에서 그래프를 열고 변경을 보여주는 것은 Material Maker가 가장 빨랐습니다.** Designer는 맵 세 장을 1초도 안 되어 저장했고, MaterialCraft는 약 2초, Material Maker는 약 11초가 걸렸습니다.\n\n측정한 버전은 MaterialCraft 0.5.0 Mac 앱입니다. Get에서는 같은 0.5.0 웹 버전이 열리며, 이 Mac에서 웹 버전은 측정하지 않았습니다."
+      "h": "97db985c314f",
+      "t": "**Mac에서 그래프를 열고 변경을 보여주는 것은 Material Maker가 가장 빨랐습니다.** Designer는 맵 세 장을 1초도 안 되어 저장했고, MaterialCraft는 약 2초, Material Maker는 약 11초가 걸렸습니다.\n\n속도 등급은 MaterialCraft Mac 앱 기준입니다. Get에서는 웹 버전이 열립니다. 둘 다 0.5.0이지만 이 비교에는 Mac 앱만 포함되었습니다."
     },
     "orig:substance-3d-designer:perf.scope": {
       "h": "954b97b45b2a",

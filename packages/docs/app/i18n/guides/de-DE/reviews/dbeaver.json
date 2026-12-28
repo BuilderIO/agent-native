@@ -873,8 +873,8 @@
       "t": "DataGrip hat keinen PostgreSQL-Debugger. Das kostenlose DBeaver braucht eine Erweiterung, und dein Server braucht ebenfalls eine."
     },
     "rev:dbeaver:method[3][0]": {
-      "h": "4a2958369d36",
-      "t": "Jede Funktion, die nur in einer kostenpflichtigen Edition von DBeaver verfügbar ist, bringt einen halben Punkt für DBeaver Community."
+      "h": "a58df6eb1851",
+      "t": "Funktionen, die eine separate kostenpflichtige Edition erfordern, erhalten keine Punkte. DBeaver Community bekommt einen halben Punkt für den Datenvergleich, weil die Mod Compare results nur die in zwei offenen Ergebnissen geladenen Zeilen prüft."
     },
     "rev:dbeaver:compat.table.row[3].c[0]": {
       "h": "237ae23382a2",

@@ -405,8 +405,8 @@
       "t": "Una máquina de pintura verde con botes de colores en Substance 3D Painter, con los materiales a la izquierda y las capas a la derecha"
     },
     "orig:substance-3d-painter:perf.summary": {
-      "h": "3f35c6417dbc",
-      "t": "**TextureCraft creó un proyecto y horneó sus mapas antes que Substance 3D Painter.** Painter exportó las texturas en aproximadamente la mitad de tiempo.\n\nMedimos los tiempos de la aplicación para Mac de TextureCraft 0.7.4. Get abre la versión web, 0.7.3, que todavía no hemos medido."
+      "h": "4dcd8d06e34a",
+      "t": "**TextureCraft creó un proyecto y horneó sus mapas antes que Substance 3D Painter.** Painter exportó las texturas en aproximadamente la mitad de tiempo.\n\nLa nota de velocidad corresponde a la aplicación para Mac de TextureCraft, versión 0.7.4. Get abre la versión web, 0.7.3, que todavía no tiene nota de velocidad."
     },
     "orig:substance-3d-painter:perf.scope": {
       "h": "9da785302ae0",
@@ -521,8 +521,8 @@
       "t": "**Algunos problemas de las primeras versiones.** A un usuario le costó encontrar controles clave del pincel, y otro sufrió cierres al iniciar en Windows antes de que una actualización posterior eliminara una comprobación de memoria que se consideraba la posible causa."
     },
     "cmp:substance-3d-painter:trial.summary": {
-      "h": "3f35c6417dbc",
-      "t": "**TextureCraft creó un proyecto y horneó sus mapas antes que Substance 3D Painter.** Painter exportó las texturas en aproximadamente la mitad de tiempo.\n\nMedimos los tiempos de la aplicación para Mac de TextureCraft 0.7.4. Get abre la versión web, 0.7.3, que todavía no hemos medido."
+      "h": "4dcd8d06e34a",
+      "t": "**TextureCraft creó un proyecto y horneó sus mapas antes que Substance 3D Painter.** Painter exportó las texturas en aproximadamente la mitad de tiempo.\n\nLa nota de velocidad corresponde a la aplicación para Mac de TextureCraft, versión 0.7.4. Get abre la versión web, 0.7.3, que todavía no tiene nota de velocidad."
     },
     "cmp:substance-3d-painter:trial.method": {
       "h": "9305d5f3d94f",

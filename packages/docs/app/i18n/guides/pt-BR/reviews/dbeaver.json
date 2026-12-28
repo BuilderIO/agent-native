@@ -873,8 +873,8 @@
       "t": "O DataGrip não tem depurador de PostgreSQL. O DBeaver gratuito precisa de uma extensão, e seu servidor também precisa de uma."
     },
     "rev:dbeaver:method[3][0]": {
-      "h": "4a2958369d36",
-      "t": "Cada recurso disponível apenas em uma edição paga do DBeaver rende meio ponto para o DBeaver Community."
+      "h": "a58df6eb1851",
+      "t": "Recursos que exigem uma edição paga separada não recebem pontos. O DBeaver Community recebe meio ponto em comparação de dados porque o mod Compare results verifica apenas as linhas carregadas em dois resultados abertos."
     },
     "rev:dbeaver:compat.table.row[3].c[0]": {
       "h": "237ae23382a2",

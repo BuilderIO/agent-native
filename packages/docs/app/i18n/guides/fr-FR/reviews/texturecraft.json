@@ -105,8 +105,8 @@
       "t": "Appareil photo en gris dans le mode de cuisson de TextureCraft, avec une liste de cartes à cuire à gauche"
     },
     "rev:texturecraft:perf": {
-      "h": "3f35c6417dbc",
-      "t": "**TextureCraft a créé un projet et précalculé ses maps plus vite que Substance 3D Painter.** Painter a exporté les textures en environ deux fois moins de temps.\n\nNous avons chronométré l’application Mac TextureCraft 0.7.4. Get ouvre la version web, 0.7.3, que nous n’avons pas encore chronométrée."
+      "h": "4dcd8d06e34a",
+      "t": "**TextureCraft a créé un projet et précalculé ses maps plus vite que Substance 3D Painter.** Painter a exporté les textures en environ deux fois moins de temps.\n\nLa note de vitesse concerne l’application Mac de TextureCraft, version 0.7.4. Get ouvre la version web, 0.7.3, qui n’a pas encore de note de vitesse."
     },
     "rev:texturecraft:method[0][0]": {
       "h": "243ac3c9dad7",
@@ -441,8 +441,8 @@
       "t": "Une machine à peindre verte avec des pots de couleur dans Substance 3D Painter, les matériaux à gauche et les calques à droite"
     },
     "orig:substance-3d-painter:perf.summary": {
-      "h": "3f35c6417dbc",
-      "t": "**TextureCraft a créé un projet et précalculé ses maps plus vite que Substance 3D Painter.** Painter a exporté les textures en environ deux fois moins de temps.\n\nNous avons chronométré l’application Mac TextureCraft 0.7.4. Get ouvre la version web, 0.7.3, que nous n’avons pas encore chronométrée."
+      "h": "4dcd8d06e34a",
+      "t": "**TextureCraft a créé un projet et précalculé ses maps plus vite que Substance 3D Painter.** Painter a exporté les textures en environ deux fois moins de temps.\n\nLa note de vitesse concerne l’application Mac de TextureCraft, version 0.7.4. Get ouvre la version web, 0.7.3, qui n’a pas encore de note de vitesse."
     },
     "orig:substance-3d-painter:perf.scope": {
       "h": "9da785302ae0",

@@ -873,8 +873,8 @@
       "t": "DataGrip n'a pas de débogueur PostgreSQL. DBeaver gratuit nécessite une extension, et votre serveur en a également besoin d'une."
     },
     "rev:dbeaver:method[3][0]": {
-      "h": "4a2958369d36",
-      "t": "Chaque fonctionnalité disponible uniquement dans une édition payante de DBeaver rapporte un demi-point à DBeaver Community."
+      "h": "a58df6eb1851",
+      "t": "Les fonctionnalités qui exigent une édition payante distincte ne rapportent aucun point. DBeaver Community obtient un demi-point pour la comparaison de données parce que le mod Compare results ne vérifie que les lignes chargées dans deux résultats ouverts."
     },
     "rev:dbeaver:compat.table.row[3].c[0]": {
       "h": "237ae23382a2",

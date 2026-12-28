@@ -873,8 +873,8 @@
       "t": "DataGripにはPostgreSQLデバッガがありません。無料版のDBeaverでは拡張機能が必要で、サーバー側にも拡張機能が必要です。"
     },
     "rev:dbeaver:method[3][0]": {
-      "h": "4a2958369d36",
-      "t": "DBeaverの有償エディションでのみ利用できる機能は、DBeaver Communityに対して0.5点として計算しています。"
+      "h": "a58df6eb1851",
+      "t": "別の有料エディションが必要な機能は0点です。DBeaver Communityがデータ比較で半分の評価を得ているのは、Compare resultsモッドが開いている2つの結果に読み込まれた行だけを比較するためです。"
     },
     "rev:dbeaver:compat.table.row[3].c[0]": {
       "h": "237ae23382a2",

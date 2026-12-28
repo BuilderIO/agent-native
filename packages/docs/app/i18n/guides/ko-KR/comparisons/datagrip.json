@@ -697,8 +697,8 @@
       "t": "직장에서 여러 종류의 데이터베이스를 사용하고 무료 앱 하나를 원한다면 DBeaver로 전환하세요.\n\nDbGate Community도 업무용으로 무료이며 MongoDB를 지원합니다.\n\n하루 대부분 복잡한 SQL을 작성한다면 DataGrip을 계속 사용하세요. **자동 완성, 안전한 이름 변경, 비교 기능을 함께 제공하는 점은 무료 앱들이 따라오지 못합니다.**\n\nDataGrip은 이름 변경이 어떤 쿼리에 영향을 주는지 보여주고, 두 스키마를 일치시키는 스크립트를 작성합니다. 유료 업무에는 구독이 필요하지만 개인 프로젝트는 무료입니다."
     },
     "cmp:datagrip:method": {
-      "h": "4a2958369d36",
-      "t": "DBeaver 유료 에디션에만 있는 각 기능은 DBeaver Community에 0.5점을 얻습니다."
+      "h": "a58df6eb1851",
+      "t": "별도의 유료 에디션이 필요한 기능은 점수를 받지 못합니다. DBeaver Community는 Compare results 모드가 열려 있는 두 결과에 불러온 행만 비교하기 때문에 데이터 비교 항목에서 절반의 점수를 받습니다."
     },
     "cmp:datagrip:row:browse-tables.note": {
       "h": "1d9351da7011",

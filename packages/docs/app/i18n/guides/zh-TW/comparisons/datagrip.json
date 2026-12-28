@@ -697,8 +697,8 @@
       "t": "如果您工作時會使用多種資料庫，並想找一款免費應用程式，可以改用 DBeaver。\n\nDbGate Community 也可免費用於工作，並支援 MongoDB。\n\n如果您一天大多數時間都在撰寫複雜的 SQL，建議繼續使用 DataGrip。**免費應用程式無法同時提供它的程式碼補全、安全重新命名和比較功能。**\n\nDataGrip 會顯示重新命名會影響哪些查詢，並產生腳本，讓兩個結構描述保持一致。付費工作需要訂閱，但個人專案可免費使用。"
     },
     "cmp:datagrip:method": {
-      "h": "4a2958369d36",
-      "t": "DBeaver Community 中，DBeaver 付費版才有的每個功能各得半分。"
+      "h": "a58df6eb1851",
+      "t": "需要另行付費版本的功能不計分。DBeaver Community 在資料比對項目獲得半分，因為 Compare results 模組只會檢查兩個已開啟結果中已載入的資料列。"
     },
     "cmp:datagrip:row:browse-tables.note": {
       "h": "1d9351da7011",

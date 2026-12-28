@@ -873,8 +873,8 @@
       "t": "DataGrip 沒有 PostgreSQL 除錯器。免費版 DBeaver 需要安裝擴充功能，且您的伺服器端也必須安裝對應的擴充套件。"
     },
     "rev:dbeaver:method[3][0]": {
-      "h": "4a2958369d36",
-      "t": "每項僅在 DBeaver 付費版中提供的功能，會為 DBeaver Community 計入半分。"
+      "h": "a58df6eb1851",
+      "t": "需要另行付費版本的功能不計分。DBeaver Community 在資料比對項目獲得半分，因為 Compare results 模組只會檢查兩個已開啟結果中已載入的資料列。"
     },
     "rev:dbeaver:compat.table.row[3].c[0]": {
       "h": "237ae23382a2",

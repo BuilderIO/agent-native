@@ -329,8 +329,8 @@
       "t": "Substance 3D Designerで作成した石のマテリアル。つながったブロック、円柱に適用した状態、平面画像を表示"
     },
     "orig:substance-3d-designer:perf.summary": {
-      "h": "89fdb46196e6",
-      "t": "**Mac でグラフを開くのと変更の表示が最も速かったのは Material Maker でした。** Designer は 3 枚のマップを 1 秒未満で保存し、MaterialCraft は約 2 秒、Material Maker は約 11 秒かかりました。\n\n計測したのはMaterialCraft 0.5.0のMacアプリです。Getでは同じく0.5.0のWeb版が開きますが、このMacではWeb版を計測していません。"
+      "h": "97db985c314f",
+      "t": "**Mac でグラフを開くのと変更の表示が最も速かったのは Material Maker でした。** Designer は 3 枚のマップを 1 秒未満で保存し、MaterialCraft は約 2 秒、Material Maker は約 11 秒かかりました。\n\nこの速度評価はMaterialCraftのMacアプリに対するものです。GetではWeb版が開きます。どちらも0.5.0ですが、この比較で実行したのはMacアプリのみです。"
     },
     "orig:substance-3d-designer:perf.scope": {
       "h": "954b97b45b2a",
@@ -457,8 +457,8 @@
       "t": "GitHub、2026年"
     },
     "cmp:substance-3d-designer:trial.summary": {
-      "h": "89fdb46196e6",
-      "t": "**Mac でグラフを開くのと変更の表示が最も速かったのは Material Maker でした。** Designer は 3 枚のマップを 1 秒未満で保存し、MaterialCraft は約 2 秒、Material Maker は約 11 秒かかりました。\n\n計測したのはMaterialCraft 0.5.0のMacアプリです。Getでは同じく0.5.0のWeb版が開きますが、このMacではWeb版を計測していません。"
+      "h": "97db985c314f",
+      "t": "**Mac でグラフを開くのと変更の表示が最も速かったのは Material Maker でした。** Designer は 3 枚のマップを 1 秒未満で保存し、MaterialCraft は約 2 秒、Material Maker は約 11 秒かかりました。\n\nこの速度評価はMaterialCraftのMacアプリに対するものです。GetではWeb版が開きます。どちらも0.5.0ですが、この比較で実行したのはMacアプリのみです。"
     },
     "cmp:substance-3d-designer:trial.method": {
       "h": "af0fcd11525d",

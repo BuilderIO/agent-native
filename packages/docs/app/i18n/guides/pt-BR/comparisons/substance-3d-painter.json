@@ -405,8 +405,8 @@
       "t": "Uma máquina de pintura verde com potes de tinta no Substance 3D Painter, materiais à esquerda e camadas à direita"
     },
     "orig:substance-3d-painter:perf.summary": {
-      "h": "3f35c6417dbc",
-      "t": "**O TextureCraft criou um projeto e fez o bake dos mapas mais rápido que o Substance 3D Painter.** O Painter exportou as texturas em cerca de metade do tempo.\n\nCronometramos o aplicativo para Mac do TextureCraft 0.7.4. O Get abre a versão web, 0.7.3, que ainda não cronometramos."
+      "h": "4dcd8d06e34a",
+      "t": "**O TextureCraft criou um projeto e fez o bake dos mapas mais rápido que o Substance 3D Painter.** O Painter exportou as texturas em cerca de metade do tempo.\n\nA nota de velocidade é do aplicativo para Mac do TextureCraft, versão 0.7.4. O Get abre a versão web, 0.7.3, que ainda não tem nota de velocidade."
     },
     "orig:substance-3d-painter:perf.scope": {
       "h": "9da785302ae0",
@@ -521,8 +521,8 @@
       "t": "**Limitações de uma versão inicial.** Um usuário teve dificuldade para encontrar controles importantes do pincel, e outro enfrentou falhas ao iniciar no Windows antes de uma atualização posterior remover uma verificação de memória suspeita."
     },
     "cmp:substance-3d-painter:trial.summary": {
-      "h": "3f35c6417dbc",
-      "t": "**O TextureCraft criou um projeto e fez o bake dos mapas mais rápido que o Substance 3D Painter.** O Painter exportou as texturas em cerca de metade do tempo.\n\nCronometramos o aplicativo para Mac do TextureCraft 0.7.4. O Get abre a versão web, 0.7.3, que ainda não cronometramos."
+      "h": "4dcd8d06e34a",
+      "t": "**O TextureCraft criou um projeto e fez o bake dos mapas mais rápido que o Substance 3D Painter.** O Painter exportou as texturas em cerca de metade do tempo.\n\nA nota de velocidade é do aplicativo para Mac do TextureCraft, versão 0.7.4. O Get abre a versão web, 0.7.3, que ainda não tem nota de velocidade."
     },
     "cmp:substance-3d-painter:trial.method": {
       "h": "9305d5f3d94f",
