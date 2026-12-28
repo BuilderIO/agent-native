@@ -81,6 +81,8 @@ function runFastTestsSummary(
       CI_FULL: "false",
       FAST_TESTS: "true",
       TEST_PLAN_RESULT: "success",
+      EXPECTED_TEST_SCOPE: 'false/true/false/["...{templates/analytics}"]',
+      PLANNED_TEST_SCOPE: 'false/true/false/["...{templates/analytics}"]',
       HAS_TESTS: "true",
       DOCS_RESULT: "skipped",
       TEST_REST_RESULT: "skipped",
@@ -3028,6 +3030,14 @@ test("fast-tests summary enforces selected and skipped prerequisite outcomes", (
       name: "selected targeted lanes pass",
       overrides: {},
       status: 0,
+    },
+    {
+      name: "a green test matrix for a different workspace fails closed",
+      overrides: {
+        PLANNED_TEST_SCOPE: 'false/true/false/["...{templates/mail}"]',
+      },
+      status: 1,
+      outputIncludes: "test scope differs",
     },
     ...["failure", "cancelled", "skipped", ""].flatMap((result) =>
       ["true", "false"].map((full) => ({
