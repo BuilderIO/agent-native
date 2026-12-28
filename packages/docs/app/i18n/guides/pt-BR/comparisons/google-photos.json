@@ -777,24 +777,16 @@
       "t": "Enviar fotos, criar um álbum e baixar tudo depende da sua conexão e da rapidez com que cada servidor responde."
     },
     "cmp:google-photos:add[0].method": {
-      "h": "58ebc615e2e3",
-      "t": "Rodamos os dois apps web auto-hospedados no Chromium no mesmo computador Linux, um de cada vez. Criamos 4,200 arquivos distintos a partir de 13 fotos, alterando suas datas e nomes. Depois de cada envio, verificamos todas as 300 pré-visualizações imediatamente e depois a cada 10 segundos até ficarem prontas. Cronometramos o login até a primeira tela ficar nítida. Os dois apps retornaram um ZIP. Conferimos cada original byte a byte depois da cronometragem. Os tempos do Ente incluem criptografia e descriptografia. A lista opcional de cidades dele não pôde ser carregada offline. Em testes anteriores, o limite padrão do Ente permitia 400 de 520 arquivos em um lote. Mantivemos os limites inalterados e usamos lotes de 300. Este teste no Linux excluiu o backup do celular e o Google Photos. O Immich foi primeiro na rodada 1 e o Ente nas rodadas 2 e 4. Descartamos a rodada 3 nos dois apps depois que dois quadros chegaram fora de ordem no Ente, inclusive na única nova tentativa. A rodada 4 a substituiu. As leituras do processador incluem os próprios apps, então não conseguimos comparar o uso em segundo plano separadamente."
+      "h": "20457a2e915c",
+      "t": "Em 27 de dezembro de 2026, cronometramos os apps web auto-hospedados do Immich 4.0.1 e do Ente Photos no mesmo Mac com chip M4, 16 GB de memória e macOS 26.6.2, no Chrome 159 sem janela visível. Os dois servidores rodaram nesse Mac em uma máquina virtual Linux local. Usamos 300 arquivos do nosso teste anterior no Linux, criados a partir de 13 fotos mudando datas e nomes. Cada app fez cada tarefa três vezes, alternamos qual começava e vale o tempo do meio. O envio ia da entrega dos arquivos até carregar a primeira tela de fotos novas. O Immich precisou recarregar para isso. O download ia do botão de baixar o álbum até salvar o ZIP, e conferimos cada arquivo. O primeiro login ia do primeiro envio em um navegador novo até aparecer a primeira tela. Cada app tem um décimo de segundo por tarefa sem desconto, e uma tarefa só conta se pelo menos um app precisou de um segundo ou mais. Foi um teste separado do teste com o Google Photos. Lemos na página onde cada tarefa terminava. Criar o álbum levou menos de um segundo nos dois, por isso não conta. Os tempos do Ente incluem criptografia e descriptografia. Usamos as versões publicadas mais recentes do servidor e da web do Ente em 26 de dezembro."
     },
     "cmp:google-photos:add[0].scope": {
-      "h": "1e8edd03bca7",
-      "t": "Mediana de três rodadas em um computador Linux · 26-27 de dezembro de 2026"
+      "h": "d63962c323e7",
+      "t": "Mediana de três rodadas por tarefa · Mac · 27 de dezembro de 2026"
     },
     "cmp:google-photos:add[0].summary": {
-      "h": "97623f707e80",
-      "t": "**O Immich mostrou todas as 300 novas pré-visualizações em menos de meio minuto.** O Ente Photos precisou de quase dois minutos. Ambas as bibliotecas já tinham 3,900 fotos. O Immich também baixou o álbum em menos de um segundo, enquanto o Ente precisou de quase 14.\n\nEm um navegador novo, entrar e ver pré-visualizações nítidas levou cerca de um décimo do tempo no Immich em comparação com o Ente. Recarregar uma biblioteca aberta levou menos de um segundo nos dois apps, então só o primeiro login conta para a nota."
-    },
-    "cmp:google-photos:add[0].gn[Immich]": {
-      "h": "1b377c703bc8",
-      "t": "Ambos os apps auto-hospedados rodaram no mesmo computador Linux. O primeiro login inclui a espera por pré-visualizações nítidas. O Ente também criptografa e descriptografa fotos no navegador."
-    },
-    "cmp:google-photos:add[0].gn[Ente Photos]": {
-      "h": "1b377c703bc8",
-      "t": "Ambos os apps auto-hospedados rodaram no mesmo computador Linux. O primeiro login inclui a espera por pré-visualizações nítidas. O Ente também criptografa e descriptografa fotos no navegador."
+      "h": "38337cce6767",
+      "t": "**No Mac, o Ente Photos terminou de adicionar 300 fotos um pouco antes.** O Immich foi muito mais rápido ao baixar o álbum e ao entrar em um navegador novo."
     }
   }
 }

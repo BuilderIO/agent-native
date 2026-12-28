@@ -2032,8 +2032,9 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     // oracle-change: Google Calendar and Thunderbird now share a direct calendar test.
     "google-calendar":
       "Google Calendar and Thunderbird are graded against each other. Agent-Native Calendar’s grade compares its local edition with Google Calendar.",
+    // oracle-change: The December 27 Mac test of Immich and Ente replaces the Linux one.
     "google-photos":
-      "Speed grades here come from two separate tests, so they can’t all be compared with each other. Ente Photos was tested on Linux, Google Photos and Immich on a Mac. Immich ran in both, and its grade comes from the Mac.",
+      "Speed grades here come from two separate tests, so they can’t all be compared with each other. Immich appears in both tests; its grade comes from the one with Google Photos.",
     // oracle-change: Cap and Loom now have a separate recording comparison.
     loom: "Loom’s table grade covers recording against Clips. Cap recorded locally, while Loom uploaded the video. Their head-to-head results appear separately.",
     amplitude:
