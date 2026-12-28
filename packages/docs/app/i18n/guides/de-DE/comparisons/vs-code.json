@@ -573,20 +573,20 @@
       "t": "für eine Desktop-App, die auf demselben Open Core basiert"
     },
     "orig:vs-code:perf.summary": {
-      "h": "35a9bd4969f5",
-      "t": "**Zed war bei allen drei Aufgaben mit großen Dateien deutlich schneller.** Cursor sortierte etwas schneller als VS Code. VS Code war beim Umwandeln von Text in Großbuchstaben und beim Entfernen doppelter Zeilen etwas schneller."
+      "h": "496a02263bba",
+      "t": "**Zed war bei allen drei Aufgaben mit großen Dateien deutlich schneller.** VS Code kam auf Platz zwei, danach Cursor. VS Code (OSS) war der langsamste der vier."
     },
     "orig:vs-code:perf.scope": {
-      "h": "e4190445263b",
-      "t": "Drei bis fünf Runden pro Aufgabe · Mac · 27. Dezember 2026"
+      "h": "cd6454198007",
+      "t": "Drei Runden pro Aufgabe · Mac · 28. Dezember 2026"
     },
     "orig:vs-code:perf.method": {
-      "h": "461b6db7311f",
-      "t": "27. Dezember 2026 · Wir haben Microsoft VS Code 1.151.1, Cursor (jetzt Grok Build) 3.36.4 und Zed 1.33.0 auf einem M4 Mac mini mit 16 GB Speicher und macOS 26.6.2 getestet. Wir haben frische Profile verwendet, uns abgemeldet und selbst erstellte Textdateien mit 27 und 49 MB verwendet. Wir haben jede gespeicherte Datei mit dem erwarteten Ergebnis abgeglichen. Wir haben Startzeit, das Öffnen von Dateien, das Tippen, KI oder Projekte mit vielen Dateien nicht gemessen. Kleine Dateien können andere Ergebnisse liefern.\n\nIn VS Code und Cursor hat eine Erweiterung jeden Befehl bis zur Meldung der App gestoppt, dass die Datei gespeichert wurde. Zed konnte sie nicht ausführen, daher haben wir von kurz vor dem Tastaturkürzel bis zur letzten Dateiänderung auf dem Datenträger gestoppt. Beim Sortieren und bei der Großschreibung wechselten sich VS Code und Cursor damit ab, wer zuerst startete. Wir haben bei beiden Aufgaben die geplanten drei Runden um zwei Runden erweitert, weil Cursors Zeiten für die Großschreibung um mehr als 15 % schwankten. Zed führte diese Aufgaben später am selben Tag aus. Wir haben Zed vor jeder Aufgabe neu gestartet und die anderen einmal pro Runde. Die Wiederholung beider Aufgaben mit einem Neustart vor jeder Runde änderte die Zeiten um höchstens 13,4 %, bei der Großschreibung in VS Code. Wir konnten in Zed bei der großen Datei keine nachfolgenden Leerzeichen entfernen, daher haben wir uns für diese Aufgabe vor der Zeitmessung für das Entfernen von Duplikaten entschieden. Alle drei wechselten sich damit ab, wer zuerst startete. Der Test vom 24. Dezember verwendete andere Dateien und Aufgaben, daher sind seine Zeiten nicht direkt vergleichbar."
+      "h": "20fe9bcc4dd1",
+      "t": "28. Dezember 2026 · Wir testeten Microsoft VS Code 1.151.1, Cursor (jetzt Grok Build) 3.36.4, Zed 1.33.0 und VS Code (OSS), also code-server 4.150.0 in Agent-Native 0.2.2050. Alle vier liefen abgemeldet auf einem M4 Mac mini mit 16 GB Arbeitsspeicher und macOS 26.6.2 mit erzeugten Textdateien von 27 und 49 MB. Startzeit, Dateiöffnen, Tippen, KI oder Projekte mit vielen Dateien haben wir nicht gemessen. Kleine Dateien können andere Ergebnisse liefern.\n\nWir nutzten in allen vier Apps dieselben Tastenkürzel und speicherten direkt nach jedem Befehl. Die Uhr lief von kurz vor dem Kürzel bis zur letzten Änderung der Datei auf dem Datenträger. Jede gespeicherte Datei entsprach dem erwarteten Ergebnis. Die Apps wechselten sich beim Start ab. VS Code, Cursor und Zed starteten vor jeder Aufgabe mit einem frischen Profil neu. VS Code (OSS) hielt eine Serversitzung offen, und wir öffneten für jede Aufgabe eine neue Datei. Es warnte, dass jede Datei groß sei, und wir wählten vor dem Start der Uhr Open Anyway. Agent-Native blieb während der Messung der anderen drei ebenfalls ausgeblendet geöffnet.\n\nWir wiederholten Runde 2 für alle vier Apps, weil andere Prozesse kurz bevor Zed doppelte Zeilen entfernte 11,6 % des Prozessors belegten, verglichen mit 0,1 % bis 0,3 % bei den anderen Apps. Unsere Grenze liegt bei 10 Prozentpunkten Unterschied zwischen Apps bei derselben Aufgabe. Das Skript wiederholte alle drei Aufgaben, aber nur das Entfernen doppelter Zeilen überschritt die Grenze. Wir behielten die ursprünglichen Zeiten für Sortieren und Großbuchstaben. Die ausgeschlossenen Zeiten für das Entfernen doppelter Zeilen in Millisekunden betrugen 2.501,75 für VS Code, 3.127,18 für Cursor, 3.623,45 für VS Code (OSS) und 342,50 für Zed. Diese Zeiten ersetzen unsere Tests vom 24. und 27. Dezember."
     },
     "orig:vs-code:perf.limits": {
-      "h": "f08301dd1ff0",
-      "t": "VS Code (OSS) hat seine Geschwindigkeitsbewertung aus unserem Test vom 24. Dezember. Er war nicht in dem Test mit Cursor enthalten."
+      "h": "cf3cd670fdbb",
+      "t": "Wir haben nur große Bearbeitungen und Speichervorgänge zeitlich gemessen. Das Öffnen der Dateien und das Bestätigen der Warnung vor großen Dateien in VS Code (OSS) lagen außerhalb der gemessenen Aufgaben."
     },
     "orig:vs-code:perf.evidence": {
       "h": "1bd4226a7b7c",
@@ -705,8 +705,8 @@
       "t": "**Zed bietet fast alles, was VS Code kann, ohne dessen Code zu übernehmen.** Verzichten müssen Sie auf die Erweiterungen von VS Code, eine nebeneinander angeordnete Ansicht von Merge-Konflikten und die Arbeit im Browser. Notebooks sind nur eingeschränkt verfügbar.\n\nDafür ist Zed besser darin, viele Dateien auf einmal zu bearbeiten. **VS Code (OSS) nutzt denselben Open-Source-Kern wie VS Code.**\n\nLive-Zusammenarbeit, Entwicklungscontainer und Tastenkürzel erfordern lediglich mehr Einrichtung. **Cursor deckt den Großteil derselben Funktionen ab.** Merge-Konflikte, Live-Zusammenarbeit, Portweiterleitung und die Arbeit im Browser werden nur teilweise unterstützt, und der Code ist geschlossen."
     },
     "cmp:vs-code:takeaway": {
-      "h": "c261e3a3faa7",
-      "t": "Wenn VS Code Ihnen zu langsam oder überladen vorkommt, **sehen Sie sich zuerst Zed an**. Nutzer loben die Geschwindigkeit und den Vim-Modus. Die wichtigsten Funktionen sind weiterhin vorhanden. Wenn Sie VS Code mögen und eine Version möchten, die Sie einsehen und anpassen können, **nehmen Sie VS Code (OSS)**. Bei sehr großen Dateien dauerte die Arbeit damit etwa 1,8 bis 4,3 Mal so lange wie mit VS Code.\n\nLassen Sie VS Code in den ersten Wochen installiert. Manche, die Zed ausprobiert haben, **kehren wegen der Erweiterungen zu VS Code zurück**.\n\nBleiben Sie bei VS Code, wenn Sie auf Pylance oder Microsofts Remote-Tools angewiesen sind. Wenn Sie Jupyter-Notebooks nutzen, lassen Sie VS Code installiert."
+      "h": "22aab02f6868",
+      "t": "Wenn VS Code Ihnen zu langsam oder überladen vorkommt, **sehen Sie sich zuerst Zed an**. Nutzer loben Geschwindigkeit und Vim-Modus, und die großen Funktionen sind trotzdem dabei. Wenn Sie VS Code mögen und eine Version möchten, die Sie öffnen und verändern können, **greifen Sie zu VS Code (OSS)**. In unserem Großdatei-Test brauchte es etwa 1,3- bis 2-mal so lange wie VS Code.\n\nLassen Sie VS Code in den ersten Wochen installiert. Manche, die Zed ausprobiert haben, **kehren wegen der Erweiterungen zu VS Code zurück**.\n\nBleiben Sie bei VS Code, wenn Sie auf Pylance oder Microsofts Remote-Tools angewiesen sind. Wenn Sie Jupyter-Notebooks nutzen, lassen Sie VS Code installiert."
     },
     "cmp:vs-code:method": {
       "h": "d0cd4e63d017",
@@ -925,12 +925,12 @@
       "t": "Hacker News, 2026"
     },
     "cmp:vs-code:trial.summary": {
-      "h": "35a9bd4969f5",
-      "t": "**Zed war bei allen drei Aufgaben mit großen Dateien deutlich schneller.** Cursor sortierte etwas schneller als VS Code. VS Code war beim Umwandeln von Text in Großbuchstaben und beim Entfernen doppelter Zeilen etwas schneller."
+      "h": "496a02263bba",
+      "t": "**Zed war bei allen drei Aufgaben mit großen Dateien deutlich schneller.** VS Code kam auf Platz zwei, danach Cursor. VS Code (OSS) war der langsamste der vier."
     },
     "cmp:vs-code:trial.method": {
-      "h": "461b6db7311f",
-      "t": "27. Dezember 2026 · Wir haben Microsoft VS Code 1.151.1, Cursor (jetzt Grok Build) 3.36.4 und Zed 1.33.0 auf einem M4 Mac mini mit 16 GB Speicher und macOS 26.6.2 getestet. Wir haben frische Profile verwendet, uns abgemeldet und selbst erstellte Textdateien mit 27 und 49 MB verwendet. Wir haben jede gespeicherte Datei mit dem erwarteten Ergebnis abgeglichen. Wir haben Startzeit, das Öffnen von Dateien, das Tippen, KI oder Projekte mit vielen Dateien nicht gemessen. Kleine Dateien können andere Ergebnisse liefern.\n\nIn VS Code und Cursor hat eine Erweiterung jeden Befehl bis zur Meldung der App gestoppt, dass die Datei gespeichert wurde. Zed konnte sie nicht ausführen, daher haben wir von kurz vor dem Tastaturkürzel bis zur letzten Dateiänderung auf dem Datenträger gestoppt. Beim Sortieren und bei der Großschreibung wechselten sich VS Code und Cursor damit ab, wer zuerst startete. Wir haben bei beiden Aufgaben die geplanten drei Runden um zwei Runden erweitert, weil Cursors Zeiten für die Großschreibung um mehr als 15 % schwankten. Zed führte diese Aufgaben später am selben Tag aus. Wir haben Zed vor jeder Aufgabe neu gestartet und die anderen einmal pro Runde. Die Wiederholung beider Aufgaben mit einem Neustart vor jeder Runde änderte die Zeiten um höchstens 13,4 %, bei der Großschreibung in VS Code. Wir konnten in Zed bei der großen Datei keine nachfolgenden Leerzeichen entfernen, daher haben wir uns für diese Aufgabe vor der Zeitmessung für das Entfernen von Duplikaten entschieden. Alle drei wechselten sich damit ab, wer zuerst startete. Der Test vom 24. Dezember verwendete andere Dateien und Aufgaben, daher sind seine Zeiten nicht direkt vergleichbar."
+      "h": "20fe9bcc4dd1",
+      "t": "28. Dezember 2026 · Wir testeten Microsoft VS Code 1.151.1, Cursor (jetzt Grok Build) 3.36.4, Zed 1.33.0 und VS Code (OSS), also code-server 4.150.0 in Agent-Native 0.2.2050. Alle vier liefen abgemeldet auf einem M4 Mac mini mit 16 GB Arbeitsspeicher und macOS 26.6.2 mit erzeugten Textdateien von 27 und 49 MB. Startzeit, Dateiöffnen, Tippen, KI oder Projekte mit vielen Dateien haben wir nicht gemessen. Kleine Dateien können andere Ergebnisse liefern.\n\nWir nutzten in allen vier Apps dieselben Tastenkürzel und speicherten direkt nach jedem Befehl. Die Uhr lief von kurz vor dem Kürzel bis zur letzten Änderung der Datei auf dem Datenträger. Jede gespeicherte Datei entsprach dem erwarteten Ergebnis. Die Apps wechselten sich beim Start ab. VS Code, Cursor und Zed starteten vor jeder Aufgabe mit einem frischen Profil neu. VS Code (OSS) hielt eine Serversitzung offen, und wir öffneten für jede Aufgabe eine neue Datei. Es warnte, dass jede Datei groß sei, und wir wählten vor dem Start der Uhr Open Anyway. Agent-Native blieb während der Messung der anderen drei ebenfalls ausgeblendet geöffnet.\n\nWir wiederholten Runde 2 für alle vier Apps, weil andere Prozesse kurz bevor Zed doppelte Zeilen entfernte 11,6 % des Prozessors belegten, verglichen mit 0,1 % bis 0,3 % bei den anderen Apps. Unsere Grenze liegt bei 10 Prozentpunkten Unterschied zwischen Apps bei derselben Aufgabe. Das Skript wiederholte alle drei Aufgaben, aber nur das Entfernen doppelter Zeilen überschritt die Grenze. Wir behielten die ursprünglichen Zeiten für Sortieren und Großbuchstaben. Die ausgeschlossenen Zeiten für das Entfernen doppelter Zeilen in Millisekunden betrugen 2.501,75 für VS Code, 3.127,18 für Cursor, 3.623,45 für VS Code (OSS) und 342,50 für Zed. Diese Zeiten ersetzen unsere Tests vom 24. und 27. Dezember."
     },
     "cmp:vs-code:qa[0][0]": {
       "h": "1811ca48bae4",
@@ -1029,24 +1029,24 @@
       "t": "**In Zed steht der Code im Mittelpunkt. Sie können einen KI-Agenten auswählen oder ganz darauf verzichten.**"
     },
     "cmp:vs-code:trial.scope": {
-      "h": "e4190445263b",
-      "t": "Drei bis fünf Runden pro Aufgabe · Mac · 27. Dezember 2026"
+      "h": "cd6454198007",
+      "t": "Drei Runden pro Aufgabe · Mac · 28. Dezember 2026"
     },
     "cmp:vs-code:trial.gn[Cursor]": {
-      "h": "094c211b181d",
-      "t": "Cursor brauchte 2,5 Sekunden, um 800.000 Zeilen zu sortieren und zu speichern. Zed brauchte 0,2. VS Code war bei allen drei Aufgaben mit großen Dateien etwa so langsam wie Cursor."
+      "h": "35013409a37a",
+      "t": "Cursor brauchte bei diesen großen Bearbeitungen zwischen 9 % und 30 % länger als VS Code."
     },
-    "cmp:vs-code:add[0].metric": {
-      "h": "75f21dbd75c7",
-      "t": "VS Code, VS Code (OSS) und Zed am 24. Dezember"
+    "cmp:vs-code:trial.gn[VS Code]": {
+      "h": "4c0767947ab4",
+      "t": "VS Code sortierte und speicherte 800.000 Zeilen schneller als Cursor oder VS Code (OSS), aber Zed war zuerst fertig."
     },
-    "cmp:vs-code:add[0].summary": {
-      "h": "9a4eb835f530",
-      "t": "**Bei großen Dateien war VS Code am schnellsten, Text überall zu ersetzen. Zed war am schnellsten beim Sortieren und beim gleichzeitigen Bearbeiten vieler Stellen.** VS Code (OSS) in Agent-Native war bei allen drei Aufgaben am langsamsten."
+    "cmp:vs-code:trial.gn[VS Code (OSS)]": {
+      "h": "122546e6cdcb",
+      "t": "VS Code (OSS) brauchte etwa ein Drittel länger als VS Code, um 800.000 Zeilen zu sortieren und zu speichern."
     },
-    "cmp:vs-code:add[0].method": {
-      "h": "d2f2bfdb1b07",
-      "t": "24. Dezember 2026 · VS Code (OSS) lief in Agent-Native, wo es über den Store installiert wird, und nicht als separate Desktop-App. Wir haben erfundene Textdateien mit etwa 47 und 95 MB verwendet. Die Ergebnisse lassen keine Rückschlüsse auf den Alltag mit kleinen Dateien zu. Wir haben weder das Starten der Apps noch das Öffnen von Dateien, Tippen, Erweiterungen oder Projekte mit vielen Dateien zeitlich gemessen. Wir haben diese Tests auf einem Mac mini mit M4, 16 GB und macOS 26.6.2 durchgeführt. Verwendet wurden VS Code 1.151.1, Zed 1.33.0 und VS Code (OSS), also code-server 4.150.0 in Agent-Native 0.2.2050. Bei allen waren wir abgemeldet, nutzten neue Profile, hatten keine Erweiterungen hinzugefügt und KI sowie Updates deaktiviert. Fünf Durchläufe, abwechselnd startend. Jeder Durchlauf beginnt mit dem ersten Tastendruck und endet, sobald die fertige Datei auf der Festplatte liegt. Ein Skript drückte die Tasten. Dieser Test ersetzt unsere früheren Bewertungen von VS Code und Zed vom 23. Dezember. VS Code (OSS) öffnet und speichert Dateien über einen kleinen lokalen Server, die anderen beiden arbeiten direkt mit der Datei. Die gemessenen Zeiten berücksichtigen das und die Arbeit von Agent-Native. VS Code (OSS) verwendet code-server 4.150.0, was nicht derselben Version wie VS Code 1.151.1 entspricht. Die App-Fenster waren gleich groß, der Textbereich jedoch nicht. In Agent-Native war er viel schmaler. Wir haben nicht gemessen, ob sich das auf eine Zeit auswirkt. Wir haben das Limit für große Dateien in beiden VS-Code-Versionen erhöht und allen drei Editoren für die Aufgaben dieselben Tastenkombinationen zugewiesen. Vor den Aufgaben jeder App klickten wir einmal in den Textbereich. Ohne diesen Klick übernahm VS Code (OSS) die Tastatureingaben nach dem App-Wechsel nicht wieder. Bei der Bewertung werden pro Aufgabe 0.1 Sekunden auf die beste Zeit aufgeschlagen, damit winzige Abstände nicht zählen. Würden wir stattdessen 0.1 Sekunden pro Tastendruck erlauben, käme VS Code auf 50.0 (C), VS Code (OSS) auf 19.2 (D) und Zed auf 92.7 (A). Die Reihenfolge wäre dieselbe."
+    "cmp:vs-code:speed[Visual Studio Code]": {
+      "h": "4c0767947ab4",
+      "t": "VS Code sortierte und speicherte 800.000 Zeilen schneller als Cursor oder VS Code (OSS), aber Zed war zuerst fertig."
     }
   }
 }
