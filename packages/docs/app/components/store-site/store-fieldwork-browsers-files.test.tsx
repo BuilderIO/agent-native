@@ -109,7 +109,8 @@ it("links the two Mac sync tests without displaying a second grade list", () => 
   // oracle-change: Linked tests are now scaled job by job and need the same jobs and close shared times.
   expect(extra?.linkThrough).toBeUndefined();
   expect(extra?.apart).toBeFalsy();
-  expect(speed("nextcloud")).toBeCloseTo(64.22762, 3);
+  // oracle-change: Nextcloud’s grade now comes from the Dec 28 test that also has Dropbox.
+  expect(speed("nextcloud")).toBeCloseTo(57.16197, 3);
   expect(page.score.performance).toBe(speed("syncthing"));
   expect(page.trials[0]?.runs.map((run) => run.app)).toEqual([
     "Syncthing",
@@ -120,7 +121,7 @@ it("links the two Mac sync tests without displaying a second grade list", () => 
     storeFieldwork("en-US", "dropbox")?.additionalTrials?.[0]?.runs.map(
       (run) => run.app,
     ),
-  ).toEqual(["Syncthing", "Nextcloud"]);
+  ).toEqual(["Syncthing", "Dropbox", "Nextcloud"]);
 });
 
 it("grades RustyFiles, muCommander and Finder on both pages", () => {
