@@ -777,24 +777,16 @@
       "t": "Subir fotos, crear un álbum y descargarlo todo dependen de tu conexión y de la rapidez con la que responda cada servidor."
     },
     "cmp:google-photos:add[0].method": {
-      "h": "58ebc615e2e3",
-      "t": "Ejecutamos ambas aplicaciones web autoalojadas en Chromium en el mismo ordenador Linux, una a la vez. Creamos 4,200 archivos distintos a partir de 13 fotos cambiando sus fechas y nombres. Después de cada subida comprobamos las 300 vistas previas de inmediato y luego cada 10 segundos hasta que estuvieron listas. Cronometramos el inicio de sesión hasta que la primera pantalla se vio nítida. Ambas aplicaciones devolvieron un ZIP. Comprobamos cada original byte a byte después de cronometrar. Los tiempos de Ente incluyen el cifrado y el descifrado. Su lista opcional de ciudades no pudo cargarse sin conexión. En prácticas anteriores, el límite predeterminado de Ente permitía 400 de 520 archivos en un lote. Dejamos los límites sin cambios y usamos lotes de 300. Esta prueba en Linux excluyó la copia de seguridad desde el teléfono y Google Photos. Immich fue primero en la ronda 1 y Ente en las rondas 2 y 4. Descartamos la ronda 3 para ambas aplicaciones después de que dos fotogramas llegaran desordenados en Ente, también en el único reintento. La ronda 4 la sustituyó. Las lecturas del procesador incluyen las propias aplicaciones, por lo que no pudimos comparar el uso en segundo plano por separado."
+      "h": "20457a2e915c",
+      "t": "El 27 de diciembre de 2026 cronometramos las aplicaciones web autoalojadas de Immich 4.0.1 y Ente Photos en un mismo Mac con chip M4, 16 GB de memoria y macOS 26.6.2, en Chrome 159 sin ventana visible. Los dos servidores funcionaban en ese Mac dentro de una máquina virtual Linux local. Usamos 300 archivos de nuestra prueba anterior en Linux, creados a partir de 13 fotos cambiando fechas y nombres. Cada aplicación hizo cada tarea tres veces, alternamos cuál empezaba y cuenta el tiempo intermedio. La subida duró desde la entrega de los archivos hasta que cargó la primera pantalla de fotos nuevas. Immich necesitó recargar para ello. La descarga duró desde el botón de descarga del álbum hasta guardar el ZIP, y comprobamos cada archivo. El primer inicio de sesión duró desde el primer envío en un navegador nuevo hasta que apareció la primera pantalla. Cada aplicación dispone de una décima de segundo por tarea sin penalización, y una tarea solo cuenta si al menos una necesitó un segundo o más. Fue una prueba aparte de la de Google Photos. Leímos en la página dónde terminaba cada tarea. Crear el álbum llevó menos de un segundo en ambas, así que no cuenta. Los tiempos de Ente incluyen el cifrado y el descifrado. Usamos las últimas versiones publicadas del servidor y la web de Ente a 26 de diciembre."
     },
     "cmp:google-photos:add[0].scope": {
-      "h": "1e8edd03bca7",
-      "t": "Mediana de tres rondas en un ordenador Linux · 26 y 27 de diciembre de 2026"
+      "h": "d63962c323e7",
+      "t": "Mediana de tres rondas por tarea · Mac · 27 de diciembre de 2026"
     },
     "cmp:google-photos:add[0].summary": {
-      "h": "97623f707e80",
-      "t": "**Immich mostró las 300 nuevas vistas previas en menos de medio minuto.** Ente Photos necesitó casi dos minutos. Ambas bibliotecas ya contenían 3.900 fotos. Immich también descargó el álbum en menos de un segundo, mientras que Ente necesitó casi 14.\n\nEn un navegador nuevo, iniciar sesión y ver vistas previas nítidas llevó aproximadamente una décima parte del tiempo en Immich que en Ente. Recargar una biblioteca abierta llevó menos de un segundo en ambas aplicaciones, así que solo el primer inicio de sesión cuenta para la nota."
-    },
-    "cmp:google-photos:add[0].gn[Immich]": {
-      "h": "1b377c703bc8",
-      "t": "Ambas aplicaciones autohospedadas se ejecutaron en el mismo ordenador Linux. El primer inicio de sesión incluye la espera de las vistas previas nítidas. Ente también cifra y descifra fotos en el navegador."
-    },
-    "cmp:google-photos:add[0].gn[Ente Photos]": {
-      "h": "1b377c703bc8",
-      "t": "Ambas aplicaciones autohospedadas se ejecutaron en el mismo ordenador Linux. El primer inicio de sesión incluye la espera de las vistas previas nítidas. Ente también cifra y descifra fotos en el navegador."
+      "h": "38337cce6767",
+      "t": "**Ente Photos terminó de añadir 300 fotos un poco antes en un Mac.** Immich fue mucho más rápido al descargar el álbum y al iniciar sesión en un navegador nuevo."
     }
   }
 }
