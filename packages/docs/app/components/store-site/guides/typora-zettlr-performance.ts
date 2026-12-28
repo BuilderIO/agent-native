@@ -18,10 +18,6 @@ export const typoraZettlrTrial: Trial = {
   method,
   source:
     "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/typora-zettlr-mac/three-apps.md",
-  gradeNotes: {
-    Zettlr:
-      "Zettlr was a fraction of a point under a B. Slightly different times could change the letter.",
-  },
   ownSession: ["Zettlr"],
   images: [],
   runs: [
@@ -93,6 +89,6 @@ export const typoraPerformance = {
   scope: "MarkText, Typora and Zettlr on a Mac · December 27, 2026",
   method,
   limits:
-    "This covers one long plain-text Markdown book on one Mac, in the three named versions. Picture-heavy books or LaTeX PDFs may give different results. Zettlr’s grade is a fraction of a point under a B.",
+    "This covers one long plain-text Markdown book on one Mac, in the three named versions. Picture-heavy books or LaTeX PDFs may give different results.",
   evidence: "How we timed it, and every run",
 };
