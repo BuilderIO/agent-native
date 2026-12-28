@@ -1138,7 +1138,7 @@ const arSA = {
       "photocraft-history-wipe":
         "اسحب الفاصل لمقارنة اللوحة بنسخة ثبّتها في السجل.",
       "photocraft-clean-cutout":
-        "اعزل العنصر الرئيسي باستخدام Mac. إذا ملأ الفرو الصورة ولم يتعرّف Mac على العنصر الرئيسي، يستخدم PhotoCraft أداة القص المعتادة.",
+        "استخدم ميزة اكتشاف العنصر الرئيسي من Apple في Agent-Native Desktop على macOS 14 أو أحدث. يستخدم PhotoCraft المستقل أداة القص الخاصة به.",
       "pdfcraft-compare-ocr":
         "قارن نص ملف PDF الممسوح ضوئيًا بقراءة OCR جديدة وطبّق التصحيحات التي تختارها فقط.",
       "hyperframes-linked-narration":

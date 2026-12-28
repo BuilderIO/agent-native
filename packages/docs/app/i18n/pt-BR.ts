@@ -1163,7 +1163,7 @@ const ptBR = {
       "photocraft-history-wipe":
         "Arraste a divisória para comparar a tela com uma versão fixada no histórico.",
       "photocraft-clean-cutout":
-        "Recorte o objeto com o Mac. Se os pelos ocuparem a foto toda e o Mac não detectar o assunto, o PhotoCraft usará o recorte padrão.",
+        "Use a detecção de assuntos da Apple no Agent-Native Desktop com macOS 14 ou posterior. O PhotoCraft independente usa sua própria ferramenta de recorte.",
       "pdfcraft-compare-ocr":
         "Compare o texto de um PDF digitalizado com um novo OCR e aplique só as correções que escolher.",
       "hyperframes-linked-narration":

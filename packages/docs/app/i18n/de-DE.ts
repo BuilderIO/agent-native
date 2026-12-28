@@ -1164,7 +1164,7 @@ const deDE = {
       "photocraft-history-wipe":
         "Ziehe die Trennlinie, um die Arbeitsfläche mit einem angehefteten Stand im Verlauf zu vergleichen.",
       "photocraft-clean-cutout":
-        "Stelle ein Motiv mit deinem Mac frei. Füllt Fell das Bild und erkennt dein Mac kein Motiv, nutzt PhotoCraft seine normale Funktion zum Freistellen.",
+        "Nutze die Motiverkennung von Apple in Agent-Native Desktop ab macOS 14. Eigenständig nutzt PhotoCraft seine eigene Freistellfunktion.",
       "pdfcraft-compare-ocr":
         "Vergleiche den Text eines gescannten PDFs mit einer neuen Texterkennung und übernimm nur die Korrekturen, die du auswählst.",
       "hyperframes-linked-narration":

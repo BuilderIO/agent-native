@@ -1165,7 +1165,7 @@ const esES = {
       "photocraft-history-wipe":
         "Arrastra el separador para comparar el lienzo con una versión fijada en el historial.",
       "photocraft-clean-cutout":
-        "Recorta un sujeto con tu Mac. Si el pelaje llena la foto y tu Mac no detecta ningún sujeto, PhotoCraft usa su recorte habitual.",
+        "Usa la detección de sujetos de Apple en Agent-Native Desktop con macOS 14 o posterior. La versión independiente de PhotoCraft usa su propio recorte.",
       "pdfcraft-compare-ocr":
         "Compara el texto de un PDF escaneado con una nueva pasada de OCR y aplica solo las correcciones que elijas.",
       "hyperframes-linked-narration":

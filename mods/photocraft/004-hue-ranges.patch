@@ -1,5 +1,5 @@
 diff --git a/crates/compose/src/adjust.rs b/crates/compose/src/adjust.rs
-index a51b054..84483a2 100644
+index a51b054..e5874bb 100644
 --- a/crates/compose/src/adjust.rs
 +++ b/crates/compose/src/adjust.rs
 @@ -181,7 +181,7 @@ fn apply_depth_mode(adj: &Adjustment, buf: &mut Buffer, transfer: Transfer, dept
@@ -22,7 +22,7 @@ index a51b054..84483a2 100644
 +                let hdr = depth == Some(SampleType::F32);
 +                let input = if hdr || dl == 0.0 { c } else { range_lightness(c, dl) };
 +                let out = hue_saturation_in(input, *hue + dh, sat, ds.clamp(-1.0, 1.0), (*lightness / 100.0).clamp(-1.0, 1.0), *colorize, depth);
-+                if hdr { range_lightness(out, dl) } else { out }
++                if hdr && dl != 0.0 { range_lightness(out, dl) } else { out }
              })
          }
          Adjustment::Vibrance { vibrance, saturation, temperature, tint, use_legacy }
@@ -108,7 +108,7 @@ index 3d9fc8b..7b8c8db 100644
  /// layer "Hue/Saturation 1"): a dull magenta gets the whole range edit, as a vivid one does (#4089).
  #[test]
 diff --git a/crates/gpu/src/compose.wgsl b/crates/gpu/src/compose.wgsl
-index 30048b7..957a45b 100644
+index 30048b7..185db42 100644
 --- a/crates/gpu/src/compose.wgsl
 +++ b/crates/gpu/src/compose.wgsl
 @@ -496,6 +496,12 @@ fn rgb_to_hsl(c: vec3<f32>) -> vec3<f32> {
@@ -143,14 +143,35 @@ index 30048b7..957a45b 100644
 -            } else if (rl < 0.0) {
 -                rgb = rgb + (vec3(min(rgb.r, min(rgb.g, rgb.b))) - rgb) * -rl;
 -            }
-+            if (hdr) { return range_lightness(rgb, dl); }
++            if (hdr && dl != 0.0) { return range_lightness(rgb, dl); }
              return rgb;
          }
          case 9: {                                                              // Vibrance
 diff --git a/crates/gpu/src/plan/lower.rs b/crates/gpu/src/plan/lower.rs
-index a56f2cb..c087417 100644
+index a56f2cb..62ad012 100644
 --- a/crates/gpu/src/plan/lower.rs
 +++ b/crates/gpu/src/plan/lower.rs
+@@ -124,7 +124,7 @@ type Program = (i32, [[f32; 4]; 4], Option<Vec<[f32; 4096]>>);
+ /// What the LUT rows of `adj` at `depth` are built from, hashed bit for bit (so `-0.0` and `0.0`
+ /// stay apart): every field the row builder reads and nothing else, so settings outside the
+ /// tables (Hue/Saturation's master sliders) don't add entries. The settings are destructured in
+-/// full (Hue/Saturation's builder takes only `ranges`), so a new field fails to compile here until
++/// full (Hue/Saturation uses `ranges` and whether the input is F32), so a new field fails to compile here until
+ /// it is placed. `None`: rows aren't cached.
+ pub(super) fn row_key(adj: &Adjustment, depth: photocraft_color::SampleType) -> Option<u64> {
+     use photocraft_doc::adjust::{CurvePoint, HueRange, LevelsChannel};
+@@ -154,9 +154,9 @@ pub(super) fn row_key(adj: &Adjustment, depth: photocraft_color::SampleType) ->
+                 curve(&mut h, c);
+             }
+         }
+-        // adjust::hue_range_tables reads only the ranges, at any depth.
++        // The saturation ramp is shared by bounded RGB but differs for floating point.
+         Adjustment::HueSaturation { ranges, .. } => {
+-            2u8.hash(&mut h);
++            (2u8, depth == photocraft_color::SampleType::F32).hash(&mut h);
+             for HueRange { hue, saturation, lightness, bounds } in ranges {
+                 [hue, saturation, lightness].map(|v| v.to_bits()).hash(&mut h);
+                 bounds.map(f32::to_bits).hash(&mut h);
 @@ -284,7 +284,7 @@ pub fn adjustment_program(adj: &Adjustment, transfer: Transfer, depth: photocraf
              if !*colorize && ranges.iter().any(|r| !r.is_neutral()) {
                  // Range edits: hue-indexed rows (shift, saturation, lightness), as on the CPU.
@@ -161,10 +182,18 @@ index a56f2cb..c087417 100644
                  (8, p, None)
              }
 diff --git a/crates/gpu/src/plan/tests.rs b/crates/gpu/src/plan/tests.rs
-index b1fe5d0..4a6a51b 100644
+index b1fe5d0..c41722f 100644
 --- a/crates/gpu/src/plan/tests.rs
 +++ b/crates/gpu/src/plan/tests.rs
-@@ -650,7 +650,7 @@ fn cached_adjustment_rows_match_freshly_built_tables() {
+@@ -635,6 +635,7 @@ fn row_cached_adjustments() -> Vec<Adjustment> {
+     let ch = |g: f32| LevelsChannel { in_black: 0.05, in_white: 0.9, gamma: g, out_black: 0.02, out_white: 0.97 };
+     let mut ranges = HueRange::defaults();
+     ranges[1].hue = 20.0;
++    ranges[1].saturation = 50.0;
+     let pts = vec![CurvePoint { input: 0.0, output: 0.0 }, CurvePoint { input: 0.4, output: 0.55 }, CurvePoint { input: 1.0, output: 1.0 }];
+     vec![
+         Adjustment::Levels { master: ch(1.3), per_channel: [ch(0.8), ch(1.0), ch(1.6)], space: ToneSpace::Rgb, black: Default::default() },
+@@ -650,7 +651,7 @@ fn cached_adjustment_rows_match_freshly_built_tables() {
          for a in row_cached_adjustments() {
              let fresh: Vec<Vec<f32>> = match &a {
                  Adjustment::Levels { .. } | Adjustment::Curves { .. } => adjust::tone_luts_depth(&a, Some(depth)).into_iter().take(3).collect(),
@@ -173,3 +202,15 @@ index b1fe5d0..4a6a51b 100644
                  Adjustment::ColorBalance { shadows, midtones, highlights, preserve_luminosity } => {
                      let curves = adjust::BalanceCurve::rgb([*shadows, *midtones, *highlights], *preserve_luminosity);
                      (0..3).map(|ch| (0..4096).map(|k| curves[ch].eval(k as f32 / 4095.0)).collect()).collect()
+@@ -685,8 +686,9 @@ fn row_keys_cover_exactly_what_the_rows_are_built_from() {
+     // Levels and Curves round to the document's quantum, so their keys hold the depth.
+     assert_ne!(key(&levels, SampleType::U8), key(&levels, SampleType::U16));
+     assert_ne!(key(&curves, SampleType::U16), key(&curves, SampleType::F32));
+-    // Hue/Saturation range tables and Color Balance curves don't depend on depth.
+-    assert_eq!(key(&hue_sat, SampleType::U8), key(&hue_sat, SampleType::F32));
++    // Bounded RGB shares range tables. Floating point uses a different saturation curve.
++    assert_eq!(key(&hue_sat, SampleType::U8), key(&hue_sat, SampleType::U16));
++    assert_ne!(key(&hue_sat, SampleType::U8), key(&hue_sat, SampleType::F32));
+     assert_eq!(key(&balance, SampleType::U8), key(&balance, SampleType::U16));
+     // Dragging the master Hue/Saturation sliders leaves the range tables (and their entry) alone.
+     let Adjustment::HueSaturation { ranges, .. } = &hue_sat else { panic!("Hue/Saturation") };
