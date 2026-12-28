@@ -109,8 +109,9 @@ export const superhuman: GuideData = {
       {
         id: "block",
         name: "Unsubscribe and block senders",
-        values: ["verified", "partial", "partial"],
-        note: "Agent-Native Mail shows an unsubscribe button for mailing lists. We found no way to block a sender in it. Thunderbird shows an Unsubscribe button for mailing lists. Blocking a sender means making a filter rule of your own.",
+        values: ["verified", "verified", "partial"],
+        tested: [1, 2],
+        note: "Agent-Native Mail offers Unsubscribe for mailing lists. We blocked a sender with “Report spam & block sender” using a simulated Gmail account on Linux. Thunderbird showed no Unsubscribe button on either newsletter we tried. You can block a sender with a filter.",
         sources: [
           "https://superhuman.com/plans/mail",
           "https://github.com/BuilderIO/agent-native/blob/main/templates/mail/app/components/email/EmailThread.tsx",
@@ -282,5 +283,5 @@ export const superhuman: GuideData = {
   takeaway:
     "**Try Thunderbird first** if you want a free desktop app that works offline, brings several accounts into one inbox, or needs to connect to Microsoft 365.\n\n**Try Agent-Native Mail beside your current app** if you use Gmail and want keyboard triage, split tabs, snooze and AI summaries in a browser without paying monthly.\n\n**Keep Superhuman** if you depend on its speed, follow-up reminders, read receipts, or iPhone and offline support all in one place.",
   method:
-    "On December 27, 2026, we signed in to Superhuman and timed opening the inbox, opening a message and searching by subject. Our feature answers come from Superhuman’s help and plan pages. This page covers the newer Agent-Native Mail web app. We checked its public code in templates/mail, its listing in Apps & Mods and published mod pictures. Anything we couldn’t confirm is marked unknown. We don’t grade an app’s features while the unknown ones could change its grade. We make Agent-Native Mail. Thunderbird’s answers come from its public code and release dates. For the pictures, we opened Thunderbird 153.9, its long-term release, on Linux with made-up mail and events. We didn’t connect an account or test its features. Each app’s user feedback sources are listed with its reports. A user feedback grade needs 3 reports. Compatibility here means opening saved mail files (.eml and .mbox). All three apps can work with the same Gmail mailbox, so it only matters if you keep mail as files. We haven’t checked attachments in Superhuman.",
+    "On December 27, 2026, we signed in to Superhuman and timed opening the inbox, opening a message and searching by subject. Our feature answers come from Superhuman’s help and plan pages. This page covers the newer Agent-Native Mail web app. We checked its public code in templates/mail, its listing in Apps & Mods and published mod pictures. On Linux we also tested sender blocking with a local stand-in for Gmail and checked two newsletters in Thunderbird 162.0. Anything we couldn’t confirm is marked unknown. We don’t grade an app’s features while the unknown ones could change its grade. We make Agent-Native Mail. Thunderbird’s answers come from its public code and release dates. For the pictures, we opened Thunderbird 153.9, its long-term release, on Linux with made-up mail and events. We didn’t connect an account or test its features. Each app’s user feedback sources are listed with its reports. A user feedback grade needs 3 reports. Compatibility here means opening saved mail files (.eml and .mbox). All three apps can work with the same Gmail mailbox, so it only matters if you keep mail as files. We haven’t checked attachments in Superhuman.",
 };

@@ -155,7 +155,7 @@ export const outlookAlternatives: AlternativesGuide = {
         intro:
           "**MailCraft is for people who miss classic Outlook**, and the real test is whether your workplace lets it sign in.",
         good: [
-          "**Keep your original Outlook archive.** MailCraft 0.19.0 from the Store rejected our synthetic .pst on a Mac. The separate command-line tool imported mail in an earlier test.",
+          "**Keep your original Outlook archive.** MailCraft 0.19.0 installed through Agent-Native rejected our synthetic .pst on a Mac. The separate command-line tool imported mail in an earlier test.",
           "**You can plan meetings in the desktop app.** With a Microsoft 365 work account, MailCraft says you can send and answer invitations and see when colleagues are free, with a Teams link.",
           "**It’s an escape from the new Outlook.** It keeps the classic layout, costs nothing and runs on Windows, Mac and Linux.",
         ],
@@ -197,7 +197,7 @@ export const outlookAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Is MailCraft a good home for old Outlook archives?",
-            a: "**Don’t rely on the Store version for old archives.** MailCraft 0.19.0 from the Store rejected our synthetic .pst on a Mac. The separate command-line tool imported mail in an earlier test. MailCraft can’t save a .pst back out.",
+            a: "**Don’t rely on the version Agent-Native installs for old archives.** MailCraft 0.19.0 installed through Agent-Native rejected our synthetic .pst on a Mac. The separate command-line tool imported mail in an earlier test. MailCraft can’t save a .pst back out.",
             sources: [
               [
                 "MailCraft’s documentation",
@@ -227,7 +227,7 @@ export const outlookAlternatives: AlternativesGuide = {
     heading: "Can you move your Outlook mail and archives?",
     table: {
       takeaway:
-        "**Thunderbird needs Outlook on Windows. MailCraft from the Store rejected our .pst.**",
+        "**Thunderbird needs Outlook on Windows. MailCraft installed through Agent-Native rejected our .pst.**",
       columns: [
         "Old .pst archive",
         "Server mail (Microsoft 365 / Gmail)",
@@ -262,7 +262,7 @@ export const outlookAlternatives: AlternativesGuide = {
         },
       ],
       caption:
-        "MailCraft 0.19.0 from the Store rejected our synthetic .pst on a Mac. The separate command-line tool imported mail in an earlier test.",
+        "MailCraft 0.19.0 installed through Agent-Native rejected our synthetic .pst on a Mac. The separate command-line tool imported mail in an earlier test.",
     },
     body: "**Mail on a server moves itself.** When you connect a Microsoft 365 or Gmail account, that mail comes down on its own, so a .pst file only matters for mail stored on your computer.",
     evidence: {

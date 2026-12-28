@@ -192,7 +192,7 @@ export const qcad: AppGuide = {
       "AutoCAD is the reference for its own format, so its Compatibility says Native. Overall leaves it out.",
     ],
     [
-      "The Features grade compares QCAD Community with AutoCAD’s professional tools and gives every row equal weight. Five features require QCAD Professional and earn no points for Community: DWG files, copies along a path, dimension styles, sheet viewports and linked drawings.",
+      "The Features grade gives every row equal weight. QCAD Community gets no credit for DWG files, copies along a path, sheet viewports or linked drawings. It gets half credit for drawing-wide dimension settings.",
     ],
     [
       "Community doesn’t include them. The grade doesn’t rate how well QCAD Community handles a simple 2D drawing.",
@@ -262,7 +262,7 @@ export const qcad: AppGuide = {
     "layer-controls":
       "Hide layers to simplify the view or lock them to prevent accidental changes. QCAD also lists an option to show only the active layer.",
     "dimension-styles":
-      "QCAD lists named dimension styles as a Professional feature.",
+      "Changing text height updated our dimension. Saving named styles requires QCAD Professional.",
     "geometric-constraints":
       "QCAD Community can draw a parallel line, but it doesn’t keep the lines parallel when you rotate one.",
     "sheet-layouts":
