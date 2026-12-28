@@ -128,6 +128,15 @@ export const solidcraftRevisePart: StudyClip = {
   alt: "SolidCraft web app editing the Holes sketch on the Sample Plate, changing one bolt hole diameter from 10.10 mm to 16.00 mm so the 3D plate rebuilds, then undoing back to the original size",
 };
 
+export const solidcraftInspectSection: StudyClip = {
+  src: "/store-preview/guides/solidcraft-review/solidcraft-inspect-a-section.mp4?v=46b0c85ccb",
+  poster:
+    "/store-preview/guides/solidcraft-review/solidcraft-inspect-a-section.webp?v=eb6a7f208c",
+  width: 1280,
+  height: 800,
+  alt: "SolidCraft showing its built-in Sample Plate part where opening Section Analysis at 25 mm slices a hatched cutaway through the central boss bore and both side holes so every hole is visibly open all the way through, then closing the section restores the solid plate",
+};
+
 export const figcraftCards: StudyClip = {
   src: "/store-preview/guides/figcraft/figcraft-cards-clip.mp4?v=9b7ab6f096",
   poster:

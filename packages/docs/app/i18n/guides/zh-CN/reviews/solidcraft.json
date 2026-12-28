@@ -607,6 +607,10 @@
     "rev:solidcraft:story:revise-a-part.clip.alt": {
       "h": "f0f907738db2",
       "t": "SolidCraft 网页应用正在编辑 Sample Plate 上的 Holes 草图，将一个螺栓孔的直径从 10.10 mm 改为 16.00 mm，使 3D 板件重新构建，然后撤销更改并恢复到原始尺寸"
+    },
+    "rev:solidcraft:story:inspect-a-section.clip.alt": {
+      "h": "c2f9cf3ad4cd",
+      "t": "SolidCraft 显示其内置的 Sample Plate 零件，打开 25 mm 的 Section Analysis 会切出一个剖面，穿过中央轴套孔和两侧的孔，让每个孔都明显贯通，然后关闭剖面恢复实心板材"
     }
   }
 }

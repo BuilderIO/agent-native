@@ -607,6 +607,10 @@
     "rev:solidcraft:story:revise-a-part.clip.alt": {
       "h": "f0f907738db2",
       "t": "SolidCraft 웹 앱이 Sample Plate의 Holes 스케치를 편집하고 볼트 구멍 하나의 지름을 10.10 mm에서 16.00 mm로 변경하여 3D 플레이트가 다시 구축되도록 한 다음 원래 크기로 되돌립니다"
+    },
+    "rev:solidcraft:story:inspect-a-section.clip.alt": {
+      "h": "c2f9cf3ad4cd",
+      "t": "내장 Sample Plate 부품을 표시하는 SolidCraft에서 25 mm로 Section Analysis를 열면 중앙 보스 구멍과 양쪽 구멍을 가로지르는 해칭 단면이 잘리며 모든 구멍이 관통된 것이 보이고, 단면을 닫으면 단단한 플레이트로 복원됩니다"
     }
   }
 }

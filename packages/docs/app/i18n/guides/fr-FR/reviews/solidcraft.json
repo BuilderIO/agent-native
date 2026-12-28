@@ -607,6 +607,10 @@
     "rev:solidcraft:story:revise-a-part.clip.alt": {
       "h": "f0f907738db2",
       "t": "L’application web SolidCraft modifie l’esquisse Holes sur la Sample Plate, change le diamètre d’un trou de boulon de 10.10 mm à 16.00 mm pour que la plaque 3D se reconstruise, puis annule le changement pour revenir à la taille d’origine"
+    },
+    "rev:solidcraft:story:inspect-a-section.clip.alt": {
+      "h": "c2f9cf3ad4cd",
+      "t": "SolidCraft affiché avec sa pièce Sample Plate intégrée où ouvrir Section Analysis à 25 mm découpe une coupe hachurée à travers l’alésage central du bossage et les deux trous latéraux pour que chaque trou soit visiblement ouvert de part en part, puis fermer la coupe restaure la plaque pleine"
     }
   }
 }
