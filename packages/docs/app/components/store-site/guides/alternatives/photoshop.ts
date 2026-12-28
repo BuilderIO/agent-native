@@ -281,7 +281,7 @@ export const photoshopAlternatives: AlternativesGuide = {
           },
           {
             q: "Can Compositor edit RAW photos?",
-            a: "Compositor documents a RAW development step and a Camera Raw filter for light, color, detail and lens corrections. We haven’t tried it.",
+            a: "Compositor documents RAW development, but we haven’t opened a RAW file. In Compositor 1.9.5 for Mac, we used the Camera Raw filter on a synthetic image. Setting Exposure to +1 brightened the exported pixels and −1 darkened them. At zero and after Undo, the pixels matched the original.",
             sources: [
               [
                 "Opening RAW photos",
