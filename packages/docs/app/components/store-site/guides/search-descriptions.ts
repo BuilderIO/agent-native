@@ -64,12 +64,12 @@ export const searchDescriptions: Partial<Record<string, string>> = {
   illustrator:
     "VectorCraft suits logos and print PDFs. SVG-Edit suits simple SVG files in a browser. Keep Illustrator if someone else needs to edit your AI files.",
   indesign:
-    "Scribus suits new print work. Without the original fonts, DesignCraft’s command-line tool lost text in .indd files. Keep InDesign to save editable .indd files.",
+    "Scribus suits new print work. DesignCraft feels familiar but can lose imported text. Keep InDesign if clients need editable .indd files back.",
   lightroom:
     "darktable suits deep RAW editing on one computer for free. LightCraft suits people who want a familiar layout. Keep Lightroom if you edit on your phone.",
   loom: "Cap suits people who want a native recorder with a local editor. Clips suits free commercial use with your own storage. Keep Loom for phone recording.",
   lucidchart:
-    "Excalidraw suits sketches, Mermaid suits docs diagrams and drawDB suits databases. Keep Lucidchart for formal team diagrams or paid Visio editing.",
+    "draw.io suits formal diagrams, Excalidraw sketches and Mermaid docs. Keep Lucidchart for team diagrams or paid Visio editing.",
   manus:
     "Hermes Agent has schedules and chat apps built in. OpenClaw suits setting up software yourself. Keep Manus for finished work with no setup.",
   midjourney:

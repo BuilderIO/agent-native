@@ -425,8 +425,8 @@ export const lightroom: GuideData = {
     [
       "Can I move my Lightroom library to LightCraft?",
       "**Yes, if it's a Lightroom Classic catalog.** Use LightCraft's desktop app from its makers, whose guide covers the move. The web edition has no catalog import, and its preset picker did not open. Your original files stay in place. LightCraft can't bring in a library from Adobe's cloud, so albums won’t transfer and edited looks can differ.",
-      "What LightCraft imports from Lightroom Classic",
-      "https://github.com/storytold/lightcraft/blob/4ddea79fae78d10b3d2b86ac108a26fa9ed01581/docs/lightroom-catalog-import.md",
+      "Download LightCraft’s desktop app",
+      "https://github.com/storytold/lightcraft/releases/latest",
     ],
     [
       "What happens to my photos if I cancel Lightroom?",

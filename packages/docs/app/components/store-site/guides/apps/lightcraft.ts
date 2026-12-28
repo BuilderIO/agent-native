@@ -398,8 +398,8 @@ export const lightcraft: AppGuide = {
     [
       "When do I need LightCraft for Mac?",
       "**Use the Mac app to bring over a Lightroom catalog.** The web app couldn’t import a catalog or select a preset file, and large RAW exports repeatedly crashed.\n\nThe side-by-side sunrise comparison shows the Mac app. The library backup message comes from the web app.",
-      "How the Agent-Native version differs",
-      "https://www.agent-native.com/apps/alternatives/lightroom/",
+      "Download LightCraft’s desktop app",
+      "https://github.com/storytold/lightcraft/releases/latest",
     ],
   ],
   reports: [

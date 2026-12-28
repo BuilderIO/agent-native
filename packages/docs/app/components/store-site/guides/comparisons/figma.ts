@@ -282,7 +282,7 @@ export const figma: GuideData = {
     ],
     [
       "Will my Figma components still work?",
-      "**Parts of components can change in complex files.** OpenPencil can alter components on return, and FigCraft leaves out comments and pattern fills. Agent-Native Design opened all 21 Figma designs we tried with heading text intact, though we didn’t check how they looked.",
+      "**Parts of components can change in complex files.** OpenPencil copies came back to Figma intact far more often than FigCraft’s, which also leave out comments and pattern fills. Agent-Native Design opened all 21 Figma designs we tried with heading text intact, though we didn’t check how they looked.",
       "OpenPencil’s note on Figma files",
       "https://openpencil.dev/reference/file-format",
     ],
