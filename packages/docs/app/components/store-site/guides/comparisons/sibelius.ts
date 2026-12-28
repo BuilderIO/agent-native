@@ -298,7 +298,7 @@ export const sibelius: GuideData = {
     ],
     [
       "Which app kept the layout when opening MusicXML?",
-      "**MuseScore Studio came first on 8 of 13 scores** and Sibelius First on five. One AI judge saw the pages without the app names. It rated six MuseScore layouts good, five fair and two poor. For Sibelius the counts were four good, seven fair and two poor. LilyPond produced ten PDFs. Two were good, three fair and five poor. None came first.\n\nThree files started in MuseScore. Even without them, MuseScore came first on seven of the ten remaining scores and Sibelius on three. Check the tempo as well as the layout. MuseScore dropped the word “Moderato” from one score.",
+      "**MuseScore Studio produced the preferred layout most often.** One AI judge saw the pages without the app names. Across 13 scores, it picked MuseScore eight times and Sibelius First five times. It rated six MuseScore layouts good, five fair and two poor. For Sibelius the counts were four good, seven fair and two poor. LilyPond produced ten PDFs. Two were good, three fair and five poor. None came first.\n\nThree files started in MuseScore. Even without them, MuseScore came first on seven of the ten remaining scores and Sibelius on three. Check the tempo as well as the layout. MuseScore dropped the word “Moderato” from one score.",
       "MusicXML import and layout results",
       "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/musicxml-layout.md",
     ],
