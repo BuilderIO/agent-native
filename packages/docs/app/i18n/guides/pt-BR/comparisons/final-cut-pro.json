@@ -953,8 +953,8 @@
       "t": "Formatos de intercâmbio do FilmCraft"
     },
     "alt:final-cut-pro:app:filmcraft.rev.good[2]": {
-      "h": "0a462e9669c3",
-      "t": "**Grave uma mixagem enquanto assiste.** O mixer pode gravar os movimentos dos faders durante a reprodução, e você pode ajustá-los depois na linha do tempo. Não gravamos uma mixagem."
+      "h": "138a1d5291ed",
+      "t": "**Grave alterações de volume enquanto ouve.** No FilmCraft 0.21.1 para Mac, movemos o fader da faixa durante a reprodução no modo Write. O fader repetiu esses movimentos depois que reabrimos o projeto."
     },
     "cmp:final-cut-pro:speed[FilmCraft]": {
       "h": "141cc433d328",

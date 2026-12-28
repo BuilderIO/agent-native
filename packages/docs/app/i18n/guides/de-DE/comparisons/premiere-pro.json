@@ -293,8 +293,8 @@
       "t": "**Schneiden Sie mit der Tastatur.** Q und W führen Ripple-Schnitte aus, und ein Monitor zeigt beide Seiten des Schnitts."
     },
     "alt:premiere-pro:app:filmcraft.rev.good[2]": {
-      "h": "5040a14c1633",
-      "t": "**Musik kann unter einer Stimme liegen.** Der Mixer zeichnet während der Wiedergabe Faderbewegungen auf, sodass Sie sie später anpassen können. Einen Mix haben wir nicht aufgenommen."
+      "h": "138a1d5291ed",
+      "t": "**Lautstärkeänderungen beim Zuhören aufzeichnen.** In FilmCraft 0.21.1 für Mac haben wir den Spur-Fader während der Wiedergabe im Write-Modus bewegt. Nach dem erneuten Öffnen des Projekts wiederholte der Fader diese Bewegungen."
     },
     "alt:premiere-pro:app:filmcraft.rev.bad[0]": {
       "h": "27a5b370e62f",

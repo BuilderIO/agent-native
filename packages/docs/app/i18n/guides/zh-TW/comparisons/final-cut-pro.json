@@ -953,8 +953,8 @@
       "t": "FilmCraft 的交換格式"
     },
     "alt:final-cut-pro:app:filmcraft.rev.good[2]": {
-      "h": "0a462e9669c3",
-      "t": "**播放時錄下混音調整。**混音器可以在播放時錄下推桿的移動，之後也能在時間軸上調整。我們沒有錄製混音。"
+      "h": "138a1d5291ed",
+      "t": "**邊聽邊錄製音量變化。** 在 Mac 版 FilmCraft 0.21.1 中，我們在 Write 模式下於播放期間移動了軌道推桿。重新開啟專案後，推桿重現了這些移動。"
     },
     "cmp:final-cut-pro:speed[FilmCraft]": {
       "h": "141cc433d328",

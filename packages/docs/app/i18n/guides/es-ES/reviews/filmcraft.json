@@ -61,8 +61,8 @@
       "t": "**Puedes seguir editando los subtítulos.** Importa un archivo SRT, corrige el texto y vuelve a guardarlo como archivo independiente."
     },
     "rev:filmcraft:v.good[2]": {
-      "h": "ee9dbdbe5b7d",
-      "t": "**Puedes ajustar la mezcla mientras escuchas.** Mueve un fader mientras se reproduce el vídeo y luego corrige los cambios en la línea de tiempo. No hemos grabado una mezcla de esta manera."
+      "h": "138a1d5291ed",
+      "t": "**Graba los cambios de volumen mientras escuchas.** En FilmCraft 0.21.1 para Mac, movimos el fader de pista durante la reproducción en modo Write. El fader repitió esos movimientos después de volver a abrir el proyecto."
     },
     "rev:filmcraft:v.bad[0]": {
       "h": "970ca2c3b935",
@@ -353,8 +353,8 @@
       "t": "¿Puedo bajar la música cuando alguien empieza a hablar?"
     },
     "rev:filmcraft:story:audio.body": {
-      "h": "6750526c4ff5",
-      "t": "Como en Premiere, **puedes bajar la música durante la reproducción y editar los movimientos del fader en la línea de tiempo.** No hemos grabado una mezcla por nuestra cuenta.\n\n**Los complementos de audio se quedan fuera.** FilmCraft no puede cargar VST3 ni Audio Units, así que una mezcla que dependa de ellos necesita reconstruirse."
+      "h": "beaa34d14166",
+      "t": "**El mezclador recuerda cómo moviste el fader de pista.** En FilmCraft 0.21.1 para Mac, lo movimos durante la reproducción en modo Write. Después de volver a abrir el proyecto, el fader siguió esos cambios aunque la línea de volumen del clip parecía plana.\n\n**Los complementos de audio se quedan fuera.** FilmCraft no puede cargar VST3 ni Audio Units, así que una mezcla que dependa de ellos necesita reconstruirse."
     },
     "rev:filmcraft:story:audio.img[0].alt": {
       "h": "876f51a69c01",
@@ -465,8 +465,8 @@
       "t": "En ambas puedes usar una secuencia como clip dentro de otra. No hemos creado un montaje anidado en ninguna de las dos aplicaciones."
     },
     "rev:filmcraft:note:mixer": {
-      "h": "7d9bd91f5293",
-      "t": "Ambas pueden grabar movimientos de fader durante la reproducción. No hemos grabado una mezcla en ninguna de las dos aplicaciones."
+      "h": "07f5569b68ed",
+      "t": "Grabamos movimientos del fader de pista en FilmCraft 0.21.1 para Mac. No hemos probado esto en Premiere Pro ni en la edición web de FilmCraft."
     },
     "rev:filmcraft:note:loudness": {
       "h": "cc2625e82048",
