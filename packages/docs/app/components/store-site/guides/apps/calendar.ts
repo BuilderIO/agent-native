@@ -137,7 +137,7 @@ export const calendar: AppGuide = {
     "guest-reminders":
       "Google Calendar sends these on some plans, such as Google One Premium and Workspace Business Standard. Agent-Native Calendar emails reminders to people who book.",
     questions:
-      "Agent-Native Calendar booking pages ask custom questions too. In Google Calendar, you add questions to your booking page. Workspace Frontline and Essentials don’t include one.",
+      "Agent-Native Calendar’s code supports custom booking questions. We haven’t tried them live. In Google Calendar, you add questions to your booking page. Workspace Frontline and Essentials don’t include one.",
     payments:
       "Google Calendar can take payments on some Workspace plans, such as Business Standard, but not on Google One. We found no payment option in Agent-Native Calendar.",
     phone:

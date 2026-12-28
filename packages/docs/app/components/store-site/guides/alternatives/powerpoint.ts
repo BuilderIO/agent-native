@@ -19,7 +19,7 @@ export const powerpointAlternatives: AlternativesGuide = {
   ],
   lead: "**Printing handouts in DeckCraft takes a detour.** You’ll arrange the slides on each sheet in a PDF viewer.",
   quickTake:
-    "Keep **Microsoft PowerPoint** for video and complex animation. Edit existing decks offline with **DeckCraft**. Draft together in **Google Slides**.",
+    "For basic edits, **PowerPoint on the web** is free. Keep the desktop app for video and complex animation. **DeckCraft** for offline edits, **Google Slides** for working together.",
   overview:
     "DeckCraft opens and saves PowerPoint files, with the tabs, thumbnails and speaker notes where PowerPoint users expect them. Open Slide suits a new talk, especially if you already use Claude Code or Codex. **Google Slides lets a team edit together in a browser and return a PowerPoint file.**",
   original: {

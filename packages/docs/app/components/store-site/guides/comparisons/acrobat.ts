@@ -151,8 +151,8 @@ export const acrobat: GuideData = {
       {
         id: "permanent-redaction",
         name: "Permanent redaction",
-        values: ["verified", "partial", "verified"],
-        note: "In our test, PdfCraft took the word off the pages. Its Mac app also deleted a photo behind the word, and in a copy made with its command-line tool the word was still in hidden picture descriptions. Avoid it for scans, photos and anything truly sensitive. Acrobat kept the photo. With its normal cleanup on, it cleared the hidden word too, but turned most pages into pictures with no selectable text. With the cleanup off, the hidden word stayed. ONLYOFFICE has a Redact tab that blacks out text and pages, finds every match of a word, and removes hidden data such as metadata when you save.",
+        values: ["verified", "partial", "unknown"],
+        note: "In our test, PdfCraft took the word off the pages. Its Mac app also deleted a photo behind the word, and in a copy made with its command-line tool the word was still in hidden picture descriptions. Avoid it for scans, photos and anything truly sensitive. Acrobat kept the photo. With its normal cleanup on, it cleared the hidden word too, but turned most pages into pictures with no selectable text. With the cleanup off, the hidden word stayed. ONLYOFFICE says its Redact tab blacks out text and pages, finds every match of a word, and removes hidden data such as metadata when you save. We haven’t tested that, so check a saved copy before trusting it with anything private.",
         sources: [
           "https://helpx.adobe.com/acrobat/desktop/protect-documents/redact-pdfs/redacting-sanitizing.html",
           "https://github.com/storytold/pdfcraft/issues/283",

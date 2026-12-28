@@ -7,7 +7,7 @@ export const autocadAlternatives: AlternativesGuide = {
   slug: "autocad",
   lead: "**You can keep the drawing and still lose parts of the sheets you need to print.** What will your client get when you switch from AutoCAD?",
   quickTake:
-    "**AutoCAD** for editable DWG and sheet sets across files. **CADCraft** for solo DXF plans. **LibreCAD** for a free sheet that reuses symbols.",
+    "Use **CADCraft** for DXF plans you deliver as PDFs. It’s still pre-alpha. Keep **AutoCAD** if a client needs an editable drawing back.",
   overview:
     "CADCraft’s web edition can’t open DWGs or attach linked drawings, though its documentation says the desktop app can do both. On Linux, LibreCAD and QCAD Community couldn’t open the DWGs we tried, and both lost sheet content when we saved a DXF.",
   original: {

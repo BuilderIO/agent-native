@@ -11,7 +11,7 @@ export const abletonLiveAlternatives: AlternativesGuide = {
   ],
   lead: "**Singing over a loop?** You can record your voice on openDAW’s website, but the version you install with Get leaves that out.",
   quickTake:
-    "**openDAW** suits browser loop sketches and teaching. **Helio** starts melodies on a phone. **Ableton Live** is for vocal comping and VSTs.",
+    "Try **openDAW** for its built-in instruments. To record vocals, use the website. Bring VST parts over as audio.",
   overview:
     "openDAW is the closer match, with a timeline, a mixer, a loop launcher and its own instruments, but **it can’t load your VST plug-ins**. Helio is for melodies and chords, and can’t record a voice or guitar. To move a song to either one, export its parts from Live as audio or MIDI.",
   original: {

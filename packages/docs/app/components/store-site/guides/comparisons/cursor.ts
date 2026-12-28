@@ -396,8 +396,9 @@ export const cursor: GuideData = {
       {
         id: "browser",
         name: "Works in a browser",
+        tested: [0],
         values: ["partial", "verified", "missing"],
-        note: "You can host code-server yourself to use VS Code (OSS) in a browser. Cursor’s website lets you start agents and check their work from any device, but the editor itself is a desktop app. So is Zed.",
+        note: "You can host code-server yourself to use VS Code (OSS) in a browser. Cursor’s website asked us to upgrade to use cloud agents on a free account. The Cursor and Zed editors are desktop apps.",
         sources: [
           "https://docs.grok.com/build/agents-window/cloud-agent",
           "https://github.com/coder/code-server",

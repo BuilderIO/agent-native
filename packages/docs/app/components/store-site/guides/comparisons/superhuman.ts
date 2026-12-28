@@ -179,8 +179,9 @@ export const superhuman: GuideData = {
       {
         id: "gmail",
         name: "Gmail accounts",
+        tested: [0],
         values: ["verified", "verified", "verified"],
-        note: "Our Mail page says you can keep using your Gmail account. Thunderbird connects to a Gmail account and shows its “All Mail” folder.",
+        note: "We opened and searched a Gmail inbox in Superhuman. Agent-Native Mail also works with Gmail. Thunderbird connects to a Gmail account and shows its “All Mail” folder.",
         sources: [
           "https://help.superhuman.com/hc/en-us/articles/46005777934733-Managing-Accounts",
           "https://www.agent-native.com/apps/mail/",
