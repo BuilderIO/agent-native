@@ -3877,7 +3877,6 @@ export interface RenderHtmlResult {
   frameCount: number;
   frames: RenderedFrame[];
   skippedFrames: SkippedRenderFrame[];
-  /** Names of visible layers left out because they sit outside every frame. */
   skippedLayers: string[];
   unresolvedImageRefs?: Set<string>;
   approximatedNodes: RenderHtmlFidelityEntry[];

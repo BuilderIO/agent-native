@@ -383,7 +383,7 @@ describe("layers outside a frame", () => {
       { frameName: "Card", x: 0, y: 40, width: 320, height: 200 },
       { frameName: "Photo", x: 400, y: 40, width: 320, height: 200 },
     ]);
-    expect(rendered.frames[1]!.html).toContain(rendered.images[0]!.placeholder);
+    expect(rendered.frames[1]?.html).toContain(rendered.images[0]?.placeholder);
     expect(rendered.skippedLayers).toEqual([]);
     expect(inspectDecodedFig(decoded).frameCount).toBe(2);
   });

@@ -370,7 +370,7 @@ export function renderFigImport(
     imageSizes,
     missingImageUrl: "about:blank",
     trackUnresolvedImageRefs: true,
-    selection,
+    ...(selection ? { selection } : {}),
     maxFrames: limits.frames,
     maxRenderedNodes: limits.renderedNodes,
     maxFrameOutputBytes: maxFrameHtmlBytes,

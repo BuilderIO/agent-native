@@ -71,18 +71,15 @@ describe("import format map", () => {
 
 describe("splitDroppedFiles", () => {
   it("sends .fig and HTML files to the importer and keeps the rest as media", () => {
-    const [fig, photo, page, legacy, clip] = [
-      "Brand.FIG",
-      "photo.png",
-      "page.html",
-      "old.HTM",
-      "clip.mp4",
-    ].map((name) => new File(["x"], name));
+    const named = (name: string) => new File(["x"], name);
+    const imports = ["Brand.FIG", "page.html", "old.HTM"].map(named);
+    const media = ["photo.png", "clip.mp4"].map(named);
 
-    expect(splitDroppedFiles([fig!, photo!, page!, legacy!, clip!])).toEqual({
-      imports: [fig, page, legacy],
-      media: [photo, clip],
+    expect(splitDroppedFiles([...media, ...imports])).toEqual({
+      imports,
+      media,
     });
+  });
   });
 });
 

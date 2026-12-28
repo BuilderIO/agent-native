@@ -3,7 +3,6 @@ import { type FigNode, type Guid, guidKey } from "./fig-file-to-html.js";
 const FRAME_LIKE_TYPES = new Set(["FRAME", "SYMBOL", "INSTANCE", "SECTION"]);
 const IDENTITY = { m00: 1, m01: 0, m02: 0, m10: 0, m11: 1, m12: 0 };
 
-/** Gives each loose layer a transparent frame of its own size, so it renders as a screen. */
 export function wrapLooseLayers(
   nodeChanges: FigNode[],
   isLoose: (node: FigNode) => boolean,
@@ -59,11 +58,6 @@ export function wrapLooseLayers(
     : { nodeChanges: [...patched, ...wrappers], wrapperKeys };
 }
 
-/**
- * Frames the pictures that sit directly on a page or in a section. When the
- * pictures would push the file past `maxFrames` they stay loose, so the frames
- * still import and the pictures are reported as left out.
- */
 export function wrapLoosePictures(
   nodeChanges: FigNode[],
   maxFrames: number,
