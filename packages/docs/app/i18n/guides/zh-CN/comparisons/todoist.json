@@ -9,8 +9,8 @@
       "t": "按小时收费或围着估时排一天选 **Super Productivity**。在自己服务器共享项目用 **Vikunja**。已共享的手机清单留给 **Todoist**。"
     },
     "alt:todoist:overview": {
-      "h": "97bf149e0019",
-      "t": "Super Productivity 为每一天加了计时器和计划，而且把你的任务保存在你自己的设备上。Vikunja 支持与其他人共享项目。\n\n两者都提供 Todoist 导入器，不过我们没有迁移真实账户，而且 Vikunja 小型 CSV 检查时在没有警告的情况下丢掉了一个重复日期。"
+      "h": "3b89eeb4ac43",
+      "t": "Super Productivity 为每一天加了计时器和计划，而且把你的任务保存在你自己的设备上。Vikunja 支持与其他人共享项目。\n\n当我们直接从 Todoist 导入时，Super Productivity 保留了我们的截止日期。当我们使用 CSV 文件时，Vikunja 丢失了六个日期中的四个。"
     },
     "alt:todoist:orig.intro": {
       "h": "4f0866e2d21c",
@@ -277,8 +277,8 @@
       "t": "Vikunja 能导入我的 Todoist 账户吗？"
     },
     "alt:todoist:app:vikunja.rev.qa[0].a": {
-      "h": "88e93c2b241a",
-      "t": "可以，但在自己的服务器上，Todoist 选项默认处于关闭状态，服务器管理员必须使用从 Todoist 开发者网站获取的密钥将其开启。Vikunja 也能导入 CSV 文件；请先设置标题列和截止日期列，否则任务导入后会没有标题和日期。"
+      "h": "bf21e449fa65",
+      "t": "在自建服务器上，Vikunja 的 Todoist 导入器默认处于关闭状态。服务器管理员需要向 Todoist 注册并将其启用。我们改试了 CSV。即使在我们匹配了各列之后，部分截止日期依然消失了，且优先级被颠倒了。"
     },
     "alt:todoist:app:vikunja.rev.qa[0].sources[0]": {
       "h": "77254703d0be",
@@ -321,16 +321,16 @@
       "t": "能带走 Todoist 项目和任务吗？"
     },
     "alt:todoist:compat.body": {
-      "h": "11f642514762",
-      "t": "**在 Vikunja 中，截止日期为“every Friday”的任务同时丢失了日期和重复设置。** 两行 CSV 导入没有发出任何警告。我们还未把真实的 Todoist 账户转移到任何一款应用中。"
+      "h": "c7108360560e",
+      "t": "**在 Vikunja 中，七个任务变成了十一行。** 六个截止日期中只有两个得以保留，且优先级被颠倒了。我们没有测试 Vikunja 的直接 Todoist 导入器。"
     },
     "alt:todoist:compat.evidence": {
       "h": "9b0137d3a04b",
       "t": "Vikunja 导入导出指南"
     },
     "alt:todoist:compat.table.takeaway": {
-      "h": "0ed436f2a27f",
-      "t": "**导入 CSV 到 Vikunja 后请检查重复日期。** 它们可能毫无警告地消失。这里两个导入工具都没有用真实 Todoist 账户验证过。"
+      "h": "f94a9cbef88e",
+      "t": "**在迁移全部内容之前，先尝试一个小型项目。** Super Productivity 将我们的子任务保留在其父任务下。Vikunja 的 CSV 导入则断开了该关联。"
     },
     "alt:todoist:compat.table.col[0]": {
       "h": "7bb0ccfb7d7b",
@@ -353,8 +353,8 @@
       "t": "读不了 CSV 文件"
     },
     "alt:todoist:compat.table.row[0].c[2]": {
-      "h": "e4ddd9e548e1",
-      "t": "Super Productivity 表示，未完成任务、标签和截止日期都能导入。**分区、提醒和附件不会导入**。"
+      "h": "c745017b2840",
+      "t": "我们的任务和日期已成功导入。根据导入指南，**分区、提醒和附件不会导入**。"
     },
     "alt:todoist:compat.table.row[1].c[0]": {
       "h": "2159f538bbfd",
@@ -365,8 +365,8 @@
       "t": "列决定结果"
     },
     "alt:todoist:compat.table.row[1].c[2]": {
-      "h": "ffc348d2cc49",
-      "t": "在你自己的服务器上，Todoist 选项默认是关闭的。对于 CSV 文件，请自己映射列，否则**任务可能没有标题、也没有日期地进来**。"
+      "h": "800ebbe02ba6",
+      "t": "服务器管理员必须设置直接导入。对于 CSV，即使你自行映射了各列，也要**检查日期和优先级**。"
     },
     "orig:todoist:win.alt": {
       "h": "8e565759e241",
@@ -389,8 +389,8 @@
       "t": "**换到 Super Productivity：**如果你按小时计费、老丢一天计划，或想要的不只清单。\n\n**换到 Vikunja：**如果你共享项目，想把它们放自己服务器上。\n\n**谁该留在 Todoist？** 如果你大多任务从手机加，或者家人同事已经和你共享清单，请留下。那些是最难替代的。免费套餐够用的话，离开没好处。"
     },
     "cmp:todoist:method": {
-      "h": "50ac8122c276",
-      "t": "我们对 Super Productivity 的描述来自其指南。我们在 Mac 浏览器中使用了 Vikunja 2.9.1，使用我们自有的本地副本，任务为虚构。关于其共享、付费托管、邮件提醒和手机应用的说法来自厂商页面。关于导入 CSV 文件的说法来自我们按 Todoist 布局自制的两行数据，并非 Todoist 保存的文件。我们 Vikunja 图片中的展览是示例方案。我们登录了 Todoist，对导入项目、打开任务和完成任务进行了计时。对于功能表，我们参考了其帮助页面、价格页面和使用者反馈。我们也没有迁移真实的 Todoist 账户。每款应用的指南都介绍了其 Todoist 导入器。价格来自各厂商官网页面。\n\n每份报告都是一个人描述自身使用情况。每款应用的来源都列在其报告旁边。报告呈现的是模式，而非人人共识。得分中表扬计 1 分，混合感受计 0.5 分，因此 100 分意味着人人表扬。一款应用只有在我们有 3 份关于它的报告后才能获得评级，缺陷报告列表永远不计入，因为人们是出问题时才去那里。"
+      "h": "1a5e9b790a09",
+      "t": "在 Mac 上，我们将一个测试项目从 Todoist 导入了 Super Productivity 20.3.2，并将其 CSV 导出文件导入了自建的 Vikunja 2.9.1。我们手动映射了各列，并比对了任务、日期、优先级和子任务。我们还在 Vikunja 中测试了另一个包含重复日期的两行示例。我们没有测试 Vikunja 的直接 Todoist 导入器。对于无法测试的套餐限制和功能，我们查看了各应用的指南和价格页面。我们图片中的展览是示例方案。\n\n每份报告都是一个人描述自身使用情况。每款应用的来源都列在其报告旁边。报告呈现的是模式，而非人人共识。得分中表扬计 1 分，混合感受计 0.5 分，因此 100 分意味着人人表扬。一款应用只有在我们有 3 份关于它的报告后才能获得评级，缺陷报告列表永远不计入，因为人们是出问题时才去那里。"
     },
     "cmp:todoist:row:typed-dates.note": {
       "h": "e4788f0314b6",
@@ -445,8 +445,8 @@
       "t": "Todoist 免费套餐接最高 5 MB 的文件。"
     },
     "cmp:todoist:row:import.note": {
-      "h": "a4b9384b681f",
-      "t": "Todoist 打开 CSV 文件和 Microsoft To Do 列表。另两款也有 Todoist 导入器。"
+      "h": "4b7ffa4377fa",
+      "t": "Todoist 支持 CSV 文件以及来自 Microsoft To Do 的列表。Super Productivity 直接导入了我们的 Todoist 任务。自建 Vikunja 需要进行设置才能直接导入。"
     },
     "cmp:todoist:row:widget.note": {
       "h": "dc38671f6ac5",
@@ -553,8 +553,8 @@
       "t": "我可以把任务从 Todoist 迁出吗？"
     },
     "cmp:todoist:qa[2][1]": {
-      "h": "6efad9baf780",
-      "t": "**两款应用都有 Todoist 导入工具**，不过我们还没有迁移真实账户。Super Productivity 需要 Todoist 设置中的密钥，且无法读取 CSV 文件。\n\nCSV 副本仍适合留存记录。如果你把它导入 Vikunja，请检查重复任务是否缺失日期。"
+      "h": "f9e5fbe2c2d6",
+      "t": "**请使用 Super Productivity 中的直接导入器。** 它需要 Todoist 设置中的密钥，且无法读取 CSV 文件。我们的任务、日期和子任务都成功导入了。\n\n在自建服务器上，Vikunja 的 Todoist 导入器默认处于关闭状态。服务器管理员需要向 Todoist 注册并将其启用。我们的 CSV 导入丢失了六个截止日期中的四个。"
     },
     "cmp:todoist:qa[2][2]": {
       "h": "f34268e42a88",

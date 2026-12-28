@@ -89,8 +89,8 @@
       "t": "Super Productivity「今日」畫面中的三項虛構任務。開啟「Draft field report」的詳細資料面板後，將優先順序設為 High，再改回 None，然後關閉面板。"
     },
     "rev:super-productivity:method[0][0]": {
-      "h": "cc08fee1bdc2",
-      "t": "我們對 Super Productivity 的說明來自其使用指南、Agent-Native 本機建置說明，以及 Linux 應用程式商店、Bluesky、Lemmy 和 Mac App Store 上的使用者回饋。我們沒有遷移任何真實的 Todoist 帳戶。"
+      "h": "47d5b1b2f20c",
+      "t": "我們在 Mac 上將 Todoist 的測試專案匯入 Super Productivity 20.3.2。我們也參考了該應用程式的指南、Agent-Native 本機建置說明，以及 Linux 應用程式商店、Bluesky、Lemmy 和 Mac App Store 上的使用者回饋。"
     },
     "rev:super-productivity:compat.heading": {
       "h": "c679699442dc",
@@ -133,16 +133,16 @@
       "t": "大多數會繼續重複"
     },
     "rev:super-productivity:compat.table.row[1].c[1]": {
-      "h": "577bca90454b",
-      "t": "這涵蓋英文重複待辦事項。我們尚未使用 Todoist 帳戶驗證。"
+      "h": "786089421145",
+      "t": "我們的重複任務保留了其排程。匯入器的指南涵蓋以英文撰寫的重複設定。"
     },
     "rev:super-productivity:compat.table.row[2].c[0]": {
-      "h": "80259beac1fb",
-      "t": "匯入指南中已列出"
+      "h": "2a160b345270",
+      "t": "已匯入任務"
     },
     "rev:super-productivity:compat.table.row[2].c[1]": {
-      "h": "866dda2052a8",
-      "t": "我們沒有實際移轉帳戶。可匯入項目的清單來自 Super Productivity 的指南。"
+      "h": "8f4cd5173743",
+      "t": "Super Productivity 匯入了我們的六個任務和一個子任務，包括到期日、重複排程和備註。"
     },
     "rev:super-productivity:story:plan-a-day.heading": {
       "h": "400d67bba585",

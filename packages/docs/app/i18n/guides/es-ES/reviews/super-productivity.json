@@ -89,8 +89,8 @@
       "t": "Tres tareas ficticias en la vista Hoy de Super Productivity. Al abrir el panel de detalles de Draft field report, se cambia su prioridad a High, luego se vuelve a None y se cierra el panel."
     },
     "rev:super-productivity:method[0][0]": {
-      "h": "cc08fee1bdc2",
-      "t": "Nuestra descripción de Super Productivity se basa en sus guías, las notas de la compilación local de Agent-Native y las opiniones de los usuarios en la tienda de aplicaciones de Linux, Bluesky, Lemmy y la Mac App Store. No hemos trasladado una cuenta real de Todoist."
+      "h": "47d5b1b2f20c",
+      "t": "Importamos un proyecto de prueba desde Todoist a Super Productivity 20.3.2 en un Mac. También usamos las guías de la aplicación, las notas de la compilación local de Agent-Native y las opiniones de los usuarios en la tienda de aplicaciones de Linux, Bluesky, Lemmy y la Mac App Store."
     },
     "rev:super-productivity:compat.heading": {
       "h": "c679699442dc",
@@ -133,16 +133,16 @@
       "t": "La mayoría sigue repitiéndose"
     },
     "rev:super-productivity:compat.table.row[1].c[1]": {
-      "h": "577bca90454b",
-      "t": "Esto cubre las repeticiones en inglés. No lo hemos verificado con una cuenta de Todoist."
+      "h": "786089421145",
+      "t": "Nuestra tarea recurrente mantuvo su programación. La guía del importador cubre las repeticiones escritas en inglés."
     },
     "rev:super-productivity:compat.table.row[2].c[0]": {
-      "h": "80259beac1fb",
-      "t": "Figura en su guía de importación"
+      "h": "2a160b345270",
+      "t": "Tareas importadas"
     },
     "rev:super-productivity:compat.table.row[2].c[1]": {
-      "h": "866dda2052a8",
-      "t": "No hemos migrado una cuenta real. La lista de elementos que se transfieren procede de la guía de Super Productivity."
+      "h": "8f4cd5173743",
+      "t": "Super Productivity transfirió nuestras seis tareas y una subtarea, incluyendo las fechas de vencimiento, una programación recurrente y una nota."
     },
     "rev:super-productivity:story:plan-a-day.heading": {
       "h": "400d67bba585",

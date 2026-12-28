@@ -89,8 +89,8 @@
       "t": "Três tarefas fictícias na visualização Today do Super Productivity. Abrir o painel de detalhes de Draft field report define a prioridade como High; depois, a prioridade volta para None e o painel é fechado."
     },
     "rev:super-productivity:method[0][0]": {
-      "h": "cc08fee1bdc2",
-      "t": "Nossa descrição do Super Productivity se baseia nos guias, nas notas da versão local do Agent-Native e em relatos de usuários na loja de apps do Linux, no Bluesky, no Lemmy e na Mac App Store. Não usamos uma conta real do Todoist."
+      "h": "47d5b1b2f20c",
+      "t": "Importamos um projeto de teste do Todoist para o Super Productivity 20.3.2 em um Mac. Também usamos os guias do app, as notas da versão local do Agent-Native e relatos de usuários na loja de apps do Linux, no Bluesky, no Lemmy e na Mac App Store."
     },
     "rev:super-productivity:compat.heading": {
       "h": "c679699442dc",
@@ -133,16 +133,16 @@
       "t": "A maioria continua se repetindo"
     },
     "rev:super-productivity:compat.table.row[1].c[1]": {
-      "h": "577bca90454b",
-      "t": "Isso se aplica às recorrências em inglês. Não verificamos isso com uma conta do Todoist."
+      "h": "786089421145",
+      "t": "Nossa tarefa recorrente manteve seu agendamento. O guia do importador aborda repetições escritas em inglês."
     },
     "rev:super-productivity:compat.table.row[2].c[0]": {
-      "h": "80259beac1fb",
-      "t": "Consta no guia de importação"
+      "h": "2a160b345270",
+      "t": "Tarefas importadas"
     },
     "rev:super-productivity:compat.table.row[2].c[1]": {
-      "h": "866dda2052a8",
-      "t": "Não importamos uma conta real. A lista do que é transferido vem do guia do Super Productivity."
+      "h": "8f4cd5173743",
+      "t": "O Super Productivity transferiu nossas seis tarefas e uma subtarefa, incluindo datas de vencimento, um agendamento recorrente e uma nota."
     },
     "rev:super-productivity:story:plan-a-day.heading": {
       "h": "400d67bba585",

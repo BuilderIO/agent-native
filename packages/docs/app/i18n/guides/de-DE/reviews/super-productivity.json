@@ -89,8 +89,8 @@
       "t": "Drei beispielhafte Aufgaben in der Heute-Ansicht von Super Productivity. Das Detailfenster für Draft field report wird geöffnet, die Priorität auf High gesetzt, dann wieder auf None gesetzt und das Fenster geschlossen."
     },
     "rev:super-productivity:method[0][0]": {
-      "h": "cc08fee1bdc2",
-      "t": "Unsere Beschreibung von Super Productivity basiert auf den Anleitungen, den lokalen Build-Notizen von Agent-Native und Nutzerberichten im Linux-App-Store, auf Bluesky, Lemmy und im Mac App Store. Wir haben kein echtes Todoist-Konto übertragen."
+      "h": "47d5b1b2f20c",
+      "t": "Wir haben ein Testprojekt von Todoist in Super Productivity 20.3.2 auf einem Mac importiert. Wir haben auch die Anleitungen der App, die lokalen Build-Notizen von Agent-Native und Nutzerberichte im Linux-App-Store, auf Bluesky, Lemmy und im Mac App Store verwendet."
     },
     "rev:super-productivity:compat.heading": {
       "h": "c679699442dc",
@@ -133,16 +133,16 @@
       "t": "Die meisten werden weiterhin wiederholt"
     },
     "rev:super-productivity:compat.table.row[1].c[1]": {
-      "h": "577bca90454b",
-      "t": "Dies gilt für englische Wiederholungen. Wir haben es nicht mit einem Todoist-Konto überprüft."
+      "h": "786089421145",
+      "t": "Unsere wiederkehrende Aufgabe behielt ihren Zeitplan bei. Der Leitfaden des Importers deckt auf Englisch verfasste Wiederholungen ab."
     },
     "rev:super-productivity:compat.table.row[2].c[0]": {
-      "h": "80259beac1fb",
-      "t": "Im Importleitfaden aufgeführt"
+      "h": "2a160b345270",
+      "t": "Aufgaben importiert"
     },
     "rev:super-productivity:compat.table.row[2].c[1]": {
-      "h": "866dda2052a8",
-      "t": "Wir haben kein echtes Konto übertragen. Die Angaben zur Übernahme stammen aus der Anleitung von Super Productivity."
+      "h": "8f4cd5173743",
+      "t": "Super Productivity übernahm unsere sechs Aufgaben und eine Teilaufgabe, einschließlich Fälligkeitsterminen, eines Wiederholungszeitplans und einer Notiz."
     },
     "rev:super-productivity:story:plan-a-day.heading": {
       "h": "400d67bba585",

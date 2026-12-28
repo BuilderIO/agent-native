@@ -89,8 +89,8 @@
       "t": "Super Productivity के Today व्यू में तीन काल्पनिक टास्क। Draft field report का डिटेल पैनल खोलने पर प्राथमिकता High पर सेट होती है, फिर None पर वापस आ जाती है और पैनल बंद हो जाता है।"
     },
     "rev:super-productivity:method[0][0]": {
-      "h": "cc08fee1bdc2",
-      "t": "Super Productivity के बारे में हमारी जानकारी इसके गाइड, Agent-Native के लोकल बिल्ड नोट्स और Linux ऐप स्टोर, Bluesky, Lemmy और Mac App Store पर उपयोगकर्ताओं की रिपोर्ट से ली गई है। हमने किसी असली Todoist खाते को माइग्रेट नहीं किया है।"
+      "h": "47d5b1b2f20c",
+      "t": "हमने Mac पर Todoist से Super Productivity 20.3.2 में एक परीक्षण प्रोजेक्ट आयात किया। हमने ऐप के गाइड, Agent-Native के लोकल बिल्ड नोट्स और Linux ऐप स्टोर, Bluesky, Lemmy और Mac App Store पर उपयोगकर्ता रिपोर्टों का भी उपयोग किया।"
     },
     "rev:super-productivity:compat.heading": {
       "h": "c679699442dc",
@@ -133,16 +133,16 @@
       "t": "ज़्यादातर टास्क दोहराते रहते हैं"
     },
     "rev:super-productivity:compat.table.row[1].c[1]": {
-      "h": "577bca90454b",
-      "t": "यह अंग्रेज़ी में दोहराए जाने वाले कामों के बारे में है। हमने इसे Todoist खाते के साथ जाँचकर नहीं देखा है।"
+      "h": "786089421145",
+      "t": "हमारे दोहराए जाने वाले कार्य ने अपना शेड्यूल बनाए रखा। आयातक की गाइड अंग्रेज़ी में लिखे गए दोहरावों को कवर करती है।"
     },
     "rev:super-productivity:compat.table.row[2].c[0]": {
-      "h": "80259beac1fb",
-      "t": "इसकी इम्पोर्ट गाइड में सूचीबद्ध"
+      "h": "2a160b345270",
+      "t": "कार्य आयात किए गए"
     },
     "rev:super-productivity:compat.table.row[2].c[1]": {
-      "h": "866dda2052a8",
-      "t": "हमने असली अकाउंट से टास्क ट्रांसफ़र नहीं किए हैं। क्या ट्रांसफ़र होता है, इसकी सूची Super Productivity की गाइड से ली गई है।"
+      "h": "8f4cd5173743",
+      "t": "Super Productivity हमारे छह कार्यों और एक सबटास्क को ले आया, जिसमें नियत तारीखें, दोहराव शेड्यूल और एक नोट शामिल थे।"
     },
     "rev:super-productivity:story:plan-a-day.heading": {
       "h": "400d67bba585",

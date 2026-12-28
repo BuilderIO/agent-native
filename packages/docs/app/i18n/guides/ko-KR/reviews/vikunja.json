@@ -49,8 +49,8 @@
       "t": "**프로젝트를 공유하고 누군가 서버를 운영할 수 있거나, 가구 구성원과 공유하기 위해 호스팅 비용 월 €10을 낼 생각이라면 Vikunja를 선택하세요.** 휴대폰으로 주로 사용하거나 “every third Friday” 같은 날짜 설정이 필요하거나, 별도 설정 없이 무료로 시작하고 싶다면 Todoist를 계속 사용하세요."
     },
     "rev:vikunja:feedback": {
-      "h": "ede6e5946d1c",
-      "t": "Mac의 브라우저에서 Vikunja 2.9.1을 저희 자체 로컬 복사본에서 일회용 계정과 만들어 낸 작업으로 사용했으며, 두 번째 로컬 계정과 프로젝트를 공유하고 공유 링크를 만드는 것도 포함했습니다. 팀 공유, 유료 호스팅, 실제 Todoist 계정, 이메일 알림, 폰 앱은 시도하지 않았습니다. 이에 대해 저희가 말하는 내용은 Vikunja 자체 페이지에서 나왔습니다. CSV 파일은 Todoist가 저장한 파일이 아니라 Todoist 레이아웃으로 저희가 만든 행 두 개였습니다."
+      "h": "53ebf21e99e1",
+      "t": "Mac의 브라우저에서 Vikunja 2.9.1을 저희 자체 로컬 복사본에서 일회용 계정과 만들어 낸 작업으로 사용했으며, 두 번째 로컬 계정과 프로젝트를 공유하고 공유 링크를 만드는 것도 포함했습니다. 저희는 2행 샘플과 Todoist에서 내보낸 CSV를 시도했습니다. 직접 가져오기, 유료 호스팅, 이메일 알림 및 모바일 앱에 대해서는 제작사의 문서를 활용했습니다."
     },
     "rev:vikunja:desc": {
       "h": "81dd4456504f",
@@ -97,8 +97,8 @@
       "t": "Todoist 작업을 Vikunja로 옮길 수 있나요?"
     },
     "rev:vikunja:compat.body": {
-      "h": "f5d3e4cabe7d",
-      "t": "**Todoist 스타일 CSV를 가져올 때는 열을 직접 설정하세요.** Vikunja의 기본 매핑은 행을 날짜 없는 제목 없는 긴급 작업으로 바꿀 수 있으며, Todoist에서 직접 내보낸 파일은 테스트하지 않았습니다."
+      "h": "1e76f036aa09",
+      "t": "Todoist CSV를 가져왔을 때 **7개 작업이 11개 행이 되었습니다.** 열을 맞춘 후에도 하위 작업은 상위 작업과의 연결을 잃었습니다."
     },
     "rev:vikunja:compat.evidence": {
       "h": "0f008dec05a6",
@@ -109,8 +109,8 @@
       "t": "가져올 항목"
     },
     "rev:vikunja:compat.table.takeaway": {
-      "h": "9743c8963593",
-      "t": "두 행짜리 샘플에서 반복 마감 기한이 예고 없이 사라졌습니다. 직접 전송이나 Todoist 자체가 내보낸 CSV는 아직 시도하지 않았습니다."
+      "h": "9bbd4aa84447",
+      "t": "**CSV 가져오기에 의존하기 전에 날짜와 우선순위를 확인하세요.** 6개 마감일 중 2개만 유지되었고, 우선순위는 반대로 바뀌었습니다."
     },
     "rev:vikunja:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -121,20 +121,20 @@
       "t": "예상 결과"
     },
     "rev:vikunja:compat.table.row[0].c[0]": {
-      "h": "80259beac1fb",
-      "t": "가져오기 안내서에 있음"
+      "h": "1a367c79441e",
+      "t": "설정 필요"
     },
     "rev:vikunja:compat.table.row[0].c[1]": {
-      "h": "53ba0515e2c3",
-      "t": "Vikunja 가이드에는 가져오기 옵션으로 Todoist가 표시되어 있습니다. 여기서는 Todoist 계정을 연결하지 않았습니다."
+      "h": "d9ce86f081e8",
+      "t": "자체 호스팅 서버에서는 Vikunja의 Todoist 가져오기 도구가 기본적으로 꺼져 있습니다. 서버 관리자가 Todoist에 등록하고 활성화해야 합니다. 저희는 이 경로를 시도하지 않았습니다."
     },
     "rev:vikunja:compat.table.row[1].c[0]": {
       "h": "d41c37d34175",
       "t": "열을 지정한 뒤 사용 가능"
     },
     "rev:vikunja:compat.table.row[1].c[1]": {
-      "h": "e93008ad28cf",
-      "t": "제목과 마감일 열을 선택하고 우선순위를 비워 두면 작업 이름과 일반 날짜가 모두 유지됐습니다. @Rooms는 제목에 남았고, **“every Friday”에서는 날짜와 반복이 모두 사라졌습니다.**"
+      "h": "53f679f840d9",
+      "t": "별도의 2행 샘플에서 제목과 마감일 열을 선택하고 우선순위를 비워 두면 작업 이름과 일반 날짜가 모두 유지됐습니다. @Rooms는 제목에 남았고, **“every Friday”에서는 날짜와 반복이 모두 사라졌습니다.**"
     },
     "rev:vikunja:story:sharing-in-vikunja.heading": {
       "h": "8ca830222fe8",
@@ -361,8 +361,8 @@
       "t": "Todoist 무료 플랜에서는 3개까지 저장할 수 있습니다."
     },
     "rev:vikunja:note:import": {
-      "h": "9abf8fdccf6e",
-      "t": "Todoist는 CSV 파일과 Microsoft To Do 목록을 엽니다. Vikunja는 Todoist, Trello, TickTick 등에서 가져오기를 제공합니다. Todoist 레이아웃으로 만든 두 행짜리 CSV에서는 Vikunja 자체 열 선택으로는 날짜 없는 제목 없는 작업 두 개가 생겼을 것입니다. 앱에서 제목과 마감일 열을 설정하고 우선순위를 제외한 뒤에는 이름과 일반 날짜가 모두 도착했고, @Rooms라고 쓴 레이블은 제목에 남았으며, “every Friday”에서는 날짜도 반복도 없이 경고도 없이 도착했습니다."
+      "h": "84d0b92365c9",
+      "t": "Todoist는 CSV 파일과 Microsoft To Do 목록을 허용합니다. 자체 호스팅 서버에서는 Vikunja의 Todoist 가져오기 도구가 기본적으로 꺼져 있습니다. 서버 관리자가 Todoist에 등록하고 활성화해야 합니다. Vikunja는 저희 Todoist CSV를 가져왔지만 마감일 4개를 잃고 우선순위를 반대로 바꿨습니다."
     },
     "orig:todoist:plans": {
       "h": "a02571f881b4",

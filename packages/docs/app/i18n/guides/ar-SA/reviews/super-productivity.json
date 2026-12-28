@@ -89,8 +89,8 @@
       "t": "ثلاث مهام افتراضية في عرض اليوم ضمن Super Productivity. يؤدي فتح لوحة التفاصيل لمهمة Draft field report إلى ضبط أولويتها على High، ثم إعادتها إلى None وإغلاق اللوحة."
     },
     "rev:super-productivity:method[0][0]": {
-      "h": "cc08fee1bdc2",
-      "t": "يستند وصفنا لـ Super Productivity إلى أدلته، وملاحظات البناء المحلي لـ Agent-Native، وآراء المستخدمين في متجر تطبيقات Linux وBluesky وLemmy وMac App Store. لم ننقل حساب Todoist حقيقيًا."
+      "h": "47d5b1b2f20c",
+      "t": "استوردنا مشروعًا تجريبيًا من Todoist إلى Super Productivity 20.3.2 على جهاز Mac. كما استخدمنا أدلة التطبيق، وملاحظات البناء المحلي لـ Agent-Native، وآراء المستخدمين في متجر تطبيقات Linux وBluesky وLemmy وMac App Store."
     },
     "rev:super-productivity:compat.heading": {
       "h": "c679699442dc",
@@ -133,16 +133,16 @@
       "t": "يظل معظمها متكررًا"
     },
     "rev:super-productivity:compat.table.row[1].c[1]": {
-      "h": "577bca90454b",
-      "t": "يشمل هذا التكرار باللغة الإنجليزية. لم نتحقق منه باستخدام حساب Todoist."
+      "h": "786089421145",
+      "t": "احتفظت مهمتنا المتكررة بجدولها. يغطي دليل المستورد التكرارات المكتوبة باللغة الإنجليزية."
     },
     "rev:super-productivity:compat.table.row[2].c[0]": {
-      "h": "80259beac1fb",
-      "t": "مذكور في دليل الاستيراد"
+      "h": "2a160b345270",
+      "t": "المهام المستوردة"
     },
     "rev:super-productivity:compat.table.row[2].c[1]": {
-      "h": "866dda2052a8",
-      "t": "لم ننقل حسابًا حقيقيًا. تستند قائمة العناصر التي تنتقل إلى دليل Super Productivity."
+      "h": "8f4cd5173743",
+      "t": "نقل Super Productivity مهامنا الست ومهمة فرعية واحدة، بما في ذلك تواريخ الاستحقاق والجدول المتكرر وملاحظة."
     },
     "rev:super-productivity:story:plan-a-day.heading": {
       "h": "400d67bba585",
