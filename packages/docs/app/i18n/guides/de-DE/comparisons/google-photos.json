@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:google-photos:lead": {
-      "h": "cc8c3d87aee8",
-      "t": "Jahrelange Familienfotos aus Google Photos herauszuholen, ist nur der erste Schritt. **Wer sorgt dafür, dass die Backups weiterlaufen**, und findet jeder weiterhin sein Lieblingsfoto?"
+      "h": "3ba78ac8e34d",
+      "t": "**Die installierte Immich-Edition deaktiviert Gesichts- und Motivsuche.** Ente bietet beides nach aktivierter Erkennung."
+    },
+    "alt:google-photos:quickTake": {
+      "h": "210dcbe642f4",
+      "t": "**Google Photos** für automatische Familienbackups ohne eigenen Server. **Ente Photos** für verschlüsselte gehostete Backups. **Immich** für eine große Bibliothek auf eigenen Laufwerken."
     },
     "alt:google-photos:overview": {
       "h": "ea445216d57e",

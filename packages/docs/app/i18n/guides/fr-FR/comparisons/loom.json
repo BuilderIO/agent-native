@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:loom:lead": {
-      "h": "8b897ec094b7",
-      "t": "Loom vous fait payer pour couper une vidéo. **Pouvez-vous passer à un enregistreur gratuit, l’utiliser au travail et retrouver tous vos anciens enregistrements au même endroit ?**"
+      "h": "c2820b1433d8",
+      "t": "**Clips fabrique le MP4 dans le navigateur, donc les longs montages peuvent manquer de mémoire.** Cap exporte jusqu’à 4K dans son plan gratuit."
+    },
+    "alt:loom:quickTake": {
+      "h": "e9beeaeab918",
+      "t": "Choisis **Loom** pour enregistrer au téléphone avec des vidéos hébergées. Enregistre et peaufine en local avec **Cap**. Passe à **Agent-Native Clips** pour éviter la limite gratuite de 25 vidéos de Loom et le découpage payant."
     },
     "alt:loom:overview": {
       "h": "e20ccfd55e33",

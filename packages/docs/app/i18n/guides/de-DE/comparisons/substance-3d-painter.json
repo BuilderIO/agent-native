@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:substance-3d-painter:lead": {
-      "h": "38c1a784c02d",
-      "t": "Ein neues Objekt zu bemalen, ist eine Möglichkeit, eine Alternative zu Painter auszuprobieren. **Können Sie auch ein altes Projekt mit allen Ebenen und Masken weiterbearbeiten**?"
+      "h": "038db9630c6f",
+      "t": "**Du kannst in Material Maker auf einer leeren Map ohne Warnung malen.** Prüfe zuerst das Bake."
+    },
+    "alt:substance-3d-painter:quickTake": {
+      "h": "8965dcce6631",
+      "t": "**Substance 3D Painter** für SPP Projekte und Teamarbeit. **TextureCraft** wirkt vertraut auf neuen Props. **ArmorPaint** zum direkten Malen ohne Abo."
     },
     "alt:substance-3d-painter:overview": {
       "h": "c40d2ce5a2cf",

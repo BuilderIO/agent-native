@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:apple-notes:lead": {
-      "h": "72923c56e3b6",
-      "t": "Apple Notes には、何年分ものスキャン画像やスケッチ、共有リストが保存されているかもしれません。自分で管理できる無料のノートアプリに移行するとしたら、**何を引き継げるでしょうか**？"
+      "h": "c97fc4b5459c",
+      "t": "**Apple Notes ではスキャンした領収書の中の店名を検索できます。** Markdown のエクスポートは今も1ノートずつです。"
+    },
+    "alt:apple-notes:quickTake": {
+      "h": "75b2d02d8ea2",
+      "t": "**Apple Notes** は家族リスト、スキャン、録音、手書きに。**Memos** は自分のサーバーでタグ付けした短いノートに。**AFFiNE** はホワイトボード横のノートに。"
     },
     "alt:apple-notes:overview": {
       "h": "c8baa866ae29",

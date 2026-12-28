@@ -4,7 +4,9 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const notionAlternatives: AlternativesGuide = {
   slug: "notion",
-  lead: "A Notion workspace can hold years of project notes alongside tomorrow’s deadlines. **How much of it can you bring with you** if you move to an app on your own computer?",
+  lead: "**Renaming a product in AppFlowy updated its linked order immediately.** Both links survived a restart.",
+  quickTake:
+    "Choose **AppFlowy** for a personal workspace on your own computer. Use **AFFiNE** when boards belong beside notes. Keep **Notion** for shared permissions and comments.",
   overview:
     "AppFlowy keeps tables, boards and calendars on your own computer, while AFFiNE pairs every page with a whiteboard. Moving an existing Notion workspace takes care, because **neither app brought pages over and back intact**.",
   original: {

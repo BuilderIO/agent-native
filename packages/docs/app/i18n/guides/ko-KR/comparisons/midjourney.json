@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:midjourney:lead": {
-      "h": "85cbabe54dd0",
-      "t": "Midjourney를 그만두고 내 컴퓨터에서 직접 그림을 만들 때 **일련의 일러스트가 일관된 느낌을 유지하게 하려면 어떻게 해야 하나요**?"
+      "h": "86482d1e55d2",
+      "t": "**ComfyUI PNG는 모델 없이 그래프를 복원할 수 있지만, 실행하려면 그 모델이 여전히 필요합니다.** 임베드 텍스트가 없으면 같은 픽셀이 그림으로만 불러와집니다."
+    },
+    "alt:midjourney:quickTake": {
+      "h": "4c49e0d0fdeb",
+      "t": "**Midjourney**는 한 문장의 빠른 표지 아이디어용. **InvokeAI**는 한 영역씩 리터치할 때. **ComfyUI**는 카탈로그 전체에 저장 단계를 다시 실행할 때."
     },
     "alt:midjourney:overview": {
       "h": "477e8489253a",

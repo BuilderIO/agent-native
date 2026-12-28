@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:google-calendar:lead": {
-      "h": "a80a46659d0d",
-      "t": "**2つ目のカレンダーアプリを使うと、Google カレンダーにはないどんなメリットがありますか？** Google カレンダーでは、他の人があなたとの予定を入れられます。Thunderbird は、Google の予定をパソコンで表示できる無料のカレンダーアプリです。私たちが開発する Agent-Native Calendar も、同じカレンダーに対応しています。"
+      "h": "2dfd70d823fc",
+      "t": "**Thunderbird が編集している間も、Google イベントは Google Calendar に残ります。** 予約と支払いはデスクトップアプリの外にあり、公開ページは移りません。"
+    },
+    "alt:google-calendar:quickTake": {
+      "h": "9667196964ab",
+      "t": "**Google Calendar** はクライアント予約や時間課金がある場合に合います。**Thunderbird** は同じイベントをデスクトップで無料表示します。**Agent-Native Calendar** はゲストの時間選択を扱い、支払い回収は未確認です。"
     },
     "alt:google-calendar:overview": {
       "h": "c0503cb92edf",

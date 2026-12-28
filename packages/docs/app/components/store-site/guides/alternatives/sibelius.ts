@@ -10,7 +10,9 @@ export const sibeliusAlternatives: AlternativesGuide = {
       text: "Sibelius is a trademark of Avid, which has no connection to this guide.",
     },
   ],
-  lead: "Sibelius is free until your score needs more than eight staves. If you move to MuseScore Studio or LilyPond, **will your old scores open, and will your players still get page turns they can manage?**",
+  lead: "**LilyPond lets you edit a score as plain text.** The tradeoff comes when you want to hear it. You’ll need to convert the score and open it in a separate player.",
+  quickTake:
+    "**MuseScore Studio** handles teaching and scores over eight staves free. **LilyPond with Frescobaldi** favors printed page over easy playback. **Sibelius** is needed when partners expect its files.",
   overview:
     "MuseScore Studio is free for a group of any size. LilyPond is free too, but it’s a much bigger change, and scores you move into it often need repair. **Stay with Sibelius if a publisher or copyist expects its files.** Neither free app opens them, and only a paid Sibelius edition can export the MusicXML you’d need to switch.",
   original: {

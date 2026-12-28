@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:gmail:lead": {
-      "h": "1df9b26adf12",
-      "t": "Gmail은 프로모션과 소셜 업데이트를 탭으로 분류합니다. **컴퓨터에 설치하는 무료 앱이 더 나을까요, 아니면 브라우저에서 더 조용한 받은편지함이 더 나을까요?**"
+      "h": "84fd7153402e",
+      "t": "**Thunderbird에서 Gmail을 오프라인으로 읽고 여러 받은편지함을 한눈에 볼 수 있습니다.** Android에서는 쓸 수 있지만 iPhone에서는 다른 메일 앱이 필요합니다."
+    },
+    "alt:gmail:quickTake": {
+      "h": "70d2516e3116",
+      "t": "**Thunderbird**는 여러 계정의 Gmail을 데스크톱에서 무료로 오프라인 유지합니다. **Agent-Native Mail**은 같은 Gmail 위에 가벼운 웹 받은편지함을 제공합니다. **Gmail**은 탭과 휴대폰 앱으로 충분할 때 맞습니다."
     },
     "alt:gmail:overview": {
       "h": "ae0f644a424d",

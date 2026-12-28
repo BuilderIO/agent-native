@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:claude-code:lead": {
-      "h": "aa2d8d427eca",
-      "t": "Claude CodeはAnthropicのモデルとサブスクリプションに縛られます。**好きなモデルを選べる無料の代替アプリでも、同じコーディング作業ができるでしょうか？**"
+      "h": "d0794242712d",
+      "t": "**シェル経由の変更は Claude Code の取り消し後も残ることがあります。** チェックポイントはシェル経由のみとヘルパー編集の多くを見逃します。OpenCode には Git が必要です。Codex CLI はファイルを取り消しません。"
+    },
+    "alt:claude-code:quickTake": {
+      "h": "3397b98e7884",
+      "t": "**Claude Code** は CLAUDE.md、hooks、Anthropic のクラウドスケジュール向け。**OpenCode** はプロバイダー選択、ローカルモデル、無料の公開モデル向け。**Codex CLI** は OpenAI、Ollama/LM Studio、Codex Cloud 向け。"
     },
     "alt:claude-code:overview": {
       "h": "ab5eac512747",

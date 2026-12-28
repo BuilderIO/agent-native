@@ -4,7 +4,9 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const illustratorAlternatives: AlternativesGuide = {
   slug: "illustrator",
-  lead: "If you switch to a free drawing app, **can a client still edit the lettering** when they open your logo in Illustrator?",
+  lead: "**VectorCraft let us move a hut in an Illustrator drawing, but left out a brush.** Is your next delivery a finished graphic or a file someone else has to edit?",
+  quickTake:
+    "Choose **VectorCraft** for a logo you’ll deliver as PDF, **Inkscape** for a multipage SVG project and **SVG-Edit** for a quick icon repair. Keep **Illustrator** for editable .ai handoffs.",
   overview:
     "Ask what the recipient needs before switching. A developer can use SVG code, while a printer may want a PDF with the original fonts and colors.",
   original: {

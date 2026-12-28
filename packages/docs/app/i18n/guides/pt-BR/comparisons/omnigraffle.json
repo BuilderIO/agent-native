@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:omnigraffle:lead": {
-      "h": "daa525b6adaa",
-      "t": "Quais alternativas gratuitas ao OmniGraffle permitem **posicionar cada linha manualmente**, e quais podem montar uma rede para você?"
+      "h": "c43e564faf39",
+      "t": "**Você pode redesenhar toda uma rede como um círculo ou um grafo espalhado no Graphviz Online.** Ainda não consegue empurrar uma única caixa à mão."
+    },
+    "alt:omnigraffle:quickTake": {
+      "h": "ef6d79cdb331",
+      "t": "**OmniGraffle** para trabalho preciso em escala em dispositivos Apple. **Excalidraw** para esboçar juntos sem conta. **Graphviz Online** quando as conexões já vivem em texto."
     },
     "alt:omnigraffle:overview": {
       "h": "a7bff0543d2a",

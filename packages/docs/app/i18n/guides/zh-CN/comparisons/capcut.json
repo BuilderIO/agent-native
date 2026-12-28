@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:capcut:lead": {
-      "h": "93bb4690f7b8",
-      "t": "CapCut 用起来很快，直到某个 Pro 效果卡住了导出。电脑上有四款免费剪辑器可以替代它，但**你的字幕、模板和未完成的剪辑有多少需要重新制作？**"
+      "h": "2efd1b6905eb",
+      "t": "**渐进减速可能在 FilmCraft 预览和导出中消失。** 在短片中承诺前先测试速度变化。"
+    },
+    "alt:capcut:quickTake": {
+      "h": "d70daabeca0b",
+      "t": "**Concat** 在你的设备上制作带字幕短片。**Kdenlive** 适合需要镜头间色彩一致的访谈。**CapCut** 留给 iPhone 剪辑和手机模板。"
     },
     "alt:capcut:overview": {
       "h": "ea05809a63bd",

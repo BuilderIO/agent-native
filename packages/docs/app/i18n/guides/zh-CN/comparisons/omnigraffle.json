@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:omnigraffle:lead": {
-      "h": "daa525b6adaa",
-      "t": "哪些免费的 OmniGraffle 替代应用支持您**手动放置每一条线**？哪些可以帮您自动布局网络？"
+      "h": "c43e564faf39",
+      "t": "**在 Graphviz Online 中，您可以把整个网络重绘为圆圈或展开的图。** 但您仍无法用手推动单个框。"
+    },
+    "alt:omnigraffle:quickTake": {
+      "h": "ef6d79cdb331",
+      "t": "在 Apple 设备上做精确比例工作用 **OmniGraffle**。无账号一起草绘用 **Excalidraw**。连接已存在于文本中时用 **Graphviz Online**。"
     },
     "alt:omnigraffle:overview": {
       "h": "a7bff0543d2a",

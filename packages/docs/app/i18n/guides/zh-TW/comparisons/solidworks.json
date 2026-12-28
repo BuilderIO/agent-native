@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:solidworks:lead": {
-      "h": "a467593a1dcc",
-      "t": "SolidCraft 和 FreeCAD 都能免費用來設計零件。當您需要修改 SOLIDWORKS 組合件、列印原型，或加工出最終零件時，**哪一款更適合您的工作室**？"
+      "h": "4706ffbb17be",
+      "t": "**一處電子表格改動就能調整 FreeCAD 零件尺寸並斷開一條圓邊。** 其他尺寸可能沒事，但那條邊可能失去參照。"
+    },
+    "alt:solidworks:quickTake": {
+      "h": "5d4014f856e7",
+      "t": "供應商需要編輯草圖與配合時用 **SOLIDWORKS**。在瀏覽器中設計並自行列印零件用 **SolidCraft**。需要圖紙與 CNC 規劃一起出現時用 **FreeCAD**。"
     },
     "alt:solidworks:overview": {
       "h": "05d770bbc905",

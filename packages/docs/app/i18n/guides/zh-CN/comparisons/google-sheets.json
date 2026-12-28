@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:google-sheets:lead": {
-      "h": "bf543fae3f5d",
-      "t": "团队共用一份预算表，价格数据来自另一份电子表格。如果把它从 Google Sheets 迁出，**所有人的数据还能继续更新吗**？"
+      "h": "df93cb9ec9a1",
+      "t": "**下载的 Sheets 副本让 GridCraft 里的 QUERY 停在旧结果，且没有警告。** SUM 在编辑后更新了。"
+    },
+    "alt:google-sheets:quickTake": {
+      "h": "d053e61a5320",
+      "t": "**Google Sheets**，用于共享链接、权限和 IMPORTRANGE 预算。**LibreOffice Calc**，用于你自己的私有 Excel 文件。**GridCraft**，用于熟悉的私有表格，合计要核查。"
     },
     "alt:google-sheets:overview": {
       "h": "a2ccc71a5d70",

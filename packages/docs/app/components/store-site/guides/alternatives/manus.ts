@@ -3,7 +3,9 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const manusAlternatives: AlternativesGuide = {
   slug: "manus",
-  lead: "Manus runs research jobs in the cloud while your laptop is closed. If you switch to an open-source assistant you run yourself, **can it keep working on a schedule without Manus’s credit bills?**",
+  lead: "**Manus can turn a brief into a finished slide deck.** With OpenClaw or Hermes Agent, expect to finish the layout yourself.",
+  quickTake:
+    "**Manus** for hosted, presentable slides with no setup. **Hermes Agent** if you will run schedules and chat apps yourself. **OpenClaw** for cheap recurring chores on your machine.",
   overview:
     "Manus is the hosted option: it works in a cloud browser, you can watch or take over, and you can edit its slides before you download them. Hermes Agent and OpenClaw run on a computer you choose, so anything they do on a schedule only happens while that machine is on.\n\nWhat differs day to day is who keeps the machine running, who pays for the model, and how much setup you take on yourself.",
   original: {

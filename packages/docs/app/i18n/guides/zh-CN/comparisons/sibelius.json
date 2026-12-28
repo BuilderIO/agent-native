@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:sibelius:lead": {
-      "h": "497d629c3612",
-      "t": "Sibelius 免费使用，直到乐谱需要超过八个五线谱。如果您改用 MuseScore Studio 或 LilyPond，**以前的乐谱还能打开吗，演奏者还能获得方便操作的翻页提示吗？**"
+      "h": "264d31ff0bd2",
+      "t": "**把乐谱保存为可编辑的 LilyPond 文本，会牺牲便捷播放。** 回听需要单独的播放器和转换。"
+    },
+    "alt:sibelius:quickTake": {
+      "h": "f4d316c8a95d",
+      "t": "**MuseScore Studio** 免费用于教学和超过八行谱表。**LilyPond with Frescobaldi** 比便捷播放更重视印刷页。**Sibelius** 留给期待其文件的合作方。"
     },
     "alt:sibelius:overview": {
       "h": "a9d667f9ec6d",

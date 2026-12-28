@@ -8,7 +8,9 @@ import { works } from "../works";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const premiereProAlternatives: AlternativesGuide = {
   slug: "premiere-pro",
-  lead: "**Can you leave Premiere Pro without rebuilding the edits you’ve already started?** Kdenlive, FilmCraft and Shotcut are free, but clients may still ask for a Premiere project or send you After Effects graphics.",
+  lead: "**Can you edit a lightweight copy and still deliver sharp 4K video?** In Kdenlive for Mac, we chose x264 for the proxy. Fine stripes vanished while editing and came back in the export.",
+  quickTake:
+    "**Premiere Pro** is needed when clients want an editable project back. **Kdenlive** grades new interviews you finish yourself. **Shotcut** delivers finished video, not a handoff.",
   overview:
     "**Kdenlive suits a new interview or documentary you’ll finish yourself**, FilmCraft feels most like Premiere if you make short videos, and Shotcut handles a straightforward cut from mixed footage.",
   original: {

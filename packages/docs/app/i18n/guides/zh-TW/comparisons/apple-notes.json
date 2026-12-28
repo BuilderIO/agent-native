@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:apple-notes:lead": {
-      "h": "72923c56e3b6",
-      "t": "您的 Apple Notes 可能存著多年的掃描文件、草圖和共享清單。**如果您改用自己掌控的免費筆記工具，可以帶走哪些內容？**"
+      "h": "c97fc4b5459c",
+      "t": "**你能在 Apple Notes 的掃描收據裡搜到店名。** Markdown 匯出還是一次一條。"
+    },
+    "alt:apple-notes:quickTake": {
+      "h": "75b2d02d8ea2",
+      "t": "**Apple Notes**，用於家庭清單、掃描、錄音和手寫。**Memos**，用於自己伺服器上帶標籤的短筆記。**AFFiNE**，用於白板旁的筆記。"
     },
     "alt:apple-notes:overview": {
       "h": "c8baa866ae29",

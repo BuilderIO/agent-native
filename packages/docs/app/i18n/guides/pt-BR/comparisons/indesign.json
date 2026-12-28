@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:indesign:lead": {
-      "h": "23e79fa14c12",
-      "t": "Uma revista pode ficar perfeita como PDF e ainda dar dor de cabeça para o próximo designer. **Um app de diagramação gratuito consegue devolver uma edição editável ao InDesign** sem deslocar o texto?"
+      "h": "00721d5db444",
+      "t": "**Você pode resgatar as palavras no DesignCraft e ainda ter que reconstruir o layout no InDesign.** Começar um folheto novo é bem mais fácil do que assumir a revista de um cliente."
+    },
+    "alt:indesign:quickTake": {
+      "h": "d3b286c985d0",
+      "t": "**Scribus** é a escolha para um trabalho de impressão novo. Experimente o **DesignCraft** para resgatar texto de um layout antigo. Fique com o **InDesign** quando o cliente espera um arquivo .indd editável."
     },
     "alt:indesign:overview": {
       "h": "e7bc34872d30",

@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:substance-3d-designer:lead": {
-      "h": "08de06e3a946",
-      "t": "Substance 3D Designer から乗り換えた場合、作成したスライダーを使って**チームメンバーは Painter でマテリアルを調整できますか**？"
+      "h": "c2225925ee64",
+      "t": "**MaterialCraft は Designer に戻ったコピーでエクスポートサイズを変更しました。** 誰もそれを求めていません。納品前にエクスポートを比較してください。"
+    },
+    "alt:substance-3d-designer:quickTake": {
+      "h": "c90ff0798bea",
+      "t": "Painter でも SBSAR スライダーが使えるのは **Substance 3D Designer**。使い慣れた感覚で完成画像を出すのは **MaterialCraft**。ゲーム用に独自マテリアルを作るのは **Material Maker**。"
     },
     "alt:substance-3d-designer:overview": {
       "h": "a5666d730b5e",

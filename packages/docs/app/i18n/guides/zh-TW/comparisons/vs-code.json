@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:vs-code:lead": {
-      "h": "edd26617af46",
-      "t": "**免費編輯器能取代 VS Code，讓你不必重新適應操作方式嗎？** 你的擴充功能、快捷鍵和設定都得一起帶過去。"
+      "h": "0c4235811c59",
+      "t": "**衝突時你要在兩個版本之間選擇。** VS Code 和 VS Code (OSS) 在結果上方顯示兩者。Zed 在檔案中標記。Cursor 可以使用代理。"
+    },
+    "alt:vs-code:quickTake": {
+      "h": "4580a0a2b877",
+      "t": "**VS Code** 適合目錄規模、Copilot、Live Share 和筆記本。**VS Code (OSS)** 適合沒有內建 Copilot 的 Open VSX 代理。**Zed** 適合速度、Vim 和即時協作。"
     },
     "alt:vs-code:overview": {
       "h": "27fa375708e3",

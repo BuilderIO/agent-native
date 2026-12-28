@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:tldraw:lead": {
-      "h": "025064249516",
-      "t": "一张简单的草图也能发展成包含多页绘图和笔记的项目。如果您从 tldraw 切换，**还能把图画放在一起并继续编辑吗？**"
+      "h": "a00b302ee560",
+      "t": "**Excalidraw 不能把标签里的单个词加粗，tldraw 和 AFFiNE 可以。** AFFiNE 也支持标签里的列表和链接。"
+    },
+    "alt:tldraw:quickTake": {
+      "h": "387f77d93782",
+      "t": "一块画板内分页和实时只读链接选 **tldraw**。立刻和访客涂画或嵌入产品用 **Excalidraw**。笔记旁的画板用 **AFFiNE**。"
     },
     "alt:tldraw:overview": {
       "h": "a6300ff9a55c",

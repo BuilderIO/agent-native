@@ -6,7 +6,9 @@ export const photoshopAlternatives: AlternativesGuide = {
   credits: [{ text: "PhotoCraft picture: the web edition." }],
   heroNote:
     "The poster, brush, cutout and mask examples use PhotoCraft for Mac. The version available here runs in a browser.",
-  lead: "Your client wants one word changed on a poster. **Will the type, effects and layers still be editable** when you send the PSD back to Photoshop?",
+  lead: "**The client wants one last wording change.** When we took a PSD through GIMP, the text turned into pixels. The mask survived, but we couldn’t just retype the headline.",
+  quickTake:
+    "Try **PhotoCraft** for a text change, **Compositor** for a quick Mac touch-up or **GIMP** for batch work. Keep **Photoshop** when the next editor needs live Smart Objects.",
   overview:
     "Photoshop still has an edge for plug-ins, actions and fine hair selections. Before switching, try replacing a logo or editing a headline in a PSD you’ve sent back.",
   original: {

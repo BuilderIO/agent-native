@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:word:lead": {
-      "h": "9cb228a06d17",
-      "t": "Un compañero le pide que revise una cláusula en la página 12 de un contrato. Si lo abre con una alternativa gratuita a Word, **¿la página 12 seguirá significando lo mismo para los dos**?"
+      "h": "7494ef3427ce",
+      "t": "**Edita en LibreOffice Writer y vuelve a abrir en Word: en un documento, las notas empezaron en 8, no en 1.**"
+    },
+    "alt:word:quickTake": {
+      "h": "541bd5aec840",
+      "t": "**Microsoft Word** cuando otros editan a diario, corren macros o importan los saltos exactos. **LibreOffice Writer** para trabajo largo en solitario. **ONLYOFFICE** para borradores compartidos vía un servicio conectado."
     },
     "alt:word:overview": {
       "h": "3c75a63f6897",

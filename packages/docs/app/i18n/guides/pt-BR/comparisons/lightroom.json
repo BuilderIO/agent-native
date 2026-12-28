@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:lightroom:lead": {
-      "h": "00aa2c6d1e5d",
-      "t": "O que acontece com **anos de avaliações e edições** quando você tira suas fotos do Lightroom?"
+      "h": "ead830526870",
+      "t": "**O Lightroom Classic exportou um lote de fotos RAW em cerca de metade do tempo que o darktable levou.** Mas o darktable clareou o lote todo mais rápido. Qual espera importa mais num ensaio?"
+    },
+    "alt:lightroom:quickTake": {
+      "h": "4ca152c7ee48",
+      "t": "Escolha o **darktable** para edições em lote sem assinatura. Mantenha o **Lightroom Classic** se clientes estão esperando JPEGs ou se você precisa do seu catálogo atual."
     },
     "alt:lightroom:overview": {
       "h": "95f5093eb22b",

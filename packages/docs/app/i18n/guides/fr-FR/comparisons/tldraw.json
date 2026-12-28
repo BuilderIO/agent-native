@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:tldraw:lead": {
-      "h": "025064249516",
-      "t": "Un simple croquis peut devenir un projet composé de plusieurs pages de dessins et de notes. Si vous quittez tldraw, **pouvez-vous garder les dessins ensemble tout en continuant à les modifier ?**"
+      "h": "a00b302ee560",
+      "t": "**Excalidraw ne peut pas mettre un seul mot en gras dans une étiquette, contrairement à tldraw et AFFiNE.** AFFiNE prend aussi en charge les listes et les liens dans les étiquettes."
+    },
+    "alt:tldraw:quickTake": {
+      "h": "387f77d93782",
+      "t": "Choisis **tldraw** pour les pages dans un tableau et les liens en lecture seule en direct. Croque aussitôt avec des invités ou intègre-le à un produit avec **Excalidraw**. Garde les tableaux près des notes avec **AFFiNE**."
     },
     "alt:tldraw:overview": {
       "h": "a6300ff9a55c",

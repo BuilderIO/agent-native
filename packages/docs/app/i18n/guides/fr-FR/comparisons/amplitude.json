@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:amplitude:lead": {
-      "h": "dce77cf374c8",
-      "t": "Quand les inscriptions diminuent dans Amplitude, vous pouvez voir à quel moment les utilisateurs sont partis, mais les graphiques enregistrés et les tarifs peuvent vite peser lourd. **PostHog ou Umami peuvent-ils vous aider à repérer la baisse et le bug qui l’explique, à moindre coût ?**"
+      "h": "a50c3d524569",
+      "t": "**Dans l'import enregistré, l'OS du visiteur est devenu la version système de PostHog.** Les événements importés portaient la version de l'importateur, donc les données OS après import sont fausses."
+    },
+    "alt:amplitude:quickTake": {
+      "h": "9c7fa5417b9e",
+      "t": "**Amplitude** si ses graphiques ou son offre gratuite conviennent déjà. **PostHog** si les ingénieurs veulent flags et suivi d'erreurs. **Umami** pour tunnels et relectures sur votre serveur, sans facture par événement."
     },
     "alt:amplitude:overview": {
       "h": "b9ef890b0e20",

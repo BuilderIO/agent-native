@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:audition:lead": {
-      "h": "000728fb6c0a",
-      "t": "**可以取消 Audition，但还能挽救有噪声的录音吗？** Audacity 和 SoundCraft 都免费，但你以前的项目、插件和批量处理任务都得迁到别处。"
+      "h": "4662e6f8286e",
+      "t": "**你的混音电平可能扛不住 SoundCraft 的导出。** 我们的单声道导出变成了更安静的立体声。"
+    },
+    "alt:audition:quickTake": {
+      "h": "f22cfaedca2b",
+      "t": "**Audacity** 用于播客和旁白的人声清理。**SoundCraft** 用于混制已干净的录音。**Adobe Audition** 用于困难修复和 OMF 交接。"
     },
     "alt:audition:overview": {
       "h": "d6bd6acf4af9",

@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:loom:lead": {
-      "h": "8b897ec094b7",
-      "t": "用 Loom 剪辑视频需要付费。**您能否改用免费的录制工具处理工作，并把旧录制内容集中保存？**"
+      "h": "c2820b1433d8",
+      "t": "**Clips 在浏览器里生成 MP4，长时间编辑可能会内存不足。** Cap 免费版可导出最高 4K。"
+    },
+    "alt:loom:quickTake": {
+      "h": "e9beeaeab918",
+      "t": "手机录制加托管视频选 **Loom**。本地录制和打磨用 **Cap**。想避开 Loom 免费的 25 个视频上限和付费裁剪，换用 **Agent-Native Clips**。"
     },
     "alt:loom:overview": {
       "h": "e20ccfd55e33",

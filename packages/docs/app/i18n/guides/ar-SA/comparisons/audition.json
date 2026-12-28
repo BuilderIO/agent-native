@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:audition:lead": {
-      "h": "000728fb6c0a",
-      "t": "**هل يمكنك إلغاء Audition وإنقاذ تسجيل مليء بالضوضاء مع ذلك؟** Audacity وSoundCraft مجانيان، لكنك ستحتاج إلى مكان جديد لجلساتك القديمة وإضافاتك ومهامك المجمّعة."
+      "h": "4662e6f8286e",
+      "t": "**قد لا تنجو مستويات المزيج من تصدير SoundCraft.** عاد تصديرنا الأحادي ستيريو أخفض."
+    },
+    "alt:audition:quickTake": {
+      "h": "f22cfaedca2b",
+      "t": "**Audacity** لتنظيف الأصوات في البودكاست والسرد. **SoundCraft** لمزج تسجيلات نظيفة أصلًا. **Adobe Audition** للإصلاحات الصعبة وتسليم OMF."
     },
     "alt:audition:overview": {
       "h": "d6bd6acf4af9",

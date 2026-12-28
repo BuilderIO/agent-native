@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:illustrator:lead": {
-      "h": "30ae968c7eb5",
-      "t": "Wenn Sie zu einer kostenlosen Zeichen-App wechseln: **Kann ein Kunde die Schrift noch bearbeiten**, wenn er Ihr Logo in Illustrator öffnet?"
+      "h": "f6c0df833188",
+      "t": "**VectorCraft ließ uns eine Hütte in einer Illustrator-Zeichnung verschieben, ließ aber einen Pinsel aus.** Ist deine nächste Lieferung eine fertige Grafik oder eine Datei, die jemand anders bearbeiten muss?"
+    },
+    "alt:illustrator:quickTake": {
+      "h": "ce17ea166f3a",
+      "t": "Wähle **VectorCraft** für ein Logo, das du als PDF lieferst, **Inkscape** für ein mehrseitiges SVG-Projekt und **SVG-Edit** für eine schnelle Icon-Reparatur. Behalte **Illustrator** für editierbare .ai-Übergaben."
     },
     "alt:illustrator:overview": {
       "h": "571a445493c8",

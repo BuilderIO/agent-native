@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:dbdiagram-io:lead": {
-      "h": "3c42387a46fb",
-      "t": "Si saca un diseño de dbdiagram.io, **¿qué pasa con los enlaces entre las tablas** cuando lo edita y lo vuelve a importar?"
+      "h": "6e434b5d166a",
+      "t": "**Un solo renombrado puede dejar un índice apuntando al nombre equivocado en drawDB.** El archivo guardado puede arrastrar el nombre antiguo."
+    },
+    "alt:dbdiagram-io:quickTake": {
+      "h": "ecb7c718a933",
+      "t": "**dbdiagram.io** para equipos pequeños, VS Code y publicación. **drawDB** para teclear en solitario con SQL gratuito. **ChartDB** para flujos SQL de entrada y salida."
     },
     "alt:dbdiagram-io:overview": {
       "h": "6e973454ad56",

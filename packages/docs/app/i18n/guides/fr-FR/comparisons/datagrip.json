@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:datagrip:lead": {
-      "h": "e547ed50c00f",
-      "t": "Avant de renommer une colonne, DataGrip vous indique quelles requêtes l’utilisent. **Un outil gratuit vous signalera-t-il les mêmes requêtes** avant que vous apportiez la modification ?"
+      "h": "d212b67c846a",
+      "t": "**Un filtre d'en-tête peut manquer des lignes non chargées.** Le menu Filter by d'une cellule de DataGrip peut filtrer le tableau entier sans SQL."
+    },
+    "alt:datagrip:quickTake": {
+      "h": "c75854417927",
+      "t": "**DataGrip** pour le SQL complexe, les aperçus de renommage, les scripts de schéma et Git. **DBeaver** pour de nombreux types de bases dans une app gratuite. **DbGate** pour MongoDB gratuit et export CSV ou JSON simple."
     },
     "alt:datagrip:overview": {
       "h": "402a820c396f",

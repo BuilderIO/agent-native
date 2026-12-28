@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:photoshop:lead": {
-      "h": "0a3645beb1e9",
-      "t": "客户只想改海报上的一个词。把 PSD 发回 Photoshop 后，**文字、效果和图层还能编辑吗**？"
+      "h": "593213e1d64e",
+      "t": "**客户想做最后一处措辞修改。** 我们把 PSD 过了一遍 GIMP，文字变成了像素。蒙版留了下来，但标题没法直接重打。"
+    },
+    "alt:photoshop:quickTake": {
+      "h": "51ef82561be9",
+      "t": "改文字试试 **PhotoCraft**，Mac 上快速修图用 **Compositor**，批量处理用 **GIMP**。下一位编辑者需要活的智能对象时，留住 **Photoshop**。"
     },
     "alt:photoshop:overview": {
       "h": "18b1729dff6a",

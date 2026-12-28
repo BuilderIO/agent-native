@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:claude-code:lead": {
-      "h": "aa2d8d427eca",
-      "t": "Claude Code bindet Sie an die Modelle und das Abo von Anthropic. **Kann eine kostenlose Alternative mit freier Modellwahl dieselben Programmieraufgaben erledigen?**"
+      "h": "d0794242712d",
+      "t": "**Per Shell gemachte Änderungen können Claude Codes Undo überleben.** Seine Checkpoints überspringen Shell-only- und die meisten Hilfsedits. OpenCode braucht Git. Codex CLI hat kein Datei-Undo."
+    },
+    "alt:claude-code:quickTake": {
+      "h": "3397b98e7884",
+      "t": "**Claude Code** für CLAUDE.md, Hooks und Anthropic-Cloudpläne. **OpenCode** für Anbieterwahl, lokale Modelle und kostenlose Public-Modelle. **Codex CLI** für OpenAI, Ollama/LM Studio und Codex Cloud."
     },
     "alt:claude-code:overview": {
       "h": "ab5eac512747",

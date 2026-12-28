@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:indesign:lead": {
-      "h": "23e79fa14c12",
-      "t": "Ein Magazin kann als PDF perfekt aussehen und dem nächsten Designer trotzdem Kopfzerbrechen bereiten. **Kann eine kostenlose Layout-App eine bearbeitbare Ausgabe an InDesign zurückgeben**, ohne den Text zu verschieben?"
+      "h": "00721d5db444",
+      "t": "**Du kannst in DesignCraft den Text retten und musst das Layout trotzdem in InDesign wieder aufbauen.** Eine neue Broschüre zu starten ist ein viel leichterer Schritt, als ein Kundenmagazin zu übernehmen."
+    },
+    "alt:indesign:quickTake": {
+      "h": "d3b286c985d0",
+      "t": "**Scribus** ist die Wahl für einen neuen Druckjob. Versuche **DesignCraft**, um Text aus einem alten Layout zu retten. Bleibe bei **InDesign**, wenn der Kunde eine editierbare .indd-Datei erwartet."
     },
     "alt:indesign:overview": {
       "h": "e7bc34872d30",

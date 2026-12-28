@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:illustrator:lead": {
-      "h": "30ae968c7eb5",
-      "t": "如果您改用免費繪圖應用程式，客戶在 Illustrator 中開啟您的標誌時，**還能編輯字樣嗎**？"
+      "h": "f6c0df833188",
+      "t": "**VectorCraft 讓我們移動了 Illustrator 圖裡的一個小屋，卻漏掉了一支畫筆。** 你的下一個交付是成品圖，還是別人還得編輯的檔案？"
+    },
+    "alt:illustrator:quickTake": {
+      "h": "ce17ea166f3a",
+      "t": "要交成 PDF 的標誌選 **VectorCraft**，多頁 SVG 專案選 **Inkscape**，快速修圖示選 **SVG-Edit**。可編輯的 .ai 交付留給 **Illustrator**。"
     },
     "alt:illustrator:overview": {
       "h": "571a445493c8",

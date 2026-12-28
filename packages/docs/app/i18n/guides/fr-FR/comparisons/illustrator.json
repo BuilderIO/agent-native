@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:illustrator:lead": {
-      "h": "30ae968c7eb5",
-      "t": "Si vous passez à une application de dessin gratuite, **un client peut-il encore modifier le lettrage** en ouvrant votre logo dans Illustrator ?"
+      "h": "f6c0df833188",
+      "t": "**VectorCraft nous a laissé déplacer une cabane dans un dessin Illustrator, mais a omis un pinceau.** Ta prochaine livraison est-elle un visuel fini ou un fichier qu’une autre personne devra modifier ?"
+    },
+    "alt:illustrator:quickTake": {
+      "h": "ce17ea166f3a",
+      "t": "Choisis **VectorCraft** pour un logo livré en PDF, **Inkscape** pour un projet SVG multipages et **SVG-Edit** pour réparer vite une icône. Garde **Illustrator** pour des passations .ai modifiables."
     },
     "alt:illustrator:overview": {
       "h": "571a445493c8",

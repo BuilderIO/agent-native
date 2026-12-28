@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:dbdiagram-io:lead": {
-      "h": "3c42387a46fb",
-      "t": "dbdiagram.io からデザインを移して編集し、戻した場合、**テーブル間のリンクはどうなりますか**？"
+      "h": "6e434b5d166a",
+      "t": "**名前を 1 つ変えただけで drawDB のインデックスが誤った名前を指すことがあります。** 保存ファイルに古い名前が残ることがあります。"
+    },
+    "alt:dbdiagram-io:quickTake": {
+      "h": "ecb7c718a933",
+      "t": "少人数チーム、VS Code、公開には **dbdiagram.io**。無料 SQL 付きで一人で入力するなら **drawDB**。SQL 入力・SQL 出力の流れには **ChartDB**。"
     },
     "alt:dbdiagram-io:overview": {
       "h": "6e973454ad56",

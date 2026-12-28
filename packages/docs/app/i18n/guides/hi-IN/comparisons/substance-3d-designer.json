@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:substance-3d-designer:lead": {
-      "h": "08de06e3a946",
-      "t": "अगर आप Substance 3D Designer की जगह कोई और ऐप इस्तेमाल करें, तो **क्या आपका साथी Painter में आपके बनाए स्लाइडर से आपके मटेरियल को अब भी एडजस्ट कर सकता है**?"
+      "h": "c2225925ee64",
+      "t": "**MaterialCraft ने Designer में लौटी प्रतियों पर निर्यात आकार बदल दिया।** किसी ने यह बदलाव नहीं माँगा था, इसलिए भेजने से पहले निर्यात तुलना करें।"
+    },
+    "alt:substance-3d-designer:quickTake": {
+      "h": "c90ff0798bea",
+      "t": "Painter में SBSAR स्लाइडर काम रखता है **Substance 3D Designer**। परिचित लगता है और तैयार छवियाँ देता है **MaterialCraft**। खेलों के लिए अपनी सामग्री बनाता है **Material Maker**।"
     },
     "alt:substance-3d-designer:overview": {
       "h": "a5666d730b5e",

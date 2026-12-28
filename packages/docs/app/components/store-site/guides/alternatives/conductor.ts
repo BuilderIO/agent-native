@@ -8,7 +8,9 @@ export const conductorAlternatives: AlternativesGuide = {
       text: "Emdash pictures: staged example with a made-up shop.",
     },
   ],
-  lead: "Conductor gives each coding agent its own copy of your project on a Mac. If you switch to a free open-source alternative, **can you keep that per-task workflow without giving up the polish?**",
+  lead: "**Your new project copy may start without setup.** Agent-created copies in T3 Code skip setup without Full access. Emdash uses project setup scripts.",
+  quickTake:
+    "**Conductor** for Mac cloud agents without running a server. **T3 Code** for Windows, Linux, Android, or multi-repo tasks. **Emdash** for a free cross-platform copy per task.",
   overview:
     "**T3 Code lists conversations, while Conductor and Emdash list tasks as workspaces.** Conductor puts the pull request beside the chat so you can see what’s left before you merge. T3 Code brings a conversation back to the top when an agent needs an answer. Emdash gives each task its own copy of the project, with the changes and pull request in the same window.",
   original: {

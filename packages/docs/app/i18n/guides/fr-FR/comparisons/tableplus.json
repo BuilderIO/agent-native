@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:tableplus:lead": {
-      "h": "bd42328a2737",
-      "t": "Deux tableaux et la requête qui les joint occupent trois onglets. **Une alternative gratuite à TablePlus peut-elle garder les trois ouverts** sans encombrer l’écran ?"
+      "h": "c01dcc19af64",
+      "t": "**Vous pouvez ajouter des tables et des liens dans le schéma lui-même.** TablePlus y modifie la structure, dans la vue schéma."
+    },
+    "alt:tableplus:quickTake": {
+      "h": "305e018e0155",
+      "t": "**TablePlus** pour iPhone, tableaux en direct et édition de schémas. **DBeaver** gratuit couvre les bases ; le payant ajoute graphiques et comparaison de tables entières. **DbGate** gratuit couvre MongoDB ; Premium ajoute graphiques et comparaison de structures."
     },
     "alt:tableplus:overview": {
       "h": "931b302c6983",

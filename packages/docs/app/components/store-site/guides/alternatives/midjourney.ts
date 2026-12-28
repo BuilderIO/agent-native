@@ -12,7 +12,9 @@ export const midjourneyAlternatives: AlternativesGuide = {
       text: "ComfyUI pictures: a real photo resized and a saved picture reopened with no AI model, plus a desert bus repainted locally with SD 1.5 inpainting.",
     },
   ],
-  lead: "How do you **keep a series of illustrations looking consistent** if you leave Midjourney and generate the pictures on your own computer?",
+  lead: "**A ComfyUI PNG can restore its graph without its model, but you still need that model to run it.** Without embedded text, the same pixels load as a picture only.",
+  quickTake:
+    "**Midjourney** for one-sentence cover ideas. **InvokeAI** to retouch one area at a time. **ComfyUI** to rerun saved steps across a catalog.",
   original: {
     intro:
       "Describe the scene in a sentence and **let Midjourney fill in the details**.",

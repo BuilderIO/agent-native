@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:lightroom:lead": {
-      "h": "00aa2c6d1e5d",
-      "t": "Was geschieht mit **Jahren voller Bewertungen und Bearbeitungen**, wenn Sie Ihre Fotos aus Lightroom heraus übertragen?"
+      "h": "ead830526870",
+      "t": "**Lightroom Classic exportierte einen Stapel RAW-Fotos in etwa der Hälfte der Zeit, die darktable brauchte.** Aber darktable hellte die ganze Stapelbearbeitung am schnellsten auf. Welche Wartezeit zählt bei einem Shooting mehr?"
+    },
+    "alt:lightroom:quickTake": {
+      "h": "4ca152c7ee48",
+      "t": "Wähle **darktable** für Stapelbearbeitungen ohne Abo. Behalte **Lightroom Classic**, wenn Kunden auf JPEGs warten oder du deinen vorhandenen Katalog brauchst."
     },
     "alt:lightroom:overview": {
       "h": "95f5093eb22b",

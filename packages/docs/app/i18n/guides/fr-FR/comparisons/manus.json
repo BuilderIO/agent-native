@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:manus:lead": {
-      "h": "d4acbe92a6ed",
-      "t": "Manus exécute des tâches de recherche dans le cloud pendant que votre ordinateur portable est fermé. Si vous passez à un assistant open source que vous gérez vous-même, **peut-il continuer à travailler selon un calendrier sans les frais de crédits de Manus ?**"
+      "h": "67ea07282f41",
+      "t": "**Manus peut transformer un brief en diaporama terminé.** Avec OpenClaw ou Hermes Agent, attendez-vous à finir la mise en page vous-même."
+    },
+    "alt:manus:quickTake": {
+      "h": "6feafcf825d1",
+      "t": "**Manus** pour des diapositives hébergées présentables sans configuration. **Hermes Agent** si vous exécutez vous-même plannings et apps de chat. **OpenClaw** pour de petites tâches récurrentes économiques sur votre machine."
     },
     "alt:manus:overview": {
       "h": "42053d4035a4",

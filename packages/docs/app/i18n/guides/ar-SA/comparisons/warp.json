@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:warp:lead": {
-      "h": "da21c7b3edef",
-      "t": "يصعب تمرير أمر فاشل مدفون في سجل الطرفية. يجمع Warp كل أمر مع مخرجاته، **فماذا ستفعل من دون ذلك إذا حدثت مشكلة؟**"
+      "h": "aaa4c26b4d14",
+      "t": "**من الأسهل إعادة صياغة أمر طويل في محرر Warp.** يدعم Warp bash وzsh وfish وPowerShell. يبدأ Ghostty وiTerm2 الـ shell الذي اخترته."
+    },
+    "alt:warp:quickTake": {
+      "h": "ae0352f0930d",
+      "t": "**Warp** للكتل وروابط المخرجات والأوامر الطويلة أو Windows. **Ghostty** لطرفية Mac أو Linux هادئة دون حساب. **iTerm2** لإعدادات Mac قابلة للنقر واقتراحات السجل."
     },
     "alt:warp:overview": {
       "h": "0d3b4e7634a8",

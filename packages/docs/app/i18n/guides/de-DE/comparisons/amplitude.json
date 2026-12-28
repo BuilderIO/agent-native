@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:amplitude:lead": {
-      "h": "dce77cf374c8",
-      "t": "Wenn die Anmeldungen in Amplitude zurückgehen, können Sie nachvollziehen, an welcher Stelle Nutzer abspringen. Gespeicherte Diagramme und Preise können jedoch schnell teuer werden. **Können PostHog oder Umami Ihnen helfen, den Rückgang und den zugrunde liegenden Fehler günstiger zu erkennen?**"
+      "h": "a50c3d524569",
+      "t": "**Im aufgezeichneten Import wurde das Besucher-OS zur PostHog-Systemversion.** Importierte Ereignisse trugen die Importeur-Version, sodass OS-Daten nach dem Import falsch sind."
+    },
+    "alt:amplitude:quickTake": {
+      "h": "9c7fa5417b9e",
+      "t": "**Amplitude**, wenn seine Charts oder der Gratisplan schon passen. **PostHog**, wenn Engineers Flags plus Fehler-Tracking wollen. **Umami** für self-hosted Funnels und Replays ohne Event-Rechnung."
     },
     "alt:amplitude:overview": {
       "h": "b9ef890b0e20",

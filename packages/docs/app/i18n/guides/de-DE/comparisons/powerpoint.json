@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:powerpoint:lead": {
-      "h": "967c7b2b3ad6",
-      "t": "Was passiert mit **den Videos und Animationen in Ihren alten PowerPoint-Folien**, wenn Sie Ihren nächsten Vortrag mit einer anderen App halten?"
+      "h": "b0e3aee1c104",
+      "t": "**DeckCraft druckt Handouts über einen PDF-Viewer, nicht über einen eigenen Druckdialog.** PowerPoint für Mac bietet mehrere Folien pro Seite mit Notizlinien."
+    },
+    "alt:powerpoint:quickTake": {
+      "h": "c4d1ae48e0b7",
+      "t": "Behalte **Microsoft PowerPoint** für Video und komplexe Animationen. Bearbeite bestehende Decks offline mit **DeckCraft**. Entwürfe gemeinsam in **Google Slides**."
     },
     "alt:powerpoint:overview": {
       "h": "94adb8b896df",

@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:indesign:lead": {
-      "h": "23e79fa14c12",
-      "t": "Un magazine peut être parfait en PDF et pourtant devenir un casse-tête pour le prochain graphiste. **Une application de mise en page gratuite peut-elle renvoyer à InDesign un numéro modifiable** sans déplacer le texte ?"
+      "h": "00721d5db444",
+      "t": "**Tu peux sauver les mots dans DesignCraft et devoir quand même reconstruire la mise en page dans InDesign.** Commencer une nouvelle brochure est bien plus facile que reprendre le magazine d’un client."
+    },
+    "alt:indesign:quickTake": {
+      "h": "d3b286c985d0",
+      "t": "**Scribus** est le choix pour un nouveau travail d’impression. Essaie **DesignCraft** pour sauver le texte d’une ancienne maquette. Reste avec **InDesign** quand le client attend un fichier .indd modifiable."
     },
     "alt:indesign:overview": {
       "h": "e7bc34872d30",

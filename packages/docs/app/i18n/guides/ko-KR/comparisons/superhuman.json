@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:superhuman:lead": {
-      "h": "284c73ca7bec",
-      "t": "Superhuman을 사용하면 받은편지함을 나눈 뒤 키보드로 처리할 수 있습니다. **그런 루틴 중 얼마를 컴퓨터나 브라우저에서 무료로 유지할 수 있을까요?**"
+      "h": "b3d919e3a506",
+      "t": "**Superhuman은 클라이언트이지 사서함이 아닙니다.** Gmail이나 Microsoft 365가 메일을 계속 보관하고 계정은 분리된 상태입니다. 돈은 키보드 속도에 냅니다."
+    },
+    "alt:superhuman:quickTake": {
+      "h": "24ef9dd4c6b7",
+      "t": "**Superhuman**은 월 30달러로 키보드로 비우고, 사서함은 별도입니다. **Thunderbird**는 무료 오프라인이며 Unified Folders를 포함합니다. **Agent-Native Mail**은 Gmail 옆에서 브라우저 분할 탭과 스누즈를 더합니다."
     },
     "alt:superhuman:overview": {
       "h": "7bedda53f455",

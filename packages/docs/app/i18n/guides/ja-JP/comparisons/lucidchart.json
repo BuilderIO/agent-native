@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:lucidchart:lead": {
-      "h": "3d48a82eea24",
-      "t": "クライアントは、Lucidchart で作成した図を引き続き編集したいと考えています。**図を一から描き直さずに、無料のエディターへ移せますか？**"
+      "h": "31f2d0f03c1b",
+      "t": "**Lucidchart からの移行は draw.io ではファイル形式のバージョンだけで決まることがあります。** 現行の VSDX は開けますが、古い VDX は開けません。"
+    },
+    "alt:lucidchart:quickTake": {
+      "h": "1c67f16d1edd",
+      "t": "チーム向け正式図と Visio やり取りには **Lucidchart**。洗練された正式テンプレートには **draw.io**。Mermaid テキストから始めるライブスケッチには **Excalidraw**。"
     },
     "alt:lucidchart:overview": {
       "h": "72f5856618fb",

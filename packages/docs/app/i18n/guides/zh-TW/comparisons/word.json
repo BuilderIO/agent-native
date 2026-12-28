@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:word:lead": {
-      "h": "9cb228a06d17",
-      "t": "同事請您查看合約第 12 頁的一項條款。如果您用免費的 Word 替代軟體開啟，**第 12 頁對你們兩人來說還會是同一頁嗎**？"
+      "h": "7494ef3427ce",
+      "t": "**在 LibreOffice Writer 編輯，再到 Word 打開：一份文件的註腳從 8 而非 1 開始。**"
+    },
+    "alt:word:quickTake": {
+      "h": "541bd5aec840",
+      "t": "**Microsoft Word**，當別人每天編輯、巨集在執行或精確分頁重要時。**LibreOffice Writer**，寫個人長文件。**ONLYOFFICE**，透過已連線服務共享草稿。"
     },
     "alt:word:overview": {
       "h": "3c75a63f6897",

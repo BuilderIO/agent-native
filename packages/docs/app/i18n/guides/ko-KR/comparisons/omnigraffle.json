@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:omnigraffle:lead": {
-      "h": "daa525b6adaa",
-      "t": "OmniGraffleの無料代替アプリには、**すべての線を手作業で配置できる**ものと、ネットワークを自動でレイアウトできるものがありますか？"
+      "h": "c43e564faf39",
+      "t": "**Graphviz Online에서는 네트워크 전체를 원이나 펼쳐진 그래프로 다시 그릴 수 있습니다.** 그래도 상자 하나를 손으로 밀 수는 없습니다."
+    },
+    "alt:omnigraffle:quickTake": {
+      "h": "ef6d79cdb331",
+      "t": "Apple 기기에서 정확한 축척 작업에는 **OmniGraffle**. 계정 없이 함께 스케치하려면 **Excalidraw**. 연결이 이미 텍스트에 산다면 **Graphviz Online**."
     },
     "alt:omnigraffle:overview": {
       "h": "a7bff0543d2a",

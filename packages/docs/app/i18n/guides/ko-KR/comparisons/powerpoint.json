@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:powerpoint:lead": {
-      "h": "967c7b2b3ad6",
-      "t": "다른 앱으로 다음 발표를 할 때 기존 PowerPoint 슬라이드의 **동영상과 애니메이션은 어떻게 되나요?**"
+      "h": "b0e3aee1c104",
+      "t": "**DeckCraft는 자체 인쇄 대화상자가 아니라 PDF 뷰어로 핸드아웃을 인쇄합니다.** PowerPoint for Mac은 메모 줄과 함께 페이지당 여러 슬라이드를 제공합니다."
+    },
+    "alt:powerpoint:quickTake": {
+      "h": "c4d1ae48e0b7",
+      "t": "비디오와 복잡한 애니메이션에는 **Microsoft PowerPoint**를 유지하세요. 오프라인 기존 덱 편집에는 **DeckCraft**를 쓰고, 공유 초안은 **Google Slides**에서 함께 쓰세요."
     },
     "alt:powerpoint:overview": {
       "h": "94adb8b896df",

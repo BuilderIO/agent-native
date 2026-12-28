@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:claude-code:lead": {
-      "h": "aa2d8d427eca",
-      "t": "Claude Code te vincula a los modelos y la suscripción de Anthropic. **¿Puede una alternativa gratuita en la que tú eliges el modelo hacer los mismos trabajos de programación?**"
+      "h": "d0794242712d",
+      "t": "**Los cambios por shell pueden sobrevivir a deshacer en Claude Code.** Sus checkpoints omiten cambios solo por shell y la mayoría de ayudantes. OpenCode necesita Git. Codex CLI no deshace archivos."
+    },
+    "alt:claude-code:quickTake": {
+      "h": "3397b98e7884",
+      "t": "**Claude Code** para CLAUDE.md, hooks y horarios en la nube de Anthropic. **OpenCode** para elegir proveedor, modelos locales y modelos gratuitos públicos. **Codex CLI** para OpenAI, Ollama/LM Studio y Codex Cloud."
     },
     "alt:claude-code:overview": {
       "h": "ab5eac512747",

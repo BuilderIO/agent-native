@@ -11,7 +11,9 @@ import { works } from "../works";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const afterEffectsAlternatives: AlternativesGuide = {
   slug: "after-effects",
-  lead: "If you cancel After Effects, **can you still open your old projects and use the plug-ins your work depends on?** EffectCraft and HyperFrames are free, and each asks you to animate in a very different way.",
+  lead: "**Choose your finishing route before animating in EffectCraft.** Its command line exported transparent ProRes. Web H.264 failed.",
+  quickTake:
+    "**EffectCraft** suits titles for your channel from command line, not deadlines. **HyperFrames** remakes one template with new words. **Adobe After Effects** is needed for client .aep files and plug-ins.",
   overview:
     "EffectCraft works like After Effects on a timeline, with layers, keyframes and a speed graph. HyperFrames turns a web page into a video, so one template can be remade with new words or numbers. **Neither runs After Effects plug-ins or reopens a client’s .aep as layers you can trust.**",
   original: {

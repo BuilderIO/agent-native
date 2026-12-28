@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:apple-notes:lead": {
-      "h": "72923c56e3b6",
-      "t": "Tus Notas de Apple pueden guardar años de escaneos, bocetos y listas compartidas. **¿Qué puedes llevarte contigo** si te pasas a una libreta gratuita que controlas tú?"
+      "h": "c97fc4b5459c",
+      "t": "**Puedes buscar el nombre de una tienda dentro de un recibo escaneado en Apple Notes.** La exportación a Markdown sigue yendo nota por nota."
+    },
+    "alt:apple-notes:quickTake": {
+      "h": "75b2d02d8ea2",
+      "t": "**Apple Notes** para listas familiares, escaneos, grabaciones y escritura a mano. **Memos** para notas cortas con etiquetas en tu servidor. **AFFiNE** para notas junto a una pizarra."
     },
     "alt:apple-notes:overview": {
       "h": "c8baa866ae29",

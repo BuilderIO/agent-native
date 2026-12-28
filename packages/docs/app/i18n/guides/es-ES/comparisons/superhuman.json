@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:superhuman:lead": {
-      "h": "284c73ca7bec",
-      "t": "Superhuman te permite dividir tu bandeja de entrada y procesarla desde el teclado. **¿Cuánto de esa rutina puedes mantener gratis, en tu ordenador o en el navegador?**"
+      "h": "b3d919e3a506",
+      "t": "**Superhuman es el cliente, no el buzón.** Gmail o Microsoft 365 sigue guardando tu correo, y las cuentas quedan separadas. Pagas velocidad con el teclado."
+    },
+    "alt:superhuman:quickTake": {
+      "h": "24ef9dd4c6b7",
+      "t": "**Superhuman** vacía con el teclado por 30 dólares al mes, buzón aparte. **Thunderbird** es gratis sin conexión, con Unified Folders. **Agent-Native Mail** junto a Gmail añade pestañas divididas y posponer en el navegador."
     },
     "alt:superhuman:overview": {
       "h": "7bedda53f455",

@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:substance-3d-painter:lead": {
-      "h": "38c1a784c02d",
-      "t": "新画一个道具，是试用 Painter 替代品的一种方式。**你还能接着处理旧项目吗**，并保留其中的图层和蒙版？"
+      "h": "038db9630c6f",
+      "t": "**您可能在 Material Maker 中不知不觉就在空白贴图上上色。** 请先检查烘焙结果。"
+    },
+    "alt:substance-3d-painter:quickTake": {
+      "h": "8965dcce6631",
+      "t": "SPP 项目与团队共享用 **Substance 3D Painter**。在新道具上用起来熟悉的是 **TextureCraft**。无需订阅即可直接上色用 **ArmorPaint**。"
     },
     "alt:substance-3d-painter:overview": {
       "h": "c40d2ce5a2cf",

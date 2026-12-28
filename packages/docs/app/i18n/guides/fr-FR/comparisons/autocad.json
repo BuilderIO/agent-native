@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:autocad:lead": {
-      "h": "3fd8c7739f15",
-      "t": "Si vous passez d’AutoCAD, **pouvez-vous renvoyer un dessin modifié** en conservant ses cotes, ses unités et ses mises en page ?"
+      "h": "abce945e8ea4",
+      "t": "**Le hachurage de CADCraft a gardé les trous libres et est resté modifiable dans le DXF enregistré.** L’édition web exige toujours DXF, pas DWG."
+    },
+    "alt:autocad:quickTake": {
+      "h": "fb6188fd7565",
+      "t": "**AutoCAD** pour des DWG modifiables et des jeux de feuilles entre fichiers. **CADCraft** pour des plans DXF en solo. **LibreCAD** pour une feuille gratuite qui réutilise les symboles."
     },
     "alt:autocad:overview": {
       "h": "d018850a2c08",

@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:pitch:lead": {
-      "h": "56b930cfa80d",
-      "t": "Se você sair do Pitch, ainda poderá **enviar um link para um cliente e ver quem abriu a apresentação**?"
+      "h": "69a70239dfb4",
+      "t": "**O Pitch manteve o logotipo e o título da NASA, mas perdeu a imagem grande do telescópio.** O fundo preto ficou creme."
+    },
+    "alt:pitch:quickTake": {
+      "h": "781154f6de3e",
+      "t": "Escolha o **Pitch** para editar ao vivo com a equipe. Edite e envie arquivos PowerPoint de graça com o **DeckCraft**. Crie um deck novo com um agente de código no **Open Slide** e publique no seu site."
     },
     "alt:pitch:overview": {
       "h": "2715cdfa8eb9",

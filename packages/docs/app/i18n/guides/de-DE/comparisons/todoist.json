@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:todoist:lead": {
-      "h": "7201dfd56b5d",
-      "t": "Geben Sie „call the framer every other Tuesday“ ein, und Todoist macht daraus eine wiederkehrende Aufgabe. Kann Super Productivity Ihnen helfen, **diesen Anruf in einen vollen Tag einzuplanen**, oder möchten Sie das Projekt lieber mit jemandem in Vikunja teilen?"
+      "h": "1b769e0ac263",
+      "t": "**In den geprüften Fällen verstand Super Productivity „every friday“ nur mit einem @ davor.** Vikunja kann nicht am dritten Freitag wiederholen."
+    },
+    "alt:todoist:quickTake": {
+      "h": "f01187816b14",
+      "t": "Wähle **Super Productivity** für Stundenabrechnung und Planung nach Schätzungen. Nutze **Vikunja** für geteilte Projekte auf deinem eigenen Server. Behalte **Todoist** für bereits geteilte Handy-Listen."
     },
     "alt:todoist:overview": {
       "h": "97bf149e0019",

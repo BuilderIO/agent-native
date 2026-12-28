@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:typora:lead": {
-      "h": "517eab8edd61",
-      "t": "Typora muestra tu Markdown como una página terminada mientras escribes. ¿Pueden MarkText o Zettlr ofrecerte esa misma vista gratis y **dejar intacto el resto del archivo al editarlo**?"
+      "h": "598d863bf7c6",
+      "t": "**Guardar tras cambiar un título en MarkText borró celdas extra en una fila con más símbolos | que su encabezado.** Deshacer no las restauró."
+    },
+    "alt:typora:quickTake": {
+      "h": "b42bc68b67c9",
+      "t": "**Typora** si lo compraste y te encanta. **MarkText** para la misma página en directo gratis, copias primero en filas con | extra. **Zettlr** para tesis, libros y trabajo citado."
     },
     "alt:typora:overview": {
       "h": "bf756f41941d",

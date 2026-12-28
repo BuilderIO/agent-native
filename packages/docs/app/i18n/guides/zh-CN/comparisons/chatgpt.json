@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:chatgpt:lead": {
-      "h": "96464d57e16a",
-      "t": "**考虑不再使用 ChatGPT，您更想在自己的电脑上运行模型，还是使用打开应用后即可使用的模型？** Jan 是一款需要下载并打开的桌面应用，模型在本地运行。Open WebUI 也可以让您选择模型，不过需要先设置服务器并连接模型。"
+      "h": "0817da1a8da5",
+      "t": "**导入的 ChatGPT 聊天在 Open WebUI 中保留了标题和顺序。** 在 Linux 上，必须先解压导出，文件选择器才会显示里面的 JSON。"
+    },
+    "alt:chatgpt:quickTake": {
+      "h": "4c2f21bd045e",
+      "t": "**Open WebUI** 用自己的服务器、记忆和定时提示。**Jan** 用无需服务器的本地模型。**ChatGPT** 用图像、实时视频和手机应用。"
     },
     "alt:chatgpt:overview": {
       "h": "e7de0c28406c",

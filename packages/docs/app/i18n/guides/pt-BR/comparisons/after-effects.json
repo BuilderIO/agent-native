@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:after-effects:lead": {
-      "h": "09ab72dff92e",
-      "t": "Se você cancelar o After Effects, **ainda poderá abrir seus projetos antigos e usar os plug-ins dos quais seu trabalho depende?** EffectCraft e HyperFrames são gratuitos, e cada um permite animar de um jeito bem diferente."
+      "h": "f3cf4d40a7a1",
+      "t": "**Escolha a rota de finalização antes de animar no EffectCraft.** A linha de comando exportou ProRes transparente, o H.264 web falhou."
+    },
+    "alt:after-effects:quickTake": {
+      "h": "18a9ee04a175",
+      "t": "**EffectCraft** serve para títulos do seu canal pela linha de comando, sem prazos. **HyperFrames** refaz um modelo com novas palavras. **Adobe After Effects** fica para .aep de clientes e plug-ins."
     },
     "alt:after-effects:overview": {
       "h": "780c082899bc",

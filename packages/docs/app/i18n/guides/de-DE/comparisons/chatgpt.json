@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:chatgpt:lead": {
-      "h": "96464d57e16a",
-      "t": "**Denken Sie darüber nach, ChatGPT zu verlassen? Möchten Sie lieber ein Modell auf Ihrem eigenen Computer ausführen oder eines verwenden, das beim Öffnen der App sofort bereit ist?** Jan ist eine Desktop-App, die Sie herunterladen und öffnen können. Das Modell läuft lokal. Bei Open WebUI können Sie das Modell ebenfalls auswählen, sobald Sie einen Server eingerichtet und ein Modell verbunden haben."
+      "h": "0817da1a8da5",
+      "t": "**Importierte ChatGPT-Chats behielten Titel und Reihenfolge in Open WebUI.** Auf Linux musste der Export entpackt werden, bevor die Dateiauswahl das darin enthaltene JSON zeigte."
+    },
+    "alt:chatgpt:quickTake": {
+      "h": "4c2f21bd045e",
+      "t": "**Open WebUI** für eigenen Server, Gedächtnis und planmäßige Prompts. **Jan** für ein lokales Modell ohne Server. **ChatGPT** für Bilder, Live-Video und Handy-App."
     },
     "alt:chatgpt:overview": {
       "h": "e7de0c28406c",

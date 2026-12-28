@@ -8,7 +8,9 @@ export const chatgptAlternatives: AlternativesGuide = {
       text: "Open WebUI picture: our offline test of version 0.14.3; the attached picture is NASA’s Cosmic Cliffs (NASA, ESA, CSA and STScI).",
     },
   ],
-  lead: "**Thinking of leaving ChatGPT, would you rather run a model on your own computer, or use one that is ready when you open the app?** Jan is a desktop app you download and open, with a model that runs locally. Open WebUI lets you choose the model too, once you set up a server and connect one.",
+  lead: "**You can take your ChatGPT conversations to Open WebUI with their titles and messages in order.** On Linux, we had to unzip the archive before the file picker showed the JSON.",
+  quickTake:
+    "**Open WebUI** for your own server, memory and scheduled prompts. **Jan** for a local model with no server. **ChatGPT** for images, live video and a phone app.",
   overview:
     "OpenAI lists web search and image generation among ChatGPT’s built-in tools. Open WebUI can do both once you set them up, and it can compare two models’ answers side by side. It needs a server to run on and a model connected first.\n\nJan’s projects let every chat in them ask about the same files.",
   original: {

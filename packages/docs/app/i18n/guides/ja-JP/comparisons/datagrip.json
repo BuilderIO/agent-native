@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:datagrip:lead": {
-      "h": "e547ed50c00f",
-      "t": "列の名前を変更する前に、DataGrip はその列を使っているクエリを表示します。変更する前に、無料の代替アプリでも同じクエリを**表示してくれますか**？"
+      "h": "d212b67c846a",
+      "t": "**ヘッダーフィルターでは未読み込みの行を取りこぼすことがあります。** DataGrip のセルの Filter by メニューは SQL なしでテーブル全体を絞り込めます。"
+    },
+    "alt:datagrip:quickTake": {
+      "h": "c75854417927",
+      "t": "**DataGrip** は複雑な SQL、リネームプレビュー、スキーマスクリプト、Git 向け。**DBeaver** は無料アプリ1つで多様なデータベース向け。**DbGate** は無料の MongoDB と簡単な CSV/JSON エクスポート向け。"
     },
     "alt:datagrip:overview": {
       "h": "402a820c396f",

@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:sibelius:lead": {
-      "h": "497d629c3612",
-      "t": "Sibelius ist kostenlos, bis Ihre Partitur mehr als acht Notensysteme benötigt. Wenn Sie zu MuseScore Studio oder LilyPond wechseln, **lassen sich Ihre alten Partituren öffnen, und können Ihre Musiker noch mit den Seitenwechseln umgehen?**"
+      "h": "264d31ff0bd2",
+      "t": "**Die Partitur als bearbeitbarer LilyPond-Text zu bewahren kostet leichte Wiedergabe.** Anhören braucht einen separaten Player und Umwandlung."
+    },
+    "alt:sibelius:quickTake": {
+      "h": "f4d316c8a95d",
+      "t": "**MuseScore Studio** für Unterricht und Partituren über acht Systemen, kostenlos. **LilyPond with Frescobaldi** bevorzugt die Druckseite vor leichter Wiedergabe. **Sibelius** bleibt, wenn Partner seine Dateien erwarten."
     },
     "alt:sibelius:overview": {
       "h": "a9d667f9ec6d",

@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:tldraw:lead": {
-      "h": "025064249516",
-      "t": "Eine schnelle Skizze kann zu einem Projekt mit vielen Seiten voller Zeichnungen und Notizen werden. Wenn Sie von tldraw wechseln, **können Sie die Zeichnungen zusammen aufbewahren und weiterhin bearbeiten?**"
+      "h": "a00b302ee560",
+      "t": "**Excalidraw kann ein einzelnes Wort in einer Beschriftung nicht fett machen, während tldraw und AFFiNE es können.** AFFiNE unterstützt dort auch Listen und Links."
+    },
+    "alt:tldraw:quickTake": {
+      "h": "387f77d93782",
+      "t": "Wähle **tldraw** für Seiten in einem Board und Live-Anseellinks. Skizziere sofort mit Gästen oder bette es mit **Excalidraw** in ein Produkt ein. Halte Boards neben Notizen mit **AFFiNE**."
     },
     "alt:tldraw:overview": {
       "h": "a6300ff9a55c",

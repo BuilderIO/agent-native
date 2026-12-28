@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:photoshop:lead": {
-      "h": "0a3645beb1e9",
-      "t": "Su cliente quiere cambiar una palabra del cartel. **¿Seguirán siendo editables el texto, los efectos y las capas** cuando devuelva el PSD a Photoshop?"
+      "h": "593213e1d64e",
+      "t": "**El cliente quiere un último cambio de redacción.** Cuando pasamos un PSD por GIMP, el texto se convirtió en píxeles. La máscara sobrevivió, pero no pudimos simplemente volver a escribir el titular."
+    },
+    "alt:photoshop:quickTake": {
+      "h": "51ef82561be9",
+      "t": "Prueba **PhotoCraft** para cambiar un texto, **Compositor** para un retoque rápido en Mac o **GIMP** para trabajo por lotes. Mantén **Photoshop** cuando quien siga editando necesita objetos inteligentes activos."
     },
     "alt:photoshop:overview": {
       "h": "18b1729dff6a",

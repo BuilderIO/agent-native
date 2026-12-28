@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:substance-3d-painter:lead": {
-      "h": "38c1a784c02d",
-      "t": "Pintar um novo objeto é uma forma de testar uma alternativa ao Painter. **Você também consegue abrir um projeto antigo** com as camadas e máscaras intactas?"
+      "h": "038db9630c6f",
+      "t": "**Você pode acabar pintando sobre um mapa em branco no Material Maker sem nenhum aviso.** Verifique o cozimento primeiro."
+    },
+    "alt:substance-3d-painter:quickTake": {
+      "h": "8965dcce6631",
+      "t": "**Substance 3D Painter** para projetos SPP e compartilhamento em equipe. **TextureCraft** parece familiar em novos objetos. **ArmorPaint** para pintura direta sem assinatura."
     },
     "alt:substance-3d-painter:overview": {
       "h": "c40d2ce5a2cf",

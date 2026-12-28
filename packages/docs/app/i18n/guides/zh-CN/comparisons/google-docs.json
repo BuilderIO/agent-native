@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:google-docs:lead": {
-      "h": "ba8a96b3d400",
-      "t": "如果您的团队不再使用 Google Docs，有哪些免费编辑器支持**共同撰写，并控制报告的打印效果**？"
+      "h": "59023b128401",
+      "t": "**把一份联合国预算从 WordCraft 导出为 PDF：长表格多了九页。**"
+    },
+    "alt:google-docs:quickTake": {
+      "h": "8209f9062889",
+      "t": "**Google Docs**，用一个共享链接日常工作。**LibreOffice Writer**，写个人长报告和论文。**ONLYOFFICE**，通过你自己的服务共同编辑。"
     },
     "alt:google-docs:overview": {
       "h": "4278d9174558",

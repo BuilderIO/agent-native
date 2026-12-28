@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:datagrip:lead": {
-      "h": "e547ed50c00f",
-      "t": "Bevor Sie eine Spalte umbenennen, zeigt DataGrip, welche Abfragen sie verwenden. **Markiert ein kostenloser Ersatz dieselben Abfragen**, bevor Sie die Änderung vornehmen?"
+      "h": "d212b67c846a",
+      "t": "**Ein Kopfzeilen-Filter kann nicht geladene Zeilen übersehen.** Das Filter-by-Menü einer Zelle in DataGrip kann die ganze Tabelle ohne SQL filtern."
+    },
+    "alt:datagrip:quickTake": {
+      "h": "c75854417927",
+      "t": "**DataGrip** für komplexes SQL, Rename-Vorschauen, Schema-Skripte und Git. **DBeaver** für viele Datenbankarten in einer kostenlosen App. **DbGate** für kostenloses MongoDB und einfachen CSV- oder JSON-Export."
     },
     "alt:datagrip:overview": {
       "h": "402a820c396f",

@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:cursor:lead": {
-      "h": "3bb459f5c5c2",
-      "t": "Wenn Sie Cursor verlassen, **können Sie Ihren Coding-Agenten und die Shortcuts, die Sie täglich verwenden, behalten?** VS Code (OSS) und Zed sind hier die kostenlosen Editoren. Ihre Erweiterungen und Einstellungen müssten in einem davon funktionieren."
+      "h": "fc9bed939a06",
+      "t": "**Einen Edit ablehnen heißt nicht, einen Checkpoint wiederherzustellen.** Cursor speichert Checkpoints vor großen Änderungen. Zed lehnt Agent-Edits ohne Checkpoint-Listen ab."
+    },
+    "alt:cursor:quickTake": {
+      "h": "1be335c8dfd5",
+      "t": "**Cursor**, wenn Tab, bearbeitbare Pläne oder Checkpoints täglich zählen. **Zed** zuerst, wenn du meist Claude Code oder Codex mitbringst. **VS Code (OSS)**, wenn vertrautes Layout und deine Open-VSX-Erweiterungen passen."
     },
     "alt:cursor:overview": {
       "h": "53955bbbc502",

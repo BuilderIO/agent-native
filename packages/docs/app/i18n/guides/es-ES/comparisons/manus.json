@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:manus:lead": {
-      "h": "d4acbe92a6ed",
-      "t": "Manus ejecuta tareas de investigación en la nube mientras su portátil está cerrado. Si se pasa a un asistente de código abierto que ejecuta por su cuenta, **¿podrá seguir trabajando con un horario programado sin los costes de créditos de Manus?**"
+      "h": "67ea07282f41",
+      "t": "**Manus puede convertir un encargo en un mazo de diapositivas terminado.** Con OpenClaw o Hermes Agent, espera terminar el diseño tú mismo."
+    },
+    "alt:manus:quickTake": {
+      "h": "6feafcf825d1",
+      "t": "**Manus** para diapositivas alojadas y presentables sin configuración. **Hermes Agent** si tú mismo ejecutarás horarios y apps de chat. **OpenClaw** para tareas recurrentes económicas en tu máquina."
     },
     "alt:manus:overview": {
       "h": "42053d4035a4",

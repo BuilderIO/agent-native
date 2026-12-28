@@ -11,7 +11,9 @@ export const googleChromeAlternatives: AlternativesGuide = {
       text: "On our two sample pages, Brave’s Shields panel shows 5 items blocked on Harbor Ferries and 0 on Larkhollow Journal.",
     },
   ],
-  lead: "Chrome is familiar, and tied to your Google Account. **Can Firefox, Brave or Zen take over your everyday browsing without losing what matters?**",
+  lead: "**One reason to leave Chrome is to keep using a Chrome extension.** Chrome offers uBlock Origin Lite. Brave still offers the original in Settings, and Zen offers it during setup when available.",
+  quickTake:
+    "**Firefox** is the best all-rounder. Keeping your Chrome extensions? **Brave**. Drowning in tabs? **Zen** has excellent project workspaces.",
   overview:
     "Firefox translates pages on your device and imports your Chrome bookmarks. Brave says it uses the same extension store as Chrome and blocks third-party ads from the start. **Zen gives each project its own space, but needs Firefox add-ons.**",
   original: {

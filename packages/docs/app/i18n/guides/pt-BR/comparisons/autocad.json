@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:autocad:lead": {
-      "h": "3fd8c7739f15",
-      "t": "Se você trocar do AutoCAD, **pode enviar de volta um desenho editado** com as dimensões, unidades e layouts das folhas intactos?"
+      "h": "abce945e8ea4",
+      "t": "**A hachura do CADCraft manteve os furos livres e continuou editável no DXF salvo.** A edição web ainda precisa de DXF, não DWG."
+    },
+    "alt:autocad:quickTake": {
+      "h": "fb6188fd7565",
+      "t": "**AutoCAD** para DWG editáveis e conjuntos de pranchas entre arquivos. **CADCraft** para plantas DXF solo. **LibreCAD** para uma folha gratuita que reutiliza símbolos."
     },
     "alt:autocad:overview": {
       "h": "d018850a2c08",

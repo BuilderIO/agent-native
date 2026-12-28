@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:ableton-live:lead": {
-      "h": "52e276982599",
-      "t": "Ableton Live를 떠나더라도 **플러그인과 보컬 녹음, 클립으로 곡을 만드는 방식을 그대로 쓸 수 있을까요?** openDAW와 Helio는 무료이며, 각각 고유한 작곡 방식을 제공합니다."
+      "h": "1e6a04be9aa6",
+      "t": "루프에 맞춰 노래한다면 브라우저에서 openDAW를 열면 설치 버전에는 없는 녹음 버튼을 쓸 수 있습니다."
+    },
+    "alt:ableton-live:quickTake": {
+      "h": "751c58031a70",
+      "t": "**openDAW**는 브라우저 루프 스케치와 수업에. **Helio**는 휴대폰에서 멜로디를 시작합니다. **Ableton Live**는 보컬 컴핑과 VST를 위해 남습니다."
     },
     "alt:ableton-live:overview": {
       "h": "b7d362996d65",

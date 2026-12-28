@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:manus:lead": {
-      "h": "d4acbe92a6ed",
-      "t": "Manus 会在云端运行研究任务，即使笔记本电脑合上也能继续。如果改用自己运行的开源助理，**不用支付 Manus 的积分费用，也能按计划继续运行任务吗？**"
+      "h": "67ea07282f41",
+      "t": "**Manus 能把一份需求做成成品幻灯片。** 用 OpenClaw 或 Hermes Agent 时，排版要自己收尾。"
+    },
+    "alt:manus:quickTake": {
+      "h": "6feafcf825d1",
+      "t": "**Manus** 不用设置就有可展示的托管幻灯片。**Hermes Agent** 自己跑定时任务和聊天应用时用。**OpenClaw** 在自己机器上做低成本重复任务时用。"
     },
     "alt:manus:overview": {
       "h": "42053d4035a4",

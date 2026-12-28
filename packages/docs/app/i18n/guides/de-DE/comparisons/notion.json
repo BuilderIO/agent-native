@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:notion:lead": {
-      "h": "344168bc4785",
-      "t": "Ein Notion-Arbeitsbereich kann jahrelange Projektnotizen und die Fristen von morgen enthalten. **Wie viel davon können Sie mitnehmen**, wenn Sie zu einer App auf Ihrem eigenen Computer wechseln?"
+      "h": "0dea5b386a9a",
+      "t": "**Das Umbenennen eines Produkts in AppFlowy aktualisierte sofort die verknüpfte Bestellung.** Beide Verknüpfungen überstanden einen Neustart."
+    },
+    "alt:notion:quickTake": {
+      "h": "a112c597a439",
+      "t": "Wähle **AppFlowy** für einen persönlichen Arbeitsbereich auf deinem Computer. Nutze **AFFiNE**, wenn Boards neben Notizen gehören. Behalte **Notion** für geteilte Berechtigungen und Kommentare."
     },
     "alt:notion:overview": {
       "h": "86d21d0d3250",

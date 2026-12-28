@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:midjourney:lead": {
-      "h": "85cbabe54dd0",
-      "t": "Comment **garder une série d’illustrations cohérente** si vous quittez Midjourney et générez les images sur votre propre ordinateur ?"
+      "h": "86482d1e55d2",
+      "t": "**Un PNG ComfyUI peut restaurer son graphe sans son modèle, mais ce modèle reste nécessaire pour l'exécuter.** Sans texte intégré, les mêmes pixels se chargent comme simple image."
+    },
+    "alt:midjourney:quickTake": {
+      "h": "4c49e0d0fdeb",
+      "t": "**Midjourney** pour des idées de couverture rapides en une phrase. **InvokeAI** pour retoucher une zone à la fois. **ComfyUI** pour relancer les étapes enregistrées sur un catalogue."
     },
     "alt:midjourney:overview": {
       "h": "477e8489253a",

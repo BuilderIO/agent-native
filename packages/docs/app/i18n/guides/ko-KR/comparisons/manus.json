@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:manus:lead": {
-      "h": "d4acbe92a6ed",
-      "t": "Manus는 노트북이 닫혀 있어도 클라우드에서 조사 작업을 실행합니다. 직접 실행하는 오픈소스 도우미로 바꾸면 **Manus 크레딧 비용 없이 예약한 작업을 계속 실행할 수 있을까요**?"
+      "h": "67ea07282f41",
+      "t": "**Manus는 브리프를 완성된 슬라이드 덱으로 만들 수 있습니다.** OpenClaw나 Hermes Agent에서는 레이아웃 마무리를 직접 해야 합니다."
+    },
+    "alt:manus:quickTake": {
+      "h": "6feafcf825d1",
+      "t": "**Manus**는 설정 없이 보여줄 수 있는 호스팅 슬라이드용. **Hermes Agent**는 스케줄과 채팅 앱을 직접 운영할 때. **OpenClaw**는 내 컴퓨터의 저렴한 반복 작업용."
     },
     "alt:manus:overview": {
       "h": "42053d4035a4",

@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:word:lead": {
-      "h": "9cb228a06d17",
-      "t": "동료가 계약서 12페이지의 조항을 확인해 달라고 합니다. Word의 무료 대체 앱에서 열어도 **두 사람 모두 12페이지가 같은 내용을 가리킬까요**?"
+      "h": "7494ef3427ce",
+      "t": "**LibreOffice Writer에서 편집하고 Word에서 다시 열기: 한 문서에서 각주가 1이 아닌 8에서 시작했습니다.**"
+    },
+    "alt:word:quickTake": {
+      "h": "541bd5aec840",
+      "t": "**Microsoft Word**는 다른 이들이 매일 편집하거나 매크로를 실행하거나 정확한 페이지 나눔이 중요할 때. **LibreOffice Writer**는 혼자 쓰는 긴 작업에. **ONLYOFFICE**는 연결된 서비스를 통한 공유 초안에."
     },
     "alt:word:overview": {
       "h": "3c75a63f6897",

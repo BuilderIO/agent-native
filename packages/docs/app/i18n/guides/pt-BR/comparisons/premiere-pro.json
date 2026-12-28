@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:premiere-pro:lead": {
-      "h": "9441d530a01b",
-      "t": "**Dá para deixar o Premiere Pro sem refazer as edições que você já começou?** Kdenlive, FilmCraft e Shotcut são gratuitos, mas os clientes ainda podem pedir um projeto do Premiere ou enviar elementos gráficos do After Effects."
+      "h": "5c7e9180ddfe",
+      "t": "O Kdenlive deixou editar uma cópia leve e ainda exportar as listras finas que só o original 4K podia mostrar. O truque no nosso Mac foi escolher x264."
+    },
+    "alt:premiere-pro:quickTake": {
+      "h": "b4ec78d91969",
+      "t": "**Premiere Pro** fica quando clientes querem o projeto editável de volta. **Kdenlive** gradua novas entrevistas que você termina. **Shotcut** entrega um corte como vídeo pronto, não como entrega editável."
     },
     "alt:premiere-pro:overview": {
       "h": "619baea61f35",

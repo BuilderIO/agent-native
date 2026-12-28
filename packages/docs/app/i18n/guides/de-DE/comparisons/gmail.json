@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:gmail:lead": {
-      "h": "1df9b26adf12",
-      "t": "Gmail sortiert Werbung und Social-Updates in Tabs. **Würde Ihnen eine kostenlose App auf Ihrem Computer besser gefallen oder ein ruhigeres Postfach im Browser?**"
+      "h": "84fd7153402e",
+      "t": "**Mit Thunderbird kannst du Gmail offline lesen und mehrere Posteingänge zusammen anzeigen.** Auf Android läuft Thunderbird auch. Auf dem iPhone brauchst du eine andere Mail-App."
+    },
+    "alt:gmail:quickTake": {
+      "h": "70d2516e3116",
+      "t": "**Thunderbird** hält Offline-Gmail am Desktop über Konten, kostenlos. **Agent-Native Mail** gibt eine leichtere Web-Inbox auf demselben Gmail. **Gmail** passt weiter, wenn Tabs und Handy-Apps reichen."
     },
     "alt:gmail:overview": {
       "h": "ae0f644a424d",

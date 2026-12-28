@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:excel:lead": {
-      "h": "85d4f5088b5c",
-      "t": "Su informe mensual de ventas se ejecuta con una macro de Excel. Si se cambia a una hoja de cálculo gratuita, **¿seguirá funcionando la macro** o tendrá que volver a crearla?"
+      "h": "68701e3b0e72",
+      "t": "**Escribe MAR1 en Excel para Mac y se convierte en 1 de marzo; 00123, en 123.** Con 1-2, Calc lo mantiene como texto y Excel lo convierte en fecha."
+    },
+    "alt:excel:quickTake": {
+      "h": "77cde354da6b",
+      "t": "**LibreOffice Calc** cubre gratis la mayoría de funciones de Excel y ejecuta algunas macros. **GridCraft** se parece más a Excel. **Microsoft Excel** sigue siendo necesario para Power Query, macros y edición simultánea en directo."
     },
     "alt:excel:overview": {
       "h": "904586be472f",

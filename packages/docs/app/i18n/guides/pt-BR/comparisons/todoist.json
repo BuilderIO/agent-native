@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:todoist:lead": {
-      "h": "7201dfd56b5d",
-      "t": "Digite “ligar para o enquadrador toda terça-feira sim, outra não” e o Todoist transforma isso em uma tarefa recorrente. O Super Productivity pode ajudar você a **encaixar essa ligação em um dia corrido**, ou prefere compartilhar o projeto com alguém no Vikunja?"
+      "h": "1b769e0ac263",
+      "t": "**Nos casos verificados, o Super Productivity só entendia “every friday” com um @ na frente.** O Vikunja não consegue repetir na terceira sexta-feira."
+    },
+    "alt:todoist:quickTake": {
+      "h": "f01187816b14",
+      "t": "Escolha o **Super Productivity** para cobrar por hora e planejar em torno de estimativas. Use o **Vikunja** para projetos compartilhados no seu servidor. Mantenha o **Todoist** para listas já compartilhadas pelo telefone."
     },
     "alt:todoist:overview": {
       "h": "97bf149e0019",

@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:autocad:lead": {
-      "h": "3fd8c7739f15",
-      "t": "AutoCAD에서 전환하는 경우, 치수와 단위, 시트 레이아웃을 그대로 유지한 채 편집한 도면을 **다시 보낼 수 있나요**?"
+      "h": "abce945e8ea4",
+      "t": "**CADCraft의 해치는 구멍을 비워 두었고 저장된 DXF에서도 편집할 수 있었습니다.** 웹 에디션에서는 여전히 DWG가 아닌 DXF가 필요합니다."
+    },
+    "alt:autocad:quickTake": {
+      "h": "fb6188fd7565",
+      "t": "편집 가능한 DWG와 파일 여러 개에 걸친 시트 세트에는 **AutoCAD**. 혼자 쓰는 DXF 도면에는 **CADCraft**. 기호를 재사용하는 무료 시트에는 **LibreCAD**."
     },
     "alt:autocad:overview": {
       "h": "d018850a2c08",

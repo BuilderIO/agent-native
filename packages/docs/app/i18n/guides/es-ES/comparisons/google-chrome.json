@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:google-chrome:lead": {
-      "h": "ed87e51436a1",
-      "t": "Chrome resulta familiar y está ligado a tu cuenta de Google. **¿Pueden Firefox, Brave o Zen encargarse de tu navegación diaria sin perder lo importante?**"
+      "h": "96fc542d748f",
+      "t": "**Una razón para dejar Chrome es seguir usando una extensión de Chrome.** Chrome ofrece uBlock Origin Lite. Brave sigue ofreciendo la original en Ajustes, y Zen la ofrece durante la configuración cuando está disponible."
+    },
+    "alt:google-chrome:quickTake": {
+      "h": "cd74b4fedfab",
+      "t": "**Firefox** es el mejor todoterreno. ¿Conservar tus extensiones de Chrome? **Brave**. ¿Ahogado en pestañas? **Zen** tiene excelentes espacios de proyecto."
     },
     "alt:google-chrome:overview": {
       "h": "118cdc4a2902",
@@ -549,8 +553,8 @@
       "t": "Brave ofrece casi todo lo que hace Chrome y añade el bloqueo que le falta a Chrome. **Lo que no puede replicar es la cuenta de Google.**\n\nZen es un tipo de navegador distinto: destaca por organizar pestañas, pero no tiene aplicación para teléfonos. Firefox ofrece los complementos y la sincronización de Mozilla, con una interfaz diferente."
     },
     "cmp:google-chrome:takeaway": {
-      "h": "b29f9b0d9abb",
-      "t": "**Quédate con Chrome** si tus contraseñas, tu móvil y tu trabajo pasan todos por una Cuenta de Google, o si tu empresa gestiona tu navegador.\n\nCámbiate a Brave si lo que más quieres es que desaparezcan los anuncios. **Instala extensiones desde Chrome Web Store**, y puedes mantener Chrome instalado mientras compruebas los sitios de los que dependes.\n\nCámbiate a Zen si tu problema real es tener demasiadas pestañas y trabajas principalmente en un ordenador. Dos vídeos públicos con protección de copia se reprodujeron en un Mac con Zen 1.28b. No hemos probado servicios de suscripción en esa versión."
+      "h": "304a89c806d9",
+      "t": "Para la mayoría, empezaríamos con **Firefox**. Si tu trabajo depende de extensiones de Chrome, **Brave** facilita la transición. **Zen** es el que elegiríamos para gestionar decenas de pestañas en proyectos distintos. Si la estrecha integración de Google entre tus dispositivos te mantiene productivo, quédate con **Chrome**."
     },
     "cmp:google-chrome:method": {
       "h": "bbb7fa4a7171",

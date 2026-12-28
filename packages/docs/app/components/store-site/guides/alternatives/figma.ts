@@ -18,7 +18,9 @@ const designDocs = "https://www.agent-native.com/docs/template-design-features";
 export const figmaAlternatives: AlternativesGuide = {
   slug: "figma",
   keepAppOrder: true,
-  lead: "Your team’s buttons, layouts and prototypes are all in Figma. If you switch to a free design tool, **how much of that work comes with you?**",
+  lead: "**The hardest part of leaving Figma is that your team may be staying.** A design can look wrong in OpenPencil and still come back intact when a teammate opens it in Figma.",
+  quickTake:
+    "**OpenPencil** is our pick for a quick text change. **FigCraft** makes more sense for a solo prototype. Keep **Figma** for a team that edits the same file together.",
   overview:
     "FigCraft and OpenPencil let you start with a Figma file. Agent-Native Design starts with a description of the page you want to build.",
   original: {

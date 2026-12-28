@@ -1,8 +1,12 @@
 {
   "units": {
     "alt:figma:lead": {
-      "h": "8f04c37cc49b",
-      "t": "團隊的按鈕、版面和原型都在 Figma 裡。如果改用免費的設計工具，**有多少工作成果能跟著帶過去？**"
+      "h": "1f6881c712c1",
+      "t": "**離開 Figma 最難的一點是團隊可能留下來。** 設計在 OpenPencil 裡看起來不對勁，同事在 Figma 裡打開時仍可能完整回來。"
+    },
+    "alt:figma:quickTake": {
+      "h": "a531589bdd58",
+      "t": "**OpenPencil** 適合快速改文字。**FigCraft** 更適合一個人做原型。同一個檔案要一起編輯的團隊，留住 **Figma**。"
     },
     "alt:figma:overview": {
       "h": "3b33c0812f29",
