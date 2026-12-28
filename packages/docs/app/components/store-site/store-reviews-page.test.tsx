@@ -182,7 +182,11 @@ it("lists the credits its pictures need under the reviews, by app", () => {
   const by = "https://creativecommons.org/licenses/by/";
   for (const [name, credit, license] of [
     // oracle-change: The new PhotoCraft demo uses Foggy Mountains under CC BY-SA.
-    ["PhotoCraft", "Mr. Waleed Ahmed Khan", "https://creativecommons.org/licenses/by-sa/3.0/"],
+    [
+      "PhotoCraft",
+      "Mr. Waleed Ahmed Khan",
+      "https://creativecommons.org/licenses/by-sa/3.0/",
+    ],
     // oracle-change: Kdenlive now shows our own sunset and lighthouse recording.
     // oracle-change: The author and the license are two links.
     ["Shotcut", "anotherview, CC BY 3.0", by + "3.0/"],

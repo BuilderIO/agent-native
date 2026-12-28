@@ -486,7 +486,10 @@ export const t3: AppGuide = {
     ],
     [
       "We compared T3 Code 0.1.17 (Beta) with Conductor 0.107.2 in December 2026. We used the makers’ documentation and user reports alongside the checks below.\n\nFor this review we took a picture of T3 Code’s message box and timed it against Conductor. In a separate test, OpenCode 2.6.6 alone and through T3 Code 0.1.17 both fixed a CSV export without changing the existing filename or a note outside version control. A script supplied the retry and the fix. This didn’t count toward the grades.",
-      { text: "Claude Code in T3 Code and in a terminal", href: claudeWorkspaceEvidence },
+      {
+        text: "Claude Code in T3 Code and in a terminal",
+        href: claudeWorkspaceEvidence,
+      },
       ", ",
       {
         text: "OpenCode and T3 Code startup times",
