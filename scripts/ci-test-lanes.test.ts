@@ -833,6 +833,43 @@ test("a src-level file also claims same-named files in subfolders", () => {
   assert.equal(tests.find((x) => x.file === "src/index.spec.ts")?.weight, 5);
 });
 
+void test("keeps other packages off a lane occupied by one long test file", () => {
+  const files = ["editor", "a", "b", "c", "d"];
+  const timings = new Map<string, number>([
+    [`${WALL_RATIO_PREFIX}slides`, 0.25],
+  ]);
+  for (const file of files)
+    timings.set(`slides/${file}`, file === "editor" ? 120 : 10);
+  const tests = weighTests("slides", files, timings);
+  const work = [
+    {
+      name: "slides",
+      dir: "slides",
+      files: 40,
+      startup: 10,
+      shardable: true,
+      tests,
+    },
+    ...pkgs(["design", 60], ["plan", 20]),
+  ];
+  const lanes = partitionWeighted(work, 2, null);
+  assertFullCoverage(lanes, work);
+  const editor = lanes.find((lane) =>
+    lane.packageShards.some((shard) => shard.tests?.includes("slides/editor")),
+  );
+  assert.ok(editor);
+  assert.equal(editor.files, 130);
+  assert.deepEqual(editor.packages, []);
+  assert.deepEqual(
+    lanes
+      .flatMap((lane) =>
+        lane.packageShards.flatMap((shard) => shard.tests ?? []),
+      )
+      .sort(),
+    files.map((file) => `slides/${file}`).sort(),
+  );
+});
+
 test("packs short timed tests without paying for a runner per file", () => {
   const tests = Array.from({ length: 48 }, (_, index) => ({
     file: `file-${index}.spec.ts`,
