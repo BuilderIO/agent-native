@@ -597,8 +597,8 @@
       "t": "Cursor 和 Zed 可以同時執行多個代理程式。在 VS Code (OSS) 中，代理程式由擴充功能提供，因此可以透過擴充功能同時執行多個代理程式。"
     },
     "cmp:cursor:row:merge.note": {
-      "h": "21a9aef71ff6",
-      "t": "在 Cursor 中，無需 AI 即可直接在檔案內保留其中一方或雙方的變更。我們沒能開啟並排合併編輯器。VS Code (OSS) 會在結果上方顯示兩個版本。Zed 允許選擇任意一方或雙方。"
+      "h": "0bef89135d84",
+      "t": "在 Cursor 中，無需 AI 即可直接在檔案內保留其中一方或雙方的變更。啟用 Git 合併編輯器後，Cursor 會在可編輯結果上方並排顯示兩處變更。VS Code (OSS) 會在結果上方顯示兩個版本。Zed 允許選擇任意一方或雙方。"
     },
     "cmp:cursor:row:notebooks.note": {
       "h": "b2c673fb608e",

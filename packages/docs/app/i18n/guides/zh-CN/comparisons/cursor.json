@@ -597,8 +597,8 @@
       "t": "Cursor 和 Zed 都可以同时运行多个智能体。在 VS Code (OSS) 中，智能体由扩展提供，因此可以通过扩展同时运行多个智能体。"
     },
     "cmp:cursor:row:merge.note": {
-      "h": "21a9aef71ff6",
-      "t": "在 Cursor 中，无需 AI 即可直接在文件内保留其中一方或双方的更改。我们没能打开并排合并编辑器。VS Code (OSS) 会在结果上方显示两个版本。Zed 允许选择任意一方或双方。"
+      "h": "0bef89135d84",
+      "t": "在 Cursor 中，无需 AI 即可直接在文件内保留其中一方或双方的更改。启用 Git 合并编辑器后，Cursor 会在可编辑结果上方并排显示两处更改。VS Code (OSS) 会在结果上方显示两个版本。Zed 允许选择任意一方或双方。"
     },
     "cmp:cursor:row:notebooks.note": {
       "h": "b2c673fb608e",

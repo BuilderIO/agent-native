@@ -597,8 +597,8 @@
       "t": "Cursor und Zed können mehrere Agenten gleichzeitig ausführen. In VS Code (OSS) kommen Agenten aus Erweiterungen, sodass dort mehrere Agenten über diese Erweiterungen laufen können."
     },
     "cmp:cursor:row:merge.note": {
-      "h": "21a9aef71ff6",
-      "t": "In Cursor können Sie eine der beiden Änderungen oder beide direkt in der Datei übernehmen, ohne KI. Den Nebeneinander-Editor konnten wir nicht öffnen. VS Code (OSS) zeigt beide Versionen über dem Ergebnis. Mit Zed können Sie eine der beiden Seiten oder beide übernehmen."
+      "h": "0bef89135d84",
+      "t": "In Cursor können Sie eine der beiden Änderungen oder beide direkt in der Datei übernehmen, ohne KI. Mit aktiviertem Git-Merge-Editor zeigte Cursor beide Änderungen nebeneinander über dem bearbeitbaren Ergebnis an. VS Code (OSS) zeigt beide Versionen über dem Ergebnis. Mit Zed können Sie eine der beiden Seiten oder beide übernehmen."
     },
     "cmp:cursor:row:notebooks.note": {
       "h": "b2c673fb608e",

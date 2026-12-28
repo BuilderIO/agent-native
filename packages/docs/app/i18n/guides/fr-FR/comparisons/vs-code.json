@@ -705,8 +705,8 @@
       "t": "Panneaux divisés dans Zed."
     },
     "cmp:vs-code:gridIntro": {
-      "h": "9990a312e28a",
-      "t": "**Zed offre la plupart des fonctions de VS Code sans reprendre son code.** Vous perdez les extensions de VS Code, l’affichage côte à côte des conflits de fusion et le travail dans un navigateur. La prise en charge des notebooks est limitée.\n\nEn contrepartie, il est plus performant pour modifier de nombreux fichiers à la fois. **VS Code (OSS) partage le cœur open source de VS Code.**\n\nLa collaboration en direct, les conteneurs de développement et les raccourcis demandent simplement plus de configuration. **Cursor couvre la plupart des mêmes fonctions.** La gestion des conflits de fusion, la collaboration en direct, la redirection de ports et le travail dans un navigateur ne sont que partiellement pris en charge, et son code est fermé."
+      "h": "02fd9d3b0c9b",
+      "t": "**Zed offre la plupart des fonctions de VS Code sans reprendre son code.** Vous perdez les extensions de VS Code, l’affichage côte à côte des conflits de fusion et le travail dans un navigateur. La prise en charge des notebooks est limitée.\n\nEn contrepartie, il est plus performant pour modifier de nombreux fichiers à la fois. **VS Code (OSS) partage le cœur open source de VS Code.**\n\nLa collaboration en direct, les conteneurs de développement et les raccourcis demandent simplement plus de configuration. **Cursor couvre la plupart des mêmes fonctions.** La collaboration en direct, la redirection de ports et le travail dans un navigateur ne sont que partiellement pris en charge, et son code est fermé."
     },
     "cmp:vs-code:takeaway": {
       "h": "641daa1c8eb8",
@@ -785,8 +785,8 @@
       "t": "VS Code, Zed et Cursor peuvent exécuter plusieurs agents à la fois. Dans VS Code (OSS), les agents proviennent d’extensions, ce qui permet d’en exécuter plusieurs par ce biais."
     },
     "cmp:vs-code:row:merge.note": {
-      "h": "bd38f5812cd7",
-      "t": "VS Code et VS Code (OSS) affichent les deux versions au-dessus du résultat. Zed signale le conflit dans le fichier et vous permet de choisir l’un des côtés ou les deux. Dans Cursor, vous pouvez conserver l’une ou l’autre modification, ou les deux, directement dans le fichier, sans IA. Nous n’avons pas pu ouvrir l’éditeur côte à côte."
+      "h": "f7ba1921560a",
+      "t": "VS Code et VS Code (OSS) affichent les deux versions au-dessus du résultat. Zed signale le conflit dans le fichier et vous permet de choisir l’un des côtés ou les deux. Dans Cursor, vous pouvez conserver l’une ou l’autre modification, ou les deux, directement dans le fichier, sans IA. Une fois l’éditeur de fusion Git activé, Cursor a affiché les deux modifications côte à côte au-dessus du résultat modifiable."
     },
     "cmp:vs-code:row:notebooks.note": {
       "h": "2a1142ad1eae",

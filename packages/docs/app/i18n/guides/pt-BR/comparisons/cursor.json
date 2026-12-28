@@ -597,8 +597,8 @@
       "t": "Cursor e Zed podem executar mais de um agente ao mesmo tempo. No VS Code (OSS), os agentes vêm de extensões, então vários podem ser executados por meio delas."
     },
     "cmp:cursor:row:merge.note": {
-      "h": "21a9aef71ff6",
-      "t": "No Cursor, você pode manter qualquer uma das alterações ou ambas diretamente no arquivo, sem IA. Não conseguimos abrir o editor lado a lado. O VS Code (OSS) mostra as duas versões acima do resultado. O Zed permite escolher qualquer um dos lados ou ambos."
+      "h": "0bef89135d84",
+      "t": "No Cursor, você pode manter qualquer uma das alterações ou ambas diretamente no arquivo, sem IA. Com o editor de mesclagem do Git ativado, o Cursor mostrou ambas as alterações lado a lado acima do resultado editável. O VS Code (OSS) mostra as duas versões acima do resultado. O Zed permite escolher qualquer um dos lados ou ambos."
     },
     "cmp:cursor:row:notebooks.note": {
       "h": "b2c673fb608e",

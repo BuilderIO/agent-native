@@ -705,8 +705,8 @@
       "t": "Painéis divididos no Zed."
     },
     "cmp:vs-code:gridIntro": {
-      "h": "9990a312e28a",
-      "t": "**O Zed oferece a maior parte do que o VS Code faz sem usar o código dele.** Você abre mão das extensões do VS Code, da visualização lado a lado dos conflitos de mesclagem e do trabalho no navegador. O suporte a notebooks também é limitado.\n\nEm compensação, ele é melhor para editar vários arquivos de uma vez. **O VS Code (OSS) compartilha o núcleo de código aberto do VS Code.**\n\nA colaboração ao vivo, os contêineres de desenvolvimento e os atalhos exigem mais configuração. **O Cursor cobre quase os mesmos recursos.** O suporte a conflitos de mesclagem, colaboração ao vivo, encaminhamento de portas e trabalho no navegador é parcial, e seu código é fechado."
+      "h": "02fd9d3b0c9b",
+      "t": "**O Zed oferece a maior parte do que o VS Code faz sem usar o código dele.** Você abre mão das extensões do VS Code, da visualização lado a lado dos conflitos de mesclagem e do trabalho no navegador. O suporte a notebooks também é limitado.\n\nEm compensação, ele é melhor para editar vários arquivos de uma vez. **O VS Code (OSS) compartilha o núcleo de código aberto do VS Code.**\n\nA colaboração ao vivo, os contêineres de desenvolvimento e os atalhos exigem mais configuração. **O Cursor cobre quase os mesmos recursos.** O suporte a colaboração ao vivo, encaminhamento de portas e trabalho no navegador é parcial, e seu código é fechado."
     },
     "cmp:vs-code:takeaway": {
       "h": "641daa1c8eb8",
@@ -785,8 +785,8 @@
       "t": "VS Code, Zed e Cursor podem executar mais de um agente ao mesmo tempo. No VS Code (OSS), os agentes vêm de extensões, então várias delas podem executá-los."
     },
     "cmp:vs-code:row:merge.note": {
-      "h": "bd38f5812cd7",
-      "t": "O VS Code e o VS Code (OSS) mostram as duas versões acima do resultado. O Zed marca o conflito no arquivo e permite escolher qualquer um dos lados ou ambos. No Cursor, você pode manter qualquer uma das alterações ou ambas diretamente no arquivo, sem IA. Não conseguimos abrir o editor lado a lado."
+      "h": "f7ba1921560a",
+      "t": "O VS Code e o VS Code (OSS) mostram as duas versões acima do resultado. O Zed marca o conflito no arquivo e permite escolher qualquer um dos lados ou ambos. No Cursor, você pode manter qualquer uma das alterações ou ambas diretamente no arquivo, sem IA. Com o editor de mesclagem do Git ativado, o Cursor mostrou ambas as alterações lado a lado acima do resultado editável."
     },
     "cmp:vs-code:row:notebooks.note": {
       "h": "2a1142ad1eae",

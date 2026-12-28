@@ -705,8 +705,8 @@
       "t": "Geteilte Ansichten in Zed."
     },
     "cmp:vs-code:gridIntro": {
-      "h": "9990a312e28a",
-      "t": "**Zed bietet fast alles, was VS Code kann, ohne dessen Code zu übernehmen.** Verzichten müssen Sie auf die Erweiterungen von VS Code, eine nebeneinander angeordnete Ansicht von Merge-Konflikten und die Arbeit im Browser. Notebooks sind nur eingeschränkt verfügbar.\n\nDafür ist Zed besser darin, viele Dateien auf einmal zu bearbeiten. **VS Code (OSS) nutzt denselben Open-Source-Kern wie VS Code.**\n\nLive-Zusammenarbeit, Entwicklungscontainer und Tastenkürzel erfordern lediglich mehr Einrichtung. **Cursor deckt den Großteil derselben Funktionen ab.** Merge-Konflikte, Live-Zusammenarbeit, Portweiterleitung und die Arbeit im Browser werden nur teilweise unterstützt, und der Code ist geschlossen."
+      "h": "02fd9d3b0c9b",
+      "t": "**Zed bietet fast alles, was VS Code kann, ohne dessen Code zu übernehmen.** Verzichten müssen Sie auf die Erweiterungen von VS Code, eine nebeneinander angeordnete Ansicht von Merge-Konflikten und die Arbeit im Browser. Notebooks sind nur eingeschränkt verfügbar.\n\nDafür ist Zed besser darin, viele Dateien auf einmal zu bearbeiten. **VS Code (OSS) nutzt denselben Open-Source-Kern wie VS Code.**\n\nLive-Zusammenarbeit, Entwicklungscontainer und Tastenkürzel erfordern lediglich mehr Einrichtung. **Cursor deckt den Großteil derselben Funktionen ab.** Live-Zusammenarbeit, Portweiterleitung und die Arbeit im Browser werden nur teilweise unterstützt, und der Code ist geschlossen."
     },
     "cmp:vs-code:takeaway": {
       "h": "641daa1c8eb8",
@@ -785,8 +785,8 @@
       "t": "VS Code, Zed und Cursor können mehr als einen Agenten gleichzeitig ausführen. In VS Code (OSS) kommen Agenten aus Erweiterungen, sodass mehrere über diese Erweiterungen laufen können."
     },
     "cmp:vs-code:row:merge.note": {
-      "h": "bd38f5812cd7",
-      "t": "VS Code und VS Code (OSS) zeigen beide Versionen über dem Ergebnis. Zed markiert den Konflikt in der Datei und lässt Sie eine der beiden Seiten oder beide übernehmen. In Cursor können Sie eine der beiden Änderungen oder beide direkt in der Datei übernehmen, ohne KI. Den Nebeneinander-Editor konnten wir nicht öffnen."
+      "h": "f7ba1921560a",
+      "t": "VS Code und VS Code (OSS) zeigen beide Versionen über dem Ergebnis. Zed markiert den Konflikt in der Datei und lässt Sie eine der beiden Seiten oder beide übernehmen. In Cursor können Sie eine der beiden Änderungen oder beide direkt in der Datei übernehmen, ohne KI. Mit aktiviertem Git-Merge-Editor zeigte Cursor beide Änderungen nebeneinander über dem bearbeitbaren Ergebnis an."
     },
     "cmp:vs-code:row:notebooks.note": {
       "h": "2a1142ad1eae",
