@@ -389,8 +389,8 @@
       "t": "Os plugins do Figma não funcionam no FigCraft, que tem um sistema próprio de plugins, com poucas opções."
     },
     "rev:figcraft:note:libraries": {
-      "h": "d0d021329560",
-      "t": "O FigCraft oferece suporte a bibliotecas por meio de um servidor de equipe. A versão que você instala aqui bloqueia essa conexão, e não conseguimos anexar um arquivo de biblioteca local."
+      "h": "b63cc8e07db5",
+      "t": "O FigCraft oferece suporte a bibliotecas por meio de um servidor de equipe. A versão que você instala aqui bloqueia essa conexão, e não conseguimos verificar a reutilização em um segundo arquivo."
     },
     "rev:figcraft:note:live-editing": {
       "h": "3c927b554c26",
@@ -533,8 +533,8 @@
       "t": "O alfa do **FigCraft** permite ligar telas em um protótipo. Sem colaboração ao vivo, combinem quem fica com o arquivo mais recente."
     },
     "rev:figcraft:method[4][0]": {
-      "h": "cde22e985d96",
-      "t": "Não testamos uma sessão ao vivo nem um servidor de equipe. No navegador, foi possível publicar um componente dentro de um arquivo, mas não adicionar uma biblioteca local."
+      "h": "633552895306",
+      "t": "Não testamos uma sessão ao vivo nem um servidor de equipe. No navegador, foi possível publicar um componente dentro de um arquivo, mas não conseguimos verificar a reutilização em um segundo arquivo."
     },
     "rev:figcraft:method[5][0]": {
       "h": "55d34d7a01f2",

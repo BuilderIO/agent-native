@@ -57,20 +57,20 @@
       "t": "Um colega pode editar o PNG que você enviou? No **Excalidraw**, isso depende de incorporar ou não a cena."
     },
     "rev:excalidraw:v.good[0]": {
+      "h": "555a465df623",
+      "t": "**Convidados entram por link e desenham sem precisar de conta.**"
+    },
+    "rev:excalidraw:v.good[1]": {
       "h": "4b5cfbc59391",
       "t": "**Comece com um esboço.** Converta um fluxograma Mermaid curto em formas que você pode editar."
     },
-    "rev:excalidraw:v.good[1]": {
+    "rev:excalidraw:v.good[2]": {
       "h": "c9252bcad33f",
       "t": "**Destaque uma decisão.** Mude a cor e o contorno de uma única caixa sem alterar o estilo do diagrama inteiro."
     },
-    "rev:excalidraw:v.good[2]": {
+    "rev:excalidraw:v.good[3]": {
       "h": "835b33fd8dac",
       "t": "**Compartilhe uma cópia estática.** As exportações em PNG e SVG permitem que alguém veja o diagrama sem abrir o editor."
-    },
-    "rev:excalidraw:v.good[3]": {
-      "h": "1077e26aa124",
-      "t": "**Continue de onde parou.** Uma caixa movida e as setas conectadas a ela permaneceram no lugar após recarregar a página."
     },
     "rev:excalidraw:v.bad[0]": {
       "h": "762f7a76d504",
@@ -583,6 +583,10 @@
     "rev:excalidraw:quickTake": {
       "h": "882c939979ab",
       "t": "Escolha o **Excalidraw** para esboços compartilhados rápidos. Oficinas gratuitas precisam de outra forma de votar e controlar o tempo."
+    },
+    "rev:excalidraw:v.good[4]": {
+      "h": "1077e26aa124",
+      "t": "**Continue de onde parou.** Uma caixa movida e as setas conectadas a ela permaneceram no lugar após recarregar a página."
     }
   }
 }

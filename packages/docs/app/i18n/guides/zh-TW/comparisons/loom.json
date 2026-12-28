@@ -445,8 +445,8 @@
       "t": "**不行。** Loom 免費 Starter 方案不提供下載，規劃搬移影片前請先確認。"
     },
     "cmp:loom:qa[3][2]": {
-      "h": "ff4a24fdec0c",
-      "t": "ScreenOtter 的 Loom 評測，2026 年 12 月 10 日。ScreenOtter 也推出競爭對手的錄影工具"
+      "h": "676652a6fbce",
+      "t": "Loom 定價頁面"
     },
     "cmp:loom:qa[4][0]": {
       "h": "7867c68be30b",
@@ -655,6 +655,14 @@
     "cmp:loom:speed[Agent-Native Clips]": {
       "h": "039d88dd4483",
       "t": "Clips 是我們製作的。我們比較了兩款線上服務。Loom 的開始時間包含倒數計時。Clips 的錄影分數為 76.0，接近 B/C 的分界線。Cap 的評分針對與 Loom 比較的錄影表現。"
+    },
+    "alt:loom:app:clips.rev.bad[2]": {
+      "h": "c7938ecd1859",
+      "t": "**編輯器目前仍是預覽版。** 你必須先手動開啟，而且在無聲影片上進行剪裁時失敗了。"
+    },
+    "alt:loom:app:clips.rev.bad[3]": {
+      "h": "1a8f47faf66d",
+      "t": "**較長的剪輯可能無法匯出。** MP4 是由瀏覽器產生的，超過十分鐘後可能會耗盡記憶體。"
     }
   }
 }

@@ -69,16 +69,16 @@
       "t": "**逐条审核修改。**每位审阅者都有专属颜色，页面上方提供“接受”和“拒绝”选项。"
     },
     "rev:onlyoffice:v.bad[0]": {
+      "h": "42ec13dd00d7",
+      "t": "**数千次替换非常慢。** 它打开一份 836,000 词的文档比 Word 更快，但替换 5,168 个匹配项花了五分多钟，而 Word 仅用四秒。"
+    },
+    "rev:onlyoffice:v.bad[1]": {
       "h": "871ed1eb5eee",
       "t": "**实时协作编辑需要共享服务。** ONLYOFFICE 提供 2 GB 免费的官方云空间，您也可以连接 Nextcloud 或自建服务器。我们在自建的 ONLYOFFICE Docs 服务器上用两个浏览器会话共同编辑了一份 Word 文档。我们尚未测试 Desktop Editors 中的共同创作功能。"
     },
-    "rev:onlyoffice:v.bad[1]": {
+    "rev:onlyoffice:v.bad[2]": {
       "h": "866668be691b",
       "t": "**本地邮件合并和 VBA 宏仍用 Word。**ONLYOFFICE 仅为在线文档提供邮件合并功能，且其宏使用 JavaScript。"
-    },
-    "rev:onlyoffice:v.bad[2]": {
-      "h": "9656bc3fde6c",
-      "t": "有人反馈**给单个词和短语设置样式有困难**。"
     },
     "rev:onlyoffice:win.alt": {
       "h": "b3aa44bb9092",
@@ -715,6 +715,10 @@
     "rev:onlyoffice:quickTake": {
       "h": "f4dede00ccaa",
       "t": "独自离线使用 **ONLYOFFICE Document Editor**。共同编辑需要已连接的服务或服务器。"
+    },
+    "rev:onlyoffice:v.bad[3]": {
+      "h": "9656bc3fde6c",
+      "t": "有人反馈**给单个词和短语设置样式有困难**。"
     }
   }
 }

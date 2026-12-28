@@ -81,16 +81,16 @@
       "t": "**它免费，可在 Windows、Mac 和 Linux 上运行。** 还有浏览器版本，你也可以添加模组，例如突出显示两个工作表之间差异的模组。"
     },
     "rev:gridcraft:v.bad[0]": {
+      "h": "f84c599ed4ee",
+      "t": "**粘贴大型表格前请先更新。** 在 0.2.2395 之前的 Agent-Native Desktop 版本中，使用 Command-V 粘贴可能会静默丢失大部分行。"
+    },
+    "rev:gridcraft:v.bad[1]": {
       "h": "c758de5c365d",
       "t": "**删除筛选后的行可能会丢失数据。** GridCraft 的开发者表示，隐藏的行也会一起删除。筛选开启时请不要删除行。"
     },
-    "rev:gridcraft:v.bad[1]": {
+    "rev:gridcraft:v.bad[2]": {
       "h": "523105374ee9",
       "t": "**大多数工作簿的外观都变了**，尽管编辑内容保存了下来。一位用户表示，即使使用 Save As，也无法保存 CSV 文件。"
-    },
-    "rev:gridcraft:v.bad[2]": {
-      "h": "0e12f21870e3",
-      "t": "**团队工作簿请继续用 Excel。** GridCraft 无法运行 Excel 宏、刷新 Power Query，也不支持多人同时编辑同一个文件。"
     },
     "rev:gridcraft:slides[0].alt": {
       "h": "d3fd1ebdf58a",
@@ -855,6 +855,10 @@
     "orig:excel:perf.short[aa369bfccc60]": {
       "h": "f3380f7b44bd",
       "t": "粘贴"
+    },
+    "rev:gridcraft:v.bad[3]": {
+      "h": "0e12f21870e3",
+      "t": "**团队工作簿请继续用 Excel。** GridCraft 无法运行 Excel 宏、刷新 Power Query，也不支持多人同时编辑同一个文件。"
     }
   }
 }

@@ -5,8 +5,8 @@
       "t": "**Nextcloud 需要服务器来提供 Dropbox 式分享链接。** Syncthing 无需中央服务器，把副本放在你的电脑上。"
     },
     "alt:dropbox:quickTake": {
-      "h": "e340312492e8",
-      "t": "**Dropbox** 客户每天打开分享链接时用。**Nextcloud** 要那些链接加服务器在线副本时用。**Syncthing** 自己电脑间私密同步时用。"
+      "h": "d0a0fef6ca17",
+      "t": "**Google Drive** 适合发给任何人都能打开的链接。**Nextcloud** 适合从自己的服务器分享文件。**Syncthing** 适合自己电脑间私密同步。"
     },
     "alt:dropbox:overview": {
       "h": "b6464aff823a",

@@ -69,16 +69,16 @@
       "t": "**Revise as edições uma de cada vez.** Cada revisor recebe uma cor, e as opções Accept e Reject ficam acima da página."
     },
     "rev:onlyoffice:v.bad[0]": {
+      "h": "42ec13dd00d7",
+      "t": "**Milhares de substituições são muito lentas.** Ele abriu um documento de 836.000 palavras mais rápido que o Word, mas substituir 5.168 correspondências levou mais de cinco minutos contra quatro segundos do Word."
+    },
+    "rev:onlyoffice:v.bad[1]": {
       "h": "871ed1eb5eee",
       "t": "**A edição ao vivo exige um serviço compartilhado.** O ONLYOFFICE oferece nuvem própria com 2 GB grátis, ou você pode conectar o Nextcloud ou seu próprio servidor. Editamos juntos um documento do Word em duas sessões de navegador no nosso próprio servidor ONLYOFFICE Docs. Não testamos a coautoria no Desktop Editors."
     },
-    "rev:onlyoffice:v.bad[1]": {
+    "rev:onlyoffice:v.bad[2]": {
       "h": "866668be691b",
       "t": "**Use o Word para mala direta local e macros VBA.** O ONLYOFFICE lista a mala direta apenas para documentos online, e suas macros usam JavaScript."
-    },
-    "rev:onlyoffice:v.bad[2]": {
-      "h": "9656bc3fde6c",
-      "t": "Uma pessoa teve **dificuldade para estilizar palavras e frases individuais**."
     },
     "rev:onlyoffice:win.alt": {
       "h": "b3aa44bb9092",
@@ -715,6 +715,10 @@
     "rev:onlyoffice:quickTake": {
       "h": "f4dede00ccaa",
       "t": "Use o **ONLYOFFICE Document Editor** offline por conta própria. Editar juntos exige um serviço ou servidor conectado."
+    },
+    "rev:onlyoffice:v.bad[3]": {
+      "h": "9656bc3fde6c",
+      "t": "Uma pessoa teve **dificuldade para estilizar palavras e frases individuais**."
     }
   }
 }

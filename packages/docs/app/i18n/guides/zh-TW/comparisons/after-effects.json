@@ -663,6 +663,22 @@
     "alt:after-effects:app:effectcraft.slides[3].clip.alt": {
       "h": "95daf58e058b",
       "t": "EffectCraft 時間軸下方的圖表檢視，曲線上有速度控制點。"
+    },
+    "orig:after-effects:ch[0].fit": {
+      "h": "8932a3f505ba",
+      "t": "適合在 Mac 與 Windows 上製作動態圖形，個人使用免費但非開源"
+    },
+    "orig:after-effects:ch[1].fit": {
+      "h": "1d8afc4da2b4",
+      "t": "適合製作 3D 標題與合成，免費且開源"
+    },
+    "orig:after-effects:ch[2].fit": {
+      "h": "54eee91fdcc6",
+      "t": "適合節點式合成，免費且開源"
+    },
+    "orig:after-effects:ch[3].fit": {
+      "h": "6a2c0dfc3d29",
+      "t": "適合製作動態圖形與合成，免費但非開源"
     }
   }
 }

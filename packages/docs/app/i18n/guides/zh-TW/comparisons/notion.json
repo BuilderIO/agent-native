@@ -619,6 +619,14 @@
     "cmp:notion:row:relations.note": {
       "h": "41a1f1ecb79c",
       "t": "在 AppFlowy 中，我們開啟了 Two-way relation 並將一筆訂單關聯到一項產品。重新命名產品後，訂單立刻更新，且重新啟動後雙向關聯仍保留。"
+    },
+    "orig:notion:ch[1].fit": {
+      "h": "c07ad4db3a6c",
+      "t": "適合可在自家伺服器備份的筆記與資料庫；提供免費方案，原始碼可見但非採用開源授權"
+    },
+    "orig:notion:ch[2].fit": {
+      "h": "6caea1fe99ab",
+      "t": "適合免費且開源的大綱筆記"
     }
   }
 }

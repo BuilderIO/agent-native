@@ -85,8 +85,8 @@
       "t": "Superhuman 网站"
     },
     "alt:superhuman:app:thunderbird.intro": {
-      "h": "12ef13b151f9",
-      "t": "Thunderbird 是 Mozilla 出品的一款免费桌面邮件应用，**兼容 Gmail 和 Microsoft 365，并可离线保留副本**。在片段中，Order 已经在 Quick Filter 中，并选中了 24 封虚构邮件，Tag 1 Important 可以手动把选中行变成红色。Remove All Tags 随后会清除选区上的所有标签，这只是整理邮件的辅助功能，不是自动规则。"
+      "h": "961811936345",
+      "t": "Thunderbird 是 Mozilla 出品的一款免费桌面邮件应用，**兼容 Gmail 和 Microsoft 365，并可离线保留副本**。"
     },
     "alt:superhuman:app:thunderbird.slides[0].alt": {
       "h": "1e0045b3a19c",
@@ -313,8 +313,8 @@
       "t": "Agent-Native Mail 可以复制对话链接。我们没有找到在对话中发表评论的功能。Thunderbird 可以复制邮件链接，但该链接会在邮件应用中打开，而不是在网页上打开，也无法在其中发表评论。"
     },
     "cmp:superhuman:row:gmail.note": {
-      "h": "78e7cd649e9a",
-      "t": "我们的 Mail 页面说你能继续用 Gmail 账户。Thunderbird 连 Gmail 账户，显示它的“All Mail”文件夹。"
+      "h": "d25fa1e5796a",
+      "t": "我们在 Superhuman 中打开并搜索了一个 Gmail 收件箱。Agent-Native Mail 也兼容 Gmail。Thunderbird 可连接 Gmail 账户并显示其“All Mail”文件夹。"
     },
     "cmp:superhuman:row:m365.note": {
       "h": "7f61741686d3",

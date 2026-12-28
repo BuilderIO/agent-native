@@ -663,6 +663,22 @@
     "alt:after-effects:app:effectcraft.slides[3].clip.alt": {
       "h": "95daf58e058b",
       "t": "EffectCraft 的时间轴下方打开着图表视图，曲线上显示速度控制柄。"
+    },
+    "orig:after-effects:ch[0].fit": {
+      "h": "8932a3f505ba",
+      "t": "适合在 Mac 和 Windows 上制作动态图形，个人免费但非开源"
+    },
+    "orig:after-effects:ch[1].fit": {
+      "h": "1d8afc4da2b4",
+      "t": "适合制作 3D 标题与合成，免费且开源"
+    },
+    "orig:after-effects:ch[2].fit": {
+      "h": "54eee91fdcc6",
+      "t": "适合基于节点的合成，免费且开源"
+    },
+    "orig:after-effects:ch[3].fit": {
+      "h": "6a2c0dfc3d29",
+      "t": "适合动态图形与合成，免费但非开源"
     }
   }
 }

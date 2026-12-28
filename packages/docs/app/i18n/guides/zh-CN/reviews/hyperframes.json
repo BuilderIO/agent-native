@@ -285,8 +285,8 @@
       "t": "HyperFrames 能导出透明标题吗？"
     },
     "rev:hyperframes:qa[3][1]": {
-      "h": "06644c8444ec",
-      "t": "**可以，支持 MOV 或 WebM。** 将背景留空；如果要导入 Premiere Pro、Final Cut Pro 或 DaVinci Resolve，请选择 MOV。\n\nMP4 会填满背景。我们自己只导出过 MP4。"
+      "h": "14b46dc1eacd",
+      "t": "**可以，支持 MOV 或 WebM。** 将背景留空；如果要导入 Premiere Pro、Final Cut Pro 或 DaVinci Resolve，请选择 MOV。\n\nMP4 会填满背景。"
     },
     "rev:hyperframes:qa[3][2]": {
       "h": "33d427a3b2a4",

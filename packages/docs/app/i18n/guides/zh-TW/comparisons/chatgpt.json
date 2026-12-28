@@ -5,8 +5,8 @@
       "t": "**離開 ChatGPT 不等於從空白聊天記錄開始。** 你更願意在自己的筆記型電腦上運行下一場對話，還是讓別人託管？"
     },
     "alt:chatgpt:quickTake": {
-      "h": "4c2f21bd045e",
-      "t": "**Open WebUI** 用自己的伺服器、記憶和定時提示。**Jan** 用無需伺服器的本機模型。**ChatGPT** 用圖像、即時視訊和手機應用。"
+      "h": "f2f1222e2494",
+      "t": "**Open WebUI** 適合自己的伺服器、記憶和定時提示。**Jan** 適合無需伺服器的本機模型。**Gemini** 適合免登入快速文字提問。**ChatGPT** 適合圖像、即時視訊和手機應用程式。"
     },
     "alt:chatgpt:overview": {
       "h": "e7de0c28406c",
@@ -739,6 +739,38 @@
     "cmp:chatgpt:speed[Open WebUI]": {
       "h": "5ec5824b87f1",
       "t": "此評分針對與 ChatGPT 比較的草稿編輯。與 Jan 的已儲存對話測試使用了不同的 Mac 和不同的工作。"
+    },
+    "orig:chatgpt:ch[1].chk": {
+      "h": "7c05274264fb",
+      "t": "2026 年 12 月"
+    },
+    "orig:chatgpt:ch[3].chk": {
+      "h": "7c05274264fb",
+      "t": "2026 年 12 月"
+    },
+    "orig:chatgpt:ch[1].fit": {
+      "h": "f8056a0c6fb5",
+      "t": "適合在免費託管聊天中建立檔案或執行程式碼。它並非開放原始碼"
+    },
+    "orig:chatgpt:ch[1].src": {
+      "h": "cc78c77260ce",
+      "t": "Claude 定價"
+    },
+    "orig:chatgpt:ch[2].fit": {
+      "h": "924664657f7e",
+      "t": "適合使用 Microsoft 帳戶在額度內免費對話；它並非開源"
+    },
+    "orig:chatgpt:ch[3].fit": {
+      "h": "2e8354e46825",
+      "t": "適合在自己的電腦上執行模型，家用與工作皆免費；該應用程式並非開源"
+    },
+    "orig:chatgpt:ch[3].src": {
+      "h": "15ac130efe5c",
+      "t": "LM Studio 的免費使用聲明"
+    },
+    "orig:chatgpt:ch[4].fit": {
+      "h": "6ab59ef1b36b",
+      "t": "適合無需帳戶即可在裝置上執行的免費開源桌面應用程式"
     }
   }
 }

@@ -417,8 +417,8 @@
       "t": "仅接受 DOT 文本"
     },
     "alt:omnigraffle:compat.table.row[1].c[2]": {
-      "h": "426e49e6dc8e",
-      "t": "你无法在 Graphviz Online 中拖动方框，因此需要编辑 DOT 文本或切换布局。OmniGraffle 标注支持部分 DOT 导入，**但我们试用的文件无法打开**。"
+      "h": "e2b3aa70d4fd",
+      "t": "你无法在 Graphviz Online 中拖动方框，因此需要编辑 DOT 文本或切换布局。OmniGraffle 7.26.1 导入了我们的 DOT 文件及其标签，不过它只支持该语言的一部分。"
     },
     "orig:omnigraffle:win.alt": {
       "h": "49189b596706",

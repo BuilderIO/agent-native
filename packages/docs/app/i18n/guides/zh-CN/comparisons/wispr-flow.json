@@ -38,8 +38,8 @@
       "t": "**模型训练在 Free 和 Pro 上默认开启。** Wispr 帮助中心表示，除非你在 Settings > Data and Privacy 中关掉，或在注册时选择 Don't use my data for training，否则默认开启。"
     },
     "alt:wispr-flow:orig.rev.bad[2]": {
-      "h": "41b2fbce16fb",
-      "t": "**此处引用的错误率来自竞品。** 测试由单人朗读 525 条合成提示词完成。你的实际结果可能会有所不同。"
+      "h": "38ebd288a398",
+      "t": "**免费套餐会用完。** Free 包含每周听写额度。Pro 每月 $15，或按年计费时每月 $12。"
     },
     "alt:wispr-flow:orig.rev.bad[3]": {
       "h": "38ebd288a398",

@@ -9,8 +9,8 @@
       "t": "Verificado em dezembro de 2026 · T3 Code 0.1.17 (Beta) · Mac, Windows e Linux"
     },
     "rev:t3:intro": {
-      "h": "1241838f7065",
-      "t": "T3 Code é uma caixa de entrada gratuita para agentes de programação, com apps para celular para você acompanhar o trabalho quando estiver longe. **O que mantém o trabalho em andamento depois que você fecha o notebook?**"
+      "h": "cc64a89e0283",
+      "t": "T3 Code é uma caixa de entrada gratuita para agentes de programação, com apps para celular para você acompanhar o trabalho quando estiver longe. O Agent-Native Desktop, que desenvolvemos, é baseado no T3 Code. **O que mantém o trabalho em andamento depois que você fecha o notebook?**"
     },
     "rev:t3:choice": {
       "h": "1bacb52c602f",
@@ -45,8 +45,8 @@
       "t": "Os dois aplicativos permitem executar agentes lado a lado, revisar as edições e mesclar uma solicitação de pull. **O que você perde é o Conductor Cloud.** Para fechar o laptop enquanto uma tarefa está em execução, você precisa rodar o T3 Code em outro computador ou servidor que fique ligado."
     },
     "rev:t3:takeaway": {
-      "h": "c511634880e0",
-      "t": "**Troque para o T3 Code se você trabalha no Windows ou Linux**, usa um celular Android ou quer um aplicativo de código aberto que possa modificar.\n\n**Continue com o Conductor se quiser agentes trabalhando na nuvem** sem precisar cuidar de um computador, ou se gostar de ter as últimas etapas antes de um merge organizadas para você.\n\nOs dois são gratuitos no seu próprio computador, então você pode experimentar o T3 Code por uma semana antes de decidir.\n\nO Agent-Native Desktop, que desenvolvemos, é baseado no T3 Code."
+      "h": "f5dd9d0d9863",
+      "t": "**Troque para o T3 Code se você trabalha no Windows ou Linux**, usa um celular Android ou quer um aplicativo de código aberto que possa modificar.\n\n**Continue com o Conductor se quiser agentes trabalhando na nuvem** sem precisar cuidar de um computador, ou se gostar de ter as últimas etapas antes de um merge organizadas para você.\n\nOs dois são gratuitos no seu próprio computador, então você pode experimentar o T3 Code por uma semana antes de decidir."
     },
     "rev:t3:activity": {
       "h": "f49a95f4f536",

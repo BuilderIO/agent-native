@@ -373,8 +373,8 @@
       "t": "NoteCraft 自家的桌面應用程式可以匯入 OneNote 筆記本，但**搬移時圖片和筆跡可能會改變**。AFFiNE 將 OneNote 匯入功能標示為實驗性。"
     },
     "cmp:onenote:takeaway": {
-      "h": "e5317e3a5eb6",
-      "t": "**請選擇 NoteCraft 的桌面應用程式來開啟舊筆記本**，並將頁面存放在你可備份的資料夾中。**若要重新開始，請選擇 AFFiNE**，它混合了寫作與草圖。若需要共用筆記本，或筆跡必須恰好停留在你寫下的位置，請保留 OneNote。\n\n在取得屬於學校或雇主的筆記本副本之前，請先向他們確認。"
+      "h": "88715362d6b9",
+      "t": "**請從開發商處下載 NoteCraft 桌面應用程式來開啟舊筆記本**，並將頁面存放在你可備份的資料夾中。Get 安裝的版本在匯出時失敗了。**若要重新開始，請選擇 AFFiNE**，它混合了寫作與草圖。若需要共用筆記本，或筆跡必須恰好停留在你寫下的位置，請保留 OneNote。\n\n在取得屬於學校或雇主的筆記本副本之前，請先向他們確認。"
     },
     "cmp:onenote:method": {
       "h": "650d249611a6",
@@ -401,16 +401,16 @@
       "t": "NoteCraft 桌面應用程式能錄音，但 Agent-Native 版不能。AFFiNE 能錄會議，但只限 Mac。"
     },
     "cmp:onenote:row:ink-to-text.note": {
-      "h": "391dee083b2b",
-      "t": "OneNote 桌面版應用程式可以將筆跡轉換為輸入文字。在我們的 Mac 上，兩次選擇「Ink to Text」都導致 Agent-Native 中的 NoteCraft 0.0.42 當機。我們已儲存的筆畫保留了下來，但並沒有轉換成文字。AFFiNE 的白板筆刷工具列只能調整筆畫寬度與顏色，將筆畫轉換為純文字時只會輸出「Brush Stroke」，並不會辨識手寫內容。"
+      "h": "8f5f29c0adc9",
+      "t": "OneNote 桌面版應用程式可以將筆跡轉換為輸入文字。在 Mac 上，兩次選擇「Ink to Text」都導致 Agent-Native 中的 NoteCraft 0.0.42 當機。我們已儲存的筆畫保留了下來，但並沒有轉換成文字。AFFiNE 的白板筆刷工具列只能調整筆畫寬度與顏色，將筆畫轉換為純文字時只會輸出「Brush Stroke」，並不會辨識手寫內容。"
     },
     "cmp:onenote:row:history.note": {
-      "h": "f829a92ee5bb",
-      "t": "AFFiNE 的免費雲端保留七天。"
+      "h": "45b34454423b",
+      "t": "在 Agent-Native 的 NoteCraft 0.0.42 中，我們的編輯在重新啟動後仍保留下來，但 Page Versions 只列出目前的頁面，我們無法還原較早的副本。AFFiNE 的免費雲端保留七天。"
     },
     "cmp:onenote:row:search-pictures.note": {
-      "h": "5eea7867e87e",
-      "t": "設定好 NoteCraft 的文字辨識器後，它找到了僅印在圖片中的 QUERCUS。它誤讀了該圖片的三個較早版本。AFFiNE 的搜尋涵蓋圖片說明，不含圖片裡的字詞。"
+      "h": "d43408e74ef1",
+      "t": "Agent-Native 中的 NoteCraft 0.0.42 無法讀取圖片中的文字，因為它的文字辨識器所需的檔案遺失。AFFiNE 僅搜尋圖片說明。"
     },
     "cmp:onenote:row:password.note": {
       "h": "84285e517700",

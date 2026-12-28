@@ -73,16 +73,16 @@
       "t": "**您可以在 Memos 之外讀取檔案。**匯出格式會將筆記存成 Markdown 檔案，並將附件分開儲存。"
     },
     "rev:memos:v.bad[0]": {
+      "h": "5ab98dfe40d0",
+      "t": "**長筆記需要修改設定。** 預設情況下每則備忘錄上限為 8 KiB，管理員可以提高這個限制。"
+    },
+    "rev:memos:v.bad[1]": {
       "h": "b0bc4fe76650",
       "t": "**家庭清單繼續留在 Apple Notes。**有位 Memos 使用者表示，獲分享檢查清單的人無法勾選項目。"
     },
-    "rev:memos:v.bad[1]": {
+    "rev:memos:v.bad[2]": {
       "h": "6be491507c0b",
       "t": "**請選擇您信任的伺服器。** 即使是標記為私人內容的筆記，伺服器營運者也能讀取；自行架設則需要管理更新和備份。"
-    },
-    "rev:memos:v.bad[2]": {
-      "h": "e2ba5e96b6cc",
-      "t": "**Apple Notes 封存檔無路可入。**Memos 的匯入頁面只接受它自己的 ZIP 備份，並拒絕了我們的 Apple Notes Markdown 檔案。"
     },
     "rev:memos:perf": {
       "h": "b1ae652c95e6",
@@ -559,6 +559,10 @@
     "rev:memos:quickTake": {
       "h": "4ff22562c05d",
       "t": "用 **Memos** 寫快速的個人筆記。若每個人都需要勾選條目，共享清單請放在別處。"
+    },
+    "rev:memos:v.bad[3]": {
+      "h": "e2ba5e96b6cc",
+      "t": "**Apple Notes 封存檔無路可入。**Memos 的匯入頁面只接受它自己的 ZIP 備份，並拒絕了我們的 Apple Notes Markdown 檔案。"
     }
   }
 }

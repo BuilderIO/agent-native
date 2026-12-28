@@ -1,8 +1,8 @@
 {
   "units": {
     "rev:openslide:title": {
-      "h": "50a9bd47b89c",
-      "t": "Open Slide 評測：2027 年能取代 PowerPoint 嗎？"
+      "h": "e5c2d2a2dc26",
+      "t": "Open Slide 2027 年評測：專為開發者打造的 AI 簡報工具"
     },
     "rev:openslide:edition": {
       "h": "72f2560678de",
@@ -29,8 +29,8 @@
       "t": "終端機版會在瀏覽器中執行，並將簡報存放在電腦上的資料夾。"
     },
     "rev:openslide:snag": {
-      "h": "3785466cffa0",
-      "t": "若要使用附有代理程式面板的版本，請安裝 Node.js，並在工作期間保持終端機視窗開啟。"
+      "h": "872d7d0e72e8",
+      "t": "Get 安裝的 Open Slide 不包含代理程式面板。若要使用該面板，請安裝 Node.js，並在工作期間保持終端機視窗開啟。"
     },
     "rev:openslide:comparison": {
       "h": "c3cfb8ca5ffb",
@@ -45,8 +45,8 @@
       "t": "**選擇 Agent-Native 版本**，從範本簡報開始，自己動手修改。**選擇終端機版本**，讓 Claude Code 或 Codex 寫出第一稿。\n\n如果你大部分工作都從 PPTX 檔案開始，就保留 PowerPoint。如果你的客戶需要更新圖表中的數字，就在 PowerPoint 中建立。我們匯出的圖表是一張圖片。"
     },
     "rev:openslide:feedback": {
-      "h": "dc19383ff66c",
-      "t": "Open Slide 的等級涵蓋功能、相容性和開發情況。功能等級會對有局限或需要 mod 才能完成的任務給予部分分數。用於跳過投影片和列印講義的 mods 在 Agent-Native 版本中可以運作。我們在 Open Slide 2.6.0 的原始碼中沒有找到 PowerPoint 匯入功能。我們在 Agent-Native 版本中嘗試匯入一個 PowerPoint 檔案。我們也在 Agent-Native 版本的一個本地建置中，把一則註解釘到我們自己的範例投影片上。該版本的其他細節來自其原始碼。我們將其他功能與開發者的文件和 Open Slide 的程式碼進行了核對。Claude Code 採用了 Open Slide 2.6.0 配合 CLI 2.0.1 所安裝的投影片撰寫指南。我們將匯出的 PowerPoint 檔案與三張投影片的測試分開檢查。我們沒有使用內建的 agent 面板。就開發情況而言，我們計算的是過去 12 個完整月份中有發佈日期版本的那幾個月；對於較新的應用程式，計算從推出後的第一個完整月份開始。引言來自 Open Slide 的公開議題清單，那是東西壞掉時人們會去的地方，且不影響等級。"
+      "h": "1f01e93ea599",
+      "t": "Open Slide 的等級涵蓋功能、相容性、效能、開發情況與使用者回饋。功能等級會對有局限或需要 mod 才能完成的任務給予部分分數。用於跳過投影片和列印講義的 mods 在 Agent-Native 版本中可以運作。我們在 Open Slide 2.6.0 的原始碼中沒有找到 PowerPoint 匯入功能。我們在 Agent-Native 版本中嘗試匯入一個 PowerPoint 檔案。我們也在 Agent-Native 版本的一個本地建置中，把一則註解釘到我們自己的範例投影片上。該版本的其他細節來自其原始碼。我們將其他功能與開發者的文件和 Open Slide 的程式碼進行了核對。Claude Code 採用了 Open Slide 2.6.0 配合 CLI 2.0.1 所安裝的投影片撰寫指南。我們將匯出的 PowerPoint 檔案與三張投影片的測試分開檢查。我們沒有使用內建的 agent 面板。就開發情況而言，我們計算的是過去 12 個完整月份中有發佈日期版本的那幾個月；對於較新的應用程式，計算從推出後的第一個完整月份開始。引言來自 Open Slide 的公開議題清單，那是東西壞掉時人們會去的地方，且不影響等級。"
     },
     "rev:openslide:desc": {
       "h": "6b440dc88cfa",
@@ -281,16 +281,16 @@
       "t": "Agent-Native 版本的運作方式"
     },
     "rev:openslide:qa[5][0]": {
-      "h": "10661b8e3939",
-      "t": "可以將 Open Slide 簡報分享成網頁嗎？"
+      "h": "d1c3bc2ff1e8",
+      "t": "還有哪些工具能用程式碼製作簡報？"
     },
     "rev:openslide:qa[5][1]": {
-      "h": "5875fe00612f",
-      "t": "**可以。** 它會建立一個小型網站，您可以放到任何一般網頁主機上，也可以匯出 PDF。匯出 PDF 請使用 Chrome，因為 Safari 無法製作。"
+      "h": "dd7f236d5c43",
+      "t": "**Slidev 讓開發者能以 Markdown 撰寫簡報。**我們沒有為本次評測測試它。"
     },
     "rev:openslide:qa[5][2]": {
-      "h": "df9e0051ef43",
-      "t": "Open Slide 的匯出功能"
+      "h": "3b0fff5ff699",
+      "t": "Slidev"
     },
     "rev:openslide:rep:fb[0].love": {
       "h": "bcd3c91d6236",
@@ -447,6 +447,18 @@
     "rev:openslide:quickTake": {
       "h": "24e4e6711523",
       "t": "在 **Open Slide** 中手動搭建投影片，或讓程式代理從終端機起草。"
+    },
+    "rev:openslide:qa[6][0]": {
+      "h": "10661b8e3939",
+      "t": "可以將 Open Slide 簡報分享成網頁嗎？"
+    },
+    "rev:openslide:qa[6][1]": {
+      "h": "5875fe00612f",
+      "t": "**可以。** 它會建立一個小型網站，您可以放到任何一般網頁主機上，也可以匯出 PDF。匯出 PDF 請使用 Chrome，因為 Safari 無法製作。"
+    },
+    "rev:openslide:qa[6][2]": {
+      "h": "df9e0051ef43",
+      "t": "Open Slide 的匯出功能"
     }
   }
 }

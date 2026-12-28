@@ -41,8 +41,8 @@
       "t": "**兩位編輯使用 dbdiagram.io 花費更少。**年繳每月 $8，一位 Personal Pro 訂閱者最多可邀請四位免費編輯者共同編輯圖表。\n\n年繳 drawDB Team Pro 的兩個編輯席位，每月需 $28。如果您習慣將設計和程式碼放在一起，dbdiagram.io 也提供 VS Code 擴充功能。"
     },
     "rev:drawdb:takeaway": {
-      "h": "eca1df826209",
-      "t": "**如果您獨自設計資料庫，且偏好不使用帳號，請改用 drawDB。**您可以隨時將專案儲存成檔案。\n\n**如果您和同事一起編輯，或使用它的 VS Code 擴充功能，請繼續使用 dbdiagram.io。**一個 Personal Pro 訂閱包含客座編輯者；若兩人在 drawDB 一起編輯，則需要兩個 Team Pro 席位。\n\n移動共用設計前，請先在副本中檢查連結和備註。"
+      "h": "19c04c16c0e1",
+      "t": "**如果您獨自設計資料庫**，且偏好不使用帳號，**請改用 drawDB**。許多 dbdiagram.io 檔案在裡面打不開，因此請先試試您的檔案。請隨時將專案儲存成檔案。\n\n**如果您和同事一起編輯**，或使用它的 VS Code 擴充功能，**請繼續使用 dbdiagram.io**。一個 Personal Pro 訂閱包含客座編輯者；若兩人在 drawDB 一起編輯，則需要兩個 Team Pro 席位。\n\n移動共用設計前，請先在副本中檢查連結和備註。"
     },
     "rev:drawdb:feedback": {
       "h": "8d48174410f0",

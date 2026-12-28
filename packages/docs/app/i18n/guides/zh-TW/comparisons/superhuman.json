@@ -85,8 +85,8 @@
       "t": "Superhuman 的網站"
     },
     "alt:superhuman:app:thunderbird.intro": {
-      "h": "12ef13b151f9",
-      "t": "Thunderbird 是 Mozilla 推出的免費桌面郵件應用程式，**可與 Gmail 和 Microsoft 365 配合運作，並離線保留副本**。在片段中，Quick Filter 中已套用 Order，並選取了 24 封虛構郵件，而 Tag 1 Important 會手動將選取的列標示為紅色。接著，Remove All Tags 會清除選取範圍上的所有標籤，這只是整理上的協助，不是自動規則。"
+      "h": "961811936345",
+      "t": "Thunderbird 是 Mozilla 推出的免費桌面郵件應用程式，**可與 Gmail 和 Microsoft 365 配合運作，並離線保留副本**。"
     },
     "alt:superhuman:app:thunderbird.slides[0].alt": {
       "h": "1e0045b3a19c",
@@ -313,8 +313,8 @@
       "t": "Agent-Native Mail 可複製對話連結。我們沒有找到在對話中留言的功能。Thunderbird 可以複製郵件連結，但該連結會在郵件應用程式中開啟，而不是網頁，也無法在其中留言。"
     },
     "cmp:superhuman:row:gmail.note": {
-      "h": "78e7cd649e9a",
-      "t": "我們的郵件頁面指出，你可以繼續使用你的 Gmail 帳戶。Thunderbird 連接 Gmail 帳戶後會顯示其「所有郵件」資料夾。"
+      "h": "d25fa1e5796a",
+      "t": "我們在 Superhuman 中開啟並搜尋了 Gmail 收件匣。Agent-Native Mail 也能搭配 Gmail 使用。Thunderbird 連接 Gmail 帳戶後會顯示其「所有郵件」資料夾。"
     },
     "cmp:superhuman:row:m365.note": {
       "h": "7f61741686d3",

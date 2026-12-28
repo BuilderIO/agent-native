@@ -5,8 +5,8 @@
       "t": "**在 drawDB 中重新命名一欄後，索引仍可能指向舊名稱**，儲存後也是如此。"
     },
     "alt:dbdiagram-io:quickTake": {
-      "h": "ecb7c718a933",
-      "t": "小團隊、VS Code 與發布用 **dbdiagram.io**。免費 SQL 單人輸入用 **drawDB**。SQL 進、SQL 出的工作流程用 **ChartDB**。"
+      "h": "f90698e643b0",
+      "t": "小團隊、VS Code 與發布用 **dbdiagram.io**。用 DBML 輸入新設計並免費匯出 SQL 用 **drawDB**。SQL 進、SQL 出的工作流程用 **ChartDB**。"
     },
     "alt:dbdiagram-io:overview": {
       "h": "6e973454ad56",
@@ -421,16 +421,16 @@
       "t": "**空字串與無預設值是不同的設定。** 在我們的範例 DBML 檔案中，Agent-Native 安裝的 drawDB 版本會捨棄文字欄位上的空預設值，卻保留另一份副本中的非空數值。"
     },
     "orig:dbdiagram-io:st:drawdb-empty-default.img[0].alt": {
-      "h": "e55dc00f55a3",
-      "t": "我們在您在此安裝的 drawDB 版本中建立的簡易虛構書籍資料表，已開啟 note 欄位設定，Default 欄位為空白"
+      "h": "df51fd741ffd",
+      "t": "我們在 Get 安裝的 drawDB 版本中建立的簡易虛構書籍資料表，已開啟 note 欄位設定，Default 欄位為空白"
     },
     "cmp:dbdiagram-io:gridIntro": {
       "h": "434699b192af",
       "t": "**兩款免費編輯器都能將資料表分組。**dbdiagram.io 把群組功能列在付費方案中，但小型團隊一起編輯時，費用可能較低。"
     },
     "cmp:dbdiagram-io:takeaway": {
-      "h": "a19a2eaa4c5a",
-      "t": "若你獨自以輸入 DBML 設計資料庫、想免註冊取得 SQL，或喜歡打字和點擊並用，請改用 drawDB。它會隨輸入即時重繪。**我們的大多數圖在重新命名後都遺失了某些內容，因此請把原始 DBML 放在副本旁。**\n\n若你從 SQL 檔案或即時資料庫開始，最後想要 SQL 回來，請改用 ChartDB。它可匯入 SQL 檔案、DBML 和資料庫中單一查詢的結果，並免帳號寫回 SQL。我們的部分 DBML 設計完全打不開。你可用滑鼠新增表格、區域和註解。\n\n若你與幾位同事共同編輯圖表、在 VS Code 中保留 DBML 檔案，或從同一份文字發布文件，請繼續用 dbdiagram.io。對小團隊而言，在那邊一個付費帳號可能比每人一個 drawDB 席位更便宜。\n\n不確定？把一張真實圖表帶入 drawDB 或 ChartDB 試試。兩者都不需要帳號即可測試。"
+      "h": "f51a7b16349d",
+      "t": "若你獨自以輸入 DBML 設計資料庫、想免註冊取得 SQL，或喜歡打字和點擊並用，請改用 drawDB。它會隨輸入即時重繪。許多 dbdiagram.io 檔案在裡面打不開，因此請先試試你的檔案。**我們的大多數圖在重新命名後都遺失了某些內容，因此請把原始 DBML 放在副本旁。**\n\n若你從 SQL 檔案或即時資料庫開始，最後想要 SQL 回來，請改用 ChartDB。它可匯入 SQL 檔案、DBML 和資料庫中單一查詢的結果，並免帳號寫回 SQL。我們的部分 DBML 設計完全打不開。你可用滑鼠新增表格、區域和註解。\n\n若你與幾位同事共同編輯圖表、在 VS Code 中保留 DBML 檔案，或從同一份文字發布文件，請繼續用 dbdiagram.io。對小團隊而言，在那邊一個付費帳號可能比每人一個 drawDB 席位更便宜。\n\n不確定？把一張真實圖表帶入 drawDB 或 ChartDB 試試。兩者都不需要帳號即可測試。"
     },
     "cmp:dbdiagram-io:method": {
       "h": "aa1c4c296221",

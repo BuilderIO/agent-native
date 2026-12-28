@@ -5,8 +5,8 @@
       "t": "**在循環上唱歌？** 你可以在 openDAW 網站上錄製自己的聲音，但透過 Get 安裝的版本沒有這個功能。"
     },
     "alt:ableton-live:quickTake": {
-      "h": "751c58031a70",
-      "t": "**openDAW** 適合瀏覽器循環草稿和教學。**Helio** 在手機上開始旋律。**Ableton Live** 留給人聲拼接和 VST。"
+      "h": "7a8db4883418",
+      "t": "想用內建樂器可以試試 **openDAW**。如果要錄製人聲，請使用網站版，並將 VST 段落轉為音訊匯入。"
     },
     "alt:ableton-live:overview": {
       "h": "b7d362996d65",
@@ -357,8 +357,8 @@
       "t": "**兩款免費應用程式都無法開啟 Live Sets (.als)。** 完成內容請匯出音訊，想重寫的部分請匯出 MIDI。"
     },
     "alt:ableton-live:compat.table.caption": {
-      "h": "d9ea629efe59",
-      "t": "Helio 讓我們選取一個空白的 Live Set，但沒有開啟它。我們尚未測試從 Live 匯出的 MIDI。"
+      "h": "b59dd3d8eeef",
+      "t": "Helio 讓我們選取一個空白的 Live Set，但沒有開啟它。從 Live 匯出的一段簡短 MIDI 旋律匯入 Helio 後，8 個音符全部完整保留。"
     },
     "alt:ableton-live:compat.table.col[0]": {
       "h": "ef0fe3b2c1c6",
@@ -667,6 +667,18 @@
     "cmp:ableton-live:gridIntro": {
       "h": "8618928886f2",
       "t": "**Ableton Live 是這裡唯一將音訊錄製、錄音片段整理和 VST 外掛整合在同一個工作室的應用程式。** 三者都能編輯音符、繪製自動化並匯出完成的混音。\n\nopenDAW 將循環片段觸發和音訊變速功能帶到瀏覽器，不過錄音只能在網站上進行，而且無法載入 VST。Helio 可在手機上執行，也能在電腦上載入 VST，但處理的是 MIDI 音符，而非錄音音訊。"
+    },
+    "orig:ableton-live:ch[0].fit": {
+      "h": "493756abe326",
+      "t": "適合在 Mac 上創作歌曲，免費但非開源"
+    },
+    "orig:ableton-live:ch[1].fit": {
+      "h": "c9f8231d8efe",
+      "t": "適合在 Windows、Mac 或 Linux 上製作節拍與 MIDI，免費且開源"
+    },
+    "orig:ableton-live:ch[2].fit": {
+      "h": "ea7ef870748a",
+      "t": "適合搭配 VST 外掛程式的完整工作室環境，免費但非開源"
     }
   }
 }

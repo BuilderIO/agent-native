@@ -81,16 +81,16 @@
       "t": "**完全免費，而且可在 Windows、Mac 和 Linux 上執行。** 也有瀏覽器版，還能新增模組，例如標示兩張工作表之間變更內容的模組。"
     },
     "rev:gridcraft:v.bad[0]": {
+      "h": "f84c599ed4ee",
+      "t": "**貼上大型表格前請先更新。** 在 0.2.2395 以前的 Agent-Native Desktop 版本中，使用 Command-V 可能會遺失大部分列，且不會顯示錯誤。"
+    },
+    "rev:gridcraft:v.bad[1]": {
       "h": "c758de5c365d",
       "t": "**刪除篩選後的資料列可能會讓資料消失。** GridCraft 的開發者表示，隱藏的資料列也會一起刪除。篩選器開啟時，請勿刪除資料列。"
     },
-    "rev:gridcraft:v.bad[1]": {
+    "rev:gridcraft:v.bad[2]": {
       "h": "523105374ee9",
       "t": "**大多數試算表的編輯雖然保留下來，外觀卻改變了。** 一位使用者也表示，即使使用「另存新檔」，仍無法儲存 CSV 檔案。"
-    },
-    "rev:gridcraft:v.bad[2]": {
-      "h": "0e12f21870e3",
-      "t": "**團隊共用的活頁簿請繼續使用 Excel。** GridCraft 無法執行 Excel 巨集、重新整理 Power Query，也不支援兩人同時編輯同一個檔案。"
     },
     "rev:gridcraft:slides[0].alt": {
       "h": "d3fd1ebdf58a",
@@ -855,6 +855,10 @@
     "orig:excel:perf.short[aa369bfccc60]": {
       "h": "f3380f7b44bd",
       "t": "貼上"
+    },
+    "rev:gridcraft:v.bad[3]": {
+      "h": "0e12f21870e3",
+      "t": "**團隊共用的活頁簿請繼續使用 Excel。** GridCraft 無法執行 Excel 巨集、重新整理 Power Query，也不支援兩人同時編輯同一個檔案。"
     }
   }
 }

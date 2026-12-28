@@ -478,8 +478,8 @@
       "t": "Anarlog 保存 PDF、文字、Markdown 和 Org 檔案。Yogurt 保存 Markdown。我們各從它們保存一個 Markdown 檔案，含筆記、摘要和逐字稿。Granola 寄給你一份含完整歷史的 CSV。免費 Meetily 你要複製文字；它的檔案匯出是 Pro 的一部分。"
     },
     "cmp:granola:row:keep-audio.note": {
-      "h": "e0567ea31b86",
-      "t": "Granola 從不儲存聲音。Meetily 在我們的 Mac 上儲存了 audio.wav，但我們在應用程式中找不到播放器。若要再次收聽，請在音訊播放器中開啟該檔案。你可以在 Yogurt 中關閉，或選 Anarlog 保留多久。"
+      "h": "07e83fd48809",
+      "t": "Granola 從不儲存聲音。Mac 版 Meetily 儲存了 audio.wav，但我們在應用程式中找不到播放器。若要再次收聽，請在音訊播放器中開啟該檔案。你可以在 Yogurt 中關閉，或選 Anarlog 保留多久。"
     },
     "cmp:granola:row:import-audio.note": {
       "h": "96d68ae41bcd",
@@ -708,6 +708,30 @@
     "alt:granola:app:meetily.slides[3].alt": {
       "h": "022c1ce00bd3",
       "t": "Meetily 0.5.1 桌面應用在本機匯入合成錄音，匯入對話框顯示以 The Cedar Workshop budget review 開頭的帶時間戳轉寫文本，然後返回 Meetily 主畫面"
+    },
+    "orig:granola:ch[0].chk": {
+      "h": "7c05274264fb",
+      "t": "2026 年 12 月"
+    },
+    "orig:granola:ch[1].chk": {
+      "h": "7c05274264fb",
+      "t": "2026 年 12 月"
+    },
+    "orig:granola:ch[0].fit": {
+      "h": "7cc0560a8979",
+      "t": "適合免費方案即提供不限次數錄音的雲端筆記工具；它並非開源"
+    },
+    "orig:granola:ch[0].src": {
+      "h": "f74e1f0eaae3",
+      "t": "Fathom 定價"
+    },
+    "orig:granola:ch[1].fit": {
+      "h": "6ec418626962",
+      "t": "適合在電腦或手機上進行即時逐字稿，每月免費 300 分鐘；它並非開源"
+    },
+    "orig:granola:ch[1].src": {
+      "h": "8d39cfb040bd",
+      "t": "Otter 定價"
     }
   }
 }

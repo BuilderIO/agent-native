@@ -77,20 +77,20 @@
       "t": "**不使用 NoteCraft 也能閱讀筆記。** NoteCraft 桌面版會將每個頁面連同文字和圖片儲存在資料夾中。若要在另一台電腦上使用，請將筆記本放在透過 Dropbox 或 iCloud 同步的資料夾中。"
     },
     "rev:notecraft:v.bad[0]": {
+      "h": "c84556cad96f",
+      "t": "**在 Agent-Native 中匯出失敗。**File 選單當機沒有回應，而刪除頁面或節區則會跳出資源回收筒錯誤。"
+    },
+    "rev:notecraft:v.bad[1]": {
       "h": "4a635c475a00",
       "t": "**底線可能會指向錯誤的句子。** 底線和醒目標示可能會比它們標記的文字高出約兩行。"
     },
-    "rev:notecraft:v.bad[1]": {
+    "rev:notecraft:v.bad[2]": {
       "h": "d25d35f1768a",
       "t": "**NoteCraft 的開發者稱它為早期版本。**由於它沒有以受信任的憑證簽署，你的電腦可能會對下載提出警告。"
     },
-    "rev:notecraft:v.bad[2]": {
+    "rev:notecraft:v.bad[3]": {
       "h": "576f4d50992a",
       "t": "**共用或隨身使用都不方便。** 在 NoteCraft 桌面版中，兩個人可以使用同一個資料夾，但必須輪流操作。它沒有 iPhone 或 iPad 應用程式，Android 版也仍是測試版。"
-    },
-    "rev:notecraft:v.bad[3]": {
-      "h": "056e50b9d2f0",
-      "t": "**保留原始筆記本。** NoteCraft 的獨立匯入工具可轉換 OneNote 章節，但我們找不到將可編輯筆記本送回去的方法。"
     },
     "rev:notecraft:win.alt": {
       "h": "1abf500756b4",
@@ -217,8 +217,8 @@
       "t": "我能跨頁面搜尋，同時不遺失目前位置嗎？"
     },
     "rev:notecraft:story:searching-in-notecraft.body": {
-      "h": "3614c4902475",
-      "t": "**搜尋結果會保留在開啟頁面的旁邊。**你可以來回查看符合項目，而不必重新開始。\n\n設定好文字讀取器後，NoteCraft 0.0.44 只憑一張圖片中出現過的詞語就找到了正確的筆記。它誤讀了該圖片的三個早期版本，因此沒有結果並不代表沒有符合項目。"
+      "h": "c5bef7f7d638",
+      "t": "**搜尋結果會保留在開啟頁面的旁邊。**你可以來回查看符合項目，而不必重新開始。\n\nAgent-Native 中的 NoteCraft 0.0.42 無法讀取我們圖片中的文字，因為缺少文字讀取器所需的檔案。\n\n另行設定好文字讀取器後，NoteCraft 0.0.44 只憑一張圖片中出現過的詞語就找到了正確的筆記。它誤讀了該圖片的三個早期版本，因此沒有結果並不代表沒有符合項目。"
     },
     "rev:notecraft:story:searching-in-notecraft.img[0].alt": {
       "h": "131bdfcd44c9",
@@ -293,12 +293,12 @@
       "t": "OneNote 網頁版匯出需要使用個人 OneDrive 筆記本。NoteCraft 自家的桌面應用程式會將頁面存放在資料夾中，但在 Agent-Native 中，「Send Page」無法匯出筆記本。"
     },
     "rev:notecraft:note:ink-to-text": {
-      "h": "23e5a478b3b3",
-      "t": "在我們的 Mac 上，兩次選擇「Ink to Text」都導致 Agent-Native 中的 NoteCraft 0.0.42 當機。我們已儲存的筆畫保留了下來，但並沒有轉換成文字。"
+      "h": "a8ab3934e71a",
+      "t": "在 Mac 上，兩次選擇「Ink to Text」都導致 Agent-Native 中的 NoteCraft 0.0.42 當機。我們已儲存的筆畫保留了下來，但並沒有轉換成文字。"
     },
     "rev:notecraft:note:search-pictures": {
-      "h": "65593cf661d8",
-      "t": "NoteCraft 的文字辨識器需要先設定。它在一張圖片中找到了拉丁字母印刷單字，但誤讀了三個較早版本。"
+      "h": "9392d298ef7a",
+      "t": "Agent-Native 中的 NoteCraft 0.0.42 無法讀取圖片中的文字，因為它的文字辨識器所需的檔案遺失。"
     },
     "rev:notecraft:note:password": {
       "h": "f142642f7060",
@@ -391,6 +391,14 @@
     "rev:notecraft:quickTake": {
       "h": "bf5e2c16bdff",
       "t": "選擇 **NoteCraft** 在桌面資料夾中保存個人筆記。共享筆記本應放在別處。"
+    },
+    "rev:notecraft:v.bad[4]": {
+      "h": "056e50b9d2f0",
+      "t": "**保留原始筆記本。** NoteCraft 的獨立匯入工具可轉換 OneNote 章節，但我們找不到將可編輯筆記本送回去的方法。"
+    },
+    "rev:notecraft:note:history": {
+      "h": "a71b92c3a1a8",
+      "t": "在 Agent-Native 的 NoteCraft 0.0.42 中，我們的編輯在重新啟動後仍保留下來，但 Page Versions 只列出目前的頁面，我們無法還原較早的副本。"
     }
   }
 }

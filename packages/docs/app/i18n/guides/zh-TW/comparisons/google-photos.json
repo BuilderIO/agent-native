@@ -5,8 +5,8 @@
       "t": "**在按人臉找照片？** Immich 在你自己的伺服器上支援，但 Agent-Native 版本裡沒有。"
     },
     "alt:google-photos:quickTake": {
-      "h": "e1e4d95d7e32",
-      "t": "**Google Photos** 不用自己伺服器的自動家庭備份。**Ente Photos** 加密託管備份。**Immich** 如果您在自己的硬體上執行完整伺服器的大庫。"
+      "h": "a6c16c9387d8",
+      "t": "**Google Photos** 不用自己伺服器的自動家庭備份。**Ente Photos** 加密託管備份。若要在自己的硬體上管理大型相片庫，請從 **immich.app** 執行完整伺服器。"
     },
     "alt:google-photos:overview": {
       "h": "ea445216d57e",

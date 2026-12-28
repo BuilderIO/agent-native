@@ -625,8 +625,8 @@
       "t": "同一张贝壳照片，分别在桌面电脑、平板电脑和手机上的 Lightroom 中打开"
     },
     "orig:lightroom:ch[0].fit": {
-      "h": "e6437b3ed5f9",
-      "t": "适合整理大型照片库"
+      "h": "52575985a835",
+      "t": "适合免费开源的编辑器，称可在 Mac、Windows、Linux 或 Android 上导入 Lightroom Classic 目录"
     },
     "orig:lightroom:perf.summary": {
       "h": "d925cef13833",
@@ -913,8 +913,8 @@
       "t": "**可以，但前提是 Lightroom Classic 目录。** 请使用开发者提供的 LightCraft 桌面应用，其指南涵盖了迁移步骤。网页版没有目录导入功能，预设选择器也打不开。你的原始文件会留在原处。LightCraft 无法迁入 Adobe 云端资料库，所以相册无法转移，编辑后的外观也可能不同。"
     },
     "cmp:lightroom:qa[0][2]": {
-      "h": "2de86659fad2",
-      "t": "LightCraft 可从 Lightroom Classic 导入的内容"
+      "h": "ad5ba8b6faee",
+      "t": "下载 LightCraft 桌面应用"
     },
     "cmp:lightroom:qa[1][0]": {
       "h": "7aa356f9ece2",
@@ -1007,6 +1007,10 @@
     "cmp:lightroom:trial.dn[LightCraft]": {
       "h": "a2b8cdc6f632",
       "t": "即使有我们的崩溃修复，在 Chrome 中导出 20 张全尺寸 JPEG 也花了大约六分半钟。"
+    },
+    "orig:lightroom:ch[1].fit": {
+      "h": "e6437b3ed5f9",
+      "t": "适合整理大型照片库"
     }
   }
 }

@@ -345,8 +345,8 @@
       "t": "适用于需要双栏视图的付费 Mac 文件管理器"
     },
     "orig:finder:perf.summary": {
-      "h": "bc52b0469833",
-      "t": "**压缩大文件夹是 RustyFiles 拉开差距的地方，Finder 解压最快。** 如果 ZIP 需要保持链接文件或程序可用，请换个工具。muCommander 在复制和解压上更慢。这些计时针对一个非常大的文件夹，较小的感觉会接近得多。"
+      "h": "b11049167cf2",
+      "t": "**压缩大文件夹是 RustyFiles 拉开差距的地方，Finder 解压最快。** 我们从测试文件夹中移除了链接文件和可执行权限标记，因为 RustyFiles 打包 ZIP 时会丢失它们。muCommander 在复制和解压上更慢。这些计时针对一个非常大的文件夹，较小的文件夹感觉会接近得多。"
     },
     "orig:finder:perf.scope": {
       "h": "df8127dd4e88",
@@ -497,8 +497,8 @@
       "t": "GitHub，2026 年，Windows 11"
     },
     "cmp:finder:trial.summary": {
-      "h": "bc52b0469833",
-      "t": "**压缩大文件夹是 RustyFiles 拉开差距的地方，Finder 解压最快。** 如果 ZIP 需要保持链接文件或程序可用，请换个工具。muCommander 在复制和解压上更慢。这些计时针对一个非常大的文件夹，较小的感觉会接近得多。"
+      "h": "b11049167cf2",
+      "t": "**压缩大文件夹是 RustyFiles 拉开差距的地方，Finder 解压最快。** 我们从测试文件夹中移除了链接文件和可执行权限标记，因为 RustyFiles 打包 ZIP 时会丢失它们。muCommander 在复制和解压上更慢。这些计时针对一个非常大的文件夹，较小的文件夹感觉会接近得多。"
     },
     "cmp:finder:trial.method": {
       "h": "5ca6c1ab9c6d",

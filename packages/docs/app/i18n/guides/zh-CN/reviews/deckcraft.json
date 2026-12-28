@@ -5,8 +5,8 @@
       "t": "DeckCraft 评测：2027 年能替代 PowerPoint 吗？"
     },
     "rev:deckcraft:edition": {
-      "h": "f3b0e4b2d611",
-      "t": "Mac 版 DeckCraft 0.20.0，于 2026 年 12 月测试。点击 Get 会安装网页版。"
+      "h": "f0fd76c5043c",
+      "t": "于 2026 年 12 月测试。文件与速度评级针对点击 Get 安装的网页版。"
     },
     "rev:deckcraft:choice": {
       "h": "2dec089f6d2f",
@@ -273,8 +273,8 @@
       "t": "现有演示文稿中，我能复用多少内容？"
     },
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.body": {
-      "h": "4bd67c7ff986",
-      "t": "**在网页版 DeckCraft 0.21.0 中请使用 Command-V。** 它粘贴的是纯文本，不保留粗体、斜体、链接或项目符号。它会替换选中的标题，Undo 可以恢复。在空文本框中，它会把文字放进一个新的文本框。在我们的浏览器测试中，功能区的 Paste 按钮和右键 Paste 都没有任何反应。\n\n**在 Mac 版 DeckCraft 0.21.0 中，使用 Command-V 或右键 Paste 可保留粗体和斜体。** 两者都会把链接和项目符号转为普通文本。右键粘贴后，关闭再重新打开演示文稿，粗体和斜体依然保留。Home 标签页中的 Paste 按钮会清除全部格式。撤销可还原该粘贴。"
+      "h": "d11bca60baa6",
+      "t": "**网页版粘贴的是纯文本。** Command-V 会去掉粗体、链接和项目符号。\n\n**Mac 应用使用 Command-V 或右键 Paste 可保留粗体和斜体**，但链接和项目符号会变成普通文本。"
     },
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.img[0].alt": {
       "h": "12cb577f2986",

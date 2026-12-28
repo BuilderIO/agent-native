@@ -5,8 +5,8 @@
       "t": "**Procurando uma foto pelo rosto?** O Immich suporta isso no seu próprio servidor, mas a edição Agent-Native deixa isso de fora."
     },
     "alt:google-photos:quickTake": {
-      "h": "e1e4d95d7e32",
-      "t": "**Google Photos** para backup familiar automático sem servidor próprio. **Ente Photos** para backup hospedado criptografado. **Immich** para uma biblioteca grande se você executar o servidor completo no seu próprio hardware."
+      "h": "a6c16c9387d8",
+      "t": "**Google Photos** para backup familiar automático sem servidor próprio. **Ente Photos** para backup hospedado criptografado. Para uma biblioteca grande no seu próprio hardware, execute o servidor completo em **immich.app**."
     },
     "alt:google-photos:overview": {
       "h": "ea445216d57e",

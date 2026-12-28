@@ -201,8 +201,8 @@
       "t": "我可以在 Zettlr 中連結和搜尋筆記嗎？"
     },
     "rev:zettlr:story:notes-in-zettlr.body": {
-      "h": "7c5372820d25",
-      "t": "**是的，而且它適合彼此相互參照的筆記。**一次搜尋可以涵蓋整個資料夾，並顯示每處符合詞彙周圍的文字。\n\nTypora 也能搜尋資料夾。Zettlr 還加上標籤、相關筆記清單，以及寫成 [[note name]] 的連結，附有筆記如何連接的地圖，你也可以開啟 Obsidian 資料夾。\n\n**匯出預設會移除已連結筆記的名稱。**使用筆記名稱的句子可能會留下空缺。\n\n若要保留名稱，請前往 Preferences → Import and Export → Internal links 並選擇「Unlink internal links」。這樣我們的 Word 與 HTML 匯出檔案就會以純文字保留 Workshop Plan，不含方括號，也不是可點擊連結。預設設定會從兩份檔案中移除該名稱。\n\n**在其他地方修改檔案前，先關閉該檔案。**在 Zettlr (Linux) 開著檔案時，若在其他程式中修改它，舊文字會留在畫面上，直到重新開啟為止，而且一個人說，這種情況發生時 Zettlr「總是在當機」。"
+      "h": "3eff8468918d",
+      "t": "**是的，而且它適合彼此相互參照的筆記。**一次搜尋可以涵蓋整個資料夾，並顯示每處符合詞彙周圍的文字。\n\nTypora 也能搜尋資料夾。Zettlr 還加上標籤、相關筆記清單，以及寫成 [[note name]] 的連結，你也可以開啟 Obsidian 資料夾。\n\n**匯出預設會移除已連結筆記的名稱。**使用筆記名稱的句子可能會留下空缺。\n\n若要保留名稱，請前往 Preferences → Import and Export → Internal links 並選擇「Unlink internal links」。這樣我們的 Word 與 HTML 匯出檔案就會以純文字保留 Workshop Plan，不含方括號，也不是可點擊連結。預設設定會從兩份檔案中移除該名稱。\n\n**在其他地方修改檔案前，先關閉該檔案。**在 Zettlr (Linux) 開著檔案時，若在其他程式中修改它，舊文字會留在畫面上，直到重新開啟為止，而且一個人說，這種情況發生時 Zettlr「總是在當機」。"
     },
     "rev:zettlr:story:notes-in-zettlr.img[0].alt": {
       "h": "82f38e67c792",
