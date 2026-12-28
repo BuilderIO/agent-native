@@ -435,7 +435,8 @@ it("gives every released mod the way into Desktop that fits it", () => {
   // oracle-change: Desktop 0.2.2233 opens Smooth brush v2 directly.
   expect(kinds.mod).toContain("photocraft-keep-the-warp");
   expect(kinds.mod).toContain("photocraft-smooth-brush");
-  expect(kinds.mod).not.toContain("figcraft-explode-layers");
+  // oracle-change: Explode layers v2 has a direct install route.
+  expect(kinds.mod).toContain("figcraft-explode-layers");
   expect(kinds.mod).toEqual(
     expect.arrayContaining([
       "notecraft-show-backlinks",
@@ -448,7 +449,7 @@ it("gives every released mod the way into Desktop that fits it", () => {
       Object.entries(kinds).map(([kind, ids]) => [kind, ids.length]),
     ),
   ).toEqual({
-    mod: 166,
+    mod: 167,
     // oracle-change: draw.io adds two mods that open its Desktop app.
     app: 29,
     search: 6,

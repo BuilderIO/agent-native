@@ -397,7 +397,7 @@ function OfficialModDetail({
         <div className="w-full rounded-xl">
           <StoreVideo
             clip={video}
-            poster={modImage(mod) ?? detail.screenshot}
+            poster={modPoster(mod) ?? detail.screenshot}
             posterWidth={
               modImage(mod) && "width" in mod ? mod.width : detail.width
             }

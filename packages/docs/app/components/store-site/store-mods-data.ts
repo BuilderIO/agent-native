@@ -2095,6 +2095,8 @@ export function modImage(mod: Mod) {
 
 /** The full-size still that goes with the mod's clip. */
 export function modPoster(mod: Mod) {
+  if (mod.id === "figcraft-explode-layers")
+    return modPicture(mod.id + "-after");
   return modVideo(mod)?.alone?.poster ?? modImage(mod);
 }
 
@@ -2102,7 +2104,7 @@ export function modPoster(mod: Mod) {
 export function modCardPoster(mod: Mod) {
   return (
     modCardVideo(mod)?.alone?.poster.replace(".webp", "-800.webp") ??
-    modImage(mod)
+    modPoster(mod)
   );
 }
 
@@ -2256,7 +2258,7 @@ export const featuredMods = illustratedMods.filter(
 // Lead each shelf with a mod that makes sense without knowing the app's field.
 export const everydayMods = [
   "excalidraw-tidy-diagram",
-  "figcraft-classic-tools",
+  "figcraft-explode-layers",
   "excalidraw-code-window",
   "simple-sidebar",
   "browser-element-picker",

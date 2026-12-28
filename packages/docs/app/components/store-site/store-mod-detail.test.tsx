@@ -834,3 +834,22 @@ it.each([720, 800])(
     expect(container.querySelector("button")?.hidden).toBe(true);
   },
 );
+
+it("offers Explode layers with the spread poster and a direct Get link", () => {
+  const mod = findMod("figcraft-explode-layers");
+  const { container } = render(
+    <SnackbarProvider>
+      <MemoryRouter>
+        <StoreModDetail mod={mod} />
+      </MemoryRouter>
+    </SnackbarProvider>,
+  );
+  expect(container.textContent).not.toContain("store.modDetail.unavailable");
+  expect(
+    screen
+      .getByRole("link", { name: "store.modDetail.get" })
+      .getAttribute("href"),
+  ).toBe("/download/#store=mod/figcraft-explode-layers");
+  expect(modCardPoster(mod)).toContain("figcraft-explode-layers-after.webp");
+  expect(modCardVideo(mod)?.src).toContain("figcraft-explode-layers.mp4");
+});

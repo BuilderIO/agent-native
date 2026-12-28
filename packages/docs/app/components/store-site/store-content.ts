@@ -1326,8 +1326,8 @@ export function supportsLargeCards(appId: string) {
   return !compactOnly.has(appId);
 }
 
-// Keep the package pinned for existing installs, but stop offering it on the site and in Desktop.
-export const withdrawnMods = new Set(["figcraft-explode-layers"]);
+// Withdrawn packages stay pinned for existing installs but have no new install links.
+export const withdrawnMods = new Set<string>();
 
 // Only Get and mod installs pause while a fix is on its way. Cards, pages and pictures
 // stay. Remove an ID once a Desktop release installs the fixed version.

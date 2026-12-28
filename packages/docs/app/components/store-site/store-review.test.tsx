@@ -534,6 +534,11 @@ it("shows a review's credits outside Sources and grading, and none when it has n
   expect(scoring).toContain("</details>");
   expect(scoring).not.toContain(line);
   const figcraft = render("figcraft");
+  const modSection = figcraft.split('id="mods"')[1]?.split("</section>")[0];
+  expect(modSection?.split('id="mod-')[1]).toMatch(
+    /^figcraft-explode-layers".*<video/s,
+  );
+  expect(modSection?.includes("figcraft-explode-layers-after.webp")).toBe(true);
   expect(figcraft).not.toContain("figcraft-resize-clip");
   expect(figcraft).not.toContain('id="credits"');
   expect(
