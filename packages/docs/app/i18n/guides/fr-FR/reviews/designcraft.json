@@ -105,8 +105,8 @@
       "t": "**DesignCraft fait gagner le plus de temps lors de l'envoi d'épreuves.** Exporter un PDF de livre complet a semblé environ six fois plus rapide que dans InDesign.\n\nDesignCraft a aussi ouvert un long livre nettement plus vite, tandis qu'un rechercher-remplacer sur tout le livre a semblé rapide dans les deux."
     },
     "rev:designcraft:method[0][0]": {
-      "h": "e969aec8be4e",
-      "t": "Nous avons utilisé DesignCraft 0.22.0 pour le web, la version disponible ici. Nous avons vérifié l'import .indd et le PDF/X avec l'outil en ligne de commande séparé 0.23.0. Les quatre fichiers .indd s'y sont ouverts, mais chacun a perdu du texte : sans les polices originales, le texte ne tenait plus en 24 endroits dans un prospectus, et même avec les polices et images originales, trois cadres tronquaient du texte dans un livret de 28 pages. Dans un test séparé, nous avons ouvert le prospectus Neddy d’OpenPreserve dans DesignCraft 0.23.0 pour Linux. Quatre polices manquaient. Nous avons utilisé les commandes de l’application pour remplacer « Neddy » par « Proof » dans un titre, enregistré une copie .designcraft et l’avons rouverte. La modification était toujours là. Avec des polices de substitution, l’application a signalé un débordement dans les 28 blocs de texte."
+      "h": "1d026c8652d5",
+      "t": "Sur Mac, nous avons ouvert proof.indd de Kenneth Ormandy dans l’édition web de DesignCraft 0.22.0 installée via Get. Le fichier comportait une page de texte et aucune image. DesignCraft a conservé le format de page et le texte, et a signalé deux polices manquantes qu’il a remplacées. Nous avons modifié le texte, enregistré une copie .designcraft et l’avons rouverte dans DesignCraft. La modification était toujours là. Nous avons vérifié l'import .indd et le PDF/X avec l'outil en ligne de commande séparé 0.23.0. Les quatre fichiers .indd s'y sont ouverts, mais chacun a perdu du texte : sans les polices originales, le texte ne tenait plus en 24 endroits dans un prospectus, et même avec les polices et images originales, trois cadres tronquaient du texte dans un livret de 28 pages. Dans un test séparé, nous avons ouvert le prospectus Neddy d’OpenPreserve dans DesignCraft 0.23.0 pour Linux. Quatre polices manquaient. Nous avons utilisé les commandes de l’application pour remplacer « Neddy » par « Proof » dans un titre, enregistré une copie .designcraft et l’avons rouverte. La modification était toujours là. Avec des polices de substitution, l’application a signalé un débordement dans les 28 blocs de texte."
     },
     "rev:designcraft:method[1][0]": {
       "h": "efc4a616a151",
@@ -285,8 +285,8 @@
       "t": "Puis-je ouvrir mes anciennes mises en page dans DesignCraft après avoir résilié InDesign ?"
     },
     "rev:designcraft:qa[3][1]": {
-      "h": "1a45e7f8bbb5",
-      "t": "**Les quatre fichiers .indd ouverts avec l’outil en ligne de commande ont perdu du texte**, et DesignCraft supprime les notes de fin sans avertissement. Son outil d’import séparé lit les fichiers .indd sans InDesign installé, bien que nous n’ayons pas testé l’import .indd dans la version proposée ici."
+      "h": "e9b001caeb0f",
+      "t": "**Testez une copie avant de résilier.** Sur Mac, DesignCraft a ouvert un modèle .indd et a conservé notre modification de texte lorsque nous avons rouvert la copie DesignCraft. Deux polices manquaient. Les quatre fichiers .indd que nous avons essayés séparément avec l’outil en ligne de commande ont perdu du texte, et DesignCraft supprime les notes de fin sans avertissement."
     },
     "rev:designcraft:qa[3][2]": {
       "h": "6e8cc8039d9e",
@@ -505,8 +505,8 @@
       "t": "Import IDML"
     },
     "rev:designcraft:story:open-indd.b[4].t[0]": {
-      "h": "0e238a86cb4d",
-      "t": "Si vous utilisez l’application de cette page, demandez aussi une copie IDML. C’est le format que nous avons vérifié ici."
+      "h": "f897af3cddf2",
+      "t": "Demandez aussi une copie IDML. Sur Mac, nous avons pu modifier le texte dans un modèle .indd, mais DesignCraft a dû remplacer deux polices. Vérifiez les sauts de ligne avant d’imprimer."
     },
     "rev:designcraft:story:print-pdf.clip.alt": {
       "h": "9306a3a3c589",
