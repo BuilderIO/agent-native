@@ -379,7 +379,7 @@ export const finalCutProAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can I open an old Shotcut project inside a new one?",
-            a: "**Yes, as a clip.** That’s a way to reuse an opening sequence. We haven’t tried it.\n\nWe found no way to turn a selection into a single clip in place.",
+            a: "**Yes. Choose File > Open MLT XML As Clip.** We added a two-scene project to a new timeline as one clip. Both scenes played after we reopened the new project and appeared in the exported MP4.\n\nWe found no way to turn a selection into a single clip in place.",
             sources: [
               ["Shotcut’s editing tools", "https://www.shotcut.org/features/"],
             ],
