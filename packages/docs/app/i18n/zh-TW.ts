@@ -120,8 +120,6 @@ const messages = {
     comfyResizeAlt: "ComfyUI 的尺寸調整步驟和旁邊縮小後的蝴蝶照片",
     comfyResizeCaption:
       "ComfyUI 調整一張蝴蝶照片的大小並顯示結果。這個過程沒有使用模型。",
-    codeServerPromoAlt:
-      "在 VS Code (OSS) 中將 dayPassFee 加入 TypeScript 檔案。",
     t3PromoAlt:
       "T3 Code 為 trail-log 專案新增一項測試，執行測試後顯示四項全部通過。",
     photocraftPromoAlt:

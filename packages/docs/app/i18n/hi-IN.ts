@@ -135,7 +135,6 @@ const hiIN = {
     comfyResizeAlt: "ComfyUI में आकार बदलने के विकल्प के बगल में तितली की छोटी तस्वीर",
     comfyResizeCaption:
       "ComfyUI तितली की फ़ोटो का आकार बदलकर नतीजा दिखाता है। इसमें किसी मॉडल का इस्तेमाल नहीं होता।",
-    codeServerPromoAlt: "VS Code (OSS) में TypeScript फ़ाइल में dayPassFee जोड़ना।",
     t3PromoAlt:
       "T3 Code, trail-log प्रोजेक्ट में एक टेस्ट जोड़ता है, सभी टेस्ट चलाता है और दिखाता है कि चारों पास हो गए हैं।",
     photocraftPromoAlt:

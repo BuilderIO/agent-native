@@ -160,8 +160,6 @@ const enUS = {
     comfyResizeAlt: "ComfyUI’s resize step beside the smaller butterfly photo",
     comfyResizeCaption:
       "ComfyUI resizes a butterfly photo and shows the result. No model is used.",
-    codeServerPromoAlt:
-      "Adding dayPassFee to a TypeScript file in VS Code (OSS).",
     t3PromoAlt:
       "T3 Code adds a test to the trail-log project, runs the tests and shows all four passing.",
     photocraftPromoAlt:
