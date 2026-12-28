@@ -1967,35 +1967,18 @@ it("uses the matched Mac graph for Designer, MaterialCraft and Material Maker an
   ]);
 });
 
-it("grades DbGate on the paired MySQL runs and keeps the original TablePlus and DBeaver grades", () => {
+// oracle-change: One December 28 session times TablePlus, DBeaver and DbGate together on PostgreSQL.
+it("grades TablePlus, DBeaver and DbGate from one test", () => {
   const guide = alternatives.find((page) => page.slug === "tableplus");
   assert(guide);
   const { originalScores, rows, fieldwork } = guideScores(guide);
-  const pair = fieldwork?.additionalTrials?.find((trial) =>
-    trial.runs.some(({ app }) => app === "DbGate"),
+  expect(fieldwork?.additionalTrials ?? []).toEqual([]);
+  expect(originalScores.performance).toBeCloseTo(68.5, 1);
+  expect(rows.find((r) => r.app === "DBeaver")?.performance).toBeCloseTo(
+    25.2,
+    1,
   );
-  assert(pair);
-  expect(
-    matchedTasks(["TablePlus", "DbGate"], pair).map(({ values }) => values),
-  ).toEqual([
-    [5014, 4917],
-    [3832, 4268],
-    [23210, 7738],
-  ]);
-  expect(speedScores(["TablePlus", "DbGate"], pair)[1]?.score).toBeCloseTo(
-    97.3,
-    2,
-  );
-  // oracle-change: The two tests ran different jobs, so DbGate keeps its own test’s grade.
-  expect(rows.find(({ app }) => app === "DbGate")?.performance).toBeCloseTo(
-    97.3,
-    2,
-  );
-  expect(originalScores.performance).toBeCloseTo(70.75, 2);
-  expect(rows.find(({ app }) => app === "DBeaver")?.performance).toBeCloseTo(
-    42.15,
-    2,
-  );
+  expect(rows.find((r) => r.app === "DbGate")?.performance).toBeCloseTo(73.8, 1);
 });
 
 // Grades in one column compare only when one test ties them together. A second
@@ -2010,7 +1993,6 @@ it("keeps unlinked speed tests out of a speed column", () => {
     // oracle-change: Inkscape, Scribus, Emdash, DbGate, Nextcloud and Univer lost links that don’t meet the job-by-job rule.
     illustrator: ["Inkscape"],
     indesign: ["Scribus"],
-    tableplus: ["DbGate"],
     dropbox: ["Nextcloud"],
     // oracle-change: AutoCAD’s page now grades all four apps from one session.
     // oracle-change: Both editor pages now use the four-app test.
