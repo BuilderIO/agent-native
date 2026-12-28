@@ -21,7 +21,7 @@ Fixes saves and exports of the web build that lost files without a message.
 
 **Check the entire document before sharing.** A mark that touches a picture can remove the whole picture. Applying marks is different from sanitizing hidden information. It cannot recall previously saved copies.
 
-The command API pauses while a tab has unapplied marks. The Agent mentions mod also keeps tagged comments in that document local while marks are pending. Previously installed versions of the mod need to be updated.
+While marks are pending, the page API can continue marking and offer Apply. It cannot read the document, answer the confirmation, clear marks, copy, print or export. For example, `pdfcraft.execute("redact.search", {pattern: "phone"})` uses the built-in phone pattern locally without returning any matches. Review the marks yourself because pattern matching can miss numbers. The Agent mentions mod also keeps tagged comments in that document local while marks are pending. Previously installed versions of the mod need to be updated.
 
 Entering Edit on a scanned page no longer adds invisible text to the PDF. To make a scan searchable, choose **Scan & OCR** and **Recognize Text**.
 

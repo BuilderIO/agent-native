@@ -49,21 +49,84 @@ index 08c23de46..5f98d09fd 100644
          // The menus offer the items only for a listed file, so a miss is a comment gone since.
          if let Some(i) = self.session.get(doc).and_then(|d| d.info.attachments.iter().position(|a| a.source == source)) {
 diff --git a/crates/ui-egui/src/control.rs b/crates/ui-egui/src/control.rs
-index b65981fcc..0c14f7e44 100644
+index b65981fcc..56d4755b6 100644
 --- a/crates/ui-egui/src/control.rs
 +++ b/crates/ui-egui/src/control.rs
-@@ -118,6 +118,11 @@ impl PdfCraftApp {
+@@ -61,6 +61,26 @@ use crate::PdfCraftApp;
+ mod host;
+ mod requests;
+ 
++/// Only commands whose reply is a command id can continue the redaction workflow.
++/// In particular, never pass simulated input or dialog responses to a confirmation.
++fn redaction_command(method: &str, params: &Value) -> bool {
++    method == "ui.command"
++        && matches!(params.get("id").and_then(Value::as_str), Some("redact.mark" | "redact.pages" | "redact.search" | "redact.apply"))
++}
++
++#[test]
++fn chat_can_continue_marking_and_request_apply_but_never_confirm_or_export() {
++    for id in ["redact.mark", "redact.pages", "redact.search", "redact.apply"] {
++        assert!(redaction_command("ui.command", &serde_json::json!({"id": id})));
++    }
++    for id in ["redact.clear", "file.save", "file.save_as", "print.dialog", "edit.copy", "export.text"] {
++        assert!(!redaction_command("ui.command", &serde_json::json!({"id": id})));
++    }
++    for method in ["ui.dialog.confirm", "ui.click", "ui.key", "ui.state", "ui.screenshot", "ui.inspect"] {
++        assert!(!redaction_command(method, &serde_json::json!({"id":"redact.mark"})));
++    }
++}
++
+ /// The token the next `ui.screenshot` is admitted under; each differs from every pending one.
+ static NEXT_CAPTURE: AtomicU64 = AtomicU64::new(1);
+ 
+@@ -118,7 +138,15 @@ impl PdfCraftApp {
  
      /// The reply to one request: the framework's methods, then the app's.
      fn answer(&mut self, ctx: &egui::Context, req: &ControlRequest) -> Reply {
 +        // Check before dispatching input, dialog answers, screenshots or commands.
 +        // A chat command must not approve the prompt or read the underlying text.
-+        if self.prompts.redaction_save.is_some() || self.views.iter().any(|view| self.marked(view.id)) {
-+            return Reply::from_result(Err("Apply or clear redaction marks in PdfCraft before using chat.".into()));
-+        }
          let (method, params) = (req.method.as_str(), &req.params);
++        if self.prompts.redaction_save.is_some() || self.prompts.apply_redactions.is_some() {
++            return Reply::from_result(Err("Please review the redaction confirmation in PdfCraft.".into()));
++        }
++        if self.views.iter().any(|view| self.marked(view.id)) && (self.modal_open() || !redaction_command(method, params)) {
++            return Reply::from_result(Err("Only marking and requesting Apply are available until you review the redactions in PdfCraft.".into()));
++        }
          let host = WindowHost::of(ctx);
          if let Some(queued) = input_method(method, params, &host, ViewportId::ROOT, &|_, _| None) {
+             return match queued {
+diff --git a/crates/ui-egui/src/control/requests.rs b/crates/ui-egui/src/control/requests.rs
+index 3338b8113..374e2d31c 100644
+--- a/crates/ui-egui/src/control/requests.rs
++++ b/crates/ui-egui/src/control/requests.rs
+@@ -42,6 +42,27 @@ pub(super) fn handle(app: &mut PdfCraftApp, ctx: &egui::Context, method: &str, p
+         "ui.commands" => Ok(app.commands()),
+         "ui.panel" | "ui.dock.reset" => app.panel(method == "ui.dock.reset", p),
+         "ui.command" if str_param("id")? == "ui.panel" => app.panel(false, p.get("params").unwrap_or(p)),
++        // Mark phone numbers locally, including when earlier marks prevent a read-back.
++        // Return neither the matched passages nor a count. Apply remains a separate prompt.
++        "ui.command" if str_param("id")? == "redact.search" && p.pointer("/params/pattern").is_some() => {
++            if p.pointer("/params/pattern").and_then(Value::as_str) != Some("phone") {
++                return Err("Use the phone pattern or open Find text and redact.".into());
++            }
++            let enabled = pdfcraft_engine::commands::command("redact.search").is_some_and(|s| app.command_enabled(s));
++            if !enabled || app.modal_open() {
++                return Err("Redaction is unavailable right now.".into());
++            }
++            let draft = crate::redact_ui::SearchDraft {
++                mode: crate::redact_ui::SearchMode::Patterns,
++                pattern: pdfcraft_engine::RedactPattern::Phone,
++                ..Default::default()
++            };
++            let original = std::mem::replace(&mut app.redact_search, draft);
++            let result = pdfcraft_engine::guard(|| app.redact_search(ctx));
++            app.redact_search = original;
++            result.map_err(|_| "Could not mark phone numbers. Review the document in PdfCraft.".to_string())?;
++            Ok(json!({"ran": "redact.search"}))
++        }
+         "ui.command" => app.command(ctx, str_param("id")?),
+         "ui.set" => {
+             let value = match p.get("value") {
 diff --git a/crates/ui-egui/src/dialogs/prompts.rs b/crates/ui-egui/src/dialogs/prompts.rs
 index 37be24228..6a1adfbbc 100644
 --- a/crates/ui-egui/src/dialogs/prompts.rs
