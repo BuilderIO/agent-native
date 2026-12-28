@@ -5,8 +5,8 @@
       "t": "**Thunderbird は Google イベントを編集できます。** 公開予約ページと支払いはアプリの外に残ります。"
     },
     "alt:google-calendar:quickTake": {
-      "h": "9667196964ab",
-      "t": "**Google Calendar** はクライアント予約や時間課金がある場合に合います。**Thunderbird** は同じイベントをデスクトップで無料表示します。**Agent-Native Calendar** はゲストの時間選択を扱い、支払い回収は未確認です。"
+      "h": "821937283989",
+      "t": "対象プランで有料予約を使うなら **Google Calendar** を使い続けてください。**Thunderbird** はデスクトップで Google の予定を編集できます。**Agent-Native Calendar** ではゲストが時間を選べます。"
     },
     "alt:google-calendar:overview": {
       "h": "c0503cb92edf",
@@ -197,8 +197,8 @@
       "t": "**ゲストは日時を選べます。** Agent-Native Calendar の予約可能時間から選びます。"
     },
     "alt:google-calendar:app:calendar.rev.bad[0]": {
-      "h": "32ac46b937d4",
-      "t": "**支払いの回収とカスタム質問は確認できていません。** Agent-Native Calendar で支払いを回収したり、ゲストに独自の質問をしたりできるかどうかは確認できませんでした。"
+      "h": "b00d82490b23",
+      "t": "**ゲストに予約できない時間帯が表示されることがあります。** 当社のローカルコピーでは2つの枠が空きに見えましたが、予約時に取得済みと返されました。実稼働中の Google 同期やホスト型の予約は確認していません。"
     },
     "alt:google-calendar:app:calendar.rev.qa[0].q": {
       "h": "a0004c7e5575",
@@ -325,8 +325,8 @@
       "t": "Google Calendar では、Google One Premium や Workspace Business Standard など、一部のプランでこれらの通知を送信できます。Agent-Native Calendar は、予約した人にリマインダーをメールで送信します。Thunderbird のデスクトップカレンダーには予約ページがありません。Appointment では、予約時と予約変更時にゲストへメールを送信します。Appointment には、会議前のリマインダーメールが見当たりませんでした。"
     },
     "cmp:google-calendar:row:questions.note": {
-      "h": "f90eba39ed98",
-      "t": "Agent-Native Calendar の予約ページでも、独自の質問を設定できます。Google Calendar では、予約ページに質問を追加できます。Workspace Frontline と Essentials には予約ページが含まれていません。Thunderbird のデスクトップカレンダーには予約ページがありません。Appointment で予約する人に尋ねられるのは、名前、メールアドレス、タイムゾーン、言語だけです。独自の質問を設定する項目はありません。"
+      "h": "a1290fd01aca",
+      "t": "Agent-Native Calendar のコードは独自の予約質問に対応しています。実際の動作は未確認です。Google Calendar では、予約ページに質問を追加できます。Workspace Frontline と Essentials には予約ページが含まれていません。Thunderbird のデスクトップカレンダーには予約ページがありません。Appointment で予約する人に尋ねられるのは、名前、メールアドレス、タイムゾーン、言語だけです。独自の質問を設定する項目はありません。"
     },
     "cmp:google-calendar:row:payments.note": {
       "h": "cbec70e4f702",
@@ -583,6 +583,14 @@
     "cmp:google-calendar:add[1].gn[Thunderbird]": {
       "h": "36b8afe0db88",
       "t": "Thunderbird のカレンダーを Agent-Native Calendar と比較して計測しました。メールの結果は別のテストによるものです。"
+    },
+    "alt:google-calendar:app:calendar.rev.bad[1]": {
+      "h": "3abc55b7e469",
+      "t": "**決済、タスクリスト、スマホアプリはありません。** それらが必要な場合は Google Calendar を使い続けてください。"
+    },
+    "alt:google-calendar:app:calendar.rev.bad[2]": {
+      "h": "d7ad789d8f94",
+      "t": "**ファイルから繰り返し予定をインポートできません。** 試した4件すべてが拒否されました。"
     }
   }
 }

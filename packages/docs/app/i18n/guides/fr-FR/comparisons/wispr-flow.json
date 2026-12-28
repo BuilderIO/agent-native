@@ -38,8 +38,8 @@
       "t": "**L'entraînement des modèles est activé par défaut sur Free et Pro.** Le centre d'aide de Wispr indique que le choix est activé sauf si vous le désactivez dans Settings > Data and Privacy, ou choisissez Don't use my data for training lors de l'inscription."
     },
     "alt:wispr-flow:orig.rev.bad[2]": {
-      "h": "41b2fbce16fb",
-      "t": "**Les taux d’erreur cités ici proviennent d’un concurrent.** Une personne a lu 525 invites synthétiques. Vos résultats peuvent être différents."
+      "h": "38ebd288a398",
+      "t": "**La formule gratuite s'épuise.** Free inclut un quota hebdomadaire de dictée. Pro coûte $15 par mois, ou $12 par mois facturé annuellement."
     },
     "alt:wispr-flow:orig.rev.bad[3]": {
       "h": "38ebd288a398",

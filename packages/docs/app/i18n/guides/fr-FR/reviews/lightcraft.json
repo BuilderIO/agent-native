@@ -365,8 +365,8 @@
       "t": "**Utilisez l'app Mac pour importer un catalogue Lightroom.** L'app web ne pouvait pas importer un catalogue ni sélectionner un fichier de préréglage, et les gros exports RAW ont planté à plusieurs reprises.\n\nLa comparaison côte à côte du lever de soleil montre l'app Mac. Le message de sauvegarde de la bibliothèque provient de l'app web."
     },
     "rev:lightcraft:qa[5][2]": {
-      "h": "5f82c8293a8e",
-      "t": "Différences avec la version Agent-Native"
+      "h": "ad5ba8b6faee",
+      "t": "Télécharger l’application de bureau LightCraft"
     },
     "rev:lightcraft:rep:fb[0].love": {
       "h": "0c16ef8d9df6",

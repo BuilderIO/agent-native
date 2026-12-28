@@ -181,12 +181,12 @@
       "t": "**Vos notes sont lisibles en dehors de Memos.** Son format d'exportation stocke chaque note sous forme de fichier Markdown et conserve les pièces jointes séparément."
     },
     "alt:apple-notes:app:memos.rev.bad[0]": {
-      "h": "688d8fbc17e9",
-      "t": "**Les listes de contrôle partagées sont faibles.** Un utilisateur de Memos a signalé que les personnes avec lesquelles il partageait une liste de contrôle ne pouvaient pas cocher les éléments."
+      "h": "5ab98dfe40d0",
+      "t": "**Les notes longues nécessitent de modifier un paramètre.** Par défaut, un mémo s’arrête à 8 KiB. Un administrateur peut relever cette limite."
     },
     "alt:apple-notes:app:memos.rev.bad[1]": {
-      "h": "3f03cbdf7d16",
-      "t": "**C'est vous qui le faites fonctionner.** Les sauvegardes de la base de données et des pièces jointes sont importantes avant les mises à jour, et l'exportation laisse de côté les comptes et les paramètres."
+      "h": "688d8fbc17e9",
+      "t": "**Les listes de contrôle partagées sont faibles.** Un utilisateur de Memos a signalé que les personnes avec lesquelles il partageait une liste de contrôle ne pouvaient pas cocher les éléments."
     },
     "alt:apple-notes:app:memos.rev.q[0].text": {
       "h": "0925073638b3",
@@ -591,6 +591,22 @@
     "gr:alternatives/apple-notes:Apple Notes:Overall.st": {
       "h": "6cd49c0652e4",
       "t": "Impossible à tester pour l'instant"
+    },
+    "alt:apple-notes:app:memos.rev.bad[2]": {
+      "h": "3f03cbdf7d16",
+      "t": "**C'est vous qui le faites fonctionner.** Les sauvegardes de la base de données et des pièces jointes sont importantes avant les mises à jour, et l'exportation laisse de côté les comptes et les paramètres."
+    },
+    "orig:apple-notes:ch[0].fit": {
+      "h": "d6e8178a6e17",
+      "t": "pour des notes gratuites conservées en fichiers Markdown sur votre appareil ; ce n’est pas open source"
+    },
+    "orig:apple-notes:ch[1].fit": {
+      "h": "53aecb435330",
+      "t": "pour des notes gratuites et open source que vous pouvez synchroniser entre vos appareils"
+    },
+    "orig:apple-notes:ch[2].fit": {
+      "h": "c2249043c094",
+      "t": "pour des notes rapides et des listes partagées gratuites ; ce n’est pas open source"
     }
   }
 }

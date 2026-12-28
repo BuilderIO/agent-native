@@ -41,8 +41,8 @@
       "t": "**QCAD Community convient mieux à un dessin autonome.** Vous pouvez rogner des bords, hachurer un anneau et faire pivoter des copies autour d'un centre.\n\nVous avez besoin de Professional pour lier d'autres dessins, enregistrer des styles de cotes nommés ou ajouter des fenêtres de visualisation à une feuille.\n\nBon nombre des lignes manquantes sont les outils d'AutoCAD pour le travail 3D, les tableaux liés et les projets avec de nombreuses feuilles."
     },
     "rev:qcad:takeaway": {
-      "h": "6ae9b304e50f",
-      "t": "**Utilisez QCAD Community pour des dessins DXF autonomes et des PDF d'une seule feuille.** Vous pouvez taper des coordonnées, répéter des détails et régler l'échelle vous-même.\n\nLa prise en charge DWG et les liens vers d'autres dessins disparaissent lorsque l'essai Professional se termine.\n\nSa note Fonctionnalités reflète la comparaison avec AutoCAD, y compris la modélisation 3D et les jeux de feuilles. Vous pouvez vous en passer pour un plan 2D simple.\n\n**Gardez AutoCAD pour les travaux qui doivent revenir en DWG.** Nos DXF enregistrés ont perdu les liens entre les symboles et leurs valeurs, et les feuilles ont perdu leurs images de plan."
+      "h": "81e4598678be",
+      "t": "**Utilisez QCAD Community pour des dessins DXF autonomes et des PDF d'une seule feuille.** Vous pouvez taper des coordonnées, répéter des détails et régler l'échelle vous-même.\n\nLa prise en charge DWG et les liens vers d'autres dessins disparaissent lorsque l'essai Professional se termine. Si vous avez besoin du DWG de temps en temps, QCAD Professional coûte $48 en achat unique.\n\nSa note Fonctionnalités reflète la comparaison avec AutoCAD, y compris la modélisation 3D et les jeux de feuilles. Vous pouvez vous en passer pour un plan 2D simple.\n\n**Gardez AutoCAD pour les travaux qui doivent revenir en DWG.** Nos DXF enregistrés ont perdu les liens entre les symboles et leurs valeurs, et les feuilles ont perdu leurs images de plan."
     },
     "rev:qcad:feedback": {
       "h": "0a4451d54522",

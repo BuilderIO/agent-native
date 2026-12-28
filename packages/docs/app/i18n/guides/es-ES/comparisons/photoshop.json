@@ -457,16 +457,16 @@
       "t": "Cartel de Riviera con las mismas capas en Photoshop"
     },
     "orig:photoshop:ch[0].fit": {
+      "h": "ac90e3857fc0",
+      "t": "para editar un PSD y entregar una imagen terminada. El único texto editable de nuestro cartel se convirtió en píxeles al exportarlo de nuevo a PSD. Affinity es gratuito para particulares, es de código cerrado y requiere una cuenta de Canva. La IA generativa necesita un plan prémium"
+    },
+    "orig:photoshop:ch[1].fit": {
       "h": "3ef03d63a654",
       "t": "para editar en un navegador sin instalar nada"
     },
-    "orig:photoshop:ch[1].fit": {
-      "h": "71358098e51e",
-      "t": "para dibujar y pintar digitalmente"
-    },
     "orig:photoshop:perf.summary": {
-      "h": "6067ec3fa046",
-      "t": "**Compositor abrió un PSD grande y guardó un PNG antes que Photoshop** en un Mac. En otra prueba en Mac con un archivo más pequeño, Photoshop fue el más rápido entre él, GIMP y PhotoCraft."
+      "h": "4fcb925bd71a",
+      "t": "**Compositor abrió un PSD grande y guardó un PNG antes que Photoshop** en un Mac. En otra prueba en Mac con un archivo más pequeño, Photoshop superó a GIMP y PhotoCraft."
     },
     "orig:photoshop:perf.scope": {
       "h": "b5b2bf470a5c",
@@ -787,6 +787,10 @@
     "cmp:photoshop:add[1].gn[Compositor]": {
       "h": "3125940ea1ef",
       "t": "Esta comparación cubre abrir un PSD grande, guardar un PNG y redimensionarlo en Compositor y Photoshop en un mismo Mac."
+    },
+    "orig:photoshop:ch[2].fit": {
+      "h": "71358098e51e",
+      "t": "para dibujar y pintar digitalmente"
     }
   }
 }

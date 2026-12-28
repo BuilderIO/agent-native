@@ -625,8 +625,8 @@
       "t": "La misma foto de una concha abierta en Lightroom en un ordenador, una tableta y un móvil"
     },
     "orig:lightroom:ch[0].fit": {
-      "h": "e6437b3ed5f9",
-      "t": "para organizar una gran colección de fotos"
+      "h": "52575985a835",
+      "t": "para un editor gratuito y de código abierto que dice importar catálogos de Lightroom Classic, en Mac, Windows, Linux o Android"
     },
     "orig:lightroom:perf.summary": {
       "h": "d925cef13833",
@@ -913,8 +913,8 @@
       "t": "**Sí, si es un catálogo de Lightroom Classic.** Usa la aplicación de escritorio de LightCraft de sus creadores, cuya guía cubre el traslado. La edición web no tiene importación de catálogos, y su selector de ajustes preestablecidos no se abrió. Tus archivos originales permanecen en su sitio. LightCraft no puede importar una biblioteca desde la nube de Adobe, por lo que los álbumes no se transferirán y los aspectos editados pueden diferir."
     },
     "cmp:lightroom:qa[0][2]": {
-      "h": "2de86659fad2",
-      "t": "Lo que LightCraft importa de Lightroom Classic"
+      "h": "ad5ba8b6faee",
+      "t": "Descarga la aplicación de escritorio de LightCraft"
     },
     "cmp:lightroom:qa[1][0]": {
       "h": "7aa356f9ece2",
@@ -1007,6 +1007,10 @@
     "cmp:lightroom:trial.dn[LightCraft]": {
       "h": "a2b8cdc6f632",
       "t": "Incluso con nuestra corrección del fallo, exportar 20 JPEG a tamaño completo en Chrome tardó unos seis minutos y medio."
+    },
+    "orig:lightroom:ch[1].fit": {
+      "h": "e6437b3ed5f9",
+      "t": "para organizar una gran colección de fotos"
     }
   }
 }

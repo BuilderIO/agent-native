@@ -185,28 +185,28 @@
       "t": "**MailCraft s’adresse aux personnes nostalgiques de l’ancien Outlook**, et le vrai test consiste à savoir si votre entreprise vous autorise à vous connecter."
     },
     "alt:outlook:app:mailcraft.rev.good[0]": {
-      "h": "2724c5f44386",
-      "t": "**Conservez votre archive Outlook d’origine.** MailCraft 0.19.0 installé via Agent-Native a rejeté notre .pst synthétique sur un Mac. L’outil distinct en ligne de commande a importé le courrier lors d’un test précédent."
-    },
-    "alt:outlook:app:mailcraft.rev.good[1]": {
       "h": "f5efc8799459",
       "t": "**Vous pouvez planifier des réunions dans l’application de bureau.** Avec un compte professionnel Microsoft 365, MailCraft indique que vous pouvez envoyer des invitations, y répondre et voir les disponibilités de vos collègues, avec un lien Teams."
+    },
+    "alt:outlook:app:mailcraft.rev.good[1]": {
+      "h": "6f341c10bade",
+      "t": "**C'est une évasion du nouveau Outlook.** Il conserve la présentation classique, ne coûte rien et fonctionne sous Windows, Mac et Linux."
     },
     "alt:outlook:app:mailcraft.rev.good[2]": {
       "h": "6f341c10bade",
       "t": "**C'est une évasion du nouveau Outlook.** Il conserve la présentation classique, ne coûte rien et fonctionne sous Windows, Mac et Linux."
     },
     "alt:outlook:app:mailcraft.rev.bad[0]": {
-      "h": "d99ad76daa3e",
-      "t": "**Votre entreprise ne peut pas l'autoriser.** Le compte professionnel d'une personne l'a refusé parce que son employeur n'autorise pas les applications externes. Demandez d’abord à votre équipe informatique."
+      "h": "c8847e4ad9b6",
+      "t": "**Il est récent.** MailCraft est sorti pour la première fois en octobre 2026."
     },
     "alt:outlook:app:mailcraft.rev.bad[1]": {
-      "h": "8317456cf415",
-      "t": "**Certains comptes Outlook.com laissent le courrier sortant bloqué dans l’Outbox.** Les créateurs de MailCraft mettent en garde contre ce problème."
+      "h": "44fcf9429045",
+      "t": "**Gardez votre archive Outlook d’origine.** MailCraft 0.19.0 dans Agent-Native a rejeté notre fichier .pst de test sur Mac. L’outil distinct en ligne de commande a importé du courrier lors d’un test antérieur."
     },
     "alt:outlook:app:mailcraft.rev.bad[2]": {
-      "h": "5c948ee38f15",
-      "t": "**Certains outils quotidiens sont manquants.** Il n'y a pas de bouton Snooze, d'Quick Steps ou de Focused Inbox, et il ne peut pas enregistrer votre courrier au format .pst."
+      "h": "d99ad76daa3e",
+      "t": "**Votre entreprise ne peut pas l'autoriser.** Le compte professionnel d'une personne l'a refusé parce que son employeur n'autorise pas les applications externes. Demandez d’abord à votre équipe informatique."
     },
     "alt:outlook:app:mailcraft.rev.q[0].text": {
       "h": "330ad7bd855a",
@@ -615,6 +615,14 @@
     "alt:outlook:orig.rev.qa[0].sources[0]": {
       "h": "fc263971e9d7",
       "t": "Quick Steps pour Thunderbird"
+    },
+    "alt:outlook:app:mailcraft.rev.bad[3]": {
+      "h": "8317456cf415",
+      "t": "**Certains comptes Outlook.com laissent le courrier sortant bloqué dans l’Outbox.** Les créateurs de MailCraft mettent en garde contre ce problème."
+    },
+    "alt:outlook:app:mailcraft.rev.bad[4]": {
+      "h": "5c948ee38f15",
+      "t": "**Certains outils quotidiens sont manquants.** Il n'y a pas de bouton Snooze, d'Quick Steps ou de Focused Inbox, et il ne peut pas enregistrer votre courrier au format .pst."
     }
   }
 }

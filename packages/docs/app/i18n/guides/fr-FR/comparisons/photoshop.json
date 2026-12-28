@@ -457,16 +457,16 @@
       "t": "Affiche Riviera avec les mêmes calques dans Photoshop"
     },
     "orig:photoshop:ch[0].fit": {
+      "h": "ac90e3857fc0",
+      "t": "pour modifier un PSD et livrer une image finie. Le seul texte modifiable de notre affiche s’est transformé en pixels lorsque nous l’avons réexportée en PSD. Affinity est gratuit pour les particuliers, à code source fermé et nécessite un compte Canva. L’IA générative nécessite un forfait premium"
+    },
+    "orig:photoshop:ch[1].fit": {
       "h": "3ef03d63a654",
       "t": "pour modifier des images dans un navigateur sans rien installer"
     },
-    "orig:photoshop:ch[1].fit": {
-      "h": "71358098e51e",
-      "t": "pour le dessin et la peinture numérique"
-    },
     "orig:photoshop:perf.summary": {
-      "h": "6067ec3fa046",
-      "t": "**Compositor a ouvert un gros PSD et enregistré un PNG plus tôt que Photoshop** sur un Mac. Dans un autre test sur Mac avec un fichier plus petit, Photoshop a été le plus rapide face à GIMP et PhotoCraft."
+      "h": "4fcb925bd71a",
+      "t": "**Compositor a ouvert un gros PSD et enregistré un PNG plus tôt que Photoshop** sur un Mac. Dans un autre test sur Mac avec un fichier plus petit, Photoshop a battu GIMP et PhotoCraft."
     },
     "orig:photoshop:perf.scope": {
       "h": "b5b2bf470a5c",
@@ -787,6 +787,10 @@
     "cmp:photoshop:add[1].gn[Compositor]": {
       "h": "3125940ea1ef",
       "t": "Cette comparaison porte sur l’ouverture d’un grand PSD, l’enregistrement d’un PNG et son redimensionnement dans Compositor et Photoshop sur un même Mac."
+    },
+    "orig:photoshop:ch[2].fit": {
+      "h": "71358098e51e",
+      "t": "pour le dessin et la peinture numérique"
     }
   }
 }

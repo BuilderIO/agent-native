@@ -397,8 +397,8 @@
       "t": "Google Calendar envoie ces rappels dans certains forfaits, comme Google One Premium et Workspace Business Standard. Agent-Native Calendar envoie des e-mails de rappel aux personnes qui réservent."
     },
     "rev:calendar:note:questions": {
-      "h": "a35a93131730",
-      "t": "Les pages de réservation d’Agent-Native Calendar permettent aussi de poser des questions personnalisées. Dans Google Calendar, vous ajoutez les questions à votre page de réservation. Les forfaits Workspace Frontline et Essentials n’en comprennent pas."
+      "h": "d8f445658d77",
+      "t": "Le code d’Agent-Native Calendar prend en charge les questions de réservation personnalisées. Nous ne les avons pas essayées en conditions réelles. Dans Google Calendar, vous ajoutez les questions à votre page de réservation. Les forfaits Workspace Frontline et Essentials n’en comprennent pas."
     },
     "rev:calendar:note:payments": {
       "h": "51db7d381423",
@@ -469,8 +469,8 @@
       "t": "Vue semaine d'Agent-Native Calendar avec deux fuseaux horaires à côté de trois événements : Studio planning, Review new concepts et Design workshop"
     },
     "rev:calendar:perf": {
-      "h": "6d7e8494cf11",
-      "t": "**Agent-Native Calendar a importé un calendrier complet en quelques secondes. Thunderbird a pris près de trois minutes.** Sur le même Mac, Agent-Native Calendar changeait aussi de mois plus vite, tandis que Thunderbird était légèrement plus rapide pour trouver des événements."
+      "h": "4c05a5453748",
+      "t": "**Agent-Native Calendar a trouvé cinq événements connus en environ un tiers du temps pris par Google Calendar.**"
     },
     "rev:calendar:story:week-planning.b[0].t[0]": {
       "h": "6ea373b478fc",

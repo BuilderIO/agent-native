@@ -9,8 +9,8 @@
       "t": "Vérifié en décembre 2026 · T3 Code 0.1.17 (Beta) · Mac, Windows et Linux"
     },
     "rev:t3:intro": {
-      "h": "1241838f7065",
-      "t": "T3 Code est une boîte de réception gratuite pour les agents de codage, avec des applications mobiles pour suivre leur travail à distance. **Qu’est-ce qui permet au travail de continuer une fois votre ordinateur fermé ?**"
+      "h": "cc64a89e0283",
+      "t": "T3 Code est une boîte de réception gratuite pour les agents de codage, avec des applications mobiles pour suivre leur travail à distance. Agent-Native Desktop, que nous développons, repose sur T3 Code. **Qu’est-ce qui permet au travail de continuer une fois votre ordinateur fermé ?**"
     },
     "rev:t3:choice": {
       "h": "1bacb52c602f",
@@ -45,8 +45,8 @@
       "t": "Les deux applications vous permettent d’exécuter plusieurs agents côte à côte, d’examiner leurs modifications et de fusionner une demande de fusion. **Ce que vous perdez, c’est Conductor Cloud.** Pour fermer votre ordinateur portable pendant qu’une tâche s’exécute, vous devrez lancer T3 Code sur un autre ordinateur ou serveur qui reste allumé."
     },
     "rev:t3:takeaway": {
-      "h": "c511634880e0",
-      "t": "**Passez à T3 Code si vous travaillez sur Windows ou Linux**, avez un téléphone Android ou voulez une application open source que vous pouvez modifier.\n\n**Gardez Conductor si vous voulez que les agents tournent dans le cloud** sans avoir à vous occuper d’une machine, ou si vous aimez avoir les dernières étapes avant une fusion présentées clairement.\n\nLes deux sont gratuits sur votre ordinateur. Vous pouvez donc essayer T3 Code pendant une semaine avant de vous décider.\n\nAgent-Native Desktop, que nous développons, repose sur T3 Code."
+      "h": "f5dd9d0d9863",
+      "t": "**Passez à T3 Code si vous travaillez sur Windows ou Linux**, avez un téléphone Android ou voulez une application open source que vous pouvez modifier.\n\n**Gardez Conductor si vous voulez que les agents tournent dans le cloud** sans avoir à vous occuper d’une machine, ou si vous aimez avoir les dernières étapes avant une fusion présentées clairement.\n\nLes deux sont gratuits sur votre ordinateur. Vous pouvez donc essayer T3 Code pendant une semaine avant de vous décider."
     },
     "rev:t3:activity": {
       "h": "f49a95f4f536",

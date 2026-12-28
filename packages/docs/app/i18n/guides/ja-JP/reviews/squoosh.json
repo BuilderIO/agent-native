@@ -93,8 +93,8 @@
       "t": "Squooshで架空の画像 harbor-photo.png を開いています。ResizeをオンにしてWidthを640から320に変更すると、Heightが240に更新され、出力サイズが3.83 kBから1.91 kBに減ります。次にResizeをオフにすると、最初の状態に戻ります。"
     },
     "rev:squoosh:perf": {
-      "h": "3310bc431133",
-      "t": "MAZANOKEが3つの処理をすべて最速で完了しましたが、最も大きいJPEGを作成しました。TinyPNGが最も小さくなりました。画質設定は異なっていました。JPEGの圧縮は1.1秒で、Squooshの3.2秒、TinyPNGの25.1秒と比べてはるかに速いものでした。PNGではTinyPNGがSquooshを上回り、5.3秒対6.8秒でした。以前のテストでは変換のみを対象とし、TinyPNGは除外されていたため、PNGの書き出しが遅かったMAZANOKEの評価は低くなっていました。"
+      "h": "dc54f3a4a082",
+      "t": "**SquooshはTinyPNGよりはるかに速くJPEGを圧縮しました**が、PNGではTinyPNGがわずかに速い結果でした。MAZANOKEは3つの処理すべてで最速でしたが、作成したJPEGは最も大きくなりました。TinyPNGが最も小さくなりました。画質設定は異なっていました。"
     },
     "rev:squoosh:method[0][0]": {
       "h": "40542c7c911c",

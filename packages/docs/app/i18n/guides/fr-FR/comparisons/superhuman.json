@@ -85,8 +85,8 @@
       "t": "Le site de Superhuman"
     },
     "alt:superhuman:app:thunderbird.intro": {
-      "h": "12ef13b151f9",
-      "t": "Thunderbird est une application de messagerie bureau gratuite de Mozilla qui **fonctionne avec Gmail et Microsoft 365 et garde des copies hors ligne**. Dans le clip, Order est déjà dans Quick Filter avec 24 messages fictifs sélectionnés, et Tag 1 Important passe manuellement les lignes sélectionnées au rouge. Remove All Tags supprime ensuite toutes les étiquettes de la sélection - une aide au tri, pas une règle automatique."
+      "h": "961811936345",
+      "t": "Thunderbird est une application de messagerie bureau gratuite de Mozilla qui **fonctionne avec Gmail et Microsoft 365 et garde des copies hors ligne**."
     },
     "alt:superhuman:app:thunderbird.slides[0].alt": {
       "h": "1e0045b3a19c",
@@ -309,8 +309,8 @@
       "t": "Agent-Native Mail peut copier un lien vers une conversation. Nous n’y avons trouvé aucune fonction de commentaire. Thunderbird peut copier un lien vers un message, mais celui-ci s’ouvre dans une application de messagerie, pas sur une page web, et personne ne peut le commenter."
     },
     "cmp:superhuman:row:gmail.note": {
-      "h": "78e7cd649e9a",
-      "t": "Notre page Mail indique que vous pouvez continuer à utiliser votre compte Gmail. Thunderbird se connecte à un compte Gmail et affiche son dossier « Tous les messages »."
+      "h": "d25fa1e5796a",
+      "t": "Nous avons ouvert et effectué une recherche dans une boîte de réception Gmail dans Superhuman. Agent-Native Mail fonctionne aussi avec Gmail. Thunderbird se connecte à un compte Gmail et affiche son dossier « Tous les messages »."
     },
     "cmp:superhuman:row:m365.note": {
       "h": "7f61741686d3",

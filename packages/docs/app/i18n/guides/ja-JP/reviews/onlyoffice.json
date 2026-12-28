@@ -69,16 +69,16 @@
       "t": "**変更を1つずつ確認できます。** レビュアーごとに色が付き、ページ上部で Accept と Reject を選べます。"
     },
     "rev:onlyoffice:v.bad[0]": {
+      "h": "42ec13dd00d7",
+      "t": "**数千件の置換は非常に遅いです。** 836,000 語の文書は Word より早く開けましたが、5,168 件の一致箇所を置換するのに、Word の 4 秒に対して 5 分以上かかりました。"
+    },
+    "rev:onlyoffice:v.bad[1]": {
       "h": "871ed1eb5eee",
       "t": "**リアルタイム共同編集には共有サービスが必要です。** ONLYOFFICE には 2 GB 無料の独自クラウドがあり、Nextcloud や自社サーバーを接続することもできます。自社立ての ONLYOFFICE Docs サーバー上で、2つのブラウザーセッションから1つの Word 文書を同時編集しました。Desktop Editors での共同編集はテストしていません。"
     },
-    "rev:onlyoffice:v.bad[1]": {
+    "rev:onlyoffice:v.bad[2]": {
       "h": "866668be691b",
       "t": "**ローカルの差し込み印刷や VBA マクロには Word を使いましょう。** ONLYOFFICE では差し込み印刷はオンラインドキュメントのみと案内されており、マクロには JavaScript を使います。"
-    },
-    "rev:onlyoffice:v.bad[2]": {
-      "h": "9656bc3fde6c",
-      "t": "ある人は**単語やフレーズを個別にスタイル設定するのに苦労しました**。"
     },
     "rev:onlyoffice:win.alt": {
       "h": "b3aa44bb9092",
@@ -715,6 +715,10 @@
     "rev:onlyoffice:quickTake": {
       "h": "f4dede00ccaa",
       "t": "単独でオフラインで **ONLYOFFICE Document Editor** を使ってください。共同編集には接続されたサービスかサーバーが必要です。"
+    },
+    "rev:onlyoffice:v.bad[3]": {
+      "h": "9656bc3fde6c",
+      "t": "ある人は**単語やフレーズを個別にスタイル設定するのに苦労しました**。"
     }
   }
 }

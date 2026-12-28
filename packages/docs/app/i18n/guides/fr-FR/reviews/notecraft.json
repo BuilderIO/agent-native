@@ -77,20 +77,20 @@
       "t": "**Vous pouvez lire vos notes sans NoteCraft.** L’application de bureau NoteCraft enregistre chaque page dans un dossier avec son texte et ses images. Pour utiliser un deuxième ordinateur, gardez le bloc-notes dans un dossier synchronisé avec Dropbox ou iCloud."
     },
     "rev:notecraft:v.bad[0]": {
+      "h": "c84556cad96f",
+      "t": "**L’exportation a échoué dans Agent-Native.** Le menu File s’est figé, et la suppression d’une page ou d’une section a affiché une erreur de corbeille."
+    },
+    "rev:notecraft:v.bad[1]": {
       "h": "4a635c475a00",
       "t": "**Un soulignement peut pointer vers la mauvaise phrase.** Les soulignements et surlignages peuvent se trouver environ deux lignes au-dessus des mots marqués."
     },
-    "rev:notecraft:v.bad[1]": {
+    "rev:notecraft:v.bad[2]": {
       "h": "d25d35f1768a",
       "t": "**Les créateurs de NoteCraft parlent d’une version précoce.** Votre ordinateur peut vous avertir au sujet du téléchargement, car il n’est pas signé avec un certificat de confiance."
     },
-    "rev:notecraft:v.bad[2]": {
+    "rev:notecraft:v.bad[3]": {
       "h": "576f4d50992a",
       "t": "**Le partage et l’accès en déplacement sont compliqués.** Dans l’application de bureau NoteCraft, deux personnes peuvent utiliser le même dossier, mais elles doivent travailler à tour de rôle. Il n’existe pas d’application pour iPhone ou iPad, et celle pour Android est une version de test."
-    },
-    "rev:notecraft:v.bad[3]": {
-      "h": "056e50b9d2f0",
-      "t": "**Gardez le bloc-notes d’origine.** L’importateur séparé de NoteCraft convertit les sections OneNote, mais nous n’avons trouvé aucun moyen de renvoyer un bloc-notes modifiable."
     },
     "rev:notecraft:win.alt": {
       "h": "1abf500756b4",
@@ -217,8 +217,8 @@
       "t": "Puis-je chercher à travers les pages sans perdre ma place ?"
     },
     "rev:notecraft:story:searching-in-notecraft.body": {
-      "h": "3614c4902475",
-      "t": "**Les résultats de recherche restent à côté de la page ouverte.** Vous pouvez passer d’un résultat à l’autre sans recommencer.\n\nUne fois son lecteur de texte configuré, NoteCraft 0.0.44 a retrouvé la bonne note à partir d’un mot qui n’apparaissait que dans une image. Il a mal lu trois versions antérieures de l’image, donc l’absence d’un résultat n’exclut pas une correspondance."
+      "h": "c5bef7f7d638",
+      "t": "**Les résultats de recherche restent à côté de la page ouverte.** Vous pouvez passer d’un résultat à l’autre sans recommencer.\n\nNoteCraft 0.0.42 dans Agent-Native n’a pas pu lire le texte dans notre image, car les fichiers nécessaires à son lecteur de texte manquaient.\n\nAvec le lecteur de texte configuré séparément, NoteCraft 0.0.44 a retrouvé la bonne note à partir d’un mot qui n’apparaissait que dans une image. Il a mal lu trois versions antérieures de l’image, donc l’absence d’un résultat n’exclut pas une correspondance."
     },
     "rev:notecraft:story:searching-in-notecraft.img[0].alt": {
       "h": "131bdfcd44c9",
@@ -293,12 +293,12 @@
       "t": "L’exportation web de OneNote nécessite un bloc-notes personnel OneDrive. L’application de bureau de NoteCraft enregistre les pages dans des dossiers, mais Send Page n’a pas réussi à exporter un bloc-notes dans Agent-Native."
     },
     "rev:notecraft:note:ink-to-text": {
-      "h": "23e5a478b3b3",
-      "t": "Sur notre Mac, le choix de Ink to Text a fait planter NoteCraft 0.0.42 dans Agent-Native les deux fois. Nos traits de stylet enregistrés ont survécu, mais ils ne se sont pas transformés en texte."
+      "h": "a8ab3934e71a",
+      "t": "Le choix de Ink to Text a fait planter NoteCraft 0.0.42 dans Agent-Native sur un Mac les deux fois. Nos traits de stylet enregistrés ont survécu, mais ils ne se sont pas transformés en texte."
     },
     "rev:notecraft:note:search-pictures": {
-      "h": "65593cf661d8",
-      "t": "Le lecteur de texte de NoteCraft nécessite une configuration. Il a trouvé un mot imprimé en lettres latines dans une image, mais a mal lu trois versions précédentes."
+      "h": "9392d298ef7a",
+      "t": "NoteCraft 0.0.42 dans Agent-Native n’a pas pu lire le texte dans notre image parce que les fichiers nécessaires à son lecteur de texte étaient manquants."
     },
     "rev:notecraft:note:password": {
       "h": "f142642f7060",
@@ -391,6 +391,14 @@
     "rev:notecraft:quickTake": {
       "h": "bf5e2c16bdff",
       "t": "Choisissez **NoteCraft** pour des notes personnelles dans des dossiers de bureau. Gardez un cahier partagé ailleurs."
+    },
+    "rev:notecraft:v.bad[4]": {
+      "h": "056e50b9d2f0",
+      "t": "**Gardez le bloc-notes d’origine.** L’importateur séparé de NoteCraft convertit les sections OneNote, mais nous n’avons trouvé aucun moyen de renvoyer un bloc-notes modifiable."
+    },
+    "rev:notecraft:note:history": {
+      "h": "a71b92c3a1a8",
+      "t": "Dans NoteCraft 0.0.42 dans Agent-Native, nos modifications ont survécu à un redémarrage, mais Page Versions n’affichait que la page actuelle. Nous n’avons pas pu restaurer une copie antérieure."
     }
   }
 }

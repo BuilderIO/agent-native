@@ -205,8 +205,8 @@
       "t": "**音楽はクリックで入力せず、テキストで入力します。**Frescobaldi は LilyPond ファイル用のテキストエディターです。音符をクリックすると、その音符のテキスト位置にカーソルが移動します。マウスで音を確かめながら下書きする人には、日々この違いを感じるでしょう。"
     },
     "alt:sibelius:app:lilypond.rev.bad[1]": {
-      "h": "058d2f4e03d9",
-      "t": "**移行した楽譜は修正が必要だと考えておきましょう。**試した楽譜の多くに、タイの欠落や音符と歌詞のずれなどの誤りがあり、ページがまったく表示されないものもありました。MusicXML 形式での書き戻しは、まだ試験段階です。"
+      "h": "9de783a0c5ce",
+      "t": "**移行した楽譜は修正が必要だと考えておきましょう。** 試した楽譜の多くに、間違った音符の下に歌詞が付くなどの誤りがあり、ページがまったく表示されないものもありました。MusicXML 形式での書き戻しは、まだ試験段階です。"
     },
     "alt:sibelius:app:lilypond.rev.bad[2]": {
       "h": "ac50e4bf2522",
@@ -321,8 +321,8 @@
       "t": "Sibelius First で開いた声楽、フルート、チェロの楽譜 2 ページ"
     },
     "orig:sibelius:plans": {
-      "h": "917b9d8b7c60",
-      "t": "Sibelius Firstは、譜表が8段までの楽譜なら無料です。それより大きな楽譜を編集するには有料版が必要です。現在の料金はAvidの公式ページで確認できます。2026年12月確認。"
+      "h": "2916cf237e65",
+      "t": "Sibelius Firstは、譜表が8段までの楽譜なら無料です。Sibelius Artistは年額$99、Ultimateは年額$199です。2026年12月確認。"
     },
     "orig:sibelius:guideLink": {
       "h": "dd0235db5035",
@@ -337,8 +337,8 @@
       "t": "有料版のUltimateです。SibeliusはAvidの商標です。このガイドはAvidとは関係ありません。"
     },
     "orig:sibelius:perf.summary": {
-      "h": "abb26c6a64aa",
-      "t": "**MuseScore Studio が長い楽譜を開くのが最も速く、Sibelius First が調を変えるのが最も速かったです。** Mac では両方とも1秒未満で移調し、MIDIをほぼ瞬時に書き出しました。LilyPond と Frescobaldi では、楽譜を開いて移調するのに数秒かかりました。"
+      "h": "979fb5394231",
+      "t": "**MuseScore Studio が楽譜を開くのが最も速く、Sibelius First が調を変えるのが最も速かったです。** Mac では両方とも1秒未満で移調し、MIDIをほぼ瞬時に書き出しました。LilyPond と Frescobaldi では、楽譜を開いて移調するのに数秒かかりました。\n\nはるかに長い楽譜では、Sibelius の方が移調がはるかに速く、MuseScore の方が開く処理と貼り付けがはるかに速かったです。"
     },
     "orig:sibelius:perf.scope": {
       "h": "b2708a5328cf",
@@ -473,8 +473,8 @@
       "t": "**音符をもっとスムーズに入力したいという声があります。**"
     },
     "cmp:sibelius:trial.summary": {
-      "h": "abb26c6a64aa",
-      "t": "**MuseScore Studio が長い楽譜を開くのが最も速く、Sibelius First が調を変えるのが最も速かったです。** Mac では両方とも1秒未満で移調し、MIDIをほぼ瞬時に書き出しました。LilyPond と Frescobaldi では、楽譜を開いて移調するのに数秒かかりました。"
+      "h": "979fb5394231",
+      "t": "**MuseScore Studio が楽譜を開くのが最も速く、Sibelius First が調を変えるのが最も速かったです。** Mac では両方とも1秒未満で移調し、MIDIをほぼ瞬時に書き出しました。LilyPond と Frescobaldi では、楽譜を開いて移調するのに数秒かかりました。\n\nはるかに長い楽譜では、Sibelius の方が移調がはるかに速く、MuseScore の方が開く処理と貼り付けがはるかに速かったです。"
     },
     "cmp:sibelius:trial.method": {
       "h": "06d7d07b0ab1",
@@ -647,6 +647,10 @@
     "cmp:sibelius:add[0].method": {
       "h": "52de488fa5e6",
       "t": "無料版の Sibelius First 26.11 と MuseScore Studio 4.7.8 を1台の M4 Mac でテストしました。各作業は画面の最後の変化までを計り、結果を画面で確認しました。4段の MusicXML 楽譜は1,920小節、61,440音符で、ほとんどの楽譜よりはるかに長いものです。短い曲では差はたいてい小さくなります。Sibelius の製品版は計っていません。貼り付けの計測では、楽譜を移調してから、元の1,920小節を上から貼り戻しました。先に試すアプリはラウンドごとに交互に入れ替えました。"
+    },
+    "orig:sibelius:ch[0].fit": {
+      "h": "202f79ce1fcf",
+      "t": "最大8人編成の楽譜向け。無料ですがオープンソースではありません"
     }
   }
 }

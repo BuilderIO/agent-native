@@ -441,8 +441,8 @@
       "t": "**InDesign se impone en libros largos, tablas grandes y revisiones en equipo.** Los tres cubren el trabajo diario de maquetación.\n\nTanto la aplicación de Linux como la herramienta de línea de comandos de DesignCraft abrieron archivos .indd. Nuestros resultados de PDF/X cubren solo la herramienta de línea de comandos. No hemos probado ninguno en la versión web que instala Get."
     },
     "cmp:indesign:takeaway": {
-      "h": "379800b596d2",
-      "t": "**Mantén InDesign si un cliente necesita de vuelta un archivo .indd editable.** Sus herramientas para libros largos, catálogos y revisión en equipo también lo convierten en la opción más segura para la producción diaria.\n\nElige Scribus para trabajo nuevo de impresión. Es compatible con tres estándares PDF/X habituales para imprentas.\n\nPrueba DesignCraft para maquetar artículos de una forma familiar, crear un libro electrónico sencillo o recuperar un archivo .indd antiguo, aunque aún está en pre-alpha y el texto importado puede desaparecer."
+      "h": "13c4ed159197",
+      "t": "**Mantén InDesign si un cliente necesita de vuelta un archivo .indd editable.** Sus herramientas para libros largos, catálogos y revisión en equipo también lo convierten en la opción más segura para la producción diaria.\n\nElige Scribus para trabajo nuevo de impresión. Es compatible con tres estándares PDF/X habituales para imprentas. Su baja puntuación se debe en parte a que abre mal los archivos de InDesign, lo cual importa menos para un trabajo nuevo.\n\nPrueba DesignCraft para maquetar artículos de una forma familiar, crear un libro electrónico sencillo o recuperar un archivo .indd antiguo, aunque aún está en pre-alpha y el texto importado puede desaparecer."
     },
     "cmp:indesign:method": {
       "h": "b84bd846c746",
@@ -613,8 +613,8 @@
       "t": "¿Y Affinity?"
     },
     "cmp:indesign:qa[4][1]": {
-      "h": "1269e7bb9992",
-      "t": "Es una app de diseño pulida y gratuita para descargar, pero su código no es público. Esta guía cubre apps de código abierto."
+      "h": "feca5a80826b",
+      "t": "Es gratuita e importa archivos IDML, pero su código no es público, así que no se califica aquí."
     },
     "cmp:indesign:qa[4][2]": {
       "h": "5a2e54bbcb99",
@@ -631,6 +631,10 @@
     "cmp:indesign:add[0].scope": {
       "h": "d65fa2873ae4",
       "t": "Tiempo central de tres rondas por tarea · Mac · 27 de diciembre de 2026"
+    },
+    "orig:indesign:ch[0].fit": {
+      "h": "c78f3ea4e761",
+      "t": "para maquetación de páginas gratuita que importa archivos IDML de InDesign, si no te importa que sea de código cerrado. Necesita una cuenta gratuita de Canva"
     }
   }
 }

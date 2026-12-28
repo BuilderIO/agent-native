@@ -413,8 +413,8 @@
       "t": "**Le texte, la taille et la position sont tous des filtres.** Un testeur indique que cela demande un peu d'apprentissage et suggère une recherche rapide sur YouTube pour des tâches comme flouter un visage."
     },
     "alt:premiere-pro:app:shotcut.rev.bad[1]": {
-      "h": "e0bdf42616f8",
-      "t": "**Sa liste de montage est trop limitée pour transmettre un projet.** La liste de décisions de montage (EDL) de Shotcut contient une seule piste vidéo et omet généralement les titres, les effets et les réglages colorimétriques."
+      "h": "034ced982e8f",
+      "t": "**Fermez votre projet avant de quitter.** Shotcut a planté chaque fois que nous ne l’avons pas fait."
     },
     "alt:premiere-pro:app:shotcut.rev.q[0].text": {
       "h": "977b5d63b7e2",
@@ -609,12 +609,12 @@
       "t": "Kevin MacLeod"
     },
     "orig:premiere-pro:ch[0].fit": {
-      "h": "fb2893e3e94f",
-      "t": "pour un éditeur complet sous Linux"
+      "h": "69c06f9593bf",
+      "t": "pour le montage, la couleur et le son dans une seule application gratuite ; ce n’est pas open source"
     },
     "orig:premiere-pro:ch[1].fit": {
-      "h": "766c3c92273a",
-      "t": "pour découper de longs enregistrements sans perte de qualité"
+      "h": "fb2893e3e94f",
+      "t": "pour un éditeur complet sous Linux"
     },
     "orig:premiere-pro:st:filmcraft-vertical.heading": {
       "h": "228118e75f65",
@@ -941,8 +941,8 @@
       "t": "Les temps d’ouverture et d’importation de Kdenlive incluent de petits messages de l’application, qui disparaissent une fois que tout est chargé. Sans eux, Kdenlive obtiendrait D (30.1)."
     },
     "cmp:premiere-pro:trial.summary": {
-      "h": "6edfcfd71ff1",
-      "t": "Nous avons chronométré les quatre éditeurs sur le même Mac, avec les mêmes clips, le 27 décembre 2026. Des modèles d’IA qui n’ont vu aucun temps ont vérifié où chaque étape se terminait. La quatrième manche de Premiere Pro s’est arrêtée après sa dernière étape chronométrée, et nous avons gardé ses temps. Premiere Pro a fait cinq manches et les trois autres éditeurs trois chacun. La note utilise le temps médian. Premiere Pro a ouvert le projet en 1.5 seconde environ lors de deux manches et en 6 secondes environ lors des trois autres. Avec ses trois premières manches seulement, il obtiendrait C (62.0). L’icône « Progress Dashboard » de Premiere Pro change une seconde fois environ cinq secondes après l’ouverture du projet. Nous n’avons pas compté ce second changement. En le comptant, Premiere Pro obtiendrait D (38.1). Les temps d’ouverture et d’importation de Kdenlive incluent de petits messages de l’application, qui disparaissent une fois que tout est chargé. Sans eux, Kdenlive obtiendrait D (30.1). Ces notes viennent du test de quatre éditeurs incluant Premiere Pro. Nos avis sur FilmCraft, Kdenlive et Shotcut utilisent le test précédent avec CapCut, qui comparait un autre groupe d’éditeurs."
+      "h": "9fc4ca0e7c69",
+      "t": "**FilmCraft a ouvert le projet le plus rapidement, en moins d’une demi-seconde contre environ six pour Premiere Pro.** Les quatre ont exporté une minute de vidéo H.264 en moins de 10 secondes. Ces notes viennent du test qui incluait Premiere Pro. Les avis sur FilmCraft, Kdenlive et Shotcut utilisent un test différent."
     },
     "cmp:premiere-pro:trial.gn[FilmCraft]": {
       "h": "ad9a71298879",
@@ -987,6 +987,18 @@
     "cmp:premiere-pro:speed[FilmCraft]": {
       "h": "2c7bfd805ca5",
       "t": "FilmCraft a obtenu sa lettre de vitesse dans notre test avec CapCut. Premiere Pro ne faisait pas partie de ce test. La note de vitesse de FilmCraft s'applique à l'application Mac. Get installe l'édition web, elle peut donc sembler différente. CapCut démarre sur son écran d'accueil et doit construire son éditeur. FilmCraft, Shotcut et Kdenlive démarrent avec un éditeur vide déjà ouvert."
+    },
+    "alt:premiere-pro:app:shotcut.rev.bad[2]": {
+      "h": "e0bdf42616f8",
+      "t": "**Sa liste de montage est trop limitée pour transmettre un projet.** La liste de décisions de montage (EDL) de Shotcut contient une seule piste vidéo et omet généralement les titres, les effets et les réglages colorimétriques."
+    },
+    "orig:premiere-pro:ch[2].fit": {
+      "h": "766c3c92273a",
+      "t": "pour découper de longs enregistrements sans perte de qualité"
+    },
+    "alt:premiere-pro:app:filmcraft.rev.bad[3]": {
+      "h": "ec8351968a80",
+      "t": "**Il peut s’arrêter en travaillant en 4K.** FilmCraft s’est arrêté deux fois avec des séquences 4K, dont une à la fin d’une exportation."
     }
   }
 }

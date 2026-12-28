@@ -57,20 +57,20 @@
       "t": "¿Puede un compañero editar el PNG que enviaste? En **Excalidraw**, depende de si incrustaste la escena."
     },
     "rev:excalidraw:v.good[0]": {
+      "h": "555a465df623",
+      "t": "**Los invitados se unen mediante un enlace y dibujan sin cuenta.**"
+    },
+    "rev:excalidraw:v.good[1]": {
       "h": "4b5cfbc59391",
       "t": "**Empieza con un esquema.** Convierte un diagrama de flujo breve de Mermaid en formas que puedes editar."
     },
-    "rev:excalidraw:v.good[1]": {
+    "rev:excalidraw:v.good[2]": {
       "h": "c9252bcad33f",
       "t": "**Destaca una decisión.** Cambia el color y el contorno de un solo cuadro sin modificar el estilo de todo el diagrama."
     },
-    "rev:excalidraw:v.good[2]": {
+    "rev:excalidraw:v.good[3]": {
       "h": "835b33fd8dac",
       "t": "**Comparte una copia estática.** Las exportaciones PNG y SVG permiten ver el diagrama sin abrir el editor."
-    },
-    "rev:excalidraw:v.good[3]": {
-      "h": "1077e26aa124",
-      "t": "**Retoma el trabajo donde lo dejaste.** Un cuadro movido y sus flechas conectadas permanecieron en su sitio después de recargar la página."
     },
     "rev:excalidraw:v.bad[0]": {
       "h": "762f7a76d504",
@@ -583,6 +583,10 @@
     "rev:excalidraw:quickTake": {
       "h": "882c939979ab",
       "t": "Elige **Excalidraw** para bocetos compartidos rápidos. Los talleres gratuitos necesitan otra forma de votar y llevar el tiempo."
+    },
+    "rev:excalidraw:v.good[4]": {
+      "h": "1077e26aa124",
+      "t": "**Retoma el trabajo donde lo dejaste.** Un cuadro movido y sus flechas conectadas permanecieron en su sitio después de recargar la página."
     }
   }
 }

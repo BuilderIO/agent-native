@@ -69,20 +69,20 @@
       "t": "**Programación de reuniones para cuentas laborales de Microsoft 365.** Su app de escritorio comprueba los horarios libres de los compañeros, envía invitaciones con enlaces de Teams, hace seguimiento de respuestas y sugiere otro horario, aunque no puedes reservar una sala."
     },
     "rev:mailcraft:v.bad[0]": {
-      "h": "b3d378f3e0de",
-      "t": "**Fuera del Mac, Get abre una bandeja de entrada en el navegador que no puede conectarse al correo real.** Lee mensajes de ejemplo y archivos locales .eml o .mbox. En un Mac, Get compila la aplicación nativa desde el código fuente y deja intacto tu buzón del navegador. Las cuentas reales siguen sin verificarse en esa edición."
+      "h": "eecec752a817",
+      "t": "**Fuera del Mac, Get abre una bandeja de entrada en el navegador sin correo real.** En un Mac compila la app para Mac, donde no hemos probado una cuenta real."
     },
     "rev:mailcraft:v.bad[1]": {
+      "h": "c8847e4ad9b6",
+      "t": "**Es nueva.** MailCraft salió por primera vez en octubre de 2026."
+    },
+    "rev:mailcraft:v.bad[2]": {
       "h": "169567419b96",
       "t": "**Tu cuenta laboral o de Outlook.com puede bloquear el inicio de sesión o el envío.** Una empresa puede necesitar permitir apps de terceros en Microsoft 365, y los creadores de MailCraft advierten que muchas cuentas nuevas de Outlook.com pueden recibir correo pero no pueden enviar."
     },
-    "rev:mailcraft:v.bad[2]": {
+    "rev:mailcraft:v.bad[3]": {
       "h": "db6f640e14c9",
       "t": "**Faltan Focused Inbox, Quick Steps y Snooze.** En la app de escritorio, las cuentas de Gmail conservan los grupos de Gmail mientras que las reglas para otras cuentas debes crearlas tú."
-    },
-    "rev:mailcraft:v.bad[3]": {
-      "h": "6663c1cbe7c0",
-      "t": "**Silencioso cuando está cerrado, con cobertura telefónica limitada.** Los recordatorios y las alertas de correo nuevo solo aparecen mientras MailCraft está en ejecución (un ajuste lo mantiene en segundo plano), el correo programado sale tarde si no lo está, y no hay app para iPhone; Android acepta solo cuentas de Microsoft."
     },
     "rev:mailcraft:win.alt": {
       "h": "85e53decaec4",
@@ -467,6 +467,10 @@
     "rev:mailcraft:quickTake": {
       "h": "ed4bd5031984",
       "t": "Comprueba la edición antes de cambiar. Fuera de Mac, Obtener abre **MailCraft** en un navegador sin correo real."
+    },
+    "rev:mailcraft:v.bad[4]": {
+      "h": "6663c1cbe7c0",
+      "t": "**Silencioso cuando está cerrado, con cobertura telefónica limitada.** Los recordatorios y las alertas de correo nuevo solo aparecen mientras MailCraft está en ejecución (un ajuste lo mantiene en segundo plano), el correo programado sale tarde si no lo está, y no hay app para iPhone; Android acepta solo cuentas de Microsoft."
     }
   }
 }

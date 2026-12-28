@@ -81,16 +81,16 @@
       "t": "**Changer un mot peut déplacer toute une liste.** Les puces et les retraits ont bougé sur une page après une modification d’un seul mot. PdfCraft avertit aussi que l’exportation Word perd la mise en page."
     },
     "rev:pdfcraft:v.bad[2]": {
+      "h": "4fd090295922",
+      "t": "**L’enregistrement d’un grand nombre de pages peut échouer sans message.** Dans la version web de PdfCraft, l’enregistrement des pages 100 à 300 d’un PDF de 600 pages n’a produit aucun fichier ni aucune erreur."
+    },
+    "rev:pdfcraft:v.bad[3]": {
       "h": "b13e80e2f59d",
       "t": "**L’impression nécessite une étape supplémentaire dans Agent-Native.** Print ouvre un PDF dans le lecteur PDF de votre ordinateur. Choisissez Print là, ou utilisez la boîte de dialogue d’impression de Chrome si vous travaillez dans le navigateur."
     },
-    "rev:pdfcraft:v.bad[3]": {
+    "rev:pdfcraft:v.bad[4]": {
       "h": "e13702d686f7",
       "t": "**La taille de papier et la couleur peuvent sortir fausses.** Des utilisateurs ont signalé du A3 au lieu du A4 et des pages couleur avec les niveaux de gris sélectionnés."
-    },
-    "rev:pdfcraft:v.bad[4]": {
-      "h": "b0fa578969d2",
-      "t": "**L’outil en ligne de commande écrase votre original par défaut.** Passez un nouveau nom de fichier si vous voulez laisser le PDF source intact."
     },
     "rev:pdfcraft:win.alt": {
       "h": "9d671fbf382f",
@@ -643,6 +643,10 @@
     "rev:pdfcraft:quickTake": {
       "h": "f85201d4a444",
       "t": "Utilisez **PdfCraft** pour trier des pages et remplir des formulaires. Choisissez un autre outil pour masquer des informations sensibles."
+    },
+    "rev:pdfcraft:v.bad[5]": {
+      "h": "b0fa578969d2",
+      "t": "**L’outil en ligne de commande écrase votre original par défaut.** Passez un nouveau nom de fichier si vous voulez laisser le PDF source intact."
     }
   }
 }

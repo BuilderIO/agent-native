@@ -77,8 +77,8 @@
       "t": "**Les diagrammes, les formules et certains liens peuvent s’afficher incorrectement.** Comparez chaque fichier à l’original avant de vous fier à la copie."
     },
     "rev:stackedit:v.bad[2]": {
-      "h": "5b57120b5dca",
-      "t": "**Ne comptez pas sur une correction rapide.** StackEdit n’a publié aucune version de décembre 2025 à novembre 2026, et des utilisateurs ont signalé des notes perdues en 2025 ainsi que des lettres en double et des espaces manquants en 2026."
+      "h": "9f2a3afa147c",
+      "t": "**Ne comptez pas sur une correction rapide.** StackEdit n’a publié aucune version depuis mai 2023, et des utilisateurs ont signalé des notes perdues en 2025 ainsi que des lettres en double et des espaces manquants en 2026."
     },
     "rev:stackedit:v.bad[3]": {
       "h": "9f429f15a3c5",
@@ -217,8 +217,8 @@
       "t": "StackEdit a-t-il publié une version récemment ?"
     },
     "rev:stackedit:qa[1][1]": {
-      "h": "88854d3cc132",
-      "t": "L’historique public des versions de StackEdit ne montre aucune publication de décembre 2025 à novembre 2026. Si un bogue vous gêne, vérifiez que vous pouvez le contourner avant de déplacer vos notes."
+      "h": "0accace91616",
+      "t": "StackEdit n’a publié aucune version depuis mai 2023. Si un bogue vous gêne, vérifiez que vous pouvez le contourner avant de déplacer vos notes."
     },
     "rev:stackedit:qa[1][2]": {
       "h": "cb48ac38eb5f",

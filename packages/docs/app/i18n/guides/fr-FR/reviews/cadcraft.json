@@ -69,12 +69,12 @@
       "t": "**Vous pouvez mettre un dessin à l’échelle.** Mettez la vue sur la feuille à l’échelle tout en conservant le modèle à sa taille réelle."
     },
     "rev:cadcraft:v.bad[0]": {
-      "h": "4b9fda81ae1a",
-      "t": "**Les dessins liés n'apparaîtront pas dans le plan ici.** L'application de bureau séparée prend en charge les DWG et les dessins liés, mais enregistrer un DWG peut faire perdre des objets."
+      "h": "dd56fb1fd6f0",
+      "t": "**Il est encore en pré-alpha.** Ses créateurs déconseillent de l'utiliser pour des travaux clients."
     },
     "rev:cadcraft:v.bad[1]": {
-      "h": "931218d46c92",
-      "t": "**Enregistrez avant de fermer l’onglet.** Sinon, vous risquez de perdre les modifications que vous venez d’apporter."
+      "h": "4b9fda81ae1a",
+      "t": "**Les dessins liés n'apparaîtront pas dans le plan ici.** L'application de bureau séparée prend en charge les DWG et les dessins liés, mais enregistrer un DWG peut faire perdre des objets."
     },
     "rev:cadcraft:v.bad[2]": {
       "h": "b2b2cde5cae9",
@@ -349,8 +349,8 @@
       "t": "Un utilisateur a pu ouvrir dans AutoCAD un DWG enregistré par CADCraft, mais n’a pu changer de présentation qu’une seule fois. Un autre a signalé des difficultés à lire les étiquettes quand il dézoome dans CADCraft."
     },
     "rev:cadcraft:rep:fb[1].q[0].text": {
-      "h": "01a433e00a87",
-      "t": "C’est maintenant mon outil principal au quotidien pour mes projets personnels"
+      "h": "3a0a4972d5a8",
+      "t": "Moins de fonctionnalités, certes, mais il fait tout ce dont j’ai besoin, à part l’écriture en .dwg. C’est maintenant mon outil quotidien pour mes propres projets, et je pense que ce sera la dernière année où je paie ma licence AutoCAD pour un usage commercial."
     },
     "rev:cadcraft:rep:fb[1].q[0].source": {
       "h": "dd17cd69c905",
@@ -545,8 +545,8 @@
       "t": "L’application web CADCraft avec le DXF synthétique Jubilee back panel où la boîte Hatch avec ANSI31 présélectionné choisit un point intérieur et remplit le panneau de hachures en laissant chaque trou, fente et découpe libre, zoomant avec la molette, puis recolorer les hachures en cyan depuis Properties et annuler deux fois restaure le panneau nu"
     },
     "rev:cadcraft:quickTake": {
-      "h": "6cdc02d99d4a",
-      "t": "Utilisez **CADCraft** pour des plans livrés en PDF. L’édition web installée ne peut pas ouvrir les fichiers DWG."
+      "h": "e44968383361",
+      "t": "Utilisez **CADCraft** pour des plans DXF personnels que vous imprimerez en PDF. Il est encore en pré-alpha, et l’édition web installée ne peut pas ouvrir les fichiers DWG."
     }
   }
 }
